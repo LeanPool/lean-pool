@@ -39,6 +39,16 @@ end
 attribute [local instance 1100] chooseRectangle
 attribute [local instance 1200] chooseSharedRectangle
 
+noncomputable section
+
+@[instance_reducible] private def chooseRectangleByBounds (cell : GerverSofa.PartE.AngleCell)
+    [DyadicCell cell] : Decidable (cell.rejected = true) :=
+  decideWithCoverLookup cover coverChecked cell
+
+end
+
+attribute [local instance 1300] chooseRectangleByBounds
+
 @[expose] public section
 
 noncomputable section
@@ -5087,397 +5097,255 @@ open CertificateCellsefec3b1324
 theorem cover_subtree_7aa3d52e724a :
     adaptiveCoverCheck 2 thetaBelowCell1111331131111222 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111222
-    (by
-      have h : ((childLL thetaBelowCell1111331131111222)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111222) h)
-    (by
-      have h : ((childLH thetaBelowCell1111331131111222)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111222) h)
+    (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111222)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111222)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHL thetaBelowCell1111331131111222)
-        (by
-          have h : ((childLL (childHL thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
-            thetaBelowCell1111331131111222)) h)
-        (by
-          have h : ((childLH (childHL thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
-            thetaBelowCell1111331131111222)) h)
-        (by
-          have h : ((childHL (childHL thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
-            thetaBelowCell1111331131111222)) h)
-        (by
-          have h : ((childHH (childHL thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
-            thetaBelowCell1111331131111222)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHH thetaBelowCell1111331131111222)
-        (by
-          have h : ((childLL (childHH thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
-            thetaBelowCell1111331131111222)) h)
-        (by
-          have h : ((childLH (childHH thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
-            thetaBelowCell1111331131111222)) h)
-        (by
-          have h : ((childHL (childHH thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
-            thetaBelowCell1111331131111222)) h)
-        (by
-          have h : ((childHH (childHH thetaBelowCell1111331131111222))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
-            thetaBelowCell1111331131111222)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
+          thetaBelowCell1111331131111222))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_818c6b64504a :
     adaptiveCoverCheck 2 thetaBelowCell1111331131111223 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111223
-    (by
-      have h : ((childLL thetaBelowCell1111331131111223)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111223) h)
-    (by
-      have h : ((childLH thetaBelowCell1111331131111223)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111223) h)
+    (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111223)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111223)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHL thetaBelowCell1111331131111223)
-        (by
-          have h : ((childLL (childHL thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
-            thetaBelowCell1111331131111223)) h)
-        (by
-          have h : ((childLH (childHL thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
-            thetaBelowCell1111331131111223)) h)
-        (by
-          have h : ((childHL (childHL thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
-            thetaBelowCell1111331131111223)) h)
-        (by
-          have h : ((childHH (childHL thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
-            thetaBelowCell1111331131111223)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHH thetaBelowCell1111331131111223)
-        (by
-          have h : ((childLL (childHH thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
-            thetaBelowCell1111331131111223)) h)
-        (by
-          have h : ((childLH (childHH thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
-            thetaBelowCell1111331131111223)) h)
-        (by
-          have h : ((childHL (childHH thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
-            thetaBelowCell1111331131111223)) h)
-        (by
-          have h : ((childHH (childHH thetaBelowCell1111331131111223))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
-            thetaBelowCell1111331131111223)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
+          thetaBelowCell1111331131111223))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_75546d36bae0 :
     adaptiveCoverCheck 3 (childHL (childHL (childLH thetaBelowCell111133113111))) = true := by
   exact adaptiveCoverCheck_succ_of_children 2 (childHL (childHL (childLH
     thetaBelowCell111133113111)))
-    (by
-      have h : (thetaBelowCell1111331131111220).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111220 h)
-    (by
-      have h : (thetaBelowCell1111331131111221).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111221 h)
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111220 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111221 (by gerver_kernel_decide))
     cover_subtree_7aa3d52e724a
     cover_subtree_818c6b64504a
 
 theorem cover_subtree_38aeeec8d754 :
     adaptiveCoverCheck 2 thetaBelowCell1111331131111232 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111232
-    (by
-      have h : ((childLL thetaBelowCell1111331131111232)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111232) h)
-    (by
-      have h : ((childLH thetaBelowCell1111331131111232)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111232) h)
+    (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111232)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111232)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHL thetaBelowCell1111331131111232)
-        (by
-          have h : ((childLL (childHL thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
-            thetaBelowCell1111331131111232)) h)
-        (by
-          have h : ((childLH (childHL thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
-            thetaBelowCell1111331131111232)) h)
-        (by
-          have h : ((childHL (childHL thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
-            thetaBelowCell1111331131111232)) h)
-        (by
-          have h : ((childHH (childHL thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
-            thetaBelowCell1111331131111232)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHH thetaBelowCell1111331131111232)
-        (by
-          have h : ((childLL (childHH thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
-            thetaBelowCell1111331131111232)) h)
-        (by
-          have h : ((childLH (childHH thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
-            thetaBelowCell1111331131111232)) h)
-        (by
-          have h : ((childHL (childHH thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
-            thetaBelowCell1111331131111232)) h)
-        (by
-          have h : ((childHH (childHH thetaBelowCell1111331131111232))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
-            thetaBelowCell1111331131111232)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
+          thetaBelowCell1111331131111232))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_7653e3da7d41 :
     adaptiveCoverCheck 2 thetaBelowCell1111331131111233 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111233
-    (by
-      have h : ((childLL thetaBelowCell1111331131111233)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111233) h)
-    (by
-      have h : ((childLH thetaBelowCell1111331131111233)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111233) h)
+    (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111233)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111233)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHL thetaBelowCell1111331131111233)
-        (by
-          have h : ((childLL (childHL thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
-            thetaBelowCell1111331131111233)) h)
-        (by
-          have h : ((childLH (childHL thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
-            thetaBelowCell1111331131111233)) h)
-        (by
-          have h : ((childHL (childHL thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
-            thetaBelowCell1111331131111233)) h)
-        (by
-          have h : ((childHH (childHL thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
-            thetaBelowCell1111331131111233)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHH thetaBelowCell1111331131111233)
-        (by
-          have h : ((childLL (childHH thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
-            thetaBelowCell1111331131111233)) h)
-        (by
-          have h : ((childLH (childHH thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
-            thetaBelowCell1111331131111233)) h)
-        (by
-          have h : ((childHL (childHH thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
-            thetaBelowCell1111331131111233)) h)
-        (by
-          have h : ((childHH (childHH thetaBelowCell1111331131111233))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
-            thetaBelowCell1111331131111233)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
+          thetaBelowCell1111331131111233))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_c48c3d0e1082 :
     adaptiveCoverCheck 3 (childHH (childHL (childLH thetaBelowCell111133113111))) = true := by
   exact adaptiveCoverCheck_succ_of_children 2 (childHH (childHL (childLH
     thetaBelowCell111133113111)))
-    (by
-      have h : (thetaBelowCell1111331131111230).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111230 h)
-    (by
-      have h : (thetaBelowCell1111331131111231).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111231 h)
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111230 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111231 (by gerver_kernel_decide))
     cover_subtree_38aeeec8d754
     cover_subtree_7653e3da7d41
 
 theorem cover_subtree_850575b22b27 :
     adaptiveCoverCheck 4 (childHL (childLH thetaBelowCell111133113111)) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childHL (childLH thetaBelowCell111133113111))
-    (by
-      have h : ((childLL (childHL (childLH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childHL (childLH
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childLH (childHL (childLH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childHL (childLH
-        thetaBelowCell111133113111))) h)
+    (adaptiveCoverCheck_true_of_rejected 3 (childLL (childHL (childLH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childLH (childHL (childLH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
     cover_subtree_75546d36bae0
     cover_subtree_c48c3d0e1082
 
 theorem cover_subtree_8b97f2fa7857 :
     adaptiveCoverCheck 2 thetaBelowCell1111331131111322 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111322
-    (by
-      have h : ((childLL thetaBelowCell1111331131111322)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111322) h)
-    (by
-      have h : ((childLH thetaBelowCell1111331131111322)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111322) h)
+    (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111322)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111322)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHL thetaBelowCell1111331131111322)
-        (by
-          have h : ((childLL (childHL thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
-            thetaBelowCell1111331131111322)) h)
-        (by
-          have h : ((childLH (childHL thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
-            thetaBelowCell1111331131111322)) h)
-        (by
-          have h : ((childHL (childHL thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
-            thetaBelowCell1111331131111322)) h)
-        (by
-          have h : ((childHH (childHL thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
-            thetaBelowCell1111331131111322)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHH thetaBelowCell1111331131111322)
-        (by
-          have h : ((childLL (childHH thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
-            thetaBelowCell1111331131111322)) h)
-        (by
-          have h : ((childLH (childHH thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
-            thetaBelowCell1111331131111322)) h)
-        (by
-          have h : ((childHL (childHH thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
-            thetaBelowCell1111331131111322)) h)
-        (by
-          have h : ((childHH (childHH thetaBelowCell1111331131111322))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
-            thetaBelowCell1111331131111322)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
+          thetaBelowCell1111331131111322))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_4e37d42ba06c :
     adaptiveCoverCheck 2 thetaBelowCell1111331131111323 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111323
-    (by
-      have h : ((childLL thetaBelowCell1111331131111323)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111323) h)
-    (by
-      have h : ((childLH thetaBelowCell1111331131111323)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111323) h)
+    (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111323)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111323)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHL thetaBelowCell1111331131111323)
-        (by
-          have h : ((childLL (childHL thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
-            thetaBelowCell1111331131111323)) h)
-        (by
-          have h : ((childLH (childHL thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
-            thetaBelowCell1111331131111323)) h)
-        (by
-          have h : ((childHL (childHL thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
-            thetaBelowCell1111331131111323)) h)
-        (by
-          have h : ((childHH (childHL thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
-            thetaBelowCell1111331131111323)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHL
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHL
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHL
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHL
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 0 (childHH thetaBelowCell1111331131111323)
-        (by
-          have h : ((childLL (childHH thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
-            thetaBelowCell1111331131111323)) h)
-        (by
-          have h : ((childLH (childHH thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
-            thetaBelowCell1111331131111323)) h)
-        (by
-          have h : ((childHL (childHH thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
-            thetaBelowCell1111331131111323)) h)
-        (by
-          have h : ((childHH (childHH thetaBelowCell1111331131111323))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
-            thetaBelowCell1111331131111323)) h))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLL (childHH
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childLH (childHH
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHL (childHH
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 0 (childHH (childHH
+          thetaBelowCell1111331131111323))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_27a9e6ae3bf9 :
     adaptiveCoverCheck 3 (childHL (childHH (childLH thetaBelowCell111133113111))) = true := by
   exact adaptiveCoverCheck_succ_of_children 2 (childHL (childHH (childLH
     thetaBelowCell111133113111)))
-    (by
-      have h : (thetaBelowCell1111331131111320).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111320 h)
-    (by
-      have h : (thetaBelowCell1111331131111321).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111321 h)
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111320 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111321 (by gerver_kernel_decide))
     cover_subtree_8b97f2fa7857
     cover_subtree_4e37d42ba06c
 
@@ -5485,64 +5353,38 @@ theorem cover_subtree_73b432883d7f :
     adaptiveCoverCheck 3 (childHH (childHH (childLH thetaBelowCell111133113111))) = true := by
   exact adaptiveCoverCheck_succ_of_children 2 (childHH (childHH (childLH
     thetaBelowCell111133113111)))
-    (by
-      have h : (thetaBelowCell1111331131111330).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111330 h)
-    (by
-      have h : (thetaBelowCell1111331131111331).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111331 h)
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111330 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131111331 (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111332
-        (by
-          have h : ((childLL thetaBelowCell1111331131111332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111332) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131111332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111332) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131111332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131111332) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131111332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131111332) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111332)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111332)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131111332)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131111332)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131111333
-        (by
-          have h : ((childLL thetaBelowCell1111331131111333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111333) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131111333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111333) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131111333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131111333) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131111333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131111333) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131111333)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131111333)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131111333)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131111333)
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_cff1fffcbf04 :
     adaptiveCoverCheck 4 (childHH (childLH thetaBelowCell111133113111)) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childHH (childLH thetaBelowCell111133113111))
-    (by
-      have h : ((childLL (childHH (childLH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childHH (childLH
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childLH (childHH (childLH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childHH (childLH
-        thetaBelowCell111133113111))) h)
+    (adaptiveCoverCheck_true_of_rejected 3 (childLL (childHH (childLH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childLH (childHH (childLH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
     cover_subtree_27a9e6ae3bf9
     cover_subtree_73b432883d7f
 
@@ -5551,30 +5393,20 @@ theorem e24KC2ThetaBelowLeaf111133113_c1_c1_c1_c1 :
   exact adaptiveCoverCheck_succ_of_children 4 (childLH thetaBelowCell111133113111)
     (by
       exact adaptiveCoverCheck_succ_of_children 3 (childLL (childLH thetaBelowCell111133113111))
-        (by
-          have h : ((childLL (childLL (childLH thetaBelowCell111133113111)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childLL (childLH
-            thetaBelowCell111133113111))) h)
-        (by
-          have h : ((childLH (childLL (childLH thetaBelowCell111133113111)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childLL (childLH
-            thetaBelowCell111133113111))) h)
-        (by
-          have h : ((childHL (childLL (childLH thetaBelowCell111133113111)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childLL (childLH
-            thetaBelowCell111133113111))) h)
-        (by
-          have h : ((childHH (childLL (childLH thetaBelowCell111133113111)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childLL (childLH
-            thetaBelowCell111133113111))) h))
-    (by
-      have h : ((childLH (childLH thetaBelowCell111133113111))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 4 (childLH (childLH thetaBelowCell111133113111)) h)
+        (adaptiveCoverCheck_true_of_rejected 3 (childLL (childLL (childLH
+          thetaBelowCell111133113111)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLH (childLL (childLH
+          thetaBelowCell111133113111)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHL (childLL (childLH
+          thetaBelowCell111133113111)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHH (childLL (childLH
+          thetaBelowCell111133113111)))
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 4 (childLH (childLH thetaBelowCell111133113111))
+      (by gerver_kernel_decide))
     cover_subtree_850575b22b27
     cover_subtree_cff1fffcbf04
 
@@ -5611,48 +5443,26 @@ theorem cover_subtree_36a7bfb19453 :
     thetaBelowCell111133113110)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103000
-        (by
-          have h : ((childLL thetaBelowCell1111331131103000)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103000) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103000)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103000) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103000)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103000) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103000)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103000) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103000)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103000)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103000)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103000)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103001
-        (by
-          have h : ((childLL thetaBelowCell1111331131103001)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103001) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103001)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103001) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103001)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103001) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103001)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103001) h))
-    (by
-      have h : (thetaBelowCell1111331131103002).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103002 h)
-    (by
-      have h : (thetaBelowCell1111331131103003).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103003 h)
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103001)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103001)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103001)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103001)
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103002 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103003 (by gerver_kernel_decide))
 
 theorem cover_subtree_05a08e0bea5f :
     adaptiveCoverCheck 3 (childLH (childLL (childHH thetaBelowCell111133113110))) = true := by
@@ -5660,64 +5470,38 @@ theorem cover_subtree_05a08e0bea5f :
     thetaBelowCell111133113110)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103010
-        (by
-          have h : ((childLL thetaBelowCell1111331131103010)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103010) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103010)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103010) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103010)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103010) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103010)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103010) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103010)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103010)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103010)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103010)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103011
-        (by
-          have h : ((childLL thetaBelowCell1111331131103011)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103011) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103011)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103011) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103011)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103011) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103011)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103011) h))
-    (by
-      have h : (thetaBelowCell1111331131103012).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103012 h)
-    (by
-      have h : (thetaBelowCell1111331131103013).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103013 h)
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103011)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103011)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103011)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103011)
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103012 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103013 (by gerver_kernel_decide))
 
 theorem cover_subtree_e2abbc5cba3c :
     adaptiveCoverCheck 4 (childLL (childHH thetaBelowCell111133113110)) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childLL (childHH thetaBelowCell111133113110))
     cover_subtree_36a7bfb19453
     cover_subtree_05a08e0bea5f
-    (by
-      have h : ((childHL (childLL (childHH thetaBelowCell111133113110)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childLL (childHH
-        thetaBelowCell111133113110))) h)
-    (by
-      have h : ((childHH (childLL (childHH thetaBelowCell111133113110)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childLL (childHH
-        thetaBelowCell111133113110))) h)
+    (adaptiveCoverCheck_true_of_rejected 3 (childHL (childLL (childHH
+      thetaBelowCell111133113110)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childHH (childLL (childHH
+      thetaBelowCell111133113110)))
+      (by gerver_kernel_decide))
 
 theorem cover_subtree_09ec3c616243 :
     adaptiveCoverCheck 3 (childLL (childLH (childHH thetaBelowCell111133113110))) = true := by
@@ -5725,48 +5509,26 @@ theorem cover_subtree_09ec3c616243 :
     thetaBelowCell111133113110)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103100
-        (by
-          have h : ((childLL thetaBelowCell1111331131103100)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103100) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103100)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103100) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103100)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103100) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103100)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103100) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103100)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103100)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103100)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103100)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103101
-        (by
-          have h : ((childLL thetaBelowCell1111331131103101)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103101) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103101)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103101) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103101)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103101) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103101)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103101) h))
-    (by
-      have h : (thetaBelowCell1111331131103102).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103102 h)
-    (by
-      have h : (thetaBelowCell1111331131103103).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103103 h)
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103101)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103101)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103101)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103101)
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103102 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103103 (by gerver_kernel_decide))
 
 theorem cover_subtree_6c69a3f38b7c :
     adaptiveCoverCheck 3 (childLH (childLH (childHH thetaBelowCell111133113110))) = true := by
@@ -5774,78 +5536,46 @@ theorem cover_subtree_6c69a3f38b7c :
     thetaBelowCell111133113110)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103110
-        (by
-          have h : ((childLL thetaBelowCell1111331131103110)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103110) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103110)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103110) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103110)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103110) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103110)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103110) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103110)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103110)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103110)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103110)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131103111
-        (by
-          have h : ((childLL thetaBelowCell1111331131103111)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103111) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131103111)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103111) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131103111)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103111) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131103111)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103111) h))
-    (by
-      have h : (thetaBelowCell1111331131103112).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103112 h)
-    (by
-      have h : (thetaBelowCell1111331131103113).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103113 h)
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131103111)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131103111)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131103111)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131103111)
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103112 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103113 (by gerver_kernel_decide))
 
 theorem cover_subtree_5b1de072a154 :
     adaptiveCoverCheck 4 (childLH (childHH thetaBelowCell111133113110)) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childLH (childHH thetaBelowCell111133113110))
     cover_subtree_09ec3c616243
     cover_subtree_6c69a3f38b7c
-    (by
-      have h : ((childHL (childLH (childHH thetaBelowCell111133113110)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childLH (childHH
-        thetaBelowCell111133113110))) h)
+    (adaptiveCoverCheck_true_of_rejected 3 (childHL (childLH (childHH
+      thetaBelowCell111133113110)))
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 2 (childHH (childLH (childHH
         thetaBelowCell111133113110)))
-        (by
-          have h : (thetaBelowCell1111331131103130).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103130 h)
-        (by
-          have h : (thetaBelowCell1111331131103131).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103131 h)
-        (by
-          have h : (thetaBelowCell1111331131103132).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103132 h)
-        (by
-          have h : (thetaBelowCell1111331131103133).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103133 h))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103130
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103131
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103132
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131103133
+          (by gerver_kernel_decide)))
 
 theorem e24KC2ThetaBelowLeaf111133113_c1_c1_c0_c3 :
     adaptiveCoverCheck 5 (childHH thetaBelowCell111133113110) = true := by
@@ -5854,48 +5584,32 @@ theorem e24KC2ThetaBelowLeaf111133113_c1_c1_c0_c3 :
     cover_subtree_5b1de072a154
     (by
       exact adaptiveCoverCheck_succ_of_children 3 (childHL (childHH thetaBelowCell111133113110))
-        (by
-          have h : ((childLL (childHL (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childHL (childHH
-            thetaBelowCell111133113110))) h)
-        (by
-          have h : ((childLH (childHL (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childHL (childHH
-            thetaBelowCell111133113110))) h)
-        (by
-          have h : ((childHL (childHL (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childHL (childHH
-            thetaBelowCell111133113110))) h)
-        (by
-          have h : ((childHH (childHL (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childHL (childHH
-            thetaBelowCell111133113110))) h))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLL (childHL (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLH (childHL (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHL (childHL (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHH (childHL (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 3 (childHH (childHH thetaBelowCell111133113110))
-        (by
-          have h : ((childLL (childHH (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childHH (childHH
-            thetaBelowCell111133113110))) h)
-        (by
-          have h : ((childLH (childHH (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childHH (childHH
-            thetaBelowCell111133113110))) h)
-        (by
-          have h : ((childHL (childHH (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childHH (childHH
-            thetaBelowCell111133113110))) h)
-        (by
-          have h : ((childHH (childHH (childHH thetaBelowCell111133113110)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childHH (childHH
-            thetaBelowCell111133113110))) h))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLL (childHH (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLH (childHH (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHL (childHH (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHH (childHH (childHH
+          thetaBelowCell111133113110)))
+          (by gerver_kernel_decide)))
 
 end PartE
 end GerverSofa
@@ -5962,113 +5676,64 @@ theorem cover_subtree_9615f1192754 :
     adaptiveCoverCheck 3 (childHL (childHL (childLH thetaBelowCell111133113101))) = true := by
   exact adaptiveCoverCheck_succ_of_children 2 (childHL (childHL (childLH
     thetaBelowCell111133113101)))
-    (by
-      have h : (thetaBelowCell1111331131011220).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011220 h)
-    (by
-      have h : (thetaBelowCell1111331131011221).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011221 h)
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011220 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011221 (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011222
-        (by
-          have h : ((childLL thetaBelowCell1111331131011222)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011222) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011222)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011222) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011222)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011222) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011222)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011222) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011222)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011222)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011222)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011222)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011223
-        (by
-          have h : ((childLL thetaBelowCell1111331131011223)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011223) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011223)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011223) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011223)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011223) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011223)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011223) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011223)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011223)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011223)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011223)
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_1f726b3116b0 :
     adaptiveCoverCheck 3 (childHH (childHL (childLH thetaBelowCell111133113101))) = true := by
   exact adaptiveCoverCheck_succ_of_children 2 (childHH (childHL (childLH
     thetaBelowCell111133113101)))
-    (by
-      have h : (thetaBelowCell1111331131011230).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011230 h)
+    (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011230 (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011231
-        (by
-          have h : ((childLL thetaBelowCell1111331131011231)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011231) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011231)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011231) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011231)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011231) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011231)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011231) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011231)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011231)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011231)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011231)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011232
-        (by
-          have h : ((childLL thetaBelowCell1111331131011232)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011232) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011232)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011232) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011232)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011232) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011232)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011232) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011232)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011232)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011232)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011232)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011233
-        (by
-          have h : ((childLL thetaBelowCell1111331131011233)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011233) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011233)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011233) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011233)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011233) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011233)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011233) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011233)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011233)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011233)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011233)
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_cac2e3b1401d :
     adaptiveCoverCheck 4 (childHL (childLH thetaBelowCell111133113101)) = true := by
@@ -6076,41 +5741,25 @@ theorem cover_subtree_cac2e3b1401d :
     (by
       exact adaptiveCoverCheck_succ_of_children 2 (childLL (childHL (childLH
         thetaBelowCell111133113101)))
-        (by
-          have h : (thetaBelowCell1111331131011200).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011200 h)
-        (by
-          have h : (thetaBelowCell1111331131011201).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011201 h)
-        (by
-          have h : (thetaBelowCell1111331131011202).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011202 h)
-        (by
-          have h : (thetaBelowCell1111331131011203).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011203 h))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011200
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011201
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011202
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011203
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 2 (childLH (childHL (childLH
         thetaBelowCell111133113101)))
-        (by
-          have h : (thetaBelowCell1111331131011210).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011210 h)
-        (by
-          have h : (thetaBelowCell1111331131011211).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011211 h)
-        (by
-          have h : (thetaBelowCell1111331131011212).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011212 h)
-        (by
-          have h : (thetaBelowCell1111331131011213).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011213 h))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011210
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011211
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011212
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011213
+          (by gerver_kernel_decide)))
     cover_subtree_9615f1192754
     cover_subtree_1f726b3116b0
 
@@ -6120,76 +5769,44 @@ theorem cover_subtree_4f3cdd0c257d :
     thetaBelowCell111133113101)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011320
-        (by
-          have h : ((childLL thetaBelowCell1111331131011320)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011320) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011320)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011320) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011320)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011320) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011320)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011320) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011320)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011320)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011320)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011320)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011321
-        (by
-          have h : ((childLL thetaBelowCell1111331131011321)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011321) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011321)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011321) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011321)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011321) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011321)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011321) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011321)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011321)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011321)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011321)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011322
-        (by
-          have h : ((childLL thetaBelowCell1111331131011322)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011322) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011322)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011322) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011322)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011322) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011322)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011322) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011322)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011322)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011322)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011322)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011323
-        (by
-          have h : ((childLL thetaBelowCell1111331131011323)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011323) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011323)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011323) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011323)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011323) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011323)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011323) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011323)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011323)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011323)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011323)
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_8b305093aef1 :
     adaptiveCoverCheck 3 (childHH (childHH (childLH thetaBelowCell111133113101))) = true := by
@@ -6197,76 +5814,44 @@ theorem cover_subtree_8b305093aef1 :
     thetaBelowCell111133113101)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011330
-        (by
-          have h : ((childLL thetaBelowCell1111331131011330)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011330) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011330)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011330) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011330)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011330) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011330)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011330) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011330)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011330)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011330)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011330)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011331
-        (by
-          have h : ((childLL thetaBelowCell1111331131011331)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011331) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011331)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011331) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011331)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011331) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011331)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011331) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011331)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011331)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011331)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011331)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011332
-        (by
-          have h : ((childLL thetaBelowCell1111331131011332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011332) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011332) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011332) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011332)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011332) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011332)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011332)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011332)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011332)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011333
-        (by
-          have h : ((childLL thetaBelowCell1111331131011333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011333) h)
-        (by
-          have h : ((childLH thetaBelowCell1111331131011333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011333) h)
-        (by
-          have h : ((childHL thetaBelowCell1111331131011333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011333) h)
-        (by
-          have h : ((childHH thetaBelowCell1111331131011333)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011333) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL thetaBelowCell1111331131011333)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH thetaBelowCell1111331131011333)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL thetaBelowCell1111331131011333)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011333)
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_38619e7e6aac :
     adaptiveCoverCheck 4 (childHH (childLH thetaBelowCell111133113101)) = true := by
@@ -6274,33 +5859,21 @@ theorem cover_subtree_38619e7e6aac :
     (by
       exact adaptiveCoverCheck_succ_of_children 2 (childLL (childHH (childLH
         thetaBelowCell111133113101)))
-        (by
-          have h : (thetaBelowCell1111331131011300).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011300 h)
-        (by
-          have h : (thetaBelowCell1111331131011301).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011301 h)
-        (by
-          have h : (thetaBelowCell1111331131011302).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011302 h)
-        (by
-          have h : (thetaBelowCell1111331131011303).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011303 h))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011300
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011301
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011302
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011303
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 2 (childLH (childHH (childLH
         thetaBelowCell111133113101)))
-        (by
-          have h : (thetaBelowCell1111331131011310).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011310 h)
-        (by
-          have h : (thetaBelowCell1111331131011311).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011311 h)
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011310
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011311
+          (by gerver_kernel_decide))
         (by
           exact adaptiveCoverCheck_succ_of_children 1 thetaBelowCell1111331131011312
             (by
@@ -6323,10 +5896,8 @@ theorem cover_subtree_38619e7e6aac :
                 gerver_kernel_decide
               exact adaptiveCoverCheck_true_of_rejected 1 (childHH thetaBelowCell1111331131011312)
                 h))
-        (by
-          have h : (thetaBelowCell1111331131011313).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011313 h))
+        (adaptiveCoverCheck_true_of_rejected 2 thetaBelowCell1111331131011313
+          (by gerver_kernel_decide)))
     cover_subtree_4f3cdd0c257d
     cover_subtree_8b305093aef1
 
@@ -6335,48 +5906,32 @@ theorem e24KC2ThetaBelowLeaf111133113_c1_c0_c1_c1 :
   exact adaptiveCoverCheck_succ_of_children 4 (childLH thetaBelowCell111133113101)
     (by
       exact adaptiveCoverCheck_succ_of_children 3 (childLL (childLH thetaBelowCell111133113101))
-        (by
-          have h : ((childLL (childLL (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childLL (childLH
-            thetaBelowCell111133113101))) h)
-        (by
-          have h : ((childLH (childLL (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childLL (childLH
-            thetaBelowCell111133113101))) h)
-        (by
-          have h : ((childHL (childLL (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childLL (childLH
-            thetaBelowCell111133113101))) h)
-        (by
-          have h : ((childHH (childLL (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childLL (childLH
-            thetaBelowCell111133113101))) h))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLL (childLL (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLH (childLL (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHL (childLL (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHH (childLL (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 3 (childLH (childLH thetaBelowCell111133113101))
-        (by
-          have h : ((childLL (childLH (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childLH (childLH
-            thetaBelowCell111133113101))) h)
-        (by
-          have h : ((childLH (childLH (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childLH (childLH
-            thetaBelowCell111133113101))) h)
-        (by
-          have h : ((childHL (childLH (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childLH (childLH
-            thetaBelowCell111133113101))) h)
-        (by
-          have h : ((childHH (childLH (childLH thetaBelowCell111133113101)))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childLH (childLH
-            thetaBelowCell111133113101))) h))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLL (childLH (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childLH (childLH (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHL (childLH (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 (childHH (childLH (childLH
+          thetaBelowCell111133113101)))
+          (by gerver_kernel_decide)))
     cover_subtree_cac2e3b1401d
     cover_subtree_38619e7e6aac
 
@@ -6410,254 +5965,162 @@ open CertificateCells3846b81fdf
 theorem cover_subtree_c9cdbb673d76 :
     adaptiveCoverCheck 3 thetaAboveCell0000220021003002 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003002
-    (by
-      have h : ((childLL thetaAboveCell0000220021003002)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003002) h)
-    (by
-      have h : ((childLH thetaAboveCell0000220021003002)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003002) h)
+    (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003002)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003002)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003002)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003002)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003002)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003002)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003002)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003002)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003002)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003002)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003002)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003002))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003002)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003002))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_0d25773c4d7a :
     adaptiveCoverCheck 3 thetaAboveCell0000220021003003 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003003
-    (by
-      have h : ((childLL thetaAboveCell0000220021003003)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003003) h)
-    (by
-      have h : ((childLH thetaAboveCell0000220021003003)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003003) h)
+    (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003003)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003003)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003003)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003003)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003003)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003003)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003003)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003003)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003003)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003003)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003003)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003003))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003003)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003003))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_d91230c1595a :
     adaptiveCoverCheck 4 (childLL (childLL (childHH thetaAboveCell000022002100))) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childLL (childLL (childHH
     thetaAboveCell000022002100)))
-    (by
-      have h : (thetaAboveCell0000220021003000).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003000 h)
-    (by
-      have h : (thetaAboveCell0000220021003001).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003001 h)
+    (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003000 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003001 (by gerver_kernel_decide))
     cover_subtree_c9cdbb673d76
     cover_subtree_0d25773c4d7a
 
 theorem cover_subtree_3b00f6acc230 :
     adaptiveCoverCheck 3 thetaAboveCell0000220021003012 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003012
-    (by
-      have h : ((childLL thetaAboveCell0000220021003012)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003012) h)
-    (by
-      have h : ((childLH thetaAboveCell0000220021003012)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003012) h)
+    (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003012)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003012)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003012)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003012)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003012)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003012)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003012)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003012)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003012)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003012)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003012)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003012))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003012)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003012))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_7ad163274380 :
     adaptiveCoverCheck 3 thetaAboveCell0000220021003013 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003013
-    (by
-      have h : ((childLL thetaAboveCell0000220021003013)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003013) h)
-    (by
-      have h : ((childLH thetaAboveCell0000220021003013)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003013) h)
+    (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003013)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003013)
+      (by gerver_kernel_decide))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003013)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003013)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003013)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003013)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003013)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003013)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003013)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003013)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003013)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003013))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003013)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003013))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_5685dda3095f :
     adaptiveCoverCheck 4 (childLH (childLL (childHH thetaAboveCell000022002100))) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childLH (childLL (childHH
     thetaAboveCell000022002100)))
-    (by
-      have h : (thetaAboveCell0000220021003010).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003010 h)
-    (by
-      have h : (thetaAboveCell0000220021003011).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003011 h)
+    (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003010 (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003011 (by gerver_kernel_decide))
     cover_subtree_3b00f6acc230
     cover_subtree_7ad163274380
 
@@ -6666,184 +6129,120 @@ theorem cover_subtree_f7f8133fac9a :
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003020
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLL thetaAboveCell0000220021003020)
-        (by
-          have h : ((childLL (childLL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childLH (childLL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHL (childLL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHH (childLL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
-            thetaAboveCell0000220021003020)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLH thetaAboveCell0000220021003020)
-        (by
-          have h : ((childLL (childLH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childLH (childLH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHL (childLH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHH (childLH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
-            thetaAboveCell0000220021003020)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003020)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003020)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003020)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003020)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003020))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003020)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003020))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_34eb89665f6e :
     adaptiveCoverCheck 3 thetaAboveCell0000220021003021 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003021
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLL thetaAboveCell0000220021003021)
-        (by
-          have h : ((childLL (childLL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childLH (childLL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHL (childLL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHH (childLL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
-            thetaAboveCell0000220021003021)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLH thetaAboveCell0000220021003021)
-        (by
-          have h : ((childLL (childLH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childLH (childLH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHL (childLH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHH (childLH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
-            thetaAboveCell0000220021003021)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003021)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003021)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003021)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003021)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003021))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003021)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003021))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_854759339591 :
     adaptiveCoverCheck 4 (childHL (childLL (childHH thetaAboveCell000022002100))) = true := by
@@ -6853,224 +6252,144 @@ theorem cover_subtree_854759339591 :
     cover_subtree_34eb89665f6e
     (by
       exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003022
-        (by
-          have h : ((childLL thetaAboveCell0000220021003022)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003022) h)
-        (by
-          have h : ((childLH thetaAboveCell0000220021003022)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003022) h)
-        (by
-          have h : ((childHL thetaAboveCell0000220021003022)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003022) h)
-        (by
-          have h : ((childHH thetaAboveCell0000220021003022)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003022) h))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003022)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003022)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003022)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003022)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003023
-        (by
-          have h : ((childLL thetaAboveCell0000220021003023)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003023) h)
-        (by
-          have h : ((childLH thetaAboveCell0000220021003023)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003023) h)
-        (by
-          have h : ((childHL thetaAboveCell0000220021003023)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003023) h)
-        (by
-          have h : ((childHH thetaAboveCell0000220021003023)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003023) h))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003023)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003023)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003023)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003023)
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_a49deaaa8f12 :
     adaptiveCoverCheck 3 thetaAboveCell0000220021003030 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003030
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLL thetaAboveCell0000220021003030)
-        (by
-          have h : ((childLL (childLL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childLH (childLL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHL (childLL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHH (childLL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
-            thetaAboveCell0000220021003030)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLH thetaAboveCell0000220021003030)
-        (by
-          have h : ((childLL (childLH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childLH (childLH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHL (childLH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHH (childLH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
-            thetaAboveCell0000220021003030)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003030)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003030)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003030)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003030)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003030))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003030)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003030))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_2236023309b5 :
     adaptiveCoverCheck 3 thetaAboveCell0000220021003031 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003031
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLL thetaAboveCell0000220021003031)
-        (by
-          have h : ((childLL (childLL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childLH (childLL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHL (childLL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHH (childLL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
-            thetaAboveCell0000220021003031)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childLH thetaAboveCell0000220021003031)
-        (by
-          have h : ((childLL (childLH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childLH (childLH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHL (childLH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHH (childLH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
-            thetaAboveCell0000220021003031)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childLH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childLH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childLH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childLH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHL thetaAboveCell0000220021003031)
-        (by
-          have h : ((childLL (childHL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childLH (childHL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHL (childHL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHH (childHL thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
-            thetaAboveCell0000220021003031)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHL
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 1 (childHH thetaAboveCell0000220021003031)
-        (by
-          have h : ((childLL (childHH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childLH (childHH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHL (childHH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
-            thetaAboveCell0000220021003031)) h)
-        (by
-          have h : ((childHH (childHH thetaAboveCell0000220021003031))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
-            thetaAboveCell0000220021003031)) h))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLL (childHH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childLH (childHH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHL (childHH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 1 (childHH (childHH
+          thetaAboveCell0000220021003031))
+          (by gerver_kernel_decide)))
 
 theorem cover_subtree_2c168101607b :
     adaptiveCoverCheck 4 (childHH (childLL (childHH thetaAboveCell000022002100))) = true := by
@@ -7080,40 +6399,24 @@ theorem cover_subtree_2c168101607b :
     cover_subtree_2236023309b5
     (by
       exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003032
-        (by
-          have h : ((childLL thetaAboveCell0000220021003032)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003032) h)
-        (by
-          have h : ((childLH thetaAboveCell0000220021003032)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003032) h)
-        (by
-          have h : ((childHL thetaAboveCell0000220021003032)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003032) h)
-        (by
-          have h : ((childHH thetaAboveCell0000220021003032)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003032) h))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003032)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003032)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003032)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003032)
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 2 thetaAboveCell0000220021003033
-        (by
-          have h : ((childLL thetaAboveCell0000220021003033)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003033) h)
-        (by
-          have h : ((childLH thetaAboveCell0000220021003033)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003033) h)
-        (by
-          have h : ((childHL thetaAboveCell0000220021003033)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003033) h)
-        (by
-          have h : ((childHH thetaAboveCell0000220021003033)).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003033) h))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLL thetaAboveCell0000220021003033)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childLH thetaAboveCell0000220021003033)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHL thetaAboveCell0000220021003033)
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 2 (childHH thetaAboveCell0000220021003033)
+          (by gerver_kernel_decide)))
 
 theorem e24KC2ThetaAboveLeaf0000220021_c0_c0_c3_c0 :
     adaptiveCoverCheck 5 (childLL (childHH thetaAboveCell000022002100)) = true := by
@@ -7155,56 +6458,36 @@ theorem e24KC2ThetaAboveLeaf0000220021_c1_c2 :
   exact adaptiveCoverCheck_succ_of_children 6 thetaAboveCell000022002112
     (by
       exact adaptiveCoverCheck_succ_of_children 5 (childLL thetaAboveCell000022002112)
-        (by
-          have h : ((childLL (childLL thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childLL (childLL
-            thetaAboveCell000022002112)) h)
-        (by
-          have h : ((childLH (childLL thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childLH (childLL
-            thetaAboveCell000022002112)) h)
-        (by
-          have h : ((childHL (childLL thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childHL (childLL
-            thetaAboveCell000022002112)) h)
-        (by
-          have h : ((childHH (childLL thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childHH (childLL
-            thetaAboveCell000022002112)) h))
+        (adaptiveCoverCheck_true_of_rejected 5 (childLL (childLL
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 5 (childLH (childLL
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 5 (childHL (childLL
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 5 (childHH (childLL
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 5 (childLH thetaAboveCell000022002112)
-        (by
-          have h : ((childLL (childLH thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childLL (childLH
-            thetaAboveCell000022002112)) h)
-        (by
-          have h : ((childLH (childLH thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childLH (childLH
-            thetaAboveCell000022002112)) h)
-        (by
-          have h : ((childHL (childLH thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childHL (childLH
-            thetaAboveCell000022002112)) h)
-        (by
-          have h : ((childHH (childLH thetaAboveCell000022002112))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 5 (childHH (childLH
-            thetaAboveCell000022002112)) h))
-    (by
-      have h : ((childHL thetaAboveCell000022002112)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 6 (childHL thetaAboveCell000022002112) h)
-    (by
-      have h : ((childHH thetaAboveCell000022002112)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 6 (childHH thetaAboveCell000022002112) h)
+        (adaptiveCoverCheck_true_of_rejected 5 (childLL (childLH
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 5 (childLH (childLH
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 5 (childHL (childLH
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 5 (childHH (childLH
+          thetaAboveCell000022002112))
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 6 (childHL thetaAboveCell000022002112)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 6 (childHH thetaAboveCell000022002112)
+      (by gerver_kernel_decide))
 
 end PartE
 end GerverSofa
@@ -7239,51 +6522,31 @@ theorem e24KC2ThetaAboveLeaf0000220021_c0_c0_c3_c2 :
     (by
       exact adaptiveCoverCheck_succ_of_children 3 (childLL (childHL (childHH
         thetaAboveCell000022002100)))
-        (by
-          have h : (thetaAboveCell0000220021003200).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003200 h)
-        (by
-          have h : (thetaAboveCell0000220021003201).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003201 h)
-        (by
-          have h : (thetaAboveCell0000220021003202).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003202 h)
-        (by
-          have h : (thetaAboveCell0000220021003203).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003203 h))
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003200
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003201
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003202
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003203
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 3 (childLH (childHL (childHH
         thetaAboveCell000022002100)))
-        (by
-          have h : (thetaAboveCell0000220021003210).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003210 h)
-        (by
-          have h : (thetaAboveCell0000220021003211).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003211 h)
-        (by
-          have h : (thetaAboveCell0000220021003212).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003212 h)
-        (by
-          have h : (thetaAboveCell0000220021003213).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003213 h))
-    (by
-      have h : ((childHL (childHL (childHH thetaAboveCell000022002100)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 4 (childHL (childHL (childHH
-        thetaAboveCell000022002100))) h)
-    (by
-      have h : ((childHH (childHL (childHH thetaAboveCell000022002100)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 4 (childHH (childHL (childHH
-        thetaAboveCell000022002100))) h)
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003210
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003211
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003212
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 3 thetaAboveCell0000220021003213
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 4 (childHL (childHL (childHH
+      thetaAboveCell000022002100)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 4 (childHH (childHL (childHH
+      thetaAboveCell000022002100)))
+      (by gerver_kernel_decide))
 
 end PartE
 end GerverSofa
@@ -7317,56 +6580,36 @@ theorem e24KC2ThetaBelowLeaf111133113_c1_c1_c3 :
   exact adaptiveCoverCheck_succ_of_children 5 thetaBelowCell111133113113
     (by
       exact adaptiveCoverCheck_succ_of_children 4 (childLL thetaBelowCell111133113113)
-        (by
-          have h : ((childLL (childLL thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childLL (childLL
-            thetaBelowCell111133113113)) h)
-        (by
-          have h : ((childLH (childLL thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childLH (childLL
-            thetaBelowCell111133113113)) h)
-        (by
-          have h : ((childHL (childLL thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childHL (childLL
-            thetaBelowCell111133113113)) h)
-        (by
-          have h : ((childHH (childLL thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childHH (childLL
-            thetaBelowCell111133113113)) h))
+        (adaptiveCoverCheck_true_of_rejected 4 (childLL (childLL
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 4 (childLH (childLL
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 4 (childHL (childLL
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 4 (childHH (childLL
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide)))
     (by
       exact adaptiveCoverCheck_succ_of_children 4 (childLH thetaBelowCell111133113113)
-        (by
-          have h : ((childLL (childLH thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childLL (childLH
-            thetaBelowCell111133113113)) h)
-        (by
-          have h : ((childLH (childLH thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childLH (childLH
-            thetaBelowCell111133113113)) h)
-        (by
-          have h : ((childHL (childLH thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childHL (childLH
-            thetaBelowCell111133113113)) h)
-        (by
-          have h : ((childHH (childLH thetaBelowCell111133113113))).rejected = true := by
-            gerver_kernel_decide
-          exact adaptiveCoverCheck_true_of_rejected 4 (childHH (childLH
-            thetaBelowCell111133113113)) h))
-    (by
-      have h : ((childHL thetaBelowCell111133113113)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 5 (childHL thetaBelowCell111133113113) h)
-    (by
-      have h : ((childHH thetaBelowCell111133113113)).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 5 (childHH thetaBelowCell111133113113) h)
+        (adaptiveCoverCheck_true_of_rejected 4 (childLL (childLH
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 4 (childLH (childLH
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 4 (childHL (childLH
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide))
+        (adaptiveCoverCheck_true_of_rejected 4 (childHH (childLH
+          thetaBelowCell111133113113))
+          (by gerver_kernel_decide)))
+    (adaptiveCoverCheck_true_of_rejected 5 (childHL thetaBelowCell111133113113)
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 5 (childHH thetaBelowCell111133113113)
+      (by gerver_kernel_decide))
 
 end PartE
 end GerverSofa
@@ -7398,26 +6641,18 @@ open CertificateCells61d6915992
 theorem e24KC2ThetaBelowLeaf111133113_c1_c1_c1_c3_c2 :
     adaptiveCoverCheck 4 (childHL (childHH thetaBelowCell111133113111)) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childHL (childHH thetaBelowCell111133113111))
-    (by
-      have h : ((childLL (childHL (childHH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childHL (childHH
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childLH (childHL (childHH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childHL (childHH
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childHL (childHL (childHH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childHL (childHH
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childHH (childHL (childHH thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childHL (childHH
-        thetaBelowCell111133113111))) h)
+    (adaptiveCoverCheck_true_of_rejected 3 (childLL (childHL (childHH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childLH (childHL (childHH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childHL (childHL (childHH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childHH (childHL (childHH
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
 
 end PartE
 end GerverSofa
@@ -7449,26 +6684,18 @@ open CertificateCells49a6e2db55
 theorem e24KC2ThetaBelowLeaf111133113_c1_c1_c1_c2_c3 :
     adaptiveCoverCheck 4 (childHH (childHL thetaBelowCell111133113111)) = true := by
   exact adaptiveCoverCheck_succ_of_children 3 (childHH (childHL thetaBelowCell111133113111))
-    (by
-      have h : ((childLL (childHH (childHL thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLL (childHH (childHL
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childLH (childHH (childHL thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childLH (childHH (childHL
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childHL (childHH (childHL thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childHL (childHH (childHL
-        thetaBelowCell111133113111))) h)
-    (by
-      have h : ((childHH (childHH (childHL thetaBelowCell111133113111)))).rejected = true := by
-        gerver_kernel_decide
-      exact adaptiveCoverCheck_true_of_rejected 3 (childHH (childHH (childHL
-        thetaBelowCell111133113111))) h)
+    (adaptiveCoverCheck_true_of_rejected 3 (childLL (childHH (childHL
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childLH (childHH (childHL
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childHL (childHH (childHL
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
+    (adaptiveCoverCheck_true_of_rejected 3 (childHH (childHH (childHL
+      thetaBelowCell111133113111)))
+      (by gerver_kernel_decide))
 
 end PartE
 end GerverSofa

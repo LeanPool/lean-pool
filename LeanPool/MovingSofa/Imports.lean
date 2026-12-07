@@ -10,6 +10,7 @@ public import LeanPool.MovingSofa
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development001
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development002
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development003
+public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateGrid
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateInputs
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateReplay
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.CapAreaCertificate

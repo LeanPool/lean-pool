@@ -7,6 +7,7 @@ module
 
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateInputs
 import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateReplay
+import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateGrid
 import Mathlib.Tactic.NormNum
 
 /-!
@@ -92,6 +93,14 @@ private theorem replayLower_eq : replayLower = capLower := by
     rfl)
 
 attribute [local instance 1100] decideMagnitudeBlock
+
+@[instance_reducible] private def decideGridBlock (start length : ℕ) (expected : ℤ) :
+    Decidable (blockSum capLower start length = expected) :=
+  decidable_of_iff (AreaGrid.capBlock start length = expected) (by
+    rw [AreaGrid.capBlock_eq, AreaReplay.capBlockMagnitudes_eq, AreaReplay.capBlock_eq]
+    rfl)
+
+attribute [local instance 1200] decideGridBlock
 
 private theorem capBlock0 : blockSum capLower 0 64 = -333692128541 := by
   decide +kernel
