@@ -33,14 +33,18 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
 
 /-- **Assertion A1**: `cosAll` encloses `c_1, …, c_38`. -/
 theorem cosAll_encl : EnclFrom SandierSerfaty.Calibration.coeff 1 cosAll := by
-  have h12 := enclFrom_append cosB1_encl (by rw [show 1 + cosB1.length = 2 from rfl]; exact
-    cosB2_encl)
-  have h3 := enclFrom_append h12 (by rw [show 1 + (cosB1 ++ cosB2).length = 11 from rfl]; exact
-    cosB3_encl)
-  have h4 := enclFrom_append h3 (by rw [show 1 + (cosB1 ++ cosB2 ++ cosB3).length = 20 from rfl];
+  have h12 := enclFrom_append cosB1_encl (by
+    rw [show 1 + cosB1.length = 2 from rfl]
+    exact cosB2_encl)
+  have h3 := enclFrom_append h12 (by
+    rw [show 1 + (cosB1 ++ cosB2).length = 11 from rfl]
+    exact cosB3_encl)
+  have h4 := enclFrom_append h3 (by
+    rw [show 1 + (cosB1 ++ cosB2 ++ cosB3).length = 20 from rfl]
     exact cosB4_encl)
-  exact enclFrom_append h4
-    (by rw [show 1 + (cosB1 ++ cosB2 ++ cosB3 ++ cosB4).length = 29 from rfl]; exact cosB5_encl)
+  exact enclFrom_append h4 (by
+    rw [show 1 + (cosB1 ++ cosB2 ++ cosB3 ++ cosB4).length = 29 from rfl]
+    exact cosB5_encl)
 
 theorem c1_ok : absLtOneB (cosB1.headD default) = true := by
   decide +kernel
