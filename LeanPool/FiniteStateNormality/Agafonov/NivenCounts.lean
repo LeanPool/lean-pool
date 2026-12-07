@@ -121,7 +121,7 @@ theorem IsWeightedBorelNormal.isWeightedNormal {b : ℕ} {α : LetterDistributio
     subst w
     exact weighted_empty_frequency α x
 
-/-- Borel's all-phase statement gives aligned blocks with the Section 1 normalization. -/
+/-- Borel's all-phase statement gives aligned blocks with the Section 2 normalization. -/
 theorem IsWeightedBorelNormal.isWeightedBlockingNormal {b : ℕ}
     {α : LetterDistribution b} {x : ℕ → Fin b} (hx : IsWeightedBorelNormal α x) :
     IsWeightedBlockingNormal α x := by

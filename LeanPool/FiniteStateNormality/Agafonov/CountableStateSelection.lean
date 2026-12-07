@@ -33,7 +33,7 @@ simply `α`-normal unless `α(0) = 1`.
 * `sel_selectedResiduals`: all selected words of `sel` are right-equivalent, so the selection
   language has a single selected residual class;
 * `countable_selector_counterexample`: the counterexample itself;
-* `finiteSelectedResiduals_iff`: the representation used in Section 5. A selection language has
+* `finiteSelectedResiduals_iff`: the representation in Proposition 6.1. A selection language has
   finitely many selected residual classes exactly when some selector with a countable state type
   and a finite set of accepting states recognizes it (the canonical one is the residual-class
   automaton `Agafonov.residualSelector` of `Agafonov.ResidualClasses`).
@@ -349,7 +349,7 @@ theorem countable_selector_counterexample (α : LetterDistribution 2) (hα : α.
     forced_infiniteOutput z, forced_produces z, zero_not_simply α hα⟩
 
 
-/-! ## The representation in Section 5 -/
+/-! ## The representation in Proposition 6.1 -/
 
 section Representation
 variable {β : Type}
@@ -384,7 +384,7 @@ theorem finiteSelectedResiduals_of_accepting {Q : Type} (M : Selector β Q) (F :
         by simp [pick, dite_eq_left hex]⟩
     · exact rightEquivalent_of_run_eq M F (Classical.choose_spec hex).symm
 
-/-- **Section 5, representation.** Finitely many selected residual classes is the same as
+/-- **Huang and Mayordomo, Proposition 6.1.** Finitely many selected residual classes is the same as
 recognition by a selector with a countable state type and finitely many accepting states. -/
 theorem finiteSelectedResiduals_iff [Countable β] (S : List β → Prop) :
     FiniteSelectedResiduals S ↔
