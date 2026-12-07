@@ -18,7 +18,8 @@ classification:
 sources:
 - title: Conditional thermal phase odds in a compensated Ising model
   id: https://github.com/VanGogh7777/c183-lean/tree/e47149835e5889e89fb59ac812dbdcf1567619f6
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c183-lean
   id: https://github.com/VanGogh7777/c183-lean

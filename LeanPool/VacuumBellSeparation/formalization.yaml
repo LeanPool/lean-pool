@@ -21,7 +21,8 @@ sources:
 - title: The vacuum Bell correlation of the massive free scalar field attains the
     classical bound for bounded regions beyond a finite separation
   id: https://github.com/physical-superintelligence/oqp-batch-2026/tree/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp12-vacuum-bell-correlations
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: physical-superintelligence/oqp-batch-2026
   id: https://github.com/physical-superintelligence/oqp-batch-2026

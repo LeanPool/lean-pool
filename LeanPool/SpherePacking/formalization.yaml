@@ -20,9 +20,8 @@ classification:
 sources:
 - title: Ten Advances in Mathematics and Theoretical Computer Science
   id: https://github.com/openai/ten-proofs/tree/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6
-  relationship: formalizes
-  authors:
-  - OpenAI
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: openai/ten-proofs
   id: https://github.com/openai/ten-proofs

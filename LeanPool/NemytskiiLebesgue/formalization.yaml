@@ -27,7 +27,8 @@ classification:
 sources:
 - title: Nemytskii operators on Lebesgue spaces
   id: https://github.com/madvorak/nemytskii-lebesgue/tree/d276c27a1e3ebbd9eb09f25243b5e9808ca168d7
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: madvorak/nemytskii-lebesgue
   id: https://github.com/madvorak/nemytskii-lebesgue

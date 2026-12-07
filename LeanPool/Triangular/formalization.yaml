@@ -20,7 +20,8 @@ classification:
 sources:
 - title: The symmetric triangular Hilbert form
   id: https://github.com/roos-j/lean-triangular/tree/9edcdf82f32466c0275ba6d67f5b37876c23ed0c
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: roos-j/lean-triangular
   id: https://github.com/roos-j/lean-triangular

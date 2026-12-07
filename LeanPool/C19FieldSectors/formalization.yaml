@@ -20,9 +20,8 @@ classification:
 sources:
 - title: Lean Einstein Derivation, Stage 2
   id: https://github.com/gpartin/LeanEinsteinDerivation/tree/e30a7ca6ec72e5f1f3bb55879993af4def112fe8
-  relationship: formalizes
-  authors:
-  - G. D. Partin
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: gpartin/LeanEinsteinDerivation
   id: https://github.com/gpartin/LeanEinsteinDerivation

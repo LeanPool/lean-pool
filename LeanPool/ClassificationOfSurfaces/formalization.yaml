@@ -18,7 +18,8 @@ classification:
 sources:
 - title: Classification of Compact Surfaces
   id: https://github.com/mccorvie/classification-of-surfaces/tree/master/ClassificationOfSurfaces
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: mccorvie/classification-of-surfaces
   id: https://github.com/mccorvie/classification-of-surfaces

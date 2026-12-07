@@ -24,7 +24,8 @@ classification:
 sources:
 - title: Gradient-only acceleration for generalized-smooth convex optimization
   id: https://github.com/k3nfalt/longtails/tree/269cbc764dd36851fd0b64f2f950f329ee127de4
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: k3nfalt/longtails
   id: https://github.com/k3nfalt/longtails

@@ -8,6 +8,7 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft7Validator
@@ -50,11 +51,28 @@ def _project_files(root: Path) -> Iterator[tuple[Path, dict[str, Any]]]:
         yield directory / FILENAME, card
 
 
+def _same_repository(location: str, repository: str) -> bool:
+    parsed = urlsplit(location)
+    if parsed.hostname not in {
+        "github.com",
+        "www.github.com",
+        "raw.githubusercontent.com",
+    }:
+        return False
+    owner_and_name = "/".join(parsed.path.strip("/").split("/")[:2])
+    return owner_and_name.casefold().removesuffix(".git") == repository.casefold()
+
+
 def _source(card: dict[str, Any]) -> tuple[dict[str, Any], str]:
     """Separate a mathematical citation from the imported repository."""
     source = card["source"]
     repository = f"https://github.com/{source['github_repo']}"
     location = source.get("url")
+    upstream_location = (
+        location
+        if location and _same_repository(location, source["github_repo"])
+        else None
+    )
     citation = next(
         (
             str(value)
@@ -63,7 +81,7 @@ def _source(card: dict[str, Any]) -> tuple[dict[str, Any], str]:
                 f"https://arxiv.org/abs/{source['arxiv']}"
                 if source.get("arxiv")
                 else None,
-                location if location and location.rstrip("/") != repository else None,
+                location if not upstream_location else None,
             )
             if value
         ),
@@ -76,7 +94,7 @@ def _source(card: dict[str, Any]) -> tuple[dict[str, Any], str]:
             evidence["authors"] = source["authors"]
     else:
         evidence.update(
-            id=repository,
+            id=upstream_location or repository,
             relationship="other",
             note="The Lean Pool card cites the upstream formalization.",
         )

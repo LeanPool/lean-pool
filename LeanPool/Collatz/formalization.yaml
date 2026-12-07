@@ -21,7 +21,8 @@ classification:
 sources:
 - title: Collatz conjecture in Lean
   id: https://github.com/visvirial/collatz-conjecture-lean/tree/3c1111c48a069f8b1278d4834d6a1bde261660b1
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: visvirial/collatz-conjecture-lean
   id: https://github.com/visvirial/collatz-conjecture-lean

@@ -17,7 +17,8 @@ classification:
 sources:
 - title: Characterizations of Besov, Triebel–Lizorkin and Sobolev spaces
   id: https://github.com/mario-ullrich/Lean-FunctionSpaces/blob/d8b2b349567adb7ad049d517dec50bff4165e606/README.md
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: mario-ullrich/Lean-FunctionSpaces
   id: https://github.com/mario-ullrich/Lean-FunctionSpaces

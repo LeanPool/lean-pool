@@ -16,7 +16,8 @@ classification:
 sources:
 - title: Weighted Horn core bounds, direct Lean development
   id: https://github.com/lockwo/lean-pool/tree/6b48b5f93366c7528bd1bc679341d9c953d1f412/LeanPool/WeightedHornCores
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: lockwo/lean-pool
   id: https://github.com/lockwo/lean-pool

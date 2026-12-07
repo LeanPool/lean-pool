@@ -18,7 +18,8 @@ classification:
 sources:
 - title: Connected cographs with distance eigenvalues just below −2
   id: https://github.com/Horace-Maxwell/ai4math-results/blob/a104be9c0d4aaeeea65f6f62fed064525180a939/papers/cograph-distance/note.pdf
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: Horace-Maxwell/ai4math-results
   id: https://github.com/Horace-Maxwell/ai4math-results

@@ -16,7 +16,8 @@ classification:
 sources:
 - title: Single-site identification of Bose–Hubbard graphs
   id: https://github.com/VanGogh7777/c143-lean/tree/26610183db02222e9c56f2bcf24800b1c2e203b5
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c143-lean
   id: https://github.com/VanGogh7777/c143-lean

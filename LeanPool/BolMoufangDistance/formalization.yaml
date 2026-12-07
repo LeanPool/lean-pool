@@ -17,7 +17,8 @@ classification:
 sources:
 - title: Table distances for Bol and Moufang loops
   id: https://github.com/TaifengYi/Bol-loops-are-not-quadratic/blob/12fb717a2e8781e420aae4b922775b3fb3872cc8/manuscript/bol-moufang-distance.pdf
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: TaifengYi/Bol-loops-are-not-quadratic
   id: https://github.com/TaifengYi/Bol-loops-are-not-quadratic

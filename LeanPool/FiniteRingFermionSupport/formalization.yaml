@@ -17,7 +17,8 @@ sources:
 - title: 'Strict support constraints on quantum equilibrium: fermionic interpolation
     and spin-chain witnesses'
   id: https://github.com/VanGogh7777/c174-lean/tree/a8657acc5f2738ffde8c8118110458baa762892c
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c174-lean
   id: https://github.com/VanGogh7777/c174-lean

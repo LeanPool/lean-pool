@@ -24,7 +24,8 @@ classification:
 sources:
 - title: NF proves not-WPP, source-complete Lean formalization
   id: https://github.com/elliotglazer/nf-not-wpp/tree/fa58a7a895a73422042e167391c78e9149979913
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: elliotglazer/nf-not-wpp
   id: https://github.com/elliotglazer/nf-not-wpp

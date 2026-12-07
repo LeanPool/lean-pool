@@ -17,7 +17,8 @@ classification:
 sources:
 - title: Exact identification and weak-nonlinearity limits of a thermal network coordinate
   id: https://github.com/VanGogh7777/c173-lean/tree/bea8a3daae28c0f1068848636218dcfa651613de
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c173-lean
   id: https://github.com/VanGogh7777/c173-lean

@@ -16,7 +16,8 @@ classification:
 sources:
 - title: Weil Bounds Toolkit
   id: https://github.com/charliedorsey/weil-bounds-toolkit/tree/7adcd23667b063ae54cc0e8707c89ce259e8fd31
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: charliedorsey/weil-bounds-toolkit
   id: https://github.com/charliedorsey/weil-bounds-toolkit

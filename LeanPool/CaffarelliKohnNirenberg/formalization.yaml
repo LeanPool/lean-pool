@@ -22,7 +22,8 @@ classification:
 sources:
 - title: Caffarelli–Kohn–Nirenberg partial regularity
   id: https://github.com/scottnarmstrong/CaffarelliKohnNirenberg/tree/381d658ead0f03a18361965cc0427ce3fa5844ab
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: scottnarmstrong/CaffarelliKohnNirenberg
   id: https://github.com/scottnarmstrong/CaffarelliKohnNirenberg

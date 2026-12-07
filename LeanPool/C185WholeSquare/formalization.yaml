@@ -15,7 +15,8 @@ classification:
 sources:
 - title: Poisson experiments for complete turn surveys on random squares
   id: https://github.com/VanGogh7777/c185-lean/tree/30ab4427f9ea7f0d2e9d6b26392889158d3de9e2
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c185-lean
   id: https://github.com/VanGogh7777/c185-lean

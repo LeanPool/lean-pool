@@ -20,7 +20,8 @@ classification:
 sources:
 - title: Finite-state Turing machines for Goldbach and Brocard
   id: https://github.com/google-deepmind/cryptids/tree/481f4e3e39907304dbcad33e508bf21d80c6d5a6
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: google-deepmind/cryptids
   id: https://github.com/google-deepmind/cryptids

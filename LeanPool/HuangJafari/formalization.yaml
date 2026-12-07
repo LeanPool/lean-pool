@@ -19,7 +19,8 @@ classification:
 sources:
 - title: On Flat Rectangular Numerical Semigroup Algebras
   id: https://github.com/linh-math-proofs/huang-jafari-semigroup-algebras/tree/e82d75ac598e79a87066cff8388bbb646c4d47af
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: linh-math-proofs/huang-jafari-semigroup-algebras
   id: https://github.com/linh-math-proofs/huang-jafari-semigroup-algebras

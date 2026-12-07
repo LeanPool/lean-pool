@@ -25,9 +25,8 @@ classification:
 sources:
 - title: Lean LFM-to-Dirac Derivation
   id: https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
-  relationship: formalizes
-  authors:
-  - G. D. Partin
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: gpartin/LeanDiracDerivation
   id: https://github.com/gpartin/LeanDiracDerivation

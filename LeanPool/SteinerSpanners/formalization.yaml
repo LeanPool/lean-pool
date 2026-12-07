@@ -20,7 +20,8 @@ classification:
 sources:
 - title: Constant-Stretch High-Dimensional Spanners Require Polynomial Overhead
   id: https://github.com/goranzuzic/high-dimensional-steiner-spanners/tree/e75290d4a81dc898469a71414edf5bee43dc1b02
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: goranzuzic/high-dimensional-steiner-spanners
   id: https://github.com/goranzuzic/high-dimensional-steiner-spanners

@@ -16,9 +16,8 @@ classification:
 sources:
 - title: Optimal mean comparisons in ordinary Shellsort
   id: https://github.com/EternalYMZ/Optimal-mean-comparisons-in-Shellsort/tree/b173885b5e49fb74afd4eed879729a35ada4a053
-  relationship: formalizes
-  authors:
-  - Miaozhen Yu
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: EternalYMZ/Optimal-mean-comparisons-in-Shellsort
   id: https://github.com/EternalYMZ/Optimal-mean-comparisons-in-Shellsort

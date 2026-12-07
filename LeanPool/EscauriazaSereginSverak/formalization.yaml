@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Escauriaza–Seregin–Šverák and Ladyzhenskaya–Prodi–Serrin regularity
   id: https://github.com/scottnarmstrong/EscauriazaSereginSverak/tree/ae1a0e46086b9b16179dea76b41da10b01845151
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: scottnarmstrong/EscauriazaSereginSverak
   id: https://github.com/scottnarmstrong/EscauriazaSereginSverak

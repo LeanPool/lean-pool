@@ -18,9 +18,8 @@ classification:
 sources:
 - title: Graham's bounds for list scheduling and LPT on identical machines
   id: https://github.com/JD-Jones-ASES/graham-lpt-lean/tree/c8ed035b407cc554faf4b68df0cf3edc70058977
-  relationship: formalizes
-  authors:
-  - JD Jones
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: JD-Jones-ASES/graham-lpt-lean
   id: https://github.com/JD-Jones-ASES/graham-lpt-lean

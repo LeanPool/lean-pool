@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Exact square, dual and rectangular matrix multiplication exponents
   id: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: openai/math
   id: https://github.com/openai/math

@@ -22,9 +22,8 @@ classification:
 sources:
 - title: 'HopfProblem: formalization of Alpöge''s six-sphere construction'
   id: https://github.com/plby/HopfProblem/tree/9ac8a456b526527837d7082ff775213ca8bc9809
-  relationship: formalizes
-  authors:
-  - Boris Alexeev
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: plby/HopfProblem
   id: https://github.com/plby/HopfProblem

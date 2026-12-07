@@ -18,7 +18,8 @@ classification:
 sources:
 - title: Lean formalization of the Database of Ring Theory
   id: https://github.com/vlad902/dart-lean/tree/be40392522f12b0c85a61f5eaa5fc7a464c410dd
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: vlad902/dart-lean
   id: https://github.com/vlad902/dart-lean

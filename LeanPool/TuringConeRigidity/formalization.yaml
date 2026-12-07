@@ -19,9 +19,8 @@ classification:
 sources:
 - title: Pairwise rigidity of principal Turing cones
   id: https://github.com/bjoernkjoshanssen/tt-auto/tree/99621af8867a5d272b16eb1454a15f59fb43e9ea
-  relationship: formalizes
-  authors:
-  - Bjørn Kjos-Hanssen
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: bjoernkjoshanssen/tt-auto
   id: https://github.com/bjoernkjoshanssen/tt-auto

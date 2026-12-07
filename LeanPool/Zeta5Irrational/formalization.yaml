@@ -22,7 +22,8 @@ classification:
 sources:
 - title: Zeta5 formalization of Aabir Fauzan's zeta(5) is irrational
   id: https://github.com/mo271/Zeta5/tree/f19a1960609f7d38e7b63fd2acb05e6f60a7b741
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: mo271/Zeta5
   id: https://github.com/mo271/Zeta5

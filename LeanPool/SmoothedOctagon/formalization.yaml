@@ -20,7 +20,8 @@ classification:
 sources:
 - title: The Reinhardt conjecture, formalized in Lean 4
   id: https://github.com/vltanh/lean4-smoothed-octagon/tree/af448b5312461133ff60bb3e1c2834e09fda7161
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: vltanh/lean4-smoothed-octagon
   id: https://github.com/vltanh/lean4-smoothed-octagon

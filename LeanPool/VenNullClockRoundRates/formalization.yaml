@@ -20,7 +20,8 @@ classification:
 sources:
 - title: Matching masking rates for two-layer scans on normalized round area
   id: https://github.com/VanGogh7777/c196-lean/blob/4f45e33dc5376b362e13601adee77a0a76358387/paper/C196_v0.3.pdf
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c196-lean
   id: https://github.com/VanGogh7777/c196-lean

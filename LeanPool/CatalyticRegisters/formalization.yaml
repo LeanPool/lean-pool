@@ -19,7 +19,8 @@ sources:
 - title: Prime-Field Digit-Sum Dichotomy and Improved Three-Register Powering Exponents
     in Passive Catalytic Register Programs
   id: https://github.com/0thernes/catalytic-register-frontiers/blob/c80125c42956ff17e7d6d56c66d94ee9bb57ae33/dist/Donahue_2026_catalytic_register_frontiers.pdf
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: 0thernes/catalytic-register-frontiers
   id: https://github.com/0thernes/catalytic-register-frontiers

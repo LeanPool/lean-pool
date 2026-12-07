@@ -18,7 +18,8 @@ classification:
 sources:
 - title: 'Rational approximations to e^α, α algebraic: the norm-form method revisited'
   id: https://github.com/gvconly/efunctions-lean/tree/fb06aa4171459cd7ba8cc5e76a6dcaf610cffa09
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: gvconly/efunctions-lean
   id: https://github.com/gvconly/efunctions-lean

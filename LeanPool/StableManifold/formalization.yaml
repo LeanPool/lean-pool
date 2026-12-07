@@ -20,7 +20,8 @@ classification:
 sources:
 - title: The stable manifold theorem for hyperbolic fixed points
   id: https://github.com/vltanh/lean4-stable-manifold/tree/4909ed2eb6bdc504f86ccb455e544315f11d3860
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: vltanh/lean4-stable-manifold
   id: https://github.com/vltanh/lean4-stable-manifold

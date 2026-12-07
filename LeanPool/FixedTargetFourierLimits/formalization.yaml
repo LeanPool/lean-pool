@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fixed-target Fourier limits and exact noisy-shift bounds
+  description: Fixed-target Fourier and endpoint total-variation obstructions, plus
+    rate-independent noisy-shift lower bounds for fixed positive range and phase count
+    and an upper bound for the centrally prepared range-one ring.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60E05
+  - 60J27
+  - 60E15
+  - 60E10
+sources:
+- title: 'Finite hidden memory in autonomous Markov simulation: topological obstructions
+    and approximation bounds'
+  id: https://github.com/VanGogh7777/c153-lean/tree/7526e538bd74c11aa4c991ec3e4daf1c625628f8
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: VanGogh7777/c153-lean
+  id: https://github.com/VanGogh7777/c153-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 7526e538bd74c11aa4c991ec3e4daf1c625628f8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CXS61Lean3.BitReset.twoMass_explicit
+  - declaration: CXS61Lean3.BitReset.iidTwoMass_actual_product
+  - declaration: CXS61Lean3.BitReset.adjacent_jump_covariance
+  - declaration: CXS61Lean3.BitReset.two_reset_total_variation
+  - declaration: C153.BoundedStatesTV.noisy_shift_bounded_states_tv_floor
+  - declaration: C153VenueSmoothing.binMass_second_score_identity
+  - declaration: C153VenueSmoothing.secondDiffL1_bound
+  - declaration: C153.GeneralAlgebraicity.probability_target_local_algebraicity
+  - declaration: C153.GeneralFullFloor.positive_fourier_floor_of_circle_winding
+  - declaration: C153.GeneralTV.positive_tv_floor_of_circle_winding
+  - declaration: C153.PreparedRing.prepared_autonomous_ring_endpoint
+  - declaration: C153.Memory.noisy_shift_explicit_finite_floor
+  - declaration: C153.Memory.noisy_shift_certificate_asymptotics
+  - declaration: C153.Memory.minimum_phases_memory_lower_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

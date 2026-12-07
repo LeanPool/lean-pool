@@ -21,7 +21,8 @@ classification:
 sources:
 - title: A proof of the Aaronson–Ambainis conjecture
   id: https://github.com/physical-superintelligence/aaronson-ambainis/tree/2a6ceaef872ae993708950f951989134084b851a
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: physical-superintelligence/aaronson-ambainis
   id: https://github.com/physical-superintelligence/aaronson-ambainis

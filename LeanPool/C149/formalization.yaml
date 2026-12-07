@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Unequal-noise information profiles with a prescribed quantum helper spectrum
   id: https://github.com/VanGogh7777/c149-lean/tree/795421d288250accb0e9cb981c9688e731d7b2f6
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c149-lean
   id: https://github.com/VanGogh7777/c149-lean

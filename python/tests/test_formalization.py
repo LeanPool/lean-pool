@@ -51,6 +51,25 @@ def test_initialization_preserves_authorship_and_existing_edits(
     assert yaml.safe_load(project.read_text()) == record
 
 
+def test_repository_permalink_is_upstream_provenance(
+    tmp_path: Path, project: Path
+) -> None:
+    """Preserve a pinned upstream URL and distinguish it from a paper citation."""
+    card_path = tmp_path / "LeanPool" / "projects" / "example.yaml"
+    card = yaml.safe_load(card_path.read_text())
+    upstream = "https://github.com/Example/repo/tree/0123456"
+    card["source"] = {"github_repo": "example/repo", "url": upstream}
+    card_path.write_text(yaml.safe_dump(card))
+
+    assert check(tmp_path, initialize=True) == (1, [])
+    record = yaml.safe_load(project.read_text())
+    assert record["sources"][0]["id"] == upstream
+    assert record["sources"][0]["relationship"] == "other"
+    assert (
+        record["related_formalizations"][0]["id"] == "https://github.com/example/repo"
+    )
+
+
 @pytest.mark.parametrize(
     ("content", "diagnostic"),
     [

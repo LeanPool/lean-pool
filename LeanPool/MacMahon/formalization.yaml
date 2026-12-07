@@ -25,7 +25,8 @@ classification:
 sources:
 - title: The ten minimum universal collections of MacMahon cubes
   id: https://github.com/jasondavies/macmahon-min-universal-sets/tree/d8856c97e43e6fa66383c81b8ac4f5bd1c285bc8
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: jasondavies/macmahon-min-universal-sets
   id: https://github.com/jasondavies/macmahon-min-universal-sets

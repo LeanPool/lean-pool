@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Lattice density-functional theory in Lean
   id: https://github.com/hyllios/lean_dft/tree/144b0dca3e597f2ae021f1c1b263ceab857f8f26
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: hyllios/lean_dft
   id: https://github.com/hyllios/lean_dft

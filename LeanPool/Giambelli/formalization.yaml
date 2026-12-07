@@ -28,9 +28,8 @@ sources:
 - title: Symmetric Functions and Hall Polynomials (2nd ed.), Chapter I, Section 3,
     Example 9
   id: https://github.com/DataDotFoundation/RMTlib/blob/ac695b1/RMTlib/Symmetric/Giambelli.lean
-  relationship: formalizes
-  authors:
-  - I. G. Macdonald
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: DataDotFoundation/RMTlib
   id: https://github.com/DataDotFoundation/RMTlib

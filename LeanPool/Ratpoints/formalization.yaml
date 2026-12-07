@@ -22,7 +22,8 @@ classification:
 sources:
 - title: RatpointsLean, verified bounded-height search
   id: https://github.com/MichaelStollBayreuth/RatpointsLean/tree/aa11615d33f7b09c063447c1bffd00849db9acba
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: MichaelStollBayreuth/RatpointsLean
   id: https://github.com/MichaelStollBayreuth/RatpointsLean

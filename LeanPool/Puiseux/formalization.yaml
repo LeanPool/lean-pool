@@ -18,7 +18,8 @@ classification:
 sources:
 - title: Puiseux's theorem in Lean 4
   id: https://github.com/deancureton/Puiseux/tree/73e78681d7bb78ddb202e29cb92ab3c16b723126
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: deancureton/Puiseux
   id: https://github.com/deancureton/Puiseux

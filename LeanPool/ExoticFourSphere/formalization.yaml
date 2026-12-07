@@ -16,7 +16,8 @@ classification:
 sources:
 - title: An exotic smooth four-sphere
   id: https://github.com/openai/math/blob/14ea6cac63e09eabec378c78c21b8c106640cc33/lean/docs/381.md
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: openai/math
   id: https://github.com/openai/math

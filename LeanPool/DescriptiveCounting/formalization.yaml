@@ -22,7 +22,8 @@ classification:
 sources:
 - title: Descriptive Complexity counting release v1.4.0
   id: https://github.com/PierreSenellart/descriptive-complexity/tree/2d853cdde85a1b5c3d855b6f20b5f07f4c1a73e8
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: PierreSenellart/descriptive-complexity
   id: https://github.com/PierreSenellart/descriptive-complexity

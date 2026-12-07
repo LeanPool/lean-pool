@@ -22,7 +22,8 @@ classification:
 sources:
 - title: ParallelPostulate formalization by Richard Sutton
   id: https://github.com/Richiesutie/ParallelPostulate/tree/8ee502804263194ae40babeca9773127f1e0a085
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: Richiesutie/ParallelPostulate
   id: https://github.com/Richiesutie/ParallelPostulate

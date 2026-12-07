@@ -16,7 +16,8 @@ classification:
 sources:
 - title: Formalization of boundedness of the trilinear Hilbert transform
   id: https://github.com/roos-j/lean-trilinearht/tree/7b4209609e6a7fb9d9935973ee8541495f943660
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: roos-j/lean-trilinearht
   id: https://github.com/roos-j/lean-trilinearht

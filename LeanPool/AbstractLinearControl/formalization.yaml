@@ -21,7 +21,8 @@ classification:
 sources:
 - title: Continuity of solutions to abstract linear control systems
   id: https://github.com/frederic-marbach/alcs/tree/bda56576f8b2730b73a55f273511c80fabbe56f4
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: frederic-marbach/alcs
   id: https://github.com/frederic-marbach/alcs

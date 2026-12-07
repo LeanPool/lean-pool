@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Decidability of the Sigma-one theory of non-structural subtyping
   id: https://github.com/noti0na1/deci-sigma1/tree/4d1702fd657be4d7bb3203e2e7302856353124c7
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: noti0na1/deci-sigma1
   id: https://github.com/noti0na1/deci-sigma1

@@ -21,9 +21,8 @@ classification:
 sources:
 - title: Copula — finite-dimensional copulas in Lean 4
   id: https://github.com/Corrram/copula/tree/fe53ea2f3e6af41da8541e7d0aa2edc38ed0dcc8
-  relationship: formalizes
-  authors:
-  - Marcus Rockel
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: Corrram/copula
   id: https://github.com/Corrram/copula

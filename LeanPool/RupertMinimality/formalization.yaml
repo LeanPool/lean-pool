@@ -21,7 +21,8 @@ classification:
 sources:
 - title: 'Minimality: Every nopert has at least 7 vertices'
   id: https://github.com/tom7/noperts/blob/dd77d2a7c2d8170300d4afdb887ebffad2550952/minimality.md
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: tom7/noperts
   id: https://github.com/tom7/noperts

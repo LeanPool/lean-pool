@@ -20,7 +20,8 @@ classification:
 sources:
 - title: Lean formalization and claim map for C112 v0.6
   id: https://github.com/VanGogh7777/c112-lean/tree/81c21310b23b52b3f4a05489ff29a821690d97ef
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c112-lean
   id: https://github.com/VanGogh7777/c112-lean

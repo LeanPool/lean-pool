@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Linear independence of 1, zeta(2), and zeta(3), Lean formalization
   id: https://github.com/dtq1997/zeta2-zeta3-linear-independence/tree/669c92bf7a3728e0de9ad80c373bc29fb5ca3d58
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: dtq1997/zeta2-zeta3-linear-independence
   id: https://github.com/dtq1997/zeta2-zeta3-linear-independence

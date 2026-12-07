@@ -15,7 +15,8 @@ classification:
 sources:
 - title: Finite reference designs for inverse Bloch spectroscopy
   id: https://github.com/VanGogh7777/c180-lean/tree/bc419e2f4ab56ac21fe40be59642ff757dd0bf08
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: VanGogh7777/c180-lean
   id: https://github.com/VanGogh7777/c180-lean

@@ -20,7 +20,8 @@ classification:
 sources:
 - title: Extremal Combinatorics in Lean
   id: https://github.com/bibek-nagpal/extremal-combinatorics-lean/tree/a7c639d9b083a58e3743c27479ecb1af078c3066
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: bibek-nagpal/extremal-combinatorics-lean
   id: https://github.com/bibek-nagpal/extremal-combinatorics-lean

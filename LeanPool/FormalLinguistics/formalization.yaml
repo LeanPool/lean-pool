@@ -16,7 +16,8 @@ classification:
 sources:
 - title: Categorial, Lambek, and minimalist grammar equivalences
   id: https://github.com/bocchitherock888-ux/lean-grammar-equivalences/releases/tag/v2.0
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: bocchitherock888-ux/lean-grammar-equivalences
   id: https://github.com/bocchitherock888-ux/lean-grammar-equivalences

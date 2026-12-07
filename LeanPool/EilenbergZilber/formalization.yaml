@@ -22,7 +22,8 @@ classification:
 sources:
 - title: Eilenberg–Zilber theorem for bisimplicial objects
   id: https://github.com/jeffrey-dot-li/lean-homology/tree/40c5aae235b0f499ebfc1e68ce574a62b531203c/HomologyLean/SingularHomology/EilenbergZilberTheorem
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: jeffrey-dot-li/lean-homology
   id: https://github.com/jeffrey-dot-li/lean-homology

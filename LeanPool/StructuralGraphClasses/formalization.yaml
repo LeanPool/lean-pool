@@ -20,7 +20,8 @@ classification:
 sources:
 - title: Structural graph classes, original Lean development checkpoint
   id: https://github.com/jtraverso/lean-pool/tree/c431fcecd3c963bcca643c379d807260585711b8/LeanPool/StructuralGraphClasses
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: jtraverso/lean-pool
   id: https://github.com/jtraverso/lean-pool

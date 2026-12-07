@@ -24,7 +24,8 @@ classification:
 sources:
 - title: LeanPolyLog, completed formalization of PolyLog Integrals
   id: https://github.com/rainrzk/LeanPolyLog/tree/056b7b42fd1a26f241e2945c67ae821ec5bdc49b
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: rainrzk/LeanPolyLog
   id: https://github.com/rainrzk/LeanPolyLog

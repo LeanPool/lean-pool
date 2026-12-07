@@ -23,9 +23,8 @@ sources:
 - title: Graphs whose finite subgraphs have linear bipartization cost are countably
     colorable
   id: https://github.com/plasma-ai/erdos-111/tree/de72caf0e388c729697b6813f4ea90bfe1617c7b
-  relationship: formalizes
-  authors:
-  - Plasma AI
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: plasma-ai/erdos-111
   id: https://github.com/plasma-ai/erdos-111

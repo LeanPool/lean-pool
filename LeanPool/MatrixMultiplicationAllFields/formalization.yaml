@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Matrix multiplication exponent at most 9/4 over every field
   id: https://github.com/jzuiddam/omega-nine-quarters-all-fields/tree/615b591cddd8792173c17b58558ef3b9f11a702c
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: jzuiddam/omega-nine-quarters-all-fields
   id: https://github.com/jzuiddam/omega-nine-quarters-all-fields

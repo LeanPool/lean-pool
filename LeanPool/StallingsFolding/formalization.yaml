@@ -20,7 +20,8 @@ classification:
 sources:
 - title: Verified finite automata for finitely generated subgroups of F2
   id: https://github.com/Arthur742Ramos/stallings-folding/tree/117dde0a8415d3da1787e15ad22a6223a744432d
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: Arthur742Ramos/stallings-folding
   id: https://github.com/Arthur742Ramos/stallings-folding

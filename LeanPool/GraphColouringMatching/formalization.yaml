@@ -19,7 +19,8 @@ classification:
 sources:
 - title: Original Lean Pool graph-colouring and matching adapters
   id: https://github.com/jtraverso/lean-pool/tree/4c1fddb73f9891afc2186f8f11066ea2a08fe4fc/LeanPool/GraphColouringMatching
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: jtraverso/lean-pool
   id: https://github.com/jtraverso/lean-pool

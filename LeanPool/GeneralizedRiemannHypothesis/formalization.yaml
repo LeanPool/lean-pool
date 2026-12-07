@@ -24,7 +24,8 @@ classification:
 sources:
 - title: The Riemann hypothesis and GRH for Dirichlet L-functions
   id: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact
-  relationship: formalizes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: lsernau/grh-lean
   id: https://github.com/lsernau/grh-lean
