@@ -14,8 +14,7 @@ challenge_pair
 
 open ConnesRigidity
 
-public theorem
-  problem_exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors :
+public theorem problem_infiniteConnesRigidity :
     ∃ (Λ : ConnesRigidity.CountableDiscreteGroup.{0}) (Γ :
       ℕ → ConnesRigidity.CountableDiscreteGroup.{0}),
       Group.FG Λ.Carrier ∧

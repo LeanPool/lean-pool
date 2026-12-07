@@ -22,7 +22,6 @@ status: verified
 provenance: mix
 main_declarations:
 - ConnesRigidity.infiniteConnesRigidity
-- ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors
 main_results:
 - declaration: ConnesRigidity.infiniteConnesRigidity
   informal: Registry-friendly alias of the exact canonical infinite-family Connes-rigidity
@@ -33,9 +32,6 @@ main_results:
     group von Neumann algebras are normally star-isomorphic, although the sequence
     is pairwise nonisomorphic and none of its groups is isomorphic to the distinguished
     group.
-- declaration: ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors
-  informal: There are infinitely many pairwise nonisomorphic ICC property (T) groups
-    whose group von Neumann factors are isomorphic.
 tags:
 - operator-algebras
 - von-neumann-algebras
