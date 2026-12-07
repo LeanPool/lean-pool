@@ -5,98 +5,39 @@ Authors: Chaos EMB
 -/
 module
 
+public import LeanPool.ComplexityBarriers.Enumeration
 public import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 /-!
-# Complexity Meta-Barriers: Natural Proofs, Relativization, and Algebrization
+# Finite Distinguishing, Oracle Trees, and Transcript Counting
 
-This module formalizes the three classical meta-barriers in computational complexity theory:
+Adapted from `lean/PvsNPBarriers.lean`.
+The upstream MIT notice is in `LeanPool/ComplexityBarriers.lean`.
 
-1. **Finite Acceptance-Rate Natural Proofs Barrier:**
-   - Proves `pnp_16a_natural_proofs_prf_barrier`: on `m`-bit truth tables, no Boolean
-     property `P` can simultaneously be `(num/den)`-Large, `UsefulAgainst C`, and have
-     acceptance-rate gap at most `errNum/errDen < num/den` on a non-empty family `F ⊆ C`.
-2. **Oracle Relativization Barrier (Adaptive Boolean Decision Trees):**
-   - Models query-bounded oracle machines via causal `OracleTree`s (`ans b` / `ask q tF tT`).
-   - Proves `pnp_17a_bgs_stratified_collapse` (for any fixed base verifier `V` and injective
-     pairing `encode`, a single-query oracle answers bounded existential search over
-     `allStrings n`) and `pnp_17b_bgs_oracle_separation` (for every countable enumeration of
-     polynomial-depth oracle trees, there exists an oracle `B` separating the unary `NP^B`
-     language from every machine in the enumeration).
-3. **Multilinear Interpolation & Finite-Alphabet Transcript Counting Collision:**
-   - Defines the multilinear extension `mle n f : (Nat → ℝ) → ℝ` of an `n`-bit Boolean table
-     and proves the separate interpolation lemma `mle_eq_on_cube_prefix`.
-   - Proves `pnp_18a_algebrization_low_degree_obstruction`: a finite counting collision
-     showing that any length-`q` transcript map over a finite alphabet of size `p` with
-     `p ^ q < 2 ^ (2 ^ n)` maps two distinct `n`-bit Boolean tables to identical transcripts
-     and outputs.
+* `pnp_16a_natural_proofs_prf_barrier` formalizes the finite acceptance-rate comparison
+  for one property and one truth-table length. See Razborov–Rudich,
+  [Natural Proofs, §4](https://doi.org/10.1006/jcss.1997.1494), for the asymptotic argument.
+* `pnp_17a_bgs_stratified_collapse` encodes bounded witness search for a fixed verifier family
+  in an oracle accessed by one query. `pnp_17b_bgs_oracle_separation` diagonalizes against an
+  enumeration whose tree at index `k` and length `n` has depth at most `n ^ k + k`.
+  The background is Baker–Gill–Solovay, [Theorems 1 and 3](https://doi.org/10.1137/0204037).
+* `mle_eq_on_cube_prefix` proves the interpolation property of the multilinear extension on
+  Boolean inputs. The separate `pnp_18a_algebrization_low_degree_obstruction` counts possible
+  fixed-length transcripts over a finite alphabet. For low-degree oracle access, see
+  Aaronson–Wigderson, [Algebrization, §2 and Theorem 5.3](https://doi.org/10.1145/1490270.1490272).
 -/
 
 @[expose] public section
 
 namespace ComplexityBarriers.MetaBarriers
 
-/- ============================================================================
-   SHARED UTILITIES
-   ============================================================================ -/
-
-/-- Update coordinate `k` of `x : Nat → Bool` to `b`. -/
-def setBit (x : Nat → Bool) (k : Nat) (b : Bool) : Nat → Bool :=
-  fun i => if i = k then b else x i
-
-lemma nodup_append_of {α : Type*} {L1 L2 : List α}
-    (h1 : L1.Nodup) (h2 : L2.Nodup) (hdisj : ∀ x ∈ L1, x ∉ L2) :
-    (L1 ++ L2).Nodup := by
-  rw [List.Nodup, List.pairwise_append]
-  exact ⟨h1, h2, fun x hx y hy heq => by subst heq; exact hdisj x hx hy⟩
-
-lemma nodup_map_of_inj_on {α β : Type*} {f : α → β} {L : List α}
-    (hL : L.Nodup) (hinj : ∀ x ∈ L, ∀ y ∈ L, f x = f y → x = y) : (L.map f).Nodup := by
-  induction L with
-  | nil => simp
-  | cons a as ih =>
-    rw [List.nodup_cons] at hL
-    rw [List.map_cons, List.nodup_cons]
-    refine ⟨?_, ih hL.2 (fun x hx y hy =>
-      hinj x (List.mem_cons_of_mem _ hx) y (List.mem_cons_of_mem _ hy))⟩
-    intro hmem
-    rw [List.mem_map] at hmem
-    rcases hmem with ⟨b, hb, hba⟩
-    have heq := hinj b (List.mem_cons_of_mem _ hb) a (List.mem_cons_self) hba
-    subst heq
-    exact hL.1 hb
-
-/-- All Boolean truth tables of length `m` (`2^m` lists). -/
-def allBoolTables : Nat → List (List Bool)
-  | 0 => [[]]
-  | m + 1 => (allBoolTables m).map (false :: ·) ++ (allBoolTables m).map (true :: ·)
-
-lemma allBoolTables_length (m : Nat) : (allBoolTables m).length = 2 ^ m := by
-  induction m with
-  | zero => simp [allBoolTables]
-  | succ m ih =>
-    simp only [allBoolTables, List.length_append, List.length_map, ih, pow_succ']
-    omega
-
-lemma allBoolTables_nodup (m : Nat) : (allBoolTables m).Nodup := by
-  induction m with
-  | zero => simp [allBoolTables]
-  | succ m ih =>
-    simp only [allBoolTables]
-    apply nodup_append_of
-    · exact nodup_map_of_inj_on ih (fun _ _ _ _ h => by injection h)
-    · exact nodup_map_of_inj_on ih (fun _ _ _ _ h => by injection h)
-    · intro a ha1 ha2
-      rw [List.mem_map] at ha1 ha2
-      rcases ha1 with ⟨_, _, rfl⟩
-      rcases ha2 with ⟨_, _, heq⟩
-      simp at heq
+export Enumeration (setBit allBoolTables allBoolTables_length allBoolTables_nodup)
 
 /- ============================================================================
-   SECTION 1 (`PNP-16`): RAZBOROV–RUDICH NATURAL PROOFS BARRIER
+   SECTION 1 (`PNP-16`): FINITE ACCEPTANCE-RATE DISTINGUISHING
    ============================================================================ -/
 
 /-- A combinatorial property `P : List Bool → Bool` is `(num/den)`-Large on `m`-bit
@@ -108,9 +49,8 @@ def LargeProperty (m num den : Nat) (P : List Bool → Bool) : Prop :=
 def UsefulAgainst (C : List (List Bool)) (P : List Bool → Bool) : Prop :=
   ∀ f ∈ C, P f = false
 
-/-- A family `F` is `(errNum / errDen)`-pseudorandom against `P` on `m`-bit tables if
-    `P`'s acceptance rate on `F` differs from its acceptance rate on `allBoolTables m`
-    by at most `errNum / errDen`. -/
+/-- The nonempty family `F` has an acceptance-rate gap of at most `errNum / errDen`
+    for the specified test `P`, relative to uniform `m`-bit tables. -/
 def IsPRFAgainst (m errNum errDen : Nat) (F : List (List Bool)) (P : List Bool → Bool) : Prop :=
   0 < errDen ∧
   0 < F.length ∧
@@ -118,19 +58,10 @@ def IsPRFAgainst (m errNum errDen : Nat) (F : List (List Bool)) (P : List Bool �
     (((allBoolTables m).filter P).length : ℝ) / ((allBoolTables m).length : ℝ)| ≤
     (errNum : ℝ) / (errDen : ℝ)
 
-lemma filter_eq_nil_of_all_false {α : Type*} (L : List α) (P : α → Bool)
-    (h : ∀ x ∈ L, P x = false) : L.filter P = [] := by
-  induction L with
-  | nil => rfl
-  | cons x xs ih =>
-    have hx : P x = false := h x (List.mem_cons_self)
-    have hxs : xs.filter P = [] := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
-    simp [hx, hxs]
-
-/-- Theorem PNP-16a (Razborov–Rudich Natural Proofs Barrier):
-    If a non-empty family `F ⊆ C` is `(errNum / errDen)`-pseudorandom against `P`
-    with `(errNum : ℝ) / errDen < (num : ℝ) / den`, then `P` CANNOT simultaneously
-    be `(num / den)`-Large on `m`-bit truth tables and `UsefulAgainst C`. -/
+/-- The finite distinguishing inequality underlying the Natural Proofs argument.
+    If `P` accepts a fraction at least `num / den` of uniform `m`-bit tables and rejects
+    all tables in `C`, its acceptance-rate gap on a nonempty family `F ⊆ C` is at least
+    `num / den`. In particular any assumed upper bound `errNum / errDen` is at least that large. -/
 theorem pnp_16a_natural_proofs_prf_barrier (m num den errNum errDen : Nat)
     (C F : List (List Bool)) (P : List Bool → Bool)
     (hSub : ∀ f ∈ F, f ∈ C)
@@ -143,7 +74,8 @@ theorem pnp_16a_natural_proofs_prf_barrier (m num den errNum errDen : Nat)
     rw [allBoolTables_length]
     positivity
   have hF_false : ∀ f ∈ F, P f = false := fun f hf => hUseful f (hSub f hf)
-  have hF_filter : F.filter P = [] := filter_eq_nil_of_all_false F P hF_false
+  have hF_filter : F.filter P = [] :=
+    List.filter_eq_nil_iff.2 (fun f hf => by simp [hF_false f hf])
   have h_rate_F : ((F.filter P).length : ℝ) / (F.length : ℝ) = 0 := by
     simp [hF_filter]
   have h_large_real :
@@ -165,7 +97,7 @@ theorem pnp_16a_natural_proofs_prf_barrier (m num den errNum errDen : Nat)
   linarith
 
 /- ============================================================================
-   SECTION 2 (`PNP-17`): BAKER–GILL–SOLOVAY ORACLE RELATIVIZATION BARRIER
+   SECTION 2 (`PNP-17`): ONE-QUERY LOOKUP AND ORACLE TREE DIAGONALIZATION
    ============================================================================ -/
 
 /-- A deterministic query-bounded oracle computation modeled as a causal decision tree
@@ -173,7 +105,6 @@ theorem pnp_16a_natural_proofs_prf_barrier (m num den errNum errDen : Nat)
 inductive OracleTree where
   | ans (b : Bool)
   | ask (q : List Bool) (ifFalse ifTrue : OracleTree)
-  deriving DecidableEq, Repr
 
 /-- Evaluate an `OracleTree` against an oracle `O : List Bool → Bool`. -/
 def OracleTree.eval (O : List Bool → Bool) : OracleTree → Bool
@@ -230,44 +161,12 @@ lemma allStrings_nodup (n : Nat) : (allStrings n).Nodup :=
   allBoolTables_nodup n
 
 lemma mem_allStrings_length {n : Nat} {w : List Bool} (hw : w ∈ allStrings n) :
-    w.length = n := by
-  induction n generalizing w with
-  | zero =>
-    simp only [allStrings, allBoolTables, List.mem_singleton] at hw
-    subst hw; rfl
-  | succ n ih =>
-    simp only [allStrings, allBoolTables, List.mem_append, List.mem_map] at hw
-    rcases hw with ⟨w0, hw0, rfl⟩ | ⟨w0, hw0, rfl⟩ <;> simp [ih hw0]
+    w.length = n :=
+  Enumeration.mem_allBoolTables_length hw
 
-private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} :
-    ∀ (A B : List α), A.Nodup → B.length < A.length → ∃ x ∈ A, x ∉ B
-  | [], _, _, hlt => by simp at hlt
-  | x :: xs, B, hnodup, hlt => by
-    classical
-    by_cases hxB : x ∈ B
-    · rw [List.nodup_cons] at hnodup
-      have hlen_erase : (B.erase x).length + 1 = B.length := by
-        have h1 := List.length_erase_of_mem hxB
-        have h2 : 0 < B.length := List.length_pos_of_mem hxB
-        omega
-      have hlt' : (B.erase x).length < xs.length := by
-        simp only [List.length_cons] at hlt
-        omega
-      obtain ⟨y, hy_xs, hy_not⟩ := exists_mem_not_mem_of_nodup_lt xs (B.erase x) hnodup.2 hlt'
-      refine ⟨y, List.mem_cons_of_mem _ hy_xs, ?_⟩
-      intro hyB
-      apply hy_not
-      rw [List.mem_erase_of_ne]
-      · exact hyB
-      · intro heq; subst heq; exact hnodup.1 hy_xs
-    · exact ⟨x, List.mem_cons_self, hxB⟩
-
-/-- Theorem PNP-17a (BGS Stratified Oracle Collapse):
-    Given any base verifier family `V : Nat → List Bool → Bool` (a stratified
-    verifier that does not self-referentially query the collapse oracle),
-    the universal existential oracle `A_exist (k, n) ↔ ∃ w ∈ allStrings n, V k w = true`
-    collapses `∃ w ∈ allStrings n, V k w = true` into a single `ask` query in `OracleTree`
-    (depth `1`), modeling `NP^A ⊆ P^A` for stratified/PSPACE-style oracles. -/
+/-- Given a fixed verifier family `V` and an injective encoding of pairs `(k, n)`, one oracle
+    query at that encoding answers whether a length-`n` string passes verifier `V k`.
+    This illustrates the oracle encoding used in Baker–Gill–Solovay, Theorem 1. -/
 theorem pnp_17a_bgs_stratified_collapse
     (V : Nat → List Bool → Bool) (encode : Nat → Nat → List Bool)
     (henc_inj : ∀ k1 n1 k2 n2, encode k1 n1 = encode k2 n2 → k1 = k2 ∧ n1 = n2) :
@@ -494,13 +393,10 @@ lemma bgsLimitOracle_eq_stage (M : Nat → Nat → OracleTree) (k : Nat) (q : Li
       lt_trans (Nat.lt_succ_self q.length) (id_lt_bgsLen M (q.length + 1))
     exact (bgsStageOracle_agree_lt M (q.length + 1) k hk q hq2).symm
 
-/-- Theorem PNP-17b (Baker–Gill–Solovay Oracle Separation):
-    For **every** countable enumeration `M : Nat → Nat → OracleTree` of polynomial-depth
-    oracle machines (`∀ k n, (M k n).depth ≤ n ^ k + k`), there exists an oracle
-    `B : List Bool → Bool` such that the unary `NP^B` language
-    `U_B(n) ↔ ∃ w ∈ allStrings n, B w = true`
-    is NOT decided by any machine `M k`
-    (`∀ k, ∃ n, (M k n).eval B ≠ decide (∃ w ∈ allStrings n, B w = true)`). -/
+/-- Oracle tree diagonalization in the style of Baker–Gill–Solovay, Theorem 3.
+    Given an enumeration `M` with `(M k n).depth ≤ n ^ k + k` at every index `k` and
+    input length `n`, one Boolean oracle makes each indexed machine fail on some length
+    for the predicate that there exists an accepted string of that length. -/
 theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
     (hdepth : ∀ k n : Nat, (M k n).depth ≤ n ^ k + k) :
     ∃ B : List Bool → Bool,
@@ -565,7 +461,7 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
       dsimp only [n, t] at *
       omega
     obtain ⟨w, hw_mem, hw_not_q⟩ :=
-      exists_mem_not_mem_of_nodup_lt (allStrings n) (t.queried prevO) (allStrings_nodup n) hq_lt
+      Enumeration.exists_mem_not_mem_of_nodup_lt (allStrings_nodup n) hq_lt
     have hw_len : w.length = n := mem_allStrings_length hw_mem
     have hw_lt : w.length < bgsLen M (k + 1) := by
       rw [hw_len]; exact bgsLen_strict_mono M k
@@ -583,7 +479,7 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
     decide
 
 /- ============================================================================
-   SECTION 3 (`PNP-18`): AARONSON–WIGDERSON ALGEBRIZATION BARRIER
+   SECTION 3 (`PNP-18`): MULTILINEAR INTERPOLATION AND TRANSCRIPT COUNTING
    ============================================================================ -/
 
 /-- Multilinear extension `mle n f : (Nat → ℝ) → ℝ` of an `n`-bit Boolean table `f`. -/
@@ -633,83 +529,35 @@ lemma mle_eq_on_cube_prefix (n : Nat) (f : (Nat → Bool) → ℝ) (b : Nat → 
       · subst hin; simp [setBit, hb]
       · simp [setBit, hin]
 
-/-- An algebrizing `q`-query finite-field machine (`Fin p` responses) modeled as a
-    total deterministic function from length-`q` response transcripts `List (Fin p)` to `Bool`,
-    where each oracle `t ∈ allBoolTables (2 ^ n)` induces a transcript of length `≤ q`. -/
+/-- The finite pigeonhole principle for a list domain and a possibly repeated list codomain. -/
 lemma pigeonhole_list_map {α β : Type*}
     (A : List α) (B : List β) (g : α → β)
     (hA_nodup : A.Nodup) (hsub : ∀ a ∈ A, g a ∈ B) (hlt : B.length < A.length) :
     ∃ a1 ∈ A, ∃ a2 ∈ A, a1 ≠ a2 ∧ g a1 = g a2 := by
   classical
-  induction A generalizing B with
-  | nil => simp at hlt
-  | cons a as ih =>
-    rw [List.nodup_cons] at hA_nodup
-    by_cases hdup : ∃ b ∈ as, g a = g b
-    · rcases hdup with ⟨b, hb, heq⟩
-      refine ⟨a, List.mem_cons_self, b, List.mem_cons_of_mem _ hb, ?_, heq⟩
-      intro hab; subst hab; exact hA_nodup.1 hb
-    · push Not at hdup
-      have ha_B : g a ∈ B := hsub a (List.mem_cons_self)
-      have hsub' : ∀ x ∈ as, g x ∈ B.erase (g a) := by
-        intro x hx
-        rw [List.mem_erase_of_ne]
-        · exact hsub x (List.mem_cons_of_mem _ hx)
-        · exact Ne.symm (hdup x hx)
-      have hlen_er : (B.erase (g a)).length + 1 = B.length := by
-        have h1 := List.length_erase_of_mem ha_B
-        have h2 : 0 < B.length := List.length_pos_of_mem ha_B
-        omega
-      have hlt' : (B.erase (g a)).length < as.length := by
-        simp only [List.length_cons] at hlt
-        omega
-      obtain ⟨a1, ha1, a2, ha2, hne, heq⟩ := ih (B.erase (g a)) hA_nodup.2 hsub' hlt'
-      exact ⟨a1, List.mem_cons_of_mem _ ha1, a2, List.mem_cons_of_mem _ ha2, hne, heq⟩
+  have hcard : B.toFinset.card < A.toFinset.card := by
+    rw [List.toFinset_card_of_nodup hA_nodup]
+    exact lt_of_le_of_lt B.toFinset_card_le hlt
+  have hmaps : Set.MapsTo g A.toFinset B.toFinset := fun _ ha =>
+    List.mem_toFinset.2 (hsub _ (List.mem_toFinset.1 ha))
+  simpa only [Finset.mem_coe, List.mem_toFinset] using
+    Finset.exists_ne_map_eq_of_card_lt_of_maps_to hcard hmaps
 
-/-- Enumerate all transcripts of length `q` over a finite alphabet `alphaList : List α`
-    (`alphaList.length ^ q` transcripts). -/
-def allTranscripts {α : Type*} (alphaList : List α) : Nat → List (List α)
-  | 0 => [[]]
-  | q + 1 => alphaList.flatMap (fun a => (allTranscripts alphaList q).map (a :: ·))
-
-private lemma length_flatMap_eq {α β : Type*} (L : List α) (f : α → List β) :
-    (L.flatMap f).length = (L.map (fun x => (f x).length)).sum := by
-  induction L with
-  | nil => simp
-  | cons x xs ih => simp [List.flatMap_cons, List.length_append, ih]
+/-- All length-`q` transcripts over the specified alphabet. -/
+abbrev allTranscripts {α : Type*} (alphaList : List α) : Nat → List (List α) :=
+  Enumeration.allListsOfLen alphaList
 
 lemma allTranscripts_length {α : Type*} (alphaList : List α) (q : Nat) :
-    (allTranscripts alphaList q).length = alphaList.length ^ q := by
-  induction q with
-  | zero => simp [allTranscripts]
-  | succ q ih =>
-    simp only [allTranscripts, length_flatMap_eq, List.length_map, ih, pow_succ]
-    have hsum : ∀ (L : List α) (m : Nat), (L.map (fun _ => m)).sum = L.length * m := by
-      intro L m
-      induction L with
-      | nil => simp
-      | cons _ _ ihL => simp [ihL, Nat.succ_mul]; omega
-    rw [hsum alphaList (alphaList.length ^ q), Nat.mul_comm]
+    (allTranscripts alphaList q).length = alphaList.length ^ q :=
+  Enumeration.allListsOfLen_length alphaList q
 
-lemma mem_allTranscripts {α : Type*} {alphaList : List α} :
-    ∀ {q : Nat} {L : List α}, L.length = q →
-      (∀ x ∈ L, x ∈ alphaList) → L ∈ allTranscripts alphaList q
-  | 0, [], _, _ => by simp [allTranscripts]
-  | 0, _ :: _, h, _ => by simp at h
-  | q + 1, [], h, _ => by simp at h
-  | q + 1, x :: xs, h, hmem => by
-    simp only [List.length_cons, Nat.succ.injEq] at h
-    simp only [allTranscripts, List.mem_flatMap, List.mem_map]
-    refine ⟨x, hmem x (List.mem_cons_self), xs,
-      mem_allTranscripts h (fun y hy => hmem y (List.mem_cons_of_mem _ hy)), rfl⟩
+lemma mem_allTranscripts {α : Type*} {alphaList : List α} {q : Nat} {L : List α}
+    (hlen : L.length = q) (hmem : ∀ a ∈ L, a ∈ alphaList) : L ∈ allTranscripts alphaList q :=
+  Enumeration.mem_allListsOfLen hlen hmem
 
-/-- Theorem PNP-18a (Aaronson–Wigderson Algebrization Low-Degree / Information Obstruction):
-    For any `n, q : Nat` and finite field/alphabet `alphaList : List α` (`|alphaList| = p`),
-    if `alphaList.length ^ q < 2 ^ (2 ^ n)`, then for any `q`-query algebrizing machine
-    producing a length-`q` transcript `transcript : List Bool → List α` from an `n`-bit
-    Boolean oracle `B ∈ allBoolTables (2 ^ n)` and deciding `decideOut (transcript B)`,
-    there exist **two distinct** `n`-bit Boolean oracles `B₁ ≠ B₂` on which the machine
-    receives the exact same algebraic transcript and outputs the exact same answer. -/
+/-- A map from `n`-input Boolean tables to length-`q` lists over `alphaList` identifies
+    two distinct tables whenever `alphaList.length ^ q < 2 ^ (2 ^ n)`. Any Boolean decision
+    function of the transcript then gives the same answer on those two tables. -/
 theorem pnp_18a_algebrization_low_degree_obstruction {α : Type*}
     (n q : Nat) (alphaList : List α)
     (transcript : List Bool → List α)

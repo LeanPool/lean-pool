@@ -5,40 +5,37 @@ Authors: Chaos EMB
 -/
 module
 
+public import LeanPool.ComplexityBarriers.Enumeration
 public import Mathlib.Basic.Real.Basic
+import LeanPool.CircuitComplexity.Internal.NF
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 /-!
-# Unconditional General-$n$ Circuit, Polynomial & DNF Lower Bounds
+# Boolean Circuit Counting, Parity Orthogonality, and DNF Lower Bounds
 
-This module formalizes classical unconditional lower bounds for Boolean circuits,
-low-degree real polynomials, and DNF formulas:
+Adapted from `lean/PvsNPCircuitLowerBounds.lean`.
+The upstream MIT notice is in `LeanPool/ComplexityBarriers.lean`.
 
-1. **Shannon's Counting Lower Bound for General Fan-In-2 Boolean Circuits:**
-   - Proves `pnp_13a_shannon_counting_lower_bound`: whenever
-     `(s + 1) * (2 + n + s + s * s) ^ s < 2 ^ (2 ^ n)`, there exists an $n$-bit Boolean
-     function not computed by any valid circuit of size `≤ s`.
-2. **Subdegree Polynomial 50%-Error Orthogonality against Parity:**
-   - Proves `pnp_14a_subdegree_boolean_disagreement_half`: any `±1`-valued real function
-     `sumRealPolyTerms terms` in which each term omits at least one coordinate `k < n`
-     agrees with `paritySignRealN n` on `2^(n - 1)` inputs and disagrees on `2^(n - 1)`
-     inputs (exact 50% error lower bound for all `n ≥ 1`).
-3. **Companion Circuit & DNF Bounds:**
-   - Includes self-contained `Nat → Bool` formulations of Shannon's counting bound
-     (`pnp_13a_shannon_counting_lower_bound`) and the `2^(n - 1)` DNF size lower bound for
-     `PARITY_n` (`pnp_15a_parity_dnf_width_ge_n`, `pnp_15b_parity_dnf_size_ge_two_pow`;
-     note that Lean Pool already formalizes a DNF parity bound in `LeanPool.CircuitComplexity`).
+* `pnp_13a_shannon_counting_lower_bound` uses a Shannon-style counting argument. If the
+  explicit upper bound `(s + 1) * (2 + n + s + s * s) ^ s` for the valid gate lists is
+  less than `2 ^ (2 ^ n)`, some `n`-input Boolean function escapes all those circuits.
+* `pnp_14a_subdegree_boolean_disagreement_half` proves exact agreement and disagreement counts
+  with parity for a `±1`-valued sum of real functions. Each summand omits at least one of the
+  first `n` coordinates. See Linial–Mansour–Nisan, [§2.1](https://doi.org/10.1145/174130.174138),
+  for the Fourier basis on the Boolean cube.
+* `pnp_15a_parity_dnf_width_ge_n` bounds the width of a satisfiable term implying parity, and
+  `pnp_15b_parity_dnf_size_ge_two_pow` bounds the size of a list DNF computing parity.
+  The size proof specializes the terms to `Fin n → Bool` and applies the existing
+  `CircuitComplexity.DNF.flip_complexity_lb`.
 -/
 
 @[expose] public section
 
 namespace ComplexityBarriers.CircuitLowerBounds
 
-/-- Update coordinate `k` of a boolean hypercube point `x : Nat → Bool` to `b`. -/
-def setBit (x : Nat → Bool) (k : Nat) (b : Bool) : Nat → Bool :=
-  fun i => if i = k then b else x i
+export Enumeration (setBit allListsOfLen allListsOfLen_length mem_allListsOfLen
+  allBoolTables allBoolTables_length allBoolTables_nodup mem_allBoolTables_length)
 
 /-- Recursive `n`-bit Parity sign function `χ_n(x) ∈ {+1, -1}` over `ℝ` for arbitrary `n : Nat`. -/
 def paritySignRealN : Nat → (Nat → Bool) → ℝ
@@ -69,40 +66,6 @@ lemma paritySignRealN_setBit_ge (n m : Nat) (hnm : n ≤ m) (x : Nat → Bool) (
 def sumRealPolyTerms : List ((Nat → Bool) → ℝ) → (Nat → Bool) → ℝ
   | [],      _ => 0
   | t :: ts, x => t x + sumRealPolyTerms ts x
-
-private lemma nodup_append_of {α : Type*} {L1 L2 : List α}
-    (h1 : L1.Nodup) (h2 : L2.Nodup) (hdisj : ∀ x ∈ L1, x ∉ L2) :
-    (L1 ++ L2).Nodup := by
-  rw [List.Nodup, List.pairwise_append]
-  exact ⟨h1, h2, fun x hx y hy heq => by subst heq; exact hdisj x hx hy⟩
-
-private lemma nodup_map_of_inj_on {α β : Type*} {f : α → β} {L : List α}
-    (hL : L.Nodup) (hinj : ∀ x ∈ L, ∀ y ∈ L, f x = f y → x = y) : (L.map f).Nodup := by
-  induction L with
-  | nil => simp
-  | cons a as ih =>
-    rw [List.nodup_cons] at hL
-    rw [List.map_cons, List.nodup_cons]
-    refine ⟨?_, ih hL.2 (fun x hx y hy =>
-      hinj x (List.mem_cons_of_mem _ hx) y (List.mem_cons_of_mem _ hy))⟩
-    intro hmem
-    rw [List.mem_map] at hmem
-    rcases hmem with ⟨b, hb, hba⟩
-    have heq := hinj b (List.mem_cons_of_mem _ hb) a (List.mem_cons_self) hba
-    subst heq
-    exact hL.1 hb
-
-private lemma length_flatMap_eq {α β : Type*} (L : List α) (f : α → List β) :
-    (L.flatMap f).length = (L.map (fun x => (f x).length)).sum := by
-  induction L with
-  | nil => simp
-  | cons x xs ih => simp [List.flatMap_cons, List.length_append, ih]
-
-private lemma list_sum_append (L1 L2 : List Nat) :
-    (L1 ++ L2).sum = L1.sum + L2.sum := by
-  induction L1 with
-  | nil => simp
-  | cons x xs ih => simp [ih, Nat.add_assoc]
 
 /- ============================================================================
    SHARED CUBE ENUMERATION (`{0, 1}^n`)
@@ -155,14 +118,14 @@ lemma cubeInputs_nodup (n : Nat) : (cubeInputs n).Nodup := by
   | zero => simp [cubeInputs]
   | succ n ih =>
     simp only [cubeInputs]
-    apply nodup_append_of
-    · apply nodup_map_of_inj_on ih
+    apply List.Nodup.append
+    · apply List.Nodup.map_on _ ih
       intro x hx y hy hxy
       apply cubeInputs_pairwise_distinct n x hx y hy
       intro i hi
       have := congrFun hxy i
       simpa [setBit, Nat.ne_of_lt hi] using this
-    · apply nodup_map_of_inj_on ih
+    · apply List.Nodup.map_on _ ih
       intro x hx y hy hxy
       apply cubeInputs_pairwise_distinct n x hx y hy
       intro i hi
@@ -238,7 +201,6 @@ inductive CircuitGate where
   | inp (i : Nat)
   | notG (g : Nat)
   | andG (g1 g2 : Nat)
-  deriving DecidableEq, Repr
 
 /-- Validity of a gate in an `n`-input, size-`s` circuit. -/
 def validGate (n s : Nat) : CircuitGate → Prop
@@ -273,19 +235,9 @@ def allValidGates (n s : Nat) : List CircuitGate :=
 
 lemma allValidGates_length (n s : Nat) :
     (allValidGates n s).length = 2 + n + s + s * s := by
-  unfold allValidGates
-  simp only [List.length_append, List.length_cons, List.length_nil, List.length_map,
-    List.length_range, length_flatMap_eq]
-  have hconst : (List.map (fun _ : Nat => s) (List.range s)).sum = s * s := by
-    have : ∀ k, (List.map (fun _ : Nat => s) (List.range k)).sum = k * s := by
-      intro k
-      induction k with
-      | zero => simp
-      | succ k ih =>
-        rw [List.range_succ, List.map_append, list_sum_append, ih]
-        simp [Nat.succ_mul]
-    exact this s
-  rw [hconst]
+  simp only [allValidGates, List.length_append, List.length_cons, List.length_nil,
+    List.length_map, List.length_range, List.length_flatMap, List.map_const',
+    List.sum_replicate_nat]
 
 lemma mem_allValidGates {n s : Nat} {g : CircuitGate} (hg : validGate n s g) :
     g ∈ allValidGates n s := by
@@ -302,35 +254,6 @@ lemma mem_allValidGates {n s : Nat} {g : CircuitGate} (hg : validGate n s g) :
     simp only [validGate] at hg
     simp [allValidGates, hg.1, hg.2]
 
-/-- All lists of length `k` drawn from `G`. -/
-def allListsOfLen {α : Type*} (G : List α) : Nat → List (List α)
-  | 0 => [[]]
-  | k + 1 => G.flatMap (fun x => (allListsOfLen G k).map (x :: ·))
-
-lemma allListsOfLen_length {α : Type*} (G : List α) (k : Nat) :
-    (allListsOfLen G k).length = G.length ^ k := by
-  induction k with
-  | zero => simp [allListsOfLen]
-  | succ k ih =>
-    simp only [allListsOfLen, length_flatMap_eq, List.length_map, ih, pow_succ]
-    have hsum : ∀ (L : List α) (m : Nat), (L.map (fun _ => m)).sum = L.length * m := by
-      intro L m
-      induction L with
-      | nil => simp
-      | cons _ _ ihL => simp [ihL, Nat.succ_mul]; omega
-    rw [hsum G (G.length ^ k), Nat.mul_comm]
-
-lemma mem_allListsOfLen {α : Type*} {G : List α} :
-    ∀ {k : Nat} {L : List α}, L.length = k → (∀ x ∈ L, x ∈ G) → L ∈ allListsOfLen G k
-  | 0, [], _, _ => by simp [allListsOfLen]
-  | 0, _ :: _, h, _ => by simp at h
-  | k + 1, [], h, _ => by simp at h
-  | k + 1, x :: xs, h, hmem => by
-    simp only [List.length_cons, Nat.succ.injEq] at h
-    simp only [allListsOfLen, List.mem_flatMap, List.mem_map]
-    refine ⟨x, hmem x (List.mem_cons_self), xs,
-      mem_allListsOfLen h (fun y hy => hmem y (List.mem_cons_of_mem _ hy)), rfl⟩
-
 /-- All valid circuits of size `≤ s` on `n` inputs. -/
 def allCircuitsUpTo (n s : Nat) : List (List CircuitGate) :=
   (List.range (s + 1)).flatMap (allListsOfLen (allValidGates n s))
@@ -338,7 +261,7 @@ def allCircuitsUpTo (n s : Nat) : List (List CircuitGate) :=
 lemma allCircuitsUpTo_length_le (n s : Nat) :
     (allCircuitsUpTo n s).length ≤ (s + 1) * (2 + n + s + s * s) ^ s := by
   unfold allCircuitsUpTo
-  rw [length_flatMap_eq]
+  rw [List.length_flatMap]
   let B := 2 + n + s + s * s
   have hB_pos : 1 ≤ B := by omega
   have hlen : ∀ k ∈ List.range (s + 1), (allListsOfLen (allValidGates n s) k).length ≤ B ^ s := by
@@ -366,65 +289,6 @@ lemma mem_allCircuitsUpTo {n s : Nat} {c : List CircuitGate} (hc : ValidCircuit 
   refine ⟨c.length, List.mem_range.mpr (Nat.lt_succ_of_le hc.1), ?_⟩
   exact mem_allListsOfLen rfl (fun g hg => mem_allValidGates (hc.2 g hg))
 
-/-- All Boolean truth tables of length `m` (`2^m` lists). -/
-def allBoolTables : Nat → List (List Bool)
-  | 0 => [[]]
-  | m + 1 => (allBoolTables m).map (false :: ·) ++ (allBoolTables m).map (true :: ·)
-
-lemma allBoolTables_length (m : Nat) : (allBoolTables m).length = 2 ^ m := by
-  induction m with
-  | zero => simp [allBoolTables]
-  | succ m ih =>
-    simp only [allBoolTables, List.length_append, List.length_map, ih, pow_succ']
-    omega
-
-lemma allBoolTables_nodup (m : Nat) : (allBoolTables m).Nodup := by
-  induction m with
-  | zero => simp [allBoolTables]
-  | succ m ih =>
-    simp only [allBoolTables]
-    apply nodup_append_of
-    · exact nodup_map_of_inj_on ih (fun _ _ _ _ h => by injection h)
-    · exact nodup_map_of_inj_on ih (fun _ _ _ _ h => by injection h)
-    · intro a ha1 ha2
-      rw [List.mem_map] at ha1 ha2
-      rcases ha1 with ⟨_, _, rfl⟩
-      rcases ha2 with ⟨_, _, heq⟩
-      simp at heq
-
-lemma mem_allBoolTables_length {m : Nat} {t : List Bool} (ht : t ∈ allBoolTables m) :
-    t.length = m := by
-  induction m generalizing t with
-  | zero =>
-    simp only [allBoolTables, List.mem_singleton] at ht
-    subst ht; rfl
-  | succ m ih =>
-    simp only [allBoolTables, List.mem_append, List.mem_map] at ht
-    rcases ht with ⟨t0, ht0, rfl⟩ | ⟨t0, ht0, rfl⟩ <;> simp [ih ht0]
-
-private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} :
-    ∀ (A B : List α), A.Nodup → B.length < A.length → ∃ x ∈ A, x ∉ B
-  | [], _, _, hlt => by simp at hlt
-  | x :: xs, B, hnodup, hlt => by
-    classical
-    by_cases hxB : x ∈ B
-    · rw [List.nodup_cons] at hnodup
-      have hlen_erase : (B.erase x).length + 1 = B.length := by
-        have h1 := List.length_erase_of_mem hxB
-        have h2 : 0 < B.length := List.length_pos_of_mem hxB
-        omega
-      have hlt' : (B.erase x).length < xs.length := by
-        simp only [List.length_cons] at hlt
-        omega
-      obtain ⟨y, hy_xs, hy_not⟩ := exists_mem_not_mem_of_nodup_lt xs (B.erase x) hnodup.2 hlt'
-      refine ⟨y, List.mem_cons_of_mem _ hy_xs, ?_⟩
-      intro hyB
-      apply hy_not
-      rw [List.mem_erase_of_ne]
-      · exact hyB
-      · intro heq; subst heq; exact hnodup.1 hy_xs
-    · exact ⟨x, List.mem_cons_self, hxB⟩
-
 /-- Theorem PNP-13a (Shannon's Counting Lower Bound for Fan-In-2 Boolean Circuits):
     For any `n, s : Nat`, if `(s + 1) * (2 + n + s + s * s) ^ s < 2 ^ (2 ^ n)`,
     then there exists an `n`-bit Boolean function `f : (Nat → Bool) → Bool` that
@@ -441,7 +305,7 @@ theorem pnp_13a_shannon_counting_lower_bound (n s : Nat)
     simp only [circuitTables, List.length_map]
     exact lt_of_le_of_lt (allCircuitsUpTo_length_le n s) hcount
   obtain ⟨t, ht_all, ht_not⟩ :=
-    exists_mem_not_mem_of_nodup_lt (allBoolTables (2 ^ n)) circuitTables (allBoolTables_nodup _) hlt
+    Enumeration.exists_mem_not_mem_of_nodup_lt (allBoolTables_nodup _) hlt
   have ht_len : t.length = 2 ^ n := mem_allBoolTables_length ht_all
   let f : (Nat → Bool) → Bool := evalTable n (cubeInputs n) t
   refine ⟨f, ?_⟩
@@ -456,7 +320,7 @@ theorem pnp_13a_shannon_counting_lower_bound (n s : Nat)
   exact List.mem_map.mpr ⟨c, mem_allCircuitsUpTo hc, heq_table⟩
 
 /- ============================================================================
-   SECTION 2 (`PNP-14`): RAZBOROV–SMOLENSKY / LMN 50%-ERROR ORTHOGONALITY
+   SECTION 2 (`PNP-14`): PARITY ORTHOGONALITY ON THE BOOLEAN CUBE
    ============================================================================ -/
 
 /-- Sum of a real-valued function `f : (Nat → Bool) → ℝ` over `{0, 1}^n`. -/
@@ -591,11 +455,9 @@ lemma sumOverCube_pm_one_eq_agree_sub_disagree (n : Nat) (g : (Nat → Bool) →
     push_cast
     ring
 
-/-- Theorem PNP-14a (Razborov–Smolensky / LMN 50%-Error Orthogonality Theorem):
-    For every `n ≥ 1`, any `±1`-valued real polynomial `g = sumRealPolyTerms terms` of
-    degree `< n` (each term independent of at least one coordinate `k < n`) has zero correlation
-    with `paritySignRealN n` and therefore agrees with `paritySignRealN n` on `2 ^ (n - 1)`
-    inputs and disagrees on `2 ^ (n - 1)` inputs (exact 50% error). -/
+/-- For `n ≥ 1`, a `±1`-valued sum of real functions agrees with parity on exactly half of
+    the `n`-dimensional Boolean cube, provided each summand is independent of some coordinate
+    `k < n`. The proof pairs inputs that differ in that coordinate to show zero correlation. -/
 theorem pnp_14a_subdegree_boolean_disagreement_half (n : Nat) (hn : 1 ≤ n)
     (terms : List ((Nat → Bool) → ℝ))
     (h_subdeg : ∀ t ∈ terms, ∃ k, k < n ∧ ∀ x, t (setBit x k false) = t (setBit x k true))
@@ -729,28 +591,7 @@ theorem pnp_15a_parity_dnf_width_ge_n (n : Nat) (T : Term)
     rw [List.mem_range] at hk
     rcases hcov k hk with ⟨b, hb⟩
     exact List.mem_map.mpr ⟨(k, b), hb, rfl⟩
-  -- `Nodup` list contained in `T.map Prod.fst` has length `≤ T.length`.
-  have hlen_le : ∀ (A B : List Nat), A.Nodup → (∀ k ∈ A, k ∈ B) → A.length ≤ B.length := by
-    intro A B hA hAB
-    induction A generalizing B with
-    | nil => simp
-    | cons y ys ih =>
-      rw [List.nodup_cons] at hA
-      have hy_B := hAB y (List.mem_cons_self)
-      have hys_sub : ∀ z ∈ ys, z ∈ B.erase y := by
-        intro z hz
-        rw [List.mem_erase_of_ne]
-        · exact hAB z (List.mem_cons_of_mem _ hz)
-        · intro heq; subst heq; exact hA.1 hz
-      have hlen_er : (B.erase y).length + 1 = B.length := by
-        have h1 := List.length_erase_of_mem hy_B
-        have h2 : 0 < B.length := List.length_pos_of_mem hy_B
-        omega
-      have := ih (B.erase y) hA.2 hys_sub
-      simp only [List.length_cons]
-      omega
-  have := hlen_le (List.range n) (T.map Prod.fst) hnodup hsub
-  simpa [List.length_range, List.length_map] using this
+  simpa [List.length_range, List.length_map] using hnodup.length_le_of_subset hsub
 
 lemma trueParityInputs_length (n : Nat) (hn : 1 ≤ n) :
     ((cubeInputs n).filter (fun x => parityBool n x)).length = 2 ^ (n - 1) := by
@@ -791,72 +632,69 @@ lemma trueParityInputs_length (n : Nat) (hn : 1 ≤ n) :
         omega
   exact (haux n hn).1
 
+/-- Extend a finite Boolean assignment by false outside its domain. -/
+private def extendAssignment {n : Nat} (x : Fin n → Bool) (i : Nat) : Bool :=
+  if hi : i < n then x ⟨i, hi⟩ else false
+
+/-- Specialize a term under `extendAssignment`. A required true bit past the end
+makes the term unsatisfiable. Required false bits past the end are dropped. -/
+private def restrictTerm (n : Nat) : Term → Option (List (CircuitComplexity.Literal n))
+  | [] => some []
+  | (index, positive) :: tail =>
+    if bound : index < n then
+      (restrictTerm n tail).map (fun literals => ⟨⟨index, bound⟩, positive⟩ :: literals)
+    else if positive then none else restrictTerm n tail
+
+private theorem restrictTerm_eval {n : Nat} (x : Fin n → Bool) (term : Term) :
+    (match restrictTerm n term with
+    | some literals => literals.all (fun literal => literal.eval x)
+    | none => false) = evalTerm (extendAssignment x) term := by
+  induction term with
+  | nil => rfl
+  | cons literal tail inductionHypothesis =>
+    obtain ⟨index, positive⟩ := literal
+    change (match restrictTerm n ((index, positive) :: tail) with
+      | some literals => literals.all (fun literal => literal.eval x)
+      | none => false) =
+        ((extendAssignment x index == positive) && evalTerm (extendAssignment x) tail)
+    rw [← inductionHypothesis]
+    by_cases bound : index < n
+    · cases restricted : restrictTerm n tail <;> cases positive <;>
+        simp [restrictTerm, extendAssignment, CircuitComplexity.Literal.eval, bound, restricted]
+    · cases positive <;> simp [restrictTerm, extendAssignment, bound]
+
+private theorem extendAssignment_flip {n : Nat} (x : Fin n → Bool)
+    (index : Fin n) :
+    extendAssignment (Function.update x index (!x index)) =
+      fun i => if i = index.val then !(extendAssignment x index.val) else extendAssignment x i := by
+  funext i
+  by_cases bound : i < n
+  · simp only [extendAssignment, bound, ↓reduceDIte, Function.update_apply, Fin.ext_iff,
+      index.isLt, Fin.eta]
+  · have different : i ≠ index.val := fun equal => bound (equal ▸ index.isLt)
+    simp only [extendAssignment, bound, ↓reduceDIte, different, ↓reduceIte]
+
 /-- Theorem PNP-15b (Exponential `2^(n-1)` DNF Size Lower Bound for `PARITY_n`):
     For every `n ≥ 1`, any DNF `D` computing `parityBool n` (`∀ x, evalDNF x D = parityBool n x`)
     must have at least `2 ^ (n - 1)` terms (`2 ^ (n - 1) ≤ D.length`). -/
 theorem pnp_15b_parity_dnf_size_ge_two_pow (n : Nat) (hn : 1 ≤ n) (D : DNF)
     (hcomp : ∀ x : Nat → Bool, evalDNF x D = parityBool n x) :
     2 ^ (n - 1) ≤ D.length := by
-  let trueInputs := (cubeInputs n).filter (fun x => parityBool n x)
-  -- Each `T ∈ D` can satisfy at most ONE `x ∈ trueInputs`!
-  have huniq : ∀ T ∈ D, ∀ x ∈ trueInputs, ∀ y ∈ trueInputs,
-      evalTerm x T = true → evalTerm y T = true → x = y := by
-    intro T hT x hx y hy hxT hyT
-    have himp : ∀ z : Nat → Bool, evalTerm z T = true → parityBool n z = true := by
-      intro z hz
-      rw [← hcomp z]
-      unfold evalDNF
-      rw [List.any_eq_true]
-      exact ⟨T, hT, hz⟩
-    have hcov := (pnp_15a_parity_dnf_width_ge_n n T ⟨x, hxT⟩ himp).1
-    apply cubeInputs_pairwise_distinct n x (List.mem_filter.mp hx).1 y (List.mem_filter.mp hy).1
-    intro i hi
-    rcases hcov i hi with ⟨b, hb⟩
-    rw [evalTerm_eq_true_iff] at hxT hyT
-    rw [hxT (i, b) hb, hyT (i, b) hb]
-  -- Count `trueInputs.length ≤ D.length` by induction on `trueInputs`!
-  have hcov_all : ∀ x ∈ trueInputs, ∃ T ∈ D, evalTerm x T = true := by
-    intro x hx
-    have hpar : parityBool n x = true := (List.mem_filter.mp hx).2
-    rw [← hcomp x] at hpar
-    unfold evalDNF at hpar
-    rwa [List.any_eq_true] at hpar
-  have hcount_le : ∀ (L : List (Nat → Bool)) (D' : DNF),
-      L.Nodup →
-      (∀ x ∈ L, ∃ T ∈ D', evalTerm x T = true) →
-      (∀ T ∈ D', ∀ x ∈ L, ∀ y ∈ L, evalTerm x T = true → evalTerm y T = true → x = y) →
-      L.length ≤ D'.length := by
-    intro L D' hL hcovL huniqL
-    induction L generalizing D' with
-    | nil => simp
-    | cons x xs ih =>
-      rw [List.nodup_cons] at hL
-      obtain ⟨T, hTD, hxT⟩ := hcovL x (List.mem_cons_self)
-      have hxs_cov : ∀ y ∈ xs, ∃ T' ∈ D'.erase T, evalTerm y T' = true := by
-        intro y hy
-        obtain ⟨T', hT'D, hyT'⟩ := hcovL y (List.mem_cons_of_mem _ hy)
-        refine ⟨T', ?_, hyT'⟩
-        rw [List.mem_erase_of_ne]
-        · exact hT'D
-        · intro heq
-          subst heq
-          have hxy := huniqL T' hTD x (List.mem_cons_self) y (List.mem_cons_of_mem _ hy) hxT hyT'
-          subst hxy
-          exact hL.1 hy
-      have hxs_uniq : ∀ T' ∈ D'.erase T, ∀ u ∈ xs, ∀ v ∈ xs,
-          evalTerm u T' = true → evalTerm v T' = true → u = v :=
-        fun T' hT' u hu v hv => huniqL T' (List.mem_of_mem_erase hT') u
-          (List.mem_cons_of_mem _ hu) v (List.mem_cons_of_mem _ hv)
-      have hlen_er : (D'.erase T).length + 1 = D'.length := by
-        have h1 := List.length_erase_of_mem hTD
-        have h2 : 0 < D'.length := List.length_pos_of_mem hTD
-        omega
-      have := ih (D'.erase T) hL.2 hxs_cov hxs_uniq
-      simp only [List.length_cons]
-      omega
-  have hnodup_ti : trueInputs.Nodup := (cubeInputs_nodup n).filter _
-  have hle := hcount_le trueInputs D hnodup_ti hcov_all huniq
-  rw [trueParityInputs_length n hn] at hle
-  exact hle
+  let finite : CircuitComplexity.DNF n := ⟨D.filterMap (restrictTerm n)⟩
+  have finiteComputes (x : Fin n → Bool) : finite.eval x = parityBool n (extendAssignment x) := by
+    rw [← hcomp, CircuitComplexity.DNF.eval, evalDNF]
+    change (D.filterMap (restrictTerm n)).any _ = _
+    rw [List.any_filterMap]
+    apply List.any_congr rfl
+    intro term
+    cases restricted : restrictTerm n term <;>
+      simpa only [restricted] using restrictTerm_eval x term
+  have flips (x : Fin n → Bool) (index : Fin n) :
+      parityBool n (extendAssignment (Function.update x index (!x index))) =
+        !(parityBool n (extendAssignment x)) := by
+    rw [extendAssignment_flip]
+    exact parityBool_flipBit n index.val index.isLt (extendAssignment x)
+  exact (finite.flip_complexity_lb hn _ finiteComputes flips).trans
+    (List.length_filterMap_le (restrictTerm n) D)
 
 end ComplexityBarriers.CircuitLowerBounds

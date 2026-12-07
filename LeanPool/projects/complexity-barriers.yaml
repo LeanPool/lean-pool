@@ -1,13 +1,12 @@
 slug: complexity-barriers
 title: Proof Complexity, Polynomial Orthogonality, and Complexity Meta-Barriers
-summary: Formalizes three self-contained tracks from chainsyncstore/lean4-complexity-adjudicator
-  (ProofComplexity, CircuitLowerBounds, MetaBarriers): Extended Resolution and RUP soundness,
-  a derived-clause (non-axiom) Omega(n) Resolution width lower bound for PHP_n^(n+1), the
-  Ben-Sasson-Wigderson tree-like size-width tradeoff, exact 50%-error parity orthogonality
-  for +/-1-valued real sums whose terms each omit a coordinate < n, finite acceptance-rate
-  Natural Proofs impossibility, adaptive OracleTree relativization (fixed-verifier collapse
-  and countable polynomial-depth diagonalization), multilinear interpolation
-  (mle_eq_on_cube_prefix), and a finite-alphabet transcript counting collision.
+summary: >-
+  Three tracks from chainsyncstore/lean4-complexity-adjudicator cover Extended Resolution
+  and RUP soundness, a derived-clause width bound for the pigeonhole principle, and the
+  leaf-count size-width tradeoff for tree-like Resolution with weakening. They also cover
+  exact parity disagreement counts on the Boolean cube, a finite acceptance-rate bound,
+  depth-bounded oracle decision trees, multilinear interpolation, and a finite-alphabet
+  transcript collision.
 branch: computational complexity theory
 entry_module: LeanPool.ComplexityBarriers
 authors:
@@ -16,7 +15,7 @@ source:
   doi: 10.1145/375827.375835
   github_repo: chainsyncstore/lean4-complexity-adjudicator
   commit: 1d02fefc2868cc2a673107cfefd7d1a15411ebca
-license: Apache-2.0
+license: MIT
 status: verified
 provenance: AI
 main_declarations:
@@ -29,31 +28,34 @@ main_declarations:
 - ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction
 main_results:
 - declaration: ComplexityBarriers.ProofComplexity.pnp_10d_er_proof_soundness
-  informal: Any valid Extended Resolution derivation (with OR/XOR extensions, RUP, and
-    Resolution steps) of the empty clause proves the input CNF is unsatisfiable.
+  informal: Extended Resolution steps (resolution, RUP, and fresh-variable OR/XOR
+    extensions) preserve satisfiability. If the resulting database contains the empty
+    clause, the input CNF is unsatisfiable.
 - declaration: ComplexityBarriers.ProofComplexity.pnp_11b_php_resolution_width_lower_bound
-  informal: For every n at least 3, any Resolution refutation of the Pigeonhole Principle
-    PHP_n^(n+1) contains a derived (non-axiom) clause of width at least n / 3 + 1.
+  informal: For n at least 3, every Resolution refutation of the pigeonhole principle
+    for n + 1 pigeons and n holes contains a derived clause of width at least ⌊n/3⌋ + 1.
 - declaration: ComplexityBarriers.ProofComplexity.pnp_12a_bsw_treelike_size_width
-  informal: If a CNF of max clause width at most w0 admits a tree-like Resolution refutation
-    of size strictly less than 2^d, then it admits a tree-like Resolution refutation of
-    width at most w0 + d.
+  informal: If a CNF of maximum clause width at most w0 has a tree-like Resolution
+    refutation with weakening and fewer than 2^d leaves, it has a tree-like Resolution
+    refutation with weakening of width at most w0 + d. This is a leaf-count variant of
+    Ben-Sasson and Wigderson's Theorem 3.3.
 - declaration: ComplexityBarriers.CircuitLowerBounds.pnp_14a_subdegree_boolean_disagreement_half
-  informal: Any +/-1-valued real sum whose terms each omit at least one coordinate below n
-    agrees with n-bit Parity on 2^(n-1) inputs and disagrees on 2^(n-1) inputs (n >= 1).
+  informal: For n at least 1, a real sum taking values in {−1, 1} agrees with n-bit parity
+    on half the Boolean cube and disagrees on the other half, provided each summand is
+    independent of at least one of the first n coordinates.
 - declaration: ComplexityBarriers.MetaBarriers.pnp_16a_natural_proofs_prf_barrier
-  informal: On m-bit truth tables, no Boolean property can simultaneously be (num/den)-large,
-    useful against a class C, and have acceptance-rate gap at most errNum/errDen < num/den
-    on a nonempty family F subseteq C.
+  informal: A fixed Boolean property that accepts at least a num/den fraction of all
+    m-bit truth tables and rejects all members of a class C has acceptance-rate gap at
+    least num/den when tested on any nonempty family F contained in C.
 - declaration: ComplexityBarriers.MetaBarriers.pnp_17b_bgs_oracle_separation
-  informal: For every countable enumeration of polynomial-depth adaptive oracle decision
-    trees, there exists a Boolean oracle B whose unary NP^B language is not decided by any
-    machine in the enumeration (alongside fixed-verifier single-query collapse and
-    multilinear interpolation mle_eq_on_cube_prefix).
+  informal: For an indexed family of adaptive Boolean oracle decision trees M(k,n) of
+    depth at most n^k + k, some Boolean oracle B makes every index k fail at some length
+    n to decide whether B accepts any Boolean word of length n.
 - declaration: ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction
-  informal: Finite counting collision: any length-q transcript map from 2^(2^n) n-bit
-    Boolean tables into a finite alphabet of size p with p^q < 2^(2^n) maps two distinct
-    Boolean tables to identical transcripts and outputs.
+  informal: >-
+    If p^q < 2^(2^n), any map from n-input Boolean truth tables to length-q transcripts
+    over an alphabet of size at most p gives two distinct tables the same transcript.
+    Every output function of the transcript therefore gives the same output on both.
 tags:
 - proof-complexity
 - complexity-theory

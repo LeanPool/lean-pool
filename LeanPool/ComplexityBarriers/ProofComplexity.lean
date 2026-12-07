@@ -5,14 +5,14 @@ Authors: Chaos EMB
 -/
 module
 
-public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.List.Dedup
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+import Mathlib.Data.Nat.Find
 
 /-!
 # Proof Complexity: Extended Resolution Soundness, PHP Width Lower Bound & BSW Size–Width
+
+Adapted from `lean/PvsNPProofComplexity.lean`.
+The upstream MIT notice is in `LeanPool/ComplexityBarriers.lean`.
 
 This module formalizes core results in propositional proof complexity:
 
@@ -22,17 +22,22 @@ This module formalizes core results in propositional proof complexity:
    - Proves `pnp_10a_resolution_sound`, `pnp_10b_or_extension_equisat`,
      `pnp_10c_xor_extension_equisat`, and `pnp_10d_er_proof_soundness`
      (any valid Extended Resolution + RUP + Resolution derivation of `[]` proves `¬ Satisfiable F`).
+   - See [Heule's proof-format overview](https://www.cs.utexas.edu/~marijn/drup/) for RUP and
+     its connection to Extended Resolution.
 2. **Pigeonhole Principle $\mathrm{PHP}_n^{n+1}$ Unsatisfiability & $\Omega(n)$ Width Bound:**
    - Defines `phpFormula (n : Nat) : CNF` (`n + 1` pigeons, `n` holes).
    - Proves `pnp_11a_php_unsat` for all `n : Nat`.
    - Proves `pnp_11b_php_resolution_width_lower_bound`: for every `n ≥ 3`, every Resolution
-     refutation of `phpFormula n` contains a derived (non-axiom) clause of width `≥ n / 3 + 1`.
+     refutation of `phpFormula n` contains a derived clause of width at least `⌊n/3⌋ + 1`.
+     Ben-Sasson and Wigderson, §4.2, give the background for the pigeonhole clauses.
 3. **Ben-Sasson–Wigderson Tree-Like Resolution Size–Width Tradeoff:**
    - Defines `TreeResWProof` (tree-like Resolution with weakening), `treeWSize`,
      and `treeWMaxWidth`.
-   - Proves `pnp_12a_bsw_treelike_size_width`: if `F` has max axiom width `≤ w₀` and admits a
-     tree-like Resolution refutation of size `< 2^d`, then `F` admits a tree-like Resolution
-     refutation of width `≤ w₀ + d`.
+   - Proves `pnp_12a_bsw_treelike_size_width`, a leaf-count variant of Theorem 3.3 of
+     [Short Proofs Are Narrow—Resolution Made Simple](https://doi.org/10.1145/375827.375835).
+     If `F` has maximum axiom width `≤ w₀` and admits a tree-like refutation with weakening
+     and fewer than `2^d` leaves, it admits a tree-like refutation with weakening of
+     width `≤ w₀ + d`.
 -/
 
 @[expose] public section
@@ -47,7 +52,7 @@ namespace ComplexityBarriers.ProofComplexity
 inductive Literal where
   | pos (v : Nat)
   | neg (v : Nat)
-  deriving DecidableEq, Repr
+  deriving DecidableEq
 
 /-- Underlying variable index of a literal. -/
 def Literal.var : Literal → Nat
@@ -573,36 +578,6 @@ private lemma impliedByPigeons_dedup (n : Nat) {S : List Nat} {c : Clause}
   intro p hp
   exact hs p (List.mem_dedup.mpr hp)
 
-private def listIdxOf {α : Type*} [DecidableEq α] (x : α) : List α → Nat
-  | [] => 0
-  | y :: ys => if y = x then 0 else 1 + listIdxOf x ys
-
-private lemma listIdxOf_lt_length {α : Type*} [DecidableEq α] :
-    ∀ (l : List α) (x : α), x ∈ l → listIdxOf x l < l.length
-  | [], _, h => by simp at h
-  | y :: ys, x, h => by
-    simp only [listIdxOf, List.length_cons]
-    by_cases hyx : y = x
-    · simp [hyx]
-    · simp only [hyx, ↓reduceIte]
-      have hx : x ∈ ys := (List.mem_cons.mp h).resolve_left (fun heq => hyx heq.symm)
-      have := listIdxOf_lt_length ys x hx
-      omega
-
-private lemma listIdxOf_inj {α : Type*} [DecidableEq α] :
-    ∀ (l : List α) {x y : α}, x ∈ l → y ∈ l → listIdxOf x l = listIdxOf y l → x = y
-  | [], _, _, hx, _, _ => by simp at hx
-  | z :: zs, x, y, hx, hy, heq => by
-    simp only [listIdxOf] at heq
-    by_cases hzx : z = x <;> by_cases hzy : z = y
-    · subst hzx; subst hzy; rfl
-    · rw [ite_eq_left hzx, ite_eq_right hzy] at heq; omega
-    · rw [ite_eq_right hzx, ite_eq_left hzy] at heq; omega
-    · rw [ite_eq_right hzx, ite_eq_right hzy] at heq
-      have hx' : x ∈ zs := (List.mem_cons.mp hx).resolve_left (fun h => hzx h.symm)
-      have hy' : y ∈ zs := (List.mem_cons.mp hy).resolve_left (fun h => hzy h.symm)
-      exact listIdxOf_inj zs hx' hy' (by omega)
-
 private lemma phpVar_inj (n : Nat) (h1 h2 p1 p2 : Nat) (hh1 : h1 < n) (hh2 : h2 < n)
     (heq : phpVar n p1 h1 = phpVar n p2 h2) :
     p1 = p2 ∧ h1 = h2 := by
@@ -635,7 +610,7 @@ private lemma not_impliedByPigeons_nil (n : Nat) {S : List Nat} (hlen : S.length
     else
       let p := v / n
       let h := v % n
-      p ∈ S && h == listIdxOf p S
+      p ∈ S && h == S.idxOf p
   have ha_holes : ∀ cl ∈ holeAxioms n, evalClause a cl = true := by
     intro cl hcl
     simp only [holeAxioms, List.mem_flatMap, List.mem_range] at hcl
@@ -651,21 +626,20 @@ private lemma not_impliedByPigeons_nil (n : Nat) {S : List Nat} (hlen : S.length
         rw [Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt hh, Nat.zero_add,
           Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hh]
         exact ⟨rfl, rfl⟩
-      have ha1 : a (phpVar n p1 h) = true → p1 ∈ S ∧ h = listIdxOf p1 S := by
+      have ha1 : a (phpVar n p1 h) = true → p1 ∈ S ∧ h = S.idxOf p1 := by
         intro ht
         simp only [a, hn0, ↓reduceDIte, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq,
           (hdiv_mod p1).1, (hdiv_mod p1).2] at ht
         exact ht
-      have ha2 : a (phpVar n p2 h) = true → p2 ∈ S ∧ h = listIdxOf p2 S := by
+      have ha2 : a (phpVar n p2 h) = true → h = S.idxOf p2 := by
         intro ht
         simp only [a, hn0, ↓reduceDIte, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq,
           (hdiv_mod p2).1, (hdiv_mod p2).2] at ht
-        exact ht
+        exact ht.2
       by_cases h1t : a (phpVar n p1 h) = true
       · by_cases h2t : a (phpVar n p2 h) = true
         · rcases ha1 h1t with ⟨hp1S, hidx1⟩
-          rcases ha2 h2t with ⟨hp2S, hidx2⟩
-          have hp_eq := listIdxOf_inj S hp1S hp2S (by omega)
+          have hp_eq := (List.idxOf_inj hp1S).mp (hidx1.symm.trans (ha2 h2t))
           omega
         · have h2f : a (phpVar n p2 h) = false := Bool.eq_false_iff.mpr h2t
           simp [evalClause, evalLit, h2f]
@@ -674,10 +648,10 @@ private lemma not_impliedByPigeons_nil (n : Nat) {S : List Nat} (hlen : S.length
     · simp at hcond
   have ha_pigs : ∀ p ∈ S, evalClause a (pigeonAxiom n p) = true := by
     intro p hp
-    have hidx : listIdxOf p S < n := lt_of_lt_of_le (listIdxOf_lt_length S p hp) hlen
+    have hidx : S.idxOf p < n := lt_of_lt_of_le (List.idxOf_lt_length_of_mem hp) hlen
     have hn0 : n ≠ 0 := by omega
     rw [evalClause_pigeonAxiom_iff]
-    refine ⟨listIdxOf p S, hidx, ?_⟩
+    refine ⟨S.idxOf p, hidx, ?_⟩
     simp only [a, hn0, ↓reduceDIte, phpVar, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
     rw [Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt hidx, Nat.zero_add,
       Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hidx]
@@ -745,26 +719,6 @@ private lemma exists_clause_in_resProof_mid_pigeons {n : Nat} (hn : 3 ≤ n)
         exact ⟨c', S, Or.inr (Or.inr hder), hgt, hle, himp, hmin⟩
     · rcases ih1 h1 with ⟨c', S, hder, hgt, hle, himp, hmin⟩
       exact ⟨c', S, Or.inr (Or.inl hder), hgt, hle, himp, hmin⟩
-
-private lemma nodup_length_le_of_subset {α : Type*} :
-    ∀ (A B : List α), A.Nodup → (∀ x ∈ A, x ∈ B) → A.length ≤ B.length
-  | [], _, _, _ => by simp
-  | x :: xs, B, hnodup, hsub => by
-    classical
-    rw [List.nodup_cons] at hnodup
-    have hx_B : x ∈ B := hsub x (List.mem_cons_self)
-    have hxs_sub : ∀ y ∈ xs, y ∈ B.erase x := by
-      intro y hy
-      rw [List.mem_erase_of_ne]
-      · exact hsub y (List.mem_cons_of_mem x hy)
-      · intro heq; subst heq; exact hnodup.1 hy
-    have hlen_erase : (B.erase x).length + 1 = B.length := by
-      have h1 := List.length_erase_of_mem hx_B
-      have h2 : 0 < B.length := List.length_pos_of_mem hx_B
-      omega
-    have ih := nodup_length_le_of_subset xs (B.erase x) hnodup.2 hxs_sub
-    simp only [List.length_cons]
-    omega
 
 private lemma php_hole_cover_of_min_pigeons (n : Nat) (c : Clause) (p : Nat) (Sp : List Nat)
     (himp : impliedByPigeons n (p :: Sp) c)
@@ -929,58 +883,38 @@ private lemma clause_width_ge_of_hole_cover (n : Nat) (c : Clause) (p : Nat) (Sp
       (∃ l ∈ c, (l = Literal.pos (phpVar n p h)) ∨ (∃ q, l = Literal.neg (phpVar n q h)))) :
     n ≤ Sp.length + c.length := by
   classical
-  let uncovered := (List.range n).filter
-    (fun h => !Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))
+  let isCovered := fun h => Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false)
+  let covered := (List.range n).filter isCovered
+  let uncovered := (List.range n).filter (fun h => !isCovered h)
   have huncov_len : n ≤ Sp.length + uncovered.length := by
-    have hsum : ∀ (L : List Nat),
-        L.length ≤
-          (L.filter (fun h =>
-            Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length +
-          (L.filter (fun h =>
-            !Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length := by
-      intro L
-      induction L with
-      | nil => simp
-      | cons x xs ih =>
-        by_cases hx : Sp.any (fun q => if hq : q ∈ Sp then x == h_of q hq else false) = true
-        · simp [hx]; omega
-        · have hxf : Sp.any (fun q => if hq : q ∈ Sp then x == h_of q hq else false) = false :=
-            Bool.eq_false_iff.mpr hx
-          simp [hxf]; omega
-    have hcov_le :
-        ((List.range n).filter (fun h =>
-          Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length ≤
-        Sp.length := by
-      let cov := (List.range n).filter (fun h =>
-        Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))
+    have hcov_le : covered.length ≤ Sp.length := by
       let img := Sp.attach.map (fun ⟨q, hq⟩ => h_of q hq)
-      have hsub : ∀ h ∈ cov, h ∈ img := by
+      have hsub : covered ⊆ img := by
         intro h hh
         rw [List.mem_filter] at hh
-        simp only [List.any_eq_true] at hh
+        simp only [isCovered, List.any_eq_true] at hh
         rcases hh.2 with ⟨q, hq, heq⟩
         simp only [hq, ↓reduceDIte, beq_iff_eq] at heq
         simp only [img, List.mem_map, List.mem_attach, true_and, Subtype.exists]
         exact ⟨q, hq, heq.symm⟩
-      have hnodup : cov.Nodup := List.nodup_range.filter _
-      have hlen_le : cov.length ≤ img.length := nodup_length_le_of_subset cov img hnodup hsub
-      have himg_len : img.length = Sp.length := by simp [img]
-      exact le_trans hlen_le (le_of_eq himg_len)
-    have htot := hsum (List.range n)
+      have hnodup : covered.Nodup := List.nodup_range.filter _
+      simpa [img] using hnodup.length_le_of_subset hsub
+    have htot := List.length_eq_length_filter_add (l := List.range n) isCovered
     rw [List.length_range] at htot
-    change n ≤ ((List.range n).filter _).length + uncovered.length at htot
+    change n = covered.length + uncovered.length at htot
     omega
   have huncov_le_c : uncovered.length ≤ c.length := by
     have hnodup_u : uncovered.Nodup := List.nodup_range.filter _
-    have hmap_in : ∀ h ∈ uncovered, h ∈ c.map (fun l => l.var % n) := by
+    have hmap_in : uncovered ⊆ c.map (fun l => l.var % n) := by
       intro h hh
       rw [List.mem_filter] at hh
       have hmem_r := hh.1
       have hnot_cov := hh.2
       rcases hhole_cover h hmem_r with ⟨q, hq, heq⟩ | ⟨l, hl, hpos | ⟨q, hneg⟩⟩
       · exfalso
-        have hfalse : Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false) = false :=
+        have hfalse : isCovered h = false :=
           Bool.eq_false_iff.mpr (by intro ht; simp [ht] at hnot_cov)
+        dsimp [isCovered] at hfalse
         rw [List.any_eq_false] at hfalse
         have := hfalse q hq
         simp [hq, heq] at this
@@ -996,16 +930,11 @@ private lemma clause_width_ge_of_hole_cover (n : Nat) (c : Clause) (p : Nat) (Sp
         rw [List.mem_range] at hmem_r
         simp only [Literal.var, phpVar]
         rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hmem_r]
-    let imgs := c.map (fun l => l.var % n)
-    have hlen_le : uncovered.length ≤ imgs.length :=
-      nodup_length_le_of_subset uncovered imgs hnodup_u hmap_in
-    have himgs_len : imgs.length = c.length := by simp [imgs]
-    omega
+    simpa only [List.length_map] using hnodup_u.length_le_of_subset hmap_in
   omega
 
-private lemma clause_width_ge_of_mid_pigeons (n : Nat) (_hn : 3 ≤ n) (c : Clause)
-    (S : List Nat) (hS_pos : 0 < S.length) (_hS_le : S.length ≤ n)
-    (himp : impliedByPigeons n S c)
+private lemma clause_width_ge_of_mid_pigeons (n : Nat) (c : Clause)
+    (S : List Nat) (hS_pos : 0 < S.length) (himp : impliedByPigeons n S c)
     (hmin : ∀ S' : List Nat, impliedByPigeons n S' c → S.length ≤ S'.length) :
     n ≤ (S.length - 1) + c.length := by
   classical
@@ -1016,8 +945,8 @@ private lemma clause_width_ge_of_mid_pigeons (n : Nat) (_hn : 3 ≤ n) (c : Clau
   have hnot_Sp : ¬ impliedByPigeons n Sp c := by
     intro hSp
     have := hmin Sp hSp
-    rw [hS_eq] at this
-    simp at this
+    simp only [hS_eq, List.length_cons] at this
+    omega
   simp only [impliedByPigeons, not_forall, Bool.not_eq_true] at hnot_Sp
   rcases hnot_Sp with ⟨a, ha_holes, ha_Sp, hc_false⟩
   have hSp_witness : ∀ q ∈ Sp, ∃ h < n, a (phpVar n q h) = true :=
@@ -1033,7 +962,7 @@ private lemma clause_width_ge_of_mid_pigeons (n : Nat) (_hn : 3 ≤ n) (c : Clau
 
 /-- Theorem PNP-11b (Derived-Clause $\Omega(n)$ Resolution Width Lower Bound for `PHP_n^{n+1}`):
     For every `n ≥ 3`, any Resolution refutation `π : ResProof (phpFormula n) []`
-    contains a derived (non-axiom) clause `c'` of width `≥ n / 3 + 1`. -/
+    contains a derived clause `c'` of width at least `⌊n/3⌋ + 1`. -/
 theorem pnp_11b_php_resolution_width_lower_bound (n : Nat) (hn : 3 ≤ n)
     (π : ResProof (phpFormula n) []) :
     ∃ c', DerivedInResProof π c' ∧ n / 3 + 1 ≤ c'.length := by
@@ -1043,7 +972,7 @@ theorem pnp_11b_php_resolution_width_lower_bound (n : Nat) (hn : 3 ≤ n)
   rcases exists_clause_in_resProof_mid_pigeons hn π hnot with
     ⟨c', S, hder, hgt, hle, himp, hmin⟩
   have hc_bound :=
-    clause_width_ge_of_mid_pigeons n hn c' S (by omega) (by omega) himp hmin
+    clause_width_ge_of_mid_pigeons n c' S (by omega) himp hmin
   exact ⟨c', hder, by omega⟩
 
 /- ============================================================================
@@ -1101,23 +1030,6 @@ private lemma restrictClause_length_le (v : Nat) (val : Bool) (c c' : Clause)
     · simp only [hhit, ↓reduceIte, Option.some.injEq] at h
       rw [← h]
       exact List.Sublist.length_le (List.filter_sublist)
-
-private lemma dedup_length_le_cons {α : Type*} [DecidableEq α] (d : α) (L1 L2 : List α) :
-    (L1 ++ L2).dedup.length ≤ 1 + ((L1.filter (· != d)) ++ (L2.filter (· != d))).dedup.length := by
-  let A := (L1 ++ L2).dedup
-  let B := d :: ((L1.filter (· != d)) ++ (L2.filter (· != d))).dedup
-  have hsub : ∀ x ∈ A, x ∈ B := by
-    intro x hx
-    rw [List.mem_dedup, List.mem_append] at hx
-    by_cases hxd : x = d
-    · subst hxd; exact List.mem_cons_self
-    · apply List.mem_cons_of_mem
-      rw [List.mem_dedup, List.mem_append]
-      rcases hx with hx1 | hx2
-      · left; exact List.mem_filter.mpr ⟨hx1, by simp [bne_iff_ne, hxd]⟩
-      · right; exact List.mem_filter.mpr ⟨hx2, by simp [bne_iff_ne, hxd]⟩
-  have hlen := nodup_length_le_of_subset A B (List.nodup_dedup _) hsub
-  simpa [A, B, List.length_cons, Nat.add_comm] using hlen
 
 /-- Lift a proof from `restrictCNF v val F` back to `F` by adding `dropLit` to every clause. -/
 private noncomputable def liftRestrictedProof {F : CNF} (v : Nat) (val : Bool) :
@@ -1218,7 +1130,7 @@ private lemma liftRestrictedProof_width {F : CNF} (v : Nat) (val : Bool)
         let A := ((dropLit :: c1).filter (· != Literal.pos w) ++
                   (dropLit :: c2).filter (· != Literal.neg w)).dedup
         let B := dropLit :: resolveOn w c1 c2
-        have hsub : ∀ x ∈ A, x ∈ B := by
+        have hsub : A ⊆ B := by
           intro x hx
           rw [List.mem_dedup, List.mem_append] at hx
           rcases hx with hx1 | hx2
@@ -1236,7 +1148,8 @@ private lemma liftRestrictedProof_width {F : CNF} (v : Nat) (val : Bool)
               unfold resolveOn
               rw [List.mem_dedup, List.mem_append]
               exact Or.inr (List.mem_filter.mpr ⟨hxc2, hx2.2⟩)
-        have hlen := nodup_length_le_of_subset A B (List.nodup_dedup _) hsub
+        have hnodup : A.Nodup := List.nodup_dedup _
+        have hlen := hnodup.length_le_of_subset hsub
         simpa [A, B, List.length_cons, Nat.add_comm] using hlen
       have hbase : (resolveOn w c1 c2).length ≤ W := le_trans (le_max_left _ _) hW
       change (resolveOn w (dropLit :: c1) (dropLit :: c2)).length ≤
@@ -1307,22 +1220,9 @@ private lemma spliceUnitProof_width {F : CNF} (v : Nat) (val : Bool)
     · simp only [spliceUnitProof, treeWMaxWidth] at hπ ⊢
       dsimp at hunit
       have hres : (resolveOn v c0 [Literal.neg v]).length ≤ w0 := by
-        unfold resolveOn
-        have hsub :
-            ∀ l ∈ (c0.filter (· != Literal.pos v) ++
-              [Literal.neg v].filter (· != Literal.neg v)).dedup,
-            l ∈ c0.filter (· != Literal.pos v) := by
-          intro l hl
-          rw [List.mem_dedup, List.mem_append] at hl
-          rcases hl with hl1 | hl2
-          · exact hl1
-          · rw [List.mem_filter] at hl2
-            simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl2
-            exact absurd hl2.1 hl2.2
-        have hlen1 := nodup_length_le_of_subset _ _ (List.nodup_dedup _) hsub
-        have hfilt : (c0.filter (· != Literal.pos v)).length ≤ w0 :=
-          le_trans (List.Sublist.length_le List.filter_sublist) hc0_len
-        omega
+        have hsub := (List.dedup_sublist (c0.filter (· != Literal.pos v))).trans
+          List.filter_sublist
+        simpa [resolveOn] using Nat.le_trans hsub.length_le hc0_len
       change max c.length
         (max (resolveOn v c0 [Literal.neg v]).length
           (max c0.length (treeWMaxWidth π_unit))) ≤ W
@@ -1330,22 +1230,9 @@ private lemma spliceUnitProof_width {F : CNF} (v : Nat) (val : Bool)
     · simp only [spliceUnitProof, treeWMaxWidth] at hπ ⊢
       dsimp at hunit
       have hres : (resolveOn v [Literal.pos v] c0).length ≤ w0 := by
-        unfold resolveOn
-        have hsub :
-            ∀ l ∈ ([Literal.pos v].filter (· != Literal.pos v) ++
-              c0.filter (· != Literal.neg v)).dedup,
-            l ∈ c0.filter (· != Literal.neg v) := by
-          intro l hl
-          rw [List.mem_dedup, List.mem_append] at hl
-          rcases hl with hl1 | hl2
-          · rw [List.mem_filter] at hl1
-            simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl1
-            exact absurd hl1.1 hl1.2
-          · exact hl2
-        have hlen1 := nodup_length_le_of_subset _ _ (List.nodup_dedup _) hsub
-        have hfilt : (c0.filter (· != Literal.neg v)).length ≤ w0 :=
-          le_trans (List.Sublist.length_le List.filter_sublist) hc0_len
-        omega
+        have hsub := (List.dedup_sublist (c0.filter (· != Literal.neg v))).trans
+          List.filter_sublist
+        simpa [resolveOn] using Nat.le_trans hsub.length_le hc0_len
       change max c.length
         (max (resolveOn v [Literal.pos v] c0).length
           (max (treeWMaxWidth π_unit) c0.length)) ≤ W
@@ -1445,6 +1332,13 @@ private noncomputable def restrictTreeWProof {F : CNF} (v : Nat) (val : Bool) :
           exact ⟨Or.inr (List.mem_filter.mpr ⟨hl2.1.1, hl2.2⟩), hl2.1.2⟩
       · simp only [treeWSize]; omega
 
+private lemma restrictTreeWRefutation {F : CNF} (v : Nat) (val : Bool) {c : Clause}
+    (π : TreeResWProof F c) (hnot : (if val then Literal.pos v else Literal.neg v) ∉ c)
+    (hempty : c.filter (· != (if val then Literal.neg v else Literal.pos v)) = []) :
+    ∃ restricted : TreeResWProof (restrictCNF v val F) [], treeWSize restricted ≤ treeWSize π := by
+  obtain ⟨restricted, hsize⟩ := restrictTreeWProof v val π hnot
+  exact ⟨TreeResWProof.weaken (fun l hl => hempty ▸ hl) restricted, hsize⟩
+
 private lemma restrictCNF_maxWidth {F : CNF} (v : Nat) (val : Bool) (w0 : Nat)
     (hw0 : ∀ c0 ∈ F, c0.length ≤ w0) :
     ∀ c0' ∈ restrictCNF v val F, c0'.length ≤ w0 := by
@@ -1513,94 +1407,45 @@ private lemma bsw_treelike_aux :
             exact Or.inr (List.mem_filter.mpr ⟨hpos2, by simp⟩)
           rw [hres] at hmem
           simp at hmem
-        have hc1_nil : c1.filter (· != Literal.pos v) = [] := by
-          rw [List.eq_nil_iff_forall_not_mem]
-          intro l hl
-          have hmem : l ∈ resolveOn v c1 c2 := by
-            unfold resolveOn
-            rw [List.mem_dedup, List.mem_append]
-            exact Or.inl hl
-          rw [hres] at hmem
-          simp at hmem
-        have hc2_nil : c2.filter (· != Literal.neg v) = [] := by
-          rw [List.eq_nil_iff_forall_not_mem]
-          intro l hl
-          have hmem : l ∈ resolveOn v c1 c2 := by
-            unfold resolveOn
-            rw [List.mem_dedup, List.mem_append]
-            exact Or.inr hl
-          rw [hres] at hmem
-          simp at hmem
-        have hpow : 2 ^ (d + 1) = 2 ^ d + 2 ^ d := by ring
+        have hfilters := List.append_eq_nil_iff.mp ((List.dedup_eq_nil _).mp hres)
+        obtain ⟨left, hleft⟩ := restrictTreeWRefutation v false π1 hnot1 hfilters.1
+        obtain ⟨right, hright⟩ := restrictTreeWRefutation v true π2 hnot2 hfilters.2
+        have hleft_pos := treeWSize_pos π1
+        have hright_pos := treeWSize_pos π2
+        have hleft_width := restrictCNF_maxWidth v false w0 hw0
+        have hright_width := restrictCNF_maxWidth v true w0 hw0
+        have hw0_le : w0 ≤ w0 + d + 1 := by omega
+        have hpow : 2 ^ (d + 1) = 2 ^ d + 2 ^ d := by rw [Nat.pow_succ]; omega
         by_cases h1 : treeWSize π1 < 2 ^ d
-        · obtain ⟨π1', hsz1'⟩ := restrictTreeWProof v false π1 hnot1
-          have hπ1'_nil :
-              c1.filter (· != (if false then Literal.neg v else Literal.pos v)) = [] := by
-            simpa using hc1_nil
-          let π1'' : TreeResWProof (restrictCNF v false F) [] :=
-            TreeResWProof.weaken (fun l hl => by rw [hπ1'_nil] at hl; exact hl) π1'
-          have hsz1'' : treeWSize π1'' ≤ treeWSize π1 := hsz1'
-          have hM1 : d + treeWSize π1'' < M := by
-            have := treeWSize_pos π2
-            omega
-          obtain ⟨σ1, hσ1⟩ := ihM (d + treeWSize π1'') hM1 d (restrictCNF v false F) w0
-            (restrictCNF_maxWidth v false w0 hw0) π1'' (le_refl _) (by omega)
+        · have hM1 : d + treeWSize left < M := by omega
+          obtain ⟨σ1, hσ1⟩ := ihM (d + treeWSize left) hM1 d (restrictCNF v false F) w0
+            hleft_width left (le_refl _) (by omega)
           let π_pos := liftRestrictedProof v false σ1
           have hπ_pos_w : treeWMaxWidth π_pos ≤ w0 + d + 1 :=
             liftRestrictedProof_width v false w0 hw0 σ1 (w0 + d) (by omega) hσ1
-          obtain ⟨π2', hsz2'⟩ := restrictTreeWProof v true π2 hnot2
-          have hπ2'_nil :
-              c2.filter (· != (if true then Literal.neg v else Literal.pos v)) = [] := by
-            simpa using hc2_nil
-          let π2'' : TreeResWProof (restrictCNF v true F) [] :=
-            TreeResWProof.weaken (fun l hl => by rw [hπ2'_nil] at hl; exact hl) π2'
-          have hsz2'' : treeWSize π2'' ≤ treeWSize π2 := hsz2'
-          have hM2 : (d + 1) + treeWSize π2'' < M := by
-            have := treeWSize_pos π1
-            omega
-          obtain ⟨σ2, hσ2⟩ := ihM ((d + 1) + treeWSize π2'') hM2 (d + 1) (restrictCNF v true F) w0
-            (restrictCNF_maxWidth v true w0 hw0) π2'' (le_refl _) (by omega)
+          have hM2 : (d + 1) + treeWSize right < M := by omega
+          obtain ⟨σ2, hσ2⟩ := ihM ((d + 1) + treeWSize right) hM2 (d + 1) (restrictCNF v true F) w0
+            hright_width right (le_refl _) (by omega)
           refine ⟨spliceUnitProof v true π_pos σ2, ?_⟩
-          have hw0_le : w0 ≤ w0 + d + 1 := by omega
           exact spliceUnitProof_width v true π_pos w0 (w0 + d + 1) hw0 hw0_le hπ_pos_w σ2 hσ2
         · have h2 : treeWSize π2 < 2 ^ d := by omega
-          obtain ⟨π2', hsz2'⟩ := restrictTreeWProof v true π2 hnot2
-          have hπ2'_nil :
-              c2.filter (· != (if true then Literal.neg v else Literal.pos v)) = [] := by
-            simpa using hc2_nil
-          let π2'' : TreeResWProof (restrictCNF v true F) [] :=
-            TreeResWProof.weaken (fun l hl => by rw [hπ2'_nil] at hl; exact hl) π2'
-          have hsz2'' : treeWSize π2'' ≤ treeWSize π2 := hsz2'
-          have hM2 : d + treeWSize π2'' < M := by
-            have := treeWSize_pos π1
-            omega
-          obtain ⟨σ2, hσ2⟩ := ihM (d + treeWSize π2'') hM2 d (restrictCNF v true F) w0
-            (restrictCNF_maxWidth v true w0 hw0) π2'' (le_refl _) (by omega)
+          have hM2 : d + treeWSize right < M := by omega
+          obtain ⟨σ2, hσ2⟩ := ihM (d + treeWSize right) hM2 d (restrictCNF v true F) w0
+            hright_width right (le_refl _) (by omega)
           let π_neg := liftRestrictedProof v true σ2
           have hπ_neg_w : treeWMaxWidth π_neg ≤ w0 + d + 1 :=
             liftRestrictedProof_width v true w0 hw0 σ2 (w0 + d) (by omega) hσ2
-          obtain ⟨π1', hsz1'⟩ := restrictTreeWProof v false π1 hnot1
-          have hπ1'_nil :
-              c1.filter (· != (if false then Literal.neg v else Literal.pos v)) = [] := by
-            simpa using hc1_nil
-          let π1'' : TreeResWProof (restrictCNF v false F) [] :=
-            TreeResWProof.weaken (fun l hl => by rw [hπ1'_nil] at hl; exact hl) π1'
-          have hsz1'' : treeWSize π1'' ≤ treeWSize π1 := hsz1'
-          have hM1 : (d + 1) + treeWSize π1'' < M := by
-            have := treeWSize_pos π2
-            omega
-          obtain ⟨σ1, hσ1⟩ := ihM ((d + 1) + treeWSize π1'') hM1 (d + 1) (restrictCNF v false F) w0
-            (restrictCNF_maxWidth v false w0 hw0) π1'' (le_refl _) (by omega)
+          have hM1 : (d + 1) + treeWSize left < M := by omega
+          obtain ⟨σ1, hσ1⟩ := ihM ((d + 1) + treeWSize left) hM1 (d + 1) (restrictCNF v false F) w0
+            hleft_width left (le_refl _) (by omega)
           refine ⟨spliceUnitProof v false π_neg σ1, ?_⟩
-          have hw0_le : w0 ≤ w0 + d + 1 := by omega
           exact spliceUnitProof_width v false π_neg w0 (w0 + d + 1) hw0 hw0_le hπ_neg_w σ1 hσ1
       · exact hex
 
-/-- Theorem PNP-12a (Ben-Sasson–Wigderson Tree-Like Resolution Size–Width Tradeoff):
-    If every clause in `F` has width `≤ w₀` and `F` admits a tree-like Resolution refutation `π`
-    of size `< 2^d`, then `F` admits a tree-like Resolution refutation `σ` of width `≤ w₀ + d`.
-    (Contrapositive: if every tree-like refutation of `F` requires width `> w₀ + d`, then every
-    tree-like refutation of `F` has size `≥ 2^d`.) -/
+/-- Theorem PNP-12a, a leaf-count variant of Ben-Sasson–Wigderson's Theorem 3.3.
+    If the axioms in `F` have width at most `w₀` and a tree-like Resolution refutation with
+    weakening has fewer than `2^d` leaves, there is a tree-like Resolution refutation with
+    weakening of width at most `w₀ + d`. -/
 theorem pnp_12a_bsw_treelike_size_width (F : CNF) (w0 d : Nat)
     (hw0 : ∀ c0 ∈ F, c0.length ≤ w0)
     (π : TreeResWProof F []) (hlt : treeWSize π < 2 ^ d) :
