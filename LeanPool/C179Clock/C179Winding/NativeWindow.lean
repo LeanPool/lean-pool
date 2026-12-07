@@ -7,6 +7,7 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.C179Clock.C179Winding.ProjectiveRay
+import LeanPool.C179Clock.C179Fold.CompleteGate
 public import LeanPool.C179Clock.C179Analytic.OriginalFourChart
 
 /-! # Native Window
@@ -27,68 +28,16 @@ variable {Γ X : Type*} [Group Γ] [MetricSpace X] [MulAction Γ X]
 
 omit [IsIsometricSMul Γ X] in
 /-- Proper discontinuity and torsion-freeness force a free action. -/
-theorem stabilizer_trivial [IsMulTorsionFree Γ] (g : Γ) (x : X) (h : g • x = x) : g = 1 := by
-  let s := MulAction.stabilizer Γ x
-  have : Finite s := ProperlyDiscontinuousSMul.finite_stabilizer x
-  let u : s := ⟨g, h⟩
-  exact (s.subtype.isOfFinOrder (isOfFinOrder_of_finite u)).eq_one'
-
-private theorem common_lower {I : Type*} (t : Finset I) (r : I → ℝ) (h : ∀ i, 0 < r i) :
-    ∃ d : ℝ, 0 < d ∧ ∀ i ∈ t, d ≤ r i := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => exact ⟨1,one_pos,by simp⟩
-  | insert a t _ ih =>
-    obtain ⟨d,hd,H⟩ := ih
-    refine ⟨min d (r a), lt_min hd (h a), ?_⟩
-    intro i hi
-    rcases Finset.mem_insert.mp hi with rfl|hi
-    · exact min_le_right _ _
-    · exact (min_le_left _ _).trans (H i hi)
+theorem stabilizer_trivial [IsMulTorsionFree Γ] (g : Γ) (x : X) (h : g • x = x) : g = 1 :=
+  A62U5.Deck.stabilizer_trivial g x h
 
 /-- One positive displacement bound, independent of both the nonidentity
 element and the point. Compactness is of the actual orbit quotient, not of X. -/
 theorem uniform_gap [LocallyCompactSpace X] [IsMulTorsionFree Γ]
     [CompactSpace (Quotient (MulAction.orbitRel Γ X))] :
-    ∃ ε : ℝ, 0<ε ∧ ∀ g : Γ, g≠1 → ∀ x : X, ε ≤ dist x (g • x) := by
-  classical
-  have localGap (x : X) : ∃ r : ℝ, 0<r ∧ ∀ y ∈ ball x r, ∀ g : Γ, g≠1 → r ≤ dist y (g • y) := by
-    obtain ⟨U,hU,HU⟩ := ProperlyDiscontinuousSMul.exists_nhds_image_smul_eq_self Γ x
-    obtain ⟨s,hs,HS⟩ := Metric.mem_nhds_iff.mp hU
-    refine ⟨s/2,by linarith,?_⟩
-    intro y hy g hg
-    by_contra! h
-    have hy' : dist y x < s/2 := hy
-    have hgy : dist (g • y) x < s := by
-      have H := dist_triangle (g • y) y x
-      rw [dist_comm (g • y) y] at H
-      linarith
-    exact hg (stabilizer_trivial g x (HU g
-      ⟨g • y, ⟨y,HS (show dist y x < s by linarith),rfl⟩,HS hgy⟩))
-  choose r pos H using localGap
-  let q := Quotient.mk (MulAction.orbitRel Γ X)
-  let U (x : X) := q '' ball x (r x)
-  have opens (i : X) : IsOpen (U i) := isOpenMap_quotient_mk'_mul _ isOpen_ball
-  have cover : univ ⊆ ⋃ i, U i := by
-    rintro ⟨x⟩ _
-    exact mem_iUnion.mpr ⟨x,⟨x,mem_ball_self (pos x),rfl⟩⟩
-  obtain ⟨t,ht⟩ := isCompact_univ.elim_finite_subcover U opens cover
-  obtain ⟨d,hd,Hd⟩ := common_lower t r pos
-  refine ⟨d,hd,?_⟩
-  intro g hg x
-  obtain ⟨i,hi,hh⟩ := mem_iUnion₂.mp (ht (mem_univ (q x)))
-  obtain ⟨y,hy,hxy⟩ := hh
-  obtain ⟨k,hk⟩ := MulAction.mem_orbit_iff.mp (MulAction.orbitRel_apply.mp (Quotient.exact
-    hxy.symm))
-  have hne : k⁻¹ * g * k ≠ 1 := by
-    intro hh
-    have e := congrArg (fun a => k*a*k⁻¹) hh
-    apply hg
-    simpa [mul_assoc] using e
-  apply (Hd i hi).trans
-  have h := H i y hy (k⁻¹*g*k) hne
-  rw [←dist_smul k,smul_smul] at h
-  simpa [mul_assoc,←hk,mul_smul] using h
+    ∃ ε : ℝ, 0<ε ∧ ∀ g : Γ, g≠1 → ∀ x : X, ε ≤ dist x (g • x) :=
+  A62U5.Deck.uniform_gap (Γ := Γ) (X := X)
+
 end IntrinsicGap
 /-- A sequence consisting of two geometric terms and a constant. -/
 def boost (a b eta r s : ℝ) (k : Nat) : ℝ := a*r^k + b*s^k + eta
@@ -246,7 +195,7 @@ theorem axis_of_gap (g : RGL) (hd : g.det.val = 1)
     using hd
   have H := discr_pos (a+d) 1 (by norm_num) (by
     intro z hz he
-    apply not_gap_of_unit_root g (by simp [hd]) hz _ hε hg
+    apply ProjectiveRay.not_gap_of_unit_root g (by simp [hd]) hz _ hε hg
     simp [Matrix.det_fin_two]
     dsimp [a,d] at he; push_cast at he
     have det' := congrArg (fun r : ℝ => (r:ℂ)) detg
@@ -272,134 +221,36 @@ theorem axis_of_gap (g : RGL) (hd : g.det.val = 1)
   intro z; rw [←mul_smul,GD,mul_smul,diag_scale l m hp (by linarith)]
 local instance : Fact (Even (Fintype.card (Fin 2))) := ⟨by decide⟩
 
-private theorem scales (s t : ℝ) (hs : 0 < s) (ht : 0 < t) (w : ℍ) :
-    scalePt s hs (scalePt t ht w)=scalePt (s*t) (mul_pos hs ht) w := by
-  apply ext_re_im <;> change _*(_*_) = _*_ <;> ring
-
-private theorem transfer_powers (g P : RGL) (r : ℝ) (hr : 0 < r)
-    (H : ∀ z : ℍ, g • (P • z)=P • (scalePt r hr z)) (u v : ℍ) (n : ℕ) :
-    dist u (g^n • v)=wind r hr (P⁻¹ • u) (P⁻¹ • v) n := by
-  have E (x : ℍ) (k : ℕ) : g^k • (P • x)=P • scalePt (r^k) (pow_pos hr k) x := by
-    induction k with
-    | zero =>
-      simp only [pow_zero, one_smul, smul_left_cancel_iff, scalePt, one_mul]
-      exact ext_re_im rfl rfl
-    | succ k ih => rw [pow_succ',mul_smul,ih,H,scales]; simp only [pow_succ']
-  have D := (isometry_GL P).dist_eq (P⁻¹ • u) (scalePt (r^n) (pow_pos hr n) (P⁻¹ • v))
-  rw [←E] at D
-  simpa [wind] using D
-
 /-- Both actual ports arbitrary; select the generator or its inverse *after*
 the ports and winding seed are fixed. Strict monotonicity starts at mark zero. -/
 theorem guest_direction (Γ : Subgroup PGL(2, ℝ)) [IsMulTorsionFree Γ]
     [ProperlyDiscontinuousSMul Γ ℍ] [CompactSpace (HostSurface Γ)]
     (g : Γ) (hne : g ≠ 1) (hs : ProjGenLinGroup.signDet g.val = 1) (u v : ℍ) :
     StrictMono (fun n : ℕ => dist u (g^n • v)) ∨
-    StrictMono (fun n : ℕ => dist u (g⁻¹^n • v)) := by
-  have : IsIsometricSMul Γ ℍ := ⟨fun k => Isometry.of_dist_eq (subgroup_dist Γ k)⟩
-  obtain ⟨ε,hε,H⟩ := uniform_gap (Γ := Γ) (X := ℍ)
-  obtain ⟨G,hn,hG⟩ := exists_normalized g.val
-  have hm := congrArg Units.val hs
-  rw [←hG,ProjGenLinGroup.val_signDet_mk] at hm
-  have hd : G.det.val=1 := by
-    rcases (abs_eq (by norm_num : (0:ℝ)≤1)).mp hn with h|h
-    · exact h
-    · rw [h] at hm; norm_num at hm
-  have hit (z : ℍ) : G • z=g • z := by change _=g.val • z; rw [←hG,pglMk_smul]
-  obtain ⟨P,r,hr,hr1,axis⟩ := axis_of_gap G hd hε (fun z => (hit z).symm ▸ H g hne z)
-  have rev (z : ℍ) : G⁻¹ • (P • z)=P • (scalePt r⁻¹ (inv_pos.mpr hr) z) := by
-    apply (MulAction.injective G)
-    change G • (G⁻¹ • (P • z))=G • (P • scalePt r⁻¹ _ z)
-    rw [smul_inv_smul,axis,scales]
-    simp only [mul_inv_cancel₀ hr.ne', smul_left_cancel_iff, scalePt, one_mul]
-    exact ext_re_im rfl rfl
-  rcases wind_monotone_direction hr1 (P⁻¹ • u) (P⁻¹ • v) with h|h
-  · left
-    have eqn (n : ℕ) : dist u (g^n • v)=wind r hr (P⁻¹ • u) (P⁻¹ • v) n := by
-      change dist u (g.val^n • v)=_
-      rw [←hG,←map_pow,pglMk_smul]; exact transfer_powers G P r hr axis u v n
-    simpa only [eqn] using h
-  · right
-    have eqn (n : ℕ) : dist u (g⁻¹^n • v)=wind r⁻¹ (inv_pos.mpr hr) (P⁻¹ • u) (P⁻¹ • v) n := by
-      change dist u (g.val⁻¹^n • v)=_
-      rw [←hG,←map_inv,←map_pow,pglMk_smul]; exact transfer_powers G⁻¹ P _ _ rev u v n
-    simpa only [eqn] using h
+    StrictMono (fun n : ℕ => dist u (g⁻¹^n • v)) :=
+  A62U5.Deck.guest_direction Γ g hne hs u v
+
 attribute [local instance] surfaceCont
 
 theorem orbit_net (Γ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ]
-    {D : ℝ} (hD : DiamLe Γ D) (u v : ℍ) : ∃ g : Γ, dist u (g • v) ≤ D := by
-  obtain ⟨g,H⟩ := nearest_orbit Γ u v
-  exact ⟨g,H ▸ hD (Quotient.mk _ u) (Quotient.mk _ v)⟩
+    {D : ℝ} (hD : DiamLe Γ D) (u v : ℍ) : ∃ g : Γ, dist u (g • v) ≤ D :=
+  A62U5.Deck.orbit_net Γ hD u v
 
-theorem radial_point (u : ℍ) (r : ℝ) (hr : 0 ≤ r) : ∃ z : ℍ, dist u z=r := by
-  let z : ℍ := ⟨⟨u.re,Real.exp (Real.log u.im+r)⟩,Real.exp_pos _⟩
-  refine ⟨z,?_⟩; rw [dist_of_re_eq (show u.re=z.re from rfl)]
-  change dist _ (Real.log (Real.exp _))=_
-  rw [Real.log_exp,Real.dist_eq]
-  simp [abs_of_nonneg hr]
+theorem radial_point (u : ℍ) (r : ℝ) (hr : 0 ≤ r) : ∃ z : ℍ, dist u z=r :=
+  A62U5.Deck.radial_point u r hr
 
 /-- A nonidentity guest deck element displacing u at most 2D.
 The exact constant (no +epsilon) follows from a finite minimum. -/
 theorem short_element (Γ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ]
     {D : ℝ} (hD : DiamLe Γ D) (h0 : 0 ≤ D) (u : ℍ) :
-    ∃ g : Γ, g≠1 ∧ dist u (g • u) ≤ 2*D := by
-  have near (r : ℝ) (hr : D<r) : ∃ g : Γ, g≠1 ∧ dist u (g • u) ≤ r+D := by
-    obtain ⟨x,hx⟩ := radial_point u r (h0.trans hr.le)
-    obtain ⟨g,hg⟩ := orbit_net Γ hD x u
-    refine ⟨g,?_,?_⟩
-    · rintro rfl; rw [one_smul,dist_comm,hx] at hg; linarith
-    · exact (dist_triangle u x _).trans (by linarith)
-  let s := {g : Γ | g≠1 ∧ dist u (g • u) ≤ 2*D+1}
-  have fin : s.Finite := by
-    apply (finite_disjoint_inter_image (Γ := Γ) (isCompact_singleton (x := u))
-      (isCompact_closedBall u (2*D+1))).subset
-    intro g hg; exact ⟨g • u,⟨u,by simp,rfl⟩,by simpa [dist_comm] using hg.2⟩
-  obtain ⟨g,hg,H⟩ := near (D+1) (by linarith)
-  obtain ⟨k,hk,Hk⟩ := Set.exists_min_image s (fun i : Γ => dist u (i • u)) fin ⟨g,hg,by linarith⟩
-  refine ⟨k,hk.1,?_⟩
-  by_contra! bad
-  let l := dist u (k • u)
-  obtain ⟨a,ha,Ha⟩ := near (l/2) (by dsimp [l]; linarith)
-  have less : dist u (a • u)<l := by dsimp [l] at *; linarith
-  exact less.not_ge (Hk a ⟨ha,less.le.trans hk.2⟩)
+    ∃ g : Γ, g≠1 ∧ dist u (g • u) ≤ 2*D :=
+  A62U5.Deck.short_element Γ hD h0 u
 
 /-- One seed mark in every forward interval [t,t+2D]. -/
 theorem gate_seed (Γ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ]
     {D t : ℝ} (hD : DiamLe Γ D) (h0 : 0 ≤ D) (ht : 0 ≤ t) (u v : ℍ) :
-    ∃ g : Γ, dist u (g • v) ∈ Icc t (t+2*D) := by
-  obtain ⟨x,hx⟩ := radial_point u (t+D) (add_nonneg ht h0)
-  obtain ⟨g,H⟩ := orbit_net Γ hD x v
-  refine ⟨g,?_,?_⟩
-  · have h := dist_triangle u (g • v) x; rw [dist_comm (g • v) x] at h; linarith
-  · linarith [dist_triangle u x (g • v)]
-private theorem sign_sq (s : SignTypeˣ) : s^2=1 := by
-  apply Units.ext
-  change (s:SignType)^2=1
-  cases he : (s:SignType) <;> first | rfl | exact False.elim (s.ne_zero he)
-
-private theorem short_positive (Γ : Subgroup PGL(2, ℝ)) [IsMulTorsionFree Γ]
-    [ProperlyDiscontinuousSMul Γ ℍ] {D : ℝ} (hD : DiamLe Γ D) (h0 : 0 ≤ D)
-    (o : Bool) (orient : o = true → PositiveHost Γ) (u : ℍ) :
-    ∃ g : Γ, g≠1 ∧ ProjGenLinGroup.signDet g.val=1 ∧ dist u (g • u)≤stepCost o D := by
-  obtain ⟨s,hs,H⟩ := short_element Γ hD h0 u
-  cases o with
-  | true => exact ⟨s,hs,orient rfl s,H⟩
-  | false =>
-    refine ⟨s^2,fun he => hs ((isOfFinOrder_iff_pow_eq_one.mpr ⟨2,by decide,he⟩).eq_one'),?_,?_⟩
-    · change ProjGenLinGroup.signDet (s.val^2)=1
-      rw [map_pow,sign_sq]
-    · rw [pow_two,mul_smul]
-      have h := dist_triangle u (s • u) (s • (s • u))
-      rw [subgroup_dist] at h; change _ ≤ 4*D; linarith
-
-private theorem step_bound (Γ : Subgroup PGL(2, ℝ)) (g : Γ) (u v : ℍ) (k : ℕ) :
-    dist u (g^k • v)≤dist u v+(k:ℝ)*dist u (g • u) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    have h := dist_triangle u (g • u) (g • (g^k • v))
-    rw [subgroup_dist] at h
-    rw [pow_succ',mul_smul]; push_cast; linarith
+    ∃ g : Γ, dist u (g • v) ∈ Icc t (t+2*D) :=
+  A62U5.Deck.gate_seed Γ hD h0 ht u v
 
 /-- From the actual quotient diameter bound, construct a single seed and
 a single positive generator producing all L+3 consecutive, strictly increasing
@@ -410,26 +261,8 @@ theorem acquire_gate (Δ : Subgroup PGL(2, ℝ)) [IsMulTorsionFree Δ]
     (o : Bool) (orient : o = true → PositiveHost Δ) (a b : ℍ) (L : ℕ) :
     ∃ g w : Δ, ProjGenLinGroup.signDet g.val=1 ∧
       StrictMono (fun k : ℕ => dist a (g^k • (w • b))) ∧
-      ∀ i, i<L+3 → dist a (g^i • (w • b)) ∈ Icc t (t+gateWidth o L D) := by
-  obtain ⟨s,hs,hsign,hstep⟩ := short_positive Δ hD h0 o orient a
-  obtain ⟨w,hw⟩ := gate_seed Δ hD h0 ht a b
-  obtain ⟨g,sg,bd,mono⟩ : ∃ g : Δ, ProjGenLinGroup.signDet g.val=1 ∧
-      dist a (g • a)≤stepCost o D ∧ StrictMono (fun k : ℕ => dist a (g^k • (w • b))) := by
-    rcases guest_direction Δ s hs hsign a (w • b) with H|H
-    · exact ⟨s,hsign,hstep,H⟩
-    · refine ⟨s⁻¹,by change ProjGenLinGroup.signDet (s.val⁻¹)=1; rw [map_inv,hsign,inv_one],?_,H⟩
-      rw [←subgroup_dist Δ s a (s⁻¹ • a),smul_inv_smul,dist_comm]; exact hstep
-  refine ⟨g,w,sg,mono,?_⟩
-  intro i hi
-  have low := mono.monotone (Nat.zero_le i)
-  simp only [pow_zero,one_smul] at low
-  refine ⟨hw.1.trans low,?_⟩
-  have hpos : 0≤stepCost o D := dist_nonneg.trans bd
-  have hiR : (i:ℝ)≤(L:ℝ)+2 := by exact_mod_cast (show i≤L+2 by omega)
-  have h := step_bound Δ g a (w • b) i
-  dsimp [gateWidth]
-  linarith [hw.2,mul_le_mul_of_nonneg_left bd (Nat.cast_nonneg (α := ℝ)
-    i),mul_le_mul_of_nonneg_right hiR hpos]
+      ∀ i, i<L+3 → dist a (g^i • (w • b)) ∈ Icc t (t+gateWidth o L D) :=
+  A62U5.Deck.acquire_gate Δ hD h0 ht o orient a b L
 
 private theorem clock_strict (P : ℝ[X]) (hP : P.natDegree ≤ 2)
     (dP : ∀ t, 0 ≤ t → 0 < P.derivative.eval t) : StrictMonoOn (fun t => P.eval t) (Ici 0) := by
@@ -486,7 +319,7 @@ theorem printed_unlabelled_window_to_original_germs (Γ : Subgroup PGL(2, ℝ))
     obtain ⟨k,hk⟩ := gate (g^i.val*w) (by simpa only [mul_smul] using loc i.val i.isLt)
     exact ⟨k,by simpa only [mul_smul] using hk⟩
   choose k hm using get
-  obtain ⟨τ,rec⟩ := guest_trace g.val sg
+  obtain ⟨τ,rec⟩ := ProjectiveRay.guest_trace g.val sg
   have rec' (n : ℕ) : Real.cosh (y (n+3))-Real.cosh (y n)=τ*(Real.cosh (y (n+2))-Real.cosh (y
     (n+1))) :=
     rec a (w • b) n
