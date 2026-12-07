@@ -24,9 +24,11 @@ classification:
   - 11K06
 sources:
 - title: Period lengths of one-dimensional rational cut-and-project sequences
+  relationship: formalizes
   id: https://github.com/dkunert/cut-and-project/blob/main/LaTeX/rational_cut_and_project_gap_periods.tex
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Dirk Kunert
 related_formalizations:
 - name: dkunert/cut-and-project
   id: https://github.com/dkunert/cut-and-project

@@ -23,7 +23,7 @@ sources:
   - Tibor Fiala
 related_formalizations:
 - name: jtraverso/lean-pool
-  id: https://github.com/jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool/blob/523a4ae71168258f9142d70bccf650a140355650/LeanPool/BeckFialaMatrix/Basic.lean
   relationship: adapts
   note: 'Source revision recorded on import: 523a4ae71168258f9142d70bccf650a140355650.'
 status:

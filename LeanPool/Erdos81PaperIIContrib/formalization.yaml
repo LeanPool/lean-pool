@@ -21,7 +21,7 @@ sources:
   note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: jtraverso/lean-pool
-  id: https://github.com/jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool/blob/822738f3089d92c5e65a6bfb8c88c992e4699167/LeanPool/Erdos81PaperIIContrib/Chordal.lean
   relationship: adapts
 status:
   sorry_count: 0

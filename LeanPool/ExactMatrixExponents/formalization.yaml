@@ -17,13 +17,17 @@ classification:
   - 15A69
   - 68Q25
 sources:
-- title: Exact square, dual and rectangular matrix multiplication exponents
-  id: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+- title: The matrix multiplication exponent is nine fourths
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf
+  authors:
+  - OpenAI
+  note: The manuscript proves the square exponent for circuits with division and gives
+    bounds for the dual exponent and rectangular rank. The pinned Lean development
+    states the exact division-free results.
 related_formalizations:
 - name: openai/math
-  id: https://github.com/openai/math
+  id: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean
   relationship: adapts
   note: 'Source revision recorded on import: 3344da59991ed94f9ba711217b29c1d760badfa6.'
 status:

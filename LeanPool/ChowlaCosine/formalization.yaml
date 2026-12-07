@@ -17,9 +17,9 @@ classification:
   - 11K38
 sources:
 - title: A prime-square counterexample to Chowla's cosine conjecture
+  relationship: formalizes
   id: https://github.com/shengtongz/chowla-cosine-counterexample/blob/23b05e1a1668ee82b595de99a9e870db95adb927/manuscript/chowla_prime_square.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The manuscript is hosted in the upstream repository.
 related_formalizations:
 - name: shengtongz/chowla-cosine-counterexample
   id: https://github.com/shengtongz/chowla-cosine-counterexample

@@ -18,9 +18,9 @@ classification:
 sources:
 - title: Tensor products of Mycielskians of odd cycles with odd wheels and with extended
     Mycielskians of odd cycles are not word-representable
+  relationship: formalizes
   id: https://github.com/Horace-Maxwell/ai4math-results/blob/65dd8899dfe1abf289282f141222057d5593ca02/papers/wordrep-tensor/note.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The manuscript is hosted in the upstream repository.
 related_formalizations:
 - name: Horace-Maxwell/ai4math-results
   id: https://github.com/Horace-Maxwell/ai4math-results

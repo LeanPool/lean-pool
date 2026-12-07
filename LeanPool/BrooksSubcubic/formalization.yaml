@@ -21,7 +21,7 @@ sources:
   - R. L. Brooks
 related_formalizations:
 - name: jtraverso/lean-pool
-  id: https://github.com/jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool/blob/aced439fd4161d118bf167a1e8d10553f28913fe/LeanPool/BrooksSubcubic/Main.lean
   relationship: adapts
   note: 'Source revision recorded on import: aced439fd4161d118bf167a1e8d10553f28913fe.'
 status:

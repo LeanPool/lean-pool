@@ -22,12 +22,20 @@ classification:
 sources:
 - title: Graphs whose finite subgraphs have linear bipartization cost are countably
     colorable
-  id: https://github.com/plasma-ai/erdos-111/tree/de72caf0e388c729697b6813f4ea90bfe1617c7b
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  relationship: formalizes
+  id: https://github.com/plasma-ai/erdos-111/blob/de72caf0e388c729697b6813f4ea90bfe1617c7b/blueprint/proof.md
+  authors:
+  - Plasma AI
+  note: The blueprint follows the Lean development module by module and records its
+    relationship to the original Plasma AI argument.
+- title: Erdős Problem 111
+  id: https://www.erdosproblems.com/111
+  relationship: formalizes
+  note: The formalization answers the limit question about the finite edge-bipartization
+    cost.
 related_formalizations:
 - name: plasma-ai/erdos-111
-  id: https://github.com/plasma-ai/erdos-111
+  id: https://github.com/plasma-ai/erdos-111/tree/de72caf0e388c729697b6813f4ea90bfe1617c7b
   relationship: adapts
   note: 'Source revision recorded on import: de72caf0e388c729697b6813f4ea90bfe1617c7b.'
 status:

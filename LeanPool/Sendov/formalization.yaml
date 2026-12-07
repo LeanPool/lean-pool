@@ -23,15 +23,33 @@ classification:
   - 30C10
   - 12D10
 sources:
-- title: Sendov's conjecture in Lean
-  id: https://github.com/teorth/sendov/tree/1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+- title: A digestion of the proof of Sendov’s conjecture
+  relationship: formalizes
+  note: The exposition gives Tao’s adaptation of Lech Mazur’s proof and the strengthening
+    formalized here.
+  authors:
+  - Terence Tao
+  id: https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/
+- title: Sharp Schoenberg type inequalities and the de Bruin–Sharma problem
+  authors:
+  - Quanyu Tang
+  - Teng Zhang
+  id: https://arxiv.org/abs/2508.10341
+  relationship: background
+  location: Equation (5.1) and Remark 5.1
+  note: Source for the boundary argument.
 related_formalizations:
 - name: teorth/sendov
-  id: https://github.com/teorth/sendov
+  id: https://github.com/teorth/sendov/tree/1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d
   relationship: adapts
   note: 'Source revision recorded on import: 1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d.'
+- id: https://www.proofatlas.ai/formalizations/sendov-conjecture/
+  relationship: other
+  note: Lech Mazur's earlier Lean formalization of Sendov's conjecture at ProofAtlas
+    (https://www.proofatlas.ai/formalizations/sendov-conjecture/), which the upstream
+    README credits with priority for both the proof and the first formalization. The
+    present development shares no code with it and additionally states the Phelps–Rodriguez
+    equality classification.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -1,11 +1,17 @@
 """Check required metadata and lossless initialization."""
 
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 import yaml
 
 from lean_pool.formalization import FILENAME, check
+
+REPOSITORY = Path(__file__).resolve().parents[2]
 
 
 @pytest.fixture
@@ -65,9 +71,7 @@ def test_repository_permalink_is_upstream_provenance(
     record = yaml.safe_load(project.read_text())
     assert record["sources"][0]["id"] == upstream
     assert record["sources"][0]["relationship"] == "other"
-    assert (
-        record["related_formalizations"][0]["id"] == "https://github.com/example/repo"
-    )
+    assert record["related_formalizations"][0]["id"] == upstream
 
 
 @pytest.mark.parametrize(
@@ -87,3 +91,172 @@ def test_bad_metadata_is_rejected(
     count, errors = check(tmp_path)
     assert count == 1
     assert any(diagnostic in error for error in errors)
+
+
+def test_declarations_follow_the_card_and_keep_annotations(
+    tmp_path: Path, project: Path
+) -> None:
+    """Detect missing, stale and repeated declarations without rewriting metadata."""
+    assert check(tmp_path, initialize=True) == (1, [])
+    card_path = tmp_path / "LeanPool" / "projects" / "example.yaml"
+    card = yaml.safe_load(card_path.read_text())
+    card["main_declarations"] = ["Example.renamed"]
+    card["main_results"] = [
+        {"declaration": "Example.renamed"},
+        {"declaration": "Example.supporting"},
+    ]
+    card_path.write_text(yaml.safe_dump(card))
+    record = yaml.safe_load(project.read_text())
+    record["status"]["main_results"].append({"declaration": "Example.result"})
+    project.write_text(yaml.safe_dump(record))
+
+    _, errors = check(tmp_path)
+    assert any(
+        "missing from the manifest: Example.renamed, Example.supporting" in error
+        for error in errors
+    )
+    assert any(
+        "absent from the project card: Example.result" in error for error in errors
+    )
+    assert any(
+        "duplicated in the manifest: Example.result" in error for error in errors
+    )
+
+    record["status"]["main_results"] = [
+        {"declaration": "Example.supporting"},
+        {"declaration": "Example.renamed", "file": "Example/Entry.lean"},
+    ]
+    curated = yaml.safe_dump(record)
+    project.write_text(curated)
+    assert check(tmp_path, initialize=True) == (1, [])
+    assert project.read_text() == curated
+
+
+def test_failed_render_can_be_retried(tmp_path: Path, project: Path) -> None:
+    """Do not leave an empty manifest if the card cannot be rendered."""
+    card_path = tmp_path / "LeanPool" / "projects" / "example.yaml"
+    corrected = card_path.read_text()
+    malformed = yaml.safe_load(corrected)
+    del malformed["license"]
+    card_path.write_text(yaml.safe_dump(malformed))
+
+    count, errors = check(tmp_path, initialize=True)
+    assert count == 1
+    assert errors and "cannot initialize formalization.yaml" in errors[0]
+    assert not project.exists()
+
+    card_path.write_text(corrected)
+    assert check(tmp_path, initialize=True) == (1, [])
+
+
+def _git(directory: Path, *arguments: str, check: bool = True) -> str:
+    return subprocess.run(
+        ["git", *arguments], cwd=directory, capture_output=True, text=True, check=check
+    ).stdout.strip()
+
+
+@pytest.mark.parametrize("manifest_state", ["valid", "missing", "stale"])
+def test_import_checks_committed_manifest_after_cleanup(
+    tmp_path: Path, project: Path, manifest_state: str
+) -> None:
+    """Exercise the wrapper against a local remote with a deterministic fake agent."""
+    assert check(tmp_path, initialize=True) == (1, [])
+    imported = tmp_path / "source"
+    imported.mkdir()
+    card = yaml.safe_load((tmp_path / "LeanPool/projects/example.yaml").read_text())
+    card.update(slug="imported", entry_module="LeanPool.Imported.Entry")
+    (imported / "card.yaml").write_text(yaml.safe_dump(card))
+    original = project.read_text()
+    manifest = yaml.safe_load(original)
+    manifest["review"]["notes"] = "Keep this upstream credit."
+    if manifest_state == "stale":
+        manifest["status"]["main_results"][0]["declaration"] = "Example.stale"
+    if manifest_state != "missing":
+        (imported / FILENAME).write_text(yaml.safe_dump(manifest))
+
+    checkout = tmp_path / "lean-pool"
+    checkout.mkdir()
+    shutil.move(tmp_path / "LeanPool", checkout)
+    shutil.copy(REPOSITORY / "lean-toolchain", checkout)
+    scripts = checkout / "scripts"
+    scripts.mkdir()
+    script = Path(shutil.copy(REPOSITORY / "scripts/import-formalization.sh", scripts))
+    package = checkout / "python/lean_pool"
+    package.mkdir(parents=True)
+    for name in ("registry.py", "formalization.py", "schemas"):
+        source = REPOSITORY / "python/lean_pool" / name
+        if source.is_dir():
+            shutil.copytree(source, package / name)
+        else:
+            shutil.copy(source, package)
+
+    remote = tmp_path / "remote"
+    remote.mkdir()
+    _git(remote, "init", "--bare")
+    _git(checkout, "init", "-b", "main")
+    _git(checkout, "config", "user.name", "Import fixture")
+    _git(checkout, "config", "user.email", "fixture@example.invalid")
+    _git(checkout, "config", "commit.gpgsign", "false")
+    _git(checkout, "add", ".")
+    _git(checkout, "commit", "-m", "Prepare test fixture")
+    _git(checkout, "remote", "add", "origin", str(remote))
+    _git(checkout, "push", "origin", "main")
+
+    binaries = tmp_path / "bin"
+    binaries.mkdir()
+    commands = {
+        "gh": 'if [ "$1" = pr ]; then echo "local test PR"; fi',
+        "lake": "exit 0",
+        "uv": 'shift 5\nexec "$IMPORT_TEST_PYTHON" "$@"',
+        "claude": (
+            "mkdir -p LeanPool/Imported\n"
+            'cp "$IMPORT_TEST_SOURCE/card.yaml" LeanPool/projects/imported.yaml\n'
+            'if [ -f "$IMPORT_TEST_SOURCE/formalization.yaml" ]; then\n'
+            '  cp "$IMPORT_TEST_SOURCE/formalization.yaml" LeanPool/Imported/\n'
+            "fi\n"
+            'echo "out-of-scope change" > LeanPool/Example/formalization.yaml'
+        ),
+    }
+    for name, body in commands.items():
+        command = binaries / name
+        command.write_text(f"#!/bin/sh\n{body}\n")
+        command.chmod(0o755)
+
+    branch = "refs/heads/import/imported"
+    result = subprocess.run(
+        [
+            "bash",
+            str(script),
+            "test-repository",
+            "--source-dir",
+            str(imported),
+            "--bumps-dir",
+            str(tmp_path / "worktrees"),
+            "--agent",
+            "claude",
+            "--slug",
+            "imported",
+            "--no-shared-packages",
+        ],
+        cwd=checkout,
+        capture_output=True,
+        text=True,
+        env={
+            **os.environ,
+            "PATH": f"{binaries}{os.pathsep}{os.environ['PATH']}",
+            "IMPORT_TEST_PYTHON": sys.executable,
+            "IMPORT_TEST_SOURCE": str(imported),
+        },
+        timeout=30,
+    )
+    if manifest_state == "valid":
+        assert result.returncode == 0, result.stderr
+        committed = _git(remote, "show", f"{branch}:LeanPool/Imported/{FILENAME}")
+        assert yaml.safe_load(committed) == manifest
+        assert _git(remote, "show", f"{branch}:LeanPool/Example/{FILENAME}") == (
+            original.strip()
+        )
+    else:
+        assert result.returncode != 0
+        assert "Worktree left at" in result.stderr
+        assert not _git(remote, "show-ref", "--verify", branch, check=False)

@@ -262,6 +262,31 @@ def test_dirty_projects_are_sharded_by_cost_only_when_large(
     assert single["mode"] == "single"
 
 
+def test_formalization_metadata_does_not_add_dirty_projects(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+) -> None:
+    """Metadata alone uses the warm build, and a mixed diff shards Lean changes."""
+    monkeypatch.chdir(ROOT)
+    sources = PLANNER["unit_sources"]()
+    largest = sorted(sources, key=lambda name: (-len(sources[name]), name))[:6]
+    metadata = [f"LeanPool/{name}/formalization.yaml" for name in sources]
+    listing = str(tmp_path / "changed.txt")
+    metadata_only = _plan(monkeypatch, capsys, metadata, CHANGED_FILES_PATH=listing)
+    assert metadata_only["mode"] == "single"
+    assert "0 dirty project(s)" in metadata_only["reason"]
+
+    lean = [f"LeanPool/{name}/Changed.lean" for name in largest]
+    mixed = _plan(monkeypatch, capsys, [*lean, *metadata], CHANGED_FILES_PATH=listing)
+    assert mixed["mode"] == "sharded"
+    assert sorted(
+        project
+        for shard in mixed["matrix"]["include"]
+        for project in shard["projects"].split()
+    ) == sorted(largest)
+
+
 def test_checked_in_costs_are_well_formed() -> None:
     """The committed measurement parses and holds non-negative seconds."""
     document = json.loads((ROOT / "scripts/ci/build-costs.json").read_text())

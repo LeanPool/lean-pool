@@ -17,9 +17,9 @@ classification:
   - 46C05
 sources:
 - title: A counterexample to the invariant subspace problem on ℓ²
+  relationship: formalizes
   id: https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The manuscript is hosted in the upstream repository.
 related_formalizations:
 - name: anthropics/formal-math
   id: https://github.com/anthropics/formal-math

@@ -18,10 +18,14 @@ classification:
   - 28A25
   - 44A10
 sources:
-- title: Matching masking rates for two-layer scans on normalized round area
+- title: 'Two-layer limits for null-clock scans with hidden focusing: quantitative
+    separation and a calibrated three-read certificate'
+  relationship: formalizes
   id: https://github.com/VanGogh7777/c196-lean/blob/4f45e33dc5376b362e13601adee77a0a76358387/paper/C196_v0.3.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The development formalizes the matching masking-rate bounds for normalized
+    round area from the pinned manuscript.
+  authors:
+  - Mark Gladden
 related_formalizations:
 - name: VanGogh7777/c196-lean
   id: https://github.com/VanGogh7777/c196-lean

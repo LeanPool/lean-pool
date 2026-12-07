@@ -18,13 +18,22 @@ classification:
   - 68Q45
   - 03B35
 sources:
-- title: Verified finite automata for finitely generated subgroups of F2
-  id: https://github.com/Arthur742Ramos/stallings-folding/tree/117dde0a8415d3da1787e15ad22a6223a744432d
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+- title: Topology of finite graphs
+  relationship: formalizes
+  id: https://doi.org/10.1007/BF02095993
+  note: The development formalizes a rank-two finite-recognizer special case, using
+    least congruences in place of a sequence of local folds.
+  authors:
+  - John R. Stallings
+- title: Stallings Foldings and Subgroups of Free Groups
+  authors:
+  - Ilya Kapovich
+  - Alexei Myasnikov
+  id: https://doi.org/10.1006/jabr.2001.9033
+  relationship: background
 related_formalizations:
 - name: Arthur742Ramos/stallings-folding
-  id: https://github.com/Arthur742Ramos/stallings-folding
+  id: https://github.com/Arthur742Ramos/stallings-folding/tree/117dde0a8415d3da1787e15ad22a6223a744432d
   relationship: adapts
   note: 'Source revision recorded on import: 117dde0a8415d3da1787e15ad22a6223a744432d.'
 status:

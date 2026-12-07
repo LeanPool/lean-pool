@@ -17,15 +17,21 @@ classification:
   - 15A69
   - 68Q25
 sources:
-- title: Matrix multiplication exponent at most 9/4 over every field
-  id: https://github.com/jzuiddam/omega-nine-quarters-all-fields/tree/615b591cddd8792173c17b58558ef3b9f11a702c
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+- title: An Upper Bound of 9/4 for the Matrix Multiplication Exponent
+  relationship: background
+  id: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf
+  authors:
+  - OpenAI
+  note: The manuscript proves the bound over the complex numbers. Zuiddam’s formalization
+    extends it to arbitrary fields using the pinned complex-field Lean development.
 related_formalizations:
 - name: jzuiddam/omega-nine-quarters-all-fields
-  id: https://github.com/jzuiddam/omega-nine-quarters-all-fields
+  id: https://github.com/jzuiddam/omega-nine-quarters-all-fields/tree/615b591cddd8792173c17b58558ef3b9f11a702c
   relationship: adapts
   note: 'Source revision recorded on import: 615b591cddd8792173c17b58558ef3b9f11a702c.'
+- id: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean
+  relationship: builds-on
+  note: 'Upstream revision: adc7f1241b42e322a6451854ab7e4b4c146bf78a.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0

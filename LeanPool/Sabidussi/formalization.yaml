@@ -19,9 +19,11 @@ classification:
   - 05C45
 sources:
 - title: 'Graph Puzzles III.1: A proof of Sabidussi''s compatibility conjecture'
+  relationship: formalizes
   id: https://github.com/gexahedron/sabidussi-lean/blob/032e640df0cc41d4d3d217f7c68628ab19cb3767/sabidussi_proof.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Nikolay Ulyanov
 related_formalizations:
 - name: gexahedron/sabidussi-lean
   id: https://github.com/gexahedron/sabidussi-lean

@@ -16,9 +16,9 @@ classification:
   - 12D15
 sources:
 - title: 'Sum of Squares in Lean: A Reference'
+  relationship: formalizes
   id: https://github.com/raresbuhai/sos-lean/blob/13b34721bc0969efa46f814a7f72c2f7605da988/docs/reference.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The manuscript is hosted in the upstream repository.
 related_formalizations:
 - name: raresbuhai/sos-lean
   id: https://github.com/raresbuhai/sos-lean

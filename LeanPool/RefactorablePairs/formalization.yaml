@@ -20,9 +20,21 @@ sources:
   relationship: formalizes
 related_formalizations:
 - name: hhmm-umr/consecutive-refactorable-numbers
-  id: https://github.com/hhmm-umr/consecutive-refactorable-numbers
+  id: https://github.com/hhmm-umr/consecutive-refactorable-numbers/tree/7ac11bf9156f2e0a49d935a27113a74bd483872a
   relationship: adapts
   note: 'Source revision recorded on import: 7ac11bf9156f2e0a49d935a27113a74bd483872a.'
+- id: https://github.com/lefttosolve2/open-math-agents/blob/ea3285feeaaa57fd0f2eeb16729aab4226ad2d62/proofs/RefactorableNumber.infinitely_many_consecutive_refactorable_pairs.lean
+  relationship: other
+  note: MrSeizy's November 28, 2026 Left to Solve proof uses the same square-pair,
+    Chinese remainder, square-divisor sieve and prime-factor counting strategy. It
+    uses a different CRT parameterization and prime cutoff. The December 4 release
+    packages a theorem for three arbitrary affine forms and separate divisor-count
+    and prime-factor APIs. The public sources do not establish whether the December
+    release was developed independently.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/86792
+  relationship: other
+  note: Cameron Lyons submitted a shorter version of the Left to Solve development
+    on November 29, 2026.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -22,7 +22,7 @@ sources:
   note: The Lean Pool card cites the upstream formalization.
 related_formalizations:
 - name: jtraverso/erdos-81-chordal-clique-partitions
-  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions/blob/main/preprints/PAPER_III/05_formalization/lean_v1.4_freeze/Contrib/SumZeroTriangles.lean
   relationship: adapts
 status:
   sorry_count: 0

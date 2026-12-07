@@ -75,3 +75,5 @@ used by Palomar. From the repository root, run
 `PYTHONPATH=python uv run --project python --locked python -m lean_pool.formalization --initialize`
 to fill missing files from their project cards. Review the sources, contributor credits,
 automation, and review status before committing. CI requires and validates each project's file.
+Keep the declaration names in `status.main_results` in sync with the project card.
+Individual results can carry additional annotations.

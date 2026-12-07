@@ -22,10 +22,14 @@ classification:
   - 15A69
   - 15A29
 sources:
-- title: Exact single-port graph identification from two response derivatives
+- title: Graph identification from first- and second-order response in single-port
+    reaction–diffusion systems
+  relationship: formalizes
   id: https://github.com/VanGogh7777/c145-lean/blob/75d25568c084c8aab4faee30bd94905a6d20c3ad/paper/C145_v0.6.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The development formalizes graph and port identification results from the
+    pinned manuscript.
+  authors:
+  - Mark Gladden
 related_formalizations:
 - name: VanGogh7777/c145-lean
   id: https://github.com/VanGogh7777/c145-lean

@@ -20,9 +20,11 @@ classification:
   - 05D05
 sources:
 - title: Runs of multiples in a finite set of integers
+  relationship: formalizes
   id: https://github.com/jas-ho/runs-of-multiples-lean/blob/8b7e5f23534c321722725f78b6e64981557f0ef5/docs/runs-of-multiples.pdf
-  relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Claude Opus 5.5 (AI; published by Jason Hoelscher-Obermaier)
 related_formalizations:
 - name: jas-ho/runs-of-multiples-lean
   id: https://github.com/jas-ho/runs-of-multiples-lean
