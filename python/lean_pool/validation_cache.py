@@ -101,6 +101,13 @@ class Check[T]:
 
 def checker_inputs(kind: str | None) -> tuple[str, ...]:
     """Track each check's implementation; unknown checks retain every input."""
+    if kind == "challenge":
+        return SHARED_INPUTS + (
+            "python/lean_pool/challenges.py",
+            "python/lean_pool/registry.py",
+            "scripts/ci/CheckChallengePair.lean",
+            "scripts/ci/LeanPoolLinters/Challenge.lean",
+        )
     if kind == "lint":
         return SHARED_INPUTS + LINT_INPUTS
     if kind in {"axioms", "backdoors", "declarations", "messages"}:

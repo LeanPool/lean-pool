@@ -23,8 +23,10 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlencode
 
+from lean_pool.challenges import PAIR_CACHE
 from lean_pool.indexes import requires_project_roots, structure_errors
 from lean_pool.registry import card_path, read_revision
+from lean_pool.validation_cache import read_receipts, write_receipts
 
 ARTIFACT = "rebase-project-build"
 ARCHIVE = f"{ARTIFACT}.tar.gz"
@@ -308,6 +310,7 @@ def pack(root: Path, base: str, head: str, output: Path) -> None:
         "head": head,
         "projects": projects,
         "sources": _source_hashes(root, projects),
+        "challenge_receipts": read_receipts(root / PAIR_CACHE / "passes.json"),
         "inputs": {
             name: hashlib.sha256((root / name).read_bytes()).hexdigest()
             for name in PINNED_INPUTS
@@ -455,6 +458,11 @@ def restore(
             if changed_sources:
                 members = _unchanged_members(root, members, sources)
             _restore_build_files(root, archive, members)
+            receipts = manifest.get("challenge_receipts")
+            if not changed_sources and isinstance(receipts, dict) and receipts:
+                directory = root / PAIR_CACHE
+                existing = read_receipts(directory / "passes.json")
+                write_receipts(directory, existing | receipts)
 
 
 def restore_new_main_projects(
