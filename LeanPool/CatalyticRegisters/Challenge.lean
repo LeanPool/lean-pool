@@ -38,14 +38,14 @@ public theorem problem_four_reg_powering_x13.{u} :
                     (Catalytic.CRing.natCast
                       (Catalytic.fact
                         (List.length
-                          (Catalytic.baseDigits 13 Catalytic.four_reg_powering_x13._proof_1
+                          (Catalytic.baseDigits 13 (by decide)
                             N)))))
                   1 →
                 Exists fun (prog : List (Catalytic.Pass4Instr R)) ↦
                   have ℓ :=
                     HSub.hSub
                       (List.length
-                        (Catalytic.baseDigits 13 Catalytic.four_reg_powering_x13._proof_1
+                        (Catalytic.baseDigits 13 (by decide)
                           N))
                       1;
                   And (LE.le (HPow.hPow 13 ℓ) N)

@@ -6,7 +6,8 @@ Run in a built checkout, using the Python tooling environment:
 
 Review the generated statements and run the pinned challenge checker after
 building the sources. Add genuine theorems to construction-only cards before
-running this script.
+running this script. When the printer emits a generated proof name, use a
+source-level statement with an explicit proof or a stable named lemma.
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 """
+GENERATED_PROOF = re.compile(r"\._?proof_\d[\d_]*(?![\w'])")
 
 
 def declarations(project: str, names: list[str]) -> list[dict[str, Any]]:
@@ -75,6 +77,11 @@ def theorem_source(
 ) -> str:
     """Print the explicit telescope as a theorem type in a common surface."""
     statement = record[rendering]
+    if match := GENERATED_PROOF.search(statement):
+        raise ValueError(
+            f"{record['name']} includes the generated proof {match[0][1:]}. "
+            "Write the shared statement with an explicit proof or a stable named lemma."
+        )
     # Delaboration sometimes prints binders used only in inferred arguments.
     binders = re.compile(r"(?P<opening>[(\[{⦃])(?P<name>[^\W\d][\w'₀-₉]*) :(?![=]) ?")
 
