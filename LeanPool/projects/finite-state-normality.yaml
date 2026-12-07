@@ -40,8 +40,13 @@ main_results:
     reading it preserves normality for a full-support Bernoulli law on a finite
     alphabet whenever it produces an infinite output.
   source_ref: >-
-    Weighted form of Agafonov's 1968 theorem, as presented in Huang and
-    Mayordomo, Selection and Agafonov's theorem (December 2026), Corollary 5.2,
+    Weighted form of Agafonov's 1968 theorem. Seiller and Simonsen,
+    Agafonov's Theorem for finite and infinite alphabets and probability
+    distributions different from equidistribution, Theorem 16,
+    https://arxiv.org/abs/2011.08552v3, gives the positive-Bernoulli preservation
+    result for finite and countably infinite alphabets. This formalization covers
+    the finite-alphabet case presented in Huang and Mayordomo, Selection and
+    Agafonov's theorem (December 2026), Corollary 5.2,
     https://xianghuang.org/mypages/notes/files/afgonov.pdf#page=13.
 - declaration: Agafonov.kamae_weiss_uniform
   informal: >-
@@ -84,11 +89,13 @@ main_results:
     two, a stream has finite-state dimension one relative to that distribution
     exactly when it is normal for its Bernoulli law.
   source_ref: >-
-    Upstream NormalityDimension.lean proves the weighted extension using
-    weighted Schnorr–Stimm and a divergence bound. The binary uniform
-    normal-to-dimension-one implication appears after Theorem 6.1 in
-    Dai, Lathrop, Lutz and Mayordomo, Finite-state dimension (2004),
-    https://doi.org/10.1016/S0304-3975(03)00244-5.
+    Jack H. Lutz, Borel Normality and Beyond (2024), Lecture 6, p. 9,
+    https://www.cbmsweb.org/wp-content/uploads/2024/07/Lutz_Lecture_6.pdf#page=9.
+    Taking equal laws in Lutz, A Divergence Formula for Randomness and
+    Dimension, Theorem 5.4, https://arxiv.org/pdf/0811.1825#page=13, gives
+    the weighted normal-to-dimension-one implication. The binary uniform
+    implication appears after Theorem 6.1 in Dai, Lathrop, Lutz and Mayordomo,
+    Finite-state dimension (2004), https://doi.org/10.1016/S0304-3975(03)00244-5.
 - declaration: DoobSelection.measure_selectedPreimage_eq_of_ae_infinite
   informal: >-
     For a finite alphabet with measurable singletons, non-anticipating

@@ -152,8 +152,9 @@ theorem IsWeightedBlockingNormal.sliding_lower {b : ℕ} {α : LetterDistributio
   apply hx.sliding_lower_at_length w hw (m + (w.length - 1)) (by omega) (α.wordMass w - ε)
   simpa only [Nat.add_sub_cancel] using hM m (le_max_left _ _)
 
-/-- Theorem 7.12: aligned blocking normality implies sliding normality for every
-probability vector. The proof uses exact product expectations and boundary counts. -/
+/-- Aligned blocking normality implies sliding normality for every probability vector,
+as in Huang and Mayordomo's Theorem 2.1. The proof uses exact product expectations
+and boundary counts. -/
 theorem IsWeightedBlockingNormal.isWeightedNormal {b : ℕ} {α : LetterDistribution b}
     {x : ℕ → Fin b} (hx : IsWeightedBlockingNormal α x) : IsWeightedNormal α x := by
   intro w

@@ -43,7 +43,8 @@ theorem exists_stationary_cesaro (M : Selector (Fin b) Q) (α : LetterDistributi
     FiniteMarkov.cesaro_zero_tendsto hs hi hπ,
     FiniteMarkov.cesaro_one_tendsto hs hi hπ⟩
 
-/-- Joint pre-read state/current-letter transitions, as in exposition Section 3.2. -/
+/-- Joint pre-read state and current-letter transitions used for the occupation estimates
+in Section 4 of Huang and Mayordomo's December 2026 manuscript. -/
 noncomputable def stateLetterMatrix (M : Selector (Fin b) Q) (α : LetterDistribution b) :
     Matrix (Q × Fin b) (Q × Fin b) ℝ :=
   fun qa rc => if M.step qa.1 qa.2 = rc.1 then α.prob rc.2 else 0

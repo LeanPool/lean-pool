@@ -64,7 +64,7 @@ theorem isWeightedNormal_iff_all_shifts_blocking {b : ℕ}
       IsWeightedBlockingNormal α (fun i => x (s + i)) := by
   rw [isWeightedNormal_iff_borel, isWeightedBorelNormal_iff_all_shifts_blocking]
 
-/-- The contained-prefix sliding convention in Section 7 has the same equivalence. -/
+/-- The contained-prefix sliding convention in Section 8 has the same equivalence. -/
 theorem weighted_contained_iff_blocking {b : ℕ}
     (α : LetterDistribution b) (x : ℕ → Fin b) :
     (∀ w : List (Fin b), Tendsto (fun n : ℕ => (containedBlockCount x w n : ℝ) / n)

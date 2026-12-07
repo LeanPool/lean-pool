@@ -71,7 +71,7 @@ theorem blockCount_gap {b : ℕ} (x : ℕ → Fin b) (w : List (Fin b))
 def containedBlockCount {b : ℕ} (x : ℕ → Fin b) (w : List (Fin b)) (n : ℕ) : ℕ :=
   blockCount x w (n - (w.length - 1))
 
-/-- The Section 7 prefix convention has a fixed boundary discrepancy of at most k−1. -/
+/-- The Section 8 prefix convention has a fixed boundary discrepancy of at most k−1. -/
 theorem blockCount_contained_bound {b : ℕ} (x : ℕ → Fin b) (w : List (Fin b)) (n : ℕ) :
     |(blockCount x w n : ℝ) - containedBlockCount x w n| ≤ (w.length - 1 : ℕ) := by
   obtain ⟨hl, hu⟩ := blockCount_gap x w (Nat.sub_le n (w.length - 1))

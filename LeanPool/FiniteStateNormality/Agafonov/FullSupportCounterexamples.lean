@@ -375,15 +375,15 @@ theorem alternating_not_normal : ¬ IsWeightedNormal zeroLaw alternating := by
   have := tendsto_nhds_unique tendsto_const_nhds h4
   norm_num at this
 
-/-- **Checked counterexample (Section 3.2).** For the point mass at `0`, a normal input, a
+/-- **Huang and Mayordomo, Example 5.3.** For the point mass at `0`, a normal input, a
 two-state selector with infinite output, and a selected sequence that is not normal. -/
 theorem agafonov_counterexample :
     IsWeightedNormal zeroLaw markedStream ∧ prevOne.InfiniteOutput markedStream ∧
       prevOne.Produces markedStream alternating ∧ ¬ IsWeightedNormal zeroLaw alternating :=
   ⟨markedStream_normal, prevOne_infiniteOutput, prevOne_produces, alternating_not_normal⟩
 
-/-- **Section 3.2.** Agafonov's theorem for an unrestricted letter law, as the manuscript's
-Section 3.2 sets it up, is false. Full support (`Agafonov.weighted_agafonov`) is needed. -/
+/-- **Huang and Mayordomo, Example 5.3.** The full-support hypothesis in
+`Agafonov.weighted_agafonov` is necessary. -/
 theorem arbitrary_support_agafonov_false :
     ¬ ∀ {b : ℕ} {Q : Type} [Fintype Q] (α : LetterDistribution b) (M : Selector (Fin b) Q)
       {x y : ℕ → Fin b}, IsWeightedNormal α x → M.InfiniteOutput x → M.Produces x y →

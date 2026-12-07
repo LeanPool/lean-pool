@@ -417,7 +417,7 @@ theorem exp_tail_le {a n ε j : ℝ} (ha0 : 0 < a) (hn : 0 < n) (hε : 0 ≤ n *
   have := mul_le_mul_of_nonneg_right hsq ha0.le
   nlinarith
 
-/-- Each point mass far from the centre `n` is below the Lemma 7.5 bound. -/
+/-- Each point mass far from the centre `n` is below the Lemma 8.11 bound. -/
 theorem pmass_far_le {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ}
     (h2 : 2 ≤ (n : ℝ) * ε) {k : ℕ} (hk : (n : ℝ) * ε < |(k : ℝ) - n|) :
     pmass a ⌊(n : ℝ) / a⌋₊ k ≤ exp (-(n * ε ^ 2 * a / 4)) := by
@@ -525,7 +525,7 @@ theorem count_prefix_le {b : ℕ} (c : Fin b) (x : ℕ → Fin b) {N m : ℕ} (h
         Finset.sum_le_sum fun i _ => by split_ifs <;> simp
     _ = m - N := by simp
 
-/-- The deviation event at length `m` sits inside the Lemma 7.5 event of the window
+/-- The deviation event at length `m` sits inside the Lemma 8.11 event of the window
 `⌊n / a⌋₊ ≤ m` with `n = ⌊m a⌋₊`, once `m ε / 2 ≥ 2 + 1 / a`. -/
 theorem deviation_subset {b : ℕ} (c : Fin b) {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
     {ε : ℝ} (hε : 0 < ε) {m : ℕ} (hm : 2 + 1 / a ≤ (m : ℝ) * ε / 2) :
@@ -656,7 +656,7 @@ theorem HasPrefixLaw.measure_univ {b : ℕ} {α : LetterDistribution b}
     ENNReal.ofReal_one] at h
   exact h
 
-/-- The deviation probabilities of Lemma 7.6 have a finite sum. -/
+/-- The deviation probabilities of Lemma 8.12 have a finite sum. -/
 theorem tsum_measure_deviation_ne_top {b : ℕ} (α : LetterDistribution b)
     {μ : Measure (ℕ → Fin b)} (hμ : HasPrefixLaw α μ) (c : Fin b)
     (hc0 : 0 < α.prob c) (hc1 : α.prob c < 1) {ε : ℝ} (hε : 0 < ε) :

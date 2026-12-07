@@ -36,7 +36,7 @@ theorem suffix_prefix_iff_window {b : ℕ} (x : ℕ → Fin b) (w : List (Fin b)
   simp only [prefix_length, Nat.add_sub_cancel_right, drop_prefixList_add]
   exact eq_comm
 
-/-- Section 1's blocking count: suffix tests at the endpoints k,2k,...,nk. -/
+/-- Section 2's blocking count: suffix tests at the endpoints k,2k,...,nk. -/
 noncomputable def endingBlockCount {b : ℕ} (x : ℕ → Fin b) (w : List (Fin b)) (n : ℕ) : ℕ := by
   classical
   exact ∑ q ∈ Finset.range n, if w <:+ prefixList x ((q + 1) * w.length) then 1 else 0
@@ -72,7 +72,7 @@ theorem IsNormal.schnorrStimm_equation_4_7_suffix {b : ℕ} (hb : 0 < b)
     hx.schnorrStimm_equation_4_7 hb k hk ε hε
 
 
-/-- Section 1's sliding count: suffix tests at endpoints 1,...,n. -/
+/-- Section 2's sliding count: suffix tests at endpoints 1,...,n. -/
 noncomputable def endingSlidingCount {b : ℕ} (x : ℕ → Fin b) (w : List (Fin b)) (n : ℕ) : ℕ := by
   classical
   exact ∑ q ∈ Finset.range n, if w <:+ prefixList x (q + 1) then 1 else 0
@@ -121,7 +121,7 @@ theorem endingSlidingCount_eq_containedBlockCount {b : ℕ} (x : ℕ → Fin b)
     subst w
     simp [endingSlidingCount, containedBlockCount]
 
-/-- The repository's definition exactly matches Section 1's endpoint sliding limits. -/
+/-- The repository's definition exactly matches Section 2's endpoint sliding limits. -/
 theorem isWeightedNormal_iff_endingSlidingFrequency {b : ℕ}
     (α : LetterDistribution b) (x : ℕ → Fin b) :
     IsWeightedNormal α x ↔ ∀ w : List (Fin b),
@@ -129,7 +129,7 @@ theorem isWeightedNormal_iff_endingSlidingFrequency {b : ℕ}
   simp only [endingSlidingCount_eq_containedBlockCount]
   exact isWeightedNormal_iff_contained α x
 
-/-- Theorem 1.1 in the source's literal endpoint/suffix notation. -/
+/-- Theorem 2.1 in the endpoint and suffix notation of Section 2. -/
 theorem weighted_niven_suffix_equivalence {b : ℕ}
     (α : LetterDistribution b) (x : ℕ → Fin b) :
     (∀ w : List (Fin b), Tendsto (fun n : ℕ => (endingSlidingCount x w n : ℝ) / n)
@@ -139,7 +139,7 @@ theorem weighted_niven_suffix_equivalence {b : ℕ}
   rw [← isWeightedNormal_iff_endingSlidingFrequency, isWeightedNormal_iff_endingBlockFrequency]
 
 
-/-- A residue count with the Section 7 convention: every word lies wholly in the prefix. -/
+/-- A residue count with the Section 8 convention: every word lies wholly in the prefix. -/
 def containedResidueCount {b : ℕ} (x : ℕ → Fin b) (w : List (Fin b)) (s n : ℕ) : ℕ :=
   residueBlockCount x w s (n - (w.length - 1))
 
@@ -165,7 +165,7 @@ theorem residueBlockCount_contained_bound {b : ℕ} (x : ℕ → Fin b) (w : Lis
   rw [abs_of_nonneg (sub_nonneg.mpr hlR)]
   linarith
 
-/-- Borel normality in the literal wholly-contained residue convention of Section 7. -/
+/-- Borel normality in the literal wholly-contained residue convention of Section 8. -/
 theorem isWeightedBorelNormal_iff_finiteResidueFrequency {b : ℕ}
     (α : LetterDistribution b) (x : ℕ → Fin b) :
     IsWeightedBorelNormal α x ↔ ∀ w : List (Fin b), 0 < w.length →
@@ -184,7 +184,7 @@ theorem isWeightedBorelNormal_iff_finiteResidueFrequency {b : ℕ}
   simp only [finiteResidueCount_prefix_eq x w hw]
   exact frequency_tendsto_iff_bounded_difference _ _ _ _ (residueBlockCount_contained_bound x w s)
 
-/-- Theorem 7.11's exact contained-prefix residue statement, without a boundary convention
+/-- Theorem 8.5's contained-prefix residue statement, without a boundary convention
   shortcut. -/
 theorem isWeightedNormal_iff_sourceBorel {b : ℕ}
     (α : LetterDistribution b) (x : ℕ → Fin b) :
