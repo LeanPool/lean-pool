@@ -5,21 +5,28 @@ authors:
 - Mark Gladden
 source:
   title: Clock rigidity from finite unmarked arrivals on hyperbolic surfaces
-  url: https://github.com/VanGogh7777/c179-lean/tree/a75456f144592903e5ee441219ce81a6a8262122
+  url: https://github.com/VanGogh7777/c179-lean/tree/4782a527a7870b789730e6e1db36f4e881aa634d/geometry
   github_repo: VanGogh7777/c179-lean
-  commit: a75456f144592903e5ee441219ce81a6a8262122
+  commit: 4782a527a7870b789730e6e1db36f4e881aa634d
   paper: https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf
+  announcement: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000060&version=1
 status: verified
 provenance: AI
 branch: Spectral geometry
 main_declarations:
 - C179Clock.manuscript_headline
+- C179Cover.c179_E3_original_prop8_canonical_host_area
+- C179Cover.c179_E3_native_presented_cover_arrival_converse
+- C179Cover.actual_canonical_area_two_sided_isometry
+- C179Cover.actual_clock_then_pointed_geometry
 tags:
 - hyperbolic-geometry
 - inverse-problems
 - rigidity
-summary: Almost every port pair in the fixed compact host has anonymous-window clock rigidity against every
-  eligible compact competitor, for the full 26D orientation-preserving or 50D general window.
+summary: Almost every port pair in a fixed compact host has anonymous-window clock rigidity against eligible
+  compact competitors using the 26D orientation-preserving or 50D general guest window. A separate geometry
+  acquisition gives a pointed cover from exact containment, or a pointed quotient isometry from complete equality
+  with both diameter bounds. The standalone one-sided theorem extends printed Proposition 8 beyond closed surfaces.
 main_results:
 - declaration: C179Clock.manuscript_headline
   informal: For a fixed compact hyperbolic host with a torsion-free properly discontinuous deck action, almost
@@ -27,12 +34,55 @@ main_results:
     compact competitor. Given a nonnegative start and a nonnegative diameter bound D, containment of the complete
     anonymous competitor window forces the two degree-at-most-two clocks, both with strictly positive derivative
     on the nonnegative half-line, to agree there. The window is 26D for an orientation-preserving competitor
-    and 50D in general. In the Lean formulation, each sampling law is upper-half-plane area restricted to
-    a lift region and pushed forward to the host quotient. The manuscript states Theorem 1 using product
-    Riemannian area on the host.
+    and 50D in general. In the Lean formulation, each sampling law is upper-half-plane area restricted to a
+    lift region and pushed forward to the host quotient. The manuscript states Theorem 1 using product Riemannian
+    area on the host.
   source_ref: '[C179 Pass B2, Theorem 1 (manuscript)](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf)
-    · [Lean formulation of Theorem 1](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/src/Solution.lean)'
+    · [Lean formulation of Theorem 1](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/src/Solution.lean)
+    · [Prior clock registration](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000067&version=1)'
+- declaration: C179Cover.c179_E3_original_prop8_canonical_host_area
+  informal: For a fixed properly discontinuous torsion-free host group, almost every host port pair under canonical
+    product hyperbolic area works for all lifts. A properly discontinuous guest with diameter at most D > 0
+    and calibrated arrival containment on [0, 171D] or on [a, a+344D] with a ≥ 0 admits a finite locally distance-preserving
+    cover carrying the unordered guest ports to the host ports. This standalone extension of Proposition 8
+    assumes neither host compactness nor guest torsion-freeness. The conclusion includes conjugate subgroup
+    inclusion in the host, so exact containment on either window is impossible for a guest with nontrivial
+    torsion, including cone-point quotients, for the selected host ports.
+  source_ref: '[Pass B2, Appendix E, Proposition 8, pp. 15–17](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf#page=15)
+    · [Registered Lean wrapper](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/Solution.lean#L42)
+    · [Native proof](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/LeanPool/C179Clock/C179Cover/ActualE3CanonicalQuotientArea.lean#L186)'
+- declaration: C179Cover.c179_E3_native_presented_cover_arrival_converse
+  informal: An ambient conjugator with conjugate guest deck subgroup contained in the host group gives containment
+    of the entire guest arrival set in the host arrival set when the induced quotient map matches the ports
+    in either order. These are the data of the presented deck-induced cover.
+  source_ref: '[Pass B2, Appendix E, Proposition 8 converse, pp. 15 and 17](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf#page=15)
+    · [Registered Lean wrapper](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/Solution.lean#L55)
+    · [Native proof](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/LeanPool/C179Clock/C179Cover/ActualE3NativePresentedConverse.lean#L23)'
+- declaration: C179Cover.actual_canonical_area_two_sided_isometry
+  informal: For almost every host port pair under canonical product hyperbolic area and for all lifts, take
+    host and guest compact orbit quotients with properly discontinuous torsion-free deck groups. If both diameters
+    are at most D > 0 and the complete calibrated arrivals agree on the same [0, 171D] prefix or [a, a+344D]
+    band with a ≥ 0, there is a homeomorphism preserving all quotient distances and the unordered ports.
+  source_ref: '[Pass B2, Appendix E, two-sided consequence, p. 17](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf#page=17)
+    · [Registered Lean wrapper](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/Solution.lean#L63)
+    · [Native proof](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/LeanPool/C179Clock/C179Cover/ClockGeometry.lean#L31)'
+- declaration: C179Cover.actual_clock_then_pointed_geometry
+  informal: One conull host port selection under canonical product area works for all lifts of the compact
+    host and every compact guest, with both deck groups properly discontinuous and torsion-free. Given a guest
+    diameter bound D > 0 and start t ≥ 0, containment of the complete reported 26D orientation-preserving or
+    50D general guest clock window in the host arrival train identifies both degree-at-most-two clocks on the
+    nonnegative half-line when both derivatives there are strictly positive. A separate [0, 171D] prefix or
+    [a, a+344D] band with a ≥ 0 supplies the geometry. Reported containment there gives the pointed cover.
+    Complete reported equality on the same geometry window gives the pointed isometry when the host diameter
+    is also at most D.
+  source_ref: '[Pass B2, Theorem 1, §8 and Appendix E, pp. 2, 8 and 15–17](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf#page=15)
+    · [Registered Lean wrapper](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/Solution.lean#L19)
+    · [Native proof](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/LeanPool/C179Clock/C179Cover/ClockGeometry.lean#L56)'
 msc:
 - 53C22
 - 57M50
 license: Apache-2.0
+provenance_evidence: The Pass B2 manuscript credits OpenAI models with substantive contributions to hypotheses,
+  derivations, proof drafts and manuscript preparation ([p. 9](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf#page=9)).
+  The geometry source credits DOT and Phaedrus for the matrix comparison and AbPh Lean for the native join,
+  source-fidelity check and Comparator port ([formalization metadata](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/formalization.yaml)).
