@@ -15,11 +15,13 @@ import pytest
 
 from lean_pool import (
     build_time_limits,
+    challenges,
     ci_artifacts,
     ci_pr_build,
     rebase_fastpath,
     slim_setup,
 )
+from lean_pool.validation_cache import read_receipts, write_receipts
 
 TOOLCHAIN = (Path(__file__).resolve().parents[2] / "lean-toolchain").read_text().strip()
 
@@ -160,6 +162,104 @@ def test_lake_project_verifier_overlay_replays_without_recompilation(repository)
     )
     assert shared.stat().st_mtime_ns == shared_time
     assert compiled.stat().st_mtime_ns == compiled_time
+
+
+@pytest.fixture
+def built_challenge_pair(repository, monkeypatch):
+    """Compile a universe-polymorphic exercise against the real checker."""
+    root, base, _ = repository
+    lake = _lake()
+    monkeypatch.setenv("PATH", f"{lake.parent}{os.pathsep}{os.environ['PATH']}")
+    source = Path(__file__).resolve().parents[2]
+    checker = root / challenges.CHECKER
+    checker.parent.mkdir(parents=True)
+    shutil.copyfile(source / challenges.CHECKER, checker)
+    plugin = Path("LeanPoolLinters/Challenge.lean")
+    (root / plugin).parent.mkdir()
+    shutil.copyfile(source / "scripts/ci" / plugin, root / plugin)
+    with (root / "lakefile.toml").open("a") as configuration:
+        configuration.write('\n[[lean_lib]]\nname = "LeanPoolLinters"\n')
+    project = root / "LeanPool/Exercise"
+    project.mkdir()
+    original = project / "Original.lean"
+    declaration = "∀ (α : Type u) (x : α), x = x"
+    original.write_text(
+        "module\n\npublic theorem original : " + declaration + " := fun _ _ => rfl\n"
+        "public theorem alternate : " + declaration + " := fun _ _ => rfl\n"
+    )
+    (project / "Imports.lean").write_text(
+        "module\npublic import LeanPool.Exercise.Original\n"
+        "public import LeanPool.Exercise.Submission\n"
+    )
+    header = (
+        "module\npublic import LeanPool.Exercise.Original\n"
+        "public meta import LeanPoolLinters.Challenge\n\nchallenge_pair\n\n"
+    )
+    challenge = project / "Challenge.lean"
+    submission = project / "Submission.lean"
+
+    def write_pair(statement: str, proof: str, extra: str = "") -> None:
+        prefix = header + f"public theorem exercise : {statement} := "
+        challenge.write_text(prefix + "sorry\n" + extra)
+        submission.write_text(prefix + proof + "\n" + extra)
+
+    write_pair(declaration, "original")
+    head = _commit(root, "add the exercise pair")
+    subprocess.run(
+        [str(lake), "build", "LeanPool.Exercise.Imports"],
+        cwd=root,
+        capture_output=True,
+        check=True,
+    )
+    return root, base, head, original, declaration, write_pair
+
+
+def test_lake_challenge_pair_receipts(built_challenge_pair, monkeypatch):
+    """Reuse successful checks across a rebase and recheck changed inputs."""
+    root, base, head, original, _, _ = built_challenge_pair
+    projects = {"Exercise": ["original"]}
+    assert challenges.check_pairs(root, projects) == ([], 0)
+    assert challenges.check_pairs(root, projects) == ([], 1)
+
+    archive = root / "pair-build.tar.gz"
+    rebase_fastpath.pack(root, base, head, archive)
+    cache = root / challenges.PAIR_CACHE
+    (cache / "passes.json").unlink()
+    write_receipts(cache, {"other-project": {"passed": True}})
+    _download(monkeypatch, archive, head)
+    rebase_fastpath.restore(root, "LeanPool/lean-pool", 7, head)
+    assert "other-project" in read_receipts(cache / "passes.json")
+    assert challenges.check_pairs(root, projects) == ([], 1)
+
+    original.write_text(original.read_text() + "\n-- changed import\n")
+    assert challenges.check_pairs(root, projects) == ([], 0)
+    assert challenges.check_pairs(root, {"Exercise": ["alternate"]})[0]
+
+    checker = root / challenges.CHECKER
+    checker.write_text(checker.read_text() + "\n-- changed checker\n")
+    assert challenges.check_pairs(root, projects) == ([], 0)
+
+
+def test_lake_challenge_pair_rejects_invalid_sources(built_challenge_pair):
+    """Reject changes to the statement, universe, proof reference, or commands."""
+    root, _, _, _, declaration, write_pair = built_challenge_pair
+    declarations = ["original"]
+    assert not challenges.check_pair(root, "Exercise", declarations)
+    for statement, proof, extra, expected in [
+        (declaration, "alternate", "", "not an existing card theorem"),
+        (declaration.replace("Type u", "Type"), "original", "", "full type"),
+        (declaration, "original", "def unexpected := 0\n", "unexpected command"),
+        (declaration, "by exact original", "", "must be a single identifier"),
+    ]:
+        write_pair(statement, proof, extra)
+        assert expected in challenges.check_pair(root, "Exercise", declarations)
+
+    write_pair(declaration, "original")
+    challenge = root / "LeanPool/Exercise/Challenge.lean"
+    challenge.write_text(challenge.read_text().replace("x = x", "True"))
+    assert "differ only at their proof terms" in challenges.check_pair(
+        root, "Exercise", declarations
+    )
 
 
 def test_metadata_edit_reuses_build_without_skipping_validation(
