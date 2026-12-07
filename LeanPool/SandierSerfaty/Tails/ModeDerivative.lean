@@ -45,10 +45,13 @@ open Calibration
 /-- The four terms of `w_k` for `k = k_m`. -/
 @[expose] noncomputable def tA (m : ℕ) : ℝ := 30 * ((k m : ℕ) : ℝ) ^ 2 * (13 / 20 : ℝ) ^ (k m)
 
+/-- The inner-region contribution to the bound on the mode derivative. -/
 @[expose] noncomputable def tB1 (m : ℕ) : ℝ := 3000000 * innerF m
 
+/-- The contribution to the mode derivative bound from the first radial continuation. -/
 @[expose] noncomputable def tB2 (m : ℕ) : ℝ := 5600 * ((k m : ℕ) : ℝ) ^ 5 * (3 / 5 : ℝ) ^ (k m)
 
+/-- The contribution to the mode derivative bound from the outer continuation. -/
 @[expose] noncomputable def tB4 (m : ℕ) : ℝ :=
   700000000000 * ((k m : ℕ) : ℝ) ^ 2 * (289 / 500 : ℝ) ^ (k m)
 

@@ -35,6 +35,7 @@ theorem jet_Trunc_S₁ : Jet2 (Ioi 0) (Ioi 0) Trunc.S₁
 /-- The integrand of `S_tilde₂` and its derivative. -/
 @[expose] noncomputable def trφ (r : ℝ) : ℝ := -2 * Trunc.B₁ r + r * Trunc.B₁ r ^ 2
 
+/-- The derivative of the truncated second-integral integrand `trφ`. -/
 @[expose] noncomputable def trφ₁ (r : ℝ) : ℝ :=
   -2 * Bt1d r + (Trunc.B₁ r ^ 2 + r * (2 * Trunc.B₁ r * Bt1d r))
 

@@ -21,10 +21,10 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
   SandierSerfaty.Certificate.Table
 open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Assemble
 
-theorem core_4_42_ok : allCells dLit 4 core_4_42 = true := by
+theorem core_4_42_ok : allCells dLit 4 core4At42 = true := by
   decide +kernel
 
-theorem core_5_0_ok : allCells dLit 5 core_5_0 = true := by
+theorem core_5_0_ok : allCells dLit 5 core5At0 = true := by
   decide +kernel
 
 end SandierSerfaty.CertData

@@ -23,7 +23,7 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
 open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Box
 
 /-- The query cells `1024 + k`. -/
-def qcB_16 (k : Nat) : QCell :=
+def qcB16 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 169142517901266404608401527558387418802⟩⟩, ⟨⟨false,
@@ -363,7 +363,7 @@ def qcB_16 (k : Nat) : QCell :=
       ⟨⟨true, 249317862149691235619732002636926927566⟩⟩⟩))))))
 
 /-- The query cells `1088 + k`. -/
-def qcB_17 (k : Nat) : QCell :=
+def qcB17 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 170937413902607618481614932081104437940⟩⟩, ⟨⟨false,
@@ -703,7 +703,7 @@ def qcB_17 (k : Nat) : QCell :=
       ⟨⟨true, 299660806940854083114757881822695950721⟩⟩⟩))))))
 
 /-- The query cells `1152 + k`. -/
-def qcB_18 (k : Nat) : QCell :=
+def qcB18 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 172732309903948832354828336603821457077⟩⟩, ⟨⟨false,
@@ -1043,7 +1043,7 @@ def qcB_18 (k : Nat) : QCell :=
       ⟨⟨true, 83207965135152350236469548193462498339⟩⟩⟩))))))
 
 /-- The query cells `1216 + k`. -/
-def qcB_19 (k : Nat) : QCell :=
+def qcB19 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 174527205905290046228041741126538476215⟩⟩, ⟨⟨false,
@@ -1382,7 +1382,7 @@ def qcB_19 (k : Nat) : QCell :=
       ⟨⟨false, 217316740719269810536746172408911616252⟩⟩⟩))))))
 
 /-- The query cells `1280 + k`. -/
-def qcB_20 (k : Nat) : QCell :=
+def qcB20 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 176322101906631260101255145649255495352⟩⟩, ⟨⟨false,
@@ -1722,7 +1722,7 @@ def qcB_20 (k : Nat) : QCell :=
       ⟨⟨false, 368796544318023318141565656509861034372⟩⟩⟩))))))
 
 /-- The query cells `1344 + k`. -/
-def qcB_21 (k : Nat) : QCell :=
+def qcB21 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 178116997907972473974468550171972514490⟩⟩, ⟨⟨false,
@@ -2062,7 +2062,7 @@ def qcB_21 (k : Nat) : QCell :=
       ⟨⟨false, 269966023173454449595817453785202019580⟩⟩⟩))))))
 
 /-- The query cells `1408 + k`. -/
-def qcB_22 (k : Nat) : QCell :=
+def qcB22 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 179911893909313687847681954694689533627⟩⟩, ⟨⟨false,
@@ -2402,7 +2402,7 @@ def qcB_22 (k : Nat) : QCell :=
       ⟨⟨false, 19031482215954802832872048087027125657⟩⟩⟩))))))
 
 /-- The query cells `1472 + k`. -/
-def qcB_23 (k : Nat) : QCell :=
+def qcB23 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 181706789910654901720895359217406552765⟩⟩, ⟨⟨false,
@@ -2741,7 +2741,7 @@ def qcB_23 (k : Nat) : QCell :=
       ⟨⟨true, 113934015958322086087340374090804908274⟩⟩⟩))))))
 
 /-- The query cells `1536 + k`. -/
-def qcB_24 (k : Nat) : QCell :=
+def qcB24 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 184175441951370911361206950712778563166⟩⟩, ⟨⟨false,
@@ -3081,7 +3081,7 @@ def qcB_24 (k : Nat) : QCell :=
       ⟨⟨true, 93850269874018693151821551554251640173⟩⟩⟩))))))
 
 /-- The query cells `1600 + k`. -/
-def qcB_25 (k : Nat) : QCell :=
+def qcB25 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 187767020724378247280015520495908892347⟩⟩, ⟨⟨false,
@@ -3420,7 +3420,7 @@ def qcB_25 (k : Nat) : QCell :=
       ⟨⟨true, 75588585781795032266955874588675808673⟩⟩⟩))))))
 
 /-- The query cells `1664 + k`. -/
-def qcB_26 (k : Nat) : QCell :=
+def qcB26 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 191358599497385583198824090279039221527⟩⟩, ⟨⟨false,
@@ -3759,7 +3759,7 @@ def qcB_26 (k : Nat) : QCell :=
       ⟨⟨true, 58954372060577924742538098949391979889⟩⟩⟩))))))
 
 /-- The query cells `1728 + k`. -/
-def qcB_27 (k : Nat) : QCell :=
+def qcB27 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 194950178270392919117632660062169550707⟩⟩, ⟨⟨false,
@@ -4098,7 +4098,7 @@ def qcB_27 (k : Nat) : QCell :=
       ⟨⟨true, 43774331181559806830349900700582370678⟩⟩⟩))))))
 
 /-- The query cells `1792 + k`. -/
-def qcB_28 (k : Nat) : QCell :=
+def qcB28 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 198541757043400255036441229845299879888⟩⟩, ⟨⟨false,
@@ -4437,7 +4437,7 @@ def qcB_28 (k : Nat) : QCell :=
       ⟨⟨true, 29893653559400038244745890401994595676⟩⟩⟩))))))
 
 /-- The query cells `1856 + k`. -/
-def qcB_29 (k : Nat) : QCell :=
+def qcB29 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 202133335816407590955249799628430209068⟩⟩, ⟨⟨false,
@@ -4776,7 +4776,7 @@ def qcB_29 (k : Nat) : QCell :=
       ⟨⟨true, 17173589708472647347791562768684713209⟩⟩⟩))))))
 
 /-- The query cells `1920 + k`. -/
-def qcB_30 (k : Nat) : QCell :=
+def qcB30 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 205724914589414926874058369411560538249⟩⟩, ⟨⟨false,
@@ -5115,7 +5115,7 @@ def qcB_30 (k : Nat) : QCell :=
       ⟨⟨true, 5489339519493436103701689167030514929⟩⟩⟩))))))
 
 /-- The query cells `1984 + k`. -/
-def qcB_31 (k : Nat) : QCell :=
+def qcB31 (k : Nat) : QCell :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 209316493362422262792866939194690867429⟩⟩, ⟨⟨false,

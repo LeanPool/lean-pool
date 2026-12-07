@@ -75,8 +75,10 @@ theorem taylor_f₀ {t : ℝ} (ht : p < t) :
 
 /-! ### The weights `c(s) = p/(t+p)` and `w(s) = p s²/(2 (t+p)²)` -/
 
+/-- The weight multiplying the coefficient difference in the expansion at the origin. -/
 @[expose] noncomputable def cc (s : ℝ) : ℝ := p / (tt p s + p)
 
+/-- The quadratic weight in the expansion at the origin. -/
 @[expose] noncomputable def ww (s : ℝ) : ℝ := p * s ^ 2 / (2 * (tt p s + p) ^ 2)
 
 theorem tt_add_p_pos (s : ℝ) : 0 < tt p s + p := by have := tt_pos (d := p) (s := s) p_pos; linarith

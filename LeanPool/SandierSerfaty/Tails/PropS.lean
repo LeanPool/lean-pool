@@ -44,8 +44,10 @@ theorem integral_congr_pos {f g : ℝ → ℝ} {t : ℝ} (ht : 0 < t) (h : ∀ r
 /-- `ΔS₁(t) = ∫₀ᵗ ΔB(r) r dr`. -/
 @[expose] noncomputable def dS1 (t : ℝ) : ℝ := ∫ r in (0 : ℝ)..t, dU0 r * r
 
+/-- The first derivative of the integral error `dS1`. -/
 @[expose] noncomputable def dS1₁ (t : ℝ) : ℝ := dU0 t * t
 
+/-- The second derivative of the integral error `dS1`. -/
 @[expose] noncomputable def dS1₂ (t : ℝ) : ℝ := dU1 t * t + dU0 t
 
 theorem jet_dS1 : Jet2 (Ioi 0) (Ioi 0) dS1 dS1₁ dS1₂ :=
@@ -88,17 +90,22 @@ theorem jn_dS1_le {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) : jn dS1 dS1₁ dS1₂ 
 
 /-! ### `ΔS₂` -/
 
+/-- The sum `2 B_tilde₁ + ΔB₁` in the second integral error. -/
 @[expose] noncomputable def dY (r : ℝ) : ℝ := 2 * Trunc.B₁ r + dU1 r
 
+/-- The radial derivative of `dY`. -/
 @[expose] noncomputable def dY₁ (r : ℝ) : ℝ := 2 * Bt1d r + dU2 r
 
+/-- The factor `-2 + r dY(r)` in the second integral error. -/
 @[expose] noncomputable def dX (r : ℝ) : ℝ := -2 + r * dY r
 
+/-- The radial derivative of `dX`. -/
 @[expose] noncomputable def dX₁ (r : ℝ) : ℝ := dY r + r * dY₁ r
 
 /-- The integrand `(-2 + r (2 B_tilde₁ + ΔB₁)) ΔB₁` of `ΔS₂`. -/
 @[expose] noncomputable def dφ (r : ℝ) : ℝ := dX r * dU1 r
 
+/-- The derivative of the integrand `dφ`. -/
 @[expose] noncomputable def dφ₁ (r : ℝ) : ℝ := dX₁ r * dU1 r + dX r * dU2 r
 
 /-- `ΔS₂(t) = ∫₀ᵗ (-2 + r (2 B_tilde₁ + ΔB₁)) ΔB₁ dr`. -/

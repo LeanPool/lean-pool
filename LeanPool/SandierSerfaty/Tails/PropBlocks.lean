@@ -203,6 +203,7 @@ theorem bB_tsum_sharp {t : ℝ} (h1 : b ≤ t) (h2 : t ≤ l) : ∑' j, bB j t �
 @[expose] noncomputable def Cblk (t : ℝ) : ℝ :=
   ∑ i ∈ Finset.range 39, 2 * (k i : ℝ) * D i t * Hk dU1 (k i) t
 
+/-- The jet bound for the finite sum `Cblk`. -/
 @[expose] noncomputable def bC (t : ℝ) : ℝ :=
   ∑ i ∈ Finset.range 39, (|2 * (k i : ℝ)| * jD i t) *
     ((t / ((k i : ℝ) + 1) + 5 / 2 + (k i : ℝ) / t) * ww)

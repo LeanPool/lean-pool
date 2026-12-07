@@ -67,9 +67,11 @@ theorem abs_cc_le (ij : ℕ × ℕ) : |cc ij| ≤ 1 := by
 @[expose] noncomputable def tP0 (j : ℕ) (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   cc ij * (qP0 ij.1 j t * qP0 ij.2 j t)
 
+/-- The first derivative of the weighted pair product on radial piece `j`. -/
 @[expose] noncomputable def tP1 (j : ℕ) (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   cc ij * mul₁ (qP0 ij.1 j) (qP1 ij.1 j) (qP0 ij.2 j) (qP1 ij.2 j) t
 
+/-- The second derivative of the weighted pair product on radial piece `j`. -/
 @[expose] noncomputable def tP2 (j : ℕ) (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   cc ij * mul₂ (qP0 ij.1 j) (qP1 ij.1 j) (qP2 ij.1 j) (qP0 ij.2 j) (qP1 ij.2 j) (qP2 ij.2 j) t
 
@@ -77,9 +79,11 @@ theorem abs_cc_le (ij : ℕ × ℕ) : |cc ij| ≤ 1 := by
 @[expose] noncomputable def rP0 (j : ℕ) (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   if ij.1 < 39 ∧ ij.2 < 39 then 0 else tP0 j ij t
 
+/-- The first derivative contribution of a mode pair outside the retained block. -/
 @[expose] noncomputable def rP1 (j : ℕ) (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   if ij.1 < 39 ∧ ij.2 < 39 then 0 else tP1 j ij t
 
+/-- The second derivative contribution of a mode pair outside the retained block. -/
 @[expose] noncomputable def rP2 (j : ℕ) (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   if ij.1 < 39 ∧ ij.2 < 39 then 0 else tP2 j ij t
 

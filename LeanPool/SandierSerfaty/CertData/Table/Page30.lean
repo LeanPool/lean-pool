@@ -22,7 +22,7 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
 open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Assemble
 
 /-- The nodes `3840 + k`. -/
-def nodeB_60 (k : Nat) : IV 128 :=
+def nodeB60 (k : Nat) : IV 128 :=
   cond (Nat.blt k 4) (cond (Nat.blt k 2) (cond (Nat.blt k 1) (
     ⟨⟨false, 236860315179276941154333236048593160015⟩, ⟨false,
       236860315179276941154333236048593160020⟩⟩) (
@@ -44,7 +44,7 @@ def nodeB_60 (k : Nat) : IV 128 :=
       236973742634917253975487694251070416089⟩⟩))))
 
 /-- The cell tuples `3840 + k`. -/
-def ctB_60 (k : Nat) : Tup :=
+def ctB60 (k : Nat) : Tup :=
   cond (Nat.blt k 4) (cond (Nat.blt k 2) (cond (Nat.blt k 1) (
     ⟨⟨⟨true, 412521354658685913573955629990025865966⟩, ⟨true,
       412435981482547063275382069405969822797⟩⟩, ⟨⟨true, 1559702000127773286065943764290262942978⟩,
@@ -108,7 +108,7 @@ def ctB_60 (k : Nat) : Tup :=
       639379024837996044664530384174989956⟩, ⟨false, 3666930038085627719167964309831220398⟩⟩⟩)))
 
 /-- The node tuples `3840 + k` (at the node `3840 + k + 1`). -/
-def ntB_60 (k : Nat) : Tup :=
+def ntB60 (k : Nat) : Tup :=
   cond (Nat.blt k 4) (cond (Nat.blt k 2) (cond (Nat.blt k 1) (
     ⟨⟨⟨true, 412511149286105140329366654425707219358⟩, ⟨true,
       412511144861635742835766863239333546278⟩⟩, ⟨⟨true, 1557519085982811995102209891624514656341⟩,
@@ -170,7 +170,7 @@ def ntB_60 (k : Nat) : Tup :=
       ⟨⟨true, 20⟩, ⟨false, 20⟩⟩, ⟨⟨true, 39⟩, ⟨false, 39⟩⟩, ⟨⟨true, 267442⟩, ⟨false, 267442⟩⟩⟩)))
 
 /-- The checkpoints at the nodes `3840 + k` (the trivial state where none is read). -/
-def ckB_60 (k : Nat) : SState :=
+def ckB60 (k : Nat) : SState :=
   cond (Nat.blt k 4) (cond (Nat.blt k 2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 101021338510728730072187009990442741608⟩, ⟨false,
       101021338721707285260232996571400013190⟩⟩, ⟨⟨true, 321293003056414060570712572953158182207⟩,

@@ -261,7 +261,7 @@ theorem isAddFundamentalDomain_voronoiRepresentatives [NeZero n]
 
 omit [DiscreteTopology Γ] [IsZLattice ℝ Γ] in
 /-- The total volume of the `n` representative cells. -/
-theorem volume_voronoiRepresentatives [NeZero n] (ha : ∀ i j, a i - a j ∈ Γ → i = j) :
+theorem volume_voronoiRepresentatives (ha : ∀ i j, a i - a j ∈ Γ → i = j) :
     volume (voronoiRepresentatives Γ a) = ∑ i, volume (voronoiCell (periodicSites Γ a) (a i)) := by
   rw [voronoiRepresentatives, measure_iUnion₀, tsum_fintype]
   · intro i j hij

@@ -114,7 +114,9 @@ variable (b : ℂ) (s : ℝ)
 
 /-- The four quadrants of the box `b + [-s, s)²`. -/
 def quadX : Set ℂ := reflX b.re ⁻¹' openSq b s
+/-- The image of the open square under reflection in the horizontal line through `b`. -/
 def quadY : Set ℂ := reflY b.im ⁻¹' openSq b s
+/-- The image of the open square under reflection in both coordinate lines through `b`. -/
 def quadXY : Set ℂ := reflY b.im ⁻¹' quadX b s
 
 theorem mem_quadX {x : ℂ} : x ∈ quadX b s ↔

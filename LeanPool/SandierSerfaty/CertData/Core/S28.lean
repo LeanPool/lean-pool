@@ -21,28 +21,28 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
   SandierSerfaty.Certificate.Table
 open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Assemble
 
-theorem core_4_34_ok : allCells dLit 4 core_4_34 = true := by
+theorem core_4_34_ok : allCells dLit 4 core4At34 = true := by
   decide +kernel
 
-theorem core_4_35_ok : allCells dLit 4 core_4_35 = true := by
+theorem core_4_35_ok : allCells dLit 4 core4At35 = true := by
   decide +kernel
 
-theorem core_4_36_ok : allCells dLit 4 core_4_36 = true := by
+theorem core_4_36_ok : allCells dLit 4 core4At36 = true := by
   decide +kernel
 
-theorem core_4_37_ok : allCells dLit 4 core_4_37 = true := by
+theorem core_4_37_ok : allCells dLit 4 core4At37 = true := by
   decide +kernel
 
-theorem core_4_38_ok : allCells dLit 4 core_4_38 = true := by
+theorem core_4_38_ok : allCells dLit 4 core4At38 = true := by
   decide +kernel
 
-theorem core_4_39_ok : allCells dLit 4 core_4_39 = true := by
+theorem core_4_39_ok : allCells dLit 4 core4At39 = true := by
   decide +kernel
 
-theorem core_4_40_ok : allCells dLit 4 core_4_40 = true := by
+theorem core_4_40_ok : allCells dLit 4 core4At40 = true := by
   decide +kernel
 
-theorem core_4_41_ok : allCells dLit 4 core_4_41 = true := by
+theorem core_4_41_ok : allCells dLit 4 core4At41 = true := by
   decide +kernel
 
 end SandierSerfaty.CertData

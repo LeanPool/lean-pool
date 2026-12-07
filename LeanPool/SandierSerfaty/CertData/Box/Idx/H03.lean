@@ -27,7 +27,7 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
 open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Box
 
 /-- The packed index ranges of row `144`. -/
-def hRow_144 : Nat :=
+def hRow144 : Nat :=
   hexadecimalNat [
     "98998198597d98197a97d97697997297596e97196a96d96696996296695e96295a95e95795a95395694f95294b",
     "94e94794a94394793f94393c93f93893b93493793093392c92f92892c92592892192491d92091991c915918911",
@@ -100,7 +100,7 @@ def hRow_144 : Nat :=
     "62b62a"]
 
 /-- The packed index ranges of row `145`. -/
-def hRow_145 : Nat :=
+def hRow145 : Nat :=
   hexadecimalNat [
     "98c98598898198497d98097997c97597897197596d97196996d96696996296595e96195a95d95695995295594e",
     "95294a94e94794a94394693f94293b93e93793a93393792f93392c92f92892b92492792092391c92091891c915",
@@ -173,7 +173,7 @@ def hRow_145 : Nat :=
     "62c62b"]
 
 /-- The packed index ranges of row `146`. -/
-def hRow_146 : Nat :=
+def hRow146 : Nat :=
   hexadecimalNat [
     "98f98898b98498798098397c98097897c97597897197496d97096996c96596896196495d96195995d955959952",
     "95594e95194a94d94694994294693e94293a93e93793a93393692f93292b92e92792b92392792092391c91f918",
@@ -246,7 +246,7 @@ def hRow_146 : Nat :=
     "62c62c"]
 
 /-- The packed index ranges of row `147`. -/
-def hRow_147 : Nat :=
+def hRow147 : Nat :=
   hexadecimalNat [
     "99298b98f98798b98398798098397c97f97897b97497797097396c96f96896c96496896196495d96095995c955",
     "95895195494d95194994d94694994294593e94193a93d93693993293692e93292b92e92792a92392691f92291b",
@@ -319,7 +319,7 @@ def hRow_147 : Nat :=
     "62d62c"]
 
 /-- The packed index ranges of row `148`. -/
-def hRow_148 : Nat :=
+def hRow148 : Nat :=
   hexadecimalNat [
     "99698f99298b98e98798a98398697f98297b97e97797b97397796f97396c96f96896b96496796096395c95f958",
     "95c95495895195494d95094994c94594894194493d94193993d93693993293592e93192a92d92692a92292691f",
@@ -392,7 +392,7 @@ def hRow_148 : Nat :=
     "62e62d"]
 
 /-- The packed index ranges of row `149`. -/
-def hRow_149 : Nat :=
+def hRow149 : Nat :=
   hexadecimalNat [
     "99999299598e99198a98d98698998298697e98297b97e97797a97397696f97296b96e96796a96396795f96395c",
     "95f95895b95495795095394c94f94894c94494894194493d94093993c93593893193592d93192a92d926929922",
@@ -465,7 +465,7 @@ def hRow_149 : Nat :=
     "62f62e"]
 
 /-- The packed index ranges of row `150`. -/
-def hRow_150 : Nat :=
+def hRow150 : Nat :=
   hexadecimalNat [
     "99c99599899199598d99198998d98698998298597e98197a97d97697997297696e97296a96e96796a96396695f",
     "96295b95e95795a95395794f95394c94f94894b94494794094393c94093893c93593893193492d93092992c925",
@@ -540,12 +540,12 @@ def hRow_150 : Nat :=
 /-- The packed rows `144 + i`. -/
 def hRowP3 (i : Nat) : Nat :=
   cond (Nat.blt i 3) (cond (Nat.blt i 1) (
-    hRow_144) (cond (Nat.blt i 2) (
-    hRow_145) (
-    hRow_146))) (cond (Nat.blt i 5) (cond (Nat.blt i 4) (
-    hRow_147) (
-    hRow_148)) (cond (Nat.blt i 6) (
-    hRow_149) (
-    hRow_150)))
+    hRow144) (cond (Nat.blt i 2) (
+    hRow145) (
+    hRow146))) (cond (Nat.blt i 5) (cond (Nat.blt i 4) (
+    hRow147) (
+    hRow148)) (cond (Nat.blt i 6) (
+    hRow149) (
+    hRow150)))
 
 end SandierSerfaty.CertData.Box

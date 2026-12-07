@@ -22,7 +22,7 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
 open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Assemble
 
 /-- The nodes `1024 + k`. -/
-def nodeB_16 (k : Nat) : IV 128 :=
+def nodeB16 (k : Nat) : IV 128 :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨false, 169142517901266404608401527558387418798⟩, ⟨false,
@@ -162,7 +162,7 @@ def nodeB_16 (k : Nat) : IV 128 :=
       170909368652586662014845972635436984516⟩⟩))))))
 
 /-- The cell tuples `1024 + k`. -/
-def ctB_16 (k : Nat) : Tup :=
+def ctB16 (k : Nat) : Tup :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨true, 141946426876881363733676078496071575908⟩, ⟨true,
@@ -750,7 +750,7 @@ def ctB_16 (k : Nat) : Tup :=
       36388229905843451082006391909999698936828⟩⟩⟩))))))
 
 /-- The node tuples `1024 + k` (at the node `1024 + k + 1`). -/
-def ntB_16 (k : Nat) : Tup :=
+def ntB16 (k : Nat) : Tup :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨true, 141869146494451642872298637438065030145⟩, ⟨true,
@@ -1338,7 +1338,7 @@ def ntB_16 (k : Nat) : Tup :=
       36800316697755264523746727156258186139486⟩⟩⟩))))))
 
 /-- The checkpoints at the nodes `1024 + k` (the trivial state where none is read). -/
-def ckB_16 (k : Nat) : SState :=
+def ckB16 (k : Nat) : SState :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 58461410828819557003524731880690170732⟩, ⟨false,
@@ -3150,7 +3150,7 @@ def ckB_16 (k : Nat) : SState :=
     ⟨⟨⟨false, 0⟩, ⟨false, 0⟩⟩, ⟨⟨false, 0⟩, ⟨false, 0⟩⟩, []⟩))))))
 
 /-- The nodes `1088 + k`. -/
-def nodeB_17 (k : Nat) : IV 128 :=
+def nodeB17 (k : Nat) : IV 128 :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨false, 170937413902607618481614932081104437935⟩, ⟨false,
@@ -3290,7 +3290,7 @@ def nodeB_17 (k : Nat) : IV 128 :=
       172704264653927875888059377158154003653⟩⟩))))))
 
 /-- The cell tuples `1088 + k`. -/
-def ctB_17 (k : Nat) : Tup :=
+def ctB17 (k : Nat) : Tup :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨true, 147893475221346387882239449076510267931⟩, ⟨true,
@@ -3878,7 +3878,7 @@ def ctB_17 (k : Nat) : Tup :=
       18985511753815844405009905535859647986182⟩⟩⟩))))))
 
 /-- The node tuples `1088 + k` (at the node `1088 + k + 1`). -/
-def ntB_17 (k : Nat) : Tup :=
+def ntB17 (k : Nat) : Tup :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨true, 147807758982679698998306504815527454640⟩, ⟨true,
@@ -4466,7 +4466,7 @@ def ntB_17 (k : Nat) : Tup :=
       18795141378363216406715557426539817816606⟩⟩⟩))))))
 
 /-- The checkpoints at the nodes `1088 + k` (the trivial state where none is read). -/
-def ckB_17 (k : Nat) : SState :=
+def ckB17 (k : Nat) : SState :=
   cond (Nat.blt k 32) (cond (Nat.blt k 16) (cond (Nat.blt k 8) (cond (Nat.blt k 4) (cond (Nat.blt k
     2) (cond (Nat.blt k 1) (
     ⟨⟨⟨false, 59426622965816190209093534386993097776⟩, ⟨false,

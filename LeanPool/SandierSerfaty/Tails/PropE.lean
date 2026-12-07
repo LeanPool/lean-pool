@@ -82,6 +82,7 @@ theorem jn₁_Q_le_mq (i : ℕ) {t : ℝ} (ht : t ∈ dom) : jn₁ (Q i) (Qs1 i)
 @[expose] noncomputable def sR0 (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   if ij.1 < 39 ∧ ij.2 < 39 then 0 else cc ij * (Q ij.1 t * Q ij.2 t)
 
+/-- The derivative of the tail summand `sR0` for the quadratic energy. -/
 @[expose] noncomputable def sR1 (ij : ℕ × ℕ) (t : ℝ) : ℝ :=
   if ij.1 < 39 ∧ ij.2 < 39 then 0 else cc ij * (Qs1 ij.1 t * Q ij.2 t + Q ij.1 t * Qs1 ij.2 t)
 
@@ -202,8 +203,10 @@ theorem deriv_e_sub {t : ℝ} (ht : t ∈ dom) :
 -/
 @[expose] noncomputable def Ee0 (j : ℕ) (t : ℝ) : ℝ := 1 / 2 * ∑' ij, rP0 j ij t
 
+/-- The first derivative of the quadratic energy error on radial piece `j`. -/
 @[expose] noncomputable def Ee1 (j : ℕ) (t : ℝ) : ℝ := 1 / 2 * ∑' ij, rP1 j ij t
 
+/-- The second derivative of the quadratic energy error on radial piece `j`. -/
 @[expose] noncomputable def Ee2 (j : ℕ) (t : ℝ) : ℝ := 1 / 2 * ∑' ij, rP2 j ij t
 
 theorem Q_eq_qP {i j : ℕ} (hj : j ≤ 5) {t : ℝ} (ht : t ∈ seg j) :
@@ -241,6 +244,7 @@ theorem deriv_e_sub_eq {j : ℕ} (hj : j ≤ 5) {t : ℝ} (ht : t ∈ seg j) (ht
 @[expose] noncomputable def TT1 (j : ℕ) (t : ℝ) : ℝ :=
   1 / 2 * ∑ i ∈ Finset.range 39, ∑ k ∈ Finset.range 39, tP1 j (i, k) t
 
+/-- The finite block of the second derivative of the truncated quadratic energy. -/
 @[expose] noncomputable def TT2 (j : ℕ) (t : ℝ) : ℝ :=
   1 / 2 * ∑ i ∈ Finset.range 39, ∑ k ∈ Finset.range 39, tP2 j (i, k) t
 

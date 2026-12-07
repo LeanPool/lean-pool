@@ -22,17 +22,17 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
 open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Box
 
 /-- The packed cell indices of row `1680`. -/
-def oRow_1680 : Nat :=
+def oRow1680 : Nat :=
   0x0
 
 /-- The packed cell indices of row `1681`. -/
-def oRow_1681 : Nat :=
+def oRow1681 : Nat :=
   0x0
 
 /-- The packed rows `1680 + i`. -/
 def oRowP35 (i : Nat) : Nat :=
   cond (Nat.blt i 1) (
-    oRow_1680) (
-    oRow_1681)
+    oRow1680) (
+    oRow1681)
 
 end SandierSerfaty.CertData.Box

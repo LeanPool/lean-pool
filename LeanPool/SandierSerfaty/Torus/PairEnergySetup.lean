@@ -32,8 +32,7 @@ namespace Torus
 variable {Γ : Submodule ℤ ℂ} [DiscreteTopology Γ] [IsZLattice ℝ Γ] {N : ℕ} {a : Fin N → ℂ}
 
 /-- A uniform separation radius for the charge points. -/
-theorem exists_sep (Γ : Submodule ℤ ℂ) [DiscreteTopology Γ] [IsZLattice ℝ Γ] {N : ℕ} (a : Fin N → ℂ)
-  :
+theorem exists_sep (Γ : Submodule ℤ ℂ) [DiscreteTopology Γ] {N : ℕ} (a : Fin N → ℂ) :
     ∃ ρ > 0, ∀ i, ∀ q ∈ chargeSet Γ a, q ≠ a i → 4 * ρ ≤ ‖q - a i‖ := by
   have key : ∀ i : Fin N, ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ q ∈ chargeSet Γ a, q ≠ a i → 4 * ε ≤ ‖q - a i‖ :=
     by

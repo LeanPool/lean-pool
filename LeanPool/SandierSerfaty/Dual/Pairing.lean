@@ -205,7 +205,7 @@ theorem integral_cell_w_gradDot_Bper (_hΓ : ZLattice.covolume Γ = N) (hε : 0 
   have : g = fun y => ∑ i, w y * gradDot (cutBump ε (a i)) u y := funext hgsum
   rw [this, integral_finsetSum _ fun i _ => hint i]
 
-theorem exists_sep_cutoff (Γ : Submodule ℤ ℂ) [DiscreteTopology Γ] [IsZLattice ℝ Γ] {N : ℕ}
+theorem exists_sep_cutoff (Γ : Submodule ℤ ℂ) [DiscreteTopology Γ] {N : ℕ}
     (a : Fin N → ℂ) : ∃ ρ > 0, ∀ ε, 0 < ε → ε ≤ ρ →
       ∀ i, ∀ q ∈ chargeSet Γ a, q ≠ a i → 4 * ε ≤ ‖q - a i‖ := by
   obtain ⟨ρ, hρ, hsep⟩ := exists_sep Γ a

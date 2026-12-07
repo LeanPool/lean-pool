@@ -37,6 +37,7 @@ def rI : IV 128 := ⟨⟨false, 211112282748925930752271224086256032017⟩, ⟨f
 /-- The checked square root `[s3lo, s3hi]/2^128` of `3`. -/
 def s3lo : Nat := 589386348426860482768174911371534154633
 
+/-- The upper endpoint of the fixed-point enclosure of `√3`. -/
 def s3hi : Nat := 589386348426860482768174911371534154634
 
 /-- Enclosures of `c_1, …, c_1` (box `|n|, |q| ≤ 256`). -/

@@ -63,7 +63,7 @@ theorem Bper_add_period (_hε : 0 < ε) {γ : ℂ} (hγ : γ ∈ Γ) (x : ℂ) :
   periodize_add_period _ hγ x
 
 /-- `Bper = 1` on the `ε`-balls about the charges. -/
-theorem Bper_eq_one [DiscreteTopology Γ] (hε : 0 < ε)
+theorem Bper_eq_one (hε : 0 < ε)
     (hsep : ∀ i, ∀ q ∈ chargeSet Γ a, q ≠ a i → 4 * ε ≤ ‖q - a i‖)
     (ha : ∀ i j, a i - a j ∈ Γ → i = j) {q : ℂ} (hq : q ∈ chargeSet Γ a) {x : ℂ}
     (hx : ‖x - q‖ < ε) : Bper Γ ε a x = 1 := by
