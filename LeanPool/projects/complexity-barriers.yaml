@@ -12,6 +12,7 @@ authors:
 - Chaos EMB
 source:
   doi: 10.1145/382780.382782
+  github_repo: chainsyncstore/lean4-complexity-adjudicator
 license: Apache-2.0
 status: verified
 provenance: AI
