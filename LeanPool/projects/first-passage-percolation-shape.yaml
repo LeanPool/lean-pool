@@ -1,0 +1,52 @@
+slug: first-passage-percolation-shape
+title: The limit shape in planar first-passage percolation
+summary: >-
+  Proves existence and uniqueness of the planar first-passage percolation shape norm
+  for i.i.d. nonnegative edge weights under a subcritical zero atom and the finite
+  second moment condition on the minimum of the four incident weights.
+  Harris's lower bound yields the existence theorem for a law whose atom at its
+  essential infimum has mass less than one half. The proof includes lattice
+  passage times, sharpness estimates for Bernoulli bond percolation, and
+  subadditive and uniform convergence arguments.
+branch: probability
+entry_module: LeanPool.FPPLimitShape
+authors:
+  - Scott Armstrong
+  - Ahmed Bou-Rabee
+source:
+  title: Geodesics and the limit shape in planar first-passage percolation
+  url: https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf
+  github_repo: nitromannitol/FPP-Geodesics
+  commit: 9e730be7ed4d18f8fbc5b5d78447c65f77e258cd
+  announcement_url: https://github.com/nitromannitol/FPP-Geodesics/commit/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd
+  announcement_date: '2026-12-03T22:32:02Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream README credits AI agents with writing the Lean under the authors' direction.
+main_declarations:
+  - AhlbergHoffman.exists_isShapeNorm_of_atom_lt_half
+  - AhlbergHoffman.Strict.Shape.exists_isShapeNorm_of_iid
+  - AhlbergHoffman.isShapeNorm_unique
+main_results:
+  - declaration: AhlbergHoffman.exists_isShapeNorm_of_atom_lt_half
+    informal: >-
+      If the weight law assigns less than half its mass to its essential infimum
+      and the minimum of the four incident weights has finite second moment,
+      there is a norm giving the almost sure uniform passage-time asymptotics.
+    source_ref: "Armstrong–Bou-Rabee, Part I, Sections 1–2, (1.2)."
+  - declaration: AhlbergHoffman.Strict.Shape.exists_isShapeNorm_of_iid
+    informal: >-
+      The same shape conclusion holds if the mass at zero instead lies below
+      the bond percolation critical probability.
+    source_ref: "Auffinger–Damron–Hanson, arXiv:1511.03262v2, Theorem 2.16, as cited in the source paper."
+  - declaration: AhlbergHoffman.isShapeNorm_unique
+    informal: Any two norms satisfying the shape theorem for the same measure are equal.
+    source_ref: "Armstrong–Bou-Rabee, Part I, Section 2, paragraph following (1.2)."
+msc:
+  - '60K35'
+  - '82B43'
+tags:
+  - first-passage percolation
+  - limit shapes
+  - Bernoulli bond percolation
