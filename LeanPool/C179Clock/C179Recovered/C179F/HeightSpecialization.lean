@@ -3,6 +3,7 @@ Copyright (c) 2026 Mark Gladden. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Gladden, Anne Baanen, María Inés de Frutos-Fernández, Filippo A. E. Nuccio
 -/
+-- Modified for Lean Pool integration.
 
 module
 
