@@ -28,12 +28,9 @@ import LeanPool.SandierSerfaty.Proofs.Jellium.DivTwoPiTriangularEnergyLeNeutralE
 
 `div_two_pi_triangularEnergy_le_neutralEnergy`: for every configuration `C` and every electric field
 `E ∈ Elec(C, 1)`, the neutral energy satisfies `W^neu(E, 1) ≥ W_tri / (2π)`, in the extended reals.
-This is
-the lower bound for the jellium energy of fields of S. Serfaty, *Lectures on Coulomb and Riesz
-gases*, Chapter
-11, in dimension two with `s = 0` and `m = 1`. A configuration is a set of points, so it has no
-multiple
-points.
+It follows from the square-torus bound (Theorem 1.2 of the Coulomb preprint) using screening.
+Definition 11.4 of S. Serfaty's *Lectures on Coulomb and Riesz Gases* gives the normalization
+in dimension two with `s = 0` and `m = 1`. A configuration is a set of points.
 
 The proof is `SandierSerfaty.Proofs.div_two_pi_triangularEnergy_le_neutralEnergy`, in the module
 `SandierSerfaty.Proofs.Jellium.DivTwoPiTriangularEnergyLeNeutralEnergy`.
@@ -46,9 +43,8 @@ open scoped ContDiff ENNReal
 
 namespace SandierSerfaty
 
-/-- **The lower bound for the jellium energy of fields** (*Lectures*, Chapter 11): for every
-configuration `C`
-and every `E ∈ Elec(C, 1)`, `W^neu(E, 1) ≥ W_tri / (2π)`. -/
+/-- The square-torus bound implies `W^neu(E, 1) ≥ W_tri / (2π)` for every configuration `C` and
+every `E ∈ Elec(C, 1)`, in the normalization of Serfaty's Definition 11.4. -/
 theorem div_two_pi_triangularEnergy_le_neutralEnergy (C : Set ℂ) (E : ℂ → ℂ) (hE : E ∈ elec C) :
     ((triangularEnergy / (2 * Real.pi) : ℝ) : EReal) ≤ neutralEnergy C E :=
   -- PROOF_BEGIN

@@ -12,13 +12,13 @@ authors:
 - Sylvia Serfaty
 source:
   title: Triangular minimality for planar Coulomb renormalized energy
-  url: https://github.com/scottnarmstrong/TriangularMinimality/tree/cfb166a41ae363e0f6126ba360b6c499d4db78fa
+  url: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026/paper.pdf
+  upstream_url: https://github.com/scottnarmstrong/TriangularMinimality/tree/cfb166a41ae363e0f6126ba360b6c499d4db78fa
   github_repo: scottnarmstrong/TriangularMinimality
   commit: cfb166a41ae363e0f6126ba360b6c499d4db78fa
   announcement_url: https://github.com/scottnarmstrong/TriangularMinimality/commit/f648d450290397a2f09cb33dca570a6754a46181
   announcement_date: '2026-11-14T08:47:04Z'
-  manuscript_url: https://github.com/openai/math/tree/main/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026
-  arxiv: '2407.21194'
+  jellium_normalization_url: https://arxiv.org/html/2407.21194v1#Ch11.S2.SS2
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -45,6 +45,9 @@ main_results:
   informal: >-
     The neutral planar jellium energy is at least the triangular Coulomb energy divided by 2π,
     in the normalization of Serfaty's lectures.
+  source_ref: >-
+    Derived from Theorem 1.2 of the Coulomb preprint. Serfaty's Lectures on Coulomb and
+    Riesz Gases, Definition 11.4, supplies the normalization.
 - declaration: SandierSerfaty.sphereLogEnergy_asymptotics
   informal: >-
     The minimum ordered-pair logarithmic energy of n points on the unit two-sphere equals

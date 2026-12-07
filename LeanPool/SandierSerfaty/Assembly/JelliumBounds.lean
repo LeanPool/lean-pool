@@ -13,14 +13,11 @@ public import LeanPool.SandierSerfaty.Screening.ScreenTheorem
 # The jellium bounds from the square-torus bound
 
 The screening theorem I4 (`SandierSerfaty.Screening.exists_screened_neumannChargeField`, the
-screening note's
-Theorem 4.1) is proved, so the assemblies `neutralEnergyBound_of_screening_torusBound` and
-`triangularConfigEnergy_of_neutralEnergyBound` reduce the neutral-energy bound
-`div_two_pi_triangularEnergy_le_neutralEnergy` and the value of the jellium energy of the triangular
-lattice
-`configEnergy_triangularLattice` (both in Serfaty's Chapter 11) to the square-torus bound (paper
-Theorem 1.2)
-alone.
+screening note's Theorem 4.1) lets us derive two global results from Theorem 1.2 of the Coulomb
+preprint. The first bounds neutral field energy by `div_two_pi_triangularEnergy_le_neutralEnergy`.
+The second gives the minimum configuration energy by `configEnergy_triangularLattice`.
+Definitions 11.4 and 11.6 of Serfaty's *Lectures on Coulomb and Riesz Gases* give the field and
+configuration normalizations, respectively.
 -/
 
 public section

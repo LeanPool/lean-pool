@@ -14,8 +14,10 @@ public import LeanPool.SandierSerfaty.Statements.Jellium.Theorems.TriangularFiel
 Theorem 6.5)
 
 `triangularConfigEnergy_of_neutralEnergyBound : NeutralEnergyBoundStatement →
-TriangularConfigEnergyStatement` has *exactly* the conclusion of `configEnergy_triangularLattice`
-(Serfaty's Chapter 11).
+TriangularConfigEnergyStatement` gives the global configuration result
+`configEnergy_triangularLattice` in the normalization of Definition 11.6 of Serfaty's
+*Lectures on Coulomb and Riesz Gases*. The neutral-energy bound comes from the square-torus
+bound (Theorem 1.2 of the Coulomb preprint).
 
 Route: every term of the infimum defining `𝕎(C, 1)` is `≥ W_△/2π` by the neutral-energy bound
 `div_two_pi_triangularEnergy_le_neutralEnergy` (and `inf ∅ = +∞`); for `Λ_△` the field `E_△` is

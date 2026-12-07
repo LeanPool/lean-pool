@@ -33,6 +33,7 @@ lattice for the
 energy of configurations of S. Serfaty, *Lectures on Coulomb and Riesz gases*, Definition 11.6, in
 dimension
 two with `s = 0` and `m = 1` (the conjecture discussed in §11.5 of the lectures).
+The proof derives it from the square-torus bound in Theorem 1.2 of the Coulomb preprint.
 
 The proof is `SandierSerfaty.Proofs.configEnergy_triangularLattice`, in the module
 `SandierSerfaty.Proofs.Jellium.ConfigEnergyTriangularLattice`.

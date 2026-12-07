@@ -12,12 +12,11 @@ public import LeanPool.SandierSerfaty.Assembly.ScreenedBound
 Proposition 6.2 and Theorem 6.3)
 
 `neutralEnergyBound_of_screening_torusBound : ScreeningStatement → TorusBoundStatement →
-NeutralEnergyBoundStatement` has *exactly* the conclusion of
-`div_two_pi_triangularEnergy_le_neutralEnergy` (the jellium form of the bound in Serfaty's Chapter
-11). Its
-hypotheses are the screening theorem I4 and the square-torus bound (paper Theorem 1.2), each stated
-as a `Prop`
-in `Assembly.Statements`.
+NeutralEnergyBoundStatement` proves the global field bound
+`div_two_pi_triangularEnergy_le_neutralEnergy` in the normalization of Definition 11.4 of
+Serfaty's *Lectures on Coulomb and Riesz Gases*. It takes the screening theorem I4 and the
+square-torus bound (Theorem 1.2 of the Coulomb preprint), each stated as a `Prop` in
+`Assembly.Statements`.
 
 ## Route (screening note, §6)
 
