@@ -31,6 +31,10 @@ related_formalizations:
   id: https://github.com/rndmx/DilCat
   relationship: adapts
   note: 'Source revision recorded on import: 604559654c948566675da3f7709b8ad3126bd487.'
+- id: https://github.com/ProjConstruction/Proj/tree/6bfe4ef61d50c20cb3b91f4ef58649c9490b594f
+  relationship: builds-on
+  note: The imported development incorporates the ring construction of Arnaud Mayeux
+    and Jujian Zhang. Their account is arXiv:2606.01438.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

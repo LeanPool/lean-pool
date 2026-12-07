@@ -184,6 +184,19 @@ def _related_formalizations(
             if source.get(f"{field}_note"):
                 entry["note"] = source[f"{field}_note"]
             related.append(entry)
+    prior = source.get("prior_formalization")
+    if isinstance(prior, dict) and prior.get("url"):
+        entry = {"id": prior["url"], "relationship": "other"}
+        notes = []
+        if prior.get("authors"):
+            notes.append("Credits: " + ", ".join(prior["authors"]) + ".")
+        if prior.get("commit"):
+            notes.append(f"Prior revision: {prior['commit']}.")
+        if prior.get("note"):
+            notes.append(prior["note"])
+        if notes:
+            entry["note"] = " ".join(notes)
+        related.append(entry)
     return related
 
 

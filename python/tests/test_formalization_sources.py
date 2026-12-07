@@ -90,3 +90,25 @@ def test_mathematical_citation_and_separately_credited_developments() -> None:
     assert earlier["note"] == source["earlier_formalization_note"]
     assert shorter["id"] == source["shorter_earlier_formalization_url"]
     assert shorter["note"] == source["shorter_earlier_formalization_note"]
+
+
+def test_structured_prior_formalization_retains_authors_and_revision() -> None:
+    """Preserve structured attribution in the related formalization note."""
+    source = {
+        "github_repo": "example/repo",
+        "prior_formalization": {
+            "url": "https://github.com/earlier/repo",
+            "authors": ["A. Author", "B. Author"],
+            "commit": "1234567",
+            "note": "Earlier development of the ring construction.",
+        },
+    }
+    _, prior = _related_formalizations(source, "https://github.com/example/repo")
+    assert prior == {
+        "id": "https://github.com/earlier/repo",
+        "relationship": "other",
+        "note": (
+            "Credits: A. Author, B. Author. Prior revision: 1234567. "
+            "Earlier development of the ring construction."
+        ),
+    }
