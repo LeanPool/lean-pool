@@ -11,12 +11,9 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-/-! Historical development note before the 2026-11-26 pinned build.
-
-Focused compilation and ordinary axiom audit passed, 2026-10-22; joined saved-source cold build
-and final review remain pending.
-Finite cutoff only. Strict PosDef and rectangular isometry are retained.
-The compact positive spectrum discharges all integration hypotheses.
+/-!
+The logarithm integral at a finite cutoff uses a positive-definite matrix and a
+rectangular isometry. Compactness of the positive spectrum gives the integration bounds.
 -/
 
 @[expose] public section

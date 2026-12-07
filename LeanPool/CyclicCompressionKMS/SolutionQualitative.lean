@@ -25,7 +25,14 @@ public import LeanPool.CyclicCompressionKMS.C126TraceNormCore
 public import LeanPool.CyclicCompressionKMS.C126TypedCyclicActualReturn
 public import LeanPool.CyclicCompressionKMS.C126TypedCyclicPhysicalRealization
 
-/-! Solution Qualitative for the selected C126 scope. -/
+/-!
+# Qualitative classification for compact-group catalysis
+
+Theorem 1 in §2 of the C126 v0.6 manuscript assumes a compact Lie group. The pinned Lean
+development generalizes it to compact, locally connected Hausdorff topological groups.
+The four declarations in the classification below extend that formulation by omitting the
+Hausdorff hypothesis.
+-/
 
 @[expose] public section
 noncomputable section
@@ -130,21 +137,25 @@ variable (US : G →* Matrix.unitaryGroup (Fin d) ℂ) (hUS : Continuous US)
 include hUS hUT hd hρ hσ
 
 omit [T2Space G] in
-/-- Theorem 1, Eq. (5). The closure criterion applies to every target density. -/
+/-- Generalization of Theorem 1, Eq. (5), to compact, locally connected topological groups.
+The closure criterion applies to every target density. -/
 theorem approximate_reachable_iff :
     ApproxReachable US UT ρ σ ↔ IdentityCriterion US UT ρ σ := by
   exact C126QualitativeOperationalClassification.approximate_reachable_iff
     US hUS UT hUT ρ hd hρ σ hσ
 
 omit [T2Space G] in
-/-- Theorem 1. A positive-definite target is exactly reachable iff it satisfies the criterion. -/
+/-- Generalization of the exact reachability clause of Theorem 1 to compact, locally connected
+topological groups. A positive-definite target is exactly reachable iff it satisfies the criterion.
+-/
 theorem positiveDefinite_exact_reachable_iff (hfull : σ.PosDef) :
     ExactReachable US UT ρ σ ↔ IdentityCriterion US UT ρ σ := by
   exact C126QualitativeOperationalClassification.positiveDefinite_exact_reachable_iff
     US hUS UT hUT ρ hd hρ σ hσ hfull
 
 omit [T2Space G] in
-/-- Theorem 1. Independent tolerances bound target error and the separable output's distance
+/-- Generalization of the separable approximation clause of Theorem 1 to compact, locally connected
+topological groups. Independent tolerances bound target error and the separable output's distance
 to the product of its actual target marginal with the exactly returned whole catalyst. -/
 theorem approximate_separable_small_correlation
     (hH : IdentityCriterion US UT ρ σ) (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) :
@@ -167,8 +178,9 @@ theorem approximate_separable_small_correlation
   · exact C126ActualG0FullRankPhysicalSufficiency.ambientChannel_trace US hUS UT hUT ρ hd σ hσ m
 
 omit [T2Space G] in
-/-- Theorem 1. A single exact finite protocol gives separability and both arbitrarily small
-trace-distance correlation and mutual information with the whole catalyst. -/
+/-- Generalization of the exact, small mutual information clause of Theorem 1 to compact, locally
+connected topological groups. A single exact finite protocol gives separability and both arbitrarily
+small trace-distance correlation and mutual information with the whole catalyst. -/
 theorem positiveDefinite_exact_separable_small_information
     (hfull : σ.PosDef) (hH : IdentityCriterion US UT ρ σ) (δ η : ℝ) (hδ : 0 < δ) (hη : 0 < η) :
     HasProtocol US UT ρ (fun _ _ _ τ ω =>

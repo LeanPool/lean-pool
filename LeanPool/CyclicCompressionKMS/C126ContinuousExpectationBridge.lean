@@ -12,12 +12,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
 /-!
-Private focused scalar probability-realization proof. Root alone adopts.
-No final LVE or canonical adoption is claimed. No totalized integral is asserted globally additive.
-The actual integral is linear only on its integrable-function submodule;
-LinearMap.exists_extend then supplies an algebraic extension. No positivity
-on nonintegrable functions, trace-norm theorem, physical channel theorem,
-or upstream F existence is claimed here.
+Integration defines a linear functional on the submodule of integrable scalar functions.
+`LinearMap.exists_extend` supplies an algebraic extension. The endpoint formulas use
+integration on integrable entries.
 -/
 
 @[expose] public section
@@ -300,6 +297,3 @@ theorem compact_continuous_law_realized_actual_endpoints
 end ContinuousEntries
 
 end C126ContinuousExpectationBridge
-
-
--- END. Root alone adopts. Focused proof, not full cold or final LVE verdict.

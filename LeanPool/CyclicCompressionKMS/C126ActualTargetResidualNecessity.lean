@@ -10,16 +10,10 @@ public import LeanPool.CyclicCompressionKMS.C126ActualCentralWeightsNecessity
 public import LeanPool.CyclicCompressionKMS.C126ConstructedFamilyPhysicalOutput
 
 /-!
-Current supervised status: focused kernel acceptance, before this comment-only
-revision's complete cold validation. Actual pointwise physical target residual invariance from
-ReturnedSource plus genuine additive Hermitian
-charge/full-exponential/unitary/source-stabilizing intertwiner data. Physical-output dependency
-has been root accepted at exact original pin. No desired output or target-stabilizer premise, no
-kernel group/dilation existence claim.
-
-Original draft wording and failures remain frozen in the case acceptance
-evidence. Any remaining historical draft-status comment describes that earlier
-development; current exact scope and prerequisites are those stated here.
+The target output of the physical construction is invariant under residual symmetries.
+The proof uses the returned source and Hermitian charge, full exponential, unitarity,
+and source-stabilizing intertwiner data. It compares the complementary outputs through
+their weights on the same minimal central family.
 -/
 
 @[expose] public section
@@ -171,10 +165,8 @@ theorem actual_complement_restriction
     _ = Matrix.trace (D * C126ActualStationaryComplementCenter.actualComplement w ρ) :=
       (C126ResidualSourceCovariance.trace_traceLeft D _).symm
 
-/-- Pointwise SAME-family join. Stationarity and both actual compressed states
-are derived from ReturnedSource and the residual physical equations. The full
-weight equality is the accepted theorem, transported by exact cyclic trace.
-CONDITIONAL on adoption of the pinned any-family physical-output dependency. -/
+/-- The two compressed stationary states have equal complementary outputs. Cyclicity
+of the trace transfers the weight equality for their common minimal central family. -/
 theorem actual_rotated_restricted_complement_eq
     (d : ReturnedSource (C := C) (A := A) (B := B))
     (charge : ActualChargeInputs d) (sym : ActualResidualInputs d charge) :
@@ -233,12 +225,8 @@ theorem actual_target_from_restricted_complement
         (actual_complement_restriction d.inclusion d.inclusion_isometry
           d.actualW d.restrictedW d.actual_support_restriction.2.1 _)
 
-/-- Historical development note before the 2026-11-26 pinned build.
-Actual pointwise residual-target necessity for the returned catalyst.
-The only physical hypotheses are those of d, charge and sym. In particular,
-no desired weight/output equality, separation or target stabilizer is a premise.
-CONDITIONAL on adoption of the pinned any-family physical-output dependency;
-this uncompiled statement asserts no Lie coverage or dilation-existence result. -/
+/-- Unitary conjugation by the residual symmetry fixes the target output when the
+physical protocol returns the catalyst and satisfies the charge and symmetry data. -/
 theorem actual_pointwise_target_residual_invariance
     (d : ReturnedSource (C := C) (A := A) (B := B))
     (charge : ActualChargeInputs d) (sym : ActualResidualInputs d charge) :

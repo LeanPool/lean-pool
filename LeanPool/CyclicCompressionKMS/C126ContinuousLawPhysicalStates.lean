@@ -302,7 +302,3 @@ theorem compact_continuous_physical_protocol {S T R : Type}
 
 end CompactLaw
 end C126ContinuousLawPhysicalStates
-
-
-
--- END. Root alone adopts.

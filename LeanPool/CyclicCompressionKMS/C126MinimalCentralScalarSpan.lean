@@ -13,14 +13,8 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.Tactic.Push
 
 /-!
-Current supervised status: focused kernel acceptance, before this comment-only
-revision's complete cold validation. Actual spectral-polynomial central projections,
-minimal-central scalar corner and complete-family center span are derived; no
-scalar-corner/span/classification premise.
-
-Original draft wording and failures remain frozen in the case acceptance
-evidence. Any remaining historical draft-status comment describes that earlier
-development; current exact scope and prerequisites are those stated here.
+Spectral polynomials yield central projections in the fixed algebra. A minimal central
+projection has a scalar corner, and a complete minimal central family spans the center.
 -/
 
 @[expose] public section
@@ -335,7 +329,3 @@ theorem actual_fixed_exists_complete_minimal_central_spanning_family
     exact hcentral X ((mem_fixedStarSubalgebra σ hσ W hW hstationary X).mp hX)
 
 end C126MinimalCentralScalarSpan
-
--- Requests only: neither these nor any compiler command were executed here.
-
--- Root-normalized full ordinary owned-name coverage, original requests retained in input/draft.

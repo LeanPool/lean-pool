@@ -10,15 +10,10 @@ public import LeanPool.CyclicCompressionKMS.C126QuantumPurificationComplementari
 public import LeanPool.CyclicCompressionKMS.C126QuantumEntropySubadditivityTypedPinchingPilot
 
 /-!
-Focused compilation and ordinary axiom audit passed, 2026-10-22.
-Canonical adoption is pending a joined saved-source cold build and final review.
-The imported purification and ordinary subadditivity are current canonical
-focused-pass sources. The current66 zero-reuse cold build passed.
-
-Only the two actual density premises are used. Target A is first; B is the
-entire conditioning system. No Araki--Lieb, lower range, SSA, purity/spectrum
-certificate, faithfulness, commutation, or nonempty premise is introduced.
-The equality-instance convention matches the accepted imported endpoints.
+Conditional entropy bounds use the positivity and trace-one hypotheses on the joint
+state. The first factor is the target and the second is the conditioning system.
+The proof combines purification and subadditivity with the equality-instance
+convention of the imported entropy results.
 -/
 
 @[expose] public section
@@ -97,5 +92,3 @@ theorem conditionalEntropy_target_card_bounds
     SubadditivityDraft.conditionalEntropy_le_log_target_card X hX htX⟩
 
 end C126QuantumEntropy.ConditionalRangeDraft
-
--- Ordinary audits passed privately; repeat in the joined saved-source cold build.

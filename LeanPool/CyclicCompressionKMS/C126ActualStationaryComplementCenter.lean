@@ -11,15 +11,9 @@ public import LeanPool.CyclicCompressionKMS.C126StationaryComplementaryOutput
 public import Mathlib.Tactic.Abel
 
 /-!
-Current supervised status: focused kernel acceptance, before this comment-only
-revision's complete cold validation. ActualErgodicSplitting is CONSTRUCTED below from faithful
-trace/rank-nullity. Generic helper interfaces retain explicit S; final actual stationary-output
-endpoints supply the constructed witness. Center span is explicitly given only in the named
-given-span endpoints.
-
-Original draft wording and failures remain frozen in the case acceptance
-evidence. Any remaining historical draft-status comment describes that earlier
-development; current exact scope and prerequisites are those stated here.
+The faithful trace and rank-nullity give the ergodic splitting used to compare
+stationary complementary outputs. The given-span results take a spanning family for
+the center as an explicit hypothesis.
 -/
 
 @[expose] public section
@@ -397,8 +391,3 @@ theorem actual_stationary_complement_expansion_given_center_span
 end GivenCentralFamily
 
 end C126ActualStationaryComplementCenter
-
--- Future guarded compilation must audit these owned results and their complete
--- dependency closure. Merely requesting these prints is not an executed audit.
-
--- Complete ordinary owned-result audit requests.

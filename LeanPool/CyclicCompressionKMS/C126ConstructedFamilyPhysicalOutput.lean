@@ -10,14 +10,9 @@ public import LeanPool.CyclicCompressionKMS.C126MinimalCentralScalarSpan
 public import LeanPool.CyclicCompressionKMS.C126PhysicalCentralCoefficientStates
 
 /-!
-Current supervised status: focused kernel acceptance, before this comment-only
-revision's complete cold validation. ANY SAME complete minimal actual central family yields
-derived center span, actual physical output density mixture, real simplex weights and
-equal-weight stationary-output equality; no desired span/output/classification premise.
-
-Original draft wording and failures remain frozen in the case acceptance
-evidence. Any remaining historical draft-status comment describes that earlier
-development; current exact scope and prerequisites are those stated here.
+A complete minimal central family spans the center and gives a density mixture
+for the physical output with simplex weights. Stationary inputs with equal weights on
+the same family give equal outputs.
 -/
 
 @[expose] public section

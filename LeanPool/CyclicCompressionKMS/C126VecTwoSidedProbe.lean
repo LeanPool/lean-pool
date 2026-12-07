@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.Vec
 
 /-!
 C126 / 017a: standalone vectorization orientation probe.
-No C126 proof import. Focused ordinary vectorization probe; see saved compiler receipts.
+Vectorization identities for two-sided matrix multiplication.
 The one exact target tests the plain transpose in the first Kronecker factor (the right-action
 multiplier).
 -/

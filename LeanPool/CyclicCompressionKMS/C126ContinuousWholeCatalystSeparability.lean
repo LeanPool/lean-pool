@@ -14,16 +14,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 
 /-!
-Focused whole-catalyst separability join. Root alone adopts.
-The bounded compact-hull section has passed an isolated necessary pilot;
-this full source requires its own ordinary compiler and axiom acceptance.
-
-One bounded join: the already accepted continuous cyclic output is in the
-REAL finite convex hull of density products across emitted T / WHOLE Cat.
-The finite-dimensional compact-hull argument below uses the compact standard
+The continuous cyclic output is in the real finite convex hull of density products
+across the emitted system and the whole catalyst. The proof uses the compact standard
 simplex of nonnegative real weights summing to one.
-No entropy, new channel existence, universal law discretisation, or claim
-about internal separability of rho occurs here. Root alone adopts.
 -/
 
 @[expose] public section

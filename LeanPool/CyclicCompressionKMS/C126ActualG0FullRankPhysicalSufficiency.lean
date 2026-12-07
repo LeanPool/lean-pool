@@ -102,13 +102,12 @@ theorem ambientChannel_trace (ν : Mat T) (hν : Density (Matrix.of ν)) (m : �
     (ambientKraus_complete US hUS UT hUT ρ ν hd hν m) X
 
 omit [T2Space G] in
-/-- DRE1 full-rank sufficient achievability for compact Hausdorff locally
-connected G. The exact criterion is h in H_rho intersect G0 implies h fixes
-sigma, including every residual component of that intersection. For every
-delta>0, the actual corrected G0 seed and the same induced ambient physical
-construction emit sigma EXACTLY, return the ENTIRE ambient catalyst EXACTLY,
-and have finite separable output within delta of sigma tensor that catalyst.
-All-input CPTP and ambient G-covariance are proved for that same channel. -/
+/-- Full-rank achievability for compact, locally connected topological groups. The criterion
+requires every element of the source stabilizer in the identity component to fix the target.
+For each positive correlation tolerance, the corrected seed on the identity component gives
+a covariant, completely positive, trace-preserving channel that emits the exact target and
+returns the entire catalyst. The separable joint output lies within the tolerance of the
+product of the target and catalyst. -/
 theorem fullRank_exact_physical_achievability (σ : Mat T)
     (hσ : Density (Matrix.of σ)) (hσfull : (Matrix.of σ).PosDef)
     (hH : ∀ g : G, g ∈ K₀ →

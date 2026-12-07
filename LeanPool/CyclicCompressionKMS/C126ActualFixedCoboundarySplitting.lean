@@ -13,13 +13,8 @@ public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Tactic.Abel
 
 /-!
-Current supervised status: focused kernel acceptance, before this comment-only
-revision's complete cold validation. Actual faithful fixed/coboundary direct sum and constructed
-linear fixed representative, with exact faithful trace and finite-dimensional hypotheses.
-
-Original draft wording and failures remain frozen in the case acceptance
-evidence. Any remaining historical draft-status comment describes that earlier
-development; current exact scope and prerequisites are those stated here.
+A faithful stationary state gives a finite-dimensional direct sum of fixed observables
+and coboundaries. The splitting yields a linear projection onto the fixed observables.
 -/
 
 @[expose] public section
@@ -298,7 +293,3 @@ theorem actualFixedProjection_idempotent
     (actualFixedProjection_fixed σ hσ W hW hstationary X)
 
 end C126ActualFixedCoboundarySplitting
-
--- Requests for future guarded compilation/audit; none executed in this packet.
-
--- Complete ordinary owned-result coverage added by root; original requests retained in input/draft.

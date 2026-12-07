@@ -10,10 +10,8 @@ public import LeanPool.CyclicCompressionKMS.C126ModularHSCertificatesProbe
 public import Mathlib.Tactic.NoncommRing
 
 /-!
-C126 / 017a: right-acting algebra joined to the adopted faithful binary
-certificates. The focused private compile and ordinary axiom audit passed.
-`mixVstar` is only the explicitly defined algebraic map below. Its identification
-with the Hilbert--Schmidt adjoint is a separate theorem, absent here.
+Right-acting algebra for the faithful binary certificates. The map `mixVstar` is defined
+algebraically. Its identification with the Hilbert–Schmidt adjoint is a separate theorem.
 -/
 
 @[expose] public section

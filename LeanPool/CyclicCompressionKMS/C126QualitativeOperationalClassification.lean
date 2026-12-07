@@ -12,12 +12,12 @@ public import LeanPool.CyclicCompressionKMS.C126ActualG0FullRankInformationSuffi
 /-!
 # C126 qualitative operational classification
 
-For compact Hausdorff locally connected G and ordinary continuous finite
+For compact, locally connected topological groups G and continuous finite-dimensional
 unitary representations, approximate actual finite correlated-catalytic
 reachability is equivalent to Hρ∩G₀ ⊆ Hσ for every density target. A positive
 definite target is exactly reachable under the same criterion. No exact iff
 is asserted for rank-deficient targets. The existential catalyst/channel
-predicates are unrestricted; the accepted ambient finite-index cyclic family
+predicates are unrestricted; the ambient finite-index cyclic family
 is used only to witness sufficiency, with exact entire catalyst return.
 -/
 

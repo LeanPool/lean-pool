@@ -10,7 +10,7 @@ public import LeanPool.CyclicCompressionKMS.C126ModularHSBinaryCertificateJoinDr
 
 /-!
 C126 / 017a: exact finite Hilbert--Schmidt adjoint of the canonical-certificate
-binary right action. The focused private compile and ordinary axiom audit passed.
+binary right action.
 No matrix commutation is assumed. The right order U_i * Pi_i * F is essential.
 -/
 
