@@ -37,12 +37,14 @@ open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Jet SandierSerf
 
 /-! ### Fourth roots -/
 
+private theorem fixedPointScaleFourth : Nat.shiftLeft 1 512 = ((2 : ℕ) ^ 128) ^ 4 := by
+  decide +kernel
+
 theorem fourthRootOK_sound {num den : ℕ} (hden : 0 < den) {a : IV 128}
     (h : fourthRootOK num den a = true)
     {x : ℝ} (hx : 0 ≤ x) (hx4 : x ^ 4 = (num : ℝ) / den) : IV.Mem x a := by
   simp only [fourthRootOK, Bool.and_eq_true, Nat.ble_eq, Nat.mul_eq, Nat.pow_eq] at h
-  have scale : Nat.shiftLeft 1 512 = ((2 : ℕ) ^ 128) ^ 4 := by decide +kernel
-  rw [scale] at h
+  rw [fixedPointScaleFourth] at h
   obtain ⟨⟨hl, hh⟩, h1, h2⟩ := h
   have hlo : a.lo.isNeg = false := by cases hc : a.lo.isNeg <;> simp_all [-Nat.reducePow]
   have hhi : a.hi.isNeg = false := by cases hc : a.hi.isNeg <;> simp_all [-Nat.reducePow]

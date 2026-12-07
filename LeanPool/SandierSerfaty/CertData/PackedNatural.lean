@@ -5,13 +5,13 @@ Authors: Lean Pool contributors
 -/
 module
 
-public meta import Lean.Elab.Term
+public meta import Init.Meta
 
 /-!
-# Decimal literals in the interval certificate
+# Natural number literals in the interval certificate
 
 The parser joins the fragments before elaborating the numeral. The certificate evaluator receives
-the same natural number as it would from a single decimal literal.
+the same natural number as it would from a single literal.
 -/
 
 public meta section
