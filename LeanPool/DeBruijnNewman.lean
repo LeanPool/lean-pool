@@ -17,7 +17,7 @@ Source: doi:10.5281/zenodo.24901189, url:https://github.com/sebastiaoabreu/debru
 Authors: Sebastião de Abreu Cavalcante
 Status: verified
 Main declarations: `DBN.H_zero_eq_riemannXi`, `DBN.riemannHypothesis_iff_onlyRealZeros_H_zero`,
-  `DBN.riemannHypothesis_of_onlyRealZeros_H_pos`, `DBN.deBruijn_of_isRealRootedLimit`
+  `DBN.isClosed_onlyRealZeros_H`, `DBN.deBruijn_of_isRealRootedLimit`
 Tags: riemann-zeta, entire-functions, theta-functions, de-bruijn-newman
 MSC: 11M26, 30D15
 -/

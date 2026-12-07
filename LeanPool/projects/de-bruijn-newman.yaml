@@ -5,7 +5,8 @@ summary: >-
   theta kernel. Riemann's identity identifies the time-zero transform with the
   completed xi function under the change of variable s = (1 + iz)/2, with
   normalization 1/8. The Riemann hypothesis is equivalent to real-rootedness
-  at time zero and follows from real-rootedness at every positive time.
+  at time zero. The set of real times at which the deformation has only
+  real zeros is closed.
   The development also proves that a locally uniform real-rooted polynomial
   approximation at time zero suffices for real-rootedness at nonnegative time.
 branch: analytic number theory
@@ -29,7 +30,7 @@ provenance_evidence: >-
 main_declarations:
 - DBN.H_zero_eq_riemannXi
 - DBN.riemannHypothesis_iff_onlyRealZeros_H_zero
-- DBN.riemannHypothesis_of_onlyRealZeros_H_pos
+- DBN.isClosed_onlyRealZeros_H
 - DBN.deBruijn_of_isRealRootedLimit
 main_results:
 - declaration: DBN.H_zero_eq_riemannXi
@@ -41,11 +42,12 @@ main_results:
   informal: >-
     Mathlib's Riemann hypothesis holds if and only if every zero of H₀ is real.
   source_ref: Section 3 of the accompanying note, using its equation (1.2).
-- declaration: DBN.riemannHypothesis_of_onlyRealZeros_H_pos
+- declaration: DBN.isClosed_onlyRealZeros_H
   informal: >-
-    If Hₜ has only real zeros for every positive real time t, then Mathlib's
-    Riemann hypothesis holds.
-  source_ref: The reverse implication of Theorem 1.1(a) in the accompanying note.
+    The set of real times t for which every zero of Hₜ is real is closed.
+  source_ref: >-
+    Extends the convergence argument in Section 3 of the accompanying note
+    from a sequence of times tending to zero to any convergent sequence of real times.
 - declaration: DBN.deBruijn_of_isRealRootedLimit
   informal: >-
     If H₀ is a locally uniform limit of real-rooted complex polynomials, Hₜ

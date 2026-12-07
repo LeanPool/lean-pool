@@ -40,9 +40,8 @@ def H (t : ℝ) (z : ℂ) : ℂ :=
 def OnlyRealZeros (f : ℂ → ℂ) : Prop :=
   ∀ z : ℂ, f z = 0 → z.im = 0
 
-/-- The de Bruijn–Newman constant. Note that in Lean the `sInf` of a set that is empty or not
-bounded below is `0` by convention; for this reason the main theorem is stated as
-`OnlyRealZeros (H t) ↔ 0 ≤ t`, which does not depend on that convention. -/
+/-- The de Bruijn–Newman constant, defined as the infimum of the real-rooted times.
+Lean assigns `0` to the infimum of an empty or unbounded-below set of real numbers. -/
 def deBruijnNewmanConstant : ℝ :=
   sInf {t : ℝ | OnlyRealZeros (H t)}
 

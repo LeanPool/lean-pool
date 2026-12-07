@@ -13,7 +13,8 @@ public import Mathlib.Tactic.Lemma
 # Zeros of `ξ` (milestone A4)
 
 Every zero of `ξ` is a nontrivial zero of `ζ`, in the form required by Mathlib's
-`RiemannHypothesis`. The converse is in `LeanPool/DeBruijnNewman/PartA.lean`.
+`RiemannHypothesis`. See `DBN.riemannXi_eq_zero_of_riemannZeta_eq_zero` in `Zeros.lean`
+for the converse.
 -/
 
 @[expose] public section

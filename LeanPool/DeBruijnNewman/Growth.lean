@@ -222,7 +222,7 @@ lemma im_eq_zero_of_sq_pos {z : ℂ} (h : 0 < (z ^ 2).re ∧ (z ^ 2).im = 0) : z
       nlinarith [sq_nonneg z.im, h.1]
   · exact h1
 
-/-- **Final step of A6, independent of the route taken:** if `G` is a locally uniform limit of
+/-- If `G` is a locally uniform limit of
 polynomials all of whose zeros are real and positive, then `H_0` is a locally uniform limit of
 polynomials with only real zeros (substitute `w = z²`). -/
 theorem isRealRootedLimit_H_zero_of_G {Q : ℕ → Polynomial ℂ}

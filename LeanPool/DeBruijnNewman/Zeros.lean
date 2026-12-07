@@ -5,10 +5,10 @@ Authors: Sebastião de Abreu Cavalcante
 -/
 module
 
-public import LeanPool.DeBruijnNewman.DeBruijn
 public import LeanPool.DeBruijnNewman.Hurwitz
 public import LeanPool.DeBruijnNewman.RiemannMellin
 public import LeanPool.DeBruijnNewman.Xi
+import Mathlib.Topology.Order.LiminfLimsup
 
 /-! # Zeros of the de Bruijn–Newman heat family and the Riemann hypothesis -/
 
@@ -33,27 +33,38 @@ theorem onlyRealZeros_H_zero (hRH : RiemannHypothesis) : OnlyRealZeros (H 0) := 
     ring
   linarith [this ▸ hre]
 
-/-- `H_{1/(n+1)} → H_0` locally uniformly. -/
-theorem tendstoLocallyUniformly_H_inv_succ :
-    TendstoLocallyUniformly (fun n : ℕ ↦ H (1 / ((n : ℝ) + 1))) (H 0) atTop := by
-  have hle : ∀ (s : ℝ) (u : ℝ), 0 ≤ s → s ≤ 1 → 0 < u →
-      |Real.exp (s * u ^ 2) * Φ u| ≤ |Real.exp (1 * u ^ 2) * Φ u| := by
-    intro s u hs0 hs1 hu
+/-- Convergent sequences of real heat times give locally uniform convergence of the transforms. -/
+theorem tendstoLocallyUniformly_H {times : ℕ → ℝ} {t : ℝ}
+    (htimes : Tendsto times atTop (𝓝 t)) :
+    TendstoLocallyUniformly (fun n ↦ H (times n)) (H t) atTop := by
+  obtain ⟨bound, hbound⟩ := htimes.bddAbove_range
+  have hle (n : ℕ) : times n ≤ bound := hbound (mem_range_self n)
+  have ht : t ≤ bound := le_of_tendsto' htimes hle
+  have hkernel (s : ℝ) (hs : s ≤ bound) (u : ℝ) (hu : 0 < u) :
+      |Real.exp (s * u ^ 2) * Φ u| ≤ |Real.exp (bound * u ^ 2) * Φ u| := by
     have hΦ := Φ_pos hu.le
     rw [abs_of_pos (mul_pos (Real.exp_pos _) hΦ), abs_of_pos (mul_pos (Real.exp_pos _) hΦ)]
-    gcongr
-  have hm : ∀ s : ℝ, Measurable (fun u ↦ Real.exp (s * u ^ 2) * Φ u) :=
-    fun s ↦ (admissible_expSq_Φ s).1
+    exact mul_le_mul_of_nonneg_right
+      (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hs (sq_nonneg u))) hΦ.le
+  have measurableKernel (s : ℝ) :
+      Measurable (fun u ↦ Real.exp (s * u ^ 2) * Φ u) := (admissible_expSq_Φ s).1
   simp only [H_eq_cosT]
-  refine tendstoLocallyUniformly_cosT (admissible_expSq_Φ 1) (fun n ↦ hm _) (hm 0)
-    (fun n u hu ↦ hle _ u (by positivity) ?_ hu) (fun u hu ↦ hle 0 u le_rfl zero_le_one hu) ?_
-  · rw [div_le_one (by positivity)]
-    linarith [n.cast_nonneg (α := ℝ)]
-  · intro u _
-    have h1 : Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
-      tendsto_one_div_add_atTop_nhds_zero_nat
-    have h2 := ((h1.mul_const (u ^ 2)).rexp).mul_const (Φ u)
-    simpa using h2
+  refine tendstoLocallyUniformly_cosT (admissible_expSq_Φ bound)
+    (fun n ↦ measurableKernel (times n)) (measurableKernel t)
+    (fun n ↦ hkernel _ (hle n)) (hkernel _ ht) ?_
+  intro u _
+  exact ((htimes.mul_const (u ^ 2)).rexp).mul_const (Φ u)
+
+/-- The times at which the heat deformation has only real zeros form a closed set. -/
+theorem isClosed_onlyRealZeros_H : IsClosed {t : ℝ | OnlyRealZeros (H t)} :=
+  IsSeqClosed.isClosed fun times t hzeros htimes ↦
+    onlyRealZeros_of_tendstoLocallyUniformly (fun n ↦ differentiable_H (times n))
+      hzeros (tendstoLocallyUniformly_H htimes) (H_zero_ne_zero t)
+
+/-- The positive times `1/(n+1)` give locally uniform convergence to `H 0`. -/
+theorem tendstoLocallyUniformly_H_inv_succ :
+    TendstoLocallyUniformly (fun n : ℕ ↦ H (1 / ((n : ℝ) + 1))) (H 0) atTop :=
+  tendstoLocallyUniformly_H tendsto_one_div_add_atTop_nhds_zero_nat
 
 /-- Nontrivial zeros of `ζ` are zeros of `ξ` (the converse of A4). -/
 theorem riemannXi_eq_zero_of_riemannZeta_eq_zero {s : ℂ} (hζ : riemannZeta s = 0)
@@ -95,7 +106,6 @@ theorem riemannHypothesis_of_onlyRealZeros_H_zero (h : OnlyRealZeros (H 0)) :
 /-- **RH ↔ `H_0` has only real zeros.** -/
 theorem riemannHypothesis_iff_onlyRealZeros_H_zero : RiemannHypothesis ↔ OnlyRealZeros (H 0) :=
   ⟨onlyRealZeros_H_zero, riemannHypothesis_of_onlyRealZeros_H_zero⟩
-
 
 /-- If every positive-time heat deformation has only real zeros, the Riemann hypothesis holds. -/
 theorem riemannHypothesis_of_onlyRealZeros_H_pos
