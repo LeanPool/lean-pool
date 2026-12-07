@@ -602,11 +602,15 @@ end GaugeExact
 section GaugeFourier
 variable {d : ℕ}
 
+/-- The base raised to the derivative order in the multiplier's Fourier estimate. -/
+noncomputable abbrev gaugeMultDerivativeBase (d : ℕ) (Q0 Cm δ : ℝ) : ℝ :=
+  4 * (4 * Q0 * (d * profR δ (d + d + 1))) +
+    2 * Real.pi * (8 * ((d : ℝ) * ((d : ℝ) * (Cm * 18 * (4 * Q0)))))
+
 /-- The derivative constant of order `2d + 1` of the multiplier (`gaugeMult_deriv_le`), with
 `Q₀` and the entry bound `C_m` as real parameters. -/
 noncomputable def gaugeMultA (d : ℕ) (Q0 Cm δ : ℝ) : ℝ :=
-  3 ^ (4 * d) * (4 * (4 * Q0 * (d * profR δ (d + d + 1))) +
-    2 * Real.pi * (8 * ((d : ℝ) * ((d : ℝ) * (Cm * 18 * (4 * Q0)))))) ^ (d + d + 1)
+  3 ^ (4 * d) * gaugeMultDerivativeBase d Q0 Cm δ ^ (d + d + 1)
 
 /-- The truncation constant of the multiplier. -/
 noncomputable def gaugeMultTail (d : ℕ) (Q0 Cm δ : ℝ) : ℝ :=
@@ -639,7 +643,10 @@ theorem one_le_profR {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (m : ℕ) : 1 �
 
 theorem gaugeMultA_nonneg {δ : ℝ} (hδ : 0 < δ) (d : ℕ) {Q0 Cm : ℝ} (hQ0 : 0 ≤ Q0)
     (hCm : 0 ≤ Cm) : 0 ≤ gaugeMultA d Q0 Cm δ := by
-  unfold gaugeMultA; have := profR_nonneg hδ (d + d + 1); have := Real.pi_pos; positivity
+  unfold gaugeMultA gaugeMultDerivativeBase
+  have := profR_nonneg hδ (d + d + 1)
+  have := Real.pi_pos
+  positivity
 
 theorem exp_bounds_small : (2 : ℝ) ≤ Real.exp 1 ∧ (7 : ℝ) ≤ Real.exp 2 ∧ (20 : ℝ) ≤ Real.exp 3 ∧
     (8000 : ℝ) ≤ Real.exp 9 := by
@@ -814,8 +821,7 @@ an exponential bound in the common size parameter `E`. -/
 theorem gaugeMultDerivativeBase_bounds {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E)
     (hdB : (dB : ℝ) ≤ E) (hHed : 2 ≤ Hed) (hHedE : Real.log Hed ≤ E) (hδ : 0 < δ)
     (hδE : δ⁻¹ ≤ Real.exp E) :
-    let b := 4 * (4 * Hed ^ (dB * dB) * (dB * profR (δ / 2) (dB + dB + 1))) +
-      2 * Real.pi * (8 * ((dB : ℝ) * ((dB : ℝ) * (Hed * 18 * (4 * Hed ^ (dB * dB))))))
+    let b := gaugeMultDerivativeBase dB (Hed ^ (dB * dB)) Hed (δ / 2)
     0 ≤ b ∧ b ≤ Real.exp (E ^ 3 + Real.log bumpConst + 514 * E + 523) := by
   dsimp only
   obtain ⟨-, he2, -, he9⟩ := exp_bounds_small
@@ -859,9 +865,11 @@ theorem gaugeMultDerivativeBase_bounds {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E
       _ = Real.exp (κ + 513 * E + 514) := by rw [← Real.exp_add, ← Real.exp_add]; ring_nf
   have! hR0 : 0 ≤ profR (δ / 2) (dB + dB + 1) := profR_nonneg (half_pos hδ) _
   -- the base of the power
-  set! b := 4 * (4 * Hed ^ (dB * dB) * (dB * profR (δ / 2) (dB + dB + 1))) +
-    2 * Real.pi * (8 * ((dB : ℝ) * ((dB : ℝ) * (Hed * 18 * (4 * Hed ^ (dB * dB))))))
-  have! hb0 : 0 ≤ b := by have := Real.pi_pos; positivity
+  set! b := gaugeMultDerivativeBase dB (Hed ^ (dB * dB)) Hed (δ / 2)
+  have! hb0 : 0 ≤ b := by
+    unfold b gaugeMultDerivativeBase
+    have := Real.pi_pos
+    positivity
   have! hb : b ≤ Real.exp (E ^ 3 + κ + 514 * E + 523) := by
     set! X := Real.exp (E ^ 3 + κ + 514 * E + 514)
     have! hX1 : Real.exp (E ^ 3) * Real.exp E * Real.exp (κ + 513 * E + 514) ≤ X := by
@@ -880,7 +888,7 @@ theorem gaugeMultDerivativeBase_bounds {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E
     have! hpi : Real.pi ≤ 4 := Real.pi_le_four
     have e : b = 16 * (Hed ^ (dB * dB) * (dB * profR (δ / 2) (dB + dB + 1))) +
         1152 * Real.pi * ((dB : ℝ) * ((dB : ℝ) * (Hed * Hed ^ (dB * dB)))) := by
-      simp only [b]; ring
+      simp only [b, gaugeMultDerivativeBase]; ring
     have! hX0 : 0 ≤ X := (Real.exp_pos _).le
     have! ht2 : 0 ≤ (dB : ℝ) * ((dB : ℝ) * (Hed * Hed ^ (dB * dB))) := by positivity
     have! h3 : 1152 * Real.pi * ((dB : ℝ) * ((dB : ℝ) * (Hed * Hed ^ (dB * dB)))) ≤ 4608 * X := by
@@ -899,8 +907,7 @@ theorem gaugeMultDerivativeBase_bounds {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E
 an exponential bound in the common size parameter `E`. -/
 theorem gaugeSqDerivativeBase_bounds {dB : ℕ} {δ E : ℝ} (hdB : (dB : ℝ) ≤ E) (hδ : 0 < δ)
     (hδE : δ⁻¹ ≤ Real.exp E) :
-    let b := 2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-      (2 / δ))))
+    let b := 2 * ((dB : ℝ) * (2 * profR δ (dB + 1)))
     0 ≤ b ∧ b ≤ Real.exp (Real.log bumpConst + 258 * E + 515) := by
   dsimp only
   obtain ⟨he1, he2, -, -⟩ := exp_bounds_small
@@ -919,11 +926,10 @@ theorem gaugeSqDerivativeBase_bounds {dB : ℕ} {δ E : ℝ} (hdB : (dB : ℝ) �
     rw [div_eq_mul_inv, Real.exp_add]
     have := mul_le_mul he1 hδE (by positivity) (by positivity)
     linarith [mul_comm (Real.exp E) (Real.exp 1)]
-  have! hbase : 2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-      (2 / δ)))) ≤ Real.exp (κ + 258 * E + 515) := by
-    have! hprod : (dB : ℝ) * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 * (2 / δ)) ≤
+  have! hbase : 2 * ((dB : ℝ) * (2 * profR δ (dB + 1))) ≤ Real.exp (κ + 258 * E + 515) := by
+    have! hprod : (dB : ℝ) * profR δ (dB + 1) ≤
         Real.exp E * (Real.exp κ * Real.exp (256 * E + 512) * Real.exp (E + 1)) := by
-      rw [← hbump]
+      rw [profR, ← hbump]
       gcongr
     have e : Real.exp E * (Real.exp κ * Real.exp (256 * E + 512) * Real.exp (E + 1)) =
         Real.exp (κ + 258 * E + 513) := by
@@ -934,12 +940,12 @@ theorem gaugeSqDerivativeBase_bounds {dB : ℕ} {δ E : ℝ} (hdB : (dB : ℝ) �
         Real.exp_add (κ + 258 * E + 513) 2]
       linarith [mul_le_mul_of_nonneg_left he2 (Real.exp_pos (κ + 258 * E + 513)).le,
         Real.exp_pos (κ + 258 * E + 513)]
-    have e2 : 2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-        (2 / δ)))) = 4 * ((dB : ℝ) * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-        (2 / δ))) := by ring
+    have e2 : 2 * ((dB : ℝ) * (2 * profR δ (dB + 1))) =
+        4 * ((dB : ℝ) * profR δ (dB + 1)) := by ring
     rw [e2]; linarith only [hprod, h4]
-  have! hb0 : 0 ≤ 2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-      (2 / δ)))) := by positivity
+  have! hb0 : 0 ≤ 2 * ((dB : ℝ) * (2 * profR δ (dB + 1))) := by
+    have := profR_nonneg hδ (dB + 1)
+    positivity
   exact ⟨hb0, hbase⟩
 
 end TrilinearHT.Auto

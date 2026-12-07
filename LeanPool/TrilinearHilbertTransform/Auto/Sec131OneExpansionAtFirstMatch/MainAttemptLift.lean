@@ -1707,21 +1707,17 @@ theorem gaugeMultA_mono {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {d d' : ℕ}
       (d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))) :=
     mul_le_mul hdr (mul_le_mul hdr h3 (by positivity) (by linarith)) (by positivity)
       (by linarith)
-  have! hb0 : 0 ≤ 4 * (4 * Q0 * (d * profR δ (d + d + 1))) +
-      2 * Real.pi * (8 * ((d : ℝ) * ((d : ℝ) * (Cm * 18 * (4 * Q0))))) := by positivity
-  have! hbb : 4 * (4 * Q0 * (d * profR δ (d + d + 1))) +
-      2 * Real.pi * (8 * ((d : ℝ) * ((d : ℝ) * (Cm * 18 * (4 * Q0))))) ≤
-      4 * (4 * Q0' * (d' * profR δ (d' + d' + 1))) +
-      2 * Real.pi * (8 * ((d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))))) := by
-    have e1 : 4 * (4 * Q0 * (d * profR δ (d + d + 1))) =
-        16 * (Q0 * (d * profR δ (d + d + 1))) := by ring
-    have e2 : 4 * (4 * Q0' * (d' * profR δ (d' + d' + 1))) =
-        16 * (Q0' * (d' * profR δ (d' + d' + 1))) := by ring
-    rw [e1, e2]
-    have := mul_le_mul_of_nonneg_left h2 (by positivity : (0 : ℝ) ≤ 2 * Real.pi * 8)
-    nlinarith only [h1, this]
-  have! hb1 : 1 ≤ 4 * (4 * Q0' * (d' * profR δ (d' + d' + 1))) +
-      2 * Real.pi * (8 * ((d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))))) := by
+  have! hb0 : 0 ≤ gaugeMultDerivativeBase d Q0 Cm δ := by
+    unfold gaugeMultDerivativeBase
+    positivity
+  have! hbb : gaugeMultDerivativeBase d Q0 Cm δ ≤ gaugeMultDerivativeBase d' Q0' Cm' δ := by
+    unfold gaugeMultDerivativeBase
+    apply add_le_add
+    · rw [mul_assoc 4 Q0, mul_assoc 4 Q0']
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h1 (by norm_num)) (by norm_num)
+    · exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h2 (by norm_num)) (by positivity)
+  have! hb1 : 1 ≤ gaugeMultDerivativeBase d' Q0' Cm' δ := by
+    unfold gaugeMultDerivativeBase
     have : 1 ≤ Q0' * (d' * profR δ (d' + d' + 1)) :=
       one_le_mul_of_one_le_of_one_le hQ1 (one_le_mul_of_one_le_of_one_le hd1 hR1)
     have : 0 ≤ 2 * Real.pi * (8 * ((d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))))) := by
@@ -1854,8 +1850,7 @@ theorem gaugeMultNorm_le_exp {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E) (hdB : (
   have! he2 := exp_bounds_small.2.1
   have! hκ : 0 ≤ Real.log bumpConst := Real.log_nonneg one_le_bumpConst
   set κ := Real.log bumpConst with hκdef
-  set! b := 4 * (4 * Hed ^ (dB * dB) * (dB * profR (δ / 2) (dB + dB + 1))) +
-    2 * Real.pi * (8 * ((dB : ℝ) * ((dB : ℝ) * (Hed * 18 * (4 * Hed ^ (dB * dB))))))
+  set! b := gaugeMultDerivativeBase dB (Hed ^ (dB * dB)) Hed (δ / 2)
   obtain ⟨hb0, hb⟩ := gaugeMultDerivativeBase_bounds hE hdB hHed hHedE hδ hδE
   change 0 ≤ b at hb0
   change b ≤ Real.exp (E ^ 3 + κ + 514 * E + 523) at hb
@@ -1928,8 +1923,8 @@ theorem gaugeSqNorm_le_exp {dB : ℕ} {δ E : ℝ} (hE : 1 ≤ E) (hdB : (dB : �
   have! hκ : 0 ≤ Real.log bumpConst := Real.log_nonneg one_le_bumpConst
   set κ := Real.log bumpConst with hκdef
   obtain ⟨hb0, hbase⟩ := gaugeSqDerivativeBase_bounds hdB hδ hδE
-  have! hpow : (2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-      (2 / δ))))) ^ (dB + 1) ≤ Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
+  have! hpow : (2 * ((dB : ℝ) * (2 * profR δ (dB + 1)))) ^ (dB + 1) ≤
+      Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
     calc _ ≤ Real.exp (κ + 258 * E + 515) ^ (dB + 1) := pow_le_pow_left₀ hb0 hbase _
       _ = Real.exp ((dB + 1 : ℕ) * (κ + 258 * E + 515)) := by rw [← Real.exp_nat_mul]
       _ ≤ Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
@@ -1959,8 +1954,8 @@ theorem gaugeSqNorm_le_exp {dB : ℕ} {δ E : ℝ} (hE : 1 ≤ E) (hdB : (dB : �
     linarith
   have! htail : gaugeTail dB δ ≤ Real.exp TS := by
     unfold gaugeTail
-    calc (7 : ℝ) ^ dB * (2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-          (2 / δ))))) ^ (dB + 1) * Real.sqrt dB ^ (dB + 1) ≤
+    calc (7 : ℝ) ^ dB * (2 * ((dB : ℝ) * (2 * profR δ (dB + 1)))) ^ (dB + 1) *
+          Real.sqrt dB ^ (dB + 1) ≤
         Real.exp (2 * E) * Real.exp ((E + 1) * (κ + 258 * E + 515)) * Real.exp (E * (E + 1)) := by
           gcongr
       _ = Real.exp TS := by simp only [TS, ← Real.exp_add]

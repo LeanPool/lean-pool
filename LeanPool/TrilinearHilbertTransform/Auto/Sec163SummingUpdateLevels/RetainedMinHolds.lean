@@ -2036,21 +2036,16 @@ private theorem retainedMin_holds_stage_4 (context : RetainedMinHoldsContext) :
 private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage3Statement context := by
   classical
-  match context with
-  | matchedContext@contextEquality:{
+  have nextStage := @retainedMin_holds_stage_4 context
+  match (generalizing := true) context with
+  | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
       hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
       hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne,
       ..
     } =>
-    let commonContext : RetainedMinHoldsContext :=
-      { κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
-        hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
-        hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne }
-    change RetainedMinHoldsStage3Statement commonContext
-    clear contextEquality matchedContext
     dsimp (config := { zeta := false, zetaUnused := false }) only [
-      commonContext, RetainedMinHoldsStage3Statement, retainedBasicExponent,
+      RetainedMinHoldsStage3Statement, retainedBasicExponent,
       retainedMultiplicityExponent, retainedThirdExponent, retainedCombinedExponent,
       retainedCurvatureDegree, retainedAbsorptionExponent, retainedGlobalExponent,
       retainedLeafFraction, retainedSmallFraction, retainedNormConstant, retainedFinalConstant,
@@ -2120,8 +2115,7 @@ private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
         hKh hn0 hgrow hcapH hcats hn4 hnle hkC0 hkm0 hY0 hHs2 hbase hl6 nHedV nHedτ₂
         nHedτ' hHedge
     expose_names
-    have estimate := @retainedMin_holds_stage_4
-        commonContext
+    have estimate := @nextStage
         d hk1 p13 p14 p15 x5 hV hmaxB hHsB hTc hTcA hMp1 hMpA hmultTc hτ0 hτ1 hPlo hPup hP1 hMpup
         fp cat Kt n Tmax hfpP hLc hmH hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hexpd nHedV
         nHedτ₂ nHedτ' hHedge x3 x4 x6 hδdef hρdef hkcc0 hkDk nδ8 ndδ nδN nρ0 h2F nρ1 nkD nB6 nB7
@@ -2131,21 +2125,16 @@ private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
 private theorem retainedMin_holds_stage_2 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage2Statement context := by
   classical
-  match context with
-  | matchedContext@contextEquality:{
+  have nextStage := @retainedMin_holds_stage_3 context
+  match (generalizing := true) context with
+  | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
       hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
       hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne,
       ..
     } =>
-    let commonContext : RetainedMinHoldsContext :=
-      { κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
-        hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
-        hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne }
-    change RetainedMinHoldsStage2Statement commonContext
-    clear contextEquality matchedContext
     dsimp (config := { zeta := false, zetaUnused := false }) only [
-      commonContext, RetainedMinHoldsStage2Statement, retainedBasicExponent,
+      RetainedMinHoldsStage2Statement, retainedBasicExponent,
       retainedMultiplicityExponent, retainedThirdExponent, retainedCombinedExponent,
       retainedCurvatureDegree, retainedAbsorptionExponent, retainedGlobalExponent,
       retainedLeafFraction, retainedSmallFraction, retainedNormConstant, retainedFinalConstant,
@@ -2266,8 +2255,7 @@ private theorem retainedMin_holds_stage_2 (context : RetainedMinHoldsContext) :
     have! h2F : (2 : ℝ) ^ A.famFuel ≤ 4 * (6000 ^ 30 * Y ^ 30 + 1) :=
       hfuelB.trans (by linarith only [hLcB])
     expose_names
-    have estimate := @retainedMin_holds_stage_3
-        commonContext
+    have estimate := @nextStage
         hcc1 d hk1 p11 p12 p13 p14 p15 x5 hcbY hV hLcB hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc
         hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr
         hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle p10 hkC0 hkm0 hY0 hexpd hHs2 hbase hl6 nHedV
@@ -2300,21 +2288,16 @@ private theorem padded_attempt_height_le {length pads padCap countCap bound : �
 private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage1Statement context := by
   classical
-  match context with
-  | matchedContext@contextEquality:{
+  have nextStage := @retainedMin_holds_stage_2 context
+  match (generalizing := true) context with
+  | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
       hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
       hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne,
       ..
     } =>
-    let commonContext : RetainedMinHoldsContext :=
-      { κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
-        hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
-        hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne }
-    change RetainedMinHoldsStage1Statement commonContext
-    clear contextEquality matchedContext
     dsimp (config := { zeta := false, zetaUnused := false }) only [
-      commonContext, RetainedMinHoldsStage1Statement, retainedBasicExponent, retainedThirdExponent,
+      RetainedMinHoldsStage1Statement, retainedBasicExponent, retainedThirdExponent,
       retainedCombinedExponent]
     intro hCa b m c₃ c hatt Dg a₀ cc hcc1 α cs Cq Cfin L₄ hL₄ lW cH hW1 p1 p2 p3 p4 p5 p6 p7 p8 p9
       p10
@@ -2419,8 +2402,7 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
       Real.sqrt_le_iff.mpr ⟨by linarith only [hx], by nlinarith only [hx]⟩
     -- the exponent `T` of the counts
     expose_names
-    have estimate := @retainedMin_holds_stage_2
-        commonContext
+    have estimate := @nextStage
         hCa hcc1 hW1 x4 hH1 d hk1 p7 p8 p9 p10 p11 p12 p13 p14 p15 x2 x3 x5 hY1 hcbY hV hLcB hfuelB
         hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc x6 hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat
         Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle
