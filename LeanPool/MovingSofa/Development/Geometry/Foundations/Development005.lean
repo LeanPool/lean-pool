@@ -1383,19 +1383,18 @@ theorem outerPathConstraintSet_isCap
       IsCap (Real.pi / 2) K := by
   have hpi : (0 : ℝ) ≤ Real.pi / 2 := by positivity
   have hxO : x ⟨0, le_rfl, hpi⟩ = 0 := hx
-  -- half-plane representation with cap-admissible normals
+  let normalConstraint (t : Set.Icc (0 : ℝ) (Real.pi / 2)) : Real.Angle × ℝ :=
+    (t.val, inner ℝ (x t) (normalVector (t.val : Real.Angle)) + 1)
+  let tangentConstraint (t : Set.Icc (0 : ℝ) (Real.pi / 2)) : Real.Angle × ℝ :=
+    ((t.val + Real.pi / 2 : ℝ), inner ℝ (x t) (tangentVector (t.val : Real.Angle)) + 1)
+  -- Half-plane representation with cap-admissible normals.
   obtain ⟨C, hCnormals, hrep⟩ :
       ∃ C : Set (Real.Angle × ℝ),
         (∀ c ∈ C, c.1 ∈ ((fun t : ℝ ↦ (t : Real.Angle)) '' capUpperAngles (Real.pi / 2)) ∪
           capLowerNormals (Real.pi / 2)) ∧
         outerPathConstraintSet x = ⋂ c ∈ C, normalHalfPlane c.1 c.2 false false := by
     refine ⟨{(((3 * Real.pi / 2 : ℝ) : Real.Angle), (0 : ℝ))} ∪
-      ((Set.range fun t : Set.Icc (0 : ℝ) (Real.pi / 2) ↦
-          (((t.val : ℝ) : Real.Angle),
-            inner ℝ (x t) (normalVector ((t.val : ℝ) : Real.Angle)) + 1)) ∪
-        (Set.range fun t : Set.Icc (0 : ℝ) (Real.pi / 2) ↦
-          (((t.val + Real.pi / 2 : ℝ) : Real.Angle),
-            inner ℝ (x t) (tangentVector ((t.val : ℝ) : Real.Angle)) + 1))), ?_, ?_⟩
+      (Set.range normalConstraint ∪ Set.range tangentConstraint), ?_, ?_⟩
     · rintro c (rfl | ⟨t, rfl⟩ | ⟨t, rfl⟩)
       · exact Or.inr (Or.inr rfl)
       · exact Or.inl ⟨t.val, Or.inl ⟨t.2.1, t.2.2⟩, rfl⟩
@@ -1418,10 +1417,10 @@ theorem outerPathConstraintSet_isCap
             hq _ (Or.inl rfl)
           rw [inner_normalVector_three_pi_div_two] at h
           linarith
-        · exact hq _ (Or.inr (Or.inl ⟨t, rfl⟩))
-        · have h : inner ℝ q (normalVector ((t.val + Real.pi / 2 : ℝ) : Real.Angle)) ≤
-              inner ℝ (x t) (tangentVector ((t.val : ℝ) : Real.Angle)) + 1 :=
-            hq _ (Or.inr (Or.inr ⟨t, rfl⟩))
+        · exact hq (normalConstraint t) (Or.inr (Or.inl ⟨t, rfl⟩))
+        · have h := hq (tangentConstraint t) (Or.inr (Or.inr ⟨t, rfl⟩))
+          change inner ℝ q (normalVector ((t.val + Real.pi / 2 : ℝ) : Real.Angle)) ≤
+            inner ℝ (x t) (tangentVector (t.val : Real.Angle)) + 1 at h
           rwa [normalVector_add_pi_div_two_real] at h
   -- the constraints at the two endpoints confine the set to a bounded rectangle
   have hxbox : ∀ q ∈ outerPathConstraintSet x,
@@ -5679,15 +5678,16 @@ theorem hasHalfPlaneRepresentation_of_base_projection (M : ConvexBody Point)
       · have hsin : Real.sin s < 0 :=
           Real.sin_neg_of_neg_of_neg_pi_lt hs0 (Real.Angle.neg_pi_lt_toReal θ)
         rw [inner_normalVector_real]
+        have compareWithProjection {q : Point} (hq : q ∈ (M : Set Point))
+            (hcos : p 0 * Real.cos s ≤ q 0 * Real.cos s) :
+            p 0 * Real.cos s + p 1 * Real.sin s ≤ supportValue M (s : Real.Angle) := by
+          have h := inner_le_supportValue M (hproj q hq) (s : Real.Angle)
+          rw [inner_normalVector_real, (hflat q).1, (hflat q).2, zero_mul, add_zero] at h
+          exact (add_le_add hcos (mul_nonpos_of_nonneg_of_nonpos hp1 hsin.le)).trans
+            (by simpa only [add_zero] using h)
         rcases le_or_gt 0 (Real.cos s) with hc | hc
-        · have h := inner_le_supportValue M (hproj qR hqR) ((s : ℝ) : Real.Angle)
-          rw [inner_normalVector_real, (hflat qR).1, (hflat qR).2] at h
-          nlinarith only [h, hpR, hc, hp1, hsin, mul_le_mul_of_nonneg_right hpR hc,
-            mul_nonpos_of_nonneg_of_nonpos hp1 hsin.le]
-        · have h := inner_le_supportValue M (hproj qL hqL) ((s : ℝ) : Real.Angle)
-          rw [inner_normalVector_real, (hflat qL).1, (hflat qL).2] at h
-          nlinarith [mul_le_mul_of_nonpos_right hpL hc.le,
-            mul_nonpos_of_nonneg_of_nonpos hp1 hsin.le]
+        · exact compareWithProjection hqR (mul_le_mul_of_nonneg_right hpR hc)
+        · exact compareWithProjection hqL (mul_le_mul_of_nonpos_right hpL hc.le)
 
 end MovingSofa
 
