@@ -1,0 +1,62 @@
+slug: sandier-serfaty
+title: Triangular minimality for planar Coulomb renormalized energy
+summary: >-
+  Proves that the triangular lattice minimizes planar Coulomb renormalized energy at unit
+  background density. Establishes the square-torus bound by periodic Voronoi comparison and a
+  kernel-checked interval certificate, then derives the jellium bound and the linear term of optimal
+  logarithmic energy on the two-sphere.
+branch: mathematical physics
+entry_module: LeanPool.SandierSerfaty
+authors:
+- Scott Armstrong
+- Sylvia Serfaty
+source:
+  title: Triangular minimality for planar Coulomb renormalized energy
+  url: https://github.com/scottnarmstrong/TriangularMinimality/tree/cfb166a41ae363e0f6126ba360b6c499d4db78fa
+  github_repo: scottnarmstrong/TriangularMinimality
+  commit: cfb166a41ae363e0f6126ba360b6c499d4db78fa
+  announcement_url: https://github.com/scottnarmstrong/TriangularMinimality/commit/f648d450290397a2f09cb33dca570a6754a46181
+  announcement_date: '2026-11-14T08:47:04Z'
+  manuscript_url: https://github.com/openai/math/tree/main/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026
+  arxiv: '2407.21194'
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- SandierSerfaty.triangularEnergy_le_wholeEnergy
+- SandierSerfaty.paperTriangularField_spec
+- SandierSerfaty.mul_triangularEnergy_le_torusEnergy
+- SandierSerfaty.div_two_pi_triangularEnergy_le_neutralEnergy
+- SandierSerfaty.sphereLogEnergy_asymptotics
+main_results:
+- declaration: SandierSerfaty.triangularEnergy_le_wholeEnergy
+  informal: >-
+    Every admissible field at unit background density has planar renormalized energy at
+    least the triangular-lattice value, for every admissible cutoff family.
+- declaration: SandierSerfaty.paperTriangularField_spec
+  informal: >-
+    The covolume-one triangular-lattice field is admissible and attains the triangular energy
+    for every admissible cutoff family.
+- declaration: SandierSerfaty.mul_triangularEnergy_le_torusEnergy
+  informal: >-
+    The energy of n distinct points on the square torus of area n is at least n times the
+    energy of one point on the covolume-one triangular torus, for n at least two.
+- declaration: SandierSerfaty.div_two_pi_triangularEnergy_le_neutralEnergy
+  informal: >-
+    The neutral planar jellium energy is at least the triangular Coulomb energy divided by 2π,
+    in the normalization of Serfaty's lectures.
+- declaration: SandierSerfaty.sphereLogEnergy_asymptotics
+  informal: >-
+    The minimum ordered-pair logarithmic energy of n points on the unit two-sphere equals
+    (1/2 − log 2)n² − (n/2) log n plus n times the Brauchart–Hardin–Saff constant and o(n).
+tags:
+- Coulomb-energy
+- jellium
+- crystallization
+- logarithmic-potential
+- certified-numerics
+msc:
+- 82B05
+- 52C15
+- 31A05
+- 35Q56

@@ -1,0 +1,1568 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Sylvia Serfaty
+-/
+module
+
+public import LeanPool.SandierSerfaty.CertData.Box.Consts
+public import LeanPool.SandierSerfaty.CertData.Box.Split
+
+/-!
+# The outer and negative-part rows (A8, A9), shard 33 (kernel)
+
+Segments of at most `400` queries of a row of the common grid with literal checkpoints (`bothSeg`,
+each value computed once), the outer and negative rows, the blocks. Rows `792`–`815`.
+-/
+
+public section
+
+namespace SandierSerfaty.CertData.Box
+
+open SandierSerfaty.Certificate.Arith SandierSerfaty.Certificate.Basis
+  SandierSerfaty.Certificate.Table
+open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Box
+
+theorem b_792_0 : bothSeg evalE (oGrid.idx 792) (oGrid.dm 792) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 792) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  14736056806939960842020066195080266961137050753560210583067183484874045466⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_792_400 : bothSeg evalE (oGrid.idx 792) (oGrid.dm 792) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 792) oGrid.kl oGrid.kr 400 400 ⟨false,
+  14736056806939960842020066195080266961137050753560210583067183484874045466⟩ ⟨false, 0⟩ ⟨false,
+  20000112817774683745685577809648411109607598296806412985902828750360622022⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_792_800 : bothSeg evalE (oGrid.idx 792) (oGrid.dm 792) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 792) oGrid.kl oGrid.kr 400 800 ⟨false,
+  20000112817774683745685577809648411109607598296806412985902828750360622022⟩ ⟨false, 0⟩ ⟨true,
+  50574715877459365601054834717097990762505539188441615967817657500119986428⟩ ⟨false,
+  71643158754391697082433552564751667572355691046147802623218548204774760562⟩ = true := by
+  decide +kernel
+
+theorem b_792_1200 : bothSeg evalE (oGrid.idx 792) (oGrid.dm 792) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 792) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  50574715877459365601054834717097990762505539188441615967817657500119986428⟩ ⟨false,
+  71643158754391697082433552564751667572355691046147802623218548204774760562⟩ ⟨true,
+  123148405024103698592589865977345391373451878425755165678370200721878969316⟩ ⟨false,
+  144216847901036030073968583824999068183302030283461352333771091426533743450⟩ = true := by
+  decide +kernel
+
+theorem b_792_1600 : bothSeg evalE (oGrid.idx 792) (oGrid.dm 792) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 792) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  123148405024103698592589865977345391373451878425755165678370200721878969316⟩ ⟨false,
+  144216847901036030073968583824999068183302030283461352333771091426533743450⟩ ⟨true,
+  108299493543195696059657797379471131155249041116883753558883437148401993944⟩ ⟨false,
+  146592030982598935855476541220011795114073706638082185620849690447492129388⟩ = true := by
+  decide +kernel
+
+theorem b_792_2000 : bothSeg evalE (oGrid.idx 792) (oGrid.dm 792) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 792) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  108299493543195696059657797379471131155249041116883753558883437148401993944⟩ ⟨false,
+  146592030982598935855476541220011795114073706638082185620849690447492129388⟩ ⟨true,
+  60100486579266627173164691857967014714788943038195731950214450663172735032⟩ ⟨false,
+  146592030982598935855476541220011795114073706638082185620849690447492129388⟩ = true := by
+  decide +kernel
+
+theorem b_792_2400 : bothLoop evalE (oGrid.idx 792) (oGrid.dm 792) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 792) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60100486579266627173164691857967014714788943038195731950214450663172735032⟩ ⟨false,
+  146592030982598935855476541220011795114073706638082185620849690447492129388⟩ = true := by
+  decide +kernel
+
+theorem o_row_792 : oGrid.row evalE 792 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_792_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_792_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_792_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_792_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_792_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_792_2000).1
+    (bothLoop_sound b_792_2400).1))))))
+
+theorem n_row_792 : nGrid.row evalE 792 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_792_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_792_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_792_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_792_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_792_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_792_2000).2 (bothLoop_sound b_792_2400).2))))))
+
+theorem b_793_0 : bothSeg evalE (oGrid.idx 793) (oGrid.dm 793) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 793) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  14071581045965294781210279569739677808061190222428278296631894605630081234⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_793_400 : bothSeg evalE (oGrid.idx 793) (oGrid.dm 793) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 793) oGrid.kl oGrid.kr 400 400 ⟨false,
+  14071581045965294781210279569739677808061190222428278296631894605630081234⟩ ⟨false, 0⟩ ⟨false,
+  19564641882886661292580082185374808340848830963602883028931302265835805718⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_793_800 : bothSeg evalE (oGrid.idx 793) (oGrid.dm 793) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 793) oGrid.kl oGrid.kr 400 800 ⟨false,
+  19564641882886661292580082185374808340848830963602883028931302265835805718⟩ ⟨false, 0⟩ ⟨true,
+  51577201597008531994673932473629767720085458401538796382161805574547344974⟩ ⟨false,
+  72123381075041820632016032895299380114570480184667950746079708027969219516⟩ = true := by
+  decide +kernel
+
+theorem b_793_1200 : bothSeg evalE (oGrid.idx 793) (oGrid.dm 793) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 793) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  51577201597008531994673932473629767720085458401538796382161805574547344974⟩ ⟨false,
+  72123381075041820632016032895299380114570480184667950746079708027969219516⟩ ⟨true,
+  123770873429688509651175836022730453070518697958217015340337973808340285676⟩ ⟨false,
+  144317052907721798288517936444400065465003719741346169704255876261762160218⟩ = true := by
+  decide +kernel
+
+theorem b_793_1600 : bothSeg evalE (oGrid.idx 793) (oGrid.dm 793) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 793) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  123770873429688509651175836022730453070518697958217015340337973808340285676⟩ ⟨false,
+  144317052907721798288517936444400065465003719741346169704255876261762160218⟩ ⟨true,
+  108718113750773497352586580697872498725659238581664242470297592893955583120⟩ ⟨false,
+  146623100369677347405305753221926618782391247059770481220023056271962413548⟩ = true := by
+  decide +kernel
+
+theorem b_793_2000 : bothSeg evalE (oGrid.idx 793) (oGrid.dm 793) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 793) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  108718113750773497352586580697872498725659238581664242470297592893955583120⟩ ⟨false,
+  146623100369677347405305753221926618782391247059770481220023056271962413548⟩ ⟨true,
+  60361775215109002852202082947148683410966420827261205457834676964896803520⟩ ⟨false,
+  146623100369677347405305753221926618782391247059770481220023056271962413548⟩ = true := by
+  decide +kernel
+
+theorem b_793_2400 : bothLoop evalE (oGrid.idx 793) (oGrid.dm 793) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 793) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60361775215109002852202082947148683410966420827261205457834676964896803520⟩ ⟨false,
+  146623100369677347405305753221926618782391247059770481220023056271962413548⟩ = true := by
+  decide +kernel
+
+theorem o_row_793 : oGrid.row evalE 793 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_793_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_793_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_793_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_793_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_793_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_793_2000).1
+    (bothLoop_sound b_793_2400).1))))))
+
+theorem n_row_793 : nGrid.row evalE 793 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_793_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_793_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_793_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_793_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_793_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_793_2000).2 (bothLoop_sound b_793_2400).2))))))
+
+theorem b_794_0 : bothSeg evalE (oGrid.idx 794) (oGrid.dm 794) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 794) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  13426912933367228718996687457714755693674436944131017710181124059232367956⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_794_400 : bothSeg evalE (oGrid.idx 794) (oGrid.dm 794) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 794) oGrid.kl oGrid.kr 400 400 ⟨false,
+  13426912933367228718996687457714755693674436944131017710181124059232367956⟩ ⟨false, 0⟩ ⟨false,
+  19149659444252394029027104722728017533482072505977954158760430633411472008⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_794_800 : bothSeg evalE (oGrid.idx 794) (oGrid.dm 794) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 794) oGrid.kl oGrid.kr 400 800 ⟨false,
+  19149659444252394029027104722728017533482072505977954158760430633411472008⟩ ⟨false, 0⟩ ⟨true,
+  52556763787795202622782840049203025282323482832692062701226360202427400026⟩ ⟨false,
+  72602942779466204808822831281300597007993618225490933136969639058386561930⟩ = true := by
+  decide +kernel
+
+theorem b_794_1200 : bothSeg evalE (oGrid.idx 794) (oGrid.dm 794) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 794) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  52556763787795202622782840049203025282323482832692062701226360202427400026⟩ ⟨false,
+  72602942779466204808822831281300597007993618225490933136969639058386561930⟩ ⟨true,
+  124370460341385637099078246766623236326168978759434097342419048434015357006⟩ ⟨false,
+  144416639333056639285118237998720808051839114152232967778162327289974518910⟩ = true := by
+  decide +kernel
+
+theorem b_794_1600 : bothSeg evalE (oGrid.idx 794) (oGrid.dm 794) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 794) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  124370460341385637099078246766623236326168978759434097342419048434015357006⟩ ⟨false,
+  144416639333056639285118237998720808051839114152232967778162327289974518910⟩ ⟨true,
+  109116738009013990500851636236204705016274729311082676810447265745848715058⟩ ⟨false,
+  146654596960299046912662750818998202093101274785081537840642396469987473270⟩ = true := by
+  decide +kernel
+
+theorem b_794_2000 : bothSeg evalE (oGrid.idx 794) (oGrid.dm 794) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 794) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  109116738009013990500851636236204705016274729311082676810447265745848715058⟩ ⟨false,
+  146654596960299046912662750818998202093101274785081537840642396469987473270⟩ ⟨true,
+  60600485341963462757664623037136239208099242648139790670757135094847917514⟩ ⟨false,
+  146654596960299046912662750818998202093101274785081537840642396469987473270⟩ = true := by
+  decide +kernel
+
+theorem b_794_2400 : bothLoop evalE (oGrid.idx 794) (oGrid.dm 794) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 794) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60600485341963462757664623037136239208099242648139790670757135094847917514⟩ ⟨false,
+  146654596960299046912662750818998202093101274785081537840642396469987473270⟩ = true := by
+  decide +kernel
+
+theorem o_row_794 : oGrid.row evalE 794 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_794_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_794_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_794_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_794_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_794_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_794_2000).1
+    (bothLoop_sound b_794_2400).1))))))
+
+theorem n_row_794 : nGrid.row evalE 794 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_794_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_794_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_794_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_794_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_794_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_794_2000).2 (bothLoop_sound b_794_2400).2))))))
+
+theorem b_795_0 : bothSeg evalE (oGrid.idx 795) (oGrid.dm 795) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 795) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  12802861885470592182464564850092549333356464102199101268788997015950608632⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_795_400 : bothSeg evalE (oGrid.idx 795) (oGrid.dm 795) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 795) oGrid.kl oGrid.kr 400 400 ⟨false,
+  12802861885470592182464564850092549333356464102199101268788997015950608632⟩ ⟨false, 0⟩ ⟨false,
+  18755504656366236625939312270203367701241136292613377492365847330610925660⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_795_800 : bothSeg evalE (oGrid.idx 795) (oGrid.dm 795) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 795) oGrid.kl oGrid.kr 400 800 ⟨false,
+  18755504656366236625939312270203367701241136292613377492365847330610925660⟩ ⟨false, 0⟩ ⟨true,
+  53512816660474547822841876181876585507656578263322628330693480063292382676⟩ ⟨false,
+  73082315266482622539064243763387461336062418732178235939637481911509161874⟩ = true := by
+  decide +kernel
+
+theorem b_795_1200 : bothSeg evalE (oGrid.idx 795) (oGrid.dm 795) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 795) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  53512816660474547822841876181876585507656578263322628330693480063292382676⟩ ⟨false,
+  73082315266482622539064243763387461336062418732178235939637481911509161874⟩ ⟨true,
+  124946598338568578080668581658163872313941190213617045560346721417655301770⟩ ⟨false,
+  144516096944576652796890949239674748142347030682472653169290723265872080968⟩ = true := by
+  decide +kernel
+
+theorem b_795_1600 : bothSeg evalE (oGrid.idx 795) (oGrid.dm 795) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 795) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  124946598338568578080668581658163872313941190213617045560346721417655301770⟩ ⟨false,
+  144516096944576652796890949239674748142347030682472653169290723265872080968⟩ ⟨true,
+  109494791156826713285233490383075433450270221013867756842993962579684246590⟩ ⟨false,
+  146687093741692237999053622718679198093776451944364988676706207068578280218⟩ = true := by
+  decide +kernel
+
+theorem b_795_2000 : bothSeg evalE (oGrid.idx 795) (oGrid.dm 795) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 795) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  109494791156826713285233490383075433450270221013867756842993962579684246590⟩ ⟨false,
+  146687093741692237999053622718679198093776451944364988676706207068578280218⟩ ⟨true,
+  60816013941755887546243546283594406072859811138043350007843291426543189964⟩ ⟨false,
+  146687093741692237999053622718679198093776451944364988676706207068578280218⟩ = true := by
+  decide +kernel
+
+theorem b_795_2400 : bothLoop evalE (oGrid.idx 795) (oGrid.dm 795) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 795) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60816013941755887546243546283594406072859811138043350007843291426543189964⟩ ⟨false,
+  146687093741692237999053622718679198093776451944364988676706207068578280218⟩ = true := by
+  decide +kernel
+
+theorem o_row_795 : oGrid.row evalE 795 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_795_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_795_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_795_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_795_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_795_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_795_2000).1
+    (bothLoop_sound b_795_2400).1))))))
+
+theorem n_row_795 : nGrid.row evalE 795 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_795_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_795_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_795_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_795_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_795_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_795_2000).2 (bothLoop_sound b_795_2400).2))))))
+
+theorem b_796_0 : bothSeg evalE (oGrid.idx 796) (oGrid.dm 796) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 796) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  12200166189057229170237920175600795318918615797562112361227882794352461854⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_796_400 : bothSeg evalE (oGrid.idx 796) (oGrid.dm 796) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 796) oGrid.kl oGrid.kr 400 400 ⟨false,
+  12200166189057229170237920175600795318918615797562112361227882794352461854⟩ ⟨false, 0⟩ ⟨false,
+  18382335236023147795506695450931153536697129044255186497903354542167166498⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_796_800 : bothSeg evalE (oGrid.idx 796) (oGrid.dm 796) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 796) oGrid.kl oGrid.kr 400 800 ⟨false,
+  18382335236023147795506695450931153536697129044255186497903354542167166498⟩ ⟨false, 0⟩ ⟨true,
+  54444902221029430764987031488686745838219690658916997807152037671484883650⟩ ⟨false,
+  73560983730142200286442972891596059214764125074718997778112593696459096888⟩ = true := by
+  decide +kernel
+
+theorem b_796_1200 : bothSeg evalE (oGrid.idx 796) (oGrid.dm 796) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 796) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  54444902221029430764987031488686745838219690658916997807152037671484883650⟩ ⟨false,
+  73560983730142200286442972891596059214764125074718997778112593696459096888⟩ ⟨true,
+  125498821221217067377385482120900708204778362569541018282882785454472433624⟩ ⟨false,
+  144614902730329836898841423523810021581322796985343018253843341479446646862⟩ = true := by
+  decide +kernel
+
+theorem b_796_1600 : bothSeg evalE (oGrid.idx 796) (oGrid.dm 796) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 796) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  125498821221217067377385482120900708204778362569541018282882785454472433624⟩ ⟨false,
+  144614902730329836898841423523810021581322796985343018253843341479446646862⟩ ⟨true,
+  109851858252166031762200267373323396650936600320452412326123271878548647242⟩ ⟨false,
+  146719977662753216184226648251344001690826381721472647510762249077251309496⟩ = true := by
+  decide +kernel
+
+theorem b_796_2000 : bothSeg evalE (oGrid.idx 796) (oGrid.dm 796) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 796) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  109851858252166031762200267373323396650936600320452412326123271878548647242⟩ ⟨false,
+  146719977662753216184226648251344001690826381721472647510762249077251309496⟩ ⟨true,
+  61007838546144212007200312379868450441974119814098600580575660648040345788⟩ ⟨false,
+  146719977662753216184226648251344001690826381721472647510762249077251309496⟩ = true := by
+  decide +kernel
+
+theorem b_796_2400 : bothLoop evalE (oGrid.idx 796) (oGrid.dm 796) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 796) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61007838546144212007200312379868450441974119814098600580575660648040345788⟩ ⟨false,
+  146719977662753216184226648251344001690826381721472647510762249077251309496⟩ = true := by
+  decide +kernel
+
+theorem o_row_796 : oGrid.row evalE 796 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_796_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_796_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_796_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_796_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_796_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_796_2000).1
+    (bothLoop_sound b_796_2400).1))))))
+
+theorem n_row_796 : nGrid.row evalE 796 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_796_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_796_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_796_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_796_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_796_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_796_2000).2 (bothLoop_sound b_796_2400).2))))))
+
+theorem b_797_0 : bothSeg evalE (oGrid.idx 797) (oGrid.dm 797) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 797) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  11619505263087143573532987105555778840729353330943105751446168559328857332⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_797_400 : bothSeg evalE (oGrid.idx 797) (oGrid.dm 797) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 797) oGrid.kl oGrid.kr 400 400 ⟨false,
+  11619505263087143573532987105555778840729353330943105751446168559328857332⟩ ⟨false, 0⟩ ⟨false,
+  18030084682735527043526479505096398657422253043592954315536147711036649264⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_797_800 : bothSeg evalE (oGrid.idx 797) (oGrid.dm 797) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 797) oGrid.kl oGrid.kr 400 800 ⟨false,
+  18030084682735527043526479505096398657422253043592954315536147711036649264⟩ ⟨false, 0⟩ ⟨true,
+  55352863794402794373735678862934665549403234639076047570225780747719223560⟩ ⟨false,
+  74039503103493512426698716666862504449027736954442809771394088810757953490⟩ = true := by
+  decide +kernel
+
+theorem b_797_1200 : bothSeg evalE (oGrid.idx 797) (oGrid.dm 797) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 797) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  55352863794402794373735678862934665549403234639076047570225780747719223560⟩ ⟨false,
+  74039503103493512426698716666862504449027736954442809771394088810757953490⟩ ⟨true,
+  126026968379128997878456087826303125348666574888276593275064526823645580052⟩ ⟨false,
+  144713607688219715931419125630230964248291077203643355476232834886684309982⟩ = true := by
+  decide +kernel
+
+theorem b_797_1600 : bothSeg evalE (oGrid.idx 797) (oGrid.dm 797) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 797) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  126026968379128997878456087826303125348666574888276593275064526823645580052⟩ ⟨false,
+  144713607688219715931419125630230964248291077203643355476232834886684309982⟩ ⟨true,
+  110187775097191399327354429740633497256955274406450235140192915001225771944⟩ ⟨false,
+  146753762839110244159511648862087228188351511301709677401348204105391178290⟩ = true := by
+  decide +kernel
+
+theorem b_797_2000 : bothSeg evalE (oGrid.idx 797) (oGrid.dm 797) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 797) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  110187775097191399327354429740633497256955274406450235140192915001225771944⟩ ⟨false,
+  146753762839110244159511648862087228188351511301709677401348204105391178290⟩ ⟨true,
+  61175842114720620197746006902888538555751707672164430619952806568189858240⟩ ⟨false,
+  146753762839110244159511648862087228188351511301709677401348204105391178290⟩ = true := by
+  decide +kernel
+
+theorem b_797_2400 : bothLoop evalE (oGrid.idx 797) (oGrid.dm 797) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 797) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61175842114720620197746006902888538555751707672164430619952806568189858240⟩ ⟨false,
+  146753762839110244159511648862087228188351511301709677401348204105391178290⟩ = true := by
+  decide +kernel
+
+theorem o_row_797 : oGrid.row evalE 797 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_797_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_797_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_797_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_797_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_797_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_797_2000).1
+    (bothLoop_sound b_797_2400).1))))))
+
+theorem n_row_797 : nGrid.row evalE 797 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_797_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_797_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_797_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_797_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_797_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_797_2000).2 (bothLoop_sound b_797_2400).2))))))
+
+theorem b_798_0 : bothSeg evalE (oGrid.idx 798) (oGrid.dm 798) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 798) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  11061508372008687008151552108285167521889260959804072158120947096160164590⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_798_400 : bothSeg evalE (oGrid.idx 798) (oGrid.dm 798) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 798) oGrid.kl oGrid.kr 400 400 ⟨false,
+  11061508372008687008151552108285167521889260959804072158120947096160164590⟩ ⟨false, 0⟩ ⟨false,
+  17699049256951573141391231771558965203931210397570566669377876441818223896⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_798_800 : bothSeg evalE (oGrid.idx 798) (oGrid.dm 798) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 798) oGrid.kl oGrid.kr 400 800 ⟨false,
+  17699049256951573141391231771558965203931210397570566669377876441818223896⟩ ⟨false, 0⟩ ⟨true,
+  56236133973765358607731801920227086012484298076119067498052483513430910962⟩ ⟨false,
+  74517358307803941015739342313877582743108017086416651266386272624414997676⟩ = true := by
+  decide +kernel
+
+theorem b_798_1200 : bothSeg evalE (oGrid.idx 798) (oGrid.dm 798) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 798) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  56236133973765358607731801920227086012484298076119067498052483513430910962⟩ ⟨false,
+  74517358307803941015739342313877582743108017086416651266386272624414997676⟩ ⟨true,
+  126530473818626794429281354055013661993096072580103884728150844748235273262⟩ ⟨false,
+  144811698152665376837288894448664158723719791590401468496484633859219359976⟩ = true := by
+  decide +kernel
+
+theorem b_798_1600 : bothSeg evalE (oGrid.idx 798) (oGrid.dm 798) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 798) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  126530473818626794429281354055013661993096072580103884728150844748235273262⟩ ⟨false,
+  144811698152665376837288894448664158723719791590401468496484633859219359976⟩ ⟨true,
+  110502021817241178903645396348767505778508293013153728220770798936750018742⟩ ⟨false,
+  146788011099001217598891558404159158044393841895638549008223445553121938022⟩ = true := by
+  decide +kernel
+
+theorem b_798_2000 : bothSeg evalE (oGrid.idx 798) (oGrid.dm 798) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 798) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  110502021817241178903645396348767505778508293013153728220770798936750018742⟩ ⟨false,
+  146788011099001217598891558404159158044393841895638549008223445553121938022⟩ ⟨true,
+  61319485802429405812959174747521585047194187955231082548800908123967428650⟩ ⟨false,
+  146788011099001217598891558404159158044393841895638549008223445553121938022⟩ = true := by
+  decide +kernel
+
+theorem b_798_2400 : bothLoop evalE (oGrid.idx 798) (oGrid.dm 798) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 798) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61319485802429405812959174747521585047194187955231082548800908123967428650⟩ ⟨false,
+  146788011099001217598891558404159158044393841895638549008223445553121938022⟩ = true := by
+  decide +kernel
+
+theorem o_row_798 : oGrid.row evalE 798 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_798_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_798_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_798_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_798_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_798_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_798_2000).1
+    (bothLoop_sound b_798_2400).1))))))
+
+theorem n_row_798 : nGrid.row evalE 798 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_798_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_798_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_798_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_798_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_798_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_798_2000).2 (bothLoop_sound b_798_2400).2))))))
+
+theorem b_799_0 : bothSeg evalE (oGrid.idx 799) (oGrid.dm 799) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 799) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  10526700095303179997494562983340665367742611976403876554665435840543393138⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_799_400 : bothSeg evalE (oGrid.idx 799) (oGrid.dm 799) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 799) oGrid.kl oGrid.kr 400 400 ⟨false,
+  10526700095303179997494562983340665367742611976403876554665435840543393138⟩ ⟨false, 0⟩ ⟨false,
+  17389245483791268910310758823500162219209890966890426270018835646671907998⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_799_800 : bothSeg evalE (oGrid.idx 799) (oGrid.dm 799) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 799) oGrid.kl oGrid.kr 400 800 ⟨false,
+  17389245483791268910310758823500162219209890966890426270018835646671907998⟩ ⟨false, 0⟩ ⟨true,
+  57094472332208180260772258788537884804462818517506509204738343007515748238⟩ ⟨false,
+  74995025753377141220262890891256367473092483323429248187114904477803828656⟩ = true := by
+  decide +kernel
+
+theorem b_799_1200 : bothSeg evalE (oGrid.idx 799) (oGrid.dm 799) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 799) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  57094472332208180260772258788537884804462818517506509204738343007515748238⟩ ⟨false,
+  74995025753377141220262890891256367473092483323429248187114904477803828656⟩ ⟨true,
+  127009127800915967819303423098942929136981938271072941303814751422383342140⟩ ⟨false,
+  144909681222084928778794055201661411805611603076995680286191312892671422558⟩ = true := by
+  decide +kernel
+
+theorem b_799_1600 : bothSeg evalE (oGrid.idx 799) (oGrid.dm 799) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 799) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  127009127800915967819303423098942929136981938271072941303814751422383342140⟩ ⟨false,
+  144909681222084928778794055201661411805611603076995680286191312892671422558⟩ ⟨true,
+  110794379756840043617868790296514498597421166890656364970889229292256674574⟩ ⟨false,
+  146823245496903501360973969287553332286871467401596192939481779636072860914⟩ = true := by
+  decide +kernel
+
+theorem b_799_2000 : bothSeg evalE (oGrid.idx 799) (oGrid.dm 799) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 799) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  110794379756840043617868790296514498597421166890656364970889229292256674574⟩ ⟨false,
+  146823245496903501360973969287553332286871467401596192939481779636072860914⟩ ⟨true,
+  61438535695424836221800764584206477924189216855996418063107059614876540578⟩ ⟨false,
+  146823245496903501360973969287553332286871467401596192939481779636072860914⟩ = true := by
+  decide +kernel
+
+theorem b_799_2400 : bothLoop evalE (oGrid.idx 799) (oGrid.dm 799) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 799) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61438535695424836221800764584206477924189216855996418063107059614876540578⟩ ⟨false,
+  146823245496903501360973969287553332286871467401596192939481779636072860914⟩ = true := by
+  decide +kernel
+
+theorem o_row_799 : oGrid.row evalE 799 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_799_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_799_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_799_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_799_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_799_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_799_2000).1
+    (bothLoop_sound b_799_2400).1))))))
+
+theorem n_row_799 : nGrid.row evalE 799 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_799_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_799_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_799_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_799_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_799_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_799_2000).2 (bothLoop_sound b_799_2400).2))))))
+
+theorem b_800_0 : bothSeg evalE (oGrid.idx 800) (oGrid.dm 800) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 800) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  10015578626688790901600618217011360557676399126038314527888253117650182768⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_800_400 : bothSeg evalE (oGrid.idx 800) (oGrid.dm 800) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 800) oGrid.kl oGrid.kr 400 400 ⟨false,
+  10015578626688790901600618217011360557676399126038314527888253117650182768⟩ ⟨false, 0⟩ ⟨false,
+  17100654309044418080617635367380524626303838526807736157296766904088382864⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_800_800 : bothSeg evalE (oGrid.idx 800) (oGrid.dm 800) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 800) oGrid.kl oGrid.kr 400 800 ⟨false,
+  17100654309044418080617635367380524626303838526807736157296766904088382864⟩ ⟨false, 0⟩ ⟨true,
+  57927604978302506875816407024918020325155271463208706898740586727980593484⟩ ⟨false,
+  75472082890838355464127591096078178957076821555630867013603594722294918048⟩ = true := by
+  decide +kernel
+
+theorem b_800_1200 : bothSeg evalE (oGrid.idx 800) (oGrid.dm 800) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 800) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  57927604978302506875816407024918020325155271463208706898740586727980593484⟩ ⟨false,
+  75472082890838355464127591096078178957076821555630867013603594722294918048⟩ ⟨true,
+  127462629090570587073057305421284201583820513799314882808796027573011531812⟩ ⟨false,
+  145007107003106435661368489492444360215742063891737042923659035567325856376⟩ = true := by
+  decide +kernel
+
+theorem b_800_1600 : bothSeg evalE (oGrid.idx 800) (oGrid.dm 800) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 800) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  127462629090570587073057305421284201583820513799314882808796027573011531812⟩ ⟨false,
+  145007107003106435661368489492444360215742063891737042923659035567325856376⟩ ⟨true,
+  111064564867712814834122337653824692062059223256570380214810302454179403566⟩ ⟨false,
+  146858926092268556047854589016732062550423130327448841524913279848545480172⟩ = true := by
+  decide +kernel
+
+theorem b_800_2000 : bothSeg evalE (oGrid.idx 800) (oGrid.dm 800) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 800) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  111064564867712814834122337653824692062059223256570380214810302454179403566⟩ ⟨false,
+  146858926092268556047854589016732062550423130327448841524913279848545480172⟩ ⟨true,
+  61532702024744475624660384948216737929288111189344257416564505092944592172⟩ ⟨false,
+  146858926092268556047854589016732062550423130327448841524913279848545480172⟩ = true := by
+  decide +kernel
+
+theorem b_800_2400 : bothLoop evalE (oGrid.idx 800) (oGrid.dm 800) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 800) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61532702024744475624660384948216737929288111189344257416564505092944592172⟩ ⟨false,
+  146858926092268556047854589016732062550423130327448841524913279848545480172⟩ = true := by
+  decide +kernel
+
+theorem o_row_800 : oGrid.row evalE 800 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_800_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_800_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_800_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_800_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_800_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_800_2000).1
+    (bothLoop_sound b_800_2400).1))))))
+
+theorem n_row_800 : nGrid.row evalE 800 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_800_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_800_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_800_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_800_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_800_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_800_2000).2 (bothLoop_sound b_800_2400).2))))))
+
+theorem b_801_0 : bothSeg evalE (oGrid.idx 801) (oGrid.dm 801) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 801) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  9528572827228452381514075051885675250719296581151958122455499295960920278⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_801_400 : bothSeg evalE (oGrid.idx 801) (oGrid.dm 801) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 801) oGrid.kl oGrid.kr 400 400 ⟨false,
+  9528572827228452381514075051885675250719296581151958122455499295960920278⟩ ⟨false, 0⟩ ⟨false,
+  16833136393294107079373742288302938261955891124191093382454847130400337924⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_801_800 : bothSeg evalE (oGrid.idx 801) (oGrid.dm 801) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 801) oGrid.kl oGrid.kr 400 800 ⟨false,
+  16833136393294107079373742288302938261955891124191093382454847130400337924⟩ ⟨false, 0⟩ ⟨true,
+  58735483592997762045994835328879466352362952535049318167470383381351680012⟩ ⟨false,
+  75948858209270967920596669573526357123899196081120813957716581476113891974⟩ = true := by
+  decide +kernel
+
+theorem b_801_1200 : bothSeg evalE (oGrid.idx 801) (oGrid.dm 801) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 801) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  58735483592997762045994835328879466352362952535049318167470383381351680012⟩ ⟨false,
+  75948858209270967920596669573526357123899196081120813957716581476113891974⟩ ⟨true,
+  127890898920854035105671329492694045258284860790450216858435089109414039336⟩ ⟨false,
+  145104273537127240980273163737340936029821104336521712648681287204176251298⟩ = true := by
+  decide +kernel
+
+theorem b_801_1600 : bothSeg evalE (oGrid.idx 801) (oGrid.dm 801) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 801) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  127890898920854035105671329492694045258284860790450216858435089109414039336⟩ ⟨false,
+  145104273537127240980273163737340936029821104336521712648681287204176251298⟩ ⟨true,
+  111312514383301430814780957943394697989024323119375544070216663900374909136⟩ ⟨false,
+  146895360064294196960971653334831804040430602601114459780337540998443060030⟩ = true := by
+  decide +kernel
+
+theorem b_801_2000 : bothSeg evalE (oGrid.idx 801) (oGrid.dm 801) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 801) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  111312514383301430814780957943394697989024323119375544070216663900374909136⟩ ⟨false,
+  146895360064294196960971653334831804040430602601114459780337540998443060030⟩ ⟨true,
+  61601822901872593292788309905983663957032273712036175930535146190128185716⟩ ⟨false,
+  146895360064294196960971653334831804040430602601114459780337540998443060030⟩ = true := by
+  decide +kernel
+
+theorem b_801_2400 : bothLoop evalE (oGrid.idx 801) (oGrid.dm 801) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 801) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61601822901872593292788309905983663957032273712036175930535146190128185716⟩ ⟨false,
+  146895360064294196960971653334831804040430602601114459780337540998443060030⟩ = true := by
+  decide +kernel
+
+theorem o_row_801 : oGrid.row evalE 801 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_801_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_801_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_801_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_801_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_801_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_801_2000).1
+    (bothLoop_sound b_801_2400).1))))))
+
+theorem n_row_801 : nGrid.row evalE 801 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_801_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_801_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_801_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_801_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_801_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_801_2000).2 (bothLoop_sound b_801_2400).2))))))
+
+theorem b_802_0 : bothSeg evalE (oGrid.idx 802) (oGrid.dm 802) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 802) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  9066063003307946310782640698491832055619608508615484950365827745708770954⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_802_400 : bothSeg evalE (oGrid.idx 802) (oGrid.dm 802) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 802) oGrid.kl oGrid.kr 400 400 ⟨false,
+  9066063003307946310782640698491832055619608508615484950365827745708770954⟩ ⟨false, 0⟩ ⟨false,
+  16586371957293771432392474691019466950677776654000629443462878609081064762⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_802_800 : bothSeg evalE (oGrid.idx 802) (oGrid.dm 802) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 802) oGrid.kl oGrid.kr 400 800 ⟨false,
+  16586371957293771432392474691019466950677776654000629443462878609081064762⟩ ⟨false, 0⟩ ⟨true,
+  59518143902073254882982551878064814347447476769056696906626563457799034770⟩ ⟨false,
+  76425197736161441398038325426001081291210340012417507261430976043678871706⟩ = true := by
+  decide +kernel
+
+theorem b_802_1200 : bothSeg evalE (oGrid.idx 802) (oGrid.dm 802) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 802) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  59518143902073254882982551878064814347447476769056696906626563457799034770⟩ ⟨false,
+  76425197736161441398038325426001081291210340012417507261430976043678871706⟩ ⟨true,
+  128294072098664744199680570556666966607343321589532461893007834215640139810⟩ ⟨false,
+  145201125932752930714736344104603233551106184832893272247812246801519976746⟩ = true := by
+  decide +kernel
+
+theorem b_802_1600 : bothSeg evalE (oGrid.idx 802) (oGrid.dm 802) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 802) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  128294072098664744199680570556666966607343321589532461893007834215640139810⟩ ⟨false,
+  145201125932752930714736344104603233551106184832893272247812246801519976746⟩ ⟨true,
+  111538370769297276430215437068454234156846851604037424497002317674886260138⟩ ⟨false,
+  146932613234622302207187641234059049916249978695533596266747832331076796394⟩ = true := by
+  decide +kernel
+
+theorem b_802_2000 : bothSeg evalE (oGrid.idx 802) (oGrid.dm 802) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 802) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  111538370769297276430215437068454234156846851604037424497002317674886260138⟩ ⟨false,
+  146932613234622302207187641234059049916249978695533596266747832331076796394⟩ ⟨true,
+  61646100675283580750258185956239478196527041167548683815100592461913931916⟩ ⟨false,
+  146932613234622302207187641234059049916249978695533596266747832331076796394⟩ = true := by
+  decide +kernel
+
+theorem b_802_2400 : bothLoop evalE (oGrid.idx 802) (oGrid.dm 802) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 802) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61646100675283580750258185956239478196527041167548683815100592461913931916⟩ ⟨false,
+  146932613234622302207187641234059049916249978695533596266747832331076796394⟩ = true := by
+  decide +kernel
+
+theorem o_row_802 : oGrid.row evalE 802 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_802_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_802_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_802_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_802_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_802_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_802_2000).1
+    (bothLoop_sound b_802_2400).1))))))
+
+theorem n_row_802 : nGrid.row evalE 802 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_802_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_802_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_802_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_802_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_802_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_802_2000).2 (bothLoop_sound b_802_2400).2))))))
+
+theorem b_803_0 : bothSeg evalE (oGrid.idx 803) (oGrid.dm 803) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 803) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  8628350748183603189152737140203964558650867982565506263615664985060444228⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_803_400 : bothSeg evalE (oGrid.idx 803) (oGrid.dm 803) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 803) oGrid.kl oGrid.kr 400 400 ⟨false,
+  8628350748183603189152737140203964558650867982565506263615664985060444228⟩ ⟨false, 0⟩ ⟨false,
+  16360290611973170796773048274522311164128895991987260509642420063236096188⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_803_800 : bothSeg evalE (oGrid.idx 803) (oGrid.dm 803) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 803) oGrid.kl oGrid.kr 400 800 ⟨false,
+  16360290611973170796773048274522311164128895991987260509642420063236096188⟩ ⟨false, 0⟩ ⟨true,
+  60275406667267057316146167692862699179045894521520780011211572674299124848⟩ ⟨false,
+  76901122802373108520967746785228925027501565126518678537251170431412847284⟩ = true := by
+  decide +kernel
+
+theorem b_803_1200 : bothSeg evalE (oGrid.idx 803) (oGrid.dm 803) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 803) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  60275406667267057316146167692862699179045894521520780011211572674299124848⟩ ⟨false,
+  76901122802373108520967746785228925027501565126518678537251170431412847284⟩ ⟨true,
+  128671893948186568164981030186250360131682202002193296910343294392727932684⟩ ⟨false,
+  145297610083292619369802609278616585980137872607191195436382892149841655120⟩ = true := by
+  decide +kernel
+
+theorem b_803_1600 : bothSeg evalE (oGrid.idx 803) (oGrid.dm 803) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 803) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  128671893948186568164981030186250360131682202002193296910343294392727932684⟩ ⟨false,
+  145297610083292619369802609278616585980137872607191195436382892149841655120⟩ ⟨true,
+  111741881099680903789830526346422543993626976628413405006284591468594312776⟩ ⟨false,
+  146970518478376611169367201767028511674642015562823811407017860158787307072⟩ = true := by
+  decide +kernel
+
+theorem b_803_2000 : bothSeg evalE (oGrid.idx 803) (oGrid.dm 803) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 803) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  111741881099680903789830526346422543993626976628413405006284591468594312776⟩ ⟨false,
+  146970518478376611169367201767028511674642015562823811407017860158787307072⟩ ⟨true,
+  61665279577608320986618912213183703720456912457444361302162021107795697386⟩ ⟨false,
+  146970518478376611169367201767028511674642015562823811407017860158787307072⟩ = true := by
+  decide +kernel
+
+theorem b_803_2400 : bothLoop evalE (oGrid.idx 803) (oGrid.dm 803) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 803) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61665279577608320986618912213183703720456912457444361302162021107795697386⟩ ⟨false,
+  146970518478376611169367201767028511674642015562823811407017860158787307072⟩ = true := by
+  decide +kernel
+
+theorem o_row_803 : oGrid.row evalE 803 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_803_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_803_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_803_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_803_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_803_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_803_2000).1
+    (bothLoop_sound b_803_2400).1))))))
+
+theorem n_row_803 : nGrid.row evalE 803 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_803_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_803_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_803_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_803_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_803_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_803_2000).2 (bothLoop_sound b_803_2400).2))))))
+
+theorem b_804_0 : bothSeg evalE (oGrid.idx 804) (oGrid.dm 804) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 804) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  8215715435232024793807392806900404673087527621866367351588909745728972252⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_804_400 : bothSeg evalE (oGrid.idx 804) (oGrid.dm 804) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 804) oGrid.kl oGrid.kr 400 400 ⟨false,
+  8215715435232024793807392806900404673087527621866367351588909745728972252⟩ ⟨false, 0⟩ ⟨false,
+  16154708834647625903058320799408812244922571974814450575071352669338975670⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_804_800 : bothSeg evalE (oGrid.idx 804) (oGrid.dm 804) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 804) oGrid.kl oGrid.kr 400 800 ⟨false,
+  16154708834647625903058320799408812244922571974814450575071352669338975670⟩ ⟨false, 0⟩ ⟨true,
+  61007255544413844606846674349065648008944072929739342911407409609697895596⟩ ⟨false,
+  77376722252987745240914590509480168978368981637037227299939996410194061752⟩ = true := by
+  decide +kernel
+
+theorem b_804_1200 : bothSeg evalE (oGrid.idx 804) (oGrid.dm 804) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 804) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  61007255544413844606846674349065648008944072929739342911407409609697895596⟩ ⟨false,
+  77376722252987745240914590509480168978368981637037227299939996410194061752⟩ ⟨true,
+  129024357877354245409705020404639652145021771895162857903082224998730703336⟩ ⟨false,
+  145393824585928146043772936565054173114446680602460742291614811799226869492⟩ = true := by
+  decide +kernel
+
+theorem b_804_1600 : bothSeg evalE (oGrid.idx 804) (oGrid.dm 804) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 804) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  129024357877354245409705020404639652145021771895162857903082224998730703336⟩ ⟨false,
+  145393824585928146043772936565054173114446680602460742291614811799226869492⟩ ⟨true,
+  111923035354925729580582842149320968356977816855953954824901549076891195574⟩ ⟨false,
+  147009154014136036716494990128953876815338604805781553816263236774328945294⟩ = true := by
+  decide +kernel
+
+theorem b_804_2000 : bothSeg evalE (oGrid.idx 804) (oGrid.dm 804) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 804) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  111923035354925729580582842149320968356977816855953954824901549076891195574⟩ ⟨false,
+  147009154014136036716494990128953876815338604805781553816263236774328945294⟩ ⟨true,
+  61659343539833593586074107558380755655692695018895562500483175355938445616⟩ ⟨false,
+  147009154014136036716494990128953876815338604805781553816263236774328945294⟩ = true := by
+  decide +kernel
+
+theorem b_804_2400 : bothLoop evalE (oGrid.idx 804) (oGrid.dm 804) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 804) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61659343539833593586074107558380755655692695018895562500483175355938445616⟩ ⟨false,
+  147009154014136036716494990128953876815338604805781553816263236774328945294⟩ = true := by
+  decide +kernel
+
+theorem o_row_804 : oGrid.row evalE 804 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_804_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_804_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_804_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_804_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_804_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_804_2000).1
+    (bothLoop_sound b_804_2400).1))))))
+
+theorem n_row_804 : nGrid.row evalE 804 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_804_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_804_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_804_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_804_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_804_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_804_2000).2 (bothLoop_sound b_804_2400).2))))))
+
+theorem b_805_0 : bothSeg evalE (oGrid.idx 805) (oGrid.dm 805) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 805) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  7828355034344297657790674925326397507693903496476235297578997249288923870⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_805_400 : bothSeg evalE (oGrid.idx 805) (oGrid.dm 805) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 805) oGrid.kl oGrid.kr 400 400 ⟨false,
+  7828355034344297657790674925326397507693903496476235297578997249288923870⟩ ⟨false, 0⟩ ⟨false,
+  15969312773838279510028734448356777031785589130150590200656270015022975020⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_805_800 : bothSeg evalE (oGrid.idx 805) (oGrid.dm 805) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 805) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15969312773838279510028734448356777031785589130150590200656270015022975020⟩ ⟨false, 0⟩ ⟨true,
+  61713755854886196557422240288145849695541405138403952743497326129047530802⟩ ⟨false,
+  77851792169868983487291256784958924218524724676009867756932166200515492488⟩ = true := by
+  decide +kernel
+
+theorem b_805_1200 : bothSeg evalE (oGrid.idx 805) (oGrid.dm 805) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 805) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  61713755854886196557422240288145849695541405138403952743497326129047530802⟩ ⟨false,
+  77851792169868983487291256784958924218524724676009867756932166200515492488⟩ ⟨true,
+  129351555443685171484729559144052673692700996927473696062662904974880714716⟩ ⟨false,
+  145489591758667958414598575640865748215684316465079611076097745046348676402⟩ = true := by
+  decide +kernel
+
+theorem b_805_1600 : bothSeg evalE (oGrid.idx 805) (oGrid.dm 805) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 805) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  129351555443685171484729559144052673692700996927473696062662904974880714716⟩ ⟨false,
+  145489591758667958414598575640865748215684316465079611076097745046348676402⟩ ⟨true,
+  112081923622357767301286603298960666848213627794131817789414358654341259178⟩ ⟨false,
+  147048402311754707218363322251572522659688406977080851687586729058358583970⟩ = true := by
+  decide +kernel
+
+theorem b_805_2000 : bothSeg evalE (oGrid.idx 805) (oGrid.dm 805) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 805) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112081923622357767301286603298960666848213627794131817789414358654341259178⟩ ⟨false,
+  147048402311754707218363322251572522659688406977080851687586729058358583970⟩ ⟨true,
+  61628390997552648476757206324168757101839024499425816657575529527584835632⟩ ⟨false,
+  147048402311754707218363322251572522659688406977080851687586729058358583970⟩ = true := by
+  decide +kernel
+
+theorem b_805_2400 : bothLoop evalE (oGrid.idx 805) (oGrid.dm 805) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 805) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61628390997552648476757206324168757101839024499425816657575529527584835632⟩ ⟨false,
+  147048402311754707218363322251572522659688406977080851687586729058358583970⟩ = true := by
+  decide +kernel
+
+theorem o_row_805 : oGrid.row evalE 805 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_805_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_805_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_805_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_805_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_805_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_805_2000).1
+    (bothLoop_sound b_805_2400).1))))))
+
+theorem n_row_805 : nGrid.row evalE 805 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_805_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_805_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_805_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_805_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_805_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_805_2000).2 (bothLoop_sound b_805_2400).2))))))
+
+theorem b_806_0 : bothSeg evalE (oGrid.idx 806) (oGrid.dm 806) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 806) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  7466439653007339456458842255776519529076540601734827430330516621451991868⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_806_400 : bothSeg evalE (oGrid.idx 806) (oGrid.dm 806) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 806) oGrid.kl oGrid.kr 400 400 ⟨false,
+  7466439653007339456458842255776519529076540601734827430330516621451991868⟩ ⟨false, 0⟩ ⟨false,
+  15803717505370572662784985113255970925286587022441296964513858212779688510⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_806_800 : bothSeg evalE (oGrid.idx 806) (oGrid.dm 806) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 806) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15803717505370572662784985113255970925286587022441296964513858212779688510⟩ ⟨false, 0⟩ ⟨true,
+  62395062143449953711307255309227603726814268001892266738814112859120224728⟩ ⟨false,
+  78326696766687477324848910351550472877047968080113182646703736247688573944⟩ = true := by
+  decide +kernel
+
+theorem b_806_1200 : bothSeg evalE (oGrid.idx 806) (oGrid.dm 806) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 806) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  62395062143449953711307255309227603726814268001892266738814112859120224728⟩ ⟨false,
+  78326696766687477324848910351550472877047968080113182646703736247688573944⟩ ⟨true,
+  129653640415512603532765913576062527181468325167263176808686355673930053614⟩ ⟨false,
+  145585275038750127146307568618385396331702025245484092716575979062498402830⟩ = true := by
+  decide +kernel
+
+theorem b_806_1600 : bothSeg evalE (oGrid.idx 806) (oGrid.dm 806) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 806) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  129653640415512603532765913576062527181468325167263176808686355673930053614⟩ ⟨false,
+  145585275038750127146307568618385396331702025245484092716575979062498402830⟩ ⟨true,
+  112218704578243021963138606122303802222788302066167816705660324917583070546⟩ ⟨false,
+  147088654409244061612432270683407237566369999062239430851876953676329838058⟩ = true := by
+  decide +kernel
+
+theorem b_806_2000 : bothSeg evalE (oGrid.idx 806) (oGrid.dm 806) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 806) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112218704578243021963138606122303802222788302066167816705660324917583070546⟩ ⟨false,
+  147088654409244061612432270683407237566369999062239430851876953676329838058⟩ ⟨true,
+  61572511489714107656693066961600104136649807697333013339037448903424500842⟩ ⟨false,
+  147088654409244061612432270683407237566369999062239430851876953676329838058⟩ = true := by
+  decide +kernel
+
+theorem b_806_2400 : bothLoop evalE (oGrid.idx 806) (oGrid.dm 806) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 806) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61572511489714107656693066961600104136649807697333013339037448903424500842⟩ ⟨false,
+  147088654409244061612432270683407237566369999062239430851876953676329838058⟩ = true := by
+  decide +kernel
+
+theorem o_row_806 : oGrid.row evalE 806 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_806_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_806_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_806_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_806_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_806_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_806_2000).1
+    (bothLoop_sound b_806_2400).1))))))
+
+theorem n_row_806 : nGrid.row evalE 806 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_806_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_806_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_806_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_806_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_806_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_806_2000).2 (bothLoop_sound b_806_2400).2))))))
+
+theorem b_807_0 : bothSeg evalE (oGrid.idx 807) (oGrid.dm 807) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 807) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  7130077633877944099582389384134716843908642958732187390975642966844536796⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_807_400 : bothSeg evalE (oGrid.idx 807) (oGrid.dm 807) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 807) oGrid.kl oGrid.kr 400 400 ⟨false,
+  7130077633877944099582389384134716843908642958732187390975642966844536796⟩ ⟨false, 0⟩ ⟨false,
+  15657420233067383089777790154465051472117287171634811738764645693624391428⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_807_800 : bothSeg evalE (oGrid.idx 807) (oGrid.dm 807) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 807) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15657420233067383089777790154465051472117287171634811738764645693624391428⟩ ⟨false, 0⟩ ⟨true,
+  63051438033902380281207634160107498200784985603544063590285672126079260720⟩ ⟨false,
+  78801083137705226210762504478177258359516806352866626528154240821256620872⟩ = true := by
+  decide +kernel
+
+theorem b_807_1200 : bothSeg evalE (oGrid.idx 807) (oGrid.dm 807) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 807) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  63051438033902380281207634160107498200784985603544063590285672126079260720⟩ ⟨false,
+  78801083137705226210762504478177258359516806352866626528154240821256620872⟩ ⟨true,
+  129930869380872801812106682401099859318490133377212266785618042555621049740⟩ ⟨false,
+  145680514484675647741661552719169619477221954126534829723486611250798409892⟩ = true := by
+  decide +kernel
+
+theorem b_807_1600 : bothSeg evalE (oGrid.idx 807) (oGrid.dm 807) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 807) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  129930869380872801812106682401099859318490133377212266785618042555621049740⟩ ⟨false,
+  145680514484675647741661552719169619477221954126534829723486611250798409892⟩ ⟨true,
+  112333596664869768378964229003459839114863131547278105159351384301019846278⟩ ⟨false,
+  147129437034891518488985437200299542498787173173737824976497728379960921122⟩ = true := by
+  decide +kernel
+
+theorem b_807_2000 : bothSeg evalE (oGrid.idx 807) (oGrid.dm 807) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 807) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112333596664869768378964229003459839114863131547278105159351384301019846278⟩ ⟨false,
+  147129437034891518488985437200299542498787173173737824976497728379960921122⟩ ⟨true,
+  61491990049339644991949758928769410512768065499229516548346566486113865076⟩ ⟨false,
+  147129437034891518488985437200299542498787173173737824976497728379960921122⟩ = true := by
+  decide +kernel
+
+theorem b_807_2400 : bothLoop evalE (oGrid.idx 807) (oGrid.dm 807) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 807) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61491990049339644991949758928769410512768065499229516548346566486113865076⟩ ⟨false,
+  147129437034891518488985437200299542498787173173737824976497728379960921122⟩ = true := by
+  decide +kernel
+
+theorem o_row_807 : oGrid.row evalE 807 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_807_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_807_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_807_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_807_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_807_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_807_2000).1
+    (bothLoop_sound b_807_2400).1))))))
+
+theorem n_row_807 : nGrid.row evalE 807 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_807_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_807_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_807_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_807_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_807_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_807_2000).2 (bothLoop_sound b_807_2400).2))))))
+
+theorem b_808_0 : bothSeg evalE (oGrid.idx 808) (oGrid.dm 808) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 808) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  6819343481546654291097689934121954108272297354349527157921227224803810640⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_808_400 : bothSeg evalE (oGrid.idx 808) (oGrid.dm 808) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 808) oGrid.kl oGrid.kr 400 400 ⟨false,
+  6819343481546654291097689934121954108272297354349527157921227224803810640⟩ ⟨false, 0⟩ ⟨false,
+  15530034299353639327528148533806941844708424330633961993479929282939006844⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_808_800 : bothSeg evalE (oGrid.idx 808) (oGrid.dm 808) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 808) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15530034299353639327528148533806941844708424330633961993479929282939006844⟩ ⟨false, 0⟩ ⟨true,
+  63683026373058796745637237497557392109968737372290008707188263022912596858⟩ ⟨false,
+  79275145270031488610184192466326467125586289632710333768836831806243237940⟩ = true := by
+  decide +kernel
+
+theorem b_808_1200 : bothSeg evalE (oGrid.idx 808) (oGrid.dm 808) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 808) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  63683026373058796745637237497557392109968737372290008707188263022912596858⟩ ⟨false,
+  79275145270031488610184192466326467125586289632710333768836831806243237940⟩ ⟨true,
+  130183383757118056128868387850049367368982822213910168268846450877209913298⟩ ⟨false,
+  145775502654090747993415342818818442384600374474330493330495019660540554380⟩ = true := by
+  decide +kernel
+
+theorem b_808_1600 : bothSeg evalE (oGrid.idx 808) (oGrid.dm 808) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 808) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  130183383757118056128868387850049367368982822213910168268846450877209913298⟩ ⟨false,
+  145775502654090747993415342818818442384600374474330493330495019660540554380⟩ ⟨true,
+  112426782189435985950739255300628952236776084242872079500190923004997150940⟩ ⟨false,
+  147170994834003876862966295102497779336446393020240798485746987243715953938⟩ = true := by
+  decide +kernel
+
+theorem b_808_2000 : bothSeg evalE (oGrid.idx 808) (oGrid.dm 808) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 808) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112426782189435985950739255300628952236776084242872079500190923004997150940⟩ ⟨false,
+  147170994834003876862966295102497779336446393020240798485746987243715953938⟩ ⟨true,
+  61387010083830064869718261903554759014637681730403364492021765264335778172⟩ ⟨false,
+  147170994834003876862966295102497779336446393020240798485746987243715953938⟩ = true := by
+  decide +kernel
+
+theorem b_808_2400 : bothLoop evalE (oGrid.idx 808) (oGrid.dm 808) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 808) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61387010083830064869718261903554759014637681730403364492021765264335778172⟩ ⟨false,
+  147170994834003876862966295102497779336446393020240798485746987243715953938⟩ = true := by
+  decide +kernel
+
+theorem o_row_808 : oGrid.row evalE 808 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_808_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_808_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_808_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_808_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_808_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_808_2000).1
+    (bothLoop_sound b_808_2400).1))))))
+
+theorem n_row_808 : nGrid.row evalE 808 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_808_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_808_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_808_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_808_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_808_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_808_2000).2 (bothLoop_sound b_808_2400).2))))))
+
+theorem b_809_0 : bothSeg evalE (oGrid.idx 809) (oGrid.dm 809) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 809) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  6534243315263960216914978519637116028880155946241413760442096079923300520⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_809_400 : bothSeg evalE (oGrid.idx 809) (oGrid.dm 809) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 809) oGrid.kl oGrid.kr 400 400 ⟨false,
+  6534243315263960216914978519637116028880155946241413760442096079923300520⟩ ⟨false, 0⟩ ⟨false,
+  15421214659279938686169445958741917997979145360936185813237821370442941390⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_809_800 : bothSeg evalE (oGrid.idx 809) (oGrid.dm 809) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 809) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15421214659279938686169445958741917997979145360936185813237821370442941390⟩ ⟨false, 0⟩ ⟨true,
+  64290025896894272189635826047058777522107278809355132531309291799374854540⟩ ⟨false,
+  79748881842298844637240423410044988973293404757545799734690066959468314256⟩ = true := by
+  decide +kernel
+
+theorem b_809_1200 : bothSeg evalE (oGrid.idx 809) (oGrid.dm 809) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 809) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  64290025896894272189635826047058777522107278809355132531309291799374854540⟩ ⟨false,
+  79748881842298844637240423410044988973293404757545799734690066959468314256⟩ ⟨true,
+  130411388223155561110678914857484148903024913976202528020700434853564299348⟩ ⟨false,
+  145870244168560133558283512220470360354211039924393195224081210013657759064⟩ = true := by
+  decide +kernel
+
+theorem b_809_1600 : bothSeg evalE (oGrid.idx 809) (oGrid.dm 809) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 809) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  130411388223155561110678914857484148903024913976202528020700434853564299348⟩ ⟨false,
+  145870244168560133558283512220470360354211039924393195224081210013657759064⟩ ⟨true,
+  112498409512723255542179476941878384515076054432584888470534574767835587068⟩ ⟨false,
+  147213418075325385721176099422641834769087051014122473599524727268855831756⟩ = true := by
+  decide +kernel
+
+theorem b_809_2000 : bothSeg evalE (oGrid.idx 809) (oGrid.dm 809) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 809) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112498409512723255542179476941878384515076054432584888470534574767835587068⟩ ⟨false,
+  147213418075325385721176099422641834769087051014122473599524727268855831756⟩ ⟨true,
+  61257729722476077674407942734727666668408026684952501872607380797346161862⟩ ⟨false,
+  147213418075325385721176099422641834769087051014122473599524727268855831756⟩ = true := by
+  decide +kernel
+
+theorem b_809_2400 : bothLoop evalE (oGrid.idx 809) (oGrid.dm 809) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 809) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61257729722476077674407942734727666668408026684952501872607380797346161862⟩ ⟨false,
+  147213418075325385721176099422641834769087051014122473599524727268855831756⟩ = true := by
+  decide +kernel
+
+theorem o_row_809 : oGrid.row evalE 809 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_809_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_809_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_809_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_809_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_809_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_809_2000).1
+    (bothLoop_sound b_809_2400).1))))))
+
+theorem n_row_809 : nGrid.row evalE 809 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_809_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_809_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_809_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_809_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_809_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_809_2000).2 (bothLoop_sound b_809_2400).2))))))
+
+theorem b_810_0 : bothSeg evalE (oGrid.idx 810) (oGrid.dm 810) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 810) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  6274774062262538195665025592749834615914833465461797599603287563611173424⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_810_400 : bothSeg evalE (oGrid.idx 810) (oGrid.dm 810) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 810) oGrid.kl oGrid.kr 400 400 ⟨false,
+  6274774062262538195665025592749834615914833465461797599603287563611173424⟩ ⟨false, 0⟩ ⟨false,
+  15330447128230257625024473138682706596402089730393821095846188141786426510⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_810_800 : bothSeg evalE (oGrid.idx 810) (oGrid.dm 810) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 810) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15330447128230257625024473138682706596402089730393821095846188141786426510⟩ ⟨false, 0⟩ ⟨true,
+  64872693563635288172779548392129806682059595854968288506534190525172292274⟩ ⟨false,
+  80222133346961077838052463325456398659814472821467837256125213268727436940⟩ = true := by
+  decide +kernel
+
+theorem b_810_1200 : bothSeg evalE (oGrid.idx 810) (oGrid.dm 810) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 810) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  64872693563635288172779548392129806682059595854968288506534190525172292274⟩ ⟨false,
+  80222133346961077838052463325456398659814472821467837256125213268727436940⟩ ⟨true,
+  130615159418998521731983263936120465093768523603625568846618736011909148730⟩ ⟨false,
+  145964599202324311397256178869447057071523400570125117596209758755464293396⟩ = true := by
+  decide +kernel
+
+theorem b_810_1600 : bothSeg evalE (oGrid.idx 810) (oGrid.dm 810) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 810) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  130615159418998521731983263936120465093768523603625568846618736011909148730⟩ ⟨false,
+  145964599202324311397256178869447057071523400570125117596209758755464293396⟩ ⟨true,
+  112548761839121659910195940638488540933888955689590866899181950645496658260⟩ ⟨false,
+  147256458940007725678339027132377850066563518378374785152468101776869931022⟩ = true := by
+  decide +kernel
+
+theorem b_810_2000 : bothSeg evalE (oGrid.idx 810) (oGrid.dm 810) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 810) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112548761839121659910195940638488540933888955689590866899181950645496658260⟩ ⟨false,
+  147256458940007725678339027132377850066563518378374785152468101776869931022⟩ ⟨true,
+  61104452045368069458299463005612508997492107422516528421093398677166985384⟩ ⟨false,
+  147256458940007725678339027132377850066563518378374785152468101776869931022⟩ = true := by
+  decide +kernel
+
+theorem b_810_2400 : bothLoop evalE (oGrid.idx 810) (oGrid.dm 810) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 810) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  61104452045368069458299463005612508997492107422516528421093398677166985384⟩ ⟨false,
+  147256458940007725678339027132377850066563518378374785152468101776869931022⟩ = true := by
+  decide +kernel
+
+theorem o_row_810 : oGrid.row evalE 810 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_810_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_810_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_810_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_810_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_810_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_810_2000).1
+    (bothLoop_sound b_810_2400).1))))))
+
+theorem n_row_810 : nGrid.row evalE 810 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_810_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_810_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_810_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_810_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_810_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_810_2000).2 (bothLoop_sound b_810_2400).2))))))
+
+theorem b_811_0 : bothSeg evalE (oGrid.idx 811) (oGrid.dm 811) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 811) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  6040828793487982809774886969578612070663930413207851971838519684042485820⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_811_400 : bothSeg evalE (oGrid.idx 811) (oGrid.dm 811) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 811) oGrid.kl oGrid.kr 400 400 ⟨false,
+  6040828793487982809774886969578612070663930413207851971838519684042485820⟩ ⟨false, 0⟩ ⟨false,
+  15257129204674418438720004938619144328691217783499200699272087487877647720⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_811_800 : bothSeg evalE (oGrid.idx 811) (oGrid.dm 811) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 811) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15257129204674418438720004938619144328691217783499200699272087487877647720⟩ ⟨false, 0⟩ ⟨true,
+  65431433638620337830279221105757320136480216800226910306708549558644875712⟩ ⟨false,
+  80695224050426881890155556778236315160019938295399484366898663150018712474⟩ = true := by
+  decide +kernel
+
+theorem b_811_1200 : bothSeg evalE (oGrid.idx 811) (oGrid.dm 811) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 811) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  65431433638620337830279221105757320136480216800226910306708549558644875712⟩ ⟨false,
+  80695224050426881890155556778236315160019938295399484366898663150018712474⟩ ⟨true,
+  130795094816964309246933556696654230001596332966033430545658515377927440530⟩ ⟨false,
+  146058885228770853306809892369133225025136054461206004605848628969301277292⟩ = true := by
+  decide +kernel
+
+theorem b_811_1600 : bothSeg evalE (oGrid.idx 811) (oGrid.dm 811) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 811) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  130795094816964309246933556696654230001596332966033430545658515377927440530⟩ ⟨false,
+  146058885228770853306809892369133225025136054461206004605848628969301277292⟩ ⟨true,
+  112578197855483224790995634945840259104623391706074724389215394608767308274⟩ ⟨false,
+  147300403246195579974255892655592568276245656227696958251143481383283999910⟩ = true := by
+  decide +kernel
+
+theorem b_811_2000 : bothSeg evalE (oGrid.idx 811) (oGrid.dm 811) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 811) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112578197855483224790995634945840259104623391706074724389215394608767308274⟩ ⟨false,
+  147300403246195579974255892655592568276245656227696958251143481383283999910⟩ ⟨true,
+  60927513828952612363754533111131716440806472611409955775228371878376929306⟩ ⟨false,
+  147300403246195579974255892655592568276245656227696958251143481383283999910⟩ = true := by
+  decide +kernel
+
+theorem b_811_2400 : bothLoop evalE (oGrid.idx 811) (oGrid.dm 811) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 811) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60927513828952612363754533111131716440806472611409955775228371878376929306⟩ ⟨false,
+  147300403246195579974255892655592568276245656227696958251143481383283999910⟩ = true := by
+  decide +kernel
+
+theorem o_row_811 : oGrid.row evalE 811 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_811_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_811_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_811_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_811_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_811_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_811_2000).1
+    (bothLoop_sound b_811_2400).1))))))
+
+theorem n_row_811 : nGrid.row evalE 811 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_811_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_811_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_811_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_811_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_811_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_811_2000).2 (bothLoop_sound b_811_2400).2))))))
+
+theorem b_812_0 : bothSeg evalE (oGrid.idx 812) (oGrid.dm 812) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 812) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  5832326281935545522456757217246344150818879141947956846352114079159801712⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_812_400 : bothSeg evalE (oGrid.idx 812) (oGrid.dm 812) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 812) oGrid.kl oGrid.kr 400 400 ⟨false,
+  5832326281935545522456757217246344150818879141947956846352114079159801712⟩ ⟨false, 0⟩ ⟨false,
+  15200588583069952957540360007080332989000754363432334733135995240385425052⟩ ⟨false, 0⟩ = true :=
+  by
+  decide +kernel
+
+theorem b_812_800 : bothSeg evalE (oGrid.idx 812) (oGrid.dm 812) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 812) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15200588583069952957540360007080332989000754363432334733135995240385425052⟩ ⟨false, 0⟩ ⟨true,
+  65966685562772272726319930269505707283860982000506876556989752780965309946⟩ ⟨false,
+  81167876113116969731145116256181327245950482065294348489703128867441282848⟩ = true := by
+  decide +kernel
+
+theorem b_812_1200 : bothSeg evalE (oGrid.idx 812) (oGrid.dm 812) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 812) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  65966685562772272726319930269505707283860982000506876556989752780965309946⟩ ⟨false,
+  81167876113116969731145116256181327245950482065294348489703128867441282848⟩ ⟨true,
+  130951617195343491350935250760082447067462598054568543224553520809979840822⟩ ⟨false,
+  146152807745688188355760436746758067029552098119356015157266896896455813724⟩ = true := by
+  decide +kernel
+
+theorem b_812_1600 : bothSeg evalE (oGrid.idx 812) (oGrid.dm 812) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 812) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  130951617195343491350935250760082447067462598054568543224553520809979840822⟩ ⟨false,
+  146152807745688188355760436746758067029552098119356015157266896896455813724⟩ ⟨true,
+  112587126026336229580819694211570959417599959376690872518671967085705092098⟩ ⟨false,
+  147345086696918814707413962369031841527639741602628071084594143132548080586⟩ = true := by
+  decide +kernel
+
+theorem b_812_2000 : bothSeg evalE (oGrid.idx 812) (oGrid.dm 812) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 812) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112587126026336229580819694211570959417599959376690872518671967085705092098⟩ ⟨false,
+  147345086696918814707413962369031841527639741602628071084594143132548080586⟩ ⟨true,
+  60727376398424227485935343497422875743143866314931345419763567593226445508⟩ ⟨false,
+  147345086696918814707413962369031841527639741602628071084594143132548080586⟩ = true := by
+  decide +kernel
+
+theorem b_812_2400 : bothLoop evalE (oGrid.idx 812) (oGrid.dm 812) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 812) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60727376398424227485935343497422875743143866314931345419763567593226445508⟩ ⟨false,
+  147345086696918814707413962369031841527639741602628071084594143132548080586⟩ = true := by
+  decide +kernel
+
+theorem o_row_812 : oGrid.row evalE 812 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_812_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_812_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_812_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_812_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_812_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_812_2000).1
+    (bothLoop_sound b_812_2400).1))))))
+
+theorem n_row_812 : nGrid.row evalE 812 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_812_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_812_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_812_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_812_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_812_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_812_2000).2 (bothLoop_sound b_812_2400).2))))))
+
+theorem b_813_0 : bothSeg evalE (oGrid.idx 813) (oGrid.dm 813) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 813) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  5649115627970691969066212494924787004968785958670111375745157533944166252⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_813_400 : bothSeg evalE (oGrid.idx 813) (oGrid.dm 813) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 813) oGrid.kl oGrid.kr 400 400 ⟨false,
+  5649115627970691969066212494924787004968785958670111375745157533944166252⟩ ⟨false, 0⟩ ⟨false,
+  15160260211237952597271859359002444739824784150800916961012116825323776258⟩ ⟨false,
+  974011474711234177411135698055238065960255674858355598476455509340198⟩ = true := by
+  decide +kernel
+
+theorem b_813_800 : bothSeg evalE (oGrid.idx 813) (oGrid.dm 813) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 813) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15160260211237952597271859359002444739824784150800916961012116825323776258⟩ ⟨false,
+  974011474711234177411135698055238065960255674858355598476455509340198⟩ ⟨true,
+  66478845313275082741619259430227550988649780946165702590105495159105738118⟩ ⟨false,
+  81640079535987746573068529924928050966540525352641477906716088439938854574⟩ = true := by
+  decide +kernel
+
+theorem b_813_1200 : bothSeg evalE (oGrid.idx 813) (oGrid.dm 813) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 813) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  66478845313275082741619259430227550988649780946165702590105495159105738118⟩ ⟨false,
+  81640079535987746573068529924928050966540525352641477906716088439938854574⟩ ⟨true,
+  131085161101963280746558777283663116547906434778647748773011880384094929850⟩ ⟨false,
+  146246395324675944578008047778363616525797179185123524089622473664928046306⟩ = true := by
+  decide +kernel
+
+theorem b_813_1600 : bothSeg evalE (oGrid.idx 813) (oGrid.dm 813) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 813) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  131085161101963280746558777283663116547906434778647748773011880384094929850⟩ ⟨false,
+  146246395324675944578008047778363616525797179185123524089622473664928046306⟩ ⟨true,
+  112575966175500691096443600558567430632530107396388622213131585665887192368⟩ ⟨false,
+  147390456585675991547904711455347109911754470088960046666298216615552033800⟩ = true := by
+  decide +kernel
+
+theorem b_813_2000 : bothSeg evalE (oGrid.idx 813) (oGrid.dm 813) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 813) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112575966175500691096443600558567430632530107396388622213131585665887192368⟩ ⟨false,
+  147390456585675991547904711455347109911754470088960046666298216615552033800⟩ ⟨true,
+  60504474804864120282363583496922391936280384505356290355245178667226836732⟩ ⟨false,
+  147390456585675991547904711455347109911754470088960046666298216615552033800⟩ = true := by
+  decide +kernel
+
+theorem b_813_2400 : bothLoop evalE (oGrid.idx 813) (oGrid.dm 813) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 813) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60504474804864120282363583496922391936280384505356290355245178667226836732⟩ ⟨false,
+  147390456585675991547904711455347109911754470088960046666298216615552033800⟩ = true := by
+  decide +kernel
+
+theorem o_row_813 : oGrid.row evalE 813 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_813_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_813_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_813_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_813_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_813_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_813_2000).1
+    (bothLoop_sound b_813_2400).1))))))
+
+theorem n_row_813 : nGrid.row evalE 813 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_813_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_813_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_813_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_813_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_813_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_813_2000).2 (bothLoop_sound b_813_2400).2))))))
+
+theorem b_814_0 : bothSeg evalE (oGrid.idx 814) (oGrid.dm 814) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 814) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  5491008261415294554472940182287421342558907218820260400508254404807020970⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_814_400 : bothSeg evalE (oGrid.idx 814) (oGrid.dm 814) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 814) oGrid.kl oGrid.kr 400 400 ⟨false,
+  5491008261415294554472940182287421342558907218820260400508254404807020970⟩ ⟨false, 0⟩ ⟨false,
+  15135648571110589820215823724461293822546130130579097585752625979865536864⟩ ⟨false,
+  8283999286488649699775210596836594415758086801570697645571967509582898⟩ = true := by
+  decide +kernel
+
+theorem b_814_800 : bothSeg evalE (oGrid.idx 814) (oGrid.dm 814) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 814) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15135648571110589820215823724461293822546130130579097585752625979865536864⟩ ⟨false,
+  8283999286488649699775210596836594415758086801570697645571967509582898⟩ ⟨true,
+  66968243835190751232712921772291699955351055650980633556583950872919760564⟩ ⟨false,
+  82112176405587829702628520707349830372312943868361301839982148820294880326⟩ = true := by
+  decide +kernel
+
+theorem b_814_1200 : bothSeg evalE (oGrid.idx 814) (oGrid.dm 814) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 814) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  66968243835190751232712921772291699955351055650980633556583950872919760564⟩ ⟨false,
+  82112176405587829702628520707349830372312943868361301839982148820294880326⟩ ⟨true,
+  131196042375834533291724401087622765927065320753050416922787740882219396256⟩ ⟨false,
+  146339974946231611761640000022680896344027208970431085206185938829594516018⟩ = true := by
+  decide +kernel
+
+theorem b_814_1600 : bothSeg evalE (oGrid.idx 814) (oGrid.dm 814) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 814) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  131196042375834533291724401087622765927065320753050416922787740882219396256⟩ ⟨false,
+  146339974946231611761640000022680896344027208970431085206185938829594516018⟩ ⟨true,
+  112544990458333812924751938500377601376738087132167834538341375232246045006⟩ ⟨false,
+  147436790140856436357492511939539938569223785190181044701388137287391519500⟩ = true := by
+  decide +kernel
+
+theorem b_814_2000 : bothSeg evalE (oGrid.idx 814) (oGrid.dm 814) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 814) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112544990458333812924751938500377601376738087132167834538341375232246045006⟩ ⟨false,
+  147436790140856436357492511939539938569223785190181044701388137287391519500⟩ ⟨true,
+  60259106370396965863547629967163816270012676286326021190169505364950540204⟩ ⟨false,
+  147436790140856436357492511939539938569223785190181044701388137287391519500⟩ = true := by
+  decide +kernel
+
+theorem b_814_2400 : bothLoop evalE (oGrid.idx 814) (oGrid.dm 814) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 814) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  60259106370396965863547629967163816270012676286326021190169505364950540204⟩ ⟨false,
+  147436790140856436357492511939539938569223785190181044701388137287391519500⟩ = true := by
+  decide +kernel
+
+theorem o_row_814 : oGrid.row evalE 814 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_814_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_814_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_814_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_814_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_814_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_814_2000).1
+    (bothLoop_sound b_814_2400).1))))))
+
+theorem n_row_814 : nGrid.row evalE 814 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_814_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_814_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_814_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_814_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_814_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_814_2000).2 (bothLoop_sound b_814_2400).2))))))
+
+theorem b_815_0 : bothSeg evalE (oGrid.idx 815) (oGrid.dm 815) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 815) oGrid.kl oGrid.kr 400 0 ⟨false, 0⟩ ⟨false, 0⟩ ⟨false,
+  5357781757304768117960913047372725624633299674870860980944712408423937870⟩ ⟨false, 0⟩ = true := by
+  decide +kernel
+
+theorem b_815_400 : bothSeg evalE (oGrid.idx 815) (oGrid.dm 815) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 815) oGrid.kl oGrid.kr 400 400 ⟨false,
+  5357781757304768117960913047372725624633299674870860980944712408423937870⟩ ⟨false, 0⟩ ⟨false,
+  15126027439247702578000981377738757158732945754725673442431547622215725426⟩ ⟨false,
+  22436868914705410418922938650263830180264523189859319581361291156281426⟩ = true := by
+  decide +kernel
+
+theorem b_815_800 : bothSeg evalE (oGrid.idx 815) (oGrid.dm 815) oGrid.sm oGrid.thr (inRowB oGrid.jl
+  oGrid.jr 815) oGrid.kl oGrid.kr 400 800 ⟨false,
+  15126027439247702578000981377738757158732945754725673442431547622215725426⟩ ⟨false,
+  22436868914705410418922938650263830180264523189859319581361291156281426⟩ ⟨true,
+  67435399191299076853085325527250584833530869441550484707758055386894888862⟩ ⟨false,
+  82583863499461484841505229843639605822444079719466017469770964300266895714⟩ = true := by
+  decide +kernel
+
+theorem b_815_1200 : bothSeg evalE (oGrid.idx 815) (oGrid.dm 815) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 815) oGrid.kl oGrid.kr 400 1200 ⟨true,
+  67435399191299076853085325527250584833530869441550484707758055386894888862⟩ ⟨false,
+  82583863499461484841505229843639605822444079719466017469770964300266895714⟩ ⟨true,
+  131284770903625873486503044926886678128324105664907008946365611665056544828⟩ ⟨false,
+  146433235211788281474922949243275699117237315942822541708378520578428551680⟩ = true := by
+  decide +kernel
+
+theorem b_815_1600 : bothSeg evalE (oGrid.idx 815) (oGrid.dm 815) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 815) oGrid.kl oGrid.kr 400 1600 ⟨true,
+  131284770903625873486503044926886678128324105664907008946365611665056544828⟩ ⟨false,
+  146433235211788281474922949243275699117237315942822541708378520578428551680⟩ ⟨true,
+  112494697083363265949980023759470459191905774404504535764772353704905172364⟩ ⟨false,
+  147483871840863309679507129958200551088671327764901581794752211835073063148⟩ = true := by
+  decide +kernel
+
+theorem b_815_2000 : bothSeg evalE (oGrid.idx 815) (oGrid.dm 815) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 815) oGrid.kl oGrid.kr 400 2000 ⟨true,
+  112494697083363265949980023759470459191905774404504535764772353704905172364⟩ ⟨false,
+  147483871840863309679507129958200551088671327764901581794752211835073063148⟩ ⟨true,
+  59991789549432566802647699233883050092354248780995900619845476304590073606⟩ ⟨false,
+  147483871840863309679507129958200551088671327764901581794752211835073063148⟩ = true := by
+  decide +kernel
+
+theorem b_815_2400 : bothLoop evalE (oGrid.idx 815) (oGrid.dm 815) oGrid.sm oGrid.thr (inRowB
+  oGrid.jl oGrid.jr 815) oGrid.kl oGrid.kr nGrid.thr 379 2400 ⟨true,
+  59991789549432566802647699233883050092354248780995900619845476304590073606⟩ ⟨false,
+  147483871840863309679507129958200551088671327764901581794752211835073063148⟩ = true := by
+  decide +kernel
+
+theorem o_row_815 : oGrid.row evalE 815 = true :=
+  (outerLoop_of_seg (m := 2379) (bothSeg_sound b_815_0).1 (outerLoop_of_seg (m := 1979)
+    (bothSeg_sound b_815_400).1 (outerLoop_of_seg (m := 1579) (bothSeg_sound b_815_800).1
+    (outerLoop_of_seg (m := 1179) (bothSeg_sound b_815_1200).1 (outerLoop_of_seg (m := 779)
+    (bothSeg_sound b_815_1600).1 (outerLoop_of_seg (m := 379) (bothSeg_sound b_815_2000).1
+    (bothLoop_sound b_815_2400).1))))))
+
+theorem n_row_815 : nGrid.row evalE 815 = true :=
+  (negLoop_of_seg (m := 2379) (bothSeg_sound b_815_0).2 (negLoop_of_seg (m := 1979) (bothSeg_sound
+    b_815_400).2 (negLoop_of_seg (m := 1579) (bothSeg_sound b_815_800).2 (negLoop_of_seg (m := 1179)
+    (bothSeg_sound b_815_1200).2 (negLoop_of_seg (m := 779) (bothSeg_sound b_815_1600).2
+    (negLoop_of_seg (m := 379) (bothSeg_sound b_815_2000).2 (bothLoop_sound b_815_2400).2))))))
+
+theorem o_blk_792 : allFrom (fun j => oGrid.row evalE j) 792 24 = true :=
+  (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 792) o_row_792 (allFrom_cons (f := fun j =>
+    oGrid.row evalE j) (a := 793) o_row_793 (allFrom_cons (f := fun j => oGrid.row evalE j) (a :=
+    794) o_row_794 (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 795) o_row_795
+    (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 796) o_row_796 (allFrom_cons (f := fun j
+    => oGrid.row evalE j) (a := 797) o_row_797 (allFrom_cons (f := fun j => oGrid.row evalE j) (a :=
+    798) o_row_798 (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 799) o_row_799
+    (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 800) o_row_800 (allFrom_cons (f := fun j
+    => oGrid.row evalE j) (a := 801) o_row_801 (allFrom_cons (f := fun j => oGrid.row evalE j) (a :=
+    802) o_row_802 (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 803) o_row_803
+    (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 804) o_row_804 (allFrom_cons (f := fun j
+    => oGrid.row evalE j) (a := 805) o_row_805 (allFrom_cons (f := fun j => oGrid.row evalE j) (a :=
+    806) o_row_806 (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 807) o_row_807
+    (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 808) o_row_808 (allFrom_cons (f := fun j
+    => oGrid.row evalE j) (a := 809) o_row_809 (allFrom_cons (f := fun j => oGrid.row evalE j) (a :=
+    810) o_row_810 (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 811) o_row_811
+    (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 812) o_row_812 (allFrom_cons (f := fun j
+    => oGrid.row evalE j) (a := 813) o_row_813 (allFrom_cons (f := fun j => oGrid.row evalE j) (a :=
+    814) o_row_814 (allFrom_cons (f := fun j => oGrid.row evalE j) (a := 815) o_row_815
+    (allFrom_zero (fun j => oGrid.row evalE j) 816)))))))))))))))))))))))))
+
+theorem n_blk_792 : allFrom (fun j => nGrid.row evalE j) 792 24 = true :=
+  (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 792) n_row_792 (allFrom_cons (f := fun j =>
+    nGrid.row evalE j) (a := 793) n_row_793 (allFrom_cons (f := fun j => nGrid.row evalE j) (a :=
+    794) n_row_794 (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 795) n_row_795
+    (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 796) n_row_796 (allFrom_cons (f := fun j
+    => nGrid.row evalE j) (a := 797) n_row_797 (allFrom_cons (f := fun j => nGrid.row evalE j) (a :=
+    798) n_row_798 (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 799) n_row_799
+    (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 800) n_row_800 (allFrom_cons (f := fun j
+    => nGrid.row evalE j) (a := 801) n_row_801 (allFrom_cons (f := fun j => nGrid.row evalE j) (a :=
+    802) n_row_802 (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 803) n_row_803
+    (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 804) n_row_804 (allFrom_cons (f := fun j
+    => nGrid.row evalE j) (a := 805) n_row_805 (allFrom_cons (f := fun j => nGrid.row evalE j) (a :=
+    806) n_row_806 (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 807) n_row_807
+    (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 808) n_row_808 (allFrom_cons (f := fun j
+    => nGrid.row evalE j) (a := 809) n_row_809 (allFrom_cons (f := fun j => nGrid.row evalE j) (a :=
+    810) n_row_810 (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 811) n_row_811
+    (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 812) n_row_812 (allFrom_cons (f := fun j
+    => nGrid.row evalE j) (a := 813) n_row_813 (allFrom_cons (f := fun j => nGrid.row evalE j) (a :=
+    814) n_row_814 (allFrom_cons (f := fun j => nGrid.row evalE j) (a := 815) n_row_815
+    (allFrom_zero (fun j => nGrid.row evalE j) 816)))))))))))))))))))))))))
+
+end SandierSerfaty.CertData.Box
