@@ -86,14 +86,6 @@ private theorem replayLower_eq : replayLower = capLower := by
     rw [AreaReplay.capBlock_eq]
     rfl)
 
-@[instance_reducible] private def decideMagnitudeBlock (start length : ℕ) (expected : ℤ) :
-    Decidable (blockSum capLower start length = expected) :=
-  decidable_of_iff (AreaReplay.capBlockMagnitudes start length = expected) (by
-    rw [AreaReplay.capBlockMagnitudes_eq, AreaReplay.capBlock_eq]
-    rfl)
-
-attribute [local instance 1100] decideMagnitudeBlock
-
 @[instance_reducible] private def decideGridBlock (start length : ℕ) (expected : ℤ) :
     Decidable (blockSum capLower start length = expected) :=
   decidable_of_iff (AreaGrid.capBlock start length = expected) (by

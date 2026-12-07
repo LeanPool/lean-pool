@@ -62,14 +62,6 @@ private theorem rectangleBlockReplay_eq (row start length : ℕ) :
     rw [AreaReplay.nicheBlock_eq]
     rfl)
 
-@[instance_reducible] private def decideMagnitudeBlock (row start length : ℕ) (expected : ℤ) :
-    Decidable (rectangleBlock row start length = expected) :=
-  decidable_of_iff (AreaReplay.nicheBlockMagnitudes row start length = expected) (by
-    rw [AreaReplay.nicheBlockMagnitudes_eq, AreaReplay.nicheBlock_eq]
-    rfl)
-
-attribute [local instance 1100] decideMagnitudeBlock
-
 @[instance_reducible] private def decideGridBlock (row start length : ℕ) (expected : ℤ) :
     Decidable (rectangleBlock row start length = expected) :=
   decidable_of_iff (AreaGrid.nicheBlock row start length = expected) (by
