@@ -5,7 +5,7 @@ Authors: Chaos EMB
 -/
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -59,11 +59,12 @@ lemma nodup_map_of_inj_on {α β : Type*} {f : α → β} {L : List α}
   | cons a as ih =>
     rw [List.nodup_cons] at hL
     rw [List.map_cons, List.nodup_cons]
-    refine ⟨?_, ih hL.2 (fun x hx y hy => hinj x (List.mem_cons_of_mem _ hx) y (List.mem_cons_of_mem _ hy))⟩
+    refine ⟨?_, ih hL.2 (fun x hx y hy =>
+      hinj x (List.mem_cons_of_mem _ hx) y (List.mem_cons_of_mem _ hy))⟩
     intro hmem
     rw [List.mem_map] at hmem
     rcases hmem with ⟨b, hb, hba⟩
-    have heq := hinj b (List.mem_cons_of_mem _ hb) a (List.mem_cons_self _ _) hba
+    have heq := hinj b (List.mem_cons_of_mem _ hb) a (List.mem_cons_self) hba
     subst heq
     exact hL.1 hb
 
@@ -121,9 +122,9 @@ lemma filter_eq_nil_of_all_false {α : Type*} (L : List α) (P : α → Bool)
   induction L with
   | nil => rfl
   | cons x xs ih =>
-    have hx : P x = false := h x (List.mem_cons_self _ _)
+    have hx : P x = false := h x (List.mem_cons_self)
     have hxs : xs.filter P = [] := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
-    simp [List.filter_cons, hx, hxs]
+    simp [hx, hxs]
 
 /-- Theorem PNP-16a (Razborov–Rudich Natural Proofs Barrier):
     If a non-empty family `F ⊆ C` is `(errNum / errDen)`-pseudorandom against `P`
@@ -237,10 +238,11 @@ lemma mem_allStrings_length {n : Nat} {w : List Bool} (hw : w ∈ allStrings n) 
     simp only [allStrings, allBoolTables, List.mem_append, List.mem_map] at hw
     rcases hw with ⟨w0, hw0, rfl⟩ | ⟨w0, hw0, rfl⟩ <;> simp [ih hw0]
 
-private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} [DecidableEq α] :
+private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} :
     ∀ (A B : List α), A.Nodup → B.length < A.length → ∃ x ∈ A, x ∉ B
   | [], _, _, hlt => by simp at hlt
   | x :: xs, B, hnodup, hlt => by
+    classical
     by_cases hxB : x ∈ B
     · rw [List.nodup_cons] at hnodup
       have hlen_erase : (B.erase x).length + 1 = B.length := by
@@ -257,7 +259,7 @@ private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} [DecidableEq α] :
       rw [List.mem_erase_of_ne]
       · exact hyB
       · intro heq; subst heq; exact hnodup.1 hy_xs
-    · exact ⟨x, List.mem_cons_self _ _, hxB⟩
+    · exact ⟨x, List.mem_cons_self, hxB⟩
 
 /-- Theorem PNP-17a (BGS Stratified Oracle Collapse):
     Given any base verifier family `V : Nat → List Bool → Bool` (a stratified
@@ -285,7 +287,7 @@ theorem pnp_17a_bgs_stratified_collapse
   refine ⟨by simp [OracleTree.depth], ?_⟩
   have hspec : ∃ k' n', encode k n = encode k' n' := ⟨k, n, rfl⟩
   have hA : A (encode k n) = decide (∃ w ∈ allStrings n, V k w = true) := by
-    simp only [A, dif_pos hspec]
+    simp only [A, dite_eq_left hspec]
     have hkn := henc_inj k n
       (Classical.choose hspec) (Classical.choose (Classical.choose_spec hspec))
       (Classical.choose_spec (Classical.choose_spec hspec))
@@ -517,10 +519,13 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
       have hprev_f : prevO q = false := bgsStageOracle_false_ge M k q hge
       rw [hprev_f]
       by_cases heq : q.length = n
-      · simp only [nextO, bgsStageOracle, n, show ¬ (q.length < bgsLen M k) by omega, ↓reduceIte, heq]
+      · have hnot_lt : ¬ (q.length < bgsLen M k) := by omega
+        have heq_len : q.length = bgsLen M k := heq
+        simp only [nextO, bgsStageOracle, hnot_lt, heq_len, ↓reduceIte]
         split_ifs <;> simp_all [prevO, t]
-      · simp only [nextO, bgsStageOracle, n, show ¬ (q.length < bgsLen M k) by omega,
-          show q.length ≠ bgsLen M k by omega, ↓reduceIte]
+      · have hnot_lt : ¬ (q.length < bgsLen M k) := by omega
+        have hne_len : q.length ≠ bgsLen M k := by omega
+        simp only [nextO, bgsStageOracle, hnot_lt, hne_len, ↓reduceIte]
   have h_agree_B : ∀ q ∈ t.queried prevO, prevO q = B q := by
     intro q hq
     have hq_len : q.length < bgsLen M (k + 1) :=
@@ -537,9 +542,12 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
         rw [hw_len]; exact bgsLen_strict_mono M k
       dsimp only [B]
       rw [bgsLimitOracle_eq_stage M (k + 1) w hw_lt]
-      simp only [bgsStageOracle, n, show ¬ (w.length < bgsLen M k) by omega, ↓reduceIte, hw_len,
-        show t.eval prevO = true from hres]
-      simp
+      have hnot_lt : ¬ (w.length < bgsLen M k) := by omega
+      have heq_len : w.length = bgsLen M k := hw_len
+      simp only [bgsStageOracle, hnot_lt, heq_len, ↓reduceIte]
+      change (if t.eval prevO = true then false
+        else if w ∈ t.queried prevO then false else true) = false
+      simp [hres]
     have hdec_false : decide (∃ w ∈ allStrings n, B w = true) = false := by
       rw [decide_eq_false_iff_not]
       rintro ⟨w, hw, hBw⟩
@@ -563,9 +571,12 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
     have hBw : B w = true := by
       dsimp only [B]
       rw [bgsLimitOracle_eq_stage M (k + 1) w hw_lt]
-      simp only [bgsStageOracle, n, show ¬ (w.length < bgsLen M k) by omega, ↓reduceIte, hw_len,
-        show t.eval prevO = false from hres_f, Bool.false_eq_true]
-      simp [t, prevO, hw_not_q]
+      have hnot_lt : ¬ (w.length < bgsLen M k) := by omega
+      have heq_len : w.length = bgsLen M k := hw_len
+      simp only [bgsStageOracle, hnot_lt, heq_len, ↓reduceIte]
+      change (if t.eval prevO = true then false
+        else if w ∈ t.queried prevO then false else true) = true
+      simp [hres_f, hw_not_q]
     have hdec_true : decide (∃ w ∈ allStrings n, B w = true) = true :=
       decide_eq_true ⟨w, hw_mem, hBw⟩
     rw [hres_f, hdec_true]
@@ -625,20 +636,21 @@ lemma mle_eq_on_cube_prefix (n : Nat) (f : (Nat → Bool) → ℝ) (b : Nat → 
 /-- An algebrizing `q`-query finite-field machine (`Fin p` responses) modeled as a
     total deterministic function from length-`q` response transcripts `List (Fin p)` to `Bool`,
     where each oracle `t ∈ allBoolTables (2 ^ n)` induces a transcript of length `≤ q`. -/
-lemma pigeonhole_list_map {α β : Type*} [DecidableEq β]
+lemma pigeonhole_list_map {α β : Type*}
     (A : List α) (B : List β) (g : α → β)
     (hA_nodup : A.Nodup) (hsub : ∀ a ∈ A, g a ∈ B) (hlt : B.length < A.length) :
     ∃ a1 ∈ A, ∃ a2 ∈ A, a1 ≠ a2 ∧ g a1 = g a2 := by
+  classical
   induction A generalizing B with
   | nil => simp at hlt
   | cons a as ih =>
     rw [List.nodup_cons] at hA_nodup
     by_cases hdup : ∃ b ∈ as, g a = g b
     · rcases hdup with ⟨b, hb, heq⟩
-      refine ⟨a, List.mem_cons_self _ _, b, List.mem_cons_of_mem _ hb, ?_, heq⟩
+      refine ⟨a, List.mem_cons_self, b, List.mem_cons_of_mem _ hb, ?_, heq⟩
       intro hab; subst hab; exact hA_nodup.1 hb
-    · push_neg at hdup
-      have ha_B : g a ∈ B := hsub a (List.mem_cons_self _ _)
+    · push Not at hdup
+      have ha_B : g a ∈ B := hsub a (List.mem_cons_self)
       have hsub' : ∀ x ∈ as, g x ∈ B.erase (g a) := by
         intro x hx
         rw [List.mem_erase_of_ne]
@@ -687,7 +699,7 @@ lemma mem_allTranscripts {α : Type*} {alphaList : List α} :
   | q + 1, x :: xs, h, hmem => by
     simp only [List.length_cons, Nat.succ.injEq] at h
     simp only [allTranscripts, List.mem_flatMap, List.mem_map]
-    refine ⟨x, hmem x (List.mem_cons_self _ _), xs,
+    refine ⟨x, hmem x (List.mem_cons_self), xs,
       mem_allTranscripts h (fun y hy => hmem y (List.mem_cons_of_mem _ hy)), rfl⟩
 
 /-- Theorem PNP-18a (Aaronson–Wigderson Algebrization Low-Degree / Information Obstruction):
@@ -697,7 +709,7 @@ lemma mem_allTranscripts {α : Type*} {alphaList : List α} :
     Boolean oracle `B ∈ allBoolTables (2 ^ n)` and deciding `decideOut (transcript B)`,
     there exist **two distinct** `n`-bit Boolean oracles `B₁ ≠ B₂` on which the machine
     receives the exact same algebraic transcript and outputs the exact same answer. -/
-theorem pnp_18a_algebrization_low_degree_obstruction {α : Type*} [DecidableEq α]
+theorem pnp_18a_algebrization_low_degree_obstruction {α : Type*}
     (n q : Nat) (alphaList : List α)
     (transcript : List Bool → List α)
     (decideOut : List α → Bool)
@@ -705,7 +717,8 @@ theorem pnp_18a_algebrization_low_degree_obstruction {α : Type*} [DecidableEq �
     (hmem : ∀ B ∈ allBoolTables (2 ^ n), ∀ a ∈ transcript B, a ∈ alphaList)
     (hcount : alphaList.length ^ q < 2 ^ (2 ^ n)) :
     ∃ B1 ∈ allBoolTables (2 ^ n), ∃ B2 ∈ allBoolTables (2 ^ n),
-      B1 ≠ B2 ∧ transcript B1 = transcript B2 ∧ decideOut (transcript B1) = decideOut (transcript B2) := by
+      B1 ≠ B2 ∧ transcript B1 = transcript B2 ∧
+      decideOut (transcript B1) = decideOut (transcript B2) := by
   have hsub : ∀ B ∈ allBoolTables (2 ^ n), transcript B ∈ allTranscripts alphaList q :=
     fun B hB => mem_allTranscripts (hlen B hB) (hmem B hB)
   have hlt : (allTranscripts alphaList q).length < (allBoolTables (2 ^ n)).length := by

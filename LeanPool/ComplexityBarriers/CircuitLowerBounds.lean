@@ -5,7 +5,7 @@ Authors: Chaos EMB
 -/
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -80,11 +80,12 @@ private lemma nodup_map_of_inj_on {α β : Type*} {f : α → β} {L : List α}
   | cons a as ih =>
     rw [List.nodup_cons] at hL
     rw [List.map_cons, List.nodup_cons]
-    refine ⟨?_, ih hL.2 (fun x hx y hy => hinj x (List.mem_cons_of_mem _ hx) y (List.mem_cons_of_mem _ hy))⟩
+    refine ⟨?_, ih hL.2 (fun x hx y hy =>
+      hinj x (List.mem_cons_of_mem _ hx) y (List.mem_cons_of_mem _ hy))⟩
     intro hmem
     rw [List.mem_map] at hmem
     rcases hmem with ⟨b, hb, hba⟩
-    have heq := hinj b (List.mem_cons_of_mem _ hb) a (List.mem_cons_self _ _) hba
+    have heq := hinj b (List.mem_cons_of_mem _ hb) a (List.mem_cons_self) hba
     subst heq
     exact hL.1 hb
 
@@ -204,7 +205,7 @@ lemma evalTable_eq_map_of_pairwise (n : Nat) (g : (Nat → Bool) → Bool)
       simp only [List.length_cons, Nat.succ.injEq] at hlen
       rw [List.nodup_cons] at hnodup
       have hy_val : g y = b := by
-        have := hcomp y (List.mem_cons_self _ _)
+        have := hcomp y (List.mem_cons_self)
         have hself : agreeOnPrefixBool n y y = true :=
           (agreeOnPrefixBool_eq_true_iff n y y).mpr (fun _ _ => rfl)
         simpa [evalTable, hself] using this
@@ -214,7 +215,7 @@ lemma evalTable_eq_map_of_pairwise (n : Nat) (g : (Nat → Bool) → Bool)
           by_contra ht
           have ht' : agreeOnPrefixBool n x y = true := Bool.eq_true_of_not_eq_false ht
           have hag := (agreeOnPrefixBool_eq_true_iff n x y).mp ht'
-          have hxy := hdist x (List.mem_cons_of_mem _ hx) y (List.mem_cons_self _ _) hag
+          have hxy := hdist x (List.mem_cons_of_mem _ hx) y (List.mem_cons_self) hag
           subst hxy
           exact hnodup.1 hx
         have := hcomp x (List.mem_cons_of_mem _ hx)
@@ -321,7 +322,7 @@ lemma mem_allListsOfLen {α : Type*} {G : List α} :
   | k + 1, x :: xs, h, hmem => by
     simp only [List.length_cons, Nat.succ.injEq] at h
     simp only [allListsOfLen, List.mem_flatMap, List.mem_map]
-    refine ⟨x, hmem x (List.mem_cons_self _ _), xs,
+    refine ⟨x, hmem x (List.mem_cons_self), xs,
       mem_allListsOfLen h (fun y hy => hmem y (List.mem_cons_of_mem _ hy)), rfl⟩
 
 /-- All valid circuits of size `≤ s` on `n` inputs. -/
@@ -346,7 +347,7 @@ lemma allCircuitsUpTo_length_le (n s : Nat) :
     | nil => simp
     | cons k ks ih =>
       simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
-      have hk := hL k (List.mem_cons_self _ _)
+      have hk := hL k (List.mem_cons_self)
       have hks := ih (fun k' hk' => hL k' (List.mem_cons_of_mem _ hk'))
       omega
   have := hsum_le (List.range (s + 1)) hlen
@@ -395,10 +396,11 @@ lemma mem_allBoolTables_length {m : Nat} {t : List Bool} (ht : t ∈ allBoolTabl
     simp only [allBoolTables, List.mem_append, List.mem_map] at ht
     rcases ht with ⟨t0, ht0, rfl⟩ | ⟨t0, ht0, rfl⟩ <;> simp [ih ht0]
 
-private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} [DecidableEq α] :
+private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} :
     ∀ (A B : List α), A.Nodup → B.length < A.length → ∃ x ∈ A, x ∉ B
   | [], _, _, hlt => by simp at hlt
   | x :: xs, B, hnodup, hlt => by
+    classical
     by_cases hxB : x ∈ B
     · rw [List.nodup_cons] at hnodup
       have hlen_erase : (B.erase x).length + 1 = B.length := by
@@ -415,7 +417,7 @@ private lemma exists_mem_not_mem_of_nodup_lt {α : Type*} [DecidableEq α] :
       rw [List.mem_erase_of_ne]
       · exact hyB
       · intro heq; subst heq; exact hnodup.1 hy_xs
-    · exact ⟨x, List.mem_cons_self _ _, hxB⟩
+    · exact ⟨x, List.mem_cons_self, hxB⟩
 
 /-- Theorem PNP-13a (Shannon's Counting Lower Bound for Fan-In-2 Boolean Circuits):
     For any `n, s : Nat`, if `(s + 1) * (2 + n + s + s * s) ^ s < 2 ^ (2 ^ n)`,
@@ -507,11 +509,9 @@ lemma sumOverCube_subdegree_parity_zero (n k : Nat) (hk : k < n)
       ring
     · have hk_lt : k < n := Nat.lt_of_le_of_ne (Nat.le_of_lt_succ hk) hkn
       have hz0 := ih k hk_lt (fun x => f (setBit x n false)) (fun x => by
-        dsimp only
         rw [setBit_comm x hkn false false, setBit_comm x hkn true false]
         exact h_insens (setBit x n false))
       have hz1 := ih k hk_lt (fun x => f (setBit x n true)) (fun x => by
-        dsimp only
         rw [setBit_comm x hkn false true, setBit_comm x hkn true true]
         exact h_insens (setBit x n true))
       rw [hz0, hz1]
@@ -558,7 +558,7 @@ lemma sumOverCube_pm_one_eq_agree_sub_disagree (n : Nat) (g : (Nat → Bool) →
   induction n generalizing g with
   | zero =>
     simp only [sumOverCube, agreeCount, disagreeCount, paritySignRealN, mul_one]
-    rcases hpm (fun _ => false) with h | h <;> (simp [h]; try norm_num)
+    rcases hpm (fun _ => false) with h | h <;> simp [h]
   | succ n ih =>
     simp only [sumOverCube, agreeCount, disagreeCount]
     have hpm0 : ∀ x, g (setBit x n false) = 1 ∨ g (setBit x n false) = -1 :=
@@ -609,7 +609,7 @@ theorem pnp_14a_subdegree_boolean_disagreement_half (n : Nat) (hn : 1 ≤ n)
           simp only [sumRealPolyTerms]
           ring
         rw [hsplit, sumOverCube_add]
-        rcases hts t (List.mem_cons_self _ _) with ⟨k, hk, h_ins⟩
+        rcases hts t (List.mem_cons_self) with ⟨k, hk, h_ins⟩
         have ht0 := sumOverCube_subdegree_parity_zero n k hk t h_ins
         have hts0 := ih (fun t' ht' => hts t' (List.mem_cons_of_mem _ ht'))
         linarith
@@ -708,7 +708,7 @@ theorem pnp_15a_parity_dnf_width_ge_n (n : Nat) (T : Term)
     cases ht2
   refine ⟨hcov, ?_⟩
   -- Every `k ∈ List.range n` maps injectively into `T.map Prod.fst`.
-  have hnodup : (List.range n).Nodup := List.nodup_range n
+  have hnodup : (List.range n).Nodup := List.nodup_range
   have hsub : ∀ k ∈ List.range n, k ∈ T.map Prod.fst := by
     intro k hk
     rw [List.mem_range] at hk
@@ -721,7 +721,7 @@ theorem pnp_15a_parity_dnf_width_ge_n (n : Nat) (T : Term)
     | nil => simp
     | cons y ys ih =>
       rw [List.nodup_cons] at hA
-      have hy_B := hAB y (List.mem_cons_self _ _)
+      have hy_B := hAB y (List.mem_cons_self)
       have hys_sub : ∀ z ∈ ys, z ∈ B.erase y := by
         intro z hz
         rw [List.mem_erase_of_ne]
@@ -816,7 +816,7 @@ theorem pnp_15b_parity_dnf_size_ge_two_pow (n : Nat) (hn : 1 ≤ n) (D : DNF)
     | nil => simp
     | cons x xs ih =>
       rw [List.nodup_cons] at hL
-      obtain ⟨T, hTD, hxT⟩ := hcovL x (List.mem_cons_self _ _)
+      obtain ⟨T, hTD, hxT⟩ := hcovL x (List.mem_cons_self)
       have hxs_cov : ∀ y ∈ xs, ∃ T' ∈ D'.erase T, evalTerm y T' = true := by
         intro y hy
         obtain ⟨T', hT'D, hyT'⟩ := hcovL y (List.mem_cons_of_mem _ hy)
@@ -825,7 +825,7 @@ theorem pnp_15b_parity_dnf_size_ge_two_pow (n : Nat) (hn : 1 ≤ n) (D : DNF)
         · exact hT'D
         · intro heq
           subst heq
-          have hxy := huniqL T' hTD x (List.mem_cons_self _ _) y (List.mem_cons_of_mem _ hy) hxT hyT'
+          have hxy := huniqL T' hTD x (List.mem_cons_self) y (List.mem_cons_of_mem _ hy) hxT hyT'
           subst hxy
           exact hL.1 hy
       have hxs_uniq : ∀ T' ∈ D'.erase T, ∀ u ∈ xs, ∀ v ∈ xs,
