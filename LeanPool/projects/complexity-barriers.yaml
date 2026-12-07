@@ -1,0 +1,61 @@
+slug: complexity-barriers
+title: Proof Complexity, Polynomial Orthogonality, and Complexity Meta-Barriers
+summary: Formalizes classical unconditional results in propositional proof complexity
+  (Extended Resolution and RUP soundness, Pigeonhole Principle Resolution width lower
+  bound, Ben-Sasson-Wigderson tree-like size-width tradeoff), subdegree real polynomial
+  orthogonality against parity, and the three complexity meta-barriers (Razborov-Rudich
+  Natural Proofs, Baker-Gill-Solovay oracle relativization, and Aaronson-Wigderson
+  algebrization obstruction).
+branch: computational complexity theory
+entry_module: LeanPool.ComplexityBarriers
+authors:
+- Chaos EMB
+source:
+  doi: 10.1145/382780.382782
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ComplexityBarriers.ProofComplexity.pnp_10d_er_proof_soundness
+- ComplexityBarriers.ProofComplexity.pnp_11b_php_resolution_width_lower_bound
+- ComplexityBarriers.ProofComplexity.pnp_12a_bsw_treelike_size_width
+- ComplexityBarriers.CircuitLowerBounds.pnp_14a_subdegree_boolean_disagreement_half
+- ComplexityBarriers.MetaBarriers.pnp_16a_natural_proofs_prf_barrier
+- ComplexityBarriers.MetaBarriers.pnp_17b_bgs_oracle_separation
+- ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction
+main_results:
+- declaration: ComplexityBarriers.ProofComplexity.pnp_10d_er_proof_soundness
+  informal: Any valid Extended Resolution derivation (with OR/XOR extensions, RUP, and
+    Resolution steps) of the empty clause proves the input CNF is unsatisfiable.
+- declaration: ComplexityBarriers.ProofComplexity.pnp_11b_php_resolution_width_lower_bound
+  informal: For every n at least 3, any Resolution refutation of the Pigeonhole Principle
+    PHP_n^(n+1) must contain a clause of width at least n / 3 + 1.
+- declaration: ComplexityBarriers.ProofComplexity.pnp_12a_bsw_treelike_size_width
+  informal: If a CNF of max clause width at most w0 admits a tree-like Resolution refutation
+    of size strictly less than 2^d, then it admits a tree-like Resolution refutation of
+    width at most w0 + d.
+- declaration: ComplexityBarriers.CircuitLowerBounds.pnp_14a_subdegree_boolean_disagreement_half
+  informal: Any +/-1-valued real polynomial of degree strictly less than n agrees with
+    n-bit Parity on exactly 2^(n-1) inputs and disagrees on 2^(n-1) inputs.
+- declaration: ComplexityBarriers.MetaBarriers.pnp_16a_natural_proofs_prf_barrier
+  informal: No combinatorial property can simultaneously be (num/den)-large, useful against
+    a function class C, and fooled within error strictly less than num/den by a nonempty
+    pseudorandom family in C.
+- declaration: ComplexityBarriers.MetaBarriers.pnp_17b_bgs_oracle_separation
+  informal: For every countable enumeration of polynomial-depth oracle decision trees,
+    there exists a Boolean oracle B whose unary NP^B language is not decided by any
+    machine in the enumeration.
+- declaration: ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction
+  informal: If an algebrizing machine makes q queries to a finite-alphabet oracle extension
+    of size p with p^q < 2^(2^n), then two distinct n-bit Boolean oracles yield identical
+    transcripts and outputs.
+tags:
+- proof-complexity
+- complexity-theory
+- resolution
+- lower-bounds
+- barriers
+msc:
+- 68Q15
+- 03F20
+- 68Q06
