@@ -1,0 +1,66 @@
+slug: large-prime-factors-in-blocks
+title: Large prime factors of consecutive integers
+summary: >-
+  Formalizes Razeghi's explicit lower bound for the greatest prime factor of a
+  product of consecutive integers. The argument develops two-sided estimates for
+  generalized Vandermonde determinants, an integrality bound for a rational
+  interpolation determinant, and estimates for prime powers dividing a short block.
+  It also derives asymptotic gap bounds from three explicitly stated results in the literature.
+branch: number theory
+entry_module: LeanPool.LargePrimeGaps
+authors:
+  - Mohammad Razeghi
+source:
+  title: Gaps between integers with a large prime factor
+  url: https://github.com/razeghi71/large-prime-gaps/blob/fa5d2ca79915c2458387bfaaea9524323cb30bb1/paper/paper.pdf
+  doi: 10.5281/zenodo.24784855
+  github_repo: razeghi71/large-prime-gaps
+  commit: fa5d2ca79915c2458387bfaaea9524323cb30bb1
+  announcement_url: https://github.com/razeghi71/large-prime-gaps/releases/tag/v1.0.0
+  announcement_date: '2026-12-03T13:33:23Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The paper credits Claude with developing the formalization under Razeghi's direction. The upstream README records review by Razeghi.
+main_declarations:
+  - LargePrimeGaps.theoremA
+  - LargePrimeGaps.corollary_1_3
+  - LargePrimeGaps.lemma_3_1
+  - LargePrimeGaps.theorem_3_3
+  - LargePrimeGaps.theorem_1_1
+  - LargePrimeGaps.corollary_1_2
+main_results:
+  - declaration: LargePrimeGaps.theoremA
+    informal: >-
+      For blocks (m − l, m] in the paper's range, gives explicit lower bounds on
+      the greatest prime factor of the product and an upper bound on the auxiliary exponent cutoff.
+    source_ref: Theorem A, Section 4 of the pinned paper.
+  - declaration: LargePrimeGaps.corollary_1_3
+    informal: >-
+      Gives an asymptotic lower bound for the greatest prime factor of a block product,
+      uniform in the block length and endpoint in the stated range.
+    source_ref: Corollary 1.3 of the pinned paper.
+  - declaration: LargePrimeGaps.lemma_3_1
+    informal: Bounds a generalized Vandermonde determinant above and below using the ordinary Vandermonde product.
+    source_ref: Lemma 3.1 of the pinned paper.
+  - declaration: LargePrimeGaps.theorem_3_3
+    informal: Proves nonvanishing of the rational interpolation determinant and a quantitative bound under the nonvanishing criterion.
+    source_ref: Theorem 3.3 of the pinned paper.
+  - declaration: LargePrimeGaps.theorem_1_1
+    informal: >-
+      Given the Baker–Harman–Pintz, Sander, and Shorey–Tijdeman hypotheses,
+      proves the lower bound of order h (log h)^(4/3) / (log log h)^(1/3), capped by the first integer.
+    source_ref: Theorem 1.1 and Sections 5.1–5.2 of the pinned paper.
+  - declaration: LargePrimeGaps.corollary_1_2
+    informal: >-
+      Under the same three hypotheses, bounds both gap functions and gives a lower bound
+      on the greatest prime factor of a binomial coefficient.
+    source_ref: Corollary 1.2 and Section 6 of the pinned paper.
+msc:
+  - '11N25'
+  - '11N05'
+  - '11B65'
+tags:
+  - greatest prime factors
+  - consecutive integers
+  - interpolation determinants
