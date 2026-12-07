@@ -689,8 +689,8 @@ private lemma not_impliedByPigeons_nil (n : Nat) {S : List Nat} (hlen : S.length
     as the resolvent of some `resolve` step in `π` (excluding input axiom leaves). -/
 def DerivedInResProof {F : CNF} : {c : Clause} → ResProof F c → Clause → Prop
   | _, .axiomClause _, _ => False
-  | c, .resolve _ π1 π2, c' =>
-      c' = c ∨ DerivedInResProof π1 c' ∨ DerivedInResProof π2 c'
+  | _, @ResProof.resolve _ c1 c2 v π1 π2, c' =>
+      c' = resolveOn v c1 c2 ∨ DerivedInResProof π1 c' ∨ DerivedInResProof π2 c'
 
 private lemma exists_clause_in_resProof_mid_pigeons {n : Nat} (hn : 3 ≤ n)
     {c : Clause} (π : ResProof (phpFormula n) c)
