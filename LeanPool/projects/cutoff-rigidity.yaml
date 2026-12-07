@@ -43,6 +43,8 @@ summary: >-
   the norm of the coordinate metric controls coordinate L² norms and gradients.
   Every element of the Friedrichs form domain admits smooth core
   approximations whose coordinate gradients converge in this chart L² space.
+  The limit is a weak gradient in the chart, as witnessed by integration by
+  parts against each smooth test supported compactly in the chart target.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -101,6 +103,7 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
 - CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
 - CutoffRigidity.Riemann.Diff.exists_gradient_limit
+- CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -308,6 +311,16 @@ main_results:
   source_ref: >-
     exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean at the pinned
     revision, using Lean Pool's completion model of the Friedrichs form.
+- declaration: CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+  informal: >-
+    Every element of the closed Friedrichs form domain has a weighted chart
+    L² gradient. For each smooth compactly supported chart test and every
+    direction, the integral of the pullback against the directional derivative
+    is the negative integral of the gradient component against the test.
+  source_ref: >-
+    Combines exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean with
+    weak_gradient_identity_of_limit in CutoffRigidity/Riemann/DiffChart4.lean
+    at the pinned revision.
 tags:
 - curvature
 - spectral-gap
