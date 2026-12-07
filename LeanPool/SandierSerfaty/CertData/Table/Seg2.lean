@@ -65,8 +65,7 @@ open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Assemble
 abbrev SegP2 (c : Nat) : Prop :=
   chunkB (chunkLenAt 2) dLit nodeAt ctAt ntAt ckAt 2 (knotCell 2 + chunkLenAt 2 * c) = true
 
-/-- **All chunks of segment `2`** (504 chunks of 1 cells). -/
-theorem seg2_chunks : ∀ c, c < chunkCnt 2 → SegP2 c := by
+private theorem seg2ChunksBefore128 : ∀ c, c < 128 → SegP2 c := by
   have h0 : ∀ c, c < 0 → SegP2 c := forall_lt_zero'
   have h1 : ∀ c, c < 1 → SegP2 c := forall_lt_succ_of h0 chunk_1512
   have h2 : ∀ c, c < 2 → SegP2 c := forall_lt_succ_of h1 chunk_1513
@@ -196,6 +195,10 @@ theorem seg2_chunks : ∀ c, c < chunkCnt 2 → SegP2 c := by
   have h126 : ∀ c, c < 126 → SegP2 c := forall_lt_succ_of h125 chunk_1637
   have h127 : ∀ c, c < 127 → SegP2 c := forall_lt_succ_of h126 chunk_1638
   have h128 : ∀ c, c < 128 → SegP2 c := forall_lt_succ_of h127 chunk_1639
+  exact h128
+
+private theorem seg2ChunksBefore256 : ∀ c, c < 256 → SegP2 c := by
+  have h128 := seg2ChunksBefore128
   have h129 : ∀ c, c < 129 → SegP2 c := forall_lt_succ_of h128 chunk_1640
   have h130 : ∀ c, c < 130 → SegP2 c := forall_lt_succ_of h129 chunk_1641
   have h131 : ∀ c, c < 131 → SegP2 c := forall_lt_succ_of h130 chunk_1642
@@ -324,6 +327,10 @@ theorem seg2_chunks : ∀ c, c < chunkCnt 2 → SegP2 c := by
   have h254 : ∀ c, c < 254 → SegP2 c := forall_lt_succ_of h253 chunk_1765
   have h255 : ∀ c, c < 255 → SegP2 c := forall_lt_succ_of h254 chunk_1766
   have h256 : ∀ c, c < 256 → SegP2 c := forall_lt_succ_of h255 chunk_1767
+  exact h256
+
+private theorem seg2ChunksBefore384 : ∀ c, c < 384 → SegP2 c := by
+  have h256 := seg2ChunksBefore256
   have h257 : ∀ c, c < 257 → SegP2 c := forall_lt_succ_of h256 chunk_1768
   have h258 : ∀ c, c < 258 → SegP2 c := forall_lt_succ_of h257 chunk_1769
   have h259 : ∀ c, c < 259 → SegP2 c := forall_lt_succ_of h258 chunk_1770
@@ -452,6 +459,11 @@ theorem seg2_chunks : ∀ c, c < chunkCnt 2 → SegP2 c := by
   have h382 : ∀ c, c < 382 → SegP2 c := forall_lt_succ_of h381 chunk_1893
   have h383 : ∀ c, c < 383 → SegP2 c := forall_lt_succ_of h382 chunk_1894
   have h384 : ∀ c, c < 384 → SegP2 c := forall_lt_succ_of h383 chunk_1895
+  exact h384
+
+/-- **All chunks of segment `2`** (504 chunks of 1 cells). -/
+theorem seg2_chunks : ∀ c, c < chunkCnt 2 → SegP2 c := by
+  have h384 := seg2ChunksBefore384
   have h385 : ∀ c, c < 385 → SegP2 c := forall_lt_succ_of h384 chunk_1896
   have h386 : ∀ c, c < 386 → SegP2 c := forall_lt_succ_of h385 chunk_1897
   have h387 : ∀ c, c < 387 → SegP2 c := forall_lt_succ_of h386 chunk_1898

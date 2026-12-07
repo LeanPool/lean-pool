@@ -51,8 +51,7 @@ open SandierSerfaty.Certificate.Query SandierSerfaty.Certificate.Assemble
 abbrev SegP1 (c : Nat) : Prop :=
   chunkB (chunkLenAt 1) dLit nodeAt ctAt ntAt ckAt 1 (knotCell 1 + chunkLenAt 1 * c) = true
 
-/-- **All chunks of segment `1`** (364 chunks of 2 cells). -/
-theorem seg1_chunks : ∀ c, c < chunkCnt 1 → SegP1 c := by
+private theorem seg1ChunksBefore128 : ∀ c, c < 128 → SegP1 c := by
   have h0 : ∀ c, c < 0 → SegP1 c := forall_lt_zero'
   have h1 : ∀ c, c < 1 → SegP1 c := forall_lt_succ_of h0 chunk_784
   have h2 : ∀ c, c < 2 → SegP1 c := forall_lt_succ_of h1 chunk_786
@@ -182,6 +181,10 @@ theorem seg1_chunks : ∀ c, c < chunkCnt 1 → SegP1 c := by
   have h126 : ∀ c, c < 126 → SegP1 c := forall_lt_succ_of h125 chunk_1034
   have h127 : ∀ c, c < 127 → SegP1 c := forall_lt_succ_of h126 chunk_1036
   have h128 : ∀ c, c < 128 → SegP1 c := forall_lt_succ_of h127 chunk_1038
+  exact h128
+
+private theorem seg1ChunksBefore256 : ∀ c, c < 256 → SegP1 c := by
+  have h128 := seg1ChunksBefore128
   have h129 : ∀ c, c < 129 → SegP1 c := forall_lt_succ_of h128 chunk_1040
   have h130 : ∀ c, c < 130 → SegP1 c := forall_lt_succ_of h129 chunk_1042
   have h131 : ∀ c, c < 131 → SegP1 c := forall_lt_succ_of h130 chunk_1044
@@ -310,6 +313,11 @@ theorem seg1_chunks : ∀ c, c < chunkCnt 1 → SegP1 c := by
   have h254 : ∀ c, c < 254 → SegP1 c := forall_lt_succ_of h253 chunk_1290
   have h255 : ∀ c, c < 255 → SegP1 c := forall_lt_succ_of h254 chunk_1292
   have h256 : ∀ c, c < 256 → SegP1 c := forall_lt_succ_of h255 chunk_1294
+  exact h256
+
+/-- **All chunks of segment `1`** (364 chunks of 2 cells). -/
+theorem seg1_chunks : ∀ c, c < chunkCnt 1 → SegP1 c := by
+  have h256 := seg1ChunksBefore256
   have h257 : ∀ c, c < 257 → SegP1 c := forall_lt_succ_of h256 chunk_1296
   have h258 : ∀ c, c < 258 → SegP1 c := forall_lt_succ_of h257 chunk_1298
   have h259 : ∀ c, c < 259 → SegP1 c := forall_lt_succ_of h258 chunk_1300
