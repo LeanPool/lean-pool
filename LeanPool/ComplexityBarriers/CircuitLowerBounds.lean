@@ -257,6 +257,7 @@ def evalGateListAux (x : Nat → Bool) (acc : List Bool) : List CircuitGate → 
   | .notG g :: gs => evalGateListAux x (acc ++ [!(acc.getD g false)]) gs
   | .andG g1 g2 :: gs => evalGateListAux x (acc ++ [acc.getD g1 false && acc.getD g2 false]) gs
 
+/-- Evaluate a fan-in-2 Boolean circuit `c` on input `x` (returning the last gate's output). -/
 def evalCircuit (c : List CircuitGate) (x : Nat → Bool) : Bool :=
   (evalGateListAux x [] c).getLastD false
 
@@ -669,13 +670,17 @@ lemma parityBool_flipBit (n k : Nat) (hk : k < n) (x : Nat → Bool) :
       simp only [Ne.symm hkn, ↓reduceIte]
       cases parityBool n x <;> cases x n <;> decide
 
-/-- A conjunctive term is a list of `(var, expectedBool)` pairs; a `DNF` is a list of terms. -/
+/-- A conjunctive term is a list of `(var, expectedBool)` pairs. -/
 abbrev Term := List (Nat × Bool)
+
+/-- A disjunctive normal form (DNF) formula is a list of conjunctive terms. -/
 abbrev DNF := List Term
 
+/-- Evaluate a conjunctive term `T` on input `x`. -/
 def evalTerm (x : Nat → Bool) (T : Term) : Bool :=
   T.all (fun p => x p.1 == p.2)
 
+/-- Evaluate a DNF formula `D` on input `x`. -/
 def evalDNF (x : Nat → Bool) (D : DNF) : Bool :=
   D.any (evalTerm x)
 

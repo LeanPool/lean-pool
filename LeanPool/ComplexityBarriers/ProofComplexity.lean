@@ -65,9 +65,13 @@ def Literal.flip : Literal → Literal
 @[simp] lemma Literal.flip_flip (l : Literal) : l.flip.flip = l := by
   cases l <;> rfl
 
-/-- A clause is a disjunction of literals; `CNF` is a conjunction of clauses. -/
+/-- A clause is a disjunction of literals. -/
 abbrev Clause := List Literal
+
+/-- A CNF formula is a conjunction of clauses. -/
 abbrev CNF := List Clause
+
+/-- A truth assignment maps Boolean variable indices to `Bool`. -/
 abbrev Assignment := Nat → Bool
 
 /-- Evaluate a literal under an assignment `a`. -/

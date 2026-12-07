@@ -478,6 +478,7 @@ lemma id_lt_bgsLen (M : Nat → Nat → OracleTree) (k : Nat) : k < bgsLen M k :
   | zero => exact (Classical.choose_spec (exists_gt_poly_lt_two_pow 0 0)).1
   | succ k ih => exact lt_of_le_of_lt ih (bgsLen_strict_mono M k)
 
+/-- Limit diagonalization oracle obtained from the staged BGS construction `bgsStageOracle`. -/
 noncomputable def bgsLimitOracle (M : Nat → Nat → OracleTree) (q : List Bool) : Bool :=
   bgsStageOracle M (q.length + 1) q
 
