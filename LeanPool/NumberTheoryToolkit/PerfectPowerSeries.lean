@@ -202,6 +202,6 @@ theorem hasSum_one_div_sub_one_isPerfectPower :
       1 / ((x.1 + 2 : ℕ) : ℝ) ^ (x.2 + 2)
     rw [← Nat.cast_pow, ← Nat.cast_pow, pairMap_pow]
   exact hH.prod_fiberwise fun m ↦ hasSum_inv_pow_succ (x := ((m : ℕ) : ℝ))
-    (by exact_mod_cast Nat.lt_of_lt_of_le one_lt_two m.2.two_le)
+    (by exact_mod_cast Nat.lt_of_lt_of_le one_lt_two m.property.two_le)
 
 end Nat
