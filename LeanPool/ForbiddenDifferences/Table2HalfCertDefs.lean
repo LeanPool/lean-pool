@@ -93,10 +93,6 @@ private lemma diffTreeList_pm1HalfTree : diffTreeList pm1HalfTree = pm1HalfDiffs
 private lemma pm1HalfDiffs250_pos : pm1HalfDiffs250.all (fun d ↦ decide (0 < d)) = true := by
   decide
 
-private lemma pm1HalfDiffs250_strictInc :
-    (pm1HalfDiffs250.zip (pm1HalfDiffs250.drop 1)).all (fun p ↦ decide (p.1 < p.2)) = true := by
-  decide
-
 private def adjBits (N v : Nat) : List Nat → List Nat
   | [] => []
   | d :: ds =>
@@ -173,36 +169,6 @@ private lemma foldl_clearNatBit_eq_sub_sumBits {L : List Nat} (hnd : L.Nodup) (m
     rw [List.foldl_cons, ih hnd.2 (clearNatBit m i), sumBits_clearNatBit_of_not_mem m i hnd.1,
       clearNatBit_eq_sub, Nat.sub_sub, sumBits]
 
-private lemma nodup_of_strictInc_list : ∀ L : List Nat,
-    (L.zip (L.drop 1)).all (fun p ↦ decide (p.1 < p.2)) = true → L.Nodup
-  | [], _ => List.nodup_nil
-  | [_], _ => List.nodup_singleton _
-  | a :: b :: xs, h => by
-    simp only [List.drop_succ_cons, List.drop_zero, List.zip_cons_cons, List.all_cons,
-      Bool.and_eq_true, decide_eq_true_eq] at h
-    have ih := nodup_of_strictInc_list (b :: xs) h.2
-    rw [List.nodup_cons]
-    refine ⟨?_, ih⟩
-    have hlt_all : ∀ y ∈ b :: xs, a < y := by
-      have hchain : ∀ (u : Nat) (ys : List Nat),
-          ((u :: ys).zip ys).all (fun p ↦ decide (p.1 < p.2)) = true → ∀ y ∈ ys, u < y := by
-        intro u ys hys
-        induction ys generalizing u with
-        | nil => intro y hy; simp at hy
-        | cons z zs ihz =>
-          simp only [List.zip_cons_cons, List.all_cons, Bool.and_eq_true,
-            decide_eq_true_eq] at hys
-          intro y hy
-          rcases List.mem_cons.mp hy with rfl | hyzs
-          · exact hys.1
-          · exact lt_trans hys.1 (ihz z hys.2 y hyzs)
-      intro y hy
-      rcases List.mem_cons.mp hy with rfl | hyxs
-      · exact h.1
-      · exact lt_trans h.1 (hchain b xs h.2 y hyxs)
-    intro ha
-    exact (hlt_all a ha).false
-
 private lemma mem_adjBits_exists (N v : Nat) (ds : List Nat) (x : Nat)
     (hx : x ∈ adjBits N v ds) : ∃ d' ∈ ds, x = v + d' ∨ (d' ≤ v ∧ x = v - d') := by
   induction ds with
@@ -267,8 +233,7 @@ private lemma clearPm1HalfAdj_eq_clearNatAdj (N v m : Nat) :
     clearPm1HalfAdj N v m = clearNatAdj N v m pm1HalfDiffs250 := by
   have hpos : ∀ d ∈ pm1HalfDiffs250, 0 < d := fun d hd ↦
     decide_eq_true_eq.mp (List.all_eq_true.mp pm1HalfDiffs250_pos d hd)
-  have hnd : pm1HalfDiffs250.Nodup :=
-    nodup_of_strictInc_list pm1HalfDiffs250 pm1HalfDiffs250_strictInc
+  have hnd : pm1HalfDiffs250.Nodup := by decide
   have hadj_nd : (adjBits N v pm1HalfDiffs250).Nodup := adjBits_nodup N v hpos hnd
   rw [clearPm1HalfAdj, sumClearedTree_eq_sumBits N v m pm1HalfTree
       (fun d hd ↦ hpos d (diffTreeList_pm1HalfTree ▸ hd)),

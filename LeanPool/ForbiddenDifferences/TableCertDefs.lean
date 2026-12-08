@@ -24,10 +24,10 @@ public import LeanPool.ForbiddenDifferences.NatCertificate
 /-!
 # Certificate Constants for Section 4 Exact Tables ($S$ and $\mathbb{P} - 1$)
 
-Defines the difference lists `sqDiffs75`, `sqDiffs105`, `pm1Diffs135`, and `pm1HalfDiffs250`,
-bitmasks `sqMask75`, `sqMask105`, `pm1Mask135`, and `pm1HalfMask250`, the parity-splitting upper
+Defines the difference lists `sqDiffs75`, `pm1Diffs135`, and `pm1HalfDiffs250`,
+bitmasks `sqMask75`, `pm1Mask135`, and `pm1HalfMask250`, the parity-splitting upper
 bound `forbidDiffMax_primeSubOne_le_half` reducing `D(ℙ - 1, N)` to `pm1HalfSet`, and reusable
-soundness helpers for verifying upper bounds on `D(S, N)` (`N ≤ 105`) and `D(ℙ - 1, N)`
+soundness helpers for verifying upper bounds on `D(S, N)` (`N ≤ 75`) and `D(ℙ - 1, N)`
 (`N ≤ 500`).
 -/
 
@@ -78,52 +78,6 @@ theorem forbidDiffMax_sq_le_succ_of_exists_checkNatCert {N cand bound : Nat} (hN
     forbidDiffMax posSquareSet N ≤ bound + 1 :=
   forbidDiffMax_le_succ_of_exists_checkNatCert forall_mem_sqDiffs75
     (sqMask75_all_le hN) hcand hcert
-
-/-- Positive squares below `105`. -/
-@[expose] def sqDiffs105 : List Nat :=
-  [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
-
-/-- GMP bitmask encoding `sqDiffs105`. -/
-@[expose] def sqMask105 : Nat :=
-  0x10000200010002001002010212
-
-/-- Every member of `sqDiffs105` lies in `posSquareSet`. -/
-theorem forall_mem_sqDiffs105 : ∀ d ∈ sqDiffs105, (d : ℤ) ∈ posSquareSet := by
-  intro d hd
-  simp only [sqDiffs105, List.mem_cons, List.not_mem_nil, or_false] at hd
-  rw [mem_posSquareSet_iff]
-  rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨1, by decide, by decide⟩
-  · exact ⟨2, by decide, by decide⟩
-  · exact ⟨3, by decide, by decide⟩
-  · exact ⟨4, by decide, by decide⟩
-  · exact ⟨5, by decide, by decide⟩
-  · exact ⟨6, by decide, by decide⟩
-  · exact ⟨7, by decide, by decide⟩
-  · exact ⟨8, by decide, by decide⟩
-  · exact ⟨9, by decide, by decide⟩
-  · exact ⟨10, by decide, by decide⟩
-
-private lemma sqMask105_all :
-    (List.range 105).all (fun d ↦ !natBit sqMask105 d || decide (d ∈ sqDiffs105)) = true := by
-  decide
-
-private lemma sqMask105_all_le {N : Nat} (hN : N ≤ 105) :
-    (List.range N).all (fun d ↦ !natBit sqMask105 d || decide (d ∈ sqDiffs105)) = true := by
-  rw [List.all_eq_true]
-  intro d hd
-  rw [List.mem_range] at hd
-  exact List.all_eq_true.mp sqMask105_all d (List.mem_range.mpr (lt_of_lt_of_le hd hN))
-
-/-- Specialized upper-bound theorem for `D(S, N)` when `N ≤ 105` from an existential
-`checkNatCert` certificate using `sqDiffs105` and `sqMask105`. -/
-theorem forbidDiffMax_sq105_le_succ_of_exists_checkNatCert {N cand bound : Nat} (hN : N ≤ 105)
-    (hcand : (List.range N).all
-      (fun d ↦ decide (d = 0) || decide (d ∈ sqDiffs105) || natBit cand d) = true)
-    (hcert : ∃ cert : NatCert, checkNatCert N sqDiffs105 sqMask105 cand bound cert = true) :
-    forbidDiffMax posSquareSet N ≤ bound + 1 :=
-  forbidDiffMax_le_succ_of_exists_checkNatCert forall_mem_sqDiffs105
-    (sqMask105_all_le hN) hcand hcert
 
 /-- Elements of `ℙ - 1` below `135`. -/
 @[expose] def pm1Diffs135 : List Nat :=
@@ -440,68 +394,5 @@ theorem forbidDiffMax_pm1Half_le_succ_of_exists_checkNatCert {N cand bound : Nat
     forbidDiffMax pm1HalfSet N ≤ bound + 1 :=
   forbidDiffMax_le_succ_of_exists_checkNatCert forall_mem_pm1HalfDiffs250
     (pm1HalfMask250_all_le hN) hcand hcert
-
-/-- Slice 1 of `pm1HalfDiffs250` (16 elements). -/
-@[expose] def pm1HD1 : List Nat :=
-  [1, 2, 3, 5, 6, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 29]
-
-/-- Slice 2 of `pm1HalfDiffs250` (16 elements). -/
-@[expose] def pm1HD2 : List Nat :=
-  [30, 33, 35, 36, 39, 41, 44, 48, 50, 51, 53, 54, 56, 63, 65, 68]
-
-/-- Slice 3 of `pm1HalfDiffs250` (15 elements). -/
-@[expose] def pm1HD3 : List Nat :=
-  [69, 74, 75, 78, 81, 83, 86, 89, 90, 95, 96, 98, 99, 105, 111]
-
-/-- Slice 4 of `pm1HalfDiffs250` (16 elements). -/
-@[expose] def pm1HD4 : List Nat :=
-  [113, 114, 116, 119, 120, 125, 128, 131, 134, 135, 138, 140, 141, 146, 153, 155]
-
-/-- Slice 5 of `pm1HalfDiffs250` (16 elements). -/
-@[expose] def pm1HD5 : List Nat :=
-  [156, 158, 165, 168, 173, 174, 176, 179, 183, 186, 189, 191, 194, 198, 200, 204]
-
-/-- Slice 6 of `pm1HalfDiffs250` (15 elements). -/
-@[expose] def pm1HD6 : List Nat :=
-  [209, 210, 215, 216, 219, 221, 224, 228, 230, 231, 233, 239, 243, 245, 249]
-
-private lemma clearNatAdj_pm1Half_eq {N v cand candExc m1 m2 m3 m4 m5 candInc : Nat}
-    (hexc : (clearNatBit cand v == candExc) = true)
-    (h1 : (clearNatAdj N v candExc pm1HD1 == m1) = true)
-    (h2 : (clearNatAdj N v m1 pm1HD2 == m2) = true)
-    (h3 : (clearNatAdj N v m2 pm1HD3 == m3) = true)
-    (h4 : (clearNatAdj N v m3 pm1HD4 == m4) = true)
-    (h5 : (clearNatAdj N v m4 pm1HD5 == m5) = true)
-    (h6 : (clearNatAdj N v m5 pm1HD6 == candInc) = true) :
-    clearNatAdj N v (clearNatBit cand v) pm1HalfDiffs250 = candInc := by
-  rw [beq_iff_eq] at hexc h1 h2 h3 h4 h5 h6
-  have hsplit : pm1HalfDiffs250 =
-      pm1HD1 ++ (pm1HD2 ++ (pm1HD3 ++ (pm1HD4 ++ (pm1HD5 ++ pm1HD6)))) := rfl
-  rw [hsplit, hexc, clearNatAdj_append, h1, clearNatAdj_append, h2, clearNatAdj_append, h3,
-    clearNatAdj_append, h4, clearNatAdj_append, h5, h6]
-
-/-- Existential branch combinator for `pm1HalfDiffs250` splitting `clearNatAdj` into six slices. -/
-theorem exists_checkNatCert_pm1Half_branch
-    {N cand candInc m1 m2 m3 m4 m5 candExc bound v : Nat}
-    (hv : v < N) (hb : 1 ≤ bound)
-    (hexc : (clearNatBit cand v == candExc) = true)
-    (h1 : (clearNatAdj N v candExc pm1HD1 == m1) = true)
-    (h2 : (clearNatAdj N v m1 pm1HD2 == m2) = true)
-    (h3 : (clearNatAdj N v m2 pm1HD3 == m3) = true)
-    (h4 : (clearNatAdj N v m3 pm1HD4 == m4) = true)
-    (h5 : (clearNatAdj N v m4 pm1HD5 == m5) = true)
-    (h6 : (clearNatAdj N v m5 pm1HD6 == candInc) = true)
-    (hinc : ∃ inc : NatCert,
-      checkNatCert N pm1HalfDiffs250 pm1HalfMask250 candInc (bound - 1) inc = true)
-    (hexc_cert : ∃ exc : NatCert,
-      checkNatCert N pm1HalfDiffs250 pm1HalfMask250 candExc bound exc = true) :
-    ∃ cert : NatCert,
-      checkNatCert N pm1HalfDiffs250 pm1HalfMask250 cand bound cert = true := by
-  rcases hinc with ⟨inc, hinc⟩
-  rcases hexc_cert with ⟨exc, hexc_cert⟩
-  have hinc_eq : (clearNatAdj N v (clearNatBit cand v) pm1HalfDiffs250 == candInc) = true :=
-    beq_iff_eq.mpr (clearNatAdj_pm1Half_eq hexc h1 h2 h3 h4 h5 h6)
-  exact ⟨.branch v inc exc,
-    checkNatCert_branch_cand hv hb hinc_eq hexc hinc hexc_cert⟩
 
 end ForbiddenDifferences
