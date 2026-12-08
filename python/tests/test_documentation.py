@@ -1037,6 +1037,29 @@ def test_reused_analysis_propagates_completion(
         assert output.read_text() == "complete=true\n"
 
 
+def test_failed_run_is_retried_once_and_only_on_main() -> None:
+    """A transient GitHub error must not leave the site a day old."""
+    workflows = Path(__file__).resolve().parents[2] / ".github/workflows"
+    retry = yaml.safe_load((workflows / "docs-retry.yml").read_text())
+    trigger = retry["on"]["workflow_run"]
+    published = yaml.safe_load((workflows / "docs-publish.yml").read_text())
+    assert trigger == {
+        "workflows": [published["name"]],
+        "types": ["completed"],
+        "branches": ["main"],
+    }
+    job = retry["jobs"]["retry"]
+    condition = " ".join(job["if"].split())
+    assert "github.event.workflow_run.conclusion == 'failure'" in condition
+    # Without this bound a failure that repeats would re-run forever.
+    assert "github.event.workflow_run.run_attempt == 1" in condition
+    assert retry["permissions"] == {}
+    assert job["permissions"] == {"actions": "write"}
+    (step,) = job["steps"]
+    assert "actions/runs/${RUN_ID}/rerun-failed-jobs" in step["run"]
+    assert step["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
+
+
 def test_stage_job_outlasts_its_analysis_allowance() -> None:
     """A job stopped before its allowance ends would save no checkpoint at all."""
     workflow = Path(__file__).resolve().parents[2] / ".github/workflows/docs-build.yml"
