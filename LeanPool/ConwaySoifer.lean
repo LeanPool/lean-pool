@@ -98,9 +98,10 @@ assumption or a skipped transition.
 acceptance proofs, initialization, all owner exclusions, Model.insert equalities, backward
 replay and interval coverage. Share long fan tails from the right in blocks of 24 next nodes
 (fanKOwnerJPartN) and preserve their expanded value. Selected replay modules use
-exclude_checkpoint to apply the closed-interval statement directly. They prove closed checker
-and checkpoint-field equalities by reflexivity, keeping the auxiliary proof boundaries with
-as_aux_lemma. Large witness definitions are compiled in re-exported FanData modules.
+exclude_checkpoint to apply the closed-interval statement directly. Pair checks in compiler
+hotspots use Boolean reflexivity with as_aux_lemma. Measured groups with memory headroom use
+decide +kernel to reduce elaboration work. Both forms preserve the auxiliary proof boundaries.
+Large witness definitions are compiled in re-exported FanData modules.
 For split intervals, check the two subintervals separately and combine them with the endpoint
 conditions. Rebuild the complete aggregate, regenerate
 indexes with lake exe mk_all --module, and run Mathlib linters, style and repository
@@ -251,15 +252,16 @@ checkpoint declarations, and emits the complete state payload and every exclusio
 Pairs and support triples are searched again. Retained orientation directions, split intervals
 and hint modes are seeds; they are not proof assumptions.
 
-The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 44 FanData
-modules and 166 FanChecks modules (949 files). Checkpoint point literals, point lists, caps,
+The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 60 FanData
+modules and 180 FanChecks modules (979 files). Checkpoint point literals, point lists, caps,
 flags and steps are rendered from the fresh payload. Shared fan definitions are recursively
 expanded before proposal generation and comparison; their values and each exclusion-check
 context are validated and rendered from the same freshly generated proposals. Separate leaf and
 arithmetic checks are matched to the fresh witness on their own subinterval. For an arithmetic
 check, the incoming direction is recovered from the previous node in the fresh fan.
-The retained files supply declaration names, layout and kernel-proof scaffolding. This is
-intentional template-based regeneration of the public certificate cache, not recovery of the
+The retained files supply declaration names, layout and kernel-proof scaffolding.
+The check_checkpoint_fields tactic checks all ten owners' points, then caps, then flags.
+This is intentional template-based regeneration of the public certificate cache, not recovery of the
 unpublished search/export pipeline and not a generator of proofs for changed geometry.
 Changing a checker interface still requires an ordinary port of its soundness proofs and
 shared templates. Regeneration fails rather than assuming a missing state, exclusion or
@@ -450,10 +452,15 @@ def exclusion_rows_text(
 
 
 def check_rows(source: str) -> list[dict[str, Any]]:
-    pattern = (r'^theorem (checkedWitnessForExcluded(\d+)_(\d+)((?:Right)?Leaf\d+)?)\s*:\s*'
+    pattern = (r'^theorem (checked(?:Witness|ReplaySplit)ForExcluded(\d+)_(\d+)'
+               r'((?:Right)?Leaf\d+)?)\s*:\s*'
                r'(.*?)\s*=\s*true\s*:= by\n')
+    prefixes = (r'^theorem (checkedReplayFanForExcluded(\d+)_(\d+)((?:Right)?Leaf\d+)?)\n'
+                r'(?: {4,}[^\n]*\n)*?    :\s*(ExclusionHint\.check.*?)\s*=\s*true\s*:= by\n')
     matches = list(re.finditer(pattern, source, re.M | re.S))
-    assert len(matches) == len(re.findall(r'^theorem checkedWitnessForExcluded', source, re.M))
+    matches.extend(re.finditer(prefixes, source, re.M | re.S))
+    declarations = r'^theorem checked(?:Witness|ReplayFan|ReplaySplit)ForExcluded'
+    assert len(matches) == len(re.findall(declarations, source, re.M))
     rows = []
     for match in matches:
         values = arguments(match[5])

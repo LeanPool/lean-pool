@@ -6,6 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.ConwaySoifer.Certificates.KernelReplay
+public meta import Lean.Elab.Tactic.Basic  -- shake: keep
 meta import Mathlib.Tactic.FinCases  -- shake: keep
 
 /-! Owner enumeration and pointwise extensionality for checkpoint replay. -/
@@ -39,5 +40,38 @@ theorem Model.ext_checkpoint_owners (M N : Model)
       M.caps owner = N.caps owner ∧ M.ord owner = N.ord owner) : M = N :=
   Model.ext_fields M N (fun owner => (fields owner).1)
     (fun owner => (fields owner).2.1) (fun owner => (fields owner).2.2)
+
+public meta section
+
+open Lean Elab Tactic
+
+/-- Prove a closed checkpoint equality, checking points, caps, and flags in that
+order across the ten owners. The order preserves the generated auxiliary lemmas. -/
+elab (name := tacticCheckCheckpointFields) "check_checkpoint_fields" : tactic =>
+  withoutRecover <| focusAndDone do
+    evalTactic (← `(tactic| (
+      apply Model.ext_checkpoint_owners
+      intro owner
+      fin_cases owner
+      all_goals refine ⟨?_, ?_, ?_⟩)))
+    let goals := (← getGoals).toArray
+    let fields := #[
+      ((← `(term| List IPoint)), "point lists"),
+      ((← `(term| List Cap)), "cap lists"),
+      ((← `(term| Option (Fin 6))), "flags")]
+    let ownerCount := 10
+    unless goals.size == ownerCount * fields.size do
+      throwError "checkpoint replay expected a point, cap, and flag equality for each of ten owners"
+    -- Split goals are grouped by owner, while auxiliary numbering follows field order.
+    for ((fieldType, label), field) in fields.zipIdx do
+      setGoals ((List.range ownerCount).map fun owner => goals[fields.size * owner + field]!)
+      let mismatch := Syntax.mkStrLit s!"checkpoint replay expected an equality of {label}"
+      evalTactic (← `(tactic| all_goals
+        first
+        | guard_target = (_ : $fieldType) = _
+        | fail $mismatch
+        as_aux_lemma => rfl))
+
+end
 
 end ConwaySoifer.Certificates

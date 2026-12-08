@@ -198,6 +198,7 @@ private theorem TsideF_le_stage_1 : TsideFLeStage1Statement := by
   calc _ ≤ 10 ^ 14 * Y * R := hfin
     _ = _ := by
       rw [hY]
+      clear_value G0 W L0
       field_simp
 
 
@@ -396,7 +397,15 @@ theorem coreM4F_le (κ : LocalKernelClass) (S : ModeSchedule) {B L U ε Kc : ℝ
       ≤ B * (3 * B) ^ 8 * ((1 + K1c * (fourKC κ 3 * 2 * 12 ^ 4)) *
           (10 ^ 28 * B ^ 21 * Kc ^ 2) * (L ^ 4 *
             ActiveSetup.BasicFamilies.FamParams.SideInput.bandC (1 - (1 / 300 : ℝ) / 4) 3)) := by
-        gcongr
+        have hk0 : 0 ≤ Kc := zero_le_one.trans hKc
+        have hcurvature := mul_le_mul hcc h2 (Real.rpow_nonneg hk0 _) (by positivity)
+        have hcost := mul_le_mul h1 hcurvature
+          (mul_nonneg hcc0 (Real.rpow_nonneg hk0 _)) (by positivity)
+        have hlogs := mul_le_mul_of_nonneg_right h3 hband
+        have hcap := mul_le_mul hcost hlogs (mul_nonneg (pow_nonneg hL0 4) hband)
+          (by positivity)
+        exact mul_le_mul (mul_le_mul hup hft (Nat.cast_nonneg _) hB0) hcap
+          (by positivity) (by positivity)
     _ = C4c κ * B ^ 30 * L ^ 4 * Kc ^ 2 := by unfold C4c; ring
 
 /-- The three-core bound at `δ_* = 1/1024`, `J = 3`, `A = 1`: `M₃ ≤ C B^{30} I L⁴ K²` when
@@ -441,7 +450,15 @@ theorem coreM3F_le (κ : LocalKernelClass) (S : ModeSchedule) (Iw : ℕ) (l : Fi
       ≤ B * (3 * B) ^ 8 * ((1 + K1c * (8 * entryCU κ 3 1 * 2 ^ (1 + 4) * 12 ^ 3)) *
           (10 ^ 28 * B ^ 21 * Kc ^ 2) * (IB * (L ^ 4 *
             ActiveSetup.BasicFamilies.FamParams.SideInput.bandC (1 - (1 / 300 : ℝ) / 4) 3))) := by
-        gcongr
+        have hk0 : 0 ≤ Kc := zero_le_one.trans hKc
+        have hcurvature := mul_le_mul hcc h2 (Real.rpow_nonneg hk0 _) (by positivity)
+        have hcost := mul_le_mul h1 hcurvature
+          (mul_nonneg hcc0 (Real.rpow_nonneg hk0 _)) (by positivity)
+        have hlogs := mul_le_mul_of_nonneg_right h3 hband
+        have htally := mul_le_mul hI hlogs (mul_nonneg (pow_nonneg hL0 4) hband) hIB0
+        have hcap := mul_le_mul hcost htally (by positivity) (by positivity)
+        exact mul_le_mul (mul_le_mul hup hft (Nat.cast_nonneg _) hB0) hcap
+          (by positivity) (by positivity)
     _ = C3c κ * B ^ 30 * IB * L ^ 4 * Kc ^ 2 := by unfold C3c; ring
 
 /-- The near-band bound of a leaf with stack energies at most `Γ` (`Γ_a, Γ_b, Γ_U ≤ Γ`). -/
@@ -1088,22 +1105,12 @@ theorem leaf_final_hNEAR :
       (1 + finiteDepthConstant κ q Nd) * (Kb + 2) ^ eq') *
         ((2 + Real.log (Kb + 2)) ^ 6 * Real.exp X ^ Cl)) / Real.sqrt P *
           R := by
-    have! h1 := div_le_div_of_nonneg_right hQkC hP0
-    have! h2 := mul_le_mul_of_nonneg_right h1 hR0
-    have! h3 : 6 * (64 * ZT) ≤ 384 * (655360000 * ((nbCM κ hq2 hq3 + nbCUM κ hq2 hq3) *
-        (1 + finiteDepthConstant κ q Nd) * ((S.K : ℝ) + 2) ^ eq') *
-          ((2 + Real.log ((S.K : ℝ) + 2)) ^ 6 * Qk) / Real.sqrt P *
-            R) := by linarith only [hZ]
-    refine h3.trans ?_
-    have! this : 384 * (655360000 * ((nbCM κ hq2 hq3 + nbCUM κ hq2 hq3) *
-        (1 + finiteDepthConstant κ q Nd) * ((S.K : ℝ) + 2) ^ eq') *
-          ((2 + Real.log ((S.K : ℝ) + 2)) ^ 6 * Qk) / Real.sqrt P *
-            R) ≤ 384 * (655360000 * cQ * ((nbCM κ hq2 hq3 +
-              nbCUM κ hq2 hq3) * (1 + finiteDepthConstant κ q Nd) * (Kb + 2) ^ eq') *
-                ((2 + Real.log (Kb + 2)) ^ 6 * Real.exp X ^ Cl) / Real.sqrt P *
-                  R) := by linarith only [h2]
-    refine this.trans (le_of_eq ?_)
-    ring
+    clear_value ZT
+    have hQk_bound := mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hQkC hP0) hR0
+    calc 6 * (64 * ZT) = 384 * ZT := by ring
+      _ ≤ _ := by
+        rw [mul_div_assoc, mul_assoc (384 : ℝ)]
+        exact mul_le_mul_of_nonneg_left (hZ.trans hQk_bound) (by norm_num)
   have! hfin2 : 384 * (655360000 * cQ * ((nbCM κ hq2 hq3 + nbCUM κ hq2 hq3) *
       (1 + finiteDepthConstant κ q Nd) * (Kb + 2) ^ eq') *
         ((2 + Real.log (Kb + 2)) ^ 6 * Real.exp X ^ Cl)) / Real.sqrt P *

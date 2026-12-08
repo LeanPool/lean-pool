@@ -71,6 +71,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/C145                      https://github.com/VanGogh7777/c145-lean
   LeanPool/C149                      https://github.com/VanGogh7777/c149-lean
   LeanPool/C173                      https://github.com/VanGogh7777/c173-lean
+  LeanPool/C179Clock                 https://github.com/VanGogh7777/c179-lean
   LeanPool/C180ProjectedJet          https://github.com/VanGogh7777/c180-lean
   LeanPool/C182DirectionalRank       https://github.com/VanGogh7777/c182-lean
   LeanPool/C183ConditionedIsing      https://github.com/VanGogh7777/c183-lean
@@ -119,9 +120,11 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/CryptidsGoldbach          https://github.com/google-deepmind/cryptids
   LeanPool/Cutfast                   https://github.com/djalilchafai/cutoff-fastdiff
   LeanPool/CutoffRigidity            https://github.com/djalilchafai/cutoff-rigidity-diffusions
+  LeanPool/CyclicCompressionKMS      https://github.com/VanGogh7777/c126-lean
   LeanPool/DFT                       https://github.com/hyllios/lean_dft
   LeanPool/Dart                      https://github.com/vlad902/dart-lean
   LeanPool/DavisKahan                https://github.com/aiq-kitware/aiq-davis-kahan-1970-rotation-eigenvectgors-perturbation-formalization
+  LeanPool/DeBruijnNewman            https://github.com/sebastiaoabreu/debruijn-newman-lean
   LeanPool/DeciSigma1                https://github.com/noti0na1/deci-sigma1
   LeanPool/DehnInvariant             https://github.com/DICTOR-Master/dehn-canon-lean
   LeanPool/DemazureOperatorsLean     https://github.com/bolito2/DemazureOperatorsLean
@@ -179,6 +182,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/ExtriangulatedRealization https://github.com/haruhisa-enomoto/extriangulated-triangulated-embedding
   LeanPool/FBLOrderContinuity        https://github.com/pedrotradacete/FBLOrderContinuousLH
   LeanPool/FLTEichlerShimura         https://github.com/loefflerd/KN-scratch
+  LeanPool/FPPLimitShape             https://github.com/nitromannitol/FPP-Geodesics
   LeanPool/FastDynamo                https://github.com/lukasniebel/fast_dynamo_lean
   LeanPool/Feige                     https://github.com/pengzhang91/Feige
   LeanPool/Fekete                    https://github.com/Egly443/lean-fekete
@@ -189,8 +193,10 @@ Apache License, Version 2.0, and are redistributed here under the same license.
                                      https://github.com/chenson2018/finite-integral-ra
   LeanPool/FiniteRamsey              https://github.com/Egly443/lean-ramsey
   LeanPool/FiniteRingFermionSupport  https://github.com/VanGogh7777/c174-lean
+  LeanPool/FiniteStateNormality      https://github.com/xiangyazi24/finite-state-randomness-public
   LeanPool/FiniteStrictKMSLocality   https://github.com/VanGogh7777/c113-lean
   LeanPool/FiveEighthsTheorem        https://github.com/ldct/lean-monorepo
+  LeanPool/FixedTargetFourierLimits  https://github.com/VanGogh7777/c153-lean
   LeanPool/Flean                     https://github.com/josephmckinsey/flean
   LeanPool/FltRegular                https://github.com/leanprover-community/flt-regular
   LeanPool/FoZfc                     https://github.com/ishiut/fo_zfc
@@ -268,6 +274,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Kurosh                    https://github.com/Arthur742Ramos/KuroshSubgroupTheorem
   LeanPool/LCAnalysis                https://github.com/glaroton/LCAnalysis
   LeanPool/LanguageGeneration        https://github.com/xiaoyulics/language-generation-characterization
+  LeanPool/LargePrimeGaps            https://github.com/razeghi71/large-prime-gaps
   LeanPool/LatinQuarter              https://github.com/RichardBean/latin-quarter-lean
   LeanPool/Lean4GlCoalgebras         https://github.com/mgignoux/lean4-gl-coalgebras
   LeanPool/LeanBooleanfun            https://github.com/roos-j/lean-booleanfun
@@ -406,6 +413,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/RupertMinimality          https://github.com/tom7/noperts
   LeanPool/SNumbers                  https://github.com/mario-ullrich/lean-snumbers
   LeanPool/Sabidussi                 https://github.com/gexahedron/sabidussi-lean
+  LeanPool/SandierSerfaty            https://github.com/scottnarmstrong/TriangularMinimality
   LeanPool/SardMoreira               https://github.com/urkud/SardMoreira
   LeanPool/Schoenflies               https://github.com/alonamaloh/schoenflies-lean
   LeanPool/ScottMeasurement          https://github.com/catskillsresearch/scott1964
@@ -503,6 +511,7 @@ MIT permission notice that follows them.
   LeanPool/CoboundaryK3              https://github.com/dicipler-pixel/coboundary-k3-lean
   LeanPool/Collatz                   https://github.com/visvirial/collatz-conjecture-lean
   LeanPool/CommonNeighbourConjecture https://github.com/alunik/common-neighbour-conjecture
+  LeanPool/ComplexityBarriers        https://github.com/chainsyncstore/lean4-complexity-adjudicator
   LeanPool/ConwaySoifer              https://github.com/AnanasClassic/conway-soifer-n3-lean
   LeanPool/CutAndProject             https://github.com/dkunert/cut-and-project
       Copyright (c) 2026 Dirk Kunert
@@ -764,6 +773,17 @@ the original authors.
           commit 77882c437ca1dfefab3b27fa00f1d29788100311), Epoch AI, MIT License.
           The Lean proofs were produced by a pre-release version of GPT-6 Astra
           (OpenAI) running in that benchmark.
+
+  LeanPool/FPPLimitShape             https://github.com/nitromannitol/FPP-Geodesics
+      PercolationContinuity -- Lean 4 / Mathlib formalisation of theta(p_c) = 0 for bond percolation on Z^d, d >= 2
+      (the `percolation/` project of https://github.com/anthropics/formal-math)
+      Copyright 2026 Anthropic, PBC
+
+      This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+      Responsible author and maintainer: Justin Leder. The Lean sources in this repository were written by an
+      AI system (Anthropic's Claude models) working autonomously under his direction. See README.md,
+      "Provenance and review status".
 
   LeanPool/FormalLearningTheory      https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
       The upstream LICENSE appends a citation request. The original author asks

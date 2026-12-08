@@ -1608,7 +1608,8 @@ private theorem capBoundaryHeight_eq_affineValue {Θ : AngleSet}
       (Θ.directions.sup' Θ.nonempty fun t ↦
         min (affineValue (capBAffine K t) x) (affineValue (capDAffine K t) x)))
   · refine ⟨(0, 0), by simp [capAffinePieces], ?_⟩
-    simpa [capBoundaryHeight, affineValue] using hzero
+    rw [capBoundaryHeight, hzero]
+    simp only [affineValue, zero_mul, zero_add]
   · obtain hfan | hsup := max_choice (affineValue (fanAffine Θ.angle) x)
       (Θ.directions.sup' Θ.nonempty fun t ↦
         min (affineValue (capBAffine K t) x) (affineValue (capDAffine K t) x))
@@ -3092,15 +3093,22 @@ private theorem evalZ_stage1_sound {z : SI} {x : ℝ}
     (contains_mul (contains_imul 2 ha2) hsin)) (contains_ratI (a := -1) (b := 1) (by norm_num))
   have hx := contains_add (contains_sub (contains_mul hcos hf) (contains_mul hsin hg)) hk11
   have hy := contains_add (contains_add (contains_mul hsin hf) (contains_mul hcos hg)) hk12
-  refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy,
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hal hsin)),
-    contains_of_eq_real ?_ (contains_add hy (contains_mul hal hcos)),
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hbe hcos)),
-    contains_of_eq_real ?_ (contains_sub hy (contains_mul hbe hsin))⟩ <;>
-  · simp only [gerverBranchPath, gerverBranchAlphaBeta, GerverSofa.Romik.path1,
-      GerverSofa.Romik.alphaBeta1, GerverSofa.Romik.addK, GerverSofa.Romik.rot]
+  have path : SI.Contains (evalZ 1 z 0).1 (gerverBranchPath 1 x).1 ∧
+      SI.Contains (evalZ 1 z 0).2 (gerverBranchPath 1 x).2 := by
+    refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy⟩ <;>
+      simp only [gerverBranchPath, GerverSofa.Romik.path1, GerverSofa.Romik.addK,
+        GerverSofa.Romik.rot] <;> push_cast <;> ring
+  have alpha := contains_of_eq_real (b := (gerverBranchAlphaBeta 1 x).1) (h := hal) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta1]
     push_cast
-    ring
+    ring)
+  have beta := contains_of_eq_real (b := (gerverBranchAlphaBeta 1 x).2) (h := hbe) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta1]
+    push_cast
+    ring)
+  exact ⟨path.1, path.2, contains_sub path.1 (contains_mul alpha hsin),
+    contains_add path.2 (contains_mul alpha hcos), contains_sub path.1 (contains_mul beta hcos),
+    contains_sub path.2 (contains_mul beta hsin)⟩
 
 open SI in
 /-- Stage-2 interval soundness of the phase map and of the two velocity offsets. -/
@@ -3128,15 +3136,22 @@ private theorem evalZ_stage2_sound {z : SI} {x : ℝ} (hz : SI.Contains z x)
   have hbe := contains_add hf (contains_ratI (a := 1) (b := 2) (by norm_num))
   have hx := contains_add (contains_sub (contains_mul hcos hf) (contains_mul hsin hg)) hk21
   have hy := contains_add (contains_add (contains_mul hsin hf) (contains_mul hcos hg)) hk22
-  refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy,
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hal hsin)),
-    contains_of_eq_real ?_ (contains_add hy (contains_mul hal hcos)),
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hbe hcos)),
-    contains_of_eq_real ?_ (contains_sub hy (contains_mul hbe hsin))⟩ <;>
-  · simp only [gerverBranchPath, gerverBranchAlphaBeta, GerverSofa.Romik.path2,
-      GerverSofa.Romik.alphaBeta2, GerverSofa.Romik.addK, GerverSofa.Romik.rot]
+  have path : SI.Contains (evalZ 2 z 0).1 (gerverBranchPath 2 x).1 ∧
+      SI.Contains (evalZ 2 z 0).2 (gerverBranchPath 2 x).2 := by
+    refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy⟩ <;>
+      simp only [gerverBranchPath, GerverSofa.Romik.path2, GerverSofa.Romik.addK,
+        GerverSofa.Romik.rot] <;> push_cast <;> ring
+  have alpha := contains_of_eq_real (b := (gerverBranchAlphaBeta 2 x).1) (h := hal) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta2]
     push_cast
-    ring
+    ring)
+  have beta := contains_of_eq_real (b := (gerverBranchAlphaBeta 2 x).2) (h := hbe) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta2]
+    push_cast
+    ring)
+  exact ⟨path.1, path.2, contains_sub path.1 (contains_mul alpha hsin),
+    contains_add path.2 (contains_mul alpha hcos), contains_sub path.1 (contains_mul beta hcos),
+    contains_sub path.2 (contains_mul beta hsin)⟩
 
 open SI in
 /-- Stage-3 interval soundness of the phase map and of the two velocity offsets. -/
@@ -3160,14 +3175,20 @@ private theorem evalZ_stage3_sound {z : SI} {x : ℝ} (hz : SI.Contains z x)
   have hbe := contains_add (contains_ratI (a := 1) (b := 1) (by norm_num)) hf
   have hx := contains_add (contains_sub (contains_mul hcos hf) (contains_mul hsin hg)) hk31
   have hy := contains_add (contains_add (contains_mul hsin hf) (contains_mul hcos hg)) hk32
-  refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy,
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hal hsin)),
-    contains_of_eq_real ?_ (contains_add hy (contains_mul hal hcos)),
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hbe hcos)),
-    contains_of_eq_real ?_ (contains_sub hy (contains_mul hbe hsin))⟩ <;>
-    simp only [gerverBranchPath, gerverBranchAlphaBeta, GerverSofa.Romik.path3,
-      GerverSofa.Romik.alphaBeta3, GerverSofa.Romik.addK, GerverSofa.Romik.rot] <;>
-    push_cast <;> ring
+  have path : SI.Contains (evalZ 3 z 0).1 (gerverBranchPath 3 x).1 ∧
+      SI.Contains (evalZ 3 z 0).2 (gerverBranchPath 3 x).2 := by
+    exact ⟨hx, hy⟩
+  have alpha := contains_of_eq_real (b := (gerverBranchAlphaBeta 3 x).1) (h := hal) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta3]
+    push_cast
+    ring)
+  have beta := contains_of_eq_real (b := (gerverBranchAlphaBeta 3 x).2) (h := hbe) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta3]
+    push_cast
+    ring)
+  exact ⟨path.1, path.2, contains_sub path.1 (contains_mul alpha hsin),
+    contains_add path.2 (contains_mul alpha hcos), contains_sub path.1 (contains_mul beta hcos),
+    contains_sub path.2 (contains_mul beta hsin)⟩
 
 open SI in
 /-- Stage-4 interval soundness of the phase map and of the two velocity offsets. -/
@@ -3196,15 +3217,22 @@ private theorem evalZ_stage4_sound {z : SI} {x : ℝ} (hz : SI.Contains z x)
     (contains_ratI (a := -1) (b := 1) (by norm_num))) (contains_neg hz)
   have hx := contains_add (contains_sub (contains_mul hcos hf) (contains_mul hsin hg)) hk41
   have hy := contains_add (contains_add (contains_mul hsin hf) (contains_mul hcos hg)) hk42
-  refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy,
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hal hsin)),
-    contains_of_eq_real ?_ (contains_add hy (contains_mul hal hcos)),
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hbe hcos)),
-    contains_of_eq_real ?_ (contains_sub hy (contains_mul hbe hsin))⟩ <;>
-  · simp only [gerverBranchPath, gerverBranchAlphaBeta, GerverSofa.Romik.path4,
-      GerverSofa.Romik.alphaBeta4, GerverSofa.Romik.addK, GerverSofa.Romik.rot]
+  have path : SI.Contains (evalZ 4 z 0).1 (gerverBranchPath 4 x).1 ∧
+      SI.Contains (evalZ 4 z 0).2 (gerverBranchPath 4 x).2 := by
+    refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy⟩ <;>
+      simp only [gerverBranchPath, GerverSofa.Romik.path4, GerverSofa.Romik.addK,
+        GerverSofa.Romik.rot] <;> push_cast <;> ring
+  have alpha := contains_of_eq_real (b := (gerverBranchAlphaBeta 4 x).1) (h := hal) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta4]
     push_cast
-    ring
+    ring)
+  have beta := contains_of_eq_real (b := (gerverBranchAlphaBeta 4 x).2) (h := hbe) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta4]
+    push_cast
+    ring)
+  exact ⟨path.1, path.2, contains_sub path.1 (contains_mul alpha hsin),
+    contains_add path.2 (contains_mul alpha hcos), contains_sub path.1 (contains_mul beta hcos),
+    contains_sub path.2 (contains_mul beta hsin)⟩
 
 open SI in
 /-- Stage-5 interval soundness of the phase map and of the two velocity offsets. -/
@@ -3233,15 +3261,22 @@ private theorem evalZ_stage5_sound {z : SI} {x : ℝ}
     (contains_mul (contains_imul 2 he2) hsin)) (contains_ratI (a := -1) (b := 2) (by norm_num))
   have hx := contains_add (contains_sub (contains_mul hcos hf) (contains_mul hsin hg)) hk51
   have hy := contains_add (contains_add (contains_mul hsin hf) (contains_mul hcos hg)) hk52
-  refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy,
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hal hsin)),
-    contains_of_eq_real ?_ (contains_add hy (contains_mul hal hcos)),
-    contains_of_eq_real ?_ (contains_sub hx (contains_mul hbe hcos)),
-    contains_of_eq_real ?_ (contains_sub hy (contains_mul hbe hsin))⟩ <;>
-  · simp only [gerverBranchPath, gerverBranchAlphaBeta, GerverSofa.Romik.path5,
-      GerverSofa.Romik.alphaBeta5, GerverSofa.Romik.addK, GerverSofa.Romik.rot]
+  have path : SI.Contains (evalZ 5 z 0).1 (gerverBranchPath 5 x).1 ∧
+      SI.Contains (evalZ 5 z 0).2 (gerverBranchPath 5 x).2 := by
+    refine ⟨contains_of_eq_real ?_ hx, contains_of_eq_real ?_ hy⟩ <;>
+      simp only [gerverBranchPath, GerverSofa.Romik.path5, GerverSofa.Romik.addK,
+        GerverSofa.Romik.rot] <;> push_cast <;> ring
+  have alpha := contains_of_eq_real (b := (gerverBranchAlphaBeta 5 x).1) (h := hal) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta5]
     push_cast
-    ring
+    ring)
+  have beta := contains_of_eq_real (b := (gerverBranchAlphaBeta 5 x).2) (h := hbe) (by
+    simp only [gerverBranchAlphaBeta, GerverSofa.Romik.alphaBeta5]
+    push_cast
+    ring)
+  exact ⟨path.1, path.2, contains_sub path.1 (contains_mul alpha hsin),
+    contains_add path.2 (contains_mul alpha hcos), contains_sub path.1 (contains_mul beta hcos),
+    contains_sub path.2 (contains_mul beta hsin)⟩
 
 /-- Per-stage soundness of the phase-map evaluation, i.e. of the `kind = 0` output.
 Pure interval arithmetic against `GerverSofa.Romik.path1 … path5`: five cases, each a chain

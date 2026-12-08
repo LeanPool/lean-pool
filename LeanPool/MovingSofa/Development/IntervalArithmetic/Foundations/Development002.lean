@@ -5113,6 +5113,46 @@ def preconditionedJacobian {n : Nat} (Y : Matrix (Fin n) (Fin n) ℚ)
     (J : Matrix (Fin n) (Fin n) IntervalRat) : Matrix (Fin n) (Fin n) IntervalRat :=
   fun i j => IntervalRat.sub (intervalIdentity i j) (ratMulInterval Y J i j)
 
+namespace SparseRowReplay
+
+/-- Whether a coefficient and its interval can contribute a nonzero product. -/
+def contributes (q : ℚ) (J : IntervalRat) : Bool :=
+  !(q == 0) && !((J.lo == 0) && (J.hi == 0))
+
+private theorem scale_of_excluded (q : ℚ) (J : IntervalRat) (excluded : ¬ contributes q J) :
+    J.scale q = 0 := by
+  change J.scale q = IntervalRat.singleton 0
+  by_cases coefficient : q = 0
+  · subst q
+    cases J
+    simp [IntervalRat.scale, IntervalRat.singleton]
+  by_cases endpoints : J.lo = 0 ∧ J.hi = 0
+  · rcases J with ⟨lo, hi, ordered⟩
+    rcases endpoints with ⟨rfl, rfl⟩
+    unfold IntervalRat.scale IntervalRat.singleton
+    split <;> simp only [mul_zero]
+  · apply False.elim (excluded _)
+    simpa [contributes, coefficient] using not_and_or.mp endpoints
+
+/-- The preconditioned Jacobian with identically zero summands omitted. -/
+def preconditioned {n : ℕ} (Y : Matrix (Fin n) (Fin n) ℚ)
+    (J : Matrix (Fin n) (Fin n) IntervalRat) (i j : Fin n) : IntervalRat :=
+  (intervalIdentity i j).sub (∑ k ∈ Finset.univ.filter (fun k => contributes (Y i k) (J k j)),
+    (J k j).scale (Y i k))
+
+/-- Removing zero summands retains the exact rational interval matrix. -/
+theorem preconditioned_eq {n : ℕ} (Y : Matrix (Fin n) (Fin n) ℚ)
+    (J : Matrix (Fin n) (Fin n) IntervalRat) :
+    preconditioned Y J = preconditionedJacobian Y J := by
+  funext i j
+  unfold preconditioned preconditionedJacobian ratMulInterval
+  apply congrArg (IntervalRat.sub (intervalIdentity i j))
+  apply Finset.sum_subset (Finset.filter_subset _ _)
+  intro k available excluded
+  exact scale_of_excluded _ _ fun present => excluded (Finset.mem_filter.mpr ⟨available, present⟩)
+
+end SparseRowReplay
+
 theorem mem_interval_sum {ι : Type*} (s : Finset ι)
     (x : ι → ℝ) (I : ι → IntervalRat) (h : ∀ i ∈ s, x i ∈ I i) :
     (∑ i ∈ s, x i) ∈ ∑ i ∈ s, I i := by

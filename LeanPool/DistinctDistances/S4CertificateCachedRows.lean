@@ -107,6 +107,15 @@ private theorem listMap_to_map {α β : Type} (map : α → β) (entries : List 
   | nil => rfl
   | cons entry entries ih => exact congrArg (List.cons (map entry)) ih
 
+/-- A projection compatible with the merge can be applied to each input of the balanced fold. -/
+theorem map_balFold_listMap {α β γ : Type} (combine : β → β → β) (merge : γ → γ → γ)
+    (project : β → γ) (preserves : ∀ a b, project (combine a b) = merge (project a) (project b))
+    (empty : β) (rounds : Nat) (value : α → β) (entries : List α) :
+    project (balFold combine empty rounds (listMap value entries)) =
+      balFold merge (project empty) rounds (listMap (project ∘ value) entries) := by
+  rw [map_balFold _ _ _ preserves]
+  simp only [listMap_to_map, List.map_map]
+
 private theorem scale_packEntries (width length depth weight : Nat) (entries : List (Nat × Nat)) :
     (packEntries width length depth 1 entries).scale weight =
       packEntries width length depth weight entries := by
@@ -220,6 +229,14 @@ private theorem rowIndicesChecked_of_summary {row : Option Row} {summary : Packe
   exact Bool.and_eq_true_iff.mpr
     ⟨List.all_eq_true.mpr fun entry membership ↦ Nat.blt_eq.mpr (positive entry membership),
      List.all_eq_true.mpr fun entry membership ↦ Nat.blt_eq.mpr (negative entry membership)⟩
+
+/-- A checked unit-weight summary below the invalid-index cost threshold can be rescaled. -/
+theorem scaleWeight_eq_replaySummary_of_cost_lt {row : Option Row} {summary : PackedSummary}
+    (checked : replaySummary 256 params.box (fun _ : Unit ↦ row) (.leaf 1 ()) = summary)
+    (cost : summary.cost < 2 ^ 256) (weight : Nat) :
+    summary.scaleWeight weight =
+      replaySummary 256 params.box (fun _ : Unit ↦ row) (.leaf weight ()) :=
+  rescaleUnchangedRow checked (rowIndicesChecked_of_summary checked cost) weight
 
 private theorem momentIndices :
     rowIndicesChecked (buildIntWithSharedDenominator params 0 0 .mlo) = true := by

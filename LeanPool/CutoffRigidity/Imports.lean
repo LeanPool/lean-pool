@@ -75,6 +75,8 @@ public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientLimit
 public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestFunctions
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
+public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakEquation
+public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakGradient
 public import LeanPool.CutoffRigidity.Friedrichs.ContinuousRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionDynkin

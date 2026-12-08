@@ -1,0 +1,117 @@
+slug: number-theory-toolkit
+title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
+summary: Formalizes results used in the Lean development of Euler's papers. For d > 0 and k ≥ 2,
+  k σ(d) < σ(dk), so the abundancy index σ(n)/n increases strictly along proper multiples.
+  A number n coprime to σ(n) is the only number with index σ(n)/n, and no number has index
+  m/n in lowest terms when m < σ(n). For an odd prime p = 2n + 1, the Legendre symbol (3/p)
+  is (−1)^n (p/3), with value 1 when p ≡ ±1 (mod 12) and −1 when p ≡ ±5 (mod 12).
+  The supporting congruence API expresses Tau Ceti's compatibility criterion as divisibility
+  by the gcd. Every m ≥ 2 is uniquely n^e with n not a perfect power, and the sum
+  of 1/(m − 1) over perfect powers m is 1. Whenever the full reciprocal-power series converges,
+  its odd terms sum to (1 − 2^(−m)) times the full sum. The Euler-related results adapt
+  EulerArchivesProofs modules E026, E036, E041, E072 and E798. A nonnegative real number is
+  rational exactly when its digits in a base b ≥ 2 are eventually periodic. For squarefree n,
+  every residue a modulo n satisfies a^(k λ(n) + 1) = a, where λ is the Carmichael function.
+  For n ≠ 0 the identity with k = 1 characterizes squarefree n. For a Carmichael number n,
+  every residue a satisfies a^n = a.
+branch: number theory
+entry_module: LeanPool.NumberTheoryToolkit
+authors:
+- Michel Hua
+source:
+  url: https://github.com/Commutator-IO/EulerArchivesProofs
+  github_repo: Commutator-IO/EulerArchivesProofs
+  commit: e659750d1817ed857ca4d2ff2f6bc2acd6fe23d0
+  upstream_notice: |-
+    EulerArchivesProofs
+    Copyright 2026 Michel Hua. Licensed under the Apache License, Version 2.0.
+    Euler's works are in the public domain; the statements are those of the
+    transcriptions of the companion repository euler-project.
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
+- ArithmeticFunction.eq_of_mul_sigma_one_eq
+- legendreSym.at_three_eq_one
+- legendreSym.at_three_eq_neg_one
+- Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
+- Nat.hasSum_one_div_sub_one_isPerfectPower
+- hasSum_one_div_two_mul_add_one_pow
+- Real.exists_ratCast_eq_iff_digits_eventually_periodic
+- Squarefree.zmod_pow_mul_carmichael_add_one
+main_results:
+- declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
+  informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
+- declaration: ArithmeticFunction.mul_sigma_one_le_sigma_one_mul
+  informal: For all natural numbers d and k, k σ(d) ≤ σ(dk).
+- declaration: ArithmeticFunction.le_sigma_one
+  informal: Every natural number n satisfies n ≤ σ(n).
+- declaration: ArithmeticFunction.eq_of_mul_sigma_one_eq
+  informal: If n σ(b) = m b with b, n > 0, n coprime to m and σ(n) = m, then b = n.
+- declaration: ArithmeticFunction.mul_sigma_one_ne_of_lt
+  informal: If n > 0 is coprime to m and m < σ(n), then n σ(b) ≠ m b for every b > 0.
+- declaration: legendreSym.at_three
+  informal: Specializing Mathlib's quadratic reciprocity law at 3 gives (3/p) = (−1)^n (p/3)
+    for prime p = 2n + 1.
+- declaration: legendreSym.at_three_eq_one
+  informal: For a prime p = 2n + 1 with n ≡ 0 or 5 (mod 6), that is p ≡ ±1 (mod 12), (3/p) = 1.
+- declaration: legendreSym.at_three_eq_neg_one
+  informal: For a prime p = 2n + 1 with n ≡ 2 or 3 (mod 6), that is p ≡ ±5 (mod 12), (3/p) = −1.
+- declaration: Int.exists_modEq_and_modEq_iff_gcd_dvd
+  informal: This form of Tau Ceti's compatibility criterion states that over ℤ, some z
+    satisfies z ≡ p (mod a) and z ≡ q (mod b) exactly when gcd(a, b) divides p − q.
+- declaration: Int.forall_modEq_iff_modEq_finset_lcm
+  informal: Mathlib's finite-lcm divisibility criterion gives that z ≡ p modulo every d in a
+    finite set s of integers exactly when z ≡ p modulo the least common multiple of s.
+- declaration: Nat.exists_pow_eq_of_not_isPerfectPower
+  informal: Every m ≥ 2 is n^e with n ≥ 2 not a perfect power and e ≥ 1.
+- declaration: Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
+  informal: If n^e = n'^e' with n ≥ 2, n and n' not perfect powers and e, e' ≥ 1, then n = n'
+    and e = e'.
+- declaration: Nat.hasSum_one_div_sub_one_isPerfectPower
+  informal: The sum of 1/(m − 1) over the perfect powers m = a^b (a, b ≥ 2), each counted once,
+    is 1.
+- declaration: hasSum_one_div_two_mul_add_one_pow
+  informal: In a field with a topological ring structure, if the sum of 1/n^m over n is z,
+    then the sum of 1/(2k + 1)^m over k is z − z/2^m.
+- declaration: Nat.mul_div_mod_eq_mod_mul_div
+  informal: For natural numbers a, b, n, (a b / n) mod b = (a mod n) b / n, with integer division.
+- declaration: Real.digits_fract
+  informal: For x ≥ 0, the base-b digits of the fractional part of x are those of x.
+- declaration: Real.val_digits_natCast_div
+  informal: For a nonzero natural base b, a natural numerator r, a positive natural denominator s,
+    and a zero-based natural index n, the base-b digit of the real quotient r/s is
+    ((r bⁿ mod s) b) / s, using natural-number remainder and division.
+- declaration: Real.digits_ratCast_eventually_periodic
+  informal: The base-b digits of a nonnegative rational number are eventually periodic.
+- declaration: Real.exists_ratCast_eq_ofDigits_of_eventually_periodic
+  informal: For b > 1, the real number 0.d₀d₁d₂… in base b with an eventually periodic digit
+    sequence is rational.
+- declaration: Real.exists_ratCast_eq_iff_digits_eventually_periodic
+  informal: For b > 1 and x ≥ 0, x is rational if and only if its base-b digits are eventually
+    periodic.
+- declaration: Squarefree.zmod_pow_mul_carmichael_add_one
+  informal: If n is squarefree, then a^(k λ(n) + 1) = a for every a in ℤ/nℤ and every k, where λ
+    is the Carmichael function.
+- declaration: Nat.squarefree_of_forall_zmod_pow_add_one_eq
+  informal: If a^(m + 1) = a for every a in ℤ/nℤ and some m ≠ 0, then n is squarefree.
+- declaration: Nat.squarefree_iff_forall_zmod_pow_carmichael_add_one
+  informal: For n ≠ 0, n is squarefree if and only if a^(λ(n) + 1) = a for every a in ℤ/nℤ.
+- declaration: Nat.IsCarmichael.zmod_pow_eq_self
+  informal: A Carmichael number n satisfies a^n = a for every a in ℤ/nℤ, coprime to n or not.
+tags:
+- divisor-sums
+- legendre-symbol
+- chinese-remainder-theorem
+- perfect-powers
+- euler-products
+msc:
+- 11A25
+- 11A15
+- 11A07
+- 11N25
+- 11M06
+- 40A05
+- 11A63
+- 11A51
