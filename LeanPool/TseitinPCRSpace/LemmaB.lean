@@ -41,9 +41,13 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- A binary clause on two distinct edges forbidding the pattern `(a, b)`. -/
 structure PairClause (G : SimpleGraph V) where
+  /-- The first edge of the two-literal clause. -/
   e : Edge G
+  /-- The second edge of the two-literal clause. -/
   f : Edge G
+  /-- The assigned value on the first edge that makes its literal true. -/
   a : ZMod 2
+  /-- The assigned value on the second edge that makes its literal true. -/
   b : ZMod 2
   ne : e ≠ f
 deriving DecidableEq

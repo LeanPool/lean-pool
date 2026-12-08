@@ -30,6 +30,7 @@ namespace TseitinPCRSpace
 
 /-- A matroid rank function on finite subsets of `α`. -/
 structure RankFn (α : Type*) [DecidableEq α] where
+  /-- The rank of a finite subset of the ground type. -/
   r : Finset α → ℕ
   empty : r ∅ = 0
   mono : ∀ A B : Finset α, A ⊆ B → r A ≤ r B

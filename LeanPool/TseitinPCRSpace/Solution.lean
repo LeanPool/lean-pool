@@ -39,7 +39,7 @@ show that they agree with `BalancedTerminalCut` and `connectivityExpansion` of
 
 namespace TseitinPCRSpace
 
-theorem balancedTerminalCut_iff {V : Type*} [Finite V]
+theorem balancedTerminalCut_iff {V : Type*}
     (G : SimpleGraph V) (W : Finset V) (Y : Finset (Edge G)) :
     BalancedTerminalCut G W Y ↔ IsBalancedCut G W Y :=
   Iff.rfl

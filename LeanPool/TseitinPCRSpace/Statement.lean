@@ -101,8 +101,11 @@ def IsCellUnion (M : Finset (Monomial G)) (S : Set (Assignment G)) : Prop :=
 /-- A semantic refutation of `Ts(G, χ)` whose sets are unions of cells of
 dictionaries of at most `s` monomials. -/
 structure SemanticRefutation (χ : V → ZMod 2) (s : ℕ) where
+  /-- The index of the final configuration. -/
   len : ℕ
+  /-- The Boolean assignments surviving at each step. -/
   S : ℕ → Set (Assignment G)
+  /-- The monomials whose truth values partition each configuration into cells. -/
   dict : ℕ → Finset (Monomial G)
   start : S 0 = Set.univ
   finish : S len = ∅
@@ -167,7 +170,9 @@ def monomialSpace (C : Finset (Poly G F)) : ℕ :=
 
 /-- A PCR refutation from the axioms `Ax` in monomial space at most `s`. -/
 structure PCRRefutation (Ax : Set (Poly G F)) (s : ℕ) where
+  /-- The index of the final configuration. -/
   len : ℕ
+  /-- The polynomials in memory at each step. -/
   C : ℕ → Finset (Poly G F)
   start : C 0 = ∅
   finish : (1 : Poly G F) ∈ C len
