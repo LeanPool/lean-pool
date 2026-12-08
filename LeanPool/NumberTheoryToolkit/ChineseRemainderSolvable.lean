@@ -9,6 +9,7 @@ public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.Data.Int.GCD
 public import Mathlib.Data.Int.ModEq
 public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
 
 /-!
 # Solvability of two simultaneous congruences

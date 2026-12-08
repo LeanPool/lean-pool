@@ -46,7 +46,7 @@ theorem isPerfectPower_pow {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) : IsPerfect
 
 theorem IsPerfectPower.two_le {m : ℕ} (h : IsPerfectPower m) : 2 ≤ m := by
   obtain ⟨a, b, ha, hb, rfl⟩ := h
-  exact ha.trans (le_self_pow (by omega) (by omega))
+  exact ha.trans (Nat.le_self_pow (by omega) _)
 
 theorem exists_pow_eq_of_not_isPerfectPower (m : ℕ) (hm : 2 ≤ m) :
     ∃ n e, 2 ≤ n ∧ ¬IsPerfectPower n ∧ 1 ≤ e ∧ n ^ e = m := by
@@ -161,7 +161,7 @@ private theorem pairMap_surjective : Function.Surjective pairMap := by
     subst this
     rw [pow_one] at hnt
     exact hnp (by rw [hnt]; exact hm)
-  have hnk : 2 ≤ n ^ (k + 1) := hn.trans (le_self_pow (by omega) (by omega))
+  have hnk : 2 ≤ n ^ (k + 1) := hn.trans (Nat.le_self_pow (by omega) _)
   refine ⟨(n ^ (k + 1) - 2, t - 2), ?_⟩
   obtain ⟨hr, hp, he, hpow⟩ := rootOf_spec (n ^ (k + 1) - 2)
   rw [Nat.sub_add_cancel hnk] at hpow

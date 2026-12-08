@@ -60,7 +60,7 @@ theorem tendsto_prod_primesBelow_div_sub_one_atTop :
     have h := (hasSum_subtype_iff_indicator (f := fun m : ℕ ↦ 1 / (m : ℝ))).mp
       (hasSum_one_div_smoothNumbers (N + 1))
     have hle := sum_le_hasSum (range (N + 1))
-      (fun i _ ↦ Set.indicator_nonneg (fun m _ ↦ one_div_nonneg.mpr (Nat.cast_nonneg m)) i) h
+      (fun i _ ↦ by simp only [Set.indicator_apply]; split_ifs <;> positivity) h
     rw [sum_range_succ'] at hle
     have h0 : ((N + 1).smoothNumbers).indicator (fun m : ℕ ↦ 1 / (m : ℝ)) 0 = 0 := by
       simp [Set.indicator_apply]
