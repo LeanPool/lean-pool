@@ -356,7 +356,7 @@ private theorem supportedThomProductClass_pullback
     refine (eq_of_heq (hv z.val _)).trans ?_
     refine hraw.trans ?_
     have hc := congrArg (B.boundary.linearEquiv zb) (eq_of_heq (hu z.val w)).symm
-    have hp := RelativeTriple.pullback_apply B.boundary q
+    have hp := B.pullback_apply q hq
       ⟨z.val, fun hz ↦ z.property (hB hz)⟩ (u.linearEquiv z.val w)
     exact hc.trans hp.symm
 
@@ -663,7 +663,7 @@ private theorem supportedThomTriple_class_iso (ht : ContinuousHermitianMetric E)
     exact ⟨hz.1, (e.linearEquiv z.proj).symm.map_eq_zero_iff.mp hz.2⟩
   clear_value A B
   -- The original boundary maps form a commuting square off this same compact zero section.
-  apply CompactSupportTriple.compactSupportClass_eq_of_boundary_square
+  apply CompactSupportTriple.compactSupportClass_eq_of_boundary_restrictions
     (A.pullback q hq) B u v K hK ha (Set.Subset.refl _)
   intro z w
   let za : (A.controlᶜ : Set (TotalSpace Unit E)) :=
@@ -676,12 +676,9 @@ private theorem supportedThomTriple_class_iso (ht : ContinuousHermitianMetric E)
     (a.datum.inverse.cutoffLinearMap ρ z.val.proj)
     ((e.linearEquiv z.val.proj).symm z.val.snd)) w
   simp only [LinearEquiv.apply_symm_apply] at hsymbol
-  have hl := (A.pullback q hq).enlarge_apply K hK ha z w
-  have hp := RelativeTriple.pullback_apply A.boundary q
+  have hp := A.pullback_apply q hq
     ⟨z.val, fun hz ↦ z.property (ha hz)⟩ w
-  have hleft := hl.trans (hp.trans (hAvalue za w))
-  have hright (w' : SF z.val.proj) :=
-    (B.enlarge_apply K hK (Set.Subset.refl _) z w').trans (hBvalue zb w')
+  have hleft := hp.trans (hAvalue za w)
   refine (congrArg (v.linearEquiv z.val) hleft).trans ?_
   refine (hv z.val _).trans ?_
   refine hsymbol.trans ?_
@@ -689,7 +686,7 @@ private theorem supportedThomTriple_class_iso (ht : ContinuousHermitianMetric E)
     thomTensorSymbol (a.datum.cutoffLinearMap ρ z.val.proj)
       (a.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd
   refine (congrArg symbol (hu z.val w).symm).trans ?_
-  exact (hright (u.linearEquiv z.val w)).symm
+  exact (hBvalue zb (u.linearEquiv z.val w)).symm
 
 private theorem supportedThomHom_iso_on_class (ht : ContinuousHermitianMetric E)
     (hF : ContinuousHermitianMetric F) (e : Iso E F)

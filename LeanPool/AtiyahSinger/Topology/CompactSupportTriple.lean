@@ -190,6 +190,14 @@ def CompactSupportTriple.pullback (a : CompactSupportTriple E F)
   isCompact_control := hf.isCompact_preimage a.isCompact_control
   boundary := a.boundary.pullback f
 
+/-- The boundary of a proper pullback evaluates using the original boundary map. -/
+theorem CompactSupportTriple.pullback_apply (a : CompactSupportTriple E F)
+    (f : C(Y, X)) (hf : IsProperMap f)
+    (y : ((a.pullback f hf).controlᶜ : Set Y)) (v : E (f y)) :
+    (a.pullback f hf).boundary.linearEquiv y v =
+      a.boundary.linearEquiv ⟨f y, y.property⟩ v :=
+  RelativeTriple.pullback_apply a.boundary f y v
+
 /-- Proper pullback preserves uniformly controlled boundary homotopies. -/
 theorem CompactSupportTriple.Homotopic.pullback {a b : CompactSupportTriple E F}
     (h : a.Homotopic b) (f : C(Y, X)) (hf : IsProperMap f) :
