@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Riemann's xi function and the de Bruijn–Newman heat deformation
+  description: Develops an entire family of cosine transforms with a rapidly decaying
+    Jacobi theta kernel. Riemann's identity identifies the time-zero transform with
+    the completed xi function under the change of variable s = (1 + iz)/2, with normalization
+    1/8. The Riemann hypothesis is equivalent to real-rootedness at time zero. The
+    set of real times at which the deformation has only real zeros is closed. The
+    development also proves that a locally uniform real-rooted polynomial approximation
+    at time zero suffices for real-rootedness at nonnegative time.
+  authors:
+  - Sebastião de Abreu Cavalcante
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11M26
+  - 30D15
+sources:
+- title: The de Bruijn–Newman constant in Lean
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.24901189
+related_formalizations:
+- name: sebastiaoabreu/debruijn-newman-lean
+  id: https://github.com/sebastiaoabreu/debruijn-newman-lean/tree/e3fef8a14be7eaaf42c9c0068633979184366f7a
+  relationship: adapts
+  note: 'Source revision recorded on import: e3fef8a14be7eaaf42c9c0068633979184366f7a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DBN.H_zero_eq_riemannXi
+  - declaration: DBN.riemannHypothesis_iff_onlyRealZeros_H_zero
+  - declaration: DBN.isClosed_onlyRealZeros_H
+  - declaration: DBN.deBruijn_of_isRealRootedLimit
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

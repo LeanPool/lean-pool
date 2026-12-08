@@ -27,6 +27,10 @@ status:
   sorry_in_definitions: 0
   main_results:
   - declaration: C179Clock.manuscript_headline
+  - declaration: C179Cover.c179_E3_original_prop8_canonical_host_area
+  - declaration: C179Cover.c179_E3_native_presented_cover_arrival_converse
+  - declaration: C179Cover.actual_canonical_area_two_sided_isometry
+  - declaration: C179Cover.actual_clock_then_pointed_geometry
 automation:
   methods:
   - method: other

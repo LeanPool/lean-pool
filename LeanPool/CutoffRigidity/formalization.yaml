@@ -100,6 +100,9 @@ status:
   - declaration: CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
   - declaration: CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
   - declaration: CutoffRigidity.Riemann.Diff.exists_gradient_limit
+  - declaration: CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+  - declaration: CutoffRigidity.Riemann.Diff.chart_weak_equation
+  - declaration: CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
 automation:
   methods:
   - method: other

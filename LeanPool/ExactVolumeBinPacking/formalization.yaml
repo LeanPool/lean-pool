@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Unbounded additive gaps in exact-volume three-item bin packing
+  description: Constructs bin-packing instances of total volume m with 3m labelled
+    items of sizes strictly between 1/4 and 1/2. The configuration linear program
+    has value m, but for any prescribed c there is an instance with no packing into
+    m+c bins. The construction converts the five-item gap to exact-volume triples
+    using fractional template rows, private tokens, and a matching-to-packing reduction.
+  authors:
+  - Kuber Mehta
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 90C27
+  - 05C65
+  - 68W25
+sources:
+- title: Unbounded additive gaps in exact-volume three-item bin packing (Lean 4)
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.24869188
+related_formalizations:
+- name: Kuberwastaken/exact-volume-bin-packing
+  id: https://github.com/Kuberwastaken/exact-volume-bin-packing/blob/80b84fcf70206821afbdde6ea0bb24b51c5619f5/PROOF.md
+  relationship: adapts
+  note: 'Source revision recorded on import: 80b84fcf70206821afbdde6ea0bb24b51c5619f5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ExactPacking.refute_conjecture_9_1
+  - declaration: ExactPacking.unbounded_deficit
+  - declaration: NormalizedPacking.unbounded_normalized_gap
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

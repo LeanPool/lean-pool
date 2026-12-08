@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Divisor sums, the Legendre symbol at 3, perfect powers and two series
+  description: Formalizes results used in the Lean development of Euler's papers.
+    For d > 0 and k ≥ 2, k σ(d) < σ(dk), so the abundancy index σ(n)/n increases strictly
+    along proper multiples. A number n coprime to σ(n) is the only number with index
+    σ(n)/n, and no number has index m/n in lowest terms when m < σ(n). For an odd
+    prime p = 2n + 1, the Legendre symbol (3/p) is (−1)^n (p/3), with value 1 when
+    p ≡ ±1 (mod 12) and −1 when p ≡ ±5 (mod 12). The supporting congruence API expresses
+    Tau Ceti's compatibility criterion as divisibility by the gcd. Every m ≥ 2 is
+    uniquely n^e with n not a perfect power, and the sum of 1/(m − 1) over perfect
+    powers m is 1. Whenever the full reciprocal-power series converges, its odd terms
+    sum to (1 − 2^(−m)) times the full sum. The Euler-related results adapt EulerArchivesProofs
+    modules E026, E036, E041, E072 and E798. A nonnegative real number is rational
+    exactly when its digits in a base b ≥ 2 are eventually periodic. For squarefree
+    n, every residue a modulo n satisfies a^(k λ(n) + 1) = a, where λ is the Carmichael
+    function. For n ≠ 0 the identity with k = 1 characterizes squarefree n. For a
+    Carmichael number n, every residue a satisfies a^n = a.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A25
+  - 11A15
+  - 11A07
+  - 11N25
+  - 11M06
+  - 40A05
+  - 11A63
+  - 11A51
+sources:
+- title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
+  id: https://github.com/Commutator-IO/EulerArchivesProofs
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Commutator-IO/EulerArchivesProofs
+  id: https://github.com/Commutator-IO/EulerArchivesProofs
+  relationship: adapts
+  note: 'Source revision recorded on import: e659750d1817ed857ca4d2ff2f6bc2acd6fe23d0.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
+  - declaration: ArithmeticFunction.eq_of_mul_sigma_one_eq
+  - declaration: legendreSym.at_three_eq_one
+  - declaration: legendreSym.at_three_eq_neg_one
+  - declaration: Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
+  - declaration: Nat.hasSum_one_div_sub_one_isPerfectPower
+  - declaration: hasSum_one_div_two_mul_add_one_pow
+  - declaration: Real.exists_ratCast_eq_iff_digits_eventually_periodic
+  - declaration: Squarefree.zmod_pow_mul_carmichael_add_one
+  - declaration: ArithmeticFunction.mul_sigma_one_le_sigma_one_mul
+  - declaration: ArithmeticFunction.le_sigma_one
+  - declaration: ArithmeticFunction.mul_sigma_one_ne_of_lt
+  - declaration: legendreSym.at_three
+  - declaration: Int.exists_modEq_and_modEq_iff_gcd_dvd
+  - declaration: Int.forall_modEq_iff_modEq_finset_lcm
+  - declaration: Nat.exists_pow_eq_of_not_isPerfectPower
+  - declaration: Nat.mul_div_mod_eq_mod_mul_div
+  - declaration: Real.digits_fract
+  - declaration: Real.val_digits_natCast_div
+  - declaration: Real.digits_ratCast_eventually_periodic
+  - declaration: Real.exists_ratCast_eq_ofDigits_of_eventually_periodic
+  - declaration: Nat.squarefree_of_forall_zmod_pow_add_one_eq
+  - declaration: Nat.squarefree_iff_forall_zmod_pow_carmichael_add_one
+  - declaration: Nat.IsCarmichael.zmod_pow_eq_self
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
