@@ -6,6 +6,7 @@ Authors: Adam McKenna
 module
 
 public import LeanPool.DistinctDistances.S4CertificateCase07Data
+import LeanPool.DistinctDistances.S4CertificateCachedRows
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
 
 /-!
@@ -40,17 +41,31 @@ private noncomputable def leftFirstSummary : PackedSummary :=
 private noncomputable def leftSecondSummary : PackedSummary :=
   s4_summary% 7, leftSecondRows
 
+private theorem leftFirstSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 7) (caseY.get 8)
+      leftFirstRows = leftFirstSummary := by
+  s4_check_equality
+
 private theorem leftFirstReplay :
     replaySummary 256 params.box
       (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
       leftFirstRows = leftFirstSummary := by
+  as_aux_lemma =>
+    exact replaySummary_eq_of_cached
+      (replaySummaryWithCachedRows_of_sharedEntries leftFirstSharedReplay)
+
+private theorem leftSecondSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 7) (caseY.get 8)
+      leftSecondRows = leftSecondSummary := by
   s4_check_equality
 
 private theorem leftSecondReplay :
     replaySummary 256 params.box
       (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
       leftSecondRows = leftSecondSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummary_eq_of_cached
+      (replaySummaryWithCachedRows_of_sharedEntries leftSecondSharedReplay)
 
 private theorem leftCombinedSummary :
     leftFirstSummary.combine leftSecondSummary = leftSummary := by
@@ -75,17 +90,56 @@ private noncomputable def rightFirstSummary : PackedSummary :=
 private noncomputable def rightSecondSummary : PackedSummary :=
   s4_summary% 7, rightSecondRows
 
+private theorem rightFirstSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 7) (caseY.get 8)
+      rightFirstRows = rightFirstSummary := by
+  s4_check_equality
+
 private theorem rightFirstReplay :
     replaySummary 256 params.box
       (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
       rightFirstRows = rightFirstSummary := by
+  as_aux_lemma =>
+    exact replaySummary_eq_of_cached
+      (replaySummaryWithCachedRows_of_sharedEntries rightFirstSharedReplay)
+
+-- Check the branch containing the long band rows in smaller pieces.
+private noncomputable def bandFirstRows : WTree Tag := s4_subtree% rightSecondRows 1 0
+
+private noncomputable def bandSecondRows : WTree Tag := s4_subtree% rightSecondRows 1 1
+
+private noncomputable def bandFirstSummary : PackedSummary := s4_summary% 7, bandFirstRows
+
+private noncomputable def bandSecondSummary : PackedSummary := s4_summary% 7, bandSecondRows
+
+private theorem bandFirstChecked :
+    replaySummaryWithSharedEntries (caseY.get 7) (caseY.get 8)
+      bandFirstRows = bandFirstSummary := by
   s4_check_equality
+
+private theorem bandSecondChecked :
+    replaySummaryWithSharedEntries (caseY.get 7) (caseY.get 8)
+      bandSecondRows = bandSecondSummary := by
+  s4_check_equality
+
+private theorem bandCombinedSummary :
+    bandFirstSummary.combine bandSecondSummary = rightSecondSummary := by
+  s4_check_equality
+
+private theorem rightSecondSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 7) (caseY.get 8)
+      rightSecondRows = rightSecondSummary := by
+  exact replaySummaryWithSharedEntries_of_children
+    (rfl : rightSecondRows = .node bandFirstRows bandSecondRows)
+    bandFirstChecked bandSecondChecked bandCombinedSummary
 
 private theorem rightSecondReplay :
     replaySummary 256 params.box
       (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
       rightSecondRows = rightSecondSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummary_eq_of_cached
+      (replaySummaryWithCachedRows_of_sharedEntries rightSecondSharedReplay)
 
 private theorem rightCombinedSummary :
     rightFirstSummary.combine rightSecondSummary = rightSummary := by

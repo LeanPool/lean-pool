@@ -31,13 +31,47 @@ private noncomputable def leftSummary : PackedSummary := s4_summary% 8, leftRows
 
 private noncomputable def rightSummary : PackedSummary := s4_summary% 8, rightRows
 
+private theorem leftSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 8) (caseY.get 9) leftRows = leftSummary := by
+  s4_check_equality
+
 private theorem leftReplay :
     replaySummaryWithCachedRows (caseY.get 8) (caseY.get 9) leftRows = leftSummary := by
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries leftSharedReplay
+
+private noncomputable def rightSharedFirstRows : WTree Tag := s4_subtree% rightRows 1 0
+
+private noncomputable def rightSharedSecondRows : WTree Tag := s4_subtree% rightRows 1 1
+
+private noncomputable def rightSharedFirstSummary : PackedSummary :=
+  s4_summary% 8, rightSharedFirstRows
+
+private noncomputable def rightSharedSecondSummary : PackedSummary :=
+  s4_summary% 8, rightSharedSecondRows
+
+private theorem rightSharedFirstChecked :
+    replaySummaryWithSharedEntries (caseY.get 8) (caseY.get 9)
+      rightSharedFirstRows = rightSharedFirstSummary := by
   s4_check_equality
+
+private theorem rightSharedSecondChecked :
+    replaySummaryWithSharedEntries (caseY.get 8) (caseY.get 9)
+      rightSharedSecondRows = rightSharedSecondSummary := by
+  s4_check_equality
+
+private theorem rightSharedCombinedSummary :
+    rightSharedFirstSummary.combine rightSharedSecondSummary = rightSummary := by
+  s4_check_equality
+
+private theorem rightSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 8) (caseY.get 9) rightRows = rightSummary := by
+  exact replaySummaryWithSharedEntries_of_children
+    (rfl : rightRows = .node rightSharedFirstRows rightSharedSecondRows)
+    rightSharedFirstChecked rightSharedSecondChecked rightSharedCombinedSummary
 
 private theorem rightReplay :
     replaySummaryWithCachedRows (caseY.get 8) (caseY.get 9) rightRows = rightSummary := by
-  s4_check_equality
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries rightSharedReplay
 
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 8) (caseY.get 9)

@@ -22,10 +22,40 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 3 of case 12. -/
 noncomputable def case12Summary3 : PackedSummary := s4_summary% 12, case12Rows3
 
+-- Check the branch containing the long band rows in smaller pieces.
+private noncomputable def bandFirstRows : WTree Tag := s4_subtree% case12Rows3 1 0
+
+private noncomputable def bandSecondRows : WTree Tag := s4_subtree% case12Rows3 1 1
+
+private noncomputable def bandFirstSummary : PackedSummary := s4_summary% 12, bandFirstRows
+
+private noncomputable def bandSecondSummary : PackedSummary := s4_summary% 12, bandSecondRows
+
+private theorem bandFirstChecked :
+    replaySummaryWithSharedEntries (caseY.get 12) (caseY.get 13)
+      bandFirstRows = bandFirstSummary := by
+  s4_check_equality
+
+private theorem bandSecondChecked :
+    replaySummaryWithSharedEntries (caseY.get 12) (caseY.get 13)
+      bandSecondRows = bandSecondSummary := by
+  s4_check_equality
+
+private theorem bandCombinedSummary :
+    bandFirstSummary.combine bandSecondSummary = case12Summary3 := by
+  s4_check_equality
+
+private theorem sharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 12) (caseY.get 13)
+      case12Rows3 = case12Summary3 := by
+  exact replaySummaryWithSharedEntries_of_children
+    (rfl : case12Rows3 = .node bandFirstRows bandSecondRows)
+    bandFirstChecked bandSecondChecked bandCombinedSummary
+
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 12) (caseY.get 13)
       case12Rows3 = case12Summary3 := by
-  s4_check_equality
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries sharedReplay
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case12Build case12Rows3 case12Summary3 :=

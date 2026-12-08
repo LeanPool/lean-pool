@@ -22,10 +22,15 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 1 of case 6. -/
 noncomputable def case06Summary1 : PackedSummary := s4_summary% 6, case06Rows1
 
+private theorem sharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
+      case06Rows1 = case06Summary1 := by
+  s4_check_equality
+
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
       case06Rows1 = case06Summary1 := by
-  s4_check_equality
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries sharedReplay
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case06Build case06Rows1 case06Summary1 :=

@@ -31,13 +31,46 @@ private noncomputable def leftSummary : PackedSummary := s4_summary% 2, leftRows
 
 private noncomputable def rightSummary : PackedSummary := s4_summary% 2, rightRows
 
+private theorem leftSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 2) (caseY.get 3) leftRows = leftSummary := by
+  s4_check_equality
+
 private theorem leftReplay :
     replaySummaryWithCachedRows (caseY.get 2) (caseY.get 3) leftRows = leftSummary := by
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries leftSharedReplay
+
+-- Check the branch containing the long band rows in smaller pieces.
+private noncomputable def bandFirstRows : WTree Tag := s4_subtree% rightRows 1 0
+
+private noncomputable def bandSecondRows : WTree Tag := s4_subtree% rightRows 1 1
+
+private noncomputable def bandFirstSummary : PackedSummary := s4_summary% 2, bandFirstRows
+
+private noncomputable def bandSecondSummary : PackedSummary := s4_summary% 2, bandSecondRows
+
+private theorem bandFirstChecked :
+    replaySummaryWithSharedEntries (caseY.get 2) (caseY.get 3)
+      bandFirstRows = bandFirstSummary := by
   s4_check_equality
+
+private theorem bandSecondChecked :
+    replaySummaryWithSharedEntries (caseY.get 2) (caseY.get 3)
+      bandSecondRows = bandSecondSummary := by
+  s4_check_equality
+
+private theorem bandCombinedSummary :
+    bandFirstSummary.combine bandSecondSummary = rightSummary := by
+  s4_check_equality
+
+private theorem rightSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 2) (caseY.get 3) rightRows = rightSummary := by
+  exact replaySummaryWithSharedEntries_of_children
+    (rfl : rightRows = .node bandFirstRows bandSecondRows)
+    bandFirstChecked bandSecondChecked bandCombinedSummary
 
 private theorem rightReplay :
     replaySummaryWithCachedRows (caseY.get 2) (caseY.get 3) rightRows = rightSummary := by
-  s4_check_equality
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries rightSharedReplay
 
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 2) (caseY.get 3)
