@@ -198,8 +198,14 @@ def project_changes(
     base_projects_text: str, head_projects_text: str
 ) -> list[ProjectChange]:
     """Return project entries added or changed between base and head YAML."""
-    base_projects = _load_projects(base_projects_text)
-    head_projects = _load_projects(head_projects_text)
+    return _changes(
+        _load_projects(base_projects_text), _load_projects(head_projects_text)
+    )
+
+
+def _changes(
+    base_projects: dict[str, ProjectEntry], head_projects: dict[str, ProjectEntry]
+) -> list[ProjectChange]:
     changes: list[ProjectChange] = []
     for slug in sorted(head_projects):
         head_project = head_projects[slug]
@@ -271,19 +277,22 @@ def advisory_rows_for_pr(
     pr_ref = _fetch_pr_ref(repo_full_name, pr_number)
     if expected_head and (pr_ref.state, pr_ref.head_sha) != ("open", expected_head):
         raise StalePullRequestError(pr_number)
-    base_projects = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
+    base_text = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
+    base_projects = None if base_text is None else _load_projects(base_text)
     try:
-        head_projects = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
+        # A legacy registry is returned as written, so it is parsed here too.
+        head_text = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
+        head_projects = None if head_text is None else _load_projects(head_text)
     except RemoteRegistryError:
         raise
-    except (ValueError, yaml.YAMLError) as error:
+    except (ValueError, TypeError, yaml.YAMLError) as error:
         raise InvalidCardError(" ".join(str(error).split())) from error
     if base_projects is None or head_projects is None:
         return []
 
     cache = metadata_cache if metadata_cache is not None else {}
     rows: list[AdvisoryRow] = []
-    for change in project_changes(base_projects, head_projects):
+    for change in _changes(base_projects, head_projects):
         cache_key = change.project.github_repo or f"project:{change.project.slug}"
         metadata = cache.get(cache_key)
         if metadata is None:

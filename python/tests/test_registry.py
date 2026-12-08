@@ -237,6 +237,32 @@ def test_failed_request_is_asked_again(monkeypatch) -> None:
     assert len(pauses) == 2
 
 
+def test_answer_that_is_never_json_is_githubs_failure(monkeypatch) -> None:
+    """An unreadable answer must not look like an invalid card of the pull request."""
+    calls: list[list[str]] = []
+
+    def empty(arguments: list[str], **kwargs: object) -> str:
+        calls.append(arguments)
+        return ""
+
+    monkeypatch.setattr(registry.subprocess, "check_output", empty)
+    monkeypatch.setattr(registry.time, "sleep", lambda seconds: None)
+    with pytest.raises(registry.RemoteRegistryError, match="unreadable"):
+        registry.remote_cards("owner/repo", "head")
+    assert len(calls) == registry.REQUEST_ATTEMPTS
+
+
+def test_unhashable_field_name_is_a_card_error(tmp_path: Path) -> None:
+    """A card whose field name is a list is invalid YAML for a card, not a crash."""
+    directory = tmp_path / "projects"
+    directory.mkdir()
+    (directory / "a.yaml").write_text("slug: a\n[metadata]: present\n")
+    with pytest.raises(yaml.YAMLError, match="unhashable key"):
+        load_document(directory)
+    with pytest.raises(yaml.YAMLError, match="unhashable key"):
+        combine({"a.yaml": "slug: a\n? [metadata]\n: present\n"})
+
+
 def test_request_that_keeps_failing_is_reported(monkeypatch) -> None:
     """The retries are bounded and the last failure reaches the caller."""
     github = _FakeGitHub({"a.yaml": "slug: a\n"}, failures=99)

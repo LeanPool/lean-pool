@@ -160,10 +160,14 @@ def _graphql(query: str, **variables: str) -> dict:
     for attempt in range(1, REQUEST_ATTEMPTS + 1):
         try:
             return json.loads(subprocess.check_output(command, text=True, timeout=60))
-        except (subprocess.SubprocessError, json.JSONDecodeError):
-            if attempt == REQUEST_ATTEMPTS:
+        except (subprocess.SubprocessError, json.JSONDecodeError) as error:
+            if attempt < REQUEST_ATTEMPTS:
+                time.sleep(REQUEST_PAUSE_SECONDS * attempt)
+            elif isinstance(error, json.JSONDecodeError):
+                # An answer that is not JSON says nothing about the cards.
+                raise RemoteRegistryError("GitHub's answer is unreadable") from error
+            else:
                 raise
-            time.sleep(REQUEST_PAUSE_SECONDS * attempt)
     raise AssertionError("unreachable")
 
 
@@ -236,7 +240,17 @@ class _UniqueLoader(yaml.SafeLoader):
         result = {}
         for key_node, value_node in node.value:
             key = self.construct_object(key_node, deep=deep)
-            if key in result:
+            try:
+                repeated = key in result
+            except TypeError as error:
+                # As PyYAML's own loader reports it, instead of a bare TypeError.
+                raise yaml.constructor.ConstructorError(
+                    "while constructing a mapping",
+                    node.start_mark,
+                    "found unhashable key",
+                    key_node.start_mark,
+                ) from error
+            if repeated:
                 raise ValueError(f"duplicate YAML field: {key}")
             result[key] = self.construct_object(value_node, deep=deep)
         return result

@@ -376,6 +376,37 @@ def test_invalid_card_at_the_head_is_named_and_not_a_failure(
 
 
 @pytest.mark.parametrize(
+    "head_text",
+    [
+        "projects:\n- slug: a\n  title: Bounds: a survey\n",
+        "projects:\n- slug: a\n  [metadata]: present\n",
+    ],
+)
+def test_invalid_legacy_registry_at_the_head_does_not_stop_the_batch(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    head_text: str,
+) -> None:
+    """A legacy registry arrives unparsed; the next pull request still runs."""
+
+    def fake_remote_text(repo: str, sha: str, fetch: object) -> str:
+        return head_text if sha == "abc" else _projects_yaml()
+
+    def fake_pr_ref(repo: str, number: int) -> PullRequestRef:
+        head = "abc" if number == 7 else "other"
+        return PullRequestRef(number, "acme/pool", "base", "fork/pool", head)
+
+    monkeypatch.setattr(pr_advisory, "_fetch_pr_ref", fake_pr_ref)
+    monkeypatch.setattr(pr_advisory, "remote_text", fake_remote_text)
+
+    arguments = ["--repo", "acme/pool", "--pr-number", "7", "--pr-number", "8"]
+    assert main(arguments) == 0
+    printed = capsys.readouterr().out
+    assert "PR #7: invalid-card" in printed
+    assert "PR #8: skipped" in printed
+
+
+@pytest.mark.parametrize(
     "error",
     [
         RemoteRegistryError("GitHub registry tree is unavailable"),
