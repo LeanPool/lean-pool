@@ -450,13 +450,14 @@ def exclusion_rows_text(
 
 
 def check_rows(source: str) -> list[dict[str, Any]]:
-    pattern = (r'^theorem (checkedWitnessForExcluded(\d+)_(\d+)((?:Right)?Leaf\d+)?)\s*:\s*'
+    pattern = (r'^theorem (checked(?:Witness|ReplaySplit)ForExcluded(\d+)_(\d+)'
+               r'((?:Right)?Leaf\d+)?)\s*:\s*'
                r'(.*?)\s*=\s*true\s*:= by\n')
     prefixes = (r'^theorem (checkedReplayFanForExcluded(\d+)_(\d+)((?:Right)?Leaf\d+)?)\n'
                 r'(?: {4,}[^\n]*\n)*?    :\s*(ExclusionHint\.check.*?)\s*=\s*true\s*:= by\n')
     matches = list(re.finditer(pattern, source, re.M | re.S))
     matches.extend(re.finditer(prefixes, source, re.M | re.S))
-    declarations = r'^theorem checked(?:Witness|ReplayFan)ForExcluded'
+    declarations = r'^theorem checked(?:Witness|ReplayFan|ReplaySplit)ForExcluded'
     assert len(matches) == len(re.findall(declarations, source, re.M))
     rows = []
     for match in matches:
