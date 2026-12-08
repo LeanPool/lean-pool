@@ -1,0 +1,60 @@
+slug: exact-volume-bin-packing
+title: Unbounded additive gaps in exact-volume three-item bin packing
+summary: >-
+  Constructs bin-packing instances of total volume m with 3m labelled items of sizes
+  strictly between 1/4 and 1/2. The configuration linear program has value m, but
+  for any prescribed c there is an instance with no packing into m+c bins.
+  The construction converts the five-item gap to exact-volume triples using
+  fractional template rows, private tokens, and a matching-to-packing reduction.
+branch: combinatorial optimization
+entry_module: LeanPool.ExactVolumeBinPacking
+authors:
+  - Kuber Mehta
+  - OpenAI
+source:
+  title: Unbounded additive gaps in exact-volume three-item bin packing (Lean 4)
+  url: https://github.com/Kuberwastaken/exact-volume-bin-packing/blob/80b84fcf70206821afbdde6ea0bb24b51c5619f5/PROOF.md
+  doi: 10.5281/zenodo.24869188
+  github_repo: Kuberwastaken/exact-volume-bin-packing
+  commit: 80b84fcf70206821afbdde6ea0bb24b51c5619f5
+  announcement_date: '2026-12-05T17:44:29Z'
+  announcement_url: https://github.com/Kuberwastaken/exact-volume-bin-packing/releases/tag/v1.0.0
+  question_url: https://hexagonmath.org/2610.00395v1
+  dependency_url: https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Computability/BinPacking
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Most of the imported proof code is the five-item gap development released by OpenAI.
+  Kuber Mehta is credited upstream for the exact-volume extension.
+main_declarations:
+  - ExactPacking.refute_conjecture_9_1
+  - ExactPacking.unbounded_deficit
+  - NormalizedPacking.unbounded_normalized_gap
+main_results:
+  - declaration: ExactPacking.refute_conjecture_9_1
+    informal: >-
+      Refutes the assertion that a fractional perfect matching of zero-sum triples on
+      3m labelled scores of total sum zero guarantees m-2 disjoint nonpositive triples.
+    source_ref: Yuan–Teng–Sun, v1, Conjecture 9.1, matching formulation.
+  - declaration: ExactPacking.unbounded_deficit
+    informal: >-
+      For every d, some zero-total-score instance with a fractional perfect matching of
+      zero-sum triples admits no disjoint family of nonpositive triples of size at least m-d.
+    source_ref: Mehta's proof, Steps 1–4.
+  - declaration: NormalizedPacking.unbounded_normalized_gap
+    informal: >-
+      For every c there is a labelled instance with 3m items of sizes in (1/4, 1/2)
+      totaling m. A fractional cover of mass m is supported on exactly full triples,
+      every feasible configuration cover has mass at least m, and no integral packing
+      into m+c bins exists.
+    source_ref: Mehta's proof, Step 5.
+msc:
+  - '90C27'
+  - '05C65'
+  - '68W25'
+tags:
+  - bin packing
+  - configuration linear programming
+  - integrality gaps
+  - fractional matching

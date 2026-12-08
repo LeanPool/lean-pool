@@ -1,0 +1,64 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module  -- shake: keep-all --deprecated_module: ignore
+
+-- Generated project imports; run `lake exe mk_all`.
+public import LeanPool.ExactVolumeBinPacking
+public import LeanPool.ExactVolumeBinPacking.ExactPacking
+public import LeanPool.ExactVolumeBinPacking.FractionalLift
+public import LeanPool.ExactVolumeBinPacking.FractionalMatching
+public import LeanPool.ExactVolumeBinPacking.NormalizedPacking
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Configurations.ConfigurationLP
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Configurations.CoverageSoundness
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Configurations.K4Soundness
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Configurations.ReductionFractional
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.CurrentMatches
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.EdgeLongConsumption
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.IntegralSpeciesCounts
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.InventoryCoverage
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.InventoryPrefixConservation
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.InventoryScores
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.LabelConservation
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.LocalCompletionCoverage
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.PackingExclusions
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.PhysicalPoolLift
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Machines.IntegerPackingArithmetic
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Machines.PackingJobCoverage
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Model
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.ConstructLocalState
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.CoordinateOrder
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.ExtractedCover
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.FractionWidth
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.GoodAnchorBound
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.K4Graph
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.LocalJobCounts
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.LocalTemplateBases
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.PackingCoordinates
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.PackingFeasibility
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.PackingScalar
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.PackingSelections
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.PhaseIteration
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.PrimaryLoss
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Results.StructuralGap
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.CompetingTrees
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.CompletionGeometry
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.IntegerTreeGeometry
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.InventoryFromTrees
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.InventoryRowGeometry
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.KeyGeometry
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.TestGeometry
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.TreeAttachment
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.TreeAvoidance
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.TreeColorCounts
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.TreePruning
+public import LeanPool.ExactVolumeBinPacking.PackingSource
+public import LeanPool.ExactVolumeBinPacking.PackingStatement
+public import LeanPool.ExactVolumeBinPacking.PathDecode
+public import LeanPool.ExactVolumeBinPacking.ReadMatching
+public import LeanPool.ExactVolumeBinPacking.ScoreBridge
+public import LeanPool.ExactVolumeBinPacking.TripleLift
+public import LeanPool.ExactVolumeBinPacking.TypeScore
+public import LeanPool.ExactVolumeBinPacking.VolumePad
