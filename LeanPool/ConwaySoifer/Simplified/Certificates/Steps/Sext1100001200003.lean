@@ -5,6 +5,7 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Sext1100001200003Splits
 import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
@@ -592,7 +593,7 @@ theorem excluded28_3 : ExcludedOn (model28.B 3 ++ [step28.q]) 9000000000000 (mod
       ([1980000000000, 9000000000000], [3270000000000, -9000000000000]) (some (6, 1, 2)) (some (6,
       1, 3)) fan28Owner3Part1))))))))))))) (den :=
       9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedWitnessForExcluded28_3
 
 theorem excluded28_4 : ExcludedOn (model28.B 4 ++ [step28.q]) 9000000000000 (model28.caps 4)
     (model28.ord 4) 0 1 100 := by

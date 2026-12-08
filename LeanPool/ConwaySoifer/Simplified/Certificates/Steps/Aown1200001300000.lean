@@ -5,6 +5,8 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1200001300000Prefixes
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1200001300000SplitPrefix
 import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1200001300000Arithmetic
 import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Aown1200001300000
@@ -370,11 +372,8 @@ theorem excluded3_0 : ExcludedOn (model3.B 0 ++ [step3.q]) 9000000000000 (model3
       100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded3Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan3Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded3_0
+      checkedFan3Owner0Part0
 
 theorem excluded3_1 : ExcludedOn (model3.B 1 ++ [step3.q]) 9000000000000 (model3.caps 1) (model3.ord
     1) 0 1 100 := by
@@ -482,11 +481,8 @@ theorem excluded4_0 : ExcludedOn (model4.B 0 ++ [step4.q]) 9000000000000 (model4
       1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded4Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan4Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded4_0
+      checkedFan4Owner0Part0
 
 theorem excluded4_1 : ExcludedOn (model4.B 1 ++ [step4.q]) 9000000000000 (model4.caps 1) (model4.ord
     1) 0 1 100 := by
@@ -593,11 +589,8 @@ theorem excluded5_0 : ExcludedOn (model5.B 0 ++ [step5.q]) 9000000000000 (model5
       9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded5Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan5Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded5_0
+      checkedFan5Owner0Part0
 
 theorem excluded5_1 : ExcludedOn (model5.B 1 ++ [step5.q]) 9000000000000 (model5.caps 1) (model5.ord
     1) 0 1 100 := by
@@ -912,34 +905,11 @@ theorem excluded7_0 : ExcludedOn (model7.B 0 ++ [step7.q]) 9000000000000 (model7
       12)
       (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    refine split_check_of_checks ?_ ?_ ?_ ?_ ?_
-    · decide
-    · decide
-    · decide
-    · refine split_check_of_checks ?_ ?_ ?_ ?_ ?_
-      · decide
-      · decide
-      · decide
-      · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part0,
-          Bool.and_eq_true, and_true]
-        repeat' apply And.intro
-        all_goals decide
-      · refine split_check_of_checks ?_ ?_ ?_ ?_ ?_
-        · decide
-        · decide
-        · decide
-        · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part1,
-            Bool.and_eq_true, and_true]
-          repeat' apply And.intro
-          all_goals decide
-        · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part2,
-            Bool.and_eq_true, and_true]
-          repeat' apply And.intro
-          all_goals decide
-    · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part3,
-        Bool.and_eq_true, and_true]
-      repeat' apply And.intro
-      all_goals decide
+    exact checkedReplayFanForExcluded7_0
+      checkedFan7Owner0Part0
+      checkedFan7Owner0Part1
+      checkedFan7Owner0Part2
+      checkedFan7Owner0Part3
 
 theorem excluded7_1 : ExcludedOn (model7.B 1 ++ [step7.q]) 9000000000000 (model7.caps 1) (model7.ord
     1) 0 1 100 := by

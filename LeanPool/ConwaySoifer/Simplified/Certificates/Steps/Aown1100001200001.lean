@@ -5,9 +5,11 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown110000120000
+public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Aown1100001200001Tails
 
 /-!
 # Aown 110000 120000 1
@@ -52,251 +54,6 @@ prepare_fan_cache ConwaySoifer.Simplified.Certificates.Aown110000120000.model0
 namespace ConwaySoifer.Simplified.Certificates
 open ConwaySoifer.Certificates
 namespace Aown110000120000
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan13Owner0Part0 : FanWitness := (.next ([-3385800000000, -5280000000000], [7970400000000,
-    2640000000000]) (some (0, 3, 8)) (some (0, 3, 8)) (.next ([-3669600000000, 2640000000000],
-    [8000400000000, 2640000000000]) (some (0, 3, 8)) (some (0, 3, 8)) (.next ([-290400000000,
-    -2640000000000], [580800000000, 5280000000000]) (some (0, 3, 8)) (some (0, 3, 8)) (.next
-    ([-4250400000000, -2640000000000], [8290800000000, 5280000000000]) (some (0, 3, 8)) (some (1, 3,
-    8)) (.next ([-1038000000000], [1968000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next
-    ([-1065000000000], [1995000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-4389600000000,
-    2640000000000], [7970400000000, 2640000000000]) (some (1, 3, 8)) (some (1, 3, 10)) (.next
-    ([-4540800000000, -5280000000000], [8000400000000, 2640000000000]) (some (1, 3, 10)) (some (1,
-    3, 10)) (.next ([-4970400000000, -2640000000000], [8260800000000, 5280000000000]) (some (1, 3,
-    10)) (some (1, 3, 10)) (.next ([-5260800000000, -5280000000000], [7970400000000, 2640000000000])
-    (some (1, 3, 10)) (some (1, 3, 10)) (.next ([-78000000000], [93000000000]) (some (1, 3, 10))
-    (some (1, 3, 10)) (.next ([-6459600000000, 2640000000000], [7535400000000, 2640000000000]) (some
-    (1, 3, 10)) (some (1, 3, 10)) (.next ([-6459600000000, 2640000000000], [7508400000000,
-    2640000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next ([-7040400000000, -2640000000000],
-    [7825800000000, 5280000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next ([-7040400000000,
-    -2640000000000], [7798800000000, 5280000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-2343000000000], [2523000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-2265000000000], [2430000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-3468000000000], [3678000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-3390000000000], [3585000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-4218000000000], [4398000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-4140000000000], [4305000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-1125000000000], [1155000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next ([-7330800000000,
-    -5280000000000], [7508400000000, 2640000000000]) (some (1, 3, 10)) (some (1, 3, 10)) (.next
-    ([-7790400000000, -2640000000000], [7798800000000, 5280000000000]) (some (1, 3, 10)) (some (1,
-    3, 10)) (.terminal (some (1, 3, 10)) (some (1, 3, 10)) (some (1, 3,
-    10)))))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan13Owner0Part1 : FanWitness := (.next ([0, 0], [871200000000, 7920000000000]) (some (10, 2,
-    6)) (some (10, 2, 6)) (.next ([-84600000000, 2640000000000], [7805400000000, 2640000000000])
-    (some (10, 2, 6)) (some (10, 2, 6)) (.next ([-255000000000], [6723000000000]) (some (10, 2, 6))
-    (some (10, 2, 6)) (.next ([-30000000000], [750000000000]) (some (10, 2, 6)) (some (10, 2, 6))
-    (.next ([-270000000000], [6645000000000]) (some (10, 2, 6)) (some (10, 2, 7)) (.next
-    ([-282000000000], [6750000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-297000000000],
-    [6672000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-572400000000, -2640000000000],
-    [8080800000000, 5280000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-665400000000,
-    -2640000000000], [8095800000000, 5280000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next
-    ([-435000000000], [4380000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-462000000000],
-    [4407000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-862800000000, -5280000000000],
-    [7790400000000, 2640000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-919200000000,
-    5280000000000], [7389600000000, -2640000000000]) (some (10, 2, 7)) (some (10, 3, 7)) (.next
-    ([-465000000000], [3255000000000]) (some (0, 3, 7)) (some (0, 3, 7)) (.next ([-1209600000000,
-    2640000000000], [7970400000000, 2640000000000]) (some (0, 3, 7)) (some (0, 3, 7)) (.next
-    ([-1335000000000], [8640000000000]) (some (0, 3, 7)) (some (0, 3, 7)) (.next ([-435000000000],
-    [2505000000000]) (some (0, 3, 7)) (some (0, 3, 7)) (.next ([-462000000000], [2532000000000])
-    (some (0, 3, 7)) (some (0, 3, 8)) (.next ([-1790400000000, -2640000000000], [8260800000000,
-    5280000000000]) (some (0, 3, 8)) (some (0, 3, 8)) (.next ([-1500000000000], [6375000000000])
-    (some (0, 3, 8)) (some (0, 3, 8)) (.next ([-1530000000000], [5250000000000]) (some (0, 3, 8))
-    (some (0, 3, 8)) (.next ([-2514600000000, 2640000000000], [7970400000000, 2640000000000]) (some
-    (0, 3, 8)) (some (0, 3, 8)) (.next ([-1500000000000], [4500000000000]) (some (0, 3, 8)) (some
-    (0, 3, 8)) (.next ([-3095400000000, -2640000000000], [8260800000000, 5280000000000]) (some (0,
-    3, 8)) (some (0, 3, 8)) fan13Owner0Part0))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan13Owner0Part2 : FanWitness := (.next ([4584600000000, -2640000000000], [3385800000000,
-    5280000000000]) (some (10, 1, 3)) (some (10, 1, 3)) (.next ([4330800000000, 5280000000000],
-    [3669600000000, -2640000000000]) (some (10, 1, 3)) (some (10, 1, 3)) (.next ([290400000000,
-    2640000000000], [290400000000, 2640000000000]) (some (10, 1, 3)) (some (10, 1, 3)) (.next
-    ([4040400000000, 2640000000000], [4250400000000, 2640000000000]) (some (10, 1, 3)) (some (10, 2,
-    3)) (.next ([930000000000], [1038000000000]) (some (10, 2, 3)) (some (10, 2, 3)) (.next
-    ([930000000000], [1065000000000]) (some (10, 2, 3)) (some (10, 2, 3)) (.next ([3580800000000,
-    5280000000000], [4389600000000, -2640000000000]) (some (10, 2, 3)) (some (10, 2, 3)) (.next
-    ([3459600000000, -2640000000000], [4540800000000, 5280000000000]) (some (10, 2, 3)) (some (10,
-    2, 3)) (.next ([3290400000000, 2640000000000], [4970400000000, 2640000000000]) (some (10, 2, 3))
-    (some (10, 2, 3)) (.next ([2709600000000, -2640000000000], [5260800000000, 5280000000000]) (some
-    (10, 2, 3)) (some (10, 2, 3)) (.next ([15000000000], [78000000000]) (some (10, 2, 3)) (some (10,
-    2, 3)) (.next ([1075800000000, 5280000000000], [6459600000000, -2640000000000]) (some (10, 2,
-    3)) (some (10, 2, 4)) (.next ([1048800000000, 5280000000000], [6459600000000, -2640000000000])
-    (some (10, 2, 4)) (some (10, 2, 4)) (.next ([785400000000, 2640000000000], [7040400000000,
-    2640000000000]) (some (10, 2, 4)) (some (10, 2, 4)) (.next ([758400000000, 2640000000000],
-    [7040400000000, 2640000000000]) (some (10, 2, 4)) (some (10, 2, 4)) (.next ([180000000000],
-    [2343000000000]) (some (10, 2, 4)) (some (10, 2, 4)) (.next ([165000000000], [2265000000000])
-    (some (10, 2, 4)) (some (10, 2, 4)) (.next ([210000000000], [3468000000000]) (some (10, 2, 4))
-    (some (10, 2, 5)) (.next ([195000000000], [3390000000000]) (some (10, 2, 5)) (some (10, 2, 5))
-    (.next ([180000000000], [4218000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next
-    ([165000000000], [4140000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next ([30000000000],
-    [1125000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next ([177600000000, -2640000000000],
-    [7330800000000, 5280000000000]) (some (10, 2, 5)) (some (10, 2, 6)) (.next ([8400000000,
-    2640000000000], [7790400000000, 2640000000000]) (some (10, 2, 6)) (some (10, 2, 6))
-    fan13Owner0Part1))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan14Owner0Part0 : FanWitness := (.next ([-3669600000000, 2640000000000], [8000400000000,
-    2640000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-3870000000000], [8370000000000])
-    (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-290400000000, -2640000000000], [580800000000,
-    5280000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-4250400000000, -2640000000000],
-    [8290800000000, 5280000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-4389600000000,
-    2640000000000], [7970400000000, 2640000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next
-    ([-4540800000000, -5280000000000], [8000400000000, 2640000000000]) (some (10, 3, 8)) (some (10,
-    3, 8)) (.next ([-4970400000000, -2640000000000], [8260800000000, 5280000000000]) (some (10, 3,
-    8)) (some (10, 3, 8)) (.next ([-5260800000000, -5280000000000], [7970400000000, 2640000000000])
-    (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-78000000000], [93000000000]) (some (10, 3, 8))
-    (some (10, 3, 8)) (.next ([-6660000000000], [7905000000000]) (some (10, 3, 8)) (some (10, 3, 8))
-    (.next ([-6660000000000], [7878000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next
-    ([-6459600000000, 2640000000000], [7535400000000, 2640000000000]) (some (10, 3, 8)) (some (10,
-    3, 8)) (.next ([-6459600000000, 2640000000000], [7508400000000, 2640000000000]) (some (10, 3,
-    8)) (some (10, 3, 8)) (.next ([-7040400000000, -2640000000000], [7825800000000, 5280000000000])
-    (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-7040400000000, -2640000000000], [7798800000000,
-    5280000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-2343000000000], [2523000000000])
-    (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-2265000000000], [2430000000000]) (some (10, 3, 8))
-    (some (10, 3, 8)) (.next ([-3468000000000], [3678000000000]) (some (10, 3, 8)) (some (10, 3, 8))
-    (.next ([-3390000000000], [3585000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next
-    ([-4218000000000], [4398000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next
-    ([-4140000000000], [4305000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next
-    ([-1125000000000], [1155000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next ([-7330800000000,
-    -5280000000000], [7508400000000, 2640000000000]) (some (10, 3, 8)) (some (10, 3, 8)) (.next
-    ([-7790400000000, -2640000000000], [7798800000000, 5280000000000]) (some (10, 3, 8)) (some (10,
-    3, 8)) (.terminal (some (10, 3, 8)) (some (10, 3, 8)) (some (10, 3, 8)))))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan14Owner0Part1 : FanWitness := (.next ([8400000000, 2640000000000], [7790400000000,
-    2640000000000]) (some (10, 2, 6)) (some (10, 2, 6)) (.next ([0, 0], [871200000000,
-    7920000000000]) (some (10, 2, 6)) (some (10, 2, 6)) (.next ([-84600000000, 2640000000000],
-    [7805400000000, 2640000000000]) (some (10, 2, 6)) (some (10, 2, 6)) (.next ([-192000000000],
-    [8160000000000]) (some (10, 2, 6)) (some (10, 2, 6)) (.next ([-285000000000], [8175000000000])
-    (some (10, 2, 6)) (some (10, 2, 6)) (.next ([-255000000000], [6723000000000]) (some (10, 2, 6))
-    (some (10, 2, 6)) (.next ([-30000000000], [750000000000]) (some (10, 2, 6)) (some (10, 2, 6))
-    (.next ([-270000000000], [6645000000000]) (some (10, 2, 6)) (some (10, 2, 7)) (.next
-    ([-282000000000], [6750000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-297000000000],
-    [6672000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-572400000000, -2640000000000],
-    [8080800000000, 5280000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-665400000000,
-    -2640000000000], [8095800000000, 5280000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next
-    ([-435000000000], [4380000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-462000000000],
-    [4407000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-862800000000, -5280000000000],
-    [7790400000000, 2640000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-955800000000,
-    -5280000000000], [7805400000000, 2640000000000]) (some (10, 2, 7)) (some (10, 3, 7)) (.next
-    ([-465000000000], [3255000000000]) (some (10, 3, 7)) (some (10, 3, 7)) (.next ([-492000000000],
-    [3282000000000]) (some (10, 3, 7)) (some (10, 3, 7)) (.next ([-435000000000], [2505000000000])
-    (some (10, 3, 7)) (some (10, 3, 7)) (.next ([-462000000000], [2532000000000]) (some (10, 3, 7))
-    (some (10, 3, 8)) (.next ([-2514600000000, 2640000000000], [7970400000000, 2640000000000]) (some
-    (10, 3, 8)) (some (10, 3, 8)) (.next ([-2715000000000], [8340000000000]) (some (10, 3, 8)) (some
-    (10, 3, 8)) (.next ([-3095400000000, -2640000000000], [8260800000000, 5280000000000]) (some (10,
-    3, 8)) (some (10, 3, 8)) (.next ([-3385800000000, -5280000000000], [7970400000000,
-    2640000000000]) (some (10, 3, 8)) (some (10, 3, 8)) fan14Owner0Part0))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan14Owner0Part2 : FanWitness := (.next ([4584600000000, -2640000000000], [3385800000000,
-    5280000000000]) (some (9, 1, 3)) (some (9, 1, 3)) (.next ([4330800000000, 5280000000000],
-    [3669600000000, -2640000000000]) (some (9, 1, 3)) (some (9, 1, 3)) (.next ([4500000000000],
-    [3870000000000]) (some (9, 1, 3)) (some (9, 1, 3)) (.next ([290400000000, 2640000000000],
-    [290400000000, 2640000000000]) (some (9, 1, 3)) (some (9, 1, 3)) (.next ([4040400000000,
-    2640000000000], [4250400000000, 2640000000000]) (some (9, 1, 3)) (some (9, 2, 3)) (.next
-    ([3580800000000, 5280000000000], [4389600000000, -2640000000000]) (some (9, 2, 3)) (some (9, 2,
-    3)) (.next ([3459600000000, -2640000000000], [4540800000000, 5280000000000]) (some (9, 2, 3))
-    (some (9, 2, 3)) (.next ([3290400000000, 2640000000000], [4970400000000, 2640000000000]) (some
-    (9, 2, 3)) (some (9, 2, 3)) (.next ([2709600000000, -2640000000000], [5260800000000,
-    5280000000000]) (some (9, 2, 3)) (some (9, 2, 3)) (.next ([15000000000], [78000000000]) (some
-    (9, 2, 3)) (some (9, 2, 3)) (.next ([1245000000000], [6660000000000]) (some (9, 2, 3)) (some (9,
-    2, 4)) (.next ([1218000000000], [6660000000000]) (some (9, 2, 4)) (some (9, 2, 4)) (.next
-    ([1075800000000, 5280000000000], [6459600000000, -2640000000000]) (some (9, 2, 4)) (some (10, 2,
-    4)) (.next ([1048800000000, 5280000000000], [6459600000000, -2640000000000]) (some (10, 2, 4))
-    (some (10, 2, 4)) (.next ([785400000000, 2640000000000], [7040400000000, 2640000000000]) (some
-    (10, 2, 4)) (some (10, 2, 4)) (.next ([758400000000, 2640000000000], [7040400000000,
-    2640000000000]) (some (10, 2, 4)) (some (10, 2, 4)) (.next ([180000000000], [2343000000000])
-    (some (10, 2, 4)) (some (10, 2, 4)) (.next ([165000000000], [2265000000000]) (some (10, 2, 4))
-    (some (10, 2, 4)) (.next ([210000000000], [3468000000000]) (some (10, 2, 4)) (some (10, 2, 5))
-    (.next ([195000000000], [3390000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next
-    ([180000000000], [4218000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next ([165000000000],
-    [4140000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next ([30000000000], [1125000000000])
-    (some (10, 2, 5)) (some (10, 2, 5)) (.next ([177600000000, -2640000000000], [7330800000000,
-    5280000000000]) (some (10, 2, 5)) (some (10, 2, 6)) fan14Owner0Part1))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan15Owner0Part0 : FanWitness := (.next ([-4250400000000, -2640000000000], [8290800000000,
-    5280000000000]) (some (0, 3, 8)) (some (1, 3, 8)) (.next ([-4020000000000], [7770000000000])
-    (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-4389600000000, 2640000000000], [7970400000000,
-    2640000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-4540800000000, -5280000000000],
-    [8000400000000, 2640000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-4970400000000,
-    -2640000000000], [8260800000000, 5280000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next
-    ([-5260800000000, -5280000000000], [7970400000000, 2640000000000]) (some (1, 3, 8)) (some (1, 3,
-    8)) (.next ([-6090000000000], [7335000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next
-    ([-6090000000000], [7308000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-78000000000],
-    [93000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-6459600000000, 2640000000000],
-    [7535400000000, 2640000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-6459600000000,
-    2640000000000], [7508400000000, 2640000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next
-    ([-7040400000000, -2640000000000], [7825800000000, 5280000000000]) (some (1, 3, 8)) (some (1, 3,
-    8)) (.next ([-7040400000000, -2640000000000], [7798800000000, 5280000000000]) (some (1, 3, 8))
-    (some (1, 3, 8)) (.next ([-2343000000000], [2523000000000]) (some (1, 3, 8)) (some (1, 3, 8))
-    (.next ([-2265000000000], [2430000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next
-    ([-3468000000000], [3678000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-3390000000000],
-    [3585000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-7590000000000], [7968000000000])
-    (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-4218000000000], [4398000000000]) (some (1, 3, 8))
-    (some (1, 3, 8)) (.next ([-4140000000000], [4305000000000]) (some (1, 3, 8)) (some (1, 3, 8))
-    (.next ([-7605000000000], [7890000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next
-    ([-1125000000000], [1155000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next ([-7330800000000,
-    -5280000000000], [7508400000000, 2640000000000]) (some (1, 3, 8)) (some (1, 3, 8)) (.next
-    ([-7790400000000, -2640000000000], [7798800000000, 5280000000000]) (some (1, 3, 8)) (some (1, 3,
-    8)) (.terminal (some (1, 3, 8)) (some (1, 3, 8)) (some (1, 3, 8)))))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan15Owner0Part1 : FanWitness := (.next ([0, 0], [871200000000, 7920000000000]) (some (10, 2,
-    6)) (some (10, 2, 6)) (.next ([-84600000000, 2640000000000], [7805400000000, 2640000000000])
-    (some (10, 2, 6)) (some (10, 2, 6)) (.next ([-255000000000], [6723000000000]) (some (10, 2, 6))
-    (some (10, 2, 6)) (.next ([-30000000000], [750000000000]) (some (10, 2, 6)) (some (10, 2, 6))
-    (.next ([-270000000000], [6645000000000]) (some (10, 2, 6)) (some (10, 2, 7)) (.next
-    ([-282000000000], [6750000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-297000000000],
-    [6672000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-572400000000, -2640000000000],
-    [8080800000000, 5280000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-665400000000,
-    -2640000000000], [8095800000000, 5280000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next
-    ([-435000000000], [4380000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-462000000000],
-    [4407000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-862800000000, -5280000000000],
-    [7790400000000, 2640000000000]) (some (10, 2, 7)) (some (10, 2, 7)) (.next ([-955800000000,
-    -5280000000000], [7805400000000, 2640000000000]) (some (10, 2, 7)) (some (10, 3, 7)) (.next
-    ([-465000000000], [3255000000000]) (some (10, 3, 7)) (some (10, 3, 7)) (.next ([-492000000000],
-    [3282000000000]) (some (10, 3, 7)) (some (10, 3, 7)) (.next ([-435000000000], [2505000000000])
-    (some (10, 3, 7)) (some (10, 3, 7)) (.next ([-462000000000], [2532000000000]) (some (10, 3, 7))
-    (some (10, 3, 8)) (.next ([-2145000000000], [7770000000000]) (some (10, 3, 8)) (some (10, 3, 8))
-    (.next ([-2514600000000, 2640000000000], [7970400000000, 2640000000000]) (some (10, 3, 8)) (some
-    (10, 3, 8)) (.next ([-3095400000000, -2640000000000], [8260800000000, 5280000000000]) (some (10,
-    3, 8)) (some (10, 3, 8)) (.next ([-3300000000000], [7800000000000]) (some (10, 3, 8)) (some (10,
-    3, 8)) (.next ([-3385800000000, -5280000000000], [7970400000000, 2640000000000]) (some (0, 3,
-    8)) (some (0, 3, 8)) (.next ([-3669600000000, 2640000000000], [8000400000000, 2640000000000])
-    (some (0, 3, 8)) (some (0, 3, 8)) (.next ([-290400000000, -2640000000000], [580800000000,
-    5280000000000]) (some (0, 3, 8)) (some (0, 3, 8)) fan15Owner0Part0))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan15Owner0Part2 : FanWitness := (.next ([4040400000000, 2640000000000], [4250400000000,
-    2640000000000]) (some (9, 1, 3)) (some (9, 2, 3)) (.next ([3750000000000], [4020000000000])
-    (some (9, 2, 3)) (some (9, 2, 3)) (.next ([3580800000000, 5280000000000], [4389600000000,
-    -2640000000000]) (some (9, 2, 3)) (some (9, 2, 3)) (.next ([3459600000000, -2640000000000],
-    [4540800000000, 5280000000000]) (some (9, 2, 3)) (some (9, 2, 3)) (.next ([3290400000000,
-    2640000000000], [4970400000000, 2640000000000]) (some (9, 2, 3)) (some (9, 2, 3)) (.next
-    ([2709600000000, -2640000000000], [5260800000000, 5280000000000]) (some (9, 2, 3)) (some (9, 2,
-    3)) (.next ([1245000000000], [6090000000000]) (some (9, 2, 3)) (some (9, 2, 3)) (.next
-    ([1218000000000], [6090000000000]) (some (9, 2, 3)) (some (9, 2, 3)) (.next ([15000000000],
-    [78000000000]) (some (9, 2, 3)) (some (10, 2, 3)) (.next ([1075800000000, 5280000000000],
-    [6459600000000, -2640000000000]) (some (10, 2, 3)) (some (10, 2, 4)) (.next ([1048800000000,
-    5280000000000], [6459600000000, -2640000000000]) (some (10, 2, 4)) (some (10, 2, 4)) (.next
-    ([785400000000, 2640000000000], [7040400000000, 2640000000000]) (some (10, 2, 4)) (some (10, 2,
-    4)) (.next ([758400000000, 2640000000000], [7040400000000, 2640000000000]) (some (10, 2, 4))
-    (some (10, 2, 4)) (.next ([180000000000], [2343000000000]) (some (10, 2, 4)) (some (10, 2, 4))
-    (.next ([165000000000], [2265000000000]) (some (10, 2, 4)) (some (10, 2, 4)) (.next
-    ([210000000000], [3468000000000]) (some (10, 2, 4)) (some (10, 2, 5)) (.next ([195000000000],
-    [3390000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next ([378000000000], [7590000000000])
-    (some (10, 2, 5)) (some (10, 2, 5)) (.next ([180000000000], [4218000000000]) (some (10, 2, 5))
-    (some (10, 2, 5)) (.next ([165000000000], [4140000000000]) (some (10, 2, 5)) (some (10, 2, 5))
-    (.next ([285000000000], [7605000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next
-    ([30000000000], [1125000000000]) (some (10, 2, 5)) (some (10, 2, 5)) (.next ([177600000000,
-    -2640000000000], [7330800000000, 5280000000000]) (some (10, 2, 5)) (some (10, 2, 6)) (.next
-    ([8400000000, 2640000000000], [7790400000000, 2640000000000]) (some (10, 2, 6)) (some (10, 2,
-    6)) fan15Owner0Part1))))))))))))))))))))))))
 
 theorem excluded8_1 : ExcludedOn (model8.B 1 ++ [step8.q]) 9000000000000 (model8.caps 1) (model8.ord
     1) 0 1 100 := by
@@ -403,8 +160,8 @@ theorem checked8 : StepValid model8 9000000000000 step8 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded8_1
     · exact excluded8_2
@@ -416,8 +173,20 @@ theorem checked8 : StepValid model8 9000000000000 step8 0 1 100 := by
     · exact excluded8_8
     · exact excluded8_9
 theorem next8 : model8.insert step8 = model9 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 theorem excluded9_1 : ExcludedOn (model9.B 1 ++ [step9.q]) 9000000000000 (model9.caps 1) (model9.ord
     1) 0 1 100 := by
@@ -525,8 +294,8 @@ theorem checked9 : StepValid model9 9000000000000 step9 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded9_1
     · exact excluded9_2
@@ -538,8 +307,20 @@ theorem checked9 : StepValid model9 9000000000000 step9 0 1 100 := by
     · exact excluded9_8
     · exact excluded9_9
 theorem next9 : model9.insert step9 = model10 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 theorem excluded10_1 : ExcludedOn (model10.B 1 ++ [step10.q]) 9000000000000 (model10.caps 1)
     (model10.ord 1) 0 1 100 := by
@@ -642,8 +423,8 @@ theorem checked10 : StepValid model10 9000000000000 step10 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded10_1
     · exact excluded10_2
@@ -655,8 +436,20 @@ theorem checked10 : StepValid model10 9000000000000 step10 0 1 100 := by
     · exact excluded10_8
     · exact excluded10_9
 theorem next10 : model10.insert step10 = model11 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 theorem excluded11_1 : ExcludedOn (model11.B 1 ++ [step11.q]) 9000000000000 (model11.caps 1)
     (model11.ord 1) 0 1 100 := by
@@ -758,8 +551,8 @@ theorem checked11 : StepValid model11 9000000000000 step11 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded11_1
     · exact excluded11_2
@@ -771,8 +564,20 @@ theorem checked11 : StepValid model11 9000000000000 step11 0 1 100 := by
     · exact excluded11_8
     · exact excluded11_9
 theorem next11 : model11.insert step11 = model12 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 theorem excluded12_0 : ExcludedOn (model12.B 0 ++ [step12.q]) 9000000000000 (model12.caps 0)
     (model12.ord 0) 0 1 100 := by
@@ -848,8 +653,8 @@ theorem checked12 : StepValid model12 9000000000000 step12 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded12_0
     · exact excluded12_1
     · exact excluded12_2
@@ -861,8 +666,20 @@ theorem checked12 : StepValid model12 9000000000000 step12 0 1 100 := by
     · exact (hj rfl).elim
     · exact excluded12_9
 theorem next12 : model12.insert step12 = model13 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 theorem excluded13_0 : ExcludedOn (model13.B 0 ++ [step13.q]) 9000000000000 (model13.caps 0)
     (model13.ord 0) 0 1 100 := by
@@ -968,8 +785,8 @@ theorem checked13 : StepValid model13 9000000000000 step13 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded13_0
     · exact excluded13_1
     · exact excluded13_2
@@ -981,8 +798,20 @@ theorem checked13 : StepValid model13 9000000000000 step13 0 1 100 := by
     · exact excluded13_8
     · exact excluded13_9
 theorem next13 : model13.insert step13 = model14 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 theorem excluded14_0 : ExcludedOn (model14.B 0 ++ [step14.q]) 9000000000000 (model14.caps 0)
     (model14.ord 0) 0 1 100 := by
@@ -1087,8 +916,8 @@ theorem checked14 : StepValid model14 9000000000000 step14 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded14_0
     · exact excluded14_1
     · exact excluded14_2
@@ -1100,8 +929,20 @@ theorem checked14 : StepValid model14 9000000000000 step14 0 1 100 := by
     · exact excluded14_8
     · exact excluded14_9
 theorem next14 : model14.insert step14 = model15 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 theorem excluded15_0 : ExcludedOn (model15.B 0 ++ [step15.q]) 9000000000000 (model15.caps 0)
     (model15.ord 0) 0 1 100 := by
@@ -1224,8 +1065,8 @@ theorem checked15 : StepValid model15 9000000000000 step15 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded15_0
     · exact excluded15_1
     · exact excluded15_2
@@ -1237,8 +1078,20 @@ theorem checked15 : StepValid model15 9000000000000 step15 0 1 100 := by
     · exact excluded15_8
     · exact excluded15_9
 theorem next15 : model15.insert step15 = model16 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  apply Model.ext_checkpoint_owners
+  intro j
+  fin_cases j
+  all_goals constructor
+  all_goals try
+    guard_target = _ ∧ _
+    constructor
+  all_goals try
+    guard_target = (_ : List IPoint) = _
+    as_aux_lemma => rfl
+  all_goals try
+    guard_target = (_ : List Cap) = _
+    as_aux_lemma => rfl
+  all_goals as_aux_lemma => rfl
 
 end Aown110000120000
 end ConwaySoifer.Simplified.Certificates

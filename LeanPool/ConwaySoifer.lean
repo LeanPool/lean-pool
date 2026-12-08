@@ -251,8 +251,8 @@ checkpoint declarations, and emits the complete state payload and every exclusio
 Pairs and support triples are searched again. Retained orientation directions, split intervals
 and hint modes are seeds; they are not proof assumptions.
 
-The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 44 FanData
-modules and 166 FanChecks modules (949 files). Checkpoint point literals, point lists, caps,
+The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 60 FanData
+modules and 180 FanChecks modules (979 files). Checkpoint point literals, point lists, caps,
 flags and steps are rendered from the fresh payload. Shared fan definitions are recursively
 expanded before proposal generation and comparison; their values and each exclusion-check
 context are validated and rendered from the same freshly generated proposals. Separate leaf and
@@ -452,8 +452,12 @@ def exclusion_rows_text(
 def check_rows(source: str) -> list[dict[str, Any]]:
     pattern = (r'^theorem (checkedWitnessForExcluded(\d+)_(\d+)((?:Right)?Leaf\d+)?)\s*:\s*'
                r'(.*?)\s*=\s*true\s*:= by\n')
+    prefixes = (r'^theorem (checkedReplayFanForExcluded(\d+)_(\d+)((?:Right)?Leaf\d+)?)\n'
+                r'(?: {4,}[^\n]*\n)*?    :\s*(ExclusionHint\.check.*?)\s*=\s*true\s*:= by\n')
     matches = list(re.finditer(pattern, source, re.M | re.S))
-    assert len(matches) == len(re.findall(r'^theorem checkedWitnessForExcluded', source, re.M))
+    matches.extend(re.finditer(prefixes, source, re.M | re.S))
+    declarations = r'^theorem checked(?:Witness|ReplayFan)ForExcluded'
+    assert len(matches) == len(re.findall(declarations, source, re.M))
     rows = []
     for match in matches:
         values = arguments(match[5])
