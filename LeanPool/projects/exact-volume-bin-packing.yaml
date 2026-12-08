@@ -41,14 +41,17 @@ main_results:
     informal: >-
       For every d, some zero-total-score instance with a fractional perfect matching of
       zero-sum triples admits no disjoint family of nonpositive triples of size at least m-d.
-    source_ref: Mehta's proof, Steps 1–4.
+    source_ref: Mehta's proof, Steps 1–5, including the removal of ballast bins in Step 5.
   - declaration: NormalizedPacking.unbounded_normalized_gap
     informal: >-
       For every c there is a labelled instance with 3m items of sizes in (1/4, 1/2)
       totaling m. A fractional cover of mass m is supported on exactly full triples,
       every feasible configuration cover has mass at least m, and no integral packing
       into m+c bins exists.
-    source_ref: Mehta's proof, Step 5.
+    source_ref: >-
+      Mehta's Statement section, second paragraph, takes d = 2c. The explicit configuration LP
+      certificate is in the pinned NormalizedPacking.unbounded_normalized_gap declaration
+      (https://github.com/Kuberwastaken/exact-volume-bin-packing/blob/80b84fcf70206821afbdde6ea0bb24b51c5619f5/NormalizedPacking.lean#L226).
 msc:
   - '90C27'
   - '05C65'
