@@ -5,6 +5,8 @@ Authors: Google DeepMind
 -/
 module
 
+/- Modified by Lean Pool contributors when importing this project. -/
+
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Christian Dean, Haley Havard, Elizabeth
    Hawkins, Patch Heard, Andrew Lott, Alex Rice, "Notes and computations on forbidden

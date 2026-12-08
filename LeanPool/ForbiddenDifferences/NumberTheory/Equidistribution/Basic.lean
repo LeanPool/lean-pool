@@ -5,6 +5,8 @@ Authors: Google DeepMind
 -/
 module
 
+/- Modified by Lean Pool contributors when importing this project. -/
+
 /- Ported from PaperLib at the initial release.
 https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Equidistribution/Basic.lean
 -/
