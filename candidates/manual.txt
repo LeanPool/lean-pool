@@ -1179,3 +1179,17 @@ https://github.com/zblore/fc-poisson-2
 https://github.com/linh-math-proofs/choe-jung-2502-20987-q71
 https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores
 https://github.com/linh-math-proofs/marmor-path-intersecting-families
+https://github.com/linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52
+https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41
+https://github.com/linh-math-proofs/lutfalla-2505-05426-c1
+https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected
+https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41
+https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts
+https://github.com/linh-math-proofs/dong-frank-peters-suksompong-2504-15157-oq55
+https://github.com/linh-math-proofs/li-2611-26622-p51
+https://github.com/linh-math-proofs/ye-2612-05835-q1228
+https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i
+https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1
+https://github.com/linh-math-proofs/fabian-morris-szabo-2311-18786-c83
+https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
+https://github.com/linh-math-proofs/li-shi-2603-19980-q41
