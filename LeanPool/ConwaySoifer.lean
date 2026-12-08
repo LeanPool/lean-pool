@@ -258,8 +258,9 @@ expanded before proposal generation and comparison; their values and each exclus
 context are validated and rendered from the same freshly generated proposals. Separate leaf and
 arithmetic checks are matched to the fresh witness on their own subinterval. For an arithmetic
 check, the incoming direction is recovered from the previous node in the fresh fan.
-The retained files supply declaration names, layout and kernel-proof scaffolding. This is
-intentional template-based regeneration of the public certificate cache, not recovery of the
+The retained files supply declaration names, layout and kernel-proof scaffolding.
+The check_checkpoint_fields tactic checks all ten owners' points, then caps, then flags.
+This is intentional template-based regeneration of the public certificate cache, not recovery of the
 unpublished search/export pipeline and not a generator of proofs for changed geometry.
 Changing a checker interface still requires an ordinary port of its soundness proofs and
 shared templates. Regeneration fails rather than assuming a missing state, exclusion or

@@ -147,20 +147,7 @@ theorem checked16 : StepValid model16 9000000000000 step16 0 1 100 := by
     · exact excluded16_8
     · exact excluded16_9
 theorem next16 : model16.insert step16 = model17 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded17_1 : ExcludedOn (model17.B 1 ++ [step17.q]) 9000000000000 (model17.caps 1)
     (model17.ord 1) 0 1 100 := by
@@ -375,20 +362,7 @@ theorem checked17 : StepValid model17 9000000000000 step17 0 1 100 := by
     · exact excluded17_8
     · exact excluded17_9
 theorem next17 : model17.insert step17 = model18 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded18_1 : ExcludedOn (model18.B 1 ++ [step18.q]) 9000000000000 (model18.caps 1)
     (model18.ord 1) 0 1 100 := by
@@ -494,20 +468,7 @@ theorem checked18 : StepValid model18 9000000000000 step18 0 1 100 := by
     · exact excluded18_8
     · exact excluded18_9
 theorem next18 : model18.insert step18 = model19 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded19_1 : ExcludedOn (model19.B 1 ++ [step19.q]) 9000000000000 (model19.caps 1)
     (model19.ord 1) 0 1 100 := by
@@ -624,20 +585,7 @@ theorem checked19 : StepValid model19 9000000000000 step19 0 1 100 := by
     · exact excluded19_8
     · exact excluded19_9
 theorem next19 : model19.insert step19 = model20 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded20_0 : ExcludedOn (model20.B 0 ++ [step20.q]) 9000000000000 (model20.caps 0)
     (model20.ord 0) 0 1 100 := by
@@ -764,20 +712,7 @@ theorem checked20 : StepValid model20 9000000000000 step20 0 1 100 := by
     · exact excluded20_8
     · exact excluded20_9
 theorem next20 : model20.insert step20 = model21 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded21_0 : ExcludedOn (model21.B 0 ++ [step21.q]) 9000000000000 (model21.caps 0)
     (model21.ord 0) 0 1 100 := by
@@ -903,20 +838,7 @@ theorem checked21 : StepValid model21 9000000000000 step21 0 1 100 := by
     · exact excluded21_8
     · exact excluded21_9
 theorem next21 : model21.insert step21 = model22 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded22_0 : ExcludedOn (model22.B 0 ++ [step22.q]) 9000000000000 (model22.caps 0)
     (model22.ord 0) 0 1 100 := by
@@ -1035,20 +957,7 @@ theorem checked22 : StepValid model22 9000000000000 step22 0 1 100 := by
     · exact excluded22_8
     · exact excluded22_9
 theorem next22 : model22.insert step22 = model23 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded23_0 : ExcludedOn (model23.B 0 ++ [step23.q]) 9000000000000 (model23.caps 0)
     (model23.ord 0) 0 1 100 := by
@@ -1168,20 +1077,7 @@ theorem checked23 : StepValid model23 9000000000000 step23 0 1 100 := by
     · exact excluded23_8
     · exact excluded23_9
 theorem next23 : model23.insert step23 = model24 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 end Aown230000240000
 end ConwaySoifer.Simplified.Certificates
