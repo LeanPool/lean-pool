@@ -1,0 +1,28 @@
+/-
+Copyright (c) 2026 Michel Hua. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Michel Hua
+-/
+module
+
+public import LeanPool.NumberTheoryToolkit.ChineseRemainderSolvable
+public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
+public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
+public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
+public import LeanPool.NumberTheoryToolkit.PrimesBelowProduct
+public import LeanPool.NumberTheoryToolkit.SigmaRatio
+
+/-!
+# Divisor sums, the Legendre symbol at 3, perfect powers and two series
+
+Source: url:https://github.com/Commutator-IO/EulerArchivesProofs
+Authors: Michel Hua
+Status: verified
+Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
+  `ArithmeticFunction.eq_of_mul_sigma_one_eq`, `legendreSym.at_three`,
+  `Int.exists_modEq_and_modEq_iff_gcd_dvd`, `Nat.eq_of_pow_eq_pow_of_not_isPerfectPower`,
+  `Nat.hasSum_one_div_sub_one_isPerfectPower`, `Nat.tendsto_prod_primesBelow_div_sub_one_atTop`,
+  `hasSum_one_div_two_mul_add_one_pow`
+Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products
+MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05
+-/

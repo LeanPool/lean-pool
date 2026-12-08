@@ -1,0 +1,83 @@
+slug: number-theory-toolkit
+title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
+summary: General lemmas in elementary and analytic number theory that Mathlib does not have.
+  The ratio σ(n)/n increases strictly along proper multiples, k σ(d) < σ(dk) for k ≥ 2, so a
+  number n coprime to σ(n) is the only number with abundancy index σ(n)/n, and no number has
+  index m/n in lowest terms when m < σ(n). The Legendre symbol (3/p) is (−1)^n (p/3) for
+  p = 2n + 1, hence 1 exactly when p ≡ ±1 (mod 12). The congruences z ≡ p (mod a),
+  z ≡ q (mod b) are simultaneously solvable over ℤ exactly when gcd(a, b) divides p − q. Every
+  m ≥ 2 is uniquely n^e with n not a perfect power, and the sum of 1/(m − 1) over the perfect
+  powers m is 1. The product of p/(p − 1) over the primes below N is the sum of 1/m over the
+  N-smooth numbers and tends to infinity. The sum of 1/n^m over the odd n is (1 − 2^(−m)) times
+  the sum over all n. The statements come from the Lean formalisation of Euler's papers in
+  EulerArchivesProofs (E026, E036, E041, E072, E798), which imports them from here.
+branch: number theory
+entry_module: LeanPool.NumberTheoryToolkit
+authors:
+- Michel Hua
+source:
+  url: https://github.com/Commutator-IO/EulerArchivesProofs
+  github_repo: mycaule/lean-pool
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
+- ArithmeticFunction.eq_of_mul_sigma_one_eq
+- legendreSym.at_three
+- Int.exists_modEq_and_modEq_iff_gcd_dvd
+- Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
+- Nat.hasSum_one_div_sub_one_isPerfectPower
+- Nat.tendsto_prod_primesBelow_div_sub_one_atTop
+- hasSum_one_div_two_mul_add_one_pow
+main_results:
+- declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
+  informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
+- declaration: ArithmeticFunction.mul_sigma_one_le_sigma_one_mul
+  informal: For 0 < d and 0 < k, k σ(d) ≤ σ(dk).
+- declaration: ArithmeticFunction.le_sigma_one
+  informal: Every natural number n satisfies n ≤ σ(n).
+- declaration: ArithmeticFunction.eq_of_mul_sigma_one_eq
+  informal: If n σ(b) = m b with b, n > 0, n coprime to m and σ(n) = m, then b = n.
+- declaration: ArithmeticFunction.mul_sigma_one_ne_of_lt
+  informal: If n is coprime to m and m < σ(n), then n σ(b) ≠ m b for every b > 0.
+- declaration: legendreSym.at_three
+  informal: For a prime p = 2n + 1, the Legendre symbol (3/p) equals (−1)^n (p/3).
+- declaration: legendreSym.at_three_eq_one
+  informal: For a prime p = 2n + 1 with n ≡ 0 or 5 (mod 6), that is p ≡ ±1 (mod 12), (3/p) = 1.
+- declaration: legendreSym.at_three_eq_neg_one
+  informal: For a prime p = 2n + 1 with n ≡ 2 or 3 (mod 6), that is p ≡ ±5 (mod 12), (3/p) = −1.
+- declaration: Int.exists_modEq_and_modEq_iff_gcd_dvd
+  informal: Over ℤ, some z satisfies z ≡ p (mod a) and z ≡ q (mod b) if and only if gcd(a, b)
+    divides p − q.
+- declaration: Int.forall_modEq_iff_modEq_finset_lcm
+  informal: For a finite set s of integers, z ≡ p modulo every d in s if and only if z ≡ p modulo
+    the least common multiple of s.
+- declaration: Nat.exists_pow_eq_of_not_isPerfectPower
+  informal: Every m ≥ 2 is n^e with n ≥ 2 not a perfect power and e ≥ 1.
+- declaration: Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
+  informal: If n^e = n'^e' with n ≥ 2, n and n' not perfect powers and e, e' ≥ 1, then n = n'
+    and e = e'.
+- declaration: Nat.hasSum_one_div_sub_one_isPerfectPower
+  informal: The sum of 1/(m − 1) over the perfect powers m = a^b (a, b ≥ 2), each counted once,
+    is 1.
+- declaration: Nat.hasSum_one_div_smoothNumbers
+  informal: The sum of 1/m over the N-smooth numbers m equals the product of p/(p − 1) over the
+    primes p < N.
+- declaration: Nat.tendsto_prod_primesBelow_div_sub_one_atTop
+  informal: The product of p/(p − 1) over the primes p < N tends to infinity with N.
+- declaration: hasSum_one_div_two_mul_add_one_pow
+  informal: If the sum of 1/n^m over n is z, then the sum of 1/(2k + 1)^m over k is z − z/2^m.
+tags:
+- divisor-sums
+- legendre-symbol
+- chinese-remainder-theorem
+- perfect-powers
+- euler-products
+msc:
+- 11A25
+- 11A15
+- 11A07
+- 11N25
+- 11M06
+- 40A05
