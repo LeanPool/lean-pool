@@ -1762,6 +1762,55 @@ def decideWithSharedCover (cover : RectangleCover) (valid : cover.check = true)
           using contained))
       else decidableDyadicRejected cell
 
+/-- Find the candidate's integer bounds without carrying a proof down the search tree. -/
+def RectangleCover.lookupBounds : RectangleCover → ℤ → ℤ → Option (SI × SI)
+  | .empty, _, _ => none
+  | .covered _ phi theta, _, _ => some (phi, theta)
+  | .splitPhi cut lower upper, phi, theta =>
+    bif ShiftedGrid.endpointLE phi cut then lower.lookupBounds phi theta
+    else upper.lookupBounds phi theta
+  | .splitTheta cut lower upper, phi, theta =>
+    bif ShiftedGrid.endpointLE theta cut then lower.lookupBounds phi theta
+    else upper.lookupBounds phi theta
+
+/-- The bounds returned by a validated cover enclose a rectangle with a checked residual sign. -/
+theorem RectangleCover.lookupBounds_checked (cover : RectangleCover)
+    (valid : cover.check = true) {x y : ℤ} {phi theta : SI}
+    (found : cover.lookupBounds x y = some (phi, theta)) : checkGrid phi theta = true := by
+  induction cover with
+  | empty => cases found
+  | covered side lower upper =>
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj found)
+    exact checkGrid_of_checkSide side lower upper valid
+  | splitPhi cut lower upper lowerChecked upperChecked =>
+    obtain ⟨lowerValid, upperValid⟩ := Bool.and_eq_true_iff.mp valid
+    simp only [lookupBounds, Bool.cond_eq_ite] at found
+    split at found
+    · exact lowerChecked lowerValid found
+    · exact upperChecked upperValid found
+  | splitTheta cut lower upper lowerChecked upperChecked =>
+    obtain ⟨lowerValid, upperValid⟩ := Bool.and_eq_true_iff.mp valid
+    simp only [lookupBounds, Bool.cond_eq_ite] at found
+    split at found
+    · exact lowerChecked lowerValid found
+    · exact upperChecked upperValid found
+
+/-- Replay containment using an integer lookup and recover the sign proof at its result. -/
+def decideWithCoverLookup (cover : RectangleCover) (valid : cover.check = true)
+    (cell : AngleCell) [data : DyadicCell cell] : Decidable (cell.rejected = true) :=
+  withCheckedInterval (ofNumerators data.scale data.phi.endpoints) fun phi phi_eq =>
+  withCheckedInterval (ofNumerators data.scale data.theta.endpoints) fun theta theta_eq =>
+    match found : cover.lookupBounds phi.lo theta.lo with
+    | none => decidableDyadicRejected cell
+    | some (outerPhi, outerTheta) =>
+      if contained : (coversGrid outerPhi phi && coversGrid outerTheta theta) = true then
+        let rectangle : CheckedRectangle :=
+          ⟨outerPhi, outerTheta, RectangleCover.lookupBounds_checked cover valid found⟩
+        isTrue (rectangle.rejects (by
+          change (coversGrid outerPhi _ && coversGrid outerTheta _) = true
+          rwa [← phi_eq, ← theta_eq]))
+      else decidableDyadicRejected cell
+
 end DyadicReplay
 
 end ShortTaylor

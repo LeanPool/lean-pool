@@ -8,6 +8,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.PersistentSOS
 public import LeanPool.PersistentSOS.Contracts
+public import LeanPool.PersistentSOS.DefinitionContracts
 public import LeanPool.PersistentSOS.Definitions
 public import LeanPool.PersistentSOS.Derivatives
 public import LeanPool.PersistentSOS.Geometry
@@ -32,6 +33,7 @@ public import LeanPool.PersistentSOS.MomentBlockFull0UpdatesLater
 public import LeanPool.PersistentSOS.MomentBridge
 public import LeanPool.PersistentSOS.MomentData
 public import LeanPool.PersistentSOS.MomentGeneral
+public import LeanPool.PersistentSOS.MomentNormalization
 public import LeanPool.PersistentSOS.MomentNumerator
 public import LeanPool.PersistentSOS.Moments
 public import LeanPool.PersistentSOS.PSD

@@ -8,14 +8,19 @@ module
 
 public import LeanPool.C179Clock.C179ClockModel
 public import LeanPool.C179Clock.C179Winding.PrintedStatement
+public import LeanPool.C179Clock.C179Cover.ClockGeometry
 
 /-!
 # Clock rigidity from finite unmarked arrivals on hyperbolic surfaces
 
-Source: url:https://github.com/VanGogh7777/c179-lean/tree/a75456f144592903e5ee441219ce81a6a8262122
+Source: url:https://github.com/VanGogh7777/c179-lean/tree/4782a527a7870b789730e6e1db36f4e881aa634d/geometry
 Authors: Mark Gladden
 Status: verified
-Main declarations: `C179Clock.manuscript_headline`
+Main declarations: `C179Clock.manuscript_headline`,
+  `C179Cover.c179_E3_original_prop8_canonical_host_area`,
+  `C179Cover.c179_E3_native_presented_cover_arrival_converse`,
+  `C179Cover.actual_canonical_area_two_sided_isometry`,
+  `C179Cover.actual_clock_then_pointed_geometry`
 Tags: hyperbolic-geometry, inverse-problems, rigidity
 MSC: 53C22, 57M50
 -/

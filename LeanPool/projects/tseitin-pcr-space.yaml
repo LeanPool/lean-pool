@@ -1,0 +1,58 @@
+slug: tseitin-pcr-space
+title: Monomial space lower bounds for Tseitin refutations
+summary: >-
+  Proves monomial space lower bounds for polynomial calculus resolution of Tseitin formulas
+  on finite simple graphs over arbitrary fields. The proof relates Boolean monomial cells
+  to balanced terminal cuts and their cographic rank, and derives bounds for bridgeless
+  graphs and three-edge-connected expanders. The development includes a semantic
+  refutation model, the reduction from polynomial calculus, and an abstract finite-rank
+  version of Rado's independent transversal theorem.
+branch: proof complexity
+entry_module: LeanPool.TseitinPCRSpace
+authors:
+  - Yuki Obuchi
+source:
+  title: 'Monomial Space Lower Bounds for PCR Refutations of Tseitin Formulas: Terminal Separation and Linear Bounds on Expanders'
+  url: https://github.com/ObuchiYuki/tseitin-pcr-linear-space/blob/da5b2f63754429def3a083642b3d99f80b6da724/PROOF.md
+  doi: 10.5281/zenodo.24968873
+  github_repo: ObuchiYuki/tseitin-pcr-linear-space
+  commit: da5b2f63754429def3a083642b3d99f80b6da724
+  announcement_date: '2026-12-08T08:55:28Z'
+  announcement_url: https://github.com/ObuchiYuki/tseitin-pcr-linear-space/releases/tag/v1.0.0
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: The upstream README credits Claude for proof search and Lean formalization and Gemini for independent checks.
+main_declarations:
+  - TseitinPCRSpace.Solution.terminal_separation
+  - TseitinPCRSpace.Solution.bridgeless
+  - TseitinPCRSpace.Solution.three_edge_connected_strong
+main_results:
+  - declaration: TseitinPCRSpace.Solution.terminal_separation
+    informal: >-
+      A monomial-space-s polynomial calculus resolution refutation of a Tseitin formula
+      on a finite connected simple graph with at least two designated terminals gives
+      a cut of cographic rank at most 4s that leaves at most half the terminals,
+      rounded up, in each component.
+    source_ref: Theorem A, simple-graph case.
+  - declaration: TseitinPCRSpace.Solution.bridgeless
+    informal: >-
+      On a finite connected bridgeless simple graph with at least two vertices, the least
+      edge boundary of a vertex set containing between one third and two thirds of the
+      vertices is at most eight times the monomial space of any Tseitin refutation.
+    source_ref: Proposition E, simple-graph case.
+  - declaration: TseitinPCRSpace.Solution.three_edge_connected_strong
+    informal: >-
+      For a connected three-edge-connected finite simple graph on N vertices with edge
+      expansion at least h > 0, a refutation of an odd-charge Tseitin formula in monomial
+      space s satisfies N/2 < (12/h + 2)s + 1.
+    source_ref: Remark 9.2 with K = 3, strengthening Corollary D(1) to arbitrary maximum degree.
+msc:
+  - '03F20'
+  - '68Q17'
+  - '05C50'
+tags:
+  - proof complexity
+  - polynomial calculus
+  - Tseitin formulas
+  - graph expansion

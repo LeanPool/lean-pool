@@ -318,10 +318,10 @@ theorem energyAverage_le_hullMax (G : RealDyadicGrid) {S : Finset (ℤ × ℤ)} 
     (hc : c ∈ S) (g : ℝ → ℝ≥0∞) {x : ℝ} (hx : x ∈ dyadicGridCell G c.1 c.2) :
     dyadicEnergyAverage G g c ≤ dyadicHullMax G S g x := by
   classical
-  unfold dyadicHullMax
-  refine le_trans (le_of_eq ?_) (Finset.le_sup (f := fun c => (dyadicGridCell G c.1 c.2).indicator
-    (fun _ => dyadicEnergyAverage G g c) x) hc)
-  rw [Set.indicator_of_mem hx]
+  have h := Finset.le_sup (f := fun cell => (dyadicGridCell G cell.1 cell.2).indicator
+    (fun _ => dyadicEnergyAverage G g cell) x) hc
+  rw [Set.indicator_of_mem hx] at h
+  exact h
 
 /-- Blueprint lines 2433-2445 (`eq:near-band`): for each index `ν`, sparse pieces `Q` lying in
 the retained hull `H_ν`, with disjoint remainders `E_Q ⊆ Q ∩ R` of length at least `7|Q|/8`, and
@@ -1297,10 +1297,14 @@ theorem sum_swap_three_four {A B C : Type*} (VA : Finset A) (VB : Finset B) (VC 
       ∑ q ∈ s ×ˢ (u ×ˢ (t ×ˢ u)), G q.1 q.2.1 q.2.2.1 q.2.2.2 := by
     intro G; rw [Finset.sum_product]; simp_rw [Finset.sum_product]
   rw [h1 (fun a b c => ∑ i ∈ s, ∑ p ∈ u, ∑ j ∈ t, ∑ p' ∈ u, g a b c i p j p')]
-  simp_rw [h2]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun q _ =>
-    (h1 (fun a b c => g a b c q.1 q.2.1 q.2.2.1 q.2.2.2)).symm
+  calc
+    _ = ∑ w ∈ VA ×ˢ (VB ×ˢ VC), ∑ q ∈ s ×ˢ (u ×ˢ (t ×ˢ u)),
+        g w.1 w.2.1 w.2.2 q.1 q.2.1 q.2.2.1 q.2.2.2 :=
+      Finset.sum_congr rfl fun w _ => h2 (g w.1 w.2.1 w.2.2)
+    _ = _ := by
+      rw [Finset.sum_comm, h2 (fun i p j p' => ∑ a ∈ VA, ∑ b ∈ VB, ∑ c ∈ VC, g a b c i p j p')]
+      exact Finset.sum_congr rfl fun q _ =>
+        (h1 (fun a b c => g a b c q.1 q.2.1 q.2.2.1 q.2.2.2)).symm
 
 /-- Blueprint lines 2421-2423 with the band family: averaging `ε_{i₀} η_{j₀}` times the form of
 the randomized band tuple over three independent sign families gives the matched band sum
@@ -1397,6 +1401,8 @@ theorem form_sign_avg3 {κ' : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w�
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun p _ =>
       Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun p' _ => ?_
     ring
+  change _ = ∑ p ∈ u, F i₀ p j₀ p
+  clear_value F
   simp_rw [hexp]
   -- the coefficients
   have hcoef : ∀ i ∈ s, ∀ p ∈ u, ∀ j ∈ t, ∀ p' ∈ u,
@@ -1703,11 +1709,17 @@ section SparsePieceBound
 theorem prod_fin4_slots {a b c : Fin 4} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (α β γ δ : ℝ) :
     ∏ j, (if j = a then α else if j = b then β else if j = c then γ else δ) = α * β * γ * δ := by
-  rw [Fin.prod_univ_four]
-  fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    first
-    | exact absurd rfl hab | exact absurd rfl hac | exact absurd rfl hbc
-    | simp (disch := decide) only [ite_eq_left, ite_eq_right, mul_comm, mul_left_comm]
+  have hcard : ({a, b, c} : Finset (Fin 4)).card = 3 := by
+    rw [Finset.card_insert_of_notMem (by simp [hab, hac]), Finset.card_pair hbc]
+  obtain ⟨d, hd⟩ : ∃ d : Fin 4, d ∉ ({a, b, c} : Finset (Fin 4)) := by
+    by_contra! hall
+    have huniv : ({a, b, c} : Finset (Fin 4)) = Finset.univ := Finset.eq_univ_of_forall hall
+    rw [huniv, Finset.card_univ, Fintype.card_fin] at hcard
+    omega
+  have hd' : d ≠ a ∧ d ≠ b ∧ d ≠ c := by simpa only [Finset.mem_insert, Finset.mem_singleton,
+    not_or] using hd
+  rw [prod_fin4_distinct hab hac hd'.1.symm hbc hd'.2.1.symm hd'.2.2.symm]
+  simp only [ite_true, ite_false, hab.symm, hac.symm, hbc.symm, hd'.1, hd'.2.1, hd'.2.2]
 
 theorem avg_sqrt_eq {A : ℝ≥0∞} (hA : A ≠ ⊤) :
     A ^ (1 / 2 : ℝ) = ENNReal.ofReal (Real.sqrt A.toReal) := by
@@ -2536,12 +2548,58 @@ theorem two_two_tuple : ∀ σ : Fin 4 → Fin 3, ((∀ l, σ l ≠ 2) ∧
     (Finset.univ.filter fun l => σ l = 1).card = 2) → ∀ u : Fin 4,
     ∃ a b c d : Fin 4, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ σ c = 0 ∧ σ d = 0 ∧
       σ a = 1 ∧ σ b = 1 ∧ a ≠ u := by
-  decide
+  intro σ h u
+  obtain ⟨a, b, hab, hsides⟩ := Finset.card_eq_two.mp h.2.2
+  obtain ⟨c, d, hcd, hcores⟩ := Finset.card_eq_two.mp h.2.1
+  have ha : σ a = 1 :=
+    (Finset.mem_filter.mp (show a ∈ Finset.univ.filter (fun l => σ l = 1) by rw [hsides]; simp)).2
+  have hb : σ b = 1 :=
+    (Finset.mem_filter.mp (show b ∈ Finset.univ.filter (fun l => σ l = 1) by rw [hsides]; simp)).2
+  have hc : σ c = 0 :=
+    (Finset.mem_filter.mp (show c ∈ Finset.univ.filter (fun l => σ l = 0) by rw [hcores]; simp)).2
+  have hd : σ d = 0 :=
+    (Finset.mem_filter.mp (show d ∈ Finset.univ.filter (fun l => σ l = 0) by rw [hcores]; simp)).2
+  have side_ne_core {i j : Fin 4} (hi : σ i = 1) (hj : σ j = 0) : i ≠ j := by
+    rintro rfl
+    rw [hj] at hi
+    exact Fin.zero_ne_one hi
+  by_cases hau : a = u
+  · exact ⟨b, a, c, d, hab.symm, side_ne_core hb hc, side_ne_core hb hd, side_ne_core ha hc,
+      side_ne_core ha hd, hcd, hc, hd, hb, ha, hau ▸ hab.symm⟩
+  · exact ⟨a, b, c, d, hab, side_ne_core ha hc, side_ne_core ha hd, side_ne_core hb hc,
+      side_ne_core hb hd, hcd, hc, hd, ha, hb, hau⟩
 
 theorem card_two_two : (Finset.univ.filter fun σ : Fin 4 → Fin 3 => (∀ l, σ l ≠ 2) ∧
     (Finset.univ.filter fun l => σ l = 0).card = 2 ∧
     (Finset.univ.filter fun l => σ l = 1).card = 2).card = 6 := by
-  decide
+  classical
+  let sides (σ : Fin 4 → Fin 3) := Finset.univ.filter fun l => σ l = 1
+  let labels (s : Finset (Fin 4)) (l : Fin 4) : Fin 3 := if l ∈ s then 1 else 0
+  have sides_labels (s : Finset (Fin 4)) : sides (labels s) = s := by
+    ext l
+    by_cases hl : l ∈ s <;> simp [sides, labels, hl]
+  have cores_labels (s : Finset (Fin 4)) :
+      (Finset.univ.filter fun l => labels s l = 0) = Finset.univ \ s := by
+    ext l
+    by_cases hl : l ∈ s <;> simp [labels, hl]
+  calc
+    _ = ((Finset.univ : Finset (Fin 4)).powersetCard 2).card := by
+      refine Finset.card_nbij' sides labels ?_ ?_ ?_ (fun s _ => sides_labels s)
+      · intro σ hσ
+        exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, (Finset.mem_filter.mp hσ).2.2.2⟩
+      · intro s hs
+        have hcard := (Finset.mem_powersetCard.mp hs).2
+        refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun l => ?_, ?_, ?_⟩
+        · by_cases hl : l ∈ s <;> simp [labels, hl]
+        · rw [cores_labels, Finset.card_sdiff_of_subset (Finset.subset_univ s), hcard,
+            Finset.card_univ, Fintype.card_fin]
+        · exact (congrArg Finset.card (sides_labels s)).trans hcard
+      · intro σ hσ
+        have binary : ∀ j : Fin 3, j ≠ 2 → j = 0 ∨ j = 1 := by decide
+        funext l
+        rcases binary (σ l) ((Finset.mem_filter.mp hσ).2.1 l) with hl | hl <;>
+          simp [sides, labels, hl]
+    _ = 6 := by rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]; decide
 
 end TrilinearHT.Auto
 
@@ -4313,9 +4371,8 @@ theorem near_band_criticalM (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3
     positivity
   have hLg : 0 ≤ 1 + Real.log (2 + Mu) := by
     have hMu : 0 ≤ Mu := mul_nonneg (by positivity) hMu0
-    have : 0 ≤ Real.log (2 + Mu) := Real.log_nonneg (by linarith)
-    linarith
-  have hCh := (hullCutConstant_pos (half_pos hρ) (by linarith)).le
+    exact add_nonneg zero_le_one (Real.log_nonneg (by linarith only [hMu]))
+  have hCh := (hullCutConstant_pos (half_pos hρ) (by linarith only [hρ1])).le
   set cc := hullCutConstant (ρ / 2) * (N + 1 : ℕ) * (1 + Real.log (2 + Mu)) with hcc
   have hcc0 : 0 ≤ cc := by positivity
   set Ea := fp.stackEA Os sA mbA D N BA EWa / dyadicGridLength A.G A.R.1
@@ -4339,44 +4396,33 @@ theorem near_band_criticalM (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3
   have hY2 : hullCutConstant (ρ / 2) * ((N + 1 : ℕ) * Eb) * (1 + Real.log (2 + Mu)) = cc * Eb := by
     rw [hcc]; ring
   rw [hY1, hY2] at h
-  have hreal := near_real Ms (fun m => (Um m).filter fun I => ¬ ∃ e ∈ C,
-      dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)
-    (fun I => dyadicGridLength A.G I.1) (fun I => (dyadicGridLength_pos A.G I.1).le)
-    (fun m I => ∑ p ∈ u m, fp.Λc I (Function.update (Function.update (Function.update (F m) a
+  let uncut (m : Ω × bf.Grp × ℕ) := (Um m).filter fun I => ¬ ∃ e ∈ C,
+    dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2
+  let length (I : ℤ × ℤ) := dyadicGridLength A.G I.1
+  let bandForm (m : Ω × bf.Grp × ℕ) (I : ℤ × ℤ) :=
+    ∑ p ∈ u m, fp.Λc I (Function.update (Function.update (Function.update (F m) a
       ((fp.gBandC a sA mbA m.2.1 (jc m.1) (jd m.1) (e m.1) (D m.1) (p + 1) I.1 -
         fp.gBandC a sA mbA m.2.1 (jc m.1) (jd m.1) (e m.1) (D m.1) p I.1)
-          (Sa m.2.1 m.2.2 I.1))) b (Sb m.2.1 m.2.2 I.1)) c (Y m p)))
+          (Sa m.2.1 m.2.2 I.1))) b (Sb m.2.1 m.2.2 I.1)) c (Y m p))
+  have hreal := near_real Ms uncut length (fun I => (dyadicGridLength_pos A.G I.1).le) bandForm
     hX0 (mul_nonneg hcc0 hEa0) (mul_nonneg hcc0 hEb0) hR.le h
-  have hEa : Ea ≤ (fp.P + 2) * Γa := by
-    rw [div_le_iff₀ hR]; linarith
-  have hEb : Eb ≤ Γb := by
-    rw [div_le_iff₀ hR]; linarith
+  have hEa : Ea ≤ (fp.P + 2) * Γa := (div_le_iff₀ hR).2 hΓa
+  have hEb : Eb ≤ Γb := (div_le_iff₀ hR).2 hΓb
   have hco : ‖(o : ℂ) / fp.P‖ ≤ 2 / fp.P := by
     rw [norm_div, Complex.norm_natCast, Complex.norm_intCast]
     exact div_le_div_of_nonneg_right (by exact_mod_cast ho) hP0.le
   have hnum := near_coeff_le (P := fp.P) (by exact_mod_cast hP) hEa0 hEb0 hEa hEb hX0 hcc0
-  calc ∑ m ∈ Ms, ∑ I ∈ (Um m).filter (fun I => ¬ ∃ e ∈ C,
-          dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
-        dyadicGridLength A.G I.1 * ‖((o : ℂ) / fp.P) * ∑ p ∈ u m,
-          fp.Λc I (Function.update (Function.update (Function.update (F m) a
-            ((fp.gBandC a sA mbA m.2.1 (jc m.1) (jd m.1) (e m.1) (D m.1) (p + 1) I.1 -
-              fp.gBandC a sA mbA m.2.1 (jc m.1) (jd m.1) (e m.1) (D m.1) p I.1)
-                (Sa m.2.1 m.2.2 I.1))) b (Sb m.2.1 m.2.2 I.1)) c (Y m p))‖
-      ≤ 2 / fp.P * ∑ m ∈ Ms, ∑ I ∈ (Um m).filter (fun I => ¬ ∃ e ∈ C,
-          dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
-        dyadicGridLength A.G I.1 * ‖∑ p ∈ u m,
-          fp.Λc I (Function.update (Function.update (Function.update (F m) a
-            ((fp.gBandC a sA mbA m.2.1 (jc m.1) (jd m.1) (e m.1) (D m.1) (p + 1) I.1 -
-              fp.gBandC a sA mbA m.2.1 (jc m.1) (jd m.1) (e m.1) (D m.1) p I.1)
-                (Sa m.2.1 m.2.2 I.1))) b (Sb m.2.1 m.2.2 I.1)) c (Y m p))‖ := by
+  calc ∑ m ∈ Ms, ∑ I ∈ uncut m, length I * ‖((o : ℂ) / fp.P) * bandForm m I‖
+      ≤ 2 / fp.P * ∑ m ∈ Ms, ∑ I ∈ uncut m, length I * ‖bandForm m I‖ := by
         rw [Finset.mul_sum]
         refine Finset.sum_le_sum fun m _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_le_sum fun I _ => ?_
         rw [norm_mul]
         have hl := (dyadicGridLength_pos A.G I.1).le
-        calc dyadicGridLength A.G I.1 * (‖(o : ℂ) / fp.P‖ * ‖_‖)
-            ≤ dyadicGridLength A.G I.1 * (2 / fp.P * ‖_‖) := by gcongr
+        calc length I * (‖(o : ℂ) / fp.P‖ * ‖bandForm m I‖)
+            ≤ length I * (2 / fp.P * ‖bandForm m I‖) :=
+              mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hco (norm_nonneg _)) hl
           _ = _ := by ring
     _ ≤ 2 / fp.P * (8 / 7 * X * Real.sqrt ((cc * Ea) * (cc * Eb)) *
           dyadicGridLength A.G A.R.1) :=
@@ -4694,9 +4740,9 @@ theorem band_sum_leM (I : ℤ × ℤ) {a b e f : Fin 4} (hab : a ≠ b) (hae : a
         (Real.sqrt (∑ p ∈ u, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
           (dyadicGridCell_measurable A.G I.1 I.2) (Y p)‖ ^ 2) /
             Real.sqrt (dyadicGridLength A.G I.1))) := by
-  set rI := columnL2Restriction (V := bf.Lab ⊕ Fin fp.Mc) (dyadicGridCell A.G I.1 I.2)
+  set! rI := columnL2Restriction (V := bf.Lab ⊕ Fin fp.Mc) (dyadicGridCell A.G I.1 I.2)
     (dyadicGridCell_measurable A.G I.1 I.2)
-  set s := Real.sqrt (dyadicGridLength A.G I.1)
+  set! s := Real.sqrt (dyadicGridLength A.G I.1)
   have hs : 0 < s := Real.sqrt_pos.mpr (dyadicGridLength_pos A.G I.1)
   have hC := localFormUniformConstant_nonneg κ'
   have hterm : ∀ p, ‖fp.Λc I (Function.update (Function.update (Function.update
@@ -4724,7 +4770,8 @@ theorem band_sum_leM (I : ℤ × ℤ) {a b e f : Fin 4} (hab : a ≠ b) (hae : a
     _ ≤ localFormUniformConstant κ' * ((‖rI F‖ / s) * (‖rI W‖ / s) *
           ((Real.sqrt (∑ p ∈ u, ‖rI (X p)‖ ^ 2) * Real.sqrt (∑ p ∈ u, ‖rI (Y p)‖ ^ 2)) /
             (s * s))) := by
-        gcongr
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right h (mul_nonneg hs.le hs.le)) hFW) hC
     _ = _ := by ring
 
 /-- The near band form at a use: the band sum of the cell form with the band families `X, Y` in
@@ -4789,14 +4836,14 @@ theorem nearForm_unflaggedM (I : ℤ × ℤ) {a b e f : Fin 4} (hab : a ≠ b) (
           C₀ * (‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
             (dyadicGridCell_measurable A.G I.1 I.2) (Fc - Fb)‖ /
               Real.sqrt (dyadicGridLength A.G I.1)))) := by
-  set rI := columnL2Restriction (V := bf.Lab ⊕ Fin fp.Mc) (dyadicGridCell A.G I.1 I.2)
+  set! rI := columnL2Restriction (V := bf.Lab ⊕ Fin fp.Mc) (dyadicGridCell A.G I.1 I.2)
     (dyadicGridCell_measurable A.G I.1 I.2)
-  set s := Real.sqrt (dyadicGridLength A.G I.1)
+  set! s := Real.sqrt (dyadicGridLength A.G I.1)
   have hs : 0 < s := Real.sqrt_pos.mpr (dyadicGridLength_pos A.G I.1)
   have hC := localFormUniformConstant_nonneg κ'
-  set w := ‖rI W‖ / s
-  set dY := Real.sqrt (∑ p ∈ u, ‖rI (Yc p - Yb p)‖ ^ 2) / s
-  set dF := ‖rI (Fc - Fb)‖ / s
+  set! w := ‖rI W‖ / s
+  set! dY := Real.sqrt (∑ p ∈ u, ‖rI (Yc p - Yb p)‖ ^ 2) / s
+  set! dF := ‖rI (Fc - Fb)‖ / s
   have hw : 0 ≤ w := by positivity
   have hdY : 0 ≤ dY := by positivity
   have hdF : 0 ≤ dF := by positivity
@@ -4807,7 +4854,6 @@ theorem nearForm_unflaggedM (I : ℤ × ℤ) {a b e f : Fin 4} (hab : a ≠ b) (
       _ = ‖rI Fc‖ / s + ‖rI Fb‖ / s := add_div _ _ _
       _ ≤ C₀ + 2 * C₀ := add_le_add hFc hFb
       _ = 3 * C₀ := by ring
-  have hdiff : ∀ p, Yc p - Yb p = (Yc - Yb) p := fun p => rfl
   have h1 := fp.band_sum_leM I hab hae haf hbe hbf hef z u X (Yc - Yb) W Fc
   have h2 := fp.band_sum_leM I hab hae haf hbe hbf hef z u X Yc W (Fc - Fb)
   have h3 := fp.band_sum_leM I hab hae haf hbe hbf hef z u X (Yc - Yb) W (Fc - Fb)
@@ -4815,16 +4861,19 @@ theorem nearForm_unflaggedM (I : ℤ × ℤ) {a b e f : Fin 4} (hab : a ≠ b) (
   rw [fp.nearForm_freezeM I hae hbe hef haf hbf z u X Yc Yb W Fc Fb]
   have e1 : ‖fp.nearFormM I a b e f z u X (Yc - Yb) W Fc‖ ≤
       localFormUniformConstant κ' * (C₀ * w * SA * dY) := by
-    refine h1.trans (mul_le_mul_of_nonneg_left ?_ hC)
-    gcongr
+    have hFcW := mul_le_mul_of_nonneg_right hFc hw
+    have hFcWX := mul_le_mul hFcW hX (by positivity) (mul_nonneg hC₀ hw)
+    exact h1.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hFcWX hdY) hC)
   have e2 : ‖fp.nearFormM I a b e f z u X Yc W (Fc - Fb)‖ ≤
       localFormUniformConstant κ' * (dF * w * SA * C₀) := by
-    refine h2.trans (mul_le_mul_of_nonneg_left ?_ hC)
-    gcongr
+    have hX' := mul_le_mul_of_nonneg_left hX (mul_nonneg hdF hw)
+    have hY := mul_le_mul hX' hYc (by positivity) (mul_nonneg (mul_nonneg hdF hw) hSA)
+    exact h2.trans (mul_le_mul_of_nonneg_left hY hC)
   have e3 : ‖fp.nearFormM I a b e f z u X (Yc - Yb) W (Fc - Fb)‖ ≤
       localFormUniformConstant κ' * (3 * C₀ * w * SA * dY) := by
-    refine h3.trans (mul_le_mul_of_nonneg_left ?_ hC)
-    gcongr
+    have hFW := mul_le_mul_of_nonneg_right hdF3 hw
+    have hFWX := mul_le_mul hFW hX (by positivity) (mul_nonneg (mul_nonneg (by norm_num) hC₀) hw)
+    exact h3.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hFWX hdY) hC)
   calc _ ≤ ‖fp.nearFormM I a b e f z u X Yb W Fb‖ +
         ‖fp.nearFormM I a b e f z u X (Yc - Yb) W Fc‖ +
         ‖fp.nearFormM I a b e f z u X Yc W (Fc - Fb)‖ +
@@ -4836,7 +4885,7 @@ theorem nearForm_unflaggedM (I : ℤ × ℤ) {a b e f : Fin 4} (hab : a ≠ b) (
             localFormUniformConstant κ' * (dF * w * SA * C₀) +
             localFormUniformConstant κ' * (3 * C₀ * w * SA * dY) =
             localFormUniformConstant κ' * (w * SA * (4 * C₀ * dY + C₀ * dF)) := by ring
-        linarith
+        linarith only [e1, e2, e3, this]
 
 end ActiveSetup.BasicFamilies.FamParams
 

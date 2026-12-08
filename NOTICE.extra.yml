@@ -182,6 +182,18 @@ FormalizationOfBoundedArithmetic:
     template text "Copyright (c) [year] [fullname]"; the repository owner of
     record is "ruplet".
 
+FPPLimitShape:
+  attribution: |-
+    PercolationContinuity -- Lean 4 / Mathlib formalisation of theta(p_c) = 0 for bond percolation on Z^d, d >= 2
+    (the `percolation/` project of https://github.com/anthropics/formal-math)
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    Responsible author and maintainer: Justin Leder. The Lean sources in this repository were written by an
+    AI system (Anthropic's Claude models) working autonomously under his direction. See README.md,
+    "Provenance and review status".
+
 GrothendieckVanishing:
   relicensed: |-
     Originally distributed under the Creative Commons

@@ -369,6 +369,7 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.C
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.ChainRule
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.Defs
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.Norm
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.NumeratorOne
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.Signs
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Terminal
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Terminal.Numerators

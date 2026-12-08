@@ -5,6 +5,7 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700005Prefixes
 import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
@@ -156,20 +157,7 @@ theorem checked40 : StepValid model40 9000000000000 step40 0 1 100 := by
     · exact excluded40_8
     · exact excluded40_9
 theorem next40 : model40.insert step40 = model41 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded41_0 : ExcludedOn (model41.B 0 ++ [step41.q]) 9000000000000 (model41.caps 0)
     (model41.ord 0) 0 1 100 := by
@@ -252,20 +240,7 @@ theorem checked41 : StepValid model41 9000000000000 step41 0 1 100 := by
     · exact excluded41_8
     · exact excluded41_9
 theorem next41 : model41.insert step41 = model42 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 -- Verify the shared tails in one proof to bound the kernel working set.
 private theorem checkedFan42Owner0Part1Checks :
@@ -313,11 +288,8 @@ theorem excluded42_0 : ExcludedOn (model42.B 0 ++ [step42.q]) 9000000000000 (mod
       (some (8, 2, 5)) fan42Owner0Part1)))))))))))) (den := 9000000000000) (fuel
       := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan42Owner0Part1,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded42_0
+      checkedFan42Owner0Part1
 
 theorem excluded42_1 : ExcludedOn (model42.B 1 ++ [step42.q]) 9000000000000 (model42.caps 1)
     (model42.ord 1) 0 1 100 := by
@@ -359,11 +331,8 @@ theorem excluded42_2 : ExcludedOn (model42.B 2 ++ [step42.q]) 9000000000000 (mod
       fan42Owner2Part0)))))))))))))))))))))))) (den :=
       9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan42Owner2Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded42_2
+      checkedFan42Owner2Part0
 
 theorem excluded42_4 : ExcludedOn (model42.B 4 ++ [step42.q]) 9000000000000 (model42.caps 4)
     (model42.ord 4) 0 1 100 := by
@@ -425,20 +394,7 @@ theorem checked42 : StepValid model42 9000000000000 step42 0 1 100 := by
     · exact excluded42_8
     · exact excluded42_9
 theorem next42 : model42.insert step42 = model43 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded43_1 : ExcludedOn (model43.B 1 ++ [step43.q]) 9000000000000 (model43.caps 1)
     (model43.ord 1) 0 1 100 := by
@@ -487,11 +443,8 @@ theorem excluded43_2 : ExcludedOn (model43.B 2 ++ [step43.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) 0 1 100
       (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan43Owner2Part1,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded43_2
+      checkedFan43Owner2Part1
 
 -- Limit kernel memory by checking this fan tail separately.
 private theorem checkedFan43Owner3Part0 :
@@ -508,11 +461,8 @@ theorem excluded43_3 : ExcludedOn (model43.B 3 ++ [step43.q]) 9000000000000 (mod
       1 100
       (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan43Owner3Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded43_3
+      checkedFan43Owner3Part0
 
 theorem excluded43_4 : ExcludedOn (model43.B 4 ++ [step43.q]) 9000000000000 (model43.caps 4)
     (model43.ord 4) 0 1 100 := by
@@ -574,20 +524,7 @@ theorem checked43 : StepValid model43 9000000000000 step43 0 1 100 := by
     · exact excluded43_8
     · exact excluded43_9
 theorem next43 : model43.insert step43 = model44 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded44_1 : ExcludedOn (model44.B 1 ++ [step44.q]) 9000000000000 (model44.caps 1)
     (model44.ord 1) 0 1 100 := by
@@ -750,12 +687,11 @@ theorem excluded44_2 : ExcludedOn (model44.B 2 ++ [step44.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) 0 1 100
       (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan44Owner2Part1, checkedFan44Owner2Part3, checkedFan44Owner2Part5,
-      checkedFan44Owner2Part7,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded44_2
+      checkedFan44Owner2Part1
+      checkedFan44Owner2Part3
+      checkedFan44Owner2Part5
+      checkedFan44Owner2Part7
 
 -- Limit kernel memory by checking this fan tail separately.
 private theorem checkedFan44Owner3Part0 :
@@ -770,11 +706,8 @@ theorem excluded44_3 : ExcludedOn (model44.B 3 ++ [step44.q]) 9000000000000 (mod
       5)) (some (4, 0, 5)) fan44Owner3Part0)) (den := 9000000000000) (fuel
       := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan44Owner3Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded44_3
+      checkedFan44Owner3Part0
 
 theorem excluded44_4 : ExcludedOn (model44.B 4 ++ [step44.q]) 9000000000000 (model44.caps 4)
     (model44.ord 4) 0 1 100 := by
@@ -836,20 +769,7 @@ theorem checked44 : StepValid model44 9000000000000 step44 0 1 100 := by
     · exact excluded44_8
     · exact excluded44_9
 theorem next44 : model44.insert step44 = model45 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 -- Verify the shared tails in one proof to bound the kernel working set.
 private theorem checkedFan45Owner0Part1Checks :
@@ -900,11 +820,8 @@ theorem excluded45_0 : ExcludedOn (model45.B 0 ++ [step45.q]) 9000000000000 (mod
       (some (8, 9, 6)) (some (8, 9, 6)) fan45Owner0Part1)))))))))))))))) (den := 9000000000000)
       (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan45Owner0Part1,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded45_0
+      checkedFan45Owner0Part1
 
 theorem excluded45_1 : ExcludedOn (model45.B 1 ++ [step45.q]) 9000000000000 (model45.caps 1)
     (model45.ord 1) 0 1 100 := by
@@ -942,11 +859,8 @@ theorem excluded45_4 : ExcludedOn (model45.B 4 ++ [step45.q]) 9000000000000 (mod
       fan45Owner4Part0)))) (den := 9000000000000)
       (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan45Owner4Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded45_4
+      checkedFan45Owner4Part0
 
 theorem excluded45_6 : ExcludedOn (model45.B 6 ++ [step45.q]) 9000000000000 (model45.caps 6)
     (model45.ord 6) 0 1 100 := by
@@ -1009,20 +923,7 @@ theorem checked45 : StepValid model45 9000000000000 step45 0 1 100 := by
     · exact excluded45_8
     · exact excluded45_9
 theorem next45 : model45.insert step45 = model46 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 -- Verify the shared tails in one proof to bound the kernel working set.
 private theorem checkedFan46Owner0Part1Checks :
@@ -1076,11 +977,8 @@ theorem excluded46_0 : ExcludedOn (model46.B 0 ++ [step46.q]) 9000000000000 (mod
       fan46Owner0Part1)))))))))))))))))) (den := 9000000000000)
       (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan46Owner0Part1,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedReplayFanForExcluded46_0
+      checkedFan46Owner0Part1
 
 theorem excluded46_1 : ExcludedOn (model46.B 1 ++ [step46.q]) 9000000000000 (model46.caps 1)
     (model46.ord 1) 0 1 100 := by
@@ -1170,20 +1068,7 @@ theorem checked46 : StepValid model46 9000000000000 step46 0 1 100 := by
     · exact excluded46_8
     · exact excluded46_9
 theorem next46 : model46.insert step46 = model47 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded47_0 : ExcludedOn (model47.B 0 ++ [step47.q]) 9000000000000 (model47.caps 0)
     (model47.ord 0) 0 1 100 := by
@@ -1291,20 +1176,7 @@ theorem checked47 : StepValid model47 9000000000000 step47 0 1 100 := by
     · exact excluded47_8
     · exact excluded47_9
 theorem next47 : model47.insert step47 = model48 := by
-  apply Model.ext_checkpoint_owners
-  intro j
-  fin_cases j
-  all_goals constructor
-  all_goals try
-    guard_target = _ ∧ _
-    constructor
-  all_goals try
-    guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
-  all_goals try
-    guard_target = (_ : List Cap) = _
-    as_aux_lemma => rfl
-  all_goals as_aux_lemma => rfl
+  check_checkpoint_fields
 
 end Aown160000170000
 end ConwaySoifer.Simplified.Certificates

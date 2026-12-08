@@ -7,6 +7,7 @@ module
 
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateInputs
 import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateReplay
+import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateGrid
 import Mathlib.Tactic.NormNum
 import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 
@@ -61,13 +62,13 @@ private theorem rectangleBlockReplay_eq (row start length : ℕ) :
     rw [AreaReplay.nicheBlock_eq]
     rfl)
 
-@[instance_reducible] private def decideMagnitudeBlock (row start length : ℕ) (expected : ℤ) :
+@[instance_reducible] private def decideGridBlock (row start length : ℕ) (expected : ℤ) :
     Decidable (rectangleBlock row start length = expected) :=
-  decidable_of_iff (AreaReplay.nicheBlockMagnitudes row start length = expected) (by
-    rw [AreaReplay.nicheBlockMagnitudes_eq, AreaReplay.nicheBlock_eq]
+  decidable_of_iff (AreaGrid.nicheBlock row start length = expected) (by
+    rw [AreaGrid.nicheBlock_eq, AreaReplay.nicheBlockMagnitudes_eq, AreaReplay.nicheBlock_eq]
     rfl)
 
-attribute [local instance 1100] decideMagnitudeBlock
+attribute [local instance 1200] decideGridBlock
 
 private theorem nicheRow0First : rectangleBlock 0 0 32 =
     8845072297334670692780361894254852519218486529319646026 := by gerver_kernel_decide

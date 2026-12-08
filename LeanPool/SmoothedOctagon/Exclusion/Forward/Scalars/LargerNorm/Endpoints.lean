@@ -57,6 +57,39 @@ noncomputable def fsNormValueRat (a t : ℝ) : ℝ :=
 
 private noncomputable def fsV_lead (a : ℝ) : ℝ := (1 + a) ^ 3 / (2 * (1 - a) ^ 2)
 
+private theorem fsNorm_denominators {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
+    (ht : 0 ≤ t) (ht2 : t ≤ 2) :
+    1 - a ≠ 0 ∧ 1 + t ≠ 0 ∧ 1 - a * (1 + t) ≠ 0 := by
+  have hm := mul_le_mul_of_nonneg_left (show 1 + t ≤ 3 by linarith) ha
+  exact ⟨ne_of_gt (by linarith), ne_of_gt (by linarith), ne_of_gt (by linarith)⟩
+
+private theorem fsNorm_substitution {a t : ℝ} (hb : 1 - a ≠ 0) (hl : 1 + t ≠ 0) :
+    let z := (1 + a) / (1 - a)
+    let U := 4 / ((1 - a) ^ 2 * (1 + t)) - z ^ 2
+    (1 + z = 2 / (1 - a)) ∧
+      (z ^ 2 + U = 4 / ((1 - a) ^ 2 * (1 + t))) ∧
+      (1 + U = 4 * (1 - a * (1 + t)) / ((1 - a) ^ 2 * (1 + t))) ∧
+      (3 - U = 4 * ((a ^ 2 - a + 1) * (1 + t) - 1) / ((1 - a) ^ 2 * (1 + t))) ∧
+      (U - z = (4 - 2 * (1 + a) * (1 + t)) / ((1 - a) ^ 2 * (1 + t))) ∧
+      (z - 1 = 2 * a / (1 - a)) := by
+  dsimp only
+  refine ⟨?_, by ring, ?_, ?_, ?_, ?_⟩ <;> field_simp [hb, hl] <;> ring
+
+/-- Normalize the rational value before substituting the interpolation nodes. -/
+private theorem fsNormValueRat_closedForm {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
+    (ht : 0 ≤ t) (ht2 : t ≤ 2) :
+    fsNormValueRat a t = a * (31 - 16 * a) / 32 +
+      (16 * a ^ 3 - 62 * a ^ 2 - 33 * a - 34) / (32 * (1 - a)) * t +
+      (1 + a) * (31 * (1 - a) ^ 2 + 49) / (32 * (1 - a) ^ 2) * t ^ 2 +
+      fsV_lead a * t ^ 3 := by
+  obtain ⟨hb, hl, hc⟩ := fsNorm_denominators ha ha1 ht ht2
+  obtain ⟨hS, hZ, hK, hd, hUz, hy⟩ := fsNorm_substitution hb hl
+  unfold fsNormValueRat fsNormRat fsV_lead
+  dsimp only
+  rw [hS, hZ, hK, hd, hUz, hy]
+  field_simp [hb, hl, hc]
+  ring
+
 /-- Cubic reconstruction is used only to differentiate the rational part. -/
 private theorem fsV_R_cubic {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
     (ht : 0 ≤ t) (ht1 : t ≤ 1 / 4) :
@@ -65,26 +98,12 @@ private theorem fsV_R_cubic {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
       (fsNormValueRat a 2 - 2 * fsNormValueRat a 1 + fsNormValueRat a 0 - 6 * fsV_lead a)
         / 2 * t * (t - 1) +
       fsV_lead a * t ^ 3 := by
-  have hb : 0 < 1 - a := by linarith
-  have hl : 0 < 1 + t := by linarith
-  have hc : 0 < 1 - a * (1 + t) := by nlinarith
-  have hc2 : 0 < 1 - 2 * a := by linarith
-  have hc3 : 0 < 1 - 3 * a := by linarith
-  unfold fsNormValueRat fsNormRat fsV_lead
-  dsimp only
-  have he : 1 + (4 / ((1 - a) ^ 2 * (1 + t)) - ((1 + a) / (1 - a)) ^ 2) =
-      4 * (1 - a * (1 + t)) / ((1 - a) ^ 2 * (1 + t)) := by field_simp; ring
-  rw [he]
-  have he2 : 1 + (4 / ((1 - a) ^ 2 * (1 + (1 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      2 * (1 - 2 * a) / (1 - a) ^ 2 := by field_simp; ring
-  have he3 : 1 + (4 / ((1 - a) ^ 2 * (1 + (2 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 * (1 - 3 * a) / (3 * (1 - a) ^ 2) := by field_simp; ring
-  have he1 : 1 + (4 / ((1 - a) ^ 2 * (1 + (0 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 / (1 - a) := by field_simp; ring
-  rw [he2, he3, he1]
-  field_simp
-  ring_nf
-  field_simp [show (1 - a * 2 : ℝ) ≠ 0 by linarith]
+  rw [fsNormValueRat_closedForm ha ha1 ht (by linarith),
+    fsNormValueRat_closedForm (t := 0) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 1) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 2) ha ha1 (by norm_num) (by norm_num)]
+  norm_num
+  field_simp [show (1 - a : ℝ) ≠ 0 by linarith]
   ring
 
 private noncomputable def fsV_quadLog (A B C l : ℝ) : ℝ :=
@@ -274,22 +293,15 @@ private theorem fsV_V3_pos {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
 private theorem fsV_V2_bottom {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7) :
     fsV_valueSecond a 0 = a / (16 * (1 - a) ^ 2) *
       (2 + a - 33 * a ^ 2 + 64 * (1 - a) * (-Real.log (1 - a) - a)) := by
-  have hb : 0 < 1 - a := by linarith
-  have hc2 : 0 < 1 - 2 * a := by linarith
-  have hc3 : 0 < 1 - 3 * a := by linarith
-  have he2 : 1 + (4 / ((1 - a) ^ 2 * (1 + (1 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      2 * (1 - 2 * a) / (1 - a) ^ 2 := by field_simp; ring
-  have he3 : 1 + (4 / ((1 - a) ^ 2 * (1 + (2 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 * (1 - 3 * a) / (3 * (1 - a) ^ 2) := by field_simp; ring
-  have he1 : 1 + (4 / ((1 - a) ^ 2 * (1 + (0 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 / (1 - a) := by field_simp; ring
-  unfold fsV_valueSecond fsV_cubicSecond fsV_quadratic fsV_lead fsNormValueRat fsNormRat
-    fsV_quadLog2 fsV_affineLog2
-  dsimp only
-  rw [he2, he3, he1]
+  have hb : 1 - a ≠ 0 := by linarith
+  unfold fsV_valueSecond fsV_cubicSecond fsV_quadratic fsV_quadLog2 fsV_affineLog2
+  rw [fsNormValueRat_closedForm (t := 0) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 1) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 2) ha ha1 (by norm_num) (by norm_num)]
   norm_num
-  field_simp
-  ring_nf
+  unfold fsV_lead
+  field_simp [hb]
+  ring
 
 private theorem fsV_V_bottom {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7) :
     fsV_valueModel a 0 = (1 - a) * Real.log (1 - a) + a * (31 - 16 * a) / 32 := by
@@ -616,26 +628,30 @@ private noncomputable def fsT_slopeLinear (a : ℝ) : ℝ :=
 private noncomputable def fsT_slopeModel (a t : ℝ) : ℝ :=
   fsT_slopeLead a * t ^ 2 + fsT_slopeLinear a * t + fsT_slopeConst a + fsT_slopeRecip a / (1 + t)
 
+/-- Separate the pole at `t = -1` from the quadratic part of the slope. -/
+private theorem fsT_slopeRat_closedForm {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
+    (ht : 0 ≤ t) (ht2 : t ≤ 2) :
+    fsT_slopeRat a t = fsT_slopeLead a * t ^ 2 +
+      (47 * a ^ 3 - 47 * a ^ 2 - 62 * a + 32) / (32 * (1 - a) ^ 2) * t +
+      (-15 * a ^ 2 + 62 * a - 2) / (32 * (1 - a)) + fsT_slopeRecip a / (1 + t) := by
+  obtain ⟨hb, hl, hc⟩ := fsNorm_denominators ha ha1 ht ht2
+  obtain ⟨hS, hZ, hK, hd, hUz, hy⟩ := fsNorm_substitution hb hl
+  unfold fsT_slopeRat fsNormSlopeRat fsT_slopeLead fsT_slopeRecip
+  dsimp only
+  rw [hS, hZ, hK, hd, hUz, hy]
+  field_simp [hb, hl, hc]
+  ring
+
 private theorem fsT_slope_eq {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
     (ht : 0 ≤ t) (ht1 : t ≤ 1 / 4) : fsT_slopeRat a t = fsT_slopeModel a t := by
-  have hb : 0 < 1 - a := by linarith
-  have hl : 0 < 1 + t := by linarith
-  have hc : 0 < 1 - a * (1 + t) := by nlinarith
-  have hc2 : 0 < 1 - 2 * a := by linarith
-  have he : 1 + (4 / ((1 - a) ^ 2 * (1 + t)) - ((1 + a) / (1 - a)) ^ 2) =
-      4 * (1 - a * (1 + t)) / ((1 - a) ^ 2 * (1 + t)) := by field_simp; ring
-  have he2 : 1 + (4 / ((1 - a) ^ 2 * (1 + (1 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      2 * (1 - 2 * a) / (1 - a) ^ 2 := by field_simp; ring
-  have he1 : 1 + (4 / ((1 - a) ^ 2 * (1 + (0 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 / (1 - a) := by field_simp; ring
-  unfold fsT_slopeModel fsT_slopeLinear fsT_slopeConst fsT_slopeRat
-    fsNormSlopeRat fsT_slopeLead fsT_slopeRecip
-  dsimp only
-  rw [he, he2, he1]
-  field_simp
+  rw [fsT_slopeRat_closedForm ha ha1 ht (by linarith)]
+  unfold fsT_slopeModel fsT_slopeLinear fsT_slopeConst
+  rw [fsT_slopeRat_closedForm (t := 0) ha ha1 (by norm_num) (by norm_num),
+    fsT_slopeRat_closedForm (t := 1) ha ha1 (by norm_num) (by norm_num)]
+  norm_num
+  field_simp [show (1 - a : ℝ) ≠ 0 by linarith]
   ring_nf
-  field_simp [show (1 - a * 2 : ℝ) ≠ 0 by linarith]
-  ring
+  simp
 
 private theorem fsT_rat_eq {a t : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7)
     (ht : 0 ≤ t) (ht1 : t ≤ 1 / 4) :
@@ -847,25 +863,17 @@ private theorem fsT_first_bottom {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7) :
     fsT_first a 0 =
       a * (23 + 11 * a - 2 * a ^ 2 * (81 + 106 * a + 40 * a ^ 2)) / (96 * (1 - a) ^ 2) +
       (5 * a ^ 2 + 13 * a + 10) / (3 * (1 - a)) * (-Real.log (1 - a) - a - a ^ 2 / 2) := by
-  have hb : 0 < 1 - a := by linarith
-  have hc2 : 0 < 1 - 2 * a := by linarith
-  have hc3 : 0 < 1 - 3 * a := by linarith
-  have he2 : 1 + (4 / ((1 - a) ^ 2 * (1 + (1 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      2 * (1 - 2 * a) / (1 - a) ^ 2 := by field_simp; ring
-  have he3 : 1 + (4 / ((1 - a) ^ 2 * (1 + (2 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 * (1 - 3 * a) / (3 * (1 - a) ^ 2) := by field_simp; ring
-  have he1 : 1 + (4 / ((1 - a) ^ 2 * (1 + (0 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 / (1 - a) := by field_simp; ring
   unfold fsT_first fsT_ratFirst fsT_linear fsT_quadratic fsT_lead fsT_recip
-    fsT_span0 fsT_span1 fsT_slopeLinear fsT_slopeConst fsT_slopeRecip fsT_slopeLead fsT_slopeRat
-    fsV_linear fsV_quadratic fsV_lead fsV_quadLog1 fsV_affineLog1 fsT_p2 fsT_p1 fsT_p0 fsT_k
+    fsT_span0 fsT_span1 fsT_slopeLinear fsT_slopeConst fsT_slopeRecip fsT_slopeLead
+    fsV_linear fsV_quadratic fsV_quadLog1 fsV_affineLog1 fsT_p2 fsT_p1 fsT_p0 fsT_k
+  rw [fsNormValueRat_closedForm (t := 0) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 1) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 2) ha ha1 (by norm_num) (by norm_num),
+    fsT_slopeRat_closedForm (t := 0) ha ha1 (by norm_num) (by norm_num),
+    fsT_slopeRat_closedForm (t := 1) ha ha1 (by norm_num) (by norm_num)]
   norm_num
-  unfold fsNormValueRat fsNormRat fsNormSlopeRat
-  dsimp only
-  rw [he2, he3, he1]
-  field_simp
-  ring_nf
-  field_simp [show (4 - a * 8 : ℝ) ≠ 0 by linarith, show (1 - a * 2 : ℝ) ≠ 0 by linarith]
+  unfold fsV_lead fsT_slopeLead fsT_slopeRecip
+  field_simp [show (1 - a : ℝ) ≠ 0 by linarith]
   ring
 
 private theorem fsT_bottom_nonneg {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7) : 0 ≤ fsT_first a 0 := by
@@ -1005,38 +1013,26 @@ private theorem fsT_ratFirst_upper (a : ℝ) :
 private theorem fsT_V1_upper {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7) :
     fsV_cubicFirst a (1 / 4) = -(1 - a) ^ 2 / 2 - 65 * (1 - a) / 64 + 79 / 16 -
       347 / (64 * (1 - a)) + 73 / (32 * (1 - a) ^ 2) := by
-  have hb : 0 < 1 - a := by linarith
-  have hc2 : 0 < 1 - 2 * a := by linarith
-  have hc3 : 0 < 1 - 3 * a := by linarith
-  have he2 : 1 + (4 / ((1 - a) ^ 2 * (1 + (1 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      2 * (1 - 2 * a) / (1 - a) ^ 2 := by field_simp; ring
-  have he3 : 1 + (4 / ((1 - a) ^ 2 * (1 + (2 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 * (1 - 3 * a) / (3 * (1 - a) ^ 2) := by field_simp; ring
-  have he1 : 1 + (4 / ((1 - a) ^ 2 * (1 + (0 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 / (1 - a) := by field_simp; ring
-  unfold fsV_cubicFirst fsV_linear fsV_quadratic fsV_lead fsNormValueRat fsNormRat
-  dsimp only
-  rw [he2, he3, he1]
-  field_simp
-  ring_nf
-  field_simp [show (4 - a * 8 : ℝ) ≠ 0 by linarith, show (1 - a * 2 : ℝ) ≠ 0 by linarith]
+  unfold fsV_cubicFirst fsV_linear fsV_quadratic
+  rw [fsNormValueRat_closedForm (t := 0) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 1) ha ha1 (by norm_num) (by norm_num),
+    fsNormValueRat_closedForm (t := 2) ha ha1 (by norm_num) (by norm_num)]
+  norm_num
+  unfold fsV_lead
+  field_simp [show (1 - a : ℝ) ≠ 0 by linarith]
   ring
 
 private theorem fsT_extra_upper {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7) :
     fsT_extraFirst a = 215 * (1 - a) ^ 2 / 96 - 19 * (1 - a) / 2 + 1587 / 80 -
       1469 / (80 * (1 - a)) + 815 / (96 * (1 - a) ^ 2) - 55 / (16 * (1 - a) ^ 3) := by
-  have hb : 0 < 1 - a := by linarith
-  have hc2 : 0 < 1 - 2 * a := by linarith
-  have he2 : 1 + (4 / ((1 - a) ^ 2 * (1 + (1 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      2 * (1 - 2 * a) / (1 - a) ^ 2 := by field_simp; ring
-  have he1 : 1 + (4 / ((1 - a) ^ 2 * (1 + (0 : ℝ))) - ((1 + a) / (1 - a)) ^ 2) =
-      4 / (1 - a) := by field_simp; ring
-  unfold fsT_extraFirst fsT_span0 fsT_span1 fsT_slopeLinear fsT_slopeConst fsT_slopeLead
-    fsT_slopeRecip fsT_lead fsV_lead fsT_recip fsT_slopeRat fsNormSlopeRat
-  dsimp only
-  rw [he2, he1]
-  field_simp
-  ring_nf
+  unfold fsT_extraFirst fsT_span0 fsT_span1 fsT_slopeLinear fsT_slopeConst
+    fsT_lead fsV_lead fsT_recip
+  rw [fsT_slopeRat_closedForm (t := 0) ha ha1 (by norm_num) (by norm_num),
+    fsT_slopeRat_closedForm (t := 1) ha ha1 (by norm_num) (by norm_num)]
+  norm_num
+  unfold fsT_slopeLead fsT_slopeRecip
+  field_simp [show (1 - a : ℝ) ≠ 0 by linarith]
+  ring
 
 private theorem fsT_GR_eq {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1 / 7) :
     fsT_upperRat a = fsT_GR (1 - a) := by

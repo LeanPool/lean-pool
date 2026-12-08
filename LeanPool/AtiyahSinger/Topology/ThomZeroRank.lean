@@ -249,7 +249,7 @@ theorem supportedThomHom_zeroRank (h : ContinuousHermitianMetric E)
     intro z hz
     exact ⟨hUL (hcontrol hz), Subsingleton.elim _ _⟩
   symm
-  apply CompactSupportTriple.compactSupportClass_eq_of_boundary_square B A
+  apply CompactSupportTriple.compactSupportClass_eq_of_boundary_restrictions B A
     (es.pullback p) (et.pullback p) K hK hB (Set.Subset.refl _)
   intro z w
   have hxL : z.val.proj ∉ L := fun hx ↦ z.property ⟨hx, Subsingleton.elim _ _⟩
@@ -280,12 +280,12 @@ theorem supportedThomHom_zeroRank (h : ContinuousHermitianMetric E)
       · exact Subsingleton.elim _ _
     exact (het z.val.proj c).trans
       (hsymbol₀.trans (congrArg (thomTensorSymbol d d' z.val.snd) (hes z.val.proj w)).symm)
-  have hl := B.enlarge_apply K hK hB z w
-  have hb := RelativeTriple.pullback_apply a.datum.boundary p
-    ⟨z.val, hxa⟩ w
-  have hr := A.enlarge_apply K hK (Set.Subset.refl _) z (es.linearEquiv z.val.proj w)
-  exact (congrArg (et.linearEquiv z.val.proj) (hl.trans hb)).trans
-    (hsymbol.trans hr.symm)
+  have hboundary :
+      B.boundary.linearEquiv ⟨z.val, fun hx ↦ z.property (hB hx)⟩ w =
+        a.datum.boundary.linearEquiv ⟨z.val.proj, hxa⟩ w :=
+    a.datum.pullback_apply p hp ⟨z.val, fun hx ↦ z.property (hB hx)⟩ w
+  clear_value A B
+  exact (congrArg (et.linearEquiv z.val.proj) hboundary).trans hsymbol
 
 
 end AtiyahSinger.ComplexBundle.ContinuousHermitianMetric
