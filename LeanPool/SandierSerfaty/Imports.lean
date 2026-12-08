@@ -1159,6 +1159,7 @@ public import LeanPool.SandierSerfaty.Statements.Whole.Defs.WholeEnergy
 public import LeanPool.SandierSerfaty.Statements.Whole.Theorems.PaperTriangularFieldSpec
 public import LeanPool.SandierSerfaty.Statements.Whole.Theorems.TendstoPunctureFunctional
 public import LeanPool.SandierSerfaty.Statements.Whole.Theorems.TriangularEnergyLeWholeEnergy
+public import LeanPool.SandierSerfaty.Submission
 public import LeanPool.SandierSerfaty.Tails.Coefficient
 public import LeanPool.SandierSerfaty.Tails.ConstRegion
 public import LeanPool.SandierSerfaty.Tails.CutoffBounds

@@ -27,5 +27,6 @@ public import LeanPool.CarberyRectangle.Schedule
 public import LeanPool.CarberyRectangle.ScheduleCorners
 public import LeanPool.CarberyRectangle.ScheduleRows
 public import LeanPool.CarberyRectangle.Seed
+public import LeanPool.CarberyRectangle.Submission
 public import LeanPool.CarberyRectangle.Tower
 public import LeanPool.CarberyRectangle.Upper

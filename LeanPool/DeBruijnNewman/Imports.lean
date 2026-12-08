@@ -19,5 +19,6 @@ public import LeanPool.DeBruijnNewman.Laguerre
 public import LeanPool.DeBruijnNewman.PhiDecay
 public import LeanPool.DeBruijnNewman.Riemann
 public import LeanPool.DeBruijnNewman.RiemannMellin
+public import LeanPool.DeBruijnNewman.Submission
 public import LeanPool.DeBruijnNewman.Xi
 public import LeanPool.DeBruijnNewman.Zeros
