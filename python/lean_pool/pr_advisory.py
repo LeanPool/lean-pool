@@ -32,7 +32,7 @@ from urllib.parse import quote
 
 import yaml
 
-from lean_pool.registry import remote_text
+from lean_pool.registry import RemoteRegistryError, remote_text
 
 ADVISORY_MARKER = "<!-- lean-pool-project-advisory -->"
 # The account the workflow's token comments as. Anyone can write the marker
@@ -96,6 +96,10 @@ class AdvisoryRow:
 
 class StalePullRequestError(Exception):
     """A pull request is closed or no longer at the commit an advisory is for."""
+
+
+class InvalidCardError(Exception):
+    """A pull request's own project cards cannot be read as a registry."""
 
 
 def run_gh(*args: str, stdin: str | None = None) -> str:
@@ -261,12 +265,19 @@ def advisory_rows_for_pr(
     Raises:
         StalePullRequestError: The pull request read for the rows is closed or at
             another commit than ``expected_head``.
+        InvalidCardError: A card at the pull request's commit is not valid. The
+            required checks report it to the author; there is nothing to advise on.
     """
     pr_ref = _fetch_pr_ref(repo_full_name, pr_number)
     if expected_head and (pr_ref.state, pr_ref.head_sha) != ("open", expected_head):
         raise StalePullRequestError(pr_number)
     base_projects = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
-    head_projects = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
+    try:
+        head_projects = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
+    except RemoteRegistryError:
+        raise
+    except (ValueError, yaml.YAMLError) as error:
+        raise InvalidCardError(" ".join(str(error).split())) from error
     if base_projects is None or head_projects is None:
         return []
 
@@ -418,7 +429,8 @@ def update_pr_advisory(
             own run.
 
     Returns:
-        ``created``, ``updated``, ``unchanged``, ``skipped`` or ``stale``.
+        ``created``, ``updated``, ``unchanged``, ``skipped``, ``stale`` or
+        ``invalid-card``.
     """
     try:
         rows = advisory_rows_for_pr(
@@ -429,6 +441,9 @@ def update_pr_advisory(
         )
     except StalePullRequestError:
         return "stale"
+    except InvalidCardError as error:
+        print(f"PR #{pr_number}: its project cards cannot be read: {error}")
+        return "invalid-card"
     if not rows:
         if dry_run:
             print(
@@ -518,7 +533,7 @@ def main(argv: list[str] | None = None) -> int:
                 dry_run=args.dry_run,
                 expected_head=args.head_sha or args.expected_head,
             )
-        except subprocess.CalledProcessError as error:
+        except (subprocess.SubprocessError, RemoteRegistryError) as error:
             # The other pull requests still get theirs, and the run then fails:
             # a refusal that only printed went unnoticed for five months.
             print(
@@ -526,8 +541,7 @@ def main(argv: list[str] | None = None) -> int:
                 "continuing with the other pull requests.",
                 file=sys.stderr,
             )
-            if error.stderr:
-                print(error.stderr, file=sys.stderr)
+            print(getattr(error, "stderr", None) or error, file=sys.stderr)
             action = "comment-failed"
             failed = True
         print(f"PR #{pr_number}: {action}")
