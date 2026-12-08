@@ -24,7 +24,8 @@ open scoped Topology
 namespace Carbery
 
 private theorem triple_log_prefactor :
-    Tendsto (fun α : ℝ ↦ 100000 / log (log (log (1 / α)))) (𝓝[>] 0) (𝓝 0) := by
+    Tendsto (fun α : ℝ ↦ rectangleUpperConstant / log (log (log (1 / α))))
+      (𝓝[>] 0) (𝓝 0) := by
   apply tendsto_const_nhds.div_atTop
   apply tendsto_log_atTop.comp
   apply tendsto_log_atTop.comp
@@ -49,11 +50,8 @@ theorem extremal_ratio_tendsto_zero :
     rintro _ ⟨S, _, hin, _, rfl⟩
     exact maxRectangleArea_nonneg hin
   · filter_upwards [small_densities] with α hα
-    obtain ⟨E, ho, hs, he, hb⟩ := upper_open hα.1 hα.2
-    have h := extremalArea_le ho.measurableSet.nullMeasurableSet
-      (hs.trans (Set.prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self))
-    rw [he] at h
-    exact (div_le_iff₀ (sq_pos_of_pos hα.1)).2 ((h.trans hb).trans_eq (by ring))
+    exact (div_le_iff₀ (sq_pos_of_pos hα.1)).2
+      ((extremalArea_upper hα.1 hα.2).trans_eq (by ring))
 
 /-- For every positive constant some nonempty open set violates that constant's bound. -/
 theorem open_counterexample {c : ℝ} (hc : 0 < c) :
@@ -68,9 +66,9 @@ theorem open_counterexample {c : ℝ} (hc : 0 < c) :
     simp [← he] at ha
   refine ⟨E, ho, hin.trans (Set.prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self), hne, ?_⟩
   rw [he]
-  exact hb.trans_lt ((show 100000 * α ^ 2 / log (log (log (1 / α))) =
-    (100000 / log (log (log (1 / α)))) * α ^ 2 by ring) ▸
-      mul_lt_mul_of_pos_right hcα (sq_pos_of_pos ha))
+  apply hb.trans_lt
+  rw [mul_div_right_comm]
+  exact mul_lt_mul_of_pos_right hcα (sq_pos_of_pos ha)
 
 end Carbery
 

@@ -51,8 +51,8 @@ main_results:
     at the pinned upstream revision.
 - declaration: Carbery.rectangle_log_bound
   informal: >-
-    For a Lebesgue-measurable subset of the unit square of positive area α,
-    its supremal supported rectangle area A is positive and
+    For a Lebesgue-measurable subset of the closed unit square of positive area
+    α, its supremal supported rectangle area A is positive and
     α² ≤ A (log(1/A) + 6).
   source_ref: >-
     The formal lower-bound argument behind Section 2. The exact constant 6
