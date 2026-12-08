@@ -24,6 +24,14 @@ name: Lake cache
 # configuring the environment, identity and anonymous blob reads.
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/lake-cache.yml'
+      - 'lean-toolchain'
+      - 'python/tests/test_merge_lake_cache_stages.py'
+      - 'scripts/ci/merge-lake-cache-stages.py'
   schedule:
     - cron: '23 6 * * *'
   workflow_dispatch:
@@ -37,7 +45,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lake-cache
+  group: ${{ github.event_name == 'pull_request' && format('lake-cache-pr-{0}', github.event.number) || 'lake-cache' }}
   cancel-in-progress: false
 
 env:
@@ -111,8 +119,28 @@ jobs:
             echo "matrix=$(echo "$plan" | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["matrix"]))')"
           } >> "$GITHUB_OUTPUT"
 
-  build:
+  validate-stage:
     needs: plan
+    if: always() && (github.event_name == 'pull_request' || needs.plan.outputs.publish == 'true')
+    runs-on: ubuntu-latest
+    name: Validate Lake staging format
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/install-lean
+
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+
+      - name: Verify a real Lake stage with the pinned toolchain
+        working-directory: python
+        env:
+          LEAN_POOL_REQUIRE_TEST_TOOLCHAIN: '1'
+        run: uv run --locked --group test pytest tests/test_merge_lake_cache_stages.py
+
+  build:
+    needs: [plan, validate-stage]
     if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     name: Build shard ${{ matrix.shard }}
