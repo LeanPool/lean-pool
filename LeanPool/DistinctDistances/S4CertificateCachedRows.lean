@@ -6,7 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.DistinctDistances.S4CertificateKernelReplay
-meta import Lean.Meta.Closure -- shake: keep
+meta import Lean.Meta.Closure
 
 /-!
 # Reused summaries of the long geometric rows
@@ -106,6 +106,15 @@ private theorem listMap_to_map {α β : Type} (map : α → β) (entries : List 
   induction entries with
   | nil => rfl
   | cons entry entries ih => exact congrArg (List.cons (map entry)) ih
+
+/-- A projection compatible with the merge can be applied to each input of the balanced fold. -/
+theorem map_balFold_listMap {α β γ : Type} (combine : β → β → β) (merge : γ → γ → γ)
+    (project : β → γ) (preserves : ∀ a b, project (combine a b) = merge (project a) (project b))
+    (empty : β) (rounds : Nat) (value : α → β) (entries : List α) :
+    project (balFold combine empty rounds (listMap value entries)) =
+      balFold merge (project empty) rounds (listMap (project ∘ value) entries) := by
+  rw [map_balFold _ _ _ preserves]
+  simp only [listMap_to_map, List.map_map]
 
 private theorem scale_packEntries (width length depth weight : Nat) (entries : List (Nat × Nat)) :
     (packEntries width length depth 1 entries).scale weight =
@@ -220,6 +229,14 @@ private theorem rowIndicesChecked_of_summary {row : Option Row} {summary : Packe
   exact Bool.and_eq_true_iff.mpr
     ⟨List.all_eq_true.mpr fun entry membership ↦ Nat.blt_eq.mpr (positive entry membership),
      List.all_eq_true.mpr fun entry membership ↦ Nat.blt_eq.mpr (negative entry membership)⟩
+
+/-- A checked unit-weight summary below the invalid-index cost threshold can be rescaled. -/
+theorem scaleWeight_eq_replaySummary_of_cost_lt {row : Option Row} {summary : PackedSummary}
+    (checked : replaySummary 256 params.box (fun _ : Unit ↦ row) (.leaf 1 ()) = summary)
+    (cost : summary.cost < 2 ^ 256) (weight : Nat) :
+    summary.scaleWeight weight =
+      replaySummary 256 params.box (fun _ : Unit ↦ row) (.leaf weight ()) :=
+  rescaleUnchangedRow checked (rowIndicesChecked_of_summary checked cost) weight
 
 private theorem momentIndices :
     rowIndicesChecked (buildIntWithSharedDenominator params 0 0 .mlo) = true := by
@@ -405,120 +422,5 @@ scoped elab_rules : tactic
     replaceMainGoal []
 
 end CachedQuarterReplay
-
-/-! ### Shared entry replay -/
-
-/-- Compute the cost and packed trie of the same signed entry list in one balanced fold. -/
-noncomputable def summarizeWeightedEntries (weight : Nat) (entries : List (Nat × Nat)) :
-    Nat × PackTrie :=
-  let length := chunkLen params.nv 4
-  let summarize (entry : Nat × Nat) :=
-    let amount := weight * entry.2
-    (amount + (bif Nat.blt entry.1 params.nv then 0 else 2 ^ 256),
-      PackTrie.single 4 (entry.1 / length) (amount <<< (256 * (entry.1 % length))))
-  balFold (fun left right ↦ (left.1 + right.1, left.2.add right.2)) (0, .zero) 64
-    (listMap summarize entries)
-
-private theorem summarizeEntries_eq (weight : Nat) (entries : List (Nat × Nat)) :
-    summarizeWeightedEntries weight entries =
-      (costEntries 256 params.nv weight entries,
-        packEntries 256 (chunkLen params.nv 4) 4 weight entries) := by
-  apply Prod.ext
-  · unfold summarizeWeightedEntries
-    rw [map_balFold _ Nat.add Prod.fst (fun _ _ ↦ rfl)]
-    simp only [costEntries, listMap_to_map, List.map_map]
-    rfl
-  · unfold summarizeWeightedEntries
-    rw [map_balFold _ PackTrie.add Prod.snd (fun _ _ ↦ rfl)]
-    simp only [packEntries, listMap_to_map, List.map_map]
-    rfl
-
-/-- Summarize a row by sharing weighted entries between its cost and packed tries. -/
-noncomputable def rowSummaryWithSharedEntries (weight : Nat) : Option Row → PackedSummary
-  | none => ⟨2 ^ 256, 0, .zero, .zero⟩
-  | some row =>
-    match summarizeWeightedEntries weight row.pos, summarizeWeightedEntries weight row.neg with
-    | (positiveCost, positive), (negativeCost, negative) =>
-      ⟨positiveCost + negativeCost, (weight : Int) * row.rhs, positive, negative⟩
-
-private theorem rowSummaryWithSharedEntries_eq (weight : Nat) (row : Option Row) :
-    rowSummaryWithSharedEntries weight row = rowSummary weight row := by
-  cases row with
-  | none => rfl
-  | some entries =>
-    rw [rowSummaryWithSharedEntries, summarizeEntries_eq, summarizeEntries_eq]
-    rfl
-
-/-- The checked unit-weight summary of the layer row used in the first ten cases. -/
-noncomputable def layerUnitSummary : PackedSummary :=
-  s4_summary% 0, (s4_rows% "1 layer 0 1251")
-
-private theorem layerUnitSummary_eq :
-    rowSummary 1 (buildIntWithSharedDenominator params 0 0 (.layer 0 1251)) = layerUnitSummary := by
-  rw [← rowSummaryWithSharedEntries_eq]
-  s4_check_equality
-
-private theorem layerIndices :
-    rowIndicesChecked (buildIntWithSharedDenominator params 0 0 (.layer 0 1251)) = true :=
-  rowIndicesChecked_of_summary layerUnitSummary_eq (by decide)
-
-/-- Summarize a single leaf, reusing the checked unit summaries of the long fixed rows. -/
-noncomputable def replayLeafWithSharedEntries (lower upper : ℚ) (weight : Nat)
-    (tag : Tag) : PackedSummary :=
-  let summarize := rowSummaryWithSharedEntries weight (buildIntWithSharedDenominator params
-    lower upper tag)
-  match tag with
-  | .mlo | .caselo | .casehi => replaySummaryWithCachedRows lower upper (.leaf weight tag)
-  | .layer first last =>
-    if first = 0 ∧ last = 1251 then layerUnitSummary.scaleWeight weight else summarize
-  | _ => summarize
-
-private theorem replayLeafWithSharedEntries_eq (lower upper : ℚ) (weight : Nat) (tag : Tag) :
-    replayLeafWithSharedEntries lower upper weight tag =
-      replaySummaryWithCachedRows lower upper (.leaf weight tag) := by
-  cases tag
-  case mlo => rfl
-  case caselo => rfl
-  case casehi => rfl
-  case layer first last =>
-    change (if first = 0 ∧ last = 1251 then _ else _) = _
-    split
-    · rename_i indices
-      obtain ⟨rfl, rfl⟩ := indices
-      exact rescaleUnchangedRow layerUnitSummary_eq layerIndices weight
-    · exact rowSummaryWithSharedEntries_eq weight _
-  all_goals exact rowSummaryWithSharedEntries_eq weight _
-
-/-- Replay with a joint cost and trie fold for each sign, reusing the unit summary of
-the long layer row that occurs in the first ten cases. -/
-noncomputable def replaySummaryWithSharedEntries (lower upper : ℚ) (rows : WTree Tag) :
-    PackedSummary :=
-  rows.rec (motive := fun _ ↦ PackedSummary) (replayLeafWithSharedEntries lower upper)
-    (fun _ _ left right ↦ left.combine right)
-
-/-- Independently checked children certify the shared-entry replay of their parent. -/
-theorem replaySummaryWithSharedEntries_of_children {lower upper : ℚ} {rows left right : WTree Tag}
-    {summary leftSummary rightSummary : PackedSummary} (split : rows = .node left right)
-    (leftChecked : replaySummaryWithSharedEntries lower upper left = leftSummary)
-    (rightChecked : replaySummaryWithSharedEntries lower upper right = rightSummary)
-    (combined : leftSummary.combine rightSummary = summary) :
-    replaySummaryWithSharedEntries lower upper rows = summary := by
-  subst rows
-  exact (congrArg₂ PackedSummary.combine leftChecked rightChecked).trans combined
-
-/-- A replay that shares entry computations gives the same exact summary as cached replay. -/
-theorem replaySummaryWithCachedRows_of_sharedEntries {lower upper : ℚ} {rows : WTree Tag}
-    {summary : PackedSummary}
-    (verified : replaySummaryWithSharedEntries lower upper rows = summary) :
-    replaySummaryWithCachedRows lower upper rows = summary := by
-  have same (tree : WTree Tag) :
-      replaySummaryWithSharedEntries lower upper tree =
-        replaySummaryWithCachedRows lower upper tree :=
-    tree.rec (motive := fun subtree ↦
-      replaySummaryWithSharedEntries lower upper subtree =
-        replaySummaryWithCachedRows lower upper subtree)
-      (replayLeafWithSharedEntries_eq lower upper)
-      (fun _ _ left right ↦ congrArg₂ PackedSummary.combine left right)
-  exact (same rows).symm.trans verified
 
 end Esgk.S4
