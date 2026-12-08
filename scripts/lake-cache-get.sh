@@ -17,6 +17,9 @@
 #
 # Only Linux x86_64 builds are published. Downloads are anonymous: no account
 # or token is needed. LEAN_POOL_CACHE_URL overrides the cache location.
+# Point cache URL overrides only at publishers you trust to supply compiled
+# Lean outputs, including loadable plugins. Lake checks artifact hashes
+# against the revision map from the same publisher.
 set -euo pipefail
 
 CACHE_URL="${LEAN_POOL_CACHE_URL:-}"
@@ -26,7 +29,7 @@ MAX_REVS=100
 for argument in "$@"; do
   case "$argument" in
     --max-revs=*) MAX_REVS="${argument#--max-revs=}" ;;
-    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "lake-cache-get: unknown argument '$argument' (try --help)" >&2; exit 2 ;;
   esac
 done

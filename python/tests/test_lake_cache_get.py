@@ -12,9 +12,11 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/lake-cache-get.sh"
+WORKFLOW = ROOT / ".github/workflows/lake-cache.yml"
 
 FAKE_LAKE = """#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$CALLS"
@@ -123,3 +125,84 @@ def test_rejects_bad_arguments(tmp_path: Path) -> None:
         result, calls = run_script(tmp_path / argument, argument)
         assert result.returncode == 2
         assert calls == []
+
+
+def plan_publication(
+    tmp_path: Path, public_check: str, **configuration: str
+) -> tuple[int, list[str], str]:
+    """Execute the workflow's plan step with a stub publication and planner."""
+    step = next(
+        step
+        for step in yaml.safe_load(WORKFLOW.read_text())["jobs"]["plan"]["steps"]
+        if step.get("id") == "plan"
+    )
+    output = tmp_path / "output"
+    calls = tmp_path / "calls"
+    identifier = "11111111-2222-3333-4444-555555555555"
+    environment = os.environ | {
+        "ENABLED": "true",
+        "PUBLIC_URL": "https://account.blob.core.windows.net/cache",
+        "AZURE_CLIENT_ID": identifier,
+        "AZURE_TENANT_ID": identifier,
+        "CLEAN": "false",
+        "REPOSITORY_SCOPE": "LeanPool/lean-pool",
+        "PLATFORM": "x86_64-unknown-linux-gnu",
+        "GITHUB_OUTPUT": str(output),
+        "CALLS": str(calls),
+        "PUBLIC_CHECK": public_check,
+    }
+    wrapper = """
+git() { printf '%040d\\n' 0; }
+cat() { echo leanprover/lean4:v4.36.0; }
+python3() {
+  case "$1" in
+    */publish-lake-cache.py) echo "verify $2" >> "$CALLS"; return "$PUBLIC_CHECK" ;;
+    */plan-build-shards.py) echo plan >> "$CALLS"; echo '{"matrix":{}}' ;;
+    *) command python3 "$@" ;;
+  esac
+}
+"""
+    status = subprocess.run(
+        ["bash", "-c", wrapper + step["run"]],
+        env=environment | configuration,
+        capture_output=True,
+        text=True,
+    ).returncode
+    invoked = calls.read_text().splitlines() if calls.exists() else []
+    return status, invoked, output.read_text() if output.exists() else ""
+
+
+@pytest.mark.parametrize(
+    "missing", ["PUBLIC_URL", "AZURE_CLIENT_ID", "AZURE_TENANT_ID"]
+)
+def test_partial_configuration_stops_planning(tmp_path: Path, missing: str) -> None:
+    """An enabled publisher with incomplete configuration fails before planning."""
+    status, calls, output = plan_publication(tmp_path, "1", **{missing: ""})
+    assert status == 1
+    assert calls == []
+    assert output == ""
+
+
+@pytest.mark.parametrize(
+    ("configuration", "public_check", "expected_status", "expected_calls", "publishes"),
+    [
+        ({"ENABLED": ""}, "1", 0, [], False),
+        ({}, "0", 0, ["verify verify-public"], False),
+        ({}, "1", 0, ["verify verify-public", "plan"], True),
+        ({}, "2", 2, ["verify verify-public"], False),
+        ({"CLEAN": "true"}, "2", 0, ["plan"], True),
+    ],
+)
+def test_publication_plan_checks_readability_before_building(
+    tmp_path: Path,
+    configuration: dict[str, str],
+    public_check: str,
+    expected_status: int,
+    expected_calls: list[str],
+    publishes: bool,
+) -> None:
+    """Repair an incomplete map and distinguish a public service outage."""
+    status, calls, output = plan_publication(tmp_path, public_check, **configuration)
+    assert status == expected_status
+    assert calls == expected_calls
+    assert ("publish=true\n" in output) == publishes

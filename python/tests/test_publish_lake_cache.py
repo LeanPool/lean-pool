@@ -25,6 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 TOKEN = "test-token"
 NOW = datetime(2026, 12, 3, tzinfo=UTC)
 SCOPE = "LeanPool/lean-pool"
+PLATFORM = "x86_64-unknown-linux-gnu"
+TOOLCHAIN = "leanprover/lean4:v4.36.0"
+REVISION = "a" * 40
 VERSION = json.dumps("2026-03-17")
 
 
@@ -53,6 +56,8 @@ class FakeContainer:
 
     blobs: dict[str, Blob] = field(default_factory=dict)
     requests: list[tuple[str, str]] = field(default_factory=list)
+    public_reads: bool = False
+    public_requests: list[tuple[str, str | None]] = field(default_factory=list)
     failures: dict[tuple[str, str], list[int]] = field(default_factory=dict)
     page_size: int = 2
     # Requests carried out whose reply is lost: the client sees a 503.
@@ -79,7 +84,16 @@ def make_handler(state: FakeContainer) -> type[BaseHTTPRequestHandler]:
 
         def admit(self, method: str, name: str) -> bool:
             state.requests.append((method, name))
-            if self.headers["Authorization"] != f"Bearer {TOKEN}":
+            if (
+                method == "GET"
+                and not name.startswith("?")
+                and self.headers["Authorization"] is None
+            ):
+                state.public_requests.append((name, self.headers["Range"]))
+                if not state.public_reads:
+                    self.reply(403)
+                    return False
+            elif self.headers["Authorization"] != f"Bearer {TOKEN}":
                 self.reply(403)
                 return False
             pending = state.failures.get((method, name))
@@ -95,7 +109,11 @@ def make_handler(state: FakeContainer) -> type[BaseHTTPRequestHandler]:
             if query.get("comp") == "list":
                 self.reply(200, listing(state, query))
             elif name in state.blobs:
-                self.reply(200, state.blobs[name].data)
+                data = state.blobs[name].data
+                if self.headers["Range"] == "bytes=0-0":
+                    self.reply(206 if data else 416, data[:1])
+                else:
+                    self.reply(200, data)
             else:
                 self.reply(404)
 
@@ -130,7 +148,8 @@ def listing(state: FakeContainer, query: dict[str, str]) -> bytes:
     entries = "".join(
         f"<Blob><Name>{escape(name)}</Name><Properties><Last-Modified>"
         f"{email.utils.format_datetime(state.blobs[name].modified, usegmt=True)}"
-        "</Last-Modified></Properties></Blob>"
+        f"</Last-Modified><Content-Length>{len(state.blobs[name].data)}</Content-Length>"
+        "</Properties></Blob>"
         for name in page
     )
     following = start + state.page_size
@@ -193,7 +212,7 @@ def test_uploads_new_artifacts_before_the_map(
     state, url = served
     files = [artifact(index) for index in range(5)]
     publication = write_publication(tmp_path / "publication", *files)
-    state.blobs[blob(files[0])] = Blob(b"published earlier")
+    state.blobs[blob(files[0])] = Blob(files[0].encode())
     map_blob = publisher.map_name(
         SCOPE, "x86_64-unknown-linux-gnu", "leanprover/lean4:v4.36.0", "a" * 40
     )
@@ -207,7 +226,7 @@ def test_uploads_new_artifacts_before_the_map(
     assert state.blobs[blob(files[1])].content_type == publisher.ARTIFACT_TYPE
     assert state.blobs[map_blob].data == (publication / "outputs.jsonl").read_bytes()
     assert state.blobs[map_blob].content_type == publisher.MAP_TYPE
-    assert state.blobs[blob(files[0])].data == b"published earlier"
+    assert state.blobs[blob(files[0])].data == files[0].encode()
 
 
 def test_map_names_follow_lake(publisher: ModuleType) -> None:
@@ -221,6 +240,30 @@ def test_map_names_follow_lake(publisher: ModuleType) -> None:
     for toolchain, revision in [("leanprover/lean4:v4 rc", "0" * 40), ("x", "HEAD")]:
         with pytest.raises(publisher.PublishError):
             publisher.map_name(SCOPE, "x86_64-unknown-linux-gnu", toolchain, revision)
+
+
+def test_publication_repairs_missing_and_truncated_artifacts(
+    publisher: ModuleType, served: tuple[FakeContainer, str], tmp_path: Path
+) -> None:
+    """An existing map can be repaired by uploading the unavailable blobs."""
+    state, url = served
+    state.public_reads = True
+    names = [artifact(index) for index in range(3)]
+    publication = write_publication(tmp_path / "publication", *names)
+    map_blob = publisher.map_name(SCOPE, PLATFORM, TOOLCHAIN, REVISION)
+    contents = map_text(*names).encode()
+    state.blobs[map_blob] = Blob(contents)
+    state.blobs[blob(names[1])] = Blob(b"")
+    state.blobs[blob(names[2])] = Blob(names[2].encode())
+
+    with pytest.raises(publisher.IncompletePublication, match="HTTP 404"):
+        publisher.verify_public(url, SCOPE, map_blob)
+    publisher.publish(publisher.Container(url, TOKEN), publication, SCOPE, map_blob)
+
+    puts = [name for method, name in state.requests if method == "PUT"]
+    assert sorted(puts[:-1]) == sorted(blob(name) for name in names[:2])
+    assert puts[-1] == map_blob
+    assert publisher.verify_public(url, SCOPE, map_blob, contents) == len(names)
 
 
 def test_retries_throttling_but_not_refusal(
@@ -267,15 +310,33 @@ def test_collects_expired_maps_and_unused_artifacts(
     put_map(state, "recent", 5, shared, current)
     put_map(state, "newest", 0, current)
     put_artifacts(state, timedelta(days=40), old, shared, current, orphan)
-    put_artifacts(state, timedelta(hours=1), fresh)
+    put_artifacts(state, timedelta(hours=12), fresh)
 
     publisher.collect_garbage(publisher.Container(url, TOKEN), SCOPE, 30, NOW)
 
-    remaining = sorted(name.split("/")[-1] for name in state.blobs)
+    remaining = sorted(
+        name.split("/")[-1]
+        for name in state.blobs
+        if not name.startswith("retired-revisions/")
+    )
     assert remaining == sorted(
         ["recent.jsonl", "newest.jsonl"]
-        + [blob(name).split("/")[-1] for name in (shared, current, fresh)]
+        + [blob(name).split("/")[-1] for name in (old, shared, current, fresh)]
     )
+    retired = f"retired-revisions/{SCOPE}/pt/p/tc/t/old.jsonl"
+    assert state.blobs[retired].data == map_text(old, shared).encode()
+    assert state.requests.index(("PUT", retired)) < state.requests.index(
+        ("DELETE", f"revisions/{SCOPE}/pt/p/tc/t/old.jsonl")
+    )
+    # An immediate rerun still honors the retirement grace period.
+    publisher.collect_garbage(publisher.Container(url, TOKEN), SCOPE, 30, NOW)
+    assert blob(old) in state.blobs
+    publisher.collect_garbage(
+        publisher.Container(url, TOKEN), SCOPE, 30, NOW + timedelta(days=2)
+    )
+    assert retired not in state.blobs
+    assert blob(old) not in state.blobs
+    assert blob(shared) in state.blobs
 
 
 def test_a_deletion_whose_reply_was_lost_succeeds(
@@ -306,21 +367,186 @@ def test_keeps_the_newest_map_however_old(
     publisher.collect_garbage(publisher.Container(url, TOKEN), SCOPE, 30, NOW)
 
     assert sorted(state.blobs) == sorted(
-        [f"revisions/{SCOPE}/pt/p/tc/t/last.jsonl", blob(artifact(2))]
+        [
+            f"revisions/{SCOPE}/pt/p/tc/t/last.jsonl",
+            f"retired-revisions/{SCOPE}/pt/p/tc/t/older.jsonl",
+            blob(artifact(1)),
+            blob(artifact(2)),
+        ]
     )
 
 
-def test_an_unreadable_map_deletes_no_artifacts(
+def test_retirement_record_must_be_written_before_deleting_a_map(
     publisher: ModuleType, served: tuple[FakeContainer, str]
 ) -> None:
-    """Garbage collection stops if it cannot tell which artifacts are in use."""
+    """A refused write leaves the old map and blobs untouched."""
+    state, url = served
+    put_map(state, "older", 90, artifact(1))
+    put_map(state, "last", 60, artifact(2))
+    put_artifacts(state, timedelta(days=90), artifact(1), artifact(2), artifact(3))
+    retired = f"retired-revisions/{SCOPE}/pt/p/tc/t/older.jsonl"
+    state.failures[("PUT", retired)] = [403]
+
+    with pytest.raises(publisher.PublishError, match="HTTP 403"):
+        publisher.collect_garbage(publisher.Container(url, TOKEN), SCOPE, 30, NOW)
+    assert f"revisions/{SCOPE}/pt/p/tc/t/older.jsonl" in state.blobs
+    assert all(method != "DELETE" for method, _ in state.requests)
+
+
+@pytest.mark.parametrize(
+    ("contents", "message"),
+    [
+        (b"", "no artifact mappings"),
+        (map_text().encode(), "no artifact mappings"),
+        (
+            map_text(artifact(1)).replace(VERSION, '"2025-03-13"').encode(),
+            "schema version",
+        ),
+        (
+            map_text(artifact(1)).replace("0000000000000000", "oops").encode(),
+            "unexpected map row",
+        ),
+        (f'{VERSION}\n["{0:016x}", {{"o": "x"}}]\n'.encode(), "unexpected map row"),
+        (f"{VERSION}\n[\n".encode(), "invalid map JSON"),
+        (b"\xff", "invalid UTF-8"),
+    ],
+)
+def test_an_invalid_map_stops_collection_before_any_deletion(
+    publisher: ModuleType,
+    served: tuple[FakeContainer, str],
+    contents: bytes,
+    message: str,
+) -> None:
+    """Garbage collection checks retained maps before deleting any blob."""
     state, url = served
     put_map(state, "newest", 0, artifact(1))
-    state.blobs[f"revisions/{SCOPE}/pt/p/tc/t/odd.jsonl"] = Blob(
-        f'{VERSION}\n["{0:016x}", {{"o": "x"}}]\n'.encode()
-    )
+    put_map(state, "expired", 60, artifact(1))
+    state.blobs[f"revisions/{SCOPE}/pt/p/tc/t/odd.jsonl"] = Blob(contents)
     put_artifacts(state, timedelta(days=90), artifact(1), artifact(2))
 
-    with pytest.raises(publisher.PublishError, match="unexpected map row"):
+    with pytest.raises(publisher.PublishError, match=message):
         publisher.collect_garbage(publisher.Container(url, TOKEN), SCOPE, 30, NOW)
-    assert blob(artifact(2)) in state.blobs
+    assert all(method != "DELETE" for method, _ in state.requests)
+
+
+def test_readback_fetches_each_distinct_blob_anonymously(
+    publisher: ModuleType, served: tuple[FakeContainer, str]
+) -> None:
+    """Range requests sample revision artifacts via Lake's anonymous URLs."""
+    state, url = served
+    state.public_reads = True
+    names = [artifact(1), artifact(2), artifact(1).replace(".ltar", ".so")]
+    map_blob = publisher.map_name(SCOPE, PLATFORM, TOOLCHAIN, REVISION)
+    contents = map_text(*names).encode()
+    state.blobs[map_blob] = Blob(contents)
+    put_artifacts(state, timedelta(), *names)
+
+    assert publisher.verify_public(url, SCOPE, map_blob, contents) == 2
+    assert state.public_requests[0] == (map_blob, None)
+    assert sorted(state.public_requests[1:]) == sorted(
+        (blob(name), "bytes=0-0") for name in names[:2]
+    )
+
+
+@pytest.mark.parametrize(
+    ("defect", "diagnostic"),
+    [
+        ("missing map", "HTTP 404"),
+        ("header-only map", "no artifact mappings"),
+        ("different map", "does not match"),
+        ("missing artifact", "HTTP 404"),
+        ("empty artifact", "HTTP 416"),
+    ],
+)
+def test_public_failures_identify_an_incomplete_revision(
+    publisher: ModuleType,
+    served: tuple[FakeContainer, str],
+    defect: str,
+    diagnostic: str,
+) -> None:
+    """Missing blobs and malformed or mismatched maps are repairable."""
+    state, url = served
+    state.public_reads = True
+    map_blob = publisher.map_name(SCOPE, PLATFORM, TOOLCHAIN, REVISION)
+    name = artifact(1)
+    contents = map_text(name).encode()
+    if defect != "missing map":
+        state.blobs[map_blob] = Blob(
+            map_text().encode() if defect == "header-only map" else contents
+        )
+    if defect != "missing artifact":
+        state.blobs[blob(name)] = Blob(
+            b"" if defect == "empty artifact" else b"artifact"
+        )
+    expected = map_text(artifact(2)).encode() if defect == "different map" else None
+
+    with pytest.raises(publisher.IncompletePublication, match=diagnostic):
+        publisher.verify_public(url, SCOPE, map_blob, expected)
+
+
+def cli_options(url: str) -> list[str]:
+    """Use one revision identity across CLI tests."""
+    return [
+        "--container",
+        url,
+        "--scope",
+        SCOPE,
+        "--platform",
+        PLATFORM,
+        "--toolchain",
+        TOOLCHAIN,
+        "--revision",
+        REVISION,
+    ]
+
+
+@pytest.mark.parametrize(
+    ("statuses", "exit_code"), [([404], 1), ([503] * 4, 2), ([403], 2)]
+)
+def test_planning_can_distinguish_absence_from_an_unavailable_container(
+    publisher: ModuleType,
+    served: tuple[FakeContainer, str],
+    monkeypatch: pytest.MonkeyPatch,
+    statuses: list[int],
+    exit_code: int,
+) -> None:
+    """A failed health check distinguishes repairs from transient outages."""
+    state, url = served
+    state.public_reads = True
+    map_blob = publisher.map_name(SCOPE, PLATFORM, TOOLCHAIN, REVISION)
+    state.failures[("GET", map_blob)] = statuses.copy()
+    monkeypatch.setattr(
+        publisher.sys, "argv", ["publisher", "verify-public", *cli_options(url)]
+    )
+
+    with pytest.raises(SystemExit) as error:
+        publisher.main()
+    assert error.value.code == exit_code
+    assert state.requests.count(("GET", map_blob)) == len(statuses)
+
+
+def test_public_readback_must_pass_before_the_publisher_deletes_blobs(
+    publisher: ModuleType,
+    served: tuple[FakeContainer, str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A failed anonymous artifact read leaves older publications intact."""
+    state, url = served
+    state.public_reads = True
+    old, departing, current = (artifact(index) for index in range(3))
+    put_map(state, "old", 30, old)
+    put_map(state, "departing", 60, departing)
+    put_artifacts(state, timedelta(days=60), old, departing)
+    publication = write_publication(tmp_path / "publication", current)
+    state.failures[("GET", blob(current))] = [404]
+    monkeypatch.setenv("AZURE_STORAGE_TOKEN", TOKEN)
+    monkeypatch.setattr(
+        publisher.sys, "argv", ["publisher", str(publication), *cli_options(url)]
+    )
+
+    with pytest.raises(SystemExit) as error:
+        publisher.main()
+    assert error.value.code == 1
+    assert state.requests[-1] == ("GET", blob(current))
+    assert all(method != "DELETE" for method, _ in state.requests)

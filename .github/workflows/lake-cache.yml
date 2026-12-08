@@ -17,10 +17,11 @@ name: Lake cache
 # Microsoft Entra ID, which issues a short-lived token for the managed identity
 # allowed to write the container, so no secret is stored anywhere.
 #
-# The workflow does nothing until the repository variable LAKE_CACHE_URL (the
-# container's URL; objects live under `artifacts/` and `revisions/`) is set.
-# LAKE_CACHE_AZURE_CLIENT_ID and LAKE_CACHE_AZURE_TENANT_ID name the managed
-# identity, which trusts tokens for this repository's `lake-cache` environment.
+# Configure the `lake-cache` environment to allow deployments only from `main`.
+# Set repository variables LAKE_CACHE_URL (the HTTPS container URL),
+# LAKE_CACHE_AZURE_CLIENT_ID and LAKE_CACHE_AZURE_TENANT_ID (the managed identity
+# that trusts tokens from that environment). Set LAKE_CACHE_ENABLED=true after
+# configuring the environment, identity and anonymous blob reads.
 
 on:
   schedule:
@@ -46,16 +47,12 @@ env:
 
 jobs:
   plan:
-    if: >-
-      github.repository == 'LeanPool/lean-pool' && github.ref == 'refs/heads/main'
-      && vars.LAKE_CACHE_URL != ''
+    if: github.repository == 'LeanPool/lean-pool' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       publish: ${{ steps.plan.outputs.publish }}
       revision: ${{ steps.plan.outputs.revision }}
       toolchain: ${{ steps.plan.outputs.toolchain }}
-      map_url: ${{ steps.plan.outputs.map_url }}
-      modules: ${{ steps.plan.outputs.modules }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - name: Checkout
@@ -66,32 +63,51 @@ jobs:
       - name: Plan the build
         id: plan
         env:
+          ENABLED: ${{ vars.LAKE_CACHE_ENABLED }}
           PUBLIC_URL: ${{ vars.LAKE_CACHE_URL }}
+          AZURE_CLIENT_ID: ${{ vars.LAKE_CACHE_AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.LAKE_CACHE_AZURE_TENANT_ID }}
           CLEAN: ${{ inputs.clean }}
         run: |
           set -euo pipefail
+          case "$ENABLED" in
+            ''|false) echo 'publish=false' >> "$GITHUB_OUTPUT"; exit 0 ;;
+            true) ;;
+            *) echo '::error::LAKE_CACHE_ENABLED must be true or false.'; exit 1 ;;
+          esac
+          container_url='^https://[a-zA-Z0-9.-]+/[a-z0-9][a-z0-9-]+[a-z0-9]/?$'
+          identifier='^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$'
+          if [[ ! "$PUBLIC_URL" =~ $container_url ]] || [[ ! "$AZURE_CLIENT_ID" =~ $identifier ]] \
+              || [[ ! "$AZURE_TENANT_ID" =~ $identifier ]]; then
+            echo '::error::Set LAKE_CACHE_URL to the HTTPS container URL and set valid LAKE_CACHE_AZURE_CLIENT_ID and LAKE_CACHE_AZURE_TENANT_ID values before enabling the cache.'
+            exit 1
+          fi
           revision=$(git rev-parse HEAD)
           toolchain=$(cat lean-toolchain)
           case "$toolchain" in
             leanprover/lean4:[A-Za-z0-9]*) ;;
             *) echo "::error::lean-toolchain names '$toolchain', not a Lean release"; exit 1 ;;
           esac
-          # Lake's spelling of a toolchain in cache paths, as in elan's directories.
-          toolchain_dir=$(printf '%s' "$toolchain" | sed -e 's#:#---#g' -e 's#/#--#g')
-          map_url="${PUBLIC_URL%/}/revisions/$REPOSITORY_SCOPE/pt/$PLATFORM/tc/$toolchain_dir/$revision.jsonl"
-          publish=true
-          if [ "$CLEAN" != true ] && curl -fsS -o /dev/null --retry 3 "$map_url"; then
-            echo "::notice::$revision is already published."
-            publish=false
+          if [ "$CLEAN" != true ]; then
+            if python3 scripts/ci/publish-lake-cache.py verify-public --container "$PUBLIC_URL" \
+                --scope "$REPOSITORY_SCOPE" --platform "$PLATFORM" \
+                --toolchain "$toolchain" --revision "$revision"; then
+              echo "::notice::$revision is already published and readable."
+              echo 'publish=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            else
+              status=$?
+              if [ "$status" -ne 1 ]; then
+                exit "$status"
+              fi
+            fi
           fi
           plan=$(FORCE_FULL=true DIFF_AVAILABLE=false python3 scripts/ci/plan-build-shards.py)
           echo "Plan: $plan"
           {
-            echo "publish=$publish"
+            echo 'publish=true'
             echo "revision=$revision"
             echo "toolchain=$toolchain"
-            echo "map_url=$map_url"
-            echo "modules=$(git ls-files -- 'LeanPool/*.lean' | wc -l)"
             echo "matrix=$(echo "$plan" | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["matrix"]))')"
           } >> "$GITHUB_OUTPUT"
 
@@ -159,6 +175,7 @@ jobs:
       - name: Build this shard's projects
         env:
           PROJECTS: ${{ matrix.projects }}
+          SHARD: ${{ matrix.shard }}
           LAKE_ARTIFACT_CACHE: 'true'
         run: |
           set -euo pipefail
@@ -177,13 +194,10 @@ jobs:
           # Naming the plugin again puts it in this shard's output map.
           # shellcheck disable=SC2086 # modules is a space-separated list on purpose
           ~/.elan/bin/lake build LeanPoolLinters:shared $modules -o "$RUNNER_TEMP/outputs.jsonl"
-
-      - name: Stage the shard's outputs
-        env:
-          SHARD: ${{ matrix.shard }}
-        run: |
-          set -euo pipefail
           ~/.elan/bin/lake cache stage "$RUNNER_TEMP/outputs.jsonl" "$RUNNER_TEMP/stage/$SHARD"
+          # shellcheck disable=SC2086 # the receipt uses the same module list as the build
+          python3 scripts/ci/merge-lake-cache-stages.py record "$RUNNER_TEMP/stage/$SHARD" \
+            --trace-root .lake/build/lib/lean $modules
           du -sh "$RUNNER_TEMP/stage/$SHARD"
 
       - name: Upload the staged outputs
@@ -208,12 +222,17 @@ jobs:
       - name: Checkout the publishing scripts
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: ${{ needs.plan.outputs.revision }}
           sparse-checkout: |
+            .github/actions/install-lean
+            lean-toolchain
+            lake-manifest.json
             scripts/ci/merge-lake-cache-stages.py
             scripts/ci/publish-lake-cache.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
+
+      - name: Install Lean for Lake content hashes
+        uses: ./.github/actions/install-lean
 
       - name: Download the staged outputs
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -224,10 +243,39 @@ jobs:
 
       - name: Check and merge the shards' outputs
         env:
-          MODULES: ${{ needs.plan.outputs.modules }}
-        run: >-
-          python3 scripts/ci/merge-lake-cache-stages.py
-          "$RUNNER_TEMP/stages" "$RUNNER_TEMP/publication" --expect-modules "$MODULES"
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+          REVISION: ${{ needs.plan.outputs.revision }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          # The revision's Git index is the trusted source of module names. The
+          # full manifest is too large for a job output, so carry only the matrix.
+          python3 - <<'PY' > "$RUNNER_TEMP/manifest.json"
+          import json
+          import os
+          import subprocess
+
+          planned = {}
+          assignments = {}
+          for shard in json.loads(os.environ['MATRIX'])['include']:
+              stage = shard['shard']
+              if stage in planned:
+                  raise SystemExit(f'duplicate planned stage: {stage}')
+              planned[stage] = []
+              for project in shard['projects'].split():
+                  if project in assignments:
+                      raise SystemExit(f'project assigned to multiple stages: {project}')
+                  assignments[project] = stage
+          sources = subprocess.check_output(['git', 'ls-files', '-z', '--', 'LeanPool/*.lean'])
+          for source in sources.decode().rstrip('\0').split('\0'):
+              project = source.removesuffix('.lean').split('/')[1]
+              if project not in assignments:
+                  raise SystemExit(f'no stage planned for {source}')
+              planned[assignments[project]].append(source.removesuffix('.lean').replace('/', '.'))
+          print(json.dumps(planned))
+          PY
+          python3 scripts/ci/merge-lake-cache-stages.py merge \
+            "$RUNNER_TEMP/stages" "$RUNNER_TEMP/publication" --plan "$RUNNER_TEMP/manifest.json"
 
       - name: Upload to the cache
         env:
@@ -262,19 +310,3 @@ jobs:
           python3 scripts/ci/publish-lake-cache.py "$RUNNER_TEMP/publication" \
             --container "$CONTAINER_URL" --scope "$REPOSITORY_SCOPE" --platform "$PLATFORM" \
             --toolchain "$TOOLCHAIN" --revision "$REVISION"
-
-      - name: Confirm the map is public
-        env:
-          MAP_URL: ${{ needs.plan.outputs.map_url }}
-        run: |
-          set -euo pipefail
-          for attempt in 1 2 3 4 5 6; do
-            if curl -fsS -o "$RUNNER_TEMP/public.jsonl" "$MAP_URL" \
-                && cmp -s "$RUNNER_TEMP/public.jsonl" "$RUNNER_TEMP/publication/outputs.jsonl"; then
-              echo "::notice::Published $MAP_URL"
-              exit 0
-            fi
-            sleep $((attempt * 10))
-          done
-          echo "::error::$MAP_URL does not serve the uploaded map."
-          exit 1
