@@ -106,12 +106,20 @@ private theorem quarticPairSeparatorLinear_apply_packed
         (quarticPairSeparatorRow pair (quarticSeparatorIndex a b c d i)) q :=
   sum_twoFormCoordinate_apply _ _
 
+private theorem quarticPairSeparator_target_check_rows :
+    ∀ (pair : Fin 3) (a b c d : F₂) (i : Fin 9),
+      evalPackedQuarticCovector
+        (quarticPairSeparatorRow pair (quarticSeparatorIndex a b c d i))
+        (targetTwo (outsideRankTwoWord i)) = 1 := by
+  intro pair
+  fin_cases pair <;> apply of_checkSeparatorInputs <;> decide +kernel
+
 private theorem quarticPairSeparator_target_check_packed :
     ∀ (pair : Fin 3) (a b c d : F₂) (i : Fin 9),
       evalPackedQuarticCovector
         (quarticPairSeparatorRow pair (quarticSeparatorIndex a b c d i))
         (targetTwo (outsideRankTwoWord i)) = 1 := by
-  decide +kernel
+  as_aux_lemma => exact quarticPairSeparator_target_check_rows
 
 theorem quarticPairSeparator_target_check :
     ∀ (pair : Fin 3) (a b c d : F₂) (i : Fin 9),
@@ -132,6 +140,14 @@ private theorem quarticPairSeparator_first_basis_check_0 :
   intro a b c d i j
   exact quarticSeparator_pone_basis_check a b c d i j
 
+private theorem quarticPairSeparator_first_basis_check_1_bits :
+    ∀ (a b c d : F₂) (i : Fin 9),
+    packedWedgeCoordinates
+      (quarticPairSeparatorRow 1 (quarticSeparatorIndex a b c d i))
+      (quarticSupportVector (quarticSupportPair 1).1 a b) = 0 := by
+  apply of_checkSeparatorInputs
+  decide +kernel
+
 private theorem quarticPairSeparator_first_basis_check_1_packed :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
       evalPackedQuarticCovector
@@ -139,7 +155,10 @@ private theorem quarticPairSeparator_first_basis_check_1_packed :
         (vectorWedge
           (quarticSupportVector (quarticSupportPair 1).1 a b)
           (coordinateLinear j)) = 0 := by
-  decide +kernel
+  as_aux_lemma =>
+    intro a b c d i j
+    exact evalPackedCovector_coordinateWedge_eq_zero
+      (quarticPairSeparator_first_basis_check_1_bits a b c d i) j
 
 private theorem quarticPairSeparator_first_basis_check_1 :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
@@ -151,6 +170,14 @@ private theorem quarticPairSeparator_first_basis_check_1 :
     simp only [quarticPairSeparatorLinear_apply_packed]
     exact quarticPairSeparator_first_basis_check_1_packed
 
+private theorem quarticPairSeparator_first_basis_check_2_bits :
+    ∀ (a b c d : F₂) (i : Fin 9),
+    packedWedgeCoordinates
+      (quarticPairSeparatorRow 2 (quarticSeparatorIndex a b c d i))
+      (quarticSupportVector (quarticSupportPair 2).1 a b) = 0 := by
+  apply of_checkSeparatorInputs
+  decide +kernel
+
 private theorem quarticPairSeparator_first_basis_check_2_packed :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
       evalPackedQuarticCovector
@@ -158,7 +185,10 @@ private theorem quarticPairSeparator_first_basis_check_2_packed :
         (vectorWedge
           (quarticSupportVector (quarticSupportPair 2).1 a b)
           (coordinateLinear j)) = 0 := by
-  decide +kernel
+  as_aux_lemma =>
+    intro a b c d i j
+    exact evalPackedCovector_coordinateWedge_eq_zero
+      (quarticPairSeparator_first_basis_check_2_bits a b c d i) j
 
 private theorem quarticPairSeparator_first_basis_check_2 :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
@@ -191,6 +221,14 @@ private theorem quarticPairSeparator_second_basis_check_0 :
   intro a b c d i j
   exact quarticSeparator_pzero_basis_check a b c d i j
 
+private theorem quarticPairSeparator_second_basis_check_1_bits :
+    ∀ (a b c d : F₂) (i : Fin 9),
+    packedWedgeCoordinates
+      (quarticPairSeparatorRow 1 (quarticSeparatorIndex a b c d i))
+      (quarticSupportVector (quarticSupportPair 1).2 c d) = 0 := by
+  apply of_checkSeparatorInputs
+  decide +kernel
+
 private theorem quarticPairSeparator_second_basis_check_1_packed :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
       evalPackedQuarticCovector
@@ -198,7 +236,10 @@ private theorem quarticPairSeparator_second_basis_check_1_packed :
         (vectorWedge
           (quarticSupportVector (quarticSupportPair 1).2 c d)
           (coordinateLinear j)) = 0 := by
-  decide +kernel
+  as_aux_lemma =>
+    intro a b c d i j
+    exact evalPackedCovector_coordinateWedge_eq_zero
+      (quarticPairSeparator_second_basis_check_1_bits a b c d i) j
 
 private theorem quarticPairSeparator_second_basis_check_1 :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
@@ -210,6 +251,14 @@ private theorem quarticPairSeparator_second_basis_check_1 :
     simp only [quarticPairSeparatorLinear_apply_packed]
     exact quarticPairSeparator_second_basis_check_1_packed
 
+private theorem quarticPairSeparator_second_basis_check_2_bits :
+    ∀ (a b c d : F₂) (i : Fin 9),
+    packedWedgeCoordinates
+      (quarticPairSeparatorRow 2 (quarticSeparatorIndex a b c d i))
+      (quarticSupportVector (quarticSupportPair 2).2 c d) = 0 := by
+  apply of_checkSeparatorInputs
+  decide +kernel
+
 private theorem quarticPairSeparator_second_basis_check_2_packed :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
       evalPackedQuarticCovector
@@ -217,7 +266,10 @@ private theorem quarticPairSeparator_second_basis_check_2_packed :
         (vectorWedge
           (quarticSupportVector (quarticSupportPair 2).2 c d)
           (coordinateLinear j)) = 0 := by
-  decide +kernel
+  as_aux_lemma =>
+    intro a b c d i j
+    exact evalPackedCovector_coordinateWedge_eq_zero
+      (quarticPairSeparator_second_basis_check_2_bits a b c d i) j
 
 private theorem quarticPairSeparator_second_basis_check_2 :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),

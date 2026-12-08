@@ -58,6 +58,67 @@ theorem rationalTwo_coeffCombination
     smul_eq_mul]
   ring
 
+private theorem minor_eq_of_same {α β γ δ : Fin 3 → F₂}
+    (same : SameRationalMinors α β γ δ) (i j : Fin 3) :
+    rationalCoeffMinor α β i j = rationalCoeffMinor γ δ i j := by
+  have diagonal (k : Fin 3) (u v : Fin 3 → F₂) : rationalCoeffMinor u v k k = 0 :=
+    CharTwo.add_self_eq_zero _
+  have reverse {k l : Fin 3}
+      (h : rationalCoeffMinor α β k l = rationalCoeffMinor γ δ k l) :
+      rationalCoeffMinor α β l k = rationalCoeffMinor γ δ l k := by
+    unfold rationalCoeffMinor at *
+    rw [add_comm (α l * β k), add_comm (γ l * δ k), h]
+  fin_cases i <;> fin_cases j
+  all_goals first
+    | exact same 0
+    | exact same 1
+    | exact same 2
+    | exact reverse (same 0)
+    | exact reverse (same 1)
+    | exact reverse (same 2)
+    | exact (diagonal _ α β).trans (diagonal _ γ δ).symm
+
+private theorem reversed_right_minors {α β γ δ : Fin 3 → F₂}
+    (same : SameRationalMinors α β γ δ) : SameRationalMinors α β δ γ := by
+  intro pair
+  refine (same pair).trans ?_
+  unfold rationalCoeffMinor
+  ring
+
+/-- A unit minor gives Cramer's rule for one factor. The other minors force the
+same coefficients to recover the third coordinate. -/
+private theorem factor_from_unit_minor {α β γ δ : Fin 3 → F₂}
+    (same : SameRationalMinors α β γ δ) {i j : Fin 3}
+    (unit : rationalCoeffMinor α β i j = 1) :
+    γ = coeffCombination (basisChangeP β γ i j) (basisChangeQ α γ i j) α β := by
+  funext k
+  have determinant :
+      rationalCoeffMinor α β i j * γ k +
+        (rationalCoeffMinor α β j k * γ i + rationalCoeffMinor α β k i * γ j) = 0 := by
+    rw [minor_eq_of_same same i j, minor_eq_of_same same j k, minor_eq_of_same same k i]
+    simp only [rationalCoeffMinor]
+    ring_nf
+    simp [N3Certificate.two_eq_zero_f2]
+  have sum_zero :
+      γ k + coeffCombination (basisChangeP β γ i j) (basisChangeQ α γ i j) α β k = 0 := by
+    calc
+      _ = rationalCoeffMinor α β i j * γ k +
+          (rationalCoeffMinor α β j k * γ i + rationalCoeffMinor α β k i * γ j) := by
+        rw [unit, one_mul]
+        simp only [coeffCombination, basisChangeP, basisChangeQ,
+          Pi.add_apply, Pi.smul_apply, smul_eq_mul, rationalCoeffMinor]
+        ring
+      _ = 0 := determinant
+  rw [← CharTwo.sub_eq_add] at sum_zero
+  exact sub_eq_zero.mp sum_zero
+
+private theorem minor_of_combinations (α β : Fin 3 → F₂) (p q r s : F₂) (i j : Fin 3) :
+    rationalCoeffMinor (coeffCombination p q α β) (coeffCombination r s α β) i j =
+      (p * s + q * r) * rationalCoeffMinor α β i j := by
+  simp only [rationalCoeffMinor, coeffCombination, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  ring_nf
+  simp [N3Certificate.two_eq_zero_f2]
+
 theorem rational_basis_change_certificate
     (α β γ δ : Fin 3 → F₂) (pair : Fin 3)
     (hminor : rationalCoeffMinor α β (quarticSupportPair pair).1
@@ -72,7 +133,17 @@ theorem rational_basis_change_certificate
     γ = coeffCombination p q α β ∧
       δ = coeffCombination r s α β ∧ p * s + q * r = 1 := by
   revert α β γ δ pair
-  decide +kernel
+  as_aux_lemma =>
+    intro α β γ δ pair unit same
+    dsimp only
+    refine ⟨factor_from_unit_minor same unit,
+      factor_from_unit_minor (reversed_right_minors same) unit, ?_⟩
+    have minor := same pair
+    conv at minor in rationalCoeffMinor γ δ _ _ =>
+      rw [factor_from_unit_minor same unit,
+        factor_from_unit_minor (reversed_right_minors same) unit]
+    rw [minor_of_combinations, unit, mul_one] at minor
+    exact minor.symm
 
 theorem same_rational_minors_of_wedge_eq
     (α β γ δ : Fin 3 → F₂)

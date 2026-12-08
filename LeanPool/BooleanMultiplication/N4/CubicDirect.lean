@@ -85,12 +85,32 @@ def cubicDirectQuotient (M : Fin 3 → LinearForm) : Fin 18 → F₂ :=
 def singleCubicInput (theta : Fin 3) (j : Fin 8) : Fin 3 → LinearForm :=
   fun phi => if phi = theta then coordinateLinear j else 0
 
+private theorem cubicDirectRecover_apply_packed (r : Fin 18) (h : ThreeForm) :
+    cubicDirectRecover r h = sumPackedCoordinates (cubicDirectRecoverTable r) fun k =>
+      h (upperTriple k).1 (upperTriple k).2.1 (upperTriple k).2.2 := by
+  unfold cubicDirectRecover
+  rw [LinearMap.sum_apply, sumPackedCoordinates_eq_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [LinearMap.smul_apply, ite_smul, one_smul, zero_smul]
+  rfl
+
+private theorem cubicDirectRecover_basis_check_bits :
+    ∀ (r : Fin 18) (theta : Fin 3) (j : Fin 8),
+      (sumPackedCoordinates (cubicDirectRecoverTable r) fun k =>
+        vectorWedgeTwo (coordinateLinear j) (rationalPlaceTwo theta)
+          (upperTriple k).1 (upperTriple k).2.1 (upperTriple k).2.2) =
+        cubicDirectQuotient (singleCubicInput theta j) r := by
+  decide +kernel
+
 theorem cubicDirectRecover_basis_check :
     ∀ (r : Fin 18) (theta : Fin 3) (j : Fin 8),
       cubicDirectRecover r
           (vectorWedgeTwo (coordinateLinear j) (rationalPlaceTwo theta)) =
         cubicDirectQuotient (singleCubicInput theta j) r := by
-  decide +kernel
+  as_aux_lemma =>
+    simp only [cubicDirectRecover_apply_packed]
+    exact cubicDirectRecover_basis_check_bits
 
 theorem cubicDirectRecover_sum (M : Fin 3 → LinearForm) (r : Fin 18) :
     cubicDirectRecover r (rationalCubicDirectSum M) =

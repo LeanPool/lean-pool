@@ -140,17 +140,105 @@ theorem sum_twoFormCoordinate_apply (mask : Nat) (q : TwoForm) :
   change (if mask.testBit k.val then (1 : F₂) else 0) • q (upperPair k).1 (upperPair k).2 = _
   rw [ite_smul, one_smul, zero_smul]
 
+/-- Sum the coordinates selected by the set bits of a packed covector. -/
+def sumPackedCoordinates {n : Nat} (mask : Nat) (coordinate : Fin n → F₂) : F₂ :=
+  (((List.finRange n).filter fun k => mask.testBit k.val).map coordinate).sum
+
+theorem sumPackedCoordinates_eq_sum {n : Nat} (mask : Nat) (coordinate : Fin n → F₂) :
+    sumPackedCoordinates mask coordinate =
+      ∑ k : Fin n, if mask.testBit k.val then coordinate k else 0 := by
+  have sum_filter (indices : List (Fin n)) :
+      ((indices.filter fun k => mask.testBit k.val).map coordinate).sum =
+        (indices.map fun k => if mask.testBit k.val then coordinate k else 0).sum := by
+    induction indices with
+    | nil => rfl
+    | cons k rest ih => by_cases hk : mask.testBit k.val <;> simp [hk, ih]
+  rw [sumPackedCoordinates, sum_filter, ← List.ofFn_eq_map, List.sum_ofFn]
+
+/-- The two endpoints of a selected pair contribute to one another's coordinates. -/
+def wedgePairBits (u : LinearForm) (pair : Fin 8 × Fin 8) : Nat :=
+  (if u pair.2 = 0 then 0 else 2 ^ pair.1.val) ^^^
+    (if u pair.1 = 0 then 0 else 2 ^ pair.2.val)
+
+/-- Pack all eight evaluations of a covector on a wedge with a coordinate vector. -/
+def packedWedgeCoordinates (mask : Nat) (u : LinearForm) : Nat :=
+  ((List.finRange 28).filter fun k => mask.testBit k.val).foldr
+    (fun k bits => wedgePairBits u (upperPair k) ^^^ bits) 0
+
+private def fieldBit (bits index : Nat) : F₂ :=
+  if bits.testBit index then 1 else 0
+
+private theorem fieldBit_xor (a b index : Nat) :
+    fieldBit (a ^^^ b) index = fieldBit a index + fieldBit b index := by
+  unfold fieldBit
+  rw [Nat.testBit_xor]
+  cases a.testBit index <;> cases b.testBit index <;> decide
+
+private theorem fieldBit_wedgePairBits (u : LinearForm) (j : Fin 8)
+    (pair : Fin 8 × Fin 8) :
+    fieldBit (wedgePairBits u pair) j.val =
+      vectorWedge u (coordinateLinear j) pair.1 pair.2 := by
+  have contribution (a b : Fin 8) :
+      fieldBit (if u a = 0 then 0 else 2 ^ b.val) j.val =
+        u a * coordinateLinear j b := by
+    rcases f2_eq_zero_or_one (u a) with h | h <;>
+      simp [h, fieldBit, coordinateLinear, Nat.testBit_two_pow, Fin.ext_iff]
+  simp only [wedgePairBits, fieldBit_xor, contribution, vectorWedge, add_comm]
+
+theorem evalPackedCovector_coordinateWedge_eq_zero {mask : Nat} {u : LinearForm}
+    (coordinates_zero : packedWedgeCoordinates mask u = 0) (j : Fin 8) :
+    evalPackedQuarticCovector mask (vectorWedge u (coordinateLinear j)) = 0 := by
+  have eval_bits (indices : List (Fin 28)) :
+      fieldBit (indices.foldr (fun k bits => wedgePairBits u (upperPair k) ^^^ bits) 0) j.val =
+        (indices.map fun k => vectorWedge u (coordinateLinear j)
+          (upperPair k).1 (upperPair k).2).sum := by
+    induction indices with
+    | nil => simp [fieldBit]
+    | cons k rest ih =>
+      simp only [List.foldr_cons, List.map_cons, List.sum_cons, fieldBit_xor,
+        fieldBit_wedgePairBits, ih]
+  unfold evalPackedQuarticCovector
+  simp only [List.map_map, Function.comp_def]
+  rw [← eval_bits]
+  change fieldBit (packedWedgeCoordinates mask u) j.val = 0
+  rw [coordinates_zero]
+  simp [fieldBit]
+
+/-- Run one Boolean test for each row of a separator table. -/
+def checkSeparatorInputs (test : F₂ → F₂ → F₂ → F₂ → Fin 9 → Bool) : Bool :=
+  let bits : List F₂ := [0, 1]
+  bits.all fun a => bits.all fun b => bits.all fun c => bits.all fun d =>
+    (List.finRange 9).all (test a b c d)
+
+theorem of_checkSeparatorInputs {P : F₂ → F₂ → F₂ → F₂ → Fin 9 → Prop}
+    [∀ a b c d i, Decidable (P a b c d i)]
+    (checked : checkSeparatorInputs (fun a b c d i => decide (P a b c d i)) = true)
+    (a b c d : F₂) (i : Fin 9) : P a b c d i := by
+  have bit_mem (x : F₂) : x ∈ ([0, 1] : List F₂) := by
+    rcases f2_eq_zero_or_one x with rfl | rfl <;> decide
+  simp only [checkSeparatorInputs, List.all_eq_true] at checked
+  exact of_decide_eq_true (checked a (bit_mem a) b (bit_mem b) c (bit_mem c) d (bit_mem d)
+    i (List.mem_finRange i))
+
 private theorem quarticSeparatorLinear_apply_packed (a b c d : F₂) (i : Fin 9) (q : TwoForm) :
     quarticSeparatorLinear a b c d i q =
       evalPackedQuarticCovector (quarticLowLowSeparatorTable (quarticSeparatorIndex a b c d i)) q :=
   sum_twoFormCoordinate_apply _ _
+
+private theorem quarticSeparator_target_check_rows :
+    ∀ (a b c d : F₂) (i : Fin 9),
+      evalPackedQuarticCovector
+        (quarticLowLowSeparatorTable (quarticSeparatorIndex a b c d i))
+        (targetTwo (outsideRankTwoWord i)) = 1 := by
+  apply of_checkSeparatorInputs
+  decide +kernel
 
 private theorem quarticSeparator_target_check_packed :
     ∀ (a b c d : F₂) (i : Fin 9),
       evalPackedQuarticCovector
         (quarticLowLowSeparatorTable (quarticSeparatorIndex a b c d i))
         (targetTwo (outsideRankTwoWord i)) = 1 := by
-  decide +kernel
+  as_aux_lemma => exact quarticSeparator_target_check_rows
 
 theorem quarticSeparator_target_check :
     ∀ (a b c d : F₂) (i : Fin 9),
@@ -159,12 +247,23 @@ theorem quarticSeparator_target_check :
     simp only [quarticSeparatorLinear_apply_packed]
     exact quarticSeparator_target_check_packed
 
+private theorem quarticSeparator_pone_basis_check_bits :
+    ∀ (a b c d : F₂) (i : Fin 9),
+    packedWedgeCoordinates
+      (quarticLowLowSeparatorTable (quarticSeparatorIndex a b c d i))
+      (quarticPoneVector a b) = 0 := by
+  apply of_checkSeparatorInputs
+  decide +kernel
+
 private theorem quarticSeparator_pone_basis_check_packed :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
       evalPackedQuarticCovector
         (quarticLowLowSeparatorTable (quarticSeparatorIndex a b c d i))
         (vectorWedge (quarticPoneVector a b) (coordinateLinear j)) = 0 := by
-  decide +kernel
+  as_aux_lemma =>
+    intro a b c d i j
+    exact evalPackedCovector_coordinateWedge_eq_zero
+      (quarticSeparator_pone_basis_check_bits a b c d i) j
 
 theorem quarticSeparator_pone_basis_check :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
@@ -174,12 +273,23 @@ theorem quarticSeparator_pone_basis_check :
     simp only [quarticSeparatorLinear_apply_packed]
     exact quarticSeparator_pone_basis_check_packed
 
+private theorem quarticSeparator_pzero_basis_check_bits :
+    ∀ (a b c d : F₂) (i : Fin 9),
+    packedWedgeCoordinates
+      (quarticLowLowSeparatorTable (quarticSeparatorIndex a b c d i))
+      (quarticPzeroVector c d) = 0 := by
+  apply of_checkSeparatorInputs
+  decide +kernel
+
 private theorem quarticSeparator_pzero_basis_check_packed :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
       evalPackedQuarticCovector
         (quarticLowLowSeparatorTable (quarticSeparatorIndex a b c d i))
         (vectorWedge (quarticPzeroVector c d) (coordinateLinear j)) = 0 := by
-  decide +kernel
+  as_aux_lemma =>
+    intro a b c d i j
+    exact evalPackedCovector_coordinateWedge_eq_zero
+      (quarticSeparator_pzero_basis_check_bits a b c d i) j
 
 theorem quarticSeparator_pzero_basis_check :
     ∀ (a b c d : F₂) (i : Fin 9) (j : Fin 8),
