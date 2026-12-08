@@ -37,7 +37,7 @@ theorem exists_modEq_and_modEq_iff_gcd_dvd (a b p q : ℤ) :
   · rintro ⟨z, h1, h2⟩
     have e : p - q = (z - q) - (z - p) := by ring
     rw [e]
-    exact dvd_sub ((Int.gcd_dvd_right a b).trans (Int.modEq_iff_dvd.1 h2.symm))
+    exact Int.dvd_sub ((Int.gcd_dvd_right a b).trans (Int.modEq_iff_dvd.1 h2.symm))
       ((Int.gcd_dvd_left a b).trans (Int.modEq_iff_dvd.1 h1.symm))
   · rintro ⟨t, ht⟩
     have hg := Int.gcd_eq_gcd_ab a b

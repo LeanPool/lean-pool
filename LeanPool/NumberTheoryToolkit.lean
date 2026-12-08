@@ -23,9 +23,22 @@ Status: verified
 Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
   `ArithmeticFunction.eq_of_mul_sigma_one_eq`, `legendreSym.at_three`,
   `Int.exists_modEq_and_modEq_iff_gcd_dvd`, `Nat.eq_of_pow_eq_pow_of_not_isPerfectPower`,
-  `Nat.hasSum_one_div_sub_one_isPerfectPower`, `Nat.tendsto_prod_primesBelow_div_sub_one_atTop`,
+  `Nat.hasSum_one_div_sub_one_isPerfectPower`,
   `hasSum_one_div_two_mul_add_one_pow`, `Real.exists_ratCast_eq_iff_digits_eventually_periodic`,
   `Squarefree.zmod_pow_mul_carmichael_add_one`
 Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products
 MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05, 11A63, 11A51
+
+## Provenance
+
+The Euler-related results adapt Michel Hua's Apache-2.0 development EulerArchivesProofs,
+whose statements follow the companion euler-project transcriptions of Euler's public-domain works.
+The rational-digit and squarefree-power modules build on Hua's unmerged Mathlib proposals
+[#44730](https://github.com/leanprover-community/mathlib4/pull/44730) and
+[#44729](https://github.com/leanprover-community/mathlib4/pull/44729), respectively.
+
+The smooth-number sum specializes Mathlib's Euler-product identity. The divergence statement
+uses Tau Ceti's `Nat.tendsto_prod_primesLE_filter_notMem_one_sub_inv_inv_atTop`
+with an empty excluded set. The pool's `LongGapsBetweenPrimes.log_le_eulerProduct_one`
+also gives a logarithmic lower bound with a shifted cutoff.
 -/

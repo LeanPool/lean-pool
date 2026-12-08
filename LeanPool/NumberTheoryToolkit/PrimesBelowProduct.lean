@@ -5,16 +5,16 @@ Authors: Michel Hua
 -/
 module
 
-public import Mathlib.Analysis.PSeries
 public import Mathlib.NumberTheory.EulerProduct.Basic
+public import TauCeti.NumberTheory.SumPrimeReciprocals
 
 /-!
 # The product of `p/(p − 1)` over the primes diverges
 
-The product of `p/(p − 1)` over the primes `p < N` is the sum of `1/m` over the `N`-smooth
-numbers `m`, the numbers whose prime factors are all below `N`. Since `1, …, N − 1` are
-`N`-smooth, the product is at least the harmonic sum `1 + 1/2 + ⋯ + 1/(N − 1)`, so it tends to
-infinity with `N`.
+The product of `p/(p − 1)` over the primes `p < N` is the sum of `1/m` over positive integers
+`m` whose prime factors are all strictly below `N`. Tau Ceti proves divergence of this product
+with an inclusive cutoff, even after deleting an arbitrary finite set of primes. The strict
+cutoff formula uses the empty deleted set.
 
 ## Main statements
 
@@ -34,6 +34,13 @@ private noncomputable def invHom : ℕ →* ℝ where
   map_one' := by simp
   map_mul' a b := by simp only [Nat.cast_mul, mul_inv]
 
+private theorem prime_div_sub_one_eq_inv (p : ℕ) (hp : p.Prime) :
+    (p : ℝ) / (p - 1) = (1 - (p : ℝ)⁻¹)⁻¹ := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
+  have hp0 : (p : ℝ) ≠ 0 := (by linarith : (0 : ℝ) < p).ne'
+  have hp1' : (p : ℝ) - 1 ≠ 0 := (sub_pos.mpr hp1).ne'
+  field_simp
+
 theorem hasSum_one_div_smoothNumbers (N : ℕ) :
     HasSum (fun m : N.smoothNumbers ↦ 1 / ((m : ℕ) : ℝ))
       (∏ p ∈ N.primesBelow, (p : ℝ) / (p - 1)) := by
@@ -45,32 +52,16 @@ theorem hasSum_one_div_smoothNumbers (N : ℕ) :
   convert h using 1
   · funext m
     exact one_div _
-  · refine prod_congr rfl fun p hp ↦ ?_
-    have hp1 : (1 : ℝ) < p := by exact_mod_cast (Nat.prime_of_mem_primesBelow hp).one_lt
-    have hp0 : (p : ℝ) ≠ 0 := (by linarith : (0 : ℝ) < p).ne'
-    have hp1' : (p : ℝ) - 1 ≠ 0 := (sub_pos.mpr hp1).ne'
-    change (p : ℝ) / (p - 1) = (1 - (p : ℝ)⁻¹)⁻¹
-    field_simp
+  · exact prod_congr rfl fun p hp ↦ prime_div_sub_one_eq_inv p (prime_of_mem_primesBelow hp)
 
 theorem tendsto_prod_primesBelow_div_sub_one_atTop :
     Tendsto (fun N : ℕ ↦ ∏ p ∈ N.primesBelow, (p : ℝ) / (p - 1)) atTop atTop := by
-  have key : ∀ N : ℕ, ∑ i ∈ range N, (1 / ((i : ℝ) + 1)) ≤
-      ∏ p ∈ (N + 1).primesBelow, (p : ℝ) / (p - 1) := by
-    intro N
-    have h := (hasSum_subtype_iff_indicator (f := fun m : ℕ ↦ 1 / (m : ℝ))).mp
-      (hasSum_one_div_smoothNumbers (N + 1))
-    have hle := sum_le_hasSum (range (N + 1))
-      (fun i _ ↦ by simp only [Set.indicator_apply]; split_ifs <;> positivity) h
-    rw [sum_range_succ'] at hle
-    have h0 : ((N + 1).smoothNumbers).indicator (fun m : ℕ ↦ 1 / (m : ℝ)) 0 = 0 := by
-      simp [Set.indicator_apply]
-    rw [h0, add_zero] at hle
-    refine le_trans (le_of_eq ?_) hle
-    refine sum_congr rfl fun i hi ↦ ?_
-    have hi' := Finset.mem_range.mp hi
-    rw [Set.indicator_of_mem (Nat.mem_smoothNumbers_of_lt (Nat.succ_pos i) (by omega))]
-    simp
-  exact (tendsto_add_atTop_iff_nat 1).mp
-    (tendsto_atTop_mono key Real.tendsto_sum_range_one_div_nat_succ_atTop)
+  have h : Tendsto (fun N : ℕ ↦ ∏ p ∈ N.primesLE, (1 - (p : ℝ)⁻¹)⁻¹) atTop atTop := by
+    simpa using tendsto_prod_primesLE_filter_notMem_one_sub_inv_inv_atTop (∅ : Finset ℕ)
+  refine (h.comp (tendsto_sub_atTop_nat 1)).congr fun N ↦ ?_
+  change (∏ p ∈ (N - 1).primesLE, (1 - (p : ℝ)⁻¹)⁻¹) =
+    ∏ p ∈ N.primesBelow, (p : ℝ) / (p - 1)
+  rw [← primesBelow_eq_primesLE_sub_one]
+  exact prod_congr rfl fun p hp ↦ (prime_div_sub_one_eq_inv p (prime_of_mem_primesBelow hp)).symm
 
 end Nat
