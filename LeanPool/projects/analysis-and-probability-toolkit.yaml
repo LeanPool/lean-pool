@@ -1,0 +1,110 @@
+slug: analysis-and-probability-toolkit
+title: Duhamel's formula, adjacent sequences, volumes, hyperplanes and two laws
+summary: General lemmas in analysis, geometry and probability that Mathlib does not have.
+  Duhamel's formula (variation of constants) solves the linear equation y' = A y + F(t) with
+  constant coefficient A in a real Banach algebra and continuous F, and it is the only solution
+  with a given initial value. Adjacent sequences, one monotone, one antitone, with difference
+  tending to zero, converge to the same limit, in any conditionally complete linearly ordered
+  commutative group with the order topology. The solid obtained by rotating the region below the
+  graph of a nonnegative continuous function f on [a, b] has volume π ∫ f², by Cavalieri's
+  principle for slices that are balls; a cone over a measurable base B in ℝ × F has measure
+  μ(B) times its height divided by the dimension, so the circular cone has volume π R² H / 3.
+  The distance from a point p to a hyperplane through q with normal vector n is
+  |⟨n, p − q⟩| / ‖n‖. The geometric distribution with success probability p has mean
+  (1 − p)/p and variance (1 − p)/p². The binomial distribution is the law of a sum of
+  independent Bernoulli variables, and the de Moivre–Laplace theorem follows from the central
+  limit theorem, in distribution and for cumulative distribution functions.
+branch: analysis
+entry_module: LeanPool.AnalysisAndProbabilityToolkit
+authors:
+- Michel Hua
+source:
+  url: https://github.com/Commutator-IO/maths-articles
+  github_repo: mycaule/lean-pool
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- Monotone.exists_tendsto_of_antitone_of_tendsto_sub
+- ProbabilityTheory.tendstoInDistribution_binomial
+- eq_exp_smul_mul_integral_of_hasDerivAt
+- ProbabilityTheory.variance_id_geometricMeasure
+- EuclideanGeometry.dist_orthogonalProjection_eq_abs_inner_div_norm
+- EuclideanSpace.volume_solidOfRevolution
+main_results:
+- declaration: Monotone.exists_tendsto_of_antitone_of_tendsto_sub
+  informal: If u is monotone, v is antitone and v − u tends to 0, then u and v converge to the
+    same limit.
+- declaration: Monotone.le_of_antitone_of_tendsto_sub
+  informal: If u is monotone, v is antitone and v − u tends to 0, then u(i) ≤ v(i) for every i.
+- declaration: Monotone.exists_tendsto_of_antitone_of_tendsto_div
+  informal: If u is monotone, v is antitone and v / u tends to 1 in an ordered commutative group,
+    then u and v converge to the same limit.
+- declaration: Monotone.le_of_antitone_of_tendsto_div
+  informal: If u is monotone, v is antitone and v / u tends to 1 in an ordered commutative group,
+    then u(i) ≤ v(i) for every i.
+- declaration: ProbabilityTheory.tendstoInDistribution_binomial
+  informal: For 0 < p < 1, (X − n p) / √(n p (1 − p)) with X of law Bin(n, p) converges in
+    distribution to the standard Gaussian (de Moivre–Laplace theorem).
+- declaration: ProbabilityTheory.tendsto_binomial_real_setOf_le
+  informal: For 0 < p < 1, the probability under Bin(n, p) that (k − n p) / √(n p (1 − p)) ≤ x
+    tends to Φ(x), the standard Gaussian cumulative distribution function.
+- declaration: ProbabilityTheory.hasLaw_sum_of_iIndepFun_bernoulli
+  informal: The sum of n independent random variables of law Ber(1, 0, p) has law Bin(n, p).
+- declaration: ProbabilityTheory.infinitePi_bernoulliMeasure_map_sum
+  informal: Bin(n, p) on ℝ is the image of the product of the Bernoulli measures Ber(1, 0, p)
+    under the sum of the first n coordinates.
+- declaration: eq_exp_smul_mul_integral_of_hasDerivAt
+  informal: If y' = A y + F(t) on ℝ with F continuous and y(t₀) = y₀, then
+    y(t) = exp((t − t₀) A) (y₀ + ∫ from t₀ to t of exp((t₀ − s) A) F(s) ds).
+- declaration: hasDerivAt_exp_smul_mul_integral
+  informal: The function exp((t − t₀) A) (y₀ + ∫ from t₀ to t of exp((t₀ − s) A) F(s) ds) solves
+    y' = A y + F(t) when F is continuous.
+- declaration: ProbabilityTheory.variance_id_geometricMeasure
+  informal: The geometric distribution with success probability p has variance (1 − p)/p².
+- declaration: ProbabilityTheory.integral_id_geometricMeasure
+  informal: The geometric distribution with success probability p has mean (1 − p)/p.
+- declaration: ProbabilityTheory.integral_sq_geometricMeasure
+  informal: The geometric distribution with success probability p has second moment
+    (1 − p)(2 − p)/p².
+- declaration: ProbabilityTheory.memLp_two_id_geometricMeasure
+  informal: The identity is square integrable for the geometric distribution.
+- declaration: ProbabilityTheory.hasSum_coe_mul_geometricMeasure
+  informal: For p ≠ 0, the sum over n of n (1 − p)^n p is (1 − p)/p.
+- declaration: ProbabilityTheory.hasSum_sq_mul_geometricMeasure
+  informal: For p ≠ 0, the sum over n of n² (1 − p)^n p is (1 − p)(2 − p)/p².
+- declaration: EuclideanGeometry.dist_orthogonalProjection_eq_abs_inner_div_norm
+  informal: If the orthogonal complement of the direction of an affine subspace s is spanned by n
+    and q lies in s, the distance from p to its orthogonal projection on s is
+    |⟨n, p − q⟩| / ‖n‖.
+- declaration: EuclideanGeometry.dist_orthogonalProjection_mk'_eq_abs_inner_div_norm
+  informal: The distance from p to its orthogonal projection on the hyperplane through q with
+    normal vector n is |⟨n, p − q⟩| / ‖n‖.
+- declaration: EuclideanSpace.volume_solidOfRevolution
+  informal: Rotating the region below the graph of a nonnegative continuous function f on [a, b]
+    around an axis gives a solid of volume π ∫ from a to b of f(x)² dx.
+- declaration: EuclideanSpace.volume_setOf_mem_norm_le
+  informal: The set of (x, y) in ℝ × ℝ² with x ∈ s and ‖y‖ ≤ r(x) has volume the integral over s
+    of π max(r(x), 0)².
+- declaration: EuclideanSpace.volume_cone
+  informal: A circular cone of radius R and height H has volume π R² H / 3.
+- declaration: MeasureTheory.Measure.prod_setOf_mem_closedBall
+  informal: The product measure of {(x, y) | x ∈ s, y in the closed ball of center c and radius
+    r(x)} is the integral over s of the measures of these balls (Cavalieri's principle).
+- declaration: MeasureTheory.Measure.volume_prod_convexJoin_singleton_prod
+  informal: In ℝ × F, the cone with apex a over a measurable base B placed in the hyperplane
+    {c} × F has measure μ(B) |c − a₁| / (dim F + 1).
+tags:
+- linear-odes
+- adjacent-sequences
+- de-moivre-laplace
+- geometric-law
+- hyperplanes
+- volume
+msc:
+- 34A30
+- 40A05
+- 60F05
+- 60E05
+- 51M04
+- 28A75
