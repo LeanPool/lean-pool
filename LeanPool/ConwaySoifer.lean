@@ -98,9 +98,10 @@ assumption or a skipped transition.
 acceptance proofs, initialization, all owner exclusions, Model.insert equalities, backward
 replay and interval coverage. Share long fan tails from the right in blocks of 24 next nodes
 (fanKOwnerJPartN) and preserve their expanded value. Selected replay modules use
-exclude_checkpoint to apply the closed-interval statement directly. They prove closed checker
-and checkpoint-field equalities by reflexivity, keeping the auxiliary proof boundaries with
-as_aux_lemma. Large witness definitions are compiled in re-exported FanData modules.
+exclude_checkpoint to apply the closed-interval statement directly. Pair checks in compiler
+hotspots use Boolean reflexivity with as_aux_lemma. Measured groups with memory headroom use
+decide +kernel to reduce elaboration work. Both forms preserve the auxiliary proof boundaries.
+Large witness definitions are compiled in re-exported FanData modules.
 For split intervals, check the two subintervals separately and combine them with the endpoint
 conditions. Rebuild the complete aggregate, regenerate
 indexes with lake exe mk_all --module, and run Mathlib linters, style and repository

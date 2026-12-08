@@ -199,43 +199,43 @@ theorem excluded8_0 : ExcludedOn (model8.B 0 ++ [step8.q]) 9000000000000 (model8
     0) 0 1 100 := by
   refine exclude_checkpoint (.pair 2 7) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded8_1 : ExcludedOn (model8.B 1 ++ [step8.q]) 9000000000000 (model8.caps 1) (model8.ord
     1) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded8_2 : ExcludedOn (model8.B 2 ++ [step8.q]) 9000000000000 (model8.caps 2) (model8.ord
     2) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded8_4 : ExcludedOn (model8.B 4 ++ [step8.q]) 9000000000000 (model8.caps 4) (model8.ord
     4) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded8_5 : ExcludedOn (model8.B 5 ++ [step8.q]) 9000000000000 (model8.caps 5) (model8.ord
     5) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded8_6 : ExcludedOn (model8.B 6 ++ [step8.q]) 9000000000000 (model8.caps 6) (model8.ord
     6) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded8_7 : ExcludedOn (model8.B 7 ++ [step8.q]) 9000000000000 (model8.caps 7) (model8.ord
     7) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded8_8 : ExcludedOn (model8.B 8 ++ [step8.q]) 9000000000000 (model8.caps 8) (model8.ord
     8) 0 1 100 := by
@@ -262,7 +262,7 @@ theorem excluded8_9 : ExcludedOn (model8.B 9 ++ [step8.q]) 9000000000000 (model8
     9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem checked8 : StepValid model8 9000000000000 step8 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -289,13 +289,13 @@ theorem excluded9_0 : ExcludedOn (model9.B 0 ++ [step9.q]) 9000000000000 (model9
     0) 0 1 100 := by
   refine exclude_checkpoint (.pair 2 7) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded9_1 : ExcludedOn (model9.B 1 ++ [step9.q]) 9000000000000 (model9.caps 1) (model9.ord
     1) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded9_2 : ExcludedOn (model9.B 2 ++ [step9.q]) 9000000000000 (model9.caps 2) (model9.ord
     2) 0 1 100 := by
@@ -317,37 +317,37 @@ theorem excluded9_4 : ExcludedOn (model9.B 4 ++ [step9.q]) 9000000000000 (model9
     4) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded9_5 : ExcludedOn (model9.B 5 ++ [step9.q]) 9000000000000 (model9.caps 5) (model9.ord
     5) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded9_6 : ExcludedOn (model9.B 6 ++ [step9.q]) 9000000000000 (model9.caps 6) (model9.ord
     6) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded9_7 : ExcludedOn (model9.B 7 ++ [step9.q]) 9000000000000 (model9.caps 7) (model9.ord
     7) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded9_8 : ExcludedOn (model9.B 8 ++ [step9.q]) 9000000000000 (model9.caps 8) (model9.ord
     8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem excluded9_9 : ExcludedOn (model9.B 9 ++ [step9.q]) 9000000000000 (model9.caps 9) (model9.ord
     9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  decide +kernel
 
 theorem checked9 : StepValid model9 9000000000000 step9 0 1 100 := by
   apply step_checkpoint (fuel := 12)
