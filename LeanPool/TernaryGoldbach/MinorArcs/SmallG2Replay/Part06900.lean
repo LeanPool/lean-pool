@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 Charlie Reams. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Charlie Reams
+-/
+module
+
+public import LeanPool.TernaryGoldbach.MinorArcs.SmallG2Replay.States007
+
+/-! # Kernel check for the quadratic-form interval `[6900, 7100)` -/
+
+@[expose] public section
+
+namespace TernaryGoldbach.MinorArcs.SmallG2
+
+theorem replay6900 :
+    walkAState 200 6900 checkpoint6900 = some checkpoint7100 := by
+  decide +kernel
+
+end TernaryGoldbach.MinorArcs.SmallG2
