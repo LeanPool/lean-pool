@@ -29,7 +29,7 @@ open Set MeasureTheory
 
 variable {n s : ℕ} {L : Type*} (D : GridSelection n s L)
 
-/-- Index a pair by reversed digits of the first coordinate, then digits of the second. -/
+/-- The low digits reverse the second coordinate. The high digits use the first. -/
 def axis (T : DigitTower n) : T.F × T.F ≃ Fin (3 ^ (2 ^ n + 2 ^ n)) :=
   Order.label T.digits.toEquiv
 
