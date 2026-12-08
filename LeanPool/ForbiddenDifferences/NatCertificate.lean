@@ -28,10 +28,12 @@ import Mathlib.Data.Nat.Bitwise
 /-!
 # GMP-Primitive `Nat` Clique-Cover and Branch-and-Bound Certificate Verifier
 
-This module implements and proves the soundness of a computable `Nat` bitmask certificate checker
-using GMP-backed `Nat` arithmetic primitives (`+`, `-`, `*`, `/`, `%`, `^`, `==`, `<`, `≤`) so
-that large branch-and-bound and clique-cover certificates for `N > 64` reduce efficiently in
-Lean's kernel via `decide` under standard Lean axioms.
+This module proves soundness of the byte-packed `NatCert` format from Google DeepMind's
+Lean formalization. Natural-number arithmetic and bit operations allow the kernel to
+check large branch-and-bound and clique-cover certificates via `decide`.
+
+Sections 3 and 4 of [Notes and computations on forbidden differences](https://arxiv.org/html/2508.03650v1)
+report the finite counts that these certificates verify.
 
 ## Main declarations
 

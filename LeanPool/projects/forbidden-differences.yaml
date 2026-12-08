@@ -29,6 +29,8 @@ source:
   notes: >-
     The underlying 2025 preprint is CC BY 4.0. The Lean formalization and
     the imported density and equidistribution modules from PaperLib are Apache-2.0.
+    The certificate formats come from the DeepMind Lean formalization. Section
+    4 of the paper gives the graph reduction and reported counts.
 license: Apache-2.0
 status: verified
 provenance: AI

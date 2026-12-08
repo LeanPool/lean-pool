@@ -7,6 +7,7 @@ module
 
 public import LeanPool.ForbiddenDifferences.RuzsaMeasure
 public import LeanPool.ForbiddenDifferences.Compatibility
+public import LeanPool.ForbiddenDifferences.PrimeFormula
 public import LeanPool.ForbiddenDifferences.SquareShiftOne
 public import LeanPool.ForbiddenDifferences.SquareShiftTwo
 public import LeanPool.ForbiddenDifferences.CliqueCascade

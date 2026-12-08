@@ -56,10 +56,10 @@ directly via `decide` in the kernel under standard Lean axioms.
 
 ## Source correspondence
 
-Formalizes the computational upper-bound certificate scheme underlying the maximum-clique and
-branch-and-bound computations in the computational section of Christian Dean, Haley Havard,
-Elizabeth Hawkins, Patch Heard, Andrew Lott, and Alex Rice, *Notes and computations on
-forbidden differences* (`arXiv:2508.03650`).
+Google DeepMind's Lean formalization introduces the `UBCert` certificate format and checker
+for independently verifying upper bounds. Section 4 of
+[Notes and computations on forbidden differences](https://arxiv.org/html/2508.03650v1#S4)
+gives the graph reduction and reports the counts computed using `MaxCliqueDyn`.
 
 ## Formalization Notes
 
