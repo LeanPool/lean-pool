@@ -49,8 +49,7 @@ theorem linRank_le_card (A : Finset (Edge G)) : linRank G A ≤ A.card :=
 
 /-! ## Lemma B, rank-only form -/
 
-/-- Lemma B, rank-only form (paper: Lemma 4.2). The proof is the proof of
-`lemmaB` up to the choice of `Y = X ∪ P`; only the final count changes. -/
+/-- Lemma B, rank-only form (paper: Lemma 4.2). -/
 theorem lemmaB_rank_core (χ : V → ZMod 2) (D : Finset V)
     (φ : Finset (PairClause G)) (hφ : WellFormed G φ)
     (M0 : Finset (Monomial G)) (S : Set (Assignment G)) (hS : IsCellUnion G M0 S)
@@ -58,166 +57,11 @@ theorem lemmaB_rank_core (χ : V → ZMod 2) (D : Finset V)
     ∃ (Y : Finset (Edge G)) (φ' : Finset (PairClause G)), WellFormed G φ' ∧
       house G χ (enclosed G D Y) φ' ⊆ S ∧
       linRank G Y ≤ 4 * M0.card ∧ φ'.card ≤ 2 * M0.card := by
-  classical
-  obtain ⟨J, hJ⟩ := exists_max_deficiency G M0 φ
-  obtain ⟨rep, hinj, hmemrep, hind, hdisjX⟩ := joint_representatives G J hJ
-  have hout : ∀ (m : {m // m ∈ M0}) (k : Fin 2), (Sum.inl (m, 0) : Item G M0 φ) ∉ J →
-      (Sum.inl (m, k) : Item G M0 φ) ∈ allItems G M0 φ \ J := by
-    intro m k hm
-    refine Finset.mem_sdiff.mpr ⟨mem_allItems G _, ?_⟩
-    have hk : k = 0 ∨ k = 1 := by fin_cases k <;> simp
-    rcases hk with rfl | rfl
-    · exact hm
-    · exact fun h1 => hm ((max_copies G J hJ m).mpr h1)
-  have houtc : ∀ c : {c // c ∈ φ}, (Sum.inr c : Item G M0 φ) ∉ J →
-      (Sum.inr c : Item G M0 φ) ∈ allItems G M0 φ \ J :=
-    fun c hc => Finset.mem_sdiff.mpr ⟨mem_allItems G _, hc⟩
-  set Wd := M0.attach.filter (fun m => (Sum.inl (m, 0) : Item G M0 φ) ∉ J) with hWd
-  let pr : {w // w ∈ Wd} → Fin 2 → Edge G := fun w k =>
-    rep ⟨Sum.inl (w.1, k), hout w.1 k (Finset.mem_filter.mp w.2).2⟩
-  have hpr_ne : ∀ w, pr w 0 ≠ pr w 1 := by
-    intro w heq
-    have := hinj heq
-    simp only [Subtype.mk.injEq, Sum.inl.injEq, Prod.mk.injEq] at this
-    exact absurd this.2 (by decide)
-  let newOf : {w // w ∈ Wd} → PairClause G := fun w =>
-    ⟨pr w 0, pr w 1, litVal G w.1.1 (pr w 0), litVal G w.1.1 (pr w 1), hpr_ne w⟩
-  set newCl := Wd.attach.image newOf with hnewCl
-  set keptCl := φ.filter (fun c => ∃ hc : c ∈ φ, (Sum.inr ⟨c, hc⟩ : Item G M0 φ) ∈ J)
-    with hkeptCl
-  set X := itemUnion G M0 φ J with hX
-  let tsel : PairClause G → Edge G := fun c =>
-    if hc : c ∈ φ then
-      (if hJc : (Sum.inr ⟨c, hc⟩ : Item G M0 φ) ∈ J then c.e
-        else rep ⟨_, houtc ⟨c, hc⟩ hJc⟩)
-    else c.e
-  set T := (φ.filter (fun c => c ∉ keptCl)).image tsel with hT
-  set P := suppUnion G newCl with hP
-  set R := (allItems G M0 φ \ J).attach.image rep with hR
-  have hrepR : ∀ o, rep o ∈ R := fun o => Finset.mem_image_of_mem _ (Finset.mem_attach _ _)
-  have hPsub : ∀ e ∈ P, ∃ w : {w // w ∈ Wd}, ∃ k : Fin 2, e = pr w k := by
-    intro e he
-    obtain ⟨c, hc, hec⟩ := Finset.mem_biUnion.mp he
-    obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hc
-    rcases PairClause.mem_supp G hec with h1 | h1
-    · exact ⟨w, 0, h1⟩
-    · exact ⟨w, 1, h1⟩
-  have hkeptφ : ∀ c ∈ keptCl, c ∈ φ := fun c hc => (Finset.mem_filter.mp hc).1
-  have hkeptX : ∀ c ∈ keptCl, c.supp ⊆ X := by
-    intro c hc
-    obtain ⟨hcφ, hJc⟩ := (Finset.mem_filter.mp hc).2
-    exact Finset.subset_biUnion_of_mem (itemSupp G M0 φ) hJc
-  have hPX : Disjoint P X := by
-    rw [Finset.disjoint_left]
-    intro e he heX
-    obtain ⟨w, k, rfl⟩ := hPsub e he
-    exact Finset.disjoint_left.mp hdisjX (hrepR _) heX
-  have hnotJ : ∀ c (hc : c ∈ φ), c ∉ keptCl → (Sum.inr ⟨c, hc⟩ : Item G M0 φ) ∉ J :=
-    fun c hc hck hJ' => hck (Finset.mem_filter.mpr ⟨hc, hc, hJ'⟩)
-  have htselφ : ∀ c (hc : c ∈ φ) (hck : c ∉ keptCl),
-      tsel c = rep ⟨Sum.inr ⟨c, hc⟩, houtc ⟨c, hc⟩ (hnotJ c hc hck)⟩ := by
-    intro c hc hck
-    simp only [tsel, dite_eq_left hc, dite_eq_right (hnotJ c hc hck)]
-  have hkill : ∀ m ∈ M0, monoVars G m ⊆ X ∨
-      ∃ c ∈ newCl, (c.e, c.a) ∈ m ∧ (c.f, c.b) ∈ m := by
-    intro m hm
-    by_cases hmJ : (Sum.inl (⟨m, hm⟩, 0) : Item G M0 φ) ∈ J
-    · left
-      exact Finset.subset_biUnion_of_mem (itemSupp G M0 φ) hmJ
-    · right
-      have hw : (⟨m, hm⟩ : {m // m ∈ M0}) ∈ Wd :=
-        Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, hmJ⟩
-      refine ⟨newOf ⟨_, hw⟩, Finset.mem_image_of_mem _ (Finset.mem_attach _ _), ?_, ?_⟩
-      · exact litVal_mem G (hmemrep _)
-      · exact litVal_mem G (hmemrep _)
-  have htsel : ∀ c ∈ φ, c ∉ keptCl → tsel c ∈ T ∧ tsel c ∈ c.supp := by
-    intro c hc hck
-    refine ⟨Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨hc, hck⟩), ?_⟩
-    rw [htselφ c hc hck]
-    exact hmemrep ⟨Sum.inr ⟨c, hc⟩, houtc ⟨c, hc⟩ (hnotJ c hc hck)⟩
-  have htinj : ∀ c ∈ φ, ∀ c' ∈ φ, c ∉ keptCl → c' ∉ keptCl → tsel c = tsel c' → c = c' := by
-    intro c hc c' hc' hck hck' heq
-    rw [htselφ c hc hck, htselφ c' hc' hck'] at heq
-    have := hinj heq
-    simp only [Subtype.mk.injEq, Sum.inr.injEq] at this
-    exact this
-  have hPT : Disjoint P T := by
-    rw [Finset.disjoint_left]
-    intro e heP heT
-    obtain ⟨w, k, rfl⟩ := hPsub e heP
-    obtain ⟨c, hcf, hce⟩ := Finset.mem_image.mp heT
-    obtain ⟨hc, hck⟩ := Finset.mem_filter.mp hcf
-    rw [htselφ c hc hck] at hce
-    have := hinj hce
-    simp only [Subtype.mk.injEq, reduceCtorEq] at this
-  have hPTR : P ∪ T ⊆ R := by
-    intro e he
-    rcases Finset.mem_union.mp he with he | he
-    · obtain ⟨w, k, rfl⟩ := hPsub e he
-      exact hrepR _
-    · obtain ⟨c, hcf, rfl⟩ := Finset.mem_image.mp he
-      obtain ⟨hc, hck⟩ := Finset.mem_filter.mp hcf
-      rw [htselφ c hc hck]
-      exact hrepR _
-  have hTind : ((linRankFn G).contract (X ∪ P)).Indep T :=
-    RankFn.contract_indep_union_right _ (RankFn.indep_subset _ hind hPTR) hPT
-  have hwf : WellFormed G (keptCl ∪ newCl) := by
-    refine ⟨?_, ?_⟩
-    · intro c hc c' hc' hne
-      rcases Finset.mem_union.mp hc with hck | hcn <;>
-        rcases Finset.mem_union.mp hc' with hck' | hcn'
-      · exact hφ.1 c (hkeptφ c hck) c' (hkeptφ c' hck') hne
-      · have h2 : c'.supp ⊆ P := Finset.subset_biUnion_of_mem _ hcn'
-        exact Finset.disjoint_of_subset_left (hkeptX c hck)
-          (Finset.disjoint_of_subset_right h2 hPX.symm)
-      · have h1 : c.supp ⊆ P := Finset.subset_biUnion_of_mem _ hcn
-        exact Finset.disjoint_of_subset_left h1
-          (Finset.disjoint_of_subset_right (hkeptX c' hck') hPX)
-      · obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hcn
-        obtain ⟨w', -, rfl⟩ := Finset.mem_image.mp hcn'
-        have hww : w ≠ w' := fun h1 => hne (by rw [h1])
-        rw [Finset.disjoint_left]
-        intro e he he'
-        rcases PairClause.mem_supp G he with h1 | h1 <;>
-          rcases PairClause.mem_supp G he' with h2 | h2 <;>
-        · have := hinj (h1.symm.trans h2)
-          simp only [Subtype.mk.injEq, Sum.inl.injEq, Prod.mk.injEq] at this
-          exact hww (Subtype.ext this.1)
-    · have hsU : suppUnion G (keptCl ∪ newCl) = suppUnion G keptCl ∪ P := by
-        ext e
-        simp only [suppUnion, hP, Finset.mem_biUnion, Finset.mem_union]
-        constructor
-        · rintro ⟨c, hc | hc, he⟩
-          · exact Or.inl ⟨c, hc, he⟩
-          · exact Or.inr ⟨c, hc, he⟩
-        · rintro (⟨c, hc, he⟩ | ⟨c, hc, he⟩)
-          · exact ⟨c, Or.inl hc, he⟩
-          · exact ⟨c, Or.inr hc, he⟩
-      rw [hsU]
-      have hKind : (linRankFn G).Indep (suppUnion G keptCl) :=
-        RankFn.indep_subset _ hφ.2
-          (Finset.biUnion_subset_biUnion_of_subset_left _ fun c hc => hkeptφ c hc)
-      have hKX : suppUnion G keptCl ⊆ X := Finset.biUnion_subset.mpr hkeptX
-      have hPind : ((linRankFn G).contract X).Indep P :=
-        RankFn.indep_subset _ hind fun e he => hPTR (Finset.mem_union_left _ he)
-      exact RankFn.indep_union_of_contract _ hKind hKX hPind
-  have hcont := lemmaB_containment G χ D φ M0 S hS hsub X keptCl newCl hkeptX hkill T tsel
-    htsel htinj hTind
-  have haw : narrowCount G J + Wd.card ≤ M0.card := narrow_add_wide_le G J
-  have hb : keptCount G J ≤ 2 * narrowCount G J := (kept_le_and_rank_le G hφ J hJ).1
-  have hrX : linRank G X ≤ 4 * narrowCount G J := (kept_le_and_rank_le G hφ J hJ).2
-  have hPc : P.card ≤ newCl.card * 2 :=
-    Finset.card_biUnion_le_card_mul _ _ 2 fun c _ => by
-      unfold PairClause.supp
-      exact Finset.card_le_two
-  have hnc : newCl.card ≤ Wd.card := Finset.card_image_le.trans Finset.card_attach.le
-  have hU := linRank_union_le G X P
-  have hrP := linRank_le_card G P
-  have hφc : (keptCl ∪ newCl).card ≤ keptCount G J + newCl.card :=
-    (Finset.card_union_le _ _).trans (Nat.add_le_add_right (card_kept_le G J) _)
-  refine ⟨X ∪ P, keptCl ∪ newCl, hwf, hcont, ?_, ?_⟩
-  · omega
-  · omega
+  obtain ⟨X, P, φ', narrow, wide, hwf, hcont, hsum, hrank, hP, hclauses, _⟩ :=
+    exists_compressed_house G χ D φ hφ M0 S hS hsub
+  have hUnion := linRank_union_le G X P
+  have hRankP := linRank_le_card G P
+  exact ⟨X ∪ P, φ', hwf, hcont, by omega, by omega⟩
 
 /-- Lemma B, rank-only form, for connected `G` and `D ≠ V`, with the cographic rank and the
 nonemptiness of the new house (paper: Lemma 4.2 and Lemma 3.4). -/

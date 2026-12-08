@@ -1274,20 +1274,17 @@ theorem lemmaB_containment (χ : V → ZMod 2) (D : Finset V) (φ : Finset (Pair
 
 /-! ## Lemma B -/
 
-/-- Lemma B (simultaneous compression). If a well-formed house over `D` with
-`|D| ≤ N/2` lies in a union of cells of a dictionary of `s` monomials, then a
-well-formed house over some `D' ⊆ D` lies in the same set with
-`|D'| + |φ'| ≤ (4K/h + 2) s`. -/
-theorem lemmaB (hconn : G.Connected) (χ : V → ZMod 2) (h : ℝ) (hh : 0 < h)
-    (hexp : IsEdgeExpander G h) (K : ℕ)
-    (hK : ∀ B : Set (Edge G), (B.ncard : ℤ) ≤ (K : ℤ) * cycleRank G B)
-    (D : Finset V) (hD : 2 * D.card ≤ Fintype.card V)
+/-- Compress a house inside a dictionary cell union, keeping separate bounds for the
+edges supplied by narrow monomials and the new clauses from wide monomials. -/
+theorem exists_compressed_house (χ : V → ZMod 2) (D : Finset V)
     (φ : Finset (PairClause G)) (hφ : WellFormed G φ)
     (M0 : Finset (Monomial G)) (S : Set (Assignment G)) (hS : IsCellUnion G M0 S)
     (hsub : house G χ D φ ⊆ S) :
-    ∃ (D' : Finset V) (φ' : Finset (PairClause G)), D' ⊆ D ∧ WellFormed G φ' ∧
-      house G χ D' φ' ⊆ S ∧
-      ((D'.card : ℝ) + φ'.card) ≤ (4 * (K : ℝ) / h + 2) * M0.card := by
+    ∃ (X P : Finset (Edge G)) (φ' : Finset (PairClause G)) (narrow wide : ℕ),
+      WellFormed G φ' ∧ house G χ (enclosed G D (X ∪ P)) φ' ⊆ S ∧
+      narrow + wide ≤ M0.card ∧ linRank G X ≤ 4 * narrow ∧
+      P.card ≤ 2 * wide ∧ φ'.card ≤ 2 * narrow + wide ∧
+      (wide = 0 ∨ Nonempty (Edge G)) := by
   classical
   obtain ⟨J, hJ⟩ := exists_max_deficiency G M0 φ
   obtain ⟨rep, hinj, hmemrep, hind, hdisjX⟩ := joint_representatives G J hJ
@@ -1433,33 +1430,61 @@ theorem lemmaB (hconn : G.Connected) (χ : V → ZMod 2) (h : ℝ) (hh : 0 < h)
       exact RankFn.indep_union_of_contract _ hKind hKX hPind
   have hcont := lemmaB_containment G χ D φ M0 S hS hsub X keptCl newCl hkeptX hkill T tsel
     htsel htinj hTind
-  refine ⟨enclosed G D (X ∪ P), keptCl ∪ newCl, enclosed_subset G D _, hwf, hcont, ?_⟩
-  have haw := narrow_add_wide_le G J
-  have hb := (kept_le_and_rank_le G hφ J hJ).1
-  have hXc := card_X_le G hconn K hK hφ J hJ
-  have hPc : P.card ≤ newCl.card * 2 :=
+  have hnarrow := narrow_add_wide_le G J
+  obtain ⟨hkept, hrank⟩ := kept_le_and_rank_le G hφ J hJ
+  have hnew : newCl.card ≤ Wd.card := Finset.card_image_le.trans Finset.card_attach.le
+  have hsupport : P.card ≤ newCl.card * 2 :=
     Finset.card_biUnion_le_card_mul _ _ 2 fun c _ => by
       unfold PairClause.supp
       exact Finset.card_le_two
-  have hnc : newCl.card ≤ Wd.card := Finset.card_image_le.trans Finset.card_attach.le
-  have hY : (X ∪ P).card ≤ X.card + P.card := Finset.card_union_le _ _
-  have hDc := card_enclosed_le G h hexp D hD (X ∪ P)
-  have hφc : (keptCl ∪ newCl).card ≤ keptCount G J + newCl.card :=
-    (Finset.card_union_le _ _).trans (Nat.add_le_add_right (card_kept_le G J) _)
-  have hKw : 1 ≤ K ∨ Wd.card = 0 := by
-    by_cases hw0 : Wd.card = 0
-    · exact Or.inr hw0
-    · left
-      obtain ⟨w, hw⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hw0)
-      have h1 := hK {pr ⟨w, hw⟩ 0}
-      rw [Set.ncard_singleton] at h1
-      by_contra hK0
-      have hK0' : K = 0 := by omega
-      rw [hK0'] at h1
-      simp at h1
-  exact lemmaB_size h hh K (narrowCount G J) (keptCount G J) Wd.card M0.card
-    (enclosed G D (X ∪ P)).card (X ∪ P).card X.card P.card (keptCl ∪ newCl).card
-    haw hb hXc (by omega) hY hDc (by omega) hKw
+  have hclauses := (Finset.card_union_le keptCl newCl).trans
+    (Nat.add_le_add (card_kept_le G J) hnew)
+  refine ⟨X, P, keptCl ∪ newCl, narrowCount G J, Wd.card, hwf, hcont,
+    hnarrow, hrank, by omega, by omega, ?_⟩
+  by_cases hempty : Wd.card = 0
+  · exact Or.inl hempty
+  · obtain ⟨w, hw⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hempty)
+    exact Or.inr ⟨pr ⟨w, hw⟩ 0⟩
+
+/-- Lemma B (simultaneous compression). If a well-formed house over `D` with
+`|D| ≤ N/2` lies in a union of cells of a dictionary of `s` monomials, then a
+well-formed house over some `D' ⊆ D` lies in the same set with
+`|D'| + |φ'| ≤ (4K/h + 2) s`. -/
+theorem lemmaB (hconn : G.Connected) (χ : V → ZMod 2) (h : ℝ) (hh : 0 < h)
+    (hexp : IsEdgeExpander G h) (K : ℕ)
+    (hK : ∀ B : Set (Edge G), (B.ncard : ℤ) ≤ (K : ℤ) * cycleRank G B)
+    (D : Finset V) (hD : 2 * D.card ≤ Fintype.card V)
+    (φ : Finset (PairClause G)) (hφ : WellFormed G φ)
+    (M0 : Finset (Monomial G)) (S : Set (Assignment G)) (hS : IsCellUnion G M0 S)
+    (hsub : house G χ D φ ⊆ S) :
+    ∃ (D' : Finset V) (φ' : Finset (PairClause G)), D' ⊆ D ∧ WellFormed G φ' ∧
+      house G χ D' φ' ⊆ S ∧
+      ((D'.card : ℝ) + φ'.card) ≤ (4 * (K : ℝ) / h + 2) * M0.card := by
+  obtain ⟨X, P, φ', narrow, wide, hwf, hcont, hsum, hrank, hP, hclauses, hwide⟩ :=
+    exists_compressed_house G χ D φ hφ M0 S hS hsub
+  have hX : X.card ≤ 4 * K * narrow := by
+    have hbound := hK (X : Set (Edge G))
+    rw [Set.ncard_coe_finset, ← linRank_eq_cycleRank G hconn] at hbound
+    have hboundNat : X.card ≤ K * linRank G X := by exact_mod_cast hbound
+    calc
+      X.card ≤ K * linRank G X := hboundNat
+      _ ≤ K * (4 * narrow) := Nat.mul_le_mul_left K hrank
+      _ = 4 * K * narrow := by ring
+  have hKw : 1 ≤ K ∨ wide = 0 := by
+    rcases hwide with hzero | hnonempty
+    · exact Or.inr hzero
+    · obtain ⟨edge⟩ := hnonempty
+      left
+      have hsingle := hK {edge}
+      rw [Set.ncard_singleton] at hsingle
+      by_contra! hKzero
+      have : K = 0 := by omega
+      simp [this] at hsingle
+  refine ⟨enclosed G D (X ∪ P), φ', enclosed_subset G D _, hwf, hcont, ?_⟩
+  exact lemmaB_size h hh K narrow (2 * narrow) wide M0.card
+    (enclosed G D (X ∪ P)).card (X ∪ P).card X.card P.card φ'.card
+    hsum le_rfl hX hP (Finset.card_union_le _ _)
+    (card_enclosed_le G h hexp D hD (X ∪ P)) hclauses hKw
 
 /-! ## Step 4: dynamics -/
 
