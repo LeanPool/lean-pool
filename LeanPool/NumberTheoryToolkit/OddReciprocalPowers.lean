@@ -29,14 +29,13 @@ theorem hasSum_one_div_two_mul_add_one_pow {K : Type*} [Field K] [TopologicalSpa
     HasSum (fun k : ℕ ↦ 1 / (2 * k + 1 : K) ^ m) (z - z / 2 ^ m) := by
   let f : ℕ → K := fun n ↦ 1 / (n : K) ^ m
   have evenSum : HasSum (fun k : ℕ ↦ f (2 * k)) (z / 2 ^ m) := by
-    convert hz.div_const (2 ^ m) using 1
-    funext k
-    simp only [f, Nat.cast_mul, Nat.cast_two, mul_pow, div_div]
-    rw [mul_comm (2 ^ m)]
+    simpa only [f, Nat.cast_mul, Nat.cast_two, mul_pow, div_div, mul_comm (2 ^ m : K)]
+      using hz.div_const (2 ^ m)
   have evenInjective := mul_right_injective₀ (two_ne_zero' ℕ)
   have oddInjective := (add_left_injective (1 : ℕ)).comp evenInjective
   have evenSubtypeSum := (evenInjective.hasSum_range_iff (f := f)).2 evenSum
-  have oddSubtypeSum := evenSubtypeSum.hasSum_iff_compl.mp hz
+  have oddSubtypeSum := (HasSum.hasSum_iff_compl (f := f) (a₂ := z) evenSubtypeSum).mp hz
   rw [range_two_mul, Nat.isCompl_even_odd.compl_eq, ← range_two_mul_add_one] at oddSubtypeSum
-  simpa only [Function.comp_def, f, Nat.cast_add, Nat.cast_mul, Nat.cast_two, Nat.cast_one]
-    using (oddInjective.hasSum_range_iff (f := f)).1 oddSubtypeSum
+  have oddSum : HasSum (fun k : ℕ ↦ f (2 * k + 1)) (z - z / 2 ^ m) :=
+    (oddInjective.hasSum_range_iff (f := f) (a := z - z / 2 ^ m)).mp oddSubtypeSum
+  simpa only [f, Nat.cast_add, Nat.cast_mul, Nat.cast_two, Nat.cast_one] using oddSum
