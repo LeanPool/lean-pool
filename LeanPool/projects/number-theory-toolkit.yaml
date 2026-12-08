@@ -10,7 +10,11 @@ summary: General lemmas in elementary and analytic number theory that Mathlib do
   powers m is 1. The product of p/(p − 1) over the primes below N is the sum of 1/m over the
   N-smooth numbers and tends to infinity. The sum of 1/n^m over the odd n is (1 − 2^(−m)) times
   the sum over all n. The statements come from the Lean formalisation of Euler's papers in
-  EulerArchivesProofs (E026, E036, E041, E072, E798), which imports them from here.
+  EulerArchivesProofs (E026, E036, E041, E072, E798), which imports them from here. A
+  nonnegative real number is rational exactly when its digits in a base b ≥ 2 are eventually
+  periodic. For squarefree n, a^(k λ(n) + 1) = a for every residue a modulo n, units or not,
+  where λ is the Carmichael function; n ≠ 0 is squarefree exactly when a^(λ(n) + 1) = a for all
+  a, and a Carmichael number n satisfies a^n = a for every residue a.
 branch: number theory
 entry_module: LeanPool.NumberTheoryToolkit
 authors:
@@ -30,6 +34,8 @@ main_declarations:
 - Nat.hasSum_one_div_sub_one_isPerfectPower
 - Nat.tendsto_prod_primesBelow_div_sub_one_atTop
 - hasSum_one_div_two_mul_add_one_pow
+- Real.exists_ratCast_eq_iff_digits_eventually_periodic
+- Squarefree.zmod_pow_mul_carmichael_add_one
 main_results:
 - declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
   informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
@@ -68,6 +74,29 @@ main_results:
   informal: The product of p/(p − 1) over the primes p < N tends to infinity with N.
 - declaration: hasSum_one_div_two_mul_add_one_pow
   informal: If the sum of 1/n^m over n is z, then the sum of 1/(2k + 1)^m over k is z − z/2^m.
+- declaration: Nat.mul_div_mod_eq_mod_mul_div
+  informal: For natural numbers a, b, n, (a b / n) mod b = (a mod n) b / n, with integer division.
+- declaration: Real.digits_fract
+  informal: For x ≥ 0, the base-b digits of the fractional part of x are those of x.
+- declaration: Real.val_digits_natCast_div
+  informal: The n-th base-b digit of r/s is ((r bⁿ mod s) b) / s, with integer division.
+- declaration: Real.digits_ratCast_eventually_periodic
+  informal: The base-b digits of a nonnegative rational number are eventually periodic.
+- declaration: Real.exists_ratCast_eq_ofDigits_of_eventually_periodic
+  informal: For b > 1, the real number 0.d₀d₁d₂… in base b with an eventually periodic digit
+    sequence is rational.
+- declaration: Real.exists_ratCast_eq_iff_digits_eventually_periodic
+  informal: For b > 1 and x ≥ 0, x is rational if and only if its base-b digits are eventually
+    periodic.
+- declaration: Squarefree.zmod_pow_mul_carmichael_add_one
+  informal: If n is squarefree, then a^(k λ(n) + 1) = a for every a in ℤ/nℤ and every k, where λ
+    is the Carmichael function.
+- declaration: Nat.squarefree_of_forall_zmod_pow_add_one_eq
+  informal: If a^(m + 1) = a for every a in ℤ/nℤ and some m ≠ 0, then n is squarefree.
+- declaration: Nat.squarefree_iff_forall_zmod_pow_carmichael_add_one
+  informal: For n ≠ 0, n is squarefree if and only if a^(λ(n) + 1) = a for every a in ℤ/nℤ.
+- declaration: Nat.IsCarmichael.zmod_pow_eq_self
+  informal: A Carmichael number n satisfies a^n = a for every a in ℤ/nℤ, coprime to n or not.
 tags:
 - divisor-sums
 - legendre-symbol
@@ -81,3 +110,5 @@ msc:
 - 11N25
 - 11M06
 - 40A05
+- 11A63
+- 11A51
