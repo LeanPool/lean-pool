@@ -118,6 +118,16 @@ public import LeanPool.TernaryGoldbach.MinorArcs.Decomposition
 public import LeanPool.TernaryGoldbach.MinorArcs.EBound
 public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDBound
 public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDExpand
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart01
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart02
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart03
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart04
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart05
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart06
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart07
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart08
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart09
+public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDGridNegativePart10
 public import LeanPool.TernaryGoldbach.MinorArcs.Eta2DDTaylor
 public import LeanPool.TernaryGoldbach.MinorArcs.Eta2Fourier
 public import LeanPool.TernaryGoldbach.MinorArcs.Eta2Log
