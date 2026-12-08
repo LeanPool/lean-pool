@@ -1,0 +1,59 @@
+slug: carbery-rectangle
+title: Nontrivial bounds for Carbery's rectangle problem
+summary: >-
+  Proves two-sided logarithmic bounds on the largest area guaranteed for an
+  axis-parallel rectangle with four corners in a Lebesgue-measurable subset of
+  the unit square. For sufficiently small prescribed area α, the lower bound is
+  α² divided by 2 log(1/α) + log(log(1/α)) + C, and the upper bound is
+  C α² divided by log(log(log(1/α))). The upper bound is realized by open
+  sets of exact area, constructed using finite-field towers and diagonal
+  dilution. The normalized extremal area tends to zero as α decreases to
+  zero, giving a negative answer to Green's Problem 85.
+branch: real analysis
+entry_module: LeanPool.CarberyRectangle
+authors:
+- Vjekoslav Kovač
+source:
+  title: Nontrivial bounds for Carbery's rectangle problem
+  url: https://hexagonmath.org/2611.01444v1
+  github_repo: VjekoKovac/lean-carbery-rectangle
+  commit: 40c986f4ba9ff97b56cfe010af2a84de3d7d48b1
+  announcement_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000013&version=1
+  announcement_date: '2026-11-30'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Vjekoslav Kovač directed the formalization. The upstream README and public
+  manuscript credit ChatGPT-6.2 Astra with the Lean proofs.
+main_declarations:
+- Carbery.rectangle_bounds
+- Carbery.rectangle_log_bound
+- Carbery.upper_open
+- Carbery.extremal_ratio_tendsto_zero
+- not_green_85
+tags:
+- geometric measure theory
+- extremal combinatorics
+- finite fields
+msc:
+- 28A75
+- 05B25
+main_results:
+- declaration: Carbery.rectangle_bounds
+  informal: The two logarithmic bounds hold for every sufficiently small positive area with one absolute constant.
+  source_ref: Theorem 1 of the manuscript.
+- declaration: Carbery.rectangle_log_bound
+  informal: For a measurable set of positive area α, its supremal rectangle area A is positive and α² ≤ A (log(1/A) + 6).
+  source_ref: Section 2 of the manuscript.
+- declaration: Carbery.upper_open
+  informal: Each sufficiently small positive area admits an open set in the unit square realizing the triple-logarithm upper bound.
+  source_ref: Section 3 of the manuscript.
+- declaration: Carbery.extremal_ratio_tendsto_zero
+  informal: The infimal supremal area divided by the squared prescribed area tends to zero from the right.
+  source_ref: Consequence of Theorem 1 stated in the introduction.
+- declaration: not_green_85
+  informal: No positive constant universally guarantees a rectangle with area at least that constant times the square of the area of an open set.
+  source_ref: >-
+    Consequence of Theorem 1 in the introduction. The positive proposition is adapted from
+    Formal Conjectures, GreensOpenProblems/85.lean at f606af160664c5a10952e9a957b100a1cd45bbeb.
