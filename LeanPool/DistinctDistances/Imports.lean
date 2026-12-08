@@ -238,6 +238,7 @@ public import LeanPool.DistinctDistances.S4CertificateCase59
 public import LeanPool.DistinctDistances.S4CertificateCases
 public import LeanPool.DistinctDistances.S4CertificateKernelReplay
 public import LeanPool.DistinctDistances.S4CertificateParams
+public import LeanPool.DistinctDistances.S4CertificateSharedEntries
 public import LeanPool.DistinctDistances.S4CertificateSummaryElab
 public import LeanPool.DistinctDistances.S4ChordCover
 public import LeanPool.DistinctDistances.S4ChordTable
