@@ -7,6 +7,10 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.TernaryGoldbach
+public import LeanPool.TernaryGoldbach.CertificateGeneration.Format
+public import LeanPool.TernaryGoldbach.CertificateGeneration.Mobius
+public import LeanPool.TernaryGoldbach.CertificateGeneration.Prime
+public import LeanPool.TernaryGoldbach.CertificateGeneration.Replay
 public import LeanPool.TernaryGoldbach.CircleMethod
 public import LeanPool.TernaryGoldbach.Explicit.Datum
 public import LeanPool.TernaryGoldbach.Explicit.Digamma
@@ -2998,4 +3002,5 @@ public import LeanPool.TernaryGoldbach.Prelim.WeightsData8
 public import LeanPool.TernaryGoldbach.Prelim.WeightsData9
 public import LeanPool.TernaryGoldbach.Prelim.WeightsMain
 public import LeanPool.TernaryGoldbach.Prelim.WeightsWalk
+public import LeanPool.TernaryGoldbach.RegenerateCertificates
 public import LeanPool.TernaryGoldbach.Statement

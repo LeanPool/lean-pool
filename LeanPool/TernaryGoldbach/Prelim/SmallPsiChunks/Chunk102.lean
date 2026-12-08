@@ -14,7 +14,7 @@ public import LeanPool.TernaryGoldbach.Prelim.SmallPsiChecker
 
 namespace TernaryGoldbach.Prelim.SmallTab
 
-/-- Window lengths and logarithm checkpoints from \`840000\` through \`850000\`. -/
+/-- Window lengths and logarithm checkpoints from `840000` through `850000`. -/
 def gs102 : List (ℕ × ℕ × ℕ) := [(137, 13641320250, 13641320255), (137, 0, 0), (137, 0, 0), (137, 0,
   0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0),
   (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137, 0, 0), (137,
