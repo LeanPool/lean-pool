@@ -1060,6 +1060,76 @@ def test_failed_run_is_retried_once_and_only_on_main() -> None:
     assert step["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
 
 
+RETRY_FAKE_GH = """#!/bin/sh
+# Stands in for gh: answers the run's current state and records every write.
+case " $* " in
+  *" --method POST "*) echo "$@" >> "$CALLS" ;;
+  *" repos/LeanPool/lean-pool/actions/runs/77 "*)
+    [ "$READ_STATUS" = 0 ] || exit "$READ_STATUS"
+    echo "$CURRENT" ;;
+  *) echo "unexpected gh call: $*" >&2; exit 2 ;;
+esac
+"""
+RERUN = "api --method POST repos/LeanPool/lean-pool/actions/runs/77/rerun-failed-jobs"
+
+
+def _retry(tmp_path: Path, current: str, read_status: int = 0) -> tuple[int, list[str]]:
+    """Run the retry step against a run whose current state is ``current``."""
+    workflow = Path(__file__).resolve().parents[2] / ".github/workflows/docs-retry.yml"
+    (step,) = yaml.safe_load(workflow.read_text())["jobs"]["retry"]["steps"]
+    binaries = tmp_path / "bin"
+    binaries.mkdir()
+    (binaries / "gh").write_text(RETRY_FAKE_GH)
+    (binaries / "gh").chmod(0o755)
+    calls = tmp_path / "calls"
+    calls.write_text("")
+    result = subprocess.run(
+        ["bash", "-c", step["run"]],
+        env={
+            "PATH": f"{binaries}:/usr/bin:/bin",
+            "GITHUB_REPOSITORY": "LeanPool/lean-pool",
+            "RUN_ID": "77",
+            "CALLS": str(calls),
+            "CURRENT": current,
+            "READ_STATUS": str(read_status),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode, calls.read_text().splitlines()
+
+
+def test_first_failed_attempt_is_run_again(tmp_path: Path) -> None:
+    """The state the event announced still holds, so the failed jobs run again."""
+    assert _retry(tmp_path, "1 completed failure") == (0, [RERUN])
+
+
+@pytest.mark.parametrize(
+    "current",
+    [
+        "2 completed failure",
+        "2 in_progress null",
+        "2 completed success",
+        "1 completed success",
+        "1 completed cancelled",
+        "1 in_progress null",
+        "3 completed failure",
+        "",
+    ],
+)
+def test_run_that_moved_on_is_left_alone(tmp_path: Path, current: str) -> None:
+    """A run re-run by hand, or this job run twice, must not start a third attempt."""
+    assert _retry(tmp_path, current) == (0, [])
+
+
+def test_unread_run_is_not_run_again(tmp_path: Path) -> None:
+    """Without the current state there is no bound, so the step fails instead."""
+    status, calls = _retry(tmp_path, "1 completed failure", read_status=1)
+    assert status != 0
+    assert calls == []
+
+
 def test_stage_job_outlasts_its_analysis_allowance() -> None:
     """A job stopped before its allowance ends would save no checkpoint at all."""
     workflow = Path(__file__).resolve().parents[2] / ".github/workflows/docs-build.yml"
