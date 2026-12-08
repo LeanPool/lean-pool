@@ -2,10 +2,10 @@ slug: forbidden-differences
 title: Forbidden differences, intersectivity, and clique certificates
 summary: >-
   Develops Ruzsa's intersectivity measure, including convergence of finite
-  extremal densities and realization by an infinite set. It proves exact
-  formulas for the prime and square-plus-one difference sets and uses
-  verified maximum-clique certificates for exact finite counts involving
-  shifted primes and squares.
+  extremal densities and realization as the upper density of a set of positive
+  integers. It proves exact formulas for the prime and square-plus-one
+  difference sets and uses verified maximum-clique certificates for exact finite
+  counts involving shifted primes and squares.
 branch: additive number theory
 entry_module: LeanPool.ForbiddenDifferences
 authors:
