@@ -8,6 +8,7 @@ Authors: Djalil Chafaï
 
 module
 
+public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
 public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakGradient
 
@@ -30,6 +31,17 @@ variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   [MeasurableSpace M] [BorelSpace M]
   {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
   (hμ : IsWeightedVolume F μ V) (center : M)
+
+omit [MeasurableSpace M] [BorelSpace M] in
+/-- A function in weighted chart `Lᵖ` is in Lebesgue `Lᵖ` on every compact subset
+of the preferred chart target. This applies in particular to the weak gradient. -/
+theorem memLp_chartNu_restrict {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞}
+    {f : F → E} (hf : MemLp f p (chartNu F V center)) {K : Set F} (hK : IsCompact K)
+    (hKT : K ⊆ (chartAt F center).target) (hcontinuous : Continuous V) :
+    MemLp f p (volume.restrict K) := by
+  obtain ⟨scale, hfinite, hle⟩ := restrict_le_smul_withDensity_of_continuousOn volume hK hKT
+    (continuousOn_chartKappa F hcontinuous center) (fun _ hz ↦ chartKappa_pos F V center hz)
+  exact MemLp.of_measure_le_smul hfinite hle hf
 
 private noncomputable def energyTest (ψ : F → ℝ) (z : F) : F :=
   (chartKappa F V center z)⁻¹ • weightedChartCoeff F V center z (gradient ψ z)
@@ -96,11 +108,10 @@ private theorem energy_pairing_of_chart_limit
   change S.E (S.qEquiv x) ⟨S.emb b, S.emb_mem_Q b⟩ = _
   have hqb : S.qEquiv (b : S.K) = ⟨S.emb b, S.emb_mem_Q b⟩ :=
     Subtype.ext (S.ι_coe b)
-  rw [← hqb, S.E_eq]
-  have henergy : Tendsto (fun n ↦ inner ℝ (core (a n) : S.K) (b : S.K) -
-      inner ℝ (S.ι (core (a n) : S.K)) (S.ι (b : S.K))) atTop
-      (𝓝 (inner ℝ x (b : S.K) - inner ℝ (S.ι x) (S.ι (b : S.K)))) :=
-    (hx.inner tendsto_const_nhds).sub
+  have henergy : Tendsto (fun n ↦ S.E (S.qEquiv (core (a n) : S.K))
+      ⟨S.emb b, S.emb_mem_Q b⟩) atTop (𝓝 (S.E (S.qEquiv x) ⟨S.emb b, S.emb_mem_Q b⟩)) := by
+    simp only [← hqb, S.E_eq]
+    exact (hx.inner tendsto_const_nhds).sub
       (((S.ι.continuous.tendsto x).comp hx).inner tendsto_const_nhds)
   have htest := memLp_energyTest F hV hμ center hsmooth hcompact hsupport
   rw [← integral_energyTest F hV center (G : F → F)]
@@ -113,8 +124,10 @@ private theorem energy_pairing_of_chart_limit
     integral_congr_ae ((coeFn_gradLp F hV hμ center (a n)).mono
       fun z hz ↦ congrArg (inner ℝ (energyTest F (V := V) center ψ z)) hz)
   rw [hpair, integral_energyTest F hV center]
-  rw [UniformSpace.Completion.inner_coe, S.inner_dom, S.ι_coe, S.ι_coe,
-    add_sub_cancel_left]
+  have hqa : S.qEquiv (core (a n) : S.K) =
+      ⟨S.emb (core (a n)), S.emb_mem_Q (core (a n))⟩ :=
+    Subtype.ext (S.ι_coe (core (a n)))
+  rw [hqa, S.E_emb]
   exact (coreEnergy_chartTestFn F center hV hμ (a n) hsmooth hcompact hsupport).symm
 
 include hV hμ in

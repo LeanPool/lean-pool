@@ -67,7 +67,8 @@ Main declarations: `CutoffRigidity.normalized_convexInteraction_theorem`,
   `CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le`,
   `CutoffRigidity.Riemann.Diff.exists_gradient_limit`,
   `CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient`,
-  `CutoffRigidity.Riemann.Diff.chart_weak_equation`
+  `CutoffRigidity.Riemann.Diff.chart_weak_equation`,
+  `CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict`
 Tags: curvature, spectral-gap, gaussian-factorization, gibbs-measures
 MSC: 60J60, 47D07, 53C21
 -/
