@@ -24,7 +24,7 @@ cutoff formula uses the empty deleted set.
 
 public section
 
-open Filter Topology Finset
+open Filter Finset
 
 namespace Nat
 

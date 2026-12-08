@@ -5,7 +5,6 @@ Authors: Michel Hua
 -/
 module
 
-public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Real

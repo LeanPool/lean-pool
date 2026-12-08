@@ -5,16 +5,16 @@ Authors: Michel Hua
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+
+import Mathlib.Algebra.Order.Ring.Nat
 
 /-!
 # The sum of `1/nᵐ` over the odd numbers
 
-If `∑ 1/nᵐ = z`, then the even terms sum to `z/2ᵐ`, so the odd terms sum to `(1 − 2⁻ᵐ) z`:
-for `m ≥ 2` this is the relation `λ(m) = (1 − 2⁻ᵐ) ζ(m)` between Dirichlet's lambda function
-and the zeta function, stated for any exponent and any value of the sum.
+Over a field with a topological ring structure, if `∑ 1/nᵐ = z`, the even terms sum to
+`z/2ᵐ` and the odd terms sum to `z − z/2ᵐ`. Over the reals with `m ≥ 2`, this gives the relation
+`λ(m) = (1 − 2⁻ᵐ) ζ(m)` between Dirichlet's lambda function and the zeta function.
 
 ## Main statements
 
@@ -23,23 +23,20 @@ and the zeta function, stated for any exponent and any value of the sum.
 
 public section
 
-theorem hasSum_one_div_two_mul_add_one_pow {m : ℕ} {z : ℝ}
-    (hz : HasSum (fun n : ℕ ↦ 1 / (n : ℝ) ^ m) z) :
-    HasSum (fun k : ℕ ↦ 1 / (2 * k + 1 : ℝ) ^ m) (z - z / 2 ^ m) := by
-  have he : HasSum (fun k : ℕ ↦ 1 / ((2 * k : ℕ) : ℝ) ^ m) (z / 2 ^ m) := by
+theorem hasSum_one_div_two_mul_add_one_pow {K : Type*} [Field K] [TopologicalSpace K]
+    [IsTopologicalRing K] {m : ℕ} {z : K}
+    (hz : HasSum (fun n : ℕ ↦ 1 / (n : K) ^ m) z) :
+    HasSum (fun k : ℕ ↦ 1 / (2 * k + 1 : K) ^ m) (z - z / 2 ^ m) := by
+  let f : ℕ → K := fun n ↦ 1 / (n : K) ^ m
+  have evenSum : HasSum (fun k : ℕ ↦ f (2 * k)) (z / 2 ^ m) := by
     convert hz.div_const (2 ^ m) using 1
     funext k
-    push_cast
-    rw [mul_pow, div_div, mul_comm ((k : ℝ) ^ m)]
-  have hs : Summable (fun k : ℕ ↦ 1 / ((2 * k + 1 : ℕ) : ℝ) ^ m) :=
-    hz.summable.comp_injective (i := fun k : ℕ ↦ 2 * k + 1) fun x y hxy ↦ by
-      have : 2 * x + 1 = 2 * y + 1 := hxy
-      omega
-  have h := HasSum.even_add_odd (f := fun n : ℕ ↦ 1 / (n : ℝ) ^ m) he hs.hasSum
-  have e : (fun k : ℕ ↦ 1 / (2 * k + 1 : ℝ) ^ m) =
-      fun k : ℕ ↦ 1 / ((2 * k + 1 : ℕ) : ℝ) ^ m := by
-    funext k
-    simp
-  rw [e]
-  convert hs.hasSum using 1
-  linear_combination hz.unique h
+    simp only [f, Nat.cast_mul, Nat.cast_two, mul_pow, div_div]
+    rw [mul_comm (2 ^ m)]
+  have evenInjective := mul_right_injective₀ (two_ne_zero' ℕ)
+  have oddInjective := (add_left_injective (1 : ℕ)).comp evenInjective
+  have evenSubtypeSum := (evenInjective.hasSum_range_iff (f := f)).2 evenSum
+  have oddSubtypeSum := evenSubtypeSum.hasSum_iff_compl.mp hz
+  rw [range_two_mul, Nat.isCompl_even_odd.compl_eq, ← range_two_mul_add_one] at oddSubtypeSum
+  simpa only [Function.comp_def, f, Nat.cast_add, Nat.cast_mul, Nat.cast_two, Nat.cast_one]
+    using (oddInjective.hasSum_range_iff (f := f)).1 oddSubtypeSum

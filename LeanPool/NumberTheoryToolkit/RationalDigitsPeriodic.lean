@@ -15,9 +15,10 @@ public import Mathlib.Tactic.Ring
 # Rational numbers have eventually periodic digits
 
 A nonnegative real number is rational if and only if its digits in base `b` (`1 < b`) are
-eventually periodic. For `x = r / s`, the `n`-th digit is `(r bⁿ mod s) b / s`, so it depends only
-on the remainder `r bⁿ mod s`; these remainders lie in a finite set, hence repeat, and from then
-on the digits are periodic. Conversely, the tail of an eventually periodic digit sequence after
+eventually periodic. For the real quotient `x = r / s` with natural `r` and positive natural
+`s`, the digit at zero-based index `n` is `(r bⁿ mod s) b / s`, using natural-number division.
+The remainders `r bⁿ mod s` lie in a finite set, hence repeat, and from then on the digits are
+periodic. Conversely, the tail of an eventually periodic digit sequence after
 `N` digits is a purely periodic `y` with `y = S + b⁻ᶜ y` for a finite rational sum `S`, so
 `y = S / (1 - b⁻ᶜ)` is rational.
 
@@ -27,7 +28,8 @@ on the digits are periodic. Conversely, the tail of an eventually periodic digit
 
 * `Nat.mul_div_mod_eq_mod_mul_div`: `a * b / n % b = a % n * b / n`.
 * `Real.digits_fract`: for `0 ≤ x`, the digits of `Int.fract x` are those of `x`.
-* `Real.val_digits_natCast_div`: the `n`-th digit of `r / s` is `(r bⁿ % s) b / s`.
+* `Real.val_digits_natCast_div`: the digit of the real quotient `r / s` at natural index `n`
+  is `(r bⁿ % s) b / s` for natural `r` and `s`, using natural-number division on the right.
 * `Real.digits_ratCast_eventually_periodic`: the digits of a nonnegative rational are eventually
   periodic.
 * `Real.exists_ratCast_eq_ofDigits_of_eventually_periodic`: if `1 < b`, a real number whose

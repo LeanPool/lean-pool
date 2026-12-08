@@ -5,8 +5,8 @@ summary: Formalizes results used in the Lean development of Euler's papers. For 
   A number n coprime to σ(n) is the only number with index σ(n)/n, and no number has index
   m/n in lowest terms when m < σ(n). For an odd prime p = 2n + 1, the Legendre symbol (3/p)
   is (−1)^n (p/3), with value 1 when p ≡ ±1 (mod 12) and −1 when p ≡ ±5 (mod 12).
-  Two integer congruences z ≡ p (mod a) and z ≡ q (mod b) have a common solution exactly when
-  gcd(a, b) divides p − q. Every m ≥ 2 is uniquely n^e with n not a perfect power, and the sum
+  The supporting congruence API expresses Tau Ceti's compatibility criterion as divisibility
+  by the gcd. Every m ≥ 2 is uniquely n^e with n not a perfect power, and the sum
   of 1/(m − 1) over perfect powers m is 1. Whenever the full reciprocal-power series converges,
   its odd terms sum to (1 − 2^(−m)) times the full sum. The Euler-related results adapt
   EulerArchivesProofs modules E026, E036, E041, E072 and E798. A nonnegative real number is
@@ -33,8 +33,8 @@ provenance: AI
 main_declarations:
 - ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
 - ArithmeticFunction.eq_of_mul_sigma_one_eq
-- legendreSym.at_three
-- Int.exists_modEq_and_modEq_iff_gcd_dvd
+- legendreSym.at_three_eq_one
+- legendreSym.at_three_eq_neg_one
 - Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
 - Nat.hasSum_one_div_sub_one_isPerfectPower
 - hasSum_one_div_two_mul_add_one_pow
@@ -44,7 +44,7 @@ main_results:
 - declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
   informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
 - declaration: ArithmeticFunction.mul_sigma_one_le_sigma_one_mul
-  informal: For 0 < d and 0 < k, k σ(d) ≤ σ(dk).
+  informal: For all natural numbers d and k, k σ(d) ≤ σ(dk).
 - declaration: ArithmeticFunction.le_sigma_one
   informal: Every natural number n satisfies n ≤ σ(n).
 - declaration: ArithmeticFunction.eq_of_mul_sigma_one_eq
@@ -52,17 +52,18 @@ main_results:
 - declaration: ArithmeticFunction.mul_sigma_one_ne_of_lt
   informal: If n > 0 is coprime to m and m < σ(n), then n σ(b) ≠ m b for every b > 0.
 - declaration: legendreSym.at_three
-  informal: For a prime p = 2n + 1, the Legendre symbol (3/p) equals (−1)^n (p/3).
+  informal: Specializing Mathlib's quadratic reciprocity law at 3 gives (3/p) = (−1)^n (p/3)
+    for prime p = 2n + 1.
 - declaration: legendreSym.at_three_eq_one
   informal: For a prime p = 2n + 1 with n ≡ 0 or 5 (mod 6), that is p ≡ ±1 (mod 12), (3/p) = 1.
 - declaration: legendreSym.at_three_eq_neg_one
   informal: For a prime p = 2n + 1 with n ≡ 2 or 3 (mod 6), that is p ≡ ±5 (mod 12), (3/p) = −1.
 - declaration: Int.exists_modEq_and_modEq_iff_gcd_dvd
-  informal: Over ℤ, some z satisfies z ≡ p (mod a) and z ≡ q (mod b) if and only if gcd(a, b)
-    divides p − q.
+  informal: This form of Tau Ceti's compatibility criterion states that over ℤ, some z
+    satisfies z ≡ p (mod a) and z ≡ q (mod b) exactly when gcd(a, b) divides p − q.
 - declaration: Int.forall_modEq_iff_modEq_finset_lcm
-  informal: For a finite set s of integers, z ≡ p modulo every d in s if and only if z ≡ p modulo
-    the least common multiple of s.
+  informal: Mathlib's finite-lcm divisibility criterion gives that z ≡ p modulo every d in a
+    finite set s of integers exactly when z ≡ p modulo the least common multiple of s.
 - declaration: Nat.exists_pow_eq_of_not_isPerfectPower
   informal: Every m ≥ 2 is n^e with n ≥ 2 not a perfect power and e ≥ 1.
 - declaration: Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
@@ -72,13 +73,16 @@ main_results:
   informal: The sum of 1/(m − 1) over the perfect powers m = a^b (a, b ≥ 2), each counted once,
     is 1.
 - declaration: hasSum_one_div_two_mul_add_one_pow
-  informal: If the sum of 1/n^m over n is z, then the sum of 1/(2k + 1)^m over k is z − z/2^m.
+  informal: In a field with a topological ring structure, if the sum of 1/n^m over n is z,
+    then the sum of 1/(2k + 1)^m over k is z − z/2^m.
 - declaration: Nat.mul_div_mod_eq_mod_mul_div
   informal: For natural numbers a, b, n, (a b / n) mod b = (a mod n) b / n, with integer division.
 - declaration: Real.digits_fract
   informal: For x ≥ 0, the base-b digits of the fractional part of x are those of x.
 - declaration: Real.val_digits_natCast_div
-  informal: The n-th base-b digit of r/s is ((r bⁿ mod s) b) / s, with integer division.
+  informal: For a nonzero natural base b, a natural numerator r, a positive natural denominator s,
+    and a zero-based natural index n, the base-b digit of the real quotient r/s is
+    ((r bⁿ mod s) b) / s, using natural-number remainder and division.
 - declaration: Real.digits_ratCast_eventually_periodic
   informal: The base-b digits of a nonnegative rational number are eventually periodic.
 - declaration: Real.exists_ratCast_eq_ofDigits_of_eventually_periodic
