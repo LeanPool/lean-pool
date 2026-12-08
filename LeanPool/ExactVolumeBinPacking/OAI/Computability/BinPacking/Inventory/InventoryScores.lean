@@ -15,6 +15,7 @@ public import Mathlib.Data.Fintype.Sigma
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Tactic.Ring
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.K4Graph
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.PackingScalar
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.IntegerTreeGeometry
 
 /-!

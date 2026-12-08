@@ -15,10 +15,10 @@ public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.List.Infix
 public import Mathlib.Order.Interval.Set.Basic
-public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Machines.IntegerPackingArithmetic
+public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Trees.CompletionGeometry
 
 /-!
-# Integer Tree Geometry
+# Rational cells in uniform trees
 -/
 
 @[expose] public section
@@ -717,80 +717,5 @@ theorem minus_branch_le (plus minus : UniformTree) :
     minus.branchBound ≤ commonBranchBound plus minus := le_max_right _ _
 
 end BinPackingGap.TreeGeometry
-
-namespace BinPackingGap.IntegerPackingArithmetic
-
-/-- The scaled integer contribution of a tree-address suffix. -/
-def pathNumerator (D L : ℕ) : ℕ → List ℕ → ℕ
-  | _, [] => 0
-  | k, a :: w => 40 * a * widthRadix D ^ (L - (k + 1)) +
-      pathNumerator D L (k + 1) w
-
-/-- The integer coordinate offset used for the root of the selected side. -/
-def rootOffsetNumerator : TreeGeometry.Side → ℕ
-  | .plus => 0
-  | .minus => 4
-
-/-- The integer numerator of the left endpoint of the tree cell. -/
-def treeLeftNumerator (m R D L : ℕ) (side : TreeGeometry.Side)
-    (w : List ℕ) : ℕ :=
-  rootOffsetNumerator side * geomDenominator m R D L + pathNumerator D L 0 w
-
-/-- The integer numerator of the right endpoint, adding the width to the left endpoint. -/
-def treeRightNumerator (m R D L : ℕ) (side : TreeGeometry.Side)
-    (w : List ℕ) : ℕ :=
-  treeLeftNumerator m R D L side w +
-    if w = [] then geomDenominator m R D L else localNumerator D L w.length
-
-theorem geomDenominator_mul_pathSum (m R D L k : ℕ) (w : List ℕ)
-    (hdepth : k + w.length ≤ L) :
-    (geomDenominator m R D L : ℚ) * TreeGeometry.pathSum m R D k w =
-      (pathNumerator D L k w : ℚ) := by
-  induction w generalizing k with
-  | nil => simp [TreeGeometry.pathSum, pathNumerator]
-  | cons a w ih =>
-      have hdepth' : k + (w.length + 1) ≤ L := hdepth
-      have hfirst : k + 1 ≤ L := by omega
-      have htail : (k + 1) + w.length ≤ L := by
-        omega
-      have hlocal := geomDenominator_mul_lambda m R D L (k + 1) hfirst
-      have hrest := ih (k + 1) htail
-      simp only [TreeGeometry.pathSum, pathNumerator, Nat.cast_add, Nat.cast_mul,
-        Nat.cast_ofNat, Nat.cast_pow]
-      calc
-        _ = 4 * (a : ℚ) * ((geomDenominator m R D L : ℚ) *
-              Geometry.lambda m R D (k + 1)) +
-            (geomDenominator m R D L : ℚ) * TreeGeometry.pathSum m R D (k + 1) w := by ring
-        _ = _ := by
-          rw [hlocal, hrest]
-          simp only [localNumerator, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_pow]
-          ring
-
-theorem rootOffsetNumerator_cast (side : TreeGeometry.Side) :
-    (rootOffsetNumerator side : ℚ) = TreeGeometry.rootOffset side := by
-  cases side <;> rfl
-
-theorem geomDenominator_mul_treeLeft (m R D L : ℕ)
-    (side : TreeGeometry.Side) (w : List ℕ) (hdepth : w.length ≤ L) :
-    (geomDenominator m R D L : ℚ) * TreeGeometry.left m R D side w =
-      (treeLeftNumerator m R D L side w : ℚ) := by
-  have hpath := geomDenominator_mul_pathSum m R D L 0 w (by simpa using hdepth)
-  simp only [TreeGeometry.left, treeLeftNumerator, Nat.cast_add, Nat.cast_mul,
-    rootOffsetNumerator_cast]
-  rw [mul_add, hpath]
-  ring
-
-theorem geomDenominator_mul_treeRight (m R D L : ℕ)
-    (side : TreeGeometry.Side) (w : List ℕ) (hdepth : w.length ≤ L) :
-    (geomDenominator m R D L : ℚ) * TreeGeometry.right m R D side w =
-      (treeRightNumerator m R D L side w : ℚ) := by
-  have hleft := geomDenominator_mul_treeLeft m R D L side w hdepth
-  simp only [TreeGeometry.right, mul_add, hleft, treeRightNumerator, Nat.cast_add]
-  by_cases hw : w = []
-  · simp [TreeGeometry.width, hw]
-  · simp only [TreeGeometry.width, hw, ite_false]
-    rw [geomDenominator_mul_lambda m R D L w.length hdepth]
-
-end BinPackingGap.IntegerPackingArithmetic
 
 end OAI

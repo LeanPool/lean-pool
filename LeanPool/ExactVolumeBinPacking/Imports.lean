@@ -25,7 +25,6 @@ public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Invent
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.LocalCompletionCoverage
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.PackingExclusions
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Inventory.PhysicalPoolLift
-public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Machines.IntegerPackingArithmetic
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Machines.PackingJobCoverage
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Model
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Packing.ConstructLocalState

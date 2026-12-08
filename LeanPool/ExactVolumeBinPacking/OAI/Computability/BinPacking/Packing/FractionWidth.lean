@@ -15,7 +15,6 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Nat.Find
-public import Mathlib.Data.Nat.Size
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
@@ -24,7 +23,7 @@ public import Mathlib.Tactic.Ring
 public import LeanPool.ExactVolumeBinPacking.OAI.Computability.BinPacking.Model
 
 /-!
-# Fraction Width
+# Reindexing and rational packing representations
 -/
 
 @[expose] public section
@@ -586,141 +585,5 @@ theorem ofPacking_toRaw_feasible {I : Instance} {b : ℕ} (q : Packing I b) :
 end RawPacking
 
 end BinPackingGap
-
-namespace BinPackingGap.FractionWidth
-
-/-- The sum of the binary lengths of all denominators in the raw input. -/
-def denominatorBits (r : RawInstance) : ℕ :=
-  (r.map fun q => q.2.size).sum
-
-@[simp] theorem denominatorBits_nil : denominatorBits [] = 0 := rfl
-
-@[simp] theorem denominatorBits_cons (q : ℕ × ℕ) (r : RawInstance) :
-    denominatorBits (q :: r) = q.2.size + denominatorBits r := rfl
-
-theorem size_mono {a b : ℕ} (h : a ≤ b) : a.size ≤ b.size := by
-  apply Nat.size_le.mpr
-  exact lt_of_le_of_lt h (Nat.size_le.mp (le_refl b.size))
-
-theorem size_mul_le (a b : ℕ) : (a * b).size ≤ a.size + b.size := by
-  apply Nat.size_le.mpr
-  have ha : a < 2 ^ a.size := Nat.size_le.mp (le_refl a.size)
-  have hb : b < 2 ^ b.size := Nat.size_le.mp (le_refl b.size)
-  calc
-    a * b ≤ a * 2 ^ b.size := Nat.mul_le_mul_left a (Nat.le_of_lt hb)
-    _ < 2 ^ a.size * 2 ^ b.size :=
-      mul_lt_mul_of_pos_right ha (pow_pos (by decide) _)
-    _ = 2 ^ (a.size + b.size) := (pow_add 2 a.size b.size).symm
-
-theorem size_add_le {a b H : ℕ} (ha : a.size ≤ H) (hb : b.size ≤ H) :
-    (a + b).size ≤ H + 1 := by
-  apply Nat.size_le.mpr
-  have h := Nat.add_lt_add (Nat.size_le.mp ha) (Nat.size_le.mp hb)
-  simpa only [pow_succ, Nat.mul_two] using h
-
-theorem addFraction_left_product_size_le {x q : ℕ × ℕ} (hx : x.1 ≤ x.2) :
-    (x.1 * q.2).size ≤ x.2.size + q.2.size := by
-  exact (size_mono (Nat.mul_le_mul_right q.2 hx)).trans (size_mul_le x.2 q.2)
-
-theorem addFraction_right_product_size_le {x q : ℕ × ℕ} (hq : q.1 ≤ q.2) :
-    (q.1 * x.2).size ≤ x.2.size + q.2.size := by
-  have h := (size_mono (Nat.mul_le_mul_right x.2 hq)).trans
-    (size_mul_le q.2 x.2)
-  simpa only [Nat.add_comm] using h
-
-theorem addFraction_num_size_le {x q : ℕ × ℕ}
-    (hx : x.1 ≤ x.2) (hq : q.1 ≤ q.2) :
-    (RawPacking.addFraction x q).1.size ≤ x.2.size + q.2.size + 1 := by
-  exact size_add_le (addFraction_left_product_size_le hx)
-    (addFraction_right_product_size_le hq)
-
-theorem addFraction_den_size_le (x q : ℕ × ℕ) :
-    (RawPacking.addFraction x q).2.size ≤ x.2.size + q.2.size :=
-  size_mul_le x.2 q.2
-
-theorem fold_den_size_le (r : RawInstance) (a : List ℕ) (j : ℕ) (x : ℕ × ℕ) :
-    ((r.zip a).foldl
-      (fun acc qa => if qa.2 = j then RawPacking.addFraction acc qa.1 else acc) x).2.size
-      ≤ x.2.size + denominatorBits r := by
-  induction r generalizing a x with
-  | nil => simp
-  | cons q r ih =>
-      cases a with
-      | nil => simp
-      | cons b a =>
-          simp only [List.zip_cons_cons, List.foldl_cons, denominatorBits_cons]
-          by_cases hb : b = j
-          · simp only [ite_eq_left hb]
-            have hfold := ih a (RawPacking.addFraction x q)
-            have hstep := addFraction_den_size_le x q
-            omega
-          · simp only [ite_eq_right hb]
-            have hfold := ih a x
-            omega
-
-theorem loadFraction_den_size_le (r : RawInstance) (a : List ℕ) (j : ℕ) :
-    (RawPacking.loadFraction r a j).2.size ≤ denominatorBits r + 1 := by
-  simpa [RawPacking.loadFraction, Nat.add_comm] using
-    fold_den_size_le r a j (0, 1)
-
-theorem loadFraction_num_size_le_of_accepted
-    (r : RawInstance) (a : List ℕ) (j : ℕ)
-    (h : (RawPacking.loadFraction r a j).1 ≤ (RawPacking.loadFraction r a j).2) :
-    (RawPacking.loadFraction r a j).1.size ≤ denominatorBits r + 1 :=
-  (size_mono h).trans (loadFraction_den_size_le r a j)
-
-theorem addFraction_width_of_budget {x q : ℕ × ℕ} {H : ℕ}
-    (hx : x.1 ≤ x.2) (hq : q.1 ≤ q.2) (hD : x.2.size ≤ H + 1) :
-    (RawPacking.addFraction x q).2.size ≤ H + q.2.size + 1 ∧
-    (x.1 * q.2).size ≤ H + q.2.size + 1 ∧
-    (q.1 * x.2).size ≤ H + q.2.size + 1 ∧
-    (RawPacking.addFraction x q).1.size ≤ H + q.2.size + 2 := by
-  have hden := addFraction_den_size_le x q
-  have hleft := addFraction_left_product_size_le (q := q) hx
-  have hright := addFraction_right_product_size_le (x := x) hq
-  have hnum := addFraction_num_size_le hx hq
-  omega
-
-theorem loadFraction_next_width (r : RawInstance) (a : List ℕ) (j : ℕ)
-    (q : ℕ × ℕ)
-    (h : (RawPacking.loadFraction r a j).1 ≤ (RawPacking.loadFraction r a j).2)
-    (hq : q.1 ≤ q.2) :
-    (RawPacking.addFraction (RawPacking.loadFraction r a j) q).2.size
-        ≤ denominatorBits r + q.2.size + 1 ∧
-    ((RawPacking.loadFraction r a j).1 * q.2).size
-        ≤ denominatorBits r + q.2.size + 1 ∧
-    (q.1 * (RawPacking.loadFraction r a j).2).size
-        ≤ denominatorBits r + q.2.size + 1 ∧
-    (RawPacking.addFraction (RawPacking.loadFraction r a j) q).1.size
-        ≤ denominatorBits r + q.2.size + 2 :=
-  addFraction_width_of_budget h hq (loadFraction_den_size_le r a j)
-
-theorem addFraction_overflow {x q : ℕ × ℕ}
-    (hx : x.2 < x.1) (hq : 0 < q.2) :
-    (RawPacking.addFraction x q).2 < (RawPacking.addFraction x q).1 := by
-  exact lt_of_lt_of_le (mul_lt_mul_of_pos_right hx hq)
-    (Nat.le_add_right (x.1 * q.2) (q.1 * x.2))
-
-theorem fold_overflow (r : RawInstance) (a : List ℕ) (j : ℕ) (x : ℕ × ℕ)
-    (hr : r.Valid) (hx : x.2 < x.1) :
-    let y := (r.zip a).foldl
-      (fun acc qa => if qa.2 = j then RawPacking.addFraction acc qa.1 else acc) x
-    y.2 < y.1 := by
-  induction r generalizing a x with
-  | nil => simpa using hx
-  | cons q r ih =>
-      have hr' : RawInstance.Valid r := fun z hz => hr z (List.mem_cons_of_mem q hz)
-      have hq : 0 < q.2 := RawInstance.den_pos hr (List.mem_cons_self ..)
-      cases a with
-      | nil => simpa using hx
-      | cons b a =>
-          simp only [List.zip_cons_cons, List.foldl_cons]
-          by_cases hb : b = j
-          · simp only [ite_eq_left hb]
-            exact ih a (RawPacking.addFraction x q) hr' (addFraction_overflow hx hq)
-          · simp only [ite_eq_right hb]
-            exact ih a x hr' hx
-
-end BinPackingGap.FractionWidth
 
 end OAI
