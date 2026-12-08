@@ -1192,4 +1192,3 @@ https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i
 https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1
 https://github.com/linh-math-proofs/fabian-morris-szabo-2311-18786-c83
 https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
-https://github.com/linh-math-proofs/li-shi-2603-19980-q41
