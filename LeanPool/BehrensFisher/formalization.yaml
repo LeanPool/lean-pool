@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Conservative Behrens–Fisher fiducial intervals
+  description: Taraldsen's plug-in inequality gives conservative coverage for linear
+    combinations of means of independent normal samples with unknown variances. The
+    development proves Student's theorem, constructs the required product Student
+    laws and proves measurability of the quantile and coverage events.
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 62F25
+  - 62E15
+  - 60E05
+sources:
+- title: Validity of the Behrens–Fisher solution
+  id: https://arxiv.org/abs/2611.06987v2
+  relationship: formalizes
+related_formalizations:
+- name: koolkao/behrens-fisher-lean
+  id: https://github.com/koolkao/behrens-fisher-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 1cc65889907703b391fe052ab126e3da07f2360c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BehrensFisher.plugin_inequality_measurable
+  - declaration: BehrensFisher.behrensFisher_interval_samples
+  - declaration: BehrensFisher.behrensFisher_lowerBound_samples
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

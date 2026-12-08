@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Integer Moore determinants and iterated Fermat quotients
+  description: Proves Granville's integrality and congruence formulas for iterated
+    Fermat quotients at odd primes, including the exceptional order p - 1. For 1 ≤
+    d ≤ p and integers x_j prime to p, it proves that the nonzero integer Moore determinant
+    det(x_j^(p^i)) is divisible by p^C(d+1,3), and that the next power does not divide
+    it exactly when the Fermat quotients q_p(x_j) are pairwise distinct modulo p.
+    The development supplies polynomial coefficient identities, denominator-clearing
+    and valuation estimates, a determinant reduction ladder, and weighted Vandermonde
+    formulas over general commutative rings.
+  authors:
+  - Ken Ono
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A07
+  - 11C20
+  - 15A15
+sources:
+- title: The p-divisibility of the integer Moore determinant and iterated Fermat quotients
+  id: https://github.com/AxiomMath/GranvilleMoore
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: AxiomMath/GranvilleMoore
+  id: https://github.com/AxiomMath/GranvilleMoore
+  relationship: adapts
+  note: 'Source revision recorded on import: 16181f1f6a46d3001c1011c8947df13bcede948c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GranvilleMoore.not_pow_succ_dvd_det_mooreMatrix_iff
+  - declaration: GranvilleMoore.exists_intCast_iteratedFermatQuot
+  - declaration: GranvilleMoore.dvd_factorial_mul_sub_mul_pow
+  - declaration: GranvilleMoore.dvd_factorial_mul_sub_exceptional
+  - declaration: GranvilleMoore.pow_dvd_det_mooreMatrix
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

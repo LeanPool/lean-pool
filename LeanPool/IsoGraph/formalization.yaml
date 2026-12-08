@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Verified canonical labelling of finite graphs
+  description: Implements an individualisation-refinement canonical-labelling algorithm
+    in the style of nauty and proves that its canonical adjacency form is invariant
+    under vertex relabelling and classifies finite graphs up to isomorphism. The imported
+    core includes the executable search, refinement, orbit-pruning and backjumping
+    machinery together with its equivariance, termination, soundness and optimality
+    proofs.
+  authors:
+  - Alex Meiburg
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C60
+  - 68R10
+sources:
+- title: IsoGraph
+  id: https://github.com/Timeroot/IsoGraph
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Timeroot/IsoGraph
+  id: https://github.com/Timeroot/IsoGraph
+  relationship: adapts
+  note: 'Source revision recorded on import: bbfcefd15087d1dcb63ebdad015a087e1d6890a1.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: IsoGraph.Canon.canonAdj_eq_iff
+  - declaration: IsoGraph.Canon.canonAdj_relabel
+  - declaration: IsoGraph.Canon.exists_relabel_of_canonAdj_eq
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

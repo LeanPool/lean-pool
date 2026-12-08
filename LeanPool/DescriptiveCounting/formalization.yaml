@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Descriptive counting complexity and parsimonious completeness of #SAT'
+  description: 'Defines counting problems on finite nonempty relational structures,
+    existential second-order witness counts, and first-order counting reductions.
+    Constructs a parsimonious Tseitin interpretation and proves that the number of
+    satisfying assignments of its CNF equals the number of witnesses of the source
+    formula. Consequently #SAT is complete for the library''s logically defined #P
+    under parsimonious reductions. Includes the supporting first-order interpretation,
+    second-order definability, fixed-point, and counting-reduction infrastructure.
+    The scope is descriptive complexity; no equivalence with a string-based resource-bounded
+    machine model is claimed by this import.'
+  authors:
+  - Pierre Senellart
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q15
+  - 03C13
+  - 68V15
+sources:
+- title: Descriptive Complexity counting release v1.4.0
+  id: https://github.com/PierreSenellart/descriptive-complexity/tree/2d853cdde85a1b5c3d855b6f20b5f07f4c1a73e8
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: PierreSenellart/descriptive-complexity
+  id: https://github.com/PierreSenellart/descriptive-complexity
+  relationship: adapts
+  note: 'Source revision recorded on import: 2d853cdde85a1b5c3d855b6f20b5f07f4c1a73e8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DescriptiveComplexity.sharpSat_sharpTseitin
+  - declaration: DescriptiveComplexity.sharpSat_sharpP_parsimoniousComplete
+  - declaration: DescriptiveComplexity.sharpSat_sharpP_complete
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

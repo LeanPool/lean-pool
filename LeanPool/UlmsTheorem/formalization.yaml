@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Ulm's theorem for countable reduced abelian p-groups
+  description: Formalizes Ulm's classification theorem for countable reduced abelian
+    p-groups in arbitrary Lean universes. The development constructs the transfinite
+    Ulm filtration and invariants, proves their invariance under additive equivalence,
+    establishes Kaplansky's one-generator extension lemma, and completes the countable
+    back-and-forth classification. A finite-group regression distinguishes Z/4 x Z/4
+    from Z/2 x Z/8 at the zeroth Ulm invariant.
+  authors:
+  - Elan Roth
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20K10
+sources:
+- title: Ulm's theorem for countable reduced abelian p-groups
+  id: https://github.com/elanroth/UlmsTheorem
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: elanroth/UlmsTheorem
+  id: https://github.com/elanroth/UlmsTheorem
+  relationship: adapts
+  note: 'Source revision recorded on import: 3bb8a10ae12eb957a0f05db248d3becaf6a7e222.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: UlmsTheorem.ulm_theorem
+  - declaration: UlmsTheorem.iso_of_ulm_invariants
+  - declaration: UlmsTheorem.ulmInvariant_iso_invariant
+  - declaration: UlmsTheorem.UlmDifferentialRegression.no_iso_44_28
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

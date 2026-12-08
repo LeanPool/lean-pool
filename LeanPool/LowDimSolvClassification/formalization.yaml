@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Classification of low-dimensional solvable Lie algebras
+  description: Formalises the classification of solvable Lie algebras up to dimension
+    three.
+  authors:
+  - Viviana del Barco
+  - Gustavo Infanti
+  - Exequiel Rivas
+  - Paul Schwahn
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 17B30
+sources:
+- title: Classification and Identification of Lie Algebras
+  id: https://doi.org/10.1090/crmm/033
+  relationship: formalizes
+  authors:
+  - Pavel Winternitz
+  - Libor Šnobl
+related_formalizations:
+- name: LieLean/LowDimSolvClassification
+  id: https://github.com/LieLean/LowDimSolvClassification
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LieAlgebra.Dim3.classification
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

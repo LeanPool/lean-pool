@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Normalized capped log-household clearing and dynamic programming
+  description: 'Proves conditional uniqueness of a rate solving the unit-wage normalized
+    clearing equation: mean household assets equal α / ((1 - α) * (r + δ)), with α
+    = 9/25 and δ = 2/25. Households have capped log utility, discount 24/25, no borrowing,
+    and monotone finite earnings transitions with positive one-step access to a lowest-income
+    state; an explicit cap-slack inequality is required. Finite Tauchen chains instantiate
+    the household model. Bisection converges to a given solution of this normalized
+    equation along a stationary-distribution selection. Equivalence to full competitive
+    market clearing for arbitrary earnings scales is not established. Preserves Bellman
+    contraction, Berge maximum theorems, stationary Markov theory, Euler inequalities,
+    consumption concavity and marginal-propensity bounds.'
+  authors:
+  - Robert Kirkby
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 91B50
+  - 90C39
+  - 60J05
+sources:
+- title: Normalized capped log-household clearing and dynamic programming
+  id: https://github.com/LeanEconomics/LeanEconomics
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: LeanEconomics/LeanEconomics
+  id: https://github.com/LeanEconomics/LeanEconomics
+  relationship: adapts
+  note: 'Source revision recorded on import: 8295256bbd64ab488c8cb436d68e7064db560dfc.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanEconomics.aiyagariTauchen_equilibriumRate_unique_Ioo
+  - declaration: LeanEconomics.IncomeFluctuation.aiyagari1994_log_bisection
+  - declaration: LeanEconomics.continuousAt_maxValue
+  - declaration: LeanEconomics.Blackwell.contractingWith
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

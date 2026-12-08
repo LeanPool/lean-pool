@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Last Exception for Two-Colour Rado Numbers
+  description: 'Determines the exact last exception c*(k) for the 2-colour Rado number
+    R(c, k) of x + y + c = kz for every integer k ≥ 3, where c*(k) = k(k² + k − 4)/2
+    for odd k and k(k² − 2)/2 for even k. Proves both halves unconditionally in pure
+    core Lean 4 (zero Mathlib imports): (1) an original reflection proof (x ↦ N +
+    1 − x) combined with Martinelli and Schaal''s lower bound showing R(c, k) = LB(c,
+    k) for every valid c > c*(k) (k odd or c even), and (2) an explicit boundary colouring
+    avoiding monochromatic solutions on [1, LB(c*(k), k)]. Finite existence of R(c*(k),
+    k) is left outside the formalization. As a corollary, the project characterizes
+    the cutoff ν(k) and settles the Kim–Song–Hwang (2023) conjecture ν(5) = 66.'
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05D10
+  - 11B75
+sources:
+- title: Two-color Rado number of x + y + c = kz for large c
+  id: https://doi.org/10.1016/j.disc.2023.113597
+  relationship: formalizes
+  authors:
+  - Byeong Moon Kim
+  - Byung Chul Song
+  - Woonjae Hwang
+related_formalizations:
+- name: mathdiscoveries/rado-numbers-last-exception
+  id: https://github.com/mathdiscoveries/rado-numbers-last-exception
+  relationship: adapts
+  note: 'Source revision recorded on import: 8c0c3e402d081b1315530ff3e0e509c5589a9de3.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RadoNu.rado_last_exception
+  - declaration: RadoNu.rado_eq_LB
+  - declaration: RadoNu.not_forced_cstar
+  - declaration: RadoNu.nu_iff
+  - declaration: RadoNu.nu_5_eq_66
+  - declaration: RadoNu.rado_last_exception_rado
+  - declaration: RadoNu.nu_small_values
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

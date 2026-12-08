@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Stable matching, deferred acceptance and incentives
+  description: The marriage model of two-sided matching on finite sets of men and
+    women with strict preferences, given by injective rank functions in which `none`
+    is staying single, with matchings as partial equivalences. The men-proposing deferred
+    acceptance algorithm of Gale and Shapley, run in rounds, reaches a fixed point
+    within |M|·|W| rounds and returns a stable matching, so every finite market has
+    one; it is the men-optimal stable matching, and the women-proposing algorithm
+    (that of the role swap) is women-optimal and men-pessimal. Stable matchings are
+    Pareto efficient, stability is ordinal and invariant under the role swap, and
+    the two sides have opposed interests. Conway's lattice theorem is proved (each
+    man taking the better, or the worse, of his partners at two stable matchings gives
+    a stable matching, in which each woman gets the worse, or the better, of hers),
+    as is the McVitie–Wilson theorem that the same agents are single at every stable
+    matching. The Gale–Sotomayor blocking lemma gives Roth's weak Pareto optimality
+    of deferred acceptance for the men and the Dubins–Freedman–Roth theorem that truth-telling
+    is a dominant strategy for the men; Roth's impossibility theorem shows that with
+    at least two men and two women no stable mechanism makes truth-telling dominant
+    for every agent. Roth's 2 × 2 market is worked out.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 91B68
+  - 91A80
+  - 05C70
+sources:
+- title: Deferred acceptance algorithms, history, theory, practice, and open questions
+    (A. E. Roth)
+  id: https://doi.org/10.1007/s00182-008-0117-6
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.StableMatching.Market.exists_isStable_man_eq_deferredAcceptance
+  - declaration: LeanPool.StableMatching.Market.exists_isStable
+  - declaration: LeanPool.StableMatching.Market.rankM_deferredAcceptance_le
+  - declaration: LeanPool.StableMatching.Market.exists_isStable_manSup
+  - declaration: LeanPool.StableMatching.Market.exists_isStable_manInf
+  - declaration: LeanPool.StableMatching.Market.man_eq_none_iff_of_isStable
+  - declaration: LeanPool.StableMatching.Market.woman_eq_none_iff_of_isStable
+  - declaration: LeanPool.StableMatching.Market.not_forall_rankM_lt_deferredAcceptance
+  - declaration: LeanPool.StableMatching.Market.rankM_deferredAcceptance_le_updateMan
+  - declaration: LeanPool.StableMatching.not_exists_truthful_stable_mechanism
+  - declaration: LeanPool.StableMatching.Market.rej_mono
+  - declaration: LeanPool.StableMatching.Market.step_rej_of_le
+  - declaration: LeanPool.StableMatching.Market.eq_daMatching_of_forall_rankM_le
+  - declaration: LeanPool.StableMatching.Market.rankW_le_of_forall_rankM_le
+  - declaration: LeanPool.StableMatching.Market.rankW_deferredAcceptance_swap_le
+  - declaration: LeanPool.StableMatching.Market.rankM_le_swap_daMatching_symm
+  - declaration: LeanPool.StableMatching.Market.isStable_swap_iff
+  - declaration: LeanPool.StableMatching.Market.isStable_comp_iff
+  - declaration: LeanPool.StableMatching.Market.IsStable.not_paretoImproves
+  - declaration: LeanPool.StableMatching.Market.exists_blocks_of_rankM_lt
+  - declaration: LeanPool.StableMatching.roth22_deferredAcceptance
+  - declaration: LeanPool.StableMatching.roth22_swap_deferredAcceptance
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

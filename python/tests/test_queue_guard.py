@@ -59,3 +59,14 @@ def test_lossless_layout_migration_retains_separation() -> None:
     files = ["LeanPool.lean", "LeanPool/projects.yml", "LeanPool/projects/a.yaml"]
     assert not separation_errors(files, legacy=True)
     assert separation_errors(files + ["python/lean_pool/quality.py"], legacy=True)
+
+
+def test_project_formalization_is_allowed_with_content_or_tooling() -> None:
+    """A metadata backfill and a new project's proof files each keep their scope."""
+    metadata = "LeanPool/A/formalization.yaml"
+    proof = "LeanPool/A/Main.lean"
+    tooling = "python/lean_pool/formalization.py"
+    assert not separation_errors([proof, metadata])
+    assert not separation_errors([tooling, metadata])
+    assert separation_errors([proof, tooling, metadata]) == [tooling]
+    assert separation_errors([proof, "LeanPool/A/sub/formalization.yaml"])

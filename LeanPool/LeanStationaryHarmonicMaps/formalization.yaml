@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Monotonicity Formula for Stationary Harmonic Maps
+  description: 'Formalizes the monotonicity formula for stationary `W^{1,2}_{loc}`
+    maps with Euclidean target. The proof is target independent: it uses only the
+    displayed weak gradient and a vanishing domain first variation, so no target-manifold
+    structure enters the argument. From a bundled stationary Sobolev witness `StationaryW12LocMap
+    u Omega` it proves, for `0 < s <= r < R0`, that the normalized energy `Theta(Du,
+    a, rho) = rho^(2-n) * integral over B(a, rho) of |Du|^2` is monotone: `weakTheta
+    Du a s <= weakTheta Du a r`, together with the exact increment formula `weakTheta
+    Du a r - weakTheta Du a s = weakMonotonicityRhs Du a s r`. The Sobolev layer is
+    project-defined from Mathlib''s `MemLp`, weak-derivative identities, Bochner integration,
+    and Euclidean measure theory, following the De Giorgi-Nash-Moser engineering choice;
+    the internal proof routes through a radial vector-field first variation, a coarea/Radon-Nikodym
+    radius representation, smooth radial cutoffs, and an absolute-continuity boundary
+    step.'
+  authors:
+  - Wei Wang
+  license: MIT
+classification:
+  msc2020:
+  - 58E20
+  - 35J50
+sources:
+- title: Theorems on Regularity and Singularity of Energy Minimizing Maps
+  id: https://doi.org/10.1007/978-3-0348-9193-6
+  relationship: formalizes
+  authors:
+  - Leon Simon
+related_formalizations:
+- name: BrookWW/LeanStationaryHarmonicMaps
+  id: https://github.com/BrookWW/LeanStationaryHarmonicMaps
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.StationaryW12LocMap
+  - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationaryW12LocMonotonicity_euclidean
+  - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationaryW12LocMonotonicityFormula_euclidean
+  - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationarySobolevMonotonicity_euclidean
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

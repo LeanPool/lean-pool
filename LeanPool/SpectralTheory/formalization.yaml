@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: lean-spectral-theory
+  description: The spectral theorem for possibly unbounded self-adjoint operators
+    on complex Hilbert spaces, formalized through the Cayley transform and real projection-valued
+    measures. The selected spectral theorem constructs a PVM whose scalar measures
+    give the exact finite-second-moment domain and first-moment quadratic form, with
+    measurable-set uniqueness, and is proved equivalent to equality with the unbounded
+    coordinate spectral integral. The selected Stone theorem proves both that strongly
+    continuous one-parameter unitary groups have self-adjoint generators and that
+    every self-adjoint operator generates such a group.
+  authors:
+  - Ezzeri Esa
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47A10
+  - 47B15
+sources:
+- title: lean-spectral-theory
+  id: https://github.com/savarin/lean-spectral-theory
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: savarin/lean-spectral-theory
+  id: https://github.com/savarin/lean-spectral-theory
+  relationship: adapts
+  note: 'Source revision recorded on import: d19e279f0ab244657f02ce678e8d67fa69e2f407.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PalomarSpectralStone.spectral_theorem_intrinsic
+  - declaration: PalomarSpectralStone.stone_theorem_intrinsic
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

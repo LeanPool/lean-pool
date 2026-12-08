@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Kolokolnikov's ACMAX conjecture
+  description: Proves that every simple graph on n ≥ 4 vertices with 2(n−2) edges
+    has algebraic connectivity at most 2, attained by the complete bipartite graph
+    K₂,ₙ₋₂. Develops Laplacian test-vector bounds, sparse cut certificates, and non-backtracking
+    walk estimates used in the proof.
+  authors:
+  - Zeru Zhu
+  - Jinzheng Li
+  - Yuanjie Ren
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C50
+  - 05C35
+sources:
+- title: Maximizing algebraic connectivity for certain families of graphs, Conjecture
+    1.5
+  id: https://doi.org/10.1016/j.laa.2014.12.023
+  relationship: formalizes
+  authors:
+  - Theodore Kolokolnikov
+related_formalizations:
+- name: MerLeanProver/ACMaxConjecture
+  id: https://github.com/MerLeanProver/ACMaxConjecture
+  relationship: adapts
+  note: 'Source revision recorded on import: 78736ca2f5c29a4d5ad7dfdee4ac715bbfcde770.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ACMax.acmax_conjecture
+  - declaration: ACMax.algConn_mul_sq_le
+  - declaration: ACMax.algConn_le_two_of_testvector
+  - declaration: ACMax.algConn_completeBipartite_two
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

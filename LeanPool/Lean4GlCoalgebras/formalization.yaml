@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Craig Interpolation for Gödel-Löb logic via coalgebraic proofs
+  description: Formalizes a proof-theoretic Craig interpolation theorem for Gödel-Löb
+    provability logic, built on a coalgebraic notion of circular proof.
+  authors:
+  - Madeleine Gignoux
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03B45
+  - 03F45
+sources:
+- title: Craig Interpolation for Gödel-Löb logic via coalgebraic proofs
+  id: https://doi.org/10.1134/S0081543811060198
+  relationship: formalizes
+related_formalizations:
+- name: mgignoux/lean4-gl-coalgebras
+  id: https://github.com/mgignoux/lean4-gl-coalgebras
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Lean4GlCoalgebras.interpolation
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

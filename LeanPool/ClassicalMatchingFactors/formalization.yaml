@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Classical matching and factor theorems in finite graphs
+  description: Develops augmenting-path and odd-component certificates for maximum
+    matchings, bipartite matching-cover duality, perfect matchings in bridgeless cubic
+    graphs, Tutte's f-factor criterion, and decompositions of even-regular graphs
+    into two-factors. Includes the finite Dilworth and Mirsky partition theorems as
+    an order-theoretic companion. All graph results use Mathlib's SimpleGraph and
+    matching predicates. Hall's and Tutte's one-factor theorems are imported from
+    Mathlib; the general matching and factor conclusions are proved here. The collection
+    integrates five Palomar-registered developments and does not claim new mathematical
+    results or a formalization of polynomial-time algorithms.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C70
+  - 05C15
+  - 06A07
+sources:
+- title: A Short Proof of the Factor Theorem for Finite Graphs
+  id: https://doi.org/10.4153/CJM-1954-033-3
+  relationship: formalizes
+  authors:
+  - W. T. Tutte
+related_formalizations:
+- name: jtraverso/tutte-f-factor
+  id: https://github.com/jtraverso/tutte-f-factor
+  relationship: adapts
+  note: 'Source revision recorded on import: dc3bbce463c80c499d3e9fa072d13f9145d907d0.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BergeMatching.exists_tutte_berge
+  - declaration: FFactor.tutte_f_factor
+  - declaration: BergeMatching.isMaximum_iff_not_exists_augmenting
+  - declaration: Konig.Egervary.exists_matching_card_eq_vertexCover
+  - declaration: PetersenTheorem.exists_isPerfectMatching_mem
+  - declaration: SimpleGraph.petersen_two_factor
+  - declaration: Konig.Poset.dilworth
+  - declaration: Konig.Poset.mirsky
+  - declaration: ClassicalMatchingFactors.exists_matching_with_barrier_and_no_augmenting
+  - declaration: ClassicalMatchingFactors.exists_optimal_matching_cover_pair
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

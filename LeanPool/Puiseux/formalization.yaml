@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Puiseux's theorem
+  description: Constructs Puiseux series as the bounded-denominator subfield of rational-exponent
+    Hahn series. Proves that this field is algebraic over Laurent series over any
+    coefficient field, and is an algebraic closure when the coefficient field is algebraically
+    closed of characteristic zero. The Newton-Puiseux proof includes reusable Hensel
+    splitting and polynomial translation lemmas. Dean Cureton directed the AI formalization
+    and subsequently simplified its proofs.
+  authors:
+  - Dean Cureton
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 12F05
+  - 13F25
+sources:
+- title: Puiseux's theorem in Lean 4
+  id: https://github.com/deancureton/Puiseux/tree/73e78681d7bb78ddb202e29cb92ab3c16b723126
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: deancureton/Puiseux
+  id: https://github.com/deancureton/Puiseux
+  relationship: adapts
+  note: 'Source revision recorded on import: 73e78681d7bb78ddb202e29cb92ab3c16b723126.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PuiseuxSeries.isAlgClosure
+  - declaration: PuiseuxSeries.isAlgebraic
+  - declaration: PuiseuxSeries.mem_subfield_iff_support
+  - declaration: Polynomial.Monic.exists_factorization_rootMultiplicity
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

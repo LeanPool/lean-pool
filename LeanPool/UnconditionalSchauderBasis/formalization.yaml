@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Unconditional Schauder Bases
+  description: 'Develops an API for Schauder bases and unconditional Schauder bases
+    of complete normed spaces, including ordered partial-sum convergence, rearrangement
+    criteria for unconditionality, and an arbitrary-index variant built on unconditional
+    summability, then proves a finite sign criterion: a family with dense closed span,
+    nonzero vectors, and a uniform finite sign bound is the basis of an unconditional
+    Schauder basis.'
+  authors:
+  - Daniel Smania
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46B15
+sources:
+- title: Classical Banach Spaces I and II
+  id: https://doi.org/10.1007/978-3-662-53294-2
+  relationship: formalizes
+  authors:
+  - Joram Lindenstrauss
+  - Lior Tzafriri
+related_formalizations:
+- name: SmaniaD/UnconditionalSchauderBasis
+  id: https://github.com/SmaniaD/UnconditionalSchauderBasis
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: UnconditionalCriterion.exists_unconditionalSchauderBasis_of_finiteSignBound
+  - declaration: UnconditionalCriterion.exists_unconditionalSchauderBasisAbstractIndex_of_finiteSignBound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

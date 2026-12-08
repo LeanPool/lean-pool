@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Baker's theorem on linear forms in logarithms
+  description: 'Proves Baker''s theorem on linear forms in logarithms (Baker 1967,
+    Part III) in its qualitative form with a constant term: if λ₁, …, λₙ are complex
+    numbers whose exponentials are algebraic, linearly independent over ℚ, and β₀,
+    β₁, …, βₙ are algebraic numbers, not all zero, then β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0;
+    that is, 1, λ₁, …, λₙ are linearly independent over the field of algebraic numbers.
+    No lower bound for the linear form is stated. The proof is not Baker''s: it follows
+    the route of Bertrand and Masser (1980) as Waldschmidt writes it in Chapter 4
+    of Diophantine Approximation on Linear Algebraic Groups (2000), with no zero estimate.
+    The criterion of Schneider–Lang for ℂ^{d₀} × (ℂ^×)^{d₁} with d₀ ≤ 1 and a Cartesian
+    set of points (Corollary 4.2) is proved directly as in §4.6: Siegel''s lemma gives
+    an auxiliary function with small values (Proposition 4.10). Cauchy''s upper estimate
+    and Liouville''s lower estimate force initial grid vanishing. The Cartesian Schwarz
+    estimate (Proposition 4.7), followed by Cauchy''s inequality, then bounds the
+    first nonvanishing derivative from above, contradicting Liouville''s lower estimate.
+    Applied to the conjugates of a linear form whose coefficients are a basis of a
+    number field, the criterion gives Theorem 4.5, from which Baker''s theorem follows
+    as in §4.2.5. Thue–Siegel''s lemma, the linear independence of exponential monomials,
+    Hermite interpolation and the ℚ-space of logarithms of algebraic numbers are taken
+    from Tau Ceti. The closest pooled result is LeanPool.StrongSix.M2.waldschmidtTheorem1.
+    This project proves the Cartesian criterion directly by auxiliary-function estimates.'
+  authors:
+  - Carlo Perassi
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J86
+  - 11J81
+  - 68V20
+sources:
+- title: Linear forms in the logarithms of algebraic numbers I–IV
+  id: https://github.com/carlok/baker-linear-forms-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: carlok/baker-linear-forms-lean
+  id: https://github.com/carlok/baker-linear-forms-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 8b890437adc97506b57bc3a221251dd6a25a57bc.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BakerLinearForms.baker_linear_forms_in_logarithms_theorem
+  - declaration: BakerLinearForms.Transcendence.baker_number_field_basis
+  - declaration: BakerLinearForms.Transcendence.schneider_lang_cartesian
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

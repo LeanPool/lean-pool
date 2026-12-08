@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Brill–Noether theory and gonality of finite graphs
+  description: Formalizes Brill–Noether existence through genus five, chains of marked
+    banana graphs and loops, the treewidth lower bound for gonality, and a tricycle
+    example whose gonality drops under regular subdivision. Includes divisor and transmission
+    infrastructure and the Demazure-product support used by vertex gluing.
+  authors:
+  - Nathan Pflueger
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 14T15
+  - 05C50
+sources:
+- title: Brill–Noether theory and gonality of finite graphs
+  id: https://github.com/npflueger/brill-noether-graphs
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: npflueger/brill-noether-graphs
+  id: https://github.com/npflueger/brill-noether-graphs
+  relationship: adapts
+  note: 'Source revision recorded on import: ce62dd82fd499fcec9b5a4110a5312befd6e96e2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Highlights.brill_noether_existence_through_five
+  - declaration: Highlights.treewidth_le_gonality
+  - declaration: Highlights.gonality_drops_under_regular_subdivision
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

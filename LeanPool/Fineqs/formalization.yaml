@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: FinEqs - reducing equations defining a subset of n-space over a finite field
+  description: Formalizes the finite-field equation-reduction theorem and sharpness
+    examples.
+  authors:
+  - Stefan Barańczuk
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 14G15
+  - 11T06
+sources:
+- title: FinEqs - reducing equations defining a subset of n-space over a finite field
+  id: https://doi.org/10.5802/afst.1766
+  relationship: formalizes
+related_formalizations:
+- name: nasqret/fineqs
+  id: https://github.com/nasqret/fineqs
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.Fineqs.theorem_1
+  - declaration: LeanPool.Fineqs.prop_1
+  - declaration: LeanPool.Fineqs.corollary_2
+  - declaration: LeanPool.Fineqs.corollary_3
+  - declaration: LeanPool.Fineqs.remark_example
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: Aristotle.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

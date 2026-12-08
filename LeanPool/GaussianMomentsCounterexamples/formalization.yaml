@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Gaussian Moments Conjecture counterexamples
+  description: Proves explicit complex polynomial counterexamples to the Gaussian
+    Moments Conjecture in every dimension at least three, using genuine expectations
+    under finite products of standard real Gaussian measures. Retains reusable polynomial
+    integrability, Stein identities, complex contractions, coefficient formulas, injective-coordinate
+    marginals, and related moment results.
+  authors:
+  - Christopher D. Long
+  license: MIT
+classification:
+  msc2020:
+  - 60E05
+  - 13F20
+sources:
+- title: Gaussian Moments Conjecture counterexamples
+  id: https://arxiv.org/abs/2607.18186
+  relationship: formalizes
+related_formalizations:
+- name: long-mathematics/gaussian-moments-counterexamples
+  id: https://github.com/long-mathematics/gaussian-moments-counterexamples
+  relationship: adapts
+  note: 'Source revision recorded on import: c31bb63aaa7cfccf1191893f8e7d04fa71bae025.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GaussianMomentsCounterexamples.not_GMC_of_three_le
+  - declaration: GaussianMomentsCounterexamples.master_three
+  - declaration: GaussianMomentsCounterexamples.master_four
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

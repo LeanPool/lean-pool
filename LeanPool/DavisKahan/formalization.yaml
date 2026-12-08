@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Davis–Kahan rotation of eigenvectors
+  description: Formalizes the sin-Theta, tan-Theta, sin-two-Theta, and tan-two-Theta
+    theorem families from Section 2 of Davis and Kahan (1970), for real or complex
+    separable Hilbert spaces, including common-domain unbounded operators and symmetric-norm
+    estimates. The tan-Theta endpoint requires Rayleigh–Ritz trial data with residual
+    orthogonal to the trial subspace.
+  authors:
+  - Jon Crall
+  - Edward Wang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47A55
+  - 47A15
+  - 15A42
+sources:
+- title: Davis–Kahan rotation of eigenvectors
+  id: https://github.com/aiq-kitware/aiq-davis-kahan-1970-rotation-eigenvectgors-perturbation-formalization
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: aiq-kitware/aiq-davis-kahan-1970-rotation-eigenvectgors-perturbation-formalization
+  id: https://github.com/aiq-kitware/aiq-davis-kahan-1970-rotation-eigenvectgors-perturbation-formalization
+  relationship: adapts
+  note: 'Source revision recorded on import: 38e37da6e147cd0016da1eb05987c3edf7d95b39.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RotationOfEigenvectors.sinTheta_mem_and_bound
+  - declaration: RotationOfEigenvectors.tanTheta
+  - declaration: RotationOfEigenvectors.sinTwoTheta_directed_mem_and_bound
+  - declaration: RotationOfEigenvectors.sinTwoTheta_ambient_mem_and_bound
+  - declaration: RotationOfEigenvectors.tanTwoTheta
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

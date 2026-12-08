@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: On the paucity of lattice triangles
+  description: Formalizes an analytic lower bound used in the paucity theorem for
+    lattice triangles.
+  authors:
+  - Evan Chen
+  - Kenny Lau
+  - Ken Ono
+  - Jujian Zhang
+  license: MIT
+classification:
+  msc2020:
+  - 11H06
+  - 11B30
+sources:
+- title: On the paucity of lattice triangles
+  id: https://arxiv.org/abs/2603.23928
+  relationship: formalizes
+related_formalizations:
+- name: AxiomMath/lattice-triangle
+  id: https://github.com/AxiomMath/lattice-triangle
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: analyticEngine_lower_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

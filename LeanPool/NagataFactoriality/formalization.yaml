@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nagata's prime-generated factoriality theorem
+  description: Nagata’s factoriality criterion for noetherian domains localized at
+    prime-generated multiplicative sets, with concrete and abstract localization interfaces
+    and applications to polynomial rings through Laurent and fraction-field localizations.
+  authors:
+  - Arthur F. Ramos
+  - Ruy J. G. B. de Queiroz
+  - Anjolina G. de Oliveira
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 13F15
+sources:
+- title: Nagata's prime-generated factoriality theorem
+  id: https://github.com/arthur742ramos/nagatafactoriality
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: arthur742ramos/nagatafactoriality
+  id: https://github.com/arthur742ramos/nagatafactoriality
+  relationship: adapts
+  note: 'Source revision recorded on import: 2efdf7f86085972bd758449ca43c76a2e7bdf4af.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NagataFactoriality.nagata_theorem
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Inferred from
+    explicit Copilot coauthor trailers in the pinned upstream history: 83.5% of surviving
+    noncomment Lean code lines, including 94.8% of the core localization lemmas and
+    96.6% of the theorem module, trace to those commits. Commits 5b1698879b05fc76597723347544cb0b02c268c4
+    and ef73ee27e4b0a8d1260350801c6915bfb56b6658 add substantial new proofs, including
+    prime-generated descent and the fraction-field polynomial application. Coauthorship
+    records support this classification but do not identify who wrote each individual
+    line.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

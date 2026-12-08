@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rare subtree patterns in conditioned Bienaymé trees
+  description: Proves marked Poisson approximation, root declumping, maximal complete
+    non-fringe r-ary height and maximum leaf-height for critical Bienaymé trees conditioned
+    on their size, under the stated stable-domain, marking, cutoff and non-clustering
+    hypotheses. Periodic offspring laws are included through admissible-size limits.
+    Single-point phase refinements are formulated along phase-separated admissible
+    subsequences. The dependency closure preserves tree coding, Chen–Stein bounds,
+    regular variation, stable densities and lattice local limit estimates, with concrete
+    offspring examples and direct consequences.
+  authors:
+  - Igor Kortchemski
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60J80
+  - 60G50
+  - 05C05
+  - 05C80
+sources:
+- title: Rare subtree patterns in conditioned Bienaymé trees
+  id: https://arxiv.org/abs/2607.22291v1
+  relationship: formalizes
+related_formalizations:
+- name: igor-kortchemski/rare-subtree-patterns
+  id: https://github.com/igor-kortchemski/rare-subtree-patterns
+  relationship: adapts
+  note: 'Source revision recorded on import: fc5ef722392b1af41e8b9d5fc45d5a521b7823dd.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PoissonDeclumping.poissonApproximation
+  - declaration: PoissonDeclumping.poissonApproximation2
+  - declaration: PoissonDeclumping.maxString
+  - declaration: PoissonDeclumping.maxLeafHeight
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

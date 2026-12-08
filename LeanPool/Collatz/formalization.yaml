@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Collatz dynamics, stopping times, and cycle bounds
+  description: 'Formalizes the Collatz map on the positive integers and the accelerated
+    map on the 2-adic integers. A kernel-checked residue sieve proves descent below
+    the starting value for every integer from 2 through 7,281,311,743. The library
+    also proves explicit bounds on nontrivial cycles, Terras''s stopping-time criterion
+    through level 301,993, the 2-adic shift conjugacy, and results on the density
+    and growth of orbits.
+
+    '
+  authors:
+  - Vis Virial
+  license: MIT
+classification:
+  msc2020:
+  - 11B37
+  - 37P20
+  - 68V20
+sources:
+- title: Collatz conjecture in Lean
+  id: https://github.com/visvirial/collatz-conjecture-lean/tree/3c1111c48a069f8b1278d4834d6a1bde261660b1
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: visvirial/collatz-conjecture-lean
+  id: https://github.com/visvirial/collatz-conjecture-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 3c1111c48a069f8b1278d4834d6a1bde261660b1.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CollatzBig.Ext.reachesOne_below
+  - declaration: CollatzBig.Ext.cycle_length_ge
+  - declaration: CollatzBig.Ext.stopsBy_iff_goodSet
+  - declaration: CollatzBig.Circuit.no_circuit
+  - declaration: CollatzBig.MCycle.reachesOne_of_blocks_le_68
+  - declaration: Collatz.TwoAdic.Qequiv_conj
+  - declaration: Collatz.korec
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

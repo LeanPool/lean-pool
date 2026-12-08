@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Pure Nock semantics, trace certificates, and polynomial fingerprints
+  description: Formalizes Pure Nock nouns with natural-number leaves, operational
+    semantics, evaluator soundness and completeness, verifiable crash behavior, modular
+    evaluation and guarded natural-number bridges, execution trace certificates, and
+    polynomial fingerprints over arbitrary finite fields. Distinct field-valued noun
+    data have bounded fingerprint collision probability, with a union bound for tables
+    sharing one random evaluation point. A computable Horner evaluator agrees with
+    the polynomial fingerprint. The language and fingerprint closure excludes the
+    framework's zkVM, AIR, RAP, table security theorem, and concrete Goldilocks field.
+    Manuscript line references concern the upstream bundled draft v0.1.6, rather than
+    the posted ePrint revision.
+  authors:
+  - Pure Nock formalization contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q55
+  - 68Q60
+  - 11T71
+sources:
+- title: A Generic Compilation Framework for Efficiently Verifiable Virtual Machine
+    Architectures (draft v0.1.6)
+  id: https://github.com/nockchain/pure-nock-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: nockchain/pure-nock-lean
+  id: https://github.com/nockchain/pure-nock-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 4838863baa2d49e38573efa3474e77bf1154f300.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Nock.Verb.runProgram_adequate_complete
+  - declaration: Nock.NPR.collision_prob_le
+  - declaration: Nock.Verb.runTraceProgram_certificate
+  - declaration: Nock.paper_field_bridge
+  - declaration: Nock.NPR.fnHorner_eq_fn
+  - declaration: Nock.Verb.eval_crash_iff_invalid
+  - declaration: Nock.NPR.collision_table_prob_le
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

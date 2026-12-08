@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Oracle Computability and Turing Degrees
+  description: Formalizes oracle-relative computability via partial recursive functions,
+    Turing reducibility and the Turing degrees as an upper semilattice, a Gödel numbering
+    with a universal oracle machine, the jump operator, and the arithmetical hierarchy.
+  authors:
+  - Tanner Duve
+  - Elan Roth
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03D30
+  - 03D28
+sources:
+- title: Oracle Computability and Turing Degrees
+  id: https://github.com/tannerduve/computability
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: tannerduve/computability
+  id: https://github.com/tannerduve/computability
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Computability.RecursiveIn
+  - declaration: Computability.TuringDegree
+  - declaration: Computability.exists_code_rel
+  - declaration: Computability.TuringReducible
+  - declaration: Computability.jump_recIn
+  - declaration: Computability.TuringDegree.instSemilatticeSup
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

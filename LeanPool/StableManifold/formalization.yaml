@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The stable manifold theorem for hyperbolic fixed points
+  description: Uses a Lyapunov–Perron operator on bounded sequences to prove the smooth
+    local stable and unstable graph theorem for finite-dimensional real dynamics.
+    The development identifies the linear stable and unstable subspaces by factoring
+    the characteristic polynomial, proves exponential estimates in the two directions,
+    and proves regularity of the Lyapunov–Perron graph. The stable graph construction
+    also applies to noninvertible maps when the stable and unstable subspaces are
+    complementary.
+  authors:
+  - The-Anh Vu-Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 37C25
+  - 37D10
+  - 47H10
+sources:
+- title: The stable manifold theorem for hyperbolic fixed points
+  id: https://github.com/vltanh/lean4-stable-manifold/tree/4909ed2eb6bdc504f86ccb455e544315f11d3860
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: vltanh/lean4-stable-manifold
+  id: https://github.com/vltanh/lean4-stable-manifold
+  relationship: adapts
+  note: 'Source revision recorded on import: 4909ed2eb6bdc504f86ccb455e544315f11d3860.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Function.exists_nhds_localStableSet_localUnstableSet_eq_graph
+  - declaration: Function.exists_nhds_localStableSet_localUnstableSet_eq_setOf
+  - declaration: ContinuousLinearMap.isCompl_stableSubspace_unstableSubspace
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

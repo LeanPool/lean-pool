@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Pointwise provable equality and the failure of composition
+  description: For every consistent recursively enumerable extension of Peano arithmetic,
+    pointwise provable equality of unary programs fails to respect composition. Separate
+    productive-set and Goedel incompleteness proofs establish the obstruction. For
+    consistent extensions, compatibility is equivalent to Pi-one completeness. For
+    every extension, the generated composition congruence is extensional equality
+    in the Sigma-one sound case and universal otherwise. The development also proves
+    weak-totality and range obstructions and identifies the sound generated quotient
+    with actual unary partial recursive functions. Its coherent dependency closure
+    preserves the concrete evaluator, arithmetization, first-order syntax, semantics
+    and provability infrastructure. Main-result proofs were produced by AI agents
+    under Florian Lengyel's direction; the Foundation dependency includes substantial
+    human formalization by the Formalized Formal Logic contributors.
+  authors:
+  - Florian Lengyel
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03D75
+  - 03F40
+  - 08A30
+  - 18B10
+sources:
+- title: Pointwise provable equality and the failure of composition
+  id: https://arxiv.org/abs/2609.25556
+  relationship: formalizes
+  authors:
+  - Florian Lengyel
+related_formalizations:
+- name: flengyel/FailureOfComposition
+  id: https://github.com/flengyel/FailureOfComposition
+  relationship: adapts
+  note: 'Source revision recorded on import: 506d1f1494d6c05b0ba304edf5fe0bfa6c32864b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PointwiseComposition.no_quotient_of_enumerable_axioms
+  - declaration: PointwiseComposition.FailureOfComposition.ConcreteIndices.no_index_quotient_of_re_axioms
+  - declaration: PointwiseComposition.FailureOfComposition.ConcreteIndices.pi_one_characterization
+  - declaration: PointwiseComposition.FailureOfComposition.ConcreteIndices.generated_congruence_classification
+  - declaration: PointwiseComposition.FailureOfComposition.ConcreteIndices.generatedQuotientPartialRecursiveEquiv
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quadratic-order prime classification
+  description: Formalizes foundational algebra for quadratic orders associated to
+    discriminants, including their power basis, norm and discriminant identities,
+    odd-prime splitting/ramification/inertness criteria via Legendre symbols, and
+    root-counting results for quadratic congruences modulo odd prime powers.
+  authors:
+  - Caleb L. Geiger
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11R11
+  - 11R29
+  - 11A15
+sources:
+- title: Singular Moduli and the Ideal Class Group
+  id: https://github.com/ElodinLaarz/lean-thesis
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: ElodinLaarz/lean-thesis
+  id: https://github.com/ElodinLaarz/lean-thesis
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QuadraticOrder.prime_inert_iff
+  - declaration: QuadraticOrder.prime_split_iff
+  - declaration: QuadraticOrder.prime_ramified_iff
+  - declaration: QuadraticOrder.cardSqrts_prime_pow_coprime
+  - declaration: QuadraticOrder.cardSqrts_prime_pow_even_val
+  - declaration: QuadraticOrder.tau_sub_tauConj_sq_of_valid_disc
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Commutative algebra toolkit
+  description: A collection of general results in commutative algebra and neighbouring
+    areas, each self-contained and stated in Mathlib's language. It proves Pólya's
+    theorem that the binomial polynomials form a ℤ-basis of the integer-valued polynomials,
+    via Newton's forward difference formula; that a ring is Noetherian if and only
+    if every finitely generated module is finitely presented; that over a principal
+    ideal domain a module is injective if and only if it is divisible, with the module
+    K/A of a fraction field as an application; that two finite-dimensional simple
+    modules over an algebraically closed field with the same trace function are isomorphic,
+    in any characteristic; that in prime characteristic p the Hasse derivatives of
+    orders 0 < k < p^e vanish exactly on polynomials in X^(p^e); that tensoring with
+    a finitely presented module commutes with arbitrary products; and that associated
+    primes of F/N lie over p when F is flat and N lies over pF. Smaller results cover
+    flat products, adic completeness along nilpotent ideals, Baer's criterion for
+    I-primary modules, stable range one for semilocal rings, Noetherian quasi-sober
+    spaces, derivations, the group completion of a commutative monoid, resultants
+    of split polynomials, and the image of Frobenius in a normed field of characteristic
+    p.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 13C11
+  - 13E05
+  - 13F20
+  - 13N15
+  - 11C08
+sources:
+- title: Commutative algebra toolkit
+  id: https://stacks.math.columbia.edu
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+  note: 'Source revision recorded on import: b3b0193d76e054318747eff01ad9c1f4c0b509a8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Polynomial.intValuedBasis
+  - declaration: Polynomial.exists_eq_sum_intCast_smul_choose
+  - declaration: isNoetherianRing_iff_forall_finitePresentation
+  - declaration: Module.injective_iff_smul_surjective
+  - declaration: IsSimpleModule.nonempty_linearEquiv_of_trace_eq
+  - declaration: Polynomial.forall_hasseDeriv_eq_zero_iff_exists_expand
+  - declaration: Module.FinitePresentation.piRightHom_bijective
+  - declaration: Submodule.IsAssociatedPrime.comap_eq_of_flat
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

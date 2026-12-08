@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Selberg Sieve
+  description: Formalizes the Selberg sieve with applications to prime-counting bounds
+    and a Brun-Titchmarsh-style estimate.
+  authors:
+  - Arend Mellendijk
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11N35
+  - 11N05
+  - 11N13
+sources:
+- title: Sieve Methods
+  id: https://archive.org/details/sievemethods0000halb
+  relationship: formalizes
+  authors:
+  - Heini Halberstam
+  - Hans-Egon Richert
+related_formalizations:
+- name: amellendijk/selberg-sieve4
+  id: https://github.com/amellendijk/selberg-sieve4
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: fundamental_theorem_simple
+  - declaration: primeCounting_isBigO_atTop
+  - declaration: primesBetween_le
+  - declaration: primeCounting_le_mul
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

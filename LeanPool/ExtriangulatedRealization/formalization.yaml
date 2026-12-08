@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: An extriangulated category with no triangulated embedding
+  description: Over every field, an Aronszajn tree gives one essentially small hereditary
+    Krull–Schmidt extriangulated category with enough injectives that has no fully
+    faithful extriangulated embedding into a triangulated category in any universe.
+    Every countable family of objects lies in an extension-closed subcategory with
+    an algebraic realization. For inverse systems of vector spaces over a field indexed
+    by a nonempty well-ordered set, with surjective transition maps, surjectivity
+    of the limit projections characterizes embeddings and algebraic realizations.
+  authors:
+  - Haruhisa Enomoto
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 18G80
+  - 18E10
+  - 03E05
+sources:
+- title: An extriangulated category with no triangulated embedding
+  id: https://hexagonmath.org/2611.00805v1
+  relationship: formalizes
+related_formalizations:
+- name: haruhisa-enomoto/extriangulated-triangulated-embedding
+  id: https://github.com/haruhisa-enomoto/extriangulated-triangulated-embedding
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ExtriangulatedRealization.theoremA
+  - declaration: ExtriangulatedRealization.theoremB
+  - declaration: ExtriangulatedRealization.theoremB_necessity
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Craig interpolation and Beth definability for propositional dynamic logic
+  description: Proves Craig interpolation for full propositional dynamic logic, including
+    tests and Kleene star, by constructing interpolants from uniform cyclic tableaux.
+    Interpolants use only atomic propositions and atomic programs common to the two
+    formulas. The development also proves the local Beth definability property for
+    a propositional letter, and supplies reusable syntax, Kripke semantics, Fischer-Ladner
+    closure, tableau soundness and completeness, finite reachability and game-theoretic
+    infrastructure. The results assert existence; no executable extraction algorithm
+    or complexity bound is claimed. Human contributors and Aristotle jointly developed
+    the formalization. The completeness modules reuse the finite game determinacy
+    theorem already pooled in `LeanPool.Lean4GlCoalgebras` instead of duplicating
+    it.
+  authors:
+  - PDL formalization contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03B45
+  - 03B70
+  - 03F03
+sources:
+- title: 'Propositional Dynamic Logic has Craig Interpolation: a tableau-based proof'
+  id: https://arxiv.org/abs/2503.13276
+  relationship: formalizes
+  authors:
+  - Manfred Borzechowski
+  - Malvin Gattinger
+  - Helle Hvid Hansen
+  - Revantha Ramanayake
+  - Francisco Trucco Dalmas
+  - Yde Venema
+related_formalizations:
+- name: m4lvin/lean4-pdl
+  id: https://github.com/m4lvin/lean4-pdl
+  relationship: adapts
+  note: 'Source revision recorded on import: ec3b050e59cd829a350e92c512951a381a80cddd.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PDL.interpolation
+  - declaration: PDL.beth
+  - declaration: PDL.consIffSat
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

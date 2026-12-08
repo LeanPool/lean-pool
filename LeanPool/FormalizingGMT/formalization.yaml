@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Formalizing geometric measure theory
+  description: A development of foundations and central results in geometric measure
+    theory, including Hausdorff content and density bounds, weak convergence and compactness
+    for Radon measures, tangent-measure machinery, Mattila's Lemmas 14.5--14.7, and
+    Marstrand's integrality theorem for positive finite densities.
+  authors:
+  - Theodore Meek
+  - Ignacio Tejeda
+  - Annie Cao
+  - Nathan Pao
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 28A75
+  - 28A78
+  - 49Q15
+sources:
+- title: Formalizing geometric measure theory
+  id: https://github.com/uw-math-ai/FormalizingGMT
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: uw-math-ai/FormalizingGMT
+  id: https://github.com/uw-math-ai/FormalizingGMT
+  relationship: adapts
+  note: 'Source revision recorded on import: 0acca38a91c4121b813f8e0b6ff719a4590bf126.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: mattila_14_10
+  - declaration: mattila_14_11
+  - declaration: MeasureTheory.Measure.weaklyConverges_iff_compactOpenBounds
+  - declaration: MeasureTheory.exists_vaguelyConvergent_subseq_of_compact_bounded
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

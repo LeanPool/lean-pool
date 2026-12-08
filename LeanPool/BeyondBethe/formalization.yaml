@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Beyond the Bethe approximation of the permanent
+  description: Constructs a deterministic polynomial-time approximation algorithm
+    for the permanent of every nonnegative rational matrix, with exponential base
+    strictly smaller than the square root of two. The development includes stable-polynomial
+    inequalities, rational convex optimization, finite-precision arithmetic, and a
+    Turing-machine complexity proof.
+  authors:
+  - Nima Anari
+  - Samuel Schlesinger
+  - Bolton Bailey
+  - Christian Reitwiessner
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68W25
+  - 15A15
+sources:
+- title: Beyond the Bethe approximation of the permanent
+  id: https://github.com/nimaanari/formalization-beyond-bethe
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: nimaanari/formalization-beyond-bethe
+  id: https://github.com/nimaanari/formalization-beyond-bethe
+  relationship: adapts
+  note: 'Source revision recorded on import: 325cda6d2118870f7f121a9a986b7ea9ffdd7a26.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BeyondBethe.theoremOne
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

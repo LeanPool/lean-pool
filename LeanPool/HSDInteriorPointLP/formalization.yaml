@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Homogeneous self-dual interior-point method for linear programming
+  description: Formalizes a homogeneous self-dual interior-point method for linear
+    programming, including primal-dual data, Newton block solvability from full row
+    rank, fixed Ye-Todd-Mizuno predictor/corrector local estimates, contraction bounds,
+    and logarithmic stopping certificates for generated iterates.
+  authors:
+  - Makoto Yamashita
+  license: MIT
+classification:
+  msc2020:
+  - 90C05
+  - 90C51
+sources:
+- title: An O(√nL)-iteration homogeneous and self-dual linear programming algorithm
+  id: https://doi.org/10.1287/moor.19.1.53
+  relationship: formalizes
+  authors:
+  - Yinyu Ye
+  - Michael J. Todd
+  - Shinji Mizuno
+related_formalizations:
+- name: makoto-yamashita/proof-on-a-homogeneous-self-dual-interior-point-method-for-linear-programming
+  id: https://github.com/makoto-yamashita/proof-on-a-homogeneous-self-dual-interior-point-method-for-linear-programming
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HSDInteriorPointLP.YTM_fixed_local_theory_from_paper
+  - declaration: HSDInteriorPointLP.HSDGeneratedAlgorithm.gap_stop_even_at_logPairBound
+  - declaration: HSDInteriorPointLP.HSDGeneratedAlgorithm.mu_stop_even_at_logPairBound
+  - declaration: HSDInteriorPointLP.HLP_newton_block_system_solvable_from_full_row_rank
+  - declaration: HSDInteriorPointLP.YTM_contraction_power_le_exp
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

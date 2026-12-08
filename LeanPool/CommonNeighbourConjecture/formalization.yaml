@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Common-neighbour counterexamples for Saxl graphs
+  description: Proves that for every base size B at least two and every prescribed
+    degree bound, there is a finite faithful primitive permutation group of at least
+    that degree and exact base size B whose generalized Saxl graph contains two nonadjacent
+    vertices with no common neighbor. The supporting library constructs an explicit
+    infinite family from binary deleted permutation modules over finite fields and
+    proves the required base-size, irreducibility, primitivity, and graph-theoretic
+    properties.
+  authors:
+  - Aluna Rizzoli
+  - Adam R. Thomas
+  license: MIT
+classification:
+  msc2020:
+  - 20B15
+  - 05C25
+sources:
+- title: Common neighbour conjectures for Saxl graphs fail at every base size
+  id: https://doi.org/10.5281/zenodo.22231393
+  relationship: formalizes
+  authors:
+  - Aluna Rizzoli
+  - Adam R. Thomas
+related_formalizations:
+- name: alunik/common-neighbour-conjecture
+  id: https://github.com/alunik/common-neighbour-conjecture
+  relationship: adapts
+  note: 'Source revision recorded on import: b2c0a8f95aa4dca76a034a0e769a8c8249f38ae2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SaxlCounterexamples.MainTheorems.mainTheorem
+  - declaration: SaxlCounterexamples.EveryBase.hq_coreFamily
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

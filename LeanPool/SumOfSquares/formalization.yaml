@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Degree- and size-bounded sum-of-squares proofs
+  description: Develops a calculus of sum-of-squares proofs over real multivariate
+    polynomials, with degree, width, and size bounds and exact and approximate soundness
+    for pseudo-expectations. Includes applications to polynomial inequalities, real
+    algebra, analysis of Boolean functions, and probability.
+  authors:
+  - Rares Buhai
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 14P10
+  - 90C22
+  - 12D15
+sources:
+- title: 'Sum of Squares in Lean: A Reference'
+  relationship: formalizes
+  id: https://github.com/raresbuhai/sos-lean/blob/13b34721bc0969efa46f814a7f72c2f7605da988/docs/reference.pdf
+  note: The manuscript is hosted in the upstream repository.
+related_formalizations:
+- name: raresbuhai/sos-lean
+  id: https://github.com/raresbuhai/sos-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 13b34721bc0969efa46f814a7f72c2f7605da988.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SoS.Derives.neg_le_apply
+  - declaration: SoS.exists_ne_zero_isSumSq_mul_self_mul
+  - declaration: SoS.Derives.putinar
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Convex geometry and the Erdős–Ginzburg–Ziv problem
+  description: For every fixed positive dimension d, the Erdős–Ginzburg–Ziv constant
+    of (ZMod p)^d equals p times its hollow-family constant plus o(p) as p tends to
+    infinity through primes. Includes the convex-flag Helly and centerpoint theorems,
+    flag decomposition, balanced combinations, relative expansion, and the polynomial
+    hollow-family bound.
+  authors:
+  - Dmitrii Zakharov
+  license: MIT
+classification:
+  msc2020:
+  - 11B30
+  - 11H06
+sources:
+- title: Convex geometry and the Erdős–Ginzburg–Ziv problem
+  id: https://doi.org/10.19086/da.165216
+  relationship: formalizes
+related_formalizations:
+- name: zakharov2k/egz-formal-proof
+  id: https://github.com/zakharov2k/egz-formal-proof
+  relationship: adapts
+  note: 'Source revision recorded on import: 7c82267c43a51dd5cb3e440412780ff82aff7500.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EGZ.theorem_1_2
+  - declaration: EGZ.main_upper_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

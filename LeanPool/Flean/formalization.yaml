@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Flean: Floating-Point Numbers in Lean'
+  description: Formalizes a configurable model of floating-point numbers in Lean 4,
+    including normal and subnormal representations, conversions between rationals
+    and floats, round-trip correctness, and rounding error bounds.
+  authors:
+  - Joseph McKinsey
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 65G50
+  - 65G30
+  - 68V20
+sources:
+- title: 'Flean: Floating-Point Numbers in Lean'
+  id: https://doi.org/10.1109/IEEESTD.2019.8766229
+  relationship: formalizes
+related_formalizations:
+- name: josephmckinsey/flean
+  id: https://github.com/josephmckinsey/flean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Flean.Float
+  - declaration: toFloat
+  - declaration: toRat
+  - declaration: to_float_to_rat
+  - declaration: roundf_close
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

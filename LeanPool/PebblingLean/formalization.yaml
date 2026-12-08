@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Optimal Pebbling Number of the Hypercube
+  description: Formalizes that the optimal pebbling number of the n-dimensional hypercube
+    Q_n is Theta((4/3)^n).  Builds a weight-function lower bound of (4/3)^n and a
+    probabilistic recursive upper bound C * (4/3)^n with an explicit constant, combining
+    them into a two-sided big-Theta witness.
+  authors:
+  - Lior Pachter
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C57
+sources:
+- title: Optimal pebbling number of the hypercube
+  id: https://github.com/pachterlab/P_2026_2
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: pachterlab/P_2026_2
+  id: https://github.com/pachterlab/P_2026_2
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PebblingLean.Hypercube.Paper.optimalPebblingNumber_theta
+  - declaration: PebblingLean.Hypercube.Paper.lower_bound
+  - declaration: PebblingLean.Hypercube.Paper.upper_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Dilatations of categories and commutative rings
+  description: Constructs categorical dilatations from sieves of permitted numerators
+    and denominator morphisms, and proves their universal property for Sigma-regular
+    functors satisfying the sieve containment condition. Develops restriction and
+    union of centers, dual codilatations, and ordinary localization as a special case.
+    The composition isomorphism retains the explicit Sigma-regularity hypothesis left
+    open in the original paper. For commutative rings, an exponent-profile center
+    recovers the ring dilatation; the naive single-index comparison is refuted over
+    Z[X]. A finite category example refutes a general intermediate-category characterization.
+    Independent ring modules provide fraction arithmetic, a universal property, reindexing,
+    and the unique isomorphism for two-stage dilatations.
+  authors:
+  - Arnaud Mayeux
+  - Jujian Zhang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 18A30
+  - 13B30
+sources:
+- title: Dilatations of categories, via their Lean formalization
+  id: https://arxiv.org/abs/2608.09305
+  relationship: formalizes
+  authors:
+  - Arnaud Mayeux
+related_formalizations:
+- name: rndmx/DilCat
+  id: https://github.com/rndmx/DilCat
+  relationship: adapts
+  note: 'Source revision recorded on import: 604559654c948566675da3f7709b8ad3126bd487.'
+- id: https://github.com/ProjConstruction/Proj/tree/6bfe4ef61d50c20cb3b91f4ef58649c9490b594f
+  relationship: builds-on
+  note: The imported development incorporates the ring construction of Arnaud Mayeux
+    and Jujian Zhang. Their account is arXiv:2606.01438.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CategoryTheory.Dilatations.Dila_universal_property
+  - declaration: CategoryTheory.Dilatations.Iso315
+  - declaration: CategoryTheory.Dilatations.Iso318
+  - declaration: CategoryTheory.Dilatations.Prop51.Iso51
+  - declaration: CategoryTheory.Dilatations.NaiveCenterCounterexample.no_C_compatible_equiv
+  - declaration: CategoryTheory.Dilatations.Fact52.no_realizing_center
+  - declaration: CategoryTheory.Dilatations.iteratedDilatationEquiv_existsUnique
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs. Mayeux's
+    paper discloses Claude assistance under the author's direction; it does not quantify
+    the share of generated proofs. The development incorporates Mayeux and Zhang's
+    earlier ring formalization. This port includes substantial AI proof repair, optimization,
+    and documentation.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

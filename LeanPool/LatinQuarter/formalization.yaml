@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The smallest critical set in a Latin square
+  description: Proves that every partial Latin square of order n with fewer than floor(n²/4)
+    filled cells has an even number of completions. Consequently every defining set
+    has at least floor(n²/4) entries, and the two corner triangles in the cyclic square
+    attain this bound as a critical set. Includes general results on matrix minors,
+    square-zero ideals, and square-free polynomial coefficients.
+  authors:
+  - Richard Bean
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05B15
+sources:
+- title: The smallest critical set in a Latin square
+  id: https://arxiv.org/abs/2610.18199
+  relationship: formalizes
+related_formalizations:
+- name: RichardBean/latin-quarter-lean
+  id: https://github.com/RichardBean/latin-quarter-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 9997439dee62e1ede0aa995ddb7160dbceeff7b7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LatinQuarter.Textbook.completions_even
+  - declaration: LatinQuarter.Textbook.scs_eq_quarter
+  - declaration: LatinQuarter.defining_set_lower_bound
+  - declaration: LatinQuarter.cornerSet_isCritical
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

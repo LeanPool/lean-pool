@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Pólya's enumeration theorem
+  description: Formalizes Pólya's enumeration theorem counting orbits of colorings
+    under a group action.
+  authors:
+  - Luka Opravš
+  license: MIT
+classification:
+  msc2020:
+  - 05A15
+  - 20B30
+sources:
+- title: Pólya's enumeration theorem
+  id: https://github.com/Luka-O/polya-enumeration-theorem
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Luka-O/polya-enumeration-theorem
+  id: https://github.com/Luka-O/polya-enumeration-theorem
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.PolyaEnumerationTheorem.polya_theorem
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

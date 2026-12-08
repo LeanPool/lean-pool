@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A machine-checked bound of 0.6934 for Besicovitch's 1/2-problem
+  description: Proves the planar Besicovitch threshold is at most 6934/10000, improving
+    the published 7/10 record. The development formalizes the finite six-point reduction,
+    thirty rational Gram certificates, the endpoint isolation argument, and Besicovitch's
+    classical lower-bound example.
+  authors:
+  - Yongxi Lin
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 28A75
+  - 28A78
+  - 49Q15
+  - 68V20
+  - 90C05
+sources:
+- title: The bound sigma_1(R^2) <= 6934/10000 for Besicovitch's 1/2-problem
+  id: https://github.com/CoolRmal/Besicovitchs-1-2
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: CoolRmal/Besicovitchs-1-2
+  id: https://github.com/CoolRmal/Besicovitchs-1-2
+  relationship: adapts
+  note: 'Source revision recorded on import: 17c9597b2a901bf386d5bb8382d0a74d2069f25b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.Besicovitch.sigmaOne_plane_le_barS
+  - declaration: LeanPool.Besicovitch.forcesOneRectifiability_plane_of_barS_lt
+  - declaration: LeanPool.Besicovitch.Example.one_half_le_sigmaOne_plane
+  - declaration: LeanPool.Besicovitch.weightedPairScore_le_of_separated
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

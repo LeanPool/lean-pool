@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Bollobás–Nikiforov conjecture
+  description: 'Proves the Bollobás–Nikiforov conjecture (2007): every finite noncomplete
+    simple graph G on at least two vertices satisfies λ₁(G)² + λ₂(G)² ≤ 2 (1 - 1/ω(G))
+    |E(G)|, where λ₁ ≥ λ₂ are the two largest adjacency eigenvalues and ω(G) is the
+    clique number. The inequality is derived from a weighted spectral inequality for
+    symmetric entrywise nonnegative matrices supported on the edges of G, which in
+    turn rests on a complete positivity theorem for planar Gram matrices and a rank-two
+    Gram inequality. The rank-two Gram inequality also identifies the conic parameter
+    of Coutinho, Spier and Zhang with the clique number. The supporting library develops
+    the completely positive cone and its closedness, the Motzkin–Straus inequality
+    in completely positive form, total nonnegativity of truncated-square and convex
+    kernels via Cauchy–Binet, weighted Laplacian updates, Schur complements, Perron
+    eigenvectors, the Schur product theorem and Cauchy interlacing over Mathlib.'
+  authors:
+  - Gabriel Coutinho
+  - Yinchen Liu
+  - Thomás Jung Spier
+  - Quanyu Tang
+  - Shengtong Zhang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C50
+  - 15B48
+  - 05C35
+  - 15A18
+sources:
+- title: The Bollobás–Nikiforov inequality for nonnegative edge weights
+  id: https://github.com/ShengtongZhang-alt/BN
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: ShengtongZhang-alt/BN
+  id: https://github.com/ShengtongZhang-alt/BN
+  relationship: adapts
+  note: 'Source revision recorded on import: edb5259dfd055ea31b4c46ac9ea4d33a758c2b99.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BollobasNikiforov.lambda1_sq_add_lambda2_sq_le
+  - declaration: BollobasNikiforov.weighted
+  - declaration: BollobasNikiforov.matrix_theorem
+  - declaration: BollobasNikiforov.gram_le
+  - declaration: BollobasNikiforov.chiVec3_eq_cliqueNum
+  - declaration: BollobasNikiforov.motzkinStraus
+  - declaration: BollobasNikiforov.posSemidef_hadamard
+  - declaration: BollobasNikiforov.isClosed_isCompletelyPositive
+  - declaration: BollobasNikiforov.IsTotallyNonneg.mul
+  - declaration: BollobasNikiforov.exists_nonneg_eigenvector_lambdaMax
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Cutoff for fast diffusion and porous medium equations
+  description: Proves high-dimensional cutoff in quadratic Wasserstein distance, relative
+    entropy and Fisher information for the explicit Barenblatt flow started from a
+    point, using exact radial beta integrals, moments and transport formulas. The
+    development also describes heavy tails and the Gaussian diffusion limit. All six
+    cutoff results extend the paper's late-time limits to every ε > 0.
+  authors:
+  - Djalil Chafaï
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35K55
+  - 35B40
+  - 49Q22
+  - 60J60
+sources:
+- title: On the cutoff phenomenon for fast diffusion and porous medium equations
+  id: https://arxiv.org/abs/2503.11770v2
+  relationship: formalizes
+related_formalizations:
+- name: djalilchafai/cutoff-fastdiff
+  id: https://github.com/djalilchafai/cutoff-fastdiff
+  relationship: adapts
+  note: 'Source revision recorded on import: 6621bf2a7779c7fb7cbda04bb7c860d853c5c516.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Cutfast.cutoff_wassersteinSq
+  - declaration: Cutfast.cutoff_relEntropy
+  - declaration: Cutfast.cutoff_fisherInfo
+  - declaration: Cutfast.cutoff_fixedExponent_wassersteinSq
+  - declaration: Cutfast.cutoff_fixedExponent_relEntropy
+  - declaration: Cutfast.cutoff_fixedExponent_fisherInfo
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

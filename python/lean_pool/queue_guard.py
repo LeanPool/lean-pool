@@ -35,7 +35,11 @@ def separation_errors(paths: list[str], *, legacy: bool = False) -> list[str]:
         if is_content(path)
         or (legacy and path in {"LeanPool.lean", "LeanPool/projects.yml"})
     ]
-    other = set(paths) - set(content)
+    other = {
+        path
+        for path in set(paths) - set(content)
+        if not re.fullmatch(r"LeanPool/[^/]+/formalization\.yaml", path)
+    }
     if content and other - BUMP_METADATA:
         return sorted(other - BUMP_METADATA)
     return []

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Complete-law identification of a quartic thermal network
+  description: Identification in the finite stationary Gibbs-started quartic diffusion
+    model with independent initial noise, positive quartic strengths and temperatures,
+    and symmetric quadratic matrices. Equality of the calibrated unweighted scalar
+    laws on a nonnegative interval of positive length is equivalent to equality of
+    dimension and temperature and one common relabeling of strengths, matrix and field.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60H10
+  - 62M05
+sources:
+- title: Exact identification and weak-nonlinearity limits of a thermal network coordinate
+  id: https://github.com/VanGogh7777/c173-lean/tree/bea8a3daae28c0f1068848636218dcfa651613de
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: VanGogh7777/c173-lean
+  id: https://github.com/VanGogh7777/c173-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: bea8a3daae28c0f1068848636218dcfa651613de.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C173.complete_law_identification
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Wigner Semicircle Distribution
+  description: Defines the real Wigner semicircle distribution, its normalized density,
+    affine transformations, and finite-moment integrability.
+  authors:
+  - FredRaj3
+  license: MIT
+classification:
+  msc2020:
+  - 60B20
+  - 60E05
+sources:
+- title: Wigner Semicircle Distribution
+  id: https://www.math.ucsd.edu/~tkemp/247A.Notes.pdf
+  relationship: formalizes
+related_formalizations:
+- name: FredRaj3/SemicircleLaw
+  id: https://github.com/FredRaj3/SemicircleLaw
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.SemicircleLaw.integral_semicirclePDFReal_eq_one
+  - declaration: LeanPool.SemicircleLaw.semicirclePDFReal
+  - declaration: LeanPool.SemicircleLaw.semicirclePDF
+  - declaration: LeanPool.SemicircleLaw.semicircleReal
+  - declaration: LeanPool.SemicircleLaw.semicircleReal_map_add_const
+  - declaration: LeanPool.SemicircleLaw.semicircleReal_map_const_mul
+  - declaration: LeanPool.SemicircleLaw.memLp_id_semicircleReal
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

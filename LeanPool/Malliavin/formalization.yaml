@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Malliavin calculus and the Clark–Ocone representation
+  description: Constructs the Malliavin derivative, Gaussian integration by parts,
+    closability, Wiener chaos, Brownian Itô integration and martingale representation.
+    The Clark–Ocone endpoint uses a generating pre-Brownian process with continuous
+    linear coordinates on a separable real Gaussian Banach space, its natural filtration,
+    and pairs in the closed Malliavin graph; the conditional-expectation sections
+    agree almost everywhere at positive times.
+  authors:
+  - Ezzeri Esa
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60H07
+  - 60H05
+sources:
+- title: Malliavin calculus and the Clark–Ocone representation
+  id: https://github.com/savarin/lean-malliavin
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: savarin/lean-malliavin
+  id: https://github.com/savarin/lean-malliavin
+  relationship: adapts
+  note: 'Source revision recorded on import: a1a6ccc6eedbdf15fc3aebf9146d1fddfa0c8272.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PalomarClarkOcone.generated_clark_ocone
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
