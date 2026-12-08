@@ -193,6 +193,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
                                      https://github.com/chenson2018/finite-integral-ra
   LeanPool/FiniteRamsey              https://github.com/Egly443/lean-ramsey
   LeanPool/FiniteRingFermionSupport  https://github.com/VanGogh7777/c174-lean
+  LeanPool/FiniteStateNormality      https://github.com/xiangyazi24/finite-state-randomness-public
   LeanPool/FiniteStrictKMSLocality   https://github.com/VanGogh7777/c113-lean
   LeanPool/FiveEighthsTheorem        https://github.com/ldct/lean-monorepo
   LeanPool/FixedTargetFourierLimits  https://github.com/VanGogh7777/c153-lean
@@ -412,6 +413,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/RupertMinimality          https://github.com/tom7/noperts
   LeanPool/SNumbers                  https://github.com/mario-ullrich/lean-snumbers
   LeanPool/Sabidussi                 https://github.com/gexahedron/sabidussi-lean
+  LeanPool/SandierSerfaty            https://github.com/scottnarmstrong/TriangularMinimality
   LeanPool/SardMoreira               https://github.com/urkud/SardMoreira
   LeanPool/Schoenflies               https://github.com/alonamaloh/schoenflies-lean
   LeanPool/ScottMeasurement          https://github.com/catskillsresearch/scott1964
@@ -509,6 +511,7 @@ MIT permission notice that follows them.
   LeanPool/CoboundaryK3              https://github.com/dicipler-pixel/coboundary-k3-lean
   LeanPool/Collatz                   https://github.com/visvirial/collatz-conjecture-lean
   LeanPool/CommonNeighbourConjecture https://github.com/alunik/common-neighbour-conjecture
+  LeanPool/ComplexityBarriers        https://github.com/chainsyncstore/lean4-complexity-adjudicator
   LeanPool/ConwaySoifer              https://github.com/AnanasClassic/conway-soifer-n3-lean
   LeanPool/CutAndProject             https://github.com/dkunert/cut-and-project
       Copyright (c) 2026 Dirk Kunert
