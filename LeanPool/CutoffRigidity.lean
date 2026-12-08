@@ -12,6 +12,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.FormContraction
 public import LeanPool.CutoffRigidity.Friedrichs.ChartEnergy
 public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientLimit
 public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakGradient
+public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakEquation
 public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
@@ -65,7 +66,9 @@ Main declarations: `CutoffRigidity.normalized_convexInteraction_theorem`,
   `CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn`,
   `CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le`,
   `CutoffRigidity.Riemann.Diff.exists_gradient_limit`,
-  `CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient`
+  `CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient`,
+  `CutoffRigidity.Riemann.Diff.chart_weak_equation`,
+  `CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict`
 Tags: curvature, spectral-gap, gaussian-factorization, gibbs-measures
 MSC: 60J60, 47D07, 53C21
 -/

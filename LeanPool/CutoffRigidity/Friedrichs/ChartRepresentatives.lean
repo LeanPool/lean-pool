@@ -24,6 +24,42 @@ namespace CutoffRigidity.Riemann.Diff
 
 open CutCur
 
+/-- On a compact subset of a region with continuous positive density, the original
+measure is dominated by a finite multiple of the measure with that density. -/
+theorem restrict_le_smul_withDensity_of_continuousOn {X : Type*} [TopologicalSpace X]
+    [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X] (measure : Measure X)
+    {K U : Set X} {density : X → ℝ} (hK : IsCompact K) (hKU : K ⊆ U)
+    (hcontinuous : ContinuousOn density U) (hpositive : ∀ z ∈ U, 0 < density z) :
+    ∃ scale : ℝ≥0∞, scale ≠ ⊤ ∧
+      measure.restrict K ≤ scale • (measure.restrict U).withDensity (ENNReal.ofReal ∘ density) := by
+  rcases K.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨1, ENNReal.one_ne_top, by simp only [Measure.restrict_empty, one_smul]; exact bot_le⟩
+  obtain ⟨z, hz, hmin⟩ := hK.exists_isMinOn hne (hcontinuous.mono hKU)
+  let lower := ENNReal.ofReal (density z)
+  have hlower : lower ≠ 0 := (ENNReal.ofReal_pos.mpr (hpositive z (hKU hz))).ne'
+  have htop : lower ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hKmeasurable := hK.isClosed.measurableSet
+  refine ⟨lower⁻¹, ENNReal.inv_ne_top.mpr hlower, ?_⟩
+  have hcompare : lower • measure.restrict K ≤
+      (measure.restrict U).withDensity (ENNReal.ofReal ∘ density) := by
+    rw [← withDensity_const]
+    calc
+      _ ≤ (measure.restrict K).withDensity (ENNReal.ofReal ∘ density) := by
+        apply withDensity_mono
+        filter_upwards [ae_restrict_mem hKmeasurable] with y hy
+        exact ENNReal.ofReal_le_ofReal (hmin hy)
+      _ = ((measure.restrict U).withDensity (ENNReal.ofReal ∘ density)).restrict K := by
+        rw [restrict_withDensity hKmeasurable, Measure.restrict_restrict hKmeasurable,
+          inter_eq_left.mpr hKU]
+      _ ≤ _ := Measure.restrict_le_self
+  rw [Measure.le_iff]
+  intro A hA
+  have hvalue := Measure.le_iff.mp hcompare A hA
+  simp only [smul_apply, smul_eq_mul] at hvalue ⊢
+  calc
+    _ = lower⁻¹ * (lower * (measure.restrict K) A) := (ENNReal.inv_mul_cancel_left hlower htop).symm
+    _ ≤ _ := mul_le_mul_right hvalue _
+
 variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
   {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
@@ -31,45 +67,6 @@ variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
   [MeasurableSpace M] [BorelSpace M]
   {V : M → ℝ} {μ : Measure M}
-
-omit [MeasurableSpace M] [BorelSpace M] in
-private theorem chart_target_measure_le (hV : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, ℝ) ∞ V) (center : M)
-    {K : Set F} (hK : IsCompact K) (hKt : K ⊆ (chartAt F center).target) :
-    ∃ scale : ℝ≥0∞, scale ≠ ⊤ ∧
-      volume.restrict K ≤ scale •
-        ((volume.restrict (chartAt F center).target).withDensity
-          fun z ↦ ENNReal.ofReal (weightedChartDensity F V center z)) := by
-  rcases K.eq_empty_or_nonempty with rfl | hne
-  · exact ⟨1, ENNReal.one_ne_top, by simp only [Measure.restrict_empty, one_smul]; exact bot_le⟩
-  obtain ⟨z, hz, hmin⟩ := hK.exists_isMinOn hne
-    ((continuousOn_weightedChartDensity F hV.continuous center).mono hKt)
-  let lower := ENNReal.ofReal (weightedChartDensity F V center z)
-  have hlower : lower ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (weightedChartDensity_pos F V center (hKt hz))).ne'
-  have htop : lower ≠ ⊤ := ENNReal.ofReal_ne_top
-  refine ⟨lower⁻¹, ENNReal.inv_ne_top.mpr hlower, ?_⟩
-  have hcompare : lower • volume.restrict K ≤
-      (volume.restrict (chartAt F center).target).withDensity
-        (fun y ↦ ENNReal.ofReal (weightedChartDensity F V center y)) := by
-    rw [← withDensity_const]
-    let density := fun y ↦ ENNReal.ofReal (weightedChartDensity F V center y)
-    calc
-      _ ≤ (volume.restrict K).withDensity density := by
-        refine withDensity_mono ?_
-        filter_upwards [ae_restrict_mem hK.isClosed.measurableSet] with y hy
-        exact ENNReal.ofReal_le_ofReal (hmin hy)
-      _ = (((volume.restrict (chartAt F center).target).withDensity density).restrict K) := by
-        rw [restrict_withDensity hK.isClosed.measurableSet,
-          Measure.restrict_restrict hK.isClosed.measurableSet, inter_eq_left.mpr hKt]
-      _ ≤ _ := Measure.restrict_le_self
-  rw [Measure.le_iff]
-  intro s _
-  have hvalue := Measure.le_iff.mp hcompare s
-  specialize hvalue ‹MeasurableSet s›
-  simp only [smul_apply, smul_eq_mul] at hvalue ⊢
-  calc
-    _ = lower⁻¹ * (lower * (volume.restrict K) s) := (ENNReal.inv_mul_cancel_left hlower htop).symm
-    _ ≤ _ := mul_le_mul_right hvalue _
 
 /-- A function in weighted manifold `Lᵖ` remains in Lebesgue `Lᵖ` on every compact subset
 of a chart target after composition with the inverse chart. -/
@@ -96,7 +93,9 @@ theorem memLp_inverse_chart (hV : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, ℝ) ∞ V)
     rw [Measure.map_congr hidentity, Measure.map_id]
   have htransported : MemLp (f ∘ chart.symm) p transported := by
     exact (hinverseMap.symm ▸ hf.restrict chart.source).comp_of_map hinverse
-  obtain ⟨scale, hfinite, hle⟩ := chart_target_measure_le F hV center hK hKt
+  obtain ⟨scale, hfinite, hle⟩ := restrict_le_smul_withDensity_of_continuousOn volume hK hKt
+    (continuousOn_weightedChartDensity F hV.continuous center)
+    (fun _ hz ↦ weightedChartDensity_pos F V center hz)
   exact MemLp.of_measure_le_smul hfinite (hmap.symm ▸ hle) htransported
 
 /-- An `L²` function gives locally square-integrable forcing in each preferred chart. -/
