@@ -45,6 +45,8 @@ summary: >-
   approximations whose coordinate gradients converge in this chart L² space.
   The limit is a weak gradient in the chart, as witnessed by integration by
   parts against each smooth test supported compactly in the chart target.
+  The same gradient represents the closed-form energy pairing in coordinates,
+  transferring the weak elliptic equation to every preferred chart.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -104,6 +106,7 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
 - CutoffRigidity.Riemann.Diff.exists_gradient_limit
 - CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+- CutoffRigidity.Riemann.Diff.chart_weak_equation
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -321,6 +324,15 @@ main_results:
     Combines exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean with
     weak_gradient_identity_of_limit in CutoffRigidity/Riemann/DiffChart4.lean
     at the pinned revision.
+- declaration: CutoffRigidity.Riemann.Diff.chart_weak_equation
+  informal: >-
+    The weak elliptic equation of the closed Friedrichs form becomes a
+    divergence-form equation on each preferred chart. Its principal coefficient
+    is the density-weighted inverse metric, and its coordinate gradient also
+    satisfies the weak integration-by-parts identity.
+  source_ref: >-
+    chart_weak_equation and Q_chart_weak in CutoffRigidity/Riemann/DiffChart5.lean
+    at the pinned revision, and energy_pairing_of_limit in DiffChart3.lean.
 tags:
 - curvature
 - spectral-gap
