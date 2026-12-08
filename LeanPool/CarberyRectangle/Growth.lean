@@ -9,9 +9,10 @@ Authors: Vjekoslav Kovač
 module
 
 public import LeanPool.CarberyRectangle.Schedule
-public import LeanPool.CarberyRectangle.Extrema
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 /-! The number of assigned fields gives a bound for three iterated
 logarithms. Bracketing uses the first level whose guaranteed density is
@@ -22,12 +23,12 @@ namespace Carbery
 open Real
 
 /-- Order of the final field in the construction for parameter `s`. -/
-def fieldOrder (s : ℕ) : ℕ := 3 ^ (2 ^ Schedule.before s (3 ^ s))
+def fieldOrder (s : ℕ) : ℕ := Schedule.fieldOrder s (3 ^ s)
 
-theorem fieldOrder_pos (s : ℕ) : 0 < fieldOrder s := by unfold fieldOrder; positivity
+theorem fieldOrder_pos (s : ℕ) : 0 < fieldOrder s := Nat.pow_pos (by decide)
 
-theorem index_lt_fieldOrder {s : ℕ} (hs : 0 < s) : s < fieldOrder s :=
-  (Schedule.s_le_height s hs).trans_lt <|
+theorem index_lt_fieldOrder (s : ℕ) : s < fieldOrder s :=
+  (Schedule.s_le_height s).trans_lt <|
     ((Schedule.before s (3 ^ s)).lt_two_pow_self).trans
       (Nat.lt_pow_self (by decide : 1 < 3))
 
@@ -112,7 +113,7 @@ theorem bracket {α : ℝ} (ha : 0 < α) (hsmall : α < smallDensity) :
   have hex : ∃ j, p j := by
     refine ⟨k, ?_⟩
     have hq : (k : ℝ) < fieldOrder (k + 1) := by
-      exact_mod_cast (Nat.lt_succ_self k).trans (index_lt_fieldOrder (Nat.succ_pos _))
+      exact_mod_cast (Nat.lt_succ_self k).trans (index_lt_fieldOrder (k + 1))
     have hqr : (0 : ℝ) < fieldOrder (k + 1) := by exact_mod_cast fieldOrder_pos _
     exact (div_lt_iff₀ (by positivity)).2 <| by
       have h := (div_lt_iff₀ ha).1

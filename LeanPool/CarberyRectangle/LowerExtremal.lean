@@ -10,6 +10,7 @@ module
 
 public import LeanPool.CarberyRectangle.Extrema
 public import LeanPool.CarberyRectangle.OverlapSecond
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! # Lower bound over all Lebesgue-measurable sets
 

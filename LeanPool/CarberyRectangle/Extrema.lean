@@ -11,7 +11,6 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Tactic.Linarith
 
 /-! The quantities in the introduction. Null-measurability for volume means

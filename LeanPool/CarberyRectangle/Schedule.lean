@@ -38,6 +38,9 @@ def start (s : ℕ) := Nat.clog 2 (2 * s)
 /-- The field height after the rounds strictly preceding the given round. -/
 def before (s r : ℕ) := start s + (3 ^ r - 1)
 
+/-- The order of the ambient field after `R` rounds with blocks of length `s`. -/
+abbrev fieldOrder (s R : ℕ) : ℕ := 3 ^ (2 ^ before s R)
+
 theorem before_succ (s r : ℕ) :
     before s (r + 1) = before s r + 2 * 3 ^ r := by
   have hp := Nat.pow_pos (by decide : 0 < 3) (n := r)
@@ -100,7 +103,7 @@ theorem height_le (s R : ℕ) : before s R ≤ 2 * s + 3 ^ R := by
   unfold before
   omega
 
-theorem s_le_height (s : ℕ) (_hs : 0 < s) : s ≤ before s (3 ^ s) := by
+theorem s_le_height (s : ℕ) : s ≤ before s (3 ^ s) := by
   have h : s < 3 ^ s :=
     (Nat.lt_two_pow_self).trans_le (Nat.pow_le_pow_left (by decide : 2 ≤ 3) _)
   have h' : 3 ^ s < 3 ^ (3 ^ s) :=
@@ -132,7 +135,7 @@ def reserved {R} (s : ℕ) (i : Fin R) : Fin (2 ^ before s R) :=
   ⟨2 ^ before s i.val, degree_strict ((before_strict s) i.isLt)⟩
 
 /-- A coordinate in the last block of the field assigned to a label. -/
-noncomputable def top {R} (s : ℕ) (_hs : 0 < s) (l : Label R) (j : Fin s) :
+noncomputable def top {R} (s : ℕ) (l : Label R) (j : Fin s) :
     Fin (2 ^ before s R) :=
   ⟨2 ^ level s l - s + j.val, by
     have := s_le_degree s l
@@ -140,48 +143,49 @@ noncomputable def top {R} (s : ℕ) (_hs : 0 < s) (l : Label R) (j : Fin s) :
     have := j.isLt
     omega⟩
 
-theorem top_lt_end {R s} (hs : 0 < s) (l : Label R) (j : Fin s) :
-    (top s hs l j).val < 2 ^ level s l := by
+theorem top_lt_end {R s} (l : Label R) (j : Fin s) :
+    (top s l j).val < 2 ^ level s l := by
   have := s_le_degree s l
   have := j.isLt
   unfold top
   dsimp only
   omega
 
-theorem top_above {s k h : ℕ} (hs : 0 < s) (hh : 2 * s ≤ 2 ^ h) (hk : h < k) :
+theorem top_above {s k h : ℕ} (hh : 2 * s ≤ 2 ^ h) (hk : h < k) :
     2 ^ h < 2 ^ k - s := by
   have H := degree_strict.monotone (show h + 1 ≤ k by omega)
   change 2 ^ (h + 1) ≤ 2 ^ k at H
   rw [pow_succ] at H
+  have hpow : 0 < (2 : ℕ) ^ h := Nat.pow_pos (by decide)
   omega
 
-theorem top_after_before {R s} (hs : 0 < s) (l : Label R) :
+theorem top_after_before {R} (s : ℕ) (l : Label R) :
     2 ^ before s l.1.val < 2 ^ level s l - s :=
-  top_above hs (degree_before _ _) (before_lt_level s l)
+  top_above (degree_before _ _) (before_lt_level s l)
 
-theorem top_after_earlier {R s} (hs : 0 < s) {a b : Label R} (h : level s a < level s b) :
+theorem top_after_earlier {R s} {a b : Label R} (h : level s a < level s b) :
     2 ^ level s a < 2 ^ level s b - s :=
-  top_above hs ((degree_before s a.1.val).trans
+  top_above ((degree_before s a.1.val).trans
     (degree_strict.monotone (before_lt_level s a).le)) h
 
 theorem reserved_inj {R} (s : ℕ) : Function.Injective (@reserved R s) := by
   intro i j h
   exact Fin.ext ((before_strict s).injective (degree_strict.injective (congrArg Fin.val h)))
 
-theorem top_inj {R s} (hs : 0 < s) :
-    Function.Injective (fun p : Label R × Fin s ↦ top s hs p.1 p.2) := by
+theorem top_inj {R s} :
+    Function.Injective (fun p : Label R × Fin s ↦ top s p.1 p.2) := by
   rintro ⟨a, i⟩ ⟨b, j⟩ h
-  have eqv : (top s hs a i).val = (top s hs b j).val := congrArg Fin.val h
+  have eqv : (top s a i).val = (top s b j).val := congrArg Fin.val h
   have e : level s a = level s b := by
     rcases lt_trichotomy (level s a) (level s b) with hlt | he | hgt
-    · have hlow := top_lt_end hs a i
-      have hhigh := top_after_earlier hs hlt
+    · have hlow := top_lt_end a i
+      have hhigh := top_after_earlier hlt
       rw [eqv] at hlow
       change 2 ^ level s b - s + j.val < _ at hlow
       omega
     · exact he
-    · have hlow := top_lt_end hs b j
-      have hhigh := top_after_earlier hs hgt
+    · have hlow := top_lt_end b j
+      have hhigh := top_after_earlier hgt
       rw [← eqv] at hlow
       change 2 ^ level s a - s + i.val < _ at hlow
       omega
@@ -191,18 +195,18 @@ theorem top_inj {R s} (hs : 0 < s) :
   subst j
   rfl
 
-theorem reserved_ne_top {R s} (hs : 0 < s) (i : Fin R) (l : Label R) (j : Fin s) :
-    reserved s i ≠ top s hs l j := by
+theorem reserved_ne_top {R s} (i : Fin R) (l : Label R) (j : Fin s) :
+    reserved s i ≠ top s l j := by
   intro h
   have e := congrArg Fin.val h
   by_cases hi : i ≤ l.1
   · have hlow := degree_strict.monotone ((before_strict s).monotone (show i.val ≤ l.1.val from hi))
-    have hhigh := top_after_before hs l
+    have hhigh := top_after_before s l
     change 2 ^ before s i.val = 2 ^ level s l - s + j.val at e
     omega
   · have hlow := degree_strict.monotone ((level_le_after s l).trans
       ((before_strict s).monotone (show l.1.val + 1 ≤ i.val by exact lt_of_not_ge hi)))
-    have hhigh := top_lt_end hs l j
+    have hhigh := top_lt_end l j
     change 2 ^ before s i.val = _ at e
     omega
 
@@ -258,38 +262,38 @@ theorem word_injective {R} {a b : Label R} (h : ∀ i : Fin R, word a i.val = wo
 def marker {s : ℕ} (j : Fin s) : Digit := if j.val = 0 then 1 else 0
 
 /-- A cylinder fixes the tag and marker and excludes earlier matching markers. -/
-def Cyl {R} (s : ℕ) (hs : 0 < s) (l : Label R) (x : Word s R) : Prop :=
+def Cyl {R} (s : ℕ) (l : Label R) (x : Word s R) : Prop :=
   (∀ i : Fin R, i ≤ l.1 → x (reserved s i) = word l i.val) ∧
-  (∀ j, x (top s hs l j) = marker j) ∧
+  (∀ j, x (top s l j) = marker j) ∧
   (∀ a : Label R, a.1 < l.1 →
     (∀ i : Fin R, i ≤ a.1 → word l i.val = word a i.val) →
-    ¬ ∀ j, x (top s hs a j) = marker j)
+    ¬ ∀ j, x (top s a j) = marker j)
 
 /-- The words in the cylinder supported in the field assigned to the label. -/
-def X {R} (s : ℕ) (hs : 0 < s) (l : Label R) (x : Word s R) : Prop :=
-  Cyl s hs l x ∧ ∀ j, 2 ^ level s l ≤ j.val → x j = 0
+def X {R} (s : ℕ) (l : Label R) (x : Word s R) : Prop :=
+  Cyl s l x ∧ ∀ j, 2 ^ level s l ≤ j.val → x j = 0
 
-theorem cyl_disjoint {R s} {hs : 0 < s} {a b : Label R} {x : Word s R}
-    (ha : Cyl s hs a x) (hb : Cyl s hs b x) : a = b := by
+theorem cyl_disjoint {R s} {a b : Label R} {x : Word s R}
+    (ha : Cyl s a x) (hb : Cyl s b x) : a = b := by
   rcases lt_trichotomy a.1 b.1 with h | h | h
   · exact (hb.2.2 a h (fun i hi ↦ (hb.1 i (hi.trans h.le)).symm.trans (ha.1 i hi)) ha.2.1).elim
   · exact word_prefix_inj (fun i hi hj ↦ (ha.1 i hi).symm.trans (hb.1 i hj)) h
   · exact (ha.2.2 b h (fun i hi ↦ (ha.1 i (hi.trans h.le)).symm.trans (hb.1 i hi)) hb.2.1).elim
 
-theorem cyl_congr {R s} {hs : 0 < s} {a : Label R} {x y : Word s R}
-    (h : ∀ j, j.val < 2 ^ level s a → x j = y j) (hy : Cyl s hs a y) : Cyl s hs a x := by
+theorem cyl_congr {R s} {a : Label R} {x y : Word s R}
+    (h : ∀ j, j.val < 2 ^ level s a → x j = y j) (hy : Cyl s a y) : Cyl s a x := by
   refine ⟨fun i hi ↦ ?_, fun j ↦ ?_, fun b hba hw hbx ↦ ?_⟩
   · exact (h _ (degree_strict (((before_strict s).monotone (show i.val ≤ a.1.val from hi)).trans_lt
       (before_lt_level s a)))).trans (hy.1 i hi)
-  · exact (h _ (top_lt_end hs a j)).trans (hy.2.1 j)
+  · exact (h _ (top_lt_end a j)).trans (hy.2.1 j)
   · apply hy.2.2 b hba hw
     intro j
-    have hj := (top_lt_end hs b j).trans_le (degree_strict.monotone
+    have hj := (top_lt_end b j).trans_le (degree_strict.monotone
       ((level_le_later s hba).trans (before_lt_level s a).le))
     rw [← h _ hj]
     exact hbx j
 
-theorem X_reserved {R s} {hs : 0 < s} {a : Label R} {x : Word s R} (hx : X s hs a x) (i : Fin R) :
+theorem X_reserved {R s} {a : Label R} {x : Word s R} (hx : X s a x) (i : Fin R) :
     x (reserved s i) = word a i.val := by
   by_cases h : i ≤ a.1
   · exact hx.1.1 i h
@@ -298,7 +302,7 @@ theorem X_reserved {R s} {hs : 0 < s} {a : Label R} {x : Word s R} (hx : X s hs 
     rw [hx.2 _ (degree_strict.monotone he)]
     simp [word, Nat.not_lt_of_ge hi.le, Nat.ne_of_gt hi]
 
-theorem X_high {R s} {hs : 0 < s} {a : Label R} {x : Word s R} (hx : X s hs a x) :
+theorem X_high {R s} {a : Label R} {x : Word s R} (hx : X s a x) :
     ∀ i, 2 ^ level s a - s + 1 ≤ i.val → x i = 0 := by
   intro i hi
   by_cases hb : 2 ^ level s a ≤ i.val
@@ -306,20 +310,20 @@ theorem X_high {R s} {hs : 0 < s} {a : Label R} {x : Word s R} (hx : X s hs a x)
   · let j : Fin s := ⟨i.val - (2 ^ level s a - s), by
       have := s_le_degree s a
       omega⟩
-    have he : top s hs a j = i := by apply Fin.ext; dsimp [top, j]; omega
+    have he : top s a j = i := by apply Fin.ext; dsimp [top, j]; omega
     have hj : j.val ≠ 0 := by dsimp [j]; omega
     rw [← he, hx.1.2.1, marker, ite_eq_right hj]
 
-theorem X_one {R s} {hs : 0 < s} {a : Label R} {x : Word s R} (hx : X s hs a x) :
+theorem X_one {R s} (hs : 0 < s) {a : Label R} {x : Word s R} (hx : X s a x) :
     ∀ i, i.val = 2 ^ level s a - s → x i = 1 := by
   intro i hi
   let z : Fin s := ⟨0, hs⟩
-  have h : top s hs a z = i := by apply Fin.ext; simpa [top, z] using hi.symm
+  have h : top s a z = i := by apply Fin.ext; simpa [top, z] using hi.symm
   rw [← h, hx.1.2.1]
   rfl
 
-theorem X_parallel_tags {R s} {hs : 0 < s} {k a b : Label R} {x y z u : Word s R}
-    (hx : X s hs k x) (hy : X s hs k y) (hz : X s hs a z) (hu : X s hs b u)
+theorem X_parallel_tags {R s} {k a b : Label R} {x y z u : Word s R}
+    (hx : X s k x) (hy : X s k y) (hz : X s a z) (hu : X s b u)
     (he : x - y = z - u) : a = b := by
   apply word_injective
   intro i
@@ -328,8 +332,8 @@ theorem X_parallel_tags {R s} {hs : 0 < s} {k a b : Label R} {x y z u : Word s R
     sub_self] at ed
   exact sub_eq_zero.mp ed.symm
 
-theorem X_cylinder_disjoint {R s} {hs : 0 < s} {a b : Label R} {x y : Word s R}
-    (hx : X s hs a x) (hy : X s hs b y)
+theorem X_cylinder_disjoint {R s} {a b : Label R} {x y : Word s R}
+    (hx : X s a x) (hy : X s b y)
     (h : ∀ i, i.val < 2 ^ level s b → x i = y i) : a = b :=
   cyl_disjoint hx.1 (cyl_congr h hy.1)
 

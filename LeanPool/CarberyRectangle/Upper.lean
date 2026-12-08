@@ -11,6 +11,7 @@ module
 public import LeanPool.CarberyRectangle.Growth
 public import LeanPool.CarberyRectangle.Diagonal
 public import LeanPool.CarberyRectangle.Seed
+import Mathlib.Tactic.FieldSimp
 
 /-! Passing from the tower-grid seeds to open sets of every sufficiently small density. -/
 
@@ -31,8 +32,6 @@ theorem upper_open {α : ℝ} (ha : 0 < α) (hsmall : α < smallDensity) :
   have hq : 0 < q := by dsimp [q]; exact_mod_cast fieldOrder_pos s
   have hP : 0 < P := pow_pos (by norm_num) _
   obtain ⟨S, ho, hsub, hd, _, harea⟩ := schedule_seed s hs
-  have heq : ((3 : ℝ) ^ (2 ^ (Schedule.before s (3 ^ s)))) = q := by simp [q, fieldOrder]
-  rw [heq] at hd harea
   let a := (volume S).toReal
   have haa : α ≤ a := hbelow.trans hd
   have ha' : 0 < a := ha.trans_le haa

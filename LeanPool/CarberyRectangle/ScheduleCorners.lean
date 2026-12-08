@@ -21,12 +21,12 @@ namespace Carbery.Schedule
 noncomputable def selection (s R : ℕ) (hs : 0 < s) :
     GridSelection (before s R) s (Label R) where
   level := level s
-  X := X s hs
+  X := X s
   level_inj := level_inj s
   s_le := s_le_degree s
   level_le := level_le_ambient s
   high hx := X_high hx
-  one hx := X_one hx
+  one hx := X_one hs hx
   parallel_tags _ _ := X_parallel_tags
   cylinder_disjoint _ := X_cylinder_disjoint
 
