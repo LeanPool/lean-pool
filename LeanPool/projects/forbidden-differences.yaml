@@ -1,0 +1,92 @@
+slug: forbidden-differences
+title: Forbidden differences, intersectivity, and clique certificates
+summary: >-
+  Develops Ruzsa's intersectivity measure, including convergence of finite
+  extremal densities and realization by an infinite set. It proves exact
+  formulas for the prime and square-plus-one difference sets and uses
+  verified maximum-clique certificates for exact finite counts involving
+  shifted primes and squares.
+branch: additive number theory
+entry_module: LeanPool.ForbiddenDifferences
+authors:
+  - Google DeepMind
+source:
+  title: Notes and computations on forbidden differences
+  authors:
+    - Christian Dean
+    - Haley Havard
+    - Elizabeth Hawkins
+    - Patch Heard
+    - Andrew Lott
+    - Alex Rice
+  arxiv: '2508.03650v1'
+  url: https://arxiv.org/abs/2508.03650v1
+  github_repo: google-deepmind/formal-papers-2025
+  commit: 6ef2753ce1aa0af97ab518e696ca3cd9f6a75421
+  project_path: arxiv/2508.03650
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/579630-Project-announcements/near/647413073
+  announcement_date: '2026-12-05T22:59:01Z'
+  notes: >-
+    The underlying 2025 preprint is CC BY 4.0. The Lean formalization and
+    the imported density and equidistribution modules from PaperLib are Apache-2.0.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream formalization metadata records autonomous generation with
+  Gemini 4 by Google DeepMind.
+main_declarations:
+  - ForbiddenDifferences.tendsto_forbidDiffMax_div
+  - ForbiddenDifferences.exists_natDiffFree_upperNaturalDensity_eq
+  - ForbiddenDifferences.exists_locallyIntersective_not_intersective
+  - ForbiddenDifferences.forbidDiffMax_primeSet
+  - ForbiddenDifferences.forbidDiffMax_posSquareSet_add_one
+  - ForbiddenDifferences.intersectivityMeasure_posSquareSet_add_two_le
+  - ForbiddenDifferences.forbidDiffMax_primeSubOne_eq_table2PrimeSubOneValue
+main_results:
+  - declaration: ForbiddenDifferences.tendsto_forbidDiffMax_div
+    informal: >-
+      The largest proportion of integers in an initial segment that avoids a
+      fixed set of pairwise differences tends to Ruzsa's intersectivity measure.
+    source_ref: Theorem 2.1.
+  - declaration: ForbiddenDifferences.exists_natDiffFree_upperNaturalDensity_eq
+    informal: >-
+      A set of positive integers avoiding those differences attains that
+      measure as its upper natural density.
+    source_ref: Theorem 2.1.
+  - declaration: ForbiddenDifferences.exists_locallyIntersective_not_intersective
+    informal: >-
+      Local intersectivity can hold for a difference set of positive
+      intersectivity measure. The construction uses the equidistribution
+      of irrational rotations.
+    source_ref: Section 2, following Definition 2.2.
+  - declaration: ForbiddenDifferences.forbidDiffMax_primeSet
+    informal: >-
+      The largest set in an initial segment with no prime differences has size
+      equal to the ceiling of one quarter of the length, with the finite
+      exceptions specified in the paper.
+    source_ref: Theorem 1.2.
+  - declaration: ForbiddenDifferences.forbidDiffMax_posSquareSet_add_one
+    informal: >-
+      Computes the extremal size for positive squares shifted by one, with
+      a ceiling of one third and the paper's finite corrections.
+    source_ref: Theorem 1.3.
+  - declaration: ForbiddenDifferences.intersectivityMeasure_posSquareSet_add_two_le
+    informal: >-
+      The intersectivity measure for positive squares shifted by two is at
+      most 38/149.
+    source_ref: Section 3, following Theorem 3.2.
+  - declaration: ForbiddenDifferences.forbidDiffMax_primeSubOne_eq_table2PrimeSubOneValue
+    informal: >-
+      Verifies all exact extremal counts in Table 2 for primes shifted by
+      minus one, through initial segments of length 500.
+    source_ref: Section 4, Table 2.
+msc:
+  - 11B30
+  - 05C69
+  - 68W30
+tags:
+  - additive combinatorics
+  - intersective sets
+  - natural density
+  - clique certificates
