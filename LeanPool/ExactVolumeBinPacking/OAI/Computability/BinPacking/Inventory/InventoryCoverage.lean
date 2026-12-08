@@ -146,19 +146,66 @@ private theorem card_filter_transport {α β : Type*} [Fintype α] [Fintype β]
   exact (Finset.card_bijective (s := Finset.univ.filter fun x => P (e x))
     (t := Finset.univ.filter P) e e.bijective (fun _ => by simp)).symm
 
+private def jobRowEmbedding (D : InventoryData) (v : D.Vertex) :
+    Bool × D.JobCopy v ↪ D.Item where
+  toFun row := ⟨.x, ⟨v, .inr row⟩⟩
+  inj' := by
+    intro x y h
+    change (⟨.x, ⟨v, .inr x⟩⟩ : D.Item) = ⟨.x, ⟨v, .inr y⟩⟩ at h
+    have hvertex : (⟨v, .inr x⟩ : D.RoleCopies .x) = ⟨v, .inr y⟩ :=
+      eq_of_heq (Sigma.mk.inj h).2
+    have hrow : (Sum.inr x : D.RowAt v) = .inr y := eq_of_heq (Sigma.mk.inj hvertex).2
+    exact Sum.inr.inj hrow
+
+private theorem exists_jobRow (D : InventoryData) (v : D.Vertex) {i : D.Item}
+    (hclass : D.itemSubclass i = .s) (hlabel : D.itemLabel i = some v) :
+    ∃ row, jobRowEmbedding D v row = i := by
+  rcases i with ⟨role, item⟩
+  have hrole := D.itemSubclass_role ⟨role, item⟩
+  rw [hclass] at hrole
+  have hr : role = .x := hrole.symm
+  subst role
+  rcases item with ⟨w, tree | job⟩
+  · exact (treeSubclass_ne_s tree hclass).elim
+  · have hw : w = v := Option.some.inj hlabel
+    subst w
+    exact ⟨job, rfl⟩
+
+private theorem card_jobRows (D : InventoryData) (v : D.Vertex) (items : Finset D.Item)
+    (rows : Finset (Bool × D.JobCopy v)) (P : D.Item → Prop)
+    (hmem : ∀ i, i ∈ items ↔ D.itemSubclass i = .s ∧ D.itemLabel i = some v ∧ P i)
+    (hrows : ∀ row, row ∈ rows ↔ P (jobRowEmbedding D v row)) :
+    items.card = rows.card := by
+  calc
+    _ = (rows.map (jobRowEmbedding D v)).card := by
+      congr 1
+      ext item
+      simp only [hmem, Finset.mem_map, hrows]
+      constructor
+      · rintro ⟨hc, hl, hp⟩
+        obtain ⟨row, rfl⟩ := exists_jobRow D v hc hl
+        exact ⟨row, hp, rfl⟩
+      · rintro ⟨row, hp, rfl⟩
+        exact ⟨rfl, rfl, hp⟩
+    _ = rows.card := Finset.card_map _
+
 theorem jobRowPrefix_card (e : D.Item ≃ I.Item) (v : D.Vertex) (a : ℚ) :
     (Coverage.jobRowPrefixAt (PackingCounts.subclass e) (PackingCounts.label e) v
       (rowBaseline e) a).card = 2 * (jobPrefix D v a).card := by
   classical
   unfold Coverage.jobRowPrefixAt
   rw [card_filter_transport e]
-  simp only [jobPrefix, Finset.card_eq_sum_ones, Finset.sum_filter]
-  simp [ite_and, -Finset.sum_boole, PackingCounts.subclass, PackingCounts.label, rowBaseline,
-    itemRowBaseline,
-    InventoryData.itemSubclass, InventoryData.itemLabel, InventoryData.RoleCopies,
-    InventoryData.rowSubclass, InventoryData.rowBaseline, treeSubclass_ne_s,
-    Fintype.sum_sigma,
-    Role.sum_univ, Fintype.sum_sum_type, Fintype.sum_prod_type, two_mul]
+  simp only [PackingCounts.subclass, PackingCounts.label, rowBaseline, Function.comp_apply,
+    e.symm_apply_apply]
+  refine (card_jobRows D v _ ((Finset.univ : Finset Bool) ×ˢ jobPrefix D v a)
+    (fun i => itemRowBaseline D i ≤ a) ?_ ?_).trans ?_
+  · intro i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  · intro row
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_product, jobPrefix]
+    rfl
+  · rw [Finset.card_product]
+    rfl
 
 theorem treeRowPrefix_card (e : D.Item ≃ I.Item) (v : D.Vertex) (a : ℚ) :
     (Coverage.treeRowPrefixAt (PackingCounts.subclass e) (PackingCounts.label e) v
@@ -235,14 +282,17 @@ theorem currentShortItems_card (e : D.Item ≃ I.Item) (v : D.Vertex) (current :
   classical
   unfold Coverage.currentShortItemsAt
   rw [card_filter_transport e]
-  simp only [jobsAt, Finset.card_eq_sum_ones, Finset.sum_filter]
-  simp [ite_and, -Finset.sum_boole, PackingCounts.subclass, PackingCounts.label, rowBaseline,
-  rowShort,
-    itemRowBaseline, itemRowShort, InventoryData.itemSubclass, InventoryData.itemLabel,
-    InventoryData.RoleCopies, InventoryData.rowSubclass, InventoryData.rowBaseline,
-    InventoryData.rowShort, treeSubclass_ne_s,
-    Fintype.sum_sigma,
-    Role.sum_univ, Fintype.sum_sum_type, Fintype.sum_prod_type]
+  simp only [PackingCounts.subclass, PackingCounts.label, rowBaseline, rowShort,
+    Function.comp_apply, e.symm_apply_apply]
+  refine (card_jobRows D v _ (({true} : Finset Bool) ×ˢ jobsAt D v current)
+    (fun i => itemRowBaseline D i = current ∧ itemRowShort D i = true) ?_ ?_).trans ?_
+  · intro i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  · intro row
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_product, jobsAt,
+      Finset.mem_singleton]
+    exact and_comm
+  · rw [Finset.card_product, Finset.card_singleton, one_mul]
 
 /-- The global position of an incidence slot from its vertex-local index. -/
 def positionOf (D : InventoryData) {v : D.Vertex} (r : D.IncidencePosition v) : D.Position :=
