@@ -59,7 +59,7 @@ private theorem copy_measure {S : Set (ℝ × ℝ)} {b : ℝ} (hb : 0 < b) (t : 
   simp
 
 private theorem in_band {S : Set (ℝ × ℝ)} (hs : S ⊆ Ioo 0 1 ×ˢ Ioo 0 1)
-    {m : ℕ} (_hm : 0 < (m : ℝ)) {b : ℝ} (hb : 0 < b) (hbm : b ≤ 1 / m)
+    {m : ℕ} {b : ℝ} (hb : 0 < b) (hbm : b ≤ 1 / m)
     {p : ℝ × ℝ} {i : Fin m} (hp : p ∈ copy S b ((i : ℝ) / m)) :
     p ∈ Grid.band i ×ˢ Grid.band i := by
   obtain ⟨hx, hy⟩ := hs hp
@@ -74,18 +74,8 @@ private theorem in_band {S : Set (ℝ × ℝ)} (hs : S ⊆ Ioo 0 1 ×ˢ Ioo 0 1)
     constructor <;> linarith
   exact ⟨single _ hx, single _ hy⟩
 
-private theorem band_unique {m : ℕ} (hm : 0 < (m : ℝ)) {i j : Fin m} {x : ℝ}
-    (h : x ∈ Grid.band i) (g : x ∈ Grid.band j) : i = j := by
-  have a := (div_lt_iff₀ hm).mp h.1
-  have b := (lt_div_iff₀ hm).mp h.2
-  have c := (div_lt_iff₀ hm).mp g.1
-  have d := (lt_div_iff₀ hm).mp g.2
-  have h₁ : i.val < j.val + 1 := by exact_mod_cast a.trans d
-  have h₂ : j.val < i.val + 1 := by exact_mod_cast c.trans b
-  exact Fin.ext (by omega)
-
 private theorem diagonal_span {S : Set (ℝ × ℝ)} {A b : ℝ} {m : ℕ}
-    (hs : S ⊆ Ioo 0 1 ×ˢ Ioo 0 1) (hm : 0 < (m : ℝ))
+    (hs : S ⊆ Ioo 0 1 ×ˢ Ioo 0 1) (hm : 0 < m)
     (hb : 0 < b) (hbm : b ≤ 1 / m)
     (hA : ∀ x₁ x₂ y₁ y₂ : ℝ, {(x₁, y₁), (x₂, y₁), (x₂, y₂), (x₁, y₂)} ⊆ S →
       |x₁ - x₂| * |y₁ - y₂| ≤ A)
@@ -96,13 +86,13 @@ private theorem diagonal_span {S : Set (ℝ × ℝ)} {A b : ℝ} {m : ℕ}
   obtain ⟨j, hj⟩ := mem_iUnion.mp (h (show (x₂, y₁) ∈ _ by simp))
   obtain ⟨k, hk⟩ := mem_iUnion.mp (h (show (x₂, y₂) ∈ _ by simp))
   obtain ⟨l, hl⟩ := mem_iUnion.mp (h (show (x₁, y₂) ∈ _ by simp))
-  have r₁ := in_band hs hm hb hbm hi
-  have r₂ := in_band hs hm hb hbm hj
-  have r₃ := in_band hs hm hb hbm hk
-  have r₄ := in_band hs hm hb hbm hl
-  obtain rfl := band_unique hm r₁.2 r₂.2
-  obtain rfl := band_unique hm r₂.1 r₃.1
-  obtain rfl := band_unique hm r₁.1 r₄.1
+  have r₁ := in_band hs hb hbm hi
+  have r₂ := in_band hs hb hbm hj
+  have r₃ := in_band hs hb hbm hk
+  have r₄ := in_band hs hb hbm hl
+  obtain rfl := Grid.band_unique hm r₁.2 r₂.2
+  obtain rfl := Grid.band_unique hm r₂.1 r₃.1
+  obtain rfl := Grid.band_unique hm r₁.1 r₄.1
   let u := undo b ((i : ℝ) / m)
   have ha := hA (u x₁) (u x₂) (u y₁) (u y₂) (by
     simpa only [Set.insert_subset_iff, Set.singleton_subset_iff] using
@@ -126,7 +116,8 @@ theorem diagonal_dilution {S : Set (ℝ × ℝ)} {a α A : ℝ}
   have ha₀ := hα.trans_le ha
   let m := ⌊a / α⌋₊
   have hm₁ : 1 ≤ m := (Nat.one_le_floor_iff _).mpr ((one_le_div hα).mpr ha)
-  have hm : 0 < (m : ℝ) := by exact_mod_cast (show 0 < m by omega)
+  have hm : 0 < m := by omega
+  have hmReal : 0 < (m : ℝ) := by exact_mod_cast hm
   have hm₁' : (1 : ℝ) ≤ m := by exact_mod_cast hm₁
   have hmα : (m : ℝ) * α ≤ a := (le_div_iff₀ hα).mp (Nat.floor_le (div_nonneg ha₀.le hα.le))
   have ha₂ : a ≤ 2 * (m : ℝ) * α := by
@@ -140,22 +131,18 @@ theorem diagonal_dilution {S : Set (ℝ × ℝ)} {a α A : ℝ}
     apply (sq_le_sq₀ hb.le (by positivity)).mp
     rw [hb₂, div_pow, one_pow]
     apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
-    nlinarith only [mul_le_mul_of_nonneg_left hmα hm.le]
+    nlinarith only [mul_le_mul_of_nonneg_left hmα hmReal.le]
   let C (i : Fin m) := copy S b (i / m)
   refine ⟨⋃ i, C i, isOpen_iUnion (fun i ↦ copy_open hopen _ _), ?_, ?_, ?_⟩
   · intro p hp
     obtain ⟨i, hi⟩ := mem_iUnion.mp hp
-    obtain ⟨hx, hy⟩ := in_band hs hm hb hbm hi
-    have hh {x : ℝ} (hz : x ∈ Grid.band i) : x ∈ Ioo 0 1 := by
-      have hl : 0 ≤ (i : ℝ) / m := by positivity
-      have hr : (i : ℝ) + 1 ≤ m := by exact_mod_cast Nat.succ_le_of_lt i.isLt
-      exact ⟨hl.trans_lt hz.1, hz.2.trans_le ((div_le_one hm).mpr hr)⟩
-    exact ⟨hh hx, hh hy⟩
+    obtain ⟨hx, hy⟩ := in_band hs hb hbm hi
+    exact ⟨Grid.band_subset hm i hx, Grid.band_subset hm i hy⟩
   · have hdis : Pairwise (fun i j ↦ Disjoint (C i) (C j)) := by
       intro i j hij
       apply Set.disjoint_left.mpr
       intro z hzi hzj
-      exact hij (band_unique hm (in_band hs hm hb hbm hzi).1 (in_band hs hm hb hbm hzj).1)
+      exact hij (Grid.band_unique hm (in_band hs hb hbm hzi).1 (in_band hs hb hbm hzj).1)
     have hfin : volume S ≠ ⊤ := fun h ↦ by simp [h] at hvol; linarith
     have hci (i : Fin m) : volume.real (C i) = b ^ 2 * a := by
       change (volume (copy S b _)).toReal = _

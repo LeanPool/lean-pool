@@ -15,7 +15,10 @@ public import Mathlib.Tactic.Ring
 
 /-! # Realization of an ordered incidence matrix by open squares
 
-This is the last step of the proof in * A counterexample to Carbery's rectangle problem*.
+This module realizes the marked cells as open squares and turns bounds on index spans into
+rectangle area bounds in *Nontrivial bounds for Carbery's rectangle problem*,
+[Section 3](https://hexagonmath.org/pdf/2611.01444v1#page=3).
+
 Matrix indices start at zero. The span of two indices counts both endpoint intervals,
 even when they coincide. -/
 
@@ -50,7 +53,8 @@ private theorem band_bounds (hN : 0 < N) {i : Fin N} {x : ℝ} (hx : x ∈ band 
   have hn : (0 : ℝ) < N := by exact_mod_cast hN
   exact ⟨(div_lt_iff₀ hn).mp hx.1, (lt_div_iff₀ hn).mp hx.2⟩
 
-private theorem band_unique (hN : 0 < N) {i j : Fin N} {x : ℝ}
+/-- A point in two grid bands determines the same index in both. -/
+theorem band_unique (hN : 0 < N) {i j : Fin N} {x : ℝ}
     (hi : x ∈ band i) (hj : x ∈ band j) : i = j := by
   obtain ⟨hi₁, hi₂⟩ := band_bounds hN hi
   obtain ⟨hj₁, hj₂⟩ := band_bounds hN hj
@@ -58,7 +62,8 @@ private theorem band_unique (hN : 0 < N) {i j : Fin N} {x : ℝ}
   have hji : j.val < i.val + 1 := by exact_mod_cast hj₁.trans hi₂
   exact Fin.ext (by omega)
 
-private theorem band_subset (hN : 0 < N) (i : Fin N) : band i ⊆ Ioo 0 1 := by
+/-- Each band lies in the open unit interval. -/
+theorem band_subset (hN : 0 < N) (i : Fin N) : band i ⊆ Ioo 0 1 := by
   have hn : (0 : ℝ) < N := by exact_mod_cast hN
   have hi : (i.val : ℝ) + 1 ≤ N := by exact_mod_cast Nat.succ_le_of_lt i.isLt
   intro x hx
