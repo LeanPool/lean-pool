@@ -300,7 +300,8 @@ jobs:
       # two identical.
       - name: Free runner disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+          docker system prune --all --force > /dev/null &
+          printf '%s\n' /usr/share/dotnet /usr/local/lib/android/sdk/* /opt/ghc \
             /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift \
             /opt/hostedtoolcache/go /opt/hostedtoolcache/node \
             /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/Python \
@@ -308,8 +309,9 @@ jobs:
             /usr/local/share/chromium /opt/google /opt/microsoft \
             /usr/lib/firefox /usr/lib/jvm /usr/lib/google-cloud-sdk /opt/az \
             /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx \
-            /home/runner/.rustup
-          docker system prune --all --force > /dev/null || true
+            /home/runner/.rustup | sudo xargs -d '\n' -n 1 -P 0 rm -rf
+          sudo rm -rf /usr/local/lib/android
+          wait
           df -h /
 
       - name: Restore Lean dependencies
@@ -440,7 +442,8 @@ jobs:
       # two identical.
       - name: Free runner disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+          docker system prune --all --force > /dev/null &
+          printf '%s\n' /usr/share/dotnet /usr/local/lib/android/sdk/* /opt/ghc \
             /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift \
             /opt/hostedtoolcache/go /opt/hostedtoolcache/node \
             /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/Python \
@@ -448,8 +451,9 @@ jobs:
             /usr/local/share/chromium /opt/google /opt/microsoft \
             /usr/lib/firefox /usr/lib/jvm /usr/lib/google-cloud-sdk /opt/az \
             /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx \
-            /home/runner/.rustup
-          docker system prune --all --force > /dev/null || true
+            /home/runner/.rustup | sudo xargs -d '\n' -n 1 -P 0 rm -rf
+          sudo rm -rf /usr/local/lib/android
+          wait
           df -h /
 
       - name: Restore Lean dependencies

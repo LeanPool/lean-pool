@@ -127,3 +127,47 @@ def test_cleanup_keeps_tools_that_later_steps_install():
     for path in removed:
         assert path.rstrip("/*") != tool_cache
         assert not path.startswith(f"{tool_cache}/uv")
+
+
+PACK = {"run": "PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack\n"}
+REMOVE = {"if": "always()", "run": "rm -f lean-pool-build.tar.zst"}
+SAVE = {**RESTORE, "name": "Save pool build", "uses": "actions/cache/save@sha"}
+
+
+def test_save_beside_the_packed_archive_fails(tmp_path):
+    """Two whole-pool archives beside the build filled the runner's disk."""
+    errors = workflow_errors(write_repository(tmp_path, [FREE, PACK, SAVE]))
+    assert len(errors) == 1
+    assert "still on disk" in errors[0]
+
+
+def test_save_after_removing_the_packed_archive_passes(tmp_path):
+    """Removing the uploaded archive first leaves room for the cache archive."""
+    steps = [FREE, PACK, REMOVE, SAVE]
+    assert workflow_errors(write_repository(tmp_path, steps)) == []
+
+
+def test_conditional_archive_removal_does_not_cover_the_save(tmp_path):
+    """The save runs after failures too, so the removal must always run."""
+    conditional = {"run": REMOVE["run"]}
+    errors = workflow_errors(
+        write_repository(tmp_path, [FREE, PACK, conditional, SAVE])
+    )
+    assert len(errors) == 1
+
+
+def test_archive_packed_again_after_removal_fails(tmp_path):
+    """Only a removal after the last pack clears the disk for the save."""
+    steps = [FREE, PACK, REMOVE, PACK, SAVE]
+    assert len(workflow_errors(write_repository(tmp_path, steps))) == 1
+
+
+def test_cache_action_that_saves_at_job_end_needs_the_removal_too(tmp_path):
+    """`actions/cache` saves after the last step, when the archive must be gone."""
+    combined = {**RESTORE, "uses": "actions/cache@sha"}
+    assert (
+        len(workflow_errors(write_repository(tmp_path / "a", [FREE, combined, PACK])))
+        == 1
+    )
+    steps = [FREE, combined, PACK, REMOVE]
+    assert workflow_errors(write_repository(tmp_path / "b", steps)) == []

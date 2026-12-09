@@ -1,9 +1,11 @@
-"""Require runner disk cleanup before any job restores the whole-pool build cache.
+"""Keep the whole-pool build within a hosted runner's disk.
 
 The pool build cache, its extracted build and the Lean dependency cache do not
 fit in a hosted runner's default free space, so a job that restores it without
 first deleting unused preinstalled software dies with "No space left on
-device". This check fails Workflow Lint when a job skips that cleanup.
+device". Saving the cache writes an archive as large again, so a job that still
+holds the build archive it packed for other workflows dies the same way. This
+check fails Workflow Lint when a job skips the cleanup or keeps that archive.
 """
 
 from __future__ import annotations
@@ -14,11 +16,18 @@ from typing import Any
 
 import yaml
 
+from lean_pool.ci_artifacts import ARCHIVE_NAME
+
 ACTION_PATH = Path(".github/actions/free-disk-space/action.yml")
 ACTION_REFERENCE = "./.github/actions/free-disk-space"
 POOL_BUILD_CACHE_PREFIX = "LeanPoolBuild-"
-CLEANUP_MARKER = "sudo rm -rf /usr/share/dotnet"
+CLEANUP_MARKER = "/usr/share/dotnet"
 RESTORING_ACTIONS = ("actions/cache@", "actions/cache/restore@")
+SAVING_ACTION = "actions/cache/save@"
+# Restores at its step and saves when the job ends.
+COMBINED_ACTION = "actions/cache@"
+PACK_COMMAND = "lean_pool.ci_artifacts pack"
+ARCHIVE_REMOVAL = f"rm -f {ARCHIVE_NAME}"
 
 
 def cleanup_script(root: Path) -> str:
@@ -36,6 +45,42 @@ def restores_pool_build(step: dict[str, Any]) -> bool:
         return False
     keys = f"{settings.get('key', '')}\n{settings.get('restore-keys', '')}"
     return POOL_BUILD_CACHE_PREFIX in keys
+
+
+def caches_pool_build(step: dict[str, Any], action: str) -> bool:
+    """Whether a step is the given cache action applied to the whole-pool build."""
+    if not str(step.get("uses", "")).startswith(action):
+        return False
+    return POOL_BUILD_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
+
+
+def archive_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
+    """Report a pool build save that runs while the packed archive is on disk."""
+    errors = []
+    packed = False
+    saved_at_job_end = None
+    for step in steps:
+        run = str(step.get("run", ""))
+        if PACK_COMMAND in run:
+            packed = True
+        elif ARCHIVE_REMOVAL in run and step.get("if") == "always()":
+            packed = False
+        elif caches_pool_build(step, COMBINED_ACTION):
+            saved_at_job_end = step
+        elif packed and caches_pool_build(step, SAVING_ACTION):
+            errors.append(archive_error(location, step))
+    if packed and saved_at_job_end is not None:
+        errors.append(archive_error(location, saved_at_job_end))
+    return errors
+
+
+def archive_error(location: str, step: dict[str, Any]) -> str:
+    """Describe a save that would write beside the packed archive."""
+    return (
+        f"{location}: step {step.get('name', step['uses'])!r} saves the pool "
+        f"build cache while {ARCHIVE_NAME} is still on disk; add a step with "
+        f"`if: always()` that runs `{ARCHIVE_REMOVAL}` after the archive is uploaded"
+    )
 
 
 def frees_disk(step: dict[str, Any], script: str) -> bool:
@@ -79,7 +124,9 @@ def workflow_errors(root: Path) -> list[str]:
         workflow = yaml.safe_load(path.read_text()) or {}
         for name, job in (workflow.get("jobs") or {}).items():
             location = f"{path.relative_to(root)} job {name}"
-            errors.extend(job_errors(location, job.get("steps") or [], script))
+            steps = job.get("steps") or []
+            errors.extend(job_errors(location, steps, script))
+            errors.extend(archive_errors(location, steps))
     return errors
 
 
@@ -94,6 +141,7 @@ def main() -> None:
             print(f"::error::{error}")
         raise SystemExit(1)
     print("Every job frees runner disk before restoring the pool build cache")
+    print("No job saves the pool build cache beside its packed archive")
 
 
 if __name__ == "__main__":
