@@ -7,6 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 module
 
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon005Operator
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon012GeneralConvergence
 public import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -55,77 +56,45 @@ theorem taylor_eval_three (f : ℝ → ℝ) (x y : ℝ) (hxy : x ≠ y)
     iteratedDeriv_zero, iteratedDeriv_one]
   ring
 
+private def thirdOrderTaylorRemainder (f : ℝ → ℝ) (x step : ℝ) : ℝ :=
+  f (x + step) -
+    (f x + step * iteratedDeriv 1 f x + step^2 / 2 * iteratedDeriv 2 f x +
+      step^3 / 6 * iteratedDeriv 3 f x)
+
+private theorem abs_thirdOrderTaylorRemainder_le (f : ℝ → ℝ) (x step M : ℝ)
+    (hf : ContDiff ℝ 4 f) (hM : ∀ y, |iteratedDeriv 4 f y| ≤ M) :
+    |thirdOrderTaylorRemainder f x step| ≤ M * step^4 / 24 := by
+  rcases eq_or_ne step 0 with rfl | hstep
+  · simp [thirdOrderTaylorRemainder]
+  have hdistinct : x ≠ x + step := fun h => hstep (by linarith)
+  obtain ⟨y, _, hrem⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 3)
+    hdistinct hf.contDiffOn
+  rw [taylor_eval_three f x (x + step) hdistinct hf] at hrem
+  norm_num at hrem
+  have heq : thirdOrderTaylorRemainder f x step = iteratedDeriv 4 f y * step^4 / 24 := by
+    simpa [thirdOrderTaylorRemainder, iteratedDeriv_one] using hrem
+  rw [heq, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 24), abs_mul,
+    abs_of_nonneg (by positivity : 0 ≤ step^4)]
+  exact div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (hM y) (by positivity)) (by norm_num)
+
 /-- Fourth-order centered-difference consistency for an arbitrary smooth
-function.  The error constant is explicit and follows from Taylor's theorem. -/
+function. The error constant is explicit and follows from Taylor's theorem. -/
 theorem centered_second_error (f : ℝ → ℝ) (x h M : ℝ)
     (hf : ContDiff ℝ 4 f) (hM : ∀ y, |iteratedDeriv 4 f y| ≤ M) :
     |f (x + h) - 2 * f x + f (x - h) - h^2 * iteratedDeriv 2 f x| ≤
       M * h^4 / 12 := by
-  rcases eq_or_ne h 0 with rfl | hh
-  · simp
+  have hsum : f (x + h) - 2 * f x + f (x - h) - h^2 * iteratedDeriv 2 f x =
+      thirdOrderTaylorRemainder f x h + thirdOrderTaylorRemainder f x (-h) := by
+    simp only [thirdOrderTaylorRemainder, sub_eq_add_neg]
     ring
-  have hright : x ≠ x + h := by intro hbad; apply hh; linarith
-  have hleft : x ≠ x - h := by intro hbad; apply hh; linarith
-  rcases taylor_mean_remainder_lagrange_iteratedDeriv (n := 3) hright
-      hf.contDiffOn with ⟨yr, _hyr, hr⟩
-  rcases taylor_mean_remainder_lagrange_iteratedDeriv (n := 3) hleft
-      hf.contDiffOn with ⟨yl, _hyl, hl⟩
-  rw [taylor_eval_three f x (x + h) hright hf] at hr
-  rw [taylor_eval_three f x (x - h) hleft hf] at hl
-  norm_num at hr hl
-  have hr' :
-      f (x + h) -
-        (f x + h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x +
-          h^3 / 6 * iteratedDeriv 3 f x) =
-        iteratedDeriv 4 f yr * h^4 / 24 := by
-    simpa [iteratedDeriv_one] using hr
-  have hrBound :
-      |f (x + h) -
-        (f x + h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x +
-          h^3 / 6 * iteratedDeriv 3 f x)| ≤ M * h^4 / 24 := by
-    rw [hr']
-    rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 24), abs_mul,
-      abs_of_nonneg (by positivity : 0 ≤ h^4)]
-    exact div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (hM yr) (by positivity)) (by norm_num)
-  have hlBound :
-      |f (x - h) -
-        (f x - h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x -
-          h^3 / 6 * iteratedDeriv 3 f x)| ≤ M * h^4 / 24 := by
-    have hl' :
-        f (x - h) -
-          (f x - h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x -
-            h^3 / 6 * iteratedDeriv 3 f x) =
-          iteratedDeriv 4 f yl * h^4 / 24 := by
-      calc
-        _ = f (x - h) -
-            (f x + -(h * deriv f x) + h^2 / 2 * iteratedDeriv 2 f x +
-              (-h)^3 / 6 * iteratedDeriv 3 f x) := by
-                simp [iteratedDeriv_one]
-                ring
-        _ = iteratedDeriv 4 f yl * (-h)^4 / 24 := hl
-        _ = iteratedDeriv 4 f yl * h^4 / 24 := by ring
-    rw [hl']
-    rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 24), abs_mul,
-      abs_of_nonneg (by positivity : 0 ≤ h^4)]
-    exact div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (hM yl) (by positivity)) (by norm_num)
-  rw [show f (x + h) - 2 * f x + f (x - h) -
-      h^2 * iteratedDeriv 2 f x =
-      (f (x + h) -
-        (f x + h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x +
-          h^3 / 6 * iteratedDeriv 3 f x)) +
-      (f (x - h) -
-        (f x - h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x -
-          h^3 / 6 * iteratedDeriv 3 f x)) by ring]
+  rw [hsum]
   calc
-    _ ≤ |f (x + h) -
-          (f x + h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x +
-            h^3 / 6 * iteratedDeriv 3 f x)| +
-        |f (x - h) -
-          (f x - h * iteratedDeriv 1 f x + h^2 / 2 * iteratedDeriv 2 f x -
-            h^3 / 6 * iteratedDeriv 3 f x)| := abs_add_le _ _
-    _ ≤ M * h^4 / 24 + M * h^4 / 24 := add_le_add hrBound hlBound
+    _ ≤ |thirdOrderTaylorRemainder f x h| + |thirdOrderTaylorRemainder f x (-h)| :=
+      abs_add_le _ _
+    _ ≤ M * h^4 / 24 + M * (-h)^4 / 24 :=
+      add_le_add (abs_thirdOrderTaylorRemainder_le f x h M hf hM)
+        (abs_thirdOrderTaylorRemainder_le f x (-h) M hf hM)
     _ = M * h^4 / 12 := by ring
 
 /-- Embed an integer lattice site into continuum Cartesian coordinates. -/
@@ -205,8 +174,10 @@ def bondHessianQuadratic (b : Bond) (xx yy zz xy xz yz : ℝ) : ℝ :=
   2 * (b.offset.1 : ℝ) * (b.offset.2.2 : ℝ) * xz +
   2 * (b.offset.2.1 : ℝ) * (b.offset.2.2 : ℝ) * yz
 
-/-- Pure C19 geometry: all mixed Hessian entries cancel and the diagonal
-entries receive the common coefficient `speedSq = 12`. -/
+/-- Contracting the C19 second moment with the Hessian cancels the mixed entries
+and gives each diagonal entry the factor `speedSq = 12`. The C19 second moment
+is formalized in Lean Pool as `LeanDirac.c19_second_moment_isotropic` and
+`LeanEinstein.Stage2.Stencil.c19_second_moment_isotropic`. -/
 theorem c19_hessian_isotropy (xx yy zz xy xz yz : ℝ) :
     2 * (positiveBonds.map fun b => (b.weight : ℝ) *
       bondHessianQuadratic b xx yy zz xy xz yz).sum =
@@ -381,6 +352,12 @@ theorem c19_hessian_compatible_isotropic (f : Wave)
   rw [c19_hessian_isotropy]
   simp [laplacian, secondX, secondY, secondZ]
 
+/-- Joint spatial `C²` regularity at each time gives the C19 isotropic Laplacian identity. -/
+theorem c19_isotropicWave_of_contDiff (f : Wave)
+    (smooth : ∀ t, ContDiff ℝ 2 (fun p : WaveVector => f t p.1 p.2.1 p.2.2)) :
+    C19IsotropicWave f :=
+  c19_hessian_compatible_isotropic f (c19_hessian_compatible_of_contDiff f smooth)
+
 theorem standard_KG_and_c19_isotropy_solve_directional (f : Wave)
     (hKG : ∀ t x,
       kgOperator speedSq (square chi0) f t
@@ -449,7 +426,7 @@ theorem scalarForce_directional_defect (f : Wave) (t : ℝ) (x : Site) :
   ring
 
 private theorem weighted_error_sum_bound (bs : List Bond)
-    (error : Bond → ℝ) (M : ℝ) (hM : 0 ≤ M)
+    (error : Bond → ℝ) (M : ℝ)
     (herror : ∀ b ∈ bs, |error b| ≤ M / 12) :
     |(bs.map fun b => (b.weight : ℝ) * error b).sum| ≤
       M / 12 * (bs.map fun b => (b.weight : ℝ)).sum := by
@@ -458,7 +435,6 @@ private theorem weighted_error_sum_bound (bs : List Bond)
   | cons b bs ih =>
       simp only [List.map_cons, List.sum_cons]
       have hw : 0 ≤ (b.weight : ℝ) := by positivity
-      have hM12 : 0 ≤ M / 12 := div_nonneg hM (by norm_num)
       have hb := herror b (by simp)
       have htail : ∀ d ∈ bs, |error d| ≤ M / 12 := by
         intro d hd
@@ -483,7 +459,6 @@ private theorem weighted_error_sum_bound (bs : List Bond)
 Klein--Gordon force by at most `2 * M`, where `M` bounds every fourth
 directional derivative.  The factor two is derived from the C19 weights. -/
 theorem scalarForce_directional_error (f : Wave) (t : ℝ) (x : Site) (M : ℝ)
-    (hM : 0 ≤ M)
     (hsmooth : ∀ b ∈ positiveBonds, ContDiff ℝ 4 (bondLine f t x b))
     (hfourth : ∀ b ∈ positiveBonds, ∀ s,
       |iteratedDeriv 4 (bondLine f t x b) s| ≤ M) :
@@ -492,7 +467,7 @@ theorem scalarForce_directional_error (f : Wave) (t : ℝ) (x : Site) (M : ℝ)
   rw [scalarForce_directional_defect]
   rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
   have hsum := weighted_error_sum_bound positiveBonds
-    (bondCenteredError f t x) M hM (fun b hb =>
+    (bondCenteredError f t x) M (fun b hb =>
       bond_centered_error_bound f t x b M (hsmooth b hb) (hfourth b hb))
   rw [positive_c19_weight_sum] at hsum
   nlinarith
@@ -549,7 +524,7 @@ theorem sampled_time_error (dt M : ℝ) (f : Wave) (n : ℕ) (x : Site)
 trajectory is bounded explicitly.  No Fourier or plane-wave hypothesis is
 used. -/
 theorem smooth_reference_residual_bound (dt Mt Ms : ℝ) (f : Wave)
-    (hdt : 0 < dt) (hMs : 0 ≤ Ms)
+    (hdt : 0 < dt)
     (hsolve : SolvesC19KleinGordon f)
     (htsmooth : ∀ x, ContDiff ℝ 4 (timeLine f x))
     (htfourth : ∀ x s, |iteratedDeriv 4 (timeLine f x) s| ≤ Mt)
@@ -563,7 +538,7 @@ theorem smooth_reference_residual_bound (dt Mt Ms : ℝ) (f : Wave)
   let center := ((n : ℝ) + 1) * dt
   have ht := sampled_time_error dt Mt f n x hdt.ne'
     (htsmooth x) (htfourth x)
-  have hs := scalarForce_directional_error f center x Ms hMs
+  have hs := scalarForce_directional_error f center x Ms
     (fun b hb => hssmooth center x b hb)
     (fun b hb => hsfourth center x b hb)
   have hkg := hsolve center x
@@ -630,7 +605,7 @@ theorem smooth_c19_KG_general_convergence
   · exact horizon
   · exact hlattice
   · exact hinitial
-  · exact smooth_reference_residual_bound dt Mt Ms f hdt hMs hsolve
+  · exact smooth_reference_residual_bound dt Mt Ms f hdt hsolve
       htsmooth htfourth hssmooth hsfourth
 
 theorem smooth_standard_KG_general_convergence

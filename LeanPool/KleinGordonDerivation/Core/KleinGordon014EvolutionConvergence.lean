@@ -20,9 +20,9 @@ open Filter
 open scoped Topology
 
 /-!
-This stage turns Stage 13's explicit finite-time estimate into a genuine
-convergence theorem for families of arbitrary smooth, non-plane-wave
-Klein--Gordon reference trajectories.
+The finite-time estimate gives sitewise convergence for families of
+standard Klein--Gordon reference trajectories satisfying C19 isotropy.
+Joint spatial `C²` regularity supplies isotropy via `c19_isotropicWave_of_contDiff`.
 -/
 
 /-- Explicit finite-horizon error envelope for smooth KG references. -/
@@ -87,10 +87,10 @@ theorem phaseErrorBound_tendsto_zero {α : Type*} {l : Filter α}
           using (hbound a).2 x
     · simpa using herror
 
-/-- If the time step, initial mismatch, and long-wave fourth-directional
-defect all vanish, then the exact native lattice trajectories converge at
-every site, in both position and staggered velocity, to arbitrary smooth
-standard Klein--Gordon reference trajectories satisfying C19 isotropy. -/
+/-- Convergence of exact lattice histories to standard Klein--Gordon references
+with C19 isotropy. The time step, uniform initial phase error, and fourth
+bond-derivative bound tend to zero. One fourth time-derivative bound serves
+the entire family. Convergence holds at each site in position and staggered velocity. -/
 theorem smooth_standard_KG_layer_family_converges
     {α : Type*} {l : Filter α}
     (T Mt : ℝ)
@@ -103,7 +103,7 @@ theorem smooth_standard_KG_layer_family_converges
     (hKG : ∀ a t x,
       kgOperator speedSq (square chi0) (f a) t
         (sitePoint x).1 (sitePoint x).2.1 (sitePoint x).2.2 = 0)
-    (hessian : ∀ a, C19HessianCompatible (f a))
+    (isotropic : ∀ a, C19IsotropicWave (f a))
     (htsmooth : ∀ a x, ContDiff ℝ 4 (timeLine (f a) x))
     (htfourth : ∀ a x s,
       |iteratedDeriv 4 (timeLine (f a) x) s| ≤ Mt)
@@ -139,14 +139,16 @@ theorem smooth_standard_KG_layer_family_converges
       smooth_standard_KG_general_convergence
         (dt a) (E0 a) Mt (Ms a) T (steps a) (f a) (lattice a)
         (hdtPos a) (hdtOne a) (hE0 a) hMt (hMs a) (horizon a)
-        (hKG a) (c19_hessian_compatible_isotropic (f a) (hessian a))
+        (hKG a) (isotropic a)
         (htsmooth a) (htfourth a)
         (hssmooth a) (hsfourth a) (hlattice a) (hinitial a)
   · exact smoothErrorEnvelope_tendsto_zero T Mt dt E0 Ms
       hdtLimit hE0Limit hMsLimit
 
-/-- Explicit error bound for the exact native evolution constructed by
-iterating `phaseStep`; no external lattice history is assumed. -/
+/-- Finite-horizon error bound for the exact iteration of `phaseStep` with
+`0 < dt ≤ 1`. The reference satisfies the standard Klein--Gordon equation at the
+sites and C19 isotropy. The time and positive-bond restrictions have uniformly
+bounded fourth derivatives, and `E0` bounds the uniform initial phase error. -/
 theorem smooth_standard_KG_native_evolution_bound
     (dt E0 Mt Ms T : ℝ) (n : ℕ) (f : Wave) (initial : ScalarPhase)
     (hdt : 0 < dt) (hdtOne : dt ≤ 1)
@@ -155,7 +157,7 @@ theorem smooth_standard_KG_native_evolution_bound
     (hKG : ∀ t x,
       kgOperator speedSq (square chi0) f t
         (sitePoint x).1 (sitePoint x).2.1 (sitePoint x).2.2 = 0)
-    (hessian : C19HessianCompatible f)
+    (isotropic : C19IsotropicWave f)
     (htsmooth : ∀ x, ContDiff ℝ 4 (timeLine f x))
     (htfourth : ∀ x s, |iteratedDeriv 4 (timeLine f x) s| ≤ Mt)
     (hssmooth : ∀ t x b, b ∈ positiveBonds →
@@ -172,8 +174,8 @@ theorem smooth_standard_KG_native_evolution_bound
   have hR : 0 ≤ R := by
     dsimp [R]
     positivity
-  have hsolve := standard_KG_and_hessian_solve_directional f hKG hessian
-  have hresidual := smooth_reference_residual_bound dt Mt Ms f hdt hMs
+  have hsolve := standard_KG_and_c19_isotropy_solve_directional f hKG isotropic
+  have hresidual := smooth_reference_residual_bound dt Mt Ms f hdt
     hsolve htsmooth htfourth hssmooth hsfourth
   have hiter := general_phase_iteration_bound dt E0 R
     (phaseFromLayers dt (sampledTrajectory dt f))
@@ -187,9 +189,10 @@ theorem smooth_standard_KG_native_evolution_bound
   simpa [R, smoothErrorEnvelope] using
     iterationError_finite_time_bound dt E0 R T n hdt.le hE0 hR horizon
 
-/-- General non-plane-wave convergence of the constructed native evolution.
-The conclusion is sitewise convergence of both field position and staggered
-velocity on every fixed finite time horizon. -/
+/-- Sitewise convergence in position and staggered velocity on a fixed finite
+horizon for Klein--Gordon references satisfying C19 isotropy. The bounds on
+fourth bond derivatives and initial phase errors vanish with the time steps,
+and the fourth time derivatives have a uniform bound across the family. -/
 theorem smooth_standard_KG_family_converges
     {α : Type*} {l : Filter α}
     (T Mt : ℝ)
@@ -202,7 +205,7 @@ theorem smooth_standard_KG_family_converges
     (hKG : ∀ a t x,
       kgOperator speedSq (square chi0) (f a) t
         (sitePoint x).1 (sitePoint x).2.1 (sitePoint x).2.2 = 0)
-    (hessian : ∀ a, C19HessianCompatible (f a))
+    (isotropic : ∀ a, C19IsotropicWave (f a))
     (htsmooth : ∀ a x, ContDiff ℝ 4 (timeLine (f a) x))
     (htfourth : ∀ a x s,
       |iteratedDeriv 4 (timeLine (f a) x) s| ≤ Mt)
@@ -235,7 +238,7 @@ theorem smooth_standard_KG_family_converges
     exact smooth_standard_KG_native_evolution_bound
       (dt a) (E0 a) Mt (Ms a) T (steps a) (f a) (initial a)
       (hdtPos a) (hdtOne a) (hE0 a) hMt (hMs a) (horizon a)
-      (hKG a) (hessian a) (htsmooth a) (htfourth a)
+      (hKG a) (isotropic a) (htsmooth a) (htfourth a)
       (hssmooth a) (hsfourth a) (hinitial a)
   · exact smoothErrorEnvelope_tendsto_zero T Mt dt E0 Ms
       hdtLimit hE0Limit hMsLimit

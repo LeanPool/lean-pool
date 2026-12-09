@@ -95,12 +95,15 @@ theorem affine_sin_deriv (A a b x : ℝ) :
   convert ((Real.hasDerivAt_sin (a+b*x)).comp x ha).const_mul A using 1 <;>
     first | rfl | ring
 
-private theorem hasDerivAt_list_sum (ms : List α) (f f' : α → ℝ → ℝ)
+/-- A finite list sum of differentiable real-parameter functions has the sum of their
+derivatives. -/
+theorem hasDerivAt_list_sum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (ms : List α) (f f' : α → ℝ → E)
     (h : ∀ m x, HasDerivAt (f m) (f' m x) x) (x : ℝ) :
     HasDerivAt (fun z => (ms.map fun m => f m z).sum)
       (ms.map fun m => f' m x).sum x := by
   induction ms with
-  | nil => simpa using hasDerivAt_const x (0:ℝ)
+  | nil => simpa using hasDerivAt_const x (0 : E)
   | cons m ms ih => convert (h m x).add ih using 1 <;> rfl
 
 theorem second_affine_cos_sum (ms : List α) (A a b : α → ℝ) (x : ℝ) :

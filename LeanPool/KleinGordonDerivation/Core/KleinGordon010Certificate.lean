@@ -7,6 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 module
 
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon007Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon009SchrodingerOperator
 
 /-! # Joint Klein-Gordon and Schrodinger certificate -/

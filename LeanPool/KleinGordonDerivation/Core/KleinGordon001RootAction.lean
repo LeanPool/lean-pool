@@ -131,9 +131,6 @@ theorem snd_sum_eq (xs : List (Dual R)) [CommRing R] :
   | nil => rfl
   | cons _ xs ih => simp [ih]
 
-@[simp] theorem inlHom_apply_eq [CommRing R] (r : R) :
-    inlHom R R r = (inl r : Dual R) := rfl
-
 theorem kinetic_pairing_from_action (v test : Cell ℝ) :
     (kinetic (inlHom ℝ ℝ) (jetCell v test)).snd = cellPairing v test := by
   simp [kinetic, jetCell, jetVec, C3.zip, rho, pairNorm, square, cellPairing]

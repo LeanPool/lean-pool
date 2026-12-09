@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 module
 
-public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon002ScalarTangent
 
 /-! # Uniform stability of the scalar C19 evolution -/
 
@@ -33,7 +33,7 @@ theorem uniformBound_nonnegative {u : Site → ℝ} {M : ℝ}
 
 private theorem weighted_difference_sum_bound
     (bs : List Bond) (u : Site → ℝ) (x : Site) (M : ℝ)
-    (_hM : 0 ≤ M) (hu : UniformBound u M) :
+    (hu : UniformBound u M) :
     |(bs.map fun b => (b.weight : ℝ) * (u (shift x b) - u x)).sum| ≤
       2 * M * (bs.map fun b => (b.weight : ℝ)).sum := by
   induction bs with
@@ -82,13 +82,13 @@ theorem force_lipschitz_nonnegative : 0 ≤ forceLipschitz := by
   norm_num
 
 theorem scalarForce_uniform_bound (u : Site → ℝ) (M : ℝ)
-    (hM : 0 ≤ M) (hu : UniformBound u M) :
+    (hu : UniformBound u M) :
     UniformBound (scalarForce chi0 u) (forceLipschitz * M) := by
   intro x
   let s := (directedBonds.map fun b =>
     (b.weight : ℝ) * (u (shift x b) - u x)).sum
   have hs : |s| ≤ 2 * M * c19WeightSum := by
-    exact weighted_difference_sum_bound directedBonds u x M hM hu
+    exact weighted_difference_sum_bound directedBonds u x M hu
   have hsq : 0 ≤ square chi0 := by
     simpa [square] using mul_self_nonneg chi0
   have hlocal : |-(square chi0) * u x| ≤ square chi0 * M := by
@@ -176,28 +176,27 @@ theorem phaseStepForced_bound (dt E R : ℝ) (residual : Site → ℝ)
     (hs : PhaseBound s E) (hr : UniformBound residual R) :
     PhaseBound (phaseStepForced dt residual s)
       ((1 + (forceLipschitz + 1) * dt) * E + dt * R) := by
-  have hforce := scalarForce_uniform_bound s.position E hE hs.1
+  have hforce := scalarForce_uniform_bound s.position E hs.1
   have hL := force_lipschitz_nonnegative
+  have hvelocity (x : Site) :
+      |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
+        (1 + forceLipschitz * dt) * E + dt * R := by
+    calc
+      |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
+          |s.velocity x| + |dt * scalarForce chi0 s.position x| +
+            |dt * residual x| :=
+        (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) (le_refl _))
+      _ = |s.velocity x| + dt * |scalarForce chi0 s.position x| +
+            dt * |residual x| := by
+        rw [abs_mul, abs_mul, abs_of_nonneg hdt0]
+      _ ≤ E + dt * (forceLipschitz * E) + dt * R :=
+        add_le_add
+          (add_le_add (hs.2 x) (mul_le_mul_of_nonneg_left (hforce x) hdt0))
+          (mul_le_mul_of_nonneg_left (hr x) hdt0)
+      _ = (1 + forceLipschitz * dt) * E + dt * R := by ring
   constructor
   · intro x
     simp only [phaseStepForced]
-    have hv :
-        |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
-          (1 + forceLipschitz * dt) * E + dt * R := by
-      calc
-        |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
-            |s.velocity x| + |dt * scalarForce chi0 s.position x| +
-              |dt * residual x| := by
-                exact (abs_add_le _ _).trans
-                  (add_le_add (abs_add_le _ _) (le_refl _))
-        _ = |s.velocity x| + dt * |scalarForce chi0 s.position x| +
-              dt * |residual x| := by
-                rw [abs_mul, abs_mul, abs_of_nonneg hdt0]
-        _ ≤ E + dt * (forceLipschitz * E) + dt * R := by
-              exact add_le_add
-                (add_le_add (hs.2 x) (mul_le_mul_of_nonneg_left (hforce x) hdt0))
-                (mul_le_mul_of_nonneg_left (hr x) hdt0)
-        _ = (1 + forceLipschitz * dt) * E + dt * R := by ring
     calc
       |s.position x + dt *
           (s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x)| ≤
@@ -209,7 +208,7 @@ theorem phaseStepForced_bound (dt E R : ℝ) (residual : Site → ℝ)
                       dt * residual x)| := abs_add_le _ _
                 _ = _ := by rw [abs_mul, abs_of_nonneg hdt0]
       _ ≤ E + dt * ((1 + forceLipschitz * dt) * E + dt * R) :=
-        add_le_add (hs.1 x) (mul_le_mul_of_nonneg_left hv hdt0)
+        add_le_add (hs.1 x) (mul_le_mul_of_nonneg_left (hvelocity x) hdt0)
       _ ≤ (1 + (forceLipschitz + 1) * dt) * E + dt * R := by
         rw [show (1 + (forceLipschitz + 1) * dt) * E + dt * R =
             E + dt * ((1 + forceLipschitz * dt) * E + dt * R) +
@@ -219,21 +218,8 @@ theorem phaseStepForced_bound (dt E R : ℝ) (residual : Site → ℝ)
           (add_nonneg (mul_nonneg hL hE) hR))
   · intro x
     simp only [phaseStepForced]
-    calc
-      |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
-          |s.velocity x| + |dt * scalarForce chi0 s.position x| +
-            |dt * residual x| := by
-              exact (abs_add_le _ _).trans
-                (add_le_add (abs_add_le _ _) (le_refl _))
-      _ = |s.velocity x| + dt * |scalarForce chi0 s.position x| +
-            dt * |residual x| := by
-              rw [abs_mul, abs_mul, abs_of_nonneg hdt0]
-      _ ≤ E + dt * (forceLipschitz * E) + dt * R := by
-            exact add_le_add
-              (add_le_add (hs.2 x) (mul_le_mul_of_nonneg_left (hforce x) hdt0))
-              (mul_le_mul_of_nonneg_left (hr x) hdt0)
-      _ ≤ (1 + (forceLipschitz + 1) * dt) * E + dt * R := by
-        nlinarith [mul_nonneg hdt0 hE]
+    apply (hvelocity x).trans
+    nlinarith [mul_nonneg hdt0 hE]
 
 theorem phaseStep_error_bound (dt E R : ℝ) (residual : Site → ℝ)
     (a b : ScalarPhase) (hdt0 : 0 ≤ dt) (hdt1 : dt ≤ 1)

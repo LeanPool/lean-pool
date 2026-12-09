@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConvergence
 
 /-!
@@ -22,25 +23,30 @@ Source: url:https://github.com/gpartin/LeanKleinGordonDerivation/tree/267aa17493
 Authors: G. D. Partin
 Status: verified
 Main declarations: `KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger`,
-  `KleinGordonFormal.c19_hessian_isotropy`,
   `KleinGordonFormal.smooth_standard_KG_native_evolution_bound`,
   `KleinGordonFormal.smooth_standard_KG_family_converges`
-Tags: mathematical-physics, Klein-Gordon-equation, Schrodinger-equation,
-  finite-difference-methods, lattice
+Tags: mathematical-physics, klein-gordon-equation, schrodinger-equation, finite-differences, lattice
 MSC: 35L05, 35Q40, 65M12, 81T25
+-/
+
+/-! ## Evolution estimates
 
 The formalization starts from a declared reciprocal two-field C19 lattice
-action, derives a selected scalar tangent, and proves its finite-mode
-Klein-Gordon and low-momentum Schrodinger readouts. Its main new result is an
-explicit finite-time stability-consistency theorem for exact native scalar
-evolution near arbitrary smooth, non-plane-wave Klein-Gordon references.
+action and derives a selected scalar tangent with finite-mode Klein-Gordon
+and low-momentum Schrodinger readouts.
 
-The convergence theorem assumes vanishing time step, initial phase mismatch,
-and uniform fourth-directional long-wave defect. It proves sitewise convergence
-of position and staggered velocity on fixed finite horizons, with error bounded
-by `exp (458 * T) * (E0 + T * (Mt * dt^2 / 12 + 2 * Ms))`. It is not a theorem
-for arbitrary lattice data, the full nonlinear two-field action, or a
-fixed-physical-scale spatial interpolation limit.
+The reference satisfies the standard Klein-Gordon equation at the lattice
+sites and the C19 weighted Hessian identity. Joint spatial `C²` regularity
+implies the Hessian identity. For `0 < dt ≤ 1`, the finite-horizon estimate
+bounds the uniform phase error by
+`exp (458 * T) * (E0 + T * (Mt * dt^2 / 12 + 2 * Ms))`. Here `E0` bounds the
+initial phase error and `Mt` and `Ms` bound the fourth derivatives along the
+sampled time and positive-bond lines, respectively. The restrictions are
+`C⁴` along these lines.
+
+For families with a common `Mt` and fixed finite horizon, the time step,
+initial phase error bound, and fourth bond-derivative bound tend to zero.
+The position and staggered-velocity errors then tend to zero at every site.
 -/
 
 @[expose] public section

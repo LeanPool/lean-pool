@@ -121,7 +121,6 @@ theorem iterationError_finite_time_bound (dt E0 R T : ℝ) (n : ℕ)
     (horizon : (n : ℝ) * dt ≤ T) :
     iterationError dt E0 R n ≤
       Real.exp ((forceLipschitz + 1) * T) * (E0 + T * R) := by
-  have hT : 0 ≤ T := le_trans (mul_nonneg (by positivity) hdt) horizon
   have hpow := growth_power_exp_bound dt T n hdt horizon
   have hinside : E0 + (n : ℝ) * dt * R ≤ E0 + T * R := by
     have hscaled := mul_le_mul_of_nonneg_right horizon hR

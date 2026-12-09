@@ -1,15 +1,14 @@
 slug: klein-gordon-derivation
 title: General smooth-reference convergence for a C19 Klein-Gordon lattice
 summary: >-
-  Starting from a declared reciprocal two-field C19 lattice action, derives a
-  selected scalar tangent and proves finite-mode Klein-Gordon and low-momentum
-  Schrodinger readouts. It constructs the exact native scalar phase evolution
-  and proves sitewise finite-horizon convergence near arbitrary smooth,
-  non-plane-wave standard Klein-Gordon references, with the explicit error
-  bound exp(458 T) [E0 + T (Mt dt^2 / 12 + 2 Ms)]. The convergence assumptions
-  require vanishing time step, initial mismatch, and uniform fourth-directional
-  long-wave defect; the result is not full nonlinear or arbitrary-data
-  convergence.
+  Derives a scalar tangent and finite-mode Klein-Gordon and Schrodinger readouts
+  from a reciprocal two-field C19 lattice action. For standard Klein-Gordon
+  references satisfying the C19 weighted Hessian identity, the exact scalar
+  evolution has a uniform finite-horizon phase error estimate. It requires
+  positive time steps at most one and smooth time and bond restrictions with
+  uniform fourth-derivative bounds. With a common time-derivative bound, the
+  position and staggered-velocity errors tend to zero sitewise as the time step,
+  uniform initial phase error bound, and fourth bond-derivative bound vanish.
 branch: mathematical physics
 entry_module: LeanPool.KleinGordonDerivation
 authors:
@@ -30,7 +29,6 @@ provenance_evidence: >-
   Lean proofs, refactoring, documentation, and Lean Pool port.
 main_declarations:
 - KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
-- KleinGordonFormal.c19_hessian_isotropy
 - KleinGordonFormal.smooth_standard_KG_native_evolution_bound
 - KleinGordonFormal.smooth_standard_KG_family_converges
 main_results:
@@ -39,27 +37,26 @@ main_results:
     Packages the action-derived selected scalar tangent, normalized
     long-wave Klein-Gordon spectral readout, and positive-frequency
     low-momentum Schrodinger finite-mode readout.
-- declaration: KleinGordonFormal.c19_hessian_isotropy
-  informal: >-
-    Proves directly from the eighteen directed C19 bonds and their integer
-    weights that mixed Hessian terms cancel and the three diagonal terms share
-    coefficient twelve.
 - declaration: KleinGordonFormal.smooth_standard_KG_native_evolution_bound
   informal: >-
-    Bounds the exact native scalar phase evolution against a sampled arbitrary
-    smooth standard Klein-Gordon reference on a finite horizon by
-    exp(458 T) [E0 + T (Mt dt^2 / 12 + 2 Ms)].
+    For positive time steps at most one, bounds the uniform phase error between
+    the exact scalar evolution and sampled references satisfying the standard
+    Klein-Gordon equation at lattice sites and the C19 weighted Hessian identity. The time and positive-bond
+    restrictions are C4 and have uniform fourth-derivative bounds Mt and Ms.
+    On a horizon T with uniform initial phase error at most E0, the error is
+    bounded by exp(458 T) [E0 + T (Mt dt^2 / 12 + 2 Ms)].
 - declaration: KleinGordonFormal.smooth_standard_KG_family_converges
   informal: >-
-    Proves sitewise convergence of both position and staggered velocity for
-    families of exact native scalar evolutions near arbitrary smooth,
-    non-plane-wave Klein-Gordon references when the stated consistency and
-    initialization defects vanish.
+    For standard Klein-Gordon references satisfying the C19 weighted Hessian
+    identity and C4 time and positive-bond restrictions, the fourth
+    time-derivative bound is common to the family. On a fixed finite horizon, the position and staggered-velocity
+    errors vanish at every site as the time step, the uniform initial phase
+    error bound, and the fourth bond-derivative bound all tend to zero.
 tags:
 - mathematical-physics
 - klein-gordon-equation
 - schrodinger-equation
-- finite-difference-methods
+- finite-differences
 - lattice
 msc:
 - 35L05

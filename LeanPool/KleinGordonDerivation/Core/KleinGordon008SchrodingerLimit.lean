@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 module
 
-public import LeanPool.KleinGordonDerivation.Core.KleinGordon007Certificate
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon004Continuum
 
 /-! # Positive-frequency low-momentum envelope limit -/
 

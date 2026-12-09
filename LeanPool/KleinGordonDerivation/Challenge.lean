@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConvergence
 meta import LeanPoolLinters.Challenge
 
@@ -19,13 +20,6 @@ public theorem problem_v405_yields_klein_gordon_and_schrodinger :
     V405KleinGordonSchrodingerCertificate :=
   sorry
 
-public theorem problem_c19_hessian_isotropy :
-    ∀ (xx yy zz xy xz yz : ℝ),
-      2 * (positiveBonds.map fun b => (b.weight : ℝ) *
-        bondHessianQuadratic b xx yy zz xy xz yz).sum =
-        speedSq * (xx + yy + zz) :=
-  sorry
-
 public theorem problem_smooth_standard_KG_native_evolution_bound :
     ∀ (dt E0 Mt Ms T : ℝ) (n : ℕ) (f : Wave) (initial : ScalarPhase)
       (_hdt : 0 < dt) (_hdtOne : dt ≤ 1)
@@ -34,7 +28,7 @@ public theorem problem_smooth_standard_KG_native_evolution_bound :
       (_hKG : ∀ t x,
         kgOperator speedSq (square chi0) f t
           (sitePoint x).1 (sitePoint x).2.1 (sitePoint x).2.2 = 0)
-      (_hessian : C19HessianCompatible f)
+      (_isotropic : C19IsotropicWave f)
       (_htsmooth : ∀ x, ContDiff ℝ 4 (timeLine f x))
       (_htfourth : ∀ x s, |iteratedDeriv 4 (timeLine f x) s| ≤ Mt)
       (_hssmooth : ∀ t x b, b ∈ positiveBonds →
@@ -61,7 +55,7 @@ public theorem problem_smooth_standard_KG_family_converges :
       (_hKG : ∀ a t x,
         kgOperator speedSq (square chi0) (f a) t
           (sitePoint x).1 (sitePoint x).2.1 (sitePoint x).2.2 = 0)
-      (_hessian : ∀ a, C19HessianCompatible (f a))
+      (_isotropic : ∀ a, C19IsotropicWave (f a))
       (_htsmooth : ∀ a x, ContDiff ℝ 4 (timeLine (f a) x))
       (_htfourth : ∀ a x s,
         |iteratedDeriv 4 (timeLine (f a) x) s| ≤ Mt)

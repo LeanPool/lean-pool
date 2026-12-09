@@ -3,12 +3,12 @@ version: v0.4
 project:
   name: General smooth-reference convergence for a C19 Klein-Gordon lattice
   description: >-
-    Starting from a declared reciprocal two-field C19 lattice action, derives a
-    selected scalar tangent and proves finite-mode Klein-Gordon and low-momentum
-    Schrodinger readouts. It constructs the exact native scalar phase evolution
-    and proves sitewise finite-horizon convergence near arbitrary smooth,
-    non-plane-wave standard Klein-Gordon references, with an explicit error
-    estimate. The result is not full nonlinear or arbitrary-data convergence.
+    Finite-mode Klein-Gordon and Schrodinger readouts from a reciprocal C19
+    lattice action, and finite-horizon scalar evolution estimates for standard
+    Klein-Gordon references with C19 Hessian isotropy and uniform fourth
+    derivatives along the sample lines. A uniform time-derivative bound over
+    the family yields sitewise convergence in position and staggered velocity
+    when the step, initial phase error bound, and fourth bond-derivative bound vanish.
   authors:
   - G. D. Partin
   license: MIT
@@ -35,7 +35,6 @@ status:
   sorry_in_definitions: 0
   main_results:
   - declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
-  - declaration: KleinGordonFormal.c19_hessian_isotropy
   - declaration: KleinGordonFormal.smooth_standard_KG_native_evolution_bound
   - declaration: KleinGordonFormal.smooth_standard_KG_family_converges
 automation:
