@@ -34,7 +34,7 @@ import LeanPool.FixedSunPlanetaryKAM.Provider.Planetary.ProperlyDegenerateKAM
 /-!
 # Frozen theorem `KAM.Planetary.properlyDegenerateKAM`
 
-Armstrong and Komargodski approved this statement on 2026-10-27 (decision D20).
+KAM-dev's decision D20 records Scott Armstrong's freeze of the track P statements on 2026-10-27.
 The proof uses the assembled `KAM.Provider.Planetary.properlyDegenerateKAM`.
 -/
 

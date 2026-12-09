@@ -26,9 +26,8 @@ license: Apache-2.0
 status: verified
 provenance: AI
 provenance_note: >-
-  Armstrong and Komargodski directed the project and approved the frozen
-  mathematical statements. The development records Claude and Codex agents
-  as proof authors.
+  Armstrong and Komargodski directed the development. KAM-dev records
+  Claude and Codex agents as proof authors.
 main_declarations:
 - KAM.Planetary.fixedSunPlanetaryKAM
 main_results:
