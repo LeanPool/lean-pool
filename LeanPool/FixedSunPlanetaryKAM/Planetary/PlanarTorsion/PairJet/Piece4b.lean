@@ -13,9 +13,9 @@ public import LeanPool.FixedSunPlanetaryKAM.Planetary.PlanarTorsion.PairJet.Redu
 /-!
 # Planar quartic torsion: Fourier expansion and torus average of pieces of the pair jet
 
-Blueprint P, Part 11b (`stepP:p11b:pj-bin`, `stepP:p11b:pj-avg`): the pieces q4112 of the binomial
-expansion are expanded as finite Fourier sums (`p11cPJLN_*` neutral terms, `p11cPJLC_*` charged
-terms) and averaged over the torus; only the neutral terms contribute.
+Blueprint P, Part 11b (`stepP:p11b:pj-bin`, `stepP:p11b:pj-avg`).
+The binomial pieces q4112 are finite Fourier sums. The `p11cPJLN_*`
+terms are neutral and contribute to the torus average. The `p11cPJLC_*` terms are charged.
 See `PairJet.Rot` for the table regeneration procedure.
 -/
 
