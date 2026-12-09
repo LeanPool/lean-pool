@@ -126,66 +126,24 @@ theorem p11_resc_pure (hC : P11SecularSpec D C) {Fast : P11FastData n} {nu eps c
     eps ^ j * ‖p11PartialVec (Fin.append α (0 : Fin n → ℕ)) (p11DevH A) (Fin.append J ρ)‖ ≤
       eps ^ j * C.L + F * (C.MF + 1) * (4 * k1 * eps * Real.log (1 / eps) ^ (C.tau + 1)) +
         F * (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) := by
-  obtain ⟨hK2, hs1, hs2⟩ := slow_pos hC hnu heps hεM
-  have hspec := p11s2_spec hC hK2
+  have hdev := p11_resc_pure_dev hC hnu heps hεM hFs hA hc0 hzs h5 α j hα J ρ hJ hρ
+    hP hη hs1' hs1small hl
+  have hspec := (p11s2_spec hC (slow_pos hC hnu heps hεM).1).1
   have hs1r := p11s1_le C eps
-  obtain ⟨hγ0, hτ0, hL1, hrC0, -, hσ0, -, hrz0, -, hMF⟩ := fast_consts hC
+  have hrC := (fast_consts hC).2.2.2.1
   have hJball : J ∈ ball (KAM.realInclusion n C.J0) (2 * C.rC) := by
-    rw [mem_ball_iff_norm]; linarith
-  have hmain := p11_dev_main_h hC hJball α (by omega) (by omega)
-  have hd := p11_dev_J_bound hC hnu heps hεM hFs hA hzs h5 α J ρ hJ hρ
-  have hXY : ‖p11PartialVec (Fin.append α (0 : Fin n → ℕ)) (p11DevH A) (Fin.append J ρ)‖ ≤
-      (eps * p11DevA C eps α + p11DevG C nu eps c α 0) + C.L :=
-    calc _ = ‖(p11PartialVec (Fin.append α (0 : Fin n → ℕ)) (p11DevH A) (Fin.append J ρ) -
-          p11PartialVec α (fun (J' : P11CVec n) (_ : Fin 1) => C.h J') J) +
-          p11PartialVec α (fun (J' : P11CVec n) (_ : Fin 1) => C.h J') J‖ := by
-            rw [sub_add_cancel]
-      _ ≤ _ := (norm_add_le _ _).trans (add_le_add hd hmain)
-  have hP0 : 0 ≤ ∏ i, ((α i).factorial : ℝ) := Finset.prod_nonneg fun _ _ => by positivity
-  have hPα : (∏ i, ((α i).factorial : ℝ)) ≤ F := by
-    refine (p11_resc_prod_le α).trans ?_
-    rw [hα]; exact hP
-  have hη0 : 0 ≤ p11eta1 C eps := by
-    obtain ⟨-, -, -, -, hGd, -, -, -, -, -, -, -, -, hGη, -⟩ := hFs
-    have hr : 0 < C.rz / 2 := by positivity
-    have := hGη (KAM.realInclusion n C.J0) (by
-      simp only [sub_self, norm_zero, Nat.ofNat_pos, div_pos_iff_of_pos_right]
-      positivity) 0 (by simpa using hr)
-    exact (norm_nonneg _).trans this
-  -- the three terms
-  have hF0 : 0 ≤ F := (Nat.cast_nonneg _).trans hP
-  have hRη : 0 ≤ C.MF + p11eta1 C eps := by linarith
-  have t1 : eps ^ j * (eps * p11DevA C eps α) ≤
-      (∏ i, ((α i).factorial : ℝ)) * (C.MF + p11eta1 C eps) * (4 * eps / p11s1 C eps) :=
-    p11_num_a heps hs1 hP0 hRη hs1small _ j hα
-  have t1' : (∏ i, ((α i).factorial : ℝ)) * (C.MF + p11eta1 C eps) * (4 * eps / p11s1 C eps) ≤
-      F * (C.MF + 1) * (4 * k1 * eps * Real.log (1 / eps) ^ (C.tau + 1)) := by
-    have h1 : C.MF + p11eta1 C eps ≤ C.MF + 1 := by linarith
-    have h0 : 0 ≤ 4 * eps / p11s1 C eps := by positivity
-    have hF1 : 0 ≤ F * (C.MF + 1) := by positivity
-    calc _ ≤ F * (C.MF + 1) * (4 * eps / p11s1 C eps) := by gcongr
-      _ ≤ _ := by gcongr
-  have t2 : eps ^ j * p11DevG C nu eps c α 0 ≤
-      (∏ i, ((α i).factorial : ℝ)) * (∏ i, (((0 : Fin n → ℕ) i).factorial : ℝ)) *
-        4 ^ (∑ i, (0 : Fin n → ℕ) i) *
-        (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) :=
-    p11_num_g heps h5 hP0 (Finset.prod_nonneg fun _ _ => by positivity) hc0
-      (Real.rpow_nonneg (by linarith) _) _ _ j (by simpa using hα)
-  have t2' : (∏ i, ((α i).factorial : ℝ)) * (∏ i, (((0 : Fin n → ℕ) i).factorial : ℝ)) *
-        4 ^ (∑ i, (0 : Fin n → ℕ) i) *
-        (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) ≤
-      F * (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) := by
-    simp only [Pi.zero_apply, Nat.factorial_zero, Nat.cast_one, Finset.prod_const_one, mul_one,
-      Finset.sum_const_zero, pow_zero]
-    have : 0 ≤ c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2) := by
-      have := Real.rpow_nonneg (show 0 ≤ Real.log (1 / eps) by linarith) (5 * C.tau + 2)
-      positivity
-    gcongr
-  calc eps ^ j * ‖p11PartialVec (Fin.append α (0 : Fin n → ℕ)) (p11DevH A) (Fin.append J ρ)‖
-      ≤ eps ^ j * ((eps * p11DevA C eps α + p11DevG C nu eps c α 0) + C.L) := by gcongr
-    _ = eps ^ j * (eps * p11DevA C eps α) + eps ^ j * p11DevG C nu eps c α 0 + eps ^ j * C.L := by
-        ring
-    _ ≤ _ := by linarith
+    rw [mem_ball_iff_norm]
+    linarith
+  let main := p11PartialVec α (fun (J' : P11CVec n) (_ : Fin 1) => C.h J') J
+  let value := p11PartialVec (Fin.append α (0 : Fin n → ℕ)) (p11DevH A) (Fin.append J ρ)
+  have hmain : ‖main‖ ≤ C.L := p11_dev_main_h hC hJball α (by omega) (by omega)
+  have hsplit := mul_le_mul_of_nonneg_left (norm_le_norm_add_norm_sub' value main)
+    (pow_nonneg heps.le j)
+  rw [mul_add] at hsplit
+  have hscaled := mul_le_mul_of_nonneg_left hmain (pow_nonneg heps.le j)
+  change eps ^ j * ‖value - main‖ ≤ _ at hdev
+  change eps ^ j * ‖value‖ ≤ _
+  linarith only [hsplit, hscaled, hdev]
 
 /-- The main `ΩTilde`-term of a partial with a `ρTilde`-index is bounded by `L`. -/
 theorem p11_resc_Om (hC : P11SecularSpec D C) {nu eps : ℝ} (hnu : 1 ≤ nu) (heps : 0 < eps)
@@ -327,94 +285,28 @@ theorem p11_resc_rho (hC : P11SecularSpec D C) {Fast : P11FastData n} {nu eps c 
       eps * C.L + F * (c * (1 + k2) * eps ^ 2 * Real.log (1 / eps) ^ (2 * C.tau + 1)) +
         F * 4 ^ ((p11PatchData D).mu + 2) *
           (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) := by
-  obtain ⟨hK2, hs1, hs2⟩ := slow_pos hC hnu heps hεM
-  have hspec := p11s2_spec hC hK2
-  have hs1r := p11s1_le C eps
-  obtain ⟨hγ0, hτ0, hL1, hrC0, -, hσ0, -, hrz0, -, hMF⟩ := fast_consts hC
-  have hJball : J ∈ ball (KAM.realInclusion n C.J0) (2 * C.rC) := by
-    rw [mem_ball_iff_norm]; linarith
-  have hd := p11_dev_rho_bound hC hnu heps hεM hA hzs h5 i α γ J ρ hJ hρ
-  have hOm := p11_resc_Om hC hnu heps hεM i α γ j hα hj J ρ hJ hρ
-  have hXY : ‖p11PartialVec (Fin.append α γ + Pi.single (Fin.natAdd n i) 1) (p11DevH A)
-      (Fin.append J ρ)‖ ≤ eps * C.L + (eps * p11DevZ C nu eps c α γ +
-        p11DevG C nu eps c α (γ + Pi.single i 1 : Fin n → ℕ)) := by
-    calc _ = ‖(p11PartialVec (Fin.append α γ + Pi.single (Fin.natAdd n i) 1) (p11DevH A)
-          (Fin.append J ρ) - (eps : ℂ) • p11PartialVec (Fin.append α γ)
-          (fun (I : P11CVec (n + n)) (_ : Fin 1) =>
-            (2 * Real.pi : ℂ)⁻¹ * C.Omega (fun k : Fin n => I (Fin.castAdd n k)) i)
-          (Fin.append J ρ)) + (eps : ℂ) • p11PartialVec (Fin.append α γ)
-          (fun (I : P11CVec (n + n)) (_ : Fin 1) =>
-            (2 * Real.pi : ℂ)⁻¹ * C.Omega (fun k : Fin n => I (Fin.castAdd n k)) i)
-          (Fin.append J ρ)‖ := by rw [sub_add_cancel]
-      _ ≤ _ := by
-        refine (norm_add_le _ _).trans ?_
-        rw [add_comm (eps * C.L)]
-        refine add_le_add hd ?_
-        rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg heps.le]
-        exact mul_le_mul_of_nonneg_left hOm heps.le
-  have hF0 : 0 ≤ F := (Nat.cast_nonneg _).trans hP
-  have hP0 : 0 ≤ ∏ k, ((α k).factorial : ℝ) := Finset.prod_nonneg fun _ _ => by positivity
-  have hQ0 : 0 ≤ ∏ k, ((γ k).factorial : ℝ) := Finset.prod_nonneg fun _ _ => by positivity
-  have hPQ : (∏ k, ((α k).factorial : ℝ)) * (∏ k, ((γ k).factorial : ℝ)) ≤ F :=
-    (p11_resc_prod2_le α γ).trans (by
-      rw [hα]
-      exact le_trans (by exact_mod_cast Nat.factorial_le (Nat.le_succ j)) hP)
-  have hM0 : 0 ≤ c * (eps + p11eta1 C eps) := by positivity
-  have hlx : 1 ≤ Real.log (1 / eps) ^ (2 * C.tau + 1) := Real.one_le_rpow hl (by linarith)
-  have hl5 : 0 ≤ Real.log (1 / eps) ^ (5 * C.tau + 2) :=
-    Real.rpow_nonneg (by linarith) _
-  have tz : eps ^ j * (eps * p11DevZ C nu eps c α γ) ≤
-      eps * ((∏ k, ((α k).factorial : ℝ)) * (∏ k, ((γ k).factorial : ℝ)) *
-        (c * (eps + p11eta1 C eps))) :=
-    p11_num_z heps h5 hP0 hQ0 hM0 _ _ j hα
-  have tz' : eps * ((∏ k, ((α k).factorial : ℝ)) * (∏ k, ((γ k).factorial : ℝ)) *
-        (c * (eps + p11eta1 C eps))) ≤
-      F * (c * (1 + k2) * eps ^ 2 * Real.log (1 / eps) ^ (2 * C.tau + 1)) :=
-    p11_num_z_final heps hc0 hη0 hlx (mul_nonneg hP0 hQ0) hPQ hη
-  have hsum2 : ∑ k, (γ + Pi.single i 1 : Fin n → ℕ) k = ∑ k, γ k + 1 := by
-    simp [Finset.sum_add_distrib]
-  have tg : eps ^ j * p11DevG C nu eps c α (γ + Pi.single i 1 : Fin n → ℕ) ≤
-      (∏ k, ((α k).factorial : ℝ)) * (∏ k, (((γ + Pi.single i 1 : Fin n → ℕ) k).factorial : ℝ)) *
-        4 ^ (∑ k, (γ + Pi.single i 1 : Fin n → ℕ) k) *
-        (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) :=
-    p11_num_g heps h5 hP0 (Finset.prod_nonneg fun _ _ => by positivity) hc0 hl5 _ _ j
-      (by rw [hsum2]; omega)
-  have tg' : (∏ k, ((α k).factorial : ℝ)) *
-        (∏ k, (((γ + Pi.single i 1 : Fin n → ℕ) k).factorial : ℝ)) *
-        4 ^ (∑ k, (γ + Pi.single i 1 : Fin n → ℕ) k) *
-        (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) ≤
-      F * 4 ^ ((p11PatchData D).mu + 2) *
-        (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) := by
-    have hPQ2 : (∏ k, ((α k).factorial : ℝ)) *
-        (∏ k, (((γ + Pi.single i 1 : Fin n → ℕ) k).factorial : ℝ)) ≤ F :=
-      (p11_resc_prod2_le α (γ + Pi.single i 1 : Fin n → ℕ)).trans (by
-        rw [hsum2]
-        refine le_trans ?_ hP
-        have : ∑ k, α k + (∑ k, γ k + 1) = j + 1 := by omega
-        rw [this])
-    have h4 : (4 : ℝ) ^ (∑ k, (γ + Pi.single i 1 : Fin n → ℕ) k) ≤
-        4 ^ ((p11PatchData D).mu + 2) := by
-      rw [hsum2]
-      exact pow_le_pow_right₀ (by norm_num) (by omega)
-    have hnn : 0 ≤ c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2) := by positivity
-    have hP1 : 0 ≤ (∏ k, ((α k).factorial : ℝ)) *
-        (∏ k, (((γ + Pi.single i 1 : Fin n → ℕ) k).factorial : ℝ)) :=
-      mul_nonneg hP0 (Finset.prod_nonneg fun _ _ => by positivity)
-    calc _ ≤ F * 4 ^ ((p11PatchData D).mu + 2) *
-          (c * eps ^ 2 * Real.log (1 / eps) ^ (5 * C.tau + 2)) := by
-            refine mul_le_mul_of_nonneg_right ?_ hnn
-            exact mul_le_mul hPQ2 h4 (by positivity) hF0
-      _ ≤ _ := le_rfl
-  have hLe : eps ^ j * (eps * C.L) ≤ eps * C.L := by
-    have : 0 ≤ eps * C.L := by positivity
-    nlinarith [pow_le_one₀ heps.le he1 (n := j)]
-  calc eps ^ j * ‖p11PartialVec (Fin.append α γ + Pi.single (Fin.natAdd n i) 1) (p11DevH A)
-        (Fin.append J ρ)‖
-      ≤ eps ^ j * (eps * C.L + (eps * p11DevZ C nu eps c α γ +
-        p11DevG C nu eps c α (γ + Pi.single i 1 : Fin n → ℕ))) := by gcongr
-    _ = eps ^ j * (eps * C.L) + eps ^ j * (eps * p11DevZ C nu eps c α γ) +
-        eps ^ j * p11DevG C nu eps c α (γ + Pi.single i 1 : Fin n → ℕ) := by ring
-    _ ≤ _ := by linarith
+  have hdev := p11_resc_rho_dev hC hnu heps hεM hA hc0 hzs h5 i α γ j hα hj J ρ hJ hρ
+    hP he1 hη0 hη hl
+  let main := p11PartialVec (Fin.append α γ) (fun (I : P11CVec (n + n)) (_ : Fin 1) =>
+    (2 * Real.pi : ℂ)⁻¹ * C.Omega (fun k : Fin n => I (Fin.castAdd n k)) i) (Fin.append J ρ)
+  let value := p11PartialVec (Fin.append α γ + Pi.single (Fin.natAdd n i) 1) (p11DevH A)
+    (Fin.append J ρ)
+  have hmain : ‖main‖ ≤ C.L := p11_resc_Om hC hnu heps hεM i α γ j hα hj J ρ hJ hρ
+  have hsplit := mul_le_mul_of_nonneg_left
+    (norm_le_norm_add_norm_sub' value ((eps : ℂ) • main)) (pow_nonneg heps.le j)
+  rw [mul_add] at hsplit
+  have hnorm : ‖(eps : ℂ) • main‖ ≤ eps * C.L := by
+    rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg heps.le]
+    exact mul_le_mul_of_nonneg_left hmain heps.le
+  have hscaled : eps ^ j * ‖(eps : ℂ) • main‖ ≤ eps * C.L := by
+    calc
+      _ ≤ 1 * ‖(eps : ℂ) • main‖ :=
+        mul_le_mul_of_nonneg_right (pow_le_one₀ heps.le he1) (norm_nonneg _)
+      _ = ‖(eps : ℂ) • main‖ := one_mul _
+      _ ≤ _ := hnorm
+  change eps ^ j * ‖value - (eps : ℂ) • main‖ ≤ _ at hdev
+  change eps ^ j * ‖value‖ ≤ _
+  linarith only [hsplit, hscaled, hdev]
 
 /-- Rescaled deviation bound. -/
 theorem p11_dev_resc (hC : P11SecularSpec D C) {nu : ℝ} (hnu : 1 ≤ nu) :
