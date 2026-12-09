@@ -23,8 +23,10 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlencode
 
+from lean_pool.challenges import PAIR_CACHE
 from lean_pool.indexes import requires_project_roots, structure_errors
 from lean_pool.registry import card_path, read_revision
+from lean_pool.validation_cache import read_receipts, write_receipts
 
 ARTIFACT = "rebase-project-build"
 ARCHIVE = f"{ARTIFACT}.tar.gz"
@@ -42,6 +44,9 @@ PINNED_INPUTS = (
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 PROJECT = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 CARD = re.compile(r"^  - slug: ([A-Za-z0-9_-]+)[ \t]*$", re.MULTILINE)
+CHALLENGE_RECEIPT = re.compile(
+    r"challenge:(LeanPool\.([A-Za-z][A-Za-z0-9_]*)\.Submission):([0-9a-f]{64})\Z"
+)
 
 
 def git(root: Path, *arguments: str) -> str:
@@ -300,6 +305,29 @@ def _build_file_for_project(relative: PurePosixPath, projects: set[str]) -> bool
     )
 
 
+def _challenge_candidates(value: object) -> dict[str, dict[str, Any]]:
+    """Keep pass candidates whose module and fingerprint agree with their key."""
+    if not isinstance(value, dict):
+        return {}
+    candidates = {}
+    for key, receipt in value.items():
+        match = CHALLENGE_RECEIPT.fullmatch(key) if isinstance(key, str) else None
+        if (
+            not match
+            or not isinstance(receipt, dict)
+            or receipt.get("passed") is not True
+        ):
+            continue
+        module, project, fingerprint = match.groups()
+        if receipt == {
+            "fingerprint": fingerprint,
+            "modules": [module, f"LeanPool.{project}.Imports"],
+            "passed": True,
+        }:
+            candidates[key] = receipt
+    return candidates
+
+
 def pack(root: Path, base: str, head: str, output: Path) -> None:
     """Store only compiled PR project modules, not the whole 7 GiB pool."""
     projects = _projects(root, base, head)
@@ -308,6 +336,9 @@ def pack(root: Path, base: str, head: str, output: Path) -> None:
         "head": head,
         "projects": projects,
         "sources": _source_hashes(root, projects),
+        "challenge_receipts": _challenge_candidates(
+            read_receipts(root / PAIR_CACHE / "passes.json")
+        ),
         "inputs": {
             name: hashlib.sha256((root / name).read_bytes()).hexdigest()
             for name in PINNED_INPUTS
@@ -387,6 +418,8 @@ def restore(
     With ``changed_sources``, project sources may differ from the packed build:
     only modules whose own source is unchanged are restored, and Lake's traces
     still decide which of those are reusable after their imports changed.
+    Challenge receipts remain candidates in either mode. Pair validation after
+    the build matches them against the current compiled inputs.
     """
     endpoint = f"repos/{repository}/actions/runs/{run_id}/artifacts?per_page=100"
     artifacts = [
@@ -455,6 +488,10 @@ def restore(
             if changed_sources:
                 members = _unchanged_members(root, members, sources)
             _restore_build_files(root, archive, members)
+            if receipts := _challenge_candidates(manifest.get("challenge_receipts")):
+                directory = root / PAIR_CACHE
+                existing = read_receipts(directory / "passes.json")
+                write_receipts(directory, existing | receipts)
 
 
 def restore_new_main_projects(
