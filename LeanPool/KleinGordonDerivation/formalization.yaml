@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: General smooth-reference convergence for a C19 Klein-Gordon lattice
+  description: >-
+    Starting from a declared reciprocal two-field C19 lattice action, derives a
+    selected scalar tangent and proves finite-mode Klein-Gordon and low-momentum
+    Schrodinger readouts. It constructs the exact native scalar phase evolution
+    and proves sitewise finite-horizon convergence near arbitrary smooth,
+    non-plane-wave standard Klein-Gordon references, with an explicit error
+    estimate. The result is not full nonlinear or arbitrary-data convergence.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 35L05
+  - 35Q40
+  - 65M12
+  - 81T25
+sources:
+- title: Lean Klein-Gordon and Schrodinger Derivation
+  id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/267aa174933cae6ddf1f7807a5198a5a318d8572
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization revision.
+related_formalizations:
+- name: gpartin/LeanKleinGordonDerivation
+  id: https://github.com/gpartin/LeanKleinGordonDerivation
+  relationship: adapts
+  note: >-
+    Source revision recorded on import:
+    267aa174933cae6ddf1f7807a5198a5a318d8572.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
+  - declaration: KleinGordonFormal.c19_hessian_isotropy
+  - declaration: KleinGordonFormal.smooth_standard_KG_native_evolution_bound
+  - declaration: KleinGordonFormal.smooth_standard_KG_family_converges
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by AI under human direction.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

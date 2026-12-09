@@ -1,0 +1,68 @@
+slug: klein-gordon-derivation
+title: General smooth-reference convergence for a C19 Klein-Gordon lattice
+summary: >-
+  Starting from a declared reciprocal two-field C19 lattice action, derives a
+  selected scalar tangent and proves finite-mode Klein-Gordon and low-momentum
+  Schrodinger readouts. It constructs the exact native scalar phase evolution
+  and proves sitewise finite-horizon convergence near arbitrary smooth,
+  non-plane-wave standard Klein-Gordon references, with the explicit error
+  bound exp(458 T) [E0 + T (Mt dt^2 / 12 + 2 Ms)]. The convergence assumptions
+  require vanishing time step, initial mismatch, and uniform fourth-directional
+  long-wave defect; the result is not full nonlinear or arbitrary-data
+  convergence.
+branch: mathematical physics
+entry_module: LeanPool.KleinGordonDerivation
+authors:
+- G. D. Partin
+source:
+  title: Lean Klein-Gordon and Schrodinger Derivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanKleinGordonDerivation/tree/267aa174933cae6ddf1f7807a5198a5a318d8572
+  github_repo: gpartin/LeanKleinGordonDerivation
+  commit: 267aa174933cae6ddf1f7807a5198a5a318d8572
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical investigation, selected the framework
+  and target claims, and reviewed the results. AI agents produced most of the
+  Lean proofs, refactoring, documentation, and Lean Pool port.
+main_declarations:
+- KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
+- KleinGordonFormal.c19_hessian_isotropy
+- KleinGordonFormal.smooth_standard_KG_native_evolution_bound
+- KleinGordonFormal.smooth_standard_KG_family_converges
+main_results:
+- declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
+  informal: >-
+    Packages the action-derived selected scalar tangent, normalized
+    long-wave Klein-Gordon spectral readout, and positive-frequency
+    low-momentum Schrodinger finite-mode readout.
+- declaration: KleinGordonFormal.c19_hessian_isotropy
+  informal: >-
+    Proves directly from the eighteen directed C19 bonds and their integer
+    weights that mixed Hessian terms cancel and the three diagonal terms share
+    coefficient twelve.
+- declaration: KleinGordonFormal.smooth_standard_KG_native_evolution_bound
+  informal: >-
+    Bounds the exact native scalar phase evolution against a sampled arbitrary
+    smooth standard Klein-Gordon reference on a finite horizon by
+    exp(458 T) [E0 + T (Mt dt^2 / 12 + 2 Ms)].
+- declaration: KleinGordonFormal.smooth_standard_KG_family_converges
+  informal: >-
+    Proves sitewise convergence of both position and staggered velocity for
+    families of exact native scalar evolutions near arbitrary smooth,
+    non-plane-wave Klein-Gordon references when the stated consistency and
+    initialization defects vanish.
+tags:
+- mathematical-physics
+- klein-gordon-equation
+- schrodinger-equation
+- finite-difference-methods
+- lattice
+msc:
+- 35L05
+- 35Q40
+- 65M12
+- 81T25
