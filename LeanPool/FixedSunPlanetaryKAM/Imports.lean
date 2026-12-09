@@ -829,6 +829,7 @@ public import LeanPool.FixedSunPlanetaryKAM.Strip.Limits
 public import LeanPool.FixedSunPlanetaryKAM.Strip.Periodic
 public import LeanPool.FixedSunPlanetaryKAM.Strip.RealRestriction
 public import LeanPool.FixedSunPlanetaryKAM.Strip.Regularity
+public import LeanPool.FixedSunPlanetaryKAM.Strip.Schwarz
 public import LeanPool.FixedSunPlanetaryKAM.Submission
 public import LeanPool.FixedSunPlanetaryKAM.Torus.Basic
 public import LeanPool.FixedSunPlanetaryKAM.Torus.FrozenAgreement
