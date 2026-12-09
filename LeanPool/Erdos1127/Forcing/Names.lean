@@ -792,7 +792,7 @@ lemma checkStage_props : ∀ α : M, IsOrdinalM α →
     rw [hval_α x hxα z, (ih β hβα).2.2 x hxβ z]
   exact heq_v ▸ opairM_appM_mem hfn_α hxα
 
-/-- Canonical check name `checkM ℙ x` (`x̌`) inside `M`. -/
+/-- Canonical check name `checkM ℙ x` inside `M`. -/
 noncomputable def checkM (x : M) : M :=
   checkStage ℙ (succOrdM (rankM x)) ⬝ₘ x
 

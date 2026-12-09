@@ -406,9 +406,9 @@ lemma def3_forces_appCheck (ℙ : ForcingPoset M) (fdot : M) :
     exact ⟨fun ⟨ca, cb, h1, h2, hf⟩ => by rw [← h1, ← h2] at hf; exact hf,
            fun h => ⟨checkM ℙ (xs 1), checkM ℙ (xs 2), rfl, rfl, h⟩⟩
 
-/-- If `q₁, q₂ ≤ p₀` force different ground-model values `b₁ ≠ b₂` for `ḟ(ǎ)` (where `p₀ ⊩* ḟ :
-  Ǎ → B̌`),
-then `q₁` and `q₂` are incompatible in `ℙ`. -/
+/-- Suppose `p₀` forces `fdot` to be a function from the check name of `A` to that of `B`.
+Two extensions of `p₀` that force different ground-model values at the check name of `a` are
+incompatible. -/
 lemma forces_appCheck_incompat [Countable M] (ℙ : ForcingPoset M) {p₀ q₁ q₂ fdot A B a b₁ b₂ : M}
     (hfdot : IsPName ℙ fdot)
     (hp₀ : Forces ℙ p₀ funcFormula ![fdot, checkM ℙ A, checkM ℙ B])
@@ -461,8 +461,9 @@ lemma forces_appCheck_incompat [Countable M] (ℙ : ForcingPoset M) {p₀ q₁ q
     (appM_eq_of_mem hfuncH hmem1).symm.trans (appM_eq_of_mem hfuncH hmem2)
   exact hne ((embedG_inj ℙ hH).mp heq)
 
-/-- Every condition `q ≤ p₀` (where `p₀ ⊩* ḟ : Ǎ → B̌`) can be extended to `r ≤ q` deciding
-`ḟ(ǎ) = b̌` for some `b ∈ₘ B`. -/
+/-- Below a condition `p₀` that forces `fdot` to be a function from the check name of `A`
+to that of `B`, every `q ≤ p₀` has an extension deciding the value at the check name of `a`
+as the check name of some `b ∈ₘ B`. -/
 lemma decide_appCheck_exists [Countable M] (ℙ : ForcingPoset M) {p₀ q fdot A B a : M}
     (hfdot : IsPName ℙ fdot)
     (hp₀ : Forces ℙ p₀ funcFormula ![fdot, checkM ℙ A, checkM ℙ B])
@@ -922,7 +923,7 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
     obtain ⟨θ, hθ_ord, wo, hwo_bij⟩ := well_order_exists (ℙ.P ×ₘ B)
     -- Step predicate `GoodStep h idx`: `idx ∈ₘ θ` and `wo ⬝ₘ idx = opairM r b` extends `q` and
     -- every `fstM (h ⬝ₘ β)`
-    -- and forces `ḟ((domM h)̌) = b̌`!
+    -- and forces `fdot` at the check name of `domM h` to equal the check name of `b`.
     have hGood_def := definable_deciding_step ℙ fdot.1 q θ wo
     let stepFn : M → M := fun h => wo ⬝ₘ ordMinM _ hGood_def h
     have hstep_def : DefFn1 M stepFn :=
