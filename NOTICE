@@ -81,6 +81,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/CGMS                      https://github.com/Egly443/CGMS
   LeanPool/CIVAxisymmetric           https://github.com/scottnarmstrong/CIVAxisymmetric
   LeanPool/CaffarelliKohnNirenberg   https://github.com/scottnarmstrong/CaffarelliKohnNirenberg
+  LeanPool/CarberyRectangle          https://github.com/VjekoKovac/lean-carbery-rectangle
   LeanPool/CarlesonLT                https://github.com/roos-j/lean-lt-carleson
   LeanPool/CarlsonFunctions          https://github.com/bjbraams/lean-codes
   LeanPool/CatalyticRegisters        https://github.com/0thernes/catalytic-register-frontiers
@@ -176,6 +177,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/EvensVenkov               https://github.com/yooeonwoo/evens-venkov-lean
   LeanPool/EventStructures           https://github.com/vikraman/event-structures
   LeanPool/ExactMatrixExponents      https://github.com/openai/math
+  LeanPool/ExactVolumeBinPacking     https://github.com/Kuberwastaken/exact-volume-bin-packing
   LeanPool/ExoticFourSphere          https://github.com/openai/math
   LeanPool/ExpAlpha                  https://github.com/gvconly/efunctions-lean
   LeanPool/ExpChaotic                https://github.com/LR-UK/exp-chaotic
@@ -200,6 +202,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Flean                     https://github.com/josephmckinsey/flean
   LeanPool/FltRegular                https://github.com/leanprover-community/flt-regular
   LeanPool/FoZfc                     https://github.com/ishiut/fo_zfc
+  LeanPool/ForbiddenDifferences      https://github.com/google-deepmind/formal-papers-2025
   LeanPool/FormalLearningTheory      https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
   LeanPool/FormalizingGMT            https://github.com/uw-math-ai/FormalizingGMT
   LeanPool/FourExponentials          https://github.com/carlok/four-exponentials-palomar
@@ -342,6 +345,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/NonSoficGroup             https://github.com/openai/ten-proofs
   LeanPool/NoncommutativeAMGM        https://github.com/lowrank/noncommutative-amgm-lean
   LeanPool/NonpluripolarProducts     https://github.com/MingchenXia/SGPT-lean
+  LeanPool/NumberTheoryToolkit       https://github.com/Commutator-IO/EulerArchivesProofs
   LeanPool/OSforGFF                  https://github.com/mrdouglasny/OSforGFF
   LeanPool/OddPrimeValuationDistribution
                                      https://github.com/lyfar/gkp-carry-lean
@@ -604,6 +608,7 @@ MIT permission notice that follows them.
   LeanPool/SteinhausThreeGap         https://github.com/dkunert/three-gap-theorem-lean
       Copyright (c) 2026 Dirk Kunert
 
+  LeanPool/TseitinPCRSpace           https://github.com/ObuchiYuki/tseitin-pcr-linear-space
   LeanPool/TwoColoringOneRound       https://github.com/suomela/2-coloring-1-round
       Copyright (c) 2026 Jukka Suomela
 
