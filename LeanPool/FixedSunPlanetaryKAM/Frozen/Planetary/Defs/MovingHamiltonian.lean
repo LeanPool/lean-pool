@@ -39,7 +39,8 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- Moving-Sun reduced Hamiltonian divided by the mass parameter, Fejoz (28).
+/-- Moving-Sun reduced Hamiltonian in (28) of Féjoz's January 2007 revision, divided by the mass
+parameter.
 Here 1/reducedMass_i = 1/m_i + mu/m0. Only positive masses and NoCollision
 are physical inputs. The gravitational constant G is restored explicitly. -/
 def movingHamiltonian {n : ℕ} (G m0 : ℝ) (m : Fin n → ℝ)

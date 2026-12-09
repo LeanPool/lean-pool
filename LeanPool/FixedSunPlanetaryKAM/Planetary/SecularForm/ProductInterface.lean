@@ -274,7 +274,8 @@ theorem pc_prod (D : Data n) :
     poincareProd_image D.hm hκ, fun _ hw _ hw' => poincareProd_eq_iff D.hm hκ hw hw',
     fun _ hw => poincareProd_localDiffeo D.hm hκ hw⟩
 
-/-- Source field transport, obtained from the frozen form, not assumed in Lemma 64. -/
+/-- Hamiltonian field transport for the momentum identities associated with Lemma 64
+of Féjoz's January 2007 revision. -/
 theorem pc_share (D : Data n) (b : Bool) (μ : ℝ) {w : Phase (n + n)}
     (hw : w ∈ poincareProdDom n) (hW : NoCollision (poincareProd D.m (D.G * D.m0) w).1) :
     let H := if b then movingHamiltonian D.G D.m0 D.m μ else fixedHamiltonian D.G D.m0 D.m μ

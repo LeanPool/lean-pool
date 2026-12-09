@@ -35,7 +35,7 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- Barycentric positions from heliocentric coordinates, Fejoz Section 6.1.
+/-- Barycentric positions from heliocentric coordinates in §6.1 of Féjoz's January 2007 revision.
 The denominator is positive for positive masses and mu. -/
 def barycentricPositions {n : ℕ} (m0 : ℝ) (m : Fin n → ℝ)
     (mu : ℝ) (q : Fin (n * 2) → ℝ) : Fin (n + 1) → (Fin 2 → ℝ) :=

@@ -36,7 +36,7 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- Collision-free heliocentric configurations, Fejoz Section 6.1. -/
+/-- Collision-free heliocentric configurations in §6.1 of Féjoz's January 2007 revision. -/
 def NoCollision {n : ℕ} (q : Fin (n * 2) → ℝ) : Prop :=
   (∀ i, 0 < planeLength (bodyVector q i)) ∧
   (∀ i j, i ≠ j → 0 < planeLength (bodyVector q i - bodyVector q j))

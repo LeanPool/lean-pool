@@ -14,7 +14,9 @@ public import LeanPool.FixedSunPlanetaryKAM.Planetary.Poincare.Symplectic
 public import LeanPool.FixedSunPlanetaryKAM.Planetary.Poincare.D25
 
 /-!
-# Secular form: exact orthogonality of the momenta (Lemma 64) and the identification
+# Secular form: exact orthogonality of the momenta
+
+The momentum identities use Lemma 64 of Féjoz's January 2007 revision.
 
 Blueprint P, Part 8 (`bpP:p8:lemma64`, `stepP:p8:l64-a` .. `l64-e`, `bpP:p8:identification`,
 `stepP:p8:id-diff`, `id-avg`, `id-int`).  The momentum `p^{(i)}` of body `i` and its position
@@ -497,7 +499,7 @@ theorem planeSq_sum_eq (v : Fin n → Fin 2 → ℝ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_comm]
 
-/-- Joint Lemma 64; no pair-collision guard is required. -/
+/-- Kepler momentum identities from Lemma 64 of Féjoz's January 2007 revision. -/
 theorem lemma64 (D : Data n) {x : Slow n} (hx : x ∈ slowDom D) :
     (∀ t i, (D.m i * nu D x.2.1 i) •
       deriv (fun s => position D x (Function.update t i s) i) (t i) = momentum D x t i) ∧

@@ -29,7 +29,8 @@ import LeanPool.FixedSunPlanetaryKAM.Provider.Planetary.FixedSunPlanetaryKAM
 # Frozen theorem `KAM.Planetary.fixedSunPlanetaryKAM`
 
 KAM-dev's decision D20 records Scott Armstrong's freeze of the track P statements on 2026-10-27.
-Upstream sealed it on 2026-10-29 using `KAM.Provider.Planetary.fixedSunPlanetaryKAM`.
+KAM-dev recorded the seal on 2026-10-29. The same-day indentation fix completed the proof call
+to `KAM.Provider.Planetary.fixedSunPlanetaryKAM`.
 -/
 
 @[expose] public section
@@ -40,8 +41,8 @@ open scoped BigOperators
 namespace KAM.Planetary
 
 /-- P-FIXED is Armstrong and Komargodski's Newtonian fixed-center deduction.
-Its background includes Féjoz's 2004 Lemma 64 and Proposition 77 and the
-analytic KAM result in Chierchia and Pusateri's 2009 Theorem 4.
+Its background includes Lemma 64 and Proposition 77 of Féjoz's January 2007 revision of
+his 2004 paper, and the analytic KAM result in Chierchia and Pusateri's 2009 Theorem 4.
 The perturbing term is the Newtonian mutual interaction, with small coupling `eps`. -/
 theorem fixedSunPlanetaryKAM {n : ℕ} (hn : 2 ≤ n)
     (G m0 : ℝ) (m a : Fin n → ℝ)

@@ -34,7 +34,7 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- Actual masses for a moving Sun and n planets, Fejoz Section 6.1. -/
+/-- Actual masses for a moving Sun and `n` planets in §6.1 of Féjoz's January 2007 revision. -/
 def actualMasses {n : ℕ} (m0 : ℝ) (m : Fin n → ℝ) (mu : ℝ) : Fin (n + 1) → ℝ :=
   Fin.cons m0 (fun i => mu * m i)
 

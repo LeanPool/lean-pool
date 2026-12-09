@@ -35,7 +35,8 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- Physical Euclidean length, independent of the ambient Pi sup norm. Fejoz (28). -/
+/-- Physical Euclidean length in equation (28) of Féjoz's January 2007 revision.
+The ambient Pi space carries the sup norm. -/
 def planeLength (v : Fin 2 → ℝ) : ℝ := Real.sqrt (planeSq v)
 
 end KAM.Planetary

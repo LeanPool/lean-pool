@@ -35,8 +35,8 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- Genuine all-time Newton equations with collision exclusion, not secular dynamics.
-Fejoz (1), Section 6.1; G restored. -/
+/-- The all-time Newton equations with collision exclusion and the gravitational constant `G`.
+See equation (1) and §6.1 of Féjoz's January 2007 revision. -/
 def IsNewtonSolution {N : ℕ} (G : ℝ) (mass : Fin N → ℝ)
     (Q V : ℝ → Fin N → (Fin 2 → ℝ)) : Prop :=
   (∀ t i j, i ≠ j → 0 < planeLength (Q t j - Q t i)) ∧

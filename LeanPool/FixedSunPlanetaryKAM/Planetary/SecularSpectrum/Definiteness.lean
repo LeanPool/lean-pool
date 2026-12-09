@@ -18,7 +18,7 @@ public import LeanPool.FixedSunPlanetaryKAM.Planetary.SecularSpectrum.Definitene
 Blueprint P, Part 9 (`bpP:p9:definite`, `stepP:p9:p73-dom`, `stepP:p9:p73-had`,
 `stepP:p9:p73-cong`): the Hadamard identity `l75` and bound `l75_bound` and the Laplace-coefficient
 difference `l74` live in `Definiteness.Hadamard` and `Definiteness.Laplace`; this module exports
-`coercivity` and `definite` (Fejoz Proposition 73).
+`coercivity` and `definite`, using the numbering of Proposition 73 in Féjoz's January 2007 revision.
 -/
 
 @[expose] public noncomputable section

@@ -34,7 +34,7 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- Physical scalar product in the indirect kinetic coupling, Fejoz (28). -/
+/-- Physical scalar product for the indirect coupling in (28) of Féjoz's January 2007 revision. -/
 def planeDot (v w : Fin 2 → ℝ) : ℝ := ∑ k, v k * w k
 
 end KAM.Planetary

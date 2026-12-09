@@ -39,7 +39,8 @@ open scoped BigOperators
 namespace KAM.Planetary
 
 /-- Fixed-center Newtonian Hamiltonian: exact model, not arbitrary O(eps) coupling.
-Our variant of Fejoz (28) retains only direct planet-planet interactions. -/
+This variant of equation (28) in Féjoz's January 2007 revision retains the direct planet-planet
+interactions. -/
 def fixedHamiltonian {n : ℕ} (G m0 : ℝ) (m : Fin n → ℝ)
     (eps : ℝ) (z : Phase (n * 2)) : ℝ :=
   (∑ i, (planeSq (bodyVector z.2 i) / (2 * m i) -
