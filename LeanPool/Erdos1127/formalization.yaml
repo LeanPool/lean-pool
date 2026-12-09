@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4/schema.json
+version: v0.4
+project:
+  name: Erdős Problem 1127 and the continuum hypothesis
+  description: First-order ZFC independence of the Euclidean distinct-distance coloring statement.
+  authors:
+  - Chucheng Xiang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03E35
+  - 03E45
+  - 52C10
+sources:
+- title: "A Unified First-Order ZFC, Constructibility, and Forcing Framework in Lean 4"
+  id: https://hexagonmath.org/2612.00709v1
+  relationship: formalizes
+  authors:
+  - Chucheng Xiang
+- title: Erdős Problem 1127
+  id: https://www.erdosproblems.com/1127
+  relationship: background
+- title: Partitioning Euclidean space
+  id: https://doi.org/10.1017/S0305004100067426
+  relationship: formalizes
+  authors:
+  - Kenneth Kunen
+- title: Partitioning the plane into denumerably many sets without repeated distances
+  id: https://doi.org/10.1017/S0305004100046983
+  relationship: formalizes
+  authors:
+  - Roy O. Davies
+related_formalizations:
+- name: xccElephant/zfc-forcing-lean v1.0.0
+  id: https://github.com/xccElephant/zfc-forcing-lean/tree/40dd04bfb167739d3a1ee3e49848596340edcdcb
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos1127.erdos1127_independent
+  - declaration: Erdos1127.erdos1127Dim_iff_CH
+  - declaration: Erdos1127.erdos1127_sentence_faithful
+automation:
+  methods:
+  - method: agent
+  notes: The upstream author reports AI-assisted proof engineering and Lean implementation under human architectural direction and auditing.
+review:
+  status: unchecked
