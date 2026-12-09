@@ -9,6 +9,7 @@ module
 
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon012GeneralConvergence
 public import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-! # Smooth consistency and C19 Hessian isotropy -/
 
@@ -213,11 +214,10 @@ theorem c19_hessian_isotropy (xx yy zz xy xz yz : ℝ) :
   norm_num [positiveBonds, bondHessianQuadratic, speedSq]
   ring
 
-/-- The ordinary chain-rule relation between each bond-direction second
-derivative and the Cartesian Hessian.  This premise is strictly local and
-contains neither a Klein--Gordon equation nor a convergence assertion. -/
+/-- The chain-rule relation between the second directional derivative and the
+Cartesian Hessian along each positive C19 bond. -/
 def C19HessianCompatible (f : Wave) : Prop :=
-  ∀ t x b, iteratedDeriv 2 (bondLine f t x b) 0 =
+  ∀ t x b, b ∈ positiveBonds → iteratedDeriv 2 (bondLine f t x b) 0 =
     bondHessianQuadratic b
       (secondX f t (sitePoint x))
       (secondY f t (sitePoint x))
@@ -225,6 +225,140 @@ def C19HessianCompatible (f : Wave) : Prop :=
       (mixedXY f t (sitePoint x))
       (mixedXZ f t (sitePoint x))
       (mixedYZ f t (sitePoint x))
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {F : E → ℝ} {g : ℝ → E} {u : E} {s : ℝ}
+
+private theorem deriv_along (hF : Differentiable ℝ F) (hg : HasDerivAt g u s) :
+    deriv (F ∘ g) s = fderiv ℝ F (g s) u :=
+  ((hF (g s)).hasFDerivAt.comp_hasDerivAt s hg).deriv
+
+private theorem deriv_fderiv_along (hF : ContDiff ℝ 2 F) (hg : HasDerivAt g u s) (v : E) :
+    deriv (fun r => fderiv ℝ F (g r) v) s = fderiv ℝ (fderiv ℝ F) (g s) u v := by
+  have hgrad : Differentiable ℝ (fderiv ℝ F) :=
+    (hF.fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero
+  have hc := (hgrad (g s)).hasFDerivAt.comp_hasDerivAt s hg
+  exact ((ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt.comp_hasDerivAt s hc).deriv
+
+private theorem iteratedDeriv_two_along (hF : ContDiff ℝ 2 F) (hg : ∀ r, HasDerivAt g u r) :
+    iteratedDeriv 2 (F ∘ g) s = fderiv ℝ (fderiv ℝ F) (g s) u u := by
+  rw [show (2 : ℕ) = 1 + 1 by rfl, iteratedDeriv_succ, iteratedDeriv_one]
+  rw [show deriv (F ∘ g) = (fun r => fderiv ℝ F (g r) u) from
+    funext fun r => deriv_along (hF.differentiable two_ne_zero) (hg r)]
+  exact deriv_fderiv_along hF (hg s) u
+
+private theorem iteratedDeriv_two_affine_line (hF : ContDiff ℝ 2 F) (p v : E) :
+    iteratedDeriv 2 (F ∘ fun s : ℝ => p + s • v) 0 = fderiv ℝ (fderiv ℝ F) p v v := by
+  have hline (r : ℝ) : HasDerivAt (fun a : ℝ => p + a • v) v r := by
+    simpa using ((hasDerivAt_id r).smul_const v).const_add p
+  simpa only [zero_smul, add_zero] using (iteratedDeriv_two_along (s := 0) hF hline)
+
+end
+
+private theorem hasDerivAt_coordinate_x (y z s : ℝ) :
+    HasDerivAt (fun x : ℝ => (x, y, z) : ℝ → WaveVector) (1, 0, 0) s :=
+  (hasDerivAt_id s).prodMk ((hasDerivAt_const s y).prodMk (hasDerivAt_const s z))
+
+private theorem hasDerivAt_coordinate_y (x z s : ℝ) :
+    HasDerivAt (fun y : ℝ => (x, y, z) : ℝ → WaveVector) (0, 1, 0) s :=
+  (hasDerivAt_const s x).prodMk ((hasDerivAt_id s).prodMk (hasDerivAt_const s z))
+
+private theorem hasDerivAt_coordinate_z (x y s : ℝ) :
+    HasDerivAt (fun z : ℝ => (x, y, z) : ℝ → WaveVector) (0, 0, 1) s :=
+  (hasDerivAt_const s x).prodMk ((hasDerivAt_const s y).prodMk (hasDerivAt_id s))
+
+private theorem mixed_deriv_xy {F : WaveVector → ℝ} (hF : ContDiff ℝ 2 F) (p : WaveVector) :
+    deriv (fun y => deriv (fun x => F (x, y, p.2.2)) p.1) p.2.1 =
+      fderiv ℝ (fderiv ℝ F) p (0, 1, 0) (1, 0, 0) := by
+  rw [show (fun y => deriv (fun x => F (x, y, p.2.2)) p.1) =
+      (fun y => fderiv ℝ F (p.1, y, p.2.2) (1, 0, 0)) from
+    funext fun y =>
+      deriv_along (hF.differentiable two_ne_zero) (hasDerivAt_coordinate_x y p.2.2 p.1)]
+  exact deriv_fderiv_along hF (hasDerivAt_coordinate_y p.1 p.2.2 p.2.1) (1, 0, 0)
+
+private theorem mixed_deriv_xz {F : WaveVector → ℝ} (hF : ContDiff ℝ 2 F) (p : WaveVector) :
+    deriv (fun z => deriv (fun x => F (x, p.2.1, z)) p.1) p.2.2 =
+      fderiv ℝ (fderiv ℝ F) p (0, 0, 1) (1, 0, 0) := by
+  rw [show (fun z => deriv (fun x => F (x, p.2.1, z)) p.1) =
+      (fun z => fderiv ℝ F (p.1, p.2.1, z) (1, 0, 0)) from
+    funext fun z =>
+      deriv_along (hF.differentiable two_ne_zero) (hasDerivAt_coordinate_x p.2.1 z p.1)]
+  exact deriv_fderiv_along hF (hasDerivAt_coordinate_z p.1 p.2.1 p.2.2) (1, 0, 0)
+
+private theorem mixed_deriv_yz {F : WaveVector → ℝ} (hF : ContDiff ℝ 2 F) (p : WaveVector) :
+    deriv (fun z => deriv (fun y => F (p.1, y, z)) p.2.1) p.2.2 =
+      fderiv ℝ (fderiv ℝ F) p (0, 0, 1) (0, 1, 0) := by
+  rw [show (fun z => deriv (fun y => F (p.1, y, z)) p.2.1) =
+      (fun z => fderiv ℝ F (p.1, p.2.1, z) (0, 1, 0)) from
+    funext fun z =>
+      deriv_along (hF.differentiable two_ne_zero) (hasDerivAt_coordinate_y p.1 z p.2.1)]
+  exact deriv_fderiv_along hF (hasDerivAt_coordinate_z p.1 p.2.1 p.2.2) (0, 1, 0)
+
+private theorem second_deriv_x {F : WaveVector → ℝ} (hF : ContDiff ℝ 2 F) (p : WaveVector) :
+    deriv (deriv (fun x => F (x, p.2.1, p.2.2))) p.1 =
+      fderiv ℝ (fderiv ℝ F) p (1, 0, 0) (1, 0, 0) := by
+  simpa only [iteratedDeriv_succ, iteratedDeriv_zero, Function.comp_def] using
+    (iteratedDeriv_two_along (s := p.1) hF (hasDerivAt_coordinate_x p.2.1 p.2.2))
+
+private theorem second_deriv_y {F : WaveVector → ℝ} (hF : ContDiff ℝ 2 F) (p : WaveVector) :
+    deriv (deriv (fun y => F (p.1, y, p.2.2))) p.2.1 =
+      fderiv ℝ (fderiv ℝ F) p (0, 1, 0) (0, 1, 0) := by
+  simpa only [iteratedDeriv_succ, iteratedDeriv_zero, Function.comp_def] using
+    (iteratedDeriv_two_along (s := p.2.1) hF (hasDerivAt_coordinate_y p.1 p.2.2))
+
+private theorem second_deriv_z {F : WaveVector → ℝ} (hF : ContDiff ℝ 2 F) (p : WaveVector) :
+    deriv (deriv (fun z => F (p.1, p.2.1, z))) p.2.2 =
+      fderiv ℝ (fderiv ℝ F) p (0, 0, 1) (0, 0, 1) := by
+  simpa only [iteratedDeriv_succ, iteratedDeriv_zero, Function.comp_def] using
+    (iteratedDeriv_two_along (s := p.2.2) hF (hasDerivAt_coordinate_z p.1 p.2.1))
+
+private theorem symmetric_bilinear_apply_self
+    (H : WaveVector →L[ℝ] WaveVector →L[ℝ] ℝ)
+    (symmetric : ∀ u v, H u v = H v u) (x y z : ℝ) :
+    H (x, y, z) (x, y, z) =
+      x^2 * H (1, 0, 0) (1, 0, 0) +
+      y^2 * H (0, 1, 0) (0, 1, 0) +
+      z^2 * H (0, 0, 1) (0, 0, 1) +
+      2 * x * y * H (0, 1, 0) (1, 0, 0) +
+      2 * x * z * H (0, 0, 1) (1, 0, 0) +
+      2 * y * z * H (0, 0, 1) (0, 1, 0) := by
+  have hvector : (x, y, z) = x • (1, 0, 0) + y • (0, 1, 0) + z • (0, 0, 1) := by
+    ext <;> simp [smul_eq_mul]
+  rw [hvector]
+  simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
+  rw [symmetric (1, 0, 0) (0, 1, 0), symmetric (1, 0, 0) (0, 0, 1),
+    symmetric (0, 1, 0) (0, 0, 1)]
+  ring
+
+/-- Joint spatial `C²` regularity at each time implies the C19 bond Hessian identities. -/
+theorem c19_hessian_compatible_of_contDiff (f : Wave)
+    (smooth : ∀ t, ContDiff ℝ 2 (fun p : WaveVector => f t p.1 p.2.1 p.2.2)) :
+    C19HessianCompatible f := by
+  intro t x b _
+  let F (p : WaveVector) := f t p.1 p.2.1 p.2.2
+  let p := sitePoint x
+  let v := sitePoint b.offset
+  have hF : ContDiff ℝ 2 F := smooth t
+  have hx : secondX f t p = fderiv ℝ (fderiv ℝ F) p (1, 0, 0) (1, 0, 0) :=
+    second_deriv_x hF p
+  have hy : secondY f t p = fderiv ℝ (fderiv ℝ F) p (0, 1, 0) (0, 1, 0) :=
+    second_deriv_y hF p
+  have hz : secondZ f t p = fderiv ℝ (fderiv ℝ F) p (0, 0, 1) (0, 0, 1) :=
+    second_deriv_z hF p
+  have hxy : mixedXY f t p = fderiv ℝ (fderiv ℝ F) p (0, 1, 0) (1, 0, 0) :=
+    mixed_deriv_xy hF p
+  have hxz : mixedXZ f t p = fderiv ℝ (fderiv ℝ F) p (0, 0, 1) (1, 0, 0) :=
+    mixed_deriv_xz hF p
+  have hyz : mixedYZ f t p = fderiv ℝ (fderiv ℝ F) p (0, 0, 1) (0, 1, 0) :=
+    mixed_deriv_yz hF p
+  change iteratedDeriv 2 (F ∘ fun s : ℝ => p + s • v) 0 =
+    bondHessianQuadratic b (secondX f t p) (secondY f t p) (secondZ f t p)
+      (mixedXY f t p) (mixedXZ f t p) (mixedYZ f t p)
+  rw [iteratedDeriv_two_affine_line hF, hx, hy, hz, hxy, hxz, hyz]
+  exact symmetric_bilinear_apply_self _ (hF.contDiffAt.isSymmSndFDerivAt (by simp)).eq
+    v.1 v.2.1 v.2.2
 
 /-- Predicate that the C19 directional Hessian sum equals the Cartesian Laplacian. -/
 def C19IsotropicWave (f : Wave) : Prop :=
@@ -235,7 +369,15 @@ theorem c19_hessian_compatible_isotropic (f : Wave)
     (hessian : C19HessianCompatible f) : C19IsotropicWave f := by
   intro t x
   unfold c19DirectionalLaplacian
-  simp_rw [hessian t x]
+  let quadratic (b : Bond) := bondHessianQuadratic b
+    (secondX f t (sitePoint x)) (secondY f t (sitePoint x)) (secondZ f t (sitePoint x))
+    (mixedXY f t (sitePoint x)) (mixedXZ f t (sitePoint x)) (mixedYZ f t (sitePoint x))
+  have hterms : (positiveBonds.map fun b => (b.weight : ℝ) *
+      iteratedDeriv 2 (bondLine f t x b) 0) =
+      (positiveBonds.map fun b => (b.weight : ℝ) * quadratic b) :=
+    List.map_congr_left fun b hb => congrArg ((b.weight : ℝ) * ·) (hessian t x b hb)
+  rw [hterms]
+  dsimp only [quadratic]
   rw [c19_hessian_isotropy]
   simp [laplacian, secondX, secondY, secondZ]
 
