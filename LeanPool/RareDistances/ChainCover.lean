@@ -186,11 +186,8 @@ theorem exists_support {T : Finset ℂ} {p : ℂ} (hp : p ∈ hullVertices T) :
     ∃ n1 n2 : ℝ, n1 ^ 2 + n2 ^ 2 = 1 ∧
       ∀ q ∈ T, n1 * q.re + n2 * q.im ≤ n1 * p.re + n2 * p.im := by
   obtain ⟨normal, normal_nonzero, strict_support⟩ := exists_strict_supporting_normal hp
-  have squared_norm : ‖normal‖ ^ 2 = normal.re ^ 2 + normal.im ^ 2 := by
-    rw [Complex.sq_norm, Complex.normSq_apply]
-    ring
   have squared_positive : 0 < normal.re ^ 2 + normal.im ^ 2 :=
-    squared_norm ▸ pow_pos (norm_pos_iff.2 normal_nonzero) 2
+    norm_sq_eq normal ▸ pow_pos (norm_pos_iff.2 normal_nonzero) 2
   let magnitude := √(normal.re ^ 2 + normal.im ^ 2)
   have magnitude_positive : 0 < magnitude := Real.sqrt_pos.2 squared_positive
   have magnitude_squared : magnitude ^ 2 = normal.re ^ 2 + normal.im ^ 2 :=
