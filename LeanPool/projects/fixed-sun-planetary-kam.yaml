@@ -1,0 +1,48 @@
+slug: fixed-sun-planetary-kam
+title: Positive-measure KAM tori for planar planets about a fixed Sun
+summary: >-
+  Proves a positive-measure theorem for the planar Newtonian fixed-Sun system with
+  any number of planets at least two, sufficiently weak mutual attraction, and
+  distinct prescribed circular radii. The invariant analytic Lagrangian tori
+  carry Diophantine frequencies and all-time collision-free solutions with
+  uniform distance bounds.
+branch: Hamiltonian dynamics and celestial mechanics
+entry_module: LeanPool.FixedSunPlanetaryKAM
+authors:
+- Scott Armstrong
+- Zohar Komargodski
+source:
+  title: KAM-dev, planetary systems track
+  url: https://github.com/scottnarmstrong/KAM-dev/tree/b6af80d73f92877f6320683c2a85987b5d765b6b
+  github_repo: scottnarmstrong/KAM-dev
+  commit: b6af80d73f92877f6320683c2a85987b5d765b6b
+  announcement_date: '2026-10-29T04:41:53Z'
+  announcement_url: https://github.com/scottnarmstrong/KAM-dev/commit/f77a81f379ab684a8383d4cf8995cd4636382f9b
+  statement_url: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Planetary/Theorems/FixedSunPlanetaryKAM.lean
+  provenance_url: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/README.md
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  Armstrong and Komargodski directed the project and approved the frozen
+  mathematical statements. The development records Claude and Codex agents
+  as proof authors.
+main_declarations:
+- KAM.Planetary.fixedSunPlanetaryKAM
+main_results:
+- declaration: KAM.Planetary.fixedSunPlanetaryKAM
+  source_ref: Armstrong and Komargodski, KAM-dev, frozen statement P-FIXED and its provider.
+  informal: >-
+    For any positive masses and strictly ordered circular radii in the planar
+    fixed-Sun Newtonian system, any positive tube tolerance admits a positive
+    perturbation threshold and uniform pair-distance bounds. Each positive
+    coupling below the threshold gives a positive finite measure set in the
+    tube covered by invariant Lagrangian tori with Diophantine frequencies,
+    exact all-time Newtonian trajectories, and the stated proximity bounds.
+tags:
+- hamiltonian-dynamics
+- kam-theory
+- celestial-mechanics
+msc:
+- 37J40
+- 70F10
