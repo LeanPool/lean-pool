@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Graph removal and extremal stability
+  description: Formalizes the graph removal lemma for every fixed graph, Füredi's
+    sharp stability inequality and Erdős–Simonovits stability for colourable forbidden
+    graphs. A bridge theorem shows that near-extremal graphs with few labelled forbidden
+    copies are close to a complete multipartite graph.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C35
+sources:
+- title: Füredi and Erdős–Simonovits stability; general graph removal lemma
+  id: https://github.com/jtraverso/turan-stability
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: jtraverso/turan-stability
+  id: https://github.com/jtraverso/turan-stability
+  relationship: adapts
+  note: 'Source revision recorded on import: 3eb99033cc931add291781f77b7446dcba8f5f9d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TuranStability.stability
+  - declaration: RemovalLemma.graph_removal
+  - declaration: TuranStability.furedi
+  - declaration: RemovalExtremalStability.stability_of_few_copies
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

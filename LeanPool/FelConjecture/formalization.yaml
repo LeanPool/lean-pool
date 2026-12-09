@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fel's Conjecture on Syzygies of Numerical Semigroups
+  description: Formalizes Fel's conjectural formula for syzygies of numerical semigroups.
+  authors:
+  - Evan Chen
+  - Kenny Lau
+  - Ken Ono
+  - Jujian Zhang
+  license: MIT
+classification:
+  msc2020:
+  - 20M14
+  - 13D02
+sources:
+- title: Fel's Conjecture on Syzygies of Numerical Semigroups
+  id: https://arxiv.org/abs/2602.03716
+  relationship: formalizes
+related_formalizations:
+- name: AxiomMath/fel-polynomial
+  id: https://github.com/AxiomMath/fel-polynomial
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: fels_conjecture
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

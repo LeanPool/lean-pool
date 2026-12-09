@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Counting Critical Portraits
+  description: Formalizes the census of degree-d critical portraits, modeled as level-canonical
+    (d-1)-subsets of the cyclic group ZMod (d*m), and proves that their number equals
+    C(d*m, d-1)/d for all d, via the Dvoretzky-Motzkin cycle lemma together with an
+    explicit level-canonicalization bijection (injectivity and surjectivity of the
+    delete-minimum map).
+  authors:
+  - Keston Aquino-Michaels
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05A15
+  - 37F20
+sources:
+- title: Counting critical portraits via the cycle lemma
+  id: https://doi.org/10.5281/zenodo.20737896
+  relationship: formalizes
+  authors:
+  - Keston Aquino-Michaels
+related_formalizations:
+- name: no-way-labs/lean-critical-portraits
+  id: https://github.com/no-way-labs/lean-critical-portraits
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CriticalPortraits.card_portraits
+  - declaration: CriticalPortraits.Cycle.cycle_lemma
+  - declaration: CriticalPortraits.T_injOn
+  - declaration: CriticalPortraits.T_surjOn
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

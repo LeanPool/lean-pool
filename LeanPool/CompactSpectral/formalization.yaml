@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Spectral theorem for compact self-adjoint operators
+  description: 'Formalizes the spectral theorem for compact self-adjoint operators
+    on a Hilbert space: such an operator admits a Hilbert basis of eigenvectors. The
+    development passes from weak compactness of Hilbert closed balls and Rayleigh-quotient
+    extrema to an eigenvector at the operator norm, finiteness of the point spectrum
+    outside any neighbourhood of zero, finite-rank cutoff approximation, and finally
+    the orthogonal decomposition into eigenspaces.'
+  authors:
+  - Adam Benenson
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47A75
+  - 47B07
+sources:
+- title: Advanced Real Analysis
+  id: https://doi.org/10.3792/euclid/9781429799911-2
+  relationship: formalizes
+  authors:
+  - Anthony W. Knapp
+related_formalizations:
+- name: abenenson/compact-spectral
+  id: https://github.com/abenenson/compact-spectral
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CompactSelfAdjoint.exists_hasEigenvector_iSup_or_iInf_of_isCompactOperator
+  - declaration: CompactSelfAdjoint.exists_hilbertBasis_hasEigenvector_of_isCompactOperator_of_isSelfAdjoint
+  - declaration: CompactSelfAdjoint.iSup_eigenspace_orthogonal_eq_bot_of_isCompactOperator_of_isSelfAdjoint
+  - declaration: CompactSelfAdjoint.exists_unit_norm_eq_opNorm_of_isCompactOperator
+  - declaration: CompactSelfAdjoint.countable_set_hasEigenvalue_ne_zero_of_isCompactOperator_of_isSelfAdjoint
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

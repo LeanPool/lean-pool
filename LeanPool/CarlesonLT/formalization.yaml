@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Anisotropic Carleson bounds and almost-everywhere Fourier convergence
+  description: Weak (2,2) bounds for maximally modulated anisotropically homogeneous
+    smooth multipliers on Euclidean space, following the Lacey–Thiele time-frequency
+    method, and almost-everywhere convergence of the Fourier series of periodic L²
+    functions.
+  authors:
+  - Joris Roos
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A20
+  - 42B20
+  - 42B25
+sources:
+- title: Anisotropic Carleson bounds and almost-everywhere Fourier convergence
+  id: https://doi.org/10.1007/s00041-018-09657-7
+  relationship: formalizes
+related_formalizations:
+- name: roos-j/lean-lt-carleson
+  id: https://github.com/roos-j/lean-lt-carleson
+  relationship: adapts
+  note: 'Source revision recorded on import: a83052776113c6417432c594a29b98f3500091a4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CarlesonLT.anisotropic_carleson
+  - declaration: CarlesonLT.classical_carleson
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

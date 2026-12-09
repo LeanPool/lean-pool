@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Irrationality of the Riemann zeta function at five
+  description: Proves that Mathlib's Riemann zeta function at five is an irrational
+    real number, following Aabir Fauzan's September 2026 preprint. Constructs integer
+    polynomials of degree 37n with positive values at zeta(5) that decay exponentially
+    in n squared. Includes a general integer-polynomial irrationality criterion, Hankel
+    determinant and moment-integral identities, logarithmic-energy estimates, prime-adic
+    integrality bounds, and kernel-checked rational certificates. The formalization
+    uses a different normalizer and a positive decay constant in place of the paper's
+    specific constant 139/5. Reuses the prime number theorem infrastructure already
+    in the MooreBound project.
+  authors:
+  - Moritz Firsching
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J72
+  - 11M06
+  - 31A15
+sources:
+- title: Zeta5 formalization of Aabir Fauzan's zeta(5) is irrational
+  id: https://github.com/mo271/Zeta5/tree/f19a1960609f7d38e7b63fd2acb05e6f60a7b741
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: mo271/Zeta5
+  id: https://github.com/mo271/Zeta5
+  relationship: adapts
+  note: 'Source revision recorded on import: f19a1960609f7d38e7b63fd2acb05e6f60a7b741.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Zeta5Irrational.irrational_five
+  - declaration: Zeta5Irrational.main_estimate
+  - declaration: Zeta5Irrational.irrational_of_eventually_exists_int_poly
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

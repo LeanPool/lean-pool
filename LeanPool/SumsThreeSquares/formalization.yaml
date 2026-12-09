@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sums of Three Squares
+  description: Formalizes a blueprint step in the three-squares theorem using quadratic
+    forms and geometry of numbers.
+  authors:
+  - Bhavik Mehta
+  - Pietro Monticone
+  - Abel Donate Munoz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11E25
+  - 11H06
+sources:
+- title: Sums of Three Squares
+  id: https://doi.org/10.1090/S0002-9939-1957-0085275-8
+  relationship: formalizes
+related_formalizations:
+- name: pitmonticone/SumsThreeSquares
+  id: https://github.com/pitmonticone/SumsThreeSquares
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.SumsThreeSquares.blueprint_case_mod8_eq3
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

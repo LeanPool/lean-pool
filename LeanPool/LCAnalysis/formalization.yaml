@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Michal–Bastiani Calculus on Locally Convex Spaces
+  description: Develops real Michal–Bastiani calculus on Hausdorff locally convex
+    spaces, with the chain rule, continuous symmetric higher differentials, and Taylor's
+    formula in weak form. It proves equivalence with smooth Fréchet calculus on open
+    subsets of normed spaces. Weak integrals exist for continuous curves in sequentially
+    complete spaces and for continuously differentiable curves in Mackey complete
+    spaces; Mackey completeness is characterized by weak integrability of Lipschitz
+    curves. A smooth map from a Banach space to a normed space with derivative uniformly
+    bounded below reflects finite differentiability of continuous maps from open locally
+    convex domains.
+  authors:
+  - Gabriel Larotonda
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46T20
+  - 46A03
+  - 58B10
+sources:
+- title: Infinite-Dimensional Lie Groups
+  id: https://arxiv.org/abs/2602.12362
+  relationship: formalizes
+  authors:
+  - Helge Glöckner
+  - Karl-Hermann Neeb
+related_formalizations:
+- name: glaroton/LCAnalysis
+  id: https://github.com/glaroton/LCAnalysis
+  relationship: adapts
+  note: 'Source revision recorded on import: c7c5a228221bba0313e7caee62ca0f9b1e2e5c0f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LCAnalysis.ContDiffMBOn.comp
+  - declaration: LCAnalysis.ContDiffMBOn.exists_iteratedDMB_multilinear
+  - declaration: LCAnalysis.smoothMBOn_iff_contDiffOn
+  - declaration: LCAnalysis.exists_hasWeakIntegral
+  - declaration: LCAnalysis.mackeyComplete_iff_integratesLipschitzCurves
+  - declaration: LCAnalysis.ContDiffMBOn.of_comp_of_boundedBelow
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

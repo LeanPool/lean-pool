@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A complex structure on the six-sphere
+  description: Formalizes Levent Alpöge's construction of a complex-analytic atlas
+    on the standard six-sphere. The development builds a compact complex threefold
+    from torus fibrations with cusp and elliptic fibres, computes its homology and
+    fundamental group, proves that its underlying topological space is homeomorphic
+    to the six-sphere, and transports the complex atlas across that homeomorphism.
+    It adapts Lean developments by Yury G. Kudryashov and Sebastian Kumar, together
+    with the statement from the Formal Conjectures Authors.
+  authors:
+  - Boris Alexeev
+  - Yury G. Kudryashov
+  - Sebastian Kumar
+  - The Formal Conjectures Authors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 32Q55
+  - 57R15
+sources:
+- title: 'HopfProblem: formalization of Alpöge''s six-sphere construction'
+  id: https://github.com/plby/HopfProblem/tree/9ac8a456b526527837d7082ff775213ca8bc9809
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: plby/HopfProblem
+  id: https://github.com/plby/HopfProblem
+  relationship: adapts
+  note: 'Source revision recorded on import: 9ac8a456b526527837d7082ff775213ca8bc9809.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Mathoverflow1973.mathoverflow_1973
+  - declaration: Mathoverflow1973.SixSphereComplexAtlas.exists_complex_analytic_atlas
+  - declaration: Mathoverflow1973.SixSphereComplexAtlas.exists_complex_atlas
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

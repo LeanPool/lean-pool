@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Passive catalytic register programs over finite fields and commutative rings
+  description: Characterizes formal polynomial identities computable with two passive
+    catalytic registers and prime-field constants using base-p digit sums. It verifies
+    explicit three-register powering programs, composes them into a four-register
+    construction, and proves exact costs and clean restoration for a balanced multilinear
+    product program with a sufficiently large pool of distinct work registers.
+  authors:
+  - Alexander S. Donahue
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q17
+  - 68Q05
+  - 12E20
+sources:
+- title: Prime-Field Digit-Sum Dichotomy and Improved Three-Register Powering Exponents
+    in Passive Catalytic Register Programs
+  relationship: formalizes
+  id: https://github.com/0thernes/catalytic-register-frontiers/blob/c80125c42956ff17e7d6d56c66d94ee9bb57ae33/dist/Donahue_2026_catalytic_register_frontiers.pdf
+  note: The development formalizes the digit-sum dichotomy and powering constructions
+    from the pinned manuscript.
+  authors:
+  - Alexander S. Donahue
+related_formalizations:
+- name: 0thernes/catalytic-register-frontiers
+  id: https://github.com/0thernes/catalytic-register-frontiers
+  relationship: adapts
+  note: 'Source revision recorded on import: c80125c42956ff17e7d6d56c66d94ee9bb57ae33.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Catalytic.rp_pass_two_iff
+  - declaration: Catalytic.four_reg_powering_x13
+  - declaration: Catalytic.balancedProdProg_clean
+  - declaration: Catalytic.balancedProdProg_length
+  - declaration: Catalytic.balancedOpCount_formula
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

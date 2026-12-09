@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A tight bound for Green's arithmetic triangle removal lemma in vector spaces
+  description: Proves the arithmetic triangle removal lemma in F_p^n with the polynomial
+    bound of Fox and Lovász. If X × Y × Z contains fewer than (ε/3)^(C_p) N^2 solutions
+    of x + y + z = 0, where N = p^n, C_p = 1 + 1/c_p and c_p is the Kleinberg–Sawin–Speyer
+    exponent, then removing at most εN elements leaves none. Also proves the Kleinberg–Sawin–Speyer
+    slice-rank bound p^((1 - c_p) n) on multicolored sum-free families, the lower
+    bound (m/N)^(C_p) N^2 on the number of triangles spanned by m vertex-disjoint
+    triangles, and that the exponent C_p is optimal, with an explicit threshold ε₀.
+    The tightness construction formalizes Pebody's coupling theorem for decreasing
+    mass functions and the Kleinberg–Sawin–Speyer construction of large multicolored
+    sum-free families, using Behrend's three-term-progression-free sets.
+  authors:
+  - Gabriel Dahia
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B30
+  - 05D40
+  - 11T99
+sources:
+- title: A tight bound for Green's arithmetic triangle removal lemma in vector spaces
+  id: https://arxiv.org/abs/1606.01230
+  relationship: formalizes
+  authors:
+  - Jacob Fox
+  - László Miklós Lovász
+related_formalizations:
+- name: gdahia/ArithmeticTriangleRemovalInVectorSpaces
+  id: https://github.com/gdahia/ArithmeticTriangleRemovalInVectorSpaces
+  relationship: adapts
+  note: 'Source revision recorded on import: 3bddc92e8027badc994ba8993f7c625e60c7b13a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ArithmeticTriangleRemovalInVectorSpaces.exists_subset_card_sdiff_add_le_forall_add_ne_zero
+  - declaration: ArithmeticTriangleRemovalInVectorSpaces.card_le_rpow_one_sub_c_mul
+  - declaration: ArithmeticTriangleRemovalInVectorSpaces.div_pow_rpow_C_mul_sq_le_card_triangles
+  - declaration: ArithmeticTriangleRemovalInVectorSpaces.le_rpow_C_sub_of_forall_exists_subset
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

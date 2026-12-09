@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Euclidean Distance Geometry
+  description: Develops the basepoint-centered Gram approach to finite Euclidean distance
+    geometry. Proves both directions of Schoenberg's characterization, including a
+    rank-controlled factorization of positive-semidefinite matrices; proves that three
+    affinely independent centers in Euclidean three-space determine at most two points
+    with prescribed distances; and verifies the Cayley--Menger determinant for segments
+    and triangles, including the triangle-area identity underlying Heron's formula.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51K05
+  - 52C99
+  - 15A18
+sources:
+- title: Remarks to Maurice Fréchet's article Sur la définition axiomatique d'une
+    classe d'espace distanciés vectoriellement applicable sur l'espace de Hilbert
+  id: https://doi.org/10.2307/1968654
+  relationship: formalizes
+  authors:
+  - Isaac Jacob Schoenberg
+related_formalizations:
+- name: lyfar/distance-geometry-lean
+  id: https://github.com/lyfar/distance-geometry-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DistanceGeometry.schoenberg
+  - declaration: DistanceGeometry.trilateration_le_two
+  - declaration: DistanceGeometry.encard_setOf_forall_dist_eq_le_two
+  - declaration: DistanceGeometry.cayleyMenger_det_heron
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

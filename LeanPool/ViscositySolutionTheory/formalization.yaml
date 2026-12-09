@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Viscosity solutions, Aleksandrov differentiability and harmonic Dirichlet
+    problems
+  description: Develops second-order semijets, smooth test-function equivalence, Jensen
+    contact sets, convex Aleksandrov differentiability, the quadratic-penalty Ishii
+    lemma and compact-domain comparison for degenerate elliptic equations. Perron
+    assembly retains explicit comparison, barrier and bumping assumptions; these are
+    discharged for classical harmonic Dirichlet existence on bounded open domains
+    satisfying a uniform exterior sphere condition.
+  authors:
+  - William M. Feldman
+  - AleksandrovDifferentiability contributors
+  - The Tau Ceti contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35D40
+  - 35J60
+  - 26B25
+sources:
+- title: Viscosity solutions, Aleksandrov differentiability and harmonic Dirichlet
+    problems
+  id: https://arxiv.org/abs/math/9207212
+  relationship: formalizes
+related_formalizations:
+- name: willmfeldman/viscosity-solution-theory
+  id: https://github.com/willmfeldman/viscosity-solution-theory
+  relationship: adapts
+  note: 'Source revision recorded on import: 067e2540ad1594408c0b6145c5bde01b4d5791a9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ViscositySolns.dirichlet_harmonic_modulus_of_uniformExteriorSphere
+  - declaration: AleksandrovDifferentiability.convexAleksandrovAE
+  - declaration: ViscositySolns.JensenContactSetPositiveMeasureOnClosedBallTheorem.proof
+  - declaration: ViscositySolns.QuadraticPenaltyIshiiLemmaOn.proof
+  - declaration: ViscositySolns.comparison_of_constantShift_boundary_proof
+  - declaration: ViscositySolns.viscositySubsolution_iff_smoothTestFunctionSubsolution
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

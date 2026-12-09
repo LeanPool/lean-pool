@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Category theory toolkit
+  description: A collection of general results in category theory. Any adjunction
+    restricts to an equivalence between the objects fixed by its unit and those fixed
+    by its counit; the four usual conditions defining an idempotent adjunction are
+    equivalent, and then the fixed objects form a reflective and a coreflective subcategory.
+    Additive functors out of the Karoubi envelope into an idempotent complete category
+    are equivalent to additive functors out of the original category. A category is
+    direct exactly when the relation "there is a non-identity morphism" is well-founded,
+    and the semi-simplex category is direct. Restriction of representations along
+    a group homomorphism is full iff the homomorphism is surjective, and an equivalence
+    iff it is bijective. In abelian categories, a pullback with an epimorphism opposite
+    is a pushout, and semi-cartesian squares (pushout-to-corner mono, equivalently
+    corner-to-pullback epi) are characterized by exactness and as composites of a
+    pushout and a pullback square. Finally, a category with zero morphisms and binary
+    biproducts in which every morphism with zero kernel and zero cokernel is invertible
+    is preadditive. Two supporting files package results Mathlib already proves in
+    other forms, for use by these statements, Beck's monadicity and comonadicity theorems
+    as equivalences (a variant of Mac Lane, Theorem VI.7.1, for an equivalence rather
+    than an isomorphism of categories), and the exactness criteria for pullback and
+    pushout squares in abelian categories.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 18A40
+  - 18C15
+  - 18E10
+  - 18E05
+  - 18N40
+  - 20C99
+sources:
+- title: Category theory toolkit
+  id: https://ncatlab.org/nlab/show/idempotent+adjunction
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+  note: 'Source revision recorded on import: 210cb3fdc18bac5b3d1741a5c7f8435f29388ab6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CategoryTheory.Adjunction.fixedEquiv
+  - declaration: CategoryTheory.Adjunction.idempotent_tfae
+  - declaration: CategoryTheory.Adjunction.fixedLeftReflective
+  - declaration: CategoryTheory.Idempotents.karoubiUniversalAdditive
+  - declaration: Rep.isEquivalence_resFunctor_iff
+  - declaration: CategoryTheory.CommSq.isSemiCartesian_iff_exists_factorisation
+  - declaration: CategoryTheory.SemiadditiveOfBinaryBiproducts.preadditiveOfWeakMonoEpiInvertible
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

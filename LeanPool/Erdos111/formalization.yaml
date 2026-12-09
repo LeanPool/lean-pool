@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Linear finite bipartization costs force countable graph colourings
+  description: A graph whose every finite subgraph on m vertices can be made bipartite
+    by deleting at most C m edges has a proper colouring by natural numbers. Consequently
+    the maximum finite-subgraph bipartization cost h_G(n), divided by n, tends to
+    infinity for every graph that is not countably colourable, including every graph
+    with chromatic cardinal aleph-one. The development preserves finite edge costs,
+    rooted-pattern extension costs, closure chains, probability laws on Boolean products,
+    finite minimax, Hilbert-space classes, and colouring along well-founded orders.
+    It answers the limit question of Erdős Problem 111; it does not determine the
+    exact growth of h_G.
+  authors:
+  - Jacob Parish
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C63
+  - 03E05
+sources:
+- title: Graphs whose finite subgraphs have linear bipartization cost are countably
+    colorable
+  relationship: formalizes
+  id: https://github.com/plasma-ai/erdos-111/blob/de72caf0e388c729697b6813f4ea90bfe1617c7b/blueprint/proof.md
+  authors:
+  - Plasma AI
+  note: The blueprint follows the Lean development module by module and records its
+    relationship to the original Plasma AI argument.
+- title: Erdős Problem 111
+  id: https://www.erdosproblems.com/111
+  relationship: formalizes
+  note: The formalization answers the limit question about the finite edge-bipartization
+    cost.
+related_formalizations:
+- name: plasma-ai/erdos-111
+  id: https://github.com/plasma-ai/erdos-111/tree/de72caf0e388c729697b6813f4ea90bfe1617c7b
+  relationship: adapts
+  note: 'Source revision recorded on import: de72caf0e388c729697b6813f4ea90bfe1617c7b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos111.countably_colorable_of_linear
+  - declaration: Erdos111.tendsto_of_not_countably_colorable
+  - declaration: Erdos111.erdos_111
+  - declaration: Erdos111.exists_unitVector_classes
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

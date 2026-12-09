@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The discrete Hudson theorem for odd-dimensional quantum systems
+  description: Characterizes pure stabilizer states by nonnegativity of the discrete
+    Wigner function for any number of qudits of any odd local dimension, including
+    composite dimensions. Develops Weyl operators, phase-point operators, and finite
+    character orthogonality on the same phase space.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81S30
+  - 81P45
+sources:
+- title: Hudson's theorem for finite-dimensional quantum systems
+  id: https://doi.org/10.1063/1.2393152
+  relationship: formalizes
+related_formalizations:
+- name: zblore/discrete-hudson-lean
+  id: https://github.com/zblore/discrete-hudson-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 4f57f08b9ccbf907e3cde2556a053440a00c07de.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DiscreteHudson.discrete_hudson
+  - declaration: DiscreteHudson.isStabilizerState_iff_exists_vec
+  - declaration: DiscreteHudson.wigner_im
+  - declaration: DiscreteHudson.wigner_eq
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

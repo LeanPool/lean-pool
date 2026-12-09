@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Riemann–Roch for algebraic function fields
+  description: Formalizes the Riemann–Roch theorem for algebraic function fields of
+    one variable through the adelic route. Divisors are indexed by intrinsic places
+    (discrete rank-one valuation subrings containing the constants), with an equivalence
+    to a two-chart coordinate model via Ostrowski's theorem. The development builds
+    Riemann–Roch spaces, the genus, an intrinsic adele space, Weil differentials and
+    the canonical class, and proves Riemann's inequality, the duality theorem, Riemann–Roch,
+    Clifford's inequality, and the standard corollaries. As an application it shows
+    that a Weierstrass elliptic curve has genus one and identifies its degree-one
+    places with the class group of the coordinate ring compatibly with the group law.
+  authors:
+  - Guanghao Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 14H05
+  - 11R58
+  - 14H52
+sources:
+- title: Riemann–Roch for function fields, in Lean 4
+  id: https://github.com/vaca22/riemann-roch-function-fields
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: vaca22/riemann-roch-function-fields
+  id: https://github.com/vaca22/riemann-roch-function-fields
+  relationship: adapts
+  note: 'Source revision recorded on import: dbca5beed1da77e2ecd1eec207d0451fa57e8aa6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FunctionField.riemann_roch
+  - declaration: FunctionField.duality
+  - declaration: FunctionField.riemann_ineq
+  - declaration: FunctionField.clifford
+  - declaration: FunctionField.exists_isCanonical
+  - declaration: WeierstrassCurve.Affine.genus_eq_one
+  - declaration: WeierstrassCurve.Affine.picTorsor_compat_groupLaw
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

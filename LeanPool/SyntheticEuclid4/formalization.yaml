@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Synthetic Euclidean geometry: Euclid''s Elements Book I'
+  description: Formalizes Book I of Euclid's Elements via an axiomatic synthetic-geometry
+    system (incidence, betweenness, congruence, and area), culminating in the Pythagorean
+    theorem and its converse.
+  authors:
+  - André Hernandez-Espiet
+  - Vladimir Sedlacek
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51M04
+sources:
+- title: A formal system for Euclid's Elements
+  id: https://doi.org/10.1017/S1755020309990098
+  relationship: formalizes
+  authors:
+  - Jeremy Avigad
+  - Edward Dean
+  - John Mumma
+related_formalizations:
+- name: ah1112/synthetic_euclid_4
+  id: https://github.com/ah1112/synthetic_euclid_4
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SyntheticEuclid4.pythagoras
+  - declaration: SyntheticEuclid4.pythagoras_converse
+  - declaration: SyntheticEuclid4.IncidenceGeometry
+  - declaration: SyntheticEuclid4.square_of_len
+  - declaration: SyntheticEuclid4.pythagoras_construct
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

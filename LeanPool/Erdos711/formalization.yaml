@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Cauchy–Schwarz covering barriers for Erdős problem 711
+  description: Proves two lower bounds for the divisor-multiplicity sums in the three-path
+    reflection method. For sufficiently large N, the results hold for every finite
+    cover of (N/2, N] and give exponential corrections with exponents two thirds and
+    one half, respectively.
+  authors:
+  - Antigravity / Arithmetica4 Prize Campaign Contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B75
+  - 11N37
+  - 05C70
+sources:
+- title: Cauchy–Schwarz covering barriers for Erdős problem 711
+  id: https://github.com/nil-commits/erdos711-half-cauchy
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: nil-commits/erdos711-half-cauchy
+  id: https://github.com/nil-commits/erdos711-half-cauchy
+  relationship: adapts
+  note: 'Source revision recorded on import: f5e897b2ce86f4fa69bb44e3135b84ef34a38d28.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos711.Barriers.barrier1_unabsorbed_two_thirds
+  - declaration: Erdos711.Barriers.barrier2a_absorbed_half
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

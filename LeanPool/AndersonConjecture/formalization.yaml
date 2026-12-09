@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'The Anderson Conjecture: A Weakly Quasi-Complete Ring Need Not Be Quasi-Complete'
+  description: Formalizes a counterexample to Anderson's question, constructing a
+    weakly quasi-complete Noetherian local ring that is not quasi-complete via the
+    Jensen-Heitmann-Loepp transfinite construction.
+  authors:
+  - FrenzyMath
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 13B35
+  - 13H10
+sources:
+- title: 'The Anderson Conjecture: A Weakly Quasi-Complete Ring Need Not Be Quasi-Complete'
+  id: https://doi.org/10.1007/978-1-4939-0925-4_2
+  relationship: formalizes
+related_formalizations:
+- name: frenzymath/Anderson-Conjecture
+  id: https://github.com/frenzymath/Anderson-Conjecture
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: anderson_main_theorem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Formal Learning Theory Kernel
+  description: Formalizes major equivalences and separations in PAC, VC, Gold-style,
+    and online learning theory.
+  authors:
+  - Dhruv Gupta
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q32
+  - 68T05
+sources:
+- title: Formal Learning Theory Kernel
+  id: https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Zetetic-Dhruv/formal-learning-theory-kernel
+  id: https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: fundamental_theorem
+  - declaration: littlestone_characterization
+  - declaration: pac_not_implies_online
+  - declaration: vc_characterization
+  - declaration: fundamental_vc_compression
+  - declaration: gold_theorem
+  - declaration: mind_change_characterization
+  - declaration: ex_not_implies_pac
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

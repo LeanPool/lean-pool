@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Erdős–Tuza–Valtr conjecture
+  description: Formalizes the Erdős–Tuza–Valtr conjecture, a sharp refinement of the
+    Erdős–Szekeres happy-ending theorem, proving that any general-position point set
+    of size at least C(n+2,2)+2 contains the target cup–cap configuration.
+  authors:
+  - Jineon Baek
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C10
+  - 05D10
+sources:
+- title: On the Erdős–Tuza–Valtr Conjecture
+  id: https://doi.org/10.1016/j.ejc.2024.104085
+  relationship: formalizes
+related_formalizations:
+- name: jcpaik/erdos-tuza-valtr
+  id: https://github.com/jcpaik/erdos-tuza-valtr
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ErdosTuzaValtr.main
+  - declaration: Config.main_lemma
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

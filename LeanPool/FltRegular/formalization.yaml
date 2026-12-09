@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fermat's Last Theorem for regular primes
+  description: Formalizes Kummer's proof of Fermat's Last Theorem for every odd regular
+    prime exponent. The development proves both cases of the theorem and includes
+    the required theory of cyclotomic integers, relative units, Hilbert 90 and 92,
+    ramification, class groups, and Kummer's lemma.
+  authors:
+  - FltRegular contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D41
+  - 11R18
+  - 11R29
+sources:
+- title: Fermat's Last Theorem for regular primes
+  id: https://github.com/leanprover-community/flt-regular
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: leanprover-community/flt-regular
+  id: https://github.com/leanprover-community/flt-regular
+  relationship: adapts
+  note: 'Source revision recorded on import: 94a1d78956a348568c80975ec9005dc5762ab10a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: flt_regular
+  - declaration: FltRegular.caseI
+  - declaration: FltRegular.caseII
+  - declaration: eq_pow_prime_of_unit_of_congruent
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

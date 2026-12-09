@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Ring implications from the Database of Ring Theory
+  description: Formalizes numbered implication and equivalence entries from the Database
+    of Ring Theory. Ring properties are defined invariantly under ring isomorphism,
+    with explicit left and right versions via opposite rings. The library develops
+    reusable lemmas on radicals, injectivity, projective covers, chain conditions,
+    and regularity.
+  authors:
+  - Vlad Tsyrklevich
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 16-00
+  - 16D50
+  - 16N20
+sources:
+- title: Lean formalization of the Database of Ring Theory
+  id: https://github.com/vlad902/dart-lean/tree/be40392522f12b0c85a61f5eaa5fc7a464c410dd
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: vlad902/dart-lean
+  id: https://github.com/vlad902/dart-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: be40392522f12b0c85a61f5eaa5fc7a464c410dd.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DartLean.T48
+  - declaration: DartLean.T77
+  - declaration: DartLean.T104
+  - declaration: DartLean.T123
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

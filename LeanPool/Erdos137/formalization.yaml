@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Erdős Problem #137: powerful products of consecutive integers'
+  description: 'Formalizes the abc-conditional finiteness results for Erdős Problem
+    #137 (Erdős–Selfridge): a number N is powerful if every prime dividing N has its
+    square dividing N, and the question is whether the product F(k,n) = n(n+1)⋯(n+k-1)
+    of k ≥ 3 consecutive integers can be powerful for infinitely many n. Each route
+    isolates its abc input (a radical lower bound) as a single explicit hypothesis
+    and proves everything else outright, concluding that, conditionally, F(k,n) is
+    powerful for only finitely many n for each fixed k ≥ 3.'
+  authors:
+  - Scott D. Hughes
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A51
+  - 11N25
+sources:
+- title: 'Erdős Problem #137: powerful products of consecutive integers'
+  id: https://www.erdosproblems.com/137
+  relationship: formalizes
+  authors:
+  - Scott D. Hughes
+related_formalizations:
+- name: scottdhughes/erdos137
+  id: https://github.com/scottdhughes/erdos137
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos137.erdos137_finite
+  - declaration: Erdos137.erdos137_eventually_not_powerful
+  - declaration: Erdos137.lemma_star
+  - declaration: Erdos137.powerful_rad_sq_le
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

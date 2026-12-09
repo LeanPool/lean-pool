@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nash's smooth isometric embedding theorem
+  description: 'A Lean 4 / Mathlib formalization of Nash''s C^∞ isometric embedding
+    theorem for closed manifolds: every compact smooth manifold without boundary,
+    equipped with a smooth Riemannian metric, admits a smooth injective map into some
+    Euclidean space ℝ^q whose differential pulls the Euclidean inner product back
+    to the given metric. The proof formalized is Günther''s (1989), which replaces
+    the Nash-Moser iteration by an elliptic fixed-point argument, following the presentation
+    in A. J. Wassermann''s Cambridge Part III lecture notes as the primary source.
+    The development has two layers. The first proves the theorem for the flat torus:
+    a self-contained Sobolev toolkit on 𝕋ⁿ (weighted ℓ² Sobolev spaces on ℤⁿ, Rellich
+    compactness, the Sobolev sup bound, three multiplication theorems, mollifiers,
+    periodization, Fourier inversion and Parseval), the approximation of smooth metrics
+    by realizable ones, Günther''s perturbation theorem proved by a contraction in
+    Hˢ, and their assembly into the statement that every smooth 2π-periodic positive-definite
+    matrix field on ℝⁿ is the pullback metric of a smooth periodic immersion that
+    is injective modulo 2πℤⁿ. The second layer reduces the closed-manifold case to
+    the torus: a Whitney embedding from Mathlib is extended to the ambient space,
+    the metric is extended by a pseudo-inverse construction, cut off, symmetrized
+    and periodized, and the torus theorem is applied. No bound on the embedding dimension
+    is claimed. Concrete instances (round spheres of every dimension, products of
+    spheres, the flat torus 𝕊¹ × 𝕊¹) are derived, and the flat-torus instance is shown
+    to reproduce the torus theorem''s conclusion, tying the two layers together. Nothing
+    here is claimed to be new.'
+  authors:
+  - David Wiygul
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 53C24
+sources:
+- title: Nash's smooth isometric embedding theorem
+  id: https://github.com/langlerangle/nashembedding
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: langlerangle/nashembedding
+  id: https://github.com/langlerangle/nashembedding
+  relationship: adapts
+  note: 'Source revision recorded on import: 515a8245c51c952db59d81ef840a146ed853e4ea.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NashEmbeddingTheorem.nash_isometric_embedding
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

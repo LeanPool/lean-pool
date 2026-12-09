@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Conway–Soifer covering conjecture for n = 3
+  description: Proves that ten congruent closed equilateral triangles covering a filled
+    equilateral triangle of side three have common side at least one, with arbitrary
+    positions, rotations and overlaps. Consequently ten unit triangles cannot cover
+    a triangle of side 3 + ε for ε > 0. Includes reusable finite halfspace and ray-endpoint
+    geometry, orientation-independent support and area bounds, and verified Bernstein
+    polynomial interval checkers. Four derived contact cases and 100 kernel-checked
+    certificates close the proof without a certificate hypothesis.
+  authors:
+  - Vladislav Kuznetsov
+  license: MIT
+classification:
+  msc2020:
+  - 52C15
+  - 51M16
+sources:
+- title: 'The Conway–Soifer conjecture for n = 3: a Lean formalization'
+  id: https://doi.org/10.5281/zenodo.22712658
+  relationship: formalizes
+related_formalizations:
+- name: AnanasClassic/conway-soifer-n3-lean
+  id: https://github.com/AnanasClassic/conway-soifer-n3-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: b71b1d22b6f7ebb0f0173fc70a66075f44c86ce6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ConwaySoifer.ten_triangle_cover_lower_bound
+  - declaration: ConwaySoifer.no_ten_unit_triangle_cover
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

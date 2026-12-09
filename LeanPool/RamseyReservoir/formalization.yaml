@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Reservoir and book calculus for greedy Ramsey arguments
+  description: Reservoirs track a clique and its pool of common neighbours. The winning-pivot
+    theorem preserves a Pascal threshold for partially built two-colour clique spines.
+    The development also proves greedy clique bounds from local non-adjacency budgets,
+    books from triangle and edge density, book forcing, and anchored gluing for homogeneous
+    block quotients. Starting from empty spines recovers Pascal upper bounds, including
+    the Erdős–Szekeres binomial bound. A five-cycle gives the matching lower bound
+    for R(3, 3) = 6. The Ramsey interface uses the two-colour Ramsey property in FiniteRamsey.
+  authors:
+  - Brian Sanders
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C55
+  - 05C35
+  - 05D10
+sources:
+- title: Reservoir and book calculus for greedy Ramsey arguments
+  id: https://github.com/Egly443/lean-ramsey-reservoir
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Egly443/lean-ramsey-reservoir
+  id: https://github.com/Egly443/lean-ramsey-reservoir
+  relationship: adapts
+  note: 'Source revision recorded on import: 7024820542e42feb8177cbf2c624d64106813332.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.Bireservoir.IsWinning.exists_pivot
+  - declaration: SimpleGraph.ramseyNumber_three_three
+  - declaration: SimpleGraph.Reservoir.exists_isNClique_of_card_nonadj_le
+  - declaration: SimpleGraph.ContainsBook.not_cliqueFree_or
+  - declaration: SimpleGraph.HomogeneousBlocks.isNClique_anchor
+  - declaration: SimpleGraph.ramseyBound_of_pascal
+  - declaration: SimpleGraph.ramseyBound_iff_ramseyNumber_le
+  - declaration: SimpleGraph.ramseyNumber_le_of_isPascal
+  - declaration: SimpleGraph.exists_isNClique_of_minDegree
+  - declaration: SimpleGraph.exists_adj_four_mul_card_edgeFinset_le
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

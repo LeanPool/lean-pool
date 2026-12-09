@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Serre's mass formula for totally ramified local-field extensions
+  description: Proves both of Serre's mass formulas for totally ramified separable
+    extensions of a nonarchimedean local field of any positive degree, together with
+    the discriminant bound, tame-ramification criterion, finiteness dichotomy, convergence,
+    and automorphism-weighted orbit count. The proof develops Eisenstein monogenicity,
+    quantitative Newton-Hensel lifting, local constancy of root counts, and Haar measures
+    of lattices over discrete valuation rings.
+  authors:
+  - Hyeon Seung-Hyeon
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11S15
+  - 11S05
+sources:
+- title: Une «formule de masse» pour les extensions totalement ramifiées de degré
+    donné d'un corps local
+  id: https://gallica.bnf.fr/ark:/12148/bpt6k6234149b/f323.item
+  relationship: formalizes
+  authors:
+  - Jean-Pierre Serre
+related_formalizations:
+- name: 0stellensatz/MassFormula
+  id: https://github.com/0stellensatz/MassFormula
+  relationship: adapts
+  note: 'Source revision recorded on import: 7fa41a621f724f110183904d3fd19c6730a932ad.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MassFormula.tsum_one_div_q_pow_c
+  - declaration: MassFormula.tsum_one_div_w_mul_q_pow_c
+  - declaration: MassFormula.sigma_infinite_iff
+  - declaration: MassFormula.sub_one_le_d
+  - declaration: MassFormula.c_eq_zero_iff
+  - declaration: MassFormula.summable_one_div_q_pow_c
+  - declaration: MassFormula.ncard_isomorphic_mul_w
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

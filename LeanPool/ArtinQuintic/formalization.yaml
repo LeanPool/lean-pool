@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A 27-variable anisotropic quintic over the 2-adic field
+  description: An explicit homogeneous integral quintic has no nonzero zero over the
+    2-adic field. The development proves modular anisotropy by a finite orbit check,
+    lifts it by 2-adic descent, and refutes the threshold equality discussed in Ben
+    Green's Problem 98.
+  authors:
+  - Nakamoto Umaru
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D72
+  - 11E76
+  - 11S05
+sources:
+- title: An Explicit 27-Variable Quintic Counterexample to Artin's Conjecture over
+    Q₂
+  id: https://doi.org/10.5281/zenodo.24852840
+  relationship: formalizes
+related_formalizations:
+- name: hhmm-umr/artin-quintic-counterexample
+  id: https://github.com/hhmm-umr/artin-quintic-counterexample
+  relationship: adapts
+  note: 'Source revision recorded on import: 18f047aea88f6519c0d33de96201b3e06c855916.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Green98.artin_odd_degree_5_Q2_counterexample
+  - declaration: Green98.not_hasNontrivialZero_5_27
+  - declaration: Green98.disproof_green_98
+  - declaration: Green98.nu_five_ge_27
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

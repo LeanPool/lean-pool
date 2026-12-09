@@ -89,6 +89,14 @@ source_repo_registered() {
   printf '%s\n' "$sources" | grep -Fxiq "$repo"
 }
 
+formalization_metadata() (
+  local repo
+  repo="$(pwd -P)"
+  cd "$LEAN_POOL_ROOT"
+  PYTHONPATH=python uv run --project python --locked python -m lean_pool.formalization \
+    --repo "$repo" "$@"
+)
+
 # --- Argument parsing --------------------------------------------------------
 
 SOURCE_URL=""
@@ -333,6 +341,8 @@ REGISTRY_LOCATION="LeanPool/projects/${SLUG}.yaml"
 INDEX_INSTRUCTION='Run `lake exe mk_all` to regenerate the project Imports.lean. LeanPool.lean is fixed; do not edit it.'
 REGISTRY_INSTRUCTION="Write one project card mapping in ${REGISTRY_LOCATION} (no outer projects list)."
 CONTENT_SCOPE='Lean source files under `LeanPool/` and your project card under `LeanPool/projects/`. Do not edit `LeanPool.lean`.'
+REQUIRE_FORMALIZATION=false
+FORMALIZATION_INSTRUCTION=""
 # Allow an import to finish across the staged infrastructure/layout migration.
 if [[ -f "$WORKTREE/LeanPool/projects.yml" ]]; then
   LEGACY_LAYOUT=true
@@ -340,6 +350,10 @@ if [[ -f "$WORKTREE/LeanPool/projects.yml" ]]; then
   INDEX_INSTRUCTION='Run `lake exe mk_all` to regenerate the project Imports.lean and the current legacy LeanPool.lean import list.'
   REGISTRY_INSTRUCTION='Add your project card to the existing projects list in LeanPool/projects.yml; do not create a projects directory while the legacy registry exists.'
   CONTENT_SCOPE='Lean source files under `LeanPool/`, the existing legacy `LeanPool/projects.yml`, and the generated `LeanPool.lean`.'
+elif git -C "$WORKTREE" cat-file -e "$BASE_REF:python/lean_pool/formalization.py" 2>/dev/null; then
+  REQUIRE_FORMALIZATION=true
+  FORMALIZATION_INSTRUCTION='Initialize the project manifest with `PYTHONPATH=python uv run --project python --locked python -m lean_pool.formalization --initialize`. Review the result names, sources, and contributor credits.'
+  CONTENT_SCOPE="$CONTENT_SCOPE "'The new project may also include its top-level `formalization.yaml`.'
 fi
 
 read -r -d '' PROMPT <<PROMPT_EOF || true
@@ -372,7 +386,7 @@ Vendor the source repo's Lean content into LeanPool/${SLUG}/, bump it to lean-po
    - Reject any file that depends on \`sorry\`, \`admit\`, a new \`axiom\`/\`constant\`, or uses \`unsafe\`/\`partial\`/\`opaque\`/\`@[extern]\`. First try to fix it (complete the proof; replace the unsafe construct). Only if you genuinely cannot, after real effort, may that one file be excluded as a last resort — and record in \`IMPORT_NOTES.md\` exactly what blocked you and what you tried.
 5. For every directory you create under LeanPool/, add an import-only index .lean file with a module docstring (with the same four-line file header).
 6. ${INDEX_INSTRUCTION}
-7. ${REGISTRY_INSTRUCTION} Required keys: slug, title, entry_module, authors (list), source ({url|arxiv|doi}), license, provenance (human, AI, or mix), status: verified, main_declarations (list of fully-qualified names), tags (list). Optional: msc.
+7. ${REGISTRY_INSTRUCTION} Required keys: slug, title, entry_module, authors (list), source ({url|arxiv|doi}), license, provenance (human, AI, or mix), status: verified, main_declarations (list of fully-qualified names), tags (list). Optional: msc. ${FORMALIZATION_INSTRUCTION}
 8. Iterate — persistently, as many rounds as it takes — until ALL of these pass cleanly inside ${WORKTREE}:
    - \`lake exe mk_all --check\`
    - \`lake build LeanPool\` — and the build log must contain no warnings (CI greps for \`warning:\`).
@@ -505,21 +519,27 @@ if git ls-files -- "${SCRATCH_FILES[@]}" | grep -q .; then
 fi
 
 # --- Guard: revert anything the agent touched outside the import allowlist ---
-# An import may only add/modify project Lean sources and project cards. If the agent
-# edited CI workflows, quality.py, lint allowlists, lakefile/toolchain/manifest,
+IMPORT_FORMALIZATION=""
+if $REQUIRE_FORMALIZATION && git cat-file -e "HEAD:$REGISTRY_LOCATION" 2>/dev/null; then
+  IMPORT_FORMALIZATION="$(formalization_metadata --manifest-path "$SLUG")" \
+    || die "Cannot locate the imported project's formalization.yaml. Worktree left at $WORKTREE."
+fi
+
+# An import may only add/modify project Lean sources, cards and its manifest.
+# If the agent edited CI workflows, quality.py, lint allowlists, lakefile/toolchain/manifest,
 # etc. — or *added* any file outside LeanPool/ (a sneak attempt to slip a new
 # script or workflow into the PR) — undo it before the PR goes up. Reverting
 # (rather than refusing) keeps the legitimate import.
 #
-# The diff is computed with --diff-filter=ACMRTUXB and parsed with -z so file
-# names with spaces survive; M/A/D/R/T are all handled, with deletes restored
-# from BASE_REF. BASE_REF is pinned to a SHA up top, so this stays correct
-# even if origin/main advanced during the agent run.
+# Parse the diff with -z to preserve paths with spaces. Disable rename
+# detection so a move is an old-path deletion and a new-path addition.
+# Restore from the pinned BASE_REF even if origin/main advanced meanwhile.
 OUT_OF_SCOPE=()
 status=""
 while IFS= read -r -d '' tok; do
   if [[ -z "$status" ]]; then status="$tok"; continue; fi
   p="$tok"; s="$status"; status=""
+  if [[ "$p" == "$IMPORT_FORMALIZATION" ]]; then continue; fi
   case "$p" in
     LeanPool/*.lean|LeanPool/projects/*.yaml) continue ;;   # allowed
     LeanPool.lean|LeanPool/projects.yml)
@@ -537,9 +557,6 @@ while IFS= read -r -d '' tok; do
         # Wasn't in BASE_REF either, so this is effectively an add — remove.
         git rm -f --quiet -- "$p" 2>/dev/null || rm -f -- "$p"
       fi ;;
-    R*)           # rename: handled as an old-path delete + new-path add — both names
-                  # land in this loop separately, so no extra work here.
-      : ;;
     *)            # unknown status: be safe — restore from base if it exists, else remove
       if git cat-file -e "$BASE_REF:$p" 2>/dev/null; then
         git checkout "$BASE_REF" -- "$p"
@@ -548,7 +565,7 @@ while IFS= read -r -d '' tok; do
       fi ;;
   esac
   OUT_OF_SCOPE+=("$s $p")
-done < <(git diff -z --name-status --diff-filter=ACDMRTUXB "$BASE_REF..HEAD")
+done < <(git diff -z --no-renames --name-status --diff-filter=ACDMTUXB "$BASE_REF..HEAD")
 
 if [[ ${#OUT_OF_SCOPE[@]} -gt 0 ]]; then
   warn "Agent changed ${#OUT_OF_SCOPE[@]} path(s) outside the import allowlist — reverting:"
@@ -556,7 +573,7 @@ if [[ ${#OUT_OF_SCOPE[@]} -gt 0 ]]; then
   git add -A
   unstage_scratch
   git commit -m "Revert agent edits outside the import allowlist" \
-    -m "Auto-reverted by scripts/import-formalization.sh (an import may only touch project Lean sources and project cards): ${OUT_OF_SCOPE[*]}" || true
+    -m "Auto-reverted by scripts/import-formalization.sh (an import may only touch project Lean sources, project cards and its manifest): ${OUT_OF_SCOPE[*]}" || true
 fi
 
 # The allowlist above intentionally permits LeanPool/** because imports live
@@ -729,7 +746,7 @@ fi
 # push: the in-script guard has a bug and the Content-only PR CI gate would
 # reject the PR anyway. Better to fail loudly here than to open a doomed PR.
 LEFTOVER="$(
-  git diff -z --name-only --diff-filter=ACMRTUXB "$BASE_REF..HEAD" \
+  git diff -z --no-renames --name-only --diff-filter=ACMTUXB "$BASE_REF..HEAD" \
     | tr '\0' '\n' \
     | { grep -vE '^(LeanPool\.lean|LeanPool/.+)$' || true; }
 )"
@@ -746,6 +763,15 @@ if [[ "$COMMIT_COUNT" == "0" ]]; then
   warn "No commits on $BRANCH beyond $BASE_REF. Nothing to push or PR."
   warn "The worktree is at $WORKTREE if you want to inspect it."
   exit 1
+fi
+
+if $REQUIRE_FORMALIZATION; then
+  [[ -n "$IMPORT_FORMALIZATION" ]] \
+    || die "The import does not contain $REGISTRY_LOCATION. Worktree left at $WORKTREE."
+  git cat-file -e "HEAD:$IMPORT_FORMALIZATION" 2>/dev/null \
+    || die "The import does not commit $IMPORT_FORMALIZATION. Worktree left at $WORKTREE."
+  formalization_metadata \
+    || die "Project formalization metadata did not validate. Worktree left at $WORKTREE."
 fi
 
 log "Pushing $BRANCH ($COMMIT_COUNT commit(s)) to origin"

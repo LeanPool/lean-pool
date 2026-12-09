@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nivat's conjecture
+  description: Formalizes the proof of Nivat's conjecture found by GPT-6 Pro. A configuration
+    on the integer lattice over a finite alphabet whose number of distinct patterns
+    on some m-by-n rectangle is at most m times n has a nonzero period. Develops rational
+    alphabet labelings, the Laurent-polynomial shift action and its annihilator ideals,
+    the exact line ideal of a half-plane-supported difference of orbit-closure points,
+    complexity descent to a smaller rectangle, and Szabados's two-factor theorem for
+    finite-range configurations.
+  authors:
+  - Boon Suan Ho
+  license: MIT
+classification:
+  msc2020:
+  - 37B10
+  - 37B51
+  - 68R15
+sources:
+- title: Pattern complexity and Nivat's conjecture
+  id: https://github.com/boonsuan/nivat
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: boonsuan/nivat
+  id: https://github.com/boonsuan/nivat
+  relationship: adapts
+  note: 'Source revision recorded on import: 84fe839635bdebb7d5e80c209b4f578a0c767fcf.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Nivat.nivat
+  - declaration: NivatSubmission.nivat
+  - declaration: Nivat.nivat_rational
+  - declaration: Nivat.two_factors
+  - declaration: Nivat.Descent.exists_smaller_low_complexity_rectangle
+  - declaration: Nivat.Algebra.exact_line_in_basis
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

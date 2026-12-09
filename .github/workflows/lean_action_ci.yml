@@ -37,6 +37,9 @@ on:
       - 'lake-manifest.json'
       - 'LeanPool/projects/**'
       - 'LeanPool/projects.yml'
+      - 'LeanPool/*/formalization.yaml'
+      - 'python/lean_pool/formalization.py'
+      - 'python/lean_pool/schemas/formalization-v0.4.schema.json'
       - 'python/lean_pool/build_time_limits.py'
       - 'python/lean_pool/quality.py'
       - 'python/lean_pool/challenges.py'
@@ -125,6 +128,11 @@ jobs:
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
+
+      - name: Validate project formalization metadata
+        run: >-
+          PYTHONPATH=python uv run --project python --locked
+          python -m lean_pool.formalization --repo .
 
       - name: Identify compiled Lean sources
         id: build-identity

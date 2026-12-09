@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: MRiscX
+  description: A Hoare logic for verifying unstructured RISC-V-like assembly in Lean,
+    following Lundberg et al. (SEFM 2020), with a certified interpreter, proved structural
+    Hoare rules, per-instruction specifications, custom elaborators and tactics, and
+    a complete One-Time-Pad correctness proof.
+  authors:
+  - Julius Marx
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q60
+sources:
+- title: MRiscX
+  id: https://doi.org/10.1007/978-3-030-58768-0_11
+  relationship: formalizes
+related_formalizations:
+- name: JulsDE/MRiscX
+  id: https://github.com/JulsDE/MRiscX
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: hoareTripleUp
+  - declaration: S_SEQ
+  - declaration: proof_otp
+  - declaration: PRE_STR
+  - declaration: POST_WEAK
+  - declaration: specification_LoadImmediate
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

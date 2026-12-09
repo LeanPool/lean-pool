@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Normal sequences and finite-state dimension
+  description: Formalizes normality preservation under finite-state selection, the
+    relation between normality and finite-state gambling, and dimension via compression
+    and empirical entropy. It develops Bernoulli selection measures, finite Markov
+    occupation estimates, entropy of empirical block laws, and finite-state transductions
+    for independence of normal sequences.
+  authors:
+  - Xiang Huang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11K16
+  - 37A25
+  - 68Q45
+sources:
+- title: Normal Numbers and Finite-State Dimension in Lean 4
+  id: https://github.com/xiangyazi24/finite-state-randomness-public/tree/261343916894472c7f0bc11d858feee875395471
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: xiangyazi24/finite-state-randomness-public
+  id: https://github.com/xiangyazi24/finite-state-randomness-public/tree/261343916894472c7f0bc11d858feee875395471
+  relationship: adapts
+  note: 'Source revision recorded on import: 261343916894472c7f0bc11d858feee875395471.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Agafonov.weighted_agafonov
+  - declaration: Agafonov.kamae_weiss_uniform
+  - declaration: Agafonov.Kamae1973.theorem4
+  - declaration: Agafonov.Kamae1973.theorem4Compact
+  - declaration: Agafonov.FSD.compressionCharacterization_holds
+  - declaration: Agafonov.finiteStateDimension_eq_one_iff_normal
+  - declaration: DoobSelection.measure_selectedPreimage_eq_of_ae_infinite
+  - declaration: Agafonov.Becher.independentPairs
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

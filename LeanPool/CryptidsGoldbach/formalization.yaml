@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-state Turing machines for Goldbach and Brocard
+  description: A concrete 21-state binary Turing machine halts on the blank tape exactly
+    when Goldbach's conjecture is false. The proof connects it to the earlier 25-state
+    machine, verifies both machines' prime-search semantics, and preserves finite-machine
+    execution, tape-scanning and reachability infrastructure. A second machine with
+    28 states halts on the blank tape exactly when there exists a natural number n
+    > 7 for which n! + 1 is a square.
+  authors:
+  - Maxence Faldor
+  - Moritz Firsching
+  - Daniel Veljjanoski
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03D10
+  - 11P32
+sources:
+- title: Finite-state Turing machines for Goldbach and Brocard
+  id: https://github.com/google-deepmind/cryptids/tree/481f4e3e39907304dbcad33e508bf21d80c6d5a6
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: google-deepmind/cryptids
+  id: https://github.com/google-deepmind/cryptids
+  relationship: adapts
+  note: 'Source revision recorded on import: 481f4e3e39907304dbcad33e508bf21d80c6d5a6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ConjectureMachines.Goldbach21.Semantics.halts_candidate_iff_not_goldbach
+  - declaration: ConjectureMachines.Brocard28.halts_brocard28_iff_exists_square
+  - declaration: ConjectureMachines.Goldbach21.candidate_equivalent
+  - declaration: ConjectureMachines.Goldbach21.candidate_fewer_states
+  - declaration: ConjectureMachines.Goldbach21.Semantics.halts_reference_iff_not_goldbach
+  - declaration: ConjectureMachines.Brocard28.isSquare_iff_isTri
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

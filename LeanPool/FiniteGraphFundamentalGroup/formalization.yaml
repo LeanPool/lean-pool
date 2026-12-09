@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fundamental groups of finite connected graphs
+  description: Constructs the standard interval-cell realization of a finite connected
+    directed multigraph and proves that its topological fundamental group is a free
+    group of rank E - V + 1. The proof uses an explicit spanning-tree basis and develops
+    a verified path-lifting cover, a contraction of the covering tree, root-change
+    equivalences, the tree/triviality criterion, and the corresponding free-abelian
+    result.
+  authors:
+  - Arthur Freitas Ramos
+  - David Hulak
+  - Ruy de Queiroz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C25
+  - 55Q05
+  - 20F65
+sources:
+- title: 'Algebraic Topology, Additional Topic 1.A: Graphs and Free Groups'
+  id: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+  relationship: formalizes
+  authors:
+  - Allen Hatcher
+related_formalizations:
+- name: Arthur742Ramos/finite-graph-fundamental-group
+  id: https://github.com/Arthur742Ramos/finite-graph-fundamental-group
+  relationship: adapts
+  note: 'Source revision recorded on import: dd57e3ab8bc5a7042fcc5498e778b008d87ac032.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FiniteGraphFreeGroup.graphTopologicalFundamentalGroupEquiv
+  - declaration: FiniteGraphFreeGroup.graphCombinatorialToTopologicalEquiv
+  - declaration: FiniteGraphFreeGroup.graphCoverProjection_isCovering
+  - declaration: FiniteGraphFreeGroup.graphRealization_tree_simplyConnected
+  - declaration: FiniteGraphFreeGroup.graphFundamentalGroup_subsingleton_iff_cycleRank_zero
+  - declaration: FiniteGraphFreeGroup.graphFundamentalGroupFreeAbelianizationEquiv
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

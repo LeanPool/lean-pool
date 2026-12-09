@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quasi-Borel Spaces
+  description: Formalizes quasi-Borel spaces and quasi-Borel pre-domains, a category
+    for higher-order probability theory.
+  authors:
+  - Anthony Vandikas
+  - Kiarash Sotoudeh
+  license: MIT
+classification:
+  msc2020:
+  - 60A05
+  - 18C50
+  - 68Q55
+sources:
+- title: Quasi-Borel Spaces
+  id: https://doi.org/10.1109/LICS.2017.8005137
+  relationship: formalizes
+related_formalizations:
+- name: YellPika/quasi-borel-spaces
+  id: https://github.com/YellPika/quasi-borel-spaces
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QuasiBorelSpace
+  - declaration: OmegaQuasiBorelSpace
+  - declaration: QuasiBorelSpace.ProbabilityMeasure
+  - declaration: QuasiBorelSpace.IsHom
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

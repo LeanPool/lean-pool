@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Conditional formalization of Zhou's Connes-rigidity counterexample
+  description: Constructs Zhou's two countable discrete groups and, assuming the project's
+    universe-polymorphic property-(T) predicate for EL₃(𝔽₂[t]), proves that both satisfy
+    the same predicate, are ICC and nonisomorphic, while their group von Neumann algebras
+    are trace-preservingly normally star-isomorphic.
+  authors:
+  - Utensil Song
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46L10
+  - 20F65
+  - 22D10
+sources:
+- title: ICC property(T) groups without W*-superrigidity
+  id: https://arxiv.org/abs/2608.02327
+  relationship: formalizes
+  authors:
+  - Shuoxing Zhou
+related_formalizations:
+- name: utensil/connes-rigidity
+  id: https://github.com/utensil/connes-rigidity
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Connes.theoremA
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

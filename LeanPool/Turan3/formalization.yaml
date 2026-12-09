@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Turán's theorem (the "Book" weighting proof)
+  description: Formalizes the weighting/optimization proof of Turán's theorem from
+    Proofs from THE BOOK, bounding the number of edges of a p-clique-free simple graph
+    by (1/2)(1 - 1/(p-1)) n².
+  authors:
+  - Rodrigo Gutierrez
+  - Yves Jäckle
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C35
+sources:
+- title: Turán's theorem (the "Book" weighting proof)
+  id: https://github.com/ro-gut/turan3
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: ro-gut/turan3
+  id: https://github.com/ro-gut/turan3
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Turan3.turans
+  - declaration: Turan3.finale_bound
+  - declaration: Turan3.Better_forms_clique
+  - declaration: Turan3.Enhance_total_weight_stricinc
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

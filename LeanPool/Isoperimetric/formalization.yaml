@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Prekopa-Leindler, Brunn-Minkowski, and the isoperimetric inequality
+  description: Formalizes the Prekopa-Leindler inequality, Brunn-Minkowski inequality,
+    and an isoperimetric inequality.
+  authors:
+  - Jonathan Ho
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 28A75
+  - 52A40
+  - 49Q20
+sources:
+- title: Prekopa-Leindler, Brunn-Minkowski, and the isoperimetric inequality
+  id: https://terrytao.wordpress.com/2011/09/16/the-brunn-minkowski-inequality-for-nilpotent-groups/
+  relationship: formalizes
+related_formalizations:
+- name: hojonathanho/isoperimetric
+  id: https://github.com/hojonathanho/isoperimetric
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: prekopa_leindler
+  - declaration: brunn_minkowski
+  - declaration: isoperimetric_inequality
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

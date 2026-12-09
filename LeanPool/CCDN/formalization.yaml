@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Polynomial degree bounds for rational points on varieties
+  description: Proves the six main results of Castryck, Cluckers, Dittmann and Nguyen
+    on dimension growth, uniform rational-point counts on curves and hypersurfaces,
+    a lower-bound curve construction, and two-torsion in number-field class groups.
+    Preserves the determinant method, Hilbert-function degree and dimension, bounded
+    birational projections, and the required Bombieri-Vaaler and Mertens dependencies.
+    Imports the main-result closure, excluding the separate intermediate-statement
+    and counterexample library.
+  authors:
+  - Jason Davies
+  - Ralf Stephan
+  - PrimeNumberTheoremAnd contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D45
+  - 14G05
+  - 11R29
+sources:
+- title: The dimension growth conjecture, polynomial in the degree and without logarithmic
+    factors
+  id: https://doi.org/10.2140/ant.2020.14.2261
+  relationship: formalizes
+related_formalizations:
+- name: jasondavies/ccdn-dimension-growth
+  id: https://github.com/jasondavies/ccdn-dimension-growth
+  relationship: adapts
+  note: 'Source revision recorded on import: bb025e7207f3a35a21b898629f5678b72aa7e44f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CCDN.projective_dimension_growth
+  - declaration: CCDN.projectiveCurveBound
+  - declaration: CCDN.affineCurveBound
+  - declaration: CCDN.affine_hypersurface_dimension_growth
+  - declaration: CCDN.projective_integral_curve_lower_bound
+  - declaration: CCDN.classGroup_two_torsion_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

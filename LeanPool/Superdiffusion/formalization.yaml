@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Superdiffusion and anomalous regularization in self-similar random flows
+  description: Proves quenched displacement-moment estimates, quantitative generator
+    renormalization and anomalous large-scale elliptic regularity for random incompressible
+    flows satisfying the ABK shell-law assumptions. The shell carrier has continuous
+    second derivatives, a stronger qualitative regularity assumption than the paper's
+    local C^{1,1} assumption. The model hypotheses are explicit; the Gaussian example
+    is not constructed. Preserves the production dependency closure, including sensitivity,
+    diffusivity recursion, concentration and divergence-form process theory. Reuses
+    the pooled homogenization and Markov-process libraries. A public companion theorem
+    proves finiteness of the first and second displacement observables used in the
+    superdiffusivity statement. Additional proofs establish measurable dependence
+    of the transition law and quenched displacement expectations on the environment.
+  authors:
+  - Scott Armstrong
+  - Tuomo Kuusi
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60K37
+  - 35B27
+  - 60J60
+sources:
+- title: Superdiffusion and anomalous regularization in self-similar random flows
+  id: https://arxiv.org/abs/2601.22142
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/Superdiffusion
+  id: https://github.com/scottnarmstrong/Superdiffusion
+  relationship: adapts
+  note: 'Source revision recorded on import: 7f20476385d4af418f110303085ad0740c9eba46.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Algsuperdiff.superdiffusivity_with_finite_moments
+  - declaration: Algsuperdiff.superdiffusivity
+  - declaration: Algsuperdiff.generator_renormalization
+  - declaration: Algsuperdiff.anomalous_regularity
+  - declaration: Algsuperdiff.Section5.Provider.exists_ae_integrable_streamProcess_displacement
+  - declaration: Algsuperdiff.Section5.Measurability.measurable_streamProcess_displacement_expectations
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

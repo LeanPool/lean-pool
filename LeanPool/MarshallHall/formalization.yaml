@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Marshall Hall's theorem through finite cores
+  description: Formalizes Marshall Hall's finite-index free-factor theorem for finitely
+    generated subgroups of finite-rank free groups. The proof extracts the finitely
+    many suffix states of a subgroup generating set, completes the resulting partial
+    generator actions to permutations of a finite state set, identifies the connected
+    orbit with a finite core, and extends a geodesic spanning tree to obtain an inclusion-compatible
+    free-product decomposition. It also exposes an explicit finite permutation separator
+    for every finitely generated subgroup and element outside it, yielding the LERF
+    consequence. The repository also proves binary and finite-indexed free-group instances
+    of Grushko--Neumann rank additivity, and the arbitrary-factor binary theorem.
+    The arbitrary-factor proof is carried by a finite labelled-graph fold, source-unfold,
+    and monochromatic-vertex contraction reduction.
+  authors:
+  - Arthur Freitas Ramos
+  - David Barros Hulak
+  - Ruy J. G. B. de Queiroz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20E07
+  - 20F65
+  - 05C25
+sources:
+- title: Marshall Hall's theorem through finite cores
+  id: https://github.com/arthur742ramos/marshallhalltheorem
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: arthur742ramos/marshallhalltheorem
+  id: https://github.com/arthur742ramos/marshallhalltheorem
+  relationship: adapts
+  note: 'Source revision recorded on import: 99f419644cebf61a5f78eac334fcc1f19b0ccc73.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MarshallHall.marshallHall
+  - declaration: MarshallHall.rank_freeProduct_eq_add
+  - declaration: LERFChallenge.freeGroup_finite_permutation_separator
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

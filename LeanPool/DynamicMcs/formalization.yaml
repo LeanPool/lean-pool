@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Dynamic maximum cardinality search
+  description: Formalizes stability of maximum-cardinality search orderings under
+    one-sided edge updates. For the canonical least-index tie break, it verifies exactly
+    where a single edge update can invalidate an old choice and proves that a Boolean-adjacency
+    probe-and-repair implementation gives the same ordering as greedy recomputation.
+    Instrumented implementations count legality tests and greedy selections in a unit-cost
+    model.
+  authors:
+  - Md Thoriqul Islam Thonmay
+  - Gregory Morse
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C85
+  - 68W40
+sources:
+- title: How rigid is maximum cardinality search? Stability and locality of MCS orderings
+    under edge updates, verified in Lean
+  id: https://arxiv.org/abs/2611.18369
+  relationship: formalizes
+related_formalizations:
+- name: thonmay/mcs-lean
+  id: https://github.com/thonmay/mcs-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 0d0ddffbcef5817c50a073a350428edd2da5bfb5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DynamicMcs.Proofs.common_order_extends_prefix
+  - declaration: DynamicMcs.Proofs.insert_break_iff_old
+  - declaration: DynamicMcs.Proofs.exec_insert_update_eq_mcsOrder
+  - declaration: DynamicMcs.Proofs.exec_delete_update_eq_mcsOrder
+  - declaration: DynamicMcs.Proofs.exec_insert_cost_le
+  - declaration: DynamicMcs.Proofs.exec_delete_cost_of_no_break
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

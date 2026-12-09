@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Weight shifting and extremal graph theory
+  description: General convex weight shifting on nonedges, attained Motzkin–Straus
+    and weighted Zykov bounds, finite bipartite matching-cover duality, lexicographic
+    graph products and Paley graphs with strong regularity, clique bounds and diameter
+    two.
+  authors:
+  - Brian Sanders
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C55
+  - 05D10
+sources:
+- title: Weight shifting and extremal graph theory
+  id: https://github.com/Egly443/lean-graph-extremal
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Egly443/lean-graph-extremal
+  id: https://github.com/Egly443/lean-graph-extremal
+  relationship: adapts
+  note: 'Source revision recorded on import: cdd96c43e8cb0a95eba37eeaf8bf3ecf0e93baf9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.exists_isClique_support_le
+  - declaration: SimpleGraph.cliqueWeight_le_choose_mul
+  - declaration: SimpleGraph.paleyGraph_isSRGWith
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

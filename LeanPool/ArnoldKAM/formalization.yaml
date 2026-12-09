@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Analytic Hamiltonian KAM on compact action domains
+  description: Proves a nondegenerate analytic Hamiltonian KAM theorem on compact
+    complex action domains whose real slice is the closure of a nonempty open set
+    with null boundary. A positive perturbation threshold, chosen independently of
+    the perturbation, yields a pairwise disjoint family of analytic invariant tori
+    covering all but a prescribed relative measure error. Includes Fourier estimates,
+    generating transformations, resonance measure bounds, infinite iteration, global
+    Hamiltonian trajectories, and examples with a noninjective frequency map. The
+    final torus interface asserts nonresonance but does not additionally assert a
+    quantitative Diophantine bound or the Lagrangian property.
+  authors:
+  - Bingqi Yu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 37J40
+  - 37J35
+  - 42A16
+sources:
+- title: Analytic Hamiltonian KAM on compact action domains
+  id: https://doi.org/10.5281/zenodo.23232025
+  relationship: formalizes
+related_formalizations:
+- name: ybq1415926-droid/arnold1963-kam
+  id: https://github.com/ybq1415926-droid/arnold1963-kam
+  relationship: adapts
+  note: 'Source revision recorded on import: 69c10c07bcd0a65f8965bc58c37eea2700bafafb.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KamProject.Arnold1963.theorem1
+  - declaration: KamProject.Arnold1963.theorem1_of_pointwise
+  - declaration: KamProject.Arnold1963.AnalyticPhaseFunction.canonical_pullback
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
