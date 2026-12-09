@@ -272,7 +272,7 @@ private theorem sheafH_filtered_colimit_h1_boundary_square
         qCocone.ι.app j).hom.app (op ⊤)) =
       (((sheafHFilteredColimitSuccInjCocone Y').ι.app j ≫
         cokernel.π ι').hom.app (op ⊤))
-    simp_all
+    exact congrArg (fun morphism ↦ morphism.hom.app (op ⊤)) hπ
   exact
     (congrArg (fun t ↦ (sheafHFilteredColimitH1GTopNat Y').app j ≫ t) heQ).trans
       (hπ_top.trans
