@@ -17,6 +17,29 @@ Blueprint P, Part 11b (`stepP:p11b:pj-bin`). In the variables `η = ζ e^{-iλ}`
 `ηBar = ζBar e^{iλ}`, the unit-axis orbit jet has rational coefficients. The jet of `|α z₁ - z₂|²`
 is polynomial in `η₁, ηBar₁, η₂, ηBar₂` and `r = e^{i(λ₁-λ₂)}`. Its coefficients `N_m` give
 the pieces of the binomial expansion of `N^{-1/2}`.
+
+## Regenerating the Fourier tables
+
+Work over the rationals and expand the four homogeneous coefficients of `p11cPJN` using
+`p11cPJj1` through `p11cPJj4` and the truncated convolution `Jet5.mul`. Substitute
+`e1 = ζ1 * Em0`, `eb1 = ζb1 * Ep0`, `e2 = ζ2 * Em1`, and `eb2 = ζb2 * Ep1`.
+Keep `Em0`, `Ep0`, `Em1`, `Ep1`, `r`, `rb`, and `S` as formal variables during expansion.
+In particular, keep `r` and `rb` as separate factors until evaluating a `PJTerm`.
+
+Expand the seven products `p11cPJq22a`, `p11cPJq22b`, `p11cPJq44a`, `p11cPJq413`,
+`p11cPJq422`, `p11cPJq4112`, and `p11cPJq4114`. Collect terms with the same exponents
+of the four eccentricity variables and the seven formal factors. The coefficient of each
+row is the resulting polynomial in `α`, multiplied by the eccentricity monomial.
+Discard zero coefficients, and emit `⟨coef, na, nb, nc, nd, nu, nv, ne⟩`, using the exponent
+order above. As a check, `α * ζ1 ^ 2 * ζb1 ^ 2 * Em0 ^ 2 * Ep0 ^ 2 * r * S ^ 3 / 64`
+in `q44a` gives `⟨(1 / 64 : ℂ) * α * ζ1 ^ 2 * ζb1 ^ 2, 2, 2, 0, 0, 1, 0, 3⟩`.
+
+Place rows with `nb - na + nd - nc = 0` in the `p11cPJLN` lists and all other rows in the
+`p11cPJLC` lists, using integer subtraction. `Piece22` holds `q22a` and `q22b`, `Piece4a`
+holds `q44a`, `q413`, and `q422`, `Piece4b` holds `q4112`, and `Piece4c` holds `q4114`.
+Split each list into blocks as needed to keep the proofs tractable. The `p11cPJ_q*_eq`
+theorems check the combined sums against the jet formulas and the charge lemmas check the
+partition used for torus averaging.
 -/
 
 @[expose] public noncomputable section

@@ -21,13 +21,14 @@ source:
   completion_date: '2026-10-29T04:41:53Z'
   completion_url: https://github.com/scottnarmstrong/KAM-dev/commit/f77a81f379ab684a8383d4cf8995cd4636382f9b
   statement_url: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Planetary/Theorems/FixedSunPlanetaryKAM.lean
-  provenance_url: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/README.md
+  provenance_url: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/docs/DECISIONS.md#L125-L146
 license: Apache-2.0
 status: verified
 provenance: AI
 provenance_note: >-
-  Armstrong and Komargodski directed the development. KAM-dev records
-  Claude and Codex agents as proof authors.
+  Armstrong and Komargodski directed the development. The Track P policy
+  assigned proof writing to Claude Sonnet agents and auditing to Codex agents
+  (KAM-dev decisions D21 and D23).
 main_declarations:
 - KAM.Planetary.fixedSunPlanetaryKAM
 main_results:

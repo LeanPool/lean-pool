@@ -16,6 +16,7 @@ public import LeanPool.FixedSunPlanetaryKAM.Planetary.PlanarTorsion.PairJet.Redu
 Blueprint P, Part 11b (`stepP:p11b:pj-bin`, `stepP:p11b:pj-avg`): the pieces q4114 of the binomial
 expansion are expanded as finite Fourier sums (`p11cPJLN_*` neutral terms, `p11cPJLC_*` charged
 terms) and averaged over the torus; only the neutral terms contribute.
+See `PairJet.Rot` for the table regeneration procedure.
 -/
 
 @[expose] public noncomputable section

@@ -28,7 +28,10 @@ status:
 automation:
   methods:
   - method: other
-  notes: Armstrong and Komargodski directed the proof development with Claude and Codex agents.
+  notes: >-
+    Armstrong and Komargodski directed the development. The Track P policy
+    assigned proof writing to Claude Sonnet agents and auditing to Codex agents
+    (KAM-dev decisions D21 and D23).
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.
