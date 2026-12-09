@@ -109,6 +109,7 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
 - CutoffRigidity.Riemann.Diff.chart_weak_equation
 - CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
+- CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -343,6 +344,18 @@ main_results:
   source_ref: >-
     Generalizes memLp_restrict_of_nu in CutoffRigidity/Riemann/DiffChart5.lean
     at the pinned revision from exponent two to arbitrary exponent.
+- declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
+  informal: >-
+    A solution in the closed Friedrichs form domain on a smooth weighted
+    Riemannian manifold of finite weighted volume has a smooth representative
+    when its forcing has a smooth representative. The scalar shift is arbitrary.
+  source_ref: >-
+    Generalizes Q_smooth_of_weak_eq and chart_regular in
+    CutoffRigidity/Riemann/DiffChart6.lean at the pinned revision. The gluing
+    theorem obtains sigma-compactness from finite weighted volume and drops
+    connectedness, completeness, and compatibility of the ambient metric with
+    Riemannian path length. The verified Euclidean weak_solution_smooth
+    theorem discharges the interior regularity hypothesis.
 tags:
 - curvature
 - spectral-gap
