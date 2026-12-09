@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import binascii
 import json
 import os
 import re
@@ -630,7 +629,8 @@ def _fetch_file_text(repo_full_name: str, path: str, ref: str) -> str | None:
     try:
         # GitHub wraps the encoded text in lines; anything else is not base64.
         raw = base64.b64decode("".join(content.split()), validate=True)
-    except binascii.Error as error:
+    except ValueError as error:
+        # `binascii.Error`, or a plain `ValueError` for text that is not ASCII.
         raise RemoteRegistryError("GitHub's answer is unreadable") from error
     # A file that is not UTF-8 is the file's fault and stays a content error.
     return raw.decode("utf-8")

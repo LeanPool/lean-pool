@@ -413,6 +413,12 @@ def test_invalid_legacy_registry_at_the_head_does_not_stop_the_batch(
         ("<html>Bad Gateway</html>", "comment-failed", 1),
         # Not base64 in a base64 field: the same.
         (json.dumps({"encoding": "base64", "content": "%%%"}), "comment-failed", 1),
+        # Text that is not even ASCII raises a plain ValueError in the decoder.
+        (
+            json.dumps({"encoding": "base64", "content": "caf\u00e9"}),
+            "comment-failed",
+            1,
+        ),
         # A file that is not UTF-8 is what the pull request contains.
         (
             json.dumps(
