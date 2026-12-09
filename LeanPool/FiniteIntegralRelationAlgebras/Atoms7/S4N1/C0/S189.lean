@@ -10,6 +10,7 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Cert.SegmentReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -856,9 +857,20 @@ private noncomputable def ev2 : List ℕ :=
   62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 70, 89,
   40, 89, 70, 70, 40, 40, 0, 89, 0, 89, 0, 0, 0, 0, 70, 89, 40, 89, 70, 70, 40, 40, 0, 89, 0, 89]
 
+-- Check the parts separately to bound the kernel's table cache. The prefix's checked
+-- subtotal is the starting accumulator of the suffix.
+section
+
+private noncomputable local instance (priority := high) stagedCount2 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg2 ev2 0 257276160 = true) :=
+  P.decideSumEvESplit (middle := 60336864) 437 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg2 ev2 0 total = true } :=
   ⟨257276160, by decide +kernel⟩
+
+end
 
 private theorem sumOK2 :
     P.sumEvE 20 4 qt ow qmFlat seg2 ev2 0 257276160 = true := checkedCount2.property
@@ -972,9 +984,18 @@ private noncomputable def ev4 : List ℕ :=
   0, 0, 0, 62, 89, 40, 99, 0, 0, 49, 49, 0, 99, 0, 99, 49, 49, 49, 49, 0, 0, 0, 0, 62, 62, 62, 62,
   0, 99, 0, 99, 62, 62, 62, 62, 0, 0, 0, 0, 62, 89, 40, 99, 62, 89]
 
+section
+
+private noncomputable local instance (priority := high) stagedCount4 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg4 ev4 0 393459528 = true) :=
+  P.decideSumEvESplit (middle := 191163648) 147 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount4 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg4 ev4 0 total = true } :=
   ⟨393459528, by decide +kernel⟩
+
+end
 
 private theorem sumOK4 :
     P.sumEvE 20 4 qt ow qmFlat seg4 ev4 0 393459528 = true := checkedCount4.property

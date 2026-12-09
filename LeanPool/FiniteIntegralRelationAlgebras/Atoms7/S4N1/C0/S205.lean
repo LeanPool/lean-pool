@@ -787,6 +787,19 @@ private noncomputable def ev2 : List ℕ :=
   98, 98, 0, 0, 98, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 64, 91, 91, 64, 64, 0, 0, 91, 91, 91, 91,
   0, 0, 0, 0, 64, 64, 0, 0, 64, 64]
 
+-- Check the parts separately to bound the kernel's table cache. The prefix's checked
+-- subtotal is the starting accumulator of the suffix.
+private noncomputable local instance (priority := high) stagedPrefix2 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat (seg2.take 267) (ev2.take 267) 0 319985904 = true) :=
+  P.decideSumEvESplit (middle := 216748992) 178 (by decide +kernel)
+    (by decide +kernel)
+
+private noncomputable local instance (priority := high) stagedSuffix2 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat (seg2.drop 267)
+      (ev2.drop 267) 319985904 616284144 = true) :=
+  P.decideSumEvESplit (middle := 441343392) 79 (by decide +kernel)
+    (by decide +kernel)
+
 private noncomputable local instance (priority := high) replayCount2 :
     Decidable (P.sumEvE 20 4 qt ow qmFlat seg2 ev2 0 616284144 = true) :=
   P.decideSumEvESplit (middle := 319985904) 267 (by decide +kernel)
@@ -856,6 +869,11 @@ private noncomputable def ev3 : List ℕ :=
   0, 0, 64, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 98, 98, 91, 91, 98, 98, 0, 0, 91, 91, 91, 91, 0, 0, 0,
   0, 98, 98, 0, 0, 98, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 64, 91, 91, 64, 64, 0, 0, 91, 91, 91,
   91]
+
+private noncomputable local instance (priority := high) stagedPrefix3 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat (seg3.take 144) (ev3.take 144) 0 285633792 = true) :=
+  P.decideSumEvESplit (middle := 111524112) 80 (by decide +kernel)
+    (by decide +kernel)
 
 private noncomputable local instance (priority := high) replayCount3 :
     Decidable (P.sumEvE 20 4 qt ow qmFlat seg3 ev3 0 708358320 = true) :=
@@ -1011,9 +1029,18 @@ private noncomputable def seg6 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev6 : List ℕ := []
 
+section
+
+private noncomputable local instance (priority := high) stagedCount6 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg6 ev6 0 1422739920 = true) :=
+  P.decideSumEvESplit (middle := 467927184) 37 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount6 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg6 ev6 0 total = true } :=
   ⟨1422739920, by decide +kernel⟩
+
+end
 
 private theorem sumOK6 :
     P.sumEvE 20 4 qt ow qmFlat seg6 ev6 0 1422739920 = true := checkedCount6.property
@@ -1266,6 +1293,12 @@ private noncomputable def ev7 : List ℕ :=
   105, 64, 64, 0, 0, 105, 105, 105, 105, 0, 0, 0, 0, 77, 77, 84, 91, 77, 77, 94, 103, 109, 91, 84,
   91, 109, 109, 0, 0, 77, 77, 94, 103, 77, 77, 94, 103, 82, 82]
 
+private noncomputable local instance (priority := high) stagedSuffix7 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat (seg7.drop 709)
+      (ev7.drop 709) 963663840 1343632032 = true) :=
+  P.decideSumEvESplit (middle := 1298189760) 385 (by decide +kernel)
+    (by decide +kernel)
+
 private noncomputable local instance (priority := high) replayCount7 :
     Decidable (P.sumEvE 20 4 qt ow qmFlat seg7 ev7 0 1343632032 = true) :=
   P.decideSumEvESplit (middle := 963663840) 709 (by decide +kernel)
@@ -1350,6 +1383,17 @@ private noncomputable def ev8 : List ℕ :=
   103, 77, 77, 94, 103, 82, 82, 0, 0, 82, 82, 0, 0, 64, 64, 0, 91, 64, 64, 0, 0, 0, 91, 0, 91, 0, 0,
   0, 0, 64, 64, 0, 0, 64, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 98, 98, 109, 91, 98, 98, 0, 0, 64, 64,
   64, 64, 109, 109, 0, 0, 98, 98, 109, 109, 98, 98]
+
+private noncomputable local instance (priority := high) stagedPrefix8 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat (seg8.take 158) (ev8.take 158) 0 222578592 = true) :=
+  P.decideSumEvESplit (middle := 93360912) 59 (by decide +kernel)
+    (by decide +kernel)
+
+private noncomputable local instance (priority := high) stagedSuffix8 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat (seg8.drop 158)
+      (ev8.drop 158) 222578592 458084544 = true) :=
+  P.decideSumEvESplit (middle := 330689424) 81 (by decide +kernel)
+    (by decide +kernel)
 
 private noncomputable local instance (priority := high) replayCount8 :
     Decidable (P.sumEvE 20 4 qt ow qmFlat seg8 ev8 0 458084544 = true) :=
