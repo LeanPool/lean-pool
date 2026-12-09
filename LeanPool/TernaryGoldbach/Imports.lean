@@ -3004,3 +3004,4 @@ public import LeanPool.TernaryGoldbach.Prelim.WeightsMain
 public import LeanPool.TernaryGoldbach.Prelim.WeightsWalk
 public import LeanPool.TernaryGoldbach.RegenerateCertificates
 public import LeanPool.TernaryGoldbach.Statement
+public import LeanPool.TernaryGoldbach.Submission
