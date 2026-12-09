@@ -14,9 +14,12 @@ public import LeanPool.TernaryGoldbach.MajorArcs.L2Major
 /-!
 # Results from [H, Part II] used by the repaired minor-arc bound
 
-These are major-arc results of [H]: explicit formulas plus the GRH verification for conductors
-`≤ 300000` [Plab]. Their proofs do not involve the minor-arc scale question (NOTES, "Ch. 13: scale
-erratum"). All three are proved; the statements are [H]'s, with our constants where they differ.
+These major-arc estimates follow the explicit formulas in Helfgott's Part II
+with the port's constants. The `PlattGRH` input uses Platt's Theorem 7.1 for
+primitive Dirichlet L-functions at conductors greater than one. At conductor
+one it uses his separate zeta verification in Theorem 5.1.
+[Dirichlet verification](https://arxiv.org/pdf/1305.3087#page=14) ·
+[Zeta verification](https://doi.org/10.1090/mcom/3198)
 
 * **`cor_7_1_3`** — [H, Cor 7.1.3]: twisted sums for `η = φ *_M η₂` (our `etaU`). **Proved**
   (`MajorArcs/Cor713.lean`) from [H, Prop 9.3.2] (`MajorArcs.prop_9_3_2`, proved with our constants,

@@ -11,8 +11,11 @@ public import LeanPool.TernaryGoldbach.Helfgott.Main
 /-!
 # The ternary Goldbach theorem above the analytic cutoff
 
-The explicit hypothesis is Platt's finite-height verification for primitive Dirichlet
-characters. The cutoff is `10 ^ 27`.
+The cutoff is `10 ^ 27`. The explicit hypothesis uses Platt's Theorem 7.1 for
+primitive Dirichlet L-functions at conductors greater than one and his separate
+zeta verification in Theorem 5.1 for conductor one.
+[Dirichlet verification](https://arxiv.org/pdf/1305.3087#page=14) ·
+[Zeta verification](https://doi.org/10.1090/mcom/3198)
 -/
 
 @[expose] public section

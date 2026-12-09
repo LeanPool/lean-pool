@@ -9,25 +9,21 @@ module
 public import LeanPool.TernaryGoldbach.Helfgott.Defs
 
 /-!
-# Platt's GRH verification and [H, Prop 9.3.2]
+# Finite-height verification and Helfgott’s Proposition 9.3.2
 
-[H, Part II] separates into an analytic part — explicit formulas whose error terms depend on a
-  height
-`T₀` up to which GRH is assumed — and a numerical part, D. Platt's rigorous verification of GRH up
-  to
-height `T_q` for all primitive characters of conductor `q ≤ 4·10⁵` [H, §9.6], [Plab].
+The explicit formulas in Helfgott §9.6 use a height `T₀` up to which GRH is assumed.
+For conductors greater than one, `PlattGRH` uses the ranges of Platt's Dirichlet
+verification in Theorem 7.1. For conductor one it uses his separate verification of
+zeta zeros in Theorem 5.1.
+[Dirichlet verification](https://arxiv.org/pdf/1305.3087#page=14) ·
+[Zeta verification](https://doi.org/10.1090/mcom/3198)
 
-* `GRHUpTo χ T`: every zero `ρ` of `L(s, χ)` with `0 < ℜρ < 1`, `|ℑρ| ≤ T`, has `ℜρ = 1/2`
-  (Mathlib's `DirichletCharacter.LFunction`; for `q = 1` this is `ζ`).
-* **`platt_verification`** (the hypothesis `PlattGRH`, Platt's Theorem 7.1): [H, §9.6] — `T_q =
-  10⁸/q` for odd
-  `q ≤ 3·10⁵`, `T_q = max(10⁸/q, 200 + 7.5·10⁷/q)` for even `q ≤ 4·10⁵`; `platt_odd` and
-    `platt_even`
-  are its two halves.
-* [H, Prop 9.3.2] (the explicit-formula bound for `Σ Λ(n) χ(n) e(δn/x) η(n/x)`, `η(t) = t²
-  e^{-t²/2}`,
-  conditional on `GRHUpTo χ T₀`) is proved in `MajorArcs/Prop932.lean` (from `Explicit/`), with our
-  constants.
+* `GRHUpTo χ T` gives the critical-line condition for zeros in the critical strip
+  with `|ℑρ| ≤ T`. The conductor-one L-function is `ζ`.
+* `platt_odd` gives height `10⁸/q` for odd `q ≤ 3·10⁵`, including the zeta case.
+  `platt_even` gives height `max(10⁸/q, 200 + 7.5·10⁷/q)` for even `q ≤ 4·10⁵`.
+* `MajorArcs/Prop932.lean` proves Helfgott’s Proposition 9.3.2 from the explicit
+  formulas using the port's constants.
 -/
 
 @[expose] public section

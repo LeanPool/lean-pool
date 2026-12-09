@@ -18,11 +18,13 @@ public import LeanPool.TernaryGoldbach.MajorArcs.MajorTotal
 # The top-level inputs
 
 The circle identity, major-arc estimate (14.27), minor-arc estimate (14.49),
-and nonprime estimate (14.51) supply the analytic proof. The major-arc estimate
-uses Platt's finite-height verification [Platt, Theorem 7.1].
+and nonprime estimate (14.51) supply the analytic proof. The major-arc estimate uses
+Platt's Theorem 7.1 for primitive Dirichlet L-functions at conductors greater than
+one and his separate zeta verification in Theorem 5.1 for conductor one.
+[Dirichlet verification](https://arxiv.org/pdf/1305.3087#page=14) ·
+[Zeta verification](https://doi.org/10.1090/mcom/3198)
 
 [H] H. A. Helfgott, *The ternary Goldbach problem*, arXiv:1501.05438, §14.4.
-[Platt] D. Platt, *Numerical computations concerning the GRH*, arXiv:1305.3087.
 -/
 
 @[expose] public section
