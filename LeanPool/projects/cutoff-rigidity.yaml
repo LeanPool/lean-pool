@@ -350,9 +350,12 @@ main_results:
     Riemannian manifold of finite weighted volume has a smooth representative
     when its forcing has a smooth representative. The scalar shift is arbitrary.
   source_ref: >-
-    Q_smooth_of_weak_eq and chart_regular in CutoffRigidity/Riemann/DiffChart6.lean
-    at the pinned revision, with the interior regularity input discharged by
-    weak_solution_smooth from the verified Euclidean regularity development.
+    Generalizes Q_smooth_of_weak_eq and chart_regular in
+    CutoffRigidity/Riemann/DiffChart6.lean at the pinned revision. The gluing
+    theorem obtains sigma-compactness from finite weighted volume and drops
+    connectedness, completeness, and compatibility of the ambient metric with
+    Riemannian path length. The verified Euclidean weak_solution_smooth
+    theorem discharges the interior regularity hypothesis.
 tags:
 - curvature
 - spectral-gap

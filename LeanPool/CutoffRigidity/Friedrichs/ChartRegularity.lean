@@ -10,7 +10,8 @@ module
 
 public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakEquation
 import LeanPool.CutoffRigidity.EllipticRegularity.WeightedEquation
-import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import TauCeti.Analysis.Calculus.ContDiff.Matrix
+import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
@@ -54,13 +55,7 @@ private theorem smooth_density (center : M) :
     rw [chartVolumeDensity_eq_jacobian, TauCeti.riemannianJacobian_eq_sqrt_det_gram]
     rfl
   have hdet : ContDiffOn ℝ ∞ (fun x ↦ (gram x).det) chart.target :=
-    fun x hx ↦ by
-      simp only [Matrix.det_apply']
-      refine ContDiffWithinAt.sum (fun permutation _ ↦ ?_)
-      have hprod := contDiffWithinAt_prod
-        (t := Finset.univ) (f := fun i y ↦ gram y (permutation i) i)
-        (fun i _ ↦ hgram (permutation i) i x hx)
-      exact contDiffWithinAt_const.mul hprod
+    ContDiffOn.matrix_det hgram
   have hd : ContDiffOn ℝ ∞ (chartVolumeDensity F center) chart.target := by
     refine (hdet.sqrt (fun x hx ↦ ?_)).congr (fun x _ ↦ hidentity x)
     exact ne_of_gt (Real.sqrt_pos.mp (hidentity x ▸ chartVolumeDensity_pos F center hx))
@@ -91,19 +86,10 @@ private theorem coordinate_pairing (b : OrthonormalBasis ι ℝ E) (A : E →L[�
   rw [real_inner_comm (b j) u, real_inner_comm (b i) v]
   ac_rfl
 
-private theorem test_integrable {Ω : Set E} {K : Set E} (hK : IsCompact K) (hKO : K ⊆ Ω)
-    {u a : E → ℝ} (hu : LocL2 Ω u) (ha : ContinuousOn a K)
-    (hsupport : Function.support a ⊆ K) : Integrable (fun x ↦ u x * a x) volume := by
-  have haLp : MemLp a 2 (volume.restrict K) :=
-    ha.memLp_restrict_of_subset_isCompact hK hK.measurableSet Subset.rfl 2
-  refine (integrableOn_iff_integrable_of_support_subset ?_).1
-    ((memLp_one_iff_integrable).1 ((hu K hK hKO).fun_mul haLp))
-  exact fun x hx ↦ hsupport (fun ha ↦ hx (by simp [ha]))
-
 private theorem coordinate_weighted_equation (b : OrthonormalBasis ι ℝ E)
     {Ω : Set E} (hΩ : IsOpen Ω) {A : E → E →L[ℝ] E} {ρ u g : E → ℝ} {G : E → E}
     {lam : ℝ} (hA : ContinuousOn A Ω) (hρ : ContinuousOn ρ Ω)
-    (hG : ∀ j, LocL2 Ω (fun x ↦ inner ℝ (G x) (b j)))
+    (hG : ∀ j, LocallyIntegrableOn (fun x ↦ inner ℝ (G x) (b j)) Ω)
     (hweak : ∀ ψ, IsTest Ω ψ →
       (∫ x in Ω, inner ℝ (ρ x • A x (G x)) (gradient ψ x)) +
         lam * (∫ x in Ω, ρ x * (u x * ψ x)) = ∫ x in Ω, ρ x * (g x * ψ x)) :
@@ -124,9 +110,10 @@ private theorem coordinate_weighted_equation (b : OrthonormalBasis ι ℝ E)
         (tsupport ψ) :=
       ((((hA.clm_apply continuousOn_const).inner continuousOn_const).mul
         (hpd i).continuousOn).mul hρ).mono hψ.2.2
-    have hi := test_integrable hψ.2.1 hψ.2.2 (hG j) hc
-      (fun x hx ↦ by_contra fun hn ↦ hx (by simp [hz i hn]))
-    convert hi using 1
+    refine (integrableOn_iff_integrable_of_support_subset (s := tsupport ψ) ?_).1 ?_
+    · exact fun x hx ↦ by_contra fun hn ↦ hx (by simp [term, hz i hn])
+    have hi := (hG j).integrableOn_compact_subset hψ.2.2 hψ.2.1
+    convert hi.mul_continuousOn hc hψ.2.1 using 1
     ext x
     dsimp [term]
     ac_rfl
@@ -209,7 +196,8 @@ theorem chart_regular {u : M →₂[μ] ℝ} (hu : u ∈ (diffFormData F hV hμ)
       simpa only [hv] using (b.sum_sq_inner_left v).symm
     simpa only [← coordinate_pairing b _ v v, hnorm, hv] using hell v
   · exact coordinate_weighted_equation b (chartAt F center).open_target hcoeff.continuousOn
-      hdensity.continuousOn hgrad (fun ψ hψ ↦ hequation hψ.1 hψ.2.1 hψ.2.2)
+      hdensity.continuousOn (fun i ↦ (hSobolev.wd i).2.1)
+      (fun ψ hψ ↦ hequation hψ.1 hψ.2.1 hψ.2.2)
 
 include hV hμ in
 /-- Every closed-form solution with an almost-everywhere smooth right-hand side admits a
