@@ -186,8 +186,7 @@ compactly supported `g`, applies `mollifyVector_converges_Lp_of_continuous_compa
 and controls the two error terms `ρ_ε ⋆ (f - g)` and `f - g` by the contraction bound
 `eLpNorm_mollifyVector_le`. -/
 theorem mollifyVector_converges_Lp
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [MeasurableSpace X]
-    [CompleteSpace X]
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
     (μ : Mollifier n) (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {f : ℝ^n → X} :
     ∀ ε : ℕ → ℝ,
@@ -229,8 +228,7 @@ theorem mollifyVector_converges_Lp
 The sequential approximate-identity theorem determines this limit because the scale filter
 is countably generated. -/
 theorem tendsto_eLpNorm_mollifyVector_sub
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [MeasurableSpace X]
-    [CompleteSpace X]
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
     (μ : Mollifier n) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {f : ℝ^n → X} (hf : MemLp f p volume) :
     Filter.Tendsto

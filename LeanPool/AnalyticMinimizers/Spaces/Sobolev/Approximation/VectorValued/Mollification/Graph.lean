@@ -37,8 +37,6 @@ omit [CompleteSpace F] in
 theorem memLp_mollifyVector (μ : Mollifier n) {ε : ℝ} (hε : 0 < ε) (hp : p ≠ ∞)
     {f : ℝ^n → F} (hf : MemLp f p volume) :
     MemLp (mollifyVector μ ε f) p volume := by
-  let : MeasurableSpace F := borel F
-  let : BorelSpace F := ⟨rfl⟩
   exact (MollifyLp.eLpNorm_mollifyVector_le μ hε hp hf).trans_lt hf.eLpNorm_lt_top
 
 /-- The Sobolev bundle obtained by convolving every derivative coordinate with one mollifier. -/
@@ -76,8 +74,6 @@ theorem mollify_tendsto (μ : Mollifier n) (hp : p ≠ ∞)
     (U : W^{k,p}((⊤ : Opens ℝ^n); F)) (ε : ℕ → ℝ) (hε : ∀ m, 0 < ε m)
     (hε0 : Tendsto ε atTop (𝓝 0)) :
     Tendsto (fun m ↦ mollify μ (hε m) hp U) atTop (𝓝 U) := by
-  let : MeasurableSpace F := borel F
-  let : BorelSpace F := ⟨rfl⟩
   apply tendsto_subtype_rng.mpr
   apply ((PiLp.homeomorph p (fun _ : DerivIndex n k ↦
     Lp F p (domainMeasure n (⊤ : Opens ℝ^n)))).symm.continuous.tendsto _).comp
