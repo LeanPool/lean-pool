@@ -390,9 +390,10 @@ theorem norm_oddReflectionH2_sq (U : OddReflectionH2Space n) :
 theorem norm_oddReflectionH2 (U : OddReflectionH2Space n) :
     ‖oddReflectionH2 (n := n) U‖ =
       Real.sqrt 2 * ‖U‖ := by
-  apply (sq_eq_sq₀ (norm_nonneg _)
-    (mul_nonneg (Real.sqrt_nonneg 2) (norm_nonneg _))).mp
-  rw [norm_oddReflectionH2_sq, mul_pow, Real.sq_sqrt (by norm_num)]
+  have hsquare : (Real.sqrt 2 * ‖U‖) ^ 2 = 2 * ‖U‖ ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num)]
+  exact (sq_eq_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg 2) (norm_nonneg _))).mp
+    ((norm_oddReflectionH2_sq n U).trans hsquare.symm)
 
 end HigherOrderReflection
 end GraphSpace

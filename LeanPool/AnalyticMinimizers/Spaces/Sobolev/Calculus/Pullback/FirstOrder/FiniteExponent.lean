@@ -41,19 +41,14 @@ through `E` to `K = tsupport φ`.
 
 ## Main results
 
-* `hasWeakDerivativeOn_comp_partialHomeomorph_W1p`: the chain rule above, for globally
-  measurable representatives `u` and `du j`.
+* `hasWeakDerivativeOn_comp_partialHomeomorph_W1p`: the chain rule above for
+  `L^p` representatives `u` and `du j`.
 
 ## Implementation notes
 
 The `C¹` hypotheses are placed on the coercions `fun x => E x` and `fun x => E.symm x` as
 functions on all of `ℝ^n`, not only on `E.source` and `E.target`; the boundary charts in this
 library satisfy them.
-
-Measurability of the representatives is assumed so that the indicator extension
-`E.target.indicator u` can be mollified on all of `ℝ^n` as a function, not an a.e. class.
-`LocalizedPullback` removes this assumption by passing to `AEMeasurable.mk` representatives
-and transporting the identity back through `E`, which preserves null sets.
 
 ## References
 
@@ -164,17 +159,13 @@ private theorem integral_domainMeasure_mul_eq_of_support_subset {Ω K : Set (ℝ
 `C¹` inverse. If `u` has weak partial derivatives `du j` on `E.target`, all in `L^p`, then
 `u ∘ E` has weak partial derivatives on `E.source`, namely
 `∂ᵢ(u ∘ E)(x) = Σ_j du j (E x) · (DE(x) eᵢ)_j`. The mollifier `μ` only builds the smooth
-approximants; the conclusion does not depend on it. Measurability of `u` and the `du j` is
-assumed so the argument can work with functions rather than a.e. classes; see
-`hasWeakDerivativeOn_comp_partialHomeomorph_W1p_of_memLp` for the version without it. -/
+approximants; the conclusion does not depend on it. -/
 theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1p
     (μ : SobolevSpace.Approximation.Mollifier n) (hp : p ≠ ∞)
     {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
     (hE : ContDiff ℝ 1 (fun x ↦ E x)) (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
-    {u : ℝ^n → ℝ} (hu_meas : Measurable u)
-    (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
+    {u : ℝ^n → ℝ} (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
     {du : Fin n → ℝ^n → ℝ}
-    (hdu_meas : ∀ j, Measurable (du j))
     (hduLp : ∀ j, MeasureTheory.MemLp (du j) p (domainMeasure n E.target))
     (hweak : ∀ j, HasWeakDerivativeOn (n := n) E.target [j] u (du j)) :
     ∀ i,
@@ -190,15 +181,13 @@ theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1p
   have hbaseLoc : LocallyIntegrableOn (fun x ↦ u (E x)) E.source volume := by
     refine (locallyIntegrableOn_iff E.open_source.isLocallyClosed).2 fun K hKsub hK ↦ ?_
     have := isFiniteMeasure_domainMeasure_of_isBounded hK.isBounded
-    exact (memLp_comp_partialHomeomorph_of_compact hp hE hEsymm hK hKsub hu_meas
-      huLp).integrable Fact.out
+    exact (memLp_comp_partialHomeomorph_of_compact hp hEsymm hK hKsub huLp).integrable Fact.out
   have hderivLoc :
       LocallyIntegrableOn (fun x ↦ ∑ j : Fin n, du j (E x) * a j x) E.source volume := by
     refine (locallyIntegrableOn_iff E.open_source.isLocallyClosed).2 fun K hKsub hK ↦ ?_
     have := isFiniteMeasure_domainMeasure_of_isBounded hK.isBounded
     have hterm (j : Fin n) : MemLp (fun x ↦ du j (E x) * a j x) p (domainMeasure n K) := by
-      have hduComp := memLp_comp_partialHomeomorph_of_compact hp hE hEsymm hK hKsub
-        (hdu_meas j) (hduLp j)
+      have hduComp := memLp_comp_partialHomeomorph_of_compact hp hEsymm hK hKsub (hduLp j)
       have haTop : MemLp (a j) ∞ (domainMeasure n K) :=
         memLp_on_compact_of_continuous hK (ha_cont j)
       simpa [Pi.mul_def, mul_comm] using hduComp.fun_mul haTop

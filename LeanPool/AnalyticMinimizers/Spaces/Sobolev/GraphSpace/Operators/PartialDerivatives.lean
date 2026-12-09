@@ -45,6 +45,16 @@ instance instPartialDerivativeWkp0SpaceOn :
     PDE.PartialDerivative.partialDeriv i u = partialDerivCLM i u :=
   rfl
 
+/-- The base coordinate of a weak partial derivative is the corresponding first-derivative
+coordinate of the original Sobolev graph. -/
+theorem wkpBaseCoordinateCLM_partialDeriv (i : Fin n) (u : W^{k + 1,p}(Ω)) :
+    wkpBaseCoordinateCLM (∂[i] u) =
+      wkpCoordinateCLM (singleDerivIndex n i) (lowerOrderCLM (Nat.succ_pos k) u) := by
+  simp only [wkpBaseCoordinateCLM_apply, partialDerivCLM, derivativeWordCLM_apply,
+    derivativeWordIndex_baseIndex, wkpCoordinateCLM_apply, lowerOrderCLM_apply,
+    DerivIndex.castOrder_singleDerivIndex]
+  rfl
+
 /-- A weak partial derivative has norm bounded by the original Sobolev norm. -/
 theorem norm_partialDeriv_le (i : Fin n) (u : W^{k + 1,p}(Ω)) :
     ‖∂[i] u‖ ≤ ‖u‖ :=

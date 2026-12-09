@@ -67,11 +67,8 @@ theorem exists_gradient_mean_energy_of_constant_coefficients
         (ball_subset_ball (by norm_num : (1 : ℝ) ≤ 3 / 2))
   have hbase : wkpBaseCoordinateCLM (∂[i] W) =
       wkpCoordinateCLM (singleDerivIndex n i)
-        (lowerOrderCLM (by omega : 1 ≤ 2) W) := by
-    simp only [wkpBaseCoordinateCLM_apply, partialDerivCLM, derivativeWordCLM_apply,
-      derivativeWordIndex_baseIndex, wkpCoordinateCLM_apply, lowerOrderCLM_apply,
-      DerivIndex.castOrder_singleDerivIndex]
-    rfl
+        (lowerOrderCLM (by omega : 1 ≤ 2) W) :=
+    wkpBaseCoordinateCLM_partialDeriv i W
   have hbaseAE : (wkpBaseCoordinateCLM (∂[i] W) : ℝ^n → ℝ)
       =ᵐ[domainMeasure n (ball (0 : ℝ^n) (3 / 2))]
         wkpCoordinateCLM (singleDerivIndex n i) u := by

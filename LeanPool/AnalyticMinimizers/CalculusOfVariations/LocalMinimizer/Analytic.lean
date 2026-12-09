@@ -70,22 +70,25 @@ not covered. The radius of convergence of the Taylor series is not estimated.
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali multipli
-  regolari*, Mem. Accad. Sci. Torino, P. I., III. Ser. 3 (1957), 25–43, and J. Nash,
-  *Continuity of solutions of parabolic and elliptic equations*, Amer. J. Math. 80 (1958),
-  931–954, <https://doi.org/10.2307/2372841>: Hölder continuity of the first derivatives, the
-  step used in `exists_holder_gradient_of_isLocalMinimizerOn`. Cited for the attribution of the
-  theorem (see the references of `PDE.CalculusOfVariations.LocalMinimizer.Holder`). The two
-  papers were not consulted for the proofs here.
+  regolari*, Mem. Accad. Sci. Torino, P. I., III. Ser. 3 (1957), 25–43, proves Hölder
+  continuity of first derivatives for regular scalar variational problems.
+* J. Nash, *Continuity of solutions of parabolic and elliptic equations*, Amer. J. Math. 80
+  (1958), 931–954, Part 6, establishes Hölder continuity for solutions of linear uniformly
+  elliptic divergence-form equations. The formal proof in
+  `Elliptic.Regularity.Quasilinear.Interior.HigherOrder.HolderGradient` applies the library's
+  linear estimate `exists_holder_representative_of_homogeneous_weak_equation` to each weak
+  derivative after linearization. <https://doi.org/10.2307/2372841>
 * S. Bernstein, *Sur la nature analytique des solutions des équations aux dérivées partielles du
-  second ordre*, Math. Ann. 59 (1904), 20–76, <https://doi.org/10.1007/BF01444746>, and
-  C. B. Morrey, *On the analyticity of the solutions of analytic non-linear elliptic systems of
-  partial differential equations. I*, Amer. J. Math. 80 (1958), 198–218,
-  <https://doi.org/10.2307/2372830>: analyticity of sufficiently regular solutions. Cited for
-  the attribution, as in the introduction of Blatt's paper below. The two papers were not
-  consulted, and the proof here is a different one (see
-  `PDE.Elliptic.Regularity.Analytic.System`).
+  second ordre*, Math. Ann. 59 (1904), 20–76, proves analyticity of `C³` solutions to scalar
+  second-order elliptic equations with analytic data in two independent variables.
+  <https://doi.org/10.1007/BF01444746>
+* C. B. Morrey, *On the analyticity of the solutions of analytic non-linear elliptic systems of
+  partial differential equations. Part I. Analyticity in the interior*, Amer. J. Math. 80
+  (1958), 198–218, treats interior analyticity for nonlinear elliptic systems.
+  <https://doi.org/10.2307/2372830>
 * S. Blatt, *On the analyticity of solutions to non-linear elliptic partial differential
-  equations*, arXiv:2009.08762v2, 2024. <https://arxiv.org/abs/2009.08762>
+  equations*, arXiv:2009.08762v2, 2024. Its weighted derivative estimates guide the proof in
+  `PDE.Elliptic.Regularity.Analytic.System`. <https://arxiv.org/abs/2009.08762v2>
 -/
 
 @[expose] public noncomputable section

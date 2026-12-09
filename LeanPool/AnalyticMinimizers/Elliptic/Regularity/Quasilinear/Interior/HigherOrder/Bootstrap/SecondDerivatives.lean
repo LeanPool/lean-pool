@@ -96,11 +96,8 @@ theorem contDiffOn_two_of_holder_commutator
     have hWk : (wkpBaseCoordinateCLM (∂[k] W) : ℝ^n → ℝ)
         =ᵐ[domainMeasure n Ω] ∂[k] v := by
       have heq : wkpBaseCoordinateCLM (∂[k] W) =
-          wkpCoordinateCLM (singleDerivIndex n k) U := by
-        simp only [U, wkpBaseCoordinateCLM_apply, partialDerivCLM,
-          derivativeWordCLM_apply, derivativeWordIndex_baseIndex, wkpCoordinateCLM_apply,
-          lowerOrderCLM_apply, DerivIndex.castOrder_singleDerivIndex]
-        rfl
+          wkpCoordinateCLM (singleDerivIndex n k) U :=
+        wkpBaseCoordinateCLM_partialDeriv k W
       rw [heq]
       exact hdu k
     exact contDiffOn_one_of_holder_coefficients_continuousOn hq2 hq hθ hΛ hΩ

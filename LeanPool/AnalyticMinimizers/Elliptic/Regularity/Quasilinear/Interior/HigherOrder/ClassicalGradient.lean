@@ -120,11 +120,8 @@ theorem exists_contDiffOn_one_weakGradient_of_gradientDensity
       IsInteriorWeakDivergenceSolution B 0 (∂[k] W)).restrict hT hTV
   have hbase : wkpBaseCoordinateCLM (∂[k] W) =
       wkpCoordinateCLM (singleDerivIndex n k)
-        (lowerOrderCLM (by omega : 1 ≤ 2) W) := by
-    simp only [wkpBaseCoordinateCLM_apply, partialDerivCLM,
-      derivativeWordCLM_apply, derivativeWordIndex_baseIndex, wkpCoordinateCLM_apply,
-      lowerOrderCLM_apply, DerivIndex.castOrder_singleDerivIndex]
-    rfl
+        (lowerOrderCLM (by omega : 1 ≤ 2) W) :=
+    wkpBaseCoordinateCLM_partialDeriv k W
   have hGU : (fun x ↦ G x k) =ᵐ[domainMeasure n T] wkpBaseCoordinateCLM U := by
     have hbaseU := restrictCLM_apply_ae hT.measurableSet hTV (∂[k] W) (baseIndex n 1)
     change (wkpBaseCoordinateCLM U : ℝ^n → ℝ) =ᵐ[domainMeasure n T]

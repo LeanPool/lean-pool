@@ -46,7 +46,6 @@ public import LeanPool.AnalyticMinimizers.Analysis.Calculus.Truncation
 public import LeanPool.AnalyticMinimizers.Analysis.Calculus.UniformClosure
 public import LeanPool.AnalyticMinimizers.Analysis.Convex.Differentiable.Supporting
 public import LeanPool.AnalyticMinimizers.Analysis.Convex.Differentiation.StrongConvexity
-public import LeanPool.AnalyticMinimizers.Analysis.Evolution.Gelfand.Triple
 public import LeanPool.AnalyticMinimizers.Analysis.Evolution.Time.Euclidean
 public import LeanPool.AnalyticMinimizers.Analysis.Evolution.Time.WeakDerivative.AbsolutelyContinuous
 public import LeanPool.AnalyticMinimizers.Analysis.Evolution.Time.WeakDerivative.Basic
@@ -113,7 +112,6 @@ public import LeanPool.AnalyticMinimizers.CalculusOfVariations.PrescribedBoundar
 public import LeanPool.AnalyticMinimizers.CalculusOfVariations.WeakLowerSemicontinuity
 public import LeanPool.AnalyticMinimizers.Common.Euclidean
 public import LeanPool.AnalyticMinimizers.Common.Euclidean.CoordinateReflection
-public import LeanPool.AnalyticMinimizers.Common.Euclidean.SpaceTime
 public import LeanPool.AnalyticMinimizers.DistributionTheory.TestFunction
 public import LeanPool.AnalyticMinimizers.DistributionTheory.TestFunction.CompactCutoff
 public import LeanPool.AnalyticMinimizers.DistributionTheory.TestFunction.Partition
@@ -590,7 +588,6 @@ public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Localization.Cutoff.Hig
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Localization.Cutoff.LpCompatibility
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Localization.Cutoff.ZeroBoundary
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Localization.IntervalSupport
-public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Variational.Spaces.GelfandTriple.H10L2
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Variational.Spaces.H1
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Variational.Spaces.ZeroBoundaryCoordinates
 public import LeanPool.AnalyticMinimizers.Submission

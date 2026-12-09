@@ -31,7 +31,8 @@ vector, so the rule is Mathlib's `fderiv_fun_pow` evaluated at that vector.
 ## Relations
 
 The second result is the first at the exponent `m + 1`. `PDE.partialDeriv_sq` is the first at
-the exponent `2`, and `PDE/Examples/FDeriv/PartialDerivPower.lean` derives its statement from it.
+the exponent `2`. The upstream PDEAtlas example derives its formula from this specialization.
+[Power rule example](https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Examples/FDeriv/PartialDerivPower.lean)
 `PDE.Analysis.partialDeriv_fun_pow` in `PDE.Analysis.Calculus.PowerBounds` is the first in the
 plane. `PDE.Elliptic.Regularity.Analytic.frozenOperator_pow` and
 `PDE.Elliptic.Regularity.Analytic.le_frozenOperator_ballWeight_pow_mul_sq` use the second.

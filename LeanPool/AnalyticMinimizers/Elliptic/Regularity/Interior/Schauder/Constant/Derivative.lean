@@ -54,11 +54,8 @@ theorem IsInteriorWeakDivergenceSolution.partialDeriv_of_constant_representative
     IsInteriorWeakDivergenceSolution A 0 (∂[k] W) := by
   let U : H¹(Ω) := lowerOrderCLM (by omega : 1 ≤ 2) W
   have hbase (j : Fin n) : wkpBaseCoordinateCLM (∂[j] W) =
-      wkpCoordinateCLM (singleDerivIndex n j) U := by
-    simp only [U, wkpBaseCoordinateCLM_apply, partialDerivCLM,
-      derivativeWordCLM_apply, derivativeWordIndex_baseIndex, wkpCoordinateCLM_apply,
-      lowerOrderCLM_apply, DerivIndex.castOrder_singleDerivIndex]
-    rfl
+      wkpCoordinateCLM (singleDerivIndex n j) U :=
+    wkpBaseCoordinateCLM_partialDeriv j W
   have hcomm (j : Fin n) :
       wkpCoordinateCLM (singleDerivIndex n k) (∂[j] W) =
         wkpCoordinateCLM (singleDerivIndex n j) (∂[k] W) := by

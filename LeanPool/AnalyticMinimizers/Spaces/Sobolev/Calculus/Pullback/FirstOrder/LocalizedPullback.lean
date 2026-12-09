@@ -16,10 +16,8 @@ import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Calculus.Pullback.FirstOrder.P
 # Localized weak pullbacks
 
 For a `C¹` partial homeomorphism `E` with `C¹` inverse, null sets on the target pull back to
-null sets on the source (`E` is quasi-measure-preserving). This permits weak first derivatives
-to be transported through the chart without choosing globally measurable representatives:
-measurable representatives are picked with `AEMeasurable.mk`, the chain rule of
-`FiniteExponent` is applied to them, and the resulting identity is transported back.
+null sets on the source (`E` is quasi-measure-preserving). The chain rule of `FiniteExponent`
+transports weak first derivatives of `L^p` representatives through the chart.
 
 On a compact patch `K` of the target, localizing to `K` and then composing with `E` defines a
 bounded linear map `L^p(E.target) → L^p(E.symm '' K)`, for every `1 ≤ p ≤ ∞`. For `p < ∞`
@@ -31,10 +29,8 @@ essential bounds pull back along a null-set-preserving map, with constant `1`.
 * `quasiMeasurePreserving_partialHomeomorph`: `E` pulls null sets of `E.target` back to null
   sets of `E.source`; the proof uses the Jacobian inequality for `C¹` images of null sets.
   `measurable_partialHomeomorph` is the measurability of `E`.
-* `hasWeakDerivativeOn_comp_partialHomeomorph_W1`,
-  `hasWeakDerivativeOn_comp_partialHomeomorph_W1_of_memLp`: the first-order chain rule for
-  every exponent `1 ≤ p ≤ ∞` on a finite-volume target, first for measurable representatives
-  and then for arbitrary ones.
+* `hasWeakDerivativeOn_comp_partialHomeomorph_W1_of_memLp`: the first-order chain rule for
+  every exponent `1 ≤ p ≤ ∞` on a finite-volume target.
 * `hasWeakDerivativeOn_comp_partialHomeomorph_W1p_of_memLp`: the finite-exponent chain rule
   for arbitrary representatives, with no volume hypothesis.
 * `memLp_comp_partialHomeomorph_of_bounded_target`,
@@ -73,20 +69,31 @@ local notation "qₚ" => ENNReal.conjExponent p
 we reduce to a finite exponent on finite-measure domains.
 -/
 
+/-- Finite-exponent weak chain rule for `L^p` representatives on a target of arbitrary volume. -/
+theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1p_of_memLp
+    (μ : SobolevSpace.Approximation.Mollifier n) (hp : p ≠ ∞)
+    {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
+    (hE : ContDiff ℝ 1 (fun x ↦ E x)) (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
+    {u : ℝ^n → ℝ} (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
+    {du : Fin n → ℝ^n → ℝ} (hduLp : ∀ j, MeasureTheory.MemLp (du j) p (domainMeasure n E.target))
+    (hweak : ∀ j, HasWeakDerivativeOn (n := n) E.target [j] u (du j)) :
+    ∀ i, HasWeakDerivativeOn (n := n) E.source [i] (fun x ↦ u (E x))
+      (fun x ↦ ∑ j : Fin n, du j (E x) * ((fderiv ℝ (fun x ↦ E x) x)
+        (EuclideanSpace.single i (1 : ℝ))) j) :=
+  hasWeakDerivativeOn_comp_partialHomeomorph_W1p μ hp hE hEsymm huLp hduLp hweak
+
 /-- The first-order weak chain rule for every exponent `1 ≤ p ≤ ∞` on a target of finite
-volume, for measurable representatives. For `p < ∞` this is
-`hasWeakDerivativeOn_comp_partialHomeomorph_W1p`; for `p = ∞`, the data lie in `L²(E.target)`
+volume. For `p < ∞` this is `hasWeakDerivativeOn_comp_partialHomeomorph_W1p_of_memLp`.
+For `p = ∞`, the data lie in `L²(E.target)`
 because the target has finite measure, and since `HasWeakDerivativeOn` does not depend on the
 exponent the finite-exponent theorem applies with `p = 2`. -/
-theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1
+theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1_of_memLp
     (μ : SobolevSpace.Approximation.Mollifier n)
     {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
     (hE : ContDiff ℝ 1 (fun x ↦ E x)) (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
     (hvol_target : (MeasureTheory.volume : Measure (ℝ^n)) E.target ≠ ∞)
-    {u : ℝ^n → ℝ} (hu_meas : Measurable u)
-    (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
+    {u : ℝ^n → ℝ} (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
     {du : Fin n → ℝ^n → ℝ}
-    (hdu_meas : ∀ j, Measurable (du j))
     (hduLp : ∀ j, MeasureTheory.MemLp (du j) p (domainMeasure n E.target))
     (hweak : ∀ j, HasWeakDerivativeOn (n := n) E.target [j] u (du j)) :
     ∀ i,
@@ -110,21 +117,15 @@ theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1
     have hduLp₀ : ∀ j, MeasureTheory.MemLp (du j) p₀ (domainMeasure n E.target) := fun j ↦
       (hduLp j).mono_exponent (p := p₀) (hpq := by simp [p₀])
     exact
-      hasWeakDerivativeOn_comp_partialHomeomorph_W1p (n := n) (p := p₀) (μ := μ) hp₀
-        (E := E) hE hEsymm (u := u) hu_meas huLp₀ (du := du) hdu_meas hduLp₀ hweak
+      hasWeakDerivativeOn_comp_partialHomeomorph_W1p_of_memLp μ hp₀ hE hEsymm huLp₀ hduLp₀ hweak
   · exact
-      hasWeakDerivativeOn_comp_partialHomeomorph_W1p (n := n) (p := p) (μ := μ) hp
-        (E := E) hE hEsymm (u := u) hu_meas huLp (du := du) hdu_meas hduLp hweak
+      hasWeakDerivativeOn_comp_partialHomeomorph_W1p_of_memLp μ hp hE hEsymm huLp hduLp hweak
 
 /-!
-## Measurable representatives
+## Pullback of null sets
 
-The main chain rule assumes globally measurable representatives. Sobolev functions are defined
-only up to a.e. equality, so measurable representatives are chosen with `AEMeasurable.mk` and
-the resulting weak derivative identity is transported back to the original functions.
-
-The only additional ingredient needed is that the chart map is quasi-measure-preserving, so a.e.
-equalities on `E.target` pull back to a.e. equalities on `E.source`.
+The chart map is quasi-measure-preserving, so a.e. equalities on `E.target` pull back to a.e.
+equalities on `E.source`. This lets the localized pullback act on `L^p` equivalence classes.
 -/
 
 private theorem volume_image_eq_zero_of_contDiff {f : ℝ^n → ℝ^n} (hf : ContDiff ℝ 1 f)
@@ -259,7 +260,6 @@ the full source of a smooth partial homeomorphism with bounded target. -/
 theorem memLp_comp_partialHomeomorph_of_bounded_target
     (hp : p ≠ ∞)
     {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
-    (_hE : ContDiff ℝ 1 (fun x ↦ E x))
     (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
     (hTarget : Bornology.IsBounded E.target)
     {f : ℝ^n → ℝ}
@@ -290,13 +290,6 @@ theorem memLp_comp_partialHomeomorph_of_compact_support
   have hLsub : L ⊆ E.source := by
     rintro x ⟨y, hyK, rfl⟩
     exact E.map_target (hKsub hyK)
-  have hEL : E '' L = K := by
-    ext y
-    constructor
-    · rintro ⟨x, ⟨z, hzK, rfl⟩, rfl⟩
-      simpa [E.right_inv (hKsub hzK)] using hzK
-    · intro hyK
-      exact ⟨E.symm y, ⟨y, hyK, rfl⟩, E.right_inv (hKsub hyK)⟩
   have hqmp :
       MeasureTheory.QuasiMeasurePreserving (fun x ↦ E x)
         (domainMeasure n E.source) (domainMeasure n E.target) :=
@@ -318,29 +311,12 @@ theorem memLp_comp_partialHomeomorph_of_compact_support
     have hle := MeasureTheory.eLpNormEssSup_le_of_ae_eNorm_bound hcompBound
     simpa only [MeasureTheory.memLp_iff, hpTop,
       MeasureTheory.eLpNorm_exponent_top hcompMeas] using hle.trans_lt hfEssTop
-  · -- For finite `p`, use a measurable representative and the compact Jacobian estimate.
-    let f' : ℝ^n → ℝ := hfLp.aemeasurable.mk f
-    have hff' : f =ᵐ[domainMeasure n E.target] f' :=
-      hfLp.aemeasurable.ae_eq_mk
-    have hf'Lp : MeasureTheory.MemLp f' p (domainMeasure n E.target) :=
-      (MeasureTheory.memLp_congr_ae hff').1 hfLp
-    have hf'Meas : Measurable f' := hfLp.aemeasurable.measurable_mk
-    have hlocal' : MeasureTheory.MemLp (fun x ↦ f' (E x)) p (domainMeasure n L) :=
-      memLp_comp_partialHomeomorph_of_compact
-        (n := n) (p := p) hpTop (E := E) hE hEsymm hLcompact hLsub hf'Meas hf'Lp
-    have hcompAEsource :
-        (fun x ↦ f' (E x)) =ᵐ[domainMeasure n E.source] (fun x ↦ f (E x)) :=
-      (hqmp.ae_eq_comp hff').symm
+  · have hlocal : MeasureTheory.MemLp (fun x ↦ f (E x)) p (domainMeasure n L) :=
+      memLp_comp_partialHomeomorph_of_compact hpTop hEsymm hLcompact hLsub hfLp
     have hμL : (domainMeasure n E.source).restrict L = domainMeasure n L := by
       simpa [domainMeasure] using
         (Measure.restrict_restrict_of_subset
           (μ := (volume : Measure (ℝ^n))) (s := L) (t := E.source) hLsub)
-    have hcompAEL :
-        (fun x ↦ f' (E x)) =ᵐ[domainMeasure n L] (fun x ↦ f (E x)) := by
-      rw [← hμL]
-      exact MeasureTheory.ae_restrict_of_ae hcompAEsource
-    have hlocal : MeasureTheory.MemLp (fun x ↦ f (E x)) p (domainMeasure n L) :=
-      (MeasureTheory.memLp_congr_ae hcompAEL).1 hlocal'
     have hindicator : MeasureTheory.MemLp
         (L.indicator fun x ↦ f (E x)) p (domainMeasure n E.source) := by
       rw [MeasureTheory.memLp_indicator_iff_restrict hLcompact.measurableSet.nullMeasurableSet, hμL]
@@ -742,94 +718,6 @@ noncomputable def localizedPullbackCLM
     localizedPullbackCLM (n := n) (p := p) hE hEsymm hK hKsub u =
       localizedPullbackLp (n := n) (p := p) hE hEsymm hK hKsub u :=
   rfl
-
-omit [Fact (1 ≤ p)] in
-/-- Transfer of the first-order weak chain rule from measurable representatives to arbitrary
-ones. Let `u` and the `du j` lie in `L^p(E.target)` with `du j` the weak `j`-th derivative of
-`u`. If the chain rule holds for every measurable `L^p` pair `v`, `dv` with the same
-weak-derivative relation, then it holds for `u` and `du`: the `AEMeasurable.mk` representatives
-satisfy the hypotheses, and composition with `E` preserves almost-everywhere equality because
-`E` is quasi-measure-preserving. -/
-private theorem hasWeakDerivativeOn_comp_partialHomeomorph_of_measurable
-    {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
-    (hE : ContDiff ℝ 1 (fun x ↦ E x)) (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
-    {u : ℝ^n → ℝ} (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
-    {du : Fin n → ℝ^n → ℝ} (hduLp : ∀ j, MeasureTheory.MemLp (du j) p (domainMeasure n E.target))
-    (hweak : ∀ j, HasWeakDerivativeOn (n := n) E.target [j] u (du j))
-    (hmeasurable : ∀ {v : ℝ^n → ℝ} {dv : Fin n → ℝ^n → ℝ}, Measurable v →
-      MeasureTheory.MemLp v p (domainMeasure n E.target) → (∀ j, Measurable (dv j)) →
-      (∀ j, MeasureTheory.MemLp (dv j) p (domainMeasure n E.target)) →
-      (∀ j, HasWeakDerivativeOn (n := n) E.target [j] v (dv j)) →
-      ∀ i, HasWeakDerivativeOn (n := n) E.source [i] (fun x ↦ v (E x))
-        (fun x ↦ ∑ j : Fin n, dv j (E x) * (∂[i] (fun z ↦ E z)) x j)) :
-    ∀ i, HasWeakDerivativeOn (n := n) E.source [i] (fun x ↦ u (E x))
-      (fun x ↦ ∑ j : Fin n, du j (E x) * (∂[i] (fun z ↦ E z)) x j) := by
-  let μt : Measure (ℝ^n) := domainMeasure n E.target
-  -- measurable representatives on `E.target`
-  let u' : ℝ^n → ℝ := huLp.aemeasurable.mk u
-  have hu_ae : u =ᵐ[μt] u' := huLp.aemeasurable.ae_eq_mk
-  let du' : Fin n → ℝ^n → ℝ := fun j ↦ (hduLp j).aemeasurable.mk (du j)
-  have hdu_ae (j : Fin n) : du j =ᵐ[μt] du' j := (hduLp j).aemeasurable.ae_eq_mk
-  have hmain := hmeasurable huLp.aemeasurable.measurable_mk
-    ((MeasureTheory.memLp_congr_ae (μ := μt) hu_ae).1 huLp)
-    (fun j ↦ (hduLp j).aemeasurable.measurable_mk)
-    (fun j ↦ (MeasureTheory.memLp_congr_ae (μ := μt) (hdu_ae j)).1 (hduLp j))
-    fun j ↦ (SobolevSpace.hasWeakDerivativeOn_congr_ae (n := n) (Ω := E.target)
-      (α := ([j] : List (Fin n))) hu_ae (hdu_ae j)).1 (hweak j)
-  -- pull the a.e. equalities back through `E` and transfer the identity to `u`
-  have hqmp : MeasureTheory.QuasiMeasurePreserving (fun x ↦ E x)
-      (domainMeasure n E.source) (domainMeasure n E.target) :=
-    quasiMeasurePreserving_partialHomeomorph (n := n) (E := E) hE hEsymm
-  intro i
-  have hsum :
-      (fun x ↦ ∑ j : Fin n, du' j (E x) * (∂[i] (fun z ↦ E z)) x j)
-        =ᵐ[domainMeasure n E.source]
-        fun x ↦ ∑ j : Fin n, du j (E x) * (∂[i] (fun z ↦ E z)) x j := by
-    filter_upwards [MeasureTheory.ae_all_iff.2 fun j ↦ hqmp.ae_eq_comp (hdu_ae j)] with x hx
-    exact Finset.sum_congr rfl fun j _ ↦ by rw [show du' j (E x) = du j (E x) from (hx j).symm]
-  exact (SobolevSpace.hasWeakDerivativeOn_congr_ae (n := n) (Ω := E.source)
-    (α := ([i] : List (Fin n))) (hqmp.ae_eq_comp hu_ae).symm hsum).1 (hmain i)
-
-/-- Finite-exponent weak chain rule without global measurability assumptions
-on the chosen representatives. No finite-volume hypothesis is needed. -/
-theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1p_of_memLp
-    (μ : SobolevSpace.Approximation.Mollifier n) (hp : p ≠ ∞)
-    {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
-    (hE : ContDiff ℝ 1 (fun x ↦ E x))
-    (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
-    {u : ℝ^n → ℝ} (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
-    {du : Fin n → ℝ^n → ℝ}
-    (hduLp : ∀ j, MeasureTheory.MemLp (du j) p (domainMeasure n E.target))
-    (hweak : ∀ j, HasWeakDerivativeOn (n := n) E.target [j] u (du j)) :
-    ∀ i,
-      HasWeakDerivativeOn (n := n) E.source [i] (fun x ↦ u (E x))
-        (fun x ↦ ∑ j : Fin n, du j (E x) *
-          ((fderiv ℝ (fun x ↦ E x) x)
-            (EuclideanSpace.single i (1 : ℝ))) j) :=
-  hasWeakDerivativeOn_comp_partialHomeomorph_of_measurable hE hEsymm huLp hduLp hweak
-    fun hv hvLp hdv hdvLp hw ↦ hasWeakDerivativeOn_comp_partialHomeomorph_W1p
-      (n := n) (p := p) μ hp hE hEsymm hv hvLp hdv hdvLp hw
-
-/-- The first-order weak chain rule for every exponent `1 ≤ p ≤ ∞` on a finite-volume target,
-for arbitrary (not necessarily measurable) representatives `u` and `du j`. Measurable
-representatives are chosen with `AEMeasurable.mk`, the chain rule
-`hasWeakDerivativeOn_comp_partialHomeomorph_W1` is applied to them, and the identity is
-transported back to `u` because `E` is quasi-measure-preserving. -/
-theorem hasWeakDerivativeOn_comp_partialHomeomorph_W1_of_memLp
-    (μ : SobolevSpace.Approximation.Mollifier n)
-    {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
-    (hE : ContDiff ℝ 1 (fun x ↦ E x)) (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
-    (hvol_target : (MeasureTheory.volume : Measure (ℝ^n)) E.target ≠ ∞)
-    {u : ℝ^n → ℝ} (huLp : MeasureTheory.MemLp u p (domainMeasure n E.target))
-    {du : Fin n → ℝ^n → ℝ} (hduLp : ∀ j, MeasureTheory.MemLp (du j) p (domainMeasure n E.target))
-    (hweak : ∀ j, HasWeakDerivativeOn (n := n) E.target [j] u (du j)) :
-    ∀ i,
-      HasWeakDerivativeOn (n := n) E.source [i] (fun x ↦ u (E x))
-        (fun x ↦ ∑ j : Fin n, du j (E x) *
-          (∂[i] (fun z ↦ E z)) x j) :=
-  hasWeakDerivativeOn_comp_partialHomeomorph_of_measurable hE hEsymm huLp hduLp hweak
-    fun hv hvLp hdv hdvLp hw ↦ hasWeakDerivativeOn_comp_partialHomeomorph_W1
-      (n := n) (p := p) (μ := μ) hE hEsymm hvol_target hv hvLp hdv hdvLp hw
 
 end WeakChangeOfVariables
 

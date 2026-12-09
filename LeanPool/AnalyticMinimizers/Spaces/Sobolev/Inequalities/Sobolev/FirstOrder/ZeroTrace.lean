@@ -9,7 +9,7 @@ module
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Boundary.ZeroTrace.ExtensionByZero
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.GraphSpace.Operators.ExponentRestriction
 public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Inequalities.Sobolev.FirstOrder.ZeroTrace.FiniteExponent
-public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Variational.Spaces.GelfandTriple.H10L2
+public import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Variational.Spaces.ZeroBoundaryCoordinates
 import LeanPool.AnalyticMinimizers.FDeriv.Operators
 import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Inequalities.Morrey.Endpoint.OneDimensionalCritical
 import LeanPool.AnalyticMinimizers.Spaces.Sobolev.Inequalities.Sobolev.HigherOrder.Global

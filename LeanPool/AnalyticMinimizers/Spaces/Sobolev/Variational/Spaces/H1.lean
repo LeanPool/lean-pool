@@ -161,26 +161,6 @@ with its canonical normed-group structure. -/
 instance H10SpaceOn.instNormedSpace : NormedSpace ℝ (H¹₀(Ω)) :=
   Submodule.normedSpace (wkp0SubmoduleOn (n := n) (k := 1) (p := 2) (Ω := Ω)).toSubmodule
 
-/-- Measurability on `H¹₀(Ω)` uses its norm-topology Borel sigma algebra. -/
-instance H10SpaceOn.instMeasurableSpace : MeasurableSpace (H¹₀(Ω)) :=
-  borel _
-
-/-- The measurable structure on `H¹₀(Ω)` is its Borel structure. -/
-instance H10SpaceOn.instBorelSpace : BorelSpace (H¹₀(Ω)) :=
-  ⟨rfl⟩
-
-/-- The strong dual of `H¹₀(Ω)` carries the Borel sigma algebra of its operator-norm
-topology, as used for Bochner-measurable variational source terms. -/
-instance H10SpaceOn.instStrongDualMeasurableSpace :
-    MeasurableSpace (StrongDual ℝ (H¹₀(Ω))) :=
-  borel _
-
-/-- The measurable structure on the strong dual of `H¹₀(Ω)` is its norm-topology
-Borel structure. -/
-instance H10SpaceOn.instStrongDualBorelSpace :
-    BorelSpace (StrongDual ℝ (H¹₀(Ω))) :=
-  ⟨rfl⟩
-
 /-- Every compactly supported smooth test function on `Ω` belongs to `H¹₀(Ω)` by definition of
 `H¹₀` as the closure of `C_c^∞(Ω)` in `H¹(Ω)`. -/
 theorem testFunctionToH1_mem_H10 (φΩ : TestFunctionOn n Ω) :

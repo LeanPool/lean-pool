@@ -57,11 +57,8 @@ theorem interiorVariableCoeffForm_partialDeriv_eq_commutator
   let P (i j : Fin n) := w1TopMultiplierCLM hΩ (A i j) (∂[j] W)
   let Q (i : Fin n) : H¹(Ω) := (∑ j, P i j) - F i
   have hbase (j : Fin n) : wkpBaseCoordinateCLM (∂[j] W) =
-      wkpCoordinateCLM (singleDerivIndex n j) U := by
-    simp only [U, wkpBaseCoordinateCLM_apply, partialDerivCLM,
-      derivativeWordCLM_apply, derivativeWordIndex_baseIndex, wkpCoordinateCLM_apply,
-      lowerOrderCLM_apply, DerivIndex.castOrder_singleDerivIndex]
-    rfl
+      wkpCoordinateCLM (singleDerivIndex n j) U :=
+    wkpBaseCoordinateCLM_partialDeriv j W
   have hcomm (j : Fin n) :
       wkpCoordinateCLM (singleDerivIndex n k) (∂[j] W) =
         wkpCoordinateCLM (singleDerivIndex n j) (∂[k] W) := by

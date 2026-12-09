@@ -185,9 +185,9 @@ theorem eLpNorm_comp_partialHomeomorph_le_of_bounded_target (hp : p ≠ ∞)
 compact subset of the source. -/
 theorem memLp_comp_partialHomeomorph_of_compact (hp : p ≠ ∞)
     {E : OpenPartialHomeomorph (ℝ^n) (ℝ^n)}
-    (_hE : ContDiff ℝ 1 (fun x ↦ E x)) (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
+    (hEsymm : ContDiff ℝ 1 (fun x ↦ E.symm x))
     {K : Set (ℝ^n)} (hK : IsCompact K) (hKsub : K ⊆ E.source)
-    {f : ℝ^n → ℝ} (_hf_meas : Measurable f)
+    {f : ℝ^n → ℝ}
     (hfLp : MeasureTheory.MemLp f p (domainMeasure n E.target)) :
     MeasureTheory.MemLp (fun x ↦ f (E x)) p (domainMeasure n K) := by
   obtain ⟨C, hC, hbound⟩ := eLpNorm_comp_partialHomeomorph_le_of_compact hp hEsymm hK hKsub

@@ -66,15 +66,6 @@ instance fact_one_le_coe_one_nnreal : Fact (1 ≤ ((1 : ℝ≥0) : ℝ≥0∞)) 
 /-- The exponent `2 : ℝ≥0`, cast to `ℝ≥0∞`, is at least one. -/
 instance fact_one_le_coe_two_nnreal : Fact (1 ≤ ((2 : ℝ≥0) : ℝ≥0∞)) := ⟨by norm_num⟩
 
-/-- The real-exponent form `ENNReal.ofReal 2` of the Hilbert exponent is at least one. -/
-instance fact_one_le_ofReal_two : Fact (1 ≤ ENNReal.ofReal (2 : ℝ)) := ⟨by norm_num⟩
-
-/-- The real-exponent form `ENNReal.ofReal 4` of the exponent `4` is at least one. -/
-instance fact_one_le_ofReal_four : Fact (1 ≤ ENNReal.ofReal (4 : ℝ)) := ⟨by norm_num⟩
-
-/-- The Lebesgue exponent `4` is at least one. -/
-instance fact_one_le_four_ennreal : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
-
 /-- An exponent `p : ℝ≥0` with `1 ≤ p` is at least one in `ℝ≥0∞`. -/
 instance (priority := low) fact_one_le_coe_nnreal {p : ℝ≥0} [hp : Fact (1 ≤ p)] :
     Fact (1 ≤ (p : ℝ≥0∞)) :=

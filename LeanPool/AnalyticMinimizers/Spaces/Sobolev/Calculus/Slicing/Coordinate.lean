@@ -7,7 +7,6 @@ Authors: PDEAtlas Team
 module
 
 public import LeanPool.AnalyticMinimizers.FDeriv.PartialDeriv
-public import LeanPool.AnalyticMinimizers.Common.Euclidean.SpaceTime
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -48,7 +47,7 @@ the one-variable functions `t ↦ f (y, t)` for almost every `y`.
 
 @[expose] public section
 
-open PDE (SpaceTime partialDeriv coordinateLine)
+open PDE (partialDeriv coordinateLine)
 
 noncomputable section
 
