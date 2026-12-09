@@ -41,14 +41,16 @@ theorem exists_frames : ∃ T : Finset ℂ, (∀ t ∈ T, ‖t‖ = 1) ∧
   · exact mem_sphere_zero_iff_norm.1 (hT₀sub (hT₀fin.mem_toFinset.1 ht))
   · obtain ⟨r, hr⟩ : ∃ r : ℝ, r = ‖ν‖ := ⟨_, rfl⟩
     have hr0 : 0 < r := hr ▸ norm_pos_iff.2 hν
-    have hr2 : r ^ 2 = ν.re ^ 2 + ν.im ^ 2 := hr ▸ norm_sq_eq ν
+    have hr2 : r ^ 2 = ν.re ^ 2 + ν.im ^ 2 := by
+      rw [hr, Complex.sq_norm, Complex.normSq_apply]
+      ring
     obtain ⟨ξ, hξ⟩ : ∃ ξ : ℂ, ξ = ⟨-ν.im / r, ν.re / r⟩ := ⟨_, rfl⟩
     have hξre : ξ.re = -ν.im / r := by rw [hξ]
     have hξim : ξ.im = ν.re / r := by rw [hξ]
     have hξ1 : ξ ∈ Metric.sphere (0 : ℂ) 1 := by
       rw [mem_sphere_zero_iff_norm]
       have h1 : ‖ξ‖ ^ 2 = 1 := by
-        rw [norm_sq_eq, hξre, hξim]
+        rw [Complex.sq_norm, Complex.normSq_apply, hξre, hξim]
         field_simp
         linarith
       have h2 : (‖ξ‖ - 1) * (‖ξ‖ + 1) = 0 := by linear_combination h1
@@ -188,8 +190,18 @@ theorem isArc_of_subset_arcPts {t : ℂ} {S X : Finset ℂ} (hX : X ⊆ arcPts S
 
 open scoped Classical in
 theorem mem_outer_exists {A : Finset ℂ} : ∀ (I : ℕ) {p : ℂ}, p ∈ outer A I →
-    ∃ i < I, p ∈ hullVertices (rest A i) :=
-  fun I {p} hp => (RareDistances.mem_outer_iff_layer A I p).1 hp
+    ∃ i < I, p ∈ hullVertices (rest A i)
+  | 0, p, hp => by
+    have := (mem_outer.1 hp).2 (mem_outer.1 hp).1
+    exact this.elim
+  | I + 1, p, hp => by
+    obtain ⟨hpA, hpr⟩ := mem_outer.1 hp
+    by_cases h : p ∈ rest A I
+    · refine ⟨I, Nat.lt_succ_self I, ?_⟩
+      by_contra hcon
+      exact hpr (by rw [rest_succ]; exact mem_sdiff.2 ⟨h, hcon⟩)
+    · obtain ⟨i, hi, hpi⟩ := mem_outer_exists I (mem_outer.2 ⟨hpA, h⟩)
+      exact ⟨i, Nat.lt_succ_of_lt hi, hpi⟩
 
 open scoped Classical in
 /-- **Arcs.** The `I` outermost layers of a set of diameter at most `Δ` are covered by at

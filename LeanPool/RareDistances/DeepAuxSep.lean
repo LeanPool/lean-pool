@@ -103,14 +103,18 @@ theorem sep_apply {P X Y a b a' b' : ℂ} {d θ : ℝ} (ha : ‖a‖ = 1) (hθ :
     have := e P
     rw [hc2, hc1, one_mul, add_zero] at this
     exact hne this
-  have key := separation (p := a * P + b) (x := a * X + b) (y := a * Y + b)
+  have key := separation' (p := a * P + b) (x := a * X + b) (y := a * Y + b)
     (a := Complex.exp (θ * Complex.I)) (b := b' - Complex.exp (θ * Complex.I) * b)
     (r := d) (θ := θ)
     (by rw [dist_comm]; exact hx) (by rw [dist_comm]; exact hy) rfl hθ hg
     (by rw [e, dist_comm]; exact h1) (by rw [e, dist_comm]; exact h2)
     (by rw [e, dist_comm]; exact h3) (by rw [e, dist_comm]; exact h4)
   rw [e] at key
-  rwa [dist_mul_add_of_norm_eq_one ha b X Y] at key
+  have hXY : dist (a * X + b) (a * Y + b) = dist X Y := by
+    rw [dist_eq_norm, dist_eq_norm]
+    have : a * X + b - (a * Y + b) = a * (X - Y) := by ring
+    rw [this, norm_mul, ha, one_mul]
+  rwa [hXY] at key
 
 /-! ### Short sub-chains -/
 
@@ -119,8 +123,8 @@ open scoped Classical in
 at most `ℓ` has at most three points. -/
 theorem chain_card_le {m : ℕ} {xs : ℕ → ℂ} {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsep : ∀ i, i + 1 < m → 0.4 * ℓ ≤ dist (xs i) (xs (i + 1))) :
-    ∀ i k, k < m → chainLength xs i k ≤ ℓ → k - i + 1 ≤ 3 := by
-  intro i k hk hlen
+    ∀ i k, i ≤ k → k < m → chainLength xs i k ≤ ℓ → k - i + 1 ≤ 3 := by
+  intro i k hik hk hlen
   have h1 : ((k - i : ℕ) : ℝ) * (0.4 * ℓ) ≤ chainLength xs i k := by
     unfold chainLength
     have := Finset.card_nsmul_le_sum (Finset.Ico i k) (fun t => dist (xs t) (xs (t + 1)))

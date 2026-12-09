@@ -67,8 +67,10 @@ theorem eq_of_sgn_eq_of_sq_eq {a b : ℝ} (h : sgn a = sgn b) (h2 : a ^ 2 = b ^ 
 /-! ### A point is determined by two distances and a side -/
 
 open scoped Classical in
-theorem cross_mul_mul (a p q : ℂ) : cross (a * p) (a * q) = ‖a‖ ^ 2 * cross p q :=
-  RareDistances.cross_mul_mul a p q
+theorem cross_mul_mul (a p q : ℂ) : cross (a * p) (a * q) = ‖a‖ ^ 2 * cross p q := by
+  rw [norm_sq_eq]
+  simp only [cross, Complex.mul_re, Complex.mul_im]
+  ring
 
 open scoped Classical in
 /-- A point `w` is determined by its distances to two distinct points `P`, `Q` and the side
@@ -147,8 +149,10 @@ theorem iso_apply_snd {x y : ℂ} (x' y' : ℂ) (hxy : x ≠ y) :
 
 open scoped Classical in
 theorem dist_mul_add {a : ℂ} (ha : ‖a‖ = 1) (b z w : ℂ) :
-    dist (a * z + b) (a * w + b) = dist z w :=
-  dist_mul_add_of_norm_eq_one ha b z w
+    dist (a * z + b) (a * w + b) = dist z w := by
+  rw [dist_eq_norm, dist_eq_norm]
+  have : a * z + b - (a * w + b) = a * (z - w) := by ring
+  rw [this, norm_mul, ha, one_mul]
 
 open scoped Classical in
 /-- The direct isometry taking `(x, y)` to `(x', y')` takes `z` to `z'`, if `z` and `z'` are

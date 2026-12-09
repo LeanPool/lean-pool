@@ -144,9 +144,11 @@ theorem card_bad_pairs {A : Finset ℂ} {j : ℕ} {d : ℝ} (hd : d ∈ topSet A
   set S := (P ×ˢ P).filter fun t => dist t.2 (z t.1) ∈ topSet A j with hS
   have h1 : #S ≤ 8 * j * #(S.image fun t : ℂ × ℂ => (z t.1, t.2)) := by
     refine card_le_mul_card_image S (8 * j) fun u hu => ?_
-    obtain ⟨t₀, -, rfl⟩ := mem_image.1 hu
+    obtain ⟨t₀, ht₀, rfl⟩ := mem_image.1 hu
+    have ht₀P := (mem_product.1 (mem_filter.1 ht₀).1).1
+    have hcore : z t₀.1 ∈ core A d := (hz _ ht₀P).1
     have hdeg : #((core A d).filter fun w => dist (z t₀.1) w = d) ≤ 8 * j :=
-      (coreDeg_lt A hd).le
+      (coreDeg_lt A hd hcore).le
     refine le_trans (card_le_card_of_injOn Prod.fst ?_ ?_) hdeg
     · intro t ht
       obtain ⟨htS, hft⟩ := mem_filter.1 (mem_coe.1 ht)
@@ -289,9 +291,10 @@ theorem chain_of_separated {A : Finset ℂ} {j : ℕ} {d : ℝ} (hd : d ∈ topS
   · intro i hi
     obtain ⟨p, hp, hpx⟩ := hxs i hi
     refine ⟨a p * G.2 1 + b p, core_subset A d (hc.memy p hp), ?_⟩
-    rw [← hpx, dist_mul_add_of_norm_eq_one (hc.norm p hp)]
-  · intro first last _
-    refine chain_card_le hℓ (fun i hi => ?_) first last
+    rw [← hpx, dist_eq_norm, dist_eq_norm]
+    have : a p * G.2 0 + b p - (a p * G.2 1 + b p) = a p * (G.2 0 - G.2 1) := by ring
+    rw [this, norm_mul, hc.norm p hp, one_mul]
+  · refine chain_card_le hℓ fun i hi => ?_
     obtain ⟨p, hp, hpx⟩ := hxs i (by omega)
     obtain ⟨p', hp', hpx'⟩ := hxs (i + 1) hi
     have hne : p' ≠ p := by

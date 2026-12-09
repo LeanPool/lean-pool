@@ -33,8 +33,9 @@ namespace RareDistances.ChainCover
 open scoped Real
 
 open scoped Classical in
-theorem inner_eq (w z : ℂ) : inner ℝ w z = w.re * z.re + w.im * z.im :=
-  inner_eq_re_im w z
+theorem inner_eq (w z : ℂ) : inner ℝ w z = w.re * z.re + w.im * z.im := by
+  rw [Complex.inner, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  ring
 
 open scoped Classical in
 theorem sqrt3_sq : (√3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
@@ -186,8 +187,11 @@ theorem exists_support {T : Finset ℂ} {p : ℂ} (hp : p ∈ hullVertices T) :
     ∃ n1 n2 : ℝ, n1 ^ 2 + n2 ^ 2 = 1 ∧
       ∀ q ∈ T, n1 * q.re + n2 * q.im ≤ n1 * p.re + n2 * p.im := by
   obtain ⟨normal, normal_nonzero, strict_support⟩ := exists_strict_supporting_normal hp
+  have squared_norm : ‖normal‖ ^ 2 = normal.re ^ 2 + normal.im ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    ring
   have squared_positive : 0 < normal.re ^ 2 + normal.im ^ 2 :=
-    norm_sq_eq normal ▸ pow_pos (norm_pos_iff.2 normal_nonzero) 2
+    squared_norm ▸ pow_pos (norm_pos_iff.2 normal_nonzero) 2
   let magnitude := √(normal.re ^ 2 + normal.im ^ 2)
   have magnitude_positive : 0 < magnitude := Real.sqrt_pos.2 squared_positive
   have magnitude_squared : magnitude ^ 2 = normal.re ^ 2 + normal.im ^ 2 :=
@@ -308,7 +312,7 @@ theorem arc_chain (T : Finset ℂ) {m1 m2 : ℝ} (hm : m1 ^ 2 + m2 ^ 2 = 1) :
   · -- directions
     refine ⟨⟨-m2, m1⟩, ?_, fun i hi => ?_⟩
     · apply eq_one_of_sq (norm_nonneg _)
-      rw [norm_sq_eq]
+      rw [Complex.sq_norm, Complex.normSq_apply]
       linarith
     · have hlt := hmono i (i + 1) (Nat.lt_succ_self i) hi
       have hsq := hkey (x i) (hxS i (Nat.lt_of_succ_lt hi)) (x (i + 1)) (hxS (i + 1) hi)
@@ -333,10 +337,26 @@ theorem arc_chain (T : Finset ℂ) {m1 m2 : ℝ} (hm : m1 ^ 2 + m2 ^ 2 = 1) :
 /-! ### Lemma 4.1(c) -/
 
 open scoped Classical in
-/-- An outer point belongs to a hull layer peeled before `j`. -/
 theorem mem_outer_iff_layer (A : Finset ℂ) (j : ℕ) (p : ℂ) :
-    p ∈ outer A j ↔ ∃ l < j, p ∈ hullVertices (rest A l) :=
-  RareDistances.mem_outer_iff_layer A j p
+    p ∈ outer A j ↔ ∃ l < j, p ∈ hullVertices (rest A l) := by
+  induction j with
+  | zero => simp [outer]
+  | succ j ih =>
+    constructor
+    · intro hp
+      obtain ⟨hpA, hpr⟩ := mem_outer.1 hp
+      by_cases h : p ∈ rest A j
+      · refine ⟨j, Nat.lt_succ_self j, ?_⟩
+        by_contra hv
+        exact hpr (by rw [rest_succ]; exact mem_sdiff.2 ⟨h, hv⟩)
+      · obtain ⟨l, hl, hpl⟩ := ih.1 (mem_outer.2 ⟨hpA, h⟩)
+        exact ⟨l, Nat.lt_succ_of_lt hl, hpl⟩
+    · rintro ⟨l, hl, hpl⟩
+      have hpl' : p ∈ rest A l := hullVertices_subset _ hpl
+      refine mem_outer.2 ⟨rest_subset A l hpl', fun hcon => ?_⟩
+      have : p ∈ rest A (l + 1) := rest_anti A (Nat.succ_le_of_lt hl) hcon
+      rw [rest_succ] at this
+      exact (mem_sdiff.1 this).2 hpl
 
 open scoped Classical in
 /-- **Lemma 4.1(c).** `B_j` is the union of at most `6 j` chains (and no further points). -/

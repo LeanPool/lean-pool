@@ -66,29 +66,6 @@ open scoped Classical in
 theorem mem_outer {A : Finset ℂ} {i : ℕ} {p : ℂ} : p ∈ outer A i ↔ p ∈ A ∧ p ∉ rest A i :=
   mem_sdiff
 
-open scoped Classical in
-/-- The outer points are exactly the hull vertices peeled at earlier layers. -/
-theorem mem_outer_iff_layer (A : Finset ℂ) (j : ℕ) (p : ℂ) :
-    p ∈ outer A j ↔ ∃ l < j, p ∈ hullVertices (rest A l) := by
-  induction j with
-  | zero => simp [outer]
-  | succ j ih =>
-    constructor
-    · intro hp
-      obtain ⟨hpA, hpr⟩ := mem_outer.1 hp
-      by_cases h : p ∈ rest A j
-      · refine ⟨j, Nat.lt_succ_self j, ?_⟩
-        by_contra hv
-        exact hpr (by rw [rest_succ]; exact mem_sdiff.2 ⟨h, hv⟩)
-      · obtain ⟨l, hl, hpl⟩ := ih.1 (mem_outer.2 ⟨hpA, h⟩)
-        exact ⟨l, Nat.lt_succ_of_lt hl, hpl⟩
-    · rintro ⟨l, hl, hpl⟩
-      have hpl' : p ∈ rest A l := hullVertices_subset _ hpl
-      refine mem_outer.2 ⟨rest_subset A l hpl', fun hcon => ?_⟩
-      have : p ∈ rest A (l + 1) := rest_anti A (Nat.succ_le_of_lt hl) hcon
-      rw [rest_succ] at this
-      exact (mem_sdiff.1 this).2 hpl
-
 /-! ### Lemma 4.1(a) -/
 
 open scoped Classical in
@@ -196,7 +173,7 @@ theorem card_pairsAt_le (A : Finset ℂ) {j : ℕ} {d : ℝ} (hd : d ∈ topSet 
   have h1 := card_pairsAt_add_le A d A (Subset.refl _)
   have h2 : #(pairsAt (core A d) d) ≤ #(core A d) * (8 * j) := by
     rw [card_pairsAt_eq_sum hd0, ← smul_eq_mul]
-    exact sum_le_card_nsmul _ _ _ fun _ _ => (coreDeg_lt A hd).le
+    exact sum_le_card_nsmul _ _ _ fun v hv => (coreDeg_lt A hd hv).le
   have h3 : #(core A d) * (8 * j) ≤ #A * (8 * j) :=
     Nat.mul_le_mul_right _ (card_le_card (core_subset A d))
   have h4 : 2 * ((4 * j + 1) * #A) = #A * (8 * j) + 2 * #A := by ring

@@ -188,7 +188,9 @@ lemma step5 (P : Finset ℂ) (H' : Finset (ℂ × ℂ)) (w w' : ℂ)
       obtain ⟨-, hdom⟩ := mem_erase.1 hmem
       refine mem_coe.2 (mem_filter.2 ⟨(mem_filter.1 hdom).2, ?_⟩)
       rw [← hw h hhH]
-      simpa only [act] using dist_mul_add_of_norm_eq_one (hnorm h hhH) h.2 y w
+      simp only [act, dist_eq_norm]
+      rw [show h.1 * y + h.2 - (h.1 * w + h.2) = h.1 * (y - w) by ring, norm_mul,
+        hnorm h hhH, one_mul]
     · intro h hh h' hh' heq
       obtain ⟨hhH, hmem⟩ := mem_filter.1 (mem_coe.1 hh)
       obtain ⟨hhH', -⟩ := mem_filter.1 (mem_coe.1 hh')

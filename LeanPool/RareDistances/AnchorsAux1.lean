@@ -28,12 +28,15 @@ open scoped Real
 
 open scoped Classical in
 /-- The real inner product on `ℂ` in coordinates. -/
-theorem inner_eq (z w : ℂ) : inner ℝ z w = z.re * w.re + z.im * w.im :=
-  RareDistances.inner_eq_re_im z w
+theorem inner_eq (z w : ℂ) : inner ℝ z w = z.re * w.re + z.im * w.im := by
+  rw [Complex.inner]
+  simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  ring
 
 open scoped Classical in
-theorem norm_sq_eq (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 :=
-  RareDistances.norm_sq_eq z
+theorem norm_sq_eq (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  ring
 
 /-! ### Radial growth -/
 

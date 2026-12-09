@@ -25,8 +25,10 @@ namespace RareDistances.K35Classes
 
 open scoped Classical in
 /-- `cross` is multiplied by `‖a‖²` under multiplication by `a`. -/
-theorem cross_mul_mul (a u v : ℂ) : cross (a * u) (a * v) = ‖a‖ ^ 2 * cross u v :=
-  RareDistances.cross_mul_mul a u v
+theorem cross_mul_mul (a u v : ℂ) : cross (a * u) (a * v) = ‖a‖ ^ 2 * cross u v := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  simp only [cross, Complex.mul_re, Complex.mul_im]
+  ring
 
 open scoped Classical in
 /-- **Normalisation.** Every configuration `(p, q)` is the image under a direct isometry of
@@ -70,8 +72,9 @@ theorem exists_normalised {p : Fin 3 → ℂ} {q : Fin 5 → ℂ} (hp : Function
     exact hq i j k hij hjk
   · intro i k
     change dist (a * (p i - p 0)) (a * (q k - p 0)) = dist (p i) (q k)
-    simpa only [sub_eq_add_neg, mul_add, mul_neg] using
-      dist_mul_add_of_norm_eq_one han (-(a * p 0)) (p i) (q k)
+    rw [Complex.dist_eq, Complex.dist_eq, ← mul_sub, norm_mul, han, one_mul]
+    congr 1
+    ring
   · intro i
     change p i = a⁻¹ * (a * (p i - p 0)) + p 0
     rw [inv_mul_cancel_left₀ ha0]

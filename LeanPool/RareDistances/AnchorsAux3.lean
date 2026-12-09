@@ -123,7 +123,7 @@ open scoped Classical in
 `v ≠ 0`: here with `a 2` between `a 1` and `a 3` in the direction across `v`. -/
 theorem no_three_sorted {S : Set ℂ} (hS : StrictConvexPosition S) {v a1 a2 a3 : ℂ} (hv : v ≠ 0)
     (h1 : a1 ∈ S) (h1' : a1 + v ∈ S) (h2 : a2 ∈ S) (h2' : a2 + v ∈ S) (h3 : a3 ∈ S)
-    (h3' : a3 + v ∈ S) (n12 : a1 ≠ a2) (n23 : a2 ≠ a3)
+    (h3' : a3 + v ∈ S) (n12 : a1 ≠ a2) (_n13 : a1 ≠ a3) (n23 : a2 ≠ a3)
     (hle1 : cross v a1 ≤ cross v a2) (hle2 : cross v a2 ≤ cross v a3) : False := by
   have hv1 : ∀ a : ℂ, a + v ≠ a := fun a e => hv (by simpa using e)
   rcases eq_or_lt_of_le (hle1.trans hle2) with heq | hlt
@@ -168,14 +168,14 @@ theorem no_three {S : Set ℂ} (hS : StrictConvexPosition S) {v a1 a2 a3 : ℂ} 
   rcases le_total (cross v a1) (cross v a2) with h12 | h12 <;>
     rcases le_total (cross v a2) (cross v a3) with h23 | h23 <;>
     rcases le_total (cross v a1) (cross v a3) with h13 | h13
-  · exact no_three_sorted hS hv h1 h1' h2 h2' h3 h3' n12 n23 h12 h23
-  · exact no_three_sorted hS hv h1 h1' h2 h2' h3 h3' n12 n23 h12 h23
-  · exact no_three_sorted hS hv h1 h1' h3 h3' h2 h2' n13 n23.symm h13 h23
-  · exact no_three_sorted hS hv h3 h3' h1 h1' h2 h2' n13.symm n12 h13 h12
-  · exact no_three_sorted hS hv h2 h2' h1 h1' h3 h3' n12.symm n13 h12 h13
-  · exact no_three_sorted hS hv h2 h2' h3 h3' h1 h1' n23 n13.symm h23 h13
-  · exact no_three_sorted hS hv h3 h3' h2 h2' h1 h1' n23.symm n12.symm h23 h12
-  · exact no_three_sorted hS hv h3 h3' h2 h2' h1 h1' n23.symm n12.symm h23 h12
+  · exact no_three_sorted hS hv h1 h1' h2 h2' h3 h3' n12 n13 n23 h12 h23
+  · exact no_three_sorted hS hv h1 h1' h2 h2' h3 h3' n12 n13 n23 h12 h23
+  · exact no_three_sorted hS hv h1 h1' h3 h3' h2 h2' n13 n12 n23.symm h13 h23
+  · exact no_three_sorted hS hv h3 h3' h1 h1' h2 h2' n13.symm n23.symm n12 h13 h12
+  · exact no_three_sorted hS hv h2 h2' h1 h1' h3 h3' n12.symm n23 n13 h12 h13
+  · exact no_three_sorted hS hv h2 h2' h3 h3' h1 h1' n23 n12.symm n13.symm h23 h13
+  · exact no_three_sorted hS hv h3 h3' h2 h2' h1 h1' n23.symm n13.symm n12.symm h23 h12
+  · exact no_three_sorted hS hv h3 h3' h2 h2' h1 h1' n23.symm n13.symm n12.symm h23 h12
 
 open scoped Classical in
 /-- In strictly convex position a vector `v ≠ 0` equals `b - a` for at most two pairs
