@@ -110,11 +110,7 @@ theorem sep_apply {P X Y a b a' b' : ℂ} {d θ : ℝ} (ha : ‖a‖ = 1) (hθ :
     (by rw [e, dist_comm]; exact h1) (by rw [e, dist_comm]; exact h2)
     (by rw [e, dist_comm]; exact h3) (by rw [e, dist_comm]; exact h4)
   rw [e] at key
-  have hXY : dist (a * X + b) (a * Y + b) = dist X Y := by
-    rw [dist_eq_norm, dist_eq_norm]
-    have : a * X + b - (a * Y + b) = a * (X - Y) := by ring
-    rw [this, norm_mul, ha, one_mul]
-  rwa [hXY] at key
+  rwa [dist_mul_add_of_norm_eq_one ha b X Y] at key
 
 /-! ### Short sub-chains -/
 

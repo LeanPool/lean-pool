@@ -128,10 +128,8 @@ theorem anchor_blocks (K : ℕ) {c : ℝ} (hc : 0 < c) :
 open scoped Classical in
 /-- A direct isometry preserves distances. -/
 theorem dist_image {a b : ℂ} (ha : ‖a‖ = 1) (z w : ℂ) :
-    dist (a * z + b) (a * w + b) = dist z w := by
-  rw [dist_eq_norm, dist_eq_norm]
-  have e : a * z + b - (a * w + b) = a * (z - w) := by ring
-  rw [e, norm_mul, ha, one_mul]
+    dist (a * z + b) (a * w + b) = dist z w :=
+  dist_mul_add_of_norm_eq_one ha b z w
 
 open scoped Classical in
 /-- **Step 4, second part.** If every block of a family of blocks of an arc contains two

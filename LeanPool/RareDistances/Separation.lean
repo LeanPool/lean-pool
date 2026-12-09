@@ -201,10 +201,6 @@ private theorem sep_coord {c s x1 x2 y1 y2 p1 p2 : ℝ} (hcs : c ^ 2 + s ^ 2 = 1
   rw [e, hcs]
   linarith
 
-theorem norm_sq_eq (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  ring
-
 /-- **Lemma 4.3**, without the hypothesis on the angle `∠ x p y`. -/
 theorem separation' {p x y a b : ℂ} {r θ : ℝ} (hx : dist x p = r) (hy : dist y p = r)
     (ha : a = Complex.exp (θ * Complex.I)) (hθ : |θ| ≤ 0.01) (hg : a ≠ 1 ∨ b ≠ 0)

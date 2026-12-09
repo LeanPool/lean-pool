@@ -291,9 +291,7 @@ theorem chain_of_separated {A : Finset ℂ} {j : ℕ} {d : ℝ} (hd : d ∈ topS
   · intro i hi
     obtain ⟨p, hp, hpx⟩ := hxs i hi
     refine ⟨a p * G.2 1 + b p, core_subset A d (hc.memy p hp), ?_⟩
-    rw [← hpx, dist_eq_norm, dist_eq_norm]
-    have : a p * G.2 0 + b p - (a p * G.2 1 + b p) = a p * (G.2 0 - G.2 1) := by ring
-    rw [this, norm_mul, hc.norm p hp, one_mul]
+    rw [← hpx, dist_mul_add_of_norm_eq_one (hc.norm p hp)]
   · refine chain_card_le hℓ fun i hi => ?_
     obtain ⟨p, hp, hpx⟩ := hxs i (by omega)
     obtain ⟨p', hp', hpx'⟩ := hxs (i + 1) hi

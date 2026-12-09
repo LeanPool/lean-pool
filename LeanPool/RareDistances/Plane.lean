@@ -15,7 +15,7 @@ isometries are the maps `z ↦ a * z + b` with `‖a‖ = 1`; the main theorem i
 transferred to `EuclideanSpace ℝ (Fin 2)` in `RareDistances.Main`.
 
 Contents: convex layers (Section 4), chains (Section 3), convex polygons (the statement
-of the fact of Morić and Pritchard).
+of the fact of Morić and Pritchard), and coordinate identities for plane isometries.
 -/
 
 @[expose] public section
@@ -25,6 +25,34 @@ open Finset
 namespace RareDistances
 
 open scoped Real
+
+/-! ### Coordinates and isometries -/
+
+/-- A translation composed with multiplication by a unit complex number preserves distances. -/
+theorem dist_mul_add_of_norm_eq_one {a : ℂ} (ha : ‖a‖ = 1) (b z w : ℂ) :
+    dist (a * z + b) (a * w + b) = dist z w := by
+  rw [dist_eq_norm, dist_eq_norm]
+  have difference : a * z + b - (a * w + b) = a * (z - w) := by ring
+  rw [difference, norm_mul, ha, one_mul]
+
+/-- The real inner product in complex coordinates. -/
+theorem inner_eq_re_im (z w : ℂ) : inner ℝ z w = z.re * w.re + z.im * w.im := by
+  rw [Complex.inner, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  ring
+
+/-- The squared norm in complex coordinates. -/
+theorem norm_sq_eq (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  ring
+
+/-- The signed area of the parallelogram spanned by two complex vectors. -/
+def cross (z w : ℂ) : ℝ := z.re * w.im - z.im * w.re
+
+/-- Multiplication of both vectors by `a` scales signed area by the squared norm of `a`. -/
+theorem cross_mul_mul (a z w : ℂ) : cross (a * z) (a * w) = ‖a‖ ^ 2 * cross z w := by
+  rw [norm_sq_eq]
+  simp only [cross, Complex.mul_re, Complex.mul_im]
+  ring
 
 /-! ### Convex layers -/
 
@@ -73,10 +101,6 @@ noncomputable def chainLength (x : ℕ → ℂ) (i j : ℕ) : ℝ :=
   ∑ k ∈ Finset.Ico i j, dist (x k) (x (k + 1))
 
 /-! ### Convex polygons -/
-
-open scoped Classical in
-/-- `cross z w = z.re * w.im - z.im * w.re`. -/
-def cross (z w : ℂ) : ℝ := z.re * w.im - z.im * w.re
 
 open scoped Classical in
 /-- `v 0, …, v (N - 1)` are the vertices of a strictly convex polygon, listed

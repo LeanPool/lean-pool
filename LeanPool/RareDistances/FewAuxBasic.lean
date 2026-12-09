@@ -40,9 +40,7 @@ noncomputable def V (t z : ℂ) : ℝ := z.im * t.re - z.re * t.im
 
 open scoped Classical in
 theorem norm_one {t : ℂ} (ht : ‖t‖ = 1) : t.re ^ 2 + t.im ^ 2 = 1 := by
-  have h := Complex.sq_norm t
-  rw [ht, Complex.normSq_apply] at h
-  linarith
+  rw [← norm_sq_eq, ht, one_pow]
 
 open scoped Classical in
 theorem U_sub (t z w : ℂ) : U t (z - w) = U t z - U t w := by
@@ -61,9 +59,7 @@ theorem V_add (t z w : ℂ) : V t (z + w) = V t z + V t w := by
 
 open scoped Classical in
 theorem inner_eq_U (t w : ℂ) : inner ℝ t w = U t w := by
-  rw [Complex.inner, Complex.mul_re, Complex.conj_re, Complex.conj_im]
-  unfold U
-  ring
+  simpa only [U, mul_comm t.re w.re, mul_comm t.im w.im] using inner_eq_re_im t w
 
 open scoped Classical in
 theorem dist_sq_UV {t : ℂ} (ht : ‖t‖ = 1) (z w : ℂ) :

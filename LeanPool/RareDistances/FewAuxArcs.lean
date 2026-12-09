@@ -41,16 +41,14 @@ theorem exists_frames : ∃ T : Finset ℂ, (∀ t ∈ T, ‖t‖ = 1) ∧
   · exact mem_sphere_zero_iff_norm.1 (hT₀sub (hT₀fin.mem_toFinset.1 ht))
   · obtain ⟨r, hr⟩ : ∃ r : ℝ, r = ‖ν‖ := ⟨_, rfl⟩
     have hr0 : 0 < r := hr ▸ norm_pos_iff.2 hν
-    have hr2 : r ^ 2 = ν.re ^ 2 + ν.im ^ 2 := by
-      rw [hr, Complex.sq_norm, Complex.normSq_apply]
-      ring
+    have hr2 : r ^ 2 = ν.re ^ 2 + ν.im ^ 2 := hr ▸ norm_sq_eq ν
     obtain ⟨ξ, hξ⟩ : ∃ ξ : ℂ, ξ = ⟨-ν.im / r, ν.re / r⟩ := ⟨_, rfl⟩
     have hξre : ξ.re = -ν.im / r := by rw [hξ]
     have hξim : ξ.im = ν.re / r := by rw [hξ]
     have hξ1 : ξ ∈ Metric.sphere (0 : ℂ) 1 := by
       rw [mem_sphere_zero_iff_norm]
       have h1 : ‖ξ‖ ^ 2 = 1 := by
-        rw [Complex.sq_norm, Complex.normSq_apply, hξre, hξim]
+        rw [norm_sq_eq, hξre, hξim]
         field_simp
         linarith
       have h2 : (‖ξ‖ - 1) * (‖ξ‖ + 1) = 0 := by linear_combination h1

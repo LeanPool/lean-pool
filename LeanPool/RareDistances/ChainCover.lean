@@ -33,9 +33,8 @@ namespace RareDistances.ChainCover
 open scoped Real
 
 open scoped Classical in
-theorem inner_eq (w z : ℂ) : inner ℝ w z = w.re * z.re + w.im * z.im := by
-  rw [Complex.inner, Complex.mul_re, Complex.conj_re, Complex.conj_im]
-  ring
+theorem inner_eq (w z : ℂ) : inner ℝ w z = w.re * z.re + w.im * z.im :=
+  inner_eq_re_im w z
 
 open scoped Classical in
 theorem sqrt3_sq : (√3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
@@ -312,7 +311,7 @@ theorem arc_chain (T : Finset ℂ) {m1 m2 : ℝ} (hm : m1 ^ 2 + m2 ^ 2 = 1) :
   · -- directions
     refine ⟨⟨-m2, m1⟩, ?_, fun i hi => ?_⟩
     · apply eq_one_of_sq (norm_nonneg _)
-      rw [Complex.sq_norm, Complex.normSq_apply]
+      rw [norm_sq_eq]
       linarith
     · have hlt := hmono i (i + 1) (Nat.lt_succ_self i) hi
       have hsq := hkey (x i) (hxS i (Nat.lt_of_succ_lt hi)) (x (i + 1)) (hxS (i + 1) hi)
