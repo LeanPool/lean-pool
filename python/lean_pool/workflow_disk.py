@@ -11,7 +11,9 @@ check fails Workflow Lint when a job skips the cleanup or keeps that archive.
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
+import shlex
+from fnmatch import fnmatchcase
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import yaml
@@ -27,6 +29,9 @@ SAVING_ACTION = "actions/cache/save@"
 # Restores at its step and saves when the job ends.
 COMBINED_ACTION = "actions/cache@"
 PACK_COMMAND = "lean_pool.ci_artifacts pack"
+# `setup-uv` installs here after the cleanup in some jobs and before it in none
+# today; nothing checks that order, so the cleanup may never delete it.
+KEPT_TOOL = PurePosixPath("/opt/hostedtoolcache/uv")
 ARCHIVE_REMOVAL = f"rm -f {ARCHIVE_NAME}"
 
 
@@ -34,6 +39,28 @@ def cleanup_script(root: Path) -> str:
     """Return the shell script the shared free-disk-space action runs."""
     action = yaml.safe_load((root / ACTION_PATH).read_text())
     return action["runs"]["steps"][0]["run"].strip()
+
+
+def cleanup_errors(script: str) -> list[str]:
+    """Report cleanup paths that would delete a tool later steps install.
+
+    Shell quoting is applied first, so a quoted path is judged like a bare one.
+    """
+    words = shlex.split(script.replace("\\\n", " "), comments=True)
+    # Not the root: `df -h /` names it, and no cleanup deletes it.
+    kept = [KEPT_TOOL, *KEPT_TOOL.parents][:-1]
+    errors = []
+    for word in words:
+        if not word.startswith("/"):
+            continue
+        pattern = word.rstrip("/") or "/"
+        inside = PurePosixPath(pattern).is_relative_to(KEPT_TOOL)
+        if inside or any(fnmatchcase(str(path), pattern) for path in kept):
+            errors.append(
+                f"{ACTION_PATH}: the cleanup names {word}, which deletes "
+                f"{KEPT_TOOL}; delete named runtimes in the tool cache instead"
+            )
+    return errors
 
 
 def restores_pool_build(step: dict[str, Any]) -> bool:
@@ -119,7 +146,7 @@ def job_errors(location: str, steps: list[dict[str, Any]], script: str) -> list[
 def workflow_errors(root: Path) -> list[str]:
     """Check every job in every workflow under ``root``."""
     script = cleanup_script(root)
-    errors = []
+    errors = cleanup_errors(script)
     for path in sorted((root / ".github/workflows").glob("*.y*ml")):
         workflow = yaml.safe_load(path.read_text()) or {}
         for name, job in (workflow.get("jobs") or {}).items():

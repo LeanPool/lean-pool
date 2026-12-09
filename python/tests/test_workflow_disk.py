@@ -4,7 +4,12 @@ from pathlib import Path
 
 import yaml
 
-from lean_pool.workflow_disk import ACTION_PATH, cleanup_script, workflow_errors
+from lean_pool.workflow_disk import (
+    ACTION_PATH,
+    cleanup_errors,
+    cleanup_script,
+    workflow_errors,
+)
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 SCRIPT = "sudo rm -rf /usr/share/dotnet /usr/local/lib/android\ndf -h /\n"
@@ -17,13 +22,13 @@ RESTORE = {
 }
 
 
-def write_repository(root: Path, steps: list[dict]) -> Path:
+def write_repository(root: Path, steps: list[dict], script: str = SCRIPT) -> Path:
     """Create a repository with the shared action and one single-job workflow."""
     action = root / ACTION_PATH
     action.parent.mkdir(parents=True)
     action.write_text(
         yaml.safe_dump(
-            {"runs": {"using": "composite", "steps": [{"run": SCRIPT}]}},
+            {"runs": {"using": "composite", "steps": [{"run": script}]}},
         )
     )
     workflows = root / ".github/workflows"
@@ -119,14 +124,46 @@ def test_every_restore_is_checked_not_only_the_first(tmp_path):
     assert len(errors) == 1
 
 
-def test_cleanup_keeps_tools_that_later_steps_install():
-    """`setup-uv` installs under the tool cache, so only named runtimes go."""
-    removed = [word for word in cleanup_script(REPOSITORY).split() if word[0] == "/"]
-    assert "/usr/share/dotnet" in removed
-    tool_cache = "/opt/hostedtoolcache"
-    for path in removed:
-        assert path.rstrip("/*") != tool_cache
-        assert not path.startswith(f"{tool_cache}/uv")
+def cleanup(*paths: str) -> str:
+    """A cleanup script that deletes the given shell words."""
+    return f"sudo rm -rf /usr/share/dotnet {' '.join(paths)}\ndf -h /\n"
+
+
+def test_cleanup_may_delete_named_runtimes_in_the_tool_cache():
+    """Named runtimes beside `uv` are not what later steps install."""
+    script = cleanup("/opt/hostedtoolcache/CodeQL", "/opt/hostedtoolcache/Python")
+    assert cleanup_errors(script) == []
+    assert cleanup_errors(cleanup_script(REPOSITORY)) == []
+
+
+def test_cleanup_that_deletes_the_tool_cache_or_uv_fails():
+    """`setup-uv` installs under the tool cache: the root, a glob and `uv` stay."""
+    for path in (
+        "/opt/hostedtoolcache",
+        "/opt/hostedtoolcache/",
+        "/opt/hostedtoolcache/*",
+        "/opt/hostedtoolcache/u*",
+        "/opt/hostedtoolcache/uv",
+        "/opt/hostedtoolcache/uv/0.13.13",
+        "/opt",
+    ):
+        assert len(cleanup_errors(cleanup(path))) == 1, path
+
+
+def test_quoted_and_continued_cleanup_paths_are_judged_like_bare_ones():
+    """Quoting or a line continuation must not hide a protected path."""
+    assert len(cleanup_errors(cleanup('"/opt/hostedtoolcache"'))) == 1
+    assert len(cleanup_errors(cleanup("'/opt/hostedtoolcache/uv'"))) == 1
+    continued = "sudo rm -rf /usr/share/dotnet \\\n  /opt/hostedtoolcache\ndf -h /\n"
+    assert len(cleanup_errors(continued)) == 1
+
+
+def test_workflow_lint_reports_a_cleanup_that_deletes_the_tool_cache(tmp_path):
+    """The gate runs in Workflow Lint, not only in this test suite."""
+    root = write_repository(tmp_path, [FREE, RESTORE], cleanup("/opt/hostedtoolcache"))
+    errors = workflow_errors(root)
+    assert len(errors) == 1
+    assert "/opt/hostedtoolcache/uv" in errors[0]
 
 
 PACK = {"run": "PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack\n"}
