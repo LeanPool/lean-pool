@@ -81,7 +81,12 @@ noncomputable def sheafHFilteredColimitSuccIotaCocone : Cocone Y' :=
         (sheafHFilteredColimitSuccEta Y').app j ≫
           (sheafHFilteredColimitSuccInjCocone Y').ι.app j
       naturality := fun j j' f ↦ by
-        simp_all }
+        change Y'.map f ≫ (sheafHFilteredColimitSuccEta Y').app j' ≫
+            (sheafHFilteredColimitSuccInjCocone Y').ι.app j' =
+          ((sheafHFilteredColimitSuccEta Y').app j ≫
+            (sheafHFilteredColimitSuccInjCocone Y').ι.app j) ≫ 𝟙 _
+        rw [Category.comp_id, (sheafHFilteredColimitSuccEta Y').naturality_assoc,
+          (sheafHFilteredColimitSuccInjCocone Y').w] }
 
 /-- The induced map from the colimit of the original diagram to the colimit of its injective
 replacement. -/
