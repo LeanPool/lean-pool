@@ -28,11 +28,8 @@ import LeanPool.FixedSunPlanetaryKAM.Provider.Planetary.FixedSunPlanetaryKAM
 /-!
 # Frozen theorem `KAM.Planetary.fixedSunPlanetaryKAM`
 
-Owner-approved on 2026-10-27 (decision D20). This file is frozen: it is hashed in
-`manifest/frozen-anchors.json`; any change needs an owner-approved versioned successor. Only the
-proof body between the markers may change, and only to `by exact
-KAM.Provider.Planetary.fixedSunPlanetaryKAM` when the provider
-`KAM.Provider.Planetary.FixedSunPlanetaryKAM` is complete (sealing).
+Armstrong and Komargodski approved this statement on 2026-10-27 (decision D20).
+Upstream sealed it on 2026-10-29 using `KAM.Provider.Planetary.fixedSunPlanetaryKAM`.
 -/
 
 @[expose] public section

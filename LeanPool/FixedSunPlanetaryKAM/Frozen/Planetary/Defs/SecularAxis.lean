@@ -22,8 +22,7 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Iso.Defs.IsHamiltonianSolutio
 /-!
 # Frozen definition `KAM.Planetary.secularAxis`
 
-Owner-approved on 2026-10-27 (decision D25). This file is frozen: it is hashed in
-`manifest/frozen-anchors.json`; any change needs an owner-approved versioned successor.
+KAM-dev recorded this statement on 2026-10-27 (decision D25).
 -/
 
 @[expose] public noncomputable section

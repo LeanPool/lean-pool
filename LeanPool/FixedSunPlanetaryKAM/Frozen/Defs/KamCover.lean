@@ -17,9 +17,8 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.FrequencyMap
 /-!
 # Frozen definition `KAM.kamCover`
 
-Owner-approved on 2026-10-27 (statement draft v0.2). Source: Pos01 p. 6; ruling Q3. This file is
-frozen: its bytes are hashed in `manifest/frozen-anchors.json`, and any change needs an
-owner-approved versioned successor.
+KAM-dev recorded this statement on 2026-10-27 (statement draft v0.2). KAM-dev cites Pos01 p. 6
+and ruling Q3.
 -/
 
 @[expose] public noncomputable section

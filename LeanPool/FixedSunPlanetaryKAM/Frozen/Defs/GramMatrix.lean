@@ -15,9 +15,8 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.DotC
 /-!
 # Frozen definition `KAM.gramMatrix`
 
-Owner-approved on 2026-10-27 (statement draft v0.2). Source: HL19 (3.4), (3.8). This file is frozen:
-its bytes are hashed in `manifest/frozen-anchors.json`, and any change needs an owner-approved
-versioned successor.
+KAM-dev recorded this statement on 2026-10-27 (statement draft v0.2). KAM-dev cites HL19
+(3.4), (3.8).
 -/
 
 @[expose] public noncomputable section

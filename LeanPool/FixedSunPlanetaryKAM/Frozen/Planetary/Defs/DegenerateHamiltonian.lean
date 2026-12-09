@@ -26,8 +26,7 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Planetary.Defs.Fast
 /-!
 # Frozen definition `KAM.Planetary.degenerateHamiltonian`
 
-Owner-approved on 2026-10-27 (decision D20). This file is frozen: it is hashed in
-`manifest/frozen-anchors.json`; any change needs an owner-approved versioned successor.
+KAM-dev recorded this statement on 2026-10-27 (decision D20).
 -/
 
 @[expose] public noncomputable section

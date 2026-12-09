@@ -14,13 +14,14 @@ public import LeanPool.FixedSunPlanetaryKAM.Planetary.Preparation.FastParams
 /-!
 # Fast averaging (`bpP:p11:avg-fast`, `bpP:p11:sec-C#data`)
 
-The exact CP09 preparation parameters `p11K1, p11Alpha1, p11s1, p11d1, p11eta1` (`ν₁ = 3`), the
-fast data `P11FastData` with its specification `P11FastSpec`, and the exported core theorem
-`avg_fast_of_spec`: for an arbitrary `C : P11SecularData n` with `P11SecularSpec D C` the
-conclusion of `avg_fast` holds. The signed `avg_fast` and `p11FastData` (which select
-`C = p11SecularData D` through `holo_chart`) are one-line wrappers of it. The proof is the
-application of `osc_averaging` (`af-apply`), the divisor bound (`af-o1`), the smallness (S1)
-(`af-o2`, via `e4`) and the bookkeeping of the conclusion (`af-concl`).
+The parameters `p11K1`, `p11Alpha1`, `p11s1`, `p11d1`, and `p11eta1` adapt the first
+averaging step of [Chierchia and Pusateri, §2.3.1](https://arxiv.org/pdf/1206.3475#page=12).
+KAM-dev fixes the averaging order `ν₁` at three and proves a cubic remainder bound.
+The paper uses `ν₁ ≥ 4` in the corresponding construction in equations (19) and (23).
+
+The theorem `avg_fast_of_spec` constructs `P11FastData` satisfying `P11FastSpec` from an
+arbitrary secular package satisfying `P11SecularSpec D C` and its reality condition.
+The wrappers specialize it to `C = p11SecularData D` from `holo_chart`.
 -/
 
 @[expose] public noncomputable section
@@ -28,7 +29,7 @@ open Set MeasureTheory Filter
 open scoped BigOperators Topology ContDiff
 namespace KAM.Planetary
 
-/-- Exact CP09 preparation parameters; nu1 is fixed at 3. -/
+/-- The fast-angle truncation with KAM-dev's averaging order fixed at three. -/
 def p11K1 {n : ℕ} (C : P11SecularData n) (eps : ℝ) : ℝ :=
   6/(Real.pi*C.sigma)*Real.log (1/(eps*C.MF))
 /-- Smallness scale used to choose the first averaging parameters. -/
@@ -410,10 +411,10 @@ theorem avg_fast_of_spec (hC : P11SecularSpec D C) (hh : P11SecularHReal C) :
     hS (p11K1 C eps) rfl
   exact ⟨hS1, fast_spec_at hC hh heps hεM hS1⟩
 
-/-- Source rate for `η₁` (blueprint `p11-cp09-preparation.tex`, line 108, the closing note of
-`bpP:p11:avg-fast`: `η₁(ε) ≤ c ε (log (1/ε))^{2τ₀+1}`, CP09 (25)). Unsigned companion to
-the signed `p11eta1`; it corresponds to the graph node `bpP:p11:avg-fast` (its final clause),
-which `stepP:p11:as-osc` (line 181, `ε² + η₁ √ε`) consumes. -/
+/-- The rate for `p11eta1`, which controls `A.G - p11FastMean C.F` in `P11FastSpec`.
+It has the same logarithmic exponent as the secular frequency shift in equation (25) of
+[Chierchia and Pusateri](https://arxiv.org/pdf/1206.3475#page=13).
+The bound here follows from the divisor and domain width estimates for the fast averaging. -/
 theorem p11eta1_source_rate (hC : P11SecularSpec D C) :
     ∃ c eps1 : ℝ, 0 < eps1 ∧ ∀ eps : ℝ, 0 < eps → eps ≤ eps1 →
       p11eta1 C eps ≤ c * eps * Real.log (1 / eps) ^ (2 * C.tau + 1) := by

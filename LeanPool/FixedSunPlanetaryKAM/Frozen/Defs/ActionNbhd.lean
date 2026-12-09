@@ -12,9 +12,7 @@ public import Mathlib.Analysis.Complex.Basic
 /-!
 # Frozen definition `KAM.actionNbhd`
 
-Owner-approved on 2026-10-27 (statement draft v0.2). Source: ruling Q5. This file is frozen: its
-bytes are hashed in `manifest/frozen-anchors.json`, and any change needs an owner-approved versioned
-successor.
+KAM-dev recorded this statement on 2026-10-27 (statement draft v0.2). KAM-dev cites ruling Q5.
 -/
 
 @[expose] public noncomputable section

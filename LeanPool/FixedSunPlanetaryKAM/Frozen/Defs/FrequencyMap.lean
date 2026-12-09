@@ -13,9 +13,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 /-!
 # Frozen definition `KAM.frequencyMap`
 
-Owner-approved on 2026-10-27 (statement draft v0.2). Source: Pos01 p. 6; ruling Q5. This file is
-frozen: its bytes are hashed in `manifest/frozen-anchors.json`, and any change needs an
-owner-approved versioned successor.
+KAM-dev recorded this statement on 2026-10-27 (statement draft v0.2). KAM-dev cites Pos01 p. 6
+and ruling Q5.
 -/
 
 @[expose] public noncomputable section

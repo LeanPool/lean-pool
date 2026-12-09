@@ -16,8 +16,10 @@ source:
   url: https://github.com/scottnarmstrong/KAM-dev/tree/b6af80d73f92877f6320683c2a85987b5d765b6b
   github_repo: scottnarmstrong/KAM-dev
   commit: b6af80d73f92877f6320683c2a85987b5d765b6b
-  announcement_date: '2026-10-29T04:41:53Z'
-  announcement_url: https://github.com/scottnarmstrong/KAM-dev/commit/f77a81f379ab684a8383d4cf8995cd4636382f9b
+  announcement_date: '2026-10-27T14:28:51Z'
+  announcement_url: https://x.com/scottnarmstrong/status/2115088341947597156
+  completion_date: '2026-10-29T04:35:25Z'
+  completion_url: https://github.com/scottnarmstrong/KAM-dev/commit/6d363d848e060f920ddf4b6bc67428168ef1a8bd
   statement_url: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Planetary/Theorems/FixedSunPlanetaryKAM.lean
   provenance_url: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/README.md
 license: Apache-2.0
@@ -33,8 +35,9 @@ main_results:
 - declaration: KAM.Planetary.fixedSunPlanetaryKAM
   source_ref: Armstrong and Komargodski, KAM-dev, frozen statement P-FIXED and its provider.
   informal: >-
-    For any positive masses and strictly ordered circular radii in the planar
-    fixed-Sun Newtonian system, any positive tube tolerance admits a positive
+    For two or more planets in the planar fixed-Sun Newtonian system with
+    a positive gravitational constant, positive masses, and strictly ordered
+    positive circular radii, any positive tube tolerance admits a positive
     perturbation threshold and uniform pair-distance bounds. Each positive
     coupling below the threshold gives a positive finite measure set in the
     tube covered by invariant Lagrangian tori with Diophantine frequencies,

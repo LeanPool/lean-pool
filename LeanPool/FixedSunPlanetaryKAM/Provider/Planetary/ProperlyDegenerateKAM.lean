@@ -12,10 +12,8 @@ public import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.Main
 /-!
 # Provider for the frozen theorem `KAM.Planetary.properlyDegenerateKAM`
 
-The proof of `KAM.Planetary.properlyDegenerateKAM` is assembled here as
-`KAM.Provider.Planetary.properlyDegenerateKAM`, from graph predecessors and approved external inputs
-only. While the frozen anchor is `DRAFT_SORRY`, this module is quarantined: no module other than the
-anchor may import it.
+This module assembles the proof of `KAM.Planetary.properlyDegenerateKAM` from the
+normal-form construction and the measure estimate in `Planetary.PGAssembly.Main`.
 -/
 
 @[expose] public section

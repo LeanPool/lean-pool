@@ -16,9 +16,8 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.HamiltonianVectorField
 /-!
 # Frozen definition `KAM.IsInvariantLagrangianTorus`
 
-Owner-approved on 2026-10-27 (statement draft v0.2). Source: ruling Q3; HL19 (2.1), (2.3), Rem.
-2.2–2.3. This file is frozen: its bytes are hashed in `manifest/frozen-anchors.json`, and any change
-needs an owner-approved versioned successor.
+KAM-dev recorded this statement on 2026-10-27 (statement draft v0.2). KAM-dev cites ruling Q3
+and HL19 (2.1), (2.3), Rem. 2.2–2.3.
 -/
 
 @[expose] public noncomputable section

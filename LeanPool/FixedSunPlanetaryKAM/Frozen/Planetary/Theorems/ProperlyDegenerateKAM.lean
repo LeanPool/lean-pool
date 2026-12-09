@@ -34,11 +34,8 @@ import LeanPool.FixedSunPlanetaryKAM.Provider.Planetary.ProperlyDegenerateKAM
 /-!
 # Frozen theorem `KAM.Planetary.properlyDegenerateKAM`
 
-Owner-approved on 2026-10-27 (decision D20). This file is frozen: it is hashed in
-`manifest/frozen-anchors.json`; any change needs an owner-approved versioned successor. Only the
-proof body between the markers may change, and only to `by exact
-KAM.Provider.Planetary.properlyDegenerateKAM` when the provider
-`KAM.Provider.Planetary.ProperlyDegenerateKAM` is complete (sealing).
+Armstrong and Komargodski approved this statement on 2026-10-27 (decision D20).
+The proof uses the assembled `KAM.Provider.Planetary.properlyDegenerateKAM`.
 -/
 
 @[expose] public section
@@ -48,9 +45,9 @@ open scoped BigOperators
 
 namespace KAM.Planetary
 
-/-- P-G v0.2: corrected specialization of CP11 Theorem 11.1 / CP10 Theorem 1.3.
-Audit P1-P3: oscillator discs, a fast diffeomorphism near closure V, and a boundary collar.
-These corrected hypotheses and joint analyticity await owner approval; see statement.md.
+/-- P-G v0.2 specializes Chierchia and Pinzari's Theorem 11.1 (2011) and Theorem 1.3 (2010).
+It uses oscillator discs, a fast diffeomorphism on a neighborhood of `closure V`, a boundary
+collar, a symmetric secular torsion matrix, and joint analyticity in the perturbation parameter.
 All geometric and analytic data precede the two small parameters. -/
 theorem properlyDegenerateKAM {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
     (V : Set (Fin a → ℝ)) (hV : IsOpen V) (hVc : IsConnected V)
