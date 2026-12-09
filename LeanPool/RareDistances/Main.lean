@@ -150,8 +150,7 @@ theorem card_corePairs_le {A : Finset ℂ} {I J : ℕ} (hI : 2 ≤ I) {d : ℝ}
         8 * J * #Dp := by
       calc ∑ v ∈ U.filter (fun v => ¬ coreDeg A d v ≤ 36), coreDeg A d v
           ≤ #(U.filter fun v => ¬ coreDeg A d v ≤ 36) • (8 * J) :=
-            sum_le_card_nsmul _ _ _ fun v hv =>
-              (coreDeg_lt A hd (mem_filter.1 (mem_filter.1 hv).1).1).le
+            sum_le_card_nsmul _ _ _ fun _ _ => (coreDeg_lt A hd).le
         _ ≤ 8 * J * #Dp := by
             rw [smul_eq_mul, mul_comm]
             refine Nat.mul_le_mul_left _ (card_le_card fun v hv => ?_)

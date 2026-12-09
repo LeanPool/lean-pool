@@ -341,7 +341,7 @@ end Polygon
 open scoped Classical in
 /-- **Morić–Pritchard, Fact 3.3.** -/
 theorem moricPritchard : MoricPritchard := by
-  intro N v hv a b c d i j hab hbc hcd _ _ hi hj
+  intro N v hv a b c d i j hab hbc hcd hi hj
   exact moric_aux hv (i + j) a b c d i j le_rfl hab hbc hcd hi hj
 
 end RareDistances.MoricAux

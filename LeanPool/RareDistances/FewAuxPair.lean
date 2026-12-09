@@ -63,7 +63,7 @@ theorem occ_no_cross {A : Finset ℂ} {J : ℕ} (hJ : 1 ≤ J) {t t' : ℂ}
   obtain ⟨heXY', hed'⟩ := mem_filter.1 he'
   obtain ⟨hx, hy⟩ := mem_product.1 heXY
   obtain ⟨hx', hy'⟩ := mem_product.1 heXY'
-  exact no_cross_pair hJ ht ht' hXA hYA hX hY hsep hx hx' hy hy' hed hed'
+  exact no_cross_pair ht ht' hXA hYA hX hY hsep hx hx' hy hy' hed hed'
     (block_gap (d := 2 * J) (by omega) h1) (block_gap (d := 2 * J) (by omega) h2)
 
 /-! ### `K_{3,5}` configurations in a cell -/

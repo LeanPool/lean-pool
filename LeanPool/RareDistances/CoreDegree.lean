@@ -130,10 +130,10 @@ private theorem neg_of_mul_pos' {x y : ℝ} (h : 0 < x * y) (hy : ¬ 0 < y) : x 
   linarith [mul_nonneg hx (neg_nonneg.2 (not_lt.1 hy))]
 
 open scoped Classical in
-/-- **Lemma 4.1(b), first part.** For a top-`j` length `d`, the 2-core of the
-distance-`d` graph has maximum degree less than `8 j` (in fact at most `8 j - 6`). -/
-theorem coreDeg_lt (A : Finset ℂ) {j : ℕ} {d : ℝ} (hd : d ∈ topSet A j) {v : ℂ}
-    (_hv : v ∈ core A d) : coreDeg A d v < 8 * j := by
+/-- **Lemma 4.1(b), first part.** For a top-`j` length `d`, every point has fewer than
+`8 j` neighbors in the 2-core of the distance-`d` graph. -/
+theorem coreDeg_lt (A : Finset ℂ) {j : ℕ} {d : ℝ} (hd : d ∈ topSet A j) {v : ℂ} :
+    coreDeg A d v < 8 * j := by
   have hdA : d ∈ distSet A := topSet_subset A j hd
   have hd0 : 0 < d := pos_of_mem_distSet hdA
   have hrank : rank A d < j := (mem_topSet.1 hd).2

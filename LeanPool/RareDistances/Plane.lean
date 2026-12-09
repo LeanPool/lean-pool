@@ -116,7 +116,7 @@ If `a ≤ b < c ≤ d` are vertices of a convex polygon in cyclic order, `|bc|` 
 `i + j - 3` vertices lie strictly between `a` and `b`, or strictly between `c` and `d`. -/
 def MoricPritchard : Prop :=
   ∀ (N : ℕ) (v : Fin N → ℂ), IsConvexPolygon v → ∀ (a b c d : Fin N) (i j : ℕ),
-    a ≤ b → b < c → c ≤ d → 1 ≤ i → 1 ≤ j →
+    a ≤ b → b < c → c ≤ d →
     rank (univ.image v) (dist (v b) (v c)) < i →
     rank (univ.image v) (dist (v a) (v d)) < j →
     (b : ℕ) - a ≤ i + j - 2 ∨ (d : ℕ) - c ≤ i + j - 2

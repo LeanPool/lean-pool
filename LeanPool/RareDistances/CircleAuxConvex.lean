@@ -104,16 +104,13 @@ theorem cos_mem_Ioo {x : ℝ} (h0 : 0 < x) (hπ : x < π) : -1 < cos x ∧ cos x
     rwa [cos_zero] at this
 
 /-- The key inequality on products of sines. -/
-theorem sin_mul_lt {B C x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx₁' : x₁ < π) (hx₂ : 0 < x₂)
-    (hx₂' : x₂ < π) (h12 : x₁ < x₂)
+theorem sin_mul_lt {B C x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx₂' : x₂ < π) (h12 : x₁ < x₂)
     (h1 : -1 < C + B * cos x₁) (h1' : C + B * cos x₁ < 1)
     (h2 : -1 < C + B * cos x₂) (h2' : C + B * cos x₂ < 1)
     (hM : 0 < Mpol B C (cos x₁) (cos x₂)) :
     sin x₁ * sin (F B C x₂) < sin x₂ * sin (F B C x₁) := by
-  have hs1 := sin_pos_of_pos_of_lt_pi hx₁ hx₁'
-  have hs2 := sin_pos_of_pos_of_lt_pi hx₂ hx₂'
+  have hs2 := sin_pos_of_pos_of_lt_pi (hx₁.trans h12) hx₂'
   have hS1 := sin_F_pos h1 h1'
-  have hS2 := sin_F_pos h2 h2'
   have hcos : cos x₂ < cos x₁ := cos_lt_cos_of_nonneg_of_le_pi hx₁.le hx₂'.le h12
   apply lt_of_pow_lt_pow_left₀ 2 (mul_pos hs2 hS1).le
   rw [mul_pow, mul_pow, sin_F_sq h1 h1', sin_F_sq h2 h2', sin_sq x₁, sin_sq x₂]
@@ -122,15 +119,12 @@ theorem sin_mul_lt {B C x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx₁' : x₁ < π)
     mul_neg_of_neg_of_pos (by linarith) hM
   linarith
 
-theorem sin_mul_gt {B C x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx₁' : x₁ < π) (hx₂ : 0 < x₂)
-    (hx₂' : x₂ < π) (h12 : x₁ < x₂)
+theorem sin_mul_gt {B C x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx₂' : x₂ < π) (h12 : x₁ < x₂)
     (h1 : -1 < C + B * cos x₁) (h1' : C + B * cos x₁ < 1)
     (h2 : -1 < C + B * cos x₂) (h2' : C + B * cos x₂ < 1)
     (hM : Mpol B C (cos x₁) (cos x₂) < 0) :
     sin x₂ * sin (F B C x₁) < sin x₁ * sin (F B C x₂) := by
-  have hs1 := sin_pos_of_pos_of_lt_pi hx₁ hx₁'
-  have hs2 := sin_pos_of_pos_of_lt_pi hx₂ hx₂'
-  have hS1 := sin_F_pos h1 h1'
+  have hs1 := sin_pos_of_pos_of_lt_pi hx₁ (h12.trans hx₂')
   have hS2 := sin_F_pos h2 h2'
   have hcos : cos x₂ < cos x₁ := cos_lt_cos_of_nonneg_of_le_pi hx₁.le hx₂'.le h12
   apply lt_of_pow_lt_pow_left₀ 2 (mul_pos hs1 hS2).le
@@ -140,25 +134,25 @@ theorem sin_mul_gt {B C x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx₁' : x₁ < π)
     mul_pos_of_neg_of_neg (by linarith) hM
   linarith
 
-theorem deriv_F_lt {B C x₁ x₂ : ℝ} (hB : 0 < B) (hx₁ : 0 < x₁) (hx₁' : x₁ < π) (hx₂ : 0 < x₂)
-    (hx₂' : x₂ < π) (h12 : x₁ < x₂)
+theorem deriv_F_lt {B C x₁ x₂ : ℝ} (hB : 0 < B) (hx₁ : 0 < x₁) (hx₂' : x₂ < π)
+    (h12 : x₁ < x₂)
     (h1 : -1 < C + B * cos x₁) (h1' : C + B * cos x₁ < 1)
     (h2 : -1 < C + B * cos x₂) (h2' : C + B * cos x₂ < 1)
     (hM : 0 < Mpol B C (cos x₁) (cos x₂)) :
     deriv (F B C) x₁ < deriv (F B C) x₂ := by
   rw [deriv_F h1 h1', deriv_F h2 h2', div_lt_div_iff₀ (sin_F_pos h1 h1') (sin_F_pos h2 h2')]
-  have := sin_mul_lt hx₁ hx₁' hx₂ hx₂' h12 h1 h1' h2 h2' hM
+  have := sin_mul_lt hx₁ hx₂' h12 h1 h1' h2 h2' hM
   have := mul_lt_mul_of_pos_left this hB
   linarith
 
-theorem deriv_F_gt {B C x₁ x₂ : ℝ} (hB : 0 < B) (hx₁ : 0 < x₁) (hx₁' : x₁ < π) (hx₂ : 0 < x₂)
-    (hx₂' : x₂ < π) (h12 : x₁ < x₂)
+theorem deriv_F_gt {B C x₁ x₂ : ℝ} (hB : 0 < B) (hx₁ : 0 < x₁) (hx₂' : x₂ < π)
+    (h12 : x₁ < x₂)
     (h1 : -1 < C + B * cos x₁) (h1' : C + B * cos x₁ < 1)
     (h2 : -1 < C + B * cos x₂) (h2' : C + B * cos x₂ < 1)
     (hM : Mpol B C (cos x₁) (cos x₂) < 0) :
     deriv (F B C) x₂ < deriv (F B C) x₁ := by
   rw [deriv_F h1 h1', deriv_F h2 h2', div_lt_div_iff₀ (sin_F_pos h2 h2') (sin_F_pos h1 h1')]
-  have := sin_mul_gt hx₁ hx₁' hx₂ hx₂' h12 h1 h1' h2 h2' hM
+  have := sin_mul_gt hx₁ hx₂' h12 h1 h1' h2 h2' hM
   have := mul_lt_mul_of_pos_left this hB
   linarith
 
@@ -191,7 +185,7 @@ theorem strictConvexOn_F {B C lo hi : ℝ} (hB : 0 < B)
   intro x₁ hx₁ x₂ hx₂ h12
   obtain ⟨hx0, hxπ, hx1, hx2, hx3, hx4⟩ := interior_subset hx₁
   obtain ⟨hy0, hyπ, hy1, hy2, hy3, hy4⟩ := interior_subset hx₂
-  exact deriv_F_lt hB hx0 hxπ hy0 hyπ h12 hx1 hx2 hy1 hy2
+  exact deriv_F_lt hB hx0 hyπ h12 hx1 hx2 hy1 hy2
     (hM _ _ (cos_mem_Ioo hx0 hxπ).1 (cos_mem_Ioo hx0 hxπ).2 (cos_mem_Ioo hy0 hyπ).1
       (cos_mem_Ioo hy0 hyπ).2 hx3 hx4 hy3 hy4)
 
@@ -204,7 +198,7 @@ theorem strictConcaveOn_F {B C lo hi : ℝ} (hB : 0 < B)
   intro x₁ hx₁ x₂ hx₂ h12
   obtain ⟨hx0, hxπ, hx1, hx2, hx3, hx4⟩ := interior_subset hx₁
   obtain ⟨hy0, hyπ, hy1, hy2, hy3, hy4⟩ := interior_subset hx₂
-  exact deriv_F_gt hB hx0 hxπ hy0 hyπ h12 hx1 hx2 hy1 hy2
+  exact deriv_F_gt hB hx0 hyπ h12 hx1 hx2 hy1 hy2
     (hM _ _ (cos_mem_Ioo hx0 hxπ).1 (cos_mem_Ioo hx0 hxπ).2 (cos_mem_Ioo hy0 hyπ).1
       (cos_mem_Ioo hy0 hyπ).2 hx3 hx4 hy3 hy4)
 

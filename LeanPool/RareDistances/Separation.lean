@@ -17,8 +17,7 @@ within a small angle of the direction opposite to `p`. Writing `A_z = -⟨z - o,
 and `B_z = (z - o) × (p - o)`, this is `|B_z| ≤ |sin θ| · A_z`; together with
 `|x - p| = |y - p|` it gives `|x - y| ≲ 2 |sin θ| · A_x / |p - o| ≲ 2 |g x - x|`.
 
-The hypothesis `∠ x p y ≤ 2π/3` is not needed for this argument; it is kept
-in the statement of `separation` and dropped in `separation'`.
+The angle bound `∠ x p y ≤ 2π/3` and distinctness in the original statement are unnecessary.
 -/
 
 @[expose] public section
@@ -301,12 +300,11 @@ theorem separation' {p x y a b : ℂ} {r θ : ℝ} (hx : dist x p = r) (hy : dis
     rw [h04]
     exact key
 
-/-- **Lemma 4.3.** Let `x`, `y` be distinct points at distance `r` from `p` with
-`∠ x p y ≤ 2π/3`, and let `g : z ↦ a * z + b` be a non-trivial translation, or a rotation
-by an angle `θ` with `0 < |θ| ≤ 0.01`. If `|x - g p|`, `|g x - p|`, `|y - g p|` and
-`|g y - p|` are all less than `r`, then `|g x - x| ≥ 0.4 |x - y|`. -/
+/-- **Lemma 4.3.** Let `x` and `y` be at distance `r` from `p`, and let `g : z ↦ a * z + b`
+be a non-trivial translation or a rotation by an angle `θ` with `0 < |θ| ≤ 0.01`. If
+`|x - g p|`, `|g x - p|`, `|y - g p|` and `|g y - p|` are all less than `r`, then
+`|g x - x| ≥ 0.4 |x - y|`. -/
 theorem separation {p x y a b : ℂ} {r θ : ℝ} (hx : dist x p = r) (hy : dist y p = r)
-    (_hxy : x ≠ y) (_hangle : -(r ^ 2) / 2 ≤ inner ℝ (x - p) (y - p))
     (ha : a = Complex.exp (θ * Complex.I)) (hθ : |θ| ≤ 0.01) (hg : a ≠ 1 ∨ b ≠ 0)
     (h1 : dist x (a * p + b) < r) (h2 : dist (a * x + b) p < r)
     (h3 : dist y (a * p + b) < r) (h4 : dist (a * y + b) p < r) :

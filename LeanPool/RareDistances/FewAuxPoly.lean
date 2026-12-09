@@ -52,7 +52,7 @@ theorem real_cross_pos {a b c d : ℝ} (ha : 0 < a) (hb : |b| ≤ 1 / 10 * a)
 
 open scoped Classical in
 /-- The fact of Morić and Pritchard for a polygon listed as two sequences. -/
-theorem mp_idx {A : Finset ℂ} {J : ℕ} (hJ : 1 ≤ J) (m m' : ℕ) (eX eY : ℕ → ℂ)
+theorem mp_idx {A : Finset ℂ} {J : ℕ} (m m' : ℕ) (eX eY : ℕ → ℂ)
     (hXA : ∀ k < m, eX k ∈ A) (hYA : ∀ k < m', eY k ∈ A)
     (hXXX : ∀ i j k, i < j → j < k → k < m → 0 < cross (eX j - eX i) (eX k - eX i))
     (hXXY : ∀ i j k, i < j → j < m → k < m' → 0 < cross (eX j - eX i) (eY k - eX i))
@@ -110,7 +110,7 @@ theorem mp_idx {A : Finset ℂ} {J : ℕ} (hJ : 1 ≤ J) (m m' : ℕ) (eX eY : �
     exact lt_of_le_of_lt (rank_mono hsub _) (mem_topSet.1 h1).2
   have key := MoricAux.moricPritchard (m + m') v hpoly ⟨a, ha⟩ ⟨b, hb'⟩
     ⟨m + c, hc'⟩ ⟨m + d, hd'⟩ J J
-    (Fin.mk_le_mk.2 (by omega)) (Fin.mk_lt_mk.2 (by omega)) (Fin.mk_le_mk.2 (by omega)) hJ hJ
+    (Fin.mk_le_mk.2 (by omega)) (Fin.mk_lt_mk.2 (by omega)) (Fin.mk_le_mk.2 (by omega))
     r1 r2
   simp only at key
   omega
@@ -118,7 +118,7 @@ theorem mp_idx {A : Finset ℂ} {J : ℕ} (hJ : 1 ≤ J) (m m' : ℕ) (eX eY : �
 open scoped Classical in
 /-- **Steps 2 and 3.** Two top-`J` edges between arcs facing each other cannot be nested
 with `2 J - 1` places between their ends on both arcs. -/
-theorem no_cross_pair {A : Finset ℂ} {J : ℕ} (hJ : 1 ≤ J) {t t' : ℂ}
+theorem no_cross_pair {A : Finset ℂ} {J : ℕ} {t t' : ℂ}
     (ht : ‖t‖ = 1) (ht' : ‖t'‖ = 1) {X Y : Finset ℂ} (hXA : X ⊆ A) (hYA : Y ⊆ A)
     (hX : IsArc t X) (hY : IsArc t' Y) (hsep : Sep t t' X Y) {x x' y y' : ℂ} (hx : x ∈ X)
     (hx' : x' ∈ X) (hy : y ∈ Y) (hy' : y' ∈ Y) (h1 : dist x y ∈ topSet A J)
@@ -155,7 +155,7 @@ theorem no_cross_pair {A : Finset ℂ} {J : ℕ} (hJ : 1 ≤ J) {t t' : ℂ}
     pos_injOn hinjX (heX _ (pos_lt_card hz)).1 hz (heX _ (pos_lt_card hz)).2
   have eqY : ∀ z ∈ Y, eY (pos Y (U t') z) = z := fun z hz =>
     pos_injOn hinjY (heY _ (pos_lt_card hz)).1 hz (heY _ (pos_lt_card hz)).2
-  refine mp_idx hJ #X #Y eX eY (fun k hk => hXA (heX k hk).1) (fun k hk => hYA (heY k hk).1)
+  refine mp_idx #X #Y eX eY (fun k hk => hXA (heX k hk).1) (fun k hk => hYA (heY k hk).1)
     ?_ ?_ ?_ ?_ hxx (pos_lt_card hx') hyy (pos_lt_card hy) ?_ ?_
   · intro i j k hij hjk hk
     rw [cross_UV ht]

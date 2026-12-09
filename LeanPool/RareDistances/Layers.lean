@@ -196,7 +196,7 @@ theorem card_pairsAt_le (A : Finset ℂ) {j : ℕ} {d : ℝ} (hd : d ∈ topSet 
   have h1 := card_pairsAt_add_le A d A (Subset.refl _)
   have h2 : #(pairsAt (core A d) d) ≤ #(core A d) * (8 * j) := by
     rw [card_pairsAt_eq_sum hd0, ← smul_eq_mul]
-    exact sum_le_card_nsmul _ _ _ fun v hv => (coreDeg_lt A hd hv).le
+    exact sum_le_card_nsmul _ _ _ fun _ _ => (coreDeg_lt A hd).le
   have h3 : #(core A d) * (8 * j) ≤ #A * (8 * j) :=
     Nat.mul_le_mul_right _ (card_le_card (core_subset A d))
   have h4 : 2 * ((4 * j + 1) * #A) = #A * (8 * j) + 2 * #A := by ring
