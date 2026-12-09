@@ -55,11 +55,63 @@ theorem generator_symmetric : generator.IsSymm := by
   intro i _
   ring
 
+private theorem helmert_ground (v : Fin 6) : helmert v 0 = 1 := by
+  fin_cases v <;> rfl
+
+private theorem helmert_column_sum (i : Fin 6) :
+    (∑ v, helmert v i) = if i = 0 then 6 else 0 := by
+  fin_cases i <;> norm_num [helmert, Fin.sum_univ_succ]
+
 theorem generator_row_sum (v : Fin 6) : (∑ u, generator v u) = -1 := by
-  fin_cases v <;> norm_num [generator, literalRates, helmert, gramWeight, Fin.sum_univ_succ]
+  calc
+    (∑ u, generator v u) =
+        -(∑ i, ∑ u, literalRates i * helmert v i * helmert u i / gramWeight i) := by
+      simp only [generator, ← Finset.sum_neg_distrib]
+      rw [Finset.sum_comm]
+    _ = -(∑ i, literalRates i * helmert v i / gramWeight i * (∑ u, helmert u i)) := by
+      apply congrArg Neg.neg
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun u _ => mul_div_right_comm _ _ _
+    _ = -1 := by
+      simp only [helmert_column_sum, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+        ite_true, helmert_ground]
+      norm_num [literalRates, gramWeight]
+
+private theorem helmert_above_diagonal (v i : Fin 6) (h : v < i) : helmert v i = 1 := by
+  fin_cases v <;> fin_cases i <;> first | contradiction | rfl
+
+private theorem helmert_below_diagonal (v i : Fin 6) (hi : i ≠ 0) (h : i < v) :
+    helmert v i = 0 := by
+  fin_cases v <;> fin_cases i <;> first | contradiction | rfl
+
+-- In an off-diagonal entry the later row annihilates the earlier non-ground
+-- columns. Across the remaining columns the earlier row agrees with row zero.
+private theorem generator_of_lt {v u : Fin 6} (h : v < u) : generator v u = generator 0 u := by
+  unfold generator
+  apply congrArg Neg.neg
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : i = 0
+  · subst i
+    rw [helmert_ground v, helmert_ground 0]
+  by_cases hiu : i < u
+  · simp only [helmert_below_diagonal u i hi hiu, mul_zero]
+  have hvi : v < i := h.trans_le (le_of_not_gt hiu)
+  rw [helmert_above_diagonal v i hvi, helmert_above_diagonal 0 i ((Fin.zero_le v).trans_lt hvi)]
+
 theorem generator_offdiagonal_lower (v u : Fin 6) (h : v ≠ u) : 51 / 20 ≤ generator v u := by
-  fin_cases v <;> fin_cases u <;> norm_num [generator, literalRates, helmert, gramWeight,
-    Fin.sum_univ_succ] at *
+  have firstRow (u : Fin 6) (hu : 0 < u) : 51 / 20 ≤ generator 0 u := by
+    fin_cases u
+    · exact (lt_irrefl 0 hu).elim
+    all_goals norm_num [generator, literalRates, helmert, gramWeight, Fin.sum_univ_succ]
+  rcases lt_or_gt_of_ne h with hvu | huv
+  · rw [generator_of_lt hvu]
+    exact firstRow u ((Fin.zero_le v).trans_lt hvu)
+  · rw [generator_symmetric.apply u v, generator_of_lt huv]
+    exact firstRow v ((Fin.zero_le u).trans_lt huv)
+
 theorem generator_minimum_attained : generator 0 1 = 51 / 20 := by
   norm_num [generator, literalRates, helmert, gramWeight, Fin.sum_univ_succ]
 
