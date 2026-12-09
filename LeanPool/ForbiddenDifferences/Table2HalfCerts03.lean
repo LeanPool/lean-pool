@@ -613,7 +613,7 @@ private theorem ok_Table2Half_c21 :
     checkPm1HalfCert 244
       0x6152e045948a1134086d685314a0294006d0050000144168025200b411400 10
       t_Table2Half_c21 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_21`. -/
 theorem Table2Half_244_chunk_21 :
@@ -641,7 +641,7 @@ private theorem ok_Table2Half_c22 :
     checkPm1HalfCert 244
       0x592080410082400004920120820404404000201000001800a10408002000 9
       t_Table2Half_c22 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_22`. -/
 theorem Table2Half_244_chunk_22 :
@@ -676,7 +676,7 @@ private theorem ok_Table2Half_c23 :
     checkPm1HalfCert 244
       0x180880608800520004800000002400400000401081052802450400482010 9
       t_Table2Half_c23 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_23`. -/
 theorem Table2Half_244_chunk_23 :
@@ -704,7 +704,7 @@ private theorem ok_Table2Half_c24 :
     checkPm1HalfCert 244
       0x1208060c082104000900021000000404000401080013002650400483010 9
       t_Table2Half_c24 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_24`. -/
 theorem Table2Half_244_chunk_24 :
@@ -752,7 +752,7 @@ private theorem ok_Table2Half_c25 :
     checkPm1HalfCert 244
       0x492080004820124004d201a0022000004000009000052802c40000001000 9
       t_Table2Half_c25 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_25`. -/
 theorem Table2Half_244_chunk_25 :
@@ -780,7 +780,7 @@ private theorem ok_Table2Half_c26 :
     checkPm1HalfCert 244
       0x410200001c000000000420000022400400040408081012202e50408483010 9
       t_Table2Half_c26 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_26`. -/
 theorem Table2Half_244_chunk_26 :

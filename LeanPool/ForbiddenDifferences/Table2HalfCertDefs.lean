@@ -273,4 +273,23 @@ theorem checkNatCert_of_checkPm1HalfCert {N cand bound : Nat} {cert : NatCert}
     checkNatCert N pm1HalfDiffs250 pm1HalfMask250 cand bound cert = true := by
   rwa [← checkPm1HalfCert_eq_checkNatCert]
 
+/-- The bits at positions `255 - d` for offsets `d` in `pm1HalfDiffs250`.
+Evaluating the reflected mask once avoids traversing the offsets at every branch. -/
+@[expose] def pm1HalfReflectedMask : Nat :=
+  0x76d32d265948b6814c325261b0416984932c205a04869125228861948b411440
+
+/-- Replays a halved shifted-prime certificate with the two fixed offset masks. -/
+theorem checkPm1HalfCert_of_checkNatCertWithMasks {N cand bound : Nat} {cert : NatCert}
+    (h : checkNatCertWithMasks 255 pm1HalfMask250 pm1HalfReflectedMask N pm1HalfMask250
+      cand bound cert = true) :
+    checkPm1HalfCert N cand bound cert = true := by
+  have forward : packOffsets id pm1HalfDiffs250 = pm1HalfMask250 := by decide
+  have reflected : packOffsets (255 - ·) pm1HalfDiffs250 = pm1HalfReflectedMask := by decide
+  have within : pm1HalfDiffs250.all (fun d ↦ decide (d ≤ 255)) = true := by decide
+  have offsets (d : Nat) (hd : d ∈ pm1HalfDiffs250) : d ≤ 255 :=
+    of_decide_eq_true (List.all_eq_true.mp within d hd)
+  rw [checkPm1HalfCert_eq_checkNatCert,
+    ← checkNatCertWithMasks_eq forward reflected offsets]
+  exact h
+
 end ForbiddenDifferences

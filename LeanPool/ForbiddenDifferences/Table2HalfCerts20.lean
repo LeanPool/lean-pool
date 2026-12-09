@@ -536,7 +536,7 @@ private theorem ok_Table2Half_c88 :
     checkPm1HalfCert 244
       0x41808c63948301240849a00090812502031407891818d1a02a4041b401090 10
       t_Table2Half_c88 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_88`. -/
 theorem Table2Half_244_chunk_88 :
@@ -836,7 +836,7 @@ private theorem ok_Table2Half_c89 :
     checkPm1HalfCert 244
       0x418088400028901120a1085690812506079606190810d5a12a50489011410 10
       t_Table2Half_c89 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_89`. -/
 theorem Table2Half_244_chunk_89 :
@@ -1174,7 +1174,7 @@ private theorem ok_Table2Half_c90 :
     checkPm1HalfCert 244
       0x2382492414e9001608a0b2400021004214962109123895a10856508421080 10
       t_Table2Half_c90 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_244_chunk_90`. -/
 theorem Table2Half_244_chunk_90 :
