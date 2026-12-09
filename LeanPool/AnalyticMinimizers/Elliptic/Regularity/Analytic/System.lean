@@ -59,10 +59,11 @@ of a solution of an Euler–Lagrange equation is
 ## What stays open
 
 Systems whose principal part couples the components, and equations with a source term outside
-the divergence, are not covered. Regularity up to the boundary is not treated. The library
-applies the theorem to gradients and to harmonic families, with zero forcing, and to an
-exponential family with a forcing that is linear in the solution
-(`PDE.Examples.AnalyticSystem.analyticOnNhd_exponentialFamily`).
+the divergence, are not covered. Regularity up to the boundary is not treated.
+The gradient-density argument applies the system estimate to gradients of scalar solutions.
+The upstream PDEAtlas examples apply the theorem to harmonic families with zero forcing
+and to an exponential family with forcing linear in the solution.
+[Analytic-system examples](https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Examples/Elliptic/AnalyticSystem.lean)
 
 ## References
 

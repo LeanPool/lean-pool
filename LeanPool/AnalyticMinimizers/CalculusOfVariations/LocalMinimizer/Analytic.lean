@@ -56,10 +56,11 @@ So the Taylor series of `v` converges to `v` near each point of `Ω`.
   `exists_smooth_minimizer_prescribed_boundary` with the analytic conclusion. Together with
   `isLocalMinimizerOn_affine_of_quadratic_bounds` it shows that the hypotheses on `u` hold for
   many functions, for every density of the class.
-* `PDE.Examples.CalculusOfVariations.exists_analytic_density` gives a density of the class
-  whose Hessian is not constant, in every positive dimension.
-  `PDE.Examples.CalculusOfVariations.exists_analytic_of_isLocalMinimizerOn_cosineDensity` is
-  the theorem for the family of densities it belongs to.
+
+The upstream PDEAtlas examples include a density with nonconstant Hessian in every positive
+dimension and a specialization of the theorem to the cosine family.
+[Density example](https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Examples/CalculusOfVariations/AnalyticDensity.lean)
+[Cosine specialization](https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Examples/CalculusOfVariations/AnalyticMinimizer.lean)
 
 ## What stays open
 

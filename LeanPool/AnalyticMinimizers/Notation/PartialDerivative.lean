@@ -46,8 +46,9 @@ distributional Laplacian, are Mathlib's notation in the `Gradient` and `Laplacia
 weak gradient `∇ u` of a scalar Sobolev function is notation in the `Sobolev` scope, from
 `PDE.Spaces.Sobolev.GraphSpace.Operators.Gradient`.
 
-`PDE.Examples.Notation.PartialDerivative` checks application, repeated derivatives, and the
-dispatch on ordinary, Schwartz, and Sobolev functions and on distributions.
+An upstream PDEAtlas example checks application, repeated derivatives, and dispatch
+on ordinary, Schwartz, and Sobolev functions and on distributions.
+[Notation example](https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Examples/Notation/PartialDerivative.lean)
 -/
 
 @[expose] public section
