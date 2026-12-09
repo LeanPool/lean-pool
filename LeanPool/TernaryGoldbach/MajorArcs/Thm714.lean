@@ -601,9 +601,11 @@ theorem hT0_of {q δ D T0 : ℝ} (hδ : |δ| ≤ D / q) (h1 : 10 * 3.1416 * D / 
   have := max_le (show 10 * π * |δ| ≤ T0 - 200 by linarith) (show (50 : ℝ) ≤ T0 - 200 by linarith)
   linarith
 
-/-- **[H, Thm 7.1.4], `q = 1`** (our constants), from `prop_9_4_2` at `T₀ = 10⁸` and Platt's
-verification: for `x ≥ 4.9·10²⁶`, `|δ| ≤ 6·10⁵`, `S_{η₊}(δ/x, x) = η̂₊(-δ) x + E x`,
-`|E| ≤ 10⁻¹⁸ + 6.24·10⁶/√x`. -/
+/-- **[H, Thm 7.1.4], `q = 1`**, with the port's constants. Apply `prop_9_4_2` at
+`T₀ = 10⁸` using the conductor-one case of `PlattGRH`, covered by Platt's Theorem 5.1.
+For `x ≥ 4.9·10²⁶` and `|δ| ≤ 6·10⁵` we have `S_{η₊}(δ/x, x) = η̂₊(-δ) x + E x`
+with `|E| ≤ 10⁻¹⁸ + 6.24·10⁶/√x`.
+[Zeta verification](https://doi.org/10.1090/mcom/3198) -/
 theorem thm_7_1_4_one (hPlatt : PlattGRH)
     {x : ℝ} (hx : 4.9e26 ≤ x) (χ : DirichletCharacter ℂ 1) {δ : ℝ}
     (hδ : |δ| ≤ 600000) :

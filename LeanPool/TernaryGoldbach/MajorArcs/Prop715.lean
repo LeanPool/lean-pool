@@ -14,12 +14,12 @@ public import LeanPool.TernaryGoldbach.MajorArcs.EtaPlusSqLog
 /-!
 # [H, Prop 9.5.1] (proved, our constants) and [H, Prop 7.1.5]
 
-`Σ Λ(n) (log n) η₊²(n/x) = x ∫ η₊²(t) log(xt) dt + O*(10⁻⁸) x log x` for `x ≥ 4.9·10²⁶`, under RH up
-  to
-`500` (from `platt_odd`, `q = 1`): `log n = log x + log(n/x)` splits the sum into the `ζ` explicit
-  formulas
-for `η₊²` and `η₊² log` (`Explicit/EtaPlusSqBound.lean`, `T₀ = 500`). With the value of the integral
-([H, (9.94)], `EtaPlusSqLog.lean`) this gives [H, Prop 7.1.5].
+We estimate the logarithmically weighted prime-power sum for `x ≥ 4.9·10²⁶` under
+RH up to `500`. The identity `log n = log x + log(n/x)` splits the sum into the
+`ζ` explicit formulas for `η₊²` and `η₊² log` (`Explicit/EtaPlusSqBound.lean`,
+`T₀ = 500`). With the integral from [H, (9.94)] (`EtaPlusSqLog.lean`), this gives
+[H, Prop 7.1.5]. The conductor-one assumption comes from Platt's zeta verification,
+Theorem 5.1. [Zeta verification](https://doi.org/10.1090/mcom/3198)
 -/
 
 @[expose] public section
@@ -377,9 +377,10 @@ theorem prop_9_5_1 {x : ℝ} (hx : 4.9e26 ≤ x) (hG : GRHUpTo (1 : DirichletCha
   have := mul_le_mul_of_nonneg_left h1 hlx0.le
   nlinarith
 
-/-- **[H, Prop 7.1.5]** (for `x ≥ 4.9·10²⁶`), from [H, Prop 9.5.1] (`prop_9_5_1`), Platt's
-  verification at
-`q = 1` and the numerical value (9.94). -/
+/-- **[H, Prop 7.1.5]** for `x ≥ 4.9·10²⁶`, using [H, Prop 9.5.1] (`prop_9_5_1`),
+the value (9.94), and the conductor-one case of `PlattGRH`. Its zeta zero bound through
+height `500` is covered by Platt's Theorem 5.1.
+[Zeta verification](https://doi.org/10.1090/mcom/3198) -/
 theorem prop_7_1_5' (hPlatt : PlattGRH) {x : ℝ} (hx : 4.9e26 ≤ x) :
     ∃ E₂ : ℝ, |E₂| ≤ 2e-6 + 366.91 / √x ∧
       ∑' n : ℕ, Λ n * Real.log n * etaPlus (n / x) ^ 2 =

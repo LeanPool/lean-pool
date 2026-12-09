@@ -26,8 +26,9 @@ erratum"). All three are proved; the statements are [H]'s, with our constants wh
 * **`prop_7_1_5`** — [H, Prop 7.1.5]: `Σ Λ(n) log n η₊²(n/x)` (for `x ≥ 4.9·10²⁶`). **Proved**
   (`MajorArcs/Prop715.lean`) from [H, Prop 9.5.1] (`MajorArcs.prop_9_5_1`, proved: `ζ` explicit
     formulas for
-  `η₊²` and `η₊² log`, RH up to `500`), Platt's verification at `q = 1` and
-  `integral_etaPlus_sq_log` ([H, (9.94)], proved in `MajorArcs/EtaPlusSqLog.lean`).
+  `η₊²` and `η₊² log`, RH up to `500`), the conductor-one case of `PlattGRH` from
+  Platt's zeta verification in Theorem 5.1, and `integral_etaPlus_sq_log` ([H, (9.94)],
+  proved in `MajorArcs/EtaPlusSqLog.lean`). [Zeta verification](https://doi.org/10.1090/mcom/3198)
 * **`l2_major_14_7`** — [H, (14.7)]: `∫_{𝔐_{8,r₀}} |S_{η₊}(α, x)|² dα = (8.7052 + O*(0.0754)) x` in
   [H]
   (with [H]'s (14.1) and (14.3) the error term is `0.075456`, so `0.0756`; see NOTES). We state

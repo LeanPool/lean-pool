@@ -46,12 +46,11 @@ theorem GRHUpTo.mono {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} {T T' 
     (hT : T' ≤ T) : GRHUpTo χ T' :=
   fun ρ h0 h1 h2 h3 => h ρ h0 h1 h2 (h3.trans hT)
 
-/-- **Numerical hypothesis** (D. Platt [Plab, Thm 7.1], [H, §9.6]): for every primitive character
-  `χ` of
-conductor `q`, GRH holds for `L(s, χ)` up to height `10⁸/q` if `q ≤ 3·10⁵` is odd, and up to height
-`max(10⁸/q, 200 + 7.5·10⁷/q)` if `q ≤ 4·10⁵` is even. (Platt's theorem covers every `q ≤ 4·10⁵`, odd
-  `q`
-to `max(10⁸/q, 200 + 3.75·10⁷/q)`.) -/
+/-- The odd and even conductor cases of `PlattGRH`. For `q > 1` the bounds use
+Platt's Theorem 7.1 on primitive Dirichlet L-functions. The `q = 1` case uses the
+separate zeta verification in Theorem 5.1.
+[Dirichlet verification](https://arxiv.org/abs/1305.3087) ·
+[Zeta verification](https://doi.org/10.1090/mcom/3198) -/
 theorem platt_verification (hPlatt : PlattGRH) {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hχ : χ.IsPrimitive) :
     (Odd q → q ≤ 300000 → GRHUpTo χ (1e8 / q)) ∧

@@ -48,11 +48,17 @@ theorem statement_of_upTo_of_from {C : ℕ} (h₁ : TernaryGoldbachUpTo C)
 
 /-! ## Hypotheses
 
-The analytic proof uses Platt's published finite-height computation as a proposition. -/
+The analytic proof uses David Platt's finite-height verifications for primitive
+Dirichlet L-functions and for the Riemann zeta function. -/
 
-/-- D. Platt [Plab, Thm 7.1], [H, §9.6]: for every primitive character `χ` of conductor `q`, GRH
-holds for `L(s, χ)` up to height `10⁸/q` if `q ≤ 3·10⁵` is odd, and up to height
-`max(10⁸/q, 200 + 7.5·10⁷/q)` if `q ≤ 4·10⁵` is even. -/
+/-- For every primitive character `χ` of conductor `q`, GRH holds for `L(s, χ)` up to height
+`10⁸/q` if `q ≤ 3·10⁵` is odd, and up to height `max(10⁸/q, 200 + 7.5·10⁷/q)` if
+`q ≤ 4·10⁵` is even.
+
+For `q > 1` the bounds restrict Platt's Dirichlet verification in Theorem 7.1.
+For `q = 1` his zeta verification in Theorem 5.1 reaches height `30,610,046,000`.
+[Dirichlet verification](https://arxiv.org/abs/1305.3087) ·
+[Zeta verification](https://doi.org/10.1090/mcom/3198) -/
 def PlattGRH : Prop :=
   ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimitive →
     (Odd q → q ≤ 300000 → ∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 < ρ.re → ρ.re < 1 →

@@ -11,9 +11,10 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# The final numerical inequality of [H, §14.4]
+# Adapted final numerical inequality from Helfgott §14.4
 
-Proved, with no `sorry`.
+The major and minor arc bounds `1.049` and `1.0376` give a margin of `0.0114`
+for removing the nonprime terms.
 -/
 
 @[expose] public section
@@ -31,7 +32,8 @@ theorem xOf_denom_bounds : 0 < 2 + 9 / (196 * √(2 * Real.pi)) ∧
   have h2 : (9 : ℝ) / (196 * 2.4) ≤ 0.02 := by norm_num
   linarith
 
-/-- The final numerical step of [H, §14.4]: for `N ≥ 10²⁷`,
+/-- The final comparison in Helfgott §14.4 with the adapted arc estimates. For `N ≥ 10²⁷`,
+the margin `1.049 - 1.0376 = 0.0114` gives
 `7.3306 N^{3/2} log N < (1.049 - 1.0376) x²/κ`. -/
 theorem final_inequality (N : ℕ) (hN : 10 ^ 27 ≤ N) :
     7.3306 * (N * √N) * Real.log N < (1.049 - 1.0376) * xOf N ^ 2 / κ := by

@@ -35,9 +35,10 @@ line. -/
 def RHBelow (H : ℝ) : Prop :=
   ∀ ρ : ℂ, riemannZeta ρ = 0 → 0 < ρ.re → ρ.re < 1 → |ρ.im| ≤ H → ρ.re = 1 / 2
 
-/-- **RH up to `10⁸` from `PlattGRH`**: the trivial character mod `1` is primitive (odd conductor
-`1 ≤ 3·10⁵`) and its `L`-function is `ζ`, so [Plab, Thm 7.1] at `q = 1` puts every zero of `ζ` in
-the critical strip with `|ℑρ| ≤ 10⁸` on the critical line. -/
+/-- The conductor-one case of `PlattGRH` gives RH up to `10⁸`. The trivial character modulo one
+is primitive and its `L`-function is `ζ`. Platt's separate zeta verification in Theorem 5.1
+puts all nontrivial zeros with `|ℑρ| ≤ 30,610,046,000` on the critical line.
+[Zeta verification](https://doi.org/10.1090/mcom/3198) -/
 theorem rh_upto_1e8 (hPlatt : PlattGRH) : RHBelow 1e8 := by
   intro ρ hz h0 h1 him
   refine (hPlatt 1 (1 : DirichletCharacter ℂ 1) DirichletCharacter.isPrimitive_one_level_one).1
