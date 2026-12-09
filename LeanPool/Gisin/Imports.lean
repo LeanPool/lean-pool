@@ -12,3 +12,4 @@ public import LeanPool.Gisin.Defs
 public import LeanPool.Gisin.Embed
 public import LeanPool.Gisin.Main
 public import LeanPool.Gisin.Schmidt
+public import LeanPool.Gisin.Submission

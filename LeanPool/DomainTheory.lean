@@ -97,7 +97,8 @@ public import LeanPool.DomainTheory.Neighborhood.Proposition77
 Source: doi:10.1007/BFb0012801, url:https://doi.org/10.1007/BFb0012801
 Authors: Catskills Research Company
 Status: verified
-Main declarations: `InfoSys`, `Domain.Neighborhood.NeighborhoodSystem`
+Main declarations: `InfoSys`, `Domain.Neighborhood.NeighborhoodSystem`,
+  `Domain.ContinuousLattice.theorem_3_3`
 Tags: domain-theory, denotational-semantics, information-systems
 MSC: 03B70, 06B35, 68Q55
 -/

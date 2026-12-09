@@ -15,4 +15,5 @@ public import LeanPool.DeadEnds.InclusionExclusion
 public import LeanPool.DeadEnds.PrimeTail
 public import LeanPool.DeadEnds.RelevantPrimes
 public import LeanPool.DeadEnds.Solution
+public import LeanPool.DeadEnds.Submission
 public import LeanPool.DeadEnds.TailEstimates

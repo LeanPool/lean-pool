@@ -11,3 +11,4 @@ public import LeanPool.Desargues.Basic
 public import LeanPool.Desargues.Morphism
 public import LeanPool.Desargues.PV
 public import LeanPool.Desargues.Structure
+public import LeanPool.Desargues.Submission

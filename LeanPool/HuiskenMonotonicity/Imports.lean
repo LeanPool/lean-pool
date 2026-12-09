@@ -10,5 +10,6 @@ public import LeanPool.HuiskenMonotonicity
 public import LeanPool.HuiskenMonotonicity.HeatKernel
 public import LeanPool.HuiskenMonotonicity.MetricEvolution
 public import LeanPool.HuiskenMonotonicity.SmoothImmersionFamily
+public import LeanPool.HuiskenMonotonicity.Submission
 public import LeanPool.HuiskenMonotonicity.TangentialCalculus
 public import LeanPool.HuiskenMonotonicity.Weingarten

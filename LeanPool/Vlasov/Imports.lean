@@ -25,3 +25,4 @@ public import LeanPool.Vlasov.OT.TestApproximation
 public import LeanPool.Vlasov.OT.Wasserstein
 public import LeanPool.Vlasov.OT.WeakToLagrangian
 public import LeanPool.Vlasov.OT.WellPosedness
+public import LeanPool.Vlasov.Submission

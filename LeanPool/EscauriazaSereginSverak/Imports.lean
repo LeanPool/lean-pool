@@ -1011,6 +1011,7 @@ public import LeanPool.EscauriazaSereginSverak.Statements.EssSmooth
 public import LeanPool.EscauriazaSereginSverak.Statements.LadyzhenskayaProdiSerrin
 public import LeanPool.EscauriazaSereginSverak.Statements.SerrinCriterion
 public import LeanPool.EscauriazaSereginSverak.Statements.UniqueContinuation
+public import LeanPool.EscauriazaSereginSverak.Submission
 public import LeanPool.EscauriazaSereginSverak.Witnesses.GoodPoint
 public import LeanPool.EscauriazaSereginSverak.Witnesses.SpaceTimeWeakDerivsSmooth
 public import LeanPool.EscauriazaSereginSverak.Witnesses.SpaceTimeWeakDerivsZero

@@ -31,6 +31,7 @@ public import LeanPool.PlanarMidpoint.MidpointGerms
 public import LeanPool.PlanarMidpoint.MidpointRigidity
 public import LeanPool.PlanarMidpoint.Negation
 public import LeanPool.PlanarMidpoint.SpatialTaylor
+public import LeanPool.PlanarMidpoint.Submission
 public import LeanPool.PlanarMidpoint.TangentAlgebra
 public import LeanPool.PlanarMidpoint.TangentGeometry
 public import LeanPool.PlanarMidpoint.TensorBounds

@@ -844,3 +844,4 @@ public import LeanPool.RegtsSevenster.RS.TheoremPadding
 public import LeanPool.RegtsSevenster.RS.TheoremQuant
 public import LeanPool.RegtsSevenster.RS.TheoremTotal
 public import LeanPool.RegtsSevenster.Solution
+public import LeanPool.RegtsSevenster.Submission

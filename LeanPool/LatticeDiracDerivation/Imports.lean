@@ -77,6 +77,7 @@ public import LeanPool.LatticeDiracDerivation.SpectralProjectors
 public import LeanPool.LatticeDiracDerivation.SpinSums
 public import LeanPool.LatticeDiracDerivation.SpinorBasis
 public import LeanPool.LatticeDiracDerivation.SpinorSectorBasis
+public import LeanPool.LatticeDiracDerivation.Submission
 public import LeanPool.LatticeDiracDerivation.SubstrateAction
 public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
 public import LeanPool.LatticeDiracDerivation.SubstrateActionVariation

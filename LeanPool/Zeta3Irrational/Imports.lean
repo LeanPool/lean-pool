@@ -15,3 +15,4 @@ public import LeanPool.Zeta3Irrational.Equality
 public import LeanPool.Zeta3Irrational.Integral
 public import LeanPool.Zeta3Irrational.LegendrePoly
 public import LeanPool.Zeta3Irrational.LinearForm
+public import LeanPool.Zeta3Irrational.Submission

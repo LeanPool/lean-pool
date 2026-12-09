@@ -5,7 +5,7 @@ Authors: Jason Davies
 -/
 module
 
-public import LeanPool.MacMahon.Submission
+public import LeanPool.MacMahon.PhysicalClassification
 
 /-!
 # The ten minimum universal collections of MacMahon cubes

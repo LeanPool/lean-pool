@@ -15,5 +15,6 @@ public import LeanPool.TseitinPCRSpace.Rado
 public import LeanPool.TseitinPCRSpace.Reduction
 public import LeanPool.TseitinPCRSpace.Solution
 public import LeanPool.TseitinPCRSpace.Statement
+public import LeanPool.TseitinPCRSpace.Submission
 public import LeanPool.TseitinPCRSpace.Terminal
 public import LeanPool.TseitinPCRSpace.ThreeEdge

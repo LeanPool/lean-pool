@@ -26,3 +26,4 @@ public import LeanPool.PentagonalNumberTheoremAnalytic.QSeries.JTPCore
 public import LeanPool.PentagonalNumberTheoremAnalytic.QSeries.JTPKeyIdentity
 public import LeanPool.PentagonalNumberTheoremAnalytic.QSeries.JacobiTripleProduct
 public import LeanPool.PentagonalNumberTheoremAnalytic.QSeries.PentagonalNumber
+public import LeanPool.PentagonalNumberTheoremAnalytic.Submission

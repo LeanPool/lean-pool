@@ -18,6 +18,7 @@ public import LeanPool.FormalizingGMT.MarstrandTheorem
 public import LeanPool.FormalizingGMT.RadonMeasures.Basic
 public import LeanPool.FormalizingGMT.RadonMeasures.HausdorffMeasure
 public import LeanPool.FormalizingGMT.RadonMeasures.RestrictionFiniteMeasure
+public import LeanPool.FormalizingGMT.Submission
 public import LeanPool.FormalizingGMT.TangentMeasures.Basic
 public import LeanPool.FormalizingGMT.TangentMeasures.DensityIneqToTangents
 public import LeanPool.FormalizingGMT.TangentMeasures.DensityIneqToTangentsLemmas1

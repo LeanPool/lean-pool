@@ -18,6 +18,7 @@ provenance: human
 main_declarations:
 - EventStructures.EventStructure
 - EventStructures.Conf
+- EventStructures.Replay.minReplaySet_is_minimal_replay
 main_results:
 - declaration: EventStructures.EventStructure
   informal: Defines an event structure as a partially ordered set of events with an
@@ -49,6 +50,9 @@ main_results:
     are quotiented by the same trace equivalence to form asynchronous paths.
   source_ref: A. Mazurkiewicz, Trace theory, Advances in Petri Nets 1986, LNCS 255,
     Springer, 1987, 278-324, doi:10.1007/3-540-17906-2_30.
+- declaration: EventStructures.Replay.minReplaySet_is_minimal_replay
+  informal: The constructed minimal replay set is minimal among the replays reaching
+    the target.
 tags:
 - concurrency
 - order-theory

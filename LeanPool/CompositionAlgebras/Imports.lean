@@ -18,3 +18,4 @@ public import LeanPool.CompositionAlgebras.OctonionModule
 public import LeanPool.CompositionAlgebras.OctonionNucleus
 public import LeanPool.CompositionAlgebras.OctonionTrace
 public import LeanPool.CompositionAlgebras.Octonions
+public import LeanPool.CompositionAlgebras.Submission

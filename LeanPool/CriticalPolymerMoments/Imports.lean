@@ -752,6 +752,7 @@ public import LeanPool.CriticalPolymerMoments.SHF.Tsai.WordFactorization
 public import LeanPool.CriticalPolymerMoments.Smoothing.KernelVariation
 public import LeanPool.CriticalPolymerMoments.Smoothing.SmoothingClockBounds
 public import LeanPool.CriticalPolymerMoments.Smoothing.TimeShiftEnvironment
+public import LeanPool.CriticalPolymerMoments.Submission
 public import LeanPool.CriticalPolymerMoments.WalkTails.DiscreteConvolution
 public import LeanPool.CriticalPolymerMoments.WalkTails.Hypergeometric
 public import LeanPool.CriticalPolymerMoments.WalkTails.LogConcavity

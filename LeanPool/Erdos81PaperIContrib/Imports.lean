@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.Erdos81PaperIContrib
 public import LeanPool.Erdos81PaperIContrib.FarkasLP
 public import LeanPool.Erdos81PaperIContrib.FgConeClosed
+public import LeanPool.Erdos81PaperIContrib.Submission

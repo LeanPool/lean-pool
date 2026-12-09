@@ -16,4 +16,5 @@ public import LeanPool.RemovalExtremalStability.GeneralGraphRemoval
 public import LeanPool.RemovalExtremalStability.GraphRemoval
 public import LeanPool.RemovalExtremalStability.PartialEmbedding
 public import LeanPool.RemovalExtremalStability.StabilityGeneral
+public import LeanPool.RemovalExtremalStability.Submission
 public import LeanPool.RemovalExtremalStability.TuranStability

@@ -36,7 +36,8 @@ Status: verified
 Main declarations: `LeanPool.DemazureProduct.AspPerm.star`,
   `LeanPool.DemazureProduct.SkewShapes.LatticePath.shape_σ`,
   `LeanPool.DemazureProduct.SkewShapes.shapeFactorizationEquiv`,
-  `LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv`
+  `LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv`,
+  `LeanPool.DemazureProduct.ASP321a.dprod_le_iff_isolated`
 Tags: algebraic-combinatorics, demazure-product, bruhat-order, permutations
 MSC: 05E05, 20F55
 -/

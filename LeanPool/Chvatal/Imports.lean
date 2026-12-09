@@ -21,4 +21,5 @@ public import LeanPool.Chvatal.Optimization
 public import LeanPool.Chvatal.Sharpness
 public import LeanPool.Chvatal.Signed
 public import LeanPool.Chvatal.Spectral
+public import LeanPool.Chvatal.Submission
 public import LeanPool.Chvatal.Weighted

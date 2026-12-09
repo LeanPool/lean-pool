@@ -31,3 +31,4 @@ public import LeanPool.ErdosTuzaValtr.Main.Lemmas.JoinN2N2
 public import LeanPool.ErdosTuzaValtr.Main.Lemmas.JoinN2N3JoinN3N2
 public import LeanPool.ErdosTuzaValtr.Main.Lemmas.JoinN2N3N2
 public import LeanPool.ErdosTuzaValtr.Main.Main
+public import LeanPool.ErdosTuzaValtr.Submission

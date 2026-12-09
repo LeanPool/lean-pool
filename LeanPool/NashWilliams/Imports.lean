@@ -26,3 +26,4 @@ public import LeanPool.NashWilliams.Order.TwoBQO
 public import LeanPool.NashWilliams.Order.WellQuasiOrder
 public import LeanPool.NashWilliams.Order.WellQuasiOrder.Basic
 public import LeanPool.NashWilliams.Order.WellQuasiOrder.Regular
+public import LeanPool.NashWilliams.Submission

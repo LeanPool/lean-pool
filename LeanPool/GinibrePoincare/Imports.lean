@@ -1585,3 +1585,4 @@ public import LeanPool.GinibrePoincare.Endgame.FullTheoremOneNine
 public import LeanPool.GinibrePoincare.Endgame.FullTheoremOneNinePointwiseGamma
 public import LeanPool.GinibrePoincare.Endgame.FullTheoremOneTen
 public import LeanPool.GinibrePoincare.Endgame.SeriesDeficit
+public import LeanPool.GinibrePoincare.Submission

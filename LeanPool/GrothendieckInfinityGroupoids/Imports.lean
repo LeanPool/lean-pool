@@ -11,4 +11,5 @@ public import LeanPool.GrothendieckInfinityGroupoids.Basic
 public import LeanPool.GrothendieckInfinityGroupoids.Extension
 public import LeanPool.GrothendieckInfinityGroupoids.GlobularSum
 public import LeanPool.GrothendieckInfinityGroupoids.Homotopy
+public import LeanPool.GrothendieckInfinityGroupoids.Submission
 public import LeanPool.GrothendieckInfinityGroupoids.Topological

@@ -8,4 +8,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.MinModulusUniqueMultisetSum
 public import LeanPool.MinModulusUniqueMultisetSum.ElemAbelian2
+public import LeanPool.MinModulusUniqueMultisetSum.Submission
 public import LeanPool.MinModulusUniqueMultisetSum.UniqueSums

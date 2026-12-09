@@ -32,6 +32,7 @@ status:
   - declaration: Computability.TuringReducible
   - declaration: Computability.jump_recIn
   - declaration: Computability.TuringDegree.instSemilatticeSup
+  - declaration: Computability.TuringDegree.sup_mk
 automation:
   methods:
   - method: other

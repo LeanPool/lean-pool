@@ -153,3 +153,4 @@ public import LeanPool.ArnoldKAM.Arnold1963.Tori.Embedding
 public import LeanPool.ArnoldKAM.Arnold1963.Tori.FrequencyInjectivity
 public import LeanPool.ArnoldKAM.Arnold1963.Tori.OrbitClosure
 public import LeanPool.ArnoldKAM.Arnold1963.Tori.Parameterization
+public import LeanPool.ArnoldKAM.Submission

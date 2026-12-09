@@ -43,6 +43,7 @@ public import LeanPool.PersistentSOS.Radial
 public import LeanPool.PersistentSOS.SOSDegree
 public import LeanPool.PersistentSOS.SchurUpdateCheck
 public import LeanPool.PersistentSOS.Sphere
+public import LeanPool.PersistentSOS.Submission
 public import LeanPool.PersistentSOS.Transfer
 public import LeanPool.PersistentSOS.UniqueDerivatives
 public import LeanPool.PersistentSOS.UniqueGeometry

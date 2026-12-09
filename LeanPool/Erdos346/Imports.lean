@@ -8,3 +8,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Erdos346
 public import LeanPool.Erdos346.LimitExistsVariant
+public import LeanPool.Erdos346.Submission

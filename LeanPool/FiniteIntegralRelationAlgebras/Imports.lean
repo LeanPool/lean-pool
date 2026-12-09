@@ -1377,6 +1377,7 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Foundations.RelationAlgebr
 public import LeanPool.FiniteIntegralRelationAlgebras.Foundations.RelationAlgebra.Basic
 public import LeanPool.FiniteIntegralRelationAlgebras.Foundations.RelationAlgebra.Hom
 public import LeanPool.FiniteIntegralRelationAlgebras.Foundations.RelationAlgebra.IntegralAtomStructure
+public import LeanPool.FiniteIntegralRelationAlgebras.Submission
 public import LeanPool.FiniteIntegralRelationAlgebras.Theory.Aut
 public import LeanPool.FiniteIntegralRelationAlgebras.Theory.AutEquiv
 public import LeanPool.FiniteIntegralRelationAlgebras.Theory.Burnside

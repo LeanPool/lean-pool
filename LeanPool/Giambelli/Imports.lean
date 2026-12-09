@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.Giambelli
 public import LeanPool.Giambelli.Basic
 public import LeanPool.Giambelli.Schur
+public import LeanPool.Giambelli.Submission

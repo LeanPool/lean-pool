@@ -13,4 +13,5 @@ public import LeanPool.Erdos865.FoldedMain
 public import LeanPool.Erdos865.Folding
 public import LeanPool.Erdos865.Main
 public import LeanPool.Erdos865.Sharpness
+public import LeanPool.Erdos865.Submission
 public import LeanPool.Erdos865.UpperBound

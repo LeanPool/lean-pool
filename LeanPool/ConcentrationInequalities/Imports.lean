@@ -11,3 +11,4 @@ public import LeanPool.ConcentrationInequalities.BennettBernstein
 public import LeanPool.ConcentrationInequalities.ConditionalHoeffding
 public import LeanPool.ConcentrationInequalities.FreedmanBernstein
 public import LeanPool.ConcentrationInequalities.HoeffdingUpper
+public import LeanPool.ConcentrationInequalities.Submission

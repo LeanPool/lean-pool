@@ -30,4 +30,5 @@ public import LeanPool.CommutativeAlgebraToolkit.RatSmulMemIndivisible
 public import LeanPool.CommutativeAlgebraToolkit.ResultantProdXSubC
 public import LeanPool.CommutativeAlgebraToolkit.SemilocalStableRange
 public import LeanPool.CommutativeAlgebraToolkit.SubalgebraIsUnitOfIsIntegral
+public import LeanPool.CommutativeAlgebraToolkit.Submission
 public import LeanPool.CommutativeAlgebraToolkit.TensorProductMemRangeRTensorBasis

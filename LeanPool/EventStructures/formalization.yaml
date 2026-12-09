@@ -31,6 +31,7 @@ status:
   - declaration: EventStructures.Rollback.rollback_causal_safety
   - declaration: EventStructures.Replay.minReplay_unique
   - declaration: EventStructures.Trace.TraceMonoid
+  - declaration: EventStructures.Replay.minReplaySet_is_minimal_replay
 automation:
   methods:
   - method: manual

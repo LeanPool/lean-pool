@@ -18,3 +18,4 @@ public import LeanPool.Vizing.Kempe
 public import LeanPool.Vizing.LineGraphColouring
 public import LeanPool.Vizing.Main
 public import LeanPool.Vizing.Step
+public import LeanPool.Vizing.Submission

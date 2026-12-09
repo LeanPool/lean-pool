@@ -23,6 +23,7 @@ status: verified
 provenance: AI
 main_declarations:
 - FiniteGraphFreeGroup.graphTopologicalFundamentalGroupEquiv
+- FiniteGraphFreeGroup.proved_topological_fundamental_group_free_rank
 main_results:
 - declaration: FiniteGraphFreeGroup.graphTopologicalFundamentalGroupEquiv
   informal: For a finite weakly connected directed multigraph, the topological fundamental
@@ -44,6 +45,9 @@ main_results:
 - declaration: FiniteGraphFreeGroup.graphFundamentalGroupFreeAbelianizationEquiv
   informal: The additive abelianization of the graph fundamental group is the free
     abelian group on E + 1 - V generators.
+- declaration: FiniteGraphFreeGroup.proved_topological_fundamental_group_free_rank
+  informal: The topological fundamental group of the realization of a finite connected
+    graph is free with rank determined by the graph.
 tags:
 - algebraic-topology
 - graph-theory

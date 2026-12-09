@@ -57,6 +57,7 @@ public import LeanPool.RoyStrongSix.Roy.Subquot
 public import LeanPool.RoyStrongSix.Roy.Support
 public import LeanPool.RoyStrongSix.Roy.Theorem1
 public import LeanPool.RoyStrongSix.Roy.Transport
+public import LeanPool.RoyStrongSix.Submission
 public import LeanPool.RoyStrongSix.Thm1.Core1
 public import LeanPool.RoyStrongSix.Thm1.Core2
 public import LeanPool.RoyStrongSix.Thm1.Core3

@@ -14,5 +14,6 @@ public import LeanPool.IsTranscendentalPi.IncrementalDerivatives
 public import LeanPool.IsTranscendentalPi.Main
 public import LeanPool.IsTranscendentalPi.NivenPolynomials
 public import LeanPool.IsTranscendentalPi.ScaledAuxiliaryPolynomial
+public import LeanPool.IsTranscendentalPi.Submission
 public import LeanPool.IsTranscendentalPi.SubsetSumPolynomial
 public import LeanPool.IsTranscendentalPi.SymmetricPolynomials

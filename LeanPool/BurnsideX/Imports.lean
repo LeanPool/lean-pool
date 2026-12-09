@@ -1033,3 +1033,4 @@ public import LeanPool.BurnsideX.Proof.Word.SparsePair
 public import LeanPool.BurnsideX.Proof.Word.ThreePartBound
 public import LeanPool.BurnsideX.Proof.Word.TwoEndedObserver
 public import LeanPool.BurnsideX.Proof.Word.TwoEndedPeriodicOverlap
+public import LeanPool.BurnsideX.Submission

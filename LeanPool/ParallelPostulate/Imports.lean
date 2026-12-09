@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.ParallelPostulate
 public import LeanPool.ParallelPostulate.Geometry
 public import LeanPool.ParallelPostulate.Hilbert
+public import LeanPool.ParallelPostulate.Submission

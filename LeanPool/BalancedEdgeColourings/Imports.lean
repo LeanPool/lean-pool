@@ -64,3 +64,4 @@ public import LeanPool.BalancedEdgeColourings.Overfull.Basic
 public import LeanPool.BalancedEdgeColourings.Overfull.Counting
 public import LeanPool.BalancedEdgeColourings.Overfull.Multifan
 public import LeanPool.BalancedEdgeColourings.Overfull.VAL
+public import LeanPool.BalancedEdgeColourings.Submission

@@ -17,6 +17,7 @@ provenance: mix
 main_declarations:
 - Computability.RecursiveIn
 - Computability.TuringDegree
+- Computability.TuringDegree.sup_mk
 main_results:
 - declaration: Computability.RecursiveIn
   informal: 'The inductive relation `RecursiveIn O f` stating that `f : ℕ →. ℕ` is
@@ -34,6 +35,9 @@ main_results:
   informal: The original function is Turing reducible to its jump, `f ≤ᵀ f⌜`.
 - declaration: Computability.TuringDegree.instSemilatticeSup
   informal: The Turing degrees form an upper semilattice with the Turing join as supremum.
+- declaration: Computability.TuringDegree.sup_mk
+  informal: The supremum of two Turing degrees is represented by the join of the underlying
+    partial functions.
 tags:
 - computability
 - oracle-computability

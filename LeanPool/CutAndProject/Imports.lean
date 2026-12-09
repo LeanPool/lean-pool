@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.CutAndProject
 public import LeanPool.CutAndProject.Basic
 public import LeanPool.CutAndProject.Irrational
+public import LeanPool.CutAndProject.Submission

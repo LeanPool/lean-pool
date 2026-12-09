@@ -10,4 +10,5 @@ public import LeanPool.GrothendieckUniverses
 public import LeanPool.GrothendieckUniverses.Basic
 public import LeanPool.GrothendieckUniverses.Classification
 public import LeanPool.GrothendieckUniverses.Order
+public import LeanPool.GrothendieckUniverses.Submission
 public import LeanPool.GrothendieckUniverses.VonNeumann

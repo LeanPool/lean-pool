@@ -44,6 +44,7 @@ public import LeanPool.Lentil.Rules.BigOp
 public import LeanPool.Lentil.Rules.LeadsTo
 public import LeanPool.Lentil.Rules.StatePred
 public import LeanPool.Lentil.Rules.WF
+public import LeanPool.Lentil.Submission
 public import LeanPool.Lentil.Tactics.Basic
 public import LeanPool.Lentil.Tactics.FiniteWindow
 public import LeanPool.Lentil.Util

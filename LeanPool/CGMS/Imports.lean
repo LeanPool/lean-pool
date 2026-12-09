@@ -46,5 +46,6 @@ public import LeanPool.CGMS.RedSteps.Basic
 public import LeanPool.CGMS.RedSteps.Lemma
 public import LeanPool.CGMS.RedSteps.Neighbourhoods
 public import LeanPool.CGMS.Sharp
+public import LeanPool.CGMS.Submission
 public import LeanPool.CGMS.Zigzag.Claims
 public import LeanPool.CGMS.Zigzag.Lemma

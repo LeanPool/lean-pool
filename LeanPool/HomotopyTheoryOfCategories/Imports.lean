@@ -16,3 +16,4 @@ public import LeanPool.HomotopyTheoryOfCategories.GrCategory
 public import LeanPool.HomotopyTheoryOfCategories.Localizer
 public import LeanPool.HomotopyTheoryOfCategories.Nonsingular
 public import LeanPool.HomotopyTheoryOfCategories.Presheaf
+public import LeanPool.HomotopyTheoryOfCategories.Submission

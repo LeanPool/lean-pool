@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.RowlandPrimes
 public import LeanPool.RowlandPrimes.Basic
 public import LeanPool.RowlandPrimes.Sequence
+public import LeanPool.RowlandPrimes.Submission

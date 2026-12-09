@@ -12,3 +12,4 @@ public import LeanPool.MinimumDegreeMatching.BKLOInfrastructure
 public import LeanPool.MinimumDegreeMatching.BKLOSelection
 public import LeanPool.MinimumDegreeMatching.Basic
 public import LeanPool.MinimumDegreeMatching.Spread
+public import LeanPool.MinimumDegreeMatching.Submission

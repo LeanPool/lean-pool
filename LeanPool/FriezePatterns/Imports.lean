@@ -10,3 +10,4 @@ public import LeanPool.FriezePatterns
 public import LeanPool.FriezePatterns.Chapter1
 public import LeanPool.FriezePatterns.Chapter2
 public import LeanPool.FriezePatterns.Chapter3
+public import LeanPool.FriezePatterns.Submission

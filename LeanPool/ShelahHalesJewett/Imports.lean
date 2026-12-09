@@ -10,3 +10,4 @@ public import LeanPool.ShelahHalesJewett
 public import LeanPool.ShelahHalesJewett.Ackermann
 public import LeanPool.ShelahHalesJewett.HalesJewett
 public import LeanPool.ShelahHalesJewett.Line
+public import LeanPool.ShelahHalesJewett.Submission

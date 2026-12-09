@@ -17,3 +17,4 @@ public import LeanPool.Circuitlib.Circuit.Category.Sequential
 public import LeanPool.Circuitlib.Circuit.Combinational
 public import LeanPool.Circuitlib.Circuit.Gate
 public import LeanPool.Circuitlib.Circuit.Wires
+public import LeanPool.Circuitlib.Submission

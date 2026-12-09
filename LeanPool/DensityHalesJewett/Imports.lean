@@ -26,3 +26,4 @@ public import LeanPool.DensityHalesJewett.DensityHalesJewett.UniformFibers
 public import LeanPool.DensityHalesJewett.DensityHalesJewett.Varnavides
 public import LeanPool.DensityHalesJewett.DensityHalesJewett.Word
 public import LeanPool.DensityHalesJewett.Solution
+public import LeanPool.DensityHalesJewett.Submission

@@ -58,4 +58,5 @@ public import LeanPool.EuclideanJordan.FramePeirceSolution
 public import LeanPool.EuclideanJordan.KoecherSolution
 public import LeanPool.EuclideanJordan.SpectralSolution
 public import LeanPool.EuclideanJordan.StructureSolution
+public import LeanPool.EuclideanJordan.Submission
 public import LeanPool.EuclideanJordan.TraceFormSolution

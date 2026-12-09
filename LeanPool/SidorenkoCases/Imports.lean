@@ -15,5 +15,6 @@ public import LeanPool.SidorenkoCases.GraphonCompleteBipartite
 public import LeanPool.SidorenkoCases.GraphonEvenCycle
 public import LeanPool.SidorenkoCases.GraphonTree
 public import LeanPool.SidorenkoCases.StepGraphon
+public import LeanPool.SidorenkoCases.Submission
 public import LeanPool.SidorenkoCases.TreeAndPath
 public import LeanPool.SidorenkoCases.WeightedEdges

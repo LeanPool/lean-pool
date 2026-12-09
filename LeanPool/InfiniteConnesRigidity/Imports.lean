@@ -11,4 +11,5 @@ public import LeanPool.InfiniteConnesRigidity.CarryAndCrossedProduct
 public import LeanPool.InfiniteConnesRigidity.FactorAndRigidity
 public import LeanPool.InfiniteConnesRigidity.GroupConstruction
 public import LeanPool.InfiniteConnesRigidity.SpectralAndPropertyT
+public import LeanPool.InfiniteConnesRigidity.Submission
 public import LeanPool.InfiniteConnesRigidity.UniversalLattice

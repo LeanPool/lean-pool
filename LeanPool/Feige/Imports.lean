@@ -82,6 +82,7 @@ public import LeanPool.Feige.SimplexGeometry
 public import LeanPool.Feige.SimplexMeasure
 public import LeanPool.Feige.SteinIdentity
 public import LeanPool.Feige.StrictLocalInsertion
+public import LeanPool.Feige.Submission
 public import LeanPool.Feige.TransferAlgebra
 public import LeanPool.Feige.TransferProbability
 public import LeanPool.Feige.TransferProbability23

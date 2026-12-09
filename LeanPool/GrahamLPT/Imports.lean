@@ -22,5 +22,6 @@ public import LeanPool.GrahamLPT.ListBound
 public import LeanPool.GrahamLPT.ListOptimum
 public import LeanPool.GrahamLPT.OptList
 public import LeanPool.GrahamLPT.Ratio
+public import LeanPool.GrahamLPT.Submission
 public import LeanPool.GrahamLPT.TightLPT
 public import LeanPool.GrahamLPT.TightList

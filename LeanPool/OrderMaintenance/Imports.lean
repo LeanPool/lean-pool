@@ -212,3 +212,4 @@ public import LeanPool.OrderMaintenance.Proof.Word.TopStep
 public import LeanPool.OrderMaintenance.Proof.Word.TopWB
 public import LeanPool.OrderMaintenance.Proof.Word.Wrap
 public import LeanPool.OrderMaintenance.Spec
+public import LeanPool.OrderMaintenance.Submission

@@ -19,6 +19,7 @@ public import LeanPool.PebblingLean.HypercubeProduct
 public import LeanPool.PebblingLean.LowerBound
 public import LeanPool.PebblingLean.Paper
 public import LeanPool.PebblingLean.Product
+public import LeanPool.PebblingLean.Submission
 public import LeanPool.PebblingLean.UpperBound
 public import LeanPool.PebblingLean.UpperBoundDelivery
 public import LeanPool.PebblingLean.UpperBoundLoss

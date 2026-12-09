@@ -32,4 +32,5 @@ public import LeanPool.C19FieldSectors.Stage2.SolidBody
 public import LeanPool.C19FieldSectors.Stage2.SourceAudit
 public import LeanPool.C19FieldSectors.Stage2.Stencil
 public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
+public import LeanPool.C19FieldSectors.Submission
 public import LeanPool.C19FieldSectors.V37Substrate

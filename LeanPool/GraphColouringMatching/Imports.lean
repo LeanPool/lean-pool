@@ -10,3 +10,4 @@ public import LeanPool.GraphColouringMatching
 public import LeanPool.GraphColouringMatching.Basic
 public import LeanPool.GraphColouringMatching.Cardinal
 public import LeanPool.GraphColouringMatching.Finite
+public import LeanPool.GraphColouringMatching.Submission

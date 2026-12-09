@@ -28,6 +28,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from lean_pool.indexes import is_challenge_source
+
 LOGGER = logging.getLogger(__name__)
 SHARED_INPUTS = (
     "lean-toolchain",
@@ -116,6 +118,8 @@ def pool_units(root: Path) -> list[list[str]]:
     """Partition every pool source, including the root and unregistered modules."""
     units: dict[str, list[str]] = {}
     for path in sorted((root / "LeanPool").rglob("*.lean")):
+        if is_challenge_source(path.relative_to(root)):
+            continue
         relative = path.relative_to(root).with_suffix("")
         unit = relative.parts[1]
         units.setdefault(unit, []).append(".".join(relative.parts))

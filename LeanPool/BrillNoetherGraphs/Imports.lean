@@ -353,6 +353,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.LowGenusExistence
 public import LeanPool.BrillNoetherGraphs.LowGenus.PairedCoverReplay
 public import LeanPool.BrillNoetherGraphs.Research
 public import LeanPool.BrillNoetherGraphs.Research.GenusFiveSpecializationAudit
+public import LeanPool.BrillNoetherGraphs.Submission
 public import LeanPool.BrillNoetherGraphs.TreewidthGonality
 public import LeanPool.BrillNoetherGraphs.TreewidthGonality.Gonality
 public import LeanPool.BrillNoetherGraphs.TreewidthGonality.Gonality.BrambleGonality

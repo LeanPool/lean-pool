@@ -29,6 +29,7 @@ status:
   - declaration: LeanPool.PartialCombinatoryAlgebras.CA
   - declaration: LeanPool.PartialCombinatoryAlgebras.FreeCA
   - declaration: LeanPool.PartialCombinatoryAlgebras.GraphModel.isCA
+  - declaration: LeanPool.PartialCombinatoryAlgebras.PCA.eval_abstr_app
 automation:
   methods:
   - method: manual

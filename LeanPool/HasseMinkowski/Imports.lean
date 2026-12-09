@@ -29,3 +29,4 @@ public import LeanPool.HasseMinkowski.RankThree
 public import LeanPool.HasseMinkowski.RankTwo
 public import LeanPool.HasseMinkowski.RatApproximation
 public import LeanPool.HasseMinkowski.RatSquares
+public import LeanPool.HasseMinkowski.Submission

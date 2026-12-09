@@ -54,6 +54,7 @@ public import LeanPool.PFR.MultiTauFunctional
 public import LeanPool.PFR.RhoFunctional
 public import LeanPool.PFR.SecondEstimate
 public import LeanPool.PFR.Solution
+public import LeanPool.PFR.Submission
 public import LeanPool.PFR.TauFunctional
 public import LeanPool.PFR.TorsionEndgame
 public import LeanPool.PFR.WeakPFR

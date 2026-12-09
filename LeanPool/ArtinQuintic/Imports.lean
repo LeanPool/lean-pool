@@ -12,4 +12,5 @@ public import LeanPool.ArtinQuintic.Descent
 public import LeanPool.ArtinQuintic.Main
 public import LeanPool.ArtinQuintic.Mod2FormQ
 public import LeanPool.ArtinQuintic.Mod4FormH
+public import LeanPool.ArtinQuintic.Submission
 public import LeanPool.ArtinQuintic.WreathGroup

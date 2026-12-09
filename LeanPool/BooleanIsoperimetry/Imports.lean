@@ -23,3 +23,4 @@ public import LeanPool.BooleanIsoperimetry.MacaulayMin
 public import LeanPool.BooleanIsoperimetry.SetFamilyShadow
 public import LeanPool.BooleanIsoperimetry.Shadow
 public import LeanPool.BooleanIsoperimetry.SimplicialCompression
+public import LeanPool.BooleanIsoperimetry.Submission

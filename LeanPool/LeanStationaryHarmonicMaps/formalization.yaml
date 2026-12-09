@@ -40,6 +40,7 @@ status:
   - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationaryW12LocMonotonicity_euclidean
   - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationaryW12LocMonotonicityFormula_euclidean
   - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationarySobolevMonotonicity_euclidean
+  - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationarySobolevMonotonicityFormula_euclidean
 automation:
   methods:
   - method: other

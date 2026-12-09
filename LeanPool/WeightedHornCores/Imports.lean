@@ -14,5 +14,6 @@ public import LeanPool.WeightedHornCores.RealBound
 public import LeanPool.WeightedHornCores.RealBudget
 public import LeanPool.WeightedHornCores.Rounding
 public import LeanPool.WeightedHornCores.Semantics
+public import LeanPool.WeightedHornCores.Submission
 public import LeanPool.WeightedHornCores.Support
 public import LeanPool.WeightedHornCores.UnaryChain

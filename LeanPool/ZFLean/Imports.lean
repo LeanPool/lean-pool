@@ -17,5 +17,6 @@ public import LeanPool.ZFLean.IsomorphismsFunsToPowRel
 public import LeanPool.ZFLean.IsomorphismsZFNatIso
 public import LeanPool.ZFLean.Naturals
 public import LeanPool.ZFLean.Rationals
+public import LeanPool.ZFLean.Submission
 public import LeanPool.ZFLean.Sum
 public import LeanPool.ZFLean.Tactics

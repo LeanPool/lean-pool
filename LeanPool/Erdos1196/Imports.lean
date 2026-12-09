@@ -20,3 +20,4 @@ public import LeanPool.Erdos1196.Preliminaries
 public import LeanPool.Erdos1196.PreliminariesMertens
 public import LeanPool.Erdos1196.PreliminariesTailAux
 public import LeanPool.Erdos1196.PrimitiveWeight
+public import LeanPool.Erdos1196.Submission

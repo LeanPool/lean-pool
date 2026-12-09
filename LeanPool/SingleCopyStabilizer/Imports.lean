@@ -28,5 +28,6 @@ public import LeanPool.SingleCopyStabilizer.QuantumRound
 public import LeanPool.SingleCopyStabilizer.Round
 public import LeanPool.SingleCopyStabilizer.SharpExactLearning
 public import LeanPool.SingleCopyStabilizer.StabilizerState
+public import LeanPool.SingleCopyStabilizer.Submission
 public import LeanPool.SingleCopyStabilizer.Symplectic
 public import LeanPool.SingleCopyStabilizer.Transcript

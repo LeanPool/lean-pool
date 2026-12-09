@@ -18,6 +18,7 @@ provenance: human
 main_declarations:
 - VirasoroProject.VirasoroAlgebra
 - VirasoroProject.sugawaraRepresentation
+- VirasoroProject.ChargedFockSpace.sugawaraRepresentation_lgen_nonneg_apply_vacuum
 main_results:
 - declaration: VirasoroProject.VirasoroAlgebra
   informal: Defines the Virasoro algebra as a one-dimensional central extension of
@@ -25,6 +26,9 @@ main_results:
 - declaration: VirasoroProject.sugawaraRepresentation
   informal: Constructs the basic bosonic Sugawara representation of the Virasoro algebra
     from locally truncated Heisenberg actions.
+- declaration: VirasoroProject.ChargedFockSpace.sugawaraRepresentation_lgen_nonneg_apply_vacuum
+  informal: The nonnegative Virasoro modes in the Sugawara representation act on the
+    charged Fock vacuum by the stated highest-weight formula.
 tags:
 - representation-theory
 - lie-algebras

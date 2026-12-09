@@ -17,3 +17,4 @@ public import LeanPool.ChipFiring.ChipFiringWithLean.PalomarSolution
 public import LeanPool.ChipFiring.ChipFiringWithLean.RRGHelpers
 public import LeanPool.ChipFiring.ChipFiringWithLean.Rank
 public import LeanPool.ChipFiring.ChipFiringWithLean.RiemannRoch
+public import LeanPool.ChipFiring.Submission

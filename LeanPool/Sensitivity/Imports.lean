@@ -16,3 +16,4 @@ public import LeanPool.Sensitivity.Main
 public import LeanPool.Sensitivity.Multilinear
 public import LeanPool.Sensitivity.Parity
 public import LeanPool.Sensitivity.Subcube
+public import LeanPool.Sensitivity.Submission

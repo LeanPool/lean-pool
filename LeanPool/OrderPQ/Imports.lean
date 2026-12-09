@@ -14,4 +14,5 @@ public import LeanPool.OrderPQ.MonoidHom
 public import LeanPool.OrderPQ.MulZMod
 public import LeanPool.OrderPQ.PrimeOrder
 public import LeanPool.OrderPQ.SemidirectProduct
+public import LeanPool.OrderPQ.Submission
 public import LeanPool.OrderPQ.TorsionBy

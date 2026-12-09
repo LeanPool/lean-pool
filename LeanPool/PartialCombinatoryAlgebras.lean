@@ -20,7 +20,8 @@ import Mathlib.Tactic.SetLike
 Source: url:https://doi.org/10.1016/S0049-237X(08)80003-1
 Authors: Andrej Bauer
 Status: verified
-Main declarations: `LeanPool.PartialCombinatoryAlgebras.PCA`
+Main declarations: `LeanPool.PartialCombinatoryAlgebras.PCA`,
+  `LeanPool.PartialCombinatoryAlgebras.PCA.eval_abstr_app`
 Tags: combinatory-algebra, lambda-calculus, computability
 MSC: 03B40, 03D75
 -/

@@ -606,3 +606,4 @@ public import LeanPool.ExactMatrixExponents.LinearAlgebra.TensorSpectrum.TensorC
 public import LeanPool.ExactMatrixExponents.LinearAlgebra.TensorSpectrum.TensorClassRankOrder
 public import LeanPool.ExactMatrixExponents.LinearAlgebra.TensorSpectrum.TensorClassSemiring
 public import LeanPool.ExactMatrixExponents.LinearAlgebra.TensorSpectrum.WeightedPolynomials
+public import LeanPool.ExactMatrixExponents.Submission

@@ -22,6 +22,7 @@ public import LeanPool.FormalizationOfBoundedArithmetic.Order
 public import LeanPool.FormalizationOfBoundedArithmetic.Register
 public import LeanPool.FormalizationOfBoundedArithmetic.Semantics
 public import LeanPool.FormalizationOfBoundedArithmetic.SimpRules
+public import LeanPool.FormalizationOfBoundedArithmetic.Submission
 public import LeanPool.FormalizationOfBoundedArithmetic.Syntax
 public import LeanPool.FormalizationOfBoundedArithmetic.V0
 public import LeanPool.FormalizationOfBoundedArithmetic.V0StrAddAssoc

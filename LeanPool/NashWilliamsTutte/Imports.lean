@@ -8,4 +8,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.NashWilliamsTutte
 public import LeanPool.NashWilliamsTutte.Auxiliary
+public import LeanPool.NashWilliamsTutte.Submission
 public import LeanPool.NashWilliamsTutte.Theorems

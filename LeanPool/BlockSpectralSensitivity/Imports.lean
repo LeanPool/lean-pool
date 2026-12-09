@@ -33,3 +33,4 @@ public import LeanPool.BlockSpectralSensitivity.Spectral.Hermitian
 public import LeanPool.BlockSpectralSensitivity.Spectral.Multiplicative
 public import LeanPool.BlockSpectralSensitivity.Spectral.OpNorm
 public import LeanPool.BlockSpectralSensitivity.Spectral.SchurTest
+public import LeanPool.BlockSpectralSensitivity.Submission

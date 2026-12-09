@@ -12,3 +12,4 @@ public import LeanPool.PatternPosetNotSperner.Defs
 public import LeanPool.PatternPosetNotSperner.Family
 public import LeanPool.PatternPosetNotSperner.SevenPoint
 public import LeanPool.PatternPosetNotSperner.StronglySperner
+public import LeanPool.PatternPosetNotSperner.Submission

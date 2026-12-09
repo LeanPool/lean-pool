@@ -27,6 +27,7 @@ public import LeanPool.CencovPetz.SimplexTopology
 public import LeanPool.CencovPetz.Splitting
 public import LeanPool.CencovPetz.SplittingInvariance
 public import LeanPool.CencovPetz.SplittingUniform
+public import LeanPool.CencovPetz.Submission
 public import LeanPool.CencovPetz.SufficientStatistic
 public import LeanPool.CencovPetz.Uniform
 public import LeanPool.CencovPetz.UniformScalarConstant

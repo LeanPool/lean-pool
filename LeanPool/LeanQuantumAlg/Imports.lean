@@ -59,6 +59,7 @@ public import LeanPool.LeanQuantumAlg.Primitives.QSP.Chebyshev
 public import LeanPool.LeanQuantumAlg.Primitives.QSP.Fourier
 public import LeanPool.LeanQuantumAlg.Primitives.SwapTest
 public import LeanPool.LeanQuantumAlg.Primitives.WalshHadamard
+public import LeanPool.LeanQuantumAlg.Submission
 public import LeanPool.LeanQuantumAlg.Util
 public import LeanPool.LeanQuantumAlg.Util.Complex
 public import LeanPool.LeanQuantumAlg.Util.Concentration

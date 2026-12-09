@@ -25,6 +25,7 @@ public import LeanPool.DehnInvariant.RhombicDodecahedron
 public import LeanPool.DehnInvariant.SectorArea
 public import LeanPool.DehnInvariant.Similarity
 public import LeanPool.DehnInvariant.Simplex
+public import LeanPool.DehnInvariant.Submission
 public import LeanPool.DehnInvariant.TensorInvariant
 public import LeanPool.DehnInvariant.TetrahedronData
 public import LeanPool.DehnInvariant.Volume

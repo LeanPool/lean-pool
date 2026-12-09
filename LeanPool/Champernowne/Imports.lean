@@ -15,3 +15,4 @@ public import LeanPool.Champernowne.DigitCount
 public import LeanPool.Champernowne.Main
 public import LeanPool.Champernowne.Positions
 public import LeanPool.Champernowne.Prefix
+public import LeanPool.Champernowne.Submission

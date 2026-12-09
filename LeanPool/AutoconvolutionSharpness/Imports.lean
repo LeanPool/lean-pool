@@ -24,4 +24,5 @@ public import LeanPool.AutoconvolutionSharpness.Parameters
 public import LeanPool.AutoconvolutionSharpness.PolyStep
 public import LeanPool.AutoconvolutionSharpness.Sharpness
 public import LeanPool.AutoconvolutionSharpness.Step
+public import LeanPool.AutoconvolutionSharpness.Submission
 public import LeanPool.AutoconvolutionSharpness.Witness

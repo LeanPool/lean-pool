@@ -58,6 +58,7 @@ public import LeanPool.ExactVolumeBinPacking.PackingStatement
 public import LeanPool.ExactVolumeBinPacking.PathDecode
 public import LeanPool.ExactVolumeBinPacking.ReadMatching
 public import LeanPool.ExactVolumeBinPacking.ScoreBridge
+public import LeanPool.ExactVolumeBinPacking.Submission
 public import LeanPool.ExactVolumeBinPacking.TripleLift
 public import LeanPool.ExactVolumeBinPacking.TypeScore
 public import LeanPool.ExactVolumeBinPacking.VolumePad

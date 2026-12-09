@@ -121,6 +121,7 @@ public import LeanPool.HopfProblem.Recognition.Smale7
 public import LeanPool.HopfProblem.Recognition.Smale8
 public import LeanPool.HopfProblem.Recognition.Smale9
 public import LeanPool.HopfProblem.Recognition.VerticalSliceDerivative
+public import LeanPool.HopfProblem.Submission
 public import LeanPool.HopfProblem.Threefold.IntervalCoefficientNorm
 public import LeanPool.HopfProblem.Threefold.MeridianConjugacy
 public import LeanPool.HopfProblem.Threefold.SixSphereComplexAtlas

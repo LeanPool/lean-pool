@@ -21,6 +21,8 @@ status: verified
 provenance: AI
 main_declarations:
 - SimpleGraph.lineGraphColoringEquivMatchingDecomposition
+- SimpleGraph.MatchingDecomposition.matchingDecomposition_lineGraphColoring
+- SimpleGraph.Coloring.lineGraphColoring_matchingDecomposition
 main_results:
 - declaration: SimpleGraph.lineGraphColoringEquivMatchingDecomposition
   informal: Proper colourings of the line graph on any palette are equivalent to partitions
@@ -47,6 +49,12 @@ main_results:
 - declaration: SimpleGraph.lineGraph_colorable_iff_matchingDecomposition
   informal: The line graph is k-colourable if and only if the graph edges decompose
     into k matchings, allowing unused colours.
+- declaration: SimpleGraph.MatchingDecomposition.matchingDecomposition_lineGraphColoring
+  informal: Converting a matching decomposition into a line-graph colouring and back
+    recovers the original decomposition.
+- declaration: SimpleGraph.Coloring.lineGraphColoring_matchingDecomposition
+  informal: Converting a line-graph colouring into a matching decomposition and back
+    recovers the original colouring.
 tags:
 - graph-theory
 - line-graphs

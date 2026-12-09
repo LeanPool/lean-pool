@@ -33,6 +33,7 @@ status:
   - declaration: Domain.Neighborhood.ApproximableMap
   - declaration: Domain.Neighborhood.trianglelefteq_of_isInitial
   - declaration: ScottMap.fix_eq
+  - declaration: Domain.ContinuousLattice.theorem_3_3
 automation:
   methods:
   - method: other

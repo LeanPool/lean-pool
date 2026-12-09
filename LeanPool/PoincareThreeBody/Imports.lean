@@ -70,4 +70,5 @@ public import LeanPool.PoincareThreeBody.ResonantOrbit
 public import LeanPool.PoincareThreeBody.RotatingEllipse
 public import LeanPool.PoincareThreeBody.SafeAverageAnalytic
 public import LeanPool.PoincareThreeBody.SafeCollisionPhase
+public import LeanPool.PoincareThreeBody.Submission
 public import LeanPool.PoincareThreeBody.ValidatedQuadrature

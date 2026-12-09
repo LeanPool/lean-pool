@@ -15,4 +15,5 @@ public import LeanPool.Triangular.Auto.HeatFlow
 public import LeanPool.Triangular.Auto.MatrixEnergy
 public import LeanPool.Triangular.Auto.TriangularHT
 public import LeanPool.Triangular.Defs
+public import LeanPool.Triangular.Submission
 public import LeanPool.Triangular.Theorems

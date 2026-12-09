@@ -17,5 +17,6 @@ public import LeanPool.MassFormula.HaarScaling
 public import LeanPool.MassFormula.Orbit
 public import LeanPool.MassFormula.RootLifting
 public import LeanPool.MassFormula.Second
+public import LeanPool.MassFormula.Submission
 public import LeanPool.MassFormula.Tame
 public import LeanPool.MassFormula.UniformizerParam

@@ -18,3 +18,4 @@ public import LeanPool.TetrahedronPacking.RecordArithmetic
 public import LeanPool.TetrahedronPacking.RecordDensity
 public import LeanPool.TetrahedronPacking.RecordGeometry
 public import LeanPool.TetrahedronPacking.SimplexVolume
+public import LeanPool.TetrahedronPacking.Submission

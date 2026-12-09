@@ -17,3 +17,4 @@ public import LeanPool.Shannon1948Formalization.Entropy.Joint
 public import LeanPool.Shannon1948Formalization.Entropy.Properties
 public import LeanPool.Shannon1948Formalization.Entropy.Rational
 public import LeanPool.Shannon1948Formalization.Entropy.Uniform
+public import LeanPool.Shannon1948Formalization.Submission

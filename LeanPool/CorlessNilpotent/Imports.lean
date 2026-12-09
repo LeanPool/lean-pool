@@ -11,4 +11,5 @@ public import LeanPool.CorlessNilpotent.Main
 public import LeanPool.CorlessNilpotent.Matrix
 public import LeanPool.CorlessNilpotent.Parity
 public import LeanPool.CorlessNilpotent.Path
+public import LeanPool.CorlessNilpotent.Submission
 public import LeanPool.CorlessNilpotent.Vectors

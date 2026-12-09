@@ -14,3 +14,4 @@ public import LeanPool.ClassicalGraphColouring.Galvin.Orientation
 public import LeanPool.ClassicalGraphColouring.Konig.Basic
 public import LeanPool.ClassicalGraphColouring.Orientations.GallaiRoy
 public import LeanPool.ClassicalGraphColouring.Spectrum.Bounds
+public import LeanPool.ClassicalGraphColouring.Submission

@@ -24,6 +24,7 @@ main_declarations:
 - LeanPool.DemazureProduct.SkewShapes.LatticePath.shape_σ
 - LeanPool.DemazureProduct.SkewShapes.shapeFactorizationEquiv
 - LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv
+- LeanPool.DemazureProduct.ASP321a.dprod_le_iff_isolated
 main_results:
 - declaration: LeanPool.DemazureProduct.AspPerm.star
   informal: Defines the extended Demazure product on almost-sign-preserving permutations.
@@ -64,6 +65,9 @@ main_results:
   source_ref: https://github.com/npflueger/demazure/blob/21522a502e3c07c09d5efd62c8dff19f95039662/Demazure/SkewShapes/HeckeFactorization.lean
   informal: Identifies Hecke factorizations into shift-zero permutations with chains
     of skew shapes.
+- declaration: LeanPool.DemazureProduct.ASP321a.dprod_le_iff_isolated
+  informal: The Demazure product inequality is equivalent to isolation in the specified
+    intersection of inversion sets.
 tags:
 - algebraic-combinatorics
 - demazure-product

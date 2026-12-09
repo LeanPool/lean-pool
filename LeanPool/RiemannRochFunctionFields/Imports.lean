@@ -41,5 +41,6 @@ public import LeanPool.RiemannRochFunctionFields.RiemannRochTheorem.Basic
 public import LeanPool.RiemannRochFunctionFields.RiemannRochTheorem.Corollaries
 public import LeanPool.RiemannRochFunctionFields.RiemannRochTheorem.Regression
 public import LeanPool.RiemannRochFunctionFields.SeparableRelNorm
+public import LeanPool.RiemannRochFunctionFields.Submission
 public import LeanPool.RiemannRochFunctionFields.WeilDifferential
 public import LeanPool.RiemannRochFunctionFields.WeilDifferential.Basic

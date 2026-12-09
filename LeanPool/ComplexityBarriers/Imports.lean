@@ -11,3 +11,4 @@ public import LeanPool.ComplexityBarriers.CircuitLowerBounds
 public import LeanPool.ComplexityBarriers.Enumeration
 public import LeanPool.ComplexityBarriers.MetaBarriers
 public import LeanPool.ComplexityBarriers.ProofComplexity
+public import LeanPool.ComplexityBarriers.Submission

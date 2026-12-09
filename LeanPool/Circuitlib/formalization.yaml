@@ -32,6 +32,7 @@ status:
   - declaration: Circuit.SequentialCircuitCategory.tensorHom_causal
   - declaration: Circuit.BelnapLevel.instSemilatticeSup
   - declaration: Circuit.CombinationalCircuit.adder_def
+  - declaration: Circuit.SequentialCircuitCategory.triangle
 automation:
   methods:
   - method: manual

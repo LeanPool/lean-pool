@@ -203,4 +203,5 @@ public import LeanPool.InfinitaryLogic.Scott.Height.Defs
 public import LeanPool.InfinitaryLogic.Scott.Rank
 public import LeanPool.InfinitaryLogic.Scott.RefinementCount
 public import LeanPool.InfinitaryLogic.Scott.Sentence
+public import LeanPool.InfinitaryLogic.Submission
 public import LeanPool.InfinitaryLogic.Util

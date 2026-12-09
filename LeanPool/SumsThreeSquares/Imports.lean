@@ -8,4 +8,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.SumsThreeSquares
 public import LeanPool.SumsThreeSquares.MinkowskiConvex
+public import LeanPool.SumsThreeSquares.Submission
 public import LeanPool.SumsThreeSquares.SumThreeSquares

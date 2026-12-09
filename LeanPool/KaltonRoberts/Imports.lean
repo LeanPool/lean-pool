@@ -23,4 +23,5 @@ public import LeanPool.KaltonRoberts.PipelineEps
 public import LeanPool.KaltonRoberts.Pippenger
 public import LeanPool.KaltonRoberts.PippengerProof
 public import LeanPool.KaltonRoberts.Recombination
+public import LeanPool.KaltonRoberts.Submission
 public import LeanPool.KaltonRoberts.UniformRecombination

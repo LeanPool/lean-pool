@@ -17,3 +17,4 @@ public import LeanPool.KrohnRhodes.Foundations.LocalDivisor
 public import LeanPool.KrohnRhodes.Foundations.MonoidWreathBridge
 public import LeanPool.KrohnRhodes.Foundations.WreathProduct
 public import LeanPool.KrohnRhodes.PrimeDecomposition
+public import LeanPool.KrohnRhodes.Submission

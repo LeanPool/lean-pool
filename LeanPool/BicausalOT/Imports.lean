@@ -44,3 +44,4 @@ public import LeanPool.BicausalOT.Solution
 public import LeanPool.BicausalOT.SolutionCapacitability
 public import LeanPool.BicausalOT.SolutionJvN
 public import LeanPool.BicausalOT.SolutionPolish
+public import LeanPool.BicausalOT.Submission

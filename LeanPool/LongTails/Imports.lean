@@ -22,5 +22,6 @@ public import LeanPool.LongTails.Proofs.GeneralizedMixedRate
 public import LeanPool.LongTails.Proofs.GeneralizedSelfNormalizedConvergence
 public import LeanPool.LongTails.Setups.GeneralizedSmoothAndConvex
 public import LeanPool.LongTails.Setups.SmoothAndConvex
+public import LeanPool.LongTails.Submission
 public import LeanPool.LongTails.Template
 public import LeanPool.LongTails.Theorems.GeneralizedSelfNormalizedConvex

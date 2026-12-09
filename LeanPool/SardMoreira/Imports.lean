@@ -22,6 +22,7 @@ public import LeanPool.SardMoreira.MeasureComap
 public import LeanPool.SardMoreira.MeasureNNReal
 public import LeanPool.SardMoreira.NormedSpace
 public import LeanPool.SardMoreira.OuterMeasureDeriv
+public import LeanPool.SardMoreira.Submission
 public import LeanPool.SardMoreira.ToMathlib
 public import LeanPool.SardMoreira.ToMathlib.ContinuousLinearMap
 public import LeanPool.SardMoreira.ToMathlib.PR31960

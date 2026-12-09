@@ -41,6 +41,7 @@ public import LeanPool.NanofluidFormal.StartupEvolution
 public import LeanPool.NanofluidFormal.StartupExplicit
 public import LeanPool.NanofluidFormal.StartupGrowth
 public import LeanPool.NanofluidFormal.StartupSpectral
+public import LeanPool.NanofluidFormal.Submission
 public import LeanPool.NanofluidFormal.Truncation
 public import LeanPool.NanofluidFormal.Uniqueness
 public import LeanPool.NanofluidFormal.Upstream.GlobalExistence

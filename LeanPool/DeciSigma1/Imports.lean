@@ -81,6 +81,7 @@ public import LeanPool.DeciSigma1.Semantics.Order
 public import LeanPool.DeciSigma1.Semantics.PrefixSet
 public import LeanPool.DeciSigma1.Semantics.Selector
 public import LeanPool.DeciSigma1.Semantics.Tree
+public import LeanPool.DeciSigma1.Submission
 public import LeanPool.DeciSigma1.Words.Basic
 public import LeanPool.DeciSigma1.Words.Deletion
 public import LeanPool.DeciSigma1.Words.Periods

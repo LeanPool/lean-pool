@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.LieTrotter
 public import LeanPool.LieTrotter.Basic
 public import LeanPool.LieTrotter.Commutator
+public import LeanPool.LieTrotter.Submission

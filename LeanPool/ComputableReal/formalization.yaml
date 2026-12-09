@@ -31,6 +31,7 @@ status:
   - declaration: IsComputable
   - declaration: Computableℝ.instField
   - declaration: ComputableℝSeq.Sqrt.sqrtq
+  - declaration: ComputableℝSeq.equiv_iff
 automation:
   methods:
   - method: manual

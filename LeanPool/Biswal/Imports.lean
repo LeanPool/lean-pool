@@ -7,5 +7,6 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Biswal
+public import LeanPool.Biswal.Submission
 public import LeanPool.Biswal.Theorem1
 public import LeanPool.Biswal.Theorem23

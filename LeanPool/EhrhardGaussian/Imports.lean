@@ -130,3 +130,4 @@ public import LeanPool.EhrhardGaussian.Provider.GaussianConvexity
 public import LeanPool.EhrhardGaussian.Results.EhrhardInequality
 public import LeanPool.EhrhardGaussian.Results.EhrhardTypeCharacterization
 public import LeanPool.EhrhardGaussian.Results.GaussianConvexity
+public import LeanPool.EhrhardGaussian.Submission

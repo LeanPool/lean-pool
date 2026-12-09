@@ -33,6 +33,7 @@ status:
   - declaration: PuiseuxSeries.isAlgebraic
   - declaration: PuiseuxSeries.mem_subfield_iff_support
   - declaration: Polynomial.Monic.exists_factorization_rootMultiplicity
+  - declaration: PuiseuxSeries.exists_root_mem_subfield
 automation:
   methods:
   - method: other

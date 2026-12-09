@@ -11,3 +11,4 @@ public import LeanPool.ListEdgeColoringComplete.Basic
 public import LeanPool.ListEdgeColoringComplete.Certificate
 public import LeanPool.ListEdgeColoringComplete.Main
 public import LeanPool.ListEdgeColoringComplete.Polynomial
+public import LeanPool.ListEdgeColoringComplete.Submission

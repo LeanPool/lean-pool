@@ -72,4 +72,5 @@ public import LeanPool.ACMax.Spectral.AlgConnK2
 public import LeanPool.ACMax.Spectral.RayleighLower
 public import LeanPool.ACMax.Spectral.RayleighUpper
 public import LeanPool.ACMax.Spectral.TestVector
+public import LeanPool.ACMax.Submission
 public import LeanPool.ACMax.UpperBound

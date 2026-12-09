@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.MoserLatticeColorings
 public import LeanPool.MoserLatticeColorings.Basic
 public import LeanPool.MoserLatticeColorings.Ring
+public import LeanPool.MoserLatticeColorings.Submission

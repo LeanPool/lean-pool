@@ -260,4 +260,5 @@ public import LeanPool.DistinctDistances.S4SoundMoment
 public import LeanPool.DistinctDistances.S4SoundPalette
 public import LeanPool.DistinctDistances.SecondMomentLowerSum
 public import LeanPool.DistinctDistances.ShortChainRowFacts
+public import LeanPool.DistinctDistances.Submission
 public import LeanPool.DistinctDistances.ThinAnnulus
