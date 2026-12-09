@@ -29,6 +29,7 @@ status:
   - declaration: CategoryTheory.FactorizationSystem
   - declaration: CategoryTheory.orthogonal
   - declaration: CategoryTheory.right_orthogonal_complement
+  - declaration: CategoryTheory.factorization_iso_is_unique_slice
 automation:
   methods:
   - method: manual

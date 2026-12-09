@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from lean_pool.queue_guard import group_changes, separation_errors
+from lean_pool.queue_guard import challenge_migration, group_changes, separation_errors
 
 
 def test_separate_content_and_infrastructure_prs_can_share_batch(
@@ -49,6 +49,32 @@ def test_challenge_migration_exception_expires_and_has_exact_scope() -> None:
     assert separation_errors(paths[1:], base_has_marker=False)
     assert separation_errors(paths + ["python/other.py"], base_has_marker=False)
     assert separation_errors(paths + ["LeanPool.lean"], base_has_marker=False)
+
+
+@pytest.mark.parametrize(
+    ("stray", "accepted"),
+    [
+        ([], True),
+        (["python/other.py"], False),
+        (["LeanPool/A/sub/formalization.yaml"], False),
+    ],
+)
+def test_challenge_migration_accepts_only_project_root_manifests(
+    stray: list[str], accepted: bool
+) -> None:
+    """A migration can update project records within its existing scope."""
+    paths = [
+        "LeanPool/A/Challenge.lean",
+        "LeanPool/A/Submission.lean",
+        "LeanPool/projects/a.yaml",
+        "LeanPool/A/formalization.yaml",
+        "scripts/ci/LeanPoolLinters/Challenge.lean",
+        "python/lean_pool/quality.py",
+        *stray,
+    ]
+    assert challenge_migration(paths, base_has_marker=False) is accepted
+    assert (not separation_errors(paths, base_has_marker=False)) is accepted
+    assert not challenge_migration(paths, base_has_marker=True)
 
 
 @pytest.mark.parametrize(

@@ -29,6 +29,8 @@ status:
   - declaration: OmegaQuasiBorelSpace
   - declaration: QuasiBorelSpace.ProbabilityMeasure
   - declaration: QuasiBorelSpace.IsHom
+  - declaration: QuasiBorelHom.curry_uncurry
+  - declaration: QuasiBorelHom.uncurry_curry
 automation:
   methods:
   - method: manual

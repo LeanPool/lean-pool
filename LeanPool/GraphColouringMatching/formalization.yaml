@@ -36,6 +36,8 @@ status:
   - declaration: SimpleGraph.MatchingDecomposition.card_edges_eq_sum
   - declaration: SimpleGraph.MatchingDecomposition.cardinal_edges_eq_sum
   - declaration: SimpleGraph.lineGraph_colorable_iff_matchingDecomposition
+  - declaration: SimpleGraph.MatchingDecomposition.matchingDecomposition_lineGraphColoring
+  - declaration: SimpleGraph.Coloring.lineGraphColoring_matchingDecomposition
 automation:
   methods:
   - method: other

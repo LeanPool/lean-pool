@@ -46,7 +46,12 @@ def challenge_migration(paths: list[str], base_has_marker: bool) -> bool:
     if base_has_marker or CHALLENGE_MIGRATION_MARKER not in paths:
         return False
     if any(
-        not is_content(path) and path not in CHALLENGE_MIGRATION_FILES for path in paths
+        not (
+            is_content(path)
+            or _is_project_formalization(path)
+            or path in CHALLENGE_MIGRATION_FILES
+        )
+        for path in paths
     ):
         return False
     return any(
@@ -75,6 +80,11 @@ def is_content(path: str) -> bool:
     )
 
 
+def _is_project_formalization(path: str) -> bool:
+    """Identify a project-root formalization record."""
+    return bool(re.fullmatch(r"LeanPool/[^/]+/formalization\.yaml", path))
+
+
 def separation_errors(
     paths: list[str], *, legacy: bool = False, base_has_marker: bool = True
 ) -> list[str]:
@@ -90,7 +100,7 @@ def separation_errors(
     other = {
         path
         for path in set(paths) - set(content)
-        if not re.fullmatch(r"LeanPool/[^/]+/formalization\.yaml", path)
+        if not _is_project_formalization(path)
     }
     if content and other - BUMP_METADATA:
         if challenge_migration(paths, base_has_marker):

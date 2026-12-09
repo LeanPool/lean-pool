@@ -28,6 +28,7 @@ status:
   main_results:
   - declaration: VirasoroProject.VirasoroAlgebra
   - declaration: VirasoroProject.sugawaraRepresentation
+  - declaration: VirasoroProject.ChargedFockSpace.sugawaraRepresentation_lgen_nonneg_apply_vacuum
 automation:
   methods:
   - method: manual

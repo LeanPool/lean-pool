@@ -35,6 +35,7 @@ status:
   main_results:
   - declaration: LeanPool.EilenbergZilber.BisimplicialObject.eilenbergZilber
   - declaration: LeanPool.EilenbergZilber.BisimplicialObject.eilenbergZilberNormalized
+  - declaration: LeanPool.EilenbergZilber.BisimplicialObject.normalizedAW_shuffle_eq
 automation:
   methods:
   - method: other

@@ -17,6 +17,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientLimit
 public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestFunctions
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
+public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakEquation
 public import LeanPool.CutoffRigidity.Friedrichs.ContinuousRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionDynkin
@@ -1176,4 +1177,66 @@ public theorem problem_exists_gradient_limit :
                ↥(MeasureTheory.Lp ℝ 2 (CutoffRigidity.Riemann.Diff.chartNu F V x₀)))
                (fun (n : ℕ) ↦ CutoffRigidity.Riemann.Diff.testPullLp F hV hμ x₀ (a n))
                Filter.atTop (nhds (CutoffRigidity.Riemann.Diff.lpPullLp F hV hμ x₀ u)) :=
+  sorry
+
+open Bundle Filter MeasureTheory Set CutCur CutoffRigidity.Riemann.Diff
+open scoped ContDiff ENNReal InnerProductSpace Manifold Topology
+
+public theorem problem_exists_chart_weak_gradient :
+    ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+      [MeasurableSpace F] [BorelSpace F]
+      {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [MeasurableSpace M] [BorelSpace M]
+      {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
+      (hμ : IsWeightedVolume F μ V) (center : M) {u : M →₂[μ] ℝ},
+      u ∈ (diffFormData F hV hμ).Q →
+      ∃ G : Lp F 2 (chartNu F V center),
+        ∀ {ψ : F → ℝ}, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+          tsupport ψ ⊆ (chartAt F center).target → ∀ w : F,
+          ∫ z, (u : M → ℝ) ((chartAt F center).symm z) * fderiv ℝ ψ z w =
+            -∫ z, inner ℝ (G z) w * ψ z :=
+  sorry
+
+public theorem problem_chart_weak_equation :
+    ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+      [MeasurableSpace F] [BorelSpace F]
+      {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [MeasurableSpace M] [BorelSpace M]
+      {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
+      (hμ : IsWeightedVolume F μ V) (center : M) {u : M →₂[μ] ℝ}
+      (hu : u ∈ (diffFormData F hV hμ).Q) {lam : ℝ} (g : M →₂[μ] ℝ) (representative : M → ℝ),
+      Measurable representative →
+      (g : M → ℝ) =ᵐ[μ] representative →
+      (∀ b : (diffFormData F hV hμ).Q,
+        (diffFormData F hV hμ).E ⟨u, hu⟩ b + lam * inner ℝ u (b : M →₂[μ] ℝ) =
+          inner ℝ g (b : M →₂[μ] ℝ)) →
+      ∃ G : Lp F 2 (chartNu F V center),
+        (∀ {ψ : F → ℝ}, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+          tsupport ψ ⊆ (chartAt F center).target → ∀ w : F,
+          ∫ z, (u : M → ℝ) ((chartAt F center).symm z) * fderiv ℝ ψ z w =
+            -∫ z, inner ℝ (G z) w * ψ z) ∧
+        ∀ {ψ : F → ℝ}, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+          tsupport ψ ⊆ (chartAt F center).target →
+          (∫ z in (chartAt F center).target,
+            inner ℝ (weightedChartCoeff F V center z (G z)) (gradient ψ z)) +
+            lam * (∫ z in (chartAt F center).target,
+              weightedChartDensity F V center z * ((u : M → ℝ) ((chartAt F center).symm z) * ψ z)) =
+            ∫ z in (chartAt F center).target,
+              weightedChartDensity F V center z *
+                (representative ((chartAt F center).symm z) * ψ z) :=
+  sorry
+
+public theorem problem_memLp_chartNu_restrict :
+    ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+      [MeasurableSpace F] [BorelSpace F]
+      {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      {V : M → ℝ} (center : M) {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞} {f : F → E},
+      MemLp f p (chartNu F V center) → ∀ {K : Set F},
+      IsCompact K → K ⊆ (chartAt F center).target → Continuous V → MemLp f p (volume.restrict K) :=
   sorry

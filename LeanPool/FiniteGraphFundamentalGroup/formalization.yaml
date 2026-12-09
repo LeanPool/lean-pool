@@ -39,6 +39,7 @@ status:
   - declaration: FiniteGraphFreeGroup.graphRealization_tree_simplyConnected
   - declaration: FiniteGraphFreeGroup.graphFundamentalGroup_subsingleton_iff_cycleRank_zero
   - declaration: FiniteGraphFreeGroup.graphFundamentalGroupFreeAbelianizationEquiv
+  - declaration: FiniteGraphFreeGroup.proved_topological_fundamental_group_free_rank
 automation:
   methods:
   - method: other

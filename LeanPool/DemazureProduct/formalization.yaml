@@ -41,6 +41,7 @@ status:
   - declaration: LeanPool.DemazureProduct.Transpositions.starSigma
   - declaration: LeanPool.DemazureProduct.ASP321a.dprod_eq_iff
   - declaration: LeanPool.DemazureProduct.Tableaux.setValuedTableauEquivHeckeFactorization
+  - declaration: LeanPool.DemazureProduct.ASP321a.dprod_le_iff_isolated
 automation:
   methods:
   - method: other
