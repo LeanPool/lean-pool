@@ -1,0 +1,59 @@
+name: Documentation retry
+
+'on':
+  # Three daily documentation runs in two weeks failed on a GitHub error and
+  # passed when the failed job was run again by hand: the Pages action did not
+  # find the artifact uploaded two seconds earlier (November 25 and December 8,
+  # 2026) and a render job was lost to an internal error (November 29). Until
+  # someone re-runs the job the site stays a day old and the announcement job
+  # defers every project merged since.
+  workflow_run:
+    workflows: [Daily documentation]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  retry:
+    name: Re-run failed documentation jobs once
+    # Only the first attempt: a failure that repeats needs a diagnosis.
+    if: >-
+      github.event.workflow_run.conclusion == 'failure'
+      && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Re-run the failed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          # The event describes the run when its first attempt ended. Someone
+          # may have re-run it since, and this job can itself be re-run.
+          state=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" \
+            --jq '"\(.run_attempt) \(.status) \(.conclusion) \(.run_number)"')
+          read -r attempt status conclusion number <<< "$state" || true
+          if [ "$attempt $status $conclusion" != "1 completed failure" ]; then
+            echo "::notice::Run ${RUN_ID} is now at '${state}'; not re-running it."
+            exit 0
+          fi
+          # A newer run publishes instead: the deploy job refuses a superseded
+          # run, and its re-run would wait in the publisher's concurrency group,
+          # where a waiting run replaces another waiting run.
+          latest=$(gh api --method GET \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
+            -f branch=main -F exclude_pull_requests=true -F per_page=1 \
+            --jq '.workflow_runs[0].run_number')
+          if ! [[ "$latest" =~ ^[0-9]+$ && "$number" =~ ^[0-9]+$ ]]; then
+            echo "::error::Could not determine the latest Documentation run on main."
+            exit 1
+          fi
+          if (( latest > number )); then
+            echo "::notice::Run ${number} is superseded by run ${latest}; not re-running it."
+            exit 0
+          fi
+          gh api --method POST \
+            "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/rerun-failed-jobs"
