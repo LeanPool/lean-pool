@@ -47,14 +47,6 @@ def delaunay (w : Phase 2) : Phase 2 := orbitMapR (w.1 0) (w.1 1) (w.2 0) (eccOf
 
 section Frame
 
-private theorem pSq (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
-private theorem pDot (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
-private theorem pCross (v w : Fin 2 → ℝ) : planeCross v w = v 0 * w 1 - v 1 * w 0 := rfl
-
 variable {L e u : ℝ}
 
 private theorem one_sub_mul_cos_pos (he0 : 0 ≤ e) (he1 : e < 1) (u : ℝ) :
@@ -69,7 +61,7 @@ private theorem frame_sq_pos (he0 : 0 ≤ e) (he1 : e < 1) :
     planeSq (orbitFrame L e u).1 = (L ^ 2 * (1 - e * Real.cos u)) ^ 2 := by
   have hk := sqrt_sq_one he1 he0
   have hs := Real.sin_sq_add_cos_sq u
-  simp only [orbitFrame, pSq, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [orbitFrame, planeSq_fin2, Matrix.cons_val_zero, Matrix.cons_val_one]
   linear_combination (L ^ 4 * Real.sin u ^ 2) * hk + (L ^ 4 * (1 - e ^ 2)) * hs
 
 private theorem frame_radius (hL : 0 < L) (he0 : 0 ≤ e) (he1 : e < 1) :
@@ -84,7 +76,7 @@ private theorem frame_speed_sq (hL : 0 < L) (he0 : 0 ≤ e) (he1 : e < 1) :
   have hk := sqrt_sq_one he1 he0
   have hs := Real.sin_sq_add_cos_sq u
   have hD := one_sub_mul_cos_pos he0 he1 u
-  simp only [orbitFrame, pSq, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [orbitFrame, planeSq_fin2, Matrix.cons_val_zero, Matrix.cons_val_one]
   field_simp
   linear_combination Real.cos u ^ 2 * hk + hs
 
@@ -92,7 +84,7 @@ private theorem frame_dot (hL : 0 < L) (he0 : 0 ≤ e) (he1 : e < 1) :
     planeDot (orbitFrame L e u).1 (orbitFrame L e u).2 = L * e * Real.sin u := by
   have hk := sqrt_sq_one he1 he0
   have hD := one_sub_mul_cos_pos he0 he1 u
-  simp only [orbitFrame, pDot, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [orbitFrame, planeDot_fin2, Matrix.cons_val_zero, Matrix.cons_val_one]
   field_simp
   have hD' : 0 < 1 - Real.cos u * e := by linarith [mul_comm e (Real.cos u)]
   rw [div_eq_iff hD'.ne']
@@ -102,7 +94,7 @@ private theorem frame_cross (hL : 0 < L) (he0 : 0 ≤ e) (he1 : e < 1) :
     planeCross (orbitFrame L e u).1 (orbitFrame L e u).2 = L * √(1 - e ^ 2) := by
   have hs := Real.sin_sq_add_cos_sq u
   have hD := one_sub_mul_cos_pos he0 he1 u
-  simp only [orbitFrame, pCross, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [orbitFrame, planeCross_fin2, Matrix.cons_val_zero, Matrix.cons_val_one]
   field_simp
   have hD' : 0 < 1 - Real.cos u * e := by linarith [mul_comm e (Real.cos u)]
   rw [div_eq_iff hD'.ne']
@@ -111,9 +103,6 @@ private theorem frame_cross (hL : 0 < L) (he0 : 0 ≤ e) (he1 : e < 1) :
 end Frame
 
 section OrbitIdentities
-
-private theorem pSq' (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
 
 private theorem planeSq_rot (g : ℝ) (v : Fin 2 → ℝ) : planeSq (rot g v) = planeSq v := by
   rw [← planeLength_sq, planeLength_rot, planeLength_sq]

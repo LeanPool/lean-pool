@@ -37,12 +37,6 @@ open KAM KAM.Kepler
 
 section PoincareChart
 
-private theorem sy_planeDot (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
-private theorem sy_planeSq (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 section ElementsAlgebra
 
 /-- Unit-level identities for `q̂ = K c - v + δ v`, `p̂ = J₀ (c - δ v)` with `|c| = 1`,
@@ -98,7 +92,7 @@ private theorem sy_elements_alg {m κ Λ K : ℝ} (hm : 0 < m) (hκ : 0 < κ) (h
       κ⁻¹ • ((planeSq p / m ^ 2 - κ / planeLength q) • q - (planeDot q p / m ^ 2) • p) = V := by
   obtain ⟨d, hd⟩ : ∃ d, planeDot V c = d := ⟨_, rfl⟩
   rw [hd] at hq hp hJ
-  have hd' : V 0 * c 0 + V 1 * c 1 = d := by rw [← hd, sy_planeDot]
+  have hd' : V 0 * c 0 + V 1 * c 1 = d := by rw [← hd, planeDot_fin2]
   have h1K : (1 + K) ≠ 0 := by linarith
   obtain ⟨de, hdedef⟩ : ∃ de, de = d / (1 + K) := ⟨_, rfl⟩
   rw [← hdedef] at hq hp
@@ -124,11 +118,11 @@ private theorem sy_elements_alg {m κ Λ K : ℝ} (hm : 0 < m) (hκ : 0 < κ) (h
   rw [hd'] at U1 U2 U3 U4 U5a U5b
   -- the lengths
   have hqsq : planeSq q = (a * (1 - d)) ^ 2 := by
-    rw [sy_planeSq, hq0, hq1]; linear_combination a ^ 2 * U1
+    rw [planeSq_fin2, hq0, hq1]; linear_combination a ^ 2 * U1
   have hqlen : planeLength q = a * (1 - d) := by
     unfold planeLength; rw [hqsq]; exact Real.sqrt_sq (by positivity)
   have hpsq : planeSq p = M ^ 2 * (1 - d ^ 2) := by
-    rw [sy_planeSq, hp0, hp1]; linear_combination M ^ 2 * U2
+    rw [planeSq_fin2, hp0, hp1]; linear_combination M ^ 2 * U2
   have haMJ : a * M * (1 - d) = Λ := by rw [hadef, hMdef]; field_simp
   have hcross : planeCross q p = Λ * K := by
     unfold planeCross
@@ -140,7 +134,7 @@ private theorem sy_elements_alg {m κ Λ K : ℝ} (hm : 0 < m) (hκ : 0 < κ) (h
       _ = a * M * (K * (1 - d)) := by rw [U3]
       _ = Λ * K := by rw [← haMJ]; ring
   have hdot : planeDot q p = Λ * (V 0 * c 1 - V 1 * c 0) := by
-    rw [sy_planeDot, hq0, hq1, hp0, hp1]
+    rw [planeDot_fin2, hq0, hq1, hp0, hp1]
     calc a * (K * c 0 - V 0 + de * V 0) * (M * (-c 1 + de * V 1)) +
           a * (K * c 1 - V 1 + de * V 1) * (M * (c 0 - de * V 0))
         = a * M * ((K * c 0 - V 0 + de * V 0) * (-c 1 + de * V 1) +
@@ -209,7 +203,7 @@ theorem poincare_elements {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {w : Phase 2}
   have hc : orbitalUnit (poincareF w) 0 ^ 2 + orbitalUnit (poincareF w) 1 ^ 2 = 1 := by
     simp [orbitalUnit, Real.cos_sq_add_sin_sq]
   have hv : poincareV w 0 ^ 2 + poincareV w 1 ^ 2 = 1 - poincareK w ^ 2 := by
-    rw [← sy_planeSq]; exact hsq
+    rw [← planeSq_fin2]; exact hsq
   have hJ' : 0 < 1 - planeDot (poincareV w) (orbitalUnit (poincareF w)) := hJ
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := sy_elements_alg hm hκ hΛ hK (orbitalUnit (poincareF w))
     (poincareV w) hc hv hJ' (poincare m κ w).1 (poincare m κ w).2 rfl rfl
@@ -238,7 +232,7 @@ theorem poincare_circular {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {lam Λ : ℝ
   rw [hK, hV, hF]
   refine Prod.ext ?_ ?_
   · ext i; fin_cases i <;> simp [orbitalUnit]
-  · ext i; fin_cases i <;> simp [orbitalUnit, keplerJac, quarterTurn, sy_planeDot] <;>
+  · ext i; fin_cases i <;> simp [orbitalUnit, keplerJac, quarterTurn, planeDot_fin2] <;>
       field_simp <;> simp
 
 private theorem sy_eccOf_scaled {m : ℝ} (hm : 0 < m) {Λ Γ : ℝ} (hΛ : 0 < Λ) :
@@ -343,10 +337,10 @@ private theorem sy_delaunayMK_eq {m κ : ℝ} (hm : 0 < m) {ℓ g Λ Γ : ℝ} (
 
 private theorem sy_planeLength_unit (x : ℝ) :
     planeLength (![Real.cos x, Real.sin x] : Fin 2 → ℝ) = 1 := by
-  simp [planeLength, sy_planeSq, Real.cos_sq_add_sin_sq]
+  simp [planeLength, planeSq_fin2, Real.cos_sq_add_sin_sq]
 
 private theorem sy_planeSq_unit (x : ℝ) : planeSq (![-Real.sin x, Real.cos x] : Fin 2 → ℝ) = 1 := by
-  simp only [sy_planeSq, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [planeSq_fin2, Matrix.cons_val_zero, Matrix.cons_val_one]
   nlinarith [Real.cos_sq_add_sin_sq x]
 
 /-- Mean values over `λ` of the chart (`bpP:p7:kepler` (c) transported; includes the circular

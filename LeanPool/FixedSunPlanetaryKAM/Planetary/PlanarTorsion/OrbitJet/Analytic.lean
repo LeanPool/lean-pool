@@ -55,12 +55,6 @@ def p11cJetEq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Aux
 
-private theorem planeSq_two (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
-private theorem planeDot_two (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
 private theorem planeSq_lt_one {v : Fin 2 → ℝ} (hv : planeLength v < 1) : planeSq v < 1 := by
   have h : planeLength v ^ 2 < 1 := by
     have := planeLength_nonneg v; nlinarith
@@ -86,7 +80,7 @@ private theorem analyticAt_orbit_component (lam : ℝ) {v : Fin 2 → ℝ} (hv :
     AnalyticAt.comp (g := Real.sin) (f := fun v : Fin 2 → ℝ => keplerLong lam v) (x := v)
       (Real.contDiff_sin (n := ω)).contDiffAt.analyticAt hF
   have hsq : AnalyticAt ℝ (fun v : Fin 2 → ℝ => planeSq v) v := by
-    simp only [planeSq_two]
+    simp only [planeSq_fin2]
     exact ((analyticAt_apply 0 v).pow 2).add ((analyticAt_apply 1 v).pow 2)
   have hpos : 0 < 1 - planeSq v := sub_pos.2 (planeSq_lt_one hv)
   have hk : AnalyticAt ℝ (fun v : Fin 2 → ℝ => sqrt (1 - planeSq v)) v :=
@@ -94,7 +88,7 @@ private theorem analyticAt_orbit_component (lam : ℝ) {v : Fin 2 → ℝ} (hv :
   have hk0 : 0 ≤ sqrt (1 - planeSq v) := Real.sqrt_nonneg _
   have hd : AnalyticAt ℝ
       (fun v : Fin 2 → ℝ => planeDot v (orbitalUnit (keplerLong lam v))) v := by
-    simp only [planeDot_two, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [planeDot_fin2, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
     exact ((analyticAt_apply 0 v).mul hcos).add ((analyticAt_apply 1 v).mul hsin)
   have hm : AnalyticAt ℝ (fun v : Fin 2 → ℝ =>
       planeDot v (orbitalUnit (keplerLong lam v)) / (1 + sqrt (1 - planeSq v))) v :=
@@ -134,7 +128,7 @@ theorem orbit_poincare_bridge (lam L : ℝ) (hL : 0 < L) (u : Fin 2 → ℝ)
   intro w q
   have hw : w ∈ poincareDom := by
     refine ⟨hL, ?_⟩
-    simp only [poincareGamma, w, planeSq_two] at hu ⊢
+    simp only [poincareGamma, w, planeSq_fin2] at hu ⊢
     simpa using hu
   obtain ⟨-, hK, -, -, hsq, -, -⟩ := poincare_facts hw
   have hk : sqrt (1 - planeSq (poincareV w)) = poincareK w := by

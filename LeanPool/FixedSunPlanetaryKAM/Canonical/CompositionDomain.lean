@@ -65,26 +65,13 @@ def ComposeData.gauge {D : Set (Fin n → ℂ)} {r s r' s' ρ σ Φ : ℝ}
     ((Fin n → ℂ) × (Fin n → ℂ)) ≃L[ℂ] ((Fin n → ℂ) × (Fin n → ℂ)) :=
   scaleCLE ρ σ hd.hρ hd.hσ
 
-/-- A point at scaled distance `≤ c` from `𝒟_{r₀, s₀}` lies in `𝒟_{r₀ + ρ c, s₀ + σ c}`. -/
-theorem mem_Dom_of_scaledNorm_le {D : Set (Fin n → ℂ)} {ρ σ c r₀ s₀ : ℝ} (hρ : 0 < ρ) (hσ : 0 < σ)
-    (hc : 0 < c) (hr₀ : 0 < r₀) (hs₀ : 0 < s₀) {z w : (Fin n → ℂ) × (Fin n → ℂ)}
-    (hz : z ∈ Dom n D r₀ s₀) (hw : scaledNorm ρ σ (w - z) ≤ c) :
-    w ∈ Dom n D (r₀ + ρ * c) (s₀ + σ * c) := by
-  have h1 : ‖w.1 - z.1‖ / σ ≤ c := (le_max_left _ _).trans hw
-  have h2 : ‖w.2 - z.2‖ / ρ ≤ c := (le_max_right _ _).trans hw
-  refine polydisc_subset_Dom hr₀ (by nlinarith) hs₀ (by nlinarith) hz ⟨?_, ?_⟩
-  · rw [div_le_iff₀ hσ] at h1
-    linarith
-  · rw [div_le_iff₀ hρ] at h2
-    linarith
-
 namespace ComposeData
 
 variable {D : Set (Fin n → ℂ)} {r s r' s' ρ σ Φ : ℝ} {φ : (Fin n → ℂ) × (Fin n → ℂ) → ℂ}
 
 theorem scaledNorm_field_le (hd : ComposeData D r s r' s' ρ σ Φ φ) :
     ∀ z ∈ hd.omega, scaledNorm ρ σ (KAM.hamiltonianVectorFieldℂ φ z) ≤ Φ / (ρ * σ) := fun z hz =>
-  (vf_bound hd.φ_class hd.φ_bound hd.hρ (by linarith [hd.hρ, hd.hρr, hd.hr]) hd.hσ
+  (vf_bound hd.φ_class hd.φ_bound hd.hρ hd.hσ
     (by linarith [hd.hσ, hd.hσs, hd.hs]) z hz).2.2
 
 theorem phi_div_le (hd : ComposeData D r s r' s' ρ σ Φ φ) : Φ / (ρ * σ) ≤ 1 / 4 := by
@@ -116,14 +103,12 @@ theorem flow_mem_hat (hd : ComposeData D r s r' s' ρ σ Φ φ) {z : (Fin n → 
     intro w hw
     have hw' : scaledNorm ρ σ (w - z) ≤ 1 / 2 := by
       rwa [ComposeData.gauge, norm_scaleCLE] at hw
-    have := mem_Dom_of_scaledNorm_le hd.hρ hd.hσ (by norm_num : (0 : ℝ) < 1 / 2)
-      (by linarith [hd.hρr]) (by linarith [hd.hσs]) hz hw'
+    have := mem_Dom_of_scaledNorm_le hd.hρ hd.hσ hz hw'
     exact Dom_mono (by nlinarith [hd.hr, hd.hρ]) (by nlinarith [hd.hs, hd.hσ]) this
   have hb := (flow_a hd.smallField hz1).2.2.2 t ht
   have hle : |t| * (Φ / (ρ * σ)) ≤ 1 / 4 :=
     (mul_le_of_le_one_left hd.phi_div_nonneg (abs_le.2 ht)).trans hd.phi_div_le
-  refine mem_Dom_of_scaledNorm_le hd.hρ hd.hσ (by norm_num : (0 : ℝ) < 1 / 4)
-    (by linarith [hd.hρr]) (by linarith [hd.hσs]) hz ?_
+  refine mem_Dom_of_scaledNorm_le hd.hρ hd.hσ hz ?_
   rw [ComposeData.gauge, norm_scaleCLE] at hb
   exact hb.trans hle
 
@@ -132,8 +117,7 @@ theorem gaugeInterior_half (hd : ComposeData D r s r' s' ρ σ Φ φ) :
   intro z hz w hw
   have hw' : scaledNorm ρ σ (w - z) ≤ 1 / 2 := by
     rwa [ComposeData.gauge, norm_scaleCLE] at hw
-  have := mem_Dom_of_scaledNorm_le hd.hρ hd.hσ (by norm_num : (0 : ℝ) < 1 / 2)
-    (by linarith [hd.hρr]) (by linarith [hd.hσs]) hz hw'
+  have := mem_Dom_of_scaledNorm_le hd.hρ hd.hσ hz hw'
   exact Dom_mono (by nlinarith [hd.hr, hd.hρ]) (by nlinarith [hd.hs, hd.hσ]) this
 
 end ComposeData

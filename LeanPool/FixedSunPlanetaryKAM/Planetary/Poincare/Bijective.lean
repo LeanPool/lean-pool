@@ -234,9 +234,6 @@ end LocalDiffeo
 
 section Surjective
 
-private theorem bj_planeSq (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 /-- Points of `𝒦` with `C < Λ` are hit through `Γ > 0` (the Delaunay chart). -/
 private theorem bj_surj_lt {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {z : Phase 2}
     (hz : z ∈ regionMK m κ) (hlt : planeCross z.1 z.2 < actionMK m κ z) :
@@ -282,7 +279,7 @@ private theorem bj_surj_eq {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {z : Phase 2
     rw [hΛdef]; unfold actionMK
     rw [mul_pow, Real.sq_sqrt this, hr]; ring
   have hr2 : r ^ 2 = z.1 0 ^ 2 + z.1 1 ^ 2 := by
-    rw [hrdef, planeLength_sq, bj_planeSq]
+    rw [hrdef, planeLength_sq, planeSq_fin2]
   obtain ⟨θ, hθ0, hθ1⟩ := bj_polar (z.1 0) (z.1 1)
   have hrθ : √(z.1 0 ^ 2 + z.1 1 ^ 2) = r := by rw [← hr2]; exact Real.sqrt_sq hr0.le
   rw [hrθ] at hθ0 hθ1
@@ -356,7 +353,7 @@ private theorem bj_phi_int (v : Fin 2 → ℝ) (F : ℝ) (k : ℤ) :
 private theorem bj_c_eq (e v : Fin 2 → ℝ) {K : ℝ} (hK : 0 < K) (hv : planeSq v = 1 - K ^ 2) :
     K⁻¹ • (((K • e - v + (planeDot v e / (1 + K)) • v) + v) -
       (planeDot v ((K • e - v + (planeDot v e / (1 + K)) • v) + v) / (1 + K)) • v) = e := by
-  have hv' : v 0 ^ 2 + v 1 ^ 2 = 1 - K ^ 2 := by rw [← bj_planeSq]; exact hv
+  have hv' : v 0 ^ 2 + v 1 ^ 2 = 1 - K ^ 2 := by rw [← planeSq_fin2]; exact hv
   have h1K : (1 + K) ≠ 0 := by positivity
   ext i
   simp only [planeDot, Fin.sum_univ_two] at *

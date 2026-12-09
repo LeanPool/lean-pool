@@ -34,15 +34,9 @@ section PlanarSymmetries
 /-- The reflection `σ = diag(1, -1)` of the plane. -/
 def sigmaRefl (v : Fin 2 → ℝ) : Fin 2 → ℝ := ![v 0, -v 1]
 
-private theorem planeDot_two (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
 private theorem planeDot_sigma (v w : Fin 2 → ℝ) :
     planeDot (sigmaRefl v) (sigmaRefl w) = planeDot v w := by
   simp [planeDot, Fin.sum_univ_two, sigmaRefl]
-
-private theorem planeSq_two (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
 
 private theorem gamma_mk (a x b y : ℝ) :
     poincareGamma ((![a, x] : Fin 2 → ℝ), (![b, y] : Fin 2 → ℝ)) = (x ^ 2 + y ^ 2) / 2 := by
@@ -50,7 +44,7 @@ private theorem gamma_mk (a x b y : ℝ) :
 
 private theorem keplerJac_eq' (v : Fin 2 → ℝ) (F : ℝ) :
     keplerJac v F = 1 - (v 0 * Real.cos F + v 1 * Real.sin F) := by
-  simp [keplerJac, planeDot_two, orbitalUnit]
+  simp [keplerJac, planeDot_fin2, orbitalUnit]
 
 /-- (S1) for one planet: `(λ + π, -ξ, Λ, -η) ↦ (-q, -p)`. -/
 theorem poincare_antipode {m κ : ℝ} {w : Phase 2} (hw : w ∈ poincareDom) :
@@ -82,7 +76,7 @@ theorem poincare_antipode {m κ : ℝ} {w : Phase 2} (hw : w ∈ poincareDom) :
     rw [keplerJac_eq', keplerJac_eq']; simp
   have hD : planeDot (-poincareV w) (orbitalUnit (poincareF w + π)) =
       planeDot (poincareV w) (orbitalUnit (poincareF w)) := by
-    rw [hU]; simp [planeDot_two]
+    rw [hU]; simp [planeDot_fin2]
   unfold poincare
   simp only [hK, hV, hF, hJ, hD, Matrix.cons_val_zero]
   refine Prod.ext ?_ ?_ <;> ext i <;> fin_cases i <;>
@@ -94,7 +88,7 @@ def rotBlock (θ : ℝ) (w : Phase 2) : Phase 2 :=
 
 private theorem planeSq_rot' (g : ℝ) (v : Fin 2 → ℝ) : planeSq (rot g v) = planeSq v := by
   have := Real.sin_sq_add_cos_sq g
-  simp only [planeSq_two, rot, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [planeSq_fin2, rot, Matrix.cons_val_zero, Matrix.cons_val_one]
   linear_combination (v 0 ^ 2 + v 1 ^ 2) * this
 
 /-- (S2) for one planet: simultaneous rotation of the angle and of `(ξ, η)`. -/
@@ -104,7 +98,7 @@ theorem poincare_rotate {m κ : ℝ} (θ : ℝ) {w : Phase 2} (hw : w ∈ poinca
   have hΓ : poincareGamma (rotBlock θ w) = poincareGamma w := by
     have := planeSq_rot' θ ![w.1 1, w.2 1]
     simp only [poincareGamma, rotBlock, Matrix.cons_val_zero, Matrix.cons_val_one,
-      planeSq_two] at this ⊢
+      planeSq_fin2] at this ⊢
     linarith
   have hL : (rotBlock θ w).2 0 = w.2 0 := by simp [rotBlock]
   have hK : poincareK (rotBlock θ w) = poincareK w := by
@@ -155,7 +149,7 @@ theorem poincare_reflect {m κ : ℝ} {w : Phase 2} (hw : w ∈ poincareDom) :
     simp only [poincareV, hΓ, sigmaRefl]; ext i; fin_cases i <;> simp
   have hlen' : planeLength (sigmaRefl (poincareV w)) < 1 := by
     have : planeLength (sigmaRefl (poincareV w)) = planeLength (poincareV w) := by
-      unfold planeLength; congr 1; simp [planeSq_two, sigmaRefl]
+      unfold planeLength; congr 1; simp [planeSq_fin2, sigmaRefl]
     rwa [this]
   have hF : poincareF ((![-w.1 0, w.1 1] : Fin 2 → ℝ), (![w.2 0, -w.2 1] : Fin 2 → ℝ)) =
       -poincareF w := by
@@ -171,7 +165,7 @@ theorem poincare_reflect {m κ : ℝ} {w : Phase 2} (hw : w ∈ poincareDom) :
     ext i; fin_cases i <;> simp [orbitalUnit, sigmaRefl]
   have hD : planeDot (sigmaRefl (poincareV w)) (orbitalUnit (-poincareF w)) =
       planeDot (poincareV w) (orbitalUnit (poincareF w)) := by
-    rw [hU]; simp [planeDot_two, sigmaRefl]
+    rw [hU]; simp [planeDot_fin2, sigmaRefl]
   have hJ : keplerJac (sigmaRefl (poincareV w)) (-poincareF w) =
       keplerJac (poincareV w) (poincareF w) := by
     unfold keplerJac; rw [hD]

@@ -54,12 +54,6 @@ def poincare (m κ : ℝ) (w : Phase 2) : Phase 2 :=
 /-- The Poincaré domain `𝒪 = {Λ > 0, Γ < Λ}`. -/
 def poincareDom : Set (Phase 2) := {w | 0 < w.2 0 ∧ poincareGamma w < w.2 0}
 
-private theorem planeDot_fin_two (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
-private theorem planeSq_fin_two (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 private theorem poincareV_zero (w : Phase 2) :
     poincareV w 0 = √((1 - poincareGamma w / (2 * w.2 0)) / w.2 0) * w.1 1 := by
   simp [poincareV]
@@ -87,7 +81,7 @@ private theorem planeSq_poincareV {w : Phase 2} (hw : w ∈ poincareDom) :
   have hR := poincare_radicand_pos hw
   have hs := Real.sq_sqrt hR.le
   have hξη : w.1 1 ^ 2 + w.2 1 ^ 2 = 2 * poincareGamma w := by unfold poincareGamma; ring
-  rw [planeSq_fin_two, poincareV_zero, poincareV_one]
+  rw [planeSq_fin2, poincareV_zero, poincareV_one]
   calc (√((1 - poincareGamma w / (2 * w.2 0)) / w.2 0) * w.1 1) ^ 2
         + (√((1 - poincareGamma w / (2 * w.2 0)) / w.2 0) * w.2 1) ^ 2
       = √((1 - poincareGamma w / (2 * w.2 0)) / w.2 0) ^ 2 * (w.1 1 ^ 2 + w.2 1 ^ 2) := by ring
@@ -116,7 +110,7 @@ theorem poincare_facts {w : Phase 2} (hw : w ∈ poincareDom) :
   unfold poincareK; linarith
 
 private theorem planeLength_ex_eq_one (g : ℝ) : planeLength (ex g) = 1 := by
-  simp [ex, planeLength, planeSq_fin_two, Real.cos_sq_add_sin_sq]
+  simp [ex, planeLength, planeSq_fin2, Real.cos_sq_add_sin_sq]
 
 /-- `bpP:p7:o-facts`, polar form: `(ξ, η) = ρ e_g` gives `v = √(1 - k²) e_g`. -/
 theorem poincare_facts_polar {w : Phase 2} (hw : w ∈ poincareDom) {ρ g : ℝ} (hρ : 0 < ρ)
@@ -143,7 +137,7 @@ theorem poincare_facts_polar {w : Phase 2} (hw : w ∈ poincareDom) {ρ g : ℝ}
     unfold poincareV
     rw [hvec, smul_smul, hlen]
   refine ⟨hΓ, hV, fun F => ?_⟩
-  rw [hV, planeDot_fin_two]
+  rw [hV, planeDot_fin2]
   simp only [Pi.smul_apply, smul_eq_mul, ex, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one,
     Real.cos_sub]
   ring
@@ -222,7 +216,7 @@ theorem analyticOnNhd_poincare {m κ : ℝ} (_hm : 0 < m) (_hκ : 0 < κ) :
     exact analyticAt_const.sub ((analyticAt_poincareGamma w).div hΛ hw.1.ne')
   have hd : AnalyticAt ℝ
       (fun w : Phase 2 => planeDot (poincareV w) (orbitalUnit (poincareF w))) w := by
-    simp only [planeDot_fin_two]
+    simp only [planeDot_fin2]
     exact ((analyticAt_pi_iff.1 hV 0).mul (analyticAt_pi_iff.1 hU 0)).add
       ((analyticAt_pi_iff.1 hV 1).mul (analyticAt_pi_iff.1 hU 1))
   have hJ : AnalyticAt ℝ (fun w : Phase 2 => keplerJac (poincareV w) (poincareF w)) w :=

@@ -29,12 +29,6 @@ namespace KAM.Planetary
 
 section Orbit
 
-private theorem pjD_planeSq_two (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
-private theorem pjD_planeDot_two (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
 private theorem pjD_planeSq_lt_one {v : Fin 2 → ℝ} (hv : planeLength v < 1) : planeSq v < 1 := by
   have h : planeLength v ^ 2 < 1 := by
     have := planeLength_nonneg v; nlinarith
@@ -57,7 +51,7 @@ theorem p11cPJ_orbit_analyticAt {x : ℝ × (Fin 2 → ℝ)} (hx : planeLength x
     AnalyticAt.comp (g := Real.sin) (f := fun x : ℝ × (Fin 2 → ℝ) => keplerLong x.1 x.2) (x := x)
       (Real.contDiff_sin (n := ω)).contDiffAt.analyticAt hF
   have hsq : AnalyticAt ℝ (fun x : ℝ × (Fin 2 → ℝ) => planeSq x.2) x := by
-    simp only [pjD_planeSq_two]
+    simp only [planeSq_fin2]
     exact ((pjD_analyticAt_snd 0 x).pow 2).add ((pjD_analyticAt_snd 1 x).pow 2)
   have hpos : 0 < 1 - planeSq x.2 := sub_pos.2 (pjD_planeSq_lt_one hx)
   have hk : AnalyticAt ℝ (fun x : ℝ × (Fin 2 → ℝ) => sqrt (1 - planeSq x.2)) x :=
@@ -65,7 +59,7 @@ theorem p11cPJ_orbit_analyticAt {x : ℝ × (Fin 2 → ℝ)} (hx : planeLength x
   have hk0 : 0 ≤ sqrt (1 - planeSq x.2) := Real.sqrt_nonneg _
   have hd : AnalyticAt ℝ
       (fun x : ℝ × (Fin 2 → ℝ) => planeDot x.2 (orbitalUnit (keplerLong x.1 x.2))) x := by
-    simp only [pjD_planeDot_two, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [planeDot_fin2, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
     exact ((pjD_analyticAt_snd 0 x).mul hcos).add ((pjD_analyticAt_snd 1 x).mul hsin)
   have hm : AnalyticAt ℝ (fun x : ℝ × (Fin 2 → ℝ) =>
       planeDot x.2 (orbitalUnit (keplerLong x.1 x.2)) / (1 + sqrt (1 - planeSq x.2))) x :=

@@ -29,23 +29,17 @@ open KAM KAM.Kepler
 
 namespace SecularForm
 
-private theorem planeSq_two'' (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
-private theorem planeDot_two'' (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
 /-- `v · e(F) = |v| cos (F - θ)` for a fixed phase `θ`. -/
 theorem planeDot_orbitalUnit_polar (v : Fin 2 → ℝ) :
     ∃ θ : ℝ, ∀ F : ℝ, planeDot v (orbitalUnit F) = planeLength v * Real.cos (F - θ) := by
   set z : ℂ := ⟨v 0, v 1⟩ with hz
   have hr : planeLength v = ‖z‖ := by
-    rw [Complex.norm_def, Complex.normSq_apply, planeLength, planeSq_two'']
+    rw [Complex.norm_def, Complex.normSq_apply, planeLength, planeSq_fin2]
     simp [hz, sq]
   refine ⟨Complex.arg z, fun F => ?_⟩
   have h0 : v 0 = ‖z‖ * Real.cos (Complex.arg z) := by simp [hz]
   have h1 : v 1 = ‖z‖ * Real.sin (Complex.arg z) := by simp [hz]
-  rw [planeDot_two'', hr, Real.cos_sub]
+  rw [planeDot_fin2, hr, Real.cos_sub]
   simp only [orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [h0, h1]
   ring

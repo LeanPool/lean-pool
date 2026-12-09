@@ -92,11 +92,8 @@ private theorem inv_one_add_sqrt_approx {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1 /
 
 /-! ### The jets of the radial factors -/
 
-private theorem planeSq_two (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 private theorem planeSq_smul' (t : ℝ) (w : Fin 2 → ℝ) : planeSq (t • w) = t ^ 2 * planeSq w := by
-  simp only [planeSq_two, Pi.smul_apply, smul_eq_mul]; ring
+  simp only [planeSq_fin2, Pi.smul_apply, smul_eq_mul]; ring
 
 /-- Eventually `t² c ≤ 1 / 2`. -/
 private theorem eventually_sq_le (c : ℝ) : ∀ᶠ t : ℝ in 𝓝 0, t ^ 2 * c ≤ 1 / 2 := by

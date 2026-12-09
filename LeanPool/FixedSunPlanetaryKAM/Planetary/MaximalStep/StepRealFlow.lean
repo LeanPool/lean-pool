@@ -171,9 +171,8 @@ theorem step_flow_real (H : P11StepHyp S h w R)
   have Hb := step_affHyp H hb
   have hv := stepV_contDiff S w R b
   have hv1 : ContDiff ℝ 1 (stepV S w R b) := hv.of_le (by norm_num)
-  have hM := step_A_nonneg H
   have hbd := stepV_bound H hb
-  obtain ⟨hs0, hsd⟩ := p11RealFlow_spec hv1 hM hbd x
+  obtain ⟨hs0, hsd⟩ := p11RealFlow_spec hv1 hbd x
   have hρ : 0 < S.r - S.d - S.delta - S.sigma := by linarith [S.radius, S.sigma_pos]
   set p1 : P11CVec n → P11CVec n := fun θ => stepP1 S w R (θ, KAM.realInclusion n b) with hp1
   set γ : ℝ → P11CVec n := fun t => KAM.realInclusion n (p11RealFlow (stepV S w R b) t x) with hγ

@@ -300,7 +300,7 @@ theorem osc_remainder_decomposition {n m J : ℕ} {D : Set (Fin n → ℝ)}
   have H := osc_flowHyp hα hK ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ hh hdiv hf hδ hδpos hsmall
   obtain ⟨c1, c2⟩ := oscGen_class_bound hS hK hα hh hdiv hf hδ
   obtain ⟨z1, z2⟩ := oscZero_class_bound hS hK hα hh hdiv hf hδ
-  obtain ⟨t1, t2, -⟩ := osc_truncation_tail hf hδ h7 (by linarith : σ < S) hK
+  obtain ⟨t1, t2, -⟩ := osc_truncation_tail hf hδ h7 (by linarith : σ < S)
   set Φ := δ / (2 * π * α) with hΦdef
   have hΦ : 0 ≤ Φ := div_nonneg hδpos (by positivity)
   have hgcl : ∀ j, oscClass D r rp rq S (gj j) := fun j =>

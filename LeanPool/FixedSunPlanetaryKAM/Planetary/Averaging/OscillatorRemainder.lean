@@ -75,7 +75,7 @@ theorem osc_remainder_of_gen_bound {n m J : ℕ} {D : Set (Fin n → ℝ)} {r rp
       0 < ρq ∧ 2 * ρq < rq ∧ 0 < σ ∧ 2 * σ < S := ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
   obtain ⟨hdv1, hdv2, hdv3, hdv4⟩ := osc_remainder_decomposition hn hm hα hK hw hh hdiv hf hδ
     hδpos hsmall hg
-  obtain ⟨t1, t2, t3⟩ := osc_truncation_tail hf hδ h7 (by linarith : σ < S) hK
+  obtain ⟨t1, t2, t3⟩ := osc_truncation_tail hf hδ h7 (by linarith : σ < S)
   have hsm : Φ ≤ min (ρ * σ) (ρp * ρq) / (16 * (1 + (m : ℝ))) := by
     have hs := (le_div_iff₀ (by positivity)).1 hsmall
     refine hΦδ.trans ?_

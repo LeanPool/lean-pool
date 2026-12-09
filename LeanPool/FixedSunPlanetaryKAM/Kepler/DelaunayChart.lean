@@ -63,9 +63,6 @@ end Periodic
 
 section Injective
 
-private theorem pSq (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 /-- A rotation fixing a nonzero vector is a rotation by a multiple of `2π`. -/
 private theorem rot_eq_self_iff {a : ℝ} {v : Fin 2 → ℝ} (hv : v ≠ 0) (h : rot a v = v) :
     ∃ n : ℤ, a = 2 * π * n := by
@@ -74,7 +71,7 @@ private theorem rot_eq_self_iff {a : ℝ} {v : Fin 2 → ℝ} (hv : v ≠ 0) (h 
   have h1 : Real.sin a * v 0 + Real.cos a * v 1 = v 1 := by
     simpa [rot] using congrFun h 1
   have hpos : 0 < v 0 ^ 2 + v 1 ^ 2 := by
-    rw [← pSq, ← planeLength_sq]
+    rw [← planeSq_fin2, ← planeLength_sq]
     have := planeLength_pos_iff.mpr hv
     positivity
   have hc : Real.cos a = 1 := by
@@ -202,7 +199,7 @@ private theorem exists_cos_sin {c s : ℝ} (h : c ^ 2 + s ^ 2 = 1) :
   have h1 : planeLength (![1, 0] : Fin 2 → ℝ) = planeLength (![c, s] : Fin 2 → ℝ) := by
     unfold planeLength
     congr 1
-    simp [pSq, h]
+    simp [planeSq_fin2, h]
   obtain ⟨u, hu⟩ := exists_rot_eq h1
   refine ⟨u, ?_, ?_⟩
   · simpa [rot] using congrFun hu 0

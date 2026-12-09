@@ -300,10 +300,9 @@ theorem osc_composition_t (H : OscComposeData D r rp rq S ρ ρp ρq σ Φ φ)
     simpa [norm_pow, mul_pow, mul_assoc] using this
   have hx0 : 0 ≤ |t| * q := by positivity
   have hx1 : |t| * q < 1 := by nlinarith [abs_nonneg t]
-  have hb0 : ∀ j : ℕ, 0 ≤ (|t| * q) ^ j * A := fun j => mul_nonneg (pow_nonneg hx0 j) hA
   have hs : Summable fun j : ℕ => (|t| * q) ^ j * A :=
     (summable_geometric_of_lt_one hx0 hx1).mul_right A
-  obtain ⟨hcl, hbl, -⟩ := osc_bound_tsum hS2 hv hbv hb0 hs
+  obtain ⟨hcl, hbl, -⟩ := osc_bound_tsum hS2 hv hbv hs
   have hsum : ∑' j : ℕ, (|t| * q) ^ j * A = (1 - |t| * q)⁻¹ * A := by
     rw [tsum_mul_right, tsum_geometric_of_lt_one hx0 hx1]
   have hCeq : ∀ z ∈ oscDom (m := m) D (r - 2 * ρ) (rp - 2 * ρp) (rq - 2 * ρq) (S - 2 * σ),

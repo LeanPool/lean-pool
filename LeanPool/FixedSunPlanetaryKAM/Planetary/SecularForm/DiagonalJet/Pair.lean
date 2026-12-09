@@ -29,18 +29,15 @@ namespace SecularForm
 
 variable {n : ℕ}
 
-private theorem planeDot_two' (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
 theorem continuous_keplerJac (v : Fin 2 → ℝ) : Continuous (keplerJac v) := by
   unfold keplerJac
   have : Continuous fun F : ℝ => planeDot v (orbitalUnit F) := by
-    simp only [planeDot_two', orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [planeDot_fin2, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
     fun_prop
   exact continuous_const.sub this
 
 theorem periodic_keplerJac (v : Fin 2 → ℝ) : Function.Periodic (keplerJac v) (2 * π) := fun F => by
-  simp [keplerJac, planeDot_two', orbitalUnit]
+  simp [keplerJac, planeDot_fin2, orbitalUnit]
 
 theorem keplerJac_le {v : Fin 2 → ℝ} (F : ℝ) : keplerJac v F ≤ 1 + planeLength v := by
   have h := abs_planeDot_le v (orbitalUnit F)

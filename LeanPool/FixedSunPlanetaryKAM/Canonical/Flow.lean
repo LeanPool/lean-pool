@@ -68,7 +68,7 @@ structure SmallField (W : E ≃L[ℂ] E) (Ω : Set E) (F : E → E) (ε : ℝ) :
 
 /-- Closed gauge balls are compact: they are the image of a closed ball of `E` under the affine
 homeomorphism `y ↦ W⁻¹ y + z`. -/
-private theorem isCompact_gaugeBall (W : E ≃L[ℂ] E) (z : E) (c : ℝ) :
+theorem isCompact_gaugeBall (W : E ≃L[ℂ] E) (z : E) (c : ℝ) :
     IsCompact {w : E | ‖W (w - z)‖ ≤ c} := by
   have : ProperSpace E := FiniteDimensional.proper ℂ E
   have h : {w : E | ‖W (w - z)‖ ≤ c} = (fun y => W.symm y + z) '' closedBall (0 : E) c := by
@@ -117,7 +117,7 @@ theorem ball_subset_gaugeInterior (W : E ≃L[ℂ] E) {Ω : Set E} {c c' : ℝ} 
 
 /-- A gauge interior has a little room: if `BBar_ν(z, c) ⊆ Ω` for open `Ω`, then also
 `BBar_ν(z, c + η) ⊆ Ω` for some `η > 0`. -/
-private theorem exists_gaugeInterior_gt {Ω : Set E} (hΩ : IsOpen Ω) (W : E ≃L[ℂ] E) {c : ℝ}
+theorem exists_gaugeInterior_gt {Ω : Set E} (hΩ : IsOpen Ω) (W : E ≃L[ℂ] E) {c : ℝ}
     {z : E} (hz : z ∈ gaugeInterior W Ω c) : ∃ η > 0, z ∈ gaugeInterior W Ω (c + η) := by
   by_cases hS : ({w : E | ‖W (w - z)‖ ≤ c + 1} ∩ Ωᶜ).Nonempty
   · have hcomp : IsCompact ({w : E | ‖W (w - z)‖ ≤ c + 1} ∩ Ωᶜ) :=

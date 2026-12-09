@@ -61,21 +61,6 @@ def CanonData.gauge {D : Set (Fin n → ℂ)} {r s ρ σ Φ : ℝ} {φ : (Fin n 
 
 /-! ### Helper lemmas -/
 
-/-- A point at scaled distance `≤ c` from `𝒟_{r₀, s₀}` lies in `𝒟_{r₀ + ρ c, s₀ + σ c}`. -/
-private theorem dom_of_scaledNorm_le {D : Set (Fin n → ℂ)} {ρ σ c r₀ s₀ : ℝ} (hρ : 0 < ρ)
-    (hσ : 0 < σ) (hc : 0 < c) (hr₀ : 0 < r₀) (hs₀ : 0 < s₀) {z w : (Fin n → ℂ) × (Fin n → ℂ)}
-    (hz : z ∈ Dom n D r₀ s₀) (hw : scaledNorm ρ σ (w - z) ≤ c) :
-    w ∈ Dom n D (r₀ + ρ * c) (s₀ + σ * c) := by
-  have h1 : ‖w.1 - z.1‖ / σ ≤ c := (le_max_left _ _).trans hw
-  have h2 : ‖w.2 - z.2‖ / ρ ≤ c := (le_max_right _ _).trans hw
-  have hρc := mul_pos hρ hc
-  have hσc := mul_pos hσ hc
-  refine polydisc_subset_Dom hr₀ (by linarith) hs₀ (by linarith) hz ⟨?_, ?_⟩
-  · rw [div_le_iff₀ hσ] at h1
-    linarith
-  · rw [div_le_iff₀ hρ] at h2
-    linarith
-
 /-- Real translations of the angles preserve `𝒟_{r,s}`. -/
 private theorem dom_shift {D : Set (Fin n → ℂ)} {r s : ℝ} {a : Fin n → ℂ} (ha : ∀ i, (a i).im = 0)
     {z : (Fin n → ℂ) × (Fin n → ℂ)} (hz : z ∈ Dom n D r s) : (z.1 + a, z.2) ∈ Dom n D r s :=
@@ -172,7 +157,7 @@ theorem field_bound (hd : CanonData D r s ρ σ Φ φ) :
     ∀ z ∈ hd.omega, (∀ i, ‖dI i φ z‖ ≤ Φ / ρ) ∧
       (∀ i, ‖dtheta i φ z‖ ≤ Φ / (Real.exp 1 * σ)) ∧
       scaledNorm ρ σ (KAM.hamiltonianVectorFieldℂ φ z) ≤ Φ / (ρ * σ) := fun z hz =>
-  vf_bound hd.φ_class hd.φ_bound hd.hρ (by linarith [hd.hρ, hd.hρr]) hd.hσ
+  vf_bound hd.φ_class hd.φ_bound hd.hρ hd.hσ
     (by linarith [hd.hσ, hd.hσs]) z hz
 
 /-- The two components of the field on `Ω`. -/
@@ -202,16 +187,14 @@ theorem gaugeInterior_half (hd : CanonData D r s ρ σ Φ φ) :
     Dom n D (r - 3 * ρ / 2) (s - 3 * σ / 2) ⊆ gaugeInterior hd.gauge hd.omega (1 / 2) := by
   intro z hz w hw
   rw [hd.norm_gauge] at hw
-  have := dom_of_scaledNorm_le hd.hρ hd.hσ (by norm_num : (0 : ℝ) < 1 / 2)
-    (by linarith [hd.hρr, hd.hρ]) (by linarith [hd.hσs, hd.hσ]) hz hw
+  have := mem_Dom_of_scaledNorm_le hd.hρ hd.hσ hz hw
   exact Dom_mono (by linarith) (by linarith) this
 
 theorem gaugeInterior_one (hd : CanonData D r s ρ σ Φ φ) :
     Dom n D (r - 2 * ρ) (s - 2 * σ) ⊆ gaugeInterior hd.gauge hd.omega 1 := by
   intro z hz w hw
   rw [hd.norm_gauge] at hw
-  have := dom_of_scaledNorm_le hd.hρ hd.hσ (by norm_num : (0 : ℝ) < 1)
-    (by linarith [hd.hρr, hd.hρ]) (by linarith [hd.hσs, hd.hσ]) hz hw
+  have := mem_Dom_of_scaledNorm_le hd.hρ hd.hσ hz hw
   exact Dom_mono (by linarith) (by linarith) this
 
 end CanonData
@@ -344,8 +327,7 @@ theorem canonical_map_e {D : Set (Fin n → ℂ)} {r s ρ σ Φ : ℝ} {φ : (Fi
     Dom_mono (by linarith [hd.hρ]) (by linarith [hd.hσ]) hz
   have hdisp := (flow_a hsf (hd.gaugeInterior_half hz')).2.2.2 1 ⟨by norm_num, le_rfl⟩
   rw [hd.norm_gauge, abs_one, one_mul] at hdisp
-  have := dom_of_scaledNorm_le hd.hρ hd.hσ (by norm_num : (0 : ℝ) < 1 / 2)
-    (by linarith [hd.hρr, hd.hρ]) (by linarith [hd.hσs, hd.hσ]) hz (hdisp.trans hd.eps_le)
+  have := mem_Dom_of_scaledNorm_le hd.hρ hd.hσ hz (hdisp.trans hd.eps_le)
   exact Dom_mono (by linarith) (by linarith) this
 
 end KAM.Canonical

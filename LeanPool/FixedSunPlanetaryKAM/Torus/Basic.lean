@@ -33,7 +33,7 @@ layer of Part 1 indexes `2n × 2n` matrices by `Fin n ⊕ Fin n`. This file fixe
   `colMat_mulVec`, `sqMat_mulVec`.
 * `KAM.Torus.fderiv_sumVec_apply`, `KAM.Torus.dotℂ_eq_dotProduct_sumVec`: `sumVec` commutes with
   `fderiv`, and the frozen bilinear dot product is the dot product of the `sumVec`-images.
-* `KAM.Torus.IsPeriodicOn`, `IsRealVec`, `IsRealMat`, `avg`: the shared hypothesis forms of
+* `KAM.Torus.IsPeriodicOn`, `IsRealVec`, `avg`: the shared hypothesis forms of
   periodicity, realness and averaging.
 * `KAM.Torus.cauchy_transpose_fintype`: the Cauchy estimate for the transposed Jacobian of a
   map into `ι → ℂ`, for any finite index type `ι`.
@@ -126,10 +126,6 @@ def IsPeriodicOn {F : Type*} (u : (Fin n → ℂ) → F) (r : ℝ) : Prop :=
 /-- A vector-valued function is real at real points. -/
 def IsRealVec {ι : Type*} (u : (Fin n → ℂ) → ι → ℂ) : Prop :=
   ∀ (x : Fin n → ℝ) (i : ι), (u (fun j => (x j : ℂ)) i).im = 0
-
-/-- A matrix-valued function is real at real points. -/
-def IsRealMat {ι κ : Type*} (u : (Fin n → ℂ) → Matrix ι κ ℂ) : Prop :=
-  ∀ (x : Fin n → ℝ) (i : ι) (j : κ), (u (fun l => (x l : ℂ)) i j).im = 0
 
 /-- The average `⟨u⟩ = ∫_{[0,1]ⁿ} u` over the real torus of a function on a strip. -/
 abbrev avg {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (u : (Fin n → ℂ) → F) : F :=

@@ -219,12 +219,10 @@ theorem cauchy_action {D : Set (Fin m → ℂ)} {r₀ r s₀ M : ℝ} {u : (Fin 
 
 /-! ### Losses -/
 
--- `hρr : ρ < r` is part of the signature (`r - ρ > 0` is not needed by the proof: for `r ≤ ρ` the
--- region `V_{r-ρ} D` is empty), so the unused-variable linter is silenced for this statement only.
 /-- `bpN:p4:cauchy`, "in particular" (losses `σ`, `ρ`): `|∂θ u|_{r,s-σ} ≤ |u|_{r,s}/(eσ)`,
 `|∂I u|_{r-ρ,s} ≤ |u|_{r,s}/ρ`. -/
 theorem cauchy_loss {D : Set (Fin m → ℂ)} {r s ρ σ M : ℝ} {u : (Fin n → ℂ) × (Fin m → ℂ) → W}
-    (hu : InClass D r s u) (hb : WBound D r s u M) (hρ : 0 < ρ) (_hρr : ρ < r) (hσ : 0 < σ)
+    (hu : InClass D r s u) (hb : WBound D r s u M) (hρ : 0 < ρ) (hσ : 0 < σ)
     (hσs : σ < s) :
     (∀ I ∈ polyNbhd D r, ∑ j, wsum (dtheta j u) (s - σ) I ≤ M / (Real.exp 1 * σ)) ∧
     (∀ j, WBound D r (s - σ) (dtheta j u) (M / (Real.exp 1 * σ))) ∧

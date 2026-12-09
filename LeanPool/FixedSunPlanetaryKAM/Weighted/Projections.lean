@@ -112,10 +112,9 @@ private theorem coeff_congr {D : Set (Fin m → ℂ)} {r s : ℝ} (hs : 0 < s)
 
 /-- `u - T_K u = P_{|k|₁ > K} u` and `|u - T_K u|_{r,s-σ} ≤ e^{-2πKσ} |u|_{r,s}`. -/
 theorem truncation_tail {D : Set (Fin m → ℂ)} {r s σ K M : ℝ} {u : (Fin n → ℂ) × (Fin m → ℂ) → ℂ}
-    (hu : InClass D r s u) (hb : WBound D r s u M) (hσ : 0 < σ) (hσs : σ < s) (hK : 0 ≤ K) :
+    (hu : InClass D r s u) (hb : WBound D r s u M) (hσ : 0 < σ) (hσs : σ < s) :
     (∀ z ∈ Dom n D r s, u z - truncate K u z = projMode {k | K < KAM.Fourier.modeSize k} u z) ∧
     WBound D r (s - σ) (fun z => u z - truncate K u z) (Real.exp (-(2 * Real.pi * K * σ)) * M) := by
-  have _ := hK
   have hs : 0 < s := hσ.trans hσs
   set T : Set (Fin n → ℤ) := {k | K < KAM.Fourier.modeSize k} with hT
   have hTc : {k | KAM.Fourier.modeSize k ≤ K} = Tᶜ := by

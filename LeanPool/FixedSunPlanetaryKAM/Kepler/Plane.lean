@@ -35,19 +35,19 @@ open KAM KAM.Planetary
 
 section Plane
 
-private theorem planeSq_def (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
+theorem planeSq_fin2 (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
   simp [planeSq, Fin.sum_univ_two]
 
-private theorem planeDot_def (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
+theorem planeDot_fin2 (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
   simp [planeDot, Fin.sum_univ_two]
 
-private theorem planeCross_def' (v w : Fin 2 → ℝ) : planeCross v w = v 0 * w 1 - v 1 * w 0 := rfl
+theorem planeCross_fin2 (v w : Fin 2 → ℝ) : planeCross v w = v 0 * w 1 - v 1 * w 0 := rfl
 
 theorem planeSq_eq_planeDot (v : Fin 2 → ℝ) : planeSq v = planeDot v v := by
-  simp [planeSq_def, planeDot_def, sq]
+  simp [planeSq_fin2, planeDot_fin2, sq]
 
 private theorem planeSq_nonneg (v : Fin 2 → ℝ) : 0 ≤ planeSq v := by
-  rw [planeSq_def]; positivity
+  rw [planeSq_fin2]; positivity
 
 theorem planeLength_sq (v : Fin 2 → ℝ) : planeLength v ^ 2 = planeSq v :=
   Real.sq_sqrt (planeSq_nonneg v)
@@ -55,7 +55,7 @@ theorem planeLength_sq (v : Fin 2 → ℝ) : planeLength v ^ 2 = planeSq v :=
 theorem planeLength_nonneg (v : Fin 2 → ℝ) : 0 ≤ planeLength v := Real.sqrt_nonneg _
 
 private theorem planeSq_eq_zero_iff {v : Fin 2 → ℝ} : planeSq v = 0 ↔ v = 0 := by
-  rw [planeSq_def]
+  rw [planeSq_fin2]
   constructor
   · intro h
     have h0 : v 0 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
@@ -71,7 +71,7 @@ theorem planeLength_pos_iff {v : Fin 2 → ℝ} : 0 < planeLength v ↔ v ≠ 0 
   rw [(planeLength_nonneg v).lt_iff_ne, ne_comm, Ne, planeLength_eq_zero_iff]
 
 theorem planeLength_neg (v : Fin 2 → ℝ) : planeLength (-v) = planeLength v := by
-  simp [planeLength, planeSq_def]
+  simp [planeLength, planeSq_fin2]
 
 theorem planeLength_sub_comm (v w : Fin 2 → ℝ) : planeLength (v - w) = planeLength (w - v) := by
   rw [← neg_sub, planeLength_neg]
@@ -80,12 +80,12 @@ theorem planeLength_smul (c : ℝ) (v : Fin 2 → ℝ) : planeLength (c • v) =
   unfold planeLength
   rw [← Real.sqrt_sq_eq_abs, ← Real.sqrt_mul (sq_nonneg c)]
   congr 1
-  simp [planeSq_def]; ring
+  simp [planeSq_fin2]; ring
 
 /-- Lagrange's identity `|q|²|p|² = (q·p)² + cr(q,p)²`. -/
 theorem planeSq_mul_planeSq (q p : Fin 2 → ℝ) :
     planeSq q * planeSq p = planeDot q p ^ 2 + planeCross q p ^ 2 := by
-  simp only [planeSq_def, planeDot_def, planeCross_def']; ring
+  simp only [planeSq_fin2, planeDot_fin2, planeCross_fin2]; ring
 
 theorem abs_planeDot_le (v w : Fin 2 → ℝ) : |planeDot v w| ≤ planeLength v * planeLength w := by
   unfold planeLength
@@ -100,7 +100,7 @@ theorem planeLength_add_le (v w : Fin 2 → ℝ) :
   have hv := planeLength_sq v
   have hw := planeLength_sq w
   have hvw : planeSq (v + w) = planeSq v + 2 * planeDot v w + planeSq w := by
-    simp only [planeSq_def, planeDot_def, Pi.add_apply]; ring
+    simp only [planeSq_fin2, planeDot_fin2, Pi.add_apply]; ring
   apply le_of_sq_le_sq _ (add_nonneg (planeLength_nonneg v) (planeLength_nonneg w))
   rw [planeLength_sq, hvw, ← hv, ← hw]
   nlinarith
@@ -120,7 +120,7 @@ theorem norm_le_planeLength (v : Fin 2 → ℝ) : ‖v‖ ≤ planeLength v := b
   intro i
   rw [Real.norm_eq_abs]
   apply Real.abs_le_sqrt
-  rw [planeSq_def]
+  rw [planeSq_fin2]
   fin_cases i <;> simp <;> nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
 
 theorem planeLength_le_sqrt_two_mul_norm (v : Fin 2 → ℝ) : planeLength v ≤ √2 * ‖v‖ := by
@@ -129,7 +129,7 @@ theorem planeLength_le_sqrt_two_mul_norm (v : Fin 2 → ℝ) : planeLength v ≤
   apply Real.sqrt_le_sqrt
   have h0 : |v 0| ≤ ‖v‖ := by simpa using norm_le_pi_norm v 0
   have h1 : |v 1| ≤ ‖v‖ := by simpa using norm_le_pi_norm v 1
-  rw [planeSq_def]
+  rw [planeSq_fin2]
   have := sq_le_sq' (abs_le.mp h0).1 (abs_le.mp h0).2
   have := sq_le_sq' (abs_le.mp h1).1 (abs_le.mp h1).2
   nlinarith
@@ -137,9 +137,9 @@ theorem planeLength_le_sqrt_two_mul_norm (v : Fin 2 → ℝ) : planeLength v ≤
 /-- A vector is determined by its dot and cross product with a nonzero vector. -/
 theorem eq_of_planeDot_planeCross_eq {q v w : Fin 2 → ℝ} (hq : q ≠ 0)
     (hd : planeDot q v = planeDot q w) (hc : planeCross q v = planeCross q w) : v = w := by
-  simp only [planeDot_def, planeCross_def'] at hd hc
+  simp only [planeDot_fin2, planeCross_fin2] at hd hc
   have hs : q 0 ^ 2 + q 1 ^ 2 ≠ 0 := by
-    rw [← planeSq_def]; exact fun h => hq (planeSq_eq_zero_iff.mp h)
+    rw [← planeSq_fin2]; exact fun h => hq (planeSq_eq_zero_iff.mp h)
   have h0 : (q 0 ^ 2 + q 1 ^ 2) * v 0 = (q 0 ^ 2 + q 1 ^ 2) * w 0 := by
     linear_combination q 0 * hd - q 1 * hc
   have h1 : (q 0 ^ 2 + q 1 ^ 2) * v 1 = (q 0 ^ 2 + q 1 ^ 2) * w 1 := by
@@ -152,18 +152,18 @@ theorem planeLength_rot (g : ℝ) (v : Fin 2 → ℝ) : planeLength (rot g v) = 
   unfold planeLength
   congr 1
   have := Real.sin_sq_add_cos_sq g
-  simp only [planeSq_def, rot, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [planeSq_fin2, rot, Matrix.cons_val_zero, Matrix.cons_val_one]
   linear_combination (v 0 ^ 2 + v 1 ^ 2) * this
 
 theorem planeDot_rot (g : ℝ) (v w : Fin 2 → ℝ) : planeDot (rot g v) (rot g w) = planeDot v w := by
   have := Real.sin_sq_add_cos_sq g
-  simp only [planeDot_def, rot, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [planeDot_fin2, rot, Matrix.cons_val_zero, Matrix.cons_val_one]
   linear_combination (v 0 * w 0 + v 1 * w 1) * this
 
 theorem planeCross_rot (g : ℝ) (v w : Fin 2 → ℝ) :
     planeCross (rot g v) (rot g w) = planeCross v w := by
   have := Real.sin_sq_add_cos_sq g
-  simp only [planeCross_def', rot, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [planeCross_fin2, rot, Matrix.cons_val_zero, Matrix.cons_val_one]
   linear_combination (v 0 * w 1 - v 1 * w 0) * this
 
 theorem rot_rot (g h : ℝ) (v : Fin 2 → ℝ) : rot g (rot h v) = rot (g + h) v := by
@@ -198,9 +198,9 @@ theorem exists_rot_eq {u v : Fin 2 → ℝ} (h : planeLength u = planeLength v) 
     have hbre : b.re = v 0 := by rw [hb]
     have hbim : b.im = v 1 := by rw [hb]
     have hna : ‖a‖ = planeLength u := by
-      rw [Complex.norm_eq_sqrt_sq_add_sq, hare, haim, planeLength, planeSq_def]
+      rw [Complex.norm_eq_sqrt_sq_add_sq, hare, haim, planeLength, planeSq_fin2]
     have hnb : ‖b‖ = planeLength v := by
-      rw [Complex.norm_eq_sqrt_sq_add_sq, hbre, hbim, planeLength, planeSq_def]
+      rw [Complex.norm_eq_sqrt_sq_add_sq, hbre, hbim, planeLength, planeSq_fin2]
     have ha0 : a ≠ 0 := by
       intro h0; apply hu
       rw [h0] at hare haim
@@ -241,7 +241,7 @@ theorem exists_rot_eq {u v : Fin 2 → ℝ} (h : planeLength u = planeLength v) 
 theorem analyticAt_planeLength {v : Fin 2 → ℝ} (hv : v ≠ 0) : AnalyticAt ℝ planeLength v := by
   have hne : planeSq v ≠ 0 := fun h => hv (planeSq_eq_zero_iff.mp h)
   have hpoly : ContDiffAt ℝ ω planeSq v := by
-    have : planeSq = fun w : Fin 2 → ℝ => w 0 ^ 2 + w 1 ^ 2 := funext planeSq_def
+    have : planeSq = fun w : Fin 2 → ℝ => w 0 ^ 2 + w 1 ^ 2 := funext planeSq_fin2
     rw [this]
     have h0 : ContDiff ℝ ω (fun w : Fin 2 → ℝ => w 0) :=
       (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0).contDiff

@@ -317,7 +317,7 @@ theorem split {a b : ℕ} {D : Set (Fin (a + b) → ℂ)} {r s K α₁ α₂ q �
             hcan.omega t z ∈ Dom (a + b) D (r - ρ) (s - σ) := hw
         refine (pi_norm_le_iff_of_nonneg hC1').2 fun i => ?_
         rw [hL]
-        have hb1 := (vf_bound F1 F2 hρ hρ' hσ hσ' _ hw').2.1 (Fin.castAdd b i)
+        have hb1 := (vf_bound F1 F2 hρ hσ hσ' _ hw').2.1 (Fin.castAdd b i)
         have h1 := dtheta_firstGen_eq H hα hd (hcan.omega_subset hw') i
         have e : q * δ / (2 * π * α₁) / (exp 1 * σ) = q * δ / (exp 1 * (2 * π * α₁) * σ) := by
           field_simp

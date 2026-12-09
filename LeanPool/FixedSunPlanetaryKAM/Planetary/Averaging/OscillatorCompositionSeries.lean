@@ -84,11 +84,10 @@ theorem osc_lie_series (H : OscComposeData D r rp rq S ρ ρp ρq σ Φ φ)
     rw [e1, e2, e3, e4] at hc hbd
     exact ⟨hc.const_mul _, hbd⟩
   have hS2 : 0 < S - 2 * σ := by linarith
-  have hb0 : ∀ j : ℕ, 0 ≤ q ^ j * A := fun j => mul_nonneg (pow_nonneg hq0 j) hA
   have hs : Summable fun j : ℕ => q ^ j * A :=
     (summable_geometric_of_lt_one hq0 hq1).mul_right A
   obtain ⟨hcl, hbl, htail⟩ := osc_bound_tsum hS2 (v := fun j => fun z =>
-    ((j.factorial : ℂ)⁻¹) * adPow φ j u z) (fun j => (hterm j).1) (fun j => (hterm j).2) hb0 hs
+    ((j.factorial : ℂ)⁻¹) * adPow φ j u z) (fun j => (hterm j).1) (fun j => (hterm j).2) hs
   have hsum : ∑' j : ℕ, q ^ j * A = (1 - q)⁻¹ * A := by
     rw [tsum_mul_right, tsum_geometric_of_lt_one hq0 hq1]
   refine ⟨fun z hz => ?_, hcl, by rwa [hsum] at hbl, htail⟩

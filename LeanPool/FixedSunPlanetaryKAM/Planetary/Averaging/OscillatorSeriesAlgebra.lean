@@ -68,14 +68,13 @@ private theorem coeff_add_flat {F G : (Fin n → ℂ) × (Fin N → ℂ) → ℂ
   exact integral_add (KAM.integrableOn_unitCube_of_continuous (hchar.smul hF))
     (KAM.integrableOn_unitCube_of_continuous (hchar.smul hG))
 
-private theorem hasSum_coeff_flat {s : ℝ} {g : ℕ → (Fin n → ℂ) × (Fin N → ℂ) → ℂ}
+private theorem hasSum_coeff_flat {g : ℕ → (Fin n → ℂ) × (Fin N → ℂ) → ℂ}
     {T : (Fin n → ℂ) × (Fin N → ℂ) → ℂ} {b : ℕ → ℝ} {I : Fin N → ℂ}
     (hcont : ∀ j, Continuous fun x : Fin n → ℝ => g j (fun l => (x l : ℂ), I))
     (hbd : ∀ j, ∀ x : Fin n → ℝ, ‖g j (fun l => (x l : ℂ), I)‖ ≤ b j) (hb : Summable b)
     (hT : ∀ x : Fin n → ℝ, HasSum (fun j => g j (fun l => (x l : ℂ), I))
       (T (fun l => (x l : ℂ), I))) (k : Fin n → ℤ) :
     HasSum (fun j => coeff (g j) I k) (coeff T I k) := by
-  have _ : s = s := rfl
   have : IsFiniteMeasure (volume.restrict (cube' n)) :=
     ⟨by rw [Measure.restrict_apply_univ, KAM.volume_unitCube]; exact ENNReal.one_lt_top⟩
   have hchar : Continuous fun x : Fin n → ℝ => KAM.character (-k) (fun j => (x j : ℂ)) :=
@@ -203,7 +202,7 @@ private theorem osc_tsum_class_bound (hS : 0 < S) {v : ℕ → CHam (n + m)} {b 
       exact h2
     have hnorm : ∀ k, ‖coeff (oscFunction fun z => ∑' j, v j z) x k‖ ≤
         ∑' j, ‖coeff (oscFunction (v j)) x k‖ := fun k => by
-      rw [← (hasSum_coeff_flat (s := S) (g := fun j => oscFunction (v j))
+      rw [← (hasSum_coeff_flat (g := fun j => oscFunction (v j))
         (T := oscFunction fun z => ∑' j, v j z) (b := b) hcont
         (fun j θ => osc_norm_real hS (hv j) (hb j) hx θ) hs
         (fun θ => hT _ (oscUnpack_mem_oscDom.2 ⟨KAM.ofReal_mem_complexStrip hS θ, hx⟩)) k).tsum_eq]
@@ -225,13 +224,12 @@ private theorem osc_tsum_class_bound (hS : 0 < S) {v : ℕ → CHam (n + m)} {b 
 theorem osc_bound_tsum (hS : 0 < S) {v : ℕ → CHam (n + m)} {b : ℕ → ℝ}
     (hv : ∀ j, oscClass D r rp rq S (v j))
     (hb : ∀ j, oscBound D r rp rq S (v j) (b j))
-    (hb0 : ∀ j, 0 ≤ b j) (hs : Summable b) :
+    (hs : Summable b) :
     oscClass D r rp rq S (fun z => ∑' j, v j z) ∧
     oscBound D r rp rq S (fun z => ∑' j, v j z) (∑' j, b j) ∧
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ N' ≥ N,
       oscBound D r rp rq S
         (fun z => (∑' j, v j z) - ∑ j ∈ Finset.range N', v j z) ε := by
-  have _ := hb0
   obtain ⟨h1, h2⟩ := osc_tsum_class_bound hS hv hb hs
   refine ⟨h1, h2, fun ε hε => ?_⟩
   have htail : Tendsto (fun N' => ∑' j, b (j + N')) atTop (nhds 0) :=
@@ -249,7 +247,7 @@ theorem osc_bound_tsum (hS : 0 < S) {v : ℕ → CHam (n + m)} {b : ℕ → ℝ}
 /-- Truncation uses Weighted.projections/truncation_tail locally on parameter balls. -/
 theorem osc_truncation_tail {σ K : ℝ} {f : CHam (n + m)}
     (hf : oscClass D r rp rq S f) (hA : oscBound D r rp rq S f A)
-    (hσ : 0 < σ) (hσS : σ < S) (hK : 0 ≤ K) :
+    (hσ : 0 < σ) (hσS : σ < S) :
     oscClass D r rp rq S (oscTruncate K f) ∧
     oscBound D r rp rq S (oscTruncate K f) A ∧
     oscBound D r rp rq (S - σ) (fun z => f z - oscTruncate K f z)
@@ -326,7 +324,7 @@ theorem osc_truncation_tail {σ K : ℝ} {f : CHam (n + m)}
     obtain ⟨δ, hδ, hball, hc, hb⟩ := loc x hx
     have hxI : x ∈ polyNbhd ({x} : Set (Fin (n + (m + m)) → ℂ)) δ := by
       rw [polyNbhd_singleton]; exact mem_ball_self hδ
-    exact (truncation_tail hc hb hσ hσS hK).2 x hxI
+    exact (truncation_tail hc hb hσ hσS).2 x hxI
 
 end OscSeriesAlgebra
 

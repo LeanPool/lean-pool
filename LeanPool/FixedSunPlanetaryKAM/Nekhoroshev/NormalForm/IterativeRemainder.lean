@@ -357,7 +357,7 @@ theorem iterF_class_bound (H : IterHyp D r s ρ σ K α p δ Λ h g f gj rj sj M
           (conjExp p * δ / (2 * Real.pi * α)))) :=
     wbound_congr hs2 (fun z hz => (T2 z hz).symm) hI2
   -- the truncation tail
-  obtain ⟨-, htail⟩ := truncation_tail H.f_class H.f_bound hσ (by linarith [H.hσs]) H.hK
+  obtain ⟨-, htail⟩ := truncation_tail H.f_class H.f_bound hσ (by linarith [H.hσs])
   have htc : InClass D (r - ρ) (s - σ) (fun z => f z - truncate K f z) :=
     ⟨(inClass_mono H.f_class (by linarith) (by linarith)).differentiableOn.sub
         hTc'.differentiableOn, fun j z hz => by

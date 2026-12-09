@@ -113,7 +113,7 @@ private theorem field_bounds {a b : ℕ} {c : P11CVec (a + b)}
     ⟨hz.1, hzI m hm0⟩
   refine ⟨hM0, ?_, ?_⟩
   · have hδ : (0:ℝ) < m / 2 := by positivity
-    obtain ⟨-, hθ, -⟩ := cauchy_loss hIphi hb (ρ := m / 2) hδ (by linarith) hs hs'
+    obtain ⟨-, hθ, -⟩ := cauchy_loss hIphi hb (ρ := m / 2) hδ hs hs'
     have hIc : InClass (p11Box c (r1-rho1) (r2-rho2)) m (s-sigma) phi :=
       inClass_of_box hphi hp hVm (by linarith)
     intro j
@@ -123,7 +123,7 @@ private theorem field_bounds {a b : ℕ} {c : P11CVec (a + b)}
       continuousAt_const.div (continuousAt_const.sub continuousAt_id)
         (by simpa only [sub_zero] using hm0.ne')
     have := le_of_small (x := ‖dI i phi z‖) (fun δ : ℝ => M / (m - δ)) hcont hm0 (fun δ hδ hδm => by
-      obtain ⟨-, -, hI⟩ := cauchy_loss hIphi hb (ρ := m - δ) (by linarith) (by linarith) hs hs'
+      obtain ⟨-, -, hI⟩ := cauchy_loss hIphi hb (ρ := m - δ) (sub_pos.mpr hδm) hs hs'
       have hsub : polyNbhd (p11Box c (r1-rho1) (r2-rho2)) (m - (m - δ)) ⊆ p11Box c r1 r2 :=
         (polyNbhd_mono (by linarith)).trans hVm
       have hIc : InClass (p11Box c (r1-rho1) (r2-rho2)) (m - (m - δ)) s phi :=

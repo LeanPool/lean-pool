@@ -60,11 +60,9 @@ theorem Dom_mono {D : Set (Fin m → ℂ)} {r r' s s' : ℝ} (hr : r' ≤ r) (hs
   refine prod_mono (fun θ hθ i => (hθ i).trans_le hs) (polyNbhd_mono hr)
 
 /-- `bpN:p4:domains` (b). -/
-theorem polydisc_subset_Dom {D : Set (Fin m → ℂ)} {r r' s s' : ℝ} (hr' : 0 < r') (hrr : r' < r)
-    (hs' : 0 < s') (hss : s' < s) {z : (Fin n → ℂ) × (Fin m → ℂ)} (hz : z ∈ Dom n D r' s') :
+theorem polydisc_subset_Dom {D : Set (Fin m → ℂ)} {r r' s s' : ℝ}
+    {z : (Fin n → ℂ) × (Fin m → ℂ)} (hz : z ∈ Dom n D r' s') :
     polydisc (s - s') (r - r') z ⊆ Dom n D r s := by
-  -- The positivity and strict-inequality hypotheses of the source are not needed for the inclusion.
-  have _ : _ := And.intro (And.intro hr' hrr) (And.intro hs' hss)
   obtain ⟨hz1, I', hI', hz2⟩ := hz
   intro w ⟨hw1, hw2⟩
   refine ⟨fun i => ?_, I', hI', ?_⟩

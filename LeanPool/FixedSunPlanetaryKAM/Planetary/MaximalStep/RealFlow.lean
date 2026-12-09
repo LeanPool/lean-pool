@@ -69,8 +69,8 @@ theorem real_lipschitz {n : ℕ} {v : P11Vec n → P11Vec n}
         p11RealFlow v t x+fun i => (k i : ℝ) := by
   intro t ht x
   have hv1 : ContDiff ℝ 1 v := hv.of_le (by norm_num)
-  obtain ⟨-, hvar, hzero⟩ := p11_global_variational hv hM hL hb hD
-  obtain ⟨hs0, hsd⟩ := p11RealFlow_spec hv1 hM hb x
+  obtain ⟨-, hvar, hzero⟩ := p11_global_variational hv hb
+  obtain ⟨hs0, hsd⟩ := p11RealFlow_spec hv1 hb x
   refine ⟨?_, ?_, fun k => ?_⟩
   · have hY : ∀ s, HasDerivAt (fun s => fderiv ℝ (p11RealFlow v s) x)
         ((fderiv ℝ v (p11RealFlow v s x)).comp (fderiv ℝ (p11RealFlow v s) x)) s :=
@@ -95,7 +95,7 @@ theorem real_lipschitz {n : ℕ} {v : P11Vec n → P11Vec n}
   · have hu : ∀ s, HasDerivAt (fun s => p11RealFlow v s x + fun i => (k i : ℝ))
         (v (p11RealFlow v s x + fun i => (k i : ℝ))) s := fun s =>
       ((hsd s).add_const _).congr_deriv (hp _ k).symm
-    exact (p11RealFlow_eq hv1 hM hb (x := x + fun i => (k i : ℝ)) (by simp [hs0]) hu t).symm
+    exact (p11RealFlow_eq hv1 hb (x := x + fun i => (k i : ℝ)) (by simp [hs0]) hu t).symm
 
 end KAM.Planetary
 

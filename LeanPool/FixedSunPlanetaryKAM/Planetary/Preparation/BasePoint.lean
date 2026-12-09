@@ -22,7 +22,7 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsDiophantine
 `varpi J₀` and its fast and slow blocks are `(γ, τ)`-Diophantine, `τ = max (n μ) (2n)`; no
 Diophantine point is assumed. The proof cuts are local: `sel-hyp` is the verification of the
 hypotheses of `power_law` for the constant family `wt k = varpi` (the size bound is a compactness
-bound, `bp_jet_bound`, fed to `M_bound`), `sel-gam` the choice of `γ` and the measure estimate
+bound, `p11op_bounded_on_compact`, fed to `M_bound`), `sel-gam` the choice of `γ` and the measure estimate
 `vol (K \ H_γ) ≤ ε`, and `sel-int` the observation that the boundary of `K` is null, so the good
 set `H_γ` meets the interior.
 -/
@@ -36,36 +36,12 @@ section BasePoint
 
 variable {n m : ℕ}
 
-/-- Compactness bound for the operator gauge of the jets of a smooth map. -/
-private theorem bp_jet_bound {V A : Set (P11Vec n)} (hV : IsOpen V) (hA : IsCompact A)
-    (hAV : A ⊆ V) {w : P11Vec n → P11Vec m} {k : ℕ} (hw : ContDiffOn ℝ k w V) (j : ℕ)
-    (hj : j ≤ k) : ∃ B : ℝ, 0 ≤ B ∧ ∀ y ∈ A, p11op w j y ≤ B := by
-  have hcont : ContinuousOn (iteratedFDeriv ℝ j w) V :=
-    ContinuousOn.continuousOn_iteratedFDeriv hw hV (by exact_mod_cast hj)
-  have hBc : IsCompact
-      (Set.pi (Set.univ : Set (Fin j)) fun _ => {a : P11Vec n | p11euclid a ≤ 1}) :=
-    isCompact_univ_pi fun _ => p11ball_isCompact
-  have hF : ContinuousOn (fun p : P11Vec n × (Fin j → P11Vec n) =>
-      p11euclid (iteratedFDeriv ℝ j w p.1 p.2))
-      (A ×ˢ Set.pi (Set.univ : Set (Fin j)) fun _ => {a : P11Vec n | p11euclid a ≤ 1}) := by
-    refine p11euclid_continuous.comp_continuousOn ?_
-    refine ContinuousOn.eval ?_ continuousOn_snd
-    exact (hcont.mono hAV).comp continuousOn_fst (fun p hp => hp.1)
-  obtain ⟨C, hC⟩ := (hA.prod hBc).exists_bound_of_continuousOn hF
-  refine ⟨max C 0, le_max_right _ _, fun y hy => ?_⟩
-  unfold p11op
-  refine Real.sSup_le ?_ (le_max_right _ _)
-  rintro v ⟨a, ha, rfl⟩
-  have := hC (y, a) ⟨hy, fun i _ => ha i⟩
-  rw [Real.norm_of_nonneg (p11euclid_nonneg _)] at this
-  exact this.trans (le_max_left _ _)
-
 private theorem bp_jet_bound_all {V A : Set (P11Vec n)} (hV : IsOpen V) (hA : IsCompact A)
     (hAV : A ⊆ V) {w : P11Vec n → P11Vec m} {k : ℕ} (hw : ContDiffOn ℝ k w V) :
     ∃ M : ℝ, 0 ≤ M ∧ p11JetBound false k A w M := by
   have : ∀ j : ℕ, ∃ B : ℝ, 0 ≤ B ∧ (j ≤ k → ∀ y ∈ A, p11op w j y ≤ B) := fun j => by
     by_cases hj : j ≤ k
-    · obtain ⟨B, hB, h⟩ := bp_jet_bound hV hA hAV hw j hj
+    · obtain ⟨B, hB, h⟩ := p11op_bounded_on_compact hV hA hAV hw j hj
       exact ⟨B, hB, fun _ => h⟩
     · exact ⟨0, le_rfl, fun h => absurd h hj⟩
   choose B hB0 hB using this

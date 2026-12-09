@@ -29,21 +29,15 @@ open KAM KAM.Kepler
 
 namespace SecularForm
 
-private theorem planeSq_two (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
-private theorem planeDot_two (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
 /-- Algebra of the position vector of the regular orbit map: it has squared length `(1-x)²`. -/
 theorem planeSq_orbit_vec {K : ℝ} {v : Fin 2 → ℝ} (F : ℝ) (hv : planeSq v = 1 - K ^ 2)
     (hK : 0 < K) :
     planeSq (K • orbitalUnit F - v + (planeDot v (orbitalUnit F) / (1 + K)) • v) =
       (1 - planeDot v (orbitalUnit F)) ^ 2 := by
-  rw [planeSq_two] at hv
-  rw [planeSq_two]
+  rw [planeSq_fin2] at hv
+  rw [planeSq_fin2]
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, orbitalUnit,
-    Matrix.cons_val_zero, Matrix.cons_val_one, planeDot_two]
+    Matrix.cons_val_zero, Matrix.cons_val_one, planeDot_fin2]
   have hK1 : (1 + K) ≠ 0 := by positivity
   have hc := Real.cos_sq_add_sin_sq F
   field_simp
@@ -91,13 +85,13 @@ theorem planeLength_sub_circle (q : Fin 2 → ℝ) (b : ℝ) :
       √(planeLength q ^ 2 + b ^ 2 - 2 * planeLength q * b * Real.cos (t - θ)) := by
   set z : ℂ := ⟨q 0, q 1⟩ with hz
   have hr : planeLength q = ‖z‖ := by
-    rw [Complex.norm_def, Complex.normSq_apply, planeLength, planeSq_two]
+    rw [Complex.norm_def, Complex.normSq_apply, planeLength, planeSq_fin2]
     simp [hz, sq]
   refine ⟨Complex.arg z, fun t => ?_⟩
   have h0 : q 0 = ‖z‖ * Real.cos (Complex.arg z) := by simp [hz]
   have h1 : q 1 = ‖z‖ * Real.sin (Complex.arg z) := by simp [hz]
   have e : planeLength (q - b • orbitalUnit t) = √(planeSq (q - b • orbitalUnit t)) := rfl
-  rw [e, planeSq_two, hr]
+  rw [e, planeSq_fin2, hr]
   congr 1
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, orbitalUnit, Matrix.cons_val_zero,
     Matrix.cons_val_one, h0, h1, Real.cos_sub]
@@ -140,7 +134,7 @@ theorem integral_keplerLong_comp {v : Fin 2 → ℝ} (hv : planeLength v < 1) {G
   have hJc : Continuous (keplerJac v) := by
     unfold keplerJac
     have : Continuous fun F : ℝ => planeDot v (orbitalUnit F) := by
-      simp only [planeDot_two, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
+      simp only [planeDot_fin2, orbitalUnit, Matrix.cons_val_zero, Matrix.cons_val_one]
       fun_prop
     exact continuous_const.sub this
   have h := intervalIntegral.integral_comp_mul_deriv (a := 0) (b := 2 * π) (f := keplerPhi v)

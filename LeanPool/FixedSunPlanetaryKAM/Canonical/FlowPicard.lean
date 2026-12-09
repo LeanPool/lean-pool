@@ -84,46 +84,6 @@ theorem norm_gauge_intervalIntegral_le {W : E ≃L[ℂ] E} {f : ℝ → E} {C : 
   rw [this]
   exact norm_intervalIntegral_le_pow h
 
-/-! ### Gauge balls -/
-
-/-- Closed gauge balls are compact. -/
-theorem isCompact_gaugeBall' (W : E ≃L[ℂ] E) (z : E) (c : ℝ) :
-    IsCompact {w : E | ‖W (w - z)‖ ≤ c} := by
-  have : ProperSpace E := FiniteDimensional.proper ℂ E
-  have h : {w : E | ‖W (w - z)‖ ≤ c} = (fun y => W.symm y + z) '' closedBall (0 : E) c := by
-    ext w
-    simp only [mem_ofPred_eq, mem_image, mem_closedBall, dist_zero_right]
-    constructor
-    · intro hw
-      exact ⟨W (w - z), hw, by simp⟩
-    · rintro ⟨y, hy, rfl⟩
-      simpa using hy
-  rw [h]
-  exact (isCompact_closedBall 0 c).image (W.symm.continuous.add continuous_const)
-
-/-- A gauge interior has a little room: `Ω^c ⊆ ⋃_{η>0} Ω^{c+η}` pointwise. -/
-theorem exists_gaugeInterior_gt' {Ω : Set E} (hΩ : IsOpen Ω) (W : E ≃L[ℂ] E) {c : ℝ} {z : E}
-    (hz : z ∈ gaugeInterior W Ω c) : ∃ η > 0, z ∈ gaugeInterior W Ω (c + η) := by
-  by_cases hS : ({w : E | ‖W (w - z)‖ ≤ c + 1} ∩ Ωᶜ).Nonempty
-  · have hcomp : IsCompact ({w : E | ‖W (w - z)‖ ≤ c + 1} ∩ Ωᶜ) :=
-      (isCompact_gaugeBall' W z (c + 1)).inter_right hΩ.isClosed_compl
-    have hcont : ContinuousOn (fun w : E => ‖W (w - z)‖) ({w : E | ‖W (w - z)‖ ≤ c + 1} ∩ Ωᶜ) :=
-      (continuous_norm.comp (W.continuous.comp (continuous_id.sub continuous_const))).continuousOn
-    obtain ⟨w₀, hw₀, hmin⟩ := hcomp.exists_isMinOn hS hcont
-    have hm : c < ‖W (w₀ - z)‖ := by
-      by_contra hle
-      exact hw₀.2 (hz w₀ (not_lt.1 hle))
-    refine ⟨min 1 ((‖W (w₀ - z)‖ - c) / 2), lt_min one_pos (by linarith), fun w hw => ?_⟩
-    by_contra hwΩ
-    have hwS : w ∈ {w : E | ‖W (w - z)‖ ≤ c + 1} ∩ Ωᶜ :=
-      ⟨(hw.trans (by linarith [min_le_left 1 ((‖W (w₀ - z)‖ - c) / 2)])), hwΩ⟩
-    have h1 := isMinOn_iff.1 hmin w hwS
-    have h2 := min_le_right 1 ((‖W (w₀ - z)‖ - c) / 2)
-    linarith
-  · refine ⟨1, one_pos, fun w hw => ?_⟩
-    by_contra hwΩ
-    exact hS ⟨w, hw, hwΩ⟩
-
 /-! ### Regularity of the field -/
 
 /-- `DF` is continuous on `Ω`. -/

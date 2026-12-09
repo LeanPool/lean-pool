@@ -73,8 +73,8 @@ theorem picard_flow_estimate {W : E ≃L[ℂ] E} {Ω : Set E} {F : E → E} {ε 
           ε * Λ ^ k * |t| ^ (k + 1) / (((k + 1).factorial : ℕ) : ℝ) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
   have : ProperSpace E := FiniteDimensional.proper ℂ E
-  obtain ⟨η, hη, hz₀η⟩ := exists_gaugeInterior_gt' h.isOpen W hz₀
-  have hKc : IsCompact {w : E | ‖W (w - z₀)‖ ≤ 1 / 2 + η} := isCompact_gaugeBall' W z₀ _
+  obtain ⟨η, hη, hz₀η⟩ := exists_gaugeInterior_gt h.isOpen W hz₀
+  have hKc : IsCompact {w : E | ‖W (w - z₀)‖ ≤ 1 / 2 + η} := isCompact_gaugeBall W z₀ _
   have hKΩ : {w : E | ‖W (w - z₀)‖ ≤ 1 / 2 + η} ⊆ Ω := fun w hw => hz₀η w hw
   have hC1 : ContDiffOn ℝ 1 F Ω :=
     ((KAM.contDiffOn_infty_of_differentiableOn h.isOpen h.differentiableOn).restrict_scalars

@@ -46,14 +46,8 @@ def keplerJac (v : Fin 2 → ℝ) (F : ℝ) : ℝ := 1 - planeDot v (orbitalUnit
 theorem keplerMeanLongitude_eq (w : Phase (2 + 2)) (i : Fin 2) (F : ℝ) :
     keplerMeanLongitude w i F = keplerPhi (secularEccVector w i) F := rfl
 
-private theorem planeDot_eq (v w : Fin 2 → ℝ) : planeDot v w = v 0 * w 0 + v 1 * w 1 := by
-  simp [planeDot, Fin.sum_univ_two]
-
-private theorem planeSq_eq (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 private theorem planeLength_mk (a b : ℝ) : planeLength ![a, b] = √(a ^ 2 + b ^ 2) := by
-  simp [planeLength, planeSq_eq]
+  simp [planeLength, planeSq_fin2]
 
 private theorem planeLength_orbitalUnit (F : ℝ) : planeLength (orbitalUnit F) = 1 := by
   simp [orbitalUnit, planeLength_mk, Real.cos_sq_add_sin_sq]
@@ -63,7 +57,7 @@ theorem longitudeJacobian_eq (w : Phase (2 + 2)) (i : Fin 2) (F : ℝ) :
 
 theorem keplerJac_eq (v : Fin 2 → ℝ) (F : ℝ) :
     keplerJac v F = 1 - v 0 * Real.cos F - v 1 * Real.sin F := by
-  simp [keplerJac, planeDot_eq, orbitalUnit]; ring
+  simp [keplerJac, planeDot_fin2, orbitalUnit]; ring
 
 theorem hasDerivAt_keplerPhi (v : Fin 2 → ℝ) (F : ℝ) :
     HasDerivAt (keplerPhi v) (keplerJac v F) F := by
@@ -91,7 +85,7 @@ theorem keplerJac_pos {v : Fin 2 → ℝ} (hv : planeLength v < 1) (F : ℝ) : 0
 private theorem abs_keplerPhi_sub_le (v : Fin 2 → ℝ) (F : ℝ) :
     |keplerPhi v F - F| ≤ planeLength v := by
   have h := abs_planeDot_le v ![-Real.sin F, Real.cos F]
-  rw [planeLength_mk, planeDot_eq] at h
+  rw [planeLength_mk, planeDot_fin2] at h
   have e : (-Real.sin F) ^ 2 + Real.cos F ^ 2 = 1 := by nlinarith [Real.sin_sq_add_cos_sq F]
   rw [e, Real.sqrt_one, mul_one] at h
   have e2 : keplerPhi v F - F = v 1 * Real.cos F + -(v 0 * Real.sin F) := by unfold keplerPhi; ring
@@ -135,11 +129,11 @@ theorem keplerLong_shift {v : Fin 2 → ℝ} (hv : planeLength v < 1) (lam : ℝ
   keplerLong_unique hv (by rw [keplerPhi_shift, keplerPhi_keplerLong hv])
 
 theorem keplerLong_zero_vec (lam : ℝ) : keplerLong lam 0 = lam :=
-  keplerLong_unique (by simp [planeLength, planeSq_eq]) (by rw [keplerPhi_zero])
+  keplerLong_unique (by simp [planeLength, planeSq_fin2]) (by rw [keplerPhi_zero])
 
 private theorem continuous_planeLength : Continuous planeLength := by
   have : planeLength = fun v : Fin 2 → ℝ => √(v 0 ^ 2 + v 1 ^ 2) := by
-    funext v; simp [planeLength, planeSq_eq]
+    funext v; simp [planeLength, planeSq_fin2]
   rw [this]; fun_prop
 
 theorem isOpen_planeLength_lt_one : IsOpen {v : Fin 2 → ℝ | planeLength v < 1} :=

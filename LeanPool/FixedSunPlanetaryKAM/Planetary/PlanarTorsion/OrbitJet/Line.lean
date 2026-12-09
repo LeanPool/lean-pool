@@ -78,12 +78,9 @@ theorem isJet_kepPhi {A B : ℂ} {y : ℝ → ℂ} {a : Jet5} (hy : IsJet y a) (
   refine h4.congr fun t => ?_
   unfold kepPhi; ring
 
-private theorem planeSq_two' (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 private theorem planeSq_smul'' (t : ℝ) (w : Fin 2 → ℝ) :
     planeSq (t • w) = t ^ 2 * planeSq w := by
-  simp only [planeSq_two', Pi.smul_apply, smul_eq_mul]; ring
+  simp only [planeSq_fin2, Pi.smul_apply, smul_eq_mul]; ring
 
 theorem IsJet.congr_ev {f g : ℝ → ℂ} {a : Jet5} (hf : IsJet f a)
     (h : ∀ᶠ t : ℝ in 𝓝 0, f t = g t) : IsJet g a :=
@@ -100,9 +97,9 @@ theorem orbit_line_isJet (lam : ℝ) (w : Fin 2 → ℝ) :
   set Xi : ℂ := Complex.exp (-(Complex.I * lam)) with hXi
   have hXXi : X * Xi = 1 := by rw [hX, hXi, ← Complex.exp_add]; simp
   set cR : ℝ := planeSq w with hcRdef
-  have hcR : 0 ≤ cR := by rw [hcRdef, planeSq_two']; positivity
+  have hcR : 0 ≤ cR := by rw [hcRdef, planeSq_fin2]; positivity
   have hc : ζ * ζb = (cR : ℂ) := by
-    rw [hcRdef, planeSq_two']; push_cast
+    rw [hcRdef, planeSq_fin2]; push_cast
     rw [hζ, hζb]; linear_combination (-(w 1 : ℂ) ^ 2) * Complex.I_sq
   have hlen : ∀ᶠ t : ℝ in 𝓝 0, planeLength (t • w) < 1 := by
     have hcont : Continuous fun t : ℝ => |t| * planeLength w := by fun_prop

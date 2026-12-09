@@ -46,10 +46,8 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.HamiltonianVectorField
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.HamiltonianVectorFieldC
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.InvarianceError
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsDiophantine
-public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsInvariantLagrangianTorus
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsPrimaryOnStrip
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsRealOnReals
-public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.KamCover
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.NormalFrame
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.OmegaZero
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.RealHamiltonian

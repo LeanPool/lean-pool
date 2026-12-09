@@ -11,6 +11,7 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.HamiltonianVectorFieldC
 public import LeanPool.FixedSunPlanetaryKAM.Strip.Bridges
 public import LeanPool.FixedSunPlanetaryKAM.Strip.RealRestriction
+public import LeanPool.FixedSunPlanetaryKAM.Weighted.Domains
 
 /-!
 # Canonical setting: Poisson bracket, iterated brackets, scaled norm, symplectic form
@@ -143,6 +144,19 @@ theorem poissonBracket_eq_zero_of_snd {u v : (Fin n → ℂ) × (Fin n → ℂ) 
 /-- "Real on real points" on a set `U ⊆ ℂⁿ × ℂⁿ`. -/
 def RealOn (U : Set ((Fin n → ℂ) × (Fin n → ℂ))) (u : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) : Prop :=
   ∀ x : (Fin n → ℝ) × (Fin n → ℝ), KAM.realInclusion₂ n x ∈ U → (u (KAM.realInclusion₂ n x)).im = 0
+
+/-- A point within scaled distance `c` of a weighted domain belongs to the enlarged domain. -/
+theorem mem_Dom_of_scaledNorm_le {n : ℕ} {D : Set (Fin n → ℂ)} {ρ σ c r₀ s₀ : ℝ}
+    (hρ : 0 < ρ) (hσ : 0 < σ) {z w : (Fin n → ℂ) × (Fin n → ℂ)}
+    (hz : z ∈ Weighted.Dom n D r₀ s₀) (hw : scaledNorm ρ σ (w - z) ≤ c) :
+    w ∈ Weighted.Dom n D (r₀ + ρ * c) (s₀ + σ * c) := by
+  have h₁ : ‖w.1 - z.1‖ / σ ≤ c := (le_max_left _ _).trans hw
+  have h₂ : ‖w.2 - z.2‖ / ρ ≤ c := (le_max_right _ _).trans hw
+  refine Weighted.polydisc_subset_Dom hz ⟨?_, ?_⟩
+  · rw [div_le_iff₀ hσ] at h₁
+    linarith
+  · rw [div_le_iff₀ hρ] at h₂
+    linarith
 
 end KAM.Canonical
 

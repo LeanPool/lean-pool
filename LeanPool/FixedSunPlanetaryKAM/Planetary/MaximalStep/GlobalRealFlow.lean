@@ -81,10 +81,9 @@ private theorem p11_eq_global_flow (hv : ContDiff ℝ 1 v) {x : P11Vec n} {u w :
 
 /-- rl-global supplier: complete nonlinear flow of a bounded C1 field. -/
 theorem p11_bounded_global_flow {n : ℕ} {v : P11Vec n → P11Vec n}
-    (hv : ContDiff ℝ 1 v) {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, ‖v x‖ ≤ M)
+    (hv : ContDiff ℝ 1 v) {M : ℝ} (hb : ∀ x, ‖v x‖ ≤ M)
     (x : P11Vec n) :
     ∃ u : ℝ → P11Vec n, u 0=x ∧ ∀ t, HasDerivAt u (v (u t)) t := by
-  have _ := hM
   obtain ⟨Tm, Tp, z, hz⟩ := (KAM.ODE.gen_maximal isOpen_univ hv.contDiffOn (mem_univ x)).1
   obtain ⟨hTm, hTp⟩ := p11_maximal_global hv hb hz
   refine ⟨z, hz.init, fun t => (hz.isSolution t ?_).2⟩
@@ -98,11 +97,11 @@ def p11RealFlow {n : ℕ} (v : P11Vec n → P11Vec n) (t : ℝ) (x : P11Vec n) :
     then h.choose t else x
 
 /-- The flow `p11RealFlow` is the global solution through each initial point. -/
-theorem p11RealFlow_spec (hv : ContDiff ℝ 1 v) {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, ‖v x‖ ≤ M)
+theorem p11RealFlow_spec (hv : ContDiff ℝ 1 v) {M : ℝ} (hb : ∀ x, ‖v x‖ ≤ M)
     (x : P11Vec n) :
     p11RealFlow v 0 x = x ∧
       ∀ t, HasDerivAt (fun s => p11RealFlow v s x) (v (p11RealFlow v t x)) t := by
-  have h := p11_bounded_global_flow hv hM hb x
+  have h := p11_bounded_global_flow hv hb x
   have e : (fun s => p11RealFlow v s x) = h.choose := funext fun s => by
     simp [p11RealFlow, h]
   have e' : ∀ t, p11RealFlow v t x = h.choose t := congrFun e
@@ -110,28 +109,25 @@ theorem p11RealFlow_spec (hv : ContDiff ℝ 1 v) {M : ℝ} (hM : 0 ≤ M) (hb : 
   exact ⟨h.choose_spec.1, h.choose_spec.2⟩
 
 /-- A global solution is the flow. -/
-theorem p11RealFlow_eq (hv : ContDiff ℝ 1 v) {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, ‖v x‖ ≤ M)
+theorem p11RealFlow_eq (hv : ContDiff ℝ 1 v) {M : ℝ} (hb : ∀ x, ‖v x‖ ≤ M)
     {x : P11Vec n} {u : ℝ → P11Vec n} (hu0 : u 0 = x) (hu : ∀ t, HasDerivAt u (v (u t)) t)
     (t : ℝ) : u t = p11RealFlow v t x :=
-  p11_eq_global_flow hv hu0 (p11RealFlow_spec hv hM hb x).1 hu
-    (p11RealFlow_spec hv hM hb x).2 t
+  p11_eq_global_flow hv hu0 (p11RealFlow_spec hv hb x).1 hu
+    (p11RealFlow_spec hv hb x).2 t
 
 /-- rl-deriv supplier: differentiability in initial data and its actual variational equation. -/
 theorem p11_global_variational {n : ℕ} {v : P11Vec n → P11Vec n}
-    (hv : ContDiff ℝ 2 v) {M L : ℝ} (hM : 0 ≤ M) (hL : 0 ≤ L)
-    (hb : ∀ x, ‖v x‖ ≤ M) (hD : ∀ x, ‖fderiv ℝ v x‖ ≤ L) :
+    (hv : ContDiff ℝ 2 v) {M : ℝ} (hb : ∀ x, ‖v x‖ ≤ M) :
     (∀ t, Differentiable ℝ (p11RealFlow v t)) ∧
     (∀ x t, HasDerivAt (fun s => fderiv ℝ (p11RealFlow v s) x)
       ((fderiv ℝ v (p11RealFlow v t x)).comp (fderiv ℝ (p11RealFlow v t) x)) t) ∧
     ∀ x, fderiv ℝ (p11RealFlow v 0) x=ContinuousLinearMap.id ℝ _ := by
-  have _ := hL
-  have _ := hD
   have hv1 : ContDiff ℝ 1 v := hv.of_le (by norm_num)
   have hF : ContDiffOn ℝ 1 v univ := hv1.contDiffOn
   have hmax : ∀ x ∈ (univ : Set (P11Vec n)), IsMaximalSolution v univ x
       ((fun _ => ⊥ : P11Vec n → EReal) x) ((fun _ => ⊤ : P11Vec n → EReal) x)
       ((fun x s => p11RealFlow v s x : P11Vec n → ℝ → P11Vec n) x) := fun x _ => by
-    obtain ⟨h0, hd⟩ := p11RealFlow_spec hv1 hM hb x
+    obtain ⟨h0, hd⟩ := p11RealFlow_spec hv1 hb x
     refine ⟨EReal.bot_lt_coe 0, EReal.coe_lt_top 0, h0, fun t _ => ⟨mem_univ _, hd t⟩, ?_⟩
     intro J y hJ hJ0 hy0 hy
     refine ⟨by simp [KAM.ODE.eIoo_bot_top], fun t ht => ?_⟩
@@ -147,7 +143,7 @@ theorem p11_global_variational {n : ℕ} {v : P11Vec n → P11Vec n}
     exact (hR.2.2.2.2 x hxU t htJ).1.differentiableAt
   · obtain ⟨J, U, -, -, htJ, hxU, hR⟩ := hreg x t
     exact (hR.2.2.2.2 x hxU t htJ).2
-  · have : p11RealFlow v 0 = id := funext fun y => (p11RealFlow_spec hv1 hM hb y).1
+  · have : p11RealFlow v 0 = id := funext fun y => (p11RealFlow_spec hv1 hb y).1
     rw [this, fderiv_id]
 
 end KAM.Planetary

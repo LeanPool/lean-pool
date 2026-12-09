@@ -8,6 +8,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import LeanPool.FixedSunPlanetaryKAM.Head.Standing
+public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsDiophantine
 public import LeanPool.FixedSunPlanetaryKAM.Head.HBounded
 public import LeanPool.FixedSunPlanetaryKAM.Head.PhaseAverage
 public import LeanPool.FixedSunPlanetaryKAM.Strip.RealRestriction
@@ -29,16 +30,10 @@ Definitions only. Theorems about them live in the later `KAM/Head/*` modules; th
   `derivConstM` (`KAM.Head.Hconst_eq_derivConstH`, ...).
 * `realDomain`, `gradC`, `hessian`, `actionHessian`, `LambdaG`, `Winf` and `invFreq` are the objects
   of `bp:p4:freq-map`, `bp:p4:inverse-freq` and `bp:p4:unperturbed`.
-* `GConsts`, `GConsts.Pos`, `G1Body`, `G2Body` and `GValid` carry the constants of the frozen G1,
-  G2 and G3 as plain data plus their defining property. `G1Body` and
-  `G2Body` are the bodies of the frozen `KAM.aposteriori_kam` and `KAM.local_uniqueness_flow` after
-  their leading `∃` over the constants.
-* `sigmaK`, `sigmaB`, `sigmaT`, `A0`-`A4`, `lamStar`, `cT`, `etaStar`, `cStar`, `SA`, `eta0` and
-  `OmegaGamma` are Definition `bp:p4:parameters` and the display `bp:p4:SA`.
-* `IsApplyTorus`, `applyTorus`, `normTorus`, `normDisp` and `shiftedTorus` are the tori of
-  `bp:p4:apply`, `bp:p4:normalized-torus` and `bp:p4:lip-error`.
-* `layerSet`, `goodActions`, `disp` and `Cmeas` are the objects of `bp:p4:good-actions` and
-  `bp:p4:main-measure`.
+* `GConsts` carries the constants supplied by G1, G2 and G3, and `G1Body` and `G2Body`
+  record the corresponding statements after those constants have been fixed.
+* The remaining definitions give the bounds from `bp:p4:parameters` and the sets from
+  `bp:p4:good-actions`.
 -/
 
 @[expose] public noncomputable section
@@ -92,8 +87,7 @@ def actionHessian {n : ℕ} (φ : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) (z
   Matrix.of fun i j => fderiv ℂ (fun w => fderiv ℂ φ w (0, Pi.single i 1)) z (0, Pi.single j 1)
 
 /-- The constants supplied by the frozen G1 (two tuples), G2 and G3 (Definition
-`bp:p4:parameters`; `C3` is the constant of `bp:p4:preimage-measure`). Plain data; their defining
-properties are `GConsts.Pos` and `GValid`. -/
+`bp:p4:parameters`; `C3` is the constant of `bp:p4:preimage-measure`). -/
 structure GConsts where
   /-- `C₁⁽¹⁾` -/
   C11 : ℝ
@@ -107,14 +101,6 @@ structure GConsts where
   cG : ℝ
   /-- `C₃` (any sign) -/
   C3 : ℝ
-
-/-- The positivity the frozen G1 and G2 give their constants. -/
-structure GConsts.Pos (gc : GConsts) : Prop where
-  C11_pos : 0 < gc.C11
-  C21_pos : 0 < gc.C21
-  C12_pos : 0 < gc.C12
-  C22_pos : 0 < gc.C22
-  cG_pos : 0 < gc.cG
 
 /-- `σ_K = 2 + μ`. -/
 def sigmaK (s₀ r₀ : ℝ) : ℝ := 2 + muParam s₀ r₀
@@ -196,20 +182,6 @@ def G2Body (n : ℕ) (τ ρ M σK σB σT μ c : ℝ) : Prop :=
     (∀ θ ∈ complexStrip n ρ, ‖K₁ θ - K₂ θ‖ ≤ c * γ ^ 2 * ρ ^ (2 * τ)) →
     ∃ φ : Fin n → ℝ, ∀ θ ∈ complexStrip n (ρ / 2), K₂ θ = K₁ (θ + (fun i => (φ i : ℂ)))
 
-/-- Definition `bp:p4:parameters`: `gc` are constants of the frozen G1 at the two tuples
-`(ρ, ρ_∞) = (s/4, s/8)` and `(3s/32, s/16)`, of the frozen G2 at `ρ = s/16`, all with
-`(n, τ, M, σ_K, σ_B, σ_T, μ, γBar = 1)`, and of the frozen G3 for `Ω = ∇h(B)`. -/
-structure GValid {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ) (Lh : ℝ)
-    (gc : GConsts) : Prop extends GConsts.Pos gc where
-  g1a : G1Body n τ (stripWidth s₀ / 4) (stripWidth s₀ / 8) (Mconst s₀ r₀ B h) (sigmaK s₀ r₀)
-    (sigmaB s₀ r₀) (sigmaT Lh s₀ r₀) (muParam s₀ r₀) 1 gc.C11 gc.C21
-  g1b : G1Body n τ (3 * stripWidth s₀ / 32) (stripWidth s₀ / 16) (Mconst s₀ r₀ B h)
-    (sigmaK s₀ r₀) (sigmaB s₀ r₀) (sigmaT Lh s₀ r₀) (muParam s₀ r₀) 1 gc.C12 gc.C22
-  g2 : G2Body n τ (stripWidth s₀ / 16) (Mconst s₀ r₀ B h) (sigmaK s₀ r₀) (sigmaB s₀ r₀)
-    (sigmaT Lh s₀ r₀) (muParam s₀ r₀) gc.cG
-  g3 : ∀ α : ℝ, 0 < α →
-    volume {ω ∈ frequencyMap h '' B | ¬ IsDiophantine α τ ω} ≤ ENNReal.ofReal (gc.C3 * α)
-
 /-- `A₀ = 2 C₂⁽¹⁾ F₁ / (s/4)^{2τ}`. -/
 def A0 (n : ℕ) (τ s₀ r₀ : ℝ) (gc : GConsts) : ℝ :=
   2 * gc.C21 * Fconst n s₀ r₀ 1 / (stripWidth s₀ / 4) ^ (2 * τ)
@@ -258,14 +230,6 @@ def cStar {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n �
     min (1 / (4 * (A3 τ s₀ r₀ B h Lh gc * LambdaG s₀ r₀ B h + A4 n τ s₀ r₀ gc)))
       (1 / (2 * A0 n τ s₀ r₀ gc))
 
-/-- Display `bp:p4:SA`: the standing assumption `0 < γ ≤ 1`, `0 ≤ ε ≤ c_* γ⁴`. -/
-structure SA {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ) (Lh : ℝ)
-    (gc : GConsts) (ε γ : ℝ) : Prop where
-  gamma_pos : 0 < γ
-  gamma_le : γ ≤ 1
-  eps_nonneg : 0 ≤ ε
-  eps_le : ε ≤ cStar τ s₀ r₀ B h Lh gc * γ ^ 4
-
 /-- Display `bp:p4:SA`: `η₀ = A₀ ε γ⁻²`. -/
 def eta0 (n : ℕ) (τ s₀ r₀ : ℝ) (gc : GConsts) (ε γ : ℝ) : ℝ := A0 n τ s₀ r₀ gc * ε / γ ^ 2
 
@@ -273,46 +237,6 @@ def eta0 (n : ℕ) (τ s₀ r₀ : ℝ) (gc : GConsts) (ε γ : ℝ) : ℝ := A0
 def OmegaGamma {n : ℕ} (h : (Fin n → ℂ) → ℂ) (B : Set (Fin n → ℝ)) (τ γ : ℝ) :
     Set (Fin n → ℝ) :=
   frequencyMap h '' B ∩ {ω | IsDiophantine γ τ ω}
-
-/-- The conclusion clauses of `bp:p4:apply` for a candidate `K`. -/
-def IsApplyTorus {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ)
-    (f : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) (gc : GConsts) (ε γ : ℝ) (ω : Fin n → ℝ)
-    (K : (Fin n → ℂ) → (Fin n → ℂ) × (Fin n → ℂ)) : Prop :=
-  DifferentiableOn ℂ K (complexStrip n (stripWidth s₀ / 8)) ∧
-  IsPrimaryOnStrip K (stripWidth s₀ / 8) ∧ IsRealOnReals K ∧
-  (∀ θ ∈ complexStrip n (stripWidth s₀ / 8), invarianceError (hbold h f) K ω θ = 0) ∧
-  (∀ θ ∈ complexStrip n (stripWidth s₀ / 8),
-    Metric.ball (K θ) (muParam s₀ r₀ / 2) ⊆ domainD n s₀ r₀ B) ∧
-  (∀ θ ∈ complexStrip n (stripWidth s₀ / 8),
-    ‖fderiv ℂ K θ‖ ≤ sigmaK s₀ r₀ - muParam s₀ r₀ / 2) ∧
-  ∀ θ ∈ complexStrip n (stripWidth s₀ / 8),
-    ‖K θ - unperturbedTorus (invFreq h B ω) θ‖ ≤ eta0 n τ s₀ r₀ gc ε γ / 2
-
-/-- `K^∞_ω`: a torus given by APPLY, fixed by choice (Definition `bp:p4:normalized-torus`). -/
-def applyTorus {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ)
-    (f : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) (gc : GConsts) (ε γ : ℝ) (ω : Fin n → ℝ) :
-    (Fin n → ℂ) → (Fin n → ℂ) × (Fin n → ℂ) :=
-  Classical.epsilon (IsApplyTorus τ s₀ r₀ B h f gc ε γ ω)
-
-/-- `K_ω = (K^∞_ω)^{[-ph(K^∞_ω)]}` (Definition `bp:p4:normalized-torus`). -/
-def normTorus {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ)
-    (f : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) (gc : GConsts) (ε γ : ℝ) (ω : Fin n → ℝ) :
-    (Fin n → ℂ) → (Fin n → ℂ) × (Fin n → ℂ) :=
-  phaseShift (applyTorus τ s₀ r₀ B h f gc ε γ ω)
-    (-phaseAverage (applyTorus τ s₀ r₀ B h f gc ε γ ω))
-
-/-- `W_ω = K_ω - K⁰_ω = (u_ω, v_ω)` (Definition `bp:p4:normalized-torus`). -/
-def normDisp {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ)
-    (f : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) (gc : GConsts) (ε γ : ℝ) (ω : Fin n → ℝ)
-    (θ : Fin n → ℂ) : (Fin n → ℂ) × (Fin n → ℂ) :=
-  normTorus τ s₀ r₀ B h f gc ε γ ω θ - unperturbedTorus (invFreq h B ω) θ
-
-/-- `K' = K_ω + (0, ι ΔI)`, `ΔI = I_{ω'} - I_ω` (Lemma `bp:p4:lip-error`). -/
-def shiftedTorus {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ)
-    (f : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) (gc : GConsts) (ε γ : ℝ) (ω ω' : Fin n → ℝ)
-    (θ : Fin n → ℂ) : (Fin n → ℂ) × (Fin n → ℂ) :=
-  normTorus τ s₀ r₀ B h f gc ε γ ω θ +
-    (0, fun i => ((invFreq h B ω' i - invFreq h B ω i : ℝ) : ℂ))
 
 /-- `Z = {I : infDist(I, Bᶜ) ≤ γ}`. -/
 def layerSet {n : ℕ} (B : Set (Fin n → ℝ)) (γ : ℝ) : Set (Fin n → ℝ) :=
@@ -322,14 +246,6 @@ def layerSet {n : ℕ} (B : Set (Fin n → ℝ)) (γ : ℝ) : Set (Fin n → ℝ
 def goodActions {n : ℕ} (h : (Fin n → ℂ) → ℂ) (B : Set (Fin n → ℝ)) (τ γ : ℝ) :
     Set (Fin n → ℝ) :=
   {I ∈ B | 2 * γ ≤ Metric.infDist I Bᶜ ∧ IsDiophantine γ τ (frequencyMap h I)}
-
-/-- `G₀(θ, I) = k_{∇h(I)}(θ) - (θ, I)` on `ℝⁿ × A_γ`, and `0` elsewhere (in particular on
-`ℝⁿ × Z`). -/
-def disp {n : ℕ} (τ s₀ r₀ : ℝ) (B : Set (Fin n → ℝ)) (h : (Fin n → ℂ) → ℂ)
-    (f : (Fin n → ℂ) × (Fin n → ℂ) → ℂ) (gc : GConsts) (ε γ : ℝ) :
-    (Fin n → ℝ) × (Fin n → ℝ) → (Fin n → ℝ) × (Fin n → ℝ) :=
-  Set.indicator (Set.univ ×ˢ goodActions h B τ γ) fun z =>
-    realRestriction (normTorus τ s₀ r₀ B h f gc ε γ (frequencyMap h z.2)) z.1 - z
 
 /-- `C_meas = 2 C_B⁺ + (9/2)ⁿ (2 C_B⁺ + L₊ⁿ C₃⁺)`. -/
 def Cmeas (n : ℕ) (Lh CB C3 : ℝ) : ℝ :=

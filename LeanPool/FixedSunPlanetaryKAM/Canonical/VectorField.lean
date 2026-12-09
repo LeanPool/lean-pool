@@ -52,7 +52,7 @@ private theorem inClass_mono {D : Set (Fin n → ℂ)} {r r' s s' : ℝ}
 
 /-- `bpN:p5:vf-bound`. -/
 theorem vf_bound {D : Set (Fin n → ℂ)} {r s ρ σ Φ : ℝ} {φ : (Fin n → ℂ) × (Fin n → ℂ) → ℂ}
-    (hφ : InClass D r s φ) (hb : WBound D r s φ Φ) (hρ : 0 < ρ) (hρr : ρ < r) (hσ : 0 < σ)
+    (hφ : InClass D r s φ) (hb : WBound D r s φ Φ) (hρ : 0 < ρ) (hσ : 0 < σ)
     (hσs : σ < s) :
     ∀ z ∈ Dom n D (r - ρ) (s - σ), (∀ i, ‖dI i φ z‖ ≤ Φ / ρ) ∧
       (∀ i, ‖dtheta i φ z‖ ≤ Φ / (Real.exp 1 * σ)) ∧
@@ -60,7 +60,7 @@ theorem vf_bound {D : Set (Fin n → ℂ)} {r s ρ σ Φ : ℝ} {φ : (Fin n →
   intro z hz
   have hsσ : 0 < s - σ := sub_pos.mpr hσs
   have hs : 0 < s := hσ.trans hσs
-  have hcl := cauchy_loss hφ hb hρ hρr hσ hσs
+  have hcl := cauchy_loss hφ hb hρ hσ hσs
   have hφ' : InClass D (r - ρ) (s - σ) φ := inClass_mono hφ (by linarith) (by linarith)
   have hΦ : 0 ≤ Φ := by
     have hz2 : z.2 ∈ polyNbhd D r := Dom_mono (r := r) (s := s) (by linarith) (by linarith) hz |>.2

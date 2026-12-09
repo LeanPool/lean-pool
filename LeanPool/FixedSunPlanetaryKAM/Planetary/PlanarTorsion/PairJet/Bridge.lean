@@ -101,9 +101,6 @@ theorem p11cPJ_poincareV {L v0 v1 : ℝ} (hL : 0 < L) (hv : v0 ^ 2 + v1 ^ 2 < 1)
   · simp only [hΓ, Matrix.cons_val_zero]
     nlinarith
 
-private theorem pjB_planeSq_two (v : Fin 2 → ℝ) : planeSq v = v 0 ^ 2 + v 1 ^ 2 := by
-  simp [planeSq, Fin.sum_univ_two]
-
 theorem p11cPJ_position {L v0 v1 : ℝ} (hL : 0 < L) (hv : v0 ^ 2 + v1 ^ 2 < 1) (φ : ℝ) :
     (((poincare 1 1 ((![φ, p11cPJscale L v0 v1 * v0] : Fin 2 → ℝ),
         (![L, p11cPJscale L v0 v1 * v1] : Fin 2 → ℝ))).1 0 : ℝ) : ℂ) +
@@ -116,7 +113,7 @@ theorem p11cPJ_position {L v0 v1 : ℝ} (hL : 0 < L) (hv : v0 ^ 2 + v1 ^ 2 < 1) 
   have hF : poincareF w = keplerLong φ ![v0, v1] := by
     unfold poincareF; rw [hV]; rfl
   have hsq : planeSq (![v0, v1] : Fin 2 → ℝ) = v0 ^ 2 + v1 ^ 2 := by
-    rw [pjB_planeSq_two]; simp
+    rw [planeSq_fin2]; simp
   have hw2 : w.2 0 = L := rfl
   simp only [poincare, hV, hK, hF, p11cOrbit, hsq, hw2, Pi.smul_apply, Pi.add_apply, Pi.sub_apply,
     smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one]
@@ -129,7 +126,7 @@ theorem p11cPJ_planeLength_sub (q q' : Fin 2 → ℝ) :
         (((q' 0 : ℝ) : ℂ) + Complex.I * ((q' 1 : ℝ) : ℂ))‖ := by
   rw [Complex.norm_eq_sqrt_sq_add_sq]
   unfold planeLength
-  rw [pjB_planeSq_two]
+  rw [planeSq_fin2]
   simp
 
 theorem p11cPJ_pairPotential_two (q : Fin (2 * 2) → ℝ) :
