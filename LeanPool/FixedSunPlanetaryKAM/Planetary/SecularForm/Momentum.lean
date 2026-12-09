@@ -86,10 +86,9 @@ theorem momentum_update_self (D : Data n) (x : Slow n) (t : Vec n) (i : Fin n) (
 
 theorem continuous_momentum {D : Data n} {x : Slow n} (hx : x ∈ slowDom D) (i : Fin n) :
     Continuous (fun t => momentum D x t i) := by
-  have hκ : 0 < D.G * D.m0 := mul_pos D.hG D.hm0
   have h : Continuous fun s : ℝ => (poincare (D.m i) (D.G*D.m0) (blk x i s)).2 := by
     have hc : ContinuousOn (poincare (D.m i) (D.G*D.m0)) poincareDom :=
-      (analyticOnNhd_poincare (D.hm i) hκ).continuousOn
+      (analyticOnNhd_poincare (m := D.m i) (κ := D.G * D.m0)).continuousOn
     have hb : Continuous (blk x i) := by
       unfold blk
       refine Continuous.prodMk (continuous_pi fun k => ?_) continuous_const
@@ -217,7 +216,7 @@ theorem hasDerivAt_position {D : Data n} {x : Slow n} (hx : x ∈ slowDom D) (t 
     assemble_mem hx t
   set w : Phase (n + n) := assemble x.2.1 t x.2.2 x.1 with hw
   have hΨ : DifferentiableAt ℝ (poincareProd D.m (D.G*D.m0)) w :=
-    (analyticOnNhd_poincareProd D.hm hκ w hwd).differentiableAt
+    (analyticOnNhd_poincareProd (m := D.m) (κ := D.G * D.m0) w hwd).differentiableAt
   set L := fderiv ℝ (poincareProd D.m (D.G*D.m0)) w with hL
   have hline : ∀ k, HasDerivAt (fun r => poincareProd D.m (D.G*D.m0)
       (assemble x.2.1 (Function.update t k r) x.2.2 x.1)) (L (unitAngle k)) (t k) := by
@@ -409,9 +408,8 @@ theorem hasDerivAt_ppos {D : Data n} {x : Slow n} (hx : x ∈ slowDom D) (i : Fi
 
 theorem ppos_periodic {D : Data n} {x : Slow n} (hx : x ∈ slowDom D) (i : Fin n) :
     Function.Periodic (ppos D x i) (2 * π) := by
-  have hκ : 0 < D.G * D.m0 := mul_pos D.hG D.hm0
   intro s
-  have := poincare_periodic (D.hm i) hκ (blk_mem hx i s) 1
+  have := poincare_periodic (m := D.m i) (κ := D.G * D.m0) (blk_mem hx i s) 1
   simpa [ppos, blk] using congrArg Prod.fst this
 
 theorem integral_pmom {D : Data n} {x : Slow n} (hx : x ∈ slowDom D) (i : Fin n) :

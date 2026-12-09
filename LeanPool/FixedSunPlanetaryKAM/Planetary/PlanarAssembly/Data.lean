@@ -90,13 +90,9 @@ theorem radius_lt_center_of_axes {a0 : Fin 2 → ℝ} {r : ℝ} (hr : 0 < r)
   simp only at h1 h2
   exact Fin.forall_fin_two.2 ⟨by linarith, by linarith⟩
 
-/-- Joint output of data, chart and pg-hypotheses. All derived clauses are conclusions.
-T, O, V and the jet witnesses are shared, selected once before the coupling.
-Their finer source characterization lives upstream. This projection is not a certificate
-of canonical jets, the axis cube, or a common moving/fixed T. -/
-theorem pg_hypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ)
-    (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
-    (ha : ∀ i, 0 < a i) (hsep : a 0 < a 1) (η : ℝ) (hη : 0 < η) :
+/-- Joint action-box, chart, and Birkhoff data for a constant coupling family. -/
+abbrev PGHypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ) (η : ℝ)
+    (hamiltonian : ℝ → Phase 4 → ℝ) (physicalPerturbation : Phase 4 → ℝ) : Prop :=
     ∃ (V W : Set (Fin 2 → ℝ)) (O : Set (Phase 4)) (T : Phase 4 → Phase 4)
       (r0 δ B : ℝ) (P0 : ℝ → (Fin 2 → ℝ) → ℝ)
       (Ω : ℝ → (Fin 2 → ℝ) → (Fin 2 → ℝ))
@@ -118,21 +114,34 @@ theorem pg_hypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ)
         totalChart G m0 m T (z + fastShift (a := 2) (b := 2) k) = totalChart G m0 m T z) ∧
       (∀ z ∈ O, ∀ z' ∈ O, totalChart G m0 m T z' = totalChart G m0 m T z →
         ∃ k : Fin 2 → ℤ, z' = z + fastShift (a := 2) (b := 2) k) ∧
-      (∀ μ : ℝ, ∀ z ∈ O, movingHamiltonian G m0 m μ (totalChart G m0 m T z) =
+      (∀ μ : ℝ, ∀ z ∈ O, hamiltonian μ (totalChart G m0 m T z) =
         degenerateHamiltonian (a := 2) (b := 2) (keplerH (G * m0) m)
-          (perturbation G m0 m T) μ z) ∧
+          (fun _ z => physicalPerturbation (totalChart G m0 m T z)) μ z) ∧
       (∀ r : ℝ, 0 < r → r ≤ r0 → 2 * r ^ 2 ≤ δ →
         MapsTo (totalChart G m0 m T) (cylinder (b := 2) V r)
           (circularTube G m0 m a (tubeRadius η (axisGap a)))) ∧
-      AnalyticOnNhd ℝ (fun z : ℝ × Phase 4 => perturbation G m0 m T z.1 z.2)
+      AnalyticOnNhd ℝ (fun z : ℝ × Phase 4 => physicalPerturbation (totalChart G m0 m T z.2))
         (Icc 0 1 ×ˢ closure (cylinder (b := 2) V r0)) ∧
-      (∀ μ ∈ Icc (0 : ℝ) 1, ∀ z ∈ cylinder (b := 2) V r0, ∀ k : Fin 2 → ℤ,
-        perturbation G m0 m T μ (z + fastShift (a := 2) (b := 2) k) =
-          perturbation G m0 m T μ z) ∧
+      (∀ _μ ∈ Icc (0 : ℝ) 1, ∀ z ∈ cylinder (b := 2) V r0, ∀ k : Fin 2 → ℤ,
+        physicalPerturbation (totalChart G m0 m T (z + fastShift (a := 2) (b := 2) k)) =
+          physicalPerturbation (totalChart G m0 m T z)) ∧
       HasFastDiffeomorphism (keplerH (G * m0) m) W ∧
-      HasSecularBirkhoffForm (perturbation G m0 m T) V r0 1 P0 Ω β ∧
+      HasSecularBirkhoffForm (fun _ z => physicalPerturbation (totalChart G m0 m T z))
+        V r0 1 P0 Ω β ∧
       (∀ μ ∈ Icc (0 : ℝ) 1, ∀ I ∈ V, B ≤ |(β μ I).det|) ∧
-      (∀ μ ∈ Icc (0 : ℝ) 1, ∀ I ∈ V, (β μ I).IsSymm) := by
+      (∀ μ ∈ Icc (0 : ℝ) 1, ∀ I ∈ V, (β μ I).IsSymm)
+
+/-- Common construction for either physical perturbation certified by the planar Birkhoff map. -/
+theorem pg_hypotheses_of_chart (G m0 : ℝ) (m a : Fin 2 → ℝ)
+    (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
+    (ha : ∀ i, 0 < a i) (hsep : a 0 < a 1) (η : ℝ) (hη : 0 < η)
+    (hamiltonian : ℝ → Phase 4 → ℝ) (physicalPerturbation : Phase 4 → ℝ)
+    (hfhat : physicalPerturbation ∘ poincareProd m (G * m0) ∈
+      ({p11cHatFix ⟨G, m0, m⟩, p11cHatMov ⟨G, m0, m⟩} : Set (Phase 4 → ℝ)))
+    (hHamiltonian : ∀ (μ : ℝ) (w : Phase 4), w ∈ poincareProdDom 2 →
+      hamiltonian μ (poincareProd m (G * m0) w) =
+        hProd (G * m0) m w + μ * physicalPerturbation (poincareProd m (G * m0) w)) :
+    PGHypotheses G m0 m a η hamiltonian physicalPerturbation := by
   classical
   set p : PlanarData := ⟨G, m0, m⟩ with hpdef
   have hp : p.Valid := ⟨hG, hm0, hm⟩
@@ -220,8 +229,8 @@ theorem pg_hypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ)
     change poincareProd m (G * m0) (T (z + fastShift (a := 2) (b := 2) k)) =
       poincareProd m (G * m0) (T z)
     rw [hshift z hz k]
-    exact (poincareProd_lattice hm hκ (hdom z hz).1 k).2
-  have hBNF := hf (p11cHatMov p) (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+    exact (poincareProd_lattice (m := m) (κ := G * m0) (hdom z hz).1 k).2
+  have hBNF := hf (physicalPerturbation ∘ poincareProd m (G * m0)) hfhat
   obtain ⟨hAn, P0, -, -, hBNF⟩ := hBNF
   have hr0le : r0 ≤ rS / √2 := by
     refine hr0S.trans ?_
@@ -265,7 +274,11 @@ theorem pg_hypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ)
     exact hk
   · -- Hamiltonian identity
     intro μ z hz
-    exact chart_hamiltonian_of_preserves_fast hm hκ (hdom z hz).1 (hact z hz) μ
+    have hI : fast (a := 2) (b := 2) (T z).2 = fast (a := 2) (b := 2) z.2 := hact z hz
+    have hKepler : hProd (G * m0) m (T z) =
+        keplerH (G * m0) m (fast (a := 2) (b := 2) z.2) := by
+      rw [(product_chart (n := 2) (by norm_num) (G * m0) m hκ hm).2.2.1 (T z), hI]
+    exact (hHamiltonian μ (T z) (hTm hz)).trans (by rw [hKepler]; rfl)
   · -- tube
     intro r hrpos hrr _ z hz
     have hz0 : z ∈ cylinder (b := 2) V r0 := ⟨hz.1, fun j => (hz.2 j).trans_le
@@ -313,9 +326,7 @@ theorem pg_hypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ)
   · -- periodicity of the coupling
     intro μ _ z hz k
     have hzO : z ∈ O := hCO (hcylC hz)
-    change fMov G m0 m (totalChart G m0 m T (z + fastShift (a := 2) (b := 2) k)) =
-      fMov G m0 m (totalChart G m0 m T z)
-    rw [hper z hzO k]
+    exact congrArg physicalPerturbation (hper z hzO k)
   · -- fast diffeomorphism
     exact fast_diffeo (G * m0) m (fun i => lo i / 2) (fun i => 2 * hi i) hκ hm
       (fun i => by have := hlo i; positivity)
@@ -331,6 +342,15 @@ theorem pg_hypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ)
   · intro μ _ I hI
     obtain ⟨hc, hax⟩ := hβ I hI
     exact (hBB _ hc).2
+
+/-- Joint output of the chart and P-G construction for the moving-Sun perturbation. -/
+theorem pg_hypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ)
+    (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
+    (ha : ∀ i, 0 < a i) (hsep : a 0 < a 1) (η : ℝ) (hη : 0 < η) :
+    PGHypotheses G m0 m a η (movingHamiltonian G m0 m) (fMov G m0 m) :=
+  pg_hypotheses_of_chart G m0 m a hG hm0 hm ha hsep η hη _ _
+    (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+    (fun _ _ hw => movingHamiltonian_poincareProd hm (mul_pos hG hm0) hw)
 
 end PlanarAssembly
 end KAM.Planetary

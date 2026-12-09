@@ -194,7 +194,7 @@ theorem p11_wr_set {D : P11Physical n} {nu eps c : ℝ} {Q : P11PreparedData n}
     rintro _ ⟨x, hx, rfl⟩
     exact p11_wr_tube hC hF hS heps hεM hpe hsm hP1 hP2 hR1 hR2 (hAO hx) (hI x hx)
   have hfin : volume S < ⊤ := by
-    obtain ⟨h1, h2⟩ := (mp_a_box D.G_pos D.m0_pos D.m_pos D.a_pos (p11_zeta_pos D)).2 S hSsub
+    obtain ⟨h1, h2⟩ := (mp_a_box (G := D.G) (m0 := D.m0) D.m_pos D.a_pos (p11_zeta_pos D)).2 S hSsub
     exact h1.trans_lt h2
   refine ⟨S, hSmeas, hSpos, hfin, hSsub, ?_⟩
   rintro _ ⟨x, hx, rfl⟩

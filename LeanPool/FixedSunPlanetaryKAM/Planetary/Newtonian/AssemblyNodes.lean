@@ -60,7 +60,7 @@ theorem rc_a_lengths {m0 μ : ℝ} {m : Fin n → ℝ} {J : Set ℝ} {z : ℝ �
     exact ⟨rfl, (hnc t ht).2 j i (fun h => hij h.symm)⟩
 
 /-- `stepP:p6:rc-sun`: `Q₀` has derivative `-(μ/m₀) P = V₀` at `t`, where `P = ∑ pⱼ`. -/
-theorem rc_sun_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem rc_sun_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hm0 : 0 < m0)
     (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {J : Set ℝ} {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (movingHamiltonian G m0 m μ) (z t)) t) :
@@ -69,23 +69,23 @@ theorem rc_sun_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hG : 0 < G) (hm0 
         ((-μ / m0) • ∑ j, bodyVector (z t).2 j) t ∧
       (-μ / m0) • ∑ j, bodyVector (z t).2 j = barycentricVelocities m0 m μ (z t).2 0 := by
   intro t ht
-  have h := (reconstruction hG hm0 hm hμ hz).2.1 t ht 0
+  have h := (reconstruction hm0 hm hμ hz).2.1 t ht 0
   rw [← barycentricVelocities_zero]
   exact ⟨h, rfl⟩
 
 /-- `stepP:p6:rc-planets`: `Qᵢ` has derivative `Vᵢ` at `t`, for each planet `i`. -/
-theorem rc_planets_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem rc_planets_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hm0 : 0 < m0)
     (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {J : Set ℝ} {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (movingHamiltonian G m0 m μ) (z t)) t) :
     ∀ t ∈ J, ∀ i : Fin n,
       HasDerivAt (fun s => barycentricPositions m0 m μ (z s).1 i.succ)
         (barycentricVelocities m0 m μ (z t).2 i.succ) t :=
-  fun t ht i => (reconstruction hG hm0 hm hμ hz).2.1 t ht i.succ
+  fun t ht i => (reconstruction hm0 hm hμ hz).2.1 t ht i.succ
 
 /-- `stepP:p6:rc-vplanet`: `Vᵢ` has derivative `∑_{l ≠ i} G Mₗ (Qₗ - Qᵢ) / ℓ(Qₗ - Qᵢ)³` at `t`,
 for each planet `i`. -/
-theorem rc_vplanet_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem rc_vplanet_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hm0 : 0 < m0)
     (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {J : Set ℝ} {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (movingHamiltonian G m0 m μ) (z t)) t) :
@@ -97,10 +97,10 @@ theorem rc_vplanet_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hG : 0 < G) (
                 barycentricPositions m0 m μ (z t).1 i.succ) ^ 3) •
             (barycentricPositions m0 m μ (z t).1 l -
               barycentricPositions m0 m μ (z t).1 i.succ)) t :=
-  fun t ht i => (reconstruction hG hm0 hm hμ hz).2.2 t ht i.succ
+  fun t ht i => (reconstruction hm0 hm hμ hz).2.2 t ht i.succ
 
 /-- `stepP:p6:rc-vsun`: `V₀` has derivative `∑_{l ≥ 1} G Mₗ (Qₗ - Q₀) / ℓ(Qₗ - Q₀)³` at `t`. -/
-theorem rc_vsun_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem rc_vsun_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hm0 : 0 < m0)
     (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {J : Set ℝ} {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (movingHamiltonian G m0 m μ) (z t)) t) :
@@ -113,7 +113,7 @@ theorem rc_vsun_hasDerivAt {G m0 μ : ℝ} {m : Fin n → ℝ} (hG : 0 < G) (hm0
             (barycentricPositions m0 m μ (z t).1 l.succ -
               barycentricPositions m0 m μ (z t).1 0)) t := by
   intro t ht
-  have h := (reconstruction hG hm0 hm hμ hz).2.2 t ht 0
+  have h := (reconstruction hm0 hm hμ hz).2.2 t ht 0
   refine h.congr_deriv ?_
   rw [Finset.sum_filter, Fin.sum_univ_succ]
   simp
@@ -133,11 +133,10 @@ theorem ot_curve {H : Phase (n * 2) → ℝ} {w : Fin (n * 2) → ℝ}
 /-! ### Projections of the Kolmogorov-set assembly (`bpP:p6:movkol-assembly`) -/
 
 /-- `stepP:p6:ma-tube`: a measurable set in the `ζ_*`-tube lies in the `η`-tube. -/
-theorem ma_tube {G m0 : ℝ} {m a : Fin n → ℝ} {γ A η : ℝ} (hS_tube : AxisData a γ A)
+theorem ma_tube {G m0 : ℝ} {m a : Fin n → ℝ} {γ η : ℝ}
     {S : Set (Phase (n * 2))} (hS : MeasurableSet S)
     (hSt : S ⊆ circularTube G m0 m a (tubeRadius η γ)) :
     S ⊆ circularTube G m0 m a η ∧ MeasurableSet S := by
-  have _ := hS_tube
   exact ⟨hSt.trans (circularTube_mono (min_le_left _ _)), hS⟩
 
 /-- `stepP:p6:ma-coll`: the torus through a point of `S` has no collision. -/
@@ -150,19 +149,19 @@ theorem ma_coll {G m0 : ℝ} {m a : Fin n → ℝ} {γ A η : ℝ} (h : AxisData
 
 /-- `stepP:p6:ma-pair`: pair bounds for the barycentric positions of every orbit point. -/
 theorem ma_pair {G m0 μ : ℝ} {m a : Fin n → ℝ} {γ A η : ℝ} (h : AxisData a γ A) (hη : 0 < η)
-    (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {S : Set (Phase (n * 2))}
+    {S : Set (Phase (n * 2))}
     (hSt : S ⊆ circularTube G m0 m a (tubeRadius η γ)) {w : Fin (n * 2) → ℝ}
     {K : (Fin (n * 2) → ℝ) → Phase (n * 2)} (hKS : Set.range K ⊆ S) (φ : Fin (n * 2) → ℝ)
     (t : ℝ) :
     PairBounds (tubeD γ) (tubeBigD γ A) (barycentricPositions m0 m μ (K (φ + t • w)).1) :=
-  circularTube_pairBounds_barycentric h (tubeRadius_pos hη h.gap_pos) (min_le_right _ _) hm0 hm
-    hμ (hSt (hKS ⟨φ + t • w, rfl⟩))
+  circularTube_pairBounds_barycentric h (tubeRadius_pos hη h.gap_pos) (min_le_right _ _)
+    (hSt (hKS ⟨φ + t • w, rfl⟩))
 
 /-! ### Positive measure (`bpP:p6:measure-positive`) -/
 
 /-- `stepP:p6:mp-a`: `U_η` lies in the box `|z₁|∞ < a_max + η`, `|z₂|∞ < P_max + η`, and every
 subset has volume at most the box volume, which is finite. -/
-theorem mp_a_box {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem mp_a_box {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ}
     (hm : ∀ i, 0 < m i) (ha : ∀ i, 0 < a i) (hη : 0 < η) :
     circularTube G m0 m a η ⊆
         {z | ‖z.1‖ < (⨆ i, a i) + η ∧ ‖z.2‖ < (⨆ i, m i * √(G * m0 / a i)) + η} ∧
@@ -176,7 +175,7 @@ theorem mp_a_box {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG : 0 < G) (hm0
   have hbox : circularTube G m0 m a η ⊆
       {z | ‖z.1‖ < (⨆ i, a i) + η ∧ ‖z.2‖ < (⨆ i, m i * √(G * m0 / a i)) + η} := by
     intro z hz
-    have h := circularTube_norm_lt hG hm0 ha hz
+    have h := circularTube_norm_lt ha hz
     rwa [hP] at h
   refine ⟨hbox, fun S hS => ?_⟩
   have hA : 0 ≤ ⨆ i, a i := Real.iSup_nonneg fun i => (ha i).le
@@ -202,7 +201,7 @@ theorem mp_a_box {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG : 0 < G) (hm0
 /-- `stepP:p6:mp-b`: the measure clauses of `liouville_lattice` for the chart image of a
 lattice-periodic set `A` of positive measure (formula, `0 < vol Ψ(A) ↔ 0 < vol A`, positivity),
 with finiteness when the image lies in `U_η`. -/
-theorem mp_b_measure {G m0 : ℝ} {m a : Fin n → ℝ} {η c : ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem mp_b_measure {G m0 : ℝ} {m a : Fin n → ℝ} {η c : ℝ}
     (ha : ∀ i, 0 < a i) (hc : 0 < c) {O : Set (Phase (n * 2))} (hO : IsOpen O)
     {Ψ : Phase (n * 2) → Phase (n * 2)} (hΨ : IsChart c Ψ O)
     (hQ1 : ∀ z ∈ O, ∀ k : Fin (n * 2) → ℤ,
@@ -217,7 +216,7 @@ theorem mp_b_measure {G m0 : ℝ} {m a : Fin n → ℝ} {η c : ℝ} (hG : 0 < G
       (Ψ '' A ⊆ circularTube G m0 m a η → volume (Ψ '' A) < ⊤) := by
   have h := liouville_lattice hc hO hΨ hQ1 hQ2 hA hAO hAper
   exact ⟨h.1, h.2.2.1, h.2.2.2.1, h.2.2.2.1.2 hApos, fun hS =>
-    volume_lt_top_of_subset_circularTube hG hm0 ha hS⟩
+    volume_lt_top_of_subset_circularTube ha hS⟩
 
 /-- `stepP:p6:mp-b`, Borel clause: the chart image of a Borel lattice-periodic set is Borel. -/
 theorem mp_b_measurableSet {c : ℝ} (hc : 0 < c) {O : Set (Phase (n * 2))} (hO : IsOpen O)
@@ -233,7 +232,7 @@ theorem mp_b_measurableSet {c : ℝ} (hc : 0 < c) {O : Set (Phase (n * 2))} (hO 
 /-- `bpP:p6:measure-positive`: (a) the box bound for subsets of `U_η`; (b) for a chart `Ψ` with
 lattice compatibility and a lattice-periodic set `A` of positive measure, the image is measurable
 (Borel if `A` is Borel), `0 < vol Ψ(A) = c^{2n} vol(A ∩ Q)`, and `vol Ψ(A) < ∞` if `Ψ(A) ⊆ U_η`. -/
-theorem measure_positive {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem measure_positive {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ}
     (hm : ∀ i, 0 < m i) (ha : ∀ i, 0 < a i) (hη : 0 < η) :
     (circularTube G m0 m a η ⊆
         {z | ‖z.1‖ < (⨆ i, a i) + η ∧ ‖z.2‖ < (⨆ i, m i * √(G * m0 / a i)) + η} ∧
@@ -253,8 +252,8 @@ theorem measure_positive {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG : 0 <
         volume (Ψ '' A) = ENNReal.ofReal (c ^ (n * 2)) * volume (A ∩ unitCell (n * 2)) ∧
         (0 < volume (Ψ '' A) ↔ 0 < volume A) ∧ 0 < volume (Ψ '' A) ∧
         (Ψ '' A ⊆ circularTube G m0 m a η → volume (Ψ '' A) < ⊤) := by
-  refine ⟨mp_a_box hG hm0 hm ha hη, fun c hc O hO Ψ hΨ hQ1 hQ2 A hA hAO hAper hApos => ?_⟩
-  have h := mp_b_measure (G := G) (m0 := m0) (m := m) (a := a) (η := η) hG hm0 ha hc hO hΨ hQ1
+  refine ⟨mp_a_box hm ha hη, fun c hc O hO Ψ hΨ hQ1 hQ2 A hA hAO hAper hApos => ?_⟩
+  have h := mp_b_measure (G := G) (m0 := m0) (m := m) (a := a) (η := η) ha hc hO hΨ hQ1
     hQ2 hA hAO hAper hApos
   exact ⟨h.1, fun hB => mp_b_measurableSet hc hO hΨ hQ1 hQ2 hB hAO hAper, h.2⟩
 

@@ -496,7 +496,7 @@ theorem perturbation_periodic (D : Data n) (b : Bool) {x : Slow n} (hx : x ∈ s
     perturbation D b (assemble x.2.1 (t + fun i => 2 * π * k i) x.2.2 x.1) =
       perturbation D b (assemble x.2.1 t x.2.2 x.1) := by
   rw [← assemble_add_fastShift]
-  have := (poincareProd_lattice (m := D.m) (κ := D.G * D.m0) D.hm (mul_pos D.hG D.hm0)
+  have := (poincareProd_lattice (m := D.m) (κ := D.G * D.m0)
     (assemble_mem_slowDom D hx t) k).2
   simp only [perturbation, this]
 

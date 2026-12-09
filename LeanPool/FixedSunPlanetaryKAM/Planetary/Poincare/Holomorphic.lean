@@ -373,9 +373,8 @@ private theorem real_extends (m κ : ℝ) (hΛ : 0 < Λo) {z : Phase 2}
 
 end Bounds
 
-/-- `bpP:p7:holomorphic` (the positivity hypotheses `hm`, `hκ` are part of the designed signature;
-the proof does not use them). -/
-theorem poincare_holomorphic {m κ Λo : ℝ} (_hm : 0 < m) (_hκ : 0 < κ) (hΛ : 0 < Λo) :
+/-- `bpP:p7:holomorphic`: the chart's holomorphic extension near positive action. -/
+theorem poincare_holomorphic {m κ Λo : ℝ} (hΛ : 0 < Λo) :
     IsOpen (poincareNbhd Λo) ∧
     (∀ w ∈ poincareNbhd Λo, (w.1 0, poincareVC w) ∈ regularTube ∧ w.2 0 ≠ 0 ∧
       1 + (1 - poincareGammaC w / w.2 0) ≠ 0 ∧

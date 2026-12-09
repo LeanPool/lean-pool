@@ -108,7 +108,7 @@ theorem isOpen_deDom : IsOpen deDom := by
   have h0 : Continuous (fun w : Phase 2 => w.2 0) := (continuous_apply 0).comp continuous_snd
   exact (isOpen_lt continuous_const h1).inter (isOpen_lt h1 h0)
 
-theorem isOpen_regionMK {m κ : ℝ} (_hm : 0 < m) (_hκ : 0 < κ) : IsOpen (regionMK m κ) := by
+theorem isOpen_regionMK {m κ : ℝ} : IsOpen (regionMK m κ) := by
   have hE : ContinuousOn (fun z : Phase 2 => energyMK m κ z)
       {z : Phase 2 | 0 < planeLength z.1} := by
     unfold energyMK

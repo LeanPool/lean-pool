@@ -322,12 +322,13 @@ theorem poincareProd_polar_symplectic {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i
     IsSymplecticOn 1 (poincareProd m κ ∘ polarMap) (polarDom n) := by
   have := (polarMap_symplectic n).comp (poincareProd_symplectic hm hκ)
     (fun z hz => (analyticOnNhd_polarMap n z hz).differentiableAt)
-    (fun w hw => (analyticOnNhd_poincareProd hm hκ w hw).differentiableAt) (polarMap_mapsTo n)
+    (fun w hw => (analyticOnNhd_poincareProd (m := m) (κ := κ) w hw).differentiableAt)
+    (polarMap_mapsTo n)
   simpa using this
 
-theorem analyticOnNhd_poincareProd_polar {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i)
-    (hκ : 0 < κ) : AnalyticOnNhd ℝ (poincareProd m κ ∘ polarMap) (polarDom n) :=
-  (analyticOnNhd_poincareProd hm hκ).comp (analyticOnNhd_polarMap n) (polarMap_mapsTo n)
+theorem analyticOnNhd_poincareProd_polar {m : Fin n → ℝ} {κ : ℝ} :
+    AnalyticOnNhd ℝ (poincareProd m κ ∘ polarMap) (polarDom n) :=
+  (analyticOnNhd_poincareProd (m := m) (κ := κ)).comp (analyticOnNhd_polarMap n) (polarMap_mapsTo n)
 
 theorem poincareProd_polar_lattice {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ)
     {z z' : Phase (n + n)} (hz : z ∈ polarDom n) (hz' : z' ∈ polarDom n) (k : Fin (n + n) → ℤ) :
@@ -336,7 +337,7 @@ theorem poincareProd_polar_lattice {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0
       ∃ k : Fin (n + n) → ℤ, z' = z + fullShift k) := by
   refine ⟨?_, fun h => ?_⟩
   · rw [polarMap_shift]
-    exact (poincareProd_lattice hm hκ (polarMap_mapsTo n hz) _).2
+    exact (poincareProd_lattice (m := m) (κ := κ) (polarMap_mapsTo n hz) _).2
   · obtain ⟨k', hk'⟩ := (poincareProd_eq_iff hm hκ (polarMap_mapsTo n hz)
       (polarMap_mapsTo n hz')).1 h.symm
     exact polarMap_eq_shift hz hz' hk'
@@ -352,7 +353,7 @@ theorem poincareProd_polar_periodOne_symplectic {m : Fin n → ℝ} {κ : ℝ} (
     fun z _ => hc.symplectic z (mem_univ z)
   have := h1.comp (poincareProd_polar_symplectic hm hκ)
     (fun z _ => (hc.analyticOnNhd z (mem_univ z)).differentiableAt)
-    (fun w hw => (analyticOnNhd_poincareProd_polar hm hκ w hw).differentiableAt)
+    (fun w hw => (analyticOnNhd_poincareProd_polar (m := m) (κ := κ) w hw).differentiableAt)
     (fun z hz => hz)
   simpa [Function.comp_assoc] using this
 

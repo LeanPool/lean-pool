@@ -64,7 +64,7 @@ theorem continuousOn_p11hsSep (D : Data n) {a : Vec n} (ha : a ∈ axes n) {r : 
     intro k
     have hΛ := action_pos D ha k
     have h := (poincare_holomorphic (m := D.m k) (κ := D.G * D.m0) (Λo := action D a k)
-      (D.hm k) (mul_pos D.hG D.hm0) hΛ).2.2.1
+      hΛ).2.2.1
     have hc : Continuous (fun z : CVec n × CSlow n => p11hsBlock z.1 z.2 k) := by
       refine Continuous.prodMk (continuous_pi fun c => ?_) (continuous_pi fun c => ?_) <;>
         fin_cases c <;> simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta,
@@ -81,10 +81,10 @@ theorem continuousOn_p11hsSep (D : Data n) {a : Vec n} (ha : a ∈ axes n) {r : 
   exact (hi.sub hj).pow 2
 
 /-- Integer `2π`-shifts of the angle of one block leave the complex chart unchanged. -/
-theorem p11hs_poincareC_shift {m κ Λo : ℝ} (hm : 0 < m) (hκ : 0 < κ) (hΛ : 0 < Λo)
+theorem p11hs_poincareC_shift {m κ Λo : ℝ} (hΛ : 0 < Λo)
     {w : (Fin 2 → ℂ) × (Fin 2 → ℂ)} (hw : w ∈ poincareNbhd Λo) (k : ℤ) :
     poincareC m κ (Function.update w.1 0 (w.1 0 + 2 * π * k), w.2) = poincareC m κ w := by
-  have hper := (poincare_holomorphic hm hκ hΛ).2.2.2.1
+  have hper := (poincare_holomorphic (m := m) (κ := κ) hΛ).2.2.2.1
   have hmem : ∀ k : ℤ, (Function.update w.1 0 (w.1 0 + 2 * π * k), w.2) ∈ poincareNbhd Λo := by
     intro k
     obtain ⟨h1, h2, h3, h4⟩ := hw
@@ -115,7 +115,7 @@ theorem p11hsPlanet_shift (D : Data n) {a : Vec n} (ha : a ∈ axes n) {r : ℝ}
     (hl : ∀ l, |(lam l).im| < 1 / 4) (k : Fin n → ℤ) (i : Fin n) :
     p11hsPlanet D (fun l => lam l + 2 * π * (k l : ℂ)) x i = p11hsPlanet D lam x i := by
   have h := p11hs_poincareC_shift (m := D.m i) (κ := D.G * D.m0) (Λo := action D a i)
-    (D.hm i) (mul_pos D.hG D.hm0) (action_pos D ha i) (p11hsBlock_mem_nbhd D ha hr hx hl i) (k i)
+    (action_pos D ha i) (p11hsBlock_mem_nbhd D ha hr hx hl i) (k i)
   unfold p11hsPlanet
   rw [← h]
   congr 1

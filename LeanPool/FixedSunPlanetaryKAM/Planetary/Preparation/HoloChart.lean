@@ -370,7 +370,7 @@ theorem P11HoloData.chart_analyticAt (d : P11HoloData D) (C : P11SecularData n)
     (hz : z ∈ p11RealDom d.J0 (2 * d.rC) rz) : AnalyticAt ℝ C.chart z := by
   obtain ⟨-, ht2, ht1⟩ := d.fast_close hz.1
   refine AnalyticAt.congr ?_ (d.chart_eventuallyEq C hC hch ht2).symm
-  have hP := analyticOnNhd_poincareProd D.m_pos (p11_kappa_pos D) _
+  have hP := analyticOnNhd_poincareProd (m := D.m) (κ := D.G * D.m0) _
     (d.chartInput_dom C hC hrz hz)
   have hL : AnalyticAt ℝ (liftInv d.R) (p11FastScale z) :=
     d.liftInv_facts.1 _ (d.fast_scale_mem ht1)
@@ -401,7 +401,7 @@ theorem P11HoloData.chart_symplectic (d : P11HoloData D) (C : P11SecularData n)
       (poincareProd_symplectic D.m_pos (p11_kappa_pos D))
       (fun z hz => ((d.liftInv_facts.1 _ (hOsub z hz)).comp
         (p11FastScale.analyticAt z)).differentiableAt)
-      (fun w hw => (analyticOnNhd_poincareProd D.m_pos (p11_kappa_pos D) w hw).differentiableAt)
+      (fun w hw => (analyticOnNhd_poincareProd (m := D.m) (κ := D.G * D.m0) w hw).differentiableAt)
       (fun z hz => d.chartInput_dom C hC hrz hz)
   simpa using h123 z hz u v
 
@@ -415,7 +415,7 @@ theorem P11HoloData.chart_lattice (d : P11HoloData D) (C : P11SecularData n)
   have hz' := p11RealDom_shift hz k
   rw [hch, hch, d.chartInput_eq C hC hz'.1, d.chartInput_eq C hC hz.1, p11FastScale_shift,
     liftInv_add_fastShift]
-  exact (poincareProd_lattice D.m_pos (p11_kappa_pos D) (d.chartInput_dom C hC hrz hz) k).2
+  exact (poincareProd_lattice (m := D.m) (κ := D.G * D.m0) (d.chartInput_dom C hC hrz hz) k).2
 
 /-- `hc-lat`, (Q2): injectivity modulo the unit lattice in `θ`. -/
 theorem P11HoloData.chart_injective (d : P11HoloData D) (C : P11SecularData n)

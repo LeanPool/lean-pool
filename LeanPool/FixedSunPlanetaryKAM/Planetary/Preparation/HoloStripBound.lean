@@ -105,7 +105,7 @@ theorem differentiableOn_p11hsPlanet (D : Data n) {a : Vec n} (ha : a ∈ axes n
     DifferentiableOn ℂ (fun w => p11hsPlanet D (p11hsAngle w) (p11hsSlow w) k)
       (p11hsGood D a r) := by
   have h := (poincare_holomorphic (m := D.m k) (κ := D.G * D.m0) (Λo := action D a k)
-    (D.hm k) (mul_pos D.hG D.hm0) (action_pos D ha k)).2.2.1
+    (action_pos D ha k)).2.2.1
   exact h.comp (differentiable_p11hsBlock k).differentiableOn fun w hw =>
     p11hsBlock_mem_nbhd D ha hr hw.2.1 hw.1 k
 
@@ -162,7 +162,7 @@ theorem p11hsPlanet_im_zero (D : Data n) {a : Vec n} (ha : a ∈ axes n) {r : �
       | exact hre _ (him _).1
       | exact hre _ (him _).2
   have hreal := (poincare_holomorphic (m := D.m k) (κ := D.G * D.m0) (Λo := action D a k)
-    (D.hm k) (mul_pos D.hG D.hm0) (action_pos D ha k)).2.2.2.2 b (hblk ▸ hmem)
+    (action_pos D ha k)).2.2.2.2 b (hblk ▸ hmem)
   unfold p11hsPlanet
   rw [hblk, hreal.2]
   simp [phaseToC]

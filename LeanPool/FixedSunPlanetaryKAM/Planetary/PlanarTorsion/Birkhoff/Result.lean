@@ -119,10 +119,12 @@ theorem p11cB_result (p : PlanarData) (hp : p.Valid) (a0 : Fin 2 → ℝ) (rho :
   · intro fhat hf
     rcases hf with rfl | rfl
     · exact p11cB_fhat_clause p hp false (p11cHatFix p) (fun w => rfl)
-        (analyticOnNhd_fFix_poincareProd hp.2.2 (mul_pos hp.1 hp.2.1)) hOgF hK₁Og hK₁pos F₀ hF₀
+        (analyticOnNhd_fFix_poincareProd (m := p.m) (G := p.G) (m0 := p.m0))
+        hOgF hK₁Og hK₁pos F₀ hF₀
         chi hchi hlie hδ hdom hrδ hrl hr0 hAC hC hfl hO'K₁ hKimg hch
     · exact p11cB_fhat_clause p hp true (p11cHatMov p) (fun w => rfl)
-        (analyticOnNhd_fMov_poincareProd hp.2.2 (mul_pos hp.1 hp.2.1)) hOgF hK₁Og hK₁pos F₀ hF₀
+        (analyticOnNhd_fMov_poincareProd (m := p.m) (G := p.G) (m0 := p.m0))
+        hOgF hK₁Og hK₁pos F₀ hF₀
         chi hchi hlie hδ hdom hrδ hrl hr0 hAC hC hfl hO'K₁ hKimg hch
 
 end KAM.Planetary

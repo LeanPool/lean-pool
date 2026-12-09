@@ -231,27 +231,26 @@ private theorem hasDerivAt_barycentricVelocities (hm0 : 0 < m0) (hm : ∀ i, 0 <
 
 /-- `bpP:p6:reconstruction`: moving Sun ⇒ Newton, on any set of times `J`. The mass argument
 absorbs `G`. -/
-theorem reconstruction {G : ℝ} (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ)
+theorem reconstruction {G : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ)
     {J : Set ℝ} {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (movingHamiltonian G m0 m μ) (z t)) t) :
     IsNewtonSolutionOn (fun k => G * actualMasses m0 m μ k) J
       (fun t => barycentricPositions m0 m μ (z t).1)
       (fun t => barycentricVelocities m0 m μ (z t).2) := by
-  have _ := hG
   exact ⟨fun t ht i j hij => planeLength_pos_barycentric (hz t ht).1 i j hij,
     fun t ht i => hasDerivAt_barycentricPositions hm0 hm hμ (hz t ht).1 (hz t ht).2 i,
     fun t ht i => hasDerivAt_barycentricVelocities hm0 hm (hz t ht).1 (hz t ht).2 i⟩
 
 /-- The all-time frozen predicate (`J = univ`). -/
-theorem reconstruction_all_time {G : ℝ} (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
+theorem reconstruction_all_time {G : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
     (hμ : 0 ≤ μ) {z : ℝ → Phase (n * 2)}
     (hz : ∀ t, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (movingHamiltonian G m0 m μ) (z t)) t) :
     IsNewtonSolution G (actualMasses m0 m μ)
       (fun t => barycentricPositions m0 m μ (z t).1)
       (fun t => barycentricVelocities m0 m μ (z t).2) := by
-  have h := reconstruction hG hm0 hm hμ (J := Set.univ) (z := z) fun t _ => hz t
+  have h := reconstruction hm0 hm hμ (J := Set.univ) (z := z) fun t _ => hz t
   exact ⟨fun t i j hij => h.1 t trivial i j hij, fun t i => h.2.1 t trivial i,
     fun t i => h.2.2 t trivial i⟩
 
@@ -261,7 +260,7 @@ theorem isNewtonSolutionOn_of_isMovingSolutionOn (hm : ∀ i, 0 < m i) (hμ : 0 
     IsNewtonSolutionOn (actualMasses 1 m μ) J
       (fun t => barycentricPositions 1 m μ (z t).1)
       (fun t => barycentricVelocities 1 m μ (z t).2) := by
-  have h := reconstruction (G := 1) (m0 := 1) one_pos one_pos hm hμ (J := J) (z := z)
+  have h := reconstruction (G := 1) (m0 := 1) one_pos hm hμ (J := J) (z := z)
     fun t ht => ⟨hz.2 t ht, (hz.1 t ht).2.2⟩
   have hmass : (fun k => (1 : ℝ) * actualMasses 1 m μ k) = actualMasses 1 m μ :=
     funext fun k => one_mul _
@@ -269,7 +268,7 @@ theorem isNewtonSolutionOn_of_isMovingSolutionOn (hm : ∀ i, 0 < m i) (hμ : 0 
   exact h
 
 /-- `bpP:p6:reconstruction-fixed`. -/
-theorem reconstruction_fixed {G ε : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) {J : Set ℝ}
+theorem reconstruction_fixed {G ε : ℝ} (hm : ∀ i, 0 < m i) {J : Set ℝ}
     {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (fixedHamiltonian G m0 m ε) (z t)) t) :
@@ -282,7 +281,6 @@ theorem reconstruction_fixed {G ε : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) {
         ε • ∑ j ∈ Finset.univ.filter (fun j => j ≠ i),
           (G * m j / planeLength (bodyVector (z t).1 j - bodyVector (z t).1 i) ^ 3) •
             (bodyVector (z t).1 j - bodyVector (z t).1 i)) t) := by
-  have _ := hm0
   refine ⟨fun t ht i => (hz t ht).1.1 i, fun t ht i j hij => (hz t ht).1.2 j i hij.symm,
     fun t ht i => ?_, fun t ht i => ?_⟩
   · exact ((hasDerivAt_bodyVector (hz t ht).2 i).1).congr_deriv
@@ -290,19 +288,19 @@ theorem reconstruction_fixed {G ε : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) {
   · refine ((hasDerivAt_bodyVector (hz t ht).2 i).2.const_smul (1 / m i)).congr_deriv ?_
     rw [hvf_fixed_mom G m0 m ε (hz t ht).1 i, smul_accel G m0 ε m i (hm i).ne']
 
-theorem reconstruction_fixed_all_time {G ε : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
+theorem reconstruction_fixed_all_time {G ε : ℝ} (hm : ∀ i, 0 < m i)
     {z : ℝ → Phase (n * 2)}
     (hz : ∀ t, NoCollision (z t).1 ∧
       HasDerivAt z (hamiltonianVectorField (fixedHamiltonian G m0 m ε) (z t)) t) :
     IsFixedSolution G m0 m ε (fun t i => bodyVector (z t).1 i)
       (fun t i => (1 / m i) • bodyVector (z t).2 i) := by
-  have h := reconstruction_fixed (G := G) (ε := ε) hm0 hm (J := Set.univ) (z := z) fun t _ => hz t
+  have h := reconstruction_fixed (G := G) (ε := ε) hm (J := Set.univ) (z := z) fun t _ => hz t
   exact ⟨fun t i => h.1 t trivial i, fun t i j hij => h.2.1 t trivial i j hij,
     fun t i => h.2.2.1 t trivial i, fun t i => h.2.2.2 t trivial i⟩
 
 /-- `bpP:p6:orbit-transfer`: from the frozen torus predicate (clause (viii)) to Newton / fixed
 solutions. -/
-theorem orbit_transfer_moving {G : ℝ} (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
+theorem orbit_transfer_moving {G : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
     (hμ : 0 ≤ μ) {w : Fin (n * 2) → ℝ} {K : (Fin (n * 2) → ℝ) → Phase (n * 2)}
     (hK : IsPhysicalTorus (movingHamiltonian G m0 m μ) w K) (hnc : ∀ φ, NoCollision (K φ).1)
     (φ : Fin (n * 2) → ℝ) :
@@ -310,17 +308,17 @@ theorem orbit_transfer_moving {G : ℝ} (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i,
       (fun t => barycentricPositions m0 m μ (K (φ + t • w)).1)
       (fun t => barycentricVelocities m0 m μ (K (φ + t • w)).2) := by
   obtain ⟨-, -, -, -, -, -, -, hflow⟩ := hK
-  exact reconstruction_all_time hG hm0 hm hμ (z := fun t => K (φ + t • w))
+  exact reconstruction_all_time hm0 hm hμ (z := fun t => K (φ + t • w))
     fun t => ⟨hnc _, hflow φ t⟩
 
-theorem orbit_transfer_fixed {G ε : ℝ} (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
+theorem orbit_transfer_fixed {G ε : ℝ} (hm : ∀ i, 0 < m i)
     {w : Fin (n * 2) → ℝ} {K : (Fin (n * 2) → ℝ) → Phase (n * 2)}
     (hK : IsPhysicalTorus (fixedHamiltonian G m0 m ε) w K) (hnc : ∀ φ, NoCollision (K φ).1)
     (φ : Fin (n * 2) → ℝ) :
     IsFixedSolution G m0 m ε (fun t i => bodyVector (K (φ + t • w)).1 i)
       (fun t i => (1 / m i) • bodyVector (K (φ + t • w)).2 i) := by
   obtain ⟨-, -, -, -, -, -, -, hflow⟩ := hK
-  exact reconstruction_fixed_all_time hm0 hm (z := fun t => K (φ + t • w))
+  exact reconstruction_fixed_all_time hm (z := fun t => K (φ + t • w))
     fun t => ⟨hnc _, hflow φ t⟩
 
 end Reconstruction

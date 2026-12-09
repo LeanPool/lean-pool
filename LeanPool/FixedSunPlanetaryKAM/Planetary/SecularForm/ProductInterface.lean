@@ -56,7 +56,7 @@ theorem poincareProd_field {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) 
       hamiltonianVectorField H (poincareProd m κ w) := by
   obtain ⟨A, hA⟩ := poincareProd_fderiv_equiv hm hκ hw
   have hΨ : DifferentiableAt ℝ (poincareProd m κ) w :=
-    (analyticOnNhd_poincareProd hm hκ w hw).differentiableAt
+    (analyticOnNhd_poincareProd (m := m) (κ := κ) w hw).differentiableAt
   have hd : fderiv ℝ (H ∘ poincareProd m κ) w =
       (fderiv ℝ H (poincareProd m κ w)).comp (fderiv ℝ (poincareProd m κ) w) :=
     fderiv_comp w hH hΨ
@@ -270,7 +270,7 @@ theorem pc_prod (D : Data n) :
         (φ : Phase (n + n) → Phase (n*2)) = poincareProd D.m (D.G*D.m0) ∧
         AnalyticOnNhd ℝ φ.symm φ.target) := by
   have hκ : 0 < D.G * D.m0 := mul_pos D.hG D.hm0
-  exact ⟨analyticOnNhd_poincareProd D.hm hκ, poincareProd_symplectic D.hm hκ,
+  exact ⟨analyticOnNhd_poincareProd (m := D.m) (κ := D.G * D.m0), poincareProd_symplectic D.hm hκ,
     poincareProd_image D.hm hκ, fun _ hw _ hw' => poincareProd_eq_iff D.hm hκ hw hw',
     fun _ hw => poincareProd_localDiffeo D.hm hκ hw⟩
 

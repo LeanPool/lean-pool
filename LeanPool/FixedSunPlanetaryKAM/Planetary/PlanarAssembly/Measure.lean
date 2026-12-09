@@ -157,7 +157,7 @@ theorem measure {a b : ℕ} {O : Set (Phase (a + b))} (hO : IsOpen O)
 
 /-- Tube, positivity and finiteness after the measure theorem; no lattice strengthening. -/
 theorem measure_in_tube {G m0 : ℝ} {m a : Fin 2 → ℝ} {ζ r μ C : ℝ}
-    (hG : 0 < G) (hm0 : 0 < m0) (ha : ∀ i, 0 < a i)
+    (ha : ∀ i, 0 < a i)
     {Ψ : Phase 4 → Phase 4} {H : Phase 4 → ℝ} {V : Set (Fin 2 → ℝ)}
     {S : Set (Phase 4)} (hS : IsCylinderKolmogorovSet (a := 2) (b := 2) H V r μ C S)
     (hvol : volume (Ψ '' S) = volume (S ∩ cylinderCell (b := 2) V r))
@@ -166,7 +166,7 @@ theorem measure_in_tube {G m0 : ℝ} {m a : Fin 2 → ℝ} {ζ r μ C : ℝ}
     Ψ '' S ⊆ circularTube G m0 m a ζ ∧
     0 < volume (Ψ '' S) ∧ volume (Ψ '' S) < ⊤ := by
   have hsub : Ψ '' S ⊆ circularTube G m0 m a ζ := (hmap.mono_left hS.2.1).image_subset
-  exact ⟨hsub, hvol ▸ hpos, volume_lt_top_of_subset_circularTube hG hm0 ha hsub⟩
+  exact ⟨hsub, hvol ▸ hpos, volume_lt_top_of_subset_circularTube ha hsub⟩
 
 end PlanarAssembly
 

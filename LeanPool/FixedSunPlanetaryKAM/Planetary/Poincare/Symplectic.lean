@@ -606,9 +606,9 @@ private theorem sy_step1 {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {x : Phase 2}
   obtain ⟨DP, hP, hDP⟩ := sy_hasFDerivAt_P x
   obtain ⟨DT, hT, hDT⟩ := sy_hasFDerivAt_T x
   have hψ : HasFDerivAt (poincare m κ) (fderiv ℝ (poincare m κ) (sy_P x)) (sy_P x) :=
-    ((analyticOnNhd_poincare hm hκ) _ hmemP).differentiableAt.hasFDerivAt
+    ((analyticOnNhd_poincare (m := m) (κ := κ)) _ hmemP).differentiableAt.hasFDerivAt
   have hQ : HasFDerivAt (delaunayMK m κ) (fderiv ℝ (delaunayMK m κ) (sy_T x)) (sy_T x) :=
-    ((analyticOnNhd_delaunayMK hm hκ) _ hmemT).differentiableAt.hasFDerivAt
+    ((analyticOnNhd_delaunayMK (κ := κ) hm) _ hmemT).differentiableAt.hasFDerivAt
   have h1 := hψ.comp x hP
   have h2 := hQ.comp x hT
   have hU : {y : Phase 2 | 0 < y.1 1 ∧ 0 < y.2 0 ∧ y.1 1 ^ 2 * 2⁻¹ < y.2 0} ∈ 𝓝 x := by
@@ -659,7 +659,7 @@ theorem poincare_symplectic {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) :
     rwa [hx] at this
   intro w hw u v
   by_contra hne
-  have hana := analyticOnNhd_poincare hm hκ
+  have hana := analyticOnNhd_poincare (m := m) (κ := κ)
   have hcont : ContinuousOn (fun z => symplecticForm (fderiv ℝ (poincare m κ) z u)
       (fderiv ℝ (poincare m κ) z v)) poincareDom := by
     have hc : ContinuousOn (fun z => fderiv ℝ (poincare m κ) z) poincareDom :=

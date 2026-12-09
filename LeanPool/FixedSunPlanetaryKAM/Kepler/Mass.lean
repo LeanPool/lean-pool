@@ -145,7 +145,7 @@ theorem delaunayMK_symplectic {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) :
   rw [scale_sf hm hκ, delaunay_symplectic _ (momL_mem hm hw), mom_sf]
   field_simp
 
-theorem analyticOnNhd_delaunayMK {m κ : ℝ} (hm : 0 < m) (_hκ : 0 < κ) :
+theorem analyticOnNhd_delaunayMK {m κ : ℝ} (hm : 0 < m) :
     AnalyticOnNhd ℝ (delaunayMK m κ) deDom := by
   intro w hw
   have h1 : AnalyticAt ℝ (momL m) w := (momL m).analyticAt w
@@ -155,7 +155,7 @@ theorem analyticOnNhd_delaunayMK {m κ : ℝ} (hm : 0 < m) (_hκ : 0 < κ) :
   exact AnalyticAt.comp (g := scaleL m κ) (f := delaunay ∘ momL m) h3 (h2.comp h1)
 
 /-- The chart is periodic in the angles. -/
-theorem delaunayMK_periodic {m κ : ℝ} (hm : 0 < m) (_hκ : 0 < κ) {w : Phase 2} (hw : w ∈ deDom)
+theorem delaunayMK_periodic {m κ : ℝ} (hm : 0 < m) {w : Phase 2} (hw : w ∈ deDom)
     (k k' : ℤ) :
     delaunayMK m κ (w.1 + ![2 * π * k, 2 * π * k'], w.2) = delaunayMK m κ w :=
   congrArg (scaleMK m κ) (delaunay_periodic (momL_mem hm hw) k k')
@@ -192,9 +192,9 @@ theorem delaunayMK_localDiffeo {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {w : Pha
       (φ : Phase 2 → Phase 2) = delaunayMK m κ ∧ AnalyticOnNhd ℝ φ.symm φ.target := by
   obtain ⟨A, hA⟩ := delaunayMK_fderiv_equiv hm hκ hw
   have hc : ContDiffAt ℝ ω (delaunayMK m κ) w :=
-    (analyticOnNhd_delaunayMK hm hκ w hw).contDiffAt
+    (analyticOnNhd_delaunayMK (κ := κ) hm w hw).contDiffAt
   have hf' : HasFDerivAt (delaunayMK m κ) (A : Phase 2 →L[ℝ] Phase 2) w := by
-    rw [hA]; exact (analyticOnNhd_delaunayMK hm hκ w hw).differentiableAt.hasFDerivAt
+    rw [hA]; exact (analyticOnNhd_delaunayMK (κ := κ) hm w hw).differentiableAt.hasFDerivAt
   have hn : (ω : WithTop ℕ∞) ≠ 0 := by simp
   let φ0 := hc.toOpenPartialHomeomorph (delaunayMK m κ) hf' hn
   let φ := φ0.restrOpen deDom isOpen_deDom
@@ -206,9 +206,9 @@ theorem delaunayMK_localDiffeo {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {w : Pha
   obtain ⟨B, hB⟩ := delaunayMK_fderiv_equiv hm hκ hx
   have hB' : HasFDerivAt φ (B : Phase 2 →L[ℝ] Phase 2) (φ.symm y) := by
     rw [hcoe, hB]
-    exact (analyticOnNhd_delaunayMK hm hκ _ hx).differentiableAt.hasFDerivAt
+    exact (analyticOnNhd_delaunayMK (κ := κ) hm _ hx).differentiableAt.hasFDerivAt
   have hcd : ContDiffAt ℝ ω φ (φ.symm y) := by
-    rw [hcoe]; exact (analyticOnNhd_delaunayMK hm hκ _ hx).contDiffAt
+    rw [hcoe]; exact (analyticOnNhd_delaunayMK (κ := κ) hm _ hx).contDiffAt
   exact (φ.contDiffAt_symm hy hB' hcd).analyticAt
 
 end Chart
@@ -519,7 +519,7 @@ theorem delaunayMK_position {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {w : Phase 
   congr 1
   field_simp
 
-theorem hasDerivAt_keplerEnergy_action {m κ Λ : ℝ} (_hm : 0 < m) (_hκ : 0 < κ) (hΛ : 0 < Λ) :
+theorem hasDerivAt_keplerEnergy_action {m κ Λ : ℝ} (hΛ : 0 < Λ) :
     HasDerivAt (fun x => -(κ ^ 2 * m ^ 3) / (2 * x ^ 2)) (κ ^ 2 * m ^ 3 / Λ ^ 3) Λ := by
   have h2 : HasDerivAt (fun x : ℝ => 2 * x ^ 2) (2 * (2 * Λ)) Λ := by
     simpa using (hasDerivAt_pow 2 Λ).const_mul 2

@@ -142,7 +142,7 @@ private theorem continuousOn_actionMK {m κ : ℝ} :
     · exact h
   linarith [hz.2.1]
 
-private theorem isOpen_tubeNbhd_block {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) (Λ₀ δ : ℝ) :
+private theorem isOpen_tubeNbhd_block {m κ : ℝ} (Λ₀ δ : ℝ) :
     IsOpen {b : Phase 2 | b ∈ regionMK m κ ∧ |actionMK m κ b - Λ₀| < δ ∧
       actionMK m κ b - planeCross b.1 b.2 < δ} := by
   have hF : ContinuousOn (fun b : Phase 2 => (actionMK m κ b, planeCross b.1 b.2)) (regionMK m κ) :=
@@ -151,9 +151,9 @@ private theorem isOpen_tubeNbhd_block {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) (
     IsOpen.and
       (isOpen_lt (continuous_abs.comp (continuous_fst.sub continuous_const)) continuous_const)
       (isOpen_lt (continuous_fst.sub continuous_snd) continuous_const)
-  exact hF.isOpen_inter_preimage (isOpen_regionMK hm hκ) hT
+  exact hF.isOpen_inter_preimage isOpen_regionMK hT
 
-private theorem isOpen_tubeNbhd {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ)
+private theorem isOpen_tubeNbhd {m : Fin n → ℝ} {κ : ℝ}
     (Λ₀ : Fin n → ℝ) (δ : ℝ) : IsOpen (tubeNbhd m κ Λ₀ δ) := by
   have hblk : ∀ i : Fin n, Continuous fun z : Phase (n * 2) =>
       (bodyVector z.1 i, bodyVector z.2 i) := fun i => by
@@ -166,7 +166,8 @@ private theorem isOpen_tubeNbhd {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < 
         actionMK (m i) κ b - planeCross b.1 b.2 < δ} := by
     ext z; simp only [tubeNbhd, mem_ofPred_eq, mem_iInter, mem_preimage]
   rw [this]
-  exact isOpen_iInter_of_finite fun i => (isOpen_tubeNbhd_block (hm i) hκ _ _).preimage (hblk i)
+  exact isOpen_iInter_of_finite fun i =>
+    (isOpen_tubeNbhd_block (m := m i) (κ := κ) _ _).preimage (hblk i)
 
 /-! ### The compact torus -/
 
@@ -226,7 +227,8 @@ theorem tube_in_chart {G m0 : ℝ} {m a : Fin n → ℝ} (hG : 0 < G) (hm0 : 0 <
     rw [tube_fast_assemble]
     refine ⟨by simpa using hδ, ?_⟩
     simpa [poincareGamma, tube_planetBlock_assemble] using hδ
-  obtain ⟨r, hr, hsub⟩ := hK.exists_cthickening_subset_open (isOpen_tubeNbhd hm hκ Λ₀ δ) hKV
+  obtain ⟨r, hr, hsub⟩ :=
+    hK.exists_cthickening_subset_open (isOpen_tubeNbhd (m := m) (κ := G * m0) Λ₀ δ) hKV
   refine ⟨r, hr, fun η hη hηr => ?_⟩
   have hT : circularTube G m0 m a η ⊆ tubeNbhd m (G * m0) Λ₀ δ := by
     rintro z ⟨φ, hφ⟩

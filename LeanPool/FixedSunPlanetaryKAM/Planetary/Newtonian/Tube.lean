@@ -249,12 +249,9 @@ private theorem pairBounds_of_succ {d D : ℝ} {Q : Fin (n + 1) → Fin 2 → �
 configurations. -/
 theorem circularTube_pairBounds_barycentric {G m0 μ : ℝ} {m a : Fin n → ℝ} {γ A ζ : ℝ}
     (h : AxisData a γ A)
-    (hζ : 0 < ζ) (hζ' : ζ ≤ γ / 6) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ)
+    (hζ : 0 < ζ) (hζ' : ζ ≤ γ / 6)
     {z : Phase (n * 2)} (hz : z ∈ circularTube G m0 m a ζ) :
     PairBounds (tubeD γ) (tubeBigD γ A) (barycentricPositions m0 m μ z.1) := by
-  have _ := hm0
-  have _ := hm
-  have _ := hμ
   obtain ⟨hs, hp, -⟩ := circularTube_pair_bounds h hζ hζ' hz
   refine pairBounds_of_succ (fun j => ?_) (fun i j hij => ?_)
   · rw [barycentricPositions_succ_sub_zero]
@@ -277,7 +274,7 @@ theorem circularTube_pairBounds_fixed {G m0 : ℝ} {m a : Fin n → ℝ} {γ A �
 /-- `bpP:p6:newton-in-tube`, moving Sun, on any set of times (fixed Sun: `fixed_in_tube`). -/
 theorem newton_in_tube {G m0 μ : ℝ} {m a : Fin n → ℝ} {γ A ζ : ℝ} (h : AxisData a γ A)
     (hζ : 0 < ζ) (hζ' : ζ ≤ γ / 6)
-    (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {J : Set ℝ}
+    (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {J : Set ℝ}
     {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, z t ∈ circularTube G m0 m a ζ ∧
       HasDerivAt z (hamiltonianVectorField (movingHamiltonian G m0 m μ) (z t)) t) :
@@ -285,14 +282,14 @@ theorem newton_in_tube {G m0 μ : ℝ} {m a : Fin n → ℝ} {γ A ζ : ℝ} (h 
       (fun t => barycentricPositions m0 m μ (z t).1)
       (fun t => barycentricVelocities m0 m μ (z t).2) ∧
     ∀ t ∈ J, PairBounds (tubeD γ) (tubeBigD γ A) (barycentricPositions m0 m μ (z t).1) :=
-  ⟨reconstruction hG hm0 hm hμ fun t ht =>
+  ⟨reconstruction hm0 hm hμ fun t ht =>
       ⟨(circularTube_pair_bounds h hζ hζ' (hz t ht).1).2.2, (hz t ht).2⟩,
-    fun t ht => circularTube_pairBounds_barycentric h hζ hζ' hm0 hm hμ (hz t ht).1⟩
+    fun t ht => circularTube_pairBounds_barycentric h hζ hζ' (hz t ht).1⟩
 
 /-- F4: the fixed-Sun companion of `newton_in_tube` (finite-time equations and pair bounds). -/
 theorem fixed_in_tube {G m0 ε : ℝ} {m a : Fin n → ℝ} {γ A ζ : ℝ} (h : AxisData a γ A)
     (hζ : 0 < ζ) (hζ' : ζ ≤ γ / 6)
-    (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) {J : Set ℝ} {z : ℝ → Phase (n * 2)}
+    (hm : ∀ i, 0 < m i) {J : Set ℝ} {z : ℝ → Phase (n * 2)}
     (hz : ∀ t ∈ J, z t ∈ circularTube G m0 m a ζ ∧
       HasDerivAt z (hamiltonianVectorField (fixedHamiltonian G m0 m ε) (z t)) t) :
     (∀ t ∈ J, NoCollision (z t).1) ∧
@@ -304,10 +301,9 @@ theorem fixed_in_tube {G m0 ε : ℝ} {m a : Fin n → ℝ} {γ A ζ : ℝ} (h :
               (bodyVector (z t).1 j - bodyVector (z t).1 i)) t) ∧
     (∀ t ∈ J, PairBounds (tubeD γ) (tubeBigD γ A)
       (Fin.cons (0 : Fin 2 → ℝ) (fun i => bodyVector (z t).1 i) : Fin (n + 1) → Fin 2 → ℝ)) := by
-  have _ := hG
   have hnc : ∀ t ∈ J, NoCollision (z t).1 := fun t ht =>
     (circularTube_pair_bounds h hζ hζ' (hz t ht).1).2.2
-  have R := reconstruction_fixed (G := G) (ε := ε) hm0 hm (J := J) (z := z)
+  have R := reconstruction_fixed (G := G) (ε := ε) hm (J := J) (z := z)
     fun t ht => ⟨hnc t ht, (hz t ht).2⟩
   exact ⟨hnc, fun t ht i => ⟨R.2.2.1 t ht i, R.2.2.2 t ht i⟩,
     fun t ht => circularTube_pairBounds_fixed h hζ hζ' (hz t ht).1⟩

@@ -275,7 +275,8 @@ theorem average_via_eccentric_longitude {m : Fin 2 → ℝ} (hm : ∀ i, 0 < m i
       have := hw j
       rw [planetBlock_assemble]
       simpa [poincareDom, poincareGamma, planetBlock] using this
-    exact hφ.comp ((analyticOnNhd_poincareProd hm one_pos).continuousOn.comp_continuous hpath hmem)
+    exact hφ.comp ((analyticOnNhd_poincareProd (m := m) (κ := 1)).continuousOn.comp_continuous
+      hpath hmem)
   have key : ∀ s,
       φ (ellipsePhase m w (Function.update (fun j => poincareF (planetBlock w j)) i s)) *
       longitudeJacobian w i s = g (keplerPhi (poincareV (planetBlock w i)) s) *

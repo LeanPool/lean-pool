@@ -83,10 +83,9 @@ theorem pairSlowSecular_mixed_jet (D : Data n) (i j : Fin n) {I J : ℝ} (hI : 0
   set c := D.G * D.m i * D.m j with hc
   set k : ℝ := (2 * π)⁻¹ * (2 * π)⁻¹ with hk
   set F : Vec 2 × Vec 2 → ℝ := fun p => k * pairIntegrand c (D.m i) (D.m j) κ I J p with hF
-  have hW := isOpen_pairDom (m₁ := D.m i) (m₂ := D.m j) (I₁ := I) (I₂ := J) (D.hm i) (D.hm j) hκ
+  have hW := isOpen_pairDom (m₁ := D.m i) (m₂ := D.m j) (κ := κ) (I₁ := I) (I₂ := J)
   have hFd : ContDiffOn ℝ 2 F (pairDom (D.m i) (D.m j) κ I J) :=
-    contDiffOn_const.mul ((contDiffOn_pairIntegrand (c := c) (I₁ := I) (I₂ := J) (D.hm i) (D.hm
-        j) hκ).of_le
+    contDiffOn_const.mul ((contDiffOn_pairIntegrand (c := c)).of_le
       (by exact_mod_cast le_top))
   obtain ⟨δ, hδ, hmem, hcont, heq⟩ := e_diff_slice hW hFd
     (fun t _ => slice_mem_pairDom (D.hm i) (D.hm j) hκ hI hJ hsep t)

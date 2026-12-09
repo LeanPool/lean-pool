@@ -37,7 +37,7 @@ theorem planetC_inclusion {x : Slow n} (hx : x ∈ realDisc D a r) (t : Vec n) (
       phaseToC (poincare (D.m i) (D.G * D.m0) (planetBlock (assemble x.2.1 t x.2.2 x.1) i)) := by
   have hΛ := action_pos D ha i
   have h := (poincare_holomorphic (m := D.m i) (κ := D.G * D.m0) (Λo := action D a i)
-    (D.hm i) (mul_pos D.hG D.hm0) hΛ).2.2.2.2
+    hΛ).2.2.2.2
   have hb : blockC t (inclusion x) i = phaseToC (planetBlock (assemble x.2.1 t x.2.2 x.1) i) := by
     rw [planetBlock_assemble_slow]
     refine Prod.ext (funext fun k => ?_) (funext fun k => ?_) <;> fin_cases k <;>

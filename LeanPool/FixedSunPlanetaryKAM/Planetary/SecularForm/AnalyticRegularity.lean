@@ -49,7 +49,7 @@ theorem differentiableOn_planetC (_hr0 : 0 < r) (t : Vec n) (i : Fin n) :
     DifferentiableOn ℂ (fun x => planetC D t x i) (polydisc D a r) := by
   have hΛ := action_pos D ha i
   have h := (poincare_holomorphic (m := D.m i) (κ := D.G * D.m0) (Λo := action D a i)
-    (D.hm i) (mul_pos D.hG D.hm0) hΛ).2.2.1
+    hΛ).2.2.1
   exact h.comp (differentiable_blockC t i).differentiableOn fun x hx =>
     blockC_mem_nbhd D ha hr hx i
 

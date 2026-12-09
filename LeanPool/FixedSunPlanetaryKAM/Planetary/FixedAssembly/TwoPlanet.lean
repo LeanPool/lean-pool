@@ -78,9 +78,9 @@ theorem n2 (G m0 : ℝ) (m a : Fin 2 → ℝ)
   have hSO : Sc ⊆ O := hSc.2.1.trans hcyl
   obtain ⟨-, -, hmeas, hvol⟩ := measure hO hana hsym hQ1 hinj hSc hSO
   have hδ' : 2 * r ^ 2 ≤ δ := by linarith
-  obtain ⟨hsub, hpos', hfin⟩ := measure_in_tube hG hm0 ha hSc hvol hpos
+  obtain ⟨hsub, hpos', hfin⟩ := measure_in_tube ha hSc hvol hpos
     (hmaps r hr hrr0 hδ')
-  refine ⟨_, hpos', hfin, fixedKolmogorovSet_of_tube hax heta (by norm_num) hG hm0 hm
+  refine ⟨_, hpos', hfin, fixedKolmogorovSet_of_tube hax heta hm
     hmeas hsub fun z hz => ?_⟩
   obtain ⟨z0, hz0, rfl⟩ := hz
   obtain ⟨w, K, θ, hKz, hKS, hK, ⟨γ, τ, hγ, hτ, hw⟩, -⟩ := hSc.2.2 z0 hz0

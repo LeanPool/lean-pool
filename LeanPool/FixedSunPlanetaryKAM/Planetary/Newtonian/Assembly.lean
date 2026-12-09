@@ -39,11 +39,9 @@ section Assembly
 variable {n : ℕ}
 
 /-- `bpP:p6:measure-positive` (a): the tube is bounded. -/
-theorem circularTube_norm_lt {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG : 0 < G) (hm0 : 0 < m0)
+theorem circularTube_norm_lt {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ}
     (ha : ∀ i, 0 < a i) {z : Phase (n * 2)} (hz : z ∈ circularTube G m0 m a η) :
     ‖z.1‖ < (⨆ i, a i) + η ∧ ‖z.2‖ < (⨆ i, |m i| * √(G * m0 / a i)) + η := by
-  have _ := hG
-  have _ := hm0
   obtain ⟨φ, hφ⟩ := hz
   have h1 : ‖z.1 - (circularPoint G m0 m a φ).1‖ < η :=
     lt_of_le_of_lt (norm_fst_le (z - circularPoint G m0 m a φ)) hφ
@@ -99,27 +97,26 @@ theorem circularTube_norm_lt {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG :
       _ ≤ ‖(circularPoint G m0 m a φ).2‖ + ‖z.2 - (circularPoint G m0 m a φ).2‖ := norm_add_le _ _
       _ < (⨆ i, |m i| * √(G * m0 / a i)) + η := by linarith
 
-theorem volume_lt_top_of_subset_circularTube {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ} (hG : 0 < G)
-    (hm0 : 0 < m0) (ha : ∀ i, 0 < a i) {S : Set (Phase (n * 2))}
+theorem volume_lt_top_of_subset_circularTube {G m0 : ℝ} {m a : Fin n → ℝ} {η : ℝ}
+    (ha : ∀ i, 0 < a i) {S : Set (Phase (n * 2))}
     (hS : S ⊆ circularTube G m0 m a η) : MeasureTheory.volume S < ⊤ := by
   refine Bornology.IsBounded.measure_lt_top ?_
   rw [isBounded_iff_forall_norm_le]
   refine ⟨max ((⨆ i, a i) + η) ((⨆ i, |m i| * √(G * m0 / a i)) + η), fun z hz => ?_⟩
-  obtain ⟨h1, h2⟩ := circularTube_norm_lt hG hm0 ha (hS hz)
+  obtain ⟨h1, h2⟩ := circularTube_norm_lt ha (hS hz)
   rw [Prod.norm_def]
   exact max_le_max h1.le h2.le
 
 /-! ### `bpP:p6:movkol-assembly`, `bpP:p6:fixkol-assembly` -/
 
 theorem movingKolmogorovSet_of_tube {G m0 μ : ℝ} {m a : Fin n → ℝ} {γ A η : ℝ}
-    (h : AxisData a γ A) (hη : 0 < η) (hn : 0 < n) (hG : 0 < G) (hm0 : 0 < m0)
+    (h : AxisData a γ A) (hη : 0 < η) (hm0 : 0 < m0)
     (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ) {S : Set (Phase (n * 2))} (hS : MeasurableSet S)
     (hSt : S ⊆ circularTube G m0 m a (tubeRadius η γ))
     (hS2 : ∀ z ∈ S, ∃ (w : Fin (n * 2) → ℝ) (K : (Fin (n * 2) → ℝ) → Phase (n * 2))
       (θ : Fin (n * 2) → ℝ), K θ = z ∧ Set.range K ⊆ S ∧
         IsPhysicalTorus (movingHamiltonian G m0 m μ) w K) :
     MovingKolmogorovSet G m0 m a μ η (tubeD γ) (tubeBigD γ A) S := by
-  have _ := hn
   have hζ := tubeRadius_pos hη h.gap_pos
   have hζ' : tubeRadius η γ ≤ γ / 6 := min_le_right _ _
   refine ⟨hS, hSt.trans (circularTube_mono (min_le_left _ _)), fun z hz => ?_⟩
@@ -128,19 +125,17 @@ theorem movingKolmogorovSet_of_tube {G m0 μ : ℝ} {m a : Fin n → ℝ} {γ A 
     hSt (hKS ⟨φ, rfl⟩)
   have hnc : ∀ φ, NoCollision (K φ).1 := fun φ =>
     (circularTube_pair_bounds h hζ hζ' (hmem φ)).2.2
-  exact ⟨w, K, θ, hKz, hKS, hK, hnc, orbit_transfer_moving hG hm0 hm hμ hK hnc,
-    fun φ => circularTube_pairBounds_barycentric h hζ hζ' hm0 hm hμ (hmem φ)⟩
+  exact ⟨w, K, θ, hKz, hKS, hK, hnc, orbit_transfer_moving hm0 hm hμ hK hnc,
+    fun φ => circularTube_pairBounds_barycentric h hζ hζ' (hmem φ)⟩
 
 theorem fixedKolmogorovSet_of_tube {G m0 ε : ℝ} {m a : Fin n → ℝ} {γ A η : ℝ}
-    (h : AxisData a γ A) (hη : 0 < η) (hn : 0 < n) (hG : 0 < G) (hm0 : 0 < m0)
+    (h : AxisData a γ A) (hη : 0 < η)
     (hm : ∀ i, 0 < m i) {S : Set (Phase (n * 2))} (hS : MeasurableSet S)
     (hSt : S ⊆ circularTube G m0 m a (tubeRadius η γ))
     (hS2 : ∀ z ∈ S, ∃ (w : Fin (n * 2) → ℝ) (K : (Fin (n * 2) → ℝ) → Phase (n * 2))
       (θ : Fin (n * 2) → ℝ), K θ = z ∧ Set.range K ⊆ S ∧
         IsPhysicalTorus (fixedHamiltonian G m0 m ε) w K) :
     FixedKolmogorovSet G m0 m a ε η (tubeD γ) (tubeBigD γ A) S := by
-  have _ := hn
-  have _ := hG
   have hζ := tubeRadius_pos hη h.gap_pos
   have hζ' : tubeRadius η γ ≤ γ / 6 := min_le_right _ _
   refine ⟨hS, hSt.trans (circularTube_mono (min_le_left _ _)), fun z hz => ?_⟩
@@ -149,7 +144,7 @@ theorem fixedKolmogorovSet_of_tube {G m0 ε : ℝ} {m a : Fin n → ℝ} {γ A �
     hSt (hKS ⟨φ, rfl⟩)
   have hnc : ∀ φ, NoCollision (K φ).1 := fun φ =>
     (circularTube_pair_bounds h hζ hζ' (hmem φ)).2.2
-  exact ⟨w, K, θ, hKz, hKS, hK, hnc, orbit_transfer_fixed hm0 hm hK hnc,
+  exact ⟨w, K, θ, hKz, hKS, hK, hnc, orbit_transfer_fixed hm hK hnc,
     fun φ => circularTube_pairBounds_fixed h hζ hζ' (hmem φ)⟩
 
 end Assembly

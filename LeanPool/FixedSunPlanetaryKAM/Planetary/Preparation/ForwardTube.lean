@@ -98,7 +98,6 @@ theorem forward_tube_core {G m0 : ℝ} {m a : Fin n → ℝ} (hG : 0 < G) (hm0 :
         w ∈ poincareProdDom n ∧
           ‖poincareProd m (G * m0) w -
             circularPoint G m0 m a (fun i => w.1 (Fin.castAdd n i) / (2 * Real.pi))‖ < ζ := by
-  have hκ : 0 < G * m0 := mul_pos hG hm0
   set Λ₀ : Fin n → ℝ := fun i => m i * √(G * m0 * a i) with hΛ₀def
   have hΛ₀ : ∀ i, 0 < Λ₀ i := fun i => by
     have := ha i; have := hm i; simp only [hΛ₀def]; positivity
@@ -112,7 +111,7 @@ theorem forward_tube_core {G m0 : ℝ} {m a : Fin n → ℝ} (hG : 0 < G) (hm0 :
     poincareProd m (G * m0) w -
       circularPoint G m0 m a (fun i => w.1 (Fin.castAdd n i) / (2 * π))
   have hf : ContinuousOn f (poincareProdDom n) := by
-    refine ((analyticOnNhd_poincareProd hm hκ).continuousOn).sub ?_
+    refine ((analyticOnNhd_poincareProd (m := m) (κ := G * m0)).continuousOn).sub ?_
     refine (ft_continuous_circularPoint G m0 m a).comp_continuousOn ?_
     exact (continuous_pi fun i => ((continuous_apply (Fin.castAdd n i)).comp
       continuous_fst).div_const _).continuousOn
@@ -167,7 +166,7 @@ theorem forward_tube_core {G m0 : ℝ} {m a : Fin n → ℝ} (hG : 0 < G) (hm0 :
   refine ⟨hwdom, ?_⟩
   -- reduce the angles modulo `2π`
   let k : Fin n → ℤ := fun i => -⌊w.1 (Fin.castAdd n i) / (2 * π)⌋
-  obtain ⟨-, hΨ⟩ := poincareProd_lattice hm hκ hwdom k
+  obtain ⟨-, hΨ⟩ := poincareProd_lattice (m := m) (κ := G * m0) hwdom k
   have hang : ∀ i, (w + fastShift (a := n) (b := n) k).1 (Fin.castAdd n i) / (2 * π) =
       Int.fract (w.1 (Fin.castAdd n i) / (2 * π)) := by
     intro i

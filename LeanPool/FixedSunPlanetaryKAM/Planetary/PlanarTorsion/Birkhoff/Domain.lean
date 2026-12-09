@@ -35,8 +35,8 @@ open KAM KAM.Kepler
 def p11cBGood (p : PlanarData) : Set (Phase (2 + 2)) :=
   poincareProdDom 2 ∩ poincareProd p.m p.kappa ⁻¹' collisionFreeDomain 2
 
-theorem p11cB_good_isOpen (p : PlanarData) (hp : p.Valid) : IsOpen (p11cBGood p) :=
-  isOpen_poincareProd_preimage hp.2.2 (mul_pos hp.1 hp.2.1)
+theorem p11cB_good_isOpen (p : PlanarData) : IsOpen (p11cBGood p) :=
+  isOpen_poincareProd_preimage
 
 theorem p11cB_planeLength_pos {v : Fin 2 → ℝ} (hv : v ≠ 0) : 0 < planeLength v := by
   unfold planeLength planeSq
@@ -148,7 +148,7 @@ theorem p11cB_domain (p : PlanarData) (hp : p.Valid) {K : Set (Fin 2 → ℝ)} (
   have hSG : S ⊆ p11cBGood p := by
     rintro _ ⟨⟨I, φ⟩, ⟨hI, -⟩, rfl⟩
     exact p11cB_circular_mem p hp (hKd hI) (hKpos I hI) φ
-  obtain ⟨δ, hδ, hsub⟩ := hS.exists_thickening_subset_open (p11cB_good_isOpen p hp) hSG
+  obtain ⟨δ, hδ, hsub⟩ := hS.exists_thickening_subset_open (p11cB_good_isOpen p) hSG
   refine ⟨δ, hδ, fun w hwK hx hy => ?_⟩
   set I : Fin 2 → ℝ := fun i => w.2 (Fin.castAdd 2 i) with hIdef
   set k : Fin 2 → ℤ := fun i => ⌊w.1 (Fin.castAdd 2 i) / (2 * π)⌋ with hk
@@ -185,7 +185,7 @@ theorem p11cB_domain (p : PlanarData) (hp : p.Valid) {K : Set (Fin 2 → ℝ)} (
         simp [w', assemble, fastShift, Fin.append_left, hφ]
     · refine Fin.addCases (fun i => ?_) (fun i => ?_) j <;>
         simp [w', assemble, fastShift, Fin.append_left, hIdef]
-  have hlat := poincareProd_lattice hp.2.2 (mul_pos hp.1 hp.2.1) hw'.1 (fun i => k i)
+  have hlat := poincareProd_lattice (m := p.m) (κ := p.G * p.m0) hw'.1 (fun i => k i)
   rw [hwe]
   refine ⟨hlat.1, ?_⟩
   have hnc : NoCollision (poincareProd p.m (p.G * p.m0) w').1 := hw'.2

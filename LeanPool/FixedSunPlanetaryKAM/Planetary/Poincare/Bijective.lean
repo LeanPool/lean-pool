@@ -169,7 +169,7 @@ theorem poincare_eq_iff {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {w w' : Phase 2
   · rintro ⟨k, h1, h2⟩
     have : w' = (![w.1 0 + 2 * π * k, w.1 1], w.2) := Prod.ext h1 h2
     rw [this]
-    exact (poincare_periodic hm hκ hw k).symm
+    exact (poincare_periodic (m := m) (κ := κ) hw k).symm
 
 section LocalDiffeo
 
@@ -209,7 +209,7 @@ theorem poincare_localDiffeo {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {w : Phase
     (hw : w ∈ poincareDom) :
     ∃ φ : OpenPartialHomeomorph (Phase 2) (Phase 2), w ∈ φ.source ∧
       (φ : Phase 2 → Phase 2) = poincare m κ ∧ AnalyticOnNhd ℝ φ.symm φ.target := by
-  have hana := analyticOnNhd_poincare hm hκ
+  have hana := analyticOnNhd_poincare (m := m) (κ := κ)
   obtain ⟨A, hA⟩ := bj_fderiv_equiv hm hκ hw
   have hc : ContDiffAt ℝ ω (poincare m κ) w := (hana w hw).contDiffAt
   have hf' : HasFDerivAt (poincare m κ) (A : Phase 2 →L[ℝ] Phase 2) w := by
@@ -423,7 +423,7 @@ theorem poincare_poincareInv {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) {z : Phase
   have hmem : ((![w.1 0 + 2 * π * k, w.1 1] : Fin 2 → ℝ), w.2) ∈ poincareDom := by
     refine ⟨hw.1, ?_⟩
     simpa [poincareGamma] using hw.2
-  exact ⟨hmem, poincare_periodic hm hκ hw k⟩
+  exact ⟨hmem, poincare_periodic (m := m) (κ := κ) hw k⟩
 
 end Inverse
 

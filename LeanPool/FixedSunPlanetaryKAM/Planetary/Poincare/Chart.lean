@@ -205,7 +205,7 @@ private theorem analyticAt_orbitalUnit_poincareF {w : Phase 2} (hw : w ∈ poinc
 /-- `bpP:p7:poincare` (a): the chart is analytic through `ξ = η = 0` (the positivity hypotheses
 `hm`, `hκ` are part of the designed signature; Lean division is total so the proof does not use
 them). -/
-theorem analyticOnNhd_poincare {m κ : ℝ} (_hm : 0 < m) (_hκ : 0 < κ) :
+theorem analyticOnNhd_poincare {m κ : ℝ} :
     AnalyticOnNhd ℝ (poincare m κ) poincareDom := by
   intro w hw
   have hΛ := analyticAt_snd_apply 0 w
@@ -240,7 +240,7 @@ private theorem cos_add_two_pi_int (F : ℝ) (k : ℤ) : Real.cos (F + 2 * π * 
 
 /-- `bpP:p7:poincare` (a): `2π`-periodicity in `λ` (`hm`, `hκ` are unused, see
 `analyticOnNhd_poincare`). -/
-theorem poincare_periodic {m κ : ℝ} (_hm : 0 < m) (_hκ : 0 < κ) {w : Phase 2} (hw : w ∈ poincareDom)
+theorem poincare_periodic {m κ : ℝ} {w : Phase 2} (hw : w ∈ poincareDom)
     (k : ℤ) :
     poincare m κ (![w.1 0 + 2 * π * k, w.1 1], w.2) = poincare m κ w := by
   have hΓ : poincareGamma (![w.1 0 + 2 * π * k, w.1 1], w.2) = poincareGamma w := by

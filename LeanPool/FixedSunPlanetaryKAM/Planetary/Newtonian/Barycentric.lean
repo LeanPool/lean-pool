@@ -54,11 +54,10 @@ theorem barycentricVelocities_succ (m0 : ℝ) (m : Fin n → ℝ) (μ : ℝ) (p 
     (i : Fin n) :
     barycentricVelocities m0 m μ p i.succ = (1 / m i) • bodyVector p i := by
   simp [barycentricVelocities]
-theorem barycentricVelocities_succ_sub_zero (hm0 : m0 ≠ 0) (m : Fin n → ℝ) (μ : ℝ)
+theorem barycentricVelocities_succ_sub_zero (m : Fin n → ℝ) (μ : ℝ)
     (p : Fin (n * 2) → ℝ) (i : Fin n) :
     barycentricVelocities m0 m μ p i.succ - barycentricVelocities m0 m μ p 0 =
       (1 / m i) • bodyVector p i + (μ / m0) • ∑ j, bodyVector p j := by
-  have _ := hm0
   simp [barycentricVelocities, neg_div, sub_eq_add_neg]
 theorem sum_actualMasses_smul_barycentricPositions (hm0 : 0 < m0) (hm : ∀ i, 0 < m i) (hμ : 0 ≤ μ)
     (q : Fin (n * 2) → ℝ) : ∑ k, actualMasses m0 m μ k • barycentricPositions m0 m μ q k = 0 := by

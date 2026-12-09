@@ -96,7 +96,7 @@ theorem continuousOn_planetC (D : Data n) {a : Vec n} (ha : a ∈ axes n) {r : �
       (univ ×ˢ polydisc D a r) := by
   have hΛ := action_pos D ha i
   have h := (poincare_holomorphic (m := D.m i) (κ := D.G * D.m0) (Λo := action D a i)
-    (D.hm i) (mul_pos D.hG D.hm0) hΛ).2.2.1
+    hΛ).2.2.1
   exact h.continuousOn.comp (continuous_blockC i).continuousOn fun z hz =>
     blockC_mem_nbhd D ha hr hz.2 i
 
@@ -114,7 +114,7 @@ theorem planetC_center (D : Data n) {a : Vec n} (ha : a ∈ axes n) (t : Vec n) 
   have hΛ := action_pos D ha i
   have hκ : 0 < D.G * D.m0 := mul_pos D.hG D.hm0
   have hh := (poincare_holomorphic (m := D.m i) (κ := D.G * D.m0) (Λo := action D a i)
-    (D.hm i) hκ hΛ).2.2.2.2
+    hΛ).2.2.2.2
   have hb : blockC t (center D a) i = phaseToC ((![t i, 0], ![action D a i, 0]) : Phase 2) := by
     refine Prod.ext (funext fun k => ?_) (funext fun k => ?_) <;> fin_cases k <;>
       simp [blockC, center, inclusion, phaseToC]
@@ -159,7 +159,7 @@ theorem planetC_periodic (D : Data n) {a : Vec n} (ha : a ∈ axes n) {r : ℝ}
   intro l
   have hΛ := action_pos D ha i
   have h := (poincare_holomorphic (m := D.m i) (κ := D.G * D.m0) (Λo := action D a i)
-    (D.hm i) (mul_pos D.hG D.hm0) hΛ).2.2.2.1
+    hΛ).2.2.2.1
   have hw := blockC_mem_nbhd D ha hr (t := fun _ => l) hx i
   have hu : (![((l + 2 * π : ℝ) : ℂ), x.1 i] : Fin 2 → ℂ) =
       Function.update (![(l : ℂ), x.1 i] : Fin 2 → ℂ) 0 ((![(l : ℂ), x.1 i] : Fin 2 → ℂ) 0 +

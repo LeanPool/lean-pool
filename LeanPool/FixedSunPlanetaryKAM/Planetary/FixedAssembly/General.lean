@@ -66,7 +66,7 @@ theorem n_general_of_wrapper {n : ℕ}
   · have := hax.gap_pos
     simp only [d, tubeD]; positivity
   obtain ⟨S, hSm, hpos, hfin, hSt, hS2⟩ := hmain eps hε hεt
-  refine ⟨S, hpos, hfin, fixedKolmogorovSet_of_tube hax heta hn0 hG hm0 hm hSm hSt
+  refine ⟨S, hpos, hfin, fixedKolmogorovSet_of_tube hax heta hm hSm hSt
     fun z hz => ?_⟩
   obtain ⟨w, K, θ, hz, hK, hT⟩ := hS2 z hz
   exact ⟨w, K, θ, hz.symm, hK, hT⟩

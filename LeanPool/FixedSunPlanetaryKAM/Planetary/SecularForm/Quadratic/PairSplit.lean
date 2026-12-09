@@ -86,7 +86,7 @@ theorem avg_finset_sum {ι : Type*} (s : Finset ι) {f : ι → Vec n → ℝ}
 
 theorem continuous_pairPos (D : Data n) {x : Slow n} (hx : x ∈ slowDom D) (k : Fin n) :
     Continuous (pairPos D x k) := by
-  have := (analyticOnNhd_poincare (D.hm k) (mul_pos D.hG D.hm0)).continuousOn
+  have := (analyticOnNhd_poincare (m := D.m k) (κ := D.G * D.m0)).continuousOn
   have h2 : Continuous fun s : ℝ => ((![s, x.1 k], ![x.2.1 k, x.2.2 k]) : Phase 2) := by
     refine Continuous.prodMk ?_ continuous_const
     rw [continuous_pi_iff]

@@ -167,19 +167,19 @@ theorem eq_zero_of_symplecticForm {d : ℕ} {u : Phase d} (h : ∀ v, symplectic
   · have := h (Pi.single i 1, 0)
     simpa [symplecticForm, Pi.single_apply] using this
 
-theorem analyticOnNhd_poincareProd {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ) :
+theorem analyticOnNhd_poincareProd {m : Fin n → ℝ} {κ : ℝ} :
     AnalyticOnNhd ℝ (poincareProd m κ) (poincareProdDom n) := by
   intro w hw
   have h : AnalyticAt ℝ (fun w : Phase (n + n) => fun i => poincare (m i) κ (blockCLM i w)) w :=
     analyticAt_pi_iff.2 fun i =>
-      (analyticOnNhd_poincare (hm i) hκ _ (by simpa [blockCLM_apply] using hw i)).comp
+      (analyticOnNhd_poincare (m := m i) (κ := κ) _ (by simpa [blockCLM_apply] using hw i)).comp
         ((blockCLM i).analyticAt w)
   have := (ofPlanetsCLM.analyticAt _).comp h
   convert this using 1
   funext w
   simp [ofPlanetsCLM_apply, poincareProd_eq_ofPlanets, blockCLM_apply]
 
-theorem hasFDerivAt_poincareProd {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ)
+theorem hasFDerivAt_poincareProd {m : Fin n → ℝ} {κ : ℝ}
     {w : Phase (n + n)} (hw : w ∈ poincareProdDom n) :
     HasFDerivAt (poincareProd m κ)
       (ofPlanetsCLM.comp (ContinuousLinearMap.pi fun i =>
@@ -187,7 +187,7 @@ theorem hasFDerivAt_poincareProd {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 <
   have hd : ∀ i, HasFDerivAt (poincare (m i) κ) (fderiv ℝ (poincare (m i) κ) (planetBlock w i))
       (blockCLM i w) := fun i => by
     rw [blockCLM_apply]
-    exact (analyticOnNhd_poincare (hm i) hκ _ (hw i)).differentiableAt.hasFDerivAt
+    exact (analyticOnNhd_poincare (m := m i) (κ := κ) _ (hw i)).differentiableAt.hasFDerivAt
   have h1 : HasFDerivAt (fun w : Phase (n + n) => fun i => poincare (m i) κ (blockCLM i w))
       (ContinuousLinearMap.pi fun i =>
         (fderiv ℝ (poincare (m i) κ) (planetBlock w i)).comp (blockCLM i)) w :=
@@ -199,18 +199,19 @@ theorem hasFDerivAt_poincareProd {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 <
   funext w
   simp [ofPlanetsCLM_apply, poincareProd_eq_ofPlanets, blockCLM_apply]
 
-theorem fderiv_poincareProd_apply {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ)
+theorem fderiv_poincareProd_apply {m : Fin n → ℝ} {κ : ℝ}
     {w : Phase (n + n)} (hw : w ∈ poincareProdDom n) (u : Phase (n + n)) :
     fderiv ℝ (poincareProd m κ) w u =
       ofPlanets fun i => fderiv ℝ (poincare (m i) κ) (planetBlock w i) (planetBlock u i) := by
-  rw [(hasFDerivAt_poincareProd hm hκ hw).fderiv]
+  rw [(hasFDerivAt_poincareProd (m := m) (κ := κ) hw).fderiv]
   simp [ofPlanetsCLM_apply, blockCLM_apply]
 
 /-- `bpP:p7:product-chart` (a). -/
 theorem poincareProd_symplectic {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ) :
     IsSymplecticOn 1 (poincareProd m κ) (poincareProdDom n) := by
   intro w hw u v
-  rw [fderiv_poincareProd_apply hm hκ hw, fderiv_poincareProd_apply hm hκ hw,
+  rw [fderiv_poincareProd_apply (m := m) (κ := κ) hw,
+    fderiv_poincareProd_apply (m := m) (κ := κ) hw,
     symplecticForm_ofPlanets, one_mul, symplecticForm_blocks]
   refine Finset.sum_congr rfl fun i _ => ?_
   have := poincare_symplectic (hm i) hκ _ (hw i) (planetBlock u i) (planetBlock v i)
@@ -228,7 +229,7 @@ theorem planetBlock_shift (w : Phase (n + n)) (k : Fin n → ℤ) (i : Fin n) :
   refine Prod.ext (funext fun j => ?_) (funext fun j => ?_) <;> fin_cases j <;>
     simp [planetBlock, fast, slow, fastShift, Fin.append_left]
 
-theorem poincareProd_lattice {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ)
+theorem poincareProd_lattice {m : Fin n → ℝ} {κ : ℝ}
     {w : Phase (n + n)} (hw : w ∈ poincareProdDom n) (k : Fin n → ℤ) :
     w + fastShift (a := n) (b := n) k ∈ poincareProdDom n ∧
       poincareProd m κ (w + fastShift (a := n) (b := n) k) = poincareProd m κ w := by
@@ -244,7 +245,7 @@ theorem poincareProd_lattice {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i
   congr 1
   funext i
   rw [planetBlock_shift]
-  exact poincare_periodic (hm i) hκ (hw i) (k i)
+  exact poincare_periodic (m := m i) (κ := κ) (hw i) (k i)
 
 theorem poincareProd_eq_iff {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ)
     {w w' : Phase (n + n)} (hw : w ∈ poincareProdDom n) (hw' : w' ∈ poincareProdDom n) :
@@ -271,7 +272,7 @@ theorem poincareProd_eq_iff {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i)
       · have := congrFun (hk i).2 1
         simpa [planetBlock, slow, fastShift] using this
   · rintro ⟨k, rfl⟩
-    exact (poincareProd_lattice hm hκ hw k).2.symm
+    exact (poincareProd_lattice (m := m) (κ := κ) hw k).2.symm
 
 theorem poincareProd_mem_regionProd {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ)
     {w : Phase (n + n)} (hw : w ∈ poincareProdDom n) : poincareProd m κ w ∈ regionProd m κ := by
@@ -299,23 +300,24 @@ theorem poincareProd_image {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) 
       rw [planetBlock_unblock]; exact hpz i
     rw [this, ofPlanets_bodyVector]
 
-theorem isOpen_poincareProd_preimage {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ) :
+theorem isOpen_poincareProd_preimage {m : Fin n → ℝ} {κ : ℝ} :
     IsOpen (poincareProdDom n ∩ poincareProd m κ ⁻¹' collisionFreeDomain n) :=
-  (analyticOnNhd_poincareProd hm hκ).continuousOn.isOpen_inter_preimage (isOpen_poincareProdDom n)
+  (analyticOnNhd_poincareProd (m := m) (κ := κ)).continuousOn.isOpen_inter_preimage
+    (isOpen_poincareProdDom n)
     (isOpen_collisionFreeDomain n)
 
-theorem analyticOnNhd_fMov_poincareProd {m : Fin n → ℝ} {G m0 : ℝ} (hm : ∀ i, 0 < m i)
-    (hκ : 0 < G * m0) :
+theorem analyticOnNhd_fMov_poincareProd {m : Fin n → ℝ} {G m0 : ℝ} :
     AnalyticOnNhd ℝ (fun w => fMov G m0 m (poincareProd m (G * m0) w))
       (poincareProdDom n ∩ poincareProd m (G * m0) ⁻¹' collisionFreeDomain n) :=
-  (analyticOnNhd_fMov G m0 m).comp ((analyticOnNhd_poincareProd hm hκ).mono inter_subset_left)
+  (analyticOnNhd_fMov G m0 m).comp
+    ((analyticOnNhd_poincareProd (m := m) (κ := G * m0)).mono inter_subset_left)
     fun _ hw => hw.2
 
-theorem analyticOnNhd_fFix_poincareProd {m : Fin n → ℝ} {G m0 : ℝ} (hm : ∀ i, 0 < m i)
-    (hκ : 0 < G * m0) :
+theorem analyticOnNhd_fFix_poincareProd {m : Fin n → ℝ} {G m0 : ℝ} :
     AnalyticOnNhd ℝ (fun w => fFix G m (poincareProd m (G * m0) w))
       (poincareProdDom n ∩ poincareProd m (G * m0) ⁻¹' collisionFreeDomain n) :=
-  (analyticOnNhd_fFix G m).comp ((analyticOnNhd_poincareProd hm hκ).mono inter_subset_left)
+  (analyticOnNhd_fFix G m).comp
+    ((analyticOnNhd_poincareProd (m := m) (κ := G * m0)).mono inter_subset_left)
     fun _ hw => hw.2
 
 /-- (b): decoupling; `ν_i = κ² m_i³/Λ_i³`, `∂²h/∂Λ_i² = -3κ²m_i³/Λ_i⁴ ≠ 0`. -/
@@ -400,7 +402,7 @@ theorem poincareProd_localDiffeo {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 <
     ∃ φ : OpenPartialHomeomorph (Phase (n + n)) (Phase (n * 2)), w ∈ φ.source ∧
       (φ : Phase (n + n) → Phase (n * 2)) = poincareProd m κ ∧
         AnalyticOnNhd ℝ φ.symm φ.target := by
-  have hana := analyticOnNhd_poincareProd hm hκ
+  have hana := analyticOnNhd_poincareProd (m := m) (κ := κ)
   obtain ⟨A, hA⟩ := poincareProd_fderiv_equiv hm hκ hw
   have hc : ContDiffAt ℝ ω (poincareProd m κ) w := (hana w hw).contDiffAt
   have hf' : HasFDerivAt (poincareProd m κ) (A : Phase (n + n) →L[ℝ] Phase (n * 2)) w := by
@@ -439,14 +441,14 @@ theorem poincareProdCast_symplectic {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 
     fun z _ => phaseCast_symplectic (Nat.mul_two n) z (mem_univ _)
   have h := IsSymplecticOn.comp h1 (poincareProd_symplectic hm hκ)
     (fun z _ => (phaseCast (Nat.mul_two n)).differentiableAt)
-    (fun z hz => ((analyticOnNhd_poincareProd hm hκ) z hz).differentiableAt)
+    (fun z hz => ((analyticOnNhd_poincareProd (m := m) (κ := κ)) z hz).differentiableAt)
     (fun z hz => hz)
   rw [mul_one] at h
   exact h
 
-theorem analyticOnNhd_poincareProdCast {m : Fin n → ℝ} {κ : ℝ} (hm : ∀ i, 0 < m i) (hκ : 0 < κ) :
+theorem analyticOnNhd_poincareProdCast {m : Fin n → ℝ} {κ : ℝ} :
     AnalyticOnNhd ℝ (poincareProdCast m κ) (poincareProdCastDom n) :=
-  (analyticOnNhd_poincareProd hm hκ).comp
+  (analyticOnNhd_poincareProd (m := m) (κ := κ)).comp
     ((phaseCast_analytic (Nat.mul_two n)).mono (subset_univ _)) fun _ hz => hz
 
 theorem isOpen_poincareProdCastDom (n : ℕ) : IsOpen (poincareProdCastDom n) :=

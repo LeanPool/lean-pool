@@ -151,7 +151,7 @@ private lemma rotatedChart'_isChart (D : Data n) {W : Set (Vec n)} (hW : IsOpen 
     hLi.comp ((analyticOnNhd_polarMap n).mono hsub) hmaps
   have hgm : MapsTo (liftInv R ∘ polarMap) (rotatedDomain' R W) (poincareProdDom n) :=
     fun w hw => hw.2.2
-  refine ⟨(analyticOnNhd_poincareProd D.hm hκ).comp hg hgm, ?_⟩
+  refine ⟨(analyticOnNhd_poincareProd (m := D.m) (κ := D.G * D.m0)).comp hg hgm, ?_⟩
   have h1 : IsSymplecticOn (1 * 1) (liftInv R ∘ polarMap) (rotatedDomain' R W) :=
     IsSymplecticOn.comp (fun z hz => polarMap_symplectic n z (hsub hz)) hLis
       (fun z hz => (analyticOnNhd_polarMap n z (hsub hz)).differentiableAt)
@@ -159,7 +159,8 @@ private lemma rotatedChart'_isChart (D : Data n) {W : Set (Vec n)} (hW : IsOpen 
   rw [mul_one] at h1
   have h2 := IsSymplecticOn.comp h1 (poincareProd_symplectic D.hm hκ)
     (fun z hz => (hg z hz).differentiableAt)
-    (fun z hz => ((analyticOnNhd_poincareProd D.hm hκ) z hz).differentiableAt) hgm
+    (fun z hz => (analyticOnNhd_poincareProd (m := D.m) (κ := D.G * D.m0) z hz).differentiableAt)
+    hgm
   rwa [mul_one] at h2
 
 private lemma rotated_shift (D : Data n) {W : Set (Vec n)} {R : Vec n → Mat n}
@@ -167,12 +168,12 @@ private lemma rotated_shift (D : Data n) {W : Set (Vec n)} {R : Vec n → Mat n}
     w + fullShift k ∈ rotatedDomain' R W ∧
       poincareProd D.m (D.G*D.m0) (liftInv R (polarMap (w + fullShift k))) =
         poincareProd D.m (D.G*D.m0) (liftInv R (polarMap w)) := by
-  have hκ : 0 < D.G * D.m0 := mul_pos D.hG D.hm0
   have hf : fast (w + fullShift k).2 = fast w.2 := by funext i; simp [fast, fullShift]
   have hv : liftInv R (polarMap (w + fullShift k)) = liftInv R (polarMap w) +
       fastShift (a := n) (b := n) (fun i => k (Fin.castAdd n i)) := by
     rw [polarMap_shift, liftInv_add_fastShift]
-  obtain ⟨h1, h2⟩ := poincareProd_lattice D.hm hκ hw.2.2 (fun i => k (Fin.castAdd n i))
+  obtain ⟨h1, h2⟩ :=
+    poincareProd_lattice (m := D.m) (κ := D.G * D.m0) hw.2.2 (fun i => k (Fin.castAdd n i))
   refine ⟨⟨polarDom_shift k hw.1, by rw [hf]; exact hw.2.1, by rw [hv]; exact h1⟩, ?_⟩
   rw [hv, h2]
 

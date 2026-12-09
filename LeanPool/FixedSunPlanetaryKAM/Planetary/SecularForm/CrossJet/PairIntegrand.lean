@@ -51,7 +51,7 @@ def pairDom (m₁ m₂ κ I₁ I₂ : ℝ) : Set (Vec 2 × Vec 2) :=
   {p | sliceBlock I₁ 0 p ∈ poincareDom ∧ sliceBlock I₂ 1 p ∈ poincareDom ∧
     (poincare m₁ κ (sliceBlock I₁ 0 p)).1 - (poincare m₂ κ (sliceBlock I₂ 1 p)).1 ≠ 0}
 
-theorem isOpen_pairDom {m₁ m₂ κ I₁ I₂ : ℝ} (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (hκ : 0 < κ) :
+theorem isOpen_pairDom {m₁ m₂ κ I₁ I₂ : ℝ} :
     IsOpen (pairDom m₁ m₂ κ I₁ I₂) := by
   have h1 : IsOpen ((sliceBlock I₁ 0) ⁻¹' poincareDom) :=
     isOpen_poincareDom.preimage (contDiff_sliceBlock I₁ 0).continuous
@@ -61,11 +61,11 @@ theorem isOpen_pairDom {m₁ m₂ κ I₁ I₂ : ℝ} (hm₁ : 0 < m₁) (hm₂ 
       (poincare m₂ κ (sliceBlock I₂ 1 p)).1) ((sliceBlock I₁ 0) ⁻¹' poincareDom ∩
         (sliceBlock I₂ 1) ⁻¹' poincareDom) := by
     refine ContinuousOn.sub ?_ ?_
-    · exact ((analyticOnNhd_poincare hm₁ hκ).continuousOn.comp
+    · exact ((analyticOnNhd_poincare (m := m₁) (κ := κ)).continuousOn.comp
         (contDiff_sliceBlock I₁ 0).continuous.continuousOn (fun p (hp : p ∈ (sliceBlock I₁ 0) ⁻¹'
           poincareDom ∩
           (sliceBlock I₂ 1) ⁻¹' poincareDom) => hp.1)).fst
-    · exact ((analyticOnNhd_poincare hm₂ hκ).continuousOn.comp
+    · exact ((analyticOnNhd_poincare (m := m₂) (κ := κ)).continuousOn.comp
         (contDiff_sliceBlock I₂ 1).continuous.continuousOn (fun p (hp : p ∈ (sliceBlock I₁ 0) ⁻¹'
           poincareDom ∩
           (sliceBlock I₂ 1) ⁻¹' poincareDom) => hp.2)).fst
@@ -74,16 +74,16 @@ theorem isOpen_pairDom {m₁ m₂ κ I₁ I₂ : ℝ} (hm₁ : 0 < m₁) (hm₂ 
   ext p
   simp [pairDom, and_assoc]
 
-theorem contDiffOn_pairIntegrand {c m₁ m₂ κ I₁ I₂ : ℝ} (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (hκ : 0 < κ) :
+theorem contDiffOn_pairIntegrand {c m₁ m₂ κ I₁ I₂ : ℝ} :
     ContDiffOn ℝ ω (pairIntegrand c m₁ m₂ κ I₁ I₂) (pairDom m₁ m₂ κ I₁ I₂) := by
   intro p hp
   obtain ⟨h1, h2, h3⟩ := hp
   refine ContDiffAt.contDiffWithinAt ?_
   have hA : ContDiffAt ℝ ω (fun p => (poincare m₁ κ (sliceBlock I₁ 0 p)).1) p :=
-    (((analyticOnNhd_poincare hm₁ hκ _ h1).contDiffAt).comp p
+    (((analyticOnNhd_poincare (m := m₁) (κ := κ) _ h1).contDiffAt).comp p
       (contDiff_sliceBlock I₁ 0).contDiffAt).fst
   have hB : ContDiffAt ℝ ω (fun p => (poincare m₂ κ (sliceBlock I₂ 1 p)).1) p :=
-    (((analyticOnNhd_poincare hm₂ hκ _ h2).contDiffAt).comp p
+    (((analyticOnNhd_poincare (m := m₂) (κ := κ) _ h2).contDiffAt).comp p
       (contDiff_sliceBlock I₂ 1).contDiffAt).fst
   have hL := (analyticAt_planeLength h3).contDiffAt (n := ω)
   exact contDiffAt_const.div (ContDiffAt.comp (g := planeLength) p hL (hA.sub hB))

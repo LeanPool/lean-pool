@@ -68,7 +68,7 @@ theorem p11cB_secular_mov (p : PlanarData) (hp : p.Valid) (I : Fin 2 → ℝ) (y
   have hcont : Continuous (fun t : Fin 2 → ℝ =>
       SecularForm.perturbation D false (assemble I t y.2 y.1)) := by
     have h1 : ContinuousOn (fun w => SecularForm.perturbation D false w) (p11cBGood p) :=
-      (analyticOnNhd_fFix_poincareProd hp.2.2 (mul_pos hp.1 hp.2.1)).continuousOn
+      (analyticOnNhd_fFix_poincareProd (m := p.m) (G := p.G) (m0 := p.m0)).continuousOn
     have h2 : Continuous (fun t : Fin 2 → ℝ => (assemble I t y.2 y.1 : Phase (2 + 2))) := by
       refine Continuous.prodMk (continuous_pi fun j => ?_) (continuous_pi fun j => ?_)
       · refine Fin.addCases (fun i => ?_) (fun i => ?_) j <;>

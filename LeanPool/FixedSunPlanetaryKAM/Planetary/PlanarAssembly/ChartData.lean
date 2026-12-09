@@ -47,10 +47,10 @@ theorem chart_of_birkhoff {G m0 : ℝ} {m : Fin 2 → ℝ}
     (hTs : IsSymplecticOn 1 T O) (hTm : MapsTo T O (poincareProdDom 2)) :
     AnalyticOnNhd ℝ (totalChart G m0 m T) O ∧
     IsSymplecticOn 1 (totalChart G m0 m T) O := by
-  refine ⟨(analyticOnNhd_poincareProd hm hκ).comp hTan hTm, ?_⟩
+  refine ⟨(analyticOnNhd_poincareProd (m := m) (κ := G * m0)).comp hTan hTm, ?_⟩
   have h := IsSymplecticOn.comp hTs (poincareProd_symplectic hm hκ)
     (fun z hz => (hTan z hz).differentiableAt)
-    (fun w hw => ((analyticOnNhd_poincareProd hm hκ) w hw).differentiableAt) hTm
+    (fun w hw => ((analyticOnNhd_poincareProd (m := m) (κ := G * m0)) w hw).differentiableAt) hTm
   simpa [totalChart] using h
 
 /-- Conditional Hamiltonian identity; fast-action preservation is supplied by 11b. -/

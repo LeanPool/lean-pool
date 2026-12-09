@@ -219,7 +219,6 @@ theorem forward_tube (G m0 : ℝ) (m a : Fin 2 → ℝ)
         ‖poincareProd m (G * m0) w -
           circularPoint G m0 m a (fun i => fast (a := 2) (b := 2) w.1 i / (2 * π))‖ < ζ ∧
         poincareProd m (G * m0) w ∈ circularTube G m0 m a ζ := by
-  have hκ : 0 < G * m0 := mul_pos hG hm0
   have hΛ : ∀ i, 0 < actionCenter G m0 m a i := fun i => by
     have := ha i; have := hm i; unfold actionCenter; positivity
   set δ0 : ℝ := min (actionCenter G m0 m a 0) (actionCenter G m0 m a 1) / 4 with hδ0
@@ -237,7 +236,7 @@ theorem forward_tube (G m0 : ℝ) (m a : Fin 2 → ℝ)
     mem_dom_of_close hΛ hδ0le hw.2.1 hw.2.2
   have hKc := compact_cell_isCompact G m0 m a δ0
   have hcont : ContinuousOn (poincareProd m (G * m0)) (compactCell G m0 m a δ0) :=
-    (analyticOnNhd_poincareProd hm hκ).continuousOn.mono hKdom
+    (analyticOnNhd_poincareProd (m := m) (κ := G * m0)).continuousOn.mono hKdom
   obtain ⟨δ1, hδ1, hunif⟩ :=
     Metric.uniformContinuousOn_iff.1 (hKc.uniformContinuousOn_of_continuous hcont) ζ hζ
   set δ : ℝ := min δ0 (min (δ1 / 2) (δ1 ^ 2 / 4)) with hδ
@@ -304,7 +303,7 @@ theorem forward_tube (G m0 : ℝ) (m a : Fin 2 → ℝ)
     hunif w' hw'K w0 hw0K hdist
   have hw'dom : w' ∈ poincareProdDom 2 := hKdom hw'K
   have hP1 : poincareProd m (G * m0) w = poincareProd m (G * m0) w' := by
-    rw [← hw'w]; exact (poincareProd_lattice hm hκ hw'dom k).2
+    rw [← hw'w]; exact (poincareProd_lattice (m := m) (κ := G * m0) hw'dom k).2
   have hcirc : circularPoint G m0 m a (fun i => fast (a := 2) (b := 2) w.1 i / (2 * π)) =
       poincareProd m (G * m0) w0 := by
     rw [circularPoint_eq_poincareProd hG hm0 hm ha]
@@ -316,7 +315,7 @@ theorem forward_tube (G m0 : ℝ) (m a : Fin 2 → ℝ)
     change poincareProd m (G * m0)
       (assemble (actionCenter G m0 m a) _ (0 : Fin 2 → ℝ) (0 : Fin 2 → ℝ)) = _
     rw [this]
-    exact (poincareProd_lattice hm hκ hw0dom k).2
+    exact (poincareProd_lattice (m := m) (κ := G * m0) hw0dom k).2
   have hnorm : ‖poincareProd m (G * m0) w -
       circularPoint G m0 m a (fun i => fast (a := 2) (b := 2) w.1 i / (2 * π))‖ < ζ := by
     rw [hcirc, hP1, ← dist_eq_norm]; exact hclose
