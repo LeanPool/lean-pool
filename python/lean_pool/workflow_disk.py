@@ -1,9 +1,9 @@
 """Require runner disk cleanup before any job restores the whole-pool build cache.
 
-The pool build cache (about 8 GB compressed) plus the Lean dependency cache do
-not fit in a hosted runner's default free space, so a job that restores it
-without first deleting unused preinstalled toolchains dies with "No space left
-on device". This check fails Workflow Lint when a job skips that cleanup.
+The pool build cache, its extracted build and the Lean dependency cache do not
+fit in a hosted runner's default free space, so a job that restores it without
+first deleting unused preinstalled software dies with "No space left on
+device". This check fails Workflow Lint when a job skips that cleanup.
 """
 
 from __future__ import annotations

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from lean_pool.workflow_disk import ACTION_PATH, workflow_errors
+from lean_pool.workflow_disk import ACTION_PATH, cleanup_script, workflow_errors
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 SCRIPT = "sudo rm -rf /usr/share/dotnet /usr/local/lib/android\ndf -h /\n"
@@ -117,3 +117,13 @@ def test_every_restore_is_checked_not_only_the_first(tmp_path):
     steps = [{**FREE, "if": condition}, {**RESTORE, "if": condition}, RESTORE]
     errors = workflow_errors(write_repository(tmp_path, steps))
     assert len(errors) == 1
+
+
+def test_cleanup_keeps_tools_that_later_steps_install():
+    """`setup-uv` installs under the tool cache, so only named runtimes go."""
+    removed = [word for word in cleanup_script(REPOSITORY).split() if word[0] == "/"]
+    assert "/usr/share/dotnet" in removed
+    tool_cache = "/opt/hostedtoolcache"
+    for path in removed:
+        assert path.rstrip("/*") != tool_cache
+        assert not path.startswith(f"{tool_cache}/uv")
