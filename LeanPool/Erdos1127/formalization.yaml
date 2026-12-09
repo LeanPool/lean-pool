@@ -20,6 +20,12 @@ sources:
 - title: Erdős Problem 1127
   id: https://www.erdosproblems.com/1127
   relationship: background
+- title: On non-denumerable graphs
+  id: https://doi.org/10.1090/S0002-9904-1943-07954-2
+  relationship: background
+  authors:
+  - Paul Erdős
+  - Shizuo Kakutani
 - title: Partitioning Euclidean space
   id: https://doi.org/10.1017/S0305004100067426
   relationship: formalizes

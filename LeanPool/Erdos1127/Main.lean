@@ -31,7 +31,7 @@ model `ZFSet.{0} ⊨ ZFC`.
   `Con(ZFC) → Con(ZFC + erdos1127Sentence)` and `¬ (ZFC ⊨ᵇ ∼ erdos1127Sentence)`.
 - **Direction 2 — Negative Consistency & Unprovability**
   (`erdos1127_consistent_neg`, `erdos1127_not_provable`): via Cohen forcing `Add(ω, ω₂)`
-  producing `M[G] ⊨ ZFC + ¬ CH` and the internal Erdős–Kakutani / Davies argument,
+  producing `M[G] ⊨ ZFC + ¬ CH` and an internal form of Davies's converse on the line,
   `Con(ZFC) → Con(ZFC + ¬ erdos1127Sentence)` and `¬ (ZFC ⊨ᵇ erdos1127Sentence)`.
 - **ZFC Independence** (`erdos1127_independent`,
   `erdos1127_relative_consistency`): `erdos1127Sentence` is neither provable nor refutable
@@ -41,9 +41,11 @@ model `ZFSet.{0} ⊨ ZFC`.
 
 * [Erdős Problem #1127](https://www.erdosproblems.com/1127)
 * P. Erdős and S. Kakutani, [On non-denumerable graphs](https://www.renyi.hu/~p_erdos/1943-05.pdf),
-  Bull. Amer. Math. Soc. 49 (1943), 457–461.
+  Bull. Amer. Math. Soc. 49 (1943), 457–461. Part 2 treats partitions into rationally
+  independent sets.
 * R. O. Davies, Partitioning the plane into denumerably many sets without repeated distances,
   [Math. Proc. Camb. Philos. Soc. 72 (1972), 179–183](https://doi.org/10.1017/S0305004100046983).
+  Theorem 1 proves sufficiency in the plane. Theorem 2 proves necessity on the line.
 * K. Kunen, [Partitioning Euclidean space](https://doi.org/10.1017/S0305004100067426),
   Math. Proc. Cambridge Philos. Soc. 102 (1987), 379–383.
 * C. Xiang, A Unified First-Order ZFC, Constructibility, and Forcing Framework in Lean 4,

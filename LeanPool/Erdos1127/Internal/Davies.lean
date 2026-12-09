@@ -9,9 +9,11 @@ public import LeanPool.Erdos1127.Internal.RealModel
 public import LeanPool.Erdos1127.Cohen.CohenForcing
 
 /-!
-# Internal Erdős–Kakutani / Davies Necessity & Unprovability of Erdős #1127
+# Davies's Converse Inside ZFC and Unprovability of Erdős #1127
 
-Working inside an arbitrary model `N ⊨ ZFC`:
+[Davies (1972), Theorem 2](https://doi.org/10.1017/S0305004100046983) proved the converse
+on the real line by adapting Erdős and Kakutani's method. This file internalizes the
+converse in models of ZFC and applies it in the Cohen extension.
 
 1. `e1127Dim1_imp_CH`: if any internal complete ordered field `F : CompleteOrderedFieldM N`
    admits a countable distinct-distance coloring in dimension `1`, then `N ⊨ chSentence`
@@ -128,8 +130,9 @@ private lemma def3_eq_of_same_first_argument {col : N → N → N} (hcol_def : D
     · rintro ⟨k, h1, h2⟩; exact h1.trans h2.symm
     · intro h; exact ⟨col (xs 0) (xs 1), rfl, h.symm⟩
 
-/-- **Internal Erdős–Kakutani / Davies Theorem**: if a complete ordered field `F` inside `N ⊨ ZFC`
-admits a countable distinct-distance coloring in dimension `1`, then `N ⊨ chSentence`. -/
+/-- Internal form of [Davies (1972), Theorem 2](https://doi.org/10.1017/S0305004100046983).
+If a complete ordered field `F` in a model of ZFC has a countable distinct-distance coloring
+in dimension one, the model satisfies CH. -/
 theorem e1127Dim1_imp_CH (F : CompleteOrderedFieldM N) (h1 : E1127DimM F (natToM N 1)) :
     N ⊨ chSentence := by
   rw [models_CH_iff]

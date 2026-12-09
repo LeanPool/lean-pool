@@ -14,11 +14,15 @@ Clean-room formalization of Erdős Problem #1127 in Lean 4:
 
 - `DistinctPairwiseDistances`, `Erdos1127Dim`, `Erdos1127Statement`, `ContinuumHypothesis`,
   and equivalence between coloring, disjoint partition, and covering formulations.
-- **Necessity (`Erdos1127Dim n → ContinuumHypothesis` for `n ≥ 1`)**:
-  via coordinate restriction `ℝ ↪ ℝⁿ` and a 10-line translate-pigeonhole injection
-  `ℝ ↪ ℕ × ω₁ × ω₁` (`[ErKa43]`, `[Da72]`).
-- **Sufficiency (`ContinuumHypothesis → Erdos1127Dim n` for `n ≥ 1`)**:
-  our Ball-Guided Euclidean-Subfield Kunen transfinite construction of length `ω₁` (`[Ku87]`).
+- **Necessity:** [Davies (1972), Theorem 2](https://doi.org/10.1017/S0305004100046983)
+  proved that a countable distinct-distance partition of the line implies CH by adapting
+  Erdős and Kakutani's method. Restriction to a coordinate line gives necessity in every
+  positive dimension.
+- **Sufficiency:** the formal proof uses a ball-guided transfinite construction of length
+  `ω₁` for [Kunen's (1987) all-dimensional result](https://doi.org/10.1017/S0305004100067426).
+  Earlier positive results follow from the rationally independent partition of the nonzero reals by
+  [Erdős and Kakutani (1943)](https://www.renyi.hu/~p_erdos/1943-05.pdf) and from Davies's
+  distinct-distance partition of the plane (Theorem 1).
 - Top-level equivalences: `erdos1127Dim_iff_CH`, `erdos1127_dim1_iff_CH`,
   `erdos1127_dim2_iff_CH`, and `erdos1127_iff_CH`.
 -/
@@ -159,7 +163,8 @@ theorem erdos1127Dim_mono {m n : ℕ} (hmn : m ≤ n) (h : Erdos1127Dim n) : Erd
 
 /-! ### 2. Necessity: `Erdos1127Dim 1 → ContinuumHypothesis` -/
 
-/-- If `ℝ` admits a countable distinct-distance coloring, then `𝔠 = ℵ₁` (`CH`). -/
+/-- [Davies (1972), Theorem 2](https://doi.org/10.1017/S0305004100046983).
+A countable distinct-distance coloring of `ℝ` implies CH. -/
 theorem erdos1127Dim_one_imp_CH (h : Erdos1127Dim 1) : ContinuumHypothesis := by
   rcases h with ⟨c, hc⟩
   let toE1 : ℝ → EuclideanSpace ℝ (Fin 1) := fun r => WithLp.toLp 2 (fun _ => r)
@@ -232,6 +237,8 @@ theorem erdos1127Dim_one_imp_CH (h : Erdos1127Dim 1) : ContinuumHypothesis := by
   rw [Cardinal.mk_real, hprod] at hRle
   exact le_antisymm hRle Cardinal.aleph_one_le_continuum
 
+/-- Restriction to a coordinate line reduces necessity in positive dimensions to Davies's
+one-dimensional converse. -/
 theorem erdos1127Dim_imp_CH {n : ℕ} (hn : 1 ≤ n) (h : Erdos1127Dim n) : ContinuumHypothesis :=
   erdos1127Dim_one_imp_CH (erdos1127Dim_mono hn h)
 
@@ -1886,20 +1893,26 @@ theorem CH_imp_erdos1127Dim {n : ℕ} (hn : 1 ≤ n) (hCH : ContinuumHypothesis)
   · exact Or.inl ⟨WithLp.ofLp_injective 2 h1, WithLp.ofLp_injective 2 h2⟩
   · exact Or.inr ⟨WithLp.ofLp_injective 2 h1, WithLp.ofLp_injective 2 h2⟩
 
-/-- Dimension-wise equivalence: for every `n ≥ 1`, `Erdos1127Dim n ↔ ContinuumHypothesis`. -/
+/-- For each positive dimension, Kunen's all-dimensional construction and Davies's
+one-dimensional converse give equivalence with CH. -/
 theorem erdos1127Dim_iff_CH {n : ℕ} (hn : 1 ≤ n) : Erdos1127Dim n ↔ ContinuumHypothesis :=
   ⟨erdos1127Dim_imp_CH hn, CH_imp_erdos1127Dim hn⟩
 
-/-- Classical Erdős–Kakutani (1943) case `n = 1`. -/
+/-- The distinct-distance coloring equivalence with CH on the line. The forward implication
+is Davies's Theorem 2. Under CH, Erdős and Kakutani's rationally independent partition of the
+nonzero reals gives a distinct-distance partition after adding zero as a singleton. The
+sufficiency proof here specializes the all-dimensional construction. -/
 theorem erdos1127_dim1_iff_CH : Erdos1127Dim 1 ↔ ContinuumHypothesis :=
   erdos1127Dim_iff_CH le_rfl
 
-/-- Classical Davies (1972) case `n = 2`. -/
+/-- The planar equivalence with CH. Davies proved sufficiency in Theorem 1 and necessity
+already on the line in Theorem 2. -/
 theorem erdos1127_dim2_iff_CH : Erdos1127Dim 2 ↔ ContinuumHypothesis :=
   erdos1127Dim_iff_CH (by omega)
 
-/-- **Full Kunen (1987) / Davies (1972) / Erdős–Kakutani (1943) Equivalence**:
-`Erdos1127Statement ↔ ContinuumHypothesis`. -/
+/-- The distinct-distance coloring statement for all positive dimensions is equivalent to CH.
+Kunen (1987) proved sufficiency in all dimensions. Davies (1972, Theorem 2) proved necessity
+already on the line. -/
 theorem erdos1127_iff_CH : Erdos1127Statement ↔ ContinuumHypothesis :=
   ⟨fun h => erdos1127Dim_one_imp_CH (h 1 le_rfl), fun hCH _ hn => CH_imp_erdos1127Dim hn hCH⟩
 
