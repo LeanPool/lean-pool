@@ -68,6 +68,10 @@ def selectionLambdaMax (d : SelectionData n) : ℝ := min (d.C₁ * selectiont�
     (selectionThetaMax d * selectiont₀ d ^ d.μ / (4 * selectionExtensionC n d.μ)))
 /-- Quantitative inequalities making a schedule admissible for the input data. -/
 def selectionAdmissible (d : SelectionData n) : ℝ := selectionLambdaMax d ^ 2 / (2 * n * d.C₁)
+/-- The schedule with the selection constants of `d` and free `s₀`, `ε₀`. -/
+def selectionSchedGen (d : SelectionData n) (s₀ ε₀ : ℝ) : SelectionSchedule n :=
+  ⟨d.μ, d.τ, selectionGamma d, d.strip, selectionT₀ d, selectiont₀ d, s₀, ε₀⟩
+
 /-- Admissible choices of the initial parameters for the selection iteration. -/
 def admParams (d : SelectionData n) (ε : ℝ) : SelectionSchedule n :=
   let s₀ := selectionLambdaMax d / (n * d.C₁)

@@ -23,15 +23,6 @@ namespace KAM.Planetary
 open KAM KAM.Kepler
 variable {n : ℕ}
 
-/-- The schedule with the selection constants of `d` and free `s₀`, `ε₀`. -/
-def selectionSchedGen (d : SelectionData n) (s₀ ε₀ : ℝ) : SelectionSchedule n :=
-  ⟨d.μ, d.τ, selectionGamma d, d.strip, selectionT₀ d, selectiont₀ d, s₀, ε₀⟩
-
-/-- Standing facts of the iteration: the budget context and the `γ` of the data. -/
-structure IterCtx (d : SelectionData n) (a : SelectionSchedule n) : Prop where
-  budget : WeakBudgetCtx d a
-  hγ : a.γ = selectionGamma d
-
 section Stage
 variable {d : SelectionData n} {a : SelectionSchedule n} (c : WeakBudgetCtx d a)
 include c

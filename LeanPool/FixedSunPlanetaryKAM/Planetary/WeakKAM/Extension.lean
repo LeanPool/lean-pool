@@ -116,36 +116,50 @@ theorem selectiont_le_one {a : SelectionSchedule n} (ht : 0 < a.t₀) (ht1 : a.t
         mul_le_mul_of_nonneg_left this ht.le
     _ ≤ 1 := by linarith
 
-theorem finite_extension (d : SelectionData n) (a : SelectionSchedule n)
+/-- The smooth cutoff, support, and derivative bounds for one stage. -/
+abbrev SelectionCutoffAt (d : SelectionData n) (a : SelectionSchedule n) (c : SelectionChain n)
+    (j : ℕ) (χ : SelectionR n → ℝ) : Prop :=
+  ContDiff ℝ d.μ χ ∧
+    (∀ y, 0 ≤ χ y ∧ χ y ≤ 1) ∧ (∀ y ∈ c.K j, χ y = 1) ∧
+    tsupport χ ⊆ {y | Metric.infDist y (c.K j) ≤ selectiont a j / 2} ∧
+    ∀ k ≤ d.μ, ∀ y, ∀ a' : Fin k → SelectionR n, (∀ i, ‖a' i‖ ≤ 1) →
+      |iteratedFDeriv ℝ k χ y a'| ≤ selectionCutoffC n d.μ k * (4 / selectiont a j) ^ k
+
+theorem selection_cutoff_at (d : SelectionData n) (a : SelectionSchedule n)
+    (c : SelectionChain n) (j : ℕ) (hK : IsCompact (c.K j)) (hne : (c.K j).Nonempty)
+    (ht : 0 < a.t₀) (ht1 : a.t₀ ≤ 1) (hτ : 0 ≤ a.τ) :
+    ∃ χ : SelectionR n → ℝ, SelectionCutoffAt d a c j χ :=
+  smooth_cutoff (μ := d.μ) d.n_pos d.μ_pos (c.K j) hK hne (selectiont_pos ht j)
+    (selectiont_le_one ht ht1 hτ j)
+
+/-- One cutoff sequence with the specified estimates on every stage in the prefix. -/
+theorem selection_coherent_cutoffs (d : SelectionData n) (a : SelectionSchedule n)
     (c : SelectionChain n) (ν : ℕ) (hc : SelectionExtensionChain d a c ν)
-    (hμ : a.μ = d.μ) (ht : 0 < a.t₀) (ht1 : a.t₀ ≤ 1)
-    (htθ : a.t₀ ≤ d.ϑ / Real.sqrt n) (hτ : 0 ≤ a.τ) :
-    ∃ χ : ℕ → SelectionR n → ℝ, ∃ w : SelectionR n → SelectionR n,
-      (∀ j < ν, ContDiff ℝ d.μ (χ j) ∧
-        (∀ y, 0 ≤ χ j y ∧ χ j y ≤ 1) ∧ (∀ y ∈ c.K j, χ j y = 1) ∧
-        tsupport (χ j) ⊆ {y | Metric.infDist y (c.K j) ≤ selectiont a j / 2}) ∧
-      w = selectionExtendedFrequency d c χ ν ∧
-      ContDiffOn ℝ d.μ w {y | selectionReal y ∈ actionNbhd d.K (2 * d.ϑ)} ∧
-      (∀ b ∈ c.K ν, w b = selectionRe (selectionFrequency d c ν (selectionReal b))) ∧
-      (ν = 0 → w = frequencyMap d.h) ∧
-      ∀ j ≤ d.μ, ∀ y ∈ selectionThick d.K d.ϑ,
-        selectionDGVector j (w - frequencyMap d.h) y ≤ selectionExtensionC n d.μ *
-          ∑ i ∈ Finset.range ν, selectionell a i / selectiont a i ^ d.μ := by
-  -- `hμ`, `htθ` are not needed: the cutoffs are globally smooth, so supports need no room in `V`.
-  have _ := And.intro hμ htθ
-  have hcut : ∀ j, ∃ χ : SelectionR n → ℝ, j < ν → (ContDiff ℝ d.μ χ ∧
-      (∀ y, 0 ≤ χ y ∧ χ y ≤ 1) ∧ (∀ y ∈ c.K j, χ y = 1) ∧
-      tsupport χ ⊆ {y | Metric.infDist y (c.K j) ≤ selectiont a j / 2} ∧
-      ∀ k ≤ d.μ, ∀ y, ∀ a' : Fin k → SelectionR n, (∀ i, ‖a' i‖ ≤ 1) →
-        |iteratedFDeriv ℝ k χ y a'| ≤ selectionCutoffC n d.μ k * (4 / selectiont a j) ^ k) := by
+    (ht : 0 < a.t₀) (ht1 : a.t₀ ≤ 1) (hτ : 0 ≤ a.τ) :
+    ∃ χ : ℕ → SelectionR n → ℝ, ∀ j < ν, SelectionCutoffAt d a c j (χ j) := by
+  have hcut : ∀ j, ∃ χ : SelectionR n → ℝ, j < ν → SelectionCutoffAt d a c j χ := by
     intro j
     by_cases hj : j < ν
-    · obtain ⟨χ, h⟩ := smooth_cutoff (μ := d.μ) d.n_pos d.μ_pos (c.K j)
-        (hc.compact j hj.le) (hc.nonempty j hj.le) (selectiont_pos ht j)
-        (selectiont_le_one ht ht1 hτ j)
-      exact ⟨χ, fun _ => h⟩
+    · obtain ⟨χ, hχ⟩ := selection_cutoff_at d a c j (hc.compact j hj.le)
+        (hc.nonempty j hj.le) ht ht1 hτ
+      exact ⟨χ, fun _ => hχ⟩
     · exact ⟨0, fun h => absurd h hj⟩
   choose χ hχ using hcut
+  exact ⟨χ, hχ⟩
+
+/-- The `finite_extension` conclusions for the prefix of length `ν`, for any fixed cutoffs. -/
+theorem selection_stage_of_cutoffs (d : SelectionData n) (a : SelectionSchedule n)
+    (c : SelectionChain n) (ν : ℕ) (hc : SelectionExtensionChain d a c ν)
+    (ht : 0 < a.t₀) (ht1 : a.t₀ ≤ 1) (hτ : 0 ≤ a.τ) (χ : ℕ → SelectionR n → ℝ)
+    (hχ : ∀ j < ν, SelectionCutoffAt d a c j (χ j)) :
+    ContDiffOn ℝ d.μ (selectionExtendedFrequency d c χ ν)
+        {y | selectionReal y ∈ actionNbhd d.K (2 * d.ϑ)} ∧
+      (∀ b ∈ c.K ν, selectionExtendedFrequency d c χ ν b =
+        selectionRe (selectionFrequency d c ν (selectionReal b))) ∧
+      ∀ j ≤ d.μ, ∀ y ∈ selectionThick d.K d.ϑ,
+        selectionDGVector j (selectionExtendedFrequency d c χ ν - frequencyMap d.h) y ≤
+          selectionExtensionC n d.μ *
+            ∑ i ∈ Finset.range ν, selectionell a i / selectiont a i ^ d.μ := by
   have hφ : ∀ j < ν, ContDiff ℝ d.μ
       (fun y => χ j y • selectionIncrement (c.Δω j) y) := fun j hj =>
     selectionStage_contDiff (hc.compact j hj.le) (hc.nonempty j hj.le) (selectiont_pos ht j)
@@ -157,8 +171,7 @@ theorem finite_extension (d : SelectionData n) (a : SelectionSchedule n)
     rcases Nat.eq_zero_or_pos ν with rfl | hν
     · exact hc.initial ▸ subset_rfl
     · exact hc.initial ▸ hsub 0 hν
-  refine ⟨χ, selectionExtendedFrequency d c χ ν, fun j hj => ?_, rfl, ?_, ?_, ?_, ?_⟩
-  · exact ⟨(hχ j hj).1, (hχ j hj).2.1, (hχ j hj).2.2.1, (hχ j hj).2.2.2.1⟩
+  refine ⟨?_, ?_, ?_⟩
   · have h1 := selectionFrequencyMap_contDiffOn (p11_isOpen_actionNbhd d.K (2 * d.ϑ)) d.holo d.μ
     have h2 : ContDiff ℝ d.μ (fun y => ∑ j ∈ Finset.range ν,
         χ j y • selectionIncrement (c.Δω j) y) :=
@@ -176,10 +189,6 @@ theorem finite_extension (d : SelectionData n) (a : SelectionSchedule n)
     congr 1
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [(hχ j (Finset.mem_range.1 hj)).2.2.1 b (hsub j (Finset.mem_range.1 hj) hb), one_mul]
-  · intro h0
-    subst h0
-    funext y
-    simp [selectionExtendedFrequency]
   · intro k hk y _
     have hkμ : (k : WithTop ℕ∞) ≤ d.μ := by exact_mod_cast hk
     have hfun : (selectionExtendedFrequency d c χ ν - frequencyMap d.h) =
@@ -236,5 +245,29 @@ theorem finite_extension (d : SelectionData n) (a : SelectionSchedule n)
           selectionell a i / selectiont a i ^ d.μ := by
           rw [Finset.mul_sum]
           exact Finset.sum_congr rfl fun j _ => mul_comm _ _
+
+theorem finite_extension (d : SelectionData n) (a : SelectionSchedule n)
+    (c : SelectionChain n) (ν : ℕ) (hc : SelectionExtensionChain d a c ν)
+    (ht : 0 < a.t₀) (ht1 : a.t₀ ≤ 1) (hτ : 0 ≤ a.τ) :
+    ∃ χ : ℕ → SelectionR n → ℝ, ∃ w : SelectionR n → SelectionR n,
+      (∀ j < ν, ContDiff ℝ d.μ (χ j) ∧
+        (∀ y, 0 ≤ χ j y ∧ χ j y ≤ 1) ∧ (∀ y ∈ c.K j, χ j y = 1) ∧
+        tsupport (χ j) ⊆ {y | Metric.infDist y (c.K j) ≤ selectiont a j / 2}) ∧
+      w = selectionExtendedFrequency d c χ ν ∧
+      ContDiffOn ℝ d.μ w {y | selectionReal y ∈ actionNbhd d.K (2 * d.ϑ)} ∧
+      (∀ b ∈ c.K ν, w b = selectionRe (selectionFrequency d c ν (selectionReal b))) ∧
+      (ν = 0 → w = frequencyMap d.h) ∧
+      ∀ j ≤ d.μ, ∀ y ∈ selectionThick d.K d.ϑ,
+        selectionDGVector j (w - frequencyMap d.h) y ≤ selectionExtensionC n d.μ *
+          ∑ i ∈ Finset.range ν, selectionell a i / selectiont a i ^ d.μ := by
+  obtain ⟨χ, hχ⟩ := selection_coherent_cutoffs d a c ν hc ht ht1 hτ
+  obtain ⟨hsmooth, hagree, hbound⟩ := selection_stage_of_cutoffs d a c ν hc ht ht1 hτ χ hχ
+  refine ⟨χ, selectionExtendedFrequency d c χ ν, ?_, rfl, hsmooth, hagree, ?_, hbound⟩
+  · intro j hj
+    exact ⟨(hχ j hj).1, (hχ j hj).2.1, (hχ j hj).2.2.1, (hχ j hj).2.2.2.1⟩
+  · intro hzero
+    subst ν
+    funext y
+    simp [selectionExtendedFrequency]
 
 end KAM.Planetary
