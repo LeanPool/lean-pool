@@ -31,7 +31,7 @@ theorem p11_amt_jet_bound {m : ℕ} (hn : 1 ≤ n) {V A : Set (P11Vec n)} (hV : 
     (hw : ContDiffOn ℝ k w V) : ∃ M : ℝ, 0 ≤ M ∧ p11JetBound true k A w M := by
   have : ∀ j : ℕ, ∃ B : ℝ, 0 ≤ B ∧ (j ≤ k → ∀ y ∈ A, p11op w j y ≤ B) := fun j => by
     by_cases hj : j ≤ k
-    · obtain ⟨B, hB, h⟩ := p11op_bounded_on_compact hV hA hAV hw j hj
+    · obtain ⟨B, hB, h⟩ := p11_amt_op_bound hV hA hAV hw j hj
       exact ⟨B, hB, fun _ => h⟩
     · exact ⟨0, le_rfl, fun h => absurd h hj⟩
   choose B hB0 hB using this

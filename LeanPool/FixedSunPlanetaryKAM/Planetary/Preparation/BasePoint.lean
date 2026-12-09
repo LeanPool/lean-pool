@@ -22,7 +22,7 @@ public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsDiophantine
 `varpi J₀` and its fast and slow blocks are `(γ, τ)`-Diophantine, `τ = max (n μ) (2n)`; no
 Diophantine point is assumed. The proof cuts are local: `sel-hyp` is the verification of the
 hypotheses of `power_law` for the constant family `wt k = varpi` (the size bound is a compactness
-bound, `p11op_bounded_on_compact`, fed to `M_bound`), `sel-gam` the choice of `γ` and the measure estimate
+bound, `p11_amt_op_bound`, fed to `M_bound`), `sel-gam` the choice of `γ` and the measure estimate
 `vol (K \ H_γ) ≤ ε`, and `sel-int` the observation that the boundary of `K` is null, so the good
 set `H_γ` meets the interior.
 -/
@@ -41,7 +41,7 @@ private theorem bp_jet_bound_all {V A : Set (P11Vec n)} (hV : IsOpen V) (hA : Is
     ∃ M : ℝ, 0 ≤ M ∧ p11JetBound false k A w M := by
   have : ∀ j : ℕ, ∃ B : ℝ, 0 ≤ B ∧ (j ≤ k → ∀ y ∈ A, p11op w j y ≤ B) := fun j => by
     by_cases hj : j ≤ k
-    · obtain ⟨B, hB, h⟩ := p11op_bounded_on_compact hV hA hAV hw j hj
+    · obtain ⟨B, hB, h⟩ := p11_amt_op_bound hV hA hAV hw j hj
       exact ⟨B, hB, fun _ => h⟩
     · exact ⟨0, le_rfl, fun h => absurd h hj⟩
   choose B hB0 hB using this
