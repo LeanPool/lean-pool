@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-dimensional copulas and Sklar's theorem
+  description: Constructs copulas as probability measures with uniform coordinate
+    marginals, proves Sklar's theorem for arbitrary finite-dimensional real laws,
+    and proves uniqueness for continuous marginals and equality on marginal CDF ranges
+    in general. Establishes the equivalence with the classical normalized, grounded,
+    uniform-margin, rectangle-increasing CDF conditions without assuming continuity.
+    Includes compact quantile sampling, randomized inverse disintegration, general
+    lifting of joint laws, Lipschitz bounds, and finite atomic approximation.
+  authors:
+  - Marcus Rockel
+  - Gaëtan Serré
+  - Rémy Degenne
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60E05
+  - 60B05
+sources:
+- title: Copula — finite-dimensional copulas in Lean 4
+  id: https://github.com/Corrram/copula/tree/fe53ea2f3e6af41da8541e7d0aa2edc38ed0dcc8
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Corrram/copula
+  id: https://github.com/Corrram/copula
+  relationship: adapts
+  note: 'Source revision recorded on import: fe53ea2f3e6af41da8541e7d0aa2edc38ed0dcc8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ProbabilityTheory.Copula.exists_sklarCopula
+  - declaration: ProbabilityTheory.Copula.existsUnique_sklarCopula_of_continuous
+  - declaration: ProbabilityTheory.Copula.IsSklarCopula.cdf_eq_on_ranges
+  - declaration: ProbabilityTheory.Copula.isClassical_iff_existsUnique
+  - declaration: ProbabilityTheory.Copula.exists_lift
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

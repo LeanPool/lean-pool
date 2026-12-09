@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-colour Ramsey theory
+  description: Finite-colour graph Ramsey theory on Mathlib edge labelings, with a
+    common arrow relation and least-host numbers. Proves finite graph and infinite
+    uniform existence, binomial upper and counting lower bounds, and transitive tournament
+    bounds. Derives Schur triples as an application. Supplies colour-class induced-copy,
+    ordered and hypergraph interfaces; the colour-class and hypergraph specifications
+    retain explicit existence hypotheses.
+  authors:
+  - Brian Sanders
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C55
+  - 05D10
+sources:
+- title: Finite-colour Ramsey theory
+  id: https://github.com/Egly443/lean-ramsey
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Egly443/lean-ramsey
+  id: https://github.com/Egly443/lean-ramsey
+  relationship: adapts
+  note: 'Source revision recorded on import: ae8c9d97bae6d963a925754f8e2374f1c1b14587.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.exists_arrow
+  - declaration: SimpleGraph.lt_ramseyNumber_of_choose_lt
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -560,7 +560,7 @@ theorem sep_pair_expansion_normalized {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e)
   have h6e : ((6 ^ e : ℝ) : ℂ) ≠ 0 := by norm_num
   simp only [sepTerm, sepPairChartA, sepPairChartB, sepPairChartT, productQuadraticChart_atom,
     scaleQuadraticChartAmplitude_atom]
-  field_simp
+  field_simp [h6d, h6e]
 
 /-! ### Quantitative bounds for the separated terms -/
 
@@ -877,11 +877,8 @@ theorem sepCoeff_budget (c₀ Kψ Kρ q S : ℕ) :
   set n := d + d + d with hn
   have! hn0 : ((n : ℕ) : ℝ) ≤ 3 * (X - 1) := by rw [hn]; push_cast; linarith
   have! hsq : Real.sqrt (n : ℕ) ≤ W := by
-    have! h3W : 3 * H ≤ W := mul_le_mul_of_nonneg_right (by linarith) hH0.le
-    have! hWW : W ≤ W ^ 2 := by nlinarith only [hW3]
-    have! hWsq : (n : ℝ) ≤ W ^ 2 := by linarith
-    calc Real.sqrt (n : ℕ) ≤ Real.sqrt (W ^ 2) := Real.sqrt_le_sqrt hWsq
-      _ = W := Real.sqrt_sq (by linarith)
+    have h3W : 3 * H ≤ W := mul_le_mul_of_nonneg_right (by linarith only [hf1]) hH0.le
+    exact (Real.sqrt_le_sqrt (hn3.trans h3W)).trans (Real.sqrt_le_self_iff.mpr (Or.inr hW1))
   have! hq0 : (0 : ℝ) ≤ q := Nat.cast_nonneg q
   have! hS0 : (0 : ℝ) ≤ S := Nat.cast_nonneg S
   have! hKψ0 : (0 : ℝ) ≤ Kψ := Nat.cast_nonneg Kψ
@@ -2374,9 +2371,8 @@ theorem separatedPhase (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 0 ≤ R) :
   have! hX3 : 3 ≤ X := by simp only [X]; linarith only [hlogH, hlogδ]
   have! hX1 : 1 ≤ X := by linarith only [hlogH, hlogδ]
   have! hXD : 1 ≤ (Dw : ℝ) * X ^ Dw := by
-    have! this : (1 : ℝ) ≤ X ^ Dw := one_le_pow₀ hX1
-    have! this : (1 : ℝ) ≤ Dw := by exact_mod_cast hDw
-    nlinarith
+    have hdegree : (1 : ℝ) ≤ Dw := by exact_mod_cast hDw
+    exact one_le_mul_of_one_le_of_one_le hdegree (one_le_pow₀ hX1)
   have! hB2 : 2 ≤ B := by
     have! this : Real.exp 1 ≤ B := Real.exp_le_exp.mpr hXD
     linarith [Real.add_one_le_exp (1 : ℝ)]
@@ -3039,19 +3035,21 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
             ∑ ν, c ν * (Real.fourierChar (α ν * ya) : ℂ) *
               (Real.fourierChar (β ν * yb) : ℂ)‖ ≤ ε := by
   obtain ⟨Dp, hDp, DJp, hph⟩ := separatedPhase c₀ hc R (by linarith)
-  set LJ := DJp 1 with hLJ
-  set s0 := localKernelSupBound κ with hs0
-  set Ct := chirpTailClassConst κ with hCt
-  set Cc := chirpClassConst κ with hCc
-  set Cκ := 5 * (4 * s0 + 1) + 5 * (16 * Ct + 1) + 8 * Cc + 2 with hCκ
-  set e : ℕ := max Dp LJ with he
-  set cW : ℕ := ⌈Real.log Cκ⌉₊ + Dp + LJ + 1 with hcW
+  set! LJ := DJp 1 with hLJ
+  set! s0 := localKernelSupBound κ with hs0
+  set! Ct := chirpTailClassConst κ with hCt
+  set! Cc := chirpClassConst κ with hCc
+  set! Cκ := 5 * (4 * s0 + 1) + 5 * (16 * Ct + 1) + 8 * Cc + 2 with hCκ
+  set! e : ℕ := max Dp LJ with he
+  set! cW : ℕ := ⌈Real.log Cκ⌉₊ + Dp + LJ + 1 with hcW
   refine ⟨11 * cW + e + 1, by omega, ?_⟩
   intro d H δ ε r a₀ A hA hr w hw ζ hζm hζ hζL hζs hδ hε hε1 hsup sa sb hab hsa X
   obtain ⟨M, -, hlam, ι, hι, σ, hcard, -, a, hexp, hsumm, htot, hJ⟩ :=
     hph H δ r A hA hr ζ hζm hζ hζL hζs hδ hsup
-  set Xp := 1 + Real.log H + Real.log (max 1 δ⁻¹) with hXp
-  have! hH1 : 1 ≤ H := by linarith [hA.lower, Real.add_one_le_exp (2 : ℝ)]
+  clear hph
+  set! Xp := 1 + Real.log H + Real.log (max 1 δ⁻¹) with hXp
+  have! hH1 : 1 ≤ H :=
+    (by linarith only [Real.add_one_le_exp (2 : ℝ)] : 1 ≤ Real.exp 2).trans hA.lower
   have! hlogH : 2 ≤ Real.log H := by
     rw [← Real.log_exp 2]; exact Real.log_le_log (Real.exp_pos 2) hA.lower
   have! hlogδ : 0 ≤ Real.log (max 1 δ⁻¹) := Real.log_nonneg (le_max_left _ _)
@@ -3102,12 +3100,13 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   have! hCc1 : 1 ≤ Cc := chirpClassConst_pos κ
   have! hA0 : 0 ≤ ∑' p, ‖a p‖ := tsum_nonneg fun _ => norm_nonneg _
   have! htotE : (∑' p, ‖a p‖) ≤ E1 := hE1' _ htot
-  have! hΛ1 : 1 + |Λ| ≤ 2 * E1 := by linarith
+  have! hΛ1 : 1 + |Λ| ≤ 2 * E1 := by linarith only [hΛE, hE11]
   set! Y₁ := 4 * s0 * EJ / ε + 1 with hY₁
   set! Y₂ := 2 * (∑' p, ‖a p‖) * (Ct * (1 + |Λ|) ^ 3) / ε + 1 with hY₂
   have! hY₁1 : 1 ≤ Y₁ := by
-    have! this : 0 ≤ 4 * s0 * EJ / ε := by positivity
-    linarith
+    rw [hY₁, add_comm]
+    exact le_add_of_nonneg_right (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hs00)
+      (zero_le_one.trans hEJ1)) hε.le)
   have! hY₂1 : 1 ≤ Y₂ := by
     have! this : 0 ≤ 2 * (∑' p, ‖a p‖) * (Ct * (1 + |Λ|) ^ 3) / ε := by positivity
     linarith only [this]
@@ -3142,7 +3141,7 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
       have! hle := Nat.le_ceil (Real.log Cκ)
       have! this : (1 : ℝ) ≤ X ^ e := one_le_pow₀ hX1
       have! h0 : (0 : ℝ) ≤ ⌈Real.log Cκ⌉₊ := Nat.cast_nonneg _
-      nlinarith only [hle, this]
+      exact hle.trans (le_mul_of_one_le_right h0 this)
     have! h2 : (Dp : ℝ) * X ^ Dp ≤ Dp * X ^ e :=
       mul_le_mul_of_nonneg_left (hXe Dp (le_max_left _ _)) (Nat.cast_nonneg _)
     have! h3 : (LJ : ℝ) * X ^ LJ ≤ LJ * X ^ e :=
@@ -3154,10 +3153,13 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   have! hdX : (d : ℝ) ≤ X := by have := hA.dimension; simp only [X]; linarith
   have! hιW : (Fintype.card ι : ℝ) ≤ W := (hE1' _ hcard).trans (by
     rw [hW]
-    have! h1 : E1 ≤ Cκ * E1 := le_mul_of_one_le_left (by linarith) (by linarith)
-    have! h2 : Cκ * E1 ≤ Cκ * E1 * EJ := le_mul_of_one_le_right (by positivity) hEJ1
-    have! h3 : Cκ * E1 * EJ ≤ Cκ * E1 * EJ * ε⁻¹ := le_mul_of_one_le_right (by positivity) hε'
-    linarith)
+    have hCκ1 : 1 ≤ Cκ := one_le_two.trans hCκ2
+    have hCκ0 : 0 ≤ Cκ := zero_le_one.trans hCκ1
+    have hE10 : 0 ≤ E1 := zero_le_one.trans hE11
+    have hEJ0 : 0 ≤ EJ := zero_le_one.trans hEJ1
+    exact (le_mul_of_one_le_left hE10 hCκ1).trans
+      ((le_mul_of_one_le_right (mul_nonneg hCκ0 hE10) hEJ1).trans
+        (le_mul_of_one_le_right (mul_nonneg (mul_nonneg hCκ0 hE10) hEJ0) hε')))
   have! hK₁W : (2 * (2 : ℝ) ^ K₁ + 1) ≤ W := by
     rw [hW]; exact approx_budget_K₁ hs00 hEJ1 hε hε' hE11 (by rw [hCκ]; linarith) hK₁'
   have! hK₂W : (2 * (2 : ℝ) ^ K₂ + 1) ≤ W ^ 4 := by

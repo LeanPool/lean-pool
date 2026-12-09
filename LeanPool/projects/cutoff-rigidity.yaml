@@ -43,6 +43,11 @@ summary: >-
   the norm of the coordinate metric controls coordinate L² norms and gradients.
   Every element of the Friedrichs form domain admits smooth core
   approximations whose coordinate gradients converge in this chart L² space.
+  The limit is a weak gradient in the chart, as witnessed by integration by
+  parts against each smooth test supported compactly in the chart target.
+  The same gradient represents the closed-form energy pairing in coordinates,
+  transferring the weak elliptic equation to every preferred chart. A compact
+  restriction estimate gives local Lebesgue square integrability of the gradient.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -101,6 +106,9 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
 - CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
 - CutoffRigidity.Riemann.Diff.exists_gradient_limit
+- CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+- CutoffRigidity.Riemann.Diff.chart_weak_equation
+- CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -308,6 +316,33 @@ main_results:
   source_ref: >-
     exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean at the pinned
     revision, using Lean Pool's completion model of the Friedrichs form.
+- declaration: CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+  informal: >-
+    Every element of the closed Friedrichs form domain has a weighted chart
+    L² gradient. For each smooth compactly supported chart test and every
+    direction, the integral of the pullback against the directional derivative
+    is the negative integral of the gradient component against the test.
+  source_ref: >-
+    Combines exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean with
+    weak_gradient_identity_of_limit in CutoffRigidity/Riemann/DiffChart4.lean
+    at the pinned revision.
+- declaration: CutoffRigidity.Riemann.Diff.chart_weak_equation
+  informal: >-
+    The weak elliptic equation of the closed Friedrichs form becomes a
+    divergence-form equation on each preferred chart. Its principal coefficient
+    is the density-weighted inverse metric, and its coordinate gradient also
+    satisfies the weak integration-by-parts identity.
+  source_ref: >-
+    chart_weak_equation and Q_chart_weak in CutoffRigidity/Riemann/DiffChart5.lean
+    at the pinned revision, and energy_pairing_of_limit in DiffChart3.lean.
+- declaration: CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
+  informal: >-
+    A function in Lᵖ for the chart energy measure remains in Lebesgue Lᵖ on
+    any compact subset of the chart target. This applies to a weak gradient
+    in the weighted chart L² space.
+  source_ref: >-
+    Generalizes memLp_restrict_of_nu in CutoffRigidity/Riemann/DiffChart5.lean
+    at the pinned revision from exponent two to arbitrary exponent.
 tags:
 - curvature
 - spectral-gap

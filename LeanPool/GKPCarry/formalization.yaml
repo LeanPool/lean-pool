@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Density-One GKP Divisibility and Its Carry-Language Characterization
+  description: Proves that the exponents k satisfying the Graham--Knuth--Patashnik
+    divisibility condition have natural density one. The proof gives an exact all-depth
+    modular sieve, quantitative bounds for possible failures in initial intervals,
+    and a density-zero limit for the failure proportion. It also develops the Kummer
+    digit-sum bridge, the binary-popcount reduction, and a verified ternary carry
+    automaton. The universal GKP conjecture remains open because the possible density-zero
+    failure set may be nonempty.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A63
+  - 11B65
+  - 68Q45
+sources:
+- title: 'Concrete Mathematics: A Foundation for Computer Science, Second Edition'
+  id: https://cs.stanford.edu/~knuth/gkp.html
+  relationship: formalizes
+  authors:
+  - Ronald L. Graham
+  - Donald E. Knuth
+  - Oren Patashnik
+related_formalizations:
+- name: lyfar/gkp-carry-lean
+  id: https://github.com/lyfar/gkp-carry-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GKPCarry.tendsto_gkpSuccessProportion_one
+  - declaration: GKPCarry.card_gkpFailureExponentsBelow_le
+  - declaration: GKPCarry.gkp_exact_modular_sieve
+  - declaration: GKPCarry.gkpConjecture_iff_badCarryLanguageExclusion
+  - declaration: GKPCarry.nine_dvd_centralBinom_iff_two_le_ternaryDoubleCarryCount
+  - declaration: GKPCarry.badCarryLanguage_true_iff_shape
+  - declaration: GKPCarry.card_badCarryWords
+  - declaration: GKPCarry.nine_dvd_centralBinom_four_pow_in_finite_range
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

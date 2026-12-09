@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-N Kuramoto Synchronization
+  description: 'Formalizes the finite-N Kuramoto model of coupled phase oscillators:
+    the order parameter and its unit bound, the potential/force gradient identities,
+    smoothness and local Lipschitz continuity of the vector field with ODE existence
+    and uniqueness, Lyapunov descent along trajectories, pairwise and semicircle contraction
+    estimates, Hebbian phase/weight dynamics, and full convergence to synchrony under
+    all-to-all coupling from initial phases in an open semicircle.'
+  authors:
+  - Ben Cassie
+  license: MIT
+classification:
+  msc2020:
+  - 34D06
+sources:
+- title: 'Finite-N Kuramoto synchronization: order-parameter bounds and Lyapunov descent'
+  id: https://github.com/velvetmonkey/kuramoto-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: velvetmonkey/kuramoto-lean
+  id: https://github.com/velvetmonkey/kuramoto-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: kuramotoR_norm_le_one
+  - declaration: weighted_lyapunov_descent
+  - declaration: allToAll_convergence_to_synchrony
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

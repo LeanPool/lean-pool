@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Vizing's theorem and equitable edge colourings
+  description: Proves the maximum-degree-plus-one edge-colouring bound for finite
+    simple graphs by fans and Kempe exchanges. A separate component-swapping argument
+    equitably rebalances any finite proper edge colouring on its original palette.
+    Together they give equitable proper edge colourings on any palette of at least
+    maximum degree plus one colours, with every class bounded by the ceiling of the
+    average class size. Extracted from the published Paper IV formalization; these
+    are classical colouring results, not a claim to new mathematics or to the paper's
+    clique-partition bound.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+sources:
+- title: Vizing and equitable edge-colouring modules in the published Paper IV freeze
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: jtraverso/erdos-81-chordal-clique-partitions
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  relationship: adapts
+  note: 'Source revision recorded on import: ff2019f56a50cf300a6531c9f8d4a8fb1a541e3d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.Vizing.exists_equitable_edge_colouring
+  - declaration: LeanPool.Vizing.lineGraph_colorable
+  - declaration: SimpleGraph.lineGraph_chromaticNumber_le_maxDegree_succ
+  - declaration: LeanPool.Vizing.Equitable.exists_equitable_colouring
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

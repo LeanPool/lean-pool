@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Independent domination in graphs with bounded maximum degree
+  description: Proves the even and odd maximum-degree forms of Cho, Kim, Kim and Oum's
+    bound on the independent domination number of a finite simple graph with positive
+    minimum degree. The proof uses edge reductions that lift independent dominating
+    sets and a neighborhood-deletion argument that counts newly isolated vertices.
+  authors:
+  - Eonwoo Yoo
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C69
+sources:
+- title: Independent domination of graphs with bounded maximum degree
+  id: https://doi.org/10.1016/j.jctb.2022.10.004
+  relationship: formalizes
+  authors:
+  - Eun-Kyung Cho
+  - Jinha Kim
+  - Minki Kim
+  - Sang-il Oum
+related_formalizations:
+- name: yooeonwoo/independent-domination-ckko-lean
+  id: https://github.com/yooeonwoo/independent-domination-ckko-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 1a5f1d5928a86473b16ddc08cf84f3cd13dc30d1.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: IndependentDominationCKKO.independentDominationEven
+  - declaration: IndependentDominationCKKO.independentDominationOdd
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

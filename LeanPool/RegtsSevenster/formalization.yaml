@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A proof of the Regts–Sevenster conjecture, formalized
+  description: A Lean 4 proof of the Regts–Sevenster conjecture. A complex-valued
+    graph parameter, normalized at the empty graph and invariant under isomorphism,
+    has exponentially bounded edge-connection rank if and only if it is a mixed partition
+    function. For a natural rank base R, a representing model can be chosen with k
+    even and 2ℓ odd colours satisfying k + 2ℓ ≤ R. The development also proves the
+    even connection-rank growth limit, minimum total colour dimension, minimal parity
+    formulas and prescribed-dimension criterion. Schrijver's factorial argument supplies
+    nilpotent-trace vanishing; semisimplicity and Deligne's fibre-functor theorem
+    give the model; a polynomial commutant estimate gives the sharp colour budget.
+    Deligne's theorem and the required symmetric-group character theory are proved
+    within the development. The appendix's trace-zeta results give rationality and
+    degree bounds, with an independent proof of nilpotent-trace vanishing. The theorems
+    of record use only propext, Classical.choice and Quot.sound, checked by pinned
+    audits.
+  authors:
+  - William Whistler
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C50
+  - 18M20
+sources:
+- title: A proof of the Regts–Sevenster conjecture, formalized
+  id: https://github.com/willwhistler/regts-sevenster
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: willwhistler/regts-sevenster
+  id: https://github.com/willwhistler/regts-sevenster
+  relationship: adapts
+  note: 'Source revision recorded on import: bb0a60543d48afac3f36938104b5c85c7c0396c7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RS.regts_sevenster_characterisation
+  - declaration: RS.regts_sevenster_total
+  - declaration: RS.deligne_theorem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

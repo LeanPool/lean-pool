@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Osterwalder-Schrader Axioms for the Gaussian Free Field
+  description: Formalizes Osterwalder-Schrader axioms for the massive Gaussian free
+    field using Minlos, covariance, and reflection-positivity infrastructure.
+  authors:
+  - Michael R. Douglas
+  - Sarah Hoback
+  - Anna Mei
+  - Ron Nissim
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81T08
+  - 60G15
+  - 46G12
+sources:
+- title: Osterwalder-Schrader Axioms for the Gaussian Free Field
+  id: https://github.com/mrdouglasny/OSforGFF
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: mrdouglasny/OSforGFF
+  id: https://github.com/mrdouglasny/OSforGFF
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OSforGFF.gaussianFreeField_satisfies_all_OS_axioms
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

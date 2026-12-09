@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nash-Williams–Tutte tree packing and arboricity
+  description: A finite simple graph on a nonempty vertex type has k edge-disjoint
+    spanning trees exactly when every partition into m nonempty parts has at least
+    k(m − 1) crossing edges. The development also proves the Nash-Williams characterization
+    of covering the edges by k forests, and that every finite nonempty 2k-edge-connected
+    simple graph has k edge-disjoint spanning trees. It preserves the general forest
+    exchange lemma and supporting reachability and edge-counting infrastructure, using
+    Mathlib's graph definitions.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C05
+  - 05C70
+  - 05C40
+sources:
+- title: Edge-disjoint spanning trees of finite graphs
+  id: https://doi.org/10.1112/jlms/s1-36.1.445
+  relationship: formalizes
+related_formalizations:
+- name: jtraverso/nash-williams-trees
+  id: https://github.com/jtraverso/nash-williams-trees
+  relationship: adapts
+  note: 'Source revision recorded on import: 101e48847a929dd8102521f57723e2137989ce2e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NashWilliamsTutte.tree_packing
+  - declaration: NashWilliamsTutte.arboricity
+  - declaration: NashWilliamsTutte.exists_trees_of_isEdgeConnected
+  - declaration: NashWilliamsTutte.exists_forests_core
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

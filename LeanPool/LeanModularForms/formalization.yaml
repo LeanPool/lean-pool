@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Modular forms and the generalized residue theorem
+  description: Formalizes the Hungerbühler-Wasem generalized residue theorem for Cauchy
+    principal value integrals through poles and applies it to the valence formula
+    for modular forms on the modular group.
+  authors:
+  - Chris Birkbeck
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11F11
+  - 30E20
+sources:
+- title: Modular forms and the generalized residue theorem
+  id: https://doi.org/10.1155/2019/6130464
+  relationship: formalizes
+related_formalizations:
+- name: CBirkbeck/LeanModularForms
+  id: https://github.com/CBirkbeck/LeanModularForms
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: generalizedResidueTheorem
+  - declaration: valence_formula_textbook_orbit_finsum
+  - declaration: generalizedResidueTheorem_simplePoles
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

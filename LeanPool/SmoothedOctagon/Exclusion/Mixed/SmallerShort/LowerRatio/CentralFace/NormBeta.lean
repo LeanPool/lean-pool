@@ -189,11 +189,26 @@ theorem lrcPphis_pos {t s : ℝ} (ht0 : 0 ≤ t) (_ht1 : t ≤ (9 / 25 : ℝ)) (
   have q65 := mul_le_mul_of_nonneg_left hs1 (by positivity : (0 : ℝ) ≤ t ^ 10 * s)
   have q66 := (by positivity : (0 : ℝ) ≤ t ^ 11)
   have q67 := mul_le_mul_of_nonneg_left hs1 (by positivity : (0 : ℝ) ≤ t ^ 11)
-  ring_nf at *
-  linarith
+  linarith only [q0, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17,
+    q18, q19, q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
+    q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50, q51, q52, q53, q54, q55,
+    q56, q57, q58, q59, q60, q61, q62, q63, q64, q65, q66, q67]
 
 theorem lrcPphix_eq (x a : ℝ) : lrcPphix x a = lrcPphis (x - 41 / 25) (a - 1) := by
   unfold lrcPphix lrcPphis
+  ring
+
+theorem lrc_H_sep {x a b : ℝ} (hx : 0 < x) (ha : 0 < a) (hab : 0 < a + b) :
+    lrcR2u x a b + (lrcT x a b - 2) * lrcwu x a b =
+      (a ^ 2 - 4 * a * x + 5 * x ^ 2 + 2 * x) * (a + b) / (a * lrcK x a) +
+        (2 * x - a) * ((1 + x) ^ 3 - 2 * lroD0 x a) / (a * lrcK x a) +
+          lroD0 x a * (lroD0 x a - (1 + x) ^ 3) / (a * lrcK x a * (a + b)) := by
+  have hK : lrcK x a ≠ 0 := by unfold lrcK; positivity
+  have hD : ssDg x b a = lroD0 x a - 2 * (x - a) * (a + b) := by unfold ssDg lroD0; ring
+  simp only [lrcR2u, lrcwu, lrcT, lrcd, lrcL, hD]
+  have : a + b ≠ 0 := hab.ne'
+  unfold lrcK at hK ⊢
+  field_simp
   ring
 
 theorem lrcPphi_id {x a : ℝ} (hx : 41 / 25 ≤ x) (ha : 1 ≤ a) :
@@ -205,7 +220,9 @@ theorem lrcPphi_id {x a : ℝ} (hx : 41 / 25 ≤ x) (ha : 1 ≤ a) :
   have hS : 1 + x ≠ 0 := by linarith
   have hx2' : x + 2 ≠ 0 := by linarith
   have hKn : x * (x + 2) + a ^ 2 ≠ 0 := by positivity
-  simp only [lrcGu, lrcR2u, lrcwu, lrcd, lrcL, lrcv, lrcE, ssDg, lrcK, lrcT, lrcPphix]
+  have hsum : 0 < a + (x + (a - 1) / 2) := by linarith
+  rw [lrc_H_sep hx0 ha0 hsum]
+  simp only [lrcGu, lrcv, lrcE, lrcK, lroD0, lrcPphix]
   rw [show a + (x + (a - 1) / 2) = (2 * x + 3 * a - 1) / 2 by ring]
   have hB : 2 * x + 3 * a - 1 ≠ 0 := by linarith
   generalize hBq : 2 * x + 3 * a - 1 = Bq at hB ⊢
@@ -331,8 +348,9 @@ theorem lrcPu0s_pos {t s : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ (9 / 25 : ℝ)) (hs
   have q53 := (by positivity : (0 : ℝ) ≤ t ^ 10)
   have q54 := mul_le_mul_of_nonneg_left hs1 (by positivity : (0 : ℝ) ≤ t ^ 10)
   have q55 := (by positivity : (0 : ℝ) ≤ t ^ 11)
-  ring_nf at *
-  linarith
+  linarith only [q0, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17,
+    q18, q19, q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
+    q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50, q51, q52, q53, q54, q55]
 
 theorem lrcPu0x_eq (x a : ℝ) : lrcPu0x x a = lrcPu0s (x - 41 / 25) ((1013 * x + 676) / 2340
   - a) := by
@@ -473,8 +491,9 @@ theorem lrcPu1s_pos {t s : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ (9 / 25 : ℝ)) (hs
   have q53 := (by positivity : (0 : ℝ) ≤ t ^ 10)
   have q54 := mul_le_mul_of_nonneg_left hs1 (by positivity : (0 : ℝ) ≤ t ^ 10)
   have q55 := (by positivity : (0 : ℝ) ≤ t ^ 11)
-  ring_nf at *
-  linarith
+  linarith only [q0, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17,
+    q18, q19, q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
+    q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50, q51, q52, q53, q54, q55]
 
 theorem lrcPu1x_eq (x a : ℝ) : lrcPu1x x a = lrcPu1s (x - 41 / 25) ((1013 * x + 676) / 2340
   - a) := by
@@ -555,8 +574,8 @@ theorem lrcPb0s_pos {t s : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ (9 / 25 : ℝ)) (hs
   have q31 := mul_le_mul_of_nonneg_left ht1 (by positivity : (0 : ℝ) ≤ t ^ 5)
   have q32 := mul_le_mul_of_nonneg_left ht1 (by positivity : (0 : ℝ) ≤ t ^ 5 * s)
   have q33 := mul_le_mul_of_nonneg_left hs1 (by positivity : (0 : ℝ) ≤ t ^ 6)
-  ring_nf at *
-  linarith
+  linarith only [q0, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17,
+    q18, q19, q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33]
 
 theorem lrcPb0x_eq (x a : ℝ) : lrcPb0x x a = lrcPb0s (x - 41 / 25) (a - 1) := by
   unfold lrcPb0x lrcPb0s
@@ -720,19 +739,6 @@ theorem lrc_dom {x a b : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1 ≤ 
 
 /-! ### `Ψ ≤ 0` and the norm steps -/
 
-theorem lrc_H_sep {x a b : ℝ} (hx : 0 < x) (ha : 0 < a) (hab : 0 < a + b) :
-    lrcR2u x a b + (lrcT x a b - 2) * lrcwu x a b =
-      (a ^ 2 - 4 * a * x + 5 * x ^ 2 + 2 * x) * (a + b) / (a * lrcK x a) +
-        (2 * x - a) * ((1 + x) ^ 3 - 2 * lroD0 x a) / (a * lrcK x a) +
-          lroD0 x a * (lroD0 x a - (1 + x) ^ 3) / (a * lrcK x a * (a + b)) := by
-  have hK : lrcK x a ≠ 0 := by unfold lrcK; positivity
-  have hD : ssDg x b a = lroD0 x a - 2 * (x - a) * (a + b) := by unfold ssDg lroD0; ring
-  simp only [lrcR2u, lrcwu, lrcT, lrcd, lrcL, hD]
-  have : a + b ≠ 0 := hab.ne'
-  unfold lrcK at hK ⊢
-  field_simp
-  ring
-
 theorem lrc_Psi_neg {x a b : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1 ≤ a) (ha2 : a ≤ 7 / 6)
     (hb0 : x + (a - 1) / 2 ≤ b) :
     lrcGu x (3 / 4) - 7 / 96 * (lrcR2u x a b + (lrcT x a b - 2) * lrcwu x a b) ≤ 0 := by
@@ -760,8 +766,8 @@ theorem lrc_Psi_neg {x a b : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1 
       rw [div_le_div_iff₀ (mul_pos hk hB0) (mul_pos hk hB)]
       have : a * lrcK x a * (a + (x + (a - 1) / 2)) ≤ a * lrcK x a * (a + b) :=
         mul_le_mul_of_nonneg_left (by linarith) hk.le
-      nlinarith [mul_le_mul_of_nonpos_left this hn]
-    linarith
+      exact mul_le_mul_of_nonpos_left this hn
+    linarith only [h1, h2]
   have hid := lrcPphi_id hx ha1
   have hP := lrcPphis_pos (t := x - 41 / 25) (s := a - 1) (by linarith) (by linarith)
     (by linarith) (by linarith)
@@ -769,9 +775,8 @@ theorem lrc_Psi_neg {x a b : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1 
   have hden : 0 < a * x ^ 2 * (2 * x + 3 * a - 1) * (x + 2) ^ 2 * (x * (x + 2) + a ^ 2) ^ 2 := by
     have : 0 < 2 * x + 3 * a - 1 := by linarith
     positivity
-  have : 0 ≤ lrcPphix x a / (a * x ^ 2 * (2 * x + 3 * a - 1) * (x + 2) ^ 2 *
-      (x * (x + 2) + a ^ 2) ^ 2) := div_nonneg hP hden.le
-  linarith
+  have hquotient := div_nonneg hP hden.le
+  linarith only [hmono, hid, hquotient]
 
 theorem lrc_wu_nonpos {x a b : ℝ} (hx : 0 < x) (h0 : 0 < ssDg x b a) (h1 : ssDg x b a < (1
   + x) ^ 3) :
@@ -801,24 +806,28 @@ theorem lrc_Fu_nonpos {x a b u : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 
     mul_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
   have hw := lrc_wu_nonpos hx0 hD0 hD1
   have hT2 := lrc_T_ge ha0 (by linarith) hT
-  have : 0 ≤ (lrcT x a b - 2) * -lrcwu x a b := mul_nonneg (by linarith) (by linarith)
-  constructor <;> nlinarith
+  have hproduct := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hT2) hw
+  constructor
+  · linarith only [hP, hG, hG0, hproduct]
+  · linarith only [hP, hG, hG0]
 
 theorem lrc_F1_ustep {x a b u1 u2 : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1 ≤ a)
     (ha2 : a ≤ 7 / 6) (hb0 : x + (a - 1) / 2 ≤ b) (hb1 : b ≤ x + 10 / 13 * (a - 1))
     (h1 : 3 / 4 ≤ u1) (h12 : u1 ≤ u2) : lrcF1 x a b u2 ≤ lrcF1 x a b u1 := by
   have hq := lrc_F1_uquad x a b u2 u1
   have hF := (lrc_Fu_nonpos hx hx2 ha1 ha2 hb0 hb1 h1).2
-  have : 0 ≤ (u2 - u1) ^ 2 * (1 + x) ^ 6 / (16 * (x * (x + 2)) ^ 2) := by positivity
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ u2 - u1) hF]
+  have hquad : 0 ≤ (u2 - u1) ^ 2 * (1 + x) ^ 6 / (16 * (x * (x + 2)) ^ 2) := by positivity
+  have hlinear := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr h12) hF
+  linarith only [hq, hquad, hlinear]
 
 theorem lrc_F0_ustep {x a b u1 u2 : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1 ≤ a)
     (ha2 : a ≤ 7 / 6) (hb0 : x + (a - 1) / 2 ≤ b) (hb1 : b ≤ x + 10 / 13 * (a - 1))
     (h1 : 3 / 4 ≤ u1) (h12 : u1 ≤ u2) : lrcF0 x a b u2 ≤ lrcF0 x a b u1 := by
   have hq := lrc_F0_uquad x a b u2 u1
   have hF := (lrc_Fu_nonpos hx hx2 ha1 ha2 hb0 hb1 h1).1
-  have : 0 ≤ (u2 - u1) ^ 2 * (1 + x) ^ 6 / (16 * (x * (x + 2)) ^ 2) := by positivity
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ u2 - u1) hF]
+  have hquad : 0 ≤ (u2 - u1) ^ 2 * (1 + x) ^ 6 / (16 * (x * (x + 2)) ^ 2) := by positivity
+  have hlinear := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr h12) hF
+  linarith only [hq, hquad, hlinear]
 
 /-! ### `(F₀)_u ≥ -1/5` -/
 
@@ -846,10 +855,23 @@ theorem lrc_F0u_ge {x a b u : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
       7 / 12 * (x - a) ^ 2 / lrcK x a ^ 2 * (s - (x + (a - 1) / 2)) *
         (x + 10 / 13 * (a - 1) - s) * (x + 10 / 13 * (a - 1) - (x + (a - 1) / 2)) := by
     intro s
-    simp only [lrcR2u, lrcwu, lrcd, ssDg]
+    have affine (s : ℝ) : lrcd x a s =
+        (a ^ 2 + 1 + 2 * x) / lrcK x a + lrcdb x a * s := by
+      unfold lrcd lrcdb ssDg
+      field_simp [hK]
+      ring
+    have curvature : 7 / 12 * (x - a) ^ 2 / lrcK x a ^ 2 = 7 / 48 * lrcdb x a ^ 2 := by
+      unfold lrcdb
+      field_simp [hK]
+      ring
+    rw [curvature]
+    generalize x + (a - 1) / 2 = left
+    generalize x + 10 / 13 * (a - 1) = right
+    simp only [lrcR2u, lrcwu, affine, add_div]
     generalize lrcGu x (19 / 25) = G
     generalize lrcL x a = L
-    field_simp
+    generalize (a ^ 2 + 1 + 2 * x) / lrcK x a = offset
+    generalize lrcdb x a = slope
     ring
   have hm := lr_conc3 (f := fun s => lrcGu x (19 / 25) - 7 / 96 * lrcR2u x a s) hb0 hb1
     (by positivity) hid
@@ -860,19 +882,18 @@ theorem lrc_F0u_ge {x a b u : ℝ} (hx : 41 / 25 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
     have hP := lrcPu0s_pos (t := x - 41 / 25) (s := (1013 * x + 676) / 2340 - a) (by linarith)
       (by linarith) hs0 hs1
     rw [← lrcPu0x_eq] at hP
-    have := lrcPu0_id hx ha1
-    have : 0 ≤ lrcPu0x x a / (a * x ^ 2 * (x + 2) ^ 2 * (x * (x + 2) + a ^ 2) ^ 2) :=
+    have hIdentity := lrcPu0_id hx ha1
+    have hquotient : 0 ≤ lrcPu0x x a / (a * x ^ 2 * (x + 2) ^ 2 * (x * (x + 2) + a ^ 2) ^ 2) :=
       div_nonneg hP hden.le
-    linarith
+    linarith only [hIdentity, hquotient]
   have e2 : -(1 / 5) ≤ lrcGu x (19 / 25) - 7 / 96 * lrcR2u x a (x + 10 / 13 * (a - 1)) := by
     have hP := lrcPu1s_pos (t := x - 41 / 25) (s := (1013 * x + 676) / 2340 - a) (by linarith)
       (by linarith) hs0 hs1
     rw [← lrcPu1x_eq] at hP
-    have := lrcPu1_id hx ha1
-    have : 0 ≤ lrcPu1x x a / (a * x ^ 2 * (x + 2) ^ 2 * (x * (x + 2) + a ^ 2) ^ 2) :=
+    have hIdentity := lrcPu1_id hx ha1
+    have hquotient : 0 ≤ lrcPu1x x a / (a * x ^ 2 * (x + 2) ^ 2 * (x * (x + 2) + a ^ 2) ^ 2) :=
       div_nonneg hP hden.le
-    linarith
-  have := le_trans (le_min e1 e2) hm
-  linarith
+    linarith only [hIdentity, hquotient]
+  linarith only [le_trans (le_min e1 e2) hm, hG, hG0]
 
 end SmoothedOctagon

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Linear independence of 1, zeta(2), and zeta(3)
+  description: Proves that 1, the Riemann zeta function at 2, and its value at 3 are
+    linearly independent over the rationals, using integer polynomial approximation,
+    p-adic coefficient bounds, prime-edge nonvanishing, and logarithmic potential
+    energy estimates for Hankel determinants. Includes reusable irrationality criteria,
+    contour integration, Andreief identities, Newton-basis valuation bounds, and energy
+    inequalities for finite measures. The cited source is the completed Lean proof;
+    independent novelty of the informal argument is not claimed.
+  authors:
+  - Qian Tang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J72
+  - 11M06
+sources:
+- title: Linear independence of 1, zeta(2), and zeta(3), Lean formalization
+  id: https://github.com/dtq1997/zeta2-zeta3-linear-independence/tree/669c92bf7a3728e0de9ad80c373bc29fb5ca3d58
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: dtq1997/zeta2-zeta3-linear-independence
+  id: https://github.com/dtq1997/zeta2-zeta3-linear-independence
+  relationship: adapts
+  note: 'Source revision recorded on import: 669c92bf7a3728e0de9ad80c373bc29fb5ca3d58.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Zeta32.one_zeta_two_zeta_three_linearIndependent
+  - declaration: Zeta32Acceptance.one_zeta_two_zeta_three_linearIndependent_series
+  - declaration: Zeta32.zeta3_sub_rat_mul_zeta2_irrational
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

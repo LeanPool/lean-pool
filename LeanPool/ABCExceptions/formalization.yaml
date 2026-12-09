@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exceptional Set in the abc Conjecture
+  description: Formalizes reductions and optimization bounds for a power-saving estimate
+    on exceptional triples in the abc conjecture.
+  authors:
+  - Bhavik Mehta
+  - Arend Mellendijk
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D75
+  - 11N37
+sources:
+- title: Bounds on the exceptional set in the abc conjecture
+  id: https://arxiv.org/abs/2410.12234
+  relationship: formalizes
+  authors:
+  - Tim Browning
+  - Jared Duker Lichtman
+  - Joni Teräväinen
+related_formalizations:
+- name: b-mehta/ABC-Exceptions
+  id: https://github.com/b-mehta/ABC-Exceptions
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: abcConjecture_iff_countTriples
+  - declaration: thm_4_point_3
+  - declaration: refinedCountTriplesStar_isBigO_B
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

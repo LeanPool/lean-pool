@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Connected cographs with distance eigenvalues approaching −2 from below
+  description: 'Constructs connected cographs with a distance eigenvalue arbitrarily
+    close to −2 from below. For each positive m, the join of a singleton with the
+    disjoint union of a singleton and m edges has a distance eigenvalue between −2
+    − 1/(2m) and −2. The proof lifts a root of a cubic to an explicit eigenvector.
+
+    '
+  authors:
+  - Horace Dong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C50
+  - 05C75
+sources:
+- title: Connected cographs with distance eigenvalues just below −2
+  relationship: formalizes
+  id: https://github.com/Horace-Maxwell/ai4math-results/blob/a104be9c0d4aaeeea65f6f62fed064525180a939/papers/cograph-distance/note.pdf
+  note: The manuscript is hosted in the upstream repository.
+related_formalizations:
+- name: Horace-Maxwell/ai4math-results
+  id: https://github.com/Horace-Maxwell/ai4math-results
+  relationship: adapts
+  note: 'Source revision recorded on import: a104be9c0d4aaeeea65f6f62fed064525180a939.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CographDist.family_theorem
+  - declaration: CographDist.openProblemI_negative
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

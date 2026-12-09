@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Simple zeros of the Riemann zeta function
+  description: Formalizes Lamzouri's Hilbert-space proof of lower bounds for simple
+    and distinct zeros of the Riemann zeta function. From explicit Riemann--von Mangoldt
+    and unconditional pair-correlation hypotheses, the development proves that eventually
+    more than 67.25% of nontrivial zeros are simple and on the critical line and more
+    than 83.625% are distinct. It includes the finite-multiset Hilbert-space inequality,
+    zeta-zero multiplicity symmetries, an admissible cutoff construction, and certified
+    trigonometric estimates.
+  authors:
+  - Kenny Lau
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11M06
+  - 11M26
+sources:
+- title: A new proof that more than 2/3 of the zeros of the Riemann zeta function
+    are simple and on the critical line
+  id: https://doi.org/10.48550/arXiv.2609.02882
+  relationship: formalizes
+  authors:
+  - Youness Lamzouri
+related_formalizations:
+- name: AxiomMath/ZetaZeros
+  id: https://github.com/AxiomMath/ZetaZeros
+  relationship: adapts
+  note: 'Source revision recorded on import: 4bcaf70e544506c311d83a5a5b143a134b9fc5f7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ZetaZeros.simple_proportion_d4
+  - declaration: ZetaZeros.distinct_proportion_d5
+  - declaration: ZetaZeros.card_simpleRealPart_lower
+  - declaration: ZetaZeros.card_lower
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -162,7 +162,8 @@ theorem exists_projectiveSplitDetection (r k : ℕ)
         rw [map_zero]
         simpa using ha
       rw [hz, map_zero]
-  | succ r ih =>
+  -- Check the successor construction separately from the induction recursor.
+  | succ r ih => as_aux_lemma =>
     obtain ⟨Y, cY, tY, M, nM, sM, τM, fM, hM, hm, p, s, hps, hiso, hdet⟩ :=
       ih (fun i ↦ L i.succ) (fun i ↦ hL i.succ) (fun i ↦ hline i.succ)
     let := cY

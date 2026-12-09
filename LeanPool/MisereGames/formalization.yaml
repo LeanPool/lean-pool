@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Misere combinatorial games
+  description: Formalizes a combinatorial game theory library for misere play, including
+    comparison modulo universes, p-free forms, outcome-stability, Property X, and
+    concrete rulesets such as Hackenbush.
+  authors:
+  - Tomasz Maciosowski
+  - Alfie Davies
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 91A46
+  - 05C57
+sources:
+- title: misere-games
+  id: https://github.com/t4ccer/misere-games
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: t4ccer/misere-games
+  id: https://github.com/t4ccer/misere-games
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MisereGames.Form.Promain.of_universe
+  - declaration: MisereGames.IntegerInvertible.isPFree_of_propertyX
+  - declaration: MisereGames.Form.Preservation.endLikeSeedToUniverse_bijective
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

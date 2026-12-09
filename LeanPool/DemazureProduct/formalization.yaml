@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Extended Demazure Product on ASP Permutations
+  description: Formalizes the extended Demazure product on almost-sign-preserving
+    integer permutations, including slipface models, residuals, greedy and stingy
+    characterizations, reduction theorems, adjacent-transposition formulas, and 321-avoiding
+    factorization results. A skew-shape model realizes the shift-zero 321-avoiding
+    ASP permutations and describes two-term and Hecke factorizations by subshapes.
+  authors:
+  - Nathan Pflueger
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05E05
+  - 20F55
+sources:
+- title: An extended Demazure product on integer permutations via min-plus matrix
+    multiplication
+  id: https://arxiv.org/abs/2206.14227
+  relationship: formalizes
+  authors:
+  - Nathan Pflueger
+related_formalizations:
+- name: npflueger/demazure
+  id: https://github.com/npflueger/demazure
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.DemazureProduct.AspPerm.star
+  - declaration: LeanPool.DemazureProduct.SkewShapes.LatticePath.shape_σ
+  - declaration: LeanPool.DemazureProduct.SkewShapes.shapeFactorizationEquiv
+  - declaration: LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv
+  - declaration: LeanPool.DemazureProduct.AspPerm.star_assoc
+  - declaration: LeanPool.DemazureProduct.Reduction.starGreedy
+  - declaration: LeanPool.DemazureProduct.Reduction.reduce
+  - declaration: LeanPool.DemazureProduct.Reduction.lres_stingy
+  - declaration: LeanPool.DemazureProduct.ReducedProducts.star_eq_mul_iff_reducedProduct
+  - declaration: LeanPool.DemazureProduct.Transpositions.starSigma
+  - declaration: LeanPool.DemazureProduct.ASP321a.dprod_eq_iff
+  - declaration: LeanPool.DemazureProduct.Tableaux.setValuedTableauEquivHeckeFactorization
+  - declaration: LeanPool.DemazureProduct.ASP321a.dprod_le_iff_isolated
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

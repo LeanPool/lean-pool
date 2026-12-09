@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Balanced and vertex-distinguishing edge colourings
+  description: Formalizes Balister–Kostochka–Li–Schelp (2004), Theorems 1, 6, 10(2)
+    and Corollary 12. Least-cost edge colourings balance palette multiplicities within
+    two. Degree-count bounds then yield vertex-distinguishing colourings and the Burris–Schelp
+    bound for graphs of large maximum degree and minimum degree at least five. Theorem
+    10(2) explicitly assumes k ≥ 3. Includes simultaneous Kempe exchanges, palette-counting
+    and linear-programming dual bounds; does not formalize Theorem 10(1), Corollary
+    11 or the whole Burris–Schelp conjecture.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+sources:
+- title: Balanced edge colorings
+  id: https://doi.org/10.1016/S0095-8956(03)00073-X
+  relationship: formalizes
+  authors:
+  - P. N. Balister
+  - A. V. Kostochka
+  - Hao Li
+  - R. H. Schelp
+related_formalizations:
+- name: jtraverso/balanced-edge-colourings
+  id: https://github.com/jtraverso/balanced-edge-colourings
+  relationship: adapts
+  note: 'Source revision recorded on import: 736c78e6addcdb77e95cd83e4e44c5c0700f13ef.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.BalancedEdgeColourings.BklsPalomar.theorem1
+  - declaration: LeanPool.BalancedEdgeColourings.BklsPalomar.theorem6
+  - declaration: LeanPool.BalancedEdgeColourings.BklsPalomar.theorem10
+  - declaration: LeanPool.BalancedEdgeColourings.BklsPalomar.corollary12
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

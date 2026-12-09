@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Local convergence of the renormalised dynamical Φ⁴₃ model
+  description: Formalizes Armstrong’s Theorem A for renormalised dynamical Φ⁴₃ on
+    the three-dimensional unit torus. It adapts Hairer’s Theorem 1.15 to smooth initial
+    data, massive-heat-kernel constants, and convergence directly on fixed compact
+    time windows where the limit survives. The limiting paths lie in the completion
+    of continuous functions for the negative Hölder–Besov norm. The development includes
+    semigroup reconstruction, Gaussian and Malliavin estimates, model convergence,
+    existence and uniqueness for the regularised equation, and a comparison of counterterms
+    for the massive kernel and the spatial periodisation of a full causal dyadic shell
+    sum.
+  authors:
+  - Scott Armstrong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60H17
+  - 60H15
+  - 81T08
+sources:
+- title: A theory of regularity structures
+  id: https://doi.org/10.1007/s00222-014-0505-4
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/RegularityStructures
+  id: https://github.com/scottnarmstrong/RegularityStructures
+  relationship: adapts
+  note: 'Source revision recorded on import: 280380b2cd1323a557c76c2b7483bd234ff4b651.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RegularityStructures.Phi43.theoremA
+  - declaration: RegularityStructures.Phi43.Statements.proposition31
+  - declaration: RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
+  - declaration: RegularityStructures.Phi43.Statements.constants_finite
+  - declaration: RegularityStructures.Phi43.Statements.classicalSolution_exists_unique
+  - declaration: RegularityStructures.Phi43.Statements.constantsComparison
+  - declaration: RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

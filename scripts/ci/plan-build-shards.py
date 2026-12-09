@@ -178,6 +178,8 @@ def dirty_projects(changed_files: list[str], known: set[str]) -> set[str]:
         parts = path.split("/")
         if parts[0] != "LeanPool" or len(parts) < 2:
             continue
+        if len(parts) == 3 and parts[2] == "formalization.yaml":
+            continue
         name = parts[1].removesuffix(".lean") if len(parts) == 2 else parts[1]
         if name in known:
             dirty.add(name)

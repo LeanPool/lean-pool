@@ -6,7 +6,7 @@ Authors: Adam McKenna
 module
 
 public import LeanPool.DistinctDistances.S4CertificateCase11Data
-import LeanPool.DistinctDistances.S4CertificateCachedRows
+import LeanPool.DistinctDistances.S4CertificateSharedEntries
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
 
 /-!
@@ -22,10 +22,38 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 3 of case 11. -/
 noncomputable def case11Summary3 : PackedSummary := s4_summary% 11, case11Rows3
 
+private noncomputable def firstRows : WTree Tag := s4_subtree% case11Rows3 1 0
+
+private noncomputable def secondRows : WTree Tag := s4_subtree% case11Rows3 1 1
+
+private noncomputable def firstSummary : PackedSummary := s4_summary% 11, firstRows
+
+private noncomputable def secondSummary : PackedSummary := s4_summary% 11, secondRows
+
+private theorem firstChecked :
+    replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
+      firstRows = firstSummary := by
+  s4_check_equality
+
+private theorem secondChecked :
+    replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
+      secondRows = secondSummary := by
+  s4_check_equality
+
+private theorem combinedSharedSummary : firstSummary.combine secondSummary = case11Summary3 := by
+  s4_check_equality
+
+private theorem sharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
+      case11Rows3 = case11Summary3 := by
+  exact replaySummaryWithSharedEntries_of_children
+    (rfl : case11Rows3 = .node firstRows secondRows)
+    firstChecked secondChecked combinedSharedSummary
+
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 11) (caseY.get 12)
       case11Rows3 = case11Summary3 := by
-  s4_check_equality
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries sharedReplay
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case11Build case11Rows3 case11Summary3 :=

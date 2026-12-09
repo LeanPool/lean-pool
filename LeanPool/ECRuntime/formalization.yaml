@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp coupon collection and randomized local search
+  description: Proves the sharp additive minus-one-half correction for the mean time
+    to collect uniformly sampled coupons from an independent uniform initial set,
+    and for one-bit randomized local search on strictly coordinate-monotone Boolean
+    fitness functions. The centering uses the average of the floor and ceiling half-dimension
+    harmonic numbers, so the limit covers both parities. Develops finite Markov transitions,
+    first-hitting-time expectations, geometric tail bounds, and the exact finite-dimensional
+    mean formulas used in the proof.
+  authors:
+  - Jiri Kovar
+  - Jakub Kudela
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60J10
+  - 60G40
+  - 68Q25
+  - 68W20
+sources:
+- title: Collecting Coupons with Random Initial Stake
+  id: https://arxiv.org/abs/1308.6384
+  relationship: formalizes
+  authors:
+  - Benjamin Doerr
+  - Carola Doerr
+related_formalizations:
+- name: UAI-VUT-Brno/Runtime-analysis-of-evolutionary-computation-algorithms
+  id: https://github.com/UAI-VUT-Brno/Runtime-analysis-of-evolutionary-computation-algorithms
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ECRuntime.proposed_randomStakeCoupon_allDimensionPaperSharpCentered
+  - declaration: ECRuntime.proposed_strictMonotoneRLS_allDimensionPaperSharpCentered
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

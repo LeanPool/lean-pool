@@ -41,6 +41,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination -- shake: keep
 
 /-!
 # Sphere
@@ -138,9 +139,7 @@ theorem cubic_unit_refined_upper (z : Fin 14 → ℝ) (hQ : Q z = 1) :
   let s := Real.sqrt 3
   let t := z 0
   let v := (t + s * Y) / 2
-  have hY : 0 ≤ Y := Real.sqrt_nonneg _
   have hY2 : Y ^ 2 = ySq z := Real.sq_sqrt (ySq_nonneg z)
-  have hs : 0 ≤ s := Real.sqrt_nonneg _
   have hs2 : s ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hs3 : s ^ 3 = 3 * s := by calc
     s ^ 3 = s ^ 2 * s := by ring
@@ -148,35 +147,32 @@ theorem cubic_unit_refined_upper (z : Fin 14 → ℝ) (hQ : Q z = 1) :
   have hx := xSq_nonneg z
   have hsplit : t ^ 2 + xSq z + Y ^ 2 = 1 := by
     simpa only [t, hY2, ← Q_decomp] using hQ
-  have hk : (259 / 100 : ℝ) ≤ 3 / 2 * s := by nlinarith
   have hupper : C z + (3 / 2 * s - 259 / 100) * (Y * xSq z) ≤
       t ^ 3 - 3 * t * Y ^ 2 + 3 / 2 * (t + s * Y) * xSq z := by
     have hd := dotTerm_bound z
-    have hm := mul_nonneg (sub_nonneg.mpr hk) (mul_nonneg hY hx)
     rw [C_decomp, ← hY2]
     change dotTerm z ≤ Y * xSq z at hd
     dsimp [t]
-    nlinarith [hd]
+    nlinarith only [hd]
   have hcs : (t + s * Y) ^ 2 + (s * t - Y) ^ 2 = 4 * (t ^ 2 + Y ^ 2) := by
     calc
       _ = (1 + s ^ 2) * (t ^ 2 + Y ^ 2) := by ring
       _ = _ := by rw [hs2]; ring
   have hv : -1 ≤ v := by
     dsimp [v]
-    nlinarith [sq_nonneg (s * t - Y)]
+    nlinarith only [hsplit, hx, hcs, sq_nonneg (s * t - Y), sq_nonneg (t + s * Y + 2)]
   have hid : t ^ 3 - 3 * t * Y ^ 2 + 3 / 2 * (t + s * Y) * xSq z
       = 3 * v - 4 * v ^ 3 := by
-    have heq : xSq z = 1 - t ^ 2 - Y ^ 2 := by linarith
+    have heq : xSq z = 1 - t ^ 2 - Y ^ 2 := by linarith only [hsplit]
     rw [heq]
     dsimp [v]
     ring_nf
     rw [hs2, hs3]
     ring
   have hf : 0 ≤ (v + 1) * (2 * v - 1) ^ 2 :=
-    mul_nonneg (by linarith) (sq_nonneg _)
-  rw [hid] at hupper
-  change C z + (3 / 2 * s - 259 / 100) * (Y * xSq z) ≤ 1
-  nlinarith
+    mul_nonneg (by linarith only [hv]) (sq_nonneg _)
+  have hvBound : 3 * v - 4 * v ^ 3 ≤ 1 := by nlinarith only [hf]
+  exact hupper.trans (hid ▸ hvBound)
 
 theorem coefficient_strict : (259 / 100 : ℝ) < 3 / 2 * Real.sqrt 3 := by
   have hs := Real.sqrt_nonneg (3 : ℝ)
@@ -268,9 +264,12 @@ theorem cubic_unit_maximizers (z : Fin 14 → ℝ) (hQ : Q z = 1) :
     have hu := cubic_unit_refined_upper z hQ
     have hd : 0 < 3 / 2 * Real.sqrt 3 - 259 / 100 := sub_pos.mpr coefficient_strict
     have hprod : Real.sqrt (ySq z) * xSq z = 0 := by
-      have hn := mul_nonneg (Real.sqrt_nonneg (ySq z)) (xSq_nonneg z)
+      have hn : 0 ≤ Real.sqrt (ySq z) * xSq z :=
+        mul_nonneg (Real.sqrt_nonneg (ySq z)) (xSq_nonneg z)
       rw [hC] at hu
-      nlinarith
+      have hweighted : (3 / 2 * Real.sqrt 3 - 259 / 100) * (Real.sqrt (ySq z) * xSq z) = 0 :=
+        le_antisymm (by linarith only [hu]) (mul_nonneg hd.le hn)
+      exact (mul_eq_zero.mp hweighted).resolve_left hd.ne'
     rcases mul_eq_zero.mp hprod with hy | hx
     · have hy0 : ySq z = 0 := by
         have hs := Real.sq_sqrt (ySq_nonneg z)
@@ -279,34 +278,34 @@ theorem cubic_unit_maximizers (z : Fin 14 → ℝ) (hQ : Q z = 1) :
       have hdot := dotTerm_zero_of_ySq_zero z hy0
       have hsplit := Q_decomp z
       rw [hQ, hy0] at hsplit
-      have hxs : xSq z = 1 - z 0 ^ 2 := by linarith
+      have hxs : xSq z = 1 - z 0 ^ 2 := by linarith only [hsplit]
       have hc := C_decomp z
       rw [hC, hy0, hdot, hxs] at hc
-      have hf : (z 0 - 1) ^ 2 * (z 0 + 2) = 0 := by nlinarith [hc]
-      have ht : -1 ≤ z 0 := by nlinarith [xSq_nonneg z]
-      have ht2 : z 0 + 2 ≠ 0 := by linarith
-      have ht1 : z 0 = 1 := by
-        have hh := (mul_eq_zero.mp hf).resolve_right ht2
-        nlinarith [sq_nonneg (z 0 - 1)]
+      have hf : (z 0 - 1) ^ 2 * (z 0 + 2) = 0 := by linear_combination 2 * hc
+      have ht : -1 ≤ z 0 := by
+        nlinarith only [hxs, xSq_nonneg z, sq_nonneg (z 0 + 1)]
+      have ht2 : z 0 + 2 ≠ 0 := by linarith only [ht]
+      have hsquare := (mul_eq_zero.mp hf).resolve_right ht2
+      have ht1 : z 0 = 1 := sub_eq_zero.mp (sq_eq_zero_iff.mp hsquare)
       exact ⟨by rw [hxs, ht1]; norm_num, Or.inl ht1⟩
     · refine ⟨hx, ?_⟩
       have hdot := dotTerm_zero_of_xSq_zero z hx
       have hsplit := Q_decomp z
       rw [hQ, hx] at hsplit
-      have hys : ySq z = 1 - z 0 ^ 2 := by linarith
+      have hys : ySq z = 1 - z 0 ^ 2 := by linarith only [hsplit]
       have hc := C_decomp z
       rw [hC, hx, hdot, hys] at hc
-      have hf : (z 0 - 1) * (2 * z 0 + 1) ^ 2 = 0 := by nlinarith [hc]
+      have hf : (z 0 - 1) * (2 * z 0 + 1) ^ 2 = 0 := by linear_combination -hc
       rcases mul_eq_zero.mp hf with h | h
-      · exact Or.inl (by linarith)
-      · exact Or.inr (by nlinarith [sq_nonneg (2 * z 0 + 1)])
+      · exact Or.inl (sub_eq_zero.mp h)
+      · exact Or.inr (by linarith only [sq_eq_zero_iff.mp h])
   · rintro ⟨hx, ht | ht⟩
     all_goals
       have hdot := dotTerm_zero_of_xSq_zero z hx
       have hsplit := Q_decomp z
       rw [hQ, hx, ht] at hsplit
       rw [C_decomp, hx, ht, hdot]
-      nlinarith
+      nlinarith only [hsplit]
 
 theorem xSq_zero_iff (z : Fin 14 → ℝ) :
     xSq z = 0 ↔ z 1 = 0 ∧ z 2 = 0 ∧ z 3 = 0 ∧ z 4 = 0 := by

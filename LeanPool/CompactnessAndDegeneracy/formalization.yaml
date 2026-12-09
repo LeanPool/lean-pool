@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Counterexamples to graph compactness and two-degenerate extremal bounds
+  description: Formalizes two counterexamples in extremal graph theory. The first
+    gives a finite family of connected bipartite cyclic graphs whose family extremal
+    number grows strictly slower than every member's extremal number, disproving the
+    Erdős--Simonovits compactness conjecture. The second constructs a connected bipartite
+    two-degenerate graph with extremal number at least c n^(3/2+ε), disproving the
+    proposed universal n^(3/2) upper bound under the stated bipartition degree condition.
+  authors:
+  - Dean Cureton
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C35
+  - 05C75
+sources:
+- title: Ten Advances in Mathematics and Theoretical Computer Science
+  id: https://github.com/openai/ten-proofs
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: openai/ten-proofs
+  id: https://github.com/openai/ten-proofs
+  relationship: adapts
+  note: 'Source revision recorded on import: 94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CompactnessConjecture.quantitativeCompactnessCounterexample
+  - declaration: TwoDegenerateGraphs.twoDegenerateExtremalCounterexample
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records substantial human and AI contributions to the proofs.
+    Upstream automation credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

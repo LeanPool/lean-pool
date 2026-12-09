@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Certified Runge-Kutta Order Conditions
+  description: Certifies Runge-Kutta order conditions over planar rooted trees, including
+    RK4 order four, Dormand-Prince order five, and Gauss-Legendre order six.
+  authors:
+  - Carles Marín
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 65L06
+  - 65L05
+  - 05C05
+sources:
+- title: What Order a Method Knows
+  id: https://doi.org/10.5281/zenodo.20787666
+  relationship: formalizes
+  authors:
+  - Carles Marín
+related_formalizations:
+- name: karlesmarin/runge-kutta-order-conditions-lean
+  id: https://github.com/karlesmarin/runge-kutta-order-conditions-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RungeKuttaOrderConditions.Butcher.gauss_order6_rat
+  - declaration: RungeKuttaOrderConditions.Butcher.satisfiesOrderConditions_iff
+  - declaration: RungeKuttaOrderConditions.Butcher.rk4_order4
+  - declaration: RungeKuttaOrderConditions.Butcher.rk4_not_ord5
+  - declaration: RungeKuttaOrderConditions.Butcher.orderCond_node_perm
+  - declaration: RungeKuttaOrderConditions.Butcher.dp_order5
+  - declaration: RungeKuttaOrderConditions.Butcher.gauss_order4
+  - declaration: RungeKuttaOrderConditions.Butcher.gauss_order6
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

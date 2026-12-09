@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rational approximations to exponentials of algebraic numbers
+  description: Formalizes the norm-form argument bounding how well the exponential
+    of a nonzero real algebraic number is approximated by rationals. The bound uses
+    the rank of the conjugate subset-sum count vectors and improves in the trace-zero
+    and even-minimal-polynomial cases. The proof develops Wronskian zero estimates
+    for exponential polynomials and a graded approximation argument over the ring
+    of integers of a number field.
+  authors:
+  - G. V. Chudnovsky
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J82
+  - 11J91
+sources:
+- title: 'Rational approximations to e^α, α algebraic: the norm-form method revisited'
+  id: https://github.com/gvconly/efunctions-lean/tree/fb06aa4171459cd7ba8cc5e76a6dcaf610cffa09
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: gvconly/efunctions-lean
+  id: https://github.com/gvconly/efunctions-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: fb06aa4171459cd7ba8cc5e76a6dcaf610cffa09.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ExpAlpha.theoremA
+  - declaration: ExpAlpha.theoremA_cor
+  - declaration: ExpAlpha.theoremA_trace_zero
+  - declaration: ExpAlpha.theoremA_even
+  - declaration: ExpAlpha.nA_eq_of_trace_ne_zero
+  - declaration: ExpAlpha.nA_eq_finrank_Ekfun
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

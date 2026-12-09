@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The transcendence of π
+  description: Formalizes a self-contained proof, following Niven's 1939 argument,
+    that the real and complex number π is transcendental over the rationals.
+  authors:
+  - James Huang
+  - Samuël Borza
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A41
+sources:
+- title: The transcendence of π
+  id: https://github.com/samuelborza/IsTranscendentalPi
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: samuelborza/IsTranscendentalPi
+  id: https://github.com/samuelborza/IsTranscendentalPi
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: IsTranscendentalPi
+  - declaration: IsTranscendentalPiReal
+  - declaration: isAlgebraic_I_mul_pi_of_isAlgebraic_pi
+  - declaration: exists_monic_rat_poly_aeval_Ipi_eq_zero
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Halving the Kalton-Roberts upper bound
+  description: Formalizes the paper-style Boolean-algebra theorem that every approximately
+    additive real-valued set function is uniformly close to a finitely additive signed
+    measure, proving the certified Kalton-Roberts constant bound below 19.838.
+  authors:
+  - Ho Boon Suan
+  license: MIT
+classification:
+  msc2020:
+  - 46B20
+  - 28A12
+  - 05C35
+sources:
+- title: Halving the original Kalton-Roberts upper bound for nearly additive set functions
+  id: https://arxiv.org/abs/2606.06807
+  relationship: formalizes
+  authors:
+  - Ho Boon Suan
+  - Tomasz Kania
+related_formalizations:
+- name: boonsuan/KaltonRoberts
+  id: https://github.com/boonsuan/KaltonRoberts
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KaltonRoberts.KR_constant_lt
+  - declaration: KaltonRoberts.KR_constant_le_C₂
+  - declaration: KaltonRoberts.set_algebra_bound_C₂
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Infinite cycles in the interchange process in five dimensions
+  description: For sufficiently large time, the interchange process on the integer
+    lattice in dimension at least five produces a permutation with an infinite cycle
+    almost surely. The probability that the origin lies on a finite cycle is less
+    than twice the reciprocal of time. The construction includes existence and uniqueness
+    of trajectories, bijectivity of the resulting permutation, multiscale estimates
+    for cyclic walks and their regeneration, and strong approximation results for
+    Poisson increments and sums of independent, identically distributed sign-symmetric
+    vectors with normalized second moments.
+  authors:
+  - Scott Armstrong
+  - Ahmed Bou-Rabee
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60K35
+  - 82B20
+  - 60G50
+  - 60J65
+sources:
+- title: Infinite cycles in the interchange process in five dimensions
+  id: https://arxiv.org/abs/2211.17023v3
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/elboim-sly
+  id: https://github.com/scottnarmstrong/elboim-sly
+  relationship: adapts
+  note: 'Source revision recorded on import: 3191c5f9c55c0662ee0bc92b8c79ff27f22f7d46.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ElboimSly.root_R2
+  - declaration: ElboimSly.root_R1
+  - declaration: ElboimSly.ind_main
+  - declaration: ElboimSly.existsUnique_trajectories
+  - declaration: ElboimSly.interchangePi_bijective
+  - declaration: ElboimSly.poisson_kmt_coupling
+  - declaration: ElboimSly.x1theta_coupling
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

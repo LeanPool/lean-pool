@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nash-Williams fronts and 2-better-quasi-orders
+  description: Formalizes Nash-Williams fronts through their well-founded prefix trees
+    and ordinal ranks, proves the finite-color Nash-Williams theorem, and derives
+    the infinite Ramsey theorem for arbitrary finite arity. The order-theoretic development
+    proves that 2-better-quasi-orders are well-quasi-orders and establishes closure
+    under finite products, lexicographic sums, domination of subsets, and pointwise
+    embedding of sequences. Throughout, TwoBQO r is the good-triple property of an
+    arbitrary binary relation r (every pair-sequence has m < n < l with f(m,n) related
+    to f(n,l)); it assumes no reflexivity or transitivity of r.
+  authors:
+  - Yann Pequignot
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03E05
+  - 05D10
+  - 06A07
+sources:
+- title: 'Towards better: A motivated introduction to better-quasi-orders'
+  id: https://doi.org/10.4171/EMSS/4-2-2
+  relationship: formalizes
+  authors:
+  - Yann Pequignot
+related_formalizations:
+- name: yannpequignot/TwoBQO
+  id: https://github.com/yannpequignot/TwoBQO
+  relationship: adapts
+  note: 'Source revision recorded on import: 8adea92d7fa41700372ba16b9ff816dc7500579b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Front.IsFront.nash_williams
+  - declaration: TwoBQO.wellQuasiOrdered
+  - declaration: Front.IsFront.nash_williams_fin
+  - declaration: infinite_ramsey
+  - declaration: TwoBQO.lexSigmaQO
+  - declaration: TwoBQO.embedForAll_wqo
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

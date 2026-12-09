@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: ABC and Proposition54 imply that Ramanujan's tau function misses almost all
+    primes
+  description: Formalizes the proof, conditional on the ABC conjecture and on the
+    hypothesis Proposition54, that Ramanujan's tau function takes prime values only
+    rarely. Proposition54 is assumed, not proved. It combines the sharper N^{1/2}
+    form of the prime count in Xiong's Proposition 5.4 with the absence of values
+    of absolute value at most N at sufficiently large even powers of primes.
+  authors:
+  - Evan Chen
+  - Kenny Lau
+  - Ken Ono
+  - Jujian Zhang
+  license: MIT
+classification:
+  msc2020:
+  - 11F30
+  - 11N05
+sources:
+- title: ABC and Proposition54 imply that Ramanujan's tau function misses almost all
+    primes
+  id: https://arxiv.org/abs/2603.29970
+  relationship: formalizes
+related_formalizations:
+- name: AxiomMath/ramanujan-tau-misses-primes
+  id: https://github.com/AxiomMath/ramanujan-tau-misses-primes
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: main_theorem
+  - declaration: reduction_lemma
+  - declaration: abc_bound_E2
+  - declaration: abc_bound_E4
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

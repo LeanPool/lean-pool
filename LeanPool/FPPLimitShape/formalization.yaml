@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The limit shape in planar first-passage percolation
+  description: Proves existence and uniqueness of the planar first-passage percolation
+    shape norm for i.i.d. nonnegative edge weights under a subcritical zero atom and
+    the finite second moment condition on the minimum of the four incident weights.
+    Harris's lower bound yields the existence theorem for a law whose atom at its
+    essential infimum has mass less than one half. The proof includes lattice passage
+    times, sharpness estimates for Bernoulli bond percolation, and subadditive and
+    uniform convergence arguments.
+  authors:
+  - Scott Armstrong
+  - Ahmed Bou-Rabee
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60K35
+  - 82B43
+sources:
+- title: Geodesics and the limit shape in planar first-passage percolation
+  relationship: formalizes
+  id: https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf
+  note: The manuscript is hosted in the upstream repository.
+related_formalizations:
+- name: nitromannitol/FPP-Geodesics
+  id: https://github.com/nitromannitol/FPP-Geodesics
+  relationship: adapts
+  note: 'Source revision recorded on import: 9e730be7ed4d18f8fbc5b5d78447c65f77e258cd.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AhlbergHoffman.exists_isShapeNorm_of_atom_lt_half
+  - declaration: AhlbergHoffman.Strict.Shape.exists_isShapeNorm_of_iid
+  - declaration: AhlbergHoffman.isShapeNorm_unique
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

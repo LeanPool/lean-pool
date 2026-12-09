@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Clique trees, subtree representations and chordal treewidth
+  description: 'Develops rooted clique forests with the running-intersection property,
+    constructs them from perfect elimination orders of finite chordal graphs, characterizes
+    chordality by their existence, and obtains maximal-clique, separator, and counting
+    results. Also characterizes chordality under retained-clique gluing of induced
+    pieces, with exact vertex and edge inclusion-exclusion identities. The original
+    library was extracted as a reusable byproduct of the published Paper IV formalization
+    of the chordal-graph case of Erdős problem #81; this library is not by itself
+    a proof of that paper''s partition bound. Gavril''s characterization supplies
+    exact finite-tree subtree representations and the converse to chordality. Finite
+    subtree Helly places every finite clique in a bag of any tree decomposition and
+    gives optimal chordal treewidth. The supplied representation includes an empty
+    connector; no minimal-host or runtime bound is claimed.'
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C75
+sources:
+- title: 'Clique partitions with rooted simplicial defect: quantitative stability
+    and sharp eventual bounds'
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: jtraverso/erdos-81-chordal-clique-partitions
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  relationship: adapts
+  note: 'Source revision recorded on import: ff2019f56a50cf300a6531c9f8d4a8fb1a541e3d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.isChordal_iff_nonempty_subtreeRepresentation
+  - declaration: SimpleGraph.IsChordal.exists_isPEO
+  - declaration: SimpleGraph.isChordal_iff_nonempty_cliqueTree
+  - declaration: SimpleGraph.IsChordal.exists_maximalCliqueTree_card_le
+  - declaration: SimpleGraph.CliqueTree.exists_parent_eq_of_isMinimalSeparator
+  - declaration: SimpleGraph.CliqueTree.card_eq_sum_card_bag_sub_sum_card_inter
+  - declaration: SimpleGraph.CliqueTree.toSubtreeRepresentation
+  - declaration: SimpleGraph.IsTree.finite_subtree_helly
+  - declaration: Utilities.Treewidth.TreeDecomposition.exists_clique_subset_bag
+  - declaration: SimpleGraph.IsChordal.treewidth_succ_eq_cliqueNum
+  - declaration: SimpleGraph.IsChordal.exists_optimal_treeDecomposition
+  - declaration: SimpleGraph.CliqueGluing.isChordal_iff
+  - declaration: SimpleGraph.CliqueGluing.card_vertices_add_overlap
+  - declaration: SimpleGraph.CliqueGluing.card_edges_add_choose_overlap
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

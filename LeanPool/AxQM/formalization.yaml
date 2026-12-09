@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-dimensional quantum information
+  description: Develops finite-dimensional quantum states, composite systems, measurements
+    and circuits. Formal results include Uhlmann's fidelity characterization, the
+    Holevo bound, Schumacher compression away from the entropy threshold, and a product-state
+    capacity equality for arbitrary state maps.
+  authors:
+  - Weichen Winston Yin
+  - Frank H. L. Koppens
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P45
+  - 81P68
+  - 94A17
+sources:
+- title: Autonomous formalisation of finite-dimensional quantum mechanics grounded
+    in axiomatic foundations
+  id: https://arxiv.org/abs/2612.02353
+  relationship: formalizes
+related_formalizations:
+- name: Axiomatic-AI/AxQMLib
+  id: https://github.com/Axiomatic-AI/AxQMLib
+  relationship: adapts
+  note: 'Source revision recorded on import: 1bc3602193961227cad4f5fd3ae794fb584c05b6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AxQM.State.isGreatest_norm_overlap_purification
+  - declaration: AxQM.holevo_bound
+  - declaration: AxQM.State.reliablyCompressible_iff_vonNeumannEntropy_lt
+  - declaration: AxQM.channelHolevoChi_eq_productStateCapacity
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
