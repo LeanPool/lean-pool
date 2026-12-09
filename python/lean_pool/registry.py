@@ -134,33 +134,51 @@ def remote_cards(repository: str, revision: str) -> dict[str, str]:
     names fixed content, so the texts read afterwards are one snapshot.
     """
     owner, name = repository.split("/", 1)
-    index = _card_index(
-        _graphql(
-            CARD_INDEX_QUERY,
-            owner=owner,
-            name=name,
-            expression=f"{revision}:{DIRECTORY}",
-        )
+    index = _request(
+        CARD_INDEX_QUERY,
+        _card_index,
+        owner=owner,
+        name=name,
+        expression=f"{revision}:{DIRECTORY}",
     )
-    identifiers = sorted(set(index.values()))
+    # One name is enough to say which card an object's text belongs to.
+    names = {identifier: card for card, identifier in reversed(index.items())}
+    identifiers = sorted(names)
     texts: dict[str, str] = {}
     for start in range(0, len(identifiers), CARDS_PER_REQUEST):
         chunk = identifiers[start : start + CARDS_PER_REQUEST]
         texts.update(
-            _card_texts(_graphql(_text_query(chunk), owner=owner, name=name), chunk)
+            _request(
+                _text_query(chunk),
+                lambda answer, chunk=chunk: _card_texts(answer, chunk, names),
+                owner=owner,
+                name=name,
+            )
         )
     return {card: texts[identifier] for card, identifier in index.items()}
 
 
-def _graphql(query: str, **variables: str) -> dict:
-    """Ask GitHub again after a failed request: its 502 answers pass on a retry."""
+def _request[Answer](
+    query: str, read: Callable[[Any], Answer], **variables: str
+) -> Answer:
+    """Ask GitHub, and ask again while it fails or its answer is incomplete.
+
+    ``read`` checks the answer inside the loop: GitHub's 502 answers, and an
+    answer that lacks an object the next one supplies, pass on a retry. What
+    ``read`` finds wrong with the cards themselves is raised at once.
+    """
     command = ["gh", "api", "graphql", "-f", f"query={query}"]
     for key, value in variables.items():
         command += ["-f", f"{key}={value}"]
     for attempt in range(1, REQUEST_ATTEMPTS + 1):
         try:
-            return json.loads(subprocess.check_output(command, text=True, timeout=60))
-        except (subprocess.SubprocessError, json.JSONDecodeError) as error:
+            raw = subprocess.check_output(command, text=True, timeout=60)
+            return read(json.loads(raw))
+        except (
+            subprocess.SubprocessError,
+            json.JSONDecodeError,
+            RemoteRegistryError,
+        ) as error:
             if attempt < REQUEST_ATTEMPTS:
                 time.sleep(REQUEST_PAUSE_SECONDS * attempt)
             elif isinstance(error, json.JSONDecodeError):
@@ -189,46 +207,67 @@ def _text_query(identifiers: list[str]) -> str:
     )
 
 
-def _card_index(response: dict) -> dict[str, str]:
+def _answered_repository(response: Any) -> dict:
+    """Return the repository part of an answer that has one and reports no error."""
+    data = response.get("data") if isinstance(response, dict) else None
+    repository = data.get("repository") if isinstance(data, dict) else None
+    if not isinstance(repository, dict) or response.get("errors"):
+        raise RemoteRegistryError("GitHub registry is unavailable")
+    return repository
+
+
+def _card_index(response: Any) -> dict[str, str]:
     """Read a complete one-level registry listing, rejecting anything but cards."""
-    repository = (response.get("data") or {}).get("repository") or {}
-    tree = repository.get("object") or {}
-    entries = tree.get("entries")
-    if response.get("errors") or not isinstance(entries, list):
+    tree = _answered_repository(response).get("object")
+    entries = tree.get("entries") if isinstance(tree, dict) else None
+    if not isinstance(entries, list):
         raise RemoteRegistryError("GitHub registry tree is unavailable")
     index: dict[str, str] = {}
     for item in entries:
-        name = item["name"]
-        identifier = item.get("oid")
+        name = item.get("name") if isinstance(item, dict) else None
         if (
-            item.get("mode") != 0o100644
-            or item.get("type") != "blob"
+            not isinstance(name, str)
+            or not isinstance(item.get("mode"), int)
+            or not isinstance(item.get("type"), str)
+        ):
+            raise RemoteRegistryError("GitHub registry tree is incomplete")
+        if (
+            item["mode"] != 0o100644
+            or item["type"] != "blob"
             or not CARD_NAME.fullmatch(name)
             or name in index
         ):
             raise ValueError(f"invalid or incomplete remote project card: {name}")
+        identifier = item.get("oid")
         if not isinstance(identifier, str) or not OBJECT_ID.fullmatch(identifier):
             raise RemoteRegistryError(f"GitHub named no object for {name}")
         index[name] = identifier
     return index
 
 
-def _card_texts(response: dict, identifiers: list[str]) -> dict[str, str]:
-    """Read the requested texts, rejecting partial, truncated or binary answers."""
-    repository = (response.get("data") or {}).get("repository")
-    if response.get("errors") or not isinstance(repository, dict):
-        raise RemoteRegistryError("GitHub registry cards are unavailable")
+def _card_texts(
+    response: Any, identifiers: list[str], names: dict[str, str]
+) -> dict[str, str]:
+    """Read the requested texts.
+
+    A card that GitHub says is binary or truncated is the card's fault. Text
+    that is merely absent from the answer is GitHub's.
+    """
+    repository = _answered_repository(response)
     texts: dict[str, str] = {}
     for position, identifier in enumerate(identifiers):
+        card = names.get(identifier, identifier)
         blob = repository.get(f"card{position}")
         if not isinstance(blob, dict):
-            raise RemoteRegistryError(f"GitHub returned no object {identifier}")
+            raise RemoteRegistryError(f"GitHub returned no object for {card}")
+        if blob.get("isTruncated") is True or blob.get("isBinary") is True:
+            raise ValueError(f"invalid or incomplete remote project card: {card}")
         if (
             blob.get("isTruncated") is not False
             or blob.get("isBinary") is not False
             or not isinstance(blob.get("text"), str)
         ):
-            raise ValueError(f"invalid or incomplete remote project card: {identifier}")
+            raise RemoteRegistryError(f"GitHub returned no text for {card}")
         texts[identifier] = blob["text"]
     return texts
 

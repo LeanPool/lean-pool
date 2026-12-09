@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import binascii
 import json
 import os
 import re
@@ -618,12 +619,21 @@ def _fetch_file_text(repo_full_name: str, path: str, ref: str) -> str | None:
         payload = _gh_json(endpoint)
     except subprocess.CalledProcessError:
         return None
-    content = payload.get("content")
+    except json.JSONDecodeError as error:
+        # Not an answer about the file: the pull request's content is unknown.
+        raise RemoteRegistryError("GitHub's answer is unreadable") from error
+    content = payload.get("content") if isinstance(payload, dict) else None
     if not isinstance(content, str):
         return None
     if payload.get("encoding") != "base64":
         return None
-    return base64.b64decode(content).decode("utf-8")
+    try:
+        # GitHub wraps the encoded text in lines; anything else is not base64.
+        raw = base64.b64decode("".join(content.split()), validate=True)
+    except binascii.Error as error:
+        raise RemoteRegistryError("GitHub's answer is unreadable") from error
+    # A file that is not UTF-8 is the file's fault and stays a content error.
+    return raw.decode("utf-8")
 
 
 def _gh_json(endpoint: str) -> Any:

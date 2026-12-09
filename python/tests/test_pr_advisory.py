@@ -407,6 +407,59 @@ def test_invalid_legacy_registry_at_the_head_does_not_stop_the_batch(
 
 
 @pytest.mark.parametrize(
+    ("answer", "action", "status"),
+    [
+        # Not JSON: nothing is known about the pull request's registry.
+        ("<html>Bad Gateway</html>", "comment-failed", 1),
+        # Not base64 in a base64 field: the same.
+        (json.dumps({"encoding": "base64", "content": "%%%"}), "comment-failed", 1),
+        # A file that is not UTF-8 is what the pull request contains.
+        (
+            json.dumps(
+                {"encoding": "base64", "content": base64.b64encode(b"\xff").decode()}
+            ),
+            "invalid-card",
+            0,
+        ),
+    ],
+)
+def test_unreadable_legacy_lookup_at_the_head_is_classified_at_the_read(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    answer: str,
+    action: str,
+    status: int,
+) -> None:
+    """Only a confirmed content error may end as a successful invalid-card run."""
+
+    def fake_run_gh(*args: str, stdin: str | None = None) -> str:
+        endpoint = args[1]
+        if "contents/LeanPool/projects.yml?ref=abc" in endpoint:
+            return answer
+        if "contents/" in endpoint:
+            return json.dumps(
+                {
+                    "encoding": "base64",
+                    "content": base64.b64encode(_projects_yaml().encode()).decode(),
+                }
+            )
+        raise AssertionError(f"unexpected gh call: {args}")
+
+    def fake_pr_ref(repo: str, number: int) -> PullRequestRef:
+        head = "abc" if number == 7 else "other"
+        return PullRequestRef(number, "acme/pool", "base", "fork/pool", head)
+
+    monkeypatch.setattr(pr_advisory, "_fetch_pr_ref", fake_pr_ref)
+    monkeypatch.setattr(pr_advisory, "run_gh", fake_run_gh)
+
+    arguments = ["--repo", "acme/pool", "--pr-number", "7", "--pr-number", "8"]
+    assert main(arguments) == status
+    printed = capsys.readouterr().out
+    assert f"PR #7: {action}" in printed
+    assert "PR #8: skipped" in printed
+
+
+@pytest.mark.parametrize(
     "error",
     [
         RemoteRegistryError("GitHub registry tree is unavailable"),

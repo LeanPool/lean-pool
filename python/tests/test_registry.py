@@ -310,25 +310,124 @@ def test_listing_without_an_object_id_is_rejected(identifier) -> None:
         registry._text_query([str(identifier)])
 
 
+_NAMES = {_object_id(1): "a.yaml"}
+
+
 @pytest.mark.parametrize(
     "blob",
     [
         {"text": "slug: a", "isTruncated": True, "isBinary": False},
         {"text": None, "isTruncated": False, "isBinary": True},
-        {"isTruncated": False, "isBinary": False},
     ],
 )
-def test_incomplete_remote_cards_are_rejected(blob) -> None:
-    """Unavailable or truncated metadata is never treated as a complete registry."""
-    with pytest.raises(ValueError, match="remote project card"):
-        registry._card_texts({"data": {"repository": {"card0": blob}}}, [_object_id(1)])
+def test_binary_or_truncated_card_is_a_card_error_naming_the_file(blob) -> None:
+    """What GitHub says about the card itself is the card's fault, by its name."""
+    with pytest.raises(ValueError, match="remote project card: a.yaml") as raised:
+        registry._card_texts(
+            {"data": {"repository": {"card0": blob}}}, [_object_id(1)], _NAMES
+        )
+    assert not isinstance(raised.value, registry.RemoteRegistryError)
 
 
-@pytest.mark.parametrize("answer", [{}, {"card0": None}])
-def test_missing_card_text_is_rejected(answer) -> None:
-    """An answer without a requested object is not a shorter registry."""
+@pytest.mark.parametrize(
+    "answer",
+    [
+        {},
+        {"card0": None},
+        {"card0": []},
+        {"card0": {"isTruncated": False, "isBinary": False}},
+        {"card0": {"text": None, "isTruncated": False, "isBinary": False}},
+        {"card0": {"text": "slug: a"}},
+        {"card0": {"text": "slug: a", "isTruncated": None, "isBinary": None}},
+    ],
+)
+def test_missing_card_text_is_githubs_failure(answer) -> None:
+    """An answer without a requested object or its text is not a shorter registry."""
+    with pytest.raises(registry.RemoteRegistryError, match="a.yaml"):
+        registry._card_texts({"data": {"repository": answer}}, [_object_id(1)], _NAMES)
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        None,
+        [],
+        "not found",
+        {"data": []},
+        {"data": {"repository": []}},
+        {"data": {"repository": {"object": []}}},
+        {"data": {"repository": {"object": {"entries": {}}}}},
+        {"data": {"repository": {"object": {"entries": ["a.yaml"]}}}},
+        {"data": {"repository": {"object": {"entries": [{"name": 7}]}}}},
+        {"data": {"repository": {"object": {"entries": [{"name": "a.yaml"}]}}}},
+    ],
+)
+def test_malformed_answer_is_githubs_failure(response) -> None:
+    """Any shape but the one asked for is reported, never an unhandled error."""
     with pytest.raises(registry.RemoteRegistryError):
-        registry._card_texts({"data": {"repository": answer}}, [_object_id(1)])
+        registry._card_index(response)
+    with pytest.raises(registry.RemoteRegistryError):
+        registry._card_texts(response, [_object_id(1)], _NAMES)
+
+
+def test_incomplete_answer_is_asked_again(monkeypatch) -> None:
+    """A text missing from one answer and present in the next is not a failure."""
+    github = _FakeGitHub({"a.yaml": "slug: a\n", "b.yaml": "slug: b\n"})
+    incomplete = [True]
+
+    def output(arguments: list[str], **kwargs: object) -> str:
+        answer = json.loads(github(arguments, **kwargs))
+        if "card0" in answer["data"]["repository"] and incomplete:
+            incomplete.clear()
+            answer["data"]["repository"]["card1"] = None
+        return json.dumps(answer)
+
+    pauses: list[float] = []
+    monkeypatch.setattr(registry.subprocess, "check_output", output)
+    monkeypatch.setattr(registry.time, "sleep", pauses.append)
+    assert registry.remote_cards("owner/repo", "head") == {
+        "a.yaml": "slug: a\n",
+        "b.yaml": "slug: b\n",
+    }
+    assert len(github.calls) == 1 + 2
+    assert len(pauses) == 1
+
+
+def test_answer_that_stays_incomplete_is_githubs_failure(monkeypatch) -> None:
+    """The retries are bounded for an incomplete answer as for a failed request."""
+    github = _FakeGitHub({"a.yaml": "slug: a\n"})
+
+    def output(arguments: list[str], **kwargs: object) -> str:
+        answer = json.loads(github(arguments, **kwargs))
+        if "card0" in answer["data"]["repository"]:
+            answer["data"]["repository"]["card0"] = None
+        return json.dumps(answer)
+
+    monkeypatch.setattr(registry.subprocess, "check_output", output)
+    monkeypatch.setattr(registry.time, "sleep", lambda seconds: None)
+    with pytest.raises(registry.RemoteRegistryError, match="a.yaml"):
+        registry.remote_cards("owner/repo", "head")
+    assert len(github.calls) == 1 + registry.REQUEST_ATTEMPTS
+
+
+def test_invalid_card_is_not_asked_again(monkeypatch) -> None:
+    """Asking again cannot change what a card contains."""
+    github = _FakeGitHub({"a.yaml": "slug: a\n"})
+
+    def output(arguments: list[str], **kwargs: object) -> str:
+        answer = json.loads(github(arguments, **kwargs))
+        if "card0" in answer["data"]["repository"]:
+            answer["data"]["repository"]["card0"]["isBinary"] = True
+        return json.dumps(answer)
+
+    def no_pause(seconds: float) -> None:
+        raise AssertionError("an invalid card must not be retried")
+
+    monkeypatch.setattr(registry.subprocess, "check_output", output)
+    monkeypatch.setattr(registry.time, "sleep", no_pause)
+    with pytest.raises(ValueError, match="remote project card: a.yaml"):
+        registry.remote_cards("owner/repo", "head")
+    assert len(github.calls) == 2
 
 
 def test_failed_remote_response_is_rejected() -> None:
@@ -337,7 +436,7 @@ def test_failed_remote_response_is_rejected() -> None:
     with pytest.raises(registry.RemoteRegistryError, match="unavailable"):
         registry._card_index(failed)
     with pytest.raises(registry.RemoteRegistryError, match="unavailable"):
-        registry._card_texts(failed, [_object_id(1)])
+        registry._card_texts(failed, [_object_id(1)], _NAMES)
     partial = {
         "data": {"repository": {"object": {"entries": []}}},
         "errors": [{"message": "timeout"}],
