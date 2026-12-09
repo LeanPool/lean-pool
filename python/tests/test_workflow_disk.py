@@ -158,6 +158,27 @@ def test_quoted_and_continued_cleanup_paths_are_judged_like_bare_ones():
     assert len(cleanup_errors(continued)) == 1
 
 
+def test_continuation_inside_a_cleanup_path_is_joined_as_bash_joins_it():
+    """Bash deletes a backslash-newline, so the two halves are one path."""
+    script = "sudo rm -rf /usr/share/dotnet /opt/hosted\\\ntoolcache\ndf -h /\n"
+    assert len(cleanup_errors(script)) == 1
+
+
+def test_hash_inside_a_word_is_not_a_comment():
+    """Bash starts a comment only at an unquoted `#` that begins a word."""
+    script = "sudo rm -rf /usr/share/dotnet#old /opt/hostedtoolcache\ndf -h /\n"
+    assert len(cleanup_errors(script)) == 1
+    quoted = "sudo rm -rf /usr/share/dotnet '#' /opt/hostedtoolcache\ndf -h /\n"
+    assert len(cleanup_errors(quoted)) == 1
+    commented = "sudo rm -rf /usr/share/dotnet # /opt/hostedtoolcache\ndf -h /\n"
+    assert cleanup_errors(commented) == []
+
+
+def test_unparsable_cleanup_script_fails():
+    """A script the check cannot read as shell words is not waved through."""
+    assert len(cleanup_errors("sudo rm -rf '/usr/share/dotnet\ndf -h /\n")) == 1
+
+
 def test_workflow_lint_reports_a_cleanup_that_deletes_the_tool_cache(tmp_path):
     """The gate runs in Workflow Lint, not only in this test suite."""
     root = write_repository(tmp_path, [FREE, RESTORE], cleanup("/opt/hostedtoolcache"))
@@ -208,3 +229,25 @@ def test_cache_action_that_saves_at_job_end_needs_the_removal_too(tmp_path):
     )
     steps = [FREE, combined, PACK, REMOVE]
     assert workflow_errors(write_repository(tmp_path / "b", steps)) == []
+
+
+def test_only_the_removal_command_itself_clears_the_archive(tmp_path):
+    """A comment or another command that mentions the removal removes nothing."""
+    for index, run in enumerate(
+        (
+            "# rm -f lean-pool-build.tar.zst",
+            "echo rm -f lean-pool-build.tar.zst",
+            "rm -f lean-pool-build.tar.zst.sha256",
+            "rm -f lean-pool-build.tar.zst#old",
+        )
+    ):
+        step = {"if": "always()", "run": run}
+        root = write_repository(tmp_path / str(index), [FREE, PACK, step, SAVE])
+        assert len(workflow_errors(root)) == 1, run
+
+
+def test_removal_command_among_other_lines_clears_the_archive(tmp_path):
+    """The command may share its step with other lines and a trailing comment."""
+    run = "set -euo pipefail\nrm -f lean-pool-build.tar.zst  # uploaded above\n"
+    steps = [FREE, PACK, {"if": "always()", "run": run}, SAVE]
+    assert workflow_errors(write_repository(tmp_path, steps)) == []

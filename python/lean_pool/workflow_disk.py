@@ -32,7 +32,7 @@ PACK_COMMAND = "lean_pool.ci_artifacts pack"
 # `setup-uv` installs here after the cleanup in some jobs and before it in none
 # today; nothing checks that order, so the cleanup may never delete it.
 KEPT_TOOL = PurePosixPath("/opt/hostedtoolcache/uv")
-ARCHIVE_REMOVAL = f"rm -f {ARCHIVE_NAME}"
+ARCHIVE_REMOVAL = ["rm", "-f", ARCHIVE_NAME]
 
 
 def cleanup_script(root: Path) -> str:
@@ -41,12 +41,48 @@ def cleanup_script(root: Path) -> str:
     return action["runs"]["steps"][0]["run"].strip()
 
 
+def without_comment(line: str) -> str:
+    """Cut a line where Bash starts a comment: an unquoted `#` that begins a word."""
+    quote = ""
+    escaped = False
+    for index, character in enumerate(line):
+        if escaped:
+            escaped = False
+        elif character == "\\" and quote != "'":
+            escaped = True
+        elif quote:
+            quote = "" if character == quote else quote
+        elif character in "'\"":
+            quote = character
+        elif character == "#" and (index == 0 or line[index - 1].isspace()):
+            return line[:index]
+    return line
+
+
+def shell_commands(script: str) -> list[list[str]] | None:
+    """Split a script into the words of each line as Bash reads them.
+
+    Bash deletes a backslash-newline, also inside a word, drops comments and
+    removes quotes. ``None`` means a line could not be parsed.
+    """
+    commands = []
+    for line in script.replace("\\\n", "").splitlines():
+        try:
+            commands.append(shlex.split(without_comment(line)))
+        except ValueError:
+            return None
+    return commands
+
+
 def cleanup_errors(script: str) -> list[str]:
     """Report cleanup paths that would delete a tool later steps install.
 
     Shell quoting is applied first, so a quoted path is judged like a bare one.
     """
-    words = shlex.split(script.replace("\\\n", " "), comments=True)
+    commands = shell_commands(script)
+    if commands is None:
+        return [f"{ACTION_PATH}: the cleanup script cannot be parsed as shell words"]
+    words = [word for command in commands for word in command]
     # Not the root: `df -h /` names it, and no cleanup deletes it.
     kept = [KEPT_TOOL, *KEPT_TOOL.parents][:-1]
     errors = []
@@ -81,6 +117,12 @@ def caches_pool_build(step: dict[str, Any], action: str) -> bool:
     return POOL_BUILD_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
 
 
+def removes_archive(step: dict[str, Any]) -> bool:
+    """Whether a step always runs the removal command itself, on its own line."""
+    commands = shell_commands(str(step.get("run", "")))
+    return step.get("if") == "always()" and ARCHIVE_REMOVAL in (commands or [])
+
+
 def archive_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
     """Report a pool build save that runs while the packed archive is on disk."""
     errors = []
@@ -90,7 +132,7 @@ def archive_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
         run = str(step.get("run", ""))
         if PACK_COMMAND in run:
             packed = True
-        elif ARCHIVE_REMOVAL in run and step.get("if") == "always()":
+        elif removes_archive(step):
             packed = False
         elif caches_pool_build(step, COMBINED_ACTION):
             saved_at_job_end = step
@@ -106,7 +148,8 @@ def archive_error(location: str, step: dict[str, Any]) -> str:
     return (
         f"{location}: step {step.get('name', step['uses'])!r} saves the pool "
         f"build cache while {ARCHIVE_NAME} is still on disk; add a step with "
-        f"`if: always()` that runs `{ARCHIVE_REMOVAL}` after the archive is uploaded"
+        f"`if: always()` that runs `{shlex.join(ARCHIVE_REMOVAL)}` after the archive "
+        f"is uploaded"
     )
 
 
