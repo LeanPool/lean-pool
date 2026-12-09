@@ -65,18 +65,36 @@ theorem multi_S_closed (l : ℕ) :
   | succ l ih =>
     rw [Sched.S_succ, ih, multi_σ_succ]; push_cast; ring
 
-/-- The remainder bounds of Case A: `ε₀ = E`, `εᵢ = (3E/(4κ)) 4^{1-i}` for `i ≥ 1`. -/
-def multiEps (E κ : ℝ) (i : ℕ) : ℝ := if i = 0 then E else 3 * E / (4 * κ) * (1 / 4) ^ (i - 1)
+/-- The remainder bounds `ε₀ = E`, `εᵢ = E₁ 4^{1-i}` of Case A with free first bound `E₁`. -/
+def p11Eps (E E₁ : ℝ) (i : ℕ) : ℝ := if i = 0 then E else E₁ * (1 / 4) ^ (i - 1)
 
-theorem multiEps_zero (E κ : ℝ) : multiEps E κ 0 = E := by simp [multiEps]
+theorem p11Eps_zero (E E₁ : ℝ) : p11Eps E E₁ 0 = E := by simp [p11Eps]
+
+theorem p11Eps_succ (E E₁ : ℝ) (l : ℕ) : p11Eps E E₁ (l + 1) = E₁ * (1 / 4) ^ l := by
+  simp [p11Eps]
+
+theorem p11Eps_nonneg {E E₁ : ℝ} (hE : 0 ≤ E) (hE₁ : 0 ≤ E₁) (i : ℕ) : 0 ≤ p11Eps E E₁ i := by
+  rcases i with _ | l
+  · rw [p11Eps_zero]; exact hE
+  · rw [p11Eps_succ]; positivity
+
+/-- The remainder bounds of Case A: `ε₀ = E`, `εᵢ = (3E/(4κ)) 4^{1-i}` for `i ≥ 1`. -/
+def multiEps (E κ : ℝ) (i : ℕ) : ℝ := p11Eps E (3 * E / (4 * κ)) i
+
+theorem multiEps_zero (E κ : ℝ) : multiEps E κ 0 = E := by simp [multiEps, p11Eps]
 
 theorem multiEps_succ (E κ : ℝ) (l : ℕ) :
-    multiEps E κ (l + 1) = 3 * E / (4 * κ) * (1 / 4) ^ l := by simp [multiEps]
+    multiEps E κ (l + 1) = 3 * E / (4 * κ) * (1 / 4) ^ l := by simp [multiEps, p11Eps]
 
-theorem multiEps_nonneg {E κ : ℝ} (hE : 0 ≤ E) (hκ : 0 < κ) (i : ℕ) : 0 ≤ multiEps E κ i := by
+theorem multiEps_nonneg {E κ : ℝ} (hE : 0 ≤ E) (hκ : 0 < κ) (i : ℕ) : 0 ≤ multiEps E κ i :=
+  p11Eps_nonneg hE (by positivity) i
+
+theorem p11Eps_le {E E₁ κ : ℝ} (h : E₁ ≤ 3 * E / (4 * κ)) (i : ℕ) :
+    p11Eps E E₁ i ≤ multiEps E κ i := by
   rcases i with _ | l
-  · rw [multiEps_zero]; exact hE
-  · rw [multiEps_succ]; positivity
+  · rw [p11Eps_zero, multiEps_zero]
+  · rw [p11Eps_succ, multiEps_succ]
+    exact mul_le_mul_of_nonneg_right h (by positivity)
 
 theorem multi_weight_tail {ρ σ x y : ℝ} (hρ : 0 < ρ) (hσ : 0 < σ) (hx : 3 * ρ ≤ x)
     (hy : 3 * σ ≤ y) : 0 ≤ (1 / 2) * (ρ / x + σ / y) ∧ (1 / 2) * (ρ / x + σ / y) ≤ 1 / 3 := by
@@ -99,28 +117,27 @@ theorem multi_weight_head {ρ σ x y A B : ℝ} (hρ : 0 < ρ) (hσ : 0 < σ) (h
   have h2' : 0 ≤ σ / y := by positivity
   constructor <;> linarith
 
-/-- The star norm of stage `l + 1` is at most `E/(3κ) + 5E/(8N)`. -/
-theorem multi_star {r S s N κ E : ℝ} (hr : 0 < r) (hs : 0 < s) (hN : 0 < N) (hκ : 0 < κ)
-    (hE : 0 ≤ E) (l : ℕ) :
+/-- The star norm bound for any admissible first remainder. -/
+theorem p11_multi_star {r S s N κ E E₁ : ℝ} (hr : 0 < r) (hs : 0 < s) (hN : 0 < N) (hκ : 0 < κ)
+    (hE : 0 ≤ E) (hE₁ : 0 ≤ E₁) (hE₁κ : E₁ ≤ 3 * E / (4 * κ)) (l : ℕ) :
     let c := multiSched r S s N
     0 ≤ ∑ j : Fin (l + 1), (1 / 2) * (c.ρ (l + 1) / (c.R j - c.R (l + 1) + c.ρ (l + 1)) +
-        c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ j ∧
+        c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * p11Eps E E₁ j ∧
     ∑ j : Fin (l + 1), (1 / 2) * (c.ρ (l + 1) / (c.R j - c.R (l + 1) + c.ρ (l + 1)) +
-        c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ j ≤
+        c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * p11Eps E E₁ j ≤
       E / (3 * κ) + 5 * E / (8 * N) := by
   intro c
   have hρ : 0 < r / (8 * N) := by positivity
   have hσ : 0 < s / (4 * N) := by positivity
   rw [Fin.sum_univ_eq_sum_range (fun j => (1 / 2) * (c.ρ (l + 1) / (c.R j - c.R (l + 1) +
-    c.ρ (l + 1)) + c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ j) (l + 1),
+    c.ρ (l + 1)) + c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * p11Eps E E₁ j) (l + 1),
     Finset.sum_range_succ']
-  -- the terms `j + 1 ≤ l`
   have htail : ∀ j ∈ Finset.range l,
       0 ≤ (1 / 2) * (c.ρ (l + 1) / (c.R (j + 1) - c.R (l + 1) + c.ρ (l + 1)) +
-        c.σ (l + 1) / (c.S (j + 1) - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ (j + 1) ∧
+        c.σ (l + 1) / (c.S (j + 1) - c.S (l + 1) + c.σ (l + 1))) * p11Eps E E₁ (j + 1) ∧
       (1 / 2) * (c.ρ (l + 1) / (c.R (j + 1) - c.R (l + 1) + c.ρ (l + 1)) +
-        c.σ (l + 1) / (c.S (j + 1) - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ (j + 1) ≤
-      (1 / 3) * (3 * E / (4 * κ) * (1 / 4) ^ j) := by
+        c.σ (l + 1) / (c.S (j + 1) - c.S (l + 1) + c.σ (l + 1))) * p11Eps E E₁ (j + 1) ≤
+      (1 / 3) * (E₁ * (1 / 4) ^ j) := by
     intro j hj
     have hjl : (j : ℝ) + 1 ≤ l := by exact_mod_cast Finset.mem_range.1 hj
     have hx : 3 * c.ρ (l + 1) ≤ c.R (j + 1) - c.R (l + 1) + c.ρ (l + 1) := by
@@ -131,14 +148,13 @@ theorem multi_star {r S s N κ E : ℝ} (hr : 0 < r) (hs : 0 < s) (hN : 0 < N) (
       nlinarith
     obtain ⟨w0, w1⟩ := multi_weight_tail (by rw [multi_ρ_succ]; exact hρ)
       (by rw [multi_σ_succ]; exact hσ) hx hy
-    have e0 : 0 ≤ multiEps E κ (j + 1) := multiEps_nonneg hE hκ _
-    rw [multiEps_succ] at e0 ⊢
+    have e0 : 0 ≤ p11Eps E E₁ (j + 1) := p11Eps_nonneg hE hE₁ _
+    rw [p11Eps_succ] at e0 ⊢
     exact ⟨mul_nonneg w0 e0, mul_le_mul_of_nonneg_right w1 e0⟩
-  -- the term `j = 0`
   have hhead : 0 ≤ (1 / 2) * (c.ρ (l + 1) / (c.R 0 - c.R (l + 1) + c.ρ (l + 1)) +
-        c.σ (l + 1) / (c.S 0 - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ 0 ∧
+        c.σ (l + 1) / (c.S 0 - c.S (l + 1) + c.σ (l + 1))) * p11Eps E E₁ 0 ∧
       (1 / 2) * (c.ρ (l + 1) / (c.R 0 - c.R (l + 1) + c.ρ (l + 1)) +
-        c.σ (l + 1) / (c.S 0 - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ 0 ≤
+        c.σ (l + 1) / (c.S 0 - c.S (l + 1) + c.σ (l + 1))) * p11Eps E E₁ 0 ≤
       5 * E / (8 * N) := by
     have hx : r / 4 ≤ c.R 0 - c.R (l + 1) + c.ρ (l + 1) := by
       rw [multi_ρ_succ, multi_R_closed, multi_R_zero]
@@ -152,7 +168,7 @@ theorem multi_star {r S s N κ E : ℝ} (hr : 0 < r) (hs : 0 < s) (hN : 0 < N) (
     have hσc : 0 < c.σ (l + 1) := (multi_σ_succ r S s N l).symm ▸ hσ
     obtain ⟨w0, w1⟩ := multi_weight_head hρc hσc (by positivity : 0 < r / 4)
       (by positivity : 0 < s / 3) hx hy
-    rw [multiEps_zero]
+    rw [p11Eps_zero]
     refine ⟨mul_nonneg w0 hE, (mul_le_mul_of_nonneg_right w1 hE).trans (le_of_eq ?_)⟩
     rw [multi_ρ_succ, multi_σ_succ]
     field_simp
@@ -160,16 +176,30 @@ theorem multi_star {r S s N κ E : ℝ} (hr : 0 < r) (hs : 0 < s) (hN : 0 < N) (
   refine ⟨add_nonneg (Finset.sum_nonneg fun j hj => (htail j hj).1) hhead.1, ?_⟩
   have hsum : ∑ j ∈ Finset.range l, (1 / 2) * (c.ρ (l + 1) / (c.R (j + 1) - c.R (l + 1) +
       c.ρ (l + 1)) + c.σ (l + 1) / (c.S (j + 1) - c.S (l + 1) + c.σ (l + 1))) *
-        multiEps E κ (j + 1) ≤ ∑ j ∈ Finset.range l, (1 / 3) * (3 * E / (4 * κ) * (1 / 4) ^ j) :=
+        p11Eps E E₁ (j + 1) ≤ ∑ j ∈ Finset.range l, (1 / 3) * (E₁ * (1 / 4) ^ j) :=
     Finset.sum_le_sum fun j hj => (htail j hj).2
-  have hg : ∑ j ∈ Finset.range l, (1 / 3) * (3 * E / (4 * κ) * (1 / 4) ^ j) ≤
-      (1 / 3) * (3 * E / (4 * κ)) * (4 / 3) := by
+  have hg : ∑ j ∈ Finset.range l, (1 / 3) * (E₁ * (1 / 4) ^ j) ≤ (1 / 3) * E₁ * (4 / 3) := by
     rw [← Finset.mul_sum, ← Finset.mul_sum]
     have := geom_quarter l
-    have h0 : 0 ≤ (1 / 3) * (3 * E / (4 * κ)) := by positivity
+    have h0 : 0 ≤ (1 / 3) * E₁ := by positivity
     nlinarith
-  have : (1 / 3) * (3 * E / (4 * κ)) * (4 / 3) = E / (3 * κ) := by field_simp
+  have h4 : (1 / 3) * E₁ * (4 / 3) ≤ E / (3 * κ) := by
+    have : (1 / 3) * (3 * E / (4 * κ)) * (4 / 3) = E / (3 * κ) := by field_simp
+    rw [← this]
+    have h0 : 0 ≤ (4 / 3 : ℝ) := by norm_num
+    nlinarith
   linarith [hhead.2]
+
+/-- The star norm of stage `l + 1` is at most `E/(3κ) + 5E/(8N)`. -/
+theorem multi_star {r S s N κ E : ℝ} (hr : 0 < r) (hs : 0 < s) (hN : 0 < N) (hκ : 0 < κ)
+    (hE : 0 ≤ E) (l : ℕ) :
+    let c := multiSched r S s N
+    0 ≤ ∑ j : Fin (l + 1), (1 / 2) * (c.ρ (l + 1) / (c.R j - c.R (l + 1) + c.ρ (l + 1)) +
+        c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ j ∧
+    ∑ j : Fin (l + 1), (1 / 2) * (c.ρ (l + 1) / (c.R j - c.R (l + 1) + c.ρ (l + 1)) +
+        c.σ (l + 1) / (c.S j - c.S (l + 1) + c.σ (l + 1))) * multiEps E κ j ≤
+      E / (3 * κ) + 5 * E / (8 * N) :=
+  p11_multi_star hr hs hN hκ hE (by positivity) le_rfl l
 
 end Closed
 
@@ -241,17 +271,21 @@ section Displacement
 
 variable {a s κ E : ℝ} {n : ℕ}
 
-/-- `∑_{i<n} ε_{i+1} ≤ E/κ`, and `n ε₁ ≤ 3E/32`. -/
-theorem multi_tail_sum (hκ : 0 < κ) (hE : 0 ≤ E) :
-    ∑ i ∈ Finset.range n, multiEps E κ (i + 1) ≤ 4 / 3 * (3 * E / (4 * κ)) := by
-  have h0 : 0 ≤ 3 * E / (4 * κ) := by positivity
-  have : ∑ i ∈ Finset.range n, multiEps E κ (i + 1) =
-      3 * E / (4 * κ) * ∑ i ∈ Finset.range n, (1 / 4 : ℝ) ^ i := by
+/-- `∑_{i<n} εᵢ₊₁ ≤ (4/3) E₁`. -/
+theorem p11_multi_tail_sum {E E₁ : ℝ} (hE₁ : 0 ≤ E₁) (n : ℕ) :
+    ∑ i ∈ Finset.range n, p11Eps E E₁ (i + 1) ≤ 4 / 3 * E₁ := by
+  have : ∑ i ∈ Finset.range n, p11Eps E E₁ (i + 1) =
+      E₁ * ∑ i ∈ Finset.range n, (1 / 4 : ℝ) ^ i := by
     rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i _ => multiEps_succ E κ i
+    exact Finset.sum_congr rfl fun i _ => p11Eps_succ E E₁ i
   rw [this]
   have := geom_quarter n
   nlinarith
+
+/-- `∑_{i<n} ε_{i+1} ≤ E/κ`, and `n ε₁ ≤ 3E/32`. -/
+theorem multi_tail_sum (hκ : 0 < κ) (hE : 0 ≤ E) :
+    ∑ i ∈ Finset.range n, multiEps E κ (i + 1) ≤ 4 / 3 * (3 * E / (4 * κ)) :=
+  p11_multi_tail_sum (by positivity) n
 
 theorem multi_n_eps (hκ : 0 < κ) (hE : 0 ≤ E) (hnκ : 8 * (n : ℝ) ≤ κ) :
     (n : ℝ) * (3 * E / (4 * κ)) ≤ 3 * E / 32 := by
@@ -303,6 +337,40 @@ theorem multi_disp_ρ {r : ℝ} (ha : 0 < a) (hr : 0 < r) (hκ : 0 < κ) (hE : 0
   have : 8 * (n : ℝ) * T ≤ 8 * n * (4 / 3 * (3 * E / (4 * κ))) :=
     mul_le_mul_of_nonneg_left hT (by positivity)
   nlinarith
+
+/-- The action-displacement sums of `multi_disp_σ` for the smaller sequence. -/
+theorem p11_multi_disp_σ {E₁ : ℝ} (ha : 0 < a) (hs : 0 < s) (hE : 0 ≤ E)
+    (hE₁κ : E₁ ≤ 3 * E / (4 * κ)) (hn : 1 ≤ n) (hnκ : 8 * (n : ℝ) ≤ κ) (r S : ℝ)
+    (hκ : 0 < κ) :
+    a * s * ∑ i ∈ Finset.range (n + 1),
+      1 * p11Eps E E₁ i / (exp 1 * a * (multiSched r S s n).σ i) ≤ 3 * E := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
+  refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => ?_) (by positivity))
+    (multi_disp_σ ha hs hκ hE hn hnκ r S)
+  have hσ : 0 < (multiSched r S s n).σ i := by
+    rcases i with _ | l
+    · rw [multi_σ_zero]; positivity
+    · rw [multi_σ_succ]; positivity
+  have hle := p11Eps_le hE₁κ i
+  rw [one_mul, one_mul]
+  exact div_le_div_of_nonneg_right hle (by positivity)
+
+/-- The angle-displacement sum of `multi_disp_ρ` for the smaller sequence. -/
+theorem p11_multi_disp_ρ {r E₁ : ℝ} (ha : 0 < a) (hr : 0 < r) (hE : 0 ≤ E)
+    (hE₁κ : E₁ ≤ 3 * E / (4 * κ)) (hn : 1 ≤ n) (hnκ : 8 * (n : ℝ) ≤ κ) (S : ℝ)
+    (hκ : 0 < κ) :
+    a * r * ∑ i ∈ Finset.range (n + 1),
+      1 * p11Eps E E₁ i / (a * (multiSched r S s n).ρ i) ≤ 9 * E := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
+  refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => ?_) (by positivity))
+    (multi_disp_ρ (s := s) ha hr hκ hE hn hnκ S)
+  have hρ : 0 < (multiSched r S s n).ρ i := by
+    rcases i with _ | l
+    · rw [multi_ρ_zero]; positivity
+    · rw [multi_ρ_succ]; positivity
+  have hle := p11Eps_le hE₁κ i
+  rw [one_mul, one_mul]
+  exact div_le_div_of_nonneg_right hle (by positivity)
 
 end Displacement
 

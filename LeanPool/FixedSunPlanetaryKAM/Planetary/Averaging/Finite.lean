@@ -60,10 +60,8 @@ def NfbConcl {D : Set (Fin (a + b) → ℝ)} {r sbar s K α₁ α₂ E : ℝ} {f
 /-- A schedule for the hypotheses of `nfb` exists. -/
 theorem goodSched_of_avg {D : Set (Fin (a + b) → ℝ)} {r sbar s K α₁ α₂ E : ℝ}
     {h : (Fin (a + b) → ℂ) → ℂ} {f : CHam (a + b)} (H : AvgHyp D r sbar s K α₁ α₂ E h f) :
-    GoodSched D r sbar s K α₁ α₂ E h f := by
-  by_cases hcase : Real.exp (-(2 * π * K * s) / 6) ≤ E / (2 * π * α₂ * (r / 8) * (s / 6))
-  · exact goodSched_multi H hcase
-  · exact goodSched_single H (not_le.1 hcase)
+    GoodSched D r sbar s K α₁ α₂ E h f :=
+  (p11_goodSched_of_avg H.toComplex).toReal
 
 /-- `nfb` together with the pointwise bound of `g - f̂₀`. -/
 theorem nfb_core {D : Set (Fin (a + b) → ℝ)} {r sbar s K α₁ α₂ E : ℝ}
@@ -87,7 +85,7 @@ theorem nfb_core {D : Set (Fin (a + b) → ℝ)} {r sbar s K α₁ α₂ E : ℝ
       Sched.U (realBase D) c (m + 1) := Dom_mono hR hSS
   obtain ⟨s1, s2, s3, s4, s5, s6⟩ := finite_struct hS hsc
   have hid := finite_ident hS hsc
-  have hdisp := finite_disp hS hsc
+  have hdisp := finite_disp_scaled hS hsc hr0 hs0 hd1 hd2 hd3
   obtain ⟨t1, t2⟩ := gen_tail hS
   have hcls := (hsc m le_rfl).cls
   have hact : KAM.actionNbhd D (r / 2) = polyNbhd (realBase D) (r / 2) :=
@@ -111,12 +109,7 @@ theorem nfb_core {D : Set (Fin (a + b) → ℝ)} {r sbar s K α₁ α₂ E : ℝ
     · exact ⟨hcls.differentiableOn.mono (Dom_mono hR hSS),
         fun j z hz => hcls.periodic j z (Dom_mono hR hSS hz)⟩
     · exact (hsc m le_rfl).bound.mono hR hSS hε
-    · obtain ⟨d1, d2, d3⟩ := hdisp z (hVsub hz)
-      have hα₁ : 0 < α₁ := lt_of_lt_of_le H.α₂_pos H.α_order
-      refine ⟨?_, ?_, ?_⟩
-      · exact (mul_le_mul_of_nonneg_left d1 (by positivity)).trans hd1
-      · exact (mul_le_mul_of_nonneg_left d2 (by positivity)).trans hd2
-      · exact (mul_le_mul_of_nonneg_left d3 (by positivity)).trans hd3
+    · exact hdisp z (hVsub hz)
   · intro I hI
     rw [hact] at hI
     have hI' : I ∈ polyNbhd (realBase D) (c.R (m + 1)) := polyNbhd_mono hR hI

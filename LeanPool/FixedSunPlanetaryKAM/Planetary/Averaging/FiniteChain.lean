@@ -224,6 +224,27 @@ theorem finite_disp (hS : IterSetup Dc c K α₁ α₂ h f ε m)
       (fun i hi w hw => ((hsc i hi).disp w (stage_sub_big hS hi hw)).2.2) z hz
     exact this
 
+/-- Apply the schedule's scaled displacement budgets to the finite composition. -/
+theorem finite_disp_scaled (hS : IterSetup Dc c K α₁ α₂ h f ε m)
+    (hsc : ∀ i ≤ m, StepConc Dc c K α₁ α₂ h f ε i) {r s E : ℝ} (hr : 0 < r) (hs : 0 < s)
+    (hfirst : (2 * π * α₁) * s * ∑ i ∈ Finset.range (m + 1),
+      1 * ε i / (exp 1 * (2 * π * α₁) * c.σ i) ≤ 3 * E)
+    (hlast : (2 * π * α₂) * s * ∑ i ∈ Finset.range (m + 1),
+      1 * ε i / (exp 1 * (2 * π * α₂) * c.σ i) ≤ 3 * E)
+    (hangle : (2 * π * α₂) * r * ∑ i ∈ Finset.range (m + 1),
+      1 * ε i / (2 * π * α₂ * c.ρ i) ≤ 9 * E) :
+    ∀ z ∈ Sched.U Dc c (m + 1),
+      (2 * π * α₁) * s * ‖firstBlock (b := b) ((c.Ψ Dc K h f m z).2 - z.2)‖ ≤ 3 * E ∧
+      (2 * π * α₂) * s * ‖lastBlock (a := a) ((c.Ψ Dc K h f m z).2 - z.2)‖ ≤ 3 * E ∧
+      (2 * π * α₂) * r * ‖(c.Ψ Dc K h f m z).1 - z.1‖ ≤ 9 * E := by
+  intro z hz
+  obtain ⟨first, last, angle⟩ := finite_disp hS hsc z hz
+  have hα₂ := hS.α₂_pos
+  have hα₁ := hα₂.trans_le hS.α_order
+  exact ⟨(mul_le_mul_of_nonneg_left first (by positivity)).trans hfirst,
+    (mul_le_mul_of_nonneg_left last (by positivity)).trans hlast,
+    (mul_le_mul_of_nonneg_left angle (by positivity)).trans hangle⟩
+
 end Assembly
 
 end KAM.Planetary

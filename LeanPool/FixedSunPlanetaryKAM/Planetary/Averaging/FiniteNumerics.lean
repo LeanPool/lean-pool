@@ -39,17 +39,16 @@ theorem inv_one_sub_le {u t : ℝ} (hu : u ≤ t) (ht : t < 1 / 2) :
     (1 - 2 * u)⁻¹ ≤ (1 - 2 * t)⁻¹ :=
   inv_anti₀ (by linarith) (by linarith)
 
-/-- First step, case A (`q = e^{-κ/6} ≤ y₀ = E/Q`): the remainder is at most `3E/(4κ)`. -/
-theorem step_first {Q E κ q : ℝ} (hQ : 0 < Q) (hE : 0 ≤ E) (hκ : 6 ≤ κ)
+/-- First step, case A with the quadratic bound: the remainder is at most `2 (E/Q) E`. -/
+theorem p11_step_first_quad {Q E κ q : ℝ} (hQ : 0 < Q) (hE : 0 ≤ E) (hκ : 6 ≤ κ)
     (hy : E / Q ≤ 3 / (8 * κ)) (hq0 : 0 ≤ q) (hq : q ≤ E / Q) :
-    (1 - 2 * (1 * E / Q))⁻¹ * (2 * 1 / (Real.exp 1 * Q) * (0 + E) + q) * E ≤ 3 * E / (4 * κ) := by
-  have hκ0 : 0 < κ := by linarith
+    (1 - 2 * (1 * E / Q))⁻¹ * (2 * 1 / (Real.exp 1 * Q) * (0 + E) + q) * E ≤ 2 * (E / Q) * E := by
   set y := E / Q with hyd
   have hEy : E = y * Q := by rw [hyd]; field_simp
   have hy0 : 0 ≤ y := div_nonneg hE hQ.le
   have hy16 : y ≤ 1 / 16 := by
     refine hy.trans ?_
-    rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+    rw [div_le_div_iff₀ (by linarith) (by norm_num)]
     linarith
   have h1 : (1 - 2 * (1 * E / Q))⁻¹ ≤ 8 / 7 := by
     rw [one_mul, ← hyd]
@@ -64,9 +63,16 @@ theorem step_first {Q E κ q : ℝ} (hQ : 0 < Q) (hE : 0 ≤ E) (hκ : 6 ≤ κ)
   have h5 : (1 - 2 * (1 * E / Q))⁻¹ * (2 * 1 / (Real.exp 1 * Q) * (0 + E) + q) ≤
       8 / 7 * (7 / 4 * y) := by
     rw [h2]
-    refine mul_le_mul h1 (by linarith) (by positivity) (by norm_num)
-  calc (1 - 2 * (1 * E / Q))⁻¹ * (2 * 1 / (Real.exp 1 * Q) * (0 + E) + q) * E
-      ≤ (2 * y) * E := mul_le_mul_of_nonneg_right (h5.trans (by linarith)) hE
+    exact mul_le_mul h1 (by linarith) (by positivity) (by norm_num)
+  exact mul_le_mul_of_nonneg_right (h5.trans (by linarith)) hE
+
+/-- First step, case A (`q = e^{-κ/6} ≤ y₀ = E/Q`): the remainder is at most `3E/(4κ)`. -/
+theorem step_first {Q E κ q : ℝ} (hQ : 0 < Q) (hE : 0 ≤ E) (hκ : 6 ≤ κ)
+    (hy : E / Q ≤ 3 / (8 * κ)) (hq0 : 0 ≤ q) (hq : q ≤ E / Q) :
+    (1 - 2 * (1 * E / Q))⁻¹ * (2 * 1 / (Real.exp 1 * Q) * (0 + E) + q) * E ≤ 3 * E / (4 * κ) := by
+  have hκ0 : 0 < κ := by linarith
+  calc
+    _ ≤ 2 * (E / Q) * E := p11_step_first_quad hQ hE hκ hy hq0 hq
     _ ≤ (2 * (3 / (8 * κ))) * E := mul_le_mul_of_nonneg_right (by linarith) hE
     _ = 3 * E / (4 * κ) := by field_simp; ring
 
