@@ -36,16 +36,6 @@ instance sheafPreadditive (X : TopCat.{u}) :
 section ExtDimShift
 variable {C' : Type*} [Category C'] [Abelian C'] [HasExt C']
 
--- Keep the original private declaration in this module when re-exporting the connecting maps.
-/-- If the middle cohomology groups in degrees `n` and `n + 1` are subsingleton, then the
-    connecting morphism `Ext^n(Z, X₃) → Ext^(n+1)(Z, X₁)` is bijective. -/
-private theorem extClass_postcomp_bijective_of_subsingleton_middle
-    (Z : C') {S : ShortComplex C'} (hS : S.ShortExact) (n : ℕ)
-    (h₂n : Subsingleton (Ext Z S.X₂ n))
-    (h₂succ : Subsingleton (Ext Z S.X₂ (n + 1))) :
-    Function.Bijective (hS.extClass.postcomp Z (rfl : n + 1 = n + 1)) :=
-  (extClassPostcompAddEquivOfSubsingletonMiddle Z hS n h₂n h₂succ).bijective
-
 /-- Naturality of the extension class for a morphism of short exact sequences. -/
 private lemma extClass_naturality {S₁ S₂ : ShortComplex C'} (hS₁ : S₁.ShortExact)
     (hS₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂) :

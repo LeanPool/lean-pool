@@ -73,20 +73,11 @@ noncomputable def sheafHFilteredColimitSuccInjCocone :
 
 attribute [local implicit_reducible] sheafHFilteredColimitSuccInjCocone
 
-/-- The cocone obtained by composing the original cocone maps with the injective
-replacement. -/
+/-- The cocone obtained by precomposing the injective replacement cocone with the
+natural monomorphism from the original diagram. -/
 noncomputable def sheafHFilteredColimitSuccIotaCocone : Cocone Y' :=
-  Cocone.mk (sheafHFilteredColimitSuccInjCocone Y').pt
-    { app := fun j ↦
-        (sheafHFilteredColimitSuccEta Y').app j ≫
-          (sheafHFilteredColimitSuccInjCocone Y').ι.app j
-      naturality := fun j j' f ↦ by
-        change Y'.map f ≫ (sheafHFilteredColimitSuccEta Y').app j' ≫
-            (sheafHFilteredColimitSuccInjCocone Y').ι.app j' =
-          ((sheafHFilteredColimitSuccEta Y').app j ≫
-            (sheafHFilteredColimitSuccInjCocone Y').ι.app j) ≫ 𝟙 _
-        rw [Category.comp_id, (sheafHFilteredColimitSuccEta Y').naturality_assoc,
-          (sheafHFilteredColimitSuccInjCocone Y').w] }
+  (Cocone.precompose (sheafHFilteredColimitSuccEta Y')).obj
+    (sheafHFilteredColimitSuccInjCocone Y')
 
 /-- The induced map from the colimit of the original diagram to the colimit of its injective
 replacement. -/
