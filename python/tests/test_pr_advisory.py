@@ -7,6 +7,7 @@ import json
 import subprocess
 
 import pytest
+import yaml
 
 from lean_pool import pr_advisory
 from lean_pool.pr_advisory import (
@@ -27,6 +28,7 @@ from lean_pool.pr_advisory import (
     render_comment,
     update_pr_advisory,
 )
+from lean_pool.registry import RemoteRegistryError
 
 
 def _projects_yaml(*entries: str) -> str:
@@ -340,6 +342,183 @@ def test_rows_are_built_from_the_pull_request_at_the_commit(
 
     assert advisory_rows_for_pr("acme/pool", 7, expected_head="abc") == []
     assert read == [("acme/pool", "base"), ("fork/pool", "abc")]
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        yaml.scanner.ScannerError(problem="mapping values are not allowed here"),
+        ValueError("duplicate YAML field: title"),
+        ValueError("a.yaml: filename must match the project slug"),
+    ],
+)
+def test_invalid_card_at_the_head_is_named_and_not_a_failure(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    error: Exception,
+) -> None:
+    """The required checks report a bad card; the advisory run must not crash on it."""
+
+    def fake_remote_text(repo: str, sha: str, fetch: object) -> str:
+        if sha == "abc":
+            raise error
+        return _projects_yaml()
+
+    monkeypatch.setattr(
+        pr_advisory, "_fetch_pr_ref", lambda *_: _pull_request("open", "abc")
+    )
+    monkeypatch.setattr(pr_advisory, "remote_text", fake_remote_text)
+
+    assert main(["--repo", "acme/pool", "--pr-number", "7"]) == 0
+    printed = capsys.readouterr().out
+    assert "PR #7: its project cards cannot be read:" in printed
+    assert "PR #7: invalid-card" in printed
+
+
+@pytest.mark.parametrize(
+    "head_text",
+    [
+        "projects:\n- slug: a\n  title: Bounds: a survey\n",
+        "projects:\n- slug: a\n  [metadata]: present\n",
+    ],
+)
+def test_invalid_legacy_registry_at_the_head_does_not_stop_the_batch(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    head_text: str,
+) -> None:
+    """A legacy registry arrives unparsed; the next pull request still runs."""
+
+    def fake_remote_text(repo: str, sha: str, fetch: object) -> str:
+        return head_text if sha == "abc" else _projects_yaml()
+
+    def fake_pr_ref(repo: str, number: int) -> PullRequestRef:
+        head = "abc" if number == 7 else "other"
+        return PullRequestRef(number, "acme/pool", "base", "fork/pool", head)
+
+    monkeypatch.setattr(pr_advisory, "_fetch_pr_ref", fake_pr_ref)
+    monkeypatch.setattr(pr_advisory, "remote_text", fake_remote_text)
+
+    arguments = ["--repo", "acme/pool", "--pr-number", "7", "--pr-number", "8"]
+    assert main(arguments) == 0
+    printed = capsys.readouterr().out
+    assert "PR #7: invalid-card" in printed
+    assert "PR #8: skipped" in printed
+
+
+@pytest.mark.parametrize(
+    ("answer", "action", "status"),
+    [
+        # Not JSON: nothing is known about the pull request's registry.
+        ("<html>Bad Gateway</html>", "comment-failed", 1),
+        # Not base64 in a base64 field: the same.
+        (json.dumps({"encoding": "base64", "content": "%%%"}), "comment-failed", 1),
+        # Text that is not even ASCII raises a plain ValueError in the decoder.
+        (
+            json.dumps({"encoding": "base64", "content": "caf\u00e9"}),
+            "comment-failed",
+            1,
+        ),
+        # A file that is not UTF-8 is what the pull request contains.
+        (
+            json.dumps(
+                {"encoding": "base64", "content": base64.b64encode(b"\xff").decode()}
+            ),
+            "invalid-card",
+            0,
+        ),
+    ],
+)
+def test_unreadable_legacy_lookup_at_the_head_is_classified_at_the_read(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    answer: str,
+    action: str,
+    status: int,
+) -> None:
+    """Only a confirmed content error may end as a successful invalid-card run."""
+
+    def fake_run_gh(*args: str, stdin: str | None = None) -> str:
+        endpoint = args[1]
+        if "contents/LeanPool/projects.yml?ref=abc" in endpoint:
+            return answer
+        if "contents/" in endpoint:
+            return json.dumps(
+                {
+                    "encoding": "base64",
+                    "content": base64.b64encode(_projects_yaml().encode()).decode(),
+                }
+            )
+        raise AssertionError(f"unexpected gh call: {args}")
+
+    def fake_pr_ref(repo: str, number: int) -> PullRequestRef:
+        head = "abc" if number == 7 else "other"
+        return PullRequestRef(number, "acme/pool", "base", "fork/pool", head)
+
+    monkeypatch.setattr(pr_advisory, "_fetch_pr_ref", fake_pr_ref)
+    monkeypatch.setattr(pr_advisory, "run_gh", fake_run_gh)
+
+    arguments = ["--repo", "acme/pool", "--pr-number", "7", "--pr-number", "8"]
+    assert main(arguments) == status
+    printed = capsys.readouterr().out
+    assert f"PR #7: {action}" in printed
+    assert "PR #8: skipped" in printed
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        RemoteRegistryError("GitHub registry tree is unavailable"),
+        subprocess.CalledProcessError(
+            1, ["gh", "api", "graphql"], stderr="gh: HTTP 502"
+        ),
+        subprocess.TimeoutExpired(["gh", "api", "graphql"], 60),
+    ],
+)
+@pytest.mark.parametrize("failing", ["base", "abc"])
+def test_unread_registry_fails_the_run_after_the_other_pull_requests(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    error: Exception,
+    failing: str,
+) -> None:
+    """GitHub not answering is a failure to see, never a skipped advisory."""
+
+    def fake_remote_text(repo: str, sha: str, fetch: object) -> str:
+        if sha == failing:
+            raise error
+        return _projects_yaml()
+
+    def fake_pr_ref(repo: str, number: int) -> PullRequestRef:
+        head = "abc" if number == 7 else "other"
+        base = "base" if number == 7 else "other-base"
+        return PullRequestRef(number, "acme/pool", base, "fork/pool", head)
+
+    monkeypatch.setattr(pr_advisory, "_fetch_pr_ref", fake_pr_ref)
+    monkeypatch.setattr(pr_advisory, "remote_text", fake_remote_text)
+
+    arguments = ["--repo", "acme/pool", "--pr-number", "7", "--pr-number", "8"]
+    assert main(arguments) == 1
+    printed = capsys.readouterr().out
+    assert "PR #7: comment-failed" in printed
+    assert "PR #8: skipped" in printed
+
+
+def test_invalid_registry_at_the_base_is_not_blamed_on_the_pull_request(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Only the pull request's own commit can make its cards invalid."""
+
+    def fake_remote_text(repo: str, sha: str, fetch: object) -> str:
+        raise ValueError("duplicate YAML field: title")
+
+    monkeypatch.setattr(
+        pr_advisory, "_fetch_pr_ref", lambda *_: _pull_request("open", "abc")
+    )
+    monkeypatch.setattr(pr_advisory, "remote_text", fake_remote_text)
+
+    with pytest.raises(ValueError, match="duplicate YAML field"):
+        advisory_rows_for_pr("acme/pool", 7, expected_head="abc")
 
 
 def _post_for_commit(
