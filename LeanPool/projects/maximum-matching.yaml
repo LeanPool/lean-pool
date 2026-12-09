@@ -1,0 +1,46 @@
+slug: maximum-matching
+title: Verified blocking phases for maximum matching
+summary: >-
+  Implements maximum-cardinality matching in finite simple graphs on Fin n.
+  Each nonempty blocking phase finds a maximal family of vertex-disjoint shortest
+  augmenting paths. The executable phase driver uses blossom contraction,
+  double depth-first search and path recovery, and returns a maximum matching.
+branch: graph algorithms
+entry_module: LeanPool.MaximumMatching
+authors:
+- Ziyang Jin
+source:
+  title: Verified Blocking Phases for Maximum Matching in Lean 4
+  url: https://aixiv.online/abs/2611.02026
+  github_repo: ziyang-theory/maximum_matching
+  commit: c1cc42635aaec7a53f2479a8c2f095491432fd36
+  announcement_url: https://github.com/ziyang-theory/maximum_matching/releases/tag/v0.1.0
+  announcement_date: '2026-11-06T06:33:30Z'
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ziyang Jin selected the problem and directed the project. The accompanying
+  verification paper credits GPT-6.1 Astra with writing the Lean implementation
+  and proofs.
+main_declarations:
+- MaximumMatching.Search.blockingPhase_shortestBlocking
+- MaximumMatching.Search.maximumMatching_isMaximum
+main_results:
+- declaration: MaximumMatching.Search.blockingPhase_shortestBlocking
+  informal: >-
+    A nonempty concrete phase returns a maximal family of vertex-disjoint
+    augmenting paths having the shortest augmenting length in the input matching.
+  source_ref: Section 3.1 (The Blocking-Phase Contract) of the accompanying paper.
+- declaration: MaximumMatching.Search.maximumMatching_isMaximum
+  informal: >-
+    For every finite simple graph on Fin n with decidable adjacency, the executable
+    solver returns a matching with at least as many edges as any other matching.
+  source_ref: Section 3 (Correctness of the Lean Solver) of the accompanying paper.
+tags:
+- matching
+- graph-algorithms
+- verified-algorithms
+msc:
+- 05C70
+- 68R10
