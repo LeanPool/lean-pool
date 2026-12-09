@@ -299,17 +299,34 @@ jobs:
       # the PR head, which may predate that action. Workflow Lint keeps the
       # two identical.
       - name: Free runner disk space
+        env:
+          LEAN_POOL_CLEANUP_PATHS: |-
+            /usr/share/dotnet
+            /opt/ghc
+            /usr/local/.ghcup
+            /opt/hostedtoolcache/CodeQL
+            /usr/share/swift
+            /opt/hostedtoolcache/go
+            /opt/hostedtoolcache/node
+            /opt/hostedtoolcache/PyPy
+            /opt/hostedtoolcache/Python
+            /opt/hostedtoolcache/Ruby
+            /usr/local/share/powershell
+            /usr/local/share/chromium
+            /opt/google
+            /opt/microsoft
+            /usr/lib/firefox
+            /usr/lib/jvm
+            /usr/lib/google-cloud-sdk
+            /opt/az
+            /usr/local/aws-cli
+            /usr/local/aws-sam-cli
+            /opt/pipx
+            /home/runner/.rustup
         run: |
           docker system prune --all --force > /dev/null &
-          printf '%s\n' /usr/share/dotnet /usr/local/lib/android/sdk/* /opt/ghc \
-            /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift \
-            /opt/hostedtoolcache/go /opt/hostedtoolcache/node \
-            /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/Python \
-            /opt/hostedtoolcache/Ruby /usr/local/share/powershell \
-            /usr/local/share/chromium /opt/google /opt/microsoft \
-            /usr/lib/firefox /usr/lib/jvm /usr/lib/google-cloud-sdk /opt/az \
-            /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx \
-            /home/runner/.rustup | sudo xargs -d '\n' -n 1 -P 0 rm -rf
+          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
           sudo rm -rf /usr/local/lib/android
           wait
           df -h /
@@ -441,17 +458,34 @@ jobs:
       # the PR head, which may predate that action. Workflow Lint keeps the
       # two identical.
       - name: Free runner disk space
+        env:
+          LEAN_POOL_CLEANUP_PATHS: |-
+            /usr/share/dotnet
+            /opt/ghc
+            /usr/local/.ghcup
+            /opt/hostedtoolcache/CodeQL
+            /usr/share/swift
+            /opt/hostedtoolcache/go
+            /opt/hostedtoolcache/node
+            /opt/hostedtoolcache/PyPy
+            /opt/hostedtoolcache/Python
+            /opt/hostedtoolcache/Ruby
+            /usr/local/share/powershell
+            /usr/local/share/chromium
+            /opt/google
+            /opt/microsoft
+            /usr/lib/firefox
+            /usr/lib/jvm
+            /usr/lib/google-cloud-sdk
+            /opt/az
+            /usr/local/aws-cli
+            /usr/local/aws-sam-cli
+            /opt/pipx
+            /home/runner/.rustup
         run: |
           docker system prune --all --force > /dev/null &
-          printf '%s\n' /usr/share/dotnet /usr/local/lib/android/sdk/* /opt/ghc \
-            /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift \
-            /opt/hostedtoolcache/go /opt/hostedtoolcache/node \
-            /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/Python \
-            /opt/hostedtoolcache/Ruby /usr/local/share/powershell \
-            /usr/local/share/chromium /opt/google /opt/microsoft \
-            /usr/lib/firefox /usr/lib/jvm /usr/lib/google-cloud-sdk /opt/az \
-            /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx \
-            /home/runner/.rustup | sudo xargs -d '\n' -n 1 -P 0 rm -rf
+          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
           sudo rm -rf /usr/local/lib/android
           wait
           df -h /

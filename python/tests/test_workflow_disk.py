@@ -6,13 +6,19 @@ import yaml
 
 from lean_pool.workflow_disk import (
     ACTION_PATH,
+    CLEANUP_SCRIPT,
+    CLEANUP_VARIABLE,
+    archive_errors,
     cleanup_errors,
-    cleanup_script,
+    cleanup_step,
     workflow_errors,
 )
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-SCRIPT = "sudo rm -rf /usr/share/dotnet /usr/local/lib/android\ndf -h /\n"
+CLEANUP = {
+    "run": CLEANUP_SCRIPT,
+    "env": {CLEANUP_VARIABLE: "/usr/share/dotnet\n/usr/local/lib/android"},
+}
 CHECKOUT = {"uses": "actions/checkout@sha"}
 FREE = {"name": "Free runner disk space", "uses": "./.github/actions/free-disk-space"}
 RESTORE = {
@@ -22,13 +28,13 @@ RESTORE = {
 }
 
 
-def write_repository(root: Path, steps: list[dict], script: str = SCRIPT) -> Path:
+def write_repository(root: Path, steps: list[dict], cleanup: dict = CLEANUP) -> Path:
     """Create a repository with the shared action and one single-job workflow."""
     action = root / ACTION_PATH
     action.parent.mkdir(parents=True)
     action.write_text(
         yaml.safe_dump(
-            {"runs": {"using": "composite", "steps": [{"run": script}]}},
+            {"runs": {"using": "composite", "steps": [cleanup]}},
         )
     )
     workflows = root / ".github/workflows"
@@ -59,15 +65,15 @@ def test_cleanup_after_restore_fails(tmp_path):
 
 def test_shared_action_or_exact_inline_copy_passes(tmp_path):
     """Both the shared action and an identical inline script are accepted."""
-    inline = {"name": "Free runner disk space", "run": SCRIPT}
+    inline = {"name": "Free runner disk space", **CLEANUP}
     assert workflow_errors(write_repository(tmp_path / "a", [FREE, RESTORE])) == []
     assert workflow_errors(write_repository(tmp_path / "b", [inline, RESTORE])) == []
 
 
 def test_drifted_inline_copy_fails(tmp_path):
     """An inline cleanup that no longer matches the shared action is reported."""
-    drifted = {"run": "sudo rm -rf /usr/share/dotnet\ndf -h /\n"}
-    errors = workflow_errors(write_repository(tmp_path, [drifted, RESTORE]))
+    drifted = cleanup("/opt/hostedtoolcache/uv")
+    errors = workflow_errors(write_repository(tmp_path, [drifted, FREE, RESTORE]))
     assert any("differs from" in error for error in errors)
 
 
@@ -124,16 +130,16 @@ def test_every_restore_is_checked_not_only_the_first(tmp_path):
     assert len(errors) == 1
 
 
-def cleanup(*paths: str) -> str:
-    """A cleanup script that deletes the given shell words."""
-    return f"sudo rm -rf /usr/share/dotnet {' '.join(paths)}\ndf -h /\n"
+def cleanup(*paths: str) -> dict:
+    """A cleanup step that deletes the given literal paths."""
+    return {**CLEANUP, "env": {CLEANUP_VARIABLE: "\n".join(paths)}}
 
 
 def test_cleanup_may_delete_named_runtimes_in_the_tool_cache():
     """Named runtimes beside `uv` are not what later steps install."""
-    script = cleanup("/opt/hostedtoolcache/CodeQL", "/opt/hostedtoolcache/Python")
-    assert cleanup_errors(script) == []
-    assert cleanup_errors(cleanup_script(REPOSITORY)) == []
+    step = cleanup("/opt/hostedtoolcache/CodeQL", "/opt/hostedtoolcache/Python")
+    assert cleanup_errors(step) == []
+    assert cleanup_errors(cleanup_step(REPOSITORY)) == []
 
 
 def test_cleanup_that_deletes_the_tool_cache_or_uv_fails():
@@ -150,33 +156,26 @@ def test_cleanup_that_deletes_the_tool_cache_or_uv_fails():
         assert len(cleanup_errors(cleanup(path))) == 1, path
 
 
-def test_quoted_and_continued_cleanup_paths_are_judged_like_bare_ones():
-    """Quoting or a line continuation must not hide a protected path."""
-    assert len(cleanup_errors(cleanup('"/opt/hostedtoolcache"'))) == 1
-    assert len(cleanup_errors(cleanup("'/opt/hostedtoolcache/uv'"))) == 1
-    continued = "sudo rm -rf /usr/share/dotnet \\\n  /opt/hostedtoolcache\ndf -h /\n"
-    assert len(cleanup_errors(continued)) == 1
+def test_cleanup_target_list_rejects_shell_syntax_and_path_traversal():
+    """Quoting, continuations and shell expansion cannot disguise a target."""
+    for path in (
+        '"/opt/hostedtoolcache"',
+        "'/opt/hostedtoolcache/uv'",
+        "/opt/hosted\\\ntoolcache",
+        "/usr/share/dotnet \\\n  /opt/hostedtoolcache",
+        "/opt/runtimes/../hostedtoolcache",
+        "${{ env.RUNNER_TOOL_CACHE }}",
+    ):
+        assert cleanup_errors(cleanup(path)), path
 
 
-def test_continuation_inside_a_cleanup_path_is_joined_as_bash_joins_it():
-    """Bash deletes a backslash-newline, so the two halves are one path."""
-    script = "sudo rm -rf /usr/share/dotnet /opt/hosted\\\ntoolcache\ndf -h /\n"
-    assert len(cleanup_errors(script)) == 1
-
-
-def test_hash_inside_a_word_is_not_a_comment():
-    """Bash starts a comment only at an unquoted `#` that begins a word."""
-    script = "sudo rm -rf /usr/share/dotnet#old /opt/hostedtoolcache\ndf -h /\n"
-    assert len(cleanup_errors(script)) == 1
-    quoted = "sudo rm -rf /usr/share/dotnet '#' /opt/hostedtoolcache\ndf -h /\n"
-    assert len(cleanup_errors(quoted)) == 1
-    commented = "sudo rm -rf /usr/share/dotnet # /opt/hostedtoolcache\ndf -h /\n"
-    assert cleanup_errors(commented) == []
-
-
-def test_unparsable_cleanup_script_fails():
-    """A script the check cannot read as shell words is not waved through."""
-    assert len(cleanup_errors("sudo rm -rf '/usr/share/dotnet\ndf -h /\n")) == 1
+def test_cleanup_script_rejects_shell_commands_outside_the_fixed_form():
+    """A hash after an escaped space cannot hide a protected path."""
+    unsafe_command = r"sudo rm -rf /usr/share/dotnet\ #x /opt/hostedtoolcache"
+    run = f"{CLEANUP_SCRIPT}\n{unsafe_command}"
+    errors = cleanup_errors({**CLEANUP, "run": run})
+    assert len(errors) == 1
+    assert "fixed LEAN_POOL_CLEANUP_PATHS script" in errors[0]
 
 
 def test_workflow_lint_reports_a_cleanup_that_deletes_the_tool_cache(tmp_path):
@@ -187,8 +186,15 @@ def test_workflow_lint_reports_a_cleanup_that_deletes_the_tool_cache(tmp_path):
     assert "/opt/hostedtoolcache/uv" in errors[0]
 
 
-PACK = {"run": "PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack\n"}
-REMOVE = {"if": "always()", "run": "rm -f lean-pool-build.tar.zst"}
+PACK = {
+    "id": "pack-build-archive",
+    "run": "PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack\n",
+}
+REMOVE = {
+    "id": "remove-build-archive",
+    "if": "always()",
+    "run": "rm -f lean-pool-build.tar.zst",
+}
 SAVE = {**RESTORE, "name": "Save pool build", "uses": "actions/cache/save@sha"}
 
 
@@ -207,7 +213,7 @@ def test_save_after_removing_the_packed_archive_passes(tmp_path):
 
 def test_conditional_archive_removal_does_not_cover_the_save(tmp_path):
     """The save runs after failures too, so the removal must always run."""
-    conditional = {"run": REMOVE["run"]}
+    conditional = {**REMOVE, "if": "success()"}
     errors = workflow_errors(
         write_repository(tmp_path, [FREE, PACK, conditional, SAVE])
     )
@@ -239,15 +245,42 @@ def test_only_the_removal_command_itself_clears_the_archive(tmp_path):
             "echo rm -f lean-pool-build.tar.zst",
             "rm -f lean-pool-build.tar.zst.sha256",
             "rm -f lean-pool-build.tar.zst#old",
+            "cat <<'EOF'\nrm -f lean-pool-build.tar.zst\nEOF",
+            "set -euo pipefail\nrm -f lean-pool-build.tar.zst",
         )
     ):
-        step = {"if": "always()", "run": run}
+        step = {**REMOVE, "run": run}
         root = write_repository(tmp_path / str(index), [FREE, PACK, step, SAVE])
         assert len(workflow_errors(root)) == 1, run
 
 
-def test_removal_command_among_other_lines_clears_the_archive(tmp_path):
-    """The command may share its step with other lines and a trailing comment."""
-    run = "set -euo pipefail\nrm -f lean-pool-build.tar.zst  # uploaded above\n"
-    steps = [FREE, PACK, {"if": "always()", "run": run}, SAVE]
-    assert workflow_errors(write_repository(tmp_path, steps)) == []
+def test_continued_pack_command_still_counts_as_a_producer():
+    """A continuation before pack cannot hide the producer from Workflow Lint."""
+    producer = {"run": "python3 -m lean_pool.ci_artifacts \\\n  pack"}
+    assert len(archive_errors("job build", [producer, SAVE])) == 1
+
+
+def test_step_id_identifies_the_producer_even_when_the_command_changes():
+    """The pack step ID keeps the check independent of command formatting."""
+    producer = {**PACK, "run": "./build-documentation-archive"}
+    assert len(archive_errors("job build", [producer, SAVE])) == 1
+
+
+def test_archive_removal_must_use_the_pack_working_directory():
+    """An inherited directory and its equivalent explicit path match."""
+    wrong = {**REMOVE, "working-directory": "elsewhere"}
+    assert len(archive_errors("job build", [PACK, wrong, SAVE], "pool")) == 1
+    matching = {**REMOVE, "working-directory": "./pool"}
+    assert archive_errors("job build", [PACK, matching, SAVE], "pool") == []
+
+
+def test_both_pool_cache_saves_require_the_archive_removal_to_succeed():
+    """The cache save may run after unrelated failures if archive removal passed."""
+    workflow = REPOSITORY / ".github/workflows/lean_action_ci.yml"
+    jobs = yaml.safe_load(workflow.read_text())["jobs"]
+    for job in ("build", "finalize"):
+        steps = jobs[job]["steps"]
+        save = next(step for step in steps if step.get("id") == "save-build")
+        conditions = save["if"].split(" && ")
+        assert conditions[0] == "always()"
+        assert "steps.remove-build-archive.outcome == 'success'" in conditions

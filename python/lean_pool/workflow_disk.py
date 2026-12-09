@@ -11,8 +11,7 @@ check fails Workflow Lint when a job skips the cleanup or keeps that archive.
 from __future__ import annotations
 
 import argparse
-import shlex
-from fnmatch import fnmatchcase
+import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -24,76 +23,49 @@ ACTION_PATH = Path(".github/actions/free-disk-space/action.yml")
 ACTION_REFERENCE = "./.github/actions/free-disk-space"
 POOL_BUILD_CACHE_PREFIX = "LeanPoolBuild-"
 CLEANUP_MARKER = "/usr/share/dotnet"
+CLEANUP_VARIABLE = "LEAN_POOL_CLEANUP_PATHS"
+CLEANUP_SCRIPT = r"""docker system prune --all --force > /dev/null &
+printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+  | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+sudo rm -rf /usr/local/lib/android
+wait
+df -h /"""
+CLEANUP_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+")
 RESTORING_ACTIONS = ("actions/cache@", "actions/cache/restore@")
 SAVING_ACTION = "actions/cache/save@"
 # Restores at its step and saves when the job ends.
 COMBINED_ACTION = "actions/cache@"
-PACK_COMMAND = "lean_pool.ci_artifacts pack"
+PACK_STEP = "pack-build-archive"
+PACK_COMMAND = re.compile(r"\blean_pool\.ci_artifacts[ \t]+pack\b")
+REMOVAL_STEP = "remove-build-archive"
 # `setup-uv` installs here after the cleanup in some jobs and before it in none
 # today; nothing checks that order, so the cleanup may never delete it.
 KEPT_TOOL = PurePosixPath("/opt/hostedtoolcache/uv")
-ARCHIVE_REMOVAL = ["rm", "-f", ARCHIVE_NAME]
+ARCHIVE_REMOVAL = f"rm -f {ARCHIVE_NAME}"
 
 
-def cleanup_script(root: Path) -> str:
-    """Return the shell script the shared free-disk-space action runs."""
+def cleanup_step(root: Path) -> dict[str, Any]:
+    """Return the cleanup step from the shared free-disk-space action."""
     action = yaml.safe_load((root / ACTION_PATH).read_text())
-    return action["runs"]["steps"][0]["run"].strip()
+    return action["runs"]["steps"][0]
 
 
-def without_comment(line: str) -> str:
-    """Cut a line where Bash starts a comment: an unquoted `#` that begins a word."""
-    quote = ""
-    escaped = False
-    for index, character in enumerate(line):
-        if escaped:
-            escaped = False
-        elif character == "\\" and quote != "'":
-            escaped = True
-        elif quote:
-            quote = "" if character == quote else quote
-        elif character in "'\"":
-            quote = character
-        elif character == "#" and (index == 0 or line[index - 1].isspace()):
-            return line[:index]
-    return line
-
-
-def shell_commands(script: str) -> list[list[str]] | None:
-    """Split a script into the words of each line as Bash reads them.
-
-    Bash deletes a backslash-newline, also inside a word, drops comments and
-    removes quotes. ``None`` means a line could not be parsed.
-    """
-    commands = []
-    for line in script.replace("\\\n", "").splitlines():
-        try:
-            commands.append(shlex.split(without_comment(line)))
-        except ValueError:
-            return None
-    return commands
-
-
-def cleanup_errors(script: str) -> list[str]:
-    """Report cleanup paths that would delete a tool later steps install.
-
-    Shell quoting is applied first, so a quoted path is judged like a bare one.
-    """
-    commands = shell_commands(script)
-    if commands is None:
-        return [f"{ACTION_PATH}: the cleanup script cannot be parsed as shell words"]
-    words = [word for command in commands for word in command]
-    # Not the root: `df -h /` names it, and no cleanup deletes it.
-    kept = [KEPT_TOOL, *KEPT_TOOL.parents][:-1]
+def cleanup_errors(step: dict[str, Any]) -> list[str]:
+    """Check the cleanup's literal path list and the script that consumes it."""
+    if str(step.get("run", "")).strip() != CLEANUP_SCRIPT:
+        return [f"{ACTION_PATH}: cleanup must use the fixed {CLEANUP_VARIABLE} script"]
+    paths = (step.get("env") or {}).get(CLEANUP_VARIABLE)
+    if not isinstance(paths, str) or not paths.strip():
+        return [f"{ACTION_PATH}: set {CLEANUP_VARIABLE} to one absolute path per line"]
     errors = []
-    for word in words:
-        if not word.startswith("/"):
+    for entry in paths.split("\n"):
+        if not CLEANUP_PATH.fullmatch(entry) or {".", ".."} & set(entry.split("/")):
+            errors.append(f"{ACTION_PATH}: cleanup path {entry!r} must be literal")
             continue
-        pattern = word.rstrip("/") or "/"
-        inside = PurePosixPath(pattern).is_relative_to(KEPT_TOOL)
-        if inside or any(fnmatchcase(str(path), pattern) for path in kept):
+        path = PurePosixPath(entry)
+        if path.is_relative_to(KEPT_TOOL) or KEPT_TOOL.is_relative_to(path):
             errors.append(
-                f"{ACTION_PATH}: the cleanup names {word}, which deletes "
+                f"{ACTION_PATH}: the cleanup names {entry}, which deletes "
                 f"{KEPT_TOOL}; delete named runtimes in the tool cache instead"
             )
     return errors
@@ -117,28 +89,42 @@ def caches_pool_build(step: dict[str, Any], action: str) -> bool:
     return POOL_BUILD_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
 
 
+def packs_archive(step: dict[str, Any]) -> bool:
+    """Identify the pack step, including literal calls in older workflow versions."""
+    if step.get("id") == PACK_STEP:
+        return True
+    run = str(step.get("run", "")).replace("\\\n", "")
+    return PACK_COMMAND.search(run) is not None
+
+
 def removes_archive(step: dict[str, Any]) -> bool:
-    """Whether a step always runs the removal command itself, on its own line."""
-    commands = shell_commands(str(step.get("run", "")))
-    return step.get("if") == "always()" and ARCHIVE_REMOVAL in (commands or [])
+    """Recognize a standalone removal that runs even after earlier failures."""
+    return (
+        step.get("id") == REMOVAL_STEP
+        and step.get("if") == "always()"
+        and not step.get("continue-on-error", False)
+        and str(step.get("run", "")).strip() == ARCHIVE_REMOVAL
+    )
 
 
-def archive_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
+def archive_errors(
+    location: str, steps: list[dict[str, Any]], default_directory: str = "."
+) -> list[str]:
     """Report a pool build save that runs while the packed archive is on disk."""
     errors = []
-    packed = False
+    packed_directories: set[PurePosixPath] = set()
     saved_at_job_end = None
     for step in steps:
-        run = str(step.get("run", ""))
-        if PACK_COMMAND in run:
-            packed = True
+        directory = PurePosixPath(step.get("working-directory") or default_directory)
+        if packs_archive(step):
+            packed_directories.add(directory)
         elif removes_archive(step):
-            packed = False
+            packed_directories.discard(directory)
         elif caches_pool_build(step, COMBINED_ACTION):
             saved_at_job_end = step
-        elif packed and caches_pool_build(step, SAVING_ACTION):
+        elif packed_directories and caches_pool_build(step, SAVING_ACTION):
             errors.append(archive_error(location, step))
-    if packed and saved_at_job_end is not None:
+    if packed_directories and saved_at_job_end is not None:
         errors.append(archive_error(location, saved_at_job_end))
     return errors
 
@@ -147,32 +133,43 @@ def archive_error(location: str, step: dict[str, Any]) -> str:
     """Describe a save that would write beside the packed archive."""
     return (
         f"{location}: step {step.get('name', step['uses'])!r} saves the pool "
-        f"build cache while {ARCHIVE_NAME} is still on disk; add a step with "
-        f"`if: always()` that runs `{shlex.join(ARCHIVE_REMOVAL)}` after the archive "
-        f"is uploaded"
+        f"build cache while {ARCHIVE_NAME} is still on disk; after upload, add "
+        f"a standalone `{REMOVAL_STEP}` step with `if: always()` that runs "
+        f"`{ARCHIVE_REMOVAL}` in the pack step's working directory"
     )
 
 
-def frees_disk(step: dict[str, Any], script: str) -> bool:
+def copies_cleanup(step: dict[str, Any], shared_cleanup: dict[str, Any]) -> bool:
+    """Whether an inline cleanup has the same script and paths as the action."""
+    script = str(step.get("run", "")).strip()
+    shared_script = str(shared_cleanup.get("run", "")).strip()
+    return script == shared_script and step.get("env") == shared_cleanup.get("env")
+
+
+def frees_disk(step: dict[str, Any], shared_cleanup: dict[str, Any]) -> bool:
     """Whether a step runs the shared cleanup, as the action or an exact copy."""
-    if step.get("uses") == ACTION_REFERENCE:
-        return True
-    return str(step.get("run", "")).strip() == script
+    return step.get("uses") == ACTION_REFERENCE or copies_cleanup(step, shared_cleanup)
 
 
-def job_errors(location: str, steps: list[dict[str, Any]], script: str) -> list[str]:
+def job_errors(
+    location: str, steps: list[dict[str, Any]], shared_cleanup: dict[str, Any]
+) -> list[str]:
     """Report a missing, late, or drifted cleanup step in one job."""
     errors = []
     for step in steps:
         run = str(step.get("run", ""))
-        if CLEANUP_MARKER in run and run.strip() != script:
+        env = step.get("env") or {}
+        inline_cleanup = (
+            CLEANUP_MARKER in run or CLEANUP_VARIABLE in run or CLEANUP_VARIABLE in env
+        )
+        if inline_cleanup and not copies_cleanup(step, shared_cleanup):
             errors.append(
                 f"{location}: inline disk cleanup differs from {ACTION_PATH}; "
-                f"use `uses: {ACTION_REFERENCE}` or copy its script exactly"
+                f"use `uses: {ACTION_REFERENCE}` or copy its script and paths exactly"
             )
     cleanup_conditions = []
     for step in steps:
-        if frees_disk(step, script):
+        if frees_disk(step, shared_cleanup):
             cleanup_conditions.append(step.get("if"))
         elif restores_pool_build(step):
             # A conditional cleanup only covers a restore with the same condition.
@@ -188,16 +185,27 @@ def job_errors(location: str, steps: list[dict[str, Any]], script: str) -> list[
 
 def workflow_errors(root: Path) -> list[str]:
     """Check every job in every workflow under ``root``."""
-    script = cleanup_script(root)
-    errors = cleanup_errors(script)
+    shared_cleanup = cleanup_step(root)
+    errors = cleanup_errors(shared_cleanup)
     for path in sorted((root / ".github/workflows").glob("*.y*ml")):
         workflow = yaml.safe_load(path.read_text()) or {}
         for name, job in (workflow.get("jobs") or {}).items():
             location = f"{path.relative_to(root)} job {name}"
             steps = job.get("steps") or []
-            errors.extend(job_errors(location, steps, script))
-            errors.extend(archive_errors(location, steps))
+            errors.extend(job_errors(location, steps, shared_cleanup))
+            directory = (
+                default_working_directory(job)
+                or default_working_directory(workflow)
+                or "."
+            )
+            errors.extend(archive_errors(location, steps, directory))
     return errors
+
+
+def default_working_directory(scope: dict[str, Any]) -> str | None:
+    """Read a workflow or job's default directory for run steps."""
+    run_defaults = (scope.get("defaults") or {}).get("run") or {}
+    return run_defaults.get("working-directory")
 
 
 def main() -> None:

@@ -429,6 +429,7 @@ jobs:
       # only its own projects; the verifier overlays them on the main cache.
       # A cold merge-queue build publishes it too, for main to restore.
       - name: Package build for documentation
+        id: pack-build-archive
         if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
         env:
           BUILD_EVENT: ${{ github.event_name }}
@@ -454,8 +455,9 @@ jobs:
       # `Save pool build` writes a cache archive as large as this one. Both
       # beside the build they hold filled the runner's disk, so this one goes
       # as soon as it is uploaded, also when an earlier step failed: the save
-      # runs then too.
+      # can run after unrelated failures if removal succeeds.
       - name: Remove the uploaded build archive
+        id: remove-build-archive
         if: always()
         run: rm -f lean-pool-build.tar.zst
 
@@ -557,7 +559,7 @@ jobs:
 
       - name: Save pool build
         id: save-build
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && steps.remove-build-archive.outcome == 'success' && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
@@ -930,6 +932,7 @@ jobs:
       # only its own projects; the verifier overlays them on the main cache.
       # A cold merge-queue build publishes it too, for main to restore.
       - name: Package build for documentation
+        id: pack-build-archive
         if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
         env:
           BUILD_EVENT: ${{ github.event_name }}
@@ -955,8 +958,9 @@ jobs:
       # `Save pool build` writes a cache archive as large as this one. Both
       # beside the build they hold filled the runner's disk, so this one goes
       # as soon as it is uploaded, also when an earlier step failed: the save
-      # runs then too.
+      # can run after unrelated failures if removal succeeds.
       - name: Remove the uploaded build archive
+        id: remove-build-archive
         if: always()
         run: rm -f lean-pool-build.tar.zst
 
@@ -1073,7 +1077,7 @@ jobs:
 
       - name: Save pool build
         id: save-build
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && steps.remove-build-archive.outcome == 'success' && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
