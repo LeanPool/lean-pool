@@ -17,6 +17,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientLimit
 public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestFunctions
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
+public import LeanPool.CutoffRigidity.Friedrichs.ChartRegularity
 public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakEquation
 public import LeanPool.CutoffRigidity.Friedrichs.ContinuousRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
@@ -1239,4 +1240,22 @@ public theorem problem_memLp_chartNu_restrict :
       {V : M → ℝ} (center : M) {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞} {f : F → E},
       MemLp f p (chartNu F V center) → ∀ {K : Set F},
       IsCompact K → K ⊆ (chartAt F center).target → Continuous V → MemLp f p (volume.restrict K) :=
+  sorry
+
+public theorem problem_exists_smooth_of_friedrichs_weak_equation :
+    ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+      [MeasurableSpace F] [BorelSpace F]
+      {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [MeasurableSpace M] [BorelSpace M]
+      {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
+      (hμ : IsWeightedVolume F μ V)
+      {u : M →₂[μ] ℝ} (hu : u ∈ (diffFormData F hV hμ).Q)
+      {lam : ℝ} (g : M →₂[μ] ℝ) (representative : M → ℝ),
+      MSmooth F representative → (g : M → ℝ) =ᵐ[μ] representative →
+      (∀ φ : (diffFormData F hV hμ).Q,
+        (diffFormData F hV hμ).E ⟨u, hu⟩ φ + lam * inner ℝ u (φ : M →₂[μ] ℝ) =
+          inner ℝ g (φ : M →₂[μ] ℝ)) →
+      ∃ r : M → ℝ, MSmooth F r ∧ (u : M → ℝ) =ᵐ[μ] r :=
   sorry
