@@ -104,46 +104,6 @@ theorem p11_jets_zero_of_real_bound {g : ℂ → ℂ} {R C δ : ℝ} (hR : 0 < R
   intro j hj
   rw [p11_iteratedDeriv_eq_factorial_dslope hR hg j, key k le_rfl j hj, mul_zero]
 
-/-- The radial Schwarz lemma of order `k` on a complex normed space, with the jet hypothesis on
-the diagonal values (`hc-mean`; the statement of `p11_radial_schwarz`). -/
-theorem p11_radial_schwarz_diag {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    [FiniteDimensional ℂ E] {r M : ℝ} (hr : 0 < r) {F : E → ℂ}
-    (hF : DifferentiableOn ℂ F (Metric.ball 0 r)) (hb : ∀ z ∈ Metric.ball (0 : E) r, ‖F z‖ ≤ M)
-    {k : ℕ}
-    (hj : ∀ j < k, ∀ v ∈ Metric.ball (0 : E) r, iteratedFDeriv ℂ j F 0 (fun _ => v) = 0) :
-    ∀ z ∈ Metric.ball (0 : E) r, ‖F z‖ ≤ M * (‖z‖ / r) ^ k := by
-  intro z hz
-  have hzr : ‖z‖ < r := mem_ball_zero_iff.mp hz
-  by_cases hz0 : z = 0
-  · subst hz0
-    rcases Nat.eq_zero_or_pos k with rfl | hk
-    · simpa using hb 0 hz
-    · have h0 : F 0 = 0 := by
-        have := hj 0 hk 0 (mem_ball_self hr)
-        simpa using this
-      simp [h0, zero_pow hk.ne']
-  have hzn : 0 < ‖z‖ := norm_pos_iff.mpr hz0
-  set R : ℝ := r / ‖z‖ with hR
-  have hR0 : 0 < R := div_pos hr hzn
-  have hline : ∀ ζ ∈ ball (0 : ℂ) R, ζ • z ∈ Metric.ball (0 : E) r := by
-    intro ζ hζ
-    rw [mem_ball_zero_iff, norm_smul]
-    have := mem_ball_zero_iff.mp hζ
-    rwa [hR, lt_div_iff₀ hzn] at this
-  have hg : DifferentiableOn ℂ (fun ζ : ℂ => F (ζ • z)) (ball 0 R) :=
-    hF.comp ((differentiable_id.smul_const z).differentiableOn) hline
-  have hjg : ∀ j < k, iteratedDeriv j (fun ζ : ℂ => F (ζ • z)) 0 = 0 := by
-    intro j hjk
-    have := iteratedDeriv_line_eq_iteratedFDeriv (isOpen_ball (x := (0 : E)) (ε := r))
-      hF (mem_ball_self hr) z j
-    simp only [zero_add] at this
-    rw [this, hj j hjk z hz]
-  have h1 : (1 : ℂ) ∈ ball (0 : ℂ) R := by
-    rw [mem_ball_zero_iff, norm_one, hR, lt_div_iff₀ hzn]; linarith
-  have key := p11_schwarz_one hR0 hg (fun ζ hζ => hb _ (hline ζ hζ)) hjg
-    (w := 1) (mem_ball_zero_iff.mp h1)
-  simpa [hR, div_div_eq_mul_div, mul_comm] using key
-
 end KAM.Planetary
 
 end

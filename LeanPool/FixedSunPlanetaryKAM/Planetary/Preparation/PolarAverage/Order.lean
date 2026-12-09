@@ -98,44 +98,4 @@ theorem p11_vanish_of_decay {g : ℂ → ℂ} {R C : ℝ} (hR : 0 < R)
     le_of_tendsto_of_tendsto hcont.norm hlim hbound
   exact hh0 (norm_le_zero_iff.mp hn)
 
-/-- Radial Schwarz on a finite-dimensional complex normed space. -/
-theorem p11_radial_schwarz_gen {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    [FiniteDimensional ℂ E] {k : ℕ} {r M : ℝ} (hr : 0 < r) {F : E → ℂ}
-    (hF : DifferentiableOn ℂ F (Metric.ball 0 r)) (hb : ∀ z ∈ Metric.ball (0 : E) r, ‖F z‖ ≤ M)
-    (hj : ∀ j < k, iteratedFDeriv ℂ j F 0 = 0) :
-    ∀ z ∈ Metric.ball (0 : E) r, ‖F z‖ ≤ M * (‖z‖ / r) ^ k := by
-  intro z hz
-  have hzr : ‖z‖ < r := mem_ball_zero_iff.mp hz
-  by_cases hz0 : z = 0
-  · subst hz0
-    rcases Nat.eq_zero_or_pos k with rfl | hk
-    · simpa using hb 0 hz
-    · have h0 : F 0 = 0 := by
-        have := hj 0 hk
-        rw [← norm_eq_zero, ← norm_iteratedFDeriv_zero (𝕜 := ℂ) (f := F) (x := 0)]
-        simp [this]
-      simp [h0, zero_pow hk.ne']
-  have hzn : 0 < ‖z‖ := norm_pos_iff.mpr hz0
-  set R : ℝ := r / ‖z‖ with hR
-  have hR0 : 0 < R := div_pos hr hzn
-  have hline : ∀ ζ ∈ ball (0 : ℂ) R, ζ • z ∈ Metric.ball (0 : E) r := by
-    intro ζ hζ
-    rw [mem_ball_zero_iff, norm_smul]
-    have := mem_ball_zero_iff.mp hζ
-    rwa [hR, lt_div_iff₀ hzn] at this
-  have hg : DifferentiableOn ℂ (fun ζ : ℂ => F (ζ • z)) (ball 0 R) :=
-    hF.comp ((differentiable_id.smul_const z).differentiableOn) hline
-  have hjg : ∀ j < k, iteratedDeriv j (fun ζ : ℂ => F (ζ • z)) 0 = 0 := by
-    intro j hjk
-    have := KAM.iteratedDeriv_line_eq_iteratedFDeriv (isOpen_ball (x := (0 : E)) (ε := r))
-      hF (mem_ball_self hr) z j
-    simp only [zero_add] at this
-    rw [this, hj j hjk]
-    rfl
-  have h1 : (1 : ℂ) ∈ ball (0 : ℂ) R := by
-    rw [mem_ball_zero_iff, norm_one, hR, lt_div_iff₀ hzn]; linarith
-  have key := p11_schwarz_one hR0 hg (fun ζ hζ => hb _ (hline ζ hζ)) hjg
-    (w := 1) (mem_ball_zero_iff.mp h1)
-  simpa [hR, div_div_eq_mul_div, mul_comm] using key
-
 end KAM.Planetary
