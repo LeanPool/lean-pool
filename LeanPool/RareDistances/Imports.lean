@@ -60,6 +60,7 @@ public import LeanPool.RareDistances.RichRotGeom
 public import LeanPool.RareDistances.RichRotations
 public import LeanPool.RareDistances.Separation
 public import LeanPool.RareDistances.Submission
+public import LeanPool.RareDistances.SupportingLine
 public import LeanPool.RareDistances.Surplus
 public import LeanPool.RareDistances.SurplusAux
 public import LeanPool.RareDistances.Unordered

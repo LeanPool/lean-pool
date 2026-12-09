@@ -6,6 +6,7 @@ Authors: Dwij Mehta
 module
 
 public import LeanPool.RareDistances.FewAuxBasic
+public import LeanPool.RareDistances.SupportingLine
 
 /-!
 Lemma 5.1 (Few layers), auxiliary file 7: cutting the layers into arcs.
@@ -91,35 +92,8 @@ open scoped Classical in
 /-- A vertex of the convex hull of `S` is the strict maximum over `S` of some non-zero
 linear functional. -/
 theorem exists_normal {S : Finset ℂ} {p : ℂ} (hp : p ∈ hullVertices S) :
-    ∃ ν : ℂ, ν ≠ 0 ∧ ∀ q ∈ S, q ≠ p → q.re * ν.re + q.im * ν.im < p.re * ν.re + p.im * ν.im := by
-  obtain ⟨-, hpc⟩ := mem_filter.1 hp
-  by_cases hne : ∃ q ∈ S, q ≠ p
-  · obtain ⟨q₀, hq₀, hq₀p⟩ := hne
-    have hconv : Convex ℝ (convexHull ℝ (↑(S.erase p) : Set ℂ)) := convex_convexHull ℝ _
-    have hclosed : IsClosed (convexHull ℝ (↑(S.erase p) : Set ℂ)) :=
-      ((S.erase p).finite_toSet.isCompact_convexHull ℝ).isClosed
-    obtain ⟨f, u, hf, hu⟩ := geometric_hahn_banach_closed_point hconv hclosed hpc
-    have hlt : ∀ q ∈ S, q ≠ p → f q < f p := fun q hq hqp =>
-      (hf q (subset_convexHull ℝ _ (mem_coe.2 (mem_erase.2 ⟨hqp, hq⟩)))).trans hu
-    have hfz : ∀ z : ℂ, f z = z.re * f 1 + z.im * f Complex.I := by
-      intro z
-      have hz : z = (z.re : ℝ) • (1 : ℂ) + (z.im : ℝ) • Complex.I := by
-        apply Complex.ext <;> simp
-      conv_lhs => rw [hz]
-      rw [map_add, map_smul, map_smul]
-      simp only [smul_eq_mul]
-    refine ⟨⟨f 1, f Complex.I⟩, ?_, ?_⟩
-    · intro h0
-      have h1 : f 1 = 0 := congrArg Complex.re h0
-      have h2 : f Complex.I = 0 := congrArg Complex.im h0
-      have := hlt q₀ hq₀ hq₀p
-      rw [hfz q₀, hfz p, h1, h2] at this
-      simp at this
-    · intro q hq hqp
-      have := hlt q hq hqp
-      rw [hfz q, hfz p] at this
-      exact this
-  · exact ⟨1, one_ne_zero, fun q hq hqp => absurd ⟨q, hq, hqp⟩ hne⟩
+    ∃ ν : ℂ, ν ≠ 0 ∧ ∀ q ∈ S, q ≠ p → q.re * ν.re + q.im * ν.im < p.re * ν.re + p.im * ν.im :=
+  exists_strict_supporting_normal hp
 
 open scoped Classical in
 theorem inner_frame {t : ℂ} (ht : ‖t‖ = 1) (ν z : ℂ) :
@@ -216,18 +190,8 @@ theorem isArc_of_subset_arcPts {t : ℂ} {S X : Finset ℂ} (hX : X ⊆ arcPts S
 
 open scoped Classical in
 theorem mem_outer_exists {A : Finset ℂ} : ∀ (I : ℕ) {p : ℂ}, p ∈ outer A I →
-    ∃ i < I, p ∈ hullVertices (rest A i)
-  | 0, p, hp => by
-    have := (mem_outer.1 hp).2 (mem_outer.1 hp).1
-    exact this.elim
-  | I + 1, p, hp => by
-    obtain ⟨hpA, hpr⟩ := mem_outer.1 hp
-    by_cases h : p ∈ rest A I
-    · refine ⟨I, Nat.lt_succ_self I, ?_⟩
-      by_contra hcon
-      exact hpr (by rw [rest_succ]; exact mem_sdiff.2 ⟨h, hcon⟩)
-    · obtain ⟨i, hi, hpi⟩ := mem_outer_exists I (mem_outer.2 ⟨hpA, h⟩)
-      exact ⟨i, Nat.lt_succ_of_lt hi, hpi⟩
+    ∃ i < I, p ∈ hullVertices (rest A i) :=
+  fun I {p} hp => (RareDistances.mem_outer_iff_layer A I p).1 hp
 
 open scoped Classical in
 /-- **Arcs.** The `I` outermost layers of a set of diameter at most `Δ` are covered by at

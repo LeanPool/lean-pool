@@ -6,7 +6,7 @@ Authors: Dwij Mehta
 module
 
 public import LeanPool.RareDistances.Layers
-public import Mathlib.Analysis.LocallyConvex.Separation
+public import LeanPool.RareDistances.SupportingLine
 
 /-!
 Lemma 4.1(c): `B_j` is covered by at most `6 j` chains.
@@ -182,62 +182,27 @@ theorem key_sq {m1 m2 a1 a2 b1 b2 w1 w2 : ℝ} (hm : m1 ^ 2 + m2 ^ 2 = 1)
 /-! ### Supporting directions -/
 
 open scoped Classical in
-/-- A vertex of the convex hull of `T` maximises some non-zero linear functional over `T`. -/
+/-- A vertex of the convex hull of `T` maximises a linear functional with unit normal. -/
 theorem exists_support {T : Finset ℂ} {p : ℂ} (hp : p ∈ hullVertices T) :
     ∃ n1 n2 : ℝ, n1 ^ 2 + n2 ^ 2 = 1 ∧
       ∀ q ∈ T, n1 * q.re + n2 * q.im ≤ n1 * p.re + n2 * p.im := by
-  obtain ⟨-, hpc⟩ := mem_filter.1 hp
-  by_cases hne : (T.erase p).Nonempty
-  · obtain ⟨q₀, hq₀⟩ := hne
-    have hconv : Convex ℝ (convexHull ℝ (↑(T.erase p) : Set ℂ)) := convex_convexHull ℝ _
-    have hclosed : IsClosed (convexHull ℝ (↑(T.erase p) : Set ℂ)) :=
-      ((T.erase p).finite_toSet.isCompact_convexHull ℝ).isClosed
-    obtain ⟨f, u, hf, hu⟩ := geometric_hahn_banach_closed_point hconv hclosed hpc
-    have hlt : ∀ q ∈ T.erase p, f q < f p :=
-      fun q hq => (hf q (subset_convexHull ℝ _ (mem_coe.2 hq))).trans hu
-    have hfz : ∀ z : ℂ, f z = f 1 * z.re + f Complex.I * z.im := by
-      intro z
-      have hz : z = (z.re : ℝ) • (1 : ℂ) + (z.im : ℝ) • Complex.I := by
-        apply Complex.ext <;> simp
-      conv_lhs => rw [hz]
-      rw [map_add, map_smul, map_smul]
-      simp only [smul_eq_mul]
-      ring
-    have hab : 0 < f 1 ^ 2 + f Complex.I ^ 2 := by
-      by_contra hcon
-      have ha0 : f 1 = 0 :=
-        pow_eq_zero_iff two_ne_zero |>.1
-          (by linarith [sq_nonneg (f 1), sq_nonneg (f Complex.I)])
-      have hb0 : f Complex.I = 0 :=
-        pow_eq_zero_iff two_ne_zero |>.1
-          (by linarith [sq_nonneg (f 1), sq_nonneg (f Complex.I)])
-      have := hlt q₀ hq₀
-      rw [hfz q₀, hfz p, ha0, hb0] at this
-      simp at this
-    have hNpos : 0 < √(f 1 ^ 2 + f Complex.I ^ 2) := Real.sqrt_pos.2 hab
-    have hNsq : √(f 1 ^ 2 + f Complex.I ^ 2) ^ 2 = f 1 ^ 2 + f Complex.I ^ 2 :=
-      Real.sq_sqrt hab.le
-    refine ⟨f 1 / √(f 1 ^ 2 + f Complex.I ^ 2), f Complex.I / √(f 1 ^ 2 + f Complex.I ^ 2),
-      ?_, fun q hq => ?_⟩
-    · rw [div_pow, div_pow, ← add_div, hNsq]
-      exact div_self hab.ne'
-    · by_cases hqp : q = p
-      · rw [hqp]
-      · have := hlt q (mem_erase.2 ⟨hqp, hq⟩)
-        rw [hfz q, hfz p] at this
-        have h1 : f 1 / √(f 1 ^ 2 + f Complex.I ^ 2) * q.re +
-            f Complex.I / √(f 1 ^ 2 + f Complex.I ^ 2) * q.im =
-            (f 1 * q.re + f Complex.I * q.im) / √(f 1 ^ 2 + f Complex.I ^ 2) := by ring
-        have h2 : f 1 / √(f 1 ^ 2 + f Complex.I ^ 2) * p.re +
-            f Complex.I / √(f 1 ^ 2 + f Complex.I ^ 2) * p.im =
-            (f 1 * p.re + f Complex.I * p.im) / √(f 1 ^ 2 + f Complex.I ^ 2) := by ring
-        rw [h1, h2]
-        exact (div_le_div_iff_of_pos_right hNpos).2 this.le
-  · refine ⟨1, 0, by norm_num, fun q hq => ?_⟩
-    have : q = p := by
-      by_contra hqp
-      exact hne ⟨q, mem_erase.2 ⟨hqp, hq⟩⟩
-    rw [this]
+  obtain ⟨normal, normal_nonzero, strict_support⟩ := exists_strict_supporting_normal hp
+  have squared_norm : ‖normal‖ ^ 2 = normal.re ^ 2 + normal.im ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    ring
+  have squared_positive : 0 < normal.re ^ 2 + normal.im ^ 2 :=
+    squared_norm ▸ pow_pos (norm_pos_iff.2 normal_nonzero) 2
+  let magnitude := √(normal.re ^ 2 + normal.im ^ 2)
+  have magnitude_positive : 0 < magnitude := Real.sqrt_pos.2 squared_positive
+  have magnitude_squared : magnitude ^ 2 = normal.re ^ 2 + normal.im ^ 2 :=
+    Real.sq_sqrt squared_positive.le
+  refine ⟨normal.re / magnitude, normal.im / magnitude, ?_, fun q hq => ?_⟩
+  · rw [div_pow, div_pow, ← add_div, magnitude_squared]
+    exact div_self squared_positive.ne'
+  · by_cases hqp : q = p
+    · rw [hqp]
+    · simp only [div_mul_eq_mul_div, ← add_div, mul_comm normal.re, mul_comm normal.im]
+      exact (div_le_div_iff_of_pos_right magnitude_positive).2 (strict_support q hq hqp).le
 
 /-! ### Arcs -/
 
@@ -372,26 +337,10 @@ theorem arc_chain (T : Finset ℂ) {m1 m2 : ℝ} (hm : m1 ^ 2 + m2 ^ 2 = 1) :
 /-! ### Lemma 4.1(c) -/
 
 open scoped Classical in
+/-- An outer point belongs to a hull layer peeled before `j`. -/
 theorem mem_outer_iff_layer (A : Finset ℂ) (j : ℕ) (p : ℂ) :
-    p ∈ outer A j ↔ ∃ l < j, p ∈ hullVertices (rest A l) := by
-  induction j with
-  | zero => simp [outer]
-  | succ j ih =>
-    constructor
-    · intro hp
-      obtain ⟨hpA, hpr⟩ := mem_outer.1 hp
-      by_cases h : p ∈ rest A j
-      · refine ⟨j, Nat.lt_succ_self j, ?_⟩
-        by_contra hv
-        exact hpr (by rw [rest_succ]; exact mem_sdiff.2 ⟨h, hv⟩)
-      · obtain ⟨l, hl, hpl⟩ := ih.1 (mem_outer.2 ⟨hpA, h⟩)
-        exact ⟨l, Nat.lt_succ_of_lt hl, hpl⟩
-    · rintro ⟨l, hl, hpl⟩
-      have hpl' : p ∈ rest A l := hullVertices_subset _ hpl
-      refine mem_outer.2 ⟨rest_subset A l hpl', fun hcon => ?_⟩
-      have : p ∈ rest A (l + 1) := rest_anti A (Nat.succ_le_of_lt hl) hcon
-      rw [rest_succ] at this
-      exact (mem_sdiff.1 this).2 hpl
+    p ∈ outer A j ↔ ∃ l < j, p ∈ hullVertices (rest A l) :=
+  RareDistances.mem_outer_iff_layer A j p
 
 open scoped Classical in
 /-- **Lemma 4.1(c).** `B_j` is the union of at most `6 j` chains (and no further points). -/

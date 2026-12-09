@@ -266,14 +266,8 @@ theorem surplus_rest (K j : ℕ) {ε : ℝ} (hε : 0 < ε) :
     exact (card_le_card hsub).trans
       ((card_union_le _ _).trans (Nat.add_le_add_right (card_union_le _ _) _))
   have hswap : #((pairsAt A δ).filter fun e => e.2 ∈ Mk) ≤
-      #((pairsAt A δ).filter fun e => e.1 ∈ Mk) := by
-    refine card_le_card_of_injOn Prod.swap ?_ Prod.swap_injective.injOn
-    intro e he
-    have he' := mem_filter.1 (mem_coe.1 he)
-    have he'' := mem_pairsAt.1 he'.1
-    refine mem_coe.2 (mem_filter.2 ⟨mem_pairsAt.2 ⟨he''.2.1, he''.1, he''.2.2.1.symm, ?_⟩, he'.2⟩)
-    rw [Prod.fst_swap, Prod.snd_swap, dist_comm]
-    exact he''.2.2.2
+      #((pairsAt A δ).filter fun e => e.1 ∈ Mk) :=
+    card_pairsAt_filter_snd_le_fst A δ fun v => v ∈ Mk
   have hfirst : #((pairsAt A δ).filter fun e => e.1 ∈ Mk) ≤ #Mk * (6 * N0 K) := by
     rw [card_pairsAt_filter_fst hd0 fun v => v ∈ Mk]
     calc ∑ v ∈ A.filter (fun v => v ∈ Mk), deg A δ v

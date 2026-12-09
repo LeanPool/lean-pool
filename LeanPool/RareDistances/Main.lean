@@ -172,14 +172,8 @@ theorem card_corePairs_le {A : Finset ℂ} {I J : ℕ} (hI : 2 ≤ I) {d : ℝ}
       · exact mem_union_left _ (mem_union_right _ (mem_filter.2 ⟨he, h1⟩))
     exact (card_le_card hsub).trans
       ((card_union_le _ _).trans (Nat.add_le_add_right (card_union_le _ _) _))
-  have hswap : #(X.filter fun e => e.2 ∉ O) ≤ #(X.filter fun e => e.1 ∉ O) := by
-    refine card_le_card_of_injOn Prod.swap ?_ Prod.swap_injective.injOn
-    intro e he
-    have he' := mem_filter.1 (mem_coe.1 he)
-    have he'' := mem_pairsAt.1 he'.1
-    refine mem_coe.2 (mem_filter.2 ⟨mem_pairsAt.2 ⟨he''.2.1, he''.1, he''.2.2.1.symm, ?_⟩, he'.2⟩)
-    rw [Prod.fst_swap, Prod.snd_swap, dist_comm]
-    exact he''.2.2.2
+  have hswap : #(X.filter fun e => e.2 ∉ O) ≤ #(X.filter fun e => e.1 ∉ O) :=
+    card_pairsAt_filter_snd_le_fst _ d fun v => v ∉ O
   have hin : #(X.filter fun e => e.1 ∈ O ∧ e.2 ∈ O) ≤
       #(O.offDiag.filter fun e => dist e.1 e.2 = d) := by
     refine card_le_card fun e he => ?_

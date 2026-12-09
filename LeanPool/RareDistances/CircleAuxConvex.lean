@@ -83,14 +83,18 @@ theorem deriv_F {B C x : ℝ} (h1 : -1 < C + B * cos x) (h2 : C + B * cos x < 1)
     deriv (F B C) x = B * sin x / sin (F B C x) :=
   (hasDerivAt_F h1 h2).deriv
 
+/-- `a (t₁ + t₂) - b (1 + t₁ t₂)`. -/
+def Mab (a b t₁ t₂ : ℝ) : ℝ := a * (t₁ + t₂) - b * (1 + t₁ * t₂)
+
 /-- The polar form of the numerator of `f''`. -/
-def Mpol (B C t₁ t₂ : ℝ) : ℝ := (1 - B ^ 2 - C ^ 2) * (t₁ + t₂) - 2 * B * C * (1 + t₁ * t₂)
+def Mpol (B C t₁ t₂ : ℝ) : ℝ := Mab (1 - B ^ 2 - C ^ 2) (2 * B * C) t₁ t₂
 
 /-- Comparison of the squares of the derivative at two points. -/
 theorem sq_cmp {B C t₁ t₂ : ℝ} :
     (1 - t₁ ^ 2) * (1 - (C + B * t₂) ^ 2) - (1 - t₂ ^ 2) * (1 - (C + B * t₁) ^ 2) =
       (t₂ - t₁) * Mpol B C t₁ t₂ := by
-  unfold Mpol; ring
+  unfold Mpol Mab
+  ring
 
 theorem cos_mem_Ioo {x : ℝ} (h0 : 0 < x) (hπ : x < π) : -1 < cos x ∧ cos x < 1 := by
   constructor
@@ -205,9 +209,6 @@ theorem strictConcaveOn_F {B C lo hi : ℝ} (hB : 0 < B)
       (cos_mem_Ioo hy0 hyπ).2 hx3 hx4 hy3 hy4)
 
 /-! ### The sign of the polar form -/
-
-/-- `a (t₁ + t₂) - b (1 + t₁ t₂)`. -/
-def Mab (a b t₁ t₂ : ℝ) : ℝ := a * (t₁ + t₂) - b * (1 + t₁ * t₂)
 
 theorem Mpol_eq (B C t₁ t₂ : ℝ) : Mpol B C t₁ t₂ = Mab (1 - B ^ 2 - C ^ 2) (2 * B * C) t₁ t₂ :=
   rfl

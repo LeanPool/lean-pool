@@ -83,8 +83,11 @@ theorem card_pairsAt_eq_sum {H : Finset α} {d : ℝ} (hd : d ≠ 0) :
   simpa using h
 
 open scoped Classical in
-theorem card_pairsAt_filter_snd_le (H : Finset α) (d : ℝ) (u : α) :
-    #((pairsAt H d).filter fun e => e.2 = u) ≤ #((pairsAt H d).filter fun e => e.1 = u) := by
+/-- Swapping endpoints preserves the distance and carries a second-endpoint filter
+to the corresponding first-endpoint filter. -/
+theorem card_pairsAt_filter_snd_le_fst (H : Finset α) (d : ℝ) (P : α → Prop)
+    [DecidablePred P] :
+    #((pairsAt H d).filter fun e => P e.2) ≤ #((pairsAt H d).filter fun e => P e.1) := by
   refine card_le_card_of_injOn Prod.swap ?_ Prod.swap_injective.injOn
   intro e he
   have he' := mem_filter.1 (mem_coe.1 he)
@@ -92,6 +95,11 @@ theorem card_pairsAt_filter_snd_le (H : Finset α) (d : ℝ) (u : α) :
   refine mem_coe.2 (mem_filter.2 ⟨mem_pairsAt.2 ⟨he''.2.1, he''.1, he''.2.2.1.symm, ?_⟩, he'.2⟩)
   rw [Prod.fst_swap, Prod.snd_swap, dist_comm]
   exact he''.2.2.2
+
+open scoped Classical in
+theorem card_pairsAt_filter_snd_le (H : Finset α) (d : ℝ) (u : α) :
+    #((pairsAt H d).filter fun e => e.2 = u) ≤ #((pairsAt H d).filter fun e => e.1 = u) :=
+  card_pairsAt_filter_snd_le_fst H d fun v => v = u
 
 open scoped Classical in
 theorem pairsAt_mono {S T : Finset α} (h : S ⊆ T) (d : ℝ) : pairsAt S d ⊆ pairsAt T d := by
