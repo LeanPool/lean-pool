@@ -630,7 +630,7 @@ private theorem ok_Table2Half_c251 :
     checkPm1HalfCert 250
       0x112340800304ca113600c932400c920440901124891324c1092244093001490 12
       t_Table2Half_c251 = true := by
-  decide
+  exact checkPm1HalfCert_of_checkNatCertWithMasks (by decide)
 
 /-- Verified branch-and-bound certificate chunk `Table2Half_250_chunk_251`. -/
 theorem Table2Half_250_chunk_251 :

@@ -712,4 +712,136 @@ theorem forbidDiffMax_le_succ_of_exists_checkNatCert {X : Set ℤ} {diffs : List
 
 end Soundness
 
+/-- Encodes the image of a list of offsets as a bitmask. -/
+@[expose] def packOffsets (position : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | d :: ds => (1 <<< position d) ||| packOffsets position ds
+
+private theorem testBit_packOffsets (position : Nat → Nat) (ds : List Nat) (i : Nat) :
+    (packOffsets position ds).testBit i = true ↔ ∃ d ∈ ds, position d = i := by
+  induction ds with
+  | nil => simp [packOffsets]
+  | cons d ds ih =>
+    simp only [packOffsets, Nat.testBit_or, Nat.one_shiftLeft, Nat.testBit_two_pow,
+      Bool.or_eq_true, decide_eq_true_eq, ih, List.mem_cons]
+    constructor
+    · rintro (hd | ⟨e, he, hp⟩)
+      · exact ⟨d, Or.inl rfl, hd⟩
+      · exact ⟨e, Or.inr he, hp⟩
+    · rintro ⟨e, rfl | he, hp⟩
+      · exact Or.inl hp
+      · exact Or.inr ⟨e, he, hp⟩
+
+/-- Clears neighbors of `v` using forward and reflected masks of the offsets.
+The left shift aligns forward offsets above `v`. The right shift by `width` after
+alignment of the reflected mask keeps only offsets at or below `v`. -/
+@[expose] def clearMaskedAdj (width forward reflected N v m : Nat) : Nat :=
+  let above := (forward <<< v) % 2 ^ N
+  let below := (reflected <<< v) >>> width
+  m ^^^ (m &&& (above ||| below))
+
+private theorem testBit_alignedOffsets {width N v i : Nat} {ds : List Nat}
+    (hd : ∀ d ∈ ds, d ≤ width) (hi : i < N) :
+    (((packOffsets id ds <<< v) % 2 ^ N) |||
+      ((packOffsets (width - ·) ds <<< v) >>> width)).testBit i = true ↔
+      ∃ d ∈ ds, i = v + d ∨ v = i + d := by
+  simp only [Nat.testBit_or, Nat.testBit_mod_two_pow, Nat.testBit_shiftRight,
+    Nat.testBit_shiftLeft, decide_eq_true hi, Bool.true_and, Bool.and_eq_true, Bool.or_eq_true,
+    decide_eq_true_eq, testBit_packOffsets, id_eq]
+  constructor
+  · rintro (⟨hile, d, hmem, heq⟩ | ⟨hile, d, hmem, heq⟩)
+    · exact ⟨d, hmem, Or.inl (by omega)⟩
+    · have := hd d hmem
+      exact ⟨d, hmem, Or.inr (by omega)⟩
+  · rintro ⟨d, hmem, heq | heq⟩
+    · exact Or.inl ⟨by omega, d, hmem, by omega⟩
+    · have := hd d hmem
+      exact Or.inr ⟨by omega, d, hmem, by omega⟩
+
+private theorem natBit_clearNatAdj_above {N v x : Nat} (hv : v < N) (hx : N ≤ x)
+    (m : Nat) (ds : List Nat) : natBit (clearNatAdj N v m ds) x = natBit m x := by
+  induction ds generalizing m with
+  | nil => rfl
+  | cons d ds ih =>
+    simp only [clearNatAdj, ih]
+    split
+    · rw [natBit_clearNatBit, decide_eq_true (show x ≠ v - d by omega), Bool.and_true]
+      split
+      · rw [natBit_clearNatBit, decide_eq_true (show x ≠ v + d by omega), Bool.and_true]
+      · rfl
+    · split
+      · rw [natBit_clearNatBit, decide_eq_true (show x ≠ v + d by omega), Bool.and_true]
+      · rfl
+
+/-- The packed masks clear exactly the same bits as traversing the offset list. -/
+theorem clearMaskedAdj_eq_clearNatAdj {width forward reflected N v m : Nat} {ds : List Nat}
+    (hf : packOffsets id ds = forward)
+    (hr : packOffsets (width - ·) ds = reflected)
+    (hd : ∀ d ∈ ds, d ≤ width) (hv : v < N) :
+    clearMaskedAdj width forward reflected N v m = clearNatAdj N v m ds := by
+  subst forward
+  subst reflected
+  apply Nat.eq_of_testBit_eq
+  intro i
+  simp only [clearMaskedAdj, Nat.testBit_xor, Nat.testBit_and]
+  change (natBit m i ^^ (natBit m i && _)) = natBit (clearNatAdj N v m ds) i
+  by_cases hi : i < N
+  · rw [natBit_clearNatAdj N v m ds i hi]
+    have alignment := testBit_alignedOffsets (v := v) hd hi
+    by_cases h : ∀ d ∈ ds, i ≠ v + d ∧ v ≠ i + d
+    · have hnot : ¬ ∃ d ∈ ds, i = v + d ∨ v = i + d := by
+        rintro ⟨d, hmem, heq | heq⟩
+        · exact (h d hmem).1 heq
+        · exact (h d hmem).2 heq
+      rw [Bool.eq_false_iff.mpr (mt alignment.mp hnot), decide_eq_true h]
+      cases natBit m i <;> rfl
+    · have hex : ∃ d ∈ ds, i = v + d ∨ v = i + d := by
+        simpa only [not_forall, not_imp, not_and_or, not_not, exists_prop] using h
+      rw [alignment.mpr hex, decide_eq_false h]
+      cases natBit m i <;> rfl
+  · rw [natBit_clearNatAdj_above hv (Nat.le_of_not_lt hi)]
+    have above : ((packOffsets id ds <<< v) % 2 ^ N).testBit i = false := by
+      simp [hi]
+    have below : ((packOffsets (width - ·) ds <<< v) >>> width).testBit i = false := by
+      rw [Nat.testBit_shiftRight, Nat.testBit_shiftLeft,
+        decide_eq_true (show v ≤ width + i by omega), Bool.true_and]
+      apply Bool.eq_false_iff.mpr
+      intro hbit
+      obtain ⟨d, hmem, heq⟩ := (testBit_packOffsets _ _ _).mp hbit
+      have := hd d hmem
+      omega
+    rw [Nat.testBit_or, above, below]
+    cases natBit m i <;> rfl
+
+/-- Certificate replay using two fixed offset masks for branch updates. Leaf checks
+continue to use the original clique checker and its supplied conflict mask. -/
+@[expose] def checkNatCertWithMasks (width forward reflected N mask cand bound : Nat) :
+    NatCert → Bool
+  | .leaf [] => cand == 0
+  | .leaf (c :: cs) => if cand == 0 then true else checkLeafList N mask bound cand c cs
+  | .branch v inc exc =>
+    if cand == 0 then true
+    else if v < N && 1 ≤ bound then
+      let candExc := clearNatBit cand v
+      let candInc := clearMaskedAdj width forward reflected N v candExc
+      checkNatCertWithMasks width forward reflected N mask candInc (bound - 1) inc &&
+      checkNatCertWithMasks width forward reflected N mask candExc bound exc
+    else false
+
+/-- Replay with packed offsets agrees with the original verifier on every certificate. -/
+theorem checkNatCertWithMasks_eq {width forward reflected N mask : Nat} {ds : List Nat}
+    (hf : packOffsets id ds = forward) (hr : packOffsets (width - ·) ds = reflected)
+    (hd : ∀ d ∈ ds, d ≤ width) (cand bound : Nat) (cert : NatCert) :
+    checkNatCertWithMasks width forward reflected N mask cand bound cert =
+      checkNatCert N ds mask cand bound cert := by
+  induction cert generalizing cand bound with
+  | leaf chunks => cases chunks <;> rfl
+  | branch v inc exc ihInc ihExc =>
+    simp only [checkNatCertWithMasks, checkNatCert]
+    split
+    · rfl
+    · by_cases hv : v < N
+      · simp only [clearMaskedAdj_eq_clearNatAdj hf hr hd hv, ihInc, ihExc]
+      · simp [hv]
+
 end ForbiddenDifferences
