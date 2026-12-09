@@ -34,9 +34,25 @@ jobs:
           # The event describes the run when its first attempt ended. Someone
           # may have re-run it since, and this job can itself be re-run.
           state=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" \
-            --jq '"\(.run_attempt) \(.status) \(.conclusion)"')
-          if [ "$state" != "1 completed failure" ]; then
+            --jq '"\(.run_attempt) \(.status) \(.conclusion) \(.run_number)"')
+          read -r attempt status conclusion number <<< "$state" || true
+          if [ "$attempt $status $conclusion" != "1 completed failure" ]; then
             echo "::notice::Run ${RUN_ID} is now at '${state}'; not re-running it."
+            exit 0
+          fi
+          # A newer run publishes instead: the deploy job refuses a superseded
+          # run, and its re-run would wait in the publisher's concurrency group,
+          # where a waiting run replaces another waiting run.
+          latest=$(gh api --method GET \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
+            -f branch=main -F exclude_pull_requests=true -F per_page=1 \
+            --jq '.workflow_runs[0].run_number')
+          if ! [[ "$latest" =~ ^[0-9]+$ && "$number" =~ ^[0-9]+$ ]]; then
+            echo "::error::Could not determine the latest Documentation run on main."
+            exit 1
+          fi
+          if (( latest > number )); then
+            echo "::notice::Run ${number} is superseded by run ${latest}; not re-running it."
             exit 0
           fi
           gh api --method POST \
