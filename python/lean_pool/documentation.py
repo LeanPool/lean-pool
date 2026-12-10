@@ -131,28 +131,46 @@ def project_of(module: str) -> str:
     return parts[1] if len(parts) > 1 else ""
 
 
-def local_closure(root: Path, project: str, modules: set[str]) -> set[str] | None:
-    """Read the project's local transitive imports from Lake's setup files.
-
-    The entry module and `Imports` aggregate together import every project
-    source, so their inventories cover modules borrowed from other projects.
-    Return None unless they cover all of the project's own modules.
-    """
-    entry = "LeanPool" + (f".{project}" if project else "")
-    own = {module for module in modules if project_of(module) == project}
-    closure = own & {entry, f"{entry}.Imports"}
-    for module in sorted(closure):
-        setup = root / IR / (module.replace(".", "/") + ".setup.json")
-        try:
-            inventory = json.loads(setup.read_text())
-            if inventory["name"] != module or not isinstance(
-                inventory["importArts"], dict
-            ):
-                return None
-        except (OSError, ValueError, KeyError, TypeError):
+def local_imports(root: Path, module: str, modules: set[str]) -> set[str] | None:
+    """Read the pool modules in one module's Lake setup inventory."""
+    setup = root / IR / (module.replace(".", "/") + ".setup.json")
+    try:
+        inventory = json.loads(setup.read_text())
+        if inventory["name"] != module or not isinstance(inventory["importArts"], dict):
             return None
-        closure |= modules & set(inventory["importArts"])
-    return closure if own <= closure else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return modules.intersection(inventory["importArts"])
+
+
+def local_closure(
+    root: Path,
+    project: str,
+    modules: set[str],
+    inventories: dict[str, set[str] | None] | None = None,
+) -> set[str] | None:
+    """Follow every reachable pool module's Lake setup inventory.
+
+    An inventory includes all direct imports and can omit private imports of
+    those dependencies. Start from every project source, including `Challenge`,
+    and visit borrowed modules too. Return None if a reachable inventory is
+    unreadable. Callers can share the inventory cache within a fingerprint pass.
+    """
+    if inventories is None:
+        inventories = {}
+    closure = {module for module in modules if project_of(module) == project}
+    pending = list(closure)
+    while pending:
+        module = pending.pop()
+        if module not in inventories:
+            inventories[module] = local_imports(root, module, modules)
+        imports = inventories[module]
+        if imports is None:
+            return None
+        discovered = imports - closure
+        closure.update(discovered)
+        pending.extend(discovered)
+    return closure
 
 
 def compiled_module_hashes(root: Path, source: Path) -> dict[str, str | None]:
@@ -202,13 +220,26 @@ def project_fingerprints(
         return digests[module]
 
     fingerprints = {}
+    unbounded = []
+    inventories: dict[str, set[str] | None] = {}
     for project in sorted(projects or {project_of(module) for module in modules}):
-        closure = local_closure(root, project, modules) or modules
+        closure = local_closure(root, project, modules, inventories)
+        if closure is None:
+            unbounded.append(project)
+            closure = modules
         entries = {module: digest(module) for module in sorted(closure)}
         if any(compiled["olean"] is None for _, compiled in entries.values()):
             entries["lakefile.toml"] = (configuration, None)
         encoded = json.dumps(entries, sort_keys=True).encode()
         fingerprints[project] = hashlib.sha256(encoded).hexdigest()
+    if unbounded:
+        LOGGER.warning(
+            "%s of %s projects have no readable import inventory and are analyzed "
+            "again after any change to the pool: %s",
+            len(unbounded),
+            len(fingerprints),
+            ", ".join(name or "LeanPool" for name in unbounded[:5]),
+        )
     return fingerprints
 
 

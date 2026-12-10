@@ -878,6 +878,129 @@ def test_missing_inventory_hashes_the_whole_pool(
     assert new_modules(analyzer) == ["LeanPool", "LeanPool.A"]
 
 
+def challenge_project(root: Path) -> set[str]:
+    """Add project P laid out like a pool project and return its modules.
+
+    `Imports` leaves `Challenge` out, and only `Challenge` borrows `LeanPool.Z`.
+    """
+    (root / "LeanPool" / "P").mkdir()
+    for name in ("P", "P/Imports", "P/Main", "P/Submission", "P/Challenge"):
+        (root / "LeanPool" / f"{name}.lean").write_text("module\n")
+    main = {"LeanPool.P.Main": {}}
+    inventory(root, "LeanPool.P", main)
+    inventory(
+        root,
+        "LeanPool.P.Imports",
+        {"LeanPool.P": {}, "LeanPool.P.Submission": {}, **main},
+    )
+    inventory(root, "LeanPool.P.Main", {})
+    inventory(root, "LeanPool.P.Submission", main)
+    inventory(
+        root,
+        "LeanPool.P.Challenge",
+        {"LeanPool.Z": {}, "LeanPoolLinters.Challenge": {}, **main},
+    )
+    return {
+        module
+        for module in documentation.module_sources(root)
+        if documentation.project_of(module) == "P"
+    }
+
+
+def test_source_outside_the_aggregates_adds_its_own_imports(
+    repository: Path, analyzer: RecordingAnalyzer, caplog
+) -> None:
+    """No aggregate imports `Challenge`; that must not tie a project to the pool.
+
+    When it did, every project was analyzed again after any merge: the run of
+    2026-12-10 reused 1 of 510 projects and analyzed 81,638 modules.
+    """
+    own = challenge_project(repository)
+    modules = set(documentation.module_sources(repository))
+    closure = documentation.local_closure(repository, "P", modules)
+    assert closure == own | {"LeanPool.Z"}
+    with caplog.at_level(logging.WARNING):
+        assert documentation.build_batches(repository, "lake", 60, 8)
+    assert "import inventory" not in caplog.text
+    new_modules(analyzer)
+    (repository / "LeanPool.lean").write_text("module\n-- changed\n")
+    assert documentation.build_batches(repository, "lake", 60, 8)
+    assert new_modules(analyzer) == ["LeanPool"]
+    (repository / "LeanPool" / "Z.lean").write_text("module\n-- changed\n")
+    assert documentation.build_batches(repository, "lake", 60, 8)
+    assert new_modules(analyzer) == ["LeanPool.A", *sorted(own), "LeanPool.Z"]
+
+
+def private_import_chain(root: Path) -> set[str]:
+    """Model a public aggregate with private imports across two projects."""
+    own = challenge_project(root)
+    (root / "LeanPool/P/Imports.lean").write_text(
+        "module\npublic import LeanPool.P.Main\n"
+    )
+    (root / "LeanPool/P/Main.lean").write_text("module\nimport LeanPool.Z\n")
+    (root / "LeanPool/Z.lean").write_text("module\nimport LeanPool.Hidden\n")
+    (root / "LeanPool/Hidden.lean").write_text("module\n")
+    inventory(root, "LeanPool.P.Challenge", {"LeanPool.P.Main": {}})
+    inventory(root, "LeanPool.P.Main", {"LeanPool.Z": {}})
+    inventory(root, "LeanPool.Z", {"LeanPool.Hidden": {}})
+    inventory(root, "LeanPool.Hidden", {})
+    return own
+
+
+def test_fingerprints_follow_private_imports_transitively(repository: Path) -> None:
+    """A private dependency omitted by an aggregate still invalidates its pages."""
+    own = private_import_chain(repository)
+    modules = set(documentation.module_sources(repository))
+    compile_modules(repository)
+    fingerprint = documentation.project_fingerprints(repository, {"P"})
+
+    (repository / "LeanPool.lean").write_text("module\n-- unrelated edit\n")
+    assert documentation.project_fingerprints(repository, {"P"}) == fingerprint
+    (repository / "LeanPool/Z.lean").write_text(
+        "module\nimport LeanPool.Hidden\n-- edit\n"
+    )
+    after_direct = documentation.project_fingerprints(repository, {"P"})
+    assert after_direct != fingerprint
+    compile_modules(repository, "changed", "LeanPool.Hidden", artifact="olean.private")
+    assert documentation.project_fingerprints(repository, {"P"}) != after_direct
+    assert documentation.local_closure(repository, "P", modules) == own | {
+        "LeanPool.Hidden",
+        "LeanPool.Z",
+    }
+
+
+def test_unreadable_borrowed_inventory_hashes_the_whole_pool(repository: Path) -> None:
+    """A missing inventory across a private edge triggers the conservative fallback."""
+    private_import_chain(repository)
+    (repository / documentation.IR / "LeanPool/Z.setup.json").unlink()
+    fingerprint = documentation.project_fingerprints(repository, {"P"})
+    (repository / "LeanPool.lean").write_text("module\n-- unrelated edit\n")
+    assert documentation.project_fingerprints(repository, {"P"}) != fingerprint
+
+
+@pytest.mark.parametrize("contents", [None, "broken", '{"name": "LeanPool.P.Main"}'])
+def test_unreadable_inventory_outside_the_aggregates_hashes_the_whole_pool(
+    repository: Path, analyzer: RecordingAnalyzer, caplog, contents
+) -> None:
+    """What `Challenge` imports is then unknown, and the run's log names the project."""
+    own = challenge_project(repository)
+    path = repository / documentation.IR / "LeanPool/P/Challenge.setup.json"
+    if contents is None:
+        path.unlink()
+    else:
+        path.write_text(contents)
+    modules = set(documentation.module_sources(repository))
+    assert documentation.local_closure(repository, "P", modules) is None
+    with caplog.at_level(logging.WARNING):
+        assert documentation.build_batches(repository, "lake", 60, 8)
+    assert "1 of 4 projects have no readable import inventory" in caplog.text
+    assert caplog.text.rstrip().endswith("change to the pool: P")
+    new_modules(analyzer)
+    (repository / "LeanPool.lean").write_text("module\n-- changed\n")
+    assert documentation.build_batches(repository, "lake", 60, 8)
+    assert new_modules(analyzer) == ["LeanPool", *sorted(own)]
+
+
 def test_option_edit_without_compiled_hashes_reanalyzes_everything(
     repository: Path, analyzer: RecordingAnalyzer
 ) -> None:
