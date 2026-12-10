@@ -118,39 +118,10 @@ private noncomputable def bandSecondLeftSummary : PackedSummary :=
 private noncomputable def bandSecondRightSummary : PackedSummary :=
   s4_summary% 5, bandSecondRightRows
 
-private noncomputable def bandSecondLeftLeftRows : WTree Tag :=
-  s4_subtree% bandSecondLeftRows 1 0
-
-private noncomputable def bandSecondLeftRightRows : WTree Tag :=
-  s4_subtree% bandSecondLeftRows 1 1
-
-private noncomputable def bandSecondLeftLeftSummary : PackedSummary :=
-  s4_summary% 5, bandSecondLeftLeftRows
-
-private noncomputable def bandSecondLeftRightSummary : PackedSummary :=
-  s4_summary% 5, bandSecondLeftRightRows
-
-private theorem bandSecondLeftLeftChecked :
-    replaySummaryWithSharedEntries (caseY.get 5) (caseY.get 6)
-      bandSecondLeftLeftRows = bandSecondLeftLeftSummary := by
-  s4_check_equality
-
-private theorem bandSecondLeftRightChecked :
-    replaySummaryWithSharedEntries (caseY.get 5) (caseY.get 6)
-      bandSecondLeftRightRows = bandSecondLeftRightSummary := by
-  s4_check_equality
-
-private theorem bandSecondLeftCombined :
-    bandSecondLeftLeftSummary.combine bandSecondLeftRightSummary = bandSecondLeftSummary := by
-  s4_check_equality
-
 private theorem bandSecondLeftChecked :
     replaySummaryWithSharedEntries (caseY.get 5) (caseY.get 6)
       bandSecondLeftRows = bandSecondLeftSummary := by
-  as_aux_lemma =>
-    exact replaySummaryWithSharedEntries_of_children
-      (rfl : bandSecondLeftRows = .node bandSecondLeftLeftRows bandSecondLeftRightRows)
-      bandSecondLeftLeftChecked bandSecondLeftRightChecked bandSecondLeftCombined
+  s4_check_equality
 
 private noncomputable def bandSecondRightLeftRows : WTree Tag :=
   s4_subtree% bandSecondRightRows 1 0
