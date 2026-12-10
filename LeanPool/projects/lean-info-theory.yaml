@@ -1,0 +1,84 @@
+slug: lean-info-theory
+title: Finite information theory, hypothesis testing, and coding
+summary: >-
+  Builds a finite information theory library on Mathlib's probability mass
+  functions and measure-theoretic KL divergence. It includes exact-size
+  randomized Neyman–Pearson tests, a one-shot bound for deterministic channel
+  codes, an operational characterization of finite memoryless channel capacity,
+  lossless source–channel separation with its weak converse, optimal binary
+  prefix length bounds, and exact iid probabilities for type classes.
+branch: information theory
+entry_module: LeanPool.LeanInfoTheory
+authors:
+- Serhat Emre Coban
+source:
+  title: LeanInfoTheory v0.3.0
+  arxiv: '2612.03923'
+  url: https://github.com/serhatemrecoban/LeanInfoTheory/tree/d12af2d34d49ee493f55c8924cebff815b2953be
+  github_repo: serhatemrecoban/LeanInfoTheory
+  commit: d12af2d34d49ee493f55c8924cebff815b2953be
+  announcement_url: https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0
+  announcement_date: '2026-11-26T14:25:08Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Coban designed the mathematics and led the implementation at EPFL.
+  OpenAI Codex and ChatGPT supplied extensive proof development under his
+  direction, as described in the tagged README.
+main_declarations:
+- PMF.BinaryTest.exists_likelihoodThresholdTest
+- LeanInfoTheory.Shannon.exists_blockChannelCode_errorProbability_le_of_infoDensityThreshold
+- LeanInfoTheory.Shannon.isLUB_isAchievableRate
+- LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_errorProbability_zero
+- LeanInfoTheory.Shannon.entropy_le_channelCapacity_of_tendsto_sourceChannelErrorProbability
+- LeanInfoTheory.Shannon.optimalPrefixLength_iid_div_bounds
+- LeanInfoTheory.Shannon.iid_toOuterMeasure_typeClass
+main_results:
+- declaration: PMF.BinaryTest.exists_likelihoodThresholdTest
+  informal: >-
+    For two laws on a finite alphabet and any size in [0,1], a likelihood-threshold
+    test with one shared randomization weight at ties attains that size and
+    maximizes power among tests under the size cap.
+  source_ref: LeanInfoTheory v0.3.0 release notes, section 1.
+- declaration: LeanInfoTheory.Shannon.exists_blockChannelCode_errorProbability_le_of_infoDensityThreshold
+  informal: >-
+    At any block length and positive message count M there is a deterministic
+    code whose average error is bounded by the probability of missing the
+    information-density threshold plus (M − 1) exp(−t).
+  source_ref: LeanInfoTheory v0.3.0 release notes, section 2.
+- declaration: LeanInfoTheory.Shannon.isLUB_isAchievableRate
+  informal: >-
+    The information capacity of a finite memoryless channel with nonempty input
+    is the least upper bound of rates achievable with vanishing average error.
+  source_ref: LeanInfoTheory v0.3.0 release notes, section 3.
+- declaration: LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_errorProbability_zero
+  informal: >-
+    Strictly below capacity, deterministic encoder and decoder families attain
+    vanishing block reconstruction error using one channel use per iid source symbol.
+  source_ref: LeanInfoTheory v0.3.0 release notes, section 4, direct theorem.
+- declaration: LeanInfoTheory.Shannon.entropy_le_channelCapacity_of_tendsto_sourceChannelErrorProbability
+  informal: >-
+    Vanishing block reconstruction error at one channel use per iid source symbol
+    implies that source entropy is at most channel capacity.
+  source_ref: LeanInfoTheory v0.3.0 release notes, section 4, weak converse.
+- declaration: LeanInfoTheory.Shannon.optimalPrefixLength_iid_div_bounds
+  informal: >-
+    At positive block length n, optimal expected binary prefix length per source
+    symbol is at least entropy in bits and strictly less than entropy plus 1/n.
+  source_ref: LeanInfoTheory v0.3.0 release notes, section 5.
+- declaration: LeanInfoTheory.Shannon.iid_toOuterMeasure_typeClass
+  informal: >-
+    At positive block length n, the iid probability of a type class with law q
+    under a law p that supports q equals its cardinality multiplied by
+    exp(−n(H(q) + D(q‖p))), with information measured in nats.
+  source_ref: LeanInfoTheory v0.3.0 release notes, section 6.
+tags:
+- probability
+- information-theory
+- coding-theory
+- hypothesis-testing
+msc:
+- 94A17
+- 94A15
+- 62G10
