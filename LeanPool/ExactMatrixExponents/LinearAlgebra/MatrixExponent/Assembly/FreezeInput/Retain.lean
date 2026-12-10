@@ -121,6 +121,13 @@ abbrev Output (d d' p : ℕ) : Format :=
 def mask {m d d' p : ℕ} (x : (Input m d d' p).obj) : (Output d d' p).obj :=
   fun i j y t => decide (x.1 i j = x.2 y t)
 
+private theorem mask_cost_polynomial (budget : ℕ) :
+    budget * (budget * budget) + budget * (budget * budget) +
+        2 * (budget * (budget * (budget * (budget * (budget + budget))))) +
+        budget * (budget * (budget * (budget * (2 * budget + budget)))) =
+      2 * budget ^ 3 + 7 * budget ^ 5 := by
+  ring
+
 theorem mask_circuit (F : Type) [Field F] (m d d' p : ℕ) :
     Circuit F (Input m d d' p) (Output d d' p) mask ((100 + m + 2 ^ d + 2 ^ d' + 2 ^ p) ^ 100) := by
   let A := Input m d d' p
@@ -149,11 +156,11 @@ theorem mask_circuit (F : Type) [Field F] (m d d' p : ℕ) :
     _ ≤ s * (s * s) + s * (s * s) + 2 * (s * (s * (s * (s * (s + s))))) + s * (s * (s * (s * (2 * s
       + s)))) := by
       gcongr; omega
-    _ = 2 * s ^ 3 + 7 * s ^ 5 := by ring
+    _ = 2 * s ^ 3 + 7 * s ^ 5 := mask_cost_polynomial s
     _ ≤ 9 * s ^ 5 := by
       have := Nat.pow_le_pow_right (show 0 < s by omega) (show 3 ≤ 5 by decide)
       omega
-    _ ≤ s ^ 6 := by rw [show s ^ 6 = s * s ^ 5 by ring]; gcongr; omega
+    _ ≤ s ^ 6 := by rw [pow_succ' s 5]; gcongr; omega
     _ ≤ s ^ 100 := Nat.pow_le_pow_right (by omega) (by decide)
 
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly.Attachment.Alias
