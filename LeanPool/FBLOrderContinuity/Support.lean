@@ -1606,11 +1606,15 @@ private theorem disk_dominates_finite_families [CompleteSpace E]
   let y : I → E := fun a => Fin.lastCases 0 (x a.1) a.2
   let e : ℕ ≃ I := Classical.choice inferInstance
   let z : ℕ → E := y ∘ e
+  have sum_padded (f : E → ℝ) (hf : f 0 = 0) (n : ℕ) :
+      (∑' j : Fin (m n + 1), f (y ⟨n, j⟩)) = ∑ i, f (x n i) := by
+    simp only [tsum_fintype, Fin.sum_univ_castSucc, y, Fin.lastCases_castSucc,
+      Fin.lastCases_last, hf, add_zero]
   have hrow (n : ℕ) : (∑' j : Fin (m n + 1), ‖y ⟨n, j⟩‖ ^ p.1.toReal) =
       scalarPSum p (fun i => ‖x n i‖) ^ p.1.toReal := by
-    simp only [tsum_fintype, Fin.sum_univ_castSucc, y, Fin.lastCases_castSucc,
-      Fin.lastCases_last, norm_zero, Real.zero_rpow hp0.ne', add_zero,
-      scalarPSum_rpow p hp, abs_norm]
+    rw [sum_padded (fun x => ‖x‖ ^ p.1.toReal)
+      (by rw [norm_zero, Real.zero_rpow hp0.ne']) n, scalarPSum_rpow p hp]
+    simp only [abs_norm]
   have hy : Summable (fun a : I => ‖y a‖ ^ p.1.toReal) := by
     apply (summable_sigma_of_nonneg (fun _ => by positivity)).mpr
     exact ⟨fun _ => (hasSum_fintype _).summable, by simpa only [hrow] using hx⟩
@@ -1634,9 +1638,8 @@ private theorem disk_dominates_finite_families [CompleteSpace E]
   rw [e.tsum_eq (fun a : I => |φ (y a)| ^ p.1.toReal), hφ.tsum_sigma]
   have hrowφ (n : ℕ) : (∑' j : Fin (m n + 1), |φ (y ⟨n, j⟩)| ^ p.1.toReal) =
       scalarPSum p (fun i => φ (x n i)) ^ p.1.toReal := by
-    simp only [tsum_fintype, Fin.sum_univ_castSucc, y, Fin.lastCases_castSucc,
-      Fin.lastCases_last, map_zero, abs_zero, Real.zero_rpow hp0.ne', add_zero,
-      scalarPSum_rpow p hp]
+    rw [sum_padded (fun x => |φ x| ^ p.1.toReal)
+      (by rw [map_zero, abs_zero, Real.zero_rpow hp0.ne']) n, scalarPSum_rpow p hp]
   rw [← hrowφ n]
   exact hφ.sigma.le_tsum n (fun k _ => tsum_nonneg (fun j => by positivity))
 
@@ -2789,11 +2792,12 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
         ‖induced p M.subtypeL (ofFVL p (E := M) v)‖ + η := by
   classical
   let w : FVL E := FVLv.map M.subtype v
-  have hw : ofFVL p (E := E) w = induced p M.subtypeL (ofFVL p (E := M) v) :=
-    ofFVL_map p M.subtypeL v
-  obtain ⟨r, ⟨n, x, rfl, hmajor⟩, hcost⟩ := exists_lt_of_csInf_lt
-    (fvl_majorant_nonempty p hp w)
-    (by rw [← majorant_norm p hp]; exact lt_add_of_pos_right ‖ofFVL p (E := E) w‖ (half_pos hη))
+  let f : Free p E := (ofFVL p (E := E)).toFun w
+  have hw : f = induced p M.subtypeL (ofFVL p (E := M) v) := ofFVL_map p M.subtypeL v
+  obtain ⟨r, ⟨n, x, rfl, hmajor⟩, hcost⟩ := exists_lt_of_csInf_lt (b := ‖f‖ + η / 2)
+    (fvl_majorant_nonempty p hp w) (by
+      rw [← majorant_norm p hp w]
+      exact lt_add_of_pos_right ‖f‖ (half_pos hη))
   obtain ⟨K, hK, hKN, hsupport⟩ := finite_family_disk_in_span p hp x
   obtain ⟨hKne, hKa, hKc⟩ := summable_disk_compact p K hK
   let L : Set M := {m | (m : E) ∈ K}
@@ -2823,7 +2827,8 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
     obtain ⟨φ, hφ, hb⟩ := compact_support_extension_approx M hM K hKne hKa hKc ψ
       (support L ψ + ε) (lt_add_of_pos_right _ hε)
     have hv : fvlFunction w φ = fvlFunction v ψ := by
-      rw [← ofFVL_apply p w φ, hw, canonical_map_formulas, hφ, ofFVL_apply]
+      have hfφ : f φ = fvlFunction w φ := ofFVL_apply p w φ
+      rw [← hfφ, hw, canonical_map_formulas, hφ, ofFVL_apply]
     rw [← hv]
     exact (hmajor φ).trans ((hsupport φ).symm.le.trans hb)
   let C := scalarPSum p (fun i => ‖x i‖)
@@ -2839,11 +2844,9 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
       _ = η / 2 := by
         dsimp only [θ]
         rw [← div_div, div_mul_cancel₀ _ hC1]
-  have hscaled : (1 + θ) * C < ‖ofFVL p (E := E) w‖ + η := by
-    calc
-      (1 + θ) * C = C + θ * C := by rw [add_mul, one_mul]
-      _ < (‖ofFVL p (E := E) w‖ + η / 2) + η / 2 := add_lt_add hcost hθC
-      _ = ‖ofFVL p (E := E) w‖ + η := by rw [add_assoc, add_halves]
+  have hscaled : (1 + θ) * C < ‖f‖ + η := by
+    rw [add_mul, one_mul, ← add_halves η, ← add_assoc]
+    exact add_lt_add hcost hθC
   obtain ⟨A, hLA, hAL⟩ := outer_polytope_approximation L hLne hLa hLc hLfd θ hθ
   have hA : A.Nonempty := by
     by_contra hn

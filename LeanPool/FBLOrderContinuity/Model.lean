@@ -1044,34 +1044,34 @@ abbrev evalFVLv (ψ : FVLv.dualUnitBall E) : VecLatHom (FVL E) ℝ :=
   FVLv.evalHom ψ
 
 theorem radialEval_eq_liftToFree (p : Exponent) (φ : Dual E) (v : FVL E) :
-    fvlFunction v φ = liftToFree p v φ := by
+    fvlFunction v φ = liftToFree p (E := E) v φ := by
   let ev := evalVecLatHom p φ
-  have hcomp : radialEval φ = ev.comp (liftToFree p) := by
+  have hcomp : radialEval φ = ev.comp (liftToFree p (E := E)) := by
     apply FVLv.hom_ext
     intro x
-    change radialEval φ (FVLv.of x) = liftToFree p (FVLv.of x) φ
+    change radialEval φ (FVLv.of x) = liftToFree p (E := E) (FVLv.of x) φ
     rw [radialEval_of, liftToFree, FVLv.lift_of]
     rfl
   exact DFunLike.congr_fun hcomp v
 
+private theorem fvlFunction_eq_liftToFree (p : Exponent) (v : FVL E) :
+    fvlFunction v = (liftToFree p (E := E) v).1.1 :=
+  funext fun φ => radialEval_eq_liftToFree p φ v
+
 /-- Radial extension of an algebraic free element has finite free norm. -/
 theorem fvlFunction_mem_finiteNormSublattice (p : Exponent) (v : FVL E) :
     fvlFunction v ∈ finiteNormSublattice p E := by
-  have hfun : fvlFunction v = (liftToFree p v).1.1 :=
-    funext fun φ => radialEval_eq_liftToFree p φ v
-  rw [hfun]
-  exact (liftToFree p v).1.2
+  rw [fvlFunction_eq_liftToFree p v]
+  exact (liftToFree p (E := E) v).1.2
 
 /-- The radial model of an algebraic free element belongs to the closed generated lattice. -/
 theorem fvlFunction_mem_freeSublattice (p : Exponent) (v : FVL E) :
     (⟨fvlFunction v, fvlFunction_mem_finiteNormSublattice p v⟩ : HP p E) ∈
       freeSublattice p E := by
   have heq : (⟨fvlFunction v, fvlFunction_mem_finiteNormSublattice p v⟩ : HP p E) =
-      (liftToFree p v).1 := by
-    apply Subtype.ext
-    exact funext fun φ => radialEval_eq_liftToFree p φ v
+      (liftToFree p (E := E) v).1 := Subtype.ext (fvlFunction_eq_liftToFree p v)
   rw [heq]
-  exact (liftToFree p v).2
+  exact (liftToFree p (E := E) v).2
 
 /-- Embed BanLat’s algebraic free vector lattice into `Free p E` by radial extension from
 the dual unit ball. The embedding preserves lattice operations, agrees with `delta` on
@@ -1109,13 +1109,10 @@ def ofFVL (p : Exponent) : VecLatHom (FVL E) (Free p E) where
     simp [fvlFunction, mul_min_of_nonneg, norm_nonneg]
 
 private theorem ofFVL_eq_liftToFree (p : Exponent) :
-    (ofFVL p (E := E)) = liftToFree p := by
+    (ofFVL p (E := E)) = liftToFree p (E := E) := by
   apply DFunLike.ext
   intro v
-  apply Subtype.ext
-  apply Subtype.ext
-  funext φ
-  exact radialEval_eq_liftToFree p φ v
+  exact Subtype.ext (Subtype.ext (fvlFunction_eq_liftToFree p v))
 
 /-- The algebraic generator at x maps to the canonical evaluation `delta p x`. -/
 theorem ofFVL_of (p : Exponent) (x : E) :
@@ -1136,7 +1133,7 @@ private theorem ofFVL_apply_ball (p : Exponent) (v : FVL E)
     (ψ : FVLv.dualUnitBall E) :
     ofFVL p (E := E) v (WeakDual.toStrongDual ψ.1) = v ψ := by
   let φ : Dual E := WeakDual.toStrongDual ψ.1
-  have hright : evalFVLv ψ = FVLv.lift (φ : E →ₗ[ℝ] ℝ) := by
+  have hright : evalFVLv ψ = FVLv.lift (E := E) (Y := ℝ) (φ : E →ₗ[ℝ] ℝ) := by
     apply FVLv.lift_unique
     intro x
     change (FVLv.of x) ψ = φ x
@@ -1288,15 +1285,17 @@ theorem norm_ofFVL_eq_toReal (p : Exponent) (v : FVL E) :
 /-- The endpoint free norm is contractive on the common algebraic free lattice. -/
 theorem norm_ofFVL_infinity_le (p : Exponent) (v : FVL E) :
     ‖ofFVL Exponent.infinity (E := E) v‖ ≤ ‖ofFVL p (E := E) v‖ := by
-  exact ENNReal.toReal_mono (ne_of_lt (ofFVL p (E := E) v).1.2.2)
+  rw [norm_ofFVL_eq_toReal, norm_ofFVL_eq_toReal]
+  exact ENNReal.toReal_mono (fvlFunction_mem_finiteNormSublattice p v).2.ne
     (freeNormExt_infinity_le p (fvlFunction v))
 
 /-- On the common algebraic free lattice, increasing the convexity exponent can only
 decrease the free norm. This includes the target endpoint ∞. -/
 theorem norm_ofFVL_mono {p q : Exponent} (hpq : p ≤ q) (v : FVL E) :
     ‖ofFVL q (E := E) v‖ ≤ ‖ofFVL p (E := E) v‖ := by
-  exact ENNReal.toReal_mono (ne_of_lt (ofFVL p (E := E) v).1.2.2)
-    (freeNormExt_mono hpq (fvlFunction v) (ofFVL p (E := E) v).1.2.1)
+  rw [norm_ofFVL_eq_toReal, norm_ofFVL_eq_toReal]
+  have h := fvlFunction_mem_finiteNormSublattice p v
+  exact ENNReal.toReal_mono h.2.ne (freeNormExt_mono hpq (fvlFunction v) h.1)
 
 /-- Evaluation on BanLat’s free Banach lattice as a real lattice homomorphism. -/
 abbrev banlatEval (ψ : FVLv.dualUnitBall E) : VecLatHom (_root_.FBL E) ℝ :=
@@ -1361,16 +1360,14 @@ private theorem freeNormExt_one_eq_of_restriction (f : Dual E → ℝ)
 
 private theorem freeNormExt_one_ofFVL_eq_banlat (v : FVL E) :
     freeNormExt Exponent.one (ofFVL Exponent.one (E := E) v).1.1 =
-      _root_.FBL.freeNormExt E (_root_.FBL.ofFVLv v).1.1 := by
+      _root_.FBL.freeNormExt E (_root_.FBL.ofFVLv (E := E) v).1.1 := by
   apply freeNormExt_one_eq_of_restriction
   intro ψ
   exact (ofFVL_apply_ball Exponent.one v ψ).trans (_root_.FBL.ofFVLv_apply v ψ).symm
 
 theorem norm_ofFVL_one_eq_banlat (v : FVL E) :
-    ‖ofFVL Exponent.one (E := E) v‖ = ‖_root_.FBL.ofFVLv v‖ := by
-  change (freeNormExt Exponent.one (ofFVL Exponent.one (E := E) v).1.1).toReal =
-    (_root_.FBL.freeNormExt E (_root_.FBL.ofFVLv v).1.1).toReal
-  rw [freeNormExt_one_ofFVL_eq_banlat]
+    ‖ofFVL Exponent.one (E := E) v‖ = ‖_root_.FBL.ofFVLv (E := E) v‖ := by
+  exact congrArg ENNReal.toReal (freeNormExt_one_ofFVL_eq_banlat v)
 
 /-- The canonical linear isometry between the exponent-one model and BanLat’s model. -/
 def banlatLinearEquiv :
@@ -1382,19 +1379,19 @@ def banlatLinearEquiv :
     (fun v => (norm_ofFVL_one_eq_banlat v).symm)
 
 private theorem banlat_ofFVLv_sup (v w : FVL E) :
-    _root_.FBL.ofFVLv (v ⊔ w) =
-      (_root_.FBL.ofFVLv v : _root_.FBL E) ⊔ _root_.FBL.ofFVLv w := by
-  change FVLv.lift (_root_.FBL.ofLinear (E := E)) (v ⊔ w) = _
+    _root_.FBL.ofFVLv (E := E) (v ⊔ w) =
+      (_root_.FBL.ofFVLv (E := E) v : _root_.FBL E) ⊔ _root_.FBL.ofFVLv (E := E) w := by
+  change FVLv.lift (E := E) (Y := _root_.FBL E) (_root_.FBL.ofLinear (E := E)) (v ⊔ w) = _
   exact map_sup _ _ _
 
 private theorem banlat_ofFVLv_inf (v w : FVL E) :
-    _root_.FBL.ofFVLv (v ⊓ w) =
-      (_root_.FBL.ofFVLv v : _root_.FBL E) ⊓ _root_.FBL.ofFVLv w := by
-  change FVLv.lift (_root_.FBL.ofLinear (E := E)) (v ⊓ w) = _
+    _root_.FBL.ofFVLv (E := E) (v ⊓ w) =
+      (_root_.FBL.ofFVLv (E := E) v : _root_.FBL E) ⊓ _root_.FBL.ofFVLv (E := E) w := by
+  change FVLv.lift (E := E) (Y := _root_.FBL E) (_root_.FBL.ofLinear (E := E)) (v ⊓ w) = _
   exact map_inf _ _ _
 
 private theorem banlatLinearEquiv_ofFVL (v : FVL E) :
-    banlatLinearEquiv (ofFVL Exponent.one (E := E) v) = _root_.FBL.ofFVLv v := by
+    banlatLinearEquiv (ofFVL Exponent.one (E := E) v) = _root_.FBL.ofFVLv (E := E) v := by
   exact LinearEquiv.extendOfIsometry_eq
     (LinearEquiv.refl ℝ (FVL E))
     (ofFVL Exponent.one (E := E)).toLinearMap (_root_.FBL.ofFVLv (E := E))
@@ -1420,24 +1417,24 @@ private theorem map_binary_of_dense_range {A X Y : Type*}
 private theorem banlatLinearEquiv_map_sup (f g : Free Exponent.one E) :
     banlatLinearEquiv (f ⊔ g) = banlatLinearEquiv f ⊔ banlatLinearEquiv g := by
   refine map_binary_of_dense_range
-    (ofFVL Exponent.one (E := E)) (denseRange_ofFVL Exponent.one)
+    (ofFVL Exponent.one (E := E)).toFun (denseRange_ofFVL Exponent.one)
     (banlatLinearEquiv (E := E)) banlatLinearEquiv.continuous
     (· ⊔ ·) (· ⊔ ·) (continuous_fst.sup continuous_snd)
     (continuous_fst.sup continuous_snd) ?_ f g
   intro v w
-  rw [← map_sup (ofFVL Exponent.one (E := E)) v w,
+  rw [← (ofFVL Exponent.one (E := E)).map_sup' v w, VecLatHom.toFun_eq_coe,
     banlatLinearEquiv_ofFVL, banlatLinearEquiv_ofFVL,
     banlatLinearEquiv_ofFVL, banlat_ofFVLv_sup]
 
 private theorem banlatLinearEquiv_map_inf (f g : Free Exponent.one E) :
     banlatLinearEquiv (f ⊓ g) = banlatLinearEquiv f ⊓ banlatLinearEquiv g := by
   refine map_binary_of_dense_range
-    (ofFVL Exponent.one (E := E)) (denseRange_ofFVL Exponent.one)
+    (ofFVL Exponent.one (E := E)).toFun (denseRange_ofFVL Exponent.one)
     (banlatLinearEquiv (E := E)) banlatLinearEquiv.continuous
     (· ⊓ ·) (· ⊓ ·) (continuous_fst.inf continuous_snd)
     (continuous_fst.inf continuous_snd) ?_ f g
   intro v w
-  rw [← map_inf (ofFVL Exponent.one (E := E)) v w,
+  rw [← (ofFVL Exponent.one (E := E)).map_inf' v w, VecLatHom.toFun_eq_coe,
     banlatLinearEquiv_ofFVL, banlatLinearEquiv_ofFVL,
     banlatLinearEquiv_ofFVL, banlat_ofFVLv_inf]
 
@@ -1743,6 +1740,23 @@ private theorem exists_eval_ne_zero (φ : Dual E) (hφ : φ ≠ 0) :
   ext x
   exact h x
 
+private theorem fvl_interp_zero (f : Dual E → ℝ) (hzero : f 0 = 0)
+    (φ ψ : FVLv.dualUnitBall E) (hψ : (WeakDual.toStrongDual ψ.1 : Dual E) = 0) :
+    ∃ v : FVL E,
+      v φ = f (WeakDual.toStrongDual φ.1) ∧ v ψ = f (WeakDual.toStrongDual ψ.1) := by
+  let φD : Dual E := WeakDual.toStrongDual φ.1
+  by_cases hφ : φD = 0
+  · refine ⟨0, ?_, ?_⟩
+    · change 0 = f φD
+      rw [hφ, hzero]
+    · change 0 = f (WeakDual.toStrongDual ψ.1)
+      rw [hψ, hzero]
+  obtain ⟨x, hx⟩ := exists_eval_ne_zero φD hφ
+  refine ⟨(f φD / φD x) • FVLv.of (E := E) x, ?_, ?_⟩
+  · exact div_mul_cancel₀ (f φD) hx
+  · change (f φD / φD x) * (WeakDual.toStrongDual ψ.1 : Dual E) x = _
+    rw [hψ, zero_apply, mul_zero, hzero]
+
 /-- Algebraic free-lattice expressions interpolate a positively homogeneous function
 at any two points of the weak-star dual ball. -/
 private theorem fvl_two_point_interp (f : Dual E → ℝ) (hhom : PosHomogeneous f)
@@ -1753,48 +1767,24 @@ private theorem fvl_two_point_interp (f : Dual E → ℝ) (hhom : PosHomogeneous
   let φD : Dual E := WeakDual.toStrongDual φ.1
   let ψD : Dual E := WeakDual.toStrongDual ψ.1
   have hfzero : f 0 = 0 := by
-    simpa using hhom 0 le_rfl (0 : Dual E)
+    simpa only [zero_smul, zero_mul] using hhom 0 le_rfl (0 : Dual E)
   by_cases hφ : φD = 0
+  · obtain ⟨v, hvψ, hvφ⟩ := fvl_interp_zero f hfzero ψ φ hφ
+    exact ⟨v, hvφ, hvψ⟩
   · by_cases hψ : ψD = 0
-    · refine ⟨0, ?_, ?_⟩ <;> simp [φD, ψD, hφ, hψ, hfzero]
-    · obtain ⟨x, hx⟩ := exists_eval_ne_zero ψD hψ
-      let v : FVL E := (f ψD / ψD x) • FVLv.of x
-      refine ⟨v, ?_, ?_⟩
-      · change (f ψD / ψD x) * φD x = f φD
-        simp [hφ, hfzero]
-      · change (f ψD / ψD x) * ψD x = f ψD
-        field_simp
-  · by_cases hψ : ψD = 0
-    · obtain ⟨x, hx⟩ := exists_eval_ne_zero φD hφ
-      let v : FVL E := (f φD / φD x) • FVLv.of x
-      refine ⟨v, ?_, ?_⟩
-      · change (f φD / φD x) * φD x = f φD
-        field_simp
-      · change (f φD / φD x) * ψD x = f ψD
-        simp [hψ, hfzero]
+    · exact fvl_interp_zero f hfzero φ ψ hψ
     · obtain ⟨x, hx⟩ := exists_eval_ne_zero φD hφ
       obtain ⟨y, hy⟩ := exists_eval_ne_zero ψD hψ
-      let u : FVL E := |FVLv.of x| + |FVLv.of y|
-      have hu (θ : FVLv.dualUnitBall E) :
-          u θ = |(WeakDual.toStrongDual θ.1 : Dual E) x| +
-            |(WeakDual.toStrongDual θ.1 : Dual E) y| := rfl
-      have huφ : 0 < u φ := by
-        rw [hu]
-        have hx' : 0 < |φD x| := abs_pos.mpr hx
-        change 0 < |φD x| + |φD y|
-        positivity
-      have huψ : 0 < u ψ := by
-        rw [hu]
-        have hy' : 0 < |ψD y| := abs_pos.mpr hy
-        change 0 < |ψD x| + |ψD y|
-        positivity
+      let u : FVL E := |FVLv.of (E := E) x| + |FVLv.of (E := E) y|
+      have huφ : 0 < u φ := add_pos_of_pos_of_nonneg (abs_pos.mpr hx) (abs_nonneg (φD y))
+      have huψ : 0 < u ψ := add_pos_of_nonneg_of_pos (abs_nonneg (ψD x)) (abs_pos.mpr hy)
       by_cases hsep : ∃ z : E, φD z * u ψ ≠ ψD z * u φ
       · obtain ⟨z, hz⟩ := hsep
         let d : ℝ := φD z * u ψ - ψD z * u φ
         have hd : d ≠ 0 := sub_ne_zero.mpr hz
         let a : ℝ := (f φD * u ψ - f ψD * u φ) / d
         let b : ℝ := (φD z * f ψD - ψD z * f φD) / d
-        let v : FVL E := a • FVLv.of z + b • u
+        let v : FVL E := a • FVLv.of (E := E) z + b • u
         refine ⟨v, ?_, ?_⟩
         · change a * φD z + b * u φ = f φD
           dsimp [a, b]
@@ -2267,13 +2257,13 @@ def endpointRangeEquiv (p : Exponent) :
     (ofFVL_embedding p).1
 
 private theorem endpointRangeEquiv_apply (p : Exponent) (v : FVLv E) :
-    (endpointRange (E := E) p).subtype ((endpointRangeEquiv p) v) = ofFVL p (E := E) v :=
+    (endpointRange (E := E) p).subtype ((endpointRangeEquiv p (E := E)) v) = ofFVL p (E := E) v :=
   LinearEquiv.ofInjective_apply (f := (ofFVL p (E := E)).toLinearMap)
     (h := (ofFVL_embedding p).1) v
 
 private theorem endpointRangeEquiv_symm_apply (p : Exponent)
     (z : endpointRange (E := E) p) :
-    ofFVL p (E := E) ((endpointRangeEquiv p).symm z) = (z : Free p E) :=
+    ofFVL p (E := E) ((endpointRangeEquiv p (E := E)).symm z) = (z : Free p E) :=
   LinearEquiv.ofInjective_symm_apply (f := (ofFVL p (E := E)).toLinearMap)
     (h := (ofFVL_embedding p).1) z
 
@@ -2299,7 +2289,7 @@ def parameterRangeMap (p q : Exponent) :
 private theorem parameterRangeMap_bound {p q : Exponent} (hpq : p ≤ q)
     (x : endpointRange (E := E) p) :
     ‖parameterRangeMap p q x‖ ≤ ‖(x : Free p E)‖ := by
-  let v := (endpointRangeEquiv p).symm x
+  let v := (endpointRangeEquiv p (E := E)).symm x
   have hx : ofFVL p (E := E) v = (x : Free p E) := by
     exact endpointRangeEquiv_symm_apply p x
   change ‖ofFVL q (E := E) v‖ ≤ ‖(x : Free p E)‖
@@ -3336,7 +3326,7 @@ private theorem positive_dual_linearCombination_le_eval {n : ℕ} (x : Fin n →
 
 private theorem positive_dual_fvl_lift_le (p : Exponent) {C : ℝ} (hC : ConvexWith p C X)
     (S : E →L[ℝ] X) (v : FVLv E) (ψ : Dual X) (hψ : 0 ≤ ψ) :
-    ψ (FVLv.lift S.toLinearMap v) ≤ ‖ψ‖ * C * ‖induced p S (ofFVL p (E := E) v)‖ := by
+    ψ (FVLv.lift (Y := X) S.toLinearMap v) ≤ ‖ψ‖ * C * ‖induced p S (ofFVL p (E := E) v)‖ := by
   obtain ⟨n, x, e, rfl⟩ := FVLv.exists_eval_of_eq v
   let y : Fin n → X := fun i => S (x i)
   let N := LLexpr.normalize e
@@ -3344,10 +3334,10 @@ private theorem positive_dual_fvl_lift_le (p : Exponent) {C : ℝ} (hC : ConvexW
   have hf (θ : Dual X) : f θ = LLexpr.eval (fun i => θ (y i)) e := by
     change ofFVL p (E := E) (LLexpr.eval (fun i => FVLv.of (x i)) e) (θ.comp S) = _
     exact ofFVL_expr_apply p x e (θ.comp S)
-  have hlift : FVLv.lift S.toLinearMap (LLexpr.eval (fun i => FVLv.of (x i)) e) =
+  have hlift : FVLv.lift (E := E) (Y := X) S.toLinearMap (LLexpr.eval (fun i => FVLv.of (x i)) e) =
       LLexpr.eval y e := by
     simpa [FVLv.lift_of, y] using
-      LLexpr.map_eval (FVLv.lift S.toLinearMap) (fun i => FVLv.of (x i)) e
+      LLexpr.map_eval (FVLv.lift (E := E) (Y := X) S.toLinearMap) (fun i => FVLv.of (x i)) e
   rw [hlift, ← LLexpr.normalize_eval, LLexpr.NormalForm.eval, map_sub]
   change ψ (N.pos.eval y) - ψ (N.neg.eval y) ≤ ‖ψ‖ * C * ‖f‖
   apply sub_le_iff_le_add.mpr
@@ -3380,9 +3370,9 @@ private theorem positive_dual_fvl_lift_le (p : Exponent) {C : ℝ} (hC : ConvexW
 
 private theorem norm_fvl_lift_le_induced (p : Exponent) {C : ℝ} (hC : ConvexWith p C X)
     (S : E →L[ℝ] X) (v : FVLv E) :
-    ‖FVLv.lift S.toLinearMap v‖ ≤ C * ‖induced p S (ofFVL p (E := E) |v|)‖ := by
+    ‖FVLv.lift (Y := X) S.toLinearMap v‖ ≤ C * ‖induced p S (ofFVL p (E := E) |v|)‖ := by
   obtain ⟨ψ, hψ, hψnorm, hψval⟩ := StrongDual.exists_positive_dual_norming
-    (x := |FVLv.lift S.toLinearMap v|) (abs_nonneg _)
+    (x := |FVLv.lift (E := E) (Y := X) S.toLinearMap v|) (abs_nonneg _)
   have h := positive_dual_fvl_lift_le p hC S |v| ψ hψ
   rw [VecLatHom.map_abs, hψval, norm_abs_eq_norm] at h
   apply h.trans
@@ -3394,13 +3384,16 @@ private theorem norm_fvl_lift_le_induced (p : Exponent) {C : ℝ} (hC : ConvexWi
 sharp bound. -/
 theorem fvl_lift_pConvex_norm_le (p : Exponent) {C : ℝ} (hC : ConvexWith p C X)
     (S : E →L[ℝ] X) (v : FVLv E) :
-    ‖FVLv.lift S.toLinearMap v‖ ≤ (C * ‖S‖) * ‖ofFVL p (E := E) v‖ := by
-  have hop : ‖induced p S (ofFVL p (E := E) |v|)‖ ≤ ‖S‖ * ‖ofFVL p (E := E) v‖ := by
-    simpa only [VecLatHom.map_abs, norm_abs_eq_norm] using
-      induced_norm_le p S (ofFVL p (E := E) |v|)
+    ‖FVLv.lift (Y := X) S.toLinearMap v‖ ≤ (C * ‖S‖) * ‖ofFVL p (E := E) v‖ := by
+  let embed : FVL E → Free p E := (ofFVL p (E := E)).toFun
+  have habs : embed |v| = |embed v| := (ofFVL p (E := E)).map_abs v
+  have hop := induced_norm_le p S (embed |v|)
+  have hnorm : ‖embed |v|‖ = ‖embed v‖ :=
+    (congrArg norm habs).trans (norm_abs_eq_norm _)
+  rw [hnorm] at hop
   exact (norm_fvl_lift_le_induced p hC S v).trans
-    ((mul_le_mul_of_nonneg_left hop (le_trans zero_le_one hC.1)).trans_eq
-      (mul_assoc C ‖S‖ ‖ofFVL p (E := E) v‖).symm)
+    ((mul_le_mul_of_nonneg_left hop (zero_le_one.trans hC.1)).trans_eq
+      (mul_assoc C ‖S‖ ‖embed v‖).symm)
 
 end PConvexLiftBound
 
@@ -3421,11 +3414,12 @@ def piLpEvalVec (p : Exponent) (n : ℕ) (i : Fin n) :
 private theorem fvl_lift_apply_hom {X : Type w} [AddCommGroup X] [Lattice X]
     [IsOrderedAddMonoid X] [VectorLattice X] (p : Exponent) (S : E →ₗ[ℝ] X)
     (ev : VecLatHom X ℝ) (φ : Dual E) (hφ : ∀ x, ev (S x) = φ x) (v : FVLv E) :
-    ev (FVLv.lift S v) = ofFVL p (E := E) v φ := by
-  have hlift : ev.comp (FVLv.lift S) = FVLv.lift (φ : E →ₗ[ℝ] ℝ) := by
+    ev (FVLv.lift (Y := X) S v) = ofFVL p (E := E) v φ := by
+  have hlift : ev.comp (FVLv.lift (E := E) (Y := X) S) =
+      FVLv.lift (E := E) (Y := ℝ) (φ : E →ₗ[ℝ] ℝ) := by
     apply FVLv.lift_unique
     intro x
-    change ev (FVLv.lift S (FVLv.of x)) = φ x
+    change ev (FVLv.lift (E := E) (Y := X) S (FVLv.of x)) = φ x
     rw [FVLv.lift_of]
     exact hφ x
   exact DFunLike.congr_fun (hlift.trans (eval_comp_ofFVL p φ).symm) v
@@ -3480,7 +3474,7 @@ section ContinuousMapLift
 private theorem fvl_lift_continuousMap_apply {K : Type*}
     [TopologicalSpace K] (p : Exponent)
     (S : E →L[ℝ] C(K, ℝ)) (v : FVLv E) (k : K) :
-    (FVLv.lift S.toLinearMap v) k =
+    (FVLv.lift (Y := C(K, ℝ)) S.toLinearMap v) k =
       ofFVL p (E := E) v ((ContinuousMap.evalCLM ℝ k).comp S) := by
   let φ : Dual E := (ContinuousMap.evalCLM ℝ k).comp S
   let ev : VecLatHom C(K, ℝ) ℝ := {
@@ -3509,12 +3503,14 @@ The estimate holds for every exponent because one dual functional norms each poi
 theorem fvl_lift_continuousMap_norm_le {K : Type*}
     [TopologicalSpace K] [CompactSpace K] (p : Exponent)
     (S : E →L[ℝ] C(K, ℝ)) (v : FVLv E) :
-    ‖FVLv.lift S.toLinearMap v‖ ≤ ‖S‖ * ‖ofFVL p (E := E) v‖ := by
-  apply (ContinuousMap.norm_le (FVLv.lift S.toLinearMap v)
-    (mul_nonneg (norm_nonneg S) (norm_nonneg (ofFVL p (E := E) v)))).mpr
+    ‖FVLv.lift (Y := C(K, ℝ)) S.toLinearMap v‖ ≤ ‖S‖ * ‖ofFVL p (E := E) v‖ := by
+  let f : Free p E := (ofFVL p (E := E)).toFun v
+  let g : C(K, ℝ) := (FVLv.lift (E := E) (Y := C(K, ℝ)) S.toLinearMap).toFun v
+  change ‖g‖ ≤ ‖S‖ * ‖f‖
+  refine (ContinuousMap.norm_le g (mul_nonneg (norm_nonneg S) (norm_nonneg f))).mpr ?_
   intro k
-  exact (congrArg norm (fvl_lift_continuousMap_apply p S v k)).le.trans
-    (free_eval_continuousMap_le p S (ofFVL p (E := E) v) k)
+  have h := free_eval_continuousMap_le p S f k
+  exact (congrArg norm (fvl_lift_continuousMap_apply p S v k)).le.trans h
 
 end ContinuousMapLift
 
@@ -3536,29 +3532,29 @@ private theorem exists_algebraic_lift_extension (p : Exponent) {X : Type w}
     [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [BanachLattice X]
     (S : E →L[ℝ] X) (C : ℝ) (hC : 0 ≤ C)
     (hb : ∀ v : FVLv E,
-      ‖FVLv.lift S.toLinearMap v‖ ≤ C * ‖ofFVL p (E := E) v‖) :
+      ‖FVLv.lift (Y := X) S.toLinearMap v‖ ≤ C * ‖ofFVL p (E := E) v‖) :
     ∃ A : Free p E →L[ℝ] X,
-      (∀ v : FVLv E, A (ofFVL p (E := E) v) = FVLv.lift S.toLinearMap v) ∧ ‖A‖ ≤ C := by
+      (∀ v : FVLv E, A (ofFVL p (E := E) v) = FVLv.lift (Y := X) S.toLinearMap v) ∧ ‖A‖ ≤ C := by
   exact exists_bounded_linear_extension (V := FVLv E) (W := Free p E) (X := X)
     (ofFVL p (E := E)).toLinearMap (denseRange_ofFVL p)
-    (FVLv.lift S.toLinearMap).toLinearMap C hC hb
+    (FVLv.lift (E := E) (Y := X) S.toLinearMap).toLinearMap C hC hb
 
 private theorem algebraic_lift_extension_map_sup (p : Exponent) {X : Type w}
     [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [NormedVectorLattice X]
     (S : E →L[ℝ] X) (A : Free p E →L[ℝ] X)
-    (hA : ∀ v : FVLv E, A (ofFVL p (E := E) v) = FVLv.lift S.toLinearMap v)
+    (hA : ∀ v : FVLv E, A (ofFVL p (E := E) v) = FVLv.lift (Y := X) S.toLinearMap v)
     (f g : Free p E) : A (f ⊔ g) = A f ⊔ A g := by
-  refine map_binary_of_dense_range (ofFVL p (E := E)) (denseRange_ofFVL p)
+  refine map_binary_of_dense_range (ofFVL p (E := E)).toFun (denseRange_ofFVL p)
     A A.continuous (· ⊔ ·) (· ⊔ ·) (continuous_fst.sup continuous_snd)
     (continuous_fst.sup continuous_snd) ?_ f g
   intro v w
-  rw [← map_sup (ofFVL p (E := E)) v w, hA, hA, hA]
-  exact (FVLv.lift S.toLinearMap).map_sup' v w
+  rw [← (ofFVL p (E := E)).map_sup' v w, VecLatHom.toFun_eq_coe, hA, hA, hA]
+  exact (FVLv.lift (E := E) (Y := X) S.toLinearMap).map_sup' v w
 
 private theorem algebraic_lift_extension_map_inf (p : Exponent) {X : Type w}
     [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [NormedVectorLattice X]
     (S : E →L[ℝ] X) (A : Free p E →L[ℝ] X)
-    (hA : ∀ v : FVLv E, A (ofFVL p (E := E) v) = FVLv.lift S.toLinearMap v)
+    (hA : ∀ v : FVLv E, A (ofFVL p (E := E) v) = FVLv.lift (Y := X) S.toLinearMap v)
     (f g : Free p E) : A (f ⊓ g) = A f ⊓ A g := by
   have h := congrArg Neg.neg (algebraic_lift_extension_map_sup p S A hA (-f) (-g))
   simpa only [← map_neg A, neg_sup, neg_neg] using h
@@ -3569,7 +3565,7 @@ theorem universal_property_of_fvl_bound (p : Exponent) {X : Type w}
     [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [BanachLattice X]
     (S : E →L[ℝ] X) (C : ℝ) (hC : 0 ≤ C)
     (hb : ∀ v : FVLv E,
-      ‖FVLv.lift S.toLinearMap v‖ ≤ C * ‖ofFVL p (E := E) v‖) :
+      ‖FVLv.lift (Y := X) S.toLinearMap v‖ ≤ C * ‖ofFVL p (E := E) v‖) :
     ∃ L : LatticeOperator (Free p E) X,
       (∀ x, L (delta p x) = S x) ∧
       ‖L.toContinuousLinearMap‖ ≤ C ∧
@@ -3997,7 +3993,7 @@ theorem weakDual_exists_compact_separator (C : Set (WeakDual ℝ E))
       have hn : 0 < ‖φ.toStrongDual‖ := norm_pos_iff.mpr (by
         intro hz
         apply h0
-        have hφ0 : φ = 0 := WeakDual.toStrongDual.injective (by simpa using hz)
+        have hφ0 : φ = 0 := (WeakDual.toStrongDual (𝕜 := ℝ) (E := E)).map_eq_zero_iff.mp hz
         simpa [hφ0] using hφ.1)
       obtain ⟨x, _, hx⟩ := weakDual_small_separator φ (half_pos hn) (half_lt_self hn)
       exact ⟨x, mem_univ x, hx⟩
@@ -4263,57 +4259,36 @@ private theorem dual_bound_unitBall_closure {E F : Type*} [NormedAddCommGroup E]
   have hs : Convex ℝ s :=
     ((convex_closedBall (0 : F) (C + 1)).linear_image T.toLinearMap).closure
   obtain ⟨φ, u, hu, huy⟩ := geometric_hahn_banach_closed_point hs isClosed_closure hn
-  have hR : 0 < C + 1 := by linarith
+  have hR : 0 < C + 1 := add_pos hC zero_lt_one
   have hzero : (0 : E) ∈ s := by
     apply subset_closure
     exact ⟨0, by simp [hR.le], by simp⟩
   have hu0 : 0 < u := by simpa using hu 0 hzero
+  have hpoint (x : F) (hx : ‖x‖ ≤ C + 1) : |φ (T x)| ≤ u := by
+    have hxp : φ (T x) < u := hu (T x) (subset_closure ⟨x, by simpa using hx, rfl⟩)
+    have hxn : φ (T (-x)) < u := hu (T (-x)) (subset_closure
+      ⟨-x, by simpa using hx, rfl⟩)
+    have hn' : -φ (T x) < u := by simpa using hxn
+    exact abs_le.mpr ⟨(neg_le.mp hn'.le), hxp.le⟩
   have hbound : ‖φ.comp T‖ ≤ u / (C + 1) := by
-    have hpoint (x : F) (hx : ‖x‖ ≤ C + 1) : |φ (T x)| ≤ u := by
-      have hxp : φ (T x) < u := hu (T x) (subset_closure ⟨x, by simpa using hx, rfl⟩)
-      have hxn : φ (T (-x)) < u := hu (T (-x)) (subset_closure
-        ⟨-x, by simpa using hx, rfl⟩)
-      have hn' : -φ (T x) < u := by simpa using hxn
-      exact abs_le.mpr ⟨by linarith, hxp.le⟩
-    apply (φ.comp T).opNorm_le_bound (div_nonneg hu0.le hR.le)
-    intro x
-    by_cases hx : x = 0
-    · simp [hx]
-    let v : F := ‖x‖⁻¹ • x
-    have hxnorm : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-    have hvnorm : ‖v‖ = 1 := by
-      simp [v, norm_smul, inv_mul_cancel₀ hxnorm]
-    have hxv : ‖x‖ • v = x := by
-      simp [v, smul_smul, mul_inv_cancel₀ hxnorm]
-    have hvball : ‖(C + 1) • v‖ ≤ C + 1 := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hR.le, hvnorm, mul_one]
-    have hp := hpoint ((C + 1) • v) hvball
-    have hvbound : (C + 1) * |φ (T v)| ≤ u := by
-      simpa only [T.map_smul, map_smul, smul_eq_mul, abs_mul,
-        abs_of_nonneg hR.le] using hp
-    have hvle : |φ (T v)| ≤ u / (C + 1) :=
-      (le_div_iff₀ hR).mpr (by simpa only [mul_comm] using hvbound)
-    change |φ (T x)| ≤ u / (C + 1) * ‖x‖
-    calc
-      |φ (T x)| = |φ (T (‖x‖ • v))| := by rw [hxv]
-      _ = ‖x‖ * |φ (T v)| := by
-        rw [T.map_smul, map_smul, smul_eq_mul, abs_mul,
-          abs_of_nonneg (norm_nonneg x)]
-      _ ≤ ‖x‖ * (u / (C + 1)) := mul_le_mul_of_nonneg_left hvle (norm_nonneg x)
-      _ = (u / (C + 1)) * ‖x‖ := mul_comm _ _
+    refine ContinuousLinearMap.opNorm_le_of_unit_norm (div_nonneg hu0.le hR.le) ?_
+    intro x hx
+    have hxball : ‖(C + 1) • x‖ ≤ C + 1 := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR, hx, mul_one]
+    change |φ (T x)| ≤ u / (C + 1)
+    apply (le_div_iff₀' hR).mpr
+    simpa only [map_smul, smul_eq_mul, abs_mul, abs_of_pos hR] using hpoint _ hxball
   have hphi : φ y ≤ C * ‖φ.comp T‖ := by
+    have hy1 : ‖y‖ ≤ 1 := by simpa using hy
     calc
       φ y ≤ ‖φ y‖ := by simpa only [Real.norm_eq_abs] using le_abs_self (φ y)
       _ ≤ ‖φ‖ * ‖y‖ := φ.le_opNorm y
-      _ ≤ C * ‖φ.comp T‖ * ‖y‖ := by gcongr; exact hb φ
-      _ ≤ C * ‖φ.comp T‖ := by
-        have hy1 : ‖y‖ ≤ 1 := by simpa using hy
-        nlinarith [mul_nonneg hC.le (norm_nonneg (φ.comp T))]
+      _ ≤ ‖φ‖ := mul_le_of_le_one_right (norm_nonneg _) hy1
+      _ ≤ C * ‖φ.comp T‖ := hb φ
   have hfinal : C * ‖φ.comp T‖ ≤ u := by
-    have hn : 0 ≤ ‖φ.comp T‖ := norm_nonneg _
-    have hmul := (mul_le_mul_of_nonneg_left hbound hR.le)
-    rw [mul_div_cancel₀ _ hR.ne'] at hmul
-    nlinarith
+    apply le_trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
+      (norm_nonneg _))
+    exact (le_div_iff₀' hR).mp hbound
   exact (not_lt_of_ge (hphi.trans hfinal)) huy
 
 private theorem dual_bound_approx_preimage {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -4343,13 +4318,13 @@ private theorem dual_bound_approx_preimage {E F : Type*} [NormedAddCommGroup E] 
         rw [T.map_smul, ← smul_sub, norm_smul, Real.norm_eq_abs,
           abs_of_nonneg (norm_nonneg y)]
       _ ≤ (1 / 2 : ℝ) * ‖y‖ := by
-        have h := mul_lt_mul_of_pos_left hdist hyp
-        nlinarith
+        exact (mul_le_mul_of_nonneg_left hdist.le (norm_nonneg y)).trans_eq (mul_comm _ _)
   · have hvn : ‖v‖ ≤ C + 1 := by simpa using hv
     calc
       ‖‖y‖ • v‖ = ‖y‖ * ‖v‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg y)]
-      _ ≤ (C + 1) * ‖y‖ := by nlinarith [mul_nonneg (norm_nonneg y) (sub_nonneg.mpr hvn)]
+      _ ≤ ‖y‖ * (C + 1) := mul_le_mul_of_nonneg_left hvn (norm_nonneg y)
+      _ = (C + 1) * ‖y‖ := mul_comm _ _
 
 private theorem surjective_of_dual_bound {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -4541,16 +4516,18 @@ theorem induced_denseRange_iff (p : Exponent) (T : F →L[ℝ] E) :
 theorem induced_surjective_of [CompleteSpace E] [CompleteSpace F]
     (p : Exponent) (T : F →L[ℝ] E) (hT : Function.Surjective T) :
     Function.Surjective (induced p T) := by
+  let freeMap := induced p (E := E) (F := F) T
   let J : OrderIdeal (Free p F) :=
-    OrderIdeal.ofKerVecLatHom (induced p T).toVecLatHom
+    OrderIdeal.ofKerVecLatHom freeMap.toVecLatHom
   have hJ : IsClosed (J : Set (Free p F)) := by
-    change IsClosed ((induced p T).toContinuousLinearMap.ker : Set (Free p F))
-    exact (induced p T).toContinuousLinearMap.isClosed_ker
-  let : NormedAddCommGroup (Free p F ⧸ J.toSubmodule) := J.quotientNormedAddCommGroup hJ
-  let : Lattice (Free p F ⧸ J.toSubmodule) := J.instQuotientLattice
-  let : IsOrderedAddMonoid (Free p F ⧸ J.toSubmodule) := J.instQuotientIsOrderedAddMonoid
-  let : BanachLattice (Free p F ⧸ J.toSubmodule) := J.quotientBanachLattice hJ
-  have hQ : IsPConvex p (Free p F ⧸ J.toSubmodule) :=
+    change IsClosed (freeMap.toContinuousLinearMap.ker : Set (Free p F))
+    exact freeMap.toContinuousLinearMap.isClosed_ker
+  let QuotientSpace := Free p F ⧸ J.toSubmodule
+  let : NormedAddCommGroup QuotientSpace := J.quotientNormedAddCommGroup hJ
+  let : Lattice QuotientSpace := J.instQuotientLattice
+  let : IsOrderedAddMonoid QuotientSpace := J.instQuotientIsOrderedAddMonoid
+  let : BanachLattice QuotientSpace := J.quotientBanachLattice hJ
+  have hQ : IsPConvex p QuotientSpace :=
     quotient_isPConvex p ⟨1, free_pConvex p⟩ J hJ
   let : IsClosed (T.ker : Set F) := T.isClosed_ker
   let Tq : F ⧸ T.ker →L[ℝ] E := T.ker.liftQL T (le_refl _)
@@ -4563,7 +4540,7 @@ theorem induced_surjective_of [CompleteSpace E] [CompleteSpace F]
     exact LinearMap.range_eq_top.mpr hT
   let TqEquiv : (F ⧸ T.ker) ≃L[ℝ] E :=
     ContinuousLinearEquiv.ofBijective Tq hqinj hqsurj
-  let qdelta : F →L[ℝ] (Free p F ⧸ J.toSubmodule) :=
+  let qdelta : F →L[ℝ] QuotientSpace :=
     J.toSubmodule.mkQL.comp (delta p).toContinuousLinearMap
   have hker : T.ker ≤ qdelta.ker := by
     intro x hx
@@ -4572,36 +4549,21 @@ theorem induced_surjective_of [CompleteSpace E] [CompleteSpace F]
     change (induced p T) (delta p x) = 0
     rw [(induced_norm_generators p T).2 x, (show T x = 0 from hx)]
     simp
-  let S : E →L[ℝ] (Free p F ⧸ J.toSubmodule) :=
+  let S : E →L[ℝ] QuotientSpace :=
     (T.ker.liftQL qdelta hker).comp TqEquiv.symm.toContinuousLinearMap
   obtain ⟨L, hL, _, _⟩ := universal_property p hQ S
-  have hRker : J.toSubmodule ≤ (induced p T).toContinuousLinearMap.ker := le_refl _
-  let R : (Free p F ⧸ J.toSubmodule) →L[ℝ] Free p E :=
-    J.toSubmodule.liftQL (induced p T).toContinuousLinearMap hRker
-  have hR_mk (g : Free p F) : R (J.mkQ g) = induced p T g := by
+  have hRker : J.toSubmodule ≤ freeMap.toContinuousLinearMap.ker := le_refl _
+  let R : QuotientSpace →L[ℝ] Free p E :=
+    J.toSubmodule.liftQL freeMap.toContinuousLinearMap hRker
+  have hR_mk (g : Free p F) : R (J.mkQ g) = freeMap g := by
     rfl
-  have hRsup (a b : Free p F ⧸ J.toSubmodule) : R (a ⊔ b) = R a ⊔ R b := by
-    obtain ⟨g, rfl⟩ := Submodule.Quotient.mk_surjective J.toSubmodule a
-    obtain ⟨h, rfl⟩ := Submodule.Quotient.mk_surjective J.toSubmodule b
-    change R (J.mkQ g ⊔ J.mkQ h) = R (J.mkQ g) ⊔ R (J.mkQ h)
-    rw [← J.mkQ_sup, hR_mk, hR_mk, hR_mk]
-    exact (induced p T).map_sup' g h
-  have hRinf (a b : Free p F ⧸ J.toSubmodule) : R (a ⊓ b) = R a ⊓ R b := by
-    obtain ⟨g, rfl⟩ := Submodule.Quotient.mk_surjective J.toSubmodule a
-    obtain ⟨h, rfl⟩ := Submodule.Quotient.mk_surjective J.toSubmodule b
-    change R (J.mkQ g ⊓ J.mkQ h) = R (J.mkQ g) ⊓ R (J.mkQ h)
-    rw [← J.mkQ_inf, hR_mk, hR_mk, hR_mk]
-    exact (induced p T).map_inf' g h
+  let quotientMap : VecLatHom QuotientSpace (Free p E) :=
+    J.liftQVecLatHom freeMap.toVecLatHom hRker
+  let composition := quotientMap.comp L.toVecLatHom
   let RL : LatticeOperator (Free p E) (Free p E) := {
     toContinuousLinearMap := R.comp L.toContinuousLinearMap
-    map_sup' := by
-      intro a b
-      change R (L (a ⊔ b)) = R (L a) ⊔ R (L b)
-      rw [L.map_sup', hRsup]
-    map_inf' := by
-      intro a b
-      change R (L (a ⊓ b)) = R (L a) ⊓ R (L b)
-      rw [L.map_inf', hRinf] }
+    map_sup' := composition.map_sup'
+    map_inf' := composition.map_inf' }
   have hTqmk (x : F) : TqEquiv (Submodule.Quotient.mk x) = T x := by
     rfl
   have hST (x : F) : S (T x) = J.mkQ (delta p x) := by
