@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Completion of the ternary Goldbach formalization
+  description: Proves every odd natural number greater than five is a sum of three primes. The finite
+    certificates prove binary Goldbach through 564,386,325,504. A prime-gap argument and explicit major-
+    and minor-arc estimates combine the finite result with the analytic range. The final specialization
+    uses the pool's proofs of RH and Dirichlet GRH.
+  authors:
+  - Elliot Glazer
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11P32
+  - 11N05
+sources:
+- title: The ternary Goldbach conjecture is true
+  relationship: formalizes
+  id: https://arxiv.org/abs/1312.7748
+  authors:
+  - Harald Andrés Helfgott
+  type: article
+- title: A complete Vinogradov 3-primes theorem under the Riemann hypothesis
+  relationship: adapts
+  id: https://doi.org/10.1090/S1079-6762-97-00031-0
+  authors:
+  - Jean-Marc Deshouillers
+  - Gove Effinger
+  - Herman te Riele
+  - Dmitrii Zinoviev
+  type: article
+- title: Checking the odd Goldbach conjecture up to 10^20
+  relationship: adapts
+  id: https://doi.org/10.1090/S0025-5718-98-00928-4
+  authors:
+  - Yannick Saouter
+  type: article
+related_formalizations:
+- name: elliotglazer/ternary-goldbach
+  id: https://github.com/elliotglazer/ternary-goldbach/tree/3ca2fcf7e3dd1897ff242d8e482aa7f82abe263b
+  relationship: adapts
+  note: 'Source revision recorded on import: 3ca2fcf7e3dd1897ff242d8e482aa7f82abe263b.'
+- name: Lean Pool – analytic Goldbach range
+  id: https://github.com/LeanPool/lean-pool/pull/1250
+  relationship: builds-on
+- name: Lean Pool – compact RH and GRH
+  id: https://github.com/LeanPool/lean-pool/pull/1093
+  relationship: builds-on
+- name: GoldbachLean
+  id: https://github.com/sthubbar/goldbach-lean/tree/05fe86a4649a4bb2728244a8805ec6bbc822d250
+  relationship: adapts
+  note: Arithmetic of the Zinoviev argument and the Saouter primality and prime-gap certificates.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CompletedGoldbach.ternary_goldbach
+    file: CompletedGoldbach.lean
+  - declaration: SmallGoldbach.ProductPrefix564386325504.binaryGoldbachUpTo
+    file: ProductPrefix564386325504.lean
+automation:
+  methods:
+  - method: agent
+    models:
+    - ChatGPT 6.2 Astra
+    framework: Codex
+  notes: Elliot Glazer directed the upstream proof integration and computational verification.
+review:
+  status: self-assessed
+  notes: Lean Pool validation of this port is in progress.

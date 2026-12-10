@@ -1,0 +1,52 @@
+slug: ternary-goldbach-completion
+title: Completion of the ternary Goldbach formalization
+summary: >-
+  Proves every odd natural number greater than five is a sum of three primes.
+  The finite certificates prove binary Goldbach through 564,386,325,504.
+  A prime-gap argument and explicit major- and minor-arc estimates combine
+  the finite result with the analytic range. The final specialization uses
+  the pool's proofs of RH and Dirichlet GRH.
+branch: analytic number theory
+entry_module: LeanPool.TernaryGoldbachCompletion
+authors:
+  - Elliot Glazer
+source:
+  title: Ternary Goldbach research archive
+  arxiv: "1312.7748"
+  url: https://github.com/elliotglazer/ternary-goldbach/tree/3ca2fcf7e3dd1897ff242d8e482aa7f82abe263b
+  github_repo: elliotglazer/ternary-goldbach
+  commit: 3ca2fcf7e3dd1897ff242d8e482aa7f82abe263b
+  announcement_url: https://github.com/elliotglazer/ternary-goldbach/pull/1
+  announcement_date: '2026-11-24T15:53:55Z'
+  provenance_url: https://github.com/elliotglazer/ternary-goldbach/blob/3ca2fcf7e3dd1897ff242d8e482aa7f82abe263b/formalization.yaml
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Elliot Glazer directed the integration and certification. The upstream
+  formalization record credits ChatGPT 6.2 Astra with the Lean proofs.
+main_declarations:
+  - CompletedGoldbach.ternary_goldbach
+  - SmallGoldbach.ProductPrefix564386325504.binaryGoldbachUpTo
+main_results:
+  - declaration: CompletedGoldbach.ternary_goldbach
+    informal: Every odd natural number greater than five is a sum of three primes.
+    source_ref: >-
+      Helfgott’s Main Theorem (p. 2) in The ternary Goldbach conjecture is true
+      (arXiv:1312.7748) gives the statement. The Lean proof follows Glazer's
+      pinned archive and uses the conditional approach of Deshouillers,
+      Effinger, te Riele and Zinoviev (doi:10.1090/S1079-6762-97-00031-0).
+  - declaration: SmallGoldbach.ProductPrefix564386325504.binaryGoldbachUpTo
+    informal: >-
+      Every even natural number from four through 564,386,325,504 is a sum
+      of two primes.
+    source_ref: >-
+      The theorem binaryGoldbachUpTo in the pinned upstream certificate chain at
+      https://github.com/elliotglazer/ternary-goldbach/blob/3ca2fcf7e3dd1897ff242d8e482aa7f82abe263b/ProductPrefix564386325504.lean#L8
+tags:
+  - number-theory
+  - goldbach-conjecture
+  - certified-computation
+msc:
+  - 11P32
+  - 11N05
