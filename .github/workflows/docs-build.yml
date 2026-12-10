@@ -38,14 +38,6 @@ jobs:
         persist-credentials: false
     - name: Free runner disk space
       uses: ./.github/actions/free-disk-space
-    # Main's run for this commit saves the pool build when it ends. Waiting
-    # for it lets the restore below take that exact build; otherwise the
-    # nearest one is restored and Lake compiles the newest merges again.
-    - name: Wait for main to save this commit's pool build
-      env:
-        GH_TOKEN: ${{ github.token }}
-        BUILD_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-      run: PYTHONPATH=python python3 -m lean_pool.ci_artifacts wait-run --head "$BUILD_HEAD" --event push
     - name: Restore pool build
       id: pool-build
       uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae

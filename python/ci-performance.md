@@ -84,12 +84,14 @@ instead of changing the repository's paid storage limit.
 
 ## Reusing the current CI build
 
-Main keeps one archive of the pool build: the `LeanPoolBuild` cache it saves
-when a run ends. Docs and the exposition job look up the Lean CI run for their
-exact head SHA, wait up to two hours for it to end, and then restore that
-cache; its key names the compiled sources. Until 2026-12-10 main also
-published the build as a `lean-pool-build` artifact earlier in the run. Two
-archives beside a 73 GiB build left 9 GiB of the runner's disk.
+Main keeps the pool build in the `LeanPoolBuild` cache it saves when a run
+ends. Daily documentation checks for the exact compiled-source cache in its
+shared preparation job. On a miss, it looks up the Lean CI run for the exact
+head SHA and waits up to two hours for it to end. The documentation and
+exposition jobs then restore the cache within their own time budgets.
+Until 2026-12-10 main also published the build as a `lean-pool-build`
+artifact earlier in the run. Two archives beside a 73 GiB build left 9 GiB
+of the runner's disk.
 
 After compilation, a pull request that needs minimal-file verification
 publishes a `lean-pool-build` artifact with only its own projects, and a cold

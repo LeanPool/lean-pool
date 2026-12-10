@@ -47,8 +47,10 @@ REMOVAL_STEP = "remove-build-archive"
 KEPT_TOOL = PurePosixPath("/opt/hostedtoolcache/uv")
 ARCHIVE_REMOVAL = f"rm -f {ARCHIVE_NAME}"
 DEPENDENCY_REMOVAL_STEP = "remove-lean-dependencies"
+DEPENDENCY_REMOVAL_SUCCESS = f"steps.{DEPENDENCY_REMOVAL_STEP}.outcome == 'success'"
 # The two paths of the dependency cache: the toolchain and the Lake packages.
 DEPENDENCY_REMOVAL = "rm -rf .lake/packages ~/.elan"
+CONDITION_TOKEN = re.compile(r"'(?:[^']|'')*'|&&|\|\||[()]")
 
 
 def cleanup_step(root: Path) -> dict[str, Any]:
@@ -111,17 +113,35 @@ def order_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
 
 
 def conditions(step: dict[str, Any]) -> set[str]:
-    """The conjuncts of a step's condition; a step without one runs on success."""
-    return set(str(step.get("if") or "success()").split(" && "))
+    """Return the terms that a step's condition requires together."""
+    expression = str(step.get("if") or "success()")
+    expression = expression.strip().removeprefix("${{").removesuffix("}}").strip()
+    terms = set()
+    nesting = start = 0
+    for match in CONDITION_TOKEN.finditer(expression):
+        token = match.group()
+        if token == "(":
+            nesting += 1
+        elif token == ")":
+            nesting -= 1
+        elif nesting == 0 and token == "||":
+            return {expression}
+        elif nesting == 0 and token == "&&":
+            terms.add(expression[start : match.start()].strip())
+            start = match.end()
+    terms.add(expression[start:].strip())
+    return terms
 
 
 def removes_dependencies(step: dict[str, Any], save: dict[str, Any]) -> bool:
-    """Whether a step deletes the dependencies every time the save after it runs."""
+    """Whether a save requires successful removal under matching conditions."""
+    save_conditions = conditions(save)
     return (
         step.get("id") == DEPENDENCY_REMOVAL_STEP
         and not step.get("continue-on-error", False)
         and str(step.get("run", "")).strip() == DEPENDENCY_REMOVAL
-        and conditions(step) <= conditions(save)
+        and DEPENDENCY_REMOVAL_SUCCESS in save_conditions
+        and conditions(step) <= save_conditions
     )
 
 
@@ -148,7 +168,8 @@ def dependency_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
                 f"pool build cache while the Lean dependencies are on disk; put "
                 f"a `{DEPENDENCY_REMOVAL_STEP}` step that runs "
                 f"`{DEPENDENCY_REMOVAL}` under the save's own conditions "
-                f"directly before it"
+                f"directly before it, and require `{DEPENDENCY_REMOVAL_SUCCESS}` "
+                "in the save's condition"
             )
     return errors
 
@@ -294,7 +315,7 @@ def main() -> None:
     print("Every job frees runner disk before restoring the pool build cache")
     print("No job saves the pool build cache beside its packed archive")
     print("Every job restores the pool build before the Lean dependencies")
-    print("Every pool build save follows the removal of the Lean dependencies")
+    print("Every pool build save requires successful Lean dependency removal")
 
 
 if __name__ == "__main__":

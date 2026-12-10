@@ -572,7 +572,11 @@ jobs:
 
       - name: Save pool build
         id: save-build
-        if: always() && steps.remove-build-archive.outcome == 'success' && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: >-
+          always() && steps.remove-build-archive.outcome == 'success'
+          && steps.remove-lean-dependencies.outcome == 'success'
+          && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
+          && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
@@ -1100,7 +1104,11 @@ jobs:
 
       - name: Save pool build
         id: save-build
-        if: always() && steps.remove-build-archive.outcome == 'success' && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: >-
+          always() && steps.remove-build-archive.outcome == 'success'
+          && steps.remove-lean-dependencies.outcome == 'success'
+          && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
+          && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
