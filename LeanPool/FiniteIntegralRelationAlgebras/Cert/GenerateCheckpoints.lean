@@ -25,9 +25,10 @@ def main (arguments : List String) : IO Unit :=
 LEAN
 ```
 
-By default the generator updates the certificates in `selectedReplayCertificates`.
-Pass project-relative certificate paths to select a subset, or `--check` as the
-first argument to verify that the existing generated blocks are up to date.
+By default the generator updates both `selectedReplayCertificates` and
+`highMemoryReplayCertificates`. Pass `--check` as the first argument to verify
+that their generated blocks are up to date. Project-relative certificate paths
+restrict either mode to the specified files.
 Run it after regenerating the underlying certificates. It reads the literal
 orbit representatives, evidence, and elimination trees, and preserves any split
 already in the underlying certificate. It splits at the median of the evaluated
@@ -334,7 +335,9 @@ private def orError (path : String) (result : Except String α) : IO α :=
 public def run (arguments : List String) : IO Unit := do
   let check := arguments.head? == some "--check"
   let requested := if check then arguments.drop 1 else arguments
-  let paths := if requested.isEmpty then selectedReplayCertificates else requested
+  let paths := if requested.isEmpty then
+    selectedReplayCertificates ++ highMemoryReplayCertificates
+  else requested
   unless paths.eraseDups == paths do throw (IO.userError "Duplicate certificate path")
   let mut pending := []
   for entry in paths do

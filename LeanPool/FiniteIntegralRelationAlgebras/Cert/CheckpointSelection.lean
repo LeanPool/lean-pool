@@ -204,4 +204,13 @@ def selectedReplayCertificates : List String :=
    "Atoms7/S6N0/C0/S789.lean", -- 1893828
    "Atoms7/S6N0/C0/S796.lean"] -- 1870288
 
+/-- Additional high-memory certificates that use replay checkpoints.
+The comments give the baseline sampled compiler anonymous RSS in KiB.
+The generator includes these files alongside `selectedReplayCertificates`. -/
+def highMemoryReplayCertificates : List String :=
+  ["Atoms7/S4N1/C0/S14.lean", -- 1771592
+   "Atoms7/S4N1/C0/S172.lean", -- 1777824
+   "Atoms7/S4N1/C0/S230.lean", -- 1826536
+   "Atoms7/S4N1/C0/S238.lean"] -- 1795956
+
 end RACert
