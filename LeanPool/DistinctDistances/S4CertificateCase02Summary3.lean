@@ -31,38 +31,9 @@ private noncomputable def leftSummary : PackedSummary := s4_summary% 2, leftRows
 
 private noncomputable def rightSummary : PackedSummary := s4_summary% 2, rightRows
 
-private noncomputable def leftLeftRows : WTree Tag :=
-  s4_subtree% leftRows 1 0
-
-private noncomputable def leftRightRows : WTree Tag :=
-  s4_subtree% leftRows 1 1
-
-private noncomputable def leftLeftSummary : PackedSummary :=
-  s4_summary% 2, leftLeftRows
-
-private noncomputable def leftRightSummary : PackedSummary :=
-  s4_summary% 2, leftRightRows
-
-private theorem leftLeftChecked :
-    replaySummaryWithSharedEntries (caseY.get 2) (caseY.get 3)
-      leftLeftRows = leftLeftSummary := by
-  s4_check_equality
-
-private theorem leftRightChecked :
-    replaySummaryWithSharedEntries (caseY.get 2) (caseY.get 3)
-      leftRightRows = leftRightSummary := by
-  s4_check_equality
-
-private theorem leftCombined :
-    leftLeftSummary.combine leftRightSummary = leftSummary := by
-  s4_check_equality
-
 private theorem leftSharedReplay :
     replaySummaryWithSharedEntries (caseY.get 2) (caseY.get 3) leftRows = leftSummary := by
-  as_aux_lemma =>
-    exact replaySummaryWithSharedEntries_of_children
-      (rfl : leftRows = .node leftLeftRows leftRightRows)
-      leftLeftChecked leftRightChecked leftCombined
+  s4_check_equality
 
 private theorem leftReplay :
     replaySummaryWithCachedRows (caseY.get 2) (caseY.get 3) leftRows = leftSummary := by
