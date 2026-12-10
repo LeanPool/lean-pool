@@ -17,7 +17,6 @@ warningAsError = true
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-# Version bumps keep Tau Ceti aligned with the Lean and Mathlib release.
 rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
 
 # Keep Mathlib last so its transitive dependency pins take precedence.
