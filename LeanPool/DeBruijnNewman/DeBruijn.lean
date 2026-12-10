@@ -38,7 +38,8 @@ def IsRealRootedLimit (f : ℂ → ℂ) : Prop :=
 theorem IsRealRootedLimit.onlyRealZeros {f : ℂ → ℂ} (hf : IsRealRootedLimit f) (h0 : f 0 ≠ 0) :
     OnlyRealZeros f := by
   obtain ⟨P, hP, hlim⟩ := hf
-  exact onlyRealZeros_of_tendstoLocallyUniformly (fun n ↦ (P n).differentiable) hP hlim h0
+  exact onlyRealZeros_of_tendstoLocallyUniformly (fun n ↦ (P n).differentiable)
+    hP hlim (fun h ↦ h0 (congrFun h 0))
 
 lemma tendstoLocallyUniformly_sub_mul {F G : ℕ → ℂ → ℂ} {f g : ℂ → ℂ}
     (hF : TendstoLocallyUniformly F f atTop) (hG : TendstoLocallyUniformly G g atTop) (c : ℂ) :
@@ -160,6 +161,6 @@ theorem deBruijn_of_isRealRootedLimit {t : ℝ} (ht : 0 ≤ t) (h0 : IsRealRoote
       push_cast
       ring_nf
   exact onlyRealZeros_of_tendstoLocallyUniformly (fun n ↦ differentiable_cosT (hKa n (n + 1)))
-    hreal hlim (H_zero_ne_zero t)
+    hreal hlim (H_ne_zero t)
 
 end DBN

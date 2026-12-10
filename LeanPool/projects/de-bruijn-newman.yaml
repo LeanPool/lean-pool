@@ -1,26 +1,26 @@
 slug: de-bruijn-newman
-title: Riemann's xi function and the de Bruijn–Newman heat deformation
+title: The de Bruijn–Newman constant and the Riemann hypothesis
 summary: >-
   Develops an entire family of cosine transforms with a rapidly decaying Jacobi
   theta kernel. Riemann's identity identifies the time-zero transform with the
   completed xi function under the change of variable s = (1 + iz)/2, with
   normalization 1/8. The Riemann hypothesis is equivalent to real-rootedness
-  at time zero. The set of real times at which the deformation has only
-  real zeros is closed.
-  The development also proves that a locally uniform real-rooted polynomial
-  approximation at time zero suffices for real-rootedness at nonnegative time.
+  at time zero and to real-rootedness at every positive heat time.
+  Dobner's argument gives infinitely many nonreal zeros at each negative time.
+  Under the Riemann hypothesis the real-rooted heat times form the closed
+  ray [0, ∞), and the de Bruijn–Newman constant is zero.
 branch: analytic number theory
 entry_module: LeanPool.DeBruijnNewman
 authors:
 - Sebastião de Abreu Cavalcante
 source:
   title: The de Bruijn–Newman constant in Lean
-  doi: 10.5281/zenodo.24901189
-  url: https://github.com/sebastiaoabreu/debruijn-newman-lean/tree/e3fef8a14be7eaaf42c9c0068633979184366f7a
+  doi: 10.5281/zenodo.24961598
+  url: https://github.com/sebastiaoabreu/debruijn-newman-lean/tree/e97ba3a55a0a388096bd89af946261007d76d5da
   github_repo: sebastiaoabreu/debruijn-newman-lean
-  commit: e3fef8a14be7eaaf42c9c0068633979184366f7a
-  announcement_url: https://zenodo.org/records/24901189
-  announcement_date: '2026-12-06T18:32:14.980004Z'
+  commit: e97ba3a55a0a388096bd89af946261007d76d5da
+  announcement_url: https://zenodo.org/records/24877803
+  announcement_date: '2026-12-05T23:44:33.493371Z'
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -32,6 +32,10 @@ main_declarations:
 - DBN.riemannHypothesis_iff_onlyRealZeros_H_zero
 - DBN.isClosed_onlyRealZeros_H
 - DBN.deBruijn_of_isRealRootedLimit
+- DBN.riemannHypothesis_iff
+- DBN.newman_conjecture_infinite
+- DBN.onlyRealZeros_H_iff
+- DBN.deBruijnNewmanConstant_eq_zero
 main_results:
 - declaration: DBN.H_zero_eq_riemannXi
   informal: >-
@@ -55,6 +59,28 @@ main_results:
   source_ref: >-
     The universal-factor step of Section 3 of the accompanying note,
     taking the earlier polynomial approximation step as a hypothesis.
+- declaration: DBN.riemannHypothesis_iff
+  informal: >-
+    The Riemann hypothesis is equivalent to real-rootedness at every positive heat time.
+  source_ref: >-
+    Cavalcante, v1.2.0, Section 3.
+- declaration: DBN.newman_conjecture_infinite
+  informal: >-
+    At each negative heat time the transform has infinitely many nonreal zeros.
+  source_ref: >-
+    Dobner, arXiv:2005.05142v2, Section 3.1, case of the Riemann xi function.
+    Cavalcante, v1.2.0, Section 4. Cavalcante's note credits Peter W. Murphy's
+    independent prior Lean formalization, doi:10.5281/zenodo.23287832.
+- declaration: DBN.onlyRealZeros_H_iff
+  informal: >-
+    Under the Riemann hypothesis, the real-rooted heat times are exactly the nonnegative real numbers.
+  source_ref: >-
+    Cavalcante, v1.2.0, main theorem, first display of the conclusion.
+- declaration: DBN.deBruijnNewmanConstant_eq_zero
+  informal: >-
+    Under the Riemann hypothesis, the infimum of real-rooted heat times is zero.
+  source_ref: >-
+    Cavalcante, v1.2.0, main theorem.
 tags:
 - riemann-zeta
 - entire-functions
