@@ -20,41 +20,7 @@ namespace Esgk.S4
 open FarkasPackedCheck
 
 /-- Proposed summary for subtree 1 of case 21. -/
-noncomputable def case21Summary1 : PackedSummary := s4_summary% 21, case21Rows1
-
-private noncomputable def case21Rows1LeftRows : WTree Tag :=
-  s4_subtree% case21Rows1 1 0
-
-private noncomputable def case21Rows1RightRows : WTree Tag :=
-  s4_subtree% case21Rows1 1 1
-
-private noncomputable def case21Rows1LeftSummary : PackedSummary :=
-  s4_summary% 21, case21Rows1LeftRows
-
-private noncomputable def case21Rows1RightSummary : PackedSummary :=
-  s4_summary% 21, case21Rows1RightRows
-
-private theorem case21Rows1LeftChecked :
-    replaySummaryWithCachedRows (caseY.get 21) (caseY.get 22)
-      case21Rows1LeftRows = case21Rows1LeftSummary := by
-  s4_check_equality
-
-private theorem case21Rows1RightChecked :
-    replaySummaryWithCachedRows (caseY.get 21) (caseY.get 22)
-      case21Rows1RightRows = case21Rows1RightSummary := by
-  s4_check_equality
-
-private theorem case21Rows1Combined :
-    case21Rows1LeftSummary.combine case21Rows1RightSummary = case21Summary1 := by
-  s4_check_equality
-
-private theorem cachedReplay :
-    replaySummaryWithCachedRows (caseY.get 21) (caseY.get 22)
-      case21Rows1 = case21Summary1 := by
-  as_aux_lemma =>
-    exact replaySummaryWithCachedRows_of_children
-      (rfl : case21Rows1 = .node case21Rows1LeftRows case21Rows1RightRows)
-      case21Rows1LeftChecked case21Rows1RightChecked case21Rows1Combined
+s4_verify_binary cachedReplay, 21, case21Rows1, case21Summary1
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case21Build case21Rows1 case21Summary1 :=
