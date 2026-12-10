@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Muñoz-Lahoz
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 /-
@@ -548,18 +550,9 @@ theorem hom_ext_of {S T : VecLatHom (FVLv E) Y}
     (h : ∀ x, S (of x) = T (of x)) : S = T := by
   apply DFunLike.ext
   intro f
-  obtain ⟨n, x, e, he⟩ := exists_eval_of_eq (E := E) f
-  calc
-    S f = S (LLexpr.eval (fun i : Fin n => of (x i)) e) := by rw [he]
-    _ = LLexpr.eval (fun i : Fin n => S (of (x i))) e := by
-      exact LLexpr.map_eval S (fun i : Fin n => of (x i)) e
-    _ = LLexpr.eval (fun i : Fin n => T (of (x i))) e := by
-      congr
-      funext i
-      rw [h]
-    _ = T (LLexpr.eval (fun i : Fin n => of (x i)) e) := by
-      exact (LLexpr.map_eval T (fun i : Fin n => of (x i)) e).symm
-    _ = T f := by rw [he]
+  obtain ⟨n, x, e, rfl⟩ := exists_eval_of_eq (E := E) f
+  rw [LLexpr.map_eval S, LLexpr.map_eval T]
+  exact congrArg (fun values : Fin n → Y => LLexpr.eval values e) (funext fun i => h (x i))
 
 /-- The universal property of `FVLv E`: linear maps from `E` to a vector lattice `Y` are exactly
 vector lattice homomorphisms from `FVLv E` to `Y`. -/
