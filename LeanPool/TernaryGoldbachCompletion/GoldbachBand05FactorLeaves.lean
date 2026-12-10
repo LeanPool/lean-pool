@@ -17,7 +17,7 @@ Part of the certified ternary Goldbach development. -/
 @[expose] public section
 
 namespace SmallGoldbach.GoldbachBand05
-def v8 : Nat := packedHex% "\
+noncomputable def v8 : Nat := packedHex% "\
     25a1962c38897659795ba66e053e4a5492d0df79a797018a359a1f83f593afd255c81e0f\
     6c44d6933fc6684f840ca799a7f75c2ec9e67ee4d1050579d3a6c6355b4cf97fad42889f\
     58ce83f0144711a919309b587aed8165f3672e99a2b094fae549c7a6884ee37482f4fa2c\
@@ -1549,7 +1549,7 @@ def v8 : Nat := packedHex% "\
     0000000000000000000000000"
 theorem eq8 : v8 = SmallGoldbach.rangeProduct 10 1 32495 := by
   decide +kernel
-def v9 : Nat := packedHex% "\
+noncomputable def v9 : Nat := packedHex% "\
     789ab95e7673ddc775d7703aa63d6ab558b97411e98951d6087f62d9de992e658034e9e9\
     20fd596510715f8c8ceb81a249b346cd41c6d9029ec4f04b8d0d1cdec83b393505e92290\
     113728e62a235c5a29b645f45469e48ade7dd3a522f32df53f507c847b9bc07e5f73234f\
@@ -3306,7 +3306,7 @@ def v9 : Nat := packedHex% "\
     0000000000000000000000000000000000000000000000000000000000000000000000"
 theorem eq9 : v9 = SmallGoldbach.rangeProduct 10 32496 32495 := by
   decide +kernel
-def v10 : Nat := packedHex% "\
+noncomputable def v10 : Nat := packedHex% "\
     1b65e9d6d603d760a3faeba5af73e9e8929edc75aaa3b4f95c7e728b64d0f3a1c53221f6\
     717c6deda345cfe64eef7e4089e6e0e9c3a7533bdadf321b6419ebf9e5a69cc4f6ca4463\
     a0003184fdee8040b26b83e4ffee6393471ac51ea2741692b2261a5d18f42f80a2f3d2f6\
@@ -5149,7 +5149,7 @@ def v10 : Nat := packedHex% "\
     00000000000"
 theorem eq10 : v10 = SmallGoldbach.rangeProduct 10 64991 32495 := by
   decide +kernel
-def v11 : Nat := packedHex% "\
+noncomputable def v11 : Nat := packedHex% "\
     5dd97465976f2bd5d5d1c027f898de0d2178c1ea54c38c42cf443a5f590d272b070f7b05\
     e701cdafeedeb6e7b98c3ff2ab105e992a91f847daae3209d7e860395fd1b200ccccd4b4\
     541fd0e47f5c7fa88876993f8b7ef841516affec1c7fe967d130970d0ca303eca3ab291a\
@@ -7047,7 +7047,7 @@ def v11 : Nat := packedHex% "\
     000000000000000000000000000000000"
 theorem eq11 : v11 = SmallGoldbach.rangeProduct 10 97486 32495 := by
   decide +kernel
-def v12 : Nat := packedHex% "\
+noncomputable def v12 : Nat := packedHex% "\
     e57ecfc3af3ce390a337de8af7f2bef895eb5df033754154899fd462866129099cf42b8f\
     aff7fb52731b7edc358e4338de0dc8aba7d23c4fb8117cc0cdbef7e0e65d22d1ff58217c\
     3cb144960322651a6737eeb6088d43d70658c2860bb58598d2b01ee0afcabfd9b5140ad5\
@@ -8986,7 +8986,7 @@ def v12 : Nat := packedHex% "\
     000000000000000000000000000000000000000000"
 theorem eq12 : v12 = SmallGoldbach.rangeProduct 10 129981 32495 := by
   decide +kernel
-def v13 : Nat := packedHex% "\
+noncomputable def v13 : Nat := packedHex% "\
     aaec65ac8465e4eeba1826ef4374b5a3ae57a98107b030fb38e895b7f9096c3d2baa5929\
     7b095d42a1b22173638916b5bae632377c9fc0e16184865d9ccd9fe354fe49dbb7a2cb16\
     e5f5ffb4f42132485da40e0707794ec5e2883ca183bfe5712f77744af99471b9635eee27\
@@ -10958,7 +10958,7 @@ def v13 : Nat := packedHex% "\
     00000000000000000000000000"
 theorem eq13 : v13 = SmallGoldbach.rangeProduct 10 162476 32495 := by
   decide +kernel
-def v14 : Nat := packedHex% "\
+noncomputable def v14 : Nat := packedHex% "\
     2977bc8194f130369959e0f7fedfd4298a263728a9fb12030924488969f518039abb7452\
     8b5244c861189475fea893a9a1ec27eac292f08fb810360283aac0b5591fa6c68c5b0068\
     9ac9aaf0c392e6c25b4b14b5e062264f00d803f8376f234a4ad1649adadf30c5fa68b832\
@@ -12957,7 +12957,7 @@ def v14 : Nat := packedHex% "\
     000000000000000000000000000000000000000000000"
 theorem eq14 : v14 = SmallGoldbach.rangeProduct 10 194971 32495 := by
   decide +kernel
-def v15 : Nat := packedHex% "\
+noncomputable def v15 : Nat := packedHex% "\
     2dfc5e99e63ce17f95282ce8741b6a42d0b57e29baf32d34a5717bdcdb752b9d62d2f25e\
     e20dbd1f8dc42691219ce74380057d7f3a55484316b4e1fa334b814afb962ec56feab7ab\
     02242a30fed0fbac4a0f26d45d32804794368761fb21576c58dbe0a0c22b02216da42d61\

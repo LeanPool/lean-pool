@@ -17,7 +17,7 @@ Part of the certified ternary Goldbach development. -/
 @[expose] public section
 
 namespace SmallGoldbach.GoldbachBand01
-def fac : Nat := packedHex% "\
+noncomputable def fac : Nat := packedHex% "\
     ee9d23f5e79bced0d10e659bc2a419346255090b5df2b8ef7f3638dc7db5d7bf34af7363\
     73f7f1320d7a181c8f3390895c7d3314e4a16bc0d14fc79370f4832b29b0d90b120a5edf\
     ef96288fa70aaefde426995f28aec82f9c4d23a241699548dd7b6e78c66937955ff1ea08\
