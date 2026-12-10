@@ -1,4 +1,4 @@
-"""Share main's full build and PR project overlays with independent consumers.
+"""Share PR project overlays and cold queue builds with independent consumers.
 
 Only the matching Lean Action CI run is queried. A source-tree/configuration
 manifest is verified before any artifact is installed; Lake still checks its
@@ -7,6 +7,11 @@ the ordinary Lake build. PR overlays preserve the shared main cache and contain
 only projects changed in the author's diff, including a manifest-only archive
 for infrastructure changes. A cold merge-queue build also publishes its full
 build, which main restores instead of rebuilding after a toolchain bump.
+
+Main publishes no archive of its own: the pool build cache it saves holds the
+same files, and a runner's disk has no room for both beside the build. A
+consumer that wants main's build of one commit waits for that run to end
+(`wait-run`) and restores the cache.
 """
 
 from __future__ import annotations
@@ -361,6 +366,38 @@ def wait_for_build(repository: str, head: str, event: str, wait: int) -> int | N
         time.sleep(min(20, remaining))
 
 
+def wait_for_run(repository: str, head: str, event: str, wait: int) -> bool:
+    """Wait for the matching Lean CI run to end; say whether it has ended.
+
+    A run saves its pool build cache in its last steps, so a consumer that
+    restores before then gets the nearest older build and compiles the newest
+    merges again. A commit without a run, a run that outlasts the window and
+    an unavailable API all return False at once or at the deadline: the caller
+    restores what exists and lets Lake build the rest.
+    """
+    try:
+        run = matching_run(repository, head, event)
+        if run is None:
+            LOGGER.info("No matching Lean CI run; restoring the nearest build")
+            return False
+        LOGGER.info("Waiting for %s to save its build", run["html_url"])
+        deadline = time.monotonic() + wait
+        endpoint = f"repos/{repository}/actions/runs/{run['id']}"
+        while True:
+            status = github_json(endpoint)
+            if status["status"] == "completed":
+                LOGGER.info("The run has ended: %s", status.get("conclusion"))
+                return True
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                LOGGER.info("The run is still going; restoring the nearest build")
+                return False
+            time.sleep(min(20, remaining))
+    except RECOVERY_ERRORS:
+        LOGGER.exception("Could not read the run; restoring the nearest build")
+        return False
+
+
 def _pipe_payload(source: BinaryIO, destination: BinaryIO) -> None:
     """Feed the ZIP entry into the decompressor without materializing another file."""
     with destination:
@@ -464,7 +501,8 @@ def main() -> None:
     pack.add_argument("--head", default="")
     restore = commands.add_parser("restore")
     waiting = commands.add_parser("wait")
-    for command in (restore, waiting):
+    waiting_run = commands.add_parser("wait-run")
+    for command in (restore, waiting, waiting_run):
         command.add_argument(
             "--repository", default=os.environ.get("GITHUB_REPOSITORY")
         )
@@ -490,6 +528,13 @@ def main() -> None:
             check_only=arguments.check,
         )
         raise SystemExit(0 if restored else 1)
+    elif arguments.command == "wait-run":
+        wait_for_run(
+            arguments.repository,
+            arguments.head,
+            arguments.event,
+            arguments.wait_seconds,
+        )
     elif arguments.command == "wait":
         wait_for_build(
             arguments.repository,

@@ -4,8 +4,11 @@ The pool build cache, its extracted build and the Lean dependency cache do not
 fit in a hosted runner's default free space, so a job that restores it without
 first deleting unused preinstalled software dies with "No space left on
 device". Saving the cache writes an archive as large again, so a job that still
-holds the build archive it packed for other workflows dies the same way. This
-check fails Workflow Lint when a job skips the cleanup or keeps that archive.
+holds the build archive it packed for other workflows dies the same way. The
+toolchain and the compiled dependencies take about 15 GiB more, so a job
+restores the pool build before them and deletes them before it saves the pool
+build. This check fails Workflow Lint when a job skips the cleanup, keeps that
+archive, restores in the other order or saves beside the dependencies.
 """
 
 from __future__ import annotations
@@ -22,6 +25,7 @@ from lean_pool.ci_artifacts import ARCHIVE_NAME
 ACTION_PATH = Path(".github/actions/free-disk-space/action.yml")
 ACTION_REFERENCE = "./.github/actions/free-disk-space"
 POOL_BUILD_CACHE_PREFIX = "LeanPoolBuild-"
+DEPENDENCY_CACHE_PREFIX = "LeanDependencies-"
 CLEANUP_MARKER = "/usr/share/dotnet"
 CLEANUP_VARIABLE = "LEAN_POOL_CLEANUP_PATHS"
 CLEANUP_SCRIPT = r"""docker system prune --all --force > /dev/null &
@@ -42,6 +46,9 @@ REMOVAL_STEP = "remove-build-archive"
 # today; nothing checks that order, so the cleanup may never delete it.
 KEPT_TOOL = PurePosixPath("/opt/hostedtoolcache/uv")
 ARCHIVE_REMOVAL = f"rm -f {ARCHIVE_NAME}"
+DEPENDENCY_REMOVAL_STEP = "remove-lean-dependencies"
+# The two paths of the dependency cache: the toolchain and the Lake packages.
+DEPENDENCY_REMOVAL = "rm -rf .lake/packages ~/.elan"
 
 
 def cleanup_step(root: Path) -> dict[str, Any]:
@@ -71,15 +78,79 @@ def cleanup_errors(step: dict[str, Any]) -> list[str]:
     return errors
 
 
-def restores_pool_build(step: dict[str, Any]) -> bool:
-    """Whether a step downloads the whole-pool build cache onto the runner."""
+def restores(step: dict[str, Any], prefix: str) -> bool:
+    """Whether a step downloads a cache with this key prefix onto the runner."""
     if not str(step.get("uses", "")).startswith(RESTORING_ACTIONS):
         return False
     settings = step.get("with") or {}
     if settings.get("lookup-only") in (True, "true"):
         return False
     keys = f"{settings.get('key', '')}\n{settings.get('restore-keys', '')}"
-    return POOL_BUILD_CACHE_PREFIX in keys
+    return prefix in keys
+
+
+def restores_pool_build(step: dict[str, Any]) -> bool:
+    """Whether a step downloads the whole-pool build cache onto the runner."""
+    return restores(step, POOL_BUILD_CACHE_PREFIX)
+
+
+def order_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
+    """Report a pool build restored onto a disk that already holds the dependencies."""
+    errors = []
+    dependencies_restored = False
+    for step in steps:
+        if restores(step, DEPENDENCY_CACHE_PREFIX):
+            dependencies_restored = True
+        elif dependencies_restored and restores_pool_build(step):
+            errors.append(
+                f"{location}: step {step.get('name', step['uses'])!r} restores "
+                f"the pool build cache after the Lean dependencies; restore it "
+                f"before them, while their 15 GiB are not on the disk"
+            )
+    return errors
+
+
+def conditions(step: dict[str, Any]) -> set[str]:
+    """The conjuncts of a step's condition; a step without one runs on success."""
+    return set(str(step.get("if") or "success()").split(" && "))
+
+
+def removes_dependencies(step: dict[str, Any], save: dict[str, Any]) -> bool:
+    """Whether a step deletes the dependencies every time the save after it runs."""
+    return (
+        step.get("id") == DEPENDENCY_REMOVAL_STEP
+        and not step.get("continue-on-error", False)
+        and str(step.get("run", "")).strip() == DEPENDENCY_REMOVAL
+        and conditions(step) <= conditions(save)
+    )
+
+
+def dependency_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
+    """Report a pool build save that runs while the dependencies are on disk.
+
+    Only a job that restores or saves the dependency cache holds them. The
+    removal must be the step before the save: any step between them could need
+    the toolchain it deleted.
+    """
+    if not any(
+        DEPENDENCY_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
+        and str(step.get("uses", "")).startswith((*RESTORING_ACTIONS, SAVING_ACTION))
+        for step in steps
+    ):
+        return []
+    errors = []
+    for previous, step in zip([{}, *steps], steps):
+        if caches_pool_build(step, SAVING_ACTION) and not removes_dependencies(
+            previous, step
+        ):
+            errors.append(
+                f"{location}: step {step.get('name', step['uses'])!r} saves the "
+                f"pool build cache while the Lean dependencies are on disk; put "
+                f"a `{DEPENDENCY_REMOVAL_STEP}` step that runs "
+                f"`{DEPENDENCY_REMOVAL}` under the save's own conditions "
+                f"directly before it"
+            )
+    return errors
 
 
 def caches_pool_build(step: dict[str, Any], action: str) -> bool:
@@ -199,6 +270,8 @@ def workflow_errors(root: Path) -> list[str]:
                 or "."
             )
             errors.extend(archive_errors(location, steps, directory))
+            errors.extend(order_errors(location, steps))
+            errors.extend(dependency_errors(location, steps))
     return errors
 
 
@@ -220,6 +293,8 @@ def main() -> None:
         raise SystemExit(1)
     print("Every job frees runner disk before restoring the pool build cache")
     print("No job saves the pool build cache beside its packed archive")
+    print("Every job restores the pool build before the Lean dependencies")
+    print("Every pool build save follows the removal of the Lean dependencies")
 
 
 if __name__ == "__main__":

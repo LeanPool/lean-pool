@@ -117,14 +117,14 @@ jobs:
         persist-credentials: false
     - name: Free runner disk space
       uses: ./.github/actions/free-disk-space
-    - name: Restore Lean dependencies
-      id: dependency-cache
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
-      with:
-        path: |
-          ~/.elan
-          .lake/packages
-        key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+    # Main's run for this commit saves the pool build when it ends. Waiting
+    # for it lets the restore below take that exact build; otherwise the
+    # nearest one is restored and Lake compiles the newest merges again.
+    - name: Wait for main to save this commit's pool build
+      env:
+        GH_TOKEN: ${{ github.token }}
+        BUILD_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      run: PYTHONPATH=python python3 -m lean_pool.ci_artifacts wait-run --head "$BUILD_HEAD" --event push
     - name: Restore pool build
       id: pool-build
       uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
@@ -134,6 +134,14 @@ jobs:
           }}-${{ needs.prepare.outputs.build_revision }}
         restore-keys: |
           LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+    - name: Restore Lean dependencies
+      id: dependency-cache
+      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      with:
+        path: |
+          ~/.elan
+          .lake/packages
+        key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
     - name: Install Lean
       uses: ./.github/actions/install-lean
     - name: Install Mathlib cache
@@ -146,13 +154,6 @@ jobs:
           echo "::error::Mathlib checkout $actual does not match lake-manifest.json ($expected)."
           exit 1
         fi
-    - name: Reuse matching Lean CI build
-      if: steps.pool-build.outputs.cache-hit != 'true'
-      env:
-        GH_TOKEN: ${{ github.token }}
-        BUILD_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-        BUILD_EVENT: push
-      run: PYTHONPATH=python python3 -m lean_pool.ci_artifacts restore --head "$BUILD_HEAD" --event "$BUILD_EVENT"
     - name: Build pool
       run: ~/.elan/bin/lake build LeanPool
     - name: Restore project extraction cache

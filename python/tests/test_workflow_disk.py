@@ -11,6 +11,8 @@ from lean_pool.workflow_disk import (
     archive_errors,
     cleanup_errors,
     cleanup_step,
+    dependency_errors,
+    order_errors,
     workflow_errors,
 )
 
@@ -196,6 +198,12 @@ REMOVE = {
     "run": "rm -f lean-pool-build.tar.zst",
 }
 SAVE = {**RESTORE, "name": "Save pool build", "uses": "actions/cache/save@sha"}
+DROP = {"id": "remove-lean-dependencies", "run": "rm -rf .lake/packages ~/.elan"}
+DEPENDENCIES = {
+    "name": "Restore Lean dependencies",
+    "uses": "actions/cache/restore@sha",
+    "with": {"path": "~/.elan\n.lake/packages", "key": "LeanDependencies-v1-Linux-abc"},
+}
 
 
 def test_save_beside_the_packed_archive_fails(tmp_path):
@@ -284,3 +292,104 @@ def test_both_pool_cache_saves_require_the_archive_removal_to_succeed():
         conditions = save["if"].split(" && ")
         assert conditions[0] == "always()"
         assert "steps.remove-build-archive.outcome == 'success'" in conditions
+
+
+def test_pool_build_restored_after_the_dependencies_fails(tmp_path):
+    """The pool archive and its files then meet a disk 15 GiB fuller."""
+    errors = workflow_errors(write_repository(tmp_path, [FREE, DEPENDENCIES, RESTORE]))
+    assert len(errors) == 1
+    assert "after the Lean dependencies" in errors[0]
+    assert order_errors("job build", [RESTORE, DEPENDENCIES]) == []
+
+
+def test_dependency_lookup_before_the_pool_build_is_allowed():
+    """A lookup downloads nothing, and a job without dependencies has no order."""
+    lookup = {**DEPENDENCIES, "with": {**DEPENDENCIES["with"], "lookup-only": True}}
+    assert order_errors("job build", [lookup, RESTORE]) == []
+    assert order_errors("job build", [RESTORE]) == []
+    assert order_errors("job build", [DEPENDENCIES]) == []
+
+
+def test_pool_build_saved_beside_the_dependencies_fails(tmp_path):
+    """The cache archive is written beside the build; the dependencies go first."""
+    steps = [FREE, RESTORE, DEPENDENCIES, SAVE]
+    errors = workflow_errors(write_repository(tmp_path, steps))
+    assert len(errors) == 1
+    assert "while the Lean dependencies are on disk" in errors[0]
+    assert dependency_errors("job build", [DEPENDENCIES, DROP, SAVE]) == []
+    stored = {**DEPENDENCIES, "uses": "actions/cache/save@sha"}
+    assert len(dependency_errors("job build", [stored, SAVE])) == 1
+
+
+def test_job_without_the_dependencies_may_save_at_once():
+    """A job that never restored or saved them has nothing to delete."""
+    assert dependency_errors("job build", [SAVE]) == []
+    lookup = {**DEPENDENCIES, "uses": "actions/checkout@sha"}
+    assert dependency_errors("job build", [lookup, SAVE]) == []
+
+
+def test_dependency_removal_must_directly_precede_the_save():
+    """A step between them could need the toolchain that was just deleted."""
+    lint = {"name": "Lint", "run": "~/.elan/bin/lake exe runLinter LeanPool"}
+    assert len(dependency_errors("job build", [DEPENDENCIES, DROP, lint, SAVE])) == 1
+    assert len(dependency_errors("job build", [DEPENDENCIES, SAVE, DROP])) == 1
+
+
+def test_only_the_removal_command_itself_deletes_the_dependencies():
+    """Another script, a tolerated failure or another step ID deletes nothing."""
+    for change in (
+        {"run": "rm -rf .lake/packages"},
+        {"run": "echo rm -rf .lake/packages ~/.elan"},
+        {"run": "set -e\nrm -rf .lake/packages ~/.elan"},
+        {"continue-on-error": True},
+        {"id": "cleanup"},
+    ):
+        steps = [DEPENDENCIES, {**DROP, **change}, SAVE]
+        assert len(dependency_errors("job build", steps)) == 1
+
+
+def test_dependency_removal_runs_whenever_the_save_does():
+    """The save runs after unrelated failures on main; so must the removal."""
+    save = {**SAVE, "if": "always() && github.ref == 'refs/heads/main'"}
+    assert len(dependency_errors("job build", [DEPENDENCIES, DROP, save])) == 1
+    narrower = {**DROP, "if": "always() && github.event_name == 'push'"}
+    assert len(dependency_errors("job build", [DEPENDENCIES, narrower, save])) == 1
+    covering = {**DROP, "if": "always() && github.ref == 'refs/heads/main'"}
+    assert dependency_errors("job build", [DEPENDENCIES, covering, save]) == []
+    wider = {**DROP, "if": "always()"}
+    assert dependency_errors("job build", [DEPENDENCIES, wider, save]) == []
+
+
+def test_main_keeps_one_archive_of_the_pool_build():
+    """Main's cache holds the build; a second archive beside it left 9 GiB free."""
+    workflow = REPOSITORY / ".github/workflows/lean_action_ci.yml"
+    jobs = yaml.safe_load(workflow.read_text())["jobs"]
+    for job in ("build", "finalize"):
+        steps = {step.get("name"): step for step in jobs[job]["steps"]}
+        for producer in (
+            "Package build for documentation",
+            "Share build with documentation",
+        ):
+            assert "refs/heads/main" not in steps[producer]["if"]
+        names = list(steps)
+        removal = steps["Remove Lean dependencies before saving the pool build"]
+        assert names.index("Save Lean dependencies") < names.index(removal["name"])
+        assert names.index(removal["name"]) + 1 == names.index("Save pool build")
+        # Nothing after the removal may need the toolchain.
+        assert names[names.index("Save pool build") + 1 :] == [
+            "Verify pool build cache",
+            "Report runner disk headroom",
+        ]
+
+
+def test_documentation_waits_for_the_build_main_saves():
+    """Without main's archive, the exact build exists once main's run has ended."""
+    workflows = REPOSITORY / ".github/workflows"
+    for name, job in (("docs-build.yml", "build"), ("docs-publish.yml", "exposition")):
+        steps = yaml.safe_load((workflows / name).read_text())["jobs"][job]["steps"]
+        names = [step.get("name") for step in steps]
+        wait = steps[names.index("Wait for main to save this commit's pool build")]
+        assert "lean_pool.ci_artifacts wait-run" in wait["run"]
+        assert "--event push" in wait["run"]
+        assert names.index(wait["name"]) + 1 == names.index("Restore pool build")
+        assert "Reuse matching Lean CI build" not in names
