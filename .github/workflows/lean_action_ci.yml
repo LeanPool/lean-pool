@@ -429,6 +429,7 @@ jobs:
       # only its own projects; the verifier overlays them on the main cache.
       # A cold merge-queue build publishes it too, for main to restore.
       - name: Package build for documentation
+        id: pack-build-archive
         if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
         env:
           BUILD_EVENT: ${{ github.event_name }}
@@ -450,6 +451,15 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
+
+      # `Save pool build` writes a cache archive as large as this one. Both
+      # beside the build they hold filled the runner's disk, so this one goes
+      # as soon as it is uploaded, also when an earlier step failed: the save
+      # can run after unrelated failures if removal succeeds.
+      - name: Remove the uploaded build archive
+        id: remove-build-archive
+        if: always()
+        run: rm -f lean-pool-build.tar.zst
 
       # Actions scopes PR caches to refs/pull/<n>/merge: updates to the same
       # PR can reuse receipts, while main and other PRs cannot read them.
@@ -549,7 +559,7 @@ jobs:
 
       - name: Save pool build
         id: save-build
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && steps.remove-build-archive.outcome == 'success' && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
@@ -576,6 +586,10 @@ jobs:
           done
           echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
           exit 1
+
+      - name: Report runner disk headroom
+        if: always()
+        uses: ./.github/actions/report-disk-headroom
 
   shard:
     needs: plan
@@ -918,6 +932,7 @@ jobs:
       # only its own projects; the verifier overlays them on the main cache.
       # A cold merge-queue build publishes it too, for main to restore.
       - name: Package build for documentation
+        id: pack-build-archive
         if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
         env:
           BUILD_EVENT: ${{ github.event_name }}
@@ -939,6 +954,15 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
+
+      # `Save pool build` writes a cache archive as large as this one. Both
+      # beside the build they hold filled the runner's disk, so this one goes
+      # as soon as it is uploaded, also when an earlier step failed: the save
+      # can run after unrelated failures if removal succeeds.
+      - name: Remove the uploaded build archive
+        id: remove-build-archive
+        if: always()
+        run: rm -f lean-pool-build.tar.zst
 
       # Actions scopes PR caches to refs/pull/<n>/merge: updates to the same
       # PR can reuse receipts, while main and other PRs cannot read them.
@@ -1053,7 +1077,7 @@ jobs:
 
       - name: Save pool build
         id: save-build
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && steps.remove-build-archive.outcome == 'success' && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
@@ -1080,6 +1104,10 @@ jobs:
           done
           echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
           exit 1
+
+      - name: Report runner disk headroom
+        if: always()
+        uses: ./.github/actions/report-disk-headroom
 
   # Reuse the prior green project's compiled modules and current main's cache.
   # A missing artifact falls back to the full validation sequence in this job.

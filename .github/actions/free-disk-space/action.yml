@@ -8,22 +8,49 @@ description: >-
   and all of that grows with the pool; without this cleanup the restore or
   the later save fails with "No space left on device". Tools that later
   steps install under /opt/hostedtoolcache (uv) stay: only named runtimes
-  are deleted there. Run it before the first cache restore; Workflow Lint
-  enforces that.
+  are deleted there. The deletions run side by side, which takes about a
+  third of the time of one after another. Run it before the first cache
+  restore; Workflow Lint enforces that.
 runs:
   using: composite
   steps:
     - name: Delete unused preinstalled software
       shell: bash
-      run: |
-        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
-          /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift \
-          /opt/hostedtoolcache/go /opt/hostedtoolcache/node \
-          /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/Python \
-          /opt/hostedtoolcache/Ruby /usr/local/share/powershell \
-          /usr/local/share/chromium /opt/google /opt/microsoft \
-          /usr/lib/firefox /usr/lib/jvm /usr/lib/google-cloud-sdk /opt/az \
-          /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx \
+      env:
+        LEAN_POOL_CLEANUP_PATHS: |-
+          /usr/share/dotnet
+          /opt/ghc
+          /usr/local/.ghcup
+          /opt/hostedtoolcache/CodeQL
+          /usr/share/swift
+          /opt/hostedtoolcache/go
+          /opt/hostedtoolcache/node
+          /opt/hostedtoolcache/PyPy
+          /opt/hostedtoolcache/Python
+          /opt/hostedtoolcache/Ruby
+          /usr/local/share/powershell
+          /usr/local/share/chromium
+          /opt/google
+          /opt/microsoft
+          /usr/lib/firefox
+          /usr/lib/jvm
+          /usr/lib/google-cloud-sdk
+          /opt/az
+          /usr/local/aws-cli
+          /usr/local/aws-sam-cli
+          /opt/pipx
           /home/runner/.rustup
-        docker system prune --all --force > /dev/null || true
+      run: |
+        docker system prune --all --force > /dev/null &
+        printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+          | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+        sudo rm -rf /usr/local/lib/android
+        wait
         df -h /
+    # The peaks are inside cache steps, which delete their archive when they
+    # end, so only sampling sees them. `report-disk-headroom` reads this file.
+    - name: Sample free disk space until the job ends
+      shell: bash
+      run: |
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -n 1; sleep 10; done' \
+          > "$RUNNER_TEMP/free-disk-samples.txt" 2> /dev/null < /dev/null &
