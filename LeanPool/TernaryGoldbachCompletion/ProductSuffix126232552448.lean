@@ -1,0 +1,110 @@
+/-
+Copyright (c) 2026 Elliot Glazer and contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Elliot Glazer and contributors
+-/
+-- Modified for Lean Pool.
+
+module
+
+public import LeanPool.TernaryGoldbachCompletion.PilotPrimeProductInterval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange100462748674Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange100999619586Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange101536490498Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange102073361410Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange102610232322Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange103147103234Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange103683974146Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange104220845058Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange104757715970Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange105294586882Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange105831457794Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange106368328706Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange106905199618Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange107442070530Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange107978941442Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange108515812354Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange109052683266Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange109589554178Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange110126425090Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange110663296002Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange111200166914Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange111737037826Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange112273908738Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange112810779650Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange113347650562Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange113884521474Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange114421392386Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange114958263298Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange115495134210Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange116032005122Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange116568876034Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange117105746946Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange117642617858Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange118179488770Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange118716359682Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange119253230594Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange119790101506Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange120326972418Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange120863843330Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange121400714242Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange121937585154Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange122474456066Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange123011326978Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange123548197890Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange124085068802Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange124621939714Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange125158810626Interval
+public import LeanPool.TernaryGoldbachCompletion.ProductRange125695681538Interval
+
+/-! # ProductSuffix126232552448
+
+Part of the certified ternary Goldbach development. -/
+
+@[expose] public section
+
+namespace SmallGoldbach.ProductSuffix126232552448
+theorem covered : SmallGoldbach.Covered 100328530946 126232552450 := (SmallGoldbach.join
+  (SmallGoldbach.join (SmallGoldbach.join (SmallGoldbach.join (SmallGoldbach.join
+  SmallGoldbach.PilotPrimeProduct.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange100462748674.covered SmallGoldbach.ProductRange100999619586.covered))
+  (SmallGoldbach.join SmallGoldbach.ProductRange101536490498.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange102073361410.covered SmallGoldbach.ProductRange102610232322.covered)))
+  (SmallGoldbach.join (SmallGoldbach.join SmallGoldbach.ProductRange103147103234.covered
+  (SmallGoldbach.join SmallGoldbach.ProductRange103683974146.covered
+  SmallGoldbach.ProductRange104220845058.covered)) (SmallGoldbach.join
+  SmallGoldbach.ProductRange104757715970.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange105294586882.covered
+  SmallGoldbach.ProductRange105831457794.covered)))) (SmallGoldbach.join (SmallGoldbach.join
+  (SmallGoldbach.join SmallGoldbach.ProductRange106368328706.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange106905199618.covered SmallGoldbach.ProductRange107442070530.covered))
+  (SmallGoldbach.join SmallGoldbach.ProductRange107978941442.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange108515812354.covered SmallGoldbach.ProductRange109052683266.covered)))
+  (SmallGoldbach.join (SmallGoldbach.join SmallGoldbach.ProductRange109589554178.covered
+  (SmallGoldbach.join SmallGoldbach.ProductRange110126425090.covered
+  SmallGoldbach.ProductRange110663296002.covered)) (SmallGoldbach.join
+  SmallGoldbach.ProductRange111200166914.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange111737037826.covered
+  SmallGoldbach.ProductRange112273908738.covered))))) (SmallGoldbach.join (SmallGoldbach.join
+  (SmallGoldbach.join (SmallGoldbach.join SmallGoldbach.ProductRange112810779650.covered
+  (SmallGoldbach.join SmallGoldbach.ProductRange113347650562.covered
+  SmallGoldbach.ProductRange113884521474.covered)) (SmallGoldbach.join
+  SmallGoldbach.ProductRange114421392386.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange114958263298.covered SmallGoldbach.ProductRange115495134210.covered)))
+  (SmallGoldbach.join (SmallGoldbach.join SmallGoldbach.ProductRange116032005122.covered
+  (SmallGoldbach.join SmallGoldbach.ProductRange116568876034.covered
+  SmallGoldbach.ProductRange117105746946.covered)) (SmallGoldbach.join
+  SmallGoldbach.ProductRange117642617858.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange118179488770.covered
+  SmallGoldbach.ProductRange118716359682.covered)))) (SmallGoldbach.join (SmallGoldbach.join
+  (SmallGoldbach.join SmallGoldbach.ProductRange119253230594.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange119790101506.covered SmallGoldbach.ProductRange120326972418.covered))
+  (SmallGoldbach.join SmallGoldbach.ProductRange120863843330.covered (SmallGoldbach.join
+  SmallGoldbach.ProductRange121400714242.covered SmallGoldbach.ProductRange121937585154.covered)))
+  (SmallGoldbach.join (SmallGoldbach.join SmallGoldbach.ProductRange122474456066.covered
+  (SmallGoldbach.join SmallGoldbach.ProductRange123011326978.covered
+  SmallGoldbach.ProductRange123548197890.covered)) (SmallGoldbach.join (SmallGoldbach.join
+  SmallGoldbach.ProductRange124085068802.covered SmallGoldbach.ProductRange124621939714.covered)
+  (SmallGoldbach.join SmallGoldbach.ProductRange125158810626.covered
+  SmallGoldbach.ProductRange125695681538.covered))))))
+end SmallGoldbach.ProductSuffix126232552448
