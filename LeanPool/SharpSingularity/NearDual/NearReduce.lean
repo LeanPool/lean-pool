@@ -718,6 +718,16 @@ theorem W1_le (hA : IsDeg3 A) {p : ℕ} [NeZero p] (f : (Fin n → ZMod p) → �
   · refine mul_le_mul_of_nonneg_left ?_ hε0
     exact_mod_cast card_wsupp_eq_le S
 
+private theorem add_mul_pow_le {m : ℕ} {c ε x count p r : ℝ}
+    (hc : 0 ≤ c) (hε : 0 ≤ ε) (hx : 0 ≤ x) (hp : 0 ≤ p) (hr : 0 ≤ r)
+    (hcount : count ≤ r ^ m) :
+    c * x * 2 ^ m + ε * (p ^ m * count) * 2 ^ m ≤
+      c * x * 4 ^ m + ε * (p ^ m * r ^ m) * 4 ^ m := by
+  have hpow : (2 : ℝ) ^ m ≤ 4 ^ m := pow_le_pow_left₀ (by norm_num) (by norm_num) _
+  have hproduct := mul_le_mul_of_nonneg_left hcount (pow_nonneg hp m)
+  exact add_le_add (mul_le_mul_of_nonneg_left hpow (mul_nonneg hc hx))
+    (mul_le_mul (mul_le_mul_of_nonneg_left hproduct hε) hpow (by positivity) (by positivity))
+
 /-- **Short supports, two primes.** -/
 theorem W2_le (hA : IsDeg3 A) {p r : ℕ} [NeZero p] [NeZero r] (hp : p.Prime) {α : ZMod p}
     (hα : α ≠ 0) (f : (Fin n → ZMod p) → ℝ) {c0 ε0 : ℝ} (hc0 : 0 ≤ c0) (hε0 : 0 ≤ ε0)
@@ -775,7 +785,6 @@ theorem W2_le (hA : IsDeg3 A) {p r : ℕ} [NeZero p] [NeZero r] (hp : p.Prime) {
       simp only [hRr, mem_filter, mem_univ, true_and] at hz ⊢
       exact hz.1
     exact_mod_cast (card_le_card h).trans (card_wsupp_subset_le S)
-  have h24 : (2 : ℝ) ^ S.card ≤ 4 ^ S.card := pow_le_pow_left₀ (by norm_num) (by norm_num) _
   refine hW.trans ?_
   have hXR : X * Rr.card = if mCnt A S = 0 then ((kerOn A S p * kerOn A S r : ℕ) : ℝ) else 0 := by
     rw [hX, hR1]; split_ifs <;> push_cast <;> ring
@@ -784,8 +793,7 @@ theorem W2_le (hA : IsDeg3 A) {p r : ℕ} [NeZero p] [NeZero r] (hp : p.Prime) {
       = c0 * (X * Rr.card) * 2 ^ S.card + ε0 * ((p : ℝ) ^ S.card * Rr.card) * 2 ^ S.card := by
         rw [hB]; ring
     _ ≤ c0 * (X * Rr.card) * 4 ^ S.card + ε0 * ((p : ℝ) ^ S.card * (r : ℝ) ^ S.card) * 4 ^ S.card
-      := by
-        gcongr
+      := add_mul_pow_le hc0 hε0 hXR0 (by positivity) (by positivity) hR2
     _ = _ := by rw [hXR]; push_cast; rw [mul_pow]
 
 end SharpSingularity

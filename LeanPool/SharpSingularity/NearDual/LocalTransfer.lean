@@ -14,8 +14,10 @@ public import LeanPool.SharpSingularity.NearDual.LinAlg
 /-!
 # Local transfer with singleton tallies
 
-The earlier manuscript labels this argument Lemma 3.1, estimate (10). The cubic paper
-uses it in Lemma 5.2 and Corollary 5.3. See the project entry module for the source mapping.
+The [earlier upstream README][transfer] identifies this argument as estimate (10).
+The current cubic paper uses it in Lemma 5.2 and Corollary 5.3.
+
+[transfer]: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/blob/27b7feda1c139c04bb273f9d2c06d351464f478e/README.md#L197
 
 For an embedded vertex set `S = e(Fin s)` in the `n`-vertex degree-three pairing model and any
 nonnegative weight `Φ` of the singleton tallies `(|Z|, |J|, |H|, m, m_H)`,

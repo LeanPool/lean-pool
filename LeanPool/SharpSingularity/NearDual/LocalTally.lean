@@ -16,7 +16,7 @@ public import LeanPool.SharpSingularity.NearDual.LocalDefs
   local datum `locOf e σ`.
 * (B) All local quantities are invariant under relabelling of the exterior.
 * (C) For valid local data: `|Z| + |J| + |H| = s`, `m = |J| + m_H`, `2|H| ≤ m_H ≤ 3|H|`, and
-  the exponent inequality `a - v' ≥ (3s - m)/2` of Lemma 3.1.
+  the exponent inequality `a - v' ≥ (3s - m)/2` used in estimate (10).
 -/
 
 @[expose] public section
@@ -400,7 +400,7 @@ theorem two_extV_le (φ : Fin s × Fin 3 → LocTgt E s) :
   rw [← hV]
   omega
 
-/-- **Exponent inequality of Lemma 3.1**: `a - v' ≥ (3s - m)/2`. -/
+/-- **Exponent inequality for estimate (10)**: `a - v' ≥ (3s - m)/2`. -/
 theorem exponent_ineq {φ : Fin s × Fin 3 → LocTgt E s} (hφ : LocValid φ) :
     extV φ ≤ pairCntL φ ∧ 3 * s ≤ 2 * pairCntL φ - 2 * extV φ + mL φ := by
   have h1 := two_pairCntL hφ

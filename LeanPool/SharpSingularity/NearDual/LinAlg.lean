@@ -10,7 +10,7 @@ public import LeanPool.SharpSingularity.NearDual.Defs
 public import LeanPool.SharpSingularity.Section2.KernelBound
 
 /-!
-# Comparing local kernels at different moduli (linear algebra of Lemma 3.1)
+# Comparing local kernels at different moduli for estimate (10)
 
 For a degree-three adjacency `A` and a column set `Z`, let `B_Z` be the `n × Z` submatrix.
 Over a prime field `𝔽_ℓ` (`ℓ > 3`):
@@ -365,7 +365,7 @@ theorem kerOn_one_le (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) : ker
   refine (card_filter_le _ _).trans (le_of_eq ?_)
   rw [card_univ, Fintype.card_fun, ZMod.card, one_pow]
 
-/-- **Comparison of local kernels** (linear algebra of Lemma 3.1): with `ℓ^v = |ker_ℓ B_Z|`,
+/-- **Comparison of local kernels** (for estimate (10)): with `ℓ^v = |ker_ℓ B_Z|`,
 `3 v ≤ 2 |Z|` and `|ker_p B_Z| |ker_r B_Z| ≤ 3^{|Z|} (p r)^v`. -/
 theorem kerOn_compare {A : Matrix (Fin n) (Fin n) ℤ} (hA : IsDeg3 A) (Z : Finset (Fin n))
     {p r ℓ : ℕ} (hp : p.Prime) (_hp3 : 3 < p) (hr : r = 1 ∨ (r.Prime ∧ 3 < r ∧ r ≠ p))

@@ -13,7 +13,7 @@ public import LeanPool.SharpSingularity.NearDual.LocalDecomp
 
 A local pattern with `a` prescribed pairs and `k` exterior vertices has weight
 `(n-s)_k / ∏_{i<a} (3n-2i-1)` in the `n`-vertex model. Against the `N = 16 s` model the ratio is
-at most `2^{a+k} (N/n)^{a-k}` (proof of Lemma 3.1).
+at most `2^{a+k} (N/n)^{a-k}` in the proof of estimate (10).
 -/
 
 @[expose] public section

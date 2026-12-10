@@ -9,7 +9,7 @@ module
 public import LeanPool.SharpSingularity.NearDual.Defs
 
 /-!
-# Local stub configurations (proof of Lemma 3.1, estimate (10))
+# Local stub configurations for estimate (10)
 
 Fix an embedded vertex set `e : Fin s ↪ Fin M`. The *local datum* of a pairing `σ` of
 `Fin M × Fin 3` at `e` records, for each of the `3s` stubs `(j, k)` of the set, the stub it is
