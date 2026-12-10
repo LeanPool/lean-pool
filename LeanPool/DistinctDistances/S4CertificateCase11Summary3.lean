@@ -30,39 +30,10 @@ private noncomputable def firstSummary : PackedSummary := s4_summary% 11, firstR
 
 private noncomputable def secondSummary : PackedSummary := s4_summary% 11, secondRows
 
-private noncomputable def firstLeftRows : WTree Tag :=
-  s4_subtree% firstRows 1 0
-
-private noncomputable def firstRightRows : WTree Tag :=
-  s4_subtree% firstRows 1 1
-
-private noncomputable def firstLeftSummary : PackedSummary :=
-  s4_summary% 11, firstLeftRows
-
-private noncomputable def firstRightSummary : PackedSummary :=
-  s4_summary% 11, firstRightRows
-
-private theorem firstLeftChecked :
-    replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
-      firstLeftRows = firstLeftSummary := by
-  s4_check_equality
-
-private theorem firstRightChecked :
-    replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
-      firstRightRows = firstRightSummary := by
-  s4_check_equality
-
-private theorem firstCombined :
-    firstLeftSummary.combine firstRightSummary = firstSummary := by
-  s4_check_equality
-
 private theorem firstChecked :
     replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
       firstRows = firstSummary := by
-  as_aux_lemma =>
-    exact replaySummaryWithSharedEntries_of_children
-      (rfl : firstRows = .node firstLeftRows firstRightRows)
-      firstLeftChecked firstRightChecked firstCombined
+  s4_check_equality
 
 private noncomputable def secondLeftRows : WTree Tag :=
   s4_subtree% secondRows 1 0
