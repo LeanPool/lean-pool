@@ -12,7 +12,10 @@ public import LeanPool.SharpSingularity.Janson.Regular
 public import LeanPool.SharpSingularity.Main
 
 /-!
-# Lemma 3.1: no small stopping sets
+# No small stopping sets
+
+This is Lemma 3.1 of the earlier manuscript. In degree three it gives the `o(1/n)`
+version of (4.5) in the cubic paper. See the project entry module for the source mapping.
 
 For `d ≥ 3` there is `δ₀ > 0` such that for every `0 < δ ≤ δ₀`,
 `n^(d-2) · P(G_{n,d} has a stopping set S with 3 ≤ |S| ≤ δ n) → 0`.
@@ -93,7 +96,7 @@ theorem pairProb_hasSmallStopping_le (d : ℕ) (hd : 3 ≤ d) :
   rw [denseK_eq_stopK]
   ring
 
-/-- **Lemma 3.1.** -/
+/-- Small stopping sets have vanishing probability after the stated scaling. -/
 theorem stoppingSetBound (d : ℕ) (hd : 3 ≤ d) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → StoppingSetBound d δ := by
   obtain ⟨δ₀, hδ₀, C, hC⟩ := pairProb_hasSmallStopping_le d hd

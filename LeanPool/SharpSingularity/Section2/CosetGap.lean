@@ -10,7 +10,10 @@ public import LeanPool.SharpSingularity.Section2.Bichar
 public import LeanPool.SharpSingularity.Section2.ThreeLinesInterp
 
 /-!
-# Lemma 2.1: a uniform coset gap
+# A uniform coset gap
+
+This is Lemma 2.1 of the earlier manuscript and an elementary variant of Lemma 7.1
+of the cubic paper, with an explicit bound. See the project entry module for the source mapping.
 
 Let `W` be a symmetric nondegenerate bicharacter on a finite abelian group `Γ` of order `M`,
 and `π` a probability vector on `Γ`. For phases `ζ` put
@@ -1160,7 +1163,7 @@ theorem coset_gap_endpoints {W : Γ → Γ → ℂ} (hW : IsBichar W) {π : Γ �
   have := hfar H hSD a0
   linarith
 
-/-! ### Lemma 2.1 -/
+/-! ### The uniform coset gap -/
 
 omit [DecidableEq Γ] in
 theorem B0_le_one {W : Γ → Γ → ℂ} (hW : IsBichar W) {π : Γ → ℝ}
@@ -1191,7 +1194,7 @@ theorem B12_le {W : Γ → Γ → ℂ} (hW : IsBichar W) {π : Γ → ℝ}
     Real.sqrt_eq_rpow, Real.sqrt_eq_rpow]
 
 omit [DecidableEq Γ] in
-/-- **Lemma 2.1 (uniform coset gap).** If `π` is `δ`-far from every coset of every self-dual
+/-- **Uniform coset gap.** If `π` is `δ`-far from every coset of every self-dual
 subgroup, then for `0 ≤ u ≤ 1/2` and all phases,
 `|∑ W(a,b) (π_a π_b)^{1-u} ζ_a ζ_b| ≤ (1 - (δ/1000)²)^{min(2u, 1-2u)} M^u`,
 uniformly in the group and the bicharacter. -/

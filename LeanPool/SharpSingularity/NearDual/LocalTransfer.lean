@@ -12,7 +12,10 @@ public import LeanPool.SharpSingularity.NearDual.Relabel
 public import LeanPool.SharpSingularity.NearDual.LinAlg
 
 /-!
-# Local transfer with singleton tallies (Lemma 3.1, estimate (10))
+# Local transfer with singleton tallies
+
+The earlier manuscript labels this argument Lemma 3.1, estimate (10). The cubic paper
+uses it in Lemma 5.2 and Corollary 5.3. See the project entry module for the source mapping.
 
 For an embedded vertex set `S = e(Fin s)` in the `n`-vertex degree-three pairing model and any
 nonnegative weight `Φ` of the singleton tallies `(|Z|, |J|, |H|, m, m_H)`,
@@ -186,7 +189,7 @@ theorem integrand_le {s : ℕ} {σ : Equiv.Perm (Fin (16 * s) × Fin 3)} (hσ : 
 /-! ### Estimate (10) -/
 
 open Classical in
-/-- **Lemma 3.1, estimate (10)** (degree three): for `S = e(Fin s)`, `16 s ≤ n`, a prime
+/-- **Local transfer in degree three**: for `S = e(Fin s)`, `16 s ≤ n`, a prime
 `ℓ > 3` with `ℓ² ≤ 64 s`, and a nonnegative tally weight `Φ` dominated by `M` after the factor
 `(16s/n)^{(3s-m)/2} max(1, pr/ℓ)^{2|Z|/3}`, the weighted local kernel product has expectation
 at most `C^s M`. -/

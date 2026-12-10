@@ -18,8 +18,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # Definitions for the sharp singularity probability of random regular graphs
 
-These definitions are copied verbatim into `Challenge.lean`; Comparator checks
-that the copies agree. See `Challenge.lean` for the mathematical account.
+The challenge and submission share these definitions through the project entry module.
 -/
 
 @[expose] public section

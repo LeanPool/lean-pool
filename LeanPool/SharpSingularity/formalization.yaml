@@ -23,11 +23,22 @@ sources:
 - title: The Probability That a Random Multigraph is Simple
   relationship: background
   id: https://doi.org/10.1017/S0963548308009644
+- title: Sharp singularity probabilities for random cubic and quartic graphs
+  relationship: background
+  id: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/blob/27b7feda1c139c04bb273f9d2c06d351464f478e/README.md
+  note: The upstream description of the earlier manuscript records inherited lemma numbering.
+- title: Upstream comparison of the Lean proofs with the cubic manuscript
+  relationship: background
+  id: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/blob/ce34517371cbde3c8ed9909e9590f1961c5f67eb/README.md#how-the-lean-proof-relates-to-the-paper
 related_formalizations:
 - name: yuhaolei-ctrl/sharp-singularity-lean
   id: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/tree/ce34517371cbde3c8ed9909e9590f1961c5f67eb
   relationship: adapts
   note: 'Source revision recorded on import: ce34517371cbde3c8ed9909e9590f1961c5f67eb.'
+- name: Tau Ceti's enumeration of perfect matchings
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Combinatorics/Enumerative/PerfectMatching.lean#L689
+  relationship: builds-on
+  note: The even and odd pairing counts use the pinned Tau Ceti theorems.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

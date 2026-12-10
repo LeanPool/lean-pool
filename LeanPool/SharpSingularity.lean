@@ -23,3 +23,20 @@ Main declarations: `SharpSingularity.singular_prob_cubic`,
 Tags: random regular graphs, configuration model, adjacency matrices
 MSC: 05C80, 15B52, 60B20
 -/
+
+/-!
+## Manuscript versions
+
+The advertised limits follow Theorem 1.1 of Lei's *The singularity probability of a
+random cubic graph*. Several imported intermediate results use the numbering of Lei's
+earlier manuscript, *Sharp singularity probabilities for random cubic and quartic graphs*,
+as documented in the [earlier upstream README][earlier].
+
+The [pinned comparison with the cubic paper][comparison] maps the local-transfer result
+to Lemma 5.2 and Corollary 5.3. It describes the coset gap as an elementary variant of
+Lemma 7.1 with an explicit bound and records that the cubic stopping-set estimate proves
+`o(1/n)` in place of the stronger rate in (4.5).
+
+[earlier]: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/blob/27b7feda1c139c04bb273f9d2c06d351464f478e/README.md
+[comparison]: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/blob/ce34517371cbde3c8ed9909e9590f1961c5f67eb/README.md#how-the-lean-proof-relates-to-the-paper
+-/

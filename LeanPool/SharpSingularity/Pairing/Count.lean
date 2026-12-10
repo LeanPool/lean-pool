@@ -8,13 +8,14 @@ module
 
 public import LeanPool.SharpSingularity.Pairing.Basic
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 
 /-!
 # Counting pairings
 
 A pairing of a finite set is a fixed-point-free involution. We prove the extension
 principle (pairings agreeing with a prescribed partial pairing `τ` on a `σ`-closed set
-correspond to pairings of the complement) and deduce the classical count
+correspond to pairings of the complement) and use Tau Ceti for the classical count
 `#pairings(α) = (|α| - 1)!!` for `|α|` even (and `0` for `|α|` odd).
 -/
 
@@ -195,30 +196,24 @@ theorem card_compl_pair {a b : α} (hab : b ≠ a) :
     exact hab ((h2 x hx).symm.trans (h1 x hx))
 
 open Classical in
-/-- **The number of pairings** of a finite set of size `m` is `pairCount m`, i.e.
+/-- The number of pairings of a finite set of size `m` is `pairCount m`, i.e.
 `(m - 1)!!` for `m` even and `0` for `m` odd. -/
-theorem card_fpfInv : ∀ (m : ℕ) (β : Type*) [Fintype β] [DecidableEq β],
-    Fintype.card β = m → Fintype.card {σ : Equiv.Perm β // IsFPFInv σ} = pairCount m
-  | 0, β, _, _, h => by
-    rw [pairCount_zero]
-    have : IsEmpty β := Fintype.card_eq_zero_iff.mp h
-    rw [Fintype.card_eq_one_iff]
-    refine ⟨⟨1, fun x => isEmptyElim x⟩, fun σ => Subtype.ext (Equiv.ext fun x => isEmptyElim x)⟩
-  | 1, β, _, _, h => by
-    rw [pairCount_one, Fintype.card_eq_zero_iff]
-    obtain ⟨x, hx⟩ := Fintype.card_eq_one_iff.mp h
-    refine ⟨fun σ => (σ.2 x).2 ?_⟩
-    rw [hx (σ.1 x), hx x]
-  | m + 2, β, _, _, h => by
-    have : Nonempty β := Fintype.card_pos_iff.mp (by omega)
-    obtain ⟨a⟩ := this
-    rw [card_fpfInv_eq_sum a, pairCount_add_two]
-    have hterm : ∀ b : {b // b ≠ a},
-        Fintype.card {ρ : Equiv.Perm {x // ¬ (x = a ∨ x = b.1)} // IsFPFInv ρ} = pairCount m :=
-      fun b => card_fpfInv m _ (by rw [card_compl_pair b.2, h]; rfl)
-    rw [Finset.sum_congr rfl fun b _ => hterm b, Finset.sum_const, Finset.card_univ,
-      Fintype.card_subtype_compl, Fintype.card_subtype_eq, h, smul_eq_mul]
-    rfl
+theorem card_fpfInv (m : ℕ) (β : Type*) [Fintype β] [DecidableEq β]
+    (h : Fintype.card β = m) :
+    Fintype.card {σ : Equiv.Perm β // IsFPFInv σ} = pairCount m := by
+  let matching : {σ : Equiv.Perm β // IsFPFInv σ} ≃ TauCeti.PerfectMatching β :=
+    Equiv.subtypeEquivRight fun σ => by
+      rw [TauCeti.isPerfectMatching_iff]
+      exact ⟨fun hσ => ⟨fun x => (hσ x).1, fun x => (hσ x).2⟩,
+        fun hσ x => ⟨hσ.1 x, hσ.2 x⟩⟩
+  rw [Fintype.card_congr matching, ← h, pairCount]
+  by_cases parity : Even (Fintype.card β)
+  · rw [ite_eq_left parity]
+    obtain ⟨k, hk⟩ := parity
+    have card_eq : Fintype.card β = 2 * k := by omega
+    rw [TauCeti.card_perfectMatching β card_eq, card_eq]
+  · rw [ite_eq_right parity]
+    exact Fintype.card_eq_zero_iff.mpr (TauCeti.isEmpty_perfectMatching_of_not_even parity)
 
 end Count
 
