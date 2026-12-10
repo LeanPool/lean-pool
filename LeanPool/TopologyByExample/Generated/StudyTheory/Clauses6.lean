@@ -1148,13 +1148,11 @@ theorem satisfies679 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_
     false), (⟨55, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P :=
     proposition X)) (clause679 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule680 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule680 (X : Type u) [Subsingleton X] :
     Finite X :=
     inferInstance
-private theorem clause680 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Finite X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule680 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause680 (X : Type u) : ¬(Subsingleton X) ∨ (Finite X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule680 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies680 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩,
     false), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=

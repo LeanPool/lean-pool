@@ -1348,13 +1348,11 @@ theorem satisfies317 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨56, of_d
     false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P :=
     proposition X)) (clause317 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule318 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule318 (X : Type u) [Finite X] :
     Countable X :=
     inferInstance
-private theorem clause318 (X : Type u) [TopologicalSpace X] : ¬(Finite X) ∨ (Countable X) :=
-  (Classical.em (Finite X)).elim (fun h0 ↦ Or.inr (@rule318 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause318 (X : Type u) : ¬(Finite X) ∨ (Countable X) :=
+  (Classical.em (Finite X)).elim (fun h0 ↦ Or.inr (@rule318 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies318 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨56, of_decide_eq_true rfl⟩,
     false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=

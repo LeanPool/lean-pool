@@ -1078,14 +1078,12 @@ theorem satisfies172 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨38, of_d
     (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P :=
     proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause172 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule173 (X : Type u) [TopologicalSpace X] [Countable X] :
+private theorem rule173 (X : Type u) [Countable X] :
     Cardinal.mk X < Cardinal.continuum :=
     TopologyByExample.countable_cardinalityLessThanContinuum
-private theorem clause173 (X : Type u) [TopologicalSpace X] : ¬(Countable X) ∨ (Cardinal.mk X <
+private theorem clause173 (X : Type u) : ¬(Countable X) ∨ (Cardinal.mk X <
     Cardinal.continuum) :=
-  (Classical.em (Countable X)).elim (fun h0 ↦ Or.inr (@rule173 X ‹TopologicalSpace X› h0)) Or.inl
+  (Classical.em (Countable X)).elim (fun h0 ↦ Or.inr (@rule173 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies173 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨38, of_decide_eq_true rfl⟩,
     false), (⟨17, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=

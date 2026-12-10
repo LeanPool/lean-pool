@@ -1125,102 +1125,81 @@ theorem satisfies55 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨13, of_de
     false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P :=
     proposition X)) (clause55 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule56 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
+private theorem rule56 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityAtMostContinuum_le_two_to_c h1
-private theorem clause56 (X : Type u) [TopologicalSpace X] : ¬(Cardinal.mk X ≤ Cardinal.continuum)
+private theorem clause56 (X : Type u) : ¬(Cardinal.mk X ≤ Cardinal.continuum)
     ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
-  (Classical.em (Cardinal.mk X ≤ Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule56 X
-    ‹TopologicalSpace X› h0)) Or.inl
+  (Classical.em (Cardinal.mk X ≤ Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule56 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies56 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩,
     false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P :=
     proposition X)) (clause56 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule57 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum)
+private theorem rule57 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum)
     (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     Cardinal.mk X = Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityContinuum_of_le_of_not_lt h1 h2
-private theorem clause57 (X : Type u) [TopologicalSpace X] : ¬(Cardinal.mk X ≤ Cardinal.continuum)
+private theorem clause57 (X : Type u) : ¬(Cardinal.mk X ≤ Cardinal.continuum)
     ∨ (Cardinal.mk X < Cardinal.continuum) ∨ (Cardinal.mk X = Cardinal.continuum) :=
   (Classical.em (Cardinal.mk X ≤ Cardinal.continuum)).elim (fun h0 ↦ Or.inr ((Classical.em
-    (Cardinal.mk X < Cardinal.continuum)).elim Or.inl (fun h1 ↦ Or.inr (@rule57 X ‹TopologicalSpace
-    X› h0 h1)))) Or.inl
+    (Cardinal.mk X < Cardinal.continuum)).elim Or.inl (fun h1 ↦ Or.inr (@rule57 X h0 h1)))) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies57 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩,
     false), (⟨17, of_decide_eq_true rfl⟩, true), (⟨16, of_decide_eq_true rfl⟩, true)] (topologyRow
     X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P :=
     proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause57 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule58 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule58 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.cardinalityContinuum_atMost h1
-private theorem clause58 (X : Type u) [TopologicalSpace X] : ¬(Cardinal.mk X = Cardinal.continuum)
+private theorem clause58 (X : Type u) : ¬(Cardinal.mk X = Cardinal.continuum)
     ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
-  (Classical.em (Cardinal.mk X = Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule58 X
-    ‹TopologicalSpace X› h0)) Or.inl
+  (Classical.em (Cardinal.mk X = Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule58 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies58 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨16, of_decide_eq_true rfl⟩,
     false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P :=
     proposition X)) (clause58 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule59 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule59 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityContinuum_le h1
-private theorem clause59 (X : Type u) [TopologicalSpace X] : ¬(Cardinal.mk X = Cardinal.continuum)
+private theorem clause59 (X : Type u) : ¬(Cardinal.mk X = Cardinal.continuum)
     ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
-  (Classical.em (Cardinal.mk X = Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule59 X
-    ‹TopologicalSpace X› h0)) Or.inl
+  (Classical.em (Cardinal.mk X = Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule59 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies59 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨16, of_decide_eq_true rfl⟩,
     false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P :=
     proposition X)) (clause59 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule60 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule60 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
     TopologyByExample.cardinalityContinuum_not_less h1
-private theorem clause60 (X : Type u) [TopologicalSpace X] : ¬(Cardinal.mk X = Cardinal.continuum)
+private theorem clause60 (X : Type u) : ¬(Cardinal.mk X = Cardinal.continuum)
     ∨ ¬(Cardinal.mk X < Cardinal.continuum) :=
-  (Classical.em (Cardinal.mk X = Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule60 X
-    ‹TopologicalSpace X› h0)) Or.inl
+  (Classical.em (Cardinal.mk X = Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule60 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies60 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨16, of_decide_eq_true rfl⟩,
     false), (⟨17, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P :=
     proposition X)) (clause60 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule61 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule61 (X : Type u) (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.cardinalityLessThanContinuum_atMost h1
-private theorem clause61 (X : Type u) [TopologicalSpace X] : ¬(Cardinal.mk X < Cardinal.continuum)
+private theorem clause61 (X : Type u) : ¬(Cardinal.mk X < Cardinal.continuum)
     ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
-  (Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule61 X
-    ‹TopologicalSpace X› h0)) Or.inl
+  (Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule61 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies61 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨17, of_decide_eq_true rfl⟩,
     false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P :=
     proposition X)) (clause61 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-
-private theorem rule62 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule62 (X : Type u) (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1
-private theorem clause62 (X : Type u) [TopologicalSpace X] : ¬(Cardinal.mk X < Cardinal.continuum)
+private theorem clause62 (X : Type u) : ¬(Cardinal.mk X < Cardinal.continuum)
     ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
-  (Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule62 X
-    ‹TopologicalSpace X› h0)) Or.inl
+  (Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h0 ↦ Or.inr (@rule62 X h0)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies62 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨17, of_decide_eq_true rfl⟩,
     false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
@@ -1871,17 +1850,17 @@ theorem satisfies98 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨22, of_de
     proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause98 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 
-private theorem rule99 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X]
+private theorem rule99 (X : Type u) [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace.MetrizableSpace X] [ZeroDimensionalSpace X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.compact_t2_metrizable_zeroDimensional_linearlyOrderable
 private theorem clause99 (X : Type u) [TopologicalSpace X] : ¬(CompactSpace X) ∨ ¬(T2Space X) ∨
     ¬(TopologicalSpace.MetrizableSpace X) ∨ ¬(ZeroDimensionalSpace X) ∨ (∃ o : LinearOrder X,
     @OrderTopology X _ o.toPreorder) :=
-  (Classical.em (CompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦
+  (Classical.em (CompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun _ ↦
     Or.inr ((Classical.em (TopologicalSpace.MetrizableSpace X)).elim (fun h2 ↦ Or.inr
     ((Classical.em (ZeroDimensionalSpace X)).elim (fun h3 ↦ Or.inr (@rule99 X ‹TopologicalSpace X›
-    h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+    h0 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 /-- Verification of a clause in the topological implication table. -/
 theorem satisfies99 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨22, of_decide_eq_true rfl⟩,
     false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨146,
