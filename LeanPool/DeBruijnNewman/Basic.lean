@@ -96,4 +96,12 @@ lemma summable_φterm (u : ℝ) : Summable (φterm u) := by
 theorem Φ_pos {u : ℝ} (hu : 0 ≤ u) : 0 < Φ u :=
   (summable_φterm u).tsum_pos (fun n ↦ (φterm_pos hu n).le) 0 (φterm_pos hu 0)
 
+/-- The series that defines `Φ` is summable for every real
+`u`. So `Φ u` is its sum, not the value `0` that `∑'` takes on a family that is not summable. -/
+theorem summable_Φ_series (u : ℝ) :
+    Summable fun n : ℕ ↦ (2 * Real.pi ^ 2 * ((n : ℝ) + 1) ^ 4 * Real.exp (9 * u)
+      - 3 * Real.pi * ((n : ℝ) + 1) ^ 2 * Real.exp (5 * u))
+    * Real.exp (-Real.pi * ((n : ℝ) + 1) ^ 2 * Real.exp (4 * u)) :=
+  summable_φterm u
+
 end DBN

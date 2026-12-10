@@ -6,18 +6,17 @@ Authors: Sebastião de Abreu Cavalcante
 
 module
 
-public import LeanPool.DeBruijnNewman.DeBruijn
-public import LeanPool.DeBruijnNewman.Growth
-public import LeanPool.DeBruijnNewman.Zeros
+public import LeanPool.DeBruijnNewman.MainTheorem
 
 /-!
-# Riemann's xi function and the de Bruijn–Newman heat deformation
+# The de Bruijn–Newman constant and the Riemann hypothesis
 
-Source: doi:10.5281/zenodo.24901189, url:https://github.com/sebastiaoabreu/debruijn-newman-lean/tree/e3fef8a14be7eaaf42c9c0068633979184366f7a
+Source: doi:10.5281/zenodo.24961598, url:https://github.com/sebastiaoabreu/debruijn-newman-lean/tree/e97ba3a55a0a388096bd89af946261007d76d5da
 Authors: Sebastião de Abreu Cavalcante
 Status: verified
 Main declarations: `DBN.H_zero_eq_riemannXi`, `DBN.riemannHypothesis_iff_onlyRealZeros_H_zero`,
-  `DBN.isClosed_onlyRealZeros_H`, `DBN.deBruijn_of_isRealRootedLimit`
+  `DBN.isClosed_onlyRealZeros_H`, `DBN.deBruijn_of_isRealRootedLimit`, `DBN.riemannHypothesis_iff`,
+  `DBN.newman_conjecture_infinite`, `DBN.onlyRealZeros_H_iff`, `DBN.deBruijnNewmanConstant_eq_zero`
 Tags: riemann-zeta, entire-functions, theta-functions, de-bruijn-newman
 MSC: 11M26, 30D15
 -/
