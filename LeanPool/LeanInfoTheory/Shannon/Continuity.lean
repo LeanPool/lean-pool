@@ -90,8 +90,10 @@ private theorem entropy_sub_bounds {alpha : Type u} [Fintype alpha]
 The absolute entropy difference is bounded by binary entropy plus the
 alphabet-size term at the exact total variation distance.
 
-This is Sason's maximal-coupling bound (SA13, Section II, Theorem 3), with
-entropy in nats and total variation normalized as half the L1 distance.
+The inequality is due to Zhang (2007, equation (4)). The proof follows
+Sason's maximal-coupling argument (Section II, Theorem 3), with entropy in
+nats and total variation normalized as half the L1 distance.
+[Sason](https://arxiv.org/html/1209.5259v5#S2)
 The logarithm uses Nat subtraction before casting to Real. No lower bound
 on the alphabet cardinality is required: on a singleton, both entropies and
 total variation are zero; an empty alphabet carries no PMF.

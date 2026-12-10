@@ -32,9 +32,9 @@ The `_bits` formulas apply `natsToBits` to these capacities and give explicit
 scalar consequences in bits. The underlying information measures remain in nats.
 
 These finite-alphabet adaptations of CT91 §§8.1.1 and 8.3 use canonical nats and
-the existing raw PMF channels. They concern information capacity; no operational
-coding theorem is asserted. The binary symmetric and erasure calculations adapt
-CT91 §§8.1.4–8.1.5 to the same natural-logarithm convention. See `docs/references.md`.
+the existing raw PMF channels. The binary symmetric and erasure calculations
+adapt CT91 §§8.1.4–8.1.5 to the same natural-logarithm convention.
+[Upstream bibliography](https://github.com/serhatemrecoban/LeanInfoTheory/blob/d12af2d34d49ee493f55c8924cebff815b2953be/docs/references.md)
 -/
 
 @[expose] public section

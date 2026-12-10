@@ -27,10 +27,9 @@ conditioning-reduces-entropy theorem are then atom-native consequences of the
 family entropy-difference identities, conditional-entropy nonnegativity, and
 mutual-information symmetry.
 
-The additional-conditioning theorem formalizes the inequality
-`H(A | B ∪ C) ≤ H(A | C)` from Cover--Thomas Theorem 2.6.5. Its equality
-characterization is not included. Binary subadditivity then follows from the
-family entropy chain rule and conditioning reduction.
+The additional-conditioning theorem proves `H(A | B ∪ C) ≤ H(A | C)` as
+a finite-family conditional consequence of Cover and Thomas, Theorem 2.6.5.
+Binary subadditivity follows from the family entropy chain rule and conditioning reduction.
 
 N-way subadditivity bounds the entropy of a finite atom by the sum of its
 singleton entropies. The corresponding equality characterization by mutual

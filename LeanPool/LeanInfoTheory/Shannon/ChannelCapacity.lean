@@ -22,8 +22,8 @@ Simultaneous input/output equivalences preserve capacity. Stochastic or
 deterministic processing of the output cannot increase it.
 
 No separate nonempty-output assumption is needed: any channel row supplies it.
-These results concern information capacity; they assert no operational coding
-theorem. See CT91 §8.1–8.3 and PW24 Chapter 5 in `docs/references.md`.
+These results concern information capacity. See CT91 §§8.1–8.3 and PW24 Chapter 5.
+[Upstream bibliography](https://github.com/serhatemrecoban/LeanInfoTheory/blob/d12af2d34d49ee493f55c8924cebff815b2953be/docs/references.md)
 -/
 
 @[expose] public section

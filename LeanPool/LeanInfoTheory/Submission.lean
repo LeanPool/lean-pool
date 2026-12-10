@@ -7,7 +7,6 @@ module
 
 public import LeanPool.LeanInfoTheory.Probability.NeymanPearson
 public import LeanPool.LeanInfoTheory.Shannon.ChannelCodingOneShot
-public import LeanPool.LeanInfoTheory.Shannon.OperationalCapacity
 public import LeanPool.LeanInfoTheory.Shannon.SourceChannelSeparation
 public import LeanPool.LeanInfoTheory.Shannon.SourceChannelConverse
 public import LeanPool.LeanInfoTheory.Shannon.PrefixCodeLengthIid
@@ -41,12 +40,6 @@ public theorem problem_exists_blockChannelCode_errorProbability_le_of_infoDensit
           (infoDensityThresholdEvent q (PMF.memorylessChannel W n) t)ᶜ).toReal +
             ((M : ℝ) - 1) * Real.exp (-t) :=
   LeanInfoTheory.Shannon.exists_blockChannelCode_errorProbability_le_of_infoDensityThreshold
-
-public theorem problem_isLUB_isAchievableRate :
-    ∀ {X : Type*} {Y : Type*} [Fintype X] [Nonempty X] [Fintype Y]
-    (W : X → PMF Y),
-      IsLUB {R : ℝ | IsAchievableRate W R} (channelCapacity W) :=
-  LeanInfoTheory.Shannon.isLUB_isAchievableRate
 
 public theorem problem_exists_sourceChannelCode_tendsto_errorProbability_zero :
     ∀ {S : Type*} {X : Type*} {Y : Type*} [Fintype S] [Fintype X] [Nonempty X] [Fintype Y]

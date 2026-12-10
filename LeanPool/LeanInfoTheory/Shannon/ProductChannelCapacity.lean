@@ -19,9 +19,9 @@ coordinate and use their existing finite product.
 
 Repeated-channel capacity is blocklength times one-letter capacity in nats,
 including blocklength zero. Any supplied attaining one-letter law has an attaining
-iid repetition. These statements concern information capacity, not an operational
-coding theorem. See PW24 §6.1, Theorem 6.1(a) and Example 6.1, in
-`docs/references.md`.
+iid repetition. These statements concern information capacity. See PW24 §6.1,
+Theorem 6.1(a) and Example 6.1.
+[Upstream bibliography](https://github.com/serhatemrecoban/LeanInfoTheory/blob/d12af2d34d49ee493f55c8924cebff815b2953be/docs/references.md)
 -/
 
 @[expose] public section
