@@ -4,6 +4,12 @@ lean-pool inclusion criteria
 Goal: arXiv-style index of Lean formalisations whose results could
 plausibly merge into mathlib, cslib, or PhysLean.
 
+Import only completed, medium- to large-scale formalizations with all their stated results.
+
+The criteria below govern candidate discovery. An INCLUDE decision lists a repository
+for later evaluation. Promising work with planned results or a few unfinished proofs
+may be listed while it is still in progress.
+
 INCLUDE if all hold:
   1. Domain fits one of:
      - mathlib   = mathematics

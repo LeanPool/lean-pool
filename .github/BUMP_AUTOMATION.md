@@ -11,3 +11,12 @@ instructions are maintained privately with the automation.
 
 GitHub-hosted runners no longer perform migrations. Normal required PR checks
 continue to run on the resulting content changes.
+
+## Tau Ceti pin
+
+Keep Tau Ceti aligned with Lean Pool's Lean and Mathlib versions. Before replacing
+the commit pin with a release tag, verify that the tag provides both imports used by
+Lean Pool.
+
+- `TauCeti.Geometry.Manifold.ContMDiff.LocalRepresentative`
+- `TauCeti.Probability.BrownianMotion.Vector.Basic`
