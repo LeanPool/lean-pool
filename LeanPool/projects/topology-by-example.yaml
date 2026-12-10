@@ -1,0 +1,49 @@
+slug: topology-by-example
+title: Separation, connectedness and covering profiles
+summary: >-
+  For thirty specified properties of general topology, gives a table of 1,448 distinct
+  profiles with explicit witnesses and an exhaustive table of 1,467 candidates. Proves
+  the resulting bounds on the number of realizable profiles and verifies a classifier
+  that distinguishes witnessed profiles, exclusions, and remaining candidates.
+branch: general topology
+entry_module: LeanPool.TopologyByExample
+authors:
+  - David R. MacIver
+source:
+  title: "Topology by Example, Volume 1: Separation, Connectedness, and Covering"
+  url: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering
+  github_repo: drmaciver/topology-by-example
+  commit: 72065e6d02c765ed94c0bce1effede6a90f106a8
+  announcement_url: https://github.com/drmaciver/topology-by-example/pull/11
+  announcement_date: '2026-12-05T13:26:21Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream authorship statement and module headers credit AI agents with implementing
+  the Lean proofs and generators under David R. MacIver's mathematical direction.
+main_declarations:
+  - TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
+  - TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
+main_results:
+  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
+    informal: >-
+      Between 1,448 and 1,467 assignments to the ordered list of thirty topological
+      properties occur on topological spaces with carriers in Lean's base universe Type.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering/chapters/01_introduction.tex#L97-L116
+  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
+    informal: >-
+      The classifier certifies a witnessed row when it occurs in the witness table and
+      excludes a row when it is absent from the exhaustive candidate table. It returns
+      a remaining candidate when the row is in the candidate table alone.
+    source_ref: https://github.com/drmaciver/topology-by-example/blob/72065e6d02c765ed94c0bce1effede6a90f106a8/lean/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.lean#L68-L74
+msc:
+  - '54D10'
+  - '54D05'
+  - '54D20'
+tags:
+  - general topology
+  - separation axioms
+  - connectedness
+  - covering properties
+  - counterexamples
