@@ -19,6 +19,7 @@ Part of the certified ternary Goldbach development. -/
 open Real GoldbachEnergy
 namespace RadixExp
 
+/-- The real value lies between the interval endpoints after rescaling. -/
 def Interval.Holds (b : Interval) (S : Nat) (x : ℝ) : Prop := (b.lo : ℝ) ≤ x * S ∧ x * S ≤ b.hi
 
 theorem unit_holds (S : Nat) : (unit S).Holds S 1 := by simp [unit, Interval.Holds]

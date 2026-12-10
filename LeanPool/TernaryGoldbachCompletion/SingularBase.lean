@@ -37,11 +37,13 @@ theorem sum_inv_mul_pred_le {a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) :
     · have : a = b + 1 := by omega
       subst this; simp
 
+/-- The divisor weight from Ramanujan's formula for the singular term. -/
 noncomputable def divW (n : ℕ) : ArithmeticFunction ℝ :=
   ⟨fun d => if d ∣ n then (d : ℝ) else 0, by simp⟩
 
 theorem divW_apply (n d : ℕ) : divW n d = if d ∣ n then (d : ℝ) else 0 := rfl
 
+/-- The local prime factor contribution to the ternary Goldbach singular series. -/
 noncomputable def aP (N p : ℕ) : ℝ := (1 - divW N p) / ((p : ℝ) - 1) ^ 3
 
 /-- `μ(q) c_q(N)/φ(q)³ = ∏_{p∣q} a_p(N)` for squarefree `q`, `0` otherwise. -/
@@ -77,6 +79,7 @@ theorem coefN_two_mul {N : ℕ} (hN : Odd N) (q : ℕ) : coefN N (2 * q) = if Od
       norm_num at this
     unfold coefN; rw [ite_eq_right hns]
 
+/-- The primes from three through the truncation bound. -/
 def oddPrimes (R : ℕ) : Finset ℕ := (Icc 3 R).filter Nat.Prime
 
 theorem mem_oddPrimes {R p : ℕ} : p ∈ oddPrimes R ↔ (3 ≤ p ∧ p ≤ R) ∧ p.Prime := by

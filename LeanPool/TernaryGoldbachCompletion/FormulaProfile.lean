@@ -18,14 +18,18 @@ Part of the certified ternary Goldbach development. -/
 open Real GoldbachEnergy
 namespace GoldbachEnergy.MathExpr
 
+/-- Encode the norm of the twist rate. -/
 def sizeExpr (t : MathExpr) :=
   sqrt' (plus (C 1) (power (times (times (C 2) pi) t) 2))
 
+/-- Encode the twist angle at a nonnegative endpoint. -/
 def angleExpr (t : MathExpr) := atan' (times (times (C 2) pi) t)
 
+/-- Encode the smaller decay angle, with an explicit value at zero. -/
 def slowExpr (iszero : Bool) (t : MathExpr) :=
   if iszero then divide pi (C 2) else atan' (divide (C 1) (times (times (C 2) pi) t))
 
+/-- Encode the height anchor used for the logarithmic tail bound. -/
 def anchorExpr (a w d : MathExpr) := maximum (plus a (divide w (C 2))) (divide (C 1) d)
 
 theorem size_real (v : ℕ → ℝ) (t : MathExpr) : (sizeExpr t).real v = twistSize (t.real v) := by
@@ -46,6 +50,7 @@ theorem anchor_real (v : ℕ → ℝ) (a w d : MathExpr) :
     (anchorExpr a w d).real v = anchorY (a.real v) (w.real v) (d.real v) := by
   simp [anchorExpr, maximum, plus, divide, times, C, real, OpCode.value, anchorY, div_eq_mul_inv]
 
+/-- Build the formula bounding the normalized gamma contribution over a twist interval. -/
 def profileExpr (m : ℕ) (q st w l r : MathExpr) (lzero rzero : Bool) :=
   let a := times (C (m:ℚ)) st
   let al := angleExpr l

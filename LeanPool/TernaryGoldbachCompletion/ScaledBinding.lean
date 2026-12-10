@@ -20,6 +20,7 @@ Part of the certified ternary Goldbach development. -/
 open GoldbachEnergy
 namespace ScaledGrid
 
+/-- Read the scalar opcode associated with a fixed-point template tag. -/
 def Tag.code : Tag → OpCode
   | .literal x => .lit (rational x) | .input i => .input i | .pi => .pi | .add => .add
   | .neg => .neg | .mul => .mul | .min => .min | .max => .max | .inv => .inv | .sqrt => .sqrt
@@ -30,6 +31,7 @@ theorem filled_code (s : Tag) (f : Nat → Int) :
 
 theorem tag_code (op : Op) (k : Int) : (op.tag k).code = op.code k := by cases op <;> rfl
 
+/-- Interpret the expression represented by a sequence of fixed-point template steps. -/
 def expression (tape : Nat → Step) (i : Nat) : MathExpr :=
   let s := tape i
   s.tag.code.expr (if _h : s.left < i then expression tape s.left else .rational 0)

@@ -55,8 +55,11 @@ private meta def records (type : Name) (parse : String → Option Expr) (s : TSy
   let ty := Lean.mkConst type
   return mkApp2 (Lean.mkConst ``Array.mk [.zero]) ty (← mkListLit ty rows)
 
+/-- Read a table of arithmetic nodes from semicolon-delimited fixed-point records. -/
 elab "scaledNodes% " s:str : term => records ``Node nodeLiteral s
+/-- Read a table of argument and enclosure pairs from fixed-point records. -/
 elab "scaledEntries% " s:str : term => records ``Entry entryLiteral s
+/-- Read a table of natural indices from semicolon-delimited records. -/
 elab "scaledIds% " s:str : term => records ``Nat numeralN s
 
 /-- Read an exact natural numeral from a string that can contain Lean string gaps. -/

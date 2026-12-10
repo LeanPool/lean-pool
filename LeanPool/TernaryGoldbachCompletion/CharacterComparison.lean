@@ -87,7 +87,7 @@ theorem norm_coprimePart_le (q : ℕ) (c : ℕ → ℂ) (n : ℕ) : ‖coprimePa
 
 /-- For `ψ` mod `q` and `aₙ` supported on `(n, q) = 1`, `S_ψ = S_{χ}` with `χ` the primitive
 character inducing `ψ`. -/
-theorem Schar_primitive {q : ℕ} [NeZero q] (ψ : DirichletCharacter ℂ q) (c : ℕ → ℂ) (β : ℝ) :
+theorem Schar_primitive {q : ℕ} (ψ : DirichletCharacter ℂ q) (c : ℕ → ℂ) (β : ℝ) :
     Schar ψ (coprimePart q c) β = Schar ψ.primitiveCharacter (coprimePart q c) β := by
   unfold Schar
   congr 1; ext n

@@ -21,13 +21,16 @@ Part of the certified ternary Goldbach development. -/
 open GoldbachEnergy ExpLookup
 namespace ScaledGrid
 
+/-- Convert fixed-point integer endpoints to rational endpoints at the same scale. -/
 def Bounds.toRat (b : Bounds) : RatBounds := ⟨rational b.lo, rational b.hi⟩
 
 theorem toRat_iff (b : Bounds) (x : ℝ) : b.toRat.Contains x ↔ b.Holds x := by
   simp [Bounds.toRat, RatBounds.Contains, Bounds.Holds]
 
+/-- Interpret a fixed-point table entry as a rational lookup enclosure. -/
 def Entry.asLookup (e : Entry) : LookupEntry := ⟨rational e.x, 0, e.b.toRat⟩
 
+/-- Check the fixed-point exponential entries against the selected radix sample bank. -/
 def expTest (bank : Nat → Sample) (index : Nat → Nat) (table : Nat → Entry) (i : Nat) :=
   let e := table i
   if e.x = 0 then inside e.b scale scale else entryFits (bank (index i)) e.asLookup
@@ -46,6 +49,7 @@ theorem expTest_sound {bank : Nat → Sample} (valid : ∀ i, (bank i).check = t
     apply (toRat_iff _ _).mp
     simpa [LookupEntry.Correct, Entry.asLookup, ExpEntry] using h
 
+/-- Check a fixed-point arctangent entry using the rational arctangent enclosure. -/
 def atanTest (table : Nat → Entry) (i : Nat) :=
   let e := table i
   decide (0 ≤ e.x) && fits (atanPos (rational e.x)) e.b.toRat

@@ -18,13 +18,16 @@ Part of the certified ternary Goldbach development. -/
 
 namespace GoldbachEnergy.Profile
 
+/-- The cost of a profile piece is at most `0.315`. -/
 def Piece.Price (a b c q₀ : ℝ) (Q : ℕ) (p : Piece) :=
   profilePrice a b c q₀ Q p.cells ((p.radius : ℝ) / p.cells) p.width (point p.low) (point p.high)
     ≤ 0.315
 
+/-- All pieces in the list satisfy the certified profile price bound. -/
 def PriceRows (a b c q₀ : ℝ) (Q : ℕ) (ps : List Piece) :=
   ∀ p ∈ ps, p.Price a b c q₀ Q
 
+/-- A predicate holds on every piece indexed in the half-open range. -/
 def Between (P : Piece → Prop) (ps : List Piece) (lo hi : Nat) : Prop :=
   ∀ i : Nat, lo ≤ i → i < hi → P ps[i]!
 

@@ -20,10 +20,12 @@ open Real MeasureTheory Finset TernaryGoldbach
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The cubic principal-wave model at the chosen rational center. -/
 def localModel (N q b : ℕ) (x : ℝ) : ℂ :=
   if q = 1 ∧ radius N 1 < x then principalWave N 1 (x - 1)
   else principalWave N q (x - (b : ℝ) / q)
 
+/-- Combine the local cubic models on their respective major arcs. -/
 def patchedModel (N : ℕ) (x : ℝ) : ℂ :=
   ∑ q ∈ Finset.Icc 1 ⌊modulusCutoff N⌋₊, ∑ b ∈ arcNumerators q,
     (arcAtom N q b).indicator (localModel N q b) x

@@ -20,6 +20,7 @@ open Real TernaryGoldbach TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The error allowance for a Fourier wave near a rational center. -/
 def twistedBudget (N : ℝ) (q : ℕ) (δ : ℝ) (g u : ZeroTiling) : ℝ :=
   let D := (Real.log q / Real.log 2) * (1 + Real.log N)
   D + Real.sqrt q * (conductorBudget q N δ g u + D)

@@ -27,6 +27,7 @@ inductive ScalarOp where
   | add | neg | mul | inv | min | max | sqrt | atan
   | exp (a b : ExpCert) | log (a b : ExpCert)
 
+/-- Interpret a scalar certificate operation at its inputs and operands over the reals. -/
 noncomputable def ScalarOp.value (op : ScalarOp) (input : ℕ → ℝ) (x y : ℝ) : ℝ :=
   match op with
   | .lit r => r | .input i => input i | .pi => π
@@ -35,8 +36,10 @@ noncomputable def ScalarOp.value (op : ScalarOp) (input : ℕ → ℝ) (x y : �
   | .sqrt => Real.sqrt x | .atan => Real.arctan x
   | .exp .. => Real.exp x | .log .. => Real.log x
 
+/-- Check that the first rational enclosure is contained in the second. -/
 def fits (s t : RatBounds) := decide (t.lo ≤ s.lo ∧ s.hi ≤ t.hi)
 
+/-- Check a rational result enclosure using the operations and their input intervals. -/
 def ScalarOp.check (op : ScalarOp) (inputs : ℕ → RatBounds) (s a b : RatBounds) : Bool :=
   match op with
   | .lit x => fits ⟨x, x⟩ s | .input i => fits (inputs i) s | .pi => fits ⟨piLower, piUpper⟩ s

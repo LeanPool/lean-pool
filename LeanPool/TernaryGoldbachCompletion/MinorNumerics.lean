@@ -21,7 +21,9 @@ open Real TernaryGoldbach
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The approximation order used in the minor-arc estimate. -/
 def minorOrder (N : ℝ) := (if N < 10 ^ 20 then 900 else 4900) * (Real.log N) ^ 4
+/-- The explicit scale-dependent constant in the minor-arc estimate. -/
 def minorConstant (N : ℝ) := if N < 10 ^ 20 then (0.096 : ℝ) else 0.088
 
 theorem lower_principal_on_minor {N α : ℝ} (hn : 2 * 10 ^ 19 ≤ N)
@@ -53,9 +55,11 @@ theorem norm_principal_twist {N : ℝ} (hn : 0 < N) {q : ℕ} (hq : 0 < q) (β :
   rw [hv, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hn, mul_div_cancel_right₀ _
     hn.ne']
 
+/-- The principal term of the minor-arc error budget. -/
 def minorPrincipalBudget (N : ℝ) (q : ℕ) (δ : ℝ) :=
   min (minorConstant N * N / Real.log N) ((N / q.totient)/‖twistRate δ‖)
 
+/-- The numerical minor-arc error bound at the specified scale. -/
 def MinorBudgetAt (N : ℝ) : Prop :=
   ∀ q : ℕ, 0 < q → (q : ℝ) ≤ minorOrder N → ∀ δ : ℝ, |δ| ≤ N / (minorOrder N * q) →
     ∃ g u : ZeroTiling, twistedBudget N q δ g u + minorPrincipalBudget N q δ ≤ 0.315 * N /

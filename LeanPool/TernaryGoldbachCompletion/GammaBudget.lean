@@ -21,11 +21,17 @@ namespace GoldbachEnergy
 
 /-- A central mesh and independent geometric-series majorants for the two tails. -/
 structure ZeroTiling where
+  /-- The number of cells on each side of the central zero window. -/
   cells : ℕ
+  /-- The width of each central cell. -/
   step : ℝ
+  /-- The window width on the positive-height tail. -/
   wp : ℝ
+  /-- The window width on the negative-height tail. -/
   wm : ℝ
+  /-- The logarithmic anchor on the positive-height tail. -/
   yp : ℝ
+  /-- The logarithmic anchor on the negative-height tail. -/
   ym : ℝ
   cells_pos : 0 < cells
   step_pos : 0 < step
@@ -33,6 +39,7 @@ structure ZeroTiling where
   pos_tail : 0 < wp ∧ wp ≤ 18 ∧ cells * step + wp / 2 ≤ yp
   neg_tail : 0 < wm ∧ wm ≤ 18 ∧ cells * step + wm / 2 ≤ ym
 
+/-- The central and two tail contributions to the gamma-weighted zero-sum bound. -/
 def gammaBudget (q : ℕ) (z : ℂ) (g : ZeroTiling) : ℝ :=
   (∑ i ∈ range g.cells, gridIncrement g.cells z g.step i * centerCount q ((i + 1 : ℕ) * g.step)) +
     rayBound q z 1 (g.cells * g.step) g.wp g.yp +

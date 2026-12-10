@@ -17,6 +17,7 @@ Part of the certified ternary Goldbach development. -/
 @[expose] public section
 
 namespace GoldbachEnergy
+/-- Update the totient value when multiplying the current integer by a prime. -/
 def timesPhi (p u v : ℕ) := if p ∣ u then p * v else (p - 1) * v
 
 theorem timesPhi_eq {p u : ℕ} (hp : p.Prime) :
@@ -67,6 +68,8 @@ theorem checkTotientRange_correct {value : ℕ → ℕ} {check : ℕ → ℕ →
   have h := List.all_eq_true.mp checked m hmem
   simpa only [totientByFactors_eq _ _ (Nat.le_succ _)] using h
 
+/-- Check the totient inequality at the current pair and the strengthened bound for large
+children. -/
 def ok (u v : ℕ) : Bool :=
   decide (u ≤ 2 * v ^ 2) && (List.range 257).all (fun p =>
     decide ((p = 2 ∨ p % 2 = 1) → 2331 ≤ p * u → 120 * (p * u) < (timesPhi p u v) ^ 2))

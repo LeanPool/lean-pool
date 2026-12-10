@@ -23,6 +23,7 @@ open Real TernaryGoldbach
 namespace GoldbachFinite
 
 -- Exactly the backward real-prime window used in Dudek's Theorem 2.
+/-- Every real input at least two has a prime in the specified short interval below it. -/
 def BackwardGap := ∀ x : ℝ, 2 ≤ x → ∃ p : ℕ, p.Prime ∧
     x - (4 / Real.pi) * Real.sqrt x * Real.log x < p ∧ (p : ℝ) ≤ x
 

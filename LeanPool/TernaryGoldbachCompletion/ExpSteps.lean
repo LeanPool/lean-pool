@@ -18,11 +18,15 @@ Part of the certified ternary Goldbach development. -/
 open Real
 namespace GoldbachEnergy
 
+/-- A closed interval represented by two rational endpoints. -/
 structure RatBounds where
+  /-- The rational lower endpoint of an enclosure. -/
   lo : ℚ
+  /-- The rational upper endpoint of an enclosure. -/
   hi : ℚ
   deriving DecidableEq
 
+/-- Membership of a real number in the closed rational enclosure. -/
 def RatBounds.Contains (b : RatBounds) (x : ℝ) : Prop := b.lo ≤ x ∧ x ≤ b.hi
 
 /-- Rounding after each squaring keeps all certificate operands small. -/
@@ -30,6 +34,7 @@ def checkSquares (b : RatBounds) : List RatBounds → Bool
   | [] => true
   | c::cs => decide (0 ≤ b.lo ∧ c.lo ≤ b.lo * b.lo ∧ b.hi * b.hi ≤ c.hi) && checkSquares c cs
 
+/-- Read the last enclosure in a squaring chain, defaulting to the seed. -/
 def finalBounds (b : RatBounds) : List RatBounds → RatBounds
   | [] => b
   | c::cs => finalBounds c cs

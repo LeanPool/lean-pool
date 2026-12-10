@@ -20,6 +20,7 @@ open Real Finset
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The explicit tail error allowance for a wave around a rational center. -/
 def tailCeiling (N : ℝ) (q : ℕ) (δ : ℝ) :=
   let L := Real.log N
   Real.sqrt q * (Real.sqrt N * (103 * L + 10.8 * L * Real.sqrt |δ|) + 51 * L ^ 2 + 3150 * L*|δ|)

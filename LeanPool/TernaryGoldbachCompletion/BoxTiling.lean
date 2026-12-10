@@ -20,6 +20,7 @@ open Real Complex Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- Construct a zero tiling with the slower and faster tails placed according to the twist. -/
 def signedTiling (z : ℂ) (m : ℕ) (h W ys yf : ℝ) (hm : 0 < m) (hh : 0 < h)
     (hmh : m * h ≤ 9) (hw : 0 < W ∧ W ≤ 18) (hs : m * h + W / 2 ≤ ys) (hf : m * h + W / 2 ≤ yf) :
     ZeroTiling where
@@ -35,6 +36,7 @@ def signedTiling (z : ℂ) (m : ℕ) (h W ys yf : ℝ) (hm : 0 < m) (hh : 0 < h)
   pos_tail := ⟨hw.1, hw.2, by split <;> assumption⟩
   neg_tail := ⟨hw.1, hw.2, by split <;> assumption⟩
 
+/-- The central contribution to the zero bound, summed over the bounded mesh. -/
 def coreSum (q : ℕ) (m : ℕ) (h lo hi : ℝ) : ℝ :=
   ∑ j ∈ range m, max (clippedScaled m hi h j - clippedScaled m lo h (j + 1)) 0 * centerCount q ((j
     + 1 : ℕ) * h)

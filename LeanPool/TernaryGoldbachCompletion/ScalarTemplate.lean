@@ -18,15 +18,18 @@ Part of the certified ternary Goldbach development. -/
 open Real
 namespace GoldbachEnergy
 
+/-- The fixed instruction vocabulary of a scalar certificate template. -/
 inductive OpCode where
   | lit (r : ℚ) | input (i : ℕ) | pi | add | neg | mul | inv | min | max | sqrt | atan | exp | log
   deriving DecidableEq
 
+/-- Read the template opcode of a concrete scalar operation. -/
 def ScalarOp.code : ScalarOp → OpCode
   | .lit r => .lit r | .input i => .input i | .pi => .pi
   | .add => .add | .neg => .neg | .mul => .mul | .inv => .inv | .min => .min | .max => .max
   | .sqrt => .sqrt | .atan => .atan | .exp .. => .exp | .log .. => .log
 
+/-- Interpret a template operation over real inputs. -/
 noncomputable def OpCode.value (op : OpCode) (input : ℕ → ℝ) (x y : ℝ) : ℝ :=
   match op with
   | .lit r => r | .input i => input i | .pi => π
@@ -37,14 +40,20 @@ noncomputable def OpCode.value (op : OpCode) (input : ℕ → ℝ) (x y : ℝ) :
 theorem code_value (op : ScalarOp) (input : ℕ → ℝ) (x y : ℝ) :
     op.code.value input x y = op.value input x y := by cases op <;> rfl
 
+/-- A scalar template opcode with the indices of its operands. -/
 structure TemplateStep where
+  /-- The arithmetic opcode of a template instruction. -/
   code : OpCode
+  /-- The template index of the left operand. -/
   left : Nat
+  /-- The template index of the right operand. -/
   right : Nat
   deriving DecidableEq
 
+/-- Extract the opcode and operand indices from a concrete instruction. -/
 def Instruction.shape (s : Instruction) : TemplateStep := ⟨s.op.code, s.left, s.right⟩
 
+/-- Evaluate a template sequence over real inputs. -/
 noncomputable def templateValues (input : ℕ → ℝ) : List TemplateStep → Array ℝ → Array ℝ
   | [], v => v
   | i::is, v => templateValues input is (v.push (i.code.value input (v.getD i.left 0) (v.getD

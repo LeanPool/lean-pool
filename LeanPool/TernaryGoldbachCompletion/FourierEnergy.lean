@@ -23,7 +23,9 @@ open scoped ArithmeticFunction Topology
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The exponentially damped von Mangoldt weight at scale `N`. -/
 def amp (N : ℝ) (n : ℕ) : ℝ := Λ n * exp (-(n : ℝ) / N)
+/-- The complex Fourier series of the exponentially damped von Mangoldt weight. -/
 def wave (N α : ℝ) : ℂ := ∑' n : ℕ, (amp N n : ℂ) * e (n * α)
 private theorem amp_nonneg (N : ℝ) (n : ℕ) : 0 ≤ amp N n :=
   mul_nonneg vonMangoldt_nonneg (exp_pos _).le

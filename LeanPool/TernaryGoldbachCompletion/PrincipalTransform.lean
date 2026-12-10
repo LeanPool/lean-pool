@@ -22,6 +22,7 @@ open scoped FourierTransform Topology
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The complex denominator in the Fourier transform of the central model. -/
 def centralDen (a u : ℝ) : ℂ := (a : ℂ) - ((2 * π * u : ℝ) : ℂ) * Complex.I
 
 private def density (a : ℝ) : ℝ → ℂ :=

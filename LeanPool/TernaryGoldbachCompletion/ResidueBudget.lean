@@ -34,6 +34,7 @@ theorem critical_residue {N : ℝ} (hn : 1 ≤ N) (δ : ℝ) {s : ℂ} (hs : s.r
   apply (norm_sub_le _ _).trans_eq
   rw [norm_mul (Complex.Gamma s * _), norm_cpow_x hn0, hs, ← Real.sqrt_eq_rpow, mul_comm]
 
+/-- The allowance for the residue terms in the shifted-contour estimate. -/
 def residueBudget (q : ℕ) (N δ : ℝ) (g u : ZeroTiling) : ℝ :=
   (Real.log (BP q 0 / 0.355) / Real.log (10 / 2))*‖Complex.log (N : ℂ) - Complex.log (twistRate
     δ)‖ +

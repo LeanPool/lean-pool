@@ -21,6 +21,7 @@ open MeasureTheory TernaryGoldbach TernaryGoldbach.Helfgott Real Finset Arithmet
 open scoped ArithmeticFunction
 namespace GoldbachEnergy
 
+/-- The cubic Fourier integrand extracting the weighted coefficient at `N`. -/
 noncomputable def integrand (N : ℕ) (x : ℝ) : ℂ := wave N x ^ 3 * e (-(N * x))
 
 theorem coefficient (N : ℕ) (hn : 0 < N) :

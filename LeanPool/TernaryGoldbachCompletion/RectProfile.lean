@@ -21,8 +21,11 @@ open Real Complex Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The norm of the complex twist rate at a real argument. -/
 def twistSize (t : ℝ) := Real.sqrt (1 + (2 * π * t) ^ 2)
+/-- The nonnegative-endpoint arctangent formula for the twist angle. -/
 def twistAngle (t : ℝ) := Real.arctan (2 * π * t)
+/-- The smaller decay angle at a nonnegative twist, including its value at zero. -/
 def slowAngle (t : ℝ) := if t = 0 then π / 2 else Real.arctan (2 * π * t)⁻¹
 
 theorem slow_eq {t : ℝ} (ht : 0 ≤ t) : slowAngle t = π / 2 - twistAngle t := by
@@ -41,12 +44,16 @@ theorem twistSize_mono {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) : twistSize s 
 theorem twistAngle_mono {s t : ℝ} (hst : s ≤ t) : twistAngle s ≤ twistAngle t :=
   Real.arctan_le_arctan_iff.mpr (mul_le_mul_of_nonneg_left hst (by positivity))
 
+/-- Choose a height anchor at least as large as the first tail-window center and inverse decay.
+-/
 def anchorY (A W d : ℝ) := max (A + W / 2) (1 / d)
+/-- Bound the zero contribution uniformly over the given range of twists. -/
 def boxTopAt (Q m : ℕ) (h W l r : ℝ) :=
   let ds := slowAngle r
   let df := π / 2 + twistAngle l
   boxGammaTop Q m h W (twistAngle l) (twistAngle r) ds df (anchorY (m * h) W ds) (anchorY (m * h)
     W df)
+/-- Normalize the rectangular zero bound by the square root of the smallest twist norm. -/
 def boxProfile (Q m : ℕ) (h W l r : ℝ) := boxTopAt Q m h W l r / Real.sqrt (twistSize l)
 
 theorem choose_box_tiling {Q m : ℕ} {z : ℂ} {h W l r : ℝ}

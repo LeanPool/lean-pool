@@ -41,6 +41,7 @@ theorem cellWeight_eq_scaled (z : ℂ) (lo hi : ℝ) :
   rw [← min_div_div_right (Real.sqrt_nonneg _)]
   congr 1 <;> ring
 
+/-- The rescaled cell contribution, set to zero beyond the central tiling. -/
 def clippedScaled (m : ℕ) (a h : ℝ) (i : ℕ) : ℝ :=
   if i < m then scaledCell a (i * h) ((i + 1 : ℕ) * h) else 0
 

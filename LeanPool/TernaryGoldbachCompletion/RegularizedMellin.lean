@@ -47,6 +47,7 @@ private theorem convergent_lap {z s : ℂ} (hz : 0 < z.re) (hs : 0 < s.re) :
     have hnonneg := mul_nonneg hz.le (le_of_lt ht)
     simpa [lapWeight, Complex.norm_exp, Complex.mul_re] using hnonneg
 
+/-- The complex rate with real part one used for the twisted exponential weight. -/
 def twistRate (δ : ℝ) : ℂ := 1 - ((2 * π * δ : ℝ) : ℂ) * I
 
 theorem cancelled_mellin_right {N : ℝ} (hn : 1 ≤ N) (δ : ℝ) {s : ℂ} (hs : 0 < s.re) :

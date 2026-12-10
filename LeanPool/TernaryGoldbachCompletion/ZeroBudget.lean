@@ -26,15 +26,18 @@ EBg, Z3g, c3g, rhoG and TailBH in calr3/ternary-goldbach. -/
 namespace GrhGoldbach.ZeroBudget
 open Real Finset
 
+/-- The explicit polynomial majorant used in the Jensen zero count. -/
 noncomputable def jensenBound (t : ℝ) : ℝ :=
   9200 * (|t|+22) * (1.25 * (|t|+11)) ^ 9 +
   20 * (|t|+22) ^ 3 * (1.25 * (|t|+11)) ^ 2
 
+/-- The low-height zero-count budget, grouped into windows of width six. -/
 noncomputable def lineWindows (H : ℝ) : ℝ :=
   2 * ∑ m ∈ range (⌊H / 6⌋₊ + 1),
     log (jensenBound (((m : ℝ) + 1 / 2) * 6) / 0.355) / log (10 / 3.36) *
     (1 / max (1 / 2 : ℝ) (6 * (m : ℝ)))
 
+/-- The bound for the Gaussian-weighted zero contribution above height `H`. -/
 noncomputable def highTail (a δ H : ℝ) : ℝ :=
   (2 * exp (δ ^ 2 / 2 + |a|) * exp (-(δ ^ 2 * H ^ 2 / 2)) / H) *
   (2 * (log (jensenBound H / 0.355) / log (10 / 3)) / (1 - exp (-(4.4 * δ ^ 2 * H))) +

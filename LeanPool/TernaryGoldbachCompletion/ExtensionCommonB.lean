@@ -17,6 +17,7 @@ Part of the certified ternary Goldbach development. -/
 @[expose] public section
 
 namespace SmallGoldbach.ContiguousExtensionB
+/-- The shared factorial of 106000 used by the divisibility checker in this band. -/
 def fac : Nat := packedHex% "\
     1a00db1ad8a3392d592e583d743fabed503cf98ff0d00903e562d95bc78e2533abd89da3\
     fc8469a216682d606a011d67c1852bf2116996ca58c9b26a02434d8de45eec6b875446db\

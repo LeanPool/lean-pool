@@ -17,17 +17,20 @@ Part of the certified ternary Goldbach development. -/
 
 namespace GoldbachEnergy
 
+/-- The expression language interpreted by the real-valued certificate checker. -/
 inductive MathExpr where
   | rational (x : ℚ) | varRef (i : Nat) | pi
   | unary (code : OpCode) (a : MathExpr)
   | binary (code : OpCode) (a b : MathExpr)
   deriving DecidableEq
 
+/-- Interpret a certificate expression over the reals at the given inputs. -/
 noncomputable def MathExpr.real (input : ℕ → ℝ) : MathExpr → ℝ
   | .rational r => r | .varRef i => input i | .pi => Real.pi
   | .unary op a => op.value input (a.real input) 0
   | .binary op a b => op.value input (a.real input) (b.real input)
 
+/-- Turn an operation code and its operands into a certificate expression. -/
 def OpCode.expr (op : OpCode) (a b : MathExpr) : MathExpr :=
   match op with
   | .lit r => .rational r | .input i => .varRef i | .pi => .pi
@@ -37,6 +40,7 @@ def OpCode.expr (op : OpCode) (a b : MathExpr) : MathExpr :=
 theorem expr_value (c : OpCode) (input : ℕ → ℝ) (a b : MathExpr) :
     (c.expr a b).real input = c.value input (a.real input) (b.real input) := by cases c <;> rfl
 
+/-- Build the sequence of expressions represented by a certificate template. -/
 def buildFormula : List TemplateStep → Array MathExpr → Array MathExpr
   | [], a => a
   | i::is, a => buildFormula is (a.push (i.code.expr (a.getD i.left (.rational 0)) (a.getD i.right

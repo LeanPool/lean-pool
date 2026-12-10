@@ -19,14 +19,18 @@ Part of the certified ternary Goldbach development. -/
 open GoldbachEnergy
 namespace ScaledGrid
 
+/-- Map a fixed-point operation to the corresponding real scalar operation. -/
 def Op.code (lit : Int) : Op → OpCode
   | .lit => .lit (rational lit) | .pi => .pi | .add => .add | .neg => .neg | .mul => .mul
   | .min => .min | .max => .max | .inv => .inv | .sqrt => .sqrt
   | .exp .. => .exp | .log .. => .log | .atan .. => .atan
 
+/-- The entry contains the exponential of its represented argument. -/
 def ExpEntry (e : Entry) := e.b.Holds (Real.exp (val e.x))
+/-- The entry contains the arctangent of its represented argument. -/
 def AtanEntry (e : Entry) := e.b.Holds (Real.arctan (val e.x))
 
+/-- The endpoint entries selected by an operation certify the required real function values. -/
 def Op.Lookups (e t : Nat → Entry) : Op → Prop
   | .exp l h | .log l h => ExpEntry (e l) ∧ ExpEntry (e h)
   | .atan l h => AtanEntry (t l) ∧ AtanEntry (t h)
@@ -86,6 +90,7 @@ theorem eval_one (op : Op) {e t : Nat → Entry} {s a b : Bounds} {x y : ℝ}
     exact log_by_exp
       (left.trans ((val_mono low).trans hx.1)) (hx.2.trans ((val_mono high).trans right))
 
+/-- Interpret a pool node over the reals, recursively evaluating only earlier nodes. -/
 noncomputable def nodeValue (pool : Nat → Node) (i : Nat) : ℝ :=
   let n := pool i
   (n.op.code n.b.lo).value (fun _ => 0) (if _h : n.left < i then nodeValue pool n.left else 0)

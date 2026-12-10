@@ -17,11 +17,16 @@ Part of the certified ternary Goldbach development. -/
 
 namespace ExpLookup
 
+/-- A fixed-point argument and enclosure for a radix-checked exponential sample. -/
 structure Sample where
+  /-- The scaled argument of the exponential sample. -/
   n : Nat
+  /-- The integer lower endpoint of the exponential sample. -/
   lo : Nat
+  /-- The integer upper endpoint of the exponential sample. -/
   hi : Nat
 
+/-- Check the exponential sample with the radix evaluator. -/
 def Sample.check (s : Sample) : Bool :=
   decide (s.n + 1 < 16 ^ 31 ∧ 0 < s.lo ∧ s.lo ≤ (RadixExp.eval RadixExp.arithmeticScale rows
     s.n).lo ∧

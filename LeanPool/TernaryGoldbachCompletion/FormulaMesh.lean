@@ -22,15 +22,24 @@ open Real Finset
 namespace GoldbachEnergy
 namespace MathExpr
 
+/-- A rational constant in the certificate expression language. -/
 def C (q : ℚ) := rational q
+/-- An addition node in the certificate expression language. -/
 def plus := binary OpCode.add
+/-- A multiplication node in the certificate expression language. -/
 def times := binary OpCode.mul
+/-- A subtraction expressed using addition and negation. -/
 def minus (a b : MathExpr) := plus a (unary .neg b)
+/-- A quotient expressed using multiplication and inversion. -/
 def divide (a b : MathExpr) := times a (unary .inv b)
+/-- A minimum node in the certificate expression language. -/
 def minimum := binary OpCode.min
+/-- A maximum node in the certificate expression language. -/
 def maximum := binary OpCode.max
+/-- An absolute value expressed as the maximum of a value and its negation. -/
 def abs' (a : MathExpr) := maximum a (unary .neg a)
 
+/-- Build a nonnegative integer power from multiplication nodes. -/
 def power (a : MathExpr) (n : ℕ) : MathExpr :=
   if h : n < 2 then if n = 0 then C 1 else a
   else
@@ -57,14 +66,20 @@ theorem real_power (v : ℕ → ℝ) (a : MathExpr) (n : ℕ) : (power a n).real
         have hn : n = n / 2 + n / 2 + 1 := by omega
         simp only [times, real, OpCode.value, hr]; conv_rhs => rw [hn, pow_succ, pow_add]
 
+/-- A square-root node in the certificate expression language. -/
 def sqrt' := unary OpCode.sqrt
+/-- An exponential node in the certificate expression language. -/
 def exp' := unary OpCode.exp
+/-- A logarithm node in the certificate expression language. -/
 def log' := unary OpCode.log
+/-- An arctangent node in the certificate expression language. -/
 def atan' := unary OpCode.atan
 
+/-- Encode the reciprocal Jensen denominator at a given half-width. -/
 def diskInvExpr (w : MathExpr) :=
   unary .inv (log' (divide (C 10) (sqrt' (plus (C (9 / 4)) (power w 2)))))
 
+/-- Encode the bound for one central mesh cell. -/
 def cellExpr (st θ gap : MathExpr) (i : ℕ) :=
   let down := exp' (unary .neg (times gap st))
   let up := exp' (times θ st)

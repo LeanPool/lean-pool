@@ -20,6 +20,7 @@ open scoped ArithmeticFunction
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The von Mangoldt weight restricted to integers sharing a factor with `q`. -/
 def badLambda (q n : ℕ) : ℝ := if n.Coprime q then 0 else Λ n
 
 private theorem badLambda_nonneg (q n : ℕ) : 0 ≤ badLambda q n := by

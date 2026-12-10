@@ -17,6 +17,7 @@ Part of the certified ternary Goldbach development. -/
 
 open ScaledGrid
 namespace ProfileTape8positive
+/-- The conditional certificate instruction template starting at step 0. -/
 def tapeP0 : Array Step := #[⟨.literal 0, 0, 0⟩,
 ⟨.literal 18268770466636286477546060408953537745699156787200000000000000000000, 0, 0⟩,
 ⟨.pi, 0, 0⟩,
@@ -113,6 +114,7 @@ def tapeP0 : Array Step := #[⟨.literal 0, 0, 0⟩,
 ⟨.add, 58, 92⟩,
 ⟨.mul, 64, 64⟩,
 ⟨.mul, 4, 94⟩]
+/-- The conditional certificate instruction template starting at step 96. -/
 def tapeP96 : Array Step := #[⟨.mul, 66, 18⟩,
 ⟨.mul, 77, 96⟩,
 ⟨.min, 95, 97⟩,
@@ -209,6 +211,7 @@ def tapeP96 : Array Step := #[⟨.mul, 66, 18⟩,
 ⟨.mul, 96, 96⟩,
 ⟨.mul, 169, 189⟩,
 ⟨.min, 188, 190⟩]
+/-- The conditional certificate instruction template starting at step 192. -/
 def tapeP192 : Array Step := #[⟨.mul, 99, 99⟩,
 ⟨.mul, 4, 192⟩,
 ⟨.mul, 101, 101⟩,
@@ -305,6 +308,7 @@ def tapeP192 : Array Step := #[⟨.mul, 99, 99⟩,
 ⟨.mul, 284, 284⟩,
 ⟨.mul, 285, 283⟩,
 ⟨.mul, 286, 286⟩]
+/-- The conditional certificate instruction template starting at step 288. -/
 def tapeP288 : Array Step := #[⟨.mul, 279, 287⟩,
 ⟨.literal 3242706757827940849764425722589252949861600329728000000000000000000, 0, 0⟩,
 ⟨.inv, 289, 0⟩,
@@ -401,6 +405,7 @@ def tapeP288 : Array Step := #[⟨.mul, 279, 287⟩,
 ⟨.input 2, 0, 0⟩,
 ⟨.input 3, 0, 0⟩,
 ⟨.mul, 379, 379⟩]
+/-- The conditional certificate instruction template starting at step 384. -/
 def tapeP384 : Array Step := #[⟨.mul, 383, 379⟩,
 ⟨.mul, 381, 384⟩,
 ⟨.sqrt, 269, 0⟩,
@@ -428,6 +433,7 @@ def tapeP384 : Array Step := #[⟨.mul, 383, 379⟩,
 ⟨.add, 406, 407⟩,
 ⟨.mul, 398, 378⟩,
 ⟨.add, 408, 409⟩]
+/-- The indexed instruction template shared by certificates of this profile shape. -/
 def tape : Table Step := (.branch 192 (.branch 96 (.leaf tapeP0) (.leaf tapeP96)) (.branch 96
   (.leaf tapeP192) (.branch 96 (.leaf tapeP288) (.leaf tapeP384))))
 end ProfileTape8positive

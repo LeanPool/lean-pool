@@ -19,6 +19,7 @@ open Real MeasureTheory TernaryGoldbach
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The cubic principal wave in coordinates translated by the arc center. -/
 def translatedCube (N : ℕ) (q : ℕ) (a x : ℝ) : ℂ :=
   principalWave N q (x - a) ^ 3 * e (-(N * x))
 

@@ -19,11 +19,13 @@ open Real
 namespace GoldbachEnergy
 open MathExpr
 
+/-- The numerical cost assigned to a bounded twist interval in the analytic profile. -/
 noncomputable def profilePrice (a b c q₀ : ℝ) (Q m : ℕ) (h W l r : ℝ) :=
   let initial := min (c * a ^ 3) (Real.sqrt Q * a) / Real.exp (a / 2)
   let factor := if l = 0 then initial else min initial (1 / (c * a * Real.sqrt l))
   min 0.096 (b * Real.sqrt (2 / q₀) / twistSize l) + 0.003 + factor * boxProfile Q m h W l r
 
+/-- The certificate expression computing the cost of a profile interval. -/
 def profilePriceExpr (m : Nat) (lz : Bool) : MathExpr :=
   let a := MathExpr.varRef 0
   let b := MathExpr.varRef 1

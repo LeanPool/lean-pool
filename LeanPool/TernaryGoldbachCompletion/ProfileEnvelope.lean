@@ -28,6 +28,7 @@ private theorem dn_le_bp0 (d : ℕ) [NeZero d] : DN d ≤ Real.log (BP d 0 / 0.3
   have hv := mul_le_mul_of_nonneg_right hh (show (0 : ℝ) ≤ (d : ℝ) ^ 9 * (d + 1) by positivity)
   apply div_le_div_of_nonneg_right _ (by norm_num); linarith only [hv]
 
+/-- The scale-dependent character envelope expressed using a uniform gamma bound. -/
 def charBound (N δ G : ℝ) :=
   let L := Real.log N
   Real.sqrt N * G + 33 * L ^ 2 + 205 * L + 500 * L * ‖twistRate δ‖ + 7

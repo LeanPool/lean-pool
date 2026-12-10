@@ -19,6 +19,7 @@ open Real Complex Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The contribution of one central cell, with a zero value beyond the mesh. -/
 def meshAt (m i : ℕ) (h θ gap : ℝ) := if i < m then
   min (Real.sqrt (2 * π) * (Real.exp (-(gap * h))) ^ i)
     (Real.sqrt (π / Real.cosh (π * (i * h))) * (Real.exp (θ * h)) ^ (i + 1)) else 0
@@ -30,6 +31,7 @@ theorem mesh_matches (m i : ℕ) (h θ : ℝ) :
   · exact scaledCell_series _ _ _
   · rfl
 
+/-- Sum the central zero-cell contributions for the two signed decay rates. -/
 def meshCoeff (m : ℕ) (h θ₀ θ₁ d₀ d₁ : ℝ) :=
   ∑ j ∈ range m, max (meshAt m j h θ₁ d₁ - meshAt m (j + 1) h θ₀ d₀) 0 * invDisk ((j + 1 : ℕ) * h)
 

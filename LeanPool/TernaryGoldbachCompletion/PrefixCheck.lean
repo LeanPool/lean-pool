@@ -70,12 +70,19 @@ private theorem tile {bits a skip width : Nat} {ss : List Nat}
 
 /-- A producer supplies the width, number of offsets, packed offsets, and a modular inverse. -/
 structure Row where
+  /-- The number of consecutive even targets checked by the row. -/
   width : Nat
+  /-- The number of packed values encoded in the row. -/
   count : Nat
+  /-- The packed translation data used by the row's coverage check. -/
   code : Nat
+  /-- The modular inverse of the shared factorial modulo the product of the anchors. -/
   inv : Nat
 
+/-- The shift from the coverage origin, limited by the permitted halo and the first source
+index. -/
 def skipAt (halo origin : Nat) := min halo ((origin - 6) / 2)
+/-- The translation base associated with the row origin and halo. -/
 def baseAt (halo origin : Nat) := origin - 3 - 2 * skipAt halo origin
 
 /-- Check a row using an implementation of the union of translated source bitmaps. -/
@@ -130,10 +137,12 @@ private theorem row_sound {bits fac d halo origin : Nat} (r : Row)
   rw [eq] at ht
   exact binaryGoldbach_interval _ _ he ht
 
+/-- The total number of consecutive targets represented by the rows. -/
 def span : List Row → Nat
   | [] => 0
   | r :: rs => r.width + span rs
 
+/-- Check each coverage row at its successive interval origin. -/
 def checkRows (bits fac d halo : Nat) : Nat → List Row → Bool
   | _, [] => true
   | origin, r :: rs =>

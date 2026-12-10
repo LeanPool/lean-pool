@@ -29,6 +29,7 @@ namespace SmallGoldbach.WideSource20
 
 open PrimeCoverage
 
+/-- The assembled source-prime bitmap for the twentieth widening block. -/
 noncomputable def bits : Nat := packedHex% "\
     800100400080080000502480000002120000000420000920906100414010100082014400\
     0000204000844809044008a44804820020024000140240008104a2030400884130004090\

@@ -21,11 +21,15 @@ open scoped ArithmeticFunction.Moebius
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The cubic Möbius-over-totient amplitude at a rational center of denominator `q`. -/
 def ratAmplitude (q : ℕ) : ℂ := ((μ q : ℂ) / q.totient) ^ 3
+/-- The sum of center phases over reduced residues modulo `q`. -/
 def centrePhase (N q : ℕ) : ℂ :=
   ∑ b ∈ (range q).filter (fun b => Nat.Coprime b q), e (-(N * ((b : ℝ) / q)))
+/-- The local cubic principal wave with the phase for coefficient extraction. -/
 def localCube (N : ℝ) (q : ℕ) (u : ℝ) : ℂ :=
   principalWave N q u ^ 3 * e (-N * u)
+/-- The integral of the principal model restricted to the selected major-arc windows. -/
 def restrictedModel (N : ℕ) : ℂ :=
   ∑ q ∈ Icc 1 ⌊modulusCutoff N⌋₊, centrePhase N q *
     ∫ u in Set.Ioc (-radius N q) (radius N q), localCube N q u

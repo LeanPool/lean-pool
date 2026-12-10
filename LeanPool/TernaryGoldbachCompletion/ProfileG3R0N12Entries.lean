@@ -763,6 +763,7 @@ private def bank : BankTree := (.branch 128 (.branch 64 (.branch 32 (.leaf sampl
   samples128) (.leaf samples160)) (.branch 32 (.leaf samples192) (.leaf samples224))))
 private theorem bankOk : bank.checked := ⟨⟨⟨samples0Ok, samples32Ok⟩, ⟨samples64Ok, samples96Ok⟩⟩,
   ⟨⟨samples128Ok, samples160Ok⟩, ⟨samples192Ok, samples224Ok⟩⟩⟩
+/-- The exponential sample-bank indices starting at local index 0. -/
 def bankIdsP0 : Array Nat := #[13,
 14,
 106,
@@ -859,6 +860,7 @@ def bankIdsP0 : Array Nat := #[13,
 48,
 47,
 113]
+/-- The exponential sample-bank indices starting at local index 96. -/
 def bankIdsP96 : Array Nat := #[114,
 109,
 110,
@@ -955,6 +957,7 @@ def bankIdsP96 : Array Nat := #[114,
 200,
 199,
 17]
+/-- The exponential sample-bank indices starting at local index 192. -/
 def bankIdsP192 : Array Nat := #[18,
 36,
 35,
@@ -994,6 +997,7 @@ def bankIdsP192 : Array Nat := #[18,
 191,
 216,
 215]
+/-- Map local exponential entries to the corresponding samples in the shared radix bank. -/
 def bankIds : Table Nat := (.branch 96 (.leaf bankIdsP0) (.branch 96 (.leaf bankIdsP96) (.leaf
   bankIdsP192)))
 private def echeck := expTest bank.fetch bankIds.fetch etab.fetch

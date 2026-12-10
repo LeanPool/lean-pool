@@ -20,18 +20,25 @@ open WideGoldbach PrimeCoverage
 
 /-- One small-prime table segment. Its offset is measured from the odd number three. -/
 structure Segment where
+  /-- The segment's starting index in the source-prime bitmap. -/
   start : Nat
+  /-- The trial-division cutoff used to certify the segment primes. -/
   cutoff : Nat
+  /-- The number of packed prime offsets in the segment. -/
   count : Nat
+  /-- The packed offsets of the certified primes in the segment. -/
   code : Nat
 
+/-- Decode the bitmap of prime offsets relative to the segment start. -/
 def segmentBits (s : Segment) := marks (unpack s.count s.code)
 
+/-- Check the size bounds and primality certificate for each source prime in a segment. -/
 def segmentOK (s : Segment) : Bool :=
   let ps := entries (3 + 2 * s.start) (unpack s.count s.code)
   ps.all (fun p => decide (1 < p ∧ p < (s.cutoff + 1) ^ 2)) &&
     decide (Nat.Coprime ps.prod s.cutoff.factorial)
 
+/-- Shift and combine the segment bitmaps into a source-prime bitmap. -/
 def sourceBits : List Segment → Nat
   | [] => 0
   | s::ss => (segmentBits s <<< s.start) ||| sourceBits ss

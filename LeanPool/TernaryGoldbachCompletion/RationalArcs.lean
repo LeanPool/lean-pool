@@ -20,14 +20,18 @@ Part of the certified ternary Goldbach development. -/
 open Real MeasureTheory TernaryGoldbach
 namespace GoldbachEnergy
 
+/-- The upper cutoff for denominators appearing on the major arcs. -/
 noncomputable def modulusCutoff (N : ℝ) := 1.1 * (Real.log N) ^ 2
+/-- The parameter controlling the quality of the rational approximation. -/
 noncomputable def approximationOrder (N : ℝ) := 4900 * (Real.log N) ^ 4
+/-- The half-width of a major arc of denominator `q` at scale `N`. -/
 noncomputable def radius (N : ℝ) (q : ℕ) := 2 * Real.log N / (q.totient * N)
 
 /-- All translates are included so the major arcs wrap across the period endpoint. -/
 noncomputable def centralArcs (N : ℝ) : Set ℝ :=
   ⋃ r : {r : ℚ // (r.den : ℝ) ≤ modulusCutoff N},
     Set.Icc ((r.val : ℝ) - radius N r.val.den) ((r.val : ℝ) + radius N r.val.den)
+/-- The complement of the major arcs inside one period. -/
 noncomputable def minorArcs (N : ℝ) := Set.Ioc (0 : ℝ) 1 \ centralArcs N
 
 theorem measurable_minorArcs (N : ℝ) : MeasurableSet (minorArcs N) :=

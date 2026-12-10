@@ -20,6 +20,7 @@ open Real Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The one-cell tiling whose tail anchors increase with the twist norm. -/
 def tailTiling (z : ℂ) : ZeroTiling :=
   ⟨1, 2, 7, 7, 8 + ‖z‖, 8 + ‖z‖, by decide, by norm_num, by norm_num,
     by refine ⟨by norm_num, by norm_num,?_⟩; linarith [norm_nonneg z],

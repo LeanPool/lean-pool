@@ -20,8 +20,10 @@ open Real Set Finset MeasureTheory
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The reduced residues in the canonical range from zero to `q - 1`. -/
 def arcNumerators (q : ℕ) := (range q).filter (fun b => q.Coprime b)
 
+/-- The major-arc component centered at `b / q`. -/
 def arcAtom (N : ℝ) (q b : ℕ) : Set ℝ :=
   if q = 1 then Icc (0 : ℝ) (radius N 1) ∪ Icc (1 - radius N 1) 1
   else Icc ((b : ℝ) / q - radius N q) ((b : ℝ) / q + radius N q)

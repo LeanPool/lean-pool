@@ -17,7 +17,7 @@ Part of the certified ternary Goldbach development. -/
 
 namespace SmallGoldbach.Power10
 open PrimeCoverage SmallGoldbach
-def rows480 : List Row := [⟨262144, 78, packedHex% "\
+private def rows480 : List Row := [⟨262144, 78, packedHex% "\
     36402f202df02d402d302c802a0029b02890280027d027a026a0265025b0253025002490\
     2460237022b022902190216020b020801fc01fb01e401e301d801d501d101ce01c201bd0\
     1b001a1019e017e01660163015c015701360135012a01290120011d0118010800ff00fc0\
@@ -132,7 +132,7 @@ def rows480 : List Row := [⟨262144, 78, packedHex% "\
 theorem part480 : Covered 251658246 255852550 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows480
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows488 : List Row := [⟨262144, 79, packedHex% "\
+private def rows488 : List Row := [⟨262144, 79, packedHex% "\
     3b202e702ae02ab02aa02990278026902360224021802140205020001d801cf01ca01c70\
     1c401bd01b101ac01a0019a01960188017c017901720170016f016901660154014501420\
     13701340131012a0122011b011301070104010000fb00f500f200ee00e800e200dd00cb0\
@@ -247,7 +247,7 @@ def rows488 : List Row := [⟨262144, 79, packedHex% "\
 theorem part488 : Covered 255852550 260046854 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows488
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows496 : List Row := [⟨262144, 80, packedHex% "\
+private def rows496 : List Row := [⟨262144, 80, packedHex% "\
     342032002e802e402d302c402bd02b102ae02ac02a9029c028a027c026f026a0266024f0\
     24e0240023a0236022a0221021c020d0207020601f401f201da01d401c101bb01ac01aa0\
     19b0194018e016e015801520140013a01320128011600f600ef00e900e000db00da00d20\
@@ -360,7 +360,7 @@ def rows496 : List Row := [⟨262144, 80, packedHex% "\
 theorem part496 : Covered 260046854 264241158 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows496
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows504 : List Row := [⟨262144, 87, packedHex% "\
+private def rows504 : List Row := [⟨262144, 87, packedHex% "\
     3820376033a032d031f031c0318030902e302d602c702a7028b0289028602770270026e0\
     26d026a025e0255024602370229021f02160205020101c901ba01b901b701b401a1019c0\
     18d0189017b0178016c0160015701510150014e014701380135012d01210120010501020\
@@ -474,7 +474,7 @@ def rows504 : List Row := [⟨262144, 87, packedHex% "\
 theorem part504 : Covered 264241158 268435462 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows504
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows512 : List Row := [⟨262144, 74, packedHex% "\
+private def rows512 : List Row := [⟨262144, 74, packedHex% "\
     3ad02f502d502b402ae02a4029e0299028c027b0266025402500235022a0226021e02090\
     20001f901f101ee01cd01b501b201af01ae01a5019c0199019601870176016f016c015a0\
     14f01400131012b0127011f011e010a010000fa00f400e800e600e500d900d700d100c80\
@@ -587,7 +587,7 @@ def rows512 : List Row := [⟨262144, 74, packedHex% "\
 theorem part512 : Covered 268435462 272629766 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows512
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows520 : List Row := [⟨262144, 77, packedHex% "\
+private def rows520 : List Row := [⟨262144, 77, packedHex% "\
     387036602f302e202bb02a602a3029d0297029402820273026c025a0251024b0239022d0\
     228021b0216020c01fd01ef01ec01e501df01cb01c201b801b601b001a301a10195018b0\
     188017a0179017701670162015b0149014001340131011f011c01160110010e010100f90\
@@ -703,7 +703,7 @@ def rows520 : List Row := [⟨262144, 77, packedHex% "\
 theorem part520 : Covered 272629766 276824070 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows520
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows528 : List Row := [⟨262144, 81, packedHex% "\
+private def rows528 : List Row := [⟨262144, 81, packedHex% "\
     45703550349031c0313030a02fe02eb02e902bf02b9028f028802860262024f023d02320\
     21001fc01f901ed01ec01e001db01d801d701d401cc01bd01ba01b1019c018d018c01860\
     175016b0168015a01590156015101360133012f01290123011d011b011a00e800dc00d50\
@@ -818,7 +818,7 @@ def rows528 : List Row := [⟨262144, 81, packedHex% "\
 theorem part528 : Covered 276824070 281018374 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows528
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows536 : List Row := [⟨262144, 80, packedHex% "\
+private def rows536 : List Row := [⟨262144, 80, packedHex% "\
     470041e03a30314030b02e302ce02bf02a802a402890280026f02680254024e023802300\
     21d020e020901ff01f901f401f301ea01d201c001be01a801a0019f01940193018101700\
     1630157015501460145013f01370136012b01270121010f010d010a010700f800f500ef0\
@@ -933,7 +933,7 @@ def rows536 : List Row := [⟨262144, 80, packedHex% "\
 theorem part536 : Covered 281018374 285212678 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows536
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows544 : List Row := [⟨262144, 74, packedHex% "\
+private def rows544 : List Row := [⟨262144, 74, packedHex% "\
     3b0031d029602840281027f027902730261026002570252024b0245023602280224021f0\
     216020a020701ec01e901dd01d701d001c401b501aa018f018801850182017a017601740\
     173016b0162015801560153014d014601380125011f011c0105010200f800e900e400cc0\
@@ -1049,7 +1049,7 @@ def rows544 : List Row := [⟨262144, 74, packedHex% "\
 theorem part544 : Covered 285212678 289406982 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows544
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows552 : List Row := [⟨262144, 80, packedHex% "\
+private def rows552 : List Row := [⟨262144, 80, packedHex% "\
     390035802ee02d902cd02c102ad02ac02aa02a9029b02980294028502770268026702620\
     26102580253024d02430241023a022c021301ff01f901f801f301e601e401dd01d501ce0\
     1cc01bf01ae0190018d0180017401710153014b014a014101360133012d0129012701140\
@@ -1165,7 +1165,7 @@ def rows552 : List Row := [⟨262144, 80, packedHex% "\
 theorem part552 : Covered 289406982 293601286 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows552
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows560 : List Row := [⟨262144, 76, packedHex% "\
+private def rows560 : List Row := [⟨262144, 76, packedHex% "\
     37f034f0337030402de02dd02b402ad02a7029302890274026902600247023c023002110\
     20c020601f701f301f101ee01e701d901d501c601bd01ba01a601a20194018d017e017b0\
     16d016a0158013d012a0127012501100109010700f700f400e900e600d600cd00b800af0\
@@ -1280,7 +1280,7 @@ def rows560 : List Row := [⟨262144, 76, packedHex% "\
 theorem part560 : Covered 293601286 297795590 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows560
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows568 : List Row := [⟨262144, 79, packedHex% "\
+private def rows568 : List Row := [⟨262144, 79, packedHex% "\
     39b0359032c02ff02f902e702dc02cd02c602c3029602910281027b02670251023d022e0\
     22d021c021501f701f501e601e301d601ce01bf01b601b301ac01a701a0019d019701920\
     174016a015f015e0156014f01460141013e01290125011d0116011100f300e600e100da0\
@@ -1396,7 +1396,7 @@ def rows568 : List Row := [⟨262144, 79, packedHex% "\
 theorem part568 : Covered 297795590 301989894 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows568
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows576 : List Row := [⟨262144, 76, packedHex% "\
+private def rows576 : List Row := [⟨262144, 76, packedHex% "\
     32b02b3028902860283027a0276027402590253024a022c02040202020101f501ea01e00\
     1d701d401bd01b601b401b101ae01ad01960193018f0181017d0172016c0168015c01540\
     14b0144013e01390132012c0126011d0117010901080105010300ea00e700e400d500c30\
@@ -1511,7 +1511,7 @@ def rows576 : List Row := [⟨262144, 76, packedHex% "\
 theorem part576 : Covered 301989894 306184198 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows576
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows584 : List Row := [⟨262144, 75, packedHex% "\
+private def rows584 : List Row := [⟨262144, 75, packedHex% "\
     34c033103280313030402c202bf02b402b002a1027202630260025902540251025002360\
     22f0223021e021a0211020b020001f701f301e101de01d801d301c901c401ba01b501b40\
     1ac01a801a5016a016601520151013d013c012b012a01280121011c0119010000fe00f80\
@@ -1625,7 +1625,7 @@ def rows584 : List Row := [⟨262144, 75, packedHex% "\
 theorem part584 : Covered 306184198 310378502 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows584
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows592 : List Row := [⟨262144, 76, packedHex% "\
+private def rows592 : List Row := [⟨262144, 76, packedHex% "\
     38102fc02db02d502cd02c702c002b802b702a3029602940290027f027602700261025e0\
     24602430240023c0231022d021c021b021201fd01ee01ec01e601e501e001dd01da01d60\
     1d301c401bc01b501b301b201920191018f018c017d0162015b0159014001370128011d0\
@@ -1739,7 +1739,7 @@ def rows592 : List Row := [⟨262144, 76, packedHex% "\
 theorem part592 : Covered 310378502 314572806 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows592
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows600 : List Row := [⟨262144, 74, packedHex% "\
+private def rows600 : List Row := [⟨262144, 74, packedHex% "\
     337030c030402f802b902b602b2028c02830262024d0246023e023a0237022f022502160\
     21401f201de01d401ce01b301a1019901980195019001800177016c01650159015601540\
     14d014a0144013f012c012a01210120011b0111010200ff00f700f400e800e100ca00c10\
@@ -1854,7 +1854,7 @@ def rows600 : List Row := [⟨262144, 74, packedHex% "\
 theorem part600 : Covered 314572806 318767110 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows600
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows608 : List Row := [⟨262144, 80, packedHex% "\
+private def rows608 : List Row := [⟨262144, 80, packedHex% "\
     40103da03aa0391037703710362034a0340033203190311030402fb02f302d2029e02950\
     292028d027b0277026f02630260025102380232022c0221021e021d0212020b020602050\
     1ed01ea01d601cd01c901c701c301b401960190018d01870182017801730151014b01450\
@@ -1969,7 +1969,7 @@ def rows608 : List Row := [⟨262144, 80, packedHex% "\
 theorem part608 : Covered 318767110 322961414 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows608
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows616 : List Row := [⟨262144, 77, packedHex% "\
+private def rows616 : List Row := [⟨262144, 77, packedHex% "\
     2de02c902ab02990294028a02840275026d026c026102510245024002390230022402220\
     215020c01fe01f801ef01eb01e501cd01c1019e019b019801950186017a0177017001590\
     150014901320131012f0128012001130107010400f300f000e700e400e000dd00cc00ba0\
@@ -2085,7 +2085,7 @@ def rows616 : List Row := [⟨262144, 77, packedHex% "\
 theorem part616 : Covered 322961414 327155718 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows616
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows624 : List Row := [⟨262144, 79, packedHex% "\
+private def rows624 : List Row := [⟨262144, 79, packedHex% "\
     3cd03a903a0039903400330031f030d02fe02f202eb02e302e002b902aa02a702a402a10\
     297027c027a0270026b0259024c022c021f0210020a01fc01f601e901e301dd01cb01bf0\
     1bc01b10187017d017a015f015d0153015001470142013e0133012d01290123010600fd0\
@@ -2201,7 +2201,7 @@ def rows624 : List Row := [⟨262144, 79, packedHex% "\
 theorem part624 : Covered 327155718 331350022 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows624
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows632 : List Row := [⟨262144, 81, packedHex% "\
+private def rows632 : List Row := [⟨262144, 81, packedHex% "\
     3b603a7039803920377036b034a033e030b02f902f202ed02ea02e402e102c502c302aa0\
     295028f0289028702800271025a0253024a0244023c022d0227021d021b0214020902080\
     1ff01ea01c701c601c301b401b2019c01910181017c017601720155014601450140013f0\
@@ -2317,7 +2317,7 @@ def rows632 : List Row := [⟨262144, 81, packedHex% "\
 theorem part632 : Covered 331350022 335544326 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows632
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows640 : List Row := [⟨262144, 76, packedHex% "\
+private def rows640 : List Row := [⟨262144, 76, packedHex% "\
     3b30392036e0350031402c902c002ac028d0266025b024b023f0233020a01fd01ef01e80\
     1e201e001d401d001c101a901a701a6019e0198018e0186018501800171016d016b01670\
     162013a012f012e012c0125011d01170113010b010700ff00f800f300db00d700cf00b70\
@@ -2431,7 +2431,7 @@ def rows640 : List Row := [⟨262144, 76, packedHex% "\
 theorem part640 : Covered 335544326 339738630 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows640
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows648 : List Row := [⟨262144, 76, packedHex% "\
+private def rows648 : List Row := [⟨262144, 76, packedHex% "\
     2e2029e02920276026d02640262025f025e0240023b02380232022b0229021c0214020e0\
     20801f901ed01e101dd01d801d701c801c501b601a70181017a016e0169015c015a014d0\
     13c013b012901200115010f010c00f600eb00e800e100de00dc00d000c900c600ba00b10\
@@ -2545,7 +2545,7 @@ def rows648 : List Row := [⟨262144, 76, packedHex% "\
 theorem part648 : Covered 339738630 343932934 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows648
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows656 : List Row := [⟨262144, 74, packedHex% "\
+private def rows656 : List Row := [⟨262144, 74, packedHex% "\
     388037603640343030b02ed02d102ab028f0286028402810272027102650262025c02570\
     254024e022c02290224021d02180211020601ff01f701ed01db01d901d601cf01c601c10\
     1c001b801b201ac018a0184017c01730167015a0158014b013f013a0131012a012501190\
@@ -2662,7 +2662,7 @@ def rows656 : List Row := [⟨262144, 74, packedHex% "\
 theorem part656 : Covered 343932934 348127238 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows656
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows664 : List Row := [⟨262144, 79, packedHex% "\
+private def rows664 : List Row := [⟨262144, 79, packedHex% "\
     486039c038a0365034e02fc02f702eb02e702ca02c402c302b102ae029a02910290028e0\
     2790270026f026002550246023d02310222021e021b0215020901f801eb01e801df01ca0\
     1b201ac01a701a30192018801820180017f01790171016b01650164015c0158015501520\
@@ -2778,7 +2778,7 @@ def rows664 : List Row := [⟨262144, 79, packedHex% "\
 theorem part664 : Covered 348127238 352321542 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows664
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows672 : List Row := [⟨262144, 75, packedHex% "\
+private def rows672 : List Row := [⟨262144, 75, packedHex% "\
     334029d02980286028502820262026102580249023e0235022b021c02160211020e01f90\
     1f501f001ec01ea01e701e101d501c801b701b301a501a4018f0187017b0178017701740\
     17101650156014101350133012d01270123011d01180117010b0109010300fc00f600e80\
@@ -2893,7 +2893,7 @@ def rows672 : List Row := [⟨262144, 75, packedHex% "\
 theorem part672 : Covered 352321542 356515846 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows672
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows680 : List Row := [⟨262144, 76, packedHex% "\
+private def rows680 : List Row := [⟨262144, 76, packedHex% "\
     34f034002ff02dd02d702b6029e027a026c0265025d024b02350233021701f701d501c70\
     1c601c001b701b501ae01a2019c019a01970193018e018b018801850154014c0149013a0\
     13901250122011501120110010d01090107010300fd00f400f200e000d600d000b6009e0\
@@ -3009,7 +3009,7 @@ def rows680 : List Row := [⟨262144, 76, packedHex% "\
 theorem part680 : Covered 356515846 360710150 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows680
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows688 : List Row := [⟨262144, 78, packedHex% "\
+private def rows688 : List Row := [⟨262144, 78, packedHex% "\
     51b03f203d403aa0362034a0344032f0323030f030802db02d502c102b202a3029c028a0\
     287028102790273026d026a02670258023d022b0224020601fe01fb01ec01e601d701d30\
     1d101b801b501af01a401a0019a01950192018e017a01790177016e0168015e013801370\
@@ -3124,7 +3124,7 @@ def rows688 : List Row := [⟨262144, 78, packedHex% "\
 theorem part688 : Covered 360710150 364904454 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows688
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows696 : List Row := [⟨262144, 80, packedHex% "\
+private def rows696 : List Row := [⟨262144, 80, packedHex% "\
     355033c031f031c02e802e202e002dd02d302b802b302ad02a902a302a102940289027a0\
     26b02590258024d02350234022e02260225021a02130210020e020201f501f301f001db0\
     1c501b601b1019f01890184017701720171014a0145013e011d011b01170108010000f10\
@@ -3236,7 +3236,7 @@ def rows696 : List Row := [⟨262144, 80, packedHex% "\
 theorem part696 : Covered 364904454 369098758 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows696
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows704 : List Row := [⟨262144, 76, packedHex% "\
+private def rows704 : List Row := [⟨262144, 76, packedHex% "\
     2f502e602bf02a50278026902680263025602510248023e023c023b02320227021d020e0\
     20b01fa01f101e801e101df01d901d801be01ac01a2019d019401910188017e016f016c0\
     16a016901670166013d0130012e011f011c011b01070103010100f100e900e200da00d00\
@@ -3352,7 +3352,7 @@ def rows704 : List Row := [⟨262144, 76, packedHex% "\
 theorem part704 : Covered 369098758 373293062 :=
   checked_interval (halo := 3200) certifiedSource fac_eq rows704
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def rows712 : List Row := [⟨262144, 79, packedHex% "\
+private def rows712 : List Row := [⟨262144, 79, packedHex% "\
     46104010390034703260318030902fc02f702d002c302b802b202a2029a0293028402720\
     264024e0249023a023702340231021e02160213020901f401c101b201ad01aa0195018f0\
     16d01680164015f015e015b014c0144013d013b011c0119010b010500f200ea00e000cf0\

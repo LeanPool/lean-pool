@@ -19,7 +19,9 @@ Part of the certified ternary Goldbach development. -/
 open RadixExp GoldbachEnergy
 namespace ExpLookup
 
+/-- Read the positive-argument enclosure represented by a checked sample. -/
 def Sample.positive (s : Sample) : RatBounds := asBounds ⟨s.lo, s.hi⟩
+/-- Use the sample enclosure directly or invert its endpoints according to the argument sign. -/
 def Sample.atSign (s : Sample) (x : ℚ) : RatBounds :=
   let b := s.positive
   if 0 ≤ x then b else ⟨b.hi⁻¹, b.lo⁻¹⟩

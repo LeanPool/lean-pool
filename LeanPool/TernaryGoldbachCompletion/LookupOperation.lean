@@ -21,13 +21,19 @@ open ExpLookup
 
 /-- Certificate for one exponential endpoint, shared by any number of rows. -/
 structure LookupEntry where
+  /-- The rational argument of a lookup entry. -/
   x : ℚ
+  /-- The left grid tick used to enclose the absolute value of the argument. -/
   n : Nat
+  /-- The claimed enclosure for the lookup result. -/
   bound : RatBounds
 
+/-- The default entry at zero. -/
 def LookupEntry.zero : LookupEntry := ⟨0, 0, ⟨1, 1⟩⟩
 
+/-- Test the numerical certificate for a lookup entry. -/
 def LookupEntry.test (e : LookupEntry) := valid e.x e.n && fits (enclosure e.x e.n) e.bound
+/-- The entry's enclosure contains the certified real function value. -/
 def LookupEntry.Correct (e : LookupEntry) : Prop := e.bound.Contains (Real.exp (e.x : ℝ))
 
 theorem LookupEntry.zero_correct : LookupEntry.zero.Correct := by
@@ -43,14 +49,17 @@ theorem table_correct (t : Array LookupEntry) (h : t.all LookupEntry.test = true
   · simpa [Array.getD, hj] using entry_correct t[j] ((Array.all_eq_true.mp h) j hj)
   · simpa [Array.getD, hj] using LookupEntry.zero_correct
 
+/-- An ordinary arithmetic operation or a function operation with lookup references. -/
 inductive LookupOp where
   | ordinary (op : ScalarOp)
   | exp (lo hi : Nat)
   | log (lo hi : Nat)
 
+/-- Read the underlying arithmetic code of a lookup operation. -/
 def LookupOp.code : LookupOp → OpCode
   | .ordinary op => op.code | .exp .. => .exp | .log .. => .log
 
+/-- Check the enclosure claimed for an operation using its operand and lookup bounds. -/
 def LookupOp.test (op : LookupOp) (table : Nat → LookupEntry) (inputs : Nat → RatBounds)
     (s a b : RatBounds) : Bool :=
   match op with

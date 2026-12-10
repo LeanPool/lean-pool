@@ -19,7 +19,9 @@ Part of the certified ternary Goldbach development. -/
 open Real
 namespace GoldbachEnergy
 
+/-- A rational lower bound for pi with denominator `10 ^ 20`. -/
 def piLower : ℚ := 314159265358979323846 / 10 ^ 20
+/-- A rational upper bound for pi with denominator `10 ^ 20`. -/
 def piUpper : ℚ := 314159265358979323847 / 10 ^ 20
 
 theorem pi_endpoint_bounds : (piLower : ℝ) ≤ π ∧ π ≤ (piUpper : ℝ) := by
@@ -27,6 +29,7 @@ theorem pi_endpoint_bounds : (piLower : ℝ) ≤ π ∧ π ≤ (piUpper : ℝ) :
       show (piUpper : ℝ) = 3.14159265358979323847 by norm_num [piUpper]]
   exact ⟨Real.pi_gt_d20.le, Real.pi_lt_d20.le⟩
 
+/-- Rational Taylor bounds for arctangent at a small argument. -/
 def smallAtan (t : ℚ) : RatBounds :=
   let l := t - t ^ 3 / 3 + t ^ 5 / 5 - t ^ 7 / 7 + t ^ 9 / 9 - t ^ 11 / 11
   ⟨l, l + t ^ 13 / 13⟩
@@ -35,6 +38,7 @@ theorem smallAtan_sound (t : ℚ) (ht : 0 ≤ t) : (smallAtan t).Contains (Real.
   simpa [smallAtan, atanLower, RatBounds.Contains] using
     (arctan_enclosure (by exact_mod_cast ht : 0 ≤ (t : ℝ)))
 
+/-- Enclose pi divided by `d` minus a value in the interval `s`. -/
 def piPartMinus (d : ℚ) (s : RatBounds) : RatBounds := ⟨piLower / d - s.hi, piUpper / d - s.lo⟩
 
 theorem piPartMinus_sound (d : ℚ) (hd : 0 < d) {s : RatBounds} {x : ℝ} (h : s.Contains x) :
@@ -44,6 +48,7 @@ theorem piPartMinus_sound (d : ℚ) (hd : 0 < d) {s : RatBounds} {x : ℝ} (h : 
     (sub_le_sub (div_le_div_of_nonneg_right pi_endpoint_bounds.1 hd') h.2)
     (sub_le_sub (div_le_div_of_nonneg_right pi_endpoint_bounds.2 hd') h.1)
 
+/-- Rational arctangent bounds on the unit interval. -/
 def atanUnit (t : ℚ) : RatBounds :=
   if t ≤ 1 / 2 then smallAtan t else piPartMinus 4 (smallAtan ((1 - t) / (1 + t)))
 
@@ -56,6 +61,7 @@ theorem atanUnit_sound (t : ℚ) (h0 : 0 ≤ t) (h1 : t ≤ 1) : (atanUnit t).Co
       (smallAtan_sound ((1 - t) / (1 + t)) (div_nonneg (sub_nonneg.mpr h1) (by positivity)))
     simpa using h
 
+/-- Rational bounds for a nonnegative arctangent using reciprocal reduction above one. -/
 def atanPos (t : ℚ) := if t ≤ 1 then atanUnit t else piPartMinus 2 (atanUnit t⁻¹)
 
 theorem atanPos_sound (t : ℚ) (ht : 0 ≤ t) : (atanPos t).Contains (Real.arctan t) := by

@@ -18,6 +18,7 @@ Part of the certified ternary Goldbach development. -/
 namespace SmallGoldbach
 open PrimeCoverage
 
+/-- Binary Goldbach coverage for the even integers in the half-open interval. -/
 def Covered (lo hi : Nat) : Prop :=
   ∀ n, lo ≤ n → n < hi → n % 2 = 0 → BinaryGoldbach n
 

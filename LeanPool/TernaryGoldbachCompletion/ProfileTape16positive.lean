@@ -17,6 +17,7 @@ Part of the certified ternary Goldbach development. -/
 
 open ScaledGrid
 namespace ProfileTape16positive
+/-- The conditional certificate instruction template starting at step 0. -/
 def tapeP0 : Array Step := #[⟨.literal 0, 0, 0⟩,
 ⟨.literal 18268770466636286477546060408953537745699156787200000000000000000000, 0, 0⟩,
 ⟨.pi, 0, 0⟩,
@@ -113,6 +114,7 @@ def tapeP0 : Array Step := #[⟨.literal 0, 0, 0⟩,
 ⟨.add, 58, 92⟩,
 ⟨.mul, 64, 64⟩,
 ⟨.mul, 4, 94⟩]
+/-- The conditional certificate instruction template starting at step 96. -/
 def tapeP96 : Array Step := #[⟨.mul, 66, 18⟩,
 ⟨.mul, 77, 96⟩,
 ⟨.min, 95, 97⟩,
@@ -209,6 +211,7 @@ def tapeP96 : Array Step := #[⟨.mul, 66, 18⟩,
 ⟨.mul, 96, 96⟩,
 ⟨.mul, 169, 189⟩,
 ⟨.min, 188, 190⟩]
+/-- The conditional certificate instruction template starting at step 192. -/
 def tapeP192 : Array Step := #[⟨.mul, 99, 99⟩,
 ⟨.mul, 4, 192⟩,
 ⟨.mul, 101, 101⟩,
@@ -305,6 +308,7 @@ def tapeP192 : Array Step := #[⟨.mul, 99, 99⟩,
 ⟨.mul, 254, 28⟩,
 ⟨.mul, 4, 285⟩,
 ⟨.mul, 256, 31⟩]
+/-- The conditional certificate instruction template starting at step 288. -/
 def tapeP288 : Array Step := #[⟨.mul, 257, 32⟩,
 ⟨.add, 287, 288⟩,
 ⟨.mul, 289, 8⟩,
@@ -401,6 +405,7 @@ def tapeP288 : Array Step := #[⟨.mul, 257, 32⟩,
 ⟨.add, 379, 380⟩,
 ⟨.mul, 381, 8⟩,
 ⟨.inv, 382, 0⟩]
+/-- The conditional certificate instruction template starting at step 384. -/
 def tapeP384 : Array Step := #[⟨.mul, 2, 383⟩,
 ⟨.sqrt, 384, 0⟩,
 ⟨.mul, 355, 40⟩,
@@ -497,6 +502,7 @@ def tapeP384 : Array Step := #[⟨.mul, 2, 383⟩,
 ⟨.mul, 2, 476⟩,
 ⟨.sqrt, 477, 0⟩,
 ⟨.mul, 232, 232⟩]
+/-- The conditional certificate instruction template starting at step 480. -/
 def tapeP480 : Array Step := #[⟨.mul, 478, 479⟩,
 ⟨.min, 471, 480⟩,
 ⟨.neg, 481, 0⟩,
@@ -593,6 +599,7 @@ def tapeP480 : Array Step := #[⟨.mul, 478, 479⟩,
 ⟨.mul, 566, 572⟩,
 ⟨.mul, 573, 536⟩,
 ⟨.log, 574, 0⟩]
+/-- The conditional certificate instruction template starting at step 576. -/
 def tapeP576 : Array Step := #[⟨.mul, 361, 544⟩,
 ⟨.inv, 564, 0⟩,
 ⟨.mul, 576, 577⟩,
@@ -674,6 +681,7 @@ def tapeP576 : Array Step := #[⟨.mul, 361, 544⟩,
 ⟨.add, 652, 653⟩,
 ⟨.mul, 644, 624⟩,
 ⟨.add, 654, 655⟩]
+/-- The indexed instruction template shared by certificates of this profile shape. -/
 def tape : Table Step := (.branch 288 (.branch 96 (.leaf tapeP0) (.branch 96 (.leaf tapeP96)
   (.leaf tapeP192))) (.branch 192 (.branch 96 (.leaf tapeP288) (.leaf tapeP384)) (.branch 96
   (.leaf tapeP480) (.leaf tapeP576))))

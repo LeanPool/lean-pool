@@ -21,10 +21,11 @@ open Real Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- A rational upper bound for the Jensen numerator's argument on a modulus-height rectangle. -/
 def boxBP (Q : ℕ) (Y : ℚ) : ℚ :=
   1400 * Q ^ 9 * (Q + 1) * (Y + 22) * (5 / 4 * (Y + 11)) ^ 10 / (355 / 1000)
 
-theorem bp_box_upper {q Q : ℕ} [NeZero q] (hq : q ≤ Q) {y : ℝ} {Y : ℚ}
+theorem bp_box_upper {q Q : ℕ} (hq : q ≤ Q) {y : ℝ} {Y : ℚ}
     (hy : |y| ≤ (Y : ℝ)) :
     BP q y / 0.355 ≤ (boxBP Q Y : ℝ) := by
   unfold BP boxBP
@@ -44,6 +45,7 @@ theorem small_bp {q : ℕ} [NeZero q] (hq : q ≤ 2200) {y : ℝ} (hy : |y| ≤ 
   have hq0 : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
   exact (Real.log_le_log (by unfold BP; positivity) h).trans (by simpa using hc)
 
+/-- The one-cell central tiling with fixed tail parameters for the small-twist estimate. -/
 def oneCell : ZeroTiling :=
   ⟨1, 2, 7, 7, 8, 8, by decide, by norm_num, by norm_num, by norm_num, by norm_num⟩
 

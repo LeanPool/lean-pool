@@ -49,7 +49,7 @@ theorem character_count {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
     (hp : χ.IsPrimitive) (hχ : χ ≠ 1) (T : ℝ) : JensenCount q (zerosRect χ T) (multRect χ T) :=
   fun S hS v _ hr hr10 hball => sum_multRect_le hp hχ S hS v hr hr10 hball
 
-theorem critical_window_of_count {q : ℕ} [NeZero q] {Z : Finset ℂ} {ord : ℂ → ℕ}
+theorem critical_window_of_count {q : ℕ} {Z : Finset ℂ} {ord : ℂ → ℕ}
     (cnt : JensenCount q Z ord) (S : Finset ℂ) (hS : S ⊆ Z)
     (v : ℝ) {w : ℝ} (hw : 0 ≤ w) (hw9 : w ≤ 9)
     (hline : ∀ s ∈ S, s.re = 1 / 2 ∧ |s.im - v| ≤ w)

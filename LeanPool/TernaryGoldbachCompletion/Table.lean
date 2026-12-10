@@ -24,6 +24,7 @@ def marks : List Nat → Nat
   | [] => 0
   | i :: tail => (1 <<< i) ||| marks tail
 
+/-- Convert offsets to integers in the parity class of the first entry. -/
 def entries (first : Nat) (offsets : List Nat) : List Nat :=
   offsets.map fun i => first + 2 * i
 

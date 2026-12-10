@@ -19,6 +19,7 @@ open Real Set Finset MeasureTheory
 noncomputable section
 namespace GoldbachEnergy
 
+/-- Construct the rational center with a positive denominator and coprime numerator. -/
 def reducedCentre (q b : ℕ) (hq : 0 < q) (hb : q.Coprime b) : ℚ :=
   ⟨(b : ℤ), q, hq.ne', by simpa using hb.symm⟩
 

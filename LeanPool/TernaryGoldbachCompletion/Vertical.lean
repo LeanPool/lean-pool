@@ -19,6 +19,7 @@ Part of the certified ternary Goldbach development. -/
 
 namespace GrhGoldbach.LocalAssembly
 open Real
+/-- The explicit contour bound for the two vertical sides of the shifted line. -/
 noncomputable def verticalFactor (a b δ : ℝ) : ℝ :=
   (2 / log 2 + 4.8) * 82.6 * exp (δ ^ 2 / 8) *
     (exp (-(a / 2)) + exp (-(b / 2))) * (√(2 * π) / δ)

@@ -19,6 +19,7 @@ open Real Set Finset
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The major-arc window around the rational center `r` at scale `N`. -/
 def window (N : ℝ) (r : ℚ) : Set ℝ :=
   Icc ((r : ℝ) - radius N r.den) ((r : ℝ) + radius N r.den)
 

@@ -17,16 +17,25 @@ Part of the certified ternary Goldbach development. -/
 @[expose] public section
 
 namespace GoldbachEnergy.Profile
+/-- A profile interval together with the zero-tiling parameters used to bound it. -/
 structure Piece where
+  /-- The lower endpoint as an integer tick. -/
   low : ℕ
+  /-- The upper endpoint as an integer tick. -/
   high : ℕ
+  /-- The height of the central portion of the zero tiling. -/
   radius : ℕ
+  /-- The width of the tail windows in the zero tiling. -/
   width : ℕ
+  /-- The number of central cells in each half of the tiling. -/
   cells : ℕ
   deriving Inhabited, DecidableEq
 
+/-- Convert a profile grid tick to a real endpoint. -/
 noncomputable def point (tick : ℕ) : ℝ := tick / 4294967296
 
+/-- Check that the profile pieces cover successive intervals with admissible tiling parameters.
+-/
 def chain (last : ℕ) (initial : ℕ) : List Piece → Bool
   | [] => decide (initial = last)
   | p::ps => decide (initial = p.low ∧ p.low < p.high ∧ 0 < p.radius ∧ p.radius ≤ 9 ∧

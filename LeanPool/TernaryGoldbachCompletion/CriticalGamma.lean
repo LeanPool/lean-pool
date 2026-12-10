@@ -21,6 +21,7 @@ open scoped ComplexConjugate
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The point on the critical line at height `t`. -/
 def critical (t : ℝ) : ℂ := 1 / 2 + (t : ℂ) * I
 
 /-- Exact squared modulus of Γ at the ordinates supplied by Dirichlet GRH. -/

@@ -16,6 +16,7 @@ Part of the certified ternary Goldbach development. -/
 @[expose] public section
 
 namespace GoldbachEnergy.Profile
+/-- Batch 0 of the consecutive twist intervals in the analytic profile. -/
 def pieces0 : List Piece := [
   ⟨0, 5072425032, 2, 5, 1⟩,
   ⟨5072425032, 16135465114, 2, 5, 1⟩,
@@ -74,6 +75,7 @@ def pieces0 : List Piece := [
   ⟨762376619460303, 926477153812830, 4, 7, 1⟩,
   ⟨926477153812830, 1125899906842624, 4, 7, 1⟩]
 theorem chained0 : chain 1125899906842624 0 pieces0 = true := by decide +kernel
+/-- Batch 1 of the consecutive twist intervals in the analytic profile. -/
 def pieces1 : List Piece := [
   ⟨0, 214508281, 2, 5, 2⟩,
   ⟨214508281, 439729987, 2, 5, 2⟩,
@@ -178,6 +180,7 @@ def pieces1 : List Piece := [
   ⟨926477153812830, 1021332748363888, 4, 7, 1⟩,
   ⟨1021332748363888, 1125899906842624, 4, 7, 1⟩]
 theorem chained1 : chain 1125899906842624 0 pieces1 = true := by decide +kernel
+/-- Batch 2 of the consecutive twist intervals in the analytic profile. -/
 def pieces2 : List Piece := [
   ⟨0, 16135465114, 2, 5, 1⟩,
   ⟨16135465114, 92889141385, 2, 5, 1⟩,
@@ -194,6 +197,7 @@ def pieces2 : List Piece := [
   ⟨236687793974573, 516224934614696, 2, 5, 1⟩,
   ⟨516224934614696, 1125899906842624, 2, 5, 1⟩]
 theorem chained2 : chain 1125899906842624 0 pieces2 = true := by decide +kernel
+/-- Batch 3 of the consecutive twist intervals in the analytic profile. -/
 def pieces3 : List Piece := [
   ⟨0, 105947395, 2, 5, 2⟩,
   ⟨105947395, 214508281, 4, 7, 8⟩,

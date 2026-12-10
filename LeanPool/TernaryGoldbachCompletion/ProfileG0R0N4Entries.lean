@@ -267,6 +267,7 @@ private def samples : Array Sample := #[
       58244606945307312589056180034242327175541138461936217906613419230169001990148931623\
       450988944905149871"⟩]
 private theorem bankOk : samples.all Sample.check = true := by decide +kernel
+/-- The exponential sample-bank indices starting at local index 0. -/
 def bankIdsP0 : Array Nat := #[20,
 21,
 18,
@@ -325,6 +326,7 @@ def bankIdsP0 : Array Nat := #[20,
 34,
 43,
 42]
+/-- Map local exponential entries to the corresponding samples in the shared radix bank. -/
 def bankIds : Table Nat := (.leaf bankIdsP0)
 private def echeck := expTest (sampleAt samples) bankIds.fetch etab.fetch
 private def acheck := atanTest atab.fetch

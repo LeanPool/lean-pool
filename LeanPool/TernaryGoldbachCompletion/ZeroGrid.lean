@@ -70,9 +70,11 @@ theorem step_cover (m j : ℕ) (hj : j < m) (w : ℕ → ℝ) (hw : w m = 0)
   · apply sum_le_sum_of_subset_of_nonneg (fun k hk => mem_range.mpr (mem_Ico.mp hk).2)
     intro k _ _; split <;> simp
 
+/-- The weight of a central zero cell, with zero outside the selected mesh. -/
 def clippedWeight (m : ℕ) (z : ℂ) (h : ℝ) (i : ℕ) : ℝ :=
   if i < m then cellWeight z (i * h) ((i + 1 : ℕ) * h) else 0
 
+/-- The nonnegative drop in weight between consecutive cells. -/
 def gridIncrement (m : ℕ) (z : ℂ) (h : ℝ) (i : ℕ) :=
   max (clippedWeight m z h i - clippedWeight m z h (i + 1)) 0
 

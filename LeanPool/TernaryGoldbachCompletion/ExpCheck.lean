@@ -19,15 +19,21 @@ Part of the certified ternary Goldbach development. -/
 open Real
 namespace GoldbachEnergy
 
+/-- A rational exponential certificate with a seed enclosure and repeated-squaring steps. -/
 structure ExpCert where
+  /-- The initial enclosure at the reduced exponential argument. -/
   seed : RatBounds
+  /-- The successive interval enclosures for repeated squaring. -/
   steps : List RatBounds
 
+/-- Reduce the absolute argument by the power of two determined by the certificate length. -/
 def ExpCert.input (e : ExpCert) (x : ℚ) := |x|/(2:ℚ) ^ e.steps.length
+/-- Read the final exponential enclosure, inverting it for a negative argument. -/
 def ExpCert.output (e : ExpCert) (x : ℚ) : RatBounds :=
   let t := finalBounds e.seed e.steps
   if 0 ≤ x then t else ⟨t.hi⁻¹, t.lo⁻¹⟩
 
+/-- Verify the seed and every squaring step of a rational exponential enclosure. -/
 def ExpCert.check (e : ExpCert) (x : ℚ) : Bool :=
   let s := e.input x
   let n := 18

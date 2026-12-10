@@ -20,6 +20,7 @@ Part of the certified ternary Goldbach development. -/
 open Real GoldbachEnergy RadixExp
 namespace ExpLookup
 
+/-- Interpret a radix interval at the arithmetic scale as a rational enclosure. -/
 def asBounds (b : Interval) : RatBounds := ⟨(b.lo:ℚ) / arithmeticScale, (b.hi:ℚ) / arithmeticScale⟩
 
 theorem asBounds_iff (b : Interval) (x : ℝ) : (asBounds b).Contains x ↔ b.Holds arithmeticScale x
@@ -40,13 +41,18 @@ theorem at_ticks (n : Nat) (hn : n < 16 ^ 31) :
   have h := eval_holds (S:=arithmeticScale) (by decide) 31 seed _ seed_sound n hn
   simpa [standardRows, div_eq_mul_inv] using h
 
+/-- Enclose the exponential between the values at ticks `n` and `n + 1`. -/
 def positiveBounds (n : Nat) : RatBounds :=
   ⟨(asBounds (eval arithmeticScale rows n)).lo, (asBounds (eval arithmeticScale rows (n + 1))).hi⟩
 
+/-- Check that the absolute argument lies between the selected ticks and the lower bound is
+positive. -/
 def valid (x : ℚ) (n : Nat) := decide (n + 1 < 16 ^ 31 ∧ (n:ℚ) / ticks ≤ |x| ∧ |x| ≤ ((n + 1 :
   Nat):ℚ) / ticks ∧
     0 < (eval arithmeticScale rows n).lo)
 
+/-- Read the tick enclosure for an argument, taking the reciprocal interval for a negative
+input. -/
 def enclosure (x : ℚ) (n : Nat) : RatBounds :=
   let b := positiveBounds n
   if 0 ≤ x then b else ⟨b.hi⁻¹, b.lo⁻¹⟩

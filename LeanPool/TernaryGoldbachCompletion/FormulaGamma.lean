@@ -18,6 +18,7 @@ Part of the certified ternary Goldbach development. -/
 open Real Finset TernaryGoldbach.Explicit
 namespace GoldbachEnergy.MathExpr
 
+/-- Build the expression for a finite sum indexed from zero. -/
 def sumExpr (f : ℕ → MathExpr) : ℕ → MathExpr
   | 0 => C 0
   | n + 1 => plus (sumExpr f n) (f n)
@@ -32,6 +33,7 @@ theorem real_diskInv (v : ℕ → ℝ) (w : MathExpr) : (diskInvExpr w).real v =
   simp [diskInvExpr, log', sqrt', divide, times, plus, C, real_power, real, OpCode.value, invDisk,
     div_eq_mul_inv]
 
+/-- Encode a central-cell term, returning zero beyond the mesh. -/
 def clippedExpr (m i : ℕ) (st θ d : MathExpr) := if i < m then cellExpr st θ d i else C 0
 
 theorem clippedExpr_real (v : ℕ → ℝ) (m i : ℕ) (st θ d : MathExpr) :
@@ -40,6 +42,7 @@ theorem clippedExpr_real (v : ℕ → ℝ) (m i : ℕ) (st θ d : MathExpr) :
   · exact cellExpr_real _ _ _ _ (by assumption)
   · rename_i h; simp [meshAt, h, C, real]
 
+/-- Encode the sum of the signed central zero-cell terms. -/
 def coeffExpr (m : ℕ) (st θ₀ θ₁ d₀ d₁ : MathExpr) :=
   sumExpr (fun j => times
     (maximum (minus (clippedExpr m j st θ₁ d₁) (clippedExpr m (j + 1) st θ₀ d₀)) (C 0))
@@ -54,6 +57,7 @@ theorem coeff_real (v : ℕ → ℝ) (m : ℕ) (st θ₀ θ₁ d₀ d₁ : MathE
   simp [times, maximum, minus, plus, C, real, OpCode.value, real_diskInv, clippedExpr_real,
     sub_eq_add_neg]
 
+/-- Encode the logarithmic numerator of the Jensen bound at the specified modulus and height. -/
 def jExpr (Q Y : MathExpr) :=
   log' (divide (times (times (times (times (C 1400) (power Q 9)) (plus Q (C 1))) (plus Y (C 22)))
     (power (times (C (5 / 4)) (plus Y (C 11))) 10)) (C (355 / 1000)))
@@ -64,6 +68,7 @@ theorem jExpr_real (v : ℕ → ℝ) (q y : MathExpr) (Q : ℕ) (hq : q.real v =
   simp [jExpr, log', divide, times, plus, C, real_power, real, OpCode.value, hq, div_eq_mul_inv]
   norm_num
 
+/-- Encode a geometric-series bound for one tail of the zero sum. -/
 def rayExpr (q d A W Y : MathExpr) :=
   let r := exp' (unary .neg (times d W))
   let u := unary .inv (minus (C 1) r)

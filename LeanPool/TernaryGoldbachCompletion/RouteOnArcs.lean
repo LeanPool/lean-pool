@@ -24,6 +24,7 @@ def TwistedEstimate (N : ℕ) : Prop :=
     |α - r| ≤ 1 / (approximationOrder N * r.den) ∧
     ‖wave N α - principalWave N r.den (α - r)‖ ≤ 0.1795 * N / Real.log N
 
+/-- The central arc expansion with a bounded remainder required by the circle-method route. -/
 def CentralExpansion (N : ℕ) : Prop :=
   ∃ θ₁ θ₂ : ℝ, |θ₁| ≤ 1 ∧ |θ₂| ≤ 1 ∧
     (∫ x in Set.Ioc (0 : ℝ) 1 \ minorArcs N, integrand N x).re =

@@ -17,6 +17,7 @@ Part of the certified ternary Goldbach development. -/
 @[expose] public section
 
 namespace SmallGoldbach.GoldbachBand05
+/-- The product of 32495 consecutive integers starting at 1, at recursion level 10. -/
 noncomputable def v8 : Nat := packedHex% "\
     25a1962c38897659795ba66e053e4a5492d0df79a797018a359a1f83f593afd255c81e0f\
     6c44d6933fc6684f840ca799a7f75c2ec9e67ee4d1050579d3a6c6355b4cf97fad42889f\
@@ -1549,6 +1550,7 @@ noncomputable def v8 : Nat := packedHex% "\
     0000000000000000000000000"
 theorem eq8 : v8 = SmallGoldbach.rangeProduct 10 1 32495 := by
   decide +kernel
+/-- The product of 32495 consecutive integers starting at 32496, at recursion level 10. -/
 noncomputable def v9 : Nat := packedHex% "\
     789ab95e7673ddc775d7703aa63d6ab558b97411e98951d6087f62d9de992e658034e9e9\
     20fd596510715f8c8ceb81a249b346cd41c6d9029ec4f04b8d0d1cdec83b393505e92290\
@@ -3306,6 +3308,7 @@ noncomputable def v9 : Nat := packedHex% "\
     0000000000000000000000000000000000000000000000000000000000000000000000"
 theorem eq9 : v9 = SmallGoldbach.rangeProduct 10 32496 32495 := by
   decide +kernel
+/-- The product of 32495 consecutive integers starting at 64991, at recursion level 10. -/
 noncomputable def v10 : Nat := packedHex% "\
     1b65e9d6d603d760a3faeba5af73e9e8929edc75aaa3b4f95c7e728b64d0f3a1c53221f6\
     717c6deda345cfe64eef7e4089e6e0e9c3a7533bdadf321b6419ebf9e5a69cc4f6ca4463\
@@ -5149,6 +5152,7 @@ noncomputable def v10 : Nat := packedHex% "\
     00000000000"
 theorem eq10 : v10 = SmallGoldbach.rangeProduct 10 64991 32495 := by
   decide +kernel
+/-- The product of 32495 consecutive integers starting at 97486, at recursion level 10. -/
 noncomputable def v11 : Nat := packedHex% "\
     5dd97465976f2bd5d5d1c027f898de0d2178c1ea54c38c42cf443a5f590d272b070f7b05\
     e701cdafeedeb6e7b98c3ff2ab105e992a91f847daae3209d7e860395fd1b200ccccd4b4\
@@ -7047,6 +7051,7 @@ noncomputable def v11 : Nat := packedHex% "\
     000000000000000000000000000000000"
 theorem eq11 : v11 = SmallGoldbach.rangeProduct 10 97486 32495 := by
   decide +kernel
+/-- The product of 32495 consecutive integers starting at 129981, at recursion level 10. -/
 noncomputable def v12 : Nat := packedHex% "\
     e57ecfc3af3ce390a337de8af7f2bef895eb5df033754154899fd462866129099cf42b8f\
     aff7fb52731b7edc358e4338de0dc8aba7d23c4fb8117cc0cdbef7e0e65d22d1ff58217c\
@@ -8986,6 +8991,7 @@ noncomputable def v12 : Nat := packedHex% "\
     000000000000000000000000000000000000000000"
 theorem eq12 : v12 = SmallGoldbach.rangeProduct 10 129981 32495 := by
   decide +kernel
+/-- The product of 32495 consecutive integers starting at 162476, at recursion level 10. -/
 noncomputable def v13 : Nat := packedHex% "\
     aaec65ac8465e4eeba1826ef4374b5a3ae57a98107b030fb38e895b7f9096c3d2baa5929\
     7b095d42a1b22173638916b5bae632377c9fc0e16184865d9ccd9fe354fe49dbb7a2cb16\
@@ -10958,6 +10964,7 @@ noncomputable def v13 : Nat := packedHex% "\
     00000000000000000000000000"
 theorem eq13 : v13 = SmallGoldbach.rangeProduct 10 162476 32495 := by
   decide +kernel
+/-- The product of 32495 consecutive integers starting at 194971, at recursion level 10. -/
 noncomputable def v14 : Nat := packedHex% "\
     2977bc8194f130369959e0f7fedfd4298a263728a9fb12030924488969f518039abb7452\
     8b5244c861189475fea893a9a1ec27eac292f08fb810360283aac0b5591fa6c68c5b0068\
@@ -12957,6 +12964,7 @@ noncomputable def v14 : Nat := packedHex% "\
     000000000000000000000000000000000000000000000"
 theorem eq14 : v14 = SmallGoldbach.rangeProduct 10 194971 32495 := by
   decide +kernel
+/-- The product of 32495 consecutive integers starting at 227466, at recursion level 10. -/
 noncomputable def v15 : Nat := packedHex% "\
     2dfc5e99e63ce17f95282ce8741b6a42d0b57e29baf32d34a5717bdcdb752b9d62d2f25e\
     e20dbd1f8dc42691219ce74380057d7f3a55484316b4e1fa334b814afb962ec56feab7ab\

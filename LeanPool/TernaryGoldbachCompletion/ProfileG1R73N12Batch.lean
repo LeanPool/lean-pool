@@ -25,6 +25,7 @@ Part of the certified ternary Goldbach development. -/
 
 open ScaledGrid
 namespace ProfileG1R73N12
+/-- The exponential lookup entries starting at local index 0. -/
 def etabP0 : Array Entry := scaledEntries% "\
     2363943192498652715770934730429153497855518624972800000000000000000000,226148443685344416\
     87551703757556393921821949132646764128304820161999478779083112416053645112571672598252274\
@@ -310,6 +311,7 @@ def etabP0 : Array Entry := scaledEntries% "\
     735936285650565426773;5739286329323884184505914189704723698267723635999234428405761718750\
     0,4891295076939508767798144829131604615225659838798310859620821556343513,4891295076939508\
     767798144829131617395107391147382252819377042458608426"
+/-- The exponential lookup entries starting at local index 96. -/
 def etabP96 : Array Entry := scaledEntries% "\
     -171794863894672385319988861968249426590892093501281738281250000,913421344006975357755175\
     8047384854361095400904757717746173107180742,913421344006975357755175804738485612034709090\
@@ -478,7 +480,9 @@ def etabP96 : Array Entry := scaledEntries% "\
     208487597,2570724380667684065362830102896422895248741922109166844571;-2008753983954156044\
     74334551162785361416067488365197593212127685546875,25707243806676840655427810105793182195\
     79567603037316425631,2570724380667684065542781010579340490448975242566276272254"
+/-- The shared fixed-point exponential lookup table for this block of profile intervals. -/
 def etab : Table Entry := (.branch 96 (.leaf etabP0) (.leaf etabP96))
+/-- The arctangent lookup entries starting at local index 0. -/
 def atabP0 : Array Entry := scaledEntries% "\
     807977449682290473024260384380581207367248365115860856810665130615234375,1434815550553771\
     4799674754962441090993405473755775442973573340958835,143481555055377147997204268886076817\
@@ -593,8 +597,11 @@ def atabP0 : Array Entry := scaledEntries% "\
     9,29081487559193997833542473041945122334711014296761408824393230;290814875592922562930782\
     85064369424996741566711616516113281250,29081487559193997833635042291894720460231263008936\
     389218452828,29081487559193997833635042291894720460231263008936389218452829"
+/-- The shared fixed-point arctangent lookup table for this block of profile intervals. -/
 def atab : Table Entry := (.leaf atabP0)
+/-- Read the enclosure and unpack the two 16-bit lookup references in a fixed-point witness. -/
 def witness (r : Entry) : Witness := ⟨r.b,r.x.toNat % 65536,r.x.toNat / 65536⟩
+/-- The scaled input parameters used by the checker for profile interval 73. -/
 def args73 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -605,7 +612,9 @@ def args73 : Array Int :=
     00;73075081866545145910184241635814150982796627148800000000000000000000;12859360502371\
     9667375967868503104913564449471935283200000000000000000000;156275014482995607578206846\
     819767808842997890337996800000000000000000000"
+/-- Read a scaled input parameter for profile interval 73, defaulting to zero. -/
 def v73 (i : Nat) := args73.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 73, starting at instruction 0. -/
 def w73P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -757,6 +766,8 @@ def w73P0 : Array Entry := scaledEntries% "\
     085942554473876953125;0,29789108223833905684740822890688356691121954157654974022287921362\
     38361036777496337890625,29789108223833905685120070788193028360600828145468838879564109596\
     69164142417907714843750"
+/-- The fixed-point instruction witnesses for profile interval 73, starting at instruction 96.
+-/
 def w73P96 : Array Entry := scaledEntries% "\
     0,400315168919502438000356829216956191688110246628381375624160891592052238931034088134765\
     625000,4003151689195024380067273911103834213027405761679555282065728477366997687150143623\
@@ -903,8 +914,11 @@ def w73P96 : Array Entry := scaledEntries% "\
     628740135455976349208923149108886718750,2846688881943190565701314683199255825538757655302\
     721500396728515625;0,2874092710190549488136324558071740646174943637185935115814208984375,\
     2874092710190549488155253174783041213756985554470704650878906250000"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 73. -/
 def w73 : Table Entry := (.branch 96 (.leaf w73P0) (.leaf w73P96))
+/-- Decode an instruction witness for profile interval 73 from its table entry. -/
 def wv73 (i : Nat) := witness (w73.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 73. -/
 def check73 := directTest ProfileTape1positive.tape.fetch v73 wv73 etab.fetch atab.fetch 154 50
 private theorem row73Part0 : Checked check73 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row73Part48 : Checked check73 48 96 := segment_sound (size := 48)
@@ -917,6 +931,7 @@ theorem checked73 : Checked check73 0 185 := (Checked.join (Checked.join row73Pa
   row73Part48) (Checked.join row73Part96 row73Part144))
 theorem cap73 : (directNode ProfileTape1positive.tape.fetch v73 wv73 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 74. -/
 def args74 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -927,7 +942,9 @@ def args74 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;15627501448299\
     5607578206846819767808842997890337996800000000000000000000;172275794508671833471704982\
     294377370610525015742873600000000000000000000"
+/-- Read a scaled input parameter for profile interval 74, defaulting to zero. -/
 def v74 (i : Nat) := args74.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 74, starting at instruction 0. -/
 def w74P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -1079,6 +1096,8 @@ def w74P0 : Array Entry := scaledEntries% "\
     058349609375;0,43992622077774637858116740040251027649625060217813013819508686578257045587\
     53967285156250,43992622077774637858676819511557958103533026706953734533096486926867552149\
     77264404296875"
+/-- The fixed-point instruction witnesses for profile interval 74, starting at instruction 96.
+-/
 def w74P96 : Array Entry := scaledEntries% "\
     0,651710891307361471123153328106247631090126257997099925230705608924557015011234188079833\
     984375,6517108913073614711335246663616457115144033635548934492337322606027243388990708351\
@@ -1226,8 +1245,11 @@ def w74P96 : Array Entry := scaledEntries% "\
     562500000000,2606828495413672241215477586285834812435811019153641414642333984375;0,263423\
     2204530918494374776541154361227609847827420210361480712890625,263423220453091849439210935\
     2658188726837302262011205959320068359375"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 74. -/
 def w74 : Table Entry := (.branch 96 (.leaf w74P0) (.leaf w74P96))
+/-- Decode an instruction witness for profile interval 74 from its table entry. -/
 def wv74 (i : Nat) := witness (w74.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 74. -/
 def check74 := directTest ProfileTape1positive.tape.fetch v74 wv74 etab.fetch atab.fetch 154 50
 private theorem row74Part0 : Checked check74 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row74Part48 : Checked check74 48 96 := segment_sound (size := 48)
@@ -1240,6 +1262,7 @@ theorem checked74 : Checked check74 0 185 := (Checked.join (Checked.join row74Pa
   row74Part48) (Checked.join row74Part96 row74Part144))
 theorem cap74 : (directNode ProfileTape1positive.tape.fetch v74 wv74 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 75. -/
 def args75 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -1250,7 +1273,9 @@ def args75 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;17227579450867\
     1833471704982294377370610525015742873600000000000000000000;189914776254001520217989060\
     049587372319986496097484800000000000000000000"
+/-- Read a scaled input parameter for profile interval 75, defaulting to zero. -/
 def v75 (i : Nat) := args75.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 75, starting at instruction 0. -/
 def w75P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -1402,6 +1427,8 @@ def w75P0 : Array Entry := scaledEntries% "\
     450195312500;0,64968501652688028532271423348335167378298448767335098476056401541636613665\
     58074951171875,64968501652688028533098558354784607958539612453410443637009784915041812010\
     76507568359375"
+/-- The fixed-point instruction witnesses for profile interval 75, starting at instruction 96.
+-/
 def w75P96 : Array Entry := scaledEntries% "\
     0,106098375099471570509039287986973809169189748037656639388555019092779616247344846725463\
     8671875,106098375099471570510727753896217724826460070499646888967985814891951521186600408\
@@ -1549,8 +1576,11 @@ def w75P96 : Array Entry := scaledEntries% "\
     8826083183288574218750,261434549171902952992834698662718945135441972718599338531494140625\
     0;0,2641749149435506606753615343238711788826498018234702682495117187500,26417491494355066\
     06770996045132753594085567997515530872344970703125"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 75. -/
 def w75 : Table Entry := (.branch 96 (.leaf w75P0) (.leaf w75P96))
+/-- Decode an instruction witness for profile interval 75 from its table entry. -/
 def wv75 (i : Nat) := witness (w75.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 75. -/
 def check75 := directTest ProfileTape1positive.tape.fetch v75 wv75 etab.fetch atab.fetch 154 50
 private theorem row75Part0 : Checked check75 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row75Part48 : Checked check75 48 96 := segment_sound (size := 48)
@@ -1563,6 +1593,7 @@ theorem checked75 : Checked check75 0 185 := (Checked.join (Checked.join row75Pa
   row75Part48) (Checked.join row75Part96 row75Part144))
 theorem cap75 : (directNode ProfileTape1positive.tape.fetch v75 wv75 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 76. -/
 def args76 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -1573,7 +1604,9 @@ def args76 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;18991477625400\
     1520217989060049587372319986496097484800000000000000000000;209359683096838064697781502\
     531066110807037787609497600000000000000000000"
+/-- Read a scaled input parameter for profile interval 76, defaulting to zero. -/
 def v76 (i : Nat) := args76.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 76, starting at instruction 0. -/
 def w76P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -1725,6 +1758,8 @@ def w76P0 : Array Entry := scaledEntries% "\
     6867675781250;0,9594590646307544168233086327671082232654478514570924125374399195910216497\
     325897216796875,9594590646307544168355239119483649804065059536683030489713448141785431545\
     352935791015625"
+/-- The fixed-point instruction witnesses for profile interval 76, starting at instruction 96.
+-/
 def w76P96 : Array Entry := scaledEntries% "\
     0,172728193906630202370192933598448111619033471205501829916964509262049660375035514831542\
     9687500,172728193906630202372941778219369665935450321956014351401506541367267443034416799\
@@ -1872,8 +1907,11 @@ def w76P96 : Array Entry := scaledEntries% "\
     901017390918731689453125,2621863577391422559358883899894481051151063003241381835937500000\
     000;0,2649267188481405095085853885011627219608461946489664936065673828125,264926718848140\
     5095103282480934818613907176833714315986633300781250"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 76. -/
 def w76 : Table Entry := (.branch 96 (.leaf w76P0) (.leaf w76P96))
+/-- Decode an instruction witness for profile interval 76 from its table entry. -/
 def wv76 (i : Nat) := witness (w76.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 76. -/
 def check76 := directTest ProfileTape1positive.tape.fetch v76 wv76 etab.fetch atab.fetch 154 50
 private theorem row76Part0 : Checked check76 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row76Part48 : Checked check76 48 96 := segment_sound (size := 48)
@@ -1886,6 +1924,7 @@ theorem checked76 : Checked check76 0 185 := (Checked.join (Checked.join row76Pa
   row76Part48) (Checked.join row76Part96 row76Part144))
 theorem cap76 : (directNode ProfileTape1positive.tape.fetch v76 wv76 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 77. -/
 def args77 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -1896,7 +1935,9 @@ def args77 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;20935968309683\
     8064697781502531066110807037787609497600000000000000000000;230795410373261102576587664\
     458316054435251845542707200000000000000000000"
+/-- Read a scaled input parameter for profile interval 77, defaulting to zero. -/
 def v77 (i : Nat) := args77.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 77, starting at instruction 0. -/
 def w77P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -2048,6 +2089,8 @@ def w77P0 : Array Entry := scaledEntries% "\
     52166748046875;0,141693716179938202806859242560798077217650538042346085453377629968674679\
     93164062500000000,14169371617993820280866321799170915368674086237800770683322057170059913\
     678836822509765625"
+/-- The fixed-point instruction witnesses for profile interval 77, starting at instruction 96.
+-/
 def w77P96 : Array Entry := scaledEntries% "\
     0,281202001411733616529368288832762194969036991683283166237600558733404901065496225357055\
     6640625,281202001411733616533843447606084115460156796440280951804238701797838751978508586\
@@ -2195,8 +2238,11 @@ def w77P96 : Array Entry := scaledEntries% "\
     55336442249011993408203125,26293826513105468597196621309989697022323080606732751846313476\
     56250;0,2656786220104818290774326396031603700903486754013325881958007812500,2656786220104\
     818290791802889226128230364859289453379917144775390625"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 77. -/
 def w77 : Table Entry := (.branch 96 (.leaf w77P0) (.leaf w77P96))
+/-- Decode an instruction witness for profile interval 77 from its table entry. -/
 def wv77 (i : Nat) := witness (w77.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 77. -/
 def check77 := directTest ProfileTape1positive.tape.fetch v77 wv77 etab.fetch atab.fetch 154 50
 private theorem row77Part0 : Checked check77 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row77Part48 : Checked check77 48 96 := segment_sound (size := 48)
@@ -2209,6 +2255,7 @@ theorem checked77 : Checked check77 0 185 := (Checked.join (Checked.join row77Pa
   row77Part48) (Checked.join row77Part96 row77Part144))
 theorem cap77 : (directNode ProfileTape1positive.tape.fetch v77 wv77 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 78. -/
 def args78 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -2219,7 +2266,9 @@ def args78 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;23079541037326\
     1102576587664458316054435251845542707200000000000000000000;254425783487561089964422264\
     851511837182491491303424000000000000000000000"
+/-- Read a scaled input parameter for profile interval 78, defaulting to zero. -/
 def v78 (i : Nat) := args78.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 78, starting at instruction 0. -/
 def w78P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -2371,6 +2420,8 @@ def w78P0 : Array Entry := scaledEntries% "\
     02722167968750;0,209254700186000727207835555238627936742260722709552488649245891125833056\
     41937255859375000,20925470018600072721049970137904672731433544604557577405045789446384283\
     504295349121093750"
+/-- The fixed-point instruction witnesses for profile interval 78, starting at instruction 96.
+-/
 def w78P96 : Array Entry := scaledEntries% "\
     0,457798321729570014514099766503622340747778549160584880147618937696873793354360733032226\
     5625000,457798321729570014521385395158808627583012615952704250741037821687235669995339488\
@@ -2518,8 +2569,11 @@ def w78P96 : Array Entry := scaledEntries% "\
     8644053560745868873596191406250,263690262174380953916150540055167520543232505936718435287\
     4755859375;0,2664306152170866024342679102440040946841872878747055339813232421875,26643061\
     52170866024360203495903152145635440361578778839111328125000"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 78. -/
 def w78 : Table Entry := (.branch 96 (.leaf w78P0) (.leaf w78P96))
+/-- Decode an instruction witness for profile interval 78 from its table entry. -/
 def wv78 (i : Nat) := witness (w78.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 78. -/
 def check78 := directTest ProfileTape1positive.tape.fetch v78 wv78 etab.fetch atab.fetch 154 50
 private theorem row78Part0 : Checked check78 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row78Part48 : Checked check78 48 96 := segment_sound (size := 48)
@@ -2532,6 +2586,7 @@ theorem checked78 : Checked check78 0 185 := (Checked.join (Checked.join row78Pa
   row78Part48) (Checked.join row78Part96 row78Part144))
 theorem cap78 : (directNode ProfileTape1positive.tape.fetch v78 wv78 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 79. -/
 def args79 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -2542,7 +2597,9 @@ def args79 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;25442578348756\
     1089964422264851511837182491491303424000000000000000000000;280475496022174418217859507\
     476363399689398557396172800000000000000000000"
+/-- Read a scaled input parameter for profile interval 79, defaulting to zero. -/
 def v79 (i : Nat) := args79.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 79, starting at instruction 0. -/
 def w79P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -2694,6 +2751,8 @@ def w79P0 : Array Entry := scaledEntries% "\
     84912109375000;0,309029755258076024599297891389443736120170558477641604576005240236679577\
     81410217285156250,30902975525807602460323235611063414451130074794701587001340937845170763\
     829517364501953125"
+/-- The fixed-point instruction witnesses for profile interval 79, starting at instruction 96.
+-/
 def w79P96 : Array Entry := scaledEntries% "\
     0,745299005174256499513424200064889578563718951711427884245886321627328072195935821533203\
     1250000,745299005174256499525285325865492347721489726552835255339663225005798222272110652\
@@ -2841,8 +2900,11 @@ def w79P96 : Array Entry := scaledEntries% "\
     793565811916023203849792480468750,2644423405475089227659197261990711640085917190488408565\
     521240234375;0,2671826901098514115728909941782300599878228356229370689392089843750,267182\
     6901098514115746482238241029458291038461905823040008544921875"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 79. -/
 def w79 : Table Entry := (.branch 96 (.leaf w79P0) (.leaf w79P96))
+/-- Decode an instruction witness for profile interval 79 from its table entry. -/
 def wv79 (i : Nat) := witness (w79.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 79. -/
 def check79 := directTest ProfileTape1positive.tape.fetch v79 wv79 etab.fetch atab.fetch 154 50
 private theorem row79Part0 : Checked check79 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row79Part48 : Checked check79 48 96 := segment_sound (size := 48)
@@ -2855,6 +2917,7 @@ theorem checked79 : Checked check79 0 185 := (Checked.join (Checked.join row79Pa
   row79Part48) (Checked.join row79Part96 row79Part144))
 theorem cap79 : (directNode ProfileTape1positive.tape.fetch v79 wv79 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 80. -/
 def args80 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -2865,7 +2928,9 @@ def args80 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;28047549602217\
     4418217859507476363399689398557396172800000000000000000000;309192246276330531342988001\
     839642027786721677226803200000000000000000000"
+/-- Read a scaled input parameter for profile interval 80, defaulting to zero. -/
 def v80 (i : Nat) := args80.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 80, starting at instruction 0. -/
 def w80P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -3017,6 +3082,8 @@ def w80P0 : Array Entry := scaledEntries% "\
     65924072265625;0,456379131972711421782606935095397049579767065129813326329822916604607980\
     70907592773437500,45637913197271142178841743415501522758321149462944178271594128036819483\
     224678039550781250"
+/-- The fixed-point instruction witnesses for profile interval 80, starting at instruction 96.
+-/
 def w80P96 : Array Entry := scaledEntries% "\
     0,121335362398172439593026762797157207044622266846113497668720463394557674900305187225341\
     79687500,12133536239817243959495777519376249119549099580550758590412992530971557243360557\
@@ -3164,8 +3231,11 @@ def w80P96 : Array Entry := scaledEntries% "\
     271704532718234321122210025787353515625,2651944927013306943727872254161732472031483345693\
     504905700683593750;0,2679348391065671919103625424685325120183524599424550533294677734375,\
     2679348391065671919121245626556869266523323417654751777648925781250"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 80. -/
 def w80 : Table Entry := (.branch 96 (.leaf w80P0) (.leaf w80P96))
+/-- Decode an instruction witness for profile interval 80 from its table entry. -/
 def wv80 (i : Nat) := witness (w80.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 80. -/
 def check80 := directTest ProfileTape1positive.tape.fetch v80 wv80 etab.fetch atab.fetch 154 50
 private theorem row80Part0 : Checked check80 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row80Part48 : Checked check80 48 96 := segment_sound (size := 48)
@@ -3178,6 +3248,7 @@ theorem checked80 : Checked check80 0 185 := (Checked.join (Checked.join row80Pa
   row80Part48) (Checked.join row80Part96 row80Part144))
 theorem cap80 : (directNode ProfileTape1positive.tape.fetch v80 wv80 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 81. -/
 def args81 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -3188,7 +3259,9 @@ def args81 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;30919224627633\
     0531342988001839642027786721677226803200000000000000000000;340849092549161592392464216\
     965424710522553335231283200000000000000000000"
+/-- Read a scaled input parameter for profile interval 81, defaulting to zero. -/
 def v81 (i : Nat) := args81.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 81, starting at instruction 0. -/
 def w81P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -3340,6 +3413,8 @@ def w81P0 : Array Entry := scaledEntries% "\
     65008544921875;0,673987162191765511585650251453426584290758478745153194155010951506872794\
     59953308105468750,67398716219176551159423131993101548444129161616652490759601779075638794\
     723510742187500000"
+/-- The fixed-point instruction witnesses for profile interval 81, starting at instruction 96.
+-/
 def w81P96 : Array Entry := scaledEntries% "\
     0,197535292389828617509041095964197385179066942633108143102902714142172991356600269317626\
     95312500,19753529238982861751218482029201955700805858160401577368451627418693756795164184\
@@ -3487,8 +3562,11 @@ def w81P96 : Array Entry := scaledEntries% "\
     44572740520149385565147677803039550781250,26594671178755506842011159532394302675516048058\
     40639877319335937500;0,268687055328916656304327101072025636943759785498841781616210937500\
     0,2686870553289166563060939120277302354219415703093229484558105468750"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 81. -/
 def w81 : Table Entry := (.branch 96 (.leaf w81P0) (.leaf w81P96))
+/-- Decode an instruction witness for profile interval 81 from its table entry. -/
 def wv81 (i : Nat) := witness (w81.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 81. -/
 def check81 := directTest ProfileTape1positive.tape.fetch v81 wv81 etab.fetch atab.fetch 154 50
 private theorem row81Part0 : Checked check81 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row81Part48 : Checked check81 48 96 := segment_sound (size := 48)
@@ -3501,6 +3579,7 @@ theorem checked81 : Checked check81 0 185 := (Checked.join (Checked.join row81Pa
   row81Part48) (Checked.join row81Part96 row81Part144))
 theorem cap81 : (directNode ProfileTape1positive.tape.fetch v81 wv81 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 82. -/
 def args82 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -3511,7 +3590,9 @@ def args82 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;34084909254916\
     1592392464216965424710522553335231283200000000000000000000;375747049562820438046667809\
     543274609877031858470912000000000000000000000"
+/-- Read a scaled input parameter for profile interval 82, defaulting to zero. -/
 def v82 (i : Nat) := args82.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 82, starting at instruction 0. -/
 def w82P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -3663,6 +3744,8 @@ def w82P0 : Array Entry := scaledEntries% "\
     49066162109375;0,995354543063175363077737073201848918473698514167407098988482809676177075\
     78182220458984375,99535454306317536309040978151013669283123177759094600441702717355533824\
     574756622314453125"
+/-- The fixed-point instruction witnesses for profile interval 82, starting at instruction 96.
+-/
 def w82P96 : Array Entry := scaledEntries% "\
     0,321589916475499928196003160270559440016748839837938771319786192854388719082544425010681\
     15234375,32158991647549992820112120493462289108168267514920438213965068564215843814294486\
@@ -3810,8 +3893,11 @@ def w82P96 : Array Entry := scaledEntries% "\
     899959629345390702588747109529781341552734375,2666989915936007906130615978066142341874170\
     309702158164978027343750;0,26943933253708179899719440191379715084762007922191089630126953\
     12500,2694393325370817989989660038382431589874396801342951583862304687500"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 82. -/
 def w82 : Table Entry := (.branch 96 (.leaf w82P0) (.leaf w82P96))
+/-- Decode an instruction witness for profile interval 82 from its table entry. -/
 def wv82 (i : Nat) := witness (w82.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 82. -/
 def check82 := directTest ProfileTape1positive.tape.fetch v82 wv82 etab.fetch atab.fetch 154 50
 private theorem row82Part0 : Checked check82 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row82Part48 : Checked check82 48 96 := segment_sound (size := 48)
@@ -3824,6 +3910,7 @@ theorem checked82 : Checked check82 0 185 := (Checked.join (Checked.join row82Pa
   row82Part48) (Checked.join row82Part96 row82Part144))
 theorem cap82 : (directNode ProfileTape1positive.tape.fetch v82 wv82 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 83. -/
 def args83 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -3834,7 +3921,9 @@ def args83 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;37574704956282\
     0438046667809543274609877031858470912000000000000000000000;414217950714223980363056471\
     107201131909002720129843200000000000000000000"
+/-- Read a scaled input parameter for profile interval 83, defaulting to zero. -/
 def v83 (i : Nat) := args83.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 83, starting at instruction 0. -/
 def w83P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -3986,6 +4075,8 @@ def w83P0 : Array Entry := scaledEntries% "\
     6876678466796875;0,1469955823515935429024053757789245902376653581212228101602596851299161\
     69482231140136718750,14699558235159354290427690940859559777083241803769129140586979748586\
     3056608963012695312500"
+/-- The fixed-point instruction witnesses for profile interval 83, starting at instruction 96.
+-/
 def w83P96 : Array Entry := scaledEntries% "\
     0,523552843920949923003159859783874303399823616929855678477428884438422384153960268974304\
     19921875,52355284392094992301149214040952852415307267051053513042984330722218897420323158\
@@ -4133,8 +4224,11 @@ def w83P96 : Array Entry := scaledEntries% "\
     72268943713489537340472681043962287902832031250,26745132648359877271900328737090092283306\
     63737499731063842773437500;0,270191665070486936089867992113754456866784171660675745010375\
     9765625,2701916650704869360916443851865714709860601878485307312011718750000"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 83. -/
 def w83 : Table Entry := (.branch 96 (.leaf w83P0) (.leaf w83P96))
+/-- Decode an instruction witness for profile interval 83 from its table entry. -/
 def wv83 (i : Nat) := witness (w83.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 83. -/
 def check83 := directTest ProfileTape1positive.tape.fetch v83 wv83 etab.fetch atab.fetch 154 50
 private theorem row83Part0 : Checked check83 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row83Part48 : Checked check83 48 96 := segment_sound (size := 48)
@@ -4147,6 +4241,7 @@ theorem checked83 : Checked check83 0 185 := (Checked.join (Checked.join row83Pa
   row83Part48) (Checked.join row83Part96 row83Part144))
 theorem cap83 : (directNode ProfileTape1positive.tape.fetch v83 wv83 184).b.hi*1000 ≤ 315*scale
   := by decide +kernel
+/-- The scaled input parameters used by the checker for profile interval 84. -/
 def args84 : Array Int :=
   scaledIntegers% "\
     405932079768658285531073462286947608709435263811584000000000000000000;4206567087647671\
@@ -4157,7 +4252,9 @@ def args84 : Array Int :=
     00;63940696633227002671411211431337382109947048755200000000000000000000;41421795071422\
     3980363056471107201131909002720129843200000000000000000000;456627603371592833222751169\
     548290290343414343506329600000000000000000000"
+/-- Read a scaled input parameter for profile interval 84, defaulting to zero. -/
 def v84 (i : Nat) := args84.getD i 0
+/-- The fixed-point instruction witnesses for profile interval 84, starting at instruction 0. -/
 def w84P0 : Array Entry := scaledEntries% "\
     0,0,0;0,0,0;0,28696517544051368258630886817201403321329076158836179030006988537856,286965\
     17544051368258722230669534584753716806460880946718735484321792;0,573930350881027365172617\
@@ -4309,6 +4406,8 @@ def w84P0 : Array Entry := scaledEntries% "\
     917335510253906250;0,21708561020829361675658877286280583264164516021363093758776780650551\
     4143198490142822265625,217085610208293616759352695902219916454416318075960302458577106986\
     864115032482147216796875"
+/-- The fixed-point instruction witnesses for profile interval 84, starting at instruction 96.
+-/
 def w84P96 : Array Entry := scaledEntries% "\
     0,852351961498429220208173979353792148916685019342012658447083245161205546522819318771362\
     30468750,85235196149842922022173910708044611173190974212476648802790196815453443920098185\
@@ -4456,8 +4555,11 @@ def w84P96 : Array Entry := scaledEntries% "\
     74866116835769928954171500609752443885803222656250,26820371134482802748839286790322875425\
     27720713327793598175048828125;0,270944047793999553710300733450020908893710546173652257919\
     3115234375,2709440477939995537120819178427172493552267607737034130096435546875"
+/-- The indexed fixed-point witnesses for the instructions of profile interval 84. -/
 def w84 : Table Entry := (.branch 96 (.leaf w84P0) (.leaf w84P96))
+/-- Decode an instruction witness for profile interval 84 from its table entry. -/
 def wv84 (i : Nat) := witness (w84.fetch i)
+/-- The pointwise arithmetic certificate test for profile interval 84. -/
 def check84 := directTest ProfileTape1positive.tape.fetch v84 wv84 etab.fetch atab.fetch 154 50
 private theorem row84Part0 : Checked check84 0 48 := segment_sound (size := 48) (by decide +kernel)
 private theorem row84Part48 : Checked check84 48 96 := segment_sound (size := 48)
@@ -5123,6 +5225,7 @@ private def bank : BankTree := (.branch 64 (.branch 32 (.leaf samples0) (.leaf s
   (.branch 32 (.leaf samples64) (.branch 32 (.leaf samples96) (.leaf samples128))))
 private theorem bankOk : bank.checked := ⟨⟨samples0Ok, samples32Ok⟩, ⟨samples64Ok,
   ⟨samples96Ok, samples128Ok⟩⟩⟩
+/-- The exponential sample-bank indices starting at local index 0. -/
 def bankIdsP0 : Array Nat := #[123,
 124,
 120,
@@ -5219,6 +5322,7 @@ def bankIdsP0 : Array Nat := #[123,
 108,
 64,
 65]
+/-- The exponential sample-bank indices starting at local index 96. -/
 def bankIdsP96 : Array Nat := #[9,
 8,
 29,
@@ -5277,6 +5381,7 @@ def bankIdsP96 : Array Nat := #[9,
 96,
 119,
 118]
+/-- Map local exponential entries to the corresponding samples in the shared radix bank. -/
 def bankIds : Table Nat := (.branch 96 (.leaf bankIdsP0) (.leaf bankIdsP96))
 private def echeck := expTest bank.fetch bankIds.fetch etab.fetch
 private def acheck := atanTest atab.fetch

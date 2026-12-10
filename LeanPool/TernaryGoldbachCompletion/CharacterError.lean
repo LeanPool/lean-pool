@@ -23,10 +23,12 @@ open scoped Topology
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The explicit upper bound for the contour part of the character error. -/
 def contourBudget (D N δ : ℝ) : ℝ :=
   leftCoeff D * Real.sqrt (2 * π) * (Real.sqrt ‖twistRate δ‖+Real.sqrt N) * N ^ (-(1 / 2) : ℝ)*
     (2 / gapAngle (twistRate δ))
 
+/-- The full character error budget including zeros, residues, and contour terms. -/
 def charBudget (q : ℕ) (D N δ : ℝ) (g u : ZeroTiling) : ℝ :=
   residueBudget q N δ g u + contourBudget D N δ / (2 * π) + 7
 

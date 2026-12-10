@@ -19,6 +19,7 @@ open Real Complex Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The logarithmic numerator in the Jensen bound for the zero count. -/
 def logBP (q : ℕ) (y : ℝ) := Real.log (BP q y / 0.355)
 
 theorem logBP_nonneg (q : ℕ) [NeZero q] (y : ℝ) : 0 ≤ logBP q y := by
@@ -34,6 +35,7 @@ theorem logBP_order {d Q : ℕ} [NeZero d] (hd : d ≤ Q) (y : ℝ) : logBP d y 
   have h : (d : ℝ) ≤ Q := by exact_mod_cast hd
   gcongr
 
+/-- The bound on the zero sum over a central window and two tails with fixed decay rates. -/
 def boxGammaTop (Q m : ℕ) (h W a b ds df ys yf : ℝ) :=
   coreSum Q m h a b + rayCore (logBP Q ys) ds (m * h) W ys + rayCore (logBP Q yf) df (m * h) W yf
 

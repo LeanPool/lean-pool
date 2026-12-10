@@ -17,6 +17,7 @@ Part of the certified ternary Goldbach development. -/
 
 open ScaledGrid
 namespace ProfileTape2positive
+/-- The conditional certificate instruction template starting at step 0. -/
 def tapeP0 : Array Step := #[⟨.literal 0, 0, 0⟩,
 ⟨.literal 18268770466636286477546060408953537745699156787200000000000000000000, 0, 0⟩,
 ⟨.pi, 0, 0⟩,
@@ -113,6 +114,7 @@ def tapeP0 : Array Step := #[⟨.literal 0, 0, 0⟩,
 ⟨.mul, 90, 92⟩,
 ⟨.literal 11417981541647679048466287755595961091061972992000000000000000000000, 0, 0⟩,
 ⟨.literal 100478237566499575626503332249244457601345362329600000000000000000000, 0, 0⟩]
+/-- The conditional certificate instruction template starting at step 96. -/
 def tapeP96 : Array Step := #[⟨.add, 0, 95⟩,
 ⟨.mul, 94, 96⟩,
 ⟨.mul, 97, 97⟩,
@@ -209,6 +211,7 @@ def tapeP96 : Array Step := #[⟨.add, 0, 95⟩,
 ⟨.sqrt, 188, 0⟩,
 ⟨.sqrt, 189, 0⟩,
 ⟨.inv, 190, 0⟩]
+/-- The conditional certificate instruction template starting at step 192. -/
 def tapeP192 : Array Step := #[⟨.mul, 186, 191⟩,
 ⟨.input 0, 0, 0⟩,
 ⟨.input 1, 0, 0⟩,
@@ -242,5 +245,6 @@ def tapeP192 : Array Step := #[⟨.mul, 186, 191⟩,
 ⟨.add, 220, 221⟩,
 ⟨.mul, 212, 192⟩,
 ⟨.add, 222, 223⟩]
+/-- The indexed instruction template shared by certificates of this profile shape. -/
 def tape : Table Step := (.branch 96 (.leaf tapeP0) (.branch 96 (.leaf tapeP96) (.leaf tapeP192)))
 end ProfileTape2positive

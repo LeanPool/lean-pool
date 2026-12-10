@@ -163,6 +163,7 @@ private theorem coef_eq {N q : ℕ} (_hq : 1 ≤ q) :
   · rw [ArithmeticFunction.moebius_eq_zero_of_not_squarefree hsq]; simp
 
 
+/-- The Ramanujan sum at modulus `q` with the cubic Möbius-over-totient weight. -/
 noncomputable def fourierCoefficient (N q : ℕ) : ℂ :=
   ((μ q : ℂ) / q.totient) ^ 3 *
     ∑ b ∈ (range q).filter (fun b => Nat.Coprime b q), e (-(N * ((b : ℝ) / q)))

@@ -20,7 +20,10 @@ open Real Complex
 noncomputable section
 namespace GoldbachEnergy
 
+/-- A point on the vertical line of the shifted Mellin contour. -/
 def leftPoint (y : ℝ) : ℂ := ((-1 / 2 : ℝ) : ℂ) + y * I
+/-- The distance in angle from the twist argument to the nearest boundary of the right
+half-plane. -/
 def gapAngle (z : ℂ) := π / 2-|z.arg|
 
 private theorem left_rate (y : ℝ) {z : ℂ} (hz : z ≠ 0) :

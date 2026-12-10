@@ -21,6 +21,7 @@ open scoped Real
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The Laplace weight with complex rate `z`. -/
 def lapWeight (z : ℂ) (u : ℝ) : ℂ := Complex.exp (-z * u)
 
 theorem scaled_lapWeight (s z : ℂ) {c : ℝ} (hc : 0 < c) :

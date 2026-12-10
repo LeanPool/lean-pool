@@ -58,6 +58,7 @@ theorem cancelled_mellin {N : ℝ} (hn : 1 ≤ N) (δ : ℝ) {s : ℂ} (hs : -1 
     mellin_differentiableAt_of_isBigO_rpow_exp (a := 1) (b := -1) one_pos hc (weight_top hn δ)
       (weight_bot N δ) hs⟩
 
+/-- The Fourier sum of the von Mangoldt weights against the cancelled kernel. -/
 def cancelledSum (N α r : ℝ) : ℂ :=
   ∑' n : ℕ, (Λ n : ℂ) * cancelledWeight N (N * (α - r)) (n / N) * e (n * r)
 

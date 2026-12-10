@@ -18,6 +18,7 @@ Part of the certified ternary Goldbach development. -/
 namespace ExpLookup
 open GoldbachEnergy RadixExp
 
+/-- Test that the sample argument and interval certify the requested lookup entry. -/
 def entryFits (s : Sample) (e : LookupEntry) :=
   decide ((s.n:ℚ) / ticks ≤ |e.x| ∧ |e.x| ≤ ((s.n + 1 : Nat):ℚ) / ticks) && fits (s.atSign e.x)
     e.bound
@@ -29,6 +30,7 @@ theorem matches_sound (s : Sample) (ok : s.check = true) (e : LookupEntry) (h : 
   obtain ⟨lo, hi⟩ := of_decide_eq_true inside
   exact fits_sound outer (sample_sound s ok e.x lo hi)
 
+/-- Check all entries against the samples selected by their bank indices. -/
 def testBank (entries : Array LookupEntry) (index : Array Nat) (bank : Nat → Sample) :=
   (Array.range entries.size).all fun i => entryFits (bank (index.getD i 0)) (entries.getD i
     LookupEntry.zero)

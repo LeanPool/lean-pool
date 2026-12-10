@@ -19,48 +19,68 @@ namespace ScaledGrid
 
 /-- All recorded rational endpoints for this strip are exactly representable at this scale. -/
 def scale : Int := 9134385233318143238773030204476768872849578393600000000000000000000
+/-- A lower endpoint for pi in units of the fixed-point scale. -/
 def piLo : Int := (314159265358979323846 : Int) * (scale / 10 ^ 20)
+/-- An upper endpoint for pi in units of the fixed-point scale. -/
 def piHi : Int := (314159265358979323847 : Int) * (scale / 10 ^ 20)
 
+/-- A closed enclosure with integer endpoints in units of the global scale. -/
 structure Bounds where
+  /-- The lower fixed-point endpoint. -/
   lo : Int
+  /-- The upper fixed-point endpoint. -/
   hi : Int
   deriving Inhabited, DecidableEq
 
+/-- A fixed-point function argument and a claimed fixed-point enclosure. -/
 structure Entry where
+  /-- The fixed-point argument of a numerical lookup. -/
   x : Int
+  /-- The fixed-point enclosure for the lookup value. -/
   b : Bounds
   deriving Inhabited
 
+/-- Arithmetic operations and unary operations with lower and upper lookup references. -/
 inductive Op where
   | lit | pi | add | neg | mul | inv | min | max | sqrt
   | atan (lo hi : Nat) | exp (lo hi : Nat) | log (lo hi : Nat)
   deriving Inhabited
 
+/-- An operation with operand indices and a claimed fixed-point enclosure. -/
 structure Node where
+  /-- The operation represented by this arithmetic node. -/
   op : Op
+  /-- The index of the node's left operand. -/
   left : Nat
+  /-- The index of the node's right operand. -/
   right : Nat
+  /-- The fixed-point enclosure claimed for the node. -/
   b : Bounds
   deriving Inhabited
 
+/-- An indexed table with array leaves and relative branch cuts. -/
 inductive Table (α : Type) where
   | leaf (a : Array α)
   | branch (cut : Nat) (l r : Table α)
   deriving Inhabited
 
+/-- Read a table entry by following branch cuts, using the default outside a leaf array. -/
 def Table.fetch [Inhabited α] : Table α → Nat → α
   | .leaf a, i => a.getD i default
   | .branch k l r, i => if i < k then l.fetch i else r.fetch (i - k)
 
+/-- Check that the fixed-point interval `[l, h]` is contained in `b`. -/
 def inside (b : Bounds) (l h : Int) : Bool := decide (b.lo ≤ l ∧ h ≤ b.hi)
 
+/-- Check that a product of scaled endpoint integers lies in the result enclosure. -/
 def oneProduct (b : Bounds) (a c : Int) : Bool :=
   decide (b.lo * scale ≤ a * c ∧ a * c ≤ b.hi * scale)
 
+/-- Test lookup arguments and endpoint bounds for an increasing unary function. -/
 def unaryTable (t : Nat → Entry) (l h : Nat) (s a : Bounds) :=
   decide ((t l).x = a.lo ∧ (t h).x = a.hi ∧ s.lo ≤ (t l).b.lo ∧ (t h).b.hi ≤ s.hi)
 
+/-- Verify a fixed-point operation enclosure using its operands and lookup tables. -/
 def Op.test (op : Op) (expT atanT : Nat → Entry) (s a b : Bounds) : Bool :=
   match op with
   | .lit => decide (s.lo = s.hi)
@@ -78,16 +98,20 @@ def Op.test (op : Op) (expT atanT : Nat → Entry) (s a b : Bounds) : Bool :=
   | .log l h => decide ((expT l).x = s.lo ∧ (expT h).x = s.hi ∧
       (expT l).b.hi ≤ a.lo ∧ a.hi ≤ (expT h).b.lo)
 
+/-- Read the bounds of a strictly earlier node, or use zero bounds. -/
 def prior (pool : Nat → Node) (i j : Nat) : Bounds :=
   if j < i then (pool j).b else ⟨0, 0⟩
 
+/-- Check a pool node against the bounds of its operands and the available lookup tables. -/
 def testAt (pool : Nat → Node) (expT atanT : Nat → Entry) (i : Nat) :=
   let n := pool i
   n.op.test expT atanT n.b (prior pool i n.left) (prior pool i n.right)
 
+/-- Run a Boolean certificate check on consecutive indices starting at `start`. -/
 def segment (test : Nat → Bool) (start count : Nat) :=
   (Array.range count).all fun j => test (start + j)
 
+/-- Every index in the half-open range passes the Boolean certificate check. -/
 def Checked (test : Nat → Bool) (lo hi : Nat) := ∀ i, lo ≤ i → i < hi → test i = true
 
 theorem segment_sound {test : Nat → Bool} {lo size : Nat} (h : segment test lo size = true) :

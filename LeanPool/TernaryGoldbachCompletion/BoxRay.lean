@@ -19,8 +19,10 @@ open Real Complex Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The reciprocal Jensen denominator for a critical-line window of half-width `w`. -/
 def invDisk (w : ℝ) : ℝ := (Real.log (10 / Real.sqrt (9 / 4 + w ^ 2)))⁻¹
 
+/-- The geometric-series majorant for one tail of the zero sum. -/
 def rayCore (J d A W Y : ℝ) : ℝ :=
   let r := Real.exp (-(d * W))
   let u := (1 - r)⁻¹

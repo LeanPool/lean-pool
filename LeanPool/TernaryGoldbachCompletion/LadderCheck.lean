@@ -17,14 +17,19 @@ Part of the certified ternary Goldbach development. -/
 
 open GoldbachLean.Saouter1998.Thm2
 namespace TestedLadder
+/-- The largest even remainder used by this finite prime ladder. -/
 def cap : Nat := 100328530944
+/-- The Proth candidate associated with the ladder row index. -/
 def primeOf (r : Nat) := 4194304 * r + 1
 
+/-- Check the Proth certificates and bounded gaps while descending the prime ladder. -/
 def chain (p : Nat) : List (Nat × Nat) → Bool
   | [] => true
   | (r, k)::xs =>
       thm2B r k && (primeOf r < p && p ≤ primeOf r + (cap - 2)) && chain (primeOf r) xs
 
+/-- Each odd integer in the closed interval has an odd prime leaving an eligible even remainder.
+-/
 def Covers (lo hi : Nat) := ∀ n, Odd n → lo ≤ n → n ≤ hi →
     ∃ p, p.Prime ∧ Odd p ∧ 4 ≤ n - p ∧ n - p ≤ cap ∧ p ≤ n
 

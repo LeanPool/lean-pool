@@ -20,6 +20,7 @@ open Real MeasureTheory Finset TernaryGoldbach
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The numerical major-arc error bound at the specified scale. -/
 def MajorBudgetAt (N : ℝ) : Prop :=
   ∀ q : ℕ, 0 < q → (q : ℝ) ≤ modulusCutoff N → ∀ δ : ℝ, |δ| ≤ 2 * Real.log N / q.totient →
     ∃ g u : ZeroTiling, twistedBudget N q δ g u ≤ 0.001 * N / Real.log N

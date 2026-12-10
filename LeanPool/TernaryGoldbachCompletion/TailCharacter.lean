@@ -36,12 +36,13 @@ private theorem dn_le_bp0 (d : ℕ) [NeZero d] : DN d ≤ Real.log (BP d 0 / 0.3
   have hv := mul_le_mul_of_nonneg_right hh (show (0 : ℝ) ≤ (d : ℝ) ^ 9 * (d + 1) by positivity)
   apply div_le_div_of_nonneg_right _ (by norm_num); linarith only [hv]
 
+/-- The explicit character error allowance in the unbounded scale range. -/
 def tailCharCeiling (N δ : ℝ) :=
   let L := Real.log N
   let z := twistRate δ
   Real.sqrt N * (98 * L + 4.3 * L * Real.sqrt ‖z‖) + 33 * L ^ 2 + 103 * L + 500 * L*‖z‖+7
 
-theorem character_envelope {d : ℕ} [NeZero d] {D N δ : ℝ}
+theorem character_envelope {d : ℕ} {D N δ : ℝ}
     (hn : 1 ≤ N) (hL : 44 ≤ Real.log N) (hD : D ≤ 11 * Real.log N)
     (hzN : ‖twistRate δ‖ ≤ N) (hbp0 : Real.log (BP d 0 / 0.355) ≤ 11 * Real.log N)
     (g u : ZeroTiling) (G U : ℝ) (hg : gammaBudget d (twistRate δ) g ≤ G) (hu : gammaBudget d 1 u

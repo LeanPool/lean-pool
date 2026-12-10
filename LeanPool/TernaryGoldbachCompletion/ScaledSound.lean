@@ -19,8 +19,11 @@ Part of the certified ternary Goldbach development. -/
 open Real GoldbachEnergy
 namespace ScaledGrid
 
+/-- Interpret a scaled integer as a rational number. -/
 def rational (x : Int) : ℚ := (x:ℚ) / (scale:ℚ)
+/-- Interpret a scaled integer as a real number. -/
 noncomputable def val (x : Int) : ℝ := (x : ℝ) / (scale : ℝ)
+/-- A real number is between the represented fixed-point endpoints. -/
 def Bounds.Holds (b : Bounds) (x : ℝ) := val b.lo ≤ x ∧ x ≤ val b.hi
 
 private theorem spos : (0 : ℝ) < (scale : ℝ) := by norm_num [scale]

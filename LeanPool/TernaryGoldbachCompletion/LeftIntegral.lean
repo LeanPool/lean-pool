@@ -20,6 +20,7 @@ open Real Complex MeasureTheory Filter TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The explicit coefficient in the bound for the integral along the left contour. -/
 def leftCoeff (D : ℝ) := (2 / Real.log 2 + 4.8) * (2 * (D + 37) + 2.6)
 
 private theorem left_linear {D : ℝ} (hD : 0 ≤ D + 37) (y : ℝ) :

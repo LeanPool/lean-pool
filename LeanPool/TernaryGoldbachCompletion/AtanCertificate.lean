@@ -21,6 +21,7 @@ Part of the certified ternary Goldbach development. -/
 open Real
 namespace GoldbachEnergy
 
+/-- The six-term Taylor lower bound for arctangent at nonnegative arguments. -/
 noncomputable def atanLower (x : ℝ) : ℝ := x - x ^ 3 / 3 + x ^ 5 / 5 - x ^ 7 / 7 + x ^ 9 / 9 - x ^
   11 / 11
 

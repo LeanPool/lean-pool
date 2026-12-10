@@ -42,7 +42,9 @@ theorem psi_affine {x : ℝ} (hx : 0 ≤ x) :
   have h1 := mul_le_mul_of_nonneg_left hlog hs.le
   nlinarith [Real.sq_sqrt hx, sq_nonneg (√x - 64)]
 
+/-- The sum of the first `k` entries indexed from one. -/
 def pre (a : ℕ → ℝ) (k : ℕ) := ∑ i ∈ range k, a (i + 1)
+/-- The sum of the first `k` entries with geometric weight `r ^ i`. -/
 def weighted (a : ℕ → ℝ) (k : ℕ) (r : ℝ) := ∑ i ∈ range k, a (i + 1) * r ^ (i + 1)
 
 private theorem weighted_slack {a : ℕ → ℝ} {C D r : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1)

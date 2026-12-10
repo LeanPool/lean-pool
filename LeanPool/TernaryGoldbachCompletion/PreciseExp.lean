@@ -18,6 +18,7 @@ Part of the certified ternary Goldbach development. -/
 open Real Finset
 namespace GoldbachEnergy
 
+/-- The first `n` terms of the rational exponential series. -/
 def partialExp (s : ℚ) (n : ℕ) : ℚ :=
   ∑ i ∈ range n, s ^ i / i.factorial
 

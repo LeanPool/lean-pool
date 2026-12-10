@@ -19,10 +19,11 @@ open Real Complex Finset TernaryGoldbach.Explicit
 noncomputable section
 namespace GoldbachEnergy
 
+/-- The Jensen upper bound on the number of zeros in the central critical-line window. -/
 def centerCount (q : ℕ) (h : ℝ) :=
   Real.log (BP q 0 / 0.355) / Real.log (10 / Real.sqrt (9 / 4 + h ^ 2))
 
-theorem weighted_center_of_count {q : ℕ} [NeZero q] {Z : Finset ℂ} {ord : ℂ → ℕ}
+theorem weighted_center_of_count {q : ℕ} {Z : Finset ℂ} {ord : ℂ → ℕ}
     (cnt : JensenCount q Z ord) (S : Finset ℂ) (hS : S ⊆ Z)
     (hline : ∀ s ∈ S, s.re = 1 / 2) (weight : ℂ → ℝ) (bands : Finset ℕ)
     (radius increment : ℕ → ℝ) (hr : ∀ i ∈ bands, 0 ≤ radius i ∧ radius i ≤ 9)

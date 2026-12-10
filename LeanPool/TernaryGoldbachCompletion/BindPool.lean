@@ -18,14 +18,17 @@ Part of the certified ternary Goldbach development. -/
 
 namespace GoldbachEnergy
 
+/-- Replace an input operation by its instantiated rational literal. -/
 def OpCode.instantiateAt (f : Nat → ℚ) : OpCode → OpCode
   | .input i => .lit (f i)
   | c => c
 
+/-- Whether an operation reads its left operand. -/
 def OpCode.leftUsed : OpCode → Bool
   | .lit _ | .input _ | .pi => false
   | _ => true
 
+/-- Whether an operation reads its right operand. -/
 def OpCode.rightUsed : OpCode → Bool
   | .add | .mul | .min | .max => true
   | _ => false
@@ -35,9 +38,11 @@ theorem OpCode.instantiate_value (f : Nat → ℚ) (c : OpCode) (x y a b : ℝ)
     c.value (fun i => f i) x y = (c.instantiateAt f).value (fun _ => 0) a b := by
   cases c <;> simp_all [leftUsed, rightUsed, instantiateAt, OpCode.value]
 
+/-- Check that a local operand resolves to the expected earlier pool entry. -/
 def wireOK (ids : Array Nat) (localRef globalRef current : Nat) :=
   decide (localRef < ids.size ∧ globalRef < current ∧ ids.getD localRef 0 = globalRef)
 
+/-- Check that a pool entry instantiates the operation and operands of one template step. -/
 def boundAt (p : Pool) (f : Nat → ℚ) (ids : Array Nat) (step : TemplateStep) (i : Nat) :=
   let n := p.node i
   decide (i < p.size ∧ step.code.instantiateAt f = n.op.code) &&
@@ -62,10 +67,12 @@ theorem boundAt_value {p : Pool} {f : Nat → ℚ} {ids : Array Nat} {s : Templa
   rw [Pool.value,← eqn]
   exact s.code.instantiate_value f _ _ _ _ (wire _ _ _ hL) (wire _ _ _ hR)
 
+/-- Verify the mapping from a sequence of template steps into the shared pool. -/
 def checkBindings (p : Pool) (f : Nat → ℚ) : List (TemplateStep × Nat) → Array Nat → Bool
   | [], _ => true
   | (s, i)::ss, ids => boundAt p f ids s i && checkBindings p f ss (ids.push i)
 
+/-- Append the selected pool indices to the current template-to-pool mapping. -/
 def bindingOutput : List (TemplateStep × Nat) → Array Nat → Array Nat
   | [], ids => ids
   | (_, i)::ss, ids => bindingOutput ss (ids.push i)

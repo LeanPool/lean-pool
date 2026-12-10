@@ -18,11 +18,17 @@ Part of the certified ternary Goldbach development. -/
 namespace GoldbachEnergy
 namespace RatBounds
 
+/-- Enclose the sum of two values by adding their respective endpoints. -/
 def addB (a b : RatBounds) : RatBounds := ⟨a.lo + b.lo, a.hi + b.hi⟩
+/-- Enclose a negated value by reversing the negated endpoints. -/
 def negB (a : RatBounds) : RatBounds := ⟨-a.hi,-a.lo⟩
+/-- Enclose the smaller of two values using the minima of the endpoints. -/
 def minB (a b : RatBounds) : RatBounds := ⟨min a.lo b.lo, min a.hi b.hi⟩
+/-- Enclose the larger of two values using the maxima of the endpoints. -/
 def maxB (a b : RatBounds) : RatBounds := ⟨max a.lo b.lo, max a.hi b.hi⟩
+/-- The reciprocal endpoints in reverse order for an interval away from zero. -/
 def invB (a : RatBounds) : RatBounds := ⟨a.hi⁻¹, a.lo⁻¹⟩
+/-- Enclose a product by taking the extrema of the four endpoint products. -/
 def mulB (a b : RatBounds) : RatBounds :=
   ⟨min (min (a.lo * b.lo) (a.hi * b.lo)) (min (a.lo * b.hi) (a.hi * b.hi)),
    max (max (a.lo * b.lo) (a.hi * b.lo)) (max (a.lo * b.hi) (a.hi * b.hi))⟩
