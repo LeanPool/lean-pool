@@ -132,7 +132,7 @@ def project_of(module: str) -> str:
 
 
 def local_imports(root: Path, module: str, modules: set[str]) -> set[str] | None:
-    """Read one module's local transitive imports from Lake's setup file."""
+    """Read the pool modules in one module's Lake setup inventory."""
     setup = root / IR / (module.replace(".", "/") + ".setup.json")
     try:
         inventory = json.loads(setup.read_text())
@@ -140,30 +140,36 @@ def local_imports(root: Path, module: str, modules: set[str]) -> set[str] | None
             return None
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    return modules & set(inventory["importArts"])
+    return modules.intersection(inventory["importArts"])
 
 
-def local_closure(root: Path, project: str, modules: set[str]) -> set[str] | None:
-    """Read the project's local transitive imports from Lake's setup files.
+def local_closure(
+    root: Path,
+    project: str,
+    modules: set[str],
+    inventories: dict[str, set[str] | None] | None = None,
+) -> set[str] | None:
+    """Follow every reachable pool module's Lake setup inventory.
 
-    The entry module and `Imports` aggregate are read first: together they
-    import nearly every project source, and what they borrow from other
-    projects. A source that neither imports adds its own inventory. `Challenge`
-    is one in every project: it restates `Submission`'s theorems under the same
-    names, so no module can import both. Return None when an inventory that is
-    needed cannot be read.
+    An inventory includes all direct imports and can omit private imports of
+    those dependencies. Start from every project source, including `Challenge`,
+    and visit borrowed modules too. Return None if a reachable inventory is
+    unreadable. Callers can share the inventory cache within a fingerprint pass.
     """
-    entry = "LeanPool" + (f".{project}" if project else "")
-    own = {module for module in modules if project_of(module) == project}
-    aggregates = sorted(own & {entry, f"{entry}.Imports"})
-    closure: set[str] = set()
-    for module in [*aggregates, *sorted(own.difference(aggregates))]:
-        if module in closure:
-            continue
-        imports = local_imports(root, module, modules)
+    if inventories is None:
+        inventories = {}
+    closure = {module for module in modules if project_of(module) == project}
+    pending = list(closure)
+    while pending:
+        module = pending.pop()
+        if module not in inventories:
+            inventories[module] = local_imports(root, module, modules)
+        imports = inventories[module]
         if imports is None:
             return None
-        closure |= imports | {module}
+        discovered = imports - closure
+        closure.update(discovered)
+        pending.extend(discovered)
     return closure
 
 
@@ -215,8 +221,9 @@ def project_fingerprints(
 
     fingerprints = {}
     unbounded = []
+    inventories: dict[str, set[str] | None] = {}
     for project in sorted(projects or {project_of(module) for module in modules}):
-        closure = local_closure(root, project, modules)
+        closure = local_closure(root, project, modules, inventories)
         if closure is None:
             unbounded.append(project)
             closure = modules

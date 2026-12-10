@@ -893,6 +893,8 @@ def challenge_project(root: Path) -> set[str]:
         "LeanPool.P.Imports",
         {"LeanPool.P": {}, "LeanPool.P.Submission": {}, **main},
     )
+    inventory(root, "LeanPool.P.Main", {})
+    inventory(root, "LeanPool.P.Submission", main)
     inventory(
         root,
         "LeanPool.P.Challenge",
@@ -927,6 +929,53 @@ def test_source_outside_the_aggregates_adds_its_own_imports(
     (repository / "LeanPool" / "Z.lean").write_text("module\n-- changed\n")
     assert documentation.build_batches(repository, "lake", 60, 8)
     assert new_modules(analyzer) == ["LeanPool.A", *sorted(own), "LeanPool.Z"]
+
+
+def private_import_chain(root: Path) -> set[str]:
+    """Model a public aggregate with private imports across two projects."""
+    own = challenge_project(root)
+    (root / "LeanPool/P/Imports.lean").write_text(
+        "module\npublic import LeanPool.P.Main\n"
+    )
+    (root / "LeanPool/P/Main.lean").write_text("module\nimport LeanPool.Z\n")
+    (root / "LeanPool/Z.lean").write_text("module\nimport LeanPool.Hidden\n")
+    (root / "LeanPool/Hidden.lean").write_text("module\n")
+    inventory(root, "LeanPool.P.Challenge", {"LeanPool.P.Main": {}})
+    inventory(root, "LeanPool.P.Main", {"LeanPool.Z": {}})
+    inventory(root, "LeanPool.Z", {"LeanPool.Hidden": {}})
+    inventory(root, "LeanPool.Hidden", {})
+    return own
+
+
+def test_fingerprints_follow_private_imports_transitively(repository: Path) -> None:
+    """A private dependency omitted by an aggregate still invalidates its pages."""
+    own = private_import_chain(repository)
+    modules = set(documentation.module_sources(repository))
+    compile_modules(repository)
+    fingerprint = documentation.project_fingerprints(repository, {"P"})
+
+    (repository / "LeanPool.lean").write_text("module\n-- unrelated edit\n")
+    assert documentation.project_fingerprints(repository, {"P"}) == fingerprint
+    (repository / "LeanPool/Z.lean").write_text(
+        "module\nimport LeanPool.Hidden\n-- edit\n"
+    )
+    after_direct = documentation.project_fingerprints(repository, {"P"})
+    assert after_direct != fingerprint
+    compile_modules(repository, "changed", "LeanPool.Hidden", artifact="olean.private")
+    assert documentation.project_fingerprints(repository, {"P"}) != after_direct
+    assert documentation.local_closure(repository, "P", modules) == own | {
+        "LeanPool.Hidden",
+        "LeanPool.Z",
+    }
+
+
+def test_unreadable_borrowed_inventory_hashes_the_whole_pool(repository: Path) -> None:
+    """A missing inventory across a private edge triggers the conservative fallback."""
+    private_import_chain(repository)
+    (repository / documentation.IR / "LeanPool/Z.setup.json").unlink()
+    fingerprint = documentation.project_fingerprints(repository, {"P"})
+    (repository / "LeanPool.lean").write_text("module\n-- unrelated edit\n")
+    assert documentation.project_fingerprints(repository, {"P"}) != fingerprint
 
 
 @pytest.mark.parametrize("contents", [None, "broken", '{"name": "LeanPool.P.Main"}'])
