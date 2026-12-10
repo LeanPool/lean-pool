@@ -33,6 +33,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/AiyagariEquilibrium       https://github.com/LeanEconomics/LeanEconomics
   LeanPool/AldousLyons               https://github.com/vidick/MIPRE-formalization
   LeanPool/AlmostInvariantSubspaces  https://github.com/jackryan225/almost-invariant-subspaces
+  LeanPool/AnalyticMinimizers        https://github.com/lean-dojo/PDEAtlas
   LeanPool/AndersonConjecture        https://github.com/frenzymath/Anderson-Conjecture
   LeanPool/AnomalousDiffusion        https://github.com/scottnarmstrong/AVAnomalousDiffusion
   LeanPool/ApollonianSuperharmonic   https://github.com/wpegden/superharmonic
@@ -153,6 +154,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/ElboimSly                 https://github.com/scottnarmstrong/elboim-sly
   LeanPool/EllipticPDE               https://github.com/alejandro-soto-franco/EllipticPDE
   LeanPool/Erdos111                  https://github.com/plasma-ai/erdos-111
+  LeanPool/Erdos1127                 https://github.com/xccElephant/zfc-forcing-lean
   LeanPool/Erdos1196                 https://github.com/math-inc/Erdos1196
   LeanPool/Erdos132ConvexK3          https://github.com/lyfar/erdos-132-convex-k3-lean
   LeanPool/Erdos132N14               https://github.com/lyfar/erdos-132-moment-obstruction-lean
@@ -198,6 +200,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/FiniteStateNormality      https://github.com/xiangyazi24/finite-state-randomness-public
   LeanPool/FiniteStrictKMSLocality   https://github.com/VanGogh7777/c113-lean
   LeanPool/FiveEighthsTheorem        https://github.com/ldct/lean-monorepo
+  LeanPool/FixedSunPlanetaryKAM      https://github.com/scottnarmstrong/KAM-dev
   LeanPool/FixedTargetFourierLimits  https://github.com/VanGogh7777/c153-lean
   LeanPool/Flean                     https://github.com/josephmckinsey/flean
   LeanPool/FltRegular                https://github.com/leanprover-community/flt-regular
@@ -398,6 +401,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/RadoNumbersLastException  https://github.com/mathdiscoveries/rado-numbers-last-exception
   LeanPool/RamanujanNagell           https://github.com/BarinderBanwait/ramanujan_nagell
   LeanPool/RamseyReservoir           https://github.com/Egly443/lean-ramsey-reservoir
+  LeanPool/RareDistances             https://github.com/dwijm12/erdos-132
   LeanPool/RareSubtreePatterns       https://github.com/igor-kortchemski/rare-subtree-patterns
   LeanPool/Ratpoints                 https://github.com/MichaelStollBayreuth/RatpointsLean
   LeanPool/ReadL1                    https://github.com/zblore/fc-read-l1
@@ -457,6 +461,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Superorthogonality        https://github.com/roos-j/lean-superorthogonality
   LeanPool/SuzukiCancellation        https://github.com/BryceT233/Foresight-Quantum-Formalization-Projects
   LeanPool/SyntheticEuclid4          https://github.com/ah1112/synthetic_euclid_4
+  LeanPool/TernaryGoldbach           https://github.com/calr3/ternary-goldbach
   LeanPool/TetrahedronPacking        https://github.com/michaellady/tetrahedron-packing-lean
   LeanPool/ThreeGap                  https://github.com/ElVec1o/five-distance-sharp
   LeanPool/ToposTheoreticBridges     https://github.com/mycaule/lean-pool
@@ -551,6 +556,7 @@ MIT permission notice that follows them.
   LeanPool/InflationTermination      https://github.com/williamjblair/inflation-termination
   LeanPool/KaltonPeck                https://github.com/adas1236/KaltonPeck
   LeanPool/KaltonRoberts             https://github.com/boonsuan/KaltonRoberts
+  LeanPool/KleinGordonDerivation     https://github.com/gpartin/LeanKleinGordonDerivation
   LeanPool/Kuramoto                  https://github.com/velvetmonkey/kuramoto-lean
   LeanPool/LatticeDiracDerivation    https://github.com/gpartin/LeanDiracDerivation
   LeanPool/LatticeTriangle           https://github.com/AxiomMath/lattice-triangle
@@ -561,6 +567,7 @@ MIT permission notice that follows them.
 
   LeanPool/LeanStationaryHarmonicMaps
                                      https://github.com/BrookWW/LeanStationaryHarmonicMaps
+  LeanPool/MaximumMatching           https://github.com/ziyang-theory/maximum_matching
   LeanPool/NaslundCounterexample     https://github.com/JD-Jones-ASES/ns-lean
   LeanPool/Nivat                     https://github.com/boonsuan/nivat
   LeanPool/PCFTheory                 https://github.com/YnirPaz/PCF-Theory
