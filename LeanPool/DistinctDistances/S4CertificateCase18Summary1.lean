@@ -39,39 +39,10 @@ private theorem case18Rows1LeftChecked :
       case18Rows1LeftRows = case18Rows1LeftSummary := by
   s4_check_equality
 
-private noncomputable def case18Rows1RightLeftRows : WTree Tag :=
-  s4_subtree% case18Rows1RightRows 1 0
-
-private noncomputable def case18Rows1RightRightRows : WTree Tag :=
-  s4_subtree% case18Rows1RightRows 1 1
-
-private noncomputable def case18Rows1RightLeftSummary : PackedSummary :=
-  s4_summary% 18, case18Rows1RightLeftRows
-
-private noncomputable def case18Rows1RightRightSummary : PackedSummary :=
-  s4_summary% 18, case18Rows1RightRightRows
-
-private theorem case18Rows1RightLeftChecked :
-    replaySummaryWithSharedEntries (caseY.get 18) (caseY.get 19)
-      case18Rows1RightLeftRows = case18Rows1RightLeftSummary := by
-  s4_check_equality
-
-private theorem case18Rows1RightRightChecked :
-    replaySummaryWithSharedEntries (caseY.get 18) (caseY.get 19)
-      case18Rows1RightRightRows = case18Rows1RightRightSummary := by
-  s4_check_equality
-
-private theorem case18Rows1RightCombined :
-    case18Rows1RightLeftSummary.combine case18Rows1RightRightSummary = case18Rows1RightSummary := by
-  s4_check_equality
-
 private theorem case18Rows1RightChecked :
     replaySummaryWithSharedEntries (caseY.get 18) (caseY.get 19)
       case18Rows1RightRows = case18Rows1RightSummary := by
-  as_aux_lemma =>
-    exact replaySummaryWithSharedEntries_of_children
-      (rfl : case18Rows1RightRows = .node case18Rows1RightLeftRows case18Rows1RightRightRows)
-      case18Rows1RightLeftChecked case18Rows1RightRightChecked case18Rows1RightCombined
+  s4_check_equality
 
 private theorem case18Rows1Combined :
     case18Rows1LeftSummary.combine case18Rows1RightSummary = case18Summary1 := by
