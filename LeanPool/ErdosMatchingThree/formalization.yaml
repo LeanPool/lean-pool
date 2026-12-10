@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Erdős matching conjecture for families with no three pairwise disjoint
+    sets
+  description: Proves the sharp two-star bound and equality classification for uniform
+    families in two ranges and for biased measure with 0 < p ≤ 1/3. The proof develops
+    shifting, product-measure comparison, and stability estimates for uniform slices.
+    The biased result also bounds the measure of families with fractional matching
+    number below three and the tail of countable weighted sums of Bernoulli variables.
+  authors:
+  - Daniel-Antoniu Bence-Muk
+  license: MIT
+classification:
+  msc2020:
+  - 05D05
+  - 60C05
+sources:
+- title: On the Erdős Matching Conjecture for Families with No Three Pairwise Disjoint
+    Sets
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.25019517
+- title: 'The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases r = 4, 5 and 6'
+  relationship: background
+  id: https://doi.org/10.5281/zenodo.24608317
+- title: Optimizing stakes in simultaneous bets
+  relationship: background
+  id: https://doi.org/10.30757/ALEA.v20-07
+related_formalizations:
+- name: bence-muk/emc-three-disjoint
+  id: https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616
+  relationship: adapts
+  note: 'Source revision recorded on import: bb5bce14e0ce6e09da767f16950c9037cb50c616.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: UniformEMC.U1
+  - declaration: UniformEMC.U2
+  - declaration: FullEMC.emc_p_le_third
+  - declaration: FullEMC.emc_eq_iff
+  - declaration: FullEMC.csoka_countable
+automation:
+  methods:
+  - method: agent
+  notes: >-
+    Daniel-Antoniu Bence-Muk directed the Kogaion workflow. He credits Opus 5.5 and Neon with generating proofs and Lean code.
+review:
+  status: unchecked
