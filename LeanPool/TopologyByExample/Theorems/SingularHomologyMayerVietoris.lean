@@ -2156,8 +2156,7 @@ theorem sdAff_support_props (R : Type) [CommRing R] (m : ℕ) (n : ℕ) :
       obtain ⟨k, _, hk⟩ := mem_support_finset_sum hu
       rw [map_smul, map_smul] at hk
       have hk' := Finsupp.support_smul hk
-      change u ∈ (Finsupp.mapDomain (Fin.cons (barycenterOf w))
-        (sdAff R m n (Finsupp.single (w ∘ k.succAbove) 1))).support at hk'
+      simp only [coneAff, Finsupp.lmapDomain_apply] at hk'
       obtain ⟨u', hu', rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hk')
       have ih' := ih (w ∘ k.succAbove) u' hu'
       have hface_hull : ∀ p, InSimplexHull (w ∘ k.succAbove) p → InSimplexHull w p := by
