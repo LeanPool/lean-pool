@@ -105,16 +105,6 @@ private noncomputable def ev0 : List ℕ :=
   0, 0, 72, 72, 72, 72, 51, 51, 51, 51, 51, 51, 51, 51]
 
 -- Replay both sides of each checkpoint separately to bound the kernel's table cache.
-private noncomputable local instance (priority := high) replayCount0Prefix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg0.take 189) (ev0.take 189)
-      0 6456368 = true) :=
-  P.decideSumEvESplit (middle := 2616432) 84 (by decide +kernel) (by decide +kernel)
-
-private noncomputable local instance (priority := high) replayCount0Suffix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg0.drop 189) (ev0.drop 189)
-      6456368 12104560 = true) :=
-  P.decideSumEvESplit (middle := 9179056) 100 (by decide +kernel) (by decide +kernel)
-
 private noncomputable local instance (priority := high) replayCount0 :
     Decidable (P.sumEvE 20 2 qt ow qmFlat seg0 ev0 0 12104560 = true) :=
   P.decideSumEvESplit (middle := 6456368) 189 (by decide +kernel)
@@ -203,16 +193,6 @@ private noncomputable def ev1 : List ℕ :=
   0, 0, 91, 91, 0, 0, 91, 91, 0, 0, 68, 68, 68, 68, 91, 91, 0, 0, 68, 68, 68, 68, 91, 91, 0, 0, 91,
   91, 0, 0, 91, 91, 0, 0, 91, 91]
 
-private noncomputable local instance (priority := high) replayCount1Prefix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg1.take 176) (ev1.take 176)
-      0 15119264 = true) :=
-  P.decideSumEvESplit (middle := 6788736) 84 (by decide +kernel) (by decide +kernel)
-
-private noncomputable local instance (priority := high) replayCount1Suffix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg1.drop 176) (ev1.drop 176)
-      15119264 41580064 = true) :=
-  P.decideSumEvESplit (middle := 28607392) 72 (by decide +kernel) (by decide +kernel)
-
 private noncomputable local instance (priority := high) replayCount1 :
     Decidable (P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 41580064 = true) :=
   P.decideSumEvESplit (middle := 15119264) 176 (by decide +kernel)
@@ -285,16 +265,6 @@ private noncomputable def ev2 : List ℕ :=
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 62, 62, 62, 0, 0, 0, 0, 62, 62, 62, 62, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 126, 126, 126, 126, 0, 0, 0, 0, 72, 72, 72, 72, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 72, 72, 72, 0, 0, 0, 0, 72, 72, 72, 72]
-
-private noncomputable local instance (priority := high) replayCount2Prefix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg2.take 176) (ev2.take 176)
-      0 4370752 = true) :=
-  P.decideSumEvESplit (middle := 1655680) 72 (by decide +kernel) (by decide +kernel)
-
-private noncomputable local instance (priority := high) replayCount2Suffix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg2.drop 176) (ev2.drop 176)
-      4370752 12550864 = true) :=
-  P.decideSumEvESplit (middle := 7542016) 52 (by decide +kernel) (by decide +kernel)
 
 private noncomputable local instance (priority := high) replayCount2 :
     Decidable (P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 12550864 = true) :=
@@ -613,16 +583,6 @@ private noncomputable def ev3 : List ℕ :=
   51, 131, 51, 131, 100, 100, 100, 100, 126, 126, 126, 126, 53, 131, 53, 131, 51, 131, 51, 131, 100,
   100, 103, 103, 54, 54, 54, 54, 53, 131, 53, 131, 54, 54, 54, 54, 100, 100, 103, 103, 126, 126,
   126, 126, 53, 131, 53]
-
-private noncomputable local instance (priority := high) replayCount3Prefix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg3.take 104) (ev3.take 104)
-      0 18864336 = true) :=
-  P.decideSumEvESplit (middle := 8691216) 53 (by decide +kernel) (by decide +kernel)
-
-private noncomputable local instance (priority := high) replayCount3Suffix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg3.drop 104) (ev3.drop 104)
-      18864336 41811632 = true) :=
-  P.decideSumEvESplit (middle := 41462992) 651 (by decide +kernel) (by decide +kernel)
 
 private noncomputable local instance (priority := high) replayCount3 :
     Decidable (P.sumEvE 20 2 qt ow qmFlat seg3 ev3 0 41811632 = true) :=
@@ -946,16 +906,6 @@ private noncomputable def ev4 : List ℕ :=
   68, 68, 68, 97, 97, 97, 97, 126, 126, 126, 126, 100, 100, 0, 0, 72, 72, 72, 72, 100, 100, 0, 0,
   101, 101, 68, 68, 101, 101, 93, 93, 101, 101, 68, 68, 101, 101, 93, 93, 101, 101, 93]
 
-private noncomputable local instance (priority := high) replayCount4Prefix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg4.take 1376) (ev4.take 1376)
-      0 2836176 = true) :=
-  P.decideSumEvESplit (middle := 918032) 135 (by decide +kernel) (by decide +kernel)
-
-private noncomputable local instance (priority := high) replayCount4Suffix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg4.drop 1376) (ev4.drop 1376)
-      2836176 2836176 = true) :=
-  P.decideSumEvESplit (middle := 2836176) 71 (by decide +kernel) (by decide +kernel)
-
 private noncomputable local instance (priority := high) replayCount4 :
     Decidable (P.sumEvE 20 2 qt ow qmFlat seg4 ev4 0 2836176 = true) :=
   P.decideSumEvESplit (middle := 2836176) 1376 (by decide +kernel)
@@ -1271,16 +1221,6 @@ private noncomputable def ev5 : List ℕ :=
   62, 62, 62, 67, 67, 67, 67, 72, 126, 72, 126, 0, 0, 0, 0, 72, 72, 72, 72, 0, 0, 0, 0, 68, 68, 68,
   68, 67, 67, 67, 67, 68, 68, 68, 68, 67, 67, 67, 67, 126, 126, 126, 126, 0, 0, 0, 0, 51, 51, 51,
   51, 0, 0, 0, 0, 68, 68, 68, 68, 67, 67, 67, 67, 68, 68, 68, 68, 67, 67, 67]
-
-private noncomputable local instance (priority := high) replayCount5Prefix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg5.take 964) (ev5.take 964)
-      0 7661408 = true) :=
-  P.decideSumEvESplit (middle := 1239168) 547 (by decide +kernel) (by decide +kernel)
-
-private noncomputable local instance (priority := high) replayCount5Suffix :
-    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg5.drop 964) (ev5.drop 964)
-      7661408 9475008 = true) :=
-  P.decideSumEvESplit (middle := 7872768) 390 (by decide +kernel) (by decide +kernel)
 
 private noncomputable local instance (priority := high) replayCount5 :
     Decidable (P.sumEvE 20 2 qt ow qmFlat seg5 ev5 0 9475008 = true) :=

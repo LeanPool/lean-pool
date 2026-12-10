@@ -10,7 +10,6 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.OrbitReplay
-import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -45,12 +44,6 @@ private noncomputable def seg0 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev0 : List ℕ := []
 
--- Check adjacent portions separately to bound the kernel's table cache.
-private noncomputable local instance (priority := high) replayCount0 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg0 ev0
-      0 3117841200 = true) :=
-  P.decideSumEvESplit (middle := 1350464400) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg0 ev0 0 total = true } :=
   ⟨3117841200, by decide +kernel⟩
@@ -79,11 +72,6 @@ private noncomputable def seg1 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev1 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount1 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg1 ev1
-      0 4066824240 = true) :=
-  P.decideSumEvESplit (middle := 1792253520) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg1 ev1 0 total = true } :=
@@ -114,11 +102,6 @@ private noncomputable def seg2 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev2 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount2 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg2 ev2
-      0 4501682640 = true) :=
-  P.decideSumEvESplit (middle := 2098786320) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg2 ev2 0 total = true } :=
   ⟨4501682640, by decide +kernel⟩
@@ -147,11 +130,6 @@ private noncomputable def seg3 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev3 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount3 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg3 ev3
-      0 451013040 = true) :=
-  P.decideSumEvESplit (middle := 221554800) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount3 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg3 ev3 0 total = true } :=
@@ -182,11 +160,6 @@ private noncomputable def seg4 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev4 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount4 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg4 ev4
-      0 1408685040 = true) :=
-  P.decideSumEvESplit (middle := 282791520) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount4 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg4 ev4 0 total = true } :=
   ⟨1408685040, by decide +kernel⟩
@@ -215,11 +188,6 @@ private noncomputable def seg5 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev5 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount5 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg5 ev5
-      0 3259513440 = true) :=
-  P.decideSumEvESplit (middle := 1369929600) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount5 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg5 ev5 0 total = true } :=
@@ -250,11 +218,6 @@ private noncomputable def seg6 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev6 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount6 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg6 ev6
-      0 3920382720 = true) :=
-  P.decideSumEvESplit (middle := 2018105280) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount6 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg6 ev6 0 total = true } :=
   ⟨3920382720, by decide +kernel⟩
@@ -283,11 +246,6 @@ private noncomputable def seg7 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev7 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount7 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg7 ev7
-      0 2779174080 = true) :=
-  P.decideSumEvESplit (middle := 2442791520) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount7 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg7 ev7 0 total = true } :=
@@ -318,11 +276,6 @@ private noncomputable def seg8 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev8 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount8 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg8 ev8
-      0 674521920 = true) :=
-  P.decideSumEvESplit (middle := 338114880) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount8 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg8 ev8 0 total = true } :=
   ⟨674521920, by decide +kernel⟩
@@ -351,11 +304,6 @@ private noncomputable def seg9 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev9 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount9 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg9 ev9
-      0 3759509520 = true) :=
-  P.decideSumEvESplit (middle := 1466593920) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount9 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg9 ev9 0 total = true } :=
@@ -386,11 +334,6 @@ private noncomputable def seg10 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev10 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount10 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg10 ev10
-      0 6060307680 = true) :=
-  P.decideSumEvESplit (middle := 3147452640) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount10 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg10 ev10 0 total = true } :=
   ⟨6060307680, by decide +kernel⟩
@@ -419,11 +362,6 @@ private noncomputable def seg11 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev11 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount11 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg11 ev11
-      0 8121594240 = true) :=
-  P.decideSumEvESplit (middle := 3688668000) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount11 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg11 ev11 0 total = true } :=
@@ -454,11 +392,6 @@ private noncomputable def seg12 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev12 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount12 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg12 ev12
-      0 3015565920 = true) :=
-  P.decideSumEvESplit (middle := 2657121120) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount12 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg12 ev12 0 total = true } :=
   ⟨3015565920, by decide +kernel⟩
@@ -487,11 +420,6 @@ private noncomputable def seg13 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev13 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount13 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg13 ev13
-      0 3061414080 = true) :=
-  P.decideSumEvESplit (middle := 1334887200) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount13 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg13 ev13 0 total = true } :=
@@ -522,11 +450,6 @@ private noncomputable def seg14 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev14 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount14 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg14 ev14
-      0 4572308160 = true) :=
-  P.decideSumEvESplit (middle := 2178851040) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount14 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg14 ev14 0 total = true } :=
   ⟨4572308160, by decide +kernel⟩
@@ -555,11 +478,6 @@ private noncomputable def seg15 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev15 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount15 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg15 ev15
-      0 5157452160 = true) :=
-  P.decideSumEvESplit (middle := 2578299840) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount15 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg15 ev15 0 total = true } :=
@@ -590,11 +508,6 @@ private noncomputable def seg16 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev16 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount16 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg16 ev16
-      0 227856960 = true) :=
-  P.decideSumEvESplit (middle := 116271360) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount16 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg16 ev16 0 total = true } :=
   ⟨227856960, by decide +kernel⟩
@@ -623,11 +536,6 @@ private noncomputable def seg17 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev17 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount17 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg17 ev17
-      0 1901617920 = true) :=
-  P.decideSumEvESplit (middle := 824806080) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount17 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg17 ev17 0 total = true } :=
@@ -658,11 +566,6 @@ private noncomputable def seg18 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev18 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount18 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg18 ev18
-      0 1870189920 = true) :=
-  P.decideSumEvESplit (middle := 1019849760) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount18 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg18 ev18 0 total = true } :=
   ⟨1870189920, by decide +kernel⟩
@@ -691,11 +594,6 @@ private noncomputable def seg19 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev19 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount19 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg19 ev19
-      0 1665523440 = true) :=
-  P.decideSumEvESplit (middle := 1459376640) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount19 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg19 ev19 0 total = true } :=
@@ -726,11 +624,6 @@ private noncomputable def seg20 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev20 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount20 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg20 ev20
-      0 1225152720 = true) :=
-  P.decideSumEvESplit (middle := 219641040) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount20 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg20 ev20 0 total = true } :=
   ⟨1225152720, by decide +kernel⟩
@@ -759,11 +652,6 @@ private noncomputable def seg21 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev21 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount21 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg21 ev21
-      0 3841866720 = true) :=
-  P.decideSumEvESplit (middle := 2470893120) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount21 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg21 ev21 0 total = true } :=
@@ -794,11 +682,6 @@ private noncomputable def seg22 : List (ℕ × ℕ) :=
 evaluated leaf. -/
 private noncomputable def ev22 : List ℕ := []
 
-private noncomputable local instance (priority := high) replayCount22 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg22 ev22
-      0 5668073280 = true) :=
-  P.decideSumEvESplit (middle := 2436681600) 40 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount22 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg22 ev22 0 total = true } :=
   ⟨5668073280, by decide +kernel⟩
@@ -827,11 +710,6 @@ private noncomputable def seg23 : List (ℕ × ℕ) :=
 /-- Evidence: `i + 1` for a leaf killed by the `i`-th quadruple of `qmFlat`, `0` (or nothing) for an
 evaluated leaf. -/
 private noncomputable def ev23 : List ℕ := []
-
-private noncomputable local instance (priority := high) replayCount23 :
-    Decidable (P.sumEvE 20 6 qt ow qmFlat seg23 ev23
-      0 455099040 = true) :=
-  P.decideSumEvESplit (middle := 218714400) 40 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount23 :
     { total : ℕ // P.sumEvE 20 6 qt ow qmFlat seg23 ev23 0 total = true } :=

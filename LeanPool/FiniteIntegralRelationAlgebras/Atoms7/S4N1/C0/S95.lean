@@ -10,7 +10,6 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Cert.SegmentReplay
-import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -341,12 +340,6 @@ private noncomputable def ev0 : List ℕ :=
   62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62,
   62, 77, 77, 62, 62, 77, 77, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 77, 77, 62, 62, 77]
 
--- Check adjacent portions separately to bound the kernel's table cache.
-private noncomputable local instance (priority := high) replayCount0 :
-    Decidable (P.sumEvE 20 4 qt ow qmFlat seg0 ev0
-      0 751787232 = true) :=
-  P.decideSumEvESplit (middle := 364487568) 54 (by decide +kernel) (by decide +kernel)
-
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg0 ev0 0 total = true } :=
   ⟨751787232, by decide +kernel⟩
@@ -674,11 +667,6 @@ private noncomputable def ev1 : List ℕ :=
   62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 77, 77, 62, 62, 77, 77, 62, 62, 62, 62, 62, 62, 62,
   62, 62, 62, 77, 77, 62, 62, 77, 77, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62,
   62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62]
-
-private noncomputable local instance (priority := high) replayCount1 :
-    Decidable (P.sumEvE 20 4 qt ow qmFlat seg1 ev1
-      0 0 = true) :=
-  P.decideSumEvESplit (middle := 0) 659 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg1 ev1 0 total = true } :=
