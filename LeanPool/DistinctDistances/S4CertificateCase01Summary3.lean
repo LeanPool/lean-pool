@@ -106,10 +106,68 @@ private theorem bandFirstChecked :
       bandFirstRows = bandFirstSummary := by
   s4_check_equality
 
+private noncomputable def bandSecondLeftRows : WTree Tag :=
+  s4_subtree% bandSecondRows 1 0
+
+private noncomputable def bandSecondRightRows : WTree Tag :=
+  s4_subtree% bandSecondRows 1 1
+
+private noncomputable def bandSecondLeftSummary : PackedSummary :=
+  s4_summary% 1, bandSecondLeftRows
+
+private noncomputable def bandSecondRightSummary : PackedSummary :=
+  s4_summary% 1, bandSecondRightRows
+
+private theorem bandSecondLeftChecked :
+    replaySummaryWithSharedEntries (caseY.get 1) (caseY.get 2)
+      bandSecondLeftRows = bandSecondLeftSummary := by
+  s4_check_equality
+
+private noncomputable def bandSecondRightLeftRows : WTree Tag :=
+  s4_subtree% bandSecondRightRows 1 0
+
+private noncomputable def bandSecondRightRightRows : WTree Tag :=
+  s4_subtree% bandSecondRightRows 1 1
+
+private noncomputable def bandSecondRightLeftSummary : PackedSummary :=
+  s4_summary% 1, bandSecondRightLeftRows
+
+private noncomputable def bandSecondRightRightSummary : PackedSummary :=
+  s4_summary% 1, bandSecondRightRightRows
+
+private theorem bandSecondRightLeftChecked :
+    replaySummaryWithSharedEntries (caseY.get 1) (caseY.get 2)
+      bandSecondRightLeftRows = bandSecondRightLeftSummary := by
+  s4_check_equality
+
+private theorem bandSecondRightRightChecked :
+    replaySummaryWithSharedEntries (caseY.get 1) (caseY.get 2)
+      bandSecondRightRightRows = bandSecondRightRightSummary := by
+  s4_check_equality
+
+private theorem bandSecondRightCombined :
+    bandSecondRightLeftSummary.combine bandSecondRightRightSummary = bandSecondRightSummary := by
+  s4_check_equality
+
+private theorem bandSecondRightChecked :
+    replaySummaryWithSharedEntries (caseY.get 1) (caseY.get 2)
+      bandSecondRightRows = bandSecondRightSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_of_children
+      (rfl : bandSecondRightRows = .node bandSecondRightLeftRows bandSecondRightRightRows)
+      bandSecondRightLeftChecked bandSecondRightRightChecked bandSecondRightCombined
+
+private theorem bandSecondCombined :
+    bandSecondLeftSummary.combine bandSecondRightSummary = bandSecondSummary := by
+  s4_check_equality
+
 private theorem bandSecondChecked :
     replaySummaryWithSharedEntries (caseY.get 1) (caseY.get 2)
       bandSecondRows = bandSecondSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_of_children
+      (rfl : bandSecondRows = .node bandSecondLeftRows bandSecondRightRows)
+      bandSecondLeftChecked bandSecondRightChecked bandSecondCombined
 
 private theorem bandCombinedSummary :
     bandFirstSummary.combine bandSecondSummary = rightSecondSummary := by

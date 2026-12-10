@@ -35,10 +35,39 @@ private theorem firstChecked :
       firstRows = firstSummary := by
   s4_check_equality
 
+private noncomputable def secondLeftRows : WTree Tag :=
+  s4_subtree% secondRows 1 0
+
+private noncomputable def secondRightRows : WTree Tag :=
+  s4_subtree% secondRows 1 1
+
+private noncomputable def secondLeftSummary : PackedSummary :=
+  s4_summary% 11, secondLeftRows
+
+private noncomputable def secondRightSummary : PackedSummary :=
+  s4_summary% 11, secondRightRows
+
+private theorem secondLeftChecked :
+    replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
+      secondLeftRows = secondLeftSummary := by
+  s4_check_equality
+
+private theorem secondRightChecked :
+    replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
+      secondRightRows = secondRightSummary := by
+  s4_check_equality
+
+private theorem secondCombined :
+    secondLeftSummary.combine secondRightSummary = secondSummary := by
+  s4_check_equality
+
 private theorem secondChecked :
     replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
       secondRows = secondSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_of_children
+      (rfl : secondRows = .node secondLeftRows secondRightRows)
+      secondLeftChecked secondRightChecked secondCombined
 
 private theorem combinedSharedSummary : firstSummary.combine secondSummary = case11Summary3 := by
   s4_check_equality

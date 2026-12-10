@@ -120,10 +120,39 @@ private theorem tailFirstChecked :
       tailFirstRows = tailFirstSummary := by
   s4_check_equality
 
+private noncomputable def tailSecondLeftRows : WTree Tag :=
+  s4_subtree% tailSecondRows 1 0
+
+private noncomputable def tailSecondRightRows : WTree Tag :=
+  s4_subtree% tailSecondRows 1 1
+
+private noncomputable def tailSecondLeftSummary : PackedSummary :=
+  s4_summary% 6, tailSecondLeftRows
+
+private noncomputable def tailSecondRightSummary : PackedSummary :=
+  s4_summary% 6, tailSecondRightRows
+
+private theorem tailSecondLeftChecked :
+    replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
+      tailSecondLeftRows = tailSecondLeftSummary := by
+  s4_check_equality
+
+private theorem tailSecondRightChecked :
+    replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
+      tailSecondRightRows = tailSecondRightSummary := by
+  s4_check_equality
+
+private theorem tailSecondCombined :
+    tailSecondLeftSummary.combine tailSecondRightSummary = tailSecondSummary := by
+  s4_check_equality
+
 private theorem tailSecondChecked :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       tailSecondRows = tailSecondSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_of_children
+      (rfl : tailSecondRows = .node tailSecondLeftRows tailSecondRightRows)
+      tailSecondLeftChecked tailSecondRightChecked tailSecondCombined
 
 private theorem tailCombinedSummary :
     tailFirstSummary.combine tailSecondSummary = bandSecondSummary := by

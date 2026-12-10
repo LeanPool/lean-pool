@@ -397,6 +397,45 @@ theorem replaySummary_eq_of_cachedQuarter (lower upper : ℚ) (rows : WTree Tag)
     replaySummary 256 params.box (params.buildInt lower upper) rows = summary :=
   replaySummary_eq_of_sharedDenominator params lower upper (replaySummary_eq_of_cached verified)
 
+/-- Propose a parent summary and verify it with independent kernel checks of both child
+summaries and their combination. -/
+macro documentation:docComment "s4_verify_binary " verified:ident ", " caseIndex:num ", "
+    rows:ident ", " summary:ident : command => do
+  let upperIndex := Lean.Syntax.mkNumLit (toString (caseIndex.getNat + 1))
+  let lower ← `(term| caseY.get $caseIndex)
+  let upper ← `(term| caseY.get $upperIndex)
+  let childName (suffix : String) := Lean.mkIdentFrom rows (rows.getId.appendAfter suffix)
+  let leftRows := childName "LeftRows"
+  let rightRows := childName "RightRows"
+  let leftSummary := childName "LeftSummary"
+  let rightSummary := childName "RightSummary"
+  let leftChecked := childName "LeftChecked"
+  let rightChecked := childName "RightChecked"
+  let combined := childName "Combined"
+  `($documentation:docComment noncomputable def $summary : PackedSummary :=
+      s4_summary% $caseIndex, $rows
+    private noncomputable def $leftRows : WTree Tag :=
+      s4_subtree% $rows 1 0
+    private noncomputable def $rightRows : WTree Tag :=
+      s4_subtree% $rows 1 1
+    private noncomputable def $leftSummary : PackedSummary :=
+      s4_summary% $caseIndex, $leftRows
+    private noncomputable def $rightSummary : PackedSummary :=
+      s4_summary% $caseIndex, $rightRows
+    private theorem $leftChecked :
+        replaySummaryWithCachedRows $lower $upper $leftRows = $leftSummary := by
+      s4_check_equality
+    private theorem $rightChecked :
+        replaySummaryWithCachedRows $lower $upper $rightRows = $rightSummary := by
+      s4_check_equality
+    private theorem $combined : PackedSummary.combine $leftSummary $rightSummary = $summary := by
+      s4_check_equality
+    private theorem $verified :
+        replaySummaryWithCachedRows $lower $upper $rows = $summary := by
+      as_aux_lemma =>
+        exact replaySummaryWithCachedRows_of_children
+          (rfl : $rows = .node $leftRows $rightRows) $leftChecked $rightChecked $combined)
+
 namespace CachedQuarterReplay
 
 open Lean Elab Tactic
