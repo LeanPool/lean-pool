@@ -22,10 +22,39 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 1 of case 19. -/
 noncomputable def case19Summary1 : PackedSummary := s4_summary% 19, case19Rows1
 
+private noncomputable def case19Rows1LeftRows : WTree Tag :=
+  s4_subtree% case19Rows1 1 0
+
+private noncomputable def case19Rows1RightRows : WTree Tag :=
+  s4_subtree% case19Rows1 1 1
+
+private noncomputable def case19Rows1LeftSummary : PackedSummary :=
+  s4_summary% 19, case19Rows1LeftRows
+
+private noncomputable def case19Rows1RightSummary : PackedSummary :=
+  s4_summary% 19, case19Rows1RightRows
+
+private theorem case19Rows1LeftChecked :
+    replaySummaryWithCachedRows (caseY.get 19) (caseY.get 20)
+      case19Rows1LeftRows = case19Rows1LeftSummary := by
+  s4_check_equality
+
+private theorem case19Rows1RightChecked :
+    replaySummaryWithCachedRows (caseY.get 19) (caseY.get 20)
+      case19Rows1RightRows = case19Rows1RightSummary := by
+  s4_check_equality
+
+private theorem case19Rows1Combined :
+    case19Rows1LeftSummary.combine case19Rows1RightSummary = case19Summary1 := by
+  s4_check_equality
+
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 19) (caseY.get 20)
       case19Rows1 = case19Summary1 := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_children
+      (rfl : case19Rows1 = .node case19Rows1LeftRows case19Rows1RightRows)
+      case19Rows1LeftChecked case19Rows1RightChecked case19Rows1Combined
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case19Build case19Rows1 case19Summary1 :=

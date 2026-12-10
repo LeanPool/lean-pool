@@ -36,10 +36,39 @@ private theorem leftReplay :
       leftRows = leftSummary := by
   s4_check_equality
 
+private noncomputable def rightLeftRows : WTree Tag :=
+  s4_subtree% rightRows 1 0
+
+private noncomputable def rightRightRows : WTree Tag :=
+  s4_subtree% rightRows 1 1
+
+private noncomputable def rightLeftSummary : PackedSummary :=
+  s4_summary% 15, rightLeftRows
+
+private noncomputable def rightRightSummary : PackedSummary :=
+  s4_summary% 15, rightRightRows
+
+private theorem rightLeftChecked :
+    replaySummaryWithCachedRows (caseY.get 15) (caseY.get 16)
+      rightLeftRows = rightLeftSummary := by
+  s4_check_equality
+
+private theorem rightRightChecked :
+    replaySummaryWithCachedRows (caseY.get 15) (caseY.get 16)
+      rightRightRows = rightRightSummary := by
+  s4_check_equality
+
+private theorem rightCombined :
+    rightLeftSummary.combine rightRightSummary = rightSummary := by
+  s4_check_equality
+
 private theorem rightReplay :
     replaySummaryWithCachedRows (caseY.get 15) (caseY.get 16)
       rightRows = rightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_children
+      (rfl : rightRows = .node rightLeftRows rightRightRows)
+      rightLeftChecked rightRightChecked rightCombined
 
 private theorem combinedSummary : leftSummary.combine rightSummary = case15Summary1 := by
   s4_check_equality
