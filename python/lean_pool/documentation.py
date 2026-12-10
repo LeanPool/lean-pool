@@ -131,28 +131,40 @@ def project_of(module: str) -> str:
     return parts[1] if len(parts) > 1 else ""
 
 
+def local_imports(root: Path, module: str, modules: set[str]) -> set[str] | None:
+    """Read one module's local transitive imports from Lake's setup file."""
+    setup = root / IR / (module.replace(".", "/") + ".setup.json")
+    try:
+        inventory = json.loads(setup.read_text())
+        if inventory["name"] != module or not isinstance(inventory["importArts"], dict):
+            return None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return modules & set(inventory["importArts"])
+
+
 def local_closure(root: Path, project: str, modules: set[str]) -> set[str] | None:
     """Read the project's local transitive imports from Lake's setup files.
 
-    The entry module and `Imports` aggregate together import every project
-    source, so their inventories cover modules borrowed from other projects.
-    Return None unless they cover all of the project's own modules.
+    The entry module and `Imports` aggregate are read first: together they
+    import nearly every project source, and what they borrow from other
+    projects. A source that neither imports adds its own inventory. `Challenge`
+    is one in every project: it restates `Submission`'s theorems under the same
+    names, so no module can import both. Return None when an inventory that is
+    needed cannot be read.
     """
     entry = "LeanPool" + (f".{project}" if project else "")
     own = {module for module in modules if project_of(module) == project}
-    closure = own & {entry, f"{entry}.Imports"}
-    for module in sorted(closure):
-        setup = root / IR / (module.replace(".", "/") + ".setup.json")
-        try:
-            inventory = json.loads(setup.read_text())
-            if inventory["name"] != module or not isinstance(
-                inventory["importArts"], dict
-            ):
-                return None
-        except (OSError, ValueError, KeyError, TypeError):
+    aggregates = sorted(own & {entry, f"{entry}.Imports"})
+    closure: set[str] = set()
+    for module in [*aggregates, *sorted(own.difference(aggregates))]:
+        if module in closure:
+            continue
+        imports = local_imports(root, module, modules)
+        if imports is None:
             return None
-        closure |= modules & set(inventory["importArts"])
-    return closure if own <= closure else None
+        closure |= imports | {module}
+    return closure
 
 
 def compiled_module_hashes(root: Path, source: Path) -> dict[str, str | None]:
@@ -202,13 +214,25 @@ def project_fingerprints(
         return digests[module]
 
     fingerprints = {}
+    unbounded = []
     for project in sorted(projects or {project_of(module) for module in modules}):
-        closure = local_closure(root, project, modules) or modules
+        closure = local_closure(root, project, modules)
+        if closure is None:
+            unbounded.append(project)
+            closure = modules
         entries = {module: digest(module) for module in sorted(closure)}
         if any(compiled["olean"] is None for _, compiled in entries.values()):
             entries["lakefile.toml"] = (configuration, None)
         encoded = json.dumps(entries, sort_keys=True).encode()
         fingerprints[project] = hashlib.sha256(encoded).hexdigest()
+    if unbounded:
+        LOGGER.warning(
+            "%s of %s projects have no readable import inventory and are analyzed "
+            "again after any change to the pool: %s",
+            len(unbounded),
+            len(fingerprints),
+            ", ".join(name or "LeanPool" for name in unbounded[:5]),
+        )
     return fingerprints
 
 
