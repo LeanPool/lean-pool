@@ -410,7 +410,8 @@ private theorem compact_support_algebraic_order_null [CompleteSpace E] (p : Expo
     (e : E) : DecreasesToZero (fun n => ofFVL p (E := E) ((|FVLv.of e| - q n) ⊔ 0)) := by
   let f : ℕ → Free p E := (ofFVL p (E := E)).toFun ∘ q
   have hpos (n : ℕ) : 0 ≤ f n := (ofFVL p (E := E)).map_nonneg (hq n)
-  have hpoint' (ψ : Dual E) : IsLUB (Set.range fun n => f n ψ) (support K ψ) := hpoint ψ
+  have hpoint' (ψ : Dual E) : IsLUB (Set.range fun n => f n ψ) (support K ψ) := by
+    simpa only [f, Function.comp_apply, VecLatHom.toFun_eq_coe, ofFVL_apply] using hpoint ψ
   have hnull := compact_support_order_null p hp K hne hac hc hinf f hpos hmono hpoint' e
   simpa only [ofFVL_positive_difference, f, Function.comp_apply, VecLatHom.toFun_eq_coe]
     using hnull

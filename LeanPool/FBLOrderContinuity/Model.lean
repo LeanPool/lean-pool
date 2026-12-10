@@ -4300,7 +4300,6 @@ private theorem dual_bound_approx_preimage {E F : Type*} [NormedAddCommGroup E] 
   · subst y
     exact ⟨0, by simp, by simp⟩
   have hyn : ‖y‖ ≠ 0 := norm_ne_zero_iff.mpr hy
-  have hyp : 0 < ‖y‖ := lt_of_le_of_ne (norm_nonneg y) (Ne.symm hyn)
   let z : E := ‖y‖⁻¹ • y
   have hz : z ∈ Metric.closedBall (0 : E) 1 := by
     have hzn : ‖z‖ = 1 := by simp [z, norm_smul, inv_mul_cancel₀ hyn]
