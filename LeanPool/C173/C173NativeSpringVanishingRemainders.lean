@@ -20,7 +20,7 @@ namespace C173.SpringBridge
 the four centered terms retain their literal composed labels. -/
 theorem actual_spring_centered_pair_occurrence
     {Ω : Type*} {I : Type} [MeasurableSpace Ω] [Fintype I] [DecidableEq I] {P : Measure Ω}
-    {X : Ω → EuclideanSpace ℝ I} {C : Matrix I I ℝ} (hC : C.PosSemidef)
+    {X : Ω → EuclideanSpace ℝ I} {C : Matrix I I ℝ}
     (hX : HasLaw X (multivariateGaussian 0 C) P) (u v : I) (l : List I) :
     let f (w : Ω) := (X w u ^ 2-C u u) * (X w v ^ 2-C v v)*
       C173.Call29.occurrenceProduct (fun j => X w j) l
@@ -65,7 +65,7 @@ theorem actual_spring_linear_pair_zero
     (hX : HasLaw X (multivariateGaussian 0 C) P) (u v s t : I)
     (huv : C u v = 0) :
     (∫ w, (X w u ^ 2-C u u) * (X w v ^ 2-C v v) * (X w s * X w t) ∂P) = 0 := by
-  have h := (actual_spring_centered_pair_occurrence hC hX u v [s, t]).2
+  have h := (actual_spring_centered_pair_occurrence hX u v [s, t]).2
   simp only [C173.Call29.occurrenceProduct, mul_one] at h
   rw [h]
   simp only [C173.gaussian_occurrence_moment_eq_wick 0 hC, List.length_cons, List.length_nil,

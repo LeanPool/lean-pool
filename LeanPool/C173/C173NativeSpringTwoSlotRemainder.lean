@@ -68,7 +68,7 @@ theorem actual_spring_absent_pair_occurrence_zero
     · exact hUV
     · exact hUV
     · exact hA j hj
-  have e := (actual_spring_centered_pair_occurrence hC hX u v l).2
+  have e := (actual_spring_centered_pair_occurrence hX u v l).2
   change _ = M (u::u::v::v::l)-C u u * M (v::v::l)-C v v * M (u::u::l) + C u u * C v v * M l at e
   rw [e, hpair (v::v::l) hV, hpair l hA]
   ring
