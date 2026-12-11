@@ -4,6 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yizhe Sun
 -/
 
+/-
+Modified by Lean Pool for module paths, lint, and proof compilation.
+-/
+
 module
 
 public import LeanPool.HardyH6Shift.Defs
