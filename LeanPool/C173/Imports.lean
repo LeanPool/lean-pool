@@ -197,7 +197,6 @@ public import LeanPool.C173.C173NativeMixedScoreGrowth
 public import LeanPool.C173.C173NativeMixedSignedCoefficients
 public import LeanPool.C173.C173NativeMixedWordGrowth
 public import LeanPool.C173.C173NativeNormalizedDirectionalScore
-public import LeanPool.C173.C173NativeObservedFirstDirectional
 public import LeanPool.C173.C173NativeObservedRealDensity
 public import LeanPool.C173.C173NativeOffDiagonalPosterior
 public import LeanPool.C173.C173NativeOffDiagonalRoot
