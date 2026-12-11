@@ -5,10 +5,7 @@ Authors: Dean Cureton, The Moving Sofa contributors
 -/
 module
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development004
-public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle008
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development003
-public import Mathlib.Analysis.Convex.Continuous
 
 /-!
 # Measure and area estimates for a planar frame

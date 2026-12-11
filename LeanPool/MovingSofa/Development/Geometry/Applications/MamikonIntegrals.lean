@@ -5,7 +5,7 @@ Authors: Dean Cureton, The Moving Sofa contributors
 -/
 module
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development007
+public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development006
 
 /-!
 # Integral identities used by the Mamikon area formulas

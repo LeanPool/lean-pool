@@ -5571,7 +5571,6 @@ theorem oppositeSurfaceData_angleImage_eq_withDensity_of_openRight (K : ConvexBo
   have hpos : ∀ n : ℕ, 0 < (b - a) / (n + 2) := fun n ↦ by positivity
   have hlt : ∀ n : ℕ, a < b - (b - a) / (n + 2) := by
     intro n
-    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     have h1 : (b - a) / ((n : ℝ) + 2) ≤ (b - a) / 2 := by gcongr; linarith only []
     linarith only [hab, h1]
   refine measure_angleImage_eq_of_iUnion (μ := (oppositeSurfaceData K).1)
@@ -5581,7 +5580,6 @@ theorem oppositeSurfaceData_angleImage_eq_withDensity_of_openRight (K : ConvexBo
   · intro m n hmn
     refine Set.Ioc_subset_Ioc le_rfl ?_
     have hmn' : ((m : ℝ)) ≤ n := Nat.cast_le.2 hmn
-    have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
     have h1 : (b - a) / ((n : ℝ) + 2) ≤ (b - a) / ((m : ℝ) + 2) := by gcongr
     linarith only [h1]
   · intro n T hT hTsub
