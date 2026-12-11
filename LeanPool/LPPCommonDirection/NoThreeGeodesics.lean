@@ -1,0 +1,133 @@
+/-
+Copyright (c) 2026 Christopher Janjigian, Firas Rassoul-Agha, Timo Seppäläinen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christopher Janjigian, Firas Rassoul-Agha, Timo Seppäläinen
+-/
+module
+
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.WeightEnvironment
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.Direction
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LatticeField
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LatticeEast
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LatticeNorth
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.AntidiagonalLevel
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ShiftEnvironment
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.WeightLaw
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.SemiInfiniteGeodesics
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.RecoveringCocycle
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CalibratesFinitePath
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CalibratesRay
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsBusemannGeodesicSegment
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsBusemannGeodesic
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.SelectedCocycleGeodesic
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.SelectedBusemannGeodesic
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DifferentiableShape
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ShapeGradient
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DirectionTilt
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GFace
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DirectionIndexedBusemannProcess
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BusemannMinus
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BusemannPlus
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemannDomain
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemannRay
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemannEvent
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemannEnvironment
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsGeodesicBusemann
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemann
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemannAlong
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.JumpDirections
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CocyclePotential
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsDownRightNondecreasing
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DiscreteJacobian
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.PhiPotential
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.PsiPotential
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GreenBoundaryMinus
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GreenBoundaryPlus
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GreenBoundary
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GreenEdgeIntegral
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GreenBoundaryTermMinus
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GreenBoundaryTermPlus
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.JacobianBoxSum
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GreenRectangleArea
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsPrefix
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ExtendablePrefix
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ExtendableEnvironments
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ExtendableEnvironment
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.EastFirstExtension
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.SelectedGeodesicFamily
+
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LatticeNorm
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.NormalizedLatticePoint
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsFaceDirectedSequence
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsFaceDirectedRay
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsTrivialRay
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ApproachDirection
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BusemannBranch
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.RecoveringBusemannBranch
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FixedDirectionBusemann
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FixedDirectionSignEvent
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ReachablePassageDifference
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DirectionalTarget
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ForwardBusemannVersion
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsNontrivialRay
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.IsFaceDirected
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FiniteTargetDifference
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemannVersion
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LiminfEastCoordinate
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.TiltStrictlyBefore
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.TiltDistance
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CocycleSpan
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.SignEqualityEvent
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BirkhoffEvent
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BusemannCocycle
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.GeodesicBusemannProcess
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.PrefixMarkedEvent
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.MarkedEvent
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ClosedDirection
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ClosedDirectionInclusion
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DirectionCoordinate
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ClosedDirectionOfUnitCoordinate
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DefaultDirection
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.StepVector
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BranchField
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.HasTie
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FieldGeodesics
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FaceDirectedGeodesics
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.HasAtMostTwo
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.NormalizedRay
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DirectionDirectedGeodesics
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.AxisRay
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LeftmostGeodesic
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.RightmostGeodesic
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.AllExtremalGeodesics
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FutureSigma
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.PassageTo
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DeterministicTarget
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LimitOrZero
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ForwardIncrement
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.DenseCorrection
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FaceLeftCoordinate
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.FaceRightCoordinate
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BoundedInfOrZero
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.BoundedSupOrZero
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.ForwardCorrection
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.JumpCutDirection
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CompetitionTarget
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CompetitionCutIndex
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CompetitionInterface
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.NormalizedCompetitionInterface
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.CompetitionDirection
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.HasInitialSplit
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.MultipleGeodesicDirections
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.MultiplicityConclusions
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.MultiplicityEvent
+
+/-!
+# Geodesics with a common direction
+
+This module collects the definitions used in *Geodesics with a common direction
+in the planar corner growth model* by Janjigian, Rassoul-Agha and Seppäläinen.
+They describe the direction-indexed Busemann process, its geodesics and the
+competition interface. These objects are used in Theorems 3.4–3.5 and 4.1–4.2,
+Corollary 4.3 and their proofs.
+-/

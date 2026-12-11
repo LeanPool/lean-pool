@@ -1,0 +1,42 @@
+/-
+Copyright (c) 2026 Christopher Janjigian, Firas Rassoul-Agha, Timo Seppäläinen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christopher Janjigian, Firas Rassoul-Agha, Timo Seppäläinen
+-/
+module
+
+public import LeanPool.LPPCommonDirection.Martin2004.Shape.ExpectedRateShape
+public import LeanPool.LPPCommonDirection.Busemann.Frozen.Definitions.InteriorDirection
+public import LeanPool.LPPCommonDirection.Busemann.Frozen.Definitions.SupportsAt
+public import LeanPool.LPPCommonDirection.Busemann.Frozen.Definitions.SupportTilt
+public import LeanPool.LPPCommonDirection.Busemann.Frozen.Definitions.SupportFace
+public import LeanPool.LPPCommonDirection.Busemann.Frozen.Definitions.SupportFacesUnion
+public import LeanPool.LPPCommonDirection.Busemann.Geometry.LeftExtremeTilt
+
+/-! # Left extreme tilt exists unique -/
+
+@[expose] public section
+
+open LPPDifferentiability MeasureTheory Filter
+open scoped NNReal ENNReal Topology
+
+namespace LPP.Busemann
+
+/-- For a concave homogeneous shape, the negative left extreme support at
+an interior direction is uniquely determined by the least first tilt
+coordinate. Its identification with JR arXiv:1810.03580v3's left one-sided
+gradient (Section 2.3; Lemma 4.7(c)) is a required source proof. -/
+theorem exists_unique_left_extreme_tilt
+    (g : Quadrant → ℝ)
+    (hconc : ∀ (x y : Quadrant) (r s : ℝ≥0), r + s = 1 →
+      (r : ℝ) * g x + (s : ℝ) * g y ≤ g (r • x + s • y))
+    (hhom : ∀ (c : ℝ≥0) (z : Quadrant),
+      g (c • z) = (c : ℝ) * g z)
+    (ξ : InteriorDirection) :
+    ∃! h : SupportTilt g,
+      SupportsAt g ξ h.1 ∧
+      ∀ k : SupportTilt g,
+        SupportsAt g ξ k.1 → h.1.1 ≤ k.1.1 := by
+  exact LPP.Busemann.Proof.exists_unique_left_extreme_tilt g hconc hhom ξ
+
+end LPP.Busemann

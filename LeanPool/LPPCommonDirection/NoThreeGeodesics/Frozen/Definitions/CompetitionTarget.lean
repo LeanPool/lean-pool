@@ -1,0 +1,37 @@
+/-
+Copyright (c) 2026 Christopher Janjigian, Firas Rassoul-Agha, Timo Seppäläinen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christopher Janjigian, Firas Rassoul-Agha, Timo Seppäläinen
+-/
+module
+
+public import LeanPool.LPPCommonDirection.GeodesicGeometry.Frozen.Definitions.IsDirectedInto
+public import LeanPool.LPPCommonDirection.GeodesicGeometry.Frozen.Definitions.DirectionFaceInterval
+public import LeanPool.LPPCommonDirection.GeodesicGeometry.Frozen.Definitions.SelectedGeodesic
+public import LeanPool.LPPCommonDirection.LPP_Foundations.Probability.SplitWeightMoments
+public import LeanPool.LPPCommonDirection.Busemann.Probability.AtomlessFutureLevelNoTies
+import Mathlib.Tactic
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.WeightEnvironment
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.Direction
+public import LeanPool.LPPCommonDirection.NoThreeGeodesics.Frozen.Definitions.LatticeField
+
+/-!
+# Competition target
+
+The site indexed by `k` on relative level `N` above `y`.
+-/
+
+@[expose] public section
+
+open MeasureTheory Filter Set
+open LPPDifferentiability LPPStatements LPP.Busemann
+open scoped Topology NNReal LPP.NoThreeGeodesics
+
+namespace LPP.NoThreeGeodesics
+
+/-- The site indexed by `k` on relative level `N` above `y`. These sites
+define the competition-interface cut used in Remark 4.4 and `eq:ci-meas`. -/
+def competitionTarget (y : Lattice) (N k : ℕ) : Lattice :=
+  y + ((k : ℤ), ((N - k : ℕ) : ℤ))
+
+end LPP.NoThreeGeodesics
