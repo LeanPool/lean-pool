@@ -164,6 +164,26 @@ def test_tolerated_mount_failure_does_not_cover_the_restore(tmp_path):
         assert "onto the plain disk" in errors[0]
 
 
+def test_lake_artifact_cache_shares_the_build_filesystem():
+    """Lake links build outputs into its cache; across filesystems it copies them."""
+    workflow = REPOSITORY / ".github/workflows/lake-cache.yml"
+    jobs = yaml.safe_load(workflow.read_text())["jobs"]
+    settings = [
+        line.strip()
+        for job in jobs.values()
+        for step in job["steps"]
+        for line in str(step.get("run", "")).splitlines()
+        if "LAKE_CACHE_DIR=" in line
+    ]
+    assert settings == ['echo "LAKE_CACHE_DIR=$GITHUB_WORKSPACE/.lake/artifact-cache"']
+    steps = jobs["build"]["steps"]
+    names = [step.get("name") for step in steps]
+    assert steps[names.index("Free runner disk space")]["uses"] == FREE["uses"]
+    assert names.index("Free runner disk space") < names.index(
+        "Configure the cache services"
+    )
+
+
 def test_real_action_compresses_before_it_samples_the_disk():
     """The mount comes after the cleanup and uses the script the lint fixes."""
     steps = action_steps(REPOSITORY)
