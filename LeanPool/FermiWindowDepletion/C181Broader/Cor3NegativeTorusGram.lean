@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Cor3NegativeWeightedEnergy
 import all LeanPool.FermiWindowDepletion.C181Broader.Cor3NegativeWeightedEnergy
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedGradedLog
@@ -24,10 +25,7 @@ open MeasureTheory Filter Set ContinuousLinearMap
 open scoped ENNReal InnerProductSpace ComplexConjugate Topology
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the fixed-cell torus Gram calculation. -/
-local instance cor3TorusGramHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance cor3TorusGramProbability : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem finite_negative_gram {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     [CompleteSpace X] [FiniteDimensional ℂ X] [NormedAddCommGroup Y]

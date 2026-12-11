@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellExteriorOrthant
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellTrigArcL2
@@ -30,13 +31,7 @@ open scoped ENNReal
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the exterior Bernstein–Markov bound. -/
-local instance exteriorBMHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance exteriorBMHaarInvariant : Measure.IsAddHaarMeasure (volume : Measure
-  UnitAddCircle) :=
-  inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
-local instance exteriorBMHaarProb : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 /-- Tensor iteration of an endpoint estimate by actual product integration.
 No product form of the function or norm is assumed. -/

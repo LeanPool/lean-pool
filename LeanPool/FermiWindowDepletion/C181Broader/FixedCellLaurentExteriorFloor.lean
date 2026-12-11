@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10ApertureSpectrum
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq10BandMaps
@@ -26,12 +27,7 @@ open scoped ENNReal FourierTransform InnerProductSpace
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the exact Laurent exterior bound. -/
-local instance exactExteriorHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-
-local instance exactExteriorHaarProbability : IsProbabilityMeasure (volume : Measure
-  UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem fixedCell_forwardTorusSource_coeff {d : ℕ} (K : Finset (LaurentModes d))
     (b : LaurentModes d → ℂ) (k : LaurentModes d) :

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 import Mathlib.Algebra.MonoidAlgebra.Support
 import Mathlib.Algebra.Order.Group.PiLex
@@ -18,11 +19,7 @@ open Filter Set MeasureTheory InnerProductSpace
 open scoped ENNReal InnerProductSpace Pointwise
 
 namespace C181Broader
-/-- Normalized Haar measure on the unit circle for the negative-field weighted Laurent
-calculations. -/
-local instance cor3Haar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance cor3HaarProbability : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 /-- The physical finite-field norm in (23). E is the literal exterior of
 the scaled spatial hole. It is undiscounted on E and the full-torus

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellHardActionLimit
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellHardActionLimit
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentExteriorFloor
@@ -26,10 +27,7 @@ open scoped ENNReal Pointwise Topology
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the torus regrading map. -/
-local instance regradeHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance regradeHaarProb : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem fixedCell_regrade_monic_energy_le_one {d n : ℕ} {F : Set (Fin d → ℝ)}
     {E : Set (UnitAddTorus (Fin d))} {k : LaurentModes d}

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellCosineWindow
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellCosineWindow
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
@@ -26,10 +27,7 @@ open scoped ENNReal Pointwise
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the finite grid packing. -/
-local instance packingHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance packingHaarProb : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 /-- Parameter cube for the actual angular frequency grid. Nonnegative
 indices suffice; its one-sided orientation is merely a choice of trial modes. -/

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10BandMaps
 public import LeanPool.C182DirectionalRank.C182TriadOp.HilbertSchmidt
 public import LeanPool.FermiWindowDepletion.C182Physical.Restriction
@@ -173,8 +174,7 @@ theorem eq10PlaneInside_traceBudget {d : ℕ} {F H : Set (PhysicalSpace d)}
   rfl
 
 
-/-- Normalized Haar measure on the unit circle for the aperture spectrum calculation. -/
-local instance apertureSpectrumHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 private def torusCharacter {d : ℕ} (h : ℝ) (k : Fin d → ℤ) (x : PhysicalSpace d) : ℂ :=
   UnitAddTorus.mFourier k (fun i => ((h * x.ofLp i : ℝ) : UnitAddCircle))

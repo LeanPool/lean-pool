@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Cor3NegativeWeightedLaurent
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellBernsteinMarkov
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
@@ -18,11 +19,7 @@ open Filter Set MeasureTheory InnerProductSpace
 open scoped ENNReal InnerProductSpace Pointwise
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the negative-field torus energy. -/
-local instance negativeEnergyHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance negativeEnergyHaarProbability : IsProbabilityMeasure (volume : Measure
-  UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem eval_continuous {d : ℕ} (p : LaurentCoeffs d) :
     Continuous (fun x ↦ fixedCellLaurentAt x p) := by

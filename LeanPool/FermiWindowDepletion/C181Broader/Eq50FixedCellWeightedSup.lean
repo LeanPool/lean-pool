@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -21,11 +22,7 @@ open scoped ENNReal InnerProductSpace Pointwise
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the two-level weighted sup norm. -/
-local instance eq50WeightedSupHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance eq50WeightedSupProbability : IsProbabilityMeasure (volume : Measure UnitAddCircle)
-  :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 /-- The exterior amplitude weight at grade n, not the weight of the squared energy. -/
 @[expose] def eq50FixedCellExteriorAmplitude (w s : ℝ) (n : ℕ) : ℝ :=

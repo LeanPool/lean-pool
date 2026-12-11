@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
@@ -20,8 +21,7 @@ open scoped ENNReal InnerProductSpace ComplexConjugate Topology
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the Laurent Gram matrix. -/
-local instance fixedCellLaurentHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- In unit-period quotient coordinates, U is the measured angular window, so the
 monomial norm of the printed torus complement is the L² norm for Haar|Uᶜ. -/

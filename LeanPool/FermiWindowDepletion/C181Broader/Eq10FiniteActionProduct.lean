@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10FixedBody
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentGram
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq10BandMaps
@@ -22,8 +23,7 @@ open scoped ENNReal InnerProductSpace ComplexConjugate Topology
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the finite action product. -/
-local instance eq10FiniteActionHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 private theorem laurentMode_spanning {d : ℕ} (K : Finset (Fin d → ℤ)) :
     ⊤ ≤ Submodule.span ℂ (range (eq10TorusLaurentMode K)) := by

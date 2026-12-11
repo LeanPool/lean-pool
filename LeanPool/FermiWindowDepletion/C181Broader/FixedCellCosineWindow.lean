@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellGridWindow
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
@@ -104,8 +105,7 @@ private theorem fixedCell_cosine_grid_rep_abs {d m : ℕ} (y : Fin d → ℝ) :
   rw [fixedCellCosineWindow, fixedCell_cosine_window_value, Complex.ofReal_re]
   exact abs_of_nonneg (Finset.prod_nonneg fun _ _ => pow_nonneg (sq_nonneg _) _)
 
-/-- Normalized Haar measure on the unit circle for the fixed-cell cosine window. -/
-local instance windowHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- The measured grid-window bound for the literal tensor cosine, on exactly
 the closed complement of the actual physical angular aperture. The geometric input
