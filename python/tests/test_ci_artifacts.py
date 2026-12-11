@@ -88,6 +88,84 @@ def test_build_wait_stops_when_producer_never_appears(monkeypatch) -> None:
     )
 
 
+def run_states(monkeypatch, states: list[str]) -> list[float]:
+    """Answer run reads with ``states`` in turn and return the sleeps taken."""
+    clock, sleeps = [0.0], []
+    remaining = iter(states)
+
+    def sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+        clock[0] += seconds
+
+    monkeypatch.setattr(ci_artifacts.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(ci_artifacts.time, "sleep", sleep)
+    monkeypatch.setattr(
+        ci_artifacts,
+        "matching_run",
+        lambda *args: {"id": 7, "html_url": "https://example.invalid/7"},
+    )
+
+    def response(endpoint: str) -> dict:
+        assert endpoint == "repos/owner/repo/actions/runs/7"
+        return {"status": next(remaining), "conclusion": "success"}
+
+    monkeypatch.setattr(ci_artifacts, "github_json", response)
+    return sleeps
+
+
+def test_run_wait_ends_when_the_run_does(monkeypatch) -> None:
+    """Main saves its pool build last, so the consumer waits for the run's end."""
+    sleeps = run_states(monkeypatch, ["in_progress", "in_progress", "completed"])
+    assert ci_artifacts.wait_for_run("owner/repo", "abc123", "push", 7200)
+    assert sleeps == [20, 20]
+
+
+def test_run_wait_is_bounded(monkeypatch) -> None:
+    """A run that outlasts the window must not hold the consumer for ever."""
+    sleeps = run_states(monkeypatch, ["in_progress"] * 10)
+    assert not ci_artifacts.wait_for_run("owner/repo", "abc123", "push", 50)
+    assert sleeps == [20, 20, 10]
+
+
+def test_run_wait_returns_at_once_without_a_run(monkeypatch) -> None:
+    """A pull request's head has no push run; nothing may be waited for."""
+    monkeypatch.setattr(ci_artifacts, "matching_run", lambda *args: None)
+    monkeypatch.setattr(
+        ci_artifacts.time, "sleep", lambda seconds: pytest.fail("waited for no run")
+    )
+    assert not ci_artifacts.wait_for_run("owner/repo", "abc123", "push", 7200)
+
+
+def test_run_wait_survives_an_unavailable_api(monkeypatch) -> None:
+    """A failed read falls back to restoring what exists, as a failed reuse does."""
+
+    def unavailable(*args):
+        raise subprocess.CalledProcessError(1, ["gh", "api"])
+
+    monkeypatch.setattr(ci_artifacts, "matching_run", unavailable)
+    assert not ci_artifacts.wait_for_run("owner/repo", "abc123", "push", 7200)
+
+
+def test_wait_run_command_neither_restores_nor_fails(monkeypatch) -> None:
+    """The step before the cache restore only waits; its exit status is success."""
+    calls = []
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["ci_artifacts", "wait-run", "--repository", "owner/repo"]
+        + ["--head", "abc123", "--event", "push"],
+    )
+    monkeypatch.setattr(
+        ci_artifacts, "wait_for_run", lambda *args: calls.append(args) or False
+    )
+    for name in ("reuse_build", "download_build", "wait_for_build"):
+        monkeypatch.setattr(
+            ci_artifacts, name, lambda *args, **kwargs: pytest.fail("must only wait")
+        )
+    ci_artifacts.main()
+    assert calls == [("owner/repo", "abc123", "push", 7200)]
+
+
 @pytest.fixture
 def repository(tmp_path: Path) -> Path:
     """Create a committed source tree with an ignored synthetic Lake build."""

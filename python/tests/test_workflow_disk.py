@@ -11,6 +11,8 @@ from lean_pool.workflow_disk import (
     archive_errors,
     cleanup_errors,
     cleanup_step,
+    dependency_errors,
+    order_errors,
     workflow_errors,
 )
 
@@ -196,6 +198,14 @@ REMOVE = {
     "run": "rm -f lean-pool-build.tar.zst",
 }
 SAVE = {**RESTORE, "name": "Save pool build", "uses": "actions/cache/save@sha"}
+DROP = {"id": "remove-lean-dependencies", "run": "rm -rf .lake/packages ~/.elan"}
+DROP_SUCCEEDED = "steps.remove-lean-dependencies.outcome == 'success'"
+SAVE_AFTER_DROP = {**SAVE, "if": f"success() && {DROP_SUCCEEDED}"}
+DEPENDENCIES = {
+    "name": "Restore Lean dependencies",
+    "uses": "actions/cache/restore@sha",
+    "with": {"path": "~/.elan\n.lake/packages", "key": "LeanDependencies-v1-Linux-abc"},
+}
 
 
 def test_save_beside_the_packed_archive_fails(tmp_path):
@@ -284,3 +294,153 @@ def test_both_pool_cache_saves_require_the_archive_removal_to_succeed():
         conditions = save["if"].split(" && ")
         assert conditions[0] == "always()"
         assert "steps.remove-build-archive.outcome == 'success'" in conditions
+
+
+def test_pool_build_restored_after_the_dependencies_fails(tmp_path):
+    """The pool archive and its files then meet a disk 15 GiB fuller."""
+    errors = workflow_errors(write_repository(tmp_path, [FREE, DEPENDENCIES, RESTORE]))
+    assert len(errors) == 1
+    assert "after the Lean dependencies" in errors[0]
+    assert order_errors("job build", [RESTORE, DEPENDENCIES]) == []
+
+
+def test_dependency_lookup_before_the_pool_build_is_allowed():
+    """A lookup downloads nothing, and a job without dependencies has no order."""
+    lookup = {**DEPENDENCIES, "with": {**DEPENDENCIES["with"], "lookup-only": True}}
+    assert order_errors("job build", [lookup, RESTORE]) == []
+    assert order_errors("job build", [RESTORE]) == []
+    assert order_errors("job build", [DEPENDENCIES]) == []
+
+
+def test_pool_build_saved_beside_the_dependencies_fails(tmp_path):
+    """The cache archive is written beside the build; the dependencies go first."""
+    steps = [FREE, RESTORE, DEPENDENCIES, SAVE]
+    errors = workflow_errors(write_repository(tmp_path, steps))
+    assert len(errors) == 1
+    assert "while the Lean dependencies are on disk" in errors[0]
+    assert dependency_errors("job build", [DEPENDENCIES, DROP, SAVE_AFTER_DROP]) == []
+    stored = {**DEPENDENCIES, "uses": "actions/cache/save@sha"}
+    assert len(dependency_errors("job build", [stored, SAVE])) == 1
+
+
+def test_job_without_the_dependencies_may_save_at_once():
+    """A job that never restored or saved them has nothing to delete."""
+    assert dependency_errors("job build", [SAVE]) == []
+    lookup = {**DEPENDENCIES, "uses": "actions/checkout@sha"}
+    assert dependency_errors("job build", [lookup, SAVE]) == []
+
+
+def test_dependency_removal_must_directly_precede_the_save():
+    """A step between them could need the toolchain that was just deleted."""
+    lint = {"name": "Lint", "run": "~/.elan/bin/lake exe runLinter LeanPool"}
+    assert dependency_errors("job build", [DEPENDENCIES, DROP, lint, SAVE_AFTER_DROP])
+    assert dependency_errors("job build", [DEPENDENCIES, SAVE_AFTER_DROP, DROP])
+
+
+def test_only_the_removal_command_itself_deletes_the_dependencies():
+    """Another script, a tolerated failure or another step ID deletes nothing."""
+    for change in (
+        {"run": "rm -rf .lake/packages"},
+        {"run": "echo rm -rf .lake/packages ~/.elan"},
+        {"run": "set -e\nrm -rf .lake/packages ~/.elan"},
+        {"continue-on-error": True},
+        {"id": "cleanup"},
+    ):
+        steps = [DEPENDENCIES, {**DROP, **change}, SAVE_AFTER_DROP]
+        assert len(dependency_errors("job build", steps)) == 1
+
+
+def test_dependency_removal_runs_whenever_the_save_does():
+    """The save runs after unrelated failures on main; so must the removal."""
+    condition = "always() && github.ref == 'refs/heads/main'"
+    save = {**SAVE, "if": f"{condition} && {DROP_SUCCEEDED}"}
+    assert len(dependency_errors("job build", [DEPENDENCIES, DROP, save])) == 1
+    narrower = {**DROP, "if": "always() && github.event_name == 'push'"}
+    assert len(dependency_errors("job build", [DEPENDENCIES, narrower, save])) == 1
+    covering = {**DROP, "if": condition}
+    assert dependency_errors("job build", [DEPENDENCIES, covering, save]) == []
+    wider = {**DROP, "if": "always()"}
+    assert dependency_errors("job build", [DEPENDENCIES, wider, save]) == []
+
+
+def test_pool_build_save_requires_successful_removal():
+    """An always-running save must still require a successful cleanup step."""
+    drop = {**DROP, "if": "always()"}
+    for condition in (
+        "always()",
+        "always() && steps.remove-lean-dependencies.outcome != 'failure'",
+        f"always() && {DROP_SUCCEEDED} && github.ref == 'refs/heads/main' || failure()",
+        f"always() && !(failure() && {DROP_SUCCEEDED} && true)",
+    ):
+        save = {**SAVE, "if": condition}
+        errors = dependency_errors("job build", [DEPENDENCIES, drop, save])
+        assert len(errors) == 1
+        assert DROP_SUCCEEDED in errors[0]
+    save = {**SAVE, "if": f"${{{{ always() && {DROP_SUCCEEDED} }}}}"}
+    assert dependency_errors("job build", [DEPENDENCIES, drop, save]) == []
+
+
+def test_main_keeps_one_archive_of_the_pool_build():
+    """Main's cache holds the build; a second archive beside it left 9 GiB free."""
+    workflow = REPOSITORY / ".github/workflows/lean_action_ci.yml"
+    jobs = yaml.safe_load(workflow.read_text())["jobs"]
+    for job in ("build", "finalize"):
+        steps = {step.get("name"): step for step in jobs[job]["steps"]}
+        for producer in (
+            "Package build for documentation",
+            "Share build with documentation",
+        ):
+            assert "refs/heads/main" not in steps[producer]["if"]
+        names = list(steps)
+        removal = steps["Remove Lean dependencies before saving the pool build"]
+        assert names.index("Save Lean dependencies") < names.index(removal["name"])
+        assert names.index(removal["name"]) + 1 == names.index("Save pool build")
+        assert DROP_SUCCEEDED in steps["Save pool build"]["if"].split(" && ")
+        # Nothing after the removal may need the toolchain.
+        assert names[names.index("Save pool build") + 1 :] == [
+            "Verify pool build cache",
+            "Report runner disk headroom",
+        ]
+
+
+def test_documentation_wait_fits_in_a_shared_preparation_job():
+    """A cold cache must leave the analysis budget available for checkpointing."""
+    workflows = REPOSITORY / ".github/workflows"
+    jobs = yaml.safe_load((workflows / "docs-publish.yml").read_text())["jobs"]
+    prepare = jobs["prepare"]
+    steps = {step.get("name"): step for step in prepare["steps"]}
+    lookup = steps["Look up the exact pool build"]
+    wait = steps["Wait for main to save this commit's pool build"]
+    assert list(steps).index(lookup["name"]) < list(steps).index(wait["name"])
+    assert lookup["with"]["lookup-only"] is True
+    assert "restore-keys" not in lookup["with"]
+    assert wait["if"] == f"steps.{lookup['id']}.outputs.cache-hit != 'true'"
+    assert "lean_pool.ci_artifacts wait-run" in wait["run"]
+    wait_seconds = int(wait["run"].split("--wait-seconds ")[1].split()[0])
+    assert wait_seconds == 7200
+    assert prepare["timeout-minutes"] * 60 > wait_seconds
+
+    assert jobs["exposition"]["needs"] == "prepare"
+    for job in jobs.values():
+        if job.get("uses") == "./.github/workflows/docs-build.yml":
+            assert "prepare" in job["needs"]
+
+    stage = yaml.safe_load((workflows / "docs-build.yml").read_text())["jobs"]["build"]
+    for consumer, revision in (
+        (stage, "inputs.build_revision"),
+        (jobs["exposition"], "needs.prepare.outputs.build_revision"),
+    ):
+        assert all("wait-run" not in step.get("run", "") for step in consumer["steps"])
+        names = {step.get("name"): step for step in consumer["steps"]}
+        assert "Reuse matching Lean CI build" not in names
+        cache = names["Restore pool build"]["with"]
+        assert cache["path"] == lookup["with"]["path"]
+        assert (
+            cache["key"].replace(revision, "steps.identity.outputs.revision")
+            == (lookup["with"]["key"])
+        )
+
+    batch = next(step for step in stage["steps"] if step.get("id") == "analysis")
+    batch_seconds = int(batch["run"].split("--seconds ")[1].split()[0])
+    assert batch_seconds == 12600
+    assert stage["timeout-minutes"] * 60 > batch_seconds

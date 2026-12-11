@@ -84,17 +84,33 @@ instead of changing the repository's paid storage limit.
 
 ## Reusing the current CI build
 
-After compilation, both single and sharded CI publish one `lean-pool-build`
-artifact with one-day retention. Docs look up the Lean CI run for their exact
-event and head SHA, wait up to two hours for its compiled output, and verify a
-manifest containing the Git tree and build-input hashes before installing it.
-The tree comparison also distinguishes different PR merge bases.
+Main keeps the pool build in the `LeanPoolBuild` cache it saves when a run
+ends. Daily documentation checks for the exact compiled-source cache in its
+shared preparation job. On a miss, it looks up the Lean CI run for the exact
+head SHA and waits up to two hours for it to end. The documentation and
+exposition jobs then restore the cache within their own time budgets.
+Until 2026-12-10 main also published the build as a `lean-pool-build`
+artifact earlier in the run. Two archives beside a 73 GiB build left 9 GiB
+of the runner's disk.
 
-No matching run, missing/expired artifacts, API failures, or a mismatched tree
-fall back to the regular Lake build. Documentation still invokes Lake, which
-checks traces and builds any missing targets. Exposition can start after
-preflight without waiting for Mathlib's unrelated docInfo database. The existing
-warning, lint, quality, minimal-file, and documentation validation steps remain.
+After compilation, a pull request that needs minimal-file verification
+publishes a `lean-pool-build` artifact with only its own projects, and a cold
+merge-queue build publishes the full build for main to restore. Consumers
+verify a manifest containing the Git tree and build-input hashes before
+installing either. The tree comparison also distinguishes different PR merge
+bases.
+
+No matching run, a run that outlasts the wait, missing/expired artifacts, API
+failures, or a mismatched tree fall back to the nearest cached build and the
+regular Lake build. Documentation still invokes Lake, which checks traces and
+builds any missing targets. Exposition can start after preflight without
+waiting for Mathlib's unrelated docInfo database. The existing warning, lint,
+quality, minimal-file, and documentation validation steps remain.
+
+Every job restores the pool build before the Lean dependencies, and main
+deletes the dependencies before it saves the pool build: the toolchain and the
+compiled packages take about 15 GiB, and the archive of the build is written
+beside the build. Workflow Lint (`lean_pool.workflow_disk`) checks both.
 
 ## Incremental exposition extraction
 
