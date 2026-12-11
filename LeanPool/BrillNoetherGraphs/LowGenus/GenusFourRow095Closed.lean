@@ -58,6 +58,17 @@ def validFaces : List (Finset (Fin 9)) :=
     {0, 3, 4}, {3, 4, 5}, {0, 4, 8}, {4, 5, 8},
     {0, 3, 5}, {0, 3, 8}, {0, 5, 8}, {3, 5, 8},
     {0, 3, 5, 8}]
+-- Check the two partitions separately to bound the kernel's reduction cache.
+private theorem validFaces_with_slot_zero :
+    ∀ F : Finset (Fin 9), 0 ∈ F → IsForest LowGenus.GenusFourRow095.core F →
+      ¬ IsLoopy LowGenus.GenusFourRow095.core F → F ∈ validFaces := by
+  decide +kernel
+
+private theorem validFaces_without_slot_zero :
+    ∀ F : Finset (Fin 9), 0 ∉ F → IsForest LowGenus.GenusFourRow095.core F →
+      ¬ IsLoopy LowGenus.GenusFourRow095.core F → F ∈ validFaces := by
+  decide +kernel
+
 /-- Kernel enumeration: these are exactly all nonloopy forest zero sets of
 row 095.  The theorem is used only to turn the semantic face hypotheses into
 the displayed readable disjunction. -/
@@ -66,7 +77,11 @@ theorem validFaces_complete (F : Finset (Fin 9))
     (hNotLoopy : ¬ IsLoopy LowGenus.GenusFourRow095.core F) :
     F ∈ validFaces := by
   revert F
-  decide +kernel
+  as_aux_lemma =>
+    intro F forest loopless
+    by_cases present : 0 ∈ F
+    · exact validFaces_with_slot_zero F present forest loopless
+    · exact validFaces_without_slot_zero F present forest loopless
 
 /-! ## The nine quotient types -/
 
