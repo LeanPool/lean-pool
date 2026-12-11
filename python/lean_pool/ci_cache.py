@@ -28,8 +28,11 @@ CACHE_PREFIXES = (
 )
 
 
-# One finished Lake job that compiled a module, with or without diagnostics.
-BUILT_MODULE = re.compile(r"^\S+ \[\d+/\d+\] Built ([^\s:]+)")
+# Lake reports elaboration without a facet and code generation with a module
+# facet. Library and executable link jobs have different facets.
+BUILT_MODULE = re.compile(
+    r"^\S+ \[\d+/\d+\] Built ([^\s:]+)(?::(?:irArts|c\.o|bc\.o))?(?=\s|$)"
+)
 
 
 def local_roots(root: Path) -> set[str]:

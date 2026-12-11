@@ -456,66 +456,95 @@ Build completed successfully (43644 jobs).
     local = {"LeanPool", "LeanPoolLinters", "ProjectIndexes"}
     assert compiled_dependency_modules(log, local) == 3
     assert compiled_dependency_modules("", local) == 0
-    pool_only = (
-        "\u2714 [1/2] Built LeanPool.A (1s)\n\u2714 [2/2] Built LeanPoolLinters (1s)\n"
-    )
+    pool_only = """\
+\u2714 [1/6] Built LeanPool.A (1s)
+\u2714 [2/6] Built LeanPoolLinters (1s)
+\u2714 [3/6] Built ProjectIndexes (1s)
+\u2714 [4/6] Built mk_all:exe (1s)
+\u2714 [5/6] Built DependencyLibrary:static (1s)
+\u2714 [6/6] Built DependencyLibrary:shared (1s)
+"""
     assert compiled_dependency_modules(pool_only, local) == 0
 
 
-def test_main_replaces_a_dependency_cache_that_lacks_compiled_modules():
-    """Both main jobs delete the outdated cache, then save what they built."""
+@pytest.mark.parametrize("facet", ["irArts", "c.o", "bc.o"])
+def test_compiled_module_facets_count_even_if_elaboration_was_reused(facet):
+    """Count generated module artifacts even when Lake reused elaboration."""
+    log = (
+        "\u2714 [1/2] Replayed Dependency.Module\n"
+        f"\u2714 [2/2] Built Dependency.Module:{facet} (1s)"
+    )
+    assert compiled_dependency_modules(log, {"LeanPool"}) == 1
+
+
+def test_dependency_retirement_waits_for_a_complete_settled_replacement():
+    """An absent, incomplete, or uploading generation leaves the cache available."""
+    legacy, replacement = _main_builds(120, 15)
+    legacy["key"] = "LeanDependencies-v1-Linux-examplepin"
+    replacement["key"] = legacy["key"] + "-123-1-archive"
+    settled = NOW - REPLACEMENT_SETTLING
+    assert obsolete_main_caches([legacy], settled) == []
+    assert obsolete_main_caches([legacy, replacement], settled) == []
+    assert (
+        obsolete_main_caches([legacy, {**replacement, "size_in_bytes": 0}], NOW) == []
+    )
+    assert obsolete_main_caches([legacy, replacement], NOW) == [legacy["id"]]
+
+
+def test_main_refreshes_the_dependency_cache_under_a_new_key():
+    """Verify the new pin-compatible archive and keep retirement asynchronous."""
     workflow = REPOSITORY / ".github/workflows/lean_action_ci.yml"
     jobs = yaml.safe_load(workflow.read_text())["jobs"]
     for job in ("build", "finalize"):
         steps = jobs[job]["steps"]
         names = [step.get("name") for step in steps]
         count = names.index("Count dependency modules this build compiled")
-        assert names[count - 1] == "Save Lean dependencies"
         assert names[count + 1 : count + 4] == [
-            "Delete the outdated dependency cache",
-            "Save Lean dependencies with the modules this build compiled",
+            "Save Lean dependencies",
+            "Verify Lean dependencies cache",
             "Remove Lean dependencies before saving the pool build",
         ]
-        counting, deletion, save = steps[count : count + 3]
+        counting, save, verification = steps[count : count + 3]
         restore = steps[names.index("Restore Lean dependencies")]
-        first_save = steps[count - 1]
-        # Only main replaces the cache, only after a build that succeeded, and
-        # only when the restored cache was the one that lacked the modules.
-        assert counting["id"] == "dependency-builds"
+        pin = restore["with"]["restore-keys"].strip()
+        assert restore["with"]["key"] == pin + "-"
         assert set(counting["if"].split(" && ")) == {
             "always()",
             "github.ref == 'refs/heads/main'",
             "steps.compilation.outcome == 'success'",
-            "steps.dependency-cache.outputs.cache-hit == 'true'",
+            "steps.dependency-cache.outputs.cache-matched-key != ''",
         }
-        assert (
-            "lean_pool.ci_cache dependency-builds --log lean-build.log"
-            in counting["run"]
-        )
-        assert '"$GITHUB_OUTPUT"' in counting["run"]
-        # The counter's own exit status decides: a pipe would hide its failure
-        # and leave the step green with no output and nothing said.
+        assert counting["id"] == "dependency-builds"
         counter = next(
             line for line in counting["run"].splitlines() if "ci_cache" in line
         )
-        assert counter.strip().startswith("if PYTHONPATH=python python3 -m lean_pool")
+        assert counter.strip().startswith(
+            "if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds"
+            " --log lean-build.log"
+        )
         assert "|" not in counter
+        assert '"$GITHUB_OUTPUT"' in counting["run"]
         assert "::warning title=Dependency cache not checked::" in counting["run"]
-        assert deletion["id"] == "delete-dependency-cache"
-        assert deletion["if"] == (
-            "always() && steps.dependency-builds.outputs.outdated == 'true'"
+        assert save["id"] == "save-dependencies"
+        assert " ".join(save["if"].split()) == (
+            "always() && github.ref == 'refs/heads/main' && "
+            "(steps.dependency-builds.outputs.outdated == 'true' || "
+            "(steps.mathlib-cache.outcome == 'success' && "
+            "steps.dependency-cache.outputs.cache-matched-key == ''))"
         )
-        # A failed deletion must not fail main, and must not be followed by a save.
-        assert deletion["continue-on-error"] is True
-        assert deletion["run"] == (
-            'gh cache delete "$KEY" --repo "$GITHUB_REPOSITORY" --ref refs/heads/main'
+        assert save["uses"].startswith("actions/cache/save@")
+        assert save["with"]["path"] == restore["with"]["path"]
+        assert save["with"]["key"] == (
+            pin + "-${{ github.run_id }}-${{ github.run_attempt }}-archive"
         )
-        assert save["if"] == (
-            "always() && github.ref == 'refs/heads/main'"
-            " && steps.delete-dependency-cache.outcome == 'success'"
+        assert verification["if"] == (
+            "always() && steps.save-dependencies.outcome == 'success'"
         )
-        assert save["uses"] == first_save["uses"]
-        assert deletion["env"]["KEY"] == restore["with"]["key"]
-        assert save["with"] == first_save["with"]
-        assert save["with"] == restore["with"]
-        assert jobs[job]["permissions"]["actions"] == "write"
+        assert verification["uses"] == restore["uses"]
+        assert verification["with"] == {
+            **save["with"],
+            "lookup-only": True,
+            "fail-on-cache-miss": True,
+        }
+        assert verification["continue-on-error"] is True
+        assert not any("gh cache delete" in step.get("run", "") for step in steps)
