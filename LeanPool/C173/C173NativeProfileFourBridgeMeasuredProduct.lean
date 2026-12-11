@@ -6,6 +6,7 @@ Authors: AbPh project (AI-generated Lean proofs)
 module
 public import LeanPool.C173.C173NativeProfileFourObservedWitness
 public import LeanPool.C173.C173NativeProfileFourProbeWickInjection
+import LeanPool.C173.C173NativeProfileFourObservedBlock
 import Mathlib.Data.List.OfFn
 
 /-! # Exact measured bright four-probe Wick contraction at actual dates -/
@@ -83,51 +84,23 @@ theorem nativeProfile_four_bridge_measured_product_exact {ι Ω : Type}
         (List.finRange 4) (List.finRange 4) := by
   let ν := homogeneousObservedLaw (H := H) R
   let W := nativeProfileFourBridgeProbe α a b c
-  let J := (Fin 4 × Fin 3) ⊕ Fin 4
-  let e : J → Horizon (H : ℝ) := Sum.elim
-    (fun j : Fin 4 × Fin 3 ↦ if j.2 = 0 then a j.1 else if j.2 = 1 then b j.1 else c j.1) t
-  let A (i : Fin 4) : J := Sum.inl (i, 0)
-  let B (i : Fin 4) : J := Sum.inl (i, 1)
-  let C (i : Fin 4) : J := Sum.inl (i, 2)
-  let z (ω : Ω) : Call34.BrightPath H := Call34.observe (R.stateSegment H ω)
-  have ha (i : Fin 4) : e (A i) = a i := rfl
-  have hb (i : Fin 4) : e (B i) = b i := rfl
-  have hc (i : Fin 4) : e (C i) = c i := rfl
-  obtain ⟨hPSD, hLaw, hCross, hCov⟩ := nativeProfile_bridge_native_gaussian_block G h16 hα
-    hκ hT R hRi hH
-    e A B C (fun i ↦ by simpa only [ha, hb] using hab i)
-    (fun i ↦ by simpa only [hb, hc] using hbc i)
-  let p (i : Fin 4) : Fin 4 ⊕ J := Sum.inl i
-  let s (i : Fin 4) : Fin 4 ⊕ J := Sum.inr (Sum.inr i)
-  let X (ω : Ω) : EuclideanSpace ℝ (Fin 4 ⊕ J) :=
-    WithLp.toLp 2 (Sum.elim (fun i ↦ measuredBrightBridge α (fun j ↦ (e j : ℝ))
-      (fun j w ↦ z w (e j)) (A i) (B i) (C i) ω) (fun j ↦ z ω (e j)))
-  let V := Matrix.of (fun i j ↦ cov[fun w ↦ X w i, fun w ↦ X w j; P])
-  change V.PosSemidef at hPSD
-  change HasLaw X (multivariateGaussian 0 V) P at hLaw
-  have hX (i j : Fin 4) : V (p i) (s j) =
-      brightBridgeCovariance α T (a i) (b i) (c i) (t j) := by
-    have he : e (Sum.inr j) = t j := rfl
-    simpa only [ha, hb, hc, he] using hCross i (Sum.inr j)
+  let z (ω : Ω) := Call34.observe (R.stateSegment H ω)
+  let X := nativeProfileFourBridgeBlock α a b c t z
+  let V := Matrix.of (fun i j ↦ cov[fun ω ↦ X ω i, fun ω ↦ X ω j; P])
+  let p (i : Fin 4) : FourBridgeBlockIndex (Fin 4) := Sum.inl i
+  let s (i : Fin 4) : FourBridgeBlockIndex (Fin 4) := Sum.inr (Sum.inr i)
+  obtain ⟨hPSD, hLaw, hX, hP⟩ :=
+    nativeProfile_four_bridge_observed_block G h16 hα hκ hT R hRi hH a b c hab hbc hsep t
   have hOrth : (List.ofFn p).Pairwise (fun i j ↦ V i j = 0) :=
-    List.pairwise_ofFn.mpr (fun i j hij ↦ hCov i j (by simpa only [hc, ha] using hsep i j hij))
-  have hRep (w : Ω) : Call29.occurrenceProduct (fun j ↦ X w j) (List.ofFn p ++ List.ofFn s) =
-      W (z w) * ∏ i, z w (t i) := by
-    simp only [List.ofFn_eq_map, Call29.occurrenceProduct_append, Call29.occurrenceProduct_map]
-    rw [cross_occurrence_product (fun i ↦ X w (s i))]
-    rfl
-  have hObs : Measurable (Call34.observe (ι := ι) (H := (H : ℝ))) :=
-    (ContinuousMap.continuous_postcomp _).measurable
-  have hState : AEMeasurable (R.stateSegment H) P := R.stateSegment_aemeasurable
-    (NNReal.coe_pos.mpr hH)
-  have hz : AEMeasurable z P := hObs.comp_aemeasurable hState
-  have hν : ν = P.map z := hObs.aemeasurable.map_map_of_aemeasurable hState
-  have hC : Continuous (fun y : Call34.BrightPath H ↦ W y * ∏ i, y (t i)) :=
-    (nativeProfileFourBridgeProbe_continuous α a b c).mul
-      (continuous_finsetProd _ (fun i _ ↦ continuous_eval_const (t i)))
+    List.pairwise_ofFn.mpr (fun i j hij ↦ hP i j hij.ne)
+  have hReadback :=
+    nativeProfile_four_bridge_observed_occurrence_integral (α := α) R hH a b c t (List.finRange 4)
+  change (∫ y, W y * Call29.occurrenceProduct (fun i ↦ y (t i)) (List.finRange 4) ∂ν) =
+    ∫ ω, Call29.occurrenceProduct (fun j ↦ X ω j) (List.ofFn p ++ (List.finRange 4).map s) ∂P
+    at hReadback
+  simp only [cross_occurrence_product, ← List.ofFn_eq_map] at hReadback
   change (∫ y, W y * ∏ i, y (t i) ∂ν) = _
-  rw [hν, integral_map hz hC.measurable.aestronglyMeasurable]
-  apply (integral_congr_ae (Eventually.of_forall fun w ↦ (hRep w).symm)).trans
+  rw [hReadback]
   have hinj := (nativeProfile_measured_probe_injection hPSD hLaw (List.ofFn p) (List.ofFn s)
     hOrth).2
   rw [hinj, List.ofFn_eq_map, List.ofFn_eq_map, observed_probe_injection_bind V p s _ _ rfl,

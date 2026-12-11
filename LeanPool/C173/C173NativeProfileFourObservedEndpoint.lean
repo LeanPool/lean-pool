@@ -6,9 +6,9 @@ Authors: AbPh project (AI-generated Lean proofs)
 module
 public import LeanPool.C173.C173NativeProfileFourObservedWitness
 public import LeanPool.C173.C173NativeProfileFourProbeAnnihilation
+import LeanPool.C173.C173NativeProfileFourObservedBlock
 import Mathlib.Data.List.FinRange
 import Mathlib.Tactic.Ring
-import LeanPool.C173.C173GaussianOccurrenceMoments
 
 /-! # Four measured probes kill fewer than four native occupied time slots -/
 @[expose] public section
@@ -39,45 +39,19 @@ theorem nativeProfile_four_bridge_observed_annihilates_of_absent {ι Ω D : Type
     (∫ y, W y * C173.Call29.occurrenceProduct (fun i ↦ y (d i)) w ∂ν) = 0 := by
   classical
   let : Fintype D := Fintype.ofFinite D
-  let ν := homogeneousObservedLaw (H := H) R
-  let W := nativeProfileFourBridgeProbe α a b c
-  let J := (Fin 4 × Fin 3) ⊕ D
-  let e : J → Horizon (H : ℝ) := Sum.elim
-    (fun j : Fin 4 × Fin 3 ↦ if j.2 = 0 then a j.1 else if j.2 = 1 then b j.1 else c j.1) d
-  let A (i : Fin 4) : J := Sum.inl (i, 0)
-  let B (i : Fin 4) : J := Sum.inl (i, 1)
-  let C (i : Fin 4) : J := Sum.inl (i, 2)
-  let z (ω : Ω) : Call34.BrightPath H := Call34.observe (R.stateSegment H ω)
-  have ha (i : Fin 4) : e (A i) = a i := rfl
-  have hb (i : Fin 4) : e (B i) = b i := rfl
-  have hc (i : Fin 4) : e (C i) = c i := rfl
-  obtain ⟨hPSD, hLaw, hCross, hCov⟩ := nativeProfile_bridge_native_gaussian_block G h16 hα
-    hκ hT R hRi hH
-    e A B C (fun i ↦ by simpa only [ha, hb] using hab i)
-    (fun i ↦ by simpa only [hb, hc] using hbc i)
-  let p (i : Fin 4) : Fin 4 ⊕ J := Sum.inl i
-  let s (i : D) : Fin 4 ⊕ J := Sum.inr (Sum.inr i)
-  let X (u : Ω) : EuclideanSpace ℝ (Fin 4 ⊕ J) :=
-    WithLp.toLp 2 (Sum.elim (fun i ↦ measuredBrightBridge α (fun j ↦ (e j : ℝ))
-      (fun j ω ↦ z ω (e j)) (A i) (B i) (C i) u) (fun j ↦ z u (e j)))
-  let V := Matrix.of (fun i j ↦ cov[fun u ↦ X u i, fun u ↦ X u j; P])
-  change V.PosSemidef at hPSD
-  change HasLaw X (multivariateGaussian 0 V) P at hLaw
-  have hSymm (i j : Fin 4 ⊕ J) : V i j = V j i := covariance_comm _ _
-  have hP (i j : Fin 4) (hij : i ≠ j) : V (p i) (p j) = 0 := by
-    rcases lt_or_gt_of_ne hij with h | h
-    · exact hCov i j (by simpa only [hc, ha] using hsep i j h)
-    · rw [hSymm]
-      exact hCov j i (by simpa only [hc, ha] using hsep j i h)
-  have hX (i : Fin 4) (j : D) : V (p i) (s j) =
-      brightBridgeCovariance α T (a i) (b i) (c i) (d j) := by
-    have he : e (Sum.inr j) = d j := rfl
-    simpa only [ha, hb, hc, he] using hCross i (Sum.inr j)
+  let z (ω : Ω) := Call34.observe (R.stateSegment H ω)
+  let X := nativeProfileFourBridgeBlock α a b c d z
+  let V := Matrix.of (fun i j ↦ cov[fun ω ↦ X ω i, fun ω ↦ X ω j; P])
+  let p (i : Fin 4) : FourBridgeBlockIndex D := Sum.inl i
+  let s (i : D) : FourBridgeBlockIndex D := Sum.inr (Sum.inr i)
+  obtain ⟨hPSD, hLaw, hX, hP⟩ :=
+    nativeProfile_four_bridge_observed_block G h16 hα hκ hT R hRi hH a b c hab hbc hsep d
+  change (∀ i j, V (p i) (s j) = brightBridgeCovariance α T (a i) (b i) (c i) (d j)) at hX
   obtain ⟨i, hi⟩ := hMissing
   let r := (List.finRange 4).erase i
   let ls := r.map p ++ w.map s
   have hPerm : (List.finRange 4).Perm (i::r) := List.perm_cons_erase (List.mem_finRange i)
-  have hZero (j : Fin 4 ⊕ J) (hj : j ∈ ls) : V (p i) j = 0 := by
+  have hZero (j : FourBridgeBlockIndex D) (hj : j ∈ ls) : V (p i) j = 0 := by
     rcases List.mem_append.mp hj with h | h
     · obtain ⟨k, hk, hkj⟩ := List.mem_map.mp h
       rw [← hkj]
@@ -89,7 +63,8 @@ theorem nativeProfile_four_bridge_observed_annihilates_of_absent {ι Ω D : Type
     · obtain ⟨k, hk, hkj⟩ := List.mem_map.mp h
       rw [← hkj, hX]
       exact hi k hk
-  have hProductPerm (r : (Fin 4 ⊕ J) → ℝ) {l l' : List (Fin 4 ⊕ J)} (h : l.Perm l') :
+  have hProductPerm (r : FourBridgeBlockIndex D → ℝ) {l l' : List (FourBridgeBlockIndex D)}
+      (h : l.Perm l') :
       C173.Call29.occurrenceProduct r l = C173.Call29.occurrenceProduct r l' := by
     induction h with
     | nil => rfl
@@ -97,22 +72,7 @@ theorem nativeProfile_four_bridge_observed_annihilates_of_absent {ι Ω D : Type
     | swap _ _ _ => simp only [C173.Call29.occurrenceProduct]; ring
     | trans _ _ h h' => exact h.trans h'
   have hZeroIntegral := nativeProfile_single_absent_probe hPSD hLaw (p i) ls hZero
-  let F (y : Call34.BrightPath H) := W y * C173.Call29.occurrenceProduct (fun i ↦ y (d i)) w
-  have hRep (u : Ω) : C173.Call29.occurrenceProduct (fun j ↦ X u j)
-      (List.ofFn p++w.map s) = F (z u) := by
-    simp only [List.ofFn_eq_map, Call29.occurrenceProduct_append, Call29.occurrenceProduct_map]
-    rfl
-  have hObs : Measurable (Call34.observe (ι := ι) (H := (H : ℝ))) :=
-    (ContinuousMap.continuous_postcomp _).measurable
-  have hState : AEMeasurable (R.stateSegment H) P := R.stateSegment_aemeasurable
-    (NNReal.coe_pos.mpr hH)
-  have hz : AEMeasurable z P := hObs.comp_aemeasurable hState
-  have hν : ν = P.map z := hObs.aemeasurable.map_map_of_aemeasurable hState
-  have hFc : Continuous F := (nativeProfileFourBridgeProbe_continuous α a b c).mul
-    (Call29.continuous_occurrenceProduct (fun i ↦ continuous_eval_const (d i)) w)
-  change (∫ y, F y ∂ν) = 0
-  rw [hν, integral_map hz hFc.measurable.aestronglyMeasurable]
-  apply (integral_congr_ae (Eventually.of_forall fun u ↦ (hRep u).symm)).trans
+  apply (nativeProfile_four_bridge_observed_occurrence_integral (α := α) R hH a b c d w).trans
   have hp : (List.ofFn p ++ w.map s).Perm (p i::ls) := by
     rw [List.ofFn_eq_map]
     exact (hPerm.map p).append_right _
