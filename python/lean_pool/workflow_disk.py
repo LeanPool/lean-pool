@@ -86,15 +86,29 @@ def cleanup_step(root: Path) -> dict[str, Any]:
     return action_steps(root)[0]
 
 
+def always_runs_and_fails_the_job(step: dict[str, Any]) -> bool:
+    """Whether a step has no condition and its failure stops the job."""
+    return step.get("if") is None and not step.get("continue-on-error", False)
+
+
 def compression_errors(steps: list[dict[str, Any]]) -> list[str]:
-    """Check that the action mounts the compressed filesystem after the cleanup."""
-    scripts = [str(step.get("run", "")).strip() for step in steps[1:]]
-    if COMPRESSION_SCRIPT in scripts:
-        return []
-    return [
-        f"{ACTION_PATH}: after the cleanup, a step must put .lake on the "
-        "compressed filesystem with the fixed script"
-    ]
+    """Check that the action mounts the compressed filesystem after the cleanup.
+
+    A job that uses the action counts as having mounted it, so the step may
+    neither be skipped nor fail without failing the job.
+    """
+    mounts = [step for step in steps[1:] if copies_compression(step)]
+    if not mounts:
+        return [
+            f"{ACTION_PATH}: after the cleanup, a step must put .lake on the "
+            "compressed filesystem with the fixed script"
+        ]
+    if not all(always_runs_and_fails_the_job(step) for step in mounts):
+        return [
+            f"{ACTION_PATH}: the compressed filesystem step must run without a "
+            "condition and without `continue-on-error`"
+        ]
+    return []
 
 
 def cleanup_errors(step: dict[str, Any]) -> list[str]:
@@ -287,8 +301,9 @@ def copies_compression(step: dict[str, Any]) -> bool:
 
 
 def compresses(step: dict[str, Any]) -> bool:
-    """Whether a step puts .lake on the compressed filesystem."""
-    return step.get("uses") == ACTION_REFERENCE or copies_compression(step)
+    """Whether a step puts .lake on the compressed filesystem, or stops the job."""
+    mounts = step.get("uses") == ACTION_REFERENCE or copies_compression(step)
+    return mounts and not step.get("continue-on-error", False)
 
 
 def job_errors(

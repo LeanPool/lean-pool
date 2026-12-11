@@ -133,11 +133,43 @@ def test_action_must_mount_the_compressed_filesystem(tmp_path):
     assert len(workflow_errors(weakened)) == 1
 
 
+def test_action_mount_must_always_run_and_fail_the_job(tmp_path):
+    """A job that uses the action relies on the mount having happened."""
+    for name, setting in (
+        ("skipped", {"if": "false"}),
+        ("conditional", {"if": "github.ref == 'refs/heads/main'"}),
+        ("tolerated", {"continue-on-error": True}),
+    ):
+        weak = {**COMPRESSION, **setting}
+        root = write_repository(tmp_path / name, [FREE, RESTORE], compression=weak)
+        errors = workflow_errors(root)
+        assert len(errors) == 1, name
+        assert "without a condition and without `continue-on-error`" in errors[0]
+    explicit = {**COMPRESSION, "continue-on-error": False}
+    root = write_repository(
+        tmp_path / "explicit", [FREE, RESTORE], compression=explicit
+    )
+    assert workflow_errors(root) == []
+
+
+def test_tolerated_mount_failure_does_not_cover_the_restore(tmp_path):
+    """A caller that carries on after a failed mount restores onto the plain disk."""
+    inline = {"name": "Free runner disk space", **CLEANUP}
+    for name, steps in (
+        ("action", [{**FREE, "continue-on-error": True}, RESTORE]),
+        ("inline", [inline, {**COMPRESSION, "continue-on-error": True}, RESTORE]),
+    ):
+        errors = workflow_errors(write_repository(tmp_path / name, steps))
+        assert len(errors) == 1, name
+        assert "onto the plain disk" in errors[0]
+
+
 def test_real_action_compresses_before_it_samples_the_disk():
     """The mount comes after the cleanup and uses the script the lint fixes."""
     steps = action_steps(REPOSITORY)
     scripts = [str(step.get("run", "")).strip() for step in steps]
     assert scripts[1] == COMPRESSION_SCRIPT
+    assert "if" not in steps[1] and "continue-on-error" not in steps[1]
     assert "free-disk-samples.txt" in scripts[2]
 
 
