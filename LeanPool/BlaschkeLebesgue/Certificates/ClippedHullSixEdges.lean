@@ -4,6 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yimin Zhong
 -/
 
+/-
+Modified by Lean Pool for the port and certificate replay.
+-/
+
 module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantAnalytic
