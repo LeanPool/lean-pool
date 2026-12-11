@@ -11,6 +11,7 @@ module
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.Irreducible
 public import LeanPool.SmoothedOctagon.Basic.Analysis.Convex.LatticePacking
 public import Mathlib.Topology.MetricSpace.Closeds
+public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.Reinhardt.PolarCoordinates
 
 /-!
 # Reinhardt's approach (§2.2)
@@ -77,48 +78,6 @@ def IsLatticeTiling (H : Set (Fin 2 → ℝ)) (L : Submodule ℤ (Fin 2 → ℝ)
 
 /-! ## Helper lemmas on centrally symmetric hexagons -/
 
-/-! ### Determinants -/
-
-lemma rein_det2_add_left (a b c : Fin 2 → ℝ) : det2 (a + b) c = det2 a c + det2 b c := by
-  simp only [det2, Pi.add_apply]; ring
-
-lemma rein_det2_add_right (a b c : Fin 2 → ℝ) : det2 a (b + c) = det2 a b + det2 a c := by
-  simp only [det2, Pi.add_apply]; ring
-
-lemma rein_det2_sub_left (a b c : Fin 2 → ℝ) : det2 (a - b) c = det2 a c - det2 b c := by
-  simp only [det2, Pi.sub_apply]; ring
-
-lemma rein_det2_sub_right (a b c : Fin 2 → ℝ) : det2 a (b - c) = det2 a b - det2 a c := by
-  simp only [det2, Pi.sub_apply]; ring
-
-lemma rein_det2_neg_left (a b : Fin 2 → ℝ) : det2 (-a) b = -det2 a b := by
-  simp only [det2, Pi.neg_apply]; ring
-
-lemma rein_det2_neg_right (a b : Fin 2 → ℝ) : det2 a (-b) = -det2 a b := by
-  simp only [det2, Pi.neg_apply]; ring
-
-lemma rein_det2_smul_left (r : ℝ) (a b : Fin 2 → ℝ) : det2 (r • a) b = r * det2 a b := by
-  simp only [det2, Pi.smul_apply, smul_eq_mul]; ring
-
-lemma rein_det2_smul_right (r : ℝ) (a b : Fin 2 → ℝ) : det2 a (r • b) = r * det2 a b := by
-  simp only [det2, Pi.smul_apply, smul_eq_mul]; ring
-
-lemma rein_det2_self (a : Fin 2 → ℝ) : det2 a a = 0 := by
-  simp only [det2]; ring
-
-lemma rein_det2_swap (a b : Fin 2 → ℝ) : det2 b a = -det2 a b := by
-  simp only [det2]; ring
-
-lemma rein_isLinearMap_det2 (p : Fin 2 → ℝ) : IsLinearMap ℝ (det2 p) :=
-  ⟨rein_det2_add_right p, fun r x ↦ by rw [rein_det2_smul_right, smul_eq_mul]⟩
-
-lemma rein_continuous_det2 : Continuous fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) ↦ det2 q.1 q.2 := by
-  simp only [det2]; fun_prop
-
-/-- Cramer's rule in the plane: `det(p, q) x = det(x, q) p + det(p, x) q`. -/
-lemma rein_cramer (p q x : Fin 2 → ℝ) : det2 p q • x = det2 x q • p + det2 p x • q := by
-  ext i; fin_cases i <;> simp [det2] <;> ring
-
 /-- Evaluates sums and differences of numerals in `ZMod 6`. -/
 macro (name := reduceModSix) "rein_z6" : tactic => `(tactic| simp only [
     show (0 : ZMod 6) + 1 = 1 from rfl,
@@ -164,24 +123,31 @@ macro (name := reduceModSix) "rein_z6" : tactic => `(tactic| simp only [
     show (5 : ZMod 6) - 1 = 4 from rfl,
     show (5 : ZMod 6) - 2 = 3 from rfl] at *)
 
-/-! ### Centrally symmetric hexagons given by three vertices -/
+/-! The closed arithmetic of the edge indices used in the six-vertex arguments. -/
 
-lemma rein_zmod6_cases (k : ZMod 6) : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 := by
-  revert k; decide
+private lemma zmod_six_next :
+    (0 : ZMod 6) + 1 = 1 ∧
+    (1 : ZMod 6) + 1 = 2 ∧
+    (2 : ZMod 6) + 1 = 3 ∧
+    (3 : ZMod 6) + 1 = 4 ∧
+    (4 : ZMod 6) + 1 = 5 ∧
+    (5 : ZMod 6) + 1 = 0 := by decide
 
-/-- The centrally symmetric hexagon with vertices `a, b, c, -a, -b, -c`. -/
-def reinHex3 (a b c : Fin 2 → ℝ) : ZMod 6 → Fin 2 → ℝ :=
-  fun k ↦ (![a, b, c, -a, -b, -c] : Fin 6 → Fin 2 → ℝ) k
+private lemma zmod_six_add_two :
+    (0 : ZMod 6) + 2 = 2 ∧
+    (1 : ZMod 6) + 2 = 3 ∧
+    (2 : ZMod 6) + 2 = 4 ∧
+    (3 : ZMod 6) + 2 = 5 ∧
+    (4 : ZMod 6) + 2 = 0 ∧
+    (5 : ZMod 6) + 2 = 1 := by decide
 
-section hex3
-variable (a b c : Fin 2 → ℝ)
-@[simp] lemma rein_hex3_zero : reinHex3 a b c 0 = a := rfl
-@[simp] lemma rein_hex3_one : reinHex3 a b c 1 = b := rfl
-@[simp] lemma rein_hex3_two : reinHex3 a b c 2 = c := rfl
-@[simp] lemma rein_hex3_three : reinHex3 a b c 3 = -a := rfl
-@[simp] lemma rein_hex3_four : reinHex3 a b c 4 = -b := rfl
-@[simp] lemma rein_hex3_five : reinHex3 a b c 5 = -c := rfl
-end hex3
+private lemma zmod_six_add_three :
+    (0 : ZMod 6) + 3 = 3 ∧
+    (1 : ZMod 6) + 3 = 4 ∧
+    (2 : ZMod 6) + 3 = 5 ∧
+    (3 : ZMod 6) + 3 = 0 ∧
+    (4 : ZMod 6) + 3 = 1 ∧
+    (5 : ZMod 6) + 3 = 2 := by decide
 
 lemma rein_eq_hex3 {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) :
     v = reinHex3 (v 0) (v 1) (v 2) := by
@@ -206,19 +172,19 @@ lemma rein_isCSHexagon_hex3_iff (a b c : Fin 2 → ℝ) :
     have h0 := h 0
     have h1 := h 1
     have h2 := h 2
-    rein_z6
+    simp only [zmod_six_next, zmod_six_add_two, zmod_six_add_three] at *
     simp only [rein_hex3_zero, rein_hex3_one, rein_hex3_two, rein_hex3_three,
       rein_hex3_four] at h0 h1 h2
     simp only [det2, Pi.sub_apply, Pi.neg_apply] at h0 h1 h2 ⊢
-    refine ⟨h0.2.1, h1.2.1, ?_, ?_, ?_, ?_⟩ <;> nlinarith [h0.2.2, h1.2.2, h2.2.2, h2.2.1]
+    refine ⟨h0.2.1, h1.2.1, ?_, ?_, ?_, ?_⟩ <;> linarith [h0.2.2, h1.2.2, h2.2.2, h2.2.1]
   · rintro ⟨h1, h2, h3, h4, h5, h6⟩
     intro k
     simp only [det2] at *
-    rcases rein_zmod6_cases k with rfl | rfl | rfl | rfl | rfl | rfl <;> rein_z6 <;>
+    rcases rein_zmod6_cases k with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [zmod_six_next, zmod_six_add_two, zmod_six_add_three] at * <;>
     simp only [rein_hex3_zero, rein_hex3_one, rein_hex3_two, rein_hex3_three,
       rein_hex3_four, rein_hex3_five, neg_neg, Pi.sub_apply, Pi.neg_apply, true_and] <;>
-    refine ⟨?_, ?_⟩ <;> nlinarith
-
+    refine ⟨?_, ?_⟩ <;> linarith
 
 /-! ### Half-planes, triangles and the area of a centrally symmetric hexagon -/
 
@@ -284,6 +250,59 @@ lemma rein_convex_inHex (a b c : Fin 2 → ℝ) : Convex ℝ {x | reinInHex a b 
   exact (h1 _ _).inter ((h1 _ _).inter ((h1 _ _).inter ((h2 _ _).inter ((h2 _ _).inter
     (h2 _ _)))))
 
+/-- A point satisfying the six half-plane inequalities lies in one of the
+triangles from the origin to a pair of consecutive vertices. -/
+private lemma rein_inHex_mem_triangle {a b c x : Fin 2 → ℝ}
+    (h : IsCSHexagon (reinHex3 a b c)) (hx : reinInHex a b c x) :
+    ∃ i : ZMod 6, x ∈ reinTri (reinHex3 a b c i) (reinHex3 a b c (i + 1)) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := (rein_isCSHexagon_hex3_iff a b c).1 h
+  obtain ⟨e0, e1, e2, e3, e4, e5⟩ := hx
+  simp only [det2, Pi.sub_apply, Pi.neg_apply] at e0 e1 e2 e3 e4 e5 h1 h2 h3 h4 h5 h6
+  rcases le_or_gt 0 (det2 a x) with hax | hax
+  · rcases le_or_gt (det2 b x) 0 with hbx | hbx
+    · refine ⟨0, ?_⟩
+      change x ∈ reinTri (reinHex3 a b c 0) (reinHex3 a b c 1)
+      simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_zero, rein_hex3_one] at hax hbx ⊢
+      refine ⟨?_, ?_, ?_⟩ <;> linarith
+    rcases le_or_gt (det2 c x) 0 with hcx | hcx
+    · refine ⟨1, ?_⟩
+      change x ∈ reinTri (reinHex3 a b c 1) (reinHex3 a b c 2)
+      simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_one, rein_hex3_two] at hax hbx hcx ⊢
+      refine ⟨?_, ?_, ?_⟩ <;> linarith
+    · refine ⟨2, ?_⟩
+      change x ∈ reinTri (reinHex3 a b c 2) (reinHex3 a b c 3)
+      simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_two, rein_hex3_three,
+        Pi.neg_apply] at hax hbx hcx ⊢
+      refine ⟨?_, ?_, ?_⟩ <;> linarith
+  · rcases le_or_gt 0 (det2 b x) with hbx | hbx
+    · refine ⟨3, ?_⟩
+      change x ∈ reinTri (reinHex3 a b c 3) (reinHex3 a b c 4)
+      simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_three, rein_hex3_four,
+        Pi.neg_apply] at hax hbx ⊢
+      refine ⟨?_, ?_, ?_⟩ <;> linarith
+    rcases le_or_gt 0 (det2 c x) with hcx | hcx
+    · refine ⟨4, ?_⟩
+      change x ∈ reinTri (reinHex3 a b c 4) (reinHex3 a b c 5)
+      simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_four, rein_hex3_five,
+        Pi.neg_apply] at hax hbx hcx ⊢
+      refine ⟨?_, ?_, ?_⟩ <;> linarith
+    · refine ⟨5, ?_⟩
+      change x ∈ reinTri (reinHex3 a b c 5) (reinHex3 a b c 0)
+      simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_five, rein_hex3_zero,
+        Pi.neg_apply] at hax hbx hcx ⊢
+      refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+private lemma rein_triangle_subset_hex3 {a b c : Fin 2 → ℝ}
+    (h : IsCSHexagon (reinHex3 a b c)) (i : ZMod 6) :
+    reinTri (reinHex3 a b c i) (reinHex3 a b c (i + 1)) ⊆ hexagonOf (reinHex3 a b c) := by
+  intro x hx
+  have vertex_mem (k : ZMod 6) : reinHex3 a b c k ∈ hexagonOf (reinHex3 a b c) :=
+    subset_convexHull ℝ _ ⟨k, rfl⟩
+  refine rein_mem_of_mem_tri (convex_convexHull ℝ _) (vertex_mem i) (vertex_mem (i + 1)) ?_
+    ((h i).2.1) hx
+  rw [← (h i).1]
+  exact vertex_mem _
+
 /-- The hexagon with vertices `a, b, c, -a, -b, -c` is the intersection of the six half-planes
 bounded by the lines of its edges. -/
 lemma rein_mem_hexagonOf_hex3 {a b c : Fin 2 → ℝ} (h : IsCSHexagon (reinHex3 a b c))
@@ -297,44 +316,10 @@ lemma rein_mem_hexagonOf_hex3 {a b c : Fin 2 → ℝ} (h : IsCSHexagon (reinHex3
     rcases rein_zmod6_cases k with rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp only [rein_hex3_zero, rein_hex3_one, rein_hex3_two, rein_hex3_three,
       rein_hex3_four, rein_hex3_five, neg_neg, Pi.sub_apply, Pi.neg_apply] <;>
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
   · intro hx
-    have hconv : Convex ℝ (hexagonOf (reinHex3 a b c)) := convex_convexHull ℝ _
-    have hv : ∀ k, reinHex3 a b c k ∈ hexagonOf (reinHex3 a b c) :=
-      fun k ↦ subset_convexHull ℝ _ ⟨k, rfl⟩
-    have ha := hv 0
-    have hb := hv 1
-    have hc := hv 2
-    have hna := hv 3
-    have hnb := hv 4
-    have hnc := hv 5
-    simp only [rein_hex3_zero, rein_hex3_one, rein_hex3_two, rein_hex3_three,
-      rein_hex3_four, rein_hex3_five] at ha hb hc hna hnb hnc
-    obtain ⟨e0, e1, e2, e3, e4, e5⟩ := hx
-    simp only [det2, Pi.sub_apply, Pi.neg_apply] at e0 e1 e2 e3 e4 e5 h1 h2 h3 h4 h5 h6
-    rcases le_or_gt 0 (det2 a x) with hax | hax
-    · rcases le_or_gt (det2 b x) 0 with hbx | hbx
-      · refine rein_mem_of_mem_tri hconv ha hb hna (by simpa [det2] using h1) ?_
-        simp only [reinTri, det2, mem_ofPred_eq] at hax hbx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      rcases le_or_gt (det2 c x) 0 with hcx | hcx
-      · refine rein_mem_of_mem_tri hconv hb hc hnb (by simpa [det2] using h2) ?_
-        simp only [reinTri, det2, mem_ofPred_eq] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      · refine rein_mem_of_mem_tri hconv hc hna hnc (by simp [det2]; nlinarith) ?_
-        simp only [reinTri, det2, mem_ofPred_eq, Pi.neg_apply] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-    · rcases le_or_gt 0 (det2 b x) with hbx | hbx
-      · refine rein_mem_of_mem_tri hconv hna hnb (by simpa using ha) (by simp [det2]; nlinarith) ?_
-        simp only [reinTri, det2, mem_ofPred_eq, Pi.neg_apply] at hax hbx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      rcases le_or_gt 0 (det2 c x) with hcx | hcx
-      · refine rein_mem_of_mem_tri hconv hnb hnc (by simpa using hb) (by simp [det2]; nlinarith) ?_
-        simp only [reinTri, det2, mem_ofPred_eq, Pi.neg_apply] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      · refine rein_mem_of_mem_tri hconv hnc ha (by simpa using hc) (by simp [det2]; nlinarith) ?_
-        simp only [reinTri, det2, mem_ofPred_eq, Pi.neg_apply] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
+    obtain ⟨i, hi⟩ := rein_inHex_mem_triangle h hx
+    exact rein_triangle_subset_hex3 h i hi
 
 /-! ### Areas -/
 
@@ -464,7 +449,6 @@ lemma rein_volume_tri {p q : Fin 2 → ℝ} (hpq : 0 < det2 p q) :
   ring
 
 
-
 /-- The Plücker relation `det(a, b) det(c, x) = det(c, b) det(a, x) + det(a, c) det(b, x)`. -/
 lemma rein_plucker (a b c x : Fin 2 → ℝ) :
     det2 a b * det2 c x = det2 c b * det2 a x + det2 a c * det2 b x := by
@@ -494,64 +478,23 @@ lemma rein_isClosed_tri (p q : Fin 2 → ℝ) : IsClosed (reinTri p q) := by
     ((isClosed_le continuous_const (rein_continuous_det2_left p)).inter
     (isClosed_le ((rein_continuous_det2_right q).add (rein_continuous_det2_left p))
       continuous_const))
-
 /-- The hexagon `a, b, c, -a, -b, -c` is the union of the six triangles `0 v_j v_{j+1}`. -/
 lemma rein_hexagonOf_hex3_eq_iUnion {a b c : Fin 2 → ℝ} (h : IsCSHexagon (reinHex3 a b c)) :
     hexagonOf (reinHex3 a b c) =
       ⋃ i : ZMod 6, reinTri (reinHex3 a b c i) (reinHex3 a b c (i + 1)) := by
-  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := (rein_isCSHexagon_hex3_iff a b c).1 h
   apply Subset.antisymm
   · intro x hx
     rw [rein_mem_hexagonOf_hex3 h] at hx
-    obtain ⟨e0, e1, e2, e3, e4, e5⟩ := hx
     simp only [mem_iUnion]
-    simp only [det2, Pi.sub_apply, Pi.neg_apply] at e0 e1 e2 e3 e4 e5 h1 h2 h3 h4 h5 h6
-    rcases le_or_gt 0 (det2 a x) with hax | hax
-    · rcases le_or_gt (det2 b x) 0 with hbx | hbx
-      · refine ⟨0, ?_⟩
-        rein_z6
-        simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_zero, rein_hex3_one] at hax hbx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      rcases le_or_gt (det2 c x) 0 with hcx | hcx
-      · refine ⟨1, ?_⟩
-        rein_z6
-        simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_one, rein_hex3_two] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      · refine ⟨2, ?_⟩
-        rein_z6
-        simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_two, rein_hex3_three,
-          Pi.neg_apply] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-    · rcases le_or_gt 0 (det2 b x) with hbx | hbx
-      · refine ⟨3, ?_⟩
-        rein_z6
-        simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_three, rein_hex3_four,
-          Pi.neg_apply] at hax hbx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      rcases le_or_gt 0 (det2 c x) with hcx | hcx
-      · refine ⟨4, ?_⟩
-        rein_z6
-        simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_four, rein_hex3_five,
-          Pi.neg_apply] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-      · refine ⟨5, ?_⟩
-        rein_z6
-        simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_five, rein_hex3_zero,
-          Pi.neg_apply] at hax hbx hcx ⊢
-        refine ⟨?_, ?_, ?_⟩ <;> nlinarith
-  · refine iUnion_subset fun i ↦ ?_
-    intro x hx
-    have hv : ∀ k, reinHex3 a b c k ∈ hexagonOf (reinHex3 a b c) :=
-      fun k ↦ subset_convexHull ℝ _ ⟨k, rfl⟩
-    refine rein_mem_of_mem_tri (convex_convexHull ℝ _) (hv i) (hv (i + 1)) ?_ ((h i).2.1) hx
-    rw [← (h i).1]
-    exact hv _
+    exact rein_inHex_mem_triangle h hx
+  · exact iUnion_subset (rein_triangle_subset_hex3 h)
 
 /-- Facts on consecutive vertices of the hexagon `a, b, c, -a, -b, -c`. -/
 lemma rein_hex3_facts {a b c : Fin 2 → ℝ} (h : IsCSHexagon (reinHex3 a b c)) (i : ZMod 6) :
     0 < det2 (reinHex3 a b c i) (reinHex3 a b c (i + 2)) := by
   obtain ⟨h1, h2, h3, -, -, -⟩ := (rein_isCSHexagon_hex3_iff a b c).1 h
-  rcases rein_zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> rein_z6 <;>
+  rcases rein_zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [zmod_six_add_two] at * <;>
   simp only [rein_hex3_zero, rein_hex3_one, rein_hex3_two, rein_hex3_three, rein_hex3_four,
     rein_hex3_five, rein_det2_neg_left, rein_det2_neg_right, neg_neg] <;>
   first
@@ -631,7 +574,7 @@ lemma rein_volume_hexagonOf_hex3 {a b c : Fin 2 → ℝ} (h : IsCSHexagon (reinH
       ENNReal.ofReal (det2 (w i) (w (i + 1)) / 2) := fun i ↦
     rein_volume_tri (rein_hex_facts h i).1
   simp only [hv]
-  rein_z6
+  simp only [zmod_six_next] at *
   simp only [hw, rein_hex3_zero, rein_hex3_one, rein_hex3_two, rein_hex3_three, rein_hex3_four,
     rein_hex3_five, rein_det2_neg_left, rein_det2_neg_right, neg_neg]
   rw [← rein_det2_swap c a]
@@ -644,21 +587,11 @@ lemma rein_volume_hexagonOf_hex3 {a b c : Fin 2 → ℝ} (h : IsCSHexagon (reinH
   congr 1
   ring
 
-
 /-! ### Edge midpoints of a least-area hexagon
 
 The rotation argument below uses the strip description of the hexagon. It is the only copy:
 `SmoothedPolygons.Ch2.Hexagon`, `SmoothedPolygons.Ch2.Mahler` and
 `SmoothedPolygons.Ch2.BalancedDensity` (downstream of this file) use these lemmas. -/
-
-/-- The conditions on `a, b, c` that make `reinHex3 a b c` a convex hexagon. -/
-structure rein_HexCond (a b c : Fin 2 → ℝ) : Prop where
-  hA : 0 < det2 a b
-  hB : 0 < det2 b c
-  hC : 0 < det2 a c
-  h0 : det2 a c < det2 a b + det2 b c
-  h1 : det2 a b < det2 b c + det2 a c
-  h2 : det2 b c < det2 a b + det2 a c
 
 lemma rein_isCSHexagon_iff_hexCond {a b c : Fin 2 → ℝ} :
     IsCSHexagon (reinHex3 a b c) ↔ rein_HexCond a b c := by
@@ -981,19 +914,6 @@ lemma rein_hexMidpoint_mem_frontier {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
 
 
 
-/-- A centrally symmetric convex disk contains the origin in its interior. -/
-lemma rein_zero_mem_interior {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) :
-    (0 : Fin 2 → ℝ) ∈ interior K := by
-  obtain ⟨hconv, -, ⟨x, hx⟩, hsymm⟩ := hK
-  have hneg : -interior K ⊆ interior K := by
-    refine interior_maximal (fun y hy ↦ ?_) (isOpen_interior.neg)
-    simpa using hsymm _ (interior_subset (Set.mem_neg.1 hy))
-  have hx' : -x ∈ interior K := hneg (by simpa using hx)
-  have := hconv.interior hx hx' (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
-    (by norm_num)
-  simpa [smul_neg] using this
-
-
 open Filter Topology
 
 /-! ### Clipping the corners of a parallelogram -/
@@ -1085,7 +1005,6 @@ lemma rein_clip {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {p q : Fin 2 → �
   · rw [rein_volume_real_hexagonOf_hex3 hhex, d1, d2, d3]
     nlinarith
 
-
 /-- Clipping, for a parallelogram one of whose vertices `p, q` is not in `K`. -/
 lemma rein_clip' {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {p q : Fin 2 → ℝ}
     (hpq : 0 < det2 p q)
@@ -1139,7 +1058,7 @@ lemma rein_hex_bound {K : Set (Fin 2 → ℝ)} {r : ℝ} (hr : 0 < r)
   simp only [det2]
   rw [← abs_of_pos hr, ← abs_mul, ← abs_mul, ← abs_mul, abs_le, abs_le, abs_le]
   fin_cases i <;> simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one] <;>
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> nlinarith
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
 
 
 lemma rein_volume_real_pos {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) : 0 < volume.real K := by
@@ -1301,7 +1220,6 @@ lemma rein_limit_hex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
         linarith
       rw [e]; exact add_nonneg (hin x hx).2.2.1 (hin x hx).2.2.2.1
 
-
 /-- A disk that is not a parallelogram is not the parallelogram `p, q, -p, -q` containing it. -/
 lemma rein_hnp_of_not_isParallelogram {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
     (hnp : ¬IsParallelogram K) :
@@ -1449,7 +1367,6 @@ lemma rein_exists_add_smul_mem {S : Set (Fin 2 → ℝ)} {x : Fin 2 → ℝ} (hx
     (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ nhdsWithin 0 (Ioi 0))).exists
   exact ⟨t, ht, htS⟩
 
-
 /-! ### Lattice tilings and the hexagonal lattice packing -/
 
 /-- A convex compact tile of a lattice tiling is a fundamental domain, so its area is the
@@ -1494,7 +1411,6 @@ lemma rein_latticeDet_eq_of_tiling {H : Set (Fin 2 → ℝ)} (hHc : Convex ℝ H
       · exact absurd (Set.disjoint_left.1 hdisj h1 h2) (fun h ↦ h)
       · right; rw [(hcl _).frontier_eq]; exact ⟨hx2, h2⟩
     · left; rw [(hcl _).frontier_eq]; exact ⟨hx1, h1⟩
-
 
 /-- The arithmetic of the hexagonal lattice packing: a nonzero lattice vector `p (2 m₀) + q (2 m₁)`
 leaves one of the three strips of the hexagon of twice the width. -/
@@ -1573,7 +1489,8 @@ lemma rein_hex_lattice {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) :
   set u1 := a + b with hu1
   set u2 := b + c with hu2
   have hdet : det2 u1 u2 = det2 a b + det2 b c + det2 a c := by
-    simp only [hu1, hu2, det2, Pi.add_apply]; ring
+    simp only [hu1, hu2, rein_det2_add_left, rein_det2_add_right, rein_det2_self]
+    ring
   have hD : det2 u1 u2 ≠ 0 := by rw [hdet]; linarith
   have hli : LinearIndependent ℝ ![u1, u2] := by
     rw [LinearIndependent.pair_iff]
@@ -1626,20 +1543,32 @@ lemma rein_hex_lattice {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) :
     rw [hx'eq, ← hpq] at hs2
     have G : ∀ w : Fin 2 → ℝ, det2 w (x - ((p : ℝ) • u1 + (q : ℝ) • u2)) =
         det2 w x - (p * det2 w u1 + q * det2 w u2) := by
-      intro w; simp only [det2, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
+      intro w
+      rw [rein_det2_sub_right, rein_det2_add_right, rein_det2_smul_right, rein_det2_smul_right]
     rw [G, G, G] at hs2
     have v0a : det2 (a - b) u1 = 2 * det2 a b := by
-      simp only [hu1, det2, Pi.sub_apply, Pi.add_apply]; ring
+      simp only [hu1, rein_det2_sub_left, rein_det2_add_right, rein_det2_self,
+        rein_det2_swap a b]
+      ring
     have v0b : det2 (a - b) u2 = det2 a b + det2 a c - det2 b c := by
-      simp only [hu2, det2, Pi.sub_apply, Pi.add_apply]; ring
+      simp only [hu2, rein_det2_sub_left, rein_det2_add_right, rein_det2_self]
+      ring
     have v1a : det2 (b - c) u1 = det2 b c + det2 a c - det2 a b := by
-      simp only [hu1, det2, Pi.sub_apply, Pi.add_apply]; ring
+      simp only [hu1, rein_det2_sub_left, rein_det2_add_right, rein_det2_self,
+        rein_det2_swap a b, rein_det2_swap a c, rein_det2_swap b c]
+      ring
     have v1b : det2 (b - c) u2 = 2 * det2 b c := by
-      simp only [hu2, det2, Pi.sub_apply, Pi.add_apply]; ring
+      simp only [hu2, rein_det2_sub_left, rein_det2_add_right, rein_det2_self,
+        rein_det2_swap b c]
+      ring
     have v2a : det2 (c + a) u1 = det2 a b - det2 b c - det2 a c := by
-      simp only [hu1, det2, Pi.add_apply]; ring
+      simp only [hu1, rein_det2_add_left, rein_det2_add_right, rein_det2_self,
+        rein_det2_swap a c, rein_det2_swap b c]
+      ring
     have v2b : det2 (c + a) u2 = det2 a b + det2 a c - det2 b c := by
-      simp only [hu2, det2, Pi.add_apply]; ring
+      simp only [hu2, rein_det2_add_left, rein_det2_add_right, rein_det2_self,
+        rein_det2_swap b c]
+      ring
     rw [v0a, v0b, v1a, v1b, v2a, v2b] at hs2
     obtain ⟨s1, s2, s3⟩ := hs1
     obtain ⟨t1, t2, t3⟩ := hs2
@@ -1648,8 +1577,8 @@ lemma rein_hex_lattice {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) :
     · rintro ⟨rfl, rfl⟩
       simp only [Int.cast_zero, zero_smul, add_zero] at hpq
       exact hne (sub_eq_zero.1 hpq.symm).symm
-    all_goals rw [abs_lt]; constructor <;> nlinarith
-
+    all_goals rw [abs_lt]; constructor <;> linarith only [s1.1, s1.2, s2.1, s2.2, s3.1, s3.2,
+      t1.1, t1.2, t2.1, t2.2, t3.1, t3.2]
 
 /-- A parallelogram with center `0` and half-sides `u, v` (`det(u, v) > 0`) is the image of the
 square `[-1, 1]²`; its area is `4 det(u, v)`. -/
@@ -1741,38 +1670,6 @@ lemma rein_least_le {K : Set (Fin 2 → ℝ)} {v w : ZMod 6 → Fin 2 → ℝ}
   ENNReal.toReal_mono (rein_isCompact_hexagonOf w).measure_lt_top.ne (hv.2.2 w hw hKw)
 
 /-! ### Strips, parallelograms and hexagons (for Lemma 2.2.1) -/
-
-/-- The dual basis `u, v` of two independent functionals `a, b`: `x = ⟨a, x⟩ u + ⟨b, x⟩ v`. -/
-lemma tile_dual {a b : Fin 2 → ℝ} (hab : a 0 * b 1 - a 1 * b 0 ≠ 0) :
-    ∃ u v : Fin 2 → ℝ, det2 u v = (a 0 * b 1 - a 1 * b 0)⁻¹ ∧
-      (∀ x, det2 x v = (a 0 * b 1 - a 1 * b 0)⁻¹ * (a ⬝ᵥ x)) ∧
-      (∀ x, det2 u x = (a 0 * b 1 - a 1 * b 0)⁻¹ * (b ⬝ᵥ x)) ∧
-      (∀ x, x = (a ⬝ᵥ x) • u + (b ⬝ᵥ x) • v) ∧
-      a ⬝ᵥ u = 1 ∧ b ⬝ᵥ u = 0 ∧ a ⬝ᵥ v = 0 ∧ b ⬝ᵥ v = 1 := by
-  have hk : (a 0 * b 1 - a 1 * b 0) * (a 0 * b 1 - a 1 * b 0)⁻¹ = 1 := mul_inv_cancel₀ hab
-  refine ⟨(a 0 * b 1 - a 1 * b 0)⁻¹ • ![b 1, -b 0], (a 0 * b 1 - a 1 * b 0)⁻¹ • ![-a 1, a 0],
-    ?_, fun x ↦ ?_, fun x ↦ ?_, fun x ↦ ?_, ?_, ?_, ?_, ?_⟩
-  · simp only [det2, Pi.smul_apply, smul_eq_mul, cons_val_zero, cons_val_one]
-    linear_combination (a 0 * b 1 - a 1 * b 0)⁻¹ * hk
-  · simp only [det2, Pi.smul_apply, smul_eq_mul, cons_val_zero, cons_val_one,
-      PlaneLattice.dotProduct_two]
-    ring
-  · simp only [det2, Pi.smul_apply, smul_eq_mul, cons_val_zero, cons_val_one,
-      PlaneLattice.dotProduct_two]
-    ring
-  · ext i
-    fin_cases i <;>
-      simp only [PlaneLattice.dotProduct_two, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-        cons_val_zero, cons_val_one, Fin.zero_eta, Fin.mk_one]
-    · linear_combination (-x 0) * hk
-    · linear_combination (-x 1) * hk
-  all_goals
-    simp only [PlaneLattice.dotProduct_two, Pi.smul_apply, smul_eq_mul, cons_val_zero,
-      cons_val_one]
-  · linear_combination hk
-  · ring
-  · ring
-  · linear_combination hk
 
 /-- Two independent strips cut out a centrally symmetric parallelogram. -/
 lemma tile_isCSParallelogram {a b : Fin 2 → ℝ} (hab : a 0 * b 1 - a 1 * b 0 ≠ 0) :
@@ -2150,14 +2047,6 @@ theorem theorem2_2_2 {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) (hpar : ¬ IsP
 
 /-! ### Support lines and hyperbolic arcs -/
 
-/-- **Definition 2.2.3** (support line; `def:support`). For a convex disk `K`, a support line is a
-line containing at least one point of `K` that does not separate any two points of `K`. The line
-is `{x | a · x = c}` with `a ≠ 0`; it separates `x` and `y` when they lie strictly on opposite
-sides, `(a · x - c)(a · y - c) < 0`. -/
-def IsSupportLine (K ℓ : Set (Fin 2 → ℝ)) : Prop :=
-  (∃ a : Fin 2 → ℝ, a ≠ 0 ∧ ∃ c : ℝ, ℓ = {x | a ⬝ᵥ x = c} ∧
-    ∀ x ∈ K, ∀ y ∈ K, 0 ≤ (a ⬝ᵥ x - c) * (a ⬝ᵥ y - c)) ∧ (ℓ ∩ K).Nonempty
-
 /-- The function `p ↦ det(e₁, p - v_j) · det(e₂, p - v_{j+1})`, with `e₁ = v_j - v_{j-1}` and
 `e₂ = v_{j+2} - v_{j+1}`: the product of the (scaled) signed distances from `p` to the lines of
 the edges `j - 1` and `j + 1` of the hexagon `v`. Its level set through the midpoint of edge `j`
@@ -2169,24 +2058,6 @@ def hexHyperbolaFun (v : ZMod 6 → Fin 2 → ℝ) (j : ZMod 6) (p : Fin 2 → �
 /-! ## Helper lemmas: changes of coordinates and support lines -/
 
 /-! ### Linear changes of coordinates -/
-
-/-- The linear map with `p ↦ p'`, `q ↦ q'` (when `det(p, q) ≠ 0`), by Cramer's rule. -/
-noncomputable def reinFrameLin (p q p' q' : Fin 2 → ℝ) : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) where
-  toFun x := (det2 x q / det2 p q) • p' + (det2 p x / det2 p q) • q'
-  map_add' x y := by ext i; simp only [det2, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-  map_smul' r x := by
-    ext i; simp only [det2, Pi.add_apply, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
-
-lemma rein_frameLin_apply (p q p' q' x : Fin 2 → ℝ) :
-    reinFrameLin p q p' q' x = (det2 x q / det2 p q) • p' + (det2 p x / det2 p q) • q' := rfl
-
-lemma rein_frameLin_left {p q : Fin 2 → ℝ} (h : det2 p q ≠ 0) (p' q' : Fin 2 → ℝ) :
-    reinFrameLin p q p' q' p = p' := by
-  rw [rein_frameLin_apply, div_self h, rein_det2_self, zero_div, one_smul, zero_smul, add_zero]
-
-lemma rein_frameLin_right {p q : Fin 2 → ℝ} (h : det2 p q ≠ 0) (p' q' : Fin 2 → ℝ) :
-    reinFrameLin p q p' q' q = q' := by
-  rw [rein_frameLin_apply, div_self h, rein_det2_self, zero_div, one_smul, zero_smul, zero_add]
 
 lemma rein_det2_frameLin {p q : Fin 2 → ℝ} (h : det2 p q ≠ 0) (p' q' x y : Fin 2 → ℝ) :
     det2 (reinFrameLin p q p' q' x) (reinFrameLin p q p' q' y) =
@@ -2205,50 +2076,9 @@ lemma rein_det2_frameLin {p q : Fin 2 → ℝ} (h : det2 p q ≠ 0) (p' q' x y :
   rw [e3]
   ring
 
-lemma rein_frameLin_comp {p q p' q' : Fin 2 → ℝ} (h : det2 p q ≠ 0) (h' : det2 p' q' ≠ 0) :
-    (reinFrameLin p' q' p q).comp (reinFrameLin p q p' q') = LinearMap.id := by
-  apply LinearMap.ext
-  intro x
-  ext i
-  simp only [LinearMap.comp_apply, LinearMap.id_apply]
-  rw [rein_frameLin_apply (p := p'), rein_frameLin_apply]
-  have e1 : det2 ((det2 x q / det2 p q) • p' + (det2 p x / det2 p q) • q') q' =
-      det2 x q / det2 p q * det2 p' q' := by
-    simp only [det2, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-  have e2 : det2 p' ((det2 x q / det2 p q) • p' + (det2 p x / det2 p q) • q') =
-      det2 p x / det2 p q * det2 p' q' := by
-    simp only [det2, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-  rw [e1, e2]
-  have hcr := congrFun (rein_cramer p q x) i
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hcr ⊢
-  field_simp
-  linear_combination (-1 : ℝ) * hcr
-
-/-- The linear automorphism of the plane with `p ↦ p'` and `q ↦ q'`. -/
-noncomputable def reinFrame (p q p' q' : Fin 2 → ℝ) (h : det2 p q ≠ 0) (h' : det2 p' q' ≠ 0) :
-    (Fin 2 → ℝ) ≃L[ℝ] (Fin 2 → ℝ) :=
-  LinearEquiv.toContinuousLinearEquiv
-    (LinearEquiv.ofLinearMap (reinFrameLin p q p' q') (reinFrameLin p' q' p q)
-      (rein_frameLin_comp h' h) (rein_frameLin_comp h h'))
-
-lemma rein_frame_apply {p q p' q' : Fin 2 → ℝ} (h : det2 p q ≠ 0) (h' : det2 p' q' ≠ 0)
-    (x : Fin 2 → ℝ) : reinFrame p q p' q' h h' x = reinFrameLin p q p' q' x := rfl
-
-/-- `e` is an orientation-preserving linear automorphism multiplying areas by `d`. -/
-structure rein_PosLin (e : (Fin 2 → ℝ) ≃L[ℝ] (Fin 2 → ℝ)) (d : ℝ) : Prop where
-  pos : 0 < d
-  det : ∀ x y, det2 (e x) (e y) = d * det2 x y
-
 lemma rein_posLin_frame {p q p' q' : Fin 2 → ℝ} (h : 0 < det2 p q) (h' : 0 < det2 p' q') :
     rein_PosLin (reinFrame p q p' q' h.ne' h'.ne') (det2 p' q' / det2 p q) :=
   ⟨div_pos h' h, fun x y ↦ rein_det2_frameLin h.ne' p' q' x y⟩
-
-lemma rein_PosLin.symm {e : (Fin 2 → ℝ) ≃L[ℝ] (Fin 2 → ℝ)} {d : ℝ} (he : rein_PosLin e d) :
-    rein_PosLin e.symm d⁻¹ := by
-  refine ⟨inv_pos.2 he.pos, fun x y ↦ ?_⟩
-  have := he.det (e.symm x) (e.symm y)
-  simp only [ContinuousLinearEquiv.apply_symm_apply] at this
-  rw [this, ← mul_assoc, inv_mul_cancel₀ he.pos.ne', one_mul]
 
 section transport
 
@@ -2291,9 +2121,6 @@ lemma rein_hexMidpoint_comp (v : ZMod 6 → Fin 2 → ℝ) (j : ZMod 6) :
     hexMidpoint (fun k ↦ e (v k)) j = e (hexMidpoint v j) := by
   simp only [hexMidpoint, midpoint_eq_smul_add, map_smul, map_add]
 
-lemma rein_image_symm_image (S : Set (Fin 2 → ℝ)) : e.symm '' (e '' S) = S := by
-  rw [image_image]; simp
-
 lemma rein_isLeastAreaHexagon_comp (he : rein_PosLin e d) {K : Set (Fin 2 → ℝ)}
     {v : ZMod 6 → Fin 2 → ℝ} (hv : IsLeastAreaHexagon K v) :
     IsLeastAreaHexagon (e '' K) (fun k ↦ e (v k)) := by
@@ -2312,20 +2139,6 @@ lemma rein_isLeastAreaHexagon_comp (he : rein_PosLin e d) {K : Set (Fin 2 → �
       _ = volume (hexagonOf w) := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul he.pos.le, mul_inv_cancel₀ he.pos.ne',
           ENNReal.ofReal_one, one_mul]
-
-lemma rein_isCCSDisk_image {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) : IsCCSDisk (e '' K) := by
-  obtain ⟨h1, h2, h3, h4⟩ := hK
-  refine ⟨h1.linear_image (e : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ)), h2.image e.continuous, ?_, ?_⟩
-  · rw [show interior (e '' K) = e '' interior K from (e.toHomeomorph.image_interior K).symm]
-    exact h3.image _
-  · rintro _ ⟨x, hx, rfl⟩
-    exact ⟨-x, h4 x hx, by simp⟩
-
-lemma rein_frontier_image (K : Set (Fin 2 → ℝ)) : frontier (e '' K) = e '' frontier K :=
-  (e.toHomeomorph.image_frontier K).symm
-
-lemma rein_interior_image (K : Set (Fin 2 → ℝ)) : interior (e '' K) = e '' interior K :=
-  (e.toHomeomorph.image_interior K).symm
 
 /-- The image of a support line under a linear automorphism is a support line of the image. -/
 lemma rein_isSupportLine_image {K ℓ : Set (Fin 2 → ℝ)} (h : IsSupportLine K ℓ) :
@@ -2360,100 +2173,6 @@ lemma rein_isSupportLine_image {K ℓ : Set (Fin 2 → ℝ)} (h : IsSupportLine 
     simpa using hsep y hy z hz
 
 end transport
-
-
-/-! ### Support lines -/
-
-/-- A support line in normal form: `ℓ = {a · x = c}`, `a ≠ 0`, with `K` on the side `a · x ≤ c`. -/
-lemma rein_supportLine_normal {K ℓ : Set (Fin 2 → ℝ)} (h : IsSupportLine K ℓ) :
-    ∃ a : Fin 2 → ℝ, a ≠ 0 ∧ ∃ c, ℓ = {x | a ⬝ᵥ x = c} ∧ ∀ x ∈ K, a ⬝ᵥ x ≤ c := by
-  obtain ⟨⟨a, ha, c, rfl, hsep⟩, -⟩ := h
-  by_cases hpos : ∃ x ∈ K, c < a ⬝ᵥ x
-  · obtain ⟨x, hx, hxc⟩ := hpos
-    refine ⟨-a, neg_ne_zero.2 ha, -c, ?_, fun y hy ↦ ?_⟩
-    · ext z
-      simp only [vec2_dotProduct, Fin.isValue, mem_ofPred_eq, neg_dotProduct, neg_add_rev]
-      constructor <;> intro h <;> linarith
-    · have := hsep x hx y hy
-      rw [neg_dotProduct]
-      nlinarith
-  · push Not at hpos
-    exact ⟨a, ha, c, rfl, hpos⟩
-
-lemma rein_isSupportLine_of {K : Set (Fin 2 → ℝ)} {a : Fin 2 → ℝ} (ha : a ≠ 0) {c : ℝ}
-    (hK : ∀ x ∈ K, a ⬝ᵥ x ≤ c) {u : Fin 2 → ℝ} (hu : u ∈ K) (huc : a ⬝ᵥ u = c) :
-    IsSupportLine K {x | a ⬝ᵥ x = c} := by
-  refine ⟨⟨a, ha, c, rfl, fun x hx y hy ↦ ?_⟩, ⟨u, huc, hu⟩⟩
-  have := hK x hx
-  have := hK y hy
-  nlinarith
-
-/-- If a support line contains a point of the open segment between two points of `K`, it contains
-these two points. -/
-lemma rein_supportLine_openSegment {K ℓ : Set (Fin 2 → ℝ)} (h : IsSupportLine K ℓ)
-    {x y z : Fin 2 → ℝ} (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ ℓ) (hzs : z ∈ openSegment ℝ x y) :
-    x ∈ ℓ ∧ y ∈ ℓ := by
-  obtain ⟨a, -, c, rfl, hK⟩ := rein_supportLine_normal h
-  obtain ⟨s, t, hs, ht, hst, rfl⟩ := hzs
-  have h1 := hK x hx
-  have h2 := hK y hy
-  simp only [mem_ofPred_eq, dotProduct_add, dotProduct_smul, smul_eq_mul] at hz ⊢
-  have e1 : s * (c - a ⬝ᵥ x) + t * (c - a ⬝ᵥ y) = 0 := by linear_combination c * hst - hz
-  have p1 := mul_nonneg hs.le (sub_nonneg.2 h1)
-  have p2 := mul_nonneg ht.le (sub_nonneg.2 h2)
-  have q1 : s * (c - a ⬝ᵥ x) = 0 := by linarith
-  have q2 : t * (c - a ⬝ᵥ y) = 0 := by linarith
-  rcases mul_eq_zero.1 q1 with h | h
-  · exact absurd h hs.ne'
-  rcases mul_eq_zero.1 q2 with h' | h'
-  · exact absurd h' ht.ne'
-  constructor <;> linarith
-
-/-- A support line contains the line through any two of its points. -/
-lemma rein_supportLine_lineMap {K ℓ : Set (Fin 2 → ℝ)} (h : IsSupportLine K ℓ)
-    {p q : Fin 2 → ℝ} (hp : p ∈ ℓ) (hq : q ∈ ℓ) (t : ℝ) : p + t • (q - p) ∈ ℓ := by
-  obtain ⟨⟨a, -, c, rfl, -⟩, -⟩ := h
-  simp only [mem_ofPred_eq, dotProduct_add, dotProduct_smul, dotProduct_sub, smul_eq_mul] at hp hq ⊢
-  rw [hp, hq]; ring
-
-/-- A point of `K` on a support line is a boundary point. -/
-lemma rein_mem_frontier_of_supportLine {K ℓ : Set (Fin 2 → ℝ)} (hK : IsClosed K)
-    (h : IsSupportLine K ℓ) {x : Fin 2 → ℝ} (hx : x ∈ K) (hxℓ : x ∈ ℓ) : x ∈ frontier K := by
-  obtain ⟨a, ha, c, rfl, hKa⟩ := rein_supportLine_normal h
-  rw [hK.frontier_eq]
-  refine ⟨hx, fun hi ↦ ?_⟩
-  have hc : Continuous fun t : ℝ ↦ x + t • a := by fun_prop
-  have hev : ∀ᶠ t in nhds (0 : ℝ), x + t • a ∈ K :=
-    hc.continuousAt.preimage_mem_nhds (by simpa using mem_interior_iff_mem_nhds.1 hi)
-  obtain ⟨t, htK, ht⟩ := ((hev.filter_mono nhdsWithin_le_nhds).and
-    (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ nhdsWithin 0 (Ioi 0))).exists
-  have h1 := hKa _ htK
-  simp only [mem_ofPred_eq] at hxℓ
-  rw [dotProduct_add, dotProduct_smul, hxℓ, smul_eq_mul] at h1
-  have h2 : 0 < a ⬝ᵥ a := by
-    simp only [dotProduct, Fin.sum_univ_two]
-    by_contra hneg
-    apply ha
-    ext i; fin_cases i <;> simp <;> nlinarith [sq_nonneg (a 0), sq_nonneg (a 1)]
-  have : (0 : ℝ) < t := ht
-  nlinarith
-
-/-- `det(p, x)` as a dot product. -/
-lemma rein_det2_eq_dotProduct (p x : Fin 2 → ℝ) : det2 p x = ![-p 1, p 0] ⬝ᵥ x := by
-  simp [det2, dotProduct, Fin.sum_univ_two]; ring
-
-/-- A line `{x | det(p, x) = c}`. -/
-lemma rein_det2_line_eq (p : Fin 2 → ℝ) (c : ℝ) :
-    {x : Fin 2 → ℝ | det2 p x = c} = {x | ![-p 1, p 0] ⬝ᵥ x = c} := by
-  ext x; simp [rein_det2_eq_dotProduct]
-
-lemma rein_ne_zero_of_det2 {p : Fin 2 → ℝ} (hp : p ≠ 0) : (![-p 1, p 0] : Fin 2 → ℝ) ≠ 0 := by
-  intro h
-  apply hp
-  have h0 := congrFun h 0
-  have h1 := congrFun h 1
-  simp at h0 h1
-  ext i; fin_cases i <;> simp [h0, h1]
 
 /-! ### The consequences of Lemma 2.2.5 -/
 
@@ -2557,8 +2276,9 @@ lemma rein_det2_hexMidpoint {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) 
   have s3 := step 2
   have s4 := step 3
   have s5 := step 4
-  rein_z6
-  rcases rein_zmod6_cases j with rfl | rfl | rfl | rfl | rfl | rfl <;> rein_z6 <;>
+  simp only [zmod_six_next] at *
+  rcases rein_zmod6_cases j with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [zmod_six_next] at * <;>
     simp only [s1, s2, s3, s4, s5]
 
 lemma rein_volume_hexagonOf {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) :
@@ -2603,31 +2323,7 @@ section remark
 
 variable {a b c : Fin 2 → ℝ} {D A1 A2 : ℝ}
 
-/-- The affine coordinates `ξ, η` with respect to the apex `O` of the triangle cut off by the edge
-`[a, b]` (the intersection of the lines of the edges `[-c, a]` and `[b, c]`) and the vertices
-`a, b`: `z = O + ξ(z) (a - O) + η(z) (b - O)`. -/
-lemma rein_rmk_rep (z : Fin 2 → ℝ) (hD : D ≠ 0) (hA1 : A1 ≠ 0) (hA2 : A2 ≠ 0)
-    (eD : D = det2 b c + det2 a c - det2 a b) (eA1 : A1 = det2 a b - det2 b c + det2 a c)
-    (eA2 : A2 = det2 a b + det2 b c - det2 a c) :
-    z = (a + (A2 / D) • (a + c)) + (det2 (c - b) (z - b) / A2) • (a - (a + (A2 / D) • (a + c))) +
-      (det2 (a + c) (z - a) / A1) • (b - (a + (A2 / D) • (a + c))) := by
-  ext i
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-  field_simp
-  simp only [det2, Pi.add_apply, Pi.sub_apply] at eD eA1 eA2 ⊢
-  subst eD eA1 eA2
-  fin_cases i <;> simp <;> ring
-
 variable (x y : ℝ)
-
-lemma rein_rmk_e1 (hD : D ≠ 0) (eD : D = det2 b c + det2 a c - det2 a b)
-    (eA1 : A1 = det2 a b - det2 b c + det2 a c) (eA2 : A2 = det2 a b + det2 b c - det2 a c) :
-    det2 (a + ((1 - x) * A2 / D) • (a + c)) (b + ((1 - y) * A1 / D) • (b - c)) * D =
-      x * det2 a c * A2 + y * det2 b c * A1 - x * y * A1 * A2 := by
-  simp only [det2, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at eD eA1 eA2 ⊢
-  field_simp
-  subst eD eA1 eA2
-  ring
 
 lemma rein_rmk_e2 (hD : D ≠ 0) (eD : D = det2 b c + det2 a c - det2 a b)
     (eA1 : A1 = det2 a b - det2 b c + det2 a c) :
@@ -2641,35 +2337,6 @@ lemma rein_rmk_e3 (hD : D ≠ 0) (eD : D = det2 b c + det2 a c - det2 a b)
     (eA2 : A2 = det2 a b + det2 b c - det2 a c) :
     det2 (a + ((1 - x) * A2 / D) • (a + c)) c * D = det2 a c * (2 * det2 b c - x * A2) := by
   rw [rein_det2_add_left, rein_det2_smul_left, rein_det2_add_left, rein_det2_self, add_zero]
-  field_simp
-  subst eD eA2
-  ring
-
-lemma rein_rmk_eE0 (z : Fin 2 → ℝ) (hD : D ≠ 0) (hA1 : A1 ≠ 0) (hA2 : A2 ≠ 0)
-    (eD : D = det2 b c + det2 a c - det2 a b)
-    (eA1 : A1 = det2 a b - det2 b c + det2 a c) (eA2 : A2 = det2 a b + det2 b c - det2 a c) :
-    det2 ((b + ((1 - y) * A1 / D) • (b - c)) - (a + ((1 - x) * A2 / D) • (a + c)))
-      (z - (a + ((1 - x) * A2 / D) • (a + c))) * D =
-      A1 * A2 * (y * (det2 (c - b) (z - b) / A2) + x * (det2 (a + c) (z - a) / A1) - x * y) := by
-  simp only [det2, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at eD eA1 eA2 ⊢
-  field_simp
-  subst eD eA1 eA2
-  ring
-
-lemma rein_rmk_eE1 (z : Fin 2 → ℝ) (hD : D ≠ 0) (eD : D = det2 b c + det2 a c - det2 a b)
-    (eA1 : A1 = det2 a b - det2 b c + det2 a c) :
-    det2 (c - (b + ((1 - y) * A1 / D) • (b - c))) (z - (b + ((1 - y) * A1 / D) • (b - c))) * D =
-      (2 * det2 a c - y * A1) * det2 (c - b) (z - b) := by
-  simp only [det2, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at eD eA1 ⊢
-  field_simp
-  subst eD eA1
-  ring
-
-lemma rein_rmk_eE2 (z : Fin 2 → ℝ) (hD : D ≠ 0) (eD : D = det2 b c + det2 a c - det2 a b)
-    (eA2 : A2 = det2 a b + det2 b c - det2 a c) :
-    det2 (-(a + ((1 - x) * A2 / D) • (a + c)) - c) (z - c) * D =
-      (2 * det2 b c - x * A2) * det2 (-a - c) (z - c) := by
-  simp only [det2, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul] at eD eA2 ⊢
   field_simp
   subst eD eA2
   ring
@@ -2693,10 +2360,8 @@ lemma rein_rmk_newHex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
   have hA1 : 0 < A1 := by rw [eA1]; linarith
   have hA2 : 0 < A2 := by rw [eA2]; linarith
   have hA12 := mul_pos hA1 hA2
-  have posD : ∀ t, 0 < t * D → 0 < t := fun t ht ↦ by
-    by_contra h; push Not at h; nlinarith
-  have nnD : ∀ t, 0 ≤ t * D → 0 ≤ t := fun t ht ↦ by
-    by_contra h; push Not at h; nlinarith
+  have posD : ∀ t, 0 < t * D → 0 < t := fun _ ht ↦ (mul_pos_iff_of_pos_right hD).1 ht
+  have nnD : ∀ t, 0 ≤ t * D → 0 ≤ t := fun _ ht ↦ (mul_nonneg_iff_of_pos_right hD).1 ht
   set a' : Fin 2 → ℝ := a + ((1 - x) * A2 / D) • (a + c) with ha'
   set b' : Fin 2 → ℝ := b + ((1 - y) * A1 / D) • (b - c) with hb'
   have e1 := rein_rmk_e1 x y hD.ne' eD eA1 eA2
@@ -2765,7 +2430,8 @@ lemma rein_rmk_newHex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
   push Not at hxy
   have : (det2 a' b' + det2 b' c + det2 a' c) * D < (det2 a b + det2 b c + det2 a c) * D := by
     rw [key, mul_comm _ D, earea]
-    nlinarith
+    have scaled := mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hxy hA1) hA2
+    simpa only [one_mul] using sub_lt_sub_left scaled (4 * det2 b c * det2 a c)
   have := lt_of_mul_lt_mul_right this hD.le
   linarith
 
@@ -3086,7 +2752,6 @@ theorem remark2_2_4 {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {v : ZMod 6 →
   rw [hF, hF, hF3, hF3, hm, hm3] at hpF
   exact hpF
 
-
 /-! ## Helper lemmas for Lemma 2.2.5 -/
 
 /-! ### The sixth roots of unity -/
@@ -3130,7 +2795,8 @@ lemma rein_sqrt3_pos : 0 < √3 := by positivity
 lemma rein_sixthRoot_rel (j : ZMod 6) :
     sixthRoot (j + 3) = -sixthRoot j ∧ sixthRoot (j + 1) = sixthRoot j + sixthRoot (j + 2) ∧
       det2 (sixthRoot j) (sixthRoot (j + 1)) = √3 / 2 := by
-  rcases rein_zmod6_cases j with rfl | rfl | rfl | rfl | rfl | rfl <;> rein_z6 <;>
+  rcases rein_zmod6_cases j with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [zmod_six_next, zmod_six_add_two, zmod_six_add_three] at * <;>
   simp only [rein_sixthRoot_zero, rein_sixthRoot_one, rein_sixthRoot_two, rein_sixthRoot_three,
     rein_sixthRoot_four, rein_sixthRoot_five, det2] <;>
   refine ⟨?_, ?_, ?_⟩ <;>
@@ -3425,20 +3091,6 @@ lemma rein_one_le_glpd {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) (hnp : ¬rei
 
 /-! ### Scaling -/
 
-/-- The homothety `x ↦ c x`. -/
-noncomputable def reinSc (c : ℝ) (hc : c ≠ 0) : (Fin 2 → ℝ) ≃L[ℝ] (Fin 2 → ℝ) :=
-  (LinearEquiv.smulOfNeZero ℝ (Fin 2 → ℝ) c hc).toContinuousLinearEquiv
-
-lemma rein_sc_apply (c : ℝ) (hc : c ≠ 0) (x : Fin 2 → ℝ) : reinSc c hc x = c • x := rfl
-
-lemma rein_posLin_sc {c : ℝ} (hc : 0 < c) : rein_PosLin (reinSc c hc.ne') (c ^ 2) :=
-  ⟨by positivity, fun x y ↦ by
-    simp only [rein_sc_apply, det2, Pi.smul_apply, smul_eq_mul]; ring⟩
-
-lemma rein_mem_sc_image {c : ℝ} (hc : c ≠ 0) {S : Set (Fin 2 → ℝ)} {z : Fin 2 → ℝ}
-    (h : c⁻¹ • z ∈ S) : z ∈ reinSc c hc '' S :=
-  ⟨c⁻¹ • z, h, by rw [rein_sc_apply, smul_smul, mul_inv_cancel₀ hc, one_smul]⟩
-
 lemma rein_real_image {e : (Fin 2 → ℝ) ≃L[ℝ] (Fin 2 → ℝ)} {d : ℝ} (he : rein_PosLin e d)
     (S : Set (Fin 2 → ℝ)) : volume.real (e '' S) = d * volume.real S := by
   rw [measureReal_def, he.volume_image, ENNReal.toReal_mul, ENNReal.toReal_ofReal he.pos.le]
@@ -3516,7 +3168,12 @@ lemma rein_blaschke {K : ℕ → Set (Fin 2 → ℝ)} (hK : ∀ n, IsCCSDisk (K 
     refine ⟨a • x' + b • y', (hK (φ n)).1 hx' hy' ha hb hab, ?_⟩
     have h1 := dist_add_add_le (a • x') (b • y') (a • x) (b • y)
     rw [dist_smul₀, dist_smul₀, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb] at h1
-    nlinarith [mul_le_mul_of_nonneg_left hdx.le ha, mul_le_mul_of_nonneg_left hdy.le hb]
+    calc
+      _ ≤ a * dist x' x + b * dist y' y := h1
+      _ ≤ a * (δ / 2) + b * (δ / 2) :=
+        add_le_add (mul_le_mul_of_nonneg_left hdx.le ha) (mul_le_mul_of_nonneg_left hdy.le hb)
+      _ = δ / 2 := by rw [← add_mul, hab, one_mul]
+      _ < δ := half_lt_self hδ
   have hsymm : ∀ x ∈ Ks, -x ∈ Ks := by
     intro x hx
     apply F3
@@ -3546,7 +3203,6 @@ lemma rein_blaschke {K : ℕ → Set (Fin 2 → ℝ)} (hK : ∀ n, IsCCSDisk (K 
     refine rein_mem_scale (hK (φ n)).1 hr (hball _) hx' hρ ?_
     rw [Metric.mem_ball] at hzx
     linarith [dist_triangle z x x', dist_comm x' x]
-
 
 /-- In normal position the disk contains the ball of radius `1/3` about the origin. -/
 lemma rein_ball_std {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
@@ -3717,7 +3373,6 @@ lemma rein_exists_worst : ∃ K, IsWorstLatticeDisk K := by
   · have hm1 : m ≤ 1 := (csInf_le hVbdd ⟨K₁, hK₁, hnp₁, rfl⟩).trans (rein_glpd_le_one hK₁)
     exact hglpd.trans (hvol.trans (hm1.trans (rein_one_le_glpd hK' hK'np)))
 
-
 /-! ### Reinhardt's lemmas on the worst disk -/
 
 /-- **Lemma 2.2.5** (`lem:no-corner`). A disk `K_min` with the worst greatest density lattice
@@ -3874,7 +3529,6 @@ lemma rein_mem_convexHull_triple {p q x : Fin 2 → ℝ} (hpq : 0 < det2 p q) :
           Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]; ring)
       (by intro i _; apply subset_convexHull; fin_cases i <;> simp)
     simpa [Fin.sum_univ_three, add_assoc] using this
-
 
 /-- The triangle with vertices `p, q, p + q` in the coordinates `x = α p + β q`. -/
 lemma rein_mem_convexHull_triple' {p q x : Fin 2 → ℝ} (hpq : 0 < det2 p q) :
@@ -4177,54 +3831,6 @@ lemma rein_mem_interior_of_combo {K : Set (Fin 2 → ℝ)} (hK : Convex ℝ K)
     rw [smul_zero, zero_add, smul_add, smul_smul, smul_smul]
     congr 2 <;> field_simp
 
-/-- The open segment `(p, q)` in the coordinates `x = α p + β q`. -/
-lemma rein_mem_openSegment_iff {p q x : Fin 2 → ℝ} (hpq : 0 < det2 p q) :
-    x ∈ openSegment ℝ p q ↔
-      det2 x q + det2 p x = det2 p q ∧ 0 < det2 x q ∧ 0 < det2 p x := by
-  constructor
-  · rintro ⟨s, t, hs, ht, hst, rfl⟩
-    have e1 : det2 (s • p + t • q) q = s * det2 p q := by
-      simp only [det2, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-    have e2 : det2 p (s • p + t • q) = t * det2 p q := by
-      simp only [det2, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
-    rw [e1, e2]
-    refine ⟨by rw [← add_mul, hst, one_mul], mul_pos hs hpq, mul_pos ht hpq⟩
-  · rintro ⟨h1, h2, h3⟩
-    refine ⟨det2 x q / det2 p q, det2 p x / det2 p q, div_pos h2 hpq, div_pos h3 hpq,
-      by rw [← add_div, h1, div_self hpq.ne'], ?_⟩
-    have hcr := rein_cramer p q x
-    ext i
-    have hi := congrFun hcr i
-    simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul] at hi ⊢
-    field_simp
-    linarith
-
-/-- If a support line of a centrally symmetric convex disk passes through `p` and `q`, with
-`det(p, q) > 0`, then `K` lies in the half-plane `{α + β ≤ 1}` of the coordinates
-`x = α p + β q`. -/
-lemma rein_supportLine_side {K ℓ : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) (hℓ : IsSupportLine K ℓ)
-    {p q : Fin 2 → ℝ} (hp : p ∈ ℓ) (hq : q ∈ ℓ) (hpq : 0 < det2 p q) :
-    ∀ x ∈ K, det2 x q + det2 p x ≤ det2 p q := by
-  obtain ⟨a, ha, c, rfl, hKa⟩ := rein_supportLine_normal hℓ
-  simp only [mem_ofPred_eq] at hp hq
-  have hc : 0 < c := by
-    have h0 := rein_zero_mem_interior hK
-    have := hKa 0 (interior_subset h0)
-    rcases this.lt_or_eq with h | h
-    · simpa using h
-    · exfalso
-      have hsl : IsSupportLine K {x | a ⬝ᵥ x = c} := hℓ
-      exact (rein_mem_frontier_of_supportLine hK.2.1.isClosed hsl (interior_subset h0)
-        (by simpa using h)).2 h0
-  intro x hx
-  have hcr := rein_cramer p q x
-  have key : det2 p q * (a ⬝ᵥ x) = (det2 x q + det2 p x) * c := by
-    have := congrArg (fun y ↦ a ⬝ᵥ y) hcr
-    simp only [dotProduct_add, dotProduct_smul, smul_eq_mul, hp, hq] at this
-    linarith
-  have := hKa x hx
-  nlinarith
-
 /-- The edge half-plane of a hexagon `v` at the edge `j`, in terms of its midpoint. -/
 lemma rein_edge_halfPlane {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) (j : ZMod 6)
     {x : Fin 2 → ℝ} (hx : x ∈ hexagonOf v) :
@@ -4302,15 +3908,39 @@ lemma rein_cone_sixthRoot (x : Fin 2 → ℝ) :
   set B := reinCB x
   rcases le_or_gt 0 B with hB | hB
   · rcases le_or_gt 0 A with hA | hA
-    · exact ⟨0, by rw [a0, b0]; nlinarith, by rein_z6; rw [a1, b1]; nlinarith⟩
+    · refine ⟨0, ?_, ?_⟩
+      · rw [a0, b0]
+        exact mul_nonneg h3.le (by linarith only [hB])
+      · simp only [zmod_six_next, a1, b1]
+        exact mul_nonneg h3.le (by linarith only [hA])
     rcases le_or_gt 0 (A + B) with hAB | hAB
-    · exact ⟨1, by rw [a1, b1]; nlinarith, by rein_z6; rw [a2, b2]; nlinarith⟩
-    · exact ⟨2, by rw [a2, b2]; nlinarith, by rein_z6; rw [a3, b3]; nlinarith⟩
+    · refine ⟨1, ?_, ?_⟩
+      · rw [a1, b1]
+        exact mul_nonneg h3.le (by linarith only [hA])
+      · simp only [zmod_six_next, a2, b2]
+        exact mul_nonneg h3.le (by linarith only [hAB])
+    · refine ⟨2, ?_, ?_⟩
+      · rw [a2, b2]
+        exact mul_nonneg h3.le (by linarith only [hAB])
+      · simp only [zmod_six_next, a3, b3]
+        exact mul_nonneg h3.le (by linarith only [hB])
   · rcases le_or_gt A 0 with hA | hA
-    · exact ⟨3, by rw [a3, b3]; nlinarith, by rein_z6; rw [a4, b4]; nlinarith⟩
+    · refine ⟨3, ?_, ?_⟩
+      · rw [a3, b3]
+        exact mul_nonneg h3.le (by linarith only [hB])
+      · simp only [zmod_six_next, a4, b4]
+        exact mul_nonneg h3.le (by linarith only [hA])
     rcases le_or_gt (A + B) 0 with hAB | hAB
-    · exact ⟨4, by rw [a4, b4]; nlinarith, by rein_z6; rw [a5, b5]; nlinarith⟩
-    · exact ⟨5, by rw [a5, b5]; nlinarith, by rein_z6; rw [a0, b0]; nlinarith⟩
+    · refine ⟨4, ?_, ?_⟩
+      · rw [a4, b4]
+        exact mul_nonneg h3.le (by linarith only [hA])
+      · simp only [zmod_six_next, a5, b5]
+        exact mul_nonneg h3.le (by linarith only [hAB])
+    · refine ⟨5, ?_, ?_⟩
+      · rw [a5, b5]
+        exact mul_nonneg h3.le (by linarith only [hAB])
+      · simp only [zmod_six_next, a0, b0]
+        exact mul_nonneg h3.le (by linarith only [hB])
 
 /-! ### Reinhardt's normal position -/
 
@@ -4588,7 +4218,6 @@ lemma rein_weak_mono_at {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) (hS : reinS
     rw [add_comm] at this
     exact (reinRot j).injective (h.trans this.symm)
 
-
 /-! ### Lines in coordinates -/
 
 lemma rein_cB_line (h : ℝ) :
@@ -4780,7 +4409,6 @@ lemma rein_claimE_at {K : Set (Fin 2 → ℝ)} (hG : reinGood K) (hS : reinStd K
   rw [rein_hexMidpoint_rot, zero_add, show (1 : ZMod 6) = 0 + 1 from rfl,
     rein_rot_mem_openSegment, zero_add]
   exact h
-
 
 /-! ### Points of `T_k` off the edge `[s_k*, s_{k+1}*]` -/
 
@@ -4982,7 +4610,6 @@ lemma rein_interior_step_at {K : Set (Fin 2 → ℝ)} (hG : reinGood K) (hS : re
   rw [add_comm 1 j, add_comm 5 j] at this
   exact this h0 h1 h5
 
-
 /-- The consequences of Lemma 2.2.5 for a disk with the worst greatest lattice packing density. -/
 lemma rein_good_of_worst {K : Set (Fin 2 → ℝ)} (hK : IsWorstLatticeDisk K) : reinGood K :=
   ⟨hK.1, (lemma2_2_5.2 K hK).1, (lemma2_2_5.2 K hK).2⟩
@@ -5023,7 +4650,7 @@ lemma rein_lemma2_2_6 {K : Set (Fin 2 → ℝ)} (hG : reinGood K) (hS : reinStd 
   have o3 := rein_step_at hG hS hv _ o2 (hT _)
   have o4 := rein_step_at hG hS hv _ o3 (hT _)
   have o5 := rein_step_at hG hS hv _ o4 (hT _)
-  rein_z6
+  simp only [zmod_six_next] at *
   have hoff : ∀ k, reinOffChord k (hexMidpoint v k) := by
     intro k
     rcases rein_zmod6_cases k with rfl | rfl | rfl | rfl | rfl | rfl
@@ -5293,158 +4920,6 @@ lemma rein_hnp_of_good {K : Set (Fin 2 → ℝ)} (hG : reinGood K) :
   rw [this] at hp1
   linarith
 
-/-! ### The boundary in polar coordinates -/
-
-/-- The direction `e(θ) = (cos θ, sin θ)`. -/
-noncomputable def reinDir (θ : ℝ) : Fin 2 → ℝ := ![Real.cos θ, Real.sin θ]
-
-/-- The boundary point of `K` in the direction `θ`, `e(θ)/g_K(e(θ))` (`g_K` the gauge). -/
-noncomputable def reinBd (K : Set (Fin 2 → ℝ)) (θ : ℝ) : Fin 2 → ℝ :=
-  (gauge K (reinDir θ))⁻¹ • reinDir θ
-
-lemma rein_det2_dir (α β : ℝ) : det2 (reinDir α) (reinDir β) = Real.sin (β - α) := by
-  simp only [reinDir, det2, Matrix.cons_val_zero, Matrix.cons_val_one, Real.sin_sub]
-  ring
-
-lemma rein_dir_ne_zero (θ : ℝ) : reinDir θ ≠ 0 := by
-  intro h
-  have h0 := congrFun h 0
-  have h1 := congrFun h 1
-  simp only [reinDir, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Pi.zero_apply] at h0 h1
-  have := Real.sin_sq_add_cos_sq θ
-  rw [h0, h1] at this; norm_num at this
-
-lemma rein_nhds_zero {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) : K ∈ 𝓝 (0 : Fin 2 → ℝ) :=
-  mem_interior_iff_mem_nhds.1 (rein_zero_mem_interior hK)
-
-lemma rein_gauge_pos {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {x : Fin 2 → ℝ} (hx : x ≠ 0) :
-    0 < gauge K x :=
-  (gauge_pos (absorbent_nhds_zero (rein_nhds_zero hK))
-    (NormedSpace.isVonNBounded_iff ℝ |>.2 hK.2.1.isBounded)).2 hx
-
-lemma rein_gauge_smul {K : Set (Fin 2 → ℝ)} {r : ℝ} (hr : 0 ≤ r) (x : Fin 2 → ℝ) :
-    gauge K (r • x) = r * gauge K x := by
-  rw [gauge_smul_of_nonneg hr, smul_eq_mul]
-
-lemma rein_bd_mem_frontier {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) (θ : ℝ) :
-    reinBd K θ ∈ frontier K := by
-  rw [← gauge_eq_one_iff_mem_frontier hK.1 (rein_nhds_zero hK), reinBd,
-    rein_gauge_smul (inv_nonneg.2 (gauge_nonneg _))]
-  exact inv_mul_cancel₀ (rein_gauge_pos hK (rein_dir_ne_zero θ)).ne'
-
-lemma rein_continuous_dir : Continuous reinDir := by
-  unfold reinDir; fun_prop
-
-lemma rein_continuous_bd {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) : Continuous (reinBd K) := by
-  have hg := (continuous_gauge hK.1 (rein_nhds_zero hK)).comp rein_continuous_dir
-  refine (hg.inv₀ fun θ ↦ (rein_gauge_pos hK (rein_dir_ne_zero θ)).ne').smul rein_continuous_dir
-
-lemma rein_bd_add_two_pi (K : Set (Fin 2 → ℝ)) (θ : ℝ) :
-    reinBd K (θ + 2 * π) = reinBd K θ := by
-  simp only [reinBd, reinDir, Real.cos_add_two_pi, Real.sin_add_two_pi]
-
-/-- A boundary point on the ray in the direction `θ` is the point `reinBd K θ`. -/
-lemma rein_eq_bd {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {u : Fin 2 → ℝ} (hu : u ∈ frontier K)
-    {r θ : ℝ} (hr : 0 < r) (h : u = r • reinDir θ) : u = reinBd K θ := by
-  rw [← gauge_eq_one_iff_mem_frontier hK.1 (rein_nhds_zero hK), h, rein_gauge_smul hr.le] at hu
-  have hg := rein_gauge_pos hK (rein_dir_ne_zero θ)
-  rw [h, reinBd]
-  congr 1
-  field_simp
-  linarith
-
-/-- Polar coordinates of a nonzero point. -/
-lemma rein_exists_polar {u : Fin 2 → ℝ} (hu : u ≠ 0) :
-    ∃ r : ℝ, 0 < r ∧ ∃ θ, u = r • reinDir θ := by
-  set z : ℂ := ⟨u 0, u 1⟩
-  have hz : z ≠ 0 := by
-    intro h
-    apply hu
-    ext i; fin_cases i
-    · simpa [z] using congrArg Complex.re h
-    · simpa [z] using congrArg Complex.im h
-  refine ⟨‖z‖, norm_pos_iff.2 hz, Complex.arg z, ?_⟩
-  ext i; fin_cases i
-  · simp only [reinDir, Pi.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.isValue,
-      Matrix.cons_val_zero]
-    rw [Complex.norm_mul_cos_arg]
-  · simp only [reinDir, Pi.smul_apply, smul_eq_mul, Fin.mk_one, Fin.isValue,
-      Matrix.cons_val_one, Matrix.cons_val_zero]
-    rw [Complex.norm_mul_sin_arg]
-
-lemma rein_frontier_eq_bd {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {u : Fin 2 → ℝ}
-    (hu : u ∈ frontier K) : ∃ θ, u = reinBd K θ := by
-  have hu0 : u ≠ 0 := by
-    rintro rfl; exact hu.2 (rein_zero_mem_interior hK)
-  obtain ⟨r, hr, θ, h⟩ := rein_exists_polar hu0
-  exact ⟨θ, rein_eq_bd hK hu hr h⟩
-
-lemma rein_det2_bd {K : Set (Fin 2 → ℝ)} (α β : ℝ) :
-    det2 (reinBd K α) (reinBd K β) =
-      (gauge K (reinDir α))⁻¹ * (gauge K (reinDir β))⁻¹ * Real.sin (β - α) := by
-  rw [reinBd, reinBd, rein_det2_smul_left, rein_det2_smul_right, rein_det2_dir]; ring
-
-lemma rein_det2_bd_pos_iff {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) (α β : ℝ) :
-    0 < det2 (reinBd K α) (reinBd K β) ↔ 0 < Real.sin (β - α) := by
-  rw [rein_det2_bd]
-  have h1 := inv_pos.2 (rein_gauge_pos hK (rein_dir_ne_zero α))
-  have h2 := inv_pos.2 (rein_gauge_pos hK (rein_dir_ne_zero β))
-  constructor
-  · intro h; exact pos_of_mul_pos_right h (mul_pos h1 h2).le
-  · intro h; positivity
-
-lemma rein_bd_inj {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {α β : ℝ}
-    (h : reinBd K α = reinBd K β) : ∃ k : ℤ, β = α + k * (2 * π) := by
-  have h1 := inv_pos.2 (rein_gauge_pos hK (rein_dir_ne_zero α))
-  have h2 := inv_pos.2 (rein_gauge_pos hK (rein_dir_ne_zero β))
-  set gα := (gauge K (reinDir α))⁻¹
-  set gβ := (gauge K (reinDir β))⁻¹
-  have e0 : gα * Real.cos α = gβ * Real.cos β := by
-    have := congrFun h 0; simp only [reinBd, Pi.smul_apply, smul_eq_mul] at this; exact this
-  have e1 : gα * Real.sin α = gβ * Real.sin β := by
-    have := congrFun h 1; simp only [reinBd, Pi.smul_apply, smul_eq_mul] at this; exact this
-  have hs : gα * Real.sin (β - α) = 0 := by
-    rw [Real.sin_sub]
-    linear_combination Real.sin β * e0 - Real.cos β * e1
-  have hc : gα * Real.cos (β - α) = gβ := by
-    rw [Real.cos_sub]
-    linear_combination Real.cos β * e0 + Real.sin β * e1 + gβ * Real.sin_sq_add_cos_sq β
-  have hs' : Real.sin (β - α) = 0 := (mul_eq_zero.1 hs).resolve_left h1.ne'
-  have hc' : 0 < Real.cos (β - α) := by
-    have : 0 < gα * Real.cos (β - α) := hc ▸ h2
-    exact pos_of_mul_pos_right this h1.le
-  have hcos : Real.cos (β - α) = 1 := by
-    have := Real.sin_sq_add_cos_sq (β - α)
-    rw [hs'] at this
-    nlinarith
-  obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).1 hcos
-  exact ⟨n, by linarith⟩
-
-/-- Two boundary points on the same ray coincide. -/
-lemma rein_frontier_ray {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {u : Fin 2 → ℝ}
-    (hu : u ∈ frontier K) {c : ℝ} (hc : 0 < c) (h : c • u ∈ frontier K) : c = 1 := by
-  rw [← gauge_eq_one_iff_mem_frontier hK.1 (rein_nhds_zero hK)] at hu h
-  rw [rein_gauge_smul hc.le, hu, mul_one] at h
-  exact h
-
-/-- Two boundary points `u, x` with `det(u, x) = 0` and `x` not opposite to `u` coincide. -/
-lemma rein_frontier_eq_of_det2 {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {u x w : Fin 2 → ℝ}
-    (hu : u ∈ frontier K) (hx : x ∈ frontier K) (hw : 0 < det2 u w) (hux : det2 u x = 0)
-    (hxw : 0 ≤ det2 x w) : x = u := by
-  have hcr := rein_cramer u w x
-  rw [hux, zero_smul, add_zero] at hcr
-  obtain ⟨c, hcdef⟩ : ∃ c, c = det2 x w / det2 u w := ⟨_, rfl⟩
-  have hxc : x = c • u := by
-    rw [show c • u = (det2 u w)⁻¹ • (det2 x w • u) by rw [hcdef, smul_smul, div_eq_inv_mul],
-      ← hcr, smul_smul, inv_mul_cancel₀ hw.ne', one_smul]
-  have hc0 : 0 ≤ c := hcdef ▸ div_nonneg hxw hw.le
-  rcases hc0.eq_or_lt with h | h
-  · rw [hxc, ← h, zero_smul] at hx
-    exact absurd hx (fun h' ↦ h'.2 (rein_zero_mem_interior hK))
-  · have := rein_frontier_ray hK hu h (hxc ▸ hx)
-    rw [hxc, this, one_smul]
-
 /-! ### Monotonicity in a general position -/
 
 /-- Transitivity of the counterclockwise order of points in the half-plane to the left of `a`. -/
@@ -5560,41 +5035,7 @@ lemma rein_edgeLine_eq {K : Set (Fin 2 → ℝ)} (hG : reinGood K) {v : ZMod 6 �
   obtain ⟨ℓ0, -, hu⟩ := hG.2.1 _ (rein_hexMidpoint_mem_frontier hG.1 hv k)
   rw [hu _ ⟨rein_isSupportLine_edge hG.1 hv k, by simp [det2]⟩, hu _ ⟨hℓ, hm⟩]
 
-
 /-! ### Angles -/
-
-lemma rein_bd_sub_int (K : Set (Fin 2 → ℝ)) (θ : ℝ) (n : ℤ) :
-    reinBd K (θ - n * (2 * π)) = reinBd K θ := by
-  simp only [reinBd, reinDir, Real.cos_sub_int_mul_two_pi, Real.sin_sub_int_mul_two_pi]
-
-lemma rein_exists_bd_Ico {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {u : Fin 2 → ℝ}
-    (hu : u ∈ frontier K) (a : ℝ) : ∃ ψ, a ≤ ψ ∧ ψ < a + 2 * π ∧ u = reinBd K ψ := by
-  obtain ⟨θ, rfl⟩ := rein_frontier_eq_bd hK hu
-  have hm := toIcoMod_mem_Ico two_pi_pos a θ
-  refine ⟨toIcoMod two_pi_pos a θ, hm.1, hm.2, ?_⟩
-  rw [← self_sub_toIcoDiv_zsmul, zsmul_eq_mul, rein_bd_sub_int]
-
-lemma rein_sin_pos_iff {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 2 * π) :
-    0 < Real.sin x ↔ 0 < x ∧ x < π := by
-  constructor
-  · intro h
-    refine ⟨lt_of_le_of_ne h0 (fun h' ↦ by rw [← h', Real.sin_zero] at h; exact lt_irrefl _ h), ?_⟩
-    by_contra hx
-    push Not at hx
-    have : 0 ≤ Real.sin (x - π) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
-    rw [Real.sin_sub_pi] at this
-    linarith
-  · rintro ⟨h0, h1⟩; exact Real.sin_pos_of_pos_of_lt_pi h0 h1
-
-lemma rein_sin_pos_iff' {x : ℝ} (h0 : -π < x) (h1 : x < π) : 0 < Real.sin x ↔ 0 < x := by
-  constructor
-  · intro h
-    by_contra hx
-    push Not at hx
-    have : 0 ≤ Real.sin (-x) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
-    rw [Real.sin_neg] at this
-    linarith
-  · intro h; exact Real.sin_pos_of_pos_of_lt_pi h h1
 
 lemma rein_isClosed_supportLine {K ℓ : Set (Fin 2 → ℝ)} (h : IsSupportLine K ℓ) : IsClosed ℓ := by
   obtain ⟨⟨a, -, c, rfl, -⟩, -⟩ := h
@@ -5784,7 +5225,6 @@ lemma rein_gap_eq {K : Set (Fin 2 → ℝ)} (hG : reinGood K) {v1 v2 : ZMod 6 �
     (rein_frontier_subset hK (rein_hexMidpoint_mem_frontier hK hv4 k))
     (hk (midpoint_mem_segment _ _)) (hA j v4 hv4 k)
 
-
 /-! ### Every boundary point is an edge midpoint -/
 
 /-- The angles of the boundary points that are first edge midpoints of critical hexagons. -/
@@ -5914,73 +5354,6 @@ lemma rein_mem_Θ {K : Set (Fin 2 → ℝ)} (hG : reinGood K) (θ : ℝ) : θ �
     have := mul_le_mul_of_nonneg_right this h2π.le
     linarith [Real.pi_pos]
 
-
-/-! ### Angles between points -/
-
-/-- A point of the plane as a complex number. -/
-noncomputable def reinToC (v : Fin 2 → ℝ) : ℂ := (v 0 : ℂ) + (v 1 : ℂ) * Complex.I
-
-lemma rein_toC_re (v : Fin 2 → ℝ) : (reinToC v).re = v 0 := by simp [reinToC]
-lemma rein_toC_im (v : Fin 2 → ℝ) : (reinToC v).im = v 1 := by simp [reinToC]
-
-lemma rein_toC_ne_zero {x : Fin 2 → ℝ} (hx : x ≠ 0) : reinToC x ≠ 0 := by
-  intro h
-  apply hx
-  ext i; fin_cases i
-  · simpa [rein_toC_re] using congrArg Complex.re h
-  · simpa [rein_toC_im] using congrArg Complex.im h
-
-lemma rein_continuous_toC : Continuous reinToC := by
-  unfold reinToC; fun_prop
-
-/-- The angle from `x` to `y`, in `(-π, π]`. -/
-noncomputable def reinAng (x y : Fin 2 → ℝ) : ℝ := Complex.arg (reinToC y / reinToC x)
-
-lemma rein_im_div_pos {x y : Fin 2 → ℝ} (hx : x ≠ 0) (h : 0 < det2 x y) :
-    0 < (reinToC y / reinToC x).im := by
-  rw [Complex.div_im, rein_toC_re, rein_toC_re, rein_toC_im, rein_toC_im, ← sub_div]
-  apply div_pos _ (Complex.normSq_pos.2 (rein_toC_ne_zero hx))
-  simp only [det2] at h; linarith
-
-/-- If `x` is on the ray of angle `θ`, then `y` is on the ray of angle `θ + reinAng x y`. -/
-lemma rein_ang_spec {x y : Fin 2 → ℝ} {c θ : ℝ} (hc : 0 < c) (hx : x = c • reinDir θ)
-    (hy : y ≠ 0) : ∃ r : ℝ, 0 < r ∧ y = r • reinDir (θ + reinAng x y) := by
-  have hx0 : x ≠ 0 := by rw [hx]; exact smul_ne_zero hc.ne' (rein_dir_ne_zero θ)
-  set w := reinToC y / reinToC x with hw
-  have hw0 : w ≠ 0 := div_ne_zero (rein_toC_ne_zero hy) (rein_toC_ne_zero hx0)
-  have hxc : reinToC x = (c : ℂ) * Complex.exp (θ * Complex.I) := by
-    apply Complex.ext
-    · rw [rein_toC_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re, hx]; rfl
-    · rw [rein_toC_im, Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im, hx]; rfl
-  have hyc :
-      reinToC y = ((c * ‖w‖ : ℝ) : ℂ) * Complex.exp ((θ + Complex.arg w : ℝ) * Complex.I) := by
-    have h1 : reinToC y = reinToC x * w := by
-      rw [hw, mul_div_cancel₀ _ (rein_toC_ne_zero hx0)]
-    have hwexp := Complex.norm_mul_exp_arg_mul_I w
-    rw [h1, hxc]
-    nth_rewrite 1 [← hwexp]
-    push_cast
-    rw [add_mul, Complex.exp_add]
-    ring
-  refine ⟨c * ‖w‖, mul_pos hc (norm_pos_iff.2 hw0), ?_⟩
-  ext i; fin_cases i
-  · have := congrArg Complex.re hyc
-    rw [rein_toC_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re] at this
-    simpa [reinDir, reinAng, hw] using this
-  · have := congrArg Complex.im hyc
-    rw [rein_toC_im, Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im] at this
-    simpa [reinDir, reinAng, hw] using this
-
-lemma rein_continuous_ang {f g : ℝ → Fin 2 → ℝ} (hf : Continuous f) (hg : Continuous g)
-    (h : ∀ t, f t ≠ 0 ∧ 0 < det2 (f t) (g t)) : Continuous fun t ↦ reinAng (f t) (g t) := by
-  have hq : Continuous fun t ↦ reinToC (g t) / reinToC (f t) :=
-    (rein_continuous_toC.comp hg).div (rein_continuous_toC.comp hf)
-      fun t ↦ rein_toC_ne_zero (h t).1
-  refine continuous_iff_continuousAt.2 fun t ↦ ?_
-  refine (Complex.continuousAt_arg ?_).comp hq.continuousAt
-  rw [Complex.mem_slitPlane_iff]
-  exact Or.inr (rein_im_div_pos (h t).1 (h t).2).ne'
-
 /-! ### The edge midpoints as functions of the angle -/
 
 section midpointFunctions
@@ -6081,9 +5454,6 @@ lemma rein_strictMono_φ {j : ZMod 6} (hj : j = 1 ∨ j = 2) : StrictMono (rein�
     linarith [Real.two_pi_pos]
 
 end midpointFunctions
-
-lemma rein_dir_add_pi (θ : ℝ) : reinDir (θ + π) = -reinDir θ := by
-  ext i; fin_cases i <;> simp [reinDir, Real.cos_add_pi, Real.sin_add_pi]
 
 /-- **Lemma 2.2.7** (`lem:multi-cont`). Let `K = K_min` have worst greatest packing density.
 Then every point of the boundary of `K` is the midpoint of an edge of a unique critical hexagon.
