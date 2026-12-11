@@ -53,8 +53,8 @@ public theorem problem_isMeagre_image.{u_1} :
   sorry
 
 public theorem problem_fugledeKadisonDet_mul.{u_1, u_2} :
-    ∀ {α : Type u_1} {𝕜 : Type u_2} [MeasurableSpace α] [NormedDivisionRing 𝕜]
-      {μ : MeasureTheory.Measure α} {a b : α → 𝕜},
+    ∀ {α : Type u_1} {𝕜 : Type u_2} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
+      [NormedAddCommGroup 𝕜] [Mul 𝕜] [NormMulClass 𝕜] {a b : α → 𝕜},
       (∀ᵐ x ∂μ, a x ≠ 0) → (∀ᵐ x ∂μ, b x ≠ 0) →
         MeasureTheory.Integrable (fun x => Real.log ‖a x‖) μ →
           MeasureTheory.Integrable (fun x => Real.log ‖b x‖) μ →
@@ -63,8 +63,8 @@ public theorem problem_fugledeKadisonDet_mul.{u_1, u_2} :
   sorry
 
 public theorem problem_eventually_fugledeKadisonDet_lt.{u_1, u_2, u_3} :
-    ∀ {α : Type u_1} {𝕜 : Type u_2} {ι : Type u_3} [MeasurableSpace α] [NormedDivisionRing 𝕜]
-      {μ : MeasureTheory.Measure α} {l : Filter ι} {f : α → 𝕜} {g : ι → α → 𝕜} {δ : ℝ},
+    ∀ {α : Type u_1} {𝕜 : Type u_2} {ι : Type u_3} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
+      [NormedAddCommGroup 𝕜] {l : Filter ι} {f : α → 𝕜} {g : ι → α → 𝕜} {δ : ℝ},
       0 < δ → (∀ᵐ x ∂μ, δ ≤ ‖f x‖) → MeasureTheory.Integrable (fun x => Real.log ‖f x‖) μ →
         (∀ i, ∀ᵐ x ∂μ, g i x ≠ 0) →
           (∀ i, MeasureTheory.Integrable (fun x => Real.log ‖g i x‖) μ) →

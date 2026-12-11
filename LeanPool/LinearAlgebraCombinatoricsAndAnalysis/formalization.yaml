@@ -18,11 +18,13 @@ project:
     out of an R1 space, quasi-sobriety of arbitrary products of quasi-sober spaces,
     an almost-everywhere diagonal bound for inner products of a non-measurable map,
     that C¹ self-maps of a finite-dimensional real space send meagre sets to meagre
-    sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. In the commutative case
-    L^∞(μ) with trace ∫ · dμ, it treats the Fuglede–Kadison determinant Δ(f) = exp
-    ∫ log ‖f‖ dμ, namely multiplicativity, upper semicontinuity for the L¹ (trace) norm at
-    functions bounded away from 0, the same on 1 + L¹(μ) for any measure, and an example
-    showing that Δ is not continuous for that norm. Supporting files restate,
+    sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. It also studies the commutative
+    Fuglede–Kadison formula Δ(f) = exp ∫ log ‖f‖ dμ for arbitrary measures on almost-everywhere
+    nonzero functions with integrable log-norm, including invertible complex L^∞ functions on
+    finite measure spaces. It proves multiplicativity and a trace-norm upper semicontinuity variant
+    at functions bounded away from zero with integrable differences. On 1 + L¹(μ), every approximant
+    has its own positive almost-everywhere lower norm bound. A shrinking-set example gives L¹
+    discontinuity on invertible L^∞ elements. Supporting files restate,
     in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
     lemma (Tau Ceti), the finite q-binomial theorem (in the pool) and the class-two
@@ -52,8 +54,17 @@ sources:
 - title: Determinant theory in finite factors
   id: https://doi.org/10.2307/1969645
   relationship: formalizes
-  note: B. Fuglede and R. V. Kadison, Ann. of Math. (2) 55 (1952), 520–530; the commutative
-    case of the determinant, its multiplicativity and upper semicontinuity.
+  note: B. Fuglede and R. V. Kadison, Ann. of Math. (2) 55 (1952), 520–530. The common case of
+    §2, Theorem 1(1°), is multiplicativity for invertible complex multiplication operators with
+    normalised trace on a probability space. Lean treats a commutative variant for arbitrary
+    measures. Its total formula gives Δ(0) = 1. The analytic extension in §5 gives zero.
+    The upper semicontinuity theorem is a trace-norm variant of Lemma 5(3°), p. 528, which uses
+    uniform operator-norm convergence.
+- title: Discontinuity of the Fuglede-Kadison determinant on a group von Neumann algebra
+  id: https://cm.osu.cz/sites/default/files/contents/22-2/cm022-2014-2_141-149.pdf
+  relationship: other
+  note: B. Küster, Communications in Mathematics 22 (2014), 141–149, Proposition 2,
+    for the analogous shrinking-set example on the circle in the strong operator topology.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool

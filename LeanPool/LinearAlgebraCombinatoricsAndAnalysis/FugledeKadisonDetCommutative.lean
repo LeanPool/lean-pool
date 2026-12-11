@@ -15,14 +15,14 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 Adapted and generalized from GrothendieckArchivesProofs.
 
-Fuglede and Kadison defined, for a finite von Neumann algebra with normalised trace `τ`, the
-determinant `Δ(A) = exp τ(log |A|)`. This file treats the commutative case: the algebra
-`L^∞(μ)` of a measure space, acting by multiplication, with the trace `τ(f) = ∫ f ∂μ`. There
-`Δ_μ(f) = exp ∫ log ‖f‖ ∂μ` (`MeasureTheory.fugledeKadisonDet`), for functions with values in
-any normed division ring, for instance `ℝ` or `ℂ`. The determinant interpretation uses functions
-that are almost everywhere nonzero and have integrable log-norm. When `μ` is a probability measure
-the trace is normalised. For a semifinite trace, such as Lebesgue measure on `[0, ∞[`, the file
-treats the log-norm on `1 + L¹` for functions bounded away from zero.
+Fuglede and Kadison defined `Δ(A) = exp τ(log |A|)` for invertible operators in a finite
+factor with normalised trace `τ`. For invertible complex multiplication operators on a probability
+space, the same formula is `Δ_μ(f) = exp ∫ log ‖f‖ ∂μ` with `τ(f) = ∫ f ∂μ`.
+This file studies the formula for arbitrary measures on almost-everywhere nonzero functions with
+integrable log-norm. The Lean definition uses the total real logarithm and Bochner integral and
+therefore gives `Δ_μ(0) = 1`. The analytic extension in §5 of the paper vanishes at zero.
+For a semifinite trace, such as Lebesgue measure on `[0, ∞[`, the results apply to essentially
+bounded functions bounded away from zero with integrable difference from `1`.
 
 ## Main definitions
 
@@ -36,28 +36,33 @@ treats the log-norm on `1 + L¹` for functions bounded away from zero.
   `MeasureTheory.fugledeKadisonDet_le_mul_exp`: if `‖f‖ ≥ δ > 0` then
   `Δ(g) ≤ Δ(f) exp(δ⁻¹ ‖g − f‖₁)`, by concavity of `log`.
 * `MeasureTheory.eventually_fugledeKadisonDet_lt`: upper semicontinuity of `Δ` for the `L¹` (trace)
-  norm at a function bounded away from `0`, the property that takes the place of continuity.
+  norm at a function bounded away from `0`, assuming each difference is integrable and each
+  approximant is almost everywhere nonzero with integrable log-norm.
 * `MeasureTheory.integrable_log_norm_of_memLp_top`: for a finite measure, an invertible element
   of `L^∞(μ)` has an integrable `log ‖f‖`;
   `MeasureTheory.eventually_fugledeKadisonDet_lt_of_memLp_top` is the corresponding upper
   semicontinuity on `L^∞(μ)`.
 * `MeasureTheory.integrable_log_norm_one_add`, `MeasureTheory.fugledeKadisonDet_one_add_mul` and
-  `MeasureTheory.eventually_fugledeKadisonDet_one_add_lt`: the determinant on `1 + L¹(μ)` for an
-  arbitrary measure, which covers the semifinite algebra `L^∞[0, ∞[`.
+  `MeasureTheory.eventually_fugledeKadisonDet_one_add_lt`: the formula on `1 + L¹(μ)` for an
+  arbitrary measure, when each function has its own positive almost-everywhere lower norm bound.
 * `MeasureTheory.exists_not_tendsto_fugledeKadisonDet` and its instance
   `MeasureTheory.exists_not_tendsto_fugledeKadisonDet_Icc` on `L^∞[0, 1]`: `Δ` is not continuous
-  for the `L¹` norm. If `μ(sᵢ) > 0` tends to `0`, the functions `aᵢ` equal to `exp(−1/μ(sᵢ))` on
+  for the `L¹` norm. If the measurable sets `sᵢ` have positive finite measure tending to `0`, the
+  functions `aᵢ` equal to `exp(−1/μ(sᵢ))` on
   `sᵢ` and to `1` elsewhere are invertible in `L^∞`, `‖aᵢ − 1‖₁ → 0`, and `Δ(aᵢ) = e⁻¹` for every
   `i`, while `Δ(1) = 1`.
 
 ## References
 
 * B. Fuglede and R. V. Kadison, *Determinant theory in finite factors*, Ann. of Math. (2) 55
-  (1952), 520–530, doi:10.2307/1969645, §2, Theorem 1, for the determinant and its
-  multiplicativity. The trace-norm estimate here follows from concavity of `log`.
-* B. Küter, *Discontinuity of the Fuglede-Kadison determinant on a group von Neumann algebra*,
-  Proposition 2,
-  https://dml.cz/handle/10338.dmlcz/144127, for the analogous shrinking-set example on the circle
+  (1952), 520–530, doi:10.2307/1969645, §2, Theorem 1(1°), for multiplicativity with
+  normalised trace. The arbitrary-measure formula is a commutative variant.
+  Lemma 5(3°), p. 528, concerns the analytic extension under uniform operator-norm convergence.
+  The trace-norm variant here follows from concavity of `log`.
+* B. Küster, *Discontinuity of the Fuglede-Kadison determinant on a group von Neumann algebra*,
+  Communications in Mathematics 22 (2014), 141–149, Proposition 2,
+  https://cm.osu.cz/sites/default/files/contents/22-2/cm022-2014-2_141-149.pdf,
+  for the analogous shrinking-set example on the circle
   in the strong operator topology.
 -/
 
@@ -82,26 +87,30 @@ theorem log_norm_le_log_norm_add_inv_mul_norm_sub {E : Type*} [SeminormedAddComm
 
 namespace MeasureTheory
 
-variable {α 𝕜 ι : Type*} [MeasurableSpace α] [NormedDivisionRing 𝕜] {μ : Measure α}
+variable {α 𝕜 ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- The **Fuglede–Kadison determinant** of the commutative von Neumann algebra `L^∞(μ)` with the
-trace `τ(f) = ∫ f ∂μ`: `Δ_μ(f) = exp τ(log ‖f‖) = exp ∫ log ‖f‖ ∂μ`. This is the commutative case
-of the determinant of B. Fuglede and R. V. Kadison, *Determinant theory in finite factors*,
-Ann. of Math. (2) 55 (1952), 520–530, on almost-everywhere nonzero functions with integrable
-log-norm. The Lean formula takes all functions as input using the real logarithm and Bochner
+/-- The commutative Fuglede–Kadison formula `Δ_μ(f) = exp ∫ log ‖f‖ ∂μ`, interpreted as a
+determinant on almost-everywhere nonzero functions with integrable log-norm. On a probability
+space this gives the normalised-trace formula for invertible complex multiplication operators.
+The total Lean expression gives `Δ_μ(0) = 1` by the conventions of `Real.log` and the Bochner
 integral. -/
-noncomputable def fugledeKadisonDet (μ : Measure α) (f : α → 𝕜) : ℝ :=
+noncomputable def fugledeKadisonDet [Norm 𝕜] (μ : Measure α) (f : α → 𝕜) : ℝ :=
   Real.exp (∫ x, Real.log ‖f x‖ ∂μ)
 
-theorem fugledeKadisonDet_def (μ : Measure α) (f : α → 𝕜) :
+theorem fugledeKadisonDet_def [Norm 𝕜] (μ : Measure α) (f : α → 𝕜) :
     fugledeKadisonDet μ f = Real.exp (∫ x, Real.log ‖f x‖ ∂μ) := rfl
 
-theorem fugledeKadisonDet_pos (μ : Measure α) (f : α → 𝕜) : 0 < fugledeKadisonDet μ f :=
+theorem fugledeKadisonDet_pos [Norm 𝕜] (μ : Measure α) (f : α → 𝕜) : 0 < fugledeKadisonDet μ f :=
   Real.exp_pos _
 
 @[simp]
-theorem fugledeKadisonDet_one (μ : Measure α) : fugledeKadisonDet μ (1 : α → 𝕜) = 1 := by
+theorem fugledeKadisonDet_one [One 𝕜] [Norm 𝕜] [NormOneClass 𝕜] (μ : Measure α) :
+    fugledeKadisonDet μ (1 : α → 𝕜) = 1 := by
   simp [fugledeKadisonDet]
+
+section NormedAddCommGroup
+
+variable [NormedAddCommGroup 𝕜]
 
 /-- For a probability measure the trace is normalised, and `Δ(c) = ‖c‖` for a nonzero
 constant `c`. -/
@@ -109,9 +118,10 @@ theorem fugledeKadisonDet_const [IsProbabilityMeasure μ] {c : 𝕜} (hc : c ≠
     fugledeKadisonDet μ (fun _ => c) = ‖c‖ := by
   simp [fugledeKadisonDet, Real.exp_log (norm_pos_iff.2 hc)]
 
-/-- **Multiplicativity** of the Fuglede–Kadison determinant in the commutative case:
-`Δ(ab) = Δ(a) Δ(b)`. -/
-theorem fugledeKadisonDet_mul {a b : α → 𝕜} (ha : ∀ᵐ x ∂μ, a x ≠ 0) (hb : ∀ᵐ x ∂μ, b x ≠ 0)
+/-- **Multiplicativity** of the commutative determinant formula for an arbitrary measure:
+`Δ(ab) = Δ(a) Δ(b)` for almost-everywhere nonzero functions with integrable log-norms. -/
+theorem fugledeKadisonDet_mul [Mul 𝕜] [NormMulClass 𝕜] {a b : α → 𝕜}
+    (ha : ∀ᵐ x ∂μ, a x ≠ 0) (hb : ∀ᵐ x ∂μ, b x ≠ 0)
     (hla : Integrable (fun x => Real.log ‖a x‖) μ)
     (hlb : Integrable (fun x => Real.log ‖b x‖) μ) :
     fugledeKadisonDet μ (a * b) = fugledeKadisonDet μ a * fugledeKadisonDet μ b := by
@@ -161,8 +171,8 @@ theorem eventually_fugledeKadisonDet_lt {l : Filter ι} {f : α → 𝕜} {g : �
 
 /-! ### Invertible elements of `L^∞(μ)` -/
 
-/-- For a finite measure, an essentially bounded `f` with `‖f‖ ≥ δ > 0` almost everywhere (an
-invertible element of `L^∞(μ)`) has an integrable `log ‖f‖`. -/
+/-- For a finite measure, an essentially bounded `f` with `‖f‖ ≥ δ > 0` almost everywhere has an
+integrable `log ‖f‖`. -/
 theorem integrable_log_norm_of_memLp_top [IsFiniteMeasure μ] {f : α → 𝕜} {δ : ℝ} (hδ : 0 < δ)
     (hf : ∀ᵐ x ∂μ, δ ≤ ‖f x‖) (hfm : MemLp f ⊤ μ) :
     Integrable (fun x => Real.log ‖f x‖) μ := by
@@ -181,22 +191,23 @@ theorem integrable_log_norm_of_memLp_top [IsFiniteMeasure μ] {f : α → 𝕜} 
   · linarith [Real.log_le_log hδ hx, neg_abs_le (Real.log δ)]
   · linarith [Real.log_le_sub_one_of_pos hpos, abs_nonneg (Real.log δ)]
 
-/-- **Upper semicontinuity on `L^∞(μ)`** for a finite measure: at an invertible `f`, if the
-invertible `gᵢ ∈ L^∞(μ)` satisfy `‖gᵢ − f‖₁ → 0`, then eventually `Δ(gᵢ) < Δ(f) + ε`. -/
+/-- **Upper semicontinuity on `L^∞(μ)`** for a finite measure: if `f` and each `gᵢ` are
+essentially bounded and bounded away from zero, and `‖gᵢ − f‖₁ → 0`, then eventually
+`Δ(gᵢ) < Δ(f) + ε`. -/
 theorem eventually_fugledeKadisonDet_lt_of_memLp_top [IsFiniteMeasure μ] {l : Filter ι}
     {f : α → 𝕜} {g : ι → α → 𝕜} {δ : ℝ} (hδ : 0 < δ) (hf : ∀ᵐ x ∂μ, δ ≤ ‖f x‖)
     (hfm : MemLp f ⊤ μ) (hg : ∀ i, ∃ δ > 0, ∀ᵐ x ∂μ, δ ≤ ‖g i x‖) (hgm : ∀ i, MemLp (g i) ⊤ μ)
     (hlim : Tendsto (fun i => ∫ x, ‖g i x - f x‖ ∂μ) l (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ i in l, fugledeKadisonDet μ (g i) < fugledeKadisonDet μ f + ε := by
-  refine eventually_fugledeKadisonDet_lt hδ hf (integrable_log_norm_of_memLp_top hδ hf hfm)
-    (fun i => ?_) (fun i => ?_) (fun i => ((hgm i).integrable le_top).sub (hfm.integrable le_top))
-    hlim hε
-  · obtain ⟨δi, hδi, h⟩ := hg i
-    exact h.mono fun x hx => norm_pos_iff.1 (hδi.trans_le hx)
-  · obtain ⟨δi, hδi, h⟩ := hg i
-    exact integrable_log_norm_of_memLp_top hδi h (hgm i)
+  choose lowerBound lowerBound_pos lowerBound_le using hg
+  exact eventually_fugledeKadisonDet_lt hδ hf (integrable_log_norm_of_memLp_top hδ hf hfm)
+    (fun i => (lowerBound_le i).mono fun _ hx => norm_pos_iff.1 ((lowerBound_pos i).trans_le hx))
+    (fun i => integrable_log_norm_of_memLp_top (lowerBound_pos i) (lowerBound_le i) (hgm i))
+    (fun i => ((hgm i).integrable le_top).sub (hfm.integrable le_top)) hlim hε
 
 /-! ### The determinant on `1 + L¹(μ)` -/
+
+variable [One 𝕜] [NormOneClass 𝕜]
 
 /-- On `1 + L¹(μ)`, for any measure: if `x` is integrable and `‖1 + x‖ ≥ δ > 0` almost
 everywhere, then `log ‖1 + x‖` is integrable, being bounded by `(1 + δ⁻¹) ‖x‖`. -/
@@ -217,9 +228,10 @@ theorem integrable_log_norm_one_add {x : α → 𝕜} {δ : ℝ} (hδ : 0 < δ) 
   rw [Real.norm_eq_abs, abs_le]
   constructor <;> nlinarith [norm_nonneg (x t)]
 
-/-- **Multiplicativity on `1 + L¹(μ)`**, for any measure (for instance the semifinite algebra
-`L^∞[0, ∞[`): `Δ((1 + x)(1 + y)) = Δ(1 + x) Δ(1 + y)`. -/
-theorem fugledeKadisonDet_one_add_mul {x y : α → 𝕜} {δ : ℝ} (hδ : 0 < δ) (hx : Integrable x μ)
+/-- **Multiplicativity on `1 + L¹(μ)`**, for any measure, when the factors are bounded away
+from zero: `Δ((1 + x)(1 + y)) = Δ(1 + x) Δ(1 + y)`. -/
+theorem fugledeKadisonDet_one_add_mul [Mul 𝕜] [NormMulClass 𝕜]
+    {x y : α → 𝕜} {δ : ℝ} (hδ : 0 < δ) (hx : Integrable x μ)
     (hy : Integrable y μ) (hx' : ∀ᵐ t ∂μ, δ ≤ ‖1 + x t‖) (hy' : ∀ᵐ t ∂μ, δ ≤ ‖1 + y t‖) :
     fugledeKadisonDet μ ((1 + x) * (1 + y)) =
       fugledeKadisonDet μ (1 + x) * fugledeKadisonDet μ (1 + y) :=
@@ -235,14 +247,15 @@ theorem eventually_fugledeKadisonDet_one_add_lt {l : Filter ι} {x : α → 𝕜
     (hxs : ∀ i, Integrable (xs i) μ) (hxs' : ∀ i, ∃ δ > 0, ∀ᵐ t ∂μ, δ ≤ ‖1 + xs i t‖)
     (hlim : Tendsto (fun i => ∫ t, ‖xs i t - x t‖ ∂μ) l (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ i in l, fugledeKadisonDet μ (1 + xs i) < fugledeKadisonDet μ (1 + x) + ε := by
+  choose lowerBound lowerBound_pos lowerBound_le using hxs'
   refine eventually_fugledeKadisonDet_lt hδ hx' (integrable_log_norm_one_add hδ hx hx')
-    (fun i => ?_) (fun i => ?_) (fun i => ((hxs i).sub hx).congr (ae_of_all _ fun t => ?_)) ?_ hε
-  · obtain ⟨δi, hδi, h⟩ := hxs' i
-    exact h.mono fun t ht => norm_pos_iff.1 (hδi.trans_le ht)
-  · obtain ⟨δi, hδi, h⟩ := hxs' i
-    exact integrable_log_norm_one_add hδi (hxs i) h
+    (fun i => (lowerBound_le i).mono fun _ ht => norm_pos_iff.1 ((lowerBound_pos i).trans_le ht))
+    (fun i => integrable_log_norm_one_add (lowerBound_pos i) (hxs i) (lowerBound_le i))
+    (fun i => ((hxs i).sub hx).congr (ae_of_all _ fun t => ?_)) ?_ hε
   · simp
   · simpa using hlim
+
+end NormedAddCommGroup
 
 /-! ### The determinant is not continuous for the `L¹` norm -/
 
@@ -251,13 +264,12 @@ theorem eventually_fugledeKadisonDet_one_add_lt {l : Filter ι} {x : α → 𝕜
 theorem fugledeKadisonDet_one_add_indicator {s : Set α} (hs : MeasurableSet s) (c : ℝ) :
     fugledeKadisonDet μ (1 + s.indicator fun _ => Real.exp (-c) - 1) =
       Real.exp (-(c * μ.real s)) := by
-  have h : ∀ x, Real.log ‖(1 + s.indicator (fun _ => Real.exp (-c) - 1)) x‖ =
-      s.indicator (fun _ => -c) x := by
-    intro x
-    by_cases hx : x ∈ s
-    · simp [hx, abs_of_pos (Real.exp_pos _)]
-    · simp [hx]
-  rw [fugledeKadisonDet, funext h, integral_indicator_const _ hs, smul_eq_mul]
+  have h : (fun x => Real.log ‖(1 + s.indicator (fun _ => Real.exp (-c) - 1)) x‖) =
+      s.indicator (fun _ => -c) := by
+    simpa [Function.comp_def, abs_of_pos (Real.exp_pos (-c))] using
+      (Set.comp_indicator_const (s := s) (Real.exp (-c) - 1)
+        (fun y : ℝ => Real.log ‖1 + y‖) (by simp))
+  rw [fugledeKadisonDet, h, integral_indicator_const _ hs, smul_eq_mul]
   ring_nf
 
 /-- For `c ≥ 0`, the function equal to `exp(−c)` on `s` and to `1` elsewhere is at `L¹`
@@ -266,18 +278,17 @@ theorem integral_norm_one_add_indicator_sub_one {s : Set α} (hs : MeasurableSet
     (hc : 0 ≤ c) :
     ∫ x, ‖(1 + s.indicator fun _ => Real.exp (-c) - 1) x - 1‖ ∂μ =
       μ.real s * (1 - Real.exp (-c)) := by
-  have h : ∀ x, ‖(1 + s.indicator (fun _ => Real.exp (-c) - 1)) x - 1‖ =
-      s.indicator (fun _ => 1 - Real.exp (-c)) x := by
-    intro x
-    by_cases hx : x ∈ s
-    · have : Real.exp (-c) ≤ 1 := Real.exp_le_one_iff.2 (neg_nonpos.2 hc)
-      simp [hx, abs_sub_comm, abs_of_nonneg (sub_nonneg.2 this)]
-    · simp [hx]
-  rw [funext h, integral_indicator_const _ hs, smul_eq_mul]
+  have hle : Real.exp (-c) ≤ 1 := Real.exp_le_one_iff.2 (neg_nonpos.2 hc)
+  have h : (fun x => ‖(1 + s.indicator (fun _ => Real.exp (-c) - 1)) x - 1‖) =
+      s.indicator (fun _ => 1 - Real.exp (-c)) := by
+    simpa [Function.comp_def, abs_of_nonpos (sub_nonpos.2 hle)] using
+      (Set.comp_indicator_const (s := s) (Real.exp (-c) - 1)
+        (fun y : ℝ => ‖(1 + y) - 1‖) (by simp))
+  rw [h, integral_indicator_const _ hs, smul_eq_mul]
 
 /-- **The Fuglede–Kadison determinant is not continuous for the `L¹` (trace) norm.** If the
-measurable sets `sᵢ` have positive measure tending to `0`, there are invertible elements `aᵢ` of
-`L^∞(μ)` (namely `exp(−1/μ(sᵢ))` on `sᵢ` and `1` elsewhere) with `‖aᵢ − 1‖₁ → 0`, while
+measurable sets `sᵢ` have positive finite measure tending to `0`, there are invertible elements
+`aᵢ` of `L^∞(μ)` (namely `exp(−1/μ(sᵢ))` on `sᵢ` and `1` elsewhere) with `‖aᵢ − 1‖₁ → 0`, while
 `Δ(aᵢ) = e⁻¹` does not tend to `Δ(1) = 1`. -/
 theorem exists_not_tendsto_fugledeKadisonDet {l : Filter ι}
     [l.NeBot] {s : ι → Set α} (hs : ∀ i, MeasurableSet (s i)) (hpos : ∀ i, 0 < μ.real (s i))
