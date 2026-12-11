@@ -9,7 +9,7 @@ Authors: Djalil Chafaï
 module
 
 public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakEquation
-import LeanPool.CutoffRigidity.EllipticRegularity.WeightedEquation
+public import LeanPool.CutoffRigidity.EllipticRegularity.WeightedEquation
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -37,7 +37,8 @@ variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
 
 include hV in
 omit [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M] in
-private theorem smooth_density (center : M) :
+/-- The weighted volume density is smooth on the preferred chart target. -/
+theorem smooth_density (center : M) :
     ContDiffOn ℝ ∞ (weightedChartDensity F V center) (chartAt F center).target := by
   let chart := chartAt F center
   have hext : (extChartAt 𝓘(ℝ, F) center).target = chart.target := by
@@ -151,19 +152,26 @@ private theorem coordinate_weighted_equation (b : OrthonormalBasis ι ℝ E)
 end Coordinate
 
 include hV hμ in
-/-- A solution of the closed Friedrichs equation with smooth forcing has a smooth representative
-in each preferred chart. -/
-theorem chart_regular {u : M →₂[μ] ℝ} (hu : u ∈ (diffFormData F hV hμ).Q)
-    {lam : ℝ} (g : M →₂[μ] ℝ) (representative : M → ℝ) (hsmooth : MSmooth F representative)
+/-- The Friedrichs equation gives local H¹ data and an elliptic weighted equation in each chart. -/
+theorem chart_regular_data {u : M →₂[μ] ℝ} (hu : u ∈ (diffFormData F hV hμ).Q)
+    {lam : ℝ} (g : M →₂[μ] ℝ) (representative : M → ℝ) (hmeasurable : Measurable representative)
     (hrep : (g : M → ℝ) =ᵐ[μ] representative)
     (hweak : ∀ φ : (diffFormData F hV hμ).Q,
       (diffFormData F hV hμ).E ⟨u, hu⟩ φ + lam * inner ℝ u (φ : M →₂[μ] ℝ) =
         inner ℝ g (φ : M →₂[μ] ℝ)) (center : M) :
-    ∃ r : F → ℝ, ContDiffOn ℝ ∞ r (chartAt F center).target ∧
-      ((u : M → ℝ) ∘ (chartAt F center).symm) =ᵐ[volume.restrict (chartAt F center).target] r := by
+    let b := stdOrthonormalBasis ℝ F
+    let Ω := (chartAt F center).target
+    let A := fun i j x ↦ inner ℝ (chartCoeff F center x (b j)) (b i)
+    ∃ du,
+      LocH1 b Ω ((u : M → ℝ) ∘ (chartAt F center).symm) du ∧
+      WeightedWeakEquation b Ω A (weightedChartDensity F V center) lam
+        (representative ∘ (chartAt F center).symm) ((u : M → ℝ) ∘ (chartAt F center).symm) du ∧
+      (∀ i j, ContDiffOn ℝ ∞ (A i j) Ω) ∧
+      (∀ x ∈ Ω, ∃ c > 0, ∀ ξ : Fin (Module.finrank ℝ F) → ℝ,
+        c * ∑ i, ξ i ^ 2 ≤ ∑ i, ∑ j, A i j x * ξ j * ξ i) := by
   classical
   obtain ⟨G, hgradient, hequation⟩ :=
-    chart_weak_equation F hV hμ center hu g representative hsmooth.continuous.measurable hrep hweak
+    chart_weak_equation F hV hμ center hu g representative hmeasurable hrep hweak
   let b := stdOrthonormalBasis ℝ F
   let Ω := (chartAt F center).target
   let uChart := (u : M → ℝ) ∘ (chartAt F center).symm
@@ -176,13 +184,12 @@ theorem chart_regular {u : M →₂[μ] ℝ} (hu : u ∈ (diffFormData F hV hμ)
       locL2_locallyIntegrableOn (chartAt F center).open_target (hgrad i),
       fun ψ hψ ↦ hgradient hψ.1 hψ.2.1 hψ.2.2 (b i)⟩⟩
   have hcoeff := contDiffOn_chartCoeff F center
-  have hdensity := smooth_density F hV center
-  refine weak_solution_smooth b (chartAt F center).open_target
-    (A := fun i j x ↦ inner ℝ (chartCoeff F center x (b j)) (b i))
-    (fun i j ↦
-      (hcoeff.clm_apply (contDiffOn_const (c := b j))).inner ℝ (contDiffOn_const (c := b i))) ?_
-    hdensity (fun _ hx ↦ weightedChartDensity_pos F V center hx) lam
-    (contDiffOn_chartCoord F center hsmooth) hSobolev ?_
+  refine ⟨_, hSobolev, ?_, ?_, ?_⟩
+  · exact coordinate_weighted_equation b (chartAt F center).open_target hcoeff.continuousOn
+      (smooth_density F hV center).continuousOn (fun i ↦ (hSobolev.wd i).2.1)
+      (fun ψ hψ ↦ hequation hψ.1 hψ.2.1 hψ.2.2)
+  · exact fun i j ↦
+      (hcoeff.clm_apply (contDiffOn_const (c := b j))).inner ℝ (contDiffOn_const (c := b i))
   · intro x hx
     have hx' : x ∈ (extChartAt 𝓘(ℝ, F) center).target := by
       simpa [Ω, extChartAt, OpenPartialHomeomorph.extend] using hx
@@ -195,9 +202,23 @@ theorem chart_regular {u : M →₂[μ] ℝ} (hu : u ∈ (diffFormData F hV hμ)
     have hnorm : ‖v‖ ^ 2 = ∑ i, ξ i ^ 2 := by
       simpa only [hv] using (b.sum_sq_inner_left v).symm
     simpa only [← coordinate_pairing b _ v v, hnorm, hv] using hell v
-  · exact coordinate_weighted_equation b (chartAt F center).open_target hcoeff.continuousOn
-      hdensity.continuousOn (fun i ↦ (hSobolev.wd i).2.1)
-      (fun ψ hψ ↦ hequation hψ.1 hψ.2.1 hψ.2.2)
+
+include hV hμ in
+/-- A solution of the closed Friedrichs equation with smooth forcing has a smooth representative
+in each preferred chart. -/
+theorem chart_regular {u : M →₂[μ] ℝ} (hu : u ∈ (diffFormData F hV hμ).Q)
+    {lam : ℝ} (g : M →₂[μ] ℝ) (representative : M → ℝ) (hsmooth : MSmooth F representative)
+    (hrep : (g : M → ℝ) =ᵐ[μ] representative)
+    (hweak : ∀ φ : (diffFormData F hV hμ).Q,
+      (diffFormData F hV hμ).E ⟨u, hu⟩ φ + lam * inner ℝ u (φ : M →₂[μ] ℝ) =
+        inner ℝ g (φ : M →₂[μ] ℝ)) (center : M) :
+    ∃ r : F → ℝ, ContDiffOn ℝ ∞ r (chartAt F center).target ∧
+      ((u : M → ℝ) ∘ (chartAt F center).symm) =ᵐ[volume.restrict (chartAt F center).target] r := by
+  obtain ⟨_, hSobolev, hequation, hcoeff, hell⟩ :=
+    chart_regular_data F hV hμ hu g representative hsmooth.continuous.measurable hrep hweak center
+  exact weak_solution_smooth (stdOrthonormalBasis ℝ F) (chartAt F center).open_target hcoeff hell
+    (smooth_density F hV center) (fun _ hx ↦ weightedChartDensity_pos F V center hx) lam
+    (contDiffOn_chartCoord F center hsmooth) hSobolev hequation
 
 include hV hμ in
 /-- Every closed-form solution with an almost-everywhere smooth right-hand side admits a

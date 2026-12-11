@@ -104,6 +104,8 @@ status:
   - declaration: CutoffRigidity.Riemann.Diff.chart_weak_equation
   - declaration: CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
   - declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
+  - declaration: CutoffRigidity.Riemann.Diff.chartLocSob_resolvent
+  - declaration: CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
 automation:
   methods:
   - method: other

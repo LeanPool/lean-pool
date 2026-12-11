@@ -28,6 +28,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.DiffusionTransitionKernel
 public import LeanPool.CutoffRigidity.Friedrichs.FormContraction
 public import LeanPool.CutoffRigidity.Friedrichs.Resolvent
 public import LeanPool.CutoffRigidity.Friedrichs.ResolventLaplace
+public import LeanPool.CutoffRigidity.Friedrichs.SemigroupSmoothing
 public import LeanPool.CutoffRigidity.GaussianTransport.LowerBound
 public import LeanPool.CutoffRigidity.GaussianTransport.RiemannianLowerBound
 public import LeanPool.CutoffRigidity.RiemannianSplitting.Extra.SplitPotential
@@ -1181,7 +1182,7 @@ public theorem problem_exists_gradient_limit :
   sorry
 
 open Bundle Filter MeasureTheory Set CutCur CutoffRigidity.Riemann.Diff
-open scoped ContDiff ENNReal InnerProductSpace Manifold Topology
+open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal Topology
 
 public theorem problem_exists_chart_weak_gradient :
     ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
@@ -1258,4 +1259,32 @@ public theorem problem_exists_smooth_of_friedrichs_weak_equation :
         (diffFormData F hV hμ).E ⟨u, hu⟩ φ + lam * inner ℝ u (φ : M →₂[μ] ℝ) =
           inner ℝ g (φ : M →₂[μ] ℝ)) →
       ∃ r : M → ℝ, MSmooth F r ∧ (u : M → ℝ) =ᵐ[μ] r :=
+  sorry
+
+public theorem problem_chartLocSob_resolvent :
+    ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+      [MeasurableSpace F] [BorelSpace F]
+      {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [MeasurableSpace M] [BorelSpace M]
+      {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
+      (hμ : IsWeightedVolume F μ V)
+      {lam : ℝ} (_ : 0 < lam) (m : ℕ) (g : M →₂[μ] ℝ),
+      ChartLocSob F m (g : M → ℝ) →
+        ChartLocSob F (m + 2) ((diffFormData F hV hμ).resolvent lam g : M → ℝ) :=
+  sorry
+
+public theorem problem_smooth_rep_semigroup :
+    ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+      [MeasurableSpace F] [BorelSpace F]
+      {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [MeasurableSpace M] [BorelSpace M]
+      {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
+      (hμ : IsWeightedVolume F μ V)
+      {t : ℝ≥0} (_ : t ≠ 0) (g : M →₂[μ] ℝ),
+      ∃ v : M → ℝ, MSmooth F v ∧
+        ((diffFormData F hV hμ).semigroup t g : M → ℝ) =ᵐ[μ] v :=
   sorry

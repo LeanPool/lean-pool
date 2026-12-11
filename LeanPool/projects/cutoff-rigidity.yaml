@@ -48,6 +48,8 @@ summary: >-
   The same gradient represents the closed-form energy pairing in coordinates,
   transferring the weak elliptic equation to every preferred chart. A compact
   restriction estimate gives local Lebesgue square integrability of the gradient.
+  Positive-time semigroup outputs have smooth representatives for arbitrary
+  weighted L² input. Each resolvent application gains two local Sobolev orders.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -110,6 +112,8 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.chart_weak_equation
 - CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
 - CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
+- CutoffRigidity.Riemann.Diff.chartLocSob_resolvent
+- CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -356,6 +360,27 @@ main_results:
     connectedness, completeness, and compatibility of the ambient metric with
     Riemannian path length. The verified Euclidean weak_solution_smooth
     theorem discharges the interior regularity hypothesis.
+- declaration: CutoffRigidity.Riemann.Diff.chartLocSob_resolvent
+  informal: >-
+    For a positive resolvent parameter, chart-wise local Hᵐ regularity of
+    the forcing gives chart-wise local Hᵐ⁺² regularity of the resolvent.
+  source_ref: >-
+    Adapts chartLocSob_step in CutoffRigidity/Riemann/DiffReg2.lean and the
+    elliptic step in DiffReg1.lean at the pinned revision. The port specializes
+    the arbitrary real shift to the positive-parameter Friedrichs resolvent.
+    It drops connectedness, completeness, and agreement of the ambient distance
+    with Riemannian path length. The proof uses Tau Ceti's finite-order interior
+    elliptic regularity.
+- declaration: CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
+  informal: >-
+    At every positive time, the weighted Friedrichs semigroup maps each
+    L² input to an equivalence class represented by a smooth function.
+  source_ref: >-
+    Generalizes smooth_rep_semigroup in CutoffRigidity/Riemann/DiffRegSmooth.lean
+    at the pinned revision by dropping connectedness, completeness, and agreement
+    of the ambient distance with Riemannian path length. The chart gluing theorem
+    obtains sigma-compactness from finite weighted volume. This supplies spatial
+    regularity for the transition kernels in the paper's Riemannian diffusion setting.
 tags:
 - curvature
 - spectral-gap
