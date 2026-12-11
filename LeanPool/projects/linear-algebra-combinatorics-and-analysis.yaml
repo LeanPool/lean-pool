@@ -14,7 +14,11 @@ summary: A collection of general results centred on linear algebra. For linear m
   compact-open topologies out of an R1 space, quasi-sobriety of arbitrary products of
   quasi-sober spaces, an almost-everywhere diagonal bound for inner products of a
   non-measurable map, that C¹ self-maps of a finite-dimensional real space send meagre sets to
-  meagre sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. Supporting files restate,
+  meagre sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. In the commutative case
+  L^∞(μ) with trace ∫ · dμ, it treats the Fuglede–Kadison determinant Δ(f) = exp ∫ log ‖f‖ dμ,
+  namely multiplicativity, upper semicontinuity for the L¹ (trace) norm at functions bounded
+  away from 0, the same on 1 + L¹(μ) for any measure, and an example showing that Δ is not continuous for
+  that norm. Supporting files restate,
   in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet for minors
   (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead lemma (Tau Ceti), the
   finite q-binomial theorem (in the pool) and the class-two power formula (Tau Ceti); they are
@@ -36,6 +40,9 @@ main_declarations:
 - Monoid.exists_forall_mul_eq_self_iff_of_finite
 - Homeomorph.curryOfR1Space
 - ContDiffOn.isMeagre_image
+- MeasureTheory.fugledeKadisonDet_mul
+- MeasureTheory.eventually_fugledeKadisonDet_lt
+- MeasureTheory.exists_not_tendsto_fugledeKadisonDet
 main_results:
 - declaration: LinearMap.sum_powersetCard_two_prod_singularValues_add_le
   informal: Writing σ₂(T) for the second elementary symmetric function of the n largest
@@ -66,6 +73,40 @@ main_results:
 - declaration: ContDiffOn.isMeagre_image
   informal: If f is C¹ on an open subset A of a finite-dimensional real normed space E, with
     values in E, then f sends meagre subsets of A to meagre subsets of E.
+- declaration: MeasureTheory.fugledeKadisonDet_mul
+  informal: For a measure μ and functions a, b with values in a normed division ring, nonzero
+    almost everywhere and with log ‖a‖, log ‖b‖ integrable, the determinant
+    Δ(f) = exp ∫ log ‖f‖ dμ satisfies Δ(ab) = Δ(a) Δ(b).
+  source_ref: B. Fuglede and R. V. Kadison, "Determinant theory in finite factors", Ann. of
+    Math. (2) 55 (1952), 520–530, the multiplicativity of the determinant, in the commutative
+    case L^∞(μ) with trace ∫ · dμ.
+- declaration: MeasureTheory.eventually_fugledeKadisonDet_lt
+  informal: If ‖f‖ ≥ δ > 0 almost everywhere, log ‖f‖ and every log ‖gᵢ‖ are integrable, every gᵢ
+    is nonzero almost everywhere and ∫ ‖gᵢ − f‖ dμ → 0 along a filter, then for every ε > 0
+    eventually Δ(gᵢ) < Δ(f) + ε (upper semicontinuity of Δ for the L¹ norm).
+  source_ref: B. Fuglede and R. V. Kadison, "Determinant theory in finite factors", Ann. of
+    Math. (2) 55 (1952), 520–530, upper semicontinuity of the determinant, commutative case.
+- declaration: MeasureTheory.exists_not_tendsto_fugledeKadisonDet
+  informal: If measurable sets sᵢ have positive measure tending to 0 along a nontrivial filter,
+    there are real functions aᵢ with δᵢ ≤ aᵢ ≤ 1 for some δᵢ > 0, ∫ |aᵢ − 1| dμ → 0 and
+    Δ(aᵢ) = e⁻¹ for every i, so Δ(aᵢ) does not tend to Δ(1) = 1. On [0, 1] with Lebesgue measure
+    this is MeasureTheory.exists_not_tendsto_fugledeKadisonDet_Icc.
+- declaration: MeasureTheory.fugledeKadisonDet_le_mul_exp
+  informal: If ‖f‖ ≥ δ > 0 almost everywhere, g is nonzero almost everywhere and log ‖f‖,
+    log ‖g‖, g − f are integrable, then Δ(g) ≤ Δ(f) exp(δ⁻¹ ∫ ‖g − f‖ dμ).
+- declaration: MeasureTheory.integrable_log_norm_of_memLp_top
+  informal: For a finite measure, an essentially bounded f with ‖f‖ ≥ δ > 0 almost everywhere
+    has an integrable log ‖f‖.
+- declaration: MeasureTheory.eventually_fugledeKadisonDet_lt_of_memLp_top
+  informal: For a finite measure, Δ is upper semicontinuous for the L¹ norm at every invertible
+    element of L^∞(μ), along sequences or filters of invertible elements of L^∞(μ).
+- declaration: MeasureTheory.fugledeKadisonDet_one_add_mul
+  informal: For any measure, if x and y are integrable and ‖1 + x‖, ‖1 + y‖ ≥ δ > 0 almost
+    everywhere, then Δ((1 + x)(1 + y)) = Δ(1 + x) Δ(1 + y); this covers the semifinite algebra
+    L^∞[0, ∞[.
+- declaration: MeasureTheory.eventually_fugledeKadisonDet_one_add_lt
+  informal: For any measure, on 1 + L¹(μ), Δ(1 + x) is upper semicontinuous in x for the L¹
+    norm at points where ‖1 + x‖ is bounded away from 0.
 tags:
 - singular-values
 - ky-fan-inequality
@@ -83,3 +124,5 @@ msc:
 - 20M10
 - 54C35
 - 54E52
+- 46L10
+- 28A25
