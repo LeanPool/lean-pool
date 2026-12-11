@@ -97,6 +97,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.Resolvent
 public import LeanPool.CutoffRigidity.Friedrichs.ResolventLaplace
 public import LeanPool.CutoffRigidity.Friedrichs.SemigroupDerivative
 public import LeanPool.CutoffRigidity.Friedrichs.SemigroupPowers
+public import LeanPool.CutoffRigidity.Friedrichs.SemigroupSmoothing
 public import LeanPool.CutoffRigidity.Friedrichs.TransitionKernel
 public import LeanPool.CutoffRigidity.GaussianTransport.LowerBound
 public import LeanPool.CutoffRigidity.GaussianTransport.MomentComparison
