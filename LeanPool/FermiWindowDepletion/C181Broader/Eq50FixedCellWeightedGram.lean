@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentGram
 import Mathlib.Tactic.Ring
 
@@ -17,8 +18,7 @@ open scoped ENNReal InnerProductSpace ComplexConjugate
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the weighted torus Gram determinant. -/
-local instance eq50WeightedGramHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- The true two-level weighted Haar Gram determinant in the original
 enumeration, with its exact finite positive-field normalization. -/

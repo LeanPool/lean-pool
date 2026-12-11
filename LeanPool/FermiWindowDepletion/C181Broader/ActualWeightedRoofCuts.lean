@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofVolume
 public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofWeakBM
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Tactic.FinCases
@@ -18,16 +19,9 @@ open Set MeasureTheory
 open scoped Pointwise
 namespace C181Broader
 
-private theorem actual_roof_haar (d : ℕ) :
-    Measure.IsAddHaarMeasure (volume : Measure ((Fin d → ℝ) × ℝ)) := by
-  change Measure.IsAddHaarMeasure ((volume : Measure (Fin d → ℝ)).prod (volume : Measure ℝ))
-  let : Measure.IsAddHaarMeasure (volume : Measure (Fin d → ℝ)) := isAddHaarMeasure_volume_pi
-    (Fin d)
-  exact Measure.prod.instIsAddHaarMeasure _ _
-
 private theorem scaled_roof_vol {d : ℕ} {a : ℝ} (p : 0 < a) (K : Set ((Fin d → ℝ) × ℝ)) :
     (volume (a • K)).toReal = a^(d + 1) * (volume K).toReal := by
-  let := actual_roof_haar d
+  let := physicalRoofVolume_isAddHaarMeasure d
   rw [Measure.addHaar_smul_of_nonneg volume p.le, ENNReal.toReal_mul,
     Module.finrank_prod, Module.finrank_pi, Fintype.card_fin, Module.finrank_self,
     ENNReal.toReal_ofReal (pow_nonneg p.le _)]
@@ -46,7 +40,7 @@ theorem actual_weighted_roof_volume_BM {d : ℕ} (a b : ℝ) (ha : 0 < a) (hb : 
     a * (volume X).toReal^((d : ℝ) + 1)⁻¹ + b * (volume Y).toReal^((d : ℝ) + 1)⁻¹
       ≤ (volume Z).toReal^((d : ℝ) + 1)⁻¹ := by
   classical
-  let := actual_roof_haar d
+  let := physicalRoofVolume_isAddHaarMeasure d
   let K : Fin 3 → Set ((Fin d → ℝ) × ℝ) := ![a • X, b • Y, Z]
   have comp (i : Fin 3) : IsCompact (K i) := by
     fin_cases i <;> first | exact xc.smul a | exact yc.smul b | exact zc

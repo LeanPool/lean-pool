@@ -36,44 +36,12 @@ private theorem spatialGramData_of_trace {E Y : Type} [NormedAddCommGroup E] [In
   obtain ⟨I, b, l, e, pos, eig, nonneg, floor, summ, _⟩ := eq10GramFromTrace G gap bound
   exact ⟨I, b, l, e, pos, eig, nonneg, floor, summ⟩
 
-private theorem compact_aperture_gap {d : ℕ} (hd : 0 < d) (A F : Set (PhysicalSpace d))
-    (hA : IsCompact A) (hF : IsCompact F) (R : ℝ) (hR : 1 ≤ R) :
-    ‖eq10PlaneInside F (R • A)‖ < 1 ∧ volume (eq10CycleBand F) ≠ ⊤ := by
-  classical
-  obtain ⟨MA, hMA⟩ := hA.isBounded.subset_closedBall (0 : PhysicalSpace d)
-  obtain ⟨MF, hMF⟩ := hF.isBounded.subset_closedBall (0 : PhysicalSpace d)
-  have pi₂ : 0 < 2 * Real.pi := by positivity
-  let Amax := max 1 MA
-  let M := max 1 (MF / (2 * Real.pi))
-  have mA : 0 ≤ Amax := zero_le_one.trans (le_max_left _ _)
-  have fb : ∀ p ∈ eq10CycleBand F, ‖p‖ ≤ M := by
-    intro p hp
-    have z : ‖(2 * Real.pi) • p‖ ≤ MF := by
-      simpa only [Metric.mem_closedBall, dist_eq_norm, sub_zero] using hMF hp
-    rw [norm_smul, Real.norm_of_nonneg pi₂.le] at z
-    exact ((le_div_iff₀ pi₂).2 (by linarith only [z])).trans (le_max_right _ _)
-  have fF : volume (eq10CycleBand F) ≠ ⊤ := by
-    have he : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-      ext p
-      change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-      rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero pi₂.ne'), inv_inv]
-    rw [he]
-    exact (hF.smul _).measure_lt_top.ne
-  have ap (R : ℝ) (hr : 1 ≤ R) (x : PhysicalSpace d) (hx : x ∈ R • A) :
-      ‖x‖ ≤ Amax * R := by
-    obtain ⟨y, hy, rfl⟩ := Set.mem_smul_set.mp hx
-    rw [norm_smul, Real.norm_of_nonneg (zero_le_one.trans hr), mul_comm Amax]
-    apply mul_le_mul_of_nonneg_left _ (zero_le_one.trans hr)
-    exact (by simpa only [Metric.mem_closedBall, dist_eq_norm, sub_zero] using hMA hy : ‖y‖ ≤
-      MA).trans
-      (le_max_right _ _)
-  exact ⟨eq10PlaneInside_norm_lt_one hd hF.measurableSet (hA.smul R).measurableSet
-    (le_max_left _ _) mA hR fb (ap R hR), fF⟩
-
 private theorem compact_singular_data {d : ℕ} (hd : 0 < d) (A F : Set (PhysicalSpace d))
     (hA : IsCompact A) (hF : IsCompact F) (R : ℝ) (hR : 1 ≤ R) : SpatialGramData (eq10PlaneInside F
       (R • A)) := by
-  obtain ⟨gap, ff⟩ := compact_aperture_gap hd A F hA hF R hR
+  have gap := eq10PlaneInside_norm_lt_one_of_compact hd hA hF hR
+  have ff : volume (eq10CycleBand F) ≠ ⊤ :=
+    (eq10CycleBand_isCompact hF).measure_lt_top.ne
   exact spatialGramData_of_trace (eq10PlaneInside F (R • A)) gap
     (fun v hv t => eq10PlaneInside_traceBudget hF.measurableSet ff (hA.smul R).measure_lt_top.ne
       v hv t)

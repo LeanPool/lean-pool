@@ -47,23 +47,8 @@ spectral regularity or extra aperture geometry is requested in Theorem 2. -/
 theorem eq16_compact_body_exp_bounds {d : ℕ} (A F : Set (PhysicalSpace d))
     (hA : IsCompact A) (hF : IsCompact F) :
     ∃ M L : ℝ, 1 ≤ M ∧ 0 ≤ L ∧ (∀ p ∈ eq10CycleBand F, ‖p‖ ≤ M) ∧ ∀ x ∈ A, ‖x‖ ≤ L := by
-  have hπ : 0 < 2 * Real.pi := by positivity
-  have hQeq : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-    ext p
-    change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-    rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero hπ.ne'), inv_inv]
-  have hQ : IsCompact (eq10CycleBand F) := hQeq ▸ hF.smul _
-  obtain ⟨L, hLB⟩ := hA.isBounded.subset_closedBall 0
-  obtain ⟨M, hMB⟩ := hQ.isBounded.subset_closedBall 0
-  refine ⟨max M 1, max L 0, le_max_right _ _, le_max_right _ _, ?_, ?_⟩
-  · intro p hp
-    have h := hMB hp
-    rw [Metric.mem_closedBall, dist_zero_right] at h
-    exact h.trans (le_max_left _ _)
-  · intro x hx
-    have h := hLB hx
-    rw [Metric.mem_closedBall, dist_zero_right] at h
-    exact h.trans (le_max_left _ _)
+  obtain ⟨M, L, hM, hL, hp, hx⟩ := eq10_compact_body_norm_bounds hA hF
+  exact ⟨M, L, hM, zero_le_one.trans hL, hp, hx⟩
 
 /-- Frozen Broader v0.7 Pass B2 Theorem 2: one actual profile with the
 original variance/packing endpoint, all Cartesian hard moments, real-R

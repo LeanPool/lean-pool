@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedGram
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentGram
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
@@ -19,11 +20,7 @@ open scoped ENNReal InnerProductSpace ComplexConjugate
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the weighted monic calculation. -/
-local instance eq50WeightedMonicHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance eq50WeightedMonicProbability : IsProbabilityMeasure (volume : Measure
-  UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem eq50_weighted_mode_memLp {d : ℕ} (I : Set (UnitAddTorus (Fin d)))
     (τ : ℝ) (k : Fin d → ℤ) :

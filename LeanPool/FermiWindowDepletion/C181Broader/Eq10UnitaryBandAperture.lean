@@ -6,6 +6,7 @@ Authors: AbPh contributors
 module
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10ClassicalL2Unitary
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10ClassicalWindowReadback
+public import LeanPool.FermiWindowDepletion.C181Broader.Eq10SpatialAction
 
 /-! Identify the actual spatial restriction on the full band space with one classical band-feature
 synthesis, by a unitary change of coefficient domain. The only unitary used is the constructed
@@ -119,6 +120,16 @@ theorem aperture_eq {F : Set V} (hF : MeasurableSet F) (A : Set V)
   change ⇑(cut A v.val) =ᵐ[volume.restrict A] ⇑(((eq10PhysicalSynthesis d).operator
     (volume.restrict (eq10CycleBand F)) (volume.restrict A)) (cut (eq10CycleBand F) f))
   exact (LpToLpRestrictCLM_coeFn ℂ A v.val).trans (pre.trans rhs.symm)
+
+/-- The Fourier coefficient isometry preserves the aperture discount. -/
+theorem true_discount_eq {d : ℕ} {F : Set (PhysicalSpace d)} (hF : MeasurableSet F)
+    (A : Set (PhysicalSpace d)) [IsFiniteMeasure (volume.restrict (eq10CycleBand F))]
+    [IsFiniteMeasure (volume.restrict A)] (z : ℝ) :
+    eq10SpatialDiscount (inside F A) z = eq10SpatialDiscount
+      ((eq10PhysicalSynthesis d).operator (volume.restrict (eq10CycleBand F)) (volume.restrict
+        A)) z := by
+  rw [aperture_eq hF A]
+  exact eq10SpatialDiscount_comp_isometry _ _ _
 
 end UnitaryWindow
 end C181Broader

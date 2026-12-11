@@ -5,6 +5,7 @@ Authors: AbPh contributors
 -/
 module
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedSup
+public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLatticeGeometry
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedSup
 import Mathlib.Analysis.Subadditive
 import Mathlib.Tactic.FieldSimp
@@ -70,42 +71,17 @@ theorem eq50_fixed_cell_weighted_t_linear_bounds {d n : ℕ} {F : Set (Fin d →
 
 /-- Original angular slope (integer mode coordinates divided by grade). -/
 @[expose] def eq50FixedCellWeightedRaySlope {d : ℕ} (n : ℕ) (k : LaurentModes d) : Fin d → ℝ :=
-  fun i => (k i : ℝ) / (n : ℝ)
+  fixedCellRaySlope n k
 
 theorem eq50_fixed_cell_weighted_ray_slope_mem_iff {d n : ℕ} {F : Set (Fin d → ℝ)}
     (hn : 0 < n) (k : LaurentModes d) :
-    eq50FixedCellWeightedRaySlope n k ∈ F ↔ k ∈ fixedCellLaurentGrade F n := by
-  have nz : (n : ℝ) ≠ 0 := (Nat.cast_pos.mpr hn : (0 : ℝ) < n).ne'
-  constructor
-  · intro hk
-    refine Set.mem_smul_set.mpr ⟨eq50FixedCellWeightedRaySlope n k, hk, ?_⟩
-    funext i
-    change (n : ℝ) * ((k i : ℝ) / (n : ℝ)) = (k i : ℝ)
-    field_simp [nz]
-  · intro hk
-    obtain ⟨x, hx, e⟩ := Set.mem_smul_set.mp hk
-    have eq : eq50FixedCellWeightedRaySlope n k = x := by
-      funext i
-      have hi := congrFun e i
-      change (n : ℝ) * x i = (k i : ℝ) at hi
-      change (k i : ℝ) / (n : ℝ) = x i
-      rw [← hi]
-      field_simp [nz]
-    rwa [eq]
+    eq50FixedCellWeightedRaySlope n k ∈ F ↔ k ∈ fixedCellLaurentGrade F n :=
+  fixedCell_slope_mem_iff hn k
 
 theorem eq50_fixed_cell_weighted_ray_slope_constant {d r l : ℕ}
     (hr : 0 < r) (hl : 0 < l) (g : LaurentModes d) :
-    eq50FixedCellWeightedRaySlope (r * l) (l • g) = eq50FixedCellWeightedRaySlope r g := by
-  funext i
-  change ((((l • g) i : ℤ) : ℝ) / ((r * l : ℕ) : ℝ)) = (g i : ℝ) / (r : ℝ)
-  have hn : (((l • g) i : ℤ) : ℝ) = (l : ℝ) * (g i : ℝ) := by
-    change ((l • g i : ℤ) : ℝ) = _
-    simp only [nsmul_eq_mul, Int.cast_mul, Int.cast_natCast]
-  rw [hn, Nat.cast_mul]
-  have rz : (r : ℝ) ≠ 0 := (Nat.cast_pos.mpr hr : (0 : ℝ) < r).ne'
-  have lz : (l : ℝ) ≠ 0 := (Nat.cast_pos.mpr hl : (0 : ℝ) < l).ne'
-  apply (div_eq_div_iff (mul_ne_zero rz lz) rz).2
-  ring
+    eq50FixedCellWeightedRaySlope (r * l) (l • g) = eq50FixedCellWeightedRaySlope r g :=
+  fixedCell_slope_on_ray hr hl g
 
 /-- A genuine Fekete limit along the fixed original rational angular ray.
 Only positive multiples have a normalized value; the zero value is used

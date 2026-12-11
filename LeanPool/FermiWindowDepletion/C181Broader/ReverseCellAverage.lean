@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 public import Mathlib.Analysis.Fourier.LpSpace
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -29,8 +30,7 @@ open scoped ENNReal FourierTransform InnerProductSpace
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the reverse cell averaging map. -/
-local instance reverseCellHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- The Euclidean space underlying the spatial aperture and frequency band. -/
 abbrev PhysicalSpace (d : ℕ) := EuclideanSpace ℝ (Fin d)

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellHardActionLimit
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellHardActionLimit
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentExteriorFloor
@@ -26,10 +27,7 @@ open scoped ENNReal Pointwise Topology
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the torus regrading map. -/
-local instance regradeHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance regradeHaarProb : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem fixedCell_regrade_monic_energy_le_one {d n : ℕ} {F : Set (Fin d → ℝ)}
     {E : Set (UnitAddTorus (Fin d))} {k : LaurentModes d}
@@ -95,7 +93,6 @@ private theorem fixedCell_regrade_monic_energy_pos {d n : ℕ} (hd : 0 < d)
   change 0 < ∫ z, ‖fixedCellLaurentAt z p‖^2
     ∂((volume : Measure (UnitAddTorus (Fin d))).restrict (interior (fixedCellAngularWindow hh H))ᶜ)
   rw [fixedCell_closed_exterior_restrict_eq hh H hH hCv inside]
-  change 0 < ∫ z in (fixedCellAngularWindow hh H)ᶜ, ‖fixedCellLaurentAt z p‖^2
   rw [← fixedCell_laurent_exterior_energy hh H hH.measurableSet inside p]
   exact hpos
 

@@ -21,30 +21,6 @@ open scoped Topology
 
 namespace C181Broader
 
-private def eq50_weighted_floor_mode {d : ℕ} (p : Fin d → ℝ) (n : ℕ) : LaurentModes d :=
-  fun i => ⌊(n : ℝ) * p i⌋
-
-/-- The original angular slope of the actual coordinatewise floor is within
-one lattice step in the finite product norm. -/
-private theorem eq50_weighted_floor_slope_error {d n : ℕ} (p : Fin d → ℝ)
-    (hn : 0 < n) {δ : ℝ} (hδ : 0 < δ) (hu : (1 : ℝ) / (n : ℝ) < δ) :
-    dist (eq50FixedCellWeightedRaySlope n (eq50_weighted_floor_mode p n)) p < δ := by
-  have np : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
-  rw [dist_eq_norm]
-  apply (pi_norm_lt_iff hδ).2
-  intro i
-  change ‖((⌊(n : ℝ) * p i⌋:ℤ) : ℝ) / (n : ℝ)-p i‖ < δ
-  rw [Real.norm_eq_abs]
-  apply lt_of_le_of_lt _ hu
-  have lo := Int.lt_floor_add_one ((n : ℝ) * p i)
-  have hi := Int.floor_le ((n : ℝ) * p i)
-  have a : ((⌊(n : ℝ) * p i⌋:ℤ) : ℝ) / (n : ℝ) ≤ p i :=
-    (div_le_iff₀ np).2 (by linarith only [hi])
-  have b : p i ≤ (((⌊(n : ℝ) * p i⌋:ℤ) : ℝ) + 1) / (n : ℝ) :=
-    (le_div_iff₀ np).2 (by linarith only [lo])
-  rw [add_div] at b
-  exact abs_le.mpr ⟨by linarith only [b], by linarith only [a, (div_pos zero_lt_one np).le]⟩
-
 private theorem eq50_weighted_approx_floor_threshold {δ : ℝ} (hδ : 0 < δ) :
     ∃ N : ℕ, ∀ n ≥ N, 0 < n ∧ (1 : ℝ) / (n : ℝ) < δ := by
   obtain ⟨N, hN⟩ := exists_nat_gt (max 1 ((1 : ℝ) / δ))
@@ -53,15 +29,6 @@ private theorem eq50_weighted_approx_floor_threshold {δ : ℝ} (hδ : 0 < δ) :
   have np : 0 < (n : ℝ) := zero_lt_one.trans ((le_max_left _ _).trans_lt ht)
   refine ⟨Nat.cast_pos.mp np, (div_lt_iff₀ np).2 ?_⟩
   exact ((div_lt_iff₀ hδ).1 ((le_max_right _ _).trans_lt ht)).trans_eq (mul_comm _ _)
-
-private theorem eq50_weighted_floor_slope_tendsto {d : ℕ} (p : Fin d → ℝ) :
-    Tendsto (fun n : ℕ => eq50FixedCellWeightedRaySlope n (eq50_weighted_floor_mode p n))
-      atTop (𝓝 p) := by
-  apply Metric.tendsto_nhds.2
-  intro δ hδ
-  obtain ⟨N, hN⟩ := eq50_weighted_approx_floor_threshold hδ
-  filter_upwards [eventually_ge_atTop N] with n hn
-  exact eq50_weighted_floor_slope_error p (hN n hn).1 hδ (hN n hn).2
 
 /-- For each accuracy, any actual graded sequence approaching the given
 interior point lies eventually near one common true rational-ray limit. -/
@@ -92,9 +59,10 @@ private theorem eq50_weighted_common_interior_tube {d : ℕ} {F : Set (Fin d →
   let δ := η * ρ / 4
   have δp : 0 < δ := by dsimp only [δ]; positivity
   obtain ⟨r, hr⟩ := eq50_weighted_approx_floor_threshold δp
-  let g := eq50_weighted_floor_mode p r
+  let g := fixedCellFloorMode r p
   let q := eq50FixedCellWeightedRaySlope r g
-  have dq : dist q p < δ := eq50_weighted_floor_slope_error p (hr r le_rfl).1 δp (hr r le_rfl).2
+  have dq : dist q p < δ := (fixedCell_floor_error (hr r le_rfl).1 p).trans_lt
+    (by simpa only [one_div] using (hr r le_rfl).2)
   have δh : δ < ρ / 2 := by
     dsimp only [δ]
     nlinarith only [mul_le_mul_of_nonneg_right ηb hρ.le, hρ]
@@ -125,13 +93,11 @@ theorem eq50_fixed_cell_weighted_interior_directional_limit {d : ℕ} {F : Set (
       (∀ᶠ n : ℕ in atTop, k n ∈ fixedCellLaurentGrade F n) →
       Tendsto (fun n => eq50FixedCellWeightedRaySlope n (k n)) atTop (𝓝 p) →
       Tendsto (fun n => eq50FixedCellWeightedPrintedT F I w s n (k n) / (n : ℝ)) atTop (𝓝 L) := by
-  let seed := eq50_weighted_floor_mode p
+  let seed (n : ℕ) := fixedCellFloorMode n p
   have sc : Tendsto (fun n => eq50FixedCellWeightedRaySlope n (seed n)) atTop (𝓝 p) :=
-    eq50_weighted_floor_slope_tendsto p
-  have sg : ∀ᶠ n : ℕ in atTop, seed n ∈ fixedCellLaurentGrade F n := by
-    obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.mp isOpen_interior p hp
-    filter_upwards [eventually_gt_atTop (0 : ℕ), Metric.tendsto_nhds.mp sc ρ hρ] with n hn hx
-    exact (eq50_fixed_cell_weighted_ray_slope_mem_iff hn _).mp (interior_subset (hball hx))
+    fixedCell_floor_slope_tendsto p
+  have sg : ∀ᶠ n : ℕ in atTop, seed n ∈ fixedCellLaurentGrade F n :=
+    fixedCell_floor_eventually_mem_grade hp
   let u (n : ℕ) := eq50FixedCellWeightedPrintedT F I w s n (seed n) / (n : ℝ)
   have cu : CauchySeq u := by
     apply Metric.cauchySeq_iff.2

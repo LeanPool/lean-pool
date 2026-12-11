@@ -23,15 +23,8 @@ open scoped ENNReal Pointwise InnerProductSpace
 namespace C181Broader
 
 theorem eq50_cycle_finite {d : ℕ} (F : Set (PhysicalSpace d)) (hF : IsCompact F) :
-    IsFiniteMeasure (volume.restrict (eq10CycleBand F)) := by
-  have twoPi : 0 < 2 * Real.pi := by positivity
-  have hCycle : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-    ext p
-    change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-    rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero twoPi.ne'), inv_inv]
-  apply isFiniteMeasure_restrict.mpr
-  rw [hCycle]
-  exact (hF.smul ((2 * Real.pi)⁻¹ : ℝ)).measure_lt_top.ne
+    IsFiniteMeasure (volume.restrict (eq10CycleBand F)) :=
+  eq10CycleBand_restrict_finite hF
 
 /-- Finite positive-field numerator of the original C181 broader Eq. (50).
 The kernel, actual measured count and diagonalization come from the same

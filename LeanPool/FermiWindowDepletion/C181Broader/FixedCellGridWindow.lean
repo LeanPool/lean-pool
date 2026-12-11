@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.ReverseCellAverage
 import all LeanPool.FermiWindowDepletion.C181Broader.ReverseCellAverage
 import Mathlib.MeasureTheory.Measure.Haar.Unique
@@ -24,10 +25,7 @@ open scoped ENNReal
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the grid-window estimates. -/
-local instance gridHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance gridHaarInvariant : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem fixedCell_gridEndo_preserves {d Q : ℕ} (hQ : 0 < Q) :
     MeasurePreserving (fun z : UnitAddTorus (Fin d) => (Q : ℤ) • z) volume volume := by

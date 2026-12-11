@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentExteriorFloor
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellBernsteinMarkov
 import all LeanPool.FermiWindowDepletion.C181Broader.ReverseCellAverage
@@ -28,10 +29,7 @@ open scoped Pointwise
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the monic exterior norms. -/
-local instance monicSummaryHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance monicSummaryHaarProb : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 /-- The polynomials in the chosen grade that are monic at the selected Laurent mode. -/
 def fixedCellMonicPolys {d : ℕ} (F : Set (Fin d → ℝ)) (n : ℕ) (k : LaurentModes d) :

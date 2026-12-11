@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellGridPacking
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellGramGrade
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellAllGrades
@@ -27,8 +28,7 @@ open scoped ENNReal Pointwise Topology
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the physical packing estimates. -/
-local instance physPackHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 private theorem fixedCell_pack_bandBox {d : ℕ} {F : Set (Fin d → ℝ)}
     (hF : (0 : Fin d → ℝ) ∈ interior F) :

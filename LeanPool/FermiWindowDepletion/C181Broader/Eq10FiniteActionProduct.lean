@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10FixedBody
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentGram
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq10BandMaps
-import all LeanPool.FermiWindowDepletion.C181Broader.Eq10SpatialDeterminant
+import LeanPool.FermiWindowDepletion.C181Broader.Eq10ApertureHilbertBasis
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Tactic.Linarith
@@ -22,8 +23,7 @@ open scoped ENNReal InnerProductSpace ComplexConjugate Topology
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the finite action product. -/
-local instance eq10FiniteActionHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 private theorem laurentMode_spanning {d : ℕ} (K : Finset (Fin d → ℤ)) :
     ⊤ ≤ Submodule.span ℂ (range (eq10TorusLaurentMode K)) := by
@@ -83,7 +83,7 @@ private theorem finiteHardGram {X Y : Type} [NormedAddCommGroup X] [InnerProduct
         rw [Complex.ofReal_sub, Complex.ofReal_one]
         simpa only [one_smul] using (sub_smul (1 : ℂ) (t i : ℂ) (B i)).symm
   have leq (i : Fin r) : l i = ‖G (B i)‖ ^ 2 :=
-    (eq10_aperture_energy G B l eig i).symm
+    (PhysicalKernelDeterminant.eq10_aperture_energy G B l eig i).symm
   let δ : ℝ := 1 - ‖G‖ ^ 2
   have hδ : 0 < δ := by
     apply sub_pos.mpr

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofVolume
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq21ActualRoofInteriorStability
 import Mathlib.Analysis.Convex.Measure
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
@@ -31,9 +32,7 @@ theorem eq21_actual_roof_volume_hausdorff_tendsto {d : ℕ}
     (hB : ∀ n, (K n : Set (((Fin d → ℝ) × ℝ))) ⊆ D) :
     Tendsto (fun n => volume.real (K n : Set (((Fin d → ℝ) × ℝ)))) atTop
       (𝓝 (volume.real (L : Set (((Fin d → ℝ) × ℝ))))) := by
-  let : (volume : Measure ((Fin d → ℝ) × ℝ)).IsAddHaarMeasure :=
-    MeasureTheory.Measure.prod.instIsAddHaarMeasure (volume : Measure (Fin d → ℝ)) (volume :
-      Measure ℝ)
+  let := physicalRoofVolume_isAddHaarMeasure d
   let F (n : ℕ) := (K n : Set (((Fin d → ℝ) × ℝ))).indicator (fun _ => (1 : ℝ))
   let G := (L : Set (((Fin d → ℝ) × ℝ))).indicator (fun _ => (1 : ℝ))
   let B := D.indicator (fun _ => (1 : ℝ))
@@ -82,9 +81,7 @@ precise sense that it has nonempty ambient interior. -/
 theorem eq21_actual_positive_volume_roof_interior {d : ℕ}
     (K : Set (((Fin d → ℝ) × ℝ))) (hK : Convex ℝ K) (hV : 0 < volume.real K) :
     (interior K).Nonempty := by
-  let : (volume : Measure ((Fin d → ℝ) × ℝ)).IsAddHaarMeasure :=
-    MeasureTheory.Measure.prod.instIsAddHaarMeasure (volume : Measure (Fin d → ℝ)) (volume :
-      Measure ℝ)
+  let := physicalRoofVolume_isAddHaarMeasure d
   by_contra hn
   have hz : interior K = ∅ := Set.not_nonempty_iff_eq_empty.mp hn
   have hs := measure_interior_of_null_frontier (hK.addHaar_frontier volume)

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedMonic
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedMonic
 import Mathlib.Basic.Complex.BigOperators
@@ -20,8 +21,7 @@ open scoped ENNReal InnerProductSpace ComplexConjugate
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the weighted logarithmic estimates. -/
-local instance eq50WeightedLogHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- The positive-weight measure dominates a strictly positive multiple of
 the true whole normalized Haar, not another reference aperture. -/

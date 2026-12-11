@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.ForwardTransfer
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic.Abel
@@ -21,8 +22,7 @@ open scoped ENNReal FourierTransform
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the finite band maps. -/
-local instance bandMapHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 private def eq10PlaneExterior {d : ℕ} (F : Set (PhysicalSpace d)) :
     PhysicalL2 d →L[ℂ] Lp ℂ 2

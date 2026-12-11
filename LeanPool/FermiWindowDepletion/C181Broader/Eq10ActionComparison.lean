@@ -5,6 +5,7 @@ Authors: AbPh contributors
 -/
 module
 public import LeanPool.FermiWindowDepletion.C181Broader.FinitePrefixPairing
+public import LeanPool.FermiWindowDepletion.C181Broader.Eq10SpatialAction
 public import LeanPool.FermiWindowDepletion.Fredholm.BlockConjugation
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -18,10 +19,6 @@ import Mathlib.Tactic.Ring
 noncomputable section
 
 namespace C181Broader
-
-/-- The fixed-body discounted action contribution at aperture concentration `ell`. -/
-def eq10ModeAction (z ell : ℝ) : ℝ :=
-  -Real.log (z + (1 - z) * (1 - ell))
 
 private theorem eq10Weight_pos {z ell : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 1) (hell : ell < 1) :
     0 < z + (1 - z) * (1 - ell) := by

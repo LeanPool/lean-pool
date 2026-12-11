@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofVolume
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.Convex.Measure
@@ -89,9 +90,7 @@ theorem native_hypograph_hausdorff_volume {d : ℕ} {K B : Set ((Fin d → ℝ) 
       n).isBounded
     obtain ⟨y, hy, dist⟩ := exists_dist_lt_of_hausdorffDist_lt' hn close fin
     exact ball (by simpa only [mem_ball, dist_comm] using dist) hy
-  let _ : (volume : Measure ((Fin d → ℝ) × ℝ)).IsAddHaarMeasure := by
-    rw [Measure.volume_eq_prod]
-    infer_instance
+  let := physicalRoofVolume_isAddHaarMeasure d
   have off : ∀ᵐ x ∂(volume : Measure ((Fin d → ℝ) × ℝ)), x ∉ frontier K := by
     rw [ae_iff]
     simpa only [not_not, Set.ofPred_mem_eq] using cK.addHaar_frontier (volume : Measure ((Fin d →

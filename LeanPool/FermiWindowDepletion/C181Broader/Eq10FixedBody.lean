@@ -25,15 +25,6 @@ open scoped ENNReal Pointwise Topology
 
 namespace C181Broader
 
-/-- The actual discounted action as the common limit of every aperture-space
-Hilbert-basis determinant compression, not a chosen spectral number. -/
-def IsEq10SpatialAction {E Y : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [CompleteSpace E] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
-    (G : E →L[ℂ] Y) (z a : ℝ) : Prop :=
-  ∀ {J : Type} [DecidableEq J] (b : HilbertBasis J ℂ Y),
-    Tendsto (fun t : Finset J =>
-      -Real.log ((C182Fredholm.compression (eq10SpatialDiscount G z) b t).det.re)) atTop (𝓝 a)
-
 private theorem eq10GramFromTrace {E Y : Type}
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
@@ -219,27 +210,11 @@ theorem eq10_fixed_convex_body_printed_geometry {d : ℕ} (hd : 0 < d)
                 Real.pi)^d)
                 := by
   classical
-  obtain ⟨MA, hMA⟩ := hA.isBounded.subset_closedBall (0 : PhysicalSpace d)
-  obtain ⟨MF, hMF⟩ := hF.isBounded.subset_closedBall (0 : PhysicalSpace d)
+  obtain ⟨M, Amax, hM, hAmax, Fbound, Abound⟩ := eq10_compact_body_norm_bounds hA hF
   have pi₂ : 0 < 2 * Real.pi := by positivity
-  let Amax := max 1 MA
-  let M := max 1 (MF / (2 * Real.pi))
-  have Apos : 0 < Amax := zero_lt_one.trans_le (le_max_left _ _)
-  have Abound (x : PhysicalSpace d) (hx : x ∈ A) : ‖x‖ ≤ Amax := by
-    have h : ‖x‖ ≤ MA := by simpa only [Metric.mem_closedBall, dist_eq_norm, sub_zero] using hMA hx
-    exact h.trans (le_max_right _ _)
-  have Fbound (p : PhysicalSpace d) (hp : p ∈ eq10CycleBand F) : ‖p‖ ≤ M := by
-    have h : ‖(2 * Real.pi) • p‖ ≤ MF := by
-      simpa only [Metric.mem_closedBall, dist_eq_norm, sub_zero] using hMF hp
-    rw [norm_smul, Real.norm_of_nonneg pi₂.le] at h
-    exact ((le_div_iff₀ pi₂).2 (by linarith only [h])).trans (le_max_right _ _)
-  have fF : volume (eq10CycleBand F) ≠ ⊤ := by
-    have he : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-      ext p
-      change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-      rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero pi₂.ne'), inv_inv]
-    rw [he]
-    exact (hF.smul ((2 * Real.pi)⁻¹ : ℝ)).measure_lt_top.ne
+  have Apos : 0 < Amax := zero_lt_one.trans_le hAmax
+  have fF : volume (eq10CycleBand F) ≠ ⊤ :=
+    (eq10CycleBand_isCompact hF).measure_lt_top.ne
   let rate := C182LargeR.shiftRate M Amax + Real.log (8 * ((64 / Real.pi) * (d : ℝ)) ^ 2)
   let aRate := (Real.pi * Real.log 4) / 16
   have haRate : 0 < aRate := by
@@ -318,7 +293,7 @@ theorem eq10_fixed_convex_body_printed_geometry {d : ℕ} (hd : 0 < d)
   have Hcompact : IsCompact H := hA.smul R
   refine ⟨hL, inside, Km, Kp, hm, hp, ?_⟩
   intro z hz hz'
-  exact eq10_fixed_body_aperture_action hd hL hR hδ (le_max_left _ _) Apos.le hδScale hRate
+  exact eq10_fixed_body_aperture_action hd hL hR hδ hM Apos.le hδScale hRate
       Fm F Fp H hF.isClosed.measurableSet Hcompact.isClosed.measurableSet fF
         Hcompact.measure_lt_top.ne
       Fbound Hbound Hsmall inside window Km Kp hm hp padM padP hz hz'

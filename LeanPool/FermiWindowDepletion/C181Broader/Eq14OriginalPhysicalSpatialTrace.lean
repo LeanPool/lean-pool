@@ -7,6 +7,7 @@ module
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq14PhysicalKernelExactHSEnergy
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10ClassicalWindowReadback
 import LeanPool.C182DirectionalRank.C182TriadOp.Products
+import LeanPool.FermiWindowDepletion.C181Broader.Eq14HilbertBasisCountable
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -20,32 +21,6 @@ open scoped ComplexConjugate ENNReal InnerProductSpace Pointwise
 
 namespace C181Broader
 
-private theorem eq14_trace_orthonormal_basis_countable {J Y : Type*}
-    [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [TopologicalSpace.SeparableSpace Y]
-    (c : HilbertBasis J ℂ Y) : Countable J := by
-  classical
-  let B (j : J) := Metric.ball (c j) (1 / 2 : ℝ)
-  refine Pairwise.countable_of_isOpen_disjoint (s := B) ?_
-    (fun _ => Metric.isOpen_ball) (fun j => ⟨c j, Metric.mem_ball_self (by norm_num)⟩)
-  intro i j hij
-  change Disjoint (B i) (B j)
-  rw [Set.disjoint_left]
-  intro x hxi hxj
-  have hi : dist x (c i) < (1 / 2 : ℝ) := hxi
-  have hj : dist x (c j) < (1 / 2 : ℝ) := hxj
-  have hc := (orthonormal_iff_ite.mp c.orthonormal) i j
-  rw [ite_eq_right hij] at hc
-  have hSq : dist (c i) (c j) ^ 2 = 2 := by
-    rw [dist_eq_norm, norm_sub_sq (𝕜 := ℂ), hc, c.orthonormal.norm_eq_one i,
-      c.orthonormal.norm_eq_one j]
-    norm_num
-  have hDist : dist (c i) (c j) < 1 := calc
-    _ ≤ dist (c i) x + dist x (c j) := dist_triangle _ _ _
-    _ < (1 / 2 : ℝ) + (1 / 2 : ℝ) := add_lt_add (by simpa only [dist_comm] using hi) hj
-    _ = 1 := by norm_num
-  have hLe := pow_le_pow_left₀ dist_nonneg hDist.le 2
-  nlinarith only [hSq, hLe]
-
 /-- The index set of any complete physical-aperture L² basis is countable.
 No eigenvalue multiplicity is discarded. -/
 theorem eq14_physical_spatial_basis_countable {d : ℕ} {I : Type*}
@@ -53,7 +28,7 @@ theorem eq14_physical_spatial_basis_countable {d : ℕ} {I : Type*}
     (u : HilbertBasis I ℂ (Lp ℂ 2 (volume.restrict H))) : Countable I := by
   let : Fact ((1 : ℝ≥0∞) ≤ 2) := ⟨by norm_num⟩
   let : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨ENNReal.ofNat_ne_top⟩
-  exact eq14_trace_orthonormal_basis_countable u
+  exact eq14_orthonormal_basis_countable u
 
 /-- The true spatial Gram eigenvalues have exact trace on the original plane
 aperture: the product of its Lebesgue volume and the true cycle-band volume. -/

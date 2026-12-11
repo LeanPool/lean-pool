@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLatticeGeometry
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellMonicLogNorm
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 import Mathlib.Analysis.Subadditive
@@ -23,47 +24,6 @@ open Filter Set
 open scoped Pointwise Topology
 
 namespace C181Broader
-
-/-- Exact real direction of the integer mode in the positive Laurent grade. -/
-def fixedCellRaySlope {d : ℕ} (n : ℕ) (k : LaurentModes d) : Fin d → ℝ :=
-  fun i => (k i : ℝ) / (n : ℝ)
-
-private theorem fixedCell_slope_mem_iff {d n : ℕ} {F : Set (Fin d → ℝ)}
-    (hn : 0 < n) (k : LaurentModes d) :
-    fixedCellRaySlope n k ∈ F ↔ k ∈ fixedCellLaurentGrade F n := by
-  have nz : (n : ℝ) ≠ 0 := (Nat.cast_pos.mpr hn : (0 : ℝ) < n).ne'
-  constructor
-  · intro hk
-    refine Set.mem_smul_set.mpr ⟨fixedCellRaySlope n k, hk, ?_⟩
-    funext i
-    change (n : ℝ) * ((k i : ℝ) / (n : ℝ)) = (k i : ℝ)
-    field_simp [nz]
-  · intro hk
-    obtain ⟨x, hx, e⟩ := Set.mem_smul_set.mp hk
-    have eq : fixedCellRaySlope n k = x := by
-      funext i
-      have hi := congrFun e i
-      change (n : ℝ) * x i = (k i : ℝ) at hi
-      change (k i : ℝ) / (n : ℝ) = x i
-      rw [← hi]
-      field_simp [nz]
-    rwa [eq]
-
-private theorem fixedCell_mode_cast_nsmul {d : ℕ} (k : LaurentModes d) (l : ℕ) (i : Fin d) :
-    (((l • k) i : ℤ) : ℝ) = (l : ℝ) * (k i : ℝ) := by
-  change ((l • k i : ℤ) : ℝ) = _
-  simp only [nsmul_eq_mul, Int.cast_mul, Int.cast_natCast]
-
-private theorem fixedCell_slope_on_ray {d r l : ℕ}
-    (hr : 0 < r) (hl : 0 < l) (g : LaurentModes d) :
-    fixedCellRaySlope (r * l) (l • g) = fixedCellRaySlope r g := by
-  funext i
-  change ((((l • g) i : ℤ) : ℝ) / ((r * l : ℕ) : ℝ)) = (g i : ℝ) / (r : ℝ)
-  rw [fixedCell_mode_cast_nsmul, Nat.cast_mul]
-  have rz : (r : ℝ) ≠ 0 := (Nat.cast_pos.mpr hr : (0 : ℝ) < r).ne'
-  have lz : (l : ℝ) ≠ 0 := (Nat.cast_pos.mpr hl : (0 : ℝ) < l).ne'
-  apply (div_eq_div_iff (mul_ne_zero rz lz) rz).2
-  ring
 
 private theorem fixedCell_printed_t_add_positive {d n m : ℕ}
     {F : Set (Fin d → ℝ)} {E : Set (UnitAddTorus (Fin d))}
@@ -235,7 +195,7 @@ theorem fixedCell_printed_ray_bracketing_t {d r n a b : ℕ}
     (hPos : ∀ l > 0, ∀ u ∈ fixedCellLaurentGrade F l,
       0 < sInf (fixedCellMonicSupValues F E l u))
     (hUpper : ∀ l > 0, ∀ u ∈ fixedCellLaurentGrade F l, fixedCellPrintedT F E l u ≤ 0)
-    (hr : 0 < r) (ha : 0 < a) (_hb : 0 < b) (hn : 0 < n) (g k : LaurentModes d)
+    (hr : 0 < r) (ha : 0 < a) (hn : 0 < n) (g k : LaurentModes d)
     (h0 : fixedCellRaySlope r g ∈ F) (hx : k ∈ fixedCellLaurentGrade F n)
     (hla : r * a < n) (hlb : n < r * b)
     (hm : k - a • g ∈ fixedCellLaurentGrade F (n - r * a))

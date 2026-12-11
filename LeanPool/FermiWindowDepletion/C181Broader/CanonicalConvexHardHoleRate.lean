@@ -5,11 +5,10 @@ Authors: AbPh contributors
 -/
 module
 public import LeanPool.FermiWindowDepletion.C181Broader.ArbitraryConvexFermiHole
-import all LeanPool.FermiWindowDepletion.C181Broader.Eq10OriginalCompactCount
+import LeanPool.FermiWindowDepletion.C181Broader.CompactAngularHardAction
+import LeanPool.FermiWindowDepletion.C181Broader.Eq10OriginalCompactCount
 import all LeanPool.FermiWindowDepletion.C181Broader.TrueAngularTranslation
 import all LeanPool.FermiWindowDepletion.C181Broader.ArbitraryConvexFermiHole
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 
 /-! # Canonical Convex Hard Hole Rate -/
 
@@ -25,38 +24,8 @@ theorem actual_compact_hard_series {d : ℕ} (hd : 0 < d)
     (A F : Set (PhysicalSpace d)) (hA : IsCompact A) (hF : IsCompact F)
     {R : ℝ} (hR : 1 ≤ R) :
     0 < eq10AngularSeries F (R • A) 0 ∧ IsEq10SpatialAction (eq10PlaneInside F (R • A)) 0
-      (-Real.log (eq10AngularSeries F (R • A) 0)) := by
-  classical
-  obtain ⟨MA, hMA⟩ := hA.isBounded.subset_closedBall (0 : PhysicalSpace d)
-  obtain ⟨MF, hMF⟩ := hF.isBounded.subset_closedBall (0 : PhysicalSpace d)
-  have pi₂ : 0 < 2 * Real.pi := by positivity
-  let Amax := max 1 MA
-  let M := max 1 (MF / (2 * Real.pi))
-  have Apos : 0 < Amax := zero_lt_one.trans_le (le_max_left _ _)
-  have Abound (x : PhysicalSpace d) (hx : x ∈ A) : ‖x‖ ≤ Amax := by
-    have h : ‖x‖ ≤ MA := by simpa only [Metric.mem_closedBall, dist_eq_norm, sub_zero] using hMA hx
-    exact h.trans (le_max_right _ _)
-  have Fbound (p : PhysicalSpace d) (hp : p ∈ eq10CycleBand F) : ‖p‖ ≤ M := by
-    have h : ‖(2 * Real.pi) • p‖ ≤ MF := by
-      simpa only [Metric.mem_closedBall, dist_eq_norm, sub_zero] using hMF hp
-    rw [norm_smul, Real.norm_of_nonneg pi₂.le] at h
-    exact ((le_div_iff₀ pi₂).2 (by linarith only [h])).trans (le_max_right _ _)
-  have fF : volume (eq10CycleBand F) ≠ ⊤ := by
-    have he : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-      ext p
-      change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-      rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero pi₂.ne'), inv_inv]
-    rw [he]
-    exact (hF.smul ((2 * Real.pi)⁻¹ : ℝ)).measure_lt_top.ne
-  let : IsFiniteMeasure (volume.restrict (eq10CycleBand F)) := isFiniteMeasure_restrict.mpr fF
-  let : IsFiniteMeasure (volume.restrict (R • A)) := isFiniteMeasure_restrict.mpr (hA.smul
-    R).measure_lt_top.ne
-  have hz : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
-  have pos := ((eq10Angular_series_saturation hd (le_max_left 1 _) Apos.le hR hF.measurableSet
-    (hA.smul R).measurableSet Fbound Abound).1 0 hz).1
-  have ac := UnitaryWindow.true_action hd (le_max_left 1 _) Apos.le hR hF.measurableSet
-    (hA.smul R).measurableSet Fbound Abound 0 hz
-  exact ⟨pos, to_original_action _ 0 _ ((eq10Original_action_iff _ _ _ _).2 ac)⟩
+      (-Real.log (eq10AngularSeries F (R • A) 0)) :=
+  compact_angular_hard_action hd A F hA hF hR
 
 /-- Convergence of the normalized hard-hole logarithm to the canonical rate. -/
 @[expose] def IsCanonicalHardHoleRate {d : ℕ} (A F : Set (PhysicalSpace d)) (J : ℝ) : Prop :=

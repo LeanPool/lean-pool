@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Cor3NegativeWeightedEnergy
 import all LeanPool.FermiWindowDepletion.C181Broader.Cor3NegativeWeightedEnergy
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedGradedLog
@@ -11,7 +12,7 @@ public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellGramGrade
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellGramGrade
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq10FiniteActionProduct
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq10BandMaps
-import all LeanPool.FermiWindowDepletion.C181Broader.Eq10SpatialDeterminant
+import LeanPool.FermiWindowDepletion.C181Broader.Eq10ApertureHilbertBasis
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -24,10 +25,7 @@ open MeasureTheory Filter Set ContinuousLinearMap
 open scoped ENNReal InnerProductSpace ComplexConjugate Topology
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the fixed-cell torus Gram calculation. -/
-local instance cor3TorusGramHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance cor3TorusGramProbability : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+open scoped C181Broader.UnitCircleHaar
 
 private theorem finite_negative_gram {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     [CompleteSpace X] [FiniteDimensional ℂ X] [NormedAddCommGroup Y]
@@ -79,7 +77,7 @@ private theorem finite_negative_gram {X Y : Type} [NormedAddCommGroup X] [InnerP
     simpa only [one_pow] using
       (sq_lt_sq₀ (norm_nonneg G) (zero_le_one : 0 ≤ (1 : ℝ))).mpr hGap
   have leq (i : Fin r) : ell i = ‖G (B i)‖ ^ 2 :=
-    (eq10_aperture_energy G B ell eig i).symm
+    (PhysicalKernelDeterminant.eq10_aperture_energy G B ell eig i).symm
   have hn (i : Fin r) : 0 ≤ ell i := by rw [leq]; exact sq_nonneg _
   have hfloor (i : Fin r) : δ ≤ 1-ell i := by
     have hG := G.le_opNorm (B i)

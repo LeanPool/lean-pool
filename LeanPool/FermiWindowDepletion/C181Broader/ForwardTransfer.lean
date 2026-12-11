@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.ForwardSincSpectrum
 public import LeanPool.FermiWindowDepletion.C181Broader.ReverseCellAverage
 public import LeanPool.FermiWindowDepletion.C182LargeR.Floor
@@ -23,8 +24,7 @@ open scoped ENNReal FourierTransform
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the forward transfer. -/
-local instance forwardTransferHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- Finite source in the actual normalized torus basis. -/
 @[expose] def forwardTorusSource {d : ℕ} (K : Finset (Fin d → ℤ))

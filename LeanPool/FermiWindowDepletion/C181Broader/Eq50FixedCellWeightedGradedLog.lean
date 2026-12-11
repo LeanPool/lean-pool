@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedMonicLog
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLaurentProduct
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedMonic
@@ -22,8 +23,7 @@ open scoped ENNReal InnerProductSpace ComplexConjugate Pointwise
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the two-level weighted grade. -/
-local instance eq50WeightedGradeHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- The original polynomial evaluated in exactly the two-level Haar measure. -/
 @[expose] def eq50FixedCellWeightedEnergy {d : ℕ} (I : Set (UnitAddTorus (Fin d)))

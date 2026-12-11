@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+public import LeanPool.FermiWindowDepletion.C181Broader.UnitCircleHaar
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq10FiniteActionProduct
 public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellMonicLogNorm
 import all LeanPool.FermiWindowDepletion.C181Broader.ReverseCellAverage
@@ -27,8 +28,7 @@ open scoped ENNReal Pointwise
 
 namespace C181Broader
 
-/-- Normalized Haar measure on the unit circle for the fixed-cell Gram grade. -/
-local instance gramGradeHaar : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+open scoped C181Broader.UnitCircleHaar
 
 /-- The exact closed exterior adding the angular boundary does not change
 the restricted Haar measure used by the physical finite Gram matrix. -/

@@ -6,7 +6,7 @@ Authors: AbPh contributors
 module
 public import LeanPool.FermiWindowDepletion.C181Broader.Cor3NegativeDirectionalRoof
 public import LeanPool.FermiWindowDepletion.C181Broader.Eq21ActualClosedRoofGeometry
-import all LeanPool.FermiWindowDepletion.C181Broader.Eq50FixedCellWeightedExactLatticeDCT
+import LeanPool.FermiWindowDepletion.C181Broader.FixedCellLatticeGeometry
 import Mathlib.Topology.Algebra.Group.Pointwise
 
 /-! # The same-degree mixed-field inclusion for the actual C181 negative roofs -/
@@ -32,10 +32,8 @@ theorem cor3_interior_grade_rounding {d : ℕ} {F : Set (Fin d → ℝ)}
     ∃ k : ℕ → LaurentModes d,
       (∀ᶠ n : ℕ in atTop, k n ∈ fixedCellLaurentGrade F n) ∧
       Tendsto (fun n ↦ fun i ↦ ((k n) i : ℝ) / (n : ℝ)) atTop (𝓝 x) := by
-  refine ⟨(fun n i ↦ ⌊(n : ℝ) * x i⌋), ?_, eq50_dct_floor_slope_tendsto x⟩
-  filter_upwards [eventually_gt_atTop (0 : ℕ),
-    (eq50_dct_floor_slope_tendsto x).eventually (isOpen_interior.mem_nhds hx)] with n hn h
-  exact (eq50_fixed_cell_weighted_ray_slope_mem_iff hn _).mp (interior_subset h)
+  exact ⟨fun n ↦ fixedCellFloorMode n x, fixedCell_floor_eventually_mem_grade hx,
+    fixedCell_floor_slope_tendsto x⟩
 
 /-- Actual directional roofs obey the same-degree mixed-field addition law.
 The output is evaluated on the Minkowski sum and the two fields physically
