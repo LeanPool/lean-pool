@@ -15,6 +15,6 @@ namespace Hilbert16.Certificate.Replay
 
 /-- The exact interval signs for witness bracket 1. -/
 public theorem bracket001 : BracketSigns 1 := by
-  check_bracket_signs 1
+  check_bracket_signs_fast 1
 
 end Hilbert16.Certificate.Replay

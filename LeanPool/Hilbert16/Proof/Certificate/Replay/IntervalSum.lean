@@ -208,4 +208,128 @@ elab (name := checkOriginSign) "check_origin_sign" : tactic => do
     goal.assign proof
   replaceMainGoal []
 
+/-! ## Shortened range reduction for certificate replay -/
+
+/-- Dropping `k` low bits drops `k` from the binary length, with truncation at zero. -/
+private theorem size_div_pow (a k : ℕ) : Nat.size (a / 2 ^ k) = Nat.size a - k := by
+  apply Nat.le_antisymm
+  · apply Nat.size_le.mpr
+    apply (Nat.div_lt_iff_lt_mul (Nat.two_pow_pos k)).mpr
+    rw [← Nat.pow_add]
+    have length_le : Nat.size a ≤ Nat.size a - k + k :=
+      Nat.sub_le_iff_le_add.mp (Nat.le_refl _)
+    exact (Nat.lt_size_self a).trans_le (Nat.pow_le_pow_right Nat.zero_lt_two length_le)
+  · apply Nat.sub_le_iff_le_add.mpr
+    apply Nat.size_le.mpr
+    rw [Nat.pow_add]
+    exact (Nat.div_lt_iff_lt_mul (Nat.two_pow_pos k)).mp (Nat.lt_size_self _)
+
+/-- The low bits do not contribute to the number of directed squarings. -/
+def replayReductionSteps (a : ℕ) : ℕ := Nat.size (a / 2 ^ (bits - 20))
+
+/-- Shift away the unused low bits before counting the remaining bits. -/
+theorem reductionSteps_eq_replay (a : ℕ) : reductionSteps a = replayReductionSteps a :=
+  (size_div_pow a (bits - 20)).symm
+
+/-- The same directed squaring algorithm with the shortened bit-length calculation. -/
+def replayExpAt (x : ℤ) : ScaledInterval :=
+  if x = 0 then (scale, scale)
+  else if x ≤ -(bits : ℤ) * scale then (0, 1)
+  else
+    let a := x.natAbs
+    let steps := replayReductionSteps a
+    let X := reducedTaylorInterval a (scale * (2 : ℤ) ^ steps)
+    let Y := if x < 0 then reciprocal X else X
+    squareIterate steps Y
+
+/-- Shortened range reduction preserves the exact point interval. -/
+theorem expAt_eq_replay (x : ℤ) : expAt x = replayExpAt x := by
+  delta expAt replayExpAt reductionDenominator
+  simp only [reductionSteps_eq_replay]
+
+/-- Evaluate the two endpoints using the equivalent fast point computation. -/
+def replayExpInterval (X : ScaledInterval) : ScaledInterval :=
+  if X.1 = X.2 then replayExpAt X.1
+  else ((replayExpAt X.1).1, (replayExpAt X.2).2)
+
+/-- Shortened range reduction preserves both exponential interval endpoints. -/
+theorem expInterval_eq_replay (X : ScaledInterval) : expInterval X = replayExpInterval X := by
+  delta expInterval replayExpInterval
+  simp only [expAt_eq_replay]
+
+/-- Evaluate one summand using the equivalent fast interval computation. -/
+def replaySummand (A E C B : ScaledInterval) (derivative : Bool) : ScaledInterval :=
+  let t := mul B E
+  let v := mul C (replayExpInterval (neg t))
+  if derivative then mul v (sub A t) else v
+
+/-- Shortened range reduction preserves the exact rounded summand. -/
+theorem summand_eq_replay (A E C B : ScaledInterval) (derivative : Bool) :
+    summand A E C B derivative = replaySummand A E C B derivative := by
+  delta summand replaySummand
+  simp only [expInterval_eq_replay]
+
+meta section
+
+private def cacheReplayEquality (input output faster equivalent : Expr) : MetaM Unit := do
+  let proof := mkAppN (mkConst ``Eq.trans [1])
+    #[mkConst ``ScaledInterval, input, faster, output, equivalent, ← mkEqRefl output]
+  let _ ← mkAuxTheorem (← mkEq input output) proof
+
+private def cachePointCheckpoints (point : ScaledInterval) (pointExpr : Expr) (derivative : Bool) :
+    MetaM Unit := do
+  let exponential := expInterval point
+  let exponentialExpr := intervalExpr exponential
+  cacheReplayEquality (mkApp (mkConst ``expInterval) pointExpr) exponentialExpr
+    (mkApp (mkConst ``replayExpInterval) pointExpr)
+    (mkApp (mkConst ``expInterval_eq_replay) pointExpr)
+  let mode := boolExpr derivative
+  let termFunction ← withLocalDeclD `i (mkApp (mkConst ``Fin) (mkNatLit 49)) fun index => do
+    let c := mkApp (mkConst ``coefficientInterval) index
+    let b := mkApp (mkConst ``exponentInterval) index
+    mkLambdaFVars #[index] (mkAppN (mkConst ``summand)
+      #[mkConst ``aInterval, exponentialExpr, c, b, mode])
+  -- `checkedList` creates the summand checkpoints in reverse index order.
+  for offset in [:49] do
+    let position := 49 - (offset + 1)
+    let entry := Fin.ofNat 49 position
+    let index ← indexExpr 49 position
+    let args := #[mkConst ``aInterval, exponentialExpr,
+      mkApp (mkConst ``coefficientInterval) index, mkApp (mkConst ``exponentInterval) index, mode]
+    let value := summand aInterval exponential
+      (coefficientInterval entry) (exponentInterval entry) derivative
+    cacheReplayEquality (mkApp termFunction index) (intervalExpr value)
+      (mkAppN (mkConst ``replaySummand) args) (mkAppN (mkConst ``summand_eq_replay) args)
+  -- Keep the original folded value checkpoint after this point's summands.
+  let _ ← checkedPoint point pointExpr derivative
+
+private def cacheSignCheckpoints (point : ScaledInterval) (pointExpr : Expr) (derivative : Bool) :
+    MetaM Unit := do
+  cachePointCheckpoints point pointExpr derivative
+  cachePointCheckpoints (neg point) (mkApp (mkConst ``neg) pointExpr) derivative
+  let _ ← checkedSign point pointExpr derivative
+
+end
+
+/-- Use the equivalent fast evaluator for the arithmetic checkpoints of a bracket. -/
+elab "check_bracket_signs_fast " index:num : tactic => do
+  let number := index.getNat
+  if number ≥ 183 then
+    throwError "bracket index out of range"
+  let bracket := Fin.ofNat 183 number
+  let bracketExpr ← indexExpr 183 number
+  let lower := leftInterval bracket
+  let upper := rightInterval bracket
+  let lowerExpr := mkApp (mkConst ``leftInterval) bracketExpr
+  let upperExpr := mkApp (mkConst ``rightInterval) bracketExpr
+  let hullExpr := mkAppN (mkConst ``Prod.mk [0, 0]) #[
+    mkConst ``Int, mkConst ``Int, mkProj ``Prod 0 lowerExpr, mkProj ``Prod 1 upperExpr]
+  let goal ← getMainGoal
+  goal.withContext do
+    cacheSignCheckpoints lower lowerExpr false
+    cacheSignCheckpoints upper upperExpr false
+    cacheSignCheckpoints (lower.1, upper.2) hullExpr true
+  -- The original tactic assembles the proof using the cached checkpoint equalities.
+  evalTactic (← `(tactic| check_bracket_signs $index))
+
 end Hilbert16.Certificate.Replay
