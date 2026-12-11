@@ -1,14 +1,14 @@
 slug: c173
 entry_module: LeanPool.C173
-title: Complete-law identification of a quartic thermal network
+title: Identification and fixed-window weak-nonlinearity limits of a thermal network
 authors:
 - Mark Gladden
 source:
   title: Exact identification and weak-nonlinearity limits of a thermal network coordinate
-  url: https://github.com/VanGogh7777/c173-lean/tree/bea8a3daae28c0f1068848636218dcfa651613de
+  url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000014&version=1
   github_repo: VanGogh7777/c173-lean
-  commit: bea8a3daae28c0f1068848636218dcfa651613de
-  paper: https://github.com/VanGogh7777/c173-lean/blob/bea8a3daae28c0f1068848636218dcfa651613de/paper/c173_manuscript.pdf
+  commit: 0eb0d1b032c268469ee2b158e955b81d10a0b2ac
+  paper: https://github.com/VanGogh7777/c173-lean/blob/0eb0d1b032c268469ee2b158e955b81d10a0b2ac/higher-theorems/paper/C173_POSTCRITIC_FINAL_20261106.pdf
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -19,20 +19,84 @@ tags:
 msc:
 - 60H10
 - 62M05
-summary: >-
-  Identification in the finite stationary Gibbs-started quartic diffusion model with independent
-  initial noise, positive quartic strengths and temperatures, and symmetric quadratic matrices.
-  Equality of the calibrated unweighted scalar laws on a nonnegative interval of positive length
-  is equivalent to equality of dimension and temperature and one common relabeling of strengths,
-  matrix and field.
+summary: Complete-law identification for the stated stationary quartic diffusion realizations, plus the
+  regular-graph finite normalized jet and Hellinger rate, the Rook–Shrikhande path and initial fourth
+  coefficients, and the positive fixed-window all-competitors profile limit. For the stationary scalar
+  Gibbs marginals, the formalization gives a fourth-order Hermite expansion of the density difference
+  relative to the common harmonic law and the exact leading unhalved squared Hellinger limit.
+  The Gibbs-started physical path families and independent harmonic initialization are model inputs; unconditional construction of
+  those families and duration-uniform nonlinear bounds are outside these claims.
 branch: probability
 main_declarations:
 - C173.complete_law_identification
+- C173.Hierarchy.native_regular_hierarchy_theorem4_joint
+- C173.RookPath.actual_rook_shrikhande_theorem5
+- C173.StaticEq30.actual_static_density_eq30
+- C173.StaticEq30.actual_static_hellinger_profile_limit
+- C173.StaticEq30.actual_static_unit_profile
+- C173.StaticEq30.actual_static_unit_hellinger_eq30
+- C173.Call47.nativeProfile_actual_theorem6
 main_results:
 - declaration: C173.complete_law_identification
-  informal: >-
-    For the two stated Gibbs-started stationary realizations with independent initial states and
-    driving noise, positive strengths and temperatures and symmetric matrices, the unweighted
-    readouts have equal finite-dimensional laws on [a,b] with 0 ≤ a < b exactly when dimension
-    and temperature agree and one common permutation identifies all model coefficients.
-  source_ref: C173 post-critic final, Section 3, Theorem 1, model Eqs. (1)–(3).
+  informal: For the two stated Gibbs-started stationary realizations with independent initial states and
+    driving noise, positive strengths and temperatures and symmetric matrices, the unweighted readouts
+    have equal finite-dimensional laws on [a,b] with 0 ≤ a < b exactly when dimension and temperature
+    agree and one common permutation identifies all model coefficients.
+  source_ref: 'C173 post-critic final, Section 3, Theorem 1, model Eqs. (1)–(3). Original public Theorem
+    1 formalization: https://github.com/VanGogh7777/c173-lean/tree/bea8a3daae28c0f1068848636218dcfa651613de.'
+- declaration: C173.Hierarchy.native_regular_hierarchy_theorem4_joint
+  informal: For arbitrary nonempty finite regular graphs of equal size and degree, homomorphism agreement
+    through treewidth w ≥ 2 gives one common observed harmonic law and normalized finite jet through w+1,
+    actual-density L² errors of order g^(w+2), and an unhalved squared Hellinger upper bound C g^(2w+4).
+    Trap and temperature are positive, spring is nonnegative and the fixed observation window is positive.
+    The supplied physical harmonic realizations have independent initial state and noise; the small-coupling
+    physical realizations are universally quantified.
+  source_ref: C173 post-critic final, Section 5.2, Theorem 4; normalized observed finite jet and unhalved
+    squared Hellinger convention.
+- declaration: C173.RookPath.actual_rook_shrikhande_theorem5
+  informal: For positive trap, spring, temperature and fixed observation window, on the actual common
+    Rook–Shrikhande harmonic observed law, the L² conditional expectation of the full centered fourth path
+    coefficient given the initial readout is the scaled static Hermite coefficient. Its norm is a lower bound
+    on the full path coefficient's norm. The actual unhalved squared Hellinger integral for the path laws
+    divided by g^8 tends to one quarter of the squared norm of the full path coefficient, a positive limit.
+    Physical harmonic and positive-coupling path families are
+    supplied; harmonic initial states and noise are independent.
+  source_ref: C173 post-critic final, Section 5.3, Theorem 5 and Eq. (30); date-zero projection and fixed-window
+    path coefficient.
+- declaration: C173.StaticEq30.actual_static_density_eq30
+  informal: For positive trap and temperature, nonnegative spring, supplied harmonic Rook and Shrikhande
+    realizations with independent initial state and noise, and a positive observation window, the actual
+    stationary RN-density contrast equals epsilon^4 times the Hermite profile plus an L² remainder bounded
+    by C epsilon^5 for small positive coupling, where epsilon=u*T/alpha^2.
+  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
+    The Hellinger convention is the unhalved squared square-root integral.
+- declaration: C173.StaticEq30.actual_static_hellinger_profile_limit
+  informal: For positive trap, spring and temperature and the stated supplied independent harmonic realizations
+    and positive window, actual stationary unhalved squared Hellinger divided by u^8 tends to (T/alpha^2)^8*(2*w2^2+24*w4^2)/4,
+    with w2,w4 the two exact Hermite weights at kappa/alpha.
+  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
+    The Hellinger convention is the unhalved squared square-root integral.
+- declaration: C173.StaticEq30.actual_static_unit_profile
+  informal: For every real physical readout y, the unit-parameter centered fourth density profile is 8/307546875
+    times H2(y/4) plus 1/205031250 times H4(y/4). This is the unconditional density-profile identity,
+    not a Hellinger limit.
+  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
+    The Hellinger convention is the unhalved squared square-root integral.
+- declaration: C173.StaticEq30.actual_static_unit_hellinger_eq30
+  informal: For the stated supplied unit-parameter harmonic Rook and Shrikhande realizations with independent
+    initial state and noise and a positive window, actual stationary unhalved squared Hellinger divided
+    by u^8 tends to 91/189170160644531250.
+  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
+    The Hellinger convention is the unhalved squared square-root integral.
+- declaration: C173.Call47.nativeProfile_actual_theorem6
+  informal: For positive trap, spring, temperature and any positive fixed window, the theorem constructs
+    its master rectangle and a positive radius internally. For every sufficiently small fixed physical
+    search box, the scaled unhalved squared Hellinger infimum over all parameter triples in that box tends
+    to the square of an attained strictly positive three-column Hilbert residual minimum, with an eventual
+    positive lower bound. Supplied physical Gibbs path families cover the baseline, neighboring harmonic
+    competitors and all nonnegative quartic competitor parameters; harmonic initialization is independent.
+    Root-density columns carry the half-column normalization. Attainment is for the linear residual, not
+    the nonlinear infimum. No duration-uniform conclusion or diffusion-family existence is asserted.
+  source_ref: C173 post-critic final, Section 6.2 and Appendix F, Theorem 6; fixed-window profile limit
+    in root-density coordinates. The printed quarter factor follows the half-column conversion documented
+    in the dated coverage note, not a separately exported whole-K identity.
