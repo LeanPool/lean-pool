@@ -29,6 +29,8 @@ source:
   url: https://stacks.math.columbia.edu
   github_repo: mycaule/lean-pool
   commit: b3b0193d76e054318747eff01ad9c1f4c0b509a8
+  upstream_notice: |-
+    Adapted modules retain copyright (c) 2026 GrothendieckArchivesProofs contributors.
 license: Apache-2.0
 status: verified
 provenance: mix

@@ -40,16 +40,31 @@ sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
   relationship: formalizes
+- title: Planat, Picard groups of configurations on the projective line
+  id: https://arxiv.org/html/2612.15142v1#S2
+  relationship: formalizes
+  note: Lemma 4 proves the discriminant result over a field. The Lean proof works over domains.
+- title: Alderliefste, additive envelopes of unimodular vectors
+  id: https://hexagonmath.org/2612.00481v1
+  relationship: formalizes
+  note: Remark 1.3 and Corollary 6.6 give the basis relations and the field case.
+- title: Alderliefste, integral and finite cyclic cases of the envelope
+  id: https://hexagonmath.org/2612.00009v2
+  relationship: formalizes
+  note: Theorem 7.1 gives the integer and finite cyclic cases.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
   relationship: adapts
   note: 'Source revision recorded on import: b3b0193d76e054318747eff01ad9c1f4c0b509a8.'
-- name: Commutator-IO/GrothendieckArchivesProofs
-  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs
+- name: GrothendieckArchivesProofs Vandermonde proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/839e4fdd4c434435cf76ec2f33bd0152ccd05796/Literature/AlgebraicGeometry/Planat2612Vandermonde.lean
   relationship: adapts
-  note: The generic Vandermonde and discriminant results and the presentation of R² by its
-    unimodular vectors were first written there and generalised here.
+  note: Source of the Vandermonde and discriminant adaptation.
+- name: GrothendieckArchivesProofs unimodular envelope proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/00a05570e63b1257ee1dd3b4536be3c8c6d22f19/Literature/Combinatorics/Alderliefste2612_00481Envelope.lean
+  relationship: adapts
+  note: Source of the unimodular presentation adaptation.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

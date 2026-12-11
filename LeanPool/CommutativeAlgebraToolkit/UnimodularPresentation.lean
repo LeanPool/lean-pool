@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 Michel Hua, GrothendieckArchivesProofs contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: Michel Hua, GrothendieckArchivesProofs contributors
 -/
 module
 
@@ -20,6 +20,8 @@ import Mathlib.Tactic.FinCases
 
 /-!
 # `R²` presented by its unimodular vectors
+
+Adapted and generalized from GrothendieckArchivesProofs.
 
 Let `R` be a commutative ring. A vector `x ∈ R²` is unimodular when its coordinates are coprime,
 that is when `x` is the first vector of a basis of `R²`. Consider the free abelian group on the

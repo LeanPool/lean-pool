@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 Michel Hua, GrothendieckArchivesProofs contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: Michel Hua, GrothendieckArchivesProofs contributors
 -/
 module
 
@@ -17,6 +17,8 @@ import Mathlib.Tactic.IntervalCases
 
 /-!
 # The generic Vandermonde product and the generic discriminant
+
+Adapted and generalized from GrothendieckArchivesProofs.
 
 Let `Dₘ = ∏_{i < j} (Xᵢ − Xⱼ)` in `R[X₀, …, X_{m−1}]`. A permutation multiplies `Dₘ` by its sign,
 so `Dₘ²`, the generic discriminant, is symmetric, and so is `Dₘ` itself when `2 = 0` in `R`.
