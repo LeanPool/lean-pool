@@ -83,7 +83,7 @@ theorem nativeProfile_four_bridge_observed_block {ι Ω D : Type}
 /-- A probe-weighted observation product is the same integral on the
 observed law as on the underlying sample space, preserving repeated labels. -/
 theorem nativeProfile_four_bridge_observed_occurrence_integral {ι Ω D : Type}
-    [Fintype ι] [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    [Fintype ι] [MeasurableSpace Ω] {P : Measure Ω}
     {K : Matrix ι ι ℝ} {T α : ℝ} (R : GibbsQuarticPath P K 0 0 T)
     {H : ℝ≥0} (hH : 0 < H) (a b c : Fin 4 → Horizon (H : ℝ))
     (d : D → Horizon (H : ℝ)) (w : List D) :
