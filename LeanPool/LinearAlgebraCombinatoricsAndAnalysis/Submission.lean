@@ -81,6 +81,8 @@ public theorem problem_exists_not_tendsto_fugledeKadisonDet.{u_1, u_3} :
       (∀ i, MeasurableSet (s i)) → (∀ i, 0 < μ.real (s i)) →
         Filter.Tendsto (fun i => μ.real (s i)) l (nhds 0) →
           ∃ a : ι → α → ℝ, (∀ i, ∃ δ > 0, ∀ x, δ ≤ a i x ∧ a i x ≤ 1) ∧
+            (∀ i, MeasureTheory.MemLp (a i) ⊤ μ) ∧
+            (∀ i, MeasureTheory.Integrable (fun x => a i x - 1) μ) ∧
             Filter.Tendsto (fun i => ∫ x, ‖a i x - 1‖ ∂μ) l (nhds 0) ∧
             (∀ i, MeasureTheory.fugledeKadisonDet μ (a i) = Real.exp (-1)) ∧
             ¬Filter.Tendsto (fun i => MeasureTheory.fugledeKadisonDet μ (a i)) l

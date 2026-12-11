@@ -16,9 +16,9 @@ summary: A collection of general results centred on linear algebra. For linear m
   non-measurable map, that C¹ self-maps of a finite-dimensional real space send meagre sets to
   meagre sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. In the commutative case
   L^∞(μ) with trace ∫ · dμ, it treats the Fuglede–Kadison determinant Δ(f) = exp ∫ log ‖f‖ dμ,
-  namely multiplicativity, upper semicontinuity for the L¹ (trace) norm at functions bounded
-  away from 0, the same on 1 + L¹(μ) for any measure, and an example showing that Δ is not continuous for
-  that norm. Supporting files restate,
+  on almost-everywhere nonzero functions with integrable log-norm. It proves multiplicativity,
+  upper semicontinuity for the L¹ (trace) norm at functions bounded away from 0, the corresponding
+  result on 1 + L¹(μ), and discontinuity for that norm on invertible L^∞ elements. Supporting files restate,
   in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet for minors
   (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead lemma (Tau Ceti), the
   finite q-binomial theorem (in the pool) and the class-two power formula (Tau Ceti); they are
@@ -78,19 +78,21 @@ main_results:
     almost everywhere and with log ‖a‖, log ‖b‖ integrable, the determinant
     Δ(f) = exp ∫ log ‖f‖ dμ satisfies Δ(ab) = Δ(a) Δ(b).
   source_ref: B. Fuglede and R. V. Kadison, "Determinant theory in finite factors", Ann. of
-    Math. (2) 55 (1952), 520–530, the multiplicativity of the determinant, in the commutative
+    Math. (2) 55 (1952), 520–530, §2, Theorem 1, the multiplicativity of the determinant, in the commutative
     case L^∞(μ) with trace ∫ · dμ.
 - declaration: MeasureTheory.eventually_fugledeKadisonDet_lt
   informal: If ‖f‖ ≥ δ > 0 almost everywhere, log ‖f‖ and every log ‖gᵢ‖ are integrable, every gᵢ
-    is nonzero almost everywhere and ∫ ‖gᵢ − f‖ dμ → 0 along a filter, then for every ε > 0
-    eventually Δ(gᵢ) < Δ(f) + ε (upper semicontinuity of Δ for the L¹ norm).
-  source_ref: B. Fuglede and R. V. Kadison, "Determinant theory in finite factors", Ann. of
-    Math. (2) 55 (1952), 520–530, upper semicontinuity of the determinant, commutative case.
+    is nonzero almost everywhere, and every difference gᵢ − f is integrable with
+    ∫ ‖gᵢ − f‖ dμ → 0 along a filter, then for every ε > 0 eventually Δ(gᵢ) < Δ(f) + ε.
+  source_ref: The commutative trace-norm estimate follows from concavity of the real logarithm.
 - declaration: MeasureTheory.exists_not_tendsto_fugledeKadisonDet
   informal: If measurable sets sᵢ have positive measure tending to 0 along a nontrivial filter,
-    there are real functions aᵢ with δᵢ ≤ aᵢ ≤ 1 for some δᵢ > 0, ∫ |aᵢ − 1| dμ → 0 and
-    Δ(aᵢ) = e⁻¹ for every i, so Δ(aᵢ) does not tend to Δ(1) = 1. On [0, 1] with Lebesgue measure
-    this is MeasureTheory.exists_not_tendsto_fugledeKadisonDet_Icc.
+    there are real L^∞ functions aᵢ with δᵢ ≤ aᵢ ≤ 1 for some δᵢ > 0 and aᵢ − 1 integrable.
+    Then ∫ |aᵢ − 1| dμ → 0 and Δ(aᵢ) = e⁻¹ for every i, so Δ(aᵢ) does not tend to Δ(1) = 1.
+    On [0, 1] with Lebesgue measure this is MeasureTheory.exists_not_tendsto_fugledeKadisonDet_Icc.
+  source_ref: B. Küter, "Discontinuity of the Fuglede-Kadison determinant on a group von Neumann algebra", Proposition 2
+    (https://dml.cz/handle/10338.dmlcz/144127), uses an analogous shrinking-set construction
+    on the circle in the strong operator topology.
 - declaration: MeasureTheory.fugledeKadisonDet_le_mul_exp
   informal: If ‖f‖ ≥ δ > 0 almost everywhere, g is nonzero almost everywhere and log ‖f‖,
     log ‖g‖, g − f are integrable, then Δ(g) ≤ Δ(f) exp(δ⁻¹ ∫ ‖g − f‖ dμ).
@@ -105,8 +107,9 @@ main_results:
     everywhere, then Δ((1 + x)(1 + y)) = Δ(1 + x) Δ(1 + y); this covers the semifinite algebra
     L^∞[0, ∞[.
 - declaration: MeasureTheory.eventually_fugledeKadisonDet_one_add_lt
-  informal: For any measure, on 1 + L¹(μ), Δ(1 + x) is upper semicontinuous in x for the L¹
-    norm at points where ‖1 + x‖ is bounded away from 0.
+  informal: For any measure, Δ(1 + x) is upper semicontinuous for the L¹ norm on the domain
+    of integrable x with ‖1 + x‖ bounded away from 0 almost everywhere. Each approximant
+    lies in this domain, with its own positive lower bound.
 tags:
 - singular-values
 - ky-fan-inequality

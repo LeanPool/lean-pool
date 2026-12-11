@@ -19,9 +19,10 @@ Fuglede and Kadison defined, for a finite von Neumann algebra with normalised tr
 determinant `Δ(A) = exp τ(log |A|)`. This file treats the commutative case: the algebra
 `L^∞(μ)` of a measure space, acting by multiplication, with the trace `τ(f) = ∫ f ∂μ`. There
 `Δ_μ(f) = exp ∫ log ‖f‖ ∂μ` (`MeasureTheory.fugledeKadisonDet`), for functions with values in
-any normed division ring, for instance `ℝ` or `ℂ`. When `μ` is a probability measure the trace is
-normalised; when `μ` is only semifinite, such as Lebesgue measure on `[0, ∞[`, the determinant is
-used on `1 + L¹`.
+any normed division ring, for instance `ℝ` or `ℂ`. The determinant interpretation uses functions
+that are almost everywhere nonzero and have integrable log-norm. When `μ` is a probability measure
+the trace is normalised. For a semifinite trace, such as Lebesgue measure on `[0, ∞[`, the file
+treats the log-norm on `1 + L¹` for functions bounded away from zero.
 
 ## Main definitions
 
@@ -52,8 +53,12 @@ used on `1 + L¹`.
 ## References
 
 * B. Fuglede and R. V. Kadison, *Determinant theory in finite factors*, Ann. of Math. (2) 55
-  (1952), 520–530, doi:10.2307/1969645. This file is the commutative case of their determinant,
-  its multiplicativity and its upper semicontinuity; the counterexample is elementary.
+  (1952), 520–530, doi:10.2307/1969645, §2, Theorem 1, for the determinant and its
+  multiplicativity. The trace-norm estimate here follows from concavity of `log`.
+* B. Küter, *Discontinuity of the Fuglede-Kadison determinant on a group von Neumann algebra*,
+  Proposition 2,
+  https://dml.cz/handle/10338.dmlcz/144127, for the analogous shrinking-set example on the circle
+  in the strong operator topology.
 -/
 
 @[expose] public section
@@ -82,7 +87,9 @@ variable {α 𝕜 ι : Type*} [MeasurableSpace α] [NormedDivisionRing 𝕜] {μ
 /-- The **Fuglede–Kadison determinant** of the commutative von Neumann algebra `L^∞(μ)` with the
 trace `τ(f) = ∫ f ∂μ`: `Δ_μ(f) = exp τ(log ‖f‖) = exp ∫ log ‖f‖ ∂μ`. This is the commutative case
 of the determinant of B. Fuglede and R. V. Kadison, *Determinant theory in finite factors*,
-Ann. of Math. (2) 55 (1952), 520–530. -/
+Ann. of Math. (2) 55 (1952), 520–530, on almost-everywhere nonzero functions with integrable
+log-norm. The Lean formula takes all functions as input using the real logarithm and Bochner
+integral. -/
 noncomputable def fugledeKadisonDet (μ : Measure α) (f : α → 𝕜) : ℝ :=
   Real.exp (∫ x, Real.log ‖f x‖ ∂μ)
 
@@ -276,6 +283,7 @@ theorem exists_not_tendsto_fugledeKadisonDet {l : Filter ι}
     [l.NeBot] {s : ι → Set α} (hs : ∀ i, MeasurableSet (s i)) (hpos : ∀ i, 0 < μ.real (s i))
     (hlim : Tendsto (fun i => μ.real (s i)) l (𝓝 0)) :
     ∃ a : ι → α → ℝ, (∀ i, ∃ δ > 0, ∀ x, δ ≤ a i x ∧ a i x ≤ 1) ∧
+      (∀ i, MemLp (a i) ⊤ μ) ∧ (∀ i, Integrable (fun x => a i x - 1) μ) ∧
       Tendsto (fun i => ∫ x, ‖a i x - 1‖ ∂μ) l (𝓝 0) ∧
       (∀ i, fugledeKadisonDet μ (a i) = Real.exp (-1)) ∧
       ¬Tendsto (fun i => fugledeKadisonDet μ (a i)) l (𝓝 (fugledeKadisonDet μ (1 : α → ℝ))) := by
@@ -284,10 +292,24 @@ theorem exists_not_tendsto_fugledeKadisonDet {l : Filter ι}
   have hdet : ∀ i, fugledeKadisonDet μ (1 + (s i).indicator fun _ => Real.exp (-c i) - 1) =
       Real.exp (-1) := fun i => by
     rw [fugledeKadisonDet_one_add_indicator (hs i), inv_mul_cancel₀ (hpos i).ne']
-  refine ⟨fun i => 1 + (s i).indicator fun _ => Real.exp (-c i) - 1, fun i => ?_, ?_, hdet, ?_⟩
-  · refine ⟨Real.exp (-c i), Real.exp_pos _, fun x => ?_⟩
+  let a : ι → α → ℝ := fun i => 1 + (s i).indicator (fun _ => Real.exp (-c i) - 1)
+  have hbound (i : ι) : ∃ δ > 0, ∀ x, δ ≤ a i x ∧ a i x ≤ 1 := by
+    refine ⟨Real.exp (-c i), Real.exp_pos _, fun x => ?_⟩
     have h1 : Real.exp (-c i) ≤ 1 := Real.exp_le_one_iff.2 (neg_nonpos.2 (hc i))
-    by_cases hx : x ∈ s i <;> simp [hx, h1]
+    by_cases hx : x ∈ s i <;> simp [a, hx, h1]
+  have hmem (i : ι) : MemLp (a i) ⊤ μ := by
+    have hm : Measurable (a i) := measurable_const.add (measurable_const.indicator (hs i))
+    obtain ⟨δ, hδ, hb⟩ := hbound i
+    refine memLp_top_of_bound hm.aestronglyMeasurable 1 (ae_of_all _ fun x => ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (hδ.le.trans (hb x).1)]
+    exact (hb x).2
+  have hint (i : ι) : Integrable (fun x => a i x - 1) μ := by
+    have hfinite : μ (s i) ≠ ⊤ := fun htop =>
+      (hpos i).ne' (by rw [measureReal_def, htop, ENNReal.toReal_top])
+    have hind : Integrable ((s i).indicator (fun _ => Real.exp (-c i) - 1)) μ :=
+      (integrableOn_const hfinite).integrable_indicator (hs i)
+    simpa [a, Pi.add_apply] using hind
+  refine ⟨a, hbound, hmem, hint, ?_, hdet, ?_⟩
   · refine squeeze_zero (fun i => integral_nonneg fun _ => norm_nonneg _) (fun i => ?_) hlim
     rw [integral_norm_one_add_indicator_sub_one (hs i) (hc i)]
     exact mul_le_of_le_one_right (hpos i).le (by linarith [Real.exp_pos (-c i)])
@@ -301,6 +323,8 @@ theorem exists_not_tendsto_fugledeKadisonDet {l : Filter ι}
 rest of `[0, 1]`, `‖aₙ − 1‖₁ → 0` while `Δ(aₙ) = e⁻¹ ≠ 1 = Δ(1)`. -/
 theorem exists_not_tendsto_fugledeKadisonDet_Icc :
     ∃ a : ℕ → ℝ → ℝ, (∀ n, ∃ δ > 0, ∀ x, δ ≤ a n x ∧ a n x ≤ 1) ∧
+      (∀ n, MemLp (a n) ⊤ (volume.restrict (Icc (0 : ℝ) 1))) ∧
+      (∀ n, Integrable (fun x => a n x - 1) (volume.restrict (Icc (0 : ℝ) 1))) ∧
       Tendsto (fun n => ∫ x in Icc (0 : ℝ) 1, ‖a n x - 1‖) atTop (𝓝 0) ∧
       (∀ n, fugledeKadisonDet (volume.restrict (Icc 0 1)) (a n) = Real.exp (-1)) ∧
       ¬Tendsto (fun n => fugledeKadisonDet (volume.restrict (Icc 0 1)) (a n)) atTop
