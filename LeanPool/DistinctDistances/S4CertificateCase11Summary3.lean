@@ -8,6 +8,7 @@ module
 public import LeanPool.DistinctDistances.S4CertificateCase11Data
 import LeanPool.DistinctDistances.S4CertificateSharedEntries
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 3 of certificate case 11
@@ -30,10 +31,16 @@ private noncomputable def firstSummary : PackedSummary := s4_summary% 11, firstR
 
 private noncomputable def secondSummary : PackedSummary := s4_summary% 11, secondRows
 
+private theorem firstCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 11) (caseY.get 12)
+      firstRows = firstSummary := by
+  s4_check_equality
+
 private theorem firstChecked :
     replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
       firstRows = firstSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows firstCheckedIntegerRows
 
 private noncomputable def secondLeftRows : WTree Tag :=
   s4_subtree% secondRows 1 0
@@ -47,15 +54,27 @@ private noncomputable def secondLeftSummary : PackedSummary :=
 private noncomputable def secondRightSummary : PackedSummary :=
   s4_summary% 11, secondRightRows
 
+private theorem secondLeftCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 11) (caseY.get 12)
+      secondLeftRows = secondLeftSummary := by
+  s4_check_equality
+
 private theorem secondLeftChecked :
     replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
       secondLeftRows = secondLeftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows secondLeftCheckedIntegerRows
+
+private theorem secondRightCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 11) (caseY.get 12)
+      secondRightRows = secondRightSummary := by
   s4_check_equality
 
 private theorem secondRightChecked :
     replaySummaryWithSharedEntries (caseY.get 11) (caseY.get 12)
       secondRightRows = secondRightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows secondRightCheckedIntegerRows
 
 private theorem secondCombined :
     secondLeftSummary.combine secondRightSummary = secondSummary := by

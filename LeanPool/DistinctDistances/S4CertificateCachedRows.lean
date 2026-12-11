@@ -204,19 +204,100 @@ noncomputable def lowerUnitSummary : PackedSummary := s4_summary% 0, (s4_rows% "
 /-- The unit-weight summary of the upper-bound row in case 0. -/
 noncomputable def upperUnitSummary : PackedSummary := s4_summary% 0, (s4_rows% "1 casehi")
 
+/-- The checked common denominator of the coefficients of each interval-bound row. -/
+def gridCoefficientDenominator : Nat := 16384000000000000
+
+private def entriesDenominator : List (Nat × ℚ) → Nat :=
+  List.rec 1 (fun entry _ accumulated ↦ Nat.lcm entry.2.den accumulated)
+
+private theorem rowDenominator_eq (entries : List (Nat × ℚ)) (rhs : ℚ) :
+    QRow.den ⟨entries, rhs⟩ = Nat.lcm (entriesDenominator entries) rhs.den := by
+  induction entries with
+  | nil => exact (Nat.lcm_one_left _).symm
+  | cons entry entries ih =>
+    change Nat.lcm entry.2.den (QRow.den ⟨entries, rhs⟩) =
+      Nat.lcm (Nat.lcm entry.2.den (entriesDenominator entries)) rhs.den
+    rw [ih, Nat.lcm_assoc]
+
+private theorem lowerDenominator :
+    (params.build (caseY.get 0) (caseY.get 1) .caselo).map
+      (fun row ↦ (entriesDenominator row.ent, row.den)) =
+      some (gridCoefficientDenominator, gridCoefficientDenominator) := by
+  s4_check_equality
+
+private theorem upperDenominator :
+    (params.build (caseY.get 0) (caseY.get 1) .casehi).map
+      (fun row ↦ (entriesDenominator row.ent, row.den)) =
+      some (gridCoefficientDenominator, gridCoefficientDenominator) := by
+  s4_check_equality
+
+
+private noncomputable def integerRowAt (denominator : Nat) (row : QRow) : Row :=
+  ⟨QRow.signedEntries (fun value ↦ decide (0 < value))
+      (QRow.scaleNumerator denominator) row.ent,
+    QRow.signedEntries (fun value ↦ decide (value < 0))
+      (fun value ↦ -QRow.scaleNumerator denominator value) row.ent,
+    QRow.scaleNumerator denominator row.rhs⟩
+
+private theorem buildIntWithKnownDenominator (lower upper : ℚ) (tag : Tag) {denominator : Nat}
+    (checked : (params.build lower upper tag).map QRow.den = some denominator) :
+    buildIntWithSharedDenominator params lower upper tag =
+      (params.build lower upper tag).map (integerRowAt denominator) := by
+  unfold buildIntWithSharedDenominator
+  generalize params.build lower upper tag = source at checked ⊢
+  cases source with
+  | none => rfl
+  | some row =>
+    have denominator_eq : row.den = denominator := Option.some.inj checked
+    simp only [Option.bind_some, Option.map_some, denominator_eq]
+    cases denominator <;> rfl
+
+private theorem denominator_of_pair {source : Option QRow} {denominator : Nat}
+    (checked : source.map (fun row ↦ (entriesDenominator row.ent, row.den)) =
+      some (denominator, denominator)) :
+    source.map QRow.den = some denominator := by
+  cases source with
+  | none => cases checked
+  | some row => exact congrArg (Option.map Prod.snd) checked
+
+private theorem momentDenominator :
+    (params.build 0 0 .mlo).map QRow.den = some 32768000000000000 := by
+  s4_check_equality
+
+private theorem momentUnitSummaryAtDenominator :
+    rowSummary 1 ((params.build 0 0 .mlo).map (integerRowAt 32768000000000000)) =
+      momentUnitSummary := by
+  s4_check_equality
+
+private theorem lowerUnitSummaryAtDenominator :
+    rowSummary 1 ((params.build (caseY.get 0) (caseY.get 1) .caselo).map
+      (integerRowAt gridCoefficientDenominator)) = lowerUnitSummary := by
+  s4_check_equality
+
+private theorem upperUnitSummaryAtDenominator :
+    rowSummary 1 ((params.build (caseY.get 0) (caseY.get 1) .casehi).map
+      (integerRowAt gridCoefficientDenominator)) = upperUnitSummary := by
+  s4_check_equality
+
 private theorem momentUnitSummary_eq :
     rowSummary 1 (buildIntWithSharedDenominator params 0 0 .mlo) = momentUnitSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact (congrArg (rowSummary 1) (buildIntWithKnownDenominator 0 0 .mlo momentDenominator)).trans
+      momentUnitSummaryAtDenominator
 
 private theorem lowerUnitSummary_eq :
     rowSummary 1 (buildIntWithSharedDenominator params (caseY.get 0) (caseY.get 1) .caselo) =
       lowerUnitSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact (congrArg (rowSummary 1) (buildIntWithKnownDenominator _ _ _
+      (denominator_of_pair lowerDenominator))).trans lowerUnitSummaryAtDenominator
 
 private theorem upperUnitSummary_eq :
     rowSummary 1 (buildIntWithSharedDenominator params (caseY.get 0) (caseY.get 1) .casehi) =
       upperUnitSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact (congrArg (rowSummary 1) (buildIntWithKnownDenominator _ _ _
+      (denominator_of_pair upperDenominator))).trans upperUnitSummaryAtDenominator
 
 private theorem rowIndicesChecked_of_summary {row : Option Row} {summary : PackedSummary}
     (checked : rowSummary 1 row = summary) (cost : summary.cost < 2 ^ 256) :
@@ -251,33 +332,6 @@ private theorem upperIndices :
     rowIndicesChecked (buildIntWithSharedDenominator params (caseY.get 0) (caseY.get 1)
       .casehi) = true := by
   as_aux_lemma => exact rowIndicesChecked_of_summary upperUnitSummary_eq (by decide)
-
-/-- The checked common denominator of the coefficients of each interval-bound row. -/
-def gridCoefficientDenominator : Nat := 16384000000000000
-
-private def entriesDenominator : List (Nat × ℚ) → Nat :=
-  List.rec 1 (fun entry _ accumulated ↦ Nat.lcm entry.2.den accumulated)
-
-private theorem rowDenominator_eq (entries : List (Nat × ℚ)) (rhs : ℚ) :
-    QRow.den ⟨entries, rhs⟩ = Nat.lcm (entriesDenominator entries) rhs.den := by
-  induction entries with
-  | nil => exact (Nat.lcm_one_left _).symm
-  | cons entry entries ih =>
-    change Nat.lcm entry.2.den (QRow.den ⟨entries, rhs⟩) =
-      Nat.lcm (Nat.lcm entry.2.den (entriesDenominator entries)) rhs.den
-    rw [ih, Nat.lcm_assoc]
-
-private theorem lowerDenominator :
-    (params.build (caseY.get 0) (caseY.get 1) .caselo).map
-      (fun row ↦ (entriesDenominator row.ent, row.den)) =
-      some (gridCoefficientDenominator, gridCoefficientDenominator) := by
-  s4_check_equality
-
-private theorem upperDenominator :
-    (params.build (caseY.get 0) (caseY.get 1) .casehi).map
-      (fun row ↦ (entriesDenominator row.ent, row.den)) =
-      some (gridCoefficientDenominator, gridCoefficientDenominator) := by
-  s4_check_equality
 
 private theorem replaceScaledRhs (lower upper : ℚ) (tag : Tag) (rhs : ℚ) (denominator : Nat)
     (denominators : (params.build (caseY.get 0) (caseY.get 1) tag).map
@@ -346,7 +400,7 @@ noncomputable def replaySummaryWithCachedRows (lower upper : ℚ) (rows : WTree 
 private theorem cachedLeaf_eq (lower upper : ℚ) (weight : Nat) (tag : Tag) :
     replaySummaryWithCachedRows lower upper (.leaf weight tag) =
       rowSummary weight (buildIntWithSharedDenominator params lower upper tag) := by
-  cases tag <;> try rfl
+  cases tag
   case mlo => exact rescaleUnchangedRow momentUnitSummary_eq momentIndices weight
   case caselo =>
     change (if (wid - lower + 4).den ∣ gridCoefficientDenominator then _ else _) = _
@@ -366,6 +420,7 @@ private theorem cachedLeaf_eq (lower upper : ℚ) (weight : Nat) (tag : Tag) :
       exact rescaleRow upperUnitSummary_eq upperIndices weight
         (fun _ ↦ QRow.scaleNumerator gridCoefficientDenominator (upper - wid - 4))
     · rfl
+  all_goals rfl
 
 /-- Assemble a cached replay from the two checked child summaries of a node. -/
 theorem replaySummaryWithCachedRows_of_children {lower upper : ℚ} {rows left right : WTree Tag}

@@ -8,6 +8,7 @@ module
 public import LeanPool.DistinctDistances.S4CertificateCase03Data
 import LeanPool.DistinctDistances.S4CertificateSharedEntries
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 1 of certificate case 3
@@ -22,10 +23,16 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 1 of case 3. -/
 noncomputable def case03Summary1 : PackedSummary := s4_summary% 3, case03Rows1
 
+private theorem sharedReplayIntegerRows :
+    replaySharedIntegerRows (caseY.get 3) (caseY.get 4)
+      case03Rows1 = case03Summary1 := by
+  s4_check_equality
+
 private theorem sharedReplay :
     replaySummaryWithSharedEntries (caseY.get 3) (caseY.get 4)
       case03Rows1 = case03Summary1 := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows sharedReplayIntegerRows
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case03Build case03Rows1 case03Summary1 :=
