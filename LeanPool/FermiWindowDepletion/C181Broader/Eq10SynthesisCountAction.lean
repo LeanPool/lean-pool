@@ -16,14 +16,6 @@ open scoped ENNReal InnerProductSpace Pointwise Topology
 namespace C181Broader
 open PhysicalKernelDeterminant
 
-/-- The unique numerical action J for a continuum band-window kernel G at field z. -/
-@[expose] def IsPhysicalWindowAction {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
-    [CompleteSpace X] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
-    (G : X →L[ℂ] Y) (z J : ℝ) : Prop :=
-  ∀ (K : Type) [DecidableEq K] (u : HilbertBasis K ℂ Y),
-    Tendsto (fun s : Finset K => -Real.log ((C182Fredholm.compression
-      (eq10SpatialDiscount G z) u s).det.re)) atTop (𝓝 J)
-
 /-- The actual two aperture determinants (rather than charges merely assigned to
 the same modes) exhibit the correct normalized O(1/R) saturation difference.
 The discounted action and hard endpoint are limits over arbitrary spatial ONBs. -/

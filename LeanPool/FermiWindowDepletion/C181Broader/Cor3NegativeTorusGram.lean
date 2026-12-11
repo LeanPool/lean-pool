@@ -12,7 +12,7 @@ public import LeanPool.FermiWindowDepletion.C181Broader.FixedCellGramGrade
 import all LeanPool.FermiWindowDepletion.C181Broader.FixedCellGramGrade
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq10FiniteActionProduct
 import all LeanPool.FermiWindowDepletion.C181Broader.Eq10BandMaps
-import all LeanPool.FermiWindowDepletion.C181Broader.Eq10SpatialDeterminant
+import LeanPool.FermiWindowDepletion.C181Broader.Eq10ApertureHilbertBasis
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -77,7 +77,7 @@ private theorem finite_negative_gram {X Y : Type} [NormedAddCommGroup X] [InnerP
     simpa only [one_pow] using
       (sq_lt_sq₀ (norm_nonneg G) (zero_le_one : 0 ≤ (1 : ℝ))).mpr hGap
   have leq (i : Fin r) : ell i = ‖G (B i)‖ ^ 2 :=
-    (eq10_aperture_energy G B ell eig i).symm
+    (PhysicalKernelDeterminant.eq10_aperture_energy G B ell eig i).symm
   have hn (i : Fin r) : 0 ≤ ell i := by rw [leq]; exact sq_nonneg _
   have hfloor (i : Fin r) : δ ≤ 1-ell i := by
     have hG := G.le_opNorm (B i)

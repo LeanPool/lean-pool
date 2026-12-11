@@ -25,15 +25,6 @@ open scoped ENNReal Pointwise Topology
 
 namespace C181Broader
 
-/-- The actual discounted action as the common limit of every aperture-space
-Hilbert-basis determinant compression, not a chosen spectral number. -/
-def IsEq10SpatialAction {E Y : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [CompleteSpace E] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
-    (G : E →L[ℂ] Y) (z a : ℝ) : Prop :=
-  ∀ {J : Type} [DecidableEq J] (b : HilbertBasis J ℂ Y),
-    Tendsto (fun t : Finset J =>
-      -Real.log ((C182Fredholm.compression (eq10SpatialDiscount G z) b t).det.re)) atTop (𝓝 a)
-
 private theorem eq10GramFromTrace {E Y : Type}
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
