@@ -285,6 +285,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Lean4GlCoalgebras         https://github.com/mgignoux/lean4-gl-coalgebras
   LeanPool/LeanBooleanfun            https://github.com/roos-j/lean-booleanfun
   LeanPool/LeanComplexAnalysis       https://github.com/seb488/LeanComplexAnalysis
+  LeanPool/LeanInfoTheory            https://github.com/serhatemrecoban/LeanInfoTheory
   LeanPool/LeanModelChecking         https://github.com/kuruczgy/lean-model-checking
   LeanPool/LeanModularForms          https://github.com/CBirkbeck/LeanModularForms
   LeanPool/LeanPolyABC               https://github.com/seewoo5/lean-poly-abc
@@ -431,6 +432,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Sensitivity               https://github.com/SamuelSchlesinger/sensitivity-conjecture
   LeanPool/SetTheory                 https://github.com/znssong/SetTheory
   LeanPool/SeveralComplexVariables   https://github.com/bjbraams/lean-scv
+  LeanPool/SharpSingularity          https://github.com/yuhaolei-ctrl/sharp-singularity-lean
   LeanPool/SharpSymmetryBounds       https://github.com/carlok/sharp-symmetry-bounds-lean
   LeanPool/ShelahHalesJewett         https://github.com/gdahia/ShelahHalesJewett
   LeanPool/ShellsortMean             https://github.com/EternalYMZ/Optimal-mean-comparisons-in-Shellsort
@@ -462,8 +464,10 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/SuzukiCancellation        https://github.com/BryceT233/Foresight-Quantum-Formalization-Projects
   LeanPool/SyntheticEuclid4          https://github.com/ah1112/synthetic_euclid_4
   LeanPool/TernaryGoldbach           https://github.com/calr3/ternary-goldbach
+  LeanPool/TernaryGoldbachCompletion https://github.com/elliotglazer/ternary-goldbach
   LeanPool/TetrahedronPacking        https://github.com/michaellady/tetrahedron-packing-lean
   LeanPool/ThreeGap                  https://github.com/ElVec1o/five-distance-sharp
+  LeanPool/TopologyByExample         https://github.com/drmaciver/topology-by-example
   LeanPool/ToposTheoreticBridges     https://github.com/mycaule/lean-pool
   LeanPool/Triangular                https://github.com/roos-j/lean-triangular
   LeanPool/TrilinearHilbertTransform https://github.com/roos-j/lean-trilinearht
@@ -533,6 +537,7 @@ MIT permission notice that follows them.
 
   LeanPool/DynamicTimeWarping        https://github.com/harimaruthachalam/dtw-lean
   LeanPool/ErdosGinzburgZiv          https://github.com/zakharov2k/egz-formal-proof
+  LeanPool/ErdosMatchingThree        https://github.com/bence-muk/emc-three-disjoint
   LeanPool/FactorizationSystems      https://github.com/ivankobe/FactorizationSystems
       Copyright (c) 2024 ivankobe
 
