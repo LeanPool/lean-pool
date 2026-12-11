@@ -1194,3 +1194,4 @@ https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326
 https://github.com/linh-math-proofs/fabian-morris-szabo-2311-18786-c83
 https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
 https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273
+https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26
