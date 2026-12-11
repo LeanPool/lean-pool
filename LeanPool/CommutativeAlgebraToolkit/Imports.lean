@@ -32,3 +32,5 @@ public import LeanPool.CommutativeAlgebraToolkit.SemilocalStableRange
 public import LeanPool.CommutativeAlgebraToolkit.SubalgebraIsUnitOfIsIntegral
 public import LeanPool.CommutativeAlgebraToolkit.Submission
 public import LeanPool.CommutativeAlgebraToolkit.TensorProductMemRangeRTensorBasis
+public import LeanPool.CommutativeAlgebraToolkit.UnimodularPresentation
+public import LeanPool.CommutativeAlgebraToolkit.VandermondeIrreducible

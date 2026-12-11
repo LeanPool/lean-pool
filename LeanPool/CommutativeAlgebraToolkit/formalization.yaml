@@ -18,7 +18,12 @@ project:
     I-primary modules, stable range one for semilocal rings, Noetherian quasi-sober
     spaces, derivations, the group completion of a commutative monoid, resultants
     of split polynomials, and the image of Frobenius in a normed field of characteristic
-    p.
+    p. Over a domain K and for m ≥ 2, the generic discriminant ∏_{i<j} (Xᵢ − Xⱼ)² is
+    irreducible as a polynomial in the elementary symmetric polynomials e₁, …, eₘ when
+    2 ≠ 0 in K, and the Vandermonde product ∏_{i<j} (Xᵢ − Xⱼ) itself is when 2 = 0 in K.
+    For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
+    vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for
+    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -29,6 +34,8 @@ classification:
   - 13F20
   - 13N15
   - 11C08
+  - 13A50
+  - 20F05
 sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
@@ -38,6 +45,11 @@ related_formalizations:
   id: https://github.com/mycaule/lean-pool
   relationship: adapts
   note: 'Source revision recorded on import: b3b0193d76e054318747eff01ad9c1f4c0b509a8.'
+- name: Commutator-IO/GrothendieckArchivesProofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs
+  relationship: adapts
+  note: The generic Vandermonde and discriminant results and the presentation of R² by its
+    unimodular vectors were first written there and generalised here.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -50,6 +62,16 @@ status:
   - declaration: Polynomial.forall_hasseDeriv_eq_zero_iff_exists_expand
   - declaration: Module.FinitePresentation.piRightHom_bijective
   - declaration: Submodule.IsAssociatedPrime.comap_eq_of_flat
+  - declaration: MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde_sq
+  - declaration: MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde
+  - declaration: Unimodular.ker_sum_int
+  - declaration: Unimodular.ker_sum_zmod
+  - declaration: Unimodular.ker_sum_field
+  - declaration: MvPolynomial.isUnit_or_associated_vandermonde_of_dvd
+  - declaration: MvPolynomial.isUnit_or_associated_vandermonde_sq_of_dvd
+  - declaration: MvPolynomial.rename_vandermonde
+  - declaration: Unimodular.exists_addMonoidHom_int
+  - declaration: Unimodular.map_neg_of_add
 automation:
   methods:
   - method: other

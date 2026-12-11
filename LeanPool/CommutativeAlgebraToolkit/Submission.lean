@@ -12,6 +12,8 @@ public import LeanPool.CommutativeAlgebraToolkit.InjectiveIffDivisible
 public import LeanPool.CommutativeAlgebraToolkit.IsNoetherianRingIffFinitePresentation
 public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
+public import LeanPool.CommutativeAlgebraToolkit.UnimodularPresentation
+public import LeanPool.CommutativeAlgebraToolkit.VandermondeIrreducible
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -128,3 +130,29 @@ public theorem problem_comap_eq_of_flat.{u_1, u_2, u_3} :
               (Algebra.algebraMap.{u_1, u_3} A B) P)
             p :=
   _root_.Submodule.IsAssociatedPrime.comap_eq_of_flat
+
+public theorem problem_irreducible_esymmAlgEquiv_symm_vandermonde_sq.{u_1} :
+    ∀ {m : ℕ} {K : Type u_1} [CommRing K] [IsDomain K],
+      (2 : K) ≠ 0 → 2 ≤ m →
+      Irreducible ((MvPolynomial.esymmAlgEquiv (Fin m) K (Fintype.card_fin m)).symm
+        ⟨MvPolynomial.vandermonde m K ^ 2, MvPolynomial.isSymmetric_vandermonde_sq m K⟩) :=
+  _root_.MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde_sq
+
+public theorem problem_irreducible_esymmAlgEquiv_symm_vandermonde.{u_1} :
+    ∀ {m : ℕ} {K : Type u_1} [CommRing K] [IsDomain K] (h2 : (2 : K) = 0),
+      2 ≤ m →
+      Irreducible ((MvPolynomial.esymmAlgEquiv (Fin m) K (Fintype.card_fin m)).symm
+        ⟨MvPolynomial.vandermonde m K, MvPolynomial.isSymmetric_vandermonde m K h2⟩) :=
+  _root_.MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde
+
+public theorem problem_ker_sum_int :
+    (Unimodular.sum ℤ).ker = Unimodular.relations ℤ :=
+  _root_.Unimodular.ker_sum_int
+
+public theorem problem_ker_sum_zmod :
+    ∀ (n : ℕ) [NeZero n], (Unimodular.sum (ZMod n)).ker = Unimodular.relations (ZMod n) :=
+  _root_.Unimodular.ker_sum_zmod
+
+public theorem problem_ker_sum_field.{u_1} :
+    ∀ (K : Type u_1) [Field K], (Unimodular.sum K).ker = Unimodular.relations K :=
+  _root_.Unimodular.ker_sum_field
