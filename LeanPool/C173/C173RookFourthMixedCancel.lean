@@ -16,7 +16,7 @@ namespace C173.RookPath
 open Pathwise Hierarchy Call40 Call44
 open Call35 (Color)
 open Call38 (PairGraph Site pairStiffness darkCovEntry temporal darkRate)
-open StaticEq30 (pairSimpleGraph pairStiffness_eq_harmonicGraphMatrix)
+open StaticEq30 (pairSimpleGraph pairStiffness_posDef)
 
 variable {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
