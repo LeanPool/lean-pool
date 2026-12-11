@@ -35,3 +35,6 @@ automation:
   notes: The upstream transparency disclosure credits Gemini 4 Neon agents with the mathematical derivation
     and Lean formalization, and Yizhe Sun with the research direction, orchestration, and verification
     design.
+review:
+  status: Upstream Palomar registration
+  notes: The related formalization links to the reviewed upstream registry record.
