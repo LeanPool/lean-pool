@@ -262,6 +262,7 @@ public import LeanPool.C173.C173NativeProfileFourKernelWeightedPositive
 public import LeanPool.C173.C173NativeProfileFourMeasuredClockWord
 public import LeanPool.C173.C173NativeProfileFourMixedRootZero
 public import LeanPool.C173.C173NativeProfileFourObservedAnnihilation
+public import LeanPool.C173.C173NativeProfileFourObservedBlock
 public import LeanPool.C173.C173NativeProfileFourObservedEndpoint
 public import LeanPool.C173.C173NativeProfileFourObservedWitness
 public import LeanPool.C173.C173NativeProfileFourProbeAnnihilation
@@ -334,6 +335,7 @@ public import LeanPool.C173.C173NativeSpringActualF6ProbeFunctional
 public import LeanPool.C173.C173NativeSpringActualFubiniMoments
 public import LeanPool.C173.C173NativeSpringActualGaussianWindow
 public import LeanPool.C173.C173NativeSpringActualMixedMoments
+public import LeanPool.C173.C173NativeSpringActualMixedRootDecomposition
 public import LeanPool.C173.C173NativeSpringActualPairedMixedRoot
 public import LeanPool.C173.C173NativeSpringActualRawF6HalfProbe
 public import LeanPool.C173.C173NativeSpringActualSecondLog
