@@ -72,142 +72,6 @@ theorem sign_of_evaluations (Z positive negative : ScaledInterval) (derivative :
   rw [hp, hn]
   exact hs
 
-open Lean Meta Elab Tactic
-
-meta section
-
-private def intervalExpr (interval : ScaledInterval) : Expr :=
-  mkAppN (mkConst ``Prod.mk [0, 0]) #[
-    mkConst ``Int, mkConst ``Int, mkIntLit interval.1, mkIntLit interval.2]
-
-private def kernelEquality (input output : Expr) : MetaM Expr := do
-  mkAuxTheorem (← mkEq input output) (← mkEqRefl output)
-
-private def indexExpr (size index : Nat) : MetaM Expr :=
-  mkAppM ``Fin.ofNat #[mkNatLit size, mkNatLit index]
-
-private def boolExpr (value : Bool) : Expr :=
-  mkConst (if value then ``Bool.true else ``Bool.false)
-
-private def checkedList (function : Expr) (entries : Array ScaledInterval) :
-    MetaM (Expr × Expr) := do
-  let mut suffixFunctions := #[function]
-  for index in [:entries.size] do
-    let size := entries.size - (index + 1)
-    let current := suffixFunctions.back!
-    let tail ← withLocalDeclD `i (mkApp (mkConst ``Fin) (mkNatLit size)) fun indexExpr => do
-      let successor := mkApp2 (mkConst ``Fin.succ) (mkNatLit size) indexExpr
-      mkLambdaFVars #[indexExpr] (mkApp current successor)
-    suffixFunctions := suffixFunctions.push tail
-  let type := mkConst ``ScaledInterval
-  let mut list := mkApp (mkConst ``List.nil [0]) type
-  let mut proof := mkApp (mkConst ``list_empty) suffixFunctions.back!
-  for size in [:entries.size] do
-    let index := entries.size - (size + 1)
-    let entry := intervalExpr entries[index]!
-    let head ← kernelEquality (mkApp function (← indexExpr entries.size index)) entry
-    proof := mkAppN (mkConst ``list_cons)
-      #[mkNatLit size, suffixFunctions[index]!, entry, list, head, proof]
-    list := mkApp3 (mkConst ``List.cons [0]) type entry list
-  return (list, proof)
-
-private def checkedPoint (point : ScaledInterval) (pointExpr : Expr) (derivative : Bool) :
-    MetaM (ScaledInterval × Expr) := do
-  let exponential := expInterval point
-  let exponentialExpr := intervalExpr exponential
-  let exponentialProof ← kernelEquality (mkApp (mkConst ``expInterval) pointExpr) exponentialExpr
-  let mode := boolExpr derivative
-  let termFunction ← withLocalDeclD `i (mkApp (mkConst ``Fin) (mkNatLit 49)) fun index => do
-    let c := mkApp (mkConst ``coefficientInterval) index
-    let b := mkApp (mkConst ``exponentInterval) index
-    mkLambdaFVars #[index] (mkAppN (mkConst ``summand)
-      #[mkConst ``aInterval, exponentialExpr, c, b, mode])
-  let terms := Array.ofFn (fun index : Fin 49 ↦
-    summand aInterval exponential (coefficientInterval index) (exponentInterval index) derivative)
-  let (termsExpr, termsProof) ← checkedList termFunction terms
-  let initialExpr := if derivative then mkApp2 (mkConst ``mul)
-    (mkConst ``gammaInterval) (mkConst ``aInterval) else mkConst ``gammaInterval
-  let foldExpr := mkAppN (mkConst ``List.foldl [0, 0])
-    #[mkConst ``ScaledInterval, mkConst ``ScaledInterval,
-      mkConst ``add, initialExpr, termsExpr]
-  let outerExpr := mkApp (mkConst ``expInterval)
-    (mkApp2 (mkConst ``mul) (mkConst ``aInterval) pointExpr)
-  let value := evalF 49 aInterval gammaInterval coefficientInterval
-    exponentInterval point derivative
-  let valueExpr := intervalExpr value
-  let valueProof ← kernelEquality (mkApp2 (mkConst ``mul) foldExpr outerExpr) valueExpr
-  return (value, mkAppN (mkConst ``evalF_of_summands)
-    #[pointExpr, exponentialExpr, valueExpr, mode, termsExpr,
-      exponentialProof, termsProof, valueProof])
-
-private def checkedSign (point : ScaledInterval) (pointExpr : Expr) (derivative : Bool) :
-    MetaM (Int × Expr) := do
-  let (positive, hp) ← checkedPoint point pointExpr derivative
-  let (negative, hn) ← checkedPoint (neg point) (mkApp (mkConst ``neg) pointExpr) derivative
-  let combine := if derivative then add else sub
-  let accumulated := mkApp2 (mkConst (if derivative then ``add else ``sub))
-    (intervalExpr positive) (intervalExpr negative)
-  let some sign := strictSign (combine positive negative)
-    | throwError "the computed interval has no strict sign"
-  let signExpr := mkApp2 (mkConst ``Option.some [0]) (mkConst ``Int) (mkIntLit sign)
-  let hs ← kernelEquality (mkApp (mkConst ``strictSign) accumulated) signExpr
-  return (sign, mkAppN (mkConst ``sign_of_evaluations)
-    #[pointExpr, intervalExpr positive, intervalExpr negative, boolExpr derivative,
-      signExpr, hp, hn, hs])
-
-end
-
-/-- The two endpoint signs and the full derivative sign for one original bracket. -/
-def BracketSigns (index : Fin 183) : Prop :=
-  ∃ sign : ℤ, (sign = 1 ∨ sign = -1) ∧
-    strictSign (witnessH (leftInterval index) false) = some (-sign) ∧
-    strictSign (witnessH (rightInterval index) false) = some sign ∧
-    strictSign (witnessH ((leftInterval index).1, (rightInterval index).2) true) = some sign
-
-/-- Combine the three independent sign checks for one bracket. -/
-theorem bracket_signs_of_points (index : Fin 183) (sign : ℤ)
-    (hs : sign = 1 ∨ sign = -1)
-    (left : strictSign (witnessH (leftInterval index) false) = some (-sign))
-    (right : strictSign (witnessH (rightInterval index) false) = some sign)
-    (derivative : strictSign (witnessH ((leftInterval index).1, (rightInterval index).2) true) =
-      some sign) : BracketSigns index :=
-  ⟨sign, hs, left, right, derivative⟩
-
-/-- Check one bracket using the original endpoints and their outward hull. -/
-elab "check_bracket_signs " index:num : tactic => do
-  let number := index.getNat
-  if number ≥ 183 then
-    throwError "bracket index out of range"
-  let bracket := Fin.ofNat 183 number
-  let bracketExpr ← indexExpr 183 number
-  let lower := leftInterval bracket
-  let upper := rightInterval bracket
-  let lowerExpr := mkApp (mkConst ``leftInterval) bracketExpr
-  let upperExpr := mkApp (mkConst ``rightInterval) bracketExpr
-  let hull := (lower.1, upper.2)
-  let hullExpr := mkAppN (mkConst ``Prod.mk [0, 0]) #[
-    mkConst ``Int, mkConst ``Int, mkProj ``Prod 0 lowerExpr, mkProj ``Prod 1 upperExpr]
-  let goal ← getMainGoal
-  goal.withContext do
-    let (_, hl) ← checkedSign lower lowerExpr false
-    let (sign, hr) ← checkedSign upper upperExpr false
-    let (_, hd) ← checkedSign hull hullExpr true
-    let signed := mkIntLit sign
-    let positive ← mkEq signed (mkIntLit 1)
-    let negative ← mkEq signed (mkIntLit (-1))
-    let hs ← mkDecideProof (mkApp2 (mkConst ``Or) positive negative)
-    goal.assign (mkAppN (mkConst ``bracket_signs_of_points)
-      #[bracketExpr, signed, hs, hl, hr, hd])
-  replaceMainGoal []
-
-/-- Check the derivative sign at the singleton origin interval. -/
-elab (name := checkOriginSign) "check_origin_sign" : tactic => do
-  let goal ← getMainGoal
-  goal.withContext do
-    let (_, proof) ← checkedSign (0, 0) (intervalExpr (0, 0)) true
-    goal.assign proof
-  replaceMainGoal []
-
 /-! ## Shortened range reduction for certificate replay -/
 
 /-- Dropping `k` low bits drops `k` from the binary length, with truncation at zero. -/
@@ -269,51 +133,124 @@ theorem summand_eq_replay (A E C B : ScaledInterval) (derivative : Bool) :
   delta summand replaySummand
   simp only [expInterval_eq_replay]
 
+open Lean Meta Elab Tactic
+
 meta section
 
-private def cacheReplayEquality (input output faster equivalent : Expr) : MetaM Unit := do
+private def intervalExpr (interval : ScaledInterval) : Expr :=
+  mkAppN (mkConst ``Prod.mk [0, 0]) #[
+    mkConst ``Int, mkConst ``Int, mkIntLit interval.1, mkIntLit interval.2]
+
+private def kernelEquality (input output : Expr) : MetaM Expr := do
+  mkAuxTheorem (← mkEq input output) (← mkEqRefl output)
+
+private def replayEquality (input output faster equivalent : Expr) : MetaM Expr := do
   let proof := mkAppN (mkConst ``Eq.trans [1])
     #[mkConst ``ScaledInterval, input, faster, output, equivalent, ← mkEqRefl output]
-  let _ ← mkAuxTheorem (← mkEq input output) proof
+  mkAuxTheorem (← mkEq input output) proof
 
-private def cachePointCheckpoints (point : ScaledInterval) (pointExpr : Expr) (derivative : Bool) :
-    MetaM Unit := do
+private def indexExpr (size index : Nat) : MetaM Expr :=
+  mkAppM ``Fin.ofNat #[mkNatLit size, mkNatLit index]
+
+private def boolExpr (value : Bool) : Expr :=
+  mkConst (if value then ``Bool.true else ``Bool.false)
+
+private def checkedList (function : Expr) (entries : Array ScaledInterval)
+    (proveEntry : (index input output : Expr) → MetaM Expr) :
+    MetaM (Expr × Expr) := do
+  let mut suffixFunctions := #[function]
+  for index in [:entries.size] do
+    let size := entries.size - (index + 1)
+    let current := suffixFunctions.back!
+    let tail ← withLocalDeclD `i (mkApp (mkConst ``Fin) (mkNatLit size)) fun indexExpr => do
+      let successor := mkApp2 (mkConst ``Fin.succ) (mkNatLit size) indexExpr
+      mkLambdaFVars #[indexExpr] (mkApp current successor)
+    suffixFunctions := suffixFunctions.push tail
+  let type := mkConst ``ScaledInterval
+  let mut list := mkApp (mkConst ``List.nil [0]) type
+  let mut proof := mkApp (mkConst ``list_empty) suffixFunctions.back!
+  for size in [:entries.size] do
+    let index := entries.size - (size + 1)
+    let entry := intervalExpr entries[index]!
+    let indexTerm ← indexExpr entries.size index
+    let head ← proveEntry indexTerm (mkApp function indexTerm) entry
+    proof := mkAppN (mkConst ``list_cons)
+      #[mkNatLit size, suffixFunctions[index]!, entry, list, head, proof]
+    list := mkApp3 (mkConst ``List.cons [0]) type entry list
+  return (list, proof)
+
+private def checkedPoint (point : ScaledInterval) (pointExpr : Expr) (derivative fast : Bool) :
+    MetaM (ScaledInterval × Expr) := do
   let exponential := expInterval point
   let exponentialExpr := intervalExpr exponential
-  cacheReplayEquality (mkApp (mkConst ``expInterval) pointExpr) exponentialExpr
-    (mkApp (mkConst ``replayExpInterval) pointExpr)
-    (mkApp (mkConst ``expInterval_eq_replay) pointExpr)
+  let exponentialInput := mkApp (mkConst ``expInterval) pointExpr
+  let exponentialProof ← if fast then
+    replayEquality exponentialInput exponentialExpr
+      (mkApp (mkConst ``replayExpInterval) pointExpr)
+      (mkApp (mkConst ``expInterval_eq_replay) pointExpr)
+  else kernelEquality exponentialInput exponentialExpr
   let mode := boolExpr derivative
+  let summandArguments := fun index => #[mkConst ``aInterval, exponentialExpr,
+    mkApp (mkConst ``coefficientInterval) index, mkApp (mkConst ``exponentInterval) index, mode]
   let termFunction ← withLocalDeclD `i (mkApp (mkConst ``Fin) (mkNatLit 49)) fun index => do
-    let c := mkApp (mkConst ``coefficientInterval) index
-    let b := mkApp (mkConst ``exponentInterval) index
-    mkLambdaFVars #[index] (mkAppN (mkConst ``summand)
-      #[mkConst ``aInterval, exponentialExpr, c, b, mode])
-  -- `checkedList` creates the summand checkpoints in reverse index order.
-  for offset in [:49] do
-    let position := 49 - (offset + 1)
-    let entry := Fin.ofNat 49 position
-    let index ← indexExpr 49 position
-    let args := #[mkConst ``aInterval, exponentialExpr,
-      mkApp (mkConst ``coefficientInterval) index, mkApp (mkConst ``exponentInterval) index, mode]
-    let value := summand aInterval exponential
-      (coefficientInterval entry) (exponentInterval entry) derivative
-    cacheReplayEquality (mkApp termFunction index) (intervalExpr value)
-      (mkAppN (mkConst ``replaySummand) args) (mkAppN (mkConst ``summand_eq_replay) args)
-  -- Keep the original folded value checkpoint after this point's summands.
-  let _ ← checkedPoint point pointExpr derivative
+    mkLambdaFVars #[index] (mkAppN (mkConst ``summand) (summandArguments index))
+  let terms := Array.ofFn (fun index : Fin 49 ↦
+    summand aInterval exponential (coefficientInterval index) (exponentInterval index) derivative)
+  let (termsExpr, termsProof) ← checkedList termFunction terms fun index input output =>
+    if fast then
+      let arguments := summandArguments index
+      replayEquality input output (mkAppN (mkConst ``replaySummand) arguments)
+        (mkAppN (mkConst ``summand_eq_replay) arguments)
+    else kernelEquality input output
+  let initialExpr := if derivative then mkApp2 (mkConst ``mul)
+    (mkConst ``gammaInterval) (mkConst ``aInterval) else mkConst ``gammaInterval
+  let foldExpr := mkAppN (mkConst ``List.foldl [0, 0])
+    #[mkConst ``ScaledInterval, mkConst ``ScaledInterval,
+      mkConst ``add, initialExpr, termsExpr]
+  let outerExpr := mkApp (mkConst ``expInterval)
+    (mkApp2 (mkConst ``mul) (mkConst ``aInterval) pointExpr)
+  let value := evalF 49 aInterval gammaInterval coefficientInterval
+    exponentInterval point derivative
+  let valueExpr := intervalExpr value
+  let valueProof ← kernelEquality (mkApp2 (mkConst ``mul) foldExpr outerExpr) valueExpr
+  return (value, mkAppN (mkConst ``evalF_of_summands)
+    #[pointExpr, exponentialExpr, valueExpr, mode, termsExpr,
+      exponentialProof, termsProof, valueProof])
 
-private def cacheSignCheckpoints (point : ScaledInterval) (pointExpr : Expr) (derivative : Bool) :
-    MetaM Unit := do
-  cachePointCheckpoints point pointExpr derivative
-  cachePointCheckpoints (neg point) (mkApp (mkConst ``neg) pointExpr) derivative
-  let _ ← checkedSign point pointExpr derivative
+private def checkedSign (point : ScaledInterval) (pointExpr : Expr) (derivative fast : Bool) :
+    MetaM (Int × Expr) := do
+  let (positive, hp) ← checkedPoint point pointExpr derivative fast
+  let (negative, hn) ← checkedPoint (neg point) (mkApp (mkConst ``neg) pointExpr) derivative fast
+  let combine := if derivative then add else sub
+  let accumulated := mkApp2 (mkConst (if derivative then ``add else ``sub))
+    (intervalExpr positive) (intervalExpr negative)
+  let some sign := strictSign (combine positive negative)
+    | throwError "the computed interval has no strict sign"
+  let signExpr := mkApp2 (mkConst ``Option.some [0]) (mkConst ``Int) (mkIntLit sign)
+  let hs ← kernelEquality (mkApp (mkConst ``strictSign) accumulated) signExpr
+  return (sign, mkAppN (mkConst ``sign_of_evaluations)
+    #[pointExpr, intervalExpr positive, intervalExpr negative, boolExpr derivative,
+      signExpr, hp, hn, hs])
 
 end
 
-/-- Use the equivalent fast evaluator for the arithmetic checkpoints of a bracket. -/
-elab "check_bracket_signs_fast " index:num : tactic => do
-  let number := index.getNat
+/-- The two endpoint signs and the full derivative sign for one original bracket. -/
+def BracketSigns (index : Fin 183) : Prop :=
+  ∃ sign : ℤ, (sign = 1 ∨ sign = -1) ∧
+    strictSign (witnessH (leftInterval index) false) = some (-sign) ∧
+    strictSign (witnessH (rightInterval index) false) = some sign ∧
+    strictSign (witnessH ((leftInterval index).1, (rightInterval index).2) true) = some sign
+
+/-- Combine the three independent sign checks for one bracket. -/
+theorem bracket_signs_of_points (index : Fin 183) (sign : ℤ)
+    (hs : sign = 1 ∨ sign = -1)
+    (left : strictSign (witnessH (leftInterval index) false) = some (-sign))
+    (right : strictSign (witnessH (rightInterval index) false) = some sign)
+    (derivative : strictSign (witnessH ((leftInterval index).1, (rightInterval index).2) true) =
+      some sign) : BracketSigns index :=
+  ⟨sign, hs, left, right, derivative⟩
+
+private meta def checkBracketSigns (number : Nat) (fast : Bool) : TacticM Unit := do
   if number ≥ 183 then
     throwError "bracket index out of range"
   let bracket := Fin.ofNat 183 number
@@ -322,14 +259,36 @@ elab "check_bracket_signs_fast " index:num : tactic => do
   let upper := rightInterval bracket
   let lowerExpr := mkApp (mkConst ``leftInterval) bracketExpr
   let upperExpr := mkApp (mkConst ``rightInterval) bracketExpr
+  let hull := (lower.1, upper.2)
   let hullExpr := mkAppN (mkConst ``Prod.mk [0, 0]) #[
     mkConst ``Int, mkConst ``Int, mkProj ``Prod 0 lowerExpr, mkProj ``Prod 1 upperExpr]
   let goal ← getMainGoal
   goal.withContext do
-    cacheSignCheckpoints lower lowerExpr false
-    cacheSignCheckpoints upper upperExpr false
-    cacheSignCheckpoints (lower.1, upper.2) hullExpr true
-  -- The original tactic assembles the proof using the cached checkpoint equalities.
-  evalTactic (← `(tactic| check_bracket_signs $index))
+    let (_, hl) ← checkedSign lower lowerExpr false fast
+    let (sign, hr) ← checkedSign upper upperExpr false fast
+    let (_, hd) ← checkedSign hull hullExpr true fast
+    let signed := mkIntLit sign
+    let positive ← mkEq signed (mkIntLit 1)
+    let negative ← mkEq signed (mkIntLit (-1))
+    let hs ← mkDecideProof (mkApp2 (mkConst ``Or) positive negative)
+    goal.assign (mkAppN (mkConst ``bracket_signs_of_points)
+      #[bracketExpr, signed, hs, hl, hr, hd])
+  replaceMainGoal []
+
+/-- Check one bracket using the original endpoints and their outward hull. -/
+elab "check_bracket_signs " index:num : tactic =>
+  checkBracketSigns index.getNat false
+
+/-- Use the equivalent fast evaluator for the arithmetic checkpoints of a bracket. -/
+elab "check_bracket_signs_fast " index:num : tactic =>
+  checkBracketSigns index.getNat true
+
+/-- Check the derivative sign at the singleton origin interval. -/
+elab (name := checkOriginSign) "check_origin_sign" : tactic => do
+  let goal ← getMainGoal
+  goal.withContext do
+    let (_, proof) ← checkedSign (0, 0) (intervalExpr (0, 0)) true false
+    goal.assign proof
+  replaceMainGoal []
 
 end Hilbert16.Certificate.Replay
