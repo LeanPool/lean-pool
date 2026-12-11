@@ -2,6 +2,8 @@
 
 from datetime import UTC, datetime
 
+import pytest
+
 from lean_pool.leaderboard import count_credits, render_issue, standings
 
 
@@ -14,7 +16,7 @@ def test_count_credits() -> None:
             "source": {"authors": ["Paper Author"]},
         },
         {"authors": ["Martin Dvořák", "Taylor", "Claude Opus 5.5", "Anthropic"]},
-        {"authors": ["Casey", "Robin"]},
+        {"authors": ["Casey", "Robin"], "contributors": []},
     ]
     assert standings(count_credits(projects)) == [
         (1, "Casey", 2),
@@ -22,6 +24,21 @@ def test_count_credits() -> None:
         (1, "Taylor", 2),
         (4, "Robin", 1),
     ]
+
+
+@pytest.mark.parametrize(
+    "contributors", [None, "Robin", {"name": "Robin"}, ["Robin", 1]]
+)
+def test_malformed_contributor_credits(
+    contributors: object, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Keep valid credits from the same card and the rest of the registry."""
+    projects = [
+        {"slug": "old-project", "authors": ["Casey"], "contributors": contributors},
+        {"authors": ["Casey"], "contributors": ["Taylor"]},
+    ]
+    assert standings(count_credits(projects)) == [(1, "Casey", 2), (2, "Taylor", 1)]
+    assert "Project old-project has malformed contributors." in caplog.text
 
 
 def test_render_issue() -> None:
@@ -47,3 +64,4 @@ def test_render_issue() -> None:
     assert r"[\<Casey\>](https://github.com/casey)" in remaining
     assert "bad/path" not in remaining
     assert "https://example.org/cards" in remaining
+    assert "Each person credited individually as an author or contributor" in remaining

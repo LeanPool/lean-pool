@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import re
 from collections import Counter
 from datetime import UTC, datetime
@@ -18,6 +19,7 @@ from unicodedata import normalize
 from lean_pool.formalization import AI_CREDIT
 from lean_pool.registry import LEGACY, load_document
 
+LOGGER = logging.getLogger(__name__)
 MARKER = "<!-- lean-pool-leaderboard -->"
 GITHUB_PROFILES = Path(__file__).with_name("leaderboard_github.json")
 GITHUB_LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?")
@@ -44,13 +46,27 @@ NAME_ALIASES = {
 MEDALS = {1: "🥇", 2: "🥈", 3: "🥉"}
 
 
+def _contributor_credits(card: dict) -> list[str]:
+    """Read the optional contributor list while preserving authors on legacy cards."""
+    contributors = card.get("contributors", [])
+    if isinstance(contributors, list) and all(
+        isinstance(credit, str) for credit in contributors
+    ):
+        return contributors
+    LOGGER.warning(
+        "Project %s has malformed contributors. Expected a list of strings.",
+        card.get("slug", "<unknown>"),
+    )
+    return []
+
+
 def count_credits(projects: list[dict]) -> Counter[str]:
-    """Count each named author or contributor once per project card."""
+    """Count each person credited individually once per project card."""
     names: dict[str, str] = {}
     counts: Counter[str] = Counter()
     for card in projects:
         credits = set()
-        for credit in card["authors"] + card.get("contributors", []):
+        for credit in card["authors"] + _contributor_credits(card):
             name = normalize("NFC", " ".join(credit.split()))
             name = NAME_ALIASES.get(name.casefold(), name)
             key = name.casefold()
@@ -108,7 +124,8 @@ def render_issue(
     lines.extend(
         [
             "",
-            "Each named author and contributor gets one point per project card. "
+            "Each person credited individually as an author or contributor "
+            "gets one point per project card. "
             "Equal scores share a rank. "
             f"[Project cards for this edition]({registry_url})",
         ]

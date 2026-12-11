@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
+          ref: refs/heads/main
           persist-credentials: false
           sparse-checkout: |
             LeanPool/projects
@@ -28,7 +29,8 @@ jobs:
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
       - name: Render the current standings
         run: |
-          registry_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/LeanPool/projects"
+          registry_revision=$(git rev-parse HEAD)
+          registry_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$registry_revision/LeanPool/projects"
           PYTHONPATH=python uv run --project python --locked --no-dev \
             python -m lean_pool.leaderboard --registry-url "$registry_url" \
             > "$RUNNER_TEMP/leaderboard.md"
@@ -39,8 +41,20 @@ jobs:
         run: |
           set -euo pipefail
           issue="repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER"
-          gh api "$issue" | jq -e '
+          current_issue="$RUNNER_TEMP/current-leaderboard.json"
+          gh api "$issue" > "$current_issue"
+          jq -e '
             .title == "Leaderboard" and (.body | startswith("<!-- lean-pool-leaderboard -->"))
-          ' >/dev/null
-          jq -n --rawfile body "$RUNNER_TEMP/leaderboard.md" '{body: $body}' \
+          ' "$current_issue" >/dev/null
+          published_run=$(jq -r '
+            (.body | split("\n")[1] // "")
+            | [capture("^<!-- lean-pool-leaderboard-run: (?<number>[1-9][0-9]*) -->$").number][0] // 0
+          ' "$current_issue")
+          if (( published_run > GITHUB_RUN_NUMBER )); then
+            echo "Run $published_run has already published a newer edition."
+            exit 0
+          fi
+          jq -n --arg run "$GITHUB_RUN_NUMBER" --rawfile body "$RUNNER_TEMP/leaderboard.md" '
+            {body: ($body | sub("\n"; "\n<!-- lean-pool-leaderboard-run: \($run) -->\n"))}
+          ' \
             | gh api --method PATCH "$issue" --input - --jq '.html_url'
