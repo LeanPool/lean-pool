@@ -51,8 +51,8 @@ main_results:
     Trap and temperature are positive, spring is nonnegative and the fixed observation window is positive.
     The supplied physical harmonic realizations have independent initial state and noise; the small-coupling
     physical realizations are universally quantified.
-  source_ref: C173 post-critic final, Section 5.2, Theorem 4; normalized observed finite jet and unhalved
-    squared Hellinger convention.
+  source_ref: C173 post-critic final, Section 5.2, Theorem 4, with the Lean extension to zero spring
+    coupling; normalized observed finite jet and unhalved squared Hellinger convention.
 - declaration: C173.RookPath.actual_rook_shrikhande_theorem5
   informal: For positive trap, spring, temperature and fixed observation window, on the actual common
     Rook–Shrikhande harmonic observed law, the L² conditional expectation of the full centered fourth path
@@ -68,35 +68,38 @@ main_results:
     realizations with independent initial state and noise, and a positive observation window, the actual
     stationary RN-density contrast equals epsilon^4 times the Hermite profile plus an L² remainder bounded
     by C epsilon^5 for small positive coupling, where epsilon=u*T/alpha^2.
-  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
-    The Hellinger convention is the unhalved squared square-root integral.
+  source_ref: C173 post-critic final, Section 5.3, Eqs. (27)–(28), the density expansion and its
+    Hermite profile.
 - declaration: C173.StaticEq30.actual_static_hellinger_profile_limit
   informal: For positive trap, spring and temperature and the stated supplied independent harmonic realizations
     and positive window, actual stationary unhalved squared Hellinger divided by u^8 tends to (T/alpha^2)^8*(2*w2^2+24*w4^2)/4,
     with w2,w4 the two exact Hermite weights at kappa/alpha.
-  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
-    The Hellinger convention is the unhalved squared square-root integral.
+  source_ref: C173 post-critic final, Section 5.3, Eqs. (27)–(28), and the square-root expansion in
+    Appendix B, giving the general-parameter unhalved Hellinger limit.
 - declaration: C173.StaticEq30.actual_static_unit_profile
   informal: For every real physical readout y, the unit-parameter centered fourth density profile is 8/307546875
     times H2(y/4) plus 1/205031250 times H4(y/4). This is the unconditional density-profile identity,
     not a Hellinger limit.
-  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
-    The Hellinger convention is the unhalved squared square-root integral.
+  source_ref: C173 post-critic final, Section 5.3, Eq. (29), the unit-parameter Hermite profile.
 - declaration: C173.StaticEq30.actual_static_unit_hellinger_eq30
   informal: For the stated supplied unit-parameter harmonic Rook and Shrikhande realizations with independent
     initial state and noise and a positive window, actual stationary unhalved squared Hellinger divided
     by u^8 tends to 91/189170160644531250.
-  source_ref: C173 post-critic final, Section 5.3, stationary Eqs. (27)–(30); companion to Theorem 5.
-    The Hellinger convention is the unhalved squared square-root integral.
+  source_ref: C173 post-critic final, Section 5.3, Eq. (30), the unit-parameter unhalved
+    Hellinger asymptotic.
 - declaration: C173.Call47.nativeProfile_actual_theorem6
-  informal: For positive trap, spring, temperature and any positive fixed window, the theorem constructs
-    its master rectangle and a positive radius internally. For every sufficiently small fixed physical
-    search box, the scaled unhalved squared Hellinger infimum over all parameter triples in that box tends
-    to the square of an attained strictly positive three-column Hilbert residual minimum, with an eventual
-    positive lower bound. Supplied physical Gibbs path families cover the baseline, neighboring harmonic
-    competitors and all nonnegative quartic competitor parameters; harmonic initialization is independent.
-    Root-density columns carry the half-column normalization. Attainment is for the linear residual, not
-    the nonlinear infimum. No duration-uniform conclusion or diffusion-family existence is asserted.
+  informal: For positive trap, spring, temperature and a positive fixed window, the theorem constructs
+    a master rectangle and a positive radius. Each search box is closed, with the baseline trap and
+    spring strictly inside their intervals and the quartic interval starting at zero with a positive
+    upper endpoint. For all such boxes within the radius, the scaled unhalved squared Hellinger infimum
+    over all parameter triples in the box tends to the square of an attained, strictly positive
+    three-column Hilbert residual minimum, with an eventual positive lower bound. The supplied harmonic
+    baseline Rook and Shrikhande paths have independent initial states and noise. The harmonic
+    Shrikhande family has the same independence for every positive trap and nonnegative spring. The
+    Rook family covers every positive quartic coupling at the baseline trap and spring. The
+    Shrikhande competitor family covers every positive trap, nonnegative spring and nonnegative
+    quartic coupling. Root-density columns carry the half-column normalization. The attained minimum
+    is the linear residual. The result holds at the stated fixed window for these supplied families.
   source_ref: C173 post-critic final, Section 6.2 and Appendix F, Theorem 6; fixed-window profile limit
     in root-density coordinates. The printed quarter factor follows the half-column conversion documented
     in the dated coverage note, not a separately exported whole-K identity.
