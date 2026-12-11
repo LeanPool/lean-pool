@@ -365,16 +365,22 @@ main_results:
     For a positive resolvent parameter, chart-wise local Hᵐ regularity of
     the forcing gives chart-wise local Hᵐ⁺² regularity of the resolvent.
   source_ref: >-
-    CutoffRigidity/Riemann/DiffReg1.lean and DiffReg2.lean at the pinned
-    revision. Uses Tau Ceti's finite-order interior elliptic regularity.
+    Adapts chartLocSob_step in CutoffRigidity/Riemann/DiffReg2.lean and the
+    elliptic step in DiffReg1.lean at the pinned revision. The port specializes
+    the arbitrary real shift to the positive-parameter Friedrichs resolvent.
+    It drops connectedness, completeness, and agreement of the ambient distance
+    with Riemannian path length. The proof uses Tau Ceti's finite-order interior
+    elliptic regularity.
 - declaration: CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
   informal: >-
     At every positive time, the weighted Friedrichs semigroup maps each
     L² input to an equivalence class represented by a smooth function.
   source_ref: >-
-    smooth_rep_semigroup in CutoffRigidity/Riemann/DiffRegSmooth.lean at
-    the pinned revision. This supplies spatial regularity for constructing
-    transition kernels toward the paper's Riemannian diffusion estimate.
+    Generalizes smooth_rep_semigroup in CutoffRigidity/Riemann/DiffRegSmooth.lean
+    at the pinned revision by dropping connectedness, completeness, and agreement
+    of the ambient distance with Riemannian path length. The chart gluing theorem
+    obtains sigma-compactness from finite weighted volume. This supplies spatial
+    regularity for the transition kernels in the paper's Riemannian diffusion setting.
 tags:
 - curvature
 - spectral-gap

@@ -121,58 +121,6 @@ theorem weighted_pointwise_ellipticity (b : OrthonormalBasis ι ℝ E) {Ω : Set
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       ac_rfl
 
-/-- Local H¹ weak solutions of a weighted divergence-form elliptic equation with smooth
-coefficients, positive smooth density and smooth forcing have a smooth representative. -/
-theorem weak_solution_smooth (b : OrthonormalBasis ι ℝ E) {Ω : Set E} (hΩ : IsOpen Ω)
-    {A : ι → ι → E → ℝ} (hAs : ∀ i j, ContDiffOn ℝ ∞ (A i j) Ω)
-    (hAell : ∀ x ∈ Ω, ∃ c > 0, ∀ ξ : ι → ℝ,
-      c * ∑ i, ξ i ^ 2 ≤ ∑ i, ∑ j, A i j x * ξ j * ξ i)
-    {ϱ : E → ℝ} (hϱ : ContDiffOn ℝ ∞ ϱ Ω) (hϱpos : ∀ x ∈ Ω, 0 < ϱ x) (lam : ℝ)
-    {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω) {u : E → ℝ} {u' : ι → E → ℝ}
-    (hu : LocH1 b Ω u u') (hweak : WeightedWeakEquation b Ω A ϱ lam g u u') :
-    ∃ ū : E → ℝ, ContDiffOn ℝ ∞ ū Ω ∧ u =ᵐ[volume.restrict Ω] ū := by
-  classical
-  let repr := b.repr
-  let Ω' : Set V := repr.symm ⁻¹' Ω
-  have hΩ' : IsOpen Ω' := hΩ.preimage repr.symm.continuous
-  refine TauCeti.exists_contDiffOn_ae_eq_of_locally fun x hx => ?_
-  have hx' : repr x ∈ Ω' := by simpa [Ω'] using hx
-  obtain ⟨r, hr, hrΩ⟩ := nhds_basis_closedBall.mem_iff.1 (hΩ'.mem_nhds hx')
-  let U : Opens V := ⟨ball (repr x) r, isOpen_ball⟩
-  let K : Set V := closedBall (repr x) r
-  have hK : IsCompact K := isCompact_closedBall _ _
-  have hUK : (U : Set V) ⊆ K := ball_subset_closedBall
-  let W : Opens E := ⟨repr ⁻¹' (U : Set V), U.isOpen.preimage repr.continuous⟩
-  have hKΩ : repr ⁻¹' K ⊆ Ω := fun z hz => by simpa [Ω'] using hrΩ hz
-  have hW : (W : Set E) ⊆ Ω := (preimage_mono hUK).trans hKΩ
-  have hU : (U : Set V) = repr.symm ⁻¹' (W : Set E) := by
-    ext y
-    simp [W]
-  obtain ⟨w, hw, hw'⟩ := hu.exists_sobolev b (U := W)
-    (repr.toHomeomorph.isCompact_preimage.2 hK) (preimage_mono hUK) hKΩ
-  obtain ⟨v, hv, hv'⟩ := exists_sobolev_repr b hU w hw hw'
-  let a : V → Matrix ι ι ℝ := fun y i j => ϱ (repr.symm y) * A i j (repr.symm y)
-  have hcoord : ContDiffOn ℝ ∞ repr.symm Ω' :=
-    repr.symm.toContinuousLinearEquiv.contDiff.contDiffOn
-  have hmaps : MapsTo repr.symm Ω' Ω := mapsTo_preimage repr.symm Ω
-  have ha (i j : ι) : ContDiffOn ℝ ∞ (fun y => a y i j) Ω' :=
-    (hϱ.comp hcoord hmaps).mul ((hAs i j).comp hcoord hmaps)
-  obtain ⟨lower, upper, hell⟩ :=
-    uniformlyEllipticOn_of_isCompact (fun i j => (ha i j).continuousOn)
-      (weighted_pointwise_ellipticity b hAell hϱpos) hK hrΩ
-  have hmass : ContDiffOn ℝ ∞ (fun y => lam * ϱ (repr.symm y)) Ω' :=
-    contDiffOn_const.mul (hϱ.comp hcoord hmaps)
-  have hforce : ContDiffOn ℝ ∞ (fun y => ϱ (repr.symm y) * g (repr.symm y)) Ω' :=
-    (hϱ.comp hcoord hmaps).mul (hg.comp hcoord hmaps)
-  obtain ⟨vSmooth, hsmooth, haew⟩ := smooth_of_coordinate_weakEquation hΩ' hK hUK hrΩ
-    (hell.mono_set hUK) ha hmass hforce v hv hv' (coordinate_equation b hW hweak)
-  refine ⟨W, W.isOpen.mem_nhds (mem_ball_self hr), vSmooth ∘ repr,
-    hsmooth.comp repr.toContinuousLinearEquiv.contDiff.contDiffOn
-      (mapsTo_preimage repr (U : Set V)), ?_⟩
-  have hm := b.measurePreserving_repr.restrict_preimage U.isOpen.measurableSet
-  filter_upwards [hm.quasiMeasurePreserving.ae haew] with y hy
-  simpa only [Function.comp_apply, LinearIsometryEquiv.symm_apply_apply, repr] using hy
-
 section FiniteOrder
 
 open TauCeti TauCeti.PDE
@@ -278,7 +226,8 @@ theorem weak_solution_locSob_step (b : OrthonormalBasis ι ℝ E) {Ω : Set E} (
     Wkp.exists_value_ae_eq_mul_of_contDiffOn hΩ'.uniqueDiffOn hOc hOΩ m hρ' f
   have hforcing := hweighted.trans (hf.mono fun y hy => congrArg (ρ (b.repr.symm y) * ·) hy)
   have henergy := energyForm_eq_of_coordinateWeakEquation hOc
-    (show (W : Set V) ⊆ closure O from subset_closure) hOΩ ha hc
+    (show (W : Set V) ⊆ closure O from subset_closure)
+    (fun i j => (ha i j).continuousOn.mono hOΩ) (hc.continuousOn.mono hOΩ)
     ((Lp.memLp (Wkp.value m weighted)).ae_eq hforcing) v hv hdv (coordinate_equation b hW'Ω heq)
   obtain ⟨z, hz⟩ := (hell.mono_set (show (W : Set V) ⊆ closure O from subset_closure))
     |>.exists_value_eq_value_restrictL_of_contDiffOn
@@ -289,6 +238,31 @@ theorem weak_solution_locSob_step (b : OrthonormalBasis ι ℝ E) {Ω : Set E} (
   rw [hz]
   exact (W1p.value_restrictL_ae _ _).trans
     (ae_restrict_of_ae_restrict_of_subset (subset_closure.trans hUO) hv)
+
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
+private theorem locSob_of_contDiffOn (b : OrthonormalBasis ι ℝ E) {Ω : Set E}
+    (hΩ : IsOpen Ω) {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω) (m : ℕ) :
+    LocSob b Ω m g := by
+  intro U hU hsub
+  let Ω' : Set V := b.repr.symm ⁻¹' Ω
+  have hcomp : ContDiffOn ℝ ∞ (g ∘ b.repr.symm) Ω' :=
+    hg.comp b.repr.symm.toContinuousLinearEquiv.contDiff.contDiffOn (mapsTo_preimage _ _)
+  exact Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact (mu := volume) (p := 2) m
+    (hΩ.preimage b.repr.symm.continuous) (hcomp.of_le (by simp)) hU subset_closure hsub
+
+/-- Local H¹ weak solutions of a weighted divergence-form elliptic equation with smooth
+coefficients, positive smooth density and smooth forcing have a smooth representative. -/
+theorem weak_solution_smooth (b : OrthonormalBasis ι ℝ E) {Ω : Set E} (hΩ : IsOpen Ω)
+    {A : ι → ι → E → ℝ} (hAs : ∀ i j, ContDiffOn ℝ ∞ (A i j) Ω)
+    (hAell : ∀ x ∈ Ω, ∃ c > 0, ∀ ξ : ι → ℝ,
+      c * ∑ i, ξ i ^ 2 ≤ ∑ i, ∑ j, A i j x * ξ j * ξ i)
+    {ϱ : E → ℝ} (hϱ : ContDiffOn ℝ ∞ ϱ Ω) (hϱpos : ∀ x ∈ Ω, 0 < ϱ x) (lam : ℝ)
+    {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω) {u : E → ℝ} {u' : ι → E → ℝ}
+    (hu : LocH1 b Ω u u') (hweak : WeightedWeakEquation b Ω A ϱ lam g u u') :
+    ∃ ū : E → ℝ, ContDiffOn ℝ ∞ ū Ω ∧ u =ᵐ[volume.restrict Ω] ū := by
+  refine exists_smooth_of_locSob hΩ (b := b) fun m => ?_
+  exact (weak_solution_locSob_step b hΩ hAs hAell hϱ hϱpos lam hu hweak m
+    (locSob_of_contDiffOn b hΩ hg m)).mono (by omega)
 
 end FiniteOrder
 
