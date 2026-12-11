@@ -93,7 +93,6 @@ private theorem fixedCell_regrade_monic_energy_pos {d n : ℕ} (hd : 0 < d)
   change 0 < ∫ z, ‖fixedCellLaurentAt z p‖^2
     ∂((volume : Measure (UnitAddTorus (Fin d))).restrict (interior (fixedCellAngularWindow hh H))ᶜ)
   rw [fixedCell_closed_exterior_restrict_eq hh H hH hCv inside]
-  change 0 < ∫ z in (fixedCellAngularWindow hh H)ᶜ, ‖fixedCellLaurentAt z p‖^2
   rw [← fixedCell_laurent_exterior_energy hh H hH.measurableSet inside p]
   exact hpos
 
