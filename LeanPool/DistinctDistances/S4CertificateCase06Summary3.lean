@@ -8,6 +8,7 @@ module
 public import LeanPool.DistinctDistances.S4CertificateCase06Data
 import LeanPool.DistinctDistances.S4CertificateSharedEntries
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 3 of certificate case 6
@@ -41,20 +42,32 @@ private noncomputable def leftFirstSummary : PackedSummary :=
 private noncomputable def leftSecondSummary : PackedSummary :=
   s4_summary% 6, leftSecondRows
 
+private theorem leftFirstSharedReplayIntegerRows :
+    replaySharedIntegerRows (caseY.get 6) (caseY.get 7)
+      leftFirstRows = leftFirstSummary := by
+  s4_check_equality
+
 private theorem leftFirstSharedReplay :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       leftFirstRows = leftFirstSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows leftFirstSharedReplayIntegerRows
 
 private theorem leftFirstReplay :
     replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
       leftFirstRows = leftFirstSummary := by
   as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries leftFirstSharedReplay
 
+private theorem leftSecondSharedReplayIntegerRows :
+    replaySharedIntegerRows (caseY.get 6) (caseY.get 7)
+      leftSecondRows = leftSecondSummary := by
+  s4_check_equality
+
 private theorem leftSecondSharedReplay :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       leftSecondRows = leftSecondSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows leftSecondSharedReplayIntegerRows
 
 private theorem leftSecondReplay :
     replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
@@ -82,10 +95,16 @@ private noncomputable def rightFirstSummary : PackedSummary :=
 private noncomputable def rightSecondSummary : PackedSummary :=
   s4_summary% 6, rightSecondRows
 
+private theorem rightFirstSharedReplayIntegerRows :
+    replaySharedIntegerRows (caseY.get 6) (caseY.get 7)
+      rightFirstRows = rightFirstSummary := by
+  s4_check_equality
+
 private theorem rightFirstSharedReplay :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       rightFirstRows = rightFirstSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows rightFirstSharedReplayIntegerRows
 
 private theorem rightFirstReplay :
     replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
@@ -101,10 +120,16 @@ private noncomputable def bandFirstSummary : PackedSummary := s4_summary% 6, ban
 
 private noncomputable def bandSecondSummary : PackedSummary := s4_summary% 6, bandSecondRows
 
+private theorem bandFirstCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 6) (caseY.get 7)
+      bandFirstRows = bandFirstSummary := by
+  s4_check_equality
+
 private theorem bandFirstChecked :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       bandFirstRows = bandFirstSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows bandFirstCheckedIntegerRows
 
 -- Check the branch containing the long band rows in smaller pieces.
 private noncomputable def tailFirstRows : WTree Tag := s4_subtree% bandSecondRows 1 0
@@ -115,10 +140,16 @@ private noncomputable def tailFirstSummary : PackedSummary := s4_summary% 6, tai
 
 private noncomputable def tailSecondSummary : PackedSummary := s4_summary% 6, tailSecondRows
 
+private theorem tailFirstCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 6) (caseY.get 7)
+      tailFirstRows = tailFirstSummary := by
+  s4_check_equality
+
 private theorem tailFirstChecked :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       tailFirstRows = tailFirstSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows tailFirstCheckedIntegerRows
 
 private noncomputable def tailSecondLeftRows : WTree Tag :=
   s4_subtree% tailSecondRows 1 0
@@ -132,15 +163,27 @@ private noncomputable def tailSecondLeftSummary : PackedSummary :=
 private noncomputable def tailSecondRightSummary : PackedSummary :=
   s4_summary% 6, tailSecondRightRows
 
+private theorem tailSecondLeftCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 6) (caseY.get 7)
+      tailSecondLeftRows = tailSecondLeftSummary := by
+  s4_check_equality
+
 private theorem tailSecondLeftChecked :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       tailSecondLeftRows = tailSecondLeftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows tailSecondLeftCheckedIntegerRows
+
+private theorem tailSecondRightCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 6) (caseY.get 7)
+      tailSecondRightRows = tailSecondRightSummary := by
   s4_check_equality
 
 private theorem tailSecondRightChecked :
     replaySummaryWithSharedEntries (caseY.get 6) (caseY.get 7)
       tailSecondRightRows = tailSecondRightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows tailSecondRightCheckedIntegerRows
 
 private theorem tailSecondCombined :
     tailSecondLeftSummary.combine tailSecondRightSummary = tailSecondSummary := by

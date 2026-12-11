@@ -8,6 +8,7 @@ module
 public import LeanPool.DistinctDistances.S4CertificateCase12Data
 import LeanPool.DistinctDistances.S4CertificateSharedEntries
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 3 of certificate case 12
@@ -31,15 +32,27 @@ private noncomputable def bandFirstSummary : PackedSummary := s4_summary% 12, ba
 
 private noncomputable def bandSecondSummary : PackedSummary := s4_summary% 12, bandSecondRows
 
+private theorem bandFirstCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 12) (caseY.get 13)
+      bandFirstRows = bandFirstSummary := by
+  s4_check_equality
+
 private theorem bandFirstChecked :
     replaySummaryWithSharedEntries (caseY.get 12) (caseY.get 13)
       bandFirstRows = bandFirstSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows bandFirstCheckedIntegerRows
+
+private theorem bandSecondCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 12) (caseY.get 13)
+      bandSecondRows = bandSecondSummary := by
   s4_check_equality
 
 private theorem bandSecondChecked :
     replaySummaryWithSharedEntries (caseY.get 12) (caseY.get 13)
       bandSecondRows = bandSecondSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows bandSecondCheckedIntegerRows
 
 private theorem bandCombinedSummary :
     bandFirstSummary.combine bandSecondSummary = case12Summary3 := by

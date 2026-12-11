@@ -8,6 +8,7 @@ module
 public import LeanPool.DistinctDistances.S4CertificateCase18Data
 import LeanPool.DistinctDistances.S4CertificateSharedEntries
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 1 of certificate case 18
@@ -34,15 +35,27 @@ private noncomputable def case18Rows1LeftSummary : PackedSummary :=
 private noncomputable def case18Rows1RightSummary : PackedSummary :=
   s4_summary% 18, case18Rows1RightRows
 
+private theorem case18Rows1LeftCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 18) (caseY.get 19)
+      case18Rows1LeftRows = case18Rows1LeftSummary := by
+  s4_check_equality
+
 private theorem case18Rows1LeftChecked :
     replaySummaryWithSharedEntries (caseY.get 18) (caseY.get 19)
       case18Rows1LeftRows = case18Rows1LeftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows case18Rows1LeftCheckedIntegerRows
+
+private theorem case18Rows1RightCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 18) (caseY.get 19)
+      case18Rows1RightRows = case18Rows1RightSummary := by
   s4_check_equality
 
 private theorem case18Rows1RightChecked :
     replaySummaryWithSharedEntries (caseY.get 18) (caseY.get 19)
       case18Rows1RightRows = case18Rows1RightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows case18Rows1RightCheckedIntegerRows
 
 private theorem case18Rows1Combined :
     case18Rows1LeftSummary.combine case18Rows1RightSummary = case18Summary1 := by

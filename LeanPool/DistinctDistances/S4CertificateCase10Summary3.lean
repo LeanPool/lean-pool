@@ -8,6 +8,7 @@ module
 public import LeanPool.DistinctDistances.S4CertificateCase10Data
 import LeanPool.DistinctDistances.S4CertificateCachedRows
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 3 of certificate case 10
@@ -43,15 +44,29 @@ private noncomputable def leftLeftSummary : PackedSummary :=
 private noncomputable def leftRightSummary : PackedSummary :=
   s4_summary% 10, leftRightRows
 
+private theorem leftLeftCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      leftLeftRows = leftLeftSummary := by
+  s4_check_equality
+
 private theorem leftLeftChecked :
     replaySummaryWithCachedRows (caseY.get 10) (caseY.get 11)
       leftLeftRows = leftLeftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_sharedEntries
+      (replaySummaryWithSharedEntries_eq_of_integerRows leftLeftCheckedIntegerRows)
+
+private theorem leftRightCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      leftRightRows = leftRightSummary := by
   s4_check_equality
 
 private theorem leftRightChecked :
     replaySummaryWithCachedRows (caseY.get 10) (caseY.get 11)
       leftRightRows = leftRightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_sharedEntries
+      (replaySummaryWithSharedEntries_eq_of_integerRows leftRightCheckedIntegerRows)
 
 private theorem leftCombined :
     leftLeftSummary.combine leftRightSummary = leftSummary := by
@@ -77,15 +92,29 @@ private noncomputable def rightLeftSummary : PackedSummary :=
 private noncomputable def rightRightSummary : PackedSummary :=
   s4_summary% 10, rightRightRows
 
+private theorem rightLeftCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      rightLeftRows = rightLeftSummary := by
+  s4_check_equality
+
 private theorem rightLeftChecked :
     replaySummaryWithCachedRows (caseY.get 10) (caseY.get 11)
       rightLeftRows = rightLeftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_sharedEntries
+      (replaySummaryWithSharedEntries_eq_of_integerRows rightLeftCheckedIntegerRows)
+
+private theorem rightRightCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      rightRightRows = rightRightSummary := by
   s4_check_equality
 
 private theorem rightRightChecked :
     replaySummaryWithCachedRows (caseY.get 10) (caseY.get 11)
       rightRightRows = rightRightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_sharedEntries
+      (replaySummaryWithSharedEntries_eq_of_integerRows rightRightCheckedIntegerRows)
 
 private theorem rightCombined :
     rightLeftSummary.combine rightRightSummary = rightSummary := by
