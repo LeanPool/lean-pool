@@ -52,19 +52,6 @@ private theorem observed_probe_injection_bind {J : Type} [Fintype J] [DecidableE
       simpa only [List.length_cons] using Nat.add_right_cancel (h.trans hn.symm)
     rw [ih q.2 he]
 
-private theorem cross_occurrence_map {I J : Type} (f : I → J) (r : J → ℝ) (l : List I) :
-    Call29.occurrenceProduct r (l.map f) = Call29.occurrenceProduct (fun i ↦ r (f i)) l := by
-  induction l with
-  | nil => rfl
-  | cons i l ih => simp only [List.map_cons, Call29.occurrenceProduct, ih]
-
-private theorem cross_occurrence_append {J : Type} (r : J → ℝ) (u v : List J) :
-    Call29.occurrenceProduct r (u++v) = Call29.occurrenceProduct r u *
-      Call29.occurrenceProduct r v := by
-  induction u with
-  | nil => simp [Call29.occurrenceProduct]
-  | cons i u ih => simp only [List.cons_append, Call29.occurrenceProduct, ih, mul_assoc]
-
 private theorem cross_occurrence_product (f : Fin 4 → ℝ) :
     Call29.occurrenceProduct f (List.finRange 4) = ∏ i, f i := by
   have h (l : List (Fin 4)) :
@@ -126,7 +113,7 @@ theorem nativeProfile_four_bridge_measured_product_exact {ι Ω : Type}
     List.pairwise_ofFn.mpr (fun i j hij ↦ hCov i j (by simpa only [hc, ha] using hsep i j hij))
   have hRep (w : Ω) : Call29.occurrenceProduct (fun j ↦ X w j) (List.ofFn p ++ List.ofFn s) =
       W (z w) * ∏ i, z w (t i) := by
-    simp only [List.ofFn_eq_map, cross_occurrence_append, cross_occurrence_map]
+    simp only [List.ofFn_eq_map, Call29.occurrenceProduct_append, Call29.occurrenceProduct_map]
     rw [cross_occurrence_product (fun i ↦ X w (s i))]
     rfl
   have hObs : Measurable (Call34.observe (ι := ι) (H := (H : ℝ))) :=

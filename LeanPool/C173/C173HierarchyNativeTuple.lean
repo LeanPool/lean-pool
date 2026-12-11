@@ -5,6 +5,7 @@ Authors: AbPh project (AI-generated Lean proofs)
 -/
 module
 
+public import LeanPool.C173.C173Call40ConditionalTupleCandidate
 public import LeanPool.C173.C173HierarchyWickJoin
 public import LeanPool.C173.C173NativeConditionalWick
 
@@ -26,7 +27,7 @@ open Call04 Call40 Pathwise
 physical action vertex; the flag selects the literal spatial row. -/
 def hierarchyLegRow {U : Type} [DecidableEq U] {c : ℕ}
     (K : Matrix U U ℝ) (site : Fin c → U) (a : Fin c × Bool) (j : U) : ℝ :=
-  if a.2 then K (site a.1) j else if site a.1 = j then 1 else 0
+  legRow K (site a.1) a.2 j
 
 /-- Evaluations of transformed or ordinary legs at the same single
 physical clock for each vertex, with the flags retained. -/
@@ -37,11 +38,7 @@ def hierarchyLegs {U : Type} [Fintype U] [DecidableEq U] {c : ℕ} {H : ℝ}
 
 /-- Fixed weights of the two endpoints, bulk transformed quartic, bulk
 trace and bulk sextic; no diagram multiplicity is absorbed here. -/
-def hierarchyVertexWeight (T : ℝ) : VertexKind → ℝ
-  | .endpointZero | .endpointHorizon => (8*T)⁻¹
-  | .force => (2*T)⁻¹
-  | .trace => -(3/2)
-  | .sextic => (4*T)⁻¹
+def hierarchyVertexWeight (T : ℝ) : VertexKind → ℝ := vertexWeight T
 
 /-- Actual physical action-tuple integrand at fixed clocks, conditional
 on the observed scalar path, and summed over the original site maps. -/

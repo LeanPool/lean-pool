@@ -238,9 +238,8 @@ theorem nativeProfile_four_probe_clock_word_reduction {ι Ω Ω' Ω'' : Type}
     W y * rowValue (nativeProfilePhysicalMean α y t) (nativeProfilePhysicalColor α κ T t) r
   let B (r : Row (Fin 4 × Bool)) (y : Call34.BrightPath H) := ∫ t, Z r y t ∂τ
   let V (r : Row (Fin 4 × Bool)) := ∫ y, B r y ∂ν
-  have hPos (g : PairGraph) : (pairStiffness g α κ).PosDef := by
-    rw [StaticEq30.pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (StaticEq30.pairSimpleGraph g) hα hκ
+  have hPos (g : PairGraph) : (pairStiffness g α κ).PosDef :=
+    StaticEq30.pairStiffness_posDef g hα hκ
   have hBi (r : Row (Fin 4 × Bool)) : Integrable (B r) ν :=
     four_witness_row_clock_integrable G h16 hα hκ hT R₀ h₀i hH a b c kind r
   have hZi (r : Row (Fin 4 × Bool)) (y : Call34.BrightPath H) : Integrable (Z r y) τ := by

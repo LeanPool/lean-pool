@@ -72,6 +72,12 @@ theorem pairStiffness_eq_harmonicGraphMatrix (G : PairGraph) (α κ : ℝ) :
       simp [pairStiffness, harmonicGraphMatrix, SimpleGraph.lapMatrix, SimpleGraph.degMatrix,
         SimpleGraph.adjMatrix, Call38.diag, Call38.A, hadj, h, ha]
 
+/-- Positive trap and nonnegative coupling give positive-definite pair stiffness. -/
+theorem pairStiffness_posDef (G : PairGraph) {α κ : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) :
+    (pairStiffness G α κ).PosDef := by
+  rw [pairStiffness_eq_harmonicGraphMatrix]
+  exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+
 private theorem initial_meas_bright : Measurable (initialBright : (Site → ℝ) → ℝ) := by
   unfold initialBright
   fun_prop

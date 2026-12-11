@@ -27,11 +27,6 @@ namespace C173.StaticEq30
 open Call38 (PairGraph Site pairStiffness)
 open RootDensity (initialBright)
 
-private theorem actual_stiffness_posDef (G : PairGraph) {α κ : ℝ}
-    (hα : 0 < α) (hκ : 0 ≤ κ) : (pairStiffness G α κ).PosDef := by
-  rw [pairStiffness_eq_harmonicGraphMatrix]
-  exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
-
 /-- The literal normalized shifted-kernel static Gibbs quotient is measurable
 in the scalar observation, including under its total real definition. -/
 theorem normalized_scalar_quotient_measurable (G : PairGraph) (α κ T u : ℝ) :
@@ -82,7 +77,7 @@ theorem normalized_scalar_quotient_first_order (G : PairGraph) {α κ T : ℝ}
   have hp₁ : (1 : ℝ≥0∞) ≤ p := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hp
   have hp₀ : (p : ℝ≥0∞) ≠ 0 := by exact_mod_cast hp
   have hβ := Call36.staticQuartic_memLp (pairStiffness G α κ)
-    (actual_stiffness_posDef G hα hκ) hT p hp
+    (pairStiffness_posDef G hα hκ) hT p hp
   have hE : E < ∞ := hβ.eLpNorm_lt_top
   have hβn (x : Site → ℝ) : 0 ≤ β x := by
     unfold β Call36.staticQuartic

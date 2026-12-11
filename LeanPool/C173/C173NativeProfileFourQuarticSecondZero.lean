@@ -92,9 +92,8 @@ theorem nativeProfile_four_probe_common_quartic_second_zero
   let : IsFiniteMeasure μ' := Measure.isFiniteMeasure_map P' _
   have hOwn : μ'.map obs = ν := native_harmonic_observation_law_eq Γ Γ rfl hα hk hκ hT
     shifted path hshifted hind hH
-  have hK' : (pairStiffness g α k).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef Γ hα hk
+  have hK' : (pairStiffness g α k).PosDef :=
+    StaticEq30.pairStiffness_posDef g hα hk
   have hCast : (K' : Site → Site → ℝ) = pairStiffness g α k :=
     (pairStiffness_eq_harmonicGraphMatrix g α k).symm
   let sh := physicalSecondClockCast hCast shifted

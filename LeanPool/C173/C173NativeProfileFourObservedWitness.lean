@@ -7,6 +7,7 @@ module
 public import LeanPool.C173.C173NativeProfileFourBridgeGaussian
 public import LeanPool.C173.C173HierarchyObservedLikelihood
 public import LeanPool.C173.C173NativeProfileFourProbeHilbert
+import LeanPool.C173.C173GaussianOccurrenceMoments
 import Mathlib.Data.List.OfFn
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
@@ -28,25 +29,11 @@ def nativeProfileFourBridgeProbe {H : ℝ} (α : ℝ) (a b c : Fin 4 → Horizon
     measuredBrightBridge α (fun t : Horizon H ↦ (t : ℝ)) (fun t (z : Call34.BrightPath H) ↦ z t)
       (a i) (b i) (c i) y) (List.finRange 4)
 
-private theorem product_continuous {X : Type*} [TopologicalSpace X] {J : Type}
-    {r : J → X → ℝ} (hr : ∀ i, Continuous (r i)) (l : List J) :
-    Continuous (fun x ↦ C173.Call29.occurrenceProduct (fun i ↦ r i x) l) := by
-  induction l with
-  | nil => exact continuous_const
-  | cons i l ih => exact (hr i).mul ih
-
-private theorem occurrence_map {I J : Type} (f : I → J) (r : J → ℝ) (l : List I) :
-    C173.Call29.occurrenceProduct r (l.map f) = C173.Call29.occurrenceProduct (fun i ↦ r (f
-      i)) l := by
-  induction l with
-  | nil => rfl
-  | cons i l ih => simp only [List.map_cons, C173.Call29.occurrenceProduct, ih]
-
 /-- The finite-date witness is continuous on the original readout space. -/
 theorem nativeProfileFourBridgeProbe_continuous {H : ℝ} (α : ℝ) (a b c : Fin 4 → Horizon H) :
     Continuous (nativeProfileFourBridgeProbe α a b c) := by
   unfold nativeProfileFourBridgeProbe
-  apply product_continuous
+  apply Call29.continuous_occurrenceProduct
   intro i
   unfold measuredBrightBridge
   fun_prop
@@ -89,10 +76,10 @@ theorem nativeProfile_four_bridge_observed_memLp_centered {ι Ω : Type}
   change V.PosSemidef at hPSD
   change HasLaw X (multivariateGaussian 0 V) P at hLaw
   have hRep (w : Ω) : Call29.occurrenceProduct (fun j ↦ X w j) l = W (z w) := by
-    simp only [l, List.ofFn_eq_map, occurrence_map]
+    simp only [l, List.ofFn_eq_map, Call29.occurrenceProduct_map]
     rfl
   have hP : MemLp (W ∘ z) 2 P :=
-    (nativeProfile_measured_probe_product_memLp hPSD hLaw l).ae_eq (Eventually.of_forall hRep)
+    (nativeProfile_measured_probe_product_memLp hLaw l).ae_eq (Eventually.of_forall hRep)
   have hMean : (∫ ω, W (z ω) ∂P) = 0 := by
     have h0 := nativeProfile_measured_probe_injection hPSD hLaw l []
       (List.pairwise_ofFn.mpr fun i j hij ↦

@@ -23,11 +23,6 @@ namespace C173.StaticEq30
 open Call38 (PairGraph Site pairStiffness)
 open RootDensity (initialBright harmonicGraphMatrix)
 
-private theorem staticStiffness_posDef (G : PairGraph) {α κ : ℝ}
-    (hα : 0 < α) (hκ : 0 ≤ κ) : (pairStiffness G α κ).PosDef := by
-  rw [pairStiffness_eq_harmonicGraphMatrix]
-  exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
-
 /-- The observed exponential and degree-four donor evaluated under the
 literal shifted Gibbs kernel have a fifth-order discrepancy in every
 positive integer Lp of the physical harmonic scalar readout. -/
@@ -48,7 +43,7 @@ theorem scalarKernel_taylor_error (G : PairGraph) {α κ T : ℝ}
     initial_reference_isProbability G hα hκ hT
   have hk : condDistrib id B Q =ᵐ[Q.map B] K := scalarKernel_condDistrib G hα hκ hT
   obtain ⟨E,hE,herr⟩ := Call36.static_observed_donor_error (pairStiffness G α κ)
-    (staticStiffness_posDef G hα hκ) hT p hp
+    (pairStiffness_posDef G hα hκ) hT p hp
   refine ⟨E,hE, ?_⟩
   intro u hu
   let F (x : Site → ℝ) := Real.exp (-u*Call36.staticQuartic T x)
@@ -79,7 +74,7 @@ theorem gibbsDenominator_taylor_error (G : PairGraph) {α κ T : ℝ}
   let _ : IsProbabilityMeasure (gibbsMeasure 0 0 (pairStiffness G α κ) T) :=
     initial_reference_isProbability G hα hκ hT
   obtain ⟨E,hE,herr⟩ := Call36.static_unnormalized_donor_error (pairStiffness G α κ)
-    (staticStiffness_posDef G hα hκ) hT 1 (by decide)
+    (pairStiffness_posDef G hα hκ) hT 1 (by decide)
   refine ⟨E,hE, ?_⟩
   intro u hu
   let F (x : Site → ℝ) := Real.exp (-u*Call36.staticQuartic T x)
@@ -115,7 +110,7 @@ theorem gibbsDonor_average (G : PairGraph) {α κ T : ℝ}
   let _ : IsProbabilityMeasure (gibbsMeasure 0 0 (pairStiffness G α κ) T) :=
     initial_reference_isProbability G hα hκ hT
   obtain ⟨_,_,h⟩ := Call36.static_unnormalized_donor_error (pairStiffness G α κ)
-    (staticStiffness_posDef G hα hκ) hT 1 (by decide)
+    (pairStiffness_posDef G hα hκ) hT 1 (by decide)
   have hJ := (h u hu).2.1
   rw [Nat.cast_one] at hJ
   have hi : Integrable (Call36.staticDonorJet (ι := Site) T u) (initialReference G α κ T) :=

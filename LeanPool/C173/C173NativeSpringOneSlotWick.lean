@@ -57,20 +57,20 @@ theorem actual_spring_one_slot_centered_square
     simp_rw [sub_mul]
     exact (by simpa only [C173.Call29.occurrenceProduct, l, occurrence_replicate, pow_two,
       mul_assoc]
-      using (actual_spring_gaussian_occurrence hC hX (u::u::l)).1 :
+      using (actual_spring_gaussian_occurrence hX (u::u::l)).1 :
       Integrable (fun w => X w u ^ 2 * X w s ^ n) P).sub
       (by simpa only [l, occurrence_replicate] using
-        ((actual_spring_gaussian_occurrence hC hX l).1.const_mul (C u u)))
+        ((actual_spring_gaussian_occurrence hX l).1.const_mul (C u u)))
   have hf : Integrable f P := by
     dsimp only [f]
     simp_rw [sub_mul]
     exact (by simpa only [C173.Call29.occurrenceProduct, l, occurrence_replicate, pow_two,
       mul_assoc]
-      using (actual_spring_gaussian_occurrence hC hX (u::u::v::v::l)).1 :
+      using (actual_spring_gaussian_occurrence hX (u::u::v::v::l)).1 :
       Integrable (fun w => X w u ^ 2 * (X w v ^ 2 * X w s ^ n)) P).sub
       (by simpa only [C173.Call29.occurrenceProduct, l, occurrence_replicate, pow_two,
         mul_assoc] using
-         ((actual_spring_gaussian_occurrence hC hX (v::v::l)).1.const_mul (C u u)))
+         ((actual_spring_gaussian_occurrence hX (v::v::l)).1.const_mul (C u u)))
   calc
     _ = ∫ w, f w-(C v v) * g w ∂P := by
       apply integral_congr_ae

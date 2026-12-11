@@ -105,14 +105,6 @@ private theorem graph_potential_coercive {a₀ : ℝ} {θ : NativeGraphParams}
     zero_div, add_zero] at hp ⊢
   linarith only [hp, hq]
 
-omit [DecidableEq ι] in
-private theorem integrable_graph_gaussian {c : ℝ} (hc : 0 < c) :
-    Integrable (fun x : ι → ℝ ↦ Real.exp (-c * radiusSq x)) := by
-  rw [volume_pi]
-  simpa only [radiusSq, Finset.mul_sum, Real.exp_sum] using
-    Integrable.fintype_prod (μ := fun _ : ι ↦ (volume : Measure ℝ))
-      (fun _ ↦ integrable_exp_neg_mul_sq hc)
-
 private theorem graph_partition_mixed_bound {T amin : ℝ} (hT : 0 < T) (ha : 0 < amin)
     (w : List NativeGraphParams) :
     ∃ A : (ι → ℝ) → ℝ, Integrable A ∧
@@ -125,7 +117,7 @@ private theorem graph_partition_mixed_bound {T amin : ℝ} (hT : 0 < T) (ha : 0 
   let n := 2 * w.length
   let B := (n.factorial : ℝ)/c ^ n
   refine ⟨fun x ↦ (C * B * Real.exp c) * Real.exp (-c * radiusSq x),
-    (integrable_graph_gaussian hc).const_mul _, fun θ h₁ h₂ h₃ x ↦ ?_⟩
+    (integrable_exp_neg_radius_volume hc).const_mul _, fun θ h₁ h₂ h₃ x ↦ ?_⟩
   let r := radiusSq x
   have hr : 0 ≤ r := sum_nonneg (fun _ _ ↦ sq_nonneg _)
   have hj := Real.pow_div_factorial_le_exp (c * (1 + r)) (by positivity) n

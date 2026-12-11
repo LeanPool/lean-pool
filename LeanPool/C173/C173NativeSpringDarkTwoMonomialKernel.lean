@@ -17,15 +17,6 @@ namespace C173.SpringBridge
 
 open C173.Pathwise C173.RootDensity C173.Call38 C173.Call43
 
-private theorem native_spring_occurrenceProduct_map {L R : Type}
-    (x : R → ℝ) (f : L → R) (l : List L) :
-    Call29.occurrenceProduct x (l.map f) =
-      Call29.occurrenceProduct (fun i => x (f i)) l := by
-  induction l with
-  | nil => rfl
-  | cons i l ih =>
-    simp only [List.map_cons, Call29.occurrenceProduct, ih]
-
 /-- Original kernel between two independently indexed physical dark
 monomials, continuous on the whole actual two-clock domain. When the
 two words have opposite parity (left odd), it vanishes identically. -/
@@ -67,12 +58,12 @@ theorem native_spring_dark_two_monomial_kernel
       (fun x => Call29.occurrenceProduct (Y p x) ℓ) = J p.1 := by
     funext x
     change Call29.occurrenceProduct (Y p x) (l.map Sum.inl) = J p.1 x
-    exact native_spring_occurrenceProduct_map (Y p x) Sum.inl l
+    exact Call29.occurrenceProduct_map (Y p x) Sum.inl l
   have hK' (p : S) :
       (fun x => Call29.occurrenceProduct (Y p x) q) = K p.2 := by
     funext x
     change Call29.occurrenceProduct (Y p x) (r.map Sum.inr) = K p.2 x
-    exact native_spring_occurrenceProduct_map (Y p x) Sum.inr r
+    exact Call29.occurrenceProduct_map (Y p x) Sum.inr r
   have read (p : S) :
       cov[fun x => Call29.occurrenceProduct (Y p x) ℓ,
           fun x => Call29.occurrenceProduct (Y p x) q;μ] = cov[J p.1, K p.2;μ] := by

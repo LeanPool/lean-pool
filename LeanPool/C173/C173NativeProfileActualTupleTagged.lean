@@ -146,7 +146,7 @@ theorem nativeProfile_actual_tuple_eq_tagged {Ω : Type*} [MeasurableSpace Ω]
         l.1)) := by
     funext l j
     rcases l with ⟨i, b⟩
-    cases b <;> simp [a, Call43.pairLegRow, hierarchyLegRow, Matrix.one_apply, K]
+    cases b <;> simp [a, Call43.pairLegRow, hierarchyLegRow, Call40.legRow, Matrix.one_apply, K]
   have hLeg : hierarchyLegs K (natSite ∘ f) t =
       Call43.pairLabels G α κ a (fun l ↦ natSite (f l.1)) (fun l ↦ t l.1) := by
     unfold hierarchyLegs Call43.pairLabels

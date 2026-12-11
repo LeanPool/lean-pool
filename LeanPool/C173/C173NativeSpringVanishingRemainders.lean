@@ -36,7 +36,7 @@ theorem actual_spring_centered_pair_occurrence
   have h (w : Ω) : f w = (f₀-f₁-f₂ + f₃) w := by
     simp only [f, f₀, f₁, f₂, f₃, F, C173.Call29.occurrenceProduct, Pi.add_apply, Pi.sub_apply]
     ring
-  have hM (s : List I) := actual_spring_gaussian_occurrence hC hX s
+  have hM (s : List I) := actual_spring_gaussian_occurrence hX s
   have i₀ : Integrable f₀ P := (hM _).1
   have i₁ : Integrable f₁ P := (hM _).1.const_mul _
   have i₂ : Integrable f₂ P := (hM _).1.const_mul _
@@ -63,7 +63,7 @@ theorem actual_spring_linear_pair_zero
     {Ω : Type*} {I : Type} [MeasurableSpace Ω] [Fintype I] [DecidableEq I] {P : Measure Ω}
     {X : Ω → EuclideanSpace ℝ I} {C : Matrix I I ℝ} (hC : C.PosSemidef)
     (hX : HasLaw X (multivariateGaussian 0 C) P) (u v s t : I)
-    (huv : C u v = 0) (_hvu : C v u = 0) :
+    (huv : C u v = 0) :
     (∫ w, (X w u ^ 2-C u u) * (X w v ^ 2-C v v) * (X w s * X w t) ∂P) = 0 := by
   have h := (actual_spring_centered_pair_occurrence hC hX u v [s, t]).2
   simp only [C173.Call29.occurrenceProduct, mul_one] at h

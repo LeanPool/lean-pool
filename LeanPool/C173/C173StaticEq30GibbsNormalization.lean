@@ -161,9 +161,8 @@ private theorem action_power_integrable (G : PairGraph) {α κ T : ℝ}
     (gibbsMeasure 0 0 (pairStiffness G α κ) T)
   let _ : IsProbabilityMeasure (gibbsMeasure 0 0 (pairStiffness G α κ) T) :=
     initial_reference_isProbability G hα hκ hT
-  have hK : (pairStiffness G α κ).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+  have hK : (pairStiffness G α κ).PosDef :=
+    StaticEq30.pairStiffness_posDef G hα hκ
   have hz (x : Site → ℝ) : 0 ≤ Call36.staticQuartic T x := by
     unfold Call36.staticQuartic
     positivity

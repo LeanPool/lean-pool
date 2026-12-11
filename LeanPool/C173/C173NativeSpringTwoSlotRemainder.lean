@@ -141,7 +141,7 @@ theorem actual_original_harmonic_bridge_two_time_remainders
     exact measured_bright_bridge_covariance α T time f 3 4 5 bLabel hL hCV
   change (∫ w, W w * (Y s w * Y t w) ∂P) = 0 ∧ _
   refine ⟨?_, ?_⟩
-  · have h := actual_spring_linear_pair_zero hC hX i j k e hij hji
+  · have h := actual_spring_linear_pair_zero hC hX i j k e hij
     rw [hii, hjj] at h
     exact h
   · intro hUs hVs m n

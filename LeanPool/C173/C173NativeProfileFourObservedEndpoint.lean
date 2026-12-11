@@ -8,6 +8,7 @@ public import LeanPool.C173.C173NativeProfileFourObservedWitness
 public import LeanPool.C173.C173NativeProfileFourProbeAnnihilation
 import Mathlib.Data.List.FinRange
 import Mathlib.Tactic.Ring
+import LeanPool.C173.C173GaussianOccurrenceMoments
 
 /-! # Four measured probes kill fewer than four native occupied time slots -/
 @[expose] public section
@@ -17,27 +18,6 @@ open scoped NNReal ENNReal ProbabilityTheory
 namespace C173.Call47
 
 open Pathwise RootDensity Hierarchy C173.SpringBridge
-
-private theorem observed_occurrence_map {I J : Type} (f : I → J) (r : J → ℝ) (l : List I) :
-    C173.Call29.occurrenceProduct r (l.map f) = C173.Call29.occurrenceProduct (fun i ↦ r (f
-      i)) l := by
-  induction l with
-  | nil => rfl
-  | cons i l ih => simp only [List.map_cons, C173.Call29.occurrenceProduct, ih]
-
-private theorem observed_occurrence_append {J : Type} (r : J → ℝ) (u v : List J) :
-    C173.Call29.occurrenceProduct r (u++v) =
-      C173.Call29.occurrenceProduct r u * C173.Call29.occurrenceProduct r v := by
-  induction u with
-  | nil => simp [C173.Call29.occurrenceProduct]
-  | cons i u ih => simp only [List.cons_append, C173.Call29.occurrenceProduct, ih, mul_assoc]
-
-private theorem observed_occurrence_continuous {X : Type*} [TopologicalSpace X] {J : Type}
-    {r : J → X → ℝ} (hr : ∀ i, Continuous (r i)) (l : List J) :
-    Continuous (fun x ↦ C173.Call29.occurrenceProduct (fun i ↦ r i x) l) := by
-  induction l with
-  | nil => exact continuous_const
-  | cons i l ih => exact (hr i).mul ih
 
 /-- The actual four-date-probe product annihilates every monomial of
 the original harmonic path if some probe has zero covariance against
@@ -120,7 +100,7 @@ theorem nativeProfile_four_bridge_observed_annihilates_of_absent {ι Ω D : Type
   let F (y : Call34.BrightPath H) := W y * C173.Call29.occurrenceProduct (fun i ↦ y (d i)) w
   have hRep (u : Ω) : C173.Call29.occurrenceProduct (fun j ↦ X u j)
       (List.ofFn p++w.map s) = F (z u) := by
-    simp only [List.ofFn_eq_map, observed_occurrence_append, observed_occurrence_map]
+    simp only [List.ofFn_eq_map, Call29.occurrenceProduct_append, Call29.occurrenceProduct_map]
     rfl
   have hObs : Measurable (Call34.observe (ι := ι) (H := (H : ℝ))) :=
     (ContinuousMap.continuous_postcomp _).measurable
@@ -129,7 +109,7 @@ theorem nativeProfile_four_bridge_observed_annihilates_of_absent {ι Ω D : Type
   have hz : AEMeasurable z P := hObs.comp_aemeasurable hState
   have hν : ν = P.map z := hObs.aemeasurable.map_map_of_aemeasurable hState
   have hFc : Continuous F := (nativeProfileFourBridgeProbe_continuous α a b c).mul
-    (observed_occurrence_continuous (fun i ↦ continuous_eval_const (d i)) w)
+    (Call29.continuous_occurrenceProduct (fun i ↦ continuous_eval_const (d i)) w)
   change (∫ y, F y ∂ν) = 0
   rw [hν, integral_map hz hFc.measurable.aestronglyMeasurable]
   apply (integral_congr_ae (Eventually.of_forall fun u ↦ (hRep u).symm)).trans
