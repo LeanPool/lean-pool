@@ -1,0 +1,94 @@
+slug: anomalous-regularization
+title: Anomalous regularization of passive scalars up to the Obukhov–Corrsin exponent
+summary: >-
+  Constructs a periodic divergence-free drift that gives uniform positive-time Hölder
+  regularity and exponential variance decay for passive scalars on the two-dimensional
+  torus along diffusivity bands accumulating at zero. The construction also gives
+  local regularity in moving tubes and compactness and transport equations for
+  global and local vanishing-diffusivity limits.
+branch: analysis of partial differential equations
+entry_module: LeanPool.AnomalousRegularization
+authors:
+- Scott Armstrong
+- Vlad Vicol
+source:
+  title: Anomalous regularization of passive scalars up to the Obukhov–Corrsin exponent
+  url: https://hexagonmath.org/2611.00165v1
+  upstream_url: https://github.com/scottnarmstrong/AVAnomalousRegularization/tree/49cf93805f946b1b716118d083c8680d07bac0ea
+  github_repo: scottnarmstrong/AVAnomalousRegularization
+  commit: 49cf93805f946b1b716118d083c8680d07bac0ea
+  announcement_date: '2026-11-06'
+  announcement_url: https://hexagonmath.org/2611.00165v1
+  palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-06-000001&version=1
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  Armstrong and Vicol developed the mathematics, specified the main statements,
+  and directed the formalization. The upstream record credits the Lean code to
+  Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.1 Sol, and GPT-6 Luna.
+main_declarations:
+- AVRegularity.PaperFacing.paper_main_results
+- AVRegularity.interior_regularity_and_dissipation
+- AVRegularity.local_interior_regularity
+- AVRegularity.vanishing_diffusivity_limits
+- AVRegularity.vanishing_diffusivity_limits_local
+main_results:
+- declaration: AVRegularity.PaperFacing.paper_main_results
+  source_ref: >-
+    Theorems A and B (Section 3), Theorem C (Section 9.4), and Corollary D
+    (Section 9.5), with shared parameters
+  informal: >-
+    For every admissible exponent and fast profile, there is a single
+    scale threshold above which the stream recursion gives one limit
+    drift satisfying the global regularity and dissipation estimates,
+    the moving-tube theorem, and the global and local transport-limit
+    conclusions.
+- declaration: AVRegularity.interior_regularity_and_dissipation
+  source_ref: Theorems A and B, Section 3, equations (3.2)–(3.6), existential form
+  informal: >-
+    For each 0 < α < 1/3 and 0 < s < (1 − α)/2, one bounded periodic divergence-free
+    α-Hölder drift and one sequence of disjoint diffusivity bands give uniform
+    positive-time spatial C^s regularity for weak solutions with L² data and
+    exponential decay of their variance.
+- declaration: AVRegularity.interior_regularity_construction
+  source_ref: Theorem A, Section 3, equations (3.2)–(3.3)
+  informal: >-
+    The drift obtained from the prescribed stream recursion satisfies the global
+    positive-time C^s estimate, uniformly over the prescribed diffusivity bands.
+- declaration: AVRegularity.uniform_anomalous_dissipation_construction
+  source_ref: Theorem B, Section 3, equations (3.4)–(3.6)
+  informal: >-
+    For the constructed drift and prescribed diffusivity bands, dissipation on
+    each unit time interval is bounded below by a fixed fraction of the variance
+    at its start. The variance satisfies an exponential upper bound.
+- declaration: AVRegularity.local_interior_regularity
+  source_ref: Theorem C, Section 9.4
+  informal: >-
+    Local energy solutions on the outer material tube have continuous representatives
+    on the smaller moving discs. Their spatial C^s estimates are controlled by the
+    normalized L² space-time average on the outer tube.
+- declaration: AVRegularity.vanishing_diffusivity_limits
+  source_ref: Corollary D(a), Section 9.5
+  informal: >-
+    Along diffusivities in the bands tending to zero, weak solutions with uniformly
+    bounded L² initial data have locally uniformly convergent continuous
+    representatives on a subsequence. The limit solves the transport equation,
+    has the weak initial trace, and retains the regularity bounds.
+- declaration: AVRegularity.vanishing_diffusivity_limits_local
+  source_ref: Corollary D(b), Section 9.5
+  informal: >-
+    Bounded local energy solutions with vanishing diffusivity have a subsequence
+    whose continuous representatives converge uniformly on compact subsets of the
+    smaller material tube. The limit solves the transport equation in the interior
+    and satisfies the local estimates.
+tags:
+- advection-diffusion
+- anomalous-dissipation
+- homogenization
+- transport-equations
+msc:
+- 35B65
+- 35B27
+- 35Q35
+- 76F25

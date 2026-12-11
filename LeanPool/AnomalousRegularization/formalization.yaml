@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Anomalous regularization of passive scalars up to the Obukhov–Corrsin exponent
+  description: Constructs a periodic divergence-free drift that gives uniform positive-time
+    Hölder regularity and exponential variance decay for passive scalars on the two-dimensional
+    torus along diffusivity bands accumulating at zero. The construction also gives
+    local regularity in moving tubes and compactness and transport equations for global
+    and local vanishing-diffusivity limits.
+  authors:
+  - Scott Armstrong
+  - Vlad Vicol
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35B65
+  - 35B27
+  - 35Q35
+  - 76F25
+sources:
+- title: Anomalous regularization of passive scalars up to the Obukhov–Corrsin exponent
+  relationship: formalizes
+  id: https://hexagonmath.org/2611.00165v1
+  location: Theorems A and B in Section 3, and Theorem C and Corollary D in Section 9
+related_formalizations:
+- name: scottnarmstrong/AVAnomalousRegularization
+  id: https://github.com/scottnarmstrong/AVAnomalousRegularization
+  relationship: adapts
+  note: 'Source revision recorded on import: 49cf93805f946b1b716118d083c8680d07bac0ea.'
+- name: Anomalous diffusion by fractal homogenization
+  id: https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/anomalous-diffusion-fractal-homogenization.yaml
+  relationship: builds-on
+  note: Reuses the periodic Sobolev and Galerkin infrastructure, smooth flow estimates,
+    and shear correctors.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AVRegularity.PaperFacing.paper_main_results
+  - declaration: AVRegularity.interior_regularity_and_dissipation
+  - declaration: AVRegularity.local_interior_regularity
+  - declaration: AVRegularity.vanishing_diffusivity_limits
+  - declaration: AVRegularity.vanishing_diffusivity_limits_local
+  - declaration: AVRegularity.interior_regularity_construction
+  - declaration: AVRegularity.uniform_anomalous_dissipation_construction
+automation:
+  methods:
+  - method: agent
+    models:
+    - claude-opus-5-5
+    - claude-sonnet-5-5
+    - gpt-6.1-sol
+    - gpt-6-luna
+    framework: Claude Code and Codex, directed by Scott Armstrong and Vlad Vicol.
+  notes: Lean Pool records the proofs as predominantly AI-generated. Armstrong and
+    Vicol developed the mathematics, specified the main statements, and directed the
+    formalization. The upstream record credits the Lean code to Claude Opus 5.5, Claude
+    Sonnet 5.5, GPT-6.1 Sol, and GPT-6 Luna.
+review:
+  status: author-verified
+  reviewers:
+  - Scott Armstrong
+  - Vlad Vicol
+  notes: The mathematical authors report reviewing the precise statements against
+    the manuscript.
