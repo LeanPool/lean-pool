@@ -61,7 +61,7 @@ main_results:
     divided by g^8 tends to one quarter of the squared norm of the full path coefficient, a positive limit.
     Physical harmonic and positive-coupling path families are
     supplied; harmonic initial states and noise are independent.
-  source_ref: C173 post-critic final, Section 5.3, Theorem 5 and Eq. (30); date-zero projection and fixed-window
+  source_ref: C173 post-critic final, Section 5.3, Theorem 5 and Eq. (31), the date-zero projection and fixed-window
     path coefficient.
 - declaration: C173.StaticEq30.actual_static_density_eq30
   informal: For positive trap and temperature, nonnegative spring, supplied harmonic Rook and Shrikhande
@@ -90,8 +90,9 @@ main_results:
 - declaration: C173.Call47.nativeProfile_actual_theorem6
   informal: For positive trap, spring, temperature and a positive fixed window, the theorem constructs
     a master rectangle and a positive radius. Each search box is closed, with the baseline trap and
-    spring strictly inside their intervals and the quartic interval starting at zero with a positive
-    upper endpoint. For all such boxes within the radius, the scaled unhalved squared Hellinger infimum
+    spring strictly inside their intervals and each endpoint at most the radius from its baseline.
+    The quartic interval starts at zero and has a positive upper endpoint at most the radius.
+    For each such box, the scaled unhalved squared Hellinger infimum
     over all parameter triples in the box tends to the square of an attained, strictly positive
     three-column Hilbert residual minimum, with an eventual positive lower bound. The supplied harmonic
     baseline Rook and Shrikhande paths have independent initial states and noise. The harmonic
