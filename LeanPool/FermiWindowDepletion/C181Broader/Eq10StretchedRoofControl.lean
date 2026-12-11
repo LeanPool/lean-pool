@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh contributors
 -/
 module
+import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofVolume
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.Analysis.Convex.Topology
@@ -41,9 +42,7 @@ theorem eq10Stretch_exact_mass {d : ℕ} {s : ℝ} (hs : 0 < s)
     simp only [D, LinearMap.det_prodMap, LinearMap.det_id, one_mul, LinearMap.det_ring,
       LinearMap.smul_apply, LinearMap.id_apply, smul_eq_mul, mul_one]
   have k0 : 0 ≤ k := inv_nonneg.mpr (pow_nonneg hs.le _)
-  let _ : (volume : Measure ((Fin d → ℝ) × ℝ)).IsAddHaarMeasure := by
-    rw [Measure.volume_eq_prod]
-    infer_instance
+  let := physicalRoofVolume_isAddHaarMeasure d
   rw [← scale, Measure.addHaar_image_linearMap, detD, abs_of_nonneg k0,
     ENNReal.toReal_ofReal_mul _ _ k0]
   dsimp only [k]
