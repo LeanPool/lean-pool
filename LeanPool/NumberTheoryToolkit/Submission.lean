@@ -6,7 +6,9 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
+public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
+public import LeanPool.NumberTheoryToolkit.OrderOfTraceMatrix
 public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
 public import LeanPool.NumberTheoryToolkit.RationalDigitsPeriodic
 public import LeanPool.NumberTheoryToolkit.SigmaRatio
@@ -79,3 +81,36 @@ public theorem problem_zmod_pow_mul_carmichael_add_one :
         ∀ (k : ℕ) (a : ZMod n),
           a ^ (HMul.hMul (β := ℕ) k ((ArithmeticFunction.carmichael : ℕ → ℕ) n : ℕ) + 1) = a :=
   _root_.Squarefree.zmod_pow_mul_carmichael_add_one
+
+public theorem problem_compAddInv_minpoly_two_mul_cos :
+    ∀ {n : ℕ},
+      3 ≤ n →
+        Polynomial.compAddInv (minpoly ℤ (2 * Real.cos (2 * Real.pi / (↑n : ℝ)))) =
+          Polynomial.cyclotomic n ℤ :=
+  _root_.Polynomial.compAddInv_minpoly_two_mul_cos
+
+public theorem problem_map_minpoly_two_mul_cos_prime :
+    ∀ {p : ℕ} [_hp : Fact (Nat.Prime p)],
+      p ≠ 2 →
+        Polynomial.map (Int.castRingHom (ZMod p))
+            (minpoly ℤ (2 * Real.cos (2 * Real.pi / (↑p : ℝ)))) =
+          HSub.hSub (α := Polynomial (ZMod p)) (β := Polynomial (ZMod p)) Polynomial.X
+              ((Polynomial.C : ZMod p → Polynomial (ZMod p)) 2 : Polynomial (ZMod p)) ^
+            ((p - 1) / 2) :=
+  _root_.Polynomial.map_minpoly_two_mul_cos_prime
+
+public theorem problem_orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt.{u_1} :
+    ∀ {k : Type u_1} [Field k] {p : ℕ} [_hp : Fact (Nat.Prime p)] [CharP k p]
+      {n r m : ℕ},
+      3 ≤ n →
+        n = p ^ r * m →
+          ¬p ∣ m →
+            2 < m →
+              ∀ {α : k},
+                (Polynomial.aeval α : Polynomial ℤ → k)
+                      (minpoly ℤ (2 * Real.cos (2 * Real.pi / (↑n : ℝ)))) =
+                    0 →
+                  orderOf (G := Matrix (Fin 2) (Fin 2) k)
+                      (!![α, -1; 1, 0] : Matrix (Fin 2) (Fin 2) k) =
+                    m :=
+  _root_.Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt

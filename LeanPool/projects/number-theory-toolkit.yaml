@@ -1,5 +1,5 @@
 slug: number-theory-toolkit
-title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
+title: Divisor sums, the Legendre symbol at 3, perfect powers, two series and 2 cos(2π/n)
 summary: Formalizes results used in the Lean development of Euler's papers. For d > 0 and k ≥ 2,
   k σ(d) < σ(dk), so the abundancy index σ(n)/n increases strictly along proper multiples.
   A number n coprime to σ(n) is the only number with index σ(n)/n, and no number has index
@@ -13,7 +13,12 @@ summary: Formalizes results used in the Lean development of Euler's papers. For 
   rational exactly when its digits in a base b ≥ 2 are eventually periodic. For squarefree n,
   every residue a modulo n satisfies a^(k λ(n) + 1) = a, where λ is the Carmichael function.
   For n ≠ 0 the identity with k = 1 characterizes squarefree n. For a Carmichael number n,
-  every residue a satisfies a^n = a.
+  every residue a satisfies a^n = a. Lehmer's theorem identifies the minimal polynomial Ψₙ of
+  2 cos(2π/n) over ℤ for n ≥ 3, as Xᵈ Ψₙ(X + X⁻¹) equals the cyclotomic polynomial Φₙ, with 2d = φ(n).
+  Hence Ψₚ ≡ (X − 2)^((p−1)/2) and Ψ₂ₚ ≡ (X + 2)^((p−1)/2) modulo an odd prime p. For a root α
+  of Ψₙ in a field, the matrix [[α, −1], [1, 0]] has order n in characteristic 0. In
+  characteristic p, with n = pʳ m and p ∤ m, its order is m when m > 2, p when m = 1 (then α = 2),
+  and 2p when m = 2 (then α = −2).
 branch: number theory
 entry_module: LeanPool.NumberTheoryToolkit
 authors:
@@ -27,6 +32,7 @@ source:
     Copyright 2026 Michel Hua. Licensed under the Apache License, Version 2.0.
     Euler's works are in the public domain; the statements are those of the
     transcriptions of the companion repository euler-project.
+    Adapted modules retain copyright (c) 2026 GrothendieckArchivesProofs contributors.
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -40,6 +46,9 @@ main_declarations:
 - hasSum_one_div_two_mul_add_one_pow
 - Real.exists_ratCast_eq_iff_digits_eventually_periodic
 - Squarefree.zmod_pow_mul_carmichael_add_one
+- Polynomial.compAddInv_minpoly_two_mul_cos
+- Polynomial.map_minpoly_two_mul_cos_prime
+- Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt
 main_results:
 - declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
   informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
@@ -100,6 +109,45 @@ main_results:
   informal: For n ≠ 0, n is squarefree if and only if a^(λ(n) + 1) = a for every a in ℤ/nℤ.
 - declaration: Nat.IsCarmichael.zmod_pow_eq_self
   informal: A Carmichael number n satisfies a^n = a for every a in ℤ/nℤ, coprime to n or not.
+- declaration: Polynomial.compAddInv_minpoly_two_mul_cos
+  informal: For n ≥ 3, the minimal polynomial Ψₙ of 2 cos(2π/n) over ℤ satisfies
+    X^(deg Ψₙ) Ψₙ(X + X⁻¹) = Φₙ(X), where Φₙ is the n-th cyclotomic polynomial.
+  source_ref: >-
+    D. H. Lehmer, "A note on trigonometric algebraic numbers", Amer. Math. Monthly 40
+    (1933), 165–166, doi:10.2307/2301023.
+    The identity is restated as Eq. (1) in [Tangsupphathawat, Komatsu and Laohakosol
+    (2018)](https://cs.uwaterloo.ca/journals/JIS/VOL21/Laohakosol/lao8.pdf#page=2).
+- declaration: Polynomial.two_mul_natDegree_minpoly_two_mul_cos
+  informal: For n ≥ 3, the minimal polynomial of 2 cos(2π/n) over ℤ has degree φ(n)/2.
+- declaration: Polynomial.isRoot_cyclotomic_of_aeval_minpoly_two_mul_cos
+  informal: In any field, if ζ ≠ 0 and ζ + ζ⁻¹ is a root of the minimal polynomial Ψₙ of
+    2 cos(2π/n), n ≥ 3, then ζ is a root of the cyclotomic polynomial Φₙ.
+- declaration: Polynomial.map_minpoly_two_mul_cos_prime
+  informal: For an odd prime p, the minimal polynomial of 2 cos(2π/p) over ℤ is congruent to
+    (X − 2)^((p − 1)/2) modulo p.
+- declaration: Polynomial.map_minpoly_two_mul_cos_two_mul_prime
+  informal: For an odd prime p, the minimal polynomial of 2 cos(π/p) over ℤ is congruent to
+    (X + 2)^((p − 1)/2) modulo p.
+- declaration: Matrix.orderOf_eq_orderOf_of_add_inv
+  informal: In a field, for ζ ≠ 0 with ζ² ≠ 1, the matrix [[ζ + ζ⁻¹, −1], [1, 0]] has the same
+    multiplicative order as ζ. This is the pooled Markoff split-torus order theorem
+    after swapping the two coordinates.
+  source_ref: '[BGS.Markoff.rotationOrder_splitTorusTrace](https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120)'
+- declaration: Matrix.orderOf_eq_lcm_of_mul_self_eq_one
+  informal: In a commutative ring R, for s with s² = 1, the order of [[2s, −1], [1, 0]] is the
+    least common multiple of the characteristic of R and the order of s.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos
+  informal: In a field of characteristic 0, for n ≥ 3 and every root α of the minimal polynomial
+    of 2 cos(2π/n), the matrix [[α, −1], [1, 0]] has order n.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt
+  informal: In a field of characteristic p, let n = pʳ m ≥ 3 with p ∤ m and m > 2. For every root
+    α of the minimal polynomial of 2 cos(2π/n), the matrix [[α, −1], [1, 0]] has order m.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_prime_pow
+  informal: In a field of characteristic p, let n = pʳ ≥ 3. Every root α of the minimal
+    polynomial of 2 cos(2π/n) equals 2, and [[α, −1], [1, 0]] has order p.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_two_mul_prime_pow
+  informal: In a field of odd characteristic p, let n = 2pʳ ≥ 3. Every root α of the minimal
+    polynomial of 2 cos(2π/n) equals −2, and [[α, −1], [1, 0]] has order 2p.
 tags:
 - divisor-sums
 - legendre-symbol
@@ -115,3 +163,4 @@ msc:
 - 40A05
 - 11A63
 - 11A51
+- 11R18
