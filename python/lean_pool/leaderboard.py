@@ -1,0 +1,152 @@
+"""Render the GitHub issue that ranks Lean Pool's credited project authors."""
+
+from __future__ import annotations
+
+import argparse
+import re
+from collections import Counter
+from datetime import UTC, datetime
+from itertools import groupby
+from pathlib import Path
+from unicodedata import normalize
+
+from lean_pool.formalization import AI_CREDIT
+from lean_pool.registry import LEGACY, load_document
+
+MARKER = "<!-- lean-pool-leaderboard -->"
+COLLECTIVE_CREDIT = re.compile(r"\b(?:authors|contributors|team)$", re.IGNORECASE)
+ORGANIZATIONS = {
+    "alpha squared labs",
+    "anthropic",
+    "catskills research company",
+    "frenzymath",
+    "google deepmind",
+    "math inc.",
+    "math_xmum",
+    "the flt project",
+}
+NAME_ALIASES = {
+    "antoine de saint-germain": "Antoine de Saint Germain",
+    "arthur f. ramos": "Arthur Freitas Ramos",
+    "boon suan ho": "Ho Boon Suan",
+    "david hulak": "David Barros Hulak",
+    "martin dvorak": "Martin Dvořák",
+    "ruy de queiroz": "Ruy J. G. B. de Queiroz",
+    "yael dillies": "Yaël Dillies",
+}
+MEDALS = {1: "🥇", 2: "🥈", 3: "🥉"}
+
+
+def count_credits(projects: list[dict]) -> Counter[str]:
+    """Count each named author or contributor once per project card."""
+    names: dict[str, str] = {}
+    counts: Counter[str] = Counter()
+    for card in projects:
+        credits = set()
+        for credit in card["authors"] + card.get("contributors", []):
+            name = normalize("NFC", " ".join(credit.split()))
+            name = NAME_ALIASES.get(name.casefold(), name)
+            key = name.casefold()
+            if (
+                not name
+                or key in ORGANIZATIONS
+                or AI_CREDIT.fullmatch(name)
+                or COLLECTIVE_CREDIT.search(name)
+            ):
+                continue
+            names.setdefault(key, name)
+            credits.add(key)
+        counts.update(credits)
+    return Counter({names[key]: count for key, count in counts.items()})
+
+
+def standings(counts: Counter[str]) -> list[tuple[int, str, int]]:
+    """Order by project count, sharing ranks across ties."""
+    ordered = sorted(counts.items(), key=lambda entry: (-entry[1], entry[0].casefold()))
+    rows = []
+    for count, group in groupby(ordered, key=lambda entry: entry[1]):
+        rank = len(rows) + 1
+        rows.extend((rank, name, count) for name, _ in group)
+    return rows
+
+
+def markdown_name(name: str) -> str:
+    """Keep a registry credit literal inside a GitHub Markdown table cell."""
+    escaped = re.sub(r"([\\&<>\[\]`*_~|])", r"\\\1", name)
+    return escaped.replace("@", "<span>@</span>")
+
+
+def render_issue(projects: list[dict], registry_url: str, refreshed: datetime) -> str:
+    """Render the leaders and the expandable remainder of the standings."""
+    rows = standings(count_credits(projects))
+    lines = [
+        MARKER,
+        "## 🏆 Lean Pool Author Leaderboard",
+        "",
+        f"**{len(rows):,} people credited**"
+        f" · **{len(projects):,} projects in the pool**",
+        "",
+        f"Updated **{refreshed:%Y-%m-%d} UTC** · Refreshes on Mondays",
+    ]
+    if rows:
+        lines.extend(render_tables(rows))
+    lines.extend(
+        [
+            "",
+            "Each named author and contributor gets one point per project card. "
+            "Equal scores share a rank. "
+            f"[Project cards for this edition]({registry_url})",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def render_tables(rows: list[tuple[int, str, int]]) -> list[str]:
+    """Draw bars for the leaders and a compact table for everyone else."""
+    table = ["| Rank | Author | Projects |", "|:---:|:---|---:|"]
+    lines = [
+        "",
+        "### The leaders",
+        "",
+        table[0] + " Relative to the leader |",
+        table[1] + " :--- |",
+    ]
+    remaining = []
+    highest = rows[0][2]
+    for rank, name, count in rows:
+        author = markdown_name(name)
+        if rank <= 10:
+            medal = MEDALS.get(rank, "")
+            filled = max(1, round(16 * count / highest))
+            bar = "█" * filled + "░" * (16 - filled)
+            lines.append(f"| {medal} {rank} | **{author}** | **{count}** | `{bar}` |")
+        else:
+            remaining.append(f"| {rank} | {author} | {count} |")
+    if remaining:
+        lines.extend(
+            [
+                "",
+                "<details>",
+                f"<summary>See {len(remaining):,} more authors</summary>",
+                "",
+                *table,
+                *remaining,
+                "",
+                "</details>",
+            ]
+        )
+    return lines
+
+
+def main() -> None:
+    """Print an issue body for the registry in the given checkout."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--registry-url", required=True)
+    arguments = parser.parse_args()
+    projects = load_document(arguments.repo / LEGACY)["projects"]
+    print(render_issue(projects, arguments.registry_url, datetime.now(UTC)), end="")
+
+
+if __name__ == "__main__":
+    main()

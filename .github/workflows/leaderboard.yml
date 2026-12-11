@@ -1,0 +1,46 @@
+name: Weekly leaderboard
+
+on:
+  schedule:
+    - cron: '17 16 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'LeanPool/lean-pool' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            LeanPool/projects
+            python
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+      - name: Render the current standings
+        run: |
+          registry_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/LeanPool/projects"
+          PYTHONPATH=python uv run --project python --locked --no-dev \
+            python -m lean_pool.leaderboard --registry-url "$registry_url" \
+            > "$RUNNER_TEMP/leaderboard.md"
+      - name: Refresh the leaderboard issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: '1298'
+        run: |
+          set -euo pipefail
+          issue="repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER"
+          gh api "$issue" | jq -e '
+            .title == "Leaderboard" and (.body | startswith("<!-- lean-pool-leaderboard -->"))
+          ' >/dev/null
+          jq -n --rawfile body "$RUNNER_TEMP/leaderboard.md" '{body: $body}' \
+            | gh api --method PATCH "$issue" --input - --jq '.html_url'
