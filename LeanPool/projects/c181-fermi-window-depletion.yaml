@@ -92,17 +92,20 @@ main_results:
   informal: For compact convex bodies with nonempty interior in positive dimension and a momentum body
     that has no translate equal to its reflection, its reflection symmetral strictly increases the actual
     depletion rate at every common absolute quota density x below the original mean, including x = 0.
-    Both ordered determinantal count laws and convergence of the two quota sequences are assumed. The
-    theorem gives exact-count and lower-tail limits for both experiments at real radii.
+    Both ordered determinantal count laws, almost-everywhere measurability of both counts at every real
+    radius R ≥ 1, and convergence of the two quota sequences are assumed. The theorem gives exact-count
+    and lower-tail limits for both experiments at real radii.
   source_ref: '[Corollary 3, Eq. (24)](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
     · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Cor3ActualObservedSymmetral.lean)'
 - declaration: C181Broader.cor3_actual_spherical_sea_width_ball_observed
   informal: In positive dimension with a spherical momentum body of arbitrary center and positive radius,
     replacing a compact convex spatial body with nonempty interior by the ball of its mean width gives
     a weakly higher depletion rate, strictly higher unless the body is a translated ball. The same absolute
-    quota density x is admissible in both experiments, including x = 0. Both ordered determinantal laws
-    and convergence of k(R)/R^d to x are assumed. Exact-count and lower-tail limits hold for both experiments
-    at real radii.
+    quota density x is nonnegative and strictly below the original mean, including x = 0. The theorem
+    proves that x also lies strictly below the width-ball mean. Both ordered determinantal laws,
+    almost-everywhere measurability of both counts at every real radius R ≥ 1, and convergence of
+    k(R)/R^d to x are assumed. The comparison and the exact-count and lower-tail limits in both
+    experiments concern this common subtypical quota.
   source_ref: '[Corollary 3, spherical-sea paragraph](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
     · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Cor3ActualWidthBallObserved.lean)'
 msc:
