@@ -493,6 +493,14 @@ def test_main_replaces_a_dependency_cache_that_lacks_compiled_modules():
             in counting["run"]
         )
         assert '"$GITHUB_OUTPUT"' in counting["run"]
+        # The counter's own exit status decides: a pipe would hide its failure
+        # and leave the step green with no output and nothing said.
+        counter = next(
+            line for line in counting["run"].splitlines() if "ci_cache" in line
+        )
+        assert counter.strip().startswith("if PYTHONPATH=python python3 -m lean_pool")
+        assert "|" not in counter
+        assert "::warning title=Dependency cache not checked::" in counting["run"]
         assert deletion["id"] == "delete-dependency-cache"
         assert deletion["if"] == (
             "always() && steps.dependency-builds.outputs.outdated == 'true'"

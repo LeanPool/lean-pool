@@ -571,7 +571,13 @@ jobs:
       - name: Count dependency modules this build compiled
         id: dependency-builds
         if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.dependency-cache.outputs.cache-hit == 'true'
-        run: PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log | tee -a "$GITHUB_OUTPUT"
+        run: |
+          # No pipe after the counter: its failure must reach this test.
+          if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log > "$RUNNER_TEMP/dependency-builds.txt"; then
+            tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/dependency-builds.txt"
+          else
+            echo "::warning title=Dependency cache not checked::Could not count the dependency modules this build compiled. The dependency cache stays as it is."
+          fi
 
       - name: Delete the outdated dependency cache
         id: delete-dependency-cache
@@ -1132,7 +1138,13 @@ jobs:
       - name: Count dependency modules this build compiled
         id: dependency-builds
         if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.dependency-cache.outputs.cache-hit == 'true'
-        run: PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log | tee -a "$GITHUB_OUTPUT"
+        run: |
+          # No pipe after the counter: its failure must reach this test.
+          if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log > "$RUNNER_TEMP/dependency-builds.txt"; then
+            tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/dependency-builds.txt"
+          else
+            echo "::warning title=Dependency cache not checked::Could not count the dependency modules this build compiled. The dependency cache stays as it is."
+          fi
 
       - name: Delete the outdated dependency cache
         id: delete-dependency-cache
