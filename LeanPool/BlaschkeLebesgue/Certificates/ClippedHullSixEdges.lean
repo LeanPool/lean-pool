@@ -75,34 +75,4 @@ theorem clipped_volume_combination_ge_bucket_of_signs
   have hmul := mul_le_mul_of_nonneg_left hLA hm
   exact (add_le_add hbase hmul).trans hv
 
-theorem clipped_volume_combination_ge_secant
-    (checks : ∀ i : Fin 32, ∀ j : Fin 100, edgeSignCheck 128 64 i j 32 100 = true)
-    {S E : ℝ} (hR : 60849 / 100000 ≤ c.radius) (hRS : c.radius ≤ S)
-    (hS : S ^ 2 ≤ 3 / 8) (hE : 0 < E) (hEhi : E ≤ 2 / 25)
-    (hAE : c.totalDeficit ≤ E)
-    {hne : (clippedOuter c.radius (Set.range c.point)).Nonempty} (hR1 : c.radius ≤ 1) :
-    ClippedFormula.combinedBaseline c.radius +
-      ((ClippedFormula.combinedEdge S E - ClippedFormula.combinedEdge S 0) / E) * c.totalDeficit ≤
-      (47 * bodyVolume (clippedInnerBody c.radius (Set.range c.point) hne hR1) -
-        bodyVolume (clippedOuterBody c.radius (Set.range c.point) hne)) / 46 :=
-  c.clipped_volume_combination_ge_secant_of_signs (hne := hne) (fun {_ _} ↦ edgeSigns_of_checks
-      checks)
-    hR hRS hS hE hEhi hAE hR1
-
-theorem clipped_volume_combination_ge_bucket
-    (checks : ∀ i : Fin 32, ∀ j : Fin 100, edgeSignCheck 128 64 i j 32 100 = true)
-    (baselineChecks : ∀ i : Fin 32, baselineSignCheck 128 64 i 32 = true)
-    {R0 S E L : ℝ} (hR0 : 60849 / 100000 ≤ R0) (hR0R : R0 ≤ c.radius)
-    (hRS : c.radius ≤ S) (hS : S ^ 2 ≤ 3 / 8) (hE : 0 < E) (hEhi : E ≤ 2 / 25)
-    (hAE : c.totalDeficit ≤ E) (hLA : L ≤ c.totalDeficit)
-    (hm : 0 ≤ (ClippedFormula.combinedEdge S E - ClippedFormula.combinedEdge S 0) / E)
-    {hne : (clippedOuter c.radius (Set.range c.point)).Nonempty} (hR1 : c.radius ≤ 1) :
-    ClippedFormula.combinedBaseline R0 +
-      ((ClippedFormula.combinedEdge S E - ClippedFormula.combinedEdge S 0) / E) * L ≤
-      (47 * bodyVolume (clippedInnerBody c.radius (Set.range c.point) hne hR1) -
-        bodyVolume (clippedOuterBody c.radius (Set.range c.point) hne)) / 46 :=
-  c.clipped_volume_combination_ge_bucket_of_signs (hne := hne) (fun {_ _} ↦ edgeSigns_of_checks
-      checks) (fun {_} ↦ baselineSign_of_checks baselineChecks)
-    hR0 hR0R hRS hS hE hEhi hAE hLA hm hR1
-
 end BlaschkeLebesgue.BalancedContacts

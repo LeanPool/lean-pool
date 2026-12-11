@@ -156,7 +156,7 @@ theorem checkRow_enclosing_positive_radial_bound {K : ConvexBody Space}
   have hR : 0 < c.radius := by rw [c.radius_eq]; linarith [b.radius_ge_half hK]
   have hnorm := c.toBalancedContacts.direction_norm hR i
   have hpoint : b.radius • c.toBalancedContacts.direction i ∈ b.centeredBody := by
-    rw [← c.radius_eq, c.toBalancedContacts.radius_smul_direction hR i]
+    rw [← c.radius_eq, c.toBalancedContacts.radius_smul_direction hR.ne' i]
     simpa [MinimumEnclosingBall.centeredBody] using c.point_mem i
   have hcontact := radialFunction_eq_of_contact (b.centeredBody_zero_mem_interior hK)
     b.radius_nonneg (fun _ hz ↦ b.centeredBody_norm_le hz) hnorm hpoint

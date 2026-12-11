@@ -198,7 +198,7 @@ theorem checkRow_enclosing_negative_body_bound {K : ConvexBody Space}
   have hR' : 0 < c.radius := by rw [c.radius_eq]; linarith [b.radius_ge_half hK]
   apply checkRow_negative_body_bound (b.centeredBody_width hK) h j
     (c.toBalancedContacts.direction_norm hR' i) hρ hR hcap hx
-  rw [← c.radius_eq, c.toBalancedContacts.radius_smul_direction hR' i]
+  rw [← c.radius_eq, c.toBalancedContacts.radius_smul_direction hR'.ne' i]
   simpa [MinimumEnclosingBall.centeredBody] using c.point_mem i
 
 end BlaschkeLebesgue.Certificates.RadialArithmetic

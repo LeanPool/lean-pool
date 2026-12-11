@@ -51,7 +51,7 @@ theorem continuous_unitSquareSmoothDensity_of_obliquity {a b : ℝ}
   · exact fun p ↦ mul_ne_zero (hW0 p) (hS0 p)
 
 theorem continuous_unitSquareSmoothDensity {a b : ℝ}
-    (_ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ 2 / 25) :
+    (hb : 0 ≤ b) (hab : a + b ≤ 2 / 25) :
     Continuous (fun p : ℝ × ℝ ↦ unitSquareSmoothDensity a b p.1 p.2) :=
   continuous_unitSquareSmoothDensity_of_obliquity
     (obliquity_abs_lt_one_of_total_lt_one hb (by linarith))

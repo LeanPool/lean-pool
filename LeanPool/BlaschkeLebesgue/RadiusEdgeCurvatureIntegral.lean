@@ -27,12 +27,12 @@ variable (c : BalancedContacts 4 Space)
 
 /-- Spherical normals between those of the adjacent faces on clipping circle `i`. -/
 @[expose] def radiusCircleNormals (i : Fin 4) : Set UnitSphere :=
-  {u | ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ∈
+  {u | ⟪c.direction i, (u : Space)⟫_ℝ ∈
       Icc (-(1 / (2 * c.radius))) (1 - 1 / (2 * c.radius ^ 2)) ∧
     ∀ j, ‖c.clippingCircleCandidate i u - c.point j‖ ≤ 1}
 
 theorem radiusCircleNormals_eq_wedge (hR : 1 / 2 < c.radius) (i : Fin 4)
-    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.clippingCircleAxis i) = coordinatePole) :
+    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.direction i) = coordinatePole) :
     c.radiusCircleNormals i = orthogonalWedge e (-(1 / (2 * c.radius)))
       (1 - 1 / (2 * c.radius ^ 2)) (c.radiusCircleLongitudes i e) := by
   ext u
@@ -48,7 +48,7 @@ theorem radiusCircleNormals_eq_wedge (hR : 1 / 2 < c.radius) (i : Fin 4)
 
 theorem measurableSet_radiusCircleNormals (hR : 1 / 2 < c.radius) (i : Fin 4) :
     MeasurableSet (c.radiusCircleNormals i) := by
-  have hk := c.clippingCircleAxis_norm (by linarith : 0 < c.radius) i
+  have hk := c.direction_norm (by linarith : 0 < c.radius) i
   obtain ⟨e, hek, _⟩ := exists_isometry_cap_axes hk hk
   rw [c.radiusCircleNormals_eq_wedge hR i e hek]
   exact measurableSet_orthogonalWedge e _ _ (c.measurableSet_radiusCircleLongitudes i e)
@@ -68,25 +68,25 @@ theorem normalSupport_radiusCircleNormals (hR : 1 / 2 < c.radius)
 
 theorem radiusCircleNormals_ae_strict (hA : c.totalDeficit ≤ 2 / 25) (i : Fin 4) :
     ∀ᵐ u : UnitSphere ∂sphereMeasure, u ∈ c.radiusCircleNormals i →
-      -(1 / (2 * c.radius)) < ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ∧
-      ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2) ∧
+      -(1 / (2 * c.radius)) < ⟪c.direction i, (u : Space)⟫_ℝ ∧
+      ⟪c.direction i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2) ∧
       ∀ j, j ≠ i → ‖c.clippingCircleCandidate i u - c.point j‖ < 1 := by
   have hR := Opposite.radius_gt_half_of_small_deficit c hA
   have hR0 : 0 < c.radius := by linarith
-  have hk := c.clippingCircleAxis_norm hR0 i
+  have hk := c.direction_norm hR0 i
   obtain ⟨e, hek, _⟩ := exists_isometry_cap_axes hk hk
   have h₁ : ∀ᵐ u : UnitSphere ∂sphereMeasure,
-      ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ≠ -(1 / (2 * c.radius)) := by
+      ⟪c.direction i, (u : Space)⟫_ℝ ≠ -(1 / (2 * c.radius)) := by
     rw [ae_iff]
     simpa only [not_not] using sphereMeasure_inner_level_unit hk (-(1 / (2 * c.radius)))
   have h₂ : ∀ᵐ u : UnitSphere ∂sphereMeasure,
-      ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ≠ 1 - 1 / (2 * c.radius ^ 2) := by
+      ⟪c.direction i, (u : Space)⟫_ℝ ≠ 1 - 1 / (2 * c.radius ^ 2) := by
     rw [ae_iff]
     simpa only [not_not] using sphereMeasure_inner_level_unit hk (1 - 1 / (2 * c.radius ^ 2))
   have h₃ : ∀ j, ∀ᵐ u : UnitSphere ∂sphereMeasure, j ≠ i →
-      ¬ (axisProjection (c.clippingCircleAxis i) (u : Space) ≠ 0 ∧
+      ¬ (axisProjection (c.direction i) (u : Space) ≠ 0 ∧
         ⟪c.clippingPairDirection i j,
-          NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) (u : Space))⟫_ℝ =
+          NormedSpace.normalize (axisProjection (c.direction i) (u : Space))⟫_ℝ =
             c.clippingPairCos i j) := by
     intro j
     by_cases hji : j = i
@@ -95,9 +95,9 @@ theorem radiusCircleNormals_ae_strict (hA : c.totalDeficit ≤ 2 / 25) (i : Fin 
       (Ne.symm hji))
         (c.clippingPairDirection_inner_axis hR0 i j) (c.clippingPairCos i j)
       have h' : ∀ᵐ u : UnitSphere ∂sphereMeasure,
-          ¬ (axisProjection (c.clippingCircleAxis i) (u : Space) ≠ 0 ∧
+          ¬ (axisProjection (c.direction i) (u : Space) ≠ 0 ∧
             ⟪c.clippingPairDirection i j,
-              NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) (u : Space))⟫_ℝ =
+              NormedSpace.normalize (axisProjection (c.direction i) (u : Space))⟫_ℝ =
                 c.clippingPairCos i j) := by
         rw [ae_iff]
         simpa only [not_not] using h
@@ -122,13 +122,13 @@ theorem integral_radiusCircleNormals_curvatureTrace (hA : c.totalDeficit ≤ 2 /
   have he : (∫ u in c.radiusCircleNormals i,
       curvatureTrace (clippedOuterBody c.radius (range c.point) hne) u ∂sphereMeasure) =
       ∫ u in c.radiusCircleNormals i, ClippingCircle.radius c.radius /
-        Real.sqrt (1 - ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ^ 2) ∂sphereMeasure := by
+        Real.sqrt (1 - ⟪c.direction i, (u : Space)⟫_ℝ ^ 2) ∂sphereMeasure := by
     apply integral_congr_ae
     apply (ae_restrict_iff' (c.measurableSet_radiusCircleNormals hR i)).2
     filter_upwards [c.radiusCircleNormals_ae_strict hA i] with u hu huS
     exact c.clipped_clippingCircle_curvatureTrace hR i u (hu huS).1 (hu huS).2.1 (hu huS).2.2
   rw [he]
-  have hk := c.clippingCircleAxis_norm (by linarith : 0 < c.radius) i
+  have hk := c.direction_norm (by linarith : 0 < c.radius) i
   obtain ⟨e, hek, _⟩ := exists_isometry_cap_axes hk hk
   rw [c.radiusCircleNormals_eq_wedge hR i e hek,
     integral_orthogonalWedge_height e hek _ _ _

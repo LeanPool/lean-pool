@@ -48,6 +48,18 @@ namespace BalancedContacts
 
 variable {n : ℕ} (c : BalancedContacts n E)
 
+/-- Contact position divided by enclosing radius, giving its unit direction for positive
+radius. -/
+@[expose] def direction (i : Fin n) : E := c.radius⁻¹ • c.point i
+
+theorem direction_norm (hR : 0 < c.radius) (i : Fin n) : ‖c.direction i‖ = 1 := by
+  simp only [direction, norm_smul, Real.norm_eq_abs, abs_inv,
+    abs_of_pos hR, c.on_sphere, inv_mul_cancel₀ hR.ne']
+
+theorem radius_smul_direction (hR : c.radius ≠ 0) (i : Fin n) :
+    c.radius • c.direction i = c.point i := by
+  simp only [direction, smul_smul, mul_inv_cancel₀ hR, one_smul]
+
 theorem weighted_sq_dist (i : Fin n) :
     ∑ j, c.weight j * ‖c.point i - c.point j‖ ^ 2 = 2 * c.radius ^ 2 := by
   have hinner : ∑ j, c.weight j * ⟪c.point i, c.point j⟫_ℝ = 0 := by
@@ -113,6 +125,15 @@ theorem weighted_deficit (i : Fin n) :
   rw [c.weight_sum, c.weighted_sq_dist]
 
 variable (c : BalancedContacts 4 E)
+
+theorem weight_lower (i : Fin 4) : 6 * c.radius ^ 2 - 2 ≤ c.weight i := by
+  have hs := Finset.sum_le_sum (s := Finset.univ.erase i)
+    (fun j _ ↦ c.weight_le j)
+  rw [Finset.sum_erase_eq_sub (Finset.mem_univ i), c.weight_sum] at hs
+  simp only [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ i),
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hs
+  norm_num at hs
+  linarith
 
 /-- The sum of the six distinct squared-edge deficits. -/
 @[expose] def totalDeficit : ℝ :=

@@ -18,28 +18,11 @@ public import LeanPool.BlaschkeLebesgue.ClippedVolumeDerivatives
 
 @[expose] public section
 
-
 namespace BlaschkeLebesgue.Certificates.ClippedHull
 
 open FixedPoint
 open ClippedDifferential
-
-attribute [local instance] exprAdd exprSub exprMul exprDiv exprNat
-
-@[simp] theorem real_add (a b : Expr) (env : ℕ → ℝ) :
-    (a + b).real env = a.real env + b.real env := rfl
-@[simp] theorem real_sub (a b : Expr) (env : ℕ → ℝ) :
-    (a - b).real env = a.real env - b.real env := rfl
-@[simp] theorem real_mul (a b : Expr) (env : ℕ → ℝ) :
-    (a * b).real env = a.real env * b.real env := rfl
-@[local simp] private theorem real_div (a b : Expr) (env : ℕ → ℝ) :
-    (a / b).real env = a.real env / b.real env := by
-  simp only [div_eq_mul_inv]
-  rfl
-@[local simp] private theorem real_numeral (n : ℕ) (env : ℕ → ℝ) :
-    Expr.real (OfNat.ofNat n) env = (n : ℝ) := by
-  change ((n : ℚ) : ℝ) = (n : ℝ)
-  exact Rat.cast_natCast n
+open scoped FixedPoint.Expr
 
 /-- The three real scalar formulas implemented by the edge derivative program. -/
 noncomputable def realDerivatives (R x : ℝ) : Derivatives ℝ :=

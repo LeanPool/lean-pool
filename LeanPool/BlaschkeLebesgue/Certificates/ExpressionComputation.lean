@@ -44,6 +44,17 @@ inductive Expr where
 
 namespace Expr
 
+/-- Use addition syntax for an expression sum. -/
+scoped instance exprAdd : Add Expr := ⟨Expr.add⟩
+/-- Use subtraction syntax for an expression difference. -/
+scoped instance exprSub : Sub Expr := ⟨Expr.sub⟩
+/-- Use multiplication syntax for an expression product. -/
+scoped instance exprMul : Mul Expr := ⟨Expr.mul⟩
+/-- Use division syntax for a product with the denominator inverted. -/
+scoped instance exprDiv : Div Expr := ⟨fun a b ↦ .mul a (.inv b)⟩
+/-- Use natural numeral syntax for a rational constant node. -/
+scoped instance exprNat (n : ℕ) : OfNat Expr n := ⟨Expr.rational n⟩
+
 /-- Evaluate an expression with outward rounding, failing on uncertified operation domains. -/
 def interval (p : ℕ) (e : Expr) (env : ℕ → Interval) : Option Interval := match e with
   | .rational q => some (Interval.rational p q.num q.den)
@@ -95,17 +106,7 @@ end BlaschkeLebesgue.Certificates.FixedPoint
 namespace BlaschkeLebesgue.Certificates.ProjectiveExpressions
 
 open FixedPoint
-
-/-- Use addition syntax for an expression sum. -/
-local instance exprAdd : Add Expr := ⟨Expr.add⟩
-/-- Use subtraction syntax for an expression difference. -/
-local instance exprSub : Sub Expr := ⟨Expr.sub⟩
-/-- Use multiplication syntax for an expression product. -/
-local instance exprMul : Mul Expr := ⟨Expr.mul⟩
-/-- Use division syntax for a product with the denominator inverted. -/
-local instance exprDiv : Div Expr := ⟨fun a b ↦ .mul a (.inv b)⟩
-/-- Use natural numeral syntax for a rational constant node. -/
-local instance exprNat (n : ℕ) : OfNat Expr n := ⟨Expr.rational n⟩
+open scoped FixedPoint.Expr
 
 /-- An arithmetic program's variable node referring to a register. -/
 abbrev X := Expr.var

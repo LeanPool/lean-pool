@@ -32,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- Tangential component of contact one in the plane normal to contact zero's axis. -/
 @[expose] def enclosingCutProjection : E :=
-  ClippingCircle.faceTangent (c.clippingCircleAxis 0) (c.point 1)
+  ClippingCircle.faceTangent (c.direction 0) (c.point 1)
 
 /-- The normalized projection toward the second contact, in the first clipping plane. -/
 @[expose] def enclosingCutDirection : E := NormedSpace.normalize (enclosingCutProjection c)
@@ -57,23 +57,23 @@ theorem firstEdge_norm_pos_of_small_deficit (hA : c.totalDeficit ≤ 2 / 25) :
   linarith [budgets_sum c, crossBudget_nonneg c]
 
 theorem enclosingCut_axis_inner (hR : 0 < c.radius) :
-    ⟪c.clippingCircleAxis 0, c.point 1⟫_ℝ = c.radius - ‖firstEdge c‖ ^ 2 / (2 * c.radius) := by
+    ⟪c.direction 0, c.point 1⟫_ℝ = c.radius - ‖firstEdge c‖ ^ 2 / (2 * c.radius) := by
   have hp : ⟪c.point 0, c.point 1⟫_ℝ = c.radius ^ 2 - ‖firstEdge c‖ ^ 2 / 2 := by
     have h := norm_sub_sq_real (c.point 1) (c.point 0)
     rw [c.on_sphere 0, c.on_sphere 1, real_inner_comm (c.point 0) (c.point 1)] at h
     change ‖firstEdge c‖ ^ 2 = _ at h
     linarith
-  rw [clippingCircleAxis, real_inner_smul_left, hp]
+  rw [direction, real_inner_smul_left, hp]
   field_simp
 
 theorem enclosingCutProjection_norm (hR : 0 < c.radius) :
     ‖enclosingCutProjection c‖ = ‖firstEdge c‖ * ‖firstMidpoint c‖ / c.radius := by
   have hp := ClippingCircle.faceTangent_inner (v := c.point 1) (w := c.point 1)
-    (c.clippingCircleAxis_norm hR 0)
+    (c.direction_norm hR 0)
   simp only [real_inner_self_eq_norm_sq, c.on_sphere, enclosingCut_axis_inner c hR] at hp
   have hs : ‖enclosingCutProjection c‖ ^ 2 =
       (‖firstEdge c‖ * ‖firstMidpoint c‖ / c.radius) ^ 2 := by
-    change ‖ClippingCircle.faceTangent (c.clippingCircleAxis 0) (c.point 1)‖ ^ 2 = _
+    change ‖ClippingCircle.faceTangent (c.direction 0) (c.point 1)‖ ^ 2 = _
     rw [hp, div_pow, mul_pow, firstMidpoint_norm_sq]
     field_simp
     ring
@@ -126,8 +126,8 @@ theorem inner_enclosingCutDirection (hR : 0 < c.radius) {v : E}
     (hperp : ⟪c.point 0, v⟫_ℝ = 0) :
     ⟪v, c.point 1⟫_ℝ = (‖firstEdge c‖ * ‖firstMidpoint c‖ / c.radius) *
       ⟪v, enclosingCutDirection c⟫_ℝ := by
-  have hva : ⟪v, c.clippingCircleAxis 0⟫_ℝ = 0 := by
-    rw [clippingCircleAxis, real_inner_smul_right, real_inner_comm (c.point 0) v, hperp, mul_zero]
+  have hva : ⟪v, c.direction 0⟫_ℝ = 0 := by
+    rw [direction, real_inner_smul_right, real_inner_comm (c.point 0) v, hperp, mul_zero]
   have hproj : ⟪v, enclosingCutProjection c⟫_ℝ = ⟪v, c.point 1⟫_ℝ := by
     simp only [enclosingCutProjection, ClippingCircle.faceTangent, inner_sub_right,
       real_inner_smul_right, hva, mul_zero, sub_zero]

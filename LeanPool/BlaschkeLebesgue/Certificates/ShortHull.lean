@@ -10,6 +10,8 @@ Modified by Lean Pool for the port and certificate replay.
 
 module
 
+public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantSoundness
+public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSixEdges
 public import LeanPool.BlaschkeLebesgue.Certificates.ShortHullComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.CompletionBudgetSoundness
 

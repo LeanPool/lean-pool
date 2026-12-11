@@ -63,32 +63,32 @@ namespace BalancedContacts
 variable (c : BalancedContacts 4 Space)
 
 theorem clippingCircleDirection_frame (hR : 0 < c.radius) (i : Fin 4) {u : Space}
-    (hp : axisProjection (c.clippingCircleAxis i) u ≠ 0) :
-    ‖NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u)‖ = 1 ∧
-      ⟪c.point i, NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u)⟫_ℝ = 0 := by
+    (hp : axisProjection (c.direction i) u ≠ 0) :
+    ‖NormedSpace.normalize (axisProjection (c.direction i) u)‖ = 1 ∧
+      ⟪c.point i, NormedSpace.normalize (axisProjection (c.direction i) u)⟫_ℝ = 0 := by
   refine ⟨NormedSpace.norm_normalize hp, ?_⟩
-  rw [← c.radius_smul_clippingCircleAxis hR.ne' i, real_inner_smul_left]
+  rw [← c.radius_smul_direction hR.ne' i, real_inner_smul_left]
   simp only [NormedSpace.normalize, real_inner_smul_right,
-    axisProjection_inner_axis (c.clippingCircleAxis_norm hR i), mul_zero]
+    axisProjection_inner_axis (c.direction_norm hR i), mul_zero]
 
 theorem clippingCircle_normal_cone (hR : 1 / 2 < c.radius) (i : Fin 4) (u : UnitSphere)
-    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (hhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2)) :
+    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.direction i, (u : Space)⟫_ℝ)
+    (hhi : ⟪c.direction i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2)) :
     ∃ l₀ l₁ : ℝ, 0 ≤ l₀ ∧ 0 ≤ l₁ ∧
       (u : Space) = l₀ • c.clippingCircleCandidate i u +
         l₁ • (c.clippingCircleCandidate i u - c.point i) := by
   let R := c.radius
   let t := ClippingCircle.height R
   let r := ClippingCircle.radius R
-  let z := ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ
-  let q := ‖axisProjection (c.clippingCircleAxis i) (u : Space)‖
+  let z := ⟪c.direction i, (u : Space)⟫_ℝ
+  let q := ‖axisProjection (c.direction i) (u : Space)‖
   have hR0 : 0 < R := by dsimp only [R]; linarith
   have hr : 0 < r := ClippingCircle.radius_pos hR
   have hq : 0 < q := norm_pos_iff.2 (c.clippingCircleProjection_ne_zero hR u i hlo hhi)
   have ht : t ^ 2 + r ^ 2 = R ^ 2 := ClippingCircle.height_sq_add_radius_sq hR
   have htr : (t - R) ^ 2 + r ^ 2 = 1 := ClippingCircle.offset_sq_add_radius_sq hR
   have hz : z ^ 2 + q ^ 2 = 1 := by
-    have := axisProjection_norm_sq (c.clippingCircleAxis_norm hR0 i) u.norm_eq_one
+    have := axisProjection_norm_sq (c.direction_norm hR0 i) u.norm_eq_one
     dsimp only [z, q]
     linarith
   have hlo' : t - R ≤ z := by
@@ -119,17 +119,17 @@ theorem clippingCircle_normal_cone (hR : 1 / 2 < c.radius) (i : Fin 4) (u : Unit
   have hsum : (l₀ + l₁) * r = q := by dsimp only [l₀, l₁]; field_simp; ring
   have haxis : l₀ * t + l₁ * (t - R) = z := by dsimp only [l₀, l₁]; field_simp; ring
   refine ⟨l₀, l₁, hl₀, hl₁, ?_⟩
-  change (u : Space) = l₀ • (t • c.clippingCircleAxis i + r •
-    NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) (u : Space))) +
+  change (u : Space) = l₀ • (t • c.direction i + r •
+    NormedSpace.normalize (axisProjection (c.direction i) (u : Space))) +
     l₁ • (c.clippingCirclePoint i
-      (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) (u : Space))) - c.point i)
+      (NormedSpace.normalize (axisProjection (c.direction i) (u : Space))) - c.point i)
   rw [c.clippingCirclePoint_sub_contact hR0.ne']
-  have he : l₀ • (t • c.clippingCircleAxis i + r •
-      NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) (u : Space))) +
-      l₁ • ((t - R) • c.clippingCircleAxis i + r •
-        NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) (u : Space))) =
-      (l₀ * t + l₁ * (t - R)) • c.clippingCircleAxis i +
-        ((l₀ + l₁) * r) • NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) (u :
+  have he : l₀ • (t • c.direction i + r •
+      NormedSpace.normalize (axisProjection (c.direction i) (u : Space))) +
+      l₁ • ((t - R) • c.direction i + r •
+        NormedSpace.normalize (axisProjection (c.direction i) (u : Space))) =
+      (l₀ * t + l₁ * (t - R)) • c.direction i +
+        ((l₀ + l₁) * r) • NormedSpace.normalize (axisProjection (c.direction i) (u :
           Space)) := by
     module
   rw [he, haxis, hsum, NormedSpace.norm_smul_normalize]
@@ -137,8 +137,8 @@ theorem clippingCircle_normal_cone (hR : 1 / 2 < c.radius) (i : Fin 4) (u : Unit
   module
 
 theorem clippingCircleCandidate_inner_le (hR : 1 / 2 < c.radius) (i : Fin 4) (u : UnitSphere)
-    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (hhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2))
+    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.direction i, (u : Space)⟫_ℝ)
+    (hhi : ⟪c.direction i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2))
     {y : Space} (hyR : ‖y‖ ≤ c.radius) (hyi : ‖y - c.point i‖ ≤ 1) :
     ⟪(u : Space), y⟫_ℝ ≤ ⟪(u : Space), c.clippingCircleCandidate i u⟫_ℝ := by
   obtain ⟨l₀, l₁, hl₀, hl₁, hn⟩ := c.clippingCircle_normal_cone hR i u hlo hhi
@@ -163,8 +163,8 @@ theorem clippingCircleCandidate_inner_le (hR : 1 / 2 < c.radius) (i : Fin 4) (u 
 theorem normalSupport_clipped_clippingCircleCandidate
     {hne : (clippedOuter c.radius (range c.point)).Nonempty}
     (hR : 1 / 2 < c.radius) (i : Fin 4) (u : UnitSphere)
-    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (hhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2))
+    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.direction i, (u : Space)⟫_ℝ)
+    (hhi : ⟪c.direction i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2))
     (hmem : c.clippingCircleCandidate i u ∈ clippedOuter c.radius (range c.point)) :
     normalSupport (clippedOuterBody c.radius (range c.point) hne) (u : Space) =
       c.clippingCircleCandidate i u := by

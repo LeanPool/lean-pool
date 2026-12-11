@@ -12,7 +12,7 @@ module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullCheckComputation
 
-/-! # Exact interval computations for the final 512 secant buckets -/
+/-! # Exact interval computations for secant buckets -/
 
 @[expose] public section
 
@@ -46,11 +46,5 @@ def secantEvaluation (p n i levels : ℕ) : Option (Interval × Interval) :=
             (rationalInterval p response response)
           some (slope, Interval.sub bound (Interval.rational p 259 625))
         else none
-
-/-- Decide whether the interval evaluation establishes the secant budget. -/
-def secantCheck (p n i levels : ℕ) : Bool :=
-  match secantEvaluation p n i levels with
-  | none => false
-  | some (slope, margin) => slope.positiveCheck && margin.positiveCheck
 
 end BlaschkeLebesgue.Certificates.ClippedHull

@@ -10,6 +10,7 @@ Modified by Lean Pool for the port and certificate replay.
 
 module
 
+public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.CompletionBudget
 
 /-! Comparisons for a radius interval in the adaptive clipped-hull certificate. -/

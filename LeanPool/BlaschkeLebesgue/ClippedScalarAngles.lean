@@ -135,7 +135,7 @@ theorem radius_outer_angle {R s : ℝ} (hR : 1 / 2 < R) (hs : 0 < s) (hs1 : s �
   field_simp
   ring
 
-theorem radius_vertex_angle {R s : ℝ} (hR : 1 / 2 < R) (_hs : 0 < s) (_hs1 : s ≤ 1) :
+theorem radius_vertex_angle {R s : ℝ} (hR : 1 / 2 < R) :
     Real.arccos (latitudeCapThreshold (radiusAxisInner R s) (radiusHeight R) (radiusHeight R)) =
       ClippedEdge.radiusFaceAngle R s := by
   have hR0 : 0 < R := by linarith
@@ -174,7 +174,7 @@ theorem unitMoment_eq_angles {R s : ℝ} (hR : 1 / 2 < R) (hs : 0 < s) (hs1 : s 
 theorem radiusArea_eq_angles {R s : ℝ} (hR : 1 / 2 < R) (hs : 0 < s) (hs1 : s ≤ 1) :
     radiusArea R s = 2 * Real.pi - 2 * ClippedEdge.radiusFaceAngle R s -
       4 * radiusHeight R * ClippedEdge.cutAngle R s := by
-  rw [radiusArea, lensAreaExpression, radius_vertex_angle hR hs hs1, radius_outer_angle hR hs hs1]
+  rw [radiusArea, lensAreaExpression, radius_vertex_angle hR, radius_outer_angle hR hs hs1]
   ring
 
 end ClippedLens

@@ -24,15 +24,6 @@ namespace BlaschkeLebesgue.BalancedContacts
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (c : BalancedContacts 4 E)
 
-theorem weight_lower (i : Fin 4) : 6 * c.radius ^ 2 - 2 ≤ c.weight i := by
-  have hs := Finset.sum_le_sum (s := Finset.univ.erase i)
-    (fun j _ ↦ c.weight_le j)
-  rw [Finset.sum_erase_eq_sub (Finset.mem_univ i), c.weight_sum] at hs
-  simp only [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ i),
-    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hs
-  norm_num at hs
-  linarith
-
 theorem weight_pos_of_small_deficit (hA : c.totalDeficit ≤ 2 / 25) (i : Fin 4) :
     0 < c.weight i := by
   have h := c.weight_lower i

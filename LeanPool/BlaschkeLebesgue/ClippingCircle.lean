@@ -69,39 +69,27 @@ namespace BalancedContacts
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} (c : BalancedContacts n E)
 
-/-- The radial axis from the enclosing center toward contact `i`. -/
-@[expose] def clippingCircleAxis (i : Fin n) : E := c.radius⁻¹ • c.point i
-
 /-- A point on the clipping circle parametrized by its in-plane unit direction. -/
 @[expose] def clippingCirclePoint (i : Fin n) (v : E) : E :=
-  ClippingCircle.height c.radius • c.clippingCircleAxis i + ClippingCircle.radius c.radius • v
-
-theorem clippingCircleAxis_norm (hR : 0 < c.radius) (i : Fin n) :
-    ‖c.clippingCircleAxis i‖ = 1 := by
-  simp only [clippingCircleAxis, norm_smul, Real.norm_eq_abs, abs_inv,
-    abs_of_pos hR, c.on_sphere, inv_mul_cancel₀ hR.ne']
-
-theorem radius_smul_clippingCircleAxis (hR : c.radius ≠ 0) (i : Fin n) :
-    c.radius • c.clippingCircleAxis i = c.point i := by
-  simp only [clippingCircleAxis, smul_smul, mul_inv_cancel₀ hR, one_smul]
+  ClippingCircle.height c.radius • c.direction i + ClippingCircle.radius c.radius • v
 
 theorem clippingCirclePoint_sub_contact (hR : c.radius ≠ 0) (i : Fin n) (v : E) :
     c.clippingCirclePoint i v - c.point i =
-      (ClippingCircle.height c.radius - c.radius) • c.clippingCircleAxis i +
+      (ClippingCircle.height c.radius - c.radius) • c.direction i +
         ClippingCircle.radius c.radius • v := by
-  rw [← c.radius_smul_clippingCircleAxis hR i]
+  rw [← c.radius_smul_direction hR i]
   unfold clippingCirclePoint
   module
 
 theorem clippingCircle_combination_norm_sq (hR : 0 < c.radius) {i : Fin n} {v : E}
     (hv : ‖v‖ = 1) (hperp : ⟪c.point i, v⟫_ℝ = 0) (t : ℝ) :
-    ‖t • c.clippingCircleAxis i + ClippingCircle.radius c.radius • v‖ ^ 2 =
+    ‖t • c.direction i + ClippingCircle.radius c.radius • v‖ ^ 2 =
       t ^ 2 + ClippingCircle.radius c.radius ^ 2 := by
-  have hap : ⟪c.clippingCircleAxis i, v⟫_ℝ = 0 := by
-    simp only [clippingCircleAxis, real_inner_smul_left, hperp, mul_zero]
+  have hap : ⟪c.direction i, v⟫_ℝ = 0 := by
+    simp only [direction, real_inner_smul_left, hperp, mul_zero]
   rw [norm_add_sq_real]
   simp only [norm_smul, Real.norm_eq_abs, sq_abs,
-    c.clippingCircleAxis_norm hR, hv, mul_one, real_inner_smul_left,
+    c.direction_norm hR, hv, mul_one, real_inner_smul_left,
     real_inner_smul_right, hap, mul_zero, add_zero]
 
 theorem clippingCirclePoint_mem_spheres (hR : 1 / 2 < c.radius) {i : Fin n} {v : E}
@@ -134,19 +122,19 @@ theorem clipping_spheres_parametrization (hR : 1 / 2 < c.radius) {i : Fin n} {x 
   have hxR : ‖x‖ = c.radius := by simpa only [Metric.mem_sphere, dist_zero_right] using hx
   have hxi : ‖x - c.point i‖ = 1 := by simpa only [Metric.mem_sphere, dist_eq_norm] using hi
   have hinner := c.clippingCircle_inner_contact hxR hxi
-  have hxa : ⟪x, c.clippingCircleAxis i⟫_ℝ = ClippingCircle.height c.radius := by
-    rw [clippingCircleAxis, real_inner_smul_right, hinner]
+  have hxa : ⟪x, c.direction i⟫_ℝ = ClippingCircle.height c.radius := by
+    rw [direction, real_inner_smul_right, hinner]
     unfold ClippingCircle.height
     field_simp
-  let d := x - ClippingCircle.height c.radius • c.clippingCircleAxis i
-  have hdperp : ⟪c.clippingCircleAxis i, d⟫_ℝ = 0 := by
+  let d := x - ClippingCircle.height c.radius • c.direction i
+  have hdperp : ⟪c.direction i, d⟫_ℝ = 0 := by
     simp only [d, inner_sub_right, real_inner_smul_right, real_inner_self_eq_norm_sq,
-      c.clippingCircleAxis_norm hR0, one_pow, mul_one]
+      c.direction_norm hR0, one_pow, mul_one]
     rw [real_inner_comm, hxa, sub_self]
   have hd : ‖d‖ = ClippingCircle.radius c.radius := by
     have hs : ‖d‖ ^ 2 = c.radius ^ 2 - ClippingCircle.height c.radius ^ 2 := by
       simp only [d, norm_sub_sq_real, hxR, norm_smul, Real.norm_eq_abs,
-        sq_abs, c.clippingCircleAxis_norm hR0, mul_one,
+        sq_abs, c.direction_norm hR0, mul_one,
         real_inner_smul_right, hxa]
       ring
     nlinarith [ClippingCircle.height_sq_add_radius_sq hR,
@@ -156,7 +144,7 @@ theorem clipping_spheres_parametrization (hR : 1 / 2 < c.radius) {i : Fin n} {x 
   refine ⟨v, ?_, ?_, ?_⟩
   · simp only [v, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hr, hd,
       inv_mul_cancel₀ hr.ne']
-  · rw [← c.radius_smul_clippingCircleAxis hR0.ne' i]
+  · rw [← c.radius_smul_direction hR0.ne' i]
     simp only [v, real_inner_smul_left, real_inner_smul_right, hdperp, mul_zero]
   · simp only [clippingCirclePoint, v, smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
     dsimp only [d]
@@ -178,7 +166,7 @@ theorem clippingCirclePoint_sub_sq (hR : 1 / 2 < c.radius) {i : Fin n} {v : E}
     linarith
   rw [norm_sub_sq_real, hxR, c.on_sphere j]
   simp only [clippingCirclePoint, inner_add_left, real_inner_smul_left,
-    clippingCircleAxis, hij, ClippingCircle.height]
+    direction, hij, ClippingCircle.height]
   field_simp
   ring
 

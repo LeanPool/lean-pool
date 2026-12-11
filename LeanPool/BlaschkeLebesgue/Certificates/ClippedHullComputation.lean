@@ -24,17 +24,7 @@ jet evaluators; the real formula identities are proved in `ClippedHullExpression
 namespace BlaschkeLebesgue.Certificates.ClippedHull
 
 open FixedPoint
-
-/-- Build a sum node in the clipped-hull expression program. -/
-local instance exprAdd : Add Expr := ⟨Expr.add⟩
-/-- Build a difference node in the clipped-hull expression program. -/
-local instance exprSub : Sub Expr := ⟨Expr.sub⟩
-/-- Build a product node in the clipped-hull expression program. -/
-local instance exprMul : Mul Expr := ⟨Expr.mul⟩
-/-- Encode division in the clipped-hull program as multiplication by an inverse. -/
-local instance exprDiv : Div Expr := ⟨fun a b ↦ .mul a (.inv b)⟩
-/-- Encode a natural numeral as a rational constant in the clipped-hull program. -/
-local instance exprNat (n : ℕ) : OfNat Expr n := ⟨Expr.rational n⟩
+open scoped FixedPoint.Expr
 
 local notation "X" => Expr.var
 local notation "C" => Expr.rational

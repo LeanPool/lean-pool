@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 @[expose] def twoAxisResidual (u v w : E) : E :=
   w - (axisProjectionCoeff u v w • u + axisProjectionCoeff v u w • v)
 
-theorem twoAxisResidual_inner_first {u v w : E} (hu : ‖u‖ = 1) (_hv : ‖v‖ = 1)
+theorem twoAxisResidual_inner_first {u v w : E} (hu : ‖u‖ = 1)
     (hden : 1 - ⟪u, v⟫_ℝ ^ 2 ≠ 0) : ⟪twoAxisResidual u v w, u⟫_ℝ = 0 := by
   simp only [twoAxisResidual, axisProjectionCoeff, inner_sub_left, inner_add_left,
     real_inner_smul_left, real_inner_self_eq_norm_sq, hu, real_inner_comm v u]
@@ -41,16 +41,16 @@ theorem twoAxisResidual_inner_first {u v w : E} (hu : ‖u‖ = 1) (_hv : ‖v�
 theorem twoAxisResidual_symm (u v w : E) : twoAxisResidual u v w = twoAxisResidual v u w := by
   simp only [twoAxisResidual, add_comm]
 
-theorem twoAxisResidual_inner_second {u v w : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
+theorem twoAxisResidual_inner_second {u v w : E} (hv : ‖v‖ = 1)
     (hden : 1 - ⟪u, v⟫_ℝ ^ 2 ≠ 0) : ⟪twoAxisResidual u v w, v⟫_ℝ = 0 := by
   rw [twoAxisResidual_symm]
-  exact twoAxisResidual_inner_first hv hu (by simpa only [real_inner_comm v u] using hden)
+  exact twoAxisResidual_inner_first hv (by simpa only [real_inner_comm v u] using hden)
 
 theorem twoAxisResidual_inner_self {u v w : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
     (hden : 1 - ⟪u, v⟫_ℝ ^ 2 ≠ 0) :
     ⟪w, twoAxisResidual u v w⟫_ℝ = ‖twoAxisResidual u v w‖ ^ 2 := by
-  have h1 := twoAxisResidual_inner_first (w := w) hu hv hden
-  have h2 := twoAxisResidual_inner_second (w := w) hu hv hden
+  have h1 := twoAxisResidual_inner_first (w := w) hu hden
+  have h2 := twoAxisResidual_inner_second (w := w) hv hden
   have hid : w = twoAxisResidual u v w +
       (axisProjectionCoeff u v w • u + axisProjectionCoeff v u w • v) := by
     unfold twoAxisResidual
@@ -106,9 +106,9 @@ theorem exists_common_normal {u v w : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
   let z := NormedSpace.normalize (twoAxisResidual u v w)
   refine ⟨z, NormedSpace.norm_normalize hne, ?_, ?_, ?_⟩
   · simp only [z, NormedSpace.normalize, real_inner_smul_left,
-      twoAxisResidual_inner_first hu hv hden, mul_zero]
+      twoAxisResidual_inner_first hu hden, mul_zero]
   · simp only [z, NormedSpace.normalize, real_inner_smul_left,
-      twoAxisResidual_inner_second hu hv hden, mul_zero]
+      twoAxisResidual_inner_second hv hden, mul_zero]
   · simp only [z, NormedSpace.normalize, real_inner_smul_right,
       twoAxisResidual_inner_self hu hv hden]
     exact mul_pos (inv_pos.mpr (norm_pos_iff.mpr hne)) (sq_pos_of_pos (norm_pos_iff.mpr hne))

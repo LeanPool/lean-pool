@@ -30,7 +30,6 @@ public import LeanPool.BlaschkeLebesgue.Certificates.CenteredComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.CenteredPointIntegral
 public import LeanPool.BlaschkeLebesgue.Certificates.CenteredRetention
 public import LeanPool.BlaschkeLebesgue.Certificates.CheckedSquareRoot
-public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullBucket
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullCheckComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullDerivatives
@@ -38,7 +37,6 @@ public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullExpressions
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullGrid
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantAnalytic
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantComputation
-public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantParameters
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantSoundness
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSignSoundness
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSigns
@@ -50,6 +48,7 @@ public import LeanPool.BlaschkeLebesgue.Certificates.ExpressionComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.FixedInterval
 public import LeanPool.BlaschkeLebesgue.Certificates.FixedPointComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.FixedPointRounding
+public import LeanPool.BlaschkeLebesgue.Certificates.FixedRational
 public import LeanPool.BlaschkeLebesgue.Certificates.Generated.PairChordCertificate
 public import LeanPool.BlaschkeLebesgue.Certificates.Generated.PairChordCover
 public import LeanPool.BlaschkeLebesgue.Certificates.Generated.PairChordKernel.B000
@@ -217,8 +216,6 @@ public import LeanPool.BlaschkeLebesgue.Certificates.IntervalProgram
 public import LeanPool.BlaschkeLebesgue.Certificates.InverseTrigComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.InverseTrigInterval
 public import LeanPool.BlaschkeLebesgue.Certificates.InverseTrigIntervalJet
-public import LeanPool.BlaschkeLebesgue.Certificates.MainAssembly
-public import LeanPool.BlaschkeLebesgue.Certificates.NearBranchAssembly
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordCell
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordCover
@@ -229,13 +226,8 @@ public import LeanPool.BlaschkeLebesgue.Certificates.PairChordSetup
 public import LeanPool.BlaschkeLebesgue.Certificates.ParameterChord
 public import LeanPool.BlaschkeLebesgue.Certificates.ParameterCover
 public import LeanPool.BlaschkeLebesgue.Certificates.PositiveCaps
-public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveAcceptance
-public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveAnalyticBounds
-public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveCell
 public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveExpressions
-public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveGradientCell
-public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveGradientIntegral
 public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveJets
 public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveParameterJets
 public import LeanPool.BlaschkeLebesgue.Certificates.ProjectivePointIntegral

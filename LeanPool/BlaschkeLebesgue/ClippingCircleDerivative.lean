@@ -32,23 +32,23 @@ variable (c : BalancedContacts 4 Space)
 
 /-- Projection to the tangent line at the support point on clipping circle `i`. -/
 @[expose] def clippingCirclePlaneProjection (i : Fin 4) (u : Space) : Space →L[ℝ] Space :=
-  ContinuousLinearMap.id ℝ Space - normalProjection (c.clippingCircleAxis i) -
-    normalProjection (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u))
+  ContinuousLinearMap.id ℝ Space - normalProjection (c.direction i) -
+    normalProjection (NormedSpace.normalize (axisProjection (c.direction i) u))
 
 /-- Differential of the support point on clipping circle `i` as the normal varies. -/
 @[expose] def clippingCircleCurvature (i : Fin 4) (u : Space) : Space →L[ℝ] Space :=
-  (ClippingCircle.radius c.radius / ‖axisProjection (c.clippingCircleAxis i) u‖) •
+  (ClippingCircle.radius c.radius / ‖axisProjection (c.direction i) u‖) •
     c.clippingCirclePlaneProjection i u
 
 theorem clippingCirclePlaneProjection_eq_comp (hR : 0 < c.radius) (i : Fin 4) (u : Space) :
     c.clippingCirclePlaneProjection i u =
-      (tangentProjection (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u))).comp
-        (tangentProjection (c.clippingCircleAxis i)) := by
-  have hp : ⟪NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u),
-      c.clippingCircleAxis i⟫_ℝ = 0 := by
+      (tangentProjection (NormedSpace.normalize (axisProjection (c.direction i) u))).comp
+        (tangentProjection (c.direction i)) := by
+  have hp : ⟪NormedSpace.normalize (axisProjection (c.direction i) u),
+      c.direction i⟫_ℝ = 0 := by
     rw [real_inner_comm]
     simp only [NormedSpace.normalize, real_inner_smul_right,
-      axisProjection_inner_axis (c.clippingCircleAxis_norm hR i), mul_zero]
+      axisProjection_inner_axis (c.direction_norm hR i), mul_zero]
   apply ContinuousLinearMap.ext
   intro x
   simp only [clippingCirclePlaneProjection, sub_apply, ContinuousLinearMap.id_apply,
@@ -56,43 +56,41 @@ theorem clippingCirclePlaneProjection_eq_comp (hR : 0 < c.radius) (i : Fin 4) (u
     inner_sub_right, real_inner_smul_right, hp, mul_zero, sub_zero]
 
 theorem hasFDerivAt_clippingCircleCandidate (hR : 0 < c.radius) (i : Fin 4) {u : Space}
-    (hp : axisProjection (c.clippingCircleAxis i) u ≠ 0) :
+    (hp : axisProjection (c.direction i) u ≠ 0) :
     HasFDerivAt (c.clippingCircleCandidate i) (c.clippingCircleCurvature i u) u := by
-  have hp' : tangentProjection (c.clippingCircleAxis i) u ≠ 0 := hp
-  have hpmap : axisProjection (c.clippingCircleAxis i) = tangentProjection (c.clippingCircleAxis i)
-      := rfl
-  have h := (hasFDerivAt_normalize hp').comp u (tangentProjection (c.clippingCircleAxis
-      i)).hasFDerivAt
+  have hp' : tangentProjection (c.direction i) u ≠ 0 := hp
+  have hpmap : axisProjection (c.direction i) = tangentProjection (c.direction i) := rfl
+  have h := (hasFDerivAt_normalize hp').comp u (tangentProjection (c.direction i)).hasFDerivAt
   have h' := (hasFDerivAt_const
-    (ClippingCircle.height c.radius • c.clippingCircleAxis i) u).add
+    (ClippingCircle.height c.radius • c.direction i) u).add
     (h.const_smul (ClippingCircle.radius c.radius))
-  have he : ((fun _ : Space ↦ ClippingCircle.height c.radius • c.clippingCircleAxis i) +
+  have he : ((fun _ : Space ↦ ClippingCircle.height c.radius • c.direction i) +
       ClippingCircle.radius c.radius •
-        (NormedSpace.normalize ∘ tangentProjection (c.clippingCircleAxis i))) =
+        (NormedSpace.normalize ∘ tangentProjection (c.direction i))) =
       c.clippingCircleCandidate i := by funext x; rfl
   rw [he] at h'
   simpa only [clippingCircleCurvature, c.clippingCirclePlaneProjection_eq_comp hR, hpmap,
     zero_add, ContinuousLinearMap.smul_comp, smul_smul, div_eq_mul_inv, Function.comp_def] using h'
 
 theorem trace_clippingCircleCurvature (hR : 0 < c.radius) (i : Fin 4) {u : Space}
-    (hp : axisProjection (c.clippingCircleAxis i) u ≠ 0) :
+    (hp : axisProjection (c.direction i) u ≠ 0) :
     LinearMap.trace ℝ Space (c.clippingCircleCurvature i u).toLinearMap =
-      ClippingCircle.radius c.radius / ‖axisProjection (c.clippingCircleAxis i) u‖ := by
-  have hk := c.clippingCircleAxis_norm hR i
+      ClippingCircle.radius c.radius / ‖axisProjection (c.direction i) u‖ := by
+  have hk := c.direction_norm hR i
   have hv := NormedSpace.norm_normalize hp
   change LinearMap.trace ℝ Space
-    ((ClippingCircle.radius c.radius / ‖axisProjection (c.clippingCircleAxis i) u‖) •
-      (LinearMap.id - (innerSL ℝ (c.clippingCircleAxis i)).toLinearMap.smulRight
-        (c.clippingCircleAxis i) -
-        (innerSL ℝ (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i)
+    ((ClippingCircle.radius c.radius / ‖axisProjection (c.direction i) u‖) •
+      (LinearMap.id - (innerSL ℝ (c.direction i)).toLinearMap.smulRight
+        (c.direction i) -
+        (innerSL ℝ (NormedSpace.normalize (axisProjection (c.direction i)
           u))).toLinearMap.smulRight
-          (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u)))) = _
+          (NormedSpace.normalize (axisProjection (c.direction i) u)))) = _
   rw [map_smul, map_sub, map_sub, LinearMap.trace_id,
     LinearMap.trace_smulRight, LinearMap.trace_smulRight]
-  change (ClippingCircle.radius c.radius / ‖axisProjection (c.clippingCircleAxis i) u‖) *
-    ((Module.finrank ℝ Space : ℝ) - ⟪c.clippingCircleAxis i, c.clippingCircleAxis i⟫_ℝ -
-      ⟪NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u),
-        NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u)⟫_ℝ) = _
+  change (ClippingCircle.radius c.radius / ‖axisProjection (c.direction i) u‖) *
+    ((Module.finrank ℝ Space : ℝ) - ⟪c.direction i, c.direction i⟫_ℝ -
+      ⟪NormedSpace.normalize (axisProjection (c.direction i) u),
+        NormedSpace.normalize (axisProjection (c.direction i) u)⟫_ℝ) = _
   norm_num [Space, hk, hv]
 
 theorem clippingCircleCandidate_smul (i : Fin 4) {r : ℝ} (hr : 0 < r) (x : Space) :
@@ -106,8 +104,8 @@ theorem clippingCircleCandidate_normalize (i : Fin 4) {x : Space} (hx : x ≠ 0)
 theorem normalSupport_clipped_eventually_clippingCircle
     {hne : (clippedOuter c.radius (range c.point)).Nonempty}
     (hR : 1 / 2 < c.radius) (i : Fin 4) (u : UnitSphere)
-    (hlo : -(1 / (2 * c.radius)) < ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (hhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2))
+    (hlo : -(1 / (2 * c.radius)) < ⟪c.direction i, (u : Space)⟫_ℝ)
+    (hhi : ⟪c.direction i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2))
     (hother : ∀ j, j ≠ i → ‖c.clippingCircleCandidate i u - c.point j‖ < 1) :
     normalSupport (clippedOuterBody c.radius (range c.point) hne) =ᶠ[𝓝 (u : Space)]
       c.clippingCircleCandidate i := by
@@ -116,15 +114,15 @@ theorem normalSupport_clipped_eventually_clippingCircle
   have hc := (c.hasFDerivAt_clippingCircleCandidate hR0 i hp).continuousAt
   have hn := (hasFDerivAt_normalize u.ne_zero).continuousAt
   have hl : ∀ᶠ x in 𝓝 (u : Space), -(1 / (2 * c.radius)) <
-      ⟪c.clippingCircleAxis i, NormedSpace.normalize x⟫_ℝ := by
+      ⟪c.direction i, NormedSpace.normalize x⟫_ℝ := by
     apply Filter.Tendsto.eventually_const_lt
-      (show -(1 / (2 * c.radius)) < ⟪c.clippingCircleAxis i, NormedSpace.normalize (u : Space)⟫_ℝ by
+      (show -(1 / (2 * c.radius)) < ⟪c.direction i, NormedSpace.normalize (u : Space)⟫_ℝ by
         simpa only [NormedSpace.normalize_eq_self_of_norm_eq_one u.norm_eq_one] using hlo)
     exact continuousAt_const.inner hn
-  have hh : ∀ᶠ x in 𝓝 (u : Space), ⟪c.clippingCircleAxis i, NormedSpace.normalize x⟫_ℝ <
+  have hh : ∀ᶠ x in 𝓝 (u : Space), ⟪c.direction i, NormedSpace.normalize x⟫_ℝ <
       1 - 1 / (2 * c.radius ^ 2) := by
     apply Filter.Tendsto.eventually_lt_const
-      (show ⟪c.clippingCircleAxis i, NormedSpace.normalize (u : Space)⟫_ℝ <
+      (show ⟪c.direction i, NormedSpace.normalize (u : Space)⟫_ℝ <
           1 - 1 / (2 * c.radius ^ 2) by
         simpa only [NormedSpace.normalize_eq_self_of_norm_eq_one u.norm_eq_one] using hhi)
     exact continuousAt_const.inner hn
@@ -159,8 +157,8 @@ theorem normalSupport_clipped_eventually_clippingCircle
 theorem hasFDerivAt_normalSupport_clipped_clippingCircle
     {hne : (clippedOuter c.radius (range c.point)).Nonempty}
     (hR : 1 / 2 < c.radius) (i : Fin 4) (u : UnitSphere)
-    (hlo : -(1 / (2 * c.radius)) < ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (hhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2))
+    (hlo : -(1 / (2 * c.radius)) < ⟪c.direction i, (u : Space)⟫_ℝ)
+    (hhi : ⟪c.direction i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2))
     (hother : ∀ j, j ≠ i → ‖c.clippingCircleCandidate i u - c.point j‖ < 1) :
     HasFDerivAt (normalSupport (clippedOuterBody c.radius (range c.point) hne))
       (c.clippingCircleCurvature i u) (u : Space) :=
@@ -171,18 +169,18 @@ theorem hasFDerivAt_normalSupport_clipped_clippingCircle
 theorem clipped_clippingCircle_curvatureTrace
     {hne : (clippedOuter c.radius (range c.point)).Nonempty}
     (hR : 1 / 2 < c.radius) (i : Fin 4) (u : UnitSphere)
-    (hlo : -(1 / (2 * c.radius)) < ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (hhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2))
+    (hlo : -(1 / (2 * c.radius)) < ⟪c.direction i, (u : Space)⟫_ℝ)
+    (hhi : ⟪c.direction i, (u : Space)⟫_ℝ < 1 - 1 / (2 * c.radius ^ 2))
     (hother : ∀ j, j ≠ i → ‖c.clippingCircleCandidate i u - c.point j‖ < 1) :
     curvatureTrace (clippedOuterBody c.radius (range c.point) hne) u =
-      ClippingCircle.radius c.radius / Real.sqrt (1 - ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ^ 2)
+      ClippingCircle.radius c.radius / Real.sqrt (1 - ⟪c.direction i, (u : Space)⟫_ℝ ^ 2)
         := by
   have he : sphereCurvature (clippedOuterBody c.radius (range c.point) hne) u =
       c.clippingCircleCurvature i u :=
     (c.hasFDerivAt_normalSupport_clipped_clippingCircle hR i u hlo hhi hother).fderiv
-  have hn : ‖axisProjection (c.clippingCircleAxis i) (u : Space)‖ =
-      Real.sqrt (1 - ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ^ 2) := by
-    rw [← axisProjection_norm_sq (c.clippingCircleAxis_norm (by linarith : 0 < c.radius) i)
+  have hn : ‖axisProjection (c.direction i) (u : Space)‖ =
+      Real.sqrt (1 - ⟪c.direction i, (u : Space)⟫_ℝ ^ 2) := by
+    rw [← axisProjection_norm_sq (c.direction_norm (by linarith : 0 < c.radius) i)
       u.norm_eq_one, Real.sqrt_sq (norm_nonneg _)]
   unfold curvatureTrace
   rw [he, c.trace_clippingCircleCurvature (by linarith : 0 < c.radius) i

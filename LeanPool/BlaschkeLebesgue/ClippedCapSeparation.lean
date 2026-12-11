@@ -52,16 +52,6 @@ theorem radius_lt_norm_of_strict_unit_constraints (l : Fin n) {x : E}
 
 variable (c : BalancedContacts 4 E)
 
-theorem weight_lower (i : Fin 4) : 6 * c.radius ^ 2 - 2 ≤ c.weight i := by
-  classical
-  have hsum := Finset.sum_le_sum (s := Finset.univ.erase i)
-    (fun j _ ↦ c.weight_le j)
-  have hcard : (Finset.univ.erase i : Finset (Fin 4)).card = 3 := by simp
-  rw [Finset.sum_erase_eq_sub (Finset.mem_univ i), c.weight_sum,
-    Finset.sum_const, hcard] at hsum
-  norm_num only [nsmul_eq_mul, Nat.cast_ofNat] at hsum
-  linarith
-
 theorem weight_ge_eleven_fiftieths (hA : c.totalDeficit ≤ 2 / 25) (i : Fin 4) :
     11 / 50 ≤ c.weight i := by
   linarith [c.deficit_lower, c.weight_lower i]

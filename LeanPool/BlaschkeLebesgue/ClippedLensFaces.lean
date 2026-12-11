@@ -25,13 +25,13 @@ namespace BlaschkeLebesgue.BalancedContacts
 variable (c : BalancedContacts 4 Space)
 
 /-- The cap axis pointing from the contact center toward the enclosing center. -/
-@[expose] def contactCapAxis (i : Fin 4) : Space := -c.clippingCircleAxis i
+@[expose] def contactCapAxis (i : Fin 4) : Space := -c.direction i
 /-- The unit vector pointing from contact `i` toward contact `j`. -/
 @[expose] def edgeCapAxis (i j : Fin 4) : Space :=
   ‖c.point j - c.point i‖⁻¹ • (c.point j - c.point i)
 
 theorem contactCapAxis_norm (hR : 0 < c.radius) (i : Fin 4) : ‖c.contactCapAxis i‖ = 1 := by
-  rw [contactCapAxis, norm_neg, c.clippingCircleAxis_norm hR]
+  rw [contactCapAxis, norm_neg, c.direction_norm hR]
 
 theorem edgeCapAxis_norm {i j : Fin 4} (hs : 0 < ‖c.point j - c.point i‖) :
     ‖c.edgeCapAxis i j‖ = 1 := by
@@ -43,7 +43,7 @@ theorem unitFaceCap_normalized (hR : 0 < c.radius) (i : Fin 4) :
   have hn : ‖-c.point i‖ = c.radius := by rw [norm_neg, c.on_sphere]
   have hp : -c.point i ≠ 0 := norm_pos_iff.1 (hn.symm ▸ hR)
   rw [unitFaceCap, sphereCap_normalize hp, hn]
-  simp only [contactCapAxis, clippingCircleAxis, smul_neg]
+  simp only [contactCapAxis, direction, smul_neg]
   congr 1
   unfold ClippedLens.unitHeight
   ring
@@ -62,7 +62,7 @@ theorem radiusExcludedCap_normalized (hR : 0 < c.radius) (i : Fin 4) :
   have hn : ‖-c.point i‖ = c.radius := by rw [norm_neg, c.on_sphere]
   have hp : -c.point i ≠ 0 := norm_pos_iff.1 (hn.symm ▸ hR)
   rw [radiusExcludedCap, openSphereCap_normalize hp, hn]
-  simp only [contactCapAxis, clippingCircleAxis, smul_neg]
+  simp only [contactCapAxis, direction, smul_neg]
   congr 1
   unfold ClippedLens.radiusHeight
   field_simp
@@ -77,7 +77,7 @@ theorem inner_contactCapAxis_edgeCapAxis (hR : 0 < c.radius) {i j : Fin 4}
     (hs : 0 < ‖c.point j - c.point i‖) :
     ⟪c.contactCapAxis i, c.edgeCapAxis i j⟫_ℝ =
       ClippedLens.unitAxisInner c.radius ‖c.point j - c.point i‖ := by
-  simp only [contactCapAxis, clippingCircleAxis, edgeCapAxis, inner_neg_left,
+  simp only [contactCapAxis, direction, edgeCapAxis, inner_neg_left,
     real_inner_smul_left, real_inner_smul_right, inner_sub_right, c.inner_contacts_eq_edge,
     sub_self, norm_zero, zero_pow (by decide : 2 ≠ 0), ClippedLens.unitAxisInner]
   field_simp
@@ -86,7 +86,7 @@ theorem inner_contactCapAxis_edgeCapAxis (hR : 0 < c.radius) {i j : Fin 4}
 theorem inner_contactCapAxes (hR : 0 < c.radius) (i j : Fin 4) :
     ⟪c.contactCapAxis i, c.contactCapAxis j⟫_ℝ =
       ClippedLens.radiusAxisInner c.radius ‖c.point j - c.point i‖ := by
-  simp only [contactCapAxis, clippingCircleAxis, inner_neg_neg, real_inner_smul_left,
+  simp only [contactCapAxis, direction, inner_neg_neg, real_inner_smul_left,
     real_inner_smul_right, c.inner_contacts_eq_edge, ClippedLens.radiusAxisInner]
   field_simp
 
@@ -118,7 +118,7 @@ theorem integral_unitFaceCap_inter_inner (hA : c.totalDeficit ≤ 2 / 25)
   rw [he] at h
   have hi (n : UnitSphere) : ⟪c.point i, (n : Space)⟫_ℝ =
       -c.radius * ⟪c.contactCapAxis i, (n : Space)⟫_ℝ := by
-    simp only [contactCapAxis, clippingCircleAxis, inner_neg_left, real_inner_smul_left]
+    simp only [contactCapAxis, direction, inner_neg_left, real_inner_smul_left]
     field_simp
   simp_rw [hi]
   rw [integral_const_mul, c.unitFaceCap_normalized hR, c.unitNeighborCap_normalized hs, h]

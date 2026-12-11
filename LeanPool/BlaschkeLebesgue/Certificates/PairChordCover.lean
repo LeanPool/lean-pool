@@ -12,6 +12,8 @@ module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordGrid
 public import LeanPool.BlaschkeLebesgue.Certificates.CompletionBudgetSoundness
+public import LeanPool.BlaschkeLebesgue.Certificates.FixedRational
+public import LeanPool.BlaschkeLebesgue.Certificates.ParameterCover
 
 /-! Rectangle interpolation compared with the two required affine deficit bounds. -/
 
@@ -21,7 +23,7 @@ open Set
 
 namespace BlaschkeLebesgue.Certificates.PairChord
 
-open FixedPoint ParameterChord ParameterCover ProjectiveAnalyticBounds
+open FixedPoint ParameterChord ParameterCover
 
 /-- The selected rational branch of the pair target in total-and-fraction coordinates. -/
 def planeQ (cap : Bool) (a t : ℚ) : ℚ :=

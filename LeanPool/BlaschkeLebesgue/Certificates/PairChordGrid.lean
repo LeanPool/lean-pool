@@ -11,6 +11,7 @@ Modified by Lean Pool for the port and certificate replay.
 module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.PairChordCell
+public import LeanPool.BlaschkeLebesgue.Certificates.ProjectivePointIntegral
 
 /-! The checked corner sums bound the completion integral over a full parameter rectangle. -/
 

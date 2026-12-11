@@ -12,7 +12,7 @@ module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullCheckComputation
 public import LeanPool.BlaschkeLebesgue.Certificates.ConsecutiveCover
-public import LeanPool.BlaschkeLebesgue.Certificates.FixedInterval
+public import LeanPool.BlaschkeLebesgue.Certificates.FixedRational
 
 /-! # Real containment for the rational clipped-hull grid -/
 
@@ -23,12 +23,8 @@ namespace BlaschkeLebesgue.Certificates.ClippedHull
 open FixedPoint
 
 theorem rationalInterval_contains {p : ℕ} {a b : ℚ} {x : ℝ}
-    (ha : (a : ℝ) ≤ x) (hb : x ≤ (b : ℝ)) : (rationalInterval p a b).Contains p x := by
-  have ha' : (Interval.rational p a.num a.den).Contains p (a : ℝ) := by
-    simpa only [Rat.cast_def, Int.cast_natCast] using Interval.contains_rational p a.num a.den
-  have hb' : (Interval.rational p b.num b.den).Contains p (b : ℝ) := by
-    simpa only [Rat.cast_def, Int.cast_natCast] using Interval.contains_rational p b.num b.den
-  exact Interval.contains_span ha' hb' ha hb
+    (ha : (a : ℝ) ≤ x) (hb : x ≤ (b : ℝ)) : (rationalInterval p a b).Contains p x :=
+  Interval.contains_span (rational_contains p a) (rational_contains p b) ha hb
 
 theorem radiusInterval_contains {p i nr : ℕ} {R : ℝ}
     (hR : 0 ≤ R) (hlo : (radiusSquaredCut i nr : ℝ) ≤ R ^ 2)
@@ -61,17 +57,5 @@ theorem radius_grid_cover {R : ℝ} (hR : 60849 / 100000 ≤ R) (hRhi : R ^ 2 �
   obtain ⟨i, hi, hl, hu⟩ := exists_consecutive_interval (f := fun i ↦ (radiusSquaredCut i 32 : ℝ))
     (by norm_num : 0 < 32) hlo hhi
   exact ⟨⟨i, hi⟩, radiusInterval_contains hR0 hl hu (radius_grid_sqrtChecks ⟨i, hi⟩)⟩
-
-theorem edge_grid_cover {x : ℝ} (hx : 23 / 25 ≤ x) (hx1 : x ≤ 1) :
-    ∃ j : Fin 100, (edgeSquaredInterval 128 j 100).Contains 128 x := by
-  obtain ⟨j, hj, hl, hu⟩ := exists_consecutive_interval
-    (f := fun j ↦ (2 / 25 : ℝ) * j / 100) (x := 1 - x)
-    (by norm_num : 0 < 100) (by simp; linarith) (by norm_num; linarith)
-  refine ⟨⟨j, hj⟩, edgeSquaredInterval_contains ?_ ?_⟩
-  · push_cast
-    push_cast at hu
-    linarith
-  · push_cast
-    linarith
 
 end BlaschkeLebesgue.Certificates.ClippedHull

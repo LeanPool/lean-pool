@@ -11,7 +11,6 @@ Modified by Lean Pool for the port and certificate replay.
 module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantComputation
-public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullSecantParameters
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullExpressions
 public import LeanPool.BlaschkeLebesgue.Certificates.ClippedHullGrid
 
@@ -79,22 +78,6 @@ theorem secantEvaluation_sound {p n i levels : ℕ} {slope margin : Interval}
     norm_num [secantBound, secantSlope, secantResponse, Rat.cast_mul, Rat.cast_sub,
       Rat.cast_div, Rat.cast_ofNat, div_eq_mul_inv, mul_assoc]
 
-theorem secantCheck_sound {p n i levels : ℕ} (h : secantCheck p n i levels = true)
-    (h0 : (rationalInterval p (radiusSquaredCut i levels)
-      (radiusSquaredCut i levels)).sqrtCheck = true)
-    (h1 : (rationalInterval p (radiusSquaredCut (i + 1) levels)
-      (radiusSquaredCut (i + 1) levels)).sqrtCheck = true) :
-    0 < secantSlope i levels ∧ 259 / 625 < secantBound i levels := by
-  unfold secantCheck at h
-  cases hv : secantEvaluation p n i levels with
-  | none => simp [hv] at h
-  | some v =>
-    rcases v with ⟨s, m⟩
-    simp only [hv, Bool.and_eq_true] at h
-    have hs := secantEvaluation_sound hv h0 h1
-    exact ⟨Interval.pos_of_positiveCheck hs.1 h.1,
-      by linarith [Interval.pos_of_positiveCheck hs.2 h.2]⟩
-
 theorem secantSlope_manuscript {i levels : ℕ}
     (hR : 1 / 2 < Real.sqrt (radiusSquaredCut (i + 1) levels : ℝ))
     (hE : (secantBudget i levels : ℝ) ≤ 1) :
@@ -115,11 +98,5 @@ theorem secantBound_manuscript {i levels : ℕ}
         (secantResponse i levels : ℝ) := by
   unfold secantBound
   rw [realVolumes_baseline hR]
-
-theorem secantCheck_sound_512 {n : ℕ} (i : Fin 512)
-    (h : secantCheck 128 n i 512 = true) :
-    0 < secantSlope i 512 ∧ 259 / 625 < secantBound i 512 := by
-  exact secantCheck_sound h (secant_sqrt_checks ⟨i, by omega⟩)
-    (secant_sqrt_checks ⟨i + 1, by omega⟩)
 
 end BlaschkeLebesgue.Certificates.ClippedHull

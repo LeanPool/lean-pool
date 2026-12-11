@@ -130,7 +130,7 @@ end Opposite
 
 /-- The support point candidate on the circle of intersection with contact ball `i`. -/
 @[expose] def clippingCircleCandidate (i : Fin 4) (u : Space) : Space :=
-  c.clippingCirclePoint i (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u))
+  c.clippingCirclePoint i (NormedSpace.normalize (axisProjection (c.direction i) u))
 
 theorem active_radius_pair_normal_bounds (hR : 1 / 2 < c.radius) (u : UnitSphere) (i : Fin 4)
     (hx : ‖normalSupport (clippedOuterBody c.radius (range c.point) hne) (u : Space)‖ = c.radius)
@@ -138,18 +138,18 @@ theorem active_radius_pair_normal_bounds (hR : 1 / 2 < c.radius) (u : UnitSphere
       1)
     (hother : ∀ j, j ≠ i →
       ‖normalSupport (clippedOuterBody c.radius (range c.point) hne) (u : Space) - c.point j‖ < 1) :
-    -(1 / (2 * c.radius)) ≤ ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ∧
-      ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2) := by
+    -(1 / (2 * c.radius)) ≤ ⟪c.direction i, (u : Space)⟫_ℝ ∧
+      ⟪c.direction i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2) := by
   have hR0 : 0 < c.radius := by linarith
   have ht : c.radius ^ 2 + c.radius ^ 2 - 1 ^ 2 =
       2 * c.radius * ClippingCircle.height c.radius := by
     unfold ClippingCircle.height
     field_simp
     ring
-  have hb := two_ball_support_axis_bounds (c.clippingCircleAxis_norm hR0 i) u.norm_eq_one
+  have hb := two_ball_support_axis_bounds (c.direction_norm hR0 i) u.norm_eq_one
     hR0 hR0 (by norm_num : (0 : ℝ) < 1)
-    (show c.point i - 0 = c.radius • c.clippingCircleAxis i by
-      rw [sub_zero, c.radius_smul_clippingCircleAxis hR0.ne']) ht
+    (show c.point i - 0 = c.radius • c.direction i by
+      rw [sub_zero, c.radius_smul_direction hR0.ne']) ht
     (by simpa only [sub_zero] using hx) hi
     (c.normalSupport_clipped_maxOn_radius_pair (u : Space) i hother)
   have he : ClippingCircle.height c.radius / c.radius = 1 - 1 / (2 * c.radius ^ 2) := by
@@ -161,20 +161,20 @@ theorem active_radius_pair_normal_bounds (hR : 1 / 2 < c.radius) (u : UnitSphere
   · exact hb.2
 
 theorem clippingCircleProjection_ne_zero (hR : 1 / 2 < c.radius) (u : UnitSphere) (i : Fin 4)
-    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (hhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2)) :
-    axisProjection (c.clippingCircleAxis i) (u : Space) ≠ 0 := by
+    (hlo : -(1 / (2 * c.radius)) ≤ ⟪c.direction i, (u : Space)⟫_ℝ)
+    (hhi : ⟪c.direction i, (u : Space)⟫_ℝ ≤ 1 - 1 / (2 * c.radius ^ 2)) :
+    axisProjection (c.direction i) (u : Space) ≠ 0 := by
   have hR0 : 0 < c.radius := by linarith
   have ha : 1 / (2 * c.radius) < (1 : ℝ) :=
     (div_lt_one (by positivity)).2 (by linarith)
   have hb : 0 < 1 / (2 * c.radius ^ 2) := by positivity
-  have hzlo : -1 < ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ := by linarith
-  have hzhi : ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ < 1 := by linarith
-  have hs := axisProjection_norm_sq (c.clippingCircleAxis_norm hR0 i) u.norm_eq_one
+  have hzlo : -1 < ⟪c.direction i, (u : Space)⟫_ℝ := by linarith
+  have hzhi : ⟪c.direction i, (u : Space)⟫_ℝ < 1 := by linarith
+  have hs := axisProjection_norm_sq (c.direction_norm hR0 i) u.norm_eq_one
   intro he
   rw [he, norm_zero] at hs
-  nlinarith [mul_pos (by linarith : 0 < 1 - ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)
-    (by linarith : 0 < 1 + ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ)]
+  nlinarith [mul_pos (by linarith : 0 < 1 - ⟪c.direction i, (u : Space)⟫_ℝ)
+    (by linarith : 0 < 1 + ⟪c.direction i, (u : Space)⟫_ℝ)]
 
 theorem normalSupport_eq_clippingCircleCandidate_of_two_active
     (hR : 1 / 2 < c.radius) (u : UnitSphere) (i : Fin 4)
@@ -191,16 +191,16 @@ theorem normalSupport_eq_clippingCircleCandidate_of_two_active
   obtain ⟨v, hv, hvc, he⟩ := c.clipping_spheres_parametrization hR
     (by simpa only [mem_sphere, dist_zero_right] using hx)
     (by simpa only [mem_sphere, dist_eq_norm] using hi)
-  have hvk : ⟪c.clippingCircleAxis i, v⟫_ℝ = 0 := by
-    simp only [clippingCircleAxis, real_inner_smul_left, hvc, mul_zero]
-  apply eq_circle_point_of_support (c.clippingCircleAxis_norm hR0 i)
+  have hvk : ⟪c.direction i, v⟫_ℝ = 0 := by
+    simp only [direction, real_inner_smul_left, hvc, mul_zero]
+  apply eq_circle_point_of_support (c.direction_norm hR0 i)
     (ClippingCircle.radius_pos hR) hp
   · rw [he, clippingCirclePoint, add_sub_cancel_left]
     simp only [norm_smul, Real.norm_eq_abs, abs_of_pos (ClippingCircle.radius_pos hR), hv, mul_one]
   · rw [he, clippingCirclePoint, add_sub_cancel_left, real_inner_smul_right, hvk, mul_zero]
   · intro w hw hwk
     have hwc : ⟪c.point i, w⟫_ℝ = 0 := by
-      rw [← c.radius_smul_clippingCircleAxis hR0.ne' i, real_inner_smul_left, hwk, mul_zero]
+      rw [← c.radius_smul_direction hR0.ne' i, real_inner_smul_left, hwk, mul_zero]
     have hs := c.clippingCirclePoint_mem_spheres hR hw hwc
     exact c.normalSupport_clipped_maxOn_radius_pair (u : Space) i hother
       ⟨sphere_subset_closedBall hs.1, sphere_subset_closedBall hs.2⟩

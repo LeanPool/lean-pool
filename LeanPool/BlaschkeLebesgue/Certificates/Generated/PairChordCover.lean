@@ -19,7 +19,7 @@ public import LeanPool.BlaschkeLebesgue.Certificates.PairChordCover
 
 namespace BlaschkeLebesgue.Certificates.PairChord.Cover
 
-open FixedPoint ParameterCover ProjectiveAnalyticBounds
+open FixedPoint ParameterCover
 
 /-- Proof obligations for the four-corner quadrature results used by each retained rectangle. -/
 structure Quadratures : Prop where

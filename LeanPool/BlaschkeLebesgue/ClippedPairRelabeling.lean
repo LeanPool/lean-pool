@@ -33,7 +33,7 @@ variable (c : BalancedContacts 4 Space)
 
 /-- Projection of the second contact into the first clipping circle's plane. -/
 @[expose] def clippingPairProjection (i j : Fin 4) : Space :=
-  ClippingCircle.faceTangent (c.clippingCircleAxis i) (c.point j)
+  ClippingCircle.faceTangent (c.direction i) (c.point j)
 
 /-- The direction opposite the projected second contact in the clipping circle's plane. -/
 @[expose] def clippingPairDirection (i j : Fin 4) : Space :=
@@ -50,7 +50,7 @@ theorem clippingPairDirection_norm (hA : c.totalDeficit ≤ 2 / 25)
   have h := Opposite.enclosingCutDirection_norm (c.relabel e)
     (by simpa only [c.totalDeficit_relabel] using hA)
   simpa only [clippingPairDirection, norm_neg, Opposite.enclosingCutDirection,
-    Opposite.enclosingCutProjection, clippingPairProjection, clippingCircleAxis, relabel, he₀, he₁]
+    Opposite.enclosingCutProjection, clippingPairProjection, direction, relabel, he₀, he₁]
       using h
 
 theorem clippingPairProjection_norm (hR : 0 < c.radius) {i j : Fin 4} (hij : i ≠ j) :
@@ -58,7 +58,7 @@ theorem clippingPairProjection_norm (hR : 0 < c.radius) {i j : Fin 4} (hij : i �
       ‖c.point j - c.point i‖ * ‖(1 / 2 : ℝ) • (c.point i + c.point j)‖ / c.radius := by
   obtain ⟨e, he₀, he₁⟩ := exists_perm_first_pair i j hij
   have h := Opposite.enclosingCutProjection_norm (c.relabel e) hR
-  simpa only [clippingPairProjection, clippingCircleAxis, Opposite.enclosingCutProjection,
+  simpa only [clippingPairProjection, direction, Opposite.enclosingCutProjection,
     Opposite.firstEdge, Opposite.firstMidpoint, relabel, he₀, he₁] using h
 
 theorem clippingPairProjection_norm_pos (hA : c.totalDeficit ≤ 2 / 25)
@@ -70,10 +70,10 @@ theorem clippingPairProjection_norm_pos (hA : c.totalDeficit ≤ 2 / 25)
     norm_zero, zero_ne_one] at h
 
 theorem clippingPairDirection_inner_axis (hR : 0 < c.radius) (i j : Fin 4) :
-    ⟪c.clippingCircleAxis i, c.clippingPairDirection i j⟫_ℝ = 0 := by
+    ⟪c.direction i, c.clippingPairDirection i j⟫_ℝ = 0 := by
   simp only [clippingPairDirection, NormedSpace.normalize, inner_neg_right, real_inner_smul_right,
     clippingPairProjection, ClippingCircle.faceTangent, inner_sub_right,
-    real_inner_self_eq_norm_sq, c.clippingCircleAxis_norm hR i, one_pow, mul_one,
+    real_inner_self_eq_norm_sq, c.direction_norm hR i, one_pow, mul_one,
     sub_self, mul_zero, neg_zero]
 
 theorem clippingPairCos_bounds (hA : c.totalDeficit ≤ 2 / 25)
@@ -92,7 +92,7 @@ theorem clippingCircle_excluded_pair_iff (hA : c.totalDeficit ≤ 2 / 25)
   have hp' : ⟪(c.relabel e).point 0, v⟫_ℝ = 0 := by simpa only [relabel, he₀] using hp
   have h := Opposite.clippingCircle_excluded_iff_inner (c.relabel e)
     (by simpa only [c.totalDeficit_relabel] using hA) hv hp'
-  simpa only [clippingCirclePoint, clippingCircleAxis, clippingPairCos, clippingPairDirection,
+  simpa only [clippingCirclePoint, direction, clippingPairCos, clippingPairDirection,
     clippingPairProjection, Opposite.enclosingCutCos, Opposite.firstEdge,
     Opposite.firstMidpoint, Opposite.enclosingCutDirection, Opposite.enclosingCutProjection,
     relabel, he₀, he₁, real_inner_comm v] using h
@@ -100,8 +100,8 @@ theorem clippingCircle_excluded_pair_iff (hA : c.totalDeficit ≤ 2 / 25)
 theorem inner_clippingPairDirection (i j : Fin 4) {v : Space}
     (hp : ⟪c.point i, v⟫_ℝ = 0) :
     ‖c.clippingPairProjection i j‖ * ⟪c.clippingPairDirection i j, v⟫_ℝ = -⟪v, c.point j⟫_ℝ := by
-  have hvk : ⟪c.clippingCircleAxis i, v⟫_ℝ = 0 := by
-    simp only [clippingCircleAxis, real_inner_smul_left, hp, mul_zero]
+  have hvk : ⟪c.direction i, v⟫_ℝ = 0 := by
+    simp only [direction, real_inner_smul_left, hp, mul_zero]
   have hi : ⟪c.clippingPairProjection i j, v⟫_ℝ = ⟪c.point j, v⟫_ℝ := by
     simp only [clippingPairProjection, ClippingCircle.faceTangent, inner_sub_left,
       real_inner_smul_left, hvk, mul_zero, sub_zero]

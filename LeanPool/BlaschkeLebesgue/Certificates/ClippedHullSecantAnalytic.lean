@@ -23,8 +23,6 @@ namespace BlaschkeLebesgue.Certificates.ClippedHull
 
 open ClippedDifferential
 
-variable (checks : ∀ i : Fin 32, ∀ j : Fin 100, edgeSignCheck 128 64 i j 32 100 = true)
-
 theorem radius_sq_le_of_between {R S T : ℝ} (hR : 0 ≤ R) (hRS : R ≤ S) (hST : S ≤ T)
     (hT : T ^ 2 ≤ 3 / 8) : S ^ 2 ≤ 3 / 8 := by
   have hS : 0 ≤ S := hR.trans hRS
@@ -94,37 +92,5 @@ theorem combinedBaseline_mono_of_signs
       obtain ⟨d, hd, hpos⟩ := baselines (hR.trans ht.1) hthi
       exact ⟨d, hd, hpos.le⟩)
   exact hm ⟨le_rfl, hRS⟩ ⟨hRS, le_rfl⟩ hRS
-
-omit signs
-include checks
-
-theorem combinedEdge_x_concave {R : ℝ} (hR : 60849 / 100000 ≤ R) (hRhi : R ^ 2 ≤ 3 / 8) :
-    ConcaveOn ℝ (Icc (23 / 25) 1) (fun x ↦ ClippedFormula.combinedEdge R (1 - x)) :=
-  combinedEdge_x_concave_of_signs (fun {_ _} ↦ edgeSigns_of_checks checks) hR hRhi
-
-theorem combinedDx_radius_mono {R S x : ℝ} (hR : 60849 / 100000 ≤ R) (hRS : R ≤ S)
-    (hS : S ^ 2 ≤ 3 / 8) (hx : 23 / 25 ≤ x) (hx1 : x ≤ 1) : combinedDx R x ≤ combinedDx S x :=
-  combinedDx_radius_mono_of_signs (fun {_ _} ↦ edgeSigns_of_checks checks) hR hRS hS hx hx1
-
-theorem combinedEdge_increment_radius {R S e : ℝ} (hR : 60849 / 100000 ≤ R) (hRS : R ≤ S)
-    (hS : S ^ 2 ≤ 3 / 8) (he : 0 ≤ e) (hehi : e ≤ 2 / 25) :
-    ClippedFormula.combinedEdge S e - ClippedFormula.combinedEdge S 0 ≤
-      ClippedFormula.combinedEdge R e - ClippedFormula.combinedEdge R 0 :=
-  combinedEdge_increment_radius_of_signs (fun {_ _} ↦ edgeSigns_of_checks checks) hR hRS hS he hehi
-
-theorem combinedEdge_increment_secant {R S E e : ℝ} (hR : 60849 / 100000 ≤ R)
-    (hRS : R ≤ S) (hS : S ^ 2 ≤ 3 / 8) (hE : 0 < E) (hEhi : E ≤ 2 / 25)
-    (he : 0 ≤ e) (heE : e ≤ E) :
-    (ClippedFormula.combinedEdge S E - ClippedFormula.combinedEdge S 0) / E * e ≤
-      ClippedFormula.combinedEdge R e - ClippedFormula.combinedEdge R 0 :=
-  combinedEdge_increment_secant_of_signs (fun {_ _} ↦ edgeSigns_of_checks checks) hR hRS hS hE hEhi
-      he heE
-
-omit checks in
-theorem combinedBaseline_mono
-    (baselineChecks : ∀ i : Fin 32, baselineSignCheck 128 64 i 32 = true)
-    {R S : ℝ} (hR : 60849 / 100000 ≤ R) (hRS : R ≤ S) (hS : S ^ 2 ≤ 3 / 8) :
-    ClippedFormula.combinedBaseline R ≤ ClippedFormula.combinedBaseline S :=
-  combinedBaseline_mono_of_signs (fun {_} ↦ baselineSign_of_checks baselineChecks) hR hRS hS
 
 end BlaschkeLebesgue.Certificates.ClippedHull

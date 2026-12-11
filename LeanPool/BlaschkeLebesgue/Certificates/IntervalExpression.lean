@@ -41,6 +41,21 @@ noncomputable def real (e : Expr) (env : ℕ → ℝ) : ℝ := match e with
   | .sqrt a => Real.sqrt (real a env)
   | .bind a b => real b (pushEnv (real a env) env)
 
+@[scoped simp] theorem real_add (a b : Expr) (env : ℕ → ℝ) :
+    (a + b).real env = a.real env + b.real env := rfl
+@[scoped simp] theorem real_sub (a b : Expr) (env : ℕ → ℝ) :
+    (a - b).real env = a.real env - b.real env := rfl
+@[scoped simp] theorem real_mul (a b : Expr) (env : ℕ → ℝ) :
+    (a * b).real env = a.real env * b.real env := rfl
+@[scoped simp] theorem real_div (a b : Expr) (env : ℕ → ℝ) :
+    (a / b).real env = a.real env / b.real env := by
+  simp only [div_eq_mul_inv]
+  rfl
+@[scoped simp] theorem real_numeral (n : ℕ) (env : ℕ → ℝ) :
+    Expr.real (OfNat.ofNat n) env = (n : ℝ) := by
+  change ((n : ℚ) : ℝ) = (n : ℝ)
+  exact Rat.cast_natCast n
+
 /-- Evaluate an arithmetic expression on real-valued second-order jets. -/
 noncomputable def realJet (e : Expr) (env : ℕ → SecondOrder.Jet) : SecondOrder.Jet := match e with
   | .rational q => SecondOrder.Jet.const q

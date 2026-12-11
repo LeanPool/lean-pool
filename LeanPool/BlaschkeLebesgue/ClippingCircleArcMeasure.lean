@@ -48,15 +48,15 @@ variable (c : BalancedContacts 4 Space)
   fun_prop
 
 theorem clippingCircleAngleDirection_frame (hR : 0 < c.radius) (i : Fin 4)
-    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.clippingCircleAxis i) = coordinatePole)
+    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.direction i) = coordinatePole)
     (a : AddCircle (2 * Real.pi)) :
     ‖e.symm (equatorPoint a)‖ = 1 ∧ ⟪c.point i, e.symm (equatorPoint a)⟫_ℝ = 0 := by
   refine ⟨by rw [e.symm.norm_map, norm_equatorPoint], ?_⟩
-  rw [← c.radius_smul_clippingCircleAxis hR.ne' i, real_inner_smul_left,
+  rw [← c.radius_smul_direction hR.ne' i, real_inner_smul_left,
     ← e.inner_map_map, e.apply_symm_apply, hek, inner_coordinatePole_equatorPoint, mul_zero]
 
 theorem clippingCircleAnglePoint_mem_spheres (hR : 1 / 2 < c.radius) (i : Fin 4)
-    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.clippingCircleAxis i) = coordinatePole)
+    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.direction i) = coordinatePole)
     (a : AddCircle (2 * Real.pi)) :
     ‖c.clippingCircleAnglePoint i e a‖ = c.radius ∧
       ‖c.clippingCircleAnglePoint i e a - c.point i‖ = 1 := by
@@ -81,7 +81,7 @@ theorem measurableSet_radiusCircleLongitudes (i : Fin 4) (e : Space ≃ₗᵢ[�
   exact (MeasurableSet.iUnion fun j ↦ c.measurableSet_radiusCircleExcludedLongitudes i j e).compl
 
 theorem radiusCircleExcludedLongitudes_self (hR : 1 / 2 < c.radius) (i : Fin 4)
-    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.clippingCircleAxis i) = coordinatePole) :
+    (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.direction i) = coordinatePole) :
     c.radiusCircleExcludedLongitudes i i e = ∅ := by
   apply eq_empty_iff_forall_notMem.2
   intro a ha
@@ -91,7 +91,7 @@ theorem radiusCircleExcludedLongitudes_self (hR : 1 / 2 < c.radius) (i : Fin 4)
   exact (lt_irrefl 1) ha
 
 theorem radiusCircleExcludedLongitudes_pairwise_disjoint (hA : c.totalDeficit ≤ 2 / 25)
-    (i : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.clippingCircleAxis i) = coordinatePole) :
+    (i : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.direction i) = coordinatePole) :
     Pairwise (fun j k ↦ Disjoint (c.radiusCircleExcludedLongitudes i j e)
       (c.radiusCircleExcludedLongitudes i k e)) := by
   have hR := Opposite.radius_gt_half_of_small_deficit c hA
@@ -110,7 +110,7 @@ theorem radiusCircleExcludedLongitudes_pairwise_disjoint (hA : c.totalDeficit �
   exact (lt_irrefl c.radius) h
 
 theorem volume_real_radiusCircleExcludedLongitudes (hA : c.totalDeficit ≤ 2 / 25)
-    (i j : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.clippingCircleAxis i) = coordinatePole) :
+    (i j : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.direction i) = coordinatePole) :
     volume.real (c.radiusCircleExcludedLongitudes i j e) = 2 * c.clippingPairAngle i j := by
   have hR := Opposite.radius_gt_half_of_small_deficit c hA
   have hR0 : 0 < c.radius := by linarith
@@ -136,7 +136,7 @@ theorem volume_real_radiusCircleExcludedLongitudes (hA : c.totalDeficit ≤ 2 / 
     clippingPairAngle, ite_eq_right hij]
 
 theorem volume_real_radiusCircleLongitudes (hA : c.totalDeficit ≤ 2 / 25)
-    (i : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.clippingCircleAxis i) = coordinatePole) :
+    (i : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) (hek : e (c.direction i) = coordinatePole) :
     volume.real (c.radiusCircleLongitudes i e) =
       2 * Real.pi - 2 * ∑ j, c.clippingPairAngle i j := by
   rw [c.radiusCircleLongitudes_eq_compl, measureReal_compl,

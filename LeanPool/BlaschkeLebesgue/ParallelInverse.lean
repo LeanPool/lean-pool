@@ -75,7 +75,7 @@ theorem parallelSupport_norm_difference_le {K : ConvexBody Space} {a t : ℝ}
   nlinarith only [h1, h2, hmul, hc]
 
 /-- A positive parallel radius separates distinct normal directions quantitatively. -/
-theorem parallel_support_point_norm_sub_ge (K : ConvexBody Space) {t : ℝ} (_ht : 0 ≤ t)
+theorem parallel_support_point_norm_sub_ge (K : ConvexBody Space) {t : ℝ}
     (u v : Space) : t * ‖u - v‖ ≤
       ‖(supportPoint K u + t • u) - (supportPoint K v + t • v)‖ := by
   have hm := supportPoint_monotone K u v
@@ -130,7 +130,7 @@ theorem parallelSupport_lower_bound {K : ConvexBody Space} {a R t : ℝ}
   have hdir : ‖y‖ * (t * ‖u - v‖) ≤ D + |‖x‖ - ‖y‖| * (R + t) := by
     calc
       _ ≤ ‖y‖ * ‖P - Q‖ :=
-        mul_le_mul_of_nonneg_left (parallel_support_point_norm_sub_ge K ht u v) (norm_nonneg _)
+        mul_le_mul_of_nonneg_left (parallel_support_point_norm_sub_ge K u v) (norm_nonneg _)
       _ = ‖‖y‖ • (P - Q)‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg y)]
       _ ≤ D + |‖x‖ - ‖y‖| * ‖P‖ := by

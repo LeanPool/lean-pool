@@ -23,17 +23,6 @@ namespace BlaschkeLebesgue.BalancedContacts
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} (c : BalancedContacts n E)
 
-/-- Contact position divided by enclosing radius, giving its unit direction for positive
-radius. -/
-@[expose] def direction (i : Fin n) : E := c.radius⁻¹ • c.point i
-
-theorem direction_norm (hR : 0 < c.radius) (i : Fin n) : ‖c.direction i‖ = 1 := by
-  simp [direction, norm_smul, c.on_sphere i, abs_of_pos hR, hR.ne']
-
-theorem radius_smul_direction (hR : 0 < c.radius) (i : Fin n) :
-    c.radius • c.direction i = c.point i := by
-  simp [direction, smul_smul, hR.ne']
-
 theorem direction_balance : ∑ i, c.weight i • c.direction i = 0 := by
   calc
     _ = c.radius⁻¹ • ∑ i, c.weight i • c.point i := by

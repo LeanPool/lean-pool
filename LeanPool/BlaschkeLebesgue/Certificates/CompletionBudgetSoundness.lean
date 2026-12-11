@@ -11,8 +11,10 @@ Modified by Lean Pool for the port and certificate replay.
 module
 
 public import LeanPool.BlaschkeLebesgue.Certificates.CompletionBudget
-public import LeanPool.BlaschkeLebesgue.Certificates.MainAssembly
-public import LeanPool.BlaschkeLebesgue.Certificates.ProjectiveAnalyticBounds
+public import LeanPool.BlaschkeLebesgue.Certificates.FixedPointRounding
+public import LeanPool.BlaschkeLebesgue.Certificates.RadialVolume
+public import LeanPool.BlaschkeLebesgue.CompletionPatchSum
+public import LeanPool.BlaschkeLebesgue.Normalization
 
 /-! Each opposite-edge partition has the same total deficit. A lower bound depending
 on that shared deficit can use the actual threshold needed in each radius interval. -/
@@ -23,7 +25,7 @@ open Set
 
 namespace BlaschkeLebesgue.Certificates.CompletionBudget
 
-open FixedPoint ClippedHull ProjectiveAnalyticBounds BalancedContacts.Opposite
+open FixedPoint BalancedContacts.Opposite
 
 /-- The capped affine contribution as a function of the total deficit, interpreted in the
 reals. -/
@@ -45,25 +47,6 @@ theorem dyadic_cast (p : ℕ) (v : ℤ) : (dyadic p v : ℝ) = value p v := by
 theorem averageReal_mono : Monotone averageReal := by
   intro x y h
   exact min_le_min le_rfl (by linarith)
-
-theorem bucketCheck_sound (i : Fin 512) (hc : bucketCheck i = true) :
-    secantCheck 128 64 i 512 = true ∧ 259 / 625 <
-      secantBound i 512 - (secantResponse i 512 : ℝ) +
-      24 / 23 * averageReal (16 * (3 / 8 - (radiusSquaredCut (i + 1) 512 : ℝ))) := by
-  unfold bucketCheck at hc
-  cases he : secantEvaluation 128 64 i 512 with
-  | none => simp [he] at hc
-  | some pair =>
-    rcases pair with ⟨s, m⟩
-    simp only [he, Bool.and_eq_true, decide_eq_true_eq] at hc
-    refine ⟨by simp only [secantCheck, he, Bool.and_eq_true]; exact hc.1, ?_⟩
-    have hin := (secantEvaluation_sound he (secant_sqrt_checks ⟨i, by omega⟩)
-      (secant_sqrt_checks ⟨i + 1, by omega⟩)).2.1
-    have hq : secantResponse i 512 - 24 / 23 * average (deficitLower i) < dyadic 128 m.lo := by
-      simpa only [secantResponse, deficitLower, mul_assoc] using hc.2
-    have hr := (Rat.cast_lt (K := ℝ)).2 hq
-    push_cast [average_cast, dyadic_cast, deficitLower] at hr
-    linarith
 
 theorem volume_bound_of_hull_budget
     (hull : ∀ (c : BalancedContacts 4 Space), 60849 / 100000 ≤ c.radius →
@@ -112,20 +95,5 @@ theorem volume_bound_of_hull_budget
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero] at htotal ⊢
     linarith only [h 0, h (Fin.succ 0), h (Fin.succ (Fin.succ 0)), htotal]
   linarith only [hv, hf, hsum]
-
-theorem volume_bound_of_checks
-    (edges : ∀ i : Fin 32, ∀ j : Fin 100, edgeSignCheck 128 64 i j 32 100 = true)
-    (bases : ∀ i : Fin 32, baselineSignCheck 128 64 i 32 = true)
-    (buckets : ∀ i : Fin 512, bucketCheck i = true)
-    (hp : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a+b ≤ 2/25 → pairLower a b ≤ Completion.F a b) :
-    ConstantWidthVolumeBound := by
-  apply volume_bound_of_hull_budget _ hp
-  intro c hcR hne hR1
-  obtain ⟨i, hlo, hhi⟩ := radius_bucket_cover hcR (c.radius_sq_le (by decide))
-  have hcheck := bucketCheck_sound i (buckets i)
-  have hv := c.clipped_volume_ge_certified_bucket edges bases i hcheck.1 hlo hhi
-    (hne := hne) (by linarith) hR1
-  have hmin := averageReal_mono (c.deficit_in_radius_bucket i hlo hhi).1
-  linarith only [hv, hmin, hcheck.2]
 
 end BlaschkeLebesgue.Certificates.CompletionBudget
