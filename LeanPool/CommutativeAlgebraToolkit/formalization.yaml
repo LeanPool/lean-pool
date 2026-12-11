@@ -47,11 +47,12 @@ sources:
 - title: Alderliefste, additive envelopes of unimodular vectors
   id: https://hexagonmath.org/2612.00481v1
   relationship: formalizes
-  note: Remark 1.3 and Corollary 6.6 give the basis relations and the field case.
+  note: Remark 1.3 gives the basis relations. Corollary 6.6 covers fields, the integers,
+    and residue rings of modulus at least two.
 - title: Alderliefste, integral and finite cyclic cases of the envelope
   id: https://hexagonmath.org/2612.00009v2
   relationship: formalizes
-  note: Theorem 7.1 gives the integer and finite cyclic cases.
+  note: Theorem 7.1 covers the integers and residue rings of modulus at least two.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
@@ -64,7 +65,7 @@ related_formalizations:
 - name: GrothendieckArchivesProofs unimodular envelope proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/00a05570e63b1257ee1dd3b4536be3c8c6d22f19/Literature/Combinatorics/Alderliefste2612_00481Envelope.lean
   relationship: adapts
-  note: Source of the unimodular presentation adaptation.
+  note: Source of the unimodular presentation adaptation, including the modulus-one extension.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -84,7 +85,6 @@ status:
   - declaration: Unimodular.ker_sum_field
   - declaration: MvPolynomial.isUnit_or_associated_vandermonde_of_dvd
   - declaration: MvPolynomial.isUnit_or_associated_vandermonde_sq_of_dvd
-  - declaration: MvPolynomial.rename_vandermonde
   - declaration: Unimodular.exists_addMonoidHom_int
   - declaration: Unimodular.map_neg_of_add
 automation:

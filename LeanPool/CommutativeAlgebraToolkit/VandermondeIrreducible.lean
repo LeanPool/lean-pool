@@ -10,9 +10,8 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Algebra.MvPolynomial.Division
 import Mathlib.Algebra.MvPolynomial.Nilpotent
-import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.RingTheory.Multiplicity
-import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.Tactic.IntervalCases
 
 /-!
@@ -20,8 +19,9 @@ import Mathlib.Tactic.IntervalCases
 
 Adapted and generalized from GrothendieckArchivesProofs.
 
-Let `Dₘ = ∏_{i < j} (Xᵢ − Xⱼ)` in `R[X₀, …, X_{m−1}]`. A permutation multiplies `Dₘ` by its sign,
-so `Dₘ²`, the generic discriminant, is symmetric, and so is `Dₘ` itself when `2 = 0` in `R`.
+Let `Dₘ = ∏_{i < j} (Xᵢ − Xⱼ)` in `R[X₀, …, X_{m−1}]`. By Mathlib's signed permutation
+formula `Equiv.Perm.prod_Ioi_comp_eq_sign_mul_prod`, a permutation multiplies `Dₘ` by its sign.
+Thus `Dₘ²`, the generic discriminant, is symmetric, and so is `Dₘ` itself when `2 = 0` in `R`.
 
 Over a domain `K`, `Dₘ` is a product of the pairwise non-associated primes `Xᵢ − Xⱼ`, which a
 permutation of the variables permutes transitively. Hence a symmetric divisor of `Dₘ` is a unit or
@@ -40,7 +40,6 @@ fundamental theorem of symmetric polynomials `K[e₁, …, eₘ] ≃ K[X]^{Sₘ}
 
 ## Main statements
 
-* `MvPolynomial.rename_vandermonde`: a permutation `σ` multiplies `Dₘ` by `sign σ`.
 * `MvPolynomial.isSymmetric_vandermonde_sq`, `MvPolynomial.isSymmetric_vandermonde`: `Dₘ²` is
   symmetric, and `Dₘ` is symmetric when `2 = 0`.
 * `MvPolynomial.prime_X_sub_X`: `Xᵢ − Xⱼ` is prime over a domain.
@@ -105,16 +104,13 @@ theorem vandermonde_eq_det : vandermonde m R =
   rw [Matrix.det_vandermonde, ← hl, h, ← mul_assoc, ← mul_pow, neg_one_mul, neg_neg, one_pow,
     one_mul, vandermonde]
 
-/-- A permutation of the variables multiplies the Vandermonde product by its sign. -/
+/-- Mathlib's signed permutation formula specialized to the Vandermonde factors. -/
 theorem rename_vandermonde (σ : Equiv.Perm (Fin m)) :
     rename σ (vandermonde m R) =
       ((Equiv.Perm.sign σ : ℤ) : MvPolynomial (Fin m) R) * vandermonde m R := by
-  rw [vandermonde_eq_det, map_mul, map_pow, map_neg, map_one, AlgHom.map_det]
-  have : (rename σ).mapMatrix (Matrix.vandermonde (X : Fin m → MvPolynomial (Fin m) R)) =
-      (Matrix.vandermonde X).submatrix σ id := by
-    ext i j; simp [Matrix.vandermonde_apply]
-  rw [this, Matrix.det_permute]
-  ring
+  simpa only [vandermonde, map_prod, map_sub, rename_X] using
+    σ.prod_Ioi_comp_eq_sign_mul_prod
+      (f := fun i j => (X i : MvPolynomial (Fin m) R) - X j) (fun _ _ => (neg_sub _ _).symm)
 
 /-- A transposition of two variables negates the Vandermonde product. -/
 theorem rename_swap_vandermonde {i j : Fin m} (h : i ≠ j) :
@@ -319,11 +315,14 @@ theorem isUnit_or_associated_vandermonde_sq_of_dvd (h2 : (2 : K) ≠ 0) (hm : 2 
     exact mul_ne_zero h2' (mul_ne_zero vandermonde_ne_zero hC) e
   · exact .inr ht
 
+end Domain
+
 /-- A symmetric polynomial `D` that is not a unit and has a unit factor in every factorisation
 `D = a b` with `a` symmetric is irreducible as a polynomial in the elementary symmetric
 polynomials. -/
-theorem irreducible_esymmAlgEquiv_symm {D : MvPolynomial (Fin m) K} (hD : D.IsSymmetric)
-    (hnu : ¬IsUnit D) (hfac : ∀ a b : MvPolynomial (Fin m) K, a.IsSymmetric → D = a * b →
+theorem irreducible_esymmAlgEquiv_symm {m} {K : Type*} [CommRing K] [IsReduced K]
+    {D : MvPolynomial (Fin m) K} (hD : D.IsSymmetric) (hnu : ¬IsUnit D)
+    (hfac : ∀ a b : MvPolynomial (Fin m) K, a.IsSymmetric → D = a * b →
       IsUnit a ∨ IsUnit b) :
     Irreducible ((esymmAlgEquiv (Fin m) K (Fintype.card_fin m)).symm ⟨D, hD⟩) := by
   set e := esymmAlgEquiv (Fin m) K (Fintype.card_fin m)
@@ -343,6 +342,10 @@ theorem irreducible_esymmAlgEquiv_symm {D : MvPolynomial (Fin m) K} (hD : D.IsSy
     · exact .inl (back a h')
     · exact .inr (back b h')
 
+section Domain
+
+variable {m} {K : Type*} [CommRing K] [IsDomain K]
+
 /-- **The generic discriminant is irreducible.** If `2 ≠ 0` in the domain `K` and `m ≥ 2`, the
 discriminant `∏_{i < j} (Xᵢ − Xⱼ)²`, written as a polynomial in the elementary symmetric
 polynomials, is irreducible in `K[e₁, …, eₘ]`. -/
@@ -352,12 +355,12 @@ theorem irreducible_esymmAlgEquiv_symm_vandermonde_sq (h2 : (2 : K) ≠ 0) (hm :
   refine irreducible_esymmAlgEquiv_symm _
     (fun hu => not_isUnit_vandermonde hm (isUnit_of_dvd_unit (dvd_pow_self _ two_ne_zero) hu))
     fun a b ha hab => ?_
-  rcases isUnit_or_associated_vandermonde_sq_of_dvd h2 hm ha ⟨b, hab⟩ with h | ⟨u, hu⟩
+  rcases isUnit_or_associated_vandermonde_sq_of_dvd h2 hm ha ⟨b, hab⟩ with h | h
   · exact .inl h
   · refine .inr ?_
     have ha0 : a ≠ 0 := by
       rintro rfl; rw [zero_mul] at hab; exact pow_ne_zero 2 vandermonde_ne_zero hab
-    exact (mul_left_cancel₀ ha0 (by rw [← hab, hu]) : b = u) ▸ u.isUnit
+    exact isUnit_of_associated_mul (hab ▸ h.symm) ha0
 
 /-- **The generic Vandermonde product is irreducible in characteristic two.** If `2 = 0` in the
 domain `K` and `m ≥ 2`, the symmetric polynomial `∏_{i < j} (Xᵢ − Xⱼ)`, written as a polynomial in
@@ -366,11 +369,11 @@ theorem irreducible_esymmAlgEquiv_symm_vandermonde (h2 : (2 : K) = 0) (hm : 2 �
     Irreducible ((esymmAlgEquiv (Fin m) K (Fintype.card_fin m)).symm
       ⟨vandermonde m K, isSymmetric_vandermonde m K h2⟩) := by
   refine irreducible_esymmAlgEquiv_symm _ (not_isUnit_vandermonde hm) fun a b ha hab => ?_
-  rcases isUnit_or_associated_vandermonde_of_dvd ha ⟨b, hab⟩ with h | ⟨u, hu⟩
+  rcases isUnit_or_associated_vandermonde_of_dvd ha ⟨b, hab⟩ with h | h
   · exact .inl h
   · refine .inr ?_
     have ha0 : a ≠ 0 := by rintro rfl; rw [zero_mul] at hab; exact vandermonde_ne_zero hab
-    exact (mul_left_cancel₀ ha0 (by rw [← hab, hu]) : b = u) ▸ u.isUnit
+    exact isUnit_of_associated_mul (hab ▸ h.symm) ha0
 
 end Domain
 

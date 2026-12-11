@@ -11,7 +11,6 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.Coprime.Basic
 public import LeanPool.CommutativeAlgebraToolkit.SemilocalStableRange
-import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
@@ -30,6 +29,10 @@ basis `(x, y)` of `R²` (`det (x, y)` a unit). The relations `[−x] = −[x]` f
 `[x] ↦ x`, gives a surjection of this group onto `R²`. We show that it is an isomorphism when `R`
 is `ℤ`, `ℤ/n` with `n ≥ 1`, or a field: `R²` is presented by its unimodular vectors and the
 relations attached to its bases.
+
+Alderliefste's Theorem 7.1 and Corollary 6.6 cover residue rings with `n ≥ 2`.
+The modulus-one case follows the extension in the upstream Lean proof
+`Alderliefste2612_00481Envelope.lean`.
 
 Equivalently, a map `φ` from the unimodular vectors to an abelian group with `φ (x + y) = φ x +
 φ y` for every basis `(x, y)` is the restriction of an additive map `R² → G`.
@@ -88,9 +91,6 @@ private theorem det2_add_right (x y y' : Fin 2 → R) : det2 x (y + y') = det2 x
   simp only [det2, Pi.add_apply]; ring
 
 private theorem det2_self (x : Fin 2 → R) : det2 x x = 0 := by unfold det2; ring
-
-private theorem det2_neg_left (x y : Fin 2 → R) : det2 (-x) y = -det2 x y := by
-  simp only [det2, Pi.neg_apply]; ring
 
 private theorem det2_neg_right (x y : Fin 2 → R) : det2 x (-y) = -det2 x y := by
   simp only [det2, Pi.neg_apply]; ring
@@ -199,6 +199,36 @@ private theorem good_of_int {φ : (Fin 2 → ℤ) → G}
   have hR : ∀ t : ℤ, ∃ k : ℤ, (k : ℤ) = t := fun t => ⟨t, rfl⟩
   let P : Matrix.SpecialLinearGroup (Fin 2) ℤ → Prop := fun g =>
     Good L φ (fun i => g i 0) (fun i => g i 1)
+  have generator_iff (g s : Matrix.SpecialLinearGroup (Fin 2) ℤ)
+      (hs : s ∈ ({ModularGroup.S, ModularGroup.T} : Set _)) : P (g * s) ↔ P g := by
+    rcases hs with rfl | rfl
+    · -- `S` sends `(v, w)` to `(w, −v)` by three elementary moves.
+      let v : Fin 2 → ℤ := fun i => g i 0
+      let w : Fin 2 → ℤ := fun i => g i 1
+      have e0 : (fun i => (g * ModularGroup.S) i 0) = w := by
+        ext i; simp [w, ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two]
+      have e1 : (fun i => (g * ModularGroup.S) i 1) = -v := by
+        ext i; simp [v, ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two]
+      change Good L φ _ _ ↔ Good L φ v w
+      rw [e0, e1]
+      let u := w + (-1 : ℤ) • v
+      have hw : v + (1 : ℤ) • u = w := by dsimp [u]; module
+      have hv : u + (-1 : ℤ) • w = -v := by dsimp [u]; module
+      have first := good_add_smul_iff' (L := L) (v := v) (w := w) hφ hR (-1)
+      have second := good_add_smul_iff (L := L) (v := v) (w := u) hφ hR 1
+      have third := good_add_smul_iff' (L := L) (v := w) (w := u) hφ hR (-1)
+      rw [hw] at second
+      rw [hv] at third
+      exact third.trans (second.trans first)
+    · -- `T` adds the first column to the second.
+      change Good L φ _ _ ↔ Good L φ _ _
+      have e0 : (fun i => (g * ModularGroup.T) i 0) = fun i => g i 0 := by
+        ext i; simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two]
+      have e1 : (fun i => (g * ModularGroup.T) i 1) =
+          (fun i => g i 1) + (1 : ℤ) • fun i => g i 0 := by
+        ext i; simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+      rw [e0, e1]
+      exact good_add_smul_iff' hφ hR 1
   have key : ∀ g, P g := by
     intro g
     have hg : g ∈ Subgroup.closure {ModularGroup.S, ModularGroup.T} := by
@@ -206,54 +236,10 @@ private theorem good_of_int {φ : (Fin 2 → ℤ) → G}
     induction hg using Subgroup.closure_induction_right with
     | one =>
       convert good_e h1 h2 using 1 <;> ext i <;> fin_cases i <;> simp
-    | mul_right g _ s hs ih =>
-      rcases hs with rfl | rfl
-      · -- `S`: `(c₀, c₁) ↦ (c₁, −c₀)`, three moves
-        change Good L φ _ _
-        have e0 : (fun i => (g * ModularGroup.S) i 0) = fun i => g i 1 := by
-          ext i; simp [ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two]
-        have e1 : (fun i => (g * ModularGroup.S) i 1) = -fun i => g i 0 := by
-          ext i; simp [ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two]
-        rw [e0, e1]
-        have m1 := (good_add_smul_iff' hφ hR (-1)).2 ih
-        have m2 := (good_add_smul_iff hφ hR 1).2 m1
-        have m3 := (good_add_smul_iff' hφ hR (-1)).2 m2
-        convert m3 using 1 <;> module
-      · -- `T`: `(c₀, c₁) ↦ (c₀, c₁ + c₀)`
-        change Good L φ _ _
-        have e0 : (fun i => (g * ModularGroup.T) i 0) = fun i => g i 0 := by
-          ext i; simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two]
-        have e1 : (fun i => (g * ModularGroup.T) i 1) = (fun i => g i 1) + (1 : ℤ) • fun i =>
-            g i 0 := by
-          ext i; simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
-        rw [e0, e1]
-        exact (good_add_smul_iff' hφ hR 1).2 ih
+    | mul_right g _ s hs ih => exact (generator_iff g s hs).2 ih
     | mul_inv_cancel g _ s hs ih =>
-      rcases hs with rfl | rfl
-      · -- `S⁻¹`: `(c₀, c₁) ↦ (−c₁, c₀)`, three moves
-        change Good L φ _ _
-        have e0 : (fun i => (g * ModularGroup.S⁻¹) i 0) = -fun i => g i 1 := by
-          ext i; simp [ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two,
-            Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
-        have e1 : (fun i => (g * ModularGroup.S⁻¹) i 1) = fun i => g i 0 := by
-          ext i; simp [ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two,
-            Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
-        rw [e0, e1]
-        have m1 := (good_add_smul_iff' hφ hR 1).2 ih
-        have m2 := (good_add_smul_iff hφ hR (-1)).2 m1
-        have m3 := (good_add_smul_iff' hφ hR 1).2 m2
-        convert m3 using 1 <;> module
-      · -- `T⁻¹`: `(c₀, c₁) ↦ (c₀, c₁ − c₀)`
-        change Good L φ _ _
-        have e0 : (fun i => (g * ModularGroup.T⁻¹) i 0) = fun i => g i 0 := by
-          ext i; simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two,
-            Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
-        have e1 : (fun i => (g * ModularGroup.T⁻¹) i 1) = (fun i => g i 1) + (-1 : ℤ) • fun i =>
-            g i 0 := by
-          ext i; simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two,
-            Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; ring
-        rw [e0, e1]
-        exact (good_add_smul_iff' hφ hR (-1)).2 ih
+      apply (generator_iff (g * s⁻¹) s hs).1
+      simpa only [mul_assoc, inv_mul_cancel, mul_one] using ih
   let g : Matrix.SpecialLinearGroup (Fin 2) ℤ :=
     ⟨!![x 0, y 0; x 1, y 1], by rw [Matrix.det_fin_two_of]; unfold det2 at h; linear_combination h⟩
   convert key g using 1 <;> ext i <;> fin_cases i <;> rfl
@@ -331,18 +317,14 @@ theorem exists_addMonoidHom_zmod (n : ℕ) [NeZero n] {φ : (Fin 2 → ZMod n) �
     ∃ L : (Fin 2 → ZMod n) →+ G, ∀ x, IsCoprime (x 0) (x 1) → φ x = L x := by
   simp only [det_eq_det2] at hφ
   have hR : ∀ t : ZMod n, ∃ k : ℤ, (k : ZMod n) = t := ZMod.intCast_surjective
-  -- `n e₁ = n e₂ = 0`, so `n φ e₁ = n φ e₂ = 0`
-  have hx : (n : ℤ) • φ ![0, 1] = 0 := by
-    have := map_add_zsmul hφ (v := ![1, 0]) (w := ![0, 1]) (by rw [det2_e]; exact isUnit_one) n
-    rw [← Int.cast_smul_eq_zsmul (ZMod n), Int.cast_natCast, ZMod.natCast_self, zero_smul,
-      add_zero] at this
-    linear_combination (norm := abel_nf) -this
-  have hy : (n : ℤ) • φ ![1, 0] = 0 := by
-    have := map_add_zsmul hφ (v := ![0, 1]) (w := ![1, 0]) (by
-      rw [det2_swap, det2_e]; exact isUnit_one.neg) n
-    rw [← Int.cast_smul_eq_zsmul (ZMod n), Int.cast_natCast, ZMod.natCast_self, zero_smul,
-      add_zero] at this
-    linear_combination (norm := abel_nf) -this
+  have torsion {v w : Fin 2 → ZMod n} (h : IsUnit (det2 v w)) : (n : ℤ) • φ w = 0 := by
+    have hφw := map_add_zsmul hφ h n
+    rw [← Int.cast_smul_eq_zsmul (ZMod n), Int.cast_natCast, ZMod.natCast_self,
+      zero_smul, add_zero] at hφw
+    linear_combination (norm := abel_nf) -hφw
+  have hx : (n : ℤ) • φ ![0, 1] = 0 := torsion (v := ![1, 0]) (by rw [det2_e]; exact isUnit_one)
+  have hy : (n : ℤ) • φ ![1, 0] = 0 :=
+    torsion (v := ![0, 1]) (by rw [det2_swap, det2_e]; exact isUnit_one.neg)
   let L : (Fin 2 → ZMod n) →+ G :=
     ((ZMod.lift n ⟨zmultiplesHom G (φ ![1, 0]), by simpa using hy⟩).comp
         (Pi.evalAddMonoidHom _ 0)) +
@@ -355,73 +337,58 @@ theorem exists_addMonoidHom_zmod (n : ℕ) [NeZero n] {φ : (Fin 2 → ZMod n) �
   · simp [L, h1, -Int.cast_one, ZMod.lift_coe]
   · simp [L, h1, -Int.cast_one, ZMod.lift_coe]
 
+/-- The restriction to the first coordinate axis extends additively by sending zero to zero. -/
+private noncomputable def fieldAxis {K : Type*} [Field K] {φ : (Fin 2 → K) → G}
+    (hφ : ∀ x y, IsUnit (Matrix.of ![x, y]).det → φ (x + y) = φ x + φ y) : K →+ G := by
+  classical
+  have dne : ∀ x y : Fin 2 → K, det2 x y ≠ 0 → φ (x + y) = φ x + φ y := fun x y h =>
+    hφ x y (det_eq_det2 x y ▸ Ne.isUnit h)
+  let axis : K → G := fun s => if s = 0 then 0 else φ ![s, 0]
+  refine ⟨⟨axis, by simp [axis]⟩, ?_⟩
+  intro s t
+  by_cases hs : s = 0
+  · simp [axis, hs]
+  by_cases ht : t = 0
+  · simp [axis, ht]
+  by_cases hst : s + t = 0
+  · obtain rfl : t = -s := by linear_combination hst
+    have neg := map_neg_of_add hφ (x := ![s, 0])
+      (isCoprime_of_isUnit (z := ![0, 1]) (Ne.isUnit (by simpa [det2] using hs)))
+    simp only [axis, hst, hs, ht, ↓reduceIte]
+    rw [show ![-s, (0 : K)] = -![s, 0] by simp, neg, add_neg_cancel]
+  simp only [axis, hs, ht, hst, ↓reduceIte]
+  have e1 := dne ![s + t, 0] ![0, 1] (by simpa [det2] using hst)
+  have e2 := dne ![t, 0] ![s, 1] (by simpa [det2] using ht)
+  have e3 := dne ![s, 0] ![0, 1] (by simpa [det2] using hs)
+  rw [show ![s + t, (0 : K)] + ![0, 1] = ![t, 0] + ![s, 1] by
+    ext i; fin_cases i <;> simp; ring, e2] at e1
+  rw [show ![s, (0 : K)] + ![0, 1] = ![s, 1] by ext i; fin_cases i <;> simp] at e3
+  rw [e3] at e1
+  calc φ ![s + t, 0] = (φ ![s + t, 0] + φ ![0, 1]) - φ ![0, 1] := by abel
+    _ = φ ![s, 0] + φ ![t, 0] := by rw [← e1]; abel
+
 /-- **Universal property over a field.** For `t ≠ 0`, `t ↦ φ (t, 0)` and `t ↦ φ (0, t)` are
-additive: compare two decompositions of `(s + t, 1)` and of `(1, s + t)`. -/
+additive: compare two decompositions of `(s + t, 1)`, then swap coordinates. -/
 theorem exists_addMonoidHom_field {K : Type*} [Field K] {φ : (Fin 2 → K) → G}
     (hφ : ∀ x y, IsUnit (Matrix.of ![x, y]).det → φ (x + y) = φ x + φ y) :
     ∃ L : (Fin 2 → K) →+ G, ∀ x, IsCoprime (x 0) (x 1) → φ x = L x := by
   classical
-  have negv : ∀ x : Fin 2 → K, x ≠ 0 → φ (-x) = -φ x := fun x hx => by
-    refine map_neg_of_add hφ ?_
-    by_cases h0 : x 0 = 0
-    · have h1 : x 1 ≠ 0 := fun h1 => hx (by ext i; fin_cases i <;> simp [h0, h1])
-      exact isCoprime_of_isUnit (z := ![1, 0]) (Ne.isUnit (by simp [det2, h0, h1]))
-    · exact isCoprime_of_isUnit (z := ![0, 1]) (Ne.isUnit (by simp [det2, h0]))
-  simp only [det_eq_det2] at hφ
-  have dne : ∀ x y : Fin 2 → K, det2 x y ≠ 0 → φ (x + y) = φ x + φ y := fun x y h =>
-    hφ x y (Ne.isUnit h)
-  let ψ₁ : K → G := fun s => if s = 0 then 0 else φ ![s, 0]
-  let ψ₂ : K → G := fun s => if s = 0 then 0 else φ ![0, s]
-  have add₁ : ∀ s t, ψ₁ (s + t) = ψ₁ s + ψ₁ t := by
-    intro s t
-    by_cases hs : s = 0
-    · simp [ψ₁, hs]
-    by_cases ht : t = 0
-    · simp [ψ₁, ht]
-    by_cases hst : s + t = 0
-    · obtain rfl : t = -s := by linear_combination hst
-      have := negv ![s, 0] (by simpa using hs)
-      simp only [ψ₁, hst, hs, ht, ↓reduceIte]
-      rw [show ![-s, (0 : K)] = -![s, 0] by simp, this, add_neg_cancel]
-    simp only [ψ₁, hs, ht, hst, ↓reduceIte]
-    have e1 := dne ![s + t, 0] ![0, 1] (by simpa [det2] using hst)
-    have e2 := dne ![t, 0] ![s, 1] (by simpa [det2] using ht)
-    have e3 := dne ![s, 0] ![0, 1] (by simpa [det2] using hs)
-    rw [show ![s + t, (0 : K)] + ![0, 1] = ![t, 0] + ![s, 1] by
-      ext i; fin_cases i <;> simp; ring, e2] at e1
-    rw [show ![s, (0 : K)] + ![0, 1] = ![s, 1] by ext i; fin_cases i <;> simp] at e3
-    rw [e3] at e1
-    calc φ ![s + t, 0] = (φ ![s + t, 0] + φ ![0, 1]) - φ ![0, 1] := by abel
-      _ = φ ![s, 0] + φ ![t, 0] := by rw [← e1]; abel
-  have add₂ : ∀ s t, ψ₂ (s + t) = ψ₂ s + ψ₂ t := by
-    intro s t
-    by_cases hs : s = 0
-    · simp [ψ₂, hs]
-    by_cases ht : t = 0
-    · simp [ψ₂, ht]
-    by_cases hst : s + t = 0
-    · obtain rfl : t = -s := by linear_combination hst
-      have := negv ![0, s] (by simpa using hs)
-      simp only [ψ₂, hst, hs, ht, ↓reduceIte]
-      rw [show ![0, -s] = -![(0 : K), s] by simp, this, add_neg_cancel]
-    simp only [ψ₂, hs, ht, hst, ↓reduceIte]
-    have e1 := dne ![1, 0] ![0, s + t] (by simpa [det2] using hst)
-    have e2 := dne ![0, t] ![1, s] (by simpa [det2] using ht)
-    have e3 := dne ![1, 0] ![0, s] (by simpa [det2] using hs)
-    rw [show ![(1 : K), 0] + ![0, s + t] = ![0, t] + ![1, s] by
-      ext i; fin_cases i <;> simp; ring, e2] at e1
-    rw [show ![(1 : K), 0] + ![0, s] = ![1, s] by ext i; fin_cases i <;> simp] at e3
-    rw [e3] at e1
-    calc φ ![0, s + t] = (φ ![1, 0] + φ ![0, s + t]) - φ ![1, 0] := by abel
-      _ = φ ![0, s] + φ ![0, t] := by rw [← e1]; abel
-  let L₁ : K →+ G := ⟨⟨ψ₁, by simp [ψ₁]⟩, add₁⟩
-  let L₂ : K →+ G := ⟨⟨ψ₂, by simp [ψ₂]⟩, add₂⟩
-  refine ⟨L₁.comp (Pi.evalAddMonoidHom _ 0) + L₂.comp (Pi.evalAddMonoidHom _ 1),
-    fun x hx => ?_⟩
+  let swap (x : Fin 2 → K) : Fin 2 → K := ![x 1, x 0]
+  have swapped : ∀ x y, IsUnit (Matrix.of ![x, y]).det →
+      (φ ∘ swap) (x + y) = (φ ∘ swap) x + (φ ∘ swap) y := by
+    intro x y h
+    have hadd : swap (x + y) = swap x + swap y := by ext i; fin_cases i <;> rfl
+    simp only [Function.comp_apply, hadd]
+    apply hφ
+    rw [det_eq_det2] at h ⊢
+    rw [show det2 (swap x) (swap y) = -det2 x y by simp [det2, swap]]
+    exact h.neg
+  refine ⟨(fieldAxis hφ).comp (Pi.evalAddMonoidHom _ 0) +
+      (fieldAxis swapped).comp (Pi.evalAddMonoidHom _ 1), fun x hx => ?_⟩
   have hx0 : x ≠ 0 := by
     rintro rfl; simp at hx
-  simp only [AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply,
-    Pi.evalAddMonoidHom_apply, AddMonoidHom.coe_mk, ZeroHom.coe_mk, L₁, L₂, ψ₁, ψ₂]
+  change φ x = (if x 0 = 0 then 0 else φ ![x 0, 0]) +
+    (if x 1 = 0 then 0 else φ ![0, x 1])
   by_cases h0 : x 0 = 0
   · have h1 : x 1 ≠ 0 := fun h1 => hx0 (by ext i; fin_cases i <;> simp [h0, h1])
     simp only [h0, h1, ↓reduceIte, zero_add]
@@ -430,7 +397,7 @@ theorem exists_addMonoidHom_field {K : Type*} [Field K] {φ : (Fin 2 → K) → 
   · simp only [h0, h1, ↓reduceIte, add_zero]
     congr 1; ext i; fin_cases i <;> simp [h1]
   simp only [h0, h1, ↓reduceIte]
-  rw [← dne _ _ (by simp [det2, h0, h1])]
+  rw [← hφ ![x 0, 0] ![0, x 1] (by rw [det_eq_det2]; exact Ne.isUnit (by simp [det2, h0, h1]))]
   congr 1; ext i; fin_cases i <;> simp
 
 /-! ## The presentation -/
@@ -502,38 +469,22 @@ private theorem map_add_mk_gen {x y : Fin 2 → R} (h : IsUnit (Matrix.of ![x, y
   rw [show gen (x + y) - (gen x + gen y) = gen (x + y) - gen x - gen y by abel]
   exact AddSubgroup.subset_closure ⟨x, y, h, rfl⟩
 
-/-- If the universal property holds for the presented group, `[x] ↦ x` induces a bijection. -/
-private theorem bijective_envelopeSum_of
-    (hU : ∃ L : (Fin 2 → R) →+ Envelope R, ∀ x, IsCoprime (x 0) (x 1) →
-      (QuotientAddGroup.mk (gen x) : Envelope R) = L x) :
-    Function.Bijective (envelopeSum R) := by
-  obtain ⟨L, hL⟩ := hU
-  refine ⟨fun a b hab => ?_, fun v => ?_⟩
-  · have key : ∀ z, L (envelopeSum R z) = z := by
-      intro z
-      induction z using QuotientAddGroup.induction_on with
-      | H w =>
-        induction w using FreeAbelianGroup.induction_on with
-        | zero => simp
-        | of x =>
-          change L (sum R (FreeAbelianGroup.of x)) = _
-          rw [show sum R (FreeAbelianGroup.of x) = x.val by simp [sum], ← hL _ x.property,
-            gen_of x.property]
-        | neg x ih => rw [QuotientAddGroup.mk_neg, map_neg, map_neg, ih]
-        | add w w' ih ih' => rw [QuotientAddGroup.mk_add, map_add, map_add, ih, ih']
-    rw [← key a, ← key b, hab]
-  · obtain ⟨w, rfl⟩ := sum_surjective v
-    exact ⟨QuotientAddGroup.mk w, rfl⟩
-
 private theorem ker_sum_of
     (hU : ∃ L : (Fin 2 → R) →+ Envelope R, ∀ x, IsCoprime (x 0) (x 1) →
       (QuotientAddGroup.mk (gen x) : Envelope R) = L x) :
     (sum R).ker = relations R := by
-  refine le_antisymm (fun w hw => ?_) relations_le_ker
-  have : envelopeSum R (QuotientAddGroup.mk w) = envelopeSum R 0 := by
-    rw [map_zero]; exact hw
-  have := (bijective_envelopeSum_of hU).1 this
-  rwa [← QuotientAddGroup.mk_zero, QuotientAddGroup.eq_iff_sub_mem, sub_zero] at this
+  obtain ⟨L, hL⟩ := hU
+  have inverse : L.comp (envelopeSum R) = AddMonoidHom.id (Envelope R) := by
+    apply QuotientAddGroup.addMonoidHom_ext
+    apply FreeAbelianGroup.lift_ext
+    intro x
+    change L (sum R (FreeAbelianGroup.of x)) = _
+    rw [show sum R (FreeAbelianGroup.of x) = x.val by simp [sum], ← hL _ x.property,
+      gen_of x.property]
+    rfl
+  have injective : Function.Injective (envelopeSum R) :=
+    Function.LeftInverse.injective fun _ => DFunLike.congr_fun inverse _
+  exact ((QuotientAddGroup.injective_lift_iff _ _ relations_le_ker).1 injective).symm
 
 /-- **`ℤ²` is presented by its unimodular vectors.** The kernel of `[x] ↦ x` is generated by the
 basis relations `[x + y] − [x] − [y]`. -/
@@ -550,18 +501,15 @@ theorem ker_sum_field (K : Type*) [Field K] : (sum K).ker = relations K :=
 
 /-- The presented group is isomorphic to `ℤ²`, by `[x] ↦ x`. -/
 noncomputable def envelopeEquivInt : Envelope ℤ ≃+ (Fin 2 → ℤ) :=
-  AddEquiv.ofBijective (envelopeSum ℤ)
-    (bijective_envelopeSum_of (exists_addMonoidHom_int fun _ _ h => map_add_mk_gen h))
+  QuotientAddGroup.liftEquiv _ sum_surjective ker_sum_int.symm
 
 /-- The presented group is isomorphic to `(ℤ/n)²`, `n ≥ 1`, by `[x] ↦ x`. -/
 noncomputable def envelopeEquivZMod (n : ℕ) [NeZero n] : Envelope (ZMod n) ≃+ (Fin 2 → ZMod n) :=
-  AddEquiv.ofBijective (envelopeSum (ZMod n))
-    (bijective_envelopeSum_of (exists_addMonoidHom_zmod n fun _ _ h => map_add_mk_gen h))
+  QuotientAddGroup.liftEquiv _ sum_surjective (ker_sum_zmod n).symm
 
 /-- The presented group is isomorphic to `K²`, `K` a field, by `[x] ↦ x`. -/
 noncomputable def envelopeEquivField (K : Type*) [Field K] : Envelope K ≃+ (Fin 2 → K) :=
-  AddEquiv.ofBijective (envelopeSum K)
-    (bijective_envelopeSum_of (exists_addMonoidHom_field fun _ _ h => map_add_mk_gen h))
+  QuotientAddGroup.liftEquiv _ sum_surjective (ker_sum_field K).symm
 
 theorem envelopeSum_mk_gen {x : Fin 2 → R} (h : IsCoprime (x 0) (x 1)) :
     envelopeSum R (QuotientAddGroup.mk (gen x)) = x :=
