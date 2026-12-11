@@ -42,9 +42,12 @@ is a root of `Φₙ`. Modulo an odd prime `p` this gives `Ψₚ ≡ (X − 2) ^ 
 ## References
 
 * D. H. Lehmer, *A note on trigonometric algebraic numbers*, Amer. Math. Monthly 40 (1933),
-  165–166, doi:10.2307/2301023.
-* W. Watkins and J. Zeitlin, *The minimal polynomial of cos(2π/n)*, Amer. Math. Monthly 100
-  (1993), 471–474, doi:10.2307/2324301.
+  165–166, doi:10.2307/2301023. The identity is restated as Eq. (1) in
+  [Tangsupphathawat, Komatsu and Laohakosol (2018)](
+  https://cs.uwaterloo.ca/journals/JIS/VOL21/Laohakosol/lao8.pdf#page=2).
+* For the Chebyshev approach, see W. Watkins and J. Zeitlin,
+  *The minimal polynomial of cos(2π/n)*, Amer. Math. Monthly 100 (1993), 471–474,
+  doi:10.2307/2324301.
 -/
 
 public section
@@ -55,7 +58,7 @@ open Finset
 
 section CompAddInv
 
-variable {S : Type*} [CommRing S]
+variable {S : Type*} [CommSemiring S]
 
 /-- The polynomial `X ^ (deg P) P(X + X⁻¹)`. -/
 noncomputable def compAddInv (P : S[X]) : S[X] :=
@@ -159,17 +162,13 @@ theorem compAddInv_minpoly_two_mul_cos {n : ℕ} (hn : 3 ≤ n) :
     rw [← hmul, mul_comm]; exact Nat.mul_le_mul_left _ (by omega)
   have hroot : aeval ζ (compAddInv Ψ) = 0 := by
     rw [aeval_compAddInv _ (exp_ne_zero _), minpoly.aeval, mul_zero]
-  obtain ⟨g, hg⟩ := cyclotomic_eq_minpoly hζ hpos ▸
-    minpoly.isIntegrallyClosed_dvd (hζ.isIntegral hpos) hroot
-  have h1 := eval_zero_compAddInv Ψ
-  rw [hmon.leadingCoeff] at h1
-  have hg0 : g ≠ 0 := by rintro rfl; simp [hg] at h1
-  have h2 := natDegree_compAddInv_le Ψ
-  rw [hg, natDegree_mul (cyclotomic_ne_zero n ℤ) hg0, natDegree_cyclotomic] at h2
-  rw [hg, eq_C_of_natDegree_eq_zero (show g.natDegree = 0 by omega)] at h1 ⊢
-  rw [eval_mul, eval_C, ← coeff_zero_eq_eval_zero, cyclotomic_coeff_zero ℤ (by omega),
-    one_mul] at h1
-  rw [h1, C_1, mul_one]
+  have hdvd : cyclotomic n ℤ ∣ compAddInv Ψ := by
+    rw [cyclotomic_eq_minpoly hζ hpos]
+    exact minpoly.isIntegrallyClosed_dvd (hζ.isIntegral hpos) hroot
+  have hcomp : (compAddInv Ψ).Monic := by
+    rw [Monic, leadingCoeff, natDegree_compAddInv hmon, coeff_compAddInv_two_mul, hmon.leadingCoeff]
+  apply eq_of_monic_of_dvd_of_natDegree_le (cyclotomic.monic n ℤ) hcomp hdvd
+  rwa [natDegree_compAddInv hmon, natDegree_cyclotomic]
 
 /-- `2 cos (2π / n)` is integral over `ℤ`, so its minimal polynomial is monic. -/
 theorem monic_minpoly_two_mul_cos (n : ℕ) : (minpoly ℤ (2 * Real.cos (2 * Real.pi / n))).Monic :=

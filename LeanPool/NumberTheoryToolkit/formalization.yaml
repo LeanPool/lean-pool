@@ -55,6 +55,10 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3b0861cd44fee5e47a06d5339a0ca303717c823f/Literature/Geometry/Alderliefste2612_00011RotationOrders.lean
   relationship: adapts
   note: Source for the reductions and matrix order adaptation.
+- name: Markoff mod p
+  id: https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120
+  relationship: builds-on
+  note: The split trace order is transported from the pooled Markoff rotation by swapping coordinates.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

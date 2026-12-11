@@ -8,9 +8,10 @@ module
 public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.GroupTheory.OrderOfElement
+import LeanPool.MarkoffModP.BGS.Markoff.Core.RotationTorus
 import Mathlib.Algebra.CharP.Algebra
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Data.Fin.Rev
+import Mathlib.LinearAlgebra.Matrix.Reindex
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
@@ -20,8 +21,9 @@ Adapted and generalized from GrothendieckArchivesProofs.
 
 The matrix `M(α) = [[α, −1], [1, 0]]` has determinant `1` and characteristic polynomial
 `X² − α X + 1`. Writing `α = ζ + ζ⁻¹`, its eigenvalues are `ζ` and `ζ⁻¹`, so when `ζ² ≠ 1` the
-order of `M(α)` is the order of `ζ`. When `ζ = ±1` the matrix is `±1` times a nontrivial unipotent
-matrix, whose order is the characteristic.
+order of `M(α)` is the order of `ζ` by the split-torus order theorem of the Markoff project.
+When `ζ = ±1` the matrix is `±1` times a nontrivial unipotent matrix, whose order is the
+characteristic.
 
 Combined with Lehmer's description of the minimal polynomial `Ψₙ` of `2 cos (2π / n)`, this
 computes the order of `M(α)` for every root `α` of `Ψₙ` (`n ≥ 3`) in a field `k`: it is `n` in
@@ -51,39 +53,33 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- For `ζ ≠ 0` with `ζ² ≠ 1`, `[[ζ + ζ⁻¹, −1], [1, 0]] ^ N = 1` if and only if `ζ ^ N = 1`:
-the matrix is diagonalised by the eigenvectors `(ζ, 1)` and `(ζ⁻¹, 1)`. -/
-theorem pow_eq_one_iff_of_add_inv {ζ : K} (hζ : ζ ≠ 0) (h2 : ζ ^ 2 ≠ 1) (N : ℕ) :
-    !![ζ + ζ⁻¹, -1; 1, 0] ^ N = 1 ↔ ζ ^ N = 1 := by
-  set P : Matrix (Fin 2) (Fin 2) K := !![ζ, ζ⁻¹; 1, 1]
-  set D : Matrix (Fin 2) (Fin 2) K := diagonal ![ζ, ζ⁻¹]
-  have hPD : SemiconjBy P D !![ζ + ζ⁻¹, -1; 1, 0] := by
-    unfold SemiconjBy
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [P, D] <;> field_simp <;> ring
-  have hP : IsUnit P := by
-    rw [isUnit_iff_isUnit_det, det_fin_two_of]
-    refine isUnit_iff_ne_zero.2 fun h => h2 ?_
-    have : ζ * ζ⁻¹ = 1 := mul_inv_cancel₀ hζ
-    have h' : ζ = ζ⁻¹ := by linear_combination h
-    rw [sq]; nth_rw 2 [h']; exact this
-  have hN := (hPD.pow_right N).eq
-  rw [diagonal_pow] at hN
-  constructor
-  · intro h
-    rw [h, one_mul, ← mul_one P, mul_assoc, one_mul] at hN
-    have := congrFun₂ (hP.mul_right_inj.1 hN).symm 0 0
-    simpa using this.symm
-  · intro h
-    have hD : diagonal (![ζ, ζ⁻¹] ^ N) = 1 := by
-      rw [← diagonal_one]; congr 1; ext i; fin_cases i <;> simp [h, inv_pow]
-    rw [hD, mul_one] at hN
-    exact hP.mul_left_inj.1 (by rw [one_mul]; exact hN.symm)
-
-/-- For `ζ ≠ 0` with `ζ² ≠ 1`, the matrix `[[ζ + ζ⁻¹, −1], [1, 0]]` has the order of `ζ`. -/
+/-- For `ζ ≠ 0` with `ζ² ≠ 1`, the matrix `[[ζ + ζ⁻¹, −1], [1, 0]]` has the order of `ζ`.
+Swapping the coordinates identifies it with the Markoff project's normalized rotation. -/
 theorem orderOf_eq_orderOf_of_add_inv {ζ : K} (hζ : ζ ≠ 0) (h2 : ζ ^ 2 ≠ 1) :
-    orderOf !![ζ + ζ⁻¹, -1; 1, 0] = orderOf ζ :=
-  orderOf_eq_orderOf_iff.2 (pow_eq_one_iff_of_add_inv hζ h2)
+    orderOf !![ζ + ζ⁻¹, -1; 1, 0] = orderOf ζ := by
+  let w := Units.mk0 ζ hζ
+  let rotation := BGS.Markoff.rhoSL (BGS.Markoff.splitTorusTrace w)
+  let swap := reindexRingEquiv K (Fin.revPerm : Equiv.Perm (Fin 2))
+  have hmatrix : swap (rotation : Matrix (Fin 2) (Fin 2) K) = !![ζ + ζ⁻¹, -1; 1, 0] := by
+    simp only [swap, rotation, coe_reindexRingEquiv, reindex_apply, Fin.revPerm_symm,
+      BGS.Markoff.rhoSL_coe, BGS.Markoff.rho, BGS.Markoff.splitTorusTrace]
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have hswap := swap.toMulEquiv.orderOf_eq (rotation : Matrix (Fin 2) (Fin 2) K)
+  have hcoe := orderOf_injective SpecialLinearGroup.coeMonoidHom
+    SpecialLinearGroup.coeMonoidHom_injective rotation
+  have hsplit := BGS.Markoff.rotationOrder_splitTorusTrace w h2
+  have hunit := orderOf_units (y := w)
+  change orderOf (swap (rotation : Matrix (Fin 2) (Fin 2) K)) = _ at hswap
+  change orderOf (rotation : Matrix (Fin 2) (Fin 2) K) = _ at hcoe
+  change orderOf rotation = _ at hsplit
+  change orderOf ζ = _ at hunit
+  rw [← hmatrix, hswap, hcoe, hsplit, ← hunit]
+
+/-- For `ζ ≠ 0` with `ζ² ≠ 1`, `[[ζ + ζ⁻¹, −1], [1, 0]] ^ N = 1` if and only if `ζ ^ N = 1`. -/
+theorem pow_eq_one_iff_of_add_inv {ζ : K} (hζ : ζ ≠ 0) (h2 : ζ ^ 2 ≠ 1) (N : ℕ) :
+    !![ζ + ζ⁻¹, -1; 1, 0] ^ N = 1 ↔ ζ ^ N = 1 :=
+  orderOf_eq_orderOf_iff.mp (orderOf_eq_orderOf_of_add_inv hζ h2) N
 
 end Field
 
@@ -163,23 +159,24 @@ private theorem orderOf_map_trace_matrix {L : Type*} [Field L] (f : k →+* L) (
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- A root `α` of `Ψₙ`, `n = p ^ r m`, `p ∤ m`, in an algebraically closed field of characteristic
-`p` is `ζ + ζ⁻¹` with `ζ` a primitive `m`-th root of unity. -/
-private theorem exists_isPrimitiveRoot_of_aeval_minpoly_two_mul_cos {L : Type*} [Field L]
-    [IsAlgClosed L] {p : ℕ} [hp : Fact p.Prime] [CharP L p] {n r m : ℕ} (hn : 3 ≤ n)
-    (hnm : n = p ^ r * m) (hpm : ¬p ∣ m) {α : L}
+/-- A root `α` of `Ψₙ`, `n = p ^ r m`, `p ∤ m`, in characteristic `p` is `ζ + ζ⁻¹` with
+`ζ` a primitive `m`-th root of unity in the algebraic closure. -/
+private theorem exists_isPrimitiveRoot_of_aeval_minpoly_two_mul_cos {p : ℕ} [Fact p.Prime]
+    [CharP k p] {n r m : ℕ} (hn : 3 ≤ n) (hnm : n = p ^ r * m) (hpm : ¬p ∣ m) {α : k}
     (hα : aeval α (minpoly ℤ (2 * Real.cos (2 * Real.pi / n))) = 0) :
-    ∃ ζ : L, ζ ≠ 0 ∧ α = ζ + ζ⁻¹ ∧ IsPrimitiveRoot ζ m := by
-  obtain ⟨ζ, hζ, rfl⟩ := IsAlgClosed.exists_eq_add_inv α
-  refine ⟨ζ, hζ, rfl, ?_⟩
-  have hroot := isRoot_cyclotomic_of_aeval_minpoly_two_mul_cos hn hζ hα
-  have hm : IsRoot (cyclotomic m L) ζ := by
-    rcases Nat.eq_zero_or_pos r with rfl | hr
-    · rwa [hnm, pow_zero, one_mul] at hroot
-    · rw [hnm, cyclotomic_mul_prime_pow_eq L hpm hr, IsRoot, eval_pow] at hroot
-      exact (pow_eq_zero_iff'.1 hroot).1
-  have : NeZero (m : L) := ⟨fun h => hpm ((CharP.cast_eq_zero_iff L p m).1 h)⟩
-  exact isRoot_cyclotomic_iff.1 hm
+    ∃ ζ : AlgebraicClosure k, ζ ≠ 0 ∧ algebraMap k (AlgebraicClosure k) α = ζ + ζ⁻¹ ∧
+      IsPrimitiveRoot ζ m := by
+  let f := algebraMap k (AlgebraicClosure k)
+  let : CharP (AlgebraicClosure k) p := charP_of_injective_algebraMap f.injective p
+  let : NeZero (m : AlgebraicClosure k) :=
+    ⟨fun h => hpm ((CharP.cast_eq_zero_iff (AlgebraicClosure k) p m).1 h)⟩
+  have hα' : aeval (f α) (minpoly ℤ (2 * Real.cos (2 * Real.pi / n))) = 0 := by
+    rw [aeval_algebraMap_apply, hα, map_zero]
+  obtain ⟨ζ, hζ, hfα⟩ := IsAlgClosed.exists_eq_add_inv (f α)
+  rw [hfα] at hα'
+  have hroot := isRoot_cyclotomic_of_aeval_minpoly_two_mul_cos hn hζ hα'
+  rw [hnm] at hroot
+  exact ⟨ζ, hζ, hfα, isRoot_cyclotomic_prime_pow_mul_iff_of_charP.mp hroot⟩
 
 /-- In characteristic `0`, `[[α, −1], [1, 0]]` has order `n` for every root `α` of the minimal
 polynomial of `2 cos (2π / n)`, `n ≥ 3`. -/
@@ -195,8 +192,8 @@ theorem orderOf_of_aeval_minpoly_two_mul_cos [CharZero k] {n : ℕ} (hn : 3 ≤ 
   rw [hfα] at hα' ⊢
   have : NeZero (n : AlgebraicClosure k) := ⟨Nat.cast_ne_zero.2 (by omega)⟩
   have hprim := isRoot_cyclotomic_iff.1 (isRoot_cyclotomic_of_aeval_minpoly_two_mul_cos hn hζ hα')
-  rw [orderOf_eq_orderOf_of_add_inv hζ fun h => by
-    have := Nat.le_of_dvd two_pos (hprim.dvd_of_pow_eq_one 2 h); omega, ← hprim.eq_orderOf]
+  rw [orderOf_eq_orderOf_of_add_inv hζ (hprim.pow_ne_one_of_pos_of_lt two_ne_zero (by omega)),
+    ← hprim.eq_orderOf]
 
 section CharP
 
@@ -208,24 +205,19 @@ theorem orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt {n r m : ℕ} (hn : 3 ≤
     (hnm : n = p ^ r * m) (hpm : ¬p ∣ m) (hm : 2 < m) {α : k}
     (hα : aeval α (minpoly ℤ (2 * Real.cos (2 * Real.pi / n))) = 0) :
     orderOf !![α, -1; 1, 0] = m := by
-  set f := algebraMap k (AlgebraicClosure k)
-  have : CharP (AlgebraicClosure k) p := charP_of_injective_algebraMap f.injective p
-  rw [← orderOf_map_trace_matrix f]
-  obtain ⟨ζ, hζ, hfα, hprim⟩ := exists_isPrimitiveRoot_of_aeval_minpoly_two_mul_cos hn hnm hpm
-    (α := f α) (by rw [aeval_algebraMap_apply, hα, map_zero])
-  rw [hfα, orderOf_eq_orderOf_of_add_inv hζ fun h => by
-    have := Nat.le_of_dvd two_pos (hprim.dvd_of_pow_eq_one 2 h); omega, ← hprim.eq_orderOf]
+  rw [← orderOf_map_trace_matrix (algebraMap k (AlgebraicClosure k))]
+  obtain ⟨ζ, hζ, hfα, hprim⟩ := exists_isPrimitiveRoot_of_aeval_minpoly_two_mul_cos hn hnm hpm hα
+  rw [hfα, orderOf_eq_orderOf_of_add_inv hζ (hprim.pow_ne_one_of_pos_of_lt two_ne_zero hm),
+    ← hprim.eq_orderOf]
 
 /-- In characteristic `p`, with `n = p ^ r`, every root `α` of the minimal polynomial of
 `2 cos (2π / n)` is `2`, and `[[α, −1], [1, 0]]` has order `p`. -/
 theorem orderOf_of_aeval_minpoly_two_mul_cos_prime_pow {n r : ℕ} (hn : 3 ≤ n) (hnr : n = p ^ r)
     {α : k} (hα : aeval α (minpoly ℤ (2 * Real.cos (2 * Real.pi / n))) = 0) :
     α = 2 ∧ orderOf !![α, -1; 1, 0] = p := by
-  set f := algebraMap k (AlgebraicClosure k)
-  have : CharP (AlgebraicClosure k) p := charP_of_injective_algebraMap f.injective p
+  let f := algebraMap k (AlgebraicClosure k)
   obtain ⟨ζ, -, hfα, hprim⟩ := exists_isPrimitiveRoot_of_aeval_minpoly_two_mul_cos (m := 1) hn
-    (by rw [hnr, mul_one]) hp.out.not_dvd_one (α := f α)
-    (by rw [aeval_algebraMap_apply, hα, map_zero])
+    (by rw [hnr, mul_one]) hp.out.not_dvd_one hα
   rw [IsPrimitiveRoot.one_right_iff.1 hprim, inv_one, one_add_one_eq_two] at hfα
   have h2 : α = 2 := f.injective (by rw [hfα, map_ofNat])
   subst h2
@@ -237,11 +229,10 @@ theorem orderOf_of_aeval_minpoly_two_mul_cos_two_mul_prime_pow {n r : ℕ} (hn :
     (hp2 : p ≠ 2) (hnr : n = 2 * p ^ r) {α : k}
     (hα : aeval α (minpoly ℤ (2 * Real.cos (2 * Real.pi / n))) = 0) :
     α = -2 ∧ orderOf !![α, -1; 1, 0] = 2 * p := by
-  set f := algebraMap k (AlgebraicClosure k)
-  have : CharP (AlgebraicClosure k) p := charP_of_injective_algebraMap f.injective p
+  let f := algebraMap k (AlgebraicClosure k)
   have hp2' : ¬p ∣ 2 := fun h => hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).1 h)
   obtain ⟨ζ, -, hfα, hprim⟩ := exists_isPrimitiveRoot_of_aeval_minpoly_two_mul_cos (m := 2) hn
-    (by rw [hnr, mul_comm]) hp2' (α := f α) (by rw [aeval_algebraMap_apply, hα, map_zero])
+    (by rw [hnr, mul_comm]) hp2' hα
   rw [hprim.eq_neg_one_of_two_right, inv_neg, inv_one, show (-1 : AlgebraicClosure k) + -1 = -2 by
     ring] at hfα
   have h2 : α = -2 := f.injective (by rw [hfα, map_neg, map_ofNat])

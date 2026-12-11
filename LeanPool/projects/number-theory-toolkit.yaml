@@ -112,9 +112,11 @@ main_results:
 - declaration: Polynomial.compAddInv_minpoly_two_mul_cos
   informal: For n ≥ 3, the minimal polynomial Ψₙ of 2 cos(2π/n) over ℤ satisfies
     X^(deg Ψₙ) Ψₙ(X + X⁻¹) = Φₙ(X), where Φₙ is the n-th cyclotomic polynomial.
-  source_ref: D. H. Lehmer, "A note on trigonometric algebraic numbers", Amer. Math. Monthly 40
-    (1933), 165–166; W. Watkins and J. Zeitlin, "The minimal polynomial of cos(2π/n)", Amer.
-    Math. Monthly 100 (1993), 471–474.
+  source_ref: >-
+    D. H. Lehmer, "A note on trigonometric algebraic numbers", Amer. Math. Monthly 40
+    (1933), 165–166, doi:10.2307/2301023.
+    The identity is restated as Eq. (1) in [Tangsupphathawat, Komatsu and Laohakosol
+    (2018)](https://cs.uwaterloo.ca/journals/JIS/VOL21/Laohakosol/lao8.pdf#page=2).
 - declaration: Polynomial.two_mul_natDegree_minpoly_two_mul_cos
   informal: For n ≥ 3, the minimal polynomial of 2 cos(2π/n) over ℤ has degree φ(n)/2.
 - declaration: Polynomial.isRoot_cyclotomic_of_aeval_minpoly_two_mul_cos
@@ -128,7 +130,9 @@ main_results:
     (X + 2)^((p − 1)/2) modulo p.
 - declaration: Matrix.orderOf_eq_orderOf_of_add_inv
   informal: In a field, for ζ ≠ 0 with ζ² ≠ 1, the matrix [[ζ + ζ⁻¹, −1], [1, 0]] has the same
-    multiplicative order as ζ.
+    multiplicative order as ζ. This is the pooled Markoff split-torus order theorem
+    after swapping the two coordinates.
+  source_ref: '[BGS.Markoff.rotationOrder_splitTorusTrace](https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120)'
 - declaration: Matrix.orderOf_eq_lcm_of_mul_self_eq_one
   informal: In a commutative ring R, for s with s² = 1, the order of [[2s, −1], [1, 0]] is the
     least common multiple of the characteristic of R and the order of s.
