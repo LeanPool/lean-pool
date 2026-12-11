@@ -32,14 +32,18 @@ def test_render_issue() -> None:
         {"authors": [f"Author | {number}" for number in range(11)]},
     ]
     issue = render_issue(
-        projects, "https://example.org/cards", datetime(2026, 12, 11, tzinfo=UTC)
+        projects,
+        "https://example.org/cards",
+        datetime(2026, 12, 11, tzinfo=UTC),
+        {"Author | 0": "author-zero", "<Casey>": "casey", "@Robin": "bad/path"},
     )
     leaders, remaining = issue.split("<details>")
     assert "| Rank | Author | Projects | Relative to the leader |" in leaders
     assert leaders.count("🥇 1 |") == 11
-    assert r"Author \| 0" in leaders
+    assert r"[Author \| 0](https://github.com/author-zero)" in leaders
     assert "Updated **2026-12-11 UTC**" in leaders
     assert "<summary>See 2 more authors</summary>" in remaining
     assert "<span>@</span>Robin" in remaining
-    assert r"\<Casey\>" in remaining
+    assert r"[\<Casey\>](https://github.com/casey)" in remaining
+    assert "bad/path" not in remaining
     assert "https://example.org/cards" in remaining

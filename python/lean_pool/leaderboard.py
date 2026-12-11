@@ -1,8 +1,13 @@
-"""Render the GitHub issue that ranks Lean Pool's credited project authors."""
+"""Render the GitHub issue that ranks Lean Pool's credited project authors.
+
+Add a login to leaderboard_github.json when upstream attribution or a
+public profile identifies the credited person's account.
+"""
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from collections import Counter
 from datetime import UTC, datetime
@@ -14,6 +19,8 @@ from lean_pool.formalization import AI_CREDIT
 from lean_pool.registry import LEGACY, load_document
 
 MARKER = "<!-- lean-pool-leaderboard -->"
+GITHUB_PROFILES = Path(__file__).with_name("leaderboard_github.json")
+GITHUB_LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?")
 COLLECTIVE_CREDIT = re.compile(r"\b(?:authors|contributors|team)$", re.IGNORECASE)
 ORGANIZATIONS = {
     "alpha squared labs",
@@ -70,13 +77,21 @@ def standings(counts: Counter[str]) -> list[tuple[int, str, int]]:
     return rows
 
 
-def markdown_name(name: str) -> str:
-    """Keep a registry credit literal inside a GitHub Markdown table cell."""
+def markdown_name(name: str, github_login: str | None) -> str:
+    """Render a registry credit with its verified GitHub link when available."""
     escaped = re.sub(r"([\\&<>\[\]`*_~|])", r"\\\1", name)
-    return escaped.replace("@", "<span>@</span>")
+    label = escaped.replace("@", "<span>@</span>")
+    if github_login and GITHUB_LOGIN.fullmatch(github_login):
+        return f"[{label}](https://github.com/{github_login})"
+    return label
 
 
-def render_issue(projects: list[dict], registry_url: str, refreshed: datetime) -> str:
+def render_issue(
+    projects: list[dict],
+    registry_url: str,
+    refreshed: datetime,
+    github_profiles: dict[str, str],
+) -> str:
     """Render the leaders and the expandable remainder of the standings."""
     rows = standings(count_credits(projects))
     lines = [
@@ -89,7 +104,7 @@ def render_issue(projects: list[dict], registry_url: str, refreshed: datetime) -
         f"Updated **{refreshed:%Y-%m-%d} UTC** · Refreshes on Mondays",
     ]
     if rows:
-        lines.extend(render_tables(rows))
+        lines.extend(render_tables(rows, github_profiles))
     lines.extend(
         [
             "",
@@ -101,7 +116,9 @@ def render_issue(projects: list[dict], registry_url: str, refreshed: datetime) -
     return "\n".join(lines) + "\n"
 
 
-def render_tables(rows: list[tuple[int, str, int]]) -> list[str]:
+def render_tables(
+    rows: list[tuple[int, str, int]], github_profiles: dict[str, str]
+) -> list[str]:
     """Draw bars for the leaders and a compact table for everyone else."""
     table = ["| Rank | Author | Projects |", "|:---:|:---|---:|"]
     lines = [
@@ -114,7 +131,7 @@ def render_tables(rows: list[tuple[int, str, int]]) -> list[str]:
     remaining = []
     highest = rows[0][2]
     for rank, name, count in rows:
-        author = markdown_name(name)
+        author = markdown_name(name, github_profiles.get(name))
         if rank <= 10:
             medal = MEDALS.get(rank, "")
             filled = max(1, round(16 * count / highest))
@@ -145,7 +162,11 @@ def main() -> None:
     parser.add_argument("--registry-url", required=True)
     arguments = parser.parse_args()
     projects = load_document(arguments.repo / LEGACY)["projects"]
-    print(render_issue(projects, arguments.registry_url, datetime.now(UTC)), end="")
+    profiles = json.loads(GITHUB_PROFILES.read_text(encoding="utf-8"))
+    print(
+        render_issue(projects, arguments.registry_url, datetime.now(UTC), profiles),
+        end="",
+    )
 
 
 if __name__ == "__main__":
