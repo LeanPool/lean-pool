@@ -3911,35 +3911,35 @@ lemma rein_cone_sixthRoot (x : Fin 2 → ℝ) :
     · refine ⟨0, ?_, ?_⟩
       · rw [a0, b0]
         exact mul_nonneg h3.le (by linarith only [hB])
-      · rw [show (0 : ZMod 6) + 1 = 1 from rfl, a1, b1]
+      · simp only [zmod_six_next, a1, b1]
         exact mul_nonneg h3.le (by linarith only [hA])
     rcases le_or_gt 0 (A + B) with hAB | hAB
     · refine ⟨1, ?_, ?_⟩
       · rw [a1, b1]
         exact mul_nonneg h3.le (by linarith only [hA])
-      · rw [show (1 : ZMod 6) + 1 = 2 from rfl, a2, b2]
+      · simp only [zmod_six_next, a2, b2]
         exact mul_nonneg h3.le (by linarith only [hAB])
     · refine ⟨2, ?_, ?_⟩
       · rw [a2, b2]
         exact mul_nonneg h3.le (by linarith only [hAB])
-      · rw [show (2 : ZMod 6) + 1 = 3 from rfl, a3, b3]
+      · simp only [zmod_six_next, a3, b3]
         exact mul_nonneg h3.le (by linarith only [hB])
   · rcases le_or_gt A 0 with hA | hA
     · refine ⟨3, ?_, ?_⟩
       · rw [a3, b3]
         exact mul_nonneg h3.le (by linarith only [hB])
-      · rw [show (3 : ZMod 6) + 1 = 4 from rfl, a4, b4]
+      · simp only [zmod_six_next, a4, b4]
         exact mul_nonneg h3.le (by linarith only [hA])
     rcases le_or_gt (A + B) 0 with hAB | hAB
     · refine ⟨4, ?_, ?_⟩
       · rw [a4, b4]
         exact mul_nonneg h3.le (by linarith only [hA])
-      · rw [show (4 : ZMod 6) + 1 = 5 from rfl, a5, b5]
+      · simp only [zmod_six_next, a5, b5]
         exact mul_nonneg h3.le (by linarith only [hAB])
     · refine ⟨5, ?_, ?_⟩
       · rw [a5, b5]
         exact mul_nonneg h3.le (by linarith only [hAB])
-      · rw [show (5 : ZMod 6) + 1 = 0 from rfl, a0, b0]
+      · simp only [zmod_six_next, a0, b0]
         exact mul_nonneg h3.le (by linarith only [hB])
 
 /-! ### Reinhardt's normal position -/
