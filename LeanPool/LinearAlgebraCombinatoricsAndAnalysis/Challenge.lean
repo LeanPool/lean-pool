@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MonoidRightZero
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.SingularValuesSigmaTwo
 meta import LeanPoolLinters.Challenge
@@ -49,4 +50,41 @@ public theorem problem_isMeagre_image.{u_1} :
     ∀ {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [FiniteDimensional ℝ E] {A : Set E} {f : E → E},
       ContDiffOn ℝ 1 f A → IsOpen A → ∀ {B : Set E}, B ⊆ A → IsMeagre B → IsMeagre (f '' B) :=
+  sorry
+
+public theorem problem_fugledeKadisonDet_mul.{u_1, u_2} :
+    ∀ {α : Type u_1} {𝕜 : Type u_2} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
+      [NormedAddCommGroup 𝕜] [Mul 𝕜] [NormMulClass 𝕜] {a b : α → 𝕜},
+      (∀ᵐ x ∂μ, a x ≠ 0) → (∀ᵐ x ∂μ, b x ≠ 0) →
+        MeasureTheory.Integrable (fun x => Real.log ‖a x‖) μ →
+          MeasureTheory.Integrable (fun x => Real.log ‖b x‖) μ →
+            MeasureTheory.fugledeKadisonDet μ (a * b) =
+              MeasureTheory.fugledeKadisonDet μ a * MeasureTheory.fugledeKadisonDet μ b :=
+  sorry
+
+public theorem problem_eventually_fugledeKadisonDet_lt.{u_1, u_2, u_3} :
+    ∀ {α : Type u_1} {𝕜 : Type u_2} {ι : Type u_3} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
+      [NormedAddCommGroup 𝕜] {l : Filter ι} {f : α → 𝕜} {g : ι → α → 𝕜} {δ : ℝ},
+      0 < δ → (∀ᵐ x ∂μ, δ ≤ ‖f x‖) → MeasureTheory.Integrable (fun x => Real.log ‖f x‖) μ →
+        (∀ i, ∀ᵐ x ∂μ, g i x ≠ 0) →
+          (∀ i, MeasureTheory.Integrable (fun x => Real.log ‖g i x‖) μ) →
+            (∀ i, MeasureTheory.Integrable (fun x => g i x - f x) μ) →
+              Filter.Tendsto (fun i => ∫ x, ‖g i x - f x‖ ∂μ) l (nhds 0) →
+                ∀ {ε : ℝ}, 0 < ε →
+                  ∀ᶠ i in l, MeasureTheory.fugledeKadisonDet μ (g i) <
+                    MeasureTheory.fugledeKadisonDet μ f + ε :=
+  sorry
+
+public theorem problem_exists_not_tendsto_fugledeKadisonDet.{u_1, u_3} :
+    ∀ {α : Type u_1} {ι : Type u_3} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
+      {l : Filter ι} [l.NeBot] {s : ι → Set α},
+      (∀ i, MeasurableSet (s i)) → (∀ i, 0 < μ.real (s i)) →
+        Filter.Tendsto (fun i => μ.real (s i)) l (nhds 0) →
+          ∃ a : ι → α → ℝ, (∀ i, ∃ δ > 0, ∀ x, δ ≤ a i x ∧ a i x ≤ 1) ∧
+            (∀ i, MeasureTheory.MemLp (a i) ⊤ μ) ∧
+            (∀ i, MeasureTheory.Integrable (fun x => a i x - 1) μ) ∧
+            Filter.Tendsto (fun i => ∫ x, ‖a i x - 1‖ ∂μ) l (nhds 0) ∧
+            (∀ i, MeasureTheory.fugledeKadisonDet μ (a i) = Real.exp (-1)) ∧
+            ¬Filter.Tendsto (fun i => MeasureTheory.fugledeKadisonDet μ (a i)) l
+              (nhds (MeasureTheory.fugledeKadisonDet μ (1 : α → ℝ))) :=
   sorry

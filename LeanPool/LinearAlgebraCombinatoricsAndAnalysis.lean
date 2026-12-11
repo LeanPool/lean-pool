@@ -10,6 +10,7 @@ public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ChoosePrimePowSubOn
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.CurryR1Space
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixDetFinTwoCauchyBinet
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixElementarySubgroup
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixTraceSubPowOdd
@@ -27,9 +28,11 @@ Authors: Michel Hua
 Status: verified
 Main declarations: `LinearMap.sum_powersetCard_two_prod_singularValues_add_le`, `Matrix.det_pascal`,
   `Monoid.exists_forall_mul_eq_self_iff_of_finite`, `Homeomorph.curryOfR1Space`,
-  `ContDiffOn.isMeagre_image`
+  `ContDiffOn.isMeagre_image`, `MeasureTheory.fugledeKadisonDet_mul`,
+  `MeasureTheory.eventually_fugledeKadisonDet_lt`,
+  `MeasureTheory.exists_not_tendsto_fugledeKadisonDet`
 Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma
-MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52
+MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25
 -/
 
 /-! ## Supporting maximum-principle bound

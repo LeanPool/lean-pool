@@ -14,7 +14,13 @@ summary: A collection of general results centred on linear algebra. For linear m
   compact-open topologies out of an R1 space, quasi-sobriety of arbitrary products of
   quasi-sober spaces, an almost-everywhere diagonal bound for inner products of a
   non-measurable map, that C¹ self-maps of a finite-dimensional real space send meagre sets to
-  meagre sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. Supporting files restate,
+  meagre sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. It also studies the
+  commutative Fuglede–Kadison formula Δ(f) = exp ∫ log ‖f‖ dμ for arbitrary measures on
+  almost-everywhere nonzero functions with integrable log-norm. This domain includes invertible
+  complex L^∞ functions on finite measure spaces. The project proves multiplicativity and a
+  trace-norm upper semicontinuity variant for L¹ differences at functions bounded away from zero.
+  It treats the corresponding domain in 1 + L¹(μ) and gives an L¹ discontinuity example on
+  invertible L^∞ elements. Supporting files restate,
   in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet for minors
   (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead lemma (Tau Ceti), the
   finite q-binomial theorem (in the pool) and the class-two power formula (Tau Ceti); they are
@@ -36,6 +42,9 @@ main_declarations:
 - Monoid.exists_forall_mul_eq_self_iff_of_finite
 - Homeomorph.curryOfR1Space
 - ContDiffOn.isMeagre_image
+- MeasureTheory.fugledeKadisonDet_mul
+- MeasureTheory.eventually_fugledeKadisonDet_lt
+- MeasureTheory.exists_not_tendsto_fugledeKadisonDet
 main_results:
 - declaration: LinearMap.sum_powersetCard_two_prod_singularValues_add_le
   informal: Writing σ₂(T) for the second elementary symmetric function of the n largest
@@ -66,6 +75,49 @@ main_results:
 - declaration: ContDiffOn.isMeagre_image
   informal: If f is C¹ on an open subset A of a finite-dimensional real normed space E, with
     values in E, then f sends meagre subsets of A to meagre subsets of E.
+- declaration: MeasureTheory.fugledeKadisonDet_mul
+  informal: For a measure μ and functions a, b valued in a normed additive commutative group
+    with multiplicative norm, nonzero almost everywhere and with log ‖a‖, log ‖b‖ integrable,
+    the determinant
+    Δ(f) = exp ∫ log ‖f‖ dμ satisfies Δ(ab) = Δ(a) Δ(b).
+  source_ref: B. Fuglede and R. V. Kadison, "Determinant theory in finite factors", Ann. of
+    Math. (2) 55 (1952), 520–530, §2, Theorem 1(1°). The common case is invertible complex
+    multiplication operators on a probability space, with normalised trace ∫ · dμ. The Lean
+    formula is an arbitrary-measure variant defined using the total real logarithm and Bochner
+    integral, which give Δ(0) = 1. The paper's analytic extension in §5 gives zero there.
+- declaration: MeasureTheory.eventually_fugledeKadisonDet_lt
+  informal: If ‖f‖ ≥ δ > 0 almost everywhere, log ‖f‖ and every log ‖gᵢ‖ are integrable, every gᵢ
+    is nonzero almost everywhere, and every difference gᵢ − f is integrable with
+    ∫ ‖gᵢ − f‖ dμ → 0 along a filter, then for every ε > 0 eventually Δ(gᵢ) < Δ(f) + ε.
+  source_ref: A commutative trace-norm variant of Fuglede and Kadison, Lemma 5(3°), p. 528
+    (https://doi.org/10.2307/1969645), which treats uniform operator-norm convergence of the
+    analytic extension. The Lean estimate follows from concavity of the real logarithm.
+- declaration: MeasureTheory.exists_not_tendsto_fugledeKadisonDet
+  informal: If measurable sets sᵢ have positive finite measure tending to 0 along a nontrivial filter,
+    there are real L^∞ functions aᵢ with δᵢ ≤ aᵢ ≤ 1 for some δᵢ > 0 and aᵢ − 1 integrable.
+    Then ∫ |aᵢ − 1| dμ → 0 and Δ(aᵢ) = e⁻¹ for every i, so Δ(aᵢ) does not tend to Δ(1) = 1.
+    On [0, 1] with Lebesgue measure this is MeasureTheory.exists_not_tendsto_fugledeKadisonDet_Icc.
+  source_ref: B. Küster, "Discontinuity of the Fuglede-Kadison determinant on a group von Neumann algebra",
+    Communications in Mathematics 22 (2014), 141–149, Proposition 2
+    (https://cm.osu.cz/sites/default/files/contents/22-2/cm022-2014-2_141-149.pdf),
+    uses an analogous shrinking-set construction on the circle in the strong operator topology.
+- declaration: MeasureTheory.fugledeKadisonDet_le_mul_exp
+  informal: If ‖f‖ ≥ δ > 0 almost everywhere, g is nonzero almost everywhere and log ‖f‖,
+    log ‖g‖, g − f are integrable, then Δ(g) ≤ Δ(f) exp(δ⁻¹ ∫ ‖g − f‖ dμ).
+- declaration: MeasureTheory.integrable_log_norm_of_memLp_top
+  informal: For a finite measure, an essentially bounded f with ‖f‖ ≥ δ > 0 almost everywhere
+    has an integrable log ‖f‖.
+- declaration: MeasureTheory.eventually_fugledeKadisonDet_lt_of_memLp_top
+  informal: For a finite measure, Δ is upper semicontinuous for the L¹ norm at every invertible
+    element of L^∞(μ), along sequences or filters of invertible elements of L^∞(μ).
+- declaration: MeasureTheory.fugledeKadisonDet_one_add_mul
+  informal: For any measure, if x and y are integrable and ‖1 + x‖, ‖1 + y‖ ≥ δ > 0 almost
+    everywhere, then Δ((1 + x)(1 + y)) = Δ(1 + x) Δ(1 + y). For Lebesgue measure on [0, ∞[,
+    the semifinite application is to such functions in L^∞ whose differences from 1 are integrable.
+- declaration: MeasureTheory.eventually_fugledeKadisonDet_one_add_lt
+  informal: For any measure, Δ(1 + x) is upper semicontinuous for the L¹ norm on the domain
+    of integrable x with ‖1 + x‖ bounded away from 0 almost everywhere. Each approximant
+    lies in this domain, with its own positive lower bound.
 tags:
 - singular-values
 - ky-fan-inequality
@@ -83,3 +135,5 @@ msc:
 - 20M10
 - 54C35
 - 54E52
+- 46L10
+- 28A25

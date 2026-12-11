@@ -18,7 +18,13 @@ project:
     out of an R1 space, quasi-sobriety of arbitrary products of quasi-sober spaces,
     an almost-everywhere diagonal bound for inner products of a non-measurable map,
     that C¹ self-maps of a finite-dimensional real space send meagre sets to meagre
-    sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. Supporting files restate,
+    sets, and the congruence choose (p^a − 1) k ≡ (−1)^k mod p. It also studies the commutative
+    Fuglede–Kadison formula Δ(f) = exp ∫ log ‖f‖ dμ for arbitrary measures on almost-everywhere
+    nonzero functions with integrable log-norm, including invertible complex L^∞ functions on
+    finite measure spaces. It proves multiplicativity and a trace-norm upper semicontinuity variant
+    at functions bounded away from zero with integrable differences. On 1 + L¹(μ), every approximant
+    has its own positive almost-everywhere lower norm bound. A shrinking-set example gives L¹
+    discontinuity on invertible L^∞ elements. Supporting files restate,
     in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
     lemma (Tau Ceti), the finite q-binomial theorem (in the pool) and the class-two
@@ -38,16 +44,36 @@ classification:
   - 20M10
   - 54C35
   - 54E52
+  - 46L10
+  - 28A25
 sources:
 - title: Singular values, minors and elementary matrices, with lemmas in combinatorics
     and analysis
   id: https://doi.org/10.1073/pnas.37.11.760
   relationship: formalizes
+- title: Determinant theory in finite factors
+  id: https://doi.org/10.2307/1969645
+  relationship: formalizes
+  note: B. Fuglede and R. V. Kadison, Ann. of Math. (2) 55 (1952), 520–530. The common case of
+    §2, Theorem 1(1°), is multiplicativity for invertible complex multiplication operators with
+    normalised trace on a probability space. Lean treats a commutative variant for arbitrary
+    measures. Its total formula gives Δ(0) = 1. The analytic extension in §5 gives zero.
+    The upper semicontinuity theorem is a trace-norm variant of Lemma 5(3°), p. 528, which uses
+    uniform operator-norm convergence.
+- title: Discontinuity of the Fuglede-Kadison determinant on a group von Neumann algebra
+  id: https://cm.osu.cz/sites/default/files/contents/22-2/cm022-2014-2_141-149.pdf
+  relationship: other
+  note: B. Küster, Communications in Mathematics 22 (2014), 141–149, Proposition 2,
+    for the analogous shrinking-set example on the circle in the strong operator topology.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
   relationship: adapts
   note: 'Source revision recorded on import: 623506555f2fde7d44c697d9f7d94f21e8015cd1.'
+- name: GrothendieckArchivesProofs Fuglede–Kadison determinant proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3b0861cd44fee5e47a06d5339a0ca303717c823f/Grothendieck/LinearAlgebra/Folder1DeterminantContinuity.lean
+  relationship: adapts
+  note: Source for the commutative Fuglede–Kadison determinant, generalised here.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -61,6 +87,14 @@ status:
   - declaration: Choose.choose_pow_sub_one_modEq_neg_one_pow
   - declaration: quasiSober_pi
   - declaration: MeasureTheory.ae_norm_sq_le_of_ae_inner_le
+  - declaration: MeasureTheory.fugledeKadisonDet_mul
+  - declaration: MeasureTheory.eventually_fugledeKadisonDet_lt
+  - declaration: MeasureTheory.exists_not_tendsto_fugledeKadisonDet
+  - declaration: MeasureTheory.fugledeKadisonDet_le_mul_exp
+  - declaration: MeasureTheory.integrable_log_norm_of_memLp_top
+  - declaration: MeasureTheory.eventually_fugledeKadisonDet_lt_of_memLp_top
+  - declaration: MeasureTheory.fugledeKadisonDet_one_add_mul
+  - declaration: MeasureTheory.eventually_fugledeKadisonDet_one_add_lt
 automation:
   methods:
   - method: other
