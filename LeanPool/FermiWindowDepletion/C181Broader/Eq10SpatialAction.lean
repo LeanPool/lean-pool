@@ -64,13 +64,13 @@ abbrev eq10SpatialActionLimit (G : H →L[ℂ] Y) (z a : ℝ) {I : Type*} [Decid
 abbrev IsEq10SpatialAction {E Y : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
     (G : E →L[ℂ] Y) (z a : ℝ) : Prop :=
-  ∀ {I : Type} [DecidableEq I] (u : HilbertBasis I ℂ Y), eq10SpatialActionLimit G z a u
+  ∀ {J : Type} [DecidableEq J] (b : HilbertBasis J ℂ Y), eq10SpatialActionLimit G z a b
 
 /-- The same aperture determinant limit, with an explicit basis index type. -/
 abbrev IsPhysicalWindowAction {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     [CompleteSpace X] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
     (G : X →L[ℂ] Y) (z a : ℝ) : Prop :=
-  ∀ (I : Type) [DecidableEq I] (u : HilbertBasis I ℂ Y), eq10SpatialActionLimit G z a u
+  ∀ (K : Type) [DecidableEq K] (u : HilbertBasis K ℂ Y), eq10SpatialActionLimit G z a u
 
 namespace PhysicalKernelDeterminant
 
