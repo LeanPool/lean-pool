@@ -260,15 +260,6 @@ private theorem denominator_of_pair {source : Option QRow} {denominator : Nat}
   | none => cases checked
   | some row => exact congrArg (Option.map Prod.snd) checked
 
-private theorem momentDenominator :
-    (params.build 0 0 .mlo).map QRow.den = some 32768000000000000 := by
-  s4_check_equality
-
-private theorem momentUnitSummaryAtDenominator :
-    rowSummary 1 ((params.build 0 0 .mlo).map (integerRowAt 32768000000000000)) =
-      momentUnitSummary := by
-  s4_check_equality
-
 private theorem lowerUnitSummaryAtDenominator :
     rowSummary 1 ((params.build (caseY.get 0) (caseY.get 1) .caselo).map
       (integerRowAt gridCoefficientDenominator)) = lowerUnitSummary := by
@@ -281,9 +272,7 @@ private theorem upperUnitSummaryAtDenominator :
 
 private theorem momentUnitSummary_eq :
     rowSummary 1 (buildIntWithSharedDenominator params 0 0 .mlo) = momentUnitSummary := by
-  as_aux_lemma =>
-    exact (congrArg (rowSummary 1) (buildIntWithKnownDenominator 0 0 .mlo momentDenominator)).trans
-      momentUnitSummaryAtDenominator
+  s4_check_equality
 
 private theorem lowerUnitSummary_eq :
     rowSummary 1 (buildIntWithSharedDenominator params (caseY.get 0) (caseY.get 1) .caselo) =

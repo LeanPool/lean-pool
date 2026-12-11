@@ -6,7 +6,6 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.DistinctDistances.S4CertificateSharedEntries
-import LeanPool.DistinctDistances.S4SoundMoment
 
 /-!
 # Integer replay of short certificate rows

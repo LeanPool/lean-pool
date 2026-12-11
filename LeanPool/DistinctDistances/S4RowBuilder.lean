@@ -79,6 +79,19 @@ def gridMono : Nat → Nat → Bool
   | 0, _ => true
   | c + 1, k => decide (P.sq k ≤ P.sq (k + 1)) && gridMono c (k + 1)
 
+/-- The grid check `P.gridMono c k` gives `g_{k+i}² ≤ g_{k+i+1}²` for every `i < c`. -/
+theorem sq_le_of_gridMono {c k : Nat} (h : P.gridMono c k = true) :
+    ∀ i < c, P.sq (k + i) ≤ P.sq (k + i + 1) := by
+  induction c generalizing k with
+  | zero => intro i hi; omega
+  | succ c ih =>
+    rw [Params.gridMono, Bool.and_eq_true, decide_eq_true_eq] at h
+    intro i hi
+    rcases i with _ | i
+    · simpa using h.1
+    · rw [show k + (i + 1) = k + 1 + i by omega]
+      exact ih h.2 i (by omega)
+
 /-- The entries `f k, f (k + 1), …, f (k + c - 1)`, concatenated. -/
 def cells (f : Nat → List (Nat × ℚ)) : Nat → Nat → List (Nat × ℚ)
   | 0, _ => []
