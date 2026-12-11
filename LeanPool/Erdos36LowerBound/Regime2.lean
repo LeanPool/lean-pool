@@ -527,10 +527,13 @@ private lemma addGamTerms_sound (tNum : Int) (gs : List (Nat × Int)) (hpos : �
         ℝ))))
       (f0 := f0 + -((gnum : ℝ) / ((CDEN : ℝ) * (m : ℝ) * Real.pi)) * Real.cos ((m : ℝ) * Real.pi *
         ((tNum : ℝ) / (D2 : ℝ))))
-      (by push_cast; rw [add_div]; linarith) (by push_cast; rw [add_div]; linarith)
-      (by push_cast; rw [add_div]; linarith) (by push_cast; rw [add_div]; linarith)
+      (by push_cast; rw [add_div]; exact add_le_add hwLo hWlo')
+      (by push_cast; rw [add_div]; exact add_le_add hwHi hWhi')
+      (by push_cast; rw [add_div]; exact add_le_add hfLo hFlo')
+      (by push_cast; rw [add_div]; exact add_le_add hfHi hFhi')
     have hgoal_eq : addGamTerms tNum ((m, gnum) :: tl) (wLo0, wHi0, fLo0, fHi0) =
-        addGamTerms tNum tl (wLo0 + tI.1, wHi0 + tI.2, fLo0 + uI.1, fHi0 + uI.2) := rfl
+        addGamTerms tNum tl (wLo0 + tI.1, wHi0 + tI.2, fLo0 + uI.1, fHi0 + uI.2) := by
+      simp only [addGamTerms, tI, uI, a1, a2, sc, xLo, xHi]
     rw [hgoal_eq]
     simpa only [gamW, gamF, add_assoc] using hstep
 
