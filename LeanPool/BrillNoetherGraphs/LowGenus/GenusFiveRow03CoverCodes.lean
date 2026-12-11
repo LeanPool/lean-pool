@@ -189,12 +189,7 @@ private noncomputable def checkEndpointCodeRange {vertices edges : ℕ}
     (anchor : Fin vertices) (witness : ℕ → AnchorWitness edges vertices edges)
     (dictionary : List (AffineForm edges)) (table : List (List (ℕ × ℕ)))
     (start count : ℕ) : Bool :=
-  (List.range' start count).all fun index =>
-    let certificate := (constantWitnessCell core (witness index)).certificate
-    allFinFold fun edge : Fin edges =>
-      let codes := endpointCodes table index edge.val
-      AffineForm.kernelEqual (decodeRow dictionary codes.1) (certificate.lowerForm anchor edge) &&
-      AffineForm.kernelEqual (decodeRow dictionary codes.2) (certificate.upperForm anchor edge)
+  (List.range' start count).all (checkWitnessEndpointCodes core anchor witness dictionary table)
 
 /-- Check disjoint witness ranges separately to limit the kernel reduction cache. -/
 private theorem checkEndpointCodes_of_ranges {vertices edges : ℕ}
