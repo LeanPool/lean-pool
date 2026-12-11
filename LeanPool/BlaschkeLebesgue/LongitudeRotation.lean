@@ -21,6 +21,7 @@ namespace BlaschkeLebesgue
 
 local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
+/-- Rotate the transverse coordinates through angle `t` and fix the height. -/
 @[expose] def rotateCoordinates (t : ℝ) (x : Space) : Space :=
   !₂[x 0, Real.cos t * x 1 - Real.sin t * x 2, Real.sin t * x 1 + Real.cos t * x 2]
 
@@ -51,6 +52,7 @@ theorem rotateCoordinates_norm (t : ℝ) (x : Space) : ‖rotateCoordinates t x�
     linear_combination ((x 1) ^ 2 + (x 2) ^ 2) * (Real.cos_sq_add_sin_sq t)
   nlinarith [norm_nonneg (rotateCoordinates t x), norm_nonneg x]
 
+/-- Rotation about the polar axis as a real linear isometry. -/
 @[expose] def longitudeRotation (t : ℝ) : Space ≃ₗᵢ[ℝ] Space where
   toFun := rotateCoordinates t
   invFun := rotateCoordinates (-t)
@@ -64,8 +66,10 @@ theorem rotateCoordinates_norm (t : ℝ) (x : Space) : ‖rotateCoordinates t x�
     fin_cases i <;> simp [rotateCoordinates, smul_eq_mul] <;> ring
   norm_map' := rotateCoordinates_norm t
 
+/-- The two transverse coordinates represented by their complex number. -/
 @[expose] def transverseComplex (x : Space) : ℂ := (x 1 : ℂ) + (x 2 : ℂ) * Complex.I
 
+/-- The argument of the transverse coordinates modulo one full turn. -/
 @[expose] def longitude (u : UnitSphere) : AddCircle (2 * Real.pi) := (transverseComplex u).arg
 
 theorem transverseComplex_longitudeRotation (t : ℝ) (x : Space) :

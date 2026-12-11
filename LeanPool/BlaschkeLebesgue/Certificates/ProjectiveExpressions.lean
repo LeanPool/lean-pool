@@ -41,10 +41,12 @@ attribute [local instance] exprAdd exprSub exprMul exprDiv exprNat
   change ((n : ℚ) : ℝ) = (n : ℝ)
   exact Rat.cast_natCast n
 
+/-- The four exact real parameters corresponding to the arithmetic program outputs. -/
 noncomputable def realParams (a b : ℝ) : Params ℝ :=
   ⟨Completion.edgeRadius a, Completion.separationUpper a b,
     Completion.obliquity a b, Completion.rectangleRadius a b⟩
 
+/-- The exact real gap, determinant factor and smooth density at a spatial point. -/
 noncomputable def realValues (a b s t : ℝ) : Values ℝ :=
   ⟨Completion.squareGap a b s t, Completion.squareDetLower a b s t,
     Completion.unitSquareSmoothDensity a b s t⟩
@@ -67,9 +69,11 @@ theorem integrandProgram_real (a b s t : ℝ) :
       Completion.uniformW, Completion.averagedW, Completion.q, Completion.edgeRadius,
         div_eq_mul_inv]
 
+/-- Lift a relation on individual parameters to all four precomputed quantities. -/
 def Params.Rel {α β : Type*} (R : α → β → Prop) (a : Params α) (b : Params β) : Prop :=
   R a.ra b.ra ∧ R a.w b.w ∧ R a.c b.c ∧ R a.T b.T
 
+/-- Lift a relation on values to the activity functions and the smooth density. -/
 def Values.Rel {α β : Type*} (R : α → β → Prop) (a : Values α) (b : Values β) : Prop :=
   R a.G b.G ∧ R a.D b.D ∧ R a.V b.V
 
@@ -120,9 +124,11 @@ theorem valuesInterval_sound {p : ℕ} {par : Params Interval} {s t : Interval} 
     (Program.interval_sound he (integrandEnv_rel hp hs ht))
   rwa [integrandProgram_real] at hr
 
+/-- Evaluate the parameter computations with real jets. -/
 noncomputable def paramsRealJet (a b : SecondOrder.Jet) : Params SecondOrder.Jet :=
   paramsOut (Program.realJet parameterProgram (parameterEnv a b))
 
+/-- Evaluate the activity and density computations with real jets. -/
 noncomputable def valuesRealJet (par : Params SecondOrder.Jet) (s t : SecondOrder.Jet) : Values
     SecondOrder.Jet :=
   valuesOut (Program.realJet integrandProgram (integrandEnv par s t))

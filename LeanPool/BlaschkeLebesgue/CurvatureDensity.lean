@@ -29,6 +29,7 @@ theorem continuous_normalProjection : Continuous normalProjection :=
   isBoundedBilinearMap_smulRight.continuous.comp
     ((innerSL ℝ).continuous.prodMk continuous_id)
 
+/-- The spherical curvature operator with the identity added in the normal direction. -/
 @[expose] def augmentedCurvature (K : ConvexBody Space) (u : UnitSphere) : Space →L[ℝ] Space :=
   sphereCurvature K u + normalProjection u
 

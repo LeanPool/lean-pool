@@ -65,6 +65,7 @@ theorem mul_interval_bounds {a b c d x y : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy :
 
 namespace Interval
 
+/-- A real value lies between the interpreted lower and upper endpoints of an interval. -/
 def Contains (I : Interval) (p : ℕ) (x : ℝ) : Prop := value p I.lo ≤ x ∧ x ≤ value p I.hi
 
 theorem contains_ordered {I : Interval} {p : ℕ} {x : ℝ} (hx : I.Contains p x) : I.lo ≤ I.hi := by

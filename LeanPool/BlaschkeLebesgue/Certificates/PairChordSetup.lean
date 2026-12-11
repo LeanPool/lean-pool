@@ -18,6 +18,7 @@ namespace BlaschkeLebesgue.Certificates.PairChord
 
 open FixedPoint ProjectiveExpressions ParameterChord
 
+/-- Certificate that the prepared data comes from the parameter rectangle and its four corners. -/
 structure PreparedOK (p : ℕ) (pr : Prepared) (A T : Interval) (a₀ a₁ t₀ t₁ : ℝ) : Prop where
   total : pathParams p (Jet.var p A) (Jet.const p T) = some pr.alongTotal
   fraction : pathParams p (Jet.const p A) (Jet.var p T) = some pr.alongFraction

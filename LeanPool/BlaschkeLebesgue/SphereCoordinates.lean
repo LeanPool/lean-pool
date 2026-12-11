@@ -20,6 +20,7 @@ namespace BlaschkeLebesgue
 
 local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
+/-- The point parametrized by height and longitude on the unit sphere for valid heights. -/
 @[expose] def heightLongitudePoint (z : ℝ) (a : AddCircle (2 * Real.pi)) : Space :=
   !₂[z, Real.sqrt (1 - z ^ 2) * Real.Angle.cos a,
     Real.sqrt (1 - z ^ 2) * Real.Angle.sin a]

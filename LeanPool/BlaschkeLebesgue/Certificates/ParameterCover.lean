@@ -24,25 +24,39 @@ part of this checker.
 
 namespace BlaschkeLebesgue.Certificates.ParameterCover
 
+/-- A closed parameter rectangle with rational endpoints on both axes. -/
 structure Box where
+  /-- Lower endpoint on the first axis. -/
   aLo : ℚ
+  /-- Upper endpoint on the first axis. -/
   aHi : ℚ
+  /-- Lower endpoint on the second axis. -/
   bLo : ℚ
+  /-- Upper endpoint on the second axis. -/
   bHi : ℚ
   deriving DecidableEq
 
+/-- The two real coordinates lie inside the corresponding closed intervals. -/
 def Box.Contains (q : Box) (a b : ℝ) : Prop :=
   (q.aLo : ℝ) ≤ a ∧ a ≤ (q.aHi : ℝ) ∧ (q.bLo : ℝ) ≤ b ∧ b ≤ (q.bHi : ℝ)
 
+/-- The midpoint of the first-axis interval. -/
 def Box.aMid (q : Box) : ℚ := (q.aLo + q.aHi) / 2
+/-- The midpoint of the second-axis interval. -/
 def Box.bMid (q : Box) : ℚ := (q.bLo + q.bHi) / 2
+/-- The lower half of the rectangle after bisecting the first axis. -/
 def Box.leftA (q : Box) : Box := {q with aHi := q.aMid}
+/-- The upper half of the rectangle after bisecting the first axis. -/
 def Box.rightA (q : Box) : Box := {q with aLo := q.aMid}
+/-- The lower half of the rectangle after bisecting the second axis. -/
 def Box.leftB (q : Box) : Box := {q with bHi := q.bMid}
+/-- The upper half of the rectangle after bisecting the second axis. -/
 def Box.rightB (q : Box) : Box := {q with bLo := q.bMid}
 
+/-- The full square containing the admissible nonnegative deficit pairs. -/
 def root : Box := ⟨0, 2 / 25, 0, 2 / 25⟩
 
+/-- Check ordered nonnegative endpoints and the upper bound on the sum of the two deficits. -/
 def Box.domainCheck (q : Box) : Bool :=
   decide (0 ≤ q.aLo ∧ q.aLo ≤ q.aHi ∧ 0 ≤ q.bLo ∧ q.bLo ≤ q.bHi ∧ q.aHi + q.bHi ≤ 17 / 200)
 
@@ -55,12 +69,14 @@ theorem Box.domainCheck_sound {q : Box} (h : q.domainCheck = true) {a b : ℝ} (
     simpa only [Rat.cast_add, Rat.cast_div, Rat.cast_ofNat] using (Rat.cast_le (K := ℝ)).2 h.2.2.2.2
   exact ⟨ha.trans hp.1, hb.trans hp.2.2.1, (add_le_add hp.2.1 hp.2.2.2).trans hab⟩
 
+/-- A rectangle cover certificate made from certified leaves and successive bisections. -/
 inductive Tree where
   | accepted (index : ℕ)
   | outside
   | splitA (left right : Tree)
   | splitB (left right : Tree)
 
+/-- Verify that the tree covers the input rectangle with admissible leaves or accepted boxes. -/
 def check (boxes : List Box) (q : Box) : Tree → Bool
   | .accepted i => decide (boxes[i]? = some q)
   | .outside => decide (2 / 25 < q.aLo + q.bLo)

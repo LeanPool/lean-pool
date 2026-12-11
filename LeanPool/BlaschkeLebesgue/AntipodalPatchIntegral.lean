@@ -37,6 +37,7 @@ namespace BalancedContacts.Opposite
 
 variable (c : BalancedContacts 4 Space) (f : ObliqueFrame)
 
+/-- The spherical image of the active projective region together with its antipodal image. -/
 @[expose] def activeAntipodalPatches : Set UnitSphere :=
   f.projectivePatch (activeProjectiveRegion c f) ∪
     sphereAntipode '' f.projectivePatch (activeProjectiveRegion c f)

@@ -24,12 +24,15 @@ open MeasureTheory Metric Set Filter Topology
 
 namespace BlaschkeLebesgue
 
+/-- Integral of the constant coefficient of the parallel-map Jacobian. -/
 @[expose] def parallelConstant (K : ConvexBody Space) : ℝ :=
   ∫ x in closedBall 0 1, jacobianConstant K x
 
+/-- Integral of the linear coefficient of the parallel-map Jacobian. -/
 @[expose] def parallelLinear (K : ConvexBody Space) : ℝ :=
   ∫ x in closedBall 0 1, jacobianLinear K x
 
+/-- Integral of the quadratic coefficient of the parallel-map Jacobian. -/
 @[expose] def parallelQuadratic (K : ConvexBody Space) : ℝ :=
   ∫ x in closedBall 0 1, jacobianQuadratic K x
 

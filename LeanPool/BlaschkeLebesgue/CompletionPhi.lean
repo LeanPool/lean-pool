@@ -20,9 +20,11 @@ Both clamps are retained in the monotonicity and convexity statements.
 
 namespace BlaschkeLebesgue.Completion
 
+/-- The projective density with the allocation gap and determinant clipped at zero. -/
 def phi (N z W : ℝ) : ℝ :=
   max (N / Real.sqrt W - 1) 0 * q (max (1 - z * Real.sqrt W) 0) / Real.sqrt W ^ 3
 
+/-- The last squared norm for which both unclamped factors can be nonnegative. -/
 def phiCut (N z : ℝ) : ℝ := min (N ^ 2) ((1 / z) ^ 2)
 
 theorem phi_eq_raw {N z W : ℝ} (hW : 0 < W)

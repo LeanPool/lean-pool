@@ -27,14 +27,23 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (c : BalancedContacts 4 E)
 
+/-- The directed edge from contact zero to contact one. -/
 @[expose] def firstEdge : E := c.point 1 - c.point 0
+/-- The directed edge from contact two to contact three. -/
 @[expose] def secondEdge : E := c.point 3 - c.point 2
+/-- Midpoint of the edge joining contacts zero and one. -/
 @[expose] def firstMidpoint : E := (1 / 2 : ℝ) • (c.point 0 + c.point 1)
+/-- Midpoint of the edge joining contacts two and three. -/
 @[expose] def secondMidpoint : E := (1 / 2 : ℝ) • (c.point 2 + c.point 3)
+/-- Vector from the first edge midpoint to the second edge midpoint. -/
 @[expose] def separation : E := secondMidpoint c - firstMidpoint c
+/-- The normalized direction of the first edge. -/
 @[expose] def firstAxis : E := normalize (firstEdge c)
+/-- The normalized direction of the second edge. -/
 @[expose] def secondAxis : E := normalize (secondEdge c)
+/-- Sum of the deficits on the two selected opposite edges. -/
 @[expose] def edgeBudget : ℝ := c.edgeDeficit 0 1 + c.edgeDeficit 2 3
+/-- Sum of the deficits on the four cross edges joining the two selected edges. -/
 @[expose] def crossBudget : ℝ :=
   c.edgeDeficit 0 2 + c.edgeDeficit 0 3 + c.edgeDeficit 1 2 + c.edgeDeficit 1 3
 

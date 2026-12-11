@@ -124,6 +124,7 @@ theorem normalSupport_eq_circleCandidate_of_two_active (ha : edgeBudget c < 1) (
 
 end Opposite
 
+/-- The support point candidate on the circle of intersection with contact ball `i`. -/
 @[expose] def clippingCircleCandidate (i : Fin 4) (u : Space) : Space :=
   c.clippingCirclePoint i (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u))
 

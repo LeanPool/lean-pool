@@ -30,10 +30,15 @@ theorem intervalIntegrable_inner_of_continuous {H : ℝ × ℝ → ℝ} (hH : Co
 
 namespace UniformGrid
 
+/-- The i-th subdivision endpoint of the unit interval with `n` equal cells. -/
 def point (n i : ℕ) : ℝ := (i : ℝ) / n
+/-- The midpoint of the i-th cell of the uniform subdivision. -/
 def midpoint (n i : ℕ) : ℝ := (2 * (i : ℝ) + 1) / (2 * n)
+/-- Half the width of a uniform grid cell. -/
 def halfWidth (n : ℕ) : ℝ := 1 / (2 * n)
+/-- The area of one cell of the square uniform grid. -/
 def area (n : ℕ) : ℝ := 1 / (n : ℝ) ^ 2
+/-- The closed rectangle determined by two grid indices. -/
 def cell (n i j : ℕ) : Set (ℝ × ℝ) :=
   Icc (point n i) (point n (i + 1)) ×ˢ Icc (point n j) (point n (j + 1))
 

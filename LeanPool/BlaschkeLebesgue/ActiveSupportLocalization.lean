@@ -88,10 +88,12 @@ namespace BalancedContacts
 
 variable (c : BalancedContacts 4 Space)
 
+/-- Centers of the defining balls, with no label for the enclosing ball at the origin. -/
 @[expose] def clippedBallCenter : Option (Fin 4) → Space
   | none => 0
   | some i => c.point i
 
+/-- Radii of the defining balls, with the enclosing radius at the unlabelled index. -/
 @[expose] def clippedBallRadius : Option (Fin 4) → ℝ
   | none => c.radius
   | some _ => 1

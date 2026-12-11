@@ -62,7 +62,9 @@ theorem continuous_enclosingRadius (K : ConvexBody E) : Continuous (enclosingRad
 
 /-- A minimum enclosing ball, with minimality relative to every possible center. -/
 structure MinimumEnclosingBall (K : ConvexBody E) where
+  /-- A center attaining the smallest enclosing radius. -/
   center : E
+  /-- The enclosing radius achieved at the chosen center. -/
   radius : ℝ
   radius_eq : radius = enclosingRadius K center
   minimal : ∀ c : E, radius ≤ enclosingRadius K c

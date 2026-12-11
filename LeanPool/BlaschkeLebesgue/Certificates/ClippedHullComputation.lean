@@ -21,10 +21,15 @@ namespace BlaschkeLebesgue.Certificates.ClippedHull
 
 open FixedPoint
 
+/-- Build a sum node in the clipped-hull expression program. -/
 local instance exprAdd : Add Expr := ⟨Expr.add⟩
+/-- Build a difference node in the clipped-hull expression program. -/
 local instance exprSub : Sub Expr := ⟨Expr.sub⟩
+/-- Build a product node in the clipped-hull expression program. -/
 local instance exprMul : Mul Expr := ⟨Expr.mul⟩
+/-- Encode division in the clipped-hull program as multiplication by an inverse. -/
 local instance exprDiv : Div Expr := ⟨fun a b ↦ .mul a (.inv b)⟩
+/-- Encode a natural numeral as a rational constant in the clipped-hull program. -/
 local instance exprNat (n : ℕ) : OfNat Expr n := ⟨Expr.rational n⟩
 
 local notation "X" => Expr.var
@@ -32,6 +37,8 @@ local notation "C" => Expr.rational
 local notation "sq" => Expr.sq
 local notation "rt" => Expr.sqrt
 
+/-- Initial register environment with radius at index zero and squared edge length at index
+one. -/
 def inputEnv {α : Type*} (R x : α) : ℕ → α := pushEnv R (fun _ ↦ x)
 
 /-- Final state: `F,phi,phiHalf,phiArg,gamma,gammaArg,theta,thetaArg,q,k,m,r,s,t,R,x`. -/
@@ -88,34 +95,52 @@ def volumeTail : TrigProgram := [
   .algebra ((47 * X 0 - X 1) / 46 + 6 * X 3), -- baseline
 ]
 
+/-- The shared trigonometric prelude followed by the edge derivative computations. -/
 def dxProgram : TrigProgram := baseProgram ++ dxTail
+/-- The shared trigonometric prelude followed by the volume computations. -/
 def volumeProgram : TrigProgram := baseProgram ++ volumeTail
 
+/-- The three scalar edge derivatives, in any representation used by the program. -/
 @[ext] structure Derivatives (α : Type*) where
+  /-- Derivative of the outer-volume edge term in squared edge length. -/
   outer : α
+  /-- Derivative of the inner-volume edge term in squared edge length. -/
   inner : α
+  /-- Derivative of the weighted edge term in squared edge length. -/
   combined : α
   deriving DecidableEq, Inhabited
 
+/-- The scalar edge-volume terms and radius baseline returned by the volume program. -/
 @[ext] structure Volumes (α : Type*) where
+  /-- The outer-volume edge term. -/
   outer : α
+  /-- The inner-volume edge term. -/
   inner : α
+  /-- The weighted inner and outer edge term. -/
   combined : α
+  /-- The weighted volume evaluated at zero deficit on all edges. -/
   baseline : α
   deriving DecidableEq, Inhabited
 
+/-- Read the three derivative results from their output registers. -/
 def dxOut {α : Type*} (env : ℕ → α) : Derivatives α := ⟨env 2, env 1, env 0⟩
+/-- Read the edge contributions and baseline from their output registers. -/
 def volumeOut {α : Type*} (env : ℕ → α) : Volumes α := ⟨env 6, env 5, env 4, env 0⟩
 
+/-- Evaluate the edge derivative program on interval inputs. -/
 def dxInterval (p n : ℕ) (R x : Interval) : Option (Derivatives Interval) :=
   (TrigProgram.interval p n dxProgram (inputEnv R x)).map dxOut
 
+/-- Enclose values and first two derivatives of the edge derivative outputs along an input
+path. -/
 def dxJet (p n : ℕ) (R x : Jet) : Option (Derivatives Jet) :=
   (TrigProgram.jet p n dxProgram (inputEnv R x)).map dxOut
 
+/-- Evaluate the edge-volume and baseline program on interval inputs. -/
 def volumeInterval (p n : ℕ) (R x : Interval) : Option (Volumes Interval) :=
   (TrigProgram.interval p n volumeProgram (inputEnv R x)).map volumeOut
 
+/-- Enclose edge-volume and baseline jets along an interval input path. -/
 def volumeJet (p n : ℕ) (R x : Jet) : Option (Volumes Jet) :=
   (TrigProgram.jet p n volumeProgram (inputEnv R x)).map volumeOut
 

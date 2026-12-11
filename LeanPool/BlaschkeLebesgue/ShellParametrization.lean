@@ -23,6 +23,7 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The closed annulus with norm between one and two. -/
 @[expose] def unitAnnulus : Set Space := closedBall 0 2 \ ball 0 1
 
 theorem mem_unitAnnulus_iff (x : Space) : x ∈ unitAnnulus ↔ 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2 := by
@@ -41,6 +42,8 @@ theorem unitAnnulus_time {x : Space} (hx : x ∈ unitAnnulus) : ‖x‖ - 1 ∈ 
   obtain ⟨h1, h2⟩ := (mem_unitAnnulus_iff x).1 hx
   constructor <;> linarith only [h1, h2]
 
+/-- Map a point of the annulus to a shell point using its norm for time and direction for
+normal. -/
 @[expose] def shellMap (D K : ConvexBody Space) (ε δ : ℝ) (x : Space) : Space :=
   shellPoint D K ε δ (‖x‖ - 1) (normalize x)
 

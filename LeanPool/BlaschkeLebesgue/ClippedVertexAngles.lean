@@ -27,8 +27,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace ClippingCircle
 
+/-- The component of `v` tangent to the sphere at the unit vector `u`. -/
 @[expose] def faceTangent (u v : E) : E := v - ⟪u, v⟫_ℝ • u
 
+/-- The angle between the projections of two directions into the tangent plane at `u`. -/
 @[expose] def faceAngle (u v w : E) : ℝ :=
   InnerProductGeometry.angle (faceTangent u v) (faceTangent u w)
 

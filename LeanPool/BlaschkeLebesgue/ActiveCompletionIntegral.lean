@@ -26,6 +26,7 @@ namespace BlaschkeLebesgue
 
 namespace Completion
 
+/-- Integral of the uniform completion density over the symmetric projective rectangle. -/
 @[expose] def rectangleIntegral (a b : ℝ) : ℝ :=
   ∫ p in {p : ℝ × ℝ | |p.1| < rectangleRadius a b ∧ |p.2| < rectangleRadius a b},
     uniformDensity a b p.1 p.2

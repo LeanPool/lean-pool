@@ -19,10 +19,12 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 
 variable (c : BalancedContacts 4 Space)
 
+/-- Projection onto the line tangent to the contact circle at the selected support point. -/
 @[expose] def circlePlaneProjection (n : Space) : Space →L[ℝ] Space :=
   ContinuousLinearMap.id ℝ Space - normalProjection (firstAxis c) -
     normalProjection (circleDirection c n)
 
+/-- The differential of the contact-circle support map on its normal cone. -/
 @[expose] def circleCurvature (n : Space) : Space →L[ℝ] Space :=
   (circleRadius c / ‖circleProjection c n‖) • circlePlaneProjection c n
 

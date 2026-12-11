@@ -18,9 +18,11 @@ namespace BlaschkeLebesgue
 
 namespace ClippedLens
 
+/-- The part of the ball-transform volume formula that depends only on the enclosing radius. -/
 @[expose] def dualVolumeBase (R : ℝ) : ℝ :=
   4 * Real.pi / 3 - meanBase R + R ^ 2 * radiusBaseArea R - 8 * baseArea R - volumeBase R
 
+/-- The contribution of one contact edge to the ball-transform volume. -/
 @[expose] def dualVolumeEdge (R s : ℝ) : ℝ :=
   -meanEdge R s + R ^ 2 * radiusArea R s + 2 * unitArea R s - volumeEdge R s
 

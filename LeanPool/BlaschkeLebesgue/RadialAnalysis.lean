@@ -15,6 +15,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 namespace BlaschkeLebesgue.Radial
 
+/-- Derivative of the radial tangent gap with respect to `s`. -/
 def gapDerivative (m t s : ℝ) : ℝ :=
   2 * s ^ 2 * (s ^ 2 - t ^ 2) * ((t ^ 2 + 3 * m) * s ^ 2 + 3 * m * t ^ 2 + 5 * m ^ 2) /
     ((t ^ 2 + m) ^ 2 * (s ^ 2 + m) ^ 2)

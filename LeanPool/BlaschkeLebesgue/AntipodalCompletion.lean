@@ -24,12 +24,15 @@ open MeasureTheory Set Filter
 
 namespace BlaschkeLebesgue
 
+/-- The deficit of the width in direction `u` from the normalized width one. -/
 @[expose] def missingWidth (D : ConvexBody Space) (u : UnitSphere) : ℝ :=
   1 - support D u - support D (sphereAntipode u)
 
+/-- The smaller of the two curvature determinants in antipodal directions. -/
 @[expose] def antipodalCurvatureMin (D : ConvexBody Space) (u : UnitSphere) : ℝ :=
   min (curvatureDet D u) (curvatureDet D (sphereAntipode u))
 
+/-- The completion weight obtained from the smaller antipodal curvature determinant. -/
 @[expose] def antipodalCompletionWeight (D : ConvexBody Space) (u : UnitSphere) : ℝ :=
   Completion.psi (antipodalCurvatureMin D u)
 

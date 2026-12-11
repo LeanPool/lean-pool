@@ -24,7 +24,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 does not change either budget. -/
 @[expose] def partition (j : Fin 3) : Equiv.Perm (Fin 4) := Equiv.swap 1 j.succ
 
+/-- Sum of the edge deficits on the edges in partition `j`. -/
 @[expose] def pairEdgeBudget (j : Fin 3) : ℝ := edgeBudget (c.relabel (partition j))
+/-- Sum of the deficits of the edges not in partition `j`. -/
 @[expose] def pairCrossBudget (j : Fin 3) : ℝ := crossBudget (c.relabel (partition j))
 
 theorem pair_budgets_sum (j : Fin 3) :

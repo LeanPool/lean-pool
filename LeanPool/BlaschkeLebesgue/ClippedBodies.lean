@@ -23,6 +23,7 @@ open Set Metric MeasureTheory
 
 namespace BlaschkeLebesgue
 
+/-- The intersection of the enclosing ball and the unit contact balls as a convex body. -/
 @[expose] def clippedOuterBody (R : ℝ) (Y : Set Space)
     (hne : (clippedOuter R Y).Nonempty) : ConvexBody Space where
   carrier := clippedOuter R Y
@@ -50,16 +51,19 @@ theorem zero_mem_interior_ballTransform {C : Set Space} {R : ℝ}
   exact ⟨1 - R, sub_pos.2 hR,
     ball_subset_closedBall.trans (ballTransform_innerBall hbound)⟩
 
+/-- The unit-ball transform of the outer clipped body, with nonemptiness from the radius bound. -/
 @[expose] def clippedInnerBody (R : ℝ) (Y : Set Space)
     (hne : (clippedOuter R Y).Nonempty) (hR : R ≤ 1) : ConvexBody Space :=
   ballTransformBody (clippedOuterBody R Y hne) ⟨0, by
     intro y hy
     simpa only [zero_sub, norm_neg] using (clippedOuterBody_norm_le hy).trans hR⟩
 
+/-- The center of a defining ball, using the origin for the enclosing ball. -/
 @[expose] def clippingCenter (Y : Set Space) : Option Y → Space
   | none => 0
   | some y => y
 
+/-- The radius of a defining ball, using `R` for the enclosing ball and one at each contact. -/
 @[expose] def clippingRadius (Y : Set Space) (R : ℝ) : Option Y → ℝ
   | none => R
   | some _ => 1

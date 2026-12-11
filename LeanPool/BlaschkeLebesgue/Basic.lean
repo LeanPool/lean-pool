@@ -27,6 +27,7 @@ open scoped InnerProductSpace Pointwise
 
 namespace BlaschkeLebesgue
 
+/-- Euclidean three-space, represented by the coordinates indexed by `Fin 3`. -/
 abbrev Space := EuclideanSpace ℝ (Fin 3)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

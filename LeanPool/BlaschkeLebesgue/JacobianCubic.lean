@@ -22,8 +22,11 @@ open MeasureTheory Metric
 
 namespace BlaschkeLebesgue
 
+/-- Recover the constant coefficient of a monic cubic from its values at 1, 2 and 3. -/
 @[expose] def cubicConstant (a b c : ℝ) : ℝ := 3 * a - 3 * b + c - 6
+/-- Recover the linear coefficient of a monic cubic from its values at 1, 2 and 3. -/
 @[expose] def cubicLinear (a b c : ℝ) : ℝ := (-5 * a + 8 * b - 3 * c + 22) / 2
+/-- Recover the quadratic coefficient of a monic cubic from its values at 1, 2 and 3. -/
 @[expose] def cubicQuadratic (a b c : ℝ) : ℝ := (a - 2 * b + c - 12) / 2
 
 theorem matrix_det_shift_cubic (A : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ) :
@@ -49,12 +52,15 @@ theorem linearMap_det_shift_cubic (A : Space →L[ℝ] Space) (t : ℝ) :
   rw [he t, he 1, he 2, he 3]
   exact matrix_det_shift_cubic M t
 
+/-- The constant coefficient of the parallel-map Jacobian at a fixed point. -/
 @[expose] def jacobianConstant (K : ConvexBody Space) (x : Space) : ℝ :=
   cubicConstant (parallelJacobian K 1 x) (parallelJacobian K 2 x) (parallelJacobian K 3 x)
 
+/-- The linear coefficient of the parallel-map Jacobian at a fixed point. -/
 @[expose] def jacobianLinear (K : ConvexBody Space) (x : Space) : ℝ :=
   cubicLinear (parallelJacobian K 1 x) (parallelJacobian K 2 x) (parallelJacobian K 3 x)
 
+/-- The quadratic coefficient of the parallel-map Jacobian at a fixed point. -/
 @[expose] def jacobianQuadratic (K : ConvexBody Space) (x : Space) : ℝ :=
   cubicQuadratic (parallelJacobian K 1 x) (parallelJacobian K 2 x) (parallelJacobian K 3 x)
 

@@ -17,6 +17,7 @@ open Set
 
 namespace BlaschkeLebesgue
 
+/-- Uniform lower and upper bounds on secant slopes in a closed interval. -/
 def SecantBounds (f : ℝ → ℝ) (l r m M : ℝ) : Prop :=
   ∀ x ∈ Icc l r, ∀ y ∈ Icc l r, x ≤ y → m * (y - x) ≤ f y - f x ∧ f y - f x ≤ M * (y - x)
 

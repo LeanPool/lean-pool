@@ -22,15 +22,19 @@ local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
 variable (c : BalancedContacts 4 Space)
 
+/-- The clipping circle point with longitude `a` in coordinates given by `e`. -/
 @[expose] def clippingCircleAnglePoint (i : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space)
     (a : AddCircle (2 * Real.pi)) : Space := c.clippingCirclePoint i (e.symm (equatorPoint a))
 
+/-- Longitudes on the clipping circle that satisfy all four unit-ball constraints. -/
 @[expose] def radiusCircleLongitudes (i : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) :
     Set (AddCircle (2 * Real.pi)) := {a | ∀ j, ‖c.clippingCircleAnglePoint i e a - c.point j‖ ≤ 1}
 
+/-- Longitudes on the clipping circle at contact `i` that fail constraint `j`. -/
 @[expose] def radiusCircleExcludedLongitudes (i j : Fin 4) (e : Space ≃ₗᵢ[ℝ] Space) :
     Set (AddCircle (2 * Real.pi)) := {a | 1 < ‖c.clippingCircleAnglePoint i e a - c.point j‖}
 
+/-- The angular half-width excluded by a distinct contact, with zero for the same contact. -/
 @[expose] def clippingPairAngle (i j : Fin 4) : ℝ :=
   if i = j then 0 else Real.arccos (c.clippingPairCos i j)
 

@@ -32,6 +32,7 @@ theorem cosine_pos {k : ℕ} (hk : k < gridSize) : 0 < cosine k := by
   · nlinarith only [mul_pos (sub_pos.2 hk') (add_pos_of_pos_of_nonneg hn hk0)]
   · positivity
 
+/-- The spherical band between two consecutive cosine grid levels. -/
 @[expose] def gridAnnulus (u : Space) (j : ℕ) : Set UnitSphere :=
   sphereAnnulus u (cosine (j + 1)) (cosine j)
 

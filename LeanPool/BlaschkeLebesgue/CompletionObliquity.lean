@@ -15,7 +15,9 @@ public import LeanPool.BlaschkeLebesgue.ProjectiveAllocation
 
 namespace BlaschkeLebesgue.Completion
 
+/-- The sign-averaged squared norm factor for transverse coordinates with obliquity `t`. -/
 def averagedW (t x y : ℝ) : ℝ := 1 + (x ^ 2 + y ^ 2) / (1 - t ^ 2)
+/-- The averaged squared norm factor with obliquity determined by the two deficit budgets. -/
 def uniformW (a b x y : ℝ) : ℝ := averagedW (obliquity a b) x y
 
 theorem allocationNumerator_neg_right (a b x y : ℝ) :

@@ -29,6 +29,7 @@ theorem integrable_continuous_sphere_mul {f g : UnitSphere → ℝ}
   exact hg.bdd_mul hf.aestronglyMeasurable
     (Eventually.of_forall fun u => hR (f u) (mem_range_self u))
 
+/-- The difference of the outer and inner support functions at a common normal. -/
 @[expose] def supportGap (D K : ConvexBody Space) (u : UnitSphere) : ℝ :=
   support K u - support D u
 
@@ -43,10 +44,12 @@ theorem integrable_supportGap {D D' K K' : ConvexBody Space}
   (continuous_supportGap hD hK).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace
       _)
 
+/-- Constant coefficient in the thickness increment of the time-integrated curvature factor. -/
 @[expose] def shellBase (D K : ConvexBody Space) (ε : ℝ) (u : UnitSphere) : ℝ :=
   (curvatureDet D u + mixedCurvature D K u + curvatureDet K u) / 3 +
     ε * (curvatureTrace D u + curvatureTrace K u) / 2 + ε ^ 2
 
+/-- Linear coefficient in the thickness increment of the time-integrated curvature factor. -/
 @[expose] def shellSlope (D K : ConvexBody Space) (ε : ℝ) (u : UnitSphere) : ℝ :=
   (curvatureTrace D u + 2 * curvatureTrace K u) / 6 + ε
 
@@ -108,9 +111,11 @@ theorem continuous_integratedShellDensity_integral_delta {D D' K K' : ConvexBody
   simp_rw [integral_integratedShellDensity_delta hD hK ε]
   fun_prop
 
+/-- The support gap times the sum of the endpoint and mixed curvature determinants. -/
 @[expose] def variationVolumeIntegrand (D K : ConvexBody Space) (u : UnitSphere) : ℝ :=
   supportGap D K u * (curvatureDet D u + mixedCurvature D K u + curvatureDet K u)
 
+/-- The support gap times the sum of the two endpoint curvature traces. -/
 @[expose] def variationAreaIntegrand (D K : ConvexBody Space) (u : UnitSphere) : ℝ :=
   supportGap D K u * (curvatureTrace D u + curvatureTrace K u)
 

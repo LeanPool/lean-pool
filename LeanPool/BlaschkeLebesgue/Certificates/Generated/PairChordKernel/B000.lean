@@ -19,11 +19,16 @@ namespace BlaschkeLebesgue.Certificates.PairChord.Kernel.B000
 
 open FixedPoint
 
+/-- Fixed-point enclosure of the lower endpoint for the total deficit. -/
 def a0 : Interval := Interval.rational 52 503 13300
+/-- Fixed-point enclosure of the upper endpoint for the total deficit. -/
 def a1 : Interval := Interval.rational 52 1509 26600
+/-- Fixed-point enclosure of the lower endpoint for the deficit fraction. -/
 def t0 : Interval := Interval.rational 52 0 1
+/-- Fixed-point enclosure of the upper endpoint for the deficit fraction. -/
 def t1 : Interval := Interval.rational 52 1 2
 
+/-- Precomputed interval data for the four corner bounds and the two interpolation errors. -/
 def params : Prepared := ⟨⟨⟨⟨3912504460111849, 3936935235142667⟩, ⟨321989193246734,
     647999568129306⟩, ⟨-107323440669960, -26334454182080⟩⟩, ⟨⟨3176989585755303, 3229374032965975⟩,
     ⟨0, 798019990944891⟩, ⟨-200452626222973, 0⟩⟩, ⟨⟨0, 67712843626222⟩, ⟨0, 1265397918077053⟩, ⟨0,
@@ -44,9 +49,12 @@ def params : Prepared := ⟨⟨⟨⟨3912504460111849, 3936935235142667⟩, ⟨3
 
 theorem params_ok : prepare 52 a0 a1 t0 t1 = some params := by decide +kernel
 
+/-- One bit mask per spatial row, with a set bit for each cell evaluated by quadrature. -/
 def masks : Array ℕ := #[511, 511, 127, 7, 0, 0, 0, 0, 0]
 
+/-- The four corner contributions for spatial cell (i, j), with zero for a masked cell. -/
 def term (i j : ℕ) : Option (Corners ℤ) := cell 52 9 masks params i j
+/-- The four sums of cell contributions across a single spatial row. -/
 def row (i : ℕ) : Option (Corners ℤ) := sumRange 9 (term i)
 
 private theorem b0_0 : sumRange 4 (term 0) = some ⟨154294278710, 174588091999, 142352682876,
@@ -159,6 +167,7 @@ theorem pref8 : sumRange 8 row = some ⟨2724748866882, 3189980495753, 252083654
 theorem pref9 : sumRange 9 row = some ⟨2724748866882, 3189980495753, 2520836549995, 3172695946030⟩
     := addRow (f := row) pref8 row8
 
+/-- The four integer corner sums at fixed-point precision 52. -/
 def result : Corners ℤ := ⟨2724748866882, 3189980495753, 2520836549995, 3172695946030⟩
 
 theorem checked : check 52 9 masks a0 a1 t0 t1 = some result :=

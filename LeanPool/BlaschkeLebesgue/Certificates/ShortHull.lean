@@ -17,11 +17,14 @@ namespace BlaschkeLebesgue.Certificates.ShortHull
 
 open FixedPoint ClippedHull CompletionBudget ClippedDifferential
 
+/-- The clipped edge derivative and its two partial derivatives have the required signs on a
+tile. -/
 def EdgeOn (u v l r : ℚ) : Prop :=
   ∀ {R x : ℝ}, 0 ≤ R → (u : ℝ) ≤ R^2 → R^2 ≤ (v : ℝ) → (l : ℝ) ≤ x → x ≤ (r : ℝ) →
     combinedDx R x < 0 ∧ (∃ d, HasDerivAt (combinedDx R) d x ∧ d < 0) ∧
     (∃ d, HasDerivAt (fun t ↦ combinedDx t x) d R ∧ 0 < d)
 
+/-- Rational grid endpoint for the squared edge length subdivision. -/
 def edgeCut (i n : ℕ) : ℚ := 1 - (2 / 25 : ℚ) * i / n
 
 theorem edgeTile {i nr j ne : ℕ} (hc : edgeSignCheck 64 10 i j nr ne = true)
@@ -61,6 +64,7 @@ theorem baselineSigns (hc : ∀ i : Fin 32, baselineSignCheck 128 8 i 32 = true)
   obtain ⟨i, hi⟩ := radius_grid_cover hR hS
   exact baselineSign_sound (hc i) hi (by linarith)
 
+/-- Every squared radius in the given interval belongs to a successful radius-check tile. -/
 def Radii (u v : ℚ) : Prop := ∀ z : ℝ, (u : ℝ) ≤ z → z ≤ (v : ℝ) →
   ∃ i n : ℕ, radiusCheck i n = true ∧ (radiusSquaredCut i n : ℝ) ≤ z ∧ z ≤ (radiusSquaredCut (i + 1)
       n : ℝ)
@@ -80,6 +84,7 @@ lemmas prove each shared endpoint once for arbitrarily deep subdivisions. -/
 def EdgeBox (i nr j ne : ℕ) : Prop :=
   EdgeOn (radiusSquaredCut i nr) (radiusSquaredCut (i + 1) nr) (edgeCut (j + 1) ne) (edgeCut j ne)
 
+/-- The radius cover property restricted to one address of the dyadic subdivision. -/
 def RadiusBox (i n : ℕ) : Prop := Radii (radiusSquaredCut i n) (radiusSquaredCut (i + 1) n)
 
 private theorem double_radius_cut (i n : ℕ) :

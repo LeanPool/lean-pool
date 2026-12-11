@@ -56,6 +56,7 @@ theorem pref17 : sumRange 17 row = some ⟨9381696952371, 9811864150398, 9501885
 theorem pref18 : sumRange 18 row = some ⟨9381696952371, 9811864150398, 9501885190709,
     9953276571767⟩ := addRow (f := row) pref17 row17
 
+/-- The four integer corner sums at fixed-point precision 52. -/
 def result : Corners ℤ := ⟨9381696952371, 9811864150398, 9501885190709, 9953276571767⟩
 
 theorem checked : check 52 18 masks a0 a1 t0 t1 = some result :=

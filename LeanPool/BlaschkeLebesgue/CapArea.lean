@@ -24,6 +24,7 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The unit vector along the height coordinate. -/
 @[expose] def coordinatePole : Space := EuclideanSpace.single 0 1
 
 theorem norm_coordinatePole : ‖coordinatePole‖ = 1 := by

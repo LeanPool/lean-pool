@@ -26,10 +26,12 @@ namespace BalancedContacts
 
 variable (c : BalancedContacts 4 Space)
 
+/-- Projection to the tangent line at the support point on clipping circle `i`. -/
 @[expose] def clippingCirclePlaneProjection (i : Fin 4) (u : Space) : Space →L[ℝ] Space :=
   ContinuousLinearMap.id ℝ Space - normalProjection (c.clippingCircleAxis i) -
     normalProjection (NormedSpace.normalize (axisProjection (c.clippingCircleAxis i) u))
 
+/-- Differential of the support point on clipping circle `i` as the normal varies. -/
 @[expose] def clippingCircleCurvature (i : Fin 4) (u : Space) : Space →L[ℝ] Space :=
   (ClippingCircle.radius c.radius / ‖axisProjection (c.clippingCircleAxis i) u‖) •
     c.clippingCirclePlaneProjection i u

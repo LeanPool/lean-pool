@@ -18,16 +18,21 @@ open FixedPoint
 
 /-- `true` varies `a`, and `false` varies `b`. -/
 def axisA (dir : Bool) (fixed z : ℝ) : ℝ := if dir then z else fixed
+/-- Fix or vary the second coordinate according to the selected parameter direction. -/
 def axisB (dir : Bool) (fixed z : ℝ) : ℝ := if dir then fixed else z
 
+/-- The first input jet for differentiation along the selected deficit axis. -/
 noncomputable def realInputA (dir : Bool) (a : ℝ) : SecondOrder.Jet :=
   if dir then SecondOrder.Jet.var a else SecondOrder.Jet.const a
+/-- The second input jet for differentiation along the selected deficit axis. -/
 noncomputable def realInputB (dir : Bool) (b : ℝ) : SecondOrder.Jet :=
   if dir then SecondOrder.Jet.const b else SecondOrder.Jet.var b
 
+/-- Real jets of the precomputed parameters along one deficit coordinate. -/
 noncomputable def realParameterJets (dir : Bool) (a b : ℝ) : Params SecondOrder.Jet :=
   paramsRealJet (realInputA dir a) (realInputB dir b)
 
+/-- The real activity and density jets with respect to one deficit variable. -/
 noncomputable def parameterJet (dir : Bool) (a b s t : ℝ) : Values SecondOrder.Jet :=
   valuesRealJet (realParameterJets dir a b) (SecondOrder.Jet.const s) (SecondOrder.Jet.const t)
 

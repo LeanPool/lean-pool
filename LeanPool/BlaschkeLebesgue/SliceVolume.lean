@@ -24,8 +24,10 @@ open scoped ENNReal
 
 namespace BlaschkeLebesgue
 
+/-- The two-dimensional Euclidean plane used for cross sections. -/
 abbrev SlicePlane := EuclideanSpace ℝ (Fin 2)
 
+/-- The solid whose cross section at height `t` is the disk with squared radius `f t`. -/
 @[expose] def diskSolid (a b : ℝ) (f : ℝ → ℝ) : Set (ℝ × SlicePlane) :=
   {p | p.1 ∈ Icc a b ∧ ‖p.2‖ ^ 2 ≤ f p.1}
 

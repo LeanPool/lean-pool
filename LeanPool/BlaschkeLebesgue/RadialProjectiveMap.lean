@@ -33,6 +33,7 @@ theorem planeVector_eq_first (x y : ℝ) :
     field_simp [f.sine_pos.ne']
     ring
 
+/-- The linear map from orthonormal parameter coordinates into the oblique projective plane. -/
 @[expose] def projectivePlaneMap : Space →L[ℝ] Space :=
   ((f.chi / f.sine) • innerSL ℝ f.axis₁ - (1 / f.sine) • innerSL ℝ f.transverse₁).smulRight f.axis₁
       +
@@ -50,6 +51,7 @@ theorem projectivePlaneMap_eq (p : Space) :
     f.projectivePlaneMap p = f.planeVector ⟪f.axis₁, p⟫_ℝ ⟪f.transverse₁, p⟫_ℝ := by
   rw [f.projectivePlaneMap_apply, f.planeVector_eq_first]
 
+/-- The point on the affine normal plane used to select a projective ray. -/
 @[expose] def projectiveLift (p : Space) : Space := f.normal + f.projectivePlaneMap p
 
 theorem projectiveLift_eq (p : Space) :
@@ -64,9 +66,11 @@ theorem projectiveLift_ne_zero (p : Space) : f.projectiveLift p ≠ 0 := by
   rw [f.projectiveLift_eq]
   exact f.normal_add_planeVector_ne_zero _ _
 
+/-- Normalize the affine lift and rescale it to the parameter point's normal height. -/
 @[expose] def radialProjectiveMap (p : Space) : Space :=
   ⟪f.normal, p⟫_ℝ • NormedSpace.normalize (f.projectiveLift p)
 
+/-- The differential of the radial projective map. -/
 @[expose] def radialProjectiveDeriv (p : Space) : Space →L[ℝ] Space :=
   (⟪f.normal, p⟫_ℝ / ‖f.projectiveLift p‖) •
       (tangentProjection (NormedSpace.normalize (f.projectiveLift p))).comp f.projectivePlaneMap +

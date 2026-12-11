@@ -18,11 +18,14 @@ namespace BlaschkeLebesgue.ObliqueFrame
 
 variable (f : ObliqueFrame)
 
+/-- The in-plane vector with prescribed scalar products against the transverse unit vectors. -/
 @[expose] def planeVector (x y : ℝ) : Space :=
   ((x - f.chi * y) / (1 - f.chi ^ 2)) • f.transverse₁ +
     ((y - f.chi * x) / (1 - f.chi ^ 2)) • f.transverse₂
 
+/-- The squared norm of the unnormalized projective normal. -/
 @[expose] def W (x y : ℝ) : ℝ := 1 + (x ^ 2 + y ^ 2 - 2 * f.chi * x * y) / (1 - f.chi ^ 2)
+/-- The normalized vector obtained by adding the plane displacement to the frame's normal. -/
 @[expose] def projectiveNormal (x y : ℝ) : Space := NormedSpace.normalize (f.normal + f.planeVector
     x y)
 

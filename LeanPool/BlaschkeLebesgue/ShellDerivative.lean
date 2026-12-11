@@ -54,11 +54,13 @@ theorem shellMap_ae_differentiable {D D' K K' : ConvexBody Space}
   exact (((ht.const_sub 1).smul hd).add (ht.smul hk)).add
     (((ht.mul_const δ).const_add ε).smul (hasFDerivAt_normalize hx).differentiableAt)
 
+/-- The tangential part of the differential of the shell point with respect to its unit normal. -/
 @[expose] def shellTangent (D K : ConvexBody Space) (ε δ t : ℝ) (u : UnitSphere) :
     Space →L[ℝ] Space :=
   (1 - t) • sphereCurvature D u + t • sphereCurvature K u +
     (ε + t * δ) • tangentProjection u
 
+/-- The displacement per unit interpolation time at a fixed normal. -/
 @[expose] def shellIncrement (D K : ConvexBody Space) (δ : ℝ) (u : UnitSphere) : Space :=
   normalSupport K u - normalSupport D u + δ • (u : Space)
 

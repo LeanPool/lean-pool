@@ -21,15 +21,18 @@ open FixedPoint
 
 attribute [local irreducible] volumeProgram
 
+/-- The real slope term evaluated at the upper endpoint of a squared-radius tile. -/
 @[expose] def secantSlope (i levels : ℕ) : ℝ :=
   let R := Real.sqrt (radiusSquaredCut (i + 1) levels : ℝ)
   ((realVolumes R (1 - (secantBudget i levels : ℝ))).combined -
     (realVolumes R 1).combined) / (secantBudget i levels : ℝ)
 
+/-- The rational response budget at a squared-radius subdivision index. -/
 @[expose] def secantResponse (i levels : ℕ) : ℚ :=
   (8 / 23) * (3 * (153 / 100000) +
     ((-601 / 100000) + 2 * (317 / 20000)) * 16 * (3 / 8 - radiusSquaredCut (i + 1) levels))
 
+/-- The lower estimate assembled from a baseline value and the secant slope term. -/
 @[expose] def secantBound (i levels : ℕ) : ℝ :=
   (realVolumes (Real.sqrt (radiusSquaredCut i levels : ℝ)) 1).baseline +
     (16 * (3 / 8 - (radiusSquaredCut (i + 1) levels : ℝ))) * secantSlope i levels +

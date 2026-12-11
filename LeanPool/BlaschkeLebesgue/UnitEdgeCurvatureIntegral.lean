@@ -22,10 +22,12 @@ local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
 variable (c : BalancedContacts 4 Space)
 
+/-- Spherical normals along the surviving edge of the two unit contact spheres. -/
 @[expose] def unitCircleNormals : Set UnitSphere :=
   {u | |⟪firstAxis c, (u : Space)⟫_ℝ| ≤ ‖firstEdge c‖ / 2 ∧
     ‖circleCandidate c u‖ ≤ c.radius}
 
+/-- Longitudes of the surviving unit-unit circle arc in the chosen frame. -/
 @[expose] def unitCircleLongitudes (e : Space ≃ₗᵢ[ℝ] Space) : Set (AddCircle (2 * Real.pi)) :=
   {a | clippingCos c ≤ ⟪e (arcCenterDirection c), equatorPoint a⟫_ℝ}
 

@@ -19,11 +19,16 @@ namespace BlaschkeLebesgue.Certificates.PairChord.Kernel.B027
 
 open FixedPoint
 
+/-- Fixed-point enclosure of the lower endpoint for the total deficit. -/
 def a0 : Interval := Interval.rational 52 503 6650
+/-- Fixed-point enclosure of the upper endpoint for the total deficit. -/
 def a1 : Interval := Interval.rational 52 2 25
+/-- Fixed-point enclosure of the lower endpoint for the deficit fraction. -/
 def t0 : Interval := Interval.rational 52 1 16
+/-- Fixed-point enclosure of the upper endpoint for the deficit fraction. -/
 def t1 : Interval := Interval.rational 52 1 8
 
+/-- Precomputed interval data for the four corner bounds and the two interpolation errors. -/
 def params : Prepared := ⟨⟨⟨⟨3943019277094142, 3948683626578258⟩, ⟨561804581017231,
     602798187986435⟩, ⟨-92154166618104, -79931546079687⟩⟩, ⟨⟨3228946050124400, 3239989042416690⟩,
     ⟨586877262684827, 687031779398710⟩, ⟨-146181651404666, -106304347621969⟩⟩, ⟨⟨11399739389718,
@@ -45,10 +50,13 @@ def params : Prepared := ⟨⟨⟨⟨3943019277094142, 3948683626578258⟩, ⟨5
 
 theorem params_ok : prepare 52 a0 a1 t0 t1 = some params := by decide +kernel
 
+/-- One bit mask per spatial row, with a set bit for each cell evaluated by quadrature. -/
 def masks : Array ℕ := #[65535, 65535, 65535, 65535, 65535, 65535, 65535, 65535, 65535, 16383,
     2047, 127, 0, 0, 0, 0]
 
+/-- The four corner contributions for spatial cell (i, j), with zero for a masked cell. -/
 def term (i j : ℕ) : Option (Corners ℤ) := cell 52 16 masks params i j
+/-- The four sums of cell contributions across a single spatial row. -/
 def row (i : ℕ) : Option (Corners ℤ) := sumRange 16 (term i)
 
 private theorem b0_0 : sumRange 4 (term 0) = some ⟨26668938858, 27486523499, 26249333860,
@@ -379,6 +387,7 @@ theorem pref15 : sumRange 15 row = some ⟨5417539693391, 5742677516282, 5352386
 theorem pref16 : sumRange 16 row = some ⟨5417539693391, 5742677516282, 5352386107925,
     5692394341526⟩ := addRow (f := row) pref15 row15
 
+/-- The four integer corner sums at fixed-point precision 52. -/
 def result : Corners ℤ := ⟨5417539693391, 5742677516282, 5352386107925, 5692394341526⟩
 
 theorem checked : check 52 16 masks a0 a1 t0 t1 = some result :=

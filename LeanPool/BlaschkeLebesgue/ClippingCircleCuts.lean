@@ -26,15 +26,19 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (c : BalancedContacts 4 E)
 
+/-- Tangential component of contact one in the plane normal to contact zero's axis. -/
 @[expose] def enclosingCutProjection : E :=
   ClippingCircle.faceTangent (c.clippingCircleAxis 0) (c.point 1)
 
+/-- The normalized projection toward the second contact, in the first clipping plane. -/
 @[expose] def enclosingCutDirection : E := NormedSpace.normalize (enclosingCutProjection c)
 
+/-- Cosine of the cut threshold on the first enclosing-unit intersection circle. -/
 @[expose] def enclosingCutCos : ℝ :=
   (1 - 2 * c.radius ^ 2) * ‖firstEdge c‖ /
     (4 * c.radius * ClippingCircle.radius c.radius * ‖firstMidpoint c‖)
 
+/-- The arc angle corresponding to the enclosing-circle cut cosine. -/
 @[expose] def enclosingCutAngle : ℝ := Real.arccos (enclosingCutCos c)
 
 theorem radius_gt_half_of_small_deficit (hA : c.totalDeficit ≤ 2 / 25) :

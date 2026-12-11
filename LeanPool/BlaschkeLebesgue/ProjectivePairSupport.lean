@@ -89,6 +89,7 @@ theorem projective_clipped_opposite_complement_det (h1 : f.axis₁ = firstAxis c
   simpa only [clippedInnerBody_swapped c hne' hne hbound' hbound,
     f.swap_projectiveUnitNormal, sphereAntipode_involutive] using h
 
+/-- Scalar product of the edge separation vector with the transverse projective displacement. -/
 @[expose] def projectiveTransverseError (x y : ℝ) : ℝ := ⟪separation c, f.planeVector x y⟫_ℝ
 
 theorem projectiveTransverseError_neg (x y : ℝ) :

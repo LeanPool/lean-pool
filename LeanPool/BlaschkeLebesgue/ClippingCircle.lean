@@ -24,7 +24,9 @@ namespace BlaschkeLebesgue
 
 namespace ClippingCircle
 
+/-- Radius of the intersection circle of the enclosing sphere and a unit contact sphere. -/
 @[expose] def radius (R : ℝ) : ℝ := Real.sqrt (1 - 1 / (4 * R ^ 2))
+/-- Signed height of the intersection plane along the axis towards the contact. -/
 @[expose] def height (R : ℝ) : ℝ := R - 1 / (2 * R)
 
 theorem radius_pos {R : ℝ} (hR : 1 / 2 < R) : 0 < radius R := by
@@ -63,8 +65,10 @@ namespace BalancedContacts
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} (c : BalancedContacts n E)
 
+/-- The radial axis from the enclosing center toward contact `i`. -/
 @[expose] def clippingCircleAxis (i : Fin n) : E := c.radius⁻¹ • c.point i
 
+/-- A point on the clipping circle parametrized by its in-plane unit direction. -/
 @[expose] def clippingCirclePoint (i : Fin n) (v : E) : E :=
   ClippingCircle.height c.radius • c.clippingCircleAxis i + ClippingCircle.radius c.radius • v
 

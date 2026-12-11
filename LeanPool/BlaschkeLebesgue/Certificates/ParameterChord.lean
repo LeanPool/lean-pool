@@ -18,6 +18,7 @@ open Set
 
 namespace BlaschkeLebesgue.Certificates.ParameterChord
 
+/-- Affine interpolation from `x` at zero to `y` at one. -/
 def blend (t x y : ℝ) : ℝ := (1-t)*x + t*y
 
 theorem blend_mono {t x x' y y' : ℝ} (ht : t ∈ Icc 0 1) (hx : x ≤ x') (hy : y ≤ y') :
@@ -67,6 +68,7 @@ theorem lower {l r t M : ℝ} {f d dd : ℝ → ℝ} (hlr : l ≤ r) (ht : t ∈
   unfold blend
   nlinarith only [hi, mul_nonneg hM (mul_nonneg (sq_nonneg (r-l)) (sq_nonneg (t-1/2)))]
 
+/-- Interpolate the four corner values successively along the two parameters. -/
 def bilinear (s t v₀₀ v₀₁ v₁₀ v₁₁ : ℝ) : ℝ :=
   blend s (blend t v₀₀ v₀₁) (blend t v₁₀ v₁₁)
 

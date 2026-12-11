@@ -25,6 +25,7 @@ open scoped InnerProductSpace Topology
 
 namespace BlaschkeLebesgue
 
+/-- The unit normals whose scalar product with `u` strictly exceeds `c`. -/
 @[expose] def openSphereCap (u : Space) (c : ℝ) : Set UnitSphere :=
   {v | c < ⟪u, (v : Space)⟫_ℝ}
 

@@ -19,10 +19,12 @@ namespace BlaschkeLebesgue.Certificates.PairChord
 
 open FixedPoint ParameterChord ParameterCover ProjectiveAnalyticBounds
 
+/-- The selected rational branch of the pair target in total-and-fraction coordinates. -/
 def planeQ (cap : Bool) (a t : ℚ) : ℚ :=
   (if cap then 427 / 200000 else 133 / 2000 * a - 579 / 200000) - 1093 / 50000 * (a * (1 - t) - a /
     3)
 
+/-- The real counterpart of the selected rational target branch. -/
 def plane (cap : Bool) (a t : ℝ) : ℝ :=
   (if cap then 427 / 200000 else 133 / 2000 * a - 579 / 200000) - 1093 / 50000 * (a * (1 - t) - a /
     3)
@@ -44,6 +46,7 @@ theorem plane_blend (cap : Bool) (al ah tl th u v : ℝ) :
     bilinear u v (plane cap al tl) (plane cap al th) (plane cap ah tl) (plane cap ah th) := by
   cases cap <;> simp only [plane, blend, bilinear, ite_true, ite_false, Bool.false_eq_true] <;> ring
 
+/-- The four quadrature corner lower bounds dominate the selected target branch at its corners. -/
 def cornersPass (p : ℕ) (cap : Bool) (q : Box) (z : Corners ℤ) : Prop :=
   planeQ cap q.aLo q.bLo ≤ ratValue p z.ll ∧ planeQ cap q.aLo q.bHi ≤ ratValue p z.lh ∧
   planeQ cap q.aHi q.bLo ≤ ratValue p z.hl ∧ planeQ cap q.aHi q.bHi ≤ ratValue p z.hh
@@ -62,6 +65,7 @@ theorem plane_le {p : ℕ} {cap : Bool} {q : Box} {z : Corners ℤ} {u v : ℝ}
   exact blend_mono hu (blend_mono hv (transfer h.1) (transfer h.2.1))
     (blend_mono hv (transfer h.2.2.1) (transfer h.2.2.2))
 
+/-- The pair target is established on the part of a box in the admissible parameter domain. -/
 def Covered (q : Box) : Prop := ∀ {A T : ℝ}, q.Contains A T → 0 ≤ A → A ≤ 2 / 25 → T ∈ Icc 0 1 →
   CompletionBudget.pairLower (A * (1 - T)) (A * T) ≤ Completion.F (A * (1 - T)) (A * T)
 
@@ -107,6 +111,7 @@ theorem splitT {q : Box} (left : Covered q.leftB) (right : Covered q.rightB) : C
   · exact left ⟨hm.1, hm.2.1, hm.2.2.1, h⟩ ha hb ht
   · exact right ⟨hm.1, hm.2.1, h, hm.2.2.2⟩ ha hb ht
 
+/-- The rational total deficit where the two affine branches of the average bound meet. -/
 def kink : ℚ := 503 / 6650
 
 theorem sufficient (left : Covered ⟨0, kink, 0, 1⟩) (right : Covered ⟨kink, 2 / 25, 0, 1⟩)

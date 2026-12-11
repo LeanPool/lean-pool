@@ -17,6 +17,7 @@ open scoped Pointwise InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The homeomorphism obtained by restricting an ambient linear isometry to the sphere. -/
 @[expose] def sphereIsometry (e : Space ≃ₗᵢ[ℝ] Space) : UnitSphere ≃ₜ UnitSphere where
   toFun u := ⟨e (u : Space), by simp only [mem_sphere, dist_zero_right, e.norm_map, u.norm_eq_one]⟩
   invFun u := ⟨e.symm (u : Space), by

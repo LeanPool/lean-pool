@@ -18,6 +18,7 @@ namespace BlaschkeLebesgue.Certificates.FixedPoint
 
 namespace TrigOp
 
+/-- Interpret one arithmetic or inverse-trigonometric instruction in real arithmetic. -/
 noncomputable def real (e : TrigOp) (env : ℕ → ℝ) : ℝ := match e with
   | .algebra a => a.real env
   | .pi => Real.pi
@@ -25,6 +26,7 @@ noncomputable def real (e : TrigOp) (env : ℕ → ℝ) : ℝ := match e with
   | .asin i => Real.arcsin (env i)
   | .acos i => Real.arccos (env i)
 
+/-- Interpret one arithmetic or inverse-trigonometric instruction on real jets. -/
 noncomputable def realJet (e : TrigOp) (env : ℕ → SecondOrder.Jet) : SecondOrder.Jet := match e with
   | .algebra a => a.realJet env
   | .pi => SecondOrder.Jet.const Real.pi
@@ -79,10 +81,12 @@ end TrigOp
 
 namespace TrigProgram
 
+/-- Execute the full trigonometric register program in real arithmetic. -/
 noncomputable def real : TrigProgram → (ℕ → ℝ) → ℕ → ℝ
   | [], env => env
   | e :: es, env => real es (pushEnv (e.real env) env)
 
+/-- Execute the full trigonometric register program on real jets. -/
 noncomputable def realJet : TrigProgram → (ℕ → SecondOrder.Jet) → ℕ → SecondOrder.Jet
   | [], env => env
   | e :: es, env => realJet es (pushEnv (e.realJet env) env)

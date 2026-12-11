@@ -19,11 +19,16 @@ namespace BlaschkeLebesgue.Certificates.PairChord.Kernel.B003
 
 open FixedPoint
 
+/-- Fixed-point enclosure of the lower endpoint for the total deficit. -/
 def a0 : Interval := Interval.rational 52 1509 26600
+/-- Fixed-point enclosure of the upper endpoint for the total deficit. -/
 def a1 : Interval := Interval.rational 52 503 7600
+/-- Fixed-point enclosure of the lower endpoint for the deficit fraction. -/
 def t0 : Interval := Interval.rational 52 0 1
+/-- Fixed-point enclosure of the upper endpoint for the deficit fraction. -/
 def t1 : Interval := Interval.rational 52 1 4
 
+/-- Precomputed interval data for the four corner bounds and the two interpolation errors. -/
 def params : Prepared := ⟨⟨⟨⟨3927791502226863, 3943019277094143⟩, ⟨482238550389147,
     645477541009769⟩, ⟨-106075196637042, -58978666635586⟩⟩, ⟨⟨3205159158271758, 3236788318476064⟩,
     ⟨391638400630740, 791006335493028⟩, ⟨-195213713857344, -47386675233930⟩⟩, ⟨⟨0, 39899087864017⟩,
@@ -44,9 +49,12 @@ def params : Prepared := ⟨⟨⟨⟨3927791502226863, 3943019277094143⟩, ⟨4
 
 theorem params_ok : prepare 52 a0 a1 t0 t1 = some params := by decide +kernel
 
+/-- One bit mask per spatial row, with a set bit for each cell evaluated by quadrature. -/
 def masks : Array ℕ := #[1023, 1023, 1023, 511, 31, 1, 0, 0, 0, 0]
 
+/-- The four corner contributions for spatial cell (i, j), with zero for a masked cell. -/
 def term (i j : ℕ) : Option (Corners ℤ) := cell 52 10 masks params i j
+/-- The four sums of cell contributions across a single spatial row. -/
 def row (i : ℕ) : Option (Corners ℤ) := sumRange 10 (term i)
 
 private theorem b0_0 : sumRange 4 (term 0) = some ⟨108290719549, 118911887249, 104086621364,
@@ -184,6 +192,7 @@ theorem pref9 : sumRange 9 row = some ⟨3696998533975, 4233617031744, 356153277
 theorem pref10 : sumRange 10 row = some ⟨3696998533975, 4233617031744, 3561532778265,
     4169558778829⟩ := addRow (f := row) pref9 row9
 
+/-- The four integer corner sums at fixed-point precision 52. -/
 def result : Corners ℤ := ⟨3696998533975, 4233617031744, 3561532778265, 4169558778829⟩
 
 theorem checked : check 52 10 masks a0 a1 t0 t1 = some result :=

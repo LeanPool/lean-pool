@@ -18,36 +18,49 @@ namespace BlaschkeLebesgue
 
 namespace ClippedFormula
 
+/-- The scalar edge-length factor multiplying the arc angle in the inner volume formula. -/
 @[expose] def smallF (s : ℝ) : ℝ :=
   s / 2 - s ^ 3 / 24 - ClippedEdge.radius s * Real.arcsin (s / 2)
+/-- Radius polynomial multiplying the enclosing-face angle in the inner volume. -/
 @[expose] def z (R : ℝ) : ℝ := R ^ 2 - R - R ^ 3 / 3
+/-- Radius-dependent coefficient of the cut angle in the inner edge formula. -/
 @[expose] def b (R : ℝ) : ℝ :=
   1 / 2 - 3 / (8 * R) - ClippingCircle.radius R * ClippedEdge.normalAngle R / 2 - z R
+/-- The part of the manuscript's outer volume formula depending only on radius. -/
 @[expose] def outerBase (R : ℝ) : ℝ := 8 * Real.pi / 3 - Real.pi / R
+/-- The part of the manuscript's inner volume formula depending only on radius. -/
 @[expose] def innerBase (R : ℝ) : ℝ :=
   8 * Real.pi / 3 - 3 * Real.pi / R -
     4 * Real.pi * ClippingCircle.radius R * ClippedEdge.normalAngle R
 
+/-- The outer volume contribution from an edge of length `s`. -/
 @[expose] def outerEdgeLength (R s : ℝ) : ℝ :=
   (-4 * ClippedEdge.unitFaceAngle R s - 2 * R ^ 3 * ClippedEdge.radiusFaceAngle R s +
     (-3 * s / 2 + s ^ 3 / 8) * ClippedEdge.arcAngle R s + ClippedEdge.radical R s / 2 +
     (4 * R ^ 3 + 3 / (2 * R)) * ClippedEdge.cutAngle R s) / 3
 
+/-- The inner volume contribution from an edge of length `s`. -/
 @[expose] def innerEdgeLength (R s : ℝ) : ℝ :=
   4 / 3 * ClippedEdge.unitFaceAngle R s - 2 * z R * ClippedEdge.radiusFaceAngle R s +
     ClippedEdge.arcAngle R s * smallF s - ClippedEdge.radical R s / 6 -
     4 * b R * ClippedEdge.cutAngle R s
 
+/-- The outer edge contribution written in terms of the edge deficit. -/
 @[expose] def outerEdge (R e : ℝ) : ℝ := outerEdgeLength R (Real.sqrt (1 - e))
+/-- The inner edge contribution written in terms of the edge deficit. -/
 @[expose] def innerEdge (R e : ℝ) : ℝ := innerEdgeLength R (Real.sqrt (1 - e))
 
+/-- The weighted combination of inner and outer edge contributions. -/
 @[expose] def combinedEdge (R e : ℝ) : ℝ := (47 * innerEdge R e - outerEdge R e) / 46
+/-- The weighted volume at zero deficit on all six edges, for radius `R`. -/
 @[expose] def combinedBaseline (R : ℝ) : ℝ :=
   (47 * innerBase R - outerBase R) / 46 + 6 * combinedEdge R 0
 
+/-- The radius-only difference between the two formulas for the outer edge contribution. -/
 @[expose] def outerOffset (R : ℝ) : ℝ :=
   (4 * Real.pi - 2 * Real.pi / R - 2 * R * ClippingCircle.radius R ^ 2 * Real.pi +
     2 * R ^ 3 * Real.pi) / 3
+/-- The radius-only difference between the two formulas for the inner edge contribution. -/
 @[expose] def innerOffset (R : ℝ) : ℝ := 2 * Real.pi * (R ^ 2 - R) - outerOffset R
 
 theorem volumeEdge_eq_outerEdgeLength {R s : ℝ} (hR : 1 / 2 < R) (hs : 0 < s) (hs1 : s ≤ 1) :

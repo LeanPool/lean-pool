@@ -23,9 +23,13 @@ open scoped InnerProductSpace BigOperators
 
 namespace BlaschkeLebesgue
 
+/-- Two independent unit edge axes and a unit normal orthogonal to their plane. -/
 structure ObliqueFrame where
+  /-- The direction of the first edge. -/
   axis₁ : Space
+  /-- The direction of the second edge. -/
   axis₂ : Space
+  /-- A unit vector normal to the edge directions. -/
   normal : Space
   axis₁_norm : ‖axis₁‖ = 1
   axis₂_norm : ‖axis₂‖ = 1
@@ -38,9 +42,13 @@ namespace ObliqueFrame
 
 variable (f : ObliqueFrame)
 
+/-- Scalar product of the two edge directions. -/
 @[expose] def chi : ℝ := ⟪f.axis₁, f.axis₂⟫_ℝ
+/-- Sine of the angle between the edge directions. -/
 @[expose] def sine : ℝ := Real.sqrt (1 - f.chi ^ 2)
+/-- The in-plane unit vector orthogonal to the first axis and pointing toward the second. -/
 @[expose] def transverse₁ : Space := f.sine⁻¹ • (f.axis₂ - f.chi • f.axis₁)
+/-- The in-plane unit vector orthogonal to the second axis with the frame's chosen orientation. -/
 @[expose] def transverse₂ : Space := f.sine⁻¹ • (f.chi • f.axis₂ - f.axis₁)
 
 theorem one_sub_chi_sq_pos : 0 < 1 - f.chi ^ 2 := by
@@ -131,6 +139,7 @@ theorem decompose_first (x : Space) :
   norm_num [Fin.sum_univ_succ, Fin.succ, hb0, hb1, hb2] at h
   simpa only [add_assoc] using h.symm
 
+/-- Exchange the roles of the two edge axes in the frame. -/
 @[expose] def swap : ObliqueFrame where
   axis₁ := f.axis₂
   axis₂ := f.axis₁

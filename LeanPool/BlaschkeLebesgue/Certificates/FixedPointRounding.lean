@@ -24,6 +24,7 @@ uses the proved natural-number integer square root, with no floating proposal.
 
 namespace BlaschkeLebesgue.Certificates.FixedPoint
 
+/-- The real interpretation of a signed integer at the given fixed-point precision. -/
 noncomputable def value (precision : ℕ) (z : ℤ) : ℝ := (z : ℝ) / (scale precision : ℝ)
 
 theorem scale_pos (precision : ℕ) : 0 < scale precision := Nat.pow_pos (by decide)

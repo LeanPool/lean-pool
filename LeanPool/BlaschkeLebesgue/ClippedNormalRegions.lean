@@ -20,10 +20,12 @@ open scoped InnerProductSpace BigOperators
 
 namespace BlaschkeLebesgue
 
+/-- Indices for spherical faces, the six unit-unit edges, and the four enclosing-unit edges. -/
 abbrev ClippedNormalPatch := Option (Fin 4) ⊕ (Fin 6 ⊕ Fin 4)
 
 namespace BalancedContacts
 
+/-- Relabel a designated one of the six contact edges as the first edge. -/
 @[expose] def contactEdgePermutation : Fin 6 → Equiv.Perm (Fin 4)
   | 0 => Equiv.refl _
   | 1 => Equiv.swap 1 2
@@ -44,6 +46,7 @@ theorem exists_contactEdgePermutation (i j : Fin 4) (hij : i < j) :
         decide +kernel
   exact h i j hij
 
+/-- The balls expected to be active on the face or edge of a normal patch. -/
 @[expose] def patchActiveIndices : ClippedNormalPatch → Finset (Option (Fin 4))
   | .inl i => {i}
   | .inr (.inl k) => {some (contactEdgePermutation k 0), some (contactEdgePermutation k 1)}
@@ -53,12 +56,15 @@ theorem patchActiveIndices_injective : Function.Injective patchActiveIndices := 
 
 variable (c : BalancedContacts 4 Space)
 
+/-- The labels of balls whose boundaries contain the specified point. -/
 @[expose] def activeBallSet (x : Space) : Set (Option (Fin 4)) :=
   {i | ‖x - c.clippedBallCenter i‖ = c.clippedBallRadius i}
 
+/-- The candidate spherical normal region for the selected unit-unit edge. -/
 @[expose] def unitEdgeNormals (k : Fin 6) : Set UnitSphere :=
   Opposite.unitCircleNormals (c.relabel (contactEdgePermutation k))
 
+/-- The spherical normal region associated to a specified face or edge. -/
 @[expose] def patchNormalRegion : ClippedNormalPatch → Set UnitSphere
   | .inl none => c.radiusFaceNormals
   | .inl (some i) => c.unitFaceNormals i

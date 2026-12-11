@@ -62,6 +62,7 @@ theorem integral_rectangle_eq_four_quadrant {H : ℝ × ℝ → ℝ} (hH : Conti
 
 namespace Completion
 
+/-- Four times the uniform completion integral over the positive coordinate quadrant. -/
 @[expose] def F (a b : ℝ) : ℝ :=
   4 * ∫ x in Ioo 0 (rectangleRadius a b), ∫ y in Ioo 0 (rectangleRadius a b), uniformDensity a b x y
 

@@ -22,10 +22,12 @@ namespace BlaschkeLebesgue.Certificates.FixedPoint
 
 namespace Program
 
+/-- Execute the register program with exact real arithmetic. -/
 noncomputable def real : Program → (ℕ → ℝ) → ℕ → ℝ
   | [], env => env
   | e :: es, env => real es (pushEnv (e.real env) env)
 
+/-- Execute the register program with real jet arithmetic. -/
 noncomputable def realJet : Program → (ℕ → SecondOrder.Jet) → ℕ → SecondOrder.Jet
   | [], env => env
   | e :: es, env => realJet es (pushEnv (e.realJet env) env)

@@ -26,6 +26,7 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The body's support point at the normalization of an ambient direction. -/
 @[expose] def normalSupport (K : ConvexBody Space) (x : Space) : Space :=
   supportPoint K (normalize x)
 

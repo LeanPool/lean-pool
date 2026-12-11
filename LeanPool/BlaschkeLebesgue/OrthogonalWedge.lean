@@ -21,6 +21,7 @@ namespace BlaschkeLebesgue
 
 local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
+/-- The point of the equator at the specified longitude. -/
 @[expose] def equatorPoint (a : AddCircle (2 * Real.pi)) : Space := heightLongitudePoint 0 a
 
 @[fun_prop] theorem continuous_equatorPoint : Continuous equatorPoint :=
@@ -93,6 +94,7 @@ theorem normalize_axisProjection_eq_equator (e : Space ≃ₗᵢ[ℝ] Space) {k 
   rw [← hek, ← isometry_axisProjection]
   exact fun h ↦ hp (e.injective (by simpa only [e.map_zero] using h))
 
+/-- The spherical height-longitude wedge measured in the coordinates of an isometry. -/
 @[expose] def orthogonalWedge (e : Space ≃ₗᵢ[ℝ] Space) (a b : ℝ)
     (s : Set (AddCircle (2 * Real.pi))) : Set UnitSphere :=
   sphereIsometry e ⁻¹' longitudeWedge a b s

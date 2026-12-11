@@ -27,12 +27,15 @@ theorem exists_perm_first_pair (i j : Fin 4) (hij : i ≠ j) :
 
 variable (c : BalancedContacts 4 Space)
 
+/-- Projection of the second contact into the first clipping circle's plane. -/
 @[expose] def clippingPairProjection (i j : Fin 4) : Space :=
   ClippingCircle.faceTangent (c.clippingCircleAxis i) (c.point j)
 
+/-- The direction opposite the projected second contact in the clipping circle's plane. -/
 @[expose] def clippingPairDirection (i j : Fin 4) : Space :=
   -NormedSpace.normalize (c.clippingPairProjection i j)
 
+/-- Cosine of the angular threshold of the cut imposed by contact `j` on circle `i`. -/
 @[expose] def clippingPairCos (i j : Fin 4) : ℝ :=
   (1 - 2 * c.radius ^ 2) * ‖c.point j - c.point i‖ /
     (4 * c.radius * ClippingCircle.radius c.radius * ‖(1 / 2 : ℝ) • (c.point i + c.point j)‖)

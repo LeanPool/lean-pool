@@ -16,6 +16,7 @@ open Set
 
 namespace BlaschkeLebesgue
 
+/-- The largest height on the second cap boundary when measured along the first cap axis. -/
 @[expose] def lensUpperHeight (b c : ℝ) : ℝ :=
   b * c + Real.sqrt ((1 - b ^ 2) * (1 - c ^ 2))
 

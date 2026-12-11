@@ -22,10 +22,14 @@ integration step leading to the radial master inequality is not asserted here.
 
 namespace BlaschkeLebesgue.Radial
 
+/-- The slope of the affine tangent to the radial response when parametrized by the cubic
+variable. -/
 def slope (m t : ℝ) : ℝ := 2 * (t ^ 2 + 3 * m) / (3 * (t ^ 2 + m) ^ 2)
 
+/-- The intercept of that affine tangent at tangent parameter `t`. -/
 def intercept (m t : ℝ) : ℝ := 2 * t ^ 3 / (t ^ 2 + m) - slope m t * t ^ 3
 
+/-- Excess of the affine tangent over the radial response at parameter `s`. -/
 def gap (m t s : ℝ) : ℝ := slope m t * s ^ 3 + intercept m t -
   2 * s ^ 3 / (s ^ 2 + m)
 

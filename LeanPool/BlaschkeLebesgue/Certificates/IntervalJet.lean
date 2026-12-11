@@ -24,6 +24,7 @@ namespace BlaschkeLebesgue.Certificates.FixedPoint
 
 namespace Jet
 
+/-- All three components of a real jet belong to their corresponding fixed-point intervals. -/
 def Contains (a : Jet) (p : ℕ) (x : SecondOrder.Jet) : Prop :=
   a.v.Contains p x.v ∧ a.d.Contains p x.d ∧ a.dd.Contains p x.dd
 

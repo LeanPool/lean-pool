@@ -20,11 +20,14 @@ namespace BlaschkeLebesgue.ObliqueFrame
 
 variable (f : ObliqueFrame)
 
+/-- Points on positive rays with projective coordinates belonging to `s`. -/
 @[expose] def projectiveSector (s : Set (ℝ × ℝ)) : Set Space :=
   {q | 0 < ⟪f.normal, q⟫_ℝ ∧ f.projectiveCoordinates q ∈ s}
 
+/-- The projective sector truncated to the open unit ball. -/
 @[expose] def projectiveCone (s : Set (ℝ × ℝ)) : Set Space := ball 0 1 ∩ f.projectiveSector s
 
+/-- The parameter region with height between zero and one and transverse pair in `s`. -/
 @[expose] def projectiveConeParameters (s : Set (ℝ × ℝ)) : Set Space :=
   {p | ⟪f.normal, p⟫_ℝ ∈ Ioo (0 : ℝ) 1 ∧ (⟪f.axis₁, p⟫_ℝ, ⟪f.transverse₁, p⟫_ℝ) ∈ s}
 

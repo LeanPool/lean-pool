@@ -18,7 +18,10 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The permutation interchanging the two opposite edges while preserving order along each
+edge. -/
 @[expose] def pairSwap : Equiv.Perm (Fin 4) := (Equiv.swap 0 2).trans (Equiv.swap 1 3)
+/-- The contact configuration relabelled by `pairSwap`. -/
 @[expose] def swapped (c : BalancedContacts 4 E) : BalancedContacts 4 E := c.relabel pairSwap
 
 variable (c : BalancedContacts 4 E)

@@ -37,21 +37,34 @@ theorem hasDerivAt_arccos_quotient {u v : ℝ → ℝ} {du dv x q : ℝ}
 
 namespace ClippedDifferential
 
+/-- The radius and squared-edge-length domain on which the clipped discriminant is positive. -/
 @[expose] def Domain (R x : ℝ) : Prop :=
   1 / 2 < R ∧ 0 < x ∧ x ≤ 1 ∧ 0 < R ^ 2 * (4 - x) - 1
 
+/-- Edge length recovered from squared edge length. -/
 @[expose] def s (x : ℝ) : ℝ := Real.sqrt x
+/-- Radius of the unit-unit intersection circle in squared-edge-length coordinates. -/
 @[expose] def r (x : ℝ) : ℝ := Real.sqrt (1 - x / 4)
+/-- Distance to the contact midpoint in squared-edge-length coordinates. -/
 @[expose] def m (R x : ℝ) : ℝ := Real.sqrt (R ^ 2 - x / 4)
+/-- Square root of the clipped-lens discriminant. -/
 @[expose] def q (R x : ℝ) : ℝ := Real.sqrt (R ^ 2 * (4 - x) - 1)
+/-- Radius of the enclosing-unit intersection circle. -/
 @[expose] def k (R : ℝ) : ℝ := ClippingCircle.radius R
+/-- The unit-face cap angle in squared-edge-length coordinates. -/
 @[expose] def U (R x : ℝ) : ℝ := Real.arccos (s x / (4 * R * r x * k R))
+/-- The enclosing-face cap angle in squared-edge-length coordinates. -/
 @[expose] def V (R x : ℝ) : ℝ := Real.arccos ((2 * k R ^ 2 - x) / (2 * k R ^ 2))
+/-- The angular half-width of a neighboring contact's cut on the enclosing-unit circle. -/
 @[expose] def Psi (R x : ℝ) : ℝ :=
   Real.arccos ((1 - 2 * R ^ 2) * s x / (4 * R * k R * m R x))
+/-- The full unit-unit intersection arc angle. -/
 @[expose] def phi (R x : ℝ) : ℝ := 2 * Real.arccos ((1 - x / 2) / (2 * r x * m R x))
+/-- The radical term in the volume formula. -/
 @[expose] def T (R x : ℝ) : ℝ := s x * q R x
+/-- Half the normal angle at the edge of the two unit spheres. -/
 @[expose] def theta (x : ℝ) : ℝ := Real.arcsin (s x / 2)
+/-- The edge-length function multiplying the arc angle in the inner volume formula. -/
 @[expose] def F (x : ℝ) : ℝ := s x / 2 - s x ^ 3 / 24 - r x * theta x
 
 namespace Domain

@@ -16,12 +16,14 @@ namespace BlaschkeLebesgue.Certificates.ProjectiveExpressions
 
 open FixedPoint
 
+/-- The four parameter jets satisfy the derivative assertions at the given point. -/
 def Params.ValidAt (f : ℝ → Params SecondOrder.Jet) (x : ℝ) : Prop :=
   SecondOrder.Jet.ValidAt (fun z ↦ (f z).ra) x ∧
   SecondOrder.Jet.ValidAt (fun z ↦ (f z).w) x ∧
   SecondOrder.Jet.ValidAt (fun z ↦ (f z).c) x ∧
   SecondOrder.Jet.ValidAt (fun z ↦ (f z).T) x
 
+/-- The activity factors and density satisfy the jet derivative assertions at the given point. -/
 def Values.ValidAt (f : ℝ → Values SecondOrder.Jet) (x : ℝ) : Prop :=
   SecondOrder.Jet.ValidAt (fun z ↦ (f z).G) x ∧
   SecondOrder.Jet.ValidAt (fun z ↦ (f z).D) x ∧

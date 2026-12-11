@@ -44,6 +44,8 @@ theorem tangent_compression_eq (u : UnitSphere) (A : Space →L[ℝ] Space)
     add_zero]
   module
 
+/-- The two-dimensional cofactor of a tangent operator, extended by zero in the normal
+direction. -/
 @[expose] def tangentCofactor (u : UnitSphere) (A : Space →L[ℝ] Space) : Space →L[ℝ] Space :=
   LinearMap.trace ℝ Space A.toLinearMap • tangentProjection u - A
 

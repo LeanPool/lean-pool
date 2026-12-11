@@ -16,10 +16,13 @@ namespace BlaschkeLebesgue
 
 namespace ClippedEdge
 
+/-- The cap intersection angle on a unit face, as a function of radius and edge length. -/
 @[expose] def unitFaceAngle (R s : ℝ) : ℝ :=
   Real.arccos (s / (4 * R * radius s * ClippingCircle.radius R))
+/-- The cap intersection angle on the enclosing face, as a function of radius and edge length. -/
 @[expose] def radiusFaceAngle (R s : ℝ) : ℝ :=
   Real.arccos (1 - s ^ 2 / (2 * ClippingCircle.radius R ^ 2))
+/-- The edge-length factor multiplying the square root of the clipped-lens discriminant. -/
 @[expose] def radical (R s : ℝ) : ℝ := s * Real.sqrt (R ^ 2 * (4 - s ^ 2) - 1)
 
 theorem radii_pos {R s : ℝ} (hR : 1 / 2 < R) (hs : 0 < s) (hs1 : s ≤ 1) :

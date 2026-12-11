@@ -19,6 +19,7 @@ namespace BlaschkeLebesgue.Certificates.PairChord
 
 open FixedPoint ProjectiveExpressions ParameterChord
 
+/-- Bilinearly interpolate the four dyadic corner values using the two normalized parameters. -/
 def interpolated (p : ℕ) (s t : ℝ) (v : Corners ℤ) : ℝ :=
   bilinear s t (value p v.ll) (value p v.lh) (value p v.hl) (value p v.hh)
 

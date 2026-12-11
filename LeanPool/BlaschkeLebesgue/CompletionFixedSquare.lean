@@ -26,6 +26,7 @@ theorem uniformDensity_swap (a b x y : ℝ) : uniformDensity a b x y = uniformDe
   simp only [uniformDensity, allocationNumerator, determinantFactor, uniformW, averagedW,
     max_comm (x ^ 2) (y ^ 2), min_comm (x ^ 2) (y ^ 2), add_comm (x ^ 2) (y ^ 2)]
 
+/-- The completion density on the unit square after rescaling the ordered quadrant. -/
 def unitSquareDensity (a b s t : ℝ) : ℝ :=
   8 * rectangleRadius a b ^ 2 * s *
     uniformDensity a b (rectangleRadius a b * s) (rectangleRadius a b * s * t)
@@ -74,17 +75,21 @@ theorem uniformDensity_ordered {a b x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (ha
       edgeRadius a * Real.sqrt (uniformW a b x y) / Real.sqrt (1 + y ^ 2) := by ring
   rw [hm]
 
+/-- The averaged projective norm in the rescaled square coordinates. -/
 def squareW (a b s t : ℝ) : ℝ :=
   uniformW a b (rectangleRadius a b * s) (rectangleRadius a b * s * t)
 
+/-- The unclamped allocation-gap factor in the smooth square integrand. -/
 def squareGap (a b s t : ℝ) : ℝ :=
   (edgeRadius 0 * Real.sqrt (1 + (rectangleRadius a b * s) ^ 2) +
     edgeRadius a * Real.sqrt (1 + (rectangleRadius a b * s * t) ^ 2) - separationUpper a b) /
     Real.sqrt (squareW a b s t) - 1
 
+/-- The unclamped lower estimate for the determinant in the square coordinates. -/
 def squareDetLower (a b s t : ℝ) : ℝ :=
   1 - edgeRadius a * Real.sqrt (squareW a b s t) / Real.sqrt (1 + (rectangleRadius a b * s * t) ^ 2)
 
+/-- The density with both factors unclamped, used where the positive signs are certified. -/
 def unitSquareSmoothDensity (a b s t : ℝ) : ℝ :=
   8 * rectangleRadius a b ^ 2 * s * squareGap a b s t * q (squareDetLower a b s t) /
     (squareW a b s t * Real.sqrt (squareW a b s t))

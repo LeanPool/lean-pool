@@ -15,6 +15,7 @@ public import LeanPool.BlaschkeLebesgue.Certificates.InverseTrigComputation
 
 namespace BlaschkeLebesgue.Certificates.FixedPoint
 
+/-- A register instruction for arithmetic expressions or inverse-trigonometric operations. -/
 inductive TrigOp where
   | algebra (e : Expr)
   | pi
@@ -25,6 +26,7 @@ inductive TrigOp where
 
 namespace TrigOp
 
+/-- Enclose the output of one instruction, failing when its domain cannot be certified. -/
 def interval (p n : ℕ) (e : TrigOp) (env : ℕ → Interval) : Option Interval := match e with
   | .algebra a => a.interval p env
   | .pi => Interval.pi p n
@@ -32,6 +34,7 @@ def interval (p n : ℕ) (e : TrigOp) (env : ℕ → Interval) : Option Interval
   | .asin i => Interval.asin p n (env i)
   | .acos i => Interval.acos p n (env i)
 
+/-- Enclose the value and derivatives of one instruction by interval jet arithmetic. -/
 def jet (p n : ℕ) (e : TrigOp) (env : ℕ → Jet) : Option Jet := match e with
   | .algebra a => a.jet p env
   | .pi => (Interval.pi p n).map (Jet.const p)
@@ -41,14 +44,17 @@ def jet (p n : ℕ) (e : TrigOp) (env : ℕ → Jet) : Option Jet := match e wit
 
 end TrigOp
 
+/-- A list of instructions with one new register per instruction. -/
 abbrev TrigProgram := List TrigOp
 
 namespace TrigProgram
 
+/-- Execute the trigonometric program on intervals and return the resulting registers. -/
 def interval (p n : ℕ) : TrigProgram → (ℕ → Interval) → Option (ℕ → Interval)
   | [], env => some env
   | e :: es, env => (e.interval p n env).bind fun v ↦ interval p n es (pushEnv v env)
 
+/-- Execute the trigonometric program on interval jets and return the resulting registers. -/
 def jet (p n : ℕ) : TrigProgram → (ℕ → Jet) → Option (ℕ → Jet)
   | [], env => some env
   | e :: es, env => (e.jet p n env).bind fun v ↦ jet p n es (pushEnv v env)

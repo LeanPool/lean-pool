@@ -25,11 +25,16 @@ The resulting actual volume bounds are proved in `Certificates/RadialVolume.lean
 
 namespace BlaschkeLebesgue.Certificates.RadialArithmetic
 
+/-- Complete radial certificate data for one radius interval. -/
 structure Row where
+  /-- The radius interval and tangent comparison parameters for the row. -/
   parameters : Parameters
+  /-- Integer candidates on the positive side of the radial comparison. -/
   positive : List ℕ
+  /-- Integer candidates on the negative side of the radial comparison. -/
   negative : List ℕ
 
+/-- The eight consecutive verified radial certificates indexed by radius interval. -/
 def rows : Fin 8 → Row := ![
   ⟨Row0.parameters, Row0.positive, Row0.negative⟩,
   ⟨Row1.parameters, Row1.positive, Row1.negative⟩,

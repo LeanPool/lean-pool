@@ -20,23 +20,31 @@ namespace BlaschkeLebesgue
 
 namespace ClippedEdge
 
+/-- The radius of the circle common to two unit spheres with centers at distance `s`. -/
 @[expose] def radius (s : ℝ) : ℝ := Real.sqrt (1 - s ^ 2 / 4)
+/-- The distance from the enclosing center to the midpoint of a contact edge. -/
 @[expose] def midpointNorm (R s : ℝ) : ℝ := Real.sqrt (R ^ 2 - s ^ 2 / 4)
+/-- The angular length of the surviving arc of the unit-sphere intersection circle. -/
 @[expose] def arcAngle (R s : ℝ) : ℝ :=
   2 * Real.arccos ((1 - s ^ 2 / 2) / (2 * radius s * midpointNorm R s))
+/-- The angular half-width cut out on the enclosing intersection circle by a second contact. -/
 @[expose] def cutAngle (R s : ℝ) : ℝ :=
   Real.arccos ((1 - 2 * R ^ 2) * s / (4 * R * ClippingCircle.radius R * midpointNorm R s))
+/-- The angle between outward normals of the unit and enclosing spheres on their intersection. -/
 @[expose] def normalAngle (R : ℝ) : ℝ := Real.arccos (1 / (2 * R))
+/-- The integrated mean curvature contribution from a unit-unit edge arc. -/
 @[expose] def unitMean (R s : ℝ) : ℝ := radius s * arcAngle R s * Real.arcsin (s / 2)
 
 end ClippedEdge
 
 namespace ClippedLens
 
+/-- The radius-dependent baseline of the integrated mean curvature. -/
 @[expose] def meanBase (R : ℝ) : ℝ :=
   -8 * baseArea R + R * radiusBaseArea R + 4 * Real.pi * ClippingCircle.radius R *
       ClippedEdge.normalAngle R
 
+/-- The edge-length-dependent contribution to the integrated mean curvature. -/
 @[expose] def meanEdge (R s : ℝ) : ℝ :=
   2 * unitArea R s + R * radiusArea R s + ClippedEdge.unitMean R s -
     2 * ClippingCircle.radius R * ClippedEdge.normalAngle R * ClippedEdge.cutAngle R s

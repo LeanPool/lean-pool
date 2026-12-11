@@ -28,18 +28,12 @@ attribute [local instance] exprAdd exprSub exprMul exprDiv exprNat
     (a - b).real env = a.real env - b.real env := rfl
 @[simp] theorem real_mul (a b : Expr) (env : ℕ → ℝ) :
     (a * b).real env = a.real env * b.real env := rfl
-@[simp] theorem real_div (a b : Expr) (env : ℕ → ℝ) :
-    (a / b).real env = a.real env / b.real env := by
-  simp only [div_eq_mul_inv]
-  rfl
-@[simp] theorem real_numeral (n : ℕ) (env : ℕ → ℝ) :
-    Expr.real (OfNat.ofNat n) env = (n : ℝ) := by
-  change ((n : ℚ) : ℝ) = (n : ℝ)
-  exact Rat.cast_natCast n
 
+/-- The three real scalar formulas implemented by the edge derivative program. -/
 noncomputable def realDerivatives (R x : ℝ) : Derivatives ℝ :=
   ⟨outerDx R x, innerDx R x, combinedDx R x⟩
 
+/-- The real outer, inner, combined edge and baseline outputs of the volume program. -/
 noncomputable def realVolumes (R x : ℝ) : Volumes ℝ :=
   ⟨outer R x, inner R x, (47 * inner R x - outer R x) / 46,
     (47 * ClippedFormula.innerBase R - ClippedFormula.outerBase R) / 46 +
@@ -77,10 +71,12 @@ theorem realVolumes_baseline {R : ℝ} (hR : 1 / 2 < R) :
   rw [realVolumes_manuscript hR (by norm_num)]
   simp only [sub_self, ClippedFormula.combinedBaseline]
 
+/-- Lift a relation on scalar outputs componentwise to the three edge derivatives. -/
 def Derivatives.Rel {α β : Type*} (rel : α → β → Prop) (a : Derivatives α)
     (b : Derivatives β) : Prop := rel a.outer b.outer ∧ rel a.inner b.inner ∧ rel a.combined
       b.combined
 
+/-- Lift a relation on scalar outputs componentwise to the edge-volume and baseline data. -/
 def Volumes.Rel {α β : Type*} (rel : α → β → Prop) (a : Volumes α) (b : Volumes β) : Prop :=
   rel a.outer b.outer ∧ rel a.inner b.inner ∧ rel a.combined b.combined ∧ rel a.baseline b.baseline
 
@@ -116,9 +112,11 @@ theorem volumeInterval_sound {p n : ℕ} {R x : Interval} {out : Volumes Interva
     (inputEnv_rel (rel := fun (I : Interval) z ↦ I.Contains p z) hR hx))
   rwa [volumeProgram_real] at hr
 
+/-- Evaluate the derivative program using real-valued second-order jets. -/
 noncomputable def dxRealJet (R x : SecondOrder.Jet) : Derivatives SecondOrder.Jet :=
   dxOut (TrigProgram.realJet dxProgram (inputEnv R x))
 
+/-- Evaluate the volume program using real-valued second-order jets. -/
 noncomputable def volumeRealJet (R x : SecondOrder.Jet) : Volumes SecondOrder.Jet :=
   volumeOut (TrigProgram.realJet volumeProgram (inputEnv R x))
 

@@ -17,9 +17,12 @@ namespace BlaschkeLebesgue.Certificates.PairChord
 
 open FixedPoint ProjectiveExpressions
 
+/-- Jet of the first deficit along a path of total deficits and fractions. -/
 def realA (A T : SecondOrder.Jet) : SecondOrder.Jet := A.mul ((SecondOrder.Jet.const 1).sub T)
+/-- Jet of the second deficit along a path of total deficits and fractions. -/
 def realB (A T : SecondOrder.Jet) : SecondOrder.Jet := A.mul T
 
+/-- The prepared real parameter jets along a path in total-and-fraction coordinates. -/
 def realPath (A T : SecondOrder.Jet) : Params SecondOrder.Jet :=
   paramsOut (Program.realJet parameterProgram.tail (pushEnv A (parameterEnv (realA A T) (realB A
       T))))

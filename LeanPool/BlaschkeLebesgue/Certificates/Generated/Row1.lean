@@ -19,391 +19,488 @@ No Python calculation is trusted by the theorem below: Lean checks `checkRow`.
 
 namespace BlaschkeLebesgue.Certificates.RadialArithmetic.Row1
 
+/-- The radius interval, tangent point and claimed lower coefficient for this row. -/
 def parameters : Parameters where
   lo := (121 / 200)
   hi := (607 / 1000)
   tangentPoint := (971 / 2000)
   expectedCoefficient := (8743882070782595651902976651 / 66154616363925000000000000000)
 
+/-- Block 0 of the positive candidate integers for this radius interval. -/
 def positiveBlock000 : List ℕ := [
   604797197918, 604594520413, 604391967486, 604189539137, 603987235366, 603785056173,
   603583001557, 603381071519]
 
+/-- Block 1 of the positive candidate integers for this radius interval. -/
 def positiveBlock001 : List ℕ := [
   603179266058, 602977585173, 602776028864, 602574597129, 602373289968, 602172107380,
   601971049363, 601770115916]
 
+/-- Block 2 of the positive candidate integers for this radius interval. -/
 def positiveBlock002 : List ℕ := [
   601569307037, 601368622725, 601168062978, 600967627794, 600767317171, 600567131106,
   600367069598, 600167132644]
 
+/-- Block 3 of the positive candidate integers for this radius interval. -/
 def positiveBlock003 : List ℕ := [
   599967320241, 599767632387, 599568069079, 599368630314, 599169316088, 598970126399,
   598771061243, 598572120617]
 
+/-- Block 4 of the positive candidate integers for this radius interval. -/
 def positiveBlock004 : List ℕ := [
   598373304517, 598174612939, 597976045880, 597777603335, 597579285301, 597381091773,
   597183022747, 596985078218]
 
+/-- Block 5 of the positive candidate integers for this radius interval. -/
 def positiveBlock005 : List ℕ := [
   596787258182, 596589562633, 596391991567, 596194544979, 595997222864, 595800025217,
   595602952032, 595406003303]
 
+/-- Block 6 of the positive candidate integers for this radius interval. -/
 def positiveBlock006 : List ℕ := [
   595209179025, 595012479193, 594815903800, 594619452840, 594423126307, 594226924195,
   594030846498, 593834893208]
 
+/-- Block 7 of the positive candidate integers for this radius interval. -/
 def positiveBlock007 : List ℕ := [
   593639064320, 593443359826, 593247779720, 593052323994, 592856992642, 592661785656,
   592466703029, 592271744753]
 
+/-- Block 8 of the positive candidate integers for this radius interval. -/
 def positiveBlock008 : List ℕ := [
   592076910821, 591882201225, 591687615957, 591493155009, 591298818372, 591104606039,
   590910518001, 590716554250]
 
+/-- Block 9 of the positive candidate integers for this radius interval. -/
 def positiveBlock009 : List ℕ := [
   590522714777, 590328999574, 590135408631, 589941941940, 589748599491, 589555381275,
   589362287283, 589169317506]
 
+/-- Block 10 of the positive candidate integers for this radius interval. -/
 def positiveBlock010 : List ℕ := [
   588976471934, 588783750557, 588591153365, 588398680349, 588206331498, 588014106802,
   587822006251, 587630029834]
 
+/-- Block 11 of the positive candidate integers for this radius interval. -/
 def positiveBlock011 : List ℕ := [
   587438177541, 587246449362, 587054845285, 586863365300, 586672009395, 586480777560,
   586289669783, 586098686053]
 
+/-- Block 12 of the positive candidate integers for this radius interval. -/
 def positiveBlock012 : List ℕ := [
   585907826358, 585717090687, 585526479028, 585335991369, 585145627699, 584955388005,
   584765272275, 584575280497]
 
+/-- Block 13 of the positive candidate integers for this radius interval. -/
 def positiveBlock013 : List ℕ := [
   584385412658, 584195668746, 584006048748, 583816552652, 583627180444, 583437932112,
   583248807642, 583059807022]
 
+/-- Block 14 of the positive candidate integers for this radius interval. -/
 def positiveBlock014 : List ℕ := [
   582870930237, 582682177275, 582493548122, 582305042764, 582116661188, 581928403379,
   581740269324, 581552259008]
 
+/-- Block 15 of the positive candidate integers for this radius interval. -/
 def positiveBlock015 : List ℕ := [
   581364372418, 581176609539, 580988970356, 580801454855, 580614063021, 580426794840,
   580239650296, 580052629375]
 
+/-- Block 16 of the positive candidate integers for this radius interval. -/
 def positiveBlock016 : List ℕ := [
   579865732061, 579678958339, 579492308194, 579305781610, 579119378572, 578933099064,
   578746943070, 578560910574]
 
+/-- Block 17 of the positive candidate integers for this radius interval. -/
 def positiveBlock017 : List ℕ := [
   578375001561, 578189216014, 578003553917, 577818015253, 577632600007, 577447308161,
   577262139699, 577077094604]
 
+/-- Block 18 of the positive candidate integers for this radius interval. -/
 def positiveBlock018 : List ℕ := [
   576892172860, 576707374449, 576522699354, 576338147558, 576153719044, 575969413794,
   575785231791, 575601173017]
 
+/-- Block 19 of the positive candidate integers for this radius interval. -/
 def positiveBlock019 : List ℕ := [
   575417237454, 575233425085, 575049735891, 574866169855, 574682726958, 574499407182,
   574316210509, 574133136920]
 
+/-- Block 20 of the positive candidate integers for this radius interval. -/
 def positiveBlock020 : List ℕ := [
   573950186397, 573767358920, 573584654471, 573402073032, 573219614583, 573037279105,
   572855066579, 572672976985]
 
+/-- Block 21 of the positive candidate integers for this radius interval. -/
 def positiveBlock021 : List ℕ := [
   572491010304, 572309166517, 572127445604, 571945847545, 571764372320, 571583019910,
   571401790294, 571220683453]
 
+/-- Block 22 of the positive candidate integers for this radius interval. -/
 def positiveBlock022 : List ℕ := [
   571039699365, 570858838011, 570678099370, 570497483422, 570316990146, 570136619521,
   569956371527, 569776246142]
 
+/-- Block 23 of the positive candidate integers for this radius interval. -/
 def positiveBlock023 : List ℕ := [
   569596243345, 569416363115, 569236605431, 569056970272, 568877457616, 568698067442,
   568518799728, 568339654452]
 
+/-- Block 24 of the positive candidate integers for this radius interval. -/
 def positiveBlock024 : List ℕ := [
   568160631592, 567981731126, 567802953033, 567624297290, 567445763875, 567267352765,
   567089063938, 566910897372]
 
+/-- Block 25 of the positive candidate integers for this radius interval. -/
 def positiveBlock025 : List ℕ := [
   566732853044, 566554930931, 566377131010, 566199453258, 566021897653, 565844464171,
   565667152789, 565489963484]
 
+/-- Block 26 of the positive candidate integers for this radius interval. -/
 def positiveBlock026 : List ℕ := [
   565312896232, 565135951009, 564959127793, 564782426559, 564605847284, 564429389943,
   564253054513, 564076840970]
 
+/-- Block 27 of the positive candidate integers for this radius interval. -/
 def positiveBlock027 : List ℕ := [
   563900749289, 563724779446, 563548931417, 563373205177, 563197600702, 563022117967,
   562846756948, 562671517619]
 
+/-- Block 28 of the positive candidate integers for this radius interval. -/
 def positiveBlock028 : List ℕ := [
   562496399956, 562321403934, 562146529527, 561971776710, 561797145458, 561622635746,
   561448247548, 561273980839]
 
+/-- Block 29 of the positive candidate integers for this radius interval. -/
 def positiveBlock029 : List ℕ := [
   561099835592, 560925811783, 560751909385, 560578128372, 560404468718, 560230930397,
   560057513383, 559884217650]
 
+/-- Block 30 of the positive candidate integers for this radius interval. -/
 def positiveBlock030 : List ℕ := [
   559711043171, 559537989920, 559365057870, 559192246995, 559019557268, 558846988661,
   558674541148, 558502214702]
 
+/-- Block 31 of the positive candidate integers for this radius interval. -/
 def positiveBlock031 : List ℕ := [
   558330009296, 558157924903, 557985961495, 557814119045, 557642397526, 557470796910,
   557299317169, 557127958276]
 
+/-- Block 32 of the positive candidate integers for this radius interval. -/
 def positiveBlock032 : List ℕ := [
   556956720203, 556785602922, 556614606405, 556443730623, 556272975549, 556102341155,
   555931827412, 555761434292]
 
+/-- Block 33 of the positive candidate integers for this radius interval. -/
 def positiveBlock033 : List ℕ := [
   555591161766, 555421009805, 555250978381, 555081067466, 554911277030, 554741607045,
   554572057481, 554402628309]
 
+/-- Block 34 of the positive candidate integers for this radius interval. -/
 def positiveBlock034 : List ℕ := [
   554233319501, 554064131027, 553895062857, 553726114962, 553557287313, 553388579880,
   553219992633, 553051525543]
 
+/-- Block 35 of the positive candidate integers for this radius interval. -/
 def positiveBlock035 : List ℕ := [
   552883178580, 552714951713, 552546844913, 552378858150, 552210991394, 552043244614,
   551875617780, 551708110861]
 
+/-- Block 36 of the positive candidate integers for this radius interval. -/
 def positiveBlock036 : List ℕ := [
   551540723828, 551373456649, 551206309294, 551039281732, 550872373932, 550705585864,
   550538917496, 550372368797]
 
+/-- Block 37 of the positive candidate integers for this radius interval. -/
 def positiveBlock037 : List ℕ := [
   550205939736, 550039630282, 549873440404, 549707370070, 549541419249, 549375587910,
   549209876020, 549044283548]
 
+/-- Block 38 of the positive candidate integers for this radius interval. -/
 def positiveBlock038 : List ℕ := [
   548878810462, 548713456731, 548548222322, 548383107204, 548218111344, 548053234710,
   547888477270, 547723838992]
 
+/-- Block 39 of the positive candidate integers for this radius interval. -/
 def positiveBlock039 : List ℕ := [
   547559319843, 547394919791, 547230638803, 547066476847, 546902433890, 546738509899,
   546574704842, 546411018685]
 
+/-- Block 40 of the positive candidate integers for this radius interval. -/
 def positiveBlock040 : List ℕ := [
   546247451395, 546084002940, 545920673286, 545757462400, 545594370249, 545431396799,
   545268542017, 545105805869]
 
+/-- Block 41 of the positive candidate integers for this radius interval. -/
 def positiveBlock041 : List ℕ := [
   544943188322, 544780689342, 544618308896, 544456046949, 544293903468, 544131878419,
   543969971768, 543808183480]
 
+/-- Block 42 of the positive candidate integers for this radius interval. -/
 def positiveBlock042 : List ℕ := [
   543646513522, 543484961859, 543323528457, 543162213281, 543001016297, 542839937471,
   542678976768, 542518134153]
 
+/-- Block 43 of the positive candidate integers for this radius interval. -/
 def positiveBlock043 : List ℕ := [
   542357409591, 542196803048, 542036314489, 541875943879, 541715691182, 541555556364,
   541395539390, 541235640224]
 
+/-- Block 44 of the positive candidate integers for this radius interval. -/
 def positiveBlock044 : List ℕ := [
   541075858831, 540916195176, 540756649223, 540597220936, 540437910280, 540278717220,
   540119641720, 539960683744]
 
+/-- Block 45 of the positive candidate integers for this radius interval. -/
 def positiveBlock045 : List ℕ := [
   539801843256, 539643120220, 539484514600, 539326026360, 539167655464, 539009401876,
   538851265559, 538693246478]
 
+/-- Block 46 of the positive candidate integers for this radius interval. -/
 def positiveBlock046 : List ℕ := [
   538535344595, 538377559875, 538219892281, 538062341776, 537904908323, 537747591886,
   537590392428, 537433309913]
 
+/-- Block 47 of the positive candidate integers for this radius interval. -/
 def positiveBlock047 : List ℕ := [
   537276344303, 537119495561, 536962763651, 536806148535, 536649650176, 536493268537,
   536337003580, 536180855268]
 
+/-- Block 48 of the positive candidate integers for this radius interval. -/
 def positiveBlock048 : List ℕ := [
   536024823564, 535868908430, 535713109828, 535557427721, 535401862072, 535246412842,
   535091079994, 534935863490]
 
+/-- Block 49 of the positive candidate integers for this radius interval. -/
 def positiveBlock049 : List ℕ := [
   534780763292, 534625779362, 534470911662, 534316160153, 534161524798, 534007005558,
   533852602395, 533698315271]
 
+/-- Block 50 of the positive candidate integers for this radius interval. -/
 def positiveBlock050 : List ℕ := [
   533544144147, 533390088985, 533236149746, 533082326392, 532928618883, 532775027182,
   532621551249, 532468191046]
 
+/-- Block 51 of the positive candidate integers for this radius interval. -/
 def positiveBlock051 : List ℕ := [
   532314946533, 532161817672, 532008804423, 531855906748, 531703124607, 531550457961,
   531397906771, 531245470998]
 
+/-- Block 52 of the positive candidate integers for this radius interval. -/
 def positiveBlock052 : List ℕ := [
   531093150602, 530940945544, 530788855784, 530636881283, 530485022001, 530333277899,
   530181648936, 530030135073]
 
+/-- Block 53 of the positive candidate integers for this radius interval. -/
 def positiveBlock053 : List ℕ := [
   529878736270, 529727452487, 529576283685, 529425229823, 529274290861, 529123466759,
   528972757477, 528822162975]
 
+/-- Block 54 of the positive candidate integers for this radius interval. -/
 def positiveBlock054 : List ℕ := [
   528671683212, 528521318148, 528371067743, 528220931956, 528070910746, 527921004074,
   527771211898, 527621534178]
 
+/-- Block 55 of the positive candidate integers for this radius interval. -/
 def positiveBlock055 : List ℕ := [
   527471970873, 527322521942, 527173187345, 527023967040, 526874860987, 526725869144,
   526576991471, 526428227926]
 
+/-- Block 56 of the positive candidate integers for this radius interval. -/
 def positiveBlock056 : List ℕ := [
   526279578469, 526131043058, 525982621652, 525834314209, 525686120688, 525538041048,
   525390075247, 525242223244]
 
+/-- Block 57 of the positive candidate integers for this radius interval. -/
 def positiveBlock057 : List ℕ := [
   525094484997, 524946860465, 524799349606, 524651952378, 524504668739, 524357498648,
   524210442063, 524063498942]
 
+/-- Block 58 of the positive candidate integers for this radius interval. -/
 def positiveBlock058 : List ℕ := [
   523916669242, 523769952922, 523623349940, 523476860253, 523330483820, 523184220598,
   523038070545, 522892033618]
 
+/-- Block 59 of the positive candidate integers for this radius interval. -/
 def positiveBlock059 : List ℕ := [
   522746109775, 522600298974, 522454601173, 522309016328, 522163544398, 522018185339,
   521872939109, 521727805665]
 
+/-- Block 60 of the positive candidate integers for this radius interval. -/
 def positiveBlock060 : List ℕ := [
   521582784965, 521437876965, 521293081623, 521148398896, 521003828741, 520859371115,
   520715025975, 520570793278]
 
+/-- Block 61 of the positive candidate integers for this radius interval. -/
 def positiveBlock061 : List ℕ := [
   520426672980, 520282665039, 520138769411, 519994986053, 519851314922, 519707755974,
   519564309166, 519420974454]
 
+/-- Block 62 of the positive candidate integers for this radius interval. -/
 def positiveBlock062 : List ℕ := [
   519277751795, 519134641146, 518991642462, 518848755701, 518705980818, 518563317770,
   518420766513, 518278327003]
 
+/-- Block 63 of the positive candidate integers for this radius interval. -/
 def positiveBlock063 : List ℕ := [
   518135999196, 517993783049, 517851678517, 517709685557, 517567804124, 517426034175,
   517284375665, 517142828550]
 
+/-- Block 64 of the positive candidate integers for this radius interval. -/
 def positiveBlock064 : List ℕ := [
   517001392786, 516860068329, 516718855134, 516577753157, 516436762354, 516295882680,
   516155114091, 516014456542]
 
+/-- Block 65 of the positive candidate integers for this radius interval. -/
 def positiveBlock065 : List ℕ := [
   515873909989, 515733474387, 515593149692, 515452935859, 515312832843, 515172840599,
   515032959083, 514893188250]
 
+/-- Block 66 of the positive candidate integers for this radius interval. -/
 def positiveBlock066 : List ℕ := [
   514753528055, 514613978453, 514474539399, 514335210848, 514195992756, 514056885077,
   513917887766, 513779000777]
 
+/-- Block 67 of the positive candidate integers for this radius interval. -/
 def positiveBlock067 : List ℕ := [
   513640224066, 513501557588, 513363001297, 513224555148, 513086219095, 512947993093,
   512809877097, 512671871062]
 
+/-- Block 68 of the positive candidate integers for this radius interval. -/
 def positiveBlock068 : List ℕ := [
   512533974941, 512396188690, 512258512262, 512120945613, 511983488696, 511846141466,
   511708903877, 511571775883]
 
+/-- Block 69 of the positive candidate integers for this radius interval. -/
 def positiveBlock069 : List ℕ := [
   511434757439, 511297848499, 511161049017, 511024358947, 510887778243, 510751306859,
   510614944749, 510478691867]
 
+/-- Block 70 of the positive candidate integers for this radius interval. -/
 def positiveBlock070 : List ℕ := [
   510342548167, 510206513603, 510070588129, 509934771698, 509799064265, 509663465783,
   509527976206, 509392595487]
 
+/-- Block 71 of the positive candidate integers for this radius interval. -/
 def positiveBlock071 : List ℕ := [
   509257323580, 509122160439, 508987106017, 508852160268, 508717323146, 508582594603,
   508447974594, 508313463071]
 
+/-- Block 72 of the positive candidate integers for this radius interval. -/
 def positiveBlock072 : List ℕ := [
   508179059989, 508044765300, 507910578958, 507776500916, 507642531127, 507508669545,
   507374916122, 507241270812]
 
+/-- Block 73 of the positive candidate integers for this radius interval. -/
 def positiveBlock073 : List ℕ := [
   507107733568, 506974304343, 506840983090, 506707769762, 506574664312, 506441666694,
   506308776859, 506175994761]
 
+/-- Block 74 of the positive candidate integers for this radius interval. -/
 def positiveBlock074 : List ℕ := [
   506043320353, 505910753588, 505778294418, 505645942796, 505513698675, 505381562008,
   505249532747, 505117610845]
 
+/-- Block 75 of the positive candidate integers for this radius interval. -/
 def positiveBlock075 : List ℕ := [
   504985796254, 504854088928, 504722488818, 504590995878, 504459610059, 504328331314,
   504197159596, 504066094857]
 
+/-- Block 76 of the positive candidate integers for this radius interval. -/
 def positiveBlock076 : List ℕ := [
   503935137050, 503804286126, 503673542039, 503542904740, 503412374182, 503281950317,
   503151633097, 503021422474]
 
+/-- Block 77 of the positive candidate integers for this radius interval. -/
 def positiveBlock077 : List ℕ := [
   502891318401, 502761320829, 502631429711, 502501644999, 502371966645, 502242394601,
   502112928819, 501983569251]
 
+/-- Block 78 of the positive candidate integers for this radius interval. -/
 def positiveBlock078 : List ℕ := [
   501854315849, 501725168564, 501596127349, 501467192155, 501338362935, 501209639640,
   501081022222, 500952510632]
 
+/-- Block 79 of the positive candidate integers for this radius interval. -/
 def positiveBlock079 : List ℕ := [
   500824104823, 500695804746, 500567610353, 500439521595, 500311538424, 500183660792,
   500055888650, 499928221950]
 
+/-- Block 80 of the positive candidate integers for this radius interval. -/
 def positiveBlock080 : List ℕ := [
   499800660644, 499673204682, 499545854017, 499418608600, 499291468382, 499164433315,
   499037503350, 498910678438]
 
+/-- Block 81 of the positive candidate integers for this radius interval. -/
 def positiveBlock081 : List ℕ := [
   498783958531, 498657343580, 498530833536, 498404428351, 498278127976, 498151932362,
   498025841460, 497899855222]
 
+/-- Block 82 of the positive candidate integers for this radius interval. -/
 def positiveBlock082 : List ℕ := [
   497773973598, 497648196540, 497522523999, 497396955926, 497271492272, 497146132988,
   497020878025, 496895727334]
 
+/-- Block 83 of the positive candidate integers for this radius interval. -/
 def positiveBlock083 : List ℕ := [
   496770680866, 496645738572, 496520900403, 496396166310, 496271536244, 496147010156,
   496022587996, 495898269716]
 
+/-- Block 84 of the positive candidate integers for this radius interval. -/
 def positiveBlock084 : List ℕ := [
   495774055266, 495649944597, 495525937659, 495402034404, 495278234782, 495154538744,
   495030946240, 494907457222]
 
+/-- Block 85 of the positive candidate integers for this radius interval. -/
 def positiveBlock085 : List ℕ := [
   494784071639, 494660789443, 494537610584, 494414535013, 494291562680, 494168693536,
   494045927531, 493923264616]
 
+/-- Block 86 of the positive candidate integers for this radius interval. -/
 def positiveBlock086 : List ℕ := [
   493800704742, 493678247858, 493555893916, 493433642865, 493311494657, 493189449241,
   493067506568, 492945666588]
 
+/-- Block 87 of the positive candidate integers for this radius interval. -/
 def positiveBlock087 : List ℕ := [
   492823929252, 492702294510, 492580762312, 492459332609, 492338005351, 492216780488,
   492095657970, 491974637748]
 
+/-- Block 88 of the positive candidate integers for this radius interval. -/
 def positiveBlock088 : List ℕ := [
   491853719772, 491732903992, 491612190358, 491491578820, 491371069329, 491250661834,
   491130356286, 491010152635]
 
+/-- Block 89 of the positive candidate integers for this radius interval. -/
 def positiveBlock089 : List ℕ := [
   490890050831, 490770050824, 490650152564, 490530356001, 490410661085, 490291067766,
   490171575994, 490052185719]
 
+/-- Block 90 of the positive candidate integers for this radius interval. -/
 def positiveBlock090 : List ℕ := [
   489932896891, 489813709460, 489694623376, 489575638588, 489456755047, 489337972702,
   489219291504, 489100711402]
 
+/-- Block 91 of the positive candidate integers for this radius interval. -/
 def positiveBlock091 : List ℕ := [
   488982232346, 488863854286, 488745577172, 488627400953, 488509325579, 488391351000,
   488273477166, 488155704027]
 
+/-- Block 92 of the positive candidate integers for this radius interval. -/
 def positiveBlock092 : List ℕ := [
   488038031532, 487920459631, 487802988274, 487685617410, 487568346989, 487451176961,
   487334107275, 487217137881]
 
+/-- Block 93 of the positive candidate integers for this radius interval. -/
 def positiveBlock093 : List ℕ := [
   487100268729, 486983499768, 486866830948, 486750262218, 486633793528, 486517424827,
   486401156066, 486284987193]
 
+/-- Block 94 of the positive candidate integers for this radius interval. -/
 def positiveBlock094 : List ℕ := [
   486168918158, 486052948911, 485937079401, 485821309578, 485705639391, 485590068789]
 
+/-- Consecutive positive certificate blocks in group 0, in checker order. -/
 def positiveGroup00 : List ℕ :=
   positiveBlock000 ++
   positiveBlock001 ++ (
@@ -422,6 +519,7 @@ def positiveGroup00 : List ℕ :=
   positiveBlock014 ++ (
   positiveBlock015))))))))))))))
 
+/-- Consecutive positive certificate blocks in group 1, in checker order. -/
 def positiveGroup01 : List ℕ :=
   positiveBlock016 ++
   positiveBlock017 ++ (
@@ -440,6 +538,7 @@ def positiveGroup01 : List ℕ :=
   positiveBlock030 ++ (
   positiveBlock031))))))))))))))
 
+/-- Consecutive positive certificate blocks in group 2, in checker order. -/
 def positiveGroup02 : List ℕ :=
   positiveBlock032 ++
   positiveBlock033 ++ (
@@ -458,6 +557,7 @@ def positiveGroup02 : List ℕ :=
   positiveBlock046 ++ (
   positiveBlock047))))))))))))))
 
+/-- Consecutive positive certificate blocks in group 3, in checker order. -/
 def positiveGroup03 : List ℕ :=
   positiveBlock048 ++
   positiveBlock049 ++ (
@@ -476,6 +576,7 @@ def positiveGroup03 : List ℕ :=
   positiveBlock062 ++ (
   positiveBlock063))))))))))))))
 
+/-- Consecutive positive certificate blocks in group 4, in checker order. -/
 def positiveGroup04 : List ℕ :=
   positiveBlock064 ++
   positiveBlock065 ++ (
@@ -494,6 +595,7 @@ def positiveGroup04 : List ℕ :=
   positiveBlock078 ++ (
   positiveBlock079))))))))))))))
 
+/-- Consecutive positive certificate blocks in group 5, in checker order. -/
 def positiveGroup05 : List ℕ :=
   positiveBlock080 ++
   positiveBlock081 ++ (
@@ -511,6 +613,7 @@ def positiveGroup05 : List ℕ :=
   positiveBlock093 ++ (
   positiveBlock094)))))))))))))
 
+/-- All retained positive candidate integers for this radius interval, in checker order. -/
 def positive : List ℕ :=
   positiveGroup00 ++
   positiveGroup01 ++ (
@@ -1218,905 +1321,1131 @@ private theorem positive_verified :
   BlockVerified.append positiveGroup04_verified <|
   positiveGroup05_verified
 
+/-- Block 0 of the negative candidate integers for this radius interval. -/
 def negativeBlock000 : List ℕ := [
   395000028490, 395000113954, 395000256394, 395000455810, 395000712202, 395001025571,
   395001395915, 395001823236]
 
+/-- Block 1 of the negative candidate integers for this radius interval. -/
 def negativeBlock001 : List ℕ := [
   395002307532, 395002848805, 395003447054, 395004102278, 395004814479, 395005583655,
   395006409808, 395007292937]
 
+/-- Block 2 of the negative candidate integers for this radius interval. -/
 def negativeBlock002 : List ℕ := [
   395008233041, 395009230121, 395010284178, 395011395210, 395012563218, 395013788201,
   395015070161, 395016409096]
 
+/-- Block 3 of the negative candidate integers for this radius interval. -/
 def negativeBlock003 : List ℕ := [
   395017805007, 395019257894, 395020767756, 395022334595, 395023958408, 395025639198,
   395027376962, 395029171703]
 
+/-- Block 4 of the negative candidate integers for this radius interval. -/
 def negativeBlock004 : List ℕ := [
   395031023419, 395032932110, 395034897777, 395036920419, 395039000036, 395041136629,
   395043330196, 395045580739]
 
+/-- Block 5 of the negative candidate integers for this radius interval. -/
 def negativeBlock005 : List ℕ := [
   395047888258, 395050252751, 395052674219, 395055152662, 395057688080, 395060280474,
   395062929841, 395065636184]
 
+/-- Block 6 of the negative candidate integers for this radius interval. -/
 def negativeBlock006 : List ℕ := [
   395068399502, 395071219794, 395074097060, 395077031301, 395080022517, 395083070707,
   395086175872, 395089338010]
 
+/-- Block 7 of the negative candidate integers for this radius interval. -/
 def negativeBlock007 : List ℕ := [
   395092557123, 395095833210, 395099166271, 395102556307, 395106003316, 395109507299,
   395113068256, 395116686186]
 
+/-- Block 8 of the negative candidate integers for this radius interval. -/
 def negativeBlock008 : List ℕ := [
   395120361090, 395124092968, 395127881819, 395131727644, 395135630442, 395139590213,
   395143606958, 395147680675]
 
+/-- Block 9 of the negative candidate integers for this radius interval. -/
 def negativeBlock009 : List ℕ := [
   395151811366, 395155999029, 395160243665, 395164545274, 395168903856, 395173319410,
   395177791937, 395182321436]
 
+/-- Block 10 of the negative candidate integers for this radius interval. -/
 def negativeBlock010 : List ℕ := [
   395186907907, 395191551351, 395196251766, 395201009154, 395205823513, 395210694844,
   395215623147, 395220608422]
 
+/-- Block 11 of the negative candidate integers for this radius interval. -/
 def negativeBlock011 : List ℕ := [
   395225650668, 395230749885, 395235906073, 395241119233, 395246389364, 395251716465,
   395257100538, 395262541581]
 
+/-- Block 12 of the negative candidate integers for this radius interval. -/
 def negativeBlock012 : List ℕ := [
   395268039594, 395273594579, 395279206533, 395284875458, 395290601353, 395296384217,
   395302224052, 395308120856]
 
+/-- Block 13 of the negative candidate integers for this radius interval. -/
 def negativeBlock013 : List ℕ := [
   395314074631, 395320085374, 395326153087, 395332277769, 395338459420, 395344698040,
   395350993629, 395357346187]
 
+/-- Block 14 of the negative candidate integers for this radius interval. -/
 def negativeBlock014 : List ℕ := [
   395363755713, 395370222208, 395376745671, 395383326102, 395389963501, 395396657868,
   395403409203, 395410217505]
 
+/-- Block 15 of the negative candidate integers for this radius interval. -/
 def negativeBlock015 : List ℕ := [
   395417082775, 395424005012, 395430984216, 395438020387, 395445113525, 395452263630,
   395459470701, 395466734738]
 
+/-- Block 16 of the negative candidate integers for this radius interval. -/
 def negativeBlock016 : List ℕ := [
   395474055742, 395481433712, 395488868648, 395496360549, 395503909416, 395511515249,
   395519178047, 395526897809]
 
+/-- Block 17 of the negative candidate integers for this radius interval. -/
 def negativeBlock017 : List ℕ := [
   395534674537, 395542508230, 395550398887, 395558346508, 395566351094, 395574412644,
   395582531157, 395590706635]
 
+/-- Block 18 of the negative candidate integers for this radius interval. -/
 def negativeBlock018 : List ℕ := [
   395598939076, 395607228480, 395615574847, 395623978178, 395632438471, 395640955727,
   395649529945, 395658161126]
 
+/-- Block 19 of the negative candidate integers for this radius interval. -/
 def negativeBlock019 : List ℕ := [
   395666849268, 395675594373, 395684396439, 395693255467, 395702171456, 395711144406,
   395720174317, 395729261189]
 
+/-- Block 20 of the negative candidate integers for this radius interval. -/
 def negativeBlock020 : List ℕ := [
   395738405021, 395747605813, 395756863566, 395766178278, 395775549951, 395784978582,
   395794464173, 395804006723]
 
+/-- Block 21 of the negative candidate integers for this radius interval. -/
 def negativeBlock021 : List ℕ := [
   395813606232, 395823262700, 395832976126, 395842746510, 395852573852, 395862458152,
   395872399410, 395882397624]
 
+/-- Block 22 of the negative candidate integers for this radius interval. -/
 def negativeBlock022 : List ℕ := [
   395892452796, 395902564925, 395912734011, 395922960053, 395933243051, 395943583005,
   395953979915, 395964433781]
 
+/-- Block 23 of the negative candidate integers for this radius interval. -/
 def negativeBlock023 : List ℕ := [
   395974944601, 395985512377, 395996137108, 396006818793, 396017557433, 396028353026,
   396039205574, 396050115075]
 
+/-- Block 24 of the negative candidate integers for this radius interval. -/
 def negativeBlock024 : List ℕ := [
   396061081529, 396072104937, 396083185297, 396094322610, 396105516876, 396116768093,
   396128076263, 396139441384]
 
+/-- Block 25 of the negative candidate integers for this radius interval. -/
 def negativeBlock025 : List ℕ := [
   396150863456, 396162342479, 396173878454, 396185471378, 396197121254, 396208828079,
   396220591854, 396232412578]
 
+/-- Block 26 of the negative candidate integers for this radius interval. -/
 def negativeBlock026 : List ℕ := [
   396244290251, 396256224874, 396268216445, 396280264965, 396292370433, 396304532848,
   396316752212, 396329028522]
 
+/-- Block 27 of the negative candidate integers for this radius interval. -/
 def negativeBlock027 : List ℕ := [
   396341361779, 396353751984, 396366199134, 396378703231, 396391264274, 396403882262,
   396416557196, 396429289074]
 
+/-- Block 28 of the negative candidate integers for this radius interval. -/
 def negativeBlock028 : List ℕ := [
   396442077897, 396454923665, 396467826377, 396480786032, 396493802631, 396506876173,
   396520006658, 396533194086]
 
+/-- Block 29 of the negative candidate integers for this radius interval. -/
 def negativeBlock029 : List ℕ := [
   396546438456, 396559739768, 396573098021, 396586513216, 396599985352, 396613514429,
   396627100446, 396640743403]
 
+/-- Block 30 of the negative candidate integers for this radius interval. -/
 def negativeBlock030 : List ℕ := [
   396654443299, 396668200136, 396682013911, 396695884625, 396709812278, 396723796868,
   396737838397, 396751936863]
 
+/-- Block 31 of the negative candidate integers for this radius interval. -/
 def negativeBlock031 : List ℕ := [
   396766092266, 396780304606, 396794573882, 396808900094, 396823283242, 396837723326,
   396852220344, 396866774298]
 
+/-- Block 32 of the negative candidate integers for this radius interval. -/
 def negativeBlock032 : List ℕ := [
   396881385186, 396896053007, 396910777763, 396925559451, 396940398073, 396955293628,
   396970246114, 396985255533]
 
+/-- Block 33 of the negative candidate integers for this radius interval. -/
 def negativeBlock033 : List ℕ := [
   397000321883, 397015445164, 397030625376, 397045862518, 397061156591, 397076507593,
   397091915524, 397107380385]
 
+/-- Block 34 of the negative candidate integers for this radius interval. -/
 def negativeBlock034 : List ℕ := [
   397122902174, 397138480891, 397154116536, 397169809108, 397185558608, 397201365034,
   397217228386, 397233148664]
 
+/-- Block 35 of the negative candidate integers for this radius interval. -/
 def negativeBlock035 : List ℕ := [
   397249125868, 397265159997, 397281251051, 397297399028, 397313603930, 397329865755,
   397346184504, 397362560175]
 
+/-- Block 36 of the negative candidate integers for this radius interval. -/
 def negativeBlock036 : List ℕ := [
   397378992768, 397395482284, 397412028720, 397428632078, 397445292357, 397462009555,
   397478783674, 397495614712]
 
+/-- Block 37 of the negative candidate integers for this radius interval. -/
 def negativeBlock037 : List ℕ := [
   397512502668, 397529447544, 397546449338, 397563508049, 397580623677, 397597796223,
   397615025685, 397632312062]
 
+/-- Block 38 of the negative candidate integers for this radius interval. -/
 def negativeBlock038 : List ℕ := [
   397649655356, 397667055564, 397684512687, 397702026725, 397719597676, 397737225540,
   397754910317, 397772652007]
 
+/-- Block 39 of the negative candidate integers for this radius interval. -/
 def negativeBlock039 : List ℕ := [
   397790450609, 397808306122, 397826218546, 397844187881, 397862214126, 397880297281,
   397898437345, 397916634318]
 
+/-- Block 40 of the negative candidate integers for this radius interval. -/
 def negativeBlock040 : List ℕ := [
   397934888199, 397953198988, 397971566684, 397989991287, 398008472797, 398027011212,
   398045606533, 398064258758]
 
+/-- Block 41 of the negative candidate integers for this radius interval. -/
 def negativeBlock041 : List ℕ := [
   398082967889, 398101733923, 398120556861, 398139436701, 398158373445, 398177367090,
   398196417637, 398215525084]
 
+/-- Block 42 of the negative candidate integers for this radius interval. -/
 def negativeBlock042 : List ℕ := [
   398234689433, 398253910681, 398273188829, 398292523876, 398311915821, 398331364664,
   398350870405, 398370433043]
 
+/-- Block 43 of the negative candidate integers for this radius interval. -/
 def negativeBlock043 : List ℕ := [
   398390052577, 398409729007, 398429462332, 398449252552, 398469099667, 398489003675,
   398508964577, 398528982371]
 
+/-- Block 44 of the negative candidate integers for this radius interval. -/
 def negativeBlock044 : List ℕ := [
   398549057058, 398569188636, 398589377105, 398609622465, 398629924715, 398650283855,
   398670699883, 398691172800]
 
+/-- Block 45 of the negative candidate integers for this radius interval. -/
 def negativeBlock045 : List ℕ := [
   398711702605, 398732289296, 398752932875, 398773633340, 398794390690, 398815204925,
   398836076045, 398857004049]
 
+/-- Block 46 of the negative candidate integers for this radius interval. -/
 def negativeBlock046 : List ℕ := [
   398877988936, 398899030706, 398920129358, 398941284891, 398962497305, 398983766600,
   399005092775, 399026475829]
 
+/-- Block 47 of the negative candidate integers for this radius interval. -/
 def negativeBlock047 : List ℕ := [
   399047915762, 399069412572, 399090966261, 399112576826, 399134244267, 399155968584,
   399177749776, 399199587842]
 
+/-- Block 48 of the negative candidate integers for this radius interval. -/
 def negativeBlock048 : List ℕ := [
   399221482783, 399243434596, 399265443282, 399287508841, 399309631270, 399331810570,
   399354046741, 399376339781]
 
+/-- Block 49 of the negative candidate integers for this radius interval. -/
 def negativeBlock049 : List ℕ := [
   399398689690, 399421096467, 399443560111, 399466080623, 399488658001, 399511292244,
   399533983353, 399556731326]
 
+/-- Block 50 of the negative candidate integers for this radius interval. -/
 def negativeBlock050 : List ℕ := [
   399579536163, 399602397863, 399625316425, 399648291849, 399671324135, 399694413280,
   399717559286, 399740762151]
 
+/-- Block 51 of the negative candidate integers for this radius interval. -/
 def negativeBlock051 : List ℕ := [
   399764021874, 399787338455, 399810711893, 399834142187, 399857629338, 399881173343,
   399904774203, 399928431916]
 
+/-- Block 52 of the negative candidate integers for this radius interval. -/
 def negativeBlock052 : List ℕ := [
   399952146483, 399975917901, 399999746172, 400023631293, 400047573265, 400071572086,
   400095627756, 400119740274]
 
+/-- Block 53 of the negative candidate integers for this radius interval. -/
 def negativeBlock053 : List ℕ := [
   400143909639, 400168135851, 400192418910, 400216758813, 400241155561, 400265609153,
   400290119587, 400314686864]
 
+/-- Block 54 of the negative candidate integers for this radius interval. -/
 def negativeBlock054 : List ℕ := [
   400339310983, 400363991943, 400388729743, 400413524382, 400438375860, 400463284175,
   400488249328, 400513271317]
 
+/-- Block 55 of the negative candidate integers for this radius interval. -/
 def negativeBlock055 : List ℕ := [
   400538350142, 400563485802, 400588678296, 400613927624, 400639233784, 400664596775,
   400690016598, 400715493251]
 
+/-- Block 56 of the negative candidate integers for this radius interval. -/
 def negativeBlock056 : List ℕ := [
   400741026734, 400766617046, 400792264185, 400817968151, 400843728944, 400869546563,
   400895421006, 400921352273]
 
+/-- Block 57 of the negative candidate integers for this radius interval. -/
 def negativeBlock057 : List ℕ := [
   400947340364, 400973385277, 400999487011, 401025645567, 401051860942, 401078133136,
   401104462149, 401130847979]
 
+/-- Block 58 of the negative candidate integers for this radius interval. -/
 def negativeBlock058 : List ℕ := [
   401157290626, 401183790089, 401210346367, 401236959458, 401263629364, 401290356082,
   401317139611, 401343979952]
 
+/-- Block 59 of the negative candidate integers for this radius interval. -/
 def negativeBlock059 : List ℕ := [
   401370877102, 401397831062, 401424841830, 401451909405, 401479033787, 401506214974,
   401533452967, 401560747763]
 
+/-- Block 60 of the negative candidate integers for this radius interval. -/
 def negativeBlock060 : List ℕ := [
   401588099362, 401615507764, 401642972967, 401670494971, 401698073774, 401725709376,
   401753401775, 401781150972]
 
+/-- Block 61 of the negative candidate integers for this radius interval. -/
 def negativeBlock061 : List ℕ := [
   401808956964, 401836819752, 401864739334, 401892715709, 401920748877, 401948838836,
   401976985586, 402005189125]
 
+/-- Block 62 of the negative candidate integers for this radius interval. -/
 def negativeBlock062 : List ℕ := [
   402033449453, 402061766569, 402090140472, 402118571160, 402147058634, 402175602892,
   402204203933, 402232861756]
 
+/-- Block 63 of the negative candidate integers for this radius interval. -/
 def negativeBlock063 : List ℕ := [
   402261576360, 402290347745, 402319175909, 402348060851, 402377002571, 402406001067,
   402435056339, 402464168385]
 
+/-- Block 64 of the negative candidate integers for this radius interval. -/
 def negativeBlock064 : List ℕ := [
   402493337205, 402522562797, 402551845161, 402581184296, 402610580200, 402640032872,
   402669542313, 402699108520]
 
+/-- Block 65 of the negative candidate integers for this radius interval. -/
 def negativeBlock065 : List ℕ := [
   402728731492, 402758411229, 402788147730, 402817940994, 402847791019, 402877697804,
   402907661350, 402937681653]
 
+/-- Block 66 of the negative candidate integers for this radius interval. -/
 def negativeBlock066 : List ℕ := [
   402967758714, 402997892532, 403028083105, 403058330432, 403088634513, 403118995346,
   403149412931, 403179887265]
 
+/-- Block 67 of the negative candidate integers for this radius interval. -/
 def negativeBlock067 : List ℕ := [
   403210418349, 403241006181, 403271650759, 403302352084, 403333110154, 403363924967,
   403394796523, 403425724821]
 
+/-- Block 68 of the negative candidate integers for this radius interval. -/
 def negativeBlock068 : List ℕ := [
   403456709859, 403487751637, 403518850153, 403550005406, 403581217396, 403612486121,
   403643811580, 403675193771]
 
+/-- Block 69 of the negative candidate integers for this radius interval. -/
 def negativeBlock069 : List ℕ := [
   403706632694, 403738128348, 403769680732, 403801289844, 403832955683, 403864678248,
   403896457538, 403928293552]
 
+/-- Block 70 of the negative candidate integers for this radius interval. -/
 def negativeBlock070 : List ℕ := [
   403960186289, 403992135747, 404024141926, 404056204824, 404088324440, 404120500773,
   404152733821, 404185023585]
 
+/-- Block 71 of the negative candidate integers for this radius interval. -/
 def negativeBlock071 : List ℕ := [
   404217370062, 404249773250, 404282233151, 404314749760, 404347323079, 404379953105,
   404412639837, 404445383275]
 
+/-- Block 72 of the negative candidate integers for this radius interval. -/
 def negativeBlock072 : List ℕ := [
   404478183416, 404511040260, 404543953806, 404576924052, 404609950996, 404643034639,
   404676174978, 404709372013]
 
+/-- Block 73 of the negative candidate integers for this radius interval. -/
 def negativeBlock073 : List ℕ := [
   404742625741, 404775936163, 404809303276, 404842727080, 404876207572, 404909744753,
   404943338620, 404976989172]
 
+/-- Block 74 of the negative candidate integers for this radius interval. -/
 def negativeBlock074 : List ℕ := [
   405010696409, 405044460328, 405078280929, 405112158210, 405146092170, 405180082808,
   405214130122, 405248234112]
 
+/-- Block 75 of the negative candidate integers for this radius interval. -/
 def negativeBlock075 : List ℕ := [
   405282394775, 405316612110, 405350886117, 405385216794, 405419604139, 405454048151,
   405488548829, 405523106172]
 
+/-- Block 76 of the negative candidate integers for this radius interval. -/
 def negativeBlock076 : List ℕ := [
   405557720178, 405592390846, 405627118175, 405661902162, 405696742808, 405731640110,
   405766594067, 405801604678]
 
+/-- Block 77 of the negative candidate integers for this radius interval. -/
 def negativeBlock077 : List ℕ := [
   405836671942, 405871795856, 405906976421, 405942213633, 405977507492, 406012857997,
   406048265146, 406083728938]
 
+/-- Block 78 of the negative candidate integers for this radius interval. -/
 def negativeBlock078 : List ℕ := [
   406119249371, 406154826444, 406190460156, 406226150504, 406261897488, 406297701107,
   406333561358, 406369478241]
 
+/-- Block 79 of the negative candidate integers for this radius interval. -/
 def negativeBlock079 : List ℕ := [
   406405451754, 406441481895, 406477568663, 406513712057, 406549912075, 406586168716,
   406622481978, 406658851860]
 
+/-- Block 80 of the negative candidate integers for this radius interval. -/
 def negativeBlock080 : List ℕ := [
   406695278360, 406731761477, 406768301209, 406804897555, 406841550513, 406878260083,
   406915026261, 406951849048]
 
+/-- Block 81 of the negative candidate integers for this radius interval. -/
 def negativeBlock081 : List ℕ := [
   406988728441, 407025664439, 407062657040, 407099706243, 407136812046, 407173974448,
   407211193447, 407248469042]
 
+/-- Block 82 of the negative candidate integers for this radius interval. -/
 def negativeBlock082 : List ℕ := [
   407285801231, 407323190013, 407360635385, 407398137347, 407435695897, 407473311034,
   407510982755, 407548711059]
 
+/-- Block 83 of the negative candidate integers for this radius interval. -/
 def negativeBlock083 : List ℕ := [
   407586495945, 407624337411, 407662235455, 407700190076, 407738201272, 407776269042,
   407814393384, 407852574297]
 
+/-- Block 84 of the negative candidate integers for this radius interval. -/
 def negativeBlock084 : List ℕ := [
   407890811778, 407929105826, 407967456440, 408005863617, 408044327357, 408082847658,
   408121424517, 408160057934]
 
+/-- Block 85 of the negative candidate integers for this radius interval. -/
 def negativeBlock085 : List ℕ := [
   408198747906, 408237494432, 408276297511, 408315157140, 408354073318, 408393046043,
   408432075314, 408471161129]
 
+/-- Block 86 of the negative candidate integers for this radius interval. -/
 def negativeBlock086 : List ℕ := [
   408510303486, 408549502383, 408588757820, 408628069793, 408667438301, 408706863343,
   408746344917, 408785883022]
 
+/-- Block 87 of the negative candidate integers for this radius interval. -/
 def negativeBlock087 : List ℕ := [
   408825477654, 408865128813, 408904836497, 408944600705, 408984421433, 409024298681,
   409064232448, 409104222730]
 
+/-- Block 88 of the negative candidate integers for this radius interval. -/
 def negativeBlock088 : List ℕ := [
   409144269526, 409184372835, 409224532655, 409264748983, 409305021819, 409345351160,
   409385737005, 409426179351]
 
+/-- Block 89 of the negative candidate integers for this radius interval. -/
 def negativeBlock089 : List ℕ := [
   409466678197, 409507233541, 409547845382, 409588513717, 409629238544, 409670019862,
   409710857669, 409751751962]
 
+/-- Block 90 of the negative candidate integers for this radius interval. -/
 def negativeBlock090 : List ℕ := [
   409792702741, 409833710003, 409874773747, 409915893970, 409957070671, 409998303847,
   410039593497, 410080939619]
 
+/-- Block 91 of the negative candidate integers for this radius interval. -/
 def negativeBlock091 : List ℕ := [
   410122342211, 410163801271, 410205316797, 410246888788, 410288517241, 410330202154,
   410371943526, 410413741354]
 
+/-- Block 92 of the negative candidate integers for this radius interval. -/
 def negativeBlock092 : List ℕ := [
   410455595636, 410497506372, 410539473558, 410581497192, 410623577274, 410665713800,
   410707906769, 410750156178]
 
+/-- Block 93 of the negative candidate integers for this radius interval. -/
 def negativeBlock093 : List ℕ := [
   410792462027, 410834824312, 410877243031, 410919718184, 410962249767, 411004837779,
   411047482218, 411090183081]
 
+/-- Block 94 of the negative candidate integers for this radius interval. -/
 def negativeBlock094 : List ℕ := [
   411132940367, 411175754073, 411218624198, 411261550740, 411304533695, 411347573063,
   411390668842, 411433821028]
 
+/-- Block 95 of the negative candidate integers for this radius interval. -/
 def negativeBlock095 : List ℕ := [
   411477029621, 411520294617, 411563616015, 411606993814, 411650428009, 411693918601,
   411737465586, 411781068962]
 
+/-- Block 96 of the negative candidate integers for this radius interval. -/
 def negativeBlock096 : List ℕ := [
   411824728727, 411868444880, 411912217417, 411956046337, 411999931637, 412043873317,
   412087871372, 412131925801]
 
+/-- Block 97 of the negative candidate integers for this radius interval. -/
 def negativeBlock097 : List ℕ := [
   412176036603, 412220203774, 412264427312, 412308707216, 412353043483, 412397436112,
   412441885098, 412486390442]
 
+/-- Block 98 of the negative candidate integers for this radius interval. -/
 def negativeBlock098 : List ℕ := [
   412530952139, 412575570189, 412620244588, 412664975335, 412709762427, 412754605863,
   412799505639, 412844461753]
 
+/-- Block 99 of the negative candidate integers for this radius interval. -/
 def negativeBlock099 : List ℕ := [
   412889474204, 412934542989, 412979668105, 413024849551, 413070087324, 413115381422,
   413160731842, 413206138582]
 
+/-- Block 100 of the negative candidate integers for this radius interval. -/
 def negativeBlock100 : List ℕ := [
   413251601640, 413297121014, 413342696701, 413388328698, 413434017004, 413479761616,
   413525562532, 413571419749]
 
+/-- Block 101 of the negative candidate integers for this radius interval. -/
 def negativeBlock101 : List ℕ := [
   413617333266, 413663303078, 413709329185, 413755411584, 413801550273, 413847745248,
   413893996508, 413940304050]
 
+/-- Block 102 of the negative candidate integers for this radius interval. -/
 def negativeBlock102 : List ℕ := [
   413986667872, 414033087971, 414079564345, 414126096992, 414172685909, 414219331093,
   414266032542, 414312790254]
 
+/-- Block 103 of the negative candidate integers for this radius interval. -/
 def negativeBlock103 : List ℕ := [
   414359604226, 414406474455, 414453400940, 414500383678, 414547422665, 414594517900,
   414641669381, 414688877104]
 
+/-- Block 104 of the negative candidate integers for this radius interval. -/
 def negativeBlock104 : List ℕ := [
   414736141067, 414783461267, 414830837703, 414878270371, 414925759269, 414973304394,
   415020905744, 415068563317]
 
+/-- Block 105 of the negative candidate integers for this radius interval. -/
 def negativeBlock105 : List ℕ := [
   415116277109, 415164047117, 415211873341, 415259755776, 415307694420, 415355689271,
   415403740326, 415451847582]
 
+/-- Block 106 of the negative candidate integers for this radius interval. -/
 def negativeBlock106 : List ℕ := [
   415500011037, 415548230688, 415596506532, 415644838567, 415693226791, 415741671199,
   415790171791, 415838728562]
 
+/-- Block 107 of the negative candidate integers for this radius interval. -/
 def negativeBlock107 : List ℕ := [
   415887341511, 415936010634, 415984735930, 416033517394, 416082355026, 416131248821,
   416180198777, 416229204891]
 
+/-- Block 108 of the negative candidate integers for this radius interval. -/
 def negativeBlock108 : List ℕ := [
   416278267161, 416327385584, 416376560157, 416425790877, 416475077742, 416524420748,
   416573819894, 416623275175]
 
+/-- Block 109 of the negative candidate integers for this radius interval. -/
 def negativeBlock109 : List ℕ := [
   416672786590, 416722354136, 416771977809, 416821657607, 416871393528, 416921185567,
   416971033723, 417020937993]
 
+/-- Block 110 of the negative candidate integers for this radius interval. -/
 def negativeBlock110 : List ℕ := [
   417070898373, 417120914861, 417170987453, 417221116148, 417271300942, 417321541833,
   417371838817, 417422191891]
 
+/-- Block 111 of the negative candidate integers for this radius interval. -/
 def negativeBlock111 : List ℕ := [
   417472601053, 417523066299, 417573587627, 417624165034, 417674798517, 417725488072,
   417776233697, 417827035390]
 
+/-- Block 112 of the negative candidate integers for this radius interval. -/
 def negativeBlock112 : List ℕ := [
   417877893146, 417928806963, 417979776838, 418030802768, 418081884750, 418133022781,
   418184216858, 418235466978]
 
+/-- Block 113 of the negative candidate integers for this radius interval. -/
 def negativeBlock113 : List ℕ := [
   418286773138, 418338135335, 418389553565, 418441027826, 418492558115, 418544144428,
   418595786763, 418647485116]
 
+/-- Block 114 of the negative candidate integers for this radius interval. -/
 def negativeBlock114 : List ℕ := [
   418699239484, 418751049865, 418802916255, 418854838650, 418906817049, 418958851447,
   419010941842, 419063088231]
 
+/-- Block 115 of the negative candidate integers for this radius interval. -/
 def negativeBlock115 : List ℕ := [
   419115290609, 419167548975, 419219863325, 419272233655, 419324659963, 419377142246,
   419429680499, 419482274721]
 
+/-- Block 116 of the negative candidate integers for this radius interval. -/
 def negativeBlock116 : List ℕ := [
   419534924907, 419587631055, 419640393161, 419693211222, 419746085235, 419799015196,
   419852001103, 419905042951]
 
+/-- Block 117 of the negative candidate integers for this radius interval. -/
 def negativeBlock117 : List ℕ := [
   419958140739, 420011294462, 420064504117, 420117769700, 420171091210, 420224468641,
   420277901991, 420331391257]
 
+/-- Block 118 of the negative candidate integers for this radius interval. -/
 def negativeBlock118 : List ℕ := [
   420384936435, 420438537522, 420492194514, 420545907409, 420599676202, 420653500891,
   420707381471, 420761317940]
 
+/-- Block 119 of the negative candidate integers for this radius interval. -/
 def negativeBlock119 : List ℕ := [
   420815310294, 420869358530, 420923462644, 420977622633, 421031838494, 421086110222,
   421140437815, 421194821269]
 
+/-- Block 120 of the negative candidate integers for this radius interval. -/
 def negativeBlock120 : List ℕ := [
   421249260581, 421303755746, 421358306763, 421412913626, 421467576333, 421522294880,
   421577069264, 421631899481]
 
+/-- Block 121 of the negative candidate integers for this radius interval. -/
 def negativeBlock121 : List ℕ := [
   421686785527, 421741727399, 421796725093, 421851778607, 421906887935, 421962053076,
   422017274024, 422072550777]
 
+/-- Block 122 of the negative candidate integers for this radius interval. -/
 def negativeBlock122 : List ℕ := [
   422127883330, 422183271681, 422238715826, 422294215761, 422349771482, 422405382985,
   422461050268, 422516773326]
 
+/-- Block 123 of the negative candidate integers for this radius interval. -/
 def negativeBlock123 : List ℕ := [
   422572552156, 422628386754, 422684277117, 422740223240, 422796225120, 422852282753,
   422908396136, 422964565264]
 
+/-- Block 124 of the negative candidate integers for this radius interval. -/
 def negativeBlock124 : List ℕ := [
   423020790134, 423077070743, 423133407087, 423189799161, 423246246962, 423302750486,
   423359309730, 423415924689]
 
+/-- Block 125 of the negative candidate integers for this radius interval. -/
 def negativeBlock125 : List ℕ := [
   423472595360, 423529321739, 423586103822, 423642941605, 423699835085, 423756784258,
   423813789119, 423870849665]
 
+/-- Block 126 of the negative candidate integers for this radius interval. -/
 def negativeBlock126 : List ℕ := [
   423927965892, 423985137796, 424042365374, 424099648620, 424156987532, 424214382106,
   424271832337, 424329338221]
 
+/-- Block 127 of the negative candidate integers for this radius interval. -/
 def negativeBlock127 : List ℕ := [
   424386899756, 424444516936, 424502189757, 424559918216, 424617702309, 424675542032,
   424733437380, 424791388351]
 
+/-- Block 128 of the negative candidate integers for this radius interval. -/
 def negativeBlock128 : List ℕ := [
   424849394938, 424907457140, 424965574951, 425023748368, 425081977386, 425140262001,
   425198602210, 425256998008]
 
+/-- Block 129 of the negative candidate integers for this radius interval. -/
 def negativeBlock129 : List ℕ := [
   425315449392, 425373956356, 425432518898, 425491137012, 425549810695, 425608539942,
   425667324750, 425726165114]
 
+/-- Block 130 of the negative candidate integers for this radius interval. -/
 def negativeBlock130 : List ℕ := [
   425785061030, 425844012494, 425903019502, 425962082050, 426021200132, 426080373746,
   426139602886, 426198887550]
 
+/-- Block 131 of the negative candidate integers for this radius interval. -/
 def negativeBlock131 : List ℕ := [
   426258227731, 426317623427, 426377074633, 426436581344, 426496143556, 426555761266,
   426615434468, 426675163159]
 
+/-- Block 132 of the negative candidate integers for this radius interval. -/
 def negativeBlock132 : List ℕ := [
   426734947334, 426794786988, 426854682118, 426914632719, 426974638787, 427034700317,
   427094817306, 427154989747]
 
+/-- Block 133 of the negative candidate integers for this radius interval. -/
 def negativeBlock133 : List ℕ := [
   427215217638, 427275500974, 427335839751, 427396233963, 427456683607, 427517188677,
   427577749171, 427638365083]
 
+/-- Block 134 of the negative candidate integers for this radius interval. -/
 def negativeBlock134 : List ℕ := [
   427699036408, 427759763143, 427820545282, 427881382822, 427942275757, 428003224084,
   428064227797, 428125286893]
 
+/-- Block 135 of the negative candidate integers for this radius interval. -/
 def negativeBlock135 : List ℕ := [
   428186401366, 428247571212, 428308796427, 428370077005, 428431412943, 428492804235,
   428554250878, 428615752866]
 
+/-- Block 136 of the negative candidate integers for this radius interval. -/
 def negativeBlock136 : List ℕ := [
   428677310195, 428738922860, 428800590857, 428862314181, 428924092827, 428985926790,
   429047816067, 429109760651]
 
+/-- Block 137 of the negative candidate integers for this radius interval. -/
 def negativeBlock137 : List ℕ := [
   429171760539, 429233815726, 429295926207, 429358091978, 429420313032, 429482589367,
   429544920977, 429607307857]
 
+/-- Block 138 of the negative candidate integers for this radius interval. -/
 def negativeBlock138 : List ℕ := [
   429669750002, 429732247408, 429794800070, 429857407984, 429920071143, 429982789544,
   430045563181, 430108392050]
 
+/-- Block 139 of the negative candidate integers for this radius interval. -/
 def negativeBlock139 : List ℕ := [
   430171276146, 430234215464, 430297209998, 430360259746, 430423364700, 430486524856,
   430549740211, 430613010757]
 
+/-- Block 140 of the negative candidate integers for this radius interval. -/
 def negativeBlock140 : List ℕ := [
   430676336491, 430739717408, 430803153502, 430866644769, 430930191203, 430993792800,
   431057449555, 431121161463]
 
+/-- Block 141 of the negative candidate integers for this radius interval. -/
 def negativeBlock141 : List ℕ := [
   431184928517, 431248750715, 431312628050, 431376560517, 431440548112, 431504590829,
   431568688663, 431632841609]
 
+/-- Block 142 of the negative candidate integers for this radius interval. -/
 def negativeBlock142 : List ℕ := [
   431697049662, 431761312817, 431825631068, 431890004411, 431954432841, 432018916352,
   432083454938, 432148048596]
 
+/-- Block 143 of the negative candidate integers for this radius interval. -/
 def negativeBlock143 : List ℕ := [
   432212697319, 432277401103, 432342159942, 432406973830, 432471842764, 432536766737,
   432601745744, 432666779781]
 
+/-- Block 144 of the negative candidate integers for this radius interval. -/
 def negativeBlock144 : List ℕ := [
   432731868841, 432797012919, 432862212010, 432927466109, 432992775211, 433058139310,
   433123558400, 433189032477]
 
+/-- Block 145 of the negative candidate integers for this radius interval. -/
 def negativeBlock145 : List ℕ := [
   433254561534, 433320145568, 433385784571, 433451478540, 433517227468, 433583031349,
   433648890180, 433714803953]
 
+/-- Block 146 of the negative candidate integers for this radius interval. -/
 def negativeBlock146 : List ℕ := [
   433780772665, 433846796308, 433912874878, 433979008369, 434045196776, 434111440093,
   434177738315, 434244091436]
 
+/-- Block 147 of the negative candidate integers for this radius interval. -/
 def negativeBlock147 : List ℕ := [
   434310499451, 434376962354, 434443480139, 434510052801, 434576680334, 434643362733,
   434710099993, 434776892106]
 
+/-- Block 148 of the negative candidate integers for this radius interval. -/
 def negativeBlock148 : List ℕ := [
   434843739069, 434910640874, 434977597518, 435044608993, 435111675294, 435178796416,
   435245972353, 435313203098]
 
+/-- Block 149 of the negative candidate integers for this radius interval. -/
 def negativeBlock149 : List ℕ := [
   435380488648, 435447828994, 435515224133, 435582674058, 435650178763, 435717738243,
   435785352491, 435853021503]
 
+/-- Block 150 of the negative candidate integers for this radius interval. -/
 def negativeBlock150 : List ℕ := [
   435920745272, 435988523792, 436056357058, 436124245063, 436192187802, 436260185269,
   436328237459, 436396344364]
 
+/-- Block 151 of the negative candidate integers for this radius interval. -/
 def negativeBlock151 : List ℕ := [
   436464505980, 436532722300, 436600993318, 436669319029, 436737699427, 436806134505,
   436874624258, 436943168679]
 
+/-- Block 152 of the negative candidate integers for this radius interval. -/
 def negativeBlock152 : List ℕ := [
   437011767763, 437080421503, 437149129895, 437217892930, 437286710605, 437355582911,
   437424509845, 437493491398]
 
+/-- Block 153 of the negative candidate integers for this radius interval. -/
 def negativeBlock153 : List ℕ := [
   437562527566, 437631618342, 437700763720, 437769963694, 437839218257, 437908527404,
   437977891129, 438047309425]
 
+/-- Block 154 of the negative candidate integers for this radius interval. -/
 def negativeBlock154 : List ℕ := [
   438116782286, 438186309706, 438255891679, 438325528198, 438395219258, 438464964852,
   438534764973, 438604619616]
 
+/-- Block 155 of the negative candidate integers for this radius interval. -/
 def negativeBlock155 : List ℕ := [
   438674528774, 438744492441, 438814510611, 438884583277, 438954710433, 439024892072,
   439095128189, 439165418777]
 
+/-- Block 156 of the negative candidate integers for this radius interval. -/
 def negativeBlock156 : List ℕ := [
   439235763830, 439306163340, 439376617303, 439447125711, 439517688558, 439588305838,
   439658977543, 439729703668]
 
+/-- Block 157 of the negative candidate integers for this radius interval. -/
 def negativeBlock157 : List ℕ := [
   439800484207, 439871319152, 439942208497, 440013152236, 440084150363, 440155202870,
   440226309751, 440297470999]
 
+/-- Block 158 of the negative candidate integers for this radius interval. -/
 def negativeBlock158 : List ℕ := [
   440368686609, 440439956573, 440511280885, 440582659538, 440654092526, 440725579842,
   440797121479, 440868717430]
 
+/-- Block 159 of the negative candidate integers for this radius interval. -/
 def negativeBlock159 : List ℕ := [
   440940367690, 441012072252, 441083831107, 441155644251, 441227511676, 441299433376,
   441371409344, 441443439572]
 
+/-- Block 160 of the negative candidate integers for this radius interval. -/
 def negativeBlock160 : List ℕ := [
   441515524055, 441587662786, 441659855757, 441732102962, 441804404394, 441876760047,
   441949169913, 442021633985]
 
+/-- Block 161 of the negative candidate integers for this radius interval. -/
 def negativeBlock161 : List ℕ := [
   442094152258, 442166724723, 442239351374, 442312032205, 442384767207, 442457556375,
   442530399701, 442603297179]
 
+/-- Block 162 of the negative candidate integers for this radius interval. -/
 def negativeBlock162 : List ℕ := [
   442676248801, 442749254560, 442822314450, 442895428464, 442968596594, 443041818833,
   443115095175, 443188425612]
 
+/-- Block 163 of the negative candidate integers for this radius interval. -/
 def negativeBlock163 : List ℕ := [
   443261810137, 443335248744, 443408741425, 443482288172, 443555888980, 443629543841,
   443703252747, 443777015691]
 
+/-- Block 164 of the negative candidate integers for this radius interval. -/
 def negativeBlock164 : List ℕ := [
   443850832667, 443924703667, 443998628684, 444072607711, 444146640741, 444220727765,
   444294868778, 444369063772]
 
+/-- Block 165 of the negative candidate integers for this radius interval. -/
 def negativeBlock165 : List ℕ := [
   444443312739, 444517615673, 444591972565, 444666383410, 444740848198, 444815366924,
   444889939579, 444964566157]
 
+/-- Block 166 of the negative candidate integers for this radius interval. -/
 def negativeBlock166 : List ℕ := [
   445039246649, 445113981050, 445188769350, 445263611543, 445338507622, 445413457579,
   445488461406, 445563519096]
 
+/-- Block 167 of the negative candidate integers for this radius interval. -/
 def negativeBlock167 : List ℕ := [
   445638630641, 445713796035, 445789015269, 445864288337, 445939615229, 446014995940,
   446090430461, 446165918786]
 
+/-- Block 168 of the negative candidate integers for this radius interval. -/
 def negativeBlock168 : List ℕ := [
   446241460905, 446317056812, 446392706499, 446468409959, 446544167183, 446619978165,
   446695842896, 446771761369]
 
+/-- Block 169 of the negative candidate integers for this radius interval. -/
 def negativeBlock169 : List ℕ := [
   446847733577, 446923759510, 446999839163, 447075972527, 447152159594, 447228400356,
   447304694806, 447381042937]
 
+/-- Block 170 of the negative candidate integers for this radius interval. -/
 def negativeBlock170 : List ℕ := [
   447457444739, 447533900206, 447610409330, 447686972102, 447763588515, 447840258562,
   447916982233, 447993759522]
 
+/-- Block 171 of the negative candidate integers for this radius interval. -/
 def negativeBlock171 : List ℕ := [
   448070590420, 448147474920, 448224413013, 448301404692, 448378449949, 448455548775,
   448532701164, 448609907106]
 
+/-- Block 172 of the negative candidate integers for this radius interval. -/
 def negativeBlock172 : List ℕ := [
   448687166593, 448764479619, 448841846174, 448919266250, 448996739841, 449074266936,
   449151847530, 449229481612]
 
+/-- Block 173 of the negative candidate integers for this radius interval. -/
 def negativeBlock173 : List ℕ := [
   449307169176, 449384910213, 449462704715, 449540552673, 449618454080, 449696408928,
   449774417208, 449852478911]
 
+/-- Block 174 of the negative candidate integers for this radius interval. -/
 def negativeBlock174 : List ℕ := [
   449930594031, 450008762558, 450086984485, 450165259802, 450243588502, 450321970577,
   450400406018, 450478894816]
 
+/-- Block 175 of the negative candidate integers for this radius interval. -/
 def negativeBlock175 : List ℕ := [
   450557436964, 450636032454, 450714681276, 450793383422, 450872138885, 450950947655,
   451029809724, 451108725084]
 
+/-- Block 176 of the negative candidate integers for this radius interval. -/
 def negativeBlock176 : List ℕ := [
   451187693726, 451266715642, 451345790824, 451424919262, 451504100949, 451583335876,
   451662624034, 451741965415]
 
+/-- Block 177 of the negative candidate integers for this radius interval. -/
 def negativeBlock177 : List ℕ := [
   451821360010, 451900807810, 451980308808, 452059862994, 452139470360, 452219130898,
   452298844597, 452378611451]
 
+/-- Block 178 of the negative candidate integers for this radius interval. -/
 def negativeBlock178 : List ℕ := [
   452458431450, 452538304586, 452618230849, 452698210232, 452778242725, 452858328320,
   452938467008, 453018658780]
 
+/-- Block 179 of the negative candidate integers for this radius interval. -/
 def negativeBlock179 : List ℕ := [
   453098903627, 453179201541, 453259552512, 453339956533, 453420413594, 453500923685,
   453581486800, 453662102927]
 
+/-- Block 180 of the negative candidate integers for this radius interval. -/
 def negativeBlock180 : List ℕ := [
   453742772060, 453823494188, 453904269302, 453985097395, 454065978456, 454146912478,
   454227899450, 454308939364]
 
+/-- Block 181 of the negative candidate integers for this radius interval. -/
 def negativeBlock181 : List ℕ := [
   454390032211, 454471177982, 454552376667, 454633628259, 454714932747, 454796290122,
   454877700377, 454959163500]
 
+/-- Block 182 of the negative candidate integers for this radius interval. -/
 def negativeBlock182 : List ℕ := [
   455040679484, 455122248319, 455203869996, 455285544505, 455367271839, 455449051986,
   455530884939, 455612770688]
 
+/-- Block 183 of the negative candidate integers for this radius interval. -/
 def negativeBlock183 : List ℕ := [
   455694709223, 455776700536, 455858744617, 455940841457, 456022991047, 456105193376,
   456187448437, 456269756219]
 
+/-- Block 184 of the negative candidate integers for this radius interval. -/
 def negativeBlock184 : List ℕ := [
   456352116714, 456434529911, 456516995802, 456599514377, 456682085626, 456764709541,
   456847386111, 456930115328]
 
+/-- Block 185 of the negative candidate integers for this radius interval. -/
 def negativeBlock185 : List ℕ := [
   457012897181, 457095731662, 457178618760, 457261558467, 457344550772, 457427595667,
   457510693141, 457593843185]
 
+/-- Block 186 of the negative candidate integers for this radius interval. -/
 def negativeBlock186 : List ℕ := [
   457677045790, 457760300945, 457843608641, 457926968870, 458010381619, 458093846882,
   458177364646, 458260934904]
 
+/-- Block 187 of the negative candidate integers for this radius interval. -/
 def negativeBlock187 : List ℕ := [
   458344557644, 458428232858, 458511960536, 458595740667, 458679573243, 458763458252,
   458847395687, 458931385535]
 
+/-- Block 188 of the negative candidate integers for this radius interval. -/
 def negativeBlock188 : List ℕ := [
   459015427789, 459099522438, 459183669472, 459267868881, 459352120655, 459436424784,
   459520781260, 459605190070]
 
+/-- Block 189 of the negative candidate integers for this radius interval. -/
 def negativeBlock189 : List ℕ := [
   459689651207, 459774164658, 459858730416, 459943348469, 460028018808, 460112741422,
   460197516302, 460282343437]
 
+/-- Block 190 of the negative candidate integers for this radius interval. -/
 def negativeBlock190 : List ℕ := [
   460367222818, 460452154434, 460537138275, 460622174331, 460707262592, 460792403048,
   460877595688, 460962840503]
 
+/-- Block 191 of the negative candidate integers for this radius interval. -/
 def negativeBlock191 : List ℕ := [
   461048137482, 461133486615, 461218887892, 461304341302, 461389846835, 461475404482,
   461561014231, 461646676072]
 
+/-- Block 192 of the negative candidate integers for this radius interval. -/
 def negativeBlock192 : List ℕ := [
   461732389996, 461818155991, 461903974048, 461989844155, 462075766304, 462161740482,
   462247766680, 462333844888]
 
+/-- Block 193 of the negative candidate integers for this radius interval. -/
 def negativeBlock193 : List ℕ := [
   462419975094, 462506157289, 462592391462, 462678677603, 462765015700, 462851405744,
   462937847724, 463024341629]
 
+/-- Block 194 of the negative candidate integers for this radius interval. -/
 def negativeBlock194 : List ℕ := [
   463110887449, 463197485173, 463284134791, 463370836292, 463457589665, 463544394900,
   463631251986, 463718160913]
 
+/-- Block 195 of the negative candidate integers for this radius interval. -/
 def negativeBlock195 : List ℕ := [
   463805121669, 463892134244, 463979198627, 464066314808, 464153482776, 464240702519,
   464327974028, 464415297291]
 
+/-- Block 196 of the negative candidate integers for this radius interval. -/
 def negativeBlock196 : List ℕ := [
   464502672298, 464590099037, 464677577499, 464765107671, 464852689544, 464940323106,
   465028008346, 465115745254]
 
+/-- Block 197 of the negative candidate integers for this radius interval. -/
 def negativeBlock197 : List ℕ := [
   465203533818, 465291374028, 465379265872, 465467209340, 465555204420, 465643251102,
   465731349375, 465819499226]
 
+/-- Block 198 of the negative candidate integers for this radius interval. -/
 def negativeBlock198 : List ℕ := [
   465907700647, 465995953624, 466084258148, 466172614207, 466261021789, 466349480885,
   466437991482, 466526553569]
 
+/-- Block 199 of the negative candidate integers for this radius interval. -/
 def negativeBlock199 : List ℕ := [
   466615167136, 466703832171, 466792548663, 466881316600, 466970135971, 467059006766,
   467147928972, 467236902579]
 
+/-- Block 200 of the negative candidate integers for this radius interval. -/
 def negativeBlock200 : List ℕ := [
   467325927575, 467415003948, 467504131688, 467593310783, 467682541222, 467771822993,
   467861156085, 467950540486]
 
+/-- Block 201 of the negative candidate integers for this radius interval. -/
 def negativeBlock201 : List ℕ := [
   468039976185, 468129463171, 468219001431, 468308590956, 468398231732, 468487923748,
   468577666994, 468667461457]
 
+/-- Block 202 of the negative candidate integers for this radius interval. -/
 def negativeBlock202 : List ℕ := [
   468757307126, 468847203988, 468937152034, 469027151250, 469117201626, 469207303149,
   469297455809, 469387659592]
 
+/-- Block 203 of the negative candidate integers for this radius interval. -/
 def negativeBlock203 : List ℕ := [
   469477914488, 469568220485, 469658577571, 469748985735, 469839444964, 469929955247,
   470020516571, 470111128926]
 
+/-- Block 204 of the negative candidate integers for this radius interval. -/
 def negativeBlock204 : List ℕ := [
   470201792300, 470292506679, 470383272054, 470474088411, 470564955739, 470655874025,
   470746843259, 470837863428]
 
+/-- Block 205 of the negative candidate integers for this radius interval. -/
 def negativeBlock205 : List ℕ := [
   470928934520, 471020056523, 471111229425, 471202453214, 471293727878, 471385053405,
   471476429783, 471567856999]
 
+/-- Block 206 of the negative candidate integers for this radius interval. -/
 def negativeBlock206 : List ℕ := [
   471659335043, 471750863901, 471842443561, 471934074012, 472025755241, 472117487237,
   472209269986, 472301103476]
 
+/-- Block 207 of the negative candidate integers for this radius interval. -/
 def negativeBlock207 : List ℕ := [
   472392987696, 472484922633, 472576908275, 472668944609, 472761031624, 472853169307,
   472945357645, 473037596627]
 
+/-- Block 208 of the negative candidate integers for this radius interval. -/
 def negativeBlock208 : List ℕ := [
   473129886240, 473222226471, 473314617309, 473407058740, 473499550753, 473592093334,
   473684686472, 473777330154]
 
+/-- Block 209 of the negative candidate integers for this radius interval. -/
 def negativeBlock209 : List ℕ := [
   473870024368, 473962769100, 474055564339, 474148410072, 474241306286, 474334252969,
   474427250109, 474520297692]
 
+/-- Block 210 of the negative candidate integers for this radius interval. -/
 def negativeBlock210 : List ℕ := [
   474613395705, 474706544138, 474799742976, 474892992206, 474986291818, 475079641797,
   475173042130, 475266492806]
 
+/-- Block 211 of the negative candidate integers for this radius interval. -/
 def negativeBlock211 : List ℕ := [
   475359993811, 475453545133, 475547146759, 475640798676, 475734500871, 475828253331,
   475922056044, 476015908997]
 
+/-- Block 212 of the negative candidate integers for this radius interval. -/
 def negativeBlock212 : List ℕ := [
   476109812176, 476203765569, 476297769163, 476391822946, 476485926903, 476580081022,
   476674285290, 476768539695]
 
+/-- Block 213 of the negative candidate integers for this radius interval. -/
 def negativeBlock213 : List ℕ := [
   476862844222, 476957198859, 477051603594, 477146058412, 477240563301, 477335118248,
   477429723239, 477524378262]
 
+/-- Block 214 of the negative candidate integers for this radius interval. -/
 def negativeBlock214 : List ℕ := [
   477619083303, 477713838349, 477808643387, 477903498404, 477998403386, 478093358321,
   478188363194, 478283417993]
 
+/-- Block 215 of the negative candidate integers for this radius interval. -/
 def negativeBlock215 : List ℕ := [
   478378522705, 478473677316, 478568881812, 478664136181, 478759440409, 478854794483,
   478950198389, 479045652114]
 
+/-- Block 216 of the negative candidate integers for this radius interval. -/
 def negativeBlock216 : List ℕ := [
   479141155645, 479236708967, 479332312068, 479427964935, 479523667552, 479619419908,
   479715221989, 479811073781]
 
+/-- Block 217 of the negative candidate integers for this radius interval. -/
 def negativeBlock217 : List ℕ := [
   479906975270, 480002926443, 480098927286, 480194977787, 480291077930, 480387227702,
   480483427091, 480579676081]
 
+/-- Block 218 of the negative candidate integers for this radius interval. -/
 def negativeBlock218 : List ℕ := [
   480675974660, 480772322814, 480868720528, 480965167790, 481061664585, 481158210900,
   481254806721, 481351452033]
 
+/-- Block 219 of the negative candidate integers for this radius interval. -/
 def negativeBlock219 : List ℕ := [
   481448146824, 481544891080, 481641684786, 481738527928, 481835420493, 481932362468,
   482029353836, 482126394586]
 
+/-- Block 220 of the negative candidate integers for this radius interval. -/
 def negativeBlock220 : List ℕ := [
   482223484703, 482320624173, 482417812982, 482515051116, 482612338560, 482709675302,
   482807061326, 482904496619]
 
+/-- Block 221 of the negative candidate integers for this radius interval. -/
 def negativeBlock221 : List ℕ := [
   483001981167, 483099514955, 483197097969, 483294730196, 483392411621, 483490142229,
   483587922008, 483685750941]
 
+/-- Block 222 of the negative candidate integers for this radius interval. -/
 def negativeBlock222 : List ℕ := [
   483783629016, 483881556218, 483979532532, 484077557944, 484175632441, 484273756007,
   484371928629, 484470150292]
 
+/-- Block 223 of the negative candidate integers for this radius interval. -/
 def negativeBlock223 : List ℕ := [
   484568420981, 484666740683, 484765109382, 484863527065, 484961993717, 485060509323,
   485159073869, 485257687341]
 
+/-- Block 224 of the negative candidate integers for this radius interval. -/
 def negativeBlock224 : List ℕ := [
   485356349723, 485455061002]
 
+/-- Consecutive negative certificate blocks in group 0, in checker order. -/
 def negativeGroup00 : List ℕ :=
   negativeBlock000 ++
   negativeBlock001 ++ (
@@ -2135,6 +2464,7 @@ def negativeGroup00 : List ℕ :=
   negativeBlock014 ++ (
   negativeBlock015))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 1, in checker order. -/
 def negativeGroup01 : List ℕ :=
   negativeBlock016 ++
   negativeBlock017 ++ (
@@ -2153,6 +2483,7 @@ def negativeGroup01 : List ℕ :=
   negativeBlock030 ++ (
   negativeBlock031))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 2, in checker order. -/
 def negativeGroup02 : List ℕ :=
   negativeBlock032 ++
   negativeBlock033 ++ (
@@ -2171,6 +2502,7 @@ def negativeGroup02 : List ℕ :=
   negativeBlock046 ++ (
   negativeBlock047))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 3, in checker order. -/
 def negativeGroup03 : List ℕ :=
   negativeBlock048 ++
   negativeBlock049 ++ (
@@ -2189,6 +2521,7 @@ def negativeGroup03 : List ℕ :=
   negativeBlock062 ++ (
   negativeBlock063))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 4, in checker order. -/
 def negativeGroup04 : List ℕ :=
   negativeBlock064 ++
   negativeBlock065 ++ (
@@ -2207,6 +2540,7 @@ def negativeGroup04 : List ℕ :=
   negativeBlock078 ++ (
   negativeBlock079))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 5, in checker order. -/
 def negativeGroup05 : List ℕ :=
   negativeBlock080 ++
   negativeBlock081 ++ (
@@ -2225,6 +2559,7 @@ def negativeGroup05 : List ℕ :=
   negativeBlock094 ++ (
   negativeBlock095))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 6, in checker order. -/
 def negativeGroup06 : List ℕ :=
   negativeBlock096 ++
   negativeBlock097 ++ (
@@ -2243,6 +2578,7 @@ def negativeGroup06 : List ℕ :=
   negativeBlock110 ++ (
   negativeBlock111))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 7, in checker order. -/
 def negativeGroup07 : List ℕ :=
   negativeBlock112 ++
   negativeBlock113 ++ (
@@ -2261,6 +2597,7 @@ def negativeGroup07 : List ℕ :=
   negativeBlock126 ++ (
   negativeBlock127))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 8, in checker order. -/
 def negativeGroup08 : List ℕ :=
   negativeBlock128 ++
   negativeBlock129 ++ (
@@ -2279,6 +2616,7 @@ def negativeGroup08 : List ℕ :=
   negativeBlock142 ++ (
   negativeBlock143))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 9, in checker order. -/
 def negativeGroup09 : List ℕ :=
   negativeBlock144 ++
   negativeBlock145 ++ (
@@ -2297,6 +2635,7 @@ def negativeGroup09 : List ℕ :=
   negativeBlock158 ++ (
   negativeBlock159))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 10, in checker order. -/
 def negativeGroup10 : List ℕ :=
   negativeBlock160 ++
   negativeBlock161 ++ (
@@ -2315,6 +2654,7 @@ def negativeGroup10 : List ℕ :=
   negativeBlock174 ++ (
   negativeBlock175))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 11, in checker order. -/
 def negativeGroup11 : List ℕ :=
   negativeBlock176 ++
   negativeBlock177 ++ (
@@ -2333,6 +2673,7 @@ def negativeGroup11 : List ℕ :=
   negativeBlock190 ++ (
   negativeBlock191))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 12, in checker order. -/
 def negativeGroup12 : List ℕ :=
   negativeBlock192 ++
   negativeBlock193 ++ (
@@ -2351,6 +2692,7 @@ def negativeGroup12 : List ℕ :=
   negativeBlock206 ++ (
   negativeBlock207))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 13, in checker order. -/
 def negativeGroup13 : List ℕ :=
   negativeBlock208 ++
   negativeBlock209 ++ (
@@ -2369,9 +2711,11 @@ def negativeGroup13 : List ℕ :=
   negativeBlock222 ++ (
   negativeBlock223))))))))))))))
 
+/-- Consecutive negative certificate blocks in group 14, in checker order. -/
 def negativeGroup14 : List ℕ :=
   negativeBlock224
 
+/-- All retained negative candidate integers for this radius interval, in checker order. -/
 def negative : List ℕ :=
   negativeGroup00 ++
   negativeGroup01 ++ (

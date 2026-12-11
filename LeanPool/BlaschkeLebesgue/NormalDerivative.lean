@@ -50,6 +50,7 @@ theorem hasFDerivAt_space_norm {x : Space} (hx : x ≠ 0) :
   rw [heq, normalSupport_unitBall hx] at h
   exact h
 
+/-- The projection to the tangent plane at a unit vector `u`. -/
 @[expose] def tangentProjection (u : Space) : Space →L[ℝ] Space :=
   ContinuousLinearMap.id ℝ Space - (innerSL ℝ u).smulRight u
 

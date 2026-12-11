@@ -20,11 +20,15 @@ two independent worst-case radii.
 
 namespace BlaschkeLebesgue.Completion
 
+/-- Radius of a unit-unit intersection circle as a function of edge deficit. -/
 def edgeRadius (e : ℝ) : ℝ := Real.sqrt (3 / 4 + e / 4)
+/-- Upper bound on the distance between edge midpoints in terms of the deficit budgets. -/
 def separationUpper (a b : ℝ) : ℝ := Real.sqrt (1 / 2 + (a - b) / 4)
+/-- The numerator of the lower support allocation estimate in projective coordinates. -/
 def allocationNumerator (a b x y : ℝ) : ℝ :=
   edgeRadius 0 * Real.sqrt (1 + max (x ^ 2) (y ^ 2)) +
     edgeRadius a * Real.sqrt (1 + min (x ^ 2) (y ^ 2)) - separationUpper a b
+/-- A bound on the radius term appearing in the projective determinant estimate. -/
 def determinantFactor (a x y : ℝ) : ℝ :=
   edgeRadius a / Real.sqrt (1 + min (x ^ 2) (y ^ 2))
 

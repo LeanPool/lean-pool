@@ -16,10 +16,12 @@ namespace BlaschkeLebesgue.Certificates.ClippedHull
 
 open FixedPoint
 
+/-- The rational allowance allocated to volume variation in one squared-radius tile. -/
 def secantBudget (i levels : ℕ) : ℚ :=
   let d := 3 / 8 - radiusSquaredCut i levels
   16 * d / (1 - 8 * d)
 
+/-- Enclose the baseline at the low endpoint and the secant slope term at the high endpoint. -/
 def secantEvaluation (p n i levels : ℕ) : Option (Interval × Interval) :=
   let z0 := radiusSquaredCut i levels
   let z1 := radiusSquaredCut (i + 1) levels
@@ -41,6 +43,7 @@ def secantEvaluation (p n i levels : ℕ) : Option (Interval × Interval) :=
           some (slope, Interval.sub bound (Interval.rational p 259 625))
         else none
 
+/-- Decide whether the interval evaluation establishes the secant budget. -/
 def secantCheck (p n i levels : ℕ) : Bool :=
   match secantEvaluation p n i levels with
   | none => false

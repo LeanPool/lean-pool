@@ -24,6 +24,7 @@ namespace BlaschkeLebesgue.Certificates.FixedPoint
 
 namespace Expr
 
+/-- Evaluate an arithmetic expression exactly in a real-valued environment. -/
 noncomputable def real (e : Expr) (env : ℕ → ℝ) : ℝ := match e with
   | .rational q => q
   | .var i => env i
@@ -36,6 +37,7 @@ noncomputable def real (e : Expr) (env : ℕ → ℝ) : ℝ := match e with
   | .sqrt a => Real.sqrt (real a env)
   | .bind a b => real b (pushEnv (real a env) env)
 
+/-- Evaluate an arithmetic expression on real-valued second-order jets. -/
 noncomputable def realJet (e : Expr) (env : ℕ → SecondOrder.Jet) : SecondOrder.Jet := match e with
   | .rational q => SecondOrder.Jet.const q
   | .var i => env i

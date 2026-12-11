@@ -16,6 +16,7 @@ open MeasureTheory Set
 
 namespace BlaschkeLebesgue
 
+/-- The measurable equivalence negating either projective coordinate according to its flag. -/
 @[expose] def rectangleSignEquiv (sx sy : Bool) : (ℝ × ℝ) ≃ᵐ (ℝ × ℝ) :=
   (if sx then MeasurableEquiv.neg ℝ else MeasurableEquiv.refl ℝ).prodCongr
     (if sy then MeasurableEquiv.neg ℝ else MeasurableEquiv.refl ℝ)

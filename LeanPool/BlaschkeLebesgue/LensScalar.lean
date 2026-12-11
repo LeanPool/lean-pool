@@ -18,13 +18,16 @@ open Set
 
 namespace BlaschkeLebesgue
 
+/-- Gram determinant built from the two cap thresholds and the scalar product of their axes. -/
 @[expose] def lensGram (a b c : ℝ) : ℝ := 1 - a ^ 2 - b ^ 2 - c ^ 2 + 2 * a * b * c
 
+/-- Scalar formula for the intersection area of two spherical caps. -/
 @[expose] def lensAreaExpression (a b c : ℝ) : ℝ :=
   2 * Real.pi - 2 * Real.arccos (latitudeCapThreshold c b a) -
     2 * a * Real.arccos (latitudeCapThreshold b c a) -
     2 * b * Real.arccos (latitudeCapThreshold a c b)
 
+/-- Scalar formula for the first moment of a spherical lens along the first cap axis. -/
 @[expose] def lensMomentExpression (a b c : ℝ) : ℝ :=
   (1 - a ^ 2) * Real.arccos (latitudeCapThreshold b c a) +
     (1 - b ^ 2) * c * Real.arccos (latitudeCapThreshold a c b) - b * Real.sqrt (lensGram a b c)

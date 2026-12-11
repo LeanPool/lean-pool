@@ -18,25 +18,41 @@ public import Mathlib.Tactic
 
 namespace BlaschkeLebesgue.SecondOrder
 
+/-- A real value and its first two derivatives with respect to a single variable. -/
 structure Jet where
+  /-- The value of the function. -/
   v : ℝ
+  /-- The first derivative of the function. -/
   d : ℝ
+  /-- The second derivative of the function. -/
   dd : ℝ
 
+/-- The derivative assertions relating the components of a jet-valued function at a point. -/
 def Jet.ValidAt (f : ℝ → Jet) (x : ℝ) : Prop :=
   HasDerivAt (fun z ↦ (f z).v) (f x).d x ∧ HasDerivAt (fun z ↦ (f z).d) (f x).dd x
 
+/-- The jet of a constant function, with both derivatives zero. -/
 def Jet.const (c : ℝ) : Jet := ⟨c, 0, 0⟩
+/-- The jet of the identity function, with first derivative one. -/
 def Jet.var (x : ℝ) : Jet := ⟨x, 1, 0⟩
+/-- Negate all components of a jet. -/
 def Jet.neg (a : Jet) : Jet := ⟨-a.v, -a.d, -a.dd⟩
+/-- Add the values and derivatives of two jets componentwise. -/
 def Jet.add (a b : Jet) : Jet := ⟨a.v + b.v, a.d + b.d, a.dd + b.dd⟩
+/-- Subtract the values and derivatives of two jets componentwise. -/
 def Jet.sub (a b : Jet) : Jet := a.add b.neg
+/-- Multiply the values and apply the first- and second-order product rules. -/
 def Jet.mul (a b : Jet) : Jet :=
   ⟨a.v * b.v, a.d * b.v + a.v * b.d, a.dd * b.v + 2 * a.d * b.d + a.v * b.dd⟩
+/-- Square a jet using the specialized product rule for equal factors. -/
 def Jet.sq (a : Jet) : Jet := ⟨a.v ^ 2, 2 * a.v * a.d, 2 * (a.d ^ 2 + a.v * a.dd)⟩
+/-- Compose with an outer function specified by its value and first two derivatives. -/
 def Jet.comp (a : Jet) (v d dd : ℝ) : Jet := ⟨v, d * a.d, dd * a.d ^ 2 + d * a.dd⟩
+/-- Compute the jet of a reciprocal using the chain rule away from zero. -/
 def Jet.inv (a : Jet) : Jet := a.comp a.v⁻¹ (-(a.v⁻¹) ^ 2) (2 * a.v⁻¹ * (a.v⁻¹) ^ 2)
+/-- The product of the numerator jet and the reciprocal of the denominator jet. -/
 def Jet.div (a b : Jet) : Jet := a.mul b.inv
+/-- Compute the square-root jet using the chain rule on positive inputs. -/
 def Jet.sqrt (a : Jet) : Jet :=
   a.comp (Real.sqrt a.v) (1 / (2 * Real.sqrt a.v)) (-1 / (4 * (Real.sqrt a.v) ^ 2 * Real.sqrt a.v))
 

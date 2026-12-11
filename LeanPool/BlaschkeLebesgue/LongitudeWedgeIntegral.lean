@@ -21,6 +21,7 @@ namespace BlaschkeLebesgue
 
 local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
+/-- The unit-sphere region with height in `[a, b]` and longitude in `s`. -/
 @[expose] def longitudeWedge (a b : ℝ) (s : Set (AddCircle (2 * Real.pi))) : Set UnitSphere :=
   {u | ⟪coordinatePole, (u : Space)⟫_ℝ ∈ Icc a b} ∩ longitude ⁻¹' s
 

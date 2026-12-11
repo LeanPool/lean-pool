@@ -54,6 +54,7 @@ theorem integrableOn_projectiveCompletionIntegrand {D D' : ConvexBody Space}
 
 namespace Completion
 
+/-- A common projective completion density bound determined solely by the deficit budgets. -/
 @[expose] def uniformDensity (a b x y : ℝ) : ℝ :=
   phi (allocationNumerator a b x y) (determinantFactor a x y) (uniformW a b x y)
 

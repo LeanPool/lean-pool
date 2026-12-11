@@ -38,6 +38,7 @@ theorem sphereMeasure_transverseComplex_zero :
   have h := congrArg Complex.re hu
   simpa [transverseComplex, EuclideanSpace.inner_single_left] using h
 
+/-- Surface measure on the given polar cap pushed forward to the longitude circle. -/
 @[expose] def longitudeCapMeasure (c : ℝ) : Measure (AddCircle (2 * Real.pi)) :=
   (sphereMeasure.restrict (sphereCap coordinatePole c)).map longitude
 
@@ -153,6 +154,7 @@ theorem sphereMeasure_map_height_longitude :
     longitude ⁻¹' t) = _
   rw [h, mul_comm]
 
+/-- The portion of a polar cap within a closed longitude ball. -/
 @[expose] def longitudeSector (c : ℝ) (a : AddCircle (2 * Real.pi)) (r : ℝ) : Set UnitSphere :=
   sphereCap coordinatePole c ∩ longitude ⁻¹' closedBall a r
 

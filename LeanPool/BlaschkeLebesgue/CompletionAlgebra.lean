@@ -20,7 +20,10 @@ The geometric curvature and variation identities are separate obligations.
 
 namespace BlaschkeLebesgue.Completion
 
+/-- The piecewise-linear weight applied to the smaller of the two antipodal curvature
+determinants. -/
 def psi (s : ℝ) : ℝ := 31 / 32 * s + min (1 / 32) (s / 2)
+/-- A quadratic lower bound on the completion weight for small nonnegative determinants. -/
 def q (s : ℝ) : ℝ := 47 / 32 * s - 2 * s ^ 2
 
 theorem psi_monotone : Monotone psi := by
@@ -86,7 +89,9 @@ theorem curvature_weight_lower {a₁ a₂ u v d : ℝ}
   rw [hid]
   linarith
 
+/-- The bivariate polynomial used as the baseline in the convexity remainder estimate. -/
 def B₁ (u v : ℝ) : ℝ := 6 - 15 / 4 * (u + v) + 2 * u * v
+/-- The comparison polynomial for the convexity remainder estimate. -/
 def B₂ (u v : ℝ) : ℝ :=
   6 - 15 * u / 4 - 15 * v / 2 + 4 * u * v + 2 * v ^ 2 - 3 / 4 * u * v ^ 2
 

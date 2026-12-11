@@ -24,7 +24,9 @@ namespace BlaschkeLebesgue.Certificates
 
 namespace ParameterCover.Box
 
+/-- Half the first-axis width of the rectangle. -/
 def aHalf (q : Box) : ℚ := (q.aHi - q.aLo) / 2
+/-- Half the second-axis width of the rectangle. -/
 def bHalf (q : Box) : ℚ := (q.bHi - q.bLo) / 2
 
 theorem aMid_sub_aHalf (q : Box) : (q.aMid : ℝ) - (q.aHalf : ℝ) = (q.aLo : ℝ) := by
@@ -47,25 +49,38 @@ end ParameterCover.Box
 
 namespace ProjectiveAcceptance
 
+/-- The constant coefficient of the affine target completion bound. -/
 def c0 : ℚ := 153 / 100000
+/-- The coefficient of the first deficit in the affine target completion bound. -/
 def ca : ℚ := -601 / 100000
+/-- The coefficient of the second deficit in the affine target completion bound. -/
 def cb : ℚ := 317 / 20000
 
+/-- A proposed lower value and slope bounds for an affine certificate on a rectangle. -/
 structure Candidate where
+  /-- The rectangle on which the candidate is to be checked. -/
   box : ParameterCover.Box
+  /-- The positive slack proposed for this candidate. -/
   reportedMargin : ℚ
+  /-- Proposed lower bound on the integral value at the middle of the rectangle. -/
   valueLower : ℚ
+  /-- Proposed lower secant slope bound along the first deficit axis. -/
   aLower : ℚ
+  /-- Proposed upper secant slope bound along the first deficit axis. -/
   aUpper : ℚ
+  /-- Proposed lower secant slope bound along the second deficit axis. -/
   bLower : ℚ
+  /-- Proposed upper secant slope bound along the second deficit axis. -/
   bUpper : ℚ
   deriving DecidableEq
 
+/-- The lower value minus the affine target at the midpoint and the worst allowed slope losses. -/
 def Candidate.margin (c : Candidate) : ℚ :=
   c.valueLower - (c0 + ca * c.box.aMid + cb * c.box.bMid) -
     (c.box.aHalf * max |c.aLower - ca| |c.aUpper - ca| +
       c.box.bHalf * max |c.bLower - cb| |c.bUpper - cb|)
 
+/-- Verify the box domain, the order of the slope bounds and the reported positive margin. -/
 def Candidate.check (c : Candidate) : Bool :=
   c.box.domainCheck && decide (c.aLower ≤ c.aUpper ∧ c.bLower ≤ c.bUpper ∧
     0 < c.reportedMargin ∧ c.reportedMargin ≤ c.margin)

@@ -25,9 +25,13 @@ namespace BlaschkeLebesgue.Certificates.ProjectiveAnalyticBounds
 
 open FixedPoint ParameterCover ProjectiveAcceptance
 
+/-- Interpret a rational as an outward rounded fixed-point interval. -/
 def rational (p : ℕ) (q : ℚ) : Interval := Interval.rational p q.num q.den
+/-- The first-axis interval of a box with outward rounded endpoints. -/
 def boxA (p : ℕ) (q : Box) : Interval := Interval.span (rational p q.aLo) (rational p q.aHi)
+/-- The second-axis interval of a box with outward rounded endpoints. -/
 def boxB (p : ℕ) (q : Box) : Interval := Interval.span (rational p q.bLo) (rational p q.bHi)
+/-- Convert one signed fixed-point endpoint back to its rational value. -/
 def ratValue (p : ℕ) (z : ℤ) : ℚ := z / (scale p)
 
 theorem rational_contains (p : ℕ) (q : ℚ) : (rational p q).Contains p (q : ℝ) := by
@@ -69,12 +73,17 @@ theorem domain_extended {q : Box} (hq : q.domainCheck = true) {a b : ℝ} (h : q
   have hd := Box.domainCheck_sound hq h
   exact ⟨hd.1, hd.2.1, by linarith [hd.2.2]⟩
 
+/-- The numerical claims to replay at the center and over the two coordinate axes. -/
 structure Results where
+  /-- A fixed-point lower bound for the center integral. -/
   center : ℤ
+  /-- An enclosure of possible first-axis slopes throughout the box. -/
   aSlope : Interval
+  /-- An enclosure of possible second-axis slopes throughout the box. -/
   bSlope : Interval
   deriving DecidableEq, Inhabited
 
+/-- Replay the point integral and both derivative enclosures, then compare the recorded bounds. -/
 def check (p np ng : ℕ) (c : Candidate) (w : Results) : Bool :=
   c.box.domainCheck && decide (0 < np ∧ 0 < ng) &&
     decide (c.valueLower ≤ ratValue p w.center ∧
@@ -117,6 +126,7 @@ theorem check_sound {p np ng : ℕ} {c : Candidate} {w : Results} (hc : check p 
 The checker verifies both these proposals and all corresponding computations. -/
 def proposal (p : ℕ) (q : ℚ) : ℤ := floorDiv (q.num * scale p) q.den
 
+/-- Convert the candidate's proposed center and slope data to the checker's integer encoding. -/
 def recordedResults (p : ℕ) (c : Candidate) : Results :=
   ⟨proposal p c.valueLower, ⟨proposal p c.aLower, proposal p c.aUpper⟩,
     ⟨proposal p c.bLower, proposal p c.bUpper⟩⟩

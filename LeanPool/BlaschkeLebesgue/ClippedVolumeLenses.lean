@@ -20,19 +20,27 @@ namespace BlaschkeLebesgue
 
 namespace ClippedLens
 
+/-- Area of the cap on a unit contact sphere that lies inside the enclosing ball. -/
 @[expose] def baseArea (R : ℝ) : ℝ := 2 * Real.pi * (1 - 1 / (2 * R))
+/-- First moment of that unit cap against its contact center. -/
 @[expose] def baseMoment (R : ℝ) : ℝ := -R * Real.pi * (1 - 1 / (4 * R ^ 2))
+/-- Area of the spherical lens from a unit face and a neighboring unit ball. -/
 @[expose] def unitArea (R s : ℝ) : ℝ :=
   lensAreaExpression (unitHeight R) (neighborHeight s) (unitAxisInner R s)
+/-- First moment of that lens against the contact center. -/
 @[expose] def unitMoment (R s : ℝ) : ℝ :=
   -R * lensMomentExpression (unitHeight R) (neighborHeight s) (unitAxisInner R s)
+/-- Area of a lens cut by two contacts on the unit sphere of enclosing normals. -/
 @[expose] def radiusArea (R s : ℝ) : ℝ :=
   lensAreaExpression (radiusHeight R) (radiusHeight R) (radiusAxisInner R s)
+/-- Radius-dependent baseline for the area of enclosing normals. -/
 @[expose] def radiusBaseArea (R : ℝ) : ℝ :=
   4 * Real.pi - 8 * Real.pi * (2 - 1 / (2 * R ^ 2))
 
+/-- Radius-dependent baseline of the outer clipped volume from its face areas and moments. -/
 @[expose] def volumeBase (R : ℝ) : ℝ :=
   (-8 * baseArea R - 8 * baseMoment R + R ^ 3 * radiusBaseArea R) / 3
+/-- One contact edge's contribution to the outer clipped volume. -/
 @[expose] def volumeEdge (R s : ℝ) : ℝ :=
   (2 * unitArea R s + 2 * unitMoment R s + R ^ 3 * radiusArea R s) / 3
 
@@ -60,6 +68,7 @@ namespace BalancedContacts
 
 variable (c : BalancedContacts 4 Space)
 
+/-- The sum of an edge-length function over the six unordered contact pairs. -/
 @[expose] def sixEdgeSum (f : ℝ → ℝ) : ℝ :=
   f ‖c.point 1 - c.point 0‖ + f ‖c.point 2 - c.point 0‖ + f ‖c.point 3 - c.point 0‖ +
     f ‖c.point 2 - c.point 1‖ + f ‖c.point 3 - c.point 1‖ + f ‖c.point 3 - c.point 2‖

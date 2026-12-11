@@ -19,6 +19,7 @@ namespace BlaschkeLebesgue.Certificates.PairChord
 
 open FixedPoint ProjectiveExpressions ParameterChord
 
+/-- The smooth square density in total-and-fraction parameter coordinates. -/
 def smooth (A T s t : ℝ) : ℝ := Completion.unitSquareSmoothDensity (A*(1-T)) (A*T) s t
 
 theorem directed_chord {p : ℕ} {dir : Bool} {A T U V : Interval} {par : Params Jet} {v : Values Jet}

@@ -77,6 +77,7 @@ theorem two_ball_support_axis_bounds {p q k x u : E} {d r₀ r₁ t : ℝ}
   rw [he] at h
   linarith
 
+/-- Project perpendicular to a unit axis by subtracting the axial component. -/
 @[expose] def axisProjection (k u : E) : E := u - ⟪k, u⟫_ℝ • k
 
 theorem axisProjection_inner_axis {k : E} (hk : ‖k‖ = 1) (u : E) :

@@ -16,20 +16,26 @@ namespace BlaschkeLebesgue.Certificates.ClippedHull
 
 open FixedPoint
 
+/-- The squared lower radius threshold of the clipped-hull argument. -/
 def radiusSquaredLow : ℚ := (60849 / 100000) ^ 2
 
+/-- A rational endpoint of a uniform subdivision in squared circumscribed radius. -/
 def radiusSquaredCut (i nr : ℕ) : ℚ :=
   radiusSquaredLow + (3 / 8 - radiusSquaredLow) * i / nr
 
+/-- Outward fixed-point rounding of a pair of rational endpoints. -/
 def rationalInterval (p : ℕ) (a b : ℚ) : Interval :=
   Interval.span (Interval.rational p a.num a.den) (Interval.rational p b.num b.den)
 
+/-- An outward enclosure of the radii in one squared-radius tile. -/
 def radiusInterval (p i nr : ℕ) : Interval :=
   Interval.sqrt p (rationalInterval p (radiusSquaredCut i nr) (radiusSquaredCut (i + 1) nr))
 
+/-- The enclosure for a tile of squared edge lengths near one. -/
 def edgeSquaredInterval (p j ne : ℕ) : Interval :=
   rationalInterval p (1 - (2 / 25 : ℚ) * (j + 1) / ne) (1 - (2 / 25 : ℚ) * j / ne)
 
+/-- Check the required signs of the combined edge derivative and its two partial derivatives. -/
 def edgeSignCheck (p n i j nr ne : ℕ) : Bool :=
   let R := radiusInterval p i nr
   let x := edgeSquaredInterval p j ne
@@ -39,6 +45,7 @@ def edgeSignCheck (p n i j nr ne : ℕ) : Bool :=
       0 < dr.combined.d.lo)
   | _, _ => false
 
+/-- Check that the radius derivative of the weighted volume baseline is positive over the tile. -/
 def baselineSignCheck (p n i nr : ℕ) : Bool :=
   match volumeJet p n (Jet.var p (radiusInterval p i nr))
       (Jet.const p (Interval.integer p 1)) with

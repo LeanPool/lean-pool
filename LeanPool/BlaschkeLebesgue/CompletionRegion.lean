@@ -20,12 +20,17 @@ rectangle to the clipped circular edges remains a separate geometric step.
 
 namespace BlaschkeLebesgue.Completion
 
+/-- An upper bound for the absolute scalar product between the two edge axes. -/
 def obliquity (a b : ℝ) : ℝ := b / (2 * (1 - a))
+/-- A bound for the offset of the contact arc's center in the transverse coordinates. -/
 def midpointError (a b : ℝ) : ℝ :=
   b / (4 * Real.sqrt (1 - a) * Real.sqrt (1 - obliquity a b ^ 2) *
     Real.sqrt (1 / 8 - (a + b) / 16))
+/-- The cosine bound that controls the common opening of the contact arcs. -/
 def arcCos (a b : ℝ) : ℝ := Real.sqrt (4 / (3 * (2 - a - b)))
+/-- The sine corresponding to the opening bound `arcCos`. -/
 def arcSin (a b : ℝ) : ℝ := Real.sqrt (1 - arcCos a b ^ 2)
+/-- The common coordinate half-width of the projective rectangle used for completion. -/
 def rectangleRadius (a b : ℝ) : ℝ :=
   (arcSin a b * Real.sqrt (1 - midpointError a b ^ 2) -
     arcCos a b * midpointError a b) /

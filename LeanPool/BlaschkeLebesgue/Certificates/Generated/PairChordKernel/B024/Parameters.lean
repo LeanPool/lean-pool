@@ -19,11 +19,16 @@ namespace BlaschkeLebesgue.Certificates.PairChord.Kernel.B024
 
 open FixedPoint
 
+/-- Fixed-point enclosure of the lower endpoint for the total deficit. -/
 def a0 : Interval := Interval.rational 52 1509 21280
+/-- Fixed-point enclosure of the upper endpoint for the total deficit. -/
 def a1 : Interval := Interval.rational 52 503 6650
+/-- Fixed-point enclosure of the lower endpoint for the deficit fraction. -/
 def t0 : Interval := Interval.rational 52 3 4
+/-- Fixed-point enclosure of the upper endpoint for the deficit fraction. -/
 def t1 : Interval := Interval.rational 52 7 8
 
+/-- Precomputed interval data for the four corner bounds and the two interpolation errors. -/
 def params : Prepared := ⟨⟨⟨⟨3905989350113831, 3912504460111850⟩, ⟨80999946016163,
     162270104524388⟩, ⟨-6741336051413, -1676928760468⟩⟩, ⟨⟨3138559635484482, 3157121338608747⟩,
     ⟨-605843482737847, -401521026362213⟩, ⟨-116947379755384, -51065232317618⟩⟩, ⟨⟨120830170585761,
@@ -45,11 +50,14 @@ def params : Prepared := ⟨⟨⟨⟨3905989350113831, 3912504460111850⟩, ⟨8
 
 theorem params_ok : prepare 52 a0 a1 t0 t1 = some params := by decide +kernel
 
+/-- One bit mask per spatial row, with a set bit for each cell evaluated by quadrature. -/
 def masks : Array ℕ := #[16777215, 16777215, 16777215, 16777215, 16777215, 16777215, 16777215,
     16777215, 16777215, 16777215, 16777215, 16777215, 16777215, 16777215, 16777215, 16777215,
     16777215, 16777215, 8388607, 2097151, 262143, 32767, 0, 0]
 
+/-- The four corner contributions for spatial cell (i, j), with zero for a masked cell. -/
 def term (i j : ℕ) : Option (Corners ℤ) := cell 52 24 masks params i j
+/-- The four sums of cell contributions across a single spatial row. -/
 def row (i : ℕ) : Option (Corners ℤ) := sumRange 24 (term i)
 
 end BlaschkeLebesgue.Certificates.PairChord.Kernel.B024

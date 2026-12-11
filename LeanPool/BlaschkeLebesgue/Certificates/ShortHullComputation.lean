@@ -16,6 +16,7 @@ namespace BlaschkeLebesgue.Certificates.CompletionBudget
 
 open ClippedHull FixedPoint
 
+/-- Combine the domain, secant and target volume checks on a squared-radius tile. -/
 def radiusCheck (i levels : ℕ) : Bool :=
   let z := radiusSquaredCut i levels
   let z' := radiusSquaredCut (i+1) levels

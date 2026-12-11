@@ -44,6 +44,7 @@ theorem normal_transverse_ext {p q : Space}
     _ = _ := by rw [hz, h1, haxis]
     _ = q := (f.decompose_first q).symm
 
+/-- Ratios of the two transverse scalar products to the normal scalar product. -/
 @[expose] def projectiveCoordinates (n : Space) : ℝ × ℝ :=
   (⟪f.transverse₁, n⟫_ℝ / ⟪f.normal, n⟫_ℝ, ⟪f.transverse₂, n⟫_ℝ / ⟪f.normal, n⟫_ℝ)
 
@@ -112,8 +113,10 @@ theorem continuous_projectiveNormal : Continuous (fun p : ℝ × ℝ ↦ f.proje
   have hconst : Continuous (fun _ : ℝ × ℝ ↦ f.normal) := continuous_const
   convert hA.smul (hconst.add f.continuous_planeVector) using 1
 
+/-- The open hemisphere facing the normal of the oblique frame. -/
 @[expose] def projectiveHemisphere : Set UnitSphere := {u | 0 < ⟪f.normal, (u : Space)⟫_ℝ}
 
+/-- The projective parametrization of the positive hemisphere by the coordinate plane. -/
 @[expose] def projectiveHomeomorph : (ℝ × ℝ) ≃ₜ f.projectiveHemisphere where
   toFun p := ⟨f.projectiveUnitNormal p.1 p.2, by
     change 0 < ⟪f.normal, f.projectiveNormal p.1 p.2⟫_ℝ

@@ -24,6 +24,8 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The region inside the thickened outer body and outside the interior of the thickened inner
+body. -/
 @[expose] def bodyShell (D K : ConvexBody Space) (ε δ : ℝ) : Set Space :=
   (parallelBody K (ε + δ) : Set Space) \ interior (parallelBody D ε : Set Space)
 

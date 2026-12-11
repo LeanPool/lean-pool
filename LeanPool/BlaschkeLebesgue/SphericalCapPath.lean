@@ -19,7 +19,9 @@ namespace BlaschkeLebesgue
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- Linear interpolation along the chord from `e` to `v`. -/
 @[expose] def capChord (e v : E) (t : ℝ) : E := (1 - t) • e + t • v
+/-- Normalize the chord to get a path on the sphere within the cap. -/
 @[expose] def capPath (e v : E) (t : ℝ) : E := NormedSpace.normalize (capChord e v t)
 
 theorem capChord_inner_gt {e v : E} {h t : ℝ} (he : ‖e‖ = 1) (hh : h < 1)

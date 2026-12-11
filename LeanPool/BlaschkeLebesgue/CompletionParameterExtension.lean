@@ -24,6 +24,7 @@ open MeasureTheory Set
 
 namespace BlaschkeLebesgue.Completion
 
+/-- The iterated Lebesgue integral of the completion density on the unit square. -/
 def fixedSquareIntegral (a b : ℝ) : ℝ :=
   ∫ s in 0..1, ∫ t in 0..1, unitSquareDensity a b s t
 

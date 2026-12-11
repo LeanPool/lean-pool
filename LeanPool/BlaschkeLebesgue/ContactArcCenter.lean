@@ -20,7 +20,9 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (c : BalancedContacts 4 E)
 
+/-- The direction on the contact circle opposite the midpoint's radial direction. -/
 @[expose] def arcCenterDirection : E := -NormedSpace.normalize (firstMidpoint c)
+/-- The midpoint of the surviving contact-circle arc. -/
 @[expose] def arcCenter : E := circlePoint c (arcCenterDirection c)
 
 theorem arcCenterDirection_norm (hA : c.totalDeficit ≤ 2 / 25) :

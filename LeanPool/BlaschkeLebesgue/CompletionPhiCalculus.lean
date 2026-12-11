@@ -18,12 +18,15 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 namespace BlaschkeLebesgue.Completion
 
+/-- The unclamped projective density on the part where both factors are positive. -/
 def rawPhi (N z W : ℝ) : ℝ := (N / Real.sqrt W - 1) * q (1 - z * Real.sqrt W) / Real.sqrt W ^ 3
 
+/-- The first derivative of the unclamped density with respect to the squared norm. -/
 def rawPhiDeriv (N z W : ℝ) : ℝ :=
   17 * N / (16 * Real.sqrt W ^ 6) - (51 + 243 * N * z) / (64 * Real.sqrt W ^ 5) +
     (64 * N * z ^ 2 + 81 * z) / (32 * Real.sqrt W ^ 4) - z ^ 2 / Real.sqrt W ^ 3
 
+/-- The second derivative of the unclamped density with respect to the squared norm. -/
 def rawPhiDeriv2 (N z W : ℝ) : ℝ :=
   (-408 * N + 15 * (17 + 81 * N * z) * Real.sqrt W -
     8 * (64 * N * z ^ 2 + 81 * z) * Real.sqrt W ^ 2 + 192 * z ^ 2 * Real.sqrt W ^ 3) /

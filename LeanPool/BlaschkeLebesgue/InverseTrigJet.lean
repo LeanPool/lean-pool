@@ -16,13 +16,16 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 namespace BlaschkeLebesgue.SecondOrder
 
+/-- Compose a second-order jet with arctangent using its first and second derivatives. -/
 def Jet.atan (a : Jet) : Jet :=
   a.comp (Real.arctan a.v) (1 / (1 + a.v ^ 2)) (-2 * a.v / (1 + a.v ^ 2) ^ 2)
 
+/-- Compose a second-order jet with arcsine using its first and second derivatives. -/
 def Jet.asin (a : Jet) : Jet :=
   a.comp (Real.arcsin a.v) (1 / Real.sqrt (1 - a.v ^ 2))
     (a.v / Real.sqrt (1 - a.v ^ 2) ^ 3)
 
+/-- The arccosine jet obtained as π/2 minus the arcsine jet. -/
 def Jet.acos (a : Jet) : Jet := (const (Real.pi / 2)).sub a.asin
 
 theorem hasDerivAt_atan_coefficient (x : ℝ) :

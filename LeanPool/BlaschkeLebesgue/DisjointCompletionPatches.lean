@@ -18,6 +18,7 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue.BalancedContacts.Opposite
 
+/-- Labels of the first or second edge in the selected opposite-edge partition. -/
 @[expose] def partitionEdgeLabels (j : Fin 3) (opposite : Bool) : Set (Fin 4) :=
   partition j '' (if opposite then {2, 3} else {0, 1})
 
@@ -35,6 +36,7 @@ theorem partition_totalDeficit_le (hA : c.totalDeficit ≤ 2 / 25) (j : Fin 3) :
     (c.relabel (partition j)).totalDeficit ≤ 2 / 25 := by
   rwa [c.totalDeficit_relabel]
 
+/-- A chosen projective frame for the selected opposite-edge pair. -/
 @[expose] def pairFrame (hA : c.totalDeficit ≤ 2 / 25) (j : Fin 3) : ObliqueFrame :=
   Classical.choose (exists_obliqueFrame (c.relabel (partition j)) (partition_totalDeficit_le c hA
       j))
@@ -47,6 +49,7 @@ theorem pairFrame_spec (hA : c.totalDeficit ≤ 2 / 25) (j : Fin 3) :
   Classical.choose_spec (exists_obliqueFrame (c.relabel (partition j)) (partition_totalDeficit_le c
       hA j))
 
+/-- The pair of active antipodal regions contributed by the selected edge partition. -/
 @[expose] def pairPatches (hA : c.totalDeficit ≤ 2 / 25) (j : Fin 3) : Set UnitSphere :=
   activeAntipodalPatches (c.relabel (partition j)) (pairFrame c hA j)
 

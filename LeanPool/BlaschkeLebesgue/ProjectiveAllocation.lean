@@ -53,6 +53,7 @@ theorem projective_allocation_lower (x y : ℝ) :
     Completion.edgeRadius (edgeBudget c) * Real.sqrt (1 + min (x ^ 2) (y ^ 2)) ≤ _ at h
   linarith
 
+/-- The lower estimate for curvature determinant obtained in the pair's projective coordinates. -/
 @[expose] def projectiveDetLower (x y : ℝ) : ℝ :=
   1 - Completion.determinantFactor (edgeBudget c) x y * Real.sqrt (f.W x y)
 

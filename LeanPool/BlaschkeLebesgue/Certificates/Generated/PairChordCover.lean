@@ -17,6 +17,7 @@ namespace BlaschkeLebesgue.Certificates.PairChord.Cover
 
 open FixedPoint ParameterCover ProjectiveAnalyticBounds
 
+/-- Proof obligations for the four-corner quadrature results used by each retained rectangle. -/
 structure Quadratures : Prop where
   b000 : ∃ masks : Array ℕ, check 52 9 masks
     (rational 52 (⟨(503 / 13300), (1509 / 26600), 0, (1 / 2)⟩ : Box).aLo) (rational 52 (⟨(503 /

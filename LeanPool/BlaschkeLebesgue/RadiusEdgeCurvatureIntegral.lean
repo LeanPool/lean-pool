@@ -21,6 +21,7 @@ local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
 variable (c : BalancedContacts 4 Space)
 
+/-- Spherical normals between those of the adjacent faces on clipping circle `i`. -/
 @[expose] def radiusCircleNormals (i : Fin 4) : Set UnitSphere :=
   {u | ⟪c.clippingCircleAxis i, (u : Space)⟫_ℝ ∈
       Icc (-(1 / (2 * c.radius))) (1 - 1 / (2 * c.radius ^ 2)) ∧

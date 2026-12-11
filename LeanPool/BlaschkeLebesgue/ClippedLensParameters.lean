@@ -19,10 +19,15 @@ namespace BlaschkeLebesgue
 
 namespace ClippedLens
 
+/-- The cap threshold on a unit contact sphere imposed by the enclosing sphere. -/
 @[expose] def unitHeight (R : ℝ) : ℝ := 1 / (2 * R)
+/-- The cap threshold imposed by a neighboring unit ball at separation `s`. -/
 @[expose] def neighborHeight (s : ℝ) : ℝ := s / 2
+/-- Scalar product of the enclosing and neighboring cap axes on a unit face. -/
 @[expose] def unitAxisInner (R s : ℝ) : ℝ := s / (2 * R)
+/-- Threshold of an excluded cap on the enclosing sphere of radius `R`. -/
 @[expose] def radiusHeight (R : ℝ) : ℝ := 1 / (2 * R ^ 2) - 1
+/-- Scalar product of two contact cap axes on the enclosing sphere. -/
 @[expose] def radiusAxisInner (R s : ℝ) : ℝ := 1 - s ^ 2 / (2 * R ^ 2)
 
 theorem unit_gram (R s : ℝ) (hR : R ≠ 0) :

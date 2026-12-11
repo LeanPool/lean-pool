@@ -25,6 +25,7 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The rank-one map onto the direction of `u`, normalized as a projection when `‖u‖ = 1`. -/
 @[expose] def normalProjection (u : Space) : Space →L[ℝ] Space :=
   (innerSL ℝ u).smulRight u
 
@@ -117,6 +118,7 @@ theorem trace_tangentProjection (u : UnitSphere) :
   rw [map_sub, LinearMap.trace_id, LinearMap.trace_smulRight]
   norm_num [Space, u.norm_eq_one]
 
+/-- Trace of the spherical curvature operator on the ambient space. -/
 @[expose] def curvatureTrace (K : ConvexBody Space) (u : UnitSphere) : ℝ :=
   LinearMap.trace ℝ Space (sphereCurvature K u).toLinearMap
 

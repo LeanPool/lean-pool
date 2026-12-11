@@ -39,6 +39,7 @@ theorem shellTangent_isPositive {D D' K K' : ConvexBody Space}
     ((tangentProjection_isPositive u.norm_eq_one).smul_of_nonneg
       (add_nonneg hε (mul_nonneg ht.1 hδ)))
 
+/-- The shell Jacobian density in time and spherical normal coordinates. -/
 @[expose] def shellDensity (D K : ConvexBody Space) (ε δ t : ℝ) (u : UnitSphere) : ℝ :=
   (support K u - support D u + δ) *
     (shellTangent D K ε δ t u + normalProjection u).det

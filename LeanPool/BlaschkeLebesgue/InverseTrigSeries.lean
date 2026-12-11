@@ -22,6 +22,8 @@ open Finset
 
 namespace BlaschkeLebesgue.InverseTrig
 
+/-- The finite alternating arctangent series evaluated in its squared argument by Horner's
+rule. -/
 @[expose] def atanHorner (w : ℝ) (k : ℕ) : ℕ → ℝ
   | 0 => 0
   | n + 1 => (-1) ^ k / (2 * k + 1) + w * atanHorner w (k + 1) n

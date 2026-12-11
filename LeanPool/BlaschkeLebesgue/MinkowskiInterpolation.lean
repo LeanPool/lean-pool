@@ -23,6 +23,7 @@ open scoped InnerProductSpace Pointwise
 
 namespace BlaschkeLebesgue
 
+/-- Minkowski interpolation from `D` at zero to `K` at one. -/
 @[expose] def interpolateBody (D K : ConvexBody Space) (t : ℝ) : ConvexBody Space :=
   (1 - t) • D + t • K
 
@@ -61,9 +62,11 @@ theorem interpolate_supportPoint {D D' K K' : ConvexBody Space}
   · rw [inner_add_right, inner_smul_right, inner_smul_right, inner_normalSupport,
       inner_normalSupport, support_interpolateBody D K ht]
 
+/-- The interpolated body thickened by the parallel radius `ε + t * δ`. -/
 @[expose] def shellBody (D K : ConvexBody Space) (ε δ t : ℝ) : ConvexBody Space :=
   parallelBody (interpolateBody D K t) (ε + t * δ)
 
+/-- The point of the interpolated parallel body selected by normal `u`. -/
 @[expose] def shellPoint (D K : ConvexBody Space) (ε δ t : ℝ) (u : Space) : Space :=
   (1 - t) • normalSupport D u + t • normalSupport K u + (ε + t * δ) • u
 

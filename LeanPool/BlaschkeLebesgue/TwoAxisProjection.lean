@@ -18,9 +18,11 @@ namespace BlaschkeLebesgue
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The coefficient of `u` in the projection onto two independent unit directions. -/
 @[expose] def axisProjectionCoeff (u v w : E) : ℝ :=
   (⟪w, u⟫_ℝ - ⟪u, v⟫_ℝ * ⟪w, v⟫_ℝ) / (1 - ⟪u, v⟫_ℝ ^ 2)
 
+/-- Subtract the projection onto the plane spanned by the two unit directions. -/
 @[expose] def twoAxisResidual (u v w : E) : E :=
   w - (axisProjectionCoeff u v w • u + axisProjectionCoeff v u w • v)
 

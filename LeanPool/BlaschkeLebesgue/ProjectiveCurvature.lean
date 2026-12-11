@@ -16,6 +16,7 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The projective normal as an element of the unit sphere. -/
 @[expose] def ObliqueFrame.projectiveUnitNormal (f : ObliqueFrame) (x y : ℝ) : UnitSphere :=
   ⟨f.projectiveNormal x y, by
     simpa only [Metric.mem_sphere, dist_zero_right] using f.projectiveNormal_norm x y⟩
@@ -32,6 +33,7 @@ namespace BalancedContacts.Opposite
 
 variable (c : BalancedContacts 4 Space) (f : ObliqueFrame)
 
+/-- The first edge's circle radius scaled by the projective coordinates. -/
 @[expose] def projectiveRadiusTerm (x y : ℝ) : ℝ :=
   circleRadius c * Real.sqrt (f.W x y) / Real.sqrt (1 + x ^ 2)
 

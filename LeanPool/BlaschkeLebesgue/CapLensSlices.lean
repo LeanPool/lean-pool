@@ -20,8 +20,10 @@ namespace BlaschkeLebesgue
 
 local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
+/-- A unit cap axis at height `c` in the first two coordinates, for `|c| ≤ 1`. -/
 @[expose] def latitudeCapAxis (c : ℝ) : Space := !₂[c, Real.sqrt (1 - c ^ 2), 0]
 
+/-- The lower bound on the cosine of longitude in a horizontal slice of a cap. -/
 @[expose] def latitudeCapThreshold (b c z : ℝ) : ℝ :=
   (b - c * z) / (Real.sqrt (1 - c ^ 2) * Real.sqrt (1 - z ^ 2))
 

@@ -16,10 +16,12 @@ namespace BlaschkeLebesgue.Certificates.ProjectiveExpressions
 
 open FixedPoint
 
+/-- Differentiate the activity and density with respect to the first spatial coordinate. -/
 def spatialJetS (a b s t : ℝ) : Values SecondOrder.Jet :=
   valuesRealJet ((realParams a b).map SecondOrder.Jet.const)
     (SecondOrder.Jet.var s) (SecondOrder.Jet.const t)
 
+/-- Differentiate the activity and density with respect to the second spatial coordinate. -/
 def spatialJetT (a b s t : ℝ) : Values SecondOrder.Jet :=
   valuesRealJet ((realParams a b).map SecondOrder.Jet.const)
     (SecondOrder.Jet.const s) (SecondOrder.Jet.var t)

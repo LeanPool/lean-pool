@@ -46,6 +46,7 @@ theorem isCompact_ballTransform {s : Set Space} (hs : s.Nonempty) :
   intro x hx
   exact (mem_closedBall.2 (by simpa only [dist_eq_norm] using hx y hy))
 
+/-- The nonempty intersection of the unit balls centered at all points of `C`. -/
 @[expose] def ballTransformBody (C : ConvexBody Space)
     (hD : (ballTransform (C : Set Space)).Nonempty) : ConvexBody Space where
   carrier := ballTransform (C : Set Space)

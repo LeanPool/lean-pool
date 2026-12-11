@@ -28,20 +28,26 @@ namespace BlaschkeLebesgue.BalancedContacts
 
 variable (c : BalancedContacts 4 Space)
 
+/-- Normals of the cap cut from contact sphere `i` by the enclosing sphere alone. -/
 @[expose] def unitFaceCap (i : Fin 4) : Set UnitSphere := sphereCap (-c.point i) (1 / 2)
 
+/-- Contact normals at `i` allowed by the unit ball centered at `j`. -/
 @[expose] def unitNeighborCap (i j : Fin 4) : Set UnitSphere :=
   sphereCap (c.point j - c.point i) (‖c.point j - c.point i‖ ^ 2 / 2)
 
+/-- The portion of the cap at `i` removed by contact ball `j`. -/
 @[expose] def unitRemovedCap (i j : Fin 4) : Set UnitSphere :=
   c.unitFaceCap i \ c.unitNeighborCap i j
 
+/-- Normals on the enclosing sphere excluded by the unit ball at contact `i`. -/
 @[expose] def radiusExcludedCap (i : Fin 4) : Set UnitSphere :=
   openSphereCap (-c.point i) ((1 - 2 * c.radius ^ 2) / (2 * c.radius))
 
+/-- Normals whose corresponding point on contact sphere `i` lies in the clipped body. -/
 @[expose] def unitFaceNormals (i : Fin 4) : Set UnitSphere :=
   {u | c.point i + (u : Space) ∈ clippedOuter c.radius (range c.point)}
 
+/-- Normals whose corresponding point on the enclosing sphere lies in the clipped body. -/
 @[expose] def radiusFaceNormals : Set UnitSphere :=
   {u | c.radius • (u : Space) ∈ clippedOuter c.radius (range c.point)}
 

@@ -23,6 +23,7 @@ open scoped Pointwise
 
 namespace BlaschkeLebesgue
 
+/-- Negation as an involutive homeomorphism of the unit sphere. -/
 @[expose] def sphereAntipode : UnitSphere ≃ₜ UnitSphere where
   toFun u := ⟨-(u : Space), by simp only [mem_sphere, dist_zero_right, norm_neg, u.norm_eq_one]⟩
   invFun u := ⟨-(u : Space), by simp only [mem_sphere, dist_zero_right, norm_neg, u.norm_eq_one]⟩

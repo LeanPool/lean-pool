@@ -34,6 +34,7 @@ theorem matrix_det_tangent_combination (M N : Matrix (Fin 3) (Fin 3) ℝ)
     hMr, hMc, hNr, hNc]
   ring
 
+/-- The polarization of the tangent determinants, using one in the normal direction. -/
 @[expose] def tangentMixedDet (u : UnitSphere) (A B : Space →L[ℝ] Space) : ℝ :=
   ((A + B + normalProjection u).det - (A + normalProjection u).det -
     (B + normalProjection u).det) / 2
@@ -69,6 +70,7 @@ theorem det_tangent_combination (u : UnitSphere) (A B : Space →L[ℝ] Space)
   rw [matrix_det_tangent_combination M N hMr hMc hNr hNc]
   ring
 
+/-- The mixed determinant of the two curvature operators at a common normal. -/
 @[expose] def mixedCurvature (D K : ConvexBody Space) (u : UnitSphere) : ℝ :=
   tangentMixedDet u (sphereCurvature D u) (sphereCurvature K u)
 

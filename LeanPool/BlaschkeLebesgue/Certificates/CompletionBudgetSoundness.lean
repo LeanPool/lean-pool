@@ -21,9 +21,13 @@ namespace BlaschkeLebesgue.Certificates.CompletionBudget
 
 open FixedPoint ClippedHull ProjectiveAnalyticBounds BalancedContacts.Opposite
 
+/-- The capped affine contribution as a function of the total deficit, interpreted in the
+reals. -/
 @[expose] def averageReal (A : ℝ) : ℝ :=
   min (427 / 200000) (133 / 2000 * A - 579 / 200000)
 
+/-- The target completion bound for an edge pair, with a correction for its share of the
+deficit. -/
 @[expose] def pairLower (a b : ℝ) : ℝ :=
   averageReal (a + b) - 1093 / 50000 * (a - (a + b) / 3)
 

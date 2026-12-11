@@ -20,7 +20,9 @@ namespace BlaschkeLebesgue.BalancedContacts
 
 variable (c : BalancedContacts 4 Space)
 
+/-- The cap axis pointing from the contact center toward the enclosing center. -/
 @[expose] def contactCapAxis (i : Fin 4) : Space := -c.clippingCircleAxis i
+/-- The unit vector pointing from contact `i` toward contact `j`. -/
 @[expose] def edgeCapAxis (i j : Fin 4) : Space :=
   ‖c.point j - c.point i‖⁻¹ • (c.point j - c.point i)
 

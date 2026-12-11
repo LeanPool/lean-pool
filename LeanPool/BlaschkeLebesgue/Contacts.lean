@@ -28,8 +28,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- Finite balanced contacts on a common sphere, with diameter at most one. -/
 structure BalancedContacts (n : ℕ) (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] where
+  /-- A contact point of the enclosing sphere, indexed by `Fin n`. -/
   point : Fin n → E
+  /-- The balancing coefficient of each contact point. -/
   weight : Fin n → ℝ
+  /-- The common distance of the contact points from the enclosing center. -/
   radius : ℝ
   weight_nonneg : ∀ i, 0 ≤ weight i
   weight_sum : ∑ i, weight i = 1

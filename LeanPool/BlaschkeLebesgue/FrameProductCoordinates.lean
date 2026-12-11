@@ -18,6 +18,8 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The measurable coordinate equivalence separating the height and the two transverse
+coordinates. -/
 @[expose] def threeCoordinateEquiv : Space ≃ᵐ ℝ × (ℝ × ℝ) :=
   sliceEquiv.trans ((MeasurableEquiv.refl ℝ).prodCongr
     ((MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm.trans (MeasurableEquiv.piFinTwo (fun _ : Fin 2 ↦

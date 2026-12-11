@@ -23,6 +23,7 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The spherical completion integrand times the projective surface Jacobian. -/
 @[expose] def projectiveCompletionIntegrand (D : ConvexBody Space) (f : ObliqueFrame) (x y : ℝ) : ℝ
     :=
   missingWidth D (f.projectiveUnitNormal x y) * antipodalCompletionWeight D (f.projectiveUnitNormal

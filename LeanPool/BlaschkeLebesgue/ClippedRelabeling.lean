@@ -55,6 +55,7 @@ theorem clippedInnerBody_relabel (e : Equiv.Perm (Fin 4))
     x ∈ ballTransform (clippedOuterBody c.radius (Set.range c.point) hne : Set Space)
   rw [clippedOuterBody_relabel]
 
+/-- The contact balls whose boundaries contain the normal support point of `C`. -/
 @[expose] def supportContactLabels (C : ConvexBody Space) (n : Space) : Set (Fin 4) :=
   {i | ‖normalSupport C n - c.point i‖ = 1}
 

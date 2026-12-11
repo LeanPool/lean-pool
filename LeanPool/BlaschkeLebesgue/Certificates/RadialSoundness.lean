@@ -78,6 +78,7 @@ theorem negativeStep_sound {p : Parameters} {k : ℕ} {previous z : ℚ}
   exact BlaschkeLebesgue.Radial.negative_cap_test_sound
     (by exact_mod_cast hsign) (by exact_mod_cast hsquare)
 
+/-- The sum of the unrounded rational ring contributions over a candidate list. -/
 def exactSum (p : Parameters) (k : ℕ) : List ℕ → ℚ
   | [] => 0
   | x :: xs => ringTerm p k x + exactSum p (k + 1) xs

@@ -19,6 +19,7 @@ namespace BlaschkeLebesgue.ObliqueFrame
 
 variable (f : ObliqueFrame)
 
+/-- The point with height `r` and transverse coordinates `x, y` in an orthonormal frame. -/
 @[expose] def radialPoint (r x y : ℝ) : Space := r • f.normal + x • f.axis₁ + y • f.transverse₁
 
 theorem normal_inner_radialPoint (r x y : ℝ) : ⟪f.normal, f.radialPoint r x y⟫_ℝ = r := by
@@ -63,9 +64,11 @@ theorem radialProjectiveMap_normal_pos {p : Space} (hp : 0 < ⟪f.normal, p⟫_�
   rw [f.radialProjectiveMap_eq, real_inner_smul_right, f.normal_inner_projectiveNormal]
   exact mul_pos hp (inv_pos.2 (Real.sqrt_pos.2 (f.W_pos _ _)))
 
+/-- The cylinder above a coordinate set between heights one and two. -/
 @[expose] def projectiveCylinder (s : Set (ℝ × ℝ)) : Set Space :=
   {p | ⟪f.normal, p⟫_ℝ ∈ Icc (1 : ℝ) 2 ∧ (⟪f.axis₁, p⟫_ℝ, ⟪f.transverse₁, p⟫_ℝ) ∈ s}
 
+/-- The annular sector over a coordinate set on the positive side of the normal. -/
 @[expose] def projectiveAnnulus (s : Set (ℝ × ℝ)) : Set Space :=
   {q | ‖q‖ ∈ Icc (1 : ℝ) 2 ∧ 0 < ⟪f.normal, q⟫_ℝ ∧ f.projectiveCoordinates q ∈ s}
 

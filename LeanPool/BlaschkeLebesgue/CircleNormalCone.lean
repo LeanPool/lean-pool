@@ -19,8 +19,11 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (c : BalancedContacts 4 E)
 
+/-- Orthogonal projection perpendicular to the first contact edge. -/
 @[expose] def circleProjection (n : E) : E := n - ⟪firstAxis c, n⟫_ℝ • firstAxis c
+/-- The normalized projection of the candidate normal onto the contact-circle plane. -/
 @[expose] def circleDirection (n : E) : E := NormedSpace.normalize (circleProjection c n)
+/-- The point on the contact circle selected by the projected normal. -/
 @[expose] def circleCandidate (n : E) : E := circlePoint c (circleDirection c n)
 
 theorem circleProjection_inner_axis (ha : edgeBudget c < 1) (n : E) :

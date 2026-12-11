@@ -22,6 +22,8 @@ open scoped InnerProductSpace
 
 namespace BlaschkeLebesgue
 
+/-- The degree-zero radial extension of a function on the unit sphere, set to zero at the
+origin. -/
 @[expose] def sphereExtension (h : UnitSphere → ℝ) (x : Space) : ℝ :=
   if hx : x = 0 then 0 else h ⟨NormedSpace.normalize x, by
     simpa only [mem_sphere, dist_zero_right] using NormedSpace.norm_normalize hx⟩
@@ -46,6 +48,7 @@ namespace ObliqueFrame
 
 variable (f : ObliqueFrame)
 
+/-- Unit vectors whose rays lie in the designated projective sector. -/
 @[expose] def projectivePatch (s : Set (ℝ × ℝ)) : Set UnitSphere :=
   (Subtype.val : UnitSphere → Space) ⁻¹' f.projectiveSector s
 

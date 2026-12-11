@@ -64,6 +64,7 @@ theorem integral_quadratic_zero_one (a b c : ℝ) :
   norm_num
   ring
 
+/-- The polynomial expression for the shell density integrated over interpolation time. -/
 @[expose] def integratedShellDensity (D K : ConvexBody Space) (ε δ : ℝ) (u : UnitSphere) : ℝ :=
   (support K u - support D u + δ) *
     ((curvatureDet D u + mixedCurvature D K u + curvatureDet K u) / 3 +

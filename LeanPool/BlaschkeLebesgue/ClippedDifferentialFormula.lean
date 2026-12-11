@@ -44,17 +44,21 @@ theorem T_eq_radical {R x : ℝ} (hx : 0 ≤ x) :
 theorem F_eq_smallF {x : ℝ} (hx : 0 ≤ x) : F x = ClippedFormula.smallF (Real.sqrt x) := by
   simp only [F, ClippedFormula.smallF, s, theta, r, ClippedEdge.radius, Real.sq_sqrt hx]
 
+/-- The outer-volume edge contribution expressed in the squared edge length `x`. -/
 @[expose] def outer (R x : ℝ) : ℝ :=
   (-4 * U R x - 2 * R ^ 3 * V R x + (-3 * s x / 2 + s x ^ 3 / 8) * phi R x +
     T R x / 2 + (4 * R ^ 3 + 3 / (2 * R)) * Psi R x) / 3
 
+/-- The inner-volume edge contribution expressed in the squared edge length `x`. -/
 @[expose] def inner (R x : ℝ) : ℝ :=
   4 / 3 * U R x - 2 * ClippedFormula.z R * V R x + phi R x * F x - T R x / 6 -
     4 * ClippedFormula.b R * Psi R x
 
+/-- The derivative of the outer edge contribution with respect to the squared edge length. -/
 @[expose] def outerDx (R x : ℝ) : ℝ :=
   (2 - x) * q R x / (4 * s x * (4 * R ^ 2 - x)) - (4 - x) * phi R x / (16 * s x)
 
+/-- The derivative of the inner edge contribution with respect to the squared edge length. -/
 @[expose] def innerDx (R x : ℝ) : ℝ :=
   phi R x * (-s x / 16 + theta x / (8 * r x)) +
     (x + 6 - 8 * R) * q R x / (4 * s x * (4 * R ^ 2 - x)) -
@@ -62,6 +66,7 @@ theorem F_eq_smallF {x : ℝ} (hx : 0 ≤ x) : F x = ClippedFormula.smallF (Real
     (2 * R * k R) * (1 - 2 * R ^ 2) * ClippedEdge.normalAngle R /
       (s x * q R x * (4 * R ^ 2 - x))
 
+/-- The squared-edge-length derivative of the weighted inner and outer volume combination. -/
 @[expose] def combinedDx (R x : ℝ) : ℝ := (47 * innerDx R x - outerDx R x) / 46
 
 theorem outer_eq_manuscript {R x : ℝ} (hR : 1 / 2 < R) (hx : 0 ≤ x) :

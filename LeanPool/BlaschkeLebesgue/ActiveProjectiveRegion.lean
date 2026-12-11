@@ -26,16 +26,20 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 
 variable (c : BalancedContacts 4 Space) (f : ObliqueFrame)
 
+/-- The open coordinate rectangle determined by the edge and cross deficits. -/
 @[expose] def projectiveRectangle : Set (ℝ × ℝ) :=
   {q | |q.1| < Completion.rectangleRadius (edgeBudget c) (crossBudget c) ∧
     |q.2| < Completion.rectangleRadius (edgeBudget c) (crossBudget c)}
 
+/-- Chart coordinates where the lower estimate on the curvature determinant is positive. -/
 @[expose] def positiveProjectiveCurvature : Set (ℝ × ℝ) :=
   {q | 0 < projectiveDetLower c f q.1 q.2}
 
+/-- The part of the projective rectangle with positive certified curvature. -/
 @[expose] def activeProjectiveRegion : Set (ℝ × ℝ) :=
   projectiveRectangle c ∩ positiveProjectiveCurvature c f
 
+/-- The completion integrand restricted to the region of positive certified curvature. -/
 @[expose] def activeProjectiveIntegrand (D : ConvexBody Space) (x y : ℝ) : ℝ :=
   (positiveProjectiveCurvature c f).indicator
     (fun q : ℝ × ℝ ↦ projectiveCompletionIntegrand D f q.1 q.2) (x, y)

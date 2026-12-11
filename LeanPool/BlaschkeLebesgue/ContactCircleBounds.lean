@@ -25,8 +25,11 @@ namespace BlaschkeLebesgue.BalancedContacts.Opposite
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (c : BalancedContacts 4 E)
 
+/-- The radius of the unit-sphere intersection circle for the first contact edge. -/
 @[expose] def circleRadius : ℝ := Real.sqrt (1 - ‖firstEdge c‖ ^ 2 / 4)
+/-- A point on the circle given its radial unit vector in the circle's plane. -/
 @[expose] def circlePoint (v : E) : E := firstMidpoint c + circleRadius c • v
+/-- The cosine threshold for the surviving part of the contact circle. -/
 @[expose] def clippingCos : ℝ :=
   (1 - ‖firstEdge c‖ ^ 2 / 2) / (2 * circleRadius c * ‖firstMidpoint c‖)
 
