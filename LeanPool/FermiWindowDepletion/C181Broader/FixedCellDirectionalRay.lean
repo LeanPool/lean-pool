@@ -235,7 +235,7 @@ theorem fixedCell_printed_ray_bracketing_t {d r n a b : ℕ}
     (hPos : ∀ l > 0, ∀ u ∈ fixedCellLaurentGrade F l,
       0 < sInf (fixedCellMonicSupValues F E l u))
     (hUpper : ∀ l > 0, ∀ u ∈ fixedCellLaurentGrade F l, fixedCellPrintedT F E l u ≤ 0)
-    (hr : 0 < r) (ha : 0 < a) (_hb : 0 < b) (hn : 0 < n) (g k : LaurentModes d)
+    (hr : 0 < r) (ha : 0 < a) (hn : 0 < n) (g k : LaurentModes d)
     (h0 : fixedCellRaySlope r g ∈ F) (hx : k ∈ fixedCellLaurentGrade F n)
     (hla : r * a < n) (hlb : n < r * b)
     (hm : k - a • g ∈ fixedCellLaurentGrade F (n - r * a))

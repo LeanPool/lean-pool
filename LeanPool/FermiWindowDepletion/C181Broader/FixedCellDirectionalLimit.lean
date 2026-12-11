@@ -146,7 +146,7 @@ private theorem fixedCell_same_interior_ray_tube {d : ℕ}
     ηp rl' ru' qF fplus fminus
   obtain ⟨low, up⟩ := fixedCell_printed_ray_bracketing_t cF hE Ene
     (fun n hn k hk => (hAll n hn k hk).1)
-    (fun n hn k hk => (hAll n hn k hk).2.2) rp ap bp np g (k n) qF gN ha hb dm dp
+    (fun n hn k hk => (hAll n hn k hk).2.2) rp ap np g (k n) qF gN ha hb dm dp
   have ma : m ≤ a := by
     have h : (m : ℝ) < a := (lt_of_mul_lt_mul_left (by nlinarith only [t2, rl]) rR.le)
     exact_mod_cast h.le
