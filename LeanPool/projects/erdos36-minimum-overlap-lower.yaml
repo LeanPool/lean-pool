@@ -1,0 +1,49 @@
+slug: erdos36-minimum-overlap-lower
+title: A finite lower bound for Erdős’s minimum-overlap problem
+summary: In every balanced partition of {1,…,2N} with positive N, some integer difference is attained
+  by at least 0.380580 N ordered pairs across the parts. The proof uses discrete-to-continuous correlation,
+  kernel-checked Chebyshev and trigonometric certificates, and a variance inequality.
+branch: combinatorics
+entry_module: LeanPool.Erdos36LowerBound
+authors:
+- Nakamoto Umaru
+source:
+  title: A Certified Lower Bound of 0.380580 for Erdős's Minimum Overlap Problem
+  url: https://github.com/hhmm-umr/erdos-36-lower-bound/tree/f6e6945ff01d8a3170f05c0c16c5d9737f861df8
+  github_repo: hhmm-umr/erdos-36-lower-bound
+  commit: f6e6945ff01d8a3170f05c0c16c5d9737f861df8
+  doi: 10.5281/zenodo.24859697
+  announcement_url: https://github.com/hhmm-umr/erdos-36-lower-bound/releases/tag/v1.0.0
+  announcement_date: '2026-12-05'
+  palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000043&version=1
+  statement_source: https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/36.lean
+license: Apache-2.0
+status: verified
+provenance: mix
+provenance_evidence: The Palomar source metadata credits Nakamoto Umaru and discloses Gemini 4 Neon assistance
+  with proof design, certificate optimization, and Lean formalization. It does not quantify the respective
+  proof-writing shares.
+main_results:
+- declaration: minOverlap_lower_bound
+  informal: For every positive natural number N, the minimum over balanced partitions of the maximum overlap,
+    divided by N, is at least 38058/100000.
+  source_ref: Umaru, Zenodo v1.0.0 repository deposit, README Theorem 1; upstream Erdos36LowerBound.lean.
+- declaration: Erdos36.erdos_36_lower_liminf
+  informal: The lower limit of the normalized finite minimum overlaps is at least 38058/100000.
+  source_ref: Umaru, Zenodo v1.0.0 repository deposit, README Corollary 2; upstream Erdos36LowerBound.lean.
+- declaration: Erdos36.erdos_36_lower_exists
+  informal: There is a real number strictly larger than 0.38055470 that lower-bounds this lower limit.
+  source_ref: Umaru, Zenodo v1.0.0 repository deposit, README headline theorem erdos_36_lower_exists.
+tags:
+- Erdős problems
+- extremal combinatorics
+- Chebyshev polynomials
+- formal certificates
+msc:
+- 05D99
+- 11B75
+- 42A05
+main_declarations:
+- minOverlap_lower_bound
+- Erdos36.erdos_36_lower_liminf
+- Erdos36.erdos_36_lower_exists
