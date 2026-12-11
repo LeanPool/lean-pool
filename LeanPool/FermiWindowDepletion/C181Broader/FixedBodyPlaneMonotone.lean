@@ -217,7 +217,8 @@ theorem fixedBody_printed_plane_hard_action_monotone {d : ℕ} (hd : 0 < d)
       (∀ R : ℝ, 1 ≤ R → IsEq10SpatialAction (eq10PlaneInside F (R • A)) 0 (a R) ∧ 0 ≤ a R) ∧
       MonotoneOn a (Ici 1) := by
   classical
-  have fF := (eq10CycleBand_isCompact hF).measure_lt_top.ne
+  have fF : volume (eq10CycleBand F) ≠ ⊤ :=
+    (eq10CycleBand_isCompact hF).measure_lt_top.ne
   have data (R : ℝ) (hr : 1 ≤ R) := eq10GramFromTrace (eq10PlaneInside F (R • A))
     (eq10PlaneInside_norm_lt_one_of_compact hd hA hF hr)
     (fun v hv t => eq10PlaneInside_traceBudget hF.measurableSet fF

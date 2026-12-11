@@ -222,7 +222,8 @@ theorem eq10_fixed_convex_body_printed_geometry {d : ℕ} (hd : 0 < d)
   obtain ⟨M, Amax, hM, hAmax, Fbound, Abound⟩ := eq10_compact_body_norm_bounds hA hF
   have pi₂ : 0 < 2 * Real.pi := by positivity
   have Apos : 0 < Amax := zero_lt_one.trans_le hAmax
-  have fF := (eq10CycleBand_isCompact hF).measure_lt_top.ne
+  have fF : volume (eq10CycleBand F) ≠ ⊤ :=
+    (eq10CycleBand_isCompact hF).measure_lt_top.ne
   let rate := C182LargeR.shiftRate M Amax + Real.log (8 * ((64 / Real.pi) * (d : ℝ)) ^ 2)
   let aRate := (Real.pi * Real.log 4) / 16
   have haRate : 0 < aRate := by

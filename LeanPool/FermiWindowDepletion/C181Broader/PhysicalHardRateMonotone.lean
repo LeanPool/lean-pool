@@ -40,7 +40,8 @@ private theorem compact_singular_data {d : ℕ} (hd : 0 < d) (A F : Set (Physica
     (hA : IsCompact A) (hF : IsCompact F) (R : ℝ) (hR : 1 ≤ R) : SpatialGramData (eq10PlaneInside F
       (R • A)) := by
   have gap := eq10PlaneInside_norm_lt_one_of_compact hd hA hF hR
-  have ff := (eq10CycleBand_isCompact hF).measure_lt_top.ne
+  have ff : volume (eq10CycleBand F) ≠ ⊤ :=
+    (eq10CycleBand_isCompact hF).measure_lt_top.ne
   exact spatialGramData_of_trace (eq10PlaneInside F (R • A)) gap
     (fun v hv t => eq10PlaneInside_traceBudget hF.measurableSet ff (hA.smul R).measure_lt_top.ne
       v hv t)
