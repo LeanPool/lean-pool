@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Divisor sums, the Legendre symbol at 3, perfect powers and two series
+  name: Divisor sums, the Legendre symbol at 3, perfect powers, two series and 2 cos(2π/n)
   description: Formalizes results used in the Lean development of Euler's papers.
     For d > 0 and k ≥ 2, k σ(d) < σ(dk), so the abundancy index σ(n)/n increases strictly
     along proper multiples. A number n coprime to σ(n) is the only number with index
@@ -16,7 +16,13 @@ project:
     exactly when its digits in a base b ≥ 2 are eventually periodic. For squarefree
     n, every residue a modulo n satisfies a^(k λ(n) + 1) = a, where λ is the Carmichael
     function. For n ≠ 0 the identity with k = 1 characterizes squarefree n. For a
-    Carmichael number n, every residue a satisfies a^n = a.
+    Carmichael number n, every residue a satisfies a^n = a. Lehmer's theorem identifies
+    the minimal polynomial Ψₙ of 2 cos(2π/n) over ℤ for n ≥ 3, as Xᵈ Ψₙ(X + X⁻¹) equals
+    the cyclotomic polynomial Φₙ, with 2d = φ(n). Hence Ψₚ ≡ (X − 2)^((p−1)/2) and
+    Ψ₂ₚ ≡ (X + 2)^((p−1)/2) modulo an odd prime p. For a root α of Ψₙ in a field, the
+    matrix [[α, −1], [1, 0]] has order n in characteristic 0. In characteristic p, with
+    n = pʳ m and p ∤ m, its order is m when m > 2, p when m = 1 (then α = 2), and 2p when
+    m = 2 (then α = −2).
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -30,6 +36,7 @@ classification:
   - 40A05
   - 11A63
   - 11A51
+  - 11R18
 sources:
 - title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
   id: https://github.com/Commutator-IO/EulerArchivesProofs
@@ -40,6 +47,11 @@ related_formalizations:
   id: https://github.com/Commutator-IO/EulerArchivesProofs
   relationship: adapts
   note: 'Source revision recorded on import: e659750d1817ed857ca4d2ff2f6bc2acd6fe23d0.'
+- name: Commutator-IO/GrothendieckArchivesProofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs
+  relationship: adapts
+  note: The minimal polynomial of 2 cos(2π/n) and the order of [[α, −1], [1, 0]] were first
+    written there and generalised here.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -53,6 +65,9 @@ status:
   - declaration: hasSum_one_div_two_mul_add_one_pow
   - declaration: Real.exists_ratCast_eq_iff_digits_eventually_periodic
   - declaration: Squarefree.zmod_pow_mul_carmichael_add_one
+  - declaration: Polynomial.compAddInv_minpoly_two_mul_cos
+  - declaration: Polynomial.map_minpoly_two_mul_cos_prime
+  - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt
   - declaration: ArithmeticFunction.mul_sigma_one_le_sigma_one_mul
   - declaration: ArithmeticFunction.le_sigma_one
   - declaration: ArithmeticFunction.mul_sigma_one_ne_of_lt
@@ -68,6 +83,14 @@ status:
   - declaration: Nat.squarefree_of_forall_zmod_pow_add_one_eq
   - declaration: Nat.squarefree_iff_forall_zmod_pow_carmichael_add_one
   - declaration: Nat.IsCarmichael.zmod_pow_eq_self
+  - declaration: Polynomial.two_mul_natDegree_minpoly_two_mul_cos
+  - declaration: Polynomial.isRoot_cyclotomic_of_aeval_minpoly_two_mul_cos
+  - declaration: Polynomial.map_minpoly_two_mul_cos_two_mul_prime
+  - declaration: Matrix.orderOf_eq_orderOf_of_add_inv
+  - declaration: Matrix.orderOf_eq_lcm_of_mul_self_eq_one
+  - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos
+  - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_prime_pow
+  - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_two_mul_prime_pow
 automation:
   methods:
   - method: other

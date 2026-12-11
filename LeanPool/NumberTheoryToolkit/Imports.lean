@@ -9,7 +9,9 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.NumberTheoryToolkit
 public import LeanPool.NumberTheoryToolkit.ChineseRemainderSolvable
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
+public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
+public import LeanPool.NumberTheoryToolkit.OrderOfTraceMatrix
 public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
 public import LeanPool.NumberTheoryToolkit.PrimesBelowProduct
 public import LeanPool.NumberTheoryToolkit.RationalDigitsPeriodic
