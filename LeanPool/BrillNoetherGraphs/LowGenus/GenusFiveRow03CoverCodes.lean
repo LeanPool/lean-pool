@@ -183,10 +183,56 @@ def rowEndpointCodes : List (List (ℕ × ℕ)) :=
 private def rowWitnessLookup (index : ℕ) : AnchorWitness 12 8 12 :=
   witnesses.getD index defaultWitness
 
+/-- Check the row codes of a consecutive group of witnesses. -/
+private noncomputable def checkEndpointCodeRange {vertices edges : ℕ}
+    (core : ExplicitPotential.Core vertices edges)
+    (anchor : Fin vertices) (witness : ℕ → AnchorWitness edges vertices edges)
+    (dictionary : List (AffineForm edges)) (table : List (List (ℕ × ℕ)))
+    (start count : ℕ) : Bool :=
+  (List.range' start count).all fun index =>
+    let certificate := (constantWitnessCell core (witness index)).certificate
+    allFinFold fun edge : Fin edges =>
+      let codes := endpointCodes table index edge.val
+      AffineForm.kernelEqual (decodeRow dictionary codes.1) (certificate.lowerForm anchor edge) &&
+      AffineForm.kernelEqual (decodeRow dictionary codes.2) (certificate.upperForm anchor edge)
+
+/-- Check disjoint witness ranges separately to limit the kernel reduction cache. -/
+private theorem checkEndpointCodes_of_ranges {vertices edges : ℕ}
+    {core : ExplicitPotential.Core vertices edges}
+    {anchor : Fin vertices} {witness : ℕ → AnchorWitness edges vertices edges}
+    {dictionary : List (AffineForm edges)} {table : List (List (ℕ × ℕ))}
+    {cut : ℕ}
+    (prefixChecked : checkEndpointCodeRange core anchor witness dictionary table 0 cut = true)
+    (suffixChecked : checkEndpointCodeRange core anchor witness dictionary table
+      cut (table.length - cut) = true) :
+    checkEndpointCodes core anchor witness dictionary table = true := by
+  unfold checkEndpointCodes
+  rw [allFinFold_eq, allFin_eq_true_iff]
+  intro index
+  by_cases before : index.val < cut
+  · exact List.all_eq_true.mp prefixChecked index.val
+      (List.mem_range'.mpr ⟨index.val, before, by simp⟩)
+  · have within : index.val ∈ List.range' cut (table.length - cut) := by
+      apply List.mem_range'.mpr
+      exact ⟨index.val - cut, by omega, by omega⟩
+    exact List.all_eq_true.mp suffixChecked index.val within
+
+private theorem firstEndpointCodesChecked :
+    checkEndpointCodeRange row03Core 0 rowWitnessLookup rowCodeDictionary
+      (expandEndpointCodes 12 rowEndpointCodes) 0 25 = true := by
+  decide +kernel
+
+private theorem remainingEndpointCodesChecked :
+    checkEndpointCodeRange row03Core 0 rowWitnessLookup rowCodeDictionary
+      (expandEndpointCodes 12 rowEndpointCodes) 25
+      ((expandEndpointCodes 12 rowEndpointCodes).length - 25) = true := by
+  decide +kernel
+
 private theorem rowEndpointCodesChecked :
     checkEndpointCodes row03Core 0 rowWitnessLookup rowCodeDictionary
       (expandEndpointCodes 12 rowEndpointCodes) = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact checkEndpointCodes_of_ranges firstEndpointCodesChecked remainingEndpointCodesChecked
 
 private theorem rowSegmentCodesChecked :
     allFinFold (fun edge : Fin 12 =>
