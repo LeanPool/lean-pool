@@ -20,14 +20,8 @@ namespace C181Broader
 /-- The cycle-frequency measure of an actual compact angular band is
 finite, using the original radius-independent (2π)⁻¹ scale. -/
 theorem eq14_compact_cycle_band_finite {d : ℕ} (F : Set (PhysicalSpace d)) (hF : IsCompact F) :
-    IsFiniteMeasure (volume.restrict (eq10CycleBand F)) := by
-  have hp : 0 < 2 * Real.pi := by positivity
-  have hEq : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-    ext p
-    change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-    rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero hp.ne'), inv_inv]
-  rw [hEq]
-  exact isFiniteMeasure_restrict.mpr (hF.smul _).measure_lt_top.ne
+    IsFiniteMeasure (volume.restrict (eq10CycleBand F)) :=
+  eq10CycleBand_restrict_finite hF
 
 /-- At each true real radius R≥1 there is one native factor occupation
 family, chosen before the positive power index. Every original spatial

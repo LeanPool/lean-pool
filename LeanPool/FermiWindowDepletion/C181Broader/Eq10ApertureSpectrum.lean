@@ -34,6 +34,41 @@ namespace C181Broader
 @[expose] def eq10CycleBand {d : ℕ} (F : Set (PhysicalSpace d)) : Set (PhysicalSpace d) :=
   {p | (2 * Real.pi) • p ∈ F}
 
+/-- Convert the angular-frequency body to cycle-frequency coordinates. -/
+theorem eq10CycleBand_eq_smul {d : ℕ} (F : Set (PhysicalSpace d)) :
+    eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
+  have hπ : 0 < 2 * Real.pi := by positivity
+  ext p
+  change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
+  rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero hπ.ne'), inv_inv]
+
+/-- The cycle-frequency body of a compact angular body is compact. -/
+theorem eq10CycleBand_isCompact {d : ℕ} {F : Set (PhysicalSpace d)} (hF : IsCompact F) :
+    IsCompact (eq10CycleBand F) := by
+  rw [eq10CycleBand_eq_smul]
+  exact hF.smul _
+
+/-- Lebesgue measure restricted to a compact frequency band is finite. -/
+theorem eq10CycleBand_restrict_finite {d : ℕ} {F : Set (PhysicalSpace d)} (hF : IsCompact F) :
+    IsFiniteMeasure (volume.restrict (eq10CycleBand F)) :=
+  isFiniteMeasure_restrict.mpr (eq10CycleBand_isCompact hF).measure_lt_top.ne
+
+/-- Compact windows supply positive norm bounds for both the cycle-frequency and spatial bodies. -/
+theorem eq10_compact_body_norm_bounds {d : ℕ} {A F : Set (PhysicalSpace d)}
+    (hA : IsCompact A) (hF : IsCompact F) :
+    ∃ M L : ℝ, 1 ≤ M ∧ 1 ≤ L ∧ (∀ p ∈ eq10CycleBand F, ‖p‖ ≤ M) ∧ ∀ x ∈ A, ‖x‖ ≤ L := by
+  obtain ⟨L, hLB⟩ := hA.isBounded.subset_closedBall 0
+  obtain ⟨M, hMB⟩ := (eq10CycleBand_isCompact hF).isBounded.subset_closedBall 0
+  refine ⟨max M 1, max L 1, le_max_right _ _, le_max_right _ _, ?_, ?_⟩
+  · intro p hp
+    have h := hMB hp
+    rw [Metric.mem_closedBall, dist_zero_right] at h
+    exact h.trans (le_max_left _ _)
+  · intro x hx
+    have h := hLB hx
+    rw [Metric.mem_closedBall, dist_zero_right] at h
+    exact h.trans (le_max_left _ _)
+
 private theorem eq10CycleBand_measurable {d : ℕ} {F : Set (PhysicalSpace d)} (hF : MeasurableSet
   F) :
     MeasurableSet (eq10CycleBand F) :=
@@ -123,15 +158,12 @@ private theorem planeInside_kernel {d : ℕ} {F : Set (PhysicalSpace d)} (hF : M
   exact (LpToLpRestrictCLM_coeFn ℂ H (v : PhysicalL2 d)).trans
     (hp.trans (K.operator_rep (ν := volume.restrict H) (planeFrequency F v)).symm)
 
-private theorem eq10CycleBand_volume {d : ℕ} (F : Set (PhysicalSpace d)) :
+/-- Cycle-frequency volume includes the physical dilation factor in every dimension. -/
+theorem eq10CycleBand_volume {d : ℕ} (F : Set (PhysicalSpace d)) :
     volume.real (eq10CycleBand F) = volume.real F / (2 * Real.pi) ^ d := by
   have hπ : 0 < 2 * Real.pi := by positivity
-  have eq : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-    ext p
-    change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-    rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero hπ.ne'), inv_inv]
-  rw [eq, MeasureTheory.measureReal_def, Measure.addHaar_smul_of_nonneg _ (inv_nonneg.mpr hπ.le),
-    ENNReal.toReal_mul]
+  rw [eq10CycleBand_eq_smul, MeasureTheory.measureReal_def,
+    Measure.addHaar_smul_of_nonneg _ (inv_nonneg.mpr hπ.le), ENNReal.toReal_mul]
   rw [ENNReal.toReal_ofReal (by positivity), finrank_euclideanSpace, Fintype.card_fin, inv_pow,
     div_eq_mul_inv,
     mul_comm]
@@ -316,6 +348,17 @@ theorem eq10PlaneInside_norm_lt_one {d : ℕ} (hd : 0 < d)
   have ht : Real.sqrt (1 - e) < 1 := (sq_lt_sq₀ (Real.sqrt_nonneg _) zero_le_one).mp (by
     rw [Real.sq_sqrt hs, one_pow]; linarith only [he])
   exact hnorm.trans_lt ht
+
+/-- A compact fixed body at any radius at least one has a strict plane-aperture gap. -/
+theorem eq10PlaneInside_norm_lt_one_of_compact {d : ℕ} (hd : 0 < d)
+    {A F : Set (PhysicalSpace d)} (hA : IsCompact A) (hF : IsCompact F)
+    {R : ℝ} (hR : 1 ≤ R) : ‖eq10PlaneInside F (R • A)‖ < 1 := by
+  obtain ⟨M, L, hM, hL, hFreq, hSp⟩ := eq10_compact_body_norm_bounds hA hF
+  refine eq10PlaneInside_norm_lt_one hd hF.measurableSet (hA.smul R).measurableSet hM
+    (zero_le_one.trans hL) hR hFreq ?_
+  rintro _ ⟨x, hx, rfl⟩
+  rw [norm_smul, Real.norm_of_nonneg (zero_le_one.trans hR), mul_comm L]
+  exact mul_le_mul_of_nonneg_left (hSp x hx) (zero_le_one.trans hR)
 
 private theorem eq10TorusBand_finite {d : ℕ} (K : Finset (Fin d → ℤ)) :
     Module.Finite ℂ (eq10TorusBand K) := by

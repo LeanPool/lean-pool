@@ -24,20 +24,6 @@ private theorem eq10CycleBand_measurable {d : ℕ} {F : Set (PhysicalSpace d)} (
     MeasurableSet (eq10CycleBand F) :=
   hF.preimage (continuous_const_smul (2 * Real.pi : ℝ)).measurable
 
-private theorem eq10CycleBand_volume {d : ℕ} (F : Set (PhysicalSpace d)) :
-    volume.real (eq10CycleBand F) = volume.real F / (2 * Real.pi) ^ d := by
-  have hπ : 0 < 2 * Real.pi := by positivity
-  have eq : eq10CycleBand F = ((2 * Real.pi)⁻¹ : ℝ) • F := by
-    ext p
-    change (2 * Real.pi) • p ∈ F ↔ p ∈ ((2 * Real.pi)⁻¹ : ℝ) • F
-    rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero hπ.ne'), inv_inv]
-  rw [eq, MeasureTheory.measureReal_def, Measure.addHaar_smul_of_nonneg _ (inv_nonneg.mpr hπ.le),
-    ENNReal.toReal_mul]
-  rw [ENNReal.toReal_ofReal (by positivity), finrank_euclideanSpace, Fintype.card_fin, inv_pow,
-    div_eq_mul_inv,
-    mul_comm]
-  rfl
-
 private theorem fixedBody_plane_scaled_volume {d : ℕ} {R : ℝ} (hR : 0 ≤ R)
     (A : Set (PhysicalSpace d)) :
     volume.real (R • A) = R^d * volume.real A := by
