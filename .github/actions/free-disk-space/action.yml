@@ -9,8 +9,10 @@ description: >-
   the later save fails with "No space left on device". Tools that later
   steps install under /opt/hostedtoolcache (uv) stay: only named runtimes
   are deleted there. The deletions run side by side, which takes about a
-  third of the time of one after another. Run it before the first cache
-  restore; Workflow Lint enforces that.
+  third of the time of one after another. The action then puts `.lake` on a
+  compressed filesystem, where the pool build takes under a third of its size.
+  Run it after the checkout and before the first cache restore; Workflow
+  Lint enforces that.
 runs:
   using: composite
   steps:
@@ -47,6 +49,35 @@ runs:
         sudo rm -rf /usr/local/lib/android
         wait
         df -h /
+    # The pool build grows with every import and the runner's disk does not:
+    # on December 11, 2026 the build was 79 GiB of files, which zstd stores in
+    # 22. So everything a job keeps under `.lake` (the pool build, the Lake
+    # packages, artifacts staged beside them) lives in a compressed btrfs
+    # filesystem inside one sparse file. The caches keep their format: a
+    # restore unpacks into it and a save reads from it. There is no fallback
+    # to the plain disk, because the build would soon not fit there. The
+    # file may grow to 100 GiB of the 126 GiB that the cleanup leaves free;
+    # the rest is for the cache archives, which are written outside it.
+    - name: Keep .lake on a compressed filesystem
+      shell: bash
+      run: |
+        set -euo pipefail
+        lake="$GITHUB_WORKSPACE/.lake"
+        if mountpoint -q "$lake"; then
+          exit 0
+        fi
+        if [ -n "$(ls -A "$lake" 2> /dev/null)" ]; then
+          echo "::error::$lake is not empty: prepare the disk before anything writes there."
+          exit 1
+        fi
+        image="$RUNNER_TEMP/lean-pool-lake.btrfs"
+        truncate -s 100G "$image"
+        device=$(sudo losetup --find --show --direct-io=on "$image")
+        sudo mkfs.btrfs -q -m single -d single "$device"
+        mkdir -p "$lake"
+        sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"
+        sudo chown "$(id -u):$(id -g)" "$lake"
+        df -h / "$lake"
     # The peaks are inside cache steps, which delete their archive when they
     # end, so only sampling sees them. `report-disk-headroom` reads this file.
     - name: Sample free disk space until the job ends

@@ -18,6 +18,10 @@ runs:
         fi
         lowest_gib=$((lowest / 1073741824))
         echo "Lowest free disk space during this job: $lowest_gib GiB"
+        if mountpoint -q "$GITHUB_WORKSPACE/.lake"; then
+          held=$(df -B1 --output=used "$GITHUB_WORKSPACE/.lake" | tail -n 1)
+          echo "The compressed .lake filesystem holds $((held / 1073741824)) GiB at the end of this job"
+        fi
         if [ "$GITHUB_REF" = refs/heads/main ] && [ "$lowest_gib" -lt 20 ]; then
           echo "::warning title=Runner disk nearly full::Only $lowest_gib GiB of the runner's disk stayed free while this job held the whole-pool build. With none left the pool build cache can no longer be saved or restored."
         fi

@@ -179,9 +179,12 @@ jobs:
             printf 'artifactEndpoint = "https://cache.taucetiproject.org/artifacts"\n'
             printf 'revisionEndpoint = "https://cache.taucetiproject.org/revisions"\n'
           } > "$configuration"
+          # Lake hard-links each built file into its artifact cache, and copies
+          # it when the two are on different filesystems. `.lake` is its own
+          # filesystem, so the cache lives there, beside the build.
           {
             echo "LAKE_CONFIG=$configuration"
-            echo "LAKE_CACHE_DIR=$RUNNER_TEMP/lake-cache"
+            echo "LAKE_CACHE_DIR=$GITHUB_WORKSPACE/.lake/artifact-cache"
           } >> "$GITHUB_ENV"
 
       # Mappings only: the build downloads just the artifacts its shard needs.

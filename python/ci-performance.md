@@ -112,6 +112,22 @@ deletes the dependencies before it saves the pool build: the toolchain and the
 compiled packages take about 15 GiB, and the archive of the build is written
 beside the build. Workflow Lint (`lean_pool.workflow_disk`) checks both.
 
+The build itself outgrows the runner's 145 GiB disk: it was 62 GiB on
+2026-12-09 and 79 GiB two days later. Since then the `free-disk-space` action
+creates a btrfs filesystem with zstd compression in a sparse file and mounts
+it at `.lake`, before the first cache restore. In two jobs of run 48872925811
+that differed only in this, the 79 GiB build and the dependencies left 101 GiB
+of the disk free where the plain disk had 30. The restore step took 489
+seconds against 624, the build that followed 730 against 848, and reading and
+compressing the build as a cache save does 222 against 386; Lake recompiled
+no pool module in either. The caches keep their format: a restore unpacks
+into the filesystem and a save reads from it, so a job with and a job without
+it can share a cache. Hard links and renames between the build and the
+staging directories beside it stay inside one filesystem.
+Workflow Lint requires the mount, from the action or an exact inline copy of
+its script, before every restore of the pool build.
+`report-disk-headroom` prints what the filesystem holds when a job ends.
+
 ## Incremental exposition extraction
 
 `lake env bash scripts/exposition/extract-all.sh` still runs each project in its
