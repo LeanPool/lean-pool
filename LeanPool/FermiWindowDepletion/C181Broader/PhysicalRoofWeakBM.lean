@@ -7,6 +7,7 @@ module
 public import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Basic
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -18,6 +19,25 @@ open MeasureTheory Set
 open scoped Pointwise
 namespace C181Broader
 
+private def roofProductSplit (d : ℕ) : (Fin (d + 1) → ℝ) ≃ᵐ ((Fin d → ℝ) × ℝ) :=
+  (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (d + 1) ↦ ℝ) 0).trans MeasurableEquiv.prodComm
+
+/-- The Euclidean coordinates for a roof put the zeroth coordinate last. -/
+def roofEuclideanCoordinates (d : ℕ) : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] ((Fin d → ℝ) × ℝ) :=
+  (show EuclideanSpace ℝ (Fin (d + 1)) ≃ₗ[ℝ] ((Fin d → ℝ) × ℝ) from
+    { toEquiv :=
+        ((MeasurableEquiv.toLp 2 (Fin (d + 1) → ℝ)).symm.trans (roofProductSplit d)).toEquiv
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }).toContinuousLinearEquiv
+
+/-- The Euclidean and product-space roof coordinates have the same volume. -/
+theorem roofEuclideanCoordinates_measurePreserving (d : ℕ) :
+    MeasurePreserving (roofEuclideanCoordinates d) := by
+  have splitPreserves : MeasurePreserving (roofProductSplit d) :=
+    Measure.measurePreserving_swap.comp (volume_preserving_piFinSuccAbove (fun _ ↦ ℝ) 0)
+  exact splitPreserves.comp
+    (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin (d + 1)))
+
 /-- Transport the Tau Ceti Brunn–Minkowski inequality to the actual product-space roof. -/
 theorem physical_roof_weak_BM {d : ℕ} (K : Fin 3 → Set ((Fin d → ℝ) × ℝ))
     (kc : ∀ i, IsCompact (K i)) (kne : ∀ i, (K i).Nonempty)
@@ -25,18 +45,13 @@ theorem physical_roof_weak_BM {d : ℕ} (K : Fin 3 → Set ((Fin d → ℝ) × �
     (mass : ∀ i, (volume (K i)).toReal = J i / 2) :
     (J 0)^((d : ℝ) + 1)⁻¹ + (J 1)^((d : ℝ) + 1)⁻¹ ≤ (J 2)^((d : ℝ) + 1)⁻¹ := by
   classical
-  let split : (Fin (d + 1) → ℝ) ≃ᵐ ((Fin d → ℝ) × ℝ) :=
-    (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (d + 1) ↦ ℝ) 0).trans MeasurableEquiv.prodComm
-  let coords := (MeasurableEquiv.toLp 2 (Fin (d + 1) → ℝ)).symm
-  let e := coords.trans split
-  have splitPreserves : MeasurePreserving split :=
-    Measure.measurePreserving_swap.comp (volume_preserving_piFinSuccAbove (fun _ ↦ ℝ) 0)
-  have mp : MeasurePreserving e :=
-    splitPreserves.comp (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin (d + 1)))
+  let e := (roofEuclideanCoordinates d).toHomeomorph.toMeasurableEquiv
+  have mp : MeasurePreserving e := roofEuclideanCoordinates_measurePreserving d
   let T (i : Fin 3) := e ⁻¹' K i
   have non i : (T i).Nonempty := (kne i).preimage e.surjective
   have meas : MeasurableSet (T 1) := e.measurable (kc 1).measurableSet
-  have add (p q : EuclideanSpace ℝ (Fin (d + 1))) : e (p + q) = e p + e q := rfl
+  have add (p q : EuclideanSpace ℝ (Fin (d + 1))) : e (p + q) = e p + e q :=
+    map_add (roofEuclideanCoordinates d) p q
   have changeSet : T 0 + T 1 = e ⁻¹' (K 0 + K 1) := by
     ext z
     constructor

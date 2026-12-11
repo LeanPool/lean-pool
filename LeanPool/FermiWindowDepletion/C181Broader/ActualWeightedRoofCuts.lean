@@ -37,8 +37,8 @@ private theorem scaled_roof_root {d : ℕ} {a x : ℝ} (ap : 0 < a) (xp : 0 ≤ 
   rw [Real.mul_rpow (pow_nonneg ap.le _) xp, ← Real.rpow_natCast, Nat.cast_add, Nat.cast_one,
     Real.rpow_rpow_inv ap.le (by positivity : (d : ℝ) + 1 ≠ 0)]
 
-/-- Weighted (no a+b=1 condition) weak BM on the actual spatial-frequency roof
-coordinate space. This is used on unbalanced sublevel cuts, not as an equality axiom. -/
+/-- Positive-weight Brunn–Minkowski inequality for the spatial-frequency roof
+coordinate space, used in the pressure–volume readback. -/
 theorem actual_weighted_roof_volume_BM {d : ℕ} (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (X Y Z : Set ((Fin d → ℝ) × ℝ)) (xc : IsCompact X) (yc : IsCompact Y) (zc : IsCompact Z)
     (xp : 0 < (volume X).toReal) (yp : 0 < (volume Y).toReal)

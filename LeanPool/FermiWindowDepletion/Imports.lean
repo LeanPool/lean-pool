@@ -8,9 +8,6 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.FermiWindowDepletion
 public import LeanPool.FermiWindowDepletion.C181Broader.ActualConvexNativeHoleLaw
-public import LeanPool.FermiWindowDepletion.C181Broader.ActualEqualWeightReduction
-public import LeanPool.FermiWindowDepletion.C181Broader.ActualNormalizedRoofTranslation
-public import LeanPool.FermiWindowDepletion.C181Broader.ActualProjectedQuantilesTranslate
 public import LeanPool.FermiWindowDepletion.C181Broader.ActualRoofHomothetyConverse
 public import LeanPool.FermiWindowDepletion.C181Broader.ActualWeightedRoofCuts
 public import LeanPool.FermiWindowDepletion.C181Broader.ArbitraryConvexFermiHole
@@ -284,7 +281,6 @@ public import LeanPool.FermiWindowDepletion.C181Broader.HardRoofSameGradeProduct
 public import LeanPool.FermiWindowDepletion.C181Broader.HardRoofThreeActualBodies
 public import LeanPool.FermiWindowDepletion.C181Broader.HardShapeEqualityIff
 public import LeanPool.FermiWindowDepletion.C181Broader.HypographHausdorffVolume
-public import LeanPool.FermiWindowDepletion.C181Broader.MixedQuantileRigidity
 public import LeanPool.FermiWindowDepletion.C181Broader.ObservedCanonicalHardRate
 public import LeanPool.FermiWindowDepletion.C181Broader.ObservedUncenteredFermiHole
 public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalHardRateBothVariables
@@ -292,12 +288,7 @@ public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalHardRateMonotone
 public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalHardRateTranslationsAndDilations
 public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalInverseTranspose
 public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalLinearHaarTransport
-public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalMidpointQuantileComparison
-public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofQuantileExistence
-public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofQuantileInverse
-public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofQuantileOrder
 public import LeanPool.FermiWindowDepletion.C181Broader.PhysicalRoofWeakBM
-public import LeanPool.FermiWindowDepletion.C181Broader.ProjectedLawsAndCentroids
 public import LeanPool.FermiWindowDepletion.C181Broader.ReverseCellAverage
 public import LeanPool.FermiWindowDepletion.C181Broader.TrueAngularTranslation
 public import LeanPool.FermiWindowDepletion.C181Broader.TruePhysicalCoefficientExchange
