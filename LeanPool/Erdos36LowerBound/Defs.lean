@@ -19,8 +19,9 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Core Definitions for Erdős Problem #36 (Minimum Overlap Problem)
 
-The overlap and minimum are adapted from `FormalConjectures/ErdosProblems/36.lean`
-(copyright 2025 The Formal Conjectures Authors, Apache 2.0).
+`Overlap`, `MaxOverlap`, `M`, and `MinOverlapQuotient` are adapted from
+`FormalConjectures/ErdosProblems/36.lean` (copyright 2025 The Formal Conjectures Authors,
+Apache 2.0).
 -/
 
 @[expose] public section

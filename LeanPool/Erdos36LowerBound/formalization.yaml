@@ -20,6 +20,11 @@ related_formalizations:
 - name: hhmm-umr/erdos-36-lower-bound
   id: https://github.com/hhmm-umr/erdos-36-lower-bound/tree/f6e6945ff01d8a3170f05c0c16c5d9737f861df8
   relationship: adapts
+- name: Formal Conjectures overlap lemmas by Will Blair
+  id: https://github.com/google-deepmind/formal-conjectures/commit/37993ec3ed2163822e02bb32eef0fc8c9a9dc7b8
+  relationship: adapts
+  note: Umaru's release reuses the proofs of overlap_le_card_left, bddAbove_range_overlap, and
+    maxOverlap_le_card_left from the Apache-2.0 Formal Conjectures development.
 - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000043&version=1
   relationship: other
   note: Palomar Registry entry for the upstream formalization.

@@ -28,6 +28,11 @@ cross-correlation $\Lambda = f \star g$ on $[-2, 2]$.
 
 All integral identities (moments, even bilinear forms, and Fourier inner products) are derived
 purely via the 1D Fundamental Theorem of Calculus with zero Fubini or asymptotic error.
+
+The proofs of `overlap_le_card_left`, `bddAbove_range_overlap`, and `maxOverlap_le_card_left`
+are from Will Blair's work in `FormalConjectures/ErdosProblems/36.lean`, via Umaru's release.
+The original file is copyright 2025 The Formal Conjectures Authors and is licensed under Apache 2.0.
+[Source commit](https://github.com/google-deepmind/formal-conjectures/commit/37993ec3ed21)
 -/
 
 @[expose] public section
