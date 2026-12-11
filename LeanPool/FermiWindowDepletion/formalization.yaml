@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Convex geometry of empty and underfilled windows in an ideal Fermi gas
+  description: C181 Broad v0.7 Pass B2. Fixed-body hard-hole rates, confinement profiles and subtypical
+    count asymptotics, negative-field pressure in both placements, and the two observed comparisons
+    in Corollary 3 for an ideal Fermi gas.
+  authors:
+  - AbPh contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60G55
+  - 52A39
+sources:
+- title: Convex geometry of empty and underfilled windows in an ideal Fermi gas
+  relationship: formalizes
+  id: https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Mark Gladden
+  type: paper
+  location: C181 Broad v0.7 Pass B2, Theorems 1–3 and Corollary 3, pp. 2–4.
+  sha256: 890e8e1da4b3df5e9656a449d12cc3bccb981816d8ef4d844e9c1aedbcb99486
+- type: paper
+  title: Hole probability for noninteracting fermions in a d-dimensional trap
+  authors:
+  - G. Gouraud
+  - P. Le Doussal
+  - G. Schehr
+  id: https://doi.org/10.1209/0295-5075/ac4aca
+  relationship: background
+  note: Prior isotropic free-fermion hole asymptotics provide context for the fixed spatial and momentum
+    convex-body hard-hole law.
+- type: paper
+  title: The sine process under the influence of a varying potential
+  authors:
+  - T. Bothner
+  - P. Deift
+  - A. Its
+  - I. Krasovsky
+  id: https://doi.org/10.1063/1.5050394
+  relationship: background
+  note: One-dimensional varying-field sine-process asymptotics underlie the pressure and local-depletion
+    comparison discussed in the manuscript.
+- type: paper
+  title: The Brunn–Minkowski inequality
+  authors:
+  - R. J. Gardner
+  id: https://doi.org/10.1090/S0273-0979-02-00941-2
+  relationship: background
+  note: Classical convex-geometric volume inequalities provide background for the submitted roof and
+    pressure inequalities and their equality cases.
+related_formalizations:
+- name: VanGogh7777/c181-lean
+  id: https://github.com/VanGogh7777/c181-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: bdf023263af9426a0f743451197e8c33e8bbbe1a.'
+- id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/MeasureTheory/Measure/Lebesgue/BrunnMinkowski/Basic.lean
+  relationship: builds-on
+  note: The roof inequality transports Tau Ceti’s Brunn–Minkowski theorem through the volume-preserving
+    Euclidean coordinate map.
+- id: https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Fourier/Convolution.lean
+  relationship: builds-on
+  note: The physical autocorrelation uses Moritz Doll’s classical Fourier convolution theorem.
+- id: https://github.com/LeanPool/lean-pool/tree/e46fd040a7f73f301f75c1c32165616922e777fc/LeanPool/C182DirectionalRank
+  relationship: builds-on
+  note: The port imports existing operator, Fourier, and Fredholm modules owned by the C182 project.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C181Broader.fixed_body_hard_hole_and_strict_shape
+  - declaration: C181Broader.eq16_actual_original_theorem2_with_limits
+  - declaration: C181Broader.eq14_canonical_profile_unique_for_any_caps
+  - declaration: C181Broader.cor3_actual_pressure_and_depletion_dual
+  - declaration: C181Broader.eq21_actual_native_pressure_bm
+  - declaration: C181Broader.eq21_actual_native_spatial_pressure_bm
+  - declaration: C181Broader.eq22_actual_canonical_pressure_scale
+  - declaration: C181Broader.cor3_actual_observed_symmetral_strict
+  - declaration: C181Broader.cor3_actual_spherical_sea_width_ball_observed
+  scope: Fixed-body Theorems 1–3 and both Corollary 3 comparisons. The entire selected Theorem 2,
+    including the profile and its convergence and moment identities, assumes ordered determinantal
+    count laws and almost-everywhere measurable counts at every real radius R ≥ 1. The selected statements prove
+    convergence of the Cartesian-power Fredholm hard-hole costs to the profile moments and connect
+    the actual deterministic pressure limit to the pressure used by the shape and scaling laws.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated. Mark Gladden directed the research
+    and supervised the manuscript. The AbPh workflow, DOT, and OpenAI Codex contributed most of the
+    Lean proofs and port.
+review:
+  status: Mechanical verification and internal source-fidelity review
+  notes: The upstream manuscript discloses human direction and AI contributions on printed p. 7.
+fidelity:
+  divergences: The formalization tracks the fixed-body selection. The selected Theorem 2 retains the
+    ordered determinantal laws and almost-everywhere measurability of counts for its entire conclusion. The separate selected
+    C181Broader.cor3_actual_pressure_and_depletion_dual gives the deterministic pressure limit and
+    identifies it with the profile integral from the geometric hypotheses alone. The separate rectangle
+    result and positive counting-field extension are outside this scope.
