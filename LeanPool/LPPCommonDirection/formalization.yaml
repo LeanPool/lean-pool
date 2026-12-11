@@ -4,10 +4,11 @@ project:
   name: Geodesics with a common direction in the planar corner growth model
   description: Classifies face-directed semi-infinite geodesics in directed last-passage
     percolation with i.i.d. site weights through the two extreme Busemann cocycles.
-    For atomless weights, one shift-invariant event works for all roots and faces,
-    and every path directed into an interior face is its leftmost or rightmost geodesic.
-    The two can coincide. The supporting development constructs the direction-indexed Busemann
-    process and proves existence, uniqueness, and differentiability of the shape function.
+    For atomless weights, one shift-invariant event works for all roots and faces.
+    For each root, every semi-infinite geodesic directed into an interior face is
+    the leftmost or rightmost geodesic into that face. The two can coincide.
+    The supporting development constructs the direction-indexed Busemann process
+    and proves existence, uniqueness, and differentiability of the shape function.
   authors:
   - Christopher Janjigian
   - Firas Rassoul-Agha
