@@ -6,7 +6,9 @@ import argparse
 import hashlib
 import json
 import logging
+import re
 import subprocess
+import tomllib
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -24,6 +26,36 @@ CACHE_PREFIXES = (
     "DocsState-v1-",
     "Exposition-v1-",
 )
+
+
+# One finished Lake job that compiled a module, with or without diagnostics.
+BUILT_MODULE = re.compile(r"^\S+ \[\d+/\d+\] Built ([^\s:]+)")
+
+
+def local_roots(root: Path) -> set[str]:
+    """Name the first component of every module this repository's package owns."""
+    package = tomllib.loads((root / "lakefile.toml").read_text())
+    roots: set[str] = set()
+    for library in package.get("lean_lib", []):
+        roots.update(library.get("roots") or [library["name"]])
+    for executable in package.get("lean_exe", []):
+        roots.add(executable.get("root") or executable["name"])
+    return {name.split(".")[0] for name in roots}
+
+
+def compiled_dependency_modules(log: str, local: set[str]) -> int:
+    """Count the modules of other packages that a Lake build log compiled.
+
+    The dependency cache holds what the pool imported when it was saved. A
+    module compiled here is one that the cache lacks, and that every job
+    compiles again until the cache is replaced.
+    """
+    compiled = set()
+    for line in log.splitlines():
+        match = BUILT_MODULE.match(line)
+        if match and match.group(1).split(".")[0] not in local:
+            compiled.add(match.group(1))
+    return len(compiled)
 
 
 def build_revision(root: Path, reference: str = "HEAD") -> str:
@@ -190,7 +222,7 @@ def prune_cache(
 
 
 def main() -> None:
-    """Print a build identity or prune main caches after replacement."""
+    """Print a build identity, count compiled dependencies or prune main caches."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     revision = commands.add_parser("revision")
@@ -200,10 +232,19 @@ def main() -> None:
     prune.add_argument(
         "--key", help="Replacement key; omit to prune all known families"
     )
+    dependency_builds = commands.add_parser("dependency-builds")
+    dependency_builds.add_argument("--log", type=Path, required=True)
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="cache: %(message)s")
     if arguments.command == "revision":
         print(build_revision(Path.cwd(), arguments.ref))
+    elif arguments.command == "dependency-builds":
+        compiled = compiled_dependency_modules(
+            arguments.log.read_text(errors="replace"), local_roots(Path.cwd())
+        )
+        # Step outputs: the saved dependencies are outdated when any is missing.
+        print(f"compiled={compiled}")
+        print(f"outdated={str(compiled > 0).lower()}")
     else:
         prune_cache(arguments.repository, arguments.key)
 
