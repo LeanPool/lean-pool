@@ -5,6 +5,7 @@ Authors: AbPh project (AI-generated Lean proofs)
 -/
 module
 public import LeanPool.C173.C173Call17WickSlots
+public import Mathlib.Topology.Algebra.Monoid
 
 /-! # Translation-polynomial and centered-probe bridges for conditional Wick
 
@@ -17,12 +18,34 @@ namespace C173.Call29
 open C173.Call17 (chooseOne)
 open Lean.Grind
 
-variable {L A : Type} [CommRing A]
+variable {L A : Type} [Lean.Grind.CommRing A]
 
 /-- Ordered occurrence product; repeated labels remain separate factors. -/
 def occurrenceProduct (x : L → A) : List L → A
   | [] => 1
   | a :: as => x a * occurrenceProduct x as
+
+/-- Concatenate occurrence blocks by multiplying their products. -/
+theorem occurrenceProduct_append (x : L → A) (xs ys : List L) :
+    occurrenceProduct x (xs ++ ys) = occurrenceProduct x xs * occurrenceProduct x ys := by
+  induction xs with
+  | nil => simp only [List.nil_append, occurrenceProduct]; grind
+  | cons i xs ih => simp only [List.cons_append, occurrenceProduct, ih]; grind
+
+/-- Relabel the occurrences by composing the factors with the label map. -/
+theorem occurrenceProduct_map {J : Type} (x : J → A) (f : L → J) (xs : List L) :
+    occurrenceProduct x (xs.map f) = occurrenceProduct (fun i ↦ x (f i)) xs := by
+  induction xs with
+  | nil => rfl
+  | cons i xs ih => simp only [List.map_cons, occurrenceProduct, ih]
+
+/-- An occurrence product of continuous factors is continuous. -/
+theorem continuous_occurrenceProduct {X : Type*} [TopologicalSpace X] [TopologicalSpace A]
+    [ContinuousMul A] {x : L → X → A} (hx : ∀ i, Continuous (x i)) (xs : List L) :
+    Continuous (fun y ↦ occurrenceProduct (fun i ↦ x i y) xs) := by
+  induction xs with
+  | nil => exact continuous_const
+  | cons i xs ih => exact (hx i).mul ih
 
 /-- Recursive Taylor coefficient of first order in a common shift variable. -/
 def shiftLinear (x c : L → A) : List L → A
