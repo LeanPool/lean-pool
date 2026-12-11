@@ -23,31 +23,6 @@ namespace C173.SpringBridge
 open C173.Pathwise C173.RootDensity C173.Call47 C173.Call38
 open C173.StaticEq30 (pairSimpleGraph pairStiffness_eq_harmonicGraphMatrix)
 
-private theorem measurable_physical_clock {ι : Type*} [Finite ι] {H : ℝ}
-    (hH : 0 ≤ H) {f : (ι → ℝ) → ℝ} (hf : Continuous f) :
-    Measurable (fun p : StatePath ι H => ∫ t in 0..H, f (extendPath hH p t)) := by
-  let : Fintype ι := Fintype.ofFinite ι
-  have hproj : Continuous (projIcc 0 H hH) := continuous_projIcc
-  have hj : Continuous (fun z : StatePath ι H × ℝ => f (extendPath hH z.1 z.2)) :=
-    hf.comp (continuous_eval.comp (continuous_fst.prodMk (hproj.comp continuous_snd)))
-  have hm := hj.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioc 0 H))
-  simpa only [intervalIntegral.integral_of_le hH] using hm.measurable
-
-private theorem measurable_actionA {ι : Type*} [Fintype ι] {H : ℝ}
-    (hH : 0 ≤ H) (K : ι → ι → ℝ) (T : ℝ) :
-    Measurable (fun x : StatePath ι H => physicalActionA K T H (extendPath hH x)) := by
-  have hv (v : ℝ) (i : ι) :
-      Continuous (fun x : StatePath ι H => extendPath hH x v i) :=
-    (continuous_apply i).comp (continuous_eval_const (projIcc 0 H hH v))
-  have hp (i : ι) : Continuous (fun x : ι → ℝ => x i ^ 2) := (continuous_apply i).pow _
-  have hf (i : ι) : Continuous (fun x : ι → ℝ => x i ^ 3 * quarticForce K 0 0 x i) :=
-    ((continuous_apply i).pow _).mul ((continuous_apply i).comp (continuous_quarticForce K 0 0))
-  unfold physicalActionA
-  exact (Finset.univ.measurable_fun_sum fun i _ =>
-    ((((hv 0 i).measurable.pow_const (4 : ℕ)).add ((hv H i).measurable.pow_const (4 : ℕ))).add
-      ((measurable_physical_clock hH (hf i)).const_mul 4)).sub
-      ((measurable_physical_clock hH (hp i)).const_mul (12 * T))).div_const _
-
 private theorem actual_cond_integrable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     [StandardBorelSpace X] [Nonempty X]
     (μ : Measure X) [IsFiniteMeasure μ] (obs : X → Y) (hobs : Measurable obs)
@@ -94,10 +69,10 @@ theorem native_spring_actual_observed_second_log
     (ContinuousMap.isometryEquivBoundedOfCompact (Horizon (H : ℝ)) (Site→ℝ)).completeSpace
   let _ : PolishSpace (StatePath Site H) := inferInstance
   have hO : Measurable obs := (ContinuousMap.continuous_postcomp unweightedReadout).measurable
-  have hmA : Measurable A := measurable_actionA H.coe_nonneg K T
+  have hmA : Measurable A := measurable_physicalActionA H.coe_nonneg K T
   have hmB : Measurable B := by
     unfold B physicalActionB
-    exact (Finset.univ.measurable_fun_sum fun i _ => measurable_physical_clock H.coe_nonneg
+    exact (Finset.univ.measurable_fun_sum fun i _ => measurable_extendPath_integral H.coe_nonneg
       ((continuous_apply i).pow 6)).div_const _
   let E (x : StatePath Site H) := 1 + physicalEnergyPower H 3 x
   have integrated (n : ℕ) : Integrable (fun x => E x ^ n) μ := by

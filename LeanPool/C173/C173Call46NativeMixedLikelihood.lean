@@ -24,34 +24,6 @@ open RootDensity (harmonicGraphMatrix)
 variable {Ω Ω' ι : Type*} [Fintype ι] [MeasurableSpace Ω] [MeasurableSpace Ω']
 variable {P : Measure Ω} {P' : Measure Ω'} {K₀ : ι → ι → ℝ} {T : ℝ}
 
-/-- Integrate a scalar continuous path over its actual fixed horizon. -/
-private def horizonIntegral {H : ℝ} (hH : 0 ≤ H) : C(Horizon H, ℝ) →L[ℝ] ℝ :=
-  LinearMap.mkContinuous
-    { toFun := fun f ↦ ∫ s in 0..H, f (projIcc 0 H hH s)
-      map_add' := by
-        intro f g
-        change (∫ s in 0..H, f (projIcc 0 H hH s) + g (projIcc 0 H hH s)) = _
-        exact intervalIntegral.integral_add
-          ((f.continuous.comp continuous_projIcc).intervalIntegrable _ _)
-          ((g.continuous.comp continuous_projIcc).intervalIntegrable _ _)
-      map_smul' := by
-        intro r f
-        change (∫ s in 0..H, r • f (projIcc 0 H hH s)) =
-          r • ∫ s in 0..H, f (projIcc 0 H hH s)
-        exact intervalIntegral.integral_smul _ _ }
-    |H - 0|
-    (fun f ↦ by
-      rw [mul_comm]
-      exact intervalIntegral.norm_integral_le_of_norm_le_const
-        (fun s _ ↦ f.norm_coe_le_norm (projIcc 0 H hH s)))
-
-omit [Fintype ι] in
-private theorem continuous_horizon_path_integral {H : ℝ} (hH : 0 ≤ H)
-    {f : (ι → ℝ) → ℝ} (hf : Continuous f) :
-    Continuous (fun p : StatePath ι H ↦ ∫ s in 0..H, f (extendPath hH p s)) :=
-  (horizonIntegral hH).continuous.comp
-    (ContinuousMap.continuous_postcomp (⟨f,hf⟩ : C(ι → ℝ, ℝ)))
-
 /-- The printed full action is continuous on the canonical physical state path. -/
 theorem continuous_mixedFullAction {H : ℝ} (hH : 0 ≤ H)
     (K₀ K : ι → ι → ℝ) (T u : ℝ) :
@@ -74,9 +46,9 @@ theorem continuous_mixedFullAction {H : ℝ} (hH : 0 ≤ H)
   have hDD : Continuous (fun v : ι → ℝ ↦ ∑ i, (extraForce K₀ K u v i)^2) :=
     continuous_finsetSum _ (fun i _ ↦ (hD i).pow 2)
   exact (((((hW.comp (he 0)).add (hW.comp (he H))).neg.div_const (2*T)).add
-    continuous_const).add ((continuous_horizon_path_integral hH h2).const_mul (3*u/2))).sub
-      ((continuous_horizon_path_integral hH hDF).div_const (2*T)) |>.sub
-        ((continuous_horizon_path_integral hH hDD).div_const (4*T))
+    continuous_const).add ((continuous_extendPath_integral hH h2).const_mul (3*u/2))).sub
+      ((continuous_extendPath_integral hH hDF).div_const (2*T)) |>.sub
+        ((continuous_extendPath_integral hH hDD).div_const (4*T))
 
 /-- Borel measurability of the actual unrestricted ENNReal likelihood. -/
 theorem measurable_mixedFullStatePathDensity {H : ℝ} (hH : 0 ≤ H)

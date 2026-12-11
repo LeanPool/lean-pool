@@ -28,6 +28,13 @@ def mixedFullStatePathDensityReal {H : ℝ} (hH : 0 ≤ H)
   (gibbsNormalizer 0 0 K₀ T / gibbsNormalizer (fun _ ↦ u) 0 K T) *
     Real.exp (mixedFullAction K₀ K T u H (extendPath hH p))
 
+/-- The real unrestricted path density is measurable at fixed physical coefficients. -/
+theorem measurable_mixedFullStatePathDensityReal {H : ℝ} (hH : 0 ≤ H)
+    (K₀ K : ι → ι → ℝ) (T u : ℝ) :
+    Measurable (mixedFullStatePathDensityReal hH K₀ K T u) :=
+  ((Real.continuous_exp.comp (continuous_mixedFullAction hH K₀ K T u)).const_mul
+    (gibbsNormalizer 0 0 K₀ T / gibbsNormalizer (fun _ ↦ u) 0 K T)).measurable
+
 /-- No change of the B5 density when using its real representative. -/
 theorem ofReal_mixedFullStatePathDensityReal {H : ℝ} (hH : 0 ≤ H)
     (K₀ K : ι → ι → ℝ) (T u : ℝ) (p : StatePath ι H) :

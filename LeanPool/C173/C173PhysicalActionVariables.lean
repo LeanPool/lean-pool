@@ -30,6 +30,22 @@ def physicalActionA (K : ι → ι → ℝ) (T H : ℝ) (X : ℝ → ι → ℝ)
     4 * (∫ s in 0..H, (X s i) ^ 3 * quarticForce K 0 0 (X s) i) -
     12 * T * (∫ s in 0..H, (X s i) ^ 2))) / (8 * T)
 
+/-- The linear physical action is measurable as a function of the state path. -/
+theorem measurable_physicalActionA {ι : Type*} [Fintype ι] {H : ℝ}
+    (hH : 0 ≤ H) (K : ι → ι → ℝ) (T : ℝ) :
+    Measurable (fun x : StatePath ι H => physicalActionA K T H (extendPath hH x)) := by
+  have hv (v : ℝ) (i : ι) :
+      Continuous (fun x : StatePath ι H => extendPath hH x v i) :=
+    (continuous_apply i).comp (continuous_eval_const (projIcc 0 H hH v))
+  have hp (i : ι) : Continuous (fun x : ι → ℝ => x i ^ 2) := (continuous_apply i).pow _
+  have hf (i : ι) : Continuous (fun x : ι → ℝ => x i ^ 3 * quarticForce K 0 0 x i) :=
+    ((continuous_apply i).pow _).mul ((continuous_apply i).comp (continuous_quarticForce K 0 0))
+  unfold physicalActionA
+  exact (Finset.univ.measurable_fun_sum fun i _ =>
+    ((((hv 0 i).measurable.pow_const (4 : ℕ)).add ((hv H i).measurable.pow_const (4 : ℕ))).add
+      ((measurable_extendPath_integral hH (hf i)).const_mul 4)).sub
+      ((measurable_extendPath_integral hH (hp i)).const_mul (12 * T))).div_const _
+
 /-- Equation (21), the nonnegative integrated sixth power. -/
 def physicalActionB (T H : ℝ) (X : ℝ → ι → ℝ) : ℝ :=
   (∑ i, (∫ s in 0..H, (X s i) ^ 6)) / (4 * T)

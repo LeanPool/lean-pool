@@ -11,6 +11,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
 
 /-! # Actual mixed-word derivatives of the native full-path B5 likelihood -/
 @[expose] public section
@@ -20,7 +21,7 @@ open Set
 open MeasureTheory
 
 namespace C173.Call47
-open Pathwise RootDensity
+open Pathwise RootDensity Call46
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (G : SimpleGraph ι) [DecidableRel G.Adj]
@@ -30,6 +31,12 @@ with the harmonic reference matrix and original Gibbs normalization. -/
 def nativeGraphPathDensity {H : ℝ} (hH : 0 ≤ H) (p : StatePath ι H)
     (K₀ : ι → ι → ℝ) (T : ℝ) (θ : NativeGraphParams) : ℝ :=
   mixedFullStatePathDensityReal hH K₀ (harmonicGraphMatrix G θ.1 θ.2.1) T θ.2.2 p
+
+/-- At a fixed chart point the full-state path density is measurable. -/
+theorem measurable_nativeGraphPathDensity {H : ℝ} (hH : 0 ≤ H)
+    (K₀ : ι → ι → ℝ) (T : ℝ) (θ : NativeGraphParams) :
+    Measurable (fun p : StatePath ι H ↦ nativeGraphPathDensity G hH p K₀ T θ) :=
+  measurable_mixedFullStatePathDensityReal hH K₀ (harmonicGraphMatrix G θ.1 θ.2.1) T θ.2.2
 
 /-- Normalized Gibbs partition coefficient for an arbitrary mixed word. -/
 def nativeGraphPartitionRatio (T : ℝ) (w : List NativeGraphParams)
@@ -202,6 +209,34 @@ def nativeGraphPathMixedScore {H : ℝ} (hH : 0 ≤ H) (p : StatePath ι H)
     (K₀ : ι → ι → ℝ) (T : ℝ) (w : List NativeGraphParams) (θ : NativeGraphParams) : ℝ :=
   (NativeMixedScorePoly.score w).eval (nativeGraphActionSlope G hH p K₀ T θ)
     (nativeGraphActionCross G hH p T) (fun w ↦ nativeGraphPartitionRatio G T w θ)
+
+/-- At a fixed chart point the mixed-word action score is measurable in the state path. -/
+theorem measurable_nativeGraphPathMixedScore {H : ℝ} (hH : 0 ≤ H)
+    (K₀ : ι → ι → ℝ) (T : ℝ) (θ : NativeGraphParams) (w : List NativeGraphParams) :
+    Measurable (fun p : StatePath ι H ↦ nativeGraphPathMixedScore G hH p K₀ T w θ) := by
+  have hS (v : NativeGraphParams) :
+      Measurable (fun p : StatePath ι H ↦ nativeGraphActionSlope G hH p K₀ T θ v) :=
+    measurable_mixedActionLinearScore hH K₀ (harmonicGraphMatrix G θ.1 θ.2.1)
+      (harmonicGraphMatrix G v.1 v.2.1) T θ.2.2 v.2.2
+  have hC (v w : NativeGraphParams) :
+      Measurable (fun p : StatePath ι H ↦ nativeGraphActionCross G hH p T v w) := by
+    have hf : Continuous (fun x : ι → ℝ ↦ ∑ i,
+        mixedDirectionalForce (harmonicGraphMatrix G v.1 v.2.1) v.2.2 x i *
+        mixedDirectionalForce (harmonicGraphMatrix G w.1 w.2.1) w.2.2 x i) := by
+      unfold mixedDirectionalForce
+      fun_prop
+    exact (measurable_extendPath_integral hH hf).neg.div_const (2 * T)
+  have hEval (e : NativeMixedScorePoly) : Measurable (fun p : StatePath ι H ↦
+      e.eval (nativeGraphActionSlope G hH p K₀ T θ) (nativeGraphActionCross G hH p T)
+        (fun j ↦ nativeGraphPartitionRatio G T j θ)) := by
+    induction e with
+    | coeff _ | ratio _ => exact measurable_const
+    | slope v => exact hS v
+    | cross v w => exact hC v w
+    | neg _ he => exact he.neg
+    | add _ _ he hf => exact he.add hf
+    | mul _ _ he hf => exact he.mul hf
+  exact hEval (NativeMixedScorePoly.score w)
 
 /-- Genuine mixed full-path likelihood derivative: a new signed
 direction inserts at the head of an arbitrary word of directions,

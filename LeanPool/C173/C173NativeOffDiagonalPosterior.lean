@@ -23,71 +23,7 @@ open Call45 (stiffnessShiftSize)
 
 variable {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω] {P : Measure Ω}
 
-omit [Fintype ι] in
-private theorem measurable_state_interval {H : ℝ} (hH : 0 ≤ H)
-    {f : (ι → ℝ) → ℝ} (hf : Continuous f) :
-    Measurable (fun p : StatePath ι H ↦ ∫ t in 0..H, f (extendPath hH p t)) := by
-  have hproj : Continuous (projIcc 0 H hH) := continuous_projIcc
-  have hj : Continuous (fun z : StatePath ι H × ℝ ↦ f (extendPath hH z.1 z.2)) :=
-    hf.comp (continuous_eval.comp (continuous_fst.prodMk (hproj.comp continuous_snd)))
-  have hm := hj.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioc 0 H))
-  simpa only [intervalIntegral.integral_of_le hH] using hm.measurable
-
-private theorem measurable_linearScore {H : ℝ} (hH : 0 ≤ H)
-    (K₀ K D : ι → ι → ℝ) (T u du : ℝ) :
-    Measurable (fun p : StatePath ι H ↦
-      mixedActionLinearScore K₀ K D T u du H (extendPath hH p)) := by
-  have hW : Continuous (quarticPotential (fun _ : ι ↦ du) 0 D) := by
-    unfold quarticPotential
-    fun_prop
-  have he (t : ℝ) : Continuous (fun p : StatePath ι H ↦ extendPath hH p t) :=
-    continuous_eval_const (projIcc 0 H hH t)
-  have hMass : Continuous (radiusSq : (ι → ℝ) → ℝ) := by unfold radiusSq; fun_prop
-  have hProd : Continuous (fun x : ι → ℝ ↦ ∑ i, mixedDirectionalForce D du x i *
-      (quarticForce K₀ 0 0 x i + extraForce K₀ K u x i)) := by
-    unfold mixedDirectionalForce quarticForce extraForce Call33.deltaForce
-    fun_prop
-  exact (((((hW.comp (he 0)).measurable.add (hW.comp (he H)).measurable).neg.div_const
-      (2 * T)).add measurable_const).add ((measurable_state_interval hH hMass).const_mul (3
-        * du/2))).sub
-      ((measurable_state_interval hH hProd).div_const (2 * T))
-
 variable [DecidableEq ι] (G : SimpleGraph ι) [DecidableRel G.Adj]
-
-private theorem measurable_nativeGraphPathMixedScore {H : ℝ} (hH : 0 ≤ H)
-    (K₀ : ι → ι → ℝ) (T : ℝ) (θ : NativeGraphParams) (w : List NativeGraphParams) :
-    Measurable (fun p : StatePath ι H ↦ nativeGraphPathMixedScore G hH p K₀ T w θ) := by
-  have hS (v : NativeGraphParams) :
-      Measurable (fun p : StatePath ι H ↦ nativeGraphActionSlope G hH p K₀ T θ v) :=
-    measurable_linearScore hH K₀ (harmonicGraphMatrix G θ.1 θ.2.1)
-      (harmonicGraphMatrix G v.1 v.2.1) T θ.2.2 v.2.2
-  have hC (v w : NativeGraphParams) :
-      Measurable (fun p : StatePath ι H ↦ nativeGraphActionCross G hH p T v w) := by
-    have hf : Continuous (fun x : ι → ℝ ↦ ∑ i,
-        mixedDirectionalForce (harmonicGraphMatrix G v.1 v.2.1) v.2.2 x i *
-        mixedDirectionalForce (harmonicGraphMatrix G w.1 w.2.1) w.2.2 x i) := by
-      unfold mixedDirectionalForce
-      fun_prop
-    exact (measurable_state_interval hH hf).neg.div_const (2 * T)
-  have hEval (e : NativeMixedScorePoly) : Measurable (fun p : StatePath ι H ↦
-      e.eval (nativeGraphActionSlope G hH p K₀ T θ) (nativeGraphActionCross G hH p T)
-        (fun j ↦ nativeGraphPartitionRatio G T j θ)) := by
-    induction e with
-    | coeff _ | ratio _ => exact measurable_const
-    | slope v => exact hS v
-    | cross v w => exact hC v w
-    | neg _ he => exact he.neg
-    | add _ _ he hf => exact he.add hf
-    | mul _ _ he hf => exact he.mul hf
-  exact hEval (NativeMixedScorePoly.score w)
-
-private theorem measurable_nativeGraphPathDensity {H : ℝ} (hH : 0 ≤ H)
-    (K₀ : ι → ι → ℝ) (T : ℝ) (θ : NativeGraphParams) :
-    Measurable (fun p : StatePath ι H ↦ nativeGraphPathDensity G hH p K₀ T θ) :=
-  ((Real.continuous_exp.comp (continuous_mixedFullAction hH K₀
-    (harmonicGraphMatrix G θ.1 θ.2.1) T θ.2.2)).const_mul
-    (gibbsNormalizer 0 0 K₀ T/gibbsNormalizer (fun _ ↦ θ.2.2) 0
-      (harmonicGraphMatrix G θ.1 θ.2.1) T)).measurable
 
 /-- The actual mixed observed density jet, using the same fixed kernel
 of the native unweighted physical readout as for the unrestricted law. -/

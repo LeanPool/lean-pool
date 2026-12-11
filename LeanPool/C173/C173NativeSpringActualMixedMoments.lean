@@ -21,40 +21,6 @@ namespace C173.SpringBridge
 open C173.Pathwise C173.RootDensity C173.Call38 C173.Call46 C173.Call47
 open C173.StaticEq30 (pairSimpleGraph)
 
-section
-variable {ι : Type*} [Fintype ι]
-
-omit [Fintype ι] in
-private theorem measurable_state_interval {H : ℝ} (hH : 0 ≤ H)
-    {f : (ι → ℝ) → ℝ} (hf : Continuous f) :
-    Measurable (fun p : StatePath ι H ↦ ∫ t in 0..H, f (extendPath hH p t)) := by
-  have hproj : Continuous (projIcc 0 H hH) := continuous_projIcc
-  have hj : Continuous (fun z : StatePath ι H × ℝ ↦ f (extendPath hH z.1 z.2)) :=
-    hf.comp (continuous_eval.comp (continuous_fst.prodMk (hproj.comp continuous_snd)))
-  have hm := hj.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioc 0 H))
-  simpa only [intervalIntegral.integral_of_le hH] using hm.measurable
-
-private theorem measurable_linearScore {H : ℝ} (hH : 0 ≤ H)
-    (K₀ K D : ι → ι → ℝ) (T u du : ℝ) :
-    Measurable (fun p : StatePath ι H ↦
-      mixedActionLinearScore K₀ K D T u du H (extendPath hH p)) := by
-  have hW : Continuous (quarticPotential (fun _ : ι ↦ du) 0 D) := by
-    unfold quarticPotential
-    fun_prop
-  have he (t : ℝ) : Continuous (fun p : StatePath ι H ↦ extendPath hH p t) :=
-    continuous_eval_const (projIcc 0 H hH t)
-  have hMass : Continuous (radiusSq : (ι → ℝ) → ℝ) := by unfold radiusSq; fun_prop
-  have hProd : Continuous (fun x : ι → ℝ ↦ ∑ i, mixedDirectionalForce D du x i *
-      (quarticForce K₀ 0 0 x i + extraForce K₀ K u x i)) := by
-    unfold mixedDirectionalForce quarticForce extraForce Call33.deltaForce
-    fun_prop
-  exact (((((hW.comp (he 0)).measurable.add (hW.comp (he H)).measurable).neg.div_const
-      (2 * T)).add measurable_const).add ((measurable_state_interval hH hMass).const_mul (3
-        * du/2))).sub
-      ((measurable_state_interval hH hProd).div_const (2 * T))
-
-end
-
 private theorem actual_cond_integrable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     [StandardBorelSpace X] [Nonempty X]
     (μ : Measure X) [IsFiniteMeasure μ] (obs : X → Y) (hobs : Measurable obs)
@@ -104,7 +70,7 @@ theorem native_spring_actual_mixed_action_conditional_moments
   let S (θ d : NativeGraphParams) (x : StatePath Site H) :=
     nativeGraphActionSlope Γ H.coe_nonneg x K T θ d
   have meas (θ d : NativeGraphParams) : Measurable (S θ d) :=
-    measurable_linearScore H.coe_nonneg K (harmonicGraphMatrix Γ θ.1 θ.2.1)
+    measurable_mixedActionLinearScore H.coe_nonneg K (harmonicGraphMatrix Γ θ.1 θ.2.1)
       (harmonicGraphMatrix Γ d.1 d.2.1) T θ.2.2 d.2.2
   have bound (θ d : NativeGraphParams) :
       ∃ C ≥ 0, ∀ x : StatePath Site H, |S θ d x| ≤ C * E x := by

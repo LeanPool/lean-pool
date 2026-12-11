@@ -40,6 +40,26 @@ def mixedActionLinearScore (K₀ K D : ι → ι → ℝ) (T u du H : ℝ)
     (∫ t in 0..H, ∑ i, mixedDirectionalForce D du (x t) i *
       (quarticForce K₀ 0 0 (x t) i + extraForce K₀ K u (x t) i))/(2*T)
 
+/-- With fixed coefficients the linear action score is measurable in the state path. -/
+theorem measurable_mixedActionLinearScore {H : ℝ} (hH : 0 ≤ H)
+    (K₀ K D : ι → ι → ℝ) (T u du : ℝ) :
+    Measurable (fun p : StatePath ι H ↦
+      mixedActionLinearScore K₀ K D T u du H (extendPath hH p)) := by
+  have hW : Continuous (quarticPotential (fun _ : ι ↦ du) 0 D) := by
+    unfold quarticPotential
+    fun_prop
+  have he (t : ℝ) : Continuous (fun p : StatePath ι H ↦ extendPath hH p t) :=
+    continuous_eval_const (projIcc 0 H hH t)
+  have hMass : Continuous (radiusSq : (ι → ℝ) → ℝ) := by unfold radiusSq; fun_prop
+  have hProd : Continuous (fun x : ι → ℝ ↦ ∑ i, mixedDirectionalForce D du x i *
+      (quarticForce K₀ 0 0 x i + extraForce K₀ K u x i)) := by
+    unfold mixedDirectionalForce quarticForce extraForce Call33.deltaForce
+    fun_prop
+  have hEndpoint := (hW.comp (he 0)).measurable.add (hW.comp (he H)).measurable
+  have hRadius := (measurable_extendPath_integral hH hMass).const_mul (3 * du / 2)
+  have hForce := (measurable_extendPath_integral hH hProd).div_const (2 * T)
+  exact (((hEndpoint.neg.div_const (2 * T)).add measurable_const).add hRadius).sub hForce
+
 /-- Coefficient of squared affine displacement, not the second derivative.
 The latter is twice this term. -/
 def mixedActionQuadraticScore (D : ι → ι → ℝ) (T du H : ℝ) (x : ℝ → ι → ℝ) : ℝ :=
