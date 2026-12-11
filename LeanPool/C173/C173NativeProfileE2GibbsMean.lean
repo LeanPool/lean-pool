@@ -54,9 +54,7 @@ theorem nativeProfile_E2_gibbs_mean {Ω : Type*} [MeasurableSpace Ω]
     (∫ x, nativeProfileInitialTrapCost T x ∂initialReference G α k T) =
       16 * (v + T/(16 * α))/(2 * T) := by
   let v := nativeProfileDarkVariance α k T
-  have hK : (pairStiffness G α k).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hk
+  have hK : (pairStiffness G α k).PosDef := StaticEq30.pairStiffness_posDef G hα hk
   have hm : Measurable (nativeProfileInitialTrapCost T) := by
     unfold nativeProfileInitialTrapCost
     exact (Finset.univ.measurable_fun_sum (fun i _ ↦ (measurable_pi_apply i).pow_const

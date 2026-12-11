@@ -51,9 +51,7 @@ theorem nativeProfile_E1_gibbs_mean {Ω : Type*} [MeasurableSpace Ω]
     (∫ x, Call36.staticQuartic T x ∂initialReference G α k T) =
       3 * 16 * (v + T/(16 * α)) ^ 2/(4 * T) := by
   let v := nativeProfileDarkVariance α k T
-  have hK : (pairStiffness G α k).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hk
+  have hK : (pairStiffness G α k).PosDef := StaticEq30.pairStiffness_posDef G hα hk
   have hm : Measurable (Call36.staticQuartic (ι := Site) T) := by
     unfold Call36.staticQuartic
     exact (Finset.univ.measurable_fun_sum (fun i _ ↦ (measurable_pi_apply i).pow_const

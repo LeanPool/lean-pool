@@ -62,9 +62,7 @@ private theorem initialDark_pow_integrable (G : PairGraph) {α κ T : ℝ}
   have hm : Measurable (initialDark : (Site → ℝ) → (Site → ℝ)) := by
     unfold initialDark initialBright
     fun_prop
-  have hK : (pairStiffness G α κ).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+  have hK : (pairStiffness G α κ).PosDef := StaticEq30.pairStiffness_posDef G hα hκ
   intro i k
   cases k with
   | zero => simp only [pow_zero]; exact integrable_const _

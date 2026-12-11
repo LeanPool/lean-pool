@@ -42,11 +42,6 @@ theorem nativeProfile_fourth_pure_eq_actual_fourth_tuple {K : Matrix Site Site �
   simp only [pow_zero, mul_one, List.replicate_zero, List.append_nil] at h
   exact congrArg (fun q : ℝ ↦ q/24) h
 
-private theorem pair_stiffness_pos (G : PairGraph) {α κ : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) :
-    (pairStiffness G α κ).PosDef := by
-  rw [StaticEq30.pairStiffness_eq_harmonicGraphMatrix]
-  exact harmonicGraphMatrix_posDef (StaticEq30.pairSimpleGraph G) hα hκ
-
 /-- Under the original harmonic readout, a centered square-integrable
 witness pairs with exactly the frozen Rook-minus-Shrikhande fourth
 physical tuple contrast. The original normalizer drops out by the
@@ -80,9 +75,9 @@ theorem nativeProfile_q4_pairing_eq_physical_tuples {α κ T : ℝ}
       apply integral_congr_ae
       filter_upwards with y
       change W y * (observedFourthPure (H := H) R y-observedFourthPure (H := H) S y) = _
-      rw [nativeProfile_fourth_pure_eq_actual_fourth_tuple (pair_stiffness_pos .rook hα hκ)
-        hT hH R hRi,
-        nativeProfile_fourth_pure_eq_actual_fourth_tuple (pair_stiffness_pos .shrikhande hα
-          hκ) hT hH S hSi]
+      rw [nativeProfile_fourth_pure_eq_actual_fourth_tuple
+        (StaticEq30.pairStiffness_posDef .rook hα hκ) hT hH R hRi,
+        nativeProfile_fourth_pure_eq_actual_fourth_tuple
+          (StaticEq30.pairStiffness_posDef .shrikhande hα hκ) hT hH S hSi]
 
 end C173.Call47

@@ -68,10 +68,7 @@ theorem nativeProfile_E1_action_integral {Ω : Type*} [MeasurableSpace Ω]
   let ν := vertexTimeMeasure H .trace
   let v := nativeProfileDarkVariance α k T
   let w := (15/16) * T
-  have hK : K.PosDef := by
-    dsimp only [K]
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hk
+  have hK : K.PosDef := StaticEq30.pairStiffness_posDef G hα hk
   have hV := nativeProfile_vertexContribution_integral K hK hT path hind hH y
   have hM := nativeProfile_E1_vertex_moments G hα hk hT path hind hH y
   let b (t : Horizon (H : ℝ)) := y t/16

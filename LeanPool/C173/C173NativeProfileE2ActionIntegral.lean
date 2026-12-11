@@ -56,10 +56,7 @@ theorem nativeProfile_E2_action_integral {Ω : Type*} [MeasurableSpace Ω]
   let e0 (i : Site) (x : StatePath Site H) := (x (date0 H) i) ^ 2
   let eH (i : Site) (x : StatePath Site H) := (x (dateH H) i) ^ 2
   let b (i : Site) (x : StatePath Site H) := ∫ t, x t i * (K *ᵥ x t) i ∂ν
-  have hK : K.PosDef := by
-    dsimp only [K]
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hk
+  have hK : K.PosDef := StaticEq30.pairStiffness_posDef G hα hk
   let _ : IsFiniteMeasure ν := vertex_time_finite H .trace
   let _ : IsProbabilityMeasure μ := by
     let Q := P.map (path.stateSegment H)
