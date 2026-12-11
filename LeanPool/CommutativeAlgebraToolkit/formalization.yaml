@@ -18,7 +18,12 @@ project:
     I-primary modules, stable range one for semilocal rings, Noetherian quasi-sober
     spaces, derivations, the group completion of a commutative monoid, resultants
     of split polynomials, and the image of Frobenius in a normed field of characteristic
-    p.
+    p. Over a domain K and for m ≥ 2, the generic discriminant ∏_{i<j} (Xᵢ − Xⱼ)² is
+    irreducible as a polynomial in the elementary symmetric polynomials e₁, …, eₘ when
+    2 ≠ 0 in K, and the Vandermonde product ∏_{i<j} (Xᵢ − Xⱼ) itself is when 2 = 0 in K.
+    For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
+    vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for
+    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -29,15 +34,38 @@ classification:
   - 13F20
   - 13N15
   - 11C08
+  - 13A50
+  - 20F05
 sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
   relationship: formalizes
+- title: Planat, Picard groups of configurations on the projective line
+  id: https://arxiv.org/html/2612.15142v1#S2
+  relationship: formalizes
+  note: Lemma 4 proves the discriminant result over a field. The Lean proof works over domains.
+- title: Alderliefste, additive envelopes of unimodular vectors
+  id: https://hexagonmath.org/2612.00481v1
+  relationship: formalizes
+  note: Remark 1.3 gives the basis relations. Corollary 6.6 covers fields, the integers,
+    and residue rings of modulus at least two.
+- title: Alderliefste, integral and finite cyclic cases of the envelope
+  id: https://hexagonmath.org/2612.00009v2
+  relationship: formalizes
+  note: Theorem 7.1 covers the integers and residue rings of modulus at least two.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
   relationship: adapts
   note: 'Source revision recorded on import: b3b0193d76e054318747eff01ad9c1f4c0b509a8.'
+- name: GrothendieckArchivesProofs Vandermonde proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/839e4fdd4c434435cf76ec2f33bd0152ccd05796/Literature/AlgebraicGeometry/Planat2612Vandermonde.lean
+  relationship: adapts
+  note: Source of the Vandermonde and discriminant adaptation.
+- name: GrothendieckArchivesProofs unimodular envelope proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/00a05570e63b1257ee1dd3b4536be3c8c6d22f19/Literature/Combinatorics/Alderliefste2612_00481Envelope.lean
+  relationship: adapts
+  note: Source of the unimodular presentation adaptation, including the modulus-one extension.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -50,6 +78,15 @@ status:
   - declaration: Polynomial.forall_hasseDeriv_eq_zero_iff_exists_expand
   - declaration: Module.FinitePresentation.piRightHom_bijective
   - declaration: Submodule.IsAssociatedPrime.comap_eq_of_flat
+  - declaration: MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde_sq
+  - declaration: MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde
+  - declaration: Unimodular.ker_sum_int
+  - declaration: Unimodular.ker_sum_zmod
+  - declaration: Unimodular.ker_sum_field
+  - declaration: MvPolynomial.isUnit_or_associated_vandermonde_of_dvd
+  - declaration: MvPolynomial.isUnit_or_associated_vandermonde_sq_of_dvd
+  - declaration: Unimodular.exists_addMonoidHom_int
+  - declaration: Unimodular.map_neg_of_add
 automation:
   methods:
   - method: other

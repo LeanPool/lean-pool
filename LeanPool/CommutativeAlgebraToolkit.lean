@@ -29,6 +29,8 @@ public import LeanPool.CommutativeAlgebraToolkit.ResultantProdXSubC
 public import LeanPool.CommutativeAlgebraToolkit.SemilocalStableRange
 public import LeanPool.CommutativeAlgebraToolkit.SubalgebraIsUnitOfIsIntegral
 public import LeanPool.CommutativeAlgebraToolkit.TensorProductMemRangeRTensorBasis
+public import LeanPool.CommutativeAlgebraToolkit.UnimodularPresentation
+public import LeanPool.CommutativeAlgebraToolkit.VandermondeIrreducible
 
 /-!
 # Commutative algebra toolkit
@@ -40,7 +42,10 @@ Main declarations: `Polynomial.intValuedBasis`, `Polynomial.exists_eq_sum_intCas
   `isNoetherianRing_iff_forall_finitePresentation`, `Module.injective_iff_smul_surjective`,
   `IsSimpleModule.nonempty_linearEquiv_of_trace_eq`,
   `Polynomial.forall_hasseDeriv_eq_zero_iff_exists_expand`,
-  `Module.FinitePresentation.piRightHom_bijective`, `Submodule.IsAssociatedPrime.comap_eq_of_flat`
+  `Module.FinitePresentation.piRightHom_bijective`, `Submodule.IsAssociatedPrime.comap_eq_of_flat`,
+  `MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde_sq`,
+  `MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde`, `Unimodular.ker_sum_int`,
+  `Unimodular.ker_sum_zmod`, `Unimodular.ker_sum_field`
 Tags: commutative-algebra, integer-valued-polynomials, injective-modules, hasse-derivatives
-MSC: 13C11, 13E05, 13F20, 13N15, 11C08
+MSC: 13C11, 13E05, 13F20, 13N15, 11C08, 13A50, 20F05
 -/
