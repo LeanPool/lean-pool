@@ -8,6 +8,8 @@ from lean_pool.workflow_disk import (
     ACTION_PATH,
     CLEANUP_SCRIPT,
     CLEANUP_VARIABLE,
+    COMPRESSION_SCRIPT,
+    action_steps,
     archive_errors,
     cleanup_errors,
     cleanup_step,
@@ -21,6 +23,10 @@ CLEANUP = {
     "run": CLEANUP_SCRIPT,
     "env": {CLEANUP_VARIABLE: "/usr/share/dotnet\n/usr/local/lib/android"},
 }
+COMPRESSION = {
+    "name": "Keep .lake on a compressed filesystem",
+    "run": COMPRESSION_SCRIPT,
+}
 CHECKOUT = {"uses": "actions/checkout@sha"}
 FREE = {"name": "Free runner disk space", "uses": "./.github/actions/free-disk-space"}
 RESTORE = {
@@ -30,13 +36,19 @@ RESTORE = {
 }
 
 
-def write_repository(root: Path, steps: list[dict], cleanup: dict = CLEANUP) -> Path:
+def write_repository(
+    root: Path,
+    steps: list[dict],
+    cleanup: dict = CLEANUP,
+    compression: dict | None = COMPRESSION,
+) -> Path:
     """Create a repository with the shared action and one single-job workflow."""
     action = root / ACTION_PATH
     action.parent.mkdir(parents=True)
+    shared = [cleanup] if compression is None else [cleanup, compression]
     action.write_text(
         yaml.safe_dump(
-            {"runs": {"using": "composite", "steps": [cleanup]}},
+            {"runs": {"using": "composite", "steps": shared}},
         )
     )
     workflows = root / ".github/workflows"
@@ -66,10 +78,67 @@ def test_cleanup_after_restore_fails(tmp_path):
 
 
 def test_shared_action_or_exact_inline_copy_passes(tmp_path):
-    """Both the shared action and an identical inline script are accepted."""
+    """Both the shared action and identical inline scripts are accepted."""
     inline = {"name": "Free runner disk space", **CLEANUP}
     assert workflow_errors(write_repository(tmp_path / "a", [FREE, RESTORE])) == []
-    assert workflow_errors(write_repository(tmp_path / "b", [inline, RESTORE])) == []
+    steps = [inline, COMPRESSION, RESTORE]
+    assert workflow_errors(write_repository(tmp_path / "b", steps)) == []
+
+
+def test_inline_cleanup_without_the_compressed_filesystem_fails(tmp_path):
+    """Copying only the cleanup would unpack the build onto the plain disk."""
+    inline = {"name": "Free runner disk space", **CLEANUP}
+    errors = workflow_errors(write_repository(tmp_path / "a", [inline, RESTORE]))
+    assert len(errors) == 1
+    assert "onto the plain disk" in errors[0]
+    late = [inline, RESTORE, COMPRESSION]
+    errors = workflow_errors(write_repository(tmp_path / "b", late))
+    assert len(errors) == 1
+    assert "onto the plain disk" in errors[0]
+
+
+def test_drifted_inline_compressed_filesystem_fails(tmp_path):
+    """An inline copy that compresses less, or elsewhere, is reported."""
+    inline = {"name": "Free runner disk space", **CLEANUP}
+    for drift in (
+        COMPRESSION_SCRIPT.replace("compress-force=zstd:1,", ""),
+        COMPRESSION_SCRIPT.replace('"$GITHUB_WORKSPACE/.lake"', '"$HOME/elsewhere"'),
+    ):
+        assert drift != COMPRESSION_SCRIPT
+        root = tmp_path / str(len(drift))
+        steps = [inline, {"run": drift}, RESTORE]
+        errors = workflow_errors(write_repository(root, steps))
+        assert len(errors) == 2
+        assert "inline compressed filesystem differs" in errors[0]
+        assert "onto the plain disk" in errors[1]
+
+
+def test_conditional_compressed_filesystem_does_not_cover_the_restore(tmp_path):
+    """A mount skipped on some events leaves those restores on the plain disk."""
+    inline = {"name": "Free runner disk space", **CLEANUP}
+    conditional = {**COMPRESSION, "if": "github.event_name == 'push'"}
+    errors = workflow_errors(write_repository(tmp_path, [inline, conditional, RESTORE]))
+    assert len(errors) == 1
+    assert "onto the plain disk" in errors[0]
+
+
+def test_action_must_mount_the_compressed_filesystem(tmp_path):
+    """The shared action itself may not lose or weaken the mount."""
+    missing = write_repository(tmp_path / "a", [FREE, RESTORE], compression=None)
+    errors = workflow_errors(missing)
+    assert len(errors) == 1
+    assert "compressed filesystem with the fixed script" in errors[0]
+    weak = {"run": COMPRESSION_SCRIPT.replace("compress-force=zstd:1,", "")}
+    weakened = write_repository(tmp_path / "b", [FREE, RESTORE], compression=weak)
+    assert len(workflow_errors(weakened)) == 1
+
+
+def test_real_action_compresses_before_it_samples_the_disk():
+    """The mount comes after the cleanup and uses the script the lint fixes."""
+    steps = action_steps(REPOSITORY)
+    scripts = [str(step.get("run", "")).strip() for step in steps]
+    assert scripts[1] == COMPRESSION_SCRIPT
+    assert "free-disk-samples.txt" in scripts[2]
 
 
 def test_drifted_inline_copy_fails(tmp_path):

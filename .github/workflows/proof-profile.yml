@@ -331,6 +331,27 @@ jobs:
           wait
           df -h /
 
+      # Inline copy of the same action's second step, for the same reason.
+      - name: Keep .lake on a compressed filesystem
+        run: |
+          set -euo pipefail
+          lake="$GITHUB_WORKSPACE/.lake"
+          if mountpoint -q "$lake"; then
+            exit 0
+          fi
+          if [ -n "$(ls -A "$lake" 2> /dev/null)" ]; then
+            echo "::error::$lake is not empty: prepare the disk before anything writes there."
+            exit 1
+          fi
+          image="$RUNNER_TEMP/lean-pool-lake.btrfs"
+          truncate -s 100G "$image"
+          device=$(sudo losetup --find --show --direct-io=on "$image")
+          sudo mkfs.btrfs -q -m single -d single "$device"
+          mkdir -p "$lake"
+          sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"
+          sudo chown "$(id -u):$(id -g)" "$lake"
+          df -h / "$lake"
+
       - name: Restore pool build
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
@@ -489,6 +510,27 @@ jobs:
           sudo rm -rf /usr/local/lib/android
           wait
           df -h /
+
+      # Inline copy of the same action's second step, for the same reason.
+      - name: Keep .lake on a compressed filesystem
+        run: |
+          set -euo pipefail
+          lake="$GITHUB_WORKSPACE/.lake"
+          if mountpoint -q "$lake"; then
+            exit 0
+          fi
+          if [ -n "$(ls -A "$lake" 2> /dev/null)" ]; then
+            echo "::error::$lake is not empty: prepare the disk before anything writes there."
+            exit 1
+          fi
+          image="$RUNNER_TEMP/lean-pool-lake.btrfs"
+          truncate -s 100G "$image"
+          device=$(sudo losetup --find --show --direct-io=on "$image")
+          sudo mkfs.btrfs -q -m single -d single "$device"
+          mkdir -p "$lake"
+          sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"
+          sudo chown "$(id -u):$(id -g)" "$lake"
+          df -h / "$lake"
 
       - name: Restore pool build
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae

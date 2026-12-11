@@ -7,8 +7,10 @@ device". Saving the cache writes an archive as large again, so a job that still
 holds the build archive it packed for other workflows dies the same way. The
 toolchain and the compiled dependencies take about 15 GiB more, so a job
 restores the pool build before them and deletes them before it saves the pool
-build. This check fails Workflow Lint when a job skips the cleanup, keeps that
-archive, restores in the other order or saves beside the dependencies.
+build. The build itself outgrows the disk, so a job keeps `.lake` on a
+compressed filesystem that the shared action creates. This check fails
+Workflow Lint when a job skips the cleanup or the compressed filesystem, keeps
+that archive, restores in the other order or saves beside the dependencies.
 """
 
 from __future__ import annotations
@@ -35,6 +37,26 @@ sudo rm -rf /usr/local/lib/android
 wait
 df -h /"""
 CLEANUP_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+")
+COMPRESSION_MARKER = "mkfs.btrfs"
+# Fixed like the cleanup: an edit that drops the compression or mounts another
+# directory would let the build back onto the plain disk without failing a job.
+COMPRESSION_SCRIPT = r'''set -euo pipefail
+lake="$GITHUB_WORKSPACE/.lake"
+if mountpoint -q "$lake"; then
+  exit 0
+fi
+if [ -n "$(ls -A "$lake" 2> /dev/null)" ]; then
+  echo "::error::$lake is not empty: prepare the disk before anything writes there."
+  exit 1
+fi
+image="$RUNNER_TEMP/lean-pool-lake.btrfs"
+truncate -s 100G "$image"
+device=$(sudo losetup --find --show --direct-io=on "$image")
+sudo mkfs.btrfs -q -m single -d single "$device"
+mkdir -p "$lake"
+sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"
+sudo chown "$(id -u):$(id -g)" "$lake"
+df -h / "$lake"'''
 RESTORING_ACTIONS = ("actions/cache@", "actions/cache/restore@")
 SAVING_ACTION = "actions/cache/save@"
 # Restores at its step and saves when the job ends.
@@ -53,10 +75,26 @@ DEPENDENCY_REMOVAL = "rm -rf .lake/packages ~/.elan"
 CONDITION_TOKEN = re.compile(r"'(?:[^']|'')*'|&&|\|\||[()]")
 
 
+def action_steps(root: Path) -> list[dict[str, Any]]:
+    """Return the steps of the shared free-disk-space action."""
+    action = yaml.safe_load((root / ACTION_PATH).read_text())
+    return action["runs"]["steps"]
+
+
 def cleanup_step(root: Path) -> dict[str, Any]:
     """Return the cleanup step from the shared free-disk-space action."""
-    action = yaml.safe_load((root / ACTION_PATH).read_text())
-    return action["runs"]["steps"][0]
+    return action_steps(root)[0]
+
+
+def compression_errors(steps: list[dict[str, Any]]) -> list[str]:
+    """Check that the action mounts the compressed filesystem after the cleanup."""
+    scripts = [str(step.get("run", "")).strip() for step in steps[1:]]
+    if COMPRESSION_SCRIPT in scripts:
+        return []
+    return [
+        f"{ACTION_PATH}: after the cleanup, a step must put .lake on the "
+        "compressed filesystem with the fixed script"
+    ]
 
 
 def cleanup_errors(step: dict[str, Any]) -> list[str]:
@@ -243,10 +281,20 @@ def frees_disk(step: dict[str, Any], shared_cleanup: dict[str, Any]) -> bool:
     return step.get("uses") == ACTION_REFERENCE or copies_cleanup(step, shared_cleanup)
 
 
+def copies_compression(step: dict[str, Any]) -> bool:
+    """Whether an inline step is the action's compressed filesystem script."""
+    return str(step.get("run", "")).strip() == COMPRESSION_SCRIPT
+
+
+def compresses(step: dict[str, Any]) -> bool:
+    """Whether a step puts .lake on the compressed filesystem."""
+    return step.get("uses") == ACTION_REFERENCE or copies_compression(step)
+
+
 def job_errors(
     location: str, steps: list[dict[str, Any]], shared_cleanup: dict[str, Any]
 ) -> list[str]:
-    """Report a missing, late, or drifted cleanup step in one job."""
+    """Report a missing, late, or drifted disk preparation in one job."""
     errors = []
     for step in steps:
         run = str(step.get("run", ""))
@@ -259,26 +307,45 @@ def job_errors(
                 f"{location}: inline disk cleanup differs from {ACTION_PATH}; "
                 f"use `uses: {ACTION_REFERENCE}` or copy its script and paths exactly"
             )
+        if COMPRESSION_MARKER in run and not copies_compression(step):
+            errors.append(
+                f"{location}: inline compressed filesystem differs from "
+                f"{ACTION_PATH}; use `uses: {ACTION_REFERENCE}` or copy its "
+                "script exactly"
+            )
     cleanup_conditions = []
+    compression_conditions = []
     for step in steps:
         if frees_disk(step, shared_cleanup):
             cleanup_conditions.append(step.get("if"))
-        elif restores_pool_build(step):
-            # A conditional cleanup only covers a restore with the same condition.
-            if not {None, step.get("if")} & set(cleanup_conditions):
-                errors.append(
-                    f"{location}: step {step.get('name', step['uses'])!r} "
-                    f"restores the pool build cache without an earlier cleanup "
-                    f"that always runs with it; add `uses: {ACTION_REFERENCE}` "
-                    f"after checkout"
-                )
+        if compresses(step):
+            compression_conditions.append(step.get("if"))
+        if not restores_pool_build(step):
+            continue
+        # A conditional preparation only covers a restore with the same condition.
+        covering = {None, step.get("if")}
+        if not covering & set(cleanup_conditions):
+            errors.append(
+                f"{location}: step {step.get('name', step['uses'])!r} "
+                f"restores the pool build cache without an earlier cleanup "
+                f"that always runs with it; add `uses: {ACTION_REFERENCE}` "
+                f"after checkout"
+            )
+        elif not covering & set(compression_conditions):
+            errors.append(
+                f"{location}: step {step.get('name', step['uses'])!r} "
+                f"restores the pool build cache onto the plain disk; add "
+                f"`uses: {ACTION_REFERENCE}` after checkout, which keeps .lake "
+                "on a compressed filesystem"
+            )
     return errors
 
 
 def workflow_errors(root: Path) -> list[str]:
     """Check every job in every workflow under ``root``."""
-    shared_cleanup = cleanup_step(root)
-    errors = cleanup_errors(shared_cleanup)
+    shared_steps = action_steps(root)
+    shared_cleanup = shared_steps[0]
+    errors = cleanup_errors(shared_cleanup) + compression_errors(shared_steps)
     for path in sorted((root / ".github/workflows").glob("*.y*ml")):
         workflow = yaml.safe_load(path.read_text()) or {}
         for name, job in (workflow.get("jobs") or {}).items():
@@ -313,6 +380,7 @@ def main() -> None:
             print(f"::error::{error}")
         raise SystemExit(1)
     print("Every job frees runner disk before restoring the pool build cache")
+    print("Every job restores the pool build cache onto a compressed filesystem")
     print("No job saves the pool build cache beside its packed archive")
     print("Every job restores the pool build before the Lean dependencies")
     print("Every pool build save requires successful Lean dependency removal")
