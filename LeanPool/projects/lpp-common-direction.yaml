@@ -1,0 +1,69 @@
+slug: lpp-common-direction
+title: Geodesics with a common direction in the planar corner growth model
+summary: >-
+  Classifies face-directed semi-infinite geodesics in directed last-passage
+  percolation with i.i.d. site weights through the two extreme Busemann
+  cocycles. For atomless weights, one shift-invariant event works for all
+  roots and faces. Every geodesic into an interior face is its leftmost
+  or rightmost geodesic. The two can coincide. The supporting development
+  constructs the direction-indexed Busemann process and proves existence,
+  uniqueness, and differentiability of the shape function.
+branch: probability
+entry_module: LeanPool.LPPCommonDirection
+authors:
+  - Christopher Janjigian
+  - Firas Rassoul-Agha
+  - Timo Seppäläinen
+source:
+  title: Geodesics with a common direction in the planar corner growth model
+  arxiv: '2612.13572'
+  url: https://arxiv.org/abs/2612.13572v1
+  github_repo: cjanjigi/LPP
+  commit: c7414d7e3ae6bd5e07ed91727f11de3123630278
+  announcement_url: https://github.com/cjanjigi/LPP/blob/3ab4e3e4370417a236afba9c2539ad8a48694437/docs/guides/geodesics-common-direction.md
+  announcement_date: '2026-12-08T04:25:27Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream README credits Christopher Janjigian with directing the
+  work and describes a coding-assistant workflow with human decisions on
+  statements and proof changes and separate reviews of statements and proofs.
+main_declarations:
+  - LPP.NoThreeGeodesics.all_directed_geodesics_are_busemann
+  - LPP.NoThreeGeodesics.exists_multiplicity_event
+  - LPP.NoThreeGeodesics.at_most_two_geodesics_in_each_direction
+main_results:
+  - declaration: LPP.NoThreeGeodesics.all_directed_geodesics_are_busemann
+    informal: >-
+      For a nondegenerate i.i.d. site-weight law satisfying the split moment
+      hypotheses, given its differentiable shape and direction-indexed
+      Busemann process, a single shift-invariant event of probability one
+      has the following property. For each interior direction and each root,
+      every face-directed semi-infinite geodesic follows one of the two
+      extreme Busemann cocycles of that face. The weight law may have atoms.
+    source_ref: 'Janjigian–Rassoul-Agha–Seppäläinen, arXiv:2612.13572v1, Theorem 4.1.'
+  - declaration: LPP.NoThreeGeodesics.exists_multiplicity_event
+    informal: >-
+      For an atomless site-weight law under the same hypotheses and with
+      the same shape and process inputs, every shift-invariant event of
+      probability one admits a shift-invariant subevent of probability
+      one carrying all four path multiplicity and tie conclusions,
+      simultaneously for all faces and roots.
+    source_ref: 'Janjigian–Rassoul-Agha–Seppäläinen, arXiv:2612.13572v1, Theorem 4.2.'
+  - declaration: LPP.NoThreeGeodesics.at_most_two_geodesics_in_each_direction
+    informal: >-
+      On the multiplicity event, each lattice root has at most two
+      semi-infinite geodesics in any fixed direction of the closed unit
+      segment, including either axis direction.
+    source_ref: 'Janjigian–Rassoul-Agha–Seppäläinen, arXiv:2612.13572v1, Corollary 4.3.'
+msc:
+  - '60K35'
+  - '60K37'
+  - '82B43'
+  - '82D60'
+tags:
+  - last-passage percolation
+  - Busemann functions
+  - corner growth model
+  - geodesics
