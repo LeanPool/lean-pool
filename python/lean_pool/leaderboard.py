@@ -60,6 +60,12 @@ def _contributor_credits(card: dict) -> list[str]:
     return []
 
 
+def _credit_name(credit: str) -> str:
+    """Use one display name for equivalent registry spellings."""
+    name = normalize("NFC", " ".join(credit.split()))
+    return NAME_ALIASES.get(name.casefold(), name)
+
+
 def count_credits(projects: list[dict]) -> Counter[str]:
     """Count each person credited individually once per project card."""
     names: dict[str, str] = {}
@@ -67,8 +73,7 @@ def count_credits(projects: list[dict]) -> Counter[str]:
     for card in projects:
         credits = set()
         for credit in card["authors"] + _contributor_credits(card):
-            name = normalize("NFC", " ".join(credit.split()))
-            name = NAME_ALIASES.get(name.casefold(), name)
+            name = _credit_name(credit)
             key = name.casefold()
             if (
                 not name
@@ -91,6 +96,39 @@ def standings(counts: Counter[str]) -> list[tuple[int, str, int]]:
         rank = len(rows) + 1
         rows.extend((rank, name, count) for name, _ in group)
     return rows
+
+
+def load_github_profiles(path: Path) -> dict[str, str]:
+    """Read optional profile links and skip malformed records with a warning."""
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        LOGGER.warning("Invalid GitHub profile JSON in %s: %s", path, error)
+        return {}
+    if not isinstance(document, dict):
+        LOGGER.warning("GitHub profile file %s must contain a JSON object.", path)
+        return {}
+    profiles = {}
+    for name, login in document.items():
+        if isinstance(login, str) and GITHUB_LOGIN.fullmatch(login):
+            profiles[name] = login
+        else:
+            LOGGER.warning("Invalid GitHub login for %r in %s.", name, path)
+    return profiles
+
+
+def _profile_logins_by_credit(profiles: dict[str, str]) -> dict[str, str | None]:
+    """Index profiles as credits and omit links when valid logins disagree."""
+    logins: dict[str, str | None] = {}
+    for name, login in profiles.items():
+        if not GITHUB_LOGIN.fullmatch(login):
+            continue
+        key = _credit_name(name).casefold()
+        previous = logins.setdefault(key, login)
+        if previous is not None and previous.casefold() != login.casefold():
+            LOGGER.warning("Conflicting GitHub logins for %r.", name)
+            logins[key] = None
+    return logins
 
 
 def markdown_name(name: str, github_login: str | None) -> str:
@@ -137,6 +175,7 @@ def render_tables(
     rows: list[tuple[int, str, int]], github_profiles: dict[str, str]
 ) -> list[str]:
     """Draw bars for the leaders and a compact table for everyone else."""
+    logins = _profile_logins_by_credit(github_profiles)
     table = ["| Rank | Author | Projects |", "|:---:|:---|---:|"]
     lines = [
         "",
@@ -148,7 +187,7 @@ def render_tables(
     remaining = []
     highest = rows[0][2]
     for rank, name, count in rows:
-        author = markdown_name(name, github_profiles.get(name))
+        author = markdown_name(name, logins.get(name.casefold()))
         if rank <= 10:
             medal = MEDALS.get(rank, "")
             filled = max(1, round(16 * count / highest))
@@ -179,7 +218,7 @@ def main() -> None:
     parser.add_argument("--registry-url", required=True)
     arguments = parser.parse_args()
     projects = load_document(arguments.repo / LEGACY)["projects"]
-    profiles = json.loads(GITHUB_PROFILES.read_text(encoding="utf-8"))
+    profiles = load_github_profiles(GITHUB_PROFILES)
     print(
         render_issue(projects, arguments.registry_url, datetime.now(UTC), profiles),
         end="",
