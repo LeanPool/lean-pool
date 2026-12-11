@@ -16,12 +16,7 @@ namespace C173.RookPath
 open Pathwise Hierarchy Call40 Call44
 open Call35 (Color)
 open Call38 (PairGraph Site pairStiffness darkCovEntry temporal darkRate)
-open StaticEq30 (pairSimpleGraph pairStiffness_eq_harmonicGraphMatrix)
-
-private theorem pair_posDef (G : PairGraph) {α κ : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) :
-    (pairStiffness G α κ).PosDef := by
-  rw [pairStiffness_eq_harmonicGraphMatrix]
-  exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+open StaticEq30 (pairSimpleGraph pairStiffness_posDef)
 
 variable {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
@@ -41,9 +36,9 @@ theorem native_pair_center_bounded_action_cancel {r s : ℕ} (ho : r + s ≤ 3)
     ∫ x, (physicalActionA (pairStiffness .shrikhande α κ) T H (extendPath H.coe_nonneg x)) ^ r *
       (physicalActionB T H (extendPath H.coe_nonneg x)) ^ s
       ∂Call34.shiftedDarkKernel (P'.map (Call34.darkProject ∘ S.stateSegment H)) y := by
-  have hR := (native_mixed_action_integral_words _ (pair_posDef .rook hα hκ)
+  have hR := (native_mixed_action_integral_words _ (pairStiffness_posDef .rook hα hκ)
     hT R hiR hH y r s).2
-  have hS := (native_mixed_action_integral_words _ (pair_posDef .shrikhande hα hκ)
+  have hS := (native_mixed_action_integral_words _ (pairStiffness_posDef .shrikhande hα hκ)
     hT S hiS hH y r s).2
   rw [hR, hS]
   apply congrArg List.sum

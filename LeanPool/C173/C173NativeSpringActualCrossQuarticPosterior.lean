@@ -34,9 +34,7 @@ theorem native_spring_quartic_translated_vertex_mean
   let μ := Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ path.stateSegment H)) y
   let m := y t/16
   let v := nativeProfileDarkVariance α κ T
-  have hK : (pairStiffness G α κ).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+  have hK : (pairStiffness G α κ).PosDef := StaticEq30.pairStiffness_posDef G hα hκ
   have hw := native_pair_conditional_occurrence G hK hα hκ hT path hind hH y
     (fun _ : Unit => 0) (fun _ => i) (fun _ => t) [(), (), (), ()]
   have he (x : StatePath Site H) : pairLabels G α κ (fun _ : Unit => 0) (fun _ => i)
@@ -81,17 +79,12 @@ theorem native_spring_actual_cross_quartic_posterior_one_slot
   let ν := vertexTimeMeasure H .force
   let v := nativeProfileDarkVariance α κ T
   let τ := ∫ _ : Horizon (H : ℝ), (1 : ℝ) ∂ν
+  have hK : K.PosDef := StaticEq30.pairStiffness_posDef G hα hκ
   let _ : IsFiniteMeasure ν := vertex_time_finite H .force
   let _ : IsProbabilityMeasure μ :=
-    (C173.native_harmonic_conditional_legs_gaussian _ (by
-      rw [pairStiffness_eq_harmonicGraphMatrix]
-      exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ) hT path hind hH
-        y (fun _ : Unit => pairLegRow G α κ 0 0)
-        (fun _ => ⟨0, le_rfl, H.coe_nonneg⟩)).isProbabilityMeasure
-  have hK : K.PosDef := by
-    change (pairStiffness G α κ).PosDef
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+    (C173.native_harmonic_conditional_legs_gaussian _ hK hT path hind hH
+      y (fun _ : Unit => pairLegRow G α κ 0 0)
+      (fun _ => ⟨0, le_rfl, H.coe_nonneg⟩)).isProbabilityMeasure
   let F (i : Site) (p : StatePath Site H × Horizon (H : ℝ)) := (p.1 p.2 i) ^ 4
   have iF (i : Site) : Integrable (F i) (μ.prod ν) := by
     let kind : Fin 1 → VertexKind := fun _ => .endpointZero

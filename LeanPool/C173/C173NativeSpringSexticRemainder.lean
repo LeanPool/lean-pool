@@ -39,9 +39,7 @@ theorem native_spring_sextic_vertex_mean
   let μ := Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ path.stateSegment H)) y
   let m := y t/16
   let v := nativeProfileDarkVariance α κ T
-  have hK : (pairStiffness G α κ).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+  have hK : (pairStiffness G α κ).PosDef := StaticEq30.pairStiffness_posDef G hα hκ
   have hw := native_pair_conditional_occurrence G hK hα hκ hT path hind hH y
     (fun _ : Unit => 0) (fun _ => i) (fun _ => t) [(), (), (), (), (), ()]
   have he (x : StatePath Site H) : pairLabels G α κ (fun _ : Unit => 0) (fun _ => i)
@@ -87,10 +85,7 @@ theorem native_spring_sextic_action_one_slot
   let v := nativeProfileDarkVariance α κ T
   let τ := ∫ _ : Horizon (H : ℝ), (1 : ℝ) ∂ν
   let _ : IsFiniteMeasure ν := vertex_time_finite H .sextic
-  have hK : K.PosDef := by
-    change (pairStiffness G α κ).PosDef
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+  have hK : K.PosDef := StaticEq30.pairStiffness_posDef G hα hκ
   let f (n : ℕ) (t : Horizon (H : ℝ)) := (y t) ^ n
   have fI (n : ℕ) : Integrable (f n) ν :=
     (y.continuous.pow n).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

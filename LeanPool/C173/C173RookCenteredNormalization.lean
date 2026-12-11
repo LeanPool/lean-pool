@@ -40,7 +40,7 @@ private theorem real_lp_const_one : lpNorm (1 : Y → ℝ) 2 Q = 1 := by
 coefficient after division by the actual masses, with an order-five
 remainder. No expansion or guessed values of the two denominators. -/
 theorem normalize_fourth_centered {f g q : Y → ℝ} (hf : MemLp f 2 Q) (hg : MemLp g 2 Q)
-    (hq : MemLp q 2 Q) {u a e : ℝ} (hu : 0 ≤ u) (_ha : 0 ≤ a) (he : 0 ≤ e)
+    (hq : MemLp q 2 Q) {u a e : ℝ} (hu : 0 ≤ u) (he : 0 ≤ e)
     (hsmall : a * u ≤ 1 / 4)
     (hf₁ : lpNorm (f - 1) 2 Q ≤ a * u) (hg₁ : lpNorm (g - 1) 2 Q ≤ a * u)
     (hE : lpNorm (f - g - u ^ 4 • q) 2 Q ≤ e * u ^ 5) :

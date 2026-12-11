@@ -96,6 +96,22 @@ private def integralPath {H : ℝ} (hH : 0 ≤ H) (t : Horizon H) :
       exact intervalIntegral.norm_integral_le_of_norm_le_const
         (fun s _ ↦ f.norm_coe_le_norm (projIcc 0 H hH s)))
 
+omit [Fintype ι] in
+/-- Integrating a continuous function of the extended state over the horizon is continuous
+in the state path. -/
+theorem continuous_extendPath_integral {H : ℝ} (hH : 0 ≤ H)
+    {f : (ι → ℝ) → ℝ} (hf : Continuous f) :
+    Continuous (fun p : StatePath ι H ↦ ∫ t in 0..H, f (extendPath hH p t)) :=
+  (integralPath hH ⟨H, hH, le_rfl⟩).continuous.comp
+    (ContinuousMap.continuous_postcomp (⟨f, hf⟩ : C(ι → ℝ, ℝ)))
+
+omit [Fintype ι] in
+/-- Integrating a continuous function of the extended state is measurable in the state path. -/
+theorem measurable_extendPath_integral {H : ℝ} (hH : 0 ≤ H)
+    {f : (ι → ℝ) → ℝ} (hf : Continuous f) :
+    Measurable (fun p : StatePath ι H ↦ ∫ t in 0..H, f (extendPath hH p t)) :=
+  (continuous_extendPath_integral hH hf).measurable
+
 /-- Exact graph of the printed shifted integral equation on the fixed interval.
 The clamped path extensions only supply values under the usual real integral. -/
 def shiftedSolutionGraph {H : ℝ} (hH : 0 ≤ H) (K : ι → ι → ℝ) (g h : ι → ℝ) :

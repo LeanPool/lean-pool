@@ -30,9 +30,7 @@ theorem nativeProfile_E2_force_moment {Ω : Type*} [MeasurableSpace Ω]
   let L := Call43.pairLabels G α k (id : Fin 2 → Fin 2) (fun _ ↦ i) (fun _ ↦ t)
   let m := y t / 16
   let C (a b : Fin 2) := darkCovEntry G α k T t.val t.val a b i i
-  have hK : (pairStiffness G α k).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hk
+  have hK : (pairStiffness G α k).PosDef := StaticEq30.pairStiffness_posDef G hα hk
   have h0 (x : StatePath Site H) : L x 0 = x t i := by
     change (((pairStiffness G α k)^((0 : Fin 2).val)) *ᵥ x t) i = _
     simp

@@ -22,7 +22,7 @@ variable {Y : Type*} [MeasurableSpace Y] {Q : Measure Y} [IsProbabilityMeasure Q
 omit [IsProbabilityMeasure Q] in
 /-- Dividing a quantitative order-five density residual by u⁴ is legitimate
 on the positive chart, with a genuinely first-order L² residual. -/
-theorem scaled_fourth_remainder {r s q : Y → ℝ} {u C : ℝ} (hu : 0 < u) (_hC : 0 ≤ C)
+theorem scaled_fourth_remainder {r s q : Y → ℝ} {u C : ℝ} (hu : 0 < u)
     (h : MemLp (fun y ↦ r y - s y - u ^ 4 * q y) 2 Q)
     (hE : lpNorm (fun y ↦ r y - s y - u ^ 4 * q y) 2 Q ≤ C * u ^ 5) :
     let E := fun y ↦ (u ^ 4)⁻¹ * (r y-s y)-q y
@@ -94,7 +94,7 @@ carry no differentiability assumption. -/
 theorem fourth_root_from_actual_error {r s : ℝ → Y → ℝ} {q : Y → ℝ}
     (hr : ∀ u, Measurable (r u)) (hs : ∀ u, Measurable (s u))
     (hn : ∀ u y, 0 ≤ r u y ∧ 0 ≤ s u y) (hq : MemLp q 2 Q)
-    {δ C A B : ℝ} (hδ : 0 < δ) (hC : 0 ≤ C) (hA : 0 ≤ A) (_hB : 0 ≤ B)
+    {δ C A B : ℝ} (hδ : 0 < δ) (hC : 0 ≤ C) (hA : 0 ≤ A)
     (h : ∀ u, 0 < u → u ≤ δ →
       let E := fun y ↦ r u y - s u y - u ^ 4 * q y
       MemLp E 2 Q ∧ lpNorm E 2 Q ≤ C * u ^ 5)
@@ -113,7 +113,7 @@ theorem fourth_root_from_actual_error {r s : ℝ → Y → ℝ} {q : Y → ℝ}
     filter_upwards [hchart] with u hu
     exact ite_eq_left hu
   have hp (u : ℝ) (hu : 0 < u) (hU : u ≤ δ) :=
-    scaled_fourth_remainder hu hC (h u hu hU).1 (h u hu hU).2
+    scaled_fourth_remainder hu (h u hu hU).1 (h u hu hU).2
   have hD (u : ℝ) : MemLp (fun y ↦ t u * (r u y-s u y)-q y) 2 Q := by
     by_cases hu : 0 < u ∧ u ≤ δ
     · rw [show t u = (u ^ 4)⁻¹ from ite_eq_left hu]

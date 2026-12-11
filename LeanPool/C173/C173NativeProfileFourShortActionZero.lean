@@ -8,6 +8,7 @@ public import LeanPool.C173.C173NativeProfileFourRegularProbeZero
 public import LeanPool.C173.C173NativeProfileActualTupleTagged
 public import LeanPool.C173.C173NativeProfileFourRowClock
 public import LeanPool.C173.C173HierarchyMixedAction
+import LeanPool.C173.C173GaussianOccurrenceMoments
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Tactic.FunProp
 
@@ -94,13 +95,6 @@ private theorem short_physical_clock_cont {n : ℕ} {H : ℝ} (α κ T : ℝ)
     | mean _ => exact ih
     | pair k l q => exact (hC k l q).mul ih
 
-private theorem short_occurrence_cont {X J : Type} [TopologicalSpace X]
-    (f : J → X → ℝ) (hf : ∀ i, Continuous (f i)) (w : List J) :
-    Continuous (fun x ↦ Call29.occurrenceProduct (fun i ↦ f i x) w) := by
-  induction w with
-  | nil => exact continuous_const
-  | cons a w ih => exact (hf a).mul ih
-
 /-- Four measured probes kill any genuine conditional action tuple with
 fewer than four physical vertex clocks. This is the original native
 Gaussian tuple at any target spring; its dark covariance and conditional
@@ -147,11 +141,11 @@ theorem nativeProfile_four_probe_short_actual_tuple_zero {ι Ω Ω' : Type}
     exact hh.ae_congr (Eventually.of_forall fun y ↦ integral_congr_ae
       (Eventually.of_forall (fun t ↦ (nativeProfile_physical_row_occurrence α k T r t y).symm)))
   have hInt (r) (y : Call34.BrightPath H) : Integrable (F r y) τ := by
-    have h := (short_physical_clock_cont (H := (H : ℝ)) α k T r).mul (short_occurrence_cont
-      (fun (i : Fin n) (t : Fin n → Horizon (H : ℝ)) ↦ y (t i))
-      (fun i ↦ y.continuous.comp (continuous_apply i : Continuous (fun p : Fin n → Horizon
-        (H : ℝ) ↦ p i)))
-      ((nativeProfileRowMeans r).map Prod.fst))
+    have h := (short_physical_clock_cont (H := (H : ℝ)) α k T r).mul
+      (Call29.continuous_occurrenceProduct
+        (x := fun (i : Fin n) (t : Fin n → Horizon (H : ℝ)) ↦ y (t i))
+        (fun i ↦ y.continuous.comp (continuous_apply i))
+        ((nativeProfileRowMeans r).map Prod.fst))
     have hh := h.integrable_of_hasCompactSupport (μ := τ) (HasCompactSupport.of_compactSpace _)
     exact hh.congr (Eventually.of_forall (fun t ↦ (nativeProfile_physical_row_occurrence α k
       T r t y).symm))

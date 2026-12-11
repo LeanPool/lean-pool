@@ -15,6 +15,19 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 open MeasureTheory ProbabilityTheory
 
+namespace C173.Call29
+
+/-- An occurrence product of continuous factors is continuous. -/
+theorem continuous_occurrenceProduct {X : Type*} {L A : Type} [Lean.Grind.CommRing A]
+    [TopologicalSpace X] [TopologicalSpace A]
+    [ContinuousMul A] {x : L → X → A} (hx : ∀ i, Continuous (x i)) (xs : List L) :
+    Continuous (fun y ↦ occurrenceProduct (fun i ↦ x i y) xs) := by
+  induction xs with
+  | nil => exact continuous_const
+  | cons i xs ih => exact (hx i).mul ih
+
+end C173.Call29
+
 namespace C173
 
 noncomputable section

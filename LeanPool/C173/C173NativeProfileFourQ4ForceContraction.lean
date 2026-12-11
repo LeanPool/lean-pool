@@ -198,7 +198,7 @@ theorem nativeProfile_actual_q4_four_probe_force_contraction {Ω Ω' : Type}
     by_cases hF : kind = (fun _ ↦ .force)
     · have hFF := hIff.mp hF
       rw [hF, ite_eq_left hFF]
-      simp only [hierarchyVertexWeight, Finset.prod_const, Finset.card_fin]
+      simp only [hierarchyVertexWeight, Call40.vertexWeight, Finset.prod_const, Finset.card_fin]
       let f (y : Call34.BrightPath H) (t : Fin 4 → Horizon (H : ℝ)) :=
         W y * (∏ i, y (t i)) * nativeProfileFourTimeKernel α κ (fun i ↦ (t i : ℝ))
       have hK (y : Call34.BrightPath H) (t : Fin 4 → Horizon (H : ℝ)) :=

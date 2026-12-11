@@ -197,7 +197,6 @@ public import LeanPool.C173.C173NativeMixedScoreGrowth
 public import LeanPool.C173.C173NativeMixedSignedCoefficients
 public import LeanPool.C173.C173NativeMixedWordGrowth
 public import LeanPool.C173.C173NativeNormalizedDirectionalScore
-public import LeanPool.C173.C173NativeObservedFirstDirectional
 public import LeanPool.C173.C173NativeObservedRealDensity
 public import LeanPool.C173.C173NativeOffDiagonalPosterior
 public import LeanPool.C173.C173NativeOffDiagonalRoot
@@ -263,6 +262,7 @@ public import LeanPool.C173.C173NativeProfileFourKernelWeightedPositive
 public import LeanPool.C173.C173NativeProfileFourMeasuredClockWord
 public import LeanPool.C173.C173NativeProfileFourMixedRootZero
 public import LeanPool.C173.C173NativeProfileFourObservedAnnihilation
+public import LeanPool.C173.C173NativeProfileFourObservedBlock
 public import LeanPool.C173.C173NativeProfileFourObservedEndpoint
 public import LeanPool.C173.C173NativeProfileFourObservedWitness
 public import LeanPool.C173.C173NativeProfileFourProbeAnnihilation
@@ -335,6 +335,7 @@ public import LeanPool.C173.C173NativeSpringActualF6ProbeFunctional
 public import LeanPool.C173.C173NativeSpringActualFubiniMoments
 public import LeanPool.C173.C173NativeSpringActualGaussianWindow
 public import LeanPool.C173.C173NativeSpringActualMixedMoments
+public import LeanPool.C173.C173NativeSpringActualMixedRootDecomposition
 public import LeanPool.C173.C173NativeSpringActualPairedMixedRoot
 public import LeanPool.C173.C173NativeSpringActualRawF6HalfProbe
 public import LeanPool.C173.C173NativeSpringActualSecondLog
@@ -470,6 +471,7 @@ public import LeanPool.C173.C173RookFourthRawError
 public import LeanPool.C173.C173RookFourthRoot
 public import LeanPool.C173.C173RookInitialLaw
 public import LeanPool.C173.C173RookNativeInitialProjection
+public import LeanPool.C173.C173RookPathDensityEstimates
 public import LeanPool.C173.C173RookPathLower
 public import LeanPool.C173.C173RookPathSharpOrder
 public import LeanPool.C173.C173RookStaticProbe

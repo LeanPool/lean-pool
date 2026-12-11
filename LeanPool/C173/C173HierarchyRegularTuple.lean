@@ -32,7 +32,7 @@ private theorem hierarchyLegs_eq_eq24 {c : ℕ} {H : ℝ} (K : Matrix U U ℝ)
     (site l.1) := by
     funext l j
     rcases l with ⟨i, b⟩
-    cases b <;> simp [hierarchyLegRow, transformedOrder, Matrix.one_apply]
+    cases b <;> simp [hierarchyLegRow, Call40.legRow, transformedOrder, Matrix.one_apply]
   change nativePathLegs (hierarchyLegRow K site) (fun l ↦ t l.1) =
     nativePathLegs (fun l ↦ (K ^ (transformedOrder l)) (site l.1)) (fun l ↦ t l.1)
   rw [h]

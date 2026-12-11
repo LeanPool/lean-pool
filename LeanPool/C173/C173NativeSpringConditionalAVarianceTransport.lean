@@ -20,31 +20,6 @@ open C173.Pathwise C173.RootDensity C173.Call47 C173.Call38
 open C173.StaticEq30 (pairSimpleGraph pairStiffness_eq_harmonicGraphMatrix)
 
 
-private theorem measurable_physical_clock_Transport {ι : Type*} [Finite ι] {H : ℝ}
-    (hH : 0 ≤ H) {f : (ι → ℝ) → ℝ} (hf : Continuous f) :
-    Measurable (fun p : StatePath ι H => ∫ t in 0..H, f (extendPath hH p t)) := by
-  let : Fintype ι := Fintype.ofFinite ι
-  have hproj : Continuous (projIcc 0 H hH) := continuous_projIcc
-  have hj : Continuous (fun z : StatePath ι H × ℝ => f (extendPath hH z.1 z.2)) :=
-    hf.comp (continuous_eval.comp (continuous_fst.prodMk (hproj.comp continuous_snd)))
-  have hm := hj.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioc 0 H))
-  simpa only [intervalIntegral.integral_of_le hH] using hm.measurable
-
-private theorem measurable_actionA_Transport {ι : Type*} [Fintype ι] {H : ℝ}
-    (hH : 0 ≤ H) (K : ι → ι → ℝ) (T : ℝ) :
-    Measurable (fun x : StatePath ι H => physicalActionA K T H (extendPath hH x)) := by
-  have hv (v : ℝ) (i : ι) :
-      Continuous (fun x : StatePath ι H => extendPath hH x v i) :=
-    (continuous_apply i).comp (continuous_eval_const (projIcc 0 H hH v))
-  have hp (i : ι) : Continuous (fun x : ι → ℝ => x i ^ 2) := (continuous_apply i).pow _
-  have hf (i : ι) : Continuous (fun x : ι → ℝ => x i ^ 3 * quarticForce K 0 0 x i) :=
-    ((continuous_apply i).pow _).mul ((continuous_apply i).comp (continuous_quarticForce K 0 0))
-  unfold physicalActionA
-  exact (Finset.univ.measurable_fun_sum fun i _ =>
-    ((((hv 0 i).measurable.pow_const (4 : ℕ)).add ((hv H i).measurable.pow_const (4 : ℕ))).add
-      ((measurable_physical_clock_Transport hH (hf i)).const_mul 4)).sub
-      ((measurable_physical_clock_Transport hH (hp i)).const_mul (12 * T))).div_const _
-
 open C173.Call43
 
 /-- The actual original variance field in L₂ uses the same guard-free
@@ -78,7 +53,7 @@ theorem native_spring_actual_A_variance_dark_translation
     (native_spring_dark_support_and_translation X hO).2
   have hK : condDistrib id obs μ =ᵐ[μ.map obs] Call34.shiftedDarkKernel D :=
     harmonic_graph_native_conditional_kernel (pairSimpleGraph G) hα hκ hT path hind hH
-  have hA : Measurable A := measurable_actionA_Transport H.coe_nonneg K T
+  have hA : Measurable A := measurable_physicalActionA H.coe_nonneg K T
   change (∀ᵐ z ∂D, ∀ t : Horizon (H : ℝ), (∑ i : Site, z t i) = 0) ∧
     (∀ᵐ y ∂μ.map obs, Var[A;condDistrib id obs μ y] =
       Var[fun z => A (z + Call34.brightLift y);D])

@@ -55,9 +55,8 @@ theorem nativeProfile_E1_vertex_moments {Ω : Type*} [MeasurableSpace Ω]
   let v := nativeProfileDarkVariance α k T
   let w := (15/16)*T
   let C (a b : Fin 2) := darkCovEntry G α k T t.val t.val a b i i
-  have hK : (pairStiffness G α k).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hk
+  have hK : (pairStiffness G α k).PosDef :=
+    StaticEq30.pairStiffness_posDef G hα hk
   have h00 : C 0 0 = v := nativeProfileDarkDiagonal00 G α k T t.val i
   have h01 : C 0 1 = w := nativeProfileDarkDiagonal01 G hα hk t.val i
   have hWick (xs : List (Fin 2)) :=

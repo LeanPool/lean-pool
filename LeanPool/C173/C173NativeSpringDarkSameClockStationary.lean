@@ -15,13 +15,6 @@ open scoped NNReal ENNReal ProbabilityTheory
 namespace C173.SpringBridge
 open C173.Pathwise C173.RootDensity C173.Call38 C173.Call43
 
-private theorem occurrenceProduct_append_transport {L : Type} (z : L → ℝ) (l q : List L) :
-    Call29.occurrenceProduct z (l++q) = Call29.occurrenceProduct z l *
-      Call29.occurrenceProduct z q := by
-  induction l with
-  | nil => simp [Call29.occurrenceProduct]
-  | cons i l ih => simp [Call29.occurrenceProduct, ih, mul_assoc]
-
 theorem native_spring_dark_same_clock_monomial_second_stationary
     {Ω : Type*} {L : Type} [MeasurableSpace Ω] [Finite L]
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -47,7 +40,7 @@ theorem native_spring_dark_same_clock_monomial_second_stationary
   have E (t : Horizon (H : ℝ)) : (∫ x, (J t x) ^ 2 ∂μ) = v := by
     have hw := native_pair_conditional_occurrence G hK hα hκ hT path hind hH
       (0 : Call34.BrightPath H) a i (fun _ => t) (l++l)
-    simpa only [J, μ, v, occurrenceProduct_append_transport, pow_two,
+    simpa only [J, μ, v, Call29.occurrenceProduct_append, pow_two,
       ContinuousMap.zero_apply, zero_div, mul_zero, darkCovEntry, temporal,
       sub_self, abs_zero, Real.exp_zero, mul_one] using hw
   change ∀ s t : Horizon (H : ℝ), MemLp (J s) 2 μ ∧

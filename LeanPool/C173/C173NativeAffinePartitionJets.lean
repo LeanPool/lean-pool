@@ -40,13 +40,6 @@ theorem nativeAffinePartitionJet_one (K D : ι → ι → ℝ) (T u du t : ℝ) 
          gibbsWeight (fun _ ↦ u + t * du) 0 (affineStiffness K D t) T x := by
   simp only [nativeAffinePartitionJet, pow_one]
 
-private theorem integrable_gaussian_volume {c : ℝ} (hc : 0 < c) :
-    Integrable (fun x : ι → ℝ ↦ Real.exp (-c * radiusSq x)) := by
-  rw [volume_pi]
-  simpa only [radiusSq, Finset.mul_sum, Real.exp_sum] using
-    Integrable.fintype_prod (μ := fun _ : ι ↦ (volume : Measure ℝ))
-      (fun _ ↦ integrable_exp_neg_mul_sq hc)
-
 /-- Uniform finite-volume integral bounds at every order and the actual
 derivative from order (n) to (n + 1) on the unchanged physical interval.
 The only domination premise is the positive quadratic lower margin of
@@ -90,7 +83,7 @@ theorem native_affine_partition_jet_hasDerivWithinAt (K D : ι → ι → ℝ)
   let C (k : ℕ) := B^k * ((2*k).factorial : ℝ)/c^(2*k)*Real.exp c
   let g (k : ℕ) (x : ι → ℝ) := C k * Real.exp (-c*radiusSq x)
   have hC (k : ℕ) : 0 ≤ C k := by unfold C; positivity
-  have hg (k : ℕ) : Integrable (g k) := (integrable_gaussian_volume hc).const_mul _
+  have hg (k : ℕ) : Integrable (g k) := (integrable_exp_neg_radius_volume hc).const_mul _
   have hb (k : ℕ) (t : ℝ) (ht : t ∈ s) (x : ι → ℝ) : ‖f k t x‖ ≤ g k x := by
     let r := radiusSq x
     have hr : 0 ≤ r := sum_nonneg (fun _ _ ↦ sq_nonneg _)

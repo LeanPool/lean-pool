@@ -14,9 +14,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! Literal stationary Eq. (30). Graph Gibbs pushforwards are seated with
-the actual scalar likelihood, exact centered Hermite profile and no-half
-squared Hellinger convention. This module concerns observation at time zero. -/
+/-! The stationary density and Hellinger results of Eqs. (27)–(30). The graph Gibbs
+pushforwards give the scalar likelihood, centered Hermite profile, and unhalved
+squared Hellinger integral for observation at time zero. -/
 
 @[expose] public section
 noncomputable section
@@ -40,7 +40,7 @@ def actualStaticObservedLaw (G : PairGraph) (α κ T u : ℝ) : Measure ℝ :=
   (gibbsMeasure (fun _ ↦ u) 0 (pairStiffness G α κ) T).map
     (initialBright : (Site → ℝ) → ℝ)
 
-/-- Its Radon--Nikodym derivative for right physical coupling is the
+/-- Its Radon–Nikodym derivative for right physical coupling is the
 exact scalar Gibbs quotient, not a polynomial approximation. -/
 theorem actual_static_rnDeriv (G : PairGraph) {α κ T u : ℝ}
     (hα : 0 < α) (hκ : 0 ≤ κ) (hT : 0 < T) (hu : 0 ≤ u) :
@@ -66,7 +66,7 @@ theorem actual_static_rnDeriv (G : PairGraph) {α κ T u : ℝ}
   rw [hy, hyQ, mul_one]
 
 /-- Manuscript squared Hellinger divergence with no extra factor of 1/2,
-using Radon--Nikodym derivatives in a common dominating measure. -/
+using Radon–Nikodym derivatives in a common dominating measure. -/
 def squaredHellingerAgainst (ν P Q : Measure ℝ) : ℝ :=
   ∫ y, (Real.sqrt ((P.rnDeriv ν y).toReal) - Real.sqrt ((Q.rnDeriv ν y).toReal)) ^ 2 ∂ν
 
@@ -99,9 +99,9 @@ theorem native_centered_fourth_eq_profile {α κ T : ℝ}
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
 
-/-- The literal Eq. (30) density claim relative to the common harmonic
+/-- The density expansion of Eqs. (27)–(28) relative to the common harmonic
 measure, in the exact manuscript coordinate ε = u T / α². The graph
-likelihoods are representatives of the actual Radon--Nikodym derivatives. -/
+likelihoods are representatives of the actual Radon–Nikodym derivatives. -/
 theorem actual_static_density_eq30 {α κ T : ℝ}
     (hα : 0 < α) (hκ : 0 ≤ κ) (hT : 0 < T)
     (R : GibbsQuarticPath P (pairStiffness .rook α κ) 0 0 T)
@@ -159,8 +159,8 @@ theorem actual_static_density_eq30 {α κ T : ℝ}
         field_simp [hc.ne']
   exact ⟨memLp_iff.2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
 
-/-- At fixed positive spring, the exact stationary Hellinger coefficient
-is the squared Hermite-profile norm divided by four. -/
+/-- At fixed positive spring, Eqs. (27)–(28) and the square-root expansion of Appendix B
+give the stationary Hellinger coefficient as the squared Hermite-profile norm divided by four. -/
 theorem actual_static_hellinger_profile_limit {α κ T : ℝ}
     (hα : 0 < α) (hκ : 0 < κ) (hT : 0 < T)
     (R : GibbsQuarticPath P (pairStiffness .rook α κ) 0 0 T)
@@ -185,7 +185,7 @@ theorem actual_static_hellinger_profile_limit {α κ T : ℝ}
   rw [actual_static_hellinger_eq_integral hα hκ.le hT hu'.le]
   rfl
 
-/-- Exact two-component manuscript unit coefficient in the physical y. -/
+/-- The unit-parameter Hermite profile in the physical coordinate of Eq. (29). -/
 theorem actual_static_unit_profile (y : ℝ) :
     nativeCenteredFourth 1 1 1 y =
       (8/307546875 : ℝ) * ((y/4) ^ 2-1) +
@@ -198,7 +198,7 @@ theorem actual_static_unit_profile (y : ℝ) :
     staticFactor, hs]
 
 /-- The frozen numerical unit-parameter Hellinger limit in Eq. (30), for
-the Radon--Nikodym Hellinger of the actual stationary observed laws. -/
+the Radon–Nikodym Hellinger of the actual stationary observed laws. -/
 theorem actual_static_unit_hellinger_eq30
     (R : GibbsQuarticPath P (pairStiffness .rook 1 1) 0 0 1)
     (S : GibbsQuarticPath P' (pairStiffness .shrikhande 1 1) 0 0 1)

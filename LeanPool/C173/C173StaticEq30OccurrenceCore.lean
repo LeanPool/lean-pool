@@ -26,18 +26,6 @@ variable {R : Type} [CommRing R]
 def quarticSiteSum (x : Nat → R) : R :=
   sumRows (fun i ↦ (x i)^4) verts
 
-private theorem occurrenceProduct_append {L : Type} (x : L → R) (xs ys : List L) :
-    occurrenceProduct x (xs ++ ys) = occurrenceProduct x xs * occurrenceProduct x ys := by
-  induction xs with
-  | nil => simp only [List.nil_append, occurrenceProduct]; grind
-  | cons a as ih => simp only [List.cons_append, occurrenceProduct, ih]; grind
-
-private theorem occurrenceProduct_map {L J : Type} (x : J → R) (f : L → J) (xs : List L) :
-    occurrenceProduct x (xs.map f) = occurrenceProduct (fun i ↦ x (f i)) xs := by
-  induction xs with
-  | nil => rfl
-  | cons a as ih => simp only [List.map_cons, occurrenceProduct, ih]
-
 private theorem occurrenceProduct_replicate {L : Type} (x : L → R) (i : L) (n : Nat) :
     occurrenceProduct x (List.replicate n i) = (x i)^n := by
   induction n with
@@ -101,7 +89,7 @@ theorem quarticSiteSum_power_eq_occurrences (x : Nat → R) (n : Nat) :
           ((boxes n (fun _ ↦ verts)).map (consSite j)) =
             (x j)^4 * (quarticSiteSum x)^n := by
       simp only [sumRows, List.map_map, Function.comp_def, quarticCenters_succ,
-        occurrenceProduct_append, occurrenceProduct_map, occurrenceProduct_replicate]
+        Call29.occurrenceProduct_append, Call29.occurrenceProduct_map, occurrenceProduct_replicate]
       change sumRows (fun f : Fin n → Nat ↦ (x j)^4 *
         occurrenceProduct (fun i ↦ x (f i)) (quarticCenters n)) _ = _
       rw [sumRows_mul, ← ih]

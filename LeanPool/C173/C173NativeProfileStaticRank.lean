@@ -35,9 +35,8 @@ theorem nativeInitialPowerSum_integrable (G : PairGraph) {α κ T : ℝ}
     Integrable (fun x : Site → ℝ ↦ ∑ i, (x i)^d) (initialReference G α κ T) := by
   let : IsProbabilityMeasure (gibbsMeasure 0 0 (pairStiffness G α κ) T) :=
     initial_reference_isProbability G hα hκ hT
-  have hK : (pairStiffness G α κ).PosDef := by
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
+  have hK : (pairStiffness G α κ).PosDef :=
+    StaticEq30.pairStiffness_posDef G hα hκ
   apply integrable_finsetSum univ
   intro i _
   apply memLp_one_iff_integrable.1

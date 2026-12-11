@@ -23,7 +23,8 @@ variable {U V Ω Ω' X X' : Type} [Fintype U] [Fintype V] [DecidableEq U] [Decid
   [IsProbabilityMeasure P] [IsProbabilityMeasure P'] [IsProbabilityMeasure M]
     [IsProbabilityMeasure M']
 
-/-- Theorem 4 on one fixed graph pair and one fixed positive observation window.
+/-- Theorem 4 on one fixed graph pair and one fixed positive observation window,
+extended to allow zero spring coupling.
 The two observed Radon–Nikodym derivatives have the same finite normalized
 approximation through order `w+1`, with strong right remainders of order
 `w+2`. The squared Hellinger integral uses the unhalved convention. -/

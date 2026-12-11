@@ -39,10 +39,8 @@ private theorem physicalActionA_integrable_shifted {Ω : Type*} [MeasurableSpace
       (Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ path.stateSegment H)) y) := by
   let K := pairStiffness G α k
   let μ := Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ path.stateSegment H)) y
-  have hK : K.PosDef := by
-    dsimp only [K]
-    rw [pairStiffness_eq_harmonicGraphMatrix]
-    exact harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hk
+  have hK : K.PosDef :=
+    StaticEq30.pairStiffness_posDef G hα hk
   have hV (k : VertexKind) : Integrable (fun x ↦ vertexContribution K T x k) μ :=
     (nativeProfile_vertexContribution_integral K hK hT path hind hH y k).1
   change Integrable (fun x ↦ physicalActionA K T H (extendPath H.coe_nonneg x)) μ

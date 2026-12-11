@@ -35,11 +35,6 @@ def initialActionMean (G : PairGraph) (α κ T : ℝ) : ℝ :=
 def fourthSpatialDonor (G : PairGraph) (α κ T u : ℝ) : ℝ :=
   ∫ x, Call36.staticDonorJet T u x ∂initialReference G α κ T
 
-private theorem quotient_posDef (G : PairGraph) {α κ : ℝ}
-    (hα : 0 < α) (hκ : 0 ≤ κ) : (pairStiffness G α κ).PosDef := by
-  rw [pairStiffness_eq_harmonicGraphMatrix]
-  exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
-
 private theorem static_action_nonneg {T : ℝ} (hT : 0 < T) (x : Site → ℝ) :
     0 ≤ Call36.staticQuartic T x := by
   unfold Call36.staticQuartic
@@ -95,7 +90,7 @@ theorem actual_gibbs_denominator_bounds (G : PairGraph) {α κ T u : ℝ}
     initial_reference_isProbability G hα hκ hT
   let F (x : Site → ℝ) := Real.exp (-u * Call36.staticQuartic T x)
   have hFi : Integrable F Q := static_weight_integrable hT hu
-  have hβ := Call36.staticQuartic_memLp (pairStiffness G α κ) (quotient_posDef G hα hκ) hT 1
+  have hβ := Call36.staticQuartic_memLp (pairStiffness G α κ) (pairStiffness_posDef G hα hκ) hT 1
     (by decide)
   rw [Nat.cast_one] at hβ
   have hβi : Integrable (Call36.staticQuartic (ι := Site) T) Q := memLp_one_iff_integrable.mp hβ

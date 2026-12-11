@@ -32,11 +32,11 @@ is square-integrable; repeated probe labels are allowed and no
 independence or extra moments are assumed. -/
 theorem nativeProfile_measured_probe_product_memLp {Ω : Type*} {J : Type}
     [MeasurableSpace Ω] [Fintype J] [DecidableEq J] {P : Measure Ω}
-    {X : Ω → EuclideanSpace ℝ J} {C : Matrix J J ℝ} (hC : C.PosSemidef)
+    {X : Ω → EuclideanSpace ℝ J} {C : Matrix J J ℝ}
     (hX : HasLaw X (multivariateGaussian 0 C) P) (x : List J) :
     MemLp (fun w ↦ C173.Call29.occurrenceProduct (fun j ↦ X w j) x) 2 P := by
-  have hi := (actual_spring_gaussian_occurrence hC hX x).1
-  have hs := (actual_spring_gaussian_occurrence hC hX (x.flatMap fun i ↦ [i,i])).1
+  have hi := (actual_spring_gaussian_occurrence hX x).1
+  have hs := (actual_spring_gaussian_occurrence hX (x.flatMap fun i ↦ [i,i])).1
   exact (memLp_two_iff_integrable_sq hi.aestronglyMeasurable).2
     (hs.congr (Eventually.of_forall fun w ↦ (product_occurrence_sq (fun j ↦ X w j) x).symm))
 

@@ -26,7 +26,7 @@ occurrence integral and its finite Wick readback, not an abstract
 moment functional substituted for the observed measure. -/
 theorem actual_spring_gaussian_occurrence
     {Ω : Type*} {I : Type} [MeasurableSpace Ω] [Fintype I] [DecidableEq I] {P : Measure Ω}
-    {X : Ω → EuclideanSpace ℝ I} {C : Matrix I I ℝ} (_hC : C.PosSemidef)
+    {X : Ω → EuclideanSpace ℝ I} {C : Matrix I I ℝ}
     (hX : HasLaw X (multivariateGaussian 0 C) P) (l : List I) :
     Integrable (fun w => C173.Call29.occurrenceProduct (fun i => X w i) l) P ∧
     (∫ w, C173.Call29.occurrenceProduct (fun i => X w i) l ∂P) =
@@ -57,8 +57,8 @@ theorem actual_spring_absent_probe_centered_square
     (hZ : ∀ j ∈ l, C u j = 0) :
     (∫ w, (X w u ^ 2-C u u) * C173.Call29.occurrenceProduct (fun i => X w i) l ∂P) = 0 := by
   let f (w : Ω) := C173.Call29.occurrenceProduct (fun i => X w i) l
-  have m₀ := actual_spring_gaussian_occurrence hC hX l
-  have m₂ := actual_spring_gaussian_occurrence hC hX (u::u::l)
+  have m₀ := actual_spring_gaussian_occurrence hX l
+  have m₂ := actual_spring_gaussian_occurrence hX (u::u::l)
   have m₂' : Integrable (fun w => X w u ^ 2 * f w) P ∧
       (∫ w, X w u ^ 2 * f w ∂P) = C173.gaussianOccurrenceMoment 0 C (u::u::l) := by
     simpa only [C173.Call29.occurrenceProduct, pow_two, mul_assoc, f] using m₂
@@ -92,7 +92,7 @@ theorem actual_spring_two_bridge_square_pair
   let C := springPairCovariance nu nv ss st tt us ut vs vt
   let f (l : List SpringWickLabel) (w : Ω) := C173.Call29.occurrenceProduct (fun i => X w i) l
   have m (l) : Integrable (f l) P ∧ (∫ w, f l w ∂P) = springWick C l := by
-    obtain ⟨hi, he⟩ := actual_spring_gaussian_occurrence hC hX l
+    obtain ⟨hi, he⟩ := actual_spring_gaussian_occurrence hX l
     refine ⟨hi, he.trans ?_⟩
     rw [C173.gaussian_occurrence_moment_eq_wick _ hC]
     rfl

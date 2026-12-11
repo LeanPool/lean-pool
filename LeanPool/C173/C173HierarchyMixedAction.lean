@@ -79,15 +79,6 @@ private theorem native_tuple_joint_integrable
         ∂Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ R.stateSegment H)) y) ≤ B
       simpa only [pow_one] using (hB t).2)
 
-private theorem vertexWeight_eq_hierarchyVertexWeight (T : ℝ) (k : VertexKind) :
-    vertexWeight T k = hierarchyVertexWeight T k := by cases k <;> rfl
-
-private theorem tupleProduct_eq_hierarchyProduct {c : ℕ} {H : ℝ} (K : Matrix U U ℝ)
-    (kind : Fin c → VertexKind) (site : Fin c → U) (x : StatePath U H)
-    (t : Fin c → Horizon H) :
-    actionTupleProduct K kind site x t =
-      Call29.occurrenceProduct (hierarchyLegs K site t x) (tupleLegs kind) := rfl
-
 private theorem native_tuple_integral_reorder
     (K : Matrix U U ℝ) (hK : K.PosDef) {T : ℝ} (hT : 0 < T)
     (R : GibbsQuarticPath P K 0 0 T) (hiR : R.InitialNoiseIndependent)
@@ -129,8 +120,6 @@ private theorem native_tuple_integral_reorder
         ∫ t, (∫ x, actionTupleProduct K kind site x t ∂μ) ∂ν := integral_integral_swap (hj site)
   simp_rw [hswap]
   rw [← integral_finsetSum _ (fun site _ ↦ ht site), ← integral_const_mul]
-  unfold hierarchyTupleIntegrand
-  simp only [C, vertexWeight_eq_hierarchyVertexWeight, tupleProduct_eq_hierarchyProduct]
   rfl
 
 /-- Actual literal conditional mixed-action powers equal the integrated

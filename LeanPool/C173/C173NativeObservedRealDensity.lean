@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: AbPh project (AI-generated Lean proofs)
 -/
 module
-public import LeanPool.C173.C173NativeObservedFirstDirectional
+public import LeanPool.C173.C173Call46NativeMixedLikelihood
+public import LeanPool.C173.C173NativeNormalizedDirectionalScore
 import Mathlib.Probability.Kernel.MeasurableLIntegral
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.Tactic.Positivity
@@ -55,9 +56,7 @@ theorem native_graph_observed_law_with_real_conditional_density [DecidableEq ι]
   let : IsFiniteMeasure μ := Measure.isFiniteMeasure_map P _
   let : IsFiniteMeasure (P'.map (target.stateSegment H)) := Measure.isFiniteMeasure_map P' _
   let : IsFiniteMeasure ν' := Measure.isFiniteMeasure_map (P'.map (target.stateSegment H)) _
-  have hR : Measurable R :=
-    ((Real.continuous_exp.comp (continuous_mixedFullAction H.coe_nonneg K₀ K T u)).const_mul
-      (gibbsNormalizer 0 0 K₀ T / gibbsNormalizer (fun _ ↦ u) 0 K T)).measurable
+  have hR : Measurable R := measurable_mixedFullStatePathDensityReal H.coe_nonneg K₀ K T u
   have hz (g : ι → ℝ) (A : ι → ι → ℝ) : 0 ≤ gibbsNormalizer g 0 A T :=
     integral_nonneg (fun _ ↦ Real.exp_nonneg _)
   have hRpos (p : StatePath ι H) : 0 ≤ R p :=

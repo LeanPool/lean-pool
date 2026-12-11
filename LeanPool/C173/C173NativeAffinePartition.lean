@@ -54,7 +54,8 @@ theorem hasDerivWithinAt_gibbsWeight_affine (K D : ι → ι → ℝ) (T u du : 
   rw [gibbsWeight, dirPotential_affine]
   simpa only [Pi.neg_apply, id_eq, one_mul, V, W, mul_comm] using h
 
-private theorem integrable_exp_neg_radius_volume {c : ℝ} (hc : 0 < c) :
+/-- The Gaussian in the squared coordinate radius is integrable for every positive rate. -/
+theorem integrable_exp_neg_radius_volume {c : ℝ} (hc : 0 < c) :
     Integrable (fun x : ι → ℝ ↦ Real.exp (-c * radiusSq x)) := by
   rw [volume_pi]
   simpa only [radiusSq, Finset.mul_sum, Real.exp_sum] using

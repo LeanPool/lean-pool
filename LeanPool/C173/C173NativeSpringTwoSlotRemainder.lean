@@ -68,7 +68,7 @@ theorem actual_spring_absent_pair_occurrence_zero
     · exact hUV
     · exact hUV
     · exact hA j hj
-  have e := (actual_spring_centered_pair_occurrence hC hX u v l).2
+  have e := (actual_spring_centered_pair_occurrence hX u v l).2
   change _ = M (u::u::v::v::l)-C u u * M (v::v::l)-C v v * M (u::u::l) + C u u * C v v * M l at e
   rw [e, hpair (v::v::l) hV, hpair l hA]
   ring
@@ -141,7 +141,7 @@ theorem actual_original_harmonic_bridge_two_time_remainders
     exact measured_bright_bridge_covariance α T time f 3 4 5 bLabel hL hCV
   change (∫ w, W w * (Y s w * Y t w) ∂P) = 0 ∧ _
   refine ⟨?_, ?_⟩
-  · have h := actual_spring_linear_pair_zero hC hX i j k e hij hji
+  · have h := actual_spring_linear_pair_zero hC hX i j k e hij
     rw [hii, hjj] at h
     exact h
   · intro hUs hVs m n

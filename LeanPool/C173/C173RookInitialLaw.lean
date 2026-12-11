@@ -29,7 +29,8 @@ theorem measurable_readInitial (H : ℝ≥0) : Measurable (readInitial H) :=
 
 /-- An actual native graph window has precisely its original scalar Gibbs
 start as the date-zero marginal, at any physical quartic coupling carried
-by the witness. The static comparison law is the same definition as Eq. (30). -/
+by the witness. This identifies the observed window’s initial law with the
+stationary scalar law used in the manuscript’s comparison. -/
 theorem native_window_initial_law (G : PairGraph) {α κ T u : ℝ}
     (R : GibbsQuarticPath P (pairStiffness G α κ) (fun _ ↦ u) 0 T)
     {H : ℝ≥0} (hH : 0 < H) :

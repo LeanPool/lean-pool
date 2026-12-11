@@ -50,20 +50,6 @@ private theorem finite_occurrence_norm_pow_integrable {X L : Type} [MeasurableSp
     change A x * B x ≤ (A x) ^ 2 + (B x) ^ 2
     nlinarith [sq_nonneg (A x-B x), mul_nonneg ha hb]
 
-private theorem fubini_occurrence_map {I J : Type} (f : I → J) (r : J → ℝ) (l : List I) :
-    C173.Call29.occurrenceProduct r (l.map f) = C173.Call29.occurrenceProduct (fun i ↦ r (f
-      i)) l := by
-  induction l with
-  | nil => rfl
-  | cons i l ih => simp only [List.map_cons, C173.Call29.occurrenceProduct, ih]
-
-private theorem fubini_occurrence_append {J : Type} (r : J → ℝ) (u v : List J) :
-    C173.Call29.occurrenceProduct r (u++v) =
-      C173.Call29.occurrenceProduct r u * C173.Call29.occurrenceProduct r v := by
-  induction u with
-  | nil => simp [C173.Call29.occurrenceProduct]
-  | cons i u ih => simp only [List.cons_append, C173.Call29.occurrenceProduct, ih, mul_assoc]
-
 private theorem fubini_occurrence_measurable {X J : Type} [MeasurableSpace X]
     {r : J → X → ℝ} (hr : ∀ i, Measurable (r i)) (l : List J) :
     Measurable (fun x ↦ C173.Call29.occurrenceProduct (fun i ↦ r i x) l) := by
@@ -120,7 +106,7 @@ theorem nativeProfile_four_bridge_actual_joint_integrable {ι Ω D S : Type}
     (d i z.2)) w
   have hRep (z : Ω × S) : C173.Call29.occurrenceProduct (fun i ↦ f i z) l = F (Prod.map q id
     z) := by
-    simp only [l, List.ofFn_eq_map, fubini_occurrence_append, fubini_occurrence_map]
+    simp only [l, List.ofFn_eq_map, Call29.occurrenceProduct_append, Call29.occurrenceProduct_map]
     rfl
   have hObs : Measurable (Call34.observe (ι := ι) (H := (H : ℝ))) :=
     (ContinuousMap.continuous_postcomp _).measurable

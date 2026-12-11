@@ -85,13 +85,6 @@ def vertexContribution {H : ℝ≥0} (K : Matrix ι ι ℝ) (T : ℝ)
     (x : StatePath ι H) (k : VertexKind) : ℝ :=
   vertexWeight T k * ∑ i, ∫ t, vertexValue K k i (x t) ∂vertexTimeMeasure H k
 
-private theorem occurrence_append {L : Type} (f : L → ℝ) (l m : List L) :
-    Call29.occurrenceProduct f (l ++ m) =
-      Call29.occurrenceProduct f l * Call29.occurrenceProduct f m := by
-  induction l with
-  | nil => simp [Call29.occurrenceProduct]
-  | cons a as ih => simp [Call29.occurrenceProduct, ih, mul_assoc]
-
 private theorem legRow_eval [DecidableEq ι] (K : Matrix ι ι ℝ) (i : ι) (z : ι → ℝ) (a : Bool) :
     Call27.linearMode (legRow K i a) z = if a then (K *ᵥ z) i else z i := by
   cases a
@@ -121,21 +114,12 @@ theorem action_tuple_eq_vertex_prod [DecidableEq ι] {H : ℝ} {c : ℕ} (K : Ma
   change Call29.occurrenceProduct
     (fun p : Fin c × Bool ↦ Call27.linearMode (legRow K (site p.1) p.2) (x (t p.1)))
     ((List.finRange c).flatMap fun j ↦ (k j).legTypes.map (fun a ↦ (j, a))) = _
-  have hMap (j : Fin c) (flags : List Bool) :
-      Call29.occurrenceProduct
-        (fun p : Fin c × Bool ↦ Call27.linearMode (legRow K (site p.1) p.2) (x (t p.1)))
-        (flags.map (fun a ↦ (j, a))) =
-      Call29.occurrenceProduct (fun a ↦ Call27.linearMode (legRow K (site j) a) (x (t j)))
-        flags := by
-    induction flags with
-    | nil => rfl
-    | cons b flags ih => simp [Call29.occurrenceProduct, ih]
   generalize List.finRange c = l
   induction l with
   | nil => rfl
   | cons j js ih =>
-    simp only [List.flatMap_cons, occurrence_append, List.map_cons, List.prod_cons, ih, hMap,
-      one_vertex_occurrences]
+    simp only [List.flatMap_cons, Call29.occurrenceProduct_append, List.map_cons, List.prod_cons,
+      ih, Call29.occurrenceProduct_map, one_vertex_occurrences]
 
 /-- The product of the weighted, separately summed slots is precisely the
 sum over all unrestricted original site maps of physical tuple integrals. -/
@@ -223,50 +207,5 @@ theorem physical_mixed_action_tuple_expansion [DecidableEq ι] {H : ℝ≥0} (K 
   intro w _
   rw [wordValue_eq_prod]
   exact vertex_products_eq_site_integrals K T w.get x
-
-variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-
-/-- The actual fixed-observation action tuple satisfies the verified Fubini
-interface with its original product of endpoint Diracs and bulk clocks.
-There is no conditional-moment premise left in this theorem's statement. -/
-theorem native_action_tuple_fubini [DecidableEq ι]
-    (K : Matrix ι ι ℝ) (hK : K.PosDef) {T : ℝ} (hT : 0 < T)
-    (path : GibbsQuarticPath P K 0 0 T) (hind : path.InitialNoiseIndependent)
-    {H : ℝ≥0} (hH : 0 < H) (y : Call34.BrightPath H)
-    {c : ℕ} (k : Fin c → VertexKind) (site : Fin c → ι) :
-    let ν := tupleTimeMeasure H k
-    let μ := Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ path.stateSegment H)) y
-    (∫ x, (∫ t, actionTupleProduct K k site x t ∂ν) ∂μ) =
-      ∫ t, (let X := nativePathLegs (fun p : Fin c × Bool ↦ legRow K (site p.1) p.2)
-                   (fun p ↦ t p.1)
-             let m := fun p ↦ ∫ x, X x p ∂μ
-             let S : Matrix (Fin c × Bool) (Fin c × Bool) ℝ :=
-               fun p q ↦ cov[fun x ↦ X x p, fun x ↦ X x q; μ]
-             Call17.wickFuel m S (tupleLegs k).length (tupleLegs k)) ∂ν := by
-  dsimp only
-  let ν := tupleTimeMeasure H k
-  let μ := Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘ path.stateSegment H)) y
-  let : IsFiniteMeasure ν := tuple_time_finite H k
-  let : IsProbabilityMeasure μ := by
-    let Q := P.map (path.stateSegment H)
-    let : IsProbabilityMeasure Q := (Measure.isProbabilityMeasure_map_iff
-      (path.stateSegment_aemeasurable (NNReal.coe_pos.mpr hH))).2 inferInstance
-    change IsProbabilityMeasure (Call34.shiftedDarkKernel (P.map (Call34.darkProject ∘
-      path.stateSegment H)) y)
-    rw [native_shifted_kernel_eq_map K path hH y]
-    change IsProbabilityMeasure (Q.map (shiftedPhysicalPath y))
-    exact (Measure.isProbabilityMeasure_map_iff
-      (C173.Call44.continuous_shiftedPhysicalPath y).measurable.aemeasurable).2 inferInstance
-  obtain ⟨B, hB⟩ := native_tuple_abs_moments_uniform K hK hT path hind hH y k site 1 one_ne_zero
-  have hSec (t : Fin c → Horizon (H : ℝ)) : Integrable (fun x ↦ actionTupleProduct K k site
-    x t) μ := by
-    have hCT : Continuous (fun x : StatePath ι H ↦ actionTupleProduct K k site x t) :=
-      (continuous_action_tuple K k site).comp
-        (continuous_id.prodMk (continuous_const : Continuous (fun _ : StatePath ι H ↦ t)))
-    exact (integrable_norm_iff hCT.aestronglyMeasurable).mp
-      (by simpa only [pow_one] using (hB t).1)
-  exact native_conditional_action_tuple_fubini K hK hT path hind hH y k site ν μ rfl
-    (continuous_action_tuple K k site).aestronglyMeasurable hSec B
-    (fun t ↦ by simpa only [pow_one] using (hB t).2)
 
 end C173.Call44

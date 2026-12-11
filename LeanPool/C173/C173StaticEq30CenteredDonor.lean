@@ -34,11 +34,6 @@ def fourthObservedDonor (G : PairGraph) (α κ T u y : ℝ) : ℝ :=
 def fourthContrastMean (α κ T : ℝ) : ℝ :=
   ∫ y, fourthRawContrast α κ T y ∂gaussianReal 0 (Real.toNNReal (16 * T/α))
 
-private theorem stiffness_posDef (G : PairGraph) {α κ : ℝ}
-    (hα : 0 < α) (hκ : 0 ≤ κ) : (pairStiffness G α κ).PosDef := by
-  rw [pairStiffness_eq_harmonicGraphMatrix]
-  exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
-
 private theorem power_integrable (G : PairGraph) {α κ T : ℝ}
     (hα : 0 < α) (hκ : 0 ≤ κ) (hT : 0 < T) (n : ℕ) :
     Integrable (fun x : Site → ℝ ↦ (Call36.staticQuartic T x) ^ n)
@@ -53,7 +48,7 @@ private theorem power_integrable (G : PairGraph) {α κ T : ℝ}
   by_cases hn : n = 0
   · subst n
     simp
-  · have h := Call36.staticQuartic_memLp _ (stiffness_posDef G hα hκ) hT n hn
+  · have h := Call36.staticQuartic_memLp _ (pairStiffness_posDef G hα hκ) hT n hn
     simpa only [Real.norm_eq_abs, abs_of_nonneg (hp _)] using h.integrable_norm_pow hn
 
 private theorem kernel_comp (G : PairGraph) {α κ T : ℝ}
@@ -174,8 +169,8 @@ theorem native_fourth_donor_contrasts {α κ T : ℝ}
         fourthObservedDonor .shrikhande α κ T u y = u ^ 4 * fourthRawContrast α κ T y) ∧
       fourthSpatialDonor .rook α κ T u - fourthSpatialDonor .shrikhande α κ T u =
         u ^ 4 * fourthContrastMean α κ T := by
-  have hN := native_scalar_numerator_contrast (stiffness_posDef .rook hα hκ)
-    (stiffness_posDef .shrikhande hα hκ) hα hκ hT R S hiR hiS hH
+  have hN := native_scalar_numerator_contrast (pairStiffness_posDef .rook hα hκ)
+    (pairStiffness_posDef .shrikhande hα hκ) hα hκ hT R S hiR hiS hH
   obtain ⟨hL, hF⟩ := den_coeff_contrast hα hκ hT (fun y ↦ (hN y).1) (fun y ↦ (hN y).2)
   have hr := fourthObservedDonor_eq_sum .rook hα hκ hT u
   have hs := fourthObservedDonor_eq_sum .shrikhande hα hκ hT u

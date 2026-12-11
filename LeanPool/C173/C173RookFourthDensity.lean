@@ -130,7 +130,7 @@ theorem native_path_fourth_density_error
   let Q₁ := homogeneousObservedLaw (H := H) R'
   let Q₂ := homogeneousObservedLaw (H := H) S'
   obtain ⟨⟨hf, hfN⟩, ⟨hg, hgN⟩, hE⟩ := hErr u hu.le hu₀
-  obtain ⟨hM, hN⟩ := normalize_fourth_centered hf hg hq hu.le ha he hSmall hfN hgN hE
+  obtain ⟨hM, hN⟩ := normalize_fourth_centered hf hg hq hu.le he hSmall hfN hgN hE
   have hfI : Integrable f Q := hf.integrable (by norm_num)
   have hgI : Integrable g (homogeneousObservedLaw (H := H) S) := by
     rw [← hQS]

@@ -28,14 +28,6 @@ private theorem first_choice_in {I : Type} (l : List I) (p : I × List I)
       exact List.mem_cons_self
     · exact List.mem_cons_of_mem _ (ih q hq)
 
-private theorem occurrenceProduct_append {I : Type} (V : I → ℝ) (a b : List I) :
-    C173.Call29.occurrenceProduct V (a++b) =
-      C173.Call29.occurrenceProduct V a*C173.Call29.occurrenceProduct V b := by
-  induction a with
-  | nil => simp [C173.Call29.occurrenceProduct]
-  | cons i a ih =>
-    simp only [List.cons_append,C173.Call29.occurrenceProduct,ih,mul_assoc]
-
 /-- A single centered Gaussian probe occurring once and orthogonal to all
 remaining occurrences kills the actual measured moment. Other coordinates
 and repeated labels are unrestricted, including singular covariance. -/
@@ -45,7 +37,7 @@ theorem nativeProfile_single_absent_probe {Ω : Type*} {J : Type} [MeasurableSpa
     (hX : HasLaw X (multivariateGaussian 0 C) P) (u : J) (l : List J)
     (hZ : ∀ j ∈ l, C u j = 0) :
     (∫ w, X w u*C173.Call29.occurrenceProduct (fun j ↦ X w j) l ∂P) = 0 := by
-  have h := (actual_spring_gaussian_occurrence hC hX (u::l)).2
+  have h := (actual_spring_gaussian_occurrence hX (u::l)).2
   change (∫ w, X w u*C173.Call29.occurrenceProduct (fun j ↦ X w j) l ∂P) =
     C173.gaussianOccurrenceMoment 0 C (u::l) at h
   rw [h,C173.gaussian_occurrence_moment_recurrence 0 hC u l]

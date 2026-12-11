@@ -81,7 +81,7 @@ theorem nativeProfile_measured_probe_injection {Ω : Type*} {J : Type}
     Integrable (fun w ↦ C173.Call29.occurrenceProduct (fun j ↦ X w j) (x++y)) P ∧
     (∫ w, C173.Call29.occurrenceProduct (fun j ↦ X w j) (x++y) ∂P) =
       nativeProfileProbeInjection C x y := by
-  obtain ⟨hi,he⟩ := actual_spring_gaussian_occurrence hC hX (x++y)
+  obtain ⟨hi,he⟩ := actual_spring_gaussian_occurrence hX (x++y)
   exact ⟨hi,he.trans (nativeProfile_Wick_probe_injection C hC x y hOrth)⟩
 
 end C173.Call47

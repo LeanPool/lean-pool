@@ -13,9 +13,6 @@ public import LeanPool.C173.C173Call32StaticSelection
 
 namespace C173.Call35
 
-/-- The six K4 bit positions in mask order, each with its two endpoints. -/
-def cliqueEdges : List (Nat × Nat) := [(0,1),(0,2),(1,2),(0,3),(1,3),(2,3)]
-
 /-- Symmetric bit index for a pair of distinct four-center labels. -/
 def edgeIndex (i j : Nat) : Nat :=
   let a := min i j

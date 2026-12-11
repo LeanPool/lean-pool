@@ -19,7 +19,7 @@ namespace C173.RookPath
 open Pathwise Hierarchy Call40 Call44
 open Call35 (Color)
 open Call38 (PairGraph Site pairStiffness darkCovEntry temporal darkRate)
-open StaticEq30 (pairSimpleGraph pairStiffness_eq_harmonicGraphMatrix)
+open StaticEq30 (pairSimpleGraph pairStiffness_posDef)
 
 private def slotFlag (b : Bool) : Fin 2 := if b then 1 else 0
 
@@ -40,7 +40,7 @@ private theorem actual_tuple_labels (G : PairGraph) (α κ : ℝ) {n : ℕ} {H :
       fun p : Fin n × Bool ↦ Call43.pairLegRow G α κ (slotFlag p.2) (site p.1) := by
     funext p i
     rcases p with ⟨j, b⟩
-    cases b <;> simp [hierarchyLegRow, Call43.pairLegRow, slotFlag, Matrix.one_apply]
+    cases b <;> simp [hierarchyLegRow, Call40.legRow, Call43.pairLegRow, slotFlag, Matrix.one_apply]
   unfold hierarchyLegs Call43.pairLabels
   rw [h]
 
@@ -64,11 +64,6 @@ private theorem actual_cov_array (G : PairGraph) (α κ T : ℝ) {n : ℕ} {H : 
   · cases hA : Call38.adj G (site p.1) (site q.1) <;>
       simp [Call38.diag, Call38.A, hI, hA]
 
-private theorem pair_posDef (G : PairGraph) {α κ : ℝ} (hα : 0 < α) (hκ : 0 ≤ κ) :
-    (pairStiffness G α κ).PosDef := by
-  rw [pairStiffness_eq_harmonicGraphMatrix]
-  exact RootDensity.harmonicGraphMatrix_posDef (pairSimpleGraph G) hα hκ
-
 variable {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
 
@@ -86,7 +81,8 @@ private theorem native_tuple_wick_rewrite (G : PairGraph) {α κ T : ℝ}
       (tupleLegs kind).length (tupleLegs kind) := by
   rw [actual_tuple_labels]
   let a (p : Fin n × Bool) := slotFlag p.2
-  have h := Call43.native_pair_conditional_occurrence G (pair_posDef G hα hκ) hα hκ hT R hiR hH y
+  have h := Call43.native_pair_conditional_occurrence G (pairStiffness_posDef G hα hκ)
+    hα hκ hT R hiR hH y
     a (fun p ↦ site p.1) (fun p ↦ t p.1) (tupleLegs kind)
   exact h.trans (congrArg (fun cov ↦ Call17.wickFuel _ cov (tupleLegs kind).length (tupleLegs kind))
     (funext fun p ↦ funext (actual_cov_array G α κ T site t p)))
@@ -124,9 +120,9 @@ theorem native_pair_three_action_cancel {r s : ℕ} (ho : r + 2 * s ≤ 3)
     ∫ x, (physicalActionA (pairStiffness .shrikhande α κ) T H (extendPath H.coe_nonneg x)) ^ r *
       (physicalActionB T H (extendPath H.coe_nonneg x)) ^ s
       ∂Call34.shiftedDarkKernel (P'.map (Call34.darkProject ∘ S.stateSegment H)) y := by
-  have hR := (native_mixed_action_integral_words _ (pair_posDef .rook hα hκ)
+  have hR := (native_mixed_action_integral_words _ (pairStiffness_posDef .rook hα hκ)
     hT R hiR hH y r s).2
-  have hS := (native_mixed_action_integral_words _ (pair_posDef .shrikhande hα hκ)
+  have hS := (native_mixed_action_integral_words _ (pairStiffness_posDef .shrikhande hα hκ)
     hT S hiS hH y r s).2
   rw [hR, hS]
   apply congrArg List.sum
