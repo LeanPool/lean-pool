@@ -80,7 +80,7 @@ theorem eq50_fixed_cell_weighted_interior_residual_grades {d r n a b : ℕ}
     refine Set.mem_smul_set.mpr ⟨_, memM, ?_⟩
     funext i
     simp only [Pi.smul_apply, smul_eq_mul, Pi.add_apply, Pi.sub_apply, Int.cast_sub,
-      q, x, eq50FixedCellWeightedRaySlope]
+      q, x, eq50FixedCellWeightedRaySlope, fixedCellRaySlope]
     field_simp [pm.ne', rr.ne', nn.ne']
     rw [em, nsmul_eq_mul, Int.cast_mul, Int.cast_natCast]
     ring
@@ -88,7 +88,7 @@ theorem eq50_fixed_cell_weighted_interior_residual_grades {d r n a b : ℕ}
     refine Set.mem_smul_set.mpr ⟨_, memP, ?_⟩
     funext i
     simp only [Pi.smul_apply, smul_eq_mul, Pi.sub_apply, Int.cast_sub,
-      q, x, eq50FixedCellWeightedRaySlope]
+      q, x, eq50FixedCellWeightedRaySlope, fixedCellRaySlope]
     field_simp [pp.ne', rr.ne', nn.ne']
     rw [ep, nsmul_eq_mul, Int.cast_mul, Int.cast_natCast]
     ring
