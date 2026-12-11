@@ -47,12 +47,14 @@ theorem cell_sound {p n i j : ℕ} {pr : Prepared} {AS TS : Interval} {masks : A
     {al ah tl th u v : ℝ} {out : Corners ℤ} (cfg : PreparedOK p pr AS TS al ah tl th)
     (hc : cell p n masks pr i j = some out) (hi : i < n) (hj : j < n)
     (haOrder : al ≤ ah) (htOrder : tl ≤ th) (hu : u ∈ Icc 0 1) (hv : v ∈ Icc 0 1)
-    (ha : 0 ≤ blend u al ah*(1-blend v tl th))
-    (hchi : |Completion.obliquity (blend u al ah*(1-blend v tl th)) (blend u al ah*blend v tl th)|
+    (ha : 0 ≤ blend u al ah * (1 - blend v tl th))
+    (hchi : |Completion.obliquity (blend u al ah * (1 - blend v tl th)) (blend u al ah * blend v tl
+      th)|
       < 1) :
-    interpolated p u v out ≤ ∫ s in UniformGrid.point n i..UniformGrid.point n (i+1),
-      ∫ t in UniformGrid.point n j..UniformGrid.point n (j+1),
-        Completion.unitSquareDensity (blend u al ah*(1-blend v tl th)) (blend u al ah*blend v tl
+    interpolated p u v out ≤ ∫ s in UniformGrid.point n i..UniformGrid.point n (i + 1),
+      ∫ t in UniformGrid.point n j..UniformGrid.point n (j + 1),
+        Completion.unitSquareDensity (blend u al ah * (1 - blend v tl th)) (blend u al ah * blend v
+          tl
           th) s t := by
   unfold cell at hc
   split at hc
@@ -93,24 +95,26 @@ theorem check_sound {p n : ℕ} {masks : Array ℕ} {A₀ A₁ T₀ T₁ : Inter
     (hal : A₀.Contains p al) (hah : A₁.Contains p ah) (htl : T₀.Contains p tl) (hth : T₁.Contains p
       th)
     (haOrder : al ≤ ah) (htOrder : tl ≤ th) (hu : u ∈ Icc 0 1) (hv : v ∈ Icc 0 1)
-    (ha0 : 0 ≤ al) (ha1 : ah ≤ 2/25) (ht0 : 0 ≤ tl) (ht1 : th ≤ 1) :
-    interpolated p u v out ≤ Completion.F (blend u al ah*(1-blend v tl th)) (blend u al ah*blend v
+    (ha0 : 0 ≤ al) (ha1 : ah ≤ 2 / 25) (ht0 : 0 ≤ tl) (ht1 : th ≤ 1) :
+    interpolated p u v out ≤ Completion.F (blend u al ah * (1 - blend v tl th)) (blend u al ah *
+      blend v
       tl th) := by
   let A := blend u al ah
   let T := blend v tl th
   have a := blend_mem hu haOrder
   have t := blend_mem hv htOrder
-  have ha : 0 ≤ A*(1-T) := mul_nonneg (ha0.trans a.1) (sub_nonneg.mpr (t.2.trans ht1))
-  have hb : 0 ≤ A*T := mul_nonneg (ha0.trans a.1) (ht0.trans t.1)
-  have hab : A*(1-T) + A*T ≤ 2/25 := by linarith only [show A ≤ 2/25 from a.2.trans ha1]
-  have hchi := Completion.obliquity_abs_lt_one_of_total_lt_one hb (show A*(1-T)+A*T<1 by linarith)
+  have ha : 0 ≤ A * (1 - T) := mul_nonneg (ha0.trans a.1) (sub_nonneg.mpr (t.2.trans ht1))
+  have hb : 0 ≤ A * T := mul_nonneg (ha0.trans a.1) (ht0.trans t.1)
+  have hab : A * (1 - T) + A * T ≤ 2 / 25 := by linarith only [show A ≤ 2 / 25 from a.2.trans ha1]
+  have hchi := Completion.obliquity_abs_lt_one_of_total_lt_one hb (show A * (1 - T) + A * T<1 by
+    linarith)
   obtain ⟨pr,hp,hg⟩ := Option.bind_eq_some_iff.mp hc
   have cfg := prepare_sound hp hal hah htl hth
-  let H := fun q : ℝ × ℝ ↦ Completion.unitSquareDensity (A*(1-T)) (A*T) q.1 q.2
+  let H := fun q : ℝ × ℝ ↦ Completion.unitSquareDensity (A * (1 - T)) (A * T) q.1 q.2
   have hcont : Continuous H := Completion.continuous_unitSquareDensity_of_obliquity hchi
   have hh := sum_lower hg (g := fun i ↦ ∑ j ∈ Finset.range n,
-      ∫ s in UniformGrid.point n i..UniformGrid.point n (i+1),
-        ∫ t in UniformGrid.point n j..UniformGrid.point n (j+1), H (s,t))
+      ∫ s in UniformGrid.point n i..UniformGrid.point n (i + 1),
+        ∫ t in UniformGrid.point n j..UniformGrid.point n (j + 1), H (s,t))
     (fun i hi _ hrow ↦ sum_lower hrow (fun j hj _ hval ↦ cell_sound cfg hval hi hj haOrder htOrder
       hu hv ha hchi))
   rw [Completion.F_eq_fixedSquareIntegral ha hb hab]

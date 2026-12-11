@@ -539,8 +539,8 @@ theorem rect002 (h : Quadratures) : Covered ⟨(503 / 13300), (503 / 6650), 0, 1
 
 theorem rect000 (h : Quadratures) : Covered ⟨0, (503 / 6650), 0, 1⟩ :=
   splitA (q := ⟨0, (503 / 6650), 0, 1⟩)
-    (by rw [show (⟨0, (503 / 6650), 0, 1⟩ : Box).leftA = ⟨0, (503 / 13300), 0, 1⟩ from by decide
-      +kernel]; exact rect001)
+    (by rw [show (⟨0, (503 / 6650), 0, 1⟩ : Box).leftA = ⟨0, (503 / 13300), 0, 1⟩ from
+      by decide +kernel]; exact rect001)
     (by rw [show (⟨0, (503 / 6650), 0, 1⟩ : Box).rightA = ⟨(503 / 13300), (503 / 6650), 0, 1⟩ from
       by decide +kernel]; exact rect002 h)
 
@@ -705,7 +705,7 @@ theorem rect053 (h : Quadratures) : Covered ⟨(503 / 6650), (2 / 25), 0, 1⟩ :
     (by rw [show (⟨(503 / 6650), (2 / 25), 0, 1⟩ : Box).rightB = ⟨(503 / 6650), (2 / 25), (1 / 2),
       1⟩ from by decide +kernel]; exact rect069 h)
 
-theorem pairLower (h : Quadratures) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a+b ≤ 2/25) :
+theorem pairLower (h : Quadratures) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ 2 / 25) :
     CompletionBudget.pairLower a b ≤ Completion.F a b :=
   sufficient (rect000 h) (rect053 h) ha hb hab
 
