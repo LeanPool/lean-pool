@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 Michel Hua, GrothendieckArchivesProofs contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: Michel Hua, GrothendieckArchivesProofs contributors
 -/
 module
 
@@ -15,6 +15,8 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
 # The order of the matrix `[[α, −1], [1, 0]]`
+
+Adapted and generalized from GrothendieckArchivesProofs.
 
 The matrix `M(α) = [[α, −1], [1, 0]]` has determinant `1` and characteristic polynomial
 `X² − α X + 1`. Writing `α = ζ + ζ⁻¹`, its eigenvalues are `ζ` and `ζ⁻¹`, so when `ζ² ≠ 1` the

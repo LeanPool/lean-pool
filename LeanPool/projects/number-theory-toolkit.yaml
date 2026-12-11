@@ -32,6 +32,7 @@ source:
     Copyright 2026 Michel Hua. Licensed under the Apache License, Version 2.0.
     Euler's works are in the public domain; the statements are those of the
     transcriptions of the companion repository euler-project.
+    Adapted modules retain copyright (c) 2026 GrothendieckArchivesProofs contributors.
 license: Apache-2.0
 status: verified
 provenance: AI

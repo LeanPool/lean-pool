@@ -47,11 +47,14 @@ related_formalizations:
   id: https://github.com/Commutator-IO/EulerArchivesProofs
   relationship: adapts
   note: 'Source revision recorded on import: e659750d1817ed857ca4d2ff2f6bc2acd6fe23d0.'
-- name: Commutator-IO/GrothendieckArchivesProofs
-  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs
+- name: GrothendieckArchivesProofs cyclotomic trace proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3b0861cd44fee5e47a06d5339a0ca303717c823f/Grothendieck/Geometry/Folder70.lean
   relationship: adapts
-  note: The minimal polynomial of 2 cos(2π/n) and the order of [[α, −1], [1, 0]] were first
-    written there and generalised here.
+  note: Source for the Lehmer identity proof.
+- name: GrothendieckArchivesProofs rotation order proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3b0861cd44fee5e47a06d5339a0ca303717c823f/Literature/Geometry/Alderliefste2612_00011RotationOrders.lean
+  relationship: adapts
+  note: Source for the reductions and matrix order adaptation.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

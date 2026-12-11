@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 Michel Hua, GrothendieckArchivesProofs contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: Michel Hua, GrothendieckArchivesProofs contributors
 -/
 module
 
@@ -17,11 +17,14 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 /-!
 # The minimal polynomial of `2 cos (2π / n)`
 
+Adapted and generalized from GrothendieckArchivesProofs.
+
 For `n ≥ 3` let `Ψₙ` be the minimal polynomial over `ℤ` of `2 cos (2π / n)`. Lehmer's theorem
 identifies it through the cyclotomic polynomial: `Ψₙ` is monic of degree `φ(n) / 2`, and
 `X ^ (φ(n) / 2) Ψₙ(X + X⁻¹) = Φₙ(X)`. Since this identity holds over `ℤ`, it specialises to every
-field: the roots of `Ψₙ` in a field are the `ζ + ζ⁻¹` with `ζ` a root of `Φₙ`. Modulo an odd prime
-`p` this gives `Ψₚ ≡ (X − 2) ^ ((p − 1) / 2)` and `Ψ₂ₚ ≡ (X + 2) ^ ((p − 1) / 2)`.
+field. A root of `Ψₙ` in a field is of the form `ζ + ζ⁻¹` in its algebraic closure, where `ζ`
+is a root of `Φₙ`. Modulo an odd prime `p` this gives `Ψₚ ≡ (X − 2) ^ ((p − 1) / 2)` and
+`Ψ₂ₚ ≡ (X + 2) ^ ((p − 1) / 2)`.
 
 ## Main definitions
 
