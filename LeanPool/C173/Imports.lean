@@ -470,6 +470,7 @@ public import LeanPool.C173.C173RookFourthRawError
 public import LeanPool.C173.C173RookFourthRoot
 public import LeanPool.C173.C173RookInitialLaw
 public import LeanPool.C173.C173RookNativeInitialProjection
+public import LeanPool.C173.C173RookPathDensityEstimates
 public import LeanPool.C173.C173RookPathLower
 public import LeanPool.C173.C173RookPathSharpOrder
 public import LeanPool.C173.C173RookStaticProbe

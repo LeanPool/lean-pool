@@ -57,7 +57,7 @@ theorem native_profile_strong_unshifted_fourth_contrast {α κ T : ℝ}
     hα hκ.le hT R S hiR hiS hH
   obtain ⟨δR, A, hδR, hA, hNearR⟩ := pair_path_rn_near_one (M := M) .rook hα hκ.le hT hH 10
     (by decide) R hiR
-  obtain ⟨δS, B, hδS, hB, hNearS⟩ := pair_path_rn_near_one (M := M') .shrikhande hα hκ.le hT
+  obtain ⟨δS, B, hδS, _, hNearS⟩ := pair_path_rn_near_one (M := M') .shrikhande hα hκ.le hT
     hH 10 (by decide) S hiS
   let ε := min δ (min δR δS)
   have hε : 0 < ε := lt_min hδ (lt_min hδR hδS)
@@ -86,7 +86,7 @@ theorem native_profile_strong_unshifted_fourth_contrast {α κ T : ℝ}
       Measurable (fun y ↦ ((V u).rnDeriv Q y).toReal) :=
     ENNReal.measurable_toReal.comp (Measure.measurable_rnDeriv _ _)
   obtain ⟨hRootM, hRoot⟩ := fourth_root_from_actual_error (hm _) (hm _)
-    (fun _ _ ↦ ⟨ENNReal.toReal_nonneg, ENNReal.toReal_nonneg⟩) hq hε hC hA hB hErr hr₁ hs₁
+    (fun _ _ ↦ ⟨ENNReal.toReal_nonneg, ENNReal.toReal_nonneg⟩) hq hε hC hA hErr hr₁ hs₁
   exact ⟨hq, hRootM, hRoot⟩
 
 end C173.RookPath
