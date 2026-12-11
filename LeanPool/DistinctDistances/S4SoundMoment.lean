@@ -64,19 +64,6 @@ theorem QRow.lhs_cells (f : Nat → List (Nat × ℚ)) (rhs : ℚ) (v : Nat → 
     congr 1
     exact Finset.sum_congr rfl fun i _ ↦ by rw [show k + 1 + i = k + (i + 1) by omega]
 
-/-- The grid check `P.gridMono c k` gives `g_{k+i}² ≤ g_{k+i+1}²` for every `i < c`. -/
-theorem Params.sq_le_of_gridMono (P : Params) {c k : Nat} (h : P.gridMono c k = true) :
-    ∀ i < c, P.sq (k + i) ≤ P.sq (k + i + 1) := by
-  induction c generalizing k with
-  | zero => intro i hi; omega
-  | succ c ih =>
-    rw [Params.gridMono, Bool.and_eq_true, decide_eq_true_eq] at h
-    intro i hi
-    rcases i with _ | i
-    · simpa using h.1
-    · rw [show k + (i + 1) = k + 1 + i by omega]
-      exact ih h.2 i (by omega)
-
 /-- The squared grid value in `ℝ`. -/
 private theorem sq_cast (P : Params) (i : Nat) : ((P.sq i : ℚ) : ℝ) = ((P.g i : ℚ) : ℝ) ^ 2 := by
   rw [Params.sq, Rat.cast_mul, sq]

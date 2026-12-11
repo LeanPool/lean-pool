@@ -7,6 +7,7 @@ module
 
 public import LeanPool.DistinctDistances.S4CertificateCase10Data
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 2 of certificate case 10
@@ -21,10 +22,15 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 2 of case 10. -/
 noncomputable def case10Summary2 : PackedSummary := s4_summary% 10, case10Rows2
 
+private theorem integerReplay :
+    replayIntegerRows (caseY.get 10) (caseY.get 11)
+      case10Rows2 = case10Summary2 := by
+  s4_check_equality
+
 private theorem certificateReplay :
     SummaryValid 256 params.box case10Build case10Rows2 case10Summary2 :=
   summaryValidOfSharedDenominatorReplay params (caseY.get 10) (caseY.get 11)
-    (by s4_check_equality)
+    (by as_aux_lemma => exact replaySummary_eq_of_integerRows integerReplay)
 
 private theorem certificateCost :
     case10Rows2.sumNat (leafCost 256 params.box.nv case10Build) = case10Summary2.cost := by
