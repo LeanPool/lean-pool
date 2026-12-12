@@ -688,7 +688,8 @@ theorem row_buffer {H Kbase : ℕ} (π : ι → ℝ) (weights : Set (ι → ℝ)
   fun w hw f => gate_buffer (fun i => π i / w i ^ 2) ρold _ B
     (fun f => hbound ρold h0 h1 w hw f) f
 
-omit [DecidableEq ι] [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] in
+omit [DecidableEq ι] [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i :
+  ι) → MeasurableSpace (h i)] in
 /-- The copied solution row. -/
 theorem row_solve {H Kbase : ℕ} {e Esc : ℝ} {actual : ∀ p, Ctx p}
     (B : (∀ i, TorusHk 0 (h i)) →ₗ[ℝ] (∀ i, TorusHk (Kbase + H * (D - 2)) (h i)))

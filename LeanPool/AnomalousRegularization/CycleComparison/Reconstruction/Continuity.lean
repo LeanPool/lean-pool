@@ -273,7 +273,7 @@ theorem coarseWitness_W_continuousOn_of_cov {ι : Type*} [Fintype ι]
 entries of `J` are interval integrable on the window. -/
 theorem coarseWitness_W_continuousOn {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p k J L N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}

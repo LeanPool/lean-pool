@@ -243,7 +243,7 @@ theorem fluxMassLe_lintegral {k : ℕ} {ν ρ : ℝ} {π : ι → ℝ} (hν : 0 
   rw [Real.sqrt_mul (inv_nonneg.2 hν.le), Real.sqrt_inv]
   simp only [Real.sqrt_eq_rpow]
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **A measurable version of the coarse flux**, with the coarse defect equation, the measurable
 Galerkin coefficients and the flux bound of the physical lift. -/
 theorem coarseFlux_version [DecidableEq ι] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2}

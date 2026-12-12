@@ -498,7 +498,6 @@ theorem jointModel_massNormSq_le {ι : Type*} [Fintype ι] [DecidableEq ι] {h :
 `ρ_m = c_j ρ`, whose constant is `jointModelConst C S H N c_j⁻¹`. -/
 theorem jointModel_massNormSq_le_cj {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {D : ℕ} {P : Type*} {Ctx : P → Type*} (π : ι → ℝ)
     (hπ : ∀ v, 0 < π v) (K : ι → ℕ) (Mout H : ℕ) (F : ChartedFamily ι h D P Ctx)
     (A : Matrix ι ι ℝ) (hA : ∀ v u, 0 ≤ A v u) (Θ E Pacc cj ρ C CP : ℝ)

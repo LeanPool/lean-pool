@@ -102,7 +102,7 @@ coefficient bound and the norm of `W(s)` (`defectRemainder_jet_le`). The embeddi
 /-- A periodic field of class `C^K` is a classical representative of its carrier at every
 order `r ≤ K`. -/
 theorem periodicHk_isClassicalRep {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [CompleteSpace E] [MeasurableSpace E] (K : ℕ) {f : Vec 2 → E}
+    [CompleteSpace E] (K : ℕ) {f : Vec 2 → E}
     (hf : ContDiff ℝ (K : ℕ∞) f) (hp : AVenhance.IsZ2Periodic f) {r : ℕ} (hr : r ≤ K) :
     IsClassicalRep (periodicHk K f hf hp) f r := by
   refine ⟨hr, hf.of_le (by exact_mod_cast hr), hp, fun m hm w => ?_⟩

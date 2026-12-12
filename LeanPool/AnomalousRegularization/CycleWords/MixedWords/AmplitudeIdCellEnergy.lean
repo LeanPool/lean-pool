@@ -1144,7 +1144,7 @@ variable {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGro
   [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
   {D Nw : ℕ} {K : ScalarConstants} {g₁ : ℝ}
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The actual word value and each actual preceding flux supply native moment families. -/
 theorem amplitudeId_word_moment_families
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁)
@@ -1223,7 +1223,7 @@ theorem amplitudeId_wordCoordinate_readouts
     filter_upwards [hc] with y hcy
     exact hcy.trans (congrArg (inner ℝ e) (congrFun ht y))
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- A polynomially controlled native preceding flux gives the actual forced coordinate curve. -/
 theorem amplitudeId_word_native_coordinate
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁)
@@ -1257,7 +1257,7 @@ theorem amplitudeId_word_native_coordinate
   exact (planeFluxValueOperator_ae (F.κ j x) (V t) k).trans
     (ht.mono (fun y hy => congrArg (fun z : PiLp 2 (fun _ : Fin 2 => h x) => z k) hy))
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The native coordinate state and flux retain every phase-moment radial time budget. -/
 theorem amplitudeId_wordCoordinate_plane_families
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁)
@@ -1353,7 +1353,7 @@ structure AmplitudeIdWordCellData
     AVenhance.unitCube]
     planeBlochC θ (amplitudeIdWordMomentFlux F j x e β i t)
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- All spatial and temporal cell carriers are supplied unconditionally by the word budgets. -/
 theorem amplitudeId_word_cell_data
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁)

@@ -407,7 +407,7 @@ namespace AVRegularity.Weighted
 theorem weighted_energy_plane_exists (Kmax : ℕ) (CG : ℕ → ℝ) :
       ∀ {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
         [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
-        [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+        [∀ i, CompleteSpace (h i)]
         (π : ι → ℝ) (_hπ : ∀ x, 0 < π x) (Kslot : ι → ℕ) (_hKslot : ∀ x, Kslot x ≤ Kmax)
         (ta tb : ℝ) (_ht : ta ≤ tb) (rstar δ : ℝ) (_hrstar : 0 < rstar) (_hδ : 0 ≤ δ)
         (_hrδ : rstar * δ ≤ 1)
@@ -436,7 +436,7 @@ theorem weighted_energy_plane_exists (Kmax : ℕ) (CG : ℕ → ℝ) :
           (Vw : ∀ x, ℝ → PlaneHk Set.univ (Kslot x + 1) (h x)),
           IsPlaneChainFrom (geometryScalarData 2 G) (fun _ x => Kslot x) ta tb v
             (fun _ x => V₀ x) (fun _ x => F x) (fun _ x => V x) (fun _ x => Vw x) := by
-  intro ι _ h _ _ _ _ _ π hπ Kslot hKslot ta tb ht rstar δ hrstar hδ hrδ
+  intro ι _ h _ _ _ _ π hπ Kslot hKslot ta tb ht rstar δ hrstar hδ hrδ
     v hv_bdd hv_meas hv_smooth hv_div strain B₀ lam ha hB₀ hlam hjets hB hab
     G g hg hg4 hG_meas hG_symm hG_near hG_smooth hG_jets V₀ F hF
   obtain ⟨L, hL, hreserve⟩ := exists_radius_absorption_reserve 1 (metricRadiusConstant Kmax CG) (by

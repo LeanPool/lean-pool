@@ -180,7 +180,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
   [∀ i, CompleteSpace (h i)]
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The residual flux of the Galerkin approximant** is the residual flux of the approximant
 with the flux approximant. -/
 theorem approxFlux_eq_reconResFlux (α q : ℝ) (Λ m : ℕ) (φs : ℝ → Vec 2 → ℝ)

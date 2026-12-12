@@ -24,6 +24,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
   [∀ i, FiniteDimensional ℝ (h i)] [∀ i, CompleteSpace (h i)] {D : ℕ}
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The combined source bound of one block at one quiet time.** -/
 theorem blockSrc_vecJ_le {N K k L H : ℕ} {CG Cw : ℕ → ℝ} {Cj : ℕ → ℕ → ℝ}
     (hDsZ : D ≤ max (k + 1) (L + 2)) {Q : LiftOperatorData ι h D} {π : ι → ℝ}

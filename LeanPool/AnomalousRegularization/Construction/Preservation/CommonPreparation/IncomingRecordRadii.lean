@@ -131,7 +131,6 @@ theorem native_copy_envelopes_of_context (p : ContextEnvelopeParameters)
 /-- At the seed the invariant's ordinary envelope and the separately
 supplied pointwise envelope are used at their original radius. -/
 theorem native_copy_envelopes_of_supplied
-    [∀ r, MeasurableSpace (hr r)]
     [∀ r, CompleteSpace (hr r)]
     (G : GenStage D hr Dm bw j₀) (law : BirthLaw) (k : InvConsts)
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
@@ -317,8 +316,8 @@ theorem nativeCopyEnvelopes_mono (G : GenStage D hr Dm bw j₀) {k k' : InvConst
 
 /-- **The seed case**: the copied envelopes of the seed at the requested orders and the constants
 of `k_I`, from its invariant and its supplied pointwise envelope at `k_S`. -/
-theorem seedCopyEnvelopes [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)]
-    [∀ r, BorelSpace (hr r)] [∀ r, CompleteSpace (hr r)]
+theorem seedCopyEnvelopes [∀ r, MeasurableSpace (hr r)]
+    [∀ r, CompleteSpace (hr r)]
     (G seed : GenStage D hr Dm bw j₀) (hGS : G = seed) (law : BirthLaw) (kS kI : InvConsts)
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (M : ℕ) (tS tf S θ : ℝ) (hinv : IsStageInvariant law P seedK freshK φ₀ hφ₀ M kS tS tf S θ seed)
@@ -371,15 +370,15 @@ namespace AVRegularity.Construction.Preservation.CommonPreparation
 
 /-- The normed group of the periodic Sobolev carrier. -/
 local instance incomingRadiiTorusNormed {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     NormedAddCommGroup (TorusHk K E) := inferInstance
 /-- The inner product space of the periodic Sobolev carrier. -/
 local instance incomingRadiiTorusInner {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     InnerProductSpace ℝ (TorusHk K E) := inferInstance
 /-- The normed space of the periodic Sobolev carrier. -/
 local instance incomingRadiiTorusSpace {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     NormedSpace ℝ (TorusHk K E) := inferInstance
 
 end AVRegularity.Construction.Preservation.CommonPreparation
@@ -445,7 +444,8 @@ theorem initial_norm_le (K : ι × Fin (H + 1) → ℕ) (ρold : ℝ) (B : ∀ i
 
 variable {D : ℕ} {Part : Type*} {Ctx : Part → Type*}
 
-omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) →
+  MeasurableSpace (h i)] in
 /-- **Readout bounds for one mass.** From the joint model and error clauses of the copied chain
 (one witness `Pd, Pg`), a bound `Cbuf * N` of the buffered datum at the incoming radius and the
 chain solution with that datum, the readout approximates the plain readout in `L²` and has a
@@ -526,7 +526,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The order-zero datum of the chain: the buffered datum in copy zero, zero in the new copies. -/
 def datum {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
-    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {H : ℕ} (K : ι × Fin (H + 1) → ℕ)
     (B : ∀ i, TorusHk (K (i, 0)) (h i)) : ∀ v : ι × Fin (H + 1), TorusHk 0 (h v.1) :=
   fun v => truncateTorusHk (Nat.zero_le _) (preparationNeutralInitial H K B v)
@@ -727,15 +727,15 @@ open CopyJoint
 
 /-- The additive group and Sobolev norm on the periodic Sobolev carrier. -/
 local instance copiedModelTorusNormed {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
     NormedAddCommGroup (TorusHk K E) := inferInstance
 /-- The real inner product on the periodic Sobolev carrier. -/
 local instance copiedModelTorusInner {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
     InnerProductSpace ℝ (TorusHk K E) := inferInstance
 /-- The real normed-space structure on the periodic Sobolev carrier. -/
 local instance copiedModelTorusSpace {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
     NormedSpace ℝ (TorusHk K E) := inferInstance
 
 variable {ι : Type*} [Fintype ι] {h : ι → Type*}
@@ -776,6 +776,7 @@ def preparationCopiedModelMap (K : ι × Fin (H + 1) → ℕ) (Mout : ℕ)
     (∀ i, TorusHk 0 (h i)) →ₗ[ℝ] (∀ i, TorusHk Mout (h i)) :=
   (preparationCopiedReadoutMap K Mout Pd Pg).comp ((preparationCopiedDatumMap K).comp B)
 
+omit [∀ (i : ι), BorelSpace (h i)] in
 /-- Exact hmap of CopyJointBridge, preserving the supplied joint blocks
 and the same high buffered datum, before either mass or any datum is chosen. -/
 theorem preparation_copied_model_apply (K : ι × Fin (H + 1) → ℕ) (Mout : ℕ)

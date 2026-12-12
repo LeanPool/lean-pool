@@ -748,6 +748,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
   {Pc : Type*} {Ctx : Pc → Type*}
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The quiet mean in the setting** (`cycle_residual_quiet_mean`): at a
 quiet time the mean of grade `hh ≤ H` and degree `2 ≤ n ≤ N + D` of a smooth coarse field `A` is
 `ℬ₂ A` for `(hh, n) = (0, 2)`, `-𝒮_n A` for `hh = 1`, and zero otherwise. -/
@@ -764,6 +765,7 @@ theorem setting_quiet_mean (hDsZ : D ≤ max (k₀ + 1) (L + 2)) {Cc : ℕ → �
     B₀ ρ₀ E₀ ℓ₀ dstar₀ εc₀ lam₀ par Vsh qs qf bE Θ P Cc hseq S hS hq A hA hh hhH n hn2 hnND s hs X
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The quiet diagonal mean is the physical diffusion.** At a quiet cell time `s`, for a
 chart `χ` of unit Jacobian with labels `ψ`, a lift metric of the pulse shape
 `G(s, ρ⁻¹y) = Dχ(y)⁻¹ Dχ(y)⁻ᵀ` and the scale identity `ε_c² η = c ν ρ⁻²`, the grade-zero mean of
@@ -809,6 +811,7 @@ theorem quiet_mean_zero (hDsZ : D ≤ max (k₀ + 1) (L + 2)) {Cc : ℕ → ℕ 
   rw [hmean n hn, ite_eq_right hn2, smul_zero]
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The quiet means of the grades `2 ≤ r ≤ H` vanish.** -/
 theorem quiet_mean_high (hDsZ : D ≤ max (k₀ + 1) (L + 2)) {Cc : ℕ → ℕ → LiftCoeff ι h}
     (hseq : IsLiftSequence Q (K₀ + D + 2) (max (k₀ + 1) (L + 2)) t₀ t₁ N H Cc) {S : Set ℝ}
@@ -825,6 +828,7 @@ theorem quiet_mean_high (hDsZ : D ≤ max (k₀ + 1) (L + 2)) {Cc : ℕ → ℕ 
   rw [Finset.sum_eq_zero hz, smul_zero]
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The quiet source mean is minus the source.** At a quiet cell time, for `1 ≤ H` and a smooth
 coarse field `A`, `∑_{n=2}^{N+D} ε^n L_n^{(1)} A = -𝒮_ε A` (at any fast point `z`: both sides are
 fast independent). -/
@@ -859,6 +863,7 @@ theorem quiet_mean_one_source (hDsZ : D ≤ max (k₀ + 1) (L + 2)) {Cc : ℕ �
       X z]
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The quiet source mean is minus the physical divergence of the edge flux.** Let the
 source edges of the setting be the lifted fiber of the piece `p₀` (time scale `c`), with the
 scale laws `√η ε_c = e/ρ_s`, `lam ρ_s⁻¹ = E⁻¹`, `c⁻¹ e (e/ν) = 1`, let `c⁻¹ t` be a quiet cell
@@ -925,6 +930,7 @@ theorem quiet_mean_one (F : ChartedFamily ι h D Pc Ctx) (ν e E : ℝ) (actual 
 /-! ### `pulseMeanField` at quiet times -/
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The diagonal pulse mean at a quiet time is `-ν Δa`** (hypotheses of `quiet_mean_zero`
 for the chart `chart t` with labels `label t` at the cell time `c⁻¹ t`). -/
 theorem pulseMeanField_quiet_zero (hDsZ : D ≤ max (k₀ + 1) (L + 2))
@@ -945,6 +951,7 @@ theorem pulseMeanField_quiet_zero (hDsZ : D ≤ max (k₀ + 1) (L + 2))
   exact quiet_mean_zero P hDsZ hseq hS hq ht hc hρ hscale hχ hψ hψχ hχψ hd hG ha x
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The pulse means of the grades `2 ≤ r ≤ H` vanish at a quiet time.** -/
 theorem pulseMeanField_quiet_high (hDsZ : D ≤ max (k₀ + 1) (L + 2))
     {Cc : ℕ → ℕ → LiftCoeff ι h}
@@ -960,6 +967,7 @@ theorem pulseMeanField_quiet_high (hDsZ : D ≤ max (k₀ + 1) (L + 2))
   exact quiet_mean_high P hDsZ hseq hS hq ht hr hrH hA c εc (ρ⁻¹ • label t x)
 
 include P in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The grade-one pulse mean at a quiet time is minus the physical divergence of the
 family edge flux** (hypotheses of `quiet_mean_one` for the chart `chart t` with labels
 `label t`). -/

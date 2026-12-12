@@ -848,6 +848,7 @@ theorem sreg_N_succ_le_qs
   have h3 : (N + D) ^ 2 ≤ 4 * (H + 1) * (N + D) ^ 2 := by nlinarith [Nat.zero_le H]
   omega
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **Box smoothness and periodicity of the block source at quiet times.** Slow orders `P + 1`,
 fast orders `F`; premises `P + 1 + D ≤ K + D + 2`, `F + D ≤ max (k+1) (L+2)`,
 `P + N + 2 ≤ qs`. -/
@@ -878,6 +879,7 @@ theorem sreg_blockSrc_box
       (contDiff_cS 0 (List.ofFn α) T _)
   · exact sreg_per_smul _ (fun n' z => congrFun ((hQ T).2 X n' z) v)
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- At `hh = 0`, `n = 1` the block source vanishes at quiet times. -/
 theorem sreg_blockSrc_zero
     (hset : IsLiftSetting Q π t₀ t₁ e ν B ρ E ℓ dstar εc lam par V H N K k L qs qf CG Cw Cj b Θ)
@@ -894,6 +896,7 @@ theorem sreg_blockSrc_zero
   rw [h1]
   simp [quietSource]
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- At `hh = 0`, `n = 1` the block source is box smooth of every order and periodic. -/
 theorem sreg_blockSrc_box_zero
     (hset : IsLiftSetting Q π t₀ t₁ e ν B ρ E ℓ dstar εc lam par V H N K k L qs qf CG Cw Cj b Θ)

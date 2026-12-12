@@ -909,7 +909,7 @@ theorem AmplitudeIdWordCellData.forcing_readouts
   exact ⟨hR.trans ((amplitudeId_latticePeriodization_congr hpR).restrict).symm,
     fun i => (hQ i).trans ((amplitudeId_latticePeriodization_congr (hpF i)).restrict).symm⟩
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- Every endpoint phase-moment has a genuine radial plane L2 carrier. -/
 theorem amplitudeId_word_endpoint_carrier
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁)

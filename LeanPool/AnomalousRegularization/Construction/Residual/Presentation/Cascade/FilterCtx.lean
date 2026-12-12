@@ -354,7 +354,7 @@ def stageDefectData (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ 
 
 /-- A value-jet representative of a classical field is a classical representative. -/
 theorem classicalRep {K : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+    [FiniteDimensional ℝ E] [CompleteSpace E] [MeasurableSpace E]
     (W : TorusHk (K + 1) E) (a : Vec 2 → E)
     (hC : ContDiff ℝ ((K + 1 : ℕ) : ℕ∞) a) (hp : IsZ2Periodic a)
     (hW : W.toFunction.jet (valueIndex2 (K + 1)) =ᵐ[volume.restrict unitCube] a) :
@@ -994,7 +994,7 @@ end Base
 /-- A filter-defect form passes to a larger bound. -/
 theorem filterDefectForm_mono {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)]
-    [∀ r, MeasurableSpace (hr r)] [∀ r, CompleteSpace (hr r)]
+    [∀ r, CompleteSpace (hr r)]
     {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} {P : ProvParams} {seedK freshK : ℕ → KernelSpec}
     {φ₀ : Vec 2 → ℝ} {G G' : GenStage D hr Dm bw j₀} {m p kc : ℕ} {E η₀ : ℝ}
     {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {π : CompIn G.comps → ℝ}

@@ -502,7 +502,7 @@ local instance rawJointTorusPiAdd {ι : Type*} {h : ι → Type*} [∀ i, Normed
     AddCommMonoid (∀ i, TorusHk (K i) (h i)) := inferInstance
 /-- The real scalar action on the family of periodic Sobolev fields. -/
 local instance rawJointTorusPiModule {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
-    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (K : ι → ℕ) :
     Module ℝ (∀ i, TorusHk (K i) (h i)) := inferInstance
 
@@ -550,7 +550,7 @@ structure PatchSum {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (Mout D : ℕ) (C
   hTm : ∀ g i, Tm g i = ∑ j, CycleJointProofs.periodizeRadialPlaneCarrier (Mj j g i) (y N j)
     (mom j g i)
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The patch models of the one-patch statement at the mesh `⌈8/R⌉₊` and their sum. -/
 theorem nonempty_patchSum {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) {Mout D : ℕ} {C c ε : ℝ} {n : ℕ}
     {π : ι → ℝ} {K : ι → ℕ} {ν tS tp ρs ρold R : ℝ} {y : ∀ N : ℕ, (Fin 2 → Fin N) → Vec 2}

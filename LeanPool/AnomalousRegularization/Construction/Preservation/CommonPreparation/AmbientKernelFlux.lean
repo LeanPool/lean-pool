@@ -493,7 +493,7 @@ theorem preparation_scalar_evolution_smul {ν ρ a b : ℝ} {v : ℝ → Vec 2 �
 
 /-- A single linear response before the initial datum and the actual source. -/
 def ScalarForcedEvolutionStatement (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [CompleteSpace E]
+    [CompleteSpace E]
     (ν a b : ℝ) (v : ℝ → Vec 2 → Vec 2) (k : ℕ) : Prop :=
   ∃ L : PreparationScalarDatum E k a b →ₗ[ℝ] (ℝ → TorusHk k E),
     ∀ x, ∃ w, IsTorusForcedRow ν a b v 2 k x.1 x.2.val (fun _ => 0) (L x) w

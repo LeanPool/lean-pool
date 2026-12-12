@@ -273,7 +273,6 @@ end Mass
 /-- **Two realized fluxes add, and the bounds add** (the companion of `covTruncSub`). -/
 theorem hasFluxBound_add' {ι : Type} [Fintype ι] {h : ι → Type}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] (k : ℕ) (I : Set ℝ) (ν ρ : ℝ) (π : ι → ℝ) (hν : 0 < ν)
     (hπ : ∀ v, 0 < π v) (F₁ F₂ : ∀ v : ι, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => h v))
     (Y₁ Y₂ : ℝ) (h₁ : HasFluxBound k I ν ρ π F₁ Y₁) (h₂ : HasFluxBound k I ν ρ π F₂ Y₂) :

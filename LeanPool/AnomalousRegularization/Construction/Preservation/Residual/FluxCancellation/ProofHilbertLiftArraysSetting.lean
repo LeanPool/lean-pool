@@ -936,7 +936,7 @@ theorem stageHyp
   hArise _ _ _ q hg := ⟨hg, stage_walk_path q⟩
 
 /-- The arising chain families satisfy the step hypotheses. -/
-theorem chainHyps [∀ r, FiniteDimensional ℝ (hr r)]
+theorem chainHyps
     (H : Setting G m k A ρ p c t₀ t₁ h N sX sZ Ccπ) (hD2 : 2 ≤ Dm) :
     ∀ L (cd : Fin L → StepDat), stArise G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c h L cd →
       StepHyp (chainFam cd) (stQc G m k A ρ p c h L cd)

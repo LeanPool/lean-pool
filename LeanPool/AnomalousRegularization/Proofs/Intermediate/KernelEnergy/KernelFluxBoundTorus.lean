@@ -428,12 +428,10 @@ theorem kernel_flux_bound_torus (t₀ t₁ : ℝ) (_ht : t₀ ≤ t₁) (ρ : �
     (D : ℕ) (hD : 2 ≤ D)
     {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)]
     {Γ : ι → ι → Type*} [∀ i j, Fintype (Γ i j)]
     {G : ∀ i j, Γ i j → Type*} [∀ i j α, NormedAddCommGroup (G i j α)]
     [∀ i j α, InnerProductSpace ℝ (G i j α)] [∀ i j α, FiniteDimensional ℝ (G i j α)]
-    [∀ i j α, MeasurableSpace (G i j α)]
     [∀ i j α, CompleteSpace (G i j α)]
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →

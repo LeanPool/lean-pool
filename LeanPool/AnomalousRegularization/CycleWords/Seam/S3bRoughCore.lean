@@ -769,7 +769,7 @@ theorem s3b_regime_good {K : ScalarConstants}
 theorem s3b_regime_zero
     {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
     [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     {D Nw Kmax pout k pin : ℕ} {Ks : Fin Nw → ℕ} {π : ι → ℝ}
     {letters : Fin Nw → CycleLetter ι h D}
     {S t₀ ϖ δ r : ℝ} {G : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {v : ℝ → Vec 2 → Vec 2}

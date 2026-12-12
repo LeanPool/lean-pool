@@ -457,6 +457,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
   {D H N K₀ k₀ L qs qf : ℕ} {π : ι → ℝ} {e₀ ν₀ B₀ ρ₀ E₀ ℓ₀ dstar₀ εc₀ lam₀ : ℝ}
   {CG Cw : ℕ → ℝ} {Cj : ℕ → ℕ → ℝ} {bE : ι → ι → ℝ} {Θ : ℝ} {Pc : Type*} {Ctx : Pc → Type*}
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The quiet means of one pulse.** Let `Q` be the lift data of the odd pulse `k` over the
 fiber of a piece `p₀` whose material map at the time `t` is the renewal chart of the pulse, in a
 lift setting with a lift sequence and the slow ratio `lam ρ⁻¹ = E⁻¹`. Let `t` be a quiet time
@@ -575,6 +576,7 @@ theorem pulse_quiet_means {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} {φ : ℝ
       (ocDStar q Λ m ν B / ρ) hc (ocChart α q Λ m φ hφ (ocPulseChartIndex α q Λ m k))
       (ocChartInv α q Λ m φ hφ (ocPulseChartIndex α q Λ m k)) a htS hr hrH hχ ha x
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **The means of two neighbouring observed pulses agree on their quiet overlap.** For observed
 pulses `j < k`, at a quiet time `t` of both pulse windows at which only the pieces `pp j ≠ pp k`
 carry weight, with weights summing to one, the pulse means of every grade `r ≤ H` of a field
@@ -707,6 +709,7 @@ theorem obs_pulse_means_agree_of_lt {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     exact (hj1 hr v).trans (hk1 hr v).symm
   · exact (hj2 r hr2 hr).trans (hk2 r hr2 hr).symm
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- **(B) The weighted pulse means agree** (the hypothesis `hagree` of `glued_meanPart`, with
 `edge k = F.fiber (pp k) (actual (pp k))` and `ϖ k = F.weight (pp k)`). At a time `t` of the
 window, for observed pulses `k`, `j` of nonzero weight, the pulse means of every grade

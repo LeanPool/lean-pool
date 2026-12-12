@@ -711,7 +711,6 @@ local instance blockRawPlanePiModule {ι : Type*} {h : ι → Type*}
 /-- **The two-block theorem, the common finish.** -/
 theorem twoBlockWordGeometry_finish {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {D : ℕ}
     {X : Type*} [AddCommGroup X] [Module ℝ X] (K : ι → ℕ) (ν t₀ t₁ : ℝ)
     (vel : ℝ → Vec 2 → Vec 2)

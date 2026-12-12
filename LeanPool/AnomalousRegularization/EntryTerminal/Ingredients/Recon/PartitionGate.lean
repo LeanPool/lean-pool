@@ -167,7 +167,7 @@ theorem isCoarseDefect_congr_ae {ι : Type*} [Fintype ι] {h : ι → Type*}
 time change, e.g. the clamp `projIcc`). -/
 theorem measurable_coarseModeCoeff_comp {ι : Type*} [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {K : ℕ} {G : ∀ i, ℝ → TorusHk K (h i)}
     (hG : ∀ i, StronglyMeasurable (G i)) {p : ℝ → ℝ} (hp : Measurable p) (n : ℕ)
     (r : CoupledFourierModeIndex (h := h) n) :
@@ -199,7 +199,6 @@ theorem fluxBound_congr_ae {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- The flux bound passes to an a.e. equal family. -/
 theorem fluxBound_le_of_ae {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)]
     {k : ℕ} {I : Set ℝ} {Fc Fc' : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))}
     (hae : ∀ v, Fc' v =ᵐ[volume.restrict I] Fc v) {ρ : ℝ} {π : ι → ℝ} {a Y : ℝ≥0∞}

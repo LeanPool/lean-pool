@@ -562,7 +562,7 @@ def WeakEntryHighTraceRestrictionStatement (hr : ℕ → Type)
 constant, independently of the number of components or the ambient cap. -/
 theorem weak_entry_high_trace_restriction (hr : ℕ → Type)
     [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
-    [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)]
+    [∀ r, FiniteDimensional ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)] :
     WeakEntryHighTraceRestrictionStatement hr := by
   intro S S' K P hK ρ ρ' hρ hρ' π hπ U V hUV

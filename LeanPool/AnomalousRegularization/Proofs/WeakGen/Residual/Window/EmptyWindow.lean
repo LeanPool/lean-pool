@@ -787,7 +787,7 @@ theorem mixedCost_of_null {k : ℕ} (ν ρ : ℝ) (π : ι → ℝ) {a b : ℝ}
 
 /-- The order-zero value of the truncation of a class with a classical representative. -/
 theorem jet_truncate_of_rep {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [CompleteSpace E] {K r : ℕ} (X : TorusHk K E)
+    [CompleteSpace E] {K r : ℕ} (X : TorusHk K E)
     (a : Vec 2 → E) (hrep : IsClassicalRep X a r) :
     (truncateTorusHk (Nat.zero_le K) X).toFunction.jet (valueIndex2 0)
       =ᵐ[volume.restrict AVenhance.unitCube] a :=

@@ -227,7 +227,7 @@ supremum of the sum plus half the gradient integral.** The time supremum of each
 at most the supremum of the sum; `κ ∫ = 2 (κ/2) ∫`. -/
 theorem rawEnergy_inner_le {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     (ρ κ : ℝ) (π : ι → ℝ) (hπ : ∀ v, 0 < π v) (t₀ t₁ : ℝ) {K : ι → ℕ}
     (u : ∀ v, ℝ → TorusHk (K v) (h v)) (w : ∀ v, ℝ → TorusHk (K v + 1) (h v)) (X : ℝ≥0∞)
     (hX : ∀ t ∈ Set.Icc t₀ t₁, ENNReal.ofReal (massNormSq ρ π (fun v => (u v t).val)) +

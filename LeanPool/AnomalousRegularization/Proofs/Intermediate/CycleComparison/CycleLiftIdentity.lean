@@ -174,7 +174,7 @@ theorem cycle_residual_quiet_mean (N K k L D H : ℕ) (CG Cw : ℕ → ℝ) (Cj 
     (hDsZ : D ≤ max (k + 1) (L + 2)) :
     ∀ {ι : Type*} [Fintype ι] {h : ι → Type*}
         [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-        [∀ i, FiniteDimensional ℝ (h i)] [∀ i, CompleteSpace (h i)]
+        [∀ i, CompleteSpace (h i)]
       (Q : LiftOperatorData ι h D) (π : ι → ℝ)
         (t₀ t₁ e ν B ρ E ℓ dstar εc lam : ℝ) (par : Fin 2) (V : ℝ → ℝ → ℝ) (qs qf : ℕ)
         (b : ι → ι → ℝ) (Θ : ℝ),

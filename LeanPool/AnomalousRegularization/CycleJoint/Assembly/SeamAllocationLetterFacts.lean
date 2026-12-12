@@ -148,7 +148,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 
 /-- `planeJetOrder` of a finite sum is a.e. the sum. -/
 theorem planeJetOrder_finset_sum_ae {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [CompleteSpace E] {L : ℕ} {κ : Type*} (S : Finset κ)
+    [CompleteSpace E] {L : ℕ} {κ : Type*} (S : Finset κ)
     (V : κ → PlaneHk Set.univ L E) (a : ℕ) (w : DerivativeWord2 a) :
     planeJetOrder (∑ k ∈ S, V k) a w =ᵐ[volume] fun z => ∑ k ∈ S, planeJetOrder (V k) a w z := by
   classical
@@ -163,7 +163,7 @@ theorem planeJetOrder_finset_sum_ae {E : Type*} [NormedAddCommGroup E] [InnerPro
     filter_upwards [planeJetOrder_add_all_ae a w (V k) (∑ k' ∈ S, V k'), ih] with z h1 h2
     rw [h1, h2]
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The sum of the allocations.** Per-allocation smooth models with weighted jet bounds and
 masked error bounds add up to the model `Σ_k Kp k ∘ inp k` with the summed constants. -/
 theorem seamSum_bounds {X : Type*} [AddCommGroup X] [Module ℝ X] {κ : Type*} (S : Finset κ)
@@ -277,7 +277,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
   [∀ i, InnerProductSpace ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
   [∀ i, CompleteSpace (h i)] {K : ι → ℕ}
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- `seamSum_bounds` over the allocations `W1 ×ˢ W2`, with inputs given by functions of the old
 word that are linear on `W1`, and with the error of the double sum. -/
 theorem seamSum_bounds_prod {X : Type*} [AddCommGroup X] [Module ℝ X]

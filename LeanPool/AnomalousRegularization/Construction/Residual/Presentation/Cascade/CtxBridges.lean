@@ -764,7 +764,7 @@ The degenerate cases are included: `L_c = 0` (the price is `1`); `A_in = 0` (the
 /-- The full-lift clauses with a nonnegative constant. -/
 theorem fullLiftClauses_mono {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)]
-    [∀ r, MeasurableSpace (hr r)] [∀ r, CompleteSpace (hr r)]
+    [∀ r, CompleteSpace (hr r)]
     {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {law : BirthLaw} {G Gr : GenStage D hr Dm b j₀}
     {m p Naux N depth sX sZ k : ℕ} {hk : k + N + 2 * p ≤ Naux} {η₀ c₀ cr tp tf Ck Ain : ℝ}
     {Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)}

@@ -521,15 +521,15 @@ open CopyJoint
 
 /-- The additive group and Sobolev norm on the periodic Sobolev carrier. -/
 local instance routeTorusNormed {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     NormedAddCommGroup (TorusHk K E) := inferInstance
 /-- The real inner product on the periodic Sobolev carrier. -/
 local instance routeTorusInner {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     InnerProductSpace ℝ (TorusHk K E) := inferInstance
 /-- The real normed-space structure on the periodic Sobolev carrier. -/
 local instance routeTorusSpace {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     NormedSpace ℝ (TorusHk K E) := inferInstance
 attribute [local instance] preparationNeutralSlotsMonoid preparationNeutralSlotsModule
 
@@ -689,7 +689,6 @@ native path space (normed group of `preparationNativeFamilyNormed`, normed space
 `preparationWeightedLowSpace`). -/
 noncomputable def PiEquiv {ι : Type} [Fintype ι] {h : ι → Type}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] :
     @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _ (∀ i, TorusHk 0 (h i))
       (∀ i, TorusHk 0 (h i)) _

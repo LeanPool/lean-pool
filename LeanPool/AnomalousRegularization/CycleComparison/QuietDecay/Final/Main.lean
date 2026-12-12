@@ -680,6 +680,7 @@ theorem final_hreg
   refine sreg_blockSrc_box hset hDsZ hseq hJw hq (by unfold ordS; omega) hF
     (by unfold ordS; rw [hqs]; nlinarith) hhH hn1 hnN α v u x ht
 
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 /-- The vanishing source of the first level. -/
 theorem final_hzero
     (hset : IsLiftSetting Q π t₀ t₁ e ν B ρ E ℓ dstar εc lam par V

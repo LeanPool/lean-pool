@@ -35,7 +35,7 @@ universe u v
 `n ≥ q` (`0 < ϖ ≤ 1`). -/
 theorem weakCont_datum_le_momentNorm {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     (π : ι → ℝ) {κ0 : ι → ℕ} (f : ∀ x, PlaneHk Set.univ (κ0 x) (h x)) (q n : ℕ) (hq : q ≤ n)
     (ϖ : ℝ) (hϖ : 0 < ϖ) (hϖ1 : ϖ ≤ 1) :
     weightedJetNorm π ((q : ℕ) : ℝ) 0 ϖ 1 (fun x i w z => planeJetOrder (f x) i w z) ≤

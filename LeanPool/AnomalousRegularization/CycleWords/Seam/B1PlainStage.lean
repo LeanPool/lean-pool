@@ -347,7 +347,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
   [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)] {D N : ℕ}
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The flux realizations from a compactly supported datum.** -/
 theorem wordChain_flux_of_compactDatum (hD : 2 ≤ D) (π : ι → ℝ) (hπ : ∀ x, 0 < π x)
     (letters : Fin N → CycleLetter ι h D) (J H : ℕ) (a b : ℝ) (hab : a ≤ b)

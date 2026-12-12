@@ -336,7 +336,7 @@ def ReconstructionStatement : Prop :=
 /-- Coarse responses and their physical lift with the prescribed residual and energy bounds. -/
 def ComparisonWitness {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)]
     (tS t₀ t₁ ν B : ℝ) (b bActual : ℝ → Vec 2 → Vec 2)
     (D H p J k L N Dactual : ℕ) (K : ι → ℕ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)

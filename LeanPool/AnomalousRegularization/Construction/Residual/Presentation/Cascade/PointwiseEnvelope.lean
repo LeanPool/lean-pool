@@ -49,7 +49,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
   [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 private theorem zero_carrier_jet_ae' {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] (k : ℕ) :
+    [InnerProductSpace ℝ E] [CompleteSpace E] (k : ℕ) :
     (0 : TorusHk k E).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict unitCube]
       (fun _ => 0) := by
   filter_upwards [KernelEnergy.torusHk_toFunction_jet_ae (0 : TorusHk k E) (valueIndex2 k),
@@ -68,7 +68,8 @@ private theorem root_cast_value_ae' {r r' k : ℕ} (heq : r = r')
   subst r'
   exact hf
 
-omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] in
+omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) →
+  MeasurableSpace (hr r)] in
 /-- **The readout of a realization realizes the readout** (general fibres). -/
 theorem readout_isFluxRealization {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ)
     (I : Set ℝ) (F : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr c.1.root))
@@ -94,7 +95,8 @@ theorem readout_isFluxRealization {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η
   · simp only [hp, false_and, ↓reduceDIte]
     exact zero_carrier_jet_ae' K
 
-omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] in
+omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) →
+  MeasurableSpace (hr r)] in
 /-- **The filter-defect form from the rows of the successor.** -/
 theorem filterDefectForm_of_rows (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G G' : GenStage D hr Dm b j₀) (m p kc : ℕ) (E η₀ : ℝ)
@@ -468,7 +470,7 @@ For `f = 0` the bound is `0`; an empty family is allowed. -/
 
 /-- The weighted norm (plain weights) of a difference is symmetric. -/
 theorem weightedNorm_sub_comm {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
-    [∀ r, InnerProductSpace ℝ (hr r)] [∀ r, MeasurableSpace (hr r)]
+    [∀ r, InnerProductSpace ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)] {S : Finset Comp} {k : ℕ} (ρ : ℝ) (π : CompIn S → ℝ)
     (hπ : ∀ v, 0 < π v) (X Y : ∀ v : CompIn S, TorusHk k (hr v.1.root)) :
     weightedNorm ρ π (fun _ => 1) (fun v => Y v - X v) =

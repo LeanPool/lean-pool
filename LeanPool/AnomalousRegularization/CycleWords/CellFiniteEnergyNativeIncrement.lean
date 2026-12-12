@@ -533,7 +533,7 @@ namespace AVRegularity.CycleWords
 
 theorem weightedFactorialNormSq_compact_value_ne_top {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [CompleteSpace E] {K : ℕ}
+    [CompleteSpace E] {K : ℕ}
     (n : ℕ) (ϖ : ℝ) (zc : Vec 2) (ρ : ℝ) (f : PlaneHk Set.univ K E)
     {A : Set (Vec 2)} (hA : IsCompact A)
     (hf : ∀ᵐ x ∂volume, x ∉ A → f.toFunction.jet (valueIndex2 K) x = 0) :

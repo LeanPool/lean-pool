@@ -142,7 +142,7 @@ theorem quiet_source (N K k L D H : ℕ) (CG Cw : ℕ → ℝ)
     (Cj : ℕ → ℕ → ℝ) (hDsZ : D ≤ max (k + 1) (L + 2)) :
     ∀ {ι : Type*} [Fintype ι] {h : ι → Type*}
         [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-        [∀ i, FiniteDimensional ℝ (h i)] [∀ i, CompleteSpace (h i)]
+        [∀ i, CompleteSpace (h i)]
       (Q : LiftOperatorData ι h D) (π : ι → ℝ)
         (t₀ t₁ e ν B ρ E ℓ dstar εc lam : ℝ) (par : Fin 2) (V : ℝ → ℝ → ℝ) (qs qf : ℕ)
         (b : ι → ι → ℝ) (Θ : ℝ),
@@ -154,7 +154,7 @@ theorem quiet_source (N K k L D H : ℕ) (CG Cw : ℕ → ℝ)
       ∀ a₀ : Vec 2 → ∀ i, h i, ContDiff ℝ (⊤ : ℕ∞) a₀ → ∀ hh, hh ≤ H →
         ∀ n, 1 ≤ n → n ≤ N → ∀ t ∈ S, ∀ X z,
           liftCellSource Q Cc (fun _ => a₀) hh n t X z = quietSource Q Cc a₀ hh n t X z := by
-  intro ι _ h _ _ _ _ Q π t₀ t₁ e ν B ρ E ℓ dstar εc lam par V qs qf b Θ hset Cc hseq S hS hq a₀
+  intro ι _ h _ _ _ Q π t₀ t₁ e ν B ρ E ℓ dstar εc lam par V qs qf b Θ hset Cc hseq S hS hq a₀
     ha hh hhH n hn1 hnN t htS X z
   have htI : t ∈ Set.Icc t₀ t₁ := hS htS
   have hD2 : 2 ≤ D := hset.D_ge
@@ -960,6 +960,7 @@ theorem blockTest_expand (u : ι) (x : h u) {m : ℕ} (α : DerivativeWord2 m) (
   refine Finset.sum_congr rfl fun S _ => ?_
   rw [smul_smul, mul_comm]
 
+omit [∀ i, FiniteDimensional ℝ (h i)] in
 /-- **The recentred block source at a quiet time.** -/
 theorem blockSrc_recentre {N K k L H : ℕ} {CG Cw : ℕ → ℝ} {Cj : ℕ → ℕ → ℝ}
     (hDsZ : D ≤ max (k + 1) (L + 2)) {Q : LiftOperatorData ι h D} {π : ι → ℝ}

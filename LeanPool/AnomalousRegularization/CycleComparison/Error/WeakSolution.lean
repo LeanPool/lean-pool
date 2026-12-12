@@ -160,7 +160,7 @@ theorem massNormSq_le_rankScaledMass {ι : Type*} [Fintype ι] {E : ι → Type*
     (factorialNormSq_nonneg ρ (Dj i))).trans_eq (mul_assoc _ _ _)
 
 theorem massGradNormSq_le_rankScaledMass {ι : Type*} [Fintype ι] {E : ι → Type*}
-    [∀ i, NormedAddCommGroup (E i)] [∀ i, MeasurableSpace (E i)] {μ : Measure (Vec 2)}
+    [∀ i, NormedAddCommGroup (E i)] {μ : Measure (Vec 2)}
     {K : ι → ℕ} (ρ : ℝ) (π : ι → ℝ) (hπ : ∀ v, 0 < π v) (r : ι → ℕ) (L : ℝ) (hL : 1 ≤ L)
     (H : ℕ) (hrH : ∀ v, r v ≤ H) (Dj : ∀ i, JetL2 μ (K i + 1) (E i)) :
     massGradNormSq ρ π Dj ≤ L ^ (2 * H) * massGradNormSq ρ (rankScaledMass π r L) Dj := by

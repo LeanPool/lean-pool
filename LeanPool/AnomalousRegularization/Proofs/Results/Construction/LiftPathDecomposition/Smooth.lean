@@ -285,7 +285,7 @@ theorem arise_chain {L : ℕ} {cd : Fin L → StepDat}
   exact ⟨σ', by rw [hσ', chain_walkDat]⟩
 
 /-- **The step hypotheses of a path family.** -/
-theorem chainHyp [∀ r, FiniteDimensional ℝ (hr r)] (H : StageSetting G m k A ρ p c t₀ t₁ h N sX sZ
+theorem chainHyp (H : StageSetting G m k A ρ p c t₀ t₁ h N sX sZ
   Ccπ) {L : ℕ} (hL : L ≤ h)
     (σ : StagePath G L) {cd : Fin L → StepDat}
     (hcd : pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ = cd) :
@@ -311,7 +311,7 @@ theorem chainHyp [∀ r, FiniteDimensional ℝ (hr r)] (H : StageSetting G m k A
   hArise _ _ _ τ hg := arise_chain (hcd ▸ ⟨hL, σ, rfl⟩) τ hg
 
 /-- **The step hypotheses of the stage.** -/
-theorem stageHyp [∀ r, FiniteDimensional ℝ (hr r)] (H : StageSetting G m k A ρ p c t₀ t₁ h N sX sZ
+theorem stageHyp (H : StageSetting G m k A ρ p c t₀ t₁ h N sX sZ
   Ccπ) :
     StepHyp (stageFam G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c)
       (familyLiftData D m k A ρ (G.fam.fiber p c))
@@ -336,8 +336,8 @@ theorem stageHyp [∀ r, FiniteDimensional ℝ (hr r)] (H : StageSetting G m k A
   hArise _ _ _ q hg := ⟨hg, stage_walk_path q⟩
 
 /-- The arising chain families satisfy the step hypotheses. -/
-theorem chainHyps [∀ r, FiniteDimensional ℝ (hr r)] (H : StageSetting G m k A ρ p c t₀ t₁ h N sX sZ
-  Ccπ) :
+theorem chainHyps
+    (H : StageSetting G m k A ρ p c t₀ t₁ h N sX sZ Ccπ) :
     ∀ L (cd : Fin L → StepDat), stArise G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c h L cd →
       StepHyp (chainFam cd) (stQc G m k A ρ p c h L cd)
         (stLift G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c h Ccπ) (stQc G m k A ρ p c h)

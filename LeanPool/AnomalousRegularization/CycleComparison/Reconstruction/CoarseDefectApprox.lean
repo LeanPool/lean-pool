@@ -733,7 +733,7 @@ theorem modeProj_component {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
 `∑_f m_f(x) ∑_e c_{v,f,e} b_e`. -/
 theorem sum_smul_coarseMode_apply {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     (n : ℕ) (c : CoupledFourierModeIndex (h := h) n → ℝ)
     (x : Vec 2) (v : ι) :
     (∑ r : CoupledFourierModeIndex (h := h) n, c r • coarseMode n r x) v =
@@ -755,7 +755,7 @@ theorem sum_smul_coarseMode_apply {ι : Type*} [Fintype ι] [DecidableEq ι] {h 
 
 theorem coarseModeCoeff_mk {ι : Type*} [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (U : ∀ i, TorusHk K (h i)) (v : ι)
     (f : Fin (RealFourierDimension n)) (e : Fin (Module.finrank ℝ (h v))) :
     coarseModeCoeff n U ⟨v, (f, e)⟩ = ∫ y in AVenhance.unitCube,
@@ -772,7 +772,7 @@ theorem coarseModeCoeff_mk {ι : Type*} [DecidableEq ι] {h : ι → Type*}
 /-- **Basis-free form of the approximant:** `a_n(x)_v = ∑_f m_f(x) ∫_{cell} m_f U_v`. -/
 theorem coarseApprox_apply_eq_modeProj {ι : Type*} [Fintype ι] [DecidableEq ι]
     {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (U : ∀ i, TorusHk K (h i)) (x : Vec 2)
     (v : ι) :
     coarseApprox n U x v = ∑ f : Fin (RealFourierDimension n),
@@ -786,7 +786,7 @@ theorem coarseApprox_apply_eq_modeProj {ι : Type*} [Fintype ι] [DecidableEq ι
 
 theorem coarseApprox_contDiff {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (U : ∀ i, TorusHk K (h i)) :
     ContDiff ℝ (⊤ : ℕ∞) (coarseApprox n U) := by
   change ContDiff ℝ (⊤ : ℕ∞) (fun x =>
@@ -795,7 +795,7 @@ theorem coarseApprox_contDiff {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι
 
 theorem coarseApprox_periodic {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (U : ∀ i, TorusHk K (h i)) :
     AVenhance.IsZ2Periodic (coarseApprox n U) := fun z x => by
   unfold coarseApprox
@@ -807,7 +807,7 @@ theorem coarseApprox_periodic {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι
 component `j`. -/
 def fluxApprox {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (x : Vec 2) (j : Fin 2) :
     ∀ i, h i :=
@@ -815,7 +815,7 @@ def fluxApprox {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 
 theorem fluxApprox_contDiff {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (j : Fin 2) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x => fluxApprox n Fc x j) := by
@@ -825,7 +825,7 @@ theorem fluxApprox_contDiff {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι �
 
 theorem fluxApprox_periodic {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (j : Fin 2) :
     AVenhance.IsZ2Periodic (fun x => fluxApprox n Fc x j) := fun z x =>
@@ -851,7 +851,7 @@ theorem fluxApprox_isClassicalRep {ι : Type*} [Fintype ι] [DecidableEq ι] {h 
 /-- The flux approximant is `∑_f m_f(x) ∫_{cell} m_f (Fc_v)_j`. -/
 theorem fluxApprox_eq_modeProj {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (y : Vec 2) (j : Fin 2) (v : ι) :
     fluxApprox n Fc y j v = ∑ f : Fin (RealFourierDimension n), scalarMode n f y •
@@ -887,7 +887,7 @@ theorem fderiv_sum_smul_const {α E : Type*} [Fintype α] [NormedAddCommGroup E]
 /-- `∂_j (S_n F)_j(x) = ∑_f λ_{f,j} m_{σ f}(x) ∫ m_f F_j`. -/
 theorem fderiv_fluxApprox {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (x : Vec 2) (j : Fin 2) (v : ι) :
     fderiv ℝ (fun y => fluxApprox n Fc y j v) x (basisVec j) =
@@ -941,7 +941,7 @@ theorem neg_sum_smul_comm {α β E : Type*} [Fintype α] [Fintype β] [AddCommGr
 /-- The fiber sum of the tested flux coefficients of the modes `(v, f, ·)`. -/
 theorem coarseDiv_fiber {ι : Type*} [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (v : ι)
     (f : Fin (RealFourierDimension n)) :
@@ -991,7 +991,7 @@ theorem sum_swap_reindex {E : Type*} [AddCommGroup E] [Module ℝ E] (n : ℕ) (
 /-- **(C2), one component.** -/
 theorem coarseProj_div_eq_apply {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (x : Vec 2) (v : ι) :
     (∑ r : CoupledFourierModeIndex (h := h) n,
@@ -1023,7 +1023,7 @@ theorem coarseProj_div_eq_apply {ι : Type*} [Fintype ι] [DecidableEq ι] {h : 
 `∑_r (-∫_{cell} ∑_j ⟪(Fc_{r.1})_j, ∂_j e_r⟫) e_r(x) = ∑_j ∂_j (S_n Fc)_j(x)`. -/
 theorem coarseProj_div_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (x : Vec 2) :
     ∑ r : CoupledFourierModeIndex (h := h) n,
@@ -1054,7 +1054,7 @@ theorem periodicHk_value_ae {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
 `∑_r (∫_{cell} ⟪g_{r.1}, e_r⟫) e_r` is the approximant of the torus carrier of `g`. -/
 theorem coarseProj_classical_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) (g : ∀ v, Vec 2 → h v) (hg : ∀ v, Continuous (g v))
     (hgp : ∀ v, AVenhance.IsZ2Periodic (g v)) (x : Vec 2) :
     ∑ r : CoupledFourierModeIndex (h := h) n,

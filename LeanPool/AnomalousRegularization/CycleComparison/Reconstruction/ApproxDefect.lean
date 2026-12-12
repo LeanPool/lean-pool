@@ -450,7 +450,7 @@ theorem coarseDefectFlux_ae_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 theorem classicalGradeFlux_contDiff {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -526,7 +526,7 @@ theorem classicalGradeFlux_periodic {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 theorem classicalTotalFlux_contDiff {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -567,7 +567,7 @@ theorem classicalTotalFlux_periodic {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 theorem classicalDefectField_continuous {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
     {b : ℝ → Vec 2 → Vec 2} {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -594,7 +594,7 @@ theorem classicalDefectField_continuous {ι : Type*} [Fintype ι] {h : ι → Ty
 
 theorem classicalDefectField_periodic {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     {b : ℝ → Vec 2 → Vec 2} {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -638,7 +638,7 @@ theorem coarseTested_algebra {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
 test `ψ`: `∫ coarseTestedRhs ψ = ∫ ⟪g₁, ψ⟫ - ∫ ∑_j ⟪(F_coarse)_j, ∂_j ψ⟫`. -/
 theorem coarseTestedRhs_integral_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -750,7 +750,7 @@ theorem coarseTestedRhs_integral_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
 representative. -/
 theorem coarseCoeffDot_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -783,7 +783,7 @@ theorem coarseCoeffDot_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι →
 `∑_r cDot_r(s) e_r(x) = a_n[g₁](x) + ∑_j ∂_j (S_n F_coarse(s))_j(x)`. -/
 theorem coarseCoeffDot_synthesis {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -850,16 +850,19 @@ def fluxApproxDiv (n : ℕ) {k : ℕ} (Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fu
     (t : ℝ) (x : Vec 2) : ∀ i, h i :=
   fun v => ∑ j : Fin 2, fderiv ℝ (fun y => fluxApprox n (fun v => Fc v t) y j v) x (basisVec j)
 
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem fluxApprox_component_contDiff (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (j : Fin 2) (v : ι) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x => fluxApprox n Fc x j v) :=
   contDiff_pi.1 (fluxApprox_contDiff n Fc j) v
 
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem fluxApprox_component_periodic (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (j : Fin 2) (v : ι) :
     AVenhance.IsZ2Periodic (fun x => fluxApprox n Fc x j v) := fun z x =>
   congrFun (fluxApprox_periodic n Fc j z x) v
 
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem fluxApproxDiv_contDiff (n : ℕ) {k : ℕ}
     (Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (t : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (fluxApproxDiv n Fc t) :=
@@ -867,6 +870,7 @@ theorem fluxApproxDiv_contDiff (n : ℕ) {k : ℕ}
     ((fluxApprox_component_contDiff n (fun v => Fc v t) j v).fderiv_right
       (m := (⊤ : ℕ∞)) (by simp)).clm_apply contDiff_const
 
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem fluxApproxDiv_periodic (n : ℕ) {k : ℕ}
     (Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (t : ℝ) :
     AVenhance.IsZ2Periodic (fluxApproxDiv n Fc t) := fun z x => funext fun v => by
@@ -885,7 +889,7 @@ def defectRemainder (n : ℕ) (b : ℝ → Vec 2 → Vec 2) (D H : ℕ)
   coarseProjField n (classicalDefectField b D H AD CE Jm aRep t) x -
     fun v => classicalDefectField b D H AD CE Jm (coarseTraj n W) t v x
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The approximant is the Galerkin approximant of the trajectory. -/
 theorem coarseTraj_eq (n : ℕ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v)) (t : ℝ) :
     coarseTraj n W t = coarseApprox n (fun v => W v t) :=

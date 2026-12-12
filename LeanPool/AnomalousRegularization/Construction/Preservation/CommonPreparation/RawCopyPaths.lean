@@ -950,7 +950,7 @@ theorem raw_zero_copy_path (family : ChartedFamily ι h D Part Ctx)
 
 private theorem raw_row_initial_congr {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [CompleteSpace E]
+    [CompleteSpace E]
     {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2} {f g : TorusHk 0 E}
     {u : ℝ → TorusHk 0 E} {W : ℝ → TorusHk 1 E}
     (hfg : f = g)
@@ -959,7 +959,8 @@ private theorem raw_row_initial_congr {E : Type*}
   cases hfg
   exact hs
 
-omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) →
+  MeasurableSpace (h i)] in
 /-- A homogeneous path supplies rows with any pointwise equal initial datum. -/
 private theorem raw_homogeneous_row_of_trace
     {ν c b : ℝ} {v : ℝ → Vec 2 → Vec 2} (hcb : c ≤ b)

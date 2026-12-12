@@ -541,7 +541,7 @@ theorem fd_sum_val {α E : Type*} [Fintype α]
 
 /-- The value of a finite sum of torus fields is a.e. the sum of the values. -/
 theorem fd_sum_value_ae {α E : Type*} [Fintype α]
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] {K : ℕ}
     (f : α → TorusHk K E) (a : JetIndex2 K) :
     (∑ i, f i : TorusHk K E).val a =ᵐ[volume.restrict AVenhance.unitCube]

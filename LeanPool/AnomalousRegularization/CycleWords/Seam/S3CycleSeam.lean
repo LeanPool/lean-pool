@@ -288,7 +288,7 @@ private theorem specialize_uniform_bound {T : Type*} {p q : T → Prop} {B : ℝ
 /-- A compact datum has finite moments of every order through its smooth representative. -/
 private theorem compactDatum_momentNorm_lt_top {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     (π : ι → ℝ) (N : ℕ) (ϖ : ℝ) {κ : ι → ℕ}
     (f : ∀ x, PlaneHk Set.univ (κ x) (h x)) (hf : IsCompactDatum f) :
     momentNorm π N ϖ (fun x => planeValue (f x)) < ⊤ := by

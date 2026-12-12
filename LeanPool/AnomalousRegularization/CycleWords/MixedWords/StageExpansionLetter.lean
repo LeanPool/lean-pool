@@ -169,7 +169,7 @@ variable {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGro
   [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
   {D Nw : ℕ} {K : ScalarConstants} {g₁ : ℝ}
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The whole word has simultaneous monomial moments for all weak jets and fluxes a.e. in time. -/
 theorem letterBlochIntegrableAE
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) :

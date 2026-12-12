@@ -476,7 +476,7 @@ theorem amplitudeId_weighted_value_le {E : Type*} [NormedAddCommGroup E]
   · congr 1
   · simp only [weightedFactorialNormSq, Pi.zero_apply, sub_zero]
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- One positive radius controls all polynomial energy budgets of the genuine chain. -/
 theorem amplitudeId_polynomial_energy (F : AmplitudeIdFrame (ι := ι) (h := h)
     (D := D) (Nw := Nw) K g₁) :
@@ -516,7 +516,7 @@ theorem amplitudeId_polynomial_energy (F : AmplitudeIdFrame (ι := ι) (h := h)
     (fun p => F.w p.1 p.2) F.solution (fun p => tsupport (F.φ p.2))
     (fun p => (F.compact p.2).2) hs j x
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- A common radius gives uniform trace moments and integrated full-lift moments. -/
 theorem amplitudeId_full_polynomial_budgets (F : AmplitudeIdFrame (ι := ι) (h := h)
     (D := D) (Nw := Nw) K g₁) :
@@ -554,7 +554,7 @@ theorem amplitudeId_full_polynomial_budgets (F : AmplitudeIdFrame (ι := ι) (h 
     (show n ≤ wordMomentSlot n (fun l => (F.letters l).slow) j from Nat.le_add_right _ _)
     F.ϖ 0 r (F.κ j x) (F.w j x t))
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The genuine chain has a finite weighted L2 value budget at every level and time. -/
 theorem amplitudeId_weighted_value_finite (F : AmplitudeIdFrame (ι := ι) (h := h)
     (D := D) (Nw := Nw) K g₁) (j : Fin (Nw + 1)) (x : ι)
@@ -602,7 +602,7 @@ variable {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGro
   [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
   {D Nw : ℕ} {K : ScalarConstants} {g₁ : ℝ}
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- Every component flux has all its polynomial time-energy budgets, at one common radius. -/
 theorem amplitudeId_flux_moments (F : AmplitudeIdFrame (ι := ι) (h := h)
     (D := D) (Nw := Nw) K g₁) :

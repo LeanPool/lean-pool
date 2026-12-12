@@ -240,7 +240,7 @@ theorem coarseMode_eq_single {ι : Type*} [DecidableEq ι] {h : ι → Type*}
 with density `coarseCoeffDot` (the tested right side of the defect identity). -/
 theorem coarseCoeff_prim {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H k N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -260,7 +260,7 @@ theorem coarseCoeff_prim {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → 
 /-- The approximant of `W(t)` is the finite-rank field `∑_r c_r(t) e_r`. -/
 theorem coarseApprox_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v)) (t : ℝ)
     (x : Vec 2) :
     coarseApprox n (fun v => W v t) x =
@@ -287,7 +287,7 @@ theorem coarseModeCoeff_eq_forcing {ι : Type*} [DecidableEq ι] {h : ι → Typ
 /-- The coefficient vector is the initial coefficient vector of the Galerkin scheme. -/
 theorem coarseModeCoeff_eq_plainInitial {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (U : ∀ i, TorusHk K (h i)) :
     coarseModeCoeff n U = plainInitialCoefficients n (fun _ => K) U := by
   funext r
@@ -297,7 +297,7 @@ theorem coarseModeCoeff_eq_plainInitial {ι : Type*} [Fintype ι] [DecidableEq �
 /-- **Synthesis of the coefficients is the Galerkin cutoff**, at the order of the field. -/
 theorem coarseModeCoeff_synthesis {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (U : ∀ i, TorusHk K (h i)) (i : ι) :
     coupledPlainSynthesis n i K (coarseModeCoeff n U) = galerkinProj n (U i) := by
   rw [coarseModeCoeff_eq_plainInitial]
@@ -306,7 +306,7 @@ theorem coarseModeCoeff_synthesis {ι : Type*} [Fintype ι] [DecidableEq ι] {h 
 /-- The `i`-component of the approximant is the explicit finite Fourier synthesis. -/
 theorem coarseApprox_apply {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {K : ℕ} (U : ∀ i, TorusHk K (h i)) (x : Vec 2)
     (i : ι) :
     coarseApprox n U x i = coupledPlainRawJet n (coarseModeCoeff n U) i 0 Fin.elim0 x := by

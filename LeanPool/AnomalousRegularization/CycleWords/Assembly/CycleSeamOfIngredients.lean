@@ -113,7 +113,6 @@ theorem seam_power_add {Pe S : ℝ} (Q₁ Q₃ : ℕ) :
 elaborations of the zero source agree only after unfolding). -/
 theorem seamChain_of_isPlaneChain {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {D N : ℕ}
     (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (letters : Fin N → CycleLetter ι h D) (X₀ : Vec 2) (δ : ℝ)
     (κ : Fin (N + 1) → ι → ℕ) (a b : ℝ) (v : ℝ → Vec 2 → Vec 2)

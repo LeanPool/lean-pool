@@ -205,7 +205,7 @@ theorem weightedJetNorm_congr_ae_le {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 /-- A smooth compactly supported test is a rapidly decaying carrier. -/
 theorem smoothCompactPlaneHk_rapid {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [CompleteSpace E] (K : ℕ) (f : Vec 2 → E)
+    [CompleteSpace E] (K : ℕ) (f : Vec 2 → E)
     (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hc : HasCompactSupport f) (ϖ : ℝ) :
     IsRapidPlaneHk ϖ (smoothCompactPlaneHk K f hf hc) := by
   intro q j w
@@ -229,7 +229,6 @@ theorem smoothCompactPlaneHk_rapid {E : Type*} [NormedAddCommGroup E] [InnerProd
 /-- The seam chain is a plane chain with zero source (a separate declaration). -/
 theorem isPlaneChain_of_seamChain {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {D N : ℕ}
     (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (letters : Fin N → CycleLetter ι h D) (X₀ : Vec 2) (δ : ℝ)
     (κ : Fin (N + 1) → ι → ℕ) (a b : ℝ) (v : ℝ → Vec 2 → Vec 2)

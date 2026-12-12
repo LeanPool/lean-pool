@@ -744,6 +744,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
   [∀ i, CompleteSpace (h i)]
 
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The divergence of the flux approximant** is the sum of the partial derivatives of its
 components. -/
 theorem fluxApproxDiv_eq_sum_fderiv (n : ℕ) {k : ℕ}

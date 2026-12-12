@@ -922,7 +922,6 @@ theorem sum_value_lintegral_le_massNormSq {ι : Type*} [Fintype ι] {E : ι → 
 summed over the two directions) is at most its mass norm `‖U‖²_{ρ,K;π}`. -/
 theorem sum_flux_lintegral_le_massNormSq {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {K : ι → ℕ} (ρ : ℝ) (π : ι → ℝ) (hπ : ∀ v, 0 < π v)
     (U : ∀ v, TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => h v))) :
     ∑ v, ENNReal.ofReal (π v)⁻¹ * ∫⁻ x in AVenhance.unitCube,
@@ -980,7 +979,6 @@ at a radius `ρ` are integrable in time (`‖R‖²` and `‖q‖`), the residua
 is at most `(ν⁻¹ ∫_I ‖R‖²_{ρ,K;π})^{1/2} + ∫_I ‖q‖_{ρ,K;π}`. -/
 theorem residualNorm_le_of_mass {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
     [∀ i, CompleteSpace (h i)] {K : ι → ℕ} (ν ρ : ℝ) (π : ι → ℝ) (hπ : ∀ v, 0 < π v)
     (I : Set ℝ) (R : ∀ v, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => h v)))
     (q : ∀ v, ℝ → TorusHk (K v) (h v))

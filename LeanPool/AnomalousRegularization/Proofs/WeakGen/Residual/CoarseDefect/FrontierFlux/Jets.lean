@@ -124,7 +124,7 @@ open AVRegularity.Construction.Residual.Presentation in
 integrability of the time integrand at the length `ρ`, the bound `Y` at `ρ` gives
 `radiusChangeFactor s k * Y` at `s ρ`. -/
 theorem fluxMassLe_scale {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
-    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {K : ι → ℕ} {ν ρ : ℝ} (s : ℝ)
     {π : ι → ℝ} {I : Set ℝ} {F : ∀ v, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => h v))} {Y : ℝ}
     (hν : 0 < ν) (hs : 0 ≤ s) (hπ : ∀ i, 0 < π i) (k : ℕ) (hK : ∀ i, K i ≤ k)

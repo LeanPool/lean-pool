@@ -1002,12 +1002,11 @@ theorem weakIncoming_reg_at_order {plan : WeakPassagePlan} {B : WeakCoefficientB
 /-- Truncation to order zero of a solution with zero forcing. -/
 theorem kernelWeakSolutionTorus_truncate_zero {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)]
     {Γ : ι → ι → Type*} [∀ i j, Fintype (Γ i j)]
     {G : ∀ i j, Γ i j → Type*} [∀ i j α, NormedAddCommGroup (G i j α)]
     [∀ i j α, InnerProductSpace ℝ (G i j α)]
-    [∀ i j α, MeasurableSpace (G i j α)]
     [∀ i j α, CompleteSpace (G i j α)]
     {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2} {k D : ℕ}
     {B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →

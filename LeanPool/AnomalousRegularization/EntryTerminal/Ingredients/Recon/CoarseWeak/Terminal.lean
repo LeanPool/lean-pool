@@ -49,7 +49,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 
 /-- Truncation of zero. -/
 theorem truncate_zero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [CompleteSpace E] {k k' : ℕ} (hk : k' ≤ k) :
+    [CompleteSpace E] {k k' : ℕ} (hk : k' ≤ k) :
     truncateTorusHk hk (0 : TorusHk k E) = 0 :=
   (truncateTorusHk hk).map_zero
 

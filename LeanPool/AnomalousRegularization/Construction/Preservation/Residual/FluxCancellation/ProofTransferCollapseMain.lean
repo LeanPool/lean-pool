@@ -527,7 +527,6 @@ open scoped Classical in
 /-- **Step A of the transfer collapse for a source and its lift family.** -/
 theorem tc_piece_of_source
     {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
-    [∀ r, MeasurableSpace (hr r)]
     {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (hin : StageSuccessor.Input P Mn G) (hsucc : IsActualSuccessor D P Mn G G')
