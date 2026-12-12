@@ -25,7 +25,15 @@ project:
     covariance formula. For Poisson random measures of finite intensity they give the Girsanov
     density under a change of intensity, mutual absolute continuity, Campbell's formula and
     the relative entropy KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ, with the tensorisation of
-    relative entropy over finite products.
+    relative entropy over finite products. On the entropy side they also give Bennett's
+    inequality for 1-Lipschitz functionals of Poisson laws, of their finite products and of
+    finitely many cell counts of a Poisson random measure, and its dual, Wu's transport
+    inequality r klFun(1 + |∫ g dν - ∫ g dπ| / r) ≤ KL(ν ‖ π); the transport inequality for
+    sub-Gaussian test functions; and the equality case of the data processing inequality, which
+    holds exactly for sufficient maps. Finally they give Hoeffding's variance formula for
+    U-statistics of finitely many i.i.d. variables with finite range, and the bound of the
+    Kolmogorov distance to a law of bounded density by a power 1/(k + 1) of the smooth
+    Wasserstein distance of order k.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -36,6 +44,7 @@ classification:
   - 60G55
   - 94A17
   - 60F05
+  - 60E15
 sources:
 - title: Malliavin and Dirichlet structures for independent random variables
   relationship: formalizes
@@ -95,6 +104,58 @@ sources:
   - Bradley Efron
   - Charles Stein
   note: The decomposition for general independent variables.
+- title: On Information and Sufficiency
+  id: https://doi.org/10.1214/aoms/1177729694
+  relationship: formalizes
+  authors:
+  - Solomon Kullback
+  - Richard A. Leibler
+  note: Equality in the data processing inequality holds exactly for sufficient maps.
+- title: I-Divergence Geometry of Probability Distributions and Minimization Problems
+  id: https://doi.org/10.1214/aop/1176996454
+  relationship: background
+  authors:
+  - Imre Csiszár
+  note: The Pythagorean identity for the I-projection, used in the proof of sufficiency.
+- title: Exponential Integrability and Transportation Cost Related to Logarithmic Sobolev
+    Inequalities
+  id: https://doi.org/10.1006/jfan.1998.3326
+  relationship: formalizes
+  authors:
+  - Sergey G. Bobkov
+  - Friedrich Götze
+  note: The transport inequality for one sub-Gaussian test function.
+- title: Bounding Kolmogorov distances through Wasserstein and related integral probability
+    metrics
+  id: https://doi.org/10.1016/j.jmaa.2022.126985
+  relationship: formalizes
+  authors:
+  - Robert E. Gaunt
+  - Siqi Li
+  note: Proposition 2.1 bounds the Kolmogorov distance by a power 1/(k + 1) of a smooth
+    Wasserstein distance, with explicit constants.
+- title: On Modified Logarithmic Sobolev Inequalities for Bernoulli and Poisson Measures
+  id: https://doi.org/10.1006/jfan.1997.3187
+  relationship: formalizes
+  authors:
+  - Sergey G. Bobkov
+  - Michel Ledoux
+  note: Bennett-type exponential bounds for Lipschitz functionals of Poisson laws.
+- title: A new modified logarithmic Sobolev inequality for Poisson point processes and several
+    applications
+  id: https://doi.org/10.1007/PL00008749
+  relationship: formalizes
+  authors:
+  - Liming Wu
+  note: Bennett's inequality and the transport inequality for Poisson laws and Poisson point
+    processes, here for finite products and finitely many cell counts.
+- title: On the method of bounded differences
+  id: https://doi.org/10.1017/CBO9781107359949.008
+  relationship: background
+  authors:
+  - Colin McDiarmid
+  note: The bounded differences inequality, taken from Tau Ceti and restated for finite product
+    weights.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -123,6 +184,14 @@ status:
   - declaration: MeasureTheory.Measure.poissonLaw_withDensity_eq
   - declaration: InformationTheory.klDiv_poissonLaw_withDensity
   - declaration: ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
+  - declaration: InformationTheory.klDiv_map_eq_iff
+  - declaration: InformationTheory.integral_sub_integral_le_sqrt_klDiv
+  - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_rpow
+  - declaration: ProbabilityTheory.DiscreteMalliavin.variance_uStatistic
+  - declaration: ProbabilityTheory.mgf_sub_integral_pi_poissonMeasure_le
+  - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
+  - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
+  - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
 automation:
   methods:
   - method: other

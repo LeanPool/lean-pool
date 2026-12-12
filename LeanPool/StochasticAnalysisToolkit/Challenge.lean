@@ -11,9 +11,14 @@ public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
+public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
+public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
+public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
+public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -164,4 +169,80 @@ public theorem problem_covariance_eq_sum_hoeffding :
       ∫ x, F x * G x ∂Measure.pi μ - (∫ x, F x ∂Measure.pi μ) * ∫ x, G x ∂Measure.pi μ =
         ∑ S ∈ univ.erase ∅, ∫ x, ProductMalliavin.hoeffding μ S F x *
           ProductMalliavin.hoeffding μ S G x ∂Measure.pi μ :=
+  sorry
+
+public theorem problem_klDiv_map_eq_iff :
+    ∀ {𝓧 𝓨 : Type*} {_m𝓧 : MeasurableSpace 𝓧} {_m𝓨 : MeasurableSpace 𝓨}
+      {μ ν : Measure 𝓧} [IsFiniteMeasure μ] [IsFiniteMeasure ν] {Y : 𝓧 → 𝓨}
+      (_hY : Measurable Y) (_hKL : InformationTheory.klDiv μ ν ≠ ∞),
+      InformationTheory.klDiv (μ.map Y) (ν.map Y) = InformationTheory.klDiv μ ν ↔
+        ∃ g : 𝓨 → ℝ≥0∞, Measurable g ∧ μ = ν.withDensity (g ∘ Y) :=
+  sorry
+
+public theorem problem_integral_sub_integral_le_sqrt_klDiv :
+    ∀ {α : Type*} {_mα : MeasurableSpace α} {μ ρ : Measure α} [IsProbabilityMeasure μ]
+      [IsProbabilityMeasure ρ] {f : α → ℝ} {c : ℝ≥0} (_hfμ : Integrable f μ)
+      (_hf : HasSubgaussianMGF (fun x ↦ f x - ∫ y, f y ∂ρ) c ρ)
+      (_hKL : InformationTheory.klDiv μ ρ ≠ ∞),
+      ∫ x, f x ∂μ - ∫ x, f x ∂ρ ≤ √(2 * c * (InformationTheory.klDiv μ ρ).toReal) :=
+  sorry
+
+public theorem problem_abs_measureReal_Iio_sub_le_rpow :
+    ∀ {k : ℕ} (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {C δ : ℝ}
+      (_hC : 0 ≤ C) (_hμ : μ ≤ ENNReal.ofReal C • volume)
+      (_hd : ∀ h ∈ smoothClass k, |∫ x, h x ∂ν - ∫ x, h x ∂μ| ≤ δ) (_hδ0 : 0 ≤ δ)
+      (_hδ1 : δ ≤ 1) (t : ℝ),
+      |ν.real (Set.Iio t) - μ.real (Set.Iio t)| ≤
+        (C + smoothTransitionBound k) * δ ^ (1 / ((k : ℝ) + 1)) :=
+  sorry
+
+public theorem problem_variance_uStatistic :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω₀ : Type*} [Fintype Ω₀] {q : Ω₀ → ℝ}
+      (_hq : IsProbWeights fun _ : ι => q) (h : Multiset Ω₀ → ℝ) {k : ℕ}
+      (_hk : k ≤ Fintype.card ι),
+      DiscreteMalliavin.variance (fun _ : ι => q)
+          (((Fintype.card ι).choose k : ℝ)⁻¹ • ∑ S ∈ powersetCard k univ, uKernel h S) =
+        ((Fintype.card ι).choose k : ℝ)⁻¹ * ∑ c ∈ Icc 1 k,
+          (k.choose c * (Fintype.card ι - k).choose (k - c) : ℝ) * uSigma ι q h k c :=
+  sorry
+
+public theorem problem_mgf_sub_integral_pi_poissonMeasure_le :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] (r : ι → ℝ≥0) {F : (ι → ℕ) → ℝ}
+      (_hF : ∀ x i, |F (Function.update x i (x i + 1)) - F x| ≤ 1) {t : ℝ} (_ht : 0 ≤ t),
+      mgf (fun x ↦ F x - ∫ y, F y ∂(Measure.pi fun i ↦ poissonMeasure (r i)))
+          (Measure.pi fun i ↦ poissonMeasure (r i)) t ≤
+        Real.exp ((∑ i, (r i : ℝ)) * (Real.exp t - t - 1)) :=
+  sorry
+
+public theorem problem_mul_klFun_le_toReal_klDiv_poissonMeasure :
+    ∀ {r : ℝ≥0} {ν : Measure ℕ} [IsProbabilityMeasure ν] {g : ℕ → ℝ} (_hr : 0 < r)
+      (_hg : ∀ k, |g (k + 1) - g k| ≤ 1)
+      (_hKL : InformationTheory.klDiv ν (poissonMeasure r) ≠ ∞),
+      r * InformationTheory.klFun
+          (1 + |∫ k, g k ∂ν - ∫ k, g k ∂(poissonMeasure r)| / r) ≤
+        (InformationTheory.klDiv ν (poissonMeasure r)).toReal :=
+  sorry
+
+public theorem problem_mul_klFun_le_toReal_klDiv_pi_poissonMeasure :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {r : ι → ℝ≥0} (_hr : 0 < ∑ i, (r i : ℝ))
+      {ν : Measure (ι → ℕ)} [IsProbabilityMeasure ν] {F : (ι → ℕ) → ℝ}
+      (_hF : ∀ x i, |F (Function.update x i (x i + 1)) - F x| ≤ 1)
+      (_hKL : InformationTheory.klDiv ν (Measure.pi fun i ↦ poissonMeasure (r i)) ≠ ∞),
+      (∑ i, (r i : ℝ)) * InformationTheory.klFun
+          (1 + |∫ y, F y ∂ν - ∫ y, F y ∂(Measure.pi fun i ↦ poissonMeasure (r i))| /
+            ∑ i, (r i : ℝ)) ≤
+        (InformationTheory.klDiv ν (Measure.pi fun i ↦ poissonMeasure (r i))).toReal :=
+  sorry
+
+public theorem problem_mul_klFun_le_toReal_klDiv_poissonLaw :
+    ∀ {ι X : Type*} [MeasurableSpace X] [DecidableEq ι] [Finite ι] (Λ : Measure X)
+      [IsFiniteMeasure Λ] (_hΛ : 0 < (Λ Set.univ).toReal) {A : ι → Set X}
+      (_hA : ∀ i, MeasurableSet (A i)) (_hd : Pairwise (Function.onFun Disjoint A))
+      {F : (ι → ℕ) → ℝ} (_hF : ∀ x i, |F (Function.update x i (x i + 1)) - F x| ≤ 1)
+      {ν : Measure (Measure X)} [IsProbabilityMeasure ν]
+      (_hKL : InformationTheory.klDiv ν Λ.poissonLaw ≠ ∞),
+      (Λ Set.univ).toReal * InformationTheory.klFun
+          (1 + |∫ ξ, F (cellCounts A ξ) ∂ν - ∫ ξ, F (cellCounts A ξ) ∂Λ.poissonLaw| /
+            (Λ Set.univ).toReal) ≤
+        (InformationTheory.klDiv ν Λ.poissonLaw).toReal :=
   sorry
