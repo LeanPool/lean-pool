@@ -46,6 +46,7 @@ namespace ExponentialGraph
 open MeasureTheory Set MvPolynomial
 open scoped ENNReal
 
+/-- The last independent box side length before the first rational monomial relation. -/
 noncomputable def boxClass {n : ℕ} (hn : 0 < n) (γ : AlgebraicTuple n) : ℕ :=
   (exists_first_box_relation hn γ).choose
 
@@ -57,13 +58,17 @@ lemma boxClass_spec {n : ℕ} (hn : 0 < n) (γ : AlgebraicTuple n) :
       Fintype.card (BoxExponents n (2 * k)) = 2 ^ (2 * n) * k ^ (2 * n) :=
   (exists_first_box_relation hn γ).choose_spec
 
+/-- The coefficient bound at scale `M` for the auxiliary polynomial in class `k`. -/
 noncomputable def coefficientRadius (n k : ℕ) (C M : ℝ) : ℝ :=
   Real.exp (C * k * M / Fintype.card (BoxExponents n (2 * k)))
 
+/-- The exponent coefficient that absorbs the polynomial and derivative estimates on a cube. -/
 def loss (n : ℕ) (C : ℝ) : ℝ := C + 5 * ((2 * n : ℕ) : ℝ) + 8
 
+/-- The exponent coefficient bounding the number of integer coefficient vectors. -/
 noncomputable def countLoss (n : ℕ) (C : ℝ) : ℝ := C + (2 : ℝ) ^ (2 * n) * Real.log 3
 
+/-- The exponent coefficient for the graph-distance threshold that yields summable events. -/
 noncomputable def distanceLoss (n : ℕ) (C : ℝ) : ℝ := 4 * loss n C + countLoss n C + 2
 
 lemma countLoss_nonneg (n : ℕ) {C : ℝ} (hC : 1 ≤ C) : 0 ≤ countLoss n C :=

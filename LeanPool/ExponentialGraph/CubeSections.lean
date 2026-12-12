@@ -42,13 +42,17 @@ namespace ExponentialGraph
 open MeasureTheory Set MvPolynomial
 open scoped ENNReal
 
+/-- The coordinatewise inclusion of real tuples into complex tuples. -/
 noncomputable def realEmbed {n : ℕ} (x : Fin n → ℝ) : Fin n → ℂ := fun j ↦ x j
 
+/-- Combine a real-part tuple and an imaginary-part tuple into a complex tuple. -/
 noncomputable def joinRI {n : ℕ} (x y : Fin n → ℝ) : Fin n → ℂ :=
   fun j ↦ (x j : ℂ) + (y j : ℂ) * Complex.I
 
+/-- The closed coordinate cube of radius `R` in real `n`-space. -/
 def realCube (n : ℕ) (R : ℝ) : Set (Fin n → ℝ) := Set.Icc (fun _ ↦ -R) (fun _ ↦ R)
 
+/-- Membership in the complex cube with real and imaginary coordinates in `[-R, R]`. -/
 def inCube {n : ℕ} (R : ℝ) (x : Fin n → ℂ) : Prop :=
   (∀ j, |(x j).re| ≤ R) ∧ (∀ j, |(x j).im| ≤ R)
 
@@ -75,6 +79,8 @@ lemma realEmbed_cube {n : ℕ} {R : ℝ} (hR : 0 ≤ R) (x : Fin n → ℝ) :
   have h : (0 : Fin n → ℝ) ∈ realCube n R := ⟨fun _ ↦ neg_nonpos.mpr hR, fun _ ↦ hR⟩
   simp [h]
 
+/-- Points in the cube where polynomial evaluation on the graph has norm at most `η`
+and its `i`-th tangent derivative has norm at least `lam`. -/
 noncomputable def polyEvent {n : ℕ} (P : MvPolynomial (Vars n) ℂ) (i : Fin n)
     (R η lam : ℝ) : Set (Fin n → ℂ) :=
   {x | inCube R x ∧ ‖P.eval (graph x)‖ ≤ η ∧ lam ≤ ‖(tangent i P).eval (graph x)‖}
