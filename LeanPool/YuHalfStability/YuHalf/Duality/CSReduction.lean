@@ -341,7 +341,8 @@ theorem cs_gm_pairing_at_s (iB : Fin 19) {d : ℝ}
           (Real.sqrt (csConstant b.muR b.lamR t2) * Real.sqrt x)
         = (Real.sqrt (csConstant b.muR b.lamR t1) * Real.sqrt (csConstant b.muR b.lamR t2)) *
           (Real.sqrt x * Real.sqrt x) := by ring
-      _ = (Real.sqrt (csConstant b.muR b.lamR t1) * Real.sqrt (csConstant b.muR b.lamR t2)) * x := by
+      _ = (Real.sqrt (csConstant b.muR b.lamR t1) *
+          Real.sqrt (csConstant b.muR b.lamR t2)) * x := by
           rw [hx_sq]
   have hstep1 : csA b t1 t2 s * uPlus + csB b t1 t2 s * uMinus + csBandConstant b t1 t2 * x ≤
       X1 * Y1 + X2 * Y2 + X3 * Y3 := by

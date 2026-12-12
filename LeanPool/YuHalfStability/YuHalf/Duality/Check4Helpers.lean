@@ -1716,7 +1716,8 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
       1 / 2 - b.alR * ((1 - t) / (2 * b.lamR)) - (s / (4 * cLReal)) * csConstant b.muR b.lamR t =
       csC1 b.alR b.muR b.lamR t s := fun t s => by unfold csC1; ring
   have hc2_eq : ∀ t s : ℝ,
-      1 / 2 - (1 - b.alR) * ((1 - t) / (2 * b.lamR)) + (s / (4 * cLReal)) * csConstant b.muR b.lamR t =
+      1 / 2 - (1 - b.alR) * ((1 - t) / (2 * b.lamR)) +
+        (s / (4 * cLReal)) * csConstant b.muR b.lamR t =
       csC2 b.alR b.muR b.lamR t s := fun t s => by unfold csC2; ring
   have hBM_c1Hi1 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u1)))) (B.mul
@@ -1892,10 +1893,10 @@ theorem C4StripHolds_sound {b : BandSpec} (hb : b.Valid)
       0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
       0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
       0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
-      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x ∧
-      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x := by
+      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x ∧
+      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x := by
   obtain ⟨hGates, hCov⟩ := hStrip
   obtain ⟨hPosBot, hLtBot⟩ := band_eq_true_iff.mp hGates
   let rawXBot := B.mul (SValPt cLo).lowerBall xSmallRatio
@@ -2009,10 +2010,10 @@ private theorem C4StripHolds_at {b : BandSpec} (hb : b.Valid)
       0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
       0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
       0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
-      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x ∧
-      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x := by
+      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x ∧
+      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x := by
   apply C4StripHolds_sound hb hat hbt hcLo hcHi
   · rwa [hcLo_m, hcHi_m]
   · rwa [hat_m, hbt_m]
@@ -2034,10 +2035,10 @@ theorem C4BandHolds_sound {b : BandSpec} (hb : b.Valid) (hBand : C4BandHolds b)
       0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
       0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
       0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
-      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x ∧
-      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x := by
+      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x ∧
+      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x := by
   have hB0 : ExactBall B.zero := ⟨rfl, rfl⟩
   have hB1 : ExactBall B.one := ⟨rfl, rfl⟩
   have hB2 : ExactBall B.two := ⟨rfl, rfl⟩

@@ -117,7 +117,8 @@ theorem bcap_piecewise {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1 / 2) :
     · exact min_eq_left (by linarith)
     · rw [min_eq_left (by linarith)]; linarith
 
-/-- **Proposition 4.22(2) (`check4_band_pos`)**: Certified strict positivity on `[1/512, 1/2] × [S_iso c /
+/-- **Proposition 4.22(2) (`check4_band_pos`)**:
+Certified strict positivity on `[1/512, 1/2] × [S_iso c /
 500, bcap (2c - 1)]`. -/
 theorem check4_band_pos (iB : Fin 19) {c x : ℝ}
     (hc0 : 1 / 512 ≤ c) (hc1 : c ≤ 1 / 2)
@@ -130,10 +131,10 @@ theorem check4_band_pos (iB : Fin 19) {c x : ℝ}
       0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
       0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
       0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
-      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x ∧
-      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant
-        b t1 t2 * x := by
+      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x ∧
+      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
+        csBandConstant b t1 t2 * x := by
   have hbValid : (allBands.get (iB.cast allBands_length.symm)).Valid := band_valid iB
   have hBand : C4BandHolds (allBands.get (iB.cast allBands_length.symm)) := check4_band_idx iB
   rw [bcap_piecewise (by linarith only [hc0]) hc1] at hxHi

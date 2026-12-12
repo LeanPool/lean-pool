@@ -14,7 +14,9 @@ public import LeanPool.YuHalfStability.YuHalf.Profile.IsoProfile
 public import LeanPool.YuHalfStability.QStab.Stage2.Conditions
 
 /-!
-# `YuHalf.Induction.Check3`: Base Case `(activeSet f).card ≤ 3` From `check3All_true` (Proposition 4.22(3))
+# `YuHalf.Induction.Check3`: Base case for at most three active coordinates
+
+The lower bound in Proposition 4.22(3) follows from `check3All_true`.
 
 Connects `YuHalf.Cert.Check3Eval.check3All_true` to `ℝ` and arbitrary finite hypercubes `ι → Bool`:
 1. Reduces any monotone Boolean `f : (ι → Bool) → ℝ` with `(QStab.Sec9.activeSet f).card ≤ 3` to a
@@ -877,7 +879,8 @@ private lemma pullback_const_or_dict {ι α : Type*} (emb_ι : α ↪ ι) (emb3 
     refine Or.inr ⟨emb_ι a, Or.inr fun x => ?_⟩
     rw [hf_via_f3 x, hk, hproj_lift3]
 
-/-- **Proposition 4.22(3) (`base_case_le_three`):** For every finite hypercube `ι → Bool`, `d ∈ (0, 1/20]`,
+/-- **Proposition 4.22(3) (`base_case_le_three`):**
+For every finite hypercube `ι → Bool`, `d ∈ (0, 1/20]`,
 and
 monotone Boolean `f : (ι → Bool) → ℝ` depending on at most 3 active coordinates:
 * `S_iso ((1 + E f) / 2) ≤ √(y_gm d f * z_gm d f)`;
