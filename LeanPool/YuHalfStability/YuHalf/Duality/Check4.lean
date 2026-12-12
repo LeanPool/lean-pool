@@ -17,15 +17,15 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.Check4All
 
 Connects `YuHalf.Cert.Check4Eval` and `YuHalf.Cert.check4_band_idx` to `ℝ`:
 1. Soundness of `evalC4Tree` and `C4Cover` (`0` `sorry`, via `B.midPt_split`),
-   `csCoeffs`, `quadMinSym`, `evalHLinePairPos`, and `C4BandHolds`.
-2. **Theorem 6.2 (`check4_band_pos`)**: for every `iB : Fin 19`, `c ∈ [1/512, 1/2]`, and
+   `checkC4Leaf`, `quadMinSym`, `evalHLinePairPos`, and `C4BandHolds`.
+2. **Proposition 4.22(2) (`check4_band_pos`)**: for every `iB : Fin 19`, `c ∈ [1/512, 1/2]`, and
    `x ∈ [S_iso c / 500, QStab.Sec9.bcap (2c - 1)]`, there exist `t₁, t₂ ∈ [0, 1)` satisfying the
    endpoint
    positivity gates such that `A(s) S_iso(c + x/2) + B(s) S_iso(c - x/2) + C₀ x > S_iso(c)` at both
    `s ∈ {s_lo, s_hi}`.
 3. **Unified Inductive Step (`inductive_step_pos`)**: combining Check 1 (`check1_half_collar_band`
 and
-   `check1_small_x_band`), Check 4 (`check4_band_pos`), and Lemma 6.1 (`cs_gm_pairing_at_s` and
+   `check1_small_x_band`), Check 4 (`check4_band_pos`), and Lemma 4.21 (`cs_gm_pairing_at_s` and
    `cs_gm_pairing_bound`), proves strict inequality `S_iso ((1 + E f) / 2) < √(y_gm d f * z_gm d f)`
    for every monotone Boolean `f` with `(1 + E f)/2 ∈ (0, 1/2]` and splitting coordinate `0 < fc f
    {coord} ≤ bcap (E f)`!
@@ -95,7 +95,7 @@ theorem C4Cover_sound {leafFn : B → B → B → B → Nat → Nat → Bool}
     · exact ihL c th ⟨hc, hm⟩
     · exact ihR c th ⟨hc, hm⟩
 
-/-! ## Theorem 6.2: Compact 2D Cauchy–Schwarz Inequality Across All 19 Bands -/
+/-! ## Proposition 4.22(2): Compact 2D Cauchy–Schwarz Inequality Across All 19 Bands -/
 
 theorem bcap_piecewise {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1 / 2) :
   QStab.Sec9.bcap (2 * c - 1) =
@@ -117,7 +117,7 @@ theorem bcap_piecewise {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1 / 2) :
     · exact min_eq_left (by linarith)
     · rw [min_eq_left (by linarith)]; linarith
 
-/-- **Theorem 6.2 (`check4_band_pos`)**: Certified strict positivity on `[1/512, 1/2] × [S_iso c /
+/-- **Proposition 4.22(2) (`check4_band_pos`)**: Certified strict positivity on `[1/512, 1/2] × [S_iso c /
 500, bcap (2c - 1)]`. -/
 theorem check4_band_pos (iB : Fin 19) {c x : ℝ}
     (hc0 : 1 / 512 ≤ c) (hc1 : c ≤ 1 / 2)

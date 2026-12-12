@@ -16,7 +16,7 @@ public import LeanPool.YuHalfStability.QStab.Stage2.Induction
 /-!
 # Section aggregation and two-line Cauchy–Schwarz duality
 
-Lemma 6.1 bounds the geometric means by combining section estimates from
+Lemma 4.21 bounds the geometric means by combining section estimates from
 `theorem51_band` with the two-line Cauchy–Schwarz coefficients. Concavity
 reduces the resulting comparison in the noise band to its two endpoints.
 -/
@@ -34,7 +34,7 @@ universe u
 
 variable {ι : Type u} [Fintype ι] [DecidableEq ι]
 
-/-! ## Lemma 6.1: Section Aggregation, Two-Line CS Pairing, and `s`-Endpoint Reduction -/
+/-! ## Lemma 4.21: Section Aggregation, Two-Line CS Pairing, and `s`-Endpoint Reduction -/
 
 private theorem twoPt_linear_lower (iB : Fin 19) {d p0 p1 t : ℝ}
     (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
@@ -251,7 +251,7 @@ private theorem fc_singleton_nonneg {f : (ι → Bool) → ℝ} (hm : Monotone f
     QStab.E_mono (QStab.Sec9.secMinus_le_secPlus coord hm)
   linarith
 
-/-- Direct fixed-`s` two-line Cauchy–Schwarz pairing (`s = s_real d`, eq. (22) of Lemma 6.1(3)). -/
+/-- Direct fixed-`s` two-line Cauchy–Schwarz pairing (`s = s_real d`, Lemma 4.21). -/
 theorem cs_gm_pairing_at_s (iB : Fin 19) {d : ℝ}
     (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
     (hdLo : (allBands.get (iB.cast allBands_length.symm)).dLoR ≤ d)
@@ -381,7 +381,7 @@ private theorem sqrt_prod_concave_comb {a0 a1 b0 b1 θ : ℝ}
   have hnn : 0 ≤ (1 - θ) * θ * (Real.sqrt (a0 * b1) - Real.sqrt (a1 * b0)) ^ 2 := by positivity
   linarith
 
-/-- **Lemma 6.1 (Expectation Aggregation + Two-Line Cauchy–Schwarz + `s`-Concavity Endpoint
+/-- **Lemma 4.21 (Expectation Aggregation + Two-Line Cauchy–Schwarz + `s`-Concavity Endpoint
 Reduction).**
 For any monotone Boolean `f : (ι → Bool) → ℝ`, coordinate `i : ι` with `x = fc f {i} ≥ 0`, band `iB
 : Fin 19`

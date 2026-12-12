@@ -24,7 +24,7 @@ stated without
 * Moments of Rademacher sums `Z = Σ_i b_i x_i`: exact `E Z^{2m}` for `m ≤ 5` in power sums
   `σ_p = Σ_i b_i^p` ((M) Lemma 7.5 proof), and `E Z^{2m} ≤ (2m-1)!! (Σ b_i²)^m` ((M) Lemma 7.4).
 
-Proofs (worker W3; helpers in `QStab/Fourier/HCAux.lean`, namespace `QStab.HC`):
+The proofs use the lemmas in `QStab/Fourier/HCAux.lean`, namespace `QStab.HC`:
 * Bonami: induction over the coordinates (`HC.cube_induction`); writing `h = a + x_new b`, one has
   `T_σ h = T_σ a + σ x_new T_σ b`, the two-point inequality bounds the average over `x_new` of
   `(T_σ h)^{2k}` by `((T_σ a)² + (T_σ b)²)^k`, and Minkowski in `L^k` (`k = 2, 3`, polynomial forms

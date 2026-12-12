@@ -36,7 +36,7 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 open YuHalf.Kernel
 
-/-- Pointwise target inequality of Theorem 5.1 at `(p0, p1, d)` for band parameters `(al, mu, lam)`.
+/-- Pointwise target inequality of Theorem 4.20 at `(p0, p1, d)` for band parameters `(al, mu, lam)`.
 -/
 def TwoPtIneq (al mu lam p0 p1 d : ℝ) : Prop :=
   0 ≤ DTwoPt p0 p1 d ∧

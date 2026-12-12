@@ -17,8 +17,9 @@ public import LeanPool.YuHalfStability.QStab.Stage1.Hull
 # Assembly for low correlation
 
 Theorem 4.6 and Appendix C of [arXiv:2612.11578v1](https://arxiv.org/abs/2612.11578v1) give the
-Boolean inequality and its equality case for `|ρ| ≤ 1/4`. The proof combines compression with
-the estimates away from and near a dictator. The generic reduction `spec_of_boolean` uses the
+Boolean inequality and its equality case for `0 < |ρ| ≤ 1/4`. Proposition 4.2(2) gives equality
+at `ρ = 0`. The proof at nonzero correlation combines compression with the estimates away from
+and near a dictator. The generic reduction `spec_of_boolean` uses the
 balanced Boolean hull and treats `N = 0` separately to obtain `Spec.DictatorInequality R` and
 `Spec.EqualityOnlyDictators R` for `R ≤ 1`.
 -/

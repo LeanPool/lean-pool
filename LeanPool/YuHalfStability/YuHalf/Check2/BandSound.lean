@@ -199,7 +199,7 @@ theorem reg4b_sound {b : BandSpec} (hb : b.Valid)
     · exact reg4b_rect_sound hb h4a_done ⟨hExD0, hExPQ⟩ ⟨hExD0, hExPQ⟩
         hMemD0 hMemPQ hMemD0 hMemPQ h4b2 hd hp01 ⟨by linarith, hp0_hi⟩ ⟨hp1_lo, by linarith⟩
 
-/-! ## Theorem 5.1 Across All 19 Certified Bands -/
+/-! ## Theorem 4.20 Across All 19 Certified Bands -/
 
 private theorem ite_true_else_false {c : Prop} [Decidable c] {t : Bool}
     (h : (if c then t else false) = true) : c ∧ t = true := by

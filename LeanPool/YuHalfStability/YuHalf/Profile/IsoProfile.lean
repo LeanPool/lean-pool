@@ -29,7 +29,7 @@ soundness of all pure-core evaluators in `YuHalf.Cert.ProfileEval`:
 * `Y_iso c := Real.exp (-(e_iso c)²)` and `Y_iso_deriv c := 2 √π (e_iso c)` on `[1/256, 1/2]`.
 * Glued symmetric `C^{1,1}` profile `S_iso`, its continuous first derivative `S_iso_deriv`,
   and its piecewise-continuous second derivative `S_iso_deriv2` on `(0, 1) \ {a₁, a₂, 1-a₂, 1-a₁}`.
-* `C^{1,1}` quadratic Taylor lower bound `c11_taylor_lower` across knots (Lemma 4.1(4)).
+* `C^{1,1}` quadratic Taylor lower bound `c11_taylor_lower` across knots (Lemma 4.19 and Appendix F.2).
 -/
 
 @[expose] public section
@@ -262,7 +262,7 @@ noncomputable def SIsoDeriv2Left (c : ℝ) : ℝ :=
 noncomputable def SIsoDeriv2 (c : ℝ) : ℝ :=
   if c ≤ 1 / 2 then SIsoDeriv2Left c else SIsoDeriv2Left (1 - c)
 
-/-! ## Analytical Properties of `S_iso` (Lemma 4.1) & Evaluator Soundness -/
+/-! ## Analytical Properties of `S_iso` (Lemma 4.19) and evaluator soundness -/
 
 theorem S_iso_symm (c : ℝ) : SIso (1 - c) = SIso c := by
   unfold SIso
@@ -1658,7 +1658,7 @@ theorem SD2Encl_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
     · exact absurd hw_eq2 hw_ne2
     · exact sd2Acc3_sound_piece3 hwLo_ok hwHi_ok hwLo_R hwHi_R hwLo_w hw_wHi hwHi_half hw_gt2
 
-/-- Lemma 4.1(4): `C^{1,1}` quadratic Taylor lower bound across finite knot sets. -/
+/-- `C^{1,1}` quadratic Taylor lower bound across finite knot sets. -/
 theorem c11_taylor_lower {H H' H'' : ℝ → ℝ} {K : Finset ℝ} {cA cB L2 : ℝ}
     (hc : cA ≤ cB)
     (hC1 : ∀ x ∈ Set.Icc cA cB, HasDerivWithinAt H (H' x) (Set.Icc cA cB) x)

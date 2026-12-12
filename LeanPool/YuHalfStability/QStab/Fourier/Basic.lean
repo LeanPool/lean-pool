@@ -14,7 +14,7 @@ public import Mathlib.Algebra.BigOperators.Field
 /-!
 # Fourier analysis on the cube and the noise operator (blueprint F1, F2)
 
-Contracts (owned by the worker assigned to this file; statements frozen by the lead):
+The results below cover
 the bridge to the Spec, basic properties of `T`, the Walsh expansion, Parseval, the action of `T` on
 characters,
 injectivity of `T_ρ` for `ρ ≠ 0`, reflections, and dictators.

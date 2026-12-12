@@ -34,12 +34,6 @@ def TwoPtIneqAux (al mu lam p0 p1 d : ℝ) : Prop :=
   mu * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 ≤
     DTwoPt p0 p1 d * (SpairTwoPt al p0 p1 + lam * DTwoPt p0 p1 d)
 
-/-- Membership of three real coordinates in the dyadic box supplied by a certificate. -/
-def Box3Aux (x0 y0 x1 y1 x2 y2 : B) (u0 u1 u2 : ℝ) : Prop :=
-  (x0.lbOf ≤ u0 ∧ u0 ≤ y0.ubOf) ∧
-  (x1.lbOf ≤ u1 ∧ u1 ≤ y1.ubOf) ∧
-  (x2.lbOf ≤ u2 ∧ u2 ≤ y2.ubOf)
-
 /-! ## Basic `B.rad`, `lbOf`, `ubOf`, and `.ok` Propagation -/
 
 theorem B.rad_nonneg (a : B) : 0 ≤ a.rad := by

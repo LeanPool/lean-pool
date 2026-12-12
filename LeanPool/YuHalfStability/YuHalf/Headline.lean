@@ -29,6 +29,14 @@ the frozen standalone specification `YuHalf/Spec.lean`:
   - `yuHalfFullBooleanEq    : YuHalfFullBooleanEq`
   - `yuHalfFullBounded      : YuHalfFullBounded`
   - `yuHalfFullBoundedEq    : YuHalfFullBoundedEq`
+
+The data modules retain the release’s interval and subdivision witnesses. Lean Pool updated
+module paths and identifiers and split some certificate tables and assembly proofs. The pinned
+[YuHalf generators](https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d792fccc54fb9d4cd7a61ac6756678141d/generators/README.md)
+produce the upstream Check 2, Check 4, and lookup data. QStab’s development generators for the pair,
+base, closure, and continuation data were omitted from the release, as explained in its
+[source notes](https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d792fccc54fb9d4cd7a61ac6756678141d/SOURCE_COMMENT_NOTES.md).
+The certificates are checked by the Lean kernel from the included witnesses.
 -/
 
 @[expose] public section

@@ -262,7 +262,6 @@ public import LeanPool.YuHalfStability.QStab.Stage2.PairReduction
 public import LeanPool.YuHalfStability.QStab.Stage2.RealArithmetic
 public import LeanPool.YuHalfStability.QStab.Stage2.Splitting
 public import LeanPool.YuHalfStability.QStab.Stage2.Theorem91
-public import LeanPool.YuHalfStability.QStab.Stage3.PairExpr
 public import LeanPool.YuHalfStability.Submission
 public import LeanPool.YuHalfStability.YuHalf.Bridge.Endpoint
 public import LeanPool.YuHalfStability.YuHalf.Cert.Ball96

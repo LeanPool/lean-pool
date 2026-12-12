@@ -22,7 +22,7 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 open YuHalf.Kernel
 
-/-- **Theorem 5.1 (Pointwise Two-Point Inequality Across All 19 Bands).** -/
+/-- **Theorem 4.20 (Pointwise Two-Point Inequality Across All 19 Bands).** -/
 theorem theorem51_band (i : Fin 19) {p0 p1 d : ℝ}
     (hd0 : 0 < d)
     (hdLo : (allBands.get (i.cast allBands_length.symm)).dLoR ≤ d)

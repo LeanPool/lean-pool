@@ -17,9 +17,8 @@ Core Lean only. A jet `⟨v, d0, d1, d2⟩ : J` encloses, on a box `X` with half
 partial derivatives with respect to the normalised coordinates: `v ∋ g(p)` and `dₖ ∋ hₖ · ∂ₖ g(p)` for every
 point `p` of the box (`QStab.Cert.Pair.JEnc` in `JetSound.lean`), provided `J.ok`.
 
-Validity (approved design, lead 2026-10-10): the derivative balls produced by jet operations are always flagged
-`true`, and the flag of the value ball `v` carries the validity of the inputs' value flags and of the inverse /
-square-root conditions. `JEnc` carries the invariant "derivative flags are `true`" as a non-gated conjunct, so
+Jet operations flag the derivative balls `true`. The flag of the value ball `v` records the validity
+of the input value flags and the inverse or square-root conditions. `JEnc` carries the invariant "derivative flags are `true`" as a non-gated conjunct, so
 `J.ok` of a result (which then equals its `v.ok`) implies `J.ok` of all inputs, which is what the chain rule needs.
 
 Rules: `(fg)' = f'g + fg'` (fused `B.dot2`), `(1/f)' = f' · (-(1/f)²)`, `(√f)' = f' · 1/(√f + √f)`.

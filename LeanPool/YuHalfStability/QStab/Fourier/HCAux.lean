@@ -14,7 +14,7 @@ public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 /-!
 # Auxiliary lemmas for `QStab.Fourier.Hypercontractive` (blueprint F4, F5)
 
-Owner: worker W3. Everything lives in the namespace `QStab.HC`.
+The lemmas are in the namespace `QStab.HC`.
 
 * Splitting off one coordinate: `ocons`, `E_option`, `T_option` (the cube `Option α → Bool` is
   `Bool × (α → Bool)`); transport along `α ≃ β`: `E_comp_equiv`, `T_comp_equiv`; the empty cube;

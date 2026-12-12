@@ -146,7 +146,7 @@ noncomputable def fShReal (p : ℝ) : ℝ :=
 noncomputable def GDeriv1 (p : ℝ) : ℝ :=
   if p = 0 then 4 * cLReal else deriv GKern p
 
-/-! ## Two-Point Functionals (Theorem 5.1) -/
+/-! ## Two-Point Functionals (Theorem 4.20) -/
 
 /-- Difference term in the real two-point inequality. -/
 noncomputable def DTwoPt (p0 p1 d : ℝ) : ℝ :=
@@ -160,7 +160,7 @@ noncomputable def SpairTwoPt (al p0 p1 : ℝ) : ℝ :=
 noncomputable def shTwoPt (p0 p1 : ℝ) : ℝ :=
   fShReal p1 - fShReal p0
 
-/-! ## Fundamental Algebraic & Analytic Identities (Lemma 3.1 & Corner Identities) -/
+/-! ## Fundamental Algebraic & Analytic Identities (Proposition 4.18 and corner identities) -/
 
 theorem b_kern_nonneg {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : 0 ≤ bKern p := by
   unfold bKern
@@ -203,7 +203,7 @@ theorem den_G_ge_one {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
   have hl := lam_poly_pos (bKern p)
   nlinarith
 
-/-- Dual kernel sum identity (Lemma 3.1(2)): `G(p) + G(1 - p) = 2 b(p)`. -/
+/-- Dual kernel sum identity (Proposition 4.18(1)): `G(p) + G(1 - p) = 2 b(p)`. -/
 theorem G_kern_add_symm (p : ℝ) : GKern p + GKern (1 - p) = 2 * bKern p := by
   unfold GKern
   simp only [b_kern_symm]

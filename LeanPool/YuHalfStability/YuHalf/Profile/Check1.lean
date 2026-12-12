@@ -38,7 +38,7 @@ open YuHalf.Cert.Check1Eval
 open YuHalf.Kernel
 open YuHalf.Profile.IsoHelpers
 
-/-! ## Symmetric Cauchy–Schwarz Coefficients (Section 4.1 & Lemma 6.1) -/
+/-! ## Symmetric Cauchy–Schwarz Coefficients (Lemma 4.21 of the published paper) -/
 
 /-- Symmetric Cauchy–Schwarz lower-bound operator `Φ_sym(c, x, s; t)`. -/
 noncomputable def PhiSymReal (b : BandSpec) (t s c x : ℝ) : ℝ :=
@@ -46,7 +46,7 @@ noncomputable def PhiSymReal (b : BandSpec) (t s c x : ℝ) : ℝ :=
     (SIso (c + x / 2) + SIso (c - x / 2)) +
   csConstant b.muR b.lamR t * x
 
-/-! ## Proposition 4.2: Curvature Ceiling & Small-`x` / Half-Collar Strict Positivity -/
+/-! ## Curvature ceiling and Check 1 strict positivity (Proposition 4.22(1)) -/
 
 theorem rho_iso_gt_one : 1 < rhoIsoReal :=
   rho_iso_gt_one_aux
@@ -871,7 +871,7 @@ private theorem small_x_curv_deficit {c x : ℝ}
     dsimp only [L2]; ring
   linarith
 
-/-- Proposition 4.2(1): Small-`x` regime (`c ∈ [1/512, 1/2]`, `0 < x ≤ S_iso c / 500`) across all 19
+/-- Proposition 4.22(1), small-`x` regime (`c ∈ [1/512, 1/2]`, `0 < x ≤ S_iso c / 500`) across all 19
 bands. -/
 theorem check1_small_x_band (i : Fin 19) {s c x : ℝ} :
     let b := allBands.get (i.cast allBands_length.symm)
@@ -930,7 +930,7 @@ theorem check1_small_x_band (i : Fin 19) {s c x : ℝ} :
     mul_pos (by linarith only [hmargin]) (div_pos (sq_pos_of_pos hx0) hSc_pos)
   linarith only [hphi_ge, hquad_eq, hdef_le, hpos_gain]
 
-/-- Proposition 4.2(2): Linear half-collar (`c ∈ (0, 1/512]`, `0 < x ≤ 2c`) across all 19 bands. -/
+/-- Proposition 4.22(1), linear half-collar (`c ∈ (0, 1/512]`, `0 < x ≤ 2c`) across all 19 bands. -/
 theorem check1_half_collar_band (i : Fin 19) {s c x : ℝ} :
     let b := allBands.get (i.cast allBands_length.symm)
     0 ≤ s → s ≤ sReal b.dHiR →

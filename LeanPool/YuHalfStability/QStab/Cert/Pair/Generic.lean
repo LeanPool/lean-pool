@@ -8,14 +8,13 @@ Authors: Google Research
 
 module
 
-public import LeanPool.YuHalfStability.QStab.Stage3.PairExpr
+public import LeanPool.YuHalfStability.QStab.Stage2.PairExpr
 
 /-!
 # C-B1: relational parametricity of the generic pair formulas
 
-The tuple formulas of `QStab/Stage2/PairExpr.lean` (`QStab.Sec9.NMR`, `pair1`, `pair2`, `pair3`) and of
-`QStab/Stage3/PairExpr.lean` (`QStab.Stage3.NMR`, `pair1`, `pair2`, `pair3`, with splitting constants `L U V`)
-are written once over an arbitrary `QStab.Sec9.Arith`. If a relation `R : α → β → Prop` between two arithmetics is
+The tuple formulas of `QStab/Stage2/PairExpr.lean` (`QStab.Sec9.NMR`, `pair1`, `pair2`, `pair3`)
+are written over an arbitrary `QStab.Sec9.Arith`. If a relation `R : α → β → Prop` between two arithmetics is
 preserved by every operation (`ArithRel A B R`), then it is preserved by all these formulas: one lemma per generic
 definition, each a direct term mirroring the definition. Used with
 * `R x b := Bmem b x` (`realArith` vs `ballArith`, `BallSound.lean`): centre enclosures;
@@ -256,117 +255,5 @@ theorem pair3_rel {α β : Type} {A : Arith α} {B : Arith β} {R : α → β �
     (h.mul (h.mul hmu htheta) htheta)⟩
 
 end Stage2
-
-/-! ## Stage 3 (`QStab.Stage3`, splitting constants `L U V`) -/
-
-section Stage3
-
-theorem stage3_NMR_rel {α β : Type} {A : Arith α} {B : Arith β} {R : α → β → Prop} (h : ArithRel A B R)
-    {L U V y : α} {L' U' V' y' : β} (hL : R L L') (hU : R U U') (hV : R V V') (hy : R y y') (w : Which) :
-    R (QStab.Stage3.NMR A L U V y w) (QStab.Stage3.NMR B L' U' V' y' w) := by
-  have hone := h.ofInt 1
-  have htwo := h.ofInt 2
-  have hc := h.sqrt (h.sub hone (h.mul hy hy))
-  have hh := h.mul (h.mul htwo hy) hc
-  have hla := h.add (h.add hL (h.mul hU hh)) (h.mul (h.mul hV hh) hh)
-  have heta := h.inv (h.add hone (h.mul hh hla))
-  have ha := h.sub hone (h.div hy (h.add hone hc))
-  cases w
-  · exact h.mul (h.mul (h.mul htwo ha) (h.add hy (h.mul hc hla))) heta
-  · exact h.mul heta
-      (h.add
-        (h.add
-          (h.sub
-            (h.add (h.ofInt (-2)) (h.div (h.mul (h.mul htwo hL) hy) (h.add hone hc)))
-            (h.mul (h.mul (h.mul (h.ofInt 4) hc) hc) (h.add hU (h.mul (h.mul (h.mul htwo hV) hy) hc))))
-          (h.div (h.mul htwo (h.add hy (h.mul hc hla))) (h.add hone hc)))
-        (h.mul (h.mul (h.mul (h.ofInt 4) hL) hc) hla))
-  · exact h.mul (h.mul (h.mul (h.mul htwo hc) ha) (h.add hc (h.mul hy hla))) heta
-
-theorem stage3_pair1_rel {α β : Type} {A : Arith α} {B : Arith β} {R : α → β → Prop} (h : ArithRel A B R)
-    {L U V al la mu u v d : α} {L' U' V' al' la' mu' u' v' d' : β}
-    (hL : R L L') (hU : R U U') (hV : R V V')
-    (hal : R al al') (hla : R la la') (hmu : R mu mu') (hu : R u u') (hv : R v v') (hd : R d d') :
-    R (QStab.Stage3.pair1 A L U V al la mu u v d).1 (QStab.Stage3.pair1 B L' U' V' al' la' mu' u' v' d').1 ∧
-      R (QStab.Stage3.pair1 A L U V al la mu u v d).2
-        (QStab.Stage3.pair1 B L' U' V' al' la' mu' u' v' d').2 := by
-  have hT := tupArith_rel h
-  have hone := h.ofInt 1
-  have hg0 := h.mul (h.ofInt 2) hL
-  have hLT := tup_const h hL
-  have hUT := tup_const h hU
-  have hVT := tup_const h hV
-  have hs2 := s2of_rel h hd
-  have homega := h.sub hone (h.mul hu hu)
-  have hphi := fun {w : α} {w' : β} (hw : R w w') =>
-    hT.mul (hT.mul (idTup_rel h hu hw) (sqrtTup_rel h hu hw))
-      (stage3_NMR_rel hT hLT hUT hVT (hT.mul (sqrtTup_rel h hu hw) (tup_const h hv)) .M)
-  have hva := hphi (wstar_rel h hu hd)
-  have hvb := hphi (tstar_rel h hu hd)
-  have hZ := h.div (h.add hva.t012 hvb.t012) (h.ofInt 8)
-  have hF := hva.t02
-  have hsig := h.add (h.mul hal (h.sub hg0 (h.mul hv (stage3_NMR_rel h hL hU hV hv .M))))
-    (h.mul (h.mul (h.mul (h.sub hone hal) hu) hu)
-      (h.sub hg0 (h.mul (h.mul hv hu) (stage3_NMR_rel h hL hU hV (h.mul hv hu) .M))))
-  exact ⟨hZ, h.sub
-    (h.add (h.mul hZ hsig) (h.mul (h.mul (h.mul (h.mul (h.mul (h.mul hla hs2) hv) homega) homega) hZ) hZ))
-    (h.div (h.mul (h.mul (h.mul hmu hv) hF) hF) (h.mul hg0 hg0))⟩
-
-theorem stage3_pair2_rel {α β : Type} {A : Arith α} {B : Arith β} {R : α → β → Prop} (h : ArithRel A B R)
-    {L U V al la mu u v d : α} {L' U' V' al' la' mu' u' v' d' : β}
-    (hL : R L L') (hU : R U U') (hV : R V V')
-    (hal : R al al') (hla : R la la') (hmu : R mu mu') (hu : R u u') (hv : R v v') (hd : R d d') :
-    R (QStab.Stage3.pair2 A L U V al la mu u v d).1 (QStab.Stage3.pair2 B L' U' V' al' la' mu' u' v' d').1 ∧
-      R (QStab.Stage3.pair2 A L U V al la mu u v d).2
-        (QStab.Stage3.pair2 B L' U' V' al' la' mu' u' v' d').2 := by
-  have hT := tupArith_rel h
-  have hone := h.ofInt 1
-  have hg0 := h.mul (h.ofInt 2) hL
-  have hLT := tup_const h hL
-  have hUT := tup_const h hU
-  have hVT := tup_const h hV
-  have hs2 := s2of_rel h hd
-  have homega := h.sub hone (h.mul hu hu)
-  have hchi := fun {w : α} {w' : β} (hw : R w w') =>
-    hT.mul (sqrtTup_rel h hu hw)
-      (stage3_NMR_rel hT hLT hUT hVT (hT.mul (sqrtTup_rel h hu hw) (tup_const h hv)) .R)
-  have hva := hchi (wstar_rel h hu hd)
-  have hvb := hchi (tstar_rel h hu hd)
-  have hZ := h.div (h.neg (h.add hva.t012 hvb.t012)) (h.ofInt 8)
-  have hF := hva.t02
-  have hsig := h.add (h.mul (h.mul hal hu) (stage3_NMR_rel h hL hU hV (h.mul hv hu) .R))
-    (h.mul (h.sub hone hal) (stage3_NMR_rel h hL hU hV hv .R))
-  exact ⟨hZ, h.sub (h.mul hZ (h.add hsig (h.mul (h.mul (h.mul (h.mul hla hs2) homega) homega) hZ)))
-    (h.mul hmu (h.sq (h.add hv (h.div hF hg0))))⟩
-
-theorem stage3_pair3_rel {α β : Type} {A : Arith α} {B : Arith β} {R : α → β → Prop} (h : ArithRel A B R)
-    {L U V al la mu l u d : α} {L' U' V' al' la' mu' l' u' d' : β}
-    (hL : R L L') (hU : R U U') (hV : R V V')
-    (hal : R al al') (hla : R la la') (hmu : R mu mu') (hl : R l l') (hu : R u u') (hd : R d d') :
-    R (QStab.Stage3.pair3 A L U V al la mu l u d).1 (QStab.Stage3.pair3 B L' U' V' al' la' mu' l' u' d').1 ∧
-      R (QStab.Stage3.pair3 A L U V al la mu l u d).2
-        (QStab.Stage3.pair3 B L' U' V' al' la' mu' l' u' d').2 := by
-  have hT := tupArith_rel h
-  have hone := h.ofInt 1
-  have hg0 := h.mul (h.ofInt 2) hL
-  have hLT := tup_const h hL
-  have hUT := tup_const h hU
-  have hVT := tup_const h hV
-  have hs2 := s2of_rel h hd
-  have hz := h.sub (h.sub hone (h.mul hl hl)) (h.mul hu hu)
-  have hlp := h.sqrt (h.add (h.mul hl hl) (h.mul hd hz))
-  have hup := h.sqrt (h.add (h.mul hu hu) (h.mul hd hz))
-  have hnt := stage3_NMR_rel hT hLT hUT hVT (idTup2_rel h hl hlp) .N
-  have hrt := stage3_NMR_rel hT hLT hUT hVT (idTup2_rel h hu hup) .R
-  have hP := h.add hnt.t1 (h.div (h.mul (h.mul hl hl) hnt.t01) (h.add hl hlp))
-  have hQQ := h.add hrt.t1 (h.mul hu hrt.t01)
-  have hY := h.add hP (h.div hQQ (h.add hu hup))
-  have hK := h.div hY (h.mul (h.mul (h.ofInt 8) (h.sub hone hd)) hz)
-  have htheta := h.sub hone (h.div (h.sub (h.mul hu hrt.t0) (h.mul (h.mul hl hl) hnt.t0)) (h.mul hg0 hz))
-  have hS := h.add (h.mul (h.mul hal hu) hrt.t0) (h.mul (h.mul (h.mul (h.sub hone hal) hl) hl) hnt.t0)
-  exact ⟨hY, h.sub (h.mul hK (h.add hS (h.mul (h.mul (h.mul (h.mul hla hs2) hz) hz) hK)))
-    (h.mul (h.mul hmu htheta) htheta)⟩
-
-end Stage3
 
 end QStab.Cert.Pair

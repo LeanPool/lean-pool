@@ -39,9 +39,6 @@ def cA1 : B := B.ofRat 1 256
 /-- `a₂ = 1 / 4`. -/
 def cA2 : B := B.ofRat 1 4
 
-/-- `c_collar = 1 / 512`. -/
-def cHalfCollar : B := B.ofRat 1 512
-
 /-- `x_small_ratio = 1 / 500 = 0.002`. -/
 def xSmallRatio : B := B.ofRat 1 500
 
@@ -305,14 +302,6 @@ def SValDerivExactPt (p0 : B) : B × B :=
   let sv := resLeft.1
   let sdv := bsel isRight (B.neg resLeft.2) resLeft.2
   (⟨sv.M, sv.R, band okPt sv.ok⟩, ⟨sdv.M, sdv.R, band okPt sdv.ok⟩)
-
-/-- Evaluate `S_iso(p)` at an exact radius-0 point `p0 ∈ [0, 1]`. -/
-def SValExactPt (p0 : B) : B :=
-  (SValDerivExactPt p0).1
-
-/-- Evaluate `S_iso'(p)` at an exact radius-0 point `p0 ∈ [0, 1]`. -/
-def SDerivExactPt (p0 : B) : B :=
-  (SValDerivExactPt p0).2
 
 /-- Simultaneous sound enclosure of `(S_iso(c), S_iso'(c))` on ANY ball `c` enclosing a real `x ∈ [0, 1]`. -/
 def SValDerivPt (c : B) : B × B :=

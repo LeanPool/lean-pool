@@ -123,7 +123,7 @@ theorem z_gm_nonneg {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
   rw [← y_gm_fDual]
   exact y_gm_nonneg hd0 hd1 (isBoolean_fDual hf)
 
-/-- Exact identity relating `(y_gm + z_gm) / 2` to `QStab.E (Spec.D ∘ T_{1-2d} f)` (Lemma 3.1(3)).
+/-- Exact identity relating `(y_gm + z_gm) / 2` to `QStab.E (Spec.D ∘ T_{1-2d} f)` (Proposition 4.18(1)).
 -/
 theorem yz_avg_eq_D {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
     {f : (ι → Bool) → ℝ} (hf : QStab.IsBoolean f) :

@@ -20,9 +20,8 @@ be a
 reflection of its full compression. We need it for `Ψ = D` (and `ψ = D - 1`, which differs by a
 constant).
 
-The contract below is the consequence used downstream (the end of (M) Lemma 7.2). The worker may
-state and
-prove (a)-(c) of Lemma 7.2 as helper lemmas in this file.
+The downstream consequence of the compression inequality is proved here from the effect of
+one-coordinate compression. See Lemma 4.4 and Appendix B of the published paper.
 
 ## Proof outline (helpers in the namespace `QStab.Compression`)
 

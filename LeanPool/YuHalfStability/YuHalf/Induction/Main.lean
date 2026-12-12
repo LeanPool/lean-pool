@@ -19,7 +19,7 @@ public import LeanPool.YuHalfStability.QStab.Stage2.Coordinate
 
 Assembles the full `[9/10, 1)` Boolean theorem (`highRho_boolean_pos :
 YuHalf.Bridge.HighRhoBooleanPosContract`):
-1. **Theorem 7.2 (`gm_invariant_monotone`)**: By strong induction on `k = (QStab.Sec9.activeSet
+1. **Theorem 4.23 (`gm_invariant_monotone`)**: By strong induction on `k = (QStab.Sec9.activeSet
 g).card`:
    * For `k ≤ 3`, apply `base_case_le_three` (`YuHalf.Induction.Check3`).
    * For `k ≥ 4`:
@@ -115,7 +115,7 @@ private lemma strict_of_ge_four_le_zero {ι : Type u} [Fintype ι] [DecidableEq 
   exact inductive_step_pos g hg hmono hcPos hEg_le coord hxPos hxCap
     hd0 hd1 hSubM hSubP
 
-/-- **Theorem 7.2 (`gm_invariant_monotone`):** Inductive geometric-mean inequality with strictness
+/-- **Theorem 4.23 (`gm_invariant_monotone`):** Inductive geometric-mean inequality with strictness
 for all monotone Boolean functions on any finite hypercube `ι → Bool` and all `d ∈ (0, 1/20]`. -/
 theorem gm_invariant_monotone {ι : Type u} [Fintype ι] [DecidableEq ι]
     {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)

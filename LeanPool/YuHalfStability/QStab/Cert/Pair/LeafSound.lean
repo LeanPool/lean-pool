@@ -24,8 +24,7 @@ enclosures
 
 * `Param ev`: relational parametricity of a case evaluator (every relation preserved by the `Arith`
 operations is
-  preserved by both components of `ev`); `param_evB1` … `param_evC3` from `pair*_rel` /
-  `stage3_pair*_rel`.
+  preserved by both components of `ev`); `param_evB1` … `param_evB3` from `pair*_rel`.
 * `DBox.box`: the real box of a dyadic box (centre `(lo + h)/2⁶⁴`, half-width `h/2⁶⁴` per axis);
 `jet0_enc` …
   `jet2_enc`: the input jets satisfy `JEnc` for the coordinate functions (including the
@@ -33,7 +32,7 @@ operations is
   `ctr0_mem` … `ctr2_mem`: the centre balls enclose the centre exactly.
 * `step_bound`, `mv_pos`: the three-step one-dimensional mean-value argument: if `JEnc X g j` and
 `J.ok j = true`
-  (MANDATORY, AI-assisted audit QS-R1-E1: a failed inverse / square root leaves derivative balls
+  (a failed inverse or square root leaves derivative balls
   flagged `true` with meaningless
   contents), the centre ball `gc` (`ok`) encloses `g` at the centre and `2^128 + R_c + J.dsum j <
   M_c`, then
@@ -74,21 +73,6 @@ theorem param_evB2 (q : CellQ) : Param (evB2 q) := by
 theorem param_evB3 (q : CellQ) : Param (evB3 q) := by
   intro _ _ _ _ _ h _ _ _ _ _ _ hx hy hz
   exact pair3_rel h (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _) hx hy hz
-
-theorem param_evC1 (s : SplitQ) (q : CellQ) : Param (evC1 s q) := by
-  intro _ _ _ _ _ h _ _ _ _ _ _ hx hy hz
-  exact stage3_pair1_rel h (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _)
-    (h.ofRat _ _) hx hy hz
-
-theorem param_evC2 (s : SplitQ) (q : CellQ) : Param (evC2 s q) := by
-  intro _ _ _ _ _ h _ _ _ _ _ _ hx hy hz
-  exact stage3_pair2_rel h (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _)
-    (h.ofRat _ _) hx hy hz
-
-theorem param_evC3 (s : SplitQ) (q : CellQ) : Param (evC3 s q) := by
-  intro _ _ _ _ _ h _ _ _ _ _ _ hx hy hz
-  exact stage3_pair3_rel h (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _) (h.ofRat _ _)
-    (h.ofRat _ _) hx hy hz
 
 /-! ## Real boxes, input jets and centre balls -/
 

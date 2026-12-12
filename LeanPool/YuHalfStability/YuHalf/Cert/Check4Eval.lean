@@ -16,7 +16,7 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.YTable
 # `YuHalf.Cert.Check4Eval`: Check 4 Pure-Core Verifier (2D Cauchy–Schwarz Duality)
 
 Pure Lean 4 core (`YuHalf.Cert.KernelEval`, `YuHalf.Cert.ProfileEval`, and `YuHalf.Cert.YTable` only — zero Mathlib imports).
-Implements `csCoeffs`, `quadMinSym`, `evalHLinePairPos`, binary algebraic witness tree `C4Tree` +
+Implements `checkC4Leaf`, `quadMinSym`, `evalHLinePairPos`, binary algebraic witness tree `C4Tree` +
 compositional cover predicate `C4Cover` + `C4BandHolds`, matching
 `refs/adel_090_1_gm/cert_yu_gm_arb.py` (lines 1617–1868) with zero coordinate drift (`B.midPt`
 bisection on exact dyadic `(c, θ)` coordinates).
@@ -34,40 +34,6 @@ open YuHalf.Cert.YTable
 /-- Construct exact radius-0 ball `uN / 2^32`. -/
 def uOfNat32 (uN : Nat) : B :=
   ⟨Nat.add B.cO (Nat.shiftLeft uN 64), 0, true⟩
-
-/-- Certified `(A_lo, B_lo, A_hi, B_hi, C_0)` for `(u1, u2) ∈ (0, 1)²` and `s ∈ [sLo, sHi]`. -/
-def csCoeffs (u1 u2 sLo sHi al mu lam : B) : Option (B × B × B × B × B) :=
-  let okU := band (band (B.pos u1) (B.lt u1 B.one)) (band (B.pos u2) (B.lt u2 B.one))
-  bsel okU
-    (let t1 := B.sqrt (B.sub B.one (B.sq u1))
-     let t2 := B.sqrt (B.sub B.one (B.sq u2))
-     let rml := B.sqrt (B.div mu lam)
-     let c01 := B.mul rml u1
-     let c02 := B.mul rml u2
-     let shLo := B.div sLo fourL
-     let shHi := B.div sHi fourL
-     let twoLam := B.mul B.two lam
-     let omAl := B.sub B.one al
-     let d1 := B.div (B.sub B.one t1) twoLam
-     let d2 := B.div (B.sub B.one t2) twoLam
-     let c1Hi1 := B.sub (B.sub B.half (B.mul al d1)) (B.mul shHi c01)
-     let c1Hi2 := B.sub (B.sub B.half (B.mul al d2)) (B.mul shHi c02)
-     let c2Lo1 := B.add (B.sub B.half (B.mul omAl d1)) (B.mul shLo c01)
-     let c2Lo2 := B.add (B.sub B.half (B.mul omAl d2)) (B.mul shLo c02)
-     let okPos := band (band (B.pos c1Hi1) (B.pos c1Hi2)) (band (B.pos c2Lo1) (B.pos c2Lo2))
-     bsel okPos
-       (let c1Lo1 := B.sub (B.sub B.half (B.mul al d1)) (B.mul shLo c01)
-        let c1Lo2 := B.sub (B.sub B.half (B.mul al d2)) (B.mul shLo c02)
-        let c2Hi1 := B.add (B.sub B.half (B.mul omAl d1)) (B.mul shHi c01)
-        let c2Hi2 := B.add (B.sub B.half (B.mul omAl d2)) (B.mul shHi c02)
-        let aLo := B.sqrt (B.mul c1Lo1 c2Lo2)
-        let bLo := B.sqrt (B.mul c2Lo1 c1Lo2)
-        let aHi := B.sqrt (B.mul c1Hi1 c2Hi2)
-        let bHi := B.sqrt (B.mul c2Hi1 c1Hi2)
-        let c0 := B.sqrt (B.mul c01 c02)
-        some (aLo, bLo, aHi, bHi, c0))
-       none)
-    none
 
 /-- Certified lower bound on `h0 + h1 · t + (1/2) l2 · t²` for `t ∈ [-h, +h]`. -/
 def quadMinSym (h0 h1 l2 h : B) : B :=

@@ -12,7 +12,7 @@ public import LeanPool.YuHalfStability.YuHalf.Kernel.Defs
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check0Eval
 
 /-!
-# `YuHalf.Kernel.Check0`: Analytical Consequences of `check0All_true` (Proposition 3.2)
+# `YuHalf.Kernel.Check0`: Analytical Consequences of `check0All_true` (Proposition 4.18(2))
 
 Connects the pure-core kernel certificate `YuHalf.Cert.Check0Eval.check0All_true` to `ℝ`:
 1. Exact 19-band rational partition covering `d ∈ (0, 1/20]` (`ρ ∈ [9/10, 1)`).

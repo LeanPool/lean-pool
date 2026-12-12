@@ -12,7 +12,7 @@ public import LeanPool.YuHalfStability.QStab.Spec
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# QStab: internal definitions (not trusted)
+# Boolean cube definitions over a finite index type
 
 Definitions used by the proofs. The trusted statements are in `QStab/Spec.lean`; this file
 generalises the cube
@@ -23,7 +23,6 @@ sections and
 compressions, the functions `φ`, `ω`, the moment majorants `E_k`, `P_k`, and the bulk function `G`
 of (M) Sec. 7.5.
 
-Owner: lead. Workers must not edit this file (ask the lead to add definitions).
 -/
 
 @[expose] public section

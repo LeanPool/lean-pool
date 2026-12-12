@@ -19,11 +19,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 # C-B1 arithmetic core: real semantics of the jets (soundness)
 
 `Box`, `Box.mem`, `J.d`, the box enclosure `JEnc X g j` of a function `g : (Fin 3 → ℝ) → ℝ` by a jet
-`j`, and the
-pointwise real arithmetic `funArith` on such functions (design `tasks/L3_CB1_DESIGN.md`, with the
-approved
-derivative-flag invariant: `JEnc` states, outside the validity gate, that the derivative balls of
-`j` are flagged).
+`j`, and the pointwise real arithmetic `funArith` on such functions. `JEnc` requires the
+derivative balls of `j` to have valid flags. `jetArith_rel` proves preservation of this invariant.
 
 * `jetArith_rel X hX : ArithRel funArith jetArith (JEnc X)`: every jet operation of `Jet.lean`
 (variant N,

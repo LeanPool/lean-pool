@@ -9,7 +9,7 @@ Authors: Google Research
 module
 
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Jet
-public import LeanPool.YuHalfStability.QStab.Stage3.PairExpr
+public import LeanPool.YuHalfStability.QStab.Stage2.PairExpr
 
 /-!
 # C-B1: leaves and split trees of the pair certificate (core Lean only)
@@ -20,8 +20,7 @@ The kernel-checked part of the pair certificate (target `QStab.Sec9.PairBoxCert`
 
 * `Eval`: a case evaluator, i.e. the pair of expressions `(Z₁, E₁)`, `(Z₂, E₂)` or `(Y₃, E₃)` written once over an
   arbitrary `QStab.Sec9.Arith`; `evB1`/`evB2`/`evB3` are the Stage B evaluators (`QStab.Sec9.pair1/2/3` with the
-  exact rational cell parameters `α, Λ, μ` as `ofRat n d`), `evC1`/`evC2`/`evC3` the Stage C evaluators
-  (`QStab.Stage3.pair1/2/3` with the splitting `(L, U, V)`).
+  exact rational cell parameters `α, Λ, μ` as `ofRat n d`).
 * `DBox`: a dyadic box, given for each axis `k` by its lower end `lo k` and half-width `h k` in units of
   `2⁻⁶⁴`, i.e. the real box `∏ₖ [lo k, lo k + 2 h k] / 2⁶⁴` with centre `(lo k + h k) / 2⁶⁴`.
 * `checkLeaf ev b`: evaluates `ev` at the jet arithmetic `jetArith` on the input jets of `b` (value `[c ± h]`,
@@ -65,21 +64,6 @@ structure CellQ where
   /-- denominator of `μ` -/
   mD : Nat
 
-/-- Exact rational splitting parameters `(L, U, V)` of Stage C (`QStab.Stage3.NMR`). -/
-structure SplitQ where
-  /-- numerator of `L` -/
-  LN : Int
-  /-- denominator of `L` -/
-  LD : Nat
-  /-- numerator of `U` -/
-  UN : Int
-  /-- denominator of `U` -/
-  UD : Nat
-  /-- numerator of `V` -/
-  VN : Int
-  /-- denominator of `V` -/
-  VD : Nat
-
 /-- Stage B, Case 1: `(Z₁, E₁)` at `(u, v, δ)` (`QStab.Sec9.pair1`). -/
 def evB1 (q : CellQ) : Eval := fun _ A x y d =>
   pair1 A (A.ofRat q.aN q.aD) (A.ofRat q.lN q.lD) (A.ofRat q.mN q.mD) x y d
@@ -91,21 +75,6 @@ def evB2 (q : CellQ) : Eval := fun _ A x y d =>
 /-- Stage B, Case 3: `(Y₃, E₃)` at `(l, u, δ)` (`QStab.Sec9.pair3`). -/
 def evB3 (q : CellQ) : Eval := fun _ A x y d =>
   pair3 A (A.ofRat q.aN q.aD) (A.ofRat q.lN q.lD) (A.ofRat q.mN q.mD) x y d
-
-/-- Stage C, Case 1 (`QStab.Stage3.pair1` with splitting `(L, U, V)`). -/
-def evC1 (s : SplitQ) (q : CellQ) : Eval := fun _ A x y d =>
-  QStab.Stage3.pair1 A (A.ofRat s.LN s.LD) (A.ofRat s.UN s.UD) (A.ofRat s.VN s.VD)
-    (A.ofRat q.aN q.aD) (A.ofRat q.lN q.lD) (A.ofRat q.mN q.mD) x y d
-
-/-- Stage C, Case 2 (`QStab.Stage3.pair2` with splitting `(L, U, V)`). -/
-def evC2 (s : SplitQ) (q : CellQ) : Eval := fun _ A x y d =>
-  QStab.Stage3.pair2 A (A.ofRat s.LN s.LD) (A.ofRat s.UN s.UD) (A.ofRat s.VN s.VD)
-    (A.ofRat q.aN q.aD) (A.ofRat q.lN q.lD) (A.ofRat q.mN q.mD) x y d
-
-/-- Stage C, Case 3 (`QStab.Stage3.pair3` with splitting `(L, U, V)`). -/
-def evC3 (s : SplitQ) (q : CellQ) : Eval := fun _ A x y d =>
-  QStab.Stage3.pair3 A (A.ofRat s.LN s.LD) (A.ofRat s.UN s.UD) (A.ofRat s.VN s.VD)
-    (A.ofRat q.aN q.aD) (A.ofRat q.lN q.lD) (A.ofRat q.mN q.mD) x y d
 
 /-! ## Dyadic boxes, input jets and centre balls -/
 
@@ -244,61 +213,5 @@ def rootB12 (k : Nat) : DBox := root12 (dB k).1 (dB k).2
 
 /-- Stage B root box of Case 3 for cell `k`. -/
 def rootB3 (k : Nat) : DBox := root3 (dB k).1 (dB k).2
-
-/-! ## Stage C cell data and root boxes
-
-Index `k` as in `QStab.Stage3.loopCell`: `0..3` = `O0..O3`, `4..8` = `H0..H4`, `9..11` = `K0..K2`
-(`QStab/Stage3/Defs.lean`). -/
-
-/-- Stage C cell parameters `(α, Λ, μ)`. -/
-def cqC : Nat → CellQ
-  | 0 => ⟨719831, 1000000, 1057405, 1000000, 208056, 1000000⟩   -- O0
-  | 1 => ⟨718862, 1000000, 1055607, 1000000, 208035, 1000000⟩   -- O1
-  | 2 => ⟨715126, 1000000, 1066388, 1000000, 208196, 1000000⟩   -- O2
-  | 3 => ⟨712478, 1000000, 1041637, 1000000, 207941, 1000000⟩   -- O3
-  | 4 => ⟨7224611, 10000000, 10858751, 10000000, 2079883, 10000000⟩   -- H0
-  | 5 => ⟨1444347, 2000000, 10802321, 10000000, 2080033, 10000000⟩   -- H1
-  | 6 => ⟨7220611, 10000000, 10784061, 10000000, 2080049, 10000000⟩   -- H2
-  | 7 => ⟨359599, 500000, 10885269, 10000000, 2080909, 10000000⟩   -- H3
-  | 8 => ⟨895549, 1250000, 273297, 250000, 2081151, 10000000⟩   -- H4
-  | 9 => ⟨720265194, 1000000000, 1120631830, 1000000000, 208115754, 1000000000⟩   -- K0
-  | 10 => ⟨720011606, 1000000000, 1119401044, 1000000000, 208122260, 1000000000⟩   -- K1
-  | _ => ⟨719566043, 1000000000, 1115474758, 1000000000, 208087250, 1000000000⟩   -- K2
-
-/-- Stage C splitting parameters `(L, U, V)`. -/
-def spC : Nat → SplitQ
-  | 0 => ⟨662748, 1000000, -239823, 1000000, 112405, 1000000⟩   -- O0
-  | 1 => ⟨662683, 1000000, -239778, 1000000, 112357, 1000000⟩   -- O1
-  | 2 => ⟨662421, 1000000, -239601, 1000000, 112166, 1000000⟩   -- O2
-  | 3 => ⟨662268, 1000000, -239498, 1000000, 112055, 1000000⟩   -- O3
-  | 4 => ⟨207161, 312500, -601027, 2500000, 56537, 500000⟩   -- H0
-  | 5 => ⟨828617, 1250000, -60099, 250000, 1130581, 10000000⟩   -- H1
-  | 6 => ⟨1325789, 2000000, -2403967, 10000000, 282647, 2500000⟩   -- H2
-  | 7 => ⟨3313299, 5000000, -600593, 2500000, 1128873, 10000000⟩   -- H3
-  | 8 => ⟨3312193, 5000000, -240087, 1000000, 1127257, 10000000⟩   -- H4
-  | 9 => ⟨662669329, 1000000000, -240137432, 1000000000, 112765709, 1000000000⟩   -- K0
-  | 10 => ⟨662647636, 1000000000, -240067724, 1000000000, 112682851, 1000000000⟩   -- K1
-  | _ => ⟨662551518, 1000000000, -240153924, 1000000000, 112755263, 1000000000⟩   -- K2
-
-/-- Stage C dyadic `δ`-boxes `(lo₂, h₂)`: `[lo₂, lo₂ + 2h₂] / 2⁶⁴ ⊇ [d₀, d₁]` (`lo₂`, `2h₂` multiples of `2²⁶`). -/
-def dC : Nat → Nat × Nat
-  | 0 => (164637190825967616, 3901486417313792)    -- O0: [8925/10⁶, 9348/10⁶]
-  | 1 => (172421716843167744, 5847617904836608)    -- O1: [9347/10⁶, 9981/10⁶]
-  | 2 => (184098505835413504, 20937054565171200)   -- O2: [9980/10⁶, 12250/10⁶]
-  | 3 => (225788147395461120, 22781728993050624)   -- O3: [12240/10⁶, 14710/10⁶]
-  | 4 => (128589153829912576, 2548537627770880)    -- H0: [6970832/10⁹, 7247145/10⁹]
-  | 5 => (133686210630516736, 861564433334272)     -- H1: [7247144/10⁹, 7340555/10⁹]
-  | 6 => (135409320975138816, 3506790633308160)    -- H2: [7340554/10⁹, 7720761/10⁹]
-  | 7 => (142422883719708672, 5443053158400000)    -- H3: [7720760/10⁹, 8310897/10⁹]
-  | 8 => (153308971514462208, 5664663102554112)    -- H4: [8310896/10⁹, 8925060/10⁹]
-  | 9 => (118718448850173952, 807659875860480)     -- K0: [6435740009/10¹², 6523306665/10¹²]
-  | 10 => (120333768534786048, 1633166985003008)   -- K1: [6523306664/10¹², 6700374982/10¹²]
-  | _ => (123600102437683200, 2494530393735168)    -- K2: [6700374981/10¹², 6970832506/10¹²]
-
-/-- Stage C root box of Cases 1-2 for cell `k`. -/
-def rootC12 (k : Nat) : DBox := root12 (dC k).1 (dC k).2
-
-/-- Stage C root box of Case 3 for cell `k`. -/
-def rootC3 (k : Nat) : DBox := root3 (dC k).1 (dC k).2
 
 end QStab.Cert.Pair
