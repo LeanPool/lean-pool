@@ -1196,3 +1196,9 @@ https://github.com/linh-math-proofs/fabian-morris-szabo-2311-18786-c83
 https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24
 https://github.com/linh-math-proofs/linton-nybergbrodda-2501-18306-c273
 https://github.com/Guilhermefds/gieseking-lean
+https://github.com/linh-math-proofs/jaikinzapirain-2403-09515-c0a1f2beb
+https://github.com/linh-math-proofs/becher-bugeaud-2612-09007-pabfbf296
+https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942
+https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de
+https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632
+https://github.com/linh-math-proofs/illingworth-karol-liu-micek-mohar-norin-steiner-wood-2612-04784-s71
