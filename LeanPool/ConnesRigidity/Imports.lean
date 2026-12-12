@@ -23,6 +23,7 @@ public import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificat
 public import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard6
 public import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard7
 public import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelDetector
+public import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelReplay
 public import LeanPool.ConnesRigidity.Foundation.GroupTheory.SpecialLinear.Basic
 public import LeanPool.ConnesRigidity.Foundation.GroupTheory.SpecialLinear.ElementaryGeneration
 public import LeanPool.ConnesRigidity.Foundation.GroupTheory.SpecialLinear.ICC
