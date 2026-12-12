@@ -14,9 +14,9 @@ public import LeanPool.YuHalfStability.QStab.Stage2.PairExpr
 # C-B1: relational parametricity of the generic pair formulas
 
 The tuple formulas of `QStab/Stage2/PairExpr.lean` (`QStab.Sec9.NMR`, `pair1`, `pair2`, `pair3`)
-are written over an arbitrary `QStab.Sec9.Arith`. If a relation `R : α → β → Prop` between two arithmetics is
-preserved by every operation (`ArithRel A B R`), then it is preserved by all these formulas: one lemma per generic
-definition, each a direct term mirroring the definition. Used with
+are written over an arbitrary `QStab.Sec9.Arith`. A relation `R : α → β → Prop` preserved by
+every operation (`ArithRel A B R`) is preserved by all these formulas. Each lemma follows the
+corresponding generic definition. The lemmas are used with
 * `R x b := Bmem b x` (`realArith` vs `ballArith`, `BallSound.lean`): centre enclosures;
 * `R := JEnc X` (`funArith` vs `jetArith`, `JetSound.lean`): box enclosures of values and derivatives;
 * `R g x := g p = x` (`funArith` vs `realArith`): evaluation of the function-valued formulas.

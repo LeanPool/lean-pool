@@ -18,8 +18,9 @@ partial derivatives with respect to the normalised coordinates: `v ∋ g(p)` and
 point `p` of the box (`QStab.Cert.Pair.JEnc` in `JetSound.lean`), provided `J.ok`.
 
 Jet operations flag the derivative balls `true`. The flag of the value ball `v` records the validity
-of the input value flags and the inverse or square-root conditions. `JEnc` carries the invariant "derivative flags are `true`" as a non-gated conjunct, so
-`J.ok` of a result (which then equals its `v.ok`) implies `J.ok` of all inputs, which is what the chain rule needs.
+of the input value flags and the inverse or square-root conditions. `JEnc` requires
+derivative flags to be `true` independently of `J.ok`. For a result, `J.ok` equals
+its `v.ok` and implies `J.ok` for every input, as needed by the chain rule.
 
 Rules: `(fg)' = f'g + fg'` (fused `B.dot2`), `(1/f)' = f' · (-(1/f)²)`, `(√f)' = f' · 1/(√f + √f)`.
 

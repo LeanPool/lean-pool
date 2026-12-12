@@ -29,7 +29,8 @@ soundness of all pure-core evaluators in `YuHalf.Cert.ProfileEval`:
 * `Y_iso c := Real.exp (-(e_iso c)²)` and `Y_iso_deriv c := 2 √π (e_iso c)` on `[1/256, 1/2]`.
 * Glued symmetric `C^{1,1}` profile `S_iso`, its continuous first derivative `S_iso_deriv`,
   and its piecewise-continuous second derivative `S_iso_deriv2` on `(0, 1) \ {a₁, a₂, 1-a₂, 1-a₁}`.
-* `C^{1,1}` quadratic Taylor lower bound `c11_taylor_lower` across knots (Lemma 4.19 and Appendix F.2).
+* `C^{1,1}` quadratic Taylor lower bound `c11_taylor_lower` across knots
+  (Lemma 4.19 and Appendix F.2).
 -/
 
 @[expose] public section

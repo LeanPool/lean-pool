@@ -871,8 +871,8 @@ private theorem small_x_curv_deficit {c x : ℝ}
     dsimp only [L2]; ring
   linarith
 
-/-- Proposition 4.22(1), small-`x` regime (`c ∈ [1/512, 1/2]`, `0 < x ≤ S_iso c / 500`) across all 19
-bands. -/
+/-- Proposition 4.22(1) across all 19 bands in the small-`x` regime given by
+`c ∈ [1/512, 1/2]` and `0 < x ≤ S_iso c / 500`. -/
 theorem check1_small_x_band (i : Fin 19) {s c x : ℝ} :
     let b := allBands.get (i.cast allBands_length.symm)
     0 ≤ s → s ≤ sReal b.dHiR →
