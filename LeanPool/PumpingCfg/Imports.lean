@@ -16,5 +16,6 @@ public import LeanPool.PumpingCfg.ChomskyNormalForm.Translation
 public import LeanPool.PumpingCfg.ChomskyNormalForm.UnitElimination
 public import LeanPool.PumpingCfg.ParseTree
 public import LeanPool.PumpingCfg.Pumping
+public import LeanPool.PumpingCfg.Submission
 public import LeanPool.PumpingCfg.ToMathlib
 public import LeanPool.PumpingCfg.Utils

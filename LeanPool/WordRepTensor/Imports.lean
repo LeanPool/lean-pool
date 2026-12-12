@@ -16,6 +16,7 @@ public import LeanPool.WordRepTensor.OddCycles
 public import LeanPool.WordRepTensor.ProductWindow
 public import LeanPool.WordRepTensor.ProductWindowColour
 public import LeanPool.WordRepTensor.ProductWindows
+public import LeanPool.WordRepTensor.Submission
 public import LeanPool.WordRepTensor.WheelProducts
 public import LeanPool.WordRepTensor.WindowChecks
 public import LeanPool.WordRepTensor.WindowData

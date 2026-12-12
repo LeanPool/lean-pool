@@ -17,6 +17,7 @@ permissions:
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     outputs:
       build_revision: ${{ steps.identity.outputs.revision }}
     steps:
@@ -28,6 +29,21 @@ jobs:
       run: |
         revision=$(PYTHONPATH=python python3 -m lean_pool.ci_cache revision)
         echo "revision=$revision" >> "$GITHUB_OUTPUT"
+    - name: Look up the exact pool build
+      id: exact-pool-build
+      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      with:
+        path: .lake/build
+        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
+          }}-${{ steps.identity.outputs.revision }}
+        lookup-only: true
+    # The build jobs can use their full budgets even if this wait runs to its limit.
+    - name: Wait for main to save this commit's pool build
+      if: steps.exact-pool-build.outputs.cache-hit != 'true'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        BUILD_HEAD: ${{ github.sha }}
+      run: PYTHONPATH=python python3 -m lean_pool.ci_artifacts wait-run --head "$BUILD_HEAD" --event push --wait-seconds 7200
   metadata:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -117,14 +133,6 @@ jobs:
         persist-credentials: false
     - name: Free runner disk space
       uses: ./.github/actions/free-disk-space
-    - name: Restore Lean dependencies
-      id: dependency-cache
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
-      with:
-        path: |
-          ~/.elan
-          .lake/packages
-        key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
     - name: Restore pool build
       id: pool-build
       uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
@@ -134,6 +142,16 @@ jobs:
           }}-${{ needs.prepare.outputs.build_revision }}
         restore-keys: |
           LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+    - name: Restore Lean dependencies
+      id: dependency-cache
+      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      with:
+        path: |
+          ~/.elan
+          .lake/packages
+        key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+        restore-keys: |
+          LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
     - name: Install Lean
       uses: ./.github/actions/install-lean
     - name: Install Mathlib cache
@@ -146,13 +164,6 @@ jobs:
           echo "::error::Mathlib checkout $actual does not match lake-manifest.json ($expected)."
           exit 1
         fi
-    - name: Reuse matching Lean CI build
-      if: steps.pool-build.outputs.cache-hit != 'true'
-      env:
-        GH_TOKEN: ${{ github.token }}
-        BUILD_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-        BUILD_EVENT: push
-      run: PYTHONPATH=python python3 -m lean_pool.ci_artifacts restore --head "$BUILD_HEAD" --event "$BUILD_EVENT"
     - name: Build pool
       run: ~/.elan/bin/lake build LeanPool
     - name: Restore project extraction cache

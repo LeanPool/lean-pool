@@ -78,6 +78,7 @@ public import LeanPool.SumOfSquares.RealAlgebra.Transfer
 public import LeanPool.SumOfSquares.RealAlgebra.Ultrapower
 public import LeanPool.SumOfSquares.Soundness
 public import LeanPool.SumOfSquares.SubgaussianMGF
+public import LeanPool.SumOfSquares.Submission
 public import LeanPool.SumOfSquares.SumSq
 public import LeanPool.SumOfSquares.SumsOfSquares
 public import LeanPool.SumOfSquares.System

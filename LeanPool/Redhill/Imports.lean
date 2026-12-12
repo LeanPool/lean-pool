@@ -24,5 +24,6 @@ public import LeanPool.Redhill.Odd.Defs
 public import LeanPool.Redhill.Odd.Main
 public import LeanPool.Redhill.Odd.Pell
 public import LeanPool.Redhill.Odd.Subsum
+public import LeanPool.Redhill.Submission
 public import LeanPool.Redhill.ToMathlib.NatAbs
 public import LeanPool.Redhill.ToMathlib.NatSumProd

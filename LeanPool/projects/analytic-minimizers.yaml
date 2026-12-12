@@ -1,0 +1,60 @@
+slug: analytic-minimizers
+title: Analytic regularity of scalar energy minimizers
+summary: >-
+  For analytic scalar gradient energies with uniformly positive and bounded Hessian,
+  proves that local Sobolev minimizers have analytic representatives satisfying the
+  Euler–Lagrange equation. For a bounded open domain and any H¹ boundary datum, proves
+  existence of a minimizer with that datum and an analytic representative in the interior.
+  The development includes Sobolev approximation and extension, elliptic Hölder and
+  smooth regularity, and estimates for analytic elliptic systems.
+branch: partial differential equations
+entry_module: LeanPool.AnalyticMinimizers
+authors:
+  - Robert Joseph George
+  - Changhe Yang
+  - Peicong Song
+  - Thomas Y. Hou
+  - Anima Anandkumar
+source:
+  title: PDEAtlas, Analytic local minimizers of analytic uniformly convex gradient energies
+  url: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/CalculusOfVariations/LocalMinimizer/Analytic.lean
+  github_repo: lean-dojo/PDEAtlas
+  commit: 69b65dd04186182aa355898ce14a82f2ba3a8834
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/579630-project-announcements/topic/LeanPDE.3A.20PDEAtlas.2C.20SymLean.20and.20BlowupZoo/near/647931584
+  announcement_date: '2026-12-07T22:53:47Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream formalization metadata credits AI coding agents with writing and repairing proofs
+  under the authors' direction. The authors chose the statements, definitions, and sources, and
+  checked the claims.
+main_declarations:
+  - PDE.CalculusOfVariations.exists_analytic_of_isLocalMinimizerOn
+  - PDE.CalculusOfVariations.exists_analytic_minimizer_prescribed_boundary
+main_results:
+  - declaration: PDE.CalculusOfVariations.exists_analytic_of_isLocalMinimizerOn
+    informal: >-
+      On an arbitrary open subset of finite-dimensional Euclidean space, a scalar local
+      W¹˒² minimizer of the integral of an analytic gradient density with uniformly positive
+      and bounded Hessian has an almost-everywhere equal representative that is real analytic
+      on the open set and solves the Euler–Lagrange equation pointwise there.
+    source_ref: >-
+      PDEAtlas, pinned Analytic.lean, theorem exists_analytic_of_isLocalMinimizerOn.
+  - declaration: PDE.CalculusOfVariations.exists_analytic_minimizer_prescribed_boundary
+    informal: >-
+      On a bounded open set, for the same class of densities and any H¹ boundary datum g,
+      the energy attains its minimum over the affine class g + H¹₀. The minimizing Sobolev
+      class has a representative that is analytic and solves the Euler–Lagrange equation
+      in the interior.
+    source_ref: >-
+      PDEAtlas, pinned Analytic.lean, theorem exists_analytic_minimizer_prescribed_boundary.
+msc:
+  - '35B65'
+  - '35J20'
+  - '49N60'
+tags:
+  - elliptic regularity
+  - calculus of variations
+  - Sobolev spaces
+  - analytic functions

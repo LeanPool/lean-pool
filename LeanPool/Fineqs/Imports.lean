@@ -8,3 +8,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Fineqs
 public import LeanPool.Fineqs.Main
+public import LeanPool.Fineqs.Submission

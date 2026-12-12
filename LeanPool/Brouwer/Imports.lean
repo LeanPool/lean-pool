@@ -14,3 +14,4 @@ public import LeanPool.Brouwer.Primitive
 public import LeanPool.Brouwer.Scarf
 public import LeanPool.Brouwer.ScarfPath
 public import LeanPool.Brouwer.Simplex
+public import LeanPool.Brouwer.Submission

@@ -1,0 +1,27 @@
+name: Report runner disk headroom
+description: >-
+  Print the lowest free disk space sampled since `free-disk-space` ran in
+  this job, and warn on main when little is left. The whole-pool build and
+  its archives grow with the pool while the runner's disk does not; this is
+  the figure that says how far the next "No space left on device" is.
+runs:
+  using: composite
+  steps:
+    - name: Report the lowest free disk space of this job
+      shell: bash
+      run: |
+        samples="$RUNNER_TEMP/free-disk-samples.txt"
+        lowest=$(grep -E '^ *[0-9]+$' "$samples" 2> /dev/null | sort -n | head -n 1 || true)
+        if [ -z "$lowest" ]; then
+          echo "No free disk samples were recorded in this job."
+          exit 0
+        fi
+        lowest_gib=$((lowest / 1073741824))
+        echo "Lowest free disk space during this job: $lowest_gib GiB"
+        if mountpoint -q "$GITHUB_WORKSPACE/.lake"; then
+          held=$(df -B1 --output=used "$GITHUB_WORKSPACE/.lake" | tail -n 1)
+          echo "The compressed .lake filesystem holds $((held / 1073741824)) GiB at the end of this job"
+        fi
+        if [ "$GITHUB_REF" = refs/heads/main ] && [ "$lowest_gib" -lt 20 ]; then
+          echo "::warning title=Runner disk nearly full::Only $lowest_gib GiB of the runner's disk stayed free while this job held the whole-pool build. With none left the pool build cache can no longer be saved or restored."
+        fi

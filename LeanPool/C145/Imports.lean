@@ -49,6 +49,7 @@ public import LeanPool.C145.C145N6GraphResponse
 public import LeanPool.C145.C145N6HelmertFrame
 public import LeanPool.C145.C145N6LineExclusion
 public import LeanPool.C145.C145N6LiteralRows
+public import LeanPool.C145.C145N6LiteralSymmetry
 public import LeanPool.C145.C145N6OrdinaryJets
 public import LeanPool.C145.C145N6OriginalGraph
 public import LeanPool.C145.C145N6PhysicalWitness
@@ -85,3 +86,4 @@ public import LeanPool.C145.RootedContraction
 public import LeanPool.C145.RootedGraph
 public import LeanPool.C145.RootedSixIdentification
 public import LeanPool.C145.RootedTransfer
+public import LeanPool.C145.Submission

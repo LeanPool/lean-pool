@@ -878,6 +878,129 @@ def test_missing_inventory_hashes_the_whole_pool(
     assert new_modules(analyzer) == ["LeanPool", "LeanPool.A"]
 
 
+def challenge_project(root: Path) -> set[str]:
+    """Add project P laid out like a pool project and return its modules.
+
+    `Imports` leaves `Challenge` out, and only `Challenge` borrows `LeanPool.Z`.
+    """
+    (root / "LeanPool" / "P").mkdir()
+    for name in ("P", "P/Imports", "P/Main", "P/Submission", "P/Challenge"):
+        (root / "LeanPool" / f"{name}.lean").write_text("module\n")
+    main = {"LeanPool.P.Main": {}}
+    inventory(root, "LeanPool.P", main)
+    inventory(
+        root,
+        "LeanPool.P.Imports",
+        {"LeanPool.P": {}, "LeanPool.P.Submission": {}, **main},
+    )
+    inventory(root, "LeanPool.P.Main", {})
+    inventory(root, "LeanPool.P.Submission", main)
+    inventory(
+        root,
+        "LeanPool.P.Challenge",
+        {"LeanPool.Z": {}, "LeanPoolLinters.Challenge": {}, **main},
+    )
+    return {
+        module
+        for module in documentation.module_sources(root)
+        if documentation.project_of(module) == "P"
+    }
+
+
+def test_source_outside_the_aggregates_adds_its_own_imports(
+    repository: Path, analyzer: RecordingAnalyzer, caplog
+) -> None:
+    """No aggregate imports `Challenge`; that must not tie a project to the pool.
+
+    When it did, every project was analyzed again after any merge: the run of
+    2026-12-10 reused 1 of 510 projects and analyzed 81,638 modules.
+    """
+    own = challenge_project(repository)
+    modules = set(documentation.module_sources(repository))
+    closure = documentation.local_closure(repository, "P", modules)
+    assert closure == own | {"LeanPool.Z"}
+    with caplog.at_level(logging.WARNING):
+        assert documentation.build_batches(repository, "lake", 60, 8)
+    assert "import inventory" not in caplog.text
+    new_modules(analyzer)
+    (repository / "LeanPool.lean").write_text("module\n-- changed\n")
+    assert documentation.build_batches(repository, "lake", 60, 8)
+    assert new_modules(analyzer) == ["LeanPool"]
+    (repository / "LeanPool" / "Z.lean").write_text("module\n-- changed\n")
+    assert documentation.build_batches(repository, "lake", 60, 8)
+    assert new_modules(analyzer) == ["LeanPool.A", *sorted(own), "LeanPool.Z"]
+
+
+def private_import_chain(root: Path) -> set[str]:
+    """Model a public aggregate with private imports across two projects."""
+    own = challenge_project(root)
+    (root / "LeanPool/P/Imports.lean").write_text(
+        "module\npublic import LeanPool.P.Main\n"
+    )
+    (root / "LeanPool/P/Main.lean").write_text("module\nimport LeanPool.Z\n")
+    (root / "LeanPool/Z.lean").write_text("module\nimport LeanPool.Hidden\n")
+    (root / "LeanPool/Hidden.lean").write_text("module\n")
+    inventory(root, "LeanPool.P.Challenge", {"LeanPool.P.Main": {}})
+    inventory(root, "LeanPool.P.Main", {"LeanPool.Z": {}})
+    inventory(root, "LeanPool.Z", {"LeanPool.Hidden": {}})
+    inventory(root, "LeanPool.Hidden", {})
+    return own
+
+
+def test_fingerprints_follow_private_imports_transitively(repository: Path) -> None:
+    """A private dependency omitted by an aggregate still invalidates its pages."""
+    own = private_import_chain(repository)
+    modules = set(documentation.module_sources(repository))
+    compile_modules(repository)
+    fingerprint = documentation.project_fingerprints(repository, {"P"})
+
+    (repository / "LeanPool.lean").write_text("module\n-- unrelated edit\n")
+    assert documentation.project_fingerprints(repository, {"P"}) == fingerprint
+    (repository / "LeanPool/Z.lean").write_text(
+        "module\nimport LeanPool.Hidden\n-- edit\n"
+    )
+    after_direct = documentation.project_fingerprints(repository, {"P"})
+    assert after_direct != fingerprint
+    compile_modules(repository, "changed", "LeanPool.Hidden", artifact="olean.private")
+    assert documentation.project_fingerprints(repository, {"P"}) != after_direct
+    assert documentation.local_closure(repository, "P", modules) == own | {
+        "LeanPool.Hidden",
+        "LeanPool.Z",
+    }
+
+
+def test_unreadable_borrowed_inventory_hashes_the_whole_pool(repository: Path) -> None:
+    """A missing inventory across a private edge triggers the conservative fallback."""
+    private_import_chain(repository)
+    (repository / documentation.IR / "LeanPool/Z.setup.json").unlink()
+    fingerprint = documentation.project_fingerprints(repository, {"P"})
+    (repository / "LeanPool.lean").write_text("module\n-- unrelated edit\n")
+    assert documentation.project_fingerprints(repository, {"P"}) != fingerprint
+
+
+@pytest.mark.parametrize("contents", [None, "broken", '{"name": "LeanPool.P.Main"}'])
+def test_unreadable_inventory_outside_the_aggregates_hashes_the_whole_pool(
+    repository: Path, analyzer: RecordingAnalyzer, caplog, contents
+) -> None:
+    """What `Challenge` imports is then unknown, and the run's log names the project."""
+    own = challenge_project(repository)
+    path = repository / documentation.IR / "LeanPool/P/Challenge.setup.json"
+    if contents is None:
+        path.unlink()
+    else:
+        path.write_text(contents)
+    modules = set(documentation.module_sources(repository))
+    assert documentation.local_closure(repository, "P", modules) is None
+    with caplog.at_level(logging.WARNING):
+        assert documentation.build_batches(repository, "lake", 60, 8)
+    assert "1 of 4 projects have no readable import inventory" in caplog.text
+    assert caplog.text.rstrip().endswith("change to the pool: P")
+    new_modules(analyzer)
+    (repository / "LeanPool.lean").write_text("module\n-- changed\n")
+    assert documentation.build_batches(repository, "lake", 60, 8)
+    assert new_modules(analyzer) == ["LeanPool", *sorted(own)]
+
+
 def test_option_edit_without_compiled_hashes_reanalyzes_everything(
     repository: Path, analyzer: RecordingAnalyzer
 ) -> None:
@@ -1035,6 +1158,144 @@ def test_reused_analysis_propagates_completion(
     assert (process.returncode == 0) == expected
     if expected:
         assert output.read_text() == "complete=true\n"
+
+
+def test_failed_run_is_retried_once_and_only_on_main() -> None:
+    """A transient GitHub error must not leave the site a day old."""
+    workflows = Path(__file__).resolve().parents[2] / ".github/workflows"
+    retry = yaml.safe_load((workflows / "docs-retry.yml").read_text())
+    trigger = retry["on"]["workflow_run"]
+    published = yaml.safe_load((workflows / "docs-publish.yml").read_text())
+    assert trigger == {
+        "workflows": [published["name"]],
+        "types": ["completed"],
+        "branches": ["main"],
+    }
+    job = retry["jobs"]["retry"]
+    condition = " ".join(job["if"].split())
+    assert "github.event.workflow_run.conclusion == 'failure'" in condition
+    # Without this bound a failure that repeats would re-run forever.
+    assert "github.event.workflow_run.run_attempt == 1" in condition
+    assert retry["permissions"] == {}
+    assert job["permissions"] == {"actions": "write"}
+    (step,) = job["steps"]
+    assert "actions/runs/${RUN_ID}/rerun-failed-jobs" in step["run"]
+    assert step["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
+
+
+RETRY_FAKE_GH = """#!/bin/sh
+# Stands in for gh: answers the run's state and the newest run, records writes.
+case " $* " in
+  *" --method POST "*) echo "$@" >> "$CALLS" ;;
+  *" repos/LeanPool/lean-pool/actions/workflows/docs-publish.yml/runs "*)
+    case " $* " in *" branch=main "*) ;; *) exit 2 ;; esac
+    [ "$LATEST_STATUS" = 0 ] || exit "$LATEST_STATUS"
+    echo "$LATEST" ;;
+  *" repos/LeanPool/lean-pool/actions/runs/77 "*)
+    [ "$READ_STATUS" = 0 ] || exit "$READ_STATUS"
+    echo "$CURRENT" ;;
+  *) echo "unexpected gh call: $*" >&2; exit 2 ;;
+esac
+"""
+RERUN = "api --method POST repos/LeanPool/lean-pool/actions/runs/77/rerun-failed-jobs"
+
+
+def _retry(
+    tmp_path: Path,
+    current: str,
+    *,
+    latest: str = "40",
+    read_status: int = 0,
+    latest_status: int = 0,
+) -> tuple[int, list[str]]:
+    """Run the retry step with a fake ``gh``.
+
+    Args:
+        tmp_path: Directory for the fake and its record.
+        current: Attempt, status, conclusion and number of run 77 as read now.
+        latest: Number of the newest documentation run on ``main``.
+        read_status: Exit status of reading run 77.
+        latest_status: Exit status of listing the newest run.
+
+    Returns:
+        The step's exit status and the requests that wrote, in order.
+    """
+    workflow = Path(__file__).resolve().parents[2] / ".github/workflows/docs-retry.yml"
+    (step,) = yaml.safe_load(workflow.read_text())["jobs"]["retry"]["steps"]
+    binaries = tmp_path / "bin"
+    binaries.mkdir()
+    (binaries / "gh").write_text(RETRY_FAKE_GH)
+    (binaries / "gh").chmod(0o755)
+    calls = tmp_path / "calls"
+    calls.write_text("")
+    result = subprocess.run(
+        ["bash", "-c", step["run"]],
+        env={
+            "PATH": f"{binaries}:/usr/bin:/bin",
+            "GITHUB_REPOSITORY": "LeanPool/lean-pool",
+            "RUN_ID": "77",
+            "CALLS": str(calls),
+            "CURRENT": current,
+            "LATEST": latest,
+            "READ_STATUS": str(read_status),
+            "LATEST_STATUS": str(latest_status),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode, calls.read_text().splitlines()
+
+
+def test_first_failed_attempt_of_the_newest_run_is_run_again(tmp_path: Path) -> None:
+    """The state the event announced still holds, so the failed jobs run again."""
+    assert _retry(tmp_path, "1 completed failure 40") == (0, [RERUN])
+
+
+@pytest.mark.parametrize(
+    "current",
+    [
+        "2 completed failure 40",
+        "2 in_progress null 40",
+        "2 completed success 40",
+        "1 completed success 40",
+        "1 completed cancelled 40",
+        "1 in_progress null 40",
+        "3 completed failure 40",
+        "",
+    ],
+)
+def test_run_that_moved_on_is_left_alone(tmp_path: Path, current: str) -> None:
+    """A run re-run by hand, or this job run twice, must not start a third attempt."""
+    assert _retry(tmp_path, current) == (0, [])
+
+
+@pytest.mark.parametrize("latest", ["41", "99"])
+def test_superseded_run_is_left_alone(tmp_path: Path, latest: str) -> None:
+    """Its re-run could not publish and would wait where a newer run waits."""
+    assert _retry(tmp_path, "1 completed failure 40", latest=latest) == (0, [])
+
+
+def test_unread_run_is_not_run_again(tmp_path: Path) -> None:
+    """Without the current state there is no bound, so the step fails instead."""
+    status, calls = _retry(tmp_path, "1 completed failure 40", read_status=1)
+    assert status != 0
+    assert calls == []
+
+
+@pytest.mark.parametrize(("latest", "latest_status"), [("", 0), ("null", 0), ("40", 1)])
+def test_unknown_newest_run_is_not_run_again(
+    tmp_path: Path, latest: str, latest_status: int
+) -> None:
+    """Without the newest run number the step cannot tell a superseded run."""
+    status, calls = _retry(
+        tmp_path,
+        "1 completed failure 40",
+        latest=latest,
+        latest_status=latest_status,
+    )
+    assert status != 0
+    assert calls == []
 
 
 def test_stage_job_outlasts_its_analysis_allowance() -> None:

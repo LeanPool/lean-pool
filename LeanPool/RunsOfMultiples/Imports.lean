@@ -27,4 +27,5 @@ public import LeanPool.RunsOfMultiples.PrimeEstimates
 public import LeanPool.RunsOfMultiples.PrimeInput
 public import LeanPool.RunsOfMultiples.Primes
 public import LeanPool.RunsOfMultiples.Replication
+public import LeanPool.RunsOfMultiples.Submission
 public import LeanPool.RunsOfMultiples.Upper

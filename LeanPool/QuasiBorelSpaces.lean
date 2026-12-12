@@ -45,7 +45,8 @@ import Mathlib.Tactic.Positivity.Finset
 Source: arxiv:1701.02547, doi:10.1109/LICS.2017.8005137
 Authors: Anthony Vandikas, Kiarash Sotoudeh
 Status: verified
-Main declarations: `QuasiBorelSpace`, `OmegaQuasiBorelSpace`, `QuasiBorelSpace.ProbabilityMeasure`
+Main declarations: `QuasiBorelSpace`, `OmegaQuasiBorelSpace`, `QuasiBorelSpace.ProbabilityMeasure`,
+  `QuasiBorelHom.curry_uncurry`, `QuasiBorelHom.uncurry_curry`
 Tags: probability, category-theory, measure-theory, denotational-semantics
 MSC: 60A05, 18C50, 68Q55
 -/

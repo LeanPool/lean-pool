@@ -277,6 +277,7 @@ public import LeanPool.GraphIso.SplitJohnson.Main
 public import LeanPool.GraphIso.SplitJohnson.MainDef
 public import LeanPool.GraphIso.SplitJohnson.Output
 public import LeanPool.GraphIso.SplitJohnson.Relabel
+public import LeanPool.GraphIso.Submission
 public import LeanPool.GraphIso.TM.Alloc
 public import LeanPool.GraphIso.TM.Arith
 public import LeanPool.GraphIso.TM.Bits

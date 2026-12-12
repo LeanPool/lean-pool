@@ -26,4 +26,5 @@ public import LeanPool.StableManifold.Perron.Operator
 public import LeanPool.StableManifold.Perron.Smooth
 public import LeanPool.StableManifold.Sequence.Superpose
 public import LeanPool.StableManifold.Sequence.SuperposeContDiff
+public import LeanPool.StableManifold.Submission
 public import LeanPool.StableManifold.Theorem

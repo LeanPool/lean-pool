@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Brück's conjecture for entire functions
+  description: Proves Brück's conjecture for nonconstant entire functions of finite
+    hyper-order outside the positive integers. The proof combines analytic zero multiplicities
+    with growth bounds for solutions of a first-order complex differential equation.
+  authors:
+  - Pengcheng Fang
+  - Tao Hu
+  - Yanyang Li
+  - Quanyu Tang
+  - Haiqi Zhang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 30D35
+  - 30D15
+  - 34M10
+sources:
+- title: The Brück conjecture and the growth of entire solutions of a differential
+    equation
+  id: https://hexagonmath.org/2611.00826v1
+  relationship: formalizes
+  authors:
+  - Pengcheng Fang
+  - Tao Hu
+  - Yanyang Li
+  - Quanyu Tang
+  - Haiqi Zhang
+related_formalizations:
+- name: QuanyuTang/bruck-conjecture-formalization
+  id: https://github.com/QuanyuTang/bruck-conjecture-formalization
+  relationship: adapts
+  note: 'Source revision recorded on import: 00f71637fc70ed8d12f51d79f6ff2f211592d6b4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Bruck.bruck_conjecture
+  - declaration: Bruck.exists_uniform_maximumModulus_lower_bound
+  - declaration: Bruck.hyperOrder_eq_limsup_circleAverage_posLog
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -10,6 +10,7 @@ public import LeanPool.Fekete
 public import LeanPool.Fekete.BoundedDefect
 public import LeanPool.Fekete.DeBruijnErdos
 public import LeanPool.Fekete.Sharpness
+public import LeanPool.Fekete.Submission
 public import LeanPool.Fekete.Superadditive
 public import LeanPool.Fekete.SupermultiplicativeCounterexample
 public import LeanPool.Fekete.Window

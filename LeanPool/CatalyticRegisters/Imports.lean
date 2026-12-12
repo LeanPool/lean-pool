@@ -23,5 +23,6 @@ public import LeanPool.CatalyticRegisters.NonVacuity
 public import LeanPool.CatalyticRegisters.Pass2Soundness
 public import LeanPool.CatalyticRegisters.PoweringPrograms
 public import LeanPool.CatalyticRegisters.PrimeFieldTools
+public import LeanPool.CatalyticRegisters.Submission
 public import LeanPool.CatalyticRegisters.SymbolicExecution
 public import LeanPool.CatalyticRegisters.ThreeRegisterBreakthrough

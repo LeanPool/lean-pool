@@ -12,4 +12,5 @@ public import LeanPool.OddPrimeValuationDistribution.CarryPolynomial
 public import LeanPool.OddPrimeValuationDistribution.GeneratingFunction
 public import LeanPool.OddPrimeValuationDistribution.Kummer
 public import LeanPool.OddPrimeValuationDistribution.LowValuations
+public import LeanPool.OddPrimeValuationDistribution.Submission
 public import LeanPool.OddPrimeValuationDistribution.ValuationBlocks

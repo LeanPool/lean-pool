@@ -188,4 +188,5 @@ public import LeanPool.Incompleteness.Foundation.Vorspiel.Order
 public import LeanPool.Incompleteness.Foundation.Vorspiel.RelItr
 public import LeanPool.Incompleteness.Foundation.Vorspiel.Vorspiel
 public import LeanPool.Incompleteness.ProvabilityLogic.Basic
+public import LeanPool.Incompleteness.Submission
 public import LeanPool.Incompleteness.ToFoundation.Basic

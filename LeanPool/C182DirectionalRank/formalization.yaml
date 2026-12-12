@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Directional rank and selective hole probabilities in a spherical Fermi gas
+  description: Spherical-band directional rank and the phase dependence of joint marked-pocket
+    holes.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60G55
+  - 47B10
+  - 82B44
+sources:
+- title: Directional rank and selective hole probabilities in a spherical Fermi gas
+  id: https://github.com/VanGogh7777/c182-lean/tree/3cde6176af05edb10a068bdacbc27bcc9955c6a5
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: VanGogh7777/c182-lean
+  id: https://github.com/VanGogh7777/c182-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 3cde6176af05edb10a068bdacbc27bcc9955c6a5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C182DirectionalRankRegistry.dependent_measured_matching_rate
+  - declaration: C182DirectionalRankRegistry.visible_independent_measured_ceiling
+  - declaration: C182DirectionalRankRegistry.actual_proper_phase_masks_at_positive_radius
+  - declaration: C182DirectionalRankRegistry.actual_round_phase_uniform_crossover
+  - declaration: C182DirectionalRankRegistry.actual_round_signed_endpoint_contrast
+  - declaration: C182DirectionalRankRegistry.actual_round_no_transversal_phase_ceiling
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

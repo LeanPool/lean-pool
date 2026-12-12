@@ -17,6 +17,7 @@ status: verified
 provenance: human
 main_declarations:
 - LeanPool.PartialCombinatoryAlgebras.PCA
+- LeanPool.PartialCombinatoryAlgebras.PCA.eval_abstr_app
 main_results:
 - declaration: LeanPool.PartialCombinatoryAlgebras.PCA
   informal: Defines the class of partial combinatory algebras (PCAs) with K and S
@@ -30,6 +31,9 @@ main_results:
 - declaration: LeanPool.PartialCombinatoryAlgebras.GraphModel.isCA
   informal: Constructs the graph-model combinatory algebra on the powerset of any
     Listing-typed carrier.
+- declaration: LeanPool.PartialCombinatoryAlgebras.PCA.eval_abstr_app
+  informal: Evaluating an abstracted term on a defined input equals evaluating the
+    original term in the updated environment.
 tags:
 - combinatory-algebra
 - lambda-calculus

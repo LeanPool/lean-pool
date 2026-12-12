@@ -25,3 +25,4 @@ public import LeanPool.TuttePath.PathTheorem
 public import LeanPool.TuttePath.RelativeComplement
 public import LeanPool.TuttePath.Separation
 public import LeanPool.TuttePath.SeparationRank
+public import LeanPool.TuttePath.Submission

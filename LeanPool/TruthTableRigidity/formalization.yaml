@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Baire-measurable rigidity of the truth-table degrees
+  description: Proves that an automorphism of the truth-table degrees induced by a
+    Baire-measurable map on Cantor space is the identity. It suffices to have a continuous
+    inducing map on a comeager set. The formalization develops total oracle functionals,
+    the truth-table degree order, and a Baire-category coding and inversion argument.
+  authors:
+  - Bjørn Kjos-Hanssen
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03D28
+  - 03B35
+sources:
+- title: Baire measurable functions and automorphisms of the truth-table degrees
+  id: https://arxiv.org/abs/2610.16059
+  relationship: formalizes
+  authors:
+  - Bjørn Kjos-Hanssen
+related_formalizations:
+- name: bjoernkjoshanssen/tt-auto
+  id: https://github.com/bjoernkjoshanssen/tt-auto
+  relationship: adapts
+  note: 'Source revision recorded on import: 3190d8d1a78e709297423d1343f68395127be5de.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TT.eq_refl_of_inducedOn_comeager
+  - declaration: TT.eq_refl_of_inducedByBaireMeasurable'
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.CompactnessAndDegeneracy
 public import LeanPool.CompactnessAndDegeneracy.Compactness
 public import LeanPool.CompactnessAndDegeneracy.Degeneracy
+public import LeanPool.CompactnessAndDegeneracy.Submission

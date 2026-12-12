@@ -6,8 +6,9 @@ Authors: Adam McKenna
 module
 
 public import LeanPool.DistinctDistances.S4CertificateCase03Data
-import LeanPool.DistinctDistances.S4CertificateCachedRows
+import LeanPool.DistinctDistances.S4CertificateSharedEntries
 import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateIntegerRows
 
 /-!
 # Subtree 3 of certificate case 3
@@ -31,13 +32,99 @@ private noncomputable def leftSummary : PackedSummary := s4_summary% 3, leftRows
 
 private noncomputable def rightSummary : PackedSummary := s4_summary% 3, rightRows
 
+private theorem leftSharedReplayIntegerRows :
+    replaySharedIntegerRows (caseY.get 3) (caseY.get 4)
+      leftRows = leftSummary := by
+  s4_check_equality
+
+private theorem leftSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 3) (caseY.get 4) leftRows = leftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows leftSharedReplayIntegerRows
+
 private theorem leftReplay :
     replaySummaryWithCachedRows (caseY.get 3) (caseY.get 4) leftRows = leftSummary := by
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries leftSharedReplay
+
+-- Check the branch containing the long band rows in smaller pieces.
+private noncomputable def bandFirstRows : WTree Tag := s4_subtree% rightRows 1 0
+
+private noncomputable def bandSecondRows : WTree Tag := s4_subtree% rightRows 1 1
+
+private noncomputable def bandFirstSummary : PackedSummary := s4_summary% 3, bandFirstRows
+
+private noncomputable def bandSecondSummary : PackedSummary := s4_summary% 3, bandSecondRows
+
+private theorem bandFirstCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 3) (caseY.get 4)
+      bandFirstRows = bandFirstSummary := by
   s4_check_equality
+
+private theorem bandFirstChecked :
+    replaySummaryWithSharedEntries (caseY.get 3) (caseY.get 4)
+      bandFirstRows = bandFirstSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows bandFirstCheckedIntegerRows
+
+private noncomputable def bandSecondLeftRows : WTree Tag :=
+  s4_subtree% bandSecondRows 1 0
+
+private noncomputable def bandSecondRightRows : WTree Tag :=
+  s4_subtree% bandSecondRows 1 1
+
+private noncomputable def bandSecondLeftSummary : PackedSummary :=
+  s4_summary% 3, bandSecondLeftRows
+
+private noncomputable def bandSecondRightSummary : PackedSummary :=
+  s4_summary% 3, bandSecondRightRows
+
+private theorem bandSecondLeftCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 3) (caseY.get 4)
+      bandSecondLeftRows = bandSecondLeftSummary := by
+  s4_check_equality
+
+private theorem bandSecondLeftChecked :
+    replaySummaryWithSharedEntries (caseY.get 3) (caseY.get 4)
+      bandSecondLeftRows = bandSecondLeftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows bandSecondLeftCheckedIntegerRows
+
+private theorem bandSecondRightCheckedIntegerRows :
+    replaySharedIntegerRows (caseY.get 3) (caseY.get 4)
+      bandSecondRightRows = bandSecondRightSummary := by
+  s4_check_equality
+
+private theorem bandSecondRightChecked :
+    replaySummaryWithSharedEntries (caseY.get 3) (caseY.get 4)
+      bandSecondRightRows = bandSecondRightSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_eq_of_integerRows bandSecondRightCheckedIntegerRows
+
+private theorem bandSecondCombined :
+    bandSecondLeftSummary.combine bandSecondRightSummary = bandSecondSummary := by
+  s4_check_equality
+
+private theorem bandSecondChecked :
+    replaySummaryWithSharedEntries (caseY.get 3) (caseY.get 4)
+      bandSecondRows = bandSecondSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithSharedEntries_of_children
+      (rfl : bandSecondRows = .node bandSecondLeftRows bandSecondRightRows)
+      bandSecondLeftChecked bandSecondRightChecked bandSecondCombined
+
+private theorem bandCombinedSummary :
+    bandFirstSummary.combine bandSecondSummary = rightSummary := by
+  s4_check_equality
+
+private theorem rightSharedReplay :
+    replaySummaryWithSharedEntries (caseY.get 3) (caseY.get 4) rightRows = rightSummary := by
+  exact replaySummaryWithSharedEntries_of_children
+    (rfl : rightRows = .node bandFirstRows bandSecondRows)
+    bandFirstChecked bandSecondChecked bandCombinedSummary
 
 private theorem rightReplay :
     replaySummaryWithCachedRows (caseY.get 3) (caseY.get 4) rightRows = rightSummary := by
-  s4_check_equality
+  as_aux_lemma => exact replaySummaryWithCachedRows_of_sharedEntries rightSharedReplay
 
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 3) (caseY.get 4)

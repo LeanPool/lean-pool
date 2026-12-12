@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact odd-prime distributions of central-binomial valuations
+  description: Formalizes the exact distribution of the p-adic valuation of the central
+    binomial coefficient binom(2n,n) over every complete block 0 <= n < p^k for every
+    odd prime p. The development proves Kummer correctness for padded digit words,
+    constructs the two-state doubling carry enumerator, identifies it with the arithmetic
+    valuation polynomial, derives its second-order recurrence, proves the rational
+    bivariate generating function, and obtains closed formulas for valuations zero
+    and one.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A63
+  - 11B65
+sources:
+- title: Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen
+  id: https://doi.org/10.1515/crll.1852.44.93
+  relationship: formalizes
+  authors:
+  - Ernst Eduard Kummer
+related_formalizations:
+- name: lyfar/gkp-carry-lean
+  id: https://github.com/lyfar/gkp-carry-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OddPrimeValuationDistribution.oddPrimeValuationGeneratingSeries_identity
+  - declaration: OddPrimeValuationDistribution.oddPrimeValuationPolynomial_recurrence
+  - declaration: OddPrimeValuationDistribution.padicValNat_oddPrime_centralBinom_ofDigits_eq_carryCount
+  - declaration: OddPrimeValuationDistribution.card_oddPrimeBlock_valuation_one
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

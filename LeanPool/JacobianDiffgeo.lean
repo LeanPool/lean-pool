@@ -38,7 +38,7 @@ public import LeanPool.JacobianDiffgeo.RiemannRoch
 public import LeanPool.JacobianDiffgeo.GenusSphereHeadline
 public import LeanPool.JacobianDiffgeo.PeriodLattice
 public import LeanPool.JacobianDiffgeo.CechCount
-public import LeanPool.JacobianDiffgeo.Challenge
+public import LeanPool.JacobianDiffgeo.AssembledJacobianAPI
 import Mathlib.Combinatorics.Matroid.Init
 import Mathlib.MeasureTheory.Covering.Besicovitch
 

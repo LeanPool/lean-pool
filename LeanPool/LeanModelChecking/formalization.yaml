@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Formalizations of theorems related to model checking
+  description: Proves that every linear temporal logic formula has an equivalent finite-state
+    nondeterministic Büchi automaton (via negation normal form, alternating Büchi
+    automata, and the Miyano-Hayashi breakpoint construction), and that every linear-time
+    property decomposes as the intersection of a safety property and a liveness property.
+  authors:
+  - György Kurucz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q60
+  - 03B44
+  - 68Q45
+sources:
+- title: An Automata-Theoretic Approach to Linear Temporal Logic
+  id: https://doi.org/10.1007/3-540-60915-6_6
+  relationship: formalizes
+  authors:
+  - Moshe Y. Vardi
+related_formalizations:
+- name: kuruczgy/lean-model-checking
+  id: https://github.com/kuruczgy/lean-model-checking
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanModelChecking.for_any_LTL_formula_exists_an_equivalent_NBW
+  - declaration: LeanModelChecking.LTL
+  - declaration: LeanModelChecking.NBW
+  - declaration: LeanModelChecking.ABW.toNBW.lang_eq
+  - declaration: SafetyLivenessDecomposition.safety_liveness_decomposition
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

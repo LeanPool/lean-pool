@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Muñoz-Lahoz
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 /-
@@ -666,7 +668,7 @@ def ofFVLv : FVLv E →ₗ[ℝ] FBL E := by
 
 @[simp]
 theorem ofFVLv_of (x : E) : ofFVLv (FVLv.of x) = of x := by
-  change FVLv.lift (ofLinear (E := E)) (FVLv.of x) = of x
+  change FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)) (FVLv.of x) = of x
   exact FVLv.lift_of (T := ofLinear (E := E)) x
 
 /-- The image of the concrete free vector lattice is dense in `FBL E`. -/
@@ -701,12 +703,12 @@ theorem denseRange_ofFVLv : DenseRange (ofFVLv (E := E)) := by
         ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
           LLexpr.eval (fun i : Fin n => of (x i)) e := by
       have hof (f : FVLv E) :
-          ofFVLv f = FVLv.lift (ofLinear (E := E)) f := rfl
+          ofFVLv (E := E) f = FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)) f := rfl
       have hof_generator (z : E) :
-          FVLv.lift (ofLinear (E := E)) (FVLv.of z) = of z :=
+          FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)) (FVLv.of z) = of z :=
         FVLv.lift_of (T := ofLinear (E := E)) z
       simpa only [hof, hof_generator] using
-        LLexpr.map_eval (FVLv.lift (ofLinear (E := E)))
+        LLexpr.map_eval (FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)))
           (fun i : Fin n => FVLv.of (x i)) e
     calc
       ((ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) : FBL E) : FunctionSpace E)
@@ -727,15 +729,7 @@ theorem denseRange_ofFVLv : DenseRange (ofFVLv (E := E)) := by
               rfl
             rw [hzfun] at hz
             exact hz
-  apply denseRange_iff_closure_range.mpr
-  ext z
-  constructor
-  · intro _; trivial
-  · intro _
-    have hz : z ∈ closure (Set.range ι) := by
-      rw [hι_dense.closure_range]
-      trivial
-    exact closure_mono hι_range hz
+  exact Dense.mono hι_range hι_dense
 
 section UniversalProperty
 
@@ -916,37 +910,15 @@ theorem ofFVLv_supSubLinearCombination_apply {m p n : ℕ}
         FBL E) φ =
       finiteSup (fun i : Fin (m + 1) => dualLinearCombination x (a i) φ) -
         finiteSup (fun j : Fin (p + 1) => dualLinearCombination x (b j) φ) := by
-  let S := evalAtFBL (E := E) φ
-  unfold ofFVLv
-  change S
-      ((FVLv.lift (ofLinear (E := E)))
-        (finiteSup (fun i : Fin (m + 1) => fvlvLinearCombination x (a i)) -
-          finiteSup (fun j : Fin (p + 1) => fvlvLinearCombination x (b j)))) =
-    finiteSup (fun i : Fin (m + 1) => dualLinearCombination x (a i) φ) -
-      finiteSup (fun j : Fin (p + 1) => dualLinearCombination x (b j) φ)
-  rw [map_sub]
-  rw [map_sub]
-  rw [finiteSup_map_vecLatHom, finiteSup_map_vecLatHom]
-  rw [finiteSup_map_vecLatHom, finiteSup_map_vecLatHom]
-  have hA :
-      (fun i : Fin (m + 1) =>
-        S ((FVLv.lift (ofLinear (E := E))) (fvlvLinearCombination x (a i)))) =
-        fun i : Fin (m + 1) => dualLinearCombination x (a i) φ := by
-    funext i
-    have hS (f : FBL E) : S f = f φ := rfl
-    have hlift (f : FVLv E) :
-        FVLv.lift (ofLinear (E := E)) f = ofFVLv f := rfl
-    simpa only [hS, hlift] using ofFVLv_linearCombination_apply (x := x) (a := a i) φ
-  have hB :
-      (fun j : Fin (p + 1) =>
-        S ((FVLv.lift (ofLinear (E := E))) (fvlvLinearCombination x (b j)))) =
-        fun j : Fin (p + 1) => dualLinearCombination x (b j) φ := by
-    funext j
-    have hS (f : FBL E) : S f = f φ := rfl
-    have hlift (f : FVLv E) :
-        FVLv.lift (ofLinear (E := E)) f = ofFVLv f := rfl
-    simpa only [hS, hlift] using ofFVLv_linearCombination_apply (x := x) (a := b j) φ
-  rw [hA, hB]
+  let evaluate : VecLatHom (FVLv E) ℝ := (evalAtFBL φ).comp
+    (FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)))
+  have evaluate_combination (c : Fin n → ℝ) :
+      evaluate (fvlvLinearCombination x c) = dualLinearCombination x c φ :=
+    ofFVLv_linearCombination_apply (x := x) (a := c) φ
+  change evaluate
+      (finiteSup (fun i : Fin (m + 1) => fvlvLinearCombination x (a i)) -
+        finiteSup (fun j : Fin (p + 1) => fvlvLinearCombination x (b j))) = _
+  simp only [map_sub, finiteSup_map_vecLatHom, evaluate_combination]
 
 theorem exists_supSubLinearCombination_eval {n : ℕ} (e : LLexpr n) :
     ∃ (m p : ℕ) (a : Fin (m + 1) → Fin n → ℝ) (b : Fin (p + 1) → Fin n → ℝ),
@@ -986,48 +958,14 @@ theorem exists_supSubLinearCombination_eq (f : FVLv E) :
               (hab (fun i : Fin n => FVLv.of (x i)))
 
 theorem ofFVLv_apply (f : FVLv E) (φ : FVLv.dualUnitBall E) :
-    (ofFVLv f : FBL E) φ = f φ := by
-  obtain ⟨n, x, e, hf⟩ := FVLv.exists_eval_of_eq (E := E) f
-  rw [← hf]
-  let S : VecLatHom (FVLv E) ℝ :=
-    { toFun := fun g => g φ
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl
-      map_sup' := fun _ _ => rfl
-      map_inf' := fun _ _ => rfl }
-  have hmap :
-      ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
-        LLexpr.eval (fun i : Fin n => of (x i)) e := by
-    have hof (g : FVLv E) :
-        ofFVLv g = FVLv.lift (ofLinear (E := E)) g := rfl
-    have hof_generator (z : E) :
-        FVLv.lift (ofLinear (E := E)) (FVLv.of z) = of z :=
-      FVLv.lift_of (T := ofLinear (E := E)) z
-    simpa only [hof, hof_generator] using
-      LLexpr.map_eval (FVLv.lift (ofLinear (E := E)))
-        (fun i : Fin n => FVLv.of (x i)) e
-  have hFVLv :
-      S (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
-        LLexpr.eval (fun i : Fin n => (φ : WeakDual ℝ E) (x i)) e := by
-    have hS (g : FVLv E) : S g = g φ := rfl
-    simpa only [hS, FVLv.of_apply] using
-      LLexpr.map_eval S (fun i : Fin n => FVLv.of (x i)) e
-  have hFBL :
-      evalAtFBL φ (LLexpr.eval (fun i : Fin n => of (x i)) e) =
-        LLexpr.eval (fun i : Fin n => (φ : WeakDual ℝ E) (x i)) e := by
-    have heval (g : FBL E) : evalAtFBL φ g = g φ := rfl
-    simpa only [heval, of_apply] using
-      LLexpr.map_eval (evalAtFBL φ) (fun i : Fin n => of (x i)) e
-  calc
-    (ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) : FBL E) φ
-        = (LLexpr.eval (fun i : Fin n => of (x i)) e : FBL E) φ := by
-            rw [hmap]
-    _ = evalAtFBL φ (LLexpr.eval (fun i : Fin n => of (x i)) e) := rfl
-    _ = LLexpr.eval (fun i : Fin n => (φ : WeakDual ℝ E) (x i)) e := hFBL
-    _ = S (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) := by
-          symm
-          exact hFVLv
-    _ = (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e : FVLv E) φ := rfl
+    (ofFVLv (E := E) f : FBL E) φ = f φ := by
+  let lift := FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E))
+  have h : (evalAtFBL φ).comp lift = FVLv.evalHom φ := by
+    apply FVLv.hom_ext
+    intro x
+    change (ofFVLv (E := E) (FVLv.of x) : FBL E) φ = FVLv.of x φ
+    rw [ofFVLv_of, of_apply, FVLv.of_apply]
+  exact DFunLike.congr_fun h f
 
 theorem isLUB_strongDual_apply_finiteSup {ι : Type*} [Fintype ι] [Nonempty ι]
     {ψ : StrongDual ℝ X} (hψ : 0 ≤ ψ) (y : ι → X) :
@@ -1193,7 +1131,7 @@ theorem ofFVLv_apply_scaledCompDualFamily_nonneg {n : ℕ}
     (T : E →L[ℝ] X) {f : FVLv E} (hf : 0 ≤ f) {ψi : Fin n → StrongDual ℝ X}
     {ψ : StrongDual ℝ X} (hψi0 : ∀ i, 0 ≤ ψi i) (hsum : ∑ i, ψi i = ψ)
     (hψ0 : 0 ≤ ψ) (hψnorm : ‖ψ‖ ≤ 1) (hT : 0 < ‖T‖) (i : Fin n) :
-    0 ≤ (ofFVLv f : FBL E)
+    0 ≤ (ofFVLv (E := E) f : FBL E)
       (scaledCompDualFamily (ι := Fin n) (ψi := ψi) (ψ := ψ) T hψi0 hsum hψ0 hψnorm hT i) := by
   simpa [ofFVLv_apply] using
     (FVLv.le_def.mp hf
@@ -1204,19 +1142,19 @@ theorem sum_ofFVLv_apply_scaledCompDualFamily_le {n : ℕ}
     {ψ : StrongDual ℝ X} (hψi0 : ∀ i, 0 ≤ ψi i) (hsum : ∑ i, ψi i = ψ)
     (hψ0 : 0 ≤ ψ) (hψnorm : ‖ψ‖ ≤ 1) (hT : 0 < ‖T‖) :
     ∑ i,
-        (ofFVLv f : FBL E)
+        (ofFVLv (E := E) f : FBL E)
           (scaledCompDualFamily (ι := Fin n) (ψi := ψi) (ψ := ψ) T hψi0 hsum hψ0 hψnorm hT i) ≤
-      ‖ofFVLv f‖ := by
+      ‖ofFVLv (E := E) f‖ := by
   let Φ : Fin n → FVLv.dualUnitBall E :=
     scaledCompDualFamily (ι := Fin n) (ψi := ψi) (ψ := ψ) T hψi0 hsum hψ0 hψnorm hT
   calc
-    ∑ i, (ofFVLv f : FBL E) (Φ i) = ∑ i, |(ofFVLv f : FBL E) (Φ i)| := by
+    ∑ i, (ofFVLv (E := E) f : FBL E) (Φ i) = ∑ i, |(ofFVLv (E := E) f : FBL E) (Φ i)| := by
             apply Finset.sum_congr rfl
             intro i hi
             rw [abs_of_nonneg (ofFVLv_apply_scaledCompDualFamily_nonneg
               T hf hψi0 hsum hψ0 hψnorm hT i)]
-    _ ≤ ‖ofFVLv f‖ := by
-          exact sum_abs_apply_le_freeNorm E (ofFVLv f)
+    _ ≤ ‖ofFVLv (E := E) f‖ := by
+          exact sum_abs_apply_le_freeNorm E (ofFVLv (E := E) f)
             Φ
             (scaledCompDualFamily_admissible T hψi0 hsum hψ0 hψnorm hT)
 
@@ -1258,10 +1196,10 @@ theorem dualLinearCombination_le_ofFVLv_add_finiteSup {n m p : ℕ}
         finiteSup (fun j : Fin (p + 1) => fvlvLinearCombination x (b j)))
     (φ : FVLv.dualUnitBall E) (i : Fin (m + 1)) :
     dualLinearCombination x (a i) φ ≤
-      (ofFVLv f : FBL E) φ +
+      (ofFVLv (E := E) f : FBL E) φ +
         finiteSup (fun j : Fin (p + 1) => dualLinearCombination x (b j) φ) := by
   have hf_eval :
-      (ofFVLv f : FBL E) φ =
+      (ofFVLv (E := E) f : FBL E) φ =
         finiteSup (fun k : Fin (m + 1) => dualLinearCombination x (a k) φ) -
           finiteSup (fun j : Fin (p + 1) => dualLinearCombination x (b j) φ) := by
             simpa [hf_repr] using ofFVLv_supSubLinearCombination_apply
@@ -1328,7 +1266,7 @@ theorem sum_apply_imageLinearCombination_eq_scaled_sum {ι : Type*} [Fintype ι]
 theorem positive_dual_apply_liftFVLv_nonneg_le (T : E →L[ℝ] X)
     {f : FVLv E} (hf : 0 ≤ f) {ψ : StrongDual ℝ X}
     (hψ0 : 0 ≤ ψ) (hψnorm : ‖ψ‖ ≤ 1) :
-    ψ (liftFVLv T f) ≤ ‖T‖ * ‖ofFVLv f‖ := by
+    ψ (liftFVLv T f) ≤ ‖T‖ * ‖ofFVLv (E := E) f‖ := by
   classical
   by_cases hT0 : ‖T‖ = 0
   · have hT : T = 0 := norm_eq_zero.mp hT0
@@ -1341,7 +1279,7 @@ theorem positive_dual_apply_liftFVLv_nonneg_le (T : E →L[ℝ] X)
     let A : Fin (m + 1) → X := fun i => imageLinearCombination T x (a i)
     let B : Fin (p + 1) → X := fun j => imageLinearCombination T x (b j)
     have hA :
-        ψ (finiteSup A) ≤ ‖T‖ * ‖ofFVLv f‖ + ψ (finiteSup B) := by
+        ψ (finiteSup A) ≤ ‖T‖ * ‖ofFVLv (E := E) f‖ + ψ (finiteSup B) := by
       refine (isLUB_strongDual_apply_finiteSup (ψ := ψ) hψ0 A).2 ?_
       rintro r ⟨ψi, hψi0, hsum, rfl⟩
       let Φ : Fin (m + 1) → FVLv.dualUnitBall E :=
@@ -1352,17 +1290,17 @@ theorem positive_dual_apply_liftFVLv_nonneg_le (T : E →L[ℝ] X)
                 sum_apply_imageLinearCombination_eq_scaled_sum
                   T hψi0 hsum hψ0 hψnorm hT x a
         _ ≤ ‖T‖ * ∑ i,
-              ((ofFVLv f : FBL E) (Φ i) +
+              ((ofFVLv (E := E) f : FBL E) (Φ i) +
                 finiteSup (fun j : Fin (p + 1) => dualLinearCombination x (b j) (Φ i))) := by
                   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg T)
                   exact Finset.sum_le_sum fun i _ => by
                     simpa [Φ] using dualLinearCombination_le_ofFVLv_add_finiteSup
                       (f := f) x a b hf_repr (Φ i) i
-        _ = ‖T‖ * (∑ i, (ofFVLv f : FBL E) (Φ i)) +
+        _ = ‖T‖ * (∑ i, (ofFVLv (E := E) f : FBL E) (Φ i)) +
               ‖T‖ *
                 (∑ i, finiteSup (fun j : Fin (p + 1) => dualLinearCombination x (b j) (Φ i))) := by
                 rw [Finset.sum_add_distrib, mul_add, Finset.mul_sum, Finset.mul_sum]
-        _ ≤ ‖T‖ * ‖ofFVLv f‖ +
+        _ ≤ ‖T‖ * ‖ofFVLv (E := E) f‖ +
               ‖T‖ *
                 (∑ i, finiteSup (fun j : Fin (p + 1) => dualLinearCombination x (b j) (Φ i))) := by
                 refine add_le_add ?_ le_rfl
@@ -1371,14 +1309,14 @@ theorem positive_dual_apply_liftFVLv_nonneg_le (T : E →L[ℝ] X)
                     simpa [Φ] using sum_ofFVLv_apply_scaledCompDualFamily_le
                       T hf hψi0 hsum hψ0 hψnorm hT)
                   (norm_nonneg T)
-        _ ≤ ‖T‖ * ‖ofFVLv f‖ + ‖T‖ * (∑ i, ‖T‖⁻¹ * ψi i (finiteSup B)) := by
+        _ ≤ ‖T‖ * ‖ofFVLv (E := E) f‖ + ‖T‖ * (∑ i, ‖T‖⁻¹ * ψi i (finiteSup B)) := by
               refine add_le_add le_rfl ?_
               refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg T)
               exact Finset.sum_le_sum fun i _ => by
                 simpa [B, Φ] using
                   finiteSup_dualLinearCombination_scaledCompDualFamily_le
                     T hψi0 hsum hψ0 hψnorm hT x b i
-        _ = ‖T‖ * ‖ofFVLv f‖ + ψ (finiteSup B) := by
+        _ = ‖T‖ * ‖ofFVLv (E := E) f‖ + ψ (finiteSup B) := by
               congr 1
               calc
                 ‖T‖ * ∑ i, (‖T‖⁻¹ * ψi i (finiteSup B))
@@ -1397,15 +1335,15 @@ theorem positive_dual_apply_liftFVLv_nonneg_le (T : E →L[ℝ] X)
           = ψ (finiteSup A - finiteSup B) := by
               rw [hf_repr, liftFVLv_supSubLinearCombination]
       _ = ψ (finiteSup A) - ψ (finiteSup B) := by rw [map_sub]
-      _ ≤ ‖T‖ * ‖ofFVLv f‖ := by
+      _ ≤ ‖T‖ * ‖ofFVLv (E := E) f‖ := by
             linarith [hA]
 
 theorem norm_liftFVLv_le (T : E →L[ℝ] X) (f : FVLv E) :
-    ‖liftFVLv T f‖ ≤ ‖T‖ * ‖ofFVLv f‖ := by
+    ‖liftFVLv T f‖ ≤ ‖T‖ * ‖ofFVLv (E := E) f‖ := by
   obtain ⟨ψ, hψ0, hψnorm, hψval⟩ :=
     StrongDual.exists_positive_dual_norming (x := |liftFVLv T f|) (abs_nonneg _)
   have hmap :
-      (ofFVLv |f| : FBL E) = |ofFVLv f| := by
+      (ofFVLv (E := E) |f| : FBL E) = |ofFVLv (E := E) f| := by
         change liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) |f| =
           |liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) f|
         exact VecLatHom.map_abs
@@ -1414,12 +1352,12 @@ theorem norm_liftFVLv_le (T : E →L[ℝ] X) (f : FVLv E) :
     ‖liftFVLv T f‖ = ‖|liftFVLv T f|‖ := by rw [norm_abs_eq_norm]
     _ = ψ (|liftFVLv T f|) := by rw [← hψval]
     _ = ψ (liftFVLv T |f|) := by rw [← VecLatHom.map_abs (liftFVLv T) f]
-    _ ≤ ‖T‖ * ‖ofFVLv |f|‖ :=
+    _ ≤ ‖T‖ * ‖ofFVLv (E := E) |f|‖ :=
           positive_dual_apply_liftFVLv_nonneg_le (T := T) (f := |f|) (abs_nonneg f) hψ0 hψnorm
-    _ = ‖T‖ * ‖ofFVLv f‖ := by rw [hmap, norm_abs_eq_norm]
+    _ = ‖T‖ * ‖ofFVLv (E := E) f‖ := by rw [hmap, norm_abs_eq_norm]
 
 theorem dist_liftFVLv_le (T : E →L[ℝ] X) (f g : FVLv E) :
-    dist (liftFVLv T f) (liftFVLv T g) ≤ ‖T‖ * dist (ofFVLv f) (ofFVLv g) := by
+    dist (liftFVLv T f) (liftFVLv T g) ≤ ‖T‖ * dist (ofFVLv (E := E) f) (ofFVLv (E := E) g) := by
   rw [dist_eq_norm, dist_eq_norm, ← map_sub, ← LinearMap.map_sub]
   exact norm_liftFVLv_le (T := T) (f - g)
 
@@ -1428,7 +1366,7 @@ noncomputable def liftAux (T : E →L[ℝ] X) : FBL E →L[ℝ] X :=
   ((liftFVLv T).toLinearMap).extendOfNorm (ofFVLv (E := E))
 
 theorem liftAux_ofFVLv (T : E →L[ℝ] X) (f : FVLv E) :
-    liftAux T (ofFVLv f) = liftFVLv T f := by
+    liftAux T (ofFVLv (E := E) f) = liftFVLv T f := by
   have hlift (g : FVLv E) : (liftFVLv T).toLinearMap g = liftFVLv T g := rfl
   simpa only [liftAux, hlift] using
     LinearMap.extendOfNorm_eq (f := (liftFVLv T).toLinearMap) (e := ofFVLv (E := E))
@@ -1543,9 +1481,9 @@ theorem lift_unique (T : E →L[ℝ] X) (S : VecLatHom (FBL E) X)
       (S : FBL E → X) = liftContinuousLinearMap T :=
     (denseRange_ofFVLv (E := E)).equalizer hScont (liftContinuousLinearMap T).continuous (by
       funext f
-      change (S.comp ι) f = liftContinuousLinearMap T (ofFVLv f)
+      change (S.comp ι) f = liftContinuousLinearMap T (ofFVLv (E := E) f)
       rw [hcomp, liftContinuousLinearMap_apply]
-      change liftFVLv T f = liftAux T (ofFVLv f)
+      change liftFVLv T f = liftAux T (ofFVLv (E := E) f)
       rw [liftAux_ofFVLv])
   apply DFunLike.ext
   intro y

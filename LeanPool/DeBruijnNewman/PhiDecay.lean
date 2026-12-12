@@ -175,6 +175,14 @@ theorem admissible_expSq_Φ (b : ℝ) : Admissible (fun u ↦ Real.exp (b * u ^ 
 /-- `H_t` is the cosine transform of the kernel `e^{t u²} Φ(u)`. -/
 lemma H_eq_cosT (t : ℝ) : H t = cosT (fun u ↦ Real.exp (t * u ^ 2) * Φ u) := rfl
 
+/-- The integrand in the definition of `H` is integrable on `(0, ∞)` for all `t`
+and `z`. So `H t z` is its integral, not the value `0` that the Bochner integral takes on a
+function that is not integrable. -/
+theorem integrableOn_H_integrand (t : ℝ) (z : ℂ) :
+    IntegrableOn (fun u : ℝ ↦ ((Real.exp (t * u ^ 2) * Φ u : ℝ) : ℂ) * Complex.cos (z * u))
+      (Ioi 0) :=
+  integrableOn_cos_kernel (admissible_expSq_Φ t) z
+
 /-- **A1.** `H_t` is entire. -/
 theorem differentiable_H (t : ℝ) : Differentiable ℂ (H t) := by
   rw [H_eq_cosT]
@@ -190,5 +198,8 @@ lemma H_zero_ne_zero (t : ℝ) : H t 0 ≠ 0 := by
   have := (H_zero_pos t).1
   rw [h, zero_re] at this
   exact lt_irrefl 0 this
+
+/-- The heat transform is nonzero as a function for every real time. -/
+lemma H_ne_zero (t : ℝ) : H t ≠ 0 := fun h ↦ H_zero_ne_zero t (congrFun h 0)
 
 end DBN

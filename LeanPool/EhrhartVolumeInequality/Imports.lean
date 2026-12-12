@@ -13,4 +13,5 @@ public import LeanPool.EhrhartVolumeInequality.Foundations
 public import LeanPool.EhrhartVolumeInequality.FourierAnalysis
 public import LeanPool.EhrhartVolumeInequality.Regularization
 public import LeanPool.EhrhartVolumeInequality.Resolvent
+public import LeanPool.EhrhartVolumeInequality.Submission
 public import LeanPool.EhrhartVolumeInequality.Variation

@@ -49,6 +49,177 @@ private noncomputable def decidableCheck (tree : CompactCellTree)
 
 attribute [local instance 2010] decidableCheck
 
+/-- Recover a subtree's active inequalities from its path through the split forms.
+A true branch uses the form itself and a false branch uses its closed violation. -/
+def splitContext (path : List (ℕ × Bool)) : List (ExplicitPotential.AffineForm 12) :=
+  base ++ path.map fun (index, nonnegative) =>
+    let form := splitForms.getD index 0
+    if nonnegative then form else form.violation
+
+/-- Paired replay of row-06 subtree 80. -/
+theorem treePart80_checked :
+    treePart80.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, true), (4, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 81. -/
+theorem treePart81_checked :
+    treePart81.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, true), (4, false), (23, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 82. -/
+theorem treePart82_checked :
+    treePart82.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, true), (4, false), (23, false),
+        (24, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 83. -/
+theorem treePart83_checked :
+    treePart83.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, true), (4, false), (23, false), (24, false),
+        (25, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 84. -/
+theorem treePart84_checked :
+    treePart84.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, true), (4, false), (23, false), (24, false),
+        (25, false), (26, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 85. -/
+theorem treePart85_checked :
+    treePart85.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, true), (4, false), (23, false), (24, false),
+        (25, false), (26, false)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 86. -/
+theorem treePart86_checked :
+    treePart86.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, true), (9, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 87. -/
+theorem treePart87_checked :
+    treePart87.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, true), (9, false),
+        (10, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 88. -/
+theorem treePart88_checked :
+    treePart88.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, true), (9, false), (10, false),
+        (11, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 89. -/
+theorem treePart89_checked :
+    treePart89.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, true), (9, false), (10, false),
+        (11, false), (12, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 90. -/
+theorem treePart90_checked :
+    treePart90.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, true), (9, false), (10, false),
+        (11, false), (12, false)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 91. -/
+theorem treePart91_checked :
+    treePart91.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 92. -/
+theorem treePart92_checked :
+    treePart92.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, true),
+        (23, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 93. -/
+theorem treePart93_checked :
+    treePart93.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, true),
+        (23, false), (24, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 94. -/
+theorem treePart94_checked :
+    treePart94.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, true),
+        (23, false), (24, false), (25, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 95. -/
+theorem treePart95_checked :
+    treePart95.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, true),
+        (23, false), (24, false), (25, false), (26, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 96. -/
+theorem treePart96_checked :
+    treePart96.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, true),
+        (23, false), (24, false), (25, false), (26, false)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 97. -/
+theorem treePart97_checked :
+    treePart97.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, false),
+        (11, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 98. -/
+theorem treePart98_checked :
+    treePart98.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, false),
+        (11, false), (12, true), (23, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 99. -/
+theorem treePart99_checked :
+    treePart99.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, false),
+        (11, false), (12, true), (23, false), (24, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 100. -/
+theorem treePart100_checked :
+    treePart100.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, false),
+        (11, false), (12, true), (23, false), (24, false), (25, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 101. -/
+theorem treePart101_checked :
+    treePart101.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, false),
+        (11, false), (12, true), (23, false), (24, false), (25, false), (26, true)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 102. -/
+theorem treePart102_checked :
+    treePart102.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, false),
+        (11, false), (12, true), (23, false), (24, false), (25, false), (26, false)]) = true := by
+  decide +kernel
+
+/-- Paired replay of row-06 subtree 103. -/
+theorem treePart103_checked :
+    treePart103.checkPaired splitForms farkasReceiptLookup cells
+      (splitContext [(0, false), (1, true), (2, false), (4, false), (9, false), (10, false),
+        (11, false), (12, false), (13, true), (23, true)]) = true := by
+  decide +kernel
+
 /-- Paired replay of row-06 subtree 104. -/
 theorem treePart104_checked :
     treePart104.checkPaired splitForms farkasReceiptLookup cells

@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Gaussian splitting and convex interaction for rigid diffusions
+  description: Formalizes the convex interaction theorem of Chafaï and Fathi and their
+    Euclidean formulation of Cheng and Zhou's Gaussian splitting theorem for normalized
+    C² Gibbs potentials at curvature equality. The proofs connect the canonical spectral
+    gap to an affine first eigenspace and an independent Gaussian factor. On a connected
+    complete smooth weighted Riemannian manifold attaining the positive Bakry–Émery
+    curvature bound, it constructs a Gaussian product isometry and identifies the
+    smooth first eigenfunctions in the Gaussian coordinates. The first two moments
+    of the Gaussian projection give a lower bound on the quadratic transport cost
+    to equilibrium. A separate Hilbert-space development constructs the Friedrichs
+    resolvent and its strongly continuous contraction semigroup. The closed energy
+    inherits energy-decreasing maps from the operator core. A variational comparison
+    criterion gives fixed points of these maps on resolvent vectors. On a smooth weighted
+    Riemannian manifold with finite weighted volume, the negative diffusion generator
+    on smooth compactly supported functions has a symmetric nonnegative dense core
+    in L². Its Friedrichs resolvent and semigroup preserve almost-everywhere nonnegativity.
+    On a complete connected manifold the constant one has zero closed energy. The
+    semigroup fixes it, preserves functions between zero and one almost everywhere,
+    and preserves the integral against the weighted volume. Given continuous representatives
+    of the positive-time L² outputs, the semigroup is represented by Markov kernels
+    that compose, preserve weighted volume, and satisfy the pointwise Dynkin identity
+    on smooth compactly supported functions. The Friedrichs resolvent is the Laplace
+    transform of the semigroup. Under the same continuous-representative input, the
+    transition kernel formula gives a continuous representative of the resolvent on
+    test functions. The Euclidean regularity development gives quantitative higher
+    Sobolev bounds for essentially compactly supported whole-space weak solutions.
+    It constructs smooth representatives for local H¹ weak solutions of weighted divergence-form
+    elliptic equations with smooth coefficients and forcing. Weighted L² data are
+    locally square-integrable in preferred charts, and chart-wise smooth representatives
+    for finite weighted volume glue to a global representative. The inverse metric
+    in preferred coordinates is smooth and represents the manifold gradient pairing.
+    With the weighted volume density it gives a uniformly elliptic coefficient on
+    compact subsets of the chart. Compactly supported smooth chart tests extend by
+    zero to manifold tests. Pairing these tests with the weighted diffusion core energy
+    or with L² data gives the corresponding weighted integrals in chart coordinates.
+    A chart measure obtained by dividing the weighted volume density by one plus the
+    norm of the coordinate metric controls coordinate L² norms and gradients. Every
+    element of the Friedrichs form domain admits smooth core approximations whose
+    coordinate gradients converge in this chart L² space.
+  authors:
+  - Djalil Chafaï
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60J60
+  - 47D07
+  - 53C21
+sources:
+- title: On cutoff via rigidity for high dimensional curved diffusions
+  id: https://arxiv.org/abs/2412.15969v5
+  relationship: formalizes
+related_formalizations:
+- name: djalilchafai/cutoff-rigidity-diffusions
+  id: https://github.com/djalilchafai/cutoff-rigidity-diffusions
+  relationship: adapts
+  note: 'Source revision recorded on import: f3bf3663cfe743aaf74cd76bb2a7076c816a176f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CutoffRigidity.normalized_convexInteraction_theorem
+  - declaration: CutoffRigidity.euclidean_gaussian_splitting
+  - declaration: CutoffRigidity.Paper.riemannian_gaussian_splitting
+  - declaration: CutoffRigidity.Riemann.lower_of_gaussian_projection_moments
+  - declaration: CutoffRigidity.Paper.riemannian_transport_lower_of_moments
+  - declaration: CutoffRigidity.Riemann.Diff.FormData.E_resolvent
+  - declaration: CutoffRigidity.Riemann.Diff.FormData.eq_resolvent_of_weak
+  - declaration: CutoffRigidity.Riemann.Diff.FormData.tendsto_euler
+  - declaration: CutoffRigidity.Riemann.Diff.FormData.semigroup_integral_D
+  - declaration: CutoffRigidity.Riemann.Diff.FormData.contraction_energy
+  - declaration: CutoffRigidity.Riemann.Diff.FormData.resolvent_fixed_of_comparison
+  - declaration: CutoffRigidity.Riemann.Diff.diffFormData
+  - declaration: CutoffRigidity.Riemann.Diff.diffusion_resolvent_nonneg
+  - declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_nonneg
+  - declaration: CutoffRigidity.Riemann.Diff.oneL2_mem_diffusion_form_zero_energy
+  - declaration: CutoffRigidity.Riemann.Diff.diffusion_resolvent_one
+  - declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_one
+  - declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_mapsTo_zero_one
+  - declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_preserves_integral
+  - declaration: CutoffRigidity.L2Kernel.HasContinuousRepresentatives.locally_bounded
+  - declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_integral
+  - declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_add
+  - declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_markov
+  - declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_invariant
+  - declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_dynkin
+  - declaration: CutoffRigidity.Riemann.Diff.FormData.resolvent_eq_laplace
+  - declaration: CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace
+  - declaration: CutoffRigidity.Riemann.Diff.global_regularity
+  - declaration: CutoffRigidity.Riemann.Diff.weak_solution_smooth
+  - declaration: CutoffRigidity.Riemann.Diff.locL2_chart
+  - declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth
+  - declaration: CutoffRigidity.Riemann.Diff.contDiffOn_chartCoeff
+  - declaration: CutoffRigidity.Riemann.Diff.carre_chart_formula
+  - declaration: CutoffRigidity.Riemann.Diff.weightedChartCoeff_uniform_ellipticity
+  - declaration: CutoffRigidity.Riemann.Diff.chartExtend_mem
+  - declaration: CutoffRigidity.Riemann.Diff.inner_lp_chartTestFn
+  - declaration: CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
+  - declaration: CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
+  - declaration: CutoffRigidity.Riemann.Diff.exists_gradient_limit
+  - declaration: CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+  - declaration: CutoffRigidity.Riemann.Diff.chart_weak_equation
+  - declaration: CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
+  - declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
+  - declaration: CutoffRigidity.Riemann.Diff.chartLocSob_resolvent
+  - declaration: CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

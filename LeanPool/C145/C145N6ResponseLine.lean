@@ -10,6 +10,7 @@ module
 
 public import LeanPool.C145.C145N6TraceLine
 public import LeanPool.C145.C145N6LineExclusion
+import LeanPool.C145.C145N6LiteralSymmetry
 
 /-!
 # Reduction of compatible six-vertex tensors to an affine line.
@@ -21,6 +22,29 @@ namespace C145N6
 open C145.H2 C145.ThreePlane
 open scoped BigOperators
 
+private theorem saved_residue_swap_first (i j k : Fin 5) :
+    Res rates (fourForm savedQ) i j k = Res rates (fourForm savedQ) j i k := by
+  simp only [res_entry, eval_fourForm, xi_negative_node_factors,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  congr 1 <;> ring
+
+private theorem saved_residue_swap_last (i j k : Fin 5) :
+    Res rates (fourForm savedQ) i j k = Res rates (fourForm savedQ) i k j := by
+  simp only [res_entry, eval_fourForm, xi_negative_node_factors,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  congr 1 <;> ring
+
+private theorem saved_residue_entries_ordered (i j k : Fin 5) (hij : i ≤ j) (hjk : j ≤ k) :
+    Res rates (fourForm savedQ) i j k = C145N6Literal.directionTensor i.succ j.succ k.succ := by
+  fin_cases i <;> fin_cases j <;> try contradiction
+  all_goals fin_cases k <;> try contradiction
+  all_goals
+    simp only [res_entry, eval_fourForm, xi_negative_node_factors, rates_di,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [rates, savedQ, C145N6Literal.directionTensor, Matrix.cons_val,
+      Matrix.cons_val_zero', Matrix.cons_val_succ', Matrix.cons_val_succ]
+    norm_num1
+
 theorem saved_residue_entries (t : ℝ) (i j k : Fin 5) :
     Res rates (fourForm (fun h => t * savedQ h)) i j k =
       t * C145N6Literal.directionTensor i.succ j.succ k.succ := by
@@ -29,26 +53,30 @@ theorem saved_residue_entries (t : ℝ) (i j k : Fin 5) :
     simp only [res_entry, eval_fourForm, div_eq_mul_inv]
     ring
   rw [scale]
-  congr 1
-  simp only [res_entry, eval_fourForm, xi_negative_node_factors, rates_di,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp only [rates, savedQ, C145N6Literal.directionTensor, Matrix.cons_val,
-      Matrix.cons_val_zero', Matrix.cons_val_succ', Matrix.cons_val_succ] <;> norm_num1
+  exact congrArg (t * ·) (C145N6Literal.of_ordered_triples
+    (fun x y z h => by
+      rw [saved_residue_swap_first x y z,
+        C145N6Literal.directionTensor_swap_first x.succ y.succ z.succ]
+      exact h)
+    (fun x y z h => by
+      rw [saved_residue_swap_last x y z,
+        C145N6Literal.directionTensor_swap_last x.succ y.succ z.succ]
+      exact h)
+    saved_residue_entries_ordered i j k)
 
 theorem ground_saved_residue (t : ℝ) :
     groundZero (Res rates (fourForm (fun h => t * savedQ h))) =
       fun i j k => t * C145N6Literal.directionTensor i j k := by
   funext i j k
   refine Fin.cases ?_ (fun i => ?_) i
-  · rw [groundZero_ground_first]
-    fin_cases j <;> fin_cases k <;> norm_num [C145N6Literal.directionTensor]
+  · rw [groundZero_ground_first, C145N6Literal.directionTensor_ground_first, mul_zero]
   · refine Fin.cases ?_ (fun j => ?_) j
-    · rw [groundZero_ground_second]
-      fin_cases i <;> fin_cases k <;> norm_num [C145N6Literal.directionTensor]
+    · rw [groundZero_ground_second, C145N6Literal.directionTensor_swap_first i.succ 0 k,
+        C145N6Literal.directionTensor_ground_first, mul_zero]
     · refine Fin.cases ?_ (fun k => ?_) k
-      · rw [groundZero_ground_output]
-        fin_cases i <;> fin_cases j <;> norm_num [C145N6Literal.directionTensor]
+      · rw [groundZero_ground_output, C145N6Literal.directionTensor_swap_last i.succ j.succ 0,
+          C145N6Literal.directionTensor_swap_first i.succ 0 j.succ,
+          C145N6Literal.directionTensor_ground_first, mul_zero]
       · exact saved_residue_entries t i j k
 
 theorem admissible_trace_residue_line (R : Poly) (hs : SymPoly R)

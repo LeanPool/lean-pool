@@ -12,3 +12,4 @@ public import LeanPool.HuangJafari.Factorization
 public import LeanPool.HuangJafari.FlatRectangle
 public import LeanPool.HuangJafari.Scaling
 public import LeanPool.HuangJafari.Statement
+public import LeanPool.HuangJafari.Submission

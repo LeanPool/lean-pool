@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-graph and graphon cases of Sidorenko's conjecture
+  description: Proves Sidorenko's homomorphism-density inequality for complete bipartite
+    graphs, even cycles, and trees in finite target graphs and in graphons on the
+    unit interval. Includes the finite path case, a graph consequence of the Blakley–Roy
+    inequality, and a transfer from symmetric matrix inequalities to graphon inequalities
+    through uniform step approximations.
+  authors:
+  - Eonwoo Yoo
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C35
+  - 05C05
+sources:
+- title: A correlation inequality for bipartite graphs
+  id: https://doi.org/10.1007/BF02988307
+  relationship: formalizes
+related_formalizations:
+- name: yooeonwoo/sidorenko-conjecture-cases-lean
+  id: https://github.com/yooeonwoo/sidorenko-conjecture-cases-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: ff6b550885f9a64971bfdcb8572c1699ab5f6b01.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite
+  - declaration: SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle
+  - declaration: SidorenkoConjecture.sidorenko_tree
+  - declaration: SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy
+  - declaration: SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon
+  - declaration: SidorenkoConjecture.sidorenko_even_cycle_graphon
+  - declaration: SidorenkoConjecture.sidorenko_tree_graphon
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp asymptotic bounds for runs of multiples in finite sets
+  description: For a finite set S of n positive integers, let k(S,a) be the least
+    positive integer k for which k*a is outside S. Proves an upper bound for every
+    such S and a matching positive lower bound attained by some set of every sufficiently
+    large cardinality n, establishing the extremal order n log n log log n. Contains
+    entropy and chain-compression upper bounds and two lower-bound constructions,
+    sharing definitions, prime estimates and padding. Preserves prime-weighted entropy
+    estimates, smooth-number constructions and abstract cardinality-preserving compression
+    lemmas.
+  authors:
+  - Jason Hoelscher-Obermaier
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11N25
+  - 11B75
+  - 05D05
+sources:
+- title: Runs of multiples in a finite set of integers
+  relationship: formalizes
+  id: https://github.com/jas-ho/runs-of-multiples-lean/blob/8b7e5f23534c321722725f78b6e64981557f0ef5/docs/runs-of-multiples.pdf
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Claude Opus 5.5 (AI; published by Jason Hoelscher-Obermaier)
+related_formalizations:
+- name: jas-ho/runs-of-multiples-lean
+  id: https://github.com/jas-ho/runs-of-multiples-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RunsOfMultiples.main_theorem
+  - declaration: RunsOfMultiples.main_theorem_alt
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: Claude Opus 5.5 (Lean proofs).'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

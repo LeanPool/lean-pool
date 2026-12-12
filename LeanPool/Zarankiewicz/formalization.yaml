@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Roman's Zarankiewicz bound and extremal incidence designs
+  description: Proves a denominator-cleared form of Roman's forbidden-rectangle inequality
+    for indexed incidence matrices and transfers it to Mathlib's graph-theoretic Zarankiewicz
+    function. For r ≤ k the inequality bounds the count of ones or edges. The development
+    describes equality before rounding, proves the extremal form of Čulík's many-column
+    formula with boundary cases, and extends Reiman's square construction to arbitrary
+    finite projective planes. A separate double count gives replication identities
+    for arbitrary-strength uniform indexed designs.
+  authors:
+  - Bibek Nagpal
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05D05
+  - 05B05
+  - 05B25
+sources:
+- title: Extremal Combinatorics in Lean
+  id: https://github.com/bibek-nagpal/extremal-combinatorics-lean/tree/a7c639d9b083a58e3743c27479ecb1af078c3066
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: bibek-nagpal/extremal-combinatorics-lean
+  id: https://github.com/bibek-nagpal/extremal-combinatorics-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: a7c639d9b083a58e3743c27479ecb1af078c3066.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Zarankiewicz.roman
+  - declaration: Zarankiewicz.roman_eq_iff
+  - declaration: SimpleGraph.zarankiewicz_roman
+  - declaration: Zarankiewicz.isGreatest_culik
+  - declaration: Configuration.ProjectivePlane.isGreatest_rectangleFree
+  - declaration: IncidenceSystem.IsUniform.replication_eq_div
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

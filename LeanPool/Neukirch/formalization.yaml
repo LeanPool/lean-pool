@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Neukirch''s Algebraic Number Theory: Hilbert ramification theory'
+  description: Formalizes Hilbert's ramification theory for Galois extensions of number
+    fields, including the fundamental identity and the decomposition and inertia groups,
+    ported from the jjdishere/neukirch project.
+  authors:
+  - Hu Yongle
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11R32
+  - 11S15
+  - 13B25
+sources:
+- title: 'Neukirch''s Algebraic Number Theory: Hilbert ramification theory'
+  id: https://doi.org/10.1007/978-3-662-03983-0
+  relationship: formalizes
+related_formalizations:
+- name: jjdishere/neukirch
+  id: https://github.com/jjdishere/neukirch
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NumberField.ramificationIdx_mul_inertiaDegOfIsGalois
+  - declaration: NumberField.finrank_eq_ramificationIdx_mul_inertiaDeg
+  - declaration: NumberField.IsMaximal_conjugates
+  - declaration: NumberField.DecompositionGroup_card_eq_ramificationIdx_mul_inertiaDeg
+  - declaration: NumberField.InertiaFieldAutEquivResidueFieldAut
+  - declaration: NumberField.InertiaGroup_card_eq_ramificationIdx
+  - declaration: Ideal.ramificationIdx_algebra_tower_of_eq
+  - declaration: Ideal.inertiaDeg_algebra_tower_of_eq
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Euler's pentagonal number theorem
+  description: Formalizes Euler's pentagonal number theorem as a generating-function
+    identity for power series and for real/complex numbers, with a partition-recurrence
+    corollary and a self-contained Franklin-style combinatorial proof.
+  authors:
+  - Weiyi Wang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11P81
+  - 05A17
+sources:
+- title: Euler's pentagonal number theorem
+  id: https://en.wikipedia.org/wiki/Pentagonal_number_theorem
+  relationship: formalizes
+related_formalizations:
+- name: wwylele/PentagonalNumberTheorem
+  id: https://github.com/wwylele/PentagonalNumberTheorem
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: pentagonalNumberTheorem_powerSeries
+  - declaration: Nat.Partition.sum_partition
+  - declaration: pentagonalNumberTheorem_complex
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

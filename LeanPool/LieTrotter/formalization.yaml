@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Lie–Trotter product formula with commutator scaling
+  description: Proves the Lie–Trotter product formula in a complete normed real algebra
+    with norm-one unit, with an explicit error bound proportional to the commutator.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46H30
+  - 47D06
+  - 15A16
+sources:
+- title: Lie–Trotter product formula with commutator scaling
+  id: https://github.com/zblore/lie-trotter-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: zblore/lie-trotter-lean
+  id: https://github.com/zblore/lie-trotter-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LieTrotter.norm_trotter_sub_le_commutator
+  - declaration: LieTrotter.trotter_product
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

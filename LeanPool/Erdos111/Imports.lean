@@ -22,6 +22,7 @@ public import LeanPool.Erdos111.Probability.Limit
 public import LeanPool.Erdos111.Probability.Minimax
 public import LeanPool.Erdos111.Reduction
 public import LeanPool.Erdos111.Statement
+public import LeanPool.Erdos111.Submission
 public import LeanPool.Erdos111.Successor
 public import LeanPool.Erdos111.Successor.Forcing
 public import LeanPool.Erdos111.Successor.Key

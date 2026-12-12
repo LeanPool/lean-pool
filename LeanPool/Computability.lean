@@ -23,7 +23,8 @@ import Mathlib.Tactic.NormNum.Pow
 Source: url:https://github.com/tannerduve/computability
 Authors: Tanner Duve, Elan Roth
 Status: verified
-Main declarations: `Computability.RecursiveIn`, `Computability.TuringDegree`
+Main declarations: `Computability.RecursiveIn`, `Computability.TuringDegree`,
+  `Computability.TuringDegree.sup_mk`
 Tags: computability, oracle-computability, turing-degrees, recursion-theory, arithmetical-hierarchy
 MSC: 03D30, 03D28
 -/

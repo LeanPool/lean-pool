@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Burkholder Martingale Transform Inequality
+  description: 'Formalizes Burkholder''s sharp Lp inequality for real-valued martingale
+    transforms: if `f` is a discrete martingale and `w` a predictable multiplier bounded
+    by `1`, then the Lp norm of the transform `w ⋆ₘ f` is at most `(pStar p - 1)`
+    times the Lp norm of `f`, where `pStar p` is the maximum of `p` and its conjugate
+    exponent. The proof builds the Burkholder special function as a majorant of the
+    relevant payoff in each exponent regime (`1 < p < 2`, `p = 2`, `p > 2`).'
+  authors:
+  - Daniel Smania
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60G42
+sources:
+- title: Boundary value problems and sharp inequalities for martingale transforms
+  id: https://doi.org/10.1214/aop/1176993220
+  relationship: formalizes
+  authors:
+  - Donald L. Burkholder
+related_formalizations:
+- name: SmaniaD/Burkholder
+  id: https://github.com/SmaniaD/Burkholder
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MeasureTheory.Lp_Burkholder_inequality_martingaleTransform
+  - declaration: MeasureTheory.martingaleTransform_martingale
+  - declaration: Majorants.exists_majorant_p_g_1
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

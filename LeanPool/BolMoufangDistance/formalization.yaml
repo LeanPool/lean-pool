@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Table distances for finite Bol and Moufang loops
+  description: Answers Drápal's quadraticity question for finite Bol and Moufang loops.
+    Distinct tables on n labels for either Bol convention differ in at least n cells,
+    and nonisomorphic examples of unbounded order attain n, including pairs in which
+    neither loop is flexible. Two Moufang tables differing in d cells are isomorphic
+    whenever 28d < n². The proof uses Hamming distances between translations, averaging
+    over factorizations, and rounding to a bijection.
+  authors:
+  - Yi Taifeng
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20N05
+sources:
+- title: Table distances for Bol and Moufang loops
+  relationship: formalizes
+  id: https://github.com/TaifengYi/Bol-loops-are-not-quadratic/blob/12fb717a2e8781e420aae4b922775b3fb3872cc8/manuscript/bol-moufang-distance.pdf
+  note: The manuscript is hosted in the upstream repository.
+related_formalizations:
+- name: TaifengYi/Bol-loops-are-not-quadratic
+  id: https://github.com/TaifengYi/Bol-loops-are-not-quadratic
+  relationship: adapts
+  note: 'Source revision recorded on import: 12fb717a2e8781e420aae4b922775b3fb3872cc8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BolDistance.leftBol_not_quadratic
+  - declaration: BolDistance.rightBol_not_quadratic
+  - declaration: BolDistance.leftBol_distance_lower_bound
+  - declaration: BolDistance.rightBol_distance_lower_bound
+  - declaration: BolDistance.inflexible_leftBol_exact_distance
+  - declaration: BolDistance.inflexible_rightBol_exact_distance
+  - declaration: MoufangDistance.moufang_isomorphic_of_close_tables
+  - declaration: MoufangDistance.moufang_quadratic
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

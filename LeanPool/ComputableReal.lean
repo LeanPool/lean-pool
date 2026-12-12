@@ -19,7 +19,7 @@ import Mathlib.Tactic.Positivity.Finset
 Source: arxiv:0805.2438, doi:10.1007/978-3-540-71067-7_21
 Authors: Alex Meiburg
 Status: verified
-Main declarations: `ComputableℝSeq`, `Computableℝ`, `IsComputable`
+Main declarations: `ComputableℝSeq`, `Computableℝ`, `IsComputable`, `ComputableℝSeq.equiv_iff`
 Tags: interval-arithmetic, real-numbers, cauchy-sequences, special-functions
 MSC: 65G40, 68V20
 -/

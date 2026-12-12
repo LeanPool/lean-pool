@@ -19,7 +19,8 @@ import Mathlib.Tactic.SetLike
 Source: url:https://emilyriehl.github.io/files/context.pdf
 Authors: Ivan Kobe
 Status: verified
-Main declarations: `CategoryTheory.FactorizationSystemCharacterization`
+Main declarations: `CategoryTheory.FactorizationSystemCharacterization`,
+  `CategoryTheory.factorization_iso_is_unique_slice`
 Tags: category-theory, factorization-systems, orthogonality
 MSC: 18A32, 18A40
 -/

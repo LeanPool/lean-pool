@@ -17,5 +17,6 @@ public import LeanPool.NemytskiiLebesgue.IntegralFunctional
 public import LeanPool.NemytskiiLebesgue.Lipschitz
 public import LeanPool.NemytskiiLebesgue.Nemytskii
 public import LeanPool.NemytskiiLebesgue.RealIso
+public import LeanPool.NemytskiiLebesgue.Submission
 public import LeanPool.NemytskiiLebesgue.Vitali
 public import LeanPool.NemytskiiLebesgue.WeakConvergence

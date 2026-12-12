@@ -464,6 +464,7 @@ public import LeanPool.AxQM.Postulates.PiTensorState
 public import LeanPool.AxQM.Postulates.QSystem
 public import LeanPool.AxQM.Postulates.StateSpace
 public import LeanPool.AxQM.Postulates.SystemIso
+public import LeanPool.AxQM.Submission
 public import LeanPool.AxQM.ToMathlib.Algebra.BigOperators.Fin
 public import LeanPool.AxQM.ToMathlib.Algebra.Group.Subgroup.InvolutionClosure
 public import LeanPool.AxQM.ToMathlib.Algebra.Ring.Equiv

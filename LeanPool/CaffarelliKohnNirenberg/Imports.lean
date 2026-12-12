@@ -1395,6 +1395,7 @@ public import LeanPool.CaffarelliKohnNirenberg.Statements.TheoremB
 public import LeanPool.CaffarelliKohnNirenberg.Statements.TheoremC
 public import LeanPool.CaffarelliKohnNirenberg.Statements.Theta
 public import LeanPool.CaffarelliKohnNirenberg.Statements.TimePartial
+public import LeanPool.CaffarelliKohnNirenberg.Submission
 public import LeanPool.CaffarelliKohnNirenberg.Witnesses.ForcedZero
 public import LeanPool.CaffarelliKohnNirenberg.Witnesses.LerayHopfZero
 public import LeanPool.CaffarelliKohnNirenberg.Witnesses.TrivialSolution

@@ -58,6 +58,7 @@ public import LeanPool.FourExponentials.SiegelEntrywise
 public import LeanPool.FourExponentials.SmallIrreducibleFactor
 public import LeanPool.FourExponentials.SmallPolynomialsOfColumn
 public import LeanPool.FourExponentials.SmallPolynomialsOfCounterexample
+public import LeanPool.FourExponentials.Submission
 public import LeanPool.FourExponentials.TranscendenceCriterion
 public import LeanPool.FourExponentials.TranscendenceCriterionContinuous
 public import LeanPool.FourExponentials.TrdegAdjoinLeOneOfIsAlgebraicAdjoin

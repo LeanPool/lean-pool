@@ -104,3 +104,4 @@ public import LeanPool.RareSubtreePatterns.Stable.ToolkitProof
 public import LeanPool.RareSubtreePatterns.Stable.WalkCF
 public import LeanPool.RareSubtreePatterns.Statements.Defs
 public import LeanPool.RareSubtreePatterns.Statements.Main
+public import LeanPool.RareSubtreePatterns.Submission

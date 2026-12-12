@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp symmetric Poincaré inequality for the complex Ginibre log-gas
+  description: Proves the sharp Poincaré inequality for symmetric observables in the
+    weighted weak-H¹ domain, using ordinary distributional gradients on the collision-free
+    open set, of the complex Ginibre log-gas, with exhaustive affine equality cases,
+    and the two Hermite sum-of-squares deficit identities on the real symmetric generator
+    graph. Also formalizes the paper's three proofs of the inequality, namely the
+    original Section 2 analytic route on the smooth compact core and the Section 3
+    spectral and Section 4 Hermite–Slater routes on the weak-H¹ domain. Proves the
+    differential deficits of Theorem 1.10 with ordinary distributional second dbar
+    derivatives, by the Hermite and by the Bochner–Kodaira routes; the Section 2 lemmas
+    (sharp Gaussian dbar gap and equality space, canonical minimum-norm dbar solutions,
+    closedness of the entire L² space, global Vandermonde division of entire alternating
+    functions, holomorphic–antiholomorphic projection geometry); the Gamma law of
+    the recentered radius; Hermite–Laguerre polynomial eigenfunctions, spectrum containment
+    and polynomial-sector incompleteness; unbounded pointwise curvature; the radial
+    log-Sobolev inequality; and the Appendix A core-closure and zero-capacity lemmas.
+    Through the Gaussian matrix lift, proves the eigenvector-overlap variance and
+    entropy inequalities of Theorem 1.13, including the Gaussian matrix Poincaré inequality.
+    Builds Brownian stochastic-integration and finite-dimensional Itô infrastructure,
+    and proves the joint Gamma law of the two equilibrium radii, the nonsymmetric
+    constant lower bound (n+1)/4 and the non-holomorphy of the squared radius. Constructs
+    the maximal Brownian-driven solution of the Ginibre Langevin equation, proves
+    stationarity of the Ginibre law along its whole future path, and identifies its
+    transition Laplace transform with the analytic resolvent of the full generator.
+    Proves global noncollision of the original Brownian-driven dynamics, its dynamical
+    factorization into two independent CIR radii (Theorem 1.3), stationarity of their
+    Gamma product law, and identification of the transition semigroup with the analytic
+    generator evolution. For nonquadratic rotation-invariant potentials (Theorem 1.14),
+    proves the symmetric Poincaré inequality under a Laplacian lower bound and the
+    radial log-Sobolev inequality under strong convexity, including an internal proof
+    of the strongly convex Bakry–Émery log-Sobolev inequality. Finally proves the
+    literal pointwise Γ₂ form of Theorem 1.9 and its curvature reformulation, the
+    spectral support of the generator, unstopped CIR equations, the strong Markov
+    property and ergodicity of the dynamics, the ordinary-H¹ form domain, the Gaussian
+    number-operator spectrum, and the auxiliary Brascamp–Lieb, GUE, local Dolbeault,
+    weighted entire-space, Gram–Schmidt and analyticity assertions.
+  authors:
+  - Djalil Chafaï
+  license: MIT
+classification:
+  msc2020:
+  - 60E15
+  - 60B20
+  - 46E35
+sources:
+- title: An optimal Poincaré inequality for the complex Ginibre log-gas
+  id: https://arxiv.org/abs/2608.19358v2
+  relationship: formalizes
+  authors:
+  - Djalil Chafaï
+related_formalizations:
+- name: djalilchafai/ginibre-poincare
+  id: https://github.com/djalilchafai/ginibre-poincare
+  relationship: adapts
+  note: 'Source revision recorded on import: a1b2ba84e7dad8ba11b5c49a18b986a762a00a41.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GinibrePoincare.ginibre_symmetric_weak_poincare
+  - declaration: GinibrePoincare.ginibreEquality_full_weak_affine_iff
+  - declaration: GinibrePoincare.fullTheoremOneNine_named
+  - declaration: GinibrePoincare.fullMainAnalyticProof
+  - declaration: GinibrePoincare.spectral_ginibre_symmetric_weak_poincare
+  - declaration: GinibrePoincare.slater_ginibre_symmetric_weak_poincare
+  - declaration: GinibrePoincare.fullTheoremOneTenSchwartz
+  - declaration: GinibrePoincare.bochnerKodairaTheoremOneTen
+  - declaration: GinibrePoincare.radialObservable_ginibre_gamma
+  - declaration: GinibrePoincare.polynomialEigenfunction_eigenvalue_equation_atSpeed
+  - declaration: GinibrePoincare.ginibreFullGeneratorAtSpeed_all_positive_n_spectrum_containment
+  - declaration: GinibrePoincare.polynomialSector_incomplete
+  - declaration: GinibrePoincare.ginibre_pointwise_bakry_emery_curvature_unbounded_below
+  - declaration: GinibrePoincare.ginibre_pointwise_mean_curvature
+  - declaration: GinibrePoincare.radial_sobolev_lsi
+  - declaration: GinibrePoincare.gaussianSchwartzDbar_entire_gap
+  - declaration: GinibrePoincare.gaussianVolumeClosedForm_canonicalSolvability
+  - declaration: GinibrePoincare.entire_alternating_vandermonde_factorization
+  - declaration: GinibrePoincare.ginibreDivisibleEntire_real_centered_geometry
+  - declaration: GinibrePoincare.ginibreComplexSmoothCore_closure_equivalence
+  - declaration: GinibrePoincare.ginibreCollisionSet_capacity_zero
+  - declaration: GinibrePoincare.correspondenceMatrix_theorem_1_13
+  - declaration: GinibrePoincare.fullMatrixLift_functional_inequalities
+  - declaration: GinibrePoincare.matrixSpectralLift_finite_overlap_gaussian_poincare
+  - declaration: GinibrePoincare.matrixGaussian_poincare_compactC1
+  - declaration: GinibrePoincare.ginibreTwoRadius_equilibrium_gamma_product
+  - declaration: GinibrePoincare.ginibre_nonsymmetric_poincare_constant_lower_bound
+  - declaration: GinibrePoincare.ginibreSquaredNormL2_not_holomorphic
+  - declaration: GinibrePoincare.ginibreBrownian_equilibrium_original_whole_future_stationary
+  - declaration: GinibrePoincare.ginibreOriginalStochasticL2Resolvent_eq_analytic
+  - declaration: GinibrePoincare.ginibreBrownianMaximalProcess_global_original_solution
+  - declaration: GinibrePoincare.ginibreBrownian_full_two_radius_independent_CIR_realization
+  - declaration: GinibrePoincare.ginibreBrownian_original_transition_eq_paper_ae
+  - declaration: GinibrePoincare.ginibreOriginalEquilibrium_two_radius_gamma_product
+  - declaration: GinibrePoincare.fullNonQuadraticPotentialTheorem
+  - declaration: GinibrePoincare.bakryEmeryConfigurationGibbs_square_lsi
+  - declaration: GinibrePoincare.fullTheoremOneNinePointwiseGamma
+  - declaration: GinibrePoincare.correspondence_poincare_iff_integrated_pointwise_curvature
+  - declaration: GinibrePoincare.spectral_ginibre_full_generator_spectrum_support
+  - declaration: GinibrePoincare.correspondence_ginibre_global_independent_CIR_equations
+  - declaration: GinibrePoincare.correspondence_ginibre_continuous_strongMarkov
+  - declaration: GinibrePoincare.correspondenceOperatorEvolution_ergodic
+  - declaration: GinibrePoincare.correspondenceFriedrichsSquareRoot_domain_ordinary_H1
+  - declaration: GinibrePoincare.correspondenceOperatorNumber_spectrum_iff
+  - declaration: GinibrePoincare.correspondenceBrascampLieb_weak_probability_variance
+  - declaration: GinibrePoincare.gueFull_C1_H1_inequalities
+  - declaration: GinibrePoincare.localDolbeault_locallyL2
+  - declaration: GinibrePoincare.positiveWeightEntire_tendstoLocallyUniformly
+  - declaration: GinibrePoincare.gaussian_tensor_mixed_monomial_gramSchmidt
+  - declaration: GinibrePoincare.gaussianGapEqualitySpace_real_analytic_representative
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

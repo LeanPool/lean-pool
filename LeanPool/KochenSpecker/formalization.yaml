@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Kochen–Specker theorem in every finite dimension
+  description: Rules out Boolean valuations that mark exactly one vector in each orthonormal
+    basis of a real or complex inner product space of dimension at least three. The
+    proof checks a case-split certificate for Peres's rays, propagates nonexistence
+    by restriction to orthogonal complements, and includes a second proof from Cabello's
+    parity construction beginning in dimension four.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P13
+  - 46C05
+sources:
+- title: The Problem of Hidden Variables in Quantum Mechanics
+  id: https://doi.org/10.1512/iumj.1968.17.17004
+  relationship: formalizes
+related_formalizations:
+- name: zblore/kochen-specker-lean
+  id: https://github.com/zblore/kochen-specker-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: a9f552a11188809b15ba14ef2db5a2a8ecd3c83b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KochenSpecker.kochen_specker
+  - declaration: KochenSpecker.not_isValuation
+  - declaration: KochenSpecker.kochen_specker_of_four_le
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

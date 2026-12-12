@@ -26,3 +26,4 @@ public import LeanPool.IsoGraph.Canon.Search
 public import LeanPool.IsoGraph.Canon.Spec
 public import LeanPool.IsoGraph.ForMathlib.Array
 public import LeanPool.IsoGraph.ForMathlib.Bits
+public import LeanPool.IsoGraph.Submission

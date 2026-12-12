@@ -22,6 +22,7 @@ status: verified
 provenance: mix
 main_declarations:
 - LeanPool.EilenbergZilber.BisimplicialObject.eilenbergZilber
+- LeanPool.EilenbergZilber.BisimplicialObject.normalizedAW_shuffle_eq
 main_results:
 - declaration: LeanPool.EilenbergZilber.BisimplicialObject.eilenbergZilber
   informal: For every bisimplicial object X in an abelian category, the total complex
@@ -41,6 +42,9 @@ main_results:
   source_ref: Eilenberg–Mac Lane, "On the groups H(Π, n), II", Ann. of Math. 60 (1954),
     49–139, Theorem 2.1a, stated there for products of complexes and generalized here
     to an arbitrary bisimplicial object in an abelian category.
+- declaration: LeanPool.EilenbergZilber.BisimplicialObject.normalizedAW_shuffle_eq
+  informal: The composite of the normalized Alexander–Whitney and shuffle maps agrees
+    with the ordinary composite bracketed by normalized-chain inclusion and retraction.
 tags:
 - eilenberg-zilber
 - bisimplicial-objects

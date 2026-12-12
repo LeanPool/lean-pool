@@ -23,5 +23,6 @@ public import LeanPool.Rupert.Quaternion
 public import LeanPool.Rupert.Set
 public import LeanPool.Rupert.SnubCube
 public import LeanPool.Rupert.Square
+public import LeanPool.Rupert.Submission
 public import LeanPool.Rupert.Tetrahedron
 public import LeanPool.Rupert.TriakisTetrahedron

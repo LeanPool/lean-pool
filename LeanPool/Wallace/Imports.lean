@@ -41,6 +41,7 @@ public import LeanPool.Wallace.RationalTriangularPreprocess
 public import LeanPool.Wallace.RealMain
 public import LeanPool.Wallace.Result
 public import LeanPool.Wallace.SeparationInterface
+public import LeanPool.Wallace.Submission
 public import LeanPool.Wallace.TorsionFreeCoordinate
 public import LeanPool.Wallace.TransfiniteExtension
 public import LeanPool.Wallace.TriangularPreprocess

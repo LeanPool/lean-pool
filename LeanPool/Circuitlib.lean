@@ -14,7 +14,8 @@ public import LeanPool.Circuitlib.Circuit.Category.Sequential
 Source: arxiv:2201.10456, url:https://github.com/matthunz/circuitlib
 Authors: Matt Hunzinger
 Status: verified
-Main declarations: `Circuit.SequentialCircuitCategory.instSymmetricCategory`
+Main declarations: `Circuit.SequentialCircuitCategory.instSymmetricCategory`,
+  `Circuit.SequentialCircuitCategory.triangle`
 Tags: circuits, hardware, category-theory, combinational, sequential
 MSC: 18M05, 68Q60, 94C11
 -/

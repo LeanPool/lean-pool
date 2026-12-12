@@ -21,3 +21,4 @@ public import LeanPool.BrooksSubcubic.K4Free
 public import LeanPool.BrooksSubcubic.Main
 public import LeanPool.BrooksSubcubic.NoCutTriple
 public import LeanPool.BrooksSubcubic.NonRegular
+public import LeanPool.BrooksSubcubic.Submission

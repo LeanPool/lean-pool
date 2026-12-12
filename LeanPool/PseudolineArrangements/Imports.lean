@@ -17,3 +17,4 @@ public import LeanPool.PseudolineArrangements.FlagSystem
 public import LeanPool.PseudolineArrangements.Orientability
 public import LeanPool.PseudolineArrangements.Realizable
 public import LeanPool.PseudolineArrangements.Regular
+public import LeanPool.PseudolineArrangements.Submission

@@ -8,15 +8,20 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
+import yaml
 
 from lean_pool.ci_cache import (
     CACHE_PREFIXES,
     REPLACEMENT_SETTLING,
     build_revision,
+    compiled_dependency_modules,
+    local_roots,
     obsolete_caches,
     obsolete_main_caches,
     prune_cache,
 )
+
+REPOSITORY = Path(__file__).resolve().parents[2]
 
 
 def _commit(root: Path) -> None:
@@ -397,3 +402,149 @@ def test_record_listed_on_two_pages_is_deleted_once(monkeypatch):
         ["gh", "api", "--method", "DELETE", f"repos/owner/repo/actions/caches/{index}"]
         for index in (0, 1)
     ]
+
+
+def test_local_roots_come_from_the_lakefile(tmp_path):
+    """Libraries and executables of this package are not dependencies."""
+    (tmp_path / "lakefile.toml").write_text(
+        """
+[[require]]
+name = "TauCeti"
+
+[[lean_lib]]
+name = "LeanPool"
+globs = ["LeanPool.*"]
+
+[[lean_lib]]
+name = "LeanPoolLinters"
+roots = ["LeanPoolLinters", "Extra.Checks"]
+
+[[lean_exe]]
+name = "mk_all"
+root = "ProjectIndexes"
+
+[[lean_exe]]
+name = "plain"
+"""
+    )
+    assert local_roots(tmp_path) == {
+        "LeanPool",
+        "LeanPoolLinters",
+        "Extra",
+        "ProjectIndexes",
+        "plain",
+    }
+    assert local_roots(REPOSITORY) == {"LeanPool", "LeanPoolLinters", "ProjectIndexes"}
+
+
+def test_only_compiled_modules_of_other_packages_count():
+    """A dependency module compiled here is one that the saved cache lacks."""
+    log = """\
+info: mathlib: checking out revision
+\u2714 [38768/43644] Built TauCeti.Algebra.Polynomial.BigOperators (4.1s)
+\u2139 [38769/43644] Built TauCeti.FieldTheory.IsSepClosed (1.0s)
+\u26a0 [38770/43644] Built Counterexamples.SorgenfreyLine (3.8s)
+\u2714 [38771/43644] Built TauCeti.Algebra.Polynomial.BigOperators:c.o (0.2s)
+\u2714 [38772/43644] Built LeanPool.Erdos1127.Main (12s)
+\u2714 [38773/43644] Built LeanPoolLinters (2s)
+\u2714 [38774/43644] Built ProjectIndexes (2s)
+\u2714 [38775/43644] Replayed TauCeti.Replayed.Only
+\u2716 [38776/43644] Building TauCeti.Failed.Module
+trace: Built TauCeti.Mentioned.In.Output
+Build completed successfully (43644 jobs).
+"""
+    local = {"LeanPool", "LeanPoolLinters", "ProjectIndexes"}
+    assert compiled_dependency_modules(log, local) == 3
+    assert compiled_dependency_modules("", local) == 0
+    pool_only = """\
+\u2714 [1/6] Built LeanPool.A (1s)
+\u2714 [2/6] Built LeanPoolLinters (1s)
+\u2714 [3/6] Built ProjectIndexes (1s)
+\u2714 [4/6] Built mk_all:exe (1s)
+\u2714 [5/6] Built DependencyLibrary:static (1s)
+\u2714 [6/6] Built DependencyLibrary:shared (1s)
+"""
+    assert compiled_dependency_modules(pool_only, local) == 0
+
+
+@pytest.mark.parametrize("facet", ["irArts", "c.o", "bc.o"])
+def test_compiled_module_facets_count_even_if_elaboration_was_reused(facet):
+    """Count generated module artifacts even when Lake reused elaboration."""
+    log = (
+        "\u2714 [1/2] Replayed Dependency.Module\n"
+        f"\u2714 [2/2] Built Dependency.Module:{facet} (1s)"
+    )
+    assert compiled_dependency_modules(log, {"LeanPool"}) == 1
+
+
+def test_dependency_retirement_waits_for_a_complete_settled_replacement():
+    """An absent, incomplete, or uploading generation leaves the cache available."""
+    legacy, replacement = _main_builds(120, 15)
+    legacy["key"] = "LeanDependencies-v1-Linux-examplepin"
+    replacement["key"] = legacy["key"] + "-123-1-archive"
+    settled = NOW - REPLACEMENT_SETTLING
+    assert obsolete_main_caches([legacy], settled) == []
+    assert obsolete_main_caches([legacy, replacement], settled) == []
+    assert (
+        obsolete_main_caches([legacy, {**replacement, "size_in_bytes": 0}], NOW) == []
+    )
+    assert obsolete_main_caches([legacy, replacement], NOW) == [legacy["id"]]
+
+
+def test_main_refreshes_the_dependency_cache_under_a_new_key():
+    """Verify the new pin-compatible archive and keep retirement asynchronous."""
+    workflow = REPOSITORY / ".github/workflows/lean_action_ci.yml"
+    jobs = yaml.safe_load(workflow.read_text())["jobs"]
+    for job in ("build", "finalize"):
+        steps = jobs[job]["steps"]
+        names = [step.get("name") for step in steps]
+        count = names.index("Count dependency modules this build compiled")
+        assert names[count + 1 : count + 4] == [
+            "Save Lean dependencies",
+            "Verify Lean dependencies cache",
+            "Remove Lean dependencies before saving the pool build",
+        ]
+        counting, save, verification = steps[count : count + 3]
+        restore = steps[names.index("Restore Lean dependencies")]
+        pin = restore["with"]["restore-keys"].strip()
+        assert restore["with"]["key"] == pin + "-"
+        assert set(counting["if"].split(" && ")) == {
+            "always()",
+            "github.ref == 'refs/heads/main'",
+            "steps.compilation.outcome == 'success'",
+            "steps.dependency-cache.outputs.cache-matched-key != ''",
+        }
+        assert counting["id"] == "dependency-builds"
+        counter = next(
+            line for line in counting["run"].splitlines() if "ci_cache" in line
+        )
+        assert counter.strip().startswith(
+            "if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds"
+            " --log lean-build.log"
+        )
+        assert "|" not in counter
+        assert '"$GITHUB_OUTPUT"' in counting["run"]
+        assert "::warning title=Dependency cache not checked::" in counting["run"]
+        assert save["id"] == "save-dependencies"
+        assert " ".join(save["if"].split()) == (
+            "always() && github.ref == 'refs/heads/main' && "
+            "(steps.dependency-builds.outputs.outdated == 'true' || "
+            "(steps.mathlib-cache.outcome == 'success' && "
+            "steps.dependency-cache.outputs.cache-matched-key == ''))"
+        )
+        assert save["uses"].startswith("actions/cache/save@")
+        assert save["with"]["path"] == restore["with"]["path"]
+        assert save["with"]["key"] == (
+            pin + "-${{ github.run_id }}-${{ github.run_attempt }}-archive"
+        )
+        assert verification["if"] == (
+            "always() && steps.save-dependencies.outcome == 'success'"
+        )
+        assert verification["uses"] == restore["uses"]
+        assert verification["with"] == {
+            **save["with"],
+            "lookup-only": True,
+            "fail-on-cache-miss": True,
+        }
+        assert verification["continue-on-error"] is True
+        assert not any("gh cache delete" in step.get("run", "") for step in steps)

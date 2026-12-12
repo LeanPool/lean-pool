@@ -60,3 +60,4 @@ public import LeanPool.AsymptoticTrianglePacking.Internal.Tight.TightRound
 public import LeanPool.AsymptoticTrianglePacking.Internal.TightSchedule
 public import LeanPool.AsymptoticTrianglePacking.Internal.WeightedBoundedEdges
 public import LeanPool.AsymptoticTrianglePacking.Main
+public import LeanPool.AsymptoticTrianglePacking.Submission

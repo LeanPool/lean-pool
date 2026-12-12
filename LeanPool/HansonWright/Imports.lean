@@ -15,3 +15,4 @@ public import LeanPool.HansonWright.Probability.Moments.Cumulant
 public import LeanPool.HansonWright.Probability.Moments.Exponential
 public import LeanPool.HansonWright.Probability.Process.FiniteMaximum
 public import LeanPool.HansonWright.Probability.Process.SubGaussian
+public import LeanPool.HansonWright.Submission

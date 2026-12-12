@@ -18,4 +18,5 @@ public import LeanPool.GrothendieckBessel.MainTheorem
 public import LeanPool.GrothendieckBessel.ProbabilityMoments
 public import LeanPool.GrothendieckBessel.RealConvex
 public import LeanPool.GrothendieckBessel.StepFunctions
+public import LeanPool.GrothendieckBessel.Submission
 public import LeanPool.GrothendieckBessel.UnitIntervalRealization

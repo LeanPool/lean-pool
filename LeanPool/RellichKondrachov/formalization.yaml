@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rellich–Kondrachov compact embedding theorem
+  description: 'Formalizes the Rellich–Kondrachov compact embedding theorem: the Sobolev
+    embedding H¹ → L² is a compact operator on compact Riemannian manifolds. The proof
+    builds the Euclidean core (compactness of the H¹ → L² inclusion on a fixed compact
+    support via the Fréchet–Kolmogorov criterion and the H¹ translation estimate ‖τₐu
+    − u‖₂ ≤ ‖a‖ · ‖∇u‖₂), glues chart contributions over a finite atlas, and specializes
+    to the Levi-Civita Riemannian volume measure.'
+  authors:
+  - Adam Benenson
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46E35
+sources:
+- title: Rellich–Kondrachov compact Sobolev embedding theorem
+  id: https://github.com/abenenson/rellich-kondrachov
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: abenenson/rellich-kondrachov
+  id: https://github.com/abenenson/rellich-kondrachov
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RellichKondrachov.Geometry.Manifold.Sobolev.exists_riemannianFiniteChartData
+  - declaration: RellichKondrachov.Geometry.Manifold.Sobolev.RiemannianFiniteChartData.isCompactOperator_h1ToL2_riemannianVolume
+  - declaration: RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.isCompactOperator_h1OnToL2
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

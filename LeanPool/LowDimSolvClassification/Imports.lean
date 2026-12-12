@@ -16,4 +16,5 @@ public import LeanPool.LowDimSolvClassification.InstancesLowDim
 public import LeanPool.LowDimSolvClassification.LemmasDim3
 public import LeanPool.LowDimSolvClassification.QuotientSolvable
 public import LeanPool.LowDimSolvClassification.Semidirect
+public import LeanPool.LowDimSolvClassification.Submission
 public import LeanPool.LowDimSolvClassification.Tactics

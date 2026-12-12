@@ -31,5 +31,6 @@ public import LeanPool.CircuitComplexity.Nondeterminism
 public import LeanPool.CircuitComplexity.Nondeterminism.Defs
 public import LeanPool.CircuitComplexity.Schnorr
 public import LeanPool.CircuitComplexity.Shannon
+public import LeanPool.CircuitComplexity.Submission
 public import LeanPool.CircuitComplexity.Valiant
 public import LeanPool.CircuitComplexity.XOR

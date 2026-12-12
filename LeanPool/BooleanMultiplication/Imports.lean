@@ -84,3 +84,4 @@ public import LeanPool.BooleanMultiplication.N4.Target
 public import LeanPool.BooleanMultiplication.N4.TwoForm
 public import LeanPool.BooleanMultiplication.N4.UsefulWitness
 public import LeanPool.BooleanMultiplication.SmallCases
+public import LeanPool.BooleanMultiplication.Submission

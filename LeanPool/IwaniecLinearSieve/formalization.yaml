@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Iwaniec's linear sieve and Jacobsthal's bound
+  description: Proves an absolute O((r log r)^2) bound for any run of consecutive
+    integers covered by r distinct primes, using the Rosser-Iwaniec linear sieve at
+    the sifting limit. Preserves the combinatorial sieve, delay-equation majorants,
+    prime-sum estimates and the proved strong prime-number-theorem dependency. This
+    imports the dependency closure of the Jacobsthal corollary, rather than claiming
+    the upstream formalizations of both papers in full.
+  authors:
+  - Jason Davies
+  - PrimeNumberTheoremAnd contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11N35
+  - 11N36
+  - 11N25
+sources:
+- title: On the problem of Jacobsthal
+  id: https://doi.org/10.1515/dema-1978-0121
+  relationship: formalizes
+  authors:
+  - Henryk Iwaniec
+related_formalizations:
+- name: jasondavies/iwaniec-linear-sieve
+  id: https://github.com/jasondavies/iwaniec-linear-sieve
+  relationship: adapts
+  note: 'Source revision recorded on import: c8d01549d2ae640b36ec198c1f0f6495f1b036cf.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: IwaniecLinearSieve.iwaniecBound
+  - declaration: IwaniecLinearSieve.shiftedSieve
+  - declaration: IwaniecLinearSieve.linearSieveEstimate
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

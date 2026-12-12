@@ -11,3 +11,4 @@ public import LeanPool.Isoperimetric.Basic
 public import LeanPool.Isoperimetric.BrunnMinkowski
 public import LeanPool.Isoperimetric.Isoperimetric
 public import LeanPool.Isoperimetric.PrekopaLeindler
+public import LeanPool.Isoperimetric.Submission

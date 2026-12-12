@@ -408,14 +408,13 @@ private theorem compact_support_algebraic_order_null [CompleteSpace E] (p : Expo
     (hq : ∀ n, 0 ≤ q n) (hmono : Monotone (fun n => ofFVL p (E := E) (q n)))
     (hpoint : ∀ ψ, IsLUB (Set.range fun n => fvlFunction (q n) ψ) (support K ψ))
     (e : E) : DecreasesToZero (fun n => ofFVL p (E := E) ((|FVLv.of e| - q n) ⊔ 0)) := by
-  have hpos (n : ℕ) : (0 : Free p E) ≤ ofFVL p (E := E) (q n) :=
-    (ofFVL p (E := E)).map_nonneg (hq n)
-  have hpoint' (ψ : Dual E) :
-      IsLUB (Set.range fun n => ofFVL p (E := E) (q n) ψ) (support K ψ) := by
-    simpa only [ofFVL_apply] using hpoint ψ
-  have hnull := compact_support_order_null p hp K hne hac hc hinf
-    (fun n => ofFVL p (E := E) (q n)) hpos hmono hpoint' e
-  simpa only [ofFVL_positive_difference] using hnull
+  let f : ℕ → Free p E := (ofFVL p (E := E)).toFun ∘ q
+  have hpos (n : ℕ) : 0 ≤ f n := (ofFVL p (E := E)).map_nonneg (hq n)
+  have hpoint' (ψ : Dual E) : IsLUB (Set.range fun n => f n ψ) (support K ψ) := by
+    simpa only [f, Function.comp_apply, VecLatHom.toFun_eq_coe, ofFVL_apply] using hpoint ψ
+  have hnull := compact_support_order_null p hp K hne hac hc hinf f hpos hmono hpoint' e
+  simpa only [ofFVL_positive_difference, f, Function.comp_apply, VecLatHom.toFun_eq_coe]
+    using hnull
 
 private theorem failure_witness_of_compact_support [CompleteSpace E] (p : Exponent)
     (hp : p.IsFinite) (M : Submodule ℝ E) (hM : IsClosed (M : Set E))
@@ -509,20 +508,18 @@ theorem poe_necessity [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     apply isLUB_of_tendsto_atTop _ (hsum ψ).hasSum.tendsto_sum_nat
     exact monotone_nat_of_le_succ fun n => by
       simpa only [Finset.sum_range_succ, le_add_iff_nonneg_right] using hspos ψ n
-  let r (n : ℕ) := induced p M.subtypeL (ofFVL p (E := M) (finiteSupport (A n)))
+  let inclusionMap : VecLatHom (FVL M) (Free p E) :=
+    (induced p (E := E) (F := M) M.subtypeL).toVecLatHom.comp (ofFVL p (E := M))
+  let r (n : ℕ) : Free p E := inclusionMap (finiteSupport (A n))
   have hrsum : Summable r :=
     Summable.of_norm (Summable.of_nonneg_of_le (fun n => norm_nonneg _)
       (fun n => (hsmall n).le) summable_geometric_two)
-  have hrpos (n : ℕ) : 0 ≤ r n :=
-    (induced p M.subtypeL).toVecLatHom.map_nonneg
-      ((ofFVL p (E := M)).map_nonneg (finiteSupport_nonneg (A n)))
-  have hqimage (n : ℕ) :
-      induced p M.subtypeL (ofFVL p (E := M) (q n)) = ∑ k ∈ Finset.range n, r k := by
-    simp only [q, r, map_sum]
-  have hlim :
-      Tendsto (fun n => induced p M.subtypeL (ofFVL p (E := M) (q n))) atTop (𝓝 (∑' n, r n)) := by
+  have hrpos (n : ℕ) : 0 ≤ r n := inclusionMap.map_nonneg (finiteSupport_nonneg (A n))
+  have hqimage (n : ℕ) : inclusionMap (q n) = ∑ k ∈ Finset.range n, r k :=
+    map_sum inclusionMap _ _
+  have hlim : Tendsto (fun n => inclusionMap (q n)) atTop (𝓝 (∑' n, r n)) := by
     simpa only [hqimage] using hrsum.hasSum.tendsto_sum_nat
-  have hupper (n : ℕ) : induced p M.subtypeL (ofFVL p (E := M) (q n)) ≤ ∑' k, r k := by
+  have hupper (n : ℕ) : inclusionMap (q n) ≤ ∑' k, r k := by
     rw [hqimage]
     exact hrsum.sum_le_tsum _ (fun k _ => hrpos k)
   have : Nontrivial M := by

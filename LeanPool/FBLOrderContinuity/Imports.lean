@@ -40,4 +40,5 @@ public import LeanPool.FBLOrderContinuity.Model
 public import LeanPool.FBLOrderContinuity.Order
 public import LeanPool.FBLOrderContinuity.ParameterWitness
 public import LeanPool.FBLOrderContinuity.Parameters
+public import LeanPool.FBLOrderContinuity.Submission
 public import LeanPool.FBLOrderContinuity.Support

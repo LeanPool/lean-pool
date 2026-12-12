@@ -39,6 +39,7 @@ public import LeanPool.KloostermanWeil.Stepanov.PrimeWeilBridge
 public import LeanPool.KloostermanWeil.Stepanov.ScalarExtensionSum
 public import LeanPool.KloostermanWeil.Stepanov.SpecializedCurve
 public import LeanPool.KloostermanWeil.Stepanov.SpectralBound
+public import LeanPool.KloostermanWeil.Submission
 public import LeanPool.KloostermanWeil.Weil
 public import LeanPool.KloostermanWeil.Weil.ChineseRemainderAndCompletion
 public import LeanPool.KloostermanWeil.Weil.Contracts

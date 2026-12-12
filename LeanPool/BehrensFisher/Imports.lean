@@ -14,4 +14,5 @@ public import LeanPool.BehrensFisher.Measurability
 public import LeanPool.BehrensFisher.Model
 public import LeanPool.BehrensFisher.PlugIn
 public import LeanPool.BehrensFisher.Student
+public import LeanPool.BehrensFisher.Submission
 public import LeanPool.BehrensFisher.Threshold

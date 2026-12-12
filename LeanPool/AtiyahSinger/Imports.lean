@@ -82,6 +82,7 @@ public import LeanPool.AtiyahSinger.Geometry.TangentCharacteristicClasses
 public import LeanPool.AtiyahSinger.Geometry.TangentMetric
 public import LeanPool.AtiyahSinger.Geometry.ZeroRankBundle
 public import LeanPool.AtiyahSinger.Reuse.Poincare.CompactDisk
+public import LeanPool.AtiyahSinger.Submission
 public import LeanPool.AtiyahSinger.Topology.AffineSimplexChains
 public import LeanPool.AtiyahSinger.Topology.AffineSimplexReversal
 public import LeanPool.AtiyahSinger.Topology.AffineSimplexSubdivision

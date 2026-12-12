@@ -236,8 +236,10 @@ public import LeanPool.DistinctDistances.S4CertificateCase57
 public import LeanPool.DistinctDistances.S4CertificateCase58
 public import LeanPool.DistinctDistances.S4CertificateCase59
 public import LeanPool.DistinctDistances.S4CertificateCases
+public import LeanPool.DistinctDistances.S4CertificateIntegerRows
 public import LeanPool.DistinctDistances.S4CertificateKernelReplay
 public import LeanPool.DistinctDistances.S4CertificateParams
+public import LeanPool.DistinctDistances.S4CertificateSharedEntries
 public import LeanPool.DistinctDistances.S4CertificateSummaryElab
 public import LeanPool.DistinctDistances.S4ChordCover
 public import LeanPool.DistinctDistances.S4ChordTable
@@ -259,4 +261,5 @@ public import LeanPool.DistinctDistances.S4SoundMoment
 public import LeanPool.DistinctDistances.S4SoundPalette
 public import LeanPool.DistinctDistances.SecondMomentLowerSum
 public import LeanPool.DistinctDistances.ShortChainRowFacts
+public import LeanPool.DistinctDistances.Submission
 public import LeanPool.DistinctDistances.ThinAnnulus

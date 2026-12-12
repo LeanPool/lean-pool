@@ -21,6 +21,7 @@ public import LeanPool.Komlos.Pullback
 public import LeanPool.Komlos.ShiftDistance
 public import LeanPool.Komlos.SignedSums
 public import LeanPool.Komlos.Split
+public import LeanPool.Komlos.Submission
 public import LeanPool.Komlos.Tent
 public import LeanPool.Komlos.Translation
 public import LeanPool.Komlos.Transport

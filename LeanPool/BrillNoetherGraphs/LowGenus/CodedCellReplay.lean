@@ -38,16 +38,23 @@ def constantWitnessCell {vertices edges : ℕ} (core : Core vertices edges)
     (witness : AnchorWitness edges vertices edges) : CoordinateCell core :=
   { divisor := fun _ => 0, witness := fun _ => witness, cone := [] }
 
+/-- Check the lower and upper endpoint forms for one witness in the shared table. -/
+noncomputable def checkWitnessEndpointCodes {vertices edges : ℕ} (core : Core vertices edges)
+    (anchor : Fin vertices) (witness : ℕ → AnchorWitness edges vertices edges)
+    (dictionary : List (AffineForm edges)) (table : List (List (ℕ × ℕ)))
+    (index : ℕ) : Bool :=
+  let certificate := (constantWitnessCell core (witness index)).certificate
+  allFinFold fun edge : Fin edges =>
+    let codes := endpointCodes table index edge.val
+    kernelEqual (decodeRow dictionary codes.1) (certificate.lowerForm anchor edge) &&
+    kernelEqual (decodeRow dictionary codes.2) (certificate.upperForm anchor edge)
+
 /-- Check the endpoint forms for every entry of the shared witness table. -/
 noncomputable def checkEndpointCodes {vertices edges : ℕ} (core : Core vertices edges)
     (anchor : Fin vertices) (witness : ℕ → AnchorWitness edges vertices edges)
     (dictionary : List (AffineForm edges)) (table : List (List (ℕ × ℕ))) : Bool :=
   allFinFold fun index : Fin table.length =>
-    allFinFold fun edge : Fin edges =>
-      let codes := endpointCodes table index.val edge.val
-      let certificate := (constantWitnessCell core (witness index.val)).certificate
-      kernelEqual (decodeRow dictionary codes.1) (certificate.lowerForm anchor edge) &&
-      kernelEqual (decodeRow dictionary codes.2) (certificate.upperForm anchor edge)
+    checkWitnessEndpointCodes core anchor witness dictionary table index.val
 
 private theorem endpointCodes_eq {vertices edges : ℕ} {core : Core vertices edges}
     {anchor : Fin vertices} {witness : ℕ → AnchorWitness edges vertices edges}
@@ -58,8 +65,8 @@ private theorem endpointCodes_eq {vertices edges : ℕ} {core : Core vertices ed
     let certificate := (constantWitnessCell core (witness index)).certificate
     decodeRow dictionary codes.1 = certificate.lowerForm anchor edge ∧
       decodeRow dictionary codes.2 = certificate.upperForm anchor edge := by
-  simp only [checkEndpointCodes, allFinFold_eq, allFin_eq_true_iff, Bool.and_eq_true,
-    kernelEqual_eq_equal, equal_eq_true_iff] at checked
+  simp only [checkEndpointCodes, checkWitnessEndpointCodes, allFinFold_eq, allFin_eq_true_iff,
+    Bool.and_eq_true, kernelEqual_eq_equal, equal_eq_true_iff] at checked
   exact checked ⟨index, bound⟩ edge
 
 /-- A zero code needs no cone row. Otherwise the recorded hint must identify the same code. -/

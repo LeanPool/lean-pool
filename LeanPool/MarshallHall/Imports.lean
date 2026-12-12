@@ -32,3 +32,4 @@ public import LeanPool.MarshallHall.MarshallHall.Hall
 public import LeanPool.MarshallHall.MarshallHall.PartialAction
 public import LeanPool.MarshallHall.MarshallHall.Separation
 public import LeanPool.MarshallHall.Solution
+public import LeanPool.MarshallHall.Submission

@@ -640,6 +640,7 @@ public import LeanPool.GoldbergSeymour.Step1ZeroDividerAnchorNonPE
 public import LeanPool.GoldbergSeymour.Step1ZeroDividerAnchorPE
 public import LeanPool.GoldbergSeymour.StrongInterchangeabilityKempePreserved
 public import LeanPool.GoldbergSeymour.StronglyClosedWitnessElementary
+public import LeanPool.GoldbergSeymour.Submission
 public import LeanPool.GoldbergSeymour.SupportingPEColorChain
 public import LeanPool.GoldbergSeymour.SupportingPEMissingTransport
 public import LeanPool.GoldbergSeymour.SupportingPEStoredIntersection

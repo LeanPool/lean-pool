@@ -104,3 +104,4 @@ public import LeanPool.SuzukiCancellation.RingTheory.PowerSeries.Noncommutative.
 public import LeanPool.SuzukiCancellation.RingTheory.PowerSeries.Noncommutative.SeriesAction
 public import LeanPool.SuzukiCancellation.RingTheory.PowerSeries.Noncommutative.SeriesDerivative
 public import LeanPool.SuzukiCancellation.RingTheory.PowerSeries.Noncommutative.TriangularSeries
+public import LeanPool.SuzukiCancellation.Submission

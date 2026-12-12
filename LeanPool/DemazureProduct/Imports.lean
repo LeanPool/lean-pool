@@ -17,6 +17,7 @@ public import LeanPool.DemazureProduct.SkewShapes.HeckeFactorization
 public import LeanPool.DemazureProduct.SkewShapes.ShapeConstruction
 public import LeanPool.DemazureProduct.SkewShapes.TwoTermFactorization
 public import LeanPool.DemazureProduct.SlipFace
+public import LeanPool.DemazureProduct.Submission
 public import LeanPool.DemazureProduct.Submodular
 public import LeanPool.DemazureProduct.Tableaux
 public import LeanPool.DemazureProduct.Transpositions

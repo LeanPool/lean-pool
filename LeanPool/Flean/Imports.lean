@@ -13,4 +13,5 @@ public import LeanPool.Flean.FloatRep
 public import LeanPool.Flean.IntRounding
 public import LeanPool.Flean.LogRules
 public import LeanPool.Flean.Rounding
+public import LeanPool.Flean.Submission
 public import LeanPool.Flean.Subnorm

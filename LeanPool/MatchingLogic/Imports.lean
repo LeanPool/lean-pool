@@ -60,3 +60,4 @@ public import LeanPool.MatchingLogic.SetVariables
 public import LeanPool.MatchingLogic.Sorted
 public import LeanPool.MatchingLogic.SortedProof
 public import LeanPool.MatchingLogic.Soundness
+public import LeanPool.MatchingLogic.Submission

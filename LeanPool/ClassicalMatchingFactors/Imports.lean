@@ -23,3 +23,4 @@ public import LeanPool.ClassicalMatchingFactors.Regular.BalancedOrientation
 public import LeanPool.ClassicalMatchingFactors.Regular.EulerCircuit
 public import LeanPool.ClassicalMatchingFactors.Regular.EulerTrail
 public import LeanPool.ClassicalMatchingFactors.Regular.TwoFactors
+public import LeanPool.ClassicalMatchingFactors.Submission

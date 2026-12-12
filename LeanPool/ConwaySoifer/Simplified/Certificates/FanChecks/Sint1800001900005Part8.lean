@@ -5,6 +5,7 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Sint1800001900005Part8Split
 public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Sint1800001900005
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
@@ -78,7 +79,7 @@ theorem checkedWitnessForExcluded47_3 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded47_4 :
     ExclusionHint.check
@@ -91,7 +92,7 @@ theorem checkedWitnessForExcluded47_4 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded47_5 :
     ExclusionHint.check
@@ -104,7 +105,7 @@ theorem checkedWitnessForExcluded47_5 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded47_6 :
     ExclusionHint.check
@@ -119,7 +120,7 @@ theorem checkedWitnessForExcluded47_6 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedReplaySplitForExcluded47_6
 
 theorem checkedWitnessForExcluded47_7 :
     ExclusionHint.check
@@ -132,7 +133,7 @@ theorem checkedWitnessForExcluded47_7 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded47_8 :
     ExclusionHint.check
@@ -145,7 +146,7 @@ theorem checkedWitnessForExcluded47_8 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 theorem checkedWitnessForExcluded47_9 :
     ExclusionHint.check
@@ -158,7 +159,7 @@ theorem checkedWitnessForExcluded47_9 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma => rfl
 
 end Sint180000190000
 end ConwaySoifer.Simplified.Certificates

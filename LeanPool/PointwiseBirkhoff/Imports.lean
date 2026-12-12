@@ -8,3 +8,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.PointwiseBirkhoff
 public import LeanPool.PointwiseBirkhoff.Main
+public import LeanPool.PointwiseBirkhoff.Submission

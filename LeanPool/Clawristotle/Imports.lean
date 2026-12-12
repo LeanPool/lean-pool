@@ -34,6 +34,7 @@ public import LeanPool.Clawristotle.Section5
 public import LeanPool.Clawristotle.Section6
 public import LeanPool.Clawristotle.Section7
 public import LeanPool.Clawristotle.Section8
+public import LeanPool.Clawristotle.Submission
 public import LeanPool.Clawristotle.Theorem42
 public import LeanPool.Clawristotle.TorusDefs
 public import LeanPool.Clawristotle.TorusInstance

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Lean-QuantumAlg
+  description: Provides a Mathlib-based library of formally verified quantum-algorithm
+    definitions, primitives, and endpoints, including QFT, QSP, quantum kernels, amplitude
+    amplification, Grover search, phase estimation, order finding, teleportation,
+    and a Lie-algebraic barren-plateau witness.
+  authors:
+  - QudeLeap Team
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P68
+  - 81P45
+  - 68Q12
+sources:
+- title: Lean-QuantumAlg
+  id: https://github.com/QudeLeap/Lean-QuantumAlg
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: QudeLeap/Lean-QuantumAlg
+  id: https://github.com/QudeLeap/Lean-QuantumAlg
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QuantumAlg.GroverSearch.main_success_probability
+  - declaration: QuantumAlg.QuantumFourierTransform.main
+  - declaration: QuantumAlg.ReflectionBasedQuantumSignalProcessing.main
+  - declaration: QuantumAlg.TrigonometricQuantumSignalProcessing.main
+  - declaration: QuantumAlg.QuantumKernel.main
+  - declaration: QuantumAlg.QuantumKernelAdvantage.separation
+  - declaration: QuantumAlg.fullControllability_hasBarrenPlateau
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

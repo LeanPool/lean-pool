@@ -14,3 +14,4 @@ public import LeanPool.PythagoreanPolynomialParametrization.Main
 public import LeanPool.PythagoreanPolynomialParametrization.Obstructions
 public import LeanPool.PythagoreanPolynomialParametrization.Positive
 public import LeanPool.PythagoreanPolynomialParametrization.SourceLemmas
+public import LeanPool.PythagoreanPolynomialParametrization.Submission

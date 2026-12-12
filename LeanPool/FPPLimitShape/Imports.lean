@@ -139,3 +139,4 @@ public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.Space.PtNorm
 public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.Space.TransversePoint
 public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.Weights.IsIIDWeights
+public import LeanPool.FPPLimitShape.Submission

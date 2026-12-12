@@ -84,3 +84,4 @@ public import LeanPool.Nikodym.Nikodym.MultiQuadratic.Norm
 public import LeanPool.Nikodym.Nikodym.MultiQuadratic.Order
 public import LeanPool.Nikodym.Nikodym.MultiQuadratic.Scaffold
 public import LeanPool.Nikodym.Solution
+public import LeanPool.Nikodym.Submission

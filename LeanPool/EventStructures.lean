@@ -21,7 +21,8 @@ public import LeanPool.EventStructures.Replay
 Source: doi:10.1007/3-540-17906-2_31, url:https://github.com/vikraman/event-structures
 Authors: Vikraman Choudhury
 Status: verified
-Main declarations: `EventStructures.EventStructure`, `EventStructures.Conf`
+Main declarations: `EventStructures.EventStructure`, `EventStructures.Conf`,
+  `EventStructures.Replay.minReplaySet_is_minimal_replay`
 Tags: concurrency, order-theory, reversible-computation, event-structures
 MSC: 68Q85, 06A06
 -/

@@ -11,6 +11,7 @@ public import LeanPool.FiniteGraphFundamentalGroup.Consequences
 public import LeanPool.FiniteGraphFundamentalGroup.Cover
 public import LeanPool.FiniteGraphFundamentalGroup.Proof
 public import LeanPool.FiniteGraphFundamentalGroup.Realization
+public import LeanPool.FiniteGraphFundamentalGroup.Submission
 public import LeanPool.FiniteGraphFundamentalGroup.TopologicalComparison
 public import LeanPool.FiniteGraphFundamentalGroup.TopologicalCover
 public import LeanPool.FiniteGraphFundamentalGroup.TreeContraction

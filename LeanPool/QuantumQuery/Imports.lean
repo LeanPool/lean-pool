@@ -12,3 +12,4 @@ public import LeanPool.QuantumQuery.Algorithms
 public import LeanPool.QuantumQuery.Polynomial
 public import LeanPool.QuantumQuery.QueryBounds
 public import LeanPool.QuantumQuery.StateConversion
+public import LeanPool.QuantumQuery.Submission

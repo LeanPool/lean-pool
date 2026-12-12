@@ -20,3 +20,4 @@ public import LeanPool.CongruenceNormalizers.NormalizerLean.NewmanMain
 public import LeanPool.CongruenceNormalizers.NormalizerLean.NewmanRat
 public import LeanPool.CongruenceNormalizers.NormalizerLean.NewmanVal
 public import LeanPool.CongruenceNormalizers.NormalizerLean.T1General
+public import LeanPool.CongruenceNormalizers.Submission

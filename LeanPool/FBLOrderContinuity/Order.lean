@@ -529,13 +529,14 @@ private theorem fvl_minima_decreases (p : Exponent) (h : ℕ → Free p F)
       (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero n)) g)) := by
   let f (n : ℕ) : FVL F := (Finset.range (n + 1)).inf'
     (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero n)) g
+  let embed : FVL F → Free p F := (ofFVL p (E := F)).toFun
+  have hmono : Monotone embed := (ofFVL p (E := F)).monotone
   have hfpos (n : ℕ) : 0 ≤ f n := Finset.le_inf' _ _ (fun i _ => hgpos i)
-  have hfbound (n : ℕ) : ofFVL p (E := F) (f n) ≤ ofFVL p (E := F) (g n) :=
-    (ofFVL p (E := F)).monotone (Finset.inf'_le g (Finset.mem_range.mpr (Nat.lt_succ_self n)))
-  change DecreasesToZero (fun n => ofFVL p (E := F) (f n))
-  refine ⟨?_, ⟨?_, ?_⟩⟩
+  have hfbound (n : ℕ) : embed (f n) ≤ embed (g n) :=
+    hmono (Finset.inf'_le g (Finset.mem_range.mpr (Nat.lt_succ_self n)))
+  change DecreasesToZero (embed ∘ f)
+  refine ⟨hmono.comp_antitone ?_, ⟨?_, ?_⟩⟩
   · intro m n hmn
-    apply (ofFVL p (E := F)).monotone
     exact Finset.le_inf' _ _ (fun i hi => Finset.inf'_le g
       (Finset.range_mono (Nat.add_le_add_right hmn 1) hi))
   · rintro _ ⟨n, rfl⟩
@@ -553,6 +554,7 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
       DecreasesToZero (fun n => ofFVL p (E := F) (f n)) →
       DecreasesToZero (fun n => S (ofFVL p (E := F) (f n)))) : SigmaOrderContinuous S := by
   intro h hh
+  let embed : FVL F → Free p F := (ofFVL p (E := F)).toFun
   refine ⟨S.toVecLatHom.monotone.comp_antitone hh.1, ⟨?_, ?_⟩⟩
   · rintro _ ⟨n, rfl⟩
     exact S.toVecLatHom.map_nonneg (hh.2.1 ⟨n, rfl⟩)
@@ -572,13 +574,13 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
     choose g hgpos hgerr using (fun n => positive_fvl_approximation p (h n)
       (hh.2.1 ⟨n, rfl⟩) (hc n))
     have hcsum : Summable c := summable_geometric_two.mul_left _
-    have herr : Tendsto (fun n => ofFVL p (E := F) (g n) - h n) atTop (𝓝 0) :=
+    have herr : Tendsto (fun n => embed (g n) - h n) atTop (𝓝 0) :=
       squeeze_zero_norm (fun n => (hgerr n).le) hcsum.tendsto_atTop_zero
     let f (n : ℕ) : FVL F := (Finset.range (n + 1)).inf'
       (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero n)) g
     have hfpos (n : ℕ) : 0 ≤ f n := Finset.le_inf' _ _ (fun i _ => hgpos i)
     have hf := fvl_minima_decreases p h hh g hgpos herr
-    let z (n : ℕ) : Free p E := |S (ofFVL p (E := F) (g n) - h n)|
+    let z (n : ℕ) : Free p E := |S (embed (g n) - h n)|
     have hzc (n : ℕ) : ‖z n‖ ≤ C * c n := by
       rw [norm_abs_eq_norm]
       exact (S.toContinuousLinearMap.le_opNorm _).trans
@@ -597,11 +599,11 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
     have henorm : ‖e‖ < ‖v‖ := (tsum_of_norm_bounded hsum hzc).trans_lt (by
       rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]
       nlinarith)
-    have hvg (n : ℕ) : v - e ≤ S (ofFVL p (E := F) (g n)) := by
-      have hz : S (h n) - S (ofFVL p (E := F) (g n)) ≤ z n := by
-        simpa only [z, map_sub, neg_sub] using neg_le_abs (S (ofFVL p (E := F) (g n) - h n))
+    have hvg (n : ℕ) : v - e ≤ S (embed (g n)) := by
+      have hz : S (h n) - S (embed (g n)) ≤ z n := by
+        simpa only [z, map_sub, neg_sub] using neg_le_abs (S (embed (g n) - h n))
       exact (sub_le_sub (hvbound n) (hze n)).trans (sub_le_comm.mp hz)
-    have hvf (n : ℕ) : v - e ≤ S (ofFVL p (E := F) (f n)) := by
+    have hvf (n : ℕ) : v - e ≤ S (embed (f n)) := by
       change v - e ≤ S.toVecLatHom (ofFVL p (E := F) ((Finset.range (n + 1)).inf' _ g))
       rw [map_finset_inf', map_finset_inf']
       exact Finset.le_inf' _ _ (fun i _ => hvg i)
@@ -853,8 +855,8 @@ private theorem HasNormWitnesses.bidual_model {B : Set E} (hB : HasNormWitnesses
   classical
   let Ω : Set (E → WeakDual ℝ (Dual M)) := {R | ∀ x, ‖(R x).toStrongDual‖ ≤ ‖x‖ + 1}
   have hΩ : IsCompact Ω := by
-    apply isCompact_pi_infinite (s := fun x : E =>
-      {φ : WeakDual ℝ (Dual M) | ‖φ.toStrongDual‖ ≤ ‖x‖ + 1})
+    refine @isCompact_pi_infinite E (fun _ => WeakDual ℝ (Dual M))
+      (fun _ => inferInstance) (fun x => {φ | ‖φ.toStrongDual‖ ≤ ‖x‖ + 1}) ?_
     intro x
     convert WeakDual.isCompact_closedBall (0 : Dual (Dual M)) (‖x‖ + 1) using 1
     ext φ
@@ -928,7 +930,8 @@ private theorem HasNormWitnesses.linear_bidual_model {B : Set E}
     (AddMonoidHomClass.lipschitz_of_bound L 1 (fun x => by
       change ‖(R x).toStrongDual‖ ≤ 1 * ‖x‖
       simpa only [one_mul] using hnorm x)).continuous
-  refine ⟨L.toRealLinearMap hcont, hnorm, fun b => ?_⟩
+  refine ⟨AddMonoidHom.toRealLinearMap (E := E) (F := Dual (Dual M)) L hcont,
+    hnorm, fun b => ?_⟩
   have h := hR (Finsupp.single b.1 1) b
   simp only [hsingle R, hsingle (fun x : E => x), Rat.cast_one, one_smul,
     sub_self, norm_zero] at h
@@ -2066,7 +2069,7 @@ theorem algebraic_normed_identification :
     ∃ U : VecLatEquiv (AlgebraicFVL E) (FVL E),
       ∀ (v : AlgebraicFVL E) (φ : FVLv.dualUnitBall E),
         U v φ = v.1 (WeakDual.toStrongDual φ.1).toLinearMap := by
-  let L : VecLatHom (FVL E) (AlgebraicFVL E) := FVLv.lift (algebraicDelta E)
+  let L := FVLv.lift (E := E) (Y := AlgebraicFVL E) (algebraicDelta E)
   have heval (v : FVL E) (φ : FVLv.dualUnitBall E) :
       (L v).1 (WeakDual.toStrongDual φ.1).toLinearMap = v φ := by
     let evA : VecLatHom (AlgebraicFVL E) ℝ :=
@@ -2075,19 +2078,15 @@ theorem algebraic_normed_identification :
         map_smul' := fun _ _ => rfl
         map_sup' := fun _ _ => rfl
         map_inf' := fun _ _ => rfl }
-    let evF : VecLatHom (FVL E) ℝ :=
-      { toFun := fun f => f φ
-        map_add' := fun _ _ => rfl
-        map_smul' := fun _ _ => rfl
-        map_sup' := fun _ _ => rfl
-        map_inf' := fun _ _ => rfl }
-    have heq : evA.comp L = evF := FVLv.hom_ext fun x => by
-      change evA (FVLv.lift (algebraicDelta E) (FVLv.of x)) = φ.1 x
+    have heq : evA.comp L = FVLv.evalHom (E := E) φ := FVLv.hom_ext fun x => by
+      change evA (FVLv.lift (E := E) (Y := AlgebraicFVL E) (algebraicDelta E) (FVLv.of x)) = φ.1 x
       rw [FVLv.lift_of]
       rfl
     exact DFunLike.congr_fun heq v
-  have hinj : Function.Injective L := fun f g h => Subtype.ext (ContinuousMap.ext fun φ => by
-    rw [← heval f φ, ← heval g φ, h])
+  have hinj : Function.Injective L.toFun := by
+    intro f g h
+    change L f = L g at h
+    exact Subtype.ext (ContinuousMap.ext fun φ => by rw [← heval f φ, ← heval g φ, h])
   let H := (algebraicFreeSublattice E).subtype.comp L
   let C : VectorSublattice ((E →ₗ[ℝ] ℝ) → ℝ) :=
     { toSubmodule := H.toLinearMap.range
@@ -2104,8 +2103,8 @@ theorem algebraic_normed_identification :
     exact ⟨f, Subtype.ext hf⟩
   let U : VecLatEquiv (FVL E) (AlgebraicFVL E) :=
     { LinearEquiv.ofBijective L.toLinearMap ⟨hinj, hsurj⟩ with
-      map_sup' := map_sup L
-      map_inf' := map_inf L }
+      map_sup' := L.map_sup'
+      map_inf' := L.map_inf' }
   refine ⟨U.symm, fun v φ => ?_⟩
   exact (heval (U.symm v) φ).symm.trans
     (congrArg (fun f : AlgebraicFVL E => f.1 (WeakDual.toStrongDual φ.1).toLinearMap)

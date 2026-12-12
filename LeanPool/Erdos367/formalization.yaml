@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Erdős Problem #367'
+  description: Formalizes upper and lower bound results for powerful parts of products
+    of consecutive integers, including abc-conditional upper bounds, an unconditional
+    odd r-full lower bound, a Pell-style limsup theorem, and polynomial arithmetic
+    cores.
+  authors:
+  - Scott D. Hughes
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D09
+  - 11N25
+  - 11D45
+sources:
+- title: Powerful parts of consecutive integers and Davenport-Zannier polynomials
+  id: https://github.com/scottdhughes/erdos367
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: scottdhughes/erdos367
+  id: https://github.com/scottdhughes/erdos367
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos367.erdos_367_k3
+  - declaration: RFullOdd.erdos367_iv
+  - declaration: Erdos367.erdos367
+  - declaration: GeneralK.B2_upper_bound
+  - declaration: Core139.T3
+  - declaration: Core4027.IDENT
+  - declaration: Core4027.T3
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

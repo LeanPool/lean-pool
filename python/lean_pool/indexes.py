@@ -27,6 +27,15 @@ DISCOVERY_ROOT = MODULE_HEADER + (
 )
 
 
+def is_challenge_source(path: Path) -> bool:
+    """Recognize the reserved exercise path relative to the repository root."""
+    return (
+        len(path.parts) == 3
+        and path.parts[0] == "LeanPool"
+        and path.name == "Challenge.lean"
+    )
+
+
 def discovers_modules(root: Path) -> bool:
     """Recognize the layout whose build enumerates all sources without a root list."""
     config = root / "lakefile.toml"
@@ -50,7 +59,9 @@ def project_modules(root: Path) -> dict[str, list[str]]:
     projects: dict[str, list[str]] = {}
     for path in sorted(pool.rglob("*.lean")):
         relative = path.relative_to(pool)
-        if len(relative.parts) == 2 and path.name == AGGREGATE_NAME:
+        if is_challenge_source(path.relative_to(root)) or (
+            len(relative.parts) == 2 and path.name == AGGREGATE_NAME
+        ):
             continue
         project = relative.parts[0].removesuffix(".lean")
         module = "LeanPool." + ".".join(relative.with_suffix("").parts)

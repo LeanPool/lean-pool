@@ -152,5 +152,6 @@ public import LeanPool.KLRandomness.StageSyndromeObjective
 public import LeanPool.KLRandomness.StageWeights
 public import LeanPool.KLRandomness.StoppingTranscript
 public import LeanPool.KLRandomness.StrategyCountability
+public import LeanPool.KLRandomness.Submission
 public import LeanPool.KLRandomness.UniformSupport
 public import LeanPool.KLRandomness.UniformSupportCount

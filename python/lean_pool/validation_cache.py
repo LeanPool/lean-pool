@@ -28,6 +28,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from lean_pool.indexes import is_challenge_source
+
 LOGGER = logging.getLogger(__name__)
 SHARED_INPUTS = (
     "lean-toolchain",
@@ -99,6 +101,13 @@ class Check[T]:
 
 def checker_inputs(kind: str | None) -> tuple[str, ...]:
     """Track each check's implementation; unknown checks retain every input."""
+    if kind == "challenge":
+        return SHARED_INPUTS + (
+            "python/lean_pool/challenges.py",
+            "python/lean_pool/registry.py",
+            "scripts/ci/CheckChallengePair.lean",
+            "scripts/ci/LeanPoolLinters/Challenge.lean",
+        )
     if kind == "lint":
         return SHARED_INPUTS + LINT_INPUTS
     if kind in {"axioms", "backdoors", "declarations", "messages"}:
@@ -116,6 +125,8 @@ def pool_units(root: Path) -> list[list[str]]:
     """Partition every pool source, including the root and unregistered modules."""
     units: dict[str, list[str]] = {}
     for path in sorted((root / "LeanPool").rglob("*.lean")):
+        if is_challenge_source(path.relative_to(root)):
+            continue
         relative = path.relative_to(root).with_suffix("")
         unit = relative.parts[1]
         units.setdefault(unit, []).append(".".join(relative.parts))
@@ -180,6 +191,30 @@ def source_inventory(
     return paths
 
 
+def _challenge_compiled_inputs(root: Path, sources: set[Path]) -> set[Path]:
+    """Bind pair receipts to the compiled local modules Lean can load."""
+    modules = [Path("LeanPoolLinters/Challenge")]
+    for path in sources:
+        relative = path.relative_to(root)
+        if relative.parts[0] == "LeanPool" and path.suffix == ".lean":
+            modules.append(relative.with_suffix(""))
+    compiled = root / ".lake/build/lib/lean"
+    # Statement elaboration can run imported macros and instances.
+    suffixes = (".olean", ".olean.private", ".olean.server", ".ir", ".ir.sig")
+    return {
+        (compiled / module).with_suffix(suffix)
+        for module in modules
+        for suffix in suffixes
+    }
+
+
+def _file_digest(path: Path) -> str:
+    if not path.is_file():
+        return "missing"
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def read_receipts(path: Path) -> dict[str, dict[str, Any]]:
     """Read a receipts file; a missing or corrupt one holds no receipts."""
     try:
@@ -242,7 +277,7 @@ class ValidationCache:
         key = (tuple(modules), global_inputs)
         if key not in self.fingerprint_inputs:
             self.fingerprint_inputs[key] = self._fingerprint_inputs(
-                modules, global_inputs
+                modules, global_inputs, compiled=kind == "challenge"
             )
         payload = {
             "inputs": self.fingerprint_inputs[key],
@@ -252,7 +287,7 @@ class ValidationCache:
         return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
     def _fingerprint_inputs(
-        self, modules: list[str], global_inputs: tuple[str, ...]
+        self, modules: list[str], global_inputs: tuple[str, ...], *, compiled: bool
     ) -> dict[str, str]:
         paths = source_inventory(
             self.root,
@@ -260,15 +295,13 @@ class ValidationCache:
             inventories=self.inventories,
             imported_sources=self.imported_sources,
         )
+        if compiled:
+            paths.update(_challenge_compiled_inputs(self.root, paths))
         paths.update(self.root / name for name in global_inputs)
         inputs = {}
         for path in sorted(paths):
             if path not in self.digests:
-                self.digests[path] = (
-                    hashlib.sha256(path.read_bytes()).hexdigest()
-                    if path.is_file()
-                    else "missing"
-                )
+                self.digests[path] = _file_digest(path)
             inputs[path.relative_to(self.root).as_posix()] = self.digests[path]
         return inputs
 
@@ -299,6 +332,8 @@ class ValidationCache:
                 continue
             digest = self.fingerprint(check.modules, check.metadata, kind=check.kind)
             keys[index] = f"{check.kind}:{check.modules[0]}"
+            if check.kind == "challenge":
+                keys[index] += f":{digest}"
             expected[index] = {
                 "fingerprint": digest,
                 "modules": check.modules,

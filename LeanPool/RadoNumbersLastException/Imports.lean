@@ -8,4 +8,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.RadoNumbersLastException
 public import LeanPool.RadoNumbersLastException.LowerHalf
+public import LeanPool.RadoNumbersLastException.Submission
 public import LeanPool.RadoNumbersLastException.UpperHalf

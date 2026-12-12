@@ -481,6 +481,7 @@ public import LeanPool.C149.DRE43TraceScalar
 public import LeanPool.C149.FixedModelSpectral
 public import LeanPool.C149.OutputLogTransfer
 public import LeanPool.C149.RankCountEnvelope
+public import LeanPool.C149.Submission
 public import LeanPool.C149.Venue.Shared
 public import LeanPool.C149.Venue.Solution
 public import LeanPool.C149.Venue.SolutionAlgebraic

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Non-Sperner Intervals and Exact Deficiency Family in the Permutation Pattern
+    Poset
+  description: 'Refutes Question 9.5 of McNamara and Steingrímsson (J. Combin. Theory
+    Ser. A 134, 2015, 1–35), which asked whether every interval in the classical permutation
+    pattern poset is Sperner, and constructs an infinite family of principal downsets
+    with unbounded exact additive Sperner deficiency. Proves unconditionally in Lean
+    4 + Mathlib (standard axioms only, no native_decide): (1) the explicit 19-element
+    closed interval [213, 2574613] has rank sizes 1, 3, 7, 7, 1 (largest rank size
+    7) and width 8 (via an explicit 8-element antichain and an explicit 8-chain cover),
+    so it is not Sperner; and (2) for every integer k ≥ 1, the two-leader permutation
+    τ_k of length 6k + 4 has principal downset [∅, τ_k] with largest rank size 3k²
+    + 8k + 5 and width 3k² + 9k + 5, via a complete classification of Downset (τ_k)
+    and an explicit 3D box symmetric chain decomposition, giving exact Sperner deficiency
+    k. Exhaustive minimality among intervals with top element of length ≤ 8 is left
+    outside the formalization. The development also defines the k-Sperner property,
+    proves the interval and family fail the strongly Sperner property, and gives a
+    bidirectional classification of the principal downsets.'
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05A05
+  - 06A07
+sources:
+- title: On the topology of the permutation pattern poset
+  id: https://doi.org/10.1016/j.jcta.2015.02.009
+  relationship: formalizes
+  authors:
+  - Peter R. W. McNamara
+  - Einar Steingrímsson
+related_formalizations:
+- name: mathdiscoveries/pattern-poset-not-sperner
+  id: https://github.com/mathdiscoveries/pattern-poset-not-sperner
+  relationship: adapts
+  note: 'Source revision recorded on import: b19cebeafa288f2f6996b120918d3845da39996f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PatternPoset.mcnamara_steingrimsson_Q9_5_false
+  - declaration: PatternPoset.not_sperner_interval7
+  - declaration: PatternPoset.interval7_card
+  - declaration: PatternPoset.interval7_largestRank
+  - declaration: PatternPoset.interval7_width
+  - declaration: PatternPoset.family_exact_deficiency
+  - declaration: PatternPoset.family_not_sperner
+  - declaration: PatternPoset.family_largestRank
+  - declaration: PatternPoset.family_width
+  - declaration: PatternPoset.mcnamara_steingrimsson_Q9_5_strongly_sperner_false
+  - declaration: PatternPoset.downset_tau_classify_iff
+  - declaration: PatternPoset.interval7_rank_sizes
+  - declaration: PatternPoset.downset_tau_classify
+  - declaration: PatternPoset.boxSlice_card
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

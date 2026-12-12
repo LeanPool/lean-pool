@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Newman normalizer bounds for congruence subgroups
+  description: Characterizes the normalizer of Gamma0(N) in SL(2, R), for every positive
+    level N, by explicit integral matrices scaled by a square root. Extends the necessary
+    matrix form to GammaDelta(N) for every subgroup Delta of the units modulo N. Preserves
+    Atkin-Lehner elements, rational representatives, integral matrix lattices, prime
+    valuations and a generic normalizer argument. The upstream finite presentations,
+    group orders and modular-curve automorphism classifications are outside this import's
+    scope.
+  authors:
+  - Filip Najman
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11F06
+  - 20H05
+sources:
+- title: The normalizer of Gamma0(N) in PSL(2, R)
+  id: https://doi.org/10.1017/S001708950000940X
+  relationship: formalizes
+  authors:
+  - M. Akbas
+  - D. Singerman
+related_formalizations:
+- name: F-Najman/normalizer-lean
+  id: https://github.com/F-Najman/normalizer-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: ea4445c0d991a65d54fc77af0af559f2322e8660.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CongruenceNormalizers.newman_iff
+  - declaration: CongruenceNormalizers.newman_delta
+  - declaration: CongruenceNormalizers.hPart_isGreatest'
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

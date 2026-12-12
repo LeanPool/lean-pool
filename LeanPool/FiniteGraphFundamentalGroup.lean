@@ -17,7 +17,8 @@ public import LeanPool.FiniteGraphFundamentalGroup.TopologicalComparison
 Source: url:https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
 Authors: Arthur Freitas Ramos, David Hulak, Ruy de Queiroz
 Status: verified
-Main declarations: `FiniteGraphFreeGroup.graphTopologicalFundamentalGroupEquiv`
+Main declarations: `FiniteGraphFreeGroup.graphTopologicalFundamentalGroupEquiv`,
+  `FiniteGraphFreeGroup.proved_topological_fundamental_group_free_rank`
 Tags: algebraic-topology, graph-theory, fundamental-groups, free-groups, covering-spaces
 MSC: 05C25, 55Q05, 20F65
 -/

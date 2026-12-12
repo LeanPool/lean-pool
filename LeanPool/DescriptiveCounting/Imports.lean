@@ -68,5 +68,6 @@ public import LeanPool.DescriptiveCounting.SecondOrderPull
 public import LeanPool.DescriptiveCounting.SecondOrderRelPull
 public import LeanPool.DescriptiveCounting.SecondOrderTransitiveClosure
 public import LeanPool.DescriptiveCounting.SecondOrderTransitiveClosurePull
+public import LeanPool.DescriptiveCounting.Submission
 public import LeanPool.DescriptiveCounting.Syntax
 public import LeanPool.DescriptiveCounting.Vocabulary

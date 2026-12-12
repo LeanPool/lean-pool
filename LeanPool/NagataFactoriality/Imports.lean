@@ -26,3 +26,4 @@ public import LeanPool.NagataFactoriality.NagataFactoriality.Localization.Proper
 public import LeanPool.NagataFactoriality.NagataFactoriality.Nagata
 public import LeanPool.NagataFactoriality.NagataFactoriality.Nagata.Lemmas
 public import LeanPool.NagataFactoriality.NagataFactoriality.Nagata.Theorem
+public import LeanPool.NagataFactoriality.Submission

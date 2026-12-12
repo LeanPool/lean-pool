@@ -21,6 +21,7 @@ provenance: AI
 main_declarations:
 - InfoSys
 - Domain.Neighborhood.NeighborhoodSystem
+- Domain.ContinuousLattice.theorem_3_3
 main_results:
 - declaration: InfoSys
   informal: Defines Scott information systems, with a distinguished bottom token,
@@ -37,6 +38,9 @@ main_results:
 - declaration: ScottMap.fix_eq
   informal: Proves the fixed-point equation for Scott-continuous self maps on complete
     lattices.
+- declaration: Domain.ContinuousLattice.theorem_3_3
+  informal: The Scott maps between continuous lattices form a continuous lattice,
+    and the Scott and pointwise convergence topologies agree on it.
 tags:
 - domain-theory
 - denotational-semantics

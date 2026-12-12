@@ -9,6 +9,7 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.C145.C145N6HelmertFrame
+import LeanPool.C145.C145N6LiteralSymmetry
 
 /-!
 # Realization of the six-vertex tensor data by physical frames.
@@ -40,14 +41,33 @@ private theorem feature_tensor_factor (i j k : Fin 6) :
   simp only [feature, div_eq_mul_inv]
   ring
 
-private theorem helmert_tensor_entry (i j k : Fin 6) :
+private theorem physical_tensor_swap_last (i j k : Fin 6) :
+    C145PhysicalFrame.T frame overlap i j k = C145PhysicalFrame.T frame overlap i k j := by
+  simp only [physical_tensor_feature_sum]
+  exact Finset.sum_congr rfl fun v _ => mul_right_comm (feature v i) (feature v j) (feature v k)
+
+private theorem helmert_tensor_entry_ordered (i j k : Fin 6) (hij : i ≤ j) (hjk : j ≤ k) :
     C145PhysicalFrame.T frame overlap i j k = C145N6Literal.baseTensor i j k := by
-  rw [physical_tensor_feature_sum, feature_tensor_factor]
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero]
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp only [helmert, numerator, gramWeight, C145N6Literal.baseTensor, Matrix.of_apply,
-      Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_zero',
-      Matrix.cons_val_succ'] <;> norm_num1
+  fin_cases i <;> fin_cases j <;> try contradiction
+  all_goals fin_cases k <;> try contradiction
+  all_goals
+    rw [physical_tensor_feature_sum, feature_tensor_factor]
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, helmert, numerator, gramWeight,
+      C145N6Literal.baseTensor, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_succ,
+      Matrix.cons_val_zero', Matrix.cons_val_succ']
+    norm_num1
+
+private theorem helmert_tensor_entry (i j k : Fin 6) :
+    C145PhysicalFrame.T frame overlap i j k = C145N6Literal.baseTensor i j k :=
+  C145N6Literal.of_ordered_triples
+    (fun x y z h => by
+      rw [C145.H2.physical_input_symmetry frame overlap x y z,
+        C145N6Literal.baseTensor_swap_first x y z]
+      exact h)
+    (fun x y z h => by
+      rw [physical_tensor_swap_last x y z, C145N6Literal.baseTensor_swap_last x y z]
+      exact h)
+    helmert_tensor_entry_ordered i j k
 
 theorem actual_tensor_slice_0 (j k : Fin 6) :
     C145PhysicalFrame.T frame overlap 0 j k = C145N6Literal.baseTensor 0 j k :=

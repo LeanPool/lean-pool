@@ -10,3 +10,4 @@ public import LeanPool.KnillLaflamme
 public import LeanPool.KnillLaflamme.Basic
 public import LeanPool.KnillLaflamme.QuantumInfo.Channel
 public import LeanPool.KnillLaflamme.QuantumInfo.KnillLaflamme
+public import LeanPool.KnillLaflamme.Submission

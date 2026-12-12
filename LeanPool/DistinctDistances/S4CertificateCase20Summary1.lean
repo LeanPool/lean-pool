@@ -20,12 +20,7 @@ namespace Esgk.S4
 open FarkasPackedCheck
 
 /-- Proposed summary for subtree 1 of case 20. -/
-noncomputable def case20Summary1 : PackedSummary := s4_summary% 20, case20Rows1
-
-private theorem cachedReplay :
-    replaySummaryWithCachedRows (caseY.get 20) (caseY.get 21)
-      case20Rows1 = case20Summary1 := by
-  s4_check_equality
+s4_verify_binary cachedReplay, 20, case20Rows1, case20Summary1
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case20Build case20Rows1 case20Summary1 :=

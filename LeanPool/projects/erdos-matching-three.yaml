@@ -1,0 +1,67 @@
+slug: erdos-matching-three
+title: The Erdős matching conjecture for families with no three pairwise disjoint sets
+summary: >-
+  Proves the sharp two-star bound and equality classification for uniform families
+  in two ranges and for biased measure with 0 < p ≤ 1/3. The proof develops
+  shifting, product-measure comparison, and stability estimates for uniform slices.
+  The biased result also bounds the measure of families with fractional matching
+  number below three and the tail of countable weighted sums of Bernoulli variables.
+branch: combinatorics
+entry_module: LeanPool.ErdosMatchingThree
+authors:
+  - Daniel-Antoniu Bence-Muk
+source:
+  title: On the Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets
+  doi: 10.5281/zenodo.25019517
+  url: https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616
+  github_repo: bence-muk/emc-three-disjoint
+  commit: bb5bce14e0ce6e09da767f16950c9037cb50c616
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/Erd.C5.91s.20Matching.20Conjecture.3A.20no.20three.20pairwise.20disjoint.20sets/near/648624225
+  announcement_date: '2026-12-09T18:50:58Z'
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: The author credits an AI research workflow he directed with producing the proofs and Lean code.
+main_declarations:
+  - UniformEMC.U1
+  - UniformEMC.U2
+  - FullEMC.emc_p_le_third
+  - FullEMC.emc_eq_iff
+  - FullEMC.csoka_countable
+main_results:
+  - declaration: UniformEMC.U1
+    informal: >-
+      A family of r-element subsets of an n-element set with no three pairwise
+      disjoint members has size at most C(n,r) − C(n−2,r) if r ≥ 1 and
+      n ≥ 3r + 10√r. For r ≥ 2, equality holds precisely for two-stars.
+    source_ref: Bence-Muk, Theorem U1.
+  - declaration: UniformEMC.U2
+    informal: >-
+      For all sufficiently large uniformities r and all n ≥ 3r + 1, the same
+      sharp bound and equality classification hold.
+    source_ref: Bence-Muk, Theorem U2.
+  - declaration: FullEMC.emc_p_le_third
+    informal: >-
+      A family omitting the empty set and having no three pairwise disjoint members
+      has p-biased measure at most 1 − (1−p)² for 0 < p ≤ 1/3.
+    source_ref: Bence-Muk, Theorem M. Lean also includes the empty ground set.
+  - declaration: FullEMC.emc_eq_iff
+    informal: >-
+      For the same families and biases, equality holds if and only if the family
+      consists of all subsets meeting a fixed two-element set.
+    source_ref: Bence-Muk, Theorem M. Lean also includes the empty ground set.
+  - declaration: FullEMC.csoka_countable
+    informal: >-
+      For independent Bernoulli(p) variables with 0 < p ≤ 1/3 and nonnegative
+      coefficients summing to one, the probability that the weighted sum is at least
+      t > 1/3 is at most 1 − (1−p)².
+    source_ref: >-
+      Bence-Muk, upper bound in the proof of the Csóka corollary. The proof
+      applies to every threshold t > 1/3, and the sharpness range ends at 1/2.
+msc:
+  - '05D05'
+  - '60C05'
+tags:
+  - extremal set theory
+  - matchings
+  - biased measure

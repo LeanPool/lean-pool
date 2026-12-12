@@ -5001,7 +5001,20 @@ theorem exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorp
 
 /-- A short registry alias for the infinite Connes-rigidity counterexample theorem. -/
 public
-abbrev infiniteConnesRigidity :=
+theorem infiniteConnesRigidity :
+    ∃ (Λ : ConnesRigidity.CountableDiscreteGroup.{0})
+      (Γ : ℕ → ConnesRigidity.CountableDiscreteGroup.{0}),
+      Group.FG Λ ∧
+      (∀ n, Group.FG (Γ n)) ∧
+      ConnesRigidity.IsICC Λ ∧
+      (∀ n, ConnesRigidity.IsICC (Γ n)) ∧
+      ConnesRigidity.HasKazhdanPropertyT Λ ∧
+      (∀ n, ConnesRigidity.HasKazhdanPropertyT (Γ n)) ∧
+      (∀ n, ConnesRigidity.TracialGroupFactorsIsomorphic (Γ n) Λ) ∧
+      (∀ m n, ConnesRigidity.TracialGroupFactorsIsomorphic (Γ m) (Γ n)) ∧
+      (∀ ⦃m n : ℕ⦄, m ≠ n →
+        ¬ConnesRigidity.GroupsIsomorphic (Γ m) (Γ n)) ∧
+      (∀ n, ¬ConnesRigidity.GroupsIsomorphic Λ (Γ n)) :=
   exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors
 
 end

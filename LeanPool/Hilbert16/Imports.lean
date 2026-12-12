@@ -1022,6 +1022,7 @@ public import LeanPool.Hilbert16.Proof.UniformFirstVariation
 public import LeanPool.Hilbert16.Proof.UniformLegalTube
 public import LeanPool.Hilbert16.Proof.WeightCoordinate
 public import LeanPool.Hilbert16.Proof.WeightRegularity
+public import LeanPool.Hilbert16.Submission
 public import LeanPool.Hilbert16.Target
 public import LeanPool.Hilbert16.Topology.AffineGraphArc
 public import LeanPool.Hilbert16.Topology.ConnectedRegularFiber

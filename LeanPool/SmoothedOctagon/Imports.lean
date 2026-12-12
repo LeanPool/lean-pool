@@ -120,7 +120,11 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.Shape
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.UnitShape
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.UnitShape.BaseQuadratic
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.UnitShape.Circuit
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.UnitShape.Coefficients
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.UnitShape.FactorExpansions
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.UnitShape.HigherPowers
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowRatio.UnitShape.LowerPowers
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.Analysis
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.Circuit
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.Horner
@@ -304,10 +308,16 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.C
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.LowRatio
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.MonotonicityBounds
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.NormBeta
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.NormBeta.BetaEstimates
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.NormBeta.NormEndpoints
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.NormBeta.PolynomialData
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.NormBeta.PsiSign
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Partials
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.PathDerivative
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape1
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2.CurvaturePolynomials
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2.CurvatureSign
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape3
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.DerivativeRatio
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.FaceFunctions
@@ -367,6 +377,7 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.C
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Defs
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.ChainRule
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.CoefficientSigns
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.Defs
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.Norm
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.NumeratorOne
@@ -512,6 +523,8 @@ public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.Irreducible
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.Mahler
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.MultiCurve
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.Reinhardt
+public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.Reinhardt.Geometry
+public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch2.Reinhardt.PolarCoordinates
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch3.AreaFormula
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch3.ControlProblem
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch3.ControlSets
@@ -549,6 +562,7 @@ public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch7.StrongTransversality
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch7.StrongTransversality.Boundary
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch7.StrongTransversality.Costate
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Defs
+public import LeanPool.SmoothedOctagon.Submission
 public import LeanPool.SmoothedOctagon.Tactic.Deriv
 public import LeanPool.SmoothedOctagon.Terminal.Analysis.FiveEnvelope
 public import LeanPool.SmoothedOctagon.Terminal.Analysis.FourDensity

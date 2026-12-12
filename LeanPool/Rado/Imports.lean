@@ -12,6 +12,7 @@ public import LeanPool.Rado.Complex.PlanarConnected
 public import LeanPool.Rado.Complex.Poisson
 public import LeanPool.Rado.Complex.SubMean
 public import LeanPool.Rado.Main
+public import LeanPool.Rado.Submission
 public import LeanPool.Rado.Surface.Assembly
 public import LeanPool.Rado.Surface.Barriers
 public import LeanPool.Rado.Surface.Charts

@@ -32,7 +32,7 @@ from urllib.parse import quote
 
 import yaml
 
-from lean_pool.registry import remote_text
+from lean_pool.registry import RemoteRegistryError, remote_text
 
 ADVISORY_MARKER = "<!-- lean-pool-project-advisory -->"
 # The account the workflow's token comments as. Anyone can write the marker
@@ -96,6 +96,10 @@ class AdvisoryRow:
 
 class StalePullRequestError(Exception):
     """A pull request is closed or no longer at the commit an advisory is for."""
+
+
+class InvalidCardError(Exception):
+    """A pull request's own project cards cannot be read as a registry."""
 
 
 def run_gh(*args: str, stdin: str | None = None) -> str:
@@ -194,8 +198,14 @@ def project_changes(
     base_projects_text: str, head_projects_text: str
 ) -> list[ProjectChange]:
     """Return project entries added or changed between base and head YAML."""
-    base_projects = _load_projects(base_projects_text)
-    head_projects = _load_projects(head_projects_text)
+    return _changes(
+        _load_projects(base_projects_text), _load_projects(head_projects_text)
+    )
+
+
+def _changes(
+    base_projects: dict[str, ProjectEntry], head_projects: dict[str, ProjectEntry]
+) -> list[ProjectChange]:
     changes: list[ProjectChange] = []
     for slug in sorted(head_projects):
         head_project = head_projects[slug]
@@ -261,18 +271,28 @@ def advisory_rows_for_pr(
     Raises:
         StalePullRequestError: The pull request read for the rows is closed or at
             another commit than ``expected_head``.
+        InvalidCardError: A card at the pull request's commit is not valid. The
+            required checks report it to the author; there is nothing to advise on.
     """
     pr_ref = _fetch_pr_ref(repo_full_name, pr_number)
     if expected_head and (pr_ref.state, pr_ref.head_sha) != ("open", expected_head):
         raise StalePullRequestError(pr_number)
-    base_projects = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
-    head_projects = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
+    base_text = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
+    base_projects = None if base_text is None else _load_projects(base_text)
+    try:
+        # A legacy registry is returned as written, so it is parsed here too.
+        head_text = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
+        head_projects = None if head_text is None else _load_projects(head_text)
+    except RemoteRegistryError:
+        raise
+    except (ValueError, TypeError, yaml.YAMLError) as error:
+        raise InvalidCardError(" ".join(str(error).split())) from error
     if base_projects is None or head_projects is None:
         return []
 
     cache = metadata_cache if metadata_cache is not None else {}
     rows: list[AdvisoryRow] = []
-    for change in project_changes(base_projects, head_projects):
+    for change in _changes(base_projects, head_projects):
         cache_key = change.project.github_repo or f"project:{change.project.slug}"
         metadata = cache.get(cache_key)
         if metadata is None:
@@ -418,7 +438,8 @@ def update_pr_advisory(
             own run.
 
     Returns:
-        ``created``, ``updated``, ``unchanged``, ``skipped`` or ``stale``.
+        ``created``, ``updated``, ``unchanged``, ``skipped``, ``stale`` or
+        ``invalid-card``.
     """
     try:
         rows = advisory_rows_for_pr(
@@ -429,6 +450,9 @@ def update_pr_advisory(
         )
     except StalePullRequestError:
         return "stale"
+    except InvalidCardError as error:
+        print(f"PR #{pr_number}: its project cards cannot be read: {error}")
+        return "invalid-card"
     if not rows:
         if dry_run:
             print(
@@ -518,7 +542,7 @@ def main(argv: list[str] | None = None) -> int:
                 dry_run=args.dry_run,
                 expected_head=args.head_sha or args.expected_head,
             )
-        except subprocess.CalledProcessError as error:
+        except (subprocess.SubprocessError, RemoteRegistryError) as error:
             # The other pull requests still get theirs, and the run then fails:
             # a refusal that only printed went unnoticed for five months.
             print(
@@ -526,8 +550,7 @@ def main(argv: list[str] | None = None) -> int:
                 "continuing with the other pull requests.",
                 file=sys.stderr,
             )
-            if error.stderr:
-                print(error.stderr, file=sys.stderr)
+            print(getattr(error, "stderr", None) or error, file=sys.stderr)
             action = "comment-failed"
             failed = True
         print(f"PR #{pr_number}: {action}")
@@ -595,12 +618,22 @@ def _fetch_file_text(repo_full_name: str, path: str, ref: str) -> str | None:
         payload = _gh_json(endpoint)
     except subprocess.CalledProcessError:
         return None
-    content = payload.get("content")
+    except json.JSONDecodeError as error:
+        # Not an answer about the file: the pull request's content is unknown.
+        raise RemoteRegistryError("GitHub's answer is unreadable") from error
+    content = payload.get("content") if isinstance(payload, dict) else None
     if not isinstance(content, str):
         return None
     if payload.get("encoding") != "base64":
         return None
-    return base64.b64decode(content).decode("utf-8")
+    try:
+        # GitHub wraps the encoded text in lines; anything else is not base64.
+        raw = base64.b64decode("".join(content.split()), validate=True)
+    except ValueError as error:
+        # `binascii.Error`, or a plain `ValueError` for text that is not ASCII.
+        raise RemoteRegistryError("GitHub's answer is unreadable") from error
+    # A file that is not UTF-8 is the file's fault and stays a content error.
+    return raw.decode("utf-8")
 
 
 def _gh_json(endpoint: str) -> Any:

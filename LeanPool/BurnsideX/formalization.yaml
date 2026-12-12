@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Infinitude of free Burnside groups for odd exponents at least 491
+  description: 'Proves that the quotient of a finitely generated free group on at
+    least two generators by the normal closure of all nth powers is infinite for every
+    odd n at least 491. The proof sharpens the bound 557 of Atkarskaya, Rips and Tent
+    by refining the estimates and reductions used to construct canonical forms in
+    the ranked presentation.
+
+    '
+  authors:
+  - Elias Judin
+  - Stefano Rocca
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20F05
+  - 20F50
+sources:
+- title: 'Free Burnside groups of odd exponent: from 557 to 491'
+  id: https://arxiv.org/abs/2611.40101
+  relationship: formalizes
+related_formalizations:
+- name: eliasjudin/BurnsideX
+  id: https://github.com/eliasjudin/BurnsideX
+  relationship: adapts
+  note: 'Source revision recorded on import: 884ca9e678cb52047b6af8927bfd90dd3872b9ef.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BurnsideX.freeBurnside_infinite
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -26,6 +26,7 @@ public import LeanPool.PureNock.PureComplete
 public import LeanPool.PureNock.PureCompleteHint
 public import LeanPool.PureNock.Reference
 public import LeanPool.PureNock.Semantics
+public import LeanPool.PureNock.Submission
 public import LeanPool.PureNock.Trace
 public import LeanPool.PureNock.TraceCertificate
 public import LeanPool.PureNock.Tree

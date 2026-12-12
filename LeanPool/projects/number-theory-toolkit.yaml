@@ -1,0 +1,166 @@
+slug: number-theory-toolkit
+title: Divisor sums, the Legendre symbol at 3, perfect powers, two series and 2 cos(2π/n)
+summary: Formalizes results used in the Lean development of Euler's papers. For d > 0 and k ≥ 2,
+  k σ(d) < σ(dk), so the abundancy index σ(n)/n increases strictly along proper multiples.
+  A number n coprime to σ(n) is the only number with index σ(n)/n, and no number has index
+  m/n in lowest terms when m < σ(n). For an odd prime p = 2n + 1, the Legendre symbol (3/p)
+  is (−1)^n (p/3), with value 1 when p ≡ ±1 (mod 12) and −1 when p ≡ ±5 (mod 12).
+  The supporting congruence API expresses Tau Ceti's compatibility criterion as divisibility
+  by the gcd. Every m ≥ 2 is uniquely n^e with n not a perfect power, and the sum
+  of 1/(m − 1) over perfect powers m is 1. Whenever the full reciprocal-power series converges,
+  its odd terms sum to (1 − 2^(−m)) times the full sum. The Euler-related results adapt
+  EulerArchivesProofs modules E026, E036, E041, E072 and E798. A nonnegative real number is
+  rational exactly when its digits in a base b ≥ 2 are eventually periodic. For squarefree n,
+  every residue a modulo n satisfies a^(k λ(n) + 1) = a, where λ is the Carmichael function.
+  For n ≠ 0 the identity with k = 1 characterizes squarefree n. For a Carmichael number n,
+  every residue a satisfies a^n = a. Lehmer's theorem identifies the minimal polynomial Ψₙ of
+  2 cos(2π/n) over ℤ for n ≥ 3, as Xᵈ Ψₙ(X + X⁻¹) equals the cyclotomic polynomial Φₙ, with 2d = φ(n).
+  Hence Ψₚ ≡ (X − 2)^((p−1)/2) and Ψ₂ₚ ≡ (X + 2)^((p−1)/2) modulo an odd prime p. For a root α
+  of Ψₙ in a field, the matrix [[α, −1], [1, 0]] has order n in characteristic 0. In
+  characteristic p, with n = pʳ m and p ∤ m, its order is m when m > 2, p when m = 1 (then α = 2),
+  and 2p when m = 2 (then α = −2).
+branch: number theory
+entry_module: LeanPool.NumberTheoryToolkit
+authors:
+- Michel Hua
+source:
+  url: https://github.com/Commutator-IO/EulerArchivesProofs
+  github_repo: Commutator-IO/EulerArchivesProofs
+  commit: e659750d1817ed857ca4d2ff2f6bc2acd6fe23d0
+  upstream_notice: |-
+    EulerArchivesProofs
+    Copyright 2026 Michel Hua. Licensed under the Apache License, Version 2.0.
+    Euler's works are in the public domain; the statements are those of the
+    transcriptions of the companion repository euler-project.
+    Adapted modules retain copyright (c) 2026 GrothendieckArchivesProofs contributors.
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
+- ArithmeticFunction.eq_of_mul_sigma_one_eq
+- legendreSym.at_three_eq_one
+- legendreSym.at_three_eq_neg_one
+- Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
+- Nat.hasSum_one_div_sub_one_isPerfectPower
+- hasSum_one_div_two_mul_add_one_pow
+- Real.exists_ratCast_eq_iff_digits_eventually_periodic
+- Squarefree.zmod_pow_mul_carmichael_add_one
+- Polynomial.compAddInv_minpoly_two_mul_cos
+- Polynomial.map_minpoly_two_mul_cos_prime
+- Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt
+main_results:
+- declaration: ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul
+  informal: For 0 < d and 2 ≤ k, k σ(d) < σ(dk), where σ is the sum of divisors.
+- declaration: ArithmeticFunction.mul_sigma_one_le_sigma_one_mul
+  informal: For all natural numbers d and k, k σ(d) ≤ σ(dk).
+- declaration: ArithmeticFunction.le_sigma_one
+  informal: Every natural number n satisfies n ≤ σ(n).
+- declaration: ArithmeticFunction.eq_of_mul_sigma_one_eq
+  informal: If n σ(b) = m b with b, n > 0, n coprime to m and σ(n) = m, then b = n.
+- declaration: ArithmeticFunction.mul_sigma_one_ne_of_lt
+  informal: If n > 0 is coprime to m and m < σ(n), then n σ(b) ≠ m b for every b > 0.
+- declaration: legendreSym.at_three
+  informal: Specializing Mathlib's quadratic reciprocity law at 3 gives (3/p) = (−1)^n (p/3)
+    for prime p = 2n + 1.
+- declaration: legendreSym.at_three_eq_one
+  informal: For a prime p = 2n + 1 with n ≡ 0 or 5 (mod 6), that is p ≡ ±1 (mod 12), (3/p) = 1.
+- declaration: legendreSym.at_three_eq_neg_one
+  informal: For a prime p = 2n + 1 with n ≡ 2 or 3 (mod 6), that is p ≡ ±5 (mod 12), (3/p) = −1.
+- declaration: Int.exists_modEq_and_modEq_iff_gcd_dvd
+  informal: This form of Tau Ceti's compatibility criterion states that over ℤ, some z
+    satisfies z ≡ p (mod a) and z ≡ q (mod b) exactly when gcd(a, b) divides p − q.
+- declaration: Int.forall_modEq_iff_modEq_finset_lcm
+  informal: Mathlib's finite-lcm divisibility criterion gives that z ≡ p modulo every d in a
+    finite set s of integers exactly when z ≡ p modulo the least common multiple of s.
+- declaration: Nat.exists_pow_eq_of_not_isPerfectPower
+  informal: Every m ≥ 2 is n^e with n ≥ 2 not a perfect power and e ≥ 1.
+- declaration: Nat.eq_of_pow_eq_pow_of_not_isPerfectPower
+  informal: If n^e = n'^e' with n ≥ 2, n and n' not perfect powers and e, e' ≥ 1, then n = n'
+    and e = e'.
+- declaration: Nat.hasSum_one_div_sub_one_isPerfectPower
+  informal: The sum of 1/(m − 1) over the perfect powers m = a^b (a, b ≥ 2), each counted once,
+    is 1.
+- declaration: hasSum_one_div_two_mul_add_one_pow
+  informal: In a field with a topological ring structure, if the sum of 1/n^m over n is z,
+    then the sum of 1/(2k + 1)^m over k is z − z/2^m.
+- declaration: Nat.mul_div_mod_eq_mod_mul_div
+  informal: For natural numbers a, b, n, (a b / n) mod b = (a mod n) b / n, with integer division.
+- declaration: Real.digits_fract
+  informal: For x ≥ 0, the base-b digits of the fractional part of x are those of x.
+- declaration: Real.val_digits_natCast_div
+  informal: For a nonzero natural base b, a natural numerator r, a positive natural denominator s,
+    and a zero-based natural index n, the base-b digit of the real quotient r/s is
+    ((r bⁿ mod s) b) / s, using natural-number remainder and division.
+- declaration: Real.digits_ratCast_eventually_periodic
+  informal: The base-b digits of a nonnegative rational number are eventually periodic.
+- declaration: Real.exists_ratCast_eq_ofDigits_of_eventually_periodic
+  informal: For b > 1, the real number 0.d₀d₁d₂… in base b with an eventually periodic digit
+    sequence is rational.
+- declaration: Real.exists_ratCast_eq_iff_digits_eventually_periodic
+  informal: For b > 1 and x ≥ 0, x is rational if and only if its base-b digits are eventually
+    periodic.
+- declaration: Squarefree.zmod_pow_mul_carmichael_add_one
+  informal: If n is squarefree, then a^(k λ(n) + 1) = a for every a in ℤ/nℤ and every k, where λ
+    is the Carmichael function.
+- declaration: Nat.squarefree_of_forall_zmod_pow_add_one_eq
+  informal: If a^(m + 1) = a for every a in ℤ/nℤ and some m ≠ 0, then n is squarefree.
+- declaration: Nat.squarefree_iff_forall_zmod_pow_carmichael_add_one
+  informal: For n ≠ 0, n is squarefree if and only if a^(λ(n) + 1) = a for every a in ℤ/nℤ.
+- declaration: Nat.IsCarmichael.zmod_pow_eq_self
+  informal: A Carmichael number n satisfies a^n = a for every a in ℤ/nℤ, coprime to n or not.
+- declaration: Polynomial.compAddInv_minpoly_two_mul_cos
+  informal: For n ≥ 3, the minimal polynomial Ψₙ of 2 cos(2π/n) over ℤ satisfies
+    X^(deg Ψₙ) Ψₙ(X + X⁻¹) = Φₙ(X), where Φₙ is the n-th cyclotomic polynomial.
+  source_ref: >-
+    D. H. Lehmer, "A note on trigonometric algebraic numbers", Amer. Math. Monthly 40
+    (1933), 165–166, doi:10.2307/2301023.
+    The identity is restated as Eq. (1) in [Tangsupphathawat, Komatsu and Laohakosol
+    (2018)](https://cs.uwaterloo.ca/journals/JIS/VOL21/Laohakosol/lao8.pdf#page=2).
+- declaration: Polynomial.two_mul_natDegree_minpoly_two_mul_cos
+  informal: For n ≥ 3, the minimal polynomial of 2 cos(2π/n) over ℤ has degree φ(n)/2.
+- declaration: Polynomial.isRoot_cyclotomic_of_aeval_minpoly_two_mul_cos
+  informal: In any field, if ζ ≠ 0 and ζ + ζ⁻¹ is a root of the minimal polynomial Ψₙ of
+    2 cos(2π/n), n ≥ 3, then ζ is a root of the cyclotomic polynomial Φₙ.
+- declaration: Polynomial.map_minpoly_two_mul_cos_prime
+  informal: For an odd prime p, the minimal polynomial of 2 cos(2π/p) over ℤ is congruent to
+    (X − 2)^((p − 1)/2) modulo p.
+- declaration: Polynomial.map_minpoly_two_mul_cos_two_mul_prime
+  informal: For an odd prime p, the minimal polynomial of 2 cos(π/p) over ℤ is congruent to
+    (X + 2)^((p − 1)/2) modulo p.
+- declaration: Matrix.orderOf_eq_orderOf_of_add_inv
+  informal: In a field, for ζ ≠ 0 with ζ² ≠ 1, the matrix [[ζ + ζ⁻¹, −1], [1, 0]] has the same
+    multiplicative order as ζ. This is the pooled Markoff split-torus order theorem
+    after swapping the two coordinates.
+  source_ref: '[BGS.Markoff.rotationOrder_splitTorusTrace](https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120)'
+- declaration: Matrix.orderOf_eq_lcm_of_mul_self_eq_one
+  informal: In a commutative ring R, for s with s² = 1, the order of [[2s, −1], [1, 0]] is the
+    least common multiple of the characteristic of R and the order of s.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos
+  informal: In a field of characteristic 0, for n ≥ 3 and every root α of the minimal polynomial
+    of 2 cos(2π/n), the matrix [[α, −1], [1, 0]] has order n.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt
+  informal: In a field of characteristic p, let n = pʳ m ≥ 3 with p ∤ m and m > 2. For every root
+    α of the minimal polynomial of 2 cos(2π/n), the matrix [[α, −1], [1, 0]] has order m.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_prime_pow
+  informal: In a field of characteristic p, let n = pʳ ≥ 3. Every root α of the minimal
+    polynomial of 2 cos(2π/n) equals 2, and [[α, −1], [1, 0]] has order p.
+- declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_two_mul_prime_pow
+  informal: In a field of odd characteristic p, let n = 2pʳ ≥ 3. Every root α of the minimal
+    polynomial of 2 cos(2π/n) equals −2, and [[α, −1], [1, 0]] has order 2p.
+tags:
+- divisor-sums
+- legendre-symbol
+- chinese-remainder-theorem
+- perfect-powers
+- euler-products
+msc:
+- 11A25
+- 11A15
+- 11A07
+- 11N25
+- 11M06
+- 40A05
+- 11A63
+- 11A51
+- 11R18

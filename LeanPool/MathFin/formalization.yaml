@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Pricing measures, market models and coherent risk
+  description: A common market and contract framework for finite-state asset pricing,
+    binomial pricing, fixed-maturity call price realization, and coherent risk. The
+    library develops filtered probability and martingale tools, a contract language
+    with measurable payoffs, and pricing and risk results for several model families.
+  authors:
+  - Raphael Coelho
+  - Robert Martin
+  - Yang Ye
+  - Alfredo Garcia
+  - Aleksey Salkutsan
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 91G20
+  - 91G70
+  - 60G44
+sources:
+- title: A Formally Verified Library of Mathematical Finance in Lean 4
+  id: https://arxiv.org/abs/2606.01356
+  relationship: formalizes
+  authors:
+  - Raphael Coelho
+related_formalizations:
+- name: formal-applied-math/formal-mathfin
+  id: https://github.com/formal-applied-math/formal-mathfin
+  relationship: adapts
+  note: 'Source revision recorded on import: 55e29a93e75f10b40f61f45c78a6058b2938045f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MathFin.Market.noArbitrage_iff_exists_isPricingMeasure_of_finite
+  - declaration: MathFin.Contracts.Binomial.price_pay_eq_binomialPrice_of_isPricingMeasure
+  - declaration: MathFin.exists_market_of_isNormalizedCallPrice
+  - declaration: MathFin.Rates.price_pay_vasicekMarket
+  - declaration: MathFin.coherentRisk_isLUB
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

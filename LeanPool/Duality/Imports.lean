@@ -14,3 +14,4 @@ public import LeanPool.Duality.FarkasBasic
 public import LeanPool.Duality.FarkasSpecial
 public import LeanPool.Duality.LinearProgramming
 public import LeanPool.Duality.LinearProgrammingB
+public import LeanPool.Duality.Submission

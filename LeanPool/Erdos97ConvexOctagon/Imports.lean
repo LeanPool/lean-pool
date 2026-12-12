@@ -274,3 +274,4 @@ public import LeanPool.Erdos97ConvexOctagon.ResidualObstructions
 public import LeanPool.Erdos97ConvexOctagon.ResidualRepresentatives
 public import LeanPool.Erdos97ConvexOctagon.RowMasks
 public import LeanPool.Erdos97ConvexOctagon.RowSymmetry
+public import LeanPool.Erdos97ConvexOctagon.Submission

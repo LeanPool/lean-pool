@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Hurwitz's Classification of Euclidean Composition Algebras
+  description: 'Formalizes Hurwitz''s classification of nontrivial finite-dimensional
+    real Euclidean composition algebras: every such algebra has dimension 1, 2, 4,
+    or 8 and is real-linearly equivalent to the real numbers, complex numbers, quaternions,
+    or octonions through a map preserving the unit, multiplication, and norm form.
+    The development also constructs the octonions from an explicit Fano multiplication
+    table, proves Degen''s eight-square identity, and shows that Cayley--Dickson doubling
+    preserves the composition law for associative inputs.'
+  authors:
+  - Bryan Ehrlich
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 17A75
+  - 17A35
+  - 11E88
+sources:
+- title: Über die Composition der quadratischen Formen von beliebig vielen Variablen
+  id: https://eudml.org/doc/58420
+  relationship: formalizes
+  authors:
+  - Adolf Hurwitz
+related_formalizations:
+- name: ehrlich-b/composition-algebras
+  id: https://github.com/ehrlich-b/composition-algebras
+  relationship: adapts
+  note: 'Source revision recorded on import: e37e22b0571a170ba18a0d8db29fe2a857906b92.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CompositionAlgebra.hurwitz_classification
+  - declaration: CompositionAlgebra.finrank_eq_one_or_two_or_four_or_eight
+  - declaration: CompositionAlgebra.CD.instCompositionAlgebra
+  - declaration: Octonion.nucleus_real
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -45,3 +45,4 @@ public import LeanPool.RupertMinimality.Minimality.Tilt
 public import LeanPool.RupertMinimality.Minimality.Unimodal
 public import LeanPool.RupertMinimality.Nopert
 public import LeanPool.RupertMinimality.Pipeline.Similarity
+public import LeanPool.RupertMinimality.Submission

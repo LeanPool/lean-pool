@@ -21,10 +21,43 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 2 of case 2. -/
 noncomputable def case02Summary2 : PackedSummary := s4_summary% 2, case02Rows2
 
+-- Check each half separately to limit the kernel's working memory.
+private noncomputable def subtreeLeftRows : WTree Tag :=
+  s4_subtree% case02Rows2 1 0
+
+private noncomputable def subtreeRightRows : WTree Tag :=
+  s4_subtree% case02Rows2 1 1
+
+private noncomputable def subtreeLeftSummary : PackedSummary :=
+  s4_summary% 2, subtreeLeftRows
+
+private noncomputable def subtreeRightSummary : PackedSummary :=
+  s4_summary% 2, subtreeRightRows
+
+private theorem subtreeLeftChecked :
+    replaySummary 256 params.box
+      (buildIntWithSharedDenominator params (caseY.get 2) (caseY.get 3))
+      subtreeLeftRows = subtreeLeftSummary := by
+  s4_check_equality
+
+private theorem subtreeRightChecked :
+    replaySummary 256 params.box
+      (buildIntWithSharedDenominator params (caseY.get 2) (caseY.get 3))
+      subtreeRightRows = subtreeRightSummary := by
+  s4_check_equality
+
+private theorem subtreeCombined :
+    subtreeLeftSummary.combine subtreeRightSummary = case02Summary2 := by
+  s4_check_equality
+
 private theorem certificateReplay :
     SummaryValid 256 params.box case02Build case02Rows2 case02Summary2 :=
   summaryValidOfSharedDenominatorReplay params (caseY.get 2) (caseY.get 3)
-    (by s4_check_equality)
+    (by
+      as_aux_lemma =>
+        exact replaySummary_of_children
+          (rfl : case02Rows2 = .node subtreeLeftRows subtreeRightRows)
+          subtreeLeftChecked subtreeRightChecked subtreeCombined)
 
 private theorem certificateCost :
     case02Rows2.sumNat (leafCost 256 params.box.nv case02Build) = case02Summary2.cost := by

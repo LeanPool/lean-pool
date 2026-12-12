@@ -100,6 +100,7 @@ public import LeanPool.ShellsortMean.RoughGapPredeterminedSelection
 public import LeanPool.ShellsortMean.RoughGapScaleAssembly
 public import LeanPool.ShellsortMean.SourceDecomposition
 public import LeanPool.ShellsortMean.SourceVariance
+public import LeanPool.ShellsortMean.Submission
 public import LeanPool.ShellsortMean.SubsetBits
 public import LeanPool.ShellsortMean.TagPosition
 public import LeanPool.ShellsortMean.TagThreshold

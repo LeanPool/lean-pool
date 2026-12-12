@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Order closure, order adherence and Fatou norms
+  description: Formalizes order and unbounded-order adherence in vector lattices,
+    the Gao-Leung characterization of order-continuous norms on sigma-order-complete
+    Banach lattices, and the Solovay/Stone-space construction of order-complete C(K)
+    spaces with arbitrarily large density and norm-closed separable sublattices whose
+    only order-closed vector-sublattice extension is the whole C(K) space. Constructs
+    solid sets with a prescribed infinite number kappa of solid generators whose adherence
+    towers are strict below any ordinal at most kappa's successor cardinal. Constructs
+    a complete weakly Fatou lattice norm with constant 2 that is not equivalent to
+    any Fatou lattice norm. Includes reusable vector-lattice, net-convergence, sublattice,
+    seminorm, Boolean-algebra and transfinite-iteration infrastructure.
+  authors:
+  - Antonio Avilés
+  - Mitchell A. Taylor
+  - Pedro Tradacete
+  - David Muñoz-Lahoz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46B42
+  - 46A40
+  - 46A19
+sources:
+- title: Order closure, order adherence and Fatou norms
+  id: https://arxiv.org/abs/2609.06689
+  relationship: formalizes
+related_formalizations:
+- name: pedrotradacete/OrderClosures
+  id: https://github.com/pedrotradacete/OrderClosures
+  relationship: adapts
+  note: 'Source revision recorded on import: 6189ba7134f6975e7d8e4c8c093a9869d03a769c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OrderClosures.exists_weaklyFatou_not_equivalent_fatou
+  - declaration: OrderClosures.gaoLeung_orderContinuous_characterization
+  - declaration: OrderClosures.gao_counterexample
+  - declaration: OrderClosures.solid_sets_require_arbitrarily_many_iterations
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

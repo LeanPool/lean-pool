@@ -7,14 +7,17 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.MovingSofa
+public import LeanPool.MovingSofa.Development.Geometry.Applications.CapContacts
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development001
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development002
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development003
+public import LeanPool.MovingSofa.Development.Geometry.Applications.MamikonIntegrals
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateGrid
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateGridGenerator
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateGridValues
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateInputs
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateReplay
+public import LeanPool.MovingSofa.Development.Geometry.Foundations.CapArcBounds
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.CapAreaCertificate
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development001
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development002
@@ -24,6 +27,7 @@ public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development00
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development006
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development007
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development008
+public import LeanPool.MovingSofa.Development.Geometry.Foundations.FrameMeasures
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.NicheAreaCertificate
 public import LeanPool.MovingSofa.Development.IntervalArithmetic.Foundations.Development001
 public import LeanPool.MovingSofa.Development.IntervalArithmetic.Foundations.Development002
@@ -78,3 +82,4 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FastIntervals
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FixedPointResiduals
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.ReplayData
 public import LeanPool.MovingSofa.KernelCertificate
+public import LeanPool.MovingSofa.Submission

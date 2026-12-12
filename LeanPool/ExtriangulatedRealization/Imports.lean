@@ -66,5 +66,6 @@ public import LeanPool.ExtriangulatedRealization.Realization.TriangleProofs
 public import LeanPool.ExtriangulatedRealization.Realization.Triangles
 public import LeanPool.ExtriangulatedRealization.Realization.XPart
 public import LeanPool.ExtriangulatedRealization.Statement
+public import LeanPool.ExtriangulatedRealization.Submission
 public import LeanPool.ExtriangulatedRealization.Triangulated.Biproduct
 public import LeanPool.ExtriangulatedRealization.Triangulated.Reflect

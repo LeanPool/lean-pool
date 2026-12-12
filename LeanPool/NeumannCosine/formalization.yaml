@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Neumann cosine series and the discrete Neumann Laplacian
+  description: Formalizes cosine-mode orthogonality and product integration on a positive-length
+    interval, absolute coefficient summability and pointwise expansion for W^{2,1}
+    and H² Neumann data, and a reflected-grid cosine eigenbasis. Proves convergence
+    of the discrete eigenvalues and of positive-mode minima for objectives that are
+    continuous and have a positive linear lower bound on the positive reals.
+  authors:
+  - Le Chen
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A16
+  - 46E35
+  - 65N25
+sources:
+- title: 'NeumannCosine: Neumann cosine series on an interval and the discrete Neumann
+    Laplacian in Lean 4'
+  id: https://doi.org/10.5281/zenodo.23488176
+  relationship: formalizes
+related_formalizations:
+- name: chenle02/neumann-cosine-lean
+  id: https://github.com/chenle02/neumann-cosine-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 5187281bb6acc011251d1ac0ebd051337affca1e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NeumannCosine.Coefficients.hasSum_cosineCoeff
+  - declaration: NeumannCosine.Sobolev.H2Neumann.H2.hasSum_cosineCoeff
+  - declaration: NeumannCosine.Discrete.Laplacian.discreteCosineMode_exhaustion
+  - declaration: NeumannCosine.Discrete.ModalMinimumLimit.discreteModalMin_tendsto
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

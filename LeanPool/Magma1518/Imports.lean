@@ -10,3 +10,4 @@ public import LeanPool.Magma1518
 public import LeanPool.Magma1518.Family
 public import LeanPool.Magma1518.Laws
 public import LeanPool.Magma1518.OneGenerated
+public import LeanPool.Magma1518.Submission

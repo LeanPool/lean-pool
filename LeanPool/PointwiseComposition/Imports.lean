@@ -242,3 +242,4 @@ public import LeanPool.PointwiseComposition.Foundation.Vorspiel.Order.Dense
 public import LeanPool.PointwiseComposition.Foundation.Vorspiel.Part
 public import LeanPool.PointwiseComposition.Foundation.Vorspiel.Quotient
 public import LeanPool.PointwiseComposition.Foundation.Vorspiel.String
+public import LeanPool.PointwiseComposition.Submission

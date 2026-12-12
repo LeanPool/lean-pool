@@ -1,0 +1,54 @@
+slug: cubic-graph-singularity
+title: The singularity probability of a random cubic graph
+summary: >-
+  For a uniformly random simple cubic graph on n labelled vertices, along even
+  n tending to infinity, proves that the adjacency matrix is singular with
+  probability (8/9 + o(1))/n. The chance of singularity without a pair of vertices
+  with identical neighbourhoods is o(1/n). The development includes the configuration
+  model, Janson's simplicity asymptotic, and finite Fourier estimates for kernel counts.
+branch: probability
+entry_module: LeanPool.SharpSingularity
+authors:
+  - Yuhao Lei
+source:
+  title: The singularity probability of a random cubic graph (Theorem 1.1)
+  url: https://delphi.science/r/palomar/PALOMAR-2026-12-08-000016
+  github_repo: yuhaolei-ctrl/sharp-singularity-lean
+  commit: ce34517371cbde3c8ed9909e9590f1961c5f67eb
+  announcement_url: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/commit/27b7feda1c139c04bb273f9d2c06d351464f478e
+  announcement_date: '2026-12-07T04:03:51Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream metadata credits Claude Code with drafting the Lean statements, definitions and proofs.
+main_declarations:
+  - SharpSingularity.singular_prob_cubic
+  - SharpSingularity.singular_twinFree_prob_cubic
+  - SharpSingularity.tendsto_card_regularGraphs
+main_results:
+  - declaration: SharpSingularity.singular_prob_cubic
+    informal: >-
+      The probability of a singular adjacency matrix for the uniform simple cubic
+      graph on n labelled vertices, multiplied by n, tends to 8/9 along even n.
+    source_ref: Lei, Theorem 1.1, second limit (Palomar registry statement).
+  - declaration: SharpSingularity.singular_twinFree_prob_cubic
+    informal: >-
+      The probability of a singular adjacency matrix and no pair of vertices with
+      identical neighbourhoods, multiplied by n, tends to zero along even n.
+    source_ref: Lei, Theorem 1.1, first limit (Palomar registry statement).
+  - declaration: SharpSingularity.tendsto_card_regularGraphs
+    informal: >-
+      For fixed positive degree d, the number of labelled simple d-regular graphs,
+      multiplied by (d!)^n and divided by (nd−1)!!, tends to
+      exp(−(d²−1)/4) as n tends to infinity with nd even.
+    source_ref: >-
+      Janson, Corollary 1.5 in arXiv:math/0609802v1, specialized to constant
+      degree, followed by the pairing count in the upstream GraphCount module.
+msc:
+  - '05C80'
+  - '15B52'
+  - '60B20'
+tags:
+  - random regular graphs
+  - configuration model
+  - adjacency matrices

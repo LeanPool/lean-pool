@@ -57,13 +57,11 @@ theorem supportedThomProductClass_eq_of_cutoff
   let p : C(Z, X) := ⟨π Unit E, continuous_proj⟩
   let : IsFiniteRank PullSource := isFiniteRank_pullback (E := Source) p
   let : IsFiniteRank PullTarget := isFiniteRank_pullback (E := Target) p
-  let A₀ := supportedThomTriple E hinner a c₀.val.1 c₀.val.2.1
-    c₀.property.1 c₀.property.2.1 c₀.property.2.2.1
-    c₀.val.2.2 c₀.property.2.2.2.1 c₀.property.2.2.2.2
-  let A₁ := supportedThomTriple E hinner a c₁.val.1 c₁.val.2.1
-    c₁.property.1 c₁.property.2.1 c₁.property.2.2.1
-    c₁.val.2.2 c₁.property.2.2.2.1 c₁.property.2.2.2.2
-  change A₀.compactSupportClass = A₁.compactSupportClass
+  let Cutoff := type_of% c₀
+  let triple (c : Cutoff) := supportedThomTriple E hinner a c.val.1 c.val.2.1
+    c.property.1 c.property.2.1 c.property.2.2.1
+    c.val.2.2 c.property.2.2.2.1 c.property.2.2.2.2
+  change (triple c₀).compactSupportClass = (triple c₁).compactSupportClass
   apply CompactSupportTriple.compactSupportClass_eq_of_homotopic
   let L := c₀.val.2.2 ∪ c₁.val.2.2
   have hL : IsCompact L := c₀.property.2.2.2.1.union c₁.property.2.2.2.1
@@ -80,21 +78,20 @@ theorem supportedThomProductClass_eq_of_cutoff
       rfl
     · rintro ⟨x, hx, rfl⟩
       exact ⟨hx, rfl⟩
-  have hleft : A₀.control ⊆ K := fun _ hz ↦ ⟨Or.inl hz.1, hz.2⟩
-  have hright : A₁.control ⊆ K := fun _ hz ↦ ⟨Or.inr hz.1, hz.2⟩
-  let e₀ : RelativeTriple PullSource PullTarget Kᶜ := (A₀.enlarge K hK hleft).boundary
-  let e₁ : RelativeTriple PullSource PullTarget Kᶜ := (A₁.enlarge K hK hright).boundary
-  have hleftMap (z : (Kᶜ : Set Z)) (w : Source z.val.proj) : e₀.linearEquiv z w = thomTensorSymbol
-      (a.datum.cutoffLinearMap c₀.val.1 z.val.proj)
-      (a.datum.inverse.cutoffLinearMap c₀.val.1 z.val.proj) z.val.snd w :=
-    A₀.enlarge_apply K hK hleft z w
-  have hrightMap (z : (Kᶜ : Set Z)) (w : Source z.val.proj) : e₁.linearEquiv z w = thomTensorSymbol
-      (a.datum.cutoffLinearMap c₁.val.1 z.val.proj)
-      (a.datum.inverse.cutoffLinearMap c₁.val.1 z.val.proj) z.val.snd w :=
-    A₁.enlarge_apply K hK hright z w
-  clear_value A₀ A₁
+  have hleft : (triple c₀).control ⊆ K := fun _ hz ↦ ⟨Or.inl hz.1, hz.2⟩
+  have hright : (triple c₁).control ⊆ K := fun _ hz ↦ ⟨Or.inr hz.1, hz.2⟩
+  let boundary (c : Cutoff) (h : (triple c).control ⊆ K) :
+      RelativeTriple PullSource PullTarget Kᶜ :=
+    ((triple c).enlarge K hK h).boundary
+  have boundary_apply (c : Cutoff) (h : (triple c).control ⊆ K)
+      (z : (Kᶜ : Set Z)) (w : Source z.val.proj) :
+      (boundary c h).linearEquiv z w = thomTensorSymbol
+        (a.datum.cutoffLinearMap c.val.1 z.val.proj)
+        (a.datum.inverse.cutoffLinearMap c.val.1 z.val.proj) z.val.snd w :=
+    (triple c).enlarge_apply K hK h z w
+  clear_value triple
   exact ⟨K, hK, hleft, hright,
     supportedThomCutoffHomotopy E a c₀ c₁ K (fun _ hx hv ↦ ⟨hx, hv⟩)
-      e₀ e₁ hleftMap hrightMap⟩
+      (boundary c₀ hleft) (boundary c₁ hright) (boundary_apply c₀ hleft) (boundary_apply c₁ hright)⟩
 
 end AtiyahSinger.ComplexBundle

@@ -11,3 +11,4 @@ public import LeanPool.CographDistance.Definitions
 public import LeanPool.CographDistance.Eigen
 public import LeanPool.CographDistance.Family
 public import LeanPool.CographDistance.Main
+public import LeanPool.CographDistance.Submission

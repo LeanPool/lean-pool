@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The optimal exponent relating sumsets and difference sets
+  description: For a finite integer set A with at least two elements, proves that
+    C(A) = log(|A+A|/|A|) / log(|A-A|/|A|) is strictly below 2, while explicit finite
+    sets have exponents tending to 2. Thus 2 is the supremum and is never attained.
+    Also gives an explicit witness within 10^(-999) of 2. This imports the upstream
+    base-39 row-and-column variant, not the paper's base-12 automaton construction
+    or its quantitative cardinality estimates. Supporting infrastructure includes
+    injective digit expansions and the strict Pluennecke-Petridis equality argument
+    for finite integer sets.
+  authors:
+  - Haowei Lin
+  - Shanda Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B13
+  - 11B30
+  - 05D10
+sources:
+- title: Settling the Optimal Exponent Relating Sumsets and Difference Sets
+  id: https://arxiv.org/abs/2607.27199
+  relationship: formalizes
+  authors:
+  - Haowei Lin
+  - Shanda Li
+related_formalizations:
+- name: linhaowei1/sum-diff-proof
+  id: https://github.com/linhaowei1/sum-diff-proof
+  relationship: adapts
+  note: 'Source revision recorded on import: f53f84223b48457ac922836b661227309d9340c3.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SumDifferenceExponent.sSup_admissibleExponents
+  - declaration: SumDifferenceExponent.growthExponent_lt_two
+  - declaration: SumDifferenceExponent.tendsto_growthExponent_approximatingSet
+  - declaration: SumDifferenceExponent.isLUB_admissibleExponents
+  - declaration: SumDifferenceExponent.supremum_not_attained
+  - declaration: SumDifferenceExponent.quantitative_example
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

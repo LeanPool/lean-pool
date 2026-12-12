@@ -19,3 +19,4 @@ public import LeanPool.SumOfSetsInSeveralDimensions.LowerBoundFunction
 public import LeanPool.SumOfSetsInSeveralDimensions.LowerBoundValues
 public import LeanPool.SumOfSetsInSeveralDimensions.MinCardAdd
 public import LeanPool.SumOfSetsInSeveralDimensions.Normalize
+public import LeanPool.SumOfSetsInSeveralDimensions.Submission

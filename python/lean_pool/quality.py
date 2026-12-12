@@ -17,6 +17,7 @@ import yaml
 
 from lean_pool.indexes import (
     discovers_modules,
+    is_challenge_source,
     project_modules,
     requires_project_roots,
     structure_errors,
@@ -237,7 +238,15 @@ def _reachable_leanpool_files(root: Path, entry_module: str = "LeanPool") -> set
 
 
 def _check_reachability(root: Path) -> list[_QualityError]:
-    return _unreachable_errors(root, "LeanPool", _lean_content_files(root))
+    return _unreachable_errors(
+        root,
+        "LeanPool",
+        [
+            path
+            for path in _lean_content_files(root)
+            if not is_challenge_source(path.relative_to(root))
+        ],
+    )
 
 
 def _unreachable_errors(
@@ -277,11 +286,15 @@ def _check_forbidden_lean_text(root: Path) -> list[_QualityError]:
     return [
         error
         for path in _lean_content_files(root)
-        for error in _forbidden_text_errors(path)
+        for error in _forbidden_text_errors(
+            path, allow_holes=is_challenge_source(path.relative_to(root))
+        )
     ]
 
 
-def _forbidden_text_errors(path: Path) -> list[_QualityError]:
+def _forbidden_text_errors(
+    path: Path, *, allow_holes: bool = False
+) -> list[_QualityError]:
     errors: list[_QualityError] = []
     stripped = _strip_lean_comments(path.read_text())
     for line_number, line in enumerate(stripped.splitlines(), start=1):
@@ -290,15 +303,22 @@ def _forbidden_text_errors(path: Path) -> list[_QualityError]:
         for pattern, message in FORBIDDEN_TEXT_RULES:
             if pattern.search(line):
                 if message is None:
-                    errors.extend(_sorry_errors(path, line_number, line))
+                    errors.extend(
+                        _sorry_errors(path, line_number, line, allow_holes=allow_holes)
+                    )
                 else:
                     errors.append(_QualityError(path, line_number, message))
     return errors
 
 
-def _sorry_errors(path: Path, line_number: int, line: str) -> list[_QualityError]:
+def _sorry_errors(
+    path: Path, line_number: int, line: str, *, allow_holes: bool = False
+) -> list[_QualityError]:
     """Reject unproved terms in comment-stripped source."""
     for token in ("admit", "sorry"):
+        if token == "sorry" and allow_holes:
+            # The paired-source check accounts for each actual theorem proof hole.
+            continue
         if re.search(rf"\b{token}\b", line):
             return [_QualityError(path, line_number, f"{token} is forbidden")]
     return []
@@ -576,6 +596,10 @@ def main (args : List String) : IO UInt32 := do
   Lean.initSearchPath (<- Lean.findSysroot)
   let imports := modules.toArray.map fun module => ({ module } : Lean.Import)
   let env <- Lean.importModules imports {} (trustLevel := 1024)
+  for moduleName in env.header.moduleNames do
+    if let [`LeanPool, _, `Challenge] := moduleName.components then
+      let finding := "exercise imported by the verified library"
+      IO.println s!"LEANPOOL_OPTION_AUDIT|{moduleName}|{moduleName}|{finding}"
   for moduleName in onlyModules do
     unless env.header.moduleNames.contains moduleName do
       throw <| IO.userError s!"missing module in audit environment: {moduleName}"

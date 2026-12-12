@@ -52,6 +52,7 @@ public import LeanPool.PDL.Sequent
 public import LeanPool.PDL.Soundness
 public import LeanPool.PDL.Star
 public import LeanPool.PDL.StayingInFL
+public import LeanPool.PDL.Submission
 public import LeanPool.PDL.Substitution
 public import LeanPool.PDL.Syntax
 public import LeanPool.PDL.Tableau

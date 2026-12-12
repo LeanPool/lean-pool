@@ -59,7 +59,7 @@ theorem tendstoLocallyUniformly_H {times : ℕ → ℝ} {t : ℝ}
 theorem isClosed_onlyRealZeros_H : IsClosed {t : ℝ | OnlyRealZeros (H t)} :=
   IsSeqClosed.isClosed fun times t hzeros htimes ↦
     onlyRealZeros_of_tendstoLocallyUniformly (fun n ↦ differentiable_H (times n))
-      hzeros (tendstoLocallyUniformly_H htimes) (H_zero_ne_zero t)
+      hzeros (tendstoLocallyUniformly_H htimes) (H_ne_zero t)
 
 /-- The positive times `1/(n+1)` give locally uniform convergence to `H 0`. -/
 theorem tendstoLocallyUniformly_H_inv_succ :
@@ -112,6 +112,6 @@ theorem riemannHypothesis_of_onlyRealZeros_H_pos
     (h : ∀ t : ℝ, 0 < t → OnlyRealZeros (H t)) : RiemannHypothesis := by
   apply riemannHypothesis_of_onlyRealZeros_H_zero
   exact onlyRealZeros_of_tendstoLocallyUniformly (fun n ↦ differentiable_H _)
-    (fun n ↦ h _ (by positivity)) tendstoLocallyUniformly_H_inv_succ (H_zero_ne_zero 0)
+    (fun n ↦ h _ (by positivity)) tendstoLocallyUniformly_H_inv_succ (H_ne_zero 0)
 
 end DBN

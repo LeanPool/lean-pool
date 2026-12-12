@@ -16,3 +16,4 @@ public import LeanPool.BolMoufangDistance.Moufang.Translation
 public import LeanPool.BolMoufangDistance.Sharp
 public import LeanPool.BolMoufangDistance.SharpAlgebra
 public import LeanPool.BolMoufangDistance.Solution
+public import LeanPool.BolMoufangDistance.Submission

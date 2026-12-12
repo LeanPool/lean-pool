@@ -64,6 +64,7 @@ public import LeanPool.LocalComplexGeometry.Nullstellensatz.RadicalReduction
 public import LeanPool.LocalComplexGeometry.Nullstellensatz.ResultantSpecialization
 public import LeanPool.LocalComplexGeometry.Nullstellensatz.ZeroSetGerms
 public import LeanPool.LocalComplexGeometry.Palomar
+public import LeanPool.LocalComplexGeometry.Submission
 public import LeanPool.LocalComplexGeometry.WPTBridge.Division
 public import LeanPool.LocalComplexGeometry.WPTBridge.DivisionCore
 public import LeanPool.LocalComplexGeometry.WPTBridge.DivisionUniqueness

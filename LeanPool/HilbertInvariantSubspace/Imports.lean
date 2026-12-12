@@ -19,4 +19,5 @@ public import LeanPool.HilbertInvariantSubspace.Main
 public import LeanPool.HilbertInvariantSubspace.Slots
 public import LeanPool.HilbertInvariantSubspace.Solution
 public import LeanPool.HilbertInvariantSubspace.Statement
+public import LeanPool.HilbertInvariantSubspace.Submission
 public import LeanPool.HilbertInvariantSubspace.Tower

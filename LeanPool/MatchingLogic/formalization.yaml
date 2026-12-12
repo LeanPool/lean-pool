@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Global completeness of one-sorted definedness-free matching logic
+  description: Formalizes the one-sorted case of Chen and Roșu's global-completeness
+    argument and independently discharges its local-completeness oracle by mechanizing
+    the canonical-model construction from their 2019 Matching μ-Logic technical report
+    (Theorem 73, Lemmas 80–81, and strong local completeness Theorem 83). The resulting
+    theorem supplies both local completeness and soundness for countably infinite
+    variable types.
+  authors:
+  - Aurélien Eveil
+  - Anthropic
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03B45
+  - 03B70
+sources:
+- title: Completeness and incompleteness of basic matching logic; Matching μ-Logic
+    (2019 technical report)
+  id: https://arxiv.org/abs/2608.13306
+  relationship: formalizes
+  authors:
+  - Xiaohong Chen
+  - Grigore Roșu
+related_formalizations:
+- name: eveil-labs/matching-logic-lean
+  id: https://github.com/eveil-labs/matching-logic-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 4628a26bb2db117de1a11cbedcb620db9124cdb8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MatchingLogic.global_completeness_entryIII
+  - declaration: MatchingLogic.locality
+  - declaration: MatchingLogic.two_copies
+  - declaration: MatchingLogic.semantic_localization
+  - declaration: MatchingLogic.strongLocalCompleteness
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

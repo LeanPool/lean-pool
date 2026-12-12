@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A positive operator without nontrivial closed invariant subspaces
+  description: Constructs a positive quasinilpotent contraction on complex Lebesgue
+    L² of the unit interval with every nonzero vector cyclic, and proves the same
+    for its real restriction.
+  authors:
+  - Pedro Tradacete
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47A15
+  - 47B65
+sources:
+- title: A positive operator without nontrivial closed invariant subspaces
+  id: https://github.com/pedrotradacete/InvariantSubspacePositiveOperators
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: pedrotradacete/InvariantSubspacePositiveOperators
+  id: https://github.com/pedrotradacete/InvariantSubspacePositiveOperators
+  relationship: adapts
+  note: 'Source revision recorded on import: 21ec47f78f06dbf49dffd71a0822d67b386880db.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PositiveInvariantSubspace.positive_cyclic_contraction
+  - declaration: PositiveInvariantSubspace.real_restriction_corollary
+  - declaration: PositiveInvariantSubspace.invariant_subspace_counterexamples
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

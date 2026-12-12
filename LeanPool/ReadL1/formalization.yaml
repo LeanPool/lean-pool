@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Read's invariant-subspace counterexample on complex ℓ¹
+  description: Constructs a bounded linear operator on the complex Banach space ℓ¹
+    with no nontrivial closed invariant subspace. The proof follows Wiesław Śliwa's
+    explicit form of Charles Read's construction. It verifies a concrete growth sequence,
+    constructs the operator first on finitely supported sequences, and proves that
+    every nonzero vector is cyclic. The development includes the bounded extension
+    from coordinate images, polynomial truncation estimates, and the finite-rank projections
+    used in the proof.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47A15
+  - 46B45
+sources:
+- title: An explicit example concerning the invariant subspace problem for Banach
+    spaces
+  id: https://doi.org/10.1216/RMJ-2010-40-2-627
+  relationship: formalizes
+related_formalizations:
+- name: zblore/fc-read-l1
+  id: https://github.com/zblore/fc-read-l1
+  relationship: adapts
+  note: 'Source revision recorded on import: e8f632e26409119168b0b57c3e20ab0510c1a914.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ReadL1.invariant_subspace_problem_l1
+  - declaration: ReadL1.norm_readOp_le
+  - declaration: ReadL1.theorem7Hyp_dRead
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

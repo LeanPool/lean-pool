@@ -73,6 +73,10 @@ If all eight allowances are used, the run reports failure and leaves the site
 unchanged. The next daily or manually dispatched run resumes saved progress.
 Repeated no-progress failures require diagnosis rather than repeated retries.
 
+`docs-retry.yml` re-runs the failed jobs of a run on `main` once, because most
+failures so far were GitHub errors that passed on a second attempt. A run whose
+second attempt fails stays failed.
+
 HTML rendering has its own job budget. It compiles the pool the same way first
 and requires complete analysis for the same snapshot. Validation requires a page for every local module, rejects
 accidentally rendered dependency trees and verifies the source marker when the

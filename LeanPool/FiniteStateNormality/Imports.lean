@@ -519,3 +519,4 @@ public import LeanPool.FiniteStateNormality.DoobSelection.Selector
 public import LeanPool.FiniteStateNormality.DoobSelection.Stream
 public import LeanPool.FiniteStateNormality.DoobSelection.StreamExistence
 public import LeanPool.FiniteStateNormality.DoobSelection.Theorem
+public import LeanPool.FiniteStateNormality.Submission

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The analytic range of Helfgott’s ternary Goldbach theorem
+  description: >-
+    Formalizes the circle method proof that every odd natural number at least 10²⁷
+    is a sum of three primes, given Platt’s finite-height zero verifications. The
+    proof combines explicit major- and minor-arc estimates and removes nonprime
+    contributions from the weighted count.
+  authors:
+    - Charlie Reams
+    - Harald Andrés Helfgott
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11P32
+    - 11P55
+sources:
+  - title: The ternary Goldbach problem
+    authors:
+      - Harald Andrés Helfgott
+    id: https://arxiv.org/abs/1501.05438v2
+    type: article
+    location: §14.4
+    relationship: formalizes
+    note: The final comparison uses the port's adapted major- and minor-arc estimates.
+  - title: Numerical computations concerning the GRH
+    authors:
+      - David J. Platt
+    id: https://arxiv.org/abs/1305.3087
+    type: article
+    location: Theorem 7.1
+    relationship: background
+    note: Supplies the finite-height hypothesis for conductors greater than one.
+  - title: Isolating some non-trivial zeros of zeta
+    authors:
+      - David J. Platt
+    id: https://doi.org/10.1090/mcom/3198
+    type: article
+    location: Theorem 5.1
+    relationship: background
+    note: Supplies the conductor-one hypothesis through height 10⁸.
+related_formalizations:
+  - name: calr3/ternary-goldbach
+    id: https://github.com/calr3/ternary-goldbach/tree/23b2d68ca344203d4384e0aff7affa4ec034bef9
+    relationship: adapts
+    note: >-
+      The pinned revision discharges the separate CDE hypothesis for the analytic result.
+      Its formalization record describes the upstream authorship and automation.
+  - name: PrimeNumberTheoremAnd
+    id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea
+    relationship: adapts
+    note: The imported log-weighted Abel summation proof adapts the Apache-2.0 source.
+status:
+  scope: >-
+    Every odd natural number at least 10²⁷ is a sum of three primes under the
+    finite-height verification hypothesis TernaryGoldbach.PlattGRH.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: TernaryGoldbach.ternary_goldbach_large_of_hypotheses
+      file: MainTheorems.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies:
+        - statement: The finite-height bounds in PlattGRH for conductors greater than one.
+          source: Platt, Numerical computations concerning the GRH, Theorem 7.1.
+        - statement: The conductor-one case of PlattGRH through height 10⁸.
+          source: Platt, Isolating some non-trivial zeros of zeta, Theorem 5.1.
+automation:
+  methods:
+    - method: agent
+      framework: Claude Code
+    - method: agent
+      framework: Codex
+  notes: >-
+    The upstream formalization record describes AI-written proofs under Charlie Reams’s
+    direction. Codex ported and validated the analytic proof in Lean Pool.
+review:
+  status: "Lean Pool: verified"
+  notes: The project card records the scope, and the repository validates build and trust.

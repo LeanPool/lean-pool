@@ -5,9 +5,11 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Sext1800001900006Splits
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Sext180000190000
+public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Sext1800001900006SplitTails
 
 /-!
 # Sext 180000 190000 6
@@ -244,31 +246,6 @@ def fan50Owner4Part0 : FanWitness := (.next ([3255000000000], [1620000000000]) (
     (.next ([-7815000000000], [8190000000000]) (some (0, 5, 3)) (some (0, 5, 3)) (.next
     ([-3255000000000, 9000000000000], [3255000000000]) (some (0, 5, 3)) (some (0, 5, 3)) (.terminal
     (some (0, 5, 3)) (some (0, 5, 4)) (some (0, 5, 4)))))))))))))))))))))))))))
-
-/-- Shared exact orientation-fan tail for this local exclusion. -/
-def fan50Owner5Part0 : FanWitness := (.next ([750000000000], [1620000000000]) (some (5, 1, 2)) (some
-    (5, 1, 2)) (.next ([2370000000000], [5460000000000]) (some (5, 1, 2)) (some (5, 1, 2)) (.next
-    ([2055000000000], [5685000000000]) (some (5, 1, 2)) (some (5, 1, 2)) (.next ([1485000000000],
-    [5010000000000]) (some (5, 1, 2)) (some (5, 1, 2)) (.next ([1620000000000, 9000000000000],
-    [6210000000000, 0]) (some (5, 1, 2)) (some (5, 1, 2)) (.next ([1605000000000], [7020000000000])
-    (some (5, 1, 2)) (some (5, 1, 2)) (.next ([810000000000], [6255000000000]) (some (5, 1, 2))
-    (some (5, 1, 5)) (.next ([735000000000, 9000000000000], [5760000000000, 0]) (some (4, 1, 5))
-    (some (4, 1, 5)) (.next ([810000000000, 9000000000000], [7005000000000, -9000000000000]) (some
-    (4, 1, 5)) (some (4, 1, 5)) (.next ([0, 9000000000000], [750000000000, -9000000000000]) (some
-    (4, 1, 5)) (some (4, 1, 5)) (.next ([0, 0], [1620000000000, 9000000000000]) (some (0, 1, 5))
-    (some (0, 1, 5)) (.next ([-810000000000], [8625000000000]) (some (0, 1, 5)) (some (0, 2, 5))
-    (.next ([-885000000000], [5760000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.next
-    ([-450000000000], [1335000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.next ([-1620000000000],
-    [2370000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.next ([-5460000000000], [7830000000000])
-    (some (0, 2, 5)) (some (0, 2, 5)) (.next ([-5685000000000], [7740000000000]) (some (0, 2, 5))
-    (some (0, 2, 5)) (.next ([-5010000000000], [6495000000000]) (some (0, 2, 5)) (some (0, 2, 5))
-    (.next ([-6210000000000, 0], [7830000000000, 9000000000000]) (some (0, 2, 5)) (some (0, 2, 5))
-    (.next ([-7020000000000], [8625000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.next
-    ([-6255000000000], [7065000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.next ([-5760000000000,
-    0], [6495000000000, 9000000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.next ([-7005000000000,
-    9000000000000], [7815000000000, 0]) (some (0, 2, 5)) (some (0, 2, 5)) (.next ([-750000000000,
-    9000000000000], [750000000000, 0]) (some (0, 2, 5)) (some (0, 2, 5)) (.terminal (some (0, 2, 5))
-    (some (0, 2, 5)) (some (0, 2, 5)))))))))))))))))))))))))))
 
 /-- Shared exact orientation-fan tail for this local exclusion. -/
 def fan51Owner0Part0 : FanWitness := (.next ([-3990000000000], [5610000000000]) (some (1, 5, 12))
@@ -808,7 +785,7 @@ theorem excluded50_5 : ExcludedOn (model50.B 5 ++ [step50.q]) 9000000000000 (mod
       ([-6255000000000], [7065000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.terminal (some (0, 2,
       5)) (some (0, 2, 5)) (some (0, 2, 5)))))))))))))))))))))))))))) (den := 9000000000000) (fuel
       := 12) (by decide +kernel) 0 1 100 (by decide +kernel)
-  decide +kernel
+  as_aux_lemma => exact checkedWitnessForExcluded50_5
 
 theorem excluded50_6 : ExcludedOn (model50.B 6 ++ [step50.q]) 9000000000000 (model50.caps 6)
     (model50.ord 6) 0 1 100 := by

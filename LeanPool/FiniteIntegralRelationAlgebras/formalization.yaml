@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Enumeration of finite integral relation algebras through seven atoms
+  description: Classifies finite integral relation algebras by lawful atom cycles
+    and verifies the published isomorphism-class counts using Burnside's lemma and
+    kernel-checked Boolean counting certificates. The reference table is Peter Jipsen's
+    compilation, which follows the ordering of Roger Maddux's earlier list.
+  authors:
+  - Chris Henson
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03G15
+  - 05A15
+  - 68V20
+sources:
+- title: List of small integral relation algebras
+  id: https://www1.chapman.edu/~jipsen/gap/ramaddux.html
+  relationship: formalizes
+  authors:
+  - Peter Jipsen
+related_formalizations:
+- name: chenson2018/finite-integral-ra
+  id: https://github.com/chenson2018/finite-integral-ra
+  relationship: adapts
+  note: 'Source revision recorded on import: 5620a22cc48127b592bca85b1aaf013e55d4f6df.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FiniteIntegralRelationAlgebras.RelationAlgebra.IntegralAtom.IsoClass.card_ofAtoms_one
+  - declaration: FiniteIntegralRelationAlgebras.RelationAlgebra.IntegralAtom.IsoClass.card_ofAtoms_two
+  - declaration: FiniteIntegralRelationAlgebras.RelationAlgebra.IntegralAtom.IsoClass.card_ofAtoms_three
+  - declaration: FiniteIntegralRelationAlgebras.RelationAlgebra.IntegralAtom.IsoClass.card_ofAtoms_four
+  - declaration: FiniteIntegralRelationAlgebras.RelationAlgebra.IntegralAtom.IsoClass.card_ofAtoms_five
+  - declaration: FiniteIntegralRelationAlgebras.RelationAlgebra.IntegralAtom.IsoClass.card_ofAtoms_six
+  - declaration: FiniteIntegralRelationAlgebras.RelationAlgebra.IntegralAtom.IsoClass.card_ofAtoms_seven
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

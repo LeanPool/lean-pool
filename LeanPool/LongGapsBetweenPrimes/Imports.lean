@@ -8,3 +8,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.LongGapsBetweenPrimes
 public import LeanPool.LongGapsBetweenPrimes.Main
+public import LeanPool.LongGapsBetweenPrimes.Submission

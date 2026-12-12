@@ -8,4 +8,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Erdos81PaperIIIContrib
 public import LeanPool.Erdos81PaperIIIContrib.SimpleGraph
+public import LeanPool.Erdos81PaperIIIContrib.Submission
 public import LeanPool.Erdos81PaperIIIContrib.SumZeroTriangles

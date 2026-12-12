@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The finite probabilistic method for graphs
+  description: Finite, counting-based tools of the probabilistic method. Proves a
+    quantitative asymmetric Lovász Local Lemma under lopsided dependence for arbitrary
+    nonnegative weights of total one on a finite sample set, its p-biased-cube and
+    symmetric corollaries for events determined by coordinate sets, dependent random
+    choice in degree-moment and Fox–Sudakov average-degree forms, and first-moment
+    and deletion bounds for cliques and independent sets of G(n, p). For a finite
+    coordinate set in a countable type, and for a finite vertex type, it identifies
+    the counting probability with Mathlib's setBer(U, p) and binomial random graph
+    G(V, p).
+  authors:
+  - Brian Sanders
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05D40
+  - 05C80
+  - 60C05
+sources:
+- title: The finite probabilistic method for graphs
+  id: https://github.com/Egly443/lean-probabilistic-method
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Egly443/lean-probabilistic-method
+  id: https://github.com/Egly443/lean-probabilistic-method
+  relationship: adapts
+  note: 'Source revision recorded on import: 841e3042ef057564ae3cbd2322e0f369bbf64d34.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Finset.prod_one_sub_le_weightProb_forall_not
+  - declaration: Finset.exists_forall_not_of_symmetric_lll
+  - declaration: SimpleGraph.exists_dependentRandomChoice
+  - declaration: SimpleGraph.exists_dependentRandomChoice_of_card_edgeFinset
+  - declaration: SimpleGraph.exists_large_cliqueFree_of_deletion
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

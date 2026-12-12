@@ -59,6 +59,7 @@ public import LeanPool.AiyagariEquilibrium.Models.MinimalMPC
 public import LeanPool.AiyagariEquilibrium.Models.MonotoneTransitions
 public import LeanPool.AiyagariEquilibrium.Models.NaturalAssetBound
 public import LeanPool.AiyagariEquilibrium.Models.Tauchen
+public import LeanPool.AiyagariEquilibrium.Submission
 public import LeanPool.AiyagariEquilibrium.Topology.Berge
 public import LeanPool.AiyagariEquilibrium.Topology.BergeEReal
 public import LeanPool.AiyagariEquilibrium.Topology.IccCorrespondence

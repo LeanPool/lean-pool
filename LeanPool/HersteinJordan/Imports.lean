@@ -10,3 +10,4 @@ public import LeanPool.HersteinJordan
 public import LeanPool.HersteinJordan.Basic
 public import LeanPool.HersteinJordan.Examples
 public import LeanPool.HersteinJordan.Statements
+public import LeanPool.HersteinJordan.Submission

@@ -10,4 +10,5 @@ public import LeanPool.MirekThiele
 public import LeanPool.MirekThiele.Contraction
 public import LeanPool.MirekThiele.Estimates
 public import LeanPool.MirekThiele.Foundations
+public import LeanPool.MirekThiele.Submission
 public import LeanPool.MirekThiele.T1Theorem

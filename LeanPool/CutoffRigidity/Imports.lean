@@ -66,15 +66,18 @@ public import LeanPool.CutoffRigidity.EuclideanL2Translations
 public import LeanPool.CutoffRigidity.EuclideanMollificationStrongLimit
 public import LeanPool.CutoffRigidity.EuclideanMollifiedCompactness
 public import LeanPool.CutoffRigidity.EuclideanWeakHessianEstimates
+public import LeanPool.CutoffRigidity.FiberNorm
 public import LeanPool.CutoffRigidity.FirstEigenspaceAffineCoordinates
 public import LeanPool.CutoffRigidity.Friedrichs.ChartCoefficients
 public import LeanPool.CutoffRigidity.Friedrichs.ChartEnergy
 public import LeanPool.CutoffRigidity.Friedrichs.ChartEnergyMeasure
 public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientEstimate
 public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientLimit
+public import LeanPool.CutoffRigidity.Friedrichs.ChartRegularity
 public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestFunctions
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
+public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakEquation
 public import LeanPool.CutoffRigidity.Friedrichs.ChartWeakGradient
 public import LeanPool.CutoffRigidity.Friedrichs.ContinuousRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
@@ -94,6 +97,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.Resolvent
 public import LeanPool.CutoffRigidity.Friedrichs.ResolventLaplace
 public import LeanPool.CutoffRigidity.Friedrichs.SemigroupDerivative
 public import LeanPool.CutoffRigidity.Friedrichs.SemigroupPowers
+public import LeanPool.CutoffRigidity.Friedrichs.SemigroupSmoothing
 public import LeanPool.CutoffRigidity.Friedrichs.TransitionKernel
 public import LeanPool.CutoffRigidity.GaussianTransport.LowerBound
 public import LeanPool.CutoffRigidity.GaussianTransport.MomentComparison
@@ -211,6 +215,7 @@ public import LeanPool.CutoffRigidity.RiemannianSplitting.RiemannianParallelPair
 public import LeanPool.CutoffRigidity.RiemannianSplitting.RiemannianTangentMetricMap
 public import LeanPool.CutoffRigidity.RiemannianSplitting.Statements
 public import LeanPool.CutoffRigidity.SmoothPoincare
+public import LeanPool.CutoffRigidity.Submission
 public import LeanPool.CutoffRigidity.SymmetricOperatorDenseRange
 public import LeanPool.CutoffRigidity.WeakDerivativeMollification
 public import LeanPool.CutoffRigidity.WeakGradientEnergyTest

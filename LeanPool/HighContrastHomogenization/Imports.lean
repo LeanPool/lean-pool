@@ -1568,6 +1568,7 @@ public import LeanPool.HighContrastHomogenization.Setup.SourceObjects
 public import LeanPool.HighContrastHomogenization.Setup.SpectralBound
 public import LeanPool.HighContrastHomogenization.Setup.SpectralNorm
 public import LeanPool.HighContrastHomogenization.Setup.TransportObjects
+public import LeanPool.HighContrastHomogenization.Submission
 public import LeanPool.HighContrastHomogenization.Support.Ambient.Basic
 public import LeanPool.HighContrastHomogenization.Support.Ambient.BlockMatrix
 public import LeanPool.HighContrastHomogenization.Support.Ambient.CoefficientField

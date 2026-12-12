@@ -26,4 +26,5 @@ public import LeanPool.Copula.Sklar.Continuous
 public import LeanPool.Copula.Sklar.General
 public import LeanPool.Copula.Sklar.Lift
 public import LeanPool.Copula.Sklar.UnitInterval
+public import LeanPool.Copula.Submission
 public import LeanPool.Copula.Unique

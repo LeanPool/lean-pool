@@ -1599,3 +1599,4 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.WeightedClasses
 public import LeanPool.NavierStokesAndEuler.NavierStokes.WeightedODEJets
 public import LeanPool.NavierStokesAndEuler.NavierStokes.WeightedQuotients
 public import LeanPool.NavierStokesAndEuler.NavierStokes.ZerothStressIdentity
+public import LeanPool.NavierStokesAndEuler.Submission

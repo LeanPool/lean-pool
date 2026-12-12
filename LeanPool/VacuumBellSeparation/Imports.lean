@@ -1018,5 +1018,6 @@ public import LeanPool.VacuumBellSeparation.Shell.UniformPhysicalContourDensity
 public import LeanPool.VacuumBellSeparation.Shell.UniformShellSubmeanCharts
 public import LeanPool.VacuumBellSeparation.Special.BesselK
 public import LeanPool.VacuumBellSeparation.Special.BesselKDefs
+public import LeanPool.VacuumBellSeparation.Submission
 public import LeanPool.VacuumBellSeparation.Weyl.Existence
 public import LeanPool.VacuumBellSeparation.Weyl.StrongContinuity

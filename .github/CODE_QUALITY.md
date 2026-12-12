@@ -101,16 +101,31 @@ is reported when proof ranges overlap. The existing build-warning gate rejects t
 The plugin is build tooling under `scripts/ci/`, not a mathematical import of project modules.
 Its pinned-Lean regression test runs in all three compiled-artifact CI test steps.
 
-Lean Pool uses one `public import LeanPool.<Project>.Imports` per project in
-`LeanPool.lean`. Each generated `LeanPool/<Project>/Imports.lean` publicly imports
-the original project entry module and every source under that project, exactly
-once and in sorted order. It contains only imports; keep mathematical declarations
-and project cards in the existing source files. Run `lake exe mk_all --module`
-after adding, removing or moving a source, and commit the project aggregate as
-well as the pool index. The quality linter and `mk_all --check` verify complete
-public coverage at both levels. The 10,000-line limit still applies to every file.
+Lake discovers the pool's modules automatically. Each generated
+`LeanPool/<Project>/Imports.lean` publicly imports the original project entry
+module and every verified source under that project, once and in sorted order.
+It contains only imports. Run `lake exe mk_all --module` after adding, removing
+or moving a source, and commit the project's aggregate. The quality linter and
+`mk_all --check` verify coverage of the verified library. The 10,000-line limit
+applies to every file.
 
-The generated module-system indexes import every library file, so building them rejects any file missing a `module` header. Regenerate the indexes with `lake exe mk_all --module`. Package-level `requiresModuleSystem = true` also makes Lake warn when a legacy file imports Lean Pool.
+The module-system indexes and package-level `requiresModuleSystem = true`
+enforce the `module` header across the public library.
+
+### Challenge and submission pairs
+
+Every project card has a top-level `Challenge.lean` and `Submission.lean`.
+Lake builds both with the pinned toolchain, and the required Build project gate
+checks their Lean syntax, elaborated proofs, and byte-for-byte agreement outside
+the proof terms. Every card theorem has a corresponding exercise whose
+submission proof is one identifier naming that theorem in another project
+module. The submission goes through the normal verified-library checks.
+
+The `challenge_pair` command disables the proof-hole warning only in
+`LeanPool.<Project>.Challenge`. The challenge is omitted from the public
+aggregate and the verified-declaration audits. The import audit rejects verified
+modules that import it, including through transitive imports. The paired-source
+check verifies that each challenge contains genuine Lean proof holes.
 
 ### 2. Repository Quality Checker
 
@@ -118,9 +133,9 @@ The generated module-system indexes import every library file, so building them 
 
 Current checks:
 
-- Lake discovers every `.lean` file under `LeanPool/`; every project source is also reachable from its public `Imports.lean`
+- Lake discovers every `.lean` file under `LeanPool/`; every verified project source is also reachable from its public `Imports.lean`
 - every content `.lean` file except `LeanPool.lean` has the exact four-line file header
-- content files do not contain `set_option`, `nolint` waivers, broad `import Mathlib`, `sorry`, `admit`, unchecked declarations (`axiom`, `constant`, `unsafe`, `partial`, `opaque`, `@[extern]`), or diagnostic commands (`#check`, `#print`, `#eval`, `#reduce`, `#guard_msgs`, `#lint`)
+- content files do not contain `set_option`, `nolint` waivers, broad `import Mathlib`, `sorry` outside top-level challenges, `admit`, unchecked declarations (`axiom`, `constant`, `unsafe`, `partial`, `opaque`, `@[extern]`), or diagnostic commands (`#check`, `#print`, `#eval`, `#reduce`, `#guard_msgs`, `#lint`)
 - content files do not manipulate elaborator options programmatically: option-API tokens (`withOptions`, `modifyOptions`, `withRecDepth`, `withCurrHeartbeats`, `KVMap`/`Options`/`Option` setters, ...) and gated option names (`maxRecDepth`, `maxHeartbeats`, `maxSynthPendingDepth`, `linter.*`) are forbidden in code (comments are fine) — ``withOptions (fun o => o.set `maxRecDepth 100000)`` inside an elaborator is still `set_option maxRecDepth 100000`
 - Lake configuration does not pass forbidden option overrides, trace options, linter disables, or heartbeat / recursion-depth overrides
 - the style-linter allowlist `scripts/nolints-style.txt` has no active entries
@@ -156,7 +171,7 @@ Content files are:
 - `LeanPool/**/*.lean`
 - `LeanPool/projects/*.yaml`
 
-A PR may touch only content files or only non-content files. Mixing these categories fails CI, except that a Lean/Mathlib version bump may pair content with the toolchain, manifest, lakefile, their `docbuild/` equivalents, and this workflow.
+A PR may touch only content files or only non-content files. Mixing these categories fails CI, except that a Lean/Mathlib version bump may pair content with the toolchain, manifest, lakefile, their `docbuild/` equivalents, and this workflow. The one-time challenge migration can introduce both pairs and the infrastructure on the migration allowlist. That exception expires once its Lean tooling module is present on the base.
 
 Branch protection requires the build, separation and documentation gates; the merge queue validates their combined result on current main.
 

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Optimal fully dynamic matching on the line
+  description: Constructs a measurable hierarchical policy for fully dynamic matching
+    of uniformly arriving demand and replenishment on the unit interval. Proves logarithmic-over-inventory
+    bounds for long-run root-mean-square distance from every initial inventory and
+    for initialized finite-horizon expected average cost.
+  authors:
+  - Yash Kanoria
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60J20
+  - 90B15
+sources:
+- title: Optimal fully dynamic matching on the line
+  id: https://github.com/ykanoria/fd1d-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: ykanoria/fd1d-lean
+  id: https://github.com/ykanoria/fd1d-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 26a5b4e2fd83fa86053239e09e92af370c62f18c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FD1D.V5.Palomar.optimalDynamicMatchingUpperBound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

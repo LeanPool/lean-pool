@@ -13,6 +13,7 @@ public import LeanPool.GrothendieckVanishing.ClosedImmersionCohomology
 public import LeanPool.GrothendieckVanishing.ClosedImmersionPushforward
 public import LeanPool.GrothendieckVanishing.CohomologyAPI
 public import LeanPool.GrothendieckVanishing.CohomologyCalculus
+public import LeanPool.GrothendieckVanishing.CohomologyConnectingMaps
 public import LeanPool.GrothendieckVanishing.CohomologyFoundations
 public import LeanPool.GrothendieckVanishing.CohomologyVanishing
 public import LeanPool.GrothendieckVanishing.ConstantSheafFlasque
@@ -32,5 +33,6 @@ public import LeanPool.GrothendieckVanishing.PresheafFilteredColimitGeneral
 public import LeanPool.GrothendieckVanishing.PresheafFilteredColimitVanishing
 public import LeanPool.GrothendieckVanishing.PresheafFilteredColimitZero
 public import LeanPool.GrothendieckVanishing.ReducibleVanishing
+public import LeanPool.GrothendieckVanishing.Submission
 public import LeanPool.GrothendieckVanishing.TopologicalKrullDim
 public import LeanPool.GrothendieckVanishing.ZeroOutside

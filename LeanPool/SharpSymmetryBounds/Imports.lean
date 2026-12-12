@@ -36,5 +36,6 @@ public import LeanPool.SharpSymmetryBounds.ReflectionBound
 public import LeanPool.SharpSymmetryBounds.RotationGroup
 public import LeanPool.SharpSymmetryBounds.RotationSupport
 public import LeanPool.SharpSymmetryBounds.Sharpness
+public import LeanPool.SharpSymmetryBounds.Submission
 public import LeanPool.SharpSymmetryBounds.Theorem1
 public import LeanPool.SharpSymmetryBounds.Translation

@@ -26,6 +26,7 @@ public import LeanPool.Bruck.QuantitativeInverse
 public import LeanPool.Bruck.RadialBound
 public import LeanPool.Bruck.Sharing
 public import LeanPool.Bruck.StatementChecks
+public import LeanPool.Bruck.Submission
 public import LeanPool.Bruck.WVConvexGrowth
 public import LeanPool.Bruck.WVEntireGrowth
 public import LeanPool.Bruck.WVMacintyreLocal

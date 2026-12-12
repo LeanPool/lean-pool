@@ -140,3 +140,4 @@ public import LeanPool.OperatorTheory.Operator.SpectralSet
 public import LeanPool.OperatorTheory.Operator.SpectralSet.Basic
 public import LeanPool.OperatorTheory.Operator.SpectralSet.Normal
 public import LeanPool.OperatorTheory.Operator.SpectralSet.SpectrumInNR
+public import LeanPool.OperatorTheory.Submission

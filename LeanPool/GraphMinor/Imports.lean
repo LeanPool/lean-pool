@@ -2082,6 +2082,7 @@ public import LeanPool.GraphMinor.RST94.Section5f
 public import LeanPool.GraphMinor.RST94.Theorem23
 public import LeanPool.GraphMinor.RST94.Trees
 public import LeanPool.GraphMinor.Statement
+public import LeanPool.GraphMinor.Submission
 public import LeanPool.GraphMinor.Surface.AddCrosscap
 public import LeanPool.GraphMinor.Surface.AddHandle
 public import LeanPool.GraphMinor.Surface.Annulus

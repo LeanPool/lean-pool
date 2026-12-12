@@ -13,3 +13,4 @@ public import LeanPool.PCFTheory.Background.Cofinality
 public import LeanPool.PCFTheory.Background.Ordinal
 public import LeanPool.PCFTheory.Background.Topology
 public import LeanPool.PCFTheory.ClubGuessing
+public import LeanPool.PCFTheory.Submission

@@ -1,0 +1,40 @@
+version: v0.4
+project:
+  name: Backward-shift bounds on Hardy spaces
+  description: Certifies two-sided bounds on the backward shift on H⁶ of the unit disk, rules out inner
+    functions minus constants as extremizers in H⁶, and proves the sharp H⁴ value with an explicit extremizer.
+  authors:
+  - Yizhe Sun
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 30H10
+  - 47B38
+  - 90C22
+sources:
+- title: Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)
+  id: https://doi.org/10.5281/zenodo.24857838
+  relationship: formalizes
+related_formalizations:
+- name: syz51/hardy-h6-backward-shift-norm-palomar
+  id: https://github.com/syz51/hardy-h6-backward-shift-norm-palomar/tree/dc75552f089d929cd0437021c6c715b20b2bbc1f
+  relationship: adapts
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1
+  relationship: other
+  note: Palomar Registry entry for the upstream formalization.
+status:
+  main_results:
+  - declaration: HardyH6Shift.Headline.elementary_h6_upper_bound
+  - declaration: HardyH6Shift.Headline.elementary_h6_lower_bound_and_inner_refutation
+  - declaration: HardyH6Shift.Headline.elementary_h4_exact_golden_ratio
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon
+  notes: The upstream transparency disclosure credits Gemini 4 Neon agents with the mathematical derivation
+    and Lean formalization, and Yizhe Sun with the research direction, orchestration, and verification
+    design.
+review:
+  status: Upstream Palomar registration
+  notes: The related formalization links to the reviewed upstream registry record.

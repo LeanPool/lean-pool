@@ -24,3 +24,4 @@ public import LeanPool.CommonNeighbourConjecture.Saxl.PermWreath.Action
 public import LeanPool.CommonNeighbourConjecture.Saxl.PermWreath.Defs
 public import LeanPool.CommonNeighbourConjecture.Saxl.PermWreath.Irreducible
 public import LeanPool.CommonNeighbourConjecture.Saxl.PermWreath.Symmetric
+public import LeanPool.CommonNeighbourConjecture.Submission

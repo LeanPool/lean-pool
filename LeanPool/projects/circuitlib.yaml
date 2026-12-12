@@ -18,6 +18,7 @@ status: verified
 provenance: human
 main_declarations:
 - Circuit.SequentialCircuitCategory.instSymmetricCategory
+- Circuit.SequentialCircuitCategory.triangle
 main_results:
 - declaration: Circuit.SequentialCircuitCategory.instSymmetricCategory
   informal: The category of sequential circuits, whose morphisms are causal monotone
@@ -37,6 +38,9 @@ main_results:
   informal: Correctness of a full adder assembled categorically from two half adders,
     gates, braidings, and whiskerings, computing the Boolean sum and carry bits; a
     demonstration of the framework.
+- declaration: Circuit.SequentialCircuitCategory.triangle
+  informal: The associator and unitors for sequential circuits satisfy the monoidal
+    triangle identity.
 tags:
 - circuits
 - hardware

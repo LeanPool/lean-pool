@@ -56,5 +56,6 @@ public import LeanPool.ToposTheoreticBridges.DeMorgan
 public import LeanPool.ToposTheoreticBridges.EssentialPoints
 public import LeanPool.ToposTheoreticBridges.Morita
 public import LeanPool.ToposTheoreticBridges.Sites
+public import LeanPool.ToposTheoreticBridges.Submission
 public import LeanPool.ToposTheoreticBridges.Subpresheaf
 public import LeanPool.ToposTheoreticBridges.Subtopos

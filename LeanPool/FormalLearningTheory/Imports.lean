@@ -54,6 +54,7 @@ public import LeanPool.FormalLearningTheory.PureMath.Exchangeability
 public import LeanPool.FormalLearningTheory.PureMath.FiniteVCApprox
 public import LeanPool.FormalLearningTheory.PureMath.KLDivergence
 public import LeanPool.FormalLearningTheory.PureMath.ReaderMonad
+public import LeanPool.FormalLearningTheory.Submission
 public import LeanPool.FormalLearningTheory.Theorem
 public import LeanPool.FormalLearningTheory.Theorem.BorelAnalyticSeparation
 public import LeanPool.FormalLearningTheory.Theorem.Extended
