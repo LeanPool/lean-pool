@@ -1,0 +1,55 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
+/-
+Adapted from gpartin/LeanLorentzInvariance at commit
+d57b98dc2b62998b4b7b140c95c5940babd85f2a.
+The upstream source is licensed under the MIT License.
+-/
+
+/-
+MIT License
+
+Copyright (c) 2026 G. D. Partin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-/
+
+module
+
+public import LeanPool.C19FreeWaveLorentz.FreeWavePhase
+public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
+public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
+public import LeanPool.C19FreeWaveLorentz.Obstructions
+public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
+
+/-!
+# Quantitative Lorentz bounds for free waves on the C19 cubic lattice
+
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/d57b98dc2b62998b4b7b140c95c5940babd85f2a
+Authors: G. D. Partin
+Status: verified
+Main declarations: `LeanLorentz.free_wave_frame_refinement`,
+  `LeanLorentz.centered_equal_wavelength_bound`, `LeanLorentz.construct_axially_boosted_free_chart`
+Tags: mathematical-physics, cubic-lattice, lorentz-invariance, wave-equations, dispersion
+MSC: 81T25, 35L05, 65M06
+-/

@@ -1,0 +1,45 @@
+slug: c19-free-wave-lorentz
+title: Quantitative Lorentz bounds for free waves on the C19 cubic lattice
+summary: >-
+  Derives finite-spacing Lorentz comparison bounds for prepared free light and massive matter packets with the native centered C19 update. The formalization bounds directional discrepancies across equal-wavelength modes, constructs the boosted chart under a whole-packet momentum-band condition, and retains an exact finite-spacing obstruction.
+branch: mathematical physics
+entry_module: LeanPool.C19FreeWaveLorentz
+authors:
+- G. D. Partin
+source:
+  title: LeanLorentzInvariance
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/d57b98dc2b62998b4b7b140c95c5940babd85f2a
+  github_repo: gpartin/LeanLorentzInvariance
+  commit: d57b98dc2b62998b4b7b140c95c5940babd85f2a
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the project. AI agents produced most of the Lean
+  implementation, including the port and verification tooling.
+main_declarations:
+- LeanLorentz.free_wave_frame_refinement
+- LeanLorentz.centered_equal_wavelength_bound
+- LeanLorentz.construct_axially_boosted_free_chart
+main_results:
+- declaration: LeanLorentz.free_wave_frame_refinement
+  informal: >-
+    Bounds the difference between finite free light or matter wave packets in admitted Lorentz-related charts, keeping the two component-amplitude errors and the branch-specific centered phase errors.
+- declaration: LeanLorentz.centered_equal_wavelength_bound
+  informal: >-
+    Bounds the difference between squared centered-time frequencies of same-branch modes of equal momentum magnitude in arbitrary admitted directions by 12/125 times the sixth power of that magnitude.
+- declaration: LeanLorentz.construct_axially_boosted_free_chart
+  informal: >-
+    Constructs the positive-frequency native chart of an entire axis-boosted packet from a sufficient bound on its momentum radius.
+tags:
+- mathematical-physics
+- cubic-lattice
+- lorentz-invariance
+- wave-equations
+- dispersion
+msc:
+- 81T25
+- 35L05
+- 65M06
