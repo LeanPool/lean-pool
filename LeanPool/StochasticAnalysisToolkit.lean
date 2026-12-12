@@ -10,13 +10,16 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
@@ -57,7 +60,12 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.mgf_sub_integral_pi_poissonMeasure_le`,
   `InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure`,
   `InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure`,
-  `InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw`
+  `InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw`,
+  `ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding`,
+  `ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub`,
+  `MeasureTheory.abs_measureReal_orthant_sub_le_sqrt`,
+  `ProbabilityTheory.SteinKolmogorov.abs_steinKol_le`,
+  `ProbabilityTheory.SteinKolmogorov.abs_steinKolDeriv_le`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/

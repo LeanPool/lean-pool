@@ -106,6 +106,13 @@ sources:
   - Charles Stein
   note: Section 2 gives the orthogonal ANOVA decomposition for general independent inputs.
     The covariance formula is its polarization.
+- title: Fundamentals of Stein's method
+  id: https://doi.org/10.1214/11-PS182
+  relationship: formalizes
+  authors:
+  - Nathan Ross
+  note: The smoothing argument of Proposition 1.2, from Lipschitz test functions to indicators,
+    is extended here to orthants of R^d through a boundary layer.
 - title: On Information and Sufficiency
   id: https://doi.org/10.1214/aoms/1177729694
   relationship: formalizes
@@ -203,6 +210,11 @@ status:
   - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
   - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
   - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
+  - declaration: ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
+  - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
+  - declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+  - declaration: ProbabilityTheory.SteinKolmogorov.abs_steinKol_le
+  - declaration: ProbabilityTheory.SteinKolmogorov.abs_steinKolDeriv_le
 automation:
   methods:
   - method: other
