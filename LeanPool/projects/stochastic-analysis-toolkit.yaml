@@ -2,7 +2,7 @@ slug: stochastic-analysis-toolkit
 title: Discrete Malliavin–Stein calculus for independent random variables
 summary: Malliavin calculus for functionals of finitely many independent finite random variables
   and its application to normal approximation by Stein's method, stated in Mathlib's language.
-  The headline is a Malliavin–Stein bound on the 1-Wasserstein distance between a centred
+  The headline bounds the dual 1-Wasserstein distance between the law of a centred
   functional F and the standard Gaussian, in terms of the gradient D, the pseudo-inverse of the
   number operator L and resampling differences, with an explicit constant; it rests on a proof
   that the solution of the Gaussian Stein equation for a K-Lipschitz test function has derivative
@@ -10,9 +10,9 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   full (gradient, divergence and number operator, integration by parts, the Hoeffding chaos
   decomposition, the spectral decomposition of the number operator, the carré du champ and a
   covariance representation), with the L² orthogonality and Parseval identity for centred
-  products of independent variables. Supporting files give integral probability metrics and the
-  bound of the Kolmogorov distance by the square root of the 1-Wasserstein distance, the Mecke
-  identity and change of intensity for Poisson distributions, the equality case of the data
+  products of independent variables. Supporting files bound Kolmogorov distance to a law
+  of bounded density in terms of uniform control of 1-Lipschitz expectations. They also give
+  the scalar Poisson Mecke identity, change of intensity and the equality case of the data
   processing inequality for almost surely invertible maps, the Gibbs variational principle, and
   the relative entropy between two Poisson distributions.
 branch: probability theory
@@ -25,7 +25,8 @@ source:
   authors:
   - Laurent Decreusefond
   - Hélène Halconruy
-  github_repo: mycaule/lean-verifications
+  github_repo: mycaule/lean-pool
+  commit: 219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -52,7 +53,8 @@ main_results:
     (1 + √(2/π)) E|1 - ∑_a D_a F · D_a G| + ∑_a E[|D_a G| · E'_a (F - F^(a))²], where F^(a) is F
     with the a-th variable replaced by an independent copy and E'_a averages over that copy.
   source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
-    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653, Theorem 5.9, adapted
+    to finite products and Lipschitz tests using the Gaussian Stein factors.
 - declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
     -L⁻¹F and a differentiable f with |f'| ≤ A and f' B-Lipschitz, |E[f'(F) - F f(F)]| ≤ A E|1 -
@@ -73,7 +75,8 @@ main_results:
   informal: Let μ be a probability measure on ℝ with a density bounded by C, and ν a
     probability measure with |∫ h dν - ∫ h dμ| ≤ d for every 1-Lipschitz function h. Then
     |ν(-∞, x) - μ(-∞, x)| ≤ √(2 C d) for every real x; that is, the Kolmogorov distance is at
-    most the square root of 2 C times the 1-Wasserstein distance.
+    most the square root of 2 C times the 1-Wasserstein distance
+    when both measures have finite first moments.
   source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
     Proposition 1.2.
 - declaration: ProbabilityTheory.DiscreteMalliavin.integration_by_parts

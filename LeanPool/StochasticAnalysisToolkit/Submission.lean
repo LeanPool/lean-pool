@@ -1,0 +1,132 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module
+
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
+public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
+public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
+public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
+meta import LeanPoolLinters.Challenge
+
+/-! # Main theorem statements -/
+
+challenge_pair
+
+open Finset MeasureTheory ProbabilityTheory ProbabilityTheory.DiscreteMalliavin
+open scoped ENNReal NNReal
+
+public theorem problem_wasserstein_gaussianReal_le :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {F : (∀ i, Ω i) → ℝ} (_hF : expect p F = 0),
+      ipm {h : ℝ → ℝ | LipschitzWith 1 h} (law p F) (gaussianReal 0 1) ≤
+        ENNReal.ofReal ((1 + √(2 / Real.pi)) *
+            expect p (fun x => |1 - ∑ a, grad p a F x * grad p a (-pseudoInv p F) x|) +
+          ∑ a, expect p (fun x => |grad p a (-pseudoInv p F) x| *
+            ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2)) :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
+
+public theorem problem_abs_expect_deriv_sub_mul_le :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {F : (∀ i, Ω i) → ℝ} (_hF : expect p F = 0)
+      {f f' : ℝ → ℝ} {A : ℝ} {B : ℝ≥0} (_hf : ∀ x, HasDerivAt f (f' x) x)
+      (_hA : ∀ x, |f' x| ≤ A) (_hB : LipschitzWith B f'),
+      |expect p (fun x => f' (F x) - F x * f (F x))| ≤
+        A * expect p (fun x => |1 - ∑ a, grad p a F x * grad p a (-pseudoInv p F) x|) +
+          B / 2 * ∑ a, expect p (fun x => |grad p a (-pseudoInv p F) x| *
+            ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2) :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
+
+public theorem problem_lipschitzWith_deriv_steinSolution :
+    ∀ {K : ℝ≥0} {h : ℝ → ℝ} (_hh : LipschitzWith K h),
+      LipschitzWith (2 * K) (deriv (steinSolution h)) :=
+  _root_.ProbabilityTheory.lipschitzWith_deriv_steinSolution
+
+public theorem problem_abs_deriv_steinSolution_le :
+    ∀ {K : ℝ≥0} {h : ℝ → ℝ} (_hh : LipschitzWith K h) (w : ℝ),
+      |deriv (steinSolution h) w| ≤ (1 + √(2 / Real.pi)) * K :=
+  _root_.ProbabilityTheory.abs_deriv_steinSolution_le
+
+public theorem problem_abs_measureReal_Iio_sub_le_sqrt :
+    ∀ (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+      {C d : ℝ} (_hC : 0 ≤ C) (_hμ : μ ≤ ENNReal.ofReal C • volume) (_hd0 : 0 ≤ d)
+      (_hd : ∀ h : ℝ → ℝ, LipschitzWith 1 h → |∫ t, h t ∂ν - ∫ t, h t ∂μ| ≤ d)
+      (x : ℝ), |ν.real (Set.Iio x) - μ.real (Set.Iio x)| ≤ √(2 * C * d) :=
+  _root_.MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
+
+public theorem problem_integration_by_parts :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (F : (∀ i, Ω i) → ℝ)
+      (U : ι → (∀ i, Ω i) → ℝ),
+      ∑ a, expect p (grad p a F * U a) = expect p (F * divergence p U) :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.integration_by_parts
+
+public theorem problem_sum_hoeffding :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (F : (∀ i, Ω i) → ℝ),
+      ∑ S, hoeffding p S F = F :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
+
+public theorem problem_numberOp_eq_iff_chaos :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (k : ℕ)
+      (F : (∀ i, Ω i) → ℝ),
+      numberOp p F = -((k : ℝ) • F) ↔ chaos p k F = F :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
+
+public theorem problem_covariance_eq :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (F G : (∀ i, Ω i) → ℝ),
+      expect p (F * G) - expect p F * expect p G =
+      ∑ a, expect p (grad p a F * grad p a (-pseudoInv p G)) :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.covariance_eq
+
+public theorem problem_integral_sq_sum_coeff_prod_centered :
+    ∀ {Ω ι : Type*} {_mΩ : MeasurableSpace Ω} {μ : Measure Ω} [Finite ι]
+      {X : ι → Ω → ℝ} (_hX : iIndepFun X μ) (_mX : ∀ i, Measurable (X i))
+      (C : ℝ) (_hC : ∀ i ω, |X i ω| ≤ C) (m : ι → ℝ) (_hm : ∀ i, ∫ ω, X i ω ∂μ = m i)
+      (T : Finset (Finset ι)) (a : Finset ι → ℝ),
+      ∫ ω, (∑ J ∈ T, a J * ∏ i ∈ J, (X i ω - m i)) ^ 2 ∂μ =
+        ∑ J ∈ T, a J ^ 2 * ∏ i ∈ J, ∫ ω, (X i ω - m i) ^ 2 ∂μ :=
+  _root_.ProbabilityTheory.integral_sq_sum_coeff_prod_centered
+
+public theorem problem_integral_mul_poissonMeasure :
+    ∀ (r : ℝ≥0) (f : ℕ → ℝ),
+      ∫ n, (n : ℝ) * f n ∂(poissonMeasure r) = r * ∫ n, f (n + 1) ∂(poissonMeasure r) :=
+  _root_.ProbabilityTheory.integral_mul_poissonMeasure
+
+public theorem problem_pi_poissonMeasure_eq_withDensity :
+    ∀ {ι : Type*} [Fintype ι] {l : ι → ℝ≥0} (_hl : ∀ i, l i ≠ 0) (m : ι → ℝ≥0),
+      Measure.pi (fun i ↦ poissonMeasure (m i)) =
+        (Measure.pi (fun i ↦ poissonMeasure (l i))).withDensity
+          (fun n ↦ ENNReal.ofReal (∏ i, poissonLR (l i) (m i) (n i))) :=
+  _root_.ProbabilityTheory.pi_poissonMeasure_eq_withDensity
+
+public theorem problem_klDiv_map_eq_of_ae_leftInverse.{u} :
+    ∀ {Ω : Type u} {_mΩ : MeasurableSpace Ω} {μ ν : Measure Ω}
+      [IsFiniteMeasure μ] [IsFiniteMeasure ν] {Y Z : Ω → Ω}
+      (_hY : Measurable Y) (_hZ : Measurable Z)
+      (_hμ : ∀ᵐ ω ∂μ, Z (Y ω) = ω) (_hν : ∀ᵐ ω ∂ν, Z (Y ω) = ω),
+      InformationTheory.klDiv (μ.map Y) (ν.map Y) = InformationTheory.klDiv μ ν :=
+  _root_.InformationTheory.klDiv_map_eq_of_ae_leftInverse
+
+public theorem problem_isGreatest_integral_sub_toReal_klDiv.{u} :
+    ∀ {Ω : Type u} {_mΩ : MeasurableSpace Ω} {ρ : Measure Ω} [IsProbabilityMeasure ρ]
+      {f : Ω → ℝ} (_hfρ : Integrable (fun x ↦ Real.exp (f x)) ρ)
+      (_hf : Integrable (fun x ↦ Real.exp (f x) * f x) ρ),
+      IsGreatest {r | ∃ μ : Measure Ω, IsProbabilityMeasure μ ∧ μ ≪ ρ ∧ Integrable f μ ∧
+        Integrable (MeasureTheory.llr μ ρ) μ ∧
+          r = ∫ x, f x ∂μ - (InformationTheory.klDiv μ ρ).toReal}
+        (Real.log (∫ x, Real.exp (f x) ∂ρ)) :=
+  _root_.InformationTheory.isGreatest_integral_sub_toReal_klDiv
+
+public theorem problem_klDiv_poissonMeasure :
+    ∀ {a b : NNReal} (_ha : 0 < a) (_hb : 0 < b),
+      InformationTheory.klDiv (ProbabilityTheory.poissonMeasure a)
+        (ProbabilityTheory.poissonMeasure b) =
+          ENNReal.ofReal (a * Real.log ((a : ℝ) / b) - a + b) :=
+  _root_.InformationTheory.klDiv_poissonMeasure

@@ -14,8 +14,9 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 
 The integral probability metric (Zolotarev's ideal metric) associated with a class `H` of real
 test functions is `ipm H P Q = ⨆ h ∈ H, |∫ h dP - ∫ h dQ|`, valued in `ℝ≥0∞`. Taking for `H` the
-`1`-Lipschitz functions gives the `1`-Wasserstein distance (Kantorovich–Rubinstein duality),
-and taking the indicators of half-lines gives the Kolmogorov distance.
+`1`-Lipschitz functions gives the `1`-Wasserstein distance for probability measures with finite
+first moments (Kantorovich–Rubinstein duality). Taking the indicators of half-lines gives the
+Kolmogorov distance.
 
 ## Main declarations
 
@@ -24,8 +25,8 @@ and taking the indicators of half-lines gives the Kolmogorov distance.
   monotone in the class.
 * `MeasureTheory.abs_measureReal_Iio_sub_le_sqrt`: if a probability measure `μ` on `ℝ` has a
   density bounded by `C` and `|∫ h dν - ∫ h dμ| ≤ d` for every `1`-Lipschitz `h`, then
-  `|ν(-∞, x) - μ(-∞, x)| ≤ √(2 C d)` for every `x`: the Kolmogorov distance is at most
-  `√(2 C W₁)`.
+  `|ν(-∞, x) - μ(-∞, x)| ≤ √(2 C d)` for every `x`. With finite first moments,
+  Kantorovich–Rubinstein duality gives the bound `√(2 C W₁)`.
 
 ## References
 

@@ -12,11 +12,11 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 /-!
 # The Gaussian Stein equation for Lipschitz test functions
 
-For a test function `h : ℝ → ℝ`, the Stein equation of the standard Gaussian law is
-`f' w - w f w = h w - E[h(Z)]`, `Z ∼ N(0, 1)`. Its bounded solution is
+For a `K`-Lipschitz test function `h : ℝ → ℝ`, the Stein equation of the standard Gaussian law is
+`f' w - w f w = h w - E[h(Z)]`, `Z ∼ N(0, 1)`. The solution considered here is
 `f_h w = φ(w)⁻¹ ∫_{-∞}^w (h z - E[h(Z)]) φ(z) dz`, where `φ` is the standard Gaussian density.
-When `h` is `K`-Lipschitz, `f_h` is differentiable, its derivative is bounded by
-`(1 + √(2/π)) K` and is `2K`-Lipschitz. These are the two bounds on the Stein solution needed
+The function `f_h` is differentiable, and its derivative is bounded by `(1 + √(2/π)) K` and is
+`2K`-Lipschitz. These are the two bounds on the Stein solution needed
 to bound the `1`-Wasserstein distance to the Gaussian law by Stein's method.
 
 ## Main results
@@ -44,7 +44,7 @@ and Shao (2011, Lemma 2.4) with the derivative of `h` integrated by parts away.
 
 * L. H. Y. Chen, L. Goldstein and Q.-M. Shao, *Normal Approximation by Stein's Method*,
   Springer (2011), Lemma 2.4, doi:10.1007/978-3-642-15007-4.
-* N. Ross, *Fundamentals of Stein's method*, Probab. Surv. 8 (2011) 210–293, Lemma 2.4,
+* N. Ross, *Fundamentals of Stein's method*, Probab. Surv. 8 (2011) 210–293, Lemma 2.5,
   doi:10.1214/11-PS182.
 -/
 

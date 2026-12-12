@@ -18,3 +18,4 @@ public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
+public import LeanPool.StochasticAnalysisToolkit.Submission
