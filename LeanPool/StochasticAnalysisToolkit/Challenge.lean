@@ -137,12 +137,11 @@ public theorem problem_klDiv_poissonMeasure :
           ENNReal.ofReal (a * Real.log ((a : ℝ) / b) - a + b) :=
   sorry
 
-public theorem problem_klDiv_pi :
-    ∀ {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
-      (μ ν : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
-      [∀ i, IsProbabilityMeasure (ν i)],
-      InformationTheory.klDiv (Measure.pi μ) (Measure.pi ν) =
-        ∑ i, InformationTheory.klDiv (μ i) (ν i) :=
+public theorem problem_klDiv_pi_poissonMeasure :
+    ∀ {ι : Type*} [Fintype ι] {a b : ι → ℝ≥0} (_ha : ∀ i, 0 < a i) (_hb : ∀ i, 0 < b i),
+      InformationTheory.klDiv (Measure.pi fun i ↦ ProbabilityTheory.poissonMeasure (a i))
+        (Measure.pi fun i ↦ ProbabilityTheory.poissonMeasure (b i)) =
+          ENNReal.ofReal (∑ i, InformationTheory.poissonEntropyTerm (a i) (b i)) :=
   sorry
 
 public theorem problem_poissonLaw_withDensity_eq :

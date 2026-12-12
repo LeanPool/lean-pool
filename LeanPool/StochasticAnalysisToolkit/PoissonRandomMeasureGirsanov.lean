@@ -5,6 +5,7 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import TauCeti.Probability.PointProcess.Poisson.Construction
 public import TauCeti.MeasureTheory.Measure.PiWithDensity
 public import TauCeti.Probability.PointProcess.Poisson.LaplaceCharacterization
@@ -120,12 +121,11 @@ theorem lintegral_infinitePi_withDensity (Q : Measure X) [IsProbabilityMeasure Q
     lintegral_withDensity_eq_lintegral_mul _ hP hK]
   simp only [Pi.mul_apply, mul_comm]
 
-/-- The Poisson weights after a change of intensity from total mass `a` to total mass `b`. -/
-theorem pow_mul_poissonMeasure_singleton {a b : ℝ≥0∞} (ha : a ≠ 0) (hat : a ≠ ∞) (hb : b ≠ 0)
+/-- The Poisson weights at total mass `b` rescaled to those at mass `a`, allowing `a = 0`. -/
+theorem pow_mul_poissonMeasure_singleton {a b : ℝ≥0∞} (hat : a ≠ ∞) (hb : b ≠ 0)
     (hbt : b ≠ ∞) (n : ℕ) :
     (a * b⁻¹) ^ n * poissonMeasure b.toNNReal {n} =
       ENNReal.ofReal (Real.exp (a.toReal - b.toReal)) * poissonMeasure a.toNNReal {n} := by
-  have hA : 0 < a.toReal := ENNReal.toReal_pos ha hat
   have hB : 0 < b.toReal := ENNReal.toReal_pos hb hbt
   have hab : a * b⁻¹ = ENNReal.ofReal (a.toReal / b.toReal) := by
     rw [ENNReal.ofReal_div_of_pos hB, ENNReal.ofReal_toReal hat, ENNReal.ofReal_toReal hbt,
@@ -134,8 +134,18 @@ theorem pow_mul_poissonMeasure_singleton {a b : ℝ≥0∞} (ha : a ≠ 0) (hat 
     ENNReal.coe_toNNReal_eq_toReal, hab, ← ENNReal.ofReal_pow (by positivity),
     ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
   congr 1
-  rw [Real.exp_sub, Real.exp_neg, Real.exp_neg, div_pow]
-  field_simp
+  have hb' : b.toNNReal ≠ 0 := by simp [ENNReal.toNNReal_eq_zero_iff, hb, hbt]
+  have hweight := poissonWeight_mul_poissonLR hb' a.toNNReal n
+  simp only [poissonLR, ENNReal.coe_toNNReal_eq_toReal] at hweight
+  have hexp : Real.exp (a.toReal - b.toReal) * Real.exp (b.toReal - a.toReal) = 1 := by
+    rw [← Real.exp_add, show a.toReal - b.toReal + (b.toReal - a.toReal) = 0 by ring,
+      Real.exp_zero]
+  rw [← hweight]
+  calc
+    _ = (Real.exp (a.toReal - b.toReal) * Real.exp (b.toReal - a.toReal)) *
+        ((a.toReal / b.toReal) ^ n * (Real.exp (-b.toReal) * b.toReal ^ n / n.factorial)) := by
+      rw [hexp, one_mul]
+    _ = _ := by ring
 
 /-- **Change of intensity for finite Poisson sampling, integral form.** `G` is any measurable
 functional equal to `∏ φ` on finite sums of Dirac masses. -/
@@ -165,13 +175,9 @@ theorem lintegral_finitePoissonLawOf_withDensity (Λ : Measure X) [IsFiniteMeasu
   have ha : a ≠ 0 := Measure.measure_univ_ne_zero.2 hΛ
   have hat : a ≠ ∞ := measure_ne_top _ _
   have hbt : b ≠ ∞ := measure_ne_top _ _
-  have hb : b ≠ 0 := by
-    intro h
-    rw [hb_def, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
-      lintegral_eq_zero_iff hφ] at h
-    have : Λ {x | φ x ≠ 0} = 0 := h
-    simp only [ne_eq, hφ0, not_false_eq_true, ofPred_true] at this
-    exact ha this
+  have hac : Λ ≪ Λ.withDensity φ :=
+    withDensity_absolutelyContinuous' hφ.aemeasurable (.of_forall hφ0)
+  have hb : b ≠ 0 := fun h => ha (hac h)
   have : NeZero Λ := ⟨hΛ⟩
   have : NeZero (Λ.withDensity φ) := ⟨fun h => hb (by rw [hb_def, h]; rfl)⟩
   set Q := a⁻¹ • Λ
@@ -208,7 +214,7 @@ theorem lintegral_finitePoissonLawOf_withDensity (Λ : Measure X) [IsFiniteMeasu
   simp_rw [hint, hint']
   rw [lintegral_const_mul _ hm, lintegral_const_mul _ hm, mul_comm _ (∫⁻ _, _ ∂_),
     mul_comm (ENNReal.ofReal _) (∫⁻ _, _ ∂_), mul_assoc, mul_assoc,
-    pow_mul_poissonMeasure_singleton ha hat hb hbt]
+    pow_mul_poissonMeasure_singleton hat hb hbt]
 
 /-- **Change of intensity for finite Poisson sampling.** -/
 theorem finitePoissonLawOf_withDensity_eq (Λ : Measure X) [IsFiniteMeasure Λ]
@@ -261,23 +267,13 @@ theorem poissonLaw_withDensity_equiv (Λ : Measure X) [IsFiniteMeasure Λ]
     (hφ0 : ∀ x, φ x ≠ 0) (hφt : ∀ x, φ x ≠ ∞) :
     (Λ.withDensity φ).poissonLaw ≪ Λ.poissonLaw ∧
       Λ.poissonLaw ≪ (Λ.withDensity φ).poissonLaw := by
-  refine ⟨?_, ?_⟩
-  · rw [poissonLaw_withDensity_eq Λ hφ hφ0 hφt]
-    exact withDensity_absolutelyContinuous _ _
-  · have hinv : (Λ.withDensity φ).withDensity φ⁻¹ = Λ := by
-      rw [← withDensity_mul _ hφ hφ.inv]
-      conv_rhs => rw [← withDensity_one (μ := Λ)]
-      congr 1
-      funext x
-      exact ENNReal.mul_inv_cancel (hφ0 x) (hφt x)
-    have : IsFiniteMeasure ((Λ.withDensity φ).withDensity φ⁻¹) := by
-      rw [hinv]; infer_instance
-    have := poissonLaw_withDensity_eq (Λ.withDensity φ) hφ.inv
-      (fun x => ENNReal.inv_ne_zero.2 (hφt x)) (fun x => ENNReal.inv_ne_top.2 (hφ0 x))
-    have key : ((Λ.withDensity φ).withDensity φ⁻¹).poissonLaw ≪ (Λ.withDensity φ).poissonLaw := by
-      rw [this]; exact withDensity_absolutelyContinuous _ _
-    rw [poissonLaw_eq_finitePoissonLawOf, hinv, ← poissonLaw_eq_finitePoissonLawOf] at key
-    exact key
+  rw [poissonLaw_withDensity_eq Λ hφ hφ0 hφt]
+  refine ⟨withDensity_absolutelyContinuous _ _,
+    withDensity_absolutelyContinuous' (measurable_poissonLawDensity Λ hφ).aemeasurable ?_⟩
+  exact .of_forall fun ξ => by
+    unfold poissonLawDensity atomProd
+    exact mul_ne_zero (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne'
+      (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne'
 
 /-- **Girsanov theorem for the Poisson process on `[0, T]`.** For a
 measurable `φ : ℝ → ℝ≥0∞` with `0 < φ < ∞` and `∫_0^T φ < ∞`, the Poisson process on `[0, T]`

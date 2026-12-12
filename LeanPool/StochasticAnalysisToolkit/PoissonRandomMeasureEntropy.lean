@@ -51,14 +51,14 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- **Campbell's formula**, in `ℝ≥0∞`. -/
-theorem lintegral_lintegral_poissonLaw (Λ : Measure X) [IsFiniteMeasure Λ]
+/-- **Campbell's formula**, in `ℝ≥0∞`, for σ-finite intensity. -/
+theorem lintegral_lintegral_poissonLaw (Λ : Measure X) [SigmaFinite Λ]
     {f : X → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ ξ, ∫⁻ x, f x ∂ξ ∂Λ.poissonLaw = ∫⁻ x, f x ∂Λ := by
   rw [← lintegral_join hf.aemeasurable, Measure.join_poissonLaw]
 
-/-- **Campbell's formula** for the real part of an integrable count. -/
-theorem integral_toReal_lintegral_poissonLaw (Λ : Measure X) [IsFiniteMeasure Λ]
+/-- **Campbell's formula** for the real part of an integrable count with σ-finite intensity. -/
+theorem integral_toReal_lintegral_poissonLaw (Λ : Measure X) [SigmaFinite Λ]
     {f : X → ℝ≥0∞} (hf : Measurable f) (hfin : ∫⁻ x, f x ∂Λ ≠ ∞) :
     Integrable (fun ξ : Measure X => (∫⁻ x, f x ∂ξ).toReal) Λ.poissonLaw ∧
       ∫ ξ, (∫⁻ x, f x ∂ξ).toReal ∂Λ.poissonLaw = (∫⁻ x, f x ∂Λ).toReal := by

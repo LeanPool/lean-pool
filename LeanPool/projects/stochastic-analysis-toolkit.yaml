@@ -19,9 +19,10 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   arbitrary measurable state spaces they give the Hoeffding decomposition of bounded
   functionals, with the gradient and number operator acting diagonally on it and the covariance
   formula. For Poisson random measures of finite intensity they give the Girsanov density
-  under a change of intensity, mutual absolute continuity, Campbell's formula and the relative
-  entropy KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ, with the tensorisation of relative entropy
-  over finite products. On the entropy side they also give Bennett's inequality for 1-Lipschitz
+  under a change of intensity, mutual absolute continuity, and the relative entropy
+  KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ. They prove Campbell's formula for σ-finite
+  intensities and compute the relative entropy of finite products of Poisson laws.
+  On the entropy side they also give Bennett's inequality for 1-Lipschitz
   functionals of Poisson laws, of their finite products and of finitely many cell counts of a
   Poisson random measure, and its dual, Wu's transport inequality r klFun(1 + |∫ g dν - ∫ g dπ|
   / r) ≤ KL(ν ‖ π); the transport inequality for sub-Gaussian test functions; and the equality
@@ -60,7 +61,7 @@ main_declarations:
 - InformationTheory.klDiv_map_eq_of_ae_leftInverse
 - InformationTheory.isGreatest_integral_sub_toReal_klDiv
 - InformationTheory.klDiv_poissonMeasure
-- InformationTheory.klDiv_pi
+- InformationTheory.klDiv_pi_poissonMeasure
 - MeasureTheory.Measure.poissonLaw_withDensity_eq
 - InformationTheory.klDiv_poissonLaw_withDensity
 - ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
@@ -168,10 +169,10 @@ main_results:
   informal: For positive reals a and b, the Kullback–Leibler divergence of the Poisson
     distribution with parameter a from the Poisson distribution with parameter b is a log(a /
     b) - a + b.
-- declaration: InformationTheory.klDiv_pi
-  informal: For finitely many probability measures μ_i and ν_i, the Kullback–Leibler
-    divergence of the product of the μ_i from the product of the ν_i is the sum of the
-    divergences KL(μ_i ‖ ν_i).
+- declaration: InformationTheory.klDiv_pi_poissonMeasure
+  informal: For positive rates a_i and b_i indexed by a finite set, the Kullback–Leibler
+    divergence of the product of the Poisson laws with rates a_i from the product with
+    rates b_i is ∑_i (a_i log(a_i / b_i) - a_i + b_i).
 - declaration: MeasureTheory.Measure.poissonLaw_withDensity_eq
   informal: Let Λ be a finite measure and φ a measurable function with 0 < φ < ∞ and ∫ φ dΛ <
     ∞. The law of the Poisson random measure with intensity φΛ has density ξ ↦ exp(Λ(X) -
@@ -190,9 +191,11 @@ main_results:
     measurable spaces and bounded measurable functionals F and G of them, Cov(F, G) is the sum
     over the nonempty subsets S of E[F_S G_S], where F_S = ∑_{T ⊆ S} (-1)^{|S \ T|} E[F |
     X_T] is the Hoeffding component of F on S.
-  source_ref: W. Hoeffding, A class of statistics with asymptotically normal distribution, Ann.
-    Math. Statist. 19 (1948), 293–325, doi:10.1214/aoms/1177730196; B. Efron and C. Stein, The
-    jackknife estimate of variance, Ann. Statist. 9 (1981), 586–596, doi:10.1214/aos/1176345462.
+  source_ref: Polarization of the orthogonal ANOVA decomposition for independent inputs in
+    B. Efron and C. Stein, The jackknife estimate of variance, Ann. Statist. 9 (1981), §2,
+    doi:10.1214/aos/1176345462. The U-statistic precursor is W. Hoeffding, A class of statistics
+    with asymptotically normal distribution, Ann. Math. Statist. 19 (1948),
+    doi:10.1214/aoms/1177730196.
 - declaration: InformationTheory.klDiv_map_eq_iff
   informal: Let μ and ν be finite measures with KL(μ ‖ ν) < ∞ and Y a measurable map. Then
     KL(Y_*μ ‖ Y_*ν) = KL(μ ‖ ν) if and only if μ = g(Y) · ν for some measurable g ≥ 0, that is,

@@ -42,9 +42,11 @@ product spaces, with a different method; the decomposition here gives the exact 
 ## References
 
 * W. Hoeffding, *A class of statistics with asymptotically normal distribution*, Ann. Math.
-  Statist. 19 (1948), 293–325, doi:10.1214/aoms/1177730196.
+  Statist. 19 (1948), 293–325, doi:10.1214/aoms/1177730196. The decomposition for
+  U-statistics is the precursor to the general independent-input decomposition.
 * B. Efron and C. Stein, *The jackknife estimate of variance*, Ann. Statist. 9 (1981), 586–596,
-  doi:10.1214/aos/1176345462.
+  doi:10.1214/aos/1176345462. The Decomposition Lemma in §2 gives the independent-input
+  decomposition. Polarizing its variance identity gives the covariance formula above.
 * L. Decreusefond and H. Halconruy, *Malliavin and Dirichlet structures for independent random
   variables*, Stochastic Process. Appl. 129 (2019) 2611–2653, doi:10.1016/j.spa.2018.07.019.
 -/
@@ -154,21 +156,19 @@ theorem measurePreserving_piecewise (S : Finset ι) [∀ i, Decidable (i ∈ S)]
   split_ifs <;> simp
 
 omit [DecidableEq ι] in
-/-- Integrating a bounded measurable function of a spliced pair of independent samples. -/
+/-- Integrating an integrable function of a spliced pair of independent samples. -/
 theorem integral_integral_piecewise (S : Finset ι) [∀ i, Decidable (i ∈ S)]
-    {G : (∀ i, Ω i) → ℝ} (hG : BddMeasurable G) :
+    {G : (∀ i, Ω i) → ℝ} (hG : Integrable G (Measure.pi μ)) :
     ∫ x, ∫ y, G (S.piecewise y x) ∂Measure.pi μ ∂Measure.pi μ = ∫ x, G x ∂Measure.pi μ := by
   have hmp := (measurePreserving_piecewise μ S).comp
     (Measure.measurePreserving_swap (μ := Measure.pi μ) (ν := Measure.pi μ))
   have hint : Integrable (fun p : (∀ i, Ω i) × (∀ i, Ω i) => G (S.piecewise p.2 p.1))
-      ((Measure.pi μ).prod (Measure.pi μ)) := by
-    obtain ⟨hm, C, hC⟩ := hG
-    exact Integrable.of_bound (hm.comp hmp.measurable).aestronglyMeasurable C
-      (Filter.Eventually.of_forall fun _ => hC _)
+      ((Measure.pi μ).prod (Measure.pi μ)) :=
+    hmp.integrable_comp_of_integrable hG
   rw [← integral_prod _ hint]
   conv_rhs => rw [← hmp.map_eq]
-  rw [integral_map hmp.measurable.aemeasurable hG.1.aestronglyMeasurable]
-  rfl
+  exact (integral_map hmp.measurable.aemeasurable
+    (hmp.map_eq.symm ▸ hG.aestronglyMeasurable)).symm
 
 /-! ### Integrating out coordinates -/
 
@@ -186,17 +186,18 @@ theorem BddMeasurable.comp_piecewise {F : (∀ i, Ω i) → ℝ} (hF : BddMeasur
   exact ⟨hm.comp ((measurable_piecewise_pair S).comp (measurable_id.prodMk measurable_const)),
     C, fun _ => hC _⟩
 
+omit [∀ i, IsProbabilityMeasure (μ i)] in
+variable [∀ i, IsFiniteMeasure (μ i)] in
 theorem BddMeasurable.condOn {F : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (S : Finset ι) :
     BddMeasurable (condOn μ S F) := by
   obtain ⟨hm, C, hC⟩ := hF
-  refine ⟨?_, C, fun x => ?_⟩
+  refine ⟨?_, C * (Measure.pi μ).real Set.univ, fun x => ?_⟩
   · have hs : StronglyMeasurable fun p : (∀ i, Ω i) × (∀ i, Ω i) => F (S.piecewise p.2 p.1) :=
       (hm.comp ((measurable_piecewise_pair S).comp measurable_swap)).stronglyMeasurable
     exact (hs.integral_prod_right' (ν := Measure.pi μ)).measurable
   · have := norm_integral_le_of_norm_le_const (μ := Measure.pi μ)
       (f := fun y => F (S.piecewise y x)) (C := C) (Filter.Eventually.of_forall fun _ => hC _)
-    change |∫ y, F (S.piecewise y x) ∂Measure.pi μ| ≤ C
-    simpa using this
+    exact this
 
 theorem condOn_empty (F : (∀ i, Ω i) → ℝ) : condOn μ ∅ F = F := by
   ext x
@@ -216,7 +217,7 @@ theorem condOn_piecewise (S : Finset ι) (F : (∀ i, Ω i) → ℝ) (x y : ∀ 
 
 theorem integral_condOn {F : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (S : Finset ι) :
     ∫ x, condOn μ S F x ∂Measure.pi μ = ∫ x, F x ∂Measure.pi μ :=
-  integral_integral_piecewise μ S hF
+  integral_integral_piecewise μ S hF.integrable
 
 /-- `E_S ∘ E_T = E_{S ∪ T}`. -/
 theorem condOn_condOn {F : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (S T : Finset ι) :
@@ -230,17 +231,21 @@ theorem condOn_condOn {F : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (S T : 
     · simp [hT]
     · by_cases hS : i ∈ S <;> simp [hT, hS]
   simp only [condOn, h]
-  exact integral_integral_piecewise μ T (hF.comp_piecewise (S ∪ T) x)
+  exact integral_integral_piecewise μ T (hF.comp_piecewise (S ∪ T) x).integrable
 
 theorem condOn_comm {F : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (S T : Finset ι) :
     condOn μ S (condOn μ T F) = condOn μ T (condOn μ S F) := by
   rw [condOn_condOn hF, condOn_condOn hF, union_comm]
 
+omit [∀ i, IsProbabilityMeasure (μ i)] in
+variable [∀ i, IsFiniteMeasure (μ i)] in
 theorem condOn_add {F G : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (hG : BddMeasurable G)
     (S : Finset ι) : condOn μ S (F + G) = condOn μ S F + condOn μ S G := by
   ext x
   exact integral_add (hF.comp_piecewise S x).integrable (hG.comp_piecewise S x).integrable
 
+omit [∀ i, IsProbabilityMeasure (μ i)] in
+variable [∀ i, IsFiniteMeasure (μ i)] in
 theorem condOn_sub {F G : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (hG : BddMeasurable G)
     (S : Finset ι) : condOn μ S (F - G) = condOn μ S F - condOn μ S G := by
   ext x
@@ -252,6 +257,8 @@ theorem condOn_smul (c : ℝ) (F : (∀ i, Ω i) → ℝ) (S : Finset ι) :
   ext x
   exact integral_smul c _
 
+omit [∀ i, IsProbabilityMeasure (μ i)] in
+variable [∀ i, IsFiniteMeasure (μ i)] in
 theorem condOn_sum {κ : Type*} (s : Finset κ) {F : κ → (∀ i, Ω i) → ℝ}
     (hF : ∀ k ∈ s, BddMeasurable (F k)) (S : Finset ι) :
     condOn μ S (∑ k ∈ s, F k) = ∑ k ∈ s, condOn μ S (F k) := by
@@ -295,10 +302,14 @@ variable (μ) in
 noncomputable def hoeffding (S : Finset ι) (F : (∀ i, Ω i) → ℝ) : (∀ i, Ω i) → ℝ :=
   ∑ T ∈ S.powerset, (-1 : ℝ) ^ #(S \ T) • condOn μ Tᶜ F
 
+omit [∀ i, IsProbabilityMeasure (μ i)] in
+variable [∀ i, IsFiniteMeasure (μ i)] in
 theorem BddMeasurable.hoeffding {F : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (S : Finset ι) :
     BddMeasurable (hoeffding μ S F) :=
   BddMeasurable.sum _ fun _ _ => (hF.condOn _).smul _
 
+omit [∀ i, IsProbabilityMeasure (μ i)] in
+variable [∀ i, IsFiniteMeasure (μ i)] in
 theorem BddMeasurable.grad {F : (∀ i, Ω i) → ℝ} (hF : BddMeasurable F) (a : ι) :
     BddMeasurable (grad μ a F) :=
   hF.sub (hF.condOn _)

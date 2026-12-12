@@ -47,7 +47,7 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.pi_poissonMeasure_eq_withDensity`,
   `InformationTheory.klDiv_map_eq_of_ae_leftInverse`,
   `InformationTheory.isGreatest_integral_sub_toReal_klDiv`,
-  `InformationTheory.klDiv_poissonMeasure`, `InformationTheory.klDiv_pi`,
+  `InformationTheory.klDiv_poissonMeasure`, `InformationTheory.klDiv_pi_poissonMeasure`,
   `MeasureTheory.Measure.poissonLaw_withDensity_eq`,
   `InformationTheory.klDiv_poissonLaw_withDensity`,
   `ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding`,

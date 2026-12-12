@@ -23,9 +23,10 @@ project:
     arbitrary measurable state spaces they give the Hoeffding decomposition of bounded
     functionals, with the gradient and number operator acting diagonally on it and the
     covariance formula. For Poisson random measures of finite intensity they give the Girsanov
-    density under a change of intensity, mutual absolute continuity, Campbell's formula and
-    the relative entropy KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ, with the tensorisation of
-    relative entropy over finite products. On the entropy side they also give Bennett's
+    density under a change of intensity, mutual absolute continuity, and the relative entropy
+    KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ. They prove Campbell's formula for σ-finite
+    intensities and compute the relative entropy of finite products of Poisson laws.
+    On the entropy side they also give Bennett's
     inequality for 1-Lipschitz functionals of Poisson laws, of their finite products and of
     finitely many cell counts of a Poisson random measure, and its dual, Wu's transport
     inequality r klFun(1 + |∫ g dν - ∫ g dπ| / r) ≤ KL(ν ‖ π); the transport inequality for
@@ -95,15 +96,16 @@ sources:
   relationship: formalizes
   authors:
   - Wassily Hoeffding
-  note: The decomposition, proved for bounded functionals of finitely many independent
-    variables with arbitrary state spaces.
+  note: Source of the U-statistic variance formula, formalized for finite ranges.
+    Hoeffding's U-statistic decomposition is the precursor of the general ANOVA decomposition.
 - title: The Jackknife Estimate of Variance
   id: https://doi.org/10.1214/aos/1176345462
   relationship: formalizes
   authors:
   - Bradley Efron
   - Charles Stein
-  note: The decomposition for general independent variables.
+  note: Section 2 gives the orthogonal ANOVA decomposition for general independent inputs.
+    The covariance formula is its polarization.
 - title: On Information and Sufficiency
   id: https://doi.org/10.1214/aoms/1177729694
   relationship: formalizes
@@ -180,7 +182,7 @@ status:
   - declaration: InformationTheory.klDiv_map_eq_of_ae_leftInverse
   - declaration: InformationTheory.isGreatest_integral_sub_toReal_klDiv
   - declaration: InformationTheory.klDiv_poissonMeasure
-  - declaration: InformationTheory.klDiv_pi
+  - declaration: InformationTheory.klDiv_pi_poissonMeasure
   - declaration: MeasureTheory.Measure.poissonLaw_withDensity_eq
   - declaration: InformationTheory.klDiv_poissonLaw_withDensity
   - declaration: ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
