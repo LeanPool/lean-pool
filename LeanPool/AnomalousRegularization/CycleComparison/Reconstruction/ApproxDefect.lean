@@ -750,7 +750,7 @@ theorem coarseTestedRhs_integral_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
 representative. -/
 theorem coarseCoeffDot_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -783,7 +783,7 @@ theorem coarseCoeffDot_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι →
 `∑_r cDot_r(s) e_r(x) = a_n[g₁](x) + ∑_j ∂_j (S_n F_coarse(s))_j(x)`. -/
 theorem coarseCoeffDot_synthesis {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}

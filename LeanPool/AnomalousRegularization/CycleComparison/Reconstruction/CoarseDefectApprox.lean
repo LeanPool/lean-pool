@@ -888,7 +888,7 @@ theorem fderiv_sum_smul_const {α E : Type*} [Fintype α] [NormedAddCommGroup E]
 /-- `∂_j (S_n F)_j(x) = ∑_f λ_{f,j} m_{σ f}(x) ∫ m_f F_j`. -/
 theorem fderiv_fluxApprox {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (x : Vec 2) (j : Fin 2) (v : ι) :
     fderiv ℝ (fun y => fluxApprox n Fc y j v) x (basisVec j) =
@@ -992,7 +992,7 @@ theorem sum_swap_reindex {E : Type*} [AddCommGroup E] [Module ℝ E] (n : ℕ) (
 /-- **(C2), one component.** -/
 theorem coarseProj_div_eq_apply {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (x : Vec 2) (v : ι) :
     (∑ r : CoupledFourierModeIndex (h := h) n,
@@ -1024,7 +1024,7 @@ theorem coarseProj_div_eq_apply {ι : Type*} [Fintype ι] [DecidableEq ι] {h : 
 `∑_r (-∫_{cell} ∑_j ⟪(Fc_{r.1})_j, ∂_j e_r⟫) e_r(x) = ∑_j ∂_j (S_n Fc)_j(x)`. -/
 theorem coarseProj_div_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (x : Vec 2) :
     ∑ r : CoupledFourierModeIndex (h := h) n,
