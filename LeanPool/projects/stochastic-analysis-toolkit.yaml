@@ -24,7 +24,7 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   intensities and compute the relative entropy of finite products of Poisson laws.
   On the entropy side they also give Bennett's inequality for 1-Lipschitz
   functionals of Poisson laws, of their finite products and of finitely many cell counts of a
-  Poisson random measure, and its dual, Wu's transport inequality r klFun(1 + |∫ g dν - ∫ g dπ|
+  Poisson random measure, and the dual transport inequality r klFun(1 + |∫ g dν - ∫ g dπ|
   / r) ≤ KL(ν ‖ π); the transport inequality for sub-Gaussian test functions; and the equality
   case of the data processing inequality, which holds exactly for sufficient maps. Finally they
   give Hoeffding's variance formula for U-statistics of finitely many i.i.d. variables with
@@ -236,30 +236,30 @@ main_results:
     Bernoulli and Poisson measures, J. Funct. Anal. 156 (1998), 347–365,
     doi:10.1006/jfan.1997.3187; L. Wu, A new modified logarithmic Sobolev inequality for Poisson
     point processes and several applications, Probab. Theory Related Fields 118 (2000), 427–438,
-    doi:10.1007/PL00008749. The proof here goes through the binomial law and the Poisson limit
-    theorem instead of a modified logarithmic Sobolev inequality.
+    doi:10.1007/PL00008749, Proposition 3.1, equation (3.5). The proof here uses the binomial
+    law and the Poisson limit theorem.
 - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
   informal: For r > 0, a function g on ℕ with |g(k + 1) - g(k)| ≤ 1 and a probability measure ν
     on ℕ with KL(ν ‖ Po(r)) < ∞, r klFun(1 + |∫ g dν - ∫ g dPo(r)| / r) ≤ KL(ν ‖ Po(r)), where
     klFun(1 + u) = (1 + u) log(1 + u) - u.
-  source_ref: L. Wu, A new modified logarithmic Sobolev inequality for Poisson point processes
-    and several applications, Probab. Theory Related Fields 118 (2000), 427–438,
-    doi:10.1007/PL00008749.
+  source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
+    Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
+    equation (2.5), tested against a single 1-Lipschitz observable.
 - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
   informal: The same inequality for the product of the Poisson laws Po(r_i) over a finite set,
     with r replaced by R = ∑ r_i > 0, for functions F on ℕ^ι that change by at most 1 when one
     coordinate increases by 1.
-  source_ref: L. Wu, A new modified logarithmic Sobolev inequality for Poisson point processes
-    and several applications, Probab. Theory Related Fields 118 (2000), 427–438,
-    doi:10.1007/PL00008749.
+  source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
+    Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
+    equation (2.4), on the finite discrete intensity space.
 - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
   informal: Let π be the law of a Poisson random measure with finite intensity Λ, Λ(X) > 0,
     A_1, …, A_n disjoint measurable sets and Φ(ξ) = F(ξ(A_1), …, ξ(A_n)) with F as above. For
     every probability measure ν with KL(ν ‖ π) < ∞, Λ(X) klFun(1 + |∫ Φ dν - ∫ Φ dπ| / Λ(X)) ≤
     KL(ν ‖ π).
-  source_ref: L. Wu, A new modified logarithmic Sobolev inequality for Poisson point processes
-    and several applications, Probab. Theory Related Fields 118 (2000), 427–438,
-    doi:10.1007/PL00008749, here only for functionals of finitely many cell counts.
+  source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
+    Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
+    equation (2.4), tested against an observable of finitely many disjoint cell counts.
 tags:
 - malliavin-calculus
 - steins-method

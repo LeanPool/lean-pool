@@ -28,7 +28,7 @@ project:
     intensities and compute the relative entropy of finite products of Poisson laws.
     On the entropy side they also give Bennett's
     inequality for 1-Lipschitz functionals of Poisson laws, of their finite products and of
-    finitely many cell counts of a Poisson random measure, and its dual, Wu's transport
+    finitely many cell counts of a Poisson random measure, and the dual transport
     inequality r klFun(1 + |∫ g dν - ∫ g dπ| / r) ≤ KL(ν ‖ π); the transport inequality for
     sub-Gaussian test functions; and the equality case of the data processing inequality, which
     holds exactly for sufficient maps. Finally they give Hoeffding's variance formula for
@@ -149,8 +149,17 @@ sources:
   relationship: formalizes
   authors:
   - Liming Wu
-  note: Bennett's inequality and the transport inequality for Poisson laws and Poisson point
-    processes, here for finite products and finitely many cell counts.
+  note: The Poisson moment-generating-function bound in Proposition 3.1, equation (3.5).
+- title: "Transportation inequalities: From Poisson to Gibbs measures"
+  id: https://doi.org/10.3150/00-BEJ268
+  relationship: formalizes
+  authors:
+  - Yutao Ma
+  - Shi Shen
+  - Xinyu Wang
+  - Liming Wu
+  note: Single-observable forms of Proposition 2.8. Equation (2.5) gives the scalar result.
+    Equation (2.4) gives the finite-product and finite cell-count results.
 - title: On the method of bounded differences
   id: https://doi.org/10.1017/CBO9781107359949.008
   relationship: background

@@ -10,10 +10,11 @@ public import Mathlib.InformationTheory.KullbackLeibler.KLFun
 public import TauCeti.InformationTheory.KullbackLeibler.Variational
 
 /-!
-# Wu's transport inequality for Poisson laws and Poisson random measures
+# Transport inequalities for Poisson laws and Poisson random measures
 
 With Mathlib's `klFun y = y log y + 1 - y`, so that `klFun (1 + u) = (1 + u) log (1 + u) - u`,
-L. Wu's transport inequality for the Poisson law `Po(r)` states that for every `1`-Lipschitz
+The single-observable form of Ma, Shen, Wang, and Wu's Proposition 2.8, equation (2.5),
+states that for the Poisson law `Po(r)`, every `1`-Lipschitz
 `g : ℕ → ℝ` (`|g (k + 1) - g k| ≤ 1`) and every probability measure `ν` on `ℕ`,
 `r klFun (1 + |∫ g dν - ∫ g dPo(r)| / r) ≤ KL(ν ‖ Po(r))`.
 It is the dual, through Donsker–Varadhan and the Legendre transform
@@ -35,17 +36,21 @@ counts on finitely many disjoint cells.
 * `InformationTheory.isGreatest_mul_sub_mul_exp_sub_sub_one`: the Legendre transform.
 * `InformationTheory.mul_klFun_le_toReal_klDiv_of_mgf_le`: from a Bennett bound to the transport
   inequality, on any probability space.
-* `InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure`: Wu's transport inequality for
+* `InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure`: the transport inequality for
   `Po(r)`.
-* `InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure`: Wu's transport inequality
+* `InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure`: the transport inequality
   for `⊗ᵢ Po(rᵢ)`.
-* `InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw`: Wu's transport inequality for a
+* `InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw`: the transport inequality for a
   Poisson random measure, for functionals of finitely many disjoint cell counts.
 
 ## References
 
+* Y. Ma, S. Shen, X. Wang, and L. Wu, *Transportation inequalities: From Poisson to Gibbs
+  measures*, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8.
+  Equation (2.4) gives the product and cell-count versions by testing a single observable.
 * L. Wu, *A new modified logarithmic Sobolev inequality for Poisson point processes and several
-  applications*, Probab. Theory Related Fields 118 (2000), 427–438, doi:10.1007/PL00008749.
+  applications*, Probab. Theory Related Fields 118 (2000), 427–438, doi:10.1007/PL00008749,
+  Proposition 3.1, equation (3.5) for the moment bound.
 * S. G. Bobkov and M. Ledoux, *On modified logarithmic Sobolev inequalities for Bernoulli and
   Poisson measures*, J. Funct. Anal. 156 (1998), 347–365, doi:10.1006/jfan.1997.3187.
 -/
@@ -215,7 +220,7 @@ theorem mul_klFun_le_toReal_klDiv_of_mgf_le {R : ℝ} (hR : 0 < R) {f : α → �
 
 end Transport
 
-/-! ### Wu's transport inequality on `ℕ` -/
+/-! ### Transport inequality on `ℕ` -/
 
 section Poisson
 
@@ -229,7 +234,7 @@ theorem integrable_of_klDiv_poissonMeasure_ne_top (hKL : klDiv ν Po(r) ≠ ∞)
     (by simpa using integrable_exp_mul_poissonMeasure r hg 1)
     (by simpa using integrable_exp_mul_poissonMeasure r hg (-1))
 
-/-- **Wu's transport inequality for the Poisson law**, deviation form: for `r > 0`, a
+/-- **Transport inequality for the Poisson law**, deviation form: for `r > 0`, a
 `1`-Lipschitz `g : ℕ → ℝ`, a probability measure `ν` on `ℕ` and `x > 0`, if
 `KL(ν ‖ Po(r)) < r klFun (1 + x / r)` then `∫ g dν - ∫ g dPo(r) < x`. -/
 theorem integral_sub_integral_poissonMeasure_lt_of_klDiv_lt (hr : 0 < r)
@@ -240,7 +245,7 @@ theorem integral_sub_integral_poissonMeasure_lt_of_klDiv_lt (hr : 0 < r)
     (integrable_exp_mul_poissonMeasure r hg)
     (fun _ ht ↦ mgf_sub_integral_poissonMeasure_le r hg ht) hx hKL
 
-/-- **Wu's transport inequality for the Poisson law** (L. Wu, 2000): for `r > 0`, a
+/-- **Transport inequality for the Poisson law**: for `r > 0`, a
 `1`-Lipschitz `g : ℕ → ℝ` and a probability measure `ν` on `ℕ` of finite relative entropy with
 respect to `Po(r)`, `r klFun (1 + |∫ g dν - ∫ g dPo(r)| / r) ≤ KL(ν ‖ Po(r))`. -/
 theorem mul_klFun_le_toReal_klDiv_poissonMeasure (hr : 0 < r)
@@ -255,13 +260,13 @@ theorem mul_klFun_le_toReal_klDiv_poissonMeasure (hr : 0 < r)
 
 end Poisson
 
-/-! ### Wu's transport inequality on `ℕ^ι` -/
+/-! ### Transport inequality on `ℕ^ι` -/
 
 section PiTransport
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Wu's transport inequality for products of Poisson laws**, deviation form: for
+/-- **Transport inequality for products of Poisson laws**, deviation form: for
 `R = ∑ᵢ rᵢ > 0`, `F : ℕ^ι → ℝ` with `|F (x + eᵢ) - F x| ≤ 1`, a probability measure `ν` on
 `ℕ^ι` and `x > 0`, if `KL(ν ‖ ⊗ᵢ Po(rᵢ)) < R klFun (1 + x / R)` then
 `∫ F dν - ∫ F d(⊗ᵢ Po(rᵢ)) < x`. -/
@@ -275,7 +280,7 @@ theorem integral_sub_integral_pi_poissonMeasure_lt_of_klDiv_lt {r : ι → ℝ�
     (integrable_exp_mul_pi_poissonMeasure r hF)
     (fun _ ht ↦ mgf_sub_integral_pi_poissonMeasure_le r hF ht) hx hKL
 
-/-- **Wu's transport inequality for products of Poisson laws**: for `R = ∑ᵢ rᵢ > 0`,
+/-- **Transport inequality for products of Poisson laws**: for `R = ∑ᵢ rᵢ > 0`,
 `F : ℕ^ι → ℝ` with `|F (x + eᵢ) - F x| ≤ 1` (`1`-Lipschitz for adding or removing one point in
 each coordinate) and a probability measure `ν` on `ℕ^ι` with `KL(ν ‖ ⊗ᵢ Po(rᵢ)) < ∞`,
 `R klFun (1 + |∫ F dν - ∫ F d(⊗ᵢ Po(rᵢ))| / R) ≤ KL(ν ‖ ⊗ᵢ Po(rᵢ))`. -/
@@ -300,7 +305,7 @@ section PoissonLaw
 
 variable {ι : Type*} {X : Type*} [MeasurableSpace X] [DecidableEq ι]
 
-/-- **Wu's transport inequality for a Poisson random measure**, for functionals of the counts
+/-- **Transport inequality for a Poisson random measure**, for functionals of the counts
 on finitely many disjoint cells: if `0 < Λ(X) < ∞`, the `Aᵢ` are disjoint and measurable,
 `|F (x + eᵢ) - F x| ≤ 1` and `Φ(ξ) = F(ξ(A₁), …, ξ(Aₙ))`, then for every probability measure
 `ν` on the space of measures with `KL(ν ‖ π_Λ) < ∞`,
