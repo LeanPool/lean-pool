@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from lean_pool.queue_guard import challenge_migration, group_changes, separation_errors
+from lean_pool import queue_guard
+from lean_pool.queue_guard import FileChange, challenge_migration, separation_errors
 
 
 def test_separate_content_and_infrastructure_prs_can_share_batch(
@@ -30,7 +31,11 @@ def test_separate_content_and_infrastructure_prs_can_share_batch(
     (tmp_path / "README.md").write_text("documentation")
     git("add", ".")
     git("commit", "-m", "infrastructure PR")
-    changes = group_changes(tmp_path, base, "HEAD")
+    commits = queue_guard.queue_commits(tmp_path, base, "HEAD")
+    changes = [
+        list(queue_guard.changed_files(tmp_path, f"{commit}^", commit))
+        for commit in commits
+    ]
     assert len(changes) == 2
     assert all(not separation_errors(paths) for paths in changes)
     assert separation_errors([path for paths in changes for path in paths])
@@ -111,3 +116,181 @@ def test_project_formalization_is_allowed_with_content_or_tooling() -> None:
     assert not separation_errors([tooling, metadata])
     assert separation_errors([proof, tooling, metadata]) == [tooling]
     assert separation_errors([proof, "LeanPool/A/sub/formalization.yaml"])
+
+
+@pytest.mark.parametrize(
+    ("path", "change", "accepted"),
+    [
+        ("README.md", FileChange("M", "100644", "old", "new"), False),
+        ("LeanPool/projects/a.yaml", FileChange("A", "100644", "0", "new"), False),
+        ("LeanPool/A.lean", FileChange("D", "000000", "old", "0"), False),
+        ("LeanPool/A.lean", FileChange("R100", "100644", "old", "old"), False),
+        ("LeanPool/A.lean", FileChange("R090", "100644", "old", "new"), True),
+        ("LeanPool/A.lean", FileChange("M", "100644", "old", "new"), True),
+        ("LeanPool/A.lean", FileChange("M", "100755", "old", "old"), False),
+        ("LeanPool/A.lean", FileChange("A", "100644", "0", "new"), True),
+        ("LeanPool/A.lean", FileChange("A", "120000", "0", "new"), False),
+        ("LeanPool/A.lean", FileChange("A", "160000", "0", "new"), False),
+    ],
+)
+def test_contribution_requires_added_or_modified_lean(
+    path: str, change: FileChange, accepted: bool
+) -> None:
+    """Files must include a Lean contribution for PRs by other users."""
+    files = {path: change}
+    assert queue_guard.contributes_lean(files) is accepted
+    queue_guard.check_changes(
+        files, author="Vilin97", legacy=False, base_has_marker=True
+    )
+    if accepted:
+        queue_guard.check_changes(
+            files, author="another_user", legacy=False, base_has_marker=True
+        )
+    else:
+        with pytest.raises(SystemExit, match="must add or modify a Lean file"):
+            queue_guard.check_changes(
+                files, author="another_user", legacy=False, base_has_marker=True
+            )
+
+
+@pytest.mark.parametrize(
+    ("change_kind", "expected_status", "accepted"),
+    [
+        ("mode only", "M", False),
+        ("mode and content", "M", True),
+        ("rename only", "R", False),
+        ("rename and content", "R", True),
+        ("symlink", "A", False),
+    ],
+)
+def test_contribution_with_real_git_changes(
+    tmp_path: Path, change_kind: str, expected_status: str, accepted: bool
+) -> None:
+    """Check real blob identities, modes and destination paths."""
+
+    def git(*args: str) -> str:
+        return queue_guard.git(tmp_path, *args)
+
+    git("init")
+    git("config", "user.email", "test@example.org")
+    git("config", "user.name", "Test")
+    path = tmp_path / "A file.lean"
+    path.write_text("".join(f"-- Common source line {i}\n" for i in range(20)))
+    git("add", ".")
+    git("commit", "-m", "base")
+
+    if change_kind.startswith("mode"):
+        path.chmod(0o755)
+        git("config", "core.fileMode", "true")
+    if change_kind.startswith("rename"):
+        destination = tmp_path / "Renamed file.lean"
+        path.rename(destination)
+        path = destination
+    if change_kind.endswith("content"):
+        with path.open("a") as source:
+            source.write("-- Added source line\n")
+    if change_kind == "symlink":
+        target = path
+        path = tmp_path / "Alias.lean"
+        path.symlink_to(target.name)
+    git("add", "-A")
+    git("commit", "-m", change_kind)
+
+    files = queue_guard.changed_files(tmp_path, "HEAD^", "HEAD")
+    assert list(files) == [path.name]
+    assert files[path.name].status.startswith(expected_status)
+    assert queue_guard.contributes_lean(files) is accepted
+
+
+@pytest.fixture
+def github_squash(monkeypatch: pytest.MonkeyPatch) -> dict:
+    """Provide the API record of a signed one-PR squash commit."""
+    squash = {
+        "commit": {
+            "message": "Maintenance (#42)\n\nDetails",
+            "verification": {"verified": True},
+        },
+        "committer": {"login": "web-flow"},
+    }
+    responses = {"repos/owner/repo/commits/queue-sha": squash}
+    monkeypatch.setattr(queue_guard, "github_json", responses.__getitem__)
+    return squash
+
+
+def test_queue_attribution_requires_a_github_signed_squash(
+    github_squash: dict,
+) -> None:
+    """An unverifiable squash cannot carry an author exemption."""
+    github_squash["commit"]["verification"]["verified"] = False
+    with pytest.raises(ValueError, match="queue-sha.*Cannot identify a GitHub squash"):
+        queue_guard.queue_author("owner/repo", "queue-sha")
+
+
+@pytest.mark.usefixtures("github_squash")
+@pytest.mark.parametrize(
+    ("queue_head", "merged", "merge_head", "expected"),
+    [
+        ("queue-sha", False, None, "Vilin97"),
+        (None, True, "queue-sha", "Vilin97"),
+        ("superseding-sha", False, None, None),
+        (None, False, "queue-sha", None),
+        (None, True, "different-sha", None),
+        (None, False, None, None),
+    ],
+)
+def test_queue_attribution_requires_exact_github_association(
+    monkeypatch: pytest.MonkeyPatch,
+    queue_head: str | None,
+    merged: bool,
+    merge_head: str | None,
+    expected: str | None,
+) -> None:
+    """Require an active entry or final merge for this exact squash SHA."""
+    pulls = {
+        ("owner/repo", 42): {
+            "author": {"login": "Vilin97"},
+            "baseRepository": {"nameWithOwner": "Owner/repo"},
+            "mergeQueueEntry": {"headCommit": {"oid": queue_head}}
+            if queue_head
+            else None,
+            "merged": merged,
+            "mergeCommit": {"oid": merge_head} if merge_head else None,
+        },
+    }
+    monkeypatch.setattr(queue_guard, "queue_pull", lambda *key: pulls[key])
+    if expected is None:
+        with pytest.raises(ValueError, match="queue-sha.*associate PR #42"):
+            queue_guard.queue_author("owner/repo", "queue-sha")
+    else:
+        assert queue_guard.queue_author("owner/repo", "queue-sha") == expected
+
+
+@pytest.mark.usefixtures("github_squash")
+def test_queue_attribution_requires_available_metadata(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Report the squash SHA when GitHub metadata cannot be fetched."""
+
+    def time_out(*_args: object, **_kwargs: object) -> None:
+        raise subprocess.TimeoutExpired("gh api graphql", 60)
+
+    monkeypatch.setattr(subprocess, "check_output", time_out)
+    with pytest.raises(ValueError, match="queue-sha.*timed out"):
+        queue_guard.queue_author("owner/repo", "queue-sha")
+
+
+@pytest.mark.usefixtures("github_squash")
+@pytest.mark.parametrize(
+    ("metadata", "reason"),
+    [
+        (b'{"errors":[{"message":"unavailable"}]}', "incomplete"),
+        (b'{"data":{"repository":{"pullRequest":null}}}', "Cannot read queue PR #42"),
+    ],
+)
+def test_queue_attribution_rejects_incomplete_metadata(
+    monkeypatch: pytest.MonkeyPatch, metadata: bytes, reason: str
+) -> None:
+    """Missing or partially available GraphQL data fails with the squash SHA."""
+    monkeypatch.setattr(subprocess, "check_output", lambda *_, **__: metadata)
+    with pytest.raises(ValueError, match=f"queue-sha.*{reason}"):
+        queue_guard.queue_author("owner/repo", "queue-sha")
