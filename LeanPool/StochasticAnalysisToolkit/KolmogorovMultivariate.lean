@@ -77,8 +77,9 @@ theorem isOpen_boundaryLayer (ε : ℝ) (K : Set X) : IsOpen (boundaryLayer ε K
 theorem boundaryLayer_compl (ε : ℝ) (K : Set X) : boundaryLayer ε Kᶜ = boundaryLayer ε K := by
   rw [boundaryLayer, boundaryLayer, compl_compl, inter_comm]
 
-/-- The `1`-Lipschitz function `x ↦ max 0 (ε - d(x, K))`, which equals `ε` on `K` and `0` off the
-`ε`-thickening of `K`. -/
+/-- The `1`-Lipschitz function `x ↦ max 0 (ε - d(x, K))`. For `0 ≤ ε` it equals `ε` on `K`, and
+for nonempty `K` it vanishes off the `ε`-thickening of `K`. If `K` is empty, it is the constant
+`max 0 ε`, since `infDist x ∅ = 0`. -/
 def lipschitzBump (ε : ℝ) (K : Set X) (x : X) : ℝ := max 0 (ε - infDist x K)
 
 theorem lipschitzWith_lipschitzBump (ε : ℝ) (K : Set X) :

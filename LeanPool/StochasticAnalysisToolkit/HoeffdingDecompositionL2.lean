@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.Probability.Martingale.Convergence
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import TauCeti.Probability.Martingale.Convergence
 
 /-!
 # The Hoeffding decomposition of square-integrable functionals
@@ -30,21 +31,25 @@ spaces. Here the functionals are only integrable, or square-integrable (`MemLp F
   `S ≠ ∅` (`integral_hoeffding_of_nonempty`), and satisfy Parseval
   (`integral_sq_eq_sum_hoeffding`) and the covariance formula
   (`covariance_eq_sum_hoeffding_of_memLp`).
-* `tendsto_eLpNorm_condExp_sub`: `Lᵖ` martingale convergence, `E[F | ℱ n] → F` in `Lᵖ` for
-  `1 ≤ p < ∞` and a filtration generating the σ-algebra.
 * Arbitrary index sets with `P = Measure.infinitePi μ`: `condKeep μ A F x = ∫ F (A.piecewise x y)
   dP(y)` is `E[F | X_i, i ∈ A]` for a finite set `A` (`condKeep_ae_eq_condExp`), and
   `hoeffdingKeep μ S F = ∑_{T ⊆ S} (-1)^{|S \ T|} E[F | X_T]`. The components are orthogonal
   (`integral_hoeffdingKeep_mul_hoeffdingKeep`) and sum over the subsets of `A` to `E[F | X_A]`
   (`sum_powerset_hoeffdingKeep`).
 * For a sequence `X_0, X_1, …`: the chaos expansion `∑_{S ⊆ {0, …, n}} F_S → F` in `L²`
-  (`tendsto_eLpNorm_sum_hoeffdingKeep_sub`) and Parseval
+  (`tendsto_eLpNorm_sum_hoeffdingKeep_sub`, Kwapień 2010, §1, and Döbler 2026, Proposition 2.1),
+  from Tau Ceti's `Lᵖ` martingale convergence `MemLp.tendsto_eLpNorm_condExp` and
+  `iSup_piLE_eq_pi`, and Parseval
   `E[F²] = lim_n ∑_{S ⊆ {0, …, n}} E[F_S²]` (`tendsto_sum_integral_sq_hoeffdingKeep`).
 
 ## References
 
 * L. Decreusefond and H. Halconruy, *Malliavin and Dirichlet structures for independent random
   variables*, Stochastic Process. Appl. 129 (2019) 2611–2653, doi:10.1016/j.spa.2018.07.019.
+* S. Kwapień, *On Hoeffding decomposition in L_p*, Illinois J. Math. 54 (2010) 1205–1211,
+  doi:10.1215/ijm/1336049990, §1.
+* C. Döbler, *On the Malliavin calculus on product spaces and an infinite de Jong theorem*,
+  arXiv:2609.15725 (2026), Proposition 2.1.
 -/
 
 @[expose] public section
@@ -80,19 +85,10 @@ theorem ae_integrable_comp_piecewise {F : (∀ i, Ω i) → ℝ} (hF : Integrabl
     ∀ᵐ x ∂Measure.pi μ, Integrable (fun y => F (S.piecewise y x)) (Measure.pi μ) :=
   (integrable_comp_piecewise hF S).prod_right_ae
 
-/-- Integrating an integrable function of a spliced pair of independent samples. -/
-theorem integral_integral_piecewise_of_integrable (S : Finset ι) {G : (∀ i, Ω i) → ℝ}
-    (hG : Integrable G (Measure.pi μ)) :
-    ∫ x, ∫ y, G (S.piecewise y x) ∂Measure.pi μ ∂Measure.pi μ = ∫ x, G x ∂Measure.pi μ := by
-  have hmp := measurePreserving_piecewise_swap (μ := μ) S
-  rw [← integral_prod _ (integrable_comp_piecewise hG S)]
-  conv_rhs => rw [← hmp.map_eq]
-  rw [integral_map hmp.measurable.aemeasurable (by rw [hmp.map_eq]; exact hG.1)]
-
 /-- `E[E_S F] = E[F]` for integrable `F`. -/
 theorem integral_condOn_of_integrable {F : (∀ i, Ω i) → ℝ} (hF : Integrable F (Measure.pi μ))
     (S : Finset ι) : ∫ x, condOn μ S F x ∂Measure.pi μ = ∫ x, F x ∂Measure.pi μ :=
-  integral_integral_piecewise_of_integrable S hF
+  integral_integral_piecewise μ S hF
 
 /-- `E_S F` is integrable for integrable `F`. -/
 theorem integrable_condOn {F : (∀ i, Ω i) → ℝ} (hF : Integrable F (Measure.pi μ))
@@ -138,7 +134,7 @@ theorem condOn_condOn_ae {F : (∀ i, Ω i) → ℝ} (hF : Integrable F (Measure
     · by_cases hS : i ∈ S <;> simp [hT, hS]
   filter_upwards [ae_integrable_comp_piecewise hF (S ∪ T)] with x hx
   simp only [condOn, h]
-  exact integral_integral_piecewise_of_integrable T hx
+  exact integral_integral_piecewise μ T hx
 
 /-! ### Conditional expectation -/
 
@@ -399,60 +395,6 @@ theorem sum_powerset_hoeffding (A : Finset ι) (F : (∀ i, Ω i) → ℝ) :
   exact sum_powerset_sum_powerset_neg_one_pow (R := ℝ) A (fun T => condOn μ Tᶜ F)
 
 end Finite
-
-/-! ### `Lᵖ` martingale convergence -/
-
-section Martingale
-
-/-- **`Lᵖ` martingale convergence** (Lévy upward): for `F ∈ Lᵖ`, `1 ≤ p < ∞`, and a filtration
-generating the σ-algebra, `E[F | ℱ n] → F` in `Lᵖ`. -/
-theorem tendsto_eLpNorm_condExp_sub {α : Type*} {m₀ : MeasurableSpace α} {P : Measure α}
-    [IsProbabilityMeasure P] {ℱ : Filtration ℕ m₀} (hℱ : ⨆ n, ℱ n = m₀) {p : ENNReal}
-    (hp : 1 ≤ p) (hp' : p ≠ ⊤) {F : α → ℝ} (hF : MemLp F p P) :
-    Tendsto (fun n => eLpNorm (P[F | ℱ n] - F) p P) atTop (𝓝 0) := by
-  rw [ENNReal.tendsto_nhds_zero]
-  intro ε hε
-  have hε3 : ε / 3 ≠ 0 := (ENNReal.div_pos hε.ne' ENNReal.ofNat_ne_top).ne'
-  obtain ⟨g, hFg, hg⟩ := hF.exists_simpleFunc_eLpNorm_sub_lt hp' hε3
-  obtain ⟨C, hC⟩ := g.exists_forall_norm_le
-  have hgm : StronglyMeasurable[⨆ n, ℱ n] g := by
-    rw [hℱ]
-    exact g.stronglyMeasurable
-  have hsm : ∀ n, AEStronglyMeasurable (P[⇑g | ℱ n]) P := fun n =>
-    (stronglyMeasurable_condExp.mono (ℱ.le n)).aestronglyMeasurable
-  have hbound : ∀ n, ∀ᵐ x ∂P, |P[⇑g | ℱ n] x| ≤ C := fun n =>
-    ae_bdd_abs_condExp_of_ae_bdd_abs (Eventually.of_forall fun x => hC x)
-  have hui : UnifIntegrable (fun n => P[⇑g | ℱ n]) p P := by
-    refine unifIntegrable_of hp hp' hsm fun δ _ => ⟨Real.toNNReal C + 1, fun n => ?_⟩
-    have h0 : {x | Real.toNNReal C + 1 ≤ ‖P[⇑g | ℱ n] x‖₊}.indicator (P[⇑g | ℱ n]) =ᵐ[P] 0 := by
-      filter_upwards [hbound n] with x hx
-      refine Set.indicator_of_notMem (fun hmem => ?_) _
-      have h1 := NNReal.coe_le_coe.2 (Set.mem_ofPred_eq ▸ hmem)
-      simp only [NNReal.coe_add, NNReal.coe_one, coe_nnNorm, Real.coe_toNNReal',
-        Real.norm_eq_abs] at h1
-      linarith [le_max_left C 0]
-    rw [eLpNorm_congr_ae h0, eLpNorm_zero]
-    exact zero_le
-  have hconv := tendsto_Lp_finite_of_tendsto_ae hp hp' hsm hg hui
-    ((hg.integrable hp).tendsto_ae_condExp hgm)
-  filter_upwards [ENNReal.tendsto_nhds_zero.1 hconv (ε / 3) (pos_iff_ne_zero.2 hε3)] with n hn
-  have hdec : P[F | ℱ n] - F =ᵐ[P] P[F - ⇑g | ℱ n] + (P[⇑g | ℱ n] - ⇑g) + (⇑g - F) := by
-    filter_upwards [condExp_sub (hF.integrable hp) (hg.integrable hp) (ℱ n)] with x hx
-    simp only [Pi.add_apply, Pi.sub_apply, hx]
-    ring
-  calc eLpNorm (P[F | ℱ n] - F) p P
-      = eLpNorm (P[F - ⇑g | ℱ n] + (P[⇑g | ℱ n] - ⇑g) + (⇑g - F)) p P := eLpNorm_congr_ae hdec
-    _ ≤ eLpNorm (P[F - ⇑g | ℱ n]) p P + eLpNorm (P[⇑g | ℱ n] - ⇑g) p P +
-        eLpNorm (⇑g - F) p P := by
-      exact (eLpNorm_add_le hp).trans (add_le_add_left (eLpNorm_add_le hp) _)
-    _ ≤ ε / 3 + ε / 3 + ε / 3 := by
-      gcongr
-      · exact (eLpNorm_condExp_le_eLpNorm _ hp).trans hFg.le
-      · rw [eLpNorm_sub_comm]
-        exact hFg.le
-    _ = ε := ENNReal.add_thirds ε
-
-end Martingale
 
 /-! ### Infinitely many coordinates -/
 
@@ -779,16 +721,20 @@ theorem condKeep_Iic_ae_eq_condExp {F : (∀ n, Ω n) → ℝ}
   exact condKeep_ae_eq_condExp hF _
 
 /-- **Chaos expansion**: for `F ∈ L²`, the partial sums `∑_{S ⊆ {0, …, n}} F_S` of the Hoeffding
-decomposition converge to `F` in `L²`. -/
+decomposition converge to `F` in `L²` (Kwapień 2010, §1; Döbler 2026, Proposition 2.1). The partial
+sum is `E[F | X_0, …, X_n]`, which converges to `E[F | ⨆ n, σ(X_0, …, X_n)] = F` by the `L²`
+martingale convergence theorem. -/
 theorem tendsto_eLpNorm_sum_hoeffdingKeep_sub {F : (∀ n, Ω n) → ℝ}
     (hF : MemLp F 2 (Measure.infinitePi μ)) :
     Tendsto (fun n => eLpNorm (∑ S ∈ (Finset.Iic n).powerset, hoeffdingKeep μ S F - F) 2
       (Measure.infinitePi μ)) atTop (𝓝 0) := by
-  have h := tendsto_eLpNorm_condExp_sub (ℱ := Filtration.piLE) iSup_piLE_eq_pi one_le_two
-    ENNReal.ofNat_ne_top hF
-  refine h.congr fun n => (eLpNorm_congr_ae ?_).symm
-  filter_upwards [condKeep_Iic_ae_eq_condExp (hF.integrable one_le_two) n] with x hx
-  rw [Pi.sub_apply, Pi.sub_apply, sum_powerset_hoeffdingKeep, hx]
+  have h := hF.tendsto_eLpNorm_condExp (ℱ := Filtration.piLE) ENNReal.ofNat_ne_top
+  rw [iSup_piLE_eq_pi] at h
+  refine h.congr fun n => eLpNorm_congr_ae ?_
+  have hFi := hF.integrable one_le_two
+  filter_upwards [condKeep_Iic_ae_eq_condExp hFi n,
+    condExp_of_aestronglyMeasurable' le_rfl hF.aestronglyMeasurable hFi] with x hx hx'
+  rw [Pi.sub_apply, Pi.sub_apply, sum_powerset_hoeffdingKeep, hx, hx']
 
 private theorem integral_sq_eq_toReal_eLpNorm_sq {α : Type*} {m : MeasurableSpace α}
     {P : Measure α} {h : α → ℝ} (hh : AEStronglyMeasurable h P) :

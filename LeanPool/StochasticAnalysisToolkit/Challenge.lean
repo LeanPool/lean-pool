@@ -7,7 +7,6 @@ module
 
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
-public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
@@ -274,12 +273,4 @@ public theorem problem_abs_measureReal_orthant_sub_le_sqrt :
       (t : ι → ℝ),
       |ν.real (Set.univ.pi fun i => Set.Iio (t i)) - μ.real (Set.univ.pi fun i => Set.Iio (t i))| ≤
         2 * √(2 * Fintype.card ι * C * δ) :=
-  sorry
-
-public theorem problem_abs_steinKol_le :
-    ∀ z w : ℝ, |SteinKolmogorov.steinKol z w| ≤ √(2 * Real.pi) / 4 :=
-  sorry
-
-public theorem problem_abs_steinKolDeriv_le :
-    ∀ z w : ℝ, |SteinKolmogorov.steinKolDeriv z w| ≤ 1 :=
   sorry

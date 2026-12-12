@@ -76,8 +76,6 @@ main_declarations:
 - ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
 - ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
 - MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
-- ProbabilityTheory.SteinKolmogorov.abs_steinKol_le
-- ProbabilityTheory.SteinKolmogorov.abs_steinKolDeriv_le
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -275,25 +273,17 @@ main_results:
   informal: For a square-integrable functional F of an independent sequence X_0, X_1, …, the
     partial sums ∑_{S ⊆ {0, …, n}} F_S of its Hoeffding decomposition converge to F in L², by
     the L^p martingale convergence theorem.
-  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
-    random variables, Stochastic Process. Appl. 129 (2019), 2611–2653,
-    doi:10.1016/j.spa.2018.07.019.
+  source_ref: S. Kwapień, On Hoeffding decomposition in L_p, Illinois J. Math. 54 (2010),
+    1205–1211, doi:10.1215/ijm/1336049990, Section 1; C. Döbler, On the Malliavin calculus on
+    product spaces and an infinite de Jong theorem, arXiv:2609.15725 (2026), Proposition 2.1.
+    The Malliavin construction follows L. Decreusefond and H. Halconruy, Stochastic Process.
+    Appl. 129 (2019), 2611–2653, doi:10.1016/j.spa.2018.07.019.
 - declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
   informal: Let μ, ν be probability measures on ℝ^d with the sup metric, where the marginals of μ
     have densities bounded by C, and |∫ h dν - ∫ h dμ| ≤ δ for every 1-Lipschitz h. Then for
     every orthant K = ∏ (-∞, t_i), |ν(K) - μ(K)| ≤ 2 √(2 d C δ).
   source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
     doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to orthants.
-- declaration: ProbabilityTheory.SteinKolmogorov.abs_steinKol_le
-  informal: For z ∈ ℝ, the solution f_z of the Gaussian Stein equation for the test function
-    1_{(-∞, z]} satisfies |f_z(w)| ≤ √(2π)/4 for every w.
-  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
-    Springer, 2011, doi:10.1007/978-3-642-15007-4, Lemma 2.3.
-- declaration: ProbabilityTheory.SteinKolmogorov.abs_steinKolDeriv_le
-  informal: For z ∈ ℝ, the derivative of f_z given by the Stein equation (the derivative off z
-    and the left derivative at z) satisfies |f_z'(w)| ≤ 1 for every w.
-  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
-    Springer, 2011, doi:10.1007/978-3-642-15007-4, Lemma 2.3.
 tags:
 - malliavin-calculus
 - steins-method
