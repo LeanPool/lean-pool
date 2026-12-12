@@ -8,16 +8,13 @@ public import LeanPool.HopfProblem.Elliptic.Core1
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Pi1.MappingTorusHomology
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Pi1.MappingTorus
 import all LeanPool.HopfProblem.Elliptic.Core2
-import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
 import all LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen2
 import all LeanPool.HopfProblem.Elliptic.Core5
 import all LeanPool.HopfProblem.Pi1.MappingTorusHomology

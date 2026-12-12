@@ -7,16 +7,13 @@ module
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import all Mathlib.Topology.Homotopy.Lifting
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.SemidirectGenerators
-import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap1
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods1

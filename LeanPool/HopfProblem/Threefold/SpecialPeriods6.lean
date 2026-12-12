@@ -11,11 +11,9 @@ public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.Core2
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology4
 import all LeanPool.HopfProblem.Foundations.Core2
-import LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
 import all LeanPool.HopfProblem.Elliptic.Core1
-import LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods3
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods4

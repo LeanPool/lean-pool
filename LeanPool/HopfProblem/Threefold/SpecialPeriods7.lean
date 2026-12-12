@@ -13,13 +13,11 @@ import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap1
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Elliptic.Core2
-import LeanPool.HopfProblem.Foundations.LocalOrbitQuotient
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods3
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods4
@@ -28,7 +26,6 @@ import all LeanPool.HopfProblem.Uniformization.SpecialPeriods6
 import all LeanPool.HopfProblem.PeriodFamily.Core2
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods6
 import all LeanPool.HopfProblem.Elliptic.Core3
-import LeanPool.HopfProblem.HomologyOfX.ThreefoldGluing1
 import all LeanPool.HopfProblem.Uniformization.TriangleUniformizationGluing
 
 /-!

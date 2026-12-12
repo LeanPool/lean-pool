@@ -9,12 +9,8 @@ public import Mathlib.Tactic.NormNum.Parity
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods8
 public import LeanPool.HopfProblem.Recognition.VerticalSliceDerivative
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Toric.ToricSpace1
-import LeanPool.HopfProblem.Foundations.Core3
-import LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Pi1.MappingTorus
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods4

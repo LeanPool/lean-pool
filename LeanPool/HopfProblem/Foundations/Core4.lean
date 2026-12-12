@@ -6,7 +6,7 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Toric.CuspHoneycombHexagon

@@ -6,7 +6,6 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Tactic.NormNum.Parity
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.CuspFibre.CuspNegation

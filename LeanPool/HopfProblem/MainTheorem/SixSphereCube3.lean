@@ -13,7 +13,6 @@ public import LeanPool.HopfProblem.Hurewicz.SixthHurewicz
 public import LeanPool.HopfProblem.Recognition.Smale12
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.HomologyTheory.SphereHomology2
-import LeanPool.HopfProblem.HomologyTheory.SphereHomology3
 import all LeanPool.HopfProblem.MainTheorem.SixSphereCube1
 import all LeanPool.HopfProblem.MainTheorem.SixSphereCube2
 import all LeanPool.HopfProblem.Hurewicz.SixthHurewicz

@@ -9,16 +9,12 @@ public import Mathlib.Tactic.NormNum.Parity
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Recognition.Smale9
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
-import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3
 import all LeanPool.HopfProblem.Elliptic.Core1
-import LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Pi1.MappingTorus
 import all LeanPool.HopfProblem.Pi1.ThreefoldOverlapMappingTorus1
 import all LeanPool.HopfProblem.Elliptic.Core2

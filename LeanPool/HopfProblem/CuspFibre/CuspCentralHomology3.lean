@@ -18,7 +18,6 @@ import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.Toric.ToricSpace2
 import all LeanPool.HopfProblem.CuspFibre.CuspPositiveRetraction
-import LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3
 import all LeanPool.HopfProblem.Toric.CuspHoneycombHexagon
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
 
@@ -280,12 +279,13 @@ private theorem CuspCentralHomology.chartPoint_stabilizer_snd_zero (i : Fin 6)
   simpa only [CuspHoneycombHexagon.secondCoordinate_vertex, ToricComponent.zeroTriangle_vertex,
     sub_zero] using h
 
-private theorem CuspCentralHomology.positiveBoundary_stabilizer_eq_edgeCircle (k : Fin 6)
+private theorem CuspCentralHomology.positiveBoundary_chart_coordinates (k : Fin 6)
     (q : CuspHoneycombHexagon.positiveBoundary k)
     (hprev : q.1 ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
     (hcurr : q.1 ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
-    MulAction.stabilizer ToricSpace.CompactFibreTorus (q.1.1 : ToricSpace.Space) =
-      ToricSpace.edgeCircle (ToricComponent.hexagonRay k) := by
+    (∃ z, CuspHoneycombHexagon.chartPoint k z = q.1.1 ∧ z 0 = 0 ∧ z 1 ≠ 0) ∨
+      ∃ (i : Fin 6) (z : ToricCharts.CoordinateSpace 2),
+        i + 1 = k ∧ CuspHoneycombHexagon.chartPoint i z = q.1.1 ∧ z 0 ≠ 0 ∧ z 1 = 0 := by
   obtain ⟨i, z, he⟩ := CuspHoneycombHexagon.chartPoint_jointly_surjective q.1.1
   have hqzero (hz0 : z 0 = 0) (hz1 : z 1 = 0) :
     q.1 = CuspHoneycombHexagon.squarePoint i CuspHoneycombHexagon.cornerZero := by
@@ -308,14 +308,23 @@ private theorem CuspCentralHomology.positiveBoundary_stabilizer_eq_edgeCircle (k
     exact q.property
   rcases (CuspHoneycombHexagon.chartPoint_mem_rayDivisor_iff i k z).mp hb with ⟨rfl, hz0⟩ |
     ⟨rfl, hz1⟩
-  · have hz1 : z 1 ≠ 0 := fun hz1 => hcurr (hqzero hz0 hz1)
-    rw [← he]
+  · exact Or.inl ⟨z, he, hz0, fun hz1 => hcurr (hqzero hz0 hz1)⟩
+  · refine Or.inr ⟨i, z, rfl, he, ?_, hz1⟩
+    intro hz0
+    apply hprev
+    simpa only [add_sub_cancel_right] using hqzero hz0 hz1
+
+private theorem CuspCentralHomology.positiveBoundary_stabilizer_eq_edgeCircle (k : Fin 6)
+    (q : CuspHoneycombHexagon.positiveBoundary k)
+    (hprev : q.1 ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
+    (hcurr : q.1 ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
+    MulAction.stabilizer ToricSpace.CompactFibreTorus (q.1.1 : ToricSpace.Space) =
+      ToricSpace.edgeCircle (ToricComponent.hexagonRay k) := by
+  rcases positiveBoundary_chart_coordinates k q hprev hcurr with ⟨z, h, hz0, hz1⟩ |
+    ⟨i, z, hi, h, hz0, hz1⟩
+  · rw [← h]
     exact chartPoint_stabilizer_fst_zero k z hz0 hz1
-  · have hz0 : z 0 ≠ 0 := by
-      intro hz0
-      apply hprev
-      simpa only [add_sub_cancel_right] using hqzero hz0 hz1
-    rw [← he]
+  · rw [← h, ← hi]
     exact chartPoint_stabilizer_snd_zero i z hz0 hz1
 
 private theorem CuspCentralHomology.compatibleBoundaryArc_stabilizer (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
@@ -916,36 +925,11 @@ private theorem CuspCentralHomology.positiveBoundary_branchVertices (k : Fin 6)
     (hprev : q.1 ≠ CuspHoneycombHexagon.squarePoint (k - 1) CuspHoneycombHexagon.cornerZero)
     (hcurr : q.1 ≠ CuspHoneycombHexagon.squarePoint k CuspHoneycombHexagon.cornerZero) :
     ToricSpace.branchVertices (q.1.1 : ToricSpace.Space) = {0, ToricComponent.hexagonRay k} := by
-  obtain ⟨i, z, he⟩ := CuspHoneycombHexagon.chartPoint_jointly_surjective q.1.1
-  have hqzero (hz0 : z 0 = 0) (hz1 : z 1 = 0) :
-    q.1 = CuspHoneycombHexagon.squarePoint i CuspHoneycombHexagon.cornerZero := by
-    apply Subtype.ext
-    change
-      q.1.1 =
-        CuspHoneycombHexagon.chartPoint i (fun j => (CuspHoneycombHexagon.cornerZero.1 j : ℂ))
-    rw [← he]
-    apply congrArg (CuspHoneycombHexagon.chartPoint i)
-    funext j
-    fin_cases j
-    · change z 0 = 0
-      exact hz0
-    · change z 1 = 0
-      exact hz1
-  have hb :
-    (CuspHoneycombHexagon.chartPoint i z : ToricSpace.Space) ∈
-      ToricSpace.rayDivisor (ToricComponent.hexagonRay k) := by
-    rw [he]
-    exact q.property
-  rcases (CuspHoneycombHexagon.chartPoint_mem_rayDivisor_iff i k z).mp hb with ⟨rfl, hz0⟩ |
-    ⟨rfl, hz1⟩
-  · have hz1 : z 1 ≠ 0 := fun hz1 => hcurr (hqzero hz0 hz1)
-    rw [← he]
+  rcases positiveBoundary_chart_coordinates k q hprev hcurr with ⟨z, h, hz0, hz1⟩ |
+    ⟨i, z, hi, h, hz0, hz1⟩
+  · rw [← h]
     exact chartPoint_branchVertices_fst_zero k z hz0 hz1
-  · have hz0 : z 0 ≠ 0 := by
-      intro hz0
-      apply hprev
-      simpa only [add_sub_cancel_right] using hqzero hz0 hz1
-    rw [← he]
+  · rw [← h, ← hi]
     exact chartPoint_branchVertices_snd_zero i z hz0 hz1
 
 private theorem

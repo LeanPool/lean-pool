@@ -8,7 +8,6 @@ public import Mathlib.Tactic.NormNum.Parity
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.Core1
-import LeanPool.HopfProblem.Uniformization.HolomorphicCousin
 
 /-!
 # Hopf problem: foundations · line bundle transport

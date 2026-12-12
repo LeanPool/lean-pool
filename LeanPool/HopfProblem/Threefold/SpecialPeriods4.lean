@@ -8,9 +8,7 @@ public import LeanPool.HopfProblem.Uniformization.CuspUniformization1
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods3
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods3

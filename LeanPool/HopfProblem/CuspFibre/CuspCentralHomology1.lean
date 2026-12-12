@@ -9,7 +9,6 @@ public import Mathlib.Topology.Homotopy.Contractible
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Recognition.Smale5
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 
 /-!

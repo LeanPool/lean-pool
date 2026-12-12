@@ -215,7 +215,6 @@ private theorem ToricSpace.position_norm_le_on_chartNeighbourhood {ε : ℝ} (h�
       rw [← inclusion_preimage_openTorus s]
       exact (mem_openTorus_iff _).mpr ht
     have hS : (1 : ℝ) ≤ (n : ℝ) + 2 := by
-      have hn := Nat.cast_nonneg (α := ℝ) n
       linarith only [hε, hε1]
     exact
       (position_norm_bound s hzT hS hε hε1 hz.2 (fun j => (hz.1 j).le)).trans (le_max_right _ _)

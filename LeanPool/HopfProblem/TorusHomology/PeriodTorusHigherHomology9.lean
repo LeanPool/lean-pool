@@ -8,7 +8,6 @@ public import Mathlib.Tactic.NormNum.Parity
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.HomologyOfX.TrianglePeriodFamilyHomologyAlgebra
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 
 /-!

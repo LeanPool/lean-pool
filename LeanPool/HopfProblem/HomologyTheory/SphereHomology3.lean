@@ -14,7 +14,6 @@ import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 import all LeanPool.HopfProblem.HomologyTheory.SphereHomology1
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
-import LeanPool.HopfProblem.HomologyTheory.SphereHomology2
 
 /-!
 # Hopf problem: homology theory · sphere homology 3

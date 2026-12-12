@@ -5,17 +5,14 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Tactic.NormNum.Parity
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology9
 public import LeanPool.HopfProblem.Toric.DiagonalQuotient3
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
-import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Pi1.MappingTorus

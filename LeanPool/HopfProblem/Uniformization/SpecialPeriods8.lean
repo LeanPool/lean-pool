@@ -6,8 +6,7 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Analysis.CStarAlgebra.Classes
-import all Mathlib.Topology.Homotopy.Lifting
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Elliptic.BoundaryKernel

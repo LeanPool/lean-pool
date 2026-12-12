@@ -8,14 +8,11 @@ public import LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 public import LeanPool.HopfProblem.Foundations.Core2
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Analysis.Complex.Schwarz
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.Core1
 import all LeanPool.HopfProblem.Lattice.Core1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Foundations.TwoAffineCharts
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2

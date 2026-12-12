@@ -298,11 +298,8 @@ private theorem ToricFan.Triangle.dual_rays (s : ToricFan.Triangle) : s.dual * s
       simp [dual, rays, h, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     ring
 
-private theorem ToricFan.Triangle.rays_dual (s : ToricFan.Triangle) : s.rays * s.dual = 1 := by
-  ext i j
-  cases h : s.upper <;> fin_cases i <;> fin_cases j <;>
-      simp [dual, rays, h, Matrix.mul_apply, Fin.sum_univ_succ] <;>
-    ring
+private theorem ToricFan.Triangle.rays_dual (s : ToricFan.Triangle) : s.rays * s.dual = 1 :=
+  mul_eq_one_comm.mp s.dual_rays
 
 
 @[simp]

@@ -8,7 +8,6 @@ public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 public import Mathlib.Topology.Homotopy.Basic
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Pi1.ThreefoldOverlapMappingTorus2
@@ -5231,6 +5230,22 @@ private theorem
     have hzg := (hcrit z).mpr ⟨hzf, hzp, hzq⟩
     exact ⟨hzg, (nativeMorseIndex_congr_germ (hkeep z hzg)).trans hindex⟩
 
+private theorem MorseCancel.ncard_inter_pair {X : Type*} (K : Set X) {p q : X} (hpq : p ≠ q)
+    [Decidable (p ∈ K)] [Decidable (q ∈ K)] :
+    (K ∩ {p, q}).ncard = (if p ∈ K then 1 else 0) + (if q ∈ K then 1 else 0) := by
+  by_cases hp : p ∈ K
+  · rw [Set.inter_insert_of_mem hp, ite_eq_left hp]
+    by_cases hq : q ∈ K
+    · rw [Set.inter_singleton_of_mem hq, ite_eq_left hq, Set.ncard_pair hpq]
+    · rw [Set.inter_singleton_of_notMem hq, ite_eq_right hq]
+      simp only [insert_empty_eq, ncard_singleton, add_zero]
+  · rw [Set.inter_insert_of_notMem hp, ite_eq_right hp]
+    by_cases hq : q ∈ K
+    · rw [Set.inter_singleton_of_mem hq, ite_eq_left hq]
+      simp only [ncard_singleton, zero_add]
+    · rw [Set.inter_singleton_of_notMem hq, ite_eq_right hq]
+      simp only [ncard_empty, add_zero]
+
 attribute [local instance 100] Classical.propDecidable in
 private theorem MorseCancel.nativeMorseCount_after_pair_removal {E M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f g : M → ℝ} {p q : M}
@@ -5255,21 +5270,9 @@ private theorem MorseCancel.nativeMorseCount_after_pair_removal {E M : Type*} [N
     (K ∩ { p, q }).ncard =
       (if nativeMorseIndex E f p = k then 1 else 0) +
         (if nativeMorseIndex E f q = k then 1 else 0) := by
-    by_cases hip : nativeMorseIndex E f p = k
-    · have hpK : p ∈ K := ⟨hp, hip⟩
-      rw [Set.inter_insert_of_mem hpK, ite_eq_left hip]
-      by_cases hiq : nativeMorseIndex E f q = k
-      · rw [Set.inter_singleton_of_mem (show q ∈ K from ⟨hq, hiq⟩), ite_eq_left hiq,
-          Set.ncard_pair hpq]
-      · rw [Set.inter_singleton_of_notMem (show q ∉ K from fun h => hiq h.2), ite_eq_right hiq]
-        simp only [insert_empty_eq, ncard_singleton, add_zero]
-    · have hpK : p ∉ K := fun h => hip h.2
-      rw [Set.inter_insert_of_notMem hpK, ite_eq_right hip]
-      by_cases hiq : nativeMorseIndex E f q = k
-      · rw [Set.inter_singleton_of_mem (show q ∈ K from ⟨hq, hiq⟩), ite_eq_left hiq]
-        simp only [ncard_singleton, zero_add]
-      · rw [Set.inter_singleton_of_notMem (show q ∉ K from fun h => hiq h.2), ite_eq_right hiq]
-        simp only [ncard_empty, add_zero]
+    have hpK : p ∈ K ↔ nativeMorseIndex E f p = k := ⟨And.right, And.intro hp⟩
+    have hqK : q ∈ K ↔ nativeMorseIndex E f q = k := ⟨And.right, And.intro hq⟩
+    simpa only [hpK, hqK] using ncard_inter_pair K hpq
   have hc := Set.ncard_sdiff_add_ncard_of_subset (Set.inter_subset_left : K ∩ { p, q } ⊆ K) hK
   rw [hdiff, hrem] at hc
   unfold nativeMorseCount

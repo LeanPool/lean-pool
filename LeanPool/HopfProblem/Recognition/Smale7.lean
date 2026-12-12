@@ -5,7 +5,6 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Tactic.NormNum.Parity
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.EuclideanSphere
@@ -264,8 +263,7 @@ private theorem Smale.TransverseCoordinates.injective_mfderiv_cornerMap {D Z : T
     (cornerLinear u v).contDiff.contMDiff
   rw [cornerMap,
     mfderiv_comp p (Φ.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]) hp) (hL.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])),
+      ENat.top_ne_zero, not_false_eq_true]) hp) (hL.mdifferentiableAt smoothOrder_ne_zero),
     mfderiv_eq_fderiv, (cornerLinear u v).fderiv]
   exact (Smale.PartialChart.bijective_mfderiv Φ hp).1.comp (injective_cornerLinear hu hv)
 
@@ -633,8 +631,7 @@ private theorem
     (hasDerivAt_const (0 : ℝ) t).prodMk hinner
   exact
     (hasDerivAt_verticalSlice
-          ((contDiff_detector hv hF).contDiffAt.differentiableAt (by simp only [ne_eq,
-            WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))).unique
+          ((contDiff_detector hv hF).contDiffAt.differentiableAt smoothOrder_ne_zero)).unique
       hslice
 
 private theorem Smale.StripCoordinates.injective_fderiv_detector_at_center {A B : Type*}
@@ -713,8 +710,7 @@ private theorem Smale.WhitneyPairModel.injective_fderiv_exchangeEdges (h : ℝ) 
     rw [←
       fderiv_comp p ((contDiff_exchangeEdges h).contDiffAt.differentiableAt (by simp only [ne_eq,
         WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
-        ((contDiff_exchangeEdges h).contDiffAt.differentiableAt (by simp only [ne_eq,
-          WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])),
+        ((contDiff_exchangeEdges h).contDiffAt.differentiableAt smoothOrder_ne_zero),
       heq, fderiv_id]
   intro x y hxy
   have he := congrArg (fderiv ℝ (exchangeEdges h) (exchangeEdges h p)) hxy
@@ -730,8 +726,7 @@ private theorem Smale.WhitneyPairModel.injective_fderiv_upperStripCoordinates {h
   rw [upperStripCoordinates,
     fderiv_comp _ ((contDiff_lowerStripCoordinates hh).contDiffAt.differentiableAt (by simp only
       [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
-      ((contDiff_exchangeEdges h).contDiffAt.differentiableAt (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+      ((contDiff_exchangeEdges h).contDiffAt.differentiableAt smoothOrder_ne_zero)]
   have heq : exchangeEdges h (s, h * (1 - s ^ 2)) = (s, 0) := by
     simp only [exchangeEdges, sub_self]
   rw [heq]
@@ -830,7 +825,7 @@ private theorem
   · right
     have ht' : 1 - t = 0 := congrArg Prod.fst hright
     have hs' : 0 = 1 - s := congrArg Prod.snd hright
-    constructor <;> linarith
+    exact ⟨(sub_eq_zero.mp ht').symm, (sub_eq_zero.mp hs'.symm).symm⟩
 
 private theorem Smale.injective_nativeDerivative_of_strip_germ {E M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {S T : Set M} {a : ℝ → M}
@@ -843,8 +838,7 @@ private theorem Smale.injective_nativeDerivative_of_strip_germ {E M : Type*} [No
   rw [hgerm.mfderiv_eq']
   have hk := k.smooth.contMDiffAt (k.open_domain.mem_nhds (hmap hp))
   rw [mfderiv_comp p (hk.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-    ENat.top_ne_zero, not_false_eq_true])) (hr.contMDiff.mdifferentiableAt (by simp only [ne_eq,
-    WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+    ENat.top_ne_zero, not_false_eq_true])) (hr.contMDiff.mdifferentiableAt smoothOrder_ne_zero)]
   have hri : Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) r p) := by
     rw [mfderiv_eq_fderiv]
     exact hi
@@ -981,7 +975,7 @@ private theorem Smale.WhitneyPairModel.exchangeEdges_mem_interior {h : ℝ} {p :
   obtain ⟨hp0, hphi⟩ := (mem_interior_bigon_iff h p).mp hp
   apply (mem_interior_bigon_iff h _).mpr
   change 0 < h * (1 - p.1 ^ 2) - p.2 ∧ h * (1 - p.1 ^ 2) - p.2 < h * (1 - p.1 ^ 2)
-  constructor <;> linarith
+  exact ⟨sub_pos.mpr hphi, sub_lt_self _ hp0⟩
 
 private theorem
     Smale.WhitneyPairModel.upperStripCoordinates_interior {h : ℝ} (hh : 0 < h) {p : ℝ × ℝ}
@@ -2201,8 +2195,6 @@ private def Smale.PlanarFrame.determinant
 
 private theorem Smale.PlanarFrame.squareLength_pos {u : Smale.PlaneImmersion.Plane} (hu : u ≠ 0) :
     0 < squareLength u := by
-  have hsq₁ := sq_nonneg u.1
-  have hsq₂ := sq_nonneg u.2
   by_contra h
   have hz : u.1 ^ 2 + u.2 ^ 2 ≤ 0 := le_of_not_gt h
   have hu₁ : u.1 = 0 := by nlinarith only [hz]
@@ -4016,8 +4008,7 @@ private theorem Smale.StripNormalData.bijective_tubularTransitionDerivative {A B
     rw [mfderiv_comp (Smale.StripCoordinates.center t)
       (Ψ.symm.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
         not_false_eq_true]) htarget)
-      (d.chart.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-        not_false_eq_true]) (d.line ht))]
+      (d.chart.mdifferentiableAt smoothOrder_ne_zero (d.line ht))]
     exact
       (Smale.PartialChart.bijective_mfderiv Ψ.symm htarget).comp
         (Smale.PartialChart.bijective_mfderiv d.chart (d.line ht))
@@ -4130,8 +4121,7 @@ private theorem Smale.StripNormalData.normalDetector_eq_native {A B Z E M N : Ty
     (mfderiv_comp_apply_of_eq (Ψ.symm (d.chart (Smale.StripCoordinates.center t)))
       (hq.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
         not_false_eq_true]))
-      (Ψ.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-        not_false_eq_true]) (Ψ.map_target' htarget)) hinv v)
+      (Ψ.mdifferentiableAt smoothOrder_ne_zero (Ψ.map_target' htarget)) hinv v)
 
 private theorem Smale.StripNormalData.surjective_normalDetector {A B Z E M N : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -4178,8 +4168,7 @@ private theorem Smale.StripNormalData.normalDetector_comp_sheet_eq_zero {A B Z E
   have hsheet := d.contDiffAt_sheetTransition Ψ ht htarget
   have hchain :=
     fderiv_comp (t, (0 : A)) (hqΨ.differentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) (hsheet.differentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
+      ENat.top_ne_zero, not_false_eq_true])) (hsheet.differentiableAt smoothOrder_ne_zero)
   have hder : fderiv ℝ ((q ∘ Ψ) ∘ d.sheetTransition Ψ) (t, (0 : A)) = 0 := by
     rw [hvanish.fderiv_eq]
     exact (hasFDerivAt_const (𝕜 := ℝ) (0 : N) (t, (0 : A))).fderiv
@@ -4210,8 +4199,7 @@ private theorem Smale.StripNormalData.normalDetector_comp_sheet {A B Z E M N : T
   have hsheet := d.contDiffAt_sheetTransition Ψ ht htarget
   have hchain :=
     fderiv_comp (t, (0 : A)) (hqΨ.differentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) (hsheet.differentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
+      ENat.top_ne_zero, not_false_eq_true])) (hsheet.differentiableAt smoothOrder_ne_zero)
   exact hchain.symm.trans heq.fderiv_eq
 
 private theorem
@@ -4372,8 +4360,7 @@ private theorem
       j.symm.contDiff.contMDiff
     rw [beltSheetNormal,
       mfderiv_comp _ (hjSmooth.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-        ENat.top_ne_zero, not_false_eq_true])) (hnormal.mdifferentiableAt (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])),
+        ENat.top_ne_zero, not_false_eq_true])) (hnormal.mdifferentiableAt smoothOrder_ne_zero),
       hJ]
     exact j.symm.surjective.comp (D.surjective_beltNormal_derivative hf v)
 
@@ -4410,8 +4397,7 @@ private theorem Smale.NativeSheetCoordinates.injective_mfderiv_projection {D B E
   have hTi : Function.Injective T := by
     change Function.Injective (mfderiv I 𝓘(ℝ, D × B) (Φ.symm ∘ F) x)
     rw [mfderiv_comp x (Φ.symm.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]) hx) (hF.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+      ENat.top_ne_zero, not_false_eq_true]) hx) (hF.mdifferentiableAt smoothOrder_ne_zero)]
     exact (Smale.PartialChart.bijective_mfderiv Φ.symm hx).injective.comp hiF
   have hfst :
     (mfderiv I 𝓘(ℝ, D) (projection Φ F) x : G →L[ℝ] D) = (ContinuousLinearMap.fst ℝ D B).comp T :=
@@ -4422,9 +4408,8 @@ private theorem Smale.NativeSheetCoordinates.injective_mfderiv_projection {D B E
       rw [mfderiv_eq_fderiv]
       exact (ContinuousLinearMap.fst ℝ D B).fderiv
     change mfderiv I 𝓘(ℝ, D) (Prod.fst ∘ C) x = _
-    rw [mfderiv_comp x (hp.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) (hC.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])), hd]
+    rw [mfderiv_comp x (hp.mdifferentiableAt
+      smoothOrder_ne_zero) (hC.mdifferentiableAt smoothOrder_ne_zero), hd]
     rfl
   have hzero : (Prod.snd ∘ C) =ᶠ[𝓝 x] (fun _ => (0 : B)) := by
     filter_upwards [hF.continuous.continuousAt.preimage_mem_nhds (Φ.open_target.mem_nhds hx)] with
@@ -4439,9 +4424,8 @@ private theorem Smale.NativeSheetCoordinates.injective_mfderiv_projection {D B E
     have hz : (mfderiv I 𝓘(ℝ, B) (Prod.snd ∘ C) x : G →L[ℝ] B) = 0 := by
       rw [hzero.mfderiv_eq', mfderiv_const]
       rfl
-    rw [mfderiv_comp x (hp.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) (hC.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])),
+    rw [mfderiv_comp x (hp.mdifferentiableAt
+      smoothOrder_ne_zero) (hC.mdifferentiableAt smoothOrder_ne_zero),
       hd] at hz
     exact hz
   intro u v huv
@@ -4615,8 +4599,7 @@ private theorem
       mfderiv_comp z ((contMDiff_coe_sphere (m :=
         (∞ : ℕ∞ω))).mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
         not_false_eq_true]))
-        (c.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-          not_false_eq_true]) hz)
+        (c.mdifferentiableAt smoothOrder_ne_zero hz)
     rw [mfderiv_eq_fderiv] at h
     exact h
   unfold chartRadialFrame radialFrame
@@ -4752,8 +4735,7 @@ private theorem Smale.SphereNormalCoordinates.opposite_normalJacobians_iff_retai
     have hchain :=
       mfderiv_comp (a t) (hqF.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
         ENat.top_ne_zero, not_false_eq_true]))
-        (c.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-          not_false_eq_true]) (haS ht))
+        (c.mdifferentiableAt smoothOrder_ne_zero (haS ht))
     have heq : ((q ∘ F) ∘ c) =ᶠ[𝓝 (a t)] (fun w => q (Φ (w, 0))) := by
       filter_upwards [c.open_source.mem_nhds (haS ht)] with w hw
       exact congrArg q (hFc w hw)
@@ -4860,8 +4842,7 @@ private theorem
       change mfderiv (𝓡 2) 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin 1)) (j.symm ∘ (D.beltNormal ∘ g)) x = _
       rw [mfderiv_comp x (hjSmooth.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
         ENat.top_ne_zero, not_false_eq_true]))
-          ((hnormal.comp x hg.contMDiffAt).mdifferentiableAt (by simp only [ne_eq,
-            WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+          ((hnormal.comp x hg.contMDiffAt).mdifferentiableAt smoothOrder_ne_zero)]
       change
         (mfderiv 𝓘(ℝ, D.chart.NegativeCoordinates) 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin 1)) j.symm
                   (D.beltNormal (g x)) :
@@ -5085,8 +5066,7 @@ private theorem Smale.CleanBigonBoundary.exists_inner_clean_neighborhood {E M : 
     have hdf :=
       (d.smooth.contMDiffAt (d.open_domain.mem_nhds hp.1)).mdifferentiableAt (by simp only [ne_eq,
       WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])
-    rw [mfderiv_comp p hdf (hc.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]))]
+    rw [mfderiv_comp p hdf (hc.mdifferentiableAt smoothOrder_ne_zero)]
     exact
       (d.derivative_injective _ hp.1).comp
         (Smale.WhitneyPairModel.bijective_mfderiv_innerBigonMap h r hr.1.ne' p).injective
@@ -5154,8 +5134,7 @@ private theorem Smale.CleanBigonBoundary.exists_smooth_inner_extension_in_open {
       exact hderiv p (hWV hp)
     have hc : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (Subtype.val : U → M) := contMDiff_subtype_val
     rw [mfderiv_comp p (hc.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) (hF.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))] at hi
+      ENat.top_ne_zero, not_false_eq_true])) (hF.mdifferentiableAt smoothOrder_ne_zero)] at hi
     intro v w hvw
     apply hi
     exact congrArg (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Subtype.val : U → M) (F p)) hvw
@@ -5443,8 +5422,7 @@ private theorem Smale.exists_filled_clean_bigon_of_collar_disjoint_inner {E M : 
       change Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) (F ∘ c.symm) p)
       rw [mfderiv_comp p (hF.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
         ENat.top_ne_zero, not_false_eq_true]))
-          (c.symm.contMDiff.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-            ENat.top_ne_zero, not_false_eq_true]))]
+          (c.symm.contMDiff.mdifferentiableAt smoothOrder_ne_zero)]
       have hpin : c.symm p ∈ WhitneyPairModel.bigon h := by
         obtain ⟨z, hz, rfl⟩ := hpCore
         rwa [c.symm_apply_apply]
@@ -5531,8 +5509,7 @@ private theorem
     intro p hp
     change Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) (Subtype.val ∘ F) p)
     rw [mfderiv_comp p (hv.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) (hF.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+      ENat.top_ne_zero, not_false_eq_true])) (hF.mdifferentiableAt smoothOrder_ne_zero)]
     exact (Smale.NativeOpenSubmanifold.injective_mfderiv_subtype_val U (F p)).comp (hi p hp)
   have havoidF' : ∀ p ∈ Smale.WhitneyPairModel.bigon h, F' p ∉ Set.range g ∪ T := by
     intro p hp hmem
@@ -5669,8 +5646,7 @@ private theorem Smale.ManifoldImmersion.exists_weighted_immersive_patch_with_pro
     rw [map_sub, hvw, sub_self]
   obtain ⟨hkzero, hβzero⟩ := (hkernel x (v - w)).mp hzero
   have hnative : mfderiv 𝓘(ℝ, E) J f (b x) (v - w) = 0 := by
-    apply (fderiv_chart_eq_zero_iff c (hf.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])) hfx (v - w)).mp
+    apply (fderiv_chart_eq_zero_iff c (hf.mdifferentiableAt smoothOrder_ne_zero) hfx (v - w)).mp
     rw [← heqold.fderiv_eq]
     exact hkzero
   exact sub_eq_zero.mp (hcommon x hx (v - w) hnative hβzero)
@@ -5692,10 +5668,8 @@ private theorem Smale.ChartMapPerturbation.derivative_eq_zero_iff_of_weight_deri
     have hcd :
       HasFDerivAt (fun y => c (f y) + β y • a) (fderiv ℝ (c ∘ f) x + (fderiv ℝ β x).smulRight a)
         x :=
-      (hcf.differentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-        not_false_eq_true])).hasFDerivAt.add
-        ((hβ.differentiable (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-          not_false_eq_true]) x).hasFDerivAt.smul_const a)
+      (hcf.differentiableAt smoothOrder_ne_zero).hasFDerivAt.add
+        ((hβ.differentiable smoothOrder_ne_zero x).hasFDerivAt.smul_const a)
     have heq : (c ∘ perturb c f β a) =ᶠ[𝓝 x] (fun y => c (f y) + β y • a) := by
       filter_upwards [(c.open_source.preimage hf.continuous).mem_nhds hx] with y hy
       exact chart_perturb c f β ha hy

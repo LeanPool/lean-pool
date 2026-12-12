@@ -11,8 +11,6 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.MainTheorem.Core1
 public import LeanPool.HopfProblem.Recognition.HomologyEquivalenceExactness
-import LeanPool.HopfProblem.Foundations.Core1
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.Foundations.TriangleRegularBaseFundamentalGroup
@@ -28,7 +26,6 @@ import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodDomain
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization2
-import LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Elliptic.Core2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods3
@@ -50,7 +47,6 @@ import all LeanPool.HopfProblem.Uniformization.SpecialPeriods8
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods9
 import all LeanPool.HopfProblem.Foundations.SplitGroupExtension
 import all LeanPool.HopfProblem.PeriodFamily.Core3
-import LeanPool.HopfProblem.Elliptic.Core6
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods10
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods9
 import all LeanPool.HopfProblem.Pi1.TwistGroup

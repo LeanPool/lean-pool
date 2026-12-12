@@ -6,22 +6,17 @@ Authors: Boris Alexeev
 module
 public import LeanPool.HopfProblem.Elliptic.Core1
 public import LeanPool.HopfProblem.Lattice.Core1
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods9
 public import LeanPool.HopfProblem.Foundations.SplitGroupExtension
-import LeanPool.HopfProblem.Foundations.Core1
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.Lattice.Core2
 import all LeanPool.HopfProblem.Elliptic.Core1
-import LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Pi1.MappingTorus
 import all LeanPool.HopfProblem.Elliptic.Core2
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods4

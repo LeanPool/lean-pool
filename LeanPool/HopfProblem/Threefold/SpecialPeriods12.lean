@@ -10,7 +10,6 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.MainTheorem.SixSphereCube3
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldHomology4
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
 import all LeanPool.HopfProblem.Hurewicz.SecondHurewicz
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods8
@@ -171,7 +170,6 @@ private theorem SpecialPeriods.Threefold.HomologySphere.homology_subsingleton (n
     Subsingleton (SingularMayerVietoris.SingularHomology SpecialPeriods.Threefold.Space n) := by
   by_cases hn : 6 < n
   · exact ThreefoldHomology.Finiteness.homology_subsingleton_of_lt hn
-  have hn' : n ≤ 6 := Nat.le_of_not_gt hn
   interval_cases n
   · exact (hn0 rfl).elim
   · exact SpecialPeriods.Threefold.LowDegrees.singularH1_subsingleton

@@ -12,7 +12,6 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Recognition.Smale1
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.Lattice.Core1
 
 /-!

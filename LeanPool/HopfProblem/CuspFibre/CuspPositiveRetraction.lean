@@ -14,7 +14,7 @@ import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.Foundations.InvariantSubsetQuotient
 import all LeanPool.HopfProblem.Toric.ToricSpace2
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Hopf problem: cusp fibre · cusp positive retraction

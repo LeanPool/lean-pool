@@ -5,16 +5,14 @@ Authors: Boris Alexeev
 -/
 module
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods1
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods2
 

@@ -5,12 +5,10 @@ Authors: Boris Alexeev
 -/
 module
 public import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology3
 public import LeanPool.HopfProblem.CuspFibre.CoordinateProjection
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1

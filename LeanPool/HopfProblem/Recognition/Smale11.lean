@@ -15,7 +15,6 @@ import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.Recognition.Smale1
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 import all LeanPool.HopfProblem.HomologyTheory.SphereHomology1
-import LeanPool.HopfProblem.HomologyTheory.SphereHomology3
 import all LeanPool.HopfProblem.Recognition.Smale2
 import all LeanPool.HopfProblem.Recognition.Smale3
 import all LeanPool.HopfProblem.Recognition.Smale4
@@ -1242,11 +1241,21 @@ private theorem AdaptedWindows.realize_unit_level_isotopy {E M : Type*} [NormedA
   intro P hP hcount
   obtain ⟨z₀, -⟩ := Set.ncard_eq_one.mp hcount
   obtain ⟨l, b, hl, hb, hband⟩ := S.regular_interval_around_level ha
-  obtain
-    ⟨r, C, W, V, H, G, -, -, -, -, -, -, hgeometry, hV, hG, hzero, hdesc, hgerms, -, hend, -,
-      hleft, hright⟩ :=
+  obtain ⟨r, C, W, V, H, G, holonomy⟩ :=
     Degree.FlowSuspension.exists_native_regular_level_isotopy_realization hf S.smooth S.descent
       S.flow S.integral hl hb hband ha z₀ P hP
+  have holonomy2 := holonomy.2.2.2.2.2
+  have hgeometry := holonomy2.2.1
+  have hV := holonomy2.2.2.1
+  have hG := holonomy2.2.2.2.1
+  have hzero := holonomy2.2.2.2.2.1
+  have holonomy3 := holonomy2.2.2.2.2.2
+  have hdesc := holonomy3.1
+  have hgerms := holonomy3.2.1
+  have hend := holonomy3.2.2.2.1
+  have holonomy4 := holonomy3.2.2.2.2.2
+  have hleft := holonomy4.1
+  have hright := holonomy4.2
   obtain ⟨hback, hforward⟩ :=
     Degree.FlowSuspension.whole_level_basins_of_holonomy S.flow H G Subtype.val P
       (fun x y => (hgeometry x).2.1 y) (fun x y => (hgeometry x).2.2 y) hend hleft hright
@@ -1655,12 +1664,22 @@ private theorem AdaptedWindows.realize_unique_minimum_one_handle_branches {E M :
     (MorseCancel.nativeMorseIndex_eq_chart (S.data q).chart).symm.trans hone
   obtain ⟨u, v, huv⟩ := MorseCancel.exists_distinct_unitSphere_points_of_finrank_one hi
   obtain ⟨l, b, hl, hb, hband⟩ := S.regular_interval_around_level (S.data q).lower_regular
-  obtain
-    ⟨ρ, C, W, V, H, G, -, -, -, -, -, -, hgeometry, hV, hG, hzero, hdesc, hgerms, -, hend, -,
-      hleft, hright⟩ :=
+  obtain ⟨ρ, C, W, V, H, G, holonomy⟩ :=
     Degree.FlowSuspension.exists_native_regular_level_isotopy_realization hf S.smooth S.descent
       S.flow S.integral hl hb hband (S.data q).lower_regular
       ((S.data q).surgery.attachingSphere u) d hd
+  have holonomy2 := holonomy.2.2.2.2.2
+  have hgeometry := holonomy2.2.1
+  have hV := holonomy2.2.2.1
+  have hG := holonomy2.2.2.2.1
+  have hzero := holonomy2.2.2.2.2.1
+  have holonomy3 := holonomy2.2.2.2.2.2
+  have hdesc := holonomy3.1
+  have hgerms := holonomy3.2.1
+  have hend := holonomy3.2.2.2.1
+  have holonomy4 := holonomy3.2.2.2.2.2
+  have hleft := holonomy4.1
+  have hright := holonomy4.2
   have hVz : ∀ x ∈ Smale.ManifoldMorse.criticalPoints E f, V x = 0 := fun x hx =>
     (hzero x).mpr (S.zero x hx)
   obtain ⟨hback, hforward⟩ :=
@@ -1884,21 +1903,9 @@ private theorem
     (K ∩ { p, q }).ncard =
       (if nativeMorseIndex E f p = k then 1 else 0) +
         (if nativeMorseIndex E f q = k then 1 else 0) := by
-    by_cases hip : nativeMorseIndex E f p = k
-    · have hpK : p ∈ K := ⟨hp, hip⟩
-      rw [Set.inter_insert_of_mem hpK, ite_eq_left hip]
-      by_cases hiq : nativeMorseIndex E f q = k
-      · rw [Set.inter_singleton_of_mem (show q ∈ K from ⟨hq, hiq⟩), ite_eq_left hiq,
-          Set.ncard_pair hpq]
-      · rw [Set.inter_singleton_of_notMem (show q ∉ K from fun h => hiq h.2), ite_eq_right hiq]
-        simp only [insert_empty_eq, ncard_singleton, add_zero]
-    · have hpK : p ∉ K := fun h => hip h.2
-      rw [Set.inter_insert_of_notMem hpK, ite_eq_right hip]
-      by_cases hiq : nativeMorseIndex E f q = k
-      · rw [Set.inter_singleton_of_mem (show q ∈ K from ⟨hq, hiq⟩), ite_eq_left hiq]
-        simp only [ncard_singleton, zero_add]
-      · rw [Set.inter_singleton_of_notMem (show q ∉ K from fun h => hiq h.2), ite_eq_right hiq]
-        simp only [ncard_empty, add_zero]
+    have hpK : p ∈ K ↔ nativeMorseIndex E f p = k := ⟨And.right, And.intro hp⟩
+    have hqK : q ∈ K ↔ nativeMorseIndex E f q = k := ⟨And.right, And.intro hq⟩
+    simpa only [hpK, hqK] using ncard_inter_pair K hpq
   have hc := Set.ncard_sdiff_add_ncard_of_subset (Set.inter_subset_left : K ∩ { p, q } ⊆ K) hK
   rw [hdiff, hrem] at hc
   unfold nativeMorseCount

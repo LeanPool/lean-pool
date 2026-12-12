@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Countable
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Recognition.Smale8
 public import LeanPool.HopfProblem.Foundations.Core5
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Foundations.LineBundleTransport
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.Recognition.Smale1
@@ -1256,7 +1255,7 @@ private theorem MorseCancel.nativeBeltArc_derivative_injective {E M : Type*} [No
     WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]) ht)
       ((Degree.BeltPassage.contDiff_upper (S.data q).radius u.val
             v.val).contMDiff.mdifferentiableAt
-        (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])),
+        smoothOrder_ne_zero),
     mfderiv_eq_fderiv]
   exact
     (Smale.PartialChart.bijective_mfderiv (S.data q).chart.splitChart.symm ht).injective.comp
@@ -1481,8 +1480,7 @@ private theorem MorseCancel.transverse_circle_of_arc_germ {D G H N : Type*} [Nor
   let P : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) ψ 0
   let A₀ : ℝ →L[ℝ] G := mfderiv 𝓘(ℝ, ℝ) J α 0
   have hc := mfderiv_comp 0 (hγ.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-    ENat.top_ne_zero, not_false_eq_true])) (hψ.mdifferentiableAt (by simp only [ne_eq,
-    WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
+    ENat.top_ne_zero, not_false_eq_true])) (hψ.mdifferentiableAt smoothOrder_ne_zero)
   have heq : A.comp P = A₀ := hc.symm.trans hgerm.mfderiv_eq'
   intro y
   obtain ⟨⟨a, b⟩, hab⟩ := htrans y
@@ -3967,8 +3965,8 @@ private theorem
     Smale.FlowConstruction.frontier_sublevel_eq_of_strict_flow hf.continuous F
       (Smale.FlowConstruction.antitone_flow_height hf F hF hzero hdesc) hbottom
   have horbits :=
-    c.followsModelBoundaryOrbits_of_flow (hV.of_le (by simp only [WithTop.le_coe_top, ne_eq,
-      WithTop.one_ne_top, not_false_eq_true])) F hF ρ hρ hblock (e := e) (horbit :=
+    c.followsModelBoundaryOrbits_of_flow (hV.of_le
+      one_le_smoothOrder) F hF ρ hρ hblock (e := e) (horbit :=
       horbit) hmodel
   exact
     ⟨{  radius := ρ
@@ -4087,8 +4085,7 @@ private theorem
     intro z
     change Function.Injective (mfderiv J 𝓘(ℝ, Smale.RegularLevel.Model E) (D ∘ γ) z)
     rw [mfderiv_comp z (D.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]) (hmaps z)) (hγ.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+      ENat.top_ne_zero, not_false_eq_true]) (hmaps z)) (hγ.mdifferentiableAt smoothOrder_ne_zero)]
     exact (Smale.PartialChart.bijective_mfderiv D (hmaps z)).1.comp (hγd z)
   refine ⟨D, hsource, htarget, Γ, hDγ, hΓi, hΓd, fun _ => rfl, ?_, ?_⟩
   · intro z
@@ -4119,12 +4116,10 @@ private theorem MorseCancel.injective_derivative_comp_standardCircle {G H N : Ty
     Function.Injective (mfderiv (𝓡 1) J (γ ∘ standardCircleParametrization) z) := by
   rw [mfderiv_comp z (hγ.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
     ENat.top_ne_zero, not_false_eq_true]))
-      (standardCircleParametrization.contMDiff.mdifferentiableAt (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+      (standardCircleParametrization.contMDiff.mdifferentiableAt smoothOrder_ne_zero)]
   exact
     (hi _).comp
-      (standardCircleParametrization.mfderivToContinuousLinearEquiv (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]) z).injective
+      (standardCircleParametrization.mfderivToContinuousLinearEquiv smoothOrder_ne_zero z).injective
 
 private theorem MorseCancel.transverse_comp_standardCircle {G H N : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [TopologicalSpace H] {J : ModelWithCorners ℝ G H} [TopologicalSpace N]
@@ -4145,10 +4140,8 @@ private theorem MorseCancel.transverse_comp_standardCircle {G H N : Type*} [Norm
   have hP : Function.Surjective P :=
     (standardCircleParametrization.mfderivToContinuousLinearEquiv (by simp only [ne_eq,
       WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]) z).surjective
-  rw [mfderiv_comp z (hγ.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-    ENat.top_ne_zero, not_false_eq_true]))
-      (standardCircleParametrization.contMDiff.mdifferentiableAt (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+  rw [mfderiv_comp z (hγ.mdifferentiableAt smoothOrder_ne_zero)
+      (standardCircleParametrization.contMDiff.mdifferentiableAt smoothOrder_ne_zero)]
   change Function.Surjective ((L.comp P).coprod B)
   exact surjective_coprod_comp_left L B P hP htrans
 
@@ -4229,12 +4222,10 @@ private theorem AdaptedWindows.exists_attaching_circle_lower_transport {E M : Ty
           z)
     rw [mfderiv_comp z (((S.data p).attaching_smooth hf 1).mdifferentiableAt (by simp only [ne_eq,
       WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
-        (e.contMDiff.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-          ENat.top_ne_zero, not_false_eq_true]))]
+        (e.contMDiff.mdifferentiableAt smoothOrder_ne_zero)]
     exact
       ((S.data p).attaching_derivative_injective hf 1 (e z)).comp
-        (e.mfderivToContinuousLinearEquiv (by simp only [ne_eq, WithTop.coe_eq_zero,
-          ENat.top_ne_zero, not_false_eq_true]) z).injective
+        (e.mfderivToContinuousLinearEquiv smoothOrder_ne_zero z).injective
   have hreach (z : Smale.Hemisphere.Sphere 1) :
     (γ z).val ∈ Degree.FlowCancellation.levelBasin S.flow f a :=
     S.attachingSphere_reaches_lower_cut hf p hap hgap (e z)
@@ -4661,8 +4652,7 @@ private theorem AdaptedWindows.exists_native_family_level_transport {ι E M F H 
     have hP := P.contMDiffOn_toFun.contMDiffAt (P.open_source.mem_nhds (hsrc j x))
     change Function.Injective (mfderiv I 𝓘(ℝ, Smale.RegularLevel.Model E) (P ∘ α j) x)
     rw [mfderiv_comp x (hP.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) ((hα j).mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))]
+      ENat.top_ne_zero, not_false_eq_true])) ((hα j).mdifferentiableAt smoothOrder_ne_zero)]
     exact (Smale.PartialChart.bijective_mfderiv P (hsrc j x)).injective.comp (hαimm j x)
   · intro i j hij
     apply Set.disjoint_left.mpr
@@ -4886,12 +4876,10 @@ private theorem AdaptedWindows.exists_native_attaching_lower_cut {E M : Type} [N
           z)
     rw [mfderiv_comp z (((S.data p).attaching_smooth hf n).mdifferentiableAt (by simp only [ne_eq,
       WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
-        (e.contMDiff.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-          ENat.top_ne_zero, not_false_eq_true]))]
+        (e.contMDiff.mdifferentiableAt smoothOrder_ne_zero)]
     exact
       ((S.data p).attaching_derivative_injective hf n (e z)).comp
-        (e.mfderivToContinuousLinearEquiv (by simp only [ne_eq, WithTop.coe_eq_zero,
-          ENat.top_ne_zero, not_false_eq_true]) z).injective
+        (e.mfderivToContinuousLinearEquiv smoothOrder_ne_zero z).injective
   have hreach (z : Smale.Hemisphere.Sphere n) :
     (γ z).val ∈ Degree.FlowCancellation.levelBasin S.flow f a :=
     S.attachingSphere_reaches_lower_cut hf p hap hgap (e z)

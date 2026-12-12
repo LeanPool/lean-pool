@@ -10,12 +10,10 @@ public import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.Complex
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
-import LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
 
 /-!

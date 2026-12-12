@@ -10,7 +10,6 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.MainTheorem.Core2
 public import LeanPool.HopfProblem.Recognition.Smale13
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods7
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods8

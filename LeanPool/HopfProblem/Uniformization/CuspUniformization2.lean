@@ -5,12 +5,11 @@ Authors: Boris Alexeev
 -/
 module
 public import LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.Core4
 public import LeanPool.HopfProblem.PeriodFamily.PeriodDomain
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Toric.ToricSpace1

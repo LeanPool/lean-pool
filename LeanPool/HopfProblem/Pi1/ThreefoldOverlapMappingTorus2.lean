@@ -8,11 +8,8 @@ public import LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen1
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Uniformization.CuspUniformization4
-import LeanPool.HopfProblem.Lattice.Core1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Pi1.MappingTorus

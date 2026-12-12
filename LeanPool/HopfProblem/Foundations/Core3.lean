@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Hurewicz.SubdivisionSubtraction
-import LeanPool.HopfProblem.Foundations.Core2
 
 /-!
 # Hopf problem: foundations · core 3
