@@ -352,4 +352,108 @@ public def run (arguments : List String) : IO Unit := do
   for (path, rendered) in pending.reverse do
     IO.FS.writeFile path rendered
 
+/-! ## Fine-grained checkpoints for high-memory certificate files -/
+
+private def refinementMarker : String := "-- Further weighted replay checkpoints."
+
+private structure ReplayWindow where
+  first : Nat
+  stop : Nat
+  entries : String
+  evidence : String
+
+private def ReplayWindow.split (window : ReplayWindow) (cut : Nat) : ReplayWindow × ReplayWindow :=
+  let offset := cut - window.first
+  (⟨window.first, cut, s!"({window.entries}.take {offset})", s!"({window.evidence}.take {offset})"⟩,
+    ⟨cut, window.stop,
+      s!"({window.entries}.drop {offset})", s!"({window.evidence}.drop {offset})"⟩)
+
+private def renderRefinement (tables : Tables) (totals : Array Nat) (name : String)
+    (window : ReplayWindow) (cut : Nat) : String :=
+  let header := s!"    Decidable (P.sumEvE {tables.width} {tables.eliminated} qt ow qmFlat"
+  let lists := s!" {window.entries} {window.evidence}"
+  let statement := if header.length + lists.length ≤ 100 then header ++ lists
+    else header ++ s!"\n      {window.entries}\n      {window.evidence}"
+  s!"{refinementMarker}\n{instanceStart}{name} :\n{statement}\n" ++
+    s!"      {totals[window.first]!} {totals[window.stop]!} = true) :=\n" ++
+    s!"  P.decideSumEvESplit (middle := {totals[cut]!}) {cut - window.first}" ++
+    " (by decide +kernel) (by decide +kernel)"
+
+private def refineWindow (tables : Tables) (totals : Array Nat) (evaluated : List Nat)
+    (limit : Nat) :
+    Nat → ReplayWindow → String → Except String (List String)
+  | 0, _, _ => throw "Checkpoint subdivision ran out of fuel"
+  | fuel + 1, window, name => do
+    let active := evaluated.filter (fun i => window.first ≤ i && i < window.stop)
+    if active.length ≤ limit then return []
+    let cut := active[active.length / 2]!
+    let (left, right) := window.split cut
+    let leftBlocks ← refineWindow tables totals evaluated limit fuel left (name ++ "Left")
+    let rightBlocks ← refineWindow tables totals evaluated limit fuel right (name ++ "Right")
+    return leftBlocks ++ rightBlocks ++ [renderRefinement tables totals name window cut]
+
+private def refineSegment (tables : Tables) (blocks : List String) (limit : Nat)
+    (segment : Segment) (checkedBlock : String) : Replay (List (String × List String)) := do
+  let evaluated := (List.range segment.entries.length).filter
+    (fun i => segment.evidence[i]?.getD 0 == 0)
+  if evaluated.length ≤ limit then return []
+  let totals ← accumulators tables segment
+  unless totals.back? == some segment.expected do
+    throw s!"Computed total disagrees with checkedCount{segment.index}"
+  let name := s!"replayCount{segment.index}"
+  let fuel := segment.entries.length + 1
+  let window : ReplayWindow :=
+    ⟨0, segment.entries.length, s!"seg{segment.index}", s!"ev{segment.index}"⟩
+  let rec visit (depth : Nat) (window : ReplayWindow) (name owner : String) :
+      Except String (List (String × List String)) := do
+    let header := s!"{instanceStart}{name} :"
+    let some block := blocks.find? (startsDefinition · header) |
+      return [(owner, ← refineWindow tables totals evaluated limit fuel window (name ++ "Bounded"))]
+    match depth with
+    | 0 => throw s!"Unexpected existing split depth at {name}"
+    | depth + 1 =>
+      let (offset, subtotal) ← existingCut block
+      let cut := window.first + offset
+      unless window.first < cut && cut < window.stop && totals[cut]! == subtotal do
+        throw s!"Existing split for {name} disagrees with its computed subtotal"
+      let (left, right) := window.split cut
+      let checksLeft ← visit depth left (name ++ "Prefix") block
+      let checksRight ← visit depth right (name ++ "Suffix") block
+      return checksLeft ++ checksRight
+  visit 2 window name checkedBlock
+
+private def regenerateRefinements (tables : Tables) (source : String) (limit : Nat) :
+    Except String String := do
+  let blocks := (source.splitOn "\n\n").filter (! ·.startsWith refinementMarker)
+  let plan : Replay (List (String × List String)) := do
+    let mut insertions := []
+    for block in blocks do
+      if startsDefinition block "private def checkedCount" then
+        let segment ← readSegment tables source block
+        let more ← refineSegment tables blocks limit segment block
+        insertions := insertions ++ more
+    pure insertions
+  let insertions ← plan.run' {}
+  let addedFor (block : String) :=
+    insertions.flatMap fun (owner, added) => if owner == block then added else []
+  let rendered := String.intercalate "\n\n" (blocks.flatMap fun block => addedFor block ++ [block])
+  if insertions.any (fun (_, added) => !added.isEmpty) then addImport rendered else pure rendered
+
+/-- Add or check replay checkpoints that cap the number of evaluated leaves in each reduction. -/
+public def runBounded (limit : Nat) (check : Bool) (entries : List String) : IO Unit := do
+  unless 0 < limit do throw (IO.userError "The evaluated-leaf limit must be positive")
+  unless entries.eraseDups == entries do throw (IO.userError "Duplicate certificate path")
+  let mut pending := []
+  for entry in entries do
+    let path ← orError entry (sourcePath entry)
+    let source ← IO.FS.readFile path
+    let tables ← orError entry (readTables (← IO.FS.readFile (path.parent.getD projectRoot /
+      "Defs.lean")))
+    let rendered ← orError entry (regenerateRefinements tables source limit)
+    if rendered != source then
+      if check then throw (IO.userError s!"{entry}: regenerate its bounded checkpoints")
+      pending := (path, rendered) :: pending
+  for (path, rendered) in pending.reverse do
+    IO.FS.writeFile path rendered
+
 end RACert.CheckpointGeneration

@@ -10,6 +10,7 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -460,6 +461,12 @@ private noncomputable def ev1 : List ℕ :=
   117, 0, 117, 0, 130, 130, 130, 130, 51, 51, 51, 51, 51, 51, 51, 51, 0, 0, 0, 0, 126, 126, 126,
   126, 51, 51, 51, 51, 51, 51, 51, 51]
 
+-- Further weighted replay checkpoints.
+private noncomputable local instance (priority := high) replayCount1Bounded :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg1 ev1
+      0 7735760 = true) :=
+  P.decideSumEvESplit (middle := 2850256) 283 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 total = true } :=
   ⟨7735760, by decide +kernel⟩
@@ -775,6 +782,12 @@ private noncomputable def ev2 : List ℕ :=
   133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133,
   140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140,
   133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133]
+
+-- Further weighted replay checkpoints.
+private noncomputable local instance (priority := high) replayCount2Bounded :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg2 ev2
+      0 27191328 = true) :=
+  P.decideSumEvESplit (middle := 7240896) 153 (by decide +kernel) (by decide +kernel)
 
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 total = true } :=
