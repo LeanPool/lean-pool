@@ -333,42 +333,40 @@ jobs:
     outputs:
       deploy: ${{ steps.check.outputs.deploy }}
     steps:
-    - name: Look for a newer run that has published
+    - name: Compare with the published site
       id: check
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
-        # Runs of this workflow take turns, so a newer run that is waiting,
-        # running or cancelled has published nothing, and a run can succeed
-        # with its deployment skipped or fail after publishing. Only a newer
-        # run whose `Deploy Pages` step succeeded, in any attempt, supersedes
-        # this one: counting a waiting run discarded a finished 25-hour cold
-        # run on December 12, 2026.
-        runs=$(gh api --paginate --method GET \
-          "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=100 \
-          --jq ".workflow_runs[] | select(.run_number >= ${GITHUB_RUN_NUMBER}) | \"\(.run_number) \(.id)\"")
-        if ! grep -q "^${GITHUB_RUN_NUMBER} [0-9][0-9]*\$" <<< "$runs"; then
-          echo "::error::Could not read the Documentation runs on main."
-          exit 1
-        fi
+        # The published site records the commit it was built from. A re-run
+        # of an old run must not replace a site built from a later commit.
+        # Nothing else supersedes this run: a newer run that is waiting, was
+        # cancelled or ended without publishing has left the site as it was,
+        # and counting such a run discarded a finished 25-hour cold run on
+        # December 12, 2026. The CDN may serve the record ten minutes old.
+        site=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .html_url)
+        record=$(mktemp)
+        status=$(curl --silent --show-error --location \
+          --retry 5 --retry-delay 5 --retry-all-errors \
+          --output "$record" --write-out '%{http_code}' "${site%/}/SOURCE_SHA")
+        published=$(tr -d '[:space:]' < "$record")
         deploy=true
-        while read -r number run; do
-          if (( number == GITHUB_RUN_NUMBER )); then
-            continue
-          fi
-          published=$(gh api --paginate --method GET \
-            "repos/${GITHUB_REPOSITORY}/actions/runs/${run}/jobs" \
-            -f filter=all -F per_page=100 \
-            --jq '.jobs[] | select(.name == "Deploy documentation") | .steps[]?
-              | select(.name == "Deploy Pages" and .conclusion == "success") | .name')
-          if [ -n "$published" ]; then
+        if [ "$status" = 404 ]; then
+          echo "::notice::The site records no source commit, so no newer site can be lost."
+        elif [ "$status" != 200 ] || ! [[ "$published" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "::error::Could not read the published commit from ${site%/}/SOURCE_SHA (HTTP $status)."
+          exit 1
+        elif [ "$published" != "$GITHUB_SHA" ]; then
+          relation=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${GITHUB_SHA}...${published}" --jq .status)
+          if [ "$relation" = ahead ]; then
             deploy=false
-            echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; run $number on main has published."
-            break
+            echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; the site was built from the later commit $published."
+          elif [ "$relation" != behind ] && [ "$relation" != diverged ]; then
+            echo "::error::Could not compare the published commit $published with $GITHUB_SHA."
+            exit 1
           fi
-        done <<< "$runs"
+        fi
         echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
   deploy:
     needs:
@@ -423,36 +421,34 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
-        # Runs of this workflow take turns, so a newer run that is waiting,
-        # running or cancelled has published nothing, and a run can succeed
-        # with its deployment skipped or fail after publishing. Only a newer
-        # run whose `Deploy Pages` step succeeded, in any attempt, supersedes
-        # this one: counting a waiting run discarded a finished 25-hour cold
-        # run on December 12, 2026.
-        runs=$(gh api --paginate --method GET \
-          "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=100 \
-          --jq ".workflow_runs[] | select(.run_number >= ${GITHUB_RUN_NUMBER}) | \"\(.run_number) \(.id)\"")
-        if ! grep -q "^${GITHUB_RUN_NUMBER} [0-9][0-9]*\$" <<< "$runs"; then
-          echo "::error::Could not read the Documentation runs on main."
-          exit 1
-        fi
+        # The published site records the commit it was built from. A re-run
+        # of an old run must not replace a site built from a later commit.
+        # Nothing else supersedes this run: a newer run that is waiting, was
+        # cancelled or ended without publishing has left the site as it was,
+        # and counting such a run discarded a finished 25-hour cold run on
+        # December 12, 2026. The CDN may serve the record ten minutes old.
+        site=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .html_url)
+        record=$(mktemp)
+        status=$(curl --silent --show-error --location \
+          --retry 5 --retry-delay 5 --retry-all-errors \
+          --output "$record" --write-out '%{http_code}' "${site%/}/SOURCE_SHA")
+        published=$(tr -d '[:space:]' < "$record")
         deploy=true
-        while read -r number run; do
-          if (( number == GITHUB_RUN_NUMBER )); then
-            continue
-          fi
-          published=$(gh api --paginate --method GET \
-            "repos/${GITHUB_REPOSITORY}/actions/runs/${run}/jobs" \
-            -f filter=all -F per_page=100 \
-            --jq '.jobs[] | select(.name == "Deploy documentation") | .steps[]?
-              | select(.name == "Deploy Pages" and .conclusion == "success") | .name')
-          if [ -n "$published" ]; then
+        if [ "$status" = 404 ]; then
+          echo "::notice::The site records no source commit, so no newer site can be lost."
+        elif [ "$status" != 200 ] || ! [[ "$published" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "::error::Could not read the published commit from ${site%/}/SOURCE_SHA (HTTP $status)."
+          exit 1
+        elif [ "$published" != "$GITHUB_SHA" ]; then
+          relation=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${GITHUB_SHA}...${published}" --jq .status)
+          if [ "$relation" = ahead ]; then
             deploy=false
-            echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; run $number on main has published."
-            break
+            echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; the site was built from the later commit $published."
+          elif [ "$relation" != behind ] && [ "$relation" != diverged ]; then
+            echo "::error::Could not compare the published commit $published with $GITHUB_SHA."
+            exit 1
           fi
-        done <<< "$runs"
+        fi
         echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
     - name: Deploy Pages
       id: deployment
