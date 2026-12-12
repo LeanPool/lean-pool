@@ -1,0 +1,46 @@
+slug: exponential-graph-metric
+title: A metric conjecture of Waldschmidt on the exponential graph
+summary: >-
+  Proves a quantitative lower bound on approximation of the exponential graph
+  by algebraic tuples, using their joint field degree and maximum absolute
+  logarithmic Weil height. For each positive dimension, one constant works
+  almost everywhere over both the reals and the complexes. The proof gives
+  auxiliary polynomial bounds and real and complex sublevel estimates.
+branch: Diophantine approximation
+entry_module: LeanPool.ExponentialGraph
+authors:
+  - Quanyu Tang
+  - Lei Wu
+  - Shenhao Xu
+source:
+  title: A metric conjecture of Waldschmidt on the exponential graph
+  url: https://hexagonmath.org/2612.01274v1
+  github_repo: QuanyuTang-alt/exponential-graph-metric-palomar
+  commit: ebb1bc0636896cd229b29ed05ac3364851c4dd21
+  announcement_url: https://github.com/QuanyuTang-alt/exponential-graph-metric-palomar/commit/58e9df519a1c29ab01ed044440364ecf81af43da
+  announcement_date: '2026-12-11T12:51:56Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The authors supplied the mathematical proof and credit Doubao and Codex
+  with developing and revising the Lean proofs.
+main_declarations:
+  - ExponentialGraph.metric_simultaneous_approximation
+main_results:
+  - declaration: ExponentialGraph.metric_simultaneous_approximation
+    informal: >-
+      For every positive n, a common positive constant works Lebesgue-almost
+      everywhere over both the real and the complex n-dimensional
+      exponential graphs. At each eligible point, the approximation error
+      for an algebraic tuple of joint degree d and maximum absolute
+      logarithmic Weil height h is at least exp(−c d^(1/(2n)) μ) for any
+      real μ above the pointwise threshold, d, and d h.
+    source_ref: Tang, Wu, and Xu, Theorem 1, equation (1).
+tags:
+  - transcendental number theory
+  - Diophantine approximation
+  - Weil height
+msc:
+  - '11J83'
+  - '11J82'
