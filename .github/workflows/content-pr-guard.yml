@@ -32,14 +32,24 @@ jobs:
     runs-on: ubuntu-latest
     name: Content / non-content separation
     steps:
+      - name: Verify the protected merge queue base
+        if: github.event_name == 'merge_group'
+        env:
+          QUEUE_BASE_REF: ${{ github.event.merge_group.base_ref }}
+          QUEUE_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$QUEUE_BASE_REF" != refs/heads/main || ! "$QUEUE_BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Expected a merge queue with a full base commit ID for refs/heads/main.'
+            exit 1
+          fi
+
       - name: Check out protected policy
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           # Keep proposed sources in Git's object store. All policy imports
           # come from main, pinned to the merge queue's protected base.
-          ref: >-
-            ${{ (github.event.merge_group.base_ref == 'refs/heads/main' &&
-              github.event.merge_group.base_sha) || 'refs/heads/main' }}
+          ref: ${{ github.event.merge_group.base_sha || 'refs/heads/main' }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -48,16 +58,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
-          QUEUE_BASE_REF: ${{ github.event.merge_group.base_ref }}
           BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == merge_group && "$QUEUE_BASE_REF" != refs/heads/main ]]; then
-            echo '::error::Expected a merge queue for refs/heads/main.'
-            exit 1
-          fi
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             if [[ ! "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
               echo '::error::Expected a numeric pull request number.'
