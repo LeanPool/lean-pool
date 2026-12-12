@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# Modified by Lean Pool to describe the imported project.
 version: v0.4
 project:
   name: Minimum support of low-degree Boolean functions on Grassmann graphs
@@ -50,7 +51,11 @@ status:
 automation:
   methods:
   - method: agent
-  notes: The author discloses extensive AI assistance in proof search and Lean formalization.
+    models:
+    - Gemini 4 Neon
+    - Claude
+  notes: The upstream author credits Gemini 4 Neon with most proof and Lean formalization work.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.
+acknowledgements: Built on Lean 4 and Mathlib.
