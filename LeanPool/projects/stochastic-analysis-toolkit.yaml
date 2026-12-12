@@ -26,7 +26,7 @@ source:
   github_repo: mycaule/lean-verifications
 license: Apache-2.0
 status: verified
-provenance: mix
+provenance: AI
 main_declarations:
 - MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
 - ProbabilityTheory.DiscreteMalliavin.integration_by_parts
