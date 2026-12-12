@@ -1,18 +1,20 @@
 slug: stochastic-analysis-toolkit
-title: Stochastic analysis toolkit
-summary: General, reusable probability lemmas for Stein's method, discrete Malliavin calculus,
-  Poisson distributions and relative entropy, each stated in Mathlib's language. It
-  bounds the Kolmogorov distance to a law with bounded density by the square root of the
-  1-Wasserstein distance, within a small theory of integral probability metrics; develops the
-  discrete Malliavin calculus of functionals of finitely many independent finite random
-  variables (gradient, divergence and number operator, integration by parts, the Hoeffding
-  chaos decomposition, the spectral decomposition of the number operator, the carré du champ
-  and a covariance representation); proves the L² orthogonality and the Parseval identity for
-  centred products of independent bounded variables; proves the Mecke identity and the change
-  of intensity (one-dimensional Girsanov theorem) for Poisson distributions and their finite
-  products; and gives the equality case of the data processing inequality for almost surely
-  invertible maps, the Gibbs variational principle attained at the tilted measure, and the
-  relative entropy between two Poisson distributions.
+title: Discrete Malliavin–Stein calculus for independent random variables
+summary: Malliavin calculus for functionals of finitely many independent finite random variables
+  and its application to normal approximation by Stein's method, stated in Mathlib's language.
+  The headline is a Malliavin–Stein bound on the 1-Wasserstein distance between a centred
+  functional F and the standard Gaussian, in terms of the gradient D, the pseudo-inverse of the
+  number operator L and resampling differences, with an explicit constant; it rests on a proof
+  that the solution of the Gaussian Stein equation for a K-Lipschitz test function has derivative
+  bounded by (1 + √(2/π))K and 2K-Lipschitz derivative. The underlying calculus is developed in
+  full (gradient, divergence and number operator, integration by parts, the Hoeffding chaos
+  decomposition, the spectral decomposition of the number operator, the carré du champ and a
+  covariance representation), with the L² orthogonality and Parseval identity for centred
+  products of independent variables. Supporting files give integral probability metrics and the
+  bound of the Kolmogorov distance by the square root of the 1-Wasserstein distance, the Mecke
+  identity and change of intensity for Poisson distributions, the equality case of the data
+  processing inequality for almost surely invertible maps, the Gibbs variational principle, and
+  the relative entropy between two Poisson distributions.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -28,6 +30,10 @@ license: Apache-2.0
 status: verified
 provenance: AI
 main_declarations:
+- ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
+- ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
+- ProbabilityTheory.lipschitzWith_deriv_steinSolution
+- ProbabilityTheory.abs_deriv_steinSolution_le
 - MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
 - ProbabilityTheory.DiscreteMalliavin.integration_by_parts
 - ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
@@ -40,6 +46,29 @@ main_declarations:
 - InformationTheory.isGreatest_integral_sub_toReal_klDiv
 - InformationTheory.klDiv_poissonMeasure
 main_results:
+- declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
+  informal: On a finite product of finite probability spaces, for a centred functional F with G =
+    -L⁻¹F, the 1-Wasserstein distance between the law of F and the standard Gaussian is at most
+    (1 + √(2/π)) E|1 - ∑_a D_a F · D_a G| + ∑_a E[|D_a G| · E'_a (F - F^(a))²], where F^(a) is F
+    with the a-th variable replaced by an independent copy and E'_a averages over that copy.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+- declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
+  informal: On a finite product of finite probability spaces, for a centred functional F with G =
+    -L⁻¹F and a differentiable f with |f'| ≤ A and f' B-Lipschitz, |E[f'(F) - F f(F)]| ≤ A E|1 -
+    ∑_a D_a F · D_a G| + (B/2) ∑_a E[|D_a G| · E'_a (F - F^(a))²].
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+- declaration: ProbabilityTheory.lipschitzWith_deriv_steinSolution
+  informal: For a K-Lipschitz function h, the solution f_h of the Gaussian Stein equation f'(w) -
+    w f(w) = h(w) - E h(Z) has a 2K-Lipschitz derivative.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
+    Springer (2011), Lemma 2.4.
+- declaration: ProbabilityTheory.abs_deriv_steinSolution_le
+  informal: For a K-Lipschitz function h, the derivative of the solution f_h of the Gaussian Stein
+    equation is bounded by (1 + √(2/π)) K.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
+    Springer (2011), Lemma 2.4 (with the sharper constant √(2/π)).
 - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
   informal: Let μ be a probability measure on ℝ with a density bounded by C, and ν a
     probability measure with |∫ h dν - ∫ h dμ| ≤ d for every 1-Lipschitz function h. Then
@@ -107,6 +136,7 @@ main_results:
     b) - a + b.
 tags:
 - malliavin-calculus
+- steins-method
 - poisson-distribution
 - kullback-leibler
 - probability-metrics
