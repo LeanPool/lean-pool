@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# Modified by Lean Pool to describe the imported project.
 version: v0.4
 project:
   name: A metric conjecture of Waldschmidt on the exponential graph
@@ -46,3 +47,7 @@ automation:
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.
+acknowledgements: >-
+  Lean and Mathlib contributors; Palomar Registry and its starter repository;
+  LeanAutoformalizationSkills. The upstream authors credit the Pólya
+  formalization as inspiration for their repository layout.

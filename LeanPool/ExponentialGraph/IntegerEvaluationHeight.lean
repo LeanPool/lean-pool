@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Quanyu Tang, Lei Wu, and Shenhao Xu
 -/
 
+/- Modified by Lean Pool for its pinned Lean and Mathlib versions. -/
+
 module
 
 public import LeanPool.ExponentialGraph.EvaluationMinorHeight
