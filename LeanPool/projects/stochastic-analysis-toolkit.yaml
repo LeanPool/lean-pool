@@ -15,6 +15,13 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   a signed Bochner-integral form of the scalar Poisson Mecke identity, Poisson changes of
   intensity, KL invariance under measurable maps with an almost-sure measurable left inverse,
   the Gibbs variational principle, and the relative entropy between two Poisson distributions.
+  Further files extend this beyond finite state spaces. For independent variables with
+  arbitrary measurable state spaces they give the Hoeffding decomposition of bounded
+  functionals, with the gradient and number operator acting diagonally on it and the covariance
+  formula. For Poisson random measures of finite intensity they give the Girsanov density
+  under a change of intensity, mutual absolute continuity, Campbell's formula and the relative
+  entropy KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ, with the tensorisation of relative entropy
+  over finite products.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -46,6 +53,10 @@ main_declarations:
 - InformationTheory.klDiv_map_eq_of_ae_leftInverse
 - InformationTheory.isGreatest_integral_sub_toReal_klDiv
 - InformationTheory.klDiv_poissonMeasure
+- InformationTheory.klDiv_pi
+- MeasureTheory.Measure.poissonLaw_withDensity_eq
+- InformationTheory.klDiv_poissonLaw_withDensity
+- ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -142,6 +153,31 @@ main_results:
   informal: For positive reals a and b, the Kullback–Leibler divergence of the Poisson
     distribution with parameter a from the Poisson distribution with parameter b is a log(a /
     b) - a + b.
+- declaration: InformationTheory.klDiv_pi
+  informal: For finitely many probability measures μ_i and ν_i, the Kullback–Leibler
+    divergence of the product of the μ_i from the product of the ν_i is the sum of the
+    divergences KL(μ_i ‖ ν_i).
+- declaration: MeasureTheory.Measure.poissonLaw_withDensity_eq
+  informal: Let Λ be a finite measure and φ a measurable function with 0 < φ < ∞ and ∫ φ dΛ <
+    ∞. The law of the Poisson random measure with intensity φΛ has density ξ ↦ exp(Λ(X) -
+    (φΛ)(X)) ∏_{x ∈ ξ} φ(x) (product over the atoms of ξ, with multiplicity) with respect to
+    the law of the Poisson random measure with intensity Λ.
+  source_ref: A. F. Karr, Point Processes and Their Statistical Inference, 2nd ed. (1991);
+    R.-D. Reiss, A Course on Point Processes, Springer (1993), doi:10.1007/978-1-4613-9308-5.
+- declaration: InformationTheory.klDiv_poissonLaw_withDensity
+  informal: Under the same hypotheses, and if φ log φ is Λ-integrable, the Kullback–Leibler
+    divergence of the Poisson random measure with intensity φΛ from the one with intensity Λ
+    is ∫ (φ log φ - φ + 1) dΛ.
+  source_ref: L. Leskelä, Information divergences and likelihood ratios of Poisson processes and
+    point patterns, IEEE Trans. Inform. Theory (2024), doi:10.1109/TIT.2024.3472448.
+- declaration: ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
+  informal: For independent variables X_i (i in a finite set) with values in arbitrary
+    measurable spaces and bounded measurable functionals F and G of them, Cov(F, G) is the sum
+    over the nonempty subsets S of E[F_S G_S], where F_S = ∑_{T ⊆ S} (-1)^{|S \ T|} E[F |
+    X_T] is the Hoeffding component of F on S.
+  source_ref: W. Hoeffding, A class of statistics with asymptotically normal distribution, Ann.
+    Math. Statist. 19 (1948), 293–325, doi:10.1214/aoms/1177730196; B. Efron and C. Stein, The
+    jackknife estimate of variance, Ann. Statist. 9 (1981), 586–596, doi:10.1214/aos/1176345462.
 tags:
 - malliavin-calculus
 - steins-method

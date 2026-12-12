@@ -7,9 +7,12 @@ module
 
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
+public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 meta import LeanPoolLinters.Challenge
 
@@ -127,4 +130,38 @@ public theorem problem_klDiv_poissonMeasure :
       InformationTheory.klDiv (ProbabilityTheory.poissonMeasure a)
         (ProbabilityTheory.poissonMeasure b) =
           ENNReal.ofReal (a * Real.log ((a : ℝ) / b) - a + b) :=
+  sorry
+
+public theorem problem_klDiv_pi :
+    ∀ {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
+      (μ ν : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (μ i)]
+      [∀ i, IsProbabilityMeasure (ν i)],
+      InformationTheory.klDiv (Measure.pi μ) (Measure.pi ν) =
+        ∑ i, InformationTheory.klDiv (μ i) (ν i) :=
+  sorry
+
+public theorem problem_poissonLaw_withDensity_eq :
+    ∀ {X : Type*} [MeasurableSpace X] (Λ : Measure X) [IsFiniteMeasure Λ]
+      {φ : X → ℝ≥0∞} (_hφ : Measurable φ) [IsFiniteMeasure (Λ.withDensity φ)]
+      (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞),
+      (Λ.withDensity φ).poissonLaw = Λ.poissonLaw.withDensity (Measure.poissonLawDensity Λ φ) :=
+  sorry
+
+public theorem problem_klDiv_poissonLaw_withDensity :
+    ∀ {X : Type*} [MeasurableSpace X] (Λ : Measure X) [IsFiniteMeasure Λ]
+      {φ : X → ℝ≥0∞} (_hφ : Measurable φ) [IsFiniteMeasure (Λ.withDensity φ)]
+      (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞)
+      (_hlog : Integrable (fun x ↦ (φ x).toReal * Real.log (φ x).toReal) Λ),
+      InformationTheory.klDiv (Λ.withDensity φ).poissonLaw Λ.poissonLaw =
+        ENNReal.ofReal
+          (∫ x, ((φ x).toReal * Real.log (φ x).toReal - (φ x).toReal + 1) ∂Λ) :=
+  sorry
+
+public theorem problem_covariance_eq_sum_hoeffding :
+    ∀ {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)] [Fintype ι] [DecidableEq ι]
+      {μ : ∀ i, Measure (Ω i)} [∀ i, IsProbabilityMeasure (μ i)] {F G : (∀ i, Ω i) → ℝ}
+      (_hF : ProductMalliavin.BddMeasurable F) (_hG : ProductMalliavin.BddMeasurable G),
+      ∫ x, F x * G x ∂Measure.pi μ - (∫ x, F x ∂Measure.pi μ) * ∫ x, G x ∂Measure.pi μ =
+        ∑ S ∈ univ.erase ∅, ∫ x, ProductMalliavin.hoeffding μ S F x *
+          ProductMalliavin.hoeffding μ S G x ∂Measure.pi μ :=
   sorry

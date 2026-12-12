@@ -19,6 +19,13 @@ project:
     of the scalar Poisson Mecke identity, Poisson changes of intensity, KL invariance
     under measurable maps with an almost-sure measurable left inverse, the Gibbs
     variational principle, and the relative entropy between two Poisson distributions.
+    Further files extend this beyond finite state spaces. For independent variables with
+    arbitrary measurable state spaces they give the Hoeffding decomposition of bounded
+    functionals, with the gradient and number operator acting diagonally on it and the
+    covariance formula. For Poisson random measures of finite intensity they give the Girsanov
+    density under a change of intensity, mutual absolute continuity, Campbell's formula and
+    the relative entropy KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ, with the tensorisation of
+    relative entropy over finite products.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -62,6 +69,32 @@ sources:
   - Larry Goldstein
   - Qi-Man Shao
   note: The bounds on the Gaussian Stein solution use Lemma 2.4.
+- title: Information Divergences and Likelihood Ratios of Poisson Processes and Point Patterns
+  id: https://doi.org/10.1109/TIT.2024.3472448
+  relationship: formalizes
+  authors:
+  - Lasse Leskelä
+  note: The relative entropy of Poisson random measures of finite intensity.
+- title: A Course on Point Processes
+  id: https://doi.org/10.1007/978-1-4613-9308-5
+  relationship: formalizes
+  authors:
+  - Rolf-Dieter Reiss
+  note: The density of a Poisson random measure under a change of finite intensity.
+- title: A class of statistics with asymptotically normal distribution
+  id: https://doi.org/10.1214/aoms/1177730196
+  relationship: formalizes
+  authors:
+  - Wassily Hoeffding
+  note: The decomposition, proved for bounded functionals of finitely many independent
+    variables with arbitrary state spaces.
+- title: The Jackknife Estimate of Variance
+  id: https://doi.org/10.1214/aos/1176345462
+  relationship: formalizes
+  authors:
+  - Bradley Efron
+  - Charles Stein
+  note: The decomposition for general independent variables.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -86,6 +119,10 @@ status:
   - declaration: InformationTheory.klDiv_map_eq_of_ae_leftInverse
   - declaration: InformationTheory.isGreatest_integral_sub_toReal_klDiv
   - declaration: InformationTheory.klDiv_poissonMeasure
+  - declaration: InformationTheory.klDiv_pi
+  - declaration: MeasureTheory.Measure.poissonLaw_withDensity_eq
+  - declaration: InformationTheory.klDiv_poissonLaw_withDensity
+  - declaration: ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
 automation:
   methods:
   - method: other

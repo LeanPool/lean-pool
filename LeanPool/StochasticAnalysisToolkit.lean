@@ -10,11 +10,15 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
+public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 
 /-!
@@ -35,7 +39,11 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.integral_mul_poissonMeasure`,
   `ProbabilityTheory.pi_poissonMeasure_eq_withDensity`,
   `InformationTheory.klDiv_map_eq_of_ae_leftInverse`,
-  `InformationTheory.isGreatest_integral_sub_toReal_klDiv`, `InformationTheory.klDiv_poissonMeasure`
+  `InformationTheory.isGreatest_integral_sub_toReal_klDiv`,
+  `InformationTheory.klDiv_poissonMeasure`, `InformationTheory.klDiv_pi`,
+  `MeasureTheory.Measure.poissonLaw_withDensity_eq`,
+  `InformationTheory.klDiv_poissonLaw_withDensity`,
+  `ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05
 -/
