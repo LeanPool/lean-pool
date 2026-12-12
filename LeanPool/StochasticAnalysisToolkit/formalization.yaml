@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Discrete Malliavin–Stein calculus for independent random variables
+  description: Malliavin calculus for functionals of finitely many independent finite
+    random variables and its application to normal approximation by Stein's method,
+    stated in Mathlib's language. The headline bounds the dual 1-Wasserstein distance
+    between the law of a centred functional F and the standard Gaussian, in terms
+    of the gradient D, the pseudo-inverse of the number operator L and resampling
+    differences, with an explicit constant; it rests on a proof that the solution
+    of the Gaussian Stein equation for a K-Lipschitz test function has derivative
+    bounded by (1 + √(2/π))K and 2K-Lipschitz derivative. The underlying calculus
+    is developed in full (gradient, divergence and number operator, integration by
+    parts, the Hoeffding chaos decomposition, the spectral decomposition of the number
+    operator, the carré du champ and a covariance representation), with the L² orthogonality
+    and Parseval identity for centred products of independent variables. Supporting
+    files bound Kolmogorov distance to a law of bounded density in terms of uniform
+    control of 1-Lipschitz expectations. They also give a signed Bochner-integral form
+    of the scalar Poisson Mecke identity, Poisson changes of intensity, KL invariance
+    under measurable maps with an almost-sure measurable left inverse, the Gibbs
+    variational principle, and the relative entropy between two Poisson distributions.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60E05
+  - 60H07
+  - 60G55
+  - 94A17
+  - 60F05
+sources:
+- title: Malliavin and Dirichlet structures for independent random variables
+  relationship: formalizes
+  id: https://doi.org/10.1016/j.spa.2018.07.019
+  authors:
+  - Laurent Decreusefond
+  - Hélène Halconruy
+  note: The finite-product form of Theorem 5.9 uses all 1-Lipschitz tests and its
+    Gaussian Stein coefficient on the gradient discrepancy.
+- title: New bounds for normal approximation on product spaces with applications
+    to monochromatic edges, random sums and an infinite de Jong CLT
+  id: https://arxiv.org/abs/2403.14334
+  relationship: formalizes
+  authors:
+  - Christian Döbler
+  note: Equations (10)–(11) and Propositions 2.9 and 2.13 give the decomposition,
+    eigenspace characterization, and covariance formula specialized here.
+- title: Lectures on the Poisson Process
+  id: https://doi.org/10.1017/9781316104477
+  relationship: formalizes
+  authors:
+  - Günter Last
+  - Mathew Penrose
+  note: Proposition 1.1 gives the scalar identity for nonnegative tests. The Lean
+    statement uses Bochner integrals of signed tests.
+- title: Normal Approximation by Stein’s Method
+  id: https://doi.org/10.1007/978-3-642-15007-4
+  relationship: formalizes
+  authors:
+  - Louis H. Y. Chen
+  - Larry Goldstein
+  - Qi-Man Shao
+  note: The bounds on the Gaussian Stein solution use Lemma 2.4.
+related_formalizations:
+- name: Contributed Lean sources
+  id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
+  relationship: other
+  note: Pinned pull-request revision.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
+  - declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
+  - declaration: ProbabilityTheory.lipschitzWith_deriv_steinSolution
+  - declaration: ProbabilityTheory.abs_deriv_steinSolution_le
+  - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
+  - declaration: ProbabilityTheory.DiscreteMalliavin.integration_by_parts
+  - declaration: ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
+  - declaration: ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
+  - declaration: ProbabilityTheory.DiscreteMalliavin.covariance_eq
+  - declaration: ProbabilityTheory.integral_sq_sum_coeff_prod_centered
+  - declaration: ProbabilityTheory.integral_mul_poissonMeasure
+  - declaration: ProbabilityTheory.pi_poissonMeasure_eq_withDensity
+  - declaration: InformationTheory.klDiv_map_eq_of_ae_leftInverse
+  - declaration: InformationTheory.isGreatest_integral_sub_toReal_klDiv
+  - declaration: InformationTheory.klDiv_poissonMeasure
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,156 @@
+slug: stochastic-analysis-toolkit
+title: Discrete Malliavin–Stein calculus for independent random variables
+summary: Malliavin calculus for functionals of finitely many independent finite random variables
+  and its application to normal approximation by Stein's method, stated in Mathlib's language.
+  The headline bounds the dual 1-Wasserstein distance between the law of a centred
+  functional F and the standard Gaussian, in terms of the gradient D, the pseudo-inverse of the
+  number operator L and resampling differences, with an explicit constant; it rests on a proof
+  that the solution of the Gaussian Stein equation for a K-Lipschitz test function has derivative
+  bounded by (1 + √(2/π))K and 2K-Lipschitz derivative. The underlying calculus is developed in
+  full (gradient, divergence and number operator, integration by parts, the Hoeffding chaos
+  decomposition, the spectral decomposition of the number operator, the carré du champ and a
+  covariance representation), with the L² orthogonality and Parseval identity for centred
+  products of independent variables. Supporting files bound Kolmogorov distance to a law
+  of bounded density in terms of uniform control of 1-Lipschitz expectations. They also give
+  a signed Bochner-integral form of the scalar Poisson Mecke identity, Poisson changes of
+  intensity, KL invariance under measurable maps with an almost-sure measurable left inverse,
+  the Gibbs variational principle, and the relative entropy between two Poisson distributions.
+branch: probability theory
+entry_module: LeanPool.StochasticAnalysisToolkit
+authors:
+- Michel Hua
+source:
+  doi: 10.1016/j.spa.2018.07.019
+  title: Malliavin and Dirichlet structures for independent random variables
+  authors:
+  - Laurent Decreusefond
+  - Hélène Halconruy
+  github_repo: mycaule/lean-pool
+  commit: 219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
+- ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
+- ProbabilityTheory.lipschitzWith_deriv_steinSolution
+- ProbabilityTheory.abs_deriv_steinSolution_le
+- MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
+- ProbabilityTheory.DiscreteMalliavin.integration_by_parts
+- ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
+- ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
+- ProbabilityTheory.DiscreteMalliavin.covariance_eq
+- ProbabilityTheory.integral_sq_sum_coeff_prod_centered
+- ProbabilityTheory.integral_mul_poissonMeasure
+- ProbabilityTheory.pi_poissonMeasure_eq_withDensity
+- InformationTheory.klDiv_map_eq_of_ae_leftInverse
+- InformationTheory.isGreatest_integral_sub_toReal_klDiv
+- InformationTheory.klDiv_poissonMeasure
+main_results:
+- declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
+  informal: On a finite product of finite probability spaces, for a centred functional F with G =
+    -L⁻¹F, the 1-Wasserstein distance between the law of F and the standard Gaussian is at most
+    (1 + √(2/π)) E|1 - ∑_a D_a F · D_a G| + ∑_a E[|D_a G| · E'_a (F - F^(a))²], where F^(a) is F
+    with the a-th variable replaced by an independent copy and E'_a averages over that copy.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653, Theorem 5.9.
+    This finite-product variant uses all 1-Lipschitz tests and the Gaussian Stein coefficient
+    1 + √(2/π) on the gradient discrepancy.
+- declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
+  informal: On a finite product of finite probability spaces, for a centred functional F with G =
+    -L⁻¹F and a differentiable f with |f'| ≤ A and f' B-Lipschitz, |E[f'(F) - F f(F)]| ≤ A E|1 -
+    ∑_a D_a F · D_a G| + (B/2) ∑_a E[|D_a G| · E'_a (F - F^(a))²].
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653, §5.2.
+    This auxiliary inequality extracts their coordinate resampling and Taylor argument with
+    abstract bounds on the derivative and its Lipschitz constant.
+- declaration: ProbabilityTheory.lipschitzWith_deriv_steinSolution
+  informal: For a K-Lipschitz function h, the solution f_h of the Gaussian Stein equation f'(w) -
+    w f(w) = h(w) - E h(Z) has a 2K-Lipschitz derivative.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
+    Springer (2011), Lemma 2.4.
+- declaration: ProbabilityTheory.abs_deriv_steinSolution_le
+  informal: For a K-Lipschitz function h, the derivative of the solution f_h of the Gaussian Stein
+    equation is bounded by (1 + √(2/π)) K.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
+    Springer (2011), Lemma 2.4 (with the sharper constant √(2/π)).
+- declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
+  informal: Let μ be a probability measure on ℝ with a density bounded by C, and ν a
+    probability measure with |∫ h dν - ∫ h dμ| ≤ d for every 1-Lipschitz function h. Then
+    |ν(-∞, x) - μ(-∞, x)| ≤ √(2 C d) for every real x; that is, the Kolmogorov distance is at
+    most the square root of 2 C times the 1-Wasserstein distance
+    when both measures have finite first moments.
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    Proposition 1.2.
+- declaration: ProbabilityTheory.DiscreteMalliavin.integration_by_parts
+  informal: On a finite product of finite probability spaces, with D_a F = F - E[F | X_b, b ≠
+    a] and δ U = ∑_a D_a U_a, one has ∑_a E[D_a F · U_a] = E[F · δ U] for every functional F
+    and every family U.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+- declaration: ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
+  informal: On a finite product of finite probability spaces, every functional F is the sum,
+    over the subsets S of the index set, of its Hoeffding components π_S F = ∑_{T ⊆ S}
+    (-1)^{|S \ T|} E[F | X_T].
+  source_ref: C. Döbler, New bounds for normal approximation on product spaces with applications
+    to monochromatic edges, random sums and an infinite de Jong CLT, arXiv:2403.14334,
+    equations (10)–(11). Hoeffding's 1948 decomposition of U-statistics is background.
+- declaration: ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
+  informal: For the number operator L = -∑_a D_a on a finite product of finite probability
+    spaces and every natural number k, a functional F satisfies L F = -k F if and only if F
+    equals its projection on the k-th chaos.
+  source_ref: C. Döbler, New bounds for normal approximation on product spaces,
+    arXiv:2403.14334, Proposition 2.9, specialized to finite products.
+- declaration: ProbabilityTheory.DiscreteMalliavin.covariance_eq
+  informal: On a finite product of finite probability spaces, Cov(F, G) = ∑_a E[D_a F · D_a
+    (-L⁻¹ G)], where L⁻¹ is the pseudo-inverse of the number operator.
+  source_ref: C. Döbler, New bounds for normal approximation on product spaces,
+    arXiv:2403.14334, Proposition 2.13, with the arguments interchanged by covariance symmetry.
+- declaration: ProbabilityTheory.integral_sq_sum_coeff_prod_centered
+  informal: For an independent family of uniformly bounded real random variables X_i with means
+    m_i, a finite family T of finite index sets and real coefficients a_J, E[(∑_{J ∈ T} a_J ∏_{i ∈ J} (X_i
+    - m_i))²] = ∑_{J ∈ T} a_J² ∏_{i ∈ J} Var(X_i).
+  source_ref: A finite-product consequence of independence and orthogonality of the centered
+    products. Hoeffding's 1948 decomposition of U-statistics is background.
+- declaration: ProbabilityTheory.integral_mul_poissonMeasure
+  informal: For the Poisson law Po(r) and any real function f on the natural numbers,
+    the Bochner integrals satisfy ∫ n f(n) dPo(r) = r ∫ f(n + 1) dPo(r).
+    Mathlib assigns zero to a Bochner integral whose integrand is nonintegrable.
+  source_ref: J. Mecke, Stationäre zufällige Maße auf lokalkompakten Abelschen Gruppen, Z.
+    Wahrscheinlichkeitstheorie verw. Geb. 9 (1967), 36–58, equation (3.1); G. Last and M. Penrose,
+    Lectures on the Poisson Process (2017), Proposition 1.1. The formal result is the signed
+    Bochner-integral form of the scalar identity.
+- declaration: ProbabilityTheory.pi_poissonMeasure_eq_withDensity
+  informal: For finitely many positive intensities l_i and nonnegative intensities m_i, the
+    product of the Poisson distributions with parameters m_i has density ∏_i exp(l_i - m_i)
+    (m_i / l_i)^{n_i} with respect to the product of the Poisson distributions with
+    parameters l_i.
+  source_ref: G. Last and M. Penrose, Lectures on the Poisson Process, Cambridge University Press
+    (2017).
+- declaration: InformationTheory.klDiv_map_eq_of_ae_leftInverse
+  informal: Let Y map between measurable spaces and let μ and ν be finite measures on its
+    domain. If Y and a left inverse Z are measurable and Z ∘ Y equals the identity almost
+    everywhere under each of μ and ν, then KL(Y_*μ ‖ Y_*ν) = KL(μ ‖ ν).
+- declaration: InformationTheory.isGreatest_integral_sub_toReal_klDiv
+  informal: For a probability measure ρ and a function f such that exp f and f exp f are
+    ρ-integrable, log ∫ exp f dρ is the greatest value of ∫ f dμ - KL(μ ‖ ρ) over the
+    probability measures μ ≪ ρ for which f and the log-likelihood ratio are μ-integrable,
+    attained at the tilted measure of density exp f / ∫ exp f dρ.
+  source_ref: M. D. Donsker and S. R. S. Varadhan, Asymptotic evaluation of certain Markov
+    process expectations for large time. I, Comm. Pure Appl. Math. 28 (1975), 1–47.
+- declaration: InformationTheory.klDiv_poissonMeasure
+  informal: For positive reals a and b, the Kullback–Leibler divergence of the Poisson
+    distribution with parameter a from the Poisson distribution with parameter b is a log(a /
+    b) - a + b.
+tags:
+- malliavin-calculus
+- steins-method
+- poisson-distribution
+- kullback-leibler
+- probability-metrics
+msc:
+- 60E05
+- 60H07
+- 60G55
+- 94A17
+- 60F05
