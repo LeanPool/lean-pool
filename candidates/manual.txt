@@ -802,6 +802,7 @@ https://github.com/Seasawher/Semver.lean
 https://github.com/seb488/LeanComplexAnalysis
 https://github.com/seewoo5/lean-poly-abc
 https://github.com/semorrison/lean-matroids4
+https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26
 https://github.com/semorrison/lean-monadic-list
 https://github.com/semorrison/lean-training-data
 https://github.com/septract/claudes-cycles-lean
