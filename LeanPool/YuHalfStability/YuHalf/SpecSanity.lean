@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Spec
@@ -11,12 +14,10 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 /-!
 # `YuHalf.SpecSanity`: Non-Vacuity, Normalization Equivalence, and Boundary Sanity Checks
 
-Standalone verification (importing only `YuHalf.Spec` and `Finset` ring lemmas) confirming that
-every
-definition and headline in `YuHalf/Spec.lean` is non-vacuous, matches Javanmard–Mirrokni's `{0, 1}`
-formulation identically, and handles every boundary and degenerate regime (`N = 0`, `ρ = 0`, `|ρ| =
-1`,
-`ρ < 0`, unbalanced/unbounded counterexamples) as intended.
+This file proves equivalence with the `{0, 1}` formulation of Javanmard, Mirrokni and Woodruff
+(Section 4.1 and Appendix B of [arXiv:2612.11578v1](https://arxiv.org/abs/2612.11578v1)). It treats
+`N = 0`, `ρ = 0`, `|ρ| = 1`, and reflection to `ρ < 0`. It also gives counterexamples showing the
+roles of balance and boundedness.
 -/
 
 @[expose] public section
@@ -147,7 +148,7 @@ theorem abs_noiseOp_le_one {N : ℕ} {ρ : ℝ} (hρ : |ρ| ≤ 1) {f : (Fin N �
         exact mul_le_mul_of_nonneg_left (hf y) (hk_nn y)
     _ = 1 := by simp [sum_noiseKernel]
 
-/-! ## Exact Equivalence with Javanmard–Mirrokni's `{0, 1}` Formulation -/
+/-! ## Exact equivalence with the paper’s `{0, 1}` formulation -/
 
 /-- Affine bijection `g = (1 + f)/2`: exact equivalence of `IsBalanced`, `IsBoolean`, `IsBounded`,
 and `E[D(T_ρ f)] = E[√(T_ρ g) + √(1 - T_ρ g)]`. -/

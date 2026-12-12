@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check4Eval
@@ -33,12 +36,13 @@ namespace YuHalf.Cert
 open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check4Eval
 
+/-- The nineteen ordered correlation bands certified by Check 4. -/
 def allC4Bands : List BandSpec :=
-  [Data.bandC4_B0a, Data.bandC4_B0b, Data.bandC4_B0c, Data.bandC4_B0d,
-   Data.bandC4_B1a, Data.bandC4_B1b, Data.bandC4_B2a, Data.bandC4_B2b,
-   Data.bandC4_B3, Data.bandC4_B4, Data.bandC4_B5, Data.bandC4_B6,
-   Data.bandC4_B7, Data.bandC4_B8, Data.bandC4_B9, Data.bandC4_B10,
-   Data.bandC4_B11, Data.bandC4_B12, Data.bandC4_B13]
+  [Data.bandC4B0a, Data.bandC4B0b, Data.bandC4B0c, Data.bandC4B0d,
+   Data.bandC4B1a, Data.bandC4B1b, Data.bandC4B2a, Data.bandC4B2b,
+   Data.bandC4B3, Data.bandC4B4, Data.bandC4B5, Data.bandC4B6,
+   Data.bandC4B7, Data.bandC4B8, Data.bandC4B9, Data.bandC4B10,
+   Data.bandC4B11, Data.bandC4B12, Data.bandC4B13]
 
 theorem allC4Bands_eq : allC4Bands = allBands := rfl
 

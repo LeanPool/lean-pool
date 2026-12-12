@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Ball96
@@ -247,15 +250,23 @@ def YValLeft (c : B) : B :=
 
 /-! ## Closed-Form Concave Symmetric Profile `S_iso` (`[0, 1] → [0, 1]`) -/
 
+/-- Profile value and derivative at the first collar join. -/
 def y1Pair : B × B := YValDerivLeft cA1
+/-- Profile value and derivative at the second collar join. -/
 def y2Pair : B × B := YValDerivLeft cA2
 
+/-- Profile value at the first collar join. -/
 def cY1 : B := y1Pair.1
+/-- Profile derivative at the first collar join. -/
 def cY1p : B := y1Pair.2
+/-- Profile value at the second collar join. -/
 def cY2 : B := y2Pair.1
+/-- Profile derivative at the second collar join. -/
 def cY2p : B := y2Pair.2
 
+/-- Intercept of the tangent at the first collar join. -/
 def wY1 : B := B.sub cY1 (B.mul cA1 cY1p)
+/-- Intercept of the tangent at the second collar join. -/
 def wY2 : B := B.sub cY2 (B.mul cA2 cY2p)
 
 /-- `ρ_iso = (Y(a₂) - a₂ Y'(a₂)) / ((Y(a₂) - a₂ Y'(a₂)) - (Y(a₁) - a₁ Y'(a₁)))`. -/
@@ -266,8 +277,11 @@ def kap0Iso : B := B.add cY2p (B.mul rhoIso (B.sub cY1p cY2p))
 
 /-- Pre-evaluated `B` literals equal to `(cY1, cY1p, rhoIso, kap0Iso)` (verified by `decide +kernel` below). -/
 def fastCY1 : B := ⟨6277101735386680763835789423209969737930580404449304037901, 329224915923922973, true⟩
+/-- Precomputed dyadic enclosure of the derivative at the first collar join. -/
 def fastCY1p : B := ⟨6277101735386680763835789423735943984201840835686832699982, 63859380440145810, true⟩
+/-- Precomputed dyadic enclosure of the isoperimetric profile scale. -/
 def fastRhoIso : B := ⟨6277101735386680763835789423287541036302375724045104879676, 1076369110199685333, true⟩
+/-- Precomputed dyadic enclosure of the central profile parameter. -/
 def fastKap0Iso : B := ⟨6277101735386680763835789423739161472143824930763788875278, 5549822604476489967, true⟩
 
 theorem fastCY1_eq : fastCY1 = cY1 := by decide +kernel

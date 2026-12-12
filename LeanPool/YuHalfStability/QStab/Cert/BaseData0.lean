@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Cert.BaseIv
@@ -25,17 +28,17 @@ namespace QStab.Sec9.CB3
 def coef0 : List Int := [264670981, 228606882, -5719068, 89920525, 1152315223, -812498686, -3429772965, 4540961293, 4303981751, -6904162262, -1667199233, 3615317480]
 
 /-- Cell 0, representative 0, `r ∈ [11139/10⁴, 11270/10⁴]` (17 pieces). -/
-def bp0_0_0 : List Nat :=
+def basisProduct0Mask0Piece0 : List Nat :=
   [20547828223705069545, 20562931495415419240, 20578034767125768935, 20593138038836118630,
   20608241310546468326, 20623344582256818021, 20638447853967167717, 20653551125677517412,
   20668654397387867108, 20683757669098216803, 20698860940808566499, 20713964212518916194,
   20729067484229265890, 20744170755939615585, 20759274027649965281, 20774377299360314976,
   20781928935215489824, 20789480571070664672]
 
-theorem chk0_0_0 : chkCell coef0 0 11139 11270 bp0_0_0 = true := by decide +kernel
+theorem chk0_0_0 : chkCell coef0 0 11139 11270 basisProduct0Mask0Piece0 = true := by decide +kernel
 
 /-- Cell 0, representative 1, `r ∈ [11139/10⁴, 11231/10⁴]` (54 pieces). -/
-def bp0_1_0 : List Nat :=
+def basisProduct0Mask1Piece0 : List Nat :=
   [20547828223705069545, 20553131662626261041, 20558435101547452537, 20563738540468644033,
   20569041979389835529, 20574345418311027025, 20579648857232218521, 20584952296153410017,
   20590255735074601513, 20595559173995793009, 20600862612916984505, 20606166051838176001,
@@ -51,10 +54,10 @@ def bp0_1_0 : List Nat :=
   20704279671880218679, 20706931391340814427, 20709583110801410175, 20712234830262005923,
   20714886549722601671, 20716212409452899545, 20717538269183197420]
 
-theorem chk0_1_0 : chkCell coef0 1 11139 11231 bp0_1_0 = true := by decide +kernel
+theorem chk0_1_0 : chkCell coef0 1 11139 11231 basisProduct0Mask1Piece0 = true := by decide +kernel
 
 /-- Cell 0, representative 1, `r ∈ [11231/10⁴, 11265/10⁴]` (52 pieces). -/
-def bp0_1_1 : List Nat :=
+def basisProduct0Mask1Piece1 : List Nat :=
   [20717538269183197419, 20719498235741029058, 20721458202298860698, 20723418168856692338,
   20725378135414523978, 20727338101972355618, 20729298068530187258, 20731258035088018898,
   20733218001645850538, 20735177968203682177, 20737137934761513817, 20739097901319345457,
@@ -70,48 +73,48 @@ def bp0_1_1 : List Nat :=
   20777317249197062436, 20778297232475978256, 20779277215754894076, 20779767207394351986,
   20780257199033809896]
 
-theorem chk0_1_1 : chkCell coef0 1 11231 11265 bp0_1_1 = true := by decide +kernel
+theorem chk0_1_1 : chkCell coef0 1 11231 11265 basisProduct0Mask1Piece1 = true := by decide +kernel
 
 /-- Cell 0, representative 1, `r ∈ [11265/10⁴, 11270/10⁴]` (16 pieces). -/
-def bp0_1_2 : List Nat :=
+def basisProduct0Mask1Piece2 : List Nat :=
   [20780257199033809895, 20780833659786113318, 20781410120538416742, 20781986581290720165,
   20782563042043023589, 20783139502795327012, 20783715963547630436, 20784292424299933859,
   20784868885052237283, 20785445345804540706, 20786021806556844130, 20786598267309147553,
   20787174728061450977, 20787751188813754400, 20788327649566057824, 20788904110318361248,
   20789480571070664672]
 
-theorem chk0_1_2 : chkCell coef0 1 11265 11270 bp0_1_2 = true := by decide +kernel
+theorem chk0_1_2 : chkCell coef0 1 11265 11270 basisProduct0Mask1Piece2 = true := by decide +kernel
 
 /-- Cell 0, representative 2, `r ∈ [11139/10⁴, 11270/10⁴]` (4 pieces). -/
-def bp0_2_0 : List Nat :=
+def basisProduct0Mask2Piece0 : List Nat :=
   [20547828223705069545, 20608241310546468326, 20668654397387867108, 20729067484229265890,
   20789480571070664672]
 
-theorem chk0_2_0 : chkCell coef0 2 11139 11270 bp0_2_0 = true := by decide +kernel
+theorem chk0_2_0 : chkCell coef0 2 11139 11270 basisProduct0Mask2Piece0 = true := by decide +kernel
 
 /-- Cell 0, representative 3, `r ∈ [11139/10⁴, 11270/10⁴]` (1 pieces). -/
-def bp0_3_0 : List Nat :=
+def basisProduct0Mask3Piece0 : List Nat :=
   [20547828223705069545, 20789480571070664672]
 
-theorem chk0_3_0 : chkCell coef0 3 11139 11270 bp0_3_0 = true := by decide +kernel
+theorem chk0_3_0 : chkCell coef0 3 11139 11270 basisProduct0Mask3Piece0 = true := by decide +kernel
 
 /-- Cell 0, representative 4, `r ∈ [11139/10⁴, 11270/10⁴]` (1 pieces). -/
-def bp0_4_0 : List Nat :=
+def basisProduct0Mask4Piece0 : List Nat :=
   [20547828223705069545, 20789480571070664672]
 
-theorem chk0_4_0 : chkCell coef0 4 11139 11270 bp0_4_0 = true := by decide +kernel
+theorem chk0_4_0 : chkCell coef0 4 11139 11270 basisProduct0Mask4Piece0 = true := by decide +kernel
 
 /-- Cell 0, representative 5, `r ∈ [11139/10⁴, 11270/10⁴]` (2 pieces). -/
-def bp0_5_0 : List Nat :=
+def basisProduct0Mask5Piece0 : List Nat :=
   [20547828223705069545, 20668654397387867108, 20789480571070664672]
 
-theorem chk0_5_0 : chkCell coef0 5 11139 11270 bp0_5_0 = true := by decide +kernel
+theorem chk0_5_0 : chkCell coef0 5 11139 11270 basisProduct0Mask5Piece0 = true := by decide +kernel
 
 /-- Cell 0, representative 6, `r ∈ [11139/10⁴, 11270/10⁴]` (4 pieces). -/
-def bp0_6_0 : List Nat :=
+def basisProduct0Mask6Piece0 : List Nat :=
   [20547828223705069545, 20608241310546468326, 20668654397387867108, 20729067484229265890,
   20789480571070664672]
 
-theorem chk0_6_0 : chkCell coef0 6 11139 11270 bp0_6_0 = true := by decide +kernel
+theorem chk0_6_0 : chkCell coef0 6 11139 11270 basisProduct0Mask6Piece0 = true := by decide +kernel
 
 end QStab.Sec9.CB3

@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Fourier.Basic
@@ -284,25 +287,25 @@ noncomputable def XiMinus1 (ρ x : ℝ) : ℝ := (k0 : ℝ) * Theta1 x - R1 ρ x
 noncomputable def XiPlus1 (ρ x : ℝ) : ℝ := (k0 : ℝ) * Theta1 x + R1 ρ x
 
 /-- Partial `ρ`-derivative `∂_ρ Γ = -p_*' Θ` (`(C)` l. 537; `continuation.py` l. 179). -/
-noncomputable def dGamma_rho (ρ y : ℝ) : ℝ := -dpstar ρ * Theta ρ y
+noncomputable def dGammaRho (ρ y : ℝ) : ℝ := -dpstar ρ * Theta ρ y
 
 /-- Partial `ρ`-derivative `∂_ρ l_M = p_*' Θ` (`(C)` l. 538; `continuation.py` l. 181). -/
-noncomputable def dlM_rho (ρ y : ℝ) : ℝ := dpstar ρ * Theta ρ y
+noncomputable def dlMRho (ρ y : ℝ) : ℝ := dpstar ρ * Theta ρ y
 
 /-- Partial `ρ`-derivative `∂_ρ Q_w = 2 w R α' x + λ' (D(x) - D(ρ)) + 2 C_0 Θ M'`
 (`(C)` l. 541–542; `continuation.py` l. 183–185). -/
-noncomputable def dQw_rho (w ρ x : ℝ) : ℝ :=
+noncomputable def dQwRho (w ρ x : ℝ) : ℝ :=
   2 * w * R ρ x * dalpha ρ * x + dlam ρ * (Spec.D x - Spec.D ρ) + 2 * (C0 : ℝ) * Theta ρ x * dM ρ
 
 /-- Partial `ρ`-derivative `∂_ρ (P_0 - Φ(M)/π_0)` (`continuation.py` l. 187–188). -/
-noncomputable def dP_rho (ρ x : ℝ) : ℝ :=
+noncomputable def dPRho (ρ x : ℝ) : ℝ :=
   2 * R ρ x * dalpha ρ * x + dlam ρ * (Spec.D x - Spec.D ρ) - dPhiM ρ / (pi0 : ℝ)
 
 /-- Partial `ρ`-derivative `∂_ρ (k_0 Θ - R) = -k_0 M' + α' x` (`continuation.py` l. 190). -/
-noncomputable def dXiMinus_rho (ρ x : ℝ) : ℝ := -(k0 : ℝ) * dM ρ + dalpha ρ * x
+noncomputable def dXiMinusRho (ρ x : ℝ) : ℝ := -(k0 : ℝ) * dM ρ + dalpha ρ * x
 
 /-- Partial `ρ`-derivative `∂_ρ (k_0 Θ + R) = -k_0 M' - α' x` (`continuation.py` l. 192). -/
-noncomputable def dXiPlus_rho (ρ x : ℝ) : ℝ := -(k0 : ℝ) * dM ρ - dalpha ρ * x
+noncomputable def dXiPlusRho (ρ x : ℝ) : ℝ := -(k0 : ℝ) * dM ρ - dalpha ρ * x
 
 /-! ## Cube-level functionals (`(M)` Section 10.2, l. 3291–3297, 3416–3418; Section 10.5, l.
 3584–3711) -/

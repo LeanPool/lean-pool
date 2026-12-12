@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Cert.BaseIv
@@ -25,52 +28,52 @@ namespace QStab.Sec9.CB3
 def coef8 : List Int := [570057005, 456345581, 393192664, 336942586, -247489835, -106651842, 2548375382, 2007949555, -4352099493, -3635024282, 3376964421, 2981241909]
 
 /-- Cell 8, representative 0, `r ∈ [13560/10⁴, 13610/10⁴]` (4 pieces). -/
-def bp8_0_0 : List Nat :=
+def basisProduct8Mask0Piece0 : List Nat :=
   [25013784963950151991, 25036843394042288930, 25059901824134425870, 25082960254226562810,
   25106018684318699750]
 
-theorem chk8_0_0 : chkCell coef8 0 13560 13610 bp8_0_0 = true := by decide +kernel
+theorem chk8_0_0 : chkCell coef8 0 13560 13610 basisProduct8Mask0Piece0 = true := by decide +kernel
 
 /-- Cell 8, representative 1, `r ∈ [13560/10⁴, 13610/10⁴]` (8 pieces). -/
-def bp8_1_0 : List Nat :=
+def basisProduct8Mask1Piece0 : List Nat :=
   [25013784963950151991, 25025314178996220460, 25036843394042288930, 25048372609088357400,
   25059901824134425870, 25071431039180494340, 25082960254226562810, 25094489469272631280,
   25106018684318699750]
 
-theorem chk8_1_0 : chkCell coef8 1 13560 13610 bp8_1_0 = true := by decide +kernel
+theorem chk8_1_0 : chkCell coef8 1 13560 13610 basisProduct8Mask1Piece0 = true := by decide +kernel
 
 /-- Cell 8, representative 2, `r ∈ [13560/10⁴, 13610/10⁴]` (8 pieces). -/
-def bp8_2_0 : List Nat :=
+def basisProduct8Mask2Piece0 : List Nat :=
   [25013784963950151991, 25025314178996220460, 25036843394042288930, 25048372609088357400,
   25059901824134425870, 25071431039180494340, 25082960254226562810, 25094489469272631280,
   25106018684318699750]
 
-theorem chk8_2_0 : chkCell coef8 2 13560 13610 bp8_2_0 = true := by decide +kernel
+theorem chk8_2_0 : chkCell coef8 2 13560 13610 basisProduct8Mask2Piece0 = true := by decide +kernel
 
 /-- Cell 8, representative 3, `r ∈ [13560/10⁴, 13610/10⁴]` (1 pieces). -/
-def bp8_3_0 : List Nat :=
+def basisProduct8Mask3Piece0 : List Nat :=
   [25013784963950151991, 25106018684318699750]
 
-theorem chk8_3_0 : chkCell coef8 3 13560 13610 bp8_3_0 = true := by decide +kernel
+theorem chk8_3_0 : chkCell coef8 3 13560 13610 basisProduct8Mask3Piece0 = true := by decide +kernel
 
 /-- Cell 8, representative 4, `r ∈ [13560/10⁴, 13610/10⁴]` (2 pieces). -/
-def bp8_4_0 : List Nat :=
+def basisProduct8Mask4Piece0 : List Nat :=
   [25013784963950151991, 25059901824134425870, 25106018684318699750]
 
-theorem chk8_4_0 : chkCell coef8 4 13560 13610 bp8_4_0 = true := by decide +kernel
+theorem chk8_4_0 : chkCell coef8 4 13560 13610 basisProduct8Mask4Piece0 = true := by decide +kernel
 
 /-- Cell 8, representative 5, `r ∈ [13560/10⁴, 13610/10⁴]` (4 pieces). -/
-def bp8_5_0 : List Nat :=
+def basisProduct8Mask5Piece0 : List Nat :=
   [25013784963950151991, 25036843394042288930, 25059901824134425870, 25082960254226562810,
   25106018684318699750]
 
-theorem chk8_5_0 : chkCell coef8 5 13560 13610 bp8_5_0 = true := by decide +kernel
+theorem chk8_5_0 : chkCell coef8 5 13560 13610 basisProduct8Mask5Piece0 = true := by decide +kernel
 
 /-- Cell 8, representative 6, `r ∈ [13560/10⁴, 13610/10⁴]` (4 pieces). -/
-def bp8_6_0 : List Nat :=
+def basisProduct8Mask6Piece0 : List Nat :=
   [25013784963950151991, 25036843394042288930, 25059901824134425870, 25082960254226562810,
   25106018684318699750]
 
-theorem chk8_6_0 : chkCell coef8 6 13560 13610 bp8_6_0 = true := by decide +kernel
+theorem chk8_6_0 : chkCell coef8 6 13560 13610 basisProduct8Mask6Piece0 = true := by decide +kernel
 
 end QStab.Sec9.CB3

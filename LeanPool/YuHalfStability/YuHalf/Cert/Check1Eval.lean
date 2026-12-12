@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.KernelEval
@@ -29,27 +32,35 @@ open YuHalf.Cert
 open YuHalf.Cert.KernelEval
 open YuHalf.Cert.ProfileEval
 
+/-- Largest displacement from the center allowed by the small-section estimate. -/
 def uMax : B := B.ofRat 1 200
 
+/-- Lower bound for the corresponding circular coordinate. -/
 def tMin : B := B.sqrt (B.sub B.one (B.sq uMax))
 
+/-- Upper curvature coefficient obtained from the isoperimetric profile. -/
 def kSup : B := (B.div (B.mul B.pi rhoIso) B.four).upperBall
 
+/-- Lower bound on the profile ratio used to rescale the curvature estimate. -/
 def sRatioLo : B := B.sub B.one (B.div kap0Iso (B.ofInt 1000))
 
+/-- Effective curvature bound after division by the profile-ratio lower bound. -/
 def kEff : B := B.div kSup sRatioLo
 
+/-- Check the profile constants used in the small-section estimate. -/
 def checkProfileProps : Bool :=
   band (B.lt B.one rhoIso)
     (band (B.pos kap0Iso)
       (band (B.lt (B.mul xSmallRatio kap0Iso) B.two)
         (B.lt (SValPt cA1) cY1)))
 
+/-- Verify that the computed curvature bounds fit below the prescribed threshold. -/
 def checkCurvatureBounds : Bool :=
   band (B.lt kSup (B.ofRat 79186 100000))
     (band (B.pos sRatioLo)
       (B.le kEff (B.ofRat 79715422 100000000)))
 
+/-- Check the small-section inequality uniformly over one correlation band. -/
 def checkSmallXBand (b : BandSpec) : Bool :=
   let dHi := b.dHi.toB
   let al := b.al.toB
@@ -83,6 +94,7 @@ def checkSmallXBand (b : BandSpec) : Bool :=
             (band (B.le uChoiceMax uMax)
               (B.pos margin))))))
 
+/-- Check the small-section inequality over each correlation band in a list. -/
 def checkSmallXList : List BandSpec → Bool
   | [] => true
   | b :: bs => band (checkSmallXBand b) (checkSmallXList bs)

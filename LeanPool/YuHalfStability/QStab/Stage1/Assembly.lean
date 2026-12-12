@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage1.Compression
@@ -11,18 +14,13 @@ public import LeanPool.YuHalfStability.QStab.Stage1.NearDictator
 public import LeanPool.YuHalfStability.QStab.Stage1.Hull
 
 /-!
-# Assembly of stage A ((M) Sec. 7.6, (C) Theorem `half`; blueprint A8, A10)
+# Assembly for low correlation
 
-* `dictator_eq`: dictators attain equality.
-* `boolean_quarter_ineq`, `boolean_quarter_eq`: (M) Theorem 1.6 for `|ρ| ≤ 1/4` (Boolean inputs)
-with its
-  equality case, from compression (A1), the bulk (A5) and near-dictator (A7) regimes.
-* `spec_of_boolean`: the generic reduction from Boolean statements up to a radius `R ≤ 1` to the two
-Spec
-  schemes `Spec.DictatorInequality R` and `Spec.EqualityOnlyDictators R` (bridge, `N = 0`, hull
-  lemma).
-
-Owner: lead.
+Theorem 4.6 and Appendix C of [arXiv:2612.11578v1](https://arxiv.org/abs/2612.11578v1) give the
+Boolean inequality and its equality case for `|ρ| ≤ 1/4`. The proof combines compression with
+the estimates away from and near a dictator. The generic reduction `spec_of_boolean` uses the
+balanced Boolean hull and treats `N = 0` separately to obtain `Spec.DictatorInequality R` and
+`Spec.EqualityOnlyDictators R` for `R ≤ 1`.
 -/
 
 @[expose] public section

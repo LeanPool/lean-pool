@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- This file extracts the shared real-arithmetic lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage2.PairExpr

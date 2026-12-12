@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- Long proofs were split into smaller lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Duality.Coefficients
@@ -40,72 +44,72 @@ open YuHalf.Duality
 /-! ## 1. Analytic Regularity of `S_iso`, `S_iso_deriv`, and `S_iso_deriv2` -/
 
 theorem S_iso_hasDerivWithinAt_Icc {u : ℝ} (hu : u ∈ Set.Icc (0 : ℝ) 1) :
-    HasDerivWithinAt S_iso (S_iso_deriv u) (Set.Icc 0 1) u := by
+    HasDerivWithinAt SIso (SIsoDeriv u) (Set.Icc 0 1) u := by
   rcases hu.1.eq_or_lt with rfl | hu0
-  · have hd0 : S_iso_deriv 0 = kap0_iso_real := by
-      unfold S_iso_deriv S_iso_deriv_left a1_iso; norm_num
+  · have hd0 : SIsoDeriv 0 = kap0IsoReal := by
+      unfold SIsoDeriv SIsoDerivLeft a1Iso; norm_num
     rw [hd0]
-    have hlin : HasDerivWithinAt (fun x : ℝ => kap0_iso_real * x) kap0_iso_real (Set.Icc 0 1) 0 :=
+    have hlin : HasDerivWithinAt (fun x : ℝ => kap0IsoReal * x) kap0IsoReal (Set.Icc 0 1) 0 :=
       by
-      simpa using ((hasDerivAt_id (0 : ℝ)).const_mul kap0_iso_real).hasDerivWithinAt
+      simpa using ((hasDerivAt_id (0 : ℝ)).const_mul kap0IsoReal).hasDerivWithinAt
     refine hlin.congr_of_eventuallyEq ?_ (by rw [S_iso_zero]; ring)
-    have hnhds : Set.Iio a1_iso ∈ 𝓝 (0 : ℝ) := Iio_mem_nhds (by unfold a1_iso; norm_num)
+    have hnhds : Set.Iio a1Iso ∈ 𝓝 (0 : ℝ) := Iio_mem_nhds (by unfold a1Iso; norm_num)
     refine Filter.eventually_inf_principal.mpr ((Filter.eventually_of_mem hnhds) fun x hx hxI => ?_)
     exact S_iso_linear_collar hxI.1 (le_of_lt hx)
   · rcases hu.2.eq_or_lt with rfl | hu1
-    · have hd1 : S_iso_deriv 1 = -kap0_iso_real := by
-        unfold S_iso_deriv S_iso_deriv_left a1_iso; norm_num
+    · have hd1 : SIsoDeriv 1 = -kap0IsoReal := by
+        unfold SIsoDeriv SIsoDerivLeft a1Iso; norm_num
       rw [hd1]
-      have hlin : HasDerivWithinAt (fun x : ℝ => kap0_iso_real * (1 - x))
-          (-kap0_iso_real) (Set.Icc 0 1) 1 := by
+      have hlin : HasDerivWithinAt (fun x : ℝ => kap0IsoReal * (1 - x))
+          (-kap0IsoReal) (Set.Icc 0 1) 1 := by
         have h := (((hasDerivAt_const (1 : ℝ) (1 : ℝ)).sub (hasDerivAt_id 1)).const_mul
-          kap0_iso_real).hasDerivWithinAt (s := Set.Icc 0 1)
+          kap0IsoReal).hasDerivWithinAt (s := Set.Icc 0 1)
         exact h.congr_deriv (by ring)
       refine hlin.congr_of_eventuallyEq ?_ (by rw [S_iso_one]; ring)
-      have hnhds : Set.Ioi (1 - a1_iso) ∈ 𝓝 (1 : ℝ) := Ioi_mem_nhds (by unfold a1_iso; norm_num)
+      have hnhds : Set.Ioi (1 - a1Iso) ∈ 𝓝 (1 : ℝ) := Ioi_mem_nhds (by unfold a1Iso; norm_num)
       refine Filter.eventually_inf_principal.mpr ((Filter.eventually_of_mem hnhds) fun x hx hxI =>
         ?_)
       have h1mx0 : 0 ≤ 1 - x := by linarith [hxI.2]
-      have h1mx1 : 1 - x ≤ a1_iso := by change 1 - a1_iso < x at hx; linarith
+      have h1mx1 : 1 - x ≤ a1Iso := by change 1 - a1Iso < x at hx; linarith
       rw [← S_iso_symm x, S_iso_linear_collar h1mx0 h1mx1]
     · exact (S_iso_hasDerivAt hu0 hu1).hasDerivWithinAt
 
 private theorem erfInt_real_hasDerivAt (e : ℝ) :
-    HasDerivAt erfInt_real (Real.exp (-(e ^ 2))) e := by
+    HasDerivAt erfIntReal (Real.exp (-(e ^ 2))) e := by
   have hcont : Continuous (fun t : ℝ => Real.exp (-(t ^ 2))) :=
     Real.continuous_exp.comp (continuous_pow 2).neg
   exact intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable _ _)
     hcont.aestronglyMeasurable.stronglyMeasurableAtFilter hcont.continuousAt
 
-private theorem e_iso_half : e_iso (1 / 2) = 0 := by
+private theorem e_iso_half : eIso (1 / 2) = 0 := by
   have hS := S_iso_half
-  unfold S_iso S_iso_left a1_iso a2_iso at hS
+  unfold SIso SIsoLeft a1Iso a2Iso at hS
   norm_num at hS
-  unfold Y_iso at hS
-  have hexp : -(e_iso (1 / 2)) ^ 2 = 0 := Real.exp_injective (by rw [hS, Real.exp_zero])
-  nlinarith [sq_nonneg (e_iso (1 / 2))]
+  unfold YIso at hS
+  have hexp : -(eIso (1 / 2)) ^ 2 = 0 := Real.exp_injective (by rw [hS, Real.exp_zero])
+  nlinarith [sq_nonneg (eIso (1 / 2))]
 
-private theorem Y_iso_deriv_half : Y_iso_deriv (1 / 2) = 0 := by
-  unfold Y_iso_deriv
+private theorem Y_iso_deriv_half : YIsoDeriv (1 / 2) = 0 := by
+  unfold YIsoDeriv
   rw [e_iso_half]
   ring
 
-private theorem e_iso_continuousOn : ContinuousOn e_iso (Set.Icc a1_iso (1 / 2)) := by
-  have hY : ContinuousOn Y_iso (Set.Icc a1_iso (1 / 2)) :=
+private theorem e_iso_continuousOn : ContinuousOn eIso (Set.Icc a1Iso (1 / 2)) := by
+  have hY : ContinuousOn YIso (Set.Icc a1Iso (1 / 2)) :=
     fun x hx => (Y_iso_hasDerivAt hx.1 hx.2).continuousWithinAt
-  have hcomp : ContinuousOn (fun x => Real.sqrt (-Real.log (Y_iso x))) (Set.Icc a1_iso (1 / 2)) :=
+  have hcomp : ContinuousOn (fun x => Real.sqrt (-Real.log (YIso x))) (Set.Icc a1Iso (1 / 2)) :=
     Real.continuous_sqrt.comp_continuousOn ((hY.log fun _ _ => (Real.exp_pos _).ne').neg)
   refine hcomp.congr fun x hx => ?_
   dsimp only
-  unfold Y_iso
+  unfold YIso
   rw [Real.log_exp, neg_neg, Real.sqrt_sq (e_iso_spec hx.1 hx.2).1.1]
 
-private theorem e_iso_hasDerivWithinAt {c : ℝ} (hc : c ∈ Set.Icc a1_iso (1 / 2)) :
-    HasDerivWithinAt e_iso (-Real.sqrt Real.pi / Y_iso c) (Set.Icc a1_iso (1 / 2)) c := by
-  set I := Set.Icc a1_iso (1 / 2)
+private theorem e_iso_hasDerivWithinAt {c : ℝ} (hc : c ∈ Set.Icc a1Iso (1 / 2)) :
+    HasDerivWithinAt eIso (-Real.sqrt Real.pi / YIso c) (Set.Icc a1Iso (1 / 2)) c := by
+  set I := Set.Icc a1Iso (1 / 2)
   rw [hasDerivWithinAt_iff_tendsto_slope]
   have hspi : 0 < Real.sqrt Real.pi := Real.sqrt_pos.mpr Real.pi_pos
-  have he_ne : ∀ y ∈ I \ {c}, e_iso y ≠ e_iso c := by
+  have he_ne : ∀ y ∈ I \ {c}, eIso y ≠ eIso c := by
     intro y hy heq
     have hyI : y ∈ I := hy.1
     have hne : y ≠ c := hy.2
@@ -118,104 +122,104 @@ private theorem e_iso_hasDerivWithinAt {c : ℝ} (hc : c ∈ Set.Icc a1_iso (1 /
     rcases mul_eq_zero.mp hmul with h0 | h0
     · linarith
     · exact hne (sub_eq_zero.mp h0)
-  have he_tendsto : Tendsto e_iso (𝓝[I \ {c}] c) (𝓝[≠] (e_iso c)) := by
+  have he_tendsto : Tendsto eIso (𝓝[I \ {c}] c) (𝓝[≠] (eIso c)) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
     · exact (e_iso_continuousOn c hc).mono Set.sdiff_subset
     · exact eventually_nhdsWithin_of_forall fun y hy => he_ne y hy
-  have herf_slope : Tendsto (fun y => slope erfInt_real (e_iso c) (e_iso y))
-      (𝓝[I \ {c}] c) (𝓝 (Y_iso c)) := by
-    have hd : HasDerivAt erfInt_real (Y_iso c) (e_iso c) := erfInt_real_hasDerivAt (e_iso c)
+  have herf_slope : Tendsto (fun y => slope erfIntReal (eIso c) (eIso y))
+      (𝓝[I \ {c}] c) (𝓝 (YIso c)) := by
+    have hd : HasDerivAt erfIntReal (YIso c) (eIso c) := erfInt_real_hasDerivAt (eIso c)
     exact hd.tendsto_slope.comp he_tendsto
-  have hquot : Tendsto (fun y => -Real.sqrt Real.pi / slope erfInt_real (e_iso c) (e_iso y))
-      (𝓝[I \ {c}] c) (𝓝 (-Real.sqrt Real.pi / Y_iso c)) :=
+  have hquot : Tendsto (fun y => -Real.sqrt Real.pi / slope erfIntReal (eIso c) (eIso y))
+      (𝓝[I \ {c}] c) (𝓝 (-Real.sqrt Real.pi / YIso c)) :=
     tendsto_const_nhds.div herf_slope (Real.exp_pos _).ne'
   refine hquot.congr' (eventually_nhdsWithin_of_forall fun y hy => ?_)
   have hyI : y ∈ I := hy.1
   have hne : y - c ≠ 0 := sub_ne_zero.mpr hy.2
-  have hene : e_iso y - e_iso c ≠ 0 := sub_ne_zero.mpr (he_ne y hy)
-  have herf_diff : erfInt_real (e_iso y) - erfInt_real (e_iso c) = -Real.sqrt Real.pi * (y - c) :=
+  have hene : eIso y - eIso c ≠ 0 := sub_ne_zero.mpr (he_ne y hy)
+  have herf_diff : erfIntReal (eIso y) - erfIntReal (eIso c) = -Real.sqrt Real.pi * (y - c) :=
     by
     rw [(e_iso_spec hyI.1 hyI.2).2, (e_iso_spec hc.1 hc.2).2]; ring
   have hnum_ne : -Real.sqrt Real.pi * (y - c) ≠ 0 := mul_ne_zero (neg_ne_zero.mpr hspi.ne') hne
   rw [slope_def_field, slope_def_field, herf_diff]
   field_simp [hne, hene, hnum_ne]
 
-private theorem Y_iso_deriv_hasDerivWithinAt {c : ℝ} (hc : c ∈ Set.Icc a1_iso (1 / 2)) :
-    HasDerivWithinAt Y_iso_deriv (-(2 * Real.pi) / Y_iso c) (Set.Icc a1_iso (1 / 2)) c := by
-  unfold Y_iso_deriv
+private theorem Y_iso_deriv_hasDerivWithinAt {c : ℝ} (hc : c ∈ Set.Icc a1Iso (1 / 2)) :
+    HasDerivWithinAt YIsoDeriv (-(2 * Real.pi) / YIso c) (Set.Icc a1Iso (1 / 2)) c := by
+  unfold YIsoDeriv
   have h := (e_iso_hasDerivWithinAt hc).const_mul (2 * Real.sqrt Real.pi)
   refine h.congr_deriv ?_
   have hsq : Real.sqrt Real.pi * Real.sqrt Real.pi = Real.pi := Real.mul_self_sqrt Real.pi_pos.le
-  calc 2 * Real.sqrt Real.pi * (-Real.sqrt Real.pi / Y_iso c)
-      = -(2 * (Real.sqrt Real.pi * Real.sqrt Real.pi)) / Y_iso c := by ring
-    _ = -(2 * Real.pi) / Y_iso c := by rw [hsq]
+  calc 2 * Real.sqrt Real.pi * (-Real.sqrt Real.pi / YIso c)
+      = -(2 * (Real.sqrt Real.pi * Real.sqrt Real.pi)) / YIso c := by ring
+    _ = -(2 * Real.pi) / YIso c := by rw [hsq]
 
-theorem S_iso_deriv_continuous : Continuous S_iso_deriv := by
-  have hYd_cont : ContinuousOn Y_iso_deriv (Set.Icc a1_iso (1 / 2)) :=
+theorem S_iso_deriv_continuous : Continuous SIsoDeriv := by
+  have hYd_cont : ContinuousOn YIsoDeriv (Set.Icc a1Iso (1 / 2)) :=
     e_iso_continuousOn.const_mul (2 * Real.sqrt Real.pi)
-  set Y_ext : ℝ → ℝ := fun c => Y_iso_deriv (min (1 / 2) (max a1_iso c))
-  have hclamp_cont : Continuous (fun c : ℝ => min (1 / 2) (max a1_iso c)) :=
+  set YExt : ℝ → ℝ := fun c => YIsoDeriv (min (1 / 2) (max a1Iso c))
+  have hclamp_cont : Continuous (fun c : ℝ => min (1 / 2) (max a1Iso c)) :=
     continuous_const.min (continuous_const.max continuous_id)
-  have hclamp_mem : ∀ c : ℝ, min (1 / 2) (max a1_iso c) ∈ Set.Icc a1_iso (1 / 2) := by
+  have hclamp_mem : ∀ c : ℝ, min (1 / 2) (max a1Iso c) ∈ Set.Icc a1Iso (1 / 2) := by
     intro c
-    have ha1 : a1_iso ≤ 1 / 2 := by unfold a1_iso; norm_num
+    have ha1 : a1Iso ≤ 1 / 2 := by unfold a1Iso; norm_num
     exact ⟨le_min ha1 (le_max_left _ _), min_le_left _ _⟩
-  have hYext_cont : Continuous Y_ext := hYd_cont.comp_continuous hclamp_cont hclamp_mem
+  have hYext_cont : Continuous YExt := hYd_cont.comp_continuous hclamp_cont hclamp_mem
   set f_mid : ℝ → ℝ := fun c =>
-    if c ≤ a2_iso then kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - Y_ext c) else Y_ext c
+    if c ≤ a2Iso then kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YExt c) else YExt c
   have hf_mid_cont : Continuous f_mid := by
     refine Continuous.if_le ?_ hYext_cont continuous_id continuous_const fun x hx => ?_
     · exact continuous_const.sub (continuous_const.mul (continuous_const.sub hYext_cont))
     · subst hx
-      have hcl : Y_ext a2_iso = Y_iso_deriv a2_iso := by
-        dsimp [Y_ext]; unfold a1_iso a2_iso; norm_num
-      rw [hcl]; unfold kap0_iso_real; ring
-  set f_left : ℝ → ℝ := fun c => if c ≤ a1_iso then kap0_iso_real else f_mid c
+      have hcl : YExt a2Iso = YIsoDeriv a2Iso := by
+        dsimp [YExt]; unfold a1Iso a2Iso; norm_num
+      rw [hcl]; unfold kap0IsoReal; ring
+  set f_left : ℝ → ℝ := fun c => if c ≤ a1Iso then kap0IsoReal else f_mid c
   have hf_left_cont : Continuous f_left := by
     refine Continuous.if_le continuous_const hf_mid_cont continuous_id continuous_const fun x hx =>
       ?_
     subst hx
-    dsimp [f_mid, Y_ext]
-    have ha12 : a1_iso ≤ a2_iso := by unfold a1_iso a2_iso; norm_num
-    have ha1h : a1_iso ≤ 1 / 2 := by unfold a1_iso; norm_num
+    dsimp [f_mid, YExt]
+    have ha12 : a1Iso ≤ a2Iso := by unfold a1Iso a2Iso; norm_num
+    have ha1h : a1Iso ≤ 1 / 2 := by unfold a1Iso; norm_num
     rw [ite_eq_left ha12, max_self, min_eq_right ha1h]
     ring
-  have hleft_eq : Set.EqOn S_iso_deriv_left f_left (Set.Iic (1 / 2)) := by
+  have hleft_eq : Set.EqOn SIsoDerivLeft f_left (Set.Iic (1 / 2)) := by
     intro c hc
     change c ≤ 1 / 2 at hc
-    unfold S_iso_deriv_left
-    dsimp [f_left, f_mid, Y_ext]
+    unfold SIsoDerivLeft
+    dsimp [f_left, f_mid, YExt]
     split_ifs with h1 h2
     · rfl
-    · have ha1c : a1_iso ≤ c := le_of_not_ge h1
+    · have ha1c : a1Iso ≤ c := le_of_not_ge h1
       rw [max_eq_right ha1c, min_eq_right hc]
-    · have ha1c : a1_iso ≤ c := le_of_not_ge h1
+    · have ha1c : a1Iso ≤ c := le_of_not_ge h1
       rw [max_eq_right ha1c, min_eq_right hc]
-  have hleft_contOn : ContinuousOn S_iso_deriv_left (Set.Iic (1 / 2)) :=
+  have hleft_contOn : ContinuousOn SIsoDerivLeft (Set.Iic (1 / 2)) :=
     hf_left_cont.continuousOn.congr hleft_eq
-  have hright_contOn : ContinuousOn (fun c => -S_iso_deriv_left (1 - c))
+  have hright_contOn : ContinuousOn (fun c => -SIsoDerivLeft (1 - c))
       {c : ℝ | (1 / 2 : ℝ) ≤ c} := by
     refine (hleft_contOn.comp (continuous_const.sub continuous_id).continuousOn ?_).neg
     intro c hc
     change 1 / 2 ≤ c at hc
     change 1 - c ≤ 1 / 2
     linarith
-  unfold S_iso_deriv
+  unfold SIsoDeriv
   refine continuous_if_le continuous_id continuous_const hleft_contOn hright_contOn fun x hx => ?_
   subst hx
-  have hhalf : S_iso_deriv_left (1 / 2) = 0 := by
-    unfold S_iso_deriv_left a1_iso a2_iso
+  have hhalf : SIsoDerivLeft (1 / 2) = 0 := by
+    unfold SIsoDerivLeft a1Iso a2Iso
     norm_num
     exact Y_iso_deriv_half
   norm_num [hhalf]
 
-private theorem S_iso_deriv_symm (c : ℝ) : S_iso_deriv (1 - c) = -S_iso_deriv c := by
-  unfold S_iso_deriv
+private theorem S_iso_deriv_symm (c : ℝ) : SIsoDeriv (1 - c) = -SIsoDeriv c := by
+  unfold SIsoDeriv
   rcases lt_trichotomy c (1 / 2) with hlt | rfl | hgt
   · have h1 : ¬ (1 - c ≤ 1 / 2) := by linarith
     rw [ite_eq_right h1, ite_eq_left hlt.le, sub_sub_cancel]
-  · have hhalf : S_iso_deriv_left (1 / 2) = 0 := by
-      unfold S_iso_deriv_left a1_iso a2_iso; norm_num; exact Y_iso_deriv_half
+  · have hhalf : SIsoDerivLeft (1 / 2) = 0 := by
+      unfold SIsoDerivLeft a1Iso a2Iso; norm_num; exact Y_iso_deriv_half
     norm_num [hhalf]
   · have h1 : 1 - c ≤ 1 / 2 := by linarith
     have h2 : ¬ (c ≤ 1 / 2) := by linarith
@@ -223,103 +227,103 @@ private theorem S_iso_deriv_symm (c : ℝ) : S_iso_deriv (1 - c) = -S_iso_deriv 
 
 private theorem S_iso_hasDeriv2_left_lt_half {u : ℝ}
     (hu0 : 0 < u) (huh : u < 1 / 2) (hknot : ¬IsIsoKnot u) :
-    HasDerivAt S_iso_deriv (S_iso_deriv2 u) u := by
+    HasDerivAt SIsoDeriv (SIsoDeriv2 u) u := by
   let _ := hu0
-  have hnot1 : u ≠ a1_iso := fun h => hknot (Or.inl h)
-  have hnot2 : u ≠ a2_iso := fun h => hknot (Or.inr (Or.inl h))
-  rcases lt_trichotomy u a1_iso with hlt1 | rfl | hgt1
-  · have hd2 : S_iso_deriv2 u = 0 := by
-      unfold S_iso_deriv2 S_iso_deriv2_left
+  have hnot1 : u ≠ a1Iso := fun h => hknot (Or.inl h)
+  have hnot2 : u ≠ a2Iso := fun h => hknot (Or.inr (Or.inl h))
+  rcases lt_trichotomy u a1Iso with hlt1 | rfl | hgt1
+  · have hd2 : SIsoDeriv2 u = 0 := by
+      unfold SIsoDeriv2 SIsoDeriv2Left
       rw [ite_eq_left huh.le, ite_eq_left hlt1]
     rw [hd2]
-    have hconst : HasDerivAt (fun _ : ℝ => kap0_iso_real) 0 u := hasDerivAt_const u kap0_iso_real
+    have hconst : HasDerivAt (fun _ : ℝ => kap0IsoReal) 0 u := hasDerivAt_const u kap0IsoReal
     refine hconst.congr_of_eventuallyEq ?_
-    have hnhds : Set.Iio a1_iso ∈ 𝓝 u := Iio_mem_nhds hlt1
+    have hnhds : Set.Iio a1Iso ∈ 𝓝 u := Iio_mem_nhds hlt1
     refine (Filter.eventually_of_mem hnhds) fun x hx => ?_
-    change x < a1_iso at hx
-    have hxh : x ≤ 1 / 2 := hx.le.trans (by unfold a1_iso; norm_num)
-    unfold S_iso_deriv S_iso_deriv_left
+    change x < a1Iso at hx
+    have hxh : x ≤ 1 / 2 := hx.le.trans (by unfold a1Iso; norm_num)
+    unfold SIsoDeriv SIsoDerivLeft
     rw [ite_eq_left hxh, ite_eq_left hx.le]
   · exact absurd rfl hnot1
-  · rcases lt_trichotomy u a2_iso with hlt2 | rfl | hgt2
-    · have hd2 : S_iso_deriv2 u = -(2 * Real.pi * rho_iso_real) / Y_iso u := by
-        unfold S_iso_deriv2 S_iso_deriv2_left
+  · rcases lt_trichotomy u a2Iso with hlt2 | rfl | hgt2
+    · have hd2 : SIsoDeriv2 u = -(2 * Real.pi * rhoIsoReal) / YIso u := by
+        unfold SIsoDeriv2 SIsoDeriv2Left
         rw [ite_eq_left huh.le, ite_eq_right (not_lt.mpr hgt1.le), ite_eq_left hlt2]
       rw [hd2]
-      have huI : u ∈ Set.Icc a1_iso (1 / 2) := ⟨hgt1.le, huh.le⟩
-      have hI_nhds : Set.Icc a1_iso (1 / 2) ∈ 𝓝 u := Icc_mem_nhds hgt1 huh
-      have hYd : HasDerivAt Y_iso_deriv (-(2 * Real.pi) / Y_iso u) u :=
+      have huI : u ∈ Set.Icc a1Iso (1 / 2) := ⟨hgt1.le, huh.le⟩
+      have hI_nhds : Set.Icc a1Iso (1 / 2) ∈ 𝓝 u := Icc_mem_nhds hgt1 huh
+      have hYd : HasDerivAt YIsoDeriv (-(2 * Real.pi) / YIso u) u :=
         (Y_iso_deriv_hasDerivWithinAt huI).hasDerivAt hI_nhds
       have hfn : HasDerivAt
-          (fun x => kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - Y_iso_deriv x))
-          (-(2 * Real.pi * rho_iso_real) / Y_iso u) u := by
-        have h1 := ((hasDerivAt_const u (Y_iso_deriv a1_iso)).sub hYd).const_mul rho_iso_real
-        have h2 := (hasDerivAt_const u kap0_iso_real).sub h1
+          (fun x => kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YIsoDeriv x))
+          (-(2 * Real.pi * rhoIsoReal) / YIso u) u := by
+        have h1 := ((hasDerivAt_const u (YIsoDeriv a1Iso)).sub hYd).const_mul rhoIsoReal
+        have h2 := (hasDerivAt_const u kap0IsoReal).sub h1
         exact h2.congr_deriv (by ring)
       refine hfn.congr_of_eventuallyEq ?_
-      have hnhds : Set.Ioo a1_iso a2_iso ∈ 𝓝 u := Ioo_mem_nhds hgt1 hlt2
+      have hnhds : Set.Ioo a1Iso a2Iso ∈ 𝓝 u := Ioo_mem_nhds hgt1 hlt2
       refine (Filter.eventually_of_mem hnhds) fun x hx => ?_
-      have hxh : x ≤ 1 / 2 := hx.2.le.trans (by unfold a2_iso; norm_num)
-      unfold S_iso_deriv S_iso_deriv_left
+      have hxh : x ≤ 1 / 2 := hx.2.le.trans (by unfold a2Iso; norm_num)
+      unfold SIsoDeriv SIsoDerivLeft
       rw [ite_eq_left hxh, ite_eq_right (not_le.mpr hx.1), ite_eq_left hx.2.le]
     · exact absurd rfl hnot2
-    · have hd2 : S_iso_deriv2 u = -(2 * Real.pi) / Y_iso u := by
-        unfold S_iso_deriv2 S_iso_deriv2_left
+    · have hd2 : SIsoDeriv2 u = -(2 * Real.pi) / YIso u := by
+        unfold SIsoDeriv2 SIsoDeriv2Left
         rw [ite_eq_left huh.le, ite_eq_right (not_lt.mpr hgt1.le),
           ite_eq_right (not_lt.mpr hgt2.le)]
       rw [hd2]
-      have huI : u ∈ Set.Icc a1_iso (1 / 2) := ⟨hgt1.le, huh.le⟩
-      have hI_nhds : Set.Icc a1_iso (1 / 2) ∈ 𝓝 u := Icc_mem_nhds hgt1 huh
-      have hYd : HasDerivAt Y_iso_deriv (-(2 * Real.pi) / Y_iso u) u :=
+      have huI : u ∈ Set.Icc a1Iso (1 / 2) := ⟨hgt1.le, huh.le⟩
+      have hI_nhds : Set.Icc a1Iso (1 / 2) ∈ 𝓝 u := Icc_mem_nhds hgt1 huh
+      have hYd : HasDerivAt YIsoDeriv (-(2 * Real.pi) / YIso u) u :=
         (Y_iso_deriv_hasDerivWithinAt huI).hasDerivAt hI_nhds
       refine hYd.congr_of_eventuallyEq ?_
-      have hnhds : Set.Ioo a2_iso (1 / 2) ∈ 𝓝 u := Ioo_mem_nhds hgt2 huh
+      have hnhds : Set.Ioo a2Iso (1 / 2) ∈ 𝓝 u := Ioo_mem_nhds hgt2 huh
       refine (Filter.eventually_of_mem hnhds) fun x hx => ?_
-      have hx1 : ¬ (x ≤ a1_iso) := not_le.mpr (lt_trans (by unfold a1_iso a2_iso; norm_num) hx.1)
-      unfold S_iso_deriv S_iso_deriv_left
+      have hx1 : ¬ (x ≤ a1Iso) := not_le.mpr (lt_trans (by unfold a1Iso a2Iso; norm_num) hx.1)
+      unfold SIsoDeriv SIsoDerivLeft
       rw [ite_eq_left hx.2.le, ite_eq_right hx1, ite_eq_right (not_le.mpr hx.1)]
 
 theorem S_iso_hasDeriv2_off_knots {u : ℝ}
     (hu0 : 0 < u) (hu1 : u < 1) (hknot : ¬IsIsoKnot u) :
-    HasDerivAt S_iso_deriv (S_iso_deriv2 u) u := by
+    HasDerivAt SIsoDeriv (SIsoDeriv2 u) u := by
   rcases lt_trichotomy u (1 / 2) with hlt | rfl | hgt
   · exact S_iso_hasDeriv2_left_lt_half hu0 hlt hknot
-  · have hd2 : S_iso_deriv2 (1 / 2) = -(2 * Real.pi) / Y_iso (1 / 2) := by
-      unfold S_iso_deriv2 S_iso_deriv2_left a1_iso a2_iso; norm_num
+  · have hd2 : SIsoDeriv2 (1 / 2) = -(2 * Real.pi) / YIso (1 / 2) := by
+      unfold SIsoDeriv2 SIsoDeriv2Left a1Iso a2Iso; norm_num
     rw [hd2]
-    have hhalf_mem : (1 / 2 : ℝ) ∈ Set.Icc a1_iso (1 / 2) :=
-      ⟨by unfold a1_iso; norm_num, le_rfl⟩
-    have hYd : HasDerivWithinAt Y_iso_deriv (-(2 * Real.pi) / Y_iso (1 / 2))
-        (Set.Icc a1_iso (1 / 2)) (1 / 2) :=
+    have hhalf_mem : (1 / 2 : ℝ) ∈ Set.Icc a1Iso (1 / 2) :=
+      ⟨by unfold a1Iso; norm_num, le_rfl⟩
+    have hYd : HasDerivWithinAt YIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
+        (Set.Icc a1Iso (1 / 2)) (1 / 2) :=
       Y_iso_deriv_hasDerivWithinAt hhalf_mem
-    have hLeft : HasDerivWithinAt S_iso_deriv (-(2 * Real.pi) / Y_iso (1 / 2))
+    have hLeft : HasDerivWithinAt SIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
         (Set.Iic (1 / 2)) (1 / 2) := by
-      have hsub : HasDerivWithinAt Y_iso_deriv (-(2 * Real.pi) / Y_iso (1 / 2))
+      have hsub : HasDerivWithinAt YIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
           (Set.Iic (1 / 2)) (1 / 2) :=
         hYd.mono_of_mem_nhdsWithin (by
           rw [mem_nhdsWithin]
-          exact ⟨Set.Ioi a1_iso, isOpen_Ioi, by unfold a1_iso; norm_num,
+          exact ⟨Set.Ioi a1Iso, isOpen_Ioi, by unfold a1Iso; norm_num,
             fun x hx => ⟨hx.1.le, hx.2⟩⟩)
       refine hsub.congr_of_eventuallyEq ?_ (by
-        unfold S_iso_deriv S_iso_deriv_left a1_iso a2_iso; norm_num)
-      have hnhds : Set.Ioi a2_iso ∈ 𝓝 (1 / 2 : ℝ) := Ioi_mem_nhds (by unfold a2_iso; norm_num)
+        unfold SIsoDeriv SIsoDerivLeft a1Iso a2Iso; norm_num)
+      have hnhds : Set.Ioi a2Iso ∈ 𝓝 (1 / 2 : ℝ) := Ioi_mem_nhds (by unfold a2Iso; norm_num)
       refine Filter.eventually_inf_principal.mpr ((Filter.eventually_of_mem hnhds) fun x hx hxle =>
         ?_)
-      change a2_iso < x at hx
+      change a2Iso < x at hx
       change x ≤ 1 / 2 at hxle
-      have hx1 : ¬ (x ≤ a1_iso) := not_le.mpr (lt_trans (by unfold a1_iso a2_iso; norm_num) hx)
-      unfold S_iso_deriv S_iso_deriv_left
+      have hx1 : ¬ (x ≤ a1Iso) := not_le.mpr (lt_trans (by unfold a1Iso a2Iso; norm_num) hx)
+      unfold SIsoDeriv SIsoDerivLeft
       rw [ite_eq_left hxle, ite_eq_right hx1, ite_eq_right (not_le.mpr hx)]
-    have hRight : HasDerivWithinAt S_iso_deriv (-(2 * Real.pi) / Y_iso (1 / 2))
+    have hRight : HasDerivWithinAt SIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
         (Set.Ici (1 / 2)) (1 / 2) := by
       have hrefl : HasDerivWithinAt (fun x : ℝ => 1 - x) (-1) (Set.Ici (1 / 2)) (1 / 2) :=
         ((hasDerivAt_id (1 / 2 : ℝ)).const_sub 1).hasDerivWithinAt
-      have hLeft' : HasDerivWithinAt S_iso_deriv (-(2 * Real.pi) / Y_iso (1 / 2))
+      have hLeft' : HasDerivWithinAt SIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
           (Set.Iic (1 / 2)) (1 - (1 / 2 : ℝ)) := by norm_num; exact hLeft
       have hcomp := (hLeft'.comp (1 / 2) hrefl (fun x hx => by
         change 1 / 2 ≤ x at hx; change 1 - x ≤ 1 / 2; linarith)).neg
-      have hcomp' := hcomp.congr_deriv (show -((-(2 * Real.pi) / Y_iso (1 / 2)) * (-1)) =
-        -(2 * Real.pi) / Y_iso (1 / 2) by ring)
+      have hcomp' := hcomp.congr_deriv (show -((-(2 * Real.pi) / YIso (1 / 2)) * (-1)) =
+        -(2 * Real.pi) / YIso (1 / 2) by ring)
       exact hcomp'.congr (fun x _ => by dsimp; rw [S_iso_deriv_symm, neg_neg])
         (by dsimp; rw [S_iso_deriv_symm, neg_neg])
     have hunion := hLeft.union hRight
@@ -336,10 +340,10 @@ theorem S_iso_hasDeriv2_off_knots {u : ℝ}
     have hd_mirror := S_iso_hasDeriv2_left_lt_half h1mu0 h1muh hknot'
     have hrefl : HasDerivAt (fun x : ℝ => 1 - x) (-1) u := (hasDerivAt_id u).const_sub 1
     have hcomp := (hd_mirror.comp u hrefl).neg
-    have hd2_eq : -((S_iso_deriv2 (1 - u)) * (-1)) = S_iso_deriv2 u := by
-      have hring : -((S_iso_deriv2 (1 - u)) * (-1)) = S_iso_deriv2 (1 - u) := by ring
+    have hd2_eq : -((SIsoDeriv2 (1 - u)) * (-1)) = SIsoDeriv2 u := by
+      have hring : -((SIsoDeriv2 (1 - u)) * (-1)) = SIsoDeriv2 (1 - u) := by ring
       rw [hring]
-      unfold S_iso_deriv2
+      unfold SIsoDeriv2
       rw [ite_eq_left h1muh.le, ite_eq_right (not_le.mpr hgt)]
     exact (hcomp.congr_deriv hd2_eq).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun x => by dsimp; rw [S_iso_deriv_symm, neg_neg])
@@ -464,6 +468,7 @@ theorem c11_taylor_lower_at {H H' H'' : ℝ → ℝ} {K : Finset ℝ} {cA cB c0 
 
 /-! ## 3. Exact Dyadic Balls, `C4Cover_sound_exact`, and `quadMinSym_sound` -/
 
+/-- A valid ball representing one exact dyadic value. -/
 def ExactBall (a : B) : Prop := a.ok = true ∧ a.R = 0
 
 theorem ExactBall.rad_zero {a : B} (ha : ExactBall a) : a.rad = 0 := by
@@ -781,17 +786,17 @@ open Classical in
 private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
     (alXR beXR aR bR c0R : ℝ) (haB : Bmem aB aR) (hbB : Bmem bB bR)
     (halX_deg : alXR = 2 → beXR = 0)
-    (hd2C_fn : ∀ u ∈ Set.Icc cA.mid cB.mid, ¬IsIsoKnot u → Bmem d2C (S_iso_deriv2 u))
+    (hd2C_fn : ∀ u ∈ Set.Icc cA.mid cB.mid, ¬IsIsoKnot u → Bmem d2C (SIsoDeriv2 u))
     (hd2PB_fn : ∀
       u ∈
         Set.Icc (cA.mid + (alXR * cA.mid + beXR) / 2)
           (cB.mid + (alXR * cB.mid + beXR) / 2),
-      ¬IsIsoKnot u → Bmem d2PB (S_iso_deriv2 u))
+      ¬IsIsoKnot u → Bmem d2PB (SIsoDeriv2 u))
     (hd2MB_fn : ∀
       u ∈
         Set.Icc (cA.mid - (alXR * cA.mid + beXR) / 2)
           (cB.mid - (alXR * cB.mid + beXR) / 2),
-      ¬IsIsoKnot u → Bmem d2MB (S_iso_deriv2 u)) :
+      ¬IsIsoKnot u → Bmem d2MB (SIsoDeriv2 u)) :
     let cAR : ℝ := cA.mid;
     let cBR : ℝ := cB.mid;
     let xLine : ℝ → ℝ := fun c => alXR * c + beXR;
@@ -810,10 +815,10 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
         uMinus c < 1 ∧ uMinus cAR ≤ uMinus c ∧ uMinus c ≤ uMinus cBR),
     ∀ (_hcA_mem : cAR ∈ Set.Icc cAR cBR),
     let H' : ℝ → ℝ := fun c =>
-      aR * (spR * S_iso_deriv (uPlus c)) +
-            bR * (smR * S_iso_deriv (uMinus c)) +
+      aR * (spR * SIsoDeriv (uPlus c)) +
+            bR * (smR * SIsoDeriv (uMinus c)) +
           c0R * alXR -
-        S_iso_deriv c;
+        SIsoDeriv c;
     ∀ (_hBM_sp : Bmem (B.one.add (alphaX.div B.two)) spR),
     ∀ (_hBM_sm : Bmem (B.one.sub (alphaX.div B.two)) smR),
     let rawL2B : B := ((aB.mul ((B.one.add (alphaX.div B.two)).sq.mul d2PB)).add
@@ -821,16 +826,16 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
       d2C;
     ∀ (_hraw_ok : rawL2B.ok = true),
     let L2 : ℝ := rawL2B.lbOf;
-    let knots4 : Finset ℝ := {a1_iso, a2_iso, 1 - a2_iso, 1 - a1_iso};
+    let knots4 : Finset ℝ := {a1Iso, a2Iso, 1 - a2Iso, 1 - a1Iso};
     ∀ (_hmem_knots4 : ∀ (u : ℝ), IsIsoKnot u ↔ u ∈ knots4),
     let K : Finset ℝ := knots4 ∪ Finset.image (fun k => (k - beXR / 2) / spR) knots4 ∪
       Finset.image (fun k => (k + beXR / 2) / smR) knots4;
     let H'' : ℝ → ℝ := fun c =>
-      aR * (spR ^ 2 * S_iso_deriv2 (uPlus c)) +
+      aR * (spR ^ 2 * SIsoDeriv2 (uPlus c)) +
           bR *
             (smR ^ 2 *
-              if alXR = 2 then S_iso_deriv2 0 else S_iso_deriv2 (uMinus c)) -
-        S_iso_deriv2 c;
+              if alXR = 2 then SIsoDeriv2 0 else SIsoDeriv2 (uMinus c)) -
+        SIsoDeriv2 c;
     ∀ x ∈ Set.Ioo cAR cBR, x ∉ K → HasDerivAt H' (H'' x) x ∧ L2 ≤ H'' x := by
   intro cAR cBR xLine uPlus uMinus spR smR hal2 hsp_pos hcDom1 hcDom2 huP_bounds huM_bounds
     hcA_mem H' hBM_sp hBM_sm rawL2B hraw_ok L2 knots4 hmem_knots4 K H'' x ⟨hx1, hx2⟩ hxK
@@ -839,9 +844,9 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
     (Finset.mem_union_left _ ((hmem_knots4 x).mp hk)))
   have hx0 : 0 < x := by linarith only [hcDom1, hx1]
   have hx1' : x < 1 := by linarith only [hx2, hcDom2]
-  have hd2_Sc : HasDerivAt S_iso_deriv (S_iso_deriv2 x) x :=
+  have hd2_Sc : HasDerivAt SIsoDeriv (SIsoDeriv2 x) x :=
     S_iso_hasDeriv2_off_knots hx0 hx1' hx_nk
-  have hBM_d2Cx : Bmem d2C (S_iso_deriv2 x) := hd2C_fn x hx_cc hx_nk
+  have hBM_d2Cx : Bmem d2C (SIsoDeriv2 x) := hd2C_fn x hx_cc hx_nk
   have huP_nk : ¬IsIsoKnot (uPlus x) := by
     intro hk
     have hmk := (hmem_knots4 (uPlus x)).mp hk
@@ -854,27 +859,27 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
     have hd_xL : HasDerivAt xLine alXR x := by
       simpa [xLine] using ((hasDerivAt_id x).const_mul alXR).add_const beXR
     exact (hasDerivAt_id x).add (hd_xL.div_const 2)
-  have hd2_SP : HasDerivAt (fun c => aR * (spR * S_iso_deriv (uPlus c)))
-      (aR * (spR ^ 2 * S_iso_deriv2 (uPlus x))) x := by
+  have hd2_SP : HasDerivAt (fun c => aR * (spR * SIsoDeriv (uPlus c)))
+      (aR * (spR ^ 2 * SIsoDeriv2 (uPlus x))) x := by
     have hc1 := (S_iso_hasDeriv2_off_knots (huP_bounds x hx_cc).1
       (huP_bounds x hx_cc).2.1 huP_nk).comp x hd_uPx
     exact ((hc1.const_mul spR).const_mul aR).congr_deriv (by ring)
-  have hBM_d2Px : Bmem d2PB (S_iso_deriv2 (uPlus x)) :=
+  have hBM_d2Px : Bmem d2PB (SIsoDeriv2 (uPlus x)) :=
     hd2PB_fn (uPlus x) ⟨(huP_bounds x hx_cc).2.2.1, (huP_bounds x hx_cc).2.2.2⟩ huP_nk
-  have hM_term : HasDerivAt (fun c => bR * (smR * S_iso_deriv (uMinus c)))
-        (bR * (smR ^ 2 * (if alXR = 2 then S_iso_deriv2 0 else S_iso_deriv2 (uMinus x)))) x ∧
-      Bmem d2MB (if alXR = 2 then S_iso_deriv2 0 else S_iso_deriv2 (uMinus x)) := by
+  have hM_term : HasDerivAt (fun c => bR * (smR * SIsoDeriv (uMinus c)))
+        (bR * (smR ^ 2 * (if alXR = 2 then SIsoDeriv2 0 else SIsoDeriv2 (uMinus x)))) x ∧
+      Bmem d2MB (if alXR = 2 then SIsoDeriv2 0 else SIsoDeriv2 (uMinus x)) := by
     rcases hal2.eq_or_lt with hal_eq2 | hal_lt2
     · rw [ite_eq_left hal_eq2]
       have hbe0 : beXR = 0 := halX_deg hal_eq2
       have hsm0 : smR = 0 := by dsimp only [smR]; rw [hal_eq2]; ring
       have huMA0 : uMinus cAR = 0 := by dsimp only [uMinus, xLine]; rw [hal_eq2, hbe0]; ring
       have huMB0 : uMinus cBR = 0 := by dsimp only [uMinus, xLine]; rw [hal_eq2, hbe0]; ring
-      have hfn0 : (fun c => bR * (smR * S_iso_deriv (uMinus c))) = fun _ => 0 := by
+      have hfn0 : (fun c => bR * (smR * SIsoDeriv (uMinus c))) = fun _ => 0 := by
         funext c; rw [hsm0]; ring
-      have hval0 : bR * (smR ^ 2 * S_iso_deriv2 0) = 0 := by rw [hsm0]; ring
+      have hval0 : bR * (smR ^ 2 * SIsoDeriv2 0) = 0 := by rw [hsm0]; ring
       have hnk0 : ¬IsIsoKnot 0 := by
-        unfold IsIsoKnot a1_iso a2_iso; norm_num
+        unfold IsIsoKnot a1Iso a2Iso; norm_num
       refine ⟨by rw [hfn0, hval0]; exact hasDerivAt_const x 0, ?_⟩
       exact hd2MB_fn 0 ⟨le_of_eq huMA0, le_of_eq huMB0.symm⟩ hnk0
     · rw [ite_eq_right hal_lt2.ne]
@@ -896,8 +901,8 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
         have hd_xL : HasDerivAt xLine alXR x := by
           simpa [xLine] using ((hasDerivAt_id x).const_mul alXR).add_const beXR
         exact (hasDerivAt_id x).sub (hd_xL.div_const 2)
-      have hd2_SM : HasDerivAt (fun c => bR * (smR * S_iso_deriv (uMinus c)))
-          (bR * (smR ^ 2 * S_iso_deriv2 (uMinus x))) x := by
+      have hd2_SM : HasDerivAt (fun c => bR * (smR * SIsoDeriv (uMinus c)))
+          (bR * (smR ^ 2 * SIsoDeriv2 (uMinus x))) x := by
         have hc1 := (S_iso_hasDeriv2_off_knots huM_pos
           (huM_bounds x hx_cc).2.1 huM_nk).comp x hd_uMx
         exact ((hc1.const_mul smR).const_mul bR).congr_deriv (by ring)
@@ -919,25 +924,25 @@ private theorem evalHLineSingle_sound
     (hcAB : cA.mid ≤ cM.mid ∧ cM.mid ≤ cB.mid)
     (hcDom : 1 / 512 ≤ cA.mid ∧ cB.mid ≤ 1 / 2)
     (hhC : Bmem hC (max (cB.mid - cM.mid) (cM.mid - cA.mid)))
-    (hscM : Bmem scM (S_iso cM.mid))
-    (hsdcM : Bmem sdcM (S_iso_deriv cM.mid))
+    (hscM : Bmem scM (SIso cM.mid))
+    (hsdcM : Bmem sdcM (SIsoDeriv cM.mid))
     (halX : Bmem alphaX alXR) (hbeX : Bmem betaX beXR)
     (haB : Bmem aB aR) (hbB : Bmem bB bR) (hc0B : Bmem c0B c0R)
-    (hsupM : Bmem supMB (S_iso (cM.mid + (alXR * cM.mid + beXR) / 2)))
-    (hsdupM : Bmem sdupMB (S_iso_deriv (cM.mid + (alXR * cM.mid + beXR) / 2)))
-    (hsumM : Bmem sumMB (S_iso (cM.mid - (alXR * cM.mid + beXR) / 2)))
-    (hsdumM : Bmem sdumMB (S_iso_deriv (cM.mid - (alXR * cM.mid + beXR) / 2)))
+    (hsupM : Bmem supMB (SIso (cM.mid + (alXR * cM.mid + beXR) / 2)))
+    (hsdupM : Bmem sdupMB (SIsoDeriv (cM.mid + (alXR * cM.mid + beXR) / 2)))
+    (hsumM : Bmem sumMB (SIso (cM.mid - (alXR * cM.mid + beXR) / 2)))
+    (hsdumM : Bmem sdumMB (SIsoDeriv (cM.mid - (alXR * cM.mid + beXR) / 2)))
     (halX_rng : 0 ≤ alXR ∧ alXR ≤ 2)
     (halX_deg : alXR = 2 → beXR = 0)
     (hx_rng : ∀ c ∈ Set.Icc cA.mid cB.mid,
       0 < alXR * c + beXR ∧ alXR * c + beXR ≤ min (2 * c) (3 / 8))
-    (hd2C_fn : ∀ u ∈ Set.Icc cA.mid cB.mid, ¬IsIsoKnot u → Bmem d2C (S_iso_deriv2 u))
+    (hd2C_fn : ∀ u ∈ Set.Icc cA.mid cB.mid, ¬IsIsoKnot u → Bmem d2C (SIsoDeriv2 u))
     (hd2PB_fn : ∀ u ∈ Set.Icc (cA.mid + (alXR * cA.mid + beXR) / 2)
                               (cB.mid + (alXR * cB.mid + beXR) / 2),
-      ¬IsIsoKnot u → Bmem d2PB (S_iso_deriv2 u))
+      ¬IsIsoKnot u → Bmem d2PB (SIsoDeriv2 u))
     (hd2MB_fn : ∀ u ∈ Set.Icc (cA.mid - (alXR * cA.mid + beXR) / 2)
                               (cB.mid - (alXR * cB.mid + beXR) / 2),
-      ¬IsIsoKnot u → Bmem d2MB (S_iso_deriv2 u))
+      ¬IsIsoKnot u → Bmem d2MB (SIsoDeriv2 u))
     (hQPos : B.pos (quadMinSym
       (B.sub (B.add (B.add (B.mul aB supMB) (B.mul bB sumMB))
                     (B.mul c0B (B.add (B.mul alphaX cM) betaX))) scM)
@@ -949,8 +954,8 @@ private theorem evalHLineSingle_sound
              d2C).lowerBall
       hC) = true) :
     ∀ c ∈ Set.Icc cA.mid cB.mid,
-      S_iso c < aR * S_iso (c + (alXR * c + beXR) / 2) +
-                bR * S_iso (c - (alXR * c + beXR) / 2) +
+      SIso c < aR * SIso (c + (alXR * c + beXR) / 2) +
+                bR * SIso (c - (alXR * c + beXR) / 2) +
                 c0R * (alXR * c + beXR) := by
   classical
   let cAR := cA.mid
@@ -1001,10 +1006,10 @@ private theorem evalHLineSingle_sound
   have hBM_xM : Bmem (B.add (B.mul alphaX cM) betaX) (xLine cMR) :=
     Bmem_add (Bmem_mul halX hBM_cM) hbeX
   let H : ℝ → ℝ := fun c =>
-    aR * S_iso (uPlus c) + bR * S_iso (uMinus c) + c0R * xLine c - S_iso c
+    aR * SIso (uPlus c) + bR * SIso (uMinus c) + c0R * xLine c - SIso c
   let H' : ℝ → ℝ := fun c =>
-    aR * (spR * S_iso_deriv (uPlus c)) + bR * (smR * S_iso_deriv (uMinus c)) +
-      c0R * alXR - S_iso_deriv c
+    aR * (spR * SIsoDeriv (uPlus c)) + bR * (smR * SIsoDeriv (uMinus c)) +
+      c0R * alXR - SIsoDeriv c
   have hBM_hM : Bmem
       (B.sub (B.add (B.add (B.mul aB supMB) (B.mul bB sumMB))
                     (B.mul c0B (B.add (B.mul alphaX cM) betaX))) scM)
@@ -1046,15 +1051,15 @@ private theorem evalHLineSingle_sound
       ((hasDerivAt_id x).add (hd_xLine.div_const 2)).hasDerivWithinAt
     have hd_uM : HasDerivWithinAt uMinus smR (Set.Icc cAR cBR) x :=
       ((hasDerivAt_id x).sub (hd_xLine.div_const 2)).hasDerivWithinAt
-    have hd_SP : HasDerivWithinAt (fun y => S_iso (uPlus y)) (S_iso_deriv (uPlus x) * spR)
+    have hd_SP : HasDerivWithinAt (fun y => SIso (uPlus y)) (SIsoDeriv (uPlus x) * spR)
         (Set.Icc cAR cBR) x :=
       (S_iso_hasDerivWithinAt_Icc huPx01).comp x hd_uP fun y hy =>
         ⟨(huP_bounds y hy).1.le, (huP_bounds y hy).2.1.le⟩
-    have hd_SM : HasDerivWithinAt (fun y => S_iso (uMinus y)) (S_iso_deriv (uMinus x) * smR)
+    have hd_SM : HasDerivWithinAt (fun y => SIso (uMinus y)) (SIsoDeriv (uMinus x) * smR)
         (Set.Icc cAR cBR) x :=
       (S_iso_hasDerivWithinAt_Icc huMx01).comp x hd_uM fun y hy =>
         ⟨(huM_bounds y hy).1, (huM_bounds y hy).2.1.le⟩
-    have hd_Sc : HasDerivWithinAt S_iso (S_iso_deriv x) (Set.Icc cAR cBR) x :=
+    have hd_Sc : HasDerivWithinAt SIso (SIsoDeriv x) (Set.Icc cAR cBR) x :=
       (S_iso_hasDerivWithinAt_Icc hx01).mono fun y ⟨hy1, hy2⟩ =>
         ⟨by linarith only [hcDom1, hy1], by linarith only [hy2, hcDom2]⟩
     have hd_lin : HasDerivWithinAt (fun y => c0R * xLine y) (c0R * alXR) (Set.Icc cAR cBR) x :=
@@ -1064,26 +1069,26 @@ private theorem evalHLineSingle_sound
   have hH'_cont : ContinuousOn H' (Set.Icc cAR cBR) := by
     have hcont : Continuous H' := by
       dsimp only [H', uPlus, uMinus, xLine]
-      have hcP : Continuous (fun c => S_iso_deriv (c + (alXR * c + beXR) / 2)) :=
+      have hcP : Continuous (fun c => SIsoDeriv (c + (alXR * c + beXR) / 2)) :=
         S_iso_deriv_continuous.comp (continuous_id.add
           (((continuous_const.mul continuous_id).add continuous_const).div_const 2))
-      have hcM' : Continuous (fun c => S_iso_deriv (c - (alXR * c + beXR) / 2)) :=
+      have hcM' : Continuous (fun c => SIsoDeriv (c - (alXR * c + beXR) / 2)) :=
         S_iso_deriv_continuous.comp (continuous_id.sub
           (((continuous_const.mul continuous_id).add continuous_const).div_const 2))
       exact (((continuous_const.mul (continuous_const.mul hcP)).add
               (continuous_const.mul (continuous_const.mul hcM'))).add
               continuous_const).sub S_iso_deriv_continuous
     exact hcont.continuousOn
-  let knots4 : Finset ℝ := {a1_iso, a2_iso, 1 - a2_iso, 1 - a1_iso}
+  let knots4 : Finset ℝ := {a1Iso, a2Iso, 1 - a2Iso, 1 - a1Iso}
   have hmem_knots4 : ∀ u : ℝ, IsIsoKnot u ↔ u ∈ knots4 := by
     intro u; unfold IsIsoKnot; simp [knots4]
   let K : Finset ℝ :=
     knots4 ∪ knots4.image (fun k => (k - beXR / 2) / spR) ∪
     knots4.image (fun k => (k + beXR / 2) / smR)
   let H'' : ℝ → ℝ := fun c =>
-    aR * (spR ^ 2 * S_iso_deriv2 (uPlus c)) +
-    bR * (smR ^ 2 * (if alXR = 2 then S_iso_deriv2 0 else S_iso_deriv2 (uMinus c))) -
-    S_iso_deriv2 c
+    aR * (spR ^ 2 * SIsoDeriv2 (uPlus c)) +
+    bR * (smR ^ 2 * (if alXR = 2 then SIsoDeriv2 0 else SIsoDeriv2 (uMinus c))) -
+    SIsoDeriv2 c
   have hC2 : ∀ x ∈ Set.Ioo cAR cBR, x ∉ K → HasDerivAt H' (H'' x) x ∧ L2 ≤ H'' x := by
     exact certifiedLineCurvature cA cB d2C alphaX aB bB d2PB d2MB alXR beXR aR bR c0R haB hbB
       halX_deg hd2C_fn hd2PB_fn hd2MB_fn hal2 hsp_pos hcDom1 hcDom2 huP_bounds huM_bounds hcA_mem
@@ -1111,8 +1116,8 @@ private theorem evalHLinePairPos_sound
     (hcAB : cA.mid ≤ cM.mid ∧ cM.mid ≤ cB.mid)
     (hcDom : 1 / 512 ≤ cA.mid ∧ cB.mid ≤ 1 / 2)
     (hhC : Bmem hC (max (cB.mid - cM.mid) (cM.mid - cA.mid)))
-    (hscM : Bmem scM (S_iso cM.mid))
-    (hsdcM : Bmem sdcM (S_iso_deriv cM.mid))
+    (hscM : Bmem scM (SIso cM.mid))
+    (hsdcM : Bmem sdcM (SIsoDeriv cM.mid))
     (halX : Bmem alphaX alXR) (hbeX : Bmem betaX beXR)
     (haLo : Bmem aLo aLoR) (hbLo : Bmem bLo bLoR)
     (haHi : Bmem aHi aHiR) (hbHi : Bmem bHi bHiR) (hc0 : Bmem c0 c0R)
@@ -1120,14 +1125,14 @@ private theorem evalHLinePairPos_sound
     (halX_deg : alXR = 2 → beXR = 0)
     (hx_rng : ∀ c ∈ Set.Icc cA.mid cB.mid,
       0 < alXR * c + beXR ∧ alXR * c + beXR ≤ min (2 * c) (3 / 8))
-    (hd2C_fn : ∀ u ∈ Set.Icc cA.mid cB.mid, ¬IsIsoKnot u → Bmem d2C (S_iso_deriv2 u))
+    (hd2C_fn : ∀ u ∈ Set.Icc cA.mid cB.mid, ¬IsIsoKnot u → Bmem d2C (SIsoDeriv2 u))
     (hEval : evalHLinePairPos cA cB cM hC scM sdcM d2C alphaX betaX aLo bLo aHi bHi c0 = true) :
     ∀ c ∈ Set.Icc cA.mid cB.mid,
-      S_iso c < aLoR * S_iso (c + (alXR * c + beXR) / 2) +
-                bLoR * S_iso (c - (alXR * c + beXR) / 2) +
+      SIso c < aLoR * SIso (c + (alXR * c + beXR) / 2) +
+                bLoR * SIso (c - (alXR * c + beXR) / 2) +
                 c0R * (alXR * c + beXR) ∧
-      S_iso c < aHiR * S_iso (c + (alXR * c + beXR) / 2) +
-                bHiR * S_iso (c - (alXR * c + beXR) / 2) +
+      SIso c < aHiR * SIso (c + (alXR * c + beXR) / 2) +
+                bHiR * SIso (c - (alXR * c + beXR) / 2) +
                 c0R * (alXR * c + beXR) := by
   let xLine : ℝ → ℝ := fun c => alXR * c + beXR
   let uPlus : ℝ → ℝ := fun c => c + xLine c / 2
@@ -1183,7 +1188,7 @@ private theorem evalHLinePairPos_sound
   have hd2PB_fn : ∀ u ∈ Set.Icc (uPlus cA.mid) (uPlus cB.mid), ¬IsIsoKnot u →
       Bmem (SD2EnclTab (B.add cA (B.div (B.add (B.mul alphaX cA) betaX) B.two))
                        (B.add cB (B.div (B.add (B.mul alphaX cB) betaX) B.two)))
-           (S_iso_deriv2 u) :=
+           (SIsoDeriv2 u) :=
     fun u hu hnk => SD2EnclTab_sound hBM_upA hBM_upB
       ⟨(huP_01 cA.mid hcA_mem).1, (huP_01 cB.mid hcB_mem).2⟩ hu hnk
   have hd2MB_fn : ∀ u ∈ Set.Icc (uMinus cA.mid) (uMinus cB.mid), ¬IsIsoKnot u →
@@ -1191,7 +1196,7 @@ private theorem evalHLinePairPos_sound
                               (B.sub cB (B.div (B.add (B.mul alphaX cB) betaX) B.two)))
                        (B.max (B.sub cA (B.div (B.add (B.mul alphaX cA) betaX) B.two))
                               (B.sub cB (B.div (B.add (B.mul alphaX cB) betaX) B.two))))
-           (S_iso_deriv2 u) :=
+           (SIsoDeriv2 u) :=
     fun u hu hnk => SD2EnclTab_sound hBM_umMin hBM_umMax
       ⟨(huM_01 cA.mid hcA_mem).1, (huM_01 cB.mid hcB_mem).2⟩ hu hnk
   unfold evalHLinePairPos at hEval
@@ -1211,20 +1216,20 @@ private theorem theta_concave_interp {aR bR c0R c xA xB lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1)
     (huPA : c + xA / 2 ∈ Set.Icc (0 : ℝ) 1) (huPB : c + xB / 2 ∈ Set.Icc (0 : ℝ) 1)
     (huMA : c - xA / 2 ∈ Set.Icc (0 : ℝ) 1) (huMB : c - xB / 2 ∈ Set.Icc (0 : ℝ) 1)
-    (hPosA : S_iso c < aR * S_iso (c + xA / 2) + bR * S_iso (c - xA / 2) + c0R * xA)
-    (hPosB : S_iso c < aR * S_iso (c + xB / 2) + bR * S_iso (c - xB / 2) + c0R * xB) :
+    (hPosA : SIso c < aR * SIso (c + xA / 2) + bR * SIso (c - xA / 2) + c0R * xA)
+    (hPosB : SIso c < aR * SIso (c + xB / 2) + bR * SIso (c - xB / 2) + c0R * xB) :
     let x := (1 - lam) * xA + lam * xB
-    S_iso c < aR * S_iso (c + x / 2) + bR * S_iso (c - x / 2) + c0R * x := by
+    SIso c < aR * SIso (c + x / 2) + bR * SIso (c - x / 2) + c0R * x := by
   intro x
   have h1ml : 0 ≤ 1 - lam := by linarith only [hlam1]
   have hsum1 : (1 - lam) + lam = 1 := by ring
-  have hconcP : (1 - lam) * S_iso (c + xA / 2) + lam * S_iso (c + xB / 2) ≤ S_iso (c + x / 2) := by
+  have hconcP : (1 - lam) * SIso (c + xA / 2) + lam * SIso (c + xB / 2) ≤ SIso (c + x / 2) := by
     have h := S_iso_concaveOn.2 huPA huPB h1ml hlam0 hsum1
     simp only [smul_eq_mul] at h
     have harg : (1 - lam) * (c + xA / 2) + lam * (c + xB / 2) = c + x / 2 := by
       dsimp only [x]; ring
     rwa [harg] at h
-  have hconcM : (1 - lam) * S_iso (c - xA / 2) + lam * S_iso (c - xB / 2) ≤ S_iso (c - x / 2) := by
+  have hconcM : (1 - lam) * SIso (c - xA / 2) + lam * SIso (c - xB / 2) ≤ SIso (c - x / 2) := by
     have h := S_iso_concaveOn.2 huMA huMB h1ml hlam0 hsum1
     simp only [smul_eq_mul] at h
     have harg : (1 - lam) * (c - xA / 2) + lam * (c - xB / 2) = c - x / 2 := by
@@ -1232,9 +1237,9 @@ private theorem theta_concave_interp {aR bR c0R c xA xB lam : ℝ}
     rwa [harg] at h
   have hmA := mul_le_mul_of_nonneg_left hconcP ha
   have hmB := mul_le_mul_of_nonneg_left hconcM hb
-  let FA := aR * S_iso (c + xA / 2) + bR * S_iso (c - xA / 2) + c0R * xA
-  let FB := aR * S_iso (c + xB / 2) + bR * S_iso (c - xB / 2) + c0R * xB
-  have hmin : S_iso c < min FA FB := lt_min hPosA hPosB
+  let FA := aR * SIso (c + xA / 2) + bR * SIso (c - xA / 2) + c0R * xA
+  let FB := aR * SIso (c + xB / 2) + bR * SIso (c - xB / 2) + c0R * xB
+  have hmin : SIso c < min FA FB := lt_min hPosA hPosB
   have hcomb : min FA FB ≤ (1 - lam) * FA + lam * FB := by
     have h1 := mul_le_mul_of_nonneg_left (min_le_left FA FB) h1ml
     have h2 := mul_le_mul_of_nonneg_left (min_le_right FA FB) hlam0
@@ -1314,26 +1319,26 @@ private theorem certifiedLeafInterpolation
       let u1 : B := uOfNat32 u1N;
       let u1R : ℝ := u1.mid;
       let t1R : ℝ := √(1 - u1R ^ 2);
-      let sHiR : ℝ := s_real b.dHiR;
-      0 < cs_c1 b.alR b.muR b.lamR t1R sHiR)
+      let sHiR : ℝ := sReal b.dHiR;
+      0 < csC1 b.alR b.muR b.lamR t1R sHiR)
     (hc1_2 :
       let u2 : B := uOfNat32 u2N;
       let u2R : ℝ := u2.mid;
       let t2R : ℝ := √(1 - u2R ^ 2);
-      let sHiR : ℝ := s_real b.dHiR;
-      0 < cs_c1 b.alR b.muR b.lamR t2R sHiR)
+      let sHiR : ℝ := sReal b.dHiR;
+      0 < csC1 b.alR b.muR b.lamR t2R sHiR)
     (hc2_1 :
       let u1 : B := uOfNat32 u1N;
       let u1R : ℝ := u1.mid;
       let t1R : ℝ := √(1 - u1R ^ 2);
-      let sLoR : ℝ := s_real b.dLoR;
-      0 < cs_c2 b.alR b.muR b.lamR t1R sLoR)
+      let sLoR : ℝ := sReal b.dLoR;
+      0 < csC2 b.alR b.muR b.lamR t1R sLoR)
     (hc2_2 :
       let u2 : B := uOfNat32 u2N;
       let u2R : ℝ := u2.mid;
       let t2R : ℝ := √(1 - u2R ^ 2);
-      let sLoR : ℝ := s_real b.dLoR;
-      0 < cs_c2 b.alR b.muR b.lamR t2R sLoR)
+      let sLoR : ℝ := sReal b.dLoR;
+      0 < csC2 b.alR b.muR b.lamR t2R sLoR)
     (hcDom_leaf : 1 / 512 ≤ cA.mid ∧ cB.mid ≤ 1 / 2)
     (hprA : (0 ≤ thA.mid * atSlope.mid ∧ thA.mid * atSlope.mid ≤ 2) ∧
       (thA.mid * atSlope.mid = 2 →
@@ -1362,43 +1367,43 @@ private theorem certifiedLeafInterpolation
       let u2R : ℝ := u2.mid;
       let t1R : ℝ := √(1 - u1R ^ 2);
       let t2R : ℝ := √(1 - u2R ^ 2);
-      let sLoR : ℝ := s_real b.dLoR;
-      let sHiR : ℝ := s_real b.dHiR;
+      let sLoR : ℝ := sReal b.dLoR;
+      let sHiR : ℝ := sReal b.dHiR;
       ∀ c ∈ Set.Icc cA.mid cB.mid,
-        S_iso c <
-            √(cs_c1 b.alR b.muR b.lamR t1R sLoR *
-                      cs_c2 b.alR b.muR b.lamR t2R sLoR) *
-                  S_iso
+        SIso c <
+            √(csC1 b.alR b.muR b.lamR t1R sLoR *
+                      csC2 b.alR b.muR b.lamR t2R sLoR) *
+                  SIso
                     (c +
                       (thA.mid * atSlope.mid * c +
                           (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                         2) +
-                √(cs_c2 b.alR b.muR b.lamR t1R sLoR *
-                      cs_c1 b.alR b.muR b.lamR t2R sLoR) *
-                  S_iso
+                √(csC2 b.alR b.muR b.lamR t1R sLoR *
+                      csC1 b.alR b.muR b.lamR t2R sLoR) *
+                  SIso
                     (c -
                       (thA.mid * atSlope.mid * c +
                           (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                         2) +
-              √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
                 (thA.mid * atSlope.mid * c +
                   (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) ∧
-          S_iso c <
-            √(cs_c1 b.alR b.muR b.lamR t1R sHiR *
-                      cs_c2 b.alR b.muR b.lamR t2R sHiR) *
-                  S_iso
+          SIso c <
+            √(csC1 b.alR b.muR b.lamR t1R sHiR *
+                      csC2 b.alR b.muR b.lamR t2R sHiR) *
+                  SIso
                     (c +
                       (thA.mid * atSlope.mid * c +
                           (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                         2) +
-                √(cs_c2 b.alR b.muR b.lamR t1R sHiR *
-                      cs_c1 b.alR b.muR b.lamR t2R sHiR) *
-                  S_iso
+                √(csC2 b.alR b.muR b.lamR t1R sHiR *
+                      csC1 b.alR b.muR b.lamR t2R sHiR) *
+                  SIso
                     (c -
                       (thA.mid * atSlope.mid * c +
                           (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                         2) +
-              √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
                 (thA.mid * atSlope.mid * c +
                   (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)))
     (hPosB :
@@ -1408,151 +1413,151 @@ private theorem certifiedLeafInterpolation
       let u2R : ℝ := u2.mid;
       let t1R : ℝ := √(1 - u1R ^ 2);
       let t2R : ℝ := √(1 - u2R ^ 2);
-      let sLoR : ℝ := s_real b.dLoR;
-      let sHiR : ℝ := s_real b.dHiR;
+      let sLoR : ℝ := sReal b.dLoR;
+      let sHiR : ℝ := sReal b.dHiR;
       ∀ c ∈ Set.Icc cA.mid cB.mid,
-        S_iso c <
-            √(cs_c1 b.alR b.muR b.lamR t1R sLoR *
-                      cs_c2 b.alR b.muR b.lamR t2R sLoR) *
-                  S_iso
+        SIso c <
+            √(csC1 b.alR b.muR b.lamR t1R sLoR *
+                      csC2 b.alR b.muR b.lamR t2R sLoR) *
+                  SIso
                     (c +
                       (thB.mid * atSlope.mid * c +
                           (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                         2) +
-                √(cs_c2 b.alR b.muR b.lamR t1R sLoR *
-                      cs_c1 b.alR b.muR b.lamR t2R sLoR) *
-                  S_iso
+                √(csC2 b.alR b.muR b.lamR t1R sLoR *
+                      csC1 b.alR b.muR b.lamR t2R sLoR) *
+                  SIso
                     (c -
                       (thB.mid * atSlope.mid * c +
                           (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                         2) +
-              √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
                 (thB.mid * atSlope.mid * c +
                   (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) ∧
-          S_iso c <
-            √(cs_c1 b.alR b.muR b.lamR t1R sHiR *
-                      cs_c2 b.alR b.muR b.lamR t2R sHiR) *
-                  S_iso
+          SIso c <
+            √(csC1 b.alR b.muR b.lamR t1R sHiR *
+                      csC2 b.alR b.muR b.lamR t2R sHiR) *
+                  SIso
                     (c +
                       (thB.mid * atSlope.mid * c +
                           (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                         2) +
-                √(cs_c2 b.alR b.muR b.lamR t1R sHiR *
-                      cs_c1 b.alR b.muR b.lamR t2R sHiR) *
-                  S_iso
+                √(csC2 b.alR b.muR b.lamR t1R sHiR *
+                      csC1 b.alR b.muR b.lamR t2R sHiR) *
+                  SIso
                     (c -
                       (thB.mid * atSlope.mid * c +
                           (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                         2) +
-              √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+              √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
                 (thB.mid * atSlope.mid * c +
                   (xBotR * (1 - thB.mid) + thB.mid * btInt.mid))) :
     ∀ (c th : ℝ),
       cA.mid ≤ c ∧ c ≤ cB.mid →
         thA.mid ≤ th ∧ th ≤ thB.mid →
           let x := xBotR * (1 - th) + th * (atSlope.mid * c + btInt.mid);
-          let sLo := s_real b.dLoR;
-          let sHi := s_real b.dHiR;
+          let sLo := sReal b.dLoR;
+          let sHi := sReal b.dHiR;
           ∃ t1 ∈ Set.Ico 0 1,
             ∃ t2 ∈ Set.Ico 0 1,
-              0 < cs_c1 b.alR b.muR b.lamR t1 sHi ∧
-                0 < cs_c1 b.alR b.muR b.lamR t2 sHi ∧
-                  0 < cs_c2 b.alR b.muR b.lamR t1 sLo ∧
-                    0 < cs_c2 b.alR b.muR b.lamR t2 sLo ∧
-                      S_iso c <
-                          cs_A b t1 t2 sLo * S_iso (c + x / 2) +
-                              cs_B b t1 t2 sLo * S_iso (c - x / 2) +
-                            cs_C0 b t1 t2 * x ∧
-                        S_iso c <
-                          cs_A b t1 t2 sHi * S_iso (c + x / 2) +
-                              cs_B b t1 t2 sHi * S_iso (c - x / 2) +
-                            cs_C0 b t1 t2 * x := by
+              0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+                0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
+                  0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+                    0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
+                      SIso c <
+                          csA b t1 t2 sLo * SIso (c + x / 2) +
+                              csB b t1 t2 sLo * SIso (c - x / 2) +
+                            csBandConstant b t1 t2 * x ∧
+                        SIso c <
+                          csA b t1 t2 sHi * SIso (c + x / 2) +
+                              csB b t1 t2 sHi * SIso (c - x / 2) +
+                            csBandConstant b t1 t2 * x := by
   let u1 : B := uOfNat32 u1N
   let u2 : B := uOfNat32 u2N
   let u1R : ℝ := u1.mid
   let u2R : ℝ := u2.mid
   let t1R : ℝ := √(1 - u1R ^ 2)
   let t2R : ℝ := √(1 - u2R ^ 2)
-  let sLoR : ℝ := s_real b.dLoR
-  let sHiR : ℝ := s_real b.dHiR
+  let sLoR : ℝ := sReal b.dLoR
+  let sHiR : ℝ := sReal b.dHiR
   change t1R ∈ Set.Ico 0 1 at ht1_mem
   change t2R ∈ Set.Ico 0 1 at ht2_mem
-  change 0 < cs_c1 b.alR b.muR b.lamR t1R sHiR at hc1_1
-  change 0 < cs_c1 b.alR b.muR b.lamR t2R sHiR at hc1_2
-  change 0 < cs_c2 b.alR b.muR b.lamR t1R sLoR at hc2_1
-  change 0 < cs_c2 b.alR b.muR b.lamR t2R sLoR at hc2_2
+  change 0 < csC1 b.alR b.muR b.lamR t1R sHiR at hc1_1
+  change 0 < csC1 b.alR b.muR b.lamR t2R sHiR at hc1_2
+  change 0 < csC2 b.alR b.muR b.lamR t1R sLoR at hc2_1
+  change 0 < csC2 b.alR b.muR b.lamR t2R sLoR at hc2_2
   change ∀ c ∈ Set.Icc cA.mid cB.mid,
-    S_iso c <
-        √(cs_c1 b.alR b.muR b.lamR t1R sLoR *
-                  cs_c2 b.alR b.muR b.lamR t2R sLoR) *
-              S_iso
+    SIso c <
+        √(csC1 b.alR b.muR b.lamR t1R sLoR *
+                  csC2 b.alR b.muR b.lamR t2R sLoR) *
+              SIso
                 (c +
                   (thA.mid * atSlope.mid * c +
                       (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                     2) +
-            √(cs_c2 b.alR b.muR b.lamR t1R sLoR *
-                  cs_c1 b.alR b.muR b.lamR t2R sLoR) *
-              S_iso
+            √(csC2 b.alR b.muR b.lamR t1R sLoR *
+                  csC1 b.alR b.muR b.lamR t2R sLoR) *
+              SIso
                 (c -
                   (thA.mid * atSlope.mid * c +
                       (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                     2) +
-          √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
             (thA.mid * atSlope.mid * c +
               (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) ∧
-      S_iso c <
-        √(cs_c1 b.alR b.muR b.lamR t1R sHiR *
-                  cs_c2 b.alR b.muR b.lamR t2R sHiR) *
-              S_iso
+      SIso c <
+        √(csC1 b.alR b.muR b.lamR t1R sHiR *
+                  csC2 b.alR b.muR b.lamR t2R sHiR) *
+              SIso
                 (c +
                   (thA.mid * atSlope.mid * c +
                       (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                     2) +
-            √(cs_c2 b.alR b.muR b.lamR t1R sHiR *
-                  cs_c1 b.alR b.muR b.lamR t2R sHiR) *
-              S_iso
+            √(csC2 b.alR b.muR b.lamR t1R sHiR *
+                  csC1 b.alR b.muR b.lamR t2R sHiR) *
+              SIso
                 (c -
                   (thA.mid * atSlope.mid * c +
                       (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) /
                     2) +
-          √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
             (thA.mid * atSlope.mid * c +
               (xBotR * (1 - thA.mid) + thA.mid * btInt.mid)) at hPosA
   change ∀ c ∈ Set.Icc cA.mid cB.mid,
-    S_iso c <
-        √(cs_c1 b.alR b.muR b.lamR t1R sLoR *
-                  cs_c2 b.alR b.muR b.lamR t2R sLoR) *
-              S_iso
+    SIso c <
+        √(csC1 b.alR b.muR b.lamR t1R sLoR *
+                  csC2 b.alR b.muR b.lamR t2R sLoR) *
+              SIso
                 (c +
                   (thB.mid * atSlope.mid * c +
                       (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                     2) +
-            √(cs_c2 b.alR b.muR b.lamR t1R sLoR *
-                  cs_c1 b.alR b.muR b.lamR t2R sLoR) *
-              S_iso
+            √(csC2 b.alR b.muR b.lamR t1R sLoR *
+                  csC1 b.alR b.muR b.lamR t2R sLoR) *
+              SIso
                 (c -
                   (thB.mid * atSlope.mid * c +
                       (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                     2) +
-          √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
             (thB.mid * atSlope.mid * c +
               (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) ∧
-      S_iso c <
-        √(cs_c1 b.alR b.muR b.lamR t1R sHiR *
-                  cs_c2 b.alR b.muR b.lamR t2R sHiR) *
-              S_iso
+      SIso c <
+        √(csC1 b.alR b.muR b.lamR t1R sHiR *
+                  csC2 b.alR b.muR b.lamR t2R sHiR) *
+              SIso
                 (c +
                   (thB.mid * atSlope.mid * c +
                       (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                     2) +
-            √(cs_c2 b.alR b.muR b.lamR t1R sHiR *
-                  cs_c1 b.alR b.muR b.lamR t2R sHiR) *
-              S_iso
+            √(csC2 b.alR b.muR b.lamR t1R sHiR *
+                  csC1 b.alR b.muR b.lamR t2R sHiR) *
+              SIso
                 (c -
                   (thB.mid * atSlope.mid * c +
                       (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) /
                     2) +
-          √(cs_c0 b.muR b.lamR t1R * cs_c0 b.muR b.lamR t2R) *
+          √(csConstant b.muR b.lamR t1R * csConstant b.muR b.lamR t2R) *
             (thB.mid * atSlope.mid * c +
               (xBotR * (1 - thB.mid) + thB.mid * btInt.mid)) at hPosB
   intro c th hc hth
@@ -1609,8 +1614,8 @@ private theorem certifiedLeafInterpolation
 private theorem checkC4Leaf_sound_aux {b : BandSpec}
     {sLoB sHiB alB muB lamB atSlope btInt xBot cLo cHi cA cB thA thB : B}
     {xBotR : ℝ} {u1N u2N : Nat}
-    (hsLo : Bmem sLoB (s_real b.dLoR))
-    (hsHi : Bmem sHiB (s_real b.dHiR))
+    (hsLo : Bmem sLoB (sReal b.dLoR))
+    (hsHi : Bmem sHiB (sReal b.dHiR))
     (hal : Bmem alB b.alR) (hmu : Bmem muB b.muR) (hlam_b : Bmem lamB b.lamR)
     (hat : ExactBall atSlope) (hbt : ExactBall btInt)
     (hxBot : Bmem xBot xBotR) (hxBot_pos : 0 < xBotR)
@@ -1628,17 +1633,17 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
       atSlope btInt xBot cA cB thA thB u1N u2N = true) :
     ∀ c th, (cA.mid ≤ c ∧ c ≤ cB.mid) → (thA.mid ≤ th ∧ th ≤ thB.mid) →
       let x := xBotR * (1 - th) + th * (atSlope.mid * c + btInt.mid)
-      let sLo := s_real b.dLoR
-      let sHi := s_real b.dHiR
+      let sLo := sReal b.dLoR
+      let sHi := sReal b.dHiR
       ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1,
-        0 < cs_c1 b.alR b.muR b.lamR t1 sHi ∧
-        0 < cs_c1 b.alR b.muR b.lamR t2 sHi ∧
-        0 < cs_c2 b.alR b.muR b.lamR t1 sLo ∧
-        0 < cs_c2 b.alR b.muR b.lamR t2 sLo ∧
-        S_iso c < cs_A b t1 t2 sLo * S_iso (c + x / 2) + cs_B b t1 t2 sLo * S_iso (c - x / 2) +
-          cs_C0 b t1 t2 * x ∧
-        S_iso c < cs_A b t1 t2 sHi * S_iso (c + x / 2) + cs_B b t1 t2 sHi * S_iso (c - x / 2) +
-          cs_C0 b t1 t2 * x := by
+        0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+        0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
+        0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+        0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
+        SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) +
+          csBandConstant b t1 t2 * x ∧
+        SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
+          csBandConstant b t1 t2 * x := by
   unfold checkC4Leaf at hLeaf
   dsimp only [] at hLeaf
   obtain ⟨hokU, hrest1⟩ := band_eq_true_iff.mp hLeaf
@@ -1672,32 +1677,32 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
     calc t2R < Real.sqrt 1 := Real.sqrt_lt_sqrt (by linarith only [hu2_sq_lt1])
           (by nlinarith only [hu2_pos])
       _ = 1 := Real.sqrt_one
-  have hc0_eq1 : Real.sqrt (b.muR / b.lamR) * u1R = cs_c0 b.muR b.lamR t1R := by
-    unfold cs_c0
+  have hc0_eq1 : Real.sqrt (b.muR / b.lamR) * u1R = csConstant b.muR b.lamR t1R := by
+    unfold csConstant
     have h1 : 1 - t1R ^ 2 = u1R ^ 2 := by
       dsimp only [t1R]; rw [Real.sq_sqrt (by linarith only [hu1_sq_lt1])]; ring
     rw [h1, Real.sqrt_sq hu1_pos.le]
-  have hc0_eq2 : Real.sqrt (b.muR / b.lamR) * u2R = cs_c0 b.muR b.lamR t2R := by
-    unfold cs_c0
+  have hc0_eq2 : Real.sqrt (b.muR / b.lamR) * u2R = csConstant b.muR b.lamR t2R := by
+    unfold csConstant
     have h1 : 1 - t2R ^ 2 = u2R ^ 2 := by
       dsimp only [t2R]; rw [Real.sq_sqrt (by linarith only [hu2_sq_lt1])]; ring
     rw [h1, Real.sqrt_sq hu2_pos.le]
-  let sLoR := s_real b.dLoR
-  let sHiR := s_real b.dHiR
+  let sLoR := sReal b.dLoR
+  let sHiR := sReal b.dHiR
   have hBM_t1 : Bmem (B.sqrt (B.sub B.one (B.sq u1))) t1R :=
     Bmem_sqrt (Bmem_sub Bmem_one (Bmem_sq hBM_u1))
   have hBM_t2 : Bmem (B.sqrt (B.sub B.one (B.sq u2))) t2R :=
     Bmem_sqrt (Bmem_sub Bmem_one (Bmem_sq hBM_u2))
   have hBM_rml : Bmem (B.sqrt (B.div muB lamB)) (Real.sqrt (b.muR / b.lamR)) :=
     Bmem_sqrt (Bmem_div hmu hlam_b)
-  have hBM_c01 : Bmem (B.mul (B.sqrt (B.div muB lamB)) u1) (cs_c0 b.muR b.lamR t1R) := by
+  have hBM_c01 : Bmem (B.mul (B.sqrt (B.div muB lamB)) u1) (csConstant b.muR b.lamR t1R) := by
     rw [← hc0_eq1]; exact Bmem_mul hBM_rml hBM_u1
-  have hBM_c02 : Bmem (B.mul (B.sqrt (B.div muB lamB)) u2) (cs_c0 b.muR b.lamR t2R) := by
+  have hBM_c02 : Bmem (B.mul (B.sqrt (B.div muB lamB)) u2) (csConstant b.muR b.lamR t2R) := by
     rw [← hc0_eq2]; exact Bmem_mul hBM_rml hBM_u2
-  have hBM_fourL : Bmem fourL (4 * cL_real) := Bmem_mul Bmem_four Bmem_cL
-  have hBM_shLo : Bmem (B.div sLoB fourL) (sLoR / (4 * cL_real)) :=
+  have hBM_fourL : Bmem fourL (4 * cLReal) := Bmem_mul Bmem_four Bmem_cL
+  have hBM_shLo : Bmem (B.div sLoB fourL) (sLoR / (4 * cLReal)) :=
     Bmem_div hsLo hBM_fourL
-  have hBM_shHi : Bmem (B.div sHiB fourL) (sHiR / (4 * cL_real)) :=
+  have hBM_shHi : Bmem (B.div sHiB fourL) (sHiR / (4 * cLReal)) :=
     Bmem_div hsHi hBM_fourL
   have hBM_twoLam : Bmem (B.mul B.two lamB) (2 * b.lamR) := Bmem_mul Bmem_two hlam_b
   have hBM_omAl : Bmem (B.sub B.one alB) (1 - b.alR) := Bmem_sub Bmem_one hal
@@ -1708,73 +1713,73 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
       ((1 - t2R) / (2 * b.lamR)) :=
     Bmem_div (Bmem_sub Bmem_one hBM_t2) hBM_twoLam
   have hc1_eq : ∀ t s : ℝ,
-      1 / 2 - b.alR * ((1 - t) / (2 * b.lamR)) - (s / (4 * cL_real)) * cs_c0 b.muR b.lamR t =
-      cs_c1 b.alR b.muR b.lamR t s := fun t s => by unfold cs_c1; ring
+      1 / 2 - b.alR * ((1 - t) / (2 * b.lamR)) - (s / (4 * cLReal)) * csConstant b.muR b.lamR t =
+      csC1 b.alR b.muR b.lamR t s := fun t s => by unfold csC1; ring
   have hc2_eq : ∀ t s : ℝ,
-      1 / 2 - (1 - b.alR) * ((1 - t) / (2 * b.lamR)) + (s / (4 * cL_real)) * cs_c0 b.muR b.lamR t =
-      cs_c2 b.alR b.muR b.lamR t s := fun t s => by unfold cs_c2; ring
+      1 / 2 - (1 - b.alR) * ((1 - t) / (2 * b.lamR)) + (s / (4 * cLReal)) * csConstant b.muR b.lamR t =
+      csC2 b.alR b.muR b.lamR t s := fun t s => by unfold csC2; ring
   have hBM_c1Hi1 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u1)))) (B.mul
         B.two lamB))))
              (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
-      (cs_c1 b.alR b.muR b.lamR t1R sHiR) := by
+      (csC1 b.alR b.muR b.lamR t1R sHiR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d1)) (Bmem_mul hBM_shHi
       hBM_c01)
   have hBM_c1Hi2 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u2)))) (B.mul
         B.two lamB))))
              (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
-      (cs_c1 b.alR b.muR b.lamR t2R sHiR) := by
+      (csC1 b.alR b.muR b.lamR t2R sHiR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d2)) (Bmem_mul hBM_shHi
       hBM_c02)
   have hBM_c2Lo1 : Bmem
       (B.add (B.sub B.half (B.mul (B.sub B.one alB) (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq
         u1)))) (B.mul B.two lamB))))
              (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
-      (cs_c2 b.alR b.muR b.lamR t1R sLoR) := by
+      (csC2 b.alR b.muR b.lamR t1R sLoR) := by
     rw [← hc2_eq]; exact Bmem_add (Bmem_sub Bmem_half (Bmem_mul hBM_omAl hBM_d1)) (Bmem_mul
       hBM_shLo hBM_c01)
   have hBM_c2Lo2 : Bmem
       (B.add (B.sub B.half (B.mul (B.sub B.one alB) (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq
         u2)))) (B.mul B.two lamB))))
              (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
-      (cs_c2 b.alR b.muR b.lamR t2R sLoR) := by
+      (csC2 b.alR b.muR b.lamR t2R sLoR) := by
     rw [← hc2_eq]; exact Bmem_add (Bmem_sub Bmem_half (Bmem_mul hBM_omAl hBM_d2)) (Bmem_mul
       hBM_shLo hBM_c02)
   have hBM_c1Lo1 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u1)))) (B.mul
         B.two lamB))))
              (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
-      (cs_c1 b.alR b.muR b.lamR t1R sLoR) := by
+      (csC1 b.alR b.muR b.lamR t1R sLoR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d1)) (Bmem_mul hBM_shLo
       hBM_c01)
   have hBM_c1Lo2 : Bmem
       (B.sub (B.sub B.half (B.mul alB (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq u2)))) (B.mul
         B.two lamB))))
              (B.mul (B.div sLoB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
-      (cs_c1 b.alR b.muR b.lamR t2R sLoR) := by
+      (csC1 b.alR b.muR b.lamR t2R sLoR) := by
     rw [← hc1_eq]; exact Bmem_sub (Bmem_sub Bmem_half (Bmem_mul hal hBM_d2)) (Bmem_mul hBM_shLo
       hBM_c02)
   have hBM_c2Hi1 : Bmem
       (B.add (B.sub B.half (B.mul (B.sub B.one alB) (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq
         u1)))) (B.mul B.two lamB))))
              (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u1)))
-      (cs_c2 b.alR b.muR b.lamR t1R sHiR) := by
+      (csC2 b.alR b.muR b.lamR t1R sHiR) := by
     rw [← hc2_eq]; exact Bmem_add (Bmem_sub Bmem_half (Bmem_mul hBM_omAl hBM_d1)) (Bmem_mul
       hBM_shHi hBM_c01)
   have hBM_c2Hi2 : Bmem
       (B.add (B.sub B.half (B.mul (B.sub B.one alB) (B.div (B.sub B.one (B.sqrt (B.sub B.one (B.sq
         u2)))) (B.mul B.two lamB))))
              (B.mul (B.div sHiB fourL) (B.mul (B.sqrt (B.div muB lamB)) u2)))
-      (cs_c2 b.alR b.muR b.lamR t2R sHiR) := by
+      (csC2 b.alR b.muR b.lamR t2R sHiR) := by
     rw [← hc2_eq]; exact Bmem_add (Bmem_sub Bmem_half (Bmem_mul hBM_omAl hBM_d2)) (Bmem_mul
       hBM_shHi hBM_c02)
   obtain ⟨⟨hc1Hi1B, hc1Hi2B⟩, ⟨hc2Lo1B, hc2Lo2B⟩⟩ :=
     (band_eq_true_iff.mp hokPos).imp band_eq_true_iff.mp band_eq_true_iff.mp
-  have hc1_1 : 0 < cs_c1 b.alR b.muR b.lamR t1R sHiR := B.pos_sound hc1Hi1B hBM_c1Hi1
-  have hc1_2 : 0 < cs_c1 b.alR b.muR b.lamR t2R sHiR := B.pos_sound hc1Hi2B hBM_c1Hi2
-  have hc2_1 : 0 < cs_c2 b.alR b.muR b.lamR t1R sLoR := B.pos_sound hc2Lo1B hBM_c2Lo1
-  have hc2_2 : 0 < cs_c2 b.alR b.muR b.lamR t2R sLoR := B.pos_sound hc2Lo2B hBM_c2Lo2
+  have hc1_1 : 0 < csC1 b.alR b.muR b.lamR t1R sHiR := B.pos_sound hc1Hi1B hBM_c1Hi1
+  have hc1_2 : 0 < csC1 b.alR b.muR b.lamR t2R sHiR := B.pos_sound hc1Hi2B hBM_c1Hi2
+  have hc2_1 : 0 < csC2 b.alR b.muR b.lamR t1R sLoR := B.pos_sound hc2Lo1B hBM_c2Lo1
+  have hc2_2 : 0 < csC2 b.alR b.muR b.lamR t2R sLoR := B.pos_sound hc2Lo2B hBM_c2Lo2
   have hBM_aLo := Bmem_sqrt (Bmem_mul hBM_c1Lo1 hBM_c2Lo2)
   have hBM_bLo := Bmem_sqrt (Bmem_mul hBM_c2Lo1 hBM_c1Lo2)
   have hBM_aHi := Bmem_sqrt (Bmem_mul hBM_c1Hi1 hBM_c2Hi2)
@@ -1796,7 +1801,7 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
     ⟨by linarith only [hcDom_l1, hcAB1], by linarith only [hcAB2, hcDom_l2]⟩
   have hscPair := SValDerivPtTab_sound hcM.bmem_mid hcM_01.1 hcM_01.2
   have hd2C_fn : ∀ u ∈ Set.Icc cA.mid cB.mid, ¬IsIsoKnot u →
-      Bmem (SD2EnclTab cA cB) (S_iso_deriv2 u) :=
+      Bmem (SD2EnclTab cA cB) (SIsoDeriv2 u) :=
     fun u hu hnk => SD2EnclTab_sound hcA.bmem_mid hcB.bmem_mid
       ⟨by linarith only [hcDom_l1], by linarith only [hcDom_l2]⟩ hu hnk
   have hat1 : 0 ≤ atSlope.mid := hat_rng.1
@@ -1846,17 +1851,17 @@ theorem checkC4Leaf_sound {b : BandSpec} (hb : b.Valid)
       atSlope btInt xBot cA cB thA thB u1N u2N = true) :
     ∀ c th, (cA.mid ≤ c ∧ c ≤ cB.mid) → (thA.mid ≤ th ∧ th ≤ thB.mid) →
       let x := xBotR * (1 - th) + th * (atSlope.mid * c + btInt.mid)
-      let sLo := s_real b.dLoR
-      let sHi := s_real b.dHiR
+      let sLo := sReal b.dLoR
+      let sHi := sReal b.dHiR
       ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1,
-        0 < cs_c1 b.alR b.muR b.lamR t1 sHi ∧
-        0 < cs_c1 b.alR b.muR b.lamR t2 sHi ∧
-        0 < cs_c2 b.alR b.muR b.lamR t1 sLo ∧
-        0 < cs_c2 b.alR b.muR b.lamR t2 sLo ∧
-        S_iso c < cs_A b t1 t2 sLo * S_iso (c + x / 2) + cs_B b t1 t2 sLo * S_iso (c - x / 2) +
-          cs_C0 b t1 t2 * x ∧
-        S_iso c < cs_A b t1 t2 sHi * S_iso (c + x / 2) + cs_B b t1 t2 sHi * S_iso (c - x / 2) +
-          cs_C0 b t1 t2 * x := by
+        0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+        0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
+        0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+        0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
+        SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) +
+          csBandConstant b t1 t2 * x ∧
+        SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
+          csBandConstant b t1 t2 * x := by
   have hd0 := hb.dLo_nonneg
   have hdlt := hb.dLo_lt_dHi
   have hdmax := hb.dHi_le_max
@@ -1879,17 +1884,17 @@ theorem C4StripHolds_sound {b : BandSpec} (hb : b.Valid)
     (hStrip : C4StripHolds (sArb b.dLo.toB) (sArb b.dHi.toB) b.al.toB b.mu.toB b.lam.toB
       atSlope btInt cLo cHi)
     {c x : ℝ} (hc : c ∈ Set.Icc cLo.mid cHi.mid)
-    (hxLo : S_iso c / 500 ≤ x) (hxHi : x ≤ atSlope.mid * c + btInt.mid) :
-    let sLo := s_real b.dLoR
-    let sHi := s_real b.dHiR
+    (hxLo : SIso c / 500 ≤ x) (hxHi : x ≤ atSlope.mid * c + btInt.mid) :
+    let sLo := sReal b.dLoR
+    let sHi := sReal b.dHiR
     ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1,
-      0 < cs_c1 b.alR b.muR b.lamR t1 sHi ∧
-      0 < cs_c1 b.alR b.muR b.lamR t2 sHi ∧
-      0 < cs_c2 b.alR b.muR b.lamR t1 sLo ∧
-      0 < cs_c2 b.alR b.muR b.lamR t2 sLo ∧
-      S_iso c < cs_A b t1 t2 sLo * S_iso (c + x / 2) + cs_B b t1 t2 sLo * S_iso (c - x / 2) + cs_C0
+      0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+      0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
+      0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+      0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
+      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) + csBandConstant
         b t1 t2 * x ∧
-      S_iso c < cs_A b t1 t2 sHi * S_iso (c + x / 2) + cs_B b t1 t2 sHi * S_iso (c - x / 2) + cs_C0
+      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant
         b t1 t2 * x := by
   obtain ⟨hGates, hCov⟩ := hStrip
   obtain ⟨hPosBot, hLtBot⟩ := band_eq_true_iff.mp hGates
@@ -1910,19 +1915,19 @@ theorem C4StripHolds_sound {b : BandSpec} (hb : b.Valid)
   have hcDom2 : cLo.mid ≤ cHi.mid := hcDom.2.1
   have hcDom3 : cHi.mid ≤ 1 / 2 := hcDom.2.2
   have hc1 : cLo.mid ≤ c := hc.1
-  have hBM_sv : Bmem (SValPt cLo) (S_iso cLo.mid) :=
+  have hBM_sv : Bmem (SValPt cLo) (SIso cLo.mid) :=
     Bmem_SValPt hcLo.bmem_mid (by linarith only [hcDom1]) (by linarith only [hcDom2, hcDom3])
-  have hsv_le : (SValPt cLo).lbOf ≤ S_iso cLo.mid :=
-    ((Bmem_iff_Icc (SValPt cLo) (S_iso cLo.mid)).mp hBM_sv hsv_ok).1
+  have hsv_le : (SValPt cLo).lbOf ≤ SIso cLo.mid :=
+    ((Bmem_iff_Icc (SValPt cLo) (SIso cLo.mid)).mp hBM_sv hsv_ok).1
   have hBM_xSmall : Bmem xSmallRatio ((1 : ℝ) / 500) := by
     unfold xSmallRatio; simpa using Bmem_ofRat 1 500
   have hBM_raw : Bmem rawXBot ((SValPt cLo).lbOf * ((1 : ℝ) / 500)) :=
     Bmem_mul (Bmem_lowerBall_lbOf (SValPt cLo)) hBM_xSmall
-  have hxBot_le_lo : xBotR ≤ S_iso cLo.mid / 500 := by
+  have hxBot_le_lo : xBotR ≤ SIso cLo.mid / 500 := by
     have h1 : xBotR ≤ (SValPt cLo).lbOf * ((1 : ℝ) / 500) :=
       ((Bmem_iff_Icc rawXBot _).mp hBM_raw hraw_ok).1
     linarith only [h1, hsv_le]
-  have hS_mono : S_iso cLo.mid ≤ S_iso c :=
+  have hS_mono : SIso cLo.mid ≤ SIso c :=
     S_iso_strictMonoOn_left.monotoneOn
       ⟨by linarith only [hcDom1], hcDom2.trans hcDom3⟩
       ⟨by linarith only [hcDom1, hc1], hc.2.trans hcDom3⟩ hc1
@@ -1952,17 +1957,17 @@ theorem C4StripHolds_sound {b : BandSpec} (hb : b.Valid)
   have hCover := C4Cover_sound_exact
     (P := fun c' th' =>
       let x' := xBotR * (1 - th') + th' * (atSlope.mid * c' + btInt.mid)
-      let sLo := s_real b.dLoR
-      let sHi := s_real b.dHiR
+      let sLo := sReal b.dLoR
+      let sHi := sReal b.dHiR
       ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1,
-        0 < cs_c1 b.alR b.muR b.lamR t1 sHi ∧
-        0 < cs_c1 b.alR b.muR b.lamR t2 sHi ∧
-        0 < cs_c2 b.alR b.muR b.lamR t1 sLo ∧
-        0 < cs_c2 b.alR b.muR b.lamR t2 sLo ∧
-        S_iso c' < cs_A b t1 t2 sLo * S_iso (c' + x' / 2) + cs_B b t1 t2 sLo * S_iso (c' - x' / 2)
-          + cs_C0 b t1 t2 * x' ∧
-        S_iso c' < cs_A b t1 t2 sHi * S_iso (c' + x' / 2) + cs_B b t1 t2 sHi * S_iso (c' - x' / 2)
-          + cs_C0 b t1 t2 * x')
+        0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+        0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
+        0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+        0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
+        SIso c' < csA b t1 t2 sLo * SIso (c' + x' / 2) + csB b t1 t2 sLo * SIso (c' - x' / 2)
+          + csBandConstant b t1 t2 * x' ∧
+        SIso c' < csA b t1 t2 sHi * SIso (c' + x' / 2) + csB b t1 t2 sHi * SIso (c' - x' / 2)
+          + csBandConstant b t1 t2 * x')
     (cLo := cLo) (cHi := cHi) (thLo := B.zero) (thHi := B.one)
     hCov hcLo hcHi hB0 hB1
     ⟨le_rfl, hcDom.2.1, le_rfl⟩
@@ -1996,17 +2001,17 @@ private theorem C4StripHolds_at {b : BandSpec} (hb : b.Valid)
     (hStrip : C4StripHolds (sArb b.dLo.toB) (sArb b.dHi.toB) b.al.toB b.mu.toB b.lam.toB
       atSlope btInt cLo cHi)
     {c x : ℝ} (hc : c ∈ Set.Icc lo hi)
-    (hxLo : S_iso c / 500 ≤ x) (hxHi : x ≤ a * c + β) :
-    let sLo := s_real b.dLoR
-    let sHi := s_real b.dHiR
+    (hxLo : SIso c / 500 ≤ x) (hxHi : x ≤ a * c + β) :
+    let sLo := sReal b.dLoR
+    let sHi := sReal b.dHiR
     ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1,
-      0 < cs_c1 b.alR b.muR b.lamR t1 sHi ∧
-      0 < cs_c1 b.alR b.muR b.lamR t2 sHi ∧
-      0 < cs_c2 b.alR b.muR b.lamR t1 sLo ∧
-      0 < cs_c2 b.alR b.muR b.lamR t2 sLo ∧
-      S_iso c < cs_A b t1 t2 sLo * S_iso (c + x / 2) + cs_B b t1 t2 sLo * S_iso (c - x / 2) + cs_C0
+      0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+      0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
+      0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+      0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
+      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) + csBandConstant
         b t1 t2 * x ∧
-      S_iso c < cs_A b t1 t2 sHi * S_iso (c + x / 2) + cs_B b t1 t2 sHi * S_iso (c - x / 2) + cs_C0
+      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant
         b t1 t2 * x := by
   apply C4StripHolds_sound hb hat hbt hcLo hcHi
   · rwa [hcLo_m, hcHi_m]
@@ -2020,18 +2025,18 @@ private theorem C4StripHolds_at {b : BandSpec} (hb : b.Valid)
 
 theorem C4BandHolds_sound {b : BandSpec} (hb : b.Valid) (hBand : C4BandHolds b)
     {c x : ℝ} (hc0 : 1 / 512 ≤ c) (hc1 : c ≤ 1 / 2)
-    (hxLo : S_iso c / 500 ≤ x)
+    (hxLo : SIso c / 500 ≤ x)
     (hxHi : x ≤ if c ≤ 1 / 16 then 2 * c else if c ≤ 5 / 16 then c + 1 / 16 else 3 / 8) :
-    let sLo := s_real b.dLoR
-    let sHi := s_real b.dHiR
+    let sLo := sReal b.dLoR
+    let sHi := sReal b.dHiR
     ∃ t1 ∈ Set.Ico (0 : ℝ) 1, ∃ t2 ∈ Set.Ico (0 : ℝ) 1,
-      0 < cs_c1 b.alR b.muR b.lamR t1 sHi ∧
-      0 < cs_c1 b.alR b.muR b.lamR t2 sHi ∧
-      0 < cs_c2 b.alR b.muR b.lamR t1 sLo ∧
-      0 < cs_c2 b.alR b.muR b.lamR t2 sLo ∧
-      S_iso c < cs_A b t1 t2 sLo * S_iso (c + x / 2) + cs_B b t1 t2 sLo * S_iso (c - x / 2) + cs_C0
+      0 < csC1 b.alR b.muR b.lamR t1 sHi ∧
+      0 < csC1 b.alR b.muR b.lamR t2 sHi ∧
+      0 < csC2 b.alR b.muR b.lamR t1 sLo ∧
+      0 < csC2 b.alR b.muR b.lamR t2 sLo ∧
+      SIso c < csA b t1 t2 sLo * SIso (c + x / 2) + csB b t1 t2 sLo * SIso (c - x / 2) + csBandConstant
         b t1 t2 * x ∧
-      S_iso c < cs_A b t1 t2 sHi * S_iso (c + x / 2) + cs_B b t1 t2 sHi * S_iso (c - x / 2) + cs_C0
+      SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) + csBandConstant
         b t1 t2 * x := by
   have hB0 : ExactBall B.zero := ⟨rfl, rfl⟩
   have hB1 : ExactBall B.one := ⟨rfl, rfl⟩

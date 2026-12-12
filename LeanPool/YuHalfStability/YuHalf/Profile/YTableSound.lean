@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- Long proofs were split into smaller lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.YTableValid
@@ -29,40 +33,42 @@ noncomputable section
 
 /-! ## 1. Third Derivative `Y_ext_d3` & Monotonicity on `[3/1024, 1/2]` -/
 
-noncomputable def Y_ext_d2 (c : ℝ) : ℝ :=
-  -(2 * Real.pi) / Y_ext c
+/-- Second-derivative expression for the extended Gaussian profile. -/
+noncomputable def YExtD2 (c : ℝ) : ℝ :=
+  -(2 * Real.pi) / YExt c
 
-noncomputable def Y_ext_d3 (c : ℝ) : ℝ :=
-  (2 * Real.pi * Y_ext_deriv c) / (Y_ext c) ^ 2
+/-- Third-derivative expression for the extended Gaussian profile. -/
+noncomputable def YExtD3 (c : ℝ) : ℝ :=
+  (2 * Real.pi * YExtDeriv c) / (YExt c) ^ 2
 
 theorem Y_ext_d2_hasDerivAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) :
-    HasDerivAt Y_ext_d2 (Y_ext_d3 c) c := by
-  unfold Y_ext_d2 Y_ext_d3
-  have hY : Y_ext c ≠ 0 := by unfold Y_ext; positivity
+    HasDerivAt YExtD2 (YExtD3 c) c := by
+  unfold YExtD2 YExtD3
+  have hY : YExt c ≠ 0 := by unfold YExt; positivity
   exact ((hasDerivAt_const c (-(2 * Real.pi))).div (Y_ext_hasDerivAt hc0 hc1) hY).congr_deriv (by
     ring)
 
-theorem Y_ext_d3_antitoneOn : AntitoneOn Y_ext_d3 (Set.Icc (3 / 1024) (1 / 2)) := by
+theorem Y_ext_d3_antitoneOn : AntitoneOn YExtD3 (Set.Icc (3 / 1024) (1 / 2)) := by
   intro c1 hc1 c2 hc2 hle
-  unfold Y_ext_d3
-  have he2_nn : 0 ≤ e_ext c2 := e_ext_nonneg hc2.1 hc2.2
-  have he_le : e_ext c2 ≤ e_ext c1 :=
+  unfold YExtD3
+  have he2_nn : 0 ≤ eExt c2 := e_ext_nonneg hc2.1 hc2.2
+  have he_le : eExt c2 ≤ eExt c1 :=
     e_ext_strictAntiOn.antitoneOn ⟨hc1.1, by linarith [hc1.2]⟩ ⟨hc2.1, by linarith [hc2.2]⟩ hle
-  have hYp2_nn : 0 ≤ Y_ext_deriv c2 := by unfold Y_ext_deriv; positivity
-  have hYp_le : Y_ext_deriv c2 ≤ Y_ext_deriv c1 := by
-    unfold Y_ext_deriv
+  have hYp2_nn : 0 ≤ YExtDeriv c2 := by unfold YExtDeriv; positivity
+  have hYp_le : YExtDeriv c2 ≤ YExtDeriv c1 := by
+    unfold YExtDeriv
     exact mul_le_mul_of_nonneg_left he_le (by positivity)
-  have hnum2_nn : 0 ≤ 2 * Real.pi * Y_ext_deriv c2 := by positivity
-  have hnum_le : 2 * Real.pi * Y_ext_deriv c2 ≤ 2 * Real.pi * Y_ext_deriv c1 :=
+  have hnum2_nn : 0 ≤ 2 * Real.pi * YExtDeriv c2 := by positivity
+  have hnum_le : 2 * Real.pi * YExtDeriv c2 ≤ 2 * Real.pi * YExtDeriv c1 :=
     mul_le_mul_of_nonneg_left hYp_le (by positivity)
-  have hY1_pos : 0 < Y_ext c1 := by unfold Y_ext; positivity
-  have hY_le : Y_ext c1 ≤ Y_ext c2 := Y_ext_strictMonoOn_left.monotoneOn hc1 hc2 hle
-  have hsq1_pos : 0 < (Y_ext c1) ^ 2 := sq_pos_of_pos hY1_pos
-  have hsq_le : (Y_ext c1) ^ 2 ≤ (Y_ext c2) ^ 2 := by nlinarith [hY1_pos, hY_le]
-  calc (2 * Real.pi * Y_ext_deriv c2) / (Y_ext c2) ^ 2
-      ≤ (2 * Real.pi * Y_ext_deriv c2) / (Y_ext c1) ^ 2 :=
+  have hY1_pos : 0 < YExt c1 := by unfold YExt; positivity
+  have hY_le : YExt c1 ≤ YExt c2 := Y_ext_strictMonoOn_left.monotoneOn hc1 hc2 hle
+  have hsq1_pos : 0 < (YExt c1) ^ 2 := sq_pos_of_pos hY1_pos
+  have hsq_le : (YExt c1) ^ 2 ≤ (YExt c2) ^ 2 := by nlinarith [hY1_pos, hY_le]
+  calc (2 * Real.pi * YExtDeriv c2) / (YExt c2) ^ 2
+      ≤ (2 * Real.pi * YExtDeriv c2) / (YExt c1) ^ 2 :=
         div_le_div_of_nonneg_left hnum2_nn hsq1_pos hsq_le
-    _ ≤ (2 * Real.pi * Y_ext_deriv c1) / (Y_ext c1) ^ 2 :=
+    _ ≤ (2 * Real.pi * YExtDeriv c1) / (YExt c1) ^ 2 :=
         div_le_div_of_nonneg_right hnum_le hsq1_pos.le
 
 /-! ## 2. Elementary Quadratic & Cubic Taylor Remainder Bounds Around `pM ∈ [pLo, pHi]` -/
@@ -131,16 +137,16 @@ private theorem Y_ext_taylor_enclosure {pLo pHi pM x : ℝ}
     (hlo : 3 / 1024 < pLo) (hhi : pHi ≤ 1 / 2)
     (hpM : pM ∈ Set.Icc pLo pHi) (hx : x ∈ Set.Icc pLo pHi) :
     let d := x - pM
-    let L3 := Y_ext_d3 pHi
-    let U3 := Y_ext_d3 pLo
+    let L3 := YExtD3 pHi
+    let U3 := YExtD3 pLo
     (∃ z3 ∈ Set.Icc (L3 / 6) (U3 / 6),
-      Y_ext x = Y_ext pM + d * (Y_ext_deriv pM + d * (Y_ext_d2 pM / 2 + d * z3))) ∧
+      YExt x = YExt pM + d * (YExtDeriv pM + d * (YExtD2 pM / 2 + d * z3))) ∧
     (∃ z2 ∈ Set.Icc (L3 / 2) (U3 / 2),
-      Y_ext_deriv x = Y_ext_deriv pM + d * (Y_ext_d2 pM + d * z2)) := by
+      YExtDeriv x = YExtDeriv pM + d * (YExtD2 pM + d * z2)) := by
   intro d L3 U3
   have hd_bounds : ∀ t ∈ Set.Icc pLo pHi, 3 / 1024 < t ∧ t < 1021 / 1024 :=
     fun t ht => ⟨lt_of_lt_of_le hlo ht.1, by linarith [ht.2, hhi]⟩
-  have hd3_range : ∀ t ∈ Set.Icc pLo pHi, L3 ≤ Y_ext_d3 t ∧ Y_ext_d3 t ≤ U3 := by
+  have hd3_range : ∀ t ∈ Set.Icc pLo pHi, L3 ≤ YExtD3 t ∧ YExtD3 t ≤ U3 := by
     intro t ht
     have hpLo_mem : pLo ∈ Set.Icc (3 / 1024) (1 / 2) := ⟨hlo.le, (hpM.1.trans hpM.2).trans hhi⟩
     have hpHi_mem : pHi ∈ Set.Icc (3 / 1024) (1 / 2) := ⟨hlo.le.trans (hpM.1.trans hpM.2), hhi⟩
@@ -148,27 +154,27 @@ private theorem Y_ext_taylor_enclosure {pLo pHi pM x : ℝ}
     exact ⟨Y_ext_d3_antitoneOn ht_mem hpHi_mem ht.2, Y_ext_d3_antitoneOn hpLo_mem ht_mem ht.1⟩
   have hL3_le_U3 : L3 ≤ U3 := (hd3_range pLo ⟨le_rfl, hpM.1.trans hpM.2⟩).1
   have hYp_lo : ∀ t ∈ Set.Icc pLo pHi,
-      Y_ext_deriv pM + Y_ext_d2 pM * (t - pM) + (L3 / 2) * (t - pM) ^ 2 ≤ Y_ext_deriv t :=
+      YExtDeriv pM + YExtD2 pM * (t - pM) + (L3 / 2) * (t - pM) ^ 2 ≤ YExtDeriv t :=
     quadratic_lower_at hpM
       (fun t ht => Y_ext_deriv_hasDerivAt (hd_bounds t ht).1 (hd_bounds t ht).2)
       (fun t ht => ⟨Y_ext_d2_hasDerivAt (hd_bounds t ht).1 (hd_bounds t ht).2, (hd3_range t ht).1⟩)
   have hYp_hi : ∀ t ∈ Set.Icc pLo pHi,
-      Y_ext_deriv t ≤ Y_ext_deriv pM + Y_ext_d2 pM * (t - pM) + (U3 / 2) * (t - pM) ^ 2 := by
+      YExtDeriv t ≤ YExtDeriv pM + YExtD2 pM * (t - pM) + (U3 / 2) * (t - pM) ^ 2 := by
     intro t ht
-    have hneg := quadratic_lower_at (f := fun y => -Y_ext_deriv y) (f' := fun y => -Y_ext_d2 y)
-      (f'' := fun y => -Y_ext_d3 y) (L2 := -U3) hpM
+    have hneg := quadratic_lower_at (f := fun y => -YExtDeriv y) (f' := fun y => -YExtD2 y)
+      (f'' := fun y => -YExtD3 y) (L2 := -U3) hpM
       (fun y hy => (Y_ext_deriv_hasDerivAt (hd_bounds y hy).1 (hd_bounds y hy).2).neg)
       (fun y hy => ⟨(Y_ext_d2_hasDerivAt (hd_bounds y hy).1 (hd_bounds y hy).2).neg,
         neg_le_neg (hd3_range y hy).2⟩) t ht
     linarith
   have hz2 : ∃ z2 ∈ Set.Icc (L3 / 2) (U3 / 2),
-      Y_ext_deriv x = Y_ext_deriv pM + d * (Y_ext_d2 pM + d * z2) := by
+      YExtDeriv x = YExtDeriv pM + d * (YExtD2 pM + d * z2) := by
     by_cases hd0 : d = 0
     · refine ⟨L3 / 2, ⟨le_rfl, by linarith⟩, ?_⟩
       have hx_eq : x = pM := by dsimp [d] at hd0; linarith
       rw [hx_eq, hd0]; ring
     · have hd2_pos : 0 < d ^ 2 := sq_pos_of_ne_zero hd0
-      let r2 := Y_ext_deriv x - (Y_ext_deriv pM + Y_ext_d2 pM * d)
+      let r2 := YExtDeriv x - (YExtDeriv pM + YExtD2 pM * d)
       have hr2_lo : (L3 / 2) * d ^ 2 ≤ r2 := by dsimp [r2, d]; linarith [hYp_lo x hx]
       have hr2_hi : r2 ≤ (U3 / 2) * d ^ 2 := by dsimp [r2, d]; linarith [hYp_hi x hx]
       refine ⟨r2 / d ^ 2, ⟨(le_div_iff₀ hd2_pos).mpr hr2_lo, (div_le_iff₀ hd2_pos).mpr hr2_hi⟩, ?_⟩
@@ -177,27 +183,27 @@ private theorem Y_ext_taylor_enclosure {pLo pHi pM x : ℝ}
       field_simp [hd2_ne]
       ring
   have hz3 : ∃ z3 ∈ Set.Icc (L3 / 6) (U3 / 6),
-      Y_ext x = Y_ext pM + d * (Y_ext_deriv pM + d * (Y_ext_d2 pM / 2 + d * z3)) := by
+      YExt x = YExt pM + d * (YExtDeriv pM + d * (YExtD2 pM / 2 + d * z3)) := by
     let pL : ℝ → ℝ := fun t =>
-      Y_ext pM + Y_ext_deriv pM * (t - pM) + (Y_ext_d2 pM / 2) * (t - pM) ^ 2 + (L3 / 6) * (t - pM)
+      YExt pM + YExtDeriv pM * (t - pM) + (YExtD2 pM / 2) * (t - pM) ^ 2 + (L3 / 6) * (t - pM)
         ^ 3
     let pU : ℝ → ℝ := fun t =>
-      Y_ext pM + Y_ext_deriv pM * (t - pM) + (Y_ext_d2 pM / 2) * (t - pM) ^ 2 + (U3 / 6) * (t - pM)
+      YExt pM + YExtDeriv pM * (t - pM) + (YExtD2 pM / 2) * (t - pM) ^ 2 + (U3 / 6) * (t - pM)
         ^ 3
     have hp_deriv : ∀ C t : ℝ, HasDerivAt
-        (fun y => Y_ext pM + Y_ext_deriv pM * (y - pM) + (Y_ext_d2 pM / 2) * (y - pM) ^ 2 + (C / 6)
+        (fun y => YExt pM + YExtDeriv pM * (y - pM) + (YExtD2 pM / 2) * (y - pM) ^ 2 + (C / 6)
           * (y - pM) ^ 3)
-        (Y_ext_deriv pM + Y_ext_d2 pM * (t - pM) + (C / 2) * (t - pM) ^ 2) t := by
+        (YExtDeriv pM + YExtD2 pM * (t - pM) + (C / 2) * (t - pM) ^ 2) t := by
       intro C t
       have h1 : HasDerivAt (fun y => y - pM) 1 t := (hasDerivAt_id t).sub_const pM
-      exact ((((hasDerivAt_const t (Y_ext pM)).add (h1.const_mul (Y_ext_deriv pM))).add
-        ((h1.pow 2).const_mul (Y_ext_d2 pM / 2))).add
+      exact ((((hasDerivAt_const t (YExt pM)).add (h1.const_mul (YExtDeriv pM))).add
+        ((h1.pow 2).const_mul (YExtD2 pM / 2))).add
         ((h1.pow 3).const_mul (C / 6))).congr_deriv (by ring)
-    have hY_cont : ContinuousOn Y_ext (Set.Icc pLo pHi) :=
+    have hY_cont : ContinuousOn YExt (Set.Icc pLo pHi) :=
       fun t ht => (Y_ext_hasDerivAt (hd_bounds t ht).1 (hd_bounds t
         ht).2).continuousAt.continuousWithinAt
     have hp_cont : ∀ C : ℝ, ContinuousOn
-        (fun y => Y_ext pM + Y_ext_deriv pM * (y - pM) + (Y_ext_d2 pM / 2) * (y - pM) ^ 2 + (C / 6)
+        (fun y => YExt pM + YExtDeriv pM * (y - pM) + (YExtD2 pM / 2) * (y - pM) ^ 2 + (C / 6)
           * (y - pM) ^ 3)
         (Set.Icc pLo pHi) := by
       intro C
@@ -222,9 +228,9 @@ private theorem Y_ext_taylor_enclosure {pLo pHi pM x : ℝ}
             htIcc).2),
             sub_nonneg.mpr (hYp_hi t htIcc)⟩)
       simp only [Pi.sub_apply] at h1 h2
-      have hpL_pM : pL pM = Y_ext pM := by dsimp [pL]; ring
-      have hpU_pM : pU pM = Y_ext pM := by dsimp [pU]; ring
-      let r3 := Y_ext x - (Y_ext pM + Y_ext_deriv pM * d + (Y_ext_d2 pM / 2) * d ^ 2)
+      have hpL_pM : pL pM = YExt pM := by dsimp [pL]; ring
+      have hpU_pM : pU pM = YExt pM := by dsimp [pU]; ring
+      let r3 := YExt x - (YExt pM + YExtDeriv pM * d + (YExtD2 pM / 2) * d ^ 2)
       have hnd_pos : 0 < (-d) ^ 3 := pow_pos (neg_pos.mpr hd_neg) 3
       have hr3_lo : (L3 / 6) * (-d) ^ 3 ≤ -r3 := by
         dsimp [r3, pL, d] at h1 hpL_pM ⊢; linarith
@@ -259,9 +265,9 @@ private theorem Y_ext_taylor_enclosure {pLo pHi pM x : ℝ}
             htIcc).2),
             sub_nonneg.mpr (hYp_hi t htIcc)⟩)
       simp only [Pi.sub_apply] at h1 h2
-      have hpL_pM : pL pM = Y_ext pM := by dsimp [pL]; ring
-      have hpU_pM : pU pM = Y_ext pM := by dsimp [pU]; ring
-      let r3 := Y_ext x - (Y_ext pM + Y_ext_deriv pM * d + (Y_ext_d2 pM / 2) * d ^ 2)
+      have hpL_pM : pL pM = YExt pM := by dsimp [pL]; ring
+      have hpU_pM : pU pM = YExt pM := by dsimp [pU]; ring
+      let r3 := YExt x - (YExt pM + YExtDeriv pM * d + (YExtD2 pM / 2) * d ^ 2)
       have hd3_pos : 0 < d ^ 3 := pow_pos hd_pos 3
       have hr3_lo : (L3 / 6) * d ^ 3 ≤ r3 := by
         dsimp [r3, pL, d] at h1 hpL_pM ⊢; linarith
@@ -309,8 +315,8 @@ private theorem Bmem_fastPi : Bmem B.fastPi Real.pi :=
 private theorem Bmem_fastSqrtPi : Bmem B.fastSqrtPi (Real.sqrt Real.pi) :=
   B.fastSqrtPi_eq.symm ▸ Bmem_sqrtPi
 
-private theorem Bmem_c3_1024 : Bmem c3_1024 (3 / 1024) := by
-  simpa [c3_1024] using Bmem_ofRat 3 1024
+private theorem Bmem_c3_1024 : Bmem c3At1024 (3 / 1024) := by
+  simpa [c3At1024] using Bmem_ofRat 3 1024
 
 private def yAtStep (T : B) (eLoM eHiM : Nat) : B :=
   let eLo : B := ⟨eLoM, 0, T.ok⟩
@@ -320,7 +326,7 @@ private def yAtStep (T : B) (eLoM eHiM : Nat) : B :=
 private theorem Bmem_yAtStep {T : B} {c : ℝ} (eLoM eHiM : Nat)
     (hT : Bmem T ((Real.sqrt Real.pi / 2) * (1 - 2 * c)))
     (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
-    Bmem (yAtStep T eLoM eHiM) (e_ext c) :=
+    Bmem (yAtStep T eLoM eHiM) (eExt c) :=
   Bmem_erfcinv2cBracket hT rfl rfl rfl hc0 hc1
 
 private theorem yAtWithWitness_eq (p : B) (eLoM eHiM : Nat) :
@@ -330,9 +336,9 @@ private theorem yAtWithWitness_eq (p : B) (eLoM eHiM : Nat) :
          (expNeg32 (B.sq (yAtStep T eLoM eHiM)),
           B.mul (B.mul B.two B.fastSqrtPi) (yAtStep T eLoM eHiM))) := rfl
 
-private theorem yPair_of_e {eB : B} {c : ℝ} (he : Bmem eB (e_ext c)) :
-    Bmem (expNeg32 (B.sq eB)) (Y_ext c) ∧
-    Bmem (B.mul (B.mul B.two B.fastSqrtPi) eB) (Y_ext_deriv c) :=
+private theorem yPair_of_e {eB : B} {c : ℝ} (he : Bmem eB (eExt c)) :
+    Bmem (expNeg32 (B.sq eB)) (YExt c) ∧
+    Bmem (B.mul (B.mul B.two B.fastSqrtPi) eB) (YExtDeriv c) :=
   ⟨Bmem_expNeg32_aux (Bmem_sq he), Bmem_mul (Bmem_mul Bmem_two Bmem_fastSqrtPi) he⟩
 
 private theorem bsel_pair_sound {b : Bool} {p1 p2 : B × B} {x y : ℝ}
@@ -345,13 +351,13 @@ private theorem bsel_pair_sound {b : Bool} {p1 p2 : B × B} {x y : ℝ}
 
 private theorem yAtWithWitness_sound {p : B} {c : ℝ} (eLoM eHiM : Nat)
     (hp : Bmem p c) (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
-    Bmem (yAtWithWitness p eLoM eHiM).1 (Y_ext c) ∧
-    Bmem (yAtWithWitness p eLoM eHiM).2 (Y_ext_deriv c) := by
+    Bmem (yAtWithWitness p eLoM eHiM).1 (YExt c) ∧
+    Bmem (yAtWithWitness p eLoM eHiM).2 (YExtDeriv c) := by
   rw [yAtWithWitness_eq]
   refine bsel_pair_sound (fun heq => ?_) (fun _ => ?_)
   · have hc_eq : c = 1 / 2 := B.exactEq_sound heq hp Bmem_half
-    have hY : Y_ext (1 / 2) = 1 := by unfold Y_ext; rw [e_ext_half]; norm_num
-    have hYp : Y_ext_deriv (1 / 2) = 0 := by unfold Y_ext_deriv; rw [e_ext_half]; ring
+    have hY : YExt (1 / 2) = 1 := by unfold YExt; rw [e_ext_half]; norm_num
+    have hYp : YExtDeriv (1 / 2) = 0 := by unfold YExtDeriv; rw [e_ext_half]; ring
     rw [hc_eq, hY, hYp]
     exact ⟨Bmem_one, Bmem_zero⟩
   · have hT : Bmem (B.mul (B.div B.fastSqrtPi B.two) (B.sub B.one (B.mul B.two p)))
@@ -361,9 +367,9 @@ private theorem yAtWithWitness_sound {p : B} {c : ℝ} (eLoM eHiM : Nat)
     exact yPair_of_e (Bmem_yAtStep eLoM eHiM hT hc0 hc1)
 
 private theorem yD3Pt_sound {yB dB : B} {c : ℝ}
-    (hy : Bmem yB (Y_ext c)) (hd : Bmem dB (Y_ext_deriv c)) :
-    Bmem (yD3Pt yB dB) (Y_ext_d3 c) := by
-  unfold yD3Pt Y_ext_d3
+    (hy : Bmem yB (YExt c)) (hd : Bmem dB (YExtDeriv c)) :
+    Bmem (yD3Pt yB dB) (YExtD3 c) := by
+  unfold yD3Pt YExtD3
   exact Bmem_div (Bmem_mul (Bmem_mul Bmem_two Bmem_fastPi) hd) (Bmem_sq hy)
 
 private theorem Bmem_and_ok (b : B) (okPt : Bool) {x : ℝ} (h : okPt = true → Bmem b x) :
@@ -374,7 +380,7 @@ private theorem Bmem_and_ok (b : B) (okPt : Bool) {x : ℝ} (h : okPt = true →
 
 private theorem evalYCell_sound {p : B} {x : ℝ} {cell : YCell}
     (hvalid : YCellValid cell) (hp : Bmem p x) :
-    Bmem (evalYCell p cell).1 (Y_ext x) ∧ Bmem (evalYCell p cell).2 (Y_ext_deriv x) := by
+    Bmem (evalYCell p cell).1 (YExt x) ∧ Bmem (evalYCell p cell).2 (YExtDeriv x) := by
   obtain ⟨eMLo, eMHi, eLLo, eLHi, eHLo, eHHi, hwit⟩ := hvalid
   unfold YCellValidWit at hwit
   obtain ⟨hpLo_ex, hw1⟩ := band_eq_true_iff.mp hwit
@@ -405,11 +411,11 @@ private theorem evalYCell_sound {p : B} {x : ℝ} {cell : YCell}
     hlo_gt.le ((hlo_M.trans hM_hi).trans hhi_half)
   have hhPair := yAtWithWitness_sound eHLo eHHi hpHi_mem
     (hlo_gt.le.trans (hlo_M.trans hM_hi)) hhi_half
-  have hym : Bmem cell.ym (Y_ext cell.pM.mid) := bSubball_sound hsub_ym hmPair.1
-  have hdm : Bmem cell.dm (Y_ext_deriv cell.pM.mid) := bSubball_sound hsub_dm hmPair.2
-  have hc2 : Bmem cell.c2 (Y_ext_d2 cell.pM.mid / 2) := by
-    have hdiv : -(Real.pi / Y_ext cell.pM.mid) = Y_ext_d2 cell.pM.mid / 2 := by
-      unfold Y_ext_d2; ring
+  have hym : Bmem cell.ym (YExt cell.pM.mid) := bSubball_sound hsub_ym hmPair.1
+  have hdm : Bmem cell.dm (YExtDeriv cell.pM.mid) := bSubball_sound hsub_dm hmPair.2
+  have hc2 : Bmem cell.c2 (YExtD2 cell.pM.mid / 2) := by
+    have hdiv : -(Real.pi / YExt cell.pM.mid) = YExtD2 cell.pM.mid / 2 := by
+      unfold YExtD2; ring
     rw [← hdiv]
     exact bSubball_sound hsub_c2 (Bmem_neg (Bmem_div Bmem_fastPi hmPair.1))
   have hd3H := yD3Pt_sound hhPair.1 hhPair.2
@@ -419,8 +425,8 @@ private theorem evalYCell_sound {p : B} {x : ℝ} {cell : YCell}
   have hmain : band (B.le cell.pLo p) (B.le p cell.pHi) = true →
       let d := B.sub p cell.pM
       Bmem (B.add cell.ym (B.mul d (B.add cell.dm (B.mul d (B.add cell.c2 (B.mul d cell.c3Iv))))))
-        (Y_ext x) ∧
-      Bmem (B.add cell.dm (B.mul d (B.add (B.mul B.two cell.c2) (B.mul d cell.d2Iv)))) (Y_ext_deriv
+        (YExt x) ∧
+      Bmem (B.add cell.dm (B.mul d (B.add (B.mul B.two cell.c2) (B.mul d cell.d2Iv)))) (YExtDeriv
         x) := by
     intro hdom
     obtain ⟨hle1, hle2⟩ := band_eq_true_iff.mp hdom
@@ -453,8 +459,8 @@ private theorem evalYCell_sound {p : B} {x : ℝ} {cell : YCell}
       rw [← h2]
       exact bSubball_sound hsub_d2 (Bmem_div hd3_z2 Bmem_two)
     have hd_mem : Bmem (B.sub p cell.pM) (x - cell.pM.mid) := Bmem_sub hp hpM_mem
-    have h2c2 : Bmem (B.mul B.two cell.c2) (Y_ext_d2 cell.pM.mid) := by
-      have h2 : 2 * (Y_ext_d2 cell.pM.mid / 2) = Y_ext_d2 cell.pM.mid := by ring
+    have h2c2 : Bmem (B.mul B.two cell.c2) (YExtD2 cell.pM.mid) := by
+      have h2 : 2 * (YExtD2 cell.pM.mid / 2) = YExtD2 cell.pM.mid := by ring
       rw [← h2]
       exact Bmem_mul Bmem_two hc2
     dsimp only []
@@ -465,7 +471,7 @@ private theorem evalYCell_sound {p : B} {x : ℝ} {cell : YCell}
   exact ⟨Bmem_and_ok _ _ (fun h => (hmain h).1), Bmem_and_ok _ _ (fun h => (hmain h).2)⟩
 
 theorem YValDerivTab_ext_sound {p : B} {c : ℝ} (hp : Bmem p c) :
-    Bmem (YValDerivTab p).1 (Y_ext c) ∧ Bmem (YValDerivTab p).2 (Y_ext_deriv c) := by
+    Bmem (YValDerivTab p).1 (YExt c) ∧ Bmem (YValDerivTab p).2 (YExtDeriv c) := by
   unfold YValDerivTab
   cases heq : B.exactEq p B.half
   · rw [bsel_false]
@@ -473,27 +479,27 @@ theorem YValDerivTab_ext_sound {p : B} {c : ℝ} (hp : Bmem p c) :
   · rw [bsel_true]
     dsimp only []
     have hc_eq : c = 1 / 2 := B.exactEq_sound heq hp Bmem_half
-    have hY : Y_ext (1 / 2) = 1 := by unfold Y_ext; rw [e_ext_half]; norm_num
-    have hYp : Y_ext_deriv (1 / 2) = 0 := by unfold Y_ext_deriv; rw [e_ext_half]; ring
+    have hY : YExt (1 / 2) = 1 := by unfold YExt; rw [e_ext_half]; norm_num
+    have hYp : YExtDeriv (1 / 2) = 0 := by unfold YExtDeriv; rw [e_ext_half]; ring
     rw [hc_eq, hY, hYp]
     exact ⟨Bmem_one, Bmem_zero⟩
 
 theorem YValLeftTab_ext_sound {p : B} {c : ℝ} (hp : Bmem p c) :
-    Bmem (YValLeftTab p) (Y_ext c) :=
+    Bmem (YValLeftTab p) (YExt c) :=
   (YValDerivTab_ext_sound hp).1
 
-theorem YValDerivTab_sound {p : B} {c : ℝ} (hp : Bmem p c) (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
-    Bmem (YValDerivTab p).1 (Y_iso c) ∧ Bmem (YValDerivTab p).2 (Y_iso_deriv c) := by
+theorem YValDerivTab_sound {p : B} {c : ℝ} (hp : Bmem p c) (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
+    Bmem (YValDerivTab p).1 (YIso c) ∧ Bmem (YValDerivTab p).2 (YIsoDeriv c) := by
   rw [Y_iso_eq_Y_ext hc0 hc1, Y_iso_deriv_eq_Y_ext_deriv hc0 hc1]
   exact YValDerivTab_ext_sound hp
 
 /-! ## 4. Soundness of `SValDerivPtTab` and `SD2EnclTab` -/
 
-private theorem cA1_exact : cA1.ok = true ∧ cA1.R = 0 ∧ cA1.mid = a1_iso := by
+private theorem cA1_exact : cA1.ok = true ∧ cA1.R = 0 ∧ cA1.mid = a1Iso := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_cA1 (by decide +kernel))).symm
 
-private theorem cA2_exact : cA2.ok = true ∧ cA2.R = 0 ∧ cA2.mid = a2_iso := by
+private theorem cA2_exact : cA2.ok = true ∧ cA2.R = 0 ∧ cA2.mid = a2Iso := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_cA2 (by decide +kernel))).symm
 
@@ -501,38 +507,38 @@ private theorem half_exact_R : B.half.ok = true ∧ B.half.R = 0 ∧ B.half.mid 
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_half (by decide +kernel))).symm
 
-private theorem Bmem_fastKap0Iso : Bmem fastKap0Iso kap0_iso_real :=
+private theorem Bmem_fastKap0Iso : Bmem fastKap0Iso kap0IsoReal :=
   fastKap0Iso_eq.symm ▸ Bmem_kap0Iso
 
-private theorem Bmem_fastRhoIso : Bmem fastRhoIso rho_iso_real :=
+private theorem Bmem_fastRhoIso : Bmem fastRhoIso rhoIsoReal :=
   fastRhoIso_eq.symm ▸ Bmem_rhoIso
 
-private theorem Bmem_fastCY1 : Bmem fastCY1 (Y_iso a1_iso) :=
+private theorem Bmem_fastCY1 : Bmem fastCY1 (YIso a1Iso) :=
   fastCY1_eq.symm ▸ Bmem_cY1
 
-private theorem Bmem_fastCY1p : Bmem fastCY1p (Y_iso_deriv a1_iso) :=
+private theorem Bmem_fastCY1p : Bmem fastCY1p (YIsoDeriv a1Iso) :=
   fastCY1p_eq.symm ▸ Bmem_cY1p
 
-private theorem S_iso_left_piece2 {w : ℝ} (hw1 : a1_iso ≤ w) (hw2 : w ≤ a2_iso) :
-    S_iso_left w = kap0_iso_real * w - rho_iso_real * (Y_iso a1_iso + Y_iso_deriv a1_iso * (w -
-      a1_iso) - Y_iso w) ∧
-    S_iso_deriv_left w = kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - Y_iso_deriv w) := by
-  unfold S_iso_left S_iso_deriv_left
+private theorem S_iso_left_piece2 {w : ℝ} (hw1 : a1Iso ≤ w) (hw2 : w ≤ a2Iso) :
+    SIsoLeft w = kap0IsoReal * w - rhoIsoReal * (YIso a1Iso + YIsoDeriv a1Iso * (w -
+      a1Iso) - YIso w) ∧
+    SIsoDerivLeft w = kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YIsoDeriv w) := by
+  unfold SIsoLeft SIsoDerivLeft
   rcases hw1.eq_or_lt with rfl | hgt1
   · simp only [le_refl, ↓reduceIte]
     exact ⟨by ring, by ring⟩
   · simp [not_le.mpr hgt1, hw2]
 
-private theorem S_iso_left_piece3 {w : ℝ} (hw2 : a2_iso ≤ w) (hw_half : w ≤ 1 / 2) :
-    S_iso_left w = Y_iso w ∧ S_iso_deriv_left w = Y_iso_deriv w := by
-  have ha1 : a1_iso ≤ w := by unfold a1_iso a2_iso at *; linarith
-  have hsv : S_iso_left w = Y_iso w := by
+private theorem S_iso_left_piece3 {w : ℝ} (hw2 : a2Iso ≤ w) (hw_half : w ≤ 1 / 2) :
+    SIsoLeft w = YIso w ∧ SIsoDerivLeft w = YIsoDeriv w := by
+  have ha1 : a1Iso ≤ w := by unfold a1Iso a2Iso at *; linarith
+  have hsv : SIsoLeft w = YIso w := by
     have h := S_iso_eq_Y_ext_mid hw2 (by linarith)
-    unfold S_iso at h; rw [ite_eq_left hw_half] at h
+    unfold SIso at h; rw [ite_eq_left hw_half] at h
     exact h.trans (Y_iso_eq_Y_ext ha1 hw_half).symm
-  have hsd : S_iso_deriv_left w = Y_iso_deriv w := by
+  have hsd : SIsoDerivLeft w = YIsoDeriv w := by
     have h := S_iso_deriv_eq_Y_ext_deriv_mid hw2 (by linarith)
-    unfold S_iso_deriv at h; rw [ite_eq_left hw_half] at h
+    unfold SIsoDeriv at h; rw [ite_eq_left hw_half] at h
     exact h.trans (Y_iso_deriv_eq_Y_ext_deriv ha1 hw_half).symm
   exact ⟨hsv, hsd⟩
 
@@ -544,8 +550,8 @@ private theorem sDirectLeftTab_sound {isRight : Bool} {p : B} {w : ℝ}
     (hguard : bor (B.le p cA1) (bor (band (B.le cA1 p) (B.le p cA2)) (band (B.le cA2 p) (B.le p
       B.half))) = true) :
     let (sv, sdv) := sDirectLeftTab isRight p
-    Bmem sv (S_iso_left w) ∧
-    Bmem sdv (if isRight then -S_iso_deriv_left w else S_iso_deriv_left w) := by
+    Bmem sv (SIsoLeft w) ∧
+    Bmem sdv (if isRight then -SIsoDerivLeft w else SIsoDerivLeft w) := by
   have _ := hw0
   suffices hleft :
       let resLeft : B × B :=
@@ -555,7 +561,7 @@ private theorem sDirectLeftTab_sound {isRight : Bool} {p : B} {w : ℝ}
              (B.sub (B.mul fastKap0Iso p)
                 (B.mul fastRhoIso (B.sub (B.add fastCY1 (B.mul fastCY1p (B.sub p cA1))) yp.1)),
               B.sub fastKap0Iso (B.mul fastRhoIso (B.sub fastCY1p yp.2))))
-      Bmem resLeft.1 (S_iso_left w) ∧ Bmem resLeft.2 (S_iso_deriv_left w) by
+      Bmem resLeft.1 (SIsoLeft w) ∧ Bmem resLeft.2 (SIsoDerivLeft w) by
     unfold sDirectLeftTab
     dsimp only [] at hleft ⊢
     refine ⟨hleft.1, ?_⟩
@@ -566,15 +572,15 @@ private theorem sDirectLeftTab_sound {isRight : Bool} {p : B} {w : ℝ}
   cases hle1 : B.le p cA1
   · rw [bsel_false]
     rw [hle1, bor_false_left] at hguard
-    have ha1_le : a1_iso ≤ w := by
+    have ha1_le : a1Iso ≤ w := by
       rcases bor_eq_true_iff.mp hguard with h12 | h23
       · exact B.le_sound (band_eq_true_iff.mp h12).1 Bmem_cA1 hp
       · have ha2_le := B.le_sound (band_eq_true_iff.mp h23).1 Bmem_cA2 hp
-        unfold a1_iso a2_iso at *; linarith
+        unfold a1Iso a2Iso at *; linarith
     have hyp := YValDerivTab_sound hp ha1_le hw1
     cases hle2 : B.le cA2 p
     · rw [bsel_false]
-      have hw_le2 : w ≤ a2_iso := by
+      have hw_le2 : w ≤ a2Iso := by
         rcases bor_eq_true_iff.mp hguard with h12 | h23
         · exact B.le_sound (band_eq_true_iff.mp h12).2 hp Bmem_cA2
         · have ht := (band_eq_true_iff.mp h23).1
@@ -587,22 +593,22 @@ private theorem sDirectLeftTab_sound {isRight : Bool} {p : B} {w : ℝ}
               hyp.1)),
         Bmem_sub Bmem_fastKap0Iso (Bmem_mul Bmem_fastRhoIso (Bmem_sub Bmem_fastCY1p hyp.2))⟩
     · rw [bsel_true]
-      have hw_ge2 : a2_iso ≤ w := B.le_sound hle2 Bmem_cA2 hp
+      have hw_ge2 : a2Iso ≤ w := B.le_sound hle2 Bmem_cA2 hp
       obtain ⟨hsv, hsd⟩ := S_iso_left_piece3 hw_ge2 hw1
       rw [hsv, hsd]
       exact hyp
   · rw [bsel_true]
-    have hw_le1 : w ≤ a1_iso := B.le_sound hle1 hp Bmem_cA1
-    have hsv : S_iso_left w = kap0_iso_real * w := by unfold S_iso_left; rw [ite_eq_left hw_le1]
-    have hsd : S_iso_deriv_left w = kap0_iso_real := by
-      unfold S_iso_deriv_left
+    have hw_le1 : w ≤ a1Iso := B.le_sound hle1 hp Bmem_cA1
+    have hsv : SIsoLeft w = kap0IsoReal * w := by unfold SIsoLeft; rw [ite_eq_left hw_le1]
+    have hsd : SIsoDerivLeft w = kap0IsoReal := by
+      unfold SIsoDerivLeft
       rw [ite_eq_left hw_le1]
     rw [hsv, hsd]
     exact ⟨Bmem_mul Bmem_fastKap0Iso hp, Bmem_fastKap0Iso⟩
 
 private theorem SValDerivExactPtTab_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
     let (vB, dB) := SValDerivExactPtTab p0
-    Bmem vB (S_iso x) ∧ Bmem dB (S_iso_deriv x) := by
+    Bmem vB (SIso x) ∧ Bmem dB (SIsoDeriv x) := by
   unfold SValDerivExactPtTab
   dsimp only []
   have hmain : band p0.ok (band (Nat.beq p0.R 0) (band (B.nonneg p0) (B.le p0 B.one))) = true →
@@ -617,8 +623,8 @@ private theorem SValDerivExactPtTab_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
                  (B.sub (B.mul fastKap0Iso p)
                     (B.mul fastRhoIso (B.sub (B.add fastCY1 (B.mul fastCY1p (B.sub p cA1))) yp.1)),
                   B.sub fastKap0Iso (B.mul fastRhoIso (B.sub fastCY1p yp.2))))))
-      Bmem resLeft.1 (S_iso x) ∧
-      Bmem (bsel isRight (B.neg resLeft.2) resLeft.2) (S_iso_deriv x) := by
+      Bmem resLeft.1 (SIso x) ∧
+      Bmem (bsel isRight (B.neg resLeft.2) resLeft.2) (SIsoDeriv x) := by
     intro hokPt
     obtain ⟨hp0_ok, h1⟩ := band_eq_true_iff.mp hokPt
     obtain ⟨hbeqR, h2⟩ := band_eq_true_iff.mp h1
@@ -637,7 +643,7 @@ private theorem SValDerivExactPtTab_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
                       (B.mul fastRhoIso (B.sub (B.add fastCY1 (B.mul fastCY1p (B.sub p cA1)))
                         yp.1)),
                     B.sub fastKap0Iso (B.mul fastRhoIso (B.sub fastCY1p yp.2))))))
-        Bmem resLeft.1 (S_iso_left w) ∧ Bmem resLeft.2 (S_iso_deriv_left w) := by
+        Bmem resLeft.1 (SIsoLeft w) ∧ Bmem resLeft.2 (SIsoDerivLeft w) := by
       intro p w hp_ok hp_R hp _ hw1
       dsimp only []
       cases heq0 : B.exactEq p B.zero
@@ -646,12 +652,12 @@ private theorem SValDerivExactPtTab_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
         · rw [bsel_false]
           cases hleA1 : B.le p cA1
           · rw [bsel_false]
-            have hw_gt1 : a1_iso < w :=
+            have hw_gt1 : a1Iso < w :=
               le_false_of_rad_zero hp_ok cA1_exact.1 hp_R cA1_exact.2.1 hp Bmem_cA1 hleA1
             have hyp := YValDerivTab_sound hp hw_gt1.le hw1
             cases hleA2 : B.le cA2 p
             · rw [bsel_false]
-              have hw_lt2 : w < a2_iso :=
+              have hw_lt2 : w < a2Iso :=
                 le_false_of_rad_zero cA2_exact.1 hp_ok cA2_exact.2.1 hp_R Bmem_cA2 hp hleA2
               obtain ⟨hsv, hsd⟩ := S_iso_left_piece2 hw_gt1.le hw_lt2.le
               rw [hsv, hsd]
@@ -661,39 +667,39 @@ private theorem SValDerivExactPtTab_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
                       Bmem_cA1))) hyp.1)),
                 Bmem_sub Bmem_fastKap0Iso (Bmem_mul Bmem_fastRhoIso (Bmem_sub Bmem_fastCY1p hyp.2))⟩
             · rw [bsel_true]
-              have hw_ge2 : a2_iso ≤ w := B.le_sound hleA2 Bmem_cA2 hp
+              have hw_ge2 : a2Iso ≤ w := B.le_sound hleA2 Bmem_cA2 hp
               obtain ⟨hsv, hsd⟩ := S_iso_left_piece3 hw_ge2 hw1
               rw [hsv, hsd]
               exact hyp
           · rw [bsel_true]
-            have hw_le1 : w ≤ a1_iso := B.le_sound hleA1 hp Bmem_cA1
-            have hsv : S_iso_left w = kap0_iso_real * w := by
-              unfold S_iso_left
+            have hw_le1 : w ≤ a1Iso := B.le_sound hleA1 hp Bmem_cA1
+            have hsv : SIsoLeft w = kap0IsoReal * w := by
+              unfold SIsoLeft
               rw [ite_eq_left hw_le1]
-            have hsd : S_iso_deriv_left w = kap0_iso_real := by
-              unfold S_iso_deriv_left
+            have hsd : SIsoDerivLeft w = kap0IsoReal := by
+              unfold SIsoDerivLeft
               rw [ite_eq_left hw_le1]
             rw [hsv, hsd]
             exact ⟨Bmem_mul Bmem_fastKap0Iso hp, Bmem_fastKap0Iso⟩
         · rw [bsel_true]
           have hw_eq : w = 1 / 2 := B.exactEq_sound heqH hp Bmem_half
-          obtain ⟨hsv, hsd⟩ := S_iso_left_piece3 (by unfold a2_iso; norm_num) le_rfl
-          have hyH : Y_iso (1 / 2) = 1 := by
-            rw [Y_iso_eq_Y_ext (by unfold a1_iso; norm_num) le_rfl]; unfold Y_ext; rw [e_ext_half];
+          obtain ⟨hsv, hsd⟩ := S_iso_left_piece3 (by unfold a2Iso; norm_num) le_rfl
+          have hyH : YIso (1 / 2) = 1 := by
+            rw [Y_iso_eq_Y_ext (by unfold a1Iso; norm_num) le_rfl]; unfold YExt; rw [e_ext_half];
               norm_num
-          have hypH : Y_iso_deriv (1 / 2) = 0 := by
-            rw [Y_iso_deriv_eq_Y_ext_deriv (by unfold a1_iso; norm_num) le_rfl]; unfold
-              Y_ext_deriv; rw [e_ext_half]; ring
+          have hypH : YIsoDeriv (1 / 2) = 0 := by
+            rw [Y_iso_deriv_eq_Y_ext_deriv (by unfold a1Iso; norm_num) le_rfl]; unfold
+              YExtDeriv; rw [e_ext_half]; ring
           rw [hw_eq, hsv, hsd, hyH, hypH]
           exact ⟨Bmem_one, Bmem_zero⟩
       · rw [bsel_true]
         have hw_eq : w = 0 := B.exactEq_sound heq0 hp Bmem_zero
-        have hzero : (0 : ℝ) ≤ a1_iso := by unfold a1_iso; norm_num
-        have hsv : S_iso_left 0 = 0 := by
-          unfold S_iso_left
+        have hzero : (0 : ℝ) ≤ a1Iso := by unfold a1Iso; norm_num
+        have hsv : SIsoLeft 0 = 0 := by
+          unfold SIsoLeft
           rw [ite_eq_left hzero, mul_zero]
-        have hsd : S_iso_deriv_left 0 = kap0_iso_real := by
-          unfold S_iso_deriv_left
+        have hsd : SIsoDerivLeft 0 = kap0IsoReal := by
+          unfold SIsoDerivLeft
           rw [ite_eq_left hzero]
         rw [hw_eq, hsv, hsd]
         exact ⟨Bmem_zero, Bmem_fastKap0Iso⟩
@@ -702,9 +708,9 @@ private theorem SValDerivExactPtTab_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
     · simp only [bsel_false]
       have hx_half : x ≤ 1 / 2 :=
         lt_false_of_rad_zero half_exact_R.1 hp0_ok half_exact_R.2.1 hp0_R Bmem_half hx hisR
-      have hsv : S_iso x = S_iso_left x := by unfold S_iso; rw [ite_eq_left hx_half]
-      have hsd : S_iso_deriv x = S_iso_deriv_left x := by
-        unfold S_iso_deriv
+      have hsv : SIso x = SIsoLeft x := by unfold SIso; rw [ite_eq_left hx_half]
+      have hsd : SIsoDeriv x = SIsoDerivLeft x := by
+        unfold SIsoDeriv
         rw [ite_eq_left hx_half]
       rw [hsv, hsd]
       exact hsRes p0 x hp0_ok hp0_R hx hx0 hx_half
@@ -713,11 +719,11 @@ private theorem SValDerivExactPtTab_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
       obtain ⟨hsub_ok, hsub_R⟩ := sub_one_rad_zero hp0_ok hp0_R hx hx1
       have hres := hsRes (B.sub B.one p0) (1 - x) hsub_ok hsub_R (Bmem_sub Bmem_one hx) (by
         linarith) (by linarith)
-      have hsv : S_iso x = S_iso_left (1 - x) := by
-        unfold S_iso
+      have hsv : SIso x = SIsoLeft (1 - x) := by
+        unfold SIso
         rw [ite_eq_right (not_le.mpr hx_gt)]
-      have hsd : S_iso_deriv x = -S_iso_deriv_left (1 - x) := by
-        unfold S_iso_deriv
+      have hsd : SIsoDeriv x = -SIsoDerivLeft (1 - x) := by
+        unfold SIsoDeriv
         rw [ite_eq_right (not_le.mpr hx_gt)]
       rw [hsv, hsd]
       exact ⟨hres.1, Bmem_neg hres.2⟩
@@ -763,7 +769,7 @@ private theorem svdFallbackTab_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 
          let lo := B.min pl.1 ph.1
          let hi := bsel (band (B.lt cl B.half) (B.lt B.half ch)) B.one (B.max pl.1 ph.1)
          (B.hull lo hi, B.hull ph.2 pl.2))
-    Bmem res.1 (S_iso c) ∧ Bmem res.2 (S_iso_deriv c) := by
+    Bmem res.1 (SIso c) ∧ Bmem res.2 (SIsoDeriv c) := by
   dsimp only []
   cases hc_ok : cB.ok
   · have hcl_ok : cB.lower01.ok = false := hc_ok
@@ -791,17 +797,17 @@ private theorem svdFallbackTab_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 
     cases heq : B.exactEq cB.lower01 cB.upper01
     · rw [bsel_false]
       dsimp only []
-      have hpl1 : Bmem (SValDerivExactPtTab cB.lower01).1 (S_iso cB.lower01.mid) := hpl.1
-      have hpl2 : Bmem (SValDerivExactPtTab cB.lower01).2 (S_iso_deriv cB.lower01.mid) := hpl.2
-      have hph1 : Bmem (SValDerivExactPtTab cB.upper01).1 (S_iso cB.upper01.mid) := hph.1
-      have hph2 : Bmem (SValDerivExactPtTab cB.upper01).2 (S_iso_deriv cB.upper01.mid) := hph.2
+      have hpl1 : Bmem (SValDerivExactPtTab cB.lower01).1 (SIso cB.lower01.mid) := hpl.1
+      have hpl2 : Bmem (SValDerivExactPtTab cB.lower01).2 (SIsoDeriv cB.lower01.mid) := hpl.2
+      have hph1 : Bmem (SValDerivExactPtTab cB.upper01).1 (SIso cB.upper01.mid) := hph.1
+      have hph2 : Bmem (SValDerivExactPtTab cB.upper01).2 (SIsoDeriv cB.upper01.mid) := hph.2
       refine ⟨?_, ?_⟩
       · have hlo_mem := Bmem_min hpl1 hph1
-        have hlo_le : min (S_iso cB.lower01.mid) (S_iso cB.upper01.mid) ≤ S_iso c :=
+        have hlo_le : min (SIso cB.lower01.mid) (SIso cB.upper01.mid) ≤ SIso c :=
           S_iso_concaveOn.min_le_of_mem_Icc ⟨hcl0, by linarith⟩ ⟨by linarith, hch1⟩ ⟨hcl_le, hch_ge⟩
         cases hstrad : band (B.lt cB.lower01 B.half) (B.lt B.half cB.upper01)
         · rw [bsel_false]
-          have hhi_le : S_iso c ≤ max (S_iso cB.lower01.mid) (S_iso cB.upper01.mid) := by
+          have hhi_le : SIso c ≤ max (SIso cB.lower01.mid) (SIso cB.upper01.mid) := by
             cases hlt1 : B.lt cB.lower01 B.half
             · have hge_half : 1 / 2 ≤ cB.lower01.mid :=
                 lt_false_of_rad_zero hcl_ok half_exact_R.1 hcl_R half_exact_R.2.1
@@ -832,7 +838,7 @@ private theorem svdFallbackTab_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 
 
 theorem SValDerivPtTab_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
     let (vB, dB) := SValDerivPtTab cB
-    Bmem vB (S_iso c) ∧ Bmem dB (S_iso_deriv c) := by
+    Bmem vB (SIso c) ∧ Bmem dB (SIsoDeriv c) := by
   dsimp only []
   unfold SValDerivPtTab
   cases hleft : band (B.nonneg cB) (B.le cB B.half)
@@ -858,11 +864,11 @@ theorem SValDerivPtTab_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c)
         have h1mc_half : 1 - c ≤ 1 / 2 := by linarith
         have hdir := sDirectLeftTab_sound (isRight := true) hp_mem h1mc_nn h1mc_half hbor_p
         dsimp only [↓reduceIte] at hdir
-        have hsv : S_iso c = S_iso_left (1 - c) := by
-          rw [← S_iso_symm c]; unfold S_iso; rw [ite_eq_left h1mc_half]
-        have hsd : S_iso_deriv c = -S_iso_deriv_left (1 - c) := by
+        have hsv : SIso c = SIsoLeft (1 - c) := by
+          rw [← S_iso_symm c]; unfold SIso; rw [ite_eq_left h1mc_half]
+        have hsd : SIsoDeriv c = -SIsoDerivLeft (1 - c) := by
           have h := S_iso_deriv_symm c
-          nth_rw 1 [S_iso_deriv] at h
+          nth_rw 1 [SIsoDeriv] at h
           rw [ite_eq_left h1mc_half] at h
           linarith
         rw [hsv, hsd]
@@ -877,9 +883,9 @@ theorem SValDerivPtTab_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c)
       have hc_half : c ≤ 1 / 2 := B.le_sound hle_c_half hc Bmem_half
       have hdir := sDirectLeftTab_sound (isRight := false) hc hc0 hc_half hgL
       dsimp only [Bool.false_eq_true, ↓reduceIte] at hdir
-      have hsv : S_iso c = S_iso_left c := by unfold S_iso; rw [ite_eq_left hc_half]
-      have hsd : S_iso_deriv c = S_iso_deriv_left c := by
-        unfold S_iso_deriv
+      have hsv : SIso c = SIsoLeft c := by unfold SIso; rw [ite_eq_left hc_half]
+      have hsd : SIsoDeriv c = SIsoDerivLeft c := by
+        unfold SIsoDeriv
         rw [ite_eq_left hc_half]
       rw [hsv, hsd]
       exact hdir
@@ -1055,17 +1061,17 @@ private def sd2UpperEnclosure (wLo wHi : B) : B :=
 
 private theorem sd2UpperEnclosure_sound {wLo wHi : B} {w : ℝ}
     (hwLo_R : wLo.R = 0) (hwHi_R : wHi.R = 0) (hwLo_w : wLo.mid ≤ w)
-    (hw_wHi : w ≤ wHi.mid) (hwHi_half : wHi.mid ≤ 1 / 2) (hw_gt2 : a2_iso < w) :
-    Bmem (sd2UpperEnclosure wLo wHi) (-(2 * Real.pi) / Y_ext w) := by
+    (hw_wHi : w ≤ wHi.mid) (hwHi_half : wHi.mid ≤ 1 / 2) (hw_gt2 : a2Iso < w) :
+    Bmem (sd2UpperEnclosure wLo wHi) (-(2 * Real.pi) / YExt w) := by
   obtain ⟨_, hmax_R, hmax_mid⟩ := B_max_rad_zero hwLo_R cA2_exact.2.1
   rw [cA2_exact.2.2] at hmax_mid
   have hmax_rad : (B.max wLo cA2).rad = 2 / 2 ^ 96 := by unfold B.rad; rw [hmax_R]; norm_num
   have hc2 : (2 : ℝ) / 2 ^ 96 ≤ 1 / 1024 := by norm_num
-  have ha2 : a2_iso = 1 / 4 := rfl
-  have hmax_lo : a2_iso ≤ max wLo.mid a2_iso := le_max_right _ _
-  have hmax_hi : max wLo.mid a2_iso ≤ w := max_le hwLo_w hw_gt2.le
-  have hpLo_mid : (B.max wLo cA2).lower01.mid = max wLo.mid a2_iso - 2 / 2 ^ 96 := by
-    have hlb : (B.max wLo cA2).lbOf = max wLo.mid a2_iso - 2 / 2 ^ 96 := by
+  have ha2 : a2Iso = 1 / 4 := rfl
+  have hmax_lo : a2Iso ≤ max wLo.mid a2Iso := le_max_right _ _
+  have hmax_hi : max wLo.mid a2Iso ≤ w := max_le hwLo_w hw_gt2.le
+  have hpLo_mid : (B.max wLo cA2).lower01.mid = max wLo.mid a2Iso - 2 / 2 ^ 96 := by
+    have hlb : (B.max wLo cA2).lbOf = max wLo.mid a2Iso - 2 / 2 ^ 96 := by
       unfold B.lbOf; rw [hmax_mid, hmax_rad]
     rw [lower01_mid_eq_lbOf (by rw [hlb]; linarith)
       (by rw [hlb]; linarith [hw_wHi, hwHi_half]), hlb]
@@ -1077,14 +1083,14 @@ private theorem sd2UpperEnclosure_sound {wLo wHi : B} {w : ℝ}
   have hpLo_le_w : (B.max wLo cA2).lower01.mid ≤ w := by rw [hpLo_mid]; linarith
   have hw_le_pHi : w ≤ wHi.upper01.mid := by rw [hpHi_mid]; exact hw_wHi
   have hpHi_half : wHi.upper01.mid ≤ 1 / 2 := by rw [hpHi_mid]; exact hwHi_half
-  have hyLo_mem : Bmem (YValLeftTab (B.max wLo cA2).lower01) (Y_ext (B.max wLo
+  have hyLo_mem : Bmem (YValLeftTab (B.max wLo cA2).lower01) (YExt (B.max wLo
     cA2).lower01.mid) :=
     YValLeftTab_ext_sound Bmem_mid_of_rad_zero
   have hyHi_mem : Bmem
       (bsel (B.exactEq wHi.upper01 B.half) B.one
         (bsel (B.exactEq (B.max wLo cA2).lower01 wHi.upper01)
           (YValLeftTab (B.max wLo cA2).lower01) (YValLeftTab wHi.upper01)))
-      (Y_ext wHi.upper01.mid) := by
+      (YExt wHi.upper01.mid) := by
     cases heqH : B.exactEq wHi.upper01 B.half
     · rw [bsel_false]
       cases heqP : B.exactEq (B.max wLo cA2).lower01 wHi.upper01
@@ -1092,16 +1098,16 @@ private theorem sd2UpperEnclosure_sound {wLo wHi : B} {w : ℝ}
       · rw [bsel_true, ← B.exactEq_sound heqP Bmem_mid_of_rad_zero Bmem_mid_of_rad_zero]; exact
         hyLo_mem
     · rw [bsel_true, B.exactEq_sound heqH Bmem_mid_of_rad_zero Bmem_half]
-      have h1 : Y_ext (1 / 2) = 1 := by unfold Y_ext; rw [e_ext_half]; norm_num
+      have h1 : YExt (1 / 2) = 1 := by unfold YExt; rw [e_ext_half]; norm_num
       rw [h1]; exact Bmem_one
-  have hY_lo : Y_ext (B.max wLo cA2).lower01.mid ≤ Y_ext w :=
+  have hY_lo : YExt (B.max wLo cA2).lower01.mid ≤ YExt w :=
     Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3, hpLo_le_w.trans (hw_wHi.trans hwHi_half)⟩
       ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩ hpLo_le_w
-  have hY_hi : Y_ext w ≤ Y_ext wHi.upper01.mid :=
+  have hY_hi : YExt w ≤ YExt wHi.upper01.mid :=
     Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩
       ⟨hpLo_3.trans (hpLo_le_w.trans hw_le_pHi), hpHi_half⟩ hw_le_pHi
-  have hYLo_pos : 0 < Y_ext (B.max wLo cA2).lower01.mid := by unfold Y_ext; positivity
-  have hY_pos : 0 < Y_ext w := by unfold Y_ext; positivity
+  have hYLo_pos : 0 < YExt (B.max wLo cA2).lower01.mid := by unfold YExt; positivity
+  have hY_pos : 0 < YExt w := by unfold YExt; positivity
   have htwoPi_mem : Bmem (B.mul B.two B.fastPi) (2 * Real.pi) :=
     Bmem_mul Bmem_two Bmem_fastPi
   dsimp [sd2UpperEnclosure]
@@ -1115,7 +1121,7 @@ private theorem sd2UpperEnclosure_sound {wLo wHi : B} {w : ℝ}
 theorem SD2EnclTab_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
     (hlo : Bmem uLoB uLo) (hhi : Bmem uHiB uHi)
     (hdom : 0 ≤ uLo ∧ uHi ≤ 1) (hu : uLo ≤ u ∧ u ≤ uHi) (hknot : ¬IsIsoKnot u) :
-    Bmem (SD2EnclTab uLoB uHiB) (S_iso_deriv2 u) := by
+    Bmem (SD2EnclTab uLoB uHiB) (SIsoDeriv2 u) := by
   unfold SD2EnclTab
   dsimp only []
   intro hokAll
@@ -1143,18 +1149,18 @@ theorem SD2EnclTab_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
   let w : ℝ := if u ≤ 1 / 2 then u else 1 - u
   change wLo.mid ≤ w at hwLo_w
   change w ≤ wHi.mid at hw_wHi
-  have hsd2_eq : S_iso_deriv2 u = S_iso_deriv2_left w := by
-    unfold S_iso_deriv2; dsimp [w]; split_ifs <;> rfl
+  have hsd2_eq : SIsoDeriv2 u = SIsoDeriv2Left w := by
+    unfold SIsoDeriv2; dsimp [w]; split_ifs <;> rfl
   rw [hsd2_eq]
-  have hne1 : u ≠ a1_iso := fun h => hknot (Or.inl h)
-  have hne2 : u ≠ a2_iso := fun h => hknot (Or.inr (Or.inl h))
-  have hne3 : u ≠ 1 - a2_iso := fun h => hknot (Or.inr (Or.inr (Or.inl h)))
-  have hne4 : u ≠ 1 - a1_iso := fun h => hknot (Or.inr (Or.inr (Or.inr h)))
-  have hw_ne1 : w ≠ a1_iso := by
+  have hne1 : u ≠ a1Iso := fun h => hknot (Or.inl h)
+  have hne2 : u ≠ a2Iso := fun h => hknot (Or.inr (Or.inl h))
+  have hne3 : u ≠ 1 - a2Iso := fun h => hknot (Or.inr (Or.inr (Or.inl h)))
+  have hne4 : u ≠ 1 - a1Iso := fun h => hknot (Or.inr (Or.inr (Or.inr h)))
+  have hw_ne1 : w ≠ a1Iso := by
     dsimp [w]; split_ifs with h <;> intro heq
     · exact hne1 heq
     · exact hne4 (by linarith)
-  have hw_ne2 : w ≠ a2_iso := by
+  have hw_ne2 : w ≠ a2Iso := by
     dsimp [w]; split_ifs with h <;> intro heq
     · exact hne2 heq
     · exact hne3 (by linarith)
@@ -1175,9 +1181,9 @@ theorem SD2EnclTab_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
   let nxt3 := sd2UpperEnclosure wLo wHi
   let acc3 := bsel g3 (mergeInit acc2 nxt3) acc2
   change acc3.2.ok = true at hacc3_ok
-  suffices hmem3 : Bmem acc3.2 (S_iso_deriv2_left w) by exact hmem3 hacc3_ok
-  rcases lt_trichotomy w a1_iso with hw_lt1 | hw_eq1 | hw_gt1
-  · have hval : S_iso_deriv2_left w = 0 := by unfold S_iso_deriv2_left; rw [ite_eq_left hw_lt1]
+  suffices hmem3 : Bmem acc3.2 (SIsoDeriv2Left w) by exact hmem3 hacc3_ok
+  rcases lt_trichotomy w a1Iso with hw_lt1 | hw_eq1 | hw_gt1
+  · have hval : SIsoDeriv2Left w = 0 := by unfold SIsoDeriv2Left; rw [ite_eq_left hw_lt1]
     rw [hval]
     have hlt1 : B.lt wLo cA1 = true :=
       lt_true_of_rad_zero hwLo_ok cA1_exact.1 hwLo_R cA1_exact.2.1
@@ -1188,11 +1194,11 @@ theorem SD2EnclTab_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
     have hacc2 := Bmem_cond_mergeInit (g := g2) (nxt := nxt2) hacc1.1 hacc1.2
     exact (Bmem_cond_mergeInit (g := g3) (nxt := nxt3) hacc2.1 hacc2.2).2
   · exact absurd hw_eq1 hw_ne1
-  · rcases lt_trichotomy w a2_iso with hw_lt2 | hw_eq2 | hw_gt2
-    · have hval : S_iso_deriv2_left w = -(2 * Real.pi * rho_iso_real) / Y_ext w := by
-        unfold S_iso_deriv2_left
+  · rcases lt_trichotomy w a2Iso with hw_lt2 | hw_eq2 | hw_gt2
+    · have hval : SIsoDeriv2Left w = -(2 * Real.pi * rhoIsoReal) / YExt w := by
+        unfold SIsoDeriv2Left
         rw [ite_eq_right (not_lt.mpr hw_gt1.le), ite_eq_left hw_lt2,
-          Y_iso_eq_Y_ext hw_gt1.le (by unfold a2_iso at hw_lt2; linarith)]
+          Y_iso_eq_Y_ext hw_gt1.le (by unfold a2Iso at hw_lt2; linarith)]
       rw [hval]
       have hlt_wLo_cA2 : B.lt wLo cA2 = true :=
         lt_true_of_rad_zero hwLo_ok cA2_exact.1 hwLo_R cA2_exact.2.1
@@ -1208,60 +1214,60 @@ theorem SD2EnclTab_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
       have hmax_rad : (B.max wLo cA1).rad = 2 / 2 ^ 96 := by unfold B.rad; rw [hmax_R]; norm_num
       have hmin_rad : (B.min wHi cA2).rad = 2 / 2 ^ 96 := by unfold B.rad; rw [hmin_R]; norm_num
       have hc2 : (2 : ℝ) / 2 ^ 96 ≤ 1 / 1024 := by norm_num
-      have ha1 : a1_iso = 1 / 256 := rfl
-      have ha2 : a2_iso = 1 / 4 := rfl
-      have hmax_lo : a1_iso ≤ max wLo.mid a1_iso := le_max_right _ _
-      have hmax_hi : max wLo.mid a1_iso ≤ w := max_le hwLo_w hw_gt1.le
-      have hmin_lo : w ≤ min wHi.mid a2_iso := le_min hw_wHi hw_lt2.le
-      have hmin_hi : min wHi.mid a2_iso ≤ a2_iso := min_le_right _ _
-      have hpLo_mid : (B.max wLo cA1).lower01.mid = max wLo.mid a1_iso - 2 / 2 ^ 96 := by
-        have hlb : (B.max wLo cA1).lbOf = max wLo.mid a1_iso - 2 / 2 ^ 96 := by
+      have ha1 : a1Iso = 1 / 256 := rfl
+      have ha2 : a2Iso = 1 / 4 := rfl
+      have hmax_lo : a1Iso ≤ max wLo.mid a1Iso := le_max_right _ _
+      have hmax_hi : max wLo.mid a1Iso ≤ w := max_le hwLo_w hw_gt1.le
+      have hmin_lo : w ≤ min wHi.mid a2Iso := le_min hw_wHi hw_lt2.le
+      have hmin_hi : min wHi.mid a2Iso ≤ a2Iso := min_le_right _ _
+      have hpLo_mid : (B.max wLo cA1).lower01.mid = max wLo.mid a1Iso - 2 / 2 ^ 96 := by
+        have hlb : (B.max wLo cA1).lbOf = max wLo.mid a1Iso - 2 / 2 ^ 96 := by
           unfold B.lbOf; rw [hmax_mid, hmax_rad]
         rw [lower01_mid_eq_lbOf (by rw [hlb]; linarith) (by rw [hlb]; linarith [hw_lt2]), hlb]
-      have hpHi_mid : (B.min wHi cA2).upper01.mid = min wHi.mid a2_iso + 2 / 2 ^ 96 := by
-        have hub : (B.min wHi cA2).ubOf = min wHi.mid a2_iso + 2 / 2 ^ 96 := by
+      have hpHi_mid : (B.min wHi cA2).upper01.mid = min wHi.mid a2Iso + 2 / 2 ^ 96 := by
+        have hub : (B.min wHi cA2).ubOf = min wHi.mid a2Iso + 2 / 2 ^ 96 := by
           unfold B.ubOf; rw [hmin_mid, hmin_rad]
         rw [upper01_mid_eq_ubOf (by rw [hub]; linarith [hw_gt1]) (by rw [hub]; linarith), hub]
       have hpLo_3 : 3 / 1024 ≤ (B.max wLo cA1).lower01.mid := by rw [hpLo_mid]; linarith
       have hpLo_le_w : (B.max wLo cA1).lower01.mid ≤ w := by rw [hpLo_mid]; linarith
       have hw_le_pHi : w ≤ (B.min wHi cA2).upper01.mid := by rw [hpHi_mid]; linarith
       have hpHi_half : (B.min wHi cA2).upper01.mid ≤ 1 / 2 := by rw [hpHi_mid]; linarith
-      have hyLo_mem : Bmem (YValLeftTab (B.max wLo cA1).lower01) (Y_ext (B.max wLo
+      have hyLo_mem : Bmem (YValLeftTab (B.max wLo cA1).lower01) (YExt (B.max wLo
         cA1).lower01.mid) :=
         YValLeftTab_ext_sound Bmem_mid_of_rad_zero
       have hyHi_mem : Bmem (bsel (B.exactEq (B.max wLo cA1).lower01 (B.min wHi cA2).upper01)
           (YValLeftTab (B.max wLo cA1).lower01) (YValLeftTab (B.min wHi cA2).upper01))
-          (Y_ext (B.min wHi cA2).upper01.mid) := by
+          (YExt (B.min wHi cA2).upper01.mid) := by
         cases heqP : B.exactEq (B.max wLo cA1).lower01 (B.min wHi cA2).upper01
         · rw [bsel_false]; exact YValLeftTab_ext_sound Bmem_mid_of_rad_zero
         · rw [bsel_true, ← B.exactEq_sound heqP Bmem_mid_of_rad_zero Bmem_mid_of_rad_zero]; exact
           hyLo_mem
-      have hY_lo : Y_ext (B.max wLo cA1).lower01.mid ≤ Y_ext w :=
+      have hY_lo : YExt (B.max wLo cA1).lower01.mid ≤ YExt w :=
         Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3, hpLo_le_w.trans (hw_wHi.trans hwHi_half)⟩
           ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩ hpLo_le_w
-      have hY_hi : Y_ext w ≤ Y_ext (B.min wHi cA2).upper01.mid :=
+      have hY_hi : YExt w ≤ YExt (B.min wHi cA2).upper01.mid :=
         Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩
           ⟨hpLo_3.trans (hpLo_le_w.trans hw_le_pHi), hpHi_half⟩ hw_le_pHi
-      have hYLo_pos : 0 < Y_ext (B.max wLo cA1).lower01.mid := by unfold Y_ext; positivity
-      have hY_pos : 0 < Y_ext w := by unfold Y_ext; positivity
-      have hnum_pos : 0 ≤ 2 * Real.pi * rho_iso_real := by have := rho_iso_gt_one_aux; positivity
+      have hYLo_pos : 0 < YExt (B.max wLo cA1).lower01.mid := by unfold YExt; positivity
+      have hY_pos : 0 < YExt w := by unfold YExt; positivity
+      have hnum_pos : 0 ≤ 2 * Real.pi * rhoIsoReal := by have := rho_iso_gt_one_aux; positivity
       have htwoPiRho_mem : Bmem (B.mul (B.mul B.two B.fastPi) fastRhoIso) (2 * Real.pi *
-        rho_iso_real) :=
+        rhoIsoReal) :=
         Bmem_mul (Bmem_mul Bmem_two Bmem_fastPi) Bmem_fastRhoIso
-      have hnxt2_mem : Bmem nxt2 (-(2 * Real.pi * rho_iso_real) / Y_ext w) := by
+      have hnxt2_mem : Bmem nxt2 (-(2 * Real.pi * rhoIsoReal) / YExt w) := by
         dsimp [nxt2]; rw [neg_div]
         refine Bmem_hull (Bmem_neg (Bmem_div htwoPiRho_mem hyLo_mem))
           (Bmem_neg (Bmem_div htwoPiRho_mem hyHi_mem))
           ⟨(min_le_left _ _).trans (neg_le_neg ?_), (neg_le_neg ?_).trans (le_max_right _ _)⟩
         · exact div_le_div_of_nonneg_left hnum_pos hYLo_pos hY_lo
         · exact div_le_div_of_nonneg_left hnum_pos hY_pos hY_hi
-      have hacc2 : acc2.1 = true ∧ Bmem acc2.2 (-(2 * Real.pi * rho_iso_real) / Y_ext w) := by
+      have hacc2 : acc2.1 = true ∧ Bmem acc2.2 (-(2 * Real.pi * rhoIsoReal) / YExt w) := by
         dsimp [acc2]; rw [hg2, bsel_true]; exact Bmem_mergeInit_right hnxt2_mem
       exact (Bmem_cond_mergeInit (g := g3) (nxt := nxt3) hacc2.1 hacc2.2).2
     · exact absurd hw_eq2 hw_ne2
-    · have hval : S_iso_deriv2_left w = -(2 * Real.pi) / Y_ext w := by
-        unfold S_iso_deriv2_left
-        have hw_ge1 : a1_iso < w := by unfold a1_iso a2_iso at *; linarith
+    · have hval : SIsoDeriv2Left w = -(2 * Real.pi) / YExt w := by
+        unfold SIsoDeriv2Left
+        have hw_ge1 : a1Iso < w := by unfold a1Iso a2Iso at *; linarith
         rw [ite_eq_right hw_ge1.not_gt, ite_eq_right (not_lt.mpr hw_gt2.le),
           Y_iso_eq_Y_ext hw_ge1.le (hw_wHi.trans hwHi_half)]
       rw [hval]
@@ -1269,7 +1275,7 @@ theorem SD2EnclTab_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
         lt_true_of_rad_zero cA2_exact.1 hwHi_ok cA2_exact.2.1 hwHi_R
           ((cA2_exact.2.2.trans_lt hw_gt2).trans_le hw_wHi)
       have hg3 : g3 = true := by dsimp [g3]; rw [hlt_cA2_wHi, bor_true_left]
-      have hnxt3_mem : Bmem nxt3 (-(2 * Real.pi) / Y_ext w) :=
+      have hnxt3_mem : Bmem nxt3 (-(2 * Real.pi) / YExt w) :=
         sd2UpperEnclosure_sound hwLo_R hwHi_R hwLo_w hw_wHi hwHi_half hw_gt2
       dsimp [acc3]
       rw [hg3, bsel_true]

@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Check2.Regions123
@@ -40,7 +43,7 @@ theorem Bin_mid (a : B) : Bin a a.mid :=
 theorem Bmem_mid (a : B) : Bmem a a.mid :=
   Bmem_of_Bin (Bin_mid a)
 
-theorem Bmem_fourL : Bmem fourL (4 * cL_real) :=
+theorem Bmem_fourL : Bmem fourL (4 * cLReal) :=
   Bmem_mul Bmem_four Bmem_cL
 
 theorem Bmem_bsel {c : Bool} {t e : B} {x : ℝ} (ht : Bmem t x) (he : Bmem e x) :
@@ -271,6 +274,7 @@ theorem lbOf_mul_nonneg {a b : B} (ha : 0 ≤ a.lbOf) (hb : 0 ≤ b.lbOf) :
 
 /-! ## 3. Exact-Radius Balls & `d`-Band Invariants Across `C2Cover` -/
 
+/-- A dyadic point with zero radius and a valid encoding. -/
 def ExactPt (a : B) : Prop := a.R = 0 ∧ a.ok = true
 
 theorem ExactPt.lbOf_eq_mid {a : B} (h : ExactPt a) : a.lbOf = a.mid := by
@@ -336,8 +340,8 @@ structure LeafDBounds (dlB dhB : B) (d : ℝ) : Prop where
   d_le_dh    : d ≤ dhB.ubOf
   dh_pos     : 0 < dhB.ubOf
   dh_le      : dhB.ubOf ≤ 1 / 16
-  mem_dOverS2 : ∃ ds2 : ℝ, Bmem (dOverS2Arb dlB) ds2 ∧ 0 ≤ ds2 ∧ ds2 ≤ d / (s_real d) ^ 2
-  mem_KOde   : ∃ kode : ℝ, Bmem (KOdeArb dlB) kode ∧ 0 ≤ kode ∧ kode ≤ 4 * d * (1 - d) / (s_real d)
+  mem_dOverS2 : ∃ ds2 : ℝ, Bmem (dOverS2Arb dlB) ds2 ∧ 0 ≤ ds2 ∧ ds2 ≤ d / (sReal d) ^ 2
+  mem_KOde   : ∃ kode : ℝ, Bmem (KOdeArb dlB) kode ∧ 0 ≤ kode ∧ kode ≤ 4 * d * (1 - d) / (sReal d)
     ^ 2
 
 private structure RawDInv (dlB dhB : B) (d : ℝ) : Prop where
@@ -377,19 +381,19 @@ private theorem RawDInv.toLeafDBounds {dlB dhB : B} {d : ℝ}
   refine ⟨h.exact_dl, h.exact_dh, h.dl_le_d, h.d_le_dh, lt_of_lt_of_le hd0 h.d_le_dh, h.dh_le,
     ?_, ?_⟩
   · rcases h.dl_cases with hnn | rfl
-    · refine ⟨dOverS2_real dlB.lbOf,
+    · refine ⟨dOverS2Real dlB.lbOf,
         Bmem_dOverS2Arb (Bmem_lbOf dlB) hnn (h.dl_le_d.trans hdHalf),
-        by unfold dOverS2_real; positivity, ?_⟩
+        by unfold dOverS2Real; positivity, ?_⟩
       rw [← dOverS2_real_eq hd0 hdHalf]
       exact dOverS2_strictMonoOn.monotoneOn ⟨hnn, h.dl_le_d.trans hd16⟩ ⟨hd0.le, hd16⟩ h.dl_le_d
     · refine ⟨1 / 4, dOverS2Arb_neg_mem negUlpBall ?_, by norm_num, ?_⟩
       · unfold negUlpBall B.lbOf B.mid B.rad B.cO; norm_num
       · rw [← dOverS2_real_eq hd0 hdHalf]
-        have h0 : dOverS2_real 0 = 1 / 4 := by unfold dOverS2_real; simp
+        have h0 : dOverS2Real 0 = 1 / 4 := by unfold dOverS2Real; simp
         rw [← h0]
         exact (dOverS2_strictMonoOn ⟨le_rfl, by norm_num⟩ ⟨hd0.le, hd16⟩ hd0).le
   · rcases h.dl_cases with hnn | rfl
-    · refine ⟨KOde_real dlB.lbOf,
+    · refine ⟨KOdeReal dlB.lbOf,
         Bmem_KOdeArb (Bmem_lbOf dlB) hnn (h.dl_le_d.trans hdHalf),
         lt_of_lt_of_le zero_lt_one (KOde_ge_one hnn (h.dl_le_d.trans hd16)) |>.le, ?_⟩
       rw [← KOde_real_eq hd0 hdHalf]
@@ -636,7 +640,7 @@ theorem C2Cover_sound_band {b : BandSpec} (hb : b.Valid)
 `G_kern (y + h) - G_kern y ≤ G_kern (x + h) - G_kern x`. -/
 theorem G_kern_concave_step {x y h : ℝ}
     (hx : 0 ≤ x) (hxy : x ≤ y) (hh : 0 ≤ h) (hyh : y + h ≤ 1) :
-    G_kern (y + h) - G_kern y ≤ G_kern (x + h) - G_kern x := by
+    GKern (y + h) - GKern y ≤ GKern (x + h) - GKern x := by
   have hc := G_kern_strictConcaveOn.concaveOn
   by_cases hlen : y + h = x
   · have hy : y = x := by linarith
@@ -660,8 +664,8 @@ theorem G_kern_concave_step {x y h : ℝ}
     rw [hpt1] at h1
     rw [hpt2] at h2
     simp only [smul_eq_mul] at h1 h2
-    have hadd : G_kern (x + h) + G_kern y ≥
-        ((y - x) / L + h / L) * G_kern x + (h / L + (y - x) / L) * G_kern (y + h) := by
+    have hadd : GKern (x + h) + GKern y ≥
+        ((y - x) / L + h / L) * GKern x + (h / L + (y - x) / L) * GKern (y + h) := by
       linarith
     rw [hsum1, hsum2, one_mul, one_mul] at hadd
     linarith
@@ -669,7 +673,7 @@ theorem G_kern_concave_step {x y h : ℝ}
 theorem D_twoPt_anti_left {p0 p0' p1 d : ℝ}
     (hp0 : 0 ≤ p0) (hp : p0 ≤ p0') (hp01 : p0' ≤ p1) (hp1 : p1 ≤ 1)
     (hd0 : 0 ≤ d) (hd1 : d ≤ 1) :
-    D_twoPt p0' p1 d ≤ D_twoPt p0 p1 d := by
+    DTwoPt p0' p1 d ≤ DTwoPt p0 p1 d := by
   have h1md : 0 ≤ 1 - d := by linarith
   set δ := p0' - p0
   have hδ : 0 ≤ δ := by linarith
@@ -697,13 +701,13 @@ theorem D_twoPt_anti_left {p0 p0' p1 d : ℝ}
       linarith [mul_nonneg hd0 (show 0 ≤ p1 - p0' by linarith)])
   rw [eq_q0'] at hs1
   rw [eq_q1', eq_p0'] at hs2
-  unfold D_twoPt
+  unfold DTwoPt
   linarith
 
 theorem D_twoPt_mono_right {p0 p1' p1 d : ℝ}
     (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1') (hp : p1' ≤ p1) (hp1 : p1 ≤ 1)
     (hd0 : 0 ≤ d) (hd1 : d ≤ 1) :
-    D_twoPt p0 p1' d ≤ D_twoPt p0 p1 d := by
+    DTwoPt p0 p1' d ≤ DTwoPt p0 p1 d := by
   have h1md : 0 ≤ 1 - d := by linarith
   set δ := p1 - p1'
   have hδ : 0 ≤ δ := by linarith
@@ -733,13 +737,13 @@ theorem D_twoPt_mono_right {p0 p1' p1 d : ℝ}
     (by rw [eq_p1]; exact hp1)
   rw [eq_q0] at hs1
   rw [eq_q1, eq_p1] at hs2
-  unfold D_twoPt
+  unfold DTwoPt
   linarith
 
 theorem D_twoPt_div_d_anti_one {p0 p1 d dh : ℝ}
     (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (hp1 : p1 ≤ 1)
     (hd0 : 0 < d) (hddh : d ≤ dh) (hdh1 : dh ≤ 1) :
-    D_twoPt p0 p1 dh / dh ≤ D_twoPt p0 p1 d / d := by
+    DTwoPt p0 p1 dh / dh ≤ DTwoPt p0 p1 d / d := by
   have hdh_pos : 0 < dh := lt_of_lt_of_le hd0 hddh
   have h1mdh : 0 ≤ 1 - dh := by linarith
   set lam := d / dh
@@ -769,11 +773,11 @@ theorem D_twoPt_div_d_anti_one {p0 p1 d dh : ℝ}
   have eq2 : (1 - lam) * p1 + lam * (p1 - dh * (p1 - p0)) = p1 - d * (p1 - p0) := by
     unfold lam; field_simp [hdh_pos.ne']; ring
   rw [eq1] at h1; rw [eq2] at h2
-  have hsum : lam * D_twoPt p0 p1 dh ≤ D_twoPt p0 p1 d := by
-    unfold D_twoPt; linarith
+  have hsum : lam * DTwoPt p0 p1 dh ≤ DTwoPt p0 p1 d := by
+    unfold DTwoPt; linarith
   rw [div_le_div_iff₀ hdh_pos hd0]
   have hmul := mul_le_mul_of_nonneg_right hsum hdh_pos.le
-  have hlam_dh : lam * D_twoPt p0 p1 dh * dh = D_twoPt p0 p1 dh * d := by
+  have hlam_dh : lam * DTwoPt p0 p1 dh * dh = DTwoPt p0 p1 dh * d := by
     unfold lam; field_simp [hdh_pos.ne']
   linarith
 
@@ -782,27 +786,27 @@ theorem D_twoPt_div_d_anti_one {p0 p1 d dh : ℝ}
 private theorem dummy_Bmem (x : ℝ) : Bmem ⟨0, 0, false⟩ x := fun h => nomatch h
 
 theorem hasDerivAt_G_kern {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    HasDerivAt G_kern (deriv G_kern p) p :=
+    HasDerivAt GKern (deriv GKern p) p :=
   (GTaylor4_sound (dummy_Bmem p) hp0 hp1).deriv1.self_of_nhds
 
 theorem hasDerivAt_G_d1 {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    HasDerivAt (deriv G_kern) (deriv (deriv G_kern) p) p :=
+    HasDerivAt (deriv GKern) (deriv (deriv GKern) p) p :=
   (GTaylor4_sound (dummy_Bmem p) hp0 hp1).deriv2.self_of_nhds
 
 theorem hasDerivAt_G_d2 {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    HasDerivAt (deriv^[2] G_kern) (deriv^[3] G_kern p) p :=
+    HasDerivAt (deriv^[2] GKern) (deriv^[3] GKern p) p :=
   (GTaylor4_sound (dummy_Bmem p) hp0 hp1).deriv3.self_of_nhds
 
 theorem hasDerivAt_G_d3 {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    HasDerivAt (deriv^[3] G_kern) (deriv^[4] G_kern p) p :=
+    HasDerivAt (deriv^[3] GKern) (deriv^[4] GKern p) p :=
   (GTaylor4_sound (dummy_Bmem p) hp0 hp1).deriv4
 
 theorem Bmem_GJet_d2 {pB : B} {p : ℝ} (hp : Bmem pB p) (hp0 : 0 < p) (hp1 : p < 1) :
-    Bmem (GJet pB).2.2 (deriv (deriv G_kern) p) := by
+    Bmem (GJet pB).2.2 (deriv (deriv GKern) p) := by
   have hj := GTaylor2_sound hp hp0 hp1
   unfold GJet
   dsimp only []
-  have eq : 2 * (deriv (deriv G_kern) p / 2) = deriv (deriv G_kern) p := by ring
+  have eq : 2 * (deriv (deriv GKern) p / 2) = deriv (deriv GKern) p := by ring
   exact eq ▸ Bmem_mul Bmem_two hj.mem2
 
 /-- 1D MVT comparison: if `|f'(x)| ≤ g'(x)` on `(a, b)` with `a ≤ b` and `f, g` continuous on `[a,

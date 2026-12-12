@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage2.Induction
@@ -217,7 +220,7 @@ theorem theorem91_cell {c : Cell} (hc : CellConds.{u} c) {ρ : ℝ} (hρ : InCel
 447-450):
 for balanced Boolean `f` and `13/25 ≤ |ρ| ≤ R_old`, `D(|ρ|) ≤ E D(T_ρ f)`. -/
 theorem boolean_section9_ineq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0) {ρ : ℝ}
-    (hlo : 13 / 25 ≤ |ρ|) (hhi : |ρ| ≤ Spec.R_old) :
+    (hlo : 13 / 25 ≤ |ρ|) (hhi : |ρ| ≤ Spec.ROld) :
     Spec.D |ρ| ≤ E (fun x => Spec.D (T ρ f x)) := by
   rw [E_D_T_abs]
   obtain ⟨k, hk⟩ := cells_cover hlo hhi
@@ -228,7 +231,7 @@ theorem boolean_section9_ineq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hb
 for balanced Boolean `f` and `13/25 ≤ |ρ| ≤ R_old`, if `E D(T_ρ f) = D(|ρ|)` then `f` is a dictator.
 -/
 theorem boolean_section9_eq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0) {ρ : ℝ}
-    (hlo : 13 / 25 ≤ |ρ|) (hhi : |ρ| ≤ Spec.R_old)
+    (hlo : 13 / 25 ≤ |ρ|) (hhi : |ρ| ≤ Spec.ROld)
     (heq : E (fun x => Spec.D (T ρ f x)) = Spec.D |ρ|) :
     IsDictator f := by
   rw [E_D_T_abs] at heq
@@ -238,11 +241,11 @@ theorem boolean_section9_eq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal
 /-- **(M) Theorem 9.1 / (C) Proposition `induction`**, combined inequality and equality iff dictator
 ((M) (9.1), l. 2169-2175; (C) l. 447-450). -/
 theorem theorem91 {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0) {ρ : ℝ}
-    (hlo : 13 / 25 ≤ |ρ|) (hhi : |ρ| ≤ Spec.R_old) :
+    (hlo : 13 / 25 ≤ |ρ|) (hhi : |ρ| ≤ Spec.ROld) :
     Spec.D |ρ| ≤ E (fun x => Spec.D (T ρ f x)) ∧
       (E (fun x => Spec.D (T ρ f x)) = Spec.D |ρ| ↔ IsDictator f) := by
-  have hR_le_one : Spec.R_old ≤ 1 := by
-    unfold Spec.R_old
+  have hR_le_one : Spec.ROld ≤ 1 := by
+    unfold Spec.ROld
     rw [Real.sqrt_le_one]
     norm_num
   refine ⟨boolean_section9_ineq hB hbal hlo hhi, ⟨boolean_section9_eq hB hbal hlo hhi, fun hd =>
@@ -252,10 +255,10 @@ theorem theorem91 {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0
 /-! ## Specialization at `ρ₀ = 27/50` for Section 10 continuation ((M) (10.1), l. 3224-3228) -/
 
 /-- `13/25 ≤ 27/50 ≤ R_old` ((M) l. 3225-3226). -/
-theorem mem_section9_27_50 : (13 / 25 : ℝ) ≤ |(27 / 50 : ℝ)| ∧ |(27 / 50 : ℝ)| ≤ Spec.R_old := by
+theorem mem_section9_27_50 : (13 / 25 : ℝ) ≤ |(27 / 50 : ℝ)| ∧ |(27 / 50 : ℝ)| ≤ Spec.ROld := by
   rw [abs_of_pos (by norm_num)]
   refine ⟨by norm_num, ?_⟩
-  unfold Spec.R_old
+  unfold Spec.ROld
   rw [Real.le_sqrt (by norm_num) (by norm_num)]
   norm_num
 

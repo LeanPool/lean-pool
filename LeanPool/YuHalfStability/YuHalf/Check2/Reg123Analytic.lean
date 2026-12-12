@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Kernel.Check0
@@ -29,41 +32,41 @@ open YuHalf.Cert
 open YuHalf.Cert.KernelEval
 open YuHalf.Kernel
 
-theorem cL_real_pos : 0 < cL_real := by unfold cL_real; norm_num
-theorem four_cL_real_pos : 0 < 4 * cL_real := by unfold cL_real; norm_num
+theorem cL_real_pos : 0 < cLReal := by unfold cLReal; norm_num
+theorem four_cL_real_pos : 0 < 4 * cLReal := by unfold cLReal; norm_num
 
 /-! ## Derivatives and Continuity on `(0, 1)` -/
 
 theorem G_kern_hasDerivAt {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    HasDerivAt G_kern (deriv G_kern p) p := by
+    HasDerivAt GKern (deriv GKern p) p := by
   have hj := GTaylor2_sound (pB := ⟨0, 0, false⟩) (fun h => Bool.noConfusion h) hp0 hp1
   exact hj.deriv1.self_of_nhds
 
 theorem G_kern_deriv_hasDerivAt {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    HasDerivAt (deriv G_kern) (deriv (deriv G_kern) p) p := by
+    HasDerivAt (deriv GKern) (deriv (deriv GKern) p) p := by
   have hj := GTaylor2_sound (pB := ⟨0, 0, false⟩) (fun h => Bool.noConfusion h) hp0 hp1
   exact hj.deriv2
 
-theorem G_deriv1_eq_deriv {p : ℝ} (hp0 : 0 < p) : G_deriv1 p = deriv G_kern p := by
-  unfold G_deriv1; simp [hp0.ne']
+theorem G_deriv1_eq_deriv {p : ℝ} (hp0 : 0 < p) : GDeriv1 p = deriv GKern p := by
+  unfold GDeriv1; simp [hp0.ne']
 
-theorem G_deriv1_zero : G_deriv1 0 = 4 * cL_real := by
-  unfold G_deriv1; simp
+theorem G_deriv1_zero : GDeriv1 0 = 4 * cLReal := by
+  unfold GDeriv1; simp
 
-theorem G_deriv1_le_fourL {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) : G_deriv1 p ≤ 4 * cL_real := by
+theorem G_deriv1_le_fourL {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) : GDeriv1 p ≤ 4 * cLReal := by
   rcases hp0.eq_or_lt with rfl | hpos
   · rw [G_deriv1_zero]
   · rw [← G_deriv1_zero]
     exact (G_deriv1_strictAntiOn ⟨le_rfl, zero_lt_one⟩ ⟨hp0, hp1⟩ hpos).le
 
-theorem fSh_real_continuousOn : ContinuousOn fSh_real (Set.Icc 0 1) := by
-  unfold fSh_real
+theorem fSh_real_continuousOn : ContinuousOn fShReal (Set.Icc 0 1) := by
+  unfold fShReal
   exact continuousOn_id.sub (G_kern_continuousOn.div_const _)
 
 theorem fSh_real_hasDerivAt {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    HasDerivAt fSh_real (1 - deriv G_kern p / (4 * cL_real)) p := by
-  unfold fSh_real
-  exact (hasDerivAt_id p).sub ((G_kern_hasDerivAt hp0 hp1).div_const (4 * cL_real))
+    HasDerivAt fShReal (1 - deriv GKern p / (4 * cLReal)) p := by
+  unfold fShReal
+  exact (hasDerivAt_id p).sub ((G_kern_hasDerivAt hp0 hp1).div_const (4 * cLReal))
 
 /-! ## Elementary Mean Value Theorem Helpers -/
 
@@ -125,20 +128,20 @@ theorem convexOn_second_diff_nonpos {f : ℝ → ℝ} {a b d : ℝ}
   linarith
 
 theorem D_twoPt_nonneg {p0 p1 d : ℝ} (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (hp1 : p1 ≤ 1)
-    (hd0 : 0 ≤ d) (hd1 : d ≤ 1) : 0 ≤ D_twoPt p0 p1 d := by
+    (hd0 : 0 ≤ d) (hd1 : d ≤ 1) : 0 ≤ DTwoPt p0 p1 d := by
   have hsub : Set.Icc p0 p1 ⊆ Set.Icc 0 1 := fun x hx => ⟨hp0.trans hx.1, hx.2.trans hp1⟩
   exact concaveOn_second_diff_nonneg
     (G_kern_strictConcaveOn.concaveOn.subset hsub (convex_Icc p0 p1)) hp01 hd0 hd1
 
 theorem sh_twoPt_nonneg {p0 p1 : ℝ} (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (hp1 : p1 ≤ 1) :
-    0 ≤ sh_twoPt p0 p1 := by
-  unfold sh_twoPt
+    0 ≤ shTwoPt p0 p1 := by
+  unfold shTwoPt
   have h := fSh_real_strictMonoOn.monotoneOn ⟨hp0, hp01.trans hp1⟩ ⟨hp0.trans hp01, hp1⟩ hp01
   linarith
 
 theorem Spair_twoPt_nonneg {al p0 p1 : ℝ} (hal0 : 0 ≤ al) (hal1 : al ≤ 1)
-    (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (hp1 : p1 ≤ 1) : 0 ≤ Spair_twoPt al p0 p1 := by
-  unfold Spair_twoPt
+    (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (hp1 : p1 ≤ 1) : 0 ≤ SpairTwoPt al p0 p1 := by
+  unfold SpairTwoPt
   have hg0 := G_kern_nonneg hp0 (hp01.trans hp1)
   have hg1 := G_kern_nonneg (hp0.trans hp01) hp1
   have hal1' : 0 ≤ 1 - al := by linarith
@@ -148,11 +151,11 @@ theorem Spair_twoPt_nonneg {al p0 p1 : ℝ} (hal0 : 0 ≤ al) (hal1 : al ≤ 1)
 
 theorem D_twoPt_ge_of_neg_d2_ge {a b d c : ℝ}
     (ha : 0 ≤ a) (hab : a < b) (hb1 : b ≤ 1) (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
-    (hc : ∀ w ∈ Set.Ioo a b, c ≤ -deriv (deriv G_kern) w) :
-    (1 / 2) * d * (1 - d) * (b - a) ^ 2 * c ≤ D_twoPt a b d := by
-  set R : ℝ → ℝ := fun x => G_kern x + (c / 2) * x ^ 2
-  set R' : ℝ → ℝ := fun x => deriv G_kern x + c * x
-  set R'' : ℝ → ℝ := fun x => deriv (deriv G_kern) x + c
+    (hc : ∀ w ∈ Set.Ioo a b, c ≤ -deriv (deriv GKern) w) :
+    (1 / 2) * d * (1 - d) * (b - a) ^ 2 * c ≤ DTwoPt a b d := by
+  set R : ℝ → ℝ := fun x => GKern x + (c / 2) * x ^ 2
+  set R' : ℝ → ℝ := fun x => deriv GKern x + c * x
+  set R'' : ℝ → ℝ := fun x => deriv (deriv GKern) x + c
   have hsub : Set.Icc a b ⊆ Set.Icc 0 1 := fun x hx => ⟨ha.trans hx.1, hx.2.trans hb1⟩
   have hcont : ContinuousOn R (Set.Icc a b) :=
     (G_kern_continuousOn.mono hsub).add (continuousOn_const.mul (continuousOn_pow 2))
@@ -179,17 +182,17 @@ theorem D_twoPt_ge_of_neg_d2_ge {a b d c : ℝ}
       dsimp [R'']; linarith
   have hdiff := concaveOn_second_diff_nonneg hconc hab.le hd0 hd1
   dsimp [R] at hdiff
-  unfold D_twoPt
+  unfold DTwoPt
   linarith [show ((a + d * (b - a)) ^ 2 + (b - d * (b - a)) ^ 2 - a ^ 2 - b ^ 2) =
     -2 * d * (1 - d) * (b - a) ^ 2 by ring]
 
 theorem D_twoPt_le_of_neg_d2_le {a b d C : ℝ}
     (ha : 0 ≤ a) (hab : a < b) (hb1 : b ≤ 1) (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
-    (hC : ∀ w ∈ Set.Ioo a b, -deriv (deriv G_kern) w ≤ C) :
-    D_twoPt a b d ≤ (1 / 2) * d * (1 - d) * (b - a) ^ 2 * C := by
-  set H : ℝ → ℝ := fun x => G_kern x + (C / 2) * x ^ 2
-  set H' : ℝ → ℝ := fun x => deriv G_kern x + C * x
-  set H'' : ℝ → ℝ := fun x => deriv (deriv G_kern) x + C
+    (hC : ∀ w ∈ Set.Ioo a b, -deriv (deriv GKern) w ≤ C) :
+    DTwoPt a b d ≤ (1 / 2) * d * (1 - d) * (b - a) ^ 2 * C := by
+  set H : ℝ → ℝ := fun x => GKern x + (C / 2) * x ^ 2
+  set H' : ℝ → ℝ := fun x => deriv GKern x + C * x
+  set H'' : ℝ → ℝ := fun x => deriv (deriv GKern) x + C
   have hsub : Set.Icc a b ⊆ Set.Icc 0 1 := fun x hx => ⟨ha.trans hx.1, hx.2.trans hb1⟩
   have hcont : ContinuousOn H (Set.Icc a b) :=
     (G_kern_continuousOn.mono hsub).add (continuousOn_const.mul (continuousOn_pow 2))
@@ -216,18 +219,18 @@ theorem D_twoPt_le_of_neg_d2_le {a b d C : ℝ}
       dsimp [H'']; linarith
   have hdiff := convexOn_second_diff_nonpos hconv hab.le hd0 hd1
   dsimp [H] at hdiff
-  unfold D_twoPt
+  unfold DTwoPt
   linarith [show ((a + d * (b - a)) ^ 2 + (b - d * (b - a)) ^ 2 - a ^ 2 - b ^ 2) =
     -2 * d * (1 - d) * (b - a) ^ 2 by ring]
 
 theorem D_twoPt_le_of_neg_d2_le_div_sqrt {a b d M : ℝ}
     (ha : 0 ≤ a) (hab : a < b) (hb1 : b ≤ 1) (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 2) (hM0 : 0 ≤ M)
-    (hM : ∀ w ∈ Set.Ioo a b, -deriv (deriv G_kern) w ≤ M / Real.sqrt w) :
-    D_twoPt a b d ≤ M * d * (b - a) ^ 2 / (Real.sqrt b + Real.sqrt a) := by
+    (hM : ∀ w ∈ Set.Ioo a b, -deriv (deriv GKern) w ≤ M / Real.sqrt w) :
+    DTwoPt a b d ≤ M * d * (b - a) ^ 2 / (Real.sqrt b + Real.sqrt a) := by
   set ψ : ℝ → ℝ := fun x => (4 / 3 : ℝ) * x * Real.sqrt x
-  set H : ℝ → ℝ := fun x => G_kern x + M * ψ x
-  set H' : ℝ → ℝ := fun x => deriv G_kern x + M * (2 * Real.sqrt x)
-  set H'' : ℝ → ℝ := fun x => deriv (deriv G_kern) x + M / Real.sqrt x
+  set H : ℝ → ℝ := fun x => GKern x + M * ψ x
+  set H' : ℝ → ℝ := fun x => deriv GKern x + M * (2 * Real.sqrt x)
+  set H'' : ℝ → ℝ := fun x => deriv (deriv GKern) x + M / Real.sqrt x
   have hsub : Set.Icc a b ⊆ Set.Icc 0 1 := fun x hx => ⟨ha.trans hx.1, hx.2.trans hb1⟩
   have hcont : ContinuousOn H (Set.Icc a b) :=
     (G_kern_continuousOn.mono hsub).add
@@ -300,11 +303,11 @@ theorem D_twoPt_le_of_neg_d2_le_div_sqrt {a b d M : ℝ}
     rw [hat, has, hu_eq]
     have hnn : 0 ≤ (t - s) ^ 2 * (2 * t + s) := by positivity
     linarith [show (t - s) ^ 2 * (2 * t + s) = 2 * t ^ 3 - 3 * t ^ 2 * s + s ^ 3 by ring]
-  have hD_le1 : D_twoPt a b d ≤
+  have hD_le1 : DTwoPt a b d ≤
       M * ((2 / 3 : ℝ) * (b * Real.sqrt b - (b - u) * Real.sqrt (b - u)) -
            (2 / 3 : ℝ) * ((a + u) * Real.sqrt (a + u) - a * Real.sqrt a)) := by
-    unfold D_twoPt; dsimp [u] at *; linarith
-  have hD_le2 : D_twoPt a b d ≤ M * (u * (Real.sqrt b - Real.sqrt a)) :=
+    unfold DTwoPt; dsimp [u] at *; linarith
+  have hD_le2 : DTwoPt a b d ≤ M * (u * (Real.sqrt b - Real.sqrt a)) :=
     hD_le1.trans (mul_le_mul_of_nonneg_left (by linarith) hM0)
   have hden_pos : 0 < Real.sqrt b + Real.sqrt a := by
     have := Real.sqrt_pos.mpr hb0; have := Real.sqrt_nonneg a; linarith
@@ -322,8 +325,8 @@ theorem D_twoPt_le_of_neg_d2_le_div_sqrt {a b d M : ℝ}
 /-! ## `Kd_real` Properties and `D_twoPt` Reflection Identities -/
 
 theorem Kd_real_pos {d a b : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 2)
-    (ha : 0 ≤ a) (hab : a ≤ b) (hb0 : 0 < b) : 0 < Kd_real d a b := by
-  unfold Kd_real
+    (ha : 0 ≤ a) (hab : a ≤ b) (hb0 : 0 < b) : 0 < KdReal d a b := by
+  unfold KdReal
   have hd1' : 0 < 1 - d := by linarith
   have hm_nn : 0 ≤ a * b + d * (1 - d) * (b - a) ^ 2 := by positivity
   have hm_pos : 0 < a * b + d * (1 - d) * (b - a) ^ 2 := by
@@ -344,8 +347,8 @@ theorem Kd_real_pos {d a b : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 2)
 
 theorem Kd_real_anti_d {d1 d2 a b : ℝ} (hd1_0 : 0 < d1) (hd12 : d1 ≤ d2) (hd2_1 : d2 ≤ 1 / 2)
     (ha : 0 ≤ a) (hab : a ≤ b) (hb0 : 0 < b) :
-    Kd_real d2 a b ≤ Kd_real d1 a b := by
-  unfold Kd_real
+    KdReal d2 a b ≤ KdReal d1 a b := by
+  unfold KdReal
   have hdd : d1 * (1 - d1) ≤ d2 * (1 - d2) := by nlinarith
   set m1 := a * b + d1 * (1 - d1) * (b - a) ^ 2
   set m2 := a * b + d2 * (1 - d2) * (b - a) ^ 2
@@ -372,8 +375,8 @@ theorem Kd_real_anti_d {d1 d2 a b : ℝ} (hd1_0 : 0 < d1) (hd12 : d1 ≤ d2) (hd
     (mul_le_mul hf1_le hf2_le hf2_pos.le (hf1_pos.le.trans hf1_le))
 
 theorem Kd_real_homog {d r t0 : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 2) (_hr : 0 ≤ r) (ht0 : 0 < t0) :
-    Kd_real d (r ^ 2 * t0 ^ 2) (t0 ^ 2) = Kd_real d (r ^ 2) 1 / t0 ^ 3 := by
-  unfold Kd_real
+    KdReal d (r ^ 2 * t0 ^ 2) (t0 ^ 2) = KdReal d (r ^ 2) 1 / t0 ^ 3 := by
+  unfold KdReal
   dsimp only
   have hd1' : 0 ≤ 1 - d := by linarith
   set m1 := r ^ 2 * 1 + d * (1 - d) * (1 - r ^ 2) ^ 2
@@ -407,27 +410,27 @@ theorem Kd_real_homog {d r t0 : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 2) (_hr : 
       t0 * Real.sqrt 1 = t0 * D2 := by dsimp [D2]; ring
   rw [hlin1, hlin2, hprod, div_div, mul_comm]
 
-theorem G_kern_one_sub (w : ℝ) : G_kern (1 - w) = 2 * b_kern w - G_kern w := by
+theorem G_kern_one_sub (w : ℝ) : GKern (1 - w) = 2 * bKern w - GKern w := by
   linarith [G_kern_add_symm w]
 
 theorem D_twoPt_four_term_eq {p0 p1 d : ℝ} :
     let v := 1 - p1
     let z := p1 - p0
-    D_twoPt p0 p1 d =
+    DTwoPt p0 p1 d =
       2 * (Real.sqrt (v + d * z) - Real.sqrt v) -
       2 * (Real.sqrt p1 - Real.sqrt (p1 - d * z)) -
-      (G_kern (v + d * z) - G_kern v) / 2 +
-      (G_kern (p0 + d * z) - G_kern p0) / 2 := by
+      (GKern (v + d * z) - GKern v) / 2 +
+      (GKern (p0 + d * z) - GKern p0) / 2 := by
   intro v z
   have hp1 : p1 = 1 - v := by ring
   have hp1d : p1 - d * z = 1 - (v + d * z) := by ring
-  have hg1 : G_kern p1 = 2 * b_kern v - G_kern v := by rw [hp1, G_kern_one_sub]
-  have hg1d : G_kern (p1 - d * z) = 2 * b_kern (v + d * z) - G_kern (v + d * z) := by
+  have hg1 : GKern p1 = 2 * bKern v - GKern v := by rw [hp1, G_kern_one_sub]
+  have hg1d : GKern (p1 - d * z) = 2 * bKern (v + d * z) - GKern (v + d * z) := by
     rw [hp1d, G_kern_one_sub]
-  unfold D_twoPt
-  change (G_kern (p0 + d * z) + G_kern (p1 - d * z) - G_kern p0 - G_kern p1) / 2 = _
+  unfold DTwoPt
+  change (GKern (p0 + d * z) + GKern (p1 - d * z) - GKern p0 - GKern p1) / 2 = _
   rw [hg1, hg1d]
-  unfold b_kern
+  unfold bKern
   have h1mv : 1 - v = p1 := by ring
   have h1mvd : 1 - (v + d * z) = p1 - d * z := by ring
   rw [h1mv, h1mvd]
@@ -438,24 +441,24 @@ theorem D_twoPt_symm_kd_eq {p0 p1 d : ℝ}
     let u := 1 - p0
     let v := 1 - p1
     let z := p1 - p0
-    D_twoPt p0 p1 d =
-      4 * d * (1 - d) * z ^ 2 * (Kd_real d v u + Kd_real d p0 p1) - D_twoPt v u d := by
+    DTwoPt p0 p1 d =
+      4 * d * (1 - d) * z ^ 2 * (KdReal d v u + KdReal d p0 p1) - DTwoPt v u d := by
   intro u v z
   have hp0_eq : p0 = 1 - u := by ring
   have hp1_eq : p1 = 1 - v := by ring
   have hq0_eq : p0 + d * z = 1 - (u - d * (u - v)) := by ring
   have hq1_eq : p1 - d * z = 1 - (v + d * (u - v)) := by ring
-  have hg0 : G_kern p0 = 2 * b_kern u - G_kern u := by rw [hp0_eq, G_kern_one_sub]
-  have hg1 : G_kern p1 = 2 * b_kern v - G_kern v := by rw [hp1_eq, G_kern_one_sub]
-  have hgq0 : G_kern (p0 + d * z) = 2 * b_kern (u - d * (u - v)) - G_kern (u - d * (u - v)) := by
+  have hg0 : GKern p0 = 2 * bKern u - GKern u := by rw [hp0_eq, G_kern_one_sub]
+  have hg1 : GKern p1 = 2 * bKern v - GKern v := by rw [hp1_eq, G_kern_one_sub]
+  have hgq0 : GKern (p0 + d * z) = 2 * bKern (u - d * (u - v)) - GKern (u - d * (u - v)) := by
     rw [hq0_eq, G_kern_one_sub]
-  have hgq1 : G_kern (p1 - d * z) = 2 * b_kern (v + d * (u - v)) - G_kern (v + d * (u - v)) := by
+  have hgq1 : GKern (p1 - d * z) = 2 * bKern (v + d * (u - v)) - GKern (v + d * (u - v)) := by
     rw [hq1_eq, G_kern_one_sub]
-  have hD_rel : D_twoPt p0 p1 d =
-      (b_kern (v + d * (u - v)) + b_kern (u - d * (u - v)) - b_kern v - b_kern u) - D_twoPt v u d
+  have hD_rel : DTwoPt p0 p1 d =
+      (bKern (v + d * (u - v)) + bKern (u - d * (u - v)) - bKern v - bKern u) - DTwoPt v u d
         := by
-    unfold D_twoPt
-    change (G_kern (p0 + d * z) + G_kern (p1 - d * z) - G_kern p0 - G_kern p1) / 2 = _
+    unfold DTwoPt
+    change (GKern (p0 + d * z) + GKern (p1 - d * z) - GKern p0 - GKern p1) / 2 = _
     rw [hg0, hg1, hgq0, hgq1]
     ring
   rw [hD_rel]
@@ -463,11 +466,11 @@ theorem D_twoPt_symm_kd_eq {p0 p1 d : ℝ}
     (by linarith) (by linarith) (by linarith) (by linarith)
   have hs2 := sqrt_second_diff_eq (a := p0) (b := p1) hd0.le hd1 hp0 hp01.le hp1
     (lt_of_le_of_lt hp0 hp01) (by linarith)
-  have hb_eq : b_kern (v + d * (u - v)) + b_kern (u - d * (u - v)) - b_kern v - b_kern u =
+  have hb_eq : bKern (v + d * (u - v)) + bKern (u - d * (u - v)) - bKern v - bKern u =
       2 * (Real.sqrt (v + d * (u - v)) + Real.sqrt (u - d * (u - v)) - Real.sqrt v - Real.sqrt u) +
       2 * (Real.sqrt (p0 + d * (p1 - p0)) + Real.sqrt (p1 - d * (p1 - p0)) - Real.sqrt p0 -
         Real.sqrt p1) := by
-    unfold b_kern
+    unfold bKern
     have e1 : 1 - (v + d * (u - v)) = p1 - d * (p1 - p0) := by ring
     have e2 : 1 - (u - d * (u - v)) = p0 + d * (p1 - p0) := by ring
     have e3 : 1 - v = p1 := by ring
@@ -482,7 +485,7 @@ theorem D_twoPt_symm_kd_eq {p0 p1 d : ℝ}
 
 theorem D_twoPt_mono_d {p0 p1 d1 d2 : ℝ} (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (hp1 : p1 ≤ 1)
     (hd1_0 : 0 ≤ d1) (hd12 : d1 ≤ d2) (hd2_1 : d2 ≤ 1 / 2) :
-    D_twoPt p0 p1 d1 ≤ D_twoPt p0 p1 d2 := by
+    DTwoPt p0 p1 d1 ≤ DTwoPt p0 p1 d2 := by
   rcases eq_or_lt_of_le (by linarith : d1 ≤ 1 / 2) with rfl | hd1_lt
   · have : d2 = 1 / 2 := le_antisymm hd2_1 hd12
     rw [this]
@@ -508,11 +511,11 @@ theorem D_twoPt_mono_d {p0 p1 d1 d2 : ℝ} (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (
       rw [div_mul_eq_mul_div, sub_div' hden.ne', div_eq_iff hden.ne']
       ring
     rw [eq_a, eq_b] at hd_diff
-    unfold D_twoPt; dsimp [q0, q1] at hd_diff; linarith
+    unfold DTwoPt; dsimp [q0, q1] at hd_diff; linarith
 
 theorem D_twoPt_div_d_anti {p0 p1 d1 d2 : ℝ} (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p1) (hp1 : p1 ≤ 1)
     (hd1_0 : 0 < d1) (hd12 : d1 ≤ d2) (hd2_1 : d2 ≤ 1 / 2) :
-    D_twoPt p0 p1 d2 / d2 ≤ D_twoPt p0 p1 d1 / d1 := by
+    DTwoPt p0 p1 d2 / d2 ≤ DTwoPt p0 p1 d1 / d1 := by
   have hd2_0 : 0 < d2 := lt_of_lt_of_le hd1_0 hd12
   set t := d1 / d2
   have ht0 : 0 ≤ t := div_nonneg hd1_0.le hd2_0.le
@@ -535,36 +538,36 @@ theorem D_twoPt_div_d_anti {p0 p1 d1 d2 : ℝ} (hp0 : 0 ≤ p0) (hp01 : p0 ≤ p
         = p1 - (t * d2) * (p1 - p0) := by ring
       _ = p1 - d1 * (p1 - p0) := by dsimp [t]; rw [div_mul_cancel₀ _ hd2_0.ne']
   rw [e1] at h1; rw [e2] at h2
-  have hsum : t * D_twoPt p0 p1 d2 ≤ D_twoPt p0 p1 d1 := by unfold D_twoPt; linarith
+  have hsum : t * DTwoPt p0 p1 d2 ≤ DTwoPt p0 p1 d1 := by unfold DTwoPt; linarith
   rw [div_le_div_iff₀ hd2_0 hd1_0]
   dsimp [t] at hsum
   have hmul := mul_le_mul_of_nonneg_right hsum hd2_0.le
-  have hcancel : d1 / d2 * D_twoPt p0 p1 d2 * d2 = D_twoPt p0 p1 d2 * d1 := by
+  have hcancel : d1 / d2 * DTwoPt p0 p1 d2 * d2 = DTwoPt p0 p1 d2 * d1 := by
     rw [div_mul_eq_mul_div, div_mul_cancel₀ _ hd2_0.ne']; ring
   linarith
 
 theorem D_twoPt_anti_p0 {a b p1 d : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hbp1 : b ≤ p1) (hp1 : p1 ≤ 1)
     (hd0 : 0 < d) (hd1 : d ≤ 1 / 2) :
-    D_twoPt b p1 d ≤ D_twoPt a p1 d := by
+    DTwoPt b p1 d ≤ DTwoPt a p1 d := by
   rcases hab.eq_or_lt with rfl | hlt
   · exact le_rfl
-  · set f : ℝ → ℝ := fun x => D_twoPt x p1 d
+  · set f : ℝ → ℝ := fun x => DTwoPt x p1 d
     have hcont : ContinuousOn f (Set.Icc a b) := by
-      unfold f D_twoPt
-      have c1 : ContinuousOn (fun x => G_kern (x + d * (p1 - x))) (Set.Icc a b) :=
+      unfold f DTwoPt
+      have c1 : ContinuousOn (fun x => GKern (x + d * (p1 - x))) (Set.Icc a b) :=
         G_kern_continuousOn.comp (continuousOn_id.add (continuousOn_const.mul
           (continuousOn_const.sub continuousOn_id)))
           (fun x hx => ⟨by nlinarith [hx.1, hx.2], by nlinarith [hx.1, hx.2]⟩)
-      have c2 : ContinuousOn (fun x => G_kern (p1 - d * (p1 - x))) (Set.Icc a b) :=
+      have c2 : ContinuousOn (fun x => GKern (p1 - d * (p1 - x))) (Set.Icc a b) :=
         G_kern_continuousOn.comp (continuousOn_const.sub (continuousOn_const.mul
           (continuousOn_const.sub continuousOn_id)))
           (fun x hx => ⟨by nlinarith [hx.1, hx.2], by nlinarith [hx.1, hx.2]⟩)
-      have c3 : ContinuousOn G_kern (Set.Icc a b) :=
+      have c3 : ContinuousOn GKern (Set.Icc a b) :=
         G_kern_continuousOn.mono (fun x hx => ⟨ha.trans hx.1, hx.2.trans (hbp1.trans hp1)⟩)
       exact (((c1.add c2).sub c3).sub continuousOn_const).div_const 2
     obtain ⟨x, hx, heq⟩ := mvt_hasDerivAt_Ioo hlt hcont
-      (f' := fun x => ((1 - d) * deriv G_kern (x + d * (p1 - x)) +
-                        d * deriv G_kern (p1 - d * (p1 - x)) - deriv G_kern x) / 2)
+      (f' := fun x => ((1 - d) * deriv GKern (x + d * (p1 - x)) +
+                        d * deriv GKern (p1 - d * (p1 - x)) - deriv GKern x) / 2)
       (fun x hx => by
         have hx0 : 0 < x := lt_of_le_of_lt ha hx.1
         have hxp1 : x < p1 := lt_of_lt_of_le hx.2 hbp1
@@ -572,16 +575,16 @@ theorem D_twoPt_anti_p0 {a b p1 d : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hbp1 : 
         have hq0_1 : x + d * (p1 - x) < 1 := by nlinarith
         have hq1_0 : 0 < p1 - d * (p1 - x) := by nlinarith
         have hq1_1 : p1 - d * (p1 - x) < 1 := by nlinarith
-        have hd_q0 : HasDerivAt (fun y => G_kern (y + d * (p1 - y)))
-            ((1 - d) * deriv G_kern (x + d * (p1 - x))) x := by
+        have hd_q0 : HasDerivAt (fun y => GKern (y + d * (p1 - y)))
+            ((1 - d) * deriv GKern (x + d * (p1 - x))) x := by
           have hl : HasDerivAt (fun y => y + d * (p1 - y)) (1 - d) x := by
             have h0 := (hasDerivAt_id x).add (((hasDerivAt_const x p1).sub (hasDerivAt_id
               x)).const_mul d)
             exact h0.congr_deriv (by ring)
           have hc := HasDerivAt.comp x (G_kern_hasDerivAt hq0_0 hq0_1) hl
           exact hc.congr_deriv (by ring)
-        have hd_q1 : HasDerivAt (fun y => G_kern (p1 - d * (p1 - y)))
-            (d * deriv G_kern (p1 - d * (p1 - x))) x := by
+        have hd_q1 : HasDerivAt (fun y => GKern (p1 - d * (p1 - y)))
+            (d * deriv GKern (p1 - d * (p1 - x))) x := by
           have hl : HasDerivAt (fun y => p1 - d * (p1 - y)) d x := by
             have h0 := (hasDerivAt_const x p1).sub (((hasDerivAt_const x p1).sub (hasDerivAt_id
               x)).const_mul d)
@@ -589,46 +592,46 @@ theorem D_twoPt_anti_p0 {a b p1 d : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hbp1 : 
           have hc := HasDerivAt.comp x (G_kern_hasDerivAt hq1_0 hq1_1) hl
           exact hc.congr_deriv (by ring)
         have htot := (((hd_q0.add hd_q1).sub (G_kern_hasDerivAt hx0 (lt_of_lt_of_le hxp1 hp1))).sub
-          (hasDerivAt_const x (G_kern p1))).div_const 2
+          (hasDerivAt_const x (GKern p1))).div_const 2
         exact htot.congr_deriv (by ring))
     have hx0 : 0 < x := lt_of_le_of_lt ha hx.1
     have hxp1 : x < p1 := lt_of_lt_of_le hx.2 hbp1
-    have hlt1 : deriv G_kern (x + d * (p1 - x)) < deriv G_kern x := by
+    have hlt1 : deriv GKern (x + d * (p1 - x)) < deriv GKern x := by
       rw [← G_deriv1_eq_deriv (by nlinarith), ← G_deriv1_eq_deriv hx0]
       exact G_deriv1_strictAntiOn ⟨hx0.le, lt_of_lt_of_le hxp1 hp1⟩ ⟨by nlinarith, by nlinarith⟩
         (by nlinarith)
-    have hlt2 : deriv G_kern (p1 - d * (p1 - x)) < deriv G_kern x := by
+    have hlt2 : deriv GKern (p1 - d * (p1 - x)) < deriv GKern x := by
       rw [← G_deriv1_eq_deriv (by nlinarith), ← G_deriv1_eq_deriv hx0]
       exact G_deriv1_strictAntiOn ⟨hx0.le, lt_of_lt_of_le hxp1 hp1⟩ ⟨by nlinarith, by nlinarith⟩
         (by nlinarith)
-    have hneg : ((1 - d) * deriv G_kern (x + d * (p1 - x)) +
-        d * deriv G_kern (p1 - d * (p1 - x)) - deriv G_kern x) / 2 < 0 := by nlinarith
+    have hneg : ((1 - d) * deriv GKern (x + d * (p1 - x)) +
+        d * deriv GKern (p1 - d * (p1 - x)) - deriv GKern x) / 2 < 0 := by nlinarith
     have hba : 0 < b - a := sub_pos.mpr hlt
     have : f b - f a < 0 := by rw [heq]; exact mul_neg_of_neg_of_pos hneg hba
     linarith
 
 theorem D_twoPt_mono_p1 {p0 a b d : ℝ} (hp0 : 0 ≤ p0) (hp0a : p0 ≤ a) (hab : a ≤ b) (hb1 : b ≤ 1)
     (hd0 : 0 < d) (hd1 : d ≤ 1 / 2) :
-    D_twoPt p0 a d ≤ D_twoPt p0 b d := by
+    DTwoPt p0 a d ≤ DTwoPt p0 b d := by
   rcases hab.eq_or_lt with rfl | hlt
   · exact le_rfl
-  · set f : ℝ → ℝ := fun y => D_twoPt p0 y d
+  · set f : ℝ → ℝ := fun y => DTwoPt p0 y d
     have hcont : ContinuousOn f (Set.Icc a b) := by
-      unfold f D_twoPt
-      have c1 : ContinuousOn (fun y => G_kern (p0 + d * (y - p0))) (Set.Icc a b) :=
+      unfold f DTwoPt
+      have c1 : ContinuousOn (fun y => GKern (p0 + d * (y - p0))) (Set.Icc a b) :=
         G_kern_continuousOn.comp (continuousOn_const.add (continuousOn_const.mul
           (continuousOn_id.sub continuousOn_const)))
           (fun y hy => ⟨by nlinarith [hy.1, hy.2], by nlinarith [hy.1, hy.2]⟩)
-      have c2 : ContinuousOn (fun y => G_kern (y - d * (y - p0))) (Set.Icc a b) :=
+      have c2 : ContinuousOn (fun y => GKern (y - d * (y - p0))) (Set.Icc a b) :=
         G_kern_continuousOn.comp (continuousOn_id.sub (continuousOn_const.mul (continuousOn_id.sub
           continuousOn_const)))
           (fun y hy => ⟨by nlinarith [hy.1, hy.2], by nlinarith [hy.1, hy.2]⟩)
-      have c3 : ContinuousOn G_kern (Set.Icc a b) :=
+      have c3 : ContinuousOn GKern (Set.Icc a b) :=
         G_kern_continuousOn.mono (fun y hy => ⟨(hp0.trans hp0a).trans hy.1, hy.2.trans hb1⟩)
       exact (((c1.add c2).sub continuousOn_const).sub c3).div_const 2
     obtain ⟨y, hy, heq⟩ := mvt_hasDerivAt_Ioo hlt hcont
-      (f' := fun y => (d * deriv G_kern (p0 + d * (y - p0)) +
-                        (1 - d) * deriv G_kern (y - d * (y - p0)) - deriv G_kern y) / 2)
+      (f' := fun y => (d * deriv GKern (p0 + d * (y - p0)) +
+                        (1 - d) * deriv GKern (y - d * (y - p0)) - deriv GKern y) / 2)
       (fun y hy => by
         have hp0y : p0 < y := lt_of_le_of_lt hp0a hy.1
         have hy1 : y < 1 := lt_of_lt_of_le hy.2 hb1
@@ -637,36 +640,36 @@ theorem D_twoPt_mono_p1 {p0 a b d : ℝ} (hp0 : 0 ≤ p0) (hp0a : p0 ≤ a) (hab
         have hq0_1 : p0 + d * (y - p0) < 1 := by nlinarith
         have hq1_0 : 0 < y - d * (y - p0) := by nlinarith
         have hq1_1 : y - d * (y - p0) < 1 := by nlinarith
-        have hd_q0 : HasDerivAt (fun w => G_kern (p0 + d * (w - p0)))
-            (d * deriv G_kern (p0 + d * (y - p0))) y := by
+        have hd_q0 : HasDerivAt (fun w => GKern (p0 + d * (w - p0)))
+            (d * deriv GKern (p0 + d * (y - p0))) y := by
           have hl : HasDerivAt (fun w => p0 + d * (w - p0)) d y := by
             have h0 := (hasDerivAt_const y p0).add (((hasDerivAt_id y).sub (hasDerivAt_const y
               p0)).const_mul d)
             exact h0.congr_deriv (by ring)
           have hc := HasDerivAt.comp y (G_kern_hasDerivAt hq0_0 hq0_1) hl
           exact hc.congr_deriv (by ring)
-        have hd_q1 : HasDerivAt (fun w => G_kern (w - d * (w - p0)))
-            ((1 - d) * deriv G_kern (y - d * (y - p0))) y := by
+        have hd_q1 : HasDerivAt (fun w => GKern (w - d * (w - p0)))
+            ((1 - d) * deriv GKern (y - d * (y - p0))) y := by
           have hl : HasDerivAt (fun w => w - d * (w - p0)) (1 - d) y := by
             have h0 := (hasDerivAt_id y).sub (((hasDerivAt_id y).sub (hasDerivAt_const y
               p0)).const_mul d)
             exact h0.congr_deriv (by ring)
           have hc := HasDerivAt.comp y (G_kern_hasDerivAt hq1_0 hq1_1) hl
           exact hc.congr_deriv (by ring)
-        have htot := (((hd_q0.add hd_q1).sub (hasDerivAt_const y (G_kern p0))).sub
+        have htot := (((hd_q0.add hd_q1).sub (hasDerivAt_const y (GKern p0))).sub
           (G_kern_hasDerivAt hy0 hy1)).div_const 2
         exact htot.congr_deriv (by ring))
     have hp0y : p0 < y := lt_of_le_of_lt hp0a hy.1
     have hy1 : y < 1 := lt_of_lt_of_le hy.2 hb1
     have hy0 : 0 < y := lt_of_le_of_lt hp0 hp0y
-    have hgt1 : deriv G_kern y < deriv G_kern (p0 + d * (y - p0)) := by
+    have hgt1 : deriv GKern y < deriv GKern (p0 + d * (y - p0)) := by
       rw [← G_deriv1_eq_deriv hy0, ← G_deriv1_eq_deriv (by nlinarith)]
       exact G_deriv1_strictAntiOn ⟨by nlinarith, by nlinarith⟩ ⟨hy0.le, hy1⟩ (by nlinarith)
-    have hgt2 : deriv G_kern y < deriv G_kern (y - d * (y - p0)) := by
+    have hgt2 : deriv GKern y < deriv GKern (y - d * (y - p0)) := by
       rw [← G_deriv1_eq_deriv hy0, ← G_deriv1_eq_deriv (by nlinarith)]
       exact G_deriv1_strictAntiOn ⟨by nlinarith, by nlinarith⟩ ⟨hy0.le, hy1⟩ (by nlinarith)
-    have hpos : 0 < (d * deriv G_kern (p0 + d * (y - p0)) +
-        (1 - d) * deriv G_kern (y - d * (y - p0)) - deriv G_kern y) / 2 := by nlinarith
+    have hpos : 0 < (d * deriv GKern (p0 + d * (y - p0)) +
+        (1 - d) * deriv GKern (y - d * (y - p0)) - deriv GKern y) / 2 := by nlinarith
     have hba : 0 < b - a := sub_pos.mpr hlt
     have : 0 < f b - f a := by rw [heq]; exact mul_pos hpos hba
     linarith

@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- Long proofs were split into smaller lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Check2.Reg123Ball
@@ -24,10 +28,10 @@ open YuHalf.Kernel
 /-- Exact `sh / z` identity on `0 < p0 < p1 ≤ 1` via dual reflection `u = 1 - p0`, `v = 1 - p1`. -/
 theorem sh_div_z_upper {p0 p1 : ℝ} (hp0 : 0 < p0) (hp01 : p0 < p1) (hp1 : p1 ≤ 1) :
     ∃ ξ ∈ Set.Ioo (1 - p1) (1 - p0),
-      sh_twoPt p0 p1 / (p1 - p0) =
-        1 / (cL_real * (Real.sqrt (1 - p0) + Real.sqrt (1 - p1))) -
-        1 / (cL_real * (Real.sqrt p0 + Real.sqrt p1)) +
-        (1 - G_deriv1 ξ / (4 * cL_real)) := by
+      shTwoPt p0 p1 / (p1 - p0) =
+        1 / (cLReal * (Real.sqrt (1 - p0) + Real.sqrt (1 - p1))) -
+        1 / (cLReal * (Real.sqrt p0 + Real.sqrt p1)) +
+        (1 - GDeriv1 ξ / (4 * cLReal)) := by
   set u := 1 - p0
   set v := 1 - p1
   set z := p1 - p0
@@ -43,8 +47,8 @@ theorem sh_div_z_upper {p0 p1 : ℝ} (hp0 : 0 < p0) (hp01 : p0 < p1) (hp1 : p1 �
   rw [G_deriv1_eq_deriv hξ0]
   have hp0_eq : p0 = 1 - u := by dsimp [u]; ring
   have hp1_eq : p1 = 1 - v := by dsimp [v]; ring
-  have hg0 : G_kern p0 = 2 * b_kern u - G_kern u := by rw [hp0_eq, G_kern_one_sub]
-  have hg1 : G_kern p1 = 2 * b_kern v - G_kern v := by rw [hp1_eq, G_kern_one_sub]
+  have hg0 : GKern p0 = 2 * bKern u - GKern u := by rw [hp0_eq, G_kern_one_sub]
+  have hg1 : GKern p1 = 2 * bKern v - GKern v := by rw [hp1_eq, G_kern_one_sub]
   have huv_z : u - v = z := by dsimp [u, v, z]; ring
   rw [huv_z] at hmvt
   have hsu_pos : 0 < Real.sqrt u + Real.sqrt v :=
@@ -59,19 +63,19 @@ theorem sh_div_z_upper {p0 p1 : ℝ} (hp0 : 0 < p0) (hp01 : p0 < p1) (hp1 : p1 �
     rw [eq_div_iff hsp_pos.ne']
     have h1 := Real.sq_sqrt hp0.le; have h2 := Real.sq_sqrt (hp0.trans hp01).le
     dsimp [z] at *; nlinarith
-  have hb_diff : b_kern u - b_kern v =
+  have hb_diff : bKern u - bKern v =
       2 * (z / (Real.sqrt u + Real.sqrt v) - z / (Real.sqrt p0 + Real.sqrt p1)) := by
-    unfold b_kern
+    unfold bKern
     have e1 : 1 - u = p0 := by dsimp [u]; ring
     have e2 : 1 - v = p1 := by dsimp [v]; ring
     rw [e1, e2]
     linarith [hdiff_uv, hdiff_pq]
-  unfold sh_twoPt fSh_real
-  have hsh_eq : (p1 - G_kern p1 / (4 * cL_real)) - (p0 - G_kern p0 / (4 * cL_real)) =
-      z + (2 * (b_kern u - b_kern v) - (G_kern u - G_kern v)) / (4 * cL_real) := by
+  unfold shTwoPt fShReal
+  have hsh_eq : (p1 - GKern p1 / (4 * cLReal)) - (p0 - GKern p0 / (4 * cLReal)) =
+      z + (2 * (bKern u - bKern v) - (GKern u - GKern v)) / (4 * cLReal) := by
     rw [hg0, hg1]; dsimp [z]; ring
   rw [hsh_eq, hb_diff, hmvt]
-  have hcL_ne : cL_real ≠ 0 := cL_real_pos.ne'
+  have hcL_ne : cLReal ≠ 0 := cL_real_pos.ne'
   have hz_ne : z ≠ 0 := hz.ne'
   field_simp [hcL_ne, hz_ne, hsu_pos.ne', hsp_pos.ne']
   ring
@@ -82,13 +86,13 @@ private theorem reg3c_D_symm_lower {q0 q1 qd dh uLo vLo kdUv_lb kdPq_lb w0Hi_ub 
     (hqd0 : 0 < qd) (hqd_dh : qd ≤ dh) (hdh : dh < 1 / 16)
     (huLo0 : 0 < uLo) (huLo : uLo ≤ 1 - q0) (huHi : 1 - q0 ≤ 1 / 2)
     (hvLo0 : 0 ≤ vLo) (hvLo : vLo ≤ 1 - q1)
-    (hkdUv : kdUv_lb ≤ Kd_real dh (1 - q1) (1 - q0))
-    (hkdPq : kdPq_lb ≤ Kd_real dh q0 q1)
+    (hkdUv : kdUv_lb ≤ KdReal dh (1 - q1) (1 - q0))
+    (hkdPq : kdPq_lb ≤ KdReal dh q0 q1)
     (hw00 : 0 < w0Hi_ub)
-    (hw0 : ∀ t : ℝ, 0 ≤ t → t ^ 2 ≤ 1 / 2 → w0_kern t ≤ w0Hi_ub) :
+    (hw0 : ∀ t : ℝ, 0 ≤ t → t ^ 2 ≤ 1 / 2 → w0Kern t ≤ w0Hi_ub) :
     qd * (1 - qd) * (q1 - q0) ^ 2 *
       ((4 * kdUv_lb + 4 * kdPq_lb) - w0Hi_ub / ((1 - dh) * (Real.sqrt uLo + Real.sqrt vLo))) ≤
-    D_twoPt q0 q1 qd := by
+    DTwoPt q0 q1 qd := by
   set u := 1 - q0
   set v := 1 - q1
   set z := q1 - q0
@@ -96,11 +100,11 @@ private theorem reg3c_D_symm_lower {q0 q1 qd dh uLo vLo kdUv_lb kdPq_lb w0Hi_ub 
   have hqd2 : qd ≤ 1 / 2 := hqd_dh.trans hdh2
   have hv_nn : 0 ≤ v := hvLo0.trans hvLo
   have hvu : v < u := by dsimp [u, v]; linarith
-  have hkdUv_le : kdUv_lb ≤ Kd_real qd v u :=
+  have hkdUv_le : kdUv_lb ≤ KdReal qd v u :=
     hkdUv.trans (Kd_real_anti_d hqd0 hqd_dh hdh2 hv_nn hvu.le (lt_of_le_of_lt hv_nn hvu))
-  have hkdPq_le : kdPq_lb ≤ Kd_real qd q0 q1 :=
+  have hkdPq_le : kdPq_lb ≤ KdReal qd q0 q1 :=
     hkdPq.trans (Kd_real_anti_d hqd0 hqd_dh hdh2 hq0.le hq01.le (hq0.trans hq01))
-  have hD_vu : D_twoPt v u qd ≤ w0Hi_ub * qd * z ^ 2 / (Real.sqrt u + Real.sqrt v) := by
+  have hD_vu : DTwoPt v u qd ≤ w0Hi_ub * qd * z ^ 2 / (Real.sqrt u + Real.sqrt v) := by
     have h := D_twoPt_le_of_neg_d2_le_div_sqrt hv_nn hvu (by dsimp [u]; linarith)
       hqd0.le hqd2 hw00.le (fun w hw => by
         have hw_pos : 0 < w := lt_of_le_of_lt hv_nn hw.1
@@ -121,11 +125,11 @@ private theorem reg3c_D_symm_lower {q0 q1 qd dh uLo vLo kdUv_lb kdPq_lb w0Hi_ub 
   have h1mdh_pos : 0 < 1 - dh := by linarith
   have h1mqd_ge : 1 - dh ≤ 1 - qd := by linarith
   set rem_val := w0Hi_ub / ((1 - dh) * (Real.sqrt uLo + Real.sqrt vLo))
-  have hD_vu_le : D_twoPt v u qd ≤ qd * (1 - qd) * z ^ 2 * rem_val := by
+  have hD_vu_le : DTwoPt v u qd ≤ qd * (1 - qd) * z ^ 2 * rem_val := by
     have h1 : w0Hi_ub / ((1 - qd) * (Real.sqrt u + Real.sqrt v)) ≤ rem_val :=
       div_le_div_of_nonneg_left hw00.le (mul_pos h1mdh_pos hsuLo_pos)
         (mul_le_mul h1mqd_ge hsu_ge hsuLo_pos.le (h1mdh_pos.le.trans h1mqd_ge))
-    calc D_twoPt v u qd ≤ w0Hi_ub * qd * z ^ 2 / (Real.sqrt u + Real.sqrt v) := hD_vu
+    calc DTwoPt v u qd ≤ w0Hi_ub * qd * z ^ 2 / (Real.sqrt u + Real.sqrt v) := hD_vu
       _ = qd * (1 - qd) * z ^ 2 * (w0Hi_ub / ((1 - qd) * (Real.sqrt u + Real.sqrt v))) := by
           have h1mqd_ne : 1 - qd ≠ 0 := (h1mdh_pos.trans_le h1mqd_ge).ne'
           have hsu_ne : Real.sqrt u + Real.sqrt v ≠ 0 := (hsuLo_pos.trans_le hsu_ge).ne'
@@ -134,30 +138,30 @@ private theorem reg3c_D_symm_lower {q0 q1 qd dh uLo vLo kdUv_lb kdPq_lb w0Hi_ub 
           mul_le_mul_of_nonneg_left h1
             (mul_nonneg (mul_nonneg hqd0.le (h1mdh_pos.le.trans h1mqd_ge)) (sq_nonneg _))
   have hsym := D_twoPt_symm_kd_eq hq0.le hq01 hq1 hqd0 hqd2
-  change D_twoPt q0 q1 qd =
-    4 * qd * (1 - qd) * z ^ 2 * (Kd_real qd v u + Kd_real qd q0 q1) - D_twoPt v u qd at hsym
+  change DTwoPt q0 q1 qd =
+    4 * qd * (1 - qd) * z ^ 2 * (KdReal qd v u + KdReal qd q0 q1) - DTwoPt v u qd at hsym
   rw [hsym]
   have hqd1_nn : 0 ≤ qd * (1 - qd) * z ^ 2 :=
     mul_nonneg (mul_nonneg hqd0.le (h1mdh_pos.le.trans h1mqd_ge)) (sq_nonneg _)
-  have hkd_sum : 4 * kdUv_lb + 4 * kdPq_lb ≤ 4 * (Kd_real qd v u + Kd_real qd q0 q1) := by
+  have hkd_sum : 4 * kdUv_lb + 4 * kdPq_lb ≤ 4 * (KdReal qd v u + KdReal qd q0 q1) := by
     linarith [hkdUv_le, hkdPq_le]
   have hmain : qd * (1 - qd) * z ^ 2 * (4 * kdUv_lb + 4 * kdPq_lb) ≤
-      4 * qd * (1 - qd) * z ^ 2 * (Kd_real qd v u + Kd_real qd q0 q1) := by
+      4 * qd * (1 - qd) * z ^ 2 * (KdReal qd v u + KdReal qd q0 q1) := by
     calc qd * (1 - qd) * z ^ 2 * (4 * kdUv_lb + 4 * kdPq_lb)
-        ≤ qd * (1 - qd) * z ^ 2 * (4 * (Kd_real qd v u + Kd_real qd q0 q1)) :=
+        ≤ qd * (1 - qd) * z ^ 2 * (4 * (KdReal qd v u + KdReal qd q0 q1)) :=
           mul_le_mul_of_nonneg_left hkd_sum hqd1_nn
-      _ = 4 * qd * (1 - qd) * z ^ 2 * (Kd_real qd v u + Kd_real qd q0 q1) := by ring
+      _ = 4 * qd * (1 - qd) * z ^ 2 * (KdReal qd v u + KdReal qd q0 q1) := by ring
   linarith [hD_vu_le, hmain]
 
 /-- Pure-`ℝ` `sh / z` upper bound `shZ2` in Region 3c Tag 1. -/
 private theorem reg3c_sh_div_z_le {q0 q1 p0a p0b p1b gpU_lb : ℝ}
     (hq0 : 0 < q0) (hq01 : q0 < q1) (hq1 : q1 ≤ 1)
     (hp0a_lo : 1 / 2 ≤ p0a) (hq0_lo : p0a ≤ q0) (hq0_hi : q0 ≤ p0b) (hp0b_hi : p0b ≤ 63 / 64)
-    (hq1_hi : q1 ≤ p1b) (hgp : gpU_lb ≤ G_deriv1 (1 - p0a)) :
-    sh_twoPt q0 q1 / (q1 - q0) ≤
-      (1 / (cL_real * (Real.sqrt (1 - p0b) + Real.sqrt (1 - p1b))) -
-       1 / (cL_real * (Real.sqrt p0b + Real.sqrt p1b))) +
-      (1 - gpU_lb / (4 * cL_real)) := by
+    (hq1_hi : q1 ≤ p1b) (hgp : gpU_lb ≤ GDeriv1 (1 - p0a)) :
+    shTwoPt q0 q1 / (q1 - q0) ≤
+      (1 / (cLReal * (Real.sqrt (1 - p0b) + Real.sqrt (1 - p1b))) -
+       1 / (cLReal * (Real.sqrt p0b + Real.sqrt p1b))) +
+      (1 - gpU_lb / (4 * cLReal)) := by
   obtain ⟨ξ, hξ, hsh_id⟩ := sh_div_z_upper hq0 hq01 hq1
   rw [hsh_id]
   have huLo_pos : 0 < 1 - p0b := by linarith
@@ -166,26 +170,26 @@ private theorem reg3c_sh_div_z_le {q0 q1 p0a p0b p1b gpU_lb : ℝ}
   have hsu_ge : Real.sqrt (1 - p0b) + Real.sqrt (1 - p1b) ≤
       Real.sqrt (1 - q0) + Real.sqrt (1 - q1) :=
     add_le_add (Real.sqrt_le_sqrt (by linarith)) (Real.sqrt_le_sqrt (by linarith))
-  have ht1 : 1 / (cL_real * (Real.sqrt (1 - q0) + Real.sqrt (1 - q1))) ≤
-      1 / (cL_real * (Real.sqrt (1 - p0b) + Real.sqrt (1 - p1b))) :=
+  have ht1 : 1 / (cLReal * (Real.sqrt (1 - q0) + Real.sqrt (1 - q1))) ≤
+      1 / (cLReal * (Real.sqrt (1 - p0b) + Real.sqrt (1 - p1b))) :=
     one_div_le_one_div_of_le (mul_pos cL_real_pos hsuLo_pos)
       (mul_le_mul_of_nonneg_left hsu_ge cL_real_pos.le)
   have hsp_pos : 0 < Real.sqrt q0 + Real.sqrt q1 :=
     add_pos (Real.sqrt_pos.mpr hq0) (Real.sqrt_pos.mpr (hq0.trans hq01))
   have hsp_le : Real.sqrt q0 + Real.sqrt q1 ≤ Real.sqrt p0b + Real.sqrt p1b :=
     add_le_add (Real.sqrt_le_sqrt hq0_hi) (Real.sqrt_le_sqrt hq1_hi)
-  have ht2 : 1 / (cL_real * (Real.sqrt p0b + Real.sqrt p1b)) ≤
-      1 / (cL_real * (Real.sqrt q0 + Real.sqrt q1)) :=
+  have ht2 : 1 / (cLReal * (Real.sqrt p0b + Real.sqrt p1b)) ≤
+      1 / (cLReal * (Real.sqrt q0 + Real.sqrt q1)) :=
     one_div_le_one_div_of_le (mul_pos cL_real_pos hsp_pos)
       (mul_le_mul_of_nonneg_left hsp_le cL_real_pos.le)
-  have hgp_le : gpU_lb ≤ G_deriv1 ξ := by
-    calc gpU_lb ≤ G_deriv1 (1 - p0a) := hgp
-      _ ≤ G_deriv1 ξ :=
+  have hgp_le : gpU_lb ≤ GDeriv1 ξ := by
+    calc gpU_lb ≤ GDeriv1 (1 - p0a) := hgp
+      _ ≤ GDeriv1 ξ :=
         G_deriv1_strictAntiOn.antitoneOn
           ⟨by linarith [hξ.1], by linarith [hξ.2]⟩
           ⟨by linarith [hξ.1, hξ.2], by linarith⟩
           (by linarith [hξ.2])
-  have ht3 : 1 - G_deriv1 ξ / (4 * cL_real) ≤ 1 - gpU_lb / (4 * cL_real) := by
+  have ht3 : 1 - GDeriv1 ξ / (4 * cLReal) ≤ 1 - gpU_lb / (4 * cLReal) := by
     linarith [div_le_div_of_nonneg_right hgp_le four_cL_real_pos.le]
   linarith
 
@@ -216,16 +220,16 @@ private theorem reg3cDirectComparison (b : BandSpec) (hb : b.Valid)
     (hqd_dh : qd ≤ dhB.mid) (hdh_lt16 : dhB.mid < 1 / 16) (hdh_pos : 0 < dhB.mid)
     (hqd16 : qd ≤ 1 / 16) (hqd2 : qd ≤ 1 / 2) (hdh2 : dhB.mid ≤ 1 / 2) (hq0_pos : 0 < q0)
     (hq1_le1 : q1 ≤ 1) (hp0b_nn : 0 ≤ p0b.mid) (hp0b_le1 : p0b.mid ≤ 1) (hp1a_nn : 0 ≤ p1a.mid)
-    (hp1a_le1 : p1a.mid ≤ 1) (hD_nn : 0 ≤ D_twoPt q0 q1 qd) (hsh_nn : 0 ≤ sh_twoPt q0 q1)
-    (hs_pos : 0 < s_real qd) (hal_pos : 0 < b.alR) (hal1_nn : 0 ≤ 1 - b.alR)
+    (hp1a_le1 : p1a.mid ≤ 1) (hD_nn : 0 ≤ DTwoPt q0 q1 qd) (hsh_nn : 0 ≤ shTwoPt q0 q1)
+    (hs_pos : 0 < sReal qd) (hal_pos : 0 < b.alR) (hal1_nn : 0 ≤ 1 - b.alR)
     (hlam_pos : 0 < b.lamR) (hmem_p0b : Bmem p0b p0b.mid) (hmem_p1a : Bmem p1a p1a.mid)
     (hmem_dl : Bmem dlB dlB.mid) (hmem_dh : Bmem dhB dhB.mid)
-    (hmem_g0 : Bmem (GValEncl p0a p0b) (G_kern q0))
-    (hmem_g1 : Bmem (GValEncl p1a p1b) (G_kern q1))
-    (hmem_sh : Bmem (shEnclNonneg p0a p0b p1a p1b) (sh_twoPt q0 q1))
+    (hmem_g0 : Bmem (GValEncl p0a p0b) (GKern q0))
+    (hmem_g1 : Bmem (GValEncl p1a p1b) (GKern q1))
+    (hmem_sh : Bmem (shEnclNonneg p0a p0b p1a p1b) (shTwoPt q0 q1))
     (hcond : band dlB.pos (p0b.lt p1a) = true) :
-    b.muR * s_real qd ^ 2 * sh_twoPt q0 q1 ^ 2 ≤
-      D_twoPt q0 q1 qd * (Spair_twoPt b.alR q0 q1 + b.lamR * D_twoPt q0 q1 qd) := by
+    b.muR * sReal qd ^ 2 * shTwoPt q0 q1 ^ 2 ≤
+      DTwoPt q0 q1 qd * (SpairTwoPt b.alR q0 q1 + b.lamR * DTwoPt q0 q1 qd) := by
   dsimp only at hLeaf
   obtain ⟨hdl_posB, hp0b1aB⟩ := band_eq_true_iff.mp hcond
   obtain ⟨hdOverD_posB, hrest⟩ := band_eq_true_iff.mp hLeaf
@@ -259,8 +263,8 @@ private theorem reg3cDirectComparison (b : BandSpec) (hb : b.Valid)
     have ha := hok_spLo; rw [← hspLo_eq, B.ok_add] at ha
     have h2 := (B.ok_mul (band_eq_true_iff.mp ha).2).2
     rwa [B.ok_lowerBall] at h2
-  have hmem_dHiPt : Bmem dHiPt (D_twoPt p0b.mid p1a.mid dhB.mid) := by
-    rw [← hdHiPt_eq]; unfold D_twoPt
+  have hmem_dHiPt : Bmem dHiPt (DTwoPt p0b.mid p1a.mid dhB.mid) := by
+    rw [← hdHiPt_eq]; unfold DTwoPt
     exact Bmem_div
       (Bmem_sub (Bmem_sub
         (Bmem_add
@@ -273,39 +277,39 @@ private theorem reg3cDirectComparison (b : BandSpec) (hb : b.Valid)
         (Bmem_GArb hmem_p0b hp0b_nn hp0b_le1))
         (Bmem_GArb hmem_p1a hp1a_nn hp1a_le1))
       Bmem_two
-  have hdHiPt_le : dHiPt.lbOf ≤ D_twoPt p0b.mid p1a.mid dhB.mid :=
+  have hdHiPt_le : dHiPt.lbOf ≤ DTwoPt p0b.mid p1a.mid dhB.mid :=
     lbOf_le_of_ok hmem_dHiPt hok_dHiPt
   set dOverD_val := dHiPt.lbOf / dhB.mid
   have hmem_dOverD : Bmem dOverD dOverD_val := by
     rw [← hdOverD_eq]; exact Bmem_div (Bmem_lowerBall_lbOf dHiPt) hmem_dh
   have hdOverD_pos : 0 < dOverD_val := B.pos_sound hdOverD_posB hmem_dOverD
-  have hD_mono_pq : D_twoPt p0b.mid p1a.mid qd ≤ D_twoPt q0 q1 qd :=
+  have hD_mono_pq : DTwoPt p0b.mid p1a.mid qd ≤ DTwoPt q0 q1 qd :=
     (D_twoPt_anti_p0 hq0_pos.le hq0_hi hp0b_lt_p1a.le hp1a_le1 hqd0 hqd2).trans
       (D_twoPt_mono_p1 hq0_pos.le (hq0_hi.trans hp0b_lt_p1a.le) hq1_lo hq1_le1 hqd0 hqd2)
-  have hdOverD_le : dOverD_val ≤ D_twoPt q0 q1 qd / qd := by
-    calc dOverD_val ≤ D_twoPt p0b.mid p1a.mid dhB.mid / dhB.mid :=
+  have hdOverD_le : dOverD_val ≤ DTwoPt q0 q1 qd / qd := by
+    calc dOverD_val ≤ DTwoPt p0b.mid p1a.mid dhB.mid / dhB.mid :=
           div_le_div_of_nonneg_right hdHiPt_le hdh_pos.le
-      _ ≤ D_twoPt p0b.mid p1a.mid qd / qd :=
+      _ ≤ DTwoPt p0b.mid p1a.mid qd / qd :=
           D_twoPt_div_d_anti hp0b_nn hp0b_lt_p1a.le hp1a_le1 hqd0 hqd_dh hdh2
-      _ ≤ D_twoPt q0 q1 qd / qd :=
+      _ ≤ DTwoPt q0 q1 qd / qd :=
           div_le_div_of_nonneg_right hD_mono_pq hqd0.le
   set dLoC_val := dlB.mid * dOverD_val
-  have hdLoC_le : dLoC_val ≤ D_twoPt q0 q1 qd := by
-    calc dlB.mid * dOverD_val ≤ qd * (D_twoPt q0 q1 qd / qd) :=
+  have hdLoC_le : dLoC_val ≤ DTwoPt q0 q1 qd := by
+    calc dlB.mid * dOverD_val ≤ qd * (DTwoPt q0 q1 qd / qd) :=
           mul_le_mul hdl_qd hdOverD_le hdOverD_pos.le hqd0.le
-      _ = D_twoPt q0 q1 qd := mul_div_cancel₀ _ hqd0.ne'
+      _ = DTwoPt q0 q1 qd := mul_div_cancel₀ _ hqd0.ne'
   set spLo_val := b.alR * (GValEncl p1a p1b).lbOf + (1 - b.alR) * (GValEncl p0a p0b).lbOf
   have hmem_spLo : Bmem spLo spLo_val := by
     rw [← hspLo_eq]
     exact Bmem_add (Bmem_mul (Bmem_RatPair_toB b.al) (Bmem_lowerBall_lbOf _))
       (Bmem_mul (Bmem_sub Bmem_one (Bmem_RatPair_toB b.al)) (Bmem_lowerBall_lbOf _))
-  have hspLo_le : spLo_val ≤ Spair_twoPt b.alR q0 q1 := by
-    unfold Spair_twoPt
+  have hspLo_le : spLo_val ≤ SpairTwoPt b.alR q0 q1 := by
+    unfold SpairTwoPt
     exact add_le_add
       (mul_le_mul_of_nonneg_left (lbOf_le_of_ok hmem_g1 hok_g1) hal_pos.le)
       (mul_le_mul_of_nonneg_left (lbOf_le_of_ok hmem_g0 hok_g0) hal1_nn)
   have htot_le : spLo_val + b.lamR * dLoC_val ≤
-      Spair_twoPt b.alR q0 q1 + b.lamR * D_twoPt q0 q1 qd :=
+      SpairTwoPt b.alR q0 q1 + b.lamR * DTwoPt q0 q1 qd :=
     add_le_add hspLo_le (mul_le_mul_of_nonneg_left hdLoC_le hlam_pos.le)
   obtain ⟨ds2_val, hmem_ds2, hds2_ge, hds2_le⟩ :=
     dOverS2Arb_subbox_bound hb hSub.ex_x2 hSub.b2_lo hdl_qd hqd0 hqd16
@@ -313,7 +317,7 @@ private theorem reg3cDirectComparison (b : BandSpec) (hb : b.Valid)
   set shHi_val := (shEnclNonneg p0a p0b p1a p1b).ubOf
   have hmem_shHi : Bmem shHi shHi_val := by rw [← hshHi_eq]; exact Bmem_upperBall_ubOf _
   have hshHi_pos : 0 < shHi_val := B.pos_sound hshHi_posB hmem_shHi
-  have hsh2_le : (sh_twoPt q0 q1) ^ 2 ≤ shHi_val ^ 2 :=
+  have hsh2_le : (shTwoPt q0 q1) ^ 2 ≤ shHi_val ^ 2 :=
     pow_le_pow_left₀ hsh_nn (le_ubOf_of_ok hmem_sh hok_sh) 2
   set lbDir_val := ((ds2_val * dOverD_val) * (spLo_val + b.lamR * dLoC_val)) / shHi_val ^ 2
   have hmem_lbDir : Bmem lbDir lbDir_val := by
@@ -327,25 +331,25 @@ private theorem reg3cDirectComparison (b : BandSpec) (hb : b.Valid)
     dsimp [lbDir_val] at hlb_pos
     rw [div_pos_iff_of_pos_right (pow_pos hshHi_pos 2)] at hlb_pos
     exact pos_of_mul_pos_right hlb_pos (mul_pos hds2_pos hdOverD_pos).le
-  have hds2_s2 : ds2_val * (s_real qd) ^ 2 ≤ qd := by
+  have hds2_s2 : ds2_val * (sReal qd) ^ 2 ≤ qd := by
     rw [dOverS2_real_eq hqd0 hqd2, le_div_iff₀ (pow_pos hs_pos 2)] at hds2_le
     exact hds2_le
-  have hd_prod : (ds2_val * (s_real qd) ^ 2) * dOverD_val ≤ D_twoPt q0 q1 qd := by
-    calc (ds2_val * (s_real qd) ^ 2) * dOverD_val
-        ≤ qd * (D_twoPt q0 q1 qd / qd) :=
+  have hd_prod : (ds2_val * (sReal qd) ^ 2) * dOverD_val ≤ DTwoPt q0 q1 qd := by
+    calc (ds2_val * (sReal qd) ^ 2) * dOverD_val
+        ≤ qd * (DTwoPt q0 q1 qd / qd) :=
           mul_le_mul hds2_s2 hdOverD_le hdOverD_pos.le hqd0.le
-      _ = D_twoPt q0 q1 qd := mul_div_cancel₀ _ hqd0.ne'
-  calc b.muR * (s_real qd) ^ 2 * (sh_twoPt q0 q1) ^ 2
-      ≤ b.muR * (s_real qd) ^ 2 * shHi_val ^ 2 :=
+      _ = DTwoPt q0 q1 qd := mul_div_cancel₀ _ hqd0.ne'
+  calc b.muR * (sReal qd) ^ 2 * (shTwoPt q0 q1) ^ 2
+      ≤ b.muR * (sReal qd) ^ 2 * shHi_val ^ 2 :=
         mul_le_mul_of_nonneg_left hsh2_le (mul_nonneg hb.mu_pos.le (sq_nonneg _))
-    _ ≤ lbDir_val * (s_real qd) ^ 2 * shHi_val ^ 2 :=
+    _ ≤ lbDir_val * (sReal qd) ^ 2 * shHi_val ^ 2 :=
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right hmu_lt.le (sq_nonneg _)) (sq_nonneg _)
-    _ = ((ds2_val * (s_real qd) ^ 2) * dOverD_val) * (spLo_val + b.lamR * dLoC_val) := by
+    _ = ((ds2_val * (sReal qd) ^ 2) * dOverD_val) * (spLo_val + b.lamR * dLoC_val) := by
         dsimp [lbDir_val]
         have hsh_ne : shHi_val ^ 2 ≠ 0 := (pow_pos hshHi_pos 2).ne'
         field_simp [hsh_ne]
-    _ ≤ D_twoPt q0 q1 qd * (Spair_twoPt b.alR q0 q1 + b.lamR * D_twoPt q0 q1 qd) :=
+    _ ≤ DTwoPt q0 q1 qd * (SpairTwoPt b.alR q0 q1 + b.lamR * DTwoPt q0 q1 qd) :=
         mul_le_mul hd_prod htot_le htot_pos.le hD_nn
 
 private theorem reg3cSymmetricComparison (b : BandSpec) (hb : b.Valid)
@@ -355,13 +359,13 @@ private theorem reg3cSymmetricComparison (b : BandSpec) (hb : b.Valid)
     (hqd0 : 0 < qd) (hp0a_lo : 1 / 2 ≤ p0a.mid) (hp0b_hi : p0b.mid ≤ 63 / 64)
     (hq0_lo : p0a.mid ≤ q0) (hq0_hi : q0 ≤ p0b.mid) (hq1_lo : p1a.mid ≤ q1)
     (hq1_hi : q1 ≤ p1b.mid) (hdl_qd : dlB.mid ≤ qd) (hqd16 : qd ≤ 1 / 16) (hqd2 : qd ≤ 1 / 2)
-    (hq0_pos : 0 < q0) (hq01 : q0 < q1) (hq1_le1 : q1 ≤ 1) (hD_nn : 0 ≤ D_twoPt q0 q1 qd)
-    (hsh_nn : 0 ≤ sh_twoPt q0 q1) (hs_pos : 0 < s_real qd) (hal_pos : 0 < b.alR)
+    (hq0_pos : 0 < q0) (hq01 : q0 < q1) (hq1_le1 : q1 ≤ 1) (hD_nn : 0 ≤ DTwoPt q0 q1 qd)
+    (hsh_nn : 0 ≤ shTwoPt q0 q1) (hs_pos : 0 < sReal qd) (hal_pos : 0 < b.alR)
     (hal1_nn : 0 ≤ 1 - b.alR) (hlam_pos : 0 < b.lamR) (hmem_p0a : Bmem p0a p0a.mid)
     (hmem_p0b : Bmem p0b p0b.mid) (hmem_p1a : Bmem p1a p1a.mid) (hmem_p1b : Bmem p1b p1b.mid)
-    (hmem_dl : Bmem dlB dlB.mid) (hmem_g0 : Bmem (GValEncl p0a p0b) (G_kern q0))
-    (hmem_g1 : Bmem (GValEncl p1a p1b) (G_kern q1))
-    (hmem_sh : Bmem (shEnclNonneg p0a p0b p1a p1b) (sh_twoPt q0 q1))
+    (hmem_dl : Bmem dlB dlB.mid) (hmem_g0 : Bmem (GValEncl p0a p0b) (GKern q0))
+    (hmem_g1 : Bmem (GValEncl p1a p1b) (GKern q1))
+    (hmem_sh : Bmem (shEnclNonneg p0a p0b p1a p1b) (shTwoPt q0 q1))
     (hp0b_lt_p1a : p0b.mid < p1a.mid) (dOverDz2 spLo : B)
     (hspLo_eq : (b.al.toB.mul (GValEncl p1a p1b).lowerBall).add
       ((B.one.sub b.al.toB).mul (GValEncl p0a p0b).lowerBall) = spLo)
@@ -385,11 +389,11 @@ private theorem reg3cSymmetricComparison (b : BandSpec) (hb : b.Valid)
     (hok_g0 : (GValEncl p0a p0b).ok = true)
     (dOverDz2_val : ℝ) (hmem_dOverDz2 : Bmem dOverDz2 dOverDz2_val)
     (hdOverDz2_pos : 0 < dOverDz2_val)
-    (hD_lo : qd * (1 - qd) * (q1 - q0) ^ 2 * dOverDz2_val ≤ D_twoPt q0 q1 qd) :
-    b.muR * s_real qd ^ 2 * sh_twoPt q0 q1 ^ 2 ≤
-      D_twoPt q0 q1 qd * (Spair_twoPt b.alR q0 q1 + b.lamR * D_twoPt q0 q1 qd) := by
+    (hD_lo : qd * (1 - qd) * (q1 - q0) ^ 2 * dOverDz2_val ≤ DTwoPt q0 q1 qd) :
+    b.muR * sReal qd ^ 2 * shTwoPt q0 q1 ^ 2 ≤
+      DTwoPt q0 q1 qd * (SpairTwoPt b.alR q0 q1 + b.lamR * DTwoPt q0 q1 qd) := by
   -- `dLoC` bound
-  have hdLoC_ex : ∃ dLoC_val : ℝ, Bmem dLoC dLoC_val ∧ dLoC_val ≤ D_twoPt q0 q1 qd := by
+  have hdLoC_ex : ∃ dLoC_val : ℝ, Bmem dLoC dLoC_val ∧ dLoC_val ≤ DTwoPt q0 q1 qd := by
     rw [← hdLoC_eq]
     by_cases hdz : B.exactEq dlB B.zero = true
     · rw [ite_eq_left hdz]; exact ⟨0, Bmem_zero, hD_nn⟩
@@ -411,7 +415,7 @@ private theorem reg3cSymmetricComparison (b : BandSpec) (hb : b.Valid)
             _ _
         _ ≤ ((q1 - q0) ^ 2 * dOverDz2_val) * (qd * (1 - qd)) := hprod
         _ = qd * (1 - qd) * (q1 - q0) ^ 2 * dOverDz2_val := by ring
-        _ ≤ D_twoPt q0 q1 qd := hD_lo
+        _ ≤ DTwoPt q0 q1 qd := hD_lo
   obtain ⟨dLoC_val, hmem_dLoC, hdLoC_le⟩ := hdLoC_ex
   -- `Spair_twoPt + lam * D_twoPt` lower bound
   set spLo_val := b.alR * (GValEncl p1a p1b).lbOf + (1 - b.alR) * (GValEncl p0a p0b).lbOf
@@ -419,40 +423,40 @@ private theorem reg3cSymmetricComparison (b : BandSpec) (hb : b.Valid)
     rw [← hspLo_eq]
     exact Bmem_add (Bmem_mul (Bmem_RatPair_toB b.al) (Bmem_lowerBall_lbOf _))
       (Bmem_mul (Bmem_sub Bmem_one (Bmem_RatPair_toB b.al)) (Bmem_lowerBall_lbOf _))
-  have hspLo_le : spLo_val ≤ Spair_twoPt b.alR q0 q1 := by
-    unfold Spair_twoPt
+  have hspLo_le : spLo_val ≤ SpairTwoPt b.alR q0 q1 := by
+    unfold SpairTwoPt
     exact add_le_add
       (mul_le_mul_of_nonneg_left (lbOf_le_of_ok hmem_g1 hok_g1) hal_pos.le)
       (mul_le_mul_of_nonneg_left (lbOf_le_of_ok hmem_g0 hok_g0) hal1_nn)
   have htot_le : spLo_val + b.lamR * dLoC_val ≤
-      Spair_twoPt b.alR q0 q1 + b.lamR * D_twoPt q0 q1 qd :=
+      SpairTwoPt b.alR q0 q1 + b.lamR * DTwoPt q0 q1 qd :=
     add_le_add hspLo_le (mul_le_mul_of_nonneg_left hdLoC_le hlam_pos.le)
   -- `sh / z` upper bounds `shZ1` and `shZ2`
   have hz_pos : 0 < q1 - q0 := sub_pos.mpr hq01
-  have hshZ1_le : sh_twoPt q0 q1 / (q1 - q0) ≤ shZ1_raw.ubOf := by
-    have hsh_le : sh_twoPt q0 q1 ≤ (shEnclNonneg p0a p0b p1a p1b).ubOf :=
+  have hshZ1_le : shTwoPt q0 q1 / (q1 - q0) ≤ shZ1_raw.ubOf := by
+    have hsh_le : shTwoPt q0 q1 ≤ (shEnclNonneg p0a p0b p1a p1b).ubOf :=
       le_ubOf_of_ok hmem_sh hok_shEncl
     have hz_ge : p1a.mid - p0b.mid ≤ q1 - q0 := by linarith only [hq0_hi, hq1_lo]
     have hzPt_pos : 0 < p1a.mid - p0b.mid := sub_pos.mpr hp0b_lt_p1a
     have hmem1 : Bmem shZ1_raw ((shEnclNonneg p0a p0b p1a p1b).ubOf / (p1a.mid - p0b.mid)) :=
       by
       rw [← hshZ1_eq]; exact Bmem_div (Bmem_upperBall_ubOf _) (Bmem_sub hmem_p1a hmem_p0b)
-    calc sh_twoPt q0 q1 / (q1 - q0)
-        ≤ sh_twoPt q0 q1 / (p1a.mid - p0b.mid) :=
+    calc shTwoPt q0 q1 / (q1 - q0)
+        ≤ shTwoPt q0 q1 / (p1a.mid - p0b.mid) :=
           div_le_div_of_nonneg_left hsh_nn hzPt_pos hz_ge
       _ ≤ (shEnclNonneg p0a p0b p1a p1b).ubOf / (p1a.mid - p0b.mid) :=
           div_le_div_of_nonneg_right hsh_le hzPt_pos.le
       _ ≤ shZ1_raw.ubOf := le_ubOf_of_ok hmem1 hok_shZ1
-  have hshZ2_le : sh_twoPt q0 q1 / (q1 - q0) ≤ shZ2_raw.ubOf := by
-    have hmem_gpU : Bmem (GDerivPt (B.sub B.one p0a)) (G_deriv1 (1 - p0a.mid)) :=
+  have hshZ2_le : shTwoPt q0 q1 / (q1 - q0) ≤ shZ2_raw.ubOf := by
+    have hmem_gpU : Bmem (GDerivPt (B.sub B.one p0a)) (GDeriv1 (1 - p0a.mid)) :=
       Bmem_GDerivPt (Bmem_sub Bmem_one hmem_p0a)
         (by linarith only [hq0_lo, hq0_hi, hp0b_hi]) (by linarith only [hp0a_lo])
-    have hgp_lb : (GDerivPt (B.sub B.one p0a)).lbOf ≤ G_deriv1 (1 - p0a.mid) :=
+    have hgp_lb : (GDerivPt (B.sub B.one p0a)).lbOf ≤ GDeriv1 (1 - p0a.mid) :=
       lbOf_le_of_ok hmem_gpU hok_gpU
     have hmem2 : Bmem shZ2_raw
-        ((1 / (cL_real * (Real.sqrt (1 - p0b.mid) + Real.sqrt (1 - p1b.mid))) -
-          1 / (cL_real * (Real.sqrt p0b.mid + Real.sqrt p1b.mid))) +
-         (1 - (GDerivPt (B.sub B.one p0a)).lbOf / (4 * cL_real))) := by
+        ((1 / (cLReal * (Real.sqrt (1 - p0b.mid) + Real.sqrt (1 - p1b.mid))) -
+          1 / (cLReal * (Real.sqrt p0b.mid + Real.sqrt p1b.mid))) +
+         (1 - (GDerivPt (B.sub B.one p0a)).lbOf / (4 * cLReal))) := by
       rw [← hshZ2_eq]
       exact Bmem_add
         (Bmem_sub
@@ -469,10 +473,10 @@ private theorem reg3cSymmetricComparison (b : BandSpec) (hb : b.Valid)
   have hmem_shZ : Bmem shZ shZ_val := by
     rw [← hshZ_eq]; exact Bmem_min (Bmem_upperBall_ubOf _) (Bmem_upperBall_ubOf _)
   have hshZ_pos : 0 < shZ_val := B.pos_sound hshZ_posB hmem_shZ
-  have hsh_le : sh_twoPt q0 q1 ≤ shZ_val * (q1 - q0) :=
+  have hsh_le : shTwoPt q0 q1 ≤ shZ_val * (q1 - q0) :=
     (div_le_iff₀ hz_pos).mp (le_min hshZ1_le hshZ2_le)
-  have hsh2_le : (sh_twoPt q0 q1) ^ 2 ≤ shZ_val ^ 2 * (q1 - q0) ^ 2 := by
-    calc (sh_twoPt q0 q1) ^ 2 ≤ (shZ_val * (q1 - q0)) ^ 2 := pow_le_pow_left₀ hsh_nn hsh_le 2
+  have hsh2_le : (shTwoPt q0 q1) ^ 2 ≤ shZ_val ^ 2 * (q1 - q0) ^ 2 := by
+    calc (shTwoPt q0 q1) ^ 2 ≤ (shZ_val * (q1 - q0)) ^ 2 := pow_le_pow_left₀ hsh_nn hsh_le 2
       _ = shZ_val ^ 2 * (q1 - q0) ^ 2 := by ring
   -- `KOdeArb` and final comparison
   obtain ⟨klo_val, hmem_klo, hklo_ge, hklo_le⟩ :=
@@ -493,29 +497,29 @@ private theorem reg3cSymmetricComparison (b : BandSpec) (hb : b.Valid)
     rw [div_pos_iff_of_pos_right (pow_pos hshZ_pos 2)] at hlb_pos
     exact pos_of_mul_pos_right hlb_pos (mul_pos (div_pos hklo_pos (by norm_num))
       hdOverDz2_pos).le
-  have hklo_s2 : (klo_val / 4) * (s_real qd) ^ 2 ≤ qd * (1 - qd) := by
+  have hklo_s2 : (klo_val / 4) * (sReal qd) ^ 2 ≤ qd * (1 - qd) := by
     rw [KOde_real_eq hqd0 hqd2, le_div_iff₀ (pow_pos hs_pos 2)] at hklo_le
     linarith only [hklo_le]
-  have hd_prod : ((klo_val / 4) * (s_real qd) ^ 2) * ((q1 - q0) ^ 2 * dOverDz2_val) ≤ D_twoPt
+  have hd_prod : ((klo_val / 4) * (sReal qd) ^ 2) * ((q1 - q0) ^ 2 * dOverDz2_val) ≤ DTwoPt
     q0 q1 qd := by
-    calc ((klo_val / 4) * (s_real qd) ^ 2) * ((q1 - q0) ^ 2 * dOverDz2_val)
+    calc ((klo_val / 4) * (sReal qd) ^ 2) * ((q1 - q0) ^ 2 * dOverDz2_val)
         ≤ (qd * (1 - qd)) * ((q1 - q0) ^ 2 * dOverDz2_val) :=
           mul_le_mul_of_nonneg_right hklo_s2 (mul_nonneg (sq_nonneg _) hdOverDz2_pos.le)
       _ = qd * (1 - qd) * (q1 - q0) ^ 2 * dOverDz2_val := by ring
-      _ ≤ D_twoPt q0 q1 qd := hD_lo
-  calc b.muR * (s_real qd) ^ 2 * (sh_twoPt q0 q1) ^ 2
-      ≤ b.muR * (s_real qd) ^ 2 * (shZ_val ^ 2 * (q1 - q0) ^ 2) :=
+      _ ≤ DTwoPt q0 q1 qd := hD_lo
+  calc b.muR * (sReal qd) ^ 2 * (shTwoPt q0 q1) ^ 2
+      ≤ b.muR * (sReal qd) ^ 2 * (shZ_val ^ 2 * (q1 - q0) ^ 2) :=
         mul_le_mul_of_nonneg_left hsh2_le (mul_nonneg hb.mu_pos.le (sq_nonneg _))
-    _ ≤ lbK_val * (s_real qd) ^ 2 * (shZ_val ^ 2 * (q1 - q0) ^ 2) :=
+    _ ≤ lbK_val * (sReal qd) ^ 2 * (shZ_val ^ 2 * (q1 - q0) ^ 2) :=
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right hmu_lt.le (sq_nonneg _))
           (mul_nonneg (sq_nonneg _) (sq_nonneg _))
-    _ = (((klo_val / 4) * (s_real qd) ^ 2) * ((q1 - q0) ^ 2 * dOverDz2_val)) *
+    _ = (((klo_val / 4) * (sReal qd) ^ 2) * ((q1 - q0) ^ 2 * dOverDz2_val)) *
         (spLo_val + b.lamR * dLoC_val) := by
         dsimp [lbK_val]
         have hsh_ne : shZ_val ^ 2 ≠ 0 := (pow_pos hshZ_pos 2).ne'
         field_simp [hsh_ne]
-    _ ≤ D_twoPt q0 q1 qd * (Spair_twoPt b.alR q0 q1 + b.lamR * D_twoPt q0 q1 qd) :=
+    _ ≤ DTwoPt q0 q1 qd * (SpairTwoPt b.alR q0 q1 + b.lamR * DTwoPt q0 q1 qd) :=
         mul_le_mul hd_prod htot_le htot_pos.le hD_nn
 
 theorem reg3c_sound_aux {b : BandSpec} (hb : b.Valid)
@@ -556,10 +560,10 @@ theorem reg3c_sound_aux {b : BandSpec} (hb : b.Valid)
   have hp0b_le1 : p0b.mid ≤ 1 := by linarith only [hp0b_hi]
   have hp1a_nn : 0 ≤ p1a.mid := by linarith only [hp1a_lo]
   have hp1a_le1 : p1a.mid ≤ 1 := by linarith only [hq1_lo, hq1_le1]
-  have hD_nn : 0 ≤ D_twoPt q0 q1 qd :=
+  have hD_nn : 0 ≤ DTwoPt q0 q1 qd :=
     D_twoPt_nonneg hq0_pos.le hq01.le hq1_le1 hqd0.le (hqd2.trans (by norm_num))
-  have hsh_nn : 0 ≤ sh_twoPt q0 q1 := sh_twoPt_nonneg hq0_pos.le hq01.le hq1_le1
-  have hs_pos : 0 < s_real qd := s_real_pos hqd0 hqd2
+  have hsh_nn : 0 ≤ shTwoPt q0 q1 := sh_twoPt_nonneg hq0_pos.le hq01.le hq1_le1
+  have hs_pos : 0 < sReal qd := s_real_pos hqd0 hqd2
   have hal_pos : 0 < b.alR := by linarith [hb.al_gt_half]
   have hal1_nn : 0 ≤ 1 - b.alR := by linarith [hb.al_lt_one]
   have hlam_pos : 0 < b.lamR := lt_trans hb.mu_pos hb.mu_lt_lam
@@ -569,11 +573,11 @@ theorem reg3c_sound_aux {b : BandSpec} (hb : b.Valid)
   have hmem_p1b := hSub.ex_y1.bmem_mid
   have hmem_dl := hSub.ex_x2.bmem_mid
   have hmem_dh := hSub.ex_y2.bmem_mid
-  have hmem_g0 : Bmem (GValEncl p0a p0b) (G_kern q0) :=
+  have hmem_g0 : Bmem (GValEncl p0a p0b) (GKern q0) :=
     Bmem_GValEncl hmem_p0a hmem_p0b (by linarith only [hp0a_lo]) hp0b_le1 ⟨hq0_lo, hq0_hi⟩
-  have hmem_g1 : Bmem (GValEncl p1a p1b) (G_kern q1) :=
+  have hmem_g1 : Bmem (GValEncl p1a p1b) (GKern q1) :=
     Bmem_GValEncl hmem_p1a hmem_p1b hp1a_nn hp1b_hi ⟨hq1_lo, hq1_hi⟩
-  have hmem_sh : Bmem (shEnclNonneg p0a p0b p1a p1b) (sh_twoPt q0 q1) :=
+  have hmem_sh : Bmem (shEnclNonneg p0a p0b p1a p1b) (shTwoPt q0 q1) :=
     Bmem_shEnclNonneg hmem_p0a hmem_p0b hmem_p1a hmem_p1b
       ⟨by linarith only [hp0a_lo], hp0b_le1, hp1a_nn, hp1b_hi⟩
       ⟨hq0_lo, hq0_hi⟩ ⟨hq1_lo, hq1_hi⟩
@@ -665,7 +669,7 @@ theorem reg3c_sound_aux {b : BandSpec} (hb : b.Valid)
           have h2 := (B.ok_mul (band_eq_true_iff.mp ha).2).2
           rwa [B.ok_lowerBall] at h2
         -- Enclosures of `kdUv`, `kdPq`, `dOverDz2`
-        have hmem_kdUv : Bmem kdUv (Kd_real dhB.mid (1 - q1) (1 - q0)) := by
+        have hmem_kdUv : Bmem kdUv (KdReal dhB.mid (1 - q1) (1 - q0)) := by
           rw [← hkdUv_eq]
           exact Bmem_KdAbArb
             (Bmem_hull (Bmem_sub Bmem_one hmem_p1b) (Bmem_sub Bmem_one hmem_p1a)
@@ -676,7 +680,7 @@ theorem reg3c_sound_aux {b : BandSpec} (hb : b.Valid)
                le_trans (by linarith only [hq0_lo]) (le_max_right _ _)⟩)
             hmem_dh (by linarith only [hq1_le1]) (by linarith only [hq01])
             (by linarith only [hq0_pos]) hdh_pos.le hdh2
-        have hmem_kdPq : Bmem kdPq (Kd_real dhB.mid q0 q1) := by
+        have hmem_kdPq : Bmem kdPq (KdReal dhB.mid q0 q1) := by
           rw [← hkdPq_eq]
           exact Bmem_KdAbArb
             (Bmem_hull hmem_p0a hmem_p0b
@@ -698,7 +702,7 @@ theorem reg3c_sound_aux {b : BandSpec} (hb : b.Valid)
                 (Bmem_add (Bmem_sqrtNonneg (Bmem_sub Bmem_one hmem_p0b))
                   (Bmem_sqrtNonneg (Bmem_sub Bmem_one hmem_p1b)))))
         have hdOverDz2_pos : 0 < dOverDz2_val := B.pos_sound hdOverDz2_posB hmem_dOverDz2
-        have hD_lo : qd * (1 - qd) * (q1 - q0) ^ 2 * dOverDz2_val ≤ D_twoPt q0 q1 qd :=
+        have hD_lo : qd * (1 - qd) * (q1 - q0) ^ 2 * dOverDz2_val ≤ DTwoPt q0 q1 qd :=
           reg3c_D_symm_lower hq0_pos hq01 hq1_le1 hqd0 hqd_dh hdh_lt16
             (by linarith only [hp0b_hi]) (by linarith only [hq0_hi])
             (by linarith only [hp0a_lo, hq0_lo])

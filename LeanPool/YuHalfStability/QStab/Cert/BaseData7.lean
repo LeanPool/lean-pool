@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Cert.BaseIv
@@ -25,53 +28,53 @@ namespace QStab.Sec9.CB3
 def coef7 : List Int := [564695852, 449919573, 392577756, 346962528, -300565912, -213264491, 2694153254, 2290986335, -4537947575, -3981628016, 3438529936, 3113854368]
 
 /-- Cell 7, representative 0, `r ∈ [13500/10⁴, 13560/10⁴]` (4 pieces). -/
-def bp7_0_0 : List Nat :=
+def basisProduct7Mask0Piece0 : List Nat :=
   [24903104499507894681, 24930774615618459008, 24958444731729023336, 24986114847839587664,
   25013784963950151992]
 
-theorem chk7_0_0 : chkCell coef7 0 13500 13560 bp7_0_0 = true := by decide +kernel
+theorem chk7_0_0 : chkCell coef7 0 13500 13560 basisProduct7Mask0Piece0 = true := by decide +kernel
 
 /-- Cell 7, representative 1, `r ∈ [13500/10⁴, 13560/10⁴]` (8 pieces). -/
-def bp7_1_0 : List Nat :=
+def basisProduct7Mask1Piece0 : List Nat :=
   [24903104499507894681, 24916939557563176844, 24930774615618459008, 24944609673673741172,
   24958444731729023336, 24972279789784305500, 24986114847839587664, 24999949905894869828,
   25013784963950151992]
 
-theorem chk7_1_0 : chkCell coef7 1 13500 13560 bp7_1_0 = true := by decide +kernel
+theorem chk7_1_0 : chkCell coef7 1 13500 13560 basisProduct7Mask1Piece0 = true := by decide +kernel
 
 /-- Cell 7, representative 2, `r ∈ [13500/10⁴, 13560/10⁴]` (8 pieces). -/
-def bp7_2_0 : List Nat :=
+def basisProduct7Mask2Piece0 : List Nat :=
   [24903104499507894681, 24916939557563176844, 24930774615618459008, 24944609673673741172,
   24958444731729023336, 24972279789784305500, 24986114847839587664, 24999949905894869828,
   25013784963950151992]
 
-theorem chk7_2_0 : chkCell coef7 2 13500 13560 bp7_2_0 = true := by decide +kernel
+theorem chk7_2_0 : chkCell coef7 2 13500 13560 basisProduct7Mask2Piece0 = true := by decide +kernel
 
 /-- Cell 7, representative 3, `r ∈ [13500/10⁴, 13560/10⁴]` (1 pieces). -/
-def bp7_3_0 : List Nat :=
+def basisProduct7Mask3Piece0 : List Nat :=
   [24903104499507894681, 25013784963950151992]
 
-theorem chk7_3_0 : chkCell coef7 3 13500 13560 bp7_3_0 = true := by decide +kernel
+theorem chk7_3_0 : chkCell coef7 3 13500 13560 basisProduct7Mask3Piece0 = true := by decide +kernel
 
 /-- Cell 7, representative 4, `r ∈ [13500/10⁴, 13560/10⁴]` (4 pieces). -/
-def bp7_4_0 : List Nat :=
+def basisProduct7Mask4Piece0 : List Nat :=
   [24903104499507894681, 24930774615618459008, 24958444731729023336, 24986114847839587664,
   25013784963950151992]
 
-theorem chk7_4_0 : chkCell coef7 4 13500 13560 bp7_4_0 = true := by decide +kernel
+theorem chk7_4_0 : chkCell coef7 4 13500 13560 basisProduct7Mask4Piece0 = true := by decide +kernel
 
 /-- Cell 7, representative 5, `r ∈ [13500/10⁴, 13560/10⁴]` (4 pieces). -/
-def bp7_5_0 : List Nat :=
+def basisProduct7Mask5Piece0 : List Nat :=
   [24903104499507894681, 24930774615618459008, 24958444731729023336, 24986114847839587664,
   25013784963950151992]
 
-theorem chk7_5_0 : chkCell coef7 5 13500 13560 bp7_5_0 = true := by decide +kernel
+theorem chk7_5_0 : chkCell coef7 5 13500 13560 basisProduct7Mask5Piece0 = true := by decide +kernel
 
 /-- Cell 7, representative 6, `r ∈ [13500/10⁴, 13560/10⁴]` (4 pieces). -/
-def bp7_6_0 : List Nat :=
+def basisProduct7Mask6Piece0 : List Nat :=
   [24903104499507894681, 24930774615618459008, 24958444731729023336, 24986114847839587664,
   25013784963950151992]
 
-theorem chk7_6_0 : chkCell coef7 6 13500 13560 bp7_6_0 = true := by decide +kernel
+theorem chk7_6_0 : chkCell coef7 6 13500 13560 basisProduct7Mask6Piece0 = true := by decide +kernel
 
 end QStab.Sec9.CB3

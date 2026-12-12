@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check2Eval
@@ -33,12 +36,13 @@ namespace YuHalf.Cert
 open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 
+/-- The nineteen ordered correlation bands certified by Check 2. -/
 def allC2Bands : List BandSpec :=
-  [Data.bandC2_B0a, Data.bandC2_B0b, Data.bandC2_B0c, Data.bandC2_B0d,
-   Data.bandC2_B1a, Data.bandC2_B1b, Data.bandC2_B2a, Data.bandC2_B2b,
-   Data.bandC2_B3, Data.bandC2_B4, Data.bandC2_B5, Data.bandC2_B6,
-   Data.bandC2_B7, Data.bandC2_B8, Data.bandC2_B9, Data.bandC2_B10,
-   Data.bandC2_B11, Data.bandC2_B12, Data.bandC2_B13]
+  [Data.bandC2B0a, Data.bandC2B0b, Data.bandC2B0c, Data.bandC2B0d,
+   Data.bandC2B1a, Data.bandC2B1b, Data.bandC2B2a, Data.bandC2B2b,
+   Data.bandC2B3, Data.bandC2B4, Data.bandC2B5, Data.bandC2B6,
+   Data.bandC2B7, Data.bandC2B8, Data.bandC2B9, Data.bandC2B10,
+   Data.bandC2B11, Data.bandC2B12, Data.bandC2B13]
 
 theorem allC2Bands_eq : allC2Bands = allBands := rfl
 

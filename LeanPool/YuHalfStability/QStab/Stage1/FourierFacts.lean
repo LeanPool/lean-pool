@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Fourier.Hypercontractive
@@ -467,7 +470,7 @@ theorem fourierFacts_i {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (_hbal : E
     rw [FF.E_congr hs2, FF.E_sub, E_const, hEd]
   set b : ι → ℝ := fun j => if j = i0 then 0 else fc f {j} with hb_def
   set Y := radSum b with hY_def
-  set V := pow_sum b 2 with hV_def
+  set V := powSum b 2 with hV_def
   have hV0 : 0 ≤ V := Finset.sum_nonneg fun j _ => sq_nonneg _
   have hsY : E (fun x => s x * Y x) = V := by
     rw [FF.E_mul_radSum]
@@ -479,7 +482,7 @@ theorem fourierFacts_i {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (_hbal : E
   have hY2 : E (fun x => Y x ^ 2) = V := E_radSum_pow_two b
   have hY4 : E (fun x => Y x ^ 4) ≤ 3 * V ^ 2 := by
     rw [E_radSum_pow_four]
-    have : 0 ≤ pow_sum b 4 := Finset.sum_nonneg fun j _ => by positivity
+    have : 0 ≤ powSum b 4 := Finset.sum_nonneg fun j _ => by positivity
     linarith
   have hW : W1 f = a ^ 2 + V := by
     have hpt : ∀ j, fc f {j} ^ 2 = (if j = i0 then a ^ 2 else 0) + b j ^ 2 := fun j => by
@@ -488,7 +491,7 @@ theorem fourierFacts_i {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (_hbal : E
       · simp [b, hj]
     unfold W1
     rw [Finset.sum_congr rfl fun j _ => hpt j, Finset.sum_add_distrib]
-    simp [V, pow_sum]
+    simp [V, powSum]
   constructor
   · -- `V ≤ α` by Cauchy–Schwarz
     have cs := FF.E_mul_sq_le s Y
@@ -547,7 +550,7 @@ theorem E_sub_radSum_sq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) :
   rw [E_congr e, E_add, E_add, E_smul, E_sq_of_isBoolean hB, E_mul_radSum, E_radSum_pow_two]
   have : ∑ i, fc f {i} * fc f {i} = W1 f := Finset.sum_congr rfl fun i _ => (sq _).symm
   rw [this]
-  unfold pow_sum W1
+  unfold powSum W1
   ring
 
 theorem radSum_reflect (b : ι → ℝ) (i : ι) (x : ι → Bool) :
@@ -562,12 +565,12 @@ theorem radSum_reflect (b : ι → ℝ) (i : ι) (x : ι → Bool) :
 
 /-- `E[L³ x_i] = 3 b_i σ₂ - 2 b_i³`. -/
 theorem E_radSum_cube_mul_sgn (b : ι → ℝ) (i : ι) :
-    E (fun x => radSum b x ^ 3 * sgn (x i)) = 3 * b i * pow_sum b 2 - 2 * b i ^ 3 := by
+    E (fun x => radSum b x ^ 3 * sgn (x i)) = 3 * b i * powSum b 2 - 2 * b i ^ 3 := by
   set L := radSum b with hL
   set Li : (ι → Bool) → ℝ := fun x => L x - b i * sgn (x i) with hLi
   have hInv : Inv i Li := fun x => by
     simp only [Li, L, radSum_reflect, reflect_self, sgn_not]; ring
-  have hLi2 : E (fun x => Li x ^ 2) = pow_sum b 2 - b i ^ 2 := by
+  have hLi2 : E (fun x => Li x ^ 2) = powSum b 2 - b i ^ 2 := by
     have e : ∀ x, Li x ^ 2 = L x ^ 2 + (-2 * b i) * (L x * sgn (x i)) + b i ^ 2 := fun x => by
       simp only [Li]; linear_combination b i ^ 2 * sgn_sq (x i)
     rw [E_congr e, E_add, E_add, E_smul, E_const, E_radSum_pow_two, E_radSum_mul_sgn]; ring
@@ -613,10 +616,10 @@ theorem fourierFacts_ii {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E
   set b : ι → ℝ := fun i => fc f {i} with hb_def
   set L := radSum b with hL_def
   set W := W1 f with hW_def
-  have hWb : W = pow_sum b 2 := rfl
+  have hWb : W = powSum b 2 := rfl
   set R : (ι → Bool) → ℝ := fun x => f x - L x with hR_def
-  set σ4 := pow_sum b 4 with hσ4_def
-  set σ6 := pow_sum b 6 with hσ6_def
+  set σ4 := powSum b 4 with hσ4_def
+  set σ6 := powSum b 6 with hσ6_def
   have hW0 : 0 ≤ W := Finset.sum_nonneg fun i _ => sq_nonneg _
   -- `m_i = E[L³ x_i]`
   set m : ι → ℝ := fun i => 3 * b i * W - 2 * b i ^ 3 with hm_def
@@ -631,18 +634,18 @@ theorem fourierFacts_ii {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E
       simp only [M]; ring
     rw [FF.E_congr e, E_add, hRm, add_zero]
   -- `E M² = 6W³ - 18Wσ₄ + 12σ₆`
-  have hsum_m : pow_sum m 2 = 9 * W ^ 3 - 12 * W * σ4 + 4 * σ6 := by
+  have hsum_m : powSum m 2 = 9 * W ^ 3 - 12 * W * σ4 + 4 * σ6 := by
     have e : ∀ i, m i ^ 2 = 9 * W ^ 2 * b i ^ 2 + (-12 * W) * b i ^ 4 + 4 * b i ^ 6 :=
       fun i => by simp only [m]; ring
-    unfold pow_sum
+    unfold powSum
     rw [Finset.sum_congr rfl fun i _ => e i, Finset.sum_add_distrib, Finset.sum_add_distrib,
       ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
     rw [hσ4_def, hσ6_def, hWb]
-    unfold pow_sum
+    unfold powSum
     ring
-  have hL3m : E (fun x => L x ^ 3 * radSum m x) = pow_sum m 2 := by
+  have hL3m : E (fun x => L x ^ 3 * radSum m x) = powSum m 2 := by
     rw [FF.E_mul_radSum]
-    unfold pow_sum
+    unfold powSum
     exact Finset.sum_congr rfl fun i _ => by rw [FF.fc_singleton, hLm, sq]
   have hM2 : E (fun x => M x ^ 2) = 6 * W ^ 3 - 18 * W * σ4 + 12 * σ6 := by
     have e : ∀ x, M x ^ 2 = L x ^ 6 + (-2) * (L x ^ 3 * radSum m x) + radSum m x ^ 2 :=
@@ -654,13 +657,13 @@ theorem fourierFacts_ii {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E
   have hb2W : ∀ i, b i ^ 2 ≤ W := fun i =>
     Finset.single_le_sum (f := fun j => b j ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i)
   have hσ6 : σ6 ≤ W * σ4 := by
-    rw [hσ6_def, hσ4_def]; unfold pow_sum
+    rw [hσ6_def, hσ4_def]; unfold powSum
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => by
       calc b i ^ 6 = b i ^ 2 * b i ^ 4 := by ring
         _ ≤ W * b i ^ 4 := mul_le_mul_of_nonneg_right (hb2W i) (by positivity)
   have hσ4a : σ4 ≤ a ^ 2 * W := by
-    rw [hσ4_def, hWb]; unfold pow_sum
+    rw [hσ4_def, hWb]; unfold powSum
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => by
       have : b i ^ 2 ≤ a ^ 2 := by
@@ -668,7 +671,7 @@ theorem fourierFacts_ii {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E
       calc b i ^ 4 = b i ^ 2 * b i ^ 2 := by ring
         _ ≤ a ^ 2 * b i ^ 2 := mul_le_mul_of_nonneg_right this (sq_nonneg _)
   have hσ4W : σ4 ≤ W ^ 2 := by
-    rw [hσ4_def, sq, hWb]; unfold pow_sum
+    rw [hσ4_def, sq, hWb]; unfold powSum
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => by
       calc b i ^ 4 = b i ^ 2 * b i ^ 2 := by ring
@@ -836,31 +839,31 @@ theorem moments_L {f : (ι → Bool) → ℝ} (_hB : IsBoolean f) {a : ℝ} (ha 
   clear _hB
   obtain ⟨i0, hi0⟩ := hatt
   set b : ι → ℝ := fun i => fc f {i} with hb
-  have hW : W1 f = pow_sum b 2 := rfl
+  have hW : W1 f = powSum b 2 := rfl
   have hb2 : ∀ j, b j ^ 2 ≤ a ^ 2 := fun j => by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (ha j) 2
   have hai : b i0 ^ 2 = a ^ 2 := by rw [← sq_abs]; exact congrArg (· ^ 2) hi0
-  have hs4 : a ^ 4 ≤ pow_sum b 4 := by
-    unfold pow_sum
+  have hs4 : a ^ 4 ≤ powSum b 4 := by
+    unfold powSum
     have : a ^ 4 = b i0 ^ 4 := by
       rw [show (4:ℕ) = 2 * 2 from rfl, pow_mul, pow_mul, hai]
     rw [this]
     exact Finset.single_le_sum (f := fun j => b j ^ 4) (fun j _ => by positivity)
       (Finset.mem_univ i0)
-  have hs6 : pow_sum b 6 ≤ a ^ 2 * pow_sum b 4 := by
-    unfold pow_sum; rw [Finset.mul_sum]
+  have hs6 : powSum b 6 ≤ a ^ 2 * powSum b 4 := by
+    unfold powSum; rw [Finset.mul_sum]
     apply Finset.sum_le_sum; intro j _
     calc b j ^ 6 = b j ^ 2 * b j ^ 4 := by ring
       _ ≤ a ^ 2 * b j ^ 4 := mul_le_mul_of_nonneg_right (hb2 j) (by positivity)
-  have hW2 : a ^ 2 ≤ pow_sum b 2 := by
-    unfold pow_sum; rw [← hai]
+  have hW2 : a ^ 2 ≤ powSum b 2 := by
+    unfold powSum; rw [← hai]
     exact Finset.single_le_sum (f := fun j => b j ^ 2) (fun j _ => sq_nonneg _)
       (Finset.mem_univ i0)
   constructor
   · rw [E_radSum_pow_four, E2, hW]
     linarith
   · rw [E_radSum_pow_six, E3, hW]
-    have h1 : 0 ≤ 30 * pow_sum b 2 - 16 * a ^ 2 := by nlinarith [sq_nonneg a]
+    have h1 : 0 ≤ 30 * powSum b 2 - 16 * a ^ 2 := by nlinarith [sq_nonneg a]
     nlinarith [mul_nonneg (sub_nonneg.2 hs4) h1]
 
 namespace FF

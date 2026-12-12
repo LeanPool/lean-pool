@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Fourier.Hypercontractive
@@ -92,8 +95,8 @@ theorem lowInfluence_cap {F : (ι → Bool) → ℝ} (hF : IsBounded F) (hW : 0 
   have hb2 : ∀ j, b j ^ 2 = fc F {j} ^ 2 / W := fun j => by
     rw [hbdef, div_pow, sq s, hss]
   -- the power sums
-  have hσ2 : pow_sum b 2 = 1 := by
-    unfold pow_sum
+  have hσ2 : powSum b 2 = 1 := by
+    unfold powSum
     simp_rw [hb2]
     rw [← Finset.sum_div]
     change W / W = 1
@@ -101,18 +104,18 @@ theorem lowInfluence_cap {F : (ι → Bool) → ℝ} (hF : IsBounded F) (hW : 0 
   have hbβ : ∀ j, b j ^ 2 ≤ β := fun j => by
     rw [hb2, div_le_iff₀ hW]
     exact hβ j
-  have hstep : ∀ p : ℕ, Even p → pow_sum b (p + 2) ≤ β * pow_sum b p := by
+  have hstep : ∀ p : ℕ, Even p → powSum b (p + 2) ≤ β * powSum b p := by
     intro p hp
-    unfold pow_sum
+    unfold powSum
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun j _ => ?_
     have h1 : 0 ≤ b j ^ p := hp.pow_nonneg _
     calc b j ^ (p + 2) = b j ^ 2 * b j ^ p := by ring
       _ ≤ β * b j ^ p := mul_le_mul_of_nonneg_right (hbβ j) h1
-  set t := pow_sum b 4 with htdef
-  set σ6 := pow_sum b 6 with hσ6def
-  set σ8 := pow_sum b 8 with hσ8def
-  set σ10 := pow_sum b 10 with hσ10def
+  set t := powSum b 4 with htdef
+  set σ6 := powSum b 6 with hσ6def
+  set σ8 := powSum b 8 with hσ8def
+  set σ10 := powSum b 10 with hσ10def
   have ht0 : 0 ≤ t := Finset.sum_nonneg fun j _ => Even.pow_nonneg ⟨2, rfl⟩ _
   have hσ8nn : 0 ≤ σ8 := Finset.sum_nonneg fun j _ => Even.pow_nonneg ⟨4, rfl⟩ _
   have htβ : t ≤ β := by
@@ -127,7 +130,7 @@ theorem lowInfluence_cap {F : (ι → Bool) → ℝ} (hF : IsBounded F) (hW : 0 
     have e1 : ∑ i, b i * b i ^ 3 = t := Finset.sum_congr rfl fun i _ => by ring
     have e2 : ∑ i, (b i ^ 3) ^ 2 = σ6 := Finset.sum_congr rfl fun i _ => by ring
     rw [e1, e2] at h
-    change t ^ 2 ≤ pow_sum b 2 * σ6 at h
+    change t ^ 2 ≤ powSum b 2 * σ6 at h
     rw [hσ2, one_mul] at h
     exact h
   have hcs2 : σ6 ^ 2 ≤ t * σ8 := by

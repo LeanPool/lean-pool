@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Kernel.Defs
@@ -70,9 +73,9 @@ private theorem Bmem_hull_rat64 (k : Nat) {t : ℝ}
 
 private theorem psiJet_sound_proj {tB : B} {t : ℝ}
     (ht : Bmem tB t) (ht0 : 0 ≤ t) (ht1 : t ≤ 3 / 4) :
-    Bmem (psiJet tB).1 (psi_kern t) ∧
-    Bmem (psiJet tB).2.1 (deriv psi_kern t) ∧
-    Bmem (psiJet tB).2.2 (deriv (deriv psi_kern) t) := by
+    Bmem (psiJet tB).1 (psiKern t) ∧
+    Bmem (psiJet tB).2.1 (deriv psiKern t) ∧
+    Bmem (psiJet tB).2.2 (deriv (deriv psiKern) t) := by
   rcases hpj : psiJet tB with ⟨pj0, pj1, pj2⟩
   have h := psiJet_sound ht ht0 ht1
   rw [hpj] at h
@@ -265,9 +268,9 @@ private theorem checkW0Loop_step (n : Nat) (h : checkW0Loop n = true) :
     · exact band_eq_true_iff.mp hstep
 
 theorem w0_pos_and_rem_pos {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 4) :
-    0 < w0_kern t ∧ 0 < 1 - t ^ 2 * w0_kern t := by
+    0 < w0Kern t ∧ 0 < 1 - t ^ 2 * w0Kern t := by
   have hloop := checkW0Loop_step 16 check0_parts.2.1
-  refine nat_grid_cover (fun x => 0 < w0_kern x ∧ 0 < 1 - x ^ 2 * w0_kern x)
+  refine nat_grid_cover (fun x => 0 < w0Kern x ∧ 0 < 1 - x ^ 2 * w0Kern x)
     (fun k => (k : ℝ) / 64) (n := 16) (by omega) ?_
     (by push_cast; linarith) (by push_cast; linarith)
   intro k hk x hx0 hx1
@@ -281,8 +284,8 @@ theorem w0_pos_and_rem_pos {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 4) :
   have hw0B : Bmem (B.div
       (B.add (B.add (B.mul B.three (psiJet tk).1)
         (B.mul (B.mul B.five tk) (psiJet tk).2.1))
-        (B.mul (B.sq tk) (psiJet tk).2.2)) B.four) (w0_kern x) := by
-    unfold w0_kern
+        (B.mul (B.sq tk) (psiJet tk).2.2)) B.four) (w0Kern x) := by
+    unfold w0Kern
     exact Bmem_div
       (Bmem_add
         (Bmem_add (Bmem_mul Bmem_three hpj0) (Bmem_mul (Bmem_mul Bmem_five htk) hpj1))
@@ -310,7 +313,7 @@ private theorem GJet_snd_snd (p : B) :
 
 private theorem GJet_d2_mem {qB : B} {p : ℝ}
     (hpB : Bmem qB p) (hp0 : 0 < p) (hp1 : p < 1) :
-    Bmem (GJet qB).2.2 (deriv (deriv G_kern) p) := by
+    Bmem (GJet qB).2.2 (deriv (deriv GKern) p) := by
   have hm := mem2_mul_two (GTaylor2_sound hpB hp0 hp1)
   rw [GJet_snd_snd]
   exact hm
@@ -356,7 +359,7 @@ private theorem checkNegGppRec_succ_of_eq (fuel : Nat) (pa pb : B) (b : Bool)
 private theorem checkNegGppRec_sound (fuel : Nat) :
     ∀ (pa pb : B) {p : ℝ},
       0 < p → p < 1 → pa.lbOf ≤ p → p ≤ pb.ubOf →
-      checkNegGppRec fuel pa pb = true → deriv (deriv G_kern) p < 0 := by
+      checkNegGppRec fuel pa pb = true → deriv (deriv GKern) p < 0 := by
   induction fuel with
   | zero =>
     intro pa pb p hp0 hp1 hlo hhi h
@@ -392,7 +395,7 @@ private theorem checkNegGppInteriorLoop_step (n : Nat) (h : checkNegGppInteriorL
     · exact hstep
 
 theorem G_kern_d2_neg {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    deriv (deriv G_kern) p < 0 := by
+    deriv (deriv GKern) p < 0 := by
   rcases le_or_gt p (1 / 16) with hle_lo | hgt_lo
   · set t := Real.sqrt p
     have ht0 : 0 < t := Real.sqrt_pos.mpr hp0
@@ -401,7 +404,7 @@ theorem G_kern_d2_neg {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
     have hd := (G_deriv_corner_zero ht0 (by linarith)).2.1
     rw [htsq] at hd
     have hw0 := (w0_pos_and_rem_pos ht0.le ht1).1
-    have hpos : 0 < w0_kern t / t := div_pos hw0 ht0
+    have hpos : 0 < w0Kern t / t := div_pos hw0 ht0
     linarith
   · rcases le_or_gt (15 / 16) p with hge_hi | hlt_hi
     · set t := Real.sqrt (1 - p)
@@ -412,12 +415,12 @@ theorem G_kern_d2_neg {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       have hd := (G_deriv_corner_zero ht0 (by linarith)).2.2
       have hp_eq : 1 - t ^ 2 = p := by linarith
       have hrem := (w0_pos_and_rem_pos ht0.le ht1).2
-      have hterm1 : 0 < (1 - t ^ 2 * w0_kern t) / t ^ 3 := div_pos hrem (pow_pos ht0 3)
+      have hterm1 : 0 < (1 - t ^ 2 * w0Kern t) / t ^ 3 := div_pos hrem (pow_pos ht0 3)
       have hterm2 : 0 < p ^ (-(3 : ℝ) / 2) := Real.rpow_pos_of_pos hp0 _
       rw [hp_eq] at hd
       linarith
     · have hloop := checkNegGppInteriorLoop_step 56 check0_parts.2.2.1
-      refine nat_grid_cover (fun x => deriv (deriv G_kern) x < 0)
+      refine nat_grid_cover (fun x => deriv (deriv GKern) x < 0)
         (fun k => ((4 + k : Nat) : ℝ) / 64) (n := 56) (by omega) ?_
         (by push_cast; linarith) (by push_cast; linarith)
       intro k hk x hx0 hx1
@@ -437,40 +440,40 @@ theorem G_kern_d2_neg {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       exact checkNegGppRec_sound 6 pa pb hx_pos hx_lt1
         (le_trans hpa_mem.1 hx0) (le_trans hx1 hpb_mem.2) (hloop k hk)
 
-theorem G_kern_continuousOn : ContinuousOn G_kern (Set.Icc 0 1) := by
-  have hb_cont : Continuous b_kern := by
-    unfold b_kern
+theorem G_kern_continuousOn : ContinuousOn GKern (Set.Icc 0 1) := by
+  have hb_cont : Continuous bKern := by
+    unfold bKern
     exact continuous_const.mul
       ((Real.continuous_sqrt.add
         (Real.continuous_sqrt.comp (continuous_const.sub continuous_id))).sub continuous_const)
-  have hlam_cont : Continuous (fun p => lam_poly (b_kern p)) := by
-    unfold lam_poly
+  have hlam_cont : Continuous (fun p => lamPoly (bKern p)) := by
+    unfold lamPoly
     exact (continuous_const.add (continuous_const.mul hb_cont)).add
       (continuous_const.mul (hb_cont.pow 2))
-  have hden_cont : Continuous (fun p => 1 + b_kern p * lam_poly (b_kern p)) :=
+  have hden_cont : Continuous (fun p => 1 + bKern p * lamPoly (bKern p)) :=
     continuous_const.add (hb_cont.mul hlam_cont)
   have hnum_cont : Continuous (fun p : ℝ => 2 * p - 1) :=
     (continuous_const.mul continuous_id).sub continuous_const
-  unfold G_kern
+  unfold GKern
   refine hb_cont.continuousOn.mul (continuousOn_const.add ?_)
   refine hnum_cont.continuousOn.div hden_cont.continuousOn ?_
   intro p hp
   linarith [den_G_ge_one hp.1 hp.2]
 
-theorem G_kern_strictConcaveOn : StrictConcaveOn ℝ (Set.Icc 0 1) G_kern := by
+theorem G_kern_strictConcaveOn : StrictConcaveOn ℝ (Set.Icc 0 1) GKern := by
   apply strictConcaveOn_of_deriv2_neg (convex_Icc 0 1) G_kern_continuousOn
   intro p hp
   rw [interior_Icc] at hp
   exact G_kern_d2_neg hp.1 hp.2
 
-theorem G_kern_pos {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) : 0 < G_kern p := by
+theorem G_kern_pos {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) : 0 < GKern p := by
   have h := G_kern_strictConcaveOn.2
     (⟨le_rfl, zero_le_one⟩ : (0 : ℝ) ∈ Set.Icc 0 1)
     (⟨zero_le_one, le_rfl⟩ : (1 : ℝ) ∈ Set.Icc 0 1)
     zero_ne_one (sub_pos.mpr hp1) hp0 (by ring)
   simpa [smul_eq_mul, G_kern_zero, G_kern_one] using h
 
-theorem G_kern_nonneg {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : 0 ≤ G_kern p := by
+theorem G_kern_nonneg {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : 0 ≤ GKern p := by
   rcases hp0.eq_or_lt with rfl | h0
   · simp [G_kern_zero]
   · rcases hp1.eq_or_lt with rfl | h1
@@ -529,11 +532,11 @@ private theorem c0_ej2_congr {f g : ℝ → ℝ} {x : ℝ} {ja : Jet2}
   rwa [← funext hfg]
 
 private theorem psi_kern_derivs {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
-    HasDerivAt psi_kern (deriv psi_kern t) t ∧
-    HasDerivAt (deriv psi_kern) (deriv (deriv psi_kern) t) t := by
+    HasDerivAt psiKern (deriv psiKern t) t ∧
+    HasDerivAt (deriv psiKern) (deriv (deriv psiKern) t) t := by
   set tB : B := ⟨0, 0, false⟩
   have ht : Bmem tB t := fun h => Bool.noConfusion h
-  have htwoL : Bmem twoL (2 * cL_real) := Bmem_mul Bmem_two Bmem_cL
+  have htwoL : Bmem twoL (2 * cLReal) := Bmem_mul Bmem_two Bmem_cL
   have htj := c0_ej2_var ht
   have hom : ExistsJet2At (fun y => 1 - y ^ 2) t
       ⟨B.sub B.one (B.sq tB), B.neg (B.mul B.two tB), B.neg B.one⟩ :=
@@ -569,8 +572,8 @@ private theorem psi_kern_derivs {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
   have hhl := c0_ej2_mul hh hlam
   have hden2_ne :
       1 + (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) *
-        (cL_real + (cU_real * (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) +
-          cV_real * ((t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) *
+        (cLReal + (cUReal * (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) +
+          cVReal * ((t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) *
             (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2)))))))) ≠ 0 := by
     set hval := t * (2 - 2 * t / (1 + Real.sqrt (1 - t ^ 2)))
     have hbeta_nonneg : 0 ≤ 2 - 2 * t / (1 + Real.sqrt (1 - t ^ 2)) := by
@@ -581,23 +584,23 @@ private theorem psi_kern_derivs {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
     have hh_nonneg : 0 ≤ hval := mul_nonneg ht0 hbeta_nonneg
     have hrewrite :
         1 + (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) *
-          (cL_real + (cU_real * (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) +
-            cV_real * ((t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) *
+          (cLReal + (cUReal * (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) +
+            cVReal * ((t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2))))) *
               (t * (2 + -(2 * t / (1 + Real.sqrt (1 - t ^ 2)))))))) =
-        1 + hval * lam_poly hval := by
-      unfold lam_poly; dsimp [hval]; ring
+        1 + hval * lamPoly hval := by
+      unfold lamPoly; dsimp [hval]; ring
     rw [hrewrite]
     have hl := lam_poly_pos hval
     nlinarith
-  have hex : ExistsJet2At psi_kern t _ :=
+  have hex : ExistsJet2At psiKern t _ :=
     c0_ej2_congr (c0_ej2_div hnum (c0_ej2_addConst Bmem_one hhl) hden2_ne) fun y => by
-      unfold psi_kern
+      unfold psiKern
       dsimp only
       congr 1 <;> ring
   have hj := hex.to_deriv
   exact ⟨hj.deriv1.self_of_nhds, hj.deriv2⟩
 
-private theorem deriv_G_strictAntiOn_Ioo : StrictAntiOn (deriv G_kern) (Set.Ioo 0 1) := by
+private theorem deriv_G_strictAntiOn_Ioo : StrictAntiOn (deriv GKern) (Set.Ioo 0 1) := by
   apply strictAntiOn_of_deriv_neg (convex_Ioo 0 1)
   · intro p hp
     have hj := GTaylor2_sound (pB := ⟨0, 0, false⟩) (fun h => Bool.noConfusion h) hp.1 hp.2
@@ -607,11 +610,11 @@ private theorem deriv_G_strictAntiOn_Ioo : StrictAntiOn (deriv G_kern) (Set.Ioo 
     exact G_kern_d2_neg hp.1 hp.2
 
 private theorem deriv_G_lt_fourL {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
-    deriv G_kern p < 4 * cL_real := by
-  have hsmall : ∀ {q : ℝ}, 0 < q → q ≤ 1 / 16 → deriv G_kern q < 4 * cL_real := by
+    deriv GKern p < 4 * cLReal := by
+  have hsmall : ∀ {q : ℝ}, 0 < q → q ≤ 1 / 16 → deriv GKern q < 4 * cLReal := by
     intro q hq0 hq1
-    set F := fun z : ℝ => (3 * z * psi_kern z + z ^ 2 * deriv psi_kern z) / 2
-    have hF_deriv : ∀ z ∈ Set.Icc (0 : ℝ) (1 / 4), HasDerivAt F (2 * w0_kern z) z := by
+    set F := fun z : ℝ => (3 * z * psiKern z + z ^ 2 * deriv psiKern z) / 2
+    have hF_deriv : ∀ z ∈ Set.Icc (0 : ℝ) (1 / 4), HasDerivAt F (2 * w0Kern z) z := by
       intro z hz
       obtain ⟨hd1, hd2⟩ := psi_kern_derivs hz.1 (by linarith [hz.2])
       have hlin : HasDerivAt (fun u : ℝ => 3 * u) 3 z :=
@@ -619,7 +622,7 @@ private theorem deriv_G_lt_fourL {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       have hp2 : HasDerivAt (fun u : ℝ => u ^ 2) (2 * z) z :=
         (hasDerivAt_pow 2 z).congr_deriv (by ring)
       exact (((hlin.fun_mul hd1).fun_add (hp2.fun_mul hd2)).div_const 2).congr_deriv (by
-        unfold w0_kern; ring)
+        unfold w0Kern; ring)
     have hF_mono : StrictMonoOn F (Set.Icc 0 (1 / 4)) := by
       apply strictMonoOn_of_deriv_pos (convex_Icc 0 (1 / 4))
       · exact fun z hz => (hF_deriv z hz).continuousAt.continuousWithinAt
@@ -638,20 +641,20 @@ private theorem deriv_G_lt_fourL {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       exact hF_mono ⟨le_rfl, by norm_num⟩ ⟨ht0.le, ht1⟩ ht0
     have hd := (G_deriv_corner_zero ht0 (by linarith)).1
     rw [htsq] at hd
-    have hF_eq : t * phi1_kern t = F t := by unfold phi1_kern; dsimp [F]; ring
+    have hF_eq : t * phi1Kern t = F t := by unfold phi1Kern; dsimp [F]; ring
     linarith
   rcases le_or_gt p (1 / 16) with hle | hgt
   · exact hsmall hp0 hle
-  · have h1 : deriv G_kern p < deriv G_kern (1 / 16) :=
+  · have h1 : deriv GKern p < deriv GKern (1 / 16) :=
       deriv_G_strictAntiOn_Ioo ⟨by norm_num, by norm_num⟩ ⟨hp0, hp1⟩ hgt
-    have h2 : deriv G_kern (1 / 16) < 4 * cL_real :=
+    have h2 : deriv GKern (1 / 16) < 4 * cLReal :=
       hsmall (by norm_num) le_rfl
     linarith
 
-theorem G_deriv1_strictAntiOn : StrictAntiOn G_deriv1 (Set.Ico 0 1) := by
+theorem G_deriv1_strictAntiOn : StrictAntiOn GDeriv1 (Set.Ico 0 1) := by
   intro x hx y hy hxy
   have hy_pos : 0 < y := lt_of_le_of_lt hx.1 hxy
-  unfold G_deriv1
+  unfold GDeriv1
   rw [ite_eq_right hy_pos.ne']
   rcases hx.1.eq_or_lt with rfl | hx_pos
   · rw [ite_eq_left rfl]
@@ -659,20 +662,20 @@ theorem G_deriv1_strictAntiOn : StrictAntiOn G_deriv1 (Set.Ico 0 1) := by
   · rw [ite_eq_right hx_pos.ne']
     exact deriv_G_strictAntiOn_Ioo ⟨hx_pos, hx.2⟩ ⟨hy_pos, hy.2⟩ hxy
 
-theorem fSh_real_strictMonoOn : StrictMonoOn fSh_real (Set.Icc 0 1) := by
-  have hcL_pos : (0 : ℝ) < 4 * cL_real := by unfold cL_real; norm_num
-  have hcont : ContinuousOn fSh_real (Set.Icc 0 1) := by
-    unfold fSh_real
-    exact continuousOn_id.sub (G_kern_continuousOn.div_const (4 * cL_real))
+theorem fSh_real_strictMonoOn : StrictMonoOn fShReal (Set.Icc 0 1) := by
+  have hcL_pos : (0 : ℝ) < 4 * cLReal := by unfold cLReal; norm_num
+  have hcont : ContinuousOn fShReal (Set.Icc 0 1) := by
+    unfold fShReal
+    exact continuousOn_id.sub (G_kern_continuousOn.div_const (4 * cLReal))
   apply strictMonoOn_of_deriv_pos (convex_Icc 0 1) hcont
   intro p hp
   rw [interior_Icc] at hp
   have hj := GTaylor2_sound (pB := ⟨0, 0, false⟩) (fun h => Bool.noConfusion h) hp.1 hp.2
-  have hd : HasDerivAt fSh_real (1 - deriv G_kern p / (4 * cL_real)) p :=
-    (hasDerivAt_id p).fun_sub (hj.deriv1.self_of_nhds.div_const (4 * cL_real))
+  have hd : HasDerivAt fShReal (1 - deriv GKern p / (4 * cLReal)) p :=
+    (hasDerivAt_id p).fun_sub (hj.deriv1.self_of_nhds.div_const (4 * cLReal))
   rw [hd.deriv]
-  have hlt : deriv G_kern p < 4 * cL_real := deriv_G_lt_fourL hp.1 hp.2
-  have hdiv : deriv G_kern p / (4 * cL_real) < 1 := (div_lt_one hcL_pos).mpr hlt
+  have hlt : deriv GKern p < 4 * cLReal := deriv_G_lt_fourL hp.1 hp.2
+  have hdiv : deriv GKern p / (4 * cLReal) < 1 := (div_lt_one hcL_pos).mpr hlt
   linarith
 
 /-! ## 0c & 0d. Monotonicity of `gtilde_kern`, `KOde_real`, and `dOverS2_real` -/
@@ -699,9 +702,9 @@ private theorem checkGtildeDerivLoop_step (n : Nat) (h : checkGtildeDerivLoop n 
 
 private theorem gtilde_hasDerivAt {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 8) :
     let sq := Real.sqrt (1 - t ^ 2)
-    HasDerivAt gtilde_kern
-      ((-(4 * cL_real) - 4 / (sq * (1 + sq))) +
-        ((2 * t) * psi_kern t + t ^ 2 * deriv psi_kern t)) t := by
+    HasDerivAt gtildeKern
+      ((-(4 * cLReal) - 4 / (sq * (1 + sq))) +
+        ((2 * t) * psiKern t + t ^ 2 * deriv psiKern t)) t := by
   have h1mt2_pos : 0 < 1 - t ^ 2 := by nlinarith
   set sq := Real.sqrt (1 - t ^ 2)
   have hsq_pos : 0 < sq := Real.sqrt_pos.mpr h1mt2_pos
@@ -725,31 +728,31 @@ private theorem gtilde_hasDerivAt {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 8) 
       field_simp [hsq_ne, hden_ne]
       linear_combination hsq2
     exact hraw.congr_deriv heq
-  have hd_lin : HasDerivAt (fun y : ℝ => 4 - 4 * cL_real * y) (-(4 * cL_real)) t :=
-    (((hasDerivAt_id t).const_mul (4 * cL_real)).const_sub (4 : ℝ)).congr_deriv (by ring)
-  have hd_prod : HasDerivAt (fun y : ℝ => y ^ 2 * psi_kern y)
-      ((2 * t) * psi_kern t + t ^ 2 * deriv psi_kern t) t := by
+  have hd_lin : HasDerivAt (fun y : ℝ => 4 - 4 * cLReal * y) (-(4 * cLReal)) t :=
+    (((hasDerivAt_id t).const_mul (4 * cLReal)).const_sub (4 : ℝ)).congr_deriv (by ring)
+  have hd_prod : HasDerivAt (fun y : ℝ => y ^ 2 * psiKern y)
+      ((2 * t) * psiKern t + t ^ 2 * deriv psiKern t) t := by
     have hp2 : HasDerivAt (fun y : ℝ => y ^ 2) (2 * t) t :=
       (hasDerivAt_pow 2 t).congr_deriv (by ring)
     exact hp2.fun_mul hdPsi
   have hsum := (hd_lin.fun_sub hd_frac).fun_add hd_prod
-  have hfun_eq : (fun y : ℝ => (4 - 4 * cL_real * y - 4 * y / (1 + Real.sqrt (1 - y ^ 2))) +
-      y ^ 2 * psi_kern y) = gtilde_kern := by
-    funext y; unfold gtilde_kern; ring
+  have hfun_eq : (fun y : ℝ => (4 - 4 * cLReal * y - 4 * y / (1 + Real.sqrt (1 - y ^ 2))) +
+      y ^ 2 * psiKern y) = gtildeKern := by
+    funext y; unfold gtildeKern; ring
   dsimp only
   rwa [hfun_eq] at hsum
 
-private theorem gtilde_strictAntiOn_aux : StrictAntiOn gtilde_kern (Set.Icc 0 (1 / 8)) := by
+private theorem gtilde_strictAntiOn_aux : StrictAntiOn gtildeKern (Set.Icc 0 (1 / 8)) := by
   have hloop := checkGtildeDerivLoop_step 8 check0_parts.2.2.2.1
-  have hfourL : Bmem fourL (4 * cL_real) := Bmem_mul Bmem_four Bmem_cL
+  have hfourL : Bmem fourL (4 * cLReal) := Bmem_mul Bmem_four Bmem_cL
   apply strictAntiOn_of_deriv_neg (convex_Icc 0 (1 / 8))
   · exact fun t ht => (gtilde_hasDerivAt ht.1 ht.2).continuousAt.continuousWithinAt
   · intro t ht
     rw [interior_Icc] at ht
     rw [(gtilde_hasDerivAt ht.1.le ht.2.le).deriv]
     refine nat_grid_cover
-      (fun x => (-(4 * cL_real) - 4 / (Real.sqrt (1 - x ^ 2) * (1 + Real.sqrt (1 - x ^ 2)))) +
-        ((2 * x) * psi_kern x + x ^ 2 * deriv psi_kern x) < 0)
+      (fun x => (-(4 * cLReal) - 4 / (Real.sqrt (1 - x ^ 2) * (1 + Real.sqrt (1 - x ^ 2)))) +
+        ((2 * x) * psiKern x + x ^ 2 * deriv psiKern x) < 0)
       (fun k => (k : ℝ) / 64) (n := 8) (by omega) ?_
       (by push_cast; linarith [ht.1]) (by push_cast; linarith [ht.2])
     intro k hk x hx0 hx1
@@ -765,8 +768,8 @@ private theorem gtilde_strictAntiOn_aux : StrictAntiOn gtilde_kern (Set.Icc 0 (1
       (Bmem_add (Bmem_mul (Bmem_mul Bmem_two htk) hpj0) (Bmem_mul (Bmem_sq htk) hpj1))
     exact B.negPred_sound (hloop k hk) hgtp
 
-theorem gtilde_pos_on {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 8) : 0 < gtilde_kern t := by
-  have hpos_end : 0 < gtilde_kern (1 / 8) := by
+theorem gtilde_pos_on {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 8) : 0 < gtildeKern t := by
+  have hpos_end : 0 < gtildeKern (1 / 8) := by
     have hb18 : Bmem (B.ofRat 1 8) ((1 : ℝ) / 8) := by simpa using Bmem_ofRat 1 8
     exact B.pos_sound check0_parts.2.2.2.2.1
       (Bmem_gtildeVal hb18 (by norm_num) (by norm_num))
@@ -774,7 +777,7 @@ theorem gtilde_pos_on {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 8) : 0 < gtilde
   · exact hpos_end
   · exact lt_trans hpos_end (gtilde_strictAntiOn_aux ⟨ht0, ht1⟩ ⟨by norm_num, le_rfl⟩ hlt)
 
-theorem gtilde_strictAntiOn : StrictAntiOn gtilde_kern (Set.Icc 0 (1 / 8)) :=
+theorem gtilde_strictAntiOn : StrictAntiOn gtildeKern (Set.Icc 0 (1 / 8)) :=
   gtilde_strictAntiOn_aux
 
 /-! ### 1-Jet Helpers for `checkKOdeLoop` -/
@@ -916,11 +919,11 @@ private theorem kode_aux_props :
   · apply strictMonoOn_of_deriv_pos (convex_Icc 0 (1 / 4)) hk_cont
     intro t ht; rw [interior_Icc] at ht; exact (hsign t ht.1.le ht.2.le).2
 
-theorem KOde_strictMonoOn : StrictMonoOn KOde_real (Set.Icc 0 (1 / 16)) := by
+theorem KOde_strictMonoOn : StrictMonoOn KOdeReal (Set.Icc 0 (1 / 16)) := by
   intro d1 hd1 d2 hd2 hlt
-  have hk_eq : ∀ {d : ℝ}, 0 ≤ d → KOde_real d = K_kode_t (Real.sqrt d) := by
+  have hk_eq : ∀ {d : ℝ}, 0 ≤ d → KOdeReal d = K_kode_t (Real.sqrt d) := by
     intro d hd0
-    unfold KOde_real K_kode_t f_kode
+    unfold KOdeReal K_kode_t f_kode
     rw [Real.sq_sqrt hd0, sq]
     by_cases h0 : d = 0
     · subst h0; simp
@@ -934,18 +937,18 @@ theorem KOde_strictMonoOn : StrictMonoOn KOde_real (Set.Icc 0 (1 / 16)) := by
     have := Real.sq_sqrt hd2.1; nlinarith [hd2.2]
   exact kode_aux_props.2.2 ⟨ht1_0, ht1_1⟩ ⟨ht2_0, ht2_1⟩ (Real.sqrt_lt_sqrt hd1.1 hlt)
 
-theorem KOde_ge_one {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 16) : 1 ≤ KOde_real d := by
+theorem KOde_ge_one {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 16) : 1 ≤ KOdeReal d := by
   rcases hd0.eq_or_lt with rfl | hpos
-  · simp [KOde_real]
-  · have h0 : KOde_real 0 = 1 := by simp [KOde_real]
+  · simp [KOdeReal]
+  · have h0 : KOdeReal 0 = 1 := by simp [KOdeReal]
     rw [← h0]
     exact (KOde_strictMonoOn ⟨le_rfl, by norm_num⟩ ⟨hd0, hd1⟩ hpos).le
 
-theorem dOverS2_strictMonoOn : StrictMonoOn dOverS2_real (Set.Icc 0 (1 / 16)) := by
+theorem dOverS2_strictMonoOn : StrictMonoOn dOverS2Real (Set.Icc 0 (1 / 16)) := by
   intro d1 hd1 d2 hd2 hlt
-  have hd_eq : ∀ {d : ℝ}, 0 ≤ d → dOverS2_real d = 1 / (4 * (f_kode (Real.sqrt d)) ^ 2) := by
+  have hd_eq : ∀ {d : ℝ}, 0 ≤ d → dOverS2Real d = 1 / (4 * (f_kode (Real.sqrt d)) ^ 2) := by
     intro d hd0
-    unfold dOverS2_real f_kode
+    unfold dOverS2Real f_kode
     rw [Real.sq_sqrt hd0]
   rw [hd_eq hd1.1, hd_eq hd2.1]
   have ht1_0 : 0 ≤ Real.sqrt d1 := Real.sqrt_nonneg d1
@@ -990,14 +993,14 @@ private theorem ok_of_mul_right {a b : B} (h : (B.mul a b).ok = true) : b.ok = t
     · rw [hz, bsel_true] at h; exact (band_eq_true_iff.mp h).2
 
 theorem Bmem_GDerivPt {pB : B} {p : ℝ} (hp : Bmem pB p) (hp0 : 0 ≤ p) (hp1 : p < 1) :
-    Bmem (GDerivPt pB) (G_deriv1 p) := by
+    Bmem (GDerivPt pB) (GDeriv1 p) := by
   unfold GDerivPt
-  have hfourL : Bmem fourL (4 * cL_real) := Bmem_mul Bmem_four Bmem_cL
+  have hfourL : Bmem fourL (4 * cLReal) := Bmem_mul Bmem_four Bmem_cL
   by_cases heq : B.exactEq pB B.zero = true
   · rw [ite_eq_left heq]
     have hp_zero : p = 0 := B.exactEq_sound heq hp Bmem_zero
     subst hp_zero
-    unfold G_deriv1; rw [ite_eq_left rfl]
+    unfold GDeriv1; rw [ite_eq_left rfl]
     exact hfourL
   · rw [ite_eq_right heq]
     by_cases hle : B.le pB (B.ofRat 1 16) = true
@@ -1010,15 +1013,15 @@ theorem Bmem_GDerivPt {pB : B} {p : ℝ} (hp : Bmem pB p) (hp0 : 0 ≤ p) (hp1 :
       have ht1 : t ≤ 1 / 4 := by nlinarith
       have htB : Bmem (B.sqrtNonneg pB) t := Bmem_sqrtNonneg hp
       obtain ⟨hpj0, hpj1, _⟩ := psiJet_sound htB ht0 (by linarith)
-      have hval_eq : G_deriv1 p =
-          4 * cL_real - (t * (3 * psi_kern t + t * deriv psi_kern t)) / 2 := by
-        unfold G_deriv1
+      have hval_eq : GDeriv1 p =
+          4 * cLReal - (t * (3 * psiKern t + t * deriv psiKern t)) / 2 := by
+        unfold GDeriv1
         rcases hp0.eq_or_lt with rfl | hp_pos
         · rw [ite_eq_left rfl]; simp [t]
         · rw [ite_eq_right hp_pos.ne']
           have ht_pos : 0 < t := Real.sqrt_pos.mpr hp_pos
           have hd := (G_deriv_corner_zero ht_pos (by linarith)).1
-          rw [htsq] at hd; rw [hd]; unfold phi1_kern; ring
+          rw [htsq] at hd; rw [hd]; unfold phi1Kern; ring
       rw [hval_eq]
       exact Bmem_sub hfourL
         (Bmem_div
@@ -1035,65 +1038,65 @@ theorem Bmem_GDerivPt {pB : B} {p : ℝ} (hp : Bmem pB p) (hp0 : 0 ≤ p) (hp1 :
         dsimp only at h2
         obtain ⟨hpB_ok, hsqrtV⟩ := band_eq_true_iff.mp h2
         exact absurd (pos_of_sqrtV hsqrtV (hp hpB_ok)) (lt_irrefl 0)
-      · unfold G_deriv1 GJet
+      · unfold GDeriv1 GJet
         rw [ite_eq_right hp_pos.ne']
         exact (GTaylor2_sound hp hp_pos hp1).mem1
 
 theorem Bmem_GDerivSafe {pLoB pHiB : B} {pLo pHi p : ℝ}
     (hlo : Bmem pLoB pLo) (hhi : Bmem pHiB pHi)
     (h0 : 0 ≤ pLo) (h1 : pHi < 1) (hp : pLo ≤ p ∧ p ≤ pHi) :
-    Bmem (GDerivSafe pLoB pHiB) (G_deriv1 p) := by
+    Bmem (GDerivSafe pLoB pHiB) (GDeriv1 p) := by
   unfold GDerivSafe
   have hdHi := Bmem_GDerivPt hhi (by linarith [hp.1, hp.2]) h1
   have hdLo := Bmem_GDerivPt hlo h0 (by linarith [hp.1, hp.2])
   have hanti := G_deriv1_strictAntiOn.antitoneOn
-  have hle1 : G_deriv1 pHi ≤ G_deriv1 p :=
+  have hle1 : GDeriv1 pHi ≤ GDeriv1 p :=
     hanti ⟨by linarith [hp.1], by linarith [hp.2]⟩ ⟨by linarith [hp.1, hp.2], h1⟩ hp.2
-  have hle2 : G_deriv1 p ≤ G_deriv1 pLo :=
+  have hle2 : GDeriv1 p ≤ GDeriv1 pLo :=
     hanti ⟨h0, by linarith [hp.1, hp.2]⟩ ⟨by linarith [hp.1], by linarith [hp.2]⟩ hp.1
   exact Bmem_hull hdHi hdLo
     ⟨le_trans (min_le_left _ _) hle1, le_trans hle2 (le_max_right _ _)⟩
 
 private theorem G_kern_le_tangent {q p : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
-    G_kern p ≤ G_kern q + G_deriv1 q * (p - q) := by
-  have hdiff_Ioo : DifferentiableOn ℝ G_kern (Set.Ioo 0 1) := fun z hz =>
+    GKern p ≤ GKern q + GDeriv1 q * (p - q) := by
+  have hdiff_Ioo : DifferentiableOn ℝ GKern (Set.Ioo 0 1) := fun z hz =>
     (GTaylor2_sound (pB := ⟨0, 0, false⟩) (fun h => Bool.noConfusion h)
       hz.1 hz.2).deriv1.self_of_nhds.differentiableAt.differentiableWithinAt
   rcases lt_trichotomy p q with hlt | rfl | hgt
-  · have hcont : ContinuousOn G_kern (Set.Icc p q) :=
+  · have hcont : ContinuousOn GKern (Set.Icc p q) :=
       G_kern_continuousOn.mono (fun z hz => ⟨le_trans hp0 hz.1, le_trans hz.2 hq1.le⟩)
-    have hdiff : DifferentiableOn ℝ G_kern (Set.Ioo p q) :=
+    have hdiff : DifferentiableOn ℝ GKern (Set.Ioo p q) :=
       hdiff_Ioo.mono (fun z hz => ⟨lt_of_le_of_lt hp0 hz.1, lt_trans hz.2 hq1⟩)
-    obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope G_kern hlt hcont hdiff
+    obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope GKern hlt hcont hdiff
     have hc_pos : 0 < c := lt_of_le_of_lt hp0 hc.1
-    have hd_gt : G_deriv1 q < deriv G_kern c := by
+    have hd_gt : GDeriv1 q < deriv GKern c := by
       have := G_deriv1_strictAntiOn ⟨hc_pos.le, lt_trans hc.2 hq1⟩ ⟨hq0, hq1⟩ hc.2
-      unfold G_deriv1 at this
+      unfold GDeriv1 at this
       rwa [ite_eq_right hc_pos.ne'] at this
     have hqp_pos : 0 < q - p := sub_pos.mpr hlt
-    have hdiff_eq : G_kern q - G_kern p = deriv G_kern c * (q - p) := by
+    have hdiff_eq : GKern q - GKern p = deriv GKern c * (q - p) := by
       rw [hslope, div_mul_cancel₀ _ hqp_pos.ne']
     nlinarith
   · simp
-  · have hcont : ContinuousOn G_kern (Set.Icc q p) :=
+  · have hcont : ContinuousOn GKern (Set.Icc q p) :=
       G_kern_continuousOn.mono (fun z hz => ⟨le_trans hq0 hz.1, le_trans hz.2 hp1⟩)
-    have hdiff : DifferentiableOn ℝ G_kern (Set.Ioo q p) :=
+    have hdiff : DifferentiableOn ℝ GKern (Set.Ioo q p) :=
       hdiff_Ioo.mono (fun z hz => ⟨lt_of_le_of_lt hq0 hz.1, lt_of_lt_of_le hz.2 hp1⟩)
-    obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope G_kern hgt hcont hdiff
+    obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope GKern hgt hcont hdiff
     have hc_pos : 0 < c := lt_of_le_of_lt hq0 hc.1
-    have hd_lt : deriv G_kern c < G_deriv1 q := by
+    have hd_lt : deriv GKern c < GDeriv1 q := by
       have := G_deriv1_strictAntiOn ⟨hq0, hq1⟩ ⟨hc_pos.le, lt_of_lt_of_le hc.2 hp1⟩ hc.1
-      unfold G_deriv1 at this
+      unfold GDeriv1 at this
       rwa [ite_eq_right hc_pos.ne'] at this
     have hpq_pos : 0 < p - q := sub_pos.mpr hgt
-    have hdiff_eq : G_kern p - G_kern q = deriv G_kern c * (p - q) := by
+    have hdiff_eq : GKern p - GKern q = deriv GKern c * (p - q) := by
       rw [hslope, div_mul_cancel₀ _ hpq_pos.ne']
     nlinarith
 
 private theorem G_kern_min_le {pLo pHi p : ℝ} (h0 : 0 ≤ pLo) (h1 : pHi ≤ 1)
     (hp : pLo ≤ p ∧ p ≤ pHi) :
-    min (G_kern pLo) (G_kern pHi) ≤ G_kern p := by
+    min (GKern pLo) (GKern pHi) ≤ GKern p := by
   have hpLo_le_pHi : pLo ≤ pHi := le_trans hp.1 hp.2
   rcases hpLo_le_pHi.eq_or_lt with rfl | hlt
   · have : p = pLo := le_antisymm hp.2 hp.1
@@ -1112,14 +1115,14 @@ private theorem G_kern_min_le {pLo pHi p : ℝ} (h0 : 0 ≤ pLo) (h1 : pHi ≤ 1
       h1mθ0 hθ0 (by ring)
     simp only [smul_eq_mul] at hconc
     rw [hcomb] at hconc
-    have hm1 : min (G_kern pLo) (G_kern pHi) ≤ G_kern pLo := min_le_left _ _
-    have hm2 : min (G_kern pLo) (G_kern pHi) ≤ G_kern pHi := min_le_right _ _
+    have hm1 : min (GKern pLo) (GKern pHi) ≤ GKern pLo := min_le_left _ _
+    have hm2 : min (GKern pLo) (GKern pHi) ≤ GKern pHi := min_le_right _ _
     nlinarith
 
 theorem Bmem_GValEncl {pLoB pHiB : B} {pLo pHi p : ℝ}
     (hlo : Bmem pLoB pLo) (hhi : Bmem pHiB pHi)
     (h0 : 0 ≤ pLo) (h1 : pHi ≤ 1) (hp : pLo ≤ p ∧ p ≤ pHi) :
-    Bmem (GValEncl pLoB pHiB) (G_kern p) := by
+    Bmem (GValEncl pLoB pHiB) (GKern p) := by
   unfold GValEncl
   by_cases hboth1 : band (B.exactEq pLoB B.one) (B.exactEq pHiB B.one) = true
   · rw [ite_eq_left hboth1]
@@ -1136,26 +1139,26 @@ theorem Bmem_GValEncl {pLoB pHiB : B} {pLo pHi p : ℝ}
       have hp0 : 0 ≤ p := le_trans h0 hp.1
       have hp1 : p ≤ 1 := le_trans hp.2 h1
       have hpHi0 : 0 ≤ pHi := le_trans hp0 hp.2
-      have hga : Bmem (GArb pLoB) (G_kern pLo) := Bmem_GArb hlo h0 hpLo_lt1.le
-      have hgb : Bmem (GArb pHiB) (G_kern pHi) := Bmem_GArb hhi hpHi0 h1
-      have hglo : Bmem (B.min (GArb pLoB) (GArb pHiB)) (min (G_kern pLo) (G_kern pHi)) :=
+      have hga : Bmem (GArb pLoB) (GKern pLo) := Bmem_GArb hlo h0 hpLo_lt1.le
+      have hgb : Bmem (GArb pHiB) (GKern pHi) := Bmem_GArb hhi hpHi0 h1
+      have hglo : Bmem (B.min (GArb pLoB) (GArb pHiB)) (min (GKern pLo) (GKern pHi)) :=
         Bmem_min hga hgb
-      have hmin_le : min (G_kern pLo) (G_kern pHi) ≤ G_kern p := G_kern_min_le h0 h1 hp
-      have hgpLo : Bmem (GDerivPt pLoB) (G_deriv1 pLo) := Bmem_GDerivPt hlo h0 hpLo_lt1
-      have htanLo : G_kern p ≤ G_kern pLo + G_deriv1 pLo * (p - pLo) :=
+      have hmin_le : min (GKern pLo) (GKern pHi) ≤ GKern p := G_kern_min_le h0 h1 hp
+      have hgpLo : Bmem (GDerivPt pLoB) (GDeriv1 pLo) := Bmem_GDerivPt hlo h0 hpLo_lt1
+      have htanLo : GKern p ≤ GKern pLo + GDeriv1 pLo * (p - pLo) :=
         G_kern_le_tangent h0 hpLo_lt1 hp0 hp1
-      have hgiv : Bmem (GArb (B.hull pLoB pHiB)) (G_kern p) :=
+      have hgiv : Bmem (GArb (B.hull pLoB pHiB)) (GKern p) :=
         Bmem_GArb
           (Bmem_hull hlo hhi ⟨le_trans (min_le_left _ _) hp.1, le_trans hp.2 (le_max_right _ _)⟩)
           hp0 hp1
       have hfallback :
           ∃ hi_val : ℝ,
             Bmem (B.add (GArb pLoB) (B.mul (B.max B.zero (GDerivPt pLoB)) (B.sub pHiB pLoB)))
-              hi_val ∧ G_kern p ≤ hi_val := by
-        refine ⟨G_kern pLo + max 0 (G_deriv1 pLo) * (pHi - pLo),
+              hi_val ∧ GKern p ≤ hi_val := by
+        refine ⟨GKern pLo + max 0 (GDeriv1 pLo) * (pHi - pLo),
           Bmem_add hga (Bmem_mul (Bmem_max Bmem_zero hgpLo) (Bmem_sub hhi hlo)), ?_⟩
-        have hm0 : 0 ≤ max (0 : ℝ) (G_deriv1 pLo) := le_max_left _ _
-        have hm1 : G_deriv1 pLo ≤ max (0 : ℝ) (G_deriv1 pLo) := le_max_right _ _
+        have hm0 : 0 ≤ max (0 : ℝ) (GDeriv1 pLo) := le_max_left _ _
+        have hm1 : GDeriv1 pLo ≤ max (0 : ℝ) (GDeriv1 pLo) := le_max_right _ _
         nlinarith [hp.1, hp.2]
       suffices hghi : ∃ hi_val : ℝ,
           Bmem (if B.nonpos (GDerivPt pLoB) then GArb pLoB
@@ -1171,47 +1174,47 @@ theorem Bmem_GValEncl {pLoB pHiB : B} {pLo pHi p : ℝ}
                 B.add (GArb pLoB) (B.mul (B.max B.zero (GDerivPt pLoB)) (B.sub pHiB pLoB))
             else
               B.add (GArb pLoB) (B.mul (B.max B.zero (GDerivPt pLoB)) (B.sub pHiB pLoB)))
-            hi_val ∧ G_kern p ≤ hi_val by
+            hi_val ∧ GKern p ≤ hi_val by
         obtain ⟨hi_val, hhi_mem, hle_hi⟩ := hghi
         refine Bmem_interOpt ?_ hgiv
         exact Bmem_hull hglo hhi_mem
           ⟨le_trans (min_le_left _ _) hmin_le, le_trans hle_hi (le_max_right _ _)⟩
       by_cases hnpLo : B.nonpos (GDerivPt pLoB) = true
       · rw [ite_eq_left hnpLo]
-        have hdLo_np : G_deriv1 pLo ≤ 0 := B.nonpos_sound hnpLo hgpLo
-        exact ⟨G_kern pLo, hga, by nlinarith [hp.1]⟩
+        have hdLo_np : GDeriv1 pLo ≤ 0 := B.nonpos_sound hnpLo hgpLo
+        exact ⟨GKern pLo, hga, by nlinarith [hp.1]⟩
       · rw [ite_eq_right hnpLo]
         by_cases hltHi : B.lt pHiB B.one = true
         · rw [ite_eq_left hltHi]
           have hpHi_lt1 : pHi < 1 := B.lt_sound hltHi hhi Bmem_one
-          have hgpHi : Bmem (GDerivPt pHiB) (G_deriv1 pHi) := Bmem_GDerivPt hhi hpHi0 hpHi_lt1
-          have htanHi : G_kern p ≤ G_kern pHi + G_deriv1 pHi * (p - pHi) :=
+          have hgpHi : Bmem (GDerivPt pHiB) (GDeriv1 pHi) := Bmem_GDerivPt hhi hpHi0 hpHi_lt1
+          have htanHi : GKern p ≤ GKern pHi + GDeriv1 pHi * (p - pHi) :=
             G_kern_le_tangent hpHi0 hpHi_lt1 hp0 hp1
           dsimp only
           by_cases hnnHi : B.nonneg (GDerivPt pHiB) = true
           · rw [ite_eq_left hnnHi]
-            have hdHi_nn : 0 ≤ G_deriv1 pHi := B.nonneg_sound hnnHi hgpHi
-            exact ⟨G_kern pHi, hgb, by nlinarith [hp.2]⟩
+            have hdHi_nn : 0 ≤ GDeriv1 pHi := B.nonneg_sound hnnHi hgpHi
+            exact ⟨GKern pHi, hgb, by nlinarith [hp.2]⟩
           · rw [ite_eq_right hnnHi]
             by_cases hsec : band (B.pos (GDerivPt pLoB)) (B.negPred (GDerivPt pHiB)) = true
             · rw [ite_eq_left hsec]
               obtain ⟨hposLo, hnegHi⟩ := band_eq_true_iff.mp hsec
-              have hdLo_pos : 0 < G_deriv1 pLo := B.pos_sound hposLo hgpLo
-              have hdHi_neg : G_deriv1 pHi < 0 := B.negPred_sound hnegHi hgpHi
-              set dLo := G_deriv1 pLo
-              set dHi := G_deriv1 pHi
+              have hdLo_pos : 0 < GDeriv1 pLo := B.pos_sound hposLo hgpLo
+              have hdHi_neg : GDeriv1 pHi < 0 := B.negPred_sound hnegHi hgpHi
+              set dLo := GDeriv1 pLo
+              set dHi := GDeriv1 pHi
               have hnum_mem := Bmem_add
                 (Bmem_sub (Bmem_mul hgpLo hgb) (Bmem_mul hgpHi hga))
                 (Bmem_mul (Bmem_mul hgpLo (Bmem_neg hgpHi)) (Bmem_sub hhi hlo))
               have hdiv_mem := Bmem_div hnum_mem (Bmem_sub hgpLo hgpHi)
-              refine ⟨((dLo * G_kern pHi - dHi * G_kern pLo) +
+              refine ⟨((dLo * GKern pHi - dHi * GKern pLo) +
                   (dLo * (-dHi)) * (pHi - pLo)) / (dLo - dHi), hdiv_mem, ?_⟩
               have hden_pos : 0 < dLo - dHi := by linarith
               rw [le_div_iff₀ hden_pos]
               have hcomb_le :
-                  G_kern p * (dLo - dHi) ≤
-                    (-dHi) * (G_kern pLo + dLo * (p - pLo)) +
-                      dLo * (G_kern pHi + dHi * (p - pHi)) := by
+                  GKern p * (dLo - dHi) ≤
+                    (-dHi) * (GKern pLo + dLo * (p - pLo)) +
+                      dLo * (GKern pHi + dHi * (p - pHi)) := by
                 nlinarith [htanLo, htanHi]
               linarith
             · rw [ite_eq_right hsec]
@@ -1226,10 +1229,10 @@ theorem Bmem_shEnclNonneg {p0LoB p0HiB p1LoB p1HiB : B} {p0Lo p0Hi p1Lo p1Hi p0 
     (hp1l : Bmem p1LoB p1Lo) (hp1h : Bmem p1HiB p1Hi)
     (hdom : 0 ≤ p0Lo ∧ p0Hi ≤ 1 ∧ 0 ≤ p1Lo ∧ p1Hi ≤ 1)
     (hp0 : p0Lo ≤ p0 ∧ p0 ≤ p0Hi) (hp1 : p1Lo ≤ p1 ∧ p1 ≤ p1Hi) :
-    Bmem (shEnclNonneg p0LoB p0HiB p1LoB p1HiB) (sh_twoPt p0 p1) := by
-  unfold shEnclNonneg sh_twoPt
+    Bmem (shEnclNonneg p0LoB p0HiB p1LoB p1HiB) (shTwoPt p0 p1) := by
+  unfold shEnclNonneg shTwoPt
   have hfSh_mem : ∀ {qB : B} {q : ℝ}, Bmem qB q → 0 ≤ q → q ≤ 1 →
-      Bmem (fSh qB) (fSh_real q) := fun hq hq0 hq1 =>
+      Bmem (fSh qB) (fShReal q) := fun hq hq0 hq1 =>
     Bmem_sub hq (Bmem_div (Bmem_GArb hq hq0 hq1) (Bmem_mul Bmem_four Bmem_cL))
   obtain ⟨hd0l, hd0h, hd1l, hd1h⟩ := hdom
   have hm0l := hfSh_mem hp0l hd0l (by linarith [hp0.1, hp0.2])
@@ -1237,25 +1240,25 @@ theorem Bmem_shEnclNonneg {p0LoB p0HiB p1LoB p1HiB : B} {p0Lo p0Hi p1Lo p1Hi p0 
   have hm1l := hfSh_mem hp1l hd1l (by linarith [hp1.1, hp1.2])
   have hm1h := hfSh_mem hp1h (by linarith [hp1.1, hp1.2]) hd1h
   have hmono := fSh_real_strictMonoOn.monotoneOn
-  have hf1_lo : fSh_real p1Lo ≤ fSh_real p1 :=
+  have hf1_lo : fShReal p1Lo ≤ fShReal p1 :=
     hmono ⟨hd1l, by linarith [hp1.1, hp1.2]⟩ ⟨by linarith [hp1.1], by linarith [hp1.2]⟩ hp1.1
-  have hf1_hi : fSh_real p1 ≤ fSh_real p1Hi :=
+  have hf1_hi : fShReal p1 ≤ fShReal p1Hi :=
     hmono ⟨by linarith [hp1.1], by linarith [hp1.2]⟩ ⟨by linarith [hp1.1, hp1.2], hd1h⟩ hp1.2
-  have hf0_lo : fSh_real p0Lo ≤ fSh_real p0 :=
+  have hf0_lo : fShReal p0Lo ≤ fShReal p0 :=
     hmono ⟨hd0l, by linarith [hp0.1, hp0.2]⟩ ⟨by linarith [hp0.1], by linarith [hp0.2]⟩ hp0.1
-  have hf0_hi : fSh_real p0 ≤ fSh_real p0Hi :=
+  have hf0_hi : fShReal p0 ≤ fShReal p0Hi :=
     hmono ⟨by linarith [hp0.1], by linarith [hp0.2]⟩ ⟨by linarith [hp0.1, hp0.2], hd0h⟩ hp0.2
   exact Bmem_hull (Bmem_sub hm1l hm0h) (Bmem_sub hm1h hm0l)
     ⟨le_trans (min_le_left _ _) (by linarith), le_trans (by linarith) (le_max_right _ _)⟩
 
 /-- Certified outer bounds on `[0, tMax]` returned by `precomputeCornerConsts`. -/
 structure CornerConstsSound (cc : CornerConsts) (tMax : ℝ) : Prop where
-  w0Lo_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.w0Lo v ∧ v ≤ w0_kern t
-  w0Hi_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.w0Hi v ∧ w0_kern t ≤ v
-  phi1Hi_bound : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.phi1Hi v ∧ phi1_kern t ≤ v
-  psiHi_bound  : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.psiHi v ∧ psi_kern t ≤ v
-  cgHi_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.cgHi v ∧ cg_kern t ≤ v
-  cqLo_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.cqLo v ∧ v ≤ cq_kern t
+  w0Lo_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.w0Lo v ∧ v ≤ w0Kern t
+  w0Hi_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.w0Hi v ∧ w0Kern t ≤ v
+  phi1Hi_bound : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.phi1Hi v ∧ phi1Kern t ≤ v
+  psiHi_bound  : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.psiHi v ∧ psiKern t ≤ v
+  cgHi_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.cgHi v ∧ cgKern t ≤ v
+  cqLo_bound   : ∀ t ∈ Set.Icc 0 tMax, ∃ v, Bmem cc.cqLo v ∧ v ≤ cqKern t
 
 private structure CornerAccValid (S : Set ℝ) (cc : CornerConsts) : Prop where
   inh_w0Lo : ∃ v, Bmem cc.w0Lo v
@@ -1264,12 +1267,12 @@ private structure CornerAccValid (S : Set ℝ) (cc : CornerConsts) : Prop where
   inh_psi  : ∃ v, Bmem cc.psiHi v
   inh_cg   : ∃ v, Bmem cc.cgHi v
   inh_cq   : ∃ v, Bmem cc.cqLo v
-  w0Lo_b   : ∀ t ∈ S, ∃ v, Bmem cc.w0Lo v ∧ v ≤ w0_kern t
-  w0Hi_b   : ∀ t ∈ S, ∃ v, Bmem cc.w0Hi v ∧ w0_kern t ≤ v
-  phi1Hi_b : ∀ t ∈ S, ∃ v, Bmem cc.phi1Hi v ∧ phi1_kern t ≤ v
-  psiHi_b  : ∀ t ∈ S, ∃ v, Bmem cc.psiHi v ∧ psi_kern t ≤ v
-  cgHi_b   : ∀ t ∈ S, ∃ v, Bmem cc.cgHi v ∧ cg_kern t ≤ v
-  cqLo_b   : ∀ t ∈ S, ∃ v, Bmem cc.cqLo v ∧ v ≤ cq_kern t
+  w0Lo_b   : ∀ t ∈ S, ∃ v, Bmem cc.w0Lo v ∧ v ≤ w0Kern t
+  w0Hi_b   : ∀ t ∈ S, ∃ v, Bmem cc.w0Hi v ∧ w0Kern t ≤ v
+  phi1Hi_b : ∀ t ∈ S, ∃ v, Bmem cc.phi1Hi v ∧ phi1Kern t ≤ v
+  psiHi_b  : ∀ t ∈ S, ∃ v, Bmem cc.psiHi v ∧ psiKern t ≤ v
+  cgHi_b   : ∀ t ∈ S, ∃ v, Bmem cc.cgHi v ∧ cgKern t ≤ v
+  cqLo_b   : ∀ t ∈ S, ∃ v, Bmem cc.cqLo v ∧ v ≤ cqKern t
 
 private theorem brecOn_succ_apply {α : Type} (k : Nat)
     (F : (t : Nat) → Nat.below (motive := fun _ => α → α) t → α → α) (acc : α) :
@@ -1387,8 +1390,8 @@ private theorem precomputeCornerLoop_sound {tMaxB : B} {tMax : ℝ} {nSub : Nat}
     set Ik : Set ℝ :=
       {t | tMax * (k : ℝ) / (nSub : ℝ) ≤ t ∧ t ≤ tMax * ((k + 1 : Nat) : ℝ) / (nSub : ℝ)}
     have hstep_mem : ∀ t ∈ Ik,
-        Bmem w0B (w0_kern t) ∧ Bmem phi1B (phi1_kern t) ∧ Bmem pj0 (psi_kern t) ∧
-        Bmem cgB (cg_kern t) ∧ Bmem cqB (cq_kern t) := by
+        Bmem w0B (w0Kern t) ∧ Bmem phi1B (phi1Kern t) ∧ Bmem pj0 (psiKern t) ∧
+        Bmem cgB (cgKern t) ∧ Bmem cqB (cqKern t) := by
       intro t ⟨ht_lo, ht_hi⟩
       have hloB : Bmem (B.div (B.mul tMaxB (B.ofInt (Int.ofNat k))) bN)
           (tMax * (k : ℝ) / (nSub : ℝ)) :=
@@ -1408,25 +1411,25 @@ private theorem precomputeCornerLoop_sound {tMaxB : B} {tMax : ℝ} {nSub : Nat}
       have hpj_raw := psiJet_sound htk ht_nn (le_trans ht_le_tMax ht1)
       rw [hpj_eq] at hpj_raw
       obtain ⟨hpj0, hpj1, hpj2⟩ := hpj_raw
-      have hw0 : Bmem w0B (w0_kern t) := by
-        unfold w0_kern
+      have hw0 : Bmem w0B (w0Kern t) := by
+        unfold w0Kern
         exact Bmem_div
           (Bmem_add
             (Bmem_add (Bmem_mul Bmem_three hpj0) (Bmem_mul (Bmem_mul Bmem_five htk) hpj1))
             (Bmem_mul (Bmem_sq htk) hpj2))
           Bmem_four
-      have hphi1 : Bmem phi1B (phi1_kern t) := by
-        unfold phi1_kern
+      have hphi1 : Bmem phi1B (phi1Kern t) := by
+        unfold phi1Kern
         exact Bmem_div (Bmem_add (Bmem_mul Bmem_three hpj0) (Bmem_mul htk hpj1)) Bmem_two
       have hsq : Bmem sqB (Real.sqrt (1 - t ^ 2)) :=
         Bmem_sqrt (Bmem_sub Bmem_one (Bmem_sq htk))
-      have hcg : Bmem cgB (cg_kern t) := by
-        unfold cg_kern
+      have hcg : Bmem cgB (cgKern t) := by
+        unfold cgKern
         exact Bmem_sub
           (Bmem_add Bmem_cL (Bmem_div Bmem_one (Bmem_add Bmem_one hsq)))
           (Bmem_div (Bmem_mul htk hpj0) Bmem_four)
-      have hcq : Bmem cqB (cq_kern t) := by
-        unfold cq_kern
+      have hcq : Bmem cqB (cqKern t) := by
+        unfold cqKern
         exact Bmem_sub (Bmem_div Bmem_one hsq) (Bmem_div (Bmem_mul htk hphi1) Bmem_two)
       exact ⟨hw0, hphi1, hpj0, hcg, hcq⟩
     set ts := tMax * (k : ℝ) / (nSub : ℝ)

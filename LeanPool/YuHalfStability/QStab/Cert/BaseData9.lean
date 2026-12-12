@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Cert.BaseIv
@@ -25,47 +28,47 @@ namespace QStab.Sec9.CB3
 def coef9 : List Int := [573657000, 461015649, 394068223, 334003193, -201710554, -47723910, 2418076060, 1842081436, -4184364350, -3417715265, 3319712332, 2897080115]
 
 /-- Cell 9, representative 0, `r ∈ [13610/10⁴, 13635/10⁴]` (2 pieces). -/
-def bp9_0_0 : List Nat :=
+def basisProduct9Mask0Piece0 : List Nat :=
   [25106018684318699749, 25129077114410836689, 25152135544502973629]
 
-theorem chk9_0_0 : chkCell coef9 0 13610 13635 bp9_0_0 = true := by decide +kernel
+theorem chk9_0_0 : chkCell coef9 0 13610 13635 basisProduct9Mask0Piece0 = true := by decide +kernel
 
 /-- Cell 9, representative 1, `r ∈ [13610/10⁴, 13635/10⁴]` (4 pieces). -/
-def bp9_1_0 : List Nat :=
+def basisProduct9Mask1Piece0 : List Nat :=
   [25106018684318699749, 25117547899364768219, 25129077114410836689, 25140606329456905159,
   25152135544502973629]
 
-theorem chk9_1_0 : chkCell coef9 1 13610 13635 bp9_1_0 = true := by decide +kernel
+theorem chk9_1_0 : chkCell coef9 1 13610 13635 basisProduct9Mask1Piece0 = true := by decide +kernel
 
 /-- Cell 9, representative 2, `r ∈ [13610/10⁴, 13635/10⁴]` (4 pieces). -/
-def bp9_2_0 : List Nat :=
+def basisProduct9Mask2Piece0 : List Nat :=
   [25106018684318699749, 25117547899364768219, 25129077114410836689, 25140606329456905159,
   25152135544502973629]
 
-theorem chk9_2_0 : chkCell coef9 2 13610 13635 bp9_2_0 = true := by decide +kernel
+theorem chk9_2_0 : chkCell coef9 2 13610 13635 basisProduct9Mask2Piece0 = true := by decide +kernel
 
 /-- Cell 9, representative 3, `r ∈ [13610/10⁴, 13635/10⁴]` (1 pieces). -/
-def bp9_3_0 : List Nat :=
+def basisProduct9Mask3Piece0 : List Nat :=
   [25106018684318699749, 25152135544502973629]
 
-theorem chk9_3_0 : chkCell coef9 3 13610 13635 bp9_3_0 = true := by decide +kernel
+theorem chk9_3_0 : chkCell coef9 3 13610 13635 basisProduct9Mask3Piece0 = true := by decide +kernel
 
 /-- Cell 9, representative 4, `r ∈ [13610/10⁴, 13635/10⁴]` (2 pieces). -/
-def bp9_4_0 : List Nat :=
+def basisProduct9Mask4Piece0 : List Nat :=
   [25106018684318699749, 25129077114410836689, 25152135544502973629]
 
-theorem chk9_4_0 : chkCell coef9 4 13610 13635 bp9_4_0 = true := by decide +kernel
+theorem chk9_4_0 : chkCell coef9 4 13610 13635 basisProduct9Mask4Piece0 = true := by decide +kernel
 
 /-- Cell 9, representative 5, `r ∈ [13610/10⁴, 13635/10⁴]` (2 pieces). -/
-def bp9_5_0 : List Nat :=
+def basisProduct9Mask5Piece0 : List Nat :=
   [25106018684318699749, 25129077114410836689, 25152135544502973629]
 
-theorem chk9_5_0 : chkCell coef9 5 13610 13635 bp9_5_0 = true := by decide +kernel
+theorem chk9_5_0 : chkCell coef9 5 13610 13635 basisProduct9Mask5Piece0 = true := by decide +kernel
 
 /-- Cell 9, representative 6, `r ∈ [13610/10⁴, 13635/10⁴]` (2 pieces). -/
-def bp9_6_0 : List Nat :=
+def basisProduct9Mask6Piece0 : List Nat :=
   [25106018684318699749, 25129077114410836689, 25152135544502973629]
 
-theorem chk9_6_0 : chkCell coef9 6 13610 13635 bp9_6_0 = true := by decide +kernel
+theorem chk9_6_0 : chkCell coef9 6 13610 13635 basisProduct9Mask6Piece0 = true := by decide +kernel
 
 end QStab.Sec9.CB3

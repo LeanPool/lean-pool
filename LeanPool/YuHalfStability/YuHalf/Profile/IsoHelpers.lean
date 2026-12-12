@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.ProfileEval
@@ -240,6 +243,7 @@ theorem monotoneOn_Icc_of_hasDerivAt_nonneg_off_finset (K : Finset ℝ) {f : ℝ
 
 /-! ## 3. Alternating Taylor Series & Soundness of `expNeg32` and `erfInt32` -/
 
+/-- Partial sum of the alternating series for the exponential of a negative argument. -/
 noncomputable def expPartSum (n : ℕ) (u : ℝ) : ℝ :=
   ∑ j ∈ Finset.range n, (-u) ^ j / (j.factorial : ℝ)
 
@@ -319,6 +323,7 @@ theorem abs_exp_neg_sub_expPartSum_le (n : ℕ) {u : ℝ} (hu : 0 ≤ u) :
       linarith
     exact abs_le.mpr ⟨by linarith, by linarith⟩
 
+/-- Tail majorant for the truncated exponential expansion. -/
 noncomputable def expTail (u : ℝ) (k m : ℕ) : ℝ :=
   ∑ j ∈ Finset.range (m + 1), (-u) ^ j * (k.factorial : ℝ) / ((k + j).factorial : ℝ)
 
@@ -353,6 +358,7 @@ theorem expTail_step (u : ℝ) (k m : ℕ) :
   rw [hsum]
   ring
 
+/-- Iterate the recurrence over a natural number of approximation terms. -/
 def brecLoop {α : Type} (step : Nat → α → α) : Nat → α → α
   | 0, acc => acc
   | k + 1, acc => brecLoop step k (step k acc)
@@ -426,34 +432,35 @@ theorem Bmem_expNeg32_aux {uB : B} {u : ℝ} (hu : Bmem uB u) :
 
 /-! ### Error-Integral `erfInt_real_aux` & `erfInt32` -/
 
-noncomputable def erfInt_real_aux (e : ℝ) : ℝ :=
+/-- Integrate the Gaussian kernel from zero to the given real coordinate. -/
+noncomputable def erfIntRealAux (e : ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..e, Real.exp (-(t ^ 2))
 
-theorem erfInt_zero : erfInt_real_aux 0 = 0 := by
-  simp [erfInt_real_aux]
+theorem erfInt_zero : erfIntRealAux 0 = 0 := by
+  simp [erfIntRealAux]
 
 theorem erfInt_hasDerivAt (e : ℝ) :
-    HasDerivAt erfInt_real_aux (Real.exp (-(e ^ 2))) e := by
+    HasDerivAt erfIntRealAux (Real.exp (-(e ^ 2))) e := by
   have hcont : Continuous (fun t : ℝ => Real.exp (-(t ^ 2))) := by fun_prop
   exact intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable _ _)
     hcont.aestronglyMeasurable.stronglyMeasurableAtFilter hcont.continuousAt
 
-theorem erfInt_differentiable : Differentiable ℝ erfInt_real_aux :=
+theorem erfInt_differentiable : Differentiable ℝ erfIntRealAux :=
   fun e => (erfInt_hasDerivAt e).differentiableAt
 
-theorem erfInt_continuous : Continuous erfInt_real_aux :=
+theorem erfInt_continuous : Continuous erfIntRealAux :=
   erfInt_differentiable.continuous
 
-theorem erfInt_strictMono : StrictMono erfInt_real_aux :=
+theorem erfInt_strictMono : StrictMono erfIntRealAux :=
   strictMono_of_hasDerivAt_pos erfInt_hasDerivAt (fun _ => Real.exp_pos _)
 
-theorem erfInt_neg (e : ℝ) : erfInt_real_aux (-e) = -erfInt_real_aux e := by
-  let g : ℝ → ℝ := fun x => erfInt_real_aux (-x) + erfInt_real_aux x
+theorem erfInt_neg (e : ℝ) : erfIntRealAux (-e) = -erfIntRealAux e := by
+  let g : ℝ → ℝ := fun x => erfIntRealAux (-x) + erfIntRealAux x
   let ng : ℝ → ℝ := fun x => -g x
   have hg0 : g 0 = 0 := by simp [g, erfInt_zero]
   have hg' : ∀ x : ℝ, HasDerivAt g 0 x := by
     intro x
-    have h1 : HasDerivAt (fun z => erfInt_real_aux (-z)) (Real.exp (-((-x) ^ 2)) * (-1)) x :=
+    have h1 : HasDerivAt (fun z => erfIntRealAux (-z)) (Real.exp (-((-x) ^ 2)) * (-1)) x :=
       (erfInt_hasDerivAt (-x)).comp x (hasDerivAt_id x).neg
     exact (h1.add (erfInt_hasDerivAt x)).congr_deriv (by rw [neg_sq]; ring)
   have hng' : ∀ x : ℝ, HasDerivAt ng 0 x :=
@@ -476,9 +483,10 @@ theorem erfInt_neg (e : ℝ) : erfInt_real_aux (-e) = -erfInt_real_aux e := by
         (fun x _ _ => ⟨0, hng' x, le_rfl⟩)
       dsimp only [ng] at h2
       linarith
-  have : erfInt_real_aux (-e) + erfInt_real_aux e = 0 := hconst.trans hg0
+  have : erfIntRealAux (-e) + erfIntRealAux e = 0 := hconst.trans hg0
   linarith
 
+/-- Partial sum of the alternating expansion of the Gaussian integral. -/
 noncomputable def erfPartSum (n : ℕ) (e : ℝ) : ℝ :=
   e * ∑ j ∈ Finset.range n, (-(e ^ 2)) ^ j / ((2 * j + 1 : ℝ) * (j.factorial : ℝ))
 
@@ -511,8 +519,8 @@ theorem hasDerivAt_erfPartSum (n : ℕ) (e : ℝ) :
   field_simp [h2j1]
 
 theorem abs_erfInt_sub_erfPartSum_le (n : ℕ) {e : ℝ} (he0 : 0 ≤ e) (he2 : e ≤ 2) :
-    |erfInt_real_aux e - erfPartSum n e| ≤ e * (4 : ℝ) ^ n / (n.factorial : ℝ) := by
-  let E : ℝ → ℝ := fun t => erfInt_real_aux t - erfPartSum n t
+    |erfIntRealAux e - erfPartSum n e| ≤ e * (4 : ℝ) ^ n / (n.factorial : ℝ) := by
+  let E : ℝ → ℝ := fun t => erfIntRealAux t - erfPartSum n t
   have hE0 : E 0 = 0 := by simp [E, erfInt_zero, erfPartSum]
   have hE_deriv : ∀ t : ℝ, HasDerivAt E (Real.exp (-(t ^ 2)) - expPartSum n (t ^ 2)) t :=
     fun t => (erfInt_hasDerivAt t).sub (hasDerivAt_erfPartSum n t)
@@ -549,6 +557,7 @@ theorem abs_erfInt_sub_erfPartSum_le (n : ℕ) {e : ℝ} (he0 : 0 ≤ e) (he2 : 
   rw [← hCe]
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
+/-- Tail majorant for the truncated Gaussian integral expansion. -/
 noncomputable def erfTail (w : ℝ) (k m : ℕ) : ℝ :=
   ∑ j ∈ Finset.range (m + 1),
     (-w) ^ j * ((2 * k + 1 : ℝ) * (k.factorial : ℝ)) /
@@ -654,7 +663,7 @@ theorem Bmem_erfIntHorner {wB : B} {w : ℝ} (hw : Bmem wB w) (k : ℕ) :
     rwa [show k + (m + 1) = k + 1 + m by omega] at hres
 
 theorem Bmem_erfInt32_aux {eB : B} {e : ℝ} (he : Bmem eB e) :
-    Bmem (erfInt32 eB) (erfInt_real_aux e) := by
+    Bmem (erfInt32 eB) (erfIntRealAux e) := by
   unfold erfInt32
   cases heq : B.exactEq eB B.zero
   · simp only [bsel_false]
@@ -686,7 +695,7 @@ theorem Bmem_erfInt32_aux {eB : B} {e : ℝ} (he : Bmem eB e) :
 /-! ## 4. Extended Inverse Error Function `e_ext` on `[3/1024, 1021/1024]` -/
 
 theorem target_at_3_1024_lt_erfInt_two :
-    (Real.sqrt Real.pi / 2) * (1 - 2 * (3 / 1024 : ℝ)) < erfInt_real_aux 2 := by
+    (Real.sqrt Real.pi / 2) * (1 - 2 * (3 / 1024 : ℝ)) < erfIntRealAux 2 := by
   have hlt : B.lt
       (B.mul (B.div B.fastSqrtPi B.two) (B.sub B.one (B.mul B.two (B.ofRat 3 1024))))
       (erfInt32 B.two) = true := by decide +kernel
@@ -698,39 +707,40 @@ theorem target_at_3_1024_lt_erfInt_two :
     simpa using Bmem_ofRat 3 1024
   exact B.lt_sound hlt h1 (Bmem_erfInt32_aux Bmem_two)
 
-noncomputable def e_ext (c : ℝ) : ℝ := by
+/-- Extended inverse Gaussian coordinate used in the profile formulas. -/
+noncomputable def eExt (c : ℝ) : ℝ := by
   classical
   exact if h : ∃ e ∈ Set.Icc (-2 : ℝ) 2,
-        erfInt_real_aux e = (Real.sqrt Real.pi / 2) * (1 - 2 * c)
+        erfIntRealAux e = (Real.sqrt Real.pi / 2) * (1 - 2 * c)
     then Classical.choose h
     else 0
 
 theorem e_ext_spec {c : ℝ} (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1021 / 1024) :
-    e_ext c ∈ Set.Icc (-2 : ℝ) 2 ∧
-    erfInt_real_aux (e_ext c) = (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
+    eExt c ∈ Set.Icc (-2 : ℝ) 2 ∧
+    erfIntRealAux (eExt c) = (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
   have hsp : 0 < Real.sqrt Real.pi / 2 := by positivity
   have hhi := target_at_3_1024_lt_erfInt_two
-  have hlo : erfInt_real_aux (-2) < -(Real.sqrt Real.pi / 2) * (1 - 2 * (3 / 1024 : ℝ)) := by
+  have hlo : erfIntRealAux (-2) < -(Real.sqrt Real.pi / 2) * (1 - 2 * (3 / 1024 : ℝ)) := by
     rw [erfInt_neg]
     linarith
-  have ht_hi : (Real.sqrt Real.pi / 2) * (1 - 2 * c) ≤ erfInt_real_aux 2 := by
+  have ht_hi : (Real.sqrt Real.pi / 2) * (1 - 2 * c) ≤ erfIntRealAux 2 := by
     have : 1 - 2 * c ≤ 1 - 2 * (3 / 1024 : ℝ) := by linarith
     nlinarith
-  have ht_lo : erfInt_real_aux (-2) ≤ (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
+  have ht_lo : erfIntRealAux (-2) ≤ (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
     have : -(1 - 2 * (3 / 1024 : ℝ)) ≤ 1 - 2 * c := by linarith
     nlinarith
   have hex : ∃ e ∈ Set.Icc (-2 : ℝ) 2,
-      erfInt_real_aux e = (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
+      erfIntRealAux e = (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
     have hmem := intermediate_value_Icc (by norm_num : (-2 : ℝ) ≤ 2)
       erfInt_continuous.continuousOn ⟨ht_lo, ht_hi⟩
     rcases hmem with ⟨e, heIcc, heEq⟩
     exact ⟨e, heIcc, heEq⟩
-  unfold e_ext
+  unfold eExt
   rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 theorem e_ext_nonneg {c : ℝ} (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
-    0 ≤ e_ext c := by
+    0 ≤ eExt c := by
   have hspec := (e_ext_spec hc0 (by linarith)).2
   have hsp : 0 ≤ Real.sqrt Real.pi / 2 := by positivity
   have hrhs : 0 ≤ (Real.sqrt Real.pi / 2) * (1 - 2 * c) := mul_nonneg hsp (by linarith)
@@ -738,20 +748,20 @@ theorem e_ext_nonneg {c : ℝ} (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
   exact erfInt_strictMono.le_iff_le.mp hrhs
 
 theorem e_ext_symm {c : ℝ} (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1021 / 1024) :
-    e_ext (1 - c) = -e_ext c := by
+    eExt (1 - c) = -eExt c := by
   have hs1 := (e_ext_spec hc0 hc1).2
   have hs2 := (e_ext_spec (by linarith : 3 / 1024 ≤ 1 - c) (by linarith : 1 - c ≤ 1021 / 1024)).2
   apply erfInt_strictMono.injective
   rw [hs2, erfInt_neg, hs1]
   ring
 
-theorem e_ext_half : e_ext (1 / 2) = 0 := by
+theorem e_ext_half : eExt (1 / 2) = 0 := by
   have hs := (e_ext_spec (c := 1 / 2) (by norm_num) (by norm_num)).2
   apply erfInt_strictMono.injective
   rw [hs, erfInt_zero]
   ring
 
-theorem e_ext_strictAntiOn : StrictAntiOn e_ext (Set.Icc (3 / 1024) (1021 / 1024)) := by
+theorem e_ext_strictAntiOn : StrictAntiOn eExt (Set.Icc (3 / 1024) (1021 / 1024)) := by
   intro c1 hc1 c2 hc2 hlt
   have hs1 := (e_ext_spec hc1.1 hc1.2).2
   have hs2 := (e_ext_spec hc2.1 hc2.2).2
@@ -761,11 +771,11 @@ theorem e_ext_strictAntiOn : StrictAntiOn e_ext (Set.Icc (3 / 1024) (1021 / 1024
 
 theorem erfInt_lipschitz_inv {e1 e2 : ℝ}
     (he1 : e1 ∈ Set.Icc (-2 : ℝ) 2) (he2 : e2 ∈ Set.Icc (-2 : ℝ) 2) :
-    |e2 - e1| ≤ Real.exp 4 * |erfInt_real_aux e2 - erfInt_real_aux e1| := by
+    |e2 - e1| ≤ Real.exp 4 * |erfIntRealAux e2 - erfIntRealAux e1| := by
   have hstep : ∀ a b : ℝ, a ∈ Set.Icc (-2 : ℝ) 2 → b ∈ Set.Icc (-2 : ℝ) 2 → a ≤ b →
-      Real.exp (-4) * (b - a) ≤ erfInt_real_aux b - erfInt_real_aux a := by
+      Real.exp (-4) * (b - a) ≤ erfIntRealAux b - erfIntRealAux a := by
     intro a b ha hb hab
-    let g : ℝ → ℝ := fun x => erfInt_real_aux x - Real.exp (-4) * x
+    let g : ℝ → ℝ := fun x => erfIntRealAux x - Real.exp (-4) * x
     have hg_deriv : ∀ x : ℝ, HasDerivAt g (Real.exp (-(x ^ 2)) - Real.exp (-4)) x :=
       fun x => ((erfInt_hasDerivAt x).sub ((hasDerivAt_id x).const_mul (Real.exp
         (-4)))).congr_deriv (by ring)
@@ -779,25 +789,25 @@ theorem erfInt_lipschitz_inv {e1 e2 : ℝ}
     linarith
   rcases le_total e1 e2 with hle | hle
   · have h := hstep e1 e2 he1 he2 hle
-    have hdiff : 0 ≤ erfInt_real_aux e2 - erfInt_real_aux e1 :=
+    have hdiff : 0 ≤ erfIntRealAux e2 - erfIntRealAux e1 :=
       sub_nonneg.mpr (erfInt_strictMono.monotone hle)
     rw [abs_of_nonneg (sub_nonneg.mpr hle), abs_of_nonneg hdiff]
     calc e2 - e1 = Real.exp 4 * (Real.exp (-4) * (e2 - e1)) := by
           rw [← mul_assoc, ← Real.exp_add]; norm_num
-      _ ≤ Real.exp 4 * (erfInt_real_aux e2 - erfInt_real_aux e1) :=
+      _ ≤ Real.exp 4 * (erfIntRealAux e2 - erfIntRealAux e1) :=
           mul_le_mul_of_nonneg_left h (Real.exp_pos 4).le
   · have h := hstep e2 e1 he2 he1 hle
-    have hdiff : 0 ≤ erfInt_real_aux e1 - erfInt_real_aux e2 :=
+    have hdiff : 0 ≤ erfIntRealAux e1 - erfIntRealAux e2 :=
       sub_nonneg.mpr (erfInt_strictMono.monotone hle)
     rw [abs_sub_comm e2 e1, abs_of_nonneg (sub_nonneg.mpr hle),
-      abs_sub_comm (erfInt_real_aux e2), abs_of_nonneg hdiff]
+      abs_sub_comm (erfIntRealAux e2), abs_of_nonneg hdiff]
     calc e1 - e2 = Real.exp 4 * (Real.exp (-4) * (e1 - e2)) := by
           rw [← mul_assoc, ← Real.exp_add]; norm_num
-      _ ≤ Real.exp 4 * (erfInt_real_aux e1 - erfInt_real_aux e2) :=
+      _ ≤ Real.exp 4 * (erfIntRealAux e1 - erfIntRealAux e2) :=
           mul_le_mul_of_nonneg_left h (Real.exp_pos 4).le
 
 theorem e_ext_continuousAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) :
-    ContinuousAt e_ext c := by
+    ContinuousAt eExt c := by
   rw [Metric.continuousAt_iff]
   intro ε hε
   let L := Real.exp 4 * Real.sqrt Real.pi + 1
@@ -820,21 +830,21 @@ theorem e_ext_continuousAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024
     have heq : (Real.sqrt Real.pi / 2) * (1 - 2 * x) - (Real.sqrt Real.pi / 2) * (1 - 2 * c) =
         -(Real.sqrt Real.pi * (x - c)) := by ring
     rw [heq, abs_neg, abs_mul, abs_of_pos (Real.sqrt_pos.mpr Real.pi_pos)] at hlip
-    calc |e_ext x - e_ext c|
+    calc |eExt x - eExt c|
         ≤ Real.exp 4 * (Real.sqrt Real.pi * |x - c|) := hlip
       _ ≤ L * |x - c| := by unfold L; nlinarith [abs_nonneg (x - c)]
       _ < L * (ε / L) := mul_lt_mul_of_pos_left hx3 hL
       _ = ε := mul_div_cancel₀ ε hL.ne'
 
 theorem e_ext_hasDerivAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) :
-    HasDerivAt e_ext (-Real.sqrt Real.pi / Real.exp (-(e_ext c) ^ 2)) c := by
-  let f : ℝ → ℝ := fun e => 1 / 2 - erfInt_real_aux e / Real.sqrt Real.pi
-  have hf_deriv : HasDerivAt f (-Real.exp (-(e_ext c) ^ 2) / Real.sqrt Real.pi) (e_ext c) := by
-    have h1 := (erfInt_hasDerivAt (e_ext c)).div_const (Real.sqrt Real.pi)
-    exact ((hasDerivAt_const (e_ext c) (1 / 2 : ℝ)).sub h1).congr_deriv (by ring)
-  have hf_ne : -Real.exp (-(e_ext c) ^ 2) / Real.sqrt Real.pi ≠ 0 :=
+    HasDerivAt eExt (-Real.sqrt Real.pi / Real.exp (-(eExt c) ^ 2)) c := by
+  let f : ℝ → ℝ := fun e => 1 / 2 - erfIntRealAux e / Real.sqrt Real.pi
+  have hf_deriv : HasDerivAt f (-Real.exp (-(eExt c) ^ 2) / Real.sqrt Real.pi) (eExt c) := by
+    have h1 := (erfInt_hasDerivAt (eExt c)).div_const (Real.sqrt Real.pi)
+    exact ((hasDerivAt_const (eExt c) (1 / 2 : ℝ)).sub h1).congr_deriv (by ring)
+  have hf_ne : -Real.exp (-(eExt c) ^ 2) / Real.sqrt Real.pi ≠ 0 :=
     div_ne_zero (neg_ne_zero.mpr (Real.exp_pos _).ne') (Real.sqrt_pos.mpr Real.pi_pos).ne'
-  have hfg : ∀ᶠ y in nhds c, f (e_ext y) = y := by
+  have hfg : ∀ᶠ y in nhds c, f (eExt y) = y := by
     filter_upwards [Ioo_mem_nhds hc0 hc1] with y hy
     have hsy := (e_ext_spec hy.1.le hy.2.le).2
     unfold f
@@ -845,54 +855,58 @@ theorem e_ext_hasDerivAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) 
   have hinv := HasDerivAt.of_local_left_inverse (e_ext_continuousAt hc0 hc1) hf_deriv hf_ne hfg
   refine hinv.congr_deriv ?_
   have hsp : Real.sqrt Real.pi ≠ 0 := (Real.sqrt_pos.mpr Real.pi_pos).ne'
-  have hexp : Real.exp (-(e_ext c) ^ 2) ≠ 0 := (Real.exp_pos _).ne'
+  have hexp : Real.exp (-(eExt c) ^ 2) ≠ 0 := (Real.exp_pos _).ne'
   field_simp [hsp, hexp]
 
-noncomputable def Y_ext (c : ℝ) : ℝ :=
-  Real.exp (-(e_ext c) ^ 2)
+/-- Extended Gaussian isoperimetric profile in real coordinates. -/
+noncomputable def YExt (c : ℝ) : ℝ :=
+  Real.exp (-(eExt c) ^ 2)
 
-noncomputable def Y_ext_deriv (c : ℝ) : ℝ :=
-  2 * Real.sqrt Real.pi * e_ext c
+/-- Derivative expression for the extended Gaussian isoperimetric profile. -/
+noncomputable def YExtDeriv (c : ℝ) : ℝ :=
+  2 * Real.sqrt Real.pi * eExt c
 
 theorem Y_ext_hasDerivAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) :
-    HasDerivAt Y_ext (Y_ext_deriv c) c := by
-  unfold Y_ext Y_ext_deriv
+    HasDerivAt YExt (YExtDeriv c) c := by
+  unfold YExt YExtDeriv
   have he := e_ext_hasDerivAt hc0 hc1
-  have hp : HasDerivAt (fun x => (e_ext x) ^ 2)
-      (2 * e_ext c * (-Real.sqrt Real.pi / Real.exp (-(e_ext c) ^ 2))) c := by
+  have hp : HasDerivAt (fun x => (eExt x) ^ 2)
+      (2 * eExt c * (-Real.sqrt Real.pi / Real.exp (-(eExt c) ^ 2))) c := by
     exact (he.pow 2).congr_deriv (by ring)
-  have hsq : HasDerivAt (fun x => -((e_ext x) ^ 2))
-      (-(2 * e_ext c * (-Real.sqrt Real.pi / Real.exp (-(e_ext c) ^ 2)))) c := hp.neg
-  have hexp := (Real.hasDerivAt_exp (-(e_ext c) ^ 2)).comp c hsq
+  have hsq : HasDerivAt (fun x => -((eExt x) ^ 2))
+      (-(2 * eExt c * (-Real.sqrt Real.pi / Real.exp (-(eExt c) ^ 2)))) c := hp.neg
+  have hexp := (Real.hasDerivAt_exp (-(eExt c) ^ 2)).comp c hsq
   refine hexp.congr_deriv ?_
-  have hne : Real.exp (-(e_ext c) ^ 2) ≠ 0 := (Real.exp_pos _).ne'
+  have hne : Real.exp (-(eExt c) ^ 2) ≠ 0 := (Real.exp_pos _).ne'
   field_simp [hne]
 
 theorem Y_ext_deriv_hasDerivAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) :
-    HasDerivAt Y_ext_deriv (-(2 * Real.pi) / Y_ext c) c := by
-  unfold Y_ext_deriv Y_ext
+    HasDerivAt YExtDeriv (-(2 * Real.pi) / YExt c) c := by
+  unfold YExtDeriv YExt
   have he := (e_ext_hasDerivAt hc0 hc1).const_mul (2 * Real.sqrt Real.pi)
   refine he.congr_deriv ?_
-  have hne : Real.exp (-(e_ext c) ^ 2) ≠ 0 := (Real.exp_pos _).ne'
+  have hne : Real.exp (-(eExt c) ^ 2) ≠ 0 := (Real.exp_pos _).ne'
   have hsq : Real.sqrt Real.pi * Real.sqrt Real.pi = Real.pi :=
     Real.mul_self_sqrt Real.pi_pos.le
   field_simp [hne]
   nlinarith [hsq]
 
-theorem Y_ext_strictMonoOn_left : StrictMonoOn Y_ext (Set.Icc (3 / 1024) (1 / 2)) := by
+theorem Y_ext_strictMonoOn_left : StrictMonoOn YExt (Set.Icc (3 / 1024) (1 / 2)) := by
   intro c1 hc1 c2 hc2 hlt
-  unfold Y_ext
+  unfold YExt
   refine Real.exp_lt_exp.mpr (neg_lt_neg ?_)
-  have he2_nn : 0 ≤ e_ext c2 := e_ext_nonneg (hc1.1.trans hlt.le) hc2.2
-  have hanti : e_ext c2 < e_ext c1 :=
+  have he2_nn : 0 ≤ eExt c2 := e_ext_nonneg (hc1.1.trans hlt.le) hc2.2
+  have hanti : eExt c2 < eExt c1 :=
     e_ext_strictAntiOn ⟨hc1.1, by linarith [hc1.2]⟩ ⟨hc2.1, by linarith [hc2.2]⟩ hlt
   exact sq_lt_sq.mpr (by rwa [abs_of_nonneg he2_nn, abs_of_nonneg (he2_nn.trans hanti.le)])
 
+/-- Verify a proposed bracket for the inverse complementary Gaussian integral. -/
 def erfcinv2cOk (T eLo eHi : B) : Bool :=
   band (band (B.nonneg eLo) (B.le eLo eHi))
     (band (B.le eHi B.two)
       (band (B.le (erfInt32 eLo) T.lowerBall) (B.le T.upperBall (erfInt32 eHi))))
 
+/-- Refine the tested inverse complementary Gaussian bracket. -/
 def erfcinv2cStep (T : B) (g1 g2 : Nat) : B :=
   let pad : Nat := Nat.shiftLeft 1 54
   let narrow := bsel (Nat.blt (Nat.shiftLeft 1 50) T.R) false true
@@ -918,7 +932,7 @@ theorem Bmem_erfcinv2cBracket {T eLo eHi : B} {c : ℝ}
     (heLoOk : eLo.ok = T.ok) (heLoR : eLo.R = 0) (heHiR : eHi.R = 0)
     (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
     Bmem (B.hull ⟨eLo.M, 0, erfcinv2cOk T eLo eHi⟩ ⟨eHi.M, 0, erfcinv2cOk T eLo eHi⟩)
-      (e_ext c) := by
+      (eExt c) := by
   intro hok
   rw [hull_ok] at hok
   have hokB : erfcinv2cOk T eLo eHi = true := (band_eq_true_iff.mp hok).1
@@ -930,14 +944,14 @@ theorem Bmem_erfcinv2cBracket {T eLo eHi : B} {c : ℝ}
   have hTok : T.ok = true := heLoOk ▸ nonneg_ok hnonneg
   have hT_in := (Bin_iff_Icc T ((Real.sqrt Real.pi / 2) * (1 - 2 * c))).mp (hT hTok)
   have hespec := (e_ext_spec hc0 (by linarith)).2
-  have h_erf_lo : erfInt_real_aux eLo.mid ≤ erfInt_real_aux (e_ext c) := by
+  have h_erf_lo : erfIntRealAux eLo.mid ≤ erfIntRealAux (eExt c) := by
     have h1 := B.le_sound hleLo (Bmem_erfInt32_aux Bmem_mid_of_rad_zero) (Bmem_lowerBall_lbOf T)
     linarith [hT_in.1, hespec]
-  have h_erf_hi : erfInt_real_aux (e_ext c) ≤ erfInt_real_aux eHi.mid := by
+  have h_erf_hi : erfIntRealAux (eExt c) ≤ erfIntRealAux eHi.mid := by
     have h1 := B.le_sound hleHi (Bmem_upperBall_ubOf T) (Bmem_erfInt32_aux Bmem_mid_of_rad_zero)
     linarith [hT_in.2, hespec]
-  have hlo_le : eLo.mid ≤ e_ext c := erfInt_strictMono.le_iff_le.mp h_erf_lo
-  have hhi_le : e_ext c ≤ eHi.mid := erfInt_strictMono.le_iff_le.mp h_erf_hi
+  have hlo_le : eLo.mid ≤ eExt c := erfInt_strictMono.le_iff_le.mp h_erf_lo
+  have hhi_le : eExt c ≤ eHi.mid := erfInt_strictMono.le_iff_le.mp h_erf_hi
   have haLo := lbOf_mk_zero_of_R_zero eLo heLoR (erfcinv2cOk T eLo eHi)
   have haHi := ubOf_mk_zero_of_R_zero eHi heHiR (erfcinv2cOk T eLo eHi)
   exact Bmem_hull_Icc (haLo.trans_le hlo_le) (hhi_le.trans haHi.symm.le)
@@ -946,12 +960,12 @@ theorem Bmem_erfcinv2cBracket {T eLo eHi : B} {c : ℝ}
 theorem Bmem_erfcinv2cStep {T : B} {c : ℝ} (g1 g2 : Nat)
     (hT : Bmem T ((Real.sqrt Real.pi / 2) * (1 - 2 * c)))
     (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
-    Bmem (erfcinv2cStep T g1 g2) (e_ext c) :=
+    Bmem (erfcinv2cStep T g1 g2) (eExt c) :=
   Bmem_erfcinv2cBracket hT rfl rfl rfl hc0 hc1
 
 theorem Bmem_erfcinv2c_ext {cB : B} {c : ℝ}
     (hc : Bmem cB c) (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
-    Bmem (erfcinv2c cB) (e_ext c) := by
+    Bmem (erfcinv2c cB) (eExt c) := by
   rw [erfcinv2c_eq_step]
   cases heq : B.exactEq cB B.half
   · rw [bsel_false]
@@ -968,8 +982,8 @@ theorem Bmem_erfcinv2c_ext {cB : B} {c : ℝ}
 
 theorem YValLeft_ext_sound {cB : B} {c : ℝ}
     (hc : Bmem cB c) (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1 / 2) :
-    Bmem (YValLeft cB) (Y_ext c) := by
-  unfold YValLeft Y_ext
+    Bmem (YValLeft cB) (YExt c) := by
+  unfold YValLeft YExt
   cases heq : B.exactEq cB B.half
   · simp only [bsel_false]
     exact Bmem_expNeg32_aux (Bmem_sq (Bmem_erfcinv2c_ext hc hc0 hc1))

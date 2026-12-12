@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Fourier.Basic
@@ -121,7 +124,7 @@ def radSum (b : ι → ℝ) (x : ι → Bool) : ℝ :=
   ∑ i, b i * sgn (x i)
 
 /-- Power sums `σ_p = Σ_i b_i^p`. -/
-def pow_sum (b : ι → ℝ) (p : ℕ) : ℝ :=
+def powSum (b : ι → ℝ) (p : ℕ) : ℝ :=
   ∑ i, b i ^ p
 
 namespace HC
@@ -136,10 +139,10 @@ lemma radSum_ocons (b : Option α → ℝ) (c : Bool) (x : α → Bool) :
   ring
 
 lemma pow_sum_option (b : Option α → ℝ) (p : ℕ) :
-    pow_sum b p = b none ^ p + pow_sum (fun i => b (some i)) p := by
-  simp only [pow_sum, Fintype.sum_option]
+    powSum b p = b none ^ p + powSum (fun i => b (some i)) p := by
+  simp only [powSum, Fintype.sum_option]
 
-lemma pow_sum_two_nonneg (b : α → ℝ) : 0 ≤ pow_sum b 2 :=
+lemma pow_sum_two_nonneg (b : α → ℝ) : 0 ≤ powSum b 2 :=
   Finset.sum_nonneg fun i _ => sq_nonneg (b i)
 
 /-- Adding a coordinate of weight `β = b none`: `E Z^k = E[((Z' + β)^k + (Z' - β)^k)/2]`. -/
@@ -160,8 +163,8 @@ lemma radSum_comp_equiv (e : α ≃ β) (b : β → ℝ) (x : α → Bool) :
   rw [← Equiv.sum_comp e (fun j => b j * sgn ((x ∘ e.symm) j))]
   simp
 
-lemma pow_sum_comp_equiv (e : α ≃ β) (b : β → ℝ) (p : ℕ) : pow_sum (b ∘ e) p = pow_sum b p := by
-  unfold pow_sum
+lemma pow_sum_comp_equiv (e : α ≃ β) (b : β → ℝ) (p : ℕ) : powSum (b ∘ e) p = powSum b p := by
+  unfold powSum
   exact Equiv.sum_comp e (fun j => b j ^ p)
 
 end Rad
@@ -172,13 +175,13 @@ theorem radSum_induction {Φ : (ℕ → ℝ) → (ℕ → ℝ) → Prop}
     (h_empty : Φ (fun k => (0 : ℝ) ^ k) (fun _ => 0))
     (h_option : ∀ (α : Type u) [Fintype α] [DecidableEq α] (b : Option α → ℝ),
       Φ (fun k => E (fun x => radSum (fun i => b (some i)) x ^ k))
-        (pow_sum (fun i => b (some i))) →
-      Φ (fun k => E (fun x => radSum b x ^ k)) (pow_sum b))
+        (powSum (fun i => b (some i))) →
+      Φ (fun k => E (fun x => radSum b x ^ k)) (powSum b))
     (α : Type u) [Fintype α] [DecidableEq α] (b : α → ℝ) :
-    Φ (fun k => E (fun x => radSum b x ^ k)) (pow_sum b) := by
+    Φ (fun k => E (fun x => radSum b x ^ k)) (powSum b) := by
   revert b
   refine cube_induction (P := fun α [Fintype α] [DecidableEq α] =>
-    ∀ b : α → ℝ, Φ (fun k => E (fun x => radSum b x ^ k)) (pow_sum b)) ?_ ?_ ?_ α
+    ∀ b : α → ℝ, Φ (fun k => E (fun x => radSum b x ^ k)) (powSum b)) ?_ ?_ ?_ α
   · intro α β _ _ _ _ e hα b
     have h1 := hα (b ∘ e)
     have hm : (fun k => E (fun x => radSum (b ∘ e) x ^ k)) =
@@ -188,16 +191,16 @@ theorem radSum_induction {Φ : (ℕ → ℝ) → (ℕ → ℝ) → Prop}
       congr 1
       funext x
       rw [radSum_comp_equiv]
-    have hp : pow_sum (b ∘ e) = pow_sum b := funext fun p => pow_sum_comp_equiv e b p
+    have hp : powSum (b ∘ e) = powSum b := funext fun p => pow_sum_comp_equiv e b p
     rwa [hm, hp] at h1
   · intro α _ _ _ b
     have hm : (fun k => E (fun x => radSum b x ^ k)) = fun k => (0 : ℝ) ^ k := by
       funext k
       rw [E_of_isEmpty _ (fun _ => true)]
       simp [radSum]
-    have hp : pow_sum b = fun _ => 0 := by
+    have hp : powSum b = fun _ => 0 := by
       funext p
-      simp [pow_sum]
+      simp [powSum]
     rw [hm, hp]
     exact h_empty
   · intro α _ _ ih b
@@ -205,7 +208,7 @@ theorem radSum_induction {Φ : (ℕ → ℝ) → (ℕ → ℝ) → Prop}
 
 end HC
 
-theorem E_radSum_pow_two (b : ι → ℝ) : E (fun x => radSum b x ^ 2) = pow_sum b 2 := by
+theorem E_radSum_pow_two (b : ι → ℝ) : E (fun x => radSum b x ^ 2) = powSum b 2 := by
   refine HC.radSum_induction (Φ := fun M s => M 2 = s 2) (by simp) ?_ ι b
   intro α _ _ b ih
   simp only at ih ⊢
@@ -216,7 +219,7 @@ theorem E_radSum_pow_two (b : ι → ℝ) : E (fun x => radSum b x ^ 2) = pow_su
   ring
 
 theorem E_radSum_pow_four (b : ι → ℝ) :
-    E (fun x => radSum b x ^ 4) = 3 * pow_sum b 2 ^ 2 - 2 * pow_sum b 4 := by
+    E (fun x => radSum b x ^ 4) = 3 * powSum b 2 ^ 2 - 2 * powSum b 4 := by
   refine HC.radSum_induction (Φ := fun M s => M 4 = 3 * s 2 ^ 2 - 2 * s 4) (by simp) ?_ ι b
   intro α _ _ b ih
   simp only at ih ⊢
@@ -232,7 +235,7 @@ theorem E_radSum_pow_four (b : ι → ℝ) :
 
 theorem E_radSum_pow_six (b : ι → ℝ) :
     E (fun x => radSum b x ^ 6) =
-      15 * pow_sum b 2 ^ 3 - 30 * pow_sum b 2 * pow_sum b 4 + 16 * pow_sum b 6 := by
+      15 * powSum b 2 ^ 3 - 30 * powSum b 2 * powSum b 4 + 16 * powSum b 6 := by
   refine HC.radSum_induction (Φ := fun M s => M 6 = 15 * s 2 ^ 3 - 30 * s 2 * s 4 + 16 * s 6)
     (by simp) ?_ ι b
   intro α _ _ b ih
@@ -251,8 +254,8 @@ theorem E_radSum_pow_six (b : ι → ℝ) :
 
 theorem E_radSum_pow_eight (b : ι → ℝ) :
     E (fun x => radSum b x ^ 8) =
-      105 * pow_sum b 2 ^ 4 - 420 * pow_sum b 2 ^ 2 * pow_sum b 4 + 140 * pow_sum b 4 ^ 2 +
-        448 * pow_sum b 2 * pow_sum b 6 - 272 * pow_sum b 8 := by
+      105 * powSum b 2 ^ 4 - 420 * powSum b 2 ^ 2 * powSum b 4 + 140 * powSum b 4 ^ 2 +
+        448 * powSum b 2 * powSum b 6 - 272 * powSum b 8 := by
   refine HC.radSum_induction (Φ := fun M s => M 8 = 105 * s 2 ^ 4 - 420 * s 2 ^ 2 * s 4 +
     140 * s 4 ^ 2 + 448 * s 2 * s 6 - 272 * s 8) (by simp) ?_ ι b
   intro α _ _ b ih
@@ -272,9 +275,9 @@ theorem E_radSum_pow_eight (b : ι → ℝ) :
 
 theorem E_radSum_pow_ten (b : ι → ℝ) :
     E (fun x => radSum b x ^ 10) =
-      945 * pow_sum b 2 ^ 5 - 6300 * pow_sum b 2 ^ 3 * pow_sum b 4 +
-        6300 * pow_sum b 2 * pow_sum b 4 ^ 2 + 10080 * pow_sum b 2 ^ 2 * pow_sum b 6 -
-        6720 * pow_sum b 4 * pow_sum b 6 - 12240 * pow_sum b 2 * pow_sum b 8 + 7936 * pow_sum b 10
+      945 * powSum b 2 ^ 5 - 6300 * powSum b 2 ^ 3 * powSum b 4 +
+        6300 * powSum b 2 * powSum b 4 ^ 2 + 10080 * powSum b 2 ^ 2 * powSum b 6 -
+        6720 * powSum b 4 * powSum b 6 - 12240 * powSum b 2 * powSum b 8 + 7936 * powSum b 10
           := by
   refine HC.radSum_induction (Φ := fun M s => M 10 = 945 * s 2 ^ 5 - 6300 * s 2 ^ 3 * s 4 +
     6300 * s 2 * s 4 ^ 2 + 10080 * s 2 ^ 2 * s 6 - 6720 * s 4 * s 6 - 12240 * s 2 * s 8 +
@@ -298,7 +301,7 @@ theorem E_radSum_pow_ten (b : ι → ℝ) :
 
 /-- Gaussian domination of even moments: `E Z^{2m} ≤ (2m-1)!! (Σ b_i²)^m`. -/
 theorem E_radSum_pow_le (b : ι → ℝ) (m : ℕ) :
-    E (fun x => radSum b x ^ (2 * m)) ≤ ((2 * m - 1).doubleFactorial : ℝ) * pow_sum b 2 ^ m := by
+    E (fun x => radSum b x ^ (2 * m)) ≤ ((2 * m - 1).doubleFactorial : ℝ) * powSum b 2 ^ m := by
   refine HC.radSum_induction
     (Φ := fun M s => ∀ k : ℕ, M (2 * k) ≤ ((2 * k - 1).doubleFactorial : ℝ) * s 2 ^ k)
     ?_ ?_ ι b m
@@ -318,21 +321,21 @@ theorem E_radSum_pow_le (b : ι → ℝ) (m : ℕ) :
     have hβ : 0 ≤ b none ^ (2 * j) := by
       rw [pow_mul]
       positivity
-    have hprod : 0 ≤ b none ^ (2 * j) * pow_sum (fun i => b (some i)) 2 ^ (k - j) :=
+    have hprod : 0 ≤ b none ^ (2 * j) * powSum (fun i => b (some i)) 2 ^ (k - j) :=
       mul_nonneg hβ (pow_nonneg hs _)
     calc ((2 * k).choose (2 * j) * b none ^ (2 * j)) *
           E (fun x => radSum (fun i => b (some i)) x ^ (2 * (k - j)))
         ≤ ((2 * k).choose (2 * j) * b none ^ (2 * j)) *
           (((2 * (k - j) - 1).doubleFactorial : ℝ) *
-            pow_sum (fun i => b (some i)) 2 ^ (k - j)) :=
+            powSum (fun i => b (some i)) 2 ^ (k - j)) :=
           mul_le_mul_of_nonneg_left (ih (k - j)) (mul_nonneg (Nat.cast_nonneg _) hβ)
       _ = ((2 * k).choose (2 * j) * ((2 * (k - j) - 1).doubleFactorial : ℝ)) *
-          (b none ^ (2 * j) * pow_sum (fun i => b (some i)) 2 ^ (k - j)) := by ring
+          (b none ^ (2 * j) * powSum (fun i => b (some i)) 2 ^ (k - j)) := by ring
       _ ≤ ((k.choose j : ℝ) * ((2 * k - 1).doubleFactorial : ℝ)) *
-          (b none ^ (2 * j) * pow_sum (fun i => b (some i)) 2 ^ (k - j)) :=
+          (b none ^ (2 * j) * powSum (fun i => b (some i)) 2 ^ (k - j)) :=
           mul_le_mul_of_nonneg_right hcoef hprod
       _ = ((2 * k - 1).doubleFactorial : ℝ) * ((b none ^ 2) ^ j *
-          pow_sum (fun i => b (some i)) 2 ^ (k - j) * (k.choose j : ℝ)) := by
+          powSum (fun i => b (some i)) 2 ^ (k - j) * (k.choose j : ℝ)) := by
         rw [← pow_mul]
         ring
 

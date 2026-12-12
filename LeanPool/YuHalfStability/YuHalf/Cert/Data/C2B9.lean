@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C2B9P00
@@ -28,7 +31,7 @@ open YuHalf.Cert
 open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 
-theorem checkC2_B9_holds : C2BandHolds bandC2_B9 where
+theorem checkC2_B9_holds : C2BandHolds bandC2B9 where
   ok1    := by decide +kernel
   reg2   := (C2Cover.spZ (C2Cover.spZ (C2Cover.spY (C2Cover.spY (C2Cover.tree _ c2_B9_sub_0) (C2Cover.tree _ c2_B9_sub_1)) (C2Cover.spX (C2Cover.tree _ c2_B9_sub_2) (C2Cover.tree _ c2_B9_sub_3))) (C2Cover.spY (C2Cover.spY (C2Cover.tree _ c2_B9_sub_4) (C2Cover.tree _ c2_B9_sub_5)) (C2Cover.spX (C2Cover.tree _ c2_B9_sub_6) (C2Cover.tree _ c2_B9_sub_7)))) (C2Cover.spZ (C2Cover.spY (C2Cover.spY (C2Cover.tree _ c2_B9_sub_8) (C2Cover.tree _ c2_B9_sub_9)) (C2Cover.spX (C2Cover.tree _ c2_B9_sub_10) (C2Cover.tree _ c2_B9_sub_11))) (C2Cover.spY (C2Cover.spY (C2Cover.tree _ c2_B9_sub_12) (C2Cover.tree _ c2_B9_sub_13)) (C2Cover.spX (C2Cover.tree _ c2_B9_sub_14) (C2Cover.tree _ c2_B9_sub_15)))))
   reg3ab := (C2Cover.tree _ c2_B9_sub_16)

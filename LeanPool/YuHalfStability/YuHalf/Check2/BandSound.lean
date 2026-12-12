@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- This file extracts band soundness from the two-point verification.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Check2.Regions123
@@ -65,6 +69,7 @@ private theorem reg4a_strip_sound {b : BandSpec} (hb : b.Valid)
 
 /-! ## Region 4a: Five Diagonal Strips in `(m, z)` Coordinates -/
 
+/-- Region 4a domain in the original pair coordinates. -/
 def InReg4aUnion (p0 p1 : ℝ) : Prop :=
   let m := (p0 + p1) / 2
   let z := p1 - p0

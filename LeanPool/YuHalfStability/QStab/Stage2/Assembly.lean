@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage1.Assembly
@@ -21,8 +24,8 @@ Combines:
 * `spec_of_boolean` (`QStab.Stage1.Assembly`) to lift from balanced Boolean functions to balanced
 bounded functions `[-1, 1]` on `Fin N → Bool`.
 
-Paper reference: `(C)` Proof of Theorem `half` (`refs/check/corrections_and_improvements.tex`, lines
-595–611).
+These three regimes correspond to Theorems 4.6, 4.10 and 4.13 of
+[arXiv:2612.11578v1](https://arxiv.org/abs/2612.11578v1).
 -/
 
 @[expose] public section
@@ -32,15 +35,15 @@ namespace QStab
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- `0 ≤ R_old ≤ 1`. -/
-theorem R_old_bounds : 0 ≤ Spec.R_old ∧ Spec.R_old ≤ 1 := by
-  refine ⟨by unfold Spec.R_old; positivity, ?_⟩
-  unfold Spec.R_old
+theorem R_old_bounds : 0 ≤ Spec.ROld ∧ Spec.ROld ≤ 1 := by
+  refine ⟨by unfold Spec.ROld; positivity, ?_⟩
+  unfold Spec.ROld
   rw [Real.sqrt_le_one]
   norm_num
 
-/-- `(C)` Theorem `half`, Boolean inequality on `[0, R_old]` (lines 595–611). -/
+/-- The Boolean inequality for `|ρ| ≤ R_old`. -/
 theorem boolean_old_ineq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0)
-    {ρ : ℝ} (hρ : |ρ| ≤ Spec.R_old) :
+    {ρ : ℝ} (hρ : |ρ| ≤ Spec.ROld) :
     Spec.D |ρ| ≤ E (fun x => Spec.D (T ρ f x)) := by
   rcases le_or_gt |ρ| (1 / 4) with h1 | h1
   · exact boolean_quarter_ineq hB hbal h1
@@ -48,9 +51,9 @@ theorem boolean_old_ineq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : 
     · exact Cont.flow_ineq hB hbal h1.le h2
     · exact Sec9.boolean_section9_ineq hB hbal (by linarith) hρ
 
-/-- `(C)` Theorem `half`, Boolean equality case on `(0, R_old]` (lines 595–611). -/
+/-- Signed coordinate functions are the only equality cases for `0 < |ρ| ≤ R_old`. -/
 theorem boolean_old_eq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0)
-    {ρ : ℝ} (hρ0 : 0 < |ρ|) (hρ : |ρ| ≤ Spec.R_old)
+    {ρ : ℝ} (hρ0 : 0 < |ρ|) (hρ : |ρ| ≤ Spec.ROld)
     (heq : E (fun x => Spec.D (T ρ f x)) = Spec.D |ρ|) :
     IsDictator f := by
   rcases le_or_gt |ρ| (1 / 4) with h1 | h1
@@ -59,9 +62,9 @@ theorem boolean_old_eq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E 
     · exact Cont.flow_eq hB hbal h1.le h2 heq
     · exact Sec9.boolean_section9_eq hB hbal (by linarith) hρ heq
 
-/-- **S2** and **S2e** together (`(C)` Theorem `half`). -/
+/-- The bounded inequality and its interior equality theorem up to `R_old`. -/
 theorem halfOrderOld_both :
-    Spec.DictatorInequality Spec.R_old ∧ Spec.EqualityOnlyDictators Spec.R_old :=
+    Spec.DictatorInequality Spec.ROld ∧ Spec.EqualityOnlyDictators Spec.ROld :=
   spec_of_boolean R_old_bounds.2
     (fun _ _ _ hB hbal hρ => boolean_old_ineq hB hbal hρ)
     (fun _ _ _ hB hbal hρ0 hρ heq => boolean_old_eq hB hbal hρ0 hρ heq)

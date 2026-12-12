@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Ball96
@@ -25,20 +28,29 @@ namespace YuHalf.Cert.KernelEval
 
 /-- Rational pair `(num, den)` with integer numerator and natural denominator. -/
 structure RatPair where
+  /-- Signed numerator of the exact rational parameter. -/
   num : Int
+  /-- Natural denominator of the exact rational parameter. -/
   den : Nat
   deriving Repr, DecidableEq
 
+/-- Embed the rational pair in an outward-rounded dyadic ball. -/
 def RatPair.toB (p : RatPair) : B :=
   B.ofRat p.num p.den
 
 /-- Specification of one `d`-band `[d_lo, d_hi] ⊆ [0, 0.05]` with exact rational `(α, μ, Λ)`. -/
 structure BandSpec where
+  /-- Identifier of the correlation band in the certificate data. -/
   name : String
+  /-- Lower endpoint of the band in noise coordinates. -/
   dLo  : RatPair
+  /-- Upper endpoint of the band in noise coordinates. -/
   dHi  : RatPair
+  /-- Profile interpolation coefficient for the band. -/
   al   : RatPair
+  /-- Certified lower-bound coefficient for the band. -/
   mu   : RatPair
+  /-- Coefficient of the additional nonnegative term in the pair estimate. -/
   lam  : RatPair
   deriving Repr, DecidableEq
 
@@ -281,11 +293,17 @@ def quadMinInterval (q0 q1 q2 xLo xHi : B) : B :=
 
 /-- Precomputed corner-constant enclosures on `t ∈ [0, T_max]`. -/
 structure CornerConsts where
+  /-- Lower enclosure endpoint for the corner value of `w0`. -/
   w0Lo   : B
+  /-- Upper enclosure endpoint for the corner value of `w0`. -/
   w0Hi   : B
+  /-- Upper bound on the normalized first profile difference at the corner. -/
   phi1Hi : B
+  /-- Upper bound on the corner remainder term. -/
   psiHi  : B
+  /-- Upper enclosure for the first correction coefficient. -/
   cgHi   : B
+  /-- Lower enclosure for the quadratic correction coefficient. -/
   cqLo   : B
   deriving Repr, DecidableEq
 

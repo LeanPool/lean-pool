@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 /-!
@@ -41,8 +44,11 @@ def bsel {α : Type} (c : Bool) (t e : α) : α :=
 
 /-- Outward-rounded 96-bit fixed-point ball: `m = (M - 2^192) / 2^96`, `r = R / 2^96`. -/
 structure B where
+  /-- Fixed-point midpoint in the shifted encoding. -/
   M : Nat
+  /-- Nonnegative radius in fixed-point units. -/
   R : Nat
+  /-- Whether the midpoint and radius can be used as a certified enclosure. -/
   ok : Bool
   deriving Repr, DecidableEq
 
@@ -116,8 +122,10 @@ def fromShifted (loShift hiExact shift : Nat) (k : Bool) : B :=
         (Nat.sub loShift (Nat.add hiExact shift))),
     k⟩
 
+/-- Strict minimum of two natural numbers, used by the kernel evaluator. -/
 def natMin (x y : Nat) : Nat := bsel (Nat.blt x y) x y
 
+/-- Strict maximum of two natural numbers, used by the kernel evaluator. -/
 def natMax (x y : Nat) : Nat := bsel (Nat.blt x y) y x
 
 /-- Raw convex hull enclosing `[min x y, max x y]` for `x ∈ a`, `y ∈ b`. -/
@@ -260,8 +268,11 @@ def sqrtR (a : B) (k : Bool) : B :=
 
 /-! ## Checked Operations -/
 
+/-- Interval addition that propagates the validity of both input balls. -/
 def add (a b : B) : B := addR a b (band a.ok b.ok)
+/-- Interval negation that preserves the input validity flag. -/
 def neg (a : B) : B := negR a a.ok
+/-- Interval subtraction that propagates the validity of both input balls. -/
 def sub (a b : B) : B := subR a b (band a.ok b.ok)
 
 /-- Raw square `x²` via endpoint bounds `[max(0, |m| - r)², (|m| + r)²]`, exact `0` at `0`. -/
@@ -288,20 +299,30 @@ def mulNonnegR (a b : B) (k : Bool) : B :=
       (Nat.add (Nat.shiftRight (Nat.mul hiA hiB) 96) 1)
       k)
 
+/-- Test whether the encoded interval lies in the nonnegative half-line. -/
 def isNonnegRaw (a : B) : Bool :=
   bsel (Nat.blt a.M (Nat.add cO a.R)) false true
 
+/-- Outward-rounded product of two valid balls. -/
 def mul (a b : B) : B :=
   let k := band a.ok b.ok
   bsel (band (isNonnegRaw a) (isNonnegRaw b)) (mulNonnegR a b k) (mulR a b k)
 
+/-- Outward-rounded square of a ball. -/
 def sq (a : B) : B := sqR a a.ok
+/-- Outward-rounded inverse when the interval passes the nonzero guard. -/
 def inv (a : B) : B := invR a (band a.ok (invV a))
+/-- Outward-rounded quotient computed using the guarded inverse. -/
 def div (a b : B) : B := mul a (inv b)
+/-- Smallest enclosing ball up to the fixed-point rounding. -/
 def hull (a b : B) : B := hullR a b (band a.ok b.ok)
+/-- Outward-rounded enclosure of the pointwise maximum. -/
 def max (a b : B) : B := maxR a b (band a.ok b.ok)
+/-- Outward-rounded enclosure of the pointwise minimum. -/
 def min (a b : B) : B := minR a b (band a.ok b.ok)
+/-- Square-root enclosure with the interval clipped to the nonnegative half-line. -/
 def sqrtNonneg (a : B) : B := sqrtNonnegR a (band a.ok (sqrtNonnegV a))
+/-- Square-root enclosure with a strict positivity guard for the input interval. -/
 def sqrt (a : B) : B := sqrtR a (band a.ok (sqrtV a))
 
 /-- Exact `5`. -/
@@ -363,6 +384,7 @@ def sqrtPi : B := sqrt pi
 
 /-- Pre-evaluated `B` literals equal to `pi` and `sqrtPi` (verified by `decide +kernel`). -/
 def fastPi : B := ⟨6277101735386680763835789423456569029414586529694743167930, 396140816, true⟩
+/-- Precomputed dyadic enclosure of the square root of π for kernel evaluation. -/
 def fastSqrtPi : B := ⟨6277101735386680763835789423348094677850931320519514128480, 111749262, true⟩
 
 theorem fastPi_eq : fastPi = pi := by decide +kernel

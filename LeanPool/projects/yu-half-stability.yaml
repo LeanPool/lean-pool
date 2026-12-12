@@ -18,9 +18,8 @@ source:
   url: https://arxiv.org/abs/2612.11578v1
   github_repo: google-research/symmetric-q-stability-lean
   commit: d891d0d792fccc54fb9d4cd7a61ac6756678141d
-  announcement_url: https://arxiv.org/abs/2612.11578v1
-  announcement_date: '2026-12-07T17:54:51Z'
-  source_release: https://github.com/google-research/symmetric-q-stability-lean/releases/tag/v1.0.0
+  announcement_url: https://github.com/google-research/symmetric-q-stability-lean/releases/tag/v1.0.0
+  announcement_date: '2026-12-09T20:44:16Z'
 license: Apache-2.0
 status: verified
 provenance: AI

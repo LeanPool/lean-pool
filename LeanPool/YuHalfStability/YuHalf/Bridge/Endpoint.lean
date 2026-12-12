@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Spec
@@ -125,8 +128,8 @@ theorem yuHalfEndpointOne : YuHalfEndpointOne := by
 /-! ## Overlap Inequality `9/10 < R_old` -/
 
 /-- `9/10 = 0.90 < R_old ≈ 0.97058140`. -/
-theorem nine_tenths_lt_R_old : (9 / 10 : ℝ) < QStab.Spec.R_old := by
-  unfold QStab.Spec.R_old
+theorem nine_tenths_lt_R_old : (9 / 10 : ℝ) < QStab.Spec.ROld := by
+  unfold QStab.Spec.ROld
   rw [Real.lt_sqrt (by norm_num)]
   norm_num
 

@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage2.Conditions
@@ -154,8 +157,8 @@ theorem linkageCell_cell (k : Fin 10) : LinkageCell (cell k) := by
     linarith
 
 /-- `D(R_old) = 11139 / 10000 = (cell 0).r0` ((C) Prop. `induction`, l. 444; `Spec.R_old`). -/
-theorem D_R_old : Spec.D Spec.R_old = (cell0.r0 : ℝ) := by
-  unfold Spec.D Spec.R_old cell0
+theorem D_R_old : Spec.D Spec.ROld = (cell0.r0 : ℝ) := by
+  unfold Spec.D Spec.ROld cell0
   push_cast
   have h1 : 0 ≤ 1 - ((11139 / 10000 : ℝ) ^ 2 - 1) ^ 2 := by norm_num
   have h2 : 0 ≤ (11139 / 10000 : ℝ) ^ 2 - 1 := by norm_num
@@ -202,10 +205,10 @@ private lemma exists_cell_of_r_mem {r : ℝ} (hlo : (cell0.r0 : ℝ) ≤ r) (hhi
 /-- **(S6) Coverage** ((M) Lemma 9.5 (S6), l. 2416-2419; Lemma 9.13, l. 3156-3160; (C) Prop.
 `induction`,
 l. 444-450): every `ρ ∈ [13/25, R_old]` belongs to one of the ten cells. -/
-theorem cells_cover {ρ : ℝ} (hlo : 13 / 25 ≤ ρ) (hhi : ρ ≤ Spec.R_old) :
+theorem cells_cover {ρ : ℝ} (hlo : 13 / 25 ≤ ρ) (hhi : ρ ≤ Spec.ROld) :
     ∃ k : Fin 10, InCell (cell k) ρ := by
-  have hR_lt_one : Spec.R_old < 1 := by
-    unfold Spec.R_old
+  have hR_lt_one : Spec.ROld < 1 := by
+    unfold Spec.ROld
     rw [Real.sqrt_lt' (by norm_num)]
     norm_num
   have hρ0 : 0 < ρ := by linarith

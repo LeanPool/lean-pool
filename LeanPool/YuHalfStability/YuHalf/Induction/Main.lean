@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Bridge.Endpoint
@@ -96,8 +99,8 @@ private lemma strict_of_ge_four_le_zero {ι : Type u} [Fintype ι] [DecidableEq 
     (h4 : 4 ≤ (QStab.Sec9.activeSet g).card) (hEg_le : QStab.E g ≤ 0)
     (hih : ∀ h : (ι → Bool) → ℝ, (QStab.Sec9.activeSet h).card < (QStab.Sec9.activeSet g).card →
       QStab.IsBoolean h → Monotone h →
-      S_iso ((1 + QStab.E h) / 2) ≤ Real.sqrt (y_gm d h * z_gm d h)) :
-    S_iso ((1 + QStab.E g) / 2) < Real.sqrt (y_gm d g * z_gm d g) := by
+      SIso ((1 + QStab.E h) / 2) ≤ Real.sqrt (yGm d h * zGm d h)) :
+    SIso ((1 + QStab.E g) / 2) < Real.sqrt (yGm d g * zGm d g) := by
   obtain ⟨coord, hcoord, hxPos, hxCap, _, _⟩ :=
     QStab.Sec9.exists_active_coord_le_bcap hg hmono h4
   have hlt1 : |QStab.E g| < 1 := by
@@ -117,13 +120,13 @@ for all monotone Boolean functions on any finite hypercube `ι → Bool` and all
 theorem gm_invariant_monotone {ι : Type u} [Fintype ι] [DecidableEq ι]
     {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
     {g : (ι → Bool) → ℝ} (hg : QStab.IsBoolean g) (hmono : Monotone g) :
-    S_iso ((1 + QStab.E g) / 2) ≤ Real.sqrt (y_gm d g * z_gm d g) ∧
-    (Real.sqrt (y_gm d g * z_gm d g) = S_iso ((1 + QStab.E g) / 2) →
+    SIso ((1 + QStab.E g) / 2) ≤ Real.sqrt (yGm d g * zGm d g) ∧
+    (Real.sqrt (yGm d g * zGm d g) = SIso ((1 + QStab.E g) / 2) →
       QStab.Sec9.IsConst g ∨ QStab.IsDictator g) := by
   suffices H : ∀ n : ℕ, ∀ g : (ι → Bool) → ℝ, (QStab.Sec9.activeSet g).card = n →
       QStab.IsBoolean g → Monotone g →
-      S_iso ((1 + QStab.E g) / 2) ≤ Real.sqrt (y_gm d g * z_gm d g) ∧
-      (Real.sqrt (y_gm d g * z_gm d g) = S_iso ((1 + QStab.E g) / 2) →
+      SIso ((1 + QStab.E g) / 2) ≤ Real.sqrt (yGm d g * zGm d g) ∧
+      (Real.sqrt (yGm d g * zGm d g) = SIso ((1 + QStab.E g) / 2) →
         QStab.Sec9.IsConst g ∨ QStab.IsDictator g) from
     H (QStab.Sec9.activeSet g).card g rfl hg hmono
   intro n
@@ -134,7 +137,7 @@ theorem gm_invariant_monotone {ι : Type u} [Fintype ι] [DecidableEq ι]
     · rw [← hcard] at h3
       exact base_case_le_three hd0 hd1 hgB hgM h3
     · have h4 : 4 ≤ (QStab.Sec9.activeSet g).card := by omega
-      have hlt : S_iso ((1 + QStab.E g) / 2) < Real.sqrt (y_gm d g * z_gm d g) := by
+      have hlt : SIso ((1 + QStab.E g) / 2) < Real.sqrt (yGm d g * zGm d g) := by
         rcases le_or_gt (QStab.E g) 0 with hle0 | hgt0
         · exact strict_of_ge_four_le_zero hd0 hd1 hgB hgM h4 hle0
             (fun h hh hB hM => (ih (QStab.Sec9.activeSet h).card (hcard ▸ hh) h rfl hB hM).1)
@@ -146,7 +149,7 @@ theorem gm_invariant_monotone {ι : Type u} [Fintype ι] [DecidableEq ι]
           have hltD := strict_of_ge_four_le_zero hd0 hd1
             (isBoolean_fDual hgB) (monotone_fDual hgM) h4D hED_le fun h hh hB hM =>
               (ih (QStab.Sec9.activeSet h).card (by omega) h rfl hB hM).1
-          have hSL : S_iso ((1 + QStab.E (fDual g)) / 2) = S_iso ((1 + QStab.E g) / 2) := by
+          have hSL : SIso ((1 + QStab.E (fDual g)) / 2) = SIso ((1 + QStab.E g) / 2) := by
             rw [E_fDual, show (1 + -QStab.E g) / 2 = 1 - (1 + QStab.E g) / 2 by ring, S_iso_symm]
           rw [hSL, y_gm_fDual, z_gm_fDual, mul_comm] at hltD
           exact hltD
@@ -183,7 +186,7 @@ theorem highRho_boolean_pos : YuHalf.Bridge.HighRhoBooleanPosContract := by
   have hd0 : 0 < d := by dsimp [d]; linarith
   have hd1 : d ≤ 1 / 20 := by dsimp [d]; linarith
   have hρ_eq : 1 - 2 * d = ρ := by dsimp [d]; ring
-  have hs_pos : 0 < s_real d := s_real_pos hd0 (by linarith)
+  have hs_pos : 0 < sReal d := s_real_pos hd0 (by linarith)
   have hdef_eq : YuHalf.Spec.deficit ρ f =
       QStab.E (fun x => QStab.Spec.D (QStab.T ρ f x)) - QStab.Spec.D ρ := by
     rw [YuHalf.Bridge.deficit_eq_qstab, QStab.Spec.deficit, QStab.spec_expect_eq, abs_of_pos hρ0]
@@ -191,11 +194,11 @@ theorem highRho_boolean_pos : YuHalf.Bridge.HighRhoBooleanPosContract := by
   obtain ⟨g, hgB, hgM, hgE_f, hgle, hgeq⟩ := QStab.compression_main hfBQ hρ0.le hlt1.le
   have hgE : QStab.E g = 0 := hgE_f.trans hEf
   obtain ⟨hgm_le, hgm_eq⟩ := gm_invariant_monotone hd0 hd1 hgB hgM
-  have hS_g : S_iso ((1 + QStab.E g) / 2) = 1 := by
+  have hS_g : SIso ((1 + QStab.E g) / 2) = 1 := by
     rw [hgE, show (1 + (0 : ℝ)) / 2 = 1 / 2 by ring, S_iso_half]
-  have hsqrt_ge : 1 ≤ Real.sqrt (y_gm d g * z_gm d g) := by
+  have hsqrt_ge : 1 ≤ Real.sqrt (yGm d g * zGm d g) := by
     rwa [hS_g] at hgm_le
-  have havg_ge : Real.sqrt (y_gm d g * z_gm d g) ≤ (y_gm d g + z_gm d g) / 2 :=
+  have havg_ge : Real.sqrt (yGm d g * zGm d g) ≤ (yGm d g + zGm d g) / 2 :=
     sqrt_yz_le_avg (y_gm_nonneg hd0 hd1 hgB) (z_gm_nonneg hd0 hd1 hgB)
   have hyzD := yz_avg_eq_D hd0 hd1 hgB
   rw [hρ_eq] at hyzD
@@ -206,13 +209,13 @@ theorem highRho_boolean_pos : YuHalf.Bridge.HighRhoBooleanPosContract := by
   refine ⟨by linarith, fun hdef0 => ?_⟩
   have heq_comp : QStab.E (fun x => QStab.Spec.D (QStab.T ρ g x)) =
       QStab.E (fun x => QStab.Spec.D (QStab.T ρ f x)) := by linarith
-  have heq_yz : (s_real d / 2) * ((y_gm d g + z_gm d g) / 2 - 1) = 0 := by linarith
-  have hs2_ne : s_real d / 2 ≠ 0 := by positivity
-  have havg_eq : (y_gm d g + z_gm d g) / 2 = 1 := by
+  have heq_yz : (sReal d / 2) * ((yGm d g + zGm d g) / 2 - 1) = 0 := by linarith
+  have hs2_ne : sReal d / 2 ≠ 0 := by positivity
+  have havg_eq : (yGm d g + zGm d g) / 2 = 1 := by
     rcases mul_eq_zero.mp heq_yz with h | h
     · exact absurd h hs2_ne
     · linarith
-  have hsqrt_eq : Real.sqrt (y_gm d g * z_gm d g) = S_iso ((1 + QStab.E g) / 2) := by
+  have hsqrt_eq : Real.sqrt (yGm d g * zGm d g) = SIso ((1 + QStab.E g) / 2) := by
     rw [hS_g]; linarith
   have hnot_const : ¬ QStab.Sec9.IsConst g := by
     intro hc

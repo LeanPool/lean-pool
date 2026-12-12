@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 /-!
@@ -132,11 +135,17 @@ def chooseI : Nat → Nat → Nat
 /-- Integer cell data: `r₀ = R0/10⁴`, `r₁ = R1/10⁴`, `α = Al/10³`, `Λ = La/10³`, `μ = Mu/10⁵`,
 `coef = [10⁹ c₁, …, 10⁹ c₁₂]`. -/
 structure CI where
+  /-- Lower continuation radius on this cell, scaled by the certificate denominator. -/
   R0 : Int
+  /-- Upper continuation radius on this cell, scaled by the certificate denominator. -/
   R1 : Int
+  /-- Scaled coefficient of the first term in the continuation inequality. -/
   Al : Int
+  /-- Scaled multiplier for the continuation bound. -/
   La : Int
+  /-- Scaled lower-bound coefficient for the continuation inequality. -/
   Mu : Int
+  /-- Integer coefficients of the polynomial checked on this cell. -/
   coef : List Int
 
 /-- `10⁹ c_j` (`c₀ = 1`). -/

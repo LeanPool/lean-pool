@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage2.Cont.Calculus
@@ -1154,11 +1157,11 @@ theorem hasDerivAt_lam {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) : HasDerivAt la
 
 /-- Exact cancellation `∂_ρ Γ(ρ, y) = -p_*'(ρ) Θ(ρ, y)` on `(0, 1)` (`(C)` l. 537). -/
 theorem hasDerivAt_Gamma_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (y : ℝ) :
-    HasDerivAt (fun r => Gamma r y) (dGamma_rho ρ y) ρ := by
+    HasDerivAt (fun r => Gamma r y) (dGammaRho ρ y) ρ := by
   unfold Gamma
   have hd : 0 - dpstar ρ * F y ^ 2 - dPhiM ρ + (dpstar ρ * M ρ + pstar ρ * dM ρ) =
-      dGamma_rho ρ y := by
-    unfold dGamma_rho dPhiM Theta
+      dGammaRho ρ y := by
+    unfold dGammaRho dPhiM Theta
     ring
   rw [← hd]
   exact ((((hasDerivAt_const ρ (y * phi y)).sub
@@ -1167,10 +1170,10 @@ theorem hasDerivAt_Gamma_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (y : ℝ)
 
 /-- Exact cancellation `∂_ρ l_M(ρ, y) = p_*'(ρ) Θ(ρ, y)` on `(0, 1)` (`(C)` l. 538). -/
 theorem hasDerivAt_lM_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (y : ℝ) :
-    HasDerivAt (fun r => lM r y) (dlM_rho ρ y) ρ := by
+    HasDerivAt (fun r => lM r y) (dlMRho ρ y) ρ := by
   unfold lM Theta
-  have hd : dPhiM ρ + (dpstar ρ * (F y ^ 2 - M ρ) + pstar ρ * (0 - dM ρ)) = dlM_rho ρ y := by
-    unfold dlM_rho dPhiM Theta
+  have hd : dPhiM ρ + (dpstar ρ * (F y ^ 2 - M ρ) + pstar ρ * (0 - dM ρ)) = dlMRho ρ y := by
+    unfold dlMRho dPhiM Theta
     ring
   rw [← hd]
   exact (hasDerivAt_PhiM hρ).add
@@ -1206,12 +1209,12 @@ private lemma hasDerivAt_Z_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (x : �
 /-- Exact cancellation `∂_ρ Q_w(ρ, x) = 2 w R α' x + λ' (D(x) - D(ρ)) + 2 C_0 Θ M'` on `(0, 1)`
 (`(C)` l. 541–542). -/
 theorem hasDerivAt_Qw_rho (w : ℝ) {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (x : ℝ) :
-    HasDerivAt (fun r => Qw w r x) (dQw_rho w ρ x) ρ := by
+    HasDerivAt (fun r => Qw w r x) (dQwRho w ρ x) ρ := by
   unfold Qw
   have hd : -dM ρ - w * (((2 : ℕ) : ℝ) * R ρ x ^ (2 - 1) * (-dalpha ρ * x)) +
       (dlam ρ * (Spec.D x - Spec.D ρ) + dM ρ) -
-      (C0 : ℝ) * (((2 : ℕ) : ℝ) * Theta ρ x ^ (2 - 1) * (-dM ρ)) = dQw_rho w ρ x := by
-    unfold dQw_rho
+      (C0 : ℝ) * (((2 : ℕ) : ℝ) * Theta ρ x ^ (2 - 1) * (-dM ρ)) = dQwRho w ρ x := by
+    unfold dQwRho
     norm_num
     ring
   rw [← hd]
@@ -1223,11 +1226,11 @@ theorem hasDerivAt_Qw_rho (w : ℝ) {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (x
 /-- Partial `ρ`-derivative of `P_0(ρ, x) - Φ(M(ρ))/π_0` on `(0, 1)` (`continuation.py` l. 187–188).
 -/
 theorem hasDerivAt_P_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (x : ℝ) :
-    HasDerivAt (fun r => P0 r x - PhiM r / (pi0 : ℝ)) (dP_rho ρ x) ρ := by
+    HasDerivAt (fun r => P0 r x - PhiM r / (pi0 : ℝ)) (dPRho ρ x) ρ := by
   unfold P0
   have hd : -dM ρ - ((2 : ℕ) : ℝ) * R ρ x ^ (2 - 1) * (-dalpha ρ * x) +
-      (dlam ρ * (Spec.D x - Spec.D ρ) + dM ρ) - dPhiM ρ / (pi0 : ℝ) = dP_rho ρ x := by
-    unfold dP_rho
+      (dlam ρ * (Spec.D x - Spec.D ρ) + dM ρ) - dPhiM ρ / (pi0 : ℝ) = dPRho ρ x := by
+    unfold dPRho
     norm_num
     ring
   rw [← hd]
@@ -1236,20 +1239,20 @@ theorem hasDerivAt_P_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (x : ℝ) :
 
 /-- Partial `ρ`-derivative of `Ξ_+(ρ, x)` on `(0, 1)` (`continuation.py` l. 190). -/
 theorem hasDerivAt_XiMinus_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (x : ℝ) :
-    HasDerivAt (fun r => XiMinus r x) (dXiMinus_rho ρ x) ρ := by
+    HasDerivAt (fun r => XiMinus r x) (dXiMinusRho ρ x) ρ := by
   unfold XiMinus
-  have hd : (k0 : ℝ) * (-dM ρ) - (-dalpha ρ * x) = dXiMinus_rho ρ x := by
-    unfold dXiMinus_rho
+  have hd : (k0 : ℝ) * (-dM ρ) - (-dalpha ρ * x) = dXiMinusRho ρ x := by
+    unfold dXiMinusRho
     ring
   rw [← hd]
   exact ((hasDerivAt_Theta_rho hρ x).const_mul (k0 : ℝ)).sub (hasDerivAt_R_rho hρ x)
 
 /-- Partial `ρ`-derivative of `Ξ_-(ρ, x)` on `(0, 1)` (`continuation.py` l. 192). -/
 theorem hasDerivAt_XiPlus_rho {ρ : ℝ} (hρ : ρ ∈ Ioo (0 : ℝ) 1) (x : ℝ) :
-    HasDerivAt (fun r => XiPlus r x) (dXiPlus_rho ρ x) ρ := by
+    HasDerivAt (fun r => XiPlus r x) (dXiPlusRho ρ x) ρ := by
   unfold XiPlus
-  have hd : (k0 : ℝ) * (-dM ρ) + (-dalpha ρ * x) = dXiPlus_rho ρ x := by
-    unfold dXiPlus_rho
+  have hd : (k0 : ℝ) * (-dM ρ) + (-dalpha ρ * x) = dXiPlusRho ρ x := by
+    unfold dXiPlusRho
     ring
   rw [← hd]
   exact ((hasDerivAt_Theta_rho hρ x).const_mul (k0 : ℝ)).add (hasDerivAt_R_rho hρ x)

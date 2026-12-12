@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -108,7 +111,7 @@ noncomputable def deficit {N : ℕ} (ρ : ℝ) (f : (Fin N → Bool) → ℝ) : 
 
 /-- The correlation `ρ` with `D(ρ) = 11139/10000` in `[0, 1]`. This is the radius `R_*`
 of Equation (43) in the paper. -/
-noncomputable def R_old : ℝ :=
+noncomputable def ROld : ℝ :=
   Real.sqrt (1 - ((11139 / 10000 : ℝ) ^ 2 - 1) ^ 2)
 
 /-! ## The two statement schemes -/
@@ -131,10 +134,10 @@ def EqualityOnlyDictators (R : ℝ) : Prop :=
 
 /-- The dictator inequality for `|ρ| ≤ R_old`. -/
 def HalfOrderOld : Prop :=
-  DictatorInequality R_old
+  DictatorInequality ROld
 
 /-- For `0 < |ρ| ≤ R_old`, equality holds exactly for signed coordinate projections. -/
 def HalfOrderOldEquality : Prop :=
-  EqualityOnlyDictators R_old
+  EqualityOnlyDictators ROld
 
 end QStab.Spec

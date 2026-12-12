@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- Long proofs were split into smaller lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Check2.Reg123Reg3c
@@ -25,28 +29,28 @@ open YuHalf.Kernel
 /-- Method A shift upper bound on `0 ≤ r < 1`, `0 < t0 ≤ 1/64` (singularity-free at `p = 1`). -/
 private theorem reg2_sh_methodA {r t0 cq_lo : ℝ}
     (hr0 : 0 ≤ r) (hr1 : r < 1) (ht0_pos : 0 < t0) (ht0_le : t0 ≤ 1 / 64)
-    (hcq : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), cq_lo ≤ cq_kern t) :
-    cL_real * sh_twoPt (1 - t0 ^ 2) (1 - r ^ 2 * t0 ^ 2) ≤
+    (hcq : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), cq_lo ≤ cqKern t) :
+    cLReal * shTwoPt (1 - t0 ^ 2) (1 - r ^ 2 * t0 ^ 2) ≤
       t0 * (1 - r) * (1 - (cq_lo / 2) * t0 * (1 + r)) := by
   set Φ : ℝ → ℝ := fun t =>
-    cL_real * (1 - t ^ 2) + (1 - Real.sqrt (1 - t ^ 2)) + G_kern (t ^ 2) / 4 - (cq_lo / 2) * t ^ 2
+    cLReal * (1 - t ^ 2) + (1 - Real.sqrt (1 - t ^ 2)) + GKern (t ^ 2) / 4 - (cq_lo / 2) * t ^ 2
   have hΦ_eq : ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Φ t = cL_real * fSh_real (1 - t ^ 2) + t - (cq_lo / 2) * t ^ 2 := by
+      Φ t = cLReal * fShReal (1 - t ^ 2) + t - (cq_lo / 2) * t ^ 2 := by
     intro t ht0 _ht1
     dsimp [Φ]
-    unfold fSh_real
+    unfold fShReal
     rw [G_kern_one_sub (t ^ 2)]
-    have hb : b_kern (t ^ 2) = 2 * (t + Real.sqrt (1 - t ^ 2) - 1) := by
-      unfold b_kern; rw [Real.sqrt_sq ht0]
+    have hb : bKern (t ^ 2) = 2 * (t + Real.sqrt (1 - t ^ 2) - 1) := by
+      unfold bKern; rw [Real.sqrt_sq ht0]
     rw [hb]
-    have hcL_ne : cL_real ≠ 0 := cL_real_pos.ne'
+    have hcL_ne : cLReal ≠ 0 := cL_real_pos.ne'
     field_simp [hcL_ne]; ring
   have hrt_lt : r * t0 < t0 := by nlinarith
   have hrt_nn : 0 ≤ r * t0 := mul_nonneg hr0 ht0_pos.le
   have ht0_1 : t0 ≤ 1 := ht0_le.trans (by norm_num)
   have hcont : ContinuousOn Φ (Set.Icc (r * t0) t0) := by
     dsimp [Φ]
-    have hc_G : ContinuousOn (fun t : ℝ => G_kern (t ^ 2)) (Set.Icc (r * t0) t0) :=
+    have hc_G : ContinuousOn (fun t : ℝ => GKern (t ^ 2)) (Set.Icc (r * t0) t0) :=
       G_kern_continuousOn.comp (continuousOn_pow 2)
         (fun t ht => ⟨sq_nonneg t, by nlinarith [ht.1, ht.2, hrt_nn, ht0_1]⟩)
     exact (((continuousOn_const.mul (continuousOn_const.sub (continuousOn_pow 2))).add
@@ -54,15 +58,15 @@ private theorem reg2_sh_methodA {r t0 cq_lo : ℝ}
         (continuousOn_const.sub (continuousOn_pow 2)) (fun _ _ => Set.mem_univ _)))).add
       (hc_G.div_const 4)).sub (continuousOn_const.mul (continuousOn_pow 2))
   obtain ⟨ξ, hξ, hmvt⟩ := mvt_hasDerivAt_Ioo hrt_lt hcont
-    (f' := fun t => t * (cq_kern t - cq_lo))
+    (f' := fun t => t * (cqKern t - cq_lo))
     (fun t ht => by
       have ht_pos : 0 < t := lt_of_le_of_lt hrt_nn ht.1
       have ht_34 : t ≤ 3 / 4 := (ht.2.le.trans ht0_le).trans (by norm_num)
       have ht2_pos : 0 < t ^ 2 := sq_pos_of_pos ht_pos
       have ht2_lt1 : t ^ 2 < 1 := by nlinarith only [ht_pos, ht_34]
       have h1mt2_pos : 0 < 1 - t ^ 2 := by linarith only [ht2_lt1]
-      have hd1 : HasDerivAt (fun x : ℝ => cL_real * (1 - x ^ 2)) (-2 * cL_real * t) t :=
-        (((hasDerivAt_pow 2 t).const_sub 1).const_mul cL_real).congr_deriv (by ring)
+      have hd1 : HasDerivAt (fun x : ℝ => cLReal * (1 - x ^ 2)) (-2 * cLReal * t) t :=
+        (((hasDerivAt_pow 2 t).const_sub 1).const_mul cLReal).congr_deriv (by ring)
       have hd2 : HasDerivAt (fun x : ℝ => 1 - Real.sqrt (1 - x ^ 2))
           (t / Real.sqrt (1 - t ^ 2)) t := by
         have hinner : HasDerivAt (fun x : ℝ => 1 - x ^ 2) (-(2 * t)) t :=
@@ -74,23 +78,23 @@ private theorem reg2_sh_methodA {r t0 cq_lo : ℝ}
           dsimp only
           have hs_ne : (Real.sqrt (1 - t ^ 2)) ≠ 0 := (Real.sqrt_pos.mpr h1mt2_pos).ne'
           field_simp [hs_ne]; ring)
-      have hd3 : HasDerivAt (fun x : ℝ => G_kern (x ^ 2) / 4)
-          (2 * cL_real * t - t ^ 2 * phi1_kern t / 2) t := by
+      have hd3 : HasDerivAt (fun x : ℝ => GKern (x ^ 2) / 4)
+          (2 * cLReal * t - t ^ 2 * phi1Kern t / 2) t := by
         have hp2 : HasDerivAt (fun x : ℝ => x ^ 2) (2 * t) t :=
           (hasDerivAt_pow 2 t).congr_deriv (by ring)
-        have hc : HasDerivAt (fun x : ℝ => G_kern (x ^ 2)) (deriv G_kern (t ^ 2) * (2 * t)) t :=
+        have hc : HasDerivAt (fun x : ℝ => GKern (x ^ 2)) (deriv GKern (t ^ 2) * (2 * t)) t :=
           HasDerivAt.comp (h := fun x : ℝ => x ^ 2) t (G_kern_hasDerivAt ht2_pos ht2_lt1) hp2
         exact (hc.div_const 4).congr_deriv (by
           rw [(G_deriv_corner_zero ht_pos ht_34).1]; ring)
       have hd4 : HasDerivAt (fun x : ℝ => (cq_lo / 2) * x ^ 2) (cq_lo * t) t :=
         ((hasDerivAt_pow 2 t).const_mul (cq_lo / 2)).congr_deriv (by ring)
       have htot : HasDerivAt Φ
-          (((-2 * cL_real * t + t / Real.sqrt (1 - t ^ 2)) +
-            (2 * cL_real * t - t ^ 2 * phi1_kern t / 2)) - cq_lo * t) t :=
+          (((-2 * cLReal * t + t / Real.sqrt (1 - t ^ 2)) +
+            (2 * cLReal * t - t ^ 2 * phi1Kern t / 2)) - cq_lo * t) t :=
         ((hd1.add hd2).add hd3).sub hd4
-      exact htot.congr_deriv (by unfold cq_kern; ring))
+      exact htot.congr_deriv (by unfold cqKern; ring))
   have hξ_pos : 0 ≤ ξ := hrt_nn.trans hξ.1.le
-  have hcq_ξ : 0 ≤ cq_kern ξ - cq_lo :=
+  have hcq_ξ : 0 ≤ cqKern ξ - cq_lo :=
     sub_nonneg.mpr (hcq ξ ⟨hξ_pos, hξ.2.le.trans ht0_le⟩)
   have hdiff_nn : 0 ≤ Φ t0 - Φ (r * t0) := by
     rw [hmvt]
@@ -98,7 +102,7 @@ private theorem reg2_sh_methodA {r t0 cq_lo : ℝ}
   rw [hΦ_eq t0 ht0_pos.le ht0_1, hΦ_eq (r * t0) hrt_nn (hrt_lt.le.trans ht0_1)] at hdiff_nn
   have hrt2 : (r * t0) ^ 2 = r ^ 2 * t0 ^ 2 := by ring
   rw [hrt2] at hdiff_nn
-  unfold sh_twoPt
+  unfold shTwoPt
   linarith [show t0 - r * t0 - ((cq_lo / 2) * t0 ^ 2 - (cq_lo / 2) * (r ^ 2 * t0 ^ 2)) =
     t0 * (1 - r) * (1 - (cq_lo / 2) * t0 * (1 + r)) by ring]
 
@@ -107,15 +111,15 @@ private theorem reg2_D_methodA {r t0 d dh w0_hi : ℝ}
     (hr0 : 0 ≤ r) (hr1 : r < 1) (ht0_pos : 0 < t0) (ht0_le : t0 ≤ 1 / 64)
     (hd0 : 0 < d) (hd_dh : d ≤ dh) (hdh : dh < 1 / 16)
     (hw0_pos : 0 < w0_hi)
-    (hw0 : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), w0_kern t ≤ w0_hi) :
+    (hw0 : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), w0Kern t ≤ w0_hi) :
     let p0 := 1 - t0 ^ 2
     let p1 := 1 - r ^ 2 * t0 ^ 2
     d * (1 - d) * t0 * (1 - r) ^ 2 *
-      (4 * (1 + r) ^ 2 * Kd_real dh (r ^ 2) 1 - w0_hi * t0 ^ 2 * (1 + r) / (1 - dh)) ≤
-      D_twoPt p0 p1 d ∧
-    d * (1 - d) * (1 - r ^ 2) ^ 2 * Kd_real dh (r ^ 2) 1 -
+      (4 * (1 + r) ^ 2 * KdReal dh (r ^ 2) 1 - w0_hi * t0 ^ 2 * (1 + r) / (1 - dh)) ≤
+      DTwoPt p0 p1 d ∧
+    d * (1 - d) * (1 - r ^ 2) ^ 2 * KdReal dh (r ^ 2) 1 -
       w0_hi * dh * t0 ^ 2 * (1 + r) * (1 - r) ^ 2 / 4 ≤
-      D_twoPt p0 p1 d / (4 * t0) := by
+      DTwoPt p0 p1 d / (4 * t0) := by
   set p0 := 1 - t0 ^ 2
   set p1 := 1 - r ^ 2 * t0 ^ 2
   set z := p1 - p0
@@ -132,15 +136,15 @@ private theorem reg2_D_methodA {r t0 d dh w0_hi : ℝ}
   have hsym := D_twoPt_symm_kd_eq hp0_pos.le hp01 hp1_le1 hd0 hd2
   have e1 : 1 - p1 = r ^ 2 * t0 ^ 2 := by dsimp [p1]; ring
   have e0 : 1 - p0 = t0 ^ 2 := by dsimp [p0]; ring
-  change D_twoPt p0 p1 d =
-    4 * d * (1 - d) * z ^ 2 * (Kd_real d (1 - p1) (1 - p0) + Kd_real d p0 p1) -
-    D_twoPt (1 - p1) (1 - p0) d at hsym
+  change DTwoPt p0 p1 d =
+    4 * d * (1 - d) * z ^ 2 * (KdReal d (1 - p1) (1 - p0) + KdReal d p0 p1) -
+    DTwoPt (1 - p1) (1 - p0) d at hsym
   rw [e1, e0, Kd_real_homog hd0.le hd2 hr0 ht0_pos] at hsym
-  have hkd_pq_pos : 0 < Kd_real d p0 p1 :=
+  have hkd_pq_pos : 0 < KdReal d p0 p1 :=
     Kd_real_pos hd0 hd2 hp0_pos.le hp01.le (hp0_pos.trans hp01)
-  have hkd_r_anti : Kd_real dh (r ^ 2) 1 ≤ Kd_real d (r ^ 2) 1 :=
+  have hkd_r_anti : KdReal dh (r ^ 2) 1 ≤ KdReal d (r ^ 2) 1 :=
     Kd_real_anti_d hd0 hd_dh hdh2 (sq_nonneg r) hr2_lt1.le one_pos
-  have hmir : D_twoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d ≤ w0_hi * d * z ^ 2 / (t0 * (1 + r)) := by
+  have hmir : DTwoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d ≤ w0_hi * d * z ^ 2 / (t0 * (1 + r)) := by
     have h := D_twoPt_le_of_neg_d2_le_div_sqrt (a := r ^ 2 * t0 ^ 2) (b := t0 ^ 2)
       (by positivity) (by nlinarith only [hr2_lt1, ht02_pos])
       (by nlinarith only [ht0_pos, ht0_le]) hd0.le hd2 hw0_pos.le (fun w hw => by
@@ -165,17 +169,17 @@ private theorem reg2_D_methodA {r t0 d dh w0_hi : ℝ}
   have h1md_pos : 0 < 1 - d := by linarith
   have h1pr_pos : 0 < 1 + r := by linarith
   have hD_ge_base :
-      4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * Kd_real dh (r ^ 2) 1 -
-      w0_hi * d * t0 ^ 3 * (1 - r) ^ 2 * (1 + r) ≤ D_twoPt p0 p1 d := by
-    have ht1 : 4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * Kd_real dh (r ^ 2) 1 ≤
-        4 * d * (1 - d) * z ^ 2 * (Kd_real d (r ^ 2) 1 / t0 ^ 3 + Kd_real d p0 p1) := by
-      have hsub1 : Kd_real dh (r ^ 2) 1 / t0 ^ 3 ≤ Kd_real d (r ^ 2) 1 / t0 ^ 3 + Kd_real d p0 p1
+      4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * KdReal dh (r ^ 2) 1 -
+      w0_hi * d * t0 ^ 3 * (1 - r) ^ 2 * (1 + r) ≤ DTwoPt p0 p1 d := by
+    have ht1 : 4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * KdReal dh (r ^ 2) 1 ≤
+        4 * d * (1 - d) * z ^ 2 * (KdReal d (r ^ 2) 1 / t0 ^ 3 + KdReal d p0 p1) := by
+      have hsub1 : KdReal dh (r ^ 2) 1 / t0 ^ 3 ≤ KdReal d (r ^ 2) 1 / t0 ^ 3 + KdReal d p0 p1
         := by
         linarith [div_le_div_of_nonneg_right hkd_r_anti (pow_pos ht0_pos 3).le]
-      calc 4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * Kd_real dh (r ^ 2) 1
-          = 4 * d * (1 - d) * z ^ 2 * (Kd_real dh (r ^ 2) 1 / t0 ^ 3) := by
+      calc 4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * KdReal dh (r ^ 2) 1
+          = 4 * d * (1 - d) * z ^ 2 * (KdReal dh (r ^ 2) 1 / t0 ^ 3) := by
             rw [hz_eq]; have ht_ne := ht0_pos.ne'; field_simp [ht_ne]
-        _ ≤ 4 * d * (1 - d) * z ^ 2 * (Kd_real d (r ^ 2) 1 / t0 ^ 3 + Kd_real d p0 p1) :=
+        _ ≤ 4 * d * (1 - d) * z ^ 2 * (KdReal d (r ^ 2) 1 / t0 ^ 3 + KdReal d p0 p1) :=
             mul_le_mul_of_nonneg_left hsub1
               (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hd0.le) h1md_pos.le) (sq_nonneg _))
     have ht2 : w0_hi * d * z ^ 2 / (t0 * (1 + r)) = w0_hi * d * t0 ^ 3 * (1 - r) ^ 2 * (1 + r) := by
@@ -197,8 +201,8 @@ private theorem reg2_D_methodA {r t0 d dh w0_hi : ℝ}
         _ ≤ d * (1 - d) * t0 * (1 - r) ^ 2 * (w0_hi * t0 ^ 2 * (1 + r) / (1 - dh)) :=
             mul_le_mul_of_nonneg_left hdiv
               (mul_nonneg (mul_nonneg (mul_nonneg hd0.le h1md_pos.le) ht0_pos.le) (sq_nonneg _))
-    have hid : d * (1 - d) * t0 * (1 - r) ^ 2 * (4 * (1 + r) ^ 2 * Kd_real dh (r ^ 2) 1) =
-        4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * Kd_real dh (r ^ 2) 1 := by ring
+    have hid : d * (1 - d) * t0 * (1 - r) ^ 2 * (4 * (1 + r) ^ 2 * KdReal dh (r ^ 2) 1) =
+        4 * d * (1 - d) * t0 * (1 - r ^ 2) ^ 2 * KdReal dh (r ^ 2) 1 := by ring
     linarith [hD_ge_base, hrem, hid]
   · -- Part 2: `lamBRaw / lam ≤ D_twoPt / (4 * t0)`
     rw [le_div_iff₀ (mul_pos (by norm_num) ht0_pos)]
@@ -216,34 +220,34 @@ private theorem reg2_Spair_methodA {al r t0 cg_hi : ℝ}
     (hal0 : 0 < al) (hal1 : al < 1)
     (hr0 : 0 ≤ r) (hr1 : r < 1) (ht0_pos : 0 < t0) (ht0_le : t0 ≤ 1 / 64)
     (hcg_pos : 0 < cg_hi)
-    (hcg : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), cg_kern t ≤ cg_hi) :
+    (hcg : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), cgKern t ≤ cg_hi) :
     (al * r + (1 - al)) * (1 - cg_hi * t0) ≤
-      Spair_twoPt al (1 - t0 ^ 2) (1 - r ^ 2 * t0 ^ 2) / (4 * t0) := by
+      SpairTwoPt al (1 - t0 ^ 2) (1 - r ^ 2 * t0 ^ 2) / (4 * t0) := by
   rw [le_div_iff₀ (mul_pos (by norm_num) ht0_pos)]
-  unfold Spair_twoPt
+  unfold SpairTwoPt
   have hrt_nn : 0 ≤ r * t0 := mul_nonneg hr0 ht0_pos.le
   have hrt_le : r * t0 ≤ t0 := by nlinarith
   have hrt2 : r ^ 2 * t0 ^ 2 = (r * t0) ^ 2 := by ring
   rw [hrt2, G_kern_corner_one hrt_nn ((hrt_le.trans ht0_le).trans (by norm_num)),
       G_kern_corner_one ht0_pos.le (ht0_le.trans (by norm_num))]
-  have hgt_eq : ∀ t : ℝ, gtilde_kern t = 4 * (1 - t * cg_kern t) := fun t => by
-    unfold gtilde_kern cg_kern; ring
+  have hgt_eq : ∀ t : ℝ, gtildeKern t = 4 * (1 - t * cgKern t) := fun t => by
+    unfold gtildeKern cgKern; ring
   rw [hgt_eq (r * t0), hgt_eq t0]
-  have hcg1 : (r * t0) * cg_kern (r * t0) ≤ cg_hi * t0 := by
-    calc (r * t0) * cg_kern (r * t0)
+  have hcg1 : (r * t0) * cgKern (r * t0) ≤ cg_hi * t0 := by
+    calc (r * t0) * cgKern (r * t0)
         ≤ (r * t0) * cg_hi := mul_le_mul_of_nonneg_left (hcg _ ⟨hrt_nn, hrt_le.trans ht0_le⟩) hrt_nn
       _ ≤ t0 * cg_hi := mul_le_mul_of_nonneg_right hrt_le hcg_pos.le
       _ = cg_hi * t0 := mul_comm _ _
-  have hcg2 : t0 * cg_kern t0 ≤ cg_hi * t0 := by
-    calc t0 * cg_kern t0 ≤ t0 * cg_hi :=
+  have hcg2 : t0 * cgKern t0 ≤ cg_hi * t0 := by
+    calc t0 * cgKern t0 ≤ t0 * cg_hi :=
           mul_le_mul_of_nonneg_left (hcg _ ⟨ht0_pos.le, ht0_le⟩) ht0_pos.le
       _ = cg_hi * t0 := mul_comm _ _
   have hterm1 : al * (r * t0 * (4 * (1 - cg_hi * t0))) ≤
-      al * (r * t0 * (4 * (1 - r * t0 * cg_kern (r * t0)))) :=
+      al * (r * t0 * (4 * (1 - r * t0 * cgKern (r * t0)))) :=
     mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left (by linarith) hrt_nn) hal0.le
   have hterm2 : (1 - al) * (t0 * (4 * (1 - cg_hi * t0))) ≤
-      (1 - al) * (t0 * (4 * (1 - t0 * cg_kern t0))) :=
+      (1 - al) * (t0 * (4 * (1 - t0 * cgKern t0))) :=
     mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left (by linarith) ht0_pos.le) (by linarith)
   linarith
@@ -260,7 +264,7 @@ private theorem reg2_amgm_bound {al r0 r dh : ℝ}
     let f2 := (1 + Real.sqrt (1 + (sq1q - 1) / 2)) / 2
     let prodLo := 1 / (f1 * f2)
     let c11 := 1 + 2 * Real.sqrt (al * (1 - al))
-    prodLo * c11 ≤ 4 * (1 + r) ^ 2 * Kd_real dh (r ^ 2) 1 * (al * r + (1 - al)) := by
+    prodLo * c11 ≤ 4 * (1 + r) ^ 2 * KdReal dh (r ^ 2) 1 * (al * r + (1 - al)) := by
   intro qHi sq1q f1 f2 prodLo c11
   have hr_pos : 0 < r := lt_of_lt_of_le hr0_pos hr0_r
   have h1mdh_pos : 0 < 1 - dh := by linarith
@@ -294,8 +298,8 @@ private theorem reg2_amgm_bound {al r0 r dh : ℝ}
     change 0 < (1 + Real.sqrt (1 + (sq1q - 1) / 2)) / 2
     linarith [Real.sqrt_nonneg (1 + (sq1q - 1) / 2)]
   -- Upper bound on the denominator of `Kd_real dh (r^2) 1`
-  have hkd_ge : ((1 + r) / r) * prodLo ≤ 4 * (1 + r) ^ 2 * Kd_real dh (r ^ 2) 1 := by
-    unfold Kd_real
+  have hkd_ge : ((1 + r) / r) * prodLo ≤ 4 * (1 + r) ^ 2 * KdReal dh (r ^ 2) 1 := by
+    unfold KdReal
     dsimp only
     set m := r ^ 2 * 1 + dh * (1 - dh) * (1 - r ^ 2) ^ 2
     have hm_eq : m = r ^ 2 * (1 + q) := by
@@ -370,7 +374,7 @@ private theorem reg2_amgm_bound {al r0 r dh : ℝ}
       ≤ prodLo * (((1 + r) / r) * (al * r + (1 - al))) :=
         mul_le_mul_of_nonneg_left hamgm hprod_pos.le
     _ = (((1 + r) / r) * prodLo) * (al * r + (1 - al)) := by ring
-    _ ≤ (4 * (1 + r) ^ 2 * Kd_real dh (r ^ 2) 1) * (al * r + (1 - al)) :=
+    _ ≤ (4 * (1 + r) ^ 2 * KdReal dh (r ^ 2) 1) * (al * r + (1 - al)) :=
         mul_le_mul_of_nonneg_right hkd_ge halLin_pos.le
 
 /-- Method B lower bound on `D_twoPt` using local `w0_hi` and `rem1` (plus `rem2` when `r0 > 0`). -/
@@ -379,16 +383,16 @@ private theorem reg2_D_methodB {r0 r t0a t0 t0b d dh w0_hi kd_lb kdPq_lb rem_val
     (ht0a_pos : 0 < t0a) (ht0a_t0 : t0a ≤ t0) (ht0_t0b : t0 ≤ t0b) (ht0b_le : t0b ≤ 1 / 8)
     (hd0 : 0 < d) (hd_dh : d ≤ dh) (hdh : dh < 1 / 16)
     (hw0_nn : 0 ≤ w0_hi)
-    (hw0 : ∀ t ∈ Set.Ioo (r * t0) t0, w0_kern t ≤ w0_hi)
-    (hkd : kd_lb ≤ Kd_real dh (r ^ 2) 1)
-    (hkdPq : kdPq_lb ≤ Kd_real dh (1 - t0 ^ 2) (1 - r ^ 2 * t0 ^ 2))
+    (hw0 : ∀ t ∈ Set.Ioo (r * t0) t0, w0Kern t ≤ w0_hi)
+    (hkd : kd_lb ≤ KdReal dh (r ^ 2) 1)
+    (hkdPq : kdPq_lb ≤ KdReal dh (1 - t0 ^ 2) (1 - r ^ 2 * t0 ^ 2))
     (hrem : rem_val = w0_hi * t0b ^ 2 / ((1 - dh) * (1 + r0)) ∨
             (0 < r0 ∧ rem_val = t0b ^ 3 * w0_hi / (2 * r0 * t0a))) :
     let p0 := 1 - t0 ^ 2
     let p1 := 1 - r ^ 2 * t0 ^ 2
     let z := p1 - p0
     d * (1 - d) * (z ^ 2 / t0 ^ 3) * (4 * kd_lb + 4 * t0a ^ 3 * kdPq_lb - rem_val) ≤
-      D_twoPt p0 p1 d := by
+      DTwoPt p0 p1 d := by
   intro p0 p1 z
   have hr_nn : 0 ≤ r := hr0_nn.trans hr0_r
   have ht0_pos : 0 < t0 := lt_of_lt_of_le ht0a_pos ht0a_t0
@@ -407,24 +411,24 @@ private theorem reg2_D_methodB {r0 r t0a t0 t0b d dh w0_hi kd_lb kdPq_lb rem_val
   have hsym := D_twoPt_symm_kd_eq hp0_pos.le hp01 hp1_le1 hd0 hd2
   have e1 : 1 - p1 = r ^ 2 * t0 ^ 2 := by change 1 - (1 - r ^ 2 * t0 ^ 2) = _; ring
   have e0 : 1 - p0 = t0 ^ 2 := by change 1 - (1 - t0 ^ 2) = _; ring
-  change D_twoPt p0 p1 d =
-    4 * d * (1 - d) * z ^ 2 * (Kd_real d (1 - p1) (1 - p0) + Kd_real d p0 p1) -
-    D_twoPt (1 - p1) (1 - p0) d at hsym
+  change DTwoPt p0 p1 d =
+    4 * d * (1 - d) * z ^ 2 * (KdReal d (1 - p1) (1 - p0) + KdReal d p0 p1) -
+    DTwoPt (1 - p1) (1 - p0) d at hsym
   rw [e1, e0, Kd_real_homog hd0.le hd2 hr_nn ht0_pos] at hsym
   -- `Kd_real` lower bounds
-  have hkd_le : kd_lb ≤ Kd_real d (r ^ 2) 1 :=
+  have hkd_le : kd_lb ≤ KdReal d (r ^ 2) 1 :=
     hkd.trans (Kd_real_anti_d hd0 hd_dh hdh2 (sq_nonneg r) hr2_lt1.le one_pos)
-  have hkdPq_le : kdPq_lb ≤ Kd_real d p0 p1 :=
+  have hkdPq_le : kdPq_lb ≤ KdReal d p0 p1 :=
     hkdPq.trans (Kd_real_anti_d hd0 hd_dh hdh2 hp0_pos.le hp01.le (hp0_pos.trans hp01))
-  have hkdPq_pos : 0 < Kd_real d p0 p1 :=
+  have hkdPq_pos : 0 < KdReal d p0 p1 :=
     Kd_real_pos hd0 hd2 hp0_pos.le hp01.le (hp0_pos.trans hp01)
   have ht0a3_le : 4 * t0a ^ 3 ≤ 4 * t0 ^ 3 :=
     mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht0a_pos.le ht0a_t0 3) (by norm_num)
-  have hterm_pq : (4 * t0a ^ 3) * kdPq_lb ≤ (4 * t0 ^ 3) * Kd_real d p0 p1 :=
+  have hterm_pq : (4 * t0a ^ 3) * kdPq_lb ≤ (4 * t0 ^ 3) * KdReal d p0 p1 :=
     mul_le_mul_of_nonneg_right_val (by positivity) ht0a3_le hkdPq_le hkdPq_pos.le
   -- Upper bound on `D_mir := D_twoPt (r^2 t0^2) (t0^2) d`
   have hd2_mir : ∀ w ∈ Set.Ioo (r ^ 2 * t0 ^ 2) (t0 ^ 2),
-      -deriv (deriv G_kern) w ≤ w0_hi / Real.sqrt w := by
+      -deriv (deriv GKern) w ≤ w0_hi / Real.sqrt w := by
     intro w hw
     have hw_pos : 0 < w := lt_of_le_of_lt (by positivity) hw.1
     set tw := Real.sqrt w
@@ -443,7 +447,7 @@ private theorem reg2_D_methodB {r0 r t0a t0 t0b d dh w0_hi kd_lb kdPq_lb rem_val
     rw [htw_sq] at hd2_eq; rw [hd2_eq]
     exact div_le_div_of_nonneg_right (hw0 tw ⟨htw_gt, htw_lt⟩) htw_pos.le
   have h1md_pos : 0 < 1 - d := by linarith only [hd2]
-  have hmir_le : D_twoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d ≤ d * (1 - d) * (z ^ 2 / t0 ^ 3) * rem_val :=
+  have hmir_le : DTwoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d ≤ d * (1 - d) * (z ^ 2 / t0 ^ 3) * rem_val :=
     by
     rcases hrem with rfl | ⟨hr0_pos, rfl⟩
     · -- `rem1`: `w0_hi * t0b^2 / ((1 - dh) * (1 + r0))`
@@ -467,7 +471,7 @@ private theorem reg2_D_methodB {r0 r t0a t0 t0b d dh w0_hi kd_lb kdPq_lb rem_val
           w0_hi * t0b ^ 2 / ((1 - dh) * (1 + r0)) := by
         rw [div_le_div_iff₀ (mul_pos h1md_pos h1pr_pos) (mul_pos h1mdh_pos h1pr0_pos)]
         exact mul_le_mul hnum hden (mul_pos h1mdh_pos h1pr0_pos).le (by positivity)
-      calc D_twoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d
+      calc DTwoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d
           ≤ w0_hi * d * z ^ 2 / (t0 + r * t0) := hm1
         _ = d * (1 - d) * (z ^ 2 / t0 ^ 3) * (w0_hi * t0 ^ 2 / ((1 - d) * (1 + r))) := by
             have ht_ne := ht0_pos.ne'
@@ -509,7 +513,7 @@ private theorem reg2_D_methodB {r0 r t0a t0 t0b d dh w0_hi kd_lb kdPq_lb rem_val
           _ ≤ (2 * r * w0_hi) * t0b ^ 3 :=
               mul_le_mul h2rw ht03_le (by positivity) (by positivity)
           _ = t0b ^ 3 * w0_hi * (2 * r) := by ring
-      calc D_twoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d
+      calc DTwoPt (r ^ 2 * t0 ^ 2) (t0 ^ 2) d
           ≤ (1 / 2) * d * (1 - d) * z ^ 2 * (w0_hi / (r * t0)) := hm2
         _ = d * (1 - d) * (z ^ 2 / t0 ^ 3) * (w0_hi * t0 ^ 2 / (2 * r)) := by
             have ht_ne := ht0_pos.ne'; have hr_ne := hr_pos.ne'
@@ -521,15 +525,15 @@ private theorem reg2_D_methodB {r0 r t0a t0 t0b d dh w0_hi kd_lb kdPq_lb rem_val
   have hfac_nn : 0 ≤ d * (1 - d) * (z ^ 2 / t0 ^ 3) :=
     mul_nonneg (mul_nonneg hd0.le h1md_pos.le) (div_nonneg (sq_nonneg _) (by positivity))
   have hmain : d * (1 - d) * (z ^ 2 / t0 ^ 3) * (4 * kd_lb + 4 * t0a ^ 3 * kdPq_lb) ≤
-      4 * d * (1 - d) * z ^ 2 * (Kd_real d (r ^ 2) 1 / t0 ^ 3 + Kd_real d p0 p1) := by
+      4 * d * (1 - d) * z ^ 2 * (KdReal d (r ^ 2) 1 / t0 ^ 3 + KdReal d p0 p1) := by
     have hsum : 4 * kd_lb + 4 * t0a ^ 3 * kdPq_lb ≤
-        4 * Kd_real d (r ^ 2) 1 + 4 * t0 ^ 3 * Kd_real d p0 p1 := by linarith only [hkd_le,
+        4 * KdReal d (r ^ 2) 1 + 4 * t0 ^ 3 * KdReal d p0 p1 := by linarith only [hkd_le,
           hterm_pq]
     calc d * (1 - d) * (z ^ 2 / t0 ^ 3) * (4 * kd_lb + 4 * t0a ^ 3 * kdPq_lb)
-        ≤ d * (1 - d) * (z ^ 2 / t0 ^ 3) * (4 * Kd_real d (r ^ 2) 1 + 4 * t0 ^ 3 * Kd_real d p0 p1)
+        ≤ d * (1 - d) * (z ^ 2 / t0 ^ 3) * (4 * KdReal d (r ^ 2) 1 + 4 * t0 ^ 3 * KdReal d p0 p1)
           :=
           mul_le_mul_of_nonneg_left hsum hfac_nn
-      _ = 4 * d * (1 - d) * z ^ 2 * (Kd_real d (r ^ 2) 1 / t0 ^ 3 + Kd_real d p0 p1) := by
+      _ = 4 * d * (1 - d) * z ^ 2 * (KdReal d (r ^ 2) 1 / t0 ^ 3 + KdReal d p0 p1) := by
           have ht_ne := ht0_pos.ne'; field_simp [ht_ne]
   linarith only [hsym, hmain, hmir_le]
 
@@ -537,14 +541,14 @@ private theorem reg2_D_methodB {r0 r t0a t0 t0b d dh w0_hi kd_lb kdPq_lb rem_val
 private theorem reg2_sh_methodB {r0 r t0a t0 t0b gp_lb : ℝ}
     (hr0_nn : 0 ≤ r0) (hr0_r : r0 ≤ r) (hr1 : r < 1)
     (ht0a_pos : 0 < t0a) (ht0a_t0 : t0a ≤ t0) (ht0_t0b : t0 ≤ t0b) (ht0b_le : t0b ≤ 1 / 8)
-    (hgp : gp_lb ≤ G_deriv1 (t0b ^ 2)) :
+    (hgp : gp_lb ≤ GDeriv1 (t0b ^ 2)) :
     let p0 := 1 - t0 ^ 2
     let p1 := 1 - r ^ 2 * t0 ^ 2
     let z := p1 - p0
-    sh_twoPt p0 p1 / (z / t0) ≤
-      (1 / (cL_real * (1 + r0)) -
-       t0a / (cL_real * (Real.sqrt (1 - t0a ^ 2) + Real.sqrt (1 - (r0 * t0a) ^ 2)))) +
-      t0b * (1 - gp_lb / (4 * cL_real)) := by
+    shTwoPt p0 p1 / (z / t0) ≤
+      (1 / (cLReal * (1 + r0)) -
+       t0a / (cLReal * (Real.sqrt (1 - t0a ^ 2) + Real.sqrt (1 - (r0 * t0a) ^ 2)))) +
+      t0b * (1 - gp_lb / (4 * cLReal)) := by
   intro p0 p1 z
   have hr_nn : 0 ≤ r := hr0_nn.trans hr0_r
   have ht0_pos : 0 < t0 := lt_of_lt_of_le ht0a_pos ht0a_t0
@@ -558,12 +562,12 @@ private theorem reg2_sh_methodB {r0 r t0a t0 t0b gp_lb : ℝ}
   have e1 : 1 - p1 = (r * t0) ^ 2 := by change 1 - (1 - r ^ 2 * t0 ^ 2) = _; ring
   have hz_ne : z ≠ 0 := (sub_pos.mpr hp01).ne'
   have ht_ne : t0 ≠ 0 := ht0_pos.ne'
-  have hdiv_eq : sh_twoPt p0 p1 / (z / t0) = t0 * (sh_twoPt p0 p1 / z) := by field_simp [hz_ne,
+  have hdiv_eq : shTwoPt p0 p1 / (z / t0) = t0 * (shTwoPt p0 p1 / z) := by field_simp [hz_ne,
     ht_ne]
   rw [hdiv_eq, hsh_id, e0, e1, Real.sqrt_sq ht0_pos.le, Real.sqrt_sq (mul_nonneg hr_nn ht0_pos.le)]
   -- Term 1: `t0 / (cL * (t0 + r * t0)) = 1 / (cL * (1 + r)) ≤ 1 / (cL * (1 + r0))`
-  have ht1 : t0 * (1 / (cL_real * (t0 + r * t0))) ≤ 1 / (cL_real * (1 + r0)) := by
-    have heq : t0 * (1 / (cL_real * (t0 + r * t0))) = 1 / (cL_real * (1 + r)) := by
+  have ht1 : t0 * (1 / (cLReal * (t0 + r * t0))) ≤ 1 / (cLReal * (1 + r0)) := by
+    have heq : t0 * (1 / (cLReal * (t0 + r * t0))) = 1 / (cLReal * (1 + r)) := by
       have ht_ne := ht0_pos.ne'
       have hcL_ne := cL_real_pos.ne'
       have h1pr_ne : 1 + r ≠ 0 := by linarith
@@ -586,8 +590,8 @@ private theorem reg2_sh_methodB {r0 r t0a t0 t0b gp_lb : ℝ}
       (Real.sqrt_le_sqrt (by change 1 - r ^ 2 * t0 ^ 2 ≤ _; linarith))
   have hden_lo_pos : 0 < Real.sqrt (1 - t0a ^ 2) + Real.sqrt (1 - (r0 * t0a) ^ 2) :=
     lt_of_lt_of_le hden_pq_pos hden_lo_ge
-  have ht2 : t0a / (cL_real * (Real.sqrt (1 - t0a ^ 2) + Real.sqrt (1 - (r0 * t0a) ^ 2))) ≤
-      t0 * (1 / (cL_real * (Real.sqrt p0 + Real.sqrt p1))) := by
+  have ht2 : t0a / (cLReal * (Real.sqrt (1 - t0a ^ 2) + Real.sqrt (1 - (r0 * t0a) ^ 2))) ≤
+      t0 * (1 / (cLReal * (Real.sqrt p0 + Real.sqrt p1))) := by
     rw [mul_one_div, div_le_div_iff₀ (mul_pos cL_real_pos hden_lo_pos) (mul_pos cL_real_pos
       hden_pq_pos)]
     exact mul_le_mul ht0a_t0 (mul_le_mul_of_nonneg_left hden_lo_ge cL_real_pos.le)
@@ -597,16 +601,16 @@ private theorem reg2_sh_methodB {r0 r t0a t0 t0b gp_lb : ℝ}
   have hξ_t0b : ξ ≤ t0b ^ 2 := by
     rw [e0] at hξ; exact hξ.2.le.trans (pow_le_pow_left₀ ht0_pos.le ht0_t0b 2)
   have ht0b2_lt1 : t0b ^ 2 < 1 := by nlinarith
-  have hgp_le : gp_lb ≤ G_deriv1 ξ :=
+  have hgp_le : gp_lb ≤ GDeriv1 ξ :=
     hgp.trans (G_deriv1_strictAntiOn.antitoneOn
       ⟨hξ0, lt_of_le_of_lt hξ_t0b ht0b2_lt1⟩ ⟨sq_nonneg _, ht0b2_lt1⟩ hξ_t0b)
-  have hd_le_4L : G_deriv1 ξ ≤ 4 * cL_real :=
+  have hd_le_4L : GDeriv1 ξ ≤ 4 * cLReal :=
     G_deriv1_le_fourL hξ0 (lt_of_le_of_lt hξ_t0b ht0b2_lt1)
-  have hfac_nn : 0 ≤ 1 - G_deriv1 ξ / (4 * cL_real) := by
+  have hfac_nn : 0 ≤ 1 - GDeriv1 ξ / (4 * cLReal) := by
     rw [sub_nonneg, div_le_one four_cL_real_pos]; exact hd_le_4L
-  have hfac_le : 1 - G_deriv1 ξ / (4 * cL_real) ≤ 1 - gp_lb / (4 * cL_real) := by
+  have hfac_le : 1 - GDeriv1 ξ / (4 * cLReal) ≤ 1 - gp_lb / (4 * cLReal) := by
     linarith [div_le_div_of_nonneg_right hgp_le four_cL_real_pos.le]
-  have ht3 : t0 * (1 - G_deriv1 ξ / (4 * cL_real)) ≤ t0b * (1 - gp_lb / (4 * cL_real)) :=
+  have ht3 : t0 * (1 - GDeriv1 ξ / (4 * cLReal)) ≤ t0b * (1 - gp_lb / (4 * cLReal)) :=
     mul_le_mul ht0_t0b hfac_le hfac_nn (ht0_pos.le.trans ht0_t0b)
   linarith
 
@@ -618,7 +622,7 @@ private theorem firstMethodLambdaEnclosure (b : BandSpec) (r0 r1 t0a t0b dlS dhS
     let qp0 : ℝ := 1 - qt0 ^ 2;
     let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
     ∀ (_hqr2_lt1 : qr ^ 2 < 1),
-    ∀ (_hD_nn : 0 ≤ D_twoPt qp0 qp1 qd),
+    ∀ (_hD_nn : 0 ≤ DTwoPt qp0 qp1 qd),
     ∀ (_hlam_pos : 0 < b.lamR),
     ∀ (_hmem_dl : Bmem dlS dlS.mid),
     ∀ (_hmem_dh : Bmem dhS dhS.mid),
@@ -626,10 +630,10 @@ private theorem firstMethodLambdaEnclosure (b : BandSpec) (r0 r1 t0a t0b dlS dhS
     ∀ (_hmem_t0Iv : Bmem (t0a.hull t0b) qt0),
     ∀ (w0s_ub : ℝ),
     ∀ (_hmem_w0s : Bmem fastCT0Small.w0Hi w0s_ub),
-    ∀ (_hmem_kd : Bmem (KdRArb (r0.hull r1) dhS) (Kd_real dhS.mid (qr ^ 2) 1)),
-    ∀ (_hD_A2 : qd * (1 - qd) * (1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+    ∀ (_hmem_kd : Bmem (KdRArb (r0.hull r1) dhS) (KdReal dhS.mid (qr ^ 2) 1)),
+    ∀ (_hD_A2 : qd * (1 - qd) * (1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
         w0s_ub * dhS.mid * qt0 ^ 2 * (1 + qr) * (1 - qr) ^ 2 / 4 ≤
-      D_twoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd / (4 * qt0)),
+      DTwoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd / (4 * qt0)),
     ∀ (lamBRaw : B),
     ∀ (_hlamBRaw_eq : (if dlS.exactEq B.zero = true then B.zero
       else
@@ -646,11 +650,11 @@ private theorem firstMethodLambdaEnclosure (b : BandSpec) (r0 r1 t0a t0b dlS dhS
     ∀ (_hlamB_eq : (if lamBRaw.nonneg = true then lamBRaw else B.zero) = lamB),
     ∃ lamB_val,
       Bmem lamB lamB_val ∧
-        0 ≤ lamB_val ∧ lamB_val ≤ b.lamR * D_twoPt qp0 qp1 qd / (4 * qt0) := by
+        0 ≤ lamB_val ∧ lamB_val ≤ b.lamR * DTwoPt qp0 qp1 qd / (4 * qt0) := by
   intro qp0 qp1 hqr2_lt1 hD_nn hlam_pos hmem_dl hmem_dh hmem_rIv hmem_t0Iv w0s_ub hmem_w0s hmem_kd
     hD_A2 lamBRaw hlamBRaw_eq lamB hlamB_eq
   rw [← hlamB_eq]
-  have hzero_le : 0 ≤ b.lamR * D_twoPt qp0 qp1 qd / (4 * qt0) :=
+  have hzero_le : 0 ≤ b.lamR * DTwoPt qp0 qp1 qd / (4 * qt0) :=
     div_nonneg (mul_nonneg hlam_pos.le hD_nn) (mul_pos (by norm_num) hqt0_pos).le
   by_cases hnnB : B.nonneg lamBRaw = true
   · rw [ite_eq_left hnnB]
@@ -659,7 +663,7 @@ private theorem firstMethodLambdaEnclosure (b : BandSpec) (r0 r1 t0a t0b dlS dhS
     · rw [ite_eq_left hdz]; exact ⟨0, Bmem_zero, le_rfl, hzero_le⟩
     · rw [ite_eq_right hdz] at hnnB ⊢
       set raw_val :=
-        ((b.lamR * dlS.mid) * (1 - dlS.mid)) * ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2)
+        ((b.lamR * dlS.mid) * (1 - dlS.mid)) * ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2)
           1) -
         (((b.lamR * w0s_ub) * (dhS.mid * qt0 ^ 2)) * ((1 + qr) * (1 - qr) ^ 2)) / 4
       have hmem_raw : Bmem _ raw_val :=
@@ -678,26 +682,26 @@ private theorem firstMethodLambdaEnclosure (b : BandSpec) (r0 r1 t0a t0b dlS dhS
         mul_le_mul_of_nonneg_left (dl_one_sub_dl_le_d_one_sub_d hdl_qd hqd0.le hqd2)
           hlam_pos.le
       have hkd_pos := Kd_real_pos hdh_pos hdh2 (sq_nonneg qr) hqr2_lt1.le one_pos
-      have ht1 : ((b.lamR * dlS.mid) * (1 - dlS.mid)) * ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid
+      have ht1 : ((b.lamR * dlS.mid) * (1 - dlS.mid)) * ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid
         (qr ^ 2) 1) ≤
-          (b.lamR * (qd * (1 - qd))) * ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1) := by
-        calc ((b.lamR * dlS.mid) * (1 - dlS.mid)) * ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr
+          (b.lamR * (qd * (1 - qd))) * ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1) := by
+        calc ((b.lamR * dlS.mid) * (1 - dlS.mid)) * ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr
           ^ 2) 1)
-            = ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1) * (b.lamR * (dlS.mid * (1 -
+            = ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1) * (b.lamR * (dlS.mid * (1 -
               dlS.mid))) := by ring
-          _ ≤ ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1) * (b.lamR * (qd * (1 - qd)))
+          _ ≤ ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1) * (b.lamR * (qd * (1 - qd)))
             :=
               mul_le_mul_of_nonneg_right_val
                 (mul_nonneg (sq_nonneg _) hkd_pos.le) le_rfl hdl_le
                 (mul_nonneg hlam_pos.le (mul_nonneg hqd0.le (by linarith only [hqd2])))
-          _ = (b.lamR * (qd * (1 - qd))) * ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1)
+          _ = (b.lamR * (qd * (1 - qd))) * ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1)
             := by ring
       have hmul_A2 := mul_le_mul_of_nonneg_left hD_A2 hlam_pos.le
-      have hrw : b.lamR * (D_twoPt qp0 qp1 qd / (4 * qt0)) =
-          b.lamR * D_twoPt qp0 qp1 qd / (4 * qt0) := (mul_div_assoc _ _ _).symm
-      have hexp : b.lamR * (qd * (1 - qd) * (1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+      have hrw : b.lamR * (DTwoPt qp0 qp1 qd / (4 * qt0)) =
+          b.lamR * DTwoPt qp0 qp1 qd / (4 * qt0) := (mul_div_assoc _ _ _).symm
+      have hexp : b.lamR * (qd * (1 - qd) * (1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
           w0s_ub * dhS.mid * qt0 ^ 2 * (1 + qr) * (1 - qr) ^ 2 / 4) =
-          (b.lamR * (qd * (1 - qd))) * ((1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1) -
+          (b.lamR * (qd * (1 - qd))) * ((1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1) -
           (((b.lamR * w0s_ub) * (dhS.mid * qt0 ^ 2)) * ((1 + qr) * (1 - qr) ^ 2)) / 4 := by
             ring
       dsimp only [raw_val, qp0, qp1] at hmul_A2 ⊢
@@ -719,32 +723,32 @@ private theorem firstMethodConclude
     (hD_nn :
       let qp0 : ℝ := 1 - qt0 ^ 2;
       let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
-      0 ≤ D_twoPt qp0 qp1 qd)
+      0 ≤ DTwoPt qp0 qp1 qd)
     (hsh_nn :
       let qp0 : ℝ := 1 - qt0 ^ 2;
       let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
-      0 ≤ sh_twoPt qp0 qp1)
+      0 ≤ shTwoPt qp0 qp1)
     (klo_val : ℝ)
     (hklo_pos : 0 < klo_val)
-    (hs2_le : s_real qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val)
+    (hs2_le : sReal qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val)
     (hqt0_64 : qt0 ≤ 1 / 64)
     (w0s_ub : ℝ)
     (cgs_ub : ℝ)
     (cqs_lb : ℝ)
-    (hcqs_bd : ∀ t ∈ Set.Icc 0 (1 / 64), cqs_lb ≤ cq_kern t)
+    (hcqs_bd : ∀ t ∈ Set.Icc 0 (1 / 64), cqs_lb ≤ cqKern t)
     (lamB_val : ℝ)
     (hD_A1 :
-      let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+      let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
         w0s_ub * qt0 ^ 2 * (1 + qr) / (1 - dhS.mid);
       qd * (1 - qd) * qt0 * (1 - qr) ^ 2 * dFac1_val ≤
-        D_twoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd)
+        DTwoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd)
     (shFac : B)
     (dFac1 : B)
     (hmem_shFac :
       let shFac_val : ℝ := 1 - cqs_lb / 2 * qt0 * (1 + qr);
       Bmem shFac shFac_val)
     (hmem_dFac1 :
-      let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+      let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
         w0s_ub * qt0 ^ 2 * (1 + qr) / (1 - dhS.mid);
       Bmem dFac1 dFac1_val)
     (hsFac1_pos :
@@ -759,11 +763,11 @@ private theorem firstMethodConclude
       let cgFac_val : ℝ := 1 - cgs_ub * qt0;
       let sFac1_val : ℝ := alLin_val * cgFac_val + lamB_val;
       4 * qt0 * sFac1_val ≤
-        Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) :
+        SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) :
     let qp0 : ℝ := 1 - qt0 ^ 2;
     let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
     let shFac_val : ℝ := 1 - cqs_lb / 2 * qt0 * (1 + qr);
-    let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+    let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
       w0s_ub * qt0 ^ 2 * (1 + qr) / (1 - dhS.mid);
     let alLin_val : ℝ := b.alR * qr + (1 - b.alR);
     let cgFac_val : ℝ := 1 - cgs_ub * qt0;
@@ -772,50 +776,50 @@ private theorem firstMethodConclude
       shFac.pos = true →
         dFac1.nonneg = true →
           num_val ≤ dFac1_val * sFac1_val →
-            b.muR < klo_val * cL_real ^ 2 * num_val / shFac_val ^ 2 →
-              b.muR * s_real qd ^ 2 * sh_twoPt qp0 qp1 ^ 2 ≤
-                D_twoPt qp0 qp1 qd *
-                  (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) := by
+            b.muR < klo_val * cLReal ^ 2 * num_val / shFac_val ^ 2 →
+              b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
+                DTwoPt qp0 qp1 qd *
+                  (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
   let qp0 : ℝ := 1 - qt0 ^ 2
   let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2
   let shFac_val : ℝ := 1 - cqs_lb / 2 * qt0 * (1 + qr)
-  let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+  let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
     w0s_ub * qt0 ^ 2 * (1 + qr) / (1 - dhS.mid)
   let alLin_val : ℝ := b.alR * qr + (1 - b.alR)
   let cgFac_val : ℝ := 1 - cgs_ub * qt0
   let sFac1_val : ℝ := alLin_val * cgFac_val + lamB_val
-  change 0 ≤ D_twoPt qp0 qp1 qd at hD_nn
-  change 0 ≤ sh_twoPt qp0 qp1 at hsh_nn
+  change 0 ≤ DTwoPt qp0 qp1 qd at hD_nn
+  change 0 ≤ shTwoPt qp0 qp1 at hsh_nn
   change qd * (1 - qd) * qt0 * (1 - qr) ^ 2 * dFac1_val ≤
-    D_twoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd at hD_A1
+    DTwoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd at hD_A1
   change Bmem shFac shFac_val at hmem_shFac
   change Bmem dFac1 dFac1_val at hmem_dFac1
   change 0 < sFac1_val at hsFac1_pos
   change 4 * qt0 * sFac1_val ≤
-    Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd at hSp_A
+    SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd at hSp_A
   change ∀ (num_val : ℝ),
     shFac.pos = true →
       dFac1.nonneg = true →
         num_val ≤ dFac1_val * sFac1_val →
-          b.muR < klo_val * cL_real ^ 2 * num_val / shFac_val ^ 2 →
-            b.muR * s_real qd ^ 2 * sh_twoPt qp0 qp1 ^ 2 ≤
-              D_twoPt qp0 qp1 qd *
-                (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd)
+          b.muR < klo_val * cLReal ^ 2 * num_val / shFac_val ^ 2 →
+            b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
+              DTwoPt qp0 qp1 qd *
+                (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd)
   intro num_val hshPosB hdFacNnB hnum_le hmu_lt
   have hshFac_pos : 0 < shFac_val := B.pos_sound hshPosB hmem_shFac
   have hdFac1_nn : 0 ≤ dFac1_val := B.nonneg_sound hdFacNnB hmem_dFac1
   have hsh_A := reg2_sh_methodA hqr0 hqr1 hqt0_pos hqt0_64 hcqs_bd
-  have hsh_le : sh_twoPt qp0 qp1 ≤ qt0 * (1 - qr) * shFac_val / cL_real := by
+  have hsh_le : shTwoPt qp0 qp1 ≤ qt0 * (1 - qr) * shFac_val / cLReal := by
     rw [le_div_iff₀ cL_real_pos, mul_comm]; exact hsh_A
-  have hsh2_le : (sh_twoPt qp0 qp1) ^ 2 ≤ qt0 ^ 2 * (1 - qr) ^ 2 * shFac_val ^ 2 / cL_real
+  have hsh2_le : (shTwoPt qp0 qp1) ^ 2 ≤ qt0 ^ 2 * (1 - qr) ^ 2 * shFac_val ^ 2 / cLReal
     ^ 2 := by
-    calc (sh_twoPt qp0 qp1) ^ 2
-        ≤ (qt0 * (1 - qr) * shFac_val / cL_real) ^ 2 := pow_le_pow_left₀ hsh_nn hsh_le 2
-      _ = qt0 ^ 2 * (1 - qr) ^ 2 * shFac_val ^ 2 / cL_real ^ 2 := by ring
+    calc (shTwoPt qp0 qp1) ^ 2
+        ≤ (qt0 * (1 - qr) * shFac_val / cLReal) ^ 2 := pow_le_pow_left₀ hsh_nn hsh_le 2
+      _ = qt0 ^ 2 * (1 - qr) ^ 2 * shFac_val ^ 2 / cLReal ^ 2 := by ring
   have hprod_D_Sp :
       4 * qd * (1 - qd) * qt0 ^ 2 * (1 - qr) ^ 2 * (dFac1_val * sFac1_val) ≤
-      D_twoPt qp0 qp1 qd * (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) := by
-    have hD_lo' : qd * (1 - qd) * qt0 * (1 - qr) ^ 2 * dFac1_val ≤ D_twoPt qp0 qp1 qd :=
+      DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
+    have hD_lo' : qd * (1 - qd) * qt0 * (1 - qr) ^ 2 * dFac1_val ≤ DTwoPt qp0 qp1 qd :=
       hD_A1
     have hlhs_nn : 0 ≤ qd * (1 - qd) * qt0 * (1 - qr) ^ 2 * dFac1_val :=
       mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hqd0.le (by linarith only [hqd2]))
@@ -824,17 +828,17 @@ private theorem firstMethodConclude
     calc 4 * qd * (1 - qd) * qt0 ^ 2 * (1 - qr) ^ 2 * (dFac1_val * sFac1_val)
         = (qd * (1 - qd) * qt0 * (1 - qr) ^ 2 * dFac1_val) * (4 * qt0 * sFac1_val) := by
           ring
-      _ ≤ D_twoPt qp0 qp1 qd * (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) :=
+      _ ≤ DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) :=
           mul_le_mul hD_lo' hSp_A (mul_pos (mul_pos (by norm_num) hqt0_pos) hsFac1_pos).le
             hD_nn
-  set lb_val := ((klo_val * cL_real ^ 2) * num_val) / shFac_val ^ 2
+  set lb_val := ((klo_val * cLReal ^ 2) * num_val) / shFac_val ^ 2
   have hlb_pos : 0 ≤ lb_val := (hb.mu_pos.trans hmu_lt).le
-  calc b.muR * (s_real qd) ^ 2 * (sh_twoPt qp0 qp1) ^ 2
-      ≤ lb_val * (s_real qd) ^ 2 * (sh_twoPt qp0 qp1) ^ 2 :=
+  calc b.muR * (sReal qd) ^ 2 * (shTwoPt qp0 qp1) ^ 2
+      ≤ lb_val * (sReal qd) ^ 2 * (shTwoPt qp0 qp1) ^ 2 :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hmu_lt.le (sq_nonneg _))
           (sq_nonneg _)
     _ ≤ lb_val * (4 * qd * (1 - qd) / klo_val) *
-        (qt0 ^ 2 * (1 - qr) ^ 2 * shFac_val ^ 2 / cL_real ^ 2) := by
+        (qt0 ^ 2 * (1 - qr) ^ 2 * shFac_val ^ 2 / cLReal ^ 2) := by
         have h1 : 0 ≤ 4 * qd * (1 - qd) / klo_val :=
           div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hqd0.le) (by linarith only
             [hqd2])) hklo_pos.le
@@ -850,7 +854,7 @@ private theorem firstMethodConclude
         mul_le_mul_of_nonneg_left hnum_le
           (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hqd0.le)
             (by linarith only [hqd2])) (sq_nonneg _)) (sq_nonneg _))
-    _ ≤ D_twoPt qp0 qp1 qd * (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) :=
+    _ ≤ DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) :=
         hprod_D_Sp
 
 private theorem differenceEvaluatorEnclosure (p0 p1 : ℝ) (_hp : 63 / 64 ≤ p0 ∧ p0 ≤ p1 ∧ p1 ≤ 1)
@@ -873,7 +877,7 @@ private theorem differenceEvaluatorEnclosure (p0 p1 : ℝ) (_hp : 63 / 64 ≤ p0
     ∀ (_hkdPq_eq : KdAbArb ((B.one.sub t0b.sq).hull (B.one.sub t0a.sq))
         ((B.one.sub (r1.mul t0b).sq).hull (B.one.sub (r0.mul t0a).sq)) dhS =
       kdPq),
-    Bmem kdPq (Kd_real dhS.mid qp0 qp1) := by
+    Bmem kdPq (KdReal dhS.mid qp0 qp1) := by
   intro qp0 qp1 hqp0_pos hqp01 hqp1_le1 hmem_r0 hmem_r1 hmem_t0a hmem_t0b hmem_dh ht0a_pos kdPq
     hkdPq_eq
   rw [← hkdPq_eq]
@@ -937,16 +941,16 @@ private theorem secondMethodRemainderEnclosure (b : BandSpec)
     ∀ (_hok_kdPq : kdPq.ok = true),
     ∀ (_hok_remUse : remUse.ok = true),
     ∀ (_hw0w_nn : 0 ≤ w0w.ubOf),
-    ∀ (_hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0_kern t ≤ w0w.ubOf),
-    ∀ (_hmem_kd : Bmem kd (Kd_real dhS.mid (qr ^ 2) 1)),
-    ∀ (_hmem_kdPq : Bmem kdPq (Kd_real dhS.mid qp0 qp1)),
+    ∀ (_hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0Kern t ≤ w0w.ubOf),
+    ∀ (_hmem_kd : Bmem kd (KdReal dhS.mid (qr ^ 2) 1)),
+    ∀ (_hmem_kdPq : Bmem kdPq (KdReal dhS.mid qp0 qp1)),
     ∀ (_hrem1_ub : w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)) ≤ rem1_raw.ubOf),
     ∃ remUse_val,
       Bmem remUse remUse_val ∧
         dPol.ok = true ∧
           qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) *
               (4 * kd.lbOf + 4 * t0a.mid ^ 3 * kdPq.lbOf - remUse_val) ≤
-            D_twoPt qp0 qp1 qd := by
+            DTwoPt qp0 qp1 qd := by
   intro qp0 qp1 qz hmem_r0 hmem_t0a hmem_t0b ht0a_pos kd kdPq w0w rem1_raw rem2_raw hrem2_eq
     remUse hremUse_eq dPol hok_dPol hok_kd hok_kdPq hok_remUse hw0w_nn hw0w_bd hmem_kd hmem_kdPq
     hrem1_ub
@@ -1007,7 +1011,7 @@ private theorem secondMethodPairLowerBound (b : BandSpec) (r0 r1 t0a t0b : B) (q
     ∀ (_hok_gT : (gtildeVal t0b).ok = true),
     let sPol_val : ℝ := b.alR * r0.mid * (gtildeVal (r1.mul t0b)).lbOf +
       (1 - b.alR) * (gtildeVal t0b).lbOf;
-    qt0 * sPol_val ≤ Spair_twoPt b.alR qp0 qp1 := by
+    qt0 * sPol_val ≤ SpairTwoPt b.alR qp0 qp1 := by
   intro qp0 qp1 hal_pos hal_lt1 hmem_r1 hmem_t0b hok_gRt hok_gT sPol_val
   have hr1t0b_8 : r1.mid * t0b.mid ≤ 1 / 8 := by
     calc r1.mid * t0b.mid ≤ 1 * (1 / 8) :=
@@ -1015,7 +1019,7 @@ private theorem secondMethodPairLowerBound (b : BandSpec) (r0 r1 t0a t0b : B) (q
       _ = 1 / 8 := one_mul _
   have hqrt0_le : qr * qt0 ≤ r1.mid * t0b.mid :=
     mul_le_mul hqr_hi hqt0_hi hqt0_pos.le (hqr0.trans hqr_hi)
-  have hgRt_lb : (gtildeVal (B.mul r1 t0b)).lbOf ≤ gtilde_kern (qr * qt0) := by
+  have hgRt_lb : (gtildeVal (B.mul r1 t0b)).lbOf ≤ gtildeKern (qr * qt0) := by
     have hm := Bmem_gtildeVal (Bmem_mul hmem_r1 hmem_t0b)
       (mul_nonneg (hqr0.trans hqr_hi) (ht0a_nn.trans (hqt0_lo.trans hqt0_hi)))
       (hr1t0b_8.trans (by norm_num))
@@ -1025,7 +1029,7 @@ private theorem secondMethodPairLowerBound (b : BandSpec) (r0 r1 t0a t0b : B) (q
         ⟨mul_nonneg (hqr0.trans hqr_hi) (ht0a_nn.trans (hqt0_lo.trans hqt0_hi)),
           hr1t0b_8⟩
         hqrt0_le)
-  have hgT_lb : (gtildeVal t0b).lbOf ≤ gtilde_kern qt0 := by
+  have hgT_lb : (gtildeVal t0b).lbOf ≤ gtildeKern qt0 := by
     have hm := Bmem_gtildeVal hmem_t0b (hqt0_pos.le.trans hqt0_hi) (ht0b_8.trans (by
       norm_num))
     exact (lbOf_le_of_ok hm hok_gT).trans
@@ -1036,20 +1040,20 @@ private theorem secondMethodPairLowerBound (b : BandSpec) (r0 r1 t0a t0b : B) (q
     (mul_nonneg hal_pos.le hr0_nn)
     (mul_le_mul_of_nonneg_left hqr_lo hal_pos.le)
     hgRt_lb hgRt_pos.le
-  have ht2 : (1 - b.alR) * (gtildeVal t0b).lbOf ≤ (1 - b.alR) * gtilde_kern qt0 :=
+  have ht2 : (1 - b.alR) * (gtildeVal t0b).lbOf ≤ (1 - b.alR) * gtildeKern qt0 :=
     mul_le_mul_of_nonneg_left hgT_lb (by linarith only [hal_lt1])
-  unfold Spair_twoPt
+  unfold SpairTwoPt
   have hqp1_eq : qp1 = 1 - (qr * qt0) ^ 2 := by dsimp only [qp1]; ring
   rw [hqp1_eq, G_kern_corner_one (mul_nonneg hqr0 hqt0_pos.le) ((hqrt0_le.trans
     hr1t0b_8).trans (by norm_num)),
       G_kern_corner_one hqt0_pos.le (hqt0_8.trans (by norm_num))]
-  have hlin : sPol_val ≤ (b.alR * qr) * gtilde_kern (qr * qt0) + (1 - b.alR) *
-    gtilde_kern qt0 := by
+  have hlin : sPol_val ≤ (b.alR * qr) * gtildeKern (qr * qt0) + (1 - b.alR) *
+    gtildeKern qt0 := by
     dsimp only [sPol_val]; linarith only [ht1, ht2]
   calc qt0 * sPol_val
-      ≤ qt0 * ((b.alR * qr) * gtilde_kern (qr * qt0) + (1 - b.alR) * gtilde_kern qt0) :=
+      ≤ qt0 * ((b.alR * qr) * gtildeKern (qr * qt0) + (1 - b.alR) * gtildeKern qt0) :=
         mul_le_mul_of_nonneg_left hlin hqt0_pos.le
-    _ = b.alR * (qr * qt0 * gtilde_kern (qr * qt0)) + (1 - b.alR) * (qt0 * gtilde_kern
+    _ = b.alR * (qr * qt0 * gtildeKern (qr * qt0)) + (1 - b.alR) * (qt0 * gtildeKern
       qt0) := by ring
 
 private theorem secondMethodLambdaEnclosure (b : BandSpec)
@@ -1064,7 +1068,7 @@ private theorem secondMethodLambdaEnclosure (b : BandSpec)
     let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
     let qz : ℝ := qp1 - qp0;
     ∀ (_hqr2_lt1 : qr ^ 2 < 1),
-    ∀ (_hD_nn : 0 ≤ D_twoPt qp0 qp1 qd),
+    ∀ (_hD_nn : 0 ≤ DTwoPt qp0 qp1 qd),
     ∀ (_hlam_pos : 0 < b.lamR),
     ∀ (_hmem_r1 : Bmem r1 r1.mid),
     ∀ (_hmem_dl : Bmem dlS dlS.mid),
@@ -1081,9 +1085,9 @@ private theorem secondMethodLambdaEnclosure (b : BandSpec)
     let dPol_val : ℝ := 4 * kd.lbOf + 4 * (t0a.mid * t0a.mid ^ 2) * kdPq.lbOf - remUse_val;
     ∀ (_hmem_dPol : Bmem dPol dPol_val),
     ∀ (_hdPol_pos : 0 < dPol_val),
-    ∀ (_hD_pol_bound : qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ D_twoPt qp0 qp1 qd),
+    ∀ (_hD_pol_bound : qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ DTwoPt qp0 qp1 qd),
     ∃ lamPol_val,
-      Bmem lamPol lamPol_val ∧ qt0 * lamPol_val ≤ b.lamR * D_twoPt qp0 qp1 qd := by
+      Bmem lamPol lamPol_val ∧ qt0 * lamPol_val ≤ b.lamR * DTwoPt qp0 qp1 qd := by
   intro qp0 qp1 qz hqr2_lt1 hD_nn hlam_pos hmem_r1 hmem_dl kd kdPq dPol lamPol hlamPol_eq
     remUse_val dPol_val hmem_dPol hdPol_pos hD_pol_bound
   rw [← hlamPol_eq]
@@ -1116,7 +1120,7 @@ private theorem secondMethodLambdaEnclosure (b : BandSpec)
           mul_le_mul_of_nonneg_left hp hqt0_pos.le
       _ = b.lamR * (qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val) := by
           rw [hqz_eq]; have ht_ne := hqt0_pos.ne'; field_simp [ht_ne]
-      _ ≤ b.lamR * D_twoPt qp0 qp1 qd :=
+      _ ≤ b.lamR * DTwoPt qp0 qp1 qd :=
           mul_le_mul_of_nonneg_left hD_pol_bound hlam_pos.le
 
 private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
@@ -1258,8 +1262,8 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
     let qp0 : ℝ := 1 - qt0 ^ 2;
     let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
     ∀ (_hqr2_lt1 : qr ^ 2 < 1),
-    ∀ (_hD_nn : 0 ≤ D_twoPt qp0 qp1 qd),
-    ∀ (_hsh_nn : 0 ≤ sh_twoPt qp0 qp1),
+    ∀ (_hD_nn : 0 ≤ DTwoPt qp0 qp1 qd),
+    ∀ (_hsh_nn : 0 ≤ shTwoPt qp0 qp1),
     ∀ (_hal_pos : 0 < b.alR),
     ∀ (_hal_lt1 : b.alR < 1),
     ∀ (_hlam_pos : 0 < b.lamR),
@@ -1271,7 +1275,7 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
     ∀ (klo_val : ℝ),
     ∀ (_hmem_klo : Bmem (KOdeArb dlS) klo_val),
     ∀ (_hklo_pos : 0 < klo_val),
-    ∀ (_hs2_le : s_real qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val),
+    ∀ (_hs2_le : sReal qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val),
     ∀ (_hqt0_64 : qt0 ≤ 1 / 64),
     ∀ (w0s_ub : ℝ),
     ∀ (_hmem_w0s : Bmem fastCT0Small.w0Hi w0s_ub),
@@ -1280,21 +1284,21 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
     ∀ (_hmem_cgs : Bmem fastCT0Small.cgHi cgs_ub),
     ∀ (_hcgs_pos : 0 < cgs_ub),
     ∀ (_hcg_lt1 : 0 < 1 - cgs_ub * (1 / 64)),
-    ∀ (_hcgs_bd : ∀ t ∈ Set.Icc 0 (1 / 64), cg_kern t ≤ cgs_ub),
+    ∀ (_hcgs_bd : ∀ t ∈ Set.Icc 0 (1 / 64), cgKern t ≤ cgs_ub),
     ∀ (cqs_lb : ℝ),
     ∀ (_hmem_cqs : Bmem fastCT0Small.cqLo cqs_lb),
-    ∀ (_hcqs_bd : ∀ t ∈ Set.Icc 0 (1 / 64), cqs_lb ≤ cq_kern t),
-    ∀ (_hmem_kd : Bmem (KdRArb (r0.hull r1) dhS) (Kd_real dhS.mid (qr ^ 2) 1)),
+    ∀ (_hcqs_bd : ∀ t ∈ Set.Icc 0 (1 / 64), cqs_lb ≤ cqKern t),
+    ∀ (_hmem_kd : Bmem (KdRArb (r0.hull r1) dhS) (KdReal dhS.mid (qr ^ 2) 1)),
     ∀ (_hD_A1 : qd * (1 - qd) * qt0 * (1 - qr) ^ 2 *
-        (4 * (1 + qr) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+        (4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
           w0s_ub * qt0 ^ 2 * (1 + qr) / (1 - dhS.mid)) ≤
-      D_twoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd),
-    ∀ (_hD_A2 : qd * (1 - qd) * (1 - qr ^ 2) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 -
+      DTwoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd),
+    ∀ (_hD_A2 : qd * (1 - qd) * (1 - qr ^ 2) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
         w0s_ub * dhS.mid * qt0 ^ 2 * (1 + qr) * (1 - qr) ^ 2 / 4 ≤
-      D_twoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd / (4 * qt0)),
-    b.muR * s_real qd ^ 2 * sh_twoPt qp0 qp1 ^ 2 ≤
-      D_twoPt qp0 qp1 qd *
-        (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) := by
+      DTwoPt (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd / (4 * qt0)),
+    b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
+      DTwoPt qp0 qp1 qd *
+        (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
   intro qp0 qp1 hqr2_lt1 hD_nn hsh_nn hal_pos hal_lt1 hlam_pos hmem_r0 hmem_dl hmem_dh hmem_rIv
     hmem_t0Iv klo_val hmem_klo hklo_pos hs2_le hqt0_64 w0s_ub hmem_w0s hw0s_pos cgs_ub hmem_cgs
     hcgs_pos hcg_lt1 hcgs_bd cqs_lb hmem_cqs hcqs_bd hmem_kd hD_A1 hD_A2
@@ -1311,14 +1315,14 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
          B.four)) = lamBRaw at *
   generalize hlamB_eq : (if B.nonneg lamBRaw then lamBRaw else B.zero) = lamB at *
   have hlamB_ex : ∃ lamB_val : ℝ, Bmem lamB lamB_val ∧ 0 ≤ lamB_val ∧
-      lamB_val ≤ b.lamR * D_twoPt qp0 qp1 qd / (4 * qt0) := by
+      lamB_val ≤ b.lamR * DTwoPt qp0 qp1 qd / (4 * qt0) := by
     exact firstMethodLambdaEnclosure b r0 r1 t0a t0b dlS dhS qr qt0 qd hqt0_pos hqd0 hdl_qd
       hdh_pos hqd2 hdh2 hqr2_lt1 hD_nn hlam_pos hmem_dl hmem_dh hmem_rIv hmem_t0Iv w0s_ub
       hmem_w0s hmem_kd hD_A2 lamBRaw hlamBRaw_eq lamB hlamB_eq
   obtain ⟨lamB_val, hmem_lamB, hlamB_nn, hlamB_le⟩ := hlamB_ex
   -- Shared Method A real quantities `shFac`, `dFac1`, `alLin`, `cgFac`, `sFac1`
   set shFac_val := 1 - ((cqs_lb / 2) * qt0) * (1 + qr)
-  set dFac1_val := (4 * (1 + qr) ^ 2) * Kd_real dhS.mid (qr ^ 2) 1 -
+  set dFac1_val := (4 * (1 + qr) ^ 2) * KdReal dhS.mid (qr ^ 2) 1 -
     ((w0s_ub * qt0 ^ 2) * (1 + qr)) / (1 - dhS.mid)
   set alLin_val := b.alR * qr + (1 - b.alR)
   set cgFac_val := 1 - cgs_ub * qt0
@@ -1361,10 +1365,10 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
     hal_lt1, hqr0]
   have hsFac1_pos : 0 < sFac1_val := add_pos_of_pos_of_nonneg (mul_pos halLin_pos hcgFac_pos)
     hlamB_nn
-  have hSp_A : 4 * qt0 * sFac1_val ≤ Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd
+  have hSp_A : 4 * qt0 * sFac1_val ≤ SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd
     := by
     have hsp := reg2_Spair_methodA hal_pos hal_lt1 hqr0 hqr1 hqt0_pos hqt0_64 hcgs_pos hcgs_bd
-    have hsum : sFac1_val ≤ (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) / (4 *
+    have hsum : sFac1_val ≤ (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) / (4 *
       qt0) := by
       rw [add_div]; dsimp only [sFac1_val, alLin_val, cgFac_val, qp0, qp1] at hsp ⊢
       linarith only [hsp, hlamB_le]
@@ -1374,9 +1378,9 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
   have hfinish_A : ∀ num_val : ℝ,
       B.pos shFac = true → B.nonneg dFac1 = true →
       num_val ≤ dFac1_val * sFac1_val →
-      b.muR < ((klo_val * cL_real ^ 2) * num_val) / shFac_val ^ 2 →
-      b.muR * (s_real qd) ^ 2 * (sh_twoPt qp0 qp1) ^ 2 ≤
-        D_twoPt qp0 qp1 qd * (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) := by
+      b.muR < ((klo_val * cLReal ^ 2) * num_val) / shFac_val ^ 2 →
+      b.muR * (sReal qd) ^ 2 * (shTwoPt qp0 qp1) ^ 2 ≤
+        DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
     exact firstMethodConclude b hb dhS qr qt0 qd hqr0 hqr1 hqt0_pos hqd0 hqd2 hD_nn hsh_nn
       klo_val hklo_pos hs2_le hqt0_64 w0s_ub cgs_ub cqs_lb hcqs_bd lamB_val hD_A1 shFac dFac1
       hmem_shFac hmem_dFac1 hsFac1_pos hSp_A
@@ -1436,7 +1440,7 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
       rw [hqHi_eq] at hamgm
       have hnum2_le : num2_val ≤ dFac1_val * sFac1_val := by
         have hm1 : (prodLo_val * c11_val) * cgFac_val ≤
-            (4 * (1 + qr) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val :=
+            (4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val :=
           mul_le_mul_of_nonneg_right hamgm hcgFac_pos.le
         have hremD_nn : 0 ≤ remD_val := by
           dsimp only [remD_val]
@@ -1450,7 +1454,7 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
                 mul_le_mul_of_nonneg_left hcg_le1 hremD_nn
             _ = remD_val := mul_one _
         have hid : dFac1_val * sFac1_val =
-            ((4 * (1 + qr) ^ 2 * Kd_real dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val -
+            ((4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val -
               remD_val * cgFac_val) + dFac1_val * lamB_val := by
           dsimp only [dFac1_val, sFac1_val, remD_val]; ring
         rw [hid]; dsimp only [num2_val]; linarith only [hm1, hm2]
@@ -1486,18 +1490,18 @@ private theorem secondMethodIntervalComparison
     (hD_nn :
       let qp0 : ℝ := 1 - qt0 ^ 2;
       let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
-      0 ≤ D_twoPt qp0 qp1 qd)
+      0 ≤ DTwoPt qp0 qp1 qd)
     (hsh_nn :
       let qp0 : ℝ := 1 - qt0 ^ 2;
       let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
-      0 ≤ sh_twoPt qp0 qp1)
+      0 ≤ shTwoPt qp0 qp1)
     (hmem_r0 : Bmem r0 r0.mid)
     (hmem_t0a : Bmem t0a t0a.mid)
     (hmem_t0b : Bmem t0b t0b.mid)
     (klo_val : ℝ)
     (hmem_klo : Bmem (KOdeArb dlS) klo_val)
     (hklo_pos : 0 < klo_val)
-    (hs2_le : s_real qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val)
+    (hs2_le : sReal qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val)
     (ht0a_pos : 0 < t0a.mid)
     (kd : B)
     (kdPq : B)
@@ -1531,7 +1535,7 @@ private theorem secondMethodIntervalComparison
       let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
       let qz : ℝ := qp1 - qp0;
       let dPol_val : ℝ := 4 * kd.lbOf + 4 * (t0a.mid * t0a.mid ^ 2) * kdPq.lbOf - remUse_val;
-      qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ D_twoPt qp0 qp1 qd)
+      qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ DTwoPt qp0 qp1 qd)
     (hmem_sPol :
       let sPol_val : ℝ := b.alR * r0.mid * (gtildeVal (r1.mul t0b)).lbOf +
         (1 - b.alR) * (gtildeVal t0b).lbOf;
@@ -1541,18 +1545,18 @@ private theorem secondMethodIntervalComparison
       let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
       let sPol_val : ℝ := b.alR * r0.mid * (gtildeVal (r1.mul t0b)).lbOf +
         (1 - b.alR) * (gtildeVal t0b).lbOf;
-      qt0 * sPol_val ≤ Spair_twoPt b.alR qp0 qp1)
+      qt0 * sPol_val ≤ SpairTwoPt b.alR qp0 qp1)
     (lamPol_val : ℝ)
     (hmem_lamPol : Bmem lamPol lamPol_val)
     (hlamPol_le :
       let qp0 : ℝ := 1 - qt0 ^ 2;
       let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
-      qt0 * lamPol_val ≤ b.lamR * D_twoPt qp0 qp1 qd) :
+      qt0 * lamPol_val ≤ b.lamR * DTwoPt qp0 qp1 qd) :
     let qp0 : ℝ := 1 - qt0 ^ 2;
     let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2;
-    b.muR * s_real qd ^ 2 * sh_twoPt qp0 qp1 ^ 2 ≤
-      D_twoPt qp0 qp1 qd *
-        (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) := by
+    b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
+      DTwoPt qp0 qp1 qd *
+        (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
   let qp0 : ℝ := 1 - qt0 ^ 2
   let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2
   let qz : ℝ := qp1 - qp0
@@ -1560,26 +1564,26 @@ private theorem secondMethodIntervalComparison
   let sPol_val : ℝ := b.alR * r0.mid * (gtildeVal (r1.mul t0b)).lbOf +
     (1 - b.alR) * (gtildeVal t0b).lbOf
   change qp0 < qp1 at hqp01
-  change 0 ≤ D_twoPt qp0 qp1 qd at hD_nn
-  change 0 ≤ sh_twoPt qp0 qp1 at hsh_nn
+  change 0 ≤ DTwoPt qp0 qp1 qd at hD_nn
+  change 0 ≤ shTwoPt qp0 qp1 at hsh_nn
   change Bmem dPol dPol_val at hmem_dPol
   change 0 < dPol_val at hdPol_pos
-  change qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ D_twoPt qp0 qp1 qd at hD_pol_bound
+  change qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ DTwoPt qp0 qp1 qd at hD_pol_bound
   change Bmem sPol sPol_val at hmem_sPol
-  change qt0 * sPol_val ≤ Spair_twoPt b.alR qp0 qp1 at hsPol_le
-  change qt0 * lamPol_val ≤ b.lamR * D_twoPt qp0 qp1 qd at hlamPol_le
-  change b.muR * s_real qd ^ 2 * sh_twoPt qp0 qp1 ^ 2 ≤
-    D_twoPt qp0 qp1 qd *
-      (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd)
+  change qt0 * sPol_val ≤ SpairTwoPt b.alR qp0 qp1 at hsPol_le
+  change qt0 * lamPol_val ≤ b.lamR * DTwoPt qp0 qp1 qd at hlamPol_le
+  change b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
+    DTwoPt qp0 qp1 qd *
+      (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd)
   -- `shPolHi` and `lbB`
-  have hmem_gpT0b : Bmem (GDerivPt (B.sq t0b)) (G_deriv1 (t0b.mid ^ 2)) :=
+  have hmem_gpT0b : Bmem (GDerivPt (B.sq t0b)) (GDeriv1 (t0b.mid ^ 2)) :=
     Bmem_GDerivPt (Bmem_sq hmem_t0b) (sq_nonneg _) (by nlinarith only [ht0a_nn, hqt0_lo,
       hqt0_hi, ht0b_8])
   set shPolHi_val :=
-    (1 / (cL_real * (1 + r0.mid)) -
-     t0a.mid / (cL_real * (Real.sqrt (1 - t0a.mid ^ 2) + Real.sqrt (1 - (r0.mid *
+    (1 / (cLReal * (1 + r0.mid)) -
+     t0a.mid / (cLReal * (Real.sqrt (1 - t0a.mid ^ 2) + Real.sqrt (1 - (r0.mid *
        t0a.mid) ^ 2)))) +
-    t0b.mid * (1 - (GDerivPt (B.sq t0b)).lbOf / (4 * cL_real))
+    t0b.mid * (1 - (GDerivPt (B.sq t0b)).lbOf / (4 * cLReal))
   have hmem_shPolHi : Bmem shPolHi shPolHi_val := by
     rw [← hshPolHi_eq]
     exact Bmem_add
@@ -1595,10 +1599,10 @@ private theorem secondMethodIntervalComparison
   have hsh_B := reg2_sh_methodB hr0_nn hqr_lo hqr1 ht0a_pos hqt0_lo hqt0_hi ht0b_8
     (lbOf_le_of_ok hmem_gpT0b hok_gpT0b)
   have hqz_pos : 0 < qz := sub_pos.mpr hqp01
-  have hsh_le_B : sh_twoPt qp0 qp1 ≤ shPolHi_val * (qz / qt0) :=
+  have hsh_le_B : shTwoPt qp0 qp1 ≤ shPolHi_val * (qz / qt0) :=
     (div_le_iff₀ (div_pos hqz_pos hqt0_pos)).mp hsh_B
-  have hsh2_le_B : (sh_twoPt qp0 qp1) ^ 2 ≤ shPolHi_val ^ 2 * (qz ^ 2 / qt0 ^ 2) := by
-    calc (sh_twoPt qp0 qp1) ^ 2
+  have hsh2_le_B : (shTwoPt qp0 qp1) ^ 2 ≤ shPolHi_val ^ 2 * (qz ^ 2 / qt0 ^ 2) := by
+    calc (shTwoPt qp0 qp1) ^ 2
         ≤ (shPolHi_val * (qz / qt0)) ^ 2 := pow_le_pow_left₀ hsh_nn hsh_le_B 2
       _ = shPolHi_val ^ 2 * (qz ^ 2 / qt0 ^ 2) := by ring
   set lbB_val := (((klo_val / 4) * dPol_val) * (sPol_val + lamPol_val)) / shPolHi_val ^ 2
@@ -1615,11 +1619,11 @@ private theorem secondMethodIntervalComparison
     rw [div_pos_iff_of_pos_right (pow_pos hshPolHi_pos 2)] at hlb_pos
     exact pos_of_mul_pos_right hlb_pos (mul_pos (div_pos hklo_pos (by norm_num))
       hdPol_pos).le
-  have hSp_B : qt0 * (sPol_val + lamPol_val) ≤ Spair_twoPt b.alR qp0 qp1 + b.lamR *
-    D_twoPt qp0 qp1 qd := by
+  have hSp_B : qt0 * (sPol_val + lamPol_val) ≤ SpairTwoPt b.alR qp0 qp1 + b.lamR *
+    DTwoPt qp0 qp1 qd := by
     rw [mul_add]; exact add_le_add hsPol_le hlamPol_le
-  calc b.muR * (s_real qd) ^ 2 * (sh_twoPt qp0 qp1) ^ 2
-      ≤ lbB_val * (s_real qd) ^ 2 * (sh_twoPt qp0 qp1) ^ 2 :=
+  calc b.muR * (sReal qd) ^ 2 * (shTwoPt qp0 qp1) ^ 2
+      ≤ lbB_val * (sReal qd) ^ 2 * (shTwoPt qp0 qp1) ^ 2 :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hmu_lt.le (sq_nonneg _))
           (sq_nonneg _)
     _ ≤ lbB_val * (4 * qd * (1 - qd) / klo_val) * (shPolHi_val ^ 2 * (qz ^ 2 / qt0 ^ 2))
@@ -1636,7 +1640,7 @@ private theorem secondMethodIntervalComparison
         have hsh_ne := (pow_pos hshPolHi_pos 2).ne'
         have ht_ne := hqt0_pos.ne'
         field_simp [hk_ne, hsh_ne, ht_ne]
-    _ ≤ D_twoPt qp0 qp1 qd * (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) :=
+    _ ≤ DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) :=
         mul_le_mul hD_pol_bound hSp_B (mul_pos hqt0_pos htot_pos).le hD_nn
 
 private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
@@ -1772,8 +1776,8 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
     ∀ (_hqp0_pos : 0 < qp0),
     ∀ (_hqp01 : qp0 < qp1),
     ∀ (_hqp1_le1 : qp1 ≤ 1),
-    ∀ (_hD_nn : 0 ≤ D_twoPt qp0 qp1 qd),
-    ∀ (_hsh_nn : 0 ≤ sh_twoPt qp0 qp1),
+    ∀ (_hD_nn : 0 ≤ DTwoPt qp0 qp1 qd),
+    ∀ (_hsh_nn : 0 ≤ shTwoPt qp0 qp1),
     ∀ (_hal_pos : 0 < b.alR),
     ∀ (_hal_lt1 : b.alR < 1),
     ∀ (_hlam_pos : 0 < b.lamR),
@@ -1787,11 +1791,11 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
     ∀ (klo_val : ℝ),
     ∀ (_hmem_klo : Bmem (KOdeArb dlS) klo_val),
     ∀ (_hklo_pos : 0 < klo_val),
-    ∀ (_hs2_le : s_real qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val),
+    ∀ (_hs2_le : sReal qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val),
     ∀ (_htag01 : ¬(tag == 0 || tag == 1) = true),
-    b.muR * s_real qd ^ 2 * sh_twoPt qp0 qp1 ^ 2 ≤
-      D_twoPt qp0 qp1 qd *
-        (Spair_twoPt b.alR qp0 qp1 + b.lamR * D_twoPt qp0 qp1 qd) := by
+    b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
+      DTwoPt qp0 qp1 qd *
+        (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
   intro qp0 qp1 qz hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn hal_pos hal_lt1 hlam_pos hmem_r0
     hmem_r1 hmem_t0a hmem_t0b hmem_dl hmem_dh hmem_rIv klo_val hmem_klo hklo_pos hs2_le htag01
   rw [ite_eq_right htag01] at hLeaf
@@ -1889,7 +1893,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
           have h2 := (B.ok_div (band_eq_true_iff.mp h1).2).1
           rwa [B.ok_lowerBall] at h2
         -- Local `w0_kern` enclosure via `psiJet`
-        have hmem_w0w_at : ∀ t : ℝ, r0.mid * t0a.mid ≤ t → t ≤ t0b.mid → Bmem w0w (w0_kern t)
+        have hmem_w0w_at : ∀ t : ℝ, r0.mid * t0a.mid ≤ t → t ≤ t0b.mid → Bmem w0w (w0Kern t)
           := by
           intro t ht_lo ht_hi
           have ht0 : 0 ≤ t := (mul_nonneg hr0_nn ht0a_pos.le).trans ht_lo
@@ -1901,7 +1905,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
           have hpsij := psiJet_sound hmem_tw ht0 ht34
           rw [hpsi] at hpsij
           obtain ⟨hpj0, hpj1, hpj2⟩ := hpsij
-          rw [← hw0w_eq]; unfold w0_kern
+          rw [← hw0w_eq]; unfold w0Kern
           exact Bmem_div
             (Bmem_add (Bmem_add (Bmem_mul Bmem_three hpj0) (Bmem_mul (Bmem_mul Bmem_five
               hmem_tw) hpj1))
@@ -1916,16 +1920,16 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
             (ht0b_8.trans (by norm_num))).1
           exact hw0_pos_t0b.le.trans
             (le_ubOf_of_ok (hmem_w0w_at t0b.mid hr0t0a_le_t0b le_rfl) hok_w0w)
-        have hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0_kern t ≤ w0w.ubOf := by
+        have hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0Kern t ≤ w0w.ubOf := by
           intro t ht
           have ht_lo : r0.mid * t0a.mid ≤ t :=
             (mul_le_mul hqr_lo hqt0_lo ht0a_pos.le hqr0).trans ht.1.le
           have ht_hi : t ≤ t0b.mid := ht.2.le.trans hqt0_hi
           exact le_ubOf_of_ok (hmem_w0w_at t ht_lo ht_hi) hok_w0w
         -- `kd`, `kdPq`, `remUse`, and `dPol`
-        have hmem_kd : Bmem kd (Kd_real dhS.mid (qr ^ 2) 1) := by
+        have hmem_kd : Bmem kd (KdReal dhS.mid (qr ^ 2) 1) := by
           rw [← hkd_eq]; exact Bmem_KdRArb hmem_rIv hmem_dh hqr0 hqr1.le hdh_pos.le hdh2
-        have hmem_kdPq : Bmem kdPq (Kd_real dhS.mid qp0 qp1) := by
+        have hmem_kdPq : Bmem kdPq (KdReal dhS.mid qp0 qp1) := by
           exact differenceEvaluatorEnclosure p0 p1 hp r0 r1 t0a t0b dhS qr qt0 hqr0 hqt0_pos
             hr0_nn hqr_lo hqr_hi hqt0_lo hqt0_hi hdh_pos hdh2 hqp0_pos hqp01 hqp1_le1 hmem_r0
             hmem_r1 hmem_t0a hmem_t0b hmem_dh ht0a_pos kdPq hkdPq_eq
@@ -1941,7 +1945,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
             dPol.ok = true ∧
             qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) *
               (4 * kd.lbOf + 4 * t0a.mid ^ 3 * kdPq.lbOf - remUse_val) ≤
-              D_twoPt qp0 qp1 qd := by
+              DTwoPt qp0 qp1 qd := by
           exact secondMethodRemainderEnclosure b h2 r0 t0a t0b dhS qr qt0 qd hqr1 hqt0_pos hqd0
             hr0_nn ht0b_8 hqr_lo hqt0_lo hqt0_hi hqd_dh hdh_lt16 hqd2 hmem_r0 hmem_t0a hmem_t0b
             ht0a_pos kd kdPq w0w rem1_raw rem2_raw hrem2_eq remUse hremUse_eq dPol hok_dPol
@@ -1956,7 +1960,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
                 (Bmem_lowerBall_lbOf _)))
             hmem_remUse
         have hdPol_pos : 0 < dPol_val := B.pos_sound hdPolPosB hmem_dPol
-        have hD_pol_bound : qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ D_twoPt qp0 qp1 qd
+        have hD_pol_bound : qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ DTwoPt qp0 qp1 qd
           := by
           convert hD_lo_B using 2; dsimp only [dPol_val]; ring
         -- `sPol` and `lamPol`
@@ -1967,12 +1971,12 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
           exact Bmem_add
             (Bmem_mul (Bmem_mul (Bmem_RatPair_toB b.al) hmem_r0) (Bmem_lowerBall_lbOf _))
             (Bmem_mul (Bmem_sub Bmem_one (Bmem_RatPair_toB b.al)) (Bmem_lowerBall_lbOf _))
-        have hsPol_le : qt0 * sPol_val ≤ Spair_twoPt b.alR qp0 qp1 := by
+        have hsPol_le : qt0 * sPol_val ≤ SpairTwoPt b.alR qp0 qp1 := by
           exact secondMethodPairLowerBound b r0 r1 t0a t0b qr qt0 hqr0 hqt0_pos hqt0_8 hr0_nn
             hr1_le1 ht0a_nn ht0b_8 hqr_lo hqr_hi hqt0_lo hqt0_hi hal_pos hal_lt1 hmem_r1
             hmem_t0b hok_gRt hok_gT
         have hlamPol_ex : ∃ lamPol_val : ℝ, Bmem lamPol lamPol_val ∧
-            qt0 * lamPol_val ≤ b.lamR * D_twoPt qp0 qp1 qd := by
+            qt0 * lamPol_val ≤ b.lamR * DTwoPt qp0 qp1 qd := by
           exact secondMethodLambdaEnclosure b h2 p0 p1 hp r1 t0a dlS qr qt0 qd hqr0 hqt0_pos
             hqd0 hr1_le1 hqr_hi hdl_qd hqd2 hqr2_lt1 hD_nn hlam_pos hmem_r1 hmem_dl kd kdPq
             dPol lamPol hlamPol_eq remUse_val hmem_dPol hdPol_pos hD_pol_bound
@@ -1995,7 +1999,7 @@ theorem reg2_sound_aux {b : BandSpec} (hb : b.Valid)
     (hp : 63 / 64 ≤ p0 ∧ p0 ≤ p1 ∧ p1 ≤ 1) :
     TwoPtIneqAux b.alR b.muR b.lamR p0 p1 d := by
   rcases hp.2.1.eq_or_lt with rfl | hp01
-  · unfold TwoPtIneqAux D_twoPt sh_twoPt; simp
+  · unfold TwoPtIneqAux DTwoPt shTwoPt; simp
   · -- Polar reparametrization `p0 = 1 - t0_pt^2`, `p1 = 1 - r_pt^2 * t0_pt^2`
     have h1mp0_pos : 0 < 1 - p0 := by linarith [hp.2.2]
     have h1mp1_nn : 0 ≤ 1 - p1 := by linarith [hp.2.2]
@@ -2055,10 +2059,10 @@ theorem reg2_sound_aux {b : BandSpec} (hb : b.Valid)
     have hqp1_le1 : qp1 ≤ 1 := by
       have hsq := sq_nonneg (qr * qt0)
       dsimp only [qp1]; nlinarith only [hsq]
-    have hD_nn : 0 ≤ D_twoPt qp0 qp1 qd :=
+    have hD_nn : 0 ≤ DTwoPt qp0 qp1 qd :=
       D_twoPt_nonneg hqp0_pos.le hqp01.le hqp1_le1 hqd0.le (hqd2.trans (by norm_num))
-    have hsh_nn : 0 ≤ sh_twoPt qp0 qp1 := sh_twoPt_nonneg hqp0_pos.le hqp01.le hqp1_le1
-    have hs_pos : 0 < s_real qd := s_real_pos hqd0 hqd2
+    have hsh_nn : 0 ≤ shTwoPt qp0 qp1 := sh_twoPt_nonneg hqp0_pos.le hqp01.le hqp1_le1
+    have hs_pos : 0 < sReal qd := s_real_pos hqd0 hqd2
     have hal_pos : 0 < b.alR := by have h := hb.al_gt_half; linarith only [h]
     have hal_lt1 : b.alR < 1 := hb.al_lt_one
     have hlam_pos : 0 < b.lamR := lt_trans hb.mu_pos hb.mu_lt_lam
@@ -2077,7 +2081,7 @@ theorem reg2_sound_aux {b : BandSpec} (hb : b.Valid)
     obtain ⟨klo_val, hmem_klo, hklo_ge, hklo_le⟩ :=
       KOdeArb_subbox_bound hb hSub.ex_x2 hSub.b2_lo hdl_qd hqd0 hqd16
     have hklo_pos : 0 < klo_val := by linarith only [hklo_ge]
-    have hs2_le : (s_real qd) ^ 2 ≤ 4 * qd * (1 - qd) / klo_val := by
+    have hs2_le : (sReal qd) ^ 2 ≤ 4 * qd * (1 - qd) / klo_val := by
       rw [KOde_real_eq hqd0 hqd2, le_div_iff₀ (pow_pos hs_pos 2)] at hklo_le
       rwa [le_div_iff₀ hklo_pos, mul_comm]
     refine ⟨hD_nn, ?_⟩
@@ -2099,7 +2103,7 @@ theorem reg2_sound_aux {b : BandSpec} (hb : b.Valid)
         generalize hw0s_eq : fastCT0Small.w0Hi.ubOf = w0s_ub at hmem_w0s hw0s_pos hw0s_bd
         generalize hcgs_eq : fastCT0Small.cgHi.ubOf = cgs_ub at hmem_cgs hcgs_pos hcg_lt1 hcgs_bd
         generalize hcqs_eq : fastCT0Small.cqLo.lbOf = cqs_lb at hmem_cqs hcqs_pos hcqs_bd
-        have hmem_kd : Bmem (KdRArb (B.hull r0 r1) dhS) (Kd_real dhS.mid (qr ^ 2) 1) :=
+        have hmem_kd : Bmem (KdRArb (B.hull r0 r1) dhS) (KdReal dhS.mid (qr ^ 2) 1) :=
           Bmem_KdRArb hmem_rIv hmem_dh hqr0 hqr1.le hdh_pos.le hdh2
         obtain ⟨hD_A1, hD_A2⟩ :=
           reg2_D_methodA hqr0 hqr1 hqt0_pos hqt0_64 hqd0 hqd_dh hdh_lt16 hw0s_pos hw0s_bd

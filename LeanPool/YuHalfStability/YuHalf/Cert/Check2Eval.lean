@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.KernelEval
@@ -77,15 +80,24 @@ inductive C2Cover (leafFn : B → B → B → B → B → B → Nat → Bool) :
 
 /-! ## Global Check 2 Domain Constants & Precomputed Corner Enclosures -/
 
+/-- Subdivision threshold for the first corner region. -/
 def delta0 : B := B.ofRat 1 256
+/-- Upper limit on the second transformed coordinate of the corner region. -/
 def t1Corner : B := B.ofRat 1 16
+/-- Subdivision threshold used at the opposite boundary. -/
 def delta1 : B := B.ofRat 1 256
+/-- Profile cutoff for switching to the quadratic bound. -/
 def pQuad : B := B.ofRat 63 64
+/-- Transformed-coordinate cutoff for the quadratic bound. -/
 def tQuad : B := B.ofRat 1 8
+/-- Central value of the profile coordinate. -/
 def pMid : B := B.half
 
+/-- Corner evaluation constants for the low-noise formula. -/
 def cD0 : CornerConsts := precomputeCornerConsts t1Corner 8
+/-- Corner evaluation constants for the small-coordinate formula. -/
 def cT0Small : CornerConsts := precomputeCornerConsts (B.ofRat 1 64) 4
+/-- Corner evaluation constants at the center of the profile. -/
 def cHalf : CornerConsts :=
   precomputeCornerConsts (B.add (B.div B.one (B.sqrt B.two)) (B.ofRat 1 1000)).upperBall 16
 
@@ -99,6 +111,7 @@ def fastCD0 : CornerConsts :=
     cgHi := ⟨6277101735386680763835789423300240147241167840978619198840, 290058921371855868885876931, true⟩
     cqLo := ⟨6277101735386680763835789423276960069186240575374705020182, 898904287716508090025823773, true⟩ }
 
+/-- Dyadic enclosures of the precomputed small-coordinate corner constants. -/
 def fastCT0Small : CornerConsts :=
   { w0Lo := ⟨6277101735386680763835789423401807012171354781239633422562, 3974823983966269031075859601, true⟩
     w0Hi := ⟨6277101735386680763835789423423254754843880516353631442945, 3964068516587640796346638969, true⟩
@@ -107,6 +120,7 @@ def fastCT0Small : CornerConsts :=
     cgHi := ⟨6277101735386680763835789423300379985106788948656545545889, 143938557624946442636561086, true⟩
     cqLo := ⟨6277101735386680763835789423284075493594191669641694783435, 431895202340009284074680980, true⟩ }
 
+/-- Dyadic enclosures of the precomputed central corner constants. -/
 def fastCHalf : CornerConsts :=
   { w0Lo := ⟨6277101735386680763835789423262979866857185312606805617654, 48744271970248565561123068280, true⟩
     w0Hi := ⟨6277101735386680763835789423396154284609413838975873096924, 56090995757680452136471735832, true⟩
@@ -121,6 +135,7 @@ theorem fastCHalf_eq : fastCHalf = cHalf := by decide +kernel
 
 /-! ## Region 1: Corner `0 ≤ p₀ ≤ p₁ ≤ 1/256` -/
 
+/-- Verify the two-point inequality in the corner region of Check 2. -/
 def checkReg1 (al mu : B) : Bool :=
   let num := B.mul (B.mul (B.mul B.two fastCD0.w0Lo) (B.mul al (B.sq cL)))
                (B.sub fourL (B.mul t1Corner fastCD0.psiHi))
@@ -129,6 +144,7 @@ def checkReg1 (al mu : B) : Bool :=
 
 /-! ## Region 2: Polar Quadrant `63/64 ≤ p₀ ≤ p₁ ≤ 1` (`r ∈ [0, 1]`, `t₀ ∈ [0, 1/8]`) -/
 
+/-- Verify a pair-inequality box in region 2 using its certificate tag. -/
 def checkReg2Leaf (al mu lam c11Amgm r0 r1 t0a t0b dlS dhS : B) (tag : Nat) : Bool :=
   let kloS := KOdeArb dlS
   if tag == 0 || tag == 1 then
@@ -223,6 +239,7 @@ def checkReg2Leaf (al mu lam c11Amgm r0 r1 t0a t0b dlS dhS : B) (tag : Nat) : Bo
 
 /-! ## Region 3a Smooth (`d_lo ≥ 0.005`): Centered Form on `(s₀, s_v, d)` -/
 
+/-- Verify a region 3a box using the smooth bound for the pair inequality. -/
 def checkReg3aSmoothLeaf (al mu lam s0a s0b sva svb da db : B) (_tag : Nat) : Bool :=
   let s0Lo := s0a.lowerBall
   let s0Hi := s0b.upperBall
@@ -308,6 +325,7 @@ def checkReg3aSmoothLeaf (al mu lam s0a s0b sva svb da db : B) (_tag : Nat) : Bo
 
 /-! ## Region 3a/3b Quad (`d_lo < 0.005`): Quadratic Enclosures in `√d` and `√(1 - p₁)` -/
 
+/-- Verify a region 3a box using the quadratic bound for the pair inequality. -/
 def checkReg3aQuadLeaf (al mu lam p0a p0b ta tb dlS dhS : B) (tag : Nat) : Bool :=
   if tag == 0 then
     B.lt delta1 (B.mul ta dlS)
@@ -360,6 +378,7 @@ def checkReg3aQuadLeaf (al mu lam p0a p0b ta tb dlS dhS : B) (tag : Nat) : Bool 
   else
     false
 
+/-- Verify a region 3b box using its certified noise and ratio bounds. -/
 def checkReg3bQuadLeaf (al mu p0a p0b va vb dLo dHi : B) (tag : Nat) : Bool :=
   if tag == 0 then
     B.lt vb (B.mul (B.ofInt 1024) dLo)
@@ -401,6 +420,7 @@ def checkReg3bQuadLeaf (al mu p0a p0b va vb dLo dHi : B) (tag : Nat) : Bool :=
 
 /-! ## Region 3c: Top-Right Strip `p₀ ∈ [1/2, 63/64]`, `p₁ ∈ [255/256, 1]` -/
 
+/-- Verify a pair-inequality box in region 3c. -/
 def checkReg3cLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
   if tag == 0 then
     if band (B.pos dlB) (B.lt p0b p1a) then
@@ -450,6 +470,7 @@ def checkReg3cLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
 
 /-! ## Region 4a: `(m, z)` Diagonal Strip -/
 
+/-- Verify a near-diagonal pair-inequality box in region 4a. -/
 def checkReg4aLeaf (al mu ma mb za zb dlB dhB : B) (tag : Nat) : Bool :=
   let mm := B.midPt ma mb
   let zm := B.midPt za zb
@@ -524,6 +545,7 @@ def checkReg4aLeaf (al mu ma mb za zb dlB dhB : B) (tag : Nat) : Bool :=
 
 /-! ## Region 4b: Strictly Off-Diagonal Compact Body -/
 
+/-- Verify the pair-inequality box checked by the remaining region 4b formulas. -/
 def checkReg4bLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
   if tag == 0 then
     B.le p1b p0a

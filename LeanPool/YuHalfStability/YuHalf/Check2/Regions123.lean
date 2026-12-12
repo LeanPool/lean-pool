@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Kernel.Check0
@@ -36,16 +39,17 @@ open YuHalf.Kernel
 /-- Pointwise target inequality of Theorem 5.1 at `(p0, p1, d)` for band parameters `(al, mu, lam)`.
 -/
 def TwoPtIneq (al mu lam p0 p1 d : ℝ) : Prop :=
-  0 ≤ D_twoPt p0 p1 d ∧
-  mu * (s_real d) ^ 2 * (sh_twoPt p0 p1) ^ 2 ≤
-    D_twoPt p0 p1 d * (Spair_twoPt al p0 p1 + lam * D_twoPt p0 p1 d)
+  0 ≤ DTwoPt p0 p1 d ∧
+  mu * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 ≤
+    DTwoPt p0 p1 d * (SpairTwoPt al p0 p1 + lam * DTwoPt p0 p1 d)
 
 theorem twoPtIneq_diag (al mu lam p d : ℝ) : TwoPtIneq al mu lam p p d := by
-  unfold TwoPtIneq D_twoPt sh_twoPt
+  unfold TwoPtIneq DTwoPt shTwoPt
   simp
 
 /-! ## Soundness of 3-Axis Algebraic Tree & Cover (`evalC2Tree` / `C2Cover`) -/
 
+/-- Three-dimensional box membership for closed dyadic interval endpoints. -/
 def Box3 (x0 y0 x1 y1 x2 y2 : B) (u0 u1 u2 : ℝ) : Prop :=
   (x0.lbOf ≤ u0 ∧ u0 ≤ y0.ubOf) ∧
   (x1.lbOf ≤ u1 ∧ u1 ≤ y1.ubOf) ∧

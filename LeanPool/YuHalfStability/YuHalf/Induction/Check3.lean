@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Duality.GeometricMeans
@@ -120,17 +123,17 @@ private lemma T_comp_proj {α β : Type*} [Fintype α] [DecidableEq α] [Fintype
 
 private lemma y_gm_comp_proj {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     (emb : α ↪ β) (d : ℝ) (g : (α → Bool) → ℝ) :
-    y_gm d (fun x : β → Bool => g (fun a => x (emb a))) = y_gm d g := by
-  unfold y_gm
+    yGm d (fun x : β → Bool => g (fun a => x (emb a))) = yGm d g := by
+  unfold yGm
   simp_rw [T_comp_proj emb (1 - 2 * d) g]
-  rw [E_comp_proj emb (fun y => G_kern ((1 + QStab.T (1 - 2 * d) g y) / 2))]
+  rw [E_comp_proj emb (fun y => GKern ((1 + QStab.T (1 - 2 * d) g y) / 2))]
 
 private lemma z_gm_comp_proj {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     (emb : α ↪ β) (d : ℝ) (g : (α → Bool) → ℝ) :
-    z_gm d (fun x : β → Bool => g (fun a => x (emb a))) = z_gm d g := by
-  unfold z_gm
+    zGm d (fun x : β → Bool => g (fun a => x (emb a))) = zGm d g := by
+  unfold zGm
   simp_rw [T_comp_proj emb (1 - 2 * d) g]
-  rw [E_comp_proj emb (fun y => G_kern ((1 - QStab.T (1 - 2 * d) g y) / 2))]
+  rw [E_comp_proj emb (fun y => GKern ((1 - QStab.T (1 - 2 * d) g y) / 2))]
 
 /-! ## 2. `{0, 1}³` Binary Coding & Classification Into `Check3Eval.mono3List` -/
 
@@ -361,32 +364,32 @@ private lemma half_one_add_E_maskFun {m : Nat} (hm : m ∈ mono3List) :
 /-! ## 4. Dictators on `Fin 3 → Bool` -/
 
 private lemma y_gm_dictator_fin3 {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20) (i : Fin 3) :
-    y_gm d (fun x : Fin 3 → Bool => QStab.sgn (x i)) = 1 := by
+    yGm d (fun x : Fin 3 → Bool => QStab.sgn (x i)) = 1 := by
   set g : (Fin 3 → Bool) → ℝ := fun x => QStab.sgn (x i)
-  set F : (Fin 3 → Bool) → ℝ := fun x => G_kern ((1 + QStab.T (1 - 2 * d) g x) / 2)
+  set F : (Fin 3 → Bool) → ℝ := fun x => GKern ((1 + QStab.T (1 - 2 * d) g x) / 2)
   have hcomp := QStab.E_comp_not F
   have hsum := QStab.E_add F (fun x => F (fun j => !x j))
-  have hpt : ∀ x : Fin 3 → Bool, F x + F (fun j => !x j) = 2 * s_real d := by
+  have hpt : ∀ x : Fin 3 → Bool, F x + F (fun j => !x j) = 2 * sReal d := by
     intro x
     dsimp [F, g]
     rw [QStab.T_sgn, QStab.T_sgn]
     have hsym := G_kern_add_symm d
-    unfold s_real
+    unfold sReal
     cases hx : x i <;> simp only [Bool.not_true, Bool.not_false, QStab.sgn, ite_true,
       Bool.false_eq_true, ite_false, mul_one, mul_neg]
     · rw [show (1 + -(1 - 2 * d)) / 2 = d by ring,
           show (1 + (1 - 2 * d)) / 2 = 1 - d by ring, hsym]
     · rw [show (1 + (1 - 2 * d)) / 2 = 1 - d by ring,
           show (1 + -(1 - 2 * d)) / 2 = d by ring, add_comm, hsym]
-  have hfun : (fun x => F x + F (fun j => !x j)) = fun _ => 2 * s_real d := funext hpt
+  have hfun : (fun x => F x + F (fun j => !x j)) = fun _ => 2 * sReal d := funext hpt
   rw [hfun, QStab.E_const, hcomp] at hsum
-  have hEF : QStab.E F = s_real d := by linarith
-  have hs : 0 < s_real d := s_real_pos hd0 (by linarith)
-  unfold y_gm
+  have hEF : QStab.E F = sReal d := by linarith
+  have hs : 0 < sReal d := s_real_pos hd0 (by linarith)
+  unfold yGm
   exact (div_eq_one_iff_eq hs.ne').mpr hEF
 
 private lemma z_gm_dictator_fin3 {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20) (i : Fin 3) :
-    z_gm d (fun x : Fin 3 → Bool => QStab.sgn (x i)) = 1 := by
+    zGm d (fun x : Fin 3 → Bool => QStab.sgn (x i)) = 1 := by
   rw [← y_gm_fDual]
   have hfD : fDual (fun x : Fin 3 → Bool => QStab.sgn (x i)) = fun x => QStab.sgn (x i) := by
     funext x
@@ -588,8 +591,8 @@ private lemma vertex_prob_diff {m : Nat} (hm : m ∈ mono3List) (x : Fin 8) (d :
     linarith [h0, hdsum]
 
 private lemma s_real_eq_sqrt_mul_sDen {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20) :
-    s_real d = Real.sqrt d * (2 * (1 - Real.sqrt d / (1 + Real.sqrt (1 - d)))) := by
-  unfold s_real b_kern
+    sReal d = Real.sqrt d * (2 * (1 - Real.sqrt d / (1 + Real.sqrt (1 - d)))) := by
+  unfold sReal bKern
   have h1md : 0 ≤ 1 - d := by linarith
   have hden : 0 < 1 + Real.sqrt (1 - d) := by positivity
   have hsq1 : Real.sqrt (1 - d) ^ 2 = 1 - d := Real.sq_sqrt h1md
@@ -601,16 +604,16 @@ private lemma s_real_eq_sqrt_mul_sDen {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 2
     _ = Real.sqrt d * (1 + Real.sqrt (1 - d)) - Real.sqrt d ^ 2 := by rw [hsqd]; ring
     _ = Real.sqrt d * (1 + Real.sqrt (1 - d) - Real.sqrt d) := by ring
 
-private lemma Bmem_fourL : Bmem YuHalf.Cert.KernelEval.fourL (4 * cL_real) :=
+private lemma Bmem_fourL : Bmem YuHalf.Cert.KernelEval.fourL (4 * cLReal) :=
   Bmem_mul Bmem_four Bmem_cL
 
 private lemma Bmem_evalGVertexOverS {m : Nat} (hm : m ∈ mono3List) (x : Fin 8)
     {dIv : B} {d : ℝ} (hd : Bmem dIv d) (hd0 : 0 < d) (hd1 : d ≤ 1 / 20) :
     Bmem (evalGVertexOverS m x.val dIv)
-      (G_kern ((1 + QStab.T (1 - 2 * d) (maskFun m) (ptOf x.val)) / 2) / s_real d) := by
+      (GKern ((1 + QStab.T (1 - 2 * d) (maskFun m) (ptOf x.val)) / 2) / sReal d) := by
   have hsd_pos : 0 < Real.sqrt d := Real.sqrt_pos.mpr hd0
   set sDenR : ℝ := 2 * (1 - Real.sqrt d / (1 + Real.sqrt (1 - d)))
-  have hs_eq : s_real d = Real.sqrt d * sDenR := s_real_eq_sqrt_mul_sDen hd0 hd1
+  have hs_eq : sReal d = Real.sqrt d * sDenR := s_real_eq_sqrt_mul_sDen hd0 hd1
   have hc_sum_raw := countDiffLoop_sum_le m hm x
   dsimp only at hc_sum_raw
   have hvp := vertex_prob_diff hm x d
@@ -662,17 +665,17 @@ private lemma Bmem_evalGVertexOverS {m : Nat} (hm : m ∈ mono3List) (x : Fin 8)
       exact Real.sqrt_le_sqrt hdq_le
     have htB : Bmem (B.sqrtNonneg (B.mul dIv _)) t := Bmem_sqrtNonneg (Bmem_mul hd hqB)
     have hpsiB := Bmem_psiVal htB ht0 ht1
-    have hval_eq : G_kern (d * qR) / s_real d =
-        ((Real.sqrt d * qR) * (4 * cL_real - t * psi_kern t)) / sDenR := by
+    have hval_eq : GKern (d * qR) / sReal d =
+        ((Real.sqrt d * qR) * (4 * cLReal - t * psiKern t)) / sDenR := by
       rw [← ht2, G_kern_corner_zero ht0 ht1, hs_eq]
-      have hnum : 4 * cL_real * t ^ 2 - t ^ 3 * psi_kern t =
-          Real.sqrt d * ((Real.sqrt d * qR) * (4 * cL_real - t * psi_kern t)) := by
-        calc 4 * cL_real * t ^ 2 - t ^ 3 * psi_kern t
-            = t ^ 2 * (4 * cL_real - t * psi_kern t) := by ring
-          _ = (d * qR) * (4 * cL_real - t * psi_kern t) := by rw [ht2]
-          _ = ((Real.sqrt d * Real.sqrt d) * qR) * (4 * cL_real - t * psi_kern t) := by
+      have hnum : 4 * cLReal * t ^ 2 - t ^ 3 * psiKern t =
+          Real.sqrt d * ((Real.sqrt d * qR) * (4 * cLReal - t * psiKern t)) := by
+        calc 4 * cLReal * t ^ 2 - t ^ 3 * psiKern t
+            = t ^ 2 * (4 * cLReal - t * psiKern t) := by ring
+          _ = (d * qR) * (4 * cLReal - t * psiKern t) := by rw [ht2]
+          _ = ((Real.sqrt d * Real.sqrt d) * qR) * (4 * cLReal - t * psiKern t) := by
               rw [Real.mul_self_sqrt hd0.le]
-          _ = Real.sqrt d * ((Real.sqrt d * qR) * (4 * cL_real - t * psi_kern t)) := by ring
+          _ = Real.sqrt d * ((Real.sqrt d * qR) * (4 * cLReal - t * psiKern t)) := by ring
       rw [hnum, mul_div_mul_left _ _ hsd_pos.ne']
     rw [hval_eq]
     exact Bmem_div (Bmem_mul (Bmem_mul hsdB hqB) (Bmem_sub Bmem_fourL (Bmem_mul htB hpsiB))) hsDenB
@@ -700,16 +703,16 @@ private lemma Bmem_evalGVertexOverS {m : Nat} (hm : m ∈ mono3List) (x : Fin 8)
       have hsqQ2B : Bmem (B.sqrtNonneg _) sqQ2R := Bmem_sqrtNonneg hq2B
       have htB : Bmem (B.mul dIv _) t := Bmem_mul hd hsqQ2B
       have hgtB := Bmem_gtildeVal htB ht0 ht1
-      have hval_eq : G_kern (1 - d * qR) / s_real d =
-          ((Real.sqrt d * sqQ2R) * gtilde_kern t) / sDenR := by
+      have hval_eq : GKern (1 - d * qR) / sReal d =
+          ((Real.sqrt d * sqQ2R) * gtildeKern t) / sDenR := by
         rw [← ht2, G_kern_corner_one ht0 ht1, hs_eq]
-        have hnum : t * gtilde_kern t =
-            Real.sqrt d * ((Real.sqrt d * sqQ2R) * gtilde_kern t) := by
-          calc t * gtilde_kern t
-              = (d * sqQ2R) * gtilde_kern t := rfl
-            _ = ((Real.sqrt d * Real.sqrt d) * sqQ2R) * gtilde_kern t := by
+        have hnum : t * gtildeKern t =
+            Real.sqrt d * ((Real.sqrt d * sqQ2R) * gtildeKern t) := by
+          calc t * gtildeKern t
+              = (d * sqQ2R) * gtildeKern t := rfl
+            _ = ((Real.sqrt d * Real.sqrt d) * sqQ2R) * gtildeKern t := by
                 rw [Real.mul_self_sqrt hd0.le]
-            _ = Real.sqrt d * ((Real.sqrt d * sqQ2R) * gtilde_kern t) := by ring
+            _ = Real.sqrt d * ((Real.sqrt d * sqQ2R) * gtildeKern t) := by ring
         rw [hnum, mul_div_mul_left _ _ hsd_pos.ne']
       rw [hval_eq]
       exact Bmem_div (Bmem_mul (Bmem_mul hsdB hsqQ2B) hgtB) hsDenB
@@ -727,7 +730,7 @@ private lemma Bmem_evalGVertexOverS {m : Nat} (hm : m ∈ mono3List) (x : Fin 8)
       have hsqQB : Bmem (B.sqrt _) sqQR := Bmem_sqrt hqB
       have htB : Bmem (B.mul (B.sqrtNonneg dIv) _) t := Bmem_mul hsdB hsqQB
       have hgtB := Bmem_gtildeVal htB ht0 ht1
-      have hval_eq : G_kern (1 - d * qR) / s_real d = (sqQR * gtilde_kern t) / sDenR := by
+      have hval_eq : GKern (1 - d * qR) / sReal d = (sqQR * gtildeKern t) / sDenR := by
         rw [← ht2, G_kern_corner_one ht0 ht1, hs_eq]
         dsimp [t]
         rw [mul_assoc, mul_div_mul_left _ _ hsd_pos.ne']
@@ -757,15 +760,15 @@ private lemma Bmem_sumVerticesLoop (m : Nat) (dIv : B) (v : Nat → ℝ) :
 
 private lemma Bmem_avgGOverS {m : Nat} (hm : m ∈ mono3List)
     {dIv : B} {d : ℝ} (hd : Bmem dIv d) (hd0 : 0 < d) (hd1 : d ≤ 1 / 20) :
-    Bmem (avgGOverS m dIv) (y_gm d (maskFun m)) := by
+    Bmem (avgGOverS m dIv) (yGm d (maskFun m)) := by
   let v (x : Nat) : ℝ :=
-    G_kern ((1 + QStab.T (1 - 2 * d) (maskFun m) (ptOf x)) / 2) / s_real d
+    GKern ((1 + QStab.T (1 - 2 * d) (maskFun m) (ptOf x)) / 2) / sReal d
   have hsumB : Bmem (sumVerticesLoop m dIv 8 B.zero) (0 + ∑ x ∈ Finset.range 8, v x) :=
     Bmem_sumVerticesLoop m dIv v 8 le_rfl
       (fun x hx => Bmem_evalGVertexOverS hm ⟨x, hx⟩ hd hd0 hd1) B.zero 0 Bmem_zero
   rw [zero_add] at hsumB
-  have hy_eq : y_gm d (maskFun m) = (∑ x ∈ Finset.range 8, v x) / 8 := by
-    unfold y_gm QStab.E
+  have hy_eq : yGm d (maskFun m) = (∑ x ∈ Finset.range 8, v x) / 8 := by
+    unfold yGm QStab.E
     rw [sum_cube3]
     simp only [Fintype.card_fin, v, ← Finset.sum_div]
     ring
@@ -776,8 +779,8 @@ private lemma Bmem_avgGOverS {m : Nat} (hm : m ∈ mono3List)
 
 private lemma base_case_fin3 {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
     {f3 : (Fin 3 → Bool) → ℝ} (hf3 : QStab.IsBoolean f3) (hmono3 : Monotone f3) :
-    S_iso ((1 + QStab.E f3) / 2) ≤ Real.sqrt (y_gm d f3 * z_gm d f3) ∧
-    (Real.sqrt (y_gm d f3 * z_gm d f3) = S_iso ((1 + QStab.E f3) / 2) →
+    SIso ((1 + QStab.E f3) / 2) ≤ Real.sqrt (yGm d f3 * zGm d f3) ∧
+    (Real.sqrt (yGm d f3 * zGm d f3) = SIso ((1 + QStab.E f3) / 2) →
       QStab.Sec9.IsConst f3 ∨ QStab.IsDictator f3) := by
   obtain ⟨mask, hmem, rfl⟩ := exists_mask_of_fin3_mono hf3 hmono3
   rcases checkMono3List_sound mono3List 0 0 0 checkMono3List_mono3List mask hmem with
@@ -801,9 +804,9 @@ private lemma base_case_fin3 {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
   · obtain ⟨idx, hidx, hdB⟩ := dIntervalAt_cover hd0 hd1
     have hleB := checkStrictMaskLoop_sound mask (dualMask3 mask)
       (SValPt (B.ofRat (Int.ofNat (popcount8 mask)) 8)) 64 hstrict idx hidx
-    have hyB : Bmem (avgGOverS mask (dIntervalAt idx)) (y_gm d (maskFun mask)) :=
+    have hyB : Bmem (avgGOverS mask (dIntervalAt idx)) (yGm d (maskFun mask)) :=
       Bmem_avgGOverS hmem hdB hd0 hd1
-    have hzB : Bmem (avgGOverS (dualMask3 mask) (dIntervalAt idx)) (z_gm d (maskFun mask)) := by
+    have hzB : Bmem (avgGOverS (dualMask3 mask) (dIntervalAt idx)) (zGm d (maskFun mask)) := by
       rw [← y_gm_fDual, ← maskFun_dual_eq hmem]
       exact Bmem_avgGOverS (mono3List_dual_mem mask hmem) hdB hd0 hd1
     set c : ℝ := (1 + QStab.E (maskFun mask)) / 2
@@ -817,13 +820,13 @@ private lemma base_case_fin3 {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
     have hcRatB : Bmem (B.ofRat (Int.ofNat (popcount8 mask)) 8) c := by
       rw [hc_eq]
       simpa using Bmem_ofRat (Int.ofNat (popcount8 mask)) 8
-    have hscB : Bmem (SValPt (B.ofRat (Int.ofNat (popcount8 mask)) 8)) (S_iso c) :=
+    have hscB : Bmem (SValPt (B.ofRat (Int.ofNat (popcount8 mask)) 8)) (SIso c) :=
       Bmem_SValPt hcRatB hc0 hc1
     have hgapB := Bmem_sub (Bmem_sqrt (Bmem_mul hyB hzB)) hscB
     have hmarginB : Bmem minStrictMargin ((2221670 : ℝ) / 100000000) := by
       simpa [minStrictMargin] using Bmem_ofRat 2221670 100000000
     have hgap_ge := B.le_sound hleB hmarginB hgapB
-    have hlt : S_iso c < Real.sqrt (y_gm d (maskFun mask) * z_gm d (maskFun mask)) := by linarith
+    have hlt : SIso c < Real.sqrt (yGm d (maskFun mask) * zGm d (maskFun mask)) := by linarith
     exact ⟨hlt.le, fun heq => absurd heq hlt.ne'⟩
 
 private lemma pullback_const_or_dict {ι α : Type*} (emb_ι : α ↪ ι) (emb3 : α ↪ Fin 3)
@@ -884,8 +887,8 @@ theorem base_case_le_three {ι : Type u} [Fintype ι] [DecidableEq ι]
     {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1 / 20)
     {f : (ι → Bool) → ℝ} (hf : QStab.IsBoolean f) (hmono : Monotone f)
     (hcard : (QStab.Sec9.activeSet f).card ≤ 3) :
-    S_iso ((1 + QStab.E f) / 2) ≤ Real.sqrt (y_gm d f * z_gm d f) ∧
-    (Real.sqrt (y_gm d f * z_gm d f) = S_iso ((1 + QStab.E f) / 2) →
+    SIso ((1 + QStab.E f) / 2) ≤ Real.sqrt (yGm d f * zGm d f) ∧
+    (Real.sqrt (yGm d f * zGm d f) = SIso ((1 + QStab.E f) / 2) →
       QStab.Sec9.IsConst f ∨ QStab.IsDictator f) := by
   classical
   have hcard_α : Fintype.card {i : ι // i ∈ QStab.Sec9.activeSet f} ≤ Fintype.card (Fin 3) := by
@@ -920,9 +923,9 @@ theorem base_case_le_three {ι : Type u} [Fintype ι] [DecidableEq ι]
     · exact le_rfl
   have hEf : QStab.E f = QStab.E f3 := by
     rw [hf_eq, hf3_def, E_comp_proj emb_ι f_α, E_comp_proj emb3 f_α]
-  have hyf : y_gm d f = y_gm d f3 := by
+  have hyf : yGm d f = yGm d f3 := by
     rw [hf_eq, hf3_def, y_gm_comp_proj emb_ι d f_α, y_gm_comp_proj emb3 d f_α]
-  have hzf : z_gm d f = z_gm d f3 := by
+  have hzf : zGm d f = zGm d f3 := by
     rw [hf_eq, hf3_def, z_gm_comp_proj emb_ι d f_α, z_gm_comp_proj emb3 d f_α]
   obtain ⟨hle3, heq3⟩ := base_case_fin3 hd0 hd1 hf3 hmono3
   rw [hEf, hyf, hzf]

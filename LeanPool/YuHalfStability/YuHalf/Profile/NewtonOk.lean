@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- Long proofs were split into smaller lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Profile.IsoHelpers
@@ -53,12 +57,12 @@ theorem exp_le_one_add_two_mul {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v ≤ 1 / 2) :
       _ ≤ (1 + 2 * v) * (1 - v) := by linarith
   exact le_of_mul_le_mul_right hle hpos
 
-theorem erfInt_two_lt_nine_tenths : erfInt_real_aux 2 < 9 / 10 := by
+theorem erfInt_two_lt_nine_tenths : erfIntRealAux 2 < 9 / 10 := by
   have hlt : B.lt (erfInt32 B.two) (B.ofRat 9 10) = true := by decide +kernel
   exact B.lt_sound hlt (Bmem_erfInt32_aux Bmem_two) (by simpa using Bmem_ofRat 9 10)
 
 theorem erfInt_47_100_bounds :
-    43 / 100 < erfInt_real_aux (47 / 100) ∧ erfInt_real_aux (47 / 100) < 442 / 1000 := by
+    43 / 100 < erfIntRealAux (47 / 100) ∧ erfIntRealAux (47 / 100) < 442 / 1000 := by
   have h1 : B.lt (B.ofRat 43 100) (erfInt32 (B.ofRat 47 100)) = true := by decide +kernel
   have h2 : B.lt (erfInt32 (B.ofRat 47 100)) (B.ofRat 442 1000) = true := by decide +kernel
   exact ⟨B.lt_sound h1 (by simpa using Bmem_ofRat 43 100)
@@ -66,19 +70,19 @@ theorem erfInt_47_100_bounds :
     B.lt_sound h2 (Bmem_erfInt32_aux (by simpa using Bmem_ofRat 47 100))
       (by simpa using Bmem_ofRat 442 1000)⟩
 
-theorem erfInt_89_100_gt : (69 / 100 : ℝ) < erfInt_real_aux (89 / 100) := by
+theorem erfInt_89_100_gt : (69 / 100 : ℝ) < erfIntRealAux (89 / 100) := by
   have hlt : B.lt (B.ofRat 69 100) (erfInt32 (B.ofRat 89 100)) = true := by decide +kernel
   exact B.lt_sound hlt (by simpa using Bmem_ofRat 69 100)
     (Bmem_erfInt32_aux (by simpa using Bmem_ofRat 89 100))
 
-theorem erfInt_191_100_gt : (8794 / 10000 : ℝ) < erfInt_real_aux (191 / 100) := by
+theorem erfInt_191_100_gt : (8794 / 10000 : ℝ) < erfIntRealAux (191 / 100) := by
   have hlt : B.lt (B.ofRat 8794 10000) (erfInt32 (B.ofRat 191 100)) = true := by decide +kernel
   exact B.lt_sound hlt (by simpa using Bmem_ofRat 8794 10000)
     (Bmem_erfInt32_aux (by simpa using Bmem_ofRat 191 100))
 
 theorem e_ext_collar_bounds {c : ℝ}
     (hc0 : 1 / 256 - 2 / 2 ^ 96 ≤ c) (hc1 : c ≤ 1 / 4 + 2 / 2 ^ 96) :
-    47 / 100 ≤ e_ext c ∧ e_ext c ≤ 191 / 100 ∧
+    47 / 100 ≤ eExt c ∧ eExt c ≤ 191 / 100 ∧
     442 / 1000 ≤ (Real.sqrt Real.pi / 2) * (1 - 2 * c) ∧
     (Real.sqrt Real.pi / 2) * (1 - 2 * c) ≤ 8794 / 10000 := by
   have hc_lo : 3 / 1024 ≤ c := by
@@ -122,8 +126,8 @@ theorem e_ext_collar_bounds {c : ℝ}
   · exact erfInt_strictMono.le_iff_le.mp (by linarith)
 
 theorem sub_erfInt_mono {a b : ℝ} (hab : a ≤ b) :
-    a - erfInt_real_aux a ≤ b - erfInt_real_aux b := by
-  let g : ℝ → ℝ := fun s => s - erfInt_real_aux s
+    a - erfIntRealAux a ≤ b - erfIntRealAux b := by
+  let g : ℝ → ℝ := fun s => s - erfIntRealAux s
   have hg : ∀ s : ℝ, HasDerivAt g (1 - Real.exp (-(s ^ 2))) s :=
     fun s => (hasDerivAt_id s).sub (erfInt_hasDerivAt s)
   have hle := le_of_hasDerivAt_nonneg_off_finset ∅ hab
@@ -1513,7 +1517,7 @@ theorem erfQ60Loop_approx {w60 n : ℕ} (hn : 12 ≤ n)
     rw [← hew_def, ← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
     exact Real.sqrt_le_sqrt (by norm_num; linarith)
   have hew_sq : ew ^ 2 = w := by rw [← hew_def]; exact Real.sq_sqrt hw0
-  have hrem : |erfInt_real_aux ew - ew * erfTail w 0 (2 + m1)| ≤ 1 / 40 := by
+  have hrem : |erfIntRealAux ew - ew * erfTail w 0 (2 + m1)| ≤ 1 / 40 := by
     rw [← hew_sq, erfTail_zero_left]
     have h1 := abs_erfInt_sub_erfPartSum_le (2 + m1 + 1) hew0 hew2
     have hle2 : ew * (4 : ℝ) ^ (2 + m1 + 1) / ((2 + m1 + 1).factorial : ℝ) ≤
@@ -1547,7 +1551,7 @@ theorem erfQ60Loop_approx {w60 n : ℕ} (hn : 12 ≤ n)
     · have hew_ge : 17 / 10 ≤ ew := by
         rw [← hew_def, ← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 17 / 10)]
         exact Real.sqrt_le_sqrt (by norm_num; linarith)
-      have herf_ub : erfInt_real_aux ew ≤ 9 / 10 :=
+      have herf_ub : erfIntRealAux ew ≤ 9 / 10 :=
         (erfInt_strictMono.monotone hew2).trans erfInt_two_lt_nine_tenths.le
       have ht0_ub : erfTail w 0 (2 + m1) ≤ 37 / 68 := by
         have h1 : ew * erfTail w 0 (2 + m1) ≤ 37 / 40 := by linarith [(abs_le.mp hrem).1]
@@ -1585,7 +1589,7 @@ theorem erfQ60Loop_approx {w60 n : ℕ} (hn : 12 ≤ n)
     · have hew_ge : 47 / 100 ≤ ew := by
         rw [← hew_def, ← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 47 / 100)]
         exact Real.sqrt_le_sqrt (by norm_num; linarith)
-      have herf_lb : 2 / 5 ≤ erfInt_real_aux ew :=
+      have herf_lb : 2 / 5 ≤ erfIntRealAux ew :=
         (by norm_num : (2 / 5 : ℝ) ≤ 43 / 100).trans
           (erfInt_47_100_bounds.1.le.trans (erfInt_strictMono.monotone hew_ge))
       have ht0_lb : 3 / 16 ≤ erfTail w 0 (2 + m1) := by
@@ -1614,9 +1618,11 @@ theorem erfQ60Loop_approx {w60 n : ℕ} (hn : 12 ≤ n)
 
 /-! ## 4. Exact Newton Contraction & `newtonStep60` Error Analysis -/
 
+/-- One real Newton iteration for the Gaussian integral inversion problem. -/
 noncomputable def exactNewton (eStar x : ℝ) : ℝ :=
-  x + (erfInt_real_aux eStar - erfInt_real_aux x) / Real.exp (-(x ^ 2))
+  x + (erfIntRealAux eStar - erfIntRealAux x) / Real.exp (-(x ^ 2))
 
+/-- Real primitive of the polynomial used to enclose the Gaussian integral. -/
 noncomputable def polyQPrim (a u : ℝ) : ℝ :=
   (2 * a) * u ^ 2 +
   ((1 / 3 : ℝ) - 2 * a ^ 2) * u ^ 3 +
@@ -1643,11 +1649,11 @@ private theorem hasDerivAt_polyQPrim (a u : ℝ) :
 
 theorem exactNewton_le {eStar x : ℝ} (he0 : 0 ≤ eStar) (hx0 : 0 ≤ x) :
     exactNewton eStar x ≤ eStar := by
-  let F : ℝ → ℝ := fun s => s - x - (erfInt_real_aux s - erfInt_real_aux x) * Real.exp (x ^ 2)
+  let F : ℝ → ℝ := fun s => s - x - (erfIntRealAux s - erfIntRealAux x) * Real.exp (x ^ 2)
   have hFx : F x = 0 := by simp [F]
   have hF_deriv : ∀ s : ℝ, HasDerivAt F (1 - Real.exp (x ^ 2 - s ^ 2)) s := by
     intro s
-    have h1 := ((erfInt_hasDerivAt s).sub_const (erfInt_real_aux x)).mul_const (Real.exp (x ^ 2))
+    have h1 := ((erfInt_hasDerivAt s).sub_const (erfIntRealAux x)).mul_const (Real.exp (x ^ 2))
     refine ((hasDerivAt_id s).sub_const x |>.sub h1).congr_deriv ?_
     rw [← Real.exp_add]; congr 2; ring
   have hF_nn : 0 ≤ F eStar := by
@@ -1676,16 +1682,16 @@ theorem exactNewton_quad_left {eStar x : ℝ}
     (_hx0 : 0 ≤ x) (hxe : x ≤ eStar) (he2 : eStar ≤ 2) :
     eStar - exactNewton eStar x ≤ 2 * (eStar - x) ^ 2 := by
   let G : ℝ → ℝ := fun s => 2 * (s - x) ^ 2 -
-    (s - x - (erfInt_real_aux s - erfInt_real_aux x) * Real.exp (x ^ 2))
+    (s - x - (erfIntRealAux s - erfIntRealAux x) * Real.exp (x ^ 2))
   have hGx : G x = 0 := by simp [G]
   have hG_deriv : ∀ s : ℝ, HasDerivAt G (4 * (s - x) - (1 - Real.exp (x ^ 2 - s ^ 2))) s := by
     intro s
     have hq : HasDerivAt (fun z => 2 * (z - x) ^ 2) (4 * (s - x)) s :=
       (((hasDerivAt_id s).sub_const x).pow 2 |>.const_mul 2).congr_deriv (by dsimp; ring)
-    have hf : HasDerivAt (fun z => z - x - (erfInt_real_aux z - erfInt_real_aux x) * Real.exp (x ^
+    have hf : HasDerivAt (fun z => z - x - (erfIntRealAux z - erfIntRealAux x) * Real.exp (x ^
       2))
         (1 - Real.exp (x ^ 2 - s ^ 2)) s := by
-      have h1 := ((erfInt_hasDerivAt s).sub_const (erfInt_real_aux x)).mul_const (Real.exp (x ^ 2))
+      have h1 := ((erfInt_hasDerivAt s).sub_const (erfIntRealAux x)).mul_const (Real.exp (x ^ 2))
       refine ((hasDerivAt_id s).sub_const x |>.sub h1).congr_deriv ?_
       rw [← Real.exp_add]; congr 2; ring
     exact hq.sub hf
@@ -1705,7 +1711,7 @@ theorem exactNewton_quad_right {eStar x : ℝ}
     (he0 : 0 ≤ eStar) (hex : eStar ≤ x) (hx2 : x ≤ 2) (hdiff : x - eStar ≤ 1 / 10) :
     eStar - exactNewton eStar x ≤ 4 * (x - eStar) ^ 2 := by
   let G : ℝ → ℝ := fun s =>
-    (s - x - (erfInt_real_aux s - erfInt_real_aux x) * Real.exp (x ^ 2)) - 4 * (x - s) ^ 2
+    (s - x - (erfIntRealAux s - erfIntRealAux x) * Real.exp (x ^ 2)) - 4 * (x - s) ^ 2
   have hGx : G x = 0 := by simp [G]
   have hG_deriv : ∀ s : ℝ, HasDerivAt G ((1 - Real.exp (x ^ 2 - s ^ 2)) + 8 * (x - s)) s := by
     intro s
@@ -1713,10 +1719,10 @@ theorem exactNewton_quad_right {eStar x : ℝ}
       (((hasDerivAt_const s x).sub (hasDerivAt_id s)).pow 2 |>.const_mul 4).congr_deriv (by
         dsimp
         ring)
-    have hf : HasDerivAt (fun z => z - x - (erfInt_real_aux z - erfInt_real_aux x) * Real.exp (x ^
+    have hf : HasDerivAt (fun z => z - x - (erfIntRealAux z - erfIntRealAux x) * Real.exp (x ^
       2))
         (1 - Real.exp (x ^ 2 - s ^ 2)) s := by
-      have h1 := ((erfInt_hasDerivAt s).sub_const (erfInt_real_aux x)).mul_const (Real.exp (x ^ 2))
+      have h1 := ((erfInt_hasDerivAt s).sub_const (erfIntRealAux x)).mul_const (Real.exp (x ^ 2))
       refine ((hasDerivAt_id s).sub_const x |>.sub h1).congr_deriv ?_
       rw [← Real.exp_add]; congr 2; ring
     exact (hf.sub hq).congr_deriv (by ring)
@@ -1741,14 +1747,14 @@ theorem exactNewton_poly_left {eStar x W D : ℝ}
   have ha_nn : 0 ≤ W / 2 := by linarith
   have hd0 : 0 ≤ eStar - x := sub_nonneg.mpr hxe
   let G : ℝ → ℝ := fun u => polyQPrim (W / 2) u -
-    (u - (erfInt_real_aux (x + u) - erfInt_real_aux x) * Real.exp (x ^ 2))
+    (u - (erfIntRealAux (x + u) - erfIntRealAux x) * Real.exp (x ^ 2))
   have hG0 : G 0 = 0 := by simp [G, polyQPrim]
   have hG_deriv : ∀ u : ℝ, HasDerivAt G
       ((1 - (1 - (W / 2) * u - u ^ 2 / 4) ^ 4) - (1 - Real.exp (x ^ 2 - (x + u) ^ 2))) u := by
     intro u
     have h1 := ((erfInt_hasDerivAt (x + u)).comp u ((hasDerivAt_id u).const_add x) |>.sub_const
-      (erfInt_real_aux x)).mul_const (Real.exp (x ^ 2))
-    have hf : HasDerivAt (fun z => z - (erfInt_real_aux (x + z) - erfInt_real_aux x) * Real.exp (x
+      (erfIntRealAux x)).mul_const (Real.exp (x ^ 2))
+    have hf : HasDerivAt (fun z => z - (erfIntRealAux (x + z) - erfIntRealAux x) * Real.exp (x
       ^ 2))
         (1 - Real.exp (x ^ 2 - (x + u) ^ 2)) u := by
       refine ((hasDerivAt_id u).sub h1).congr_deriv ?_
@@ -1792,24 +1798,24 @@ theorem exactNewton_ge_43_100 {eStar x U : ℝ}
     (hU_bound : x ≤ eStar + U) (hU0 : 0 ≤ U) (hU_hi : U ≤ 1 / 10) :
     43 / 100 ≤ exactNewton eStar x := by
   rcases le_total x (47 / 100) with hx47 | hx47
-  · have herf_x_le : erfInt_real_aux x ≤ erfInt_real_aux eStar :=
+  · have herf_x_le : erfIntRealAux x ≤ erfIntRealAux eStar :=
       erfInt_strictMono.monotone (hx47.trans he_lo)
-    have herf47_le : erfInt_real_aux (47 / 100) ≤ erfInt_real_aux eStar :=
+    have herf47_le : erfIntRealAux (47 / 100) ≤ erfIntRealAux eStar :=
       erfInt_strictMono.monotone he_lo
-    have hsub0 : erfInt_real_aux x ≤ x := by
+    have hsub0 : erfIntRealAux x ≤ x := by
       have h := sub_erfInt_mono hx0
       rw [erfInt_zero, sub_zero] at h
       linarith
     have hexp_ge1 : 1 ≤ Real.exp (x ^ 2) := Real.one_le_exp (sq_nonneg x)
-    have hdiv_ge : erfInt_real_aux eStar - erfInt_real_aux x ≤
-        (erfInt_real_aux eStar - erfInt_real_aux x) / Real.exp (-(x ^ 2)) := by
+    have hdiv_ge : erfIntRealAux eStar - erfIntRealAux x ≤
+        (erfIntRealAux eStar - erfIntRealAux x) / Real.exp (-(x ^ 2)) := by
       rw [div_eq_mul_inv, Real.exp_neg, inv_inv]
       exact le_mul_of_one_le_right (by linarith) hexp_ge1
     unfold exactNewton
     linarith [erfInt_47_100_bounds.1]
   · rcases le_total x eStar with hxe | hex
     · unfold exactNewton
-      have : 0 ≤ (erfInt_real_aux eStar - erfInt_real_aux x) / Real.exp (-(x ^ 2)) :=
+      have : 0 ≤ (erfIntRealAux eStar - erfIntRealAux x) / Real.exp (-(x ^ 2)) :=
         div_nonneg (sub_nonneg.mpr (erfInt_strictMono.monotone hxe)) (Real.exp_pos _).le
       linarith
     · have h1 := exactNewton_quad_right (by linarith) hex hx2 (by linarith)
@@ -1887,7 +1893,7 @@ private theorem erfValueRoundError {fx60 qLoop n : ℕ} {x w Wx : ℝ}
     (hq_le : qLoop ≤ 2 ^ 60)
     (hq_loop : |(qLoop : ℝ) / 2 ^ 60 - erfTail w 0 n| ≤ 20 / 2 ^ 60)
     (hfx_shift : |(fx60 : ℝ) / 2 ^ 60 - x * ((qLoop : ℝ) / 2 ^ 60)| ≤ 1 / 2 ^ 60) :
-    |(fx60 : ℝ) / 2 ^ 60 - erfInt_real_aux x| ≤
+    |(fx60 : ℝ) / 2 ^ 60 - erfIntRealAux x| ≤
       2 * (Wx ^ 2) ^ (n + 1) / ((n + 1).factorial : ℝ) + 178 / 2 ^ 60 := by
   have hS60 : (0 : ℝ) < 2 ^ 60 := by positivity
   generalize hew_def : Real.sqrt w = ew
@@ -1912,8 +1918,8 @@ private theorem erfValueRoundError {fx60 qLoop n : ℕ} {x w Wx : ℝ}
     have hc : (20 : ℝ) / 2 ^ 60 ≤ 1 := by norm_num
     exact abs_le.mpr ⟨by linarith only [hq0, hq1, h1, h2, hc], by linarith only [hq0, hq1, h1, h2,
       hc]⟩
-  have herf_ew_x : |erfInt_real_aux x - erfInt_real_aux ew| ≤ 3 / 2 ^ 60 := by
-    let H : ℝ → ℝ := fun s => (s - ew) - (erfInt_real_aux s - erfInt_real_aux ew)
+  have herf_ew_x : |erfIntRealAux x - erfIntRealAux ew| ≤ 3 / 2 ^ 60 := by
+    let H : ℝ → ℝ := fun s => (s - ew) - (erfIntRealAux s - erfIntRealAux ew)
     have hHd : ∀ s : ℝ, HasDerivAt H (1 - Real.exp (-(s ^ 2))) s :=
       fun s => ((hasDerivAt_id s).sub_const ew).sub ((erfInt_hasDerivAt s).sub_const _)
     have h1 := le_of_hasDerivAt_nonneg_off_finset ∅ hew_le_x
@@ -1924,9 +1930,9 @@ private theorem erfValueRoundError {fx60 qLoop n : ℕ} {x w Wx : ℝ}
     dsimp only [H] at h1
     have h2 := erfInt_strictMono.monotone hew_le_x
     exact abs_le.mpr ⟨by linarith only [h1, h2, hx_sub_ew], by linarith only [h1, h2, hx_sub_ew]⟩
-  have herf_trunc : |erfInt_real_aux ew - erfPartSum (n + 1) ew| ≤
+  have herf_trunc : |erfIntRealAux ew - erfPartSum (n + 1) ew| ≤
       2 * (Wx ^ 2) ^ (n + 1) / ((n + 1).factorial : ℝ) := by
-    let E : ℝ → ℝ := fun s => erfInt_real_aux s - erfPartSum (n + 1) s
+    let E : ℝ → ℝ := fun s => erfIntRealAux s - erfPartSum (n + 1) s
     have hE0 : E 0 = 0 := by simp [E, erfInt_zero, erfPartSum]
     have hEd : ∀ s : ℝ, HasDerivAt E (Real.exp (-(s ^ 2)) - expPartSum (n + 1) (s ^ 2)) s :=
       fun s => (erfInt_hasDerivAt s).sub (hasDerivAt_erfPartSum (n + 1) s)
@@ -1957,7 +1963,7 @@ private theorem erfValueRoundError {fx60 qLoop n : ℕ} {x w Wx : ℝ}
             mul_le_mul_of_nonneg_left (hew_le_x.trans hx2) (by positivity)
         _ = 2 * (Wx ^ 2) ^ (n + 1) / ((n + 1).factorial : ℝ) := by ring
     exact abs_le.mpr ⟨by linarith only [hp, hm, hCew], by linarith only [hp, hm, hCew]⟩
-  have hfx_err : |(fx60 : ℝ) / 2 ^ 60 - erfInt_real_aux x| ≤
+  have hfx_err : |(fx60 : ℝ) / 2 ^ 60 - erfIntRealAux x| ≤
       2 * (Wx ^ 2) ^ (n + 1) / ((n + 1).factorial : ℝ) + 178 / 2 ^ 60 := by
     have hew_tail : ew * erfTail w 0 n = erfPartSum (n + 1) ew := by
       rw [← hew_sq, erfTail_zero_left]
@@ -1969,11 +1975,11 @@ private theorem erfValueRoundError {fx60 qLoop n : ℕ} {x w Wx : ℝ}
       exact (mul_le_mul hx_sub_ew htail_abs (abs_nonneg _) (by positivity)).trans_eq (by ring)
     have h1 := abs_sub_le ((fx60 : ℝ) / 2 ^ 60) (x * ((qLoop : ℝ) / 2 ^ 60)) (x * erfTail w 0 n)
     have h2 := abs_sub_le ((fx60 : ℝ) / 2 ^ 60) (x * erfTail w 0 n) (ew * erfTail w 0 n)
-    have h3 := abs_sub_le ((fx60 : ℝ) / 2 ^ 60) (erfPartSum (n + 1) ew) (erfInt_real_aux ew)
-    have h4 := abs_sub_le ((fx60 : ℝ) / 2 ^ 60) (erfInt_real_aux ew) (erfInt_real_aux x)
+    have h3 := abs_sub_le ((fx60 : ℝ) / 2 ^ 60) (erfPartSum (n + 1) ew) (erfIntRealAux ew)
+    have h4 := abs_sub_le ((fx60 : ℝ) / 2 ^ 60) (erfIntRealAux ew) (erfIntRealAux x)
     rw [hew_tail] at h2 hxe_tail
-    rw [abs_sub_comm (erfInt_real_aux ew)] at herf_trunc
-    rw [abs_sub_comm (erfInt_real_aux x)] at herf_ew_x
+    rw [abs_sub_comm (erfIntRealAux ew)] at herf_trunc
+    rw [abs_sub_comm (erfIntRealAux x)] at herf_ew_x
     linarith only [hfx_shift, hx_q, hxe_tail, herf_trunc, herf_ew_x, h1, h2, h3, h4]
   exact hfx_err
 
@@ -1983,16 +1989,16 @@ private theorem exactCorrectionBound {eStar x D U : ℝ}
     (hD_bound : eStar - D ≤ x) (hU_bound : x ≤ eStar + U)
     (hD0 : 0 ≤ D) (hU0 : 0 ≤ U) (hU_hi : U ≤ 1 / 10)
     (hexact_le : exactNewton eStar x ≤ eStar) :
-    |(erfInt_real_aux eStar - erfInt_real_aux x) / Real.exp (-(x ^ 2))| ≤ D + 2 * U := by
-  let tStar := erfInt_real_aux eStar
-  have hstep_abs : |(tStar - erfInt_real_aux x) / Real.exp (-(x ^ 2))| ≤ D + 2 * U := by
-    have heq : (tStar - erfInt_real_aux x) / Real.exp (-(x ^ 2)) = exactNewton eStar x - x := by
+    |(erfIntRealAux eStar - erfIntRealAux x) / Real.exp (-(x ^ 2))| ≤ D + 2 * U := by
+  let tStar := erfIntRealAux eStar
+  have hstep_abs : |(tStar - erfIntRealAux x) / Real.exp (-(x ^ 2))| ≤ D + 2 * U := by
+    have heq : (tStar - erfIntRealAux x) / Real.exp (-(x ^ 2)) = exactNewton eStar x - x := by
       unfold exactNewton; ring
     rw [heq]
     rcases le_total x eStar with hxe | hex
     · have hge : x ≤ exactNewton eStar x := by
         unfold exactNewton
-        have : 0 ≤ tStar - erfInt_real_aux x := sub_nonneg.mpr (erfInt_strictMono.monotone hxe)
+        have : 0 ≤ tStar - erfIntRealAux x := sub_nonneg.mpr (erfInt_strictMono.monotone hxe)
         exact le_add_of_nonneg_right (div_nonneg this (Real.exp_pos _).le)
       exact abs_le.mpr ⟨by linarith only [hge, hD0, hU0], by linarith only [hexact_le, hD_bound,
         hU0]⟩
@@ -2090,7 +2096,7 @@ private theorem roundNewtonIncrement {t60 fx60 dfx60 x60 raw : ℕ} {eStar P : �
 
 theorem newtonStep60_err {t60 x60 n : ℕ} {eStar Wx D U P : ℝ}
     (he_lo : 47 / 100 ≤ eStar) (he_hi : eStar ≤ 191 / 100)
-    (ht_err : |(t60 : ℝ) / 2 ^ 60 - erfInt_real_aux eStar| ≤ 2 / 2 ^ 60)
+    (ht_err : |(t60 : ℝ) / 2 ^ 60 - erfIntRealAux eStar| ≤ 2 / 2 ^ 60)
     (hn : 12 ≤ n)
     (hx_lo : 2 / 5 ≤ (x60 : ℝ) / 2 ^ 60) (hx_hi : (x60 : ℝ) / 2 ^ 60 ≤ Wx)
     (hWx : Wx ≤ 192 / 100)
@@ -2108,7 +2114,7 @@ theorem newtonStep60_err {t60 x60 n : ℕ} {eStar Wx D U P : ℝ}
   change x ≤ Wx at hx_hi
   change eStar - D ≤ x at hD_bound
   change x ≤ eStar + U at hU_bound
-  let tStar := erfInt_real_aux eStar
+  let tStar := erfIntRealAux eStar
   have hS60 : (0 : ℝ) < 2 ^ 60 := by positivity
   have hx0 : 0 ≤ x := by linarith
   have hx2 : x ≤ 2 := by linarith
@@ -2188,14 +2194,14 @@ theorem newtonStep60_err {t60 x60 n : ℕ} {eStar Wx D U P : ℝ}
   have hstep_abs := exactCorrectionBound he_lo hx2 hD_bound hU_bound hD0 hU0 hU_hi hexact_le
   -- Perturbation of quotient ((t60 - fx60) / dfx60):
   let numApprox := ((t60 : ℝ) - fx60) / 2 ^ 60
-  let numExact := tStar - erfInt_real_aux x
+  let numExact := tStar - erfIntRealAux x
   let denApprox := (dfx60 : ℝ) / 2 ^ 60
   let denExact := Real.exp (-(x ^ 2))
   have hden_pos : 0 < denApprox := by dsimp only [denApprox]; rw [hdfx_eq]; linarith only [hd_lb]
   have hnum_err : |numApprox - numExact| ≤
       2 * (Wx ^ 2) ^ (n + 1) / ((n + 1).factorial : ℝ) + 180 / 2 ^ 60 := by
     have hid : numApprox - numExact =
-        ((t60 : ℝ) / 2 ^ 60 - tStar) - ((fx60 : ℝ) / 2 ^ 60 - erfInt_real_aux x) := by
+        ((t60 : ℝ) / 2 ^ 60 - tStar) - ((fx60 : ℝ) / 2 ^ 60 - erfIntRealAux x) := by
       dsimp only [numApprox, numExact]; ring
     rw [hid]
     exact (abs_sub _ _).trans (by dsimp only [tStar]; linarith only [ht_err, hfx_err])
@@ -2278,7 +2284,7 @@ theorem newtonStep60_err {t60 x60 n : ℕ} {eStar Wx D U P : ℝ}
 
 private theorem newtonStep60_contract_split {t60 x60 n : ℕ} {eStar Wx D U P D_split D' : ℝ}
     (he_lo : 47 / 100 ≤ eStar) (he_hi : eStar ≤ 191 / 100)
-    (ht_err : |(t60 : ℝ) / 2 ^ 60 - erfInt_real_aux eStar| ≤ 2 / 2 ^ 60)
+    (ht_err : |(t60 : ℝ) / 2 ^ 60 - erfIntRealAux eStar| ≤ 2 / 2 ^ 60)
     (hn : 12 ≤ n)
     (hx_lo : 2 / 5 ≤ (x60 : ℝ) / 2 ^ 60) (hx_hi : (x60 : ℝ) / 2 ^ 60 ≤ Wx)
     (hWx : Wx ≤ 192 / 100)
@@ -2328,7 +2334,7 @@ private theorem newtonStep60_contract_split {t60 x60 n : ℕ} {eStar Wx D U P D_
 
 private theorem newtonStep60_contract_quad {t60 x60 n : ℕ} {eStar Wx D U P D' : ℝ}
     (he_lo : 47 / 100 ≤ eStar) (he_hi : eStar ≤ 191 / 100)
-    (ht_err : |(t60 : ℝ) / 2 ^ 60 - erfInt_real_aux eStar| ≤ 2 / 2 ^ 60)
+    (ht_err : |(t60 : ℝ) / 2 ^ 60 - erfIntRealAux eStar| ≤ 2 / 2 ^ 60)
     (hn : 12 ≤ n)
     (hx_lo : 2 / 5 ≤ (x60 : ℝ) / 2 ^ 60) (hx_hi : (x60 : ℝ) / 2 ^ 60 ≤ Wx)
     (hWx : Wx ≤ 192 / 100)
@@ -2372,11 +2378,11 @@ private theorem newtonStep60_contract_quad {t60 x60 n : ℕ} {eStar Wx D U P D' 
 
 /-- Rounding the target ball to 60-bit fixed point changes the value by at most two ulps. -/
 private theorem roundNewtonTarget {tB : B} {eStar : ℝ} (htB_R : tB.R = 0)
-    (htStar_lo : 442 / 1000 ≤ erfInt_real_aux eStar)
-    (htStar_hi : erfInt_real_aux eStar ≤ 8794 / 10000)
-    (htB_err : |tB.mid - erfInt_real_aux eStar| ≤ 1 / 2 ^ 64) :
+    (htStar_lo : 442 / 1000 ≤ erfIntRealAux eStar)
+    (htStar_hi : erfIntRealAux eStar ≤ 8794 / 10000)
+    (htB_err : |tB.mid - erfIntRealAux eStar| ≤ 1 / 2 ^ 64) :
     |(B.natMin (Nat.shiftLeft 2 60) (Nat.shiftRight (B.loNat tB) 36) : ℝ) / 2 ^ 60 -
-      erfInt_real_aux eStar| ≤ 2 / 2 ^ 60 := by
+      erfIntRealAux eStar| ≤ 2 / 2 ^ 60 := by
   have hS : (0 : ℝ) < 2 ^ 96 := by positivity
   have hS60 : (0 : ℝ) < 2 ^ 60 := by positivity
   have htB_mid_lo : 441 / 1000 ≤ tB.mid := by
@@ -2422,9 +2428,9 @@ private theorem roundNewtonTarget {tB : B} {eStar : ℝ} (htB_R : tB.R = 0)
     · rfl
     · have : Nat.shiftLeft 2 60 < q60 := Eq.mp Nat.blt_eq hb; omega
   clear ht60_def
-  have ht_err : |(t60 : ℝ) / 2 ^ 60 - erfInt_real_aux eStar| ≤ 2 / 2 ^ 60 := by
+  have ht_err : |(t60 : ℝ) / 2 ^ 60 - erfIntRealAux eStar| ≤ 2 / 2 ^ 60 := by
     rw [ht60_eq]
-    have h1 := abs_sub_le ((q60 : ℝ) / 2 ^ 60) tB.mid (erfInt_real_aux eStar)
+    have h1 := abs_sub_le ((q60 : ℝ) / 2 ^ 60) tB.mid (erfIntRealAux eStar)
     have h2 : |(q60 : ℝ) / 2 ^ 60 - tB.mid| ≤ 1 / 2 ^ 60 :=
       abs_le.mpr ⟨by linarith [hq60_approx.2], by linarith [hq60_approx.1]⟩
     have hc : (1 : ℝ) / 2 ^ 64 ≤ 1 / 2 ^ 60 := by norm_num
@@ -2434,9 +2440,9 @@ private theorem roundNewtonTarget {tB : B} {eStar : ℝ} (htB_R : tB.R = 0)
 theorem newtonErfGuess96_acc {tB : B} {eStar : ℝ}
     (htB_R : tB.R = 0)
     (he_lo : 47 / 100 ≤ eStar) (he_hi : eStar ≤ 191 / 100)
-    (htStar_lo : 442 / 1000 ≤ erfInt_real_aux eStar)
-    (htStar_hi : erfInt_real_aux eStar ≤ 8794 / 10000)
-    (htB_err : |tB.mid - erfInt_real_aux eStar| ≤ 1 / 2 ^ 64) :
+    (htStar_lo : 442 / 1000 ≤ erfIntRealAux eStar)
+    (htStar_hi : erfIntRealAux eStar ≤ 8794 / 10000)
+    (htB_err : |tB.mid - erfIntRealAux eStar| ≤ 1 / 2 ^ 64) :
     |(newtonErfGuess96 tB : ℝ) / 2 ^ 96 - eStar| ≤ 3 / 2 ^ 45 := by
   unfold newtonErfGuess96
   dsimp only []
@@ -2481,7 +2487,7 @@ theorem newtonErfGuess96_acc {tB : B} {eStar : ℝ}
   have hx1_Wx : (x1 : ℝ) / 2 ^ 60 ≤ 29 / 20 := by
     let x0 := (t60 : ℝ) / 2 ^ 60
     have hx0_le_e : x0 ≤ eStar := by dsimp only [x0]; linarith
-    have hnum_ub : erfInt_real_aux eStar - erfInt_real_aux x0 ≤ 21 / 100 := by
+    have hnum_ub : erfIntRealAux eStar - erfIntRealAux x0 ≤ 21 / 100 := by
       have hsub := sub_erfInt_mono hx0_hi
       have h89 := erfInt_89_100_gt
       have herr := (abs_le.mp ht_err).1
@@ -2498,7 +2504,7 @@ theorem newtonErfGuess96_acc {tB : B} {eStar : ℝ}
       exact (by norm_num : (2 / 5 : ℝ) ≤ (4 / 5 : ℝ) ^ 4).trans (hpow.trans_eq hexp)
     have hex_ub : exactNewton eStar x0 ≤ 283 / 200 := by
       unfold exactNewton
-      have hdiv : (erfInt_real_aux eStar - erfInt_real_aux x0) / Real.exp (-(x0 ^ 2)) ≤
+      have hdiv : (erfIntRealAux eStar - erfIntRealAux x0) / Real.exp (-(x0 ^ 2)) ≤
           (21 / 100) / (2 / 5) := by
         rw [div_le_div_iff₀ (Real.exp_pos _) (by norm_num)]
         nlinarith [Real.exp_pos (-(x0 ^ 2))]
@@ -2623,8 +2629,8 @@ private theorem halfSqrtPiB_props :
 
 private theorem erfInt_diff_ge_div_52 {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 192 / 100) :
-    (b - a) / 52 ≤ erfInt_real_aux b - erfInt_real_aux a := by
-  let g : ℝ → ℝ := fun s => erfInt_real_aux s - s / 52
+    (b - a) / 52 ≤ erfIntRealAux b - erfIntRealAux a := by
+  let g : ℝ → ℝ := fun s => erfIntRealAux s - s / 52
   have hg : ∀ s : ℝ, HasDerivAt g (Real.exp (-(s ^ 2)) - 1 / 52) s :=
     fun s => (erfInt_hasDerivAt s).sub ((hasDerivAt_id s).div_const 52)
   have hle := le_of_hasDerivAt_nonneg_off_finset ∅ hab
@@ -2824,7 +2830,7 @@ private theorem collar_target_ok_rad {p : B}
 private theorem collar_tLo_narrow_acc {T : B} {eStar tStar : ℝ}
     (he_lo : 47 / 100 ≤ eStar) (he_hi : eStar ≤ 191 / 100)
     (ht_lo : 442 / 1000 ≤ tStar) (ht_hi : tStar ≤ 8794 / 10000)
-    (ht_spec : erfInt_real_aux eStar = tStar)
+    (ht_spec : erfIntRealAux eStar = tStar)
     (hT_ok : T.ok = true) (hT_rad : T.rad ≤ 1 / 2 ^ 68) (hT_mem : Bmem T tStar) :
     Nat.blt (Nat.shiftLeft 1 50) T.R = false ∧
     T.lowerBall.ok = true ∧ T.lowerBall.R = 0 ∧ T.lowerBall.mid = T.mid - T.rad ∧
@@ -2861,7 +2867,7 @@ private theorem collar_tLo_narrow_acc {T : B} {eStar tStar : ℝ}
   have htHi_mid : T.upperBall.mid = T.mid + T.rad := by
     unfold B.upperBall B.mid B.rad
     simp only [Nat.add_eq, Nat.cast_add]; ring
-  have htLo_err : |T.lowerBall.mid - erfInt_real_aux eStar| ≤ 1 / 2 ^ 64 := by
+  have htLo_err : |T.lowerBall.mid - erfIntRealAux eStar| ≤ 1 / 2 ^ 64 := by
     rw [htLo_mid, ht_spec]
     have h1 := (abs_le.mp hT_in).1; have h2 := (abs_le.mp hT_in).2
     have hr0 : 0 ≤ T.rad := B_rad_nonneg T
@@ -2873,7 +2879,7 @@ private theorem collar_tLo_narrow_acc {T : B} {eStar tStar : ℝ}
 
 private theorem erfcinv2cStep_collar_ok_rad {T : B} {g1 g2 : ℕ} {eStar tStar : ℝ}
     (he_lo : 47 / 100 ≤ eStar) (he_hi : eStar ≤ 191 / 100)
-    (ht_spec : erfInt_real_aux eStar = tStar)
+    (ht_spec : erfIntRealAux eStar = tStar)
     (hT_ok : T.ok = true) (hT_rad : T.rad ≤ 1 / 2 ^ 68) (hT_in : |tStar - T.mid| ≤ T.rad)
     (hT_narrow : Nat.blt (Nat.shiftLeft 1 50) T.R = false)
     (htLo_ok : T.lowerBall.ok = true) (htLo_R : T.lowerBall.R = 0)
@@ -3028,9 +3034,9 @@ theorem YValLeft_ok_invV_near_collar {p : B}
     · rfl
     · exfalso; have := B.exactEq_sound heq hp_mem Bmem_half; linarith
   obtain ⟨he_lo, he_hi, ht_lo, ht_hi⟩ := e_ext_collar_bounds hp_lo hp_hi
-  have ht_spec : erfInt_real_aux (e_ext p.mid) = (Real.sqrt Real.pi / 2) * (1 - 2 * p.mid) :=
+  have ht_spec : erfIntRealAux (eExt p.mid) = (Real.sqrt Real.pi / 2) * (1 - 2 * p.mid) :=
     (e_ext_spec hc_lo3 (by linarith)).2
-  generalize heStar_def : e_ext p.mid = eStar at he_lo he_hi ht_spec
+  generalize heStar_def : eExt p.mid = eStar at he_lo he_hi ht_spec
   generalize htStar_def : (Real.sqrt Real.pi / 2) * (1 - 2 * p.mid) = tStar at ht_lo ht_hi ht_spec
   obtain ⟨hT_ok, hT_rad, hT_mem_raw⟩ := collar_target_ok_rad hp_ok hp_R hp_lo hp_hi
   rw [htStar_def] at hT_mem_raw
@@ -3078,7 +3084,7 @@ theorem YValLeft_ok_invV_near_collar {p : B}
   obtain ⟨hexp_ok, hexp_rad⟩ := expNeg32_ok_rad hu_ok hu_mem hu_lb hu_ub
     (hu_rad_38.trans (by norm_num))
   rw [← hy_eq_raw] at hexp_ok hexp_rad
-  have hy_mem : Bmem (YValLeft p) (Y_ext p.mid) := YValLeft_ext_sound hp_mem hc_lo3 hc_hi2
+  have hy_mem : Bmem (YValLeft p) (YExt p.mid) := YValLeft_ext_sound hp_mem hc_lo3 hc_hi2
   generalize hyB_def : YValLeft p = yB at hexp_ok hexp_rad hy_mem ⊢
   clear hyB_def hy_eq_raw
   refine ⟨hexp_ok, ?_⟩
@@ -3087,8 +3093,8 @@ theorem YValLeft_ok_invV_near_collar {p : B}
       norm_num
     linarith only [hexp_rad, hu_rad_38, hc]
   have hy_in := hy_mem hexp_ok; unfold Bin at hy_in
-  have hy_val_lb : 1 / 64 ≤ Y_ext p.mid := by
-    unfold Y_ext; rw [heStar_def]; exact exp_neg_ge_of_le_37_10 heStar_sq_hi
+  have hy_val_lb : 1 / 64 ≤ YExt p.mid := by
+    unfold YExt; rw [heStar_def]; exact exp_neg_ge_of_le_37_10 heStar_sq_hi
   have hc13 : (1 : ℝ) / 2 ^ 13 ≤ 1 / 256 := by norm_num
   have hmid_pos : 1 / 128 ≤ yB.mid := by
     have h := (abs_le.mp hy_in).2; linarith only [h, hy_val_lb, hy_rad, hc13]

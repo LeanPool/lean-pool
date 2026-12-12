@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Kernel.Check0
@@ -25,11 +28,13 @@ open YuHalf.Kernel
 
 /-! ## Auxiliary Mirror Definitions (Defeq to `Regions123.TwoPtIneq` and `Regions123.Box3`) -/
 
+/-- Analytic pair inequality stated with the explicit band parameters. -/
 def TwoPtIneqAux (al mu lam p0 p1 d : ℝ) : Prop :=
-  0 ≤ D_twoPt p0 p1 d ∧
-  mu * (s_real d) ^ 2 * (sh_twoPt p0 p1) ^ 2 ≤
-    D_twoPt p0 p1 d * (Spair_twoPt al p0 p1 + lam * D_twoPt p0 p1 d)
+  0 ≤ DTwoPt p0 p1 d ∧
+  mu * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 ≤
+    DTwoPt p0 p1 d * (SpairTwoPt al p0 p1 + lam * DTwoPt p0 p1 d)
 
+/-- Membership of three real coordinates in the dyadic box supplied by a certificate. -/
 def Box3Aux (x0 y0 x1 y1 x2 y2 : B) (u0 u1 u2 : ℝ) : Prop :=
   (x0.lbOf ≤ u0 ∧ u0 ≤ y0.ubOf) ∧
   (x1.lbOf ≤ u1 ∧ u1 ≤ y1.ubOf) ∧
@@ -265,6 +270,7 @@ theorem B.sqrt_lbOf_nonneg (a : B) : 0 ≤ (B.sqrt a).lbOf :=
 
 /-! ## Radius-Zero Exact Balls (`BExact`) and Sub-Box Cover Soundness -/
 
+/-- A valid dyadic ball with zero radius. -/
 def BExact (a : B) : Prop := a.ok = true ∧ a.R = 0
 
 instance (a : B) : Decidable (BExact a) :=
@@ -491,6 +497,7 @@ theorem C2Cover_sound_exact {leafFn : B → B → B → B → B → B → Nat �
 
 /-! ## `BandSpec.Valid` Ball Endpoint Properties & `KOdeArb` / `dOverS2Arb` Bounds -/
 
+/-- The exact dyadic point one fixed-point unit below zero. -/
 def negUlpB : B := ⟨B.cO - 1, 0, true⟩
 
 theorem RatPair.toB_nonneg_props {p : RatPair} (hp : 0 ≤ p.toR) :
@@ -597,11 +604,11 @@ private theorem dOverS2Arb_negUlp_mem_quarter : Bmem (dOverS2Arb negUlpB) (1 / 4
 theorem KOdeArb_subbox_bound {b : BandSpec} (hb : b.Valid) {dlS : B} {d : ℝ}
     (hdlEx : BExact dlS) (hdlLo : b.dLo.toB.lowerBall.mid ≤ dlS.mid)
     (hdlD : dlS.mid ≤ d) (hd0 : 0 < d) (hd1 : d ≤ 1 / 16) :
-    ∃ klo_val : ℝ, Bmem (KOdeArb dlS) klo_val ∧ 1 ≤ klo_val ∧ klo_val ≤ KOde_real d := by
+    ∃ klo_val : ℝ, Bmem (KOdeArb dlS) klo_val ∧ 1 ≤ klo_val ∧ klo_val ≤ KOdeReal d := by
   have hdE := BandSpec_dEndpoints hb
   rcases hdE.2.2.2.2.2 with hnn | hM
   · have hdl0 : 0 ≤ dlS.mid := hnn.trans hdlLo
-    refine ⟨KOde_real dlS.mid,
+    refine ⟨KOdeReal dlS.mid,
       Bmem_KOdeArb hdlEx.bmem_mid hdl0 (hdlD.trans (hd1.trans (by norm_num))),
       KOde_ge_one hdl0 (hdlD.trans hd1), ?_⟩
     rcases hdlD.eq_or_lt with heq | hlt
@@ -623,7 +630,7 @@ theorem KOdeArb_subbox_bound {b : BandSpec} (hb : b.Valid) {dlS : B} {d : ℝ}
         have hM' : B.cO ≤ dlS.M := by omega
         have := (BExact.mid_le_iff_M_le (a := B.zero)).mpr hM'
         rwa [mid_zero] at this
-      refine ⟨KOde_real dlS.mid,
+      refine ⟨KOdeReal dlS.mid,
         Bmem_KOdeArb hdlEx.bmem_mid hdl0 (hdlD.trans (hd1.trans (by norm_num))),
         KOde_ge_one hdl0 (hdlD.trans hd1), ?_⟩
       rcases hdlD.eq_or_lt with heq | hlt'
@@ -633,9 +640,9 @@ theorem KOdeArb_subbox_bound {b : BandSpec} (hb : b.Valid) {dlS : B} {d : ℝ}
 theorem dOverS2Arb_subbox_bound {b : BandSpec} (hb : b.Valid) {dlS : B} {d : ℝ}
     (hdlEx : BExact dlS) (hdlLo : b.dLo.toB.lowerBall.mid ≤ dlS.mid)
     (hdlD : dlS.mid ≤ d) (hd0 : 0 < d) (hd1 : d ≤ 1 / 16) :
-    ∃ ds2_val : ℝ, Bmem (dOverS2Arb dlS) ds2_val ∧ 1 / 4 ≤ ds2_val ∧ ds2_val ≤ dOverS2_real d := by
-  have hd0_val : dOverS2_real 0 = 1 / 4 := by unfold dOverS2_real; norm_num
-  have hd_ge_q : ∀ x, 0 ≤ x → x ≤ 1 / 16 → 1 / 4 ≤ dOverS2_real x := by
+    ∃ ds2_val : ℝ, Bmem (dOverS2Arb dlS) ds2_val ∧ 1 / 4 ≤ ds2_val ∧ ds2_val ≤ dOverS2Real d := by
+  have hd0_val : dOverS2Real 0 = 1 / 4 := by unfold dOverS2Real; norm_num
+  have hd_ge_q : ∀ x, 0 ≤ x → x ≤ 1 / 16 → 1 / 4 ≤ dOverS2Real x := by
     intro x hx0 hx1
     rw [← hd0_val]
     rcases hx0.eq_or_lt with rfl | hpos
@@ -644,7 +651,7 @@ theorem dOverS2Arb_subbox_bound {b : BandSpec} (hb : b.Valid) {dlS : B} {d : ℝ
   have hdE := BandSpec_dEndpoints hb
   rcases hdE.2.2.2.2.2 with hnn | hM
   · have hdl0 : 0 ≤ dlS.mid := hnn.trans hdlLo
-    refine ⟨dOverS2_real dlS.mid,
+    refine ⟨dOverS2Real dlS.mid,
       Bmem_dOverS2Arb hdlEx.bmem_mid hdl0 (hdlD.trans (hd1.trans (by norm_num))),
       hd_ge_q dlS.mid hdl0 (hdlD.trans hd1), ?_⟩
     rcases hdlD.eq_or_lt with heq | hlt
@@ -666,7 +673,7 @@ theorem dOverS2Arb_subbox_bound {b : BandSpec} (hb : b.Valid) {dlS : B} {d : ℝ
         have hM' : B.cO ≤ dlS.M := by omega
         have := (BExact.mid_le_iff_M_le (a := B.zero)).mpr hM'
         rwa [mid_zero] at this
-      refine ⟨dOverS2_real dlS.mid,
+      refine ⟨dOverS2Real dlS.mid,
         Bmem_dOverS2Arb hdlEx.bmem_mid hdl0 (hdlD.trans (hd1.trans (by norm_num))),
         hd_ge_q dlS.mid hdl0 (hdlD.trans hd1), ?_⟩
       rcases hdlD.eq_or_lt with heq | hlt'
@@ -684,12 +691,12 @@ private theorem CornerConstsSound_extract {cc : CornerConsts} {tMax : ℝ}
     (hS : CornerConstsSound cc tMax)
     (hok : cc.w0Lo.ok = true ∧ cc.w0Hi.ok = true ∧ cc.phi1Hi.ok = true ∧
            cc.psiHi.ok = true ∧ cc.cgHi.ok = true ∧ cc.cqLo.ok = true) :
-    (∀ t ∈ Set.Icc 0 tMax, cc.w0Lo.lbOf ≤ w0_kern t) ∧
-    (∀ t ∈ Set.Icc 0 tMax, w0_kern t ≤ cc.w0Hi.ubOf) ∧
-    (∀ t ∈ Set.Icc 0 tMax, phi1_kern t ≤ cc.phi1Hi.ubOf) ∧
-    (∀ t ∈ Set.Icc 0 tMax, psi_kern t ≤ cc.psiHi.ubOf) ∧
-    (∀ t ∈ Set.Icc 0 tMax, cg_kern t ≤ cc.cgHi.ubOf) ∧
-    (∀ t ∈ Set.Icc 0 tMax, cc.cqLo.lbOf ≤ cq_kern t) := by
+    (∀ t ∈ Set.Icc 0 tMax, cc.w0Lo.lbOf ≤ w0Kern t) ∧
+    (∀ t ∈ Set.Icc 0 tMax, w0Kern t ≤ cc.w0Hi.ubOf) ∧
+    (∀ t ∈ Set.Icc 0 tMax, phi1Kern t ≤ cc.phi1Hi.ubOf) ∧
+    (∀ t ∈ Set.Icc 0 tMax, psiKern t ≤ cc.psiHi.ubOf) ∧
+    (∀ t ∈ Set.Icc 0 tMax, cgKern t ≤ cc.cgHi.ubOf) ∧
+    (∀ t ∈ Set.Icc 0 tMax, cc.cqLo.lbOf ≤ cqKern t) := by
   refine ⟨fun t ht => ?_, fun t ht => ?_, fun t ht => ?_,
           fun t ht => ?_, fun t ht => ?_, fun t ht => ?_⟩
   · obtain ⟨v, hv, hle⟩ := hS.w0Lo_bound t ht
@@ -710,14 +717,14 @@ theorem fastCD0_props :
     0 < fastCD0.phi1Hi.ubOf ∧
     0 < fastCD0.psiHi.ubOf ∧
     0 < fastCD0.cgHi.ubOf ∧
-    0 < 4 * cL_real - (1 / 16) * fastCD0.psiHi.ubOf ∧
+    0 < 4 * cLReal - (1 / 16) * fastCD0.psiHi.ubOf ∧
     fastCD0.cgHi.ubOf * (1 / 8) < 1 ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), fastCD0.w0Lo.lbOf ≤ w0_kern t) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), w0_kern t ≤ fastCD0.w0Hi.ubOf) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), phi1_kern t ≤ fastCD0.phi1Hi.ubOf) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), psi_kern t ≤ fastCD0.psiHi.ubOf) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), cg_kern t ≤ fastCD0.cgHi.ubOf) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), fastCD0.cqLo.lbOf ≤ cq_kern t) := by
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), fastCD0.w0Lo.lbOf ≤ w0Kern t) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), w0Kern t ≤ fastCD0.w0Hi.ubOf) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), phi1Kern t ≤ fastCD0.phi1Hi.ubOf) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), psiKern t ≤ fastCD0.psiHi.ubOf) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), cgKern t ≤ fastCD0.cgHi.ubOf) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 16), fastCD0.cqLo.lbOf ≤ cqKern t) := by
   have hS : CornerConstsSound fastCD0 (1 / 16) := by
     rw [fastCD0_eq]
     exact precomputeCornerConsts_sound (by simpa [t1Corner] using Bmem_ofRat 1 16)
@@ -745,9 +752,9 @@ theorem fastCT0Small_props :
     0 < fastCT0Small.cgHi.ubOf ∧
     0 < fastCT0Small.cqLo.lbOf ∧
     0 < 1 - fastCT0Small.cgHi.ubOf * (1 / 64) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), w0_kern t ≤ fastCT0Small.w0Hi.ubOf) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), cg_kern t ≤ fastCT0Small.cgHi.ubOf) ∧
-    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), fastCT0Small.cqLo.lbOf ≤ cq_kern t) := by
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), w0Kern t ≤ fastCT0Small.w0Hi.ubOf) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), cgKern t ≤ fastCT0Small.cgHi.ubOf) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) (1 / 64), fastCT0Small.cqLo.lbOf ≤ cqKern t) := by
   have hS : CornerConstsSound fastCT0Small (1 / 64) := by
     rw [fastCT0Small_eq]
     exact precomputeCornerConsts_sound (by simpa using Bmem_ofRat 1 64)
@@ -770,7 +777,7 @@ theorem fastCT0Small_props :
 
 theorem fastCHalf_props :
     0 < fastCHalf.w0Hi.ubOf ∧
-    (∀ t : ℝ, 0 ≤ t → t ^ 2 ≤ 1 / 2 → w0_kern t ≤ fastCHalf.w0Hi.ubOf) := by
+    (∀ t : ℝ, 0 ≤ t → t ^ 2 ≤ 1 / 2 → w0Kern t ≤ fastCHalf.w0Hi.ubOf) := by
   set tMaxB := (B.add (B.div B.one (B.sqrt B.two)) (B.ofRat 1 1000)).upperBall
   have htMaxOk : tMaxB.ok = true := by decide +kernel
   have htMaxLt : B.lt tMaxB (B.ofRat 3 4) = true := by decide +kernel

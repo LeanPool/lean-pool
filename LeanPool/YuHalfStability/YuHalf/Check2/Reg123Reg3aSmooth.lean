@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- Long proofs were split into smaller lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Check2.Reg123Ball
@@ -162,19 +166,20 @@ theorem lt_one_of_GDerivSafe_ok {pLoB pHiB : B} {pHi : ℝ} (hhi : Bmem pHiB pHi
 
 /-! ## Smooth Centered Objective `P3_smooth` and Coordinate Partial Derivatives -/
 
-noncomputable def P3_smooth (al mu lam s0 sv d : ℝ) : ℝ :=
-  D_twoPt (s0 ^ 2) (1 - sv ^ 2) d *
-    (Spair_twoPt al (s0 ^ 2) (1 - sv ^ 2) + lam * D_twoPt (s0 ^ 2) (1 - sv ^ 2) d) -
-  mu * (s_real d) ^ 2 * (sh_twoPt (s0 ^ 2) (1 - sv ^ 2)) ^ 2
+/-- The region 3a smooth lower-bound expression in transformed coordinates. -/
+noncomputable def P3Smooth (al mu lam s0 sv d : ℝ) : ℝ :=
+  DTwoPt (s0 ^ 2) (1 - sv ^ 2) d *
+    (SpairTwoPt al (s0 ^ 2) (1 - sv ^ 2) + lam * DTwoPt (s0 ^ 2) (1 - sv ^ 2) d) -
+  mu * (sReal d) ^ 2 * (shTwoPt (s0 ^ 2) (1 - sv ^ 2)) ^ 2
 
-private theorem s_real_continuous : Continuous s_real := by
-  unfold s_real b_kern
+private theorem s_real_continuous : Continuous sReal := by
+  unfold sReal bKern
   exact continuous_const.mul ((Real.continuous_sqrt.add
     (Real.continuous_sqrt.comp (continuous_const.sub continuous_id))).sub continuous_const)
 
 private theorem s_real_hasDerivAt {d : ℝ} (hd0 : 0 < d) (hd1 : d < 1) :
-    HasDerivAt s_real (1 / Real.sqrt d - 1 / Real.sqrt (1 - d)) d := by
-  unfold s_real b_kern
+    HasDerivAt sReal (1 / Real.sqrt d - 1 / Real.sqrt (1 - d)) d := by
+  unfold sReal bKern
   have h1md : 0 < 1 - d := by linarith only [hd1]
   have hd_sq1 : HasDerivAt Real.sqrt (1 / (2 * Real.sqrt d)) d := Real.hasDerivAt_sqrt hd0.ne'
   have hd_sub : HasDerivAt (fun x : ℝ => 1 - x) (-1) d :=
@@ -187,7 +192,7 @@ private theorem s_real_hasDerivAt {d : ℝ} (hd0 : 0 < d) (hd1 : d < 1) :
   exact htot.congr_deriv (by ring)
 
 private theorem G_kern_sq_hasDerivAt {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
-    HasDerivAt (fun u : ℝ => G_kern (u ^ 2)) ((2 * x) * G_deriv1 (x ^ 2)) x := by
+    HasDerivAt (fun u : ℝ => GKern (u ^ 2)) ((2 * x) * GDeriv1 (x ^ 2)) x := by
   have hx2_pos : 0 < x ^ 2 := sq_pos_of_pos hx0
   have hx2_lt1 : x ^ 2 < 1 := by nlinarith only [hx0, hx1]
   have hp2 : HasDerivAt (fun u : ℝ => u ^ 2) (2 * x) x :=
@@ -196,8 +201,8 @@ private theorem G_kern_sq_hasDerivAt {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
   exact hc.congr_deriv (by rw [← G_deriv1_eq_deriv hx2_pos]; ring)
 
 private theorem G_kern_one_sub_sq_hasDerivAt {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
-    HasDerivAt (fun v : ℝ => G_kern (1 - v ^ 2))
-      (4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * G_deriv1 (y ^ 2)) y := by
+    HasDerivAt (fun v : ℝ => GKern (1 - v ^ 2))
+      (4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * GDeriv1 (y ^ 2)) y := by
   have hy2_pos : 0 < y ^ 2 := sq_pos_of_pos hy0
   have h1my2_pos : 0 < 1 - y ^ 2 := by nlinarith only [hy0, hy1]
   have hp2 : HasDerivAt (fun v : ℝ => v ^ 2) (2 * y) y :=
@@ -217,16 +222,16 @@ private theorem G_kern_one_sub_sq_hasDerivAt {y : ℝ} (hy0 : 0 < y) (hy1 : y < 
     refine hc.congr_deriv ?_
     have hs_ne := (Real.sqrt_pos.mpr h1my2_pos).ne'
     field_simp [hs_ne]
-  have hb_der : HasDerivAt (fun v : ℝ => 2 * b_kern (v ^ 2))
+  have hb_der : HasDerivAt (fun v : ℝ => 2 * bKern (v ^ 2))
       (4 * (1 - y / Real.sqrt (1 - y ^ 2))) y := by
-    unfold b_kern
+    unfold bKern
     exact ((((hsq_v.fun_add hsq_1mv).fun_sub (hasDerivAt_const y (1 : ℝ))).const_mul 2).const_mul
       2).congr_deriv
       (by ring)
   have hg_der := G_kern_sq_hasDerivAt hy0 hy1
   have hsub := hb_der.fun_sub hg_der
-  have hfun_eq : (fun v : ℝ => 2 * b_kern (v ^ 2) - G_kern (v ^ 2)) =
-      (fun v : ℝ => G_kern (1 - v ^ 2)) := by
+  have hfun_eq : (fun v : ℝ => 2 * bKern (v ^ 2) - GKern (v ^ 2)) =
+      (fun v : ℝ => GKern (1 - v ^ 2)) := by
     ext v; exact (G_kern_one_sub (v ^ 2)).symm
   rwa [hfun_eq] at hsub
 
@@ -236,17 +241,17 @@ private theorem P3_mvt_s0 {al mu lam s0a s0b sv d a b M0 : ℝ}
     (hd0 : 0 < d) (hd1 : d < 1) (hM0 : 0 ≤ M0)
     (ha : s0a ≤ a ∧ a ≤ s0b) (hb : s0a ≤ b ∧ b ≤ s0b)
     (hder_bound : ∀ x ∈ Set.Ioo s0a s0b,
-      |((Spair_twoPt al (x ^ 2) (1 - sv ^ 2) + 2 * lam * D_twoPt (x ^ 2) (1 - sv ^ 2) d) *
-          (x * (((1 - d) * G_deriv1 (x ^ 2 + d * (1 - sv ^ 2 - x ^ 2)) +
-                 d * G_deriv1 (1 - sv ^ 2 - d * (1 - sv ^ 2 - x ^ 2))) - G_deriv1 (x ^ 2))) +
-        D_twoPt (x ^ 2) (1 - sv ^ 2) d * ((1 - al) * ((2 * x) * G_deriv1 (x ^ 2)))) -
-       (2 * mu * ((s_real d) ^ 2 * sh_twoPt (x ^ 2) (1 - sv ^ 2))) *
-          ((-2 * x) * (1 - G_deriv1 (x ^ 2) / (4 * cL_real)))| ≤ M0) :
-    |P3_smooth al mu lam b sv d - P3_smooth al mu lam a sv d| ≤ M0 * |b - a| := by
+      |((SpairTwoPt al (x ^ 2) (1 - sv ^ 2) + 2 * lam * DTwoPt (x ^ 2) (1 - sv ^ 2) d) *
+          (x * (((1 - d) * GDeriv1 (x ^ 2 + d * (1 - sv ^ 2 - x ^ 2)) +
+                 d * GDeriv1 (1 - sv ^ 2 - d * (1 - sv ^ 2 - x ^ 2))) - GDeriv1 (x ^ 2))) +
+        DTwoPt (x ^ 2) (1 - sv ^ 2) d * ((1 - al) * ((2 * x) * GDeriv1 (x ^ 2)))) -
+       (2 * mu * ((sReal d) ^ 2 * shTwoPt (x ^ 2) (1 - sv ^ 2))) *
+          ((-2 * x) * (1 - GDeriv1 (x ^ 2) / (4 * cLReal)))| ≤ M0) :
+    |P3Smooth al mu lam b sv d - P3Smooth al mu lam a sv d| ≤ M0 * |b - a| := by
   set p1 := 1 - sv ^ 2
   have hp1_le1 : p1 ≤ 1 := by dsimp [p1]; nlinarith only [sq_nonneg sv]
   have hcont_sq : ContinuousOn (fun x : ℝ => x ^ 2) (Set.Icc s0a s0b) := continuousOn_pow 2
-  have hcont_G0 : ContinuousOn (fun x : ℝ => G_kern (x ^ 2)) (Set.Icc s0a s0b) :=
+  have hcont_G0 : ContinuousOn (fun x : ℝ => GKern (x ^ 2)) (Set.Icc s0a s0b) :=
     G_kern_continuousOn.comp hcont_sq fun x hx =>
       ⟨sq_nonneg x, by
         have hx_nn : 0 ≤ x := hs0a.trans hx.1
@@ -254,7 +259,7 @@ private theorem P3_mvt_s0 {al mu lam s0a s0b sv d a b M0 : ℝ}
         linarith only [hx2, hab_lt, hp1_le1]⟩
   have hcont_q0_in : ContinuousOn (fun x : ℝ => x ^ 2 + d * (p1 - x ^ 2)) (Set.Icc s0a s0b) :=
     hcont_sq.add (continuousOn_const.mul (continuousOn_const.sub hcont_sq))
-  have hcont_Gq0 : ContinuousOn (fun x : ℝ => G_kern (x ^ 2 + d * (p1 - x ^ 2))) (Set.Icc s0a s0b)
+  have hcont_Gq0 : ContinuousOn (fun x : ℝ => GKern (x ^ 2 + d * (p1 - x ^ 2))) (Set.Icc s0a s0b)
     :=
     G_kern_continuousOn.comp hcont_q0_in fun x hx => by
       have hx_nn : 0 ≤ x := hs0a.trans hx.1
@@ -264,34 +269,34 @@ private theorem P3_mvt_s0 {al mu lam s0a s0b sv d a b M0 : ℝ}
              by nlinarith only [hx2_p1, hp1_le1, hd0, hd1]⟩
   have hcont_q1_in : ContinuousOn (fun x : ℝ => p1 - d * (p1 - x ^ 2)) (Set.Icc s0a s0b) :=
     continuousOn_const.sub (continuousOn_const.mul (continuousOn_const.sub hcont_sq))
-  have hcont_Gq1 : ContinuousOn (fun x : ℝ => G_kern (p1 - d * (p1 - x ^ 2))) (Set.Icc s0a s0b) :=
+  have hcont_Gq1 : ContinuousOn (fun x : ℝ => GKern (p1 - d * (p1 - x ^ 2))) (Set.Icc s0a s0b) :=
     G_kern_continuousOn.comp hcont_q1_in fun x hx => by
       have hx_nn : 0 ≤ x := hs0a.trans hx.1
       have hx2 : x ^ 2 ≤ s0b ^ 2 := pow_le_pow_left₀ hx_nn hx.2 2
       have hx2_p1 : x ^ 2 ≤ p1 := hx2.trans hab_lt.le
       exact ⟨by nlinarith only [sq_nonneg x, hd1, hx2_p1],
              by nlinarith only [hx2_p1, hp1_le1, hd0]⟩
-  have hcont_D : ContinuousOn (fun x : ℝ => D_twoPt (x ^ 2) p1 d) (Set.Icc s0a s0b) := by
-    unfold D_twoPt
+  have hcont_D : ContinuousOn (fun x : ℝ => DTwoPt (x ^ 2) p1 d) (Set.Icc s0a s0b) := by
+    unfold DTwoPt
     exact (((hcont_Gq0.add hcont_Gq1).sub hcont_G0).sub continuousOn_const).div_const 2
-  have hcont_Sp : ContinuousOn (fun x : ℝ => Spair_twoPt al (x ^ 2) p1) (Set.Icc s0a s0b) := by
-    unfold Spair_twoPt
+  have hcont_Sp : ContinuousOn (fun x : ℝ => SpairTwoPt al (x ^ 2) p1) (Set.Icc s0a s0b) := by
+    unfold SpairTwoPt
     exact continuousOn_const.add (continuousOn_const.mul hcont_G0)
-  have hcont_sh : ContinuousOn (fun x : ℝ => sh_twoPt (x ^ 2) p1) (Set.Icc s0a s0b) := by
-    unfold sh_twoPt fSh_real
-    exact continuousOn_const.sub (hcont_sq.sub (hcont_G0.div_const (4 * cL_real)))
-  have hcont_P : ContinuousOn (fun x : ℝ => P3_smooth al mu lam x sv d) (Set.Icc s0a s0b) := by
-    unfold P3_smooth
+  have hcont_sh : ContinuousOn (fun x : ℝ => shTwoPt (x ^ 2) p1) (Set.Icc s0a s0b) := by
+    unfold shTwoPt fShReal
+    exact continuousOn_const.sub (hcont_sq.sub (hcont_G0.div_const (4 * cLReal)))
+  have hcont_P : ContinuousOn (fun x : ℝ => P3Smooth al mu lam x sv d) (Set.Icc s0a s0b) := by
+    unfold P3Smooth
     exact (hcont_D.mul (hcont_Sp.add (continuousOn_const.mul hcont_D))).sub
       (continuousOn_const.mul (hcont_sh.pow 2))
-  refine mvt_abs_sub_le (f := fun x : ℝ => P3_smooth al mu lam x sv d)
+  refine mvt_abs_sub_le (f := fun x : ℝ => P3Smooth al mu lam x sv d)
       (f' := fun x : ℝ =>
-        ((Spair_twoPt al (x ^ 2) p1 + 2 * lam * D_twoPt (x ^ 2) p1 d) *
-            (x * (((1 - d) * G_deriv1 (x ^ 2 + d * (p1 - x ^ 2)) +
-                   d * G_deriv1 (p1 - d * (p1 - x ^ 2))) - G_deriv1 (x ^ 2))) +
-          D_twoPt (x ^ 2) p1 d * ((1 - al) * ((2 * x) * G_deriv1 (x ^ 2)))) -
-         (2 * mu * ((s_real d) ^ 2 * sh_twoPt (x ^ 2) p1)) *
-            ((-2 * x) * (1 - G_deriv1 (x ^ 2) / (4 * cL_real))))
+        ((SpairTwoPt al (x ^ 2) p1 + 2 * lam * DTwoPt (x ^ 2) p1 d) *
+            (x * (((1 - d) * GDeriv1 (x ^ 2 + d * (p1 - x ^ 2)) +
+                   d * GDeriv1 (p1 - d * (p1 - x ^ 2))) - GDeriv1 (x ^ 2))) +
+          DTwoPt (x ^ 2) p1 d * ((1 - al) * ((2 * x) * GDeriv1 (x ^ 2)))) -
+         (2 * mu * ((sReal d) ^ 2 * shTwoPt (x ^ 2) p1)) *
+            ((-2 * x) * (1 - GDeriv1 (x ^ 2) / (4 * cLReal))))
       hM0 ha hb hcont_P fun x hx => ⟨?_, hder_bound x hx⟩
   have hx_pos : 0 < x := lt_of_le_of_lt hs0a hx.1
   have hx2_pos : 0 < x ^ 2 := sq_pos_of_pos hx_pos
@@ -307,42 +312,42 @@ private theorem P3_mvt_s0 {al mu lam s0a s0b sv d a b M0 : ℝ}
   have hd_g0 := G_kern_sq_hasDerivAt hx_pos hx_lt1
   have hd_q0_in : HasDerivAt (fun u : ℝ => u ^ 2 + d * (p1 - u ^ 2)) ((1 - d) * (2 * x)) x :=
     (hp2.fun_add ((hp2.const_sub p1).const_mul d)).congr_deriv (by ring)
-  have hd_q0 : HasDerivAt (fun u : ℝ => G_kern (u ^ 2 + d * (p1 - u ^ 2)))
-      ((1 - d) * (2 * x) * G_deriv1 (x ^ 2 + d * (p1 - x ^ 2))) x :=
+  have hd_q0 : HasDerivAt (fun u : ℝ => GKern (u ^ 2 + d * (p1 - u ^ 2)))
+      ((1 - d) * (2 * x) * GDeriv1 (x ^ 2 + d * (p1 - x ^ 2))) x :=
     (HasDerivAt.comp (h := fun u : ℝ => u ^ 2 + d * (p1 - u ^ 2)) x
       (G_kern_hasDerivAt hq0_pos hq0_lt1) hd_q0_in).congr_deriv
       (by rw [← G_deriv1_eq_deriv hq0_pos]; ring)
   have hd_q1_in : HasDerivAt (fun u : ℝ => p1 - d * (p1 - u ^ 2)) (d * (2 * x)) x :=
     ((hp2.const_sub p1).const_mul d |>.const_sub p1).congr_deriv (by ring)
-  have hd_q1 : HasDerivAt (fun u : ℝ => G_kern (p1 - d * (p1 - u ^ 2)))
-      (d * (2 * x) * G_deriv1 (p1 - d * (p1 - x ^ 2))) x :=
+  have hd_q1 : HasDerivAt (fun u : ℝ => GKern (p1 - d * (p1 - u ^ 2)))
+      (d * (2 * x) * GDeriv1 (p1 - d * (p1 - x ^ 2))) x :=
     (HasDerivAt.comp (h := fun u : ℝ => p1 - d * (p1 - u ^ 2)) x
       (G_kern_hasDerivAt hq1_pos hq1_lt1) hd_q1_in).congr_deriv
       (by rw [← G_deriv1_eq_deriv hq1_pos]; ring)
-  have hd_D : HasDerivAt (fun u : ℝ => D_twoPt (u ^ 2) p1 d)
-      (x * (((1 - d) * G_deriv1 (x ^ 2 + d * (p1 - x ^ 2)) +
-             d * G_deriv1 (p1 - d * (p1 - x ^ 2))) - G_deriv1 (x ^ 2))) x := by
-    unfold D_twoPt
-    exact ((((hd_q0.fun_add hd_q1).fun_sub hd_g0).fun_sub (hasDerivAt_const x (G_kern
+  have hd_D : HasDerivAt (fun u : ℝ => DTwoPt (u ^ 2) p1 d)
+      (x * (((1 - d) * GDeriv1 (x ^ 2 + d * (p1 - x ^ 2)) +
+             d * GDeriv1 (p1 - d * (p1 - x ^ 2))) - GDeriv1 (x ^ 2))) x := by
+    unfold DTwoPt
+    exact ((((hd_q0.fun_add hd_q1).fun_sub hd_g0).fun_sub (hasDerivAt_const x (GKern
       p1))).div_const 2).congr_deriv
       (by ring)
-  have hd_Sp : HasDerivAt (fun u : ℝ => Spair_twoPt al (u ^ 2) p1)
-      ((1 - al) * ((2 * x) * G_deriv1 (x ^ 2))) x := by
-    unfold Spair_twoPt
-    exact ((hasDerivAt_const x (al * G_kern p1)).fun_add (hd_g0.const_mul (1 - al))).congr_deriv
+  have hd_Sp : HasDerivAt (fun u : ℝ => SpairTwoPt al (u ^ 2) p1)
+      ((1 - al) * ((2 * x) * GDeriv1 (x ^ 2))) x := by
+    unfold SpairTwoPt
+    exact ((hasDerivAt_const x (al * GKern p1)).fun_add (hd_g0.const_mul (1 - al))).congr_deriv
       (by ring)
-  have hd_sh : HasDerivAt (fun u : ℝ => sh_twoPt (u ^ 2) p1)
-      ((-2 * x) * (1 - G_deriv1 (x ^ 2) / (4 * cL_real))) x := by
-    unfold sh_twoPt fSh_real
-    exact ((hasDerivAt_const x (p1 - G_kern p1 / (4 * cL_real))).fun_sub
-      (hp2.fun_sub (hd_g0.div_const (4 * cL_real)))).congr_deriv (by ring)
-  have hd_sh2 : HasDerivAt (fun u : ℝ => (sh_twoPt (u ^ 2) p1) ^ 2)
-      (2 * sh_twoPt (x ^ 2) p1 * ((-2 * x) * (1 - G_deriv1 (x ^ 2) / (4 * cL_real)))) x :=
-    (HasDerivAt.comp (h := fun u : ℝ => sh_twoPt (u ^ 2) p1) x
-      (hasDerivAt_pow 2 (sh_twoPt (x ^ 2) p1)) hd_sh).congr_deriv (by ring)
-  unfold P3_smooth
+  have hd_sh : HasDerivAt (fun u : ℝ => shTwoPt (u ^ 2) p1)
+      ((-2 * x) * (1 - GDeriv1 (x ^ 2) / (4 * cLReal))) x := by
+    unfold shTwoPt fShReal
+    exact ((hasDerivAt_const x (p1 - GKern p1 / (4 * cLReal))).fun_sub
+      (hp2.fun_sub (hd_g0.div_const (4 * cLReal)))).congr_deriv (by ring)
+  have hd_sh2 : HasDerivAt (fun u : ℝ => (shTwoPt (u ^ 2) p1) ^ 2)
+      (2 * shTwoPt (x ^ 2) p1 * ((-2 * x) * (1 - GDeriv1 (x ^ 2) / (4 * cLReal)))) x :=
+    (HasDerivAt.comp (h := fun u : ℝ => shTwoPt (u ^ 2) p1) x
+      (hasDerivAt_pow 2 (shTwoPt (x ^ 2) p1)) hd_sh).congr_deriv (by ring)
+  unfold P3Smooth
   exact ((hd_D.fun_mul (hd_Sp.fun_add (hd_D.const_mul lam))).fun_sub
-    (hd_sh2.const_mul (mu * (s_real d) ^ 2))).congr_deriv (by ring)
+    (hd_sh2.const_mul (mu * (sReal d) ^ 2))).congr_deriv (by ring)
 
 /-- Coordinate 2 MVT bound along `sv ∈ [sva, svb]` at fixed `(s0, d)`. -/
 private theorem P3_mvt_sv {al mu lam s0 sva svb d a b Mv : ℝ}
@@ -351,27 +356,27 @@ private theorem P3_mvt_sv {al mu lam s0 sva svb d a b Mv : ℝ}
     (hd0 : 0 < d) (hd1 : d < 1) (hMv : 0 ≤ Mv)
     (ha : sva ≤ a ∧ a ≤ svb) (hb : sva ≤ b ∧ b ≤ svb)
     (hder_bound : ∀ y ∈ Set.Ioo sva svb,
-      let dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * G_deriv1 (y ^ 2)
-      |((Spair_twoPt al (s0 ^ 2) (1 - y ^ 2) + 2 * lam * D_twoPt (s0 ^ 2) (1 - y ^ 2) d) *
-          ((-y) * (d * G_deriv1 (s0 ^ 2 + d * (1 - y ^ 2 - s0 ^ 2)) +
-                   (1 - d) * G_deriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - s0 ^ 2))) - dg1 / 2) +
-        D_twoPt (s0 ^ 2) (1 - y ^ 2) d * (al * dg1)) -
-       (2 * mu * ((s_real d) ^ 2 * sh_twoPt (s0 ^ 2) (1 - y ^ 2))) *
-          ((-2 * y) - dg1 / (4 * cL_real))| ≤ Mv) :
-    |P3_smooth al mu lam s0 b d - P3_smooth al mu lam s0 a d| ≤ Mv * |b - a| := by
+      let dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * GDeriv1 (y ^ 2)
+      |((SpairTwoPt al (s0 ^ 2) (1 - y ^ 2) + 2 * lam * DTwoPt (s0 ^ 2) (1 - y ^ 2) d) *
+          ((-y) * (d * GDeriv1 (s0 ^ 2 + d * (1 - y ^ 2 - s0 ^ 2)) +
+                   (1 - d) * GDeriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - s0 ^ 2))) - dg1 / 2) +
+        DTwoPt (s0 ^ 2) (1 - y ^ 2) d * (al * dg1)) -
+       (2 * mu * ((sReal d) ^ 2 * shTwoPt (s0 ^ 2) (1 - y ^ 2))) *
+          ((-2 * y) - dg1 / (4 * cLReal))| ≤ Mv) :
+    |P3Smooth al mu lam s0 b d - P3Smooth al mu lam s0 a d| ≤ Mv * |b - a| := by
   set p0 := s0 ^ 2
   have hp0_nn : 0 ≤ p0 := sq_nonneg s0
   have hcont_sq : ContinuousOn (fun y : ℝ => y ^ 2) (Set.Icc sva svb) := continuousOn_pow 2
   have hcont_1msq : ContinuousOn (fun y : ℝ => 1 - y ^ 2) (Set.Icc sva svb) :=
     continuousOn_const.sub hcont_sq
-  have hcont_G1 : ContinuousOn (fun y : ℝ => G_kern (1 - y ^ 2)) (Set.Icc sva svb) :=
+  have hcont_G1 : ContinuousOn (fun y : ℝ => GKern (1 - y ^ 2)) (Set.Icc sva svb) :=
     G_kern_continuousOn.comp hcont_1msq fun y hy => by
       have hy_nn : 0 ≤ y := hsva.trans hy.1
       have hy2 : y ^ 2 ≤ svb ^ 2 := pow_le_pow_left₀ hy_nn hy.2 2
       exact ⟨by linarith only [hp0_nn, hp01_lt, hy2], by nlinarith only [sq_nonneg y]⟩
   have hcont_q0_in : ContinuousOn (fun y : ℝ => p0 + d * (1 - y ^ 2 - p0)) (Set.Icc sva svb) :=
     continuousOn_const.add (continuousOn_const.mul (hcont_1msq.sub continuousOn_const))
-  have hcont_Gq0 : ContinuousOn (fun y : ℝ => G_kern (p0 + d * (1 - y ^ 2 - p0))) (Set.Icc sva svb)
+  have hcont_Gq0 : ContinuousOn (fun y : ℝ => GKern (p0 + d * (1 - y ^ 2 - p0))) (Set.Icc sva svb)
     :=
     G_kern_continuousOn.comp hcont_q0_in fun y hy => by
       have hy_nn : 0 ≤ y := hsva.trans hy.1
@@ -382,7 +387,7 @@ private theorem P3_mvt_sv {al mu lam s0 sva svb d a b Mv : ℝ}
   have hcont_q1_in : ContinuousOn (fun y : ℝ => 1 - y ^ 2 - d * (1 - y ^ 2 - p0)) (Set.Icc sva svb)
     :=
     hcont_1msq.sub (continuousOn_const.mul (hcont_1msq.sub continuousOn_const))
-  have hcont_Gq1 : ContinuousOn (fun y : ℝ => G_kern (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) (Set.Icc
+  have hcont_Gq1 : ContinuousOn (fun y : ℝ => GKern (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) (Set.Icc
     sva svb) :=
     G_kern_continuousOn.comp hcont_q1_in fun y hy => by
       have hy_nn : 0 ≤ y := hsva.trans hy.1
@@ -390,28 +395,28 @@ private theorem P3_mvt_sv {al mu lam s0 sva svb d a b Mv : ℝ}
       have hp0_le : p0 ≤ 1 - y ^ 2 := by linarith only [hp0_nn, hp01_lt, hy2]
       exact ⟨by nlinarith only [hp0_nn, hd1, hp0_le],
              by nlinarith only [hp0_le, sq_nonneg y, hd0]⟩
-  have hcont_D : ContinuousOn (fun y : ℝ => D_twoPt p0 (1 - y ^ 2) d) (Set.Icc sva svb) := by
-    unfold D_twoPt
+  have hcont_D : ContinuousOn (fun y : ℝ => DTwoPt p0 (1 - y ^ 2) d) (Set.Icc sva svb) := by
+    unfold DTwoPt
     exact (((hcont_Gq0.add hcont_Gq1).sub continuousOn_const).sub hcont_G1).div_const 2
-  have hcont_Sp : ContinuousOn (fun y : ℝ => Spair_twoPt al p0 (1 - y ^ 2)) (Set.Icc sva svb) := by
-    unfold Spair_twoPt
+  have hcont_Sp : ContinuousOn (fun y : ℝ => SpairTwoPt al p0 (1 - y ^ 2)) (Set.Icc sva svb) := by
+    unfold SpairTwoPt
     exact (continuousOn_const.mul hcont_G1).add continuousOn_const
-  have hcont_sh : ContinuousOn (fun y : ℝ => sh_twoPt p0 (1 - y ^ 2)) (Set.Icc sva svb) := by
-    unfold sh_twoPt fSh_real
-    exact (hcont_1msq.sub (hcont_G1.div_const (4 * cL_real))).sub continuousOn_const
-  have hcont_P : ContinuousOn (fun y : ℝ => P3_smooth al mu lam s0 y d) (Set.Icc sva svb) := by
-    unfold P3_smooth
+  have hcont_sh : ContinuousOn (fun y : ℝ => shTwoPt p0 (1 - y ^ 2)) (Set.Icc sva svb) := by
+    unfold shTwoPt fShReal
+    exact (hcont_1msq.sub (hcont_G1.div_const (4 * cLReal))).sub continuousOn_const
+  have hcont_P : ContinuousOn (fun y : ℝ => P3Smooth al mu lam s0 y d) (Set.Icc sva svb) := by
+    unfold P3Smooth
     exact (hcont_D.mul (hcont_Sp.add (continuousOn_const.mul hcont_D))).sub
       (continuousOn_const.mul (hcont_sh.pow 2))
-  refine mvt_abs_sub_le (f := fun y : ℝ => P3_smooth al mu lam s0 y d)
+  refine mvt_abs_sub_le (f := fun y : ℝ => P3Smooth al mu lam s0 y d)
       (f' := fun y : ℝ =>
-        let dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * G_deriv1 (y ^ 2)
-        ((Spair_twoPt al p0 (1 - y ^ 2) + 2 * lam * D_twoPt p0 (1 - y ^ 2) d) *
-            ((-y) * (d * G_deriv1 (p0 + d * (1 - y ^ 2 - p0)) +
-                     (1 - d) * G_deriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) - dg1 / 2) +
-          D_twoPt p0 (1 - y ^ 2) d * (al * dg1)) -
-         (2 * mu * ((s_real d) ^ 2 * sh_twoPt p0 (1 - y ^ 2))) *
-            ((-2 * y) - dg1 / (4 * cL_real)))
+        let dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * GDeriv1 (y ^ 2)
+        ((SpairTwoPt al p0 (1 - y ^ 2) + 2 * lam * DTwoPt p0 (1 - y ^ 2) d) *
+            ((-y) * (d * GDeriv1 (p0 + d * (1 - y ^ 2 - p0)) +
+                     (1 - d) * GDeriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) - dg1 / 2) +
+          DTwoPt p0 (1 - y ^ 2) d * (al * dg1)) -
+         (2 * mu * ((sReal d) ^ 2 * shTwoPt p0 (1 - y ^ 2))) *
+            ((-2 * y) - dg1 / (4 * cLReal)))
       hMv ha hb hcont_P fun y hy => ⟨?_, hder_bound y hy⟩
   have hy_pos : 0 < y := lt_of_le_of_lt hsva hy.1
   have hy_lt1 : y < 1 := lt_of_lt_of_le hy.2 hsvb1.le
@@ -426,49 +431,49 @@ private theorem P3_mvt_sv {al mu lam s0 sva svb d a b Mv : ℝ}
     hp0_lt_1my2]
   have hq1_lt1 : 1 - y ^ 2 - d * (1 - y ^ 2 - p0) < 1 := by nlinarith only [hp0_lt_1my2, h1my2_lt1,
     hd0]
-  set dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * G_deriv1 (y ^ 2)
+  set dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * GDeriv1 (y ^ 2)
   have h1mp2 : HasDerivAt (fun v : ℝ => 1 - v ^ 2) (-2 * y) y :=
     ((hasDerivAt_pow 2 y).const_sub 1).congr_deriv (by ring)
-  have hd_g1 : HasDerivAt (fun v : ℝ => G_kern (1 - v ^ 2)) dg1 y :=
+  have hd_g1 : HasDerivAt (fun v : ℝ => GKern (1 - v ^ 2)) dg1 y :=
     G_kern_one_sub_sq_hasDerivAt hy_pos hy_lt1
   have hd_q0_in : HasDerivAt (fun v : ℝ => p0 + d * (1 - v ^ 2 - p0)) (-d * (2 * y)) y :=
     (((h1mp2.sub_const p0).const_mul d).const_add p0).congr_deriv (by ring)
-  have hd_q0 : HasDerivAt (fun v : ℝ => G_kern (p0 + d * (1 - v ^ 2 - p0)))
-      ((-d * (2 * y)) * G_deriv1 (p0 + d * (1 - y ^ 2 - p0))) y :=
+  have hd_q0 : HasDerivAt (fun v : ℝ => GKern (p0 + d * (1 - v ^ 2 - p0)))
+      ((-d * (2 * y)) * GDeriv1 (p0 + d * (1 - y ^ 2 - p0))) y :=
     (HasDerivAt.comp (h := fun v : ℝ => p0 + d * (1 - v ^ 2 - p0)) y
       (G_kern_hasDerivAt hq0_pos hq0_lt1) hd_q0_in).congr_deriv
       (by rw [← G_deriv1_eq_deriv hq0_pos]; ring)
   have hd_q1_in : HasDerivAt (fun v : ℝ => 1 - v ^ 2 - d * (1 - v ^ 2 - p0))
       (-(1 - d) * (2 * y)) y :=
     (h1mp2.fun_sub ((h1mp2.sub_const p0).const_mul d)).congr_deriv (by ring)
-  have hd_q1 : HasDerivAt (fun v : ℝ => G_kern (1 - v ^ 2 - d * (1 - v ^ 2 - p0)))
-      ((-(1 - d) * (2 * y)) * G_deriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) y :=
+  have hd_q1 : HasDerivAt (fun v : ℝ => GKern (1 - v ^ 2 - d * (1 - v ^ 2 - p0)))
+      ((-(1 - d) * (2 * y)) * GDeriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) y :=
     (HasDerivAt.comp (h := fun v : ℝ => 1 - v ^ 2 - d * (1 - v ^ 2 - p0)) y
       (G_kern_hasDerivAt hq1_pos hq1_lt1) hd_q1_in).congr_deriv
       (by rw [← G_deriv1_eq_deriv hq1_pos]; ring)
-  have hd_D : HasDerivAt (fun v : ℝ => D_twoPt p0 (1 - v ^ 2) d)
-      ((-y) * (d * G_deriv1 (p0 + d * (1 - y ^ 2 - p0)) +
-               (1 - d) * G_deriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) - dg1 / 2) y := by
-    unfold D_twoPt
-    exact ((((hd_q0.fun_add hd_q1).fun_sub (hasDerivAt_const y (G_kern p0))).fun_sub
+  have hd_D : HasDerivAt (fun v : ℝ => DTwoPt p0 (1 - v ^ 2) d)
+      ((-y) * (d * GDeriv1 (p0 + d * (1 - y ^ 2 - p0)) +
+               (1 - d) * GDeriv1 (1 - y ^ 2 - d * (1 - y ^ 2 - p0))) - dg1 / 2) y := by
+    unfold DTwoPt
+    exact ((((hd_q0.fun_add hd_q1).fun_sub (hasDerivAt_const y (GKern p0))).fun_sub
       hd_g1).div_const 2).congr_deriv
       (by ring)
-  have hd_Sp : HasDerivAt (fun v : ℝ => Spair_twoPt al p0 (1 - v ^ 2)) (al * dg1) y := by
-    unfold Spair_twoPt
-    exact ((hd_g1.const_mul al).fun_add (hasDerivAt_const y ((1 - al) * G_kern p0))).congr_deriv
+  have hd_Sp : HasDerivAt (fun v : ℝ => SpairTwoPt al p0 (1 - v ^ 2)) (al * dg1) y := by
+    unfold SpairTwoPt
+    exact ((hd_g1.const_mul al).fun_add (hasDerivAt_const y ((1 - al) * GKern p0))).congr_deriv
       (by ring)
-  have hd_sh : HasDerivAt (fun v : ℝ => sh_twoPt p0 (1 - v ^ 2))
-      ((-2 * y) - dg1 / (4 * cL_real)) y := by
-    unfold sh_twoPt fSh_real
-    exact ((h1mp2.fun_sub (hd_g1.div_const (4 * cL_real))).fun_sub
-      (hasDerivAt_const y (p0 - G_kern p0 / (4 * cL_real)))).congr_deriv (by ring)
-  have hd_sh2 : HasDerivAt (fun v : ℝ => (sh_twoPt p0 (1 - v ^ 2)) ^ 2)
-      (2 * sh_twoPt p0 (1 - y ^ 2) * ((-2 * y) - dg1 / (4 * cL_real))) y :=
-    (HasDerivAt.comp (h := fun v : ℝ => sh_twoPt p0 (1 - v ^ 2)) y
-      (hasDerivAt_pow 2 (sh_twoPt p0 (1 - y ^ 2))) hd_sh).congr_deriv (by ring)
-  unfold P3_smooth
+  have hd_sh : HasDerivAt (fun v : ℝ => shTwoPt p0 (1 - v ^ 2))
+      ((-2 * y) - dg1 / (4 * cLReal)) y := by
+    unfold shTwoPt fShReal
+    exact ((h1mp2.fun_sub (hd_g1.div_const (4 * cLReal))).fun_sub
+      (hasDerivAt_const y (p0 - GKern p0 / (4 * cLReal)))).congr_deriv (by ring)
+  have hd_sh2 : HasDerivAt (fun v : ℝ => (shTwoPt p0 (1 - v ^ 2)) ^ 2)
+      (2 * shTwoPt p0 (1 - y ^ 2) * ((-2 * y) - dg1 / (4 * cLReal))) y :=
+    (HasDerivAt.comp (h := fun v : ℝ => shTwoPt p0 (1 - v ^ 2)) y
+      (hasDerivAt_pow 2 (shTwoPt p0 (1 - y ^ 2))) hd_sh).congr_deriv (by ring)
+  unfold P3Smooth
   exact ((hd_D.fun_mul (hd_Sp.fun_add (hd_D.const_mul lam))).fun_sub
-    (hd_sh2.const_mul (mu * (s_real d) ^ 2))).congr_deriv (by ring)
+    (hd_sh2.const_mul (mu * (sReal d) ^ 2))).congr_deriv (by ring)
 
 /-- Coordinate 3 MVT bound along `d ∈ [da, db]` at fixed `(s0, sv)`. -/
 private theorem P3_mvt_d {al mu lam s0 sv da db a b Md : ℝ}
@@ -479,32 +484,32 @@ private theorem P3_mvt_d {al mu lam s0 sv da db a b Md : ℝ}
     (hMd : 0 ≤ Md)
     (ha : da ≤ a ∧ a ≤ db) (hb : da ≤ b ∧ b ≤ db)
     (hder_bound : ∀ w ∈ Set.Ioo da db,
-      |((Spair_twoPt al (s0 ^ 2) (1 - sv ^ 2) + 2 * lam * D_twoPt (s0 ^ 2) (1 - sv ^ 2) w) *
+      |((SpairTwoPt al (s0 ^ 2) (1 - sv ^ 2) + 2 * lam * DTwoPt (s0 ^ 2) (1 - sv ^ 2) w) *
           (((1 - sv ^ 2 - s0 ^ 2) *
-            (G_deriv1 (s0 ^ 2 + w * (1 - sv ^ 2 - s0 ^ 2)) -
-             G_deriv1 (1 - sv ^ 2 - w * (1 - sv ^ 2 - s0 ^ 2)))) / 2)) -
-       (2 * mu) * ((s_real w * (1 / Real.sqrt w - 1 / Real.sqrt (1 - w))) *
-          (sh_twoPt (s0 ^ 2) (1 - sv ^ 2)) ^ 2)| ≤ Md) :
-    |P3_smooth al mu lam s0 sv b - P3_smooth al mu lam s0 sv a| ≤ Md * |b - a| := by
+            (GDeriv1 (s0 ^ 2 + w * (1 - sv ^ 2 - s0 ^ 2)) -
+             GDeriv1 (1 - sv ^ 2 - w * (1 - sv ^ 2 - s0 ^ 2)))) / 2)) -
+       (2 * mu) * ((sReal w * (1 / Real.sqrt w - 1 / Real.sqrt (1 - w))) *
+          (shTwoPt (s0 ^ 2) (1 - sv ^ 2)) ^ 2)| ≤ Md) :
+    |P3Smooth al mu lam s0 sv b - P3Smooth al mu lam s0 sv a| ≤ Md * |b - a| := by
   set p0 := s0 ^ 2
   set p1 := 1 - sv ^ 2
   set z := p1 - p0
   have hp0_nn : 0 ≤ p0 := sq_nonneg s0
   have hp1_le1 : p1 ≤ 1 := by dsimp [p1]; nlinarith only [sq_nonneg sv]
   have hz_pos : 0 < z := sub_pos.mpr hp01_lt
-  have hcont_Gq0 : ContinuousOn (fun w : ℝ => G_kern (p0 + w * z)) (Set.Icc da db) :=
+  have hcont_Gq0 : ContinuousOn (fun w : ℝ => GKern (p0 + w * z)) (Set.Icc da db) :=
     G_kern_continuousOn.comp (continuousOn_const.add (continuousOn_id.mul continuousOn_const))
       fun w hw => ⟨by nlinarith only [hp0_nn, hda0, hw.1, hz_pos],
                    by dsimp [z]; nlinarith only [hp1_le1, hz_pos, hw.2, hdb1]⟩
-  have hcont_Gq1 : ContinuousOn (fun w : ℝ => G_kern (p1 - w * z)) (Set.Icc da db) :=
+  have hcont_Gq1 : ContinuousOn (fun w : ℝ => GKern (p1 - w * z)) (Set.Icc da db) :=
     G_kern_continuousOn.comp (continuousOn_const.sub (continuousOn_id.mul continuousOn_const))
       fun w hw => ⟨by dsimp [z]; nlinarith only [hp0_nn, hz_pos, hw.2, hdb1],
                    by nlinarith only [hp1_le1, hda0, hw.1, hz_pos]⟩
-  have hcont_D : ContinuousOn (fun w : ℝ => D_twoPt p0 p1 w) (Set.Icc da db) := by
-    unfold D_twoPt
+  have hcont_D : ContinuousOn (fun w : ℝ => DTwoPt p0 p1 w) (Set.Icc da db) := by
+    unfold DTwoPt
     exact (((hcont_Gq0.add hcont_Gq1).sub continuousOn_const).sub continuousOn_const).div_const 2
-  have hcont_P : ContinuousOn (fun w : ℝ => P3_smooth al mu lam s0 sv w) (Set.Icc da db) := by
-    unfold P3_smooth
+  have hcont_P : ContinuousOn (fun w : ℝ => P3Smooth al mu lam s0 sv w) (Set.Icc da db) := by
+    unfold P3Smooth
     exact (hcont_D.mul (continuousOn_const.add (continuousOn_const.mul hcont_D))).sub
       ((continuousOn_const.mul (s_real_continuous.continuousOn.pow 2)).mul continuousOn_const)
   refine mvt_abs_sub_le hMd ha hb hcont_P fun w hw => ⟨?_, hder_bound w hw⟩
@@ -516,31 +521,31 @@ private theorem P3_mvt_d {al mu lam s0 sv da db a b Md : ℝ}
   have hq1_lt1 : p1 - w * z < 1 := hq1_hi w hw
   have hd_q0_in : HasDerivAt (fun u : ℝ => p0 + u * z) z w :=
     (((hasDerivAt_id w).mul_const z).const_add p0).congr_deriv (by ring)
-  have hd_q0 : HasDerivAt (fun u : ℝ => G_kern (p0 + u * z))
-      (z * G_deriv1 (p0 + w * z)) w :=
+  have hd_q0 : HasDerivAt (fun u : ℝ => GKern (p0 + u * z))
+      (z * GDeriv1 (p0 + w * z)) w :=
     (HasDerivAt.comp (h := fun u : ℝ => p0 + u * z) w
       (G_kern_hasDerivAt hq0_pos hq0_lt1) hd_q0_in).congr_deriv
       (by rw [← G_deriv1_eq_deriv hq0_pos]; ring)
   have hd_q1_in : HasDerivAt (fun u : ℝ => p1 - u * z) (-z) w :=
     (((hasDerivAt_id w).mul_const z).const_sub p1).congr_deriv (by ring)
-  have hd_q1 : HasDerivAt (fun u : ℝ => G_kern (p1 - u * z))
-      ((-z) * G_deriv1 (p1 - w * z)) w :=
+  have hd_q1 : HasDerivAt (fun u : ℝ => GKern (p1 - u * z))
+      ((-z) * GDeriv1 (p1 - w * z)) w :=
     (HasDerivAt.comp (h := fun u : ℝ => p1 - u * z) w
       (G_kern_hasDerivAt hq1_pos hq1_lt1) hd_q1_in).congr_deriv
       (by rw [← G_deriv1_eq_deriv hq1_pos]; ring)
-  have hd_D : HasDerivAt (fun u : ℝ => D_twoPt p0 p1 u)
-      ((z * (G_deriv1 (p0 + w * z) - G_deriv1 (p1 - w * z))) / 2) w := by
-    unfold D_twoPt
-    exact ((((hd_q0.fun_add hd_q1).fun_sub (hasDerivAt_const w (G_kern p0))).fun_sub
-      (hasDerivAt_const w (G_kern p1))).div_const 2).congr_deriv (by ring)
+  have hd_D : HasDerivAt (fun u : ℝ => DTwoPt p0 p1 u)
+      ((z * (GDeriv1 (p0 + w * z) - GDeriv1 (p1 - w * z))) / 2) w := by
+    unfold DTwoPt
+    exact ((((hd_q0.fun_add hd_q1).fun_sub (hasDerivAt_const w (GKern p0))).fun_sub
+      (hasDerivAt_const w (GKern p1))).div_const 2).congr_deriv (by ring)
   have hd_s := s_real_hasDerivAt hw0 hw1
-  have hd_s2 : HasDerivAt (fun u : ℝ => (s_real u) ^ 2)
-      (2 * s_real w * (1 / Real.sqrt w - 1 / Real.sqrt (1 - w))) w :=
-    (HasDerivAt.comp (h := s_real) w (hasDerivAt_pow 2 (s_real w)) hd_s).congr_deriv (by ring)
-  unfold P3_smooth
-  exact ((hd_D.fun_mul ((hasDerivAt_const w (Spair_twoPt al p0 p1)).fun_add
+  have hd_s2 : HasDerivAt (fun u : ℝ => (sReal u) ^ 2)
+      (2 * sReal w * (1 / Real.sqrt w - 1 / Real.sqrt (1 - w))) w :=
+    (HasDerivAt.comp (h := sReal) w (hasDerivAt_pow 2 (sReal w)) hd_s).congr_deriv (by ring)
+  unfold P3Smooth
+  exact ((hd_D.fun_mul ((hasDerivAt_const w (SpairTwoPt al p0 p1)).fun_add
     (hd_D.const_mul lam))).fun_sub
-    ((hd_s2.const_mul mu).mul_const ((sh_twoPt p0 p1) ^ 2))).congr_deriv (by ring)
+    ((hd_s2.const_mul mu).mul_const ((shTwoPt p0 p1) ^ 2))).congr_deriv (by ring)
 
 /-! ## Main Soundness Theorem for Region 3a Smooth -/
 
@@ -1245,7 +1250,7 @@ private theorem differenceLowerCornerEnclosure
     let vb : B := svb.sq.upperBall;
     let p0b_val : ℝ := s0b.sq.ubOf;
     let p1a_val : ℝ := (B.one.sub vb).lbOf;
-    Bmem dLoInner (D_twoPt p0b_val p1a_val da.mid) := by
+    Bmem dLoInner (DTwoPt p0b_val p1a_val da.mid) := by
   let p0b : B := s0b.sq.upperBall
   let vb : B := svb.sq.upperBall
   let p1a : B := (B.one.sub vb).lowerBall
@@ -1297,8 +1302,8 @@ private theorem differenceLowerCornerEnclosure
               ud ≤ db.mid →
                 p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
                   u1 - ud * (u1 - u0) ≤ p1dHi_val at hbox_q1
-  change Bmem dLoInner (D_twoPt p0b_val p1a_val da.mid)
-  rw [← hdLoInner_eq]; unfold D_twoPt
+  change Bmem dLoInner (DTwoPt p0b_val p1a_val da.mid)
+  rw [← hdLoInner_eq]; unfold DTwoPt
   have hq0_b := hbox_q0 p0b_val p1a_val da.mid
     (hp0a_le_sq.trans ((pow_le_pow_left₀ hs0a_nn (hqs0_lo.trans hqs0_hi) 2).trans
       hp0b_ge_sq)) le_rfl
@@ -1453,7 +1458,7 @@ private theorem differenceUpperCornerEnclosure
     let p0a_val : ℝ := s0a.sq.lbOf;
     let va_val : ℝ := sva.sq.lbOf;
     let p1b_val : ℝ := 1 - va_val;
-    Bmem dHiInner (D_twoPt p0a_val p1b_val db.mid) := by
+    Bmem dHiInner (DTwoPt p0a_val p1b_val db.mid) := by
   let p0a : B := s0a.sq.lowerBall
   let va : B := sva.sq.lowerBall
   let vb : B := svb.sq.upperBall
@@ -1507,8 +1512,8 @@ private theorem differenceUpperCornerEnclosure
               ud ≤ db.mid →
                 p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
                   u1 - ud * (u1 - u0) ≤ p1dHi_val at hbox_q1
-  change Bmem dHiInner (D_twoPt p0a_val p1b_val db.mid)
-  rw [← hdHiInner_eq]; unfold D_twoPt
+  change Bmem dHiInner (DTwoPt p0a_val p1b_val db.mid)
+  rw [← hdHiInner_eq]; unfold DTwoPt
   have hp0a_le_b : p0a_val ≤ p0b_val :=
     hp0a_le_sq.trans ((pow_le_pow_left₀ hs0a_nn (hqs0_lo.trans hqs0_hi) 2).trans hp0b_ge_sq)
   have hp1a_le_b : p1a_val ≤ p1b_val := by
@@ -1592,37 +1597,37 @@ private theorem firstCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db :
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
-              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (D_twoPt u0 u1 ud)),
-    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (s_real ud)),
+              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (DTwoPt u0 u1 ud)),
+    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (sReal ud)),
     ∀ (_hbox_spIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (Spair_twoPt b.alR u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (SpairTwoPt b.alR u0 u1)),
     ∀ (_hbox_shIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (sh_twoPt u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (shTwoPt u0 u1)),
     ∀ (_hbox_gpPd : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpPd (G_deriv1 (u0 + ud * (u1 - u0)))),
+                ud ≤ db.mid → Bmem gpPd (GDeriv1 (u0 + ud * (u1 - u0)))),
     ∀ (_hbox_gpP1d : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpP1d (G_deriv1 (u1 - ud * (u1 - u0)))),
+                ud ≤ db.mid → Bmem gpP1d (GDeriv1 (u1 - ud * (u1 - u0)))),
     ∀ (M0 : ℝ),
     ∀ (_hM0_nn : 0 ≤ M0),
     ∀ (_hM0_bd : ∀ (x : ℝ), Bmem dPDs0 x → |x| ≤ M0),
     ∀ (hs0_val : ℝ),
     ∀ (_hhs0_bd : |qs0 - s0m.mid| ≤ hs0_val),
-    |P3_smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid -
-          P3_smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid| ≤
+    |P3Smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid -
+          P3Smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid| ≤
       M0 * hs0_val := by
   intro s0m svm dm hm_s0 hm_sv hm_d p0a p0b vb gpPd gpP1d gp0 s0Iv dIv dBigIv dg0Ds0 dDDs0 dSpDs0
     dshDs0 spIv shIv sIv dtFac twoMuS2Sh dPDs0 hgp0_eq hs0Iv_eq hdIv_eq hdg0_eq hdDDs0_eq hdSp0_eq
@@ -1651,14 +1656,14 @@ private theorem firstCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db :
         rw [← hdIv_eq]
         exact Bmem_hull hSub.ex_x2.bmem_mid hSub.ex_y2.bmem_mid
           ⟨(min_le_left _ _).trans hm_d.1, hm_d.2.trans (le_max_right _ _)⟩
-      have hm_gp0 : Bmem gp0 (G_deriv1 (x ^ 2)) := by
+      have hm_gp0 : Bmem gp0 (GDeriv1 (x ^ 2)) := by
         rw [← hgp0_eq]; exact Bmem_GDerivSafe hmem_p0a hmem_p0b hp0a_nn hp0b_lt1 ⟨hx2a, hx2b⟩
-      have hm_dg0 : Bmem dg0Ds0 ((2 * x) * G_deriv1 (x ^ 2)) := by
+      have hm_dg0 : Bmem dg0Ds0 ((2 * x) * GDeriv1 (x ^ 2)) := by
         rw [← hdg0_eq]; exact Bmem_mul (Bmem_mul Bmem_two hm_x) hm_gp0
       have hm_dDDs0 : Bmem dDDs0
-          (x * (((1 - dm.mid) * G_deriv1 (x ^ 2 + dm.mid * (1 - svm.mid ^ 2 - x ^ 2)) +
-                 dm.mid * G_deriv1 (1 - svm.mid ^ 2 - dm.mid * (1 - svm.mid ^ 2 - x ^ 2))) -
-                G_deriv1 (x ^ 2))) := by
+          (x * (((1 - dm.mid) * GDeriv1 (x ^ 2 + dm.mid * (1 - svm.mid ^ 2 - x ^ 2)) +
+                 dm.mid * GDeriv1 (1 - svm.mid ^ 2 - dm.mid * (1 - svm.mid ^ 2 - x ^ 2))) -
+                GDeriv1 (x ^ 2))) := by
         rw [← hdDDs0_eq]
         exact Bmem_mul hm_x
           (Bmem_sub
@@ -1670,9 +1675,9 @@ private theorem firstCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db :
                 (hbox_gpP1d (x ^ 2) (1 - svm.mid ^ 2) dm.mid hx2a hx2b hp1ma hp1mb hm_d.1
                   hm_d.2)))
             hm_gp0)
-      have hm_dSp0 : Bmem dSpDs0 ((1 - b.alR) * ((2 * x) * G_deriv1 (x ^ 2))) := by
+      have hm_dSp0 : Bmem dSpDs0 ((1 - b.alR) * ((2 * x) * GDeriv1 (x ^ 2))) := by
         rw [← hdSp0_eq]; exact Bmem_mul (Bmem_sub Bmem_one (Bmem_RatPair_toB b.al)) hm_dg0
-      have hm_dsh0 : Bmem dshDs0 ((-2 * x) * (1 - G_deriv1 (x ^ 2) / (4 * cL_real))) := by
+      have hm_dsh0 : Bmem dshDs0 ((-2 * x) * (1 - GDeriv1 (x ^ 2) / (4 * cLReal))) := by
         rw [← hdsh0_eq]
         have hneg2 : (-2 : ℝ) = -(2 : ℝ) := by norm_num
         rw [hneg2]
@@ -1681,13 +1686,13 @@ private theorem firstCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db :
       have hm_D := hbox_dBig (x ^ 2) (1 - svm.mid ^ 2) dm.mid hx2a hx2b hp1ma hp1mb hm_d.1
         hm_d.2
       have hm_dt : Bmem dtFac
-          (Spair_twoPt b.alR (x ^ 2) (1 - svm.mid ^ 2) +
-            2 * b.lamR * D_twoPt (x ^ 2) (1 - svm.mid ^ 2) dm.mid) := by
+          (SpairTwoPt b.alR (x ^ 2) (1 - svm.mid ^ 2) +
+            2 * b.lamR * DTwoPt (x ^ 2) (1 - svm.mid ^ 2) dm.mid) := by
         rw [← hdtFac_eq]
         exact Bmem_add (hbox_spIv (x ^ 2) (1 - svm.mid ^ 2) hx2a hx2b hp1ma hp1mb)
           (Bmem_mul (Bmem_mul Bmem_two (Bmem_RatPair_toB b.lam)) hm_D)
       have hm_2ms : Bmem twoMuS2Sh
-          (2 * b.muR * ((s_real dm.mid) ^ 2 * sh_twoPt (x ^ 2) (1 - svm.mid ^ 2))) := by
+          (2 * b.muR * ((sReal dm.mid) ^ 2 * shTwoPt (x ^ 2) (1 - svm.mid ^ 2))) := by
         rw [← h2ms_eq]
         exact Bmem_mul (Bmem_mul Bmem_two (Bmem_RatPair_toB b.mu))
           (Bmem_mul (Bmem_sq (hbox_sIv dm.mid hm_d.1 hm_d.2))
@@ -1765,37 +1770,37 @@ private theorem secondCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db 
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
-              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (D_twoPt u0 u1 ud)),
-    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (s_real ud)),
+              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (DTwoPt u0 u1 ud)),
+    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (sReal ud)),
     ∀ (_hbox_spIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (Spair_twoPt b.alR u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (SpairTwoPt b.alR u0 u1)),
     ∀ (_hbox_shIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (sh_twoPt u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (shTwoPt u0 u1)),
     ∀ (_hbox_gpPd : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpPd (G_deriv1 (u0 + ud * (u1 - u0)))),
+                ud ≤ db.mid → Bmem gpPd (GDeriv1 (u0 + ud * (u1 - u0)))),
     ∀ (_hbox_gpP1d : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpP1d (G_deriv1 (u1 - ud * (u1 - u0)))),
+                ud ≤ db.mid → Bmem gpP1d (GDeriv1 (u1 - ud * (u1 - u0)))),
     ∀ (Mv : ℝ),
     ∀ (_hMv_nn : 0 ≤ Mv),
     ∀ (_hMv_bd : ∀ (x : ℝ), Bmem dPDsv x → |x| ≤ Mv),
     ∀ (hsv_val : ℝ),
     ∀ (_hhsv_bd : |qsv - svm.mid| ≤ hsv_val),
-    |P3_smooth b.alR b.muR b.lamR qs0 qsv dm.mid -
-          P3_smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid| ≤
+    |P3Smooth b.alR b.muR b.lamR qs0 qsv dm.mid -
+          P3Smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid| ≤
       Mv * hsv_val := by
   intro svm dm hm_sv hm_d va vb gpPd gpP1d gpv svIv dIv dBigIv dg1Dsv dDDsv dSpDsv dshDsv spIv
     shIv sIv dtFac twoMuS2Sh dPDsv hgpv_eq hsvIv_eq hdIv_eq hdg1_eq hdDDsv_eq hdSpv_eq hdshv_eq
@@ -1821,9 +1826,9 @@ private theorem secondCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db 
         rw [← hdIv_eq]
         exact Bmem_hull hSub.ex_x2.bmem_mid hSub.ex_y2.bmem_mid
           ⟨(min_le_left _ _).trans hm_d.1, hm_d.2.trans (le_max_right _ _)⟩
-      have hm_gpv : Bmem gpv (G_deriv1 (y ^ 2)) := by
+      have hm_gpv : Bmem gpv (GDeriv1 (y ^ 2)) := by
         rw [← hgpv_eq]; exact Bmem_GDerivSafe hmem_va hmem_vb hva_nn hvb_lt1 ⟨hy2a, hy2b⟩
-      set dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * G_deriv1 (y ^ 2)
+      set dg1 := 4 * (1 - y / Real.sqrt (1 - y ^ 2)) - (2 * y) * GDeriv1 (y ^ 2)
       have hm_dg1 : Bmem dg1Dsv dg1 := by
         rw [← hdg1_eq]; dsimp only [dg1]
         exact Bmem_sub
@@ -1831,8 +1836,8 @@ private theorem secondCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db 
             (Bmem_div hm_y (Bmem_sqrt (Bmem_sub Bmem_one (Bmem_sq hm_y))))))
           (Bmem_mul (Bmem_mul Bmem_two hm_y) hm_gpv)
       have hm_dDDsv : Bmem dDDsv
-          ((-y) * (dm.mid * G_deriv1 (qs0 ^ 2 + dm.mid * (1 - y ^ 2 - qs0 ^ 2)) +
-                   (1 - dm.mid) * G_deriv1 (1 - y ^ 2 - dm.mid * (1 - y ^ 2 - qs0 ^ 2))) -
+          ((-y) * (dm.mid * GDeriv1 (qs0 ^ 2 + dm.mid * (1 - y ^ 2 - qs0 ^ 2)) +
+                   (1 - dm.mid) * GDeriv1 (1 - y ^ 2 - dm.mid * (1 - y ^ 2 - qs0 ^ 2))) -
            dg1 / 2) := by
         rw [← hdDDsv_eq]
         exact Bmem_sub
@@ -1847,7 +1852,7 @@ private theorem secondCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db 
           (Bmem_div hm_dg1 Bmem_two)
       have hm_dSpv : Bmem dSpDsv (b.alR * dg1) := by
         rw [← hdSpv_eq]; exact Bmem_mul (Bmem_RatPair_toB b.al) hm_dg1
-      have hm_dshv : Bmem dshDsv ((-2 * y) - dg1 / (4 * cL_real)) := by
+      have hm_dshv : Bmem dshDsv ((-2 * y) - dg1 / (4 * cLReal)) := by
         rw [← hdshv_eq]
         have hneg2 : (-2 : ℝ) = -(2 : ℝ) := by norm_num
         rw [hneg2]
@@ -1856,13 +1861,13 @@ private theorem secondCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db 
       have hm_D := hbox_dBig (qs0 ^ 2) (1 - y ^ 2) dm.mid hp0qa hp0qb hp1ya hp1yb hm_d.1
         hm_d.2
       have hm_dt : Bmem dtFac
-          (Spair_twoPt b.alR (qs0 ^ 2) (1 - y ^ 2) +
-            2 * b.lamR * D_twoPt (qs0 ^ 2) (1 - y ^ 2) dm.mid) := by
+          (SpairTwoPt b.alR (qs0 ^ 2) (1 - y ^ 2) +
+            2 * b.lamR * DTwoPt (qs0 ^ 2) (1 - y ^ 2) dm.mid) := by
         rw [← hdtFac_eq]
         exact Bmem_add (hbox_spIv (qs0 ^ 2) (1 - y ^ 2) hp0qa hp0qb hp1ya hp1yb)
           (Bmem_mul (Bmem_mul Bmem_two (Bmem_RatPair_toB b.lam)) hm_D)
       have hm_2ms : Bmem twoMuS2Sh
-          (2 * b.muR * ((s_real dm.mid) ^ 2 * sh_twoPt (qs0 ^ 2) (1 - y ^ 2))) := by
+          (2 * b.muR * ((sReal dm.mid) ^ 2 * shTwoPt (qs0 ^ 2) (1 - y ^ 2))) := by
         rw [← h2ms_eq]
         exact Bmem_mul (Bmem_mul Bmem_two (Bmem_RatPair_toB b.mu))
           (Bmem_mul (Bmem_sq (hbox_sIv dm.mid hm_d.1 hm_d.2))
@@ -1956,37 +1961,37 @@ private theorem noiseCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db :
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
-              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (D_twoPt u0 u1 ud)),
-    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (s_real ud)),
+              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (DTwoPt u0 u1 ud)),
+    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (sReal ud)),
     ∀ (_hbox_spIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (Spair_twoPt b.alR u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (SpairTwoPt b.alR u0 u1)),
     ∀ (_hbox_shIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (sh_twoPt u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (shTwoPt u0 u1)),
     ∀ (_hbox_gpPd : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpPd (G_deriv1 (u0 + ud * (u1 - u0)))),
+                ud ≤ db.mid → Bmem gpPd (GDeriv1 (u0 + ud * (u1 - u0)))),
     ∀ (_hbox_gpP1d : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpP1d (G_deriv1 (u1 - ud * (u1 - u0)))),
+                ud ≤ db.mid → Bmem gpP1d (GDeriv1 (u1 - ud * (u1 - u0)))),
     ∀ (Md : ℝ),
     ∀ (_hMd_nn : 0 ≤ Md),
     ∀ (_hMd_bd : ∀ (x : ℝ), Bmem dPDd x → |x| ≤ Md),
     ∀ (hd_val : ℝ),
     ∀ (_hhd_bd : |qd - dm.mid| ≤ hd_val),
-    |P3_smooth b.alR b.muR b.lamR qs0 qsv qd -
-          P3_smooth b.alR b.muR b.lamR qs0 qsv dm.mid| ≤
+    |P3Smooth b.alR b.muR b.lamR qs0 qsv qd -
+          P3Smooth b.alR b.muR b.lamR qs0 qsv dm.mid| ≤
       Md * hd_val := by
   intro dm hm_d p0a p0b va vb p1a p1b pdLoIn pdHiIn p1dLoIn p1dHiIn gpPd gpP1d dIv dBigIv zIv dDDd
     spIv shIv sIv sPrimeIv dtFac dPDd hdIv_eq hzIv_eq hdDDd_eq hsPr_eq hdtFac_eq hdPDd_eq p0a_val
@@ -2016,8 +2021,8 @@ private theorem noiseCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db :
            le_trans (by linarith only [hp0qa, hp1qb]) (le_max_right _ _)⟩
       have hm_dDDd : Bmem dDDd
           (((1 - qsv ^ 2 - qs0 ^ 2) *
-            (G_deriv1 (qs0 ^ 2 + w * (1 - qsv ^ 2 - qs0 ^ 2)) -
-             G_deriv1 (1 - qsv ^ 2 - w * (1 - qsv ^ 2 - qs0 ^ 2)))) / 2) := by
+            (GDeriv1 (qs0 ^ 2 + w * (1 - qsv ^ 2 - qs0 ^ 2)) -
+             GDeriv1 (1 - qsv ^ 2 - w * (1 - qsv ^ 2 - qs0 ^ 2)))) / 2) := by
         rw [← hdDDd_eq]
         exact Bmem_div
           (Bmem_mul hm_z
@@ -2031,8 +2036,8 @@ private theorem noiseCoordinateMeanValue (b : BandSpec) (s0a s0b sva svb da db :
           (Bmem_div Bmem_one (Bmem_sqrt (Bmem_sub Bmem_one hm_w)))
       have hm_D := hbox_dBig (qs0 ^ 2) (1 - qsv ^ 2) w hp0qa hp0qb hp1qa hp1qb hw.1.le hw.2.le
       have hm_dt : Bmem dtFac
-          (Spair_twoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
-            2 * b.lamR * D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) w) := by
+          (SpairTwoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
+            2 * b.lamR * DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) w) := by
         rw [← hdtFac_eq]
         exact Bmem_add (hbox_spIv (qs0 ^ 2) (1 - qsv ^ 2) hp0qa hp0qb hp1qa hp1qb)
           (Bmem_mul (Bmem_mul Bmem_two (Bmem_RatPair_toB b.lam)) hm_D)
@@ -2190,34 +2195,34 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
-              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (D_twoPt u0 u1 ud)),
-    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (s_real ud)),
+              da.mid ≤ ud → ud ≤ db.mid → Bmem dBigIv (DTwoPt u0 u1 ud)),
+    ∀ (_hbox_sIv : ∀ (ud : ℝ), da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (sReal ud)),
     ∀ (_hbox_spIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (Spair_twoPt b.alR u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem spIv (SpairTwoPt b.alR u0 u1)),
     ∀ (_hbox_shIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
-          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (sh_twoPt u0 u1)),
+          p1a_val ≤ u1 → u1 ≤ p1b_val → Bmem shIv (shTwoPt u0 u1)),
     ∀ (_hbox_gpPd : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpPd (G_deriv1 (u0 + ud * (u1 - u0)))),
+                ud ≤ db.mid → Bmem gpPd (GDeriv1 (u0 + ud * (u1 - u0)))),
     ∀ (_hbox_gpP1d : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 →
         u0 ≤ p0b_val →
           p1a_val ≤ u1 →
             u1 ≤ p1b_val →
               da.mid ≤ ud →
-                ud ≤ db.mid → Bmem gpP1d (G_deriv1 (u1 - ud * (u1 - u0)))),
-    b.muR * s_real qd ^ 2 * sh_twoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
-      D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
-        (Spair_twoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
-          b.lamR * D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
+                ud ≤ db.mid → Bmem gpP1d (GDeriv1 (u1 - ud * (u1 - u0)))),
+    b.muR * sReal qd ^ 2 * shTwoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
+      DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
+        (SpairTwoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
+          b.lamR * DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
   intro s0m svm dm p0a p0b va vb p1a p1b p0a_val p0b_val va_val vb_val p1a_val p1b_val pdLo_val
     pdHi_val p1dLo_val p1dHi_val hex_s0m hex_svm hex_dm hhs0_eq hhsv_eq hhd_eq hpmVal_eq hgp0_eq
     hgpv_eq hzIv_eq hp0a_nn hva_nn hmem_p0a hmem_p0b hmem_va hmem_vb hmem_p1a hp0b_lt_p1a hmem_p1b
@@ -2237,8 +2242,8 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
   rw [hhsv_eq] at hmem_hsv'
   rw [hhd_eq] at hmem_hd'
   -- Step 1: MVT along `s0` from `s0m.mid` to `qs0` at `(svm.mid, dm.mid)`
-  have hstep1 : |P3_smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid -
-                 P3_smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid| ≤ M0 * hs0_val := by
+  have hstep1 : |P3Smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid -
+                 P3Smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid| ≤ M0 * hs0_val := by
     exact firstCoordinateMeanValue b s0a s0b sva svb da db qs0 qsv qd hSub hs0a_nn hsva_nn
       hdb_lt16 hqs0_lo hqs0_hi hda_pos hm_s0 hm_sv hm_d gpPd gpP1d gp0 s0Iv dIv dBigIv dg0Ds0
       dDDs0 dSpDs0 dshDs0 spIv shIv sIv dtFac twoMuS2Sh dPDs0 hgp0_eq hs0Iv_eq hdIv_eq hdg0_eq
@@ -2246,8 +2251,8 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
       hs0b2_lt_1msvb2 hp0b_lt1 hbox_p0 hbox_p1 hbox_dBig hbox_sIv hbox_spIv hbox_shIv hbox_gpPd
       hbox_gpP1d M0 hM0_nn hM0_bd hs0_val hhs0_bd
   -- Step 2: MVT along `sv` from `svm.mid` to `qsv` at `(qs0, dm.mid)`
-  have hstep2 : |P3_smooth b.alR b.muR b.lamR qs0 qsv dm.mid -
-                 P3_smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid| ≤ Mv * hsv_val := by
+  have hstep2 : |P3Smooth b.alR b.muR b.lamR qs0 qsv dm.mid -
+                 P3Smooth b.alR b.muR b.lamR qs0 svm.mid dm.mid| ≤ Mv * hsv_val := by
     exact secondCoordinateMeanValue b s0a s0b sva svb da db qs0 qsv qd hSub hsva_nn hsvb_hi
       hdb_lt16 hqs0_lo hqs0_hi hqsv_lo hqsv_hi hda_pos hm_sv hm_d gpPd gpP1d gpv svIv dIv
       dBigIv dg1Dsv dDDsv dSpDsv dshDsv spIv shIv sIv dtFac twoMuS2Sh dPDsv hgpv_eq hsvIv_eq
@@ -2255,8 +2260,8 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
       hmem_vb hs0b2_lt_1msvb2 hvb_lt1 hqs0_nn hqs0_sq_le hbox_p0 hbox_v hbox_p1 hbox_dBig
       hbox_sIv hbox_spIv hbox_shIv hbox_gpPd hbox_gpP1d Mv hMv_nn hMv_bd hsv_val hhsv_bd
   -- Step 3: MVT along `d` from `dm.mid` to `qd` at `(qs0, qsv)`
-  have hstep3 : |P3_smooth b.alR b.muR b.lamR qs0 qsv qd -
-                 P3_smooth b.alR b.muR b.lamR qs0 qsv dm.mid| ≤ Md * hd_val := by
+  have hstep3 : |P3Smooth b.alR b.muR b.lamR qs0 qsv qd -
+                 P3Smooth b.alR b.muR b.lamR qs0 qsv dm.mid| ≤ Md * hd_val := by
     exact noiseCoordinateMeanValue b s0a s0b sva svb da db qs0 qsv qd hSub hdb_lt16 hqs0_lo
       hqs0_hi hqsv_lo hqsv_hi hqd_lo hqd_hi hda_pos hm_d pdLoIn pdHiIn p1dLoIn p1dHiIn gpPd
       gpP1d dIv dBigIv zIv dDDd spIv shIv sIv sPrimeIv dtFac dPDd hdIv_eq hzIv_eq hdDDd_eq
@@ -2264,8 +2269,8 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
       hpdLo_pos hp1dHi_lt1 hbox_p0 hbox_p1 hbox_q0 hbox_q1 hbox_dBig hbox_sIv hbox_spIv
       hbox_shIv hbox_gpPd hbox_gpP1d Md hMd_nn hMd_bd hd_val hhd_bd
   -- Center value `pmVal` enclosure and final combination with `B.pos pLo`
-  have hmem_pmVal : Bmem pmVal (P3_smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid) := by
-    rw [← hpmVal_eq]; unfold P3_smooth D_twoPt Spair_twoPt sh_twoPt fSh_real; rw [mul_assoc
+  have hmem_pmVal : Bmem pmVal (P3Smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid) := by
+    rw [← hpmVal_eq]; unfold P3Smooth DTwoPt SpairTwoPt shTwoPt fShReal; rw [mul_assoc
       b.muR]
     obtain ⟨hp0ma, hp0mb⟩ := hbox_p0 s0m.mid hm_s0.1 hm_s0.2
     obtain ⟨hp1ma, hp1mb⟩ := hbox_p1 svm.mid hm_sv.1 hm_sv.2
@@ -2278,9 +2283,9 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
       Bmem_sub Bmem_one (Bmem_sq hex_svm.bmem_mid)
     have hm_zm : Bmem (B.sub (B.sub B.one (B.sq svm)) (B.sq s0m))
         (1 - svm.mid ^ 2 - s0m.mid ^ 2) := Bmem_sub hm_p1m hm_p0m
-    have hm_g0m : Bmem (GArb (B.sq s0m)) (G_kern (s0m.mid ^ 2)) :=
+    have hm_g0m : Bmem (GArb (B.sq s0m)) (GKern (s0m.mid ^ 2)) :=
       Bmem_GArb hm_p0m (sq_nonneg _) (hp0mb.trans hp0b_lt1.le)
-    have hm_g1m : Bmem (GArb (B.sub B.one (B.sq svm))) (G_kern (1 - svm.mid ^ 2)) :=
+    have hm_g1m : Bmem (GArb (B.sub B.one (B.sq svm))) (GKern (1 - svm.mid ^ 2)) :=
       Bmem_GArb hm_p1m ((hp0b_nn.trans hp0b_lt_p1a.le).trans hp1ma) (hp1mb.trans hp1b_le1)
     have hm_dmVal := Bmem_div
       (Bmem_sub (Bmem_sub (Bmem_add
@@ -2299,7 +2304,7 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
     exact Bmem_sub (Bmem_mul hm_dmVal (Bmem_add hm_spm (Bmem_mul (Bmem_RatPair_toB b.lam)
       hm_dmVal)))
       (Bmem_mul (Bmem_RatPair_toB b.mu) (Bmem_mul (Bmem_sq hm_sm) (Bmem_sq hm_shm)))
-  have hpm_lb : pmVal.lbOf ≤ P3_smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid :=
+  have hpm_lb : pmVal.lbOf ≤ P3Smooth b.alR b.muR b.lamR s0m.mid svm.mid dm.mid :=
     ((Bin_iff_Icc _ _).mp (hmem_pmVal (B.ok_pos hpmPosB))).1
   set rad_val := M0 * hs0_val + (Mv * hsv_val + Md * hd_val)
   have hmem_rad : Bmem rad rad_val := by
@@ -2311,10 +2316,10 @@ private theorem smoothLeafCenteredEstimate (b : BandSpec) (s0a s0b sva svb da db
   have hl1 := (abs_le.mp hstep1).1
   have hl2 := (abs_le.mp hstep2).1
   have hl3 := (abs_le.mp hstep3).1
-  have hP_pos : 0 < P3_smooth b.alR b.muR b.lamR qs0 qsv qd := by
+  have hP_pos : 0 < P3Smooth b.alR b.muR b.lamR qs0 qsv qd := by
     dsimp only [rad_val] at hpLo_pos
     linarith only [hpLo_pos, hpm_lb, hl1, hl2, hl3]
-  unfold P3_smooth at hP_pos
+  unfold P3Smooth at hP_pos
   linarith only [hP_pos]
 
 private theorem smoothLeafDerivativeComparison
@@ -2674,10 +2679,10 @@ private theorem smoothLeafDerivativeComparison
                   ud ≤ db.mid →
                     p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
                       u1 - ud * (u1 - u0) ≤ p1dHi_val) :
-    b.muR * s_real qd ^ 2 * sh_twoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
-      D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
-        (Spair_twoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
-          b.lamR * D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
+    b.muR * sReal qd ^ 2 * shTwoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
+      DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
+        (SpairTwoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
+          b.lamR * DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
   let s0m : B := s0a.midPt s0b
   let svm : B := sva.midPt svb
   let dm : B := da.midPt db
@@ -2759,37 +2764,37 @@ private theorem smoothLeafDerivativeComparison
                 p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
                   u1 - ud * (u1 - u0) ≤ p1dHi_val at hbox_q1
   -- `dBigIv` and `sIv` enclosures over the sub-box
-  have hmem_dLoIn : Bmem dLoInner (D_twoPt p0b_val p1a_val da.mid) := by
+  have hmem_dLoIn : Bmem dLoInner (DTwoPt p0b_val p1a_val da.mid) := by
     exact differenceLowerCornerEnclosure b s0a s0b sva svb da db qs0 qsv qd hSub hs0a_nn
       hqs0_lo hqs0_hi hqsv_lo hqsv_hi hqd_lo hqd_hi dLoInner pdLoIn pdHiIn p1dLoIn p1dHiIn
       hdLoInner_eq hp0a_le_sq hp0b_ge_sq hmem_p0b hmem_p1a hp0b_lt_p1a hp0b_nn hp1a_le1
       hp0b_lt1 hpdLo_pos hp1dHi_lt1 hpdHi_lt1 hp1dLo_nn hbox_p1 hbox_q0 hbox_q1
-  have hmem_dHiIn : Bmem dHiInner (D_twoPt p0a_val p1b_val db.mid) := by
+  have hmem_dHiIn : Bmem dHiInner (DTwoPt p0a_val p1b_val db.mid) := by
     exact differenceUpperCornerEnclosure b s0a s0b sva svb da db qs0 qsv qd hSub hs0a_nn
       hqs0_lo hqs0_hi hqsv_lo hqsv_hi hqd_lo hqd_hi dHiInner pdLoIn pdHiIn p1dLoIn p1dHiIn
       hdHiInner_eq hp0a_nn hp0a_le_sq hp0b_ge_sq hmem_p0a hp0b_lt_p1a hmem_p1b hp1b_le1 hp0b_nn
       hp0b_lt1 hpdLo_pos hp1dHi_lt1 hpdHi_lt1 hp1dLo_nn hbox_p1 hbox_q0 hbox_q1
-  have hdLo_le_D : dLoInner.lbOf ≤ D_twoPt p0b_val p1a_val da.mid :=
+  have hdLo_le_D : dLoInner.lbOf ≤ DTwoPt p0b_val p1a_val da.mid :=
     ((Bin_iff_Icc _ _).mp (hmem_dLoIn hdLoIn_ok)).1
-  have hdHi_ge_D : D_twoPt p0a_val p1b_val db.mid ≤ dHiInner.ubOf :=
+  have hdHi_ge_D : DTwoPt p0a_val p1b_val db.mid ≤ dHiInner.ubOf :=
     ((Bin_iff_Icc _ _).mp (hmem_dHiIn hdHiIn_ok)).2
   have hbox_dBig : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val →
       da.mid ≤ ud → ud ≤ db.mid →
-      Bmem dBigIv (D_twoPt u0 u1 ud) := by
+      Bmem dBigIv (DTwoPt u0 u1 ud) := by
     intro u0 u1 ud hu0a hu0b hu1a hu1b huda hudb
     rw [← hdBig_eq]
     have hu0_nn : 0 ≤ u0 := hp0a_nn.trans hu0a
     have hud_pos : 0 < ud := lt_of_lt_of_le hda_pos huda
     have hud_half : ud ≤ 1 / 2 := hudb.trans hdb_half
-    have hlo_D : D_twoPt p0b_val p1a_val da.mid ≤ D_twoPt u0 u1 ud :=
+    have hlo_D : DTwoPt p0b_val p1a_val da.mid ≤ DTwoPt u0 u1 ud :=
       (D_twoPt_anti_p0 hu0_nn hu0b hp0b_lt_p1a.le hp1a_le1 hda_pos (hqd_lo.trans hqd_hi
         |>.trans hdb_half)).trans
         ((D_twoPt_mono_p1 hu0_nn (hu0b.trans hp0b_lt_p1a.le) hu1a (hu1b.trans hp1b_le1)
           hda_pos (hqd_lo.trans hqd_hi |>.trans hdb_half)).trans
           (D_twoPt_mono_d hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) (hu1b.trans hp1b_le1)
             hda_pos.le huda hud_half))
-    have hhi_D : D_twoPt u0 u1 ud ≤ D_twoPt p0a_val p1b_val db.mid :=
+    have hhi_D : DTwoPt u0 u1 ud ≤ DTwoPt p0a_val p1b_val db.mid :=
       (D_twoPt_mono_d hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) (hu1b.trans hp1b_le1)
         hud_pos.le hudb hdb_half).trans
         ((D_twoPt_mono_p1 hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) hu1b hp1b_le1
@@ -2800,20 +2805,20 @@ private theorem smoothLeafDerivativeComparison
     exact Bmem_hull (Bmem_lowerBall_lbOf dLoInner) (Bmem_upperBall_ubOf dHiInner)
       ⟨(min_le_left _ _).trans (hdLo_le_D.trans hlo_D),
        (hhi_D.trans hdHi_ge_D).trans (le_max_right _ _)⟩
-  have hbox_sIv : ∀ ud : ℝ, da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (s_real ud) := by
+  have hbox_sIv : ∀ ud : ℝ, da.mid ≤ ud → ud ≤ db.mid → Bmem sIv (sReal ud) := by
     intro ud huda hudb
     rw [← hsIv_eq]
-    have hm_da : Bmem (sArb da) (s_real da.mid) :=
+    have hm_da : Bmem (sArb da) (sReal da.mid) :=
       Bmem_sArb hSub.ex_x2.bmem_mid hda_pos.le ((hqd_lo.trans hqd_hi).trans hdb_half)
-    have hm_db : Bmem (sArb db) (s_real db.mid) :=
+    have hm_db : Bmem (sArb db) (sReal db.mid) :=
       Bmem_sArb hSub.ex_y2.bmem_mid (hda_pos.le.trans (hqd_lo.trans hqd_hi)) hdb_half
-    have hsa_lb : (sArb da).lbOf ≤ s_real da.mid := ((Bin_iff_Icc _ _).mp (hm_da hsda_ok)).1
-    have hsdb_ub : s_real db.mid ≤ (sArb db).ubOf := ((Bin_iff_Icc _ _).mp (hm_db hsdb_ok)).2
+    have hsa_lb : (sArb da).lbOf ≤ sReal da.mid := ((Bin_iff_Icc _ _).mp (hm_da hsda_ok)).1
+    have hsdb_ub : sReal db.mid ≤ (sArb db).ubOf := ((Bin_iff_Icc _ _).mp (hm_db hsdb_ok)).2
     have hmono := s_real_strictMonoOn.monotoneOn
-    have hs_lo : s_real da.mid ≤ s_real ud :=
+    have hs_lo : sReal da.mid ≤ sReal ud :=
       hmono ⟨hda_pos.le, (hqd_lo.trans hqd_hi).trans hdb_half⟩
         ⟨hda_pos.le.trans huda, hudb.trans hdb_half⟩ huda
-    have hs_hi : s_real ud ≤ s_real db.mid :=
+    have hs_hi : sReal ud ≤ sReal db.mid :=
       hmono ⟨hda_pos.le.trans huda, hudb.trans hdb_half⟩
         ⟨hda_pos.le.trans (hqd_lo.trans hqd_hi), hdb_half⟩ hudb
     exact Bmem_hull (Bmem_lowerBall_lbOf (sArb da)) (Bmem_upperBall_ubOf (sArb db))
@@ -2821,9 +2826,9 @@ private theorem smoothLeafDerivativeComparison
        (hs_hi.trans hsdb_ub).trans (le_max_right _ _)⟩
   have hbox_spIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val →
-      Bmem spIv (Spair_twoPt b.alR u0 u1) := by
+      Bmem spIv (SpairTwoPt b.alR u0 u1) := by
     intro u0 u1 hu0a hu0b hu1a hu1b
-    rw [← hspIv_eq]; unfold Spair_twoPt
+    rw [← hspIv_eq]; unfold SpairTwoPt
     exact Bmem_add
       (Bmem_mul (Bmem_RatPair_toB b.al)
         (Bmem_GValEncl hmem_p1a hmem_p1b (hp0b_nn.trans hp0b_lt_p1a.le) hp1b_le1 ⟨hu1a, hu1b⟩))
@@ -2831,7 +2836,7 @@ private theorem smoothLeafDerivativeComparison
         (Bmem_GValEncl hmem_p0a hmem_p0b hp0a_nn hp0b_lt1.le ⟨hu0a, hu0b⟩))
   have hbox_shIv : ∀ (u0 u1 : ℝ),
       p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val →
-      Bmem shIv (sh_twoPt u0 u1) := by
+      Bmem shIv (shTwoPt u0 u1) := by
     intro u0 u1 hu0a hu0b hu1a hu1b
     rw [← hshIv_eq]
     exact Bmem_shEnclNonneg hmem_p0a hmem_p0b hmem_p1a hmem_p1b
@@ -2840,7 +2845,7 @@ private theorem smoothLeafDerivativeComparison
   have hbox_gpPd : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val →
       da.mid ≤ ud → ud ≤ db.mid →
-      Bmem gpPd (G_deriv1 (u0 + ud * (u1 - u0))) := by
+      Bmem gpPd (GDeriv1 (u0 + ud * (u1 - u0))) := by
     intro u0 u1 ud hu0a hu0b hu1a hu1b huda hudb
     rw [← hgpPd_eq]
     exact Bmem_GDerivSafe hmem_pdLo hmem_pdHi hpdLo_pos.le hpdHi_lt1
@@ -2848,7 +2853,7 @@ private theorem smoothLeafDerivativeComparison
   have hbox_gpP1d : ∀ (u0 u1 ud : ℝ),
       p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val →
       da.mid ≤ ud → ud ≤ db.mid →
-      Bmem gpP1d (G_deriv1 (u1 - ud * (u1 - u0))) := by
+      Bmem gpP1d (GDeriv1 (u1 - ud * (u1 - u0))) := by
     intro u0 u1 ud hu0a hu0b hu1a hu1b huda hudb
     rw [← hgpP1d_eq]
     exact Bmem_GDerivSafe hmem_p1dLo hmem_p1dHi hp1dLo_nn hp1dHi_lt1
@@ -3184,10 +3189,10 @@ private theorem smoothLeafEndpointComparison
     (hqsv_nn : 0 ≤ qsv)
     (hqs0_sq_le : qs0 ^ 2 ≤ s0b.mid ^ 2)
     (hqp01_lt : qs0 ^ 2 < 1 - qsv ^ 2) :
-    b.muR * s_real qd ^ 2 * sh_twoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
-      D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
-        (Spair_twoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
-          b.lamR * D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
+    b.muR * sReal qd ^ 2 * shTwoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
+      DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
+        (SpairTwoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
+          b.lamR * DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
   let s0m : B := s0a.midPt s0b
   let svm : B := sva.midPt svb
   let dm : B := da.midPt db
@@ -3581,7 +3586,7 @@ theorem reg3ab_smooth_sound_aux {b : BandSpec} (hb : b.Valid)
       have hqsv_sq_le : qsv ^ 2 ≤ svb.mid ^ 2 := pow_le_pow_left₀ hqsv_nn hqsv_hi 2
       have hqp01_lt : qs0 ^ 2 < 1 - qsv ^ 2 := by
         linarith only [hqs0_sq_le, hs0b2_lt_1msvb2, hqsv_sq_le]
-      have hD_nn : 0 ≤ D_twoPt (qs0 ^ 2) (1 - qsv ^ 2) qd :=
+      have hD_nn : 0 ≤ DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd :=
         D_twoPt_nonneg (sq_nonneg _) hqp01_lt.le (by nlinarith only [sq_nonneg qsv])
           hqd_pos.le (hqd_half.trans (by norm_num))
       refine ⟨hD_nn, ?_⟩

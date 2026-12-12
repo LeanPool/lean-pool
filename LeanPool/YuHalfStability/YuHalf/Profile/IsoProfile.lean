@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.ProfileEval
@@ -42,10 +45,13 @@ noncomputable section
 
 /-! ## Finite Error-Integral `∫₀ᵉ exp(-t²) dt` and Compact Inverse `e_iso` on `[1/256, 1/2]` -/
 
-def a1_iso : ℝ := 1 / 256
-def a2_iso : ℝ := 1 / 4
+/-- First join point of the collared isoperimetric profile. -/
+def a1Iso : ℝ := 1 / 256
+/-- Second join point of the collared isoperimetric profile. -/
+def a2Iso : ℝ := 1 / 4
 
-noncomputable def erfInt_real (e : ℝ) : ℝ :=
+/-- Gaussian integral on the real line used to define the isoperimetric profile. -/
+noncomputable def erfIntReal (e : ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..e, Real.exp (-(t ^ 2))
 
 theorem Bmem_expNeg32 {uB : B} {u : ℝ} (hu : Bmem uB u) :
@@ -53,74 +59,76 @@ theorem Bmem_expNeg32 {uB : B} {u : ℝ} (hu : Bmem uB u) :
   Bmem_expNeg32_aux hu
 
 theorem Bmem_erfInt32 {eB : B} {e : ℝ} (he : Bmem eB e) :
-    Bmem (erfInt32 eB) (erfInt_real e) :=
+    Bmem (erfInt32 eB) (erfIntReal e) :=
   Bmem_erfInt32_aux he
 
 open Classical in
 /-- Unique root `e ∈ [0, 2]` of `erfInt_real e = (√π / 2)(1 - 2c)` for `c ∈ [1/256, 1/2]`. -/
-noncomputable def e_iso (c : ℝ) : ℝ :=
+noncomputable def eIso (c : ℝ) : ℝ :=
   if h : ∃ e ∈ Set.Icc (0 : ℝ) 2,
-      erfInt_real e = (Real.sqrt Real.pi / 2) * (1 - 2 * c)
+      erfIntReal e = (Real.sqrt Real.pi / 2) * (1 - 2 * c)
   then Classical.choose h
   else 0
 
-theorem e_iso_eq_e_ext {c : ℝ} (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
-    e_iso c = e_ext c := by
-  have hc_lo : 3 / 1024 ≤ c := by unfold a1_iso at hc0; linarith
+theorem e_iso_eq_e_ext {c : ℝ} (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
+    eIso c = eExt c := by
+  have hc_lo : 3 / 1024 ≤ c := by unfold a1Iso at hc0; linarith
   have hc_hi : c ≤ 1021 / 1024 := by linarith
   have hspec := e_ext_spec hc_lo hc_hi
   have hnn := e_ext_nonneg hc_lo hc1
   have hex : ∃ e ∈ Set.Icc (0 : ℝ) 2,
-      erfInt_real e = (Real.sqrt Real.pi / 2) * (1 - 2 * c) :=
-    ⟨e_ext c, ⟨hnn, hspec.1.2⟩, hspec.2⟩
-  unfold e_iso
+      erfIntReal e = (Real.sqrt Real.pi / 2) * (1 - 2 * c) :=
+    ⟨eExt c, ⟨hnn, hspec.1.2⟩, hspec.2⟩
+  unfold eIso
   rw [dite_eq_left hex]
   exact erfInt_strictMono.injective ((Classical.choose_spec hex).2.trans hspec.2.symm)
 
-theorem e_iso_spec {c : ℝ} (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
-    e_iso c ∈ Set.Icc (0 : ℝ) 2 ∧
-    erfInt_real (e_iso c) = (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
+theorem e_iso_spec {c : ℝ} (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
+    eIso c ∈ Set.Icc (0 : ℝ) 2 ∧
+    erfIntReal (eIso c) = (Real.sqrt Real.pi / 2) * (1 - 2 * c) := by
   rw [e_iso_eq_e_ext hc0 hc1]
-  have hc_lo : 3 / 1024 ≤ c := by unfold a1_iso at hc0; linarith
+  have hc_lo : 3 / 1024 ≤ c := by unfold a1Iso at hc0; linarith
   have hspec := e_ext_spec hc_lo (by linarith)
   exact ⟨⟨e_ext_nonneg hc_lo hc1, hspec.1.2⟩, hspec.2⟩
 
-theorem Bmem_erfcinv2c {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
-    Bmem (erfcinv2c cB) (e_iso c) := by
+theorem Bmem_erfcinv2c {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
+    Bmem (erfcinv2c cB) (eIso c) := by
   rw [e_iso_eq_e_ext hc0 hc1]
-  exact Bmem_erfcinv2c_ext hc (by unfold a1_iso at hc0; linarith) hc1
+  exact Bmem_erfcinv2c_ext hc (by unfold a1Iso at hc0; linarith) hc1
 
 /-! ## `Y_iso`, Knots `a₁ = 1/256, a₂ = 1/4`, and `S_iso` -/
 
-noncomputable def Y_iso (c : ℝ) : ℝ :=
-  Real.exp (-(e_iso c) ^ 2)
+/-- Gaussian isoperimetric profile evaluated in probability coordinates. -/
+noncomputable def YIso (c : ℝ) : ℝ :=
+  Real.exp (-(eIso c) ^ 2)
 
-noncomputable def Y_iso_deriv (c : ℝ) : ℝ :=
-  2 * Real.sqrt Real.pi * e_iso c
+/-- First derivative expression of the Gaussian isoperimetric profile. -/
+noncomputable def YIsoDeriv (c : ℝ) : ℝ :=
+  2 * Real.sqrt Real.pi * eIso c
 
-theorem Y_iso_pos (c : ℝ) : 0 < Y_iso c := by
-  unfold Y_iso; positivity
+theorem Y_iso_pos (c : ℝ) : 0 < YIso c := by
+  unfold YIso; positivity
 
-theorem Y_iso_eq_Y_ext {c : ℝ} (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
-    Y_iso c = Y_ext c := by
-  unfold Y_iso Y_ext; rw [e_iso_eq_e_ext hc0 hc1]
+theorem Y_iso_eq_Y_ext {c : ℝ} (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
+    YIso c = YExt c := by
+  unfold YIso YExt; rw [e_iso_eq_e_ext hc0 hc1]
 
-theorem Y_iso_deriv_eq_Y_ext_deriv {c : ℝ} (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
-    Y_iso_deriv c = Y_ext_deriv c := by
-  unfold Y_iso_deriv Y_ext_deriv; rw [e_iso_eq_e_ext hc0 hc1]
+theorem Y_iso_deriv_eq_Y_ext_deriv {c : ℝ} (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
+    YIsoDeriv c = YExtDeriv c := by
+  unfold YIsoDeriv YExtDeriv; rw [e_iso_eq_e_ext hc0 hc1]
 
-private theorem e_iso_half : e_iso (1 / 2) = 0 := by
-  rw [e_iso_eq_e_ext (by unfold a1_iso; norm_num) le_rfl, e_ext_half]
+private theorem e_iso_half : eIso (1 / 2) = 0 := by
+  rw [e_iso_eq_e_ext (by unfold a1Iso; norm_num) le_rfl, e_ext_half]
 
-private theorem Y_iso_half : Y_iso (1 / 2) = 1 := by
-  unfold Y_iso; rw [e_iso_half]; norm_num
+private theorem Y_iso_half : YIso (1 / 2) = 1 := by
+  unfold YIso; rw [e_iso_half]; norm_num
 
-private theorem Y_iso_deriv_half : Y_iso_deriv (1 / 2) = 0 := by
-  unfold Y_iso_deriv; rw [e_iso_half]; ring
+private theorem Y_iso_deriv_half : YIsoDeriv (1 / 2) = 0 := by
+  unfold YIsoDeriv; rw [e_iso_half]; ring
 
-theorem Y_iso_hasDerivAt {c : ℝ} (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
-    HasDerivWithinAt Y_iso (Y_iso_deriv c) (Set.Icc a1_iso (1 / 2)) c := by
-  have hc_lo : 3 / 1024 < c := by unfold a1_iso at hc0; linarith
+theorem Y_iso_hasDerivAt {c : ℝ} (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
+    HasDerivWithinAt YIso (YIsoDeriv c) (Set.Icc a1Iso (1 / 2)) c := by
+  have hc_lo : 3 / 1024 < c := by unfold a1Iso at hc0; linarith
   have hc_hi : c < 1021 / 1024 := by linarith
   rw [Y_iso_deriv_eq_Y_ext_deriv hc0 hc1]
   exact (Y_ext_hasDerivAt hc_lo hc_hi).hasDerivWithinAt.congr
@@ -141,18 +149,18 @@ private theorem YValDerivLeft_eq_of_half {cB : B}
   generalize erfcinv2c cB = eB
   rw [heq, bsel_true]
 
-theorem YValDerivLeft_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : a1_iso ≤ c) (hc1 : c ≤ 1 / 2) :
+theorem YValDerivLeft_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : a1Iso ≤ c) (hc1 : c ≤ 1 / 2) :
     let (yB, ypB) := YValDerivLeft cB
-    Bmem yB (Y_iso c) ∧ Bmem ypB (Y_iso_deriv c) := by
+    Bmem yB (YIso c) ∧ Bmem ypB (YIsoDeriv c) := by
   cases heq : B.exactEq cB B.half
   · have he := Bmem_erfcinv2c hc hc0 hc1
     generalize he_def : erfcinv2c cB = eB at he
     rw [YValDerivLeft_eq_of_ne_half heq he_def]
     dsimp only []
     refine ⟨?_, ?_⟩
-    · unfold Y_iso
+    · unfold YIso
       exact Bmem_expNeg32 (Bmem_sq he)
-    · unfold Y_iso_deriv
+    · unfold YIsoDeriv
       rw [B.fastSqrtPi_eq]
       exact Bmem_mul (Bmem_mul Bmem_two Bmem_sqrtPi) he
   · rw [YValDerivLeft_eq_of_half heq]
@@ -161,271 +169,277 @@ theorem YValDerivLeft_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : a1_iso �
     rw [hc_eq, Y_iso_half, Y_iso_deriv_half]
     exact ⟨Bmem_one, Bmem_zero⟩
 
-noncomputable def wY1_real : ℝ := Y_iso a1_iso - a1_iso * Y_iso_deriv a1_iso
-noncomputable def wY2_real : ℝ := Y_iso a2_iso - a2_iso * Y_iso_deriv a2_iso
-noncomputable def rho_iso_real : ℝ := wY2_real / (wY2_real - wY1_real)
-noncomputable def kap0_iso_real : ℝ :=
-  Y_iso_deriv a2_iso + rho_iso_real * (Y_iso_deriv a1_iso - Y_iso_deriv a2_iso)
+/-- Real tangent intercept at the first join point. -/
+noncomputable def wY1Real : ℝ := YIso a1Iso - a1Iso * YIsoDeriv a1Iso
+/-- Real tangent intercept at the second join point. -/
+noncomputable def wY2Real : ℝ := YIso a2Iso - a2Iso * YIsoDeriv a2Iso
+/-- Scale determined by the difference of the two tangent intercepts. -/
+noncomputable def rhoIsoReal : ℝ := wY2Real / (wY2Real - wY1Real)
+/-- Central curvature parameter in the real collared profile. -/
+noncomputable def kap0IsoReal : ℝ :=
+  YIsoDeriv a2Iso + rhoIsoReal * (YIsoDeriv a1Iso - YIsoDeriv a2Iso)
 
-theorem Bmem_cA1 : Bmem cA1 a1_iso := by
-  simpa [cA1, a1_iso] using Bmem_ofRat 1 256
+theorem Bmem_cA1 : Bmem cA1 a1Iso := by
+  simpa [cA1, a1Iso] using Bmem_ofRat 1 256
 
-theorem Bmem_cA2 : Bmem cA2 a2_iso := by
-  simpa [cA2, a2_iso] using Bmem_ofRat 1 4
+theorem Bmem_cA2 : Bmem cA2 a2Iso := by
+  simpa [cA2, a2Iso] using Bmem_ofRat 1 4
 
-theorem Bmem_cY1 : Bmem cY1 (Y_iso a1_iso) :=
-  (YValDerivLeft_sound Bmem_cA1 le_rfl (by unfold a1_iso; norm_num)).1
+theorem Bmem_cY1 : Bmem cY1 (YIso a1Iso) :=
+  (YValDerivLeft_sound Bmem_cA1 le_rfl (by unfold a1Iso; norm_num)).1
 
-theorem Bmem_cY1p : Bmem cY1p (Y_iso_deriv a1_iso) :=
-  (YValDerivLeft_sound Bmem_cA1 le_rfl (by unfold a1_iso; norm_num)).2
+theorem Bmem_cY1p : Bmem cY1p (YIsoDeriv a1Iso) :=
+  (YValDerivLeft_sound Bmem_cA1 le_rfl (by unfold a1Iso; norm_num)).2
 
-theorem Bmem_cY2 : Bmem cY2 (Y_iso a2_iso) :=
-  (YValDerivLeft_sound Bmem_cA2 (by unfold a1_iso a2_iso; norm_num)
-    (by unfold a2_iso; norm_num)).1
+theorem Bmem_cY2 : Bmem cY2 (YIso a2Iso) :=
+  (YValDerivLeft_sound Bmem_cA2 (by unfold a1Iso a2Iso; norm_num)
+    (by unfold a2Iso; norm_num)).1
 
-theorem Bmem_cY2p : Bmem cY2p (Y_iso_deriv a2_iso) :=
-  (YValDerivLeft_sound Bmem_cA2 (by unfold a1_iso a2_iso; norm_num)
-    (by unfold a2_iso; norm_num)).2
+theorem Bmem_cY2p : Bmem cY2p (YIsoDeriv a2Iso) :=
+  (YValDerivLeft_sound Bmem_cA2 (by unfold a1Iso a2Iso; norm_num)
+    (by unfold a2Iso; norm_num)).2
 
-private theorem Bmem_wY1 : Bmem wY1 wY1_real :=
+private theorem Bmem_wY1 : Bmem wY1 wY1Real :=
   Bmem_sub Bmem_cY1 (Bmem_mul Bmem_cA1 Bmem_cY1p)
 
-private theorem Bmem_wY2 : Bmem wY2 wY2_real :=
+private theorem Bmem_wY2 : Bmem wY2 wY2Real :=
   Bmem_sub Bmem_cY2 (Bmem_mul Bmem_cA2 Bmem_cY2p)
 
-theorem Bmem_rhoIso : Bmem rhoIso rho_iso_real :=
+theorem Bmem_rhoIso : Bmem rhoIso rhoIsoReal :=
   Bmem_div Bmem_wY2 (Bmem_sub Bmem_wY2 Bmem_wY1)
 
-theorem Bmem_kap0Iso : Bmem kap0Iso kap0_iso_real :=
+theorem Bmem_kap0Iso : Bmem kap0Iso kap0IsoReal :=
   Bmem_add Bmem_cY2p (Bmem_mul Bmem_rhoIso (Bmem_sub Bmem_cY1p Bmem_cY2p))
 
-theorem rho_iso_gt_one_aux : 1 < rho_iso_real := by
+theorem rho_iso_gt_one_aux : 1 < rhoIsoReal := by
   have hlt : B.lt B.one fastRhoIso = true := by decide +kernel
   exact B.lt_sound hlt Bmem_one (fastRhoIso_eq.symm ▸ Bmem_rhoIso)
 
-theorem kap0_iso_pos_aux : 0 < kap0_iso_real := by
+theorem kap0_iso_pos_aux : 0 < kap0IsoReal := by
   have hpos : B.pos fastKap0Iso = true := by decide +kernel
   exact B.pos_sound hpos (fastKap0Iso_eq.symm ▸ Bmem_kap0Iso)
 
-private theorem wY2_sub_wY1_ne_zero : wY2_real - wY1_real ≠ 0 := by
+private theorem wY2_sub_wY1_ne_zero : wY2Real - wY1Real ≠ 0 := by
   intro h0
   have hgt := rho_iso_gt_one_aux
-  unfold rho_iso_real at hgt
+  unfold rhoIsoReal at hgt
   rw [h0, div_zero] at hgt
   linarith
 
 /-- Left half `[0, 1/2]` of the universal `C^{1,1}` profile `S_iso`. -/
-noncomputable def S_iso_left (c : ℝ) : ℝ :=
-  if c ≤ a1_iso then
-    kap0_iso_real * c
-  else if c ≤ a2_iso then
-    kap0_iso_real * c - rho_iso_real * (Y_iso a1_iso + Y_iso_deriv a1_iso * (c - a1_iso) - Y_iso c)
+noncomputable def SIsoLeft (c : ℝ) : ℝ :=
+  if c ≤ a1Iso then
+    kap0IsoReal * c
+  else if c ≤ a2Iso then
+    kap0IsoReal * c - rhoIsoReal * (YIso a1Iso + YIsoDeriv a1Iso * (c - a1Iso) - YIso c)
   else
-    Y_iso c
+    YIso c
 
 /-- Universal symmetric `C^{1,1}` profile `S_iso : ℝ → ℝ` on `[0, 1]`. -/
-noncomputable def S_iso (c : ℝ) : ℝ :=
-  if c ≤ 1 / 2 then S_iso_left c else S_iso_left (1 - c)
+noncomputable def SIso (c : ℝ) : ℝ :=
+  if c ≤ 1 / 2 then SIsoLeft c else SIsoLeft (1 - c)
 
 /-- Continuous first derivative `S_iso'` on `[0, 1]`. -/
-noncomputable def S_iso_deriv_left (c : ℝ) : ℝ :=
-  if c ≤ a1_iso then
-    kap0_iso_real
-  else if c ≤ a2_iso then
-    kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - Y_iso_deriv c)
+noncomputable def SIsoDerivLeft (c : ℝ) : ℝ :=
+  if c ≤ a1Iso then
+    kap0IsoReal
+  else if c ≤ a2Iso then
+    kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YIsoDeriv c)
   else
-    Y_iso_deriv c
+    YIsoDeriv c
 
-noncomputable def S_iso_deriv (c : ℝ) : ℝ :=
-  if c ≤ 1 / 2 then S_iso_deriv_left c else -S_iso_deriv_left (1 - c)
+/-- Piecewise first-derivative expression for the collared profile. -/
+noncomputable def SIsoDeriv (c : ℝ) : ℝ :=
+  if c ≤ 1 / 2 then SIsoDerivLeft c else -SIsoDerivLeft (1 - c)
 
 /-- Piecewise second derivative `S_iso''` on `(0, 1) \ {a₁, a₂, 1-a₂, 1-a₁}`. -/
-noncomputable def S_iso_deriv2_left (c : ℝ) : ℝ :=
-  if c < a1_iso then 0
-  else if c < a2_iso then -(2 * Real.pi * rho_iso_real) / Y_iso c
-  else -(2 * Real.pi) / Y_iso c
+noncomputable def SIsoDeriv2Left (c : ℝ) : ℝ :=
+  if c < a1Iso then 0
+  else if c < a2Iso then -(2 * Real.pi * rhoIsoReal) / YIso c
+  else -(2 * Real.pi) / YIso c
 
-noncomputable def S_iso_deriv2 (c : ℝ) : ℝ :=
-  if c ≤ 1 / 2 then S_iso_deriv2_left c else S_iso_deriv2_left (1 - c)
+/-- Piecewise second-derivative expression for the collared profile. -/
+noncomputable def SIsoDeriv2 (c : ℝ) : ℝ :=
+  if c ≤ 1 / 2 then SIsoDeriv2Left c else SIsoDeriv2Left (1 - c)
 
 /-! ## Analytical Properties of `S_iso` (Lemma 4.1) & Evaluator Soundness -/
 
-theorem S_iso_symm (c : ℝ) : S_iso (1 - c) = S_iso c := by
-  unfold S_iso
+theorem S_iso_symm (c : ℝ) : SIso (1 - c) = SIso c := by
+  unfold SIso
   rcases lt_trichotomy c (1 / 2) with hlt | rfl | hgt
   · rw [ite_eq_right (by linarith : ¬ 1 - c ≤ 1 / 2), ite_eq_left hlt.le, sub_sub_cancel]
   · have h : (1 : ℝ) - 1 / 2 = 1 / 2 := by ring
     rw [ite_eq_left (by linarith : (1 : ℝ) - 1 / 2 ≤ 1 / 2), ite_eq_left le_rfl, h]
   · rw [ite_eq_left (by linarith : 1 - c ≤ 1 / 2), ite_eq_right (by linarith : ¬ c ≤ 1 / 2)]
 
-theorem S_iso_deriv2_symm (c : ℝ) : S_iso_deriv2 (1 - c) = S_iso_deriv2 c := by
-  unfold S_iso_deriv2
+theorem S_iso_deriv2_symm (c : ℝ) : SIsoDeriv2 (1 - c) = SIsoDeriv2 c := by
+  unfold SIsoDeriv2
   rcases lt_trichotomy c (1 / 2) with hlt | rfl | hgt
   · rw [ite_eq_right (by linarith : ¬ 1 - c ≤ 1 / 2), ite_eq_left hlt.le, sub_sub_cancel]
   · have h : (1 : ℝ) - 1 / 2 = 1 / 2 := by ring
     rw [ite_eq_left (by linarith : (1 : ℝ) - 1 / 2 ≤ 1 / 2), ite_eq_left le_rfl, h]
   · rw [ite_eq_left (by linarith : 1 - c ≤ 1 / 2), ite_eq_right (by linarith : ¬ c ≤ 1 / 2)]
 
-theorem S_iso_deriv_symm (c : ℝ) : S_iso_deriv (1 - c) = -S_iso_deriv c := by
-  unfold S_iso_deriv
+theorem S_iso_deriv_symm (c : ℝ) : SIsoDeriv (1 - c) = -SIsoDeriv c := by
+  unfold SIsoDeriv
   rcases lt_trichotomy c (1 / 2) with hlt | rfl | hgt
   · rw [ite_eq_right (by linarith : ¬ 1 - c ≤ 1 / 2), ite_eq_left hlt.le, sub_sub_cancel]
   · have h : (1 : ℝ) - 1 / 2 = 1 / 2 := by ring
     rw [ite_eq_left (by linarith : (1 : ℝ) - 1 / 2 ≤ 1 / 2), ite_eq_left le_rfl, h]
-    unfold S_iso_deriv_left
-    rw [ite_eq_right (by unfold a1_iso; norm_num), ite_eq_right (by unfold a2_iso; norm_num),
+    unfold SIsoDerivLeft
+    rw [ite_eq_right (by unfold a1Iso; norm_num), ite_eq_right (by unfold a2Iso; norm_num),
       Y_iso_deriv_half, neg_zero]
   · rw [ite_eq_left (by linarith : 1 - c ≤ 1 / 2),
       ite_eq_right (by linarith : ¬ c ≤ 1 / 2), neg_neg]
 
-theorem S_iso_zero : S_iso 0 = 0 := by
-  unfold S_iso S_iso_left
-  rw [ite_eq_left (by norm_num), ite_eq_left (by unfold a1_iso; norm_num), mul_zero]
+theorem S_iso_zero : SIso 0 = 0 := by
+  unfold SIso SIsoLeft
+  rw [ite_eq_left (by norm_num), ite_eq_left (by unfold a1Iso; norm_num), mul_zero]
 
-theorem S_iso_one : S_iso 1 = 0 := by
+theorem S_iso_one : SIso 1 = 0 := by
   rw [← sub_self 1, ← zero_add (1 - 1)]; simpa using (S_iso_symm 0).trans S_iso_zero
 
-theorem S_iso_half : S_iso (1 / 2) = 1 := by
-  unfold S_iso S_iso_left
-  rw [ite_eq_left le_rfl, ite_eq_right (by unfold a1_iso; norm_num),
-    ite_eq_right (by unfold a2_iso; norm_num)]
+theorem S_iso_half : SIso (1 / 2) = 1 := by
+  unfold SIso SIsoLeft
+  rw [ite_eq_left le_rfl, ite_eq_right (by unfold a1Iso; norm_num),
+    ite_eq_right (by unfold a2Iso; norm_num)]
   exact Y_iso_half
 
-theorem S_iso_linear_collar {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ a1_iso) :
-    S_iso c = kap0_iso_real * c := by
+theorem S_iso_linear_collar {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ a1Iso) :
+    SIso c = kap0IsoReal * c := by
   let _ := hc0
-  unfold S_iso S_iso_left
-  have hhalf : c ≤ 1 / 2 := hc1.trans (by unfold a1_iso; norm_num)
+  unfold SIso SIsoLeft
+  have hhalf : c ≤ 1 / 2 := hc1.trans (by unfold a1Iso; norm_num)
   rw [ite_eq_left hhalf, ite_eq_left hc1]
 
 private noncomputable def sPiece2 (c : ℝ) : ℝ :=
-  kap0_iso_real * c - rho_iso_real * (Y_iso a1_iso + Y_iso_deriv a1_iso * (c - a1_iso) - Y_ext c)
+  kap0IsoReal * c - rhoIsoReal * (YIso a1Iso + YIsoDeriv a1Iso * (c - a1Iso) - YExt c)
 
 private noncomputable def sPiece2Deriv (c : ℝ) : ℝ :=
-  kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - Y_ext_deriv c)
+  kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YExtDeriv c)
 
-private theorem knot_a2_val : sPiece2 a2_iso = Y_ext a2_iso := by
-  have hY : Y_ext a2_iso = Y_iso a2_iso :=
-    (Y_iso_eq_Y_ext (by unfold a1_iso a2_iso; norm_num) (by unfold a2_iso; norm_num)).symm
+private theorem knot_a2_val : sPiece2 a2Iso = YExt a2Iso := by
+  have hY : YExt a2Iso = YIso a2Iso :=
+    (Y_iso_eq_Y_ext (by unfold a1Iso a2Iso; norm_num) (by unfold a2Iso; norm_num)).symm
   rw [hY]
   unfold sPiece2
   rw [hY]
-  have hmul : rho_iso_real * (wY2_real - wY1_real) = wY2_real :=
-    div_mul_cancel₀ wY2_real wY2_sub_wY1_ne_zero
-  calc kap0_iso_real * a2_iso -
-        rho_iso_real * (Y_iso a1_iso + Y_iso_deriv a1_iso * (a2_iso - a1_iso) - Y_iso a2_iso)
-      = a2_iso * Y_iso_deriv a2_iso + rho_iso_real * (wY2_real - wY1_real) := by
-          unfold kap0_iso_real wY1_real wY2_real; ring
-    _ = a2_iso * Y_iso_deriv a2_iso + wY2_real := by rw [hmul]
-    _ = Y_iso a2_iso := by unfold wY2_real; ring
+  have hmul : rhoIsoReal * (wY2Real - wY1Real) = wY2Real :=
+    div_mul_cancel₀ wY2Real wY2_sub_wY1_ne_zero
+  calc kap0IsoReal * a2Iso -
+        rhoIsoReal * (YIso a1Iso + YIsoDeriv a1Iso * (a2Iso - a1Iso) - YIso a2Iso)
+      = a2Iso * YIsoDeriv a2Iso + rhoIsoReal * (wY2Real - wY1Real) := by
+          unfold kap0IsoReal wY1Real wY2Real; ring
+    _ = a2Iso * YIsoDeriv a2Iso + wY2Real := by rw [hmul]
+    _ = YIso a2Iso := by unfold wY2Real; ring
 
-private theorem knot_a2_deriv : sPiece2Deriv a2_iso = Y_ext_deriv a2_iso := by
-  have hYp : Y_ext_deriv a2_iso = Y_iso_deriv a2_iso :=
-    (Y_iso_deriv_eq_Y_ext_deriv (by unfold a1_iso a2_iso; norm_num)
-      (by unfold a2_iso; norm_num)).symm
-  unfold sPiece2Deriv kap0_iso_real
+private theorem knot_a2_deriv : sPiece2Deriv a2Iso = YExtDeriv a2Iso := by
+  have hYp : YExtDeriv a2Iso = YIsoDeriv a2Iso :=
+    (Y_iso_deriv_eq_Y_ext_deriv (by unfold a1Iso a2Iso; norm_num)
+      (by unfold a2Iso; norm_num)).symm
+  unfold sPiece2Deriv kap0IsoReal
   rw [hYp]
   ring
 
-private theorem S_iso_eq_sPiece2 {c : ℝ} (hc0 : a1_iso ≤ c) (hc1 : c ≤ a2_iso) :
-    S_iso c = sPiece2 c := by
-  have hhalf : c ≤ 1 / 2 := hc1.trans (by unfold a2_iso; norm_num)
-  unfold S_iso S_iso_left sPiece2
+private theorem S_iso_eq_sPiece2 {c : ℝ} (hc0 : a1Iso ≤ c) (hc1 : c ≤ a2Iso) :
+    SIso c = sPiece2 c := by
+  have hhalf : c ≤ 1 / 2 := hc1.trans (by unfold a2Iso; norm_num)
+  unfold SIso SIsoLeft sPiece2
   rw [ite_eq_left hhalf]
   rcases hc0.eq_or_lt with rfl | hlt
   · rw [ite_eq_left le_rfl, ← Y_iso_eq_Y_ext le_rfl hhalf]; ring
   · rw [ite_eq_right (not_le.mpr hlt), ite_eq_left hc1, Y_iso_eq_Y_ext hc0 hhalf]
 
-private theorem S_iso_deriv_eq_sPiece2Deriv {c : ℝ} (hc0 : a1_iso ≤ c) (hc1 : c ≤ a2_iso) :
-    S_iso_deriv c = sPiece2Deriv c := by
-  have hhalf : c ≤ 1 / 2 := hc1.trans (by unfold a2_iso; norm_num)
-  unfold S_iso_deriv S_iso_deriv_left sPiece2Deriv
+private theorem S_iso_deriv_eq_sPiece2Deriv {c : ℝ} (hc0 : a1Iso ≤ c) (hc1 : c ≤ a2Iso) :
+    SIsoDeriv c = sPiece2Deriv c := by
+  have hhalf : c ≤ 1 / 2 := hc1.trans (by unfold a2Iso; norm_num)
+  unfold SIsoDeriv SIsoDerivLeft sPiece2Deriv
   rw [ite_eq_left hhalf]
   rcases hc0.eq_or_lt with rfl | hlt
   · rw [ite_eq_left le_rfl, ← Y_iso_deriv_eq_Y_ext_deriv le_rfl hhalf]; ring
   · rw [ite_eq_right (not_le.mpr hlt), ite_eq_left hc1, Y_iso_deriv_eq_Y_ext_deriv hc0 hhalf]
 
 private theorem Y_ext_symm {c : ℝ} (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1021 / 1024) :
-    Y_ext (1 - c) = Y_ext c := by
-  unfold Y_ext
+    YExt (1 - c) = YExt c := by
+  unfold YExt
   rw [e_ext_symm hc0 hc1, neg_sq]
 
 private theorem Y_ext_deriv_symm {c : ℝ} (hc0 : 3 / 1024 ≤ c) (hc1 : c ≤ 1021 / 1024) :
-    Y_ext_deriv (1 - c) = -Y_ext_deriv c := by
-  unfold Y_ext_deriv
+    YExtDeriv (1 - c) = -YExtDeriv c := by
+  unfold YExtDeriv
   rw [e_ext_symm hc0 hc1]
   ring
 
-theorem S_iso_eq_Y_ext_mid {c : ℝ} (hc0 : a2_iso ≤ c) (hc1 : c ≤ 3 / 4) :
-    S_iso c = Y_ext c := by
-  have hknot2 : kap0_iso_real * a2_iso -
-      rho_iso_real * (Y_iso a1_iso + Y_iso_deriv a1_iso * (a2_iso - a1_iso) - Y_iso a2_iso) =
-      Y_ext a2_iso := by
-    have hY := Y_iso_eq_Y_ext (c := a2_iso) (by unfold a1_iso a2_iso; norm_num)
-      (by unfold a2_iso; norm_num)
-    exact (congrArg (fun y => kap0_iso_real * a2_iso -
-      rho_iso_real * (Y_iso a1_iso + Y_iso_deriv a1_iso * (a2_iso - a1_iso) - y)) hY).trans
+theorem S_iso_eq_Y_ext_mid {c : ℝ} (hc0 : a2Iso ≤ c) (hc1 : c ≤ 3 / 4) :
+    SIso c = YExt c := by
+  have hknot2 : kap0IsoReal * a2Iso -
+      rhoIsoReal * (YIso a1Iso + YIsoDeriv a1Iso * (a2Iso - a1Iso) - YIso a2Iso) =
+      YExt a2Iso := by
+    have hY := Y_iso_eq_Y_ext (c := a2Iso) (by unfold a1Iso a2Iso; norm_num)
+      (by unfold a2Iso; norm_num)
+    exact (congrArg (fun y => kap0IsoReal * a2Iso -
+      rhoIsoReal * (YIso a1Iso + YIsoDeriv a1Iso * (a2Iso - a1Iso) - y)) hY).trans
         knot_a2_val
-  unfold S_iso S_iso_left
+  unfold SIso SIsoLeft
   by_cases hhalf : c ≤ 1 / 2
   · rw [ite_eq_left hhalf]
     rcases hc0.eq_or_lt with rfl | hlt
-    · rw [ite_eq_right (by unfold a1_iso a2_iso; norm_num), ite_eq_left le_rfl]
+    · rw [ite_eq_right (by unfold a1Iso a2Iso; norm_num), ite_eq_left le_rfl]
       exact hknot2
-    · rw [ite_eq_right (by unfold a1_iso a2_iso at *; linarith), ite_eq_right (not_le.mpr hlt),
-        Y_iso_eq_Y_ext (by unfold a1_iso a2_iso at *; linarith) hhalf]
+    · rw [ite_eq_right (by unfold a1Iso a2Iso at *; linarith), ite_eq_right (not_le.mpr hlt),
+        Y_iso_eq_Y_ext (by unfold a1Iso a2Iso at *; linarith) hhalf]
   · rw [ite_eq_right hhalf]
     have h1mc_hi : 1 - c < 1 / 2 := by linarith
-    have h1mc_lo : a2_iso ≤ 1 - c := by unfold a2_iso; linarith
-    have hYsym : Y_ext (1 - c) = Y_ext c :=
-      Y_ext_symm (by unfold a2_iso at hc0; linarith) (by linarith)
+    have h1mc_lo : a2Iso ≤ 1 - c := by unfold a2Iso; linarith
+    have hYsym : YExt (1 - c) = YExt c :=
+      Y_ext_symm (by unfold a2Iso at hc0; linarith) (by linarith)
     rw [← hYsym]
     rcases h1mc_lo.eq_or_lt with heq | hlt
-    · rw [← heq, ite_eq_right (by unfold a1_iso a2_iso; norm_num), ite_eq_left le_rfl]
+    · rw [← heq, ite_eq_right (by unfold a1Iso a2Iso; norm_num), ite_eq_left le_rfl]
       exact hknot2
-    · rw [ite_eq_right (by unfold a1_iso a2_iso at *; linarith), ite_eq_right (not_le.mpr hlt),
-        Y_iso_eq_Y_ext (by unfold a1_iso a2_iso at *; linarith) h1mc_hi.le]
+    · rw [ite_eq_right (by unfold a1Iso a2Iso at *; linarith), ite_eq_right (not_le.mpr hlt),
+        Y_iso_eq_Y_ext (by unfold a1Iso a2Iso at *; linarith) h1mc_hi.le]
 
-theorem S_iso_deriv_eq_Y_ext_deriv_mid {c : ℝ} (hc0 : a2_iso ≤ c) (hc1 : c ≤ 3 / 4) :
-    S_iso_deriv c = Y_ext_deriv c := by
-  have hknot2 : kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - Y_iso_deriv a2_iso) =
-      Y_ext_deriv a2_iso := by
-    have hYp := Y_iso_deriv_eq_Y_ext_deriv (c := a2_iso) (by unfold a1_iso a2_iso; norm_num) (by
-      unfold a2_iso; norm_num)
-    exact (congrArg (fun y => kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - y)) hYp).trans
+theorem S_iso_deriv_eq_Y_ext_deriv_mid {c : ℝ} (hc0 : a2Iso ≤ c) (hc1 : c ≤ 3 / 4) :
+    SIsoDeriv c = YExtDeriv c := by
+  have hknot2 : kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YIsoDeriv a2Iso) =
+      YExtDeriv a2Iso := by
+    have hYp := Y_iso_deriv_eq_Y_ext_deriv (c := a2Iso) (by unfold a1Iso a2Iso; norm_num) (by
+      unfold a2Iso; norm_num)
+    exact (congrArg (fun y => kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - y)) hYp).trans
       knot_a2_deriv
-  unfold S_iso_deriv S_iso_deriv_left
+  unfold SIsoDeriv SIsoDerivLeft
   by_cases hhalf : c ≤ 1 / 2
   · rw [ite_eq_left hhalf]
     rcases hc0.eq_or_lt with rfl | hlt
-    · rw [ite_eq_right (by unfold a1_iso a2_iso; norm_num), ite_eq_left le_rfl]
+    · rw [ite_eq_right (by unfold a1Iso a2Iso; norm_num), ite_eq_left le_rfl]
       exact hknot2
-    · rw [ite_eq_right (by unfold a1_iso a2_iso at *; linarith), ite_eq_right (not_le.mpr hlt),
-        Y_iso_deriv_eq_Y_ext_deriv (by unfold a1_iso a2_iso at *; linarith) hhalf]
+    · rw [ite_eq_right (by unfold a1Iso a2Iso at *; linarith), ite_eq_right (not_le.mpr hlt),
+        Y_iso_deriv_eq_Y_ext_deriv (by unfold a1Iso a2Iso at *; linarith) hhalf]
   · rw [ite_eq_right hhalf]
     have h1mc_hi : 1 - c < 1 / 2 := by linarith
-    have h1mc_lo : a2_iso ≤ 1 - c := by unfold a2_iso; linarith
-    have hYsym : Y_ext_deriv (1 - c) = -Y_ext_deriv c :=
-      Y_ext_deriv_symm (by unfold a2_iso at hc0; linarith) (by linarith)
-    have hneg : Y_ext_deriv c = -Y_ext_deriv (1 - c) := by linarith
+    have h1mc_lo : a2Iso ≤ 1 - c := by unfold a2Iso; linarith
+    have hYsym : YExtDeriv (1 - c) = -YExtDeriv c :=
+      Y_ext_deriv_symm (by unfold a2Iso at hc0; linarith) (by linarith)
+    have hneg : YExtDeriv c = -YExtDeriv (1 - c) := by linarith
     rw [hneg]; congr 1
     rcases h1mc_lo.eq_or_lt with heq | hlt
-    · rw [← heq, ite_eq_right (by unfold a1_iso a2_iso; norm_num), ite_eq_left le_rfl]
+    · rw [← heq, ite_eq_right (by unfold a1Iso a2Iso; norm_num), ite_eq_left le_rfl]
       exact hknot2
-    · rw [ite_eq_right (by unfold a1_iso a2_iso at *; linarith), ite_eq_right (not_le.mpr hlt),
-        Y_iso_deriv_eq_Y_ext_deriv (by unfold a1_iso a2_iso at *; linarith) h1mc_hi.le]
+    · rw [ite_eq_right (by unfold a1Iso a2Iso at *; linarith), ite_eq_right (not_le.mpr hlt),
+        Y_iso_deriv_eq_Y_ext_deriv (by unfold a1Iso a2Iso at *; linarith) h1mc_hi.le]
 
 private theorem sPiece2_hasDerivAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) :
     HasDerivAt sPiece2 (sPiece2Deriv c) c := by
   unfold sPiece2 sPiece2Deriv
-  have h1 : HasDerivAt (fun x => kap0_iso_real * x) (kap0_iso_real * 1) c :=
-    (hasDerivAt_id c).const_mul kap0_iso_real
-  have h2 : HasDerivAt (fun x => Y_iso a1_iso + Y_iso_deriv a1_iso * (x - a1_iso) - Y_ext x)
-      (0 + Y_iso_deriv a1_iso * 1 - Y_ext_deriv c) c :=
-    ((hasDerivAt_const c (Y_iso a1_iso)).add
-      (((hasDerivAt_id c).sub_const a1_iso).const_mul (Y_iso_deriv a1_iso))).sub
+  have h1 : HasDerivAt (fun x => kap0IsoReal * x) (kap0IsoReal * 1) c :=
+    (hasDerivAt_id c).const_mul kap0IsoReal
+  have h2 : HasDerivAt (fun x => YIso a1Iso + YIsoDeriv a1Iso * (x - a1Iso) - YExt x)
+      (0 + YIsoDeriv a1Iso * 1 - YExtDeriv c) c :=
+    ((hasDerivAt_const c (YIso a1Iso)).add
+      (((hasDerivAt_id c).sub_const a1Iso).const_mul (YIsoDeriv a1Iso))).sub
       (Y_ext_hasDerivAt hc0 hc1)
-  exact (h1.sub (h2.const_mul rho_iso_real)).congr_deriv (by ring)
+  exact (h1.sub (h2.const_mul rhoIsoReal)).congr_deriv (by ring)
 
 private theorem hasDerivAt_glue_at {f g1 g2 : ℝ → ℝ} {p d : ℝ} {s1 s2 : Set ℝ}
     (hs1 : s1 ∈ nhds p) (hs2 : s2 ∈ nhds p)
@@ -444,59 +458,59 @@ private theorem hasDerivAt_glue_at {f g1 g2 : ℝ → ℝ} {p d : ℝ} {s1 s2 : 
   exact (hw1.union hw2).hasDerivAt (Filter.univ_mem' (fun x => le_total x p))
 
 private theorem S_iso_hasDerivAt_lt_3_4 {c : ℝ} (hc0 : 0 < c) (hc1 : c < 3 / 4) :
-    HasDerivAt S_iso (S_iso_deriv c) c := by
-  rcases lt_trichotomy c a1_iso with hlt1 | rfl | hgt1
-  · have hd : S_iso_deriv c = kap0_iso_real := by
-      unfold S_iso_deriv S_iso_deriv_left
-      rw [ite_eq_left (by unfold a1_iso at hlt1; linarith), ite_eq_left hlt1.le]
+    HasDerivAt SIso (SIsoDeriv c) c := by
+  rcases lt_trichotomy c a1Iso with hlt1 | rfl | hgt1
+  · have hd : SIsoDeriv c = kap0IsoReal := by
+      unfold SIsoDeriv SIsoDerivLeft
+      rw [ite_eq_left (by unfold a1Iso at hlt1; linarith), ite_eq_left hlt1.le]
     rw [hd]
-    have hlin : HasDerivAt (fun x => kap0_iso_real * x) kap0_iso_real c :=
-      ((hasDerivAt_id c).const_mul kap0_iso_real).congr_deriv (by ring)
+    have hlin : HasDerivAt (fun x => kap0IsoReal * x) kap0IsoReal c :=
+      ((hasDerivAt_id c).const_mul kap0IsoReal).congr_deriv (by ring)
     refine hlin.congr_of_eventuallyEq ?_
     filter_upwards [Ioo_mem_nhds hc0 hlt1] with x hx
     exact S_iso_linear_collar hx.1.le hx.2.le
-  · have hd : S_iso_deriv a1_iso = kap0_iso_real := by
-      unfold S_iso_deriv S_iso_deriv_left
-      rw [ite_eq_left (by unfold a1_iso; norm_num), ite_eq_left le_rfl]
+  · have hd : SIsoDeriv a1Iso = kap0IsoReal := by
+      unfold SIsoDeriv SIsoDerivLeft
+      rw [ite_eq_left (by unfold a1Iso; norm_num), ite_eq_left le_rfl]
     rw [hd]
-    have hd2 : sPiece2Deriv a1_iso = kap0_iso_real := by
+    have hd2 : sPiece2Deriv a1Iso = kap0IsoReal := by
       unfold sPiece2Deriv
-      rw [← Y_iso_deriv_eq_Y_ext_deriv le_rfl (by unfold a1_iso; norm_num)]; ring
+      rw [← Y_iso_deriv_eq_Y_ext_deriv le_rfl (by unfold a1Iso; norm_num)]; ring
     exact hasDerivAt_glue_at
-      (Ioo_mem_nhds (by unfold a1_iso; norm_num : (0 : ℝ) < a1_iso)
-        (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso))
-      (Ioo_mem_nhds (by unfold a1_iso; norm_num : (3 / 1024 : ℝ) < a1_iso)
-        (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso))
-      (((hasDerivAt_id a1_iso).const_mul kap0_iso_real).congr_deriv (by ring))
-      ((sPiece2_hasDerivAt (by unfold a1_iso; norm_num) (by unfold a1_iso; norm_num)).congr_deriv
+      (Ioo_mem_nhds (by unfold a1Iso; norm_num : (0 : ℝ) < a1Iso)
+        (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso))
+      (Ioo_mem_nhds (by unfold a1Iso; norm_num : (3 / 1024 : ℝ) < a1Iso)
+        (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso))
+      (((hasDerivAt_id a1Iso).const_mul kap0IsoReal).congr_deriv (by ring))
+      ((sPiece2_hasDerivAt (by unfold a1Iso; norm_num) (by unfold a1Iso; norm_num)).congr_deriv
         hd2)
       (fun x hx hle => S_iso_linear_collar hx.1.le hle)
       (fun x hx hge => S_iso_eq_sPiece2 hge hx.2.le)
-  · rcases lt_trichotomy c a2_iso with hlt2 | rfl | hgt2
+  · rcases lt_trichotomy c a2Iso with hlt2 | rfl | hgt2
     · rw [S_iso_deriv_eq_sPiece2Deriv hgt1.le hlt2.le]
-      refine (sPiece2_hasDerivAt (by unfold a1_iso at hgt1; linarith)
-        (by unfold a2_iso at hlt2; linarith)).congr_of_eventuallyEq ?_
+      refine (sPiece2_hasDerivAt (by unfold a1Iso at hgt1; linarith)
+        (by unfold a2Iso at hlt2; linarith)).congr_of_eventuallyEq ?_
       filter_upwards [Ioo_mem_nhds hgt1 hlt2] with x hx
       exact S_iso_eq_sPiece2 hx.1.le hx.2.le
-    · rw [S_iso_deriv_eq_Y_ext_deriv_mid le_rfl (by unfold a2_iso; norm_num)]
+    · rw [S_iso_deriv_eq_Y_ext_deriv_mid le_rfl (by unfold a2Iso; norm_num)]
       exact hasDerivAt_glue_at
-        (Ioo_mem_nhds (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso)
-          (by unfold a2_iso; norm_num : a2_iso < 3 / 4))
-        (Ioo_mem_nhds (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso)
-          (by unfold a2_iso; norm_num : a2_iso < 3 / 4))
-        ((sPiece2_hasDerivAt (by unfold a2_iso; norm_num) (by unfold a2_iso; norm_num)).congr_deriv
+        (Ioo_mem_nhds (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso)
+          (by unfold a2Iso; norm_num : a2Iso < 3 / 4))
+        (Ioo_mem_nhds (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso)
+          (by unfold a2Iso; norm_num : a2Iso < 3 / 4))
+        ((sPiece2_hasDerivAt (by unfold a2Iso; norm_num) (by unfold a2Iso; norm_num)).congr_deriv
           knot_a2_deriv)
-        (Y_ext_hasDerivAt (by unfold a2_iso; norm_num) (by unfold a2_iso; norm_num))
+        (Y_ext_hasDerivAt (by unfold a2Iso; norm_num) (by unfold a2Iso; norm_num))
         (fun x hx hle => S_iso_eq_sPiece2 hx.1.le hle)
         (fun x hx hge => S_iso_eq_Y_ext_mid hge hx.2.le)
     · rw [S_iso_deriv_eq_Y_ext_deriv_mid hgt2.le hc1.le]
-      refine (Y_ext_hasDerivAt (by unfold a2_iso at hgt2; linarith) (by
+      refine (Y_ext_hasDerivAt (by unfold a2Iso at hgt2; linarith) (by
         linarith)).congr_of_eventuallyEq ?_
       filter_upwards [Ioo_mem_nhds hgt2 hc1] with x hx
       exact S_iso_eq_Y_ext_mid hx.1.le hx.2.le
 
 theorem S_iso_hasDerivAt {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
-    HasDerivAt S_iso (S_iso_deriv c) c := by
+    HasDerivAt SIso (SIsoDeriv c) c := by
   by_cases hc34 : c < 3 / 4
   · exact S_iso_hasDerivAt_lt_3_4 hc0 hc34
   · have h1mc0 : 0 < 1 - c := by linarith
@@ -504,28 +518,28 @@ theorem S_iso_hasDerivAt {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
     have hcomp := (S_iso_hasDerivAt_lt_3_4 h1mc0 h1mc34).comp c
       (((hasDerivAt_const c (1 : ℝ)).sub (hasDerivAt_id c)).congr_deriv (by ring : (0 : ℝ) - 1 =
         -1))
-    have hfn : (S_iso ∘ fun x => 1 - x) = S_iso := by
+    have hfn : (SIso ∘ fun x => 1 - x) = SIso := by
       ext x; exact S_iso_symm x
     rw [hfn, S_iso_deriv_symm c] at hcomp
     exact hcomp.congr_deriv (by ring)
 
-theorem S_iso_continuousOn : ContinuousOn S_iso (Set.Icc 0 1) := by
+theorem S_iso_continuousOn : ContinuousOn SIso (Set.Icc 0 1) := by
   intro c hc
   rcases hc.1.eq_or_lt with rfl | hc0
-  · have hlin : ContinuousWithinAt (fun x => kap0_iso_real * x) (Set.Icc 0 1) 0 :=
+  · have hlin : ContinuousWithinAt (fun x => kap0IsoReal * x) (Set.Icc 0 1) 0 :=
       (continuous_const.mul continuous_id).continuousWithinAt
     refine hlin.congr_of_eventuallyEq ?_ (by rw [S_iso_zero, mul_zero])
     rw [eventuallyEq_nhdsWithin_iff]
-    filter_upwards [Iio_mem_nhds (by unfold a1_iso; norm_num : (0 : ℝ) < a1_iso)] with x hx hxIcc
+    filter_upwards [Iio_mem_nhds (by unfold a1Iso; norm_num : (0 : ℝ) < a1Iso)] with x hx hxIcc
     exact S_iso_linear_collar hxIcc.1 (le_of_lt hx)
   · rcases hc.2.eq_or_lt with rfl | hc1
-    · have hlin : ContinuousWithinAt (fun x => kap0_iso_real * (1 - x)) (Set.Icc 0 1) 1 :=
+    · have hlin : ContinuousWithinAt (fun x => kap0IsoReal * (1 - x)) (Set.Icc 0 1) 1 :=
         (continuous_const.mul (continuous_const.sub continuous_id)).continuousWithinAt
       refine hlin.congr_of_eventuallyEq ?_ (by rw [S_iso_one]; ring)
       rw [eventuallyEq_nhdsWithin_iff]
-      filter_upwards [Ioi_mem_nhds (by unfold a1_iso; norm_num : (1 : ℝ) - a1_iso < 1)] with x hx
+      filter_upwards [Ioi_mem_nhds (by unfold a1Iso; norm_num : (1 : ℝ) - a1Iso < 1)] with x hx
         hxIcc
-      have hx_gt : 1 - a1_iso < x := hx
+      have hx_gt : 1 - a1Iso < x := hx
       have hsym := (S_iso_symm x).symm
       exact hsym.trans (S_iso_linear_collar (by linarith [hxIcc.2]) (by linarith))
     · exact (S_iso_hasDerivAt hc0 hc1).continuousAt.continuousWithinAt
@@ -556,154 +570,154 @@ private theorem continuousAt_glue_at {f g1 g2 : ℝ → ℝ} {p : ℝ} {s1 s2 : 
     exact hδ2 (lt_of_lt_of_le hx ((min_le_right _ _).trans (min_le_right _ _)))
 
 private theorem sPiece2Deriv_hasDerivAt {c : ℝ} (hc0 : 3 / 1024 < c) (hc1 : c < 1021 / 1024) :
-    HasDerivAt sPiece2Deriv (-(2 * Real.pi * rho_iso_real) / Y_ext c) c := by
+    HasDerivAt sPiece2Deriv (-(2 * Real.pi * rhoIsoReal) / YExt c) c := by
   unfold sPiece2Deriv
-  have h1 := ((hasDerivAt_const c (Y_iso_deriv a1_iso)).sub (Y_ext_deriv_hasDerivAt hc0
-    hc1)).const_mul rho_iso_real
-  exact ((hasDerivAt_const c kap0_iso_real).sub h1).congr_deriv (by ring)
+  have h1 := ((hasDerivAt_const c (YIsoDeriv a1Iso)).sub (Y_ext_deriv_hasDerivAt hc0
+    hc1)).const_mul rhoIsoReal
+  exact ((hasDerivAt_const c kap0IsoReal).sub h1).congr_deriv (by ring)
 
 private theorem S_iso_deriv_continuousAt_lt_3_4 {c : ℝ} (hc1 : c < 3 / 4) :
-    ContinuousAt S_iso_deriv c := by
-  rcases lt_trichotomy c a1_iso with hlt1 | rfl | hgt1
-  · have hc_const : ContinuousAt (fun _ : ℝ => kap0_iso_real) c := continuousAt_const
+    ContinuousAt SIsoDeriv c := by
+  rcases lt_trichotomy c a1Iso with hlt1 | rfl | hgt1
+  · have hc_const : ContinuousAt (fun _ : ℝ => kap0IsoReal) c := continuousAt_const
     refine hc_const.congr ?_
     filter_upwards [Iio_mem_nhds hlt1] with x hx
-    have hx_lt : x < a1_iso := hx
-    unfold S_iso_deriv S_iso_deriv_left
-    rw [ite_eq_left (hx_lt.le.trans (by unfold a1_iso; norm_num)), ite_eq_left hx_lt.le]
+    have hx_lt : x < a1Iso := hx
+    unfold SIsoDeriv SIsoDerivLeft
+    rw [ite_eq_left (hx_lt.le.trans (by unfold a1Iso; norm_num)), ite_eq_left hx_lt.le]
   · exact continuousAt_glue_at
-      (Iio_mem_nhds (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso))
-      (Ioo_mem_nhds (by unfold a1_iso; norm_num : (3 / 1024 : ℝ) < a1_iso)
-        (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso))
-      (continuousAt_const (y := kap0_iso_real))
+      (Iio_mem_nhds (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso))
+      (Ioo_mem_nhds (by unfold a1Iso; norm_num : (3 / 1024 : ℝ) < a1Iso)
+        (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso))
+      (continuousAt_const (y := kap0IsoReal))
       (sPiece2Deriv_hasDerivAt
-        (by unfold a1_iso; norm_num) (by unfold a1_iso; norm_num)).continuousAt
+        (by unfold a1Iso; norm_num) (by unfold a1Iso; norm_num)).continuousAt
       (fun x _ hle => by
-        unfold S_iso_deriv S_iso_deriv_left
-        rw [ite_eq_left (hle.trans (by unfold a1_iso; norm_num)), ite_eq_left hle])
+        unfold SIsoDeriv SIsoDerivLeft
+        rw [ite_eq_left (hle.trans (by unfold a1Iso; norm_num)), ite_eq_left hle])
       (fun x hx hge => S_iso_deriv_eq_sPiece2Deriv hge hx.2.le)
-  · rcases lt_trichotomy c a2_iso with hlt2 | rfl | hgt2
-    · refine (sPiece2Deriv_hasDerivAt (by unfold a1_iso at hgt1; linarith)
-        (by unfold a2_iso at hlt2; linarith)).continuousAt.congr ?_
+  · rcases lt_trichotomy c a2Iso with hlt2 | rfl | hgt2
+    · refine (sPiece2Deriv_hasDerivAt (by unfold a1Iso at hgt1; linarith)
+        (by unfold a2Iso at hlt2; linarith)).continuousAt.congr ?_
       filter_upwards [Ioo_mem_nhds hgt1 hlt2] with x hx
       exact (S_iso_deriv_eq_sPiece2Deriv hx.1.le hx.2.le).symm
     · exact continuousAt_glue_at
-        (Ioo_mem_nhds (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso)
-          (by unfold a2_iso; norm_num : a2_iso < 3 / 4))
-        (Ioo_mem_nhds (by unfold a1_iso a2_iso; norm_num : a1_iso < a2_iso)
-          (by unfold a2_iso; norm_num : a2_iso < 3 / 4))
+        (Ioo_mem_nhds (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso)
+          (by unfold a2Iso; norm_num : a2Iso < 3 / 4))
+        (Ioo_mem_nhds (by unfold a1Iso a2Iso; norm_num : a1Iso < a2Iso)
+          (by unfold a2Iso; norm_num : a2Iso < 3 / 4))
         (sPiece2Deriv_hasDerivAt
-          (by unfold a2_iso; norm_num) (by unfold a2_iso; norm_num)).continuousAt
+          (by unfold a2Iso; norm_num) (by unfold a2Iso; norm_num)).continuousAt
         (Y_ext_deriv_hasDerivAt
-          (by unfold a2_iso; norm_num) (by unfold a2_iso; norm_num)).continuousAt
+          (by unfold a2Iso; norm_num) (by unfold a2Iso; norm_num)).continuousAt
         (fun x hx hle => S_iso_deriv_eq_sPiece2Deriv hx.1.le hle)
         (fun x hx hge => S_iso_deriv_eq_Y_ext_deriv_mid hge hx.2.le)
-    · refine (Y_ext_deriv_hasDerivAt (by unfold a2_iso at hgt2; linarith)
+    · refine (Y_ext_deriv_hasDerivAt (by unfold a2Iso at hgt2; linarith)
         (by linarith)).continuousAt.congr ?_
       filter_upwards [Ioo_mem_nhds hgt2 hc1] with x hx
       exact (S_iso_deriv_eq_Y_ext_deriv_mid hx.1.le hx.2.le).symm
 
-theorem S_iso_deriv_continuous : Continuous S_iso_deriv := by
+theorem S_iso_deriv_continuous : Continuous SIsoDeriv := by
   rw [continuous_iff_continuousAt]
   intro c
   by_cases hc34 : c < 3 / 4
   · exact S_iso_deriv_continuousAt_lt_3_4 hc34
   · have h1mc : 1 - c < 3 / 4 := by linarith
-    have hcomp : ContinuousAt (fun x => -S_iso_deriv (1 - x)) c :=
+    have hcomp : ContinuousAt (fun x => -SIsoDeriv (1 - x)) c :=
       ((S_iso_deriv_continuousAt_lt_3_4 h1mc).comp (continuous_const.sub
         continuous_id).continuousAt).neg
-    have hfn : (fun x => -S_iso_deriv (1 - x)) = S_iso_deriv := by
+    have hfn : (fun x => -SIsoDeriv (1 - x)) = SIsoDeriv := by
       ext x; rw [S_iso_deriv_symm, neg_neg]
     rwa [hfn] at hcomp
 
-theorem S_iso_deriv_continuousOn : ContinuousOn S_iso_deriv (Set.Icc 0 1) :=
+theorem S_iso_deriv_continuousOn : ContinuousOn SIsoDeriv (Set.Icc 0 1) :=
   S_iso_deriv_continuous.continuousOn
 
 private theorem S_iso_deriv_hasDerivAt_lt_3_4 {c : ℝ}
-    (hc0 : 0 < c) (hc1 : c < 3 / 4) (hne1 : c ≠ a1_iso) (hne2 : c ≠ a2_iso) :
-    HasDerivAt S_iso_deriv (S_iso_deriv2 c) c := by
-  rcases lt_trichotomy c a1_iso with hlt1 | rfl | hgt1
-  · have hd2 : S_iso_deriv2 c = 0 := by
-      unfold S_iso_deriv2 S_iso_deriv2_left
-      rw [ite_eq_left (by unfold a1_iso at hlt1; linarith), ite_eq_left hlt1]
+    (hc0 : 0 < c) (hc1 : c < 3 / 4) (hne1 : c ≠ a1Iso) (hne2 : c ≠ a2Iso) :
+    HasDerivAt SIsoDeriv (SIsoDeriv2 c) c := by
+  rcases lt_trichotomy c a1Iso with hlt1 | rfl | hgt1
+  · have hd2 : SIsoDeriv2 c = 0 := by
+      unfold SIsoDeriv2 SIsoDeriv2Left
+      rw [ite_eq_left (by unfold a1Iso at hlt1; linarith), ite_eq_left hlt1]
     rw [hd2]
-    refine (hasDerivAt_const c kap0_iso_real).congr_of_eventuallyEq ?_
+    refine (hasDerivAt_const c kap0IsoReal).congr_of_eventuallyEq ?_
     filter_upwards [Ioo_mem_nhds hc0 hlt1] with x hx
-    unfold S_iso_deriv S_iso_deriv_left
-    rw [ite_eq_left (by unfold a1_iso at hx; linarith [hx.2]), ite_eq_left hx.2.le]
+    unfold SIsoDeriv SIsoDerivLeft
+    rw [ite_eq_left (by unfold a1Iso at hx; linarith [hx.2]), ite_eq_left hx.2.le]
   · exact absurd rfl hne1
-  · rcases lt_trichotomy c a2_iso with hlt2 | rfl | hgt2
-    · have hd2 : S_iso_deriv2 c = -(2 * Real.pi * rho_iso_real) / Y_ext c := by
-        unfold S_iso_deriv2 S_iso_deriv2_left
-        have hhalf : c ≤ 1 / 2 := by unfold a2_iso at hlt2; linarith
+  · rcases lt_trichotomy c a2Iso with hlt2 | rfl | hgt2
+    · have hd2 : SIsoDeriv2 c = -(2 * Real.pi * rhoIsoReal) / YExt c := by
+        unfold SIsoDeriv2 SIsoDeriv2Left
+        have hhalf : c ≤ 1 / 2 := by unfold a2Iso at hlt2; linarith
         rw [ite_eq_left hhalf, ite_eq_right (not_lt.mpr hgt1.le), ite_eq_left hlt2,
           Y_iso_eq_Y_ext hgt1.le hhalf]
       rw [hd2]
-      refine (sPiece2Deriv_hasDerivAt (by unfold a1_iso at hgt1; linarith)
-        (by unfold a2_iso at hlt2; linarith)).congr_of_eventuallyEq ?_
+      refine (sPiece2Deriv_hasDerivAt (by unfold a1Iso at hgt1; linarith)
+        (by unfold a2Iso at hlt2; linarith)).congr_of_eventuallyEq ?_
       filter_upwards [Ioo_mem_nhds hgt1 hlt2] with x hx
       exact S_iso_deriv_eq_sPiece2Deriv hx.1.le hx.2.le
     · exact absurd rfl hne2
-    · have hd2 : S_iso_deriv2 c = -(2 * Real.pi) / Y_ext c := by
-        unfold S_iso_deriv2 S_iso_deriv2_left
+    · have hd2 : SIsoDeriv2 c = -(2 * Real.pi) / YExt c := by
+        unfold SIsoDeriv2 SIsoDeriv2Left
         by_cases hhalf : c ≤ 1 / 2
-        · rw [ite_eq_left hhalf, ite_eq_right (by unfold a1_iso a2_iso at *; linarith),
+        · rw [ite_eq_left hhalf, ite_eq_right (by unfold a1Iso a2Iso at *; linarith),
             ite_eq_right (not_lt.mpr hgt2.le),
-            Y_iso_eq_Y_ext (by unfold a1_iso a2_iso at *; linarith) hhalf]
+            Y_iso_eq_Y_ext (by unfold a1Iso a2Iso at *; linarith) hhalf]
         · rw [ite_eq_right hhalf]
-          have h1mc_gt2 : a2_iso < 1 - c := by unfold a2_iso; linarith
+          have h1mc_gt2 : a2Iso < 1 - c := by unfold a2Iso; linarith
           have h1mc_half : 1 - c ≤ 1 / 2 := by linarith
-          rw [ite_eq_right (by unfold a1_iso a2_iso at *; linarith),
+          rw [ite_eq_right (by unfold a1Iso a2Iso at *; linarith),
             ite_eq_right (not_lt.mpr h1mc_gt2.le),
-            Y_iso_eq_Y_ext (by unfold a1_iso a2_iso at *; linarith) h1mc_half,
-            Y_ext_symm (by unfold a2_iso at hgt2; linarith) (by linarith)]
+            Y_iso_eq_Y_ext (by unfold a1Iso a2Iso at *; linarith) h1mc_half,
+            Y_ext_symm (by unfold a2Iso at hgt2; linarith) (by linarith)]
       rw [hd2]
-      refine (Y_ext_deriv_hasDerivAt (by unfold a2_iso at hgt2; linarith)
+      refine (Y_ext_deriv_hasDerivAt (by unfold a2Iso at hgt2; linarith)
         (by linarith)).congr_of_eventuallyEq ?_
       filter_upwards [Ioo_mem_nhds hgt2 hc1] with x hx
       exact S_iso_deriv_eq_Y_ext_deriv_mid hx.1.le hx.2.le
 
-theorem S_iso_deriv_antitoneOn : AntitoneOn S_iso_deriv (Set.Icc 0 1) := by
-  let K : Finset ℝ := {a1_iso, a2_iso, 1 - a2_iso, 1 - a1_iso}
-  have hmono : MonotoneOn (-S_iso_deriv) (Set.Icc 0 1) := by
+theorem S_iso_deriv_antitoneOn : AntitoneOn SIsoDeriv (Set.Icc 0 1) := by
+  let K : Finset ℝ := {a1Iso, a2Iso, 1 - a2Iso, 1 - a1Iso}
+  have hmono : MonotoneOn (-SIsoDeriv) (Set.Icc 0 1) := by
     refine monotoneOn_Icc_of_hasDerivAt_nonneg_off_finset K S_iso_deriv_continuousOn.neg ?_
     intro c hc hcK
     simp only [K, Finset.mem_insert, Finset.mem_singleton, not_or] at hcK
     obtain ⟨hne1, hne2, hne3, hne4⟩ := hcK
-    have hd : HasDerivAt S_iso_deriv (S_iso_deriv2 c) c := by
+    have hd : HasDerivAt SIsoDeriv (SIsoDeriv2 c) c := by
       by_cases hc34 : c < 3 / 4
       · exact S_iso_deriv_hasDerivAt_lt_3_4 hc.1 hc34 hne1 hne2
       · have h1mc0 : 0 < 1 - c := by linarith [hc.2]
         have h1mc34 : 1 - c < 3 / 4 := by linarith
-        have h1ne1 : 1 - c ≠ a1_iso := fun h => hne4 (by linarith)
-        have h1ne2 : 1 - c ≠ a2_iso := fun h => hne3 (by linarith)
+        have h1ne1 : 1 - c ≠ a1Iso := fun h => hne4 (by linarith)
+        have h1ne2 : 1 - c ≠ a2Iso := fun h => hne3 (by linarith)
         have hsub : HasDerivAt (fun x : ℝ => 1 - x) (-1) c :=
           ((hasDerivAt_const c (1 : ℝ)).sub (hasDerivAt_id c)).congr_deriv (by ring)
         have hcomp := (S_iso_deriv_hasDerivAt_lt_3_4 h1mc0 h1mc34 h1ne1 h1ne2).comp c hsub
-        have hfn : (S_iso_deriv ∘ fun x => 1 - x) = -S_iso_deriv := by
+        have hfn : (SIsoDeriv ∘ fun x => 1 - x) = -SIsoDeriv := by
           ext x; exact S_iso_deriv_symm x
         rw [hfn, S_iso_deriv2_symm c] at hcomp
         simpa using hcomp.neg
-    refine ⟨-S_iso_deriv2 c, hd.neg, ?_⟩
-    have hle0 : ∀ w : ℝ, S_iso_deriv2_left w ≤ 0 := by
+    refine ⟨-SIsoDeriv2 c, hd.neg, ?_⟩
+    have hle0 : ∀ w : ℝ, SIsoDeriv2Left w ≤ 0 := by
       intro w
-      unfold S_iso_deriv2_left
+      unfold SIsoDeriv2Left
       split_ifs
       · exact le_rfl
-      · have hrho : 0 < rho_iso_real := lt_trans zero_lt_one rho_iso_gt_one_aux
-        have hpos : 0 < (2 * Real.pi * rho_iso_real) / Y_iso w := div_pos (by positivity)
+      · have hrho : 0 < rhoIsoReal := lt_trans zero_lt_one rho_iso_gt_one_aux
+        have hpos : 0 < (2 * Real.pi * rhoIsoReal) / YIso w := div_pos (by positivity)
           (Y_iso_pos w)
         rw [neg_div]; linarith
-      · have hpos : 0 < (2 * Real.pi) / Y_iso w := div_pos (by positivity) (Y_iso_pos w)
+      · have hpos : 0 < (2 * Real.pi) / YIso w := div_pos (by positivity) (Y_iso_pos w)
         rw [neg_div]; linarith
-    unfold S_iso_deriv2
+    unfold SIsoDeriv2
     split_ifs <;> linarith [hle0 c, hle0 (1 - c)]
   intro x hx y hy hxy
   have h := hmono hx hy hxy
   simp only [Pi.neg_apply] at h
   linarith
 
-theorem S_iso_concaveOn : ConcaveOn ℝ (Set.Icc 0 1) S_iso := by
+theorem S_iso_concaveOn : ConcaveOn ℝ (Set.Icc 0 1) SIso := by
   refine AntitoneOn.concaveOn_of_deriv (convex_Icc 0 1) S_iso_continuousOn ?_ ?_
   · rw [interior_Icc]
     exact fun c hc => (S_iso_hasDerivAt hc.1 hc.2).differentiableAt.differentiableWithinAt
@@ -712,28 +726,28 @@ theorem S_iso_concaveOn : ConcaveOn ℝ (Set.Icc 0 1) S_iso := by
     rw [(S_iso_hasDerivAt hx.1 hx.2).deriv, (S_iso_hasDerivAt hy.1 hy.2).deriv]
     exact S_iso_deriv_antitoneOn ⟨hx.1.le, hx.2.le⟩ ⟨hy.1.le, hy.2.le⟩ hxy
 
-theorem S_iso_strictMonoOn_left : StrictMonoOn S_iso (Set.Icc 0 (1 / 2)) := by
+theorem S_iso_strictMonoOn_left : StrictMonoOn SIso (Set.Icc 0 (1 / 2)) := by
   refine strictMonoOn_of_deriv_pos (convex_Icc 0 (1 / 2))
     (S_iso_continuousOn.mono (Set.Icc_subset_Icc_right (by norm_num))) ?_
   rw [interior_Icc]
   intro c hc
   rw [(S_iso_hasDerivAt hc.1 (by linarith [hc.2])).deriv]
-  have hpos_mid : ∀ x : ℝ, a2_iso ≤ x → x < 1 / 2 → 0 < S_iso_deriv x := by
+  have hpos_mid : ∀ x : ℝ, a2Iso ≤ x → x < 1 / 2 → 0 < SIsoDeriv x := by
     intro x hx0 hx1
     rw [S_iso_deriv_eq_Y_ext_deriv_mid hx0 (by linarith)]
-    unfold Y_ext_deriv
-    have he_pos : 0 < e_ext x := by
+    unfold YExtDeriv
+    have he_pos : 0 < eExt x := by
       rw [← e_ext_half]
-      exact e_ext_strictAntiOn ⟨by unfold a2_iso at hx0; linarith, by linarith⟩
+      exact e_ext_strictAntiOn ⟨by unfold a2Iso at hx0; linarith, by linarith⟩
         ⟨by norm_num, by norm_num⟩ hx1
     positivity
-  by_cases hc2 : a2_iso ≤ c
+  by_cases hc2 : a2Iso ≤ c
   · exact hpos_mid c hc2 hc.2
-  · exact lt_of_lt_of_le (hpos_mid a2_iso le_rfl (by unfold a2_iso; norm_num))
+  · exact lt_of_lt_of_le (hpos_mid a2Iso le_rfl (by unfold a2Iso; norm_num))
       (S_iso_deriv_antitoneOn ⟨hc.1.le, by linarith [hc.2]⟩
-        ⟨by unfold a2_iso; norm_num, by unfold a2_iso; norm_num⟩ (le_of_not_ge hc2))
+        ⟨by unfold a2Iso; norm_num, by unfold a2Iso; norm_num⟩ (le_of_not_ge hc2))
 
-theorem S_iso_nonneg {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : 0 ≤ S_iso c := by
+theorem S_iso_nonneg {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : 0 ≤ SIso c := by
   by_cases hhalf : c ≤ 1 / 2
   · rw [← S_iso_zero]
     exact S_iso_strictMonoOn_left.monotoneOn ⟨le_rfl, by norm_num⟩ ⟨hc0, hhalf⟩ hc0
@@ -741,14 +755,14 @@ theorem S_iso_nonneg {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : 0 ≤ S_iso c :
     exact S_iso_strictMonoOn_left.monotoneOn ⟨le_rfl, by norm_num⟩
       ⟨by linarith, by linarith⟩ (by linarith)
 
-theorem S_iso_pos {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) : 0 < S_iso c := by
+theorem S_iso_pos {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) : 0 < SIso c := by
   by_cases hhalf : c ≤ 1 / 2
   · rw [← S_iso_zero]
     exact S_iso_strictMonoOn_left ⟨le_rfl, by norm_num⟩ ⟨hc0.le, hhalf⟩ hc0
   · rw [← S_iso_symm c, ← S_iso_zero]
     exact S_iso_strictMonoOn_left ⟨le_rfl, by norm_num⟩ ⟨by linarith, by linarith⟩ (by linarith)
 
-theorem S_iso_le_one {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : S_iso c ≤ 1 := by
+theorem S_iso_le_one {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : SIso c ≤ 1 := by
   rw [← S_iso_half]
   by_cases hhalf : c ≤ 1 / 2
   · exact S_iso_strictMonoOn_left.monotoneOn ⟨hc0, hhalf⟩ ⟨by norm_num, le_rfl⟩ hhalf
@@ -756,7 +770,7 @@ theorem S_iso_le_one {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : S_iso c ≤ 1 :
     exact S_iso_strictMonoOn_left.monotoneOn ⟨by linarith, by linarith⟩
       ⟨by norm_num, le_rfl⟩ (by linarith)
 
-theorem S_iso_antitoneOn_right : AntitoneOn S_iso (Set.Icc (1 / 2) 1) := by
+theorem S_iso_antitoneOn_right : AntitoneOn SIso (Set.Icc (1 / 2) 1) := by
   intro x hx y hy hxy
   rw [← S_iso_symm x, ← S_iso_symm y]
   exact S_iso_strictMonoOn_left.monotoneOn
@@ -764,17 +778,17 @@ theorem S_iso_antitoneOn_right : AntitoneOn S_iso (Set.Icc (1 / 2) 1) := by
     ⟨by linarith [hx.2], by linarith [hx.1]⟩ (by linarith)
 
 theorem S_iso_sub_le_kap0_mul {a b : ℝ} (ha0 : 0 ≤ a) (hab : a ≤ b) (hb1 : b ≤ 1) :
-    S_iso b - S_iso a ≤ kap0_iso_real * (b - a) := by
-  let g : ℝ → ℝ := fun x => kap0_iso_real * x - S_iso x
+    SIso b - SIso a ≤ kap0IsoReal * (b - a) := by
+  let g : ℝ → ℝ := fun x => kap0IsoReal * x - SIso x
   have hg_cont : ContinuousOn g (Set.Icc a b) :=
     (continuousOn_const.mul continuousOn_id).sub
       (S_iso_continuousOn.mono (Set.Icc_subset_Icc ha0 hb1))
-  have hd0 : S_iso_deriv 0 = kap0_iso_real := by
-    unfold S_iso_deriv S_iso_deriv_left
-    rw [ite_eq_left (by norm_num), ite_eq_left (by unfold a1_iso; norm_num)]
+  have hd0 : SIsoDeriv 0 = kap0IsoReal := by
+    unfold SIsoDeriv SIsoDerivLeft
+    rw [ite_eq_left (by norm_num), ite_eq_left (by unfold a1Iso; norm_num)]
   have hle := le_of_hasDerivAt_nonneg_off_finset ∅ hab hg_cont (fun x hx _ => by
-    refine ⟨kap0_iso_real - S_iso_deriv x, ?_, ?_⟩
-    · exact (((hasDerivAt_id x).const_mul kap0_iso_real).congr_deriv (by ring)).sub
+    refine ⟨kap0IsoReal - SIsoDeriv x, ?_, ?_⟩
+    · exact (((hasDerivAt_id x).const_mul kap0IsoReal).congr_deriv (by ring)).sub
         (S_iso_hasDerivAt (lt_of_le_of_lt ha0 hx.1) (lt_of_lt_of_le hx.2 hb1))
     · rw [← hd0]
       exact sub_nonneg.mpr (S_iso_deriv_antitoneOn ⟨le_rfl, by norm_num⟩
@@ -784,18 +798,18 @@ theorem S_iso_sub_le_kap0_mul {a b : ℝ} (ha0 : 0 ≤ a) (hab : a ≤ b) (hb1 :
   linarith
 
 theorem S_iso_le_kap0_mul {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
-    S_iso c ≤ kap0_iso_real * c := by
+    SIso c ≤ kap0IsoReal * c := by
   have h := S_iso_sub_le_kap0_mul le_rfl hc0 hc1
   rw [S_iso_zero] at h
   linarith
 
 /-! ## Evaluator Soundness: `SValDerivPt_sound` & `SD2Encl_sound` -/
 
-private theorem cA1_exact : cA1.ok = true ∧ cA1.R = 0 ∧ cA1.mid = a1_iso := by
+private theorem cA1_exact : cA1.ok = true ∧ cA1.R = 0 ∧ cA1.mid = a1Iso := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_cA1 (by decide +kernel))).symm
 
-private theorem cA2_exact : cA2.ok = true ∧ cA2.R = 0 ∧ cA2.mid = a2_iso := by
+private theorem cA2_exact : cA2.ok = true ∧ cA2.R = 0 ∧ cA2.mid = a2Iso := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_cA2 (by decide +kernel))).symm
 
@@ -812,16 +826,16 @@ private def sResLeft (p : B) (yp : B × B) : B × B :=
              (B.mul fastRhoIso (B.sub (B.add fastCY1 (B.mul fastCY1p (B.sub p cA1))) yp.1)),
            B.sub fastKap0Iso (B.mul fastRhoIso (B.sub fastCY1p yp.2))))))
 
-private theorem Bmem_fastKap0Iso : Bmem fastKap0Iso kap0_iso_real :=
+private theorem Bmem_fastKap0Iso : Bmem fastKap0Iso kap0IsoReal :=
   fastKap0Iso_eq.symm ▸ Bmem_kap0Iso
 
-private theorem Bmem_fastRhoIso : Bmem fastRhoIso rho_iso_real :=
+private theorem Bmem_fastRhoIso : Bmem fastRhoIso rhoIsoReal :=
   fastRhoIso_eq.symm ▸ Bmem_rhoIso
 
-private theorem Bmem_fastCY1 : Bmem fastCY1 (Y_iso a1_iso) :=
+private theorem Bmem_fastCY1 : Bmem fastCY1 (YIso a1Iso) :=
   fastCY1_eq.symm ▸ Bmem_cY1
 
-private theorem Bmem_fastCY1p : Bmem fastCY1p (Y_iso_deriv a1_iso) :=
+private theorem Bmem_fastCY1p : Bmem fastCY1p (YIsoDeriv a1Iso) :=
   fastCY1p_eq.symm ▸ Bmem_cY1p
 
 private theorem Bmem_fastPi : Bmem B.fastPi Real.pi :=
@@ -830,7 +844,7 @@ private theorem Bmem_fastPi : Bmem B.fastPi Real.pi :=
 private theorem sResLeft_sound {p : B} {w : ℝ}
     (hp_ok : p.ok = true) (hp_R : p.R = 0) (hp : Bmem p w) (hw0 : 0 ≤ w) (hw1 : w ≤ 1 / 2) :
     let res := sResLeft p (YValDerivLeft p)
-    Bmem res.1 (S_iso_left w) ∧ Bmem res.2 (S_iso_deriv_left w) := by
+    Bmem res.1 (SIsoLeft w) ∧ Bmem res.2 (SIsoDerivLeft w) := by
   have _ := hw0
   generalize hyp_def : YValDerivLeft p = yp
   unfold sResLeft
@@ -840,21 +854,21 @@ private theorem sResLeft_sound {p : B} {w : ℝ}
     · rw [bsel_false]
       cases hle1 : B.le p cA1
       · rw [bsel_false]
-        have hw_gt1 : a1_iso < w :=
+        have hw_gt1 : a1Iso < w :=
           le_false_of_rad_zero hp_ok cA1_exact.1 hp_R cA1_exact.2.1 hp Bmem_cA1 hle1
         have hyp_sound := YValDerivLeft_sound hp hw_gt1.le hw1
         rw [hyp_def] at hyp_sound
         cases hle2 : B.le cA2 p
         · rw [bsel_false]
-          have hw_lt2 : w < a2_iso :=
+          have hw_lt2 : w < a2Iso :=
             le_false_of_rad_zero cA2_exact.1 hp_ok cA2_exact.2.1 hp_R Bmem_cA2 hp hle2
-          have hsv : S_iso_left w =
-              kap0_iso_real * w - rho_iso_real * (Y_iso a1_iso + Y_iso_deriv a1_iso * (w - a1_iso)
-                - Y_iso w) := by
-            unfold S_iso_left; rw [ite_eq_right (not_le.mpr hw_gt1), ite_eq_left hw_lt2.le]
-          have hsd : S_iso_deriv_left w =
-              kap0_iso_real - rho_iso_real * (Y_iso_deriv a1_iso - Y_iso_deriv w) := by
-            unfold S_iso_deriv_left; rw [ite_eq_right (not_le.mpr hw_gt1), ite_eq_left hw_lt2.le]
+          have hsv : SIsoLeft w =
+              kap0IsoReal * w - rhoIsoReal * (YIso a1Iso + YIsoDeriv a1Iso * (w - a1Iso)
+                - YIso w) := by
+            unfold SIsoLeft; rw [ite_eq_right (not_le.mpr hw_gt1), ite_eq_left hw_lt2.le]
+          have hsd : SIsoDerivLeft w =
+              kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YIsoDeriv w) := by
+            unfold SIsoDerivLeft; rw [ite_eq_right (not_le.mpr hw_gt1), ite_eq_left hw_lt2.le]
           rw [hsv, hsd]
           exact ⟨Bmem_sub (Bmem_mul Bmem_fastKap0Iso hp)
               (Bmem_mul Bmem_fastRhoIso
@@ -863,44 +877,44 @@ private theorem sResLeft_sound {p : B} {w : ℝ}
             Bmem_sub Bmem_fastKap0Iso (Bmem_mul Bmem_fastRhoIso (Bmem_sub Bmem_fastCY1p
               hyp_sound.2))⟩
         · rw [bsel_true]
-          have hw_ge2 : a2_iso ≤ w := B.le_sound hle2 Bmem_cA2 hp
-          have hsv : S_iso_left w = Y_iso w := by
+          have hw_ge2 : a2Iso ≤ w := B.le_sound hle2 Bmem_cA2 hp
+          have hsv : SIsoLeft w = YIso w := by
             have h := S_iso_eq_Y_ext_mid hw_ge2 (by linarith)
-            unfold S_iso at h; rw [ite_eq_left hw1] at h
+            unfold SIso at h; rw [ite_eq_left hw1] at h
             exact h.trans (Y_iso_eq_Y_ext hw_gt1.le hw1).symm
-          have hsd : S_iso_deriv_left w = Y_iso_deriv w := by
+          have hsd : SIsoDerivLeft w = YIsoDeriv w := by
             have h := S_iso_deriv_eq_Y_ext_deriv_mid hw_ge2 (by linarith)
-            unfold S_iso_deriv at h; rw [ite_eq_left hw1] at h
+            unfold SIsoDeriv at h; rw [ite_eq_left hw1] at h
             exact h.trans (Y_iso_deriv_eq_Y_ext_deriv hw_gt1.le hw1).symm
           rw [hsv, hsd]
           exact hyp_sound
       · rw [bsel_true]
-        have hw_le1 : w ≤ a1_iso := B.le_sound hle1 hp Bmem_cA1
-        have hsv : S_iso_left w = kap0_iso_real * w := by unfold S_iso_left; rw [ite_eq_left hw_le1]
-        have hsd : S_iso_deriv_left w = kap0_iso_real := by unfold S_iso_deriv_left; rw [ite_eq_left
+        have hw_le1 : w ≤ a1Iso := B.le_sound hle1 hp Bmem_cA1
+        have hsv : SIsoLeft w = kap0IsoReal * w := by unfold SIsoLeft; rw [ite_eq_left hw_le1]
+        have hsd : SIsoDerivLeft w = kap0IsoReal := by unfold SIsoDerivLeft; rw [ite_eq_left
           hw_le1]
         rw [hsv, hsd]
         exact ⟨Bmem_mul Bmem_fastKap0Iso hp, Bmem_fastKap0Iso⟩
     · rw [bsel_true]
       have hw_eq : w = 1 / 2 := B.exactEq_sound heqH hp Bmem_half
       rw [hw_eq]
-      have hsv : S_iso_left (1 / 2) = 1 := by
-        unfold S_iso_left
-        rw [ite_eq_right (by unfold a1_iso; norm_num), ite_eq_right (by unfold a2_iso; norm_num)]
+      have hsv : SIsoLeft (1 / 2) = 1 := by
+        unfold SIsoLeft
+        rw [ite_eq_right (by unfold a1Iso; norm_num), ite_eq_right (by unfold a2Iso; norm_num)]
         exact Y_iso_half
-      have hsd : S_iso_deriv_left (1 / 2) = 0 := by
-        unfold S_iso_deriv_left
-        rw [ite_eq_right (by unfold a1_iso; norm_num), ite_eq_right (by unfold a2_iso; norm_num),
+      have hsd : SIsoDerivLeft (1 / 2) = 0 := by
+        unfold SIsoDerivLeft
+        rw [ite_eq_right (by unfold a1Iso; norm_num), ite_eq_right (by unfold a2Iso; norm_num),
           Y_iso_deriv_half]
       rw [hsv, hsd]
       exact ⟨Bmem_one, Bmem_zero⟩
   · rw [bsel_true]
     have hw_eq : w = 0 := B.exactEq_sound heq0 hp Bmem_zero
     rw [hw_eq]
-    have hsv : S_iso_left 0 = 0 := by
-      unfold S_iso_left; rw [ite_eq_left (by unfold a1_iso; norm_num), mul_zero]
-    have hsd : S_iso_deriv_left 0 = kap0_iso_real := by
-      unfold S_iso_deriv_left; rw [ite_eq_left (by unfold a1_iso; norm_num)]
+    have hsv : SIsoLeft 0 = 0 := by
+      unfold SIsoLeft; rw [ite_eq_left (by unfold a1Iso; norm_num), mul_zero]
+    have hsd : SIsoDerivLeft 0 = kap0IsoReal := by
+      unfold SIsoDerivLeft; rw [ite_eq_left (by unfold a1Iso; norm_num)]
     rw [hsv, hsd]
     exact ⟨Bmem_zero, Bmem_fastKap0Iso⟩
 
@@ -922,15 +936,15 @@ private theorem Bmem_and_ok (b : B) (okPt : Bool) {x : ℝ} (h : okPt = true →
 
 private theorem SValDerivExactPt_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
     let (vB, dB) := SValDerivExactPt p0
-    Bmem vB (S_iso x) ∧ Bmem dB (S_iso_deriv x) := by
+    Bmem vB (SIso x) ∧ Bmem dB (SIsoDeriv x) := by
   rw [SValDerivExactPt_eq]
   dsimp only []
   have hmain : band p0.ok (band (Nat.beq p0.R 0) (band (B.nonneg p0) (B.le p0 B.one))) = true →
       let isRight := B.lt B.half p0
       let p := bsel isRight (B.sub B.one p0) p0
       let resLeft := sResLeft p (YValDerivLeft p)
-      Bmem resLeft.1 (S_iso x) ∧
-      Bmem (bsel isRight (B.neg resLeft.2) resLeft.2) (S_iso_deriv x) := by
+      Bmem resLeft.1 (SIso x) ∧
+      Bmem (bsel isRight (B.neg resLeft.2) resLeft.2) (SIsoDeriv x) := by
     intro hokPt
     obtain ⟨hp0_ok, h1⟩ := band_eq_true_iff.mp hokPt
     obtain ⟨hbeqR, h2⟩ := band_eq_true_iff.mp h1
@@ -943,9 +957,9 @@ private theorem SValDerivExactPt_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
     · simp only [bsel_false]
       have hx_half : x ≤ 1 / 2 :=
         lt_false_of_rad_zero half_exact_R.1 hp0_ok half_exact_R.2.1 hp0_R Bmem_half hx hisR
-      have hsv : S_iso x = S_iso_left x := by unfold S_iso; rw [ite_eq_left hx_half]
-      have hsd : S_iso_deriv x = S_iso_deriv_left x := by
-        unfold S_iso_deriv
+      have hsv : SIso x = SIsoLeft x := by unfold SIso; rw [ite_eq_left hx_half]
+      have hsd : SIsoDeriv x = SIsoDerivLeft x := by
+        unfold SIsoDeriv
         rw [ite_eq_left hx_half]
       rw [hsv, hsd]
       exact sResLeft_sound hp0_ok hp0_R hx hx0 hx_half
@@ -953,11 +967,11 @@ private theorem SValDerivExactPt_sound {p0 : B} {x : ℝ} (hx : Bmem p0 x) :
       have hx_gt : 1 / 2 < x := B.lt_sound hisR Bmem_half hx
       obtain ⟨hsub_ok, hsub_R⟩ := sub_one_rad_zero hp0_ok hp0_R hx hx1
       have hres := sResLeft_sound hsub_ok hsub_R (Bmem_sub Bmem_one hx) (by linarith) (by linarith)
-      have hsv : S_iso x = S_iso_left (1 - x) := by
-        unfold S_iso
+      have hsv : SIso x = SIsoLeft (1 - x) := by
+        unfold SIso
         rw [ite_eq_right (not_le.mpr hx_gt)]
-      have hsd : S_iso_deriv x = -S_iso_deriv_left (1 - x) := by
-        unfold S_iso_deriv; rw [ite_eq_right (not_le.mpr hx_gt)]
+      have hsd : SIsoDeriv x = -SIsoDerivLeft (1 - x) := by
+        unfold SIsoDeriv; rw [ite_eq_right (not_le.mpr hx_gt)]
       rw [hsv, hsd]
       exact ⟨hres.1, Bmem_neg hres.2⟩
   exact ⟨Bmem_and_ok _ _ (fun h => (hmain h).1), Bmem_and_ok _ _ (fun h => (hmain h).2)⟩
@@ -982,7 +996,7 @@ private theorem band_true_left (b : Bool) : band true b = b := by
 
 theorem SValDerivPt_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
     let (vB, dB) := SValDerivPt cB
-    Bmem vB (S_iso c) ∧ Bmem dB (S_iso_deriv c) := by
+    Bmem vB (SIso c) ∧ Bmem dB (SIsoDeriv c) := by
   dsimp only []
   rw [SValDerivPt_eq]
   cases hc_ok : cB.ok
@@ -1012,17 +1026,17 @@ theorem SValDerivPt_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c) (h
     cases heq : B.exactEq cB.lower01 cB.upper01
     · rw [bsel_false]
       dsimp only []
-      have hpl1 : Bmem (SValDerivExactPt cB.lower01).1 (S_iso cB.lower01.mid) := hpl.1
-      have hpl2 : Bmem (SValDerivExactPt cB.lower01).2 (S_iso_deriv cB.lower01.mid) := hpl.2
-      have hph1 : Bmem (SValDerivExactPt cB.upper01).1 (S_iso cB.upper01.mid) := hph.1
-      have hph2 : Bmem (SValDerivExactPt cB.upper01).2 (S_iso_deriv cB.upper01.mid) := hph.2
+      have hpl1 : Bmem (SValDerivExactPt cB.lower01).1 (SIso cB.lower01.mid) := hpl.1
+      have hpl2 : Bmem (SValDerivExactPt cB.lower01).2 (SIsoDeriv cB.lower01.mid) := hpl.2
+      have hph1 : Bmem (SValDerivExactPt cB.upper01).1 (SIso cB.upper01.mid) := hph.1
+      have hph2 : Bmem (SValDerivExactPt cB.upper01).2 (SIsoDeriv cB.upper01.mid) := hph.2
       refine ⟨?_, ?_⟩
       · have hlo_mem := Bmem_min hpl1 hph1
-        have hlo_le : min (S_iso cB.lower01.mid) (S_iso cB.upper01.mid) ≤ S_iso c :=
+        have hlo_le : min (SIso cB.lower01.mid) (SIso cB.upper01.mid) ≤ SIso c :=
           S_iso_concaveOn.min_le_of_mem_Icc ⟨hcl0, by linarith⟩ ⟨by linarith, hch1⟩ ⟨hcl_le, hch_ge⟩
         cases hstrad : band (B.lt cB.lower01 B.half) (B.lt B.half cB.upper01)
         · rw [bsel_false]
-          have hhi_le : S_iso c ≤ max (S_iso cB.lower01.mid) (S_iso cB.upper01.mid) := by
+          have hhi_le : SIso c ≤ max (SIso cB.lower01.mid) (SIso cB.upper01.mid) := by
             cases hlt1 : B.lt cB.lower01 B.half
             · have hge_half : 1 / 2 ≤ cB.lower01.mid :=
                 lt_false_of_rad_zero hcl_ok half_exact_R.1 hcl_R half_exact_R.2.1
@@ -1052,33 +1066,33 @@ theorem SValDerivPt_sound {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c) (h
       exact hpl
 
 theorem Bmem_SValPt {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
-    Bmem (SValPt cB) (S_iso c) :=
+    Bmem (SValPt cB) (SIso c) :=
   (SValDerivPt_sound hc hc0 hc1).1
 
 theorem Bmem_SDerivPt {cB : B} {c : ℝ} (hc : Bmem cB c) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
-    Bmem (SDerivPt cB) (S_iso_deriv c) :=
+    Bmem (SDerivPt cB) (SIsoDeriv c) :=
   (SValDerivPt_sound hc hc0 hc1).2
 
 /-- `SD2Encl` encloses `S_iso_deriv2 u` for every non-knot `u ∈ [uLo, uHi] ⊆ [0, 1]`. -/
 def IsIsoKnot (u : ℝ) : Prop :=
-  u = a1_iso ∨ u = a2_iso ∨ u = 1 - a2_iso ∨ u = 1 - a1_iso
+  u = a1Iso ∨ u = a2Iso ∨ u = 1 - a2Iso ∨ u = 1 - a1Iso
 
 theorem S_iso_deriv_hasDerivAt {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) (hknot : ¬IsIsoKnot c) :
-    HasDerivAt S_iso_deriv (S_iso_deriv2 c) c := by
-  have hne1 : c ≠ a1_iso := fun h => hknot (Or.inl h)
-  have hne2 : c ≠ a2_iso := fun h => hknot (Or.inr (Or.inl h))
-  have hne3 : c ≠ 1 - a2_iso := fun h => hknot (Or.inr (Or.inr (Or.inl h)))
-  have hne4 : c ≠ 1 - a1_iso := fun h => hknot (Or.inr (Or.inr (Or.inr h)))
+    HasDerivAt SIsoDeriv (SIsoDeriv2 c) c := by
+  have hne1 : c ≠ a1Iso := fun h => hknot (Or.inl h)
+  have hne2 : c ≠ a2Iso := fun h => hknot (Or.inr (Or.inl h))
+  have hne3 : c ≠ 1 - a2Iso := fun h => hknot (Or.inr (Or.inr (Or.inl h)))
+  have hne4 : c ≠ 1 - a1Iso := fun h => hknot (Or.inr (Or.inr (Or.inr h)))
   by_cases hc34 : c < 3 / 4
   · exact S_iso_deriv_hasDerivAt_lt_3_4 hc0 hc34 hne1 hne2
   · have h1mc0 : 0 < 1 - c := by linarith
     have h1mc34 : 1 - c < 3 / 4 := by linarith
-    have h1ne1 : 1 - c ≠ a1_iso := fun h => hne4 (by linarith)
-    have h1ne2 : 1 - c ≠ a2_iso := fun h => hne3 (by linarith)
+    have h1ne1 : 1 - c ≠ a1Iso := fun h => hne4 (by linarith)
+    have h1ne2 : 1 - c ≠ a2Iso := fun h => hne3 (by linarith)
     have hsub : HasDerivAt (fun x : ℝ => 1 - x) (-1) c :=
       ((hasDerivAt_const c (1 : ℝ)).sub (hasDerivAt_id c)).congr_deriv (by ring)
     have hcomp := (S_iso_deriv_hasDerivAt_lt_3_4 h1mc0 h1mc34 h1ne1 h1ne2).comp c hsub
-    have hfn : (S_iso_deriv ∘ fun x => 1 - x) = -S_iso_deriv := by
+    have hfn : (SIsoDeriv ∘ fun x => 1 - x) = -SIsoDeriv := by
       ext x; exact S_iso_deriv_symm x
     rw [hfn, S_iso_deriv2_symm c] at hcomp
     simpa using hcomp.neg
@@ -1254,14 +1268,14 @@ private theorem sd2_piece2_bounds {wLo wHi : B}
     let pLo := (B.max wLo cA1).lower01
     let pHi := (B.min wHi cA2).upper01
     pLo.ok = true ∧ pHi.ok = true ∧ pLo.R = 0 ∧ pHi.R = 0 ∧
-    pLo.mid = max wLo.mid a1_iso - 2 / 2 ^ 96 ∧
-    pHi.mid = min wHi.mid a2_iso + 2 / 2 ^ 96 ∧
+    pLo.mid = max wLo.mid a1Iso - 2 / 2 ^ 96 ∧
+    pHi.mid = min wHi.mid a2Iso + 2 / 2 ^ 96 ∧
     1 / 256 - 2 / 2 ^ 96 ≤ pLo.mid ∧ pLo.mid ≤ 1 / 4 + 2 / 2 ^ 96 ∧
     1 / 256 - 2 / 2 ^ 96 ≤ pHi.mid ∧ pHi.mid ≤ 1 / 4 + 2 / 2 ^ 96 ∧
     (YValLeft pLo).ok = true ∧ B.invV (YValLeft pLo) = true ∧
     (YValLeft pHi).ok = true ∧ B.invV (YValLeft pHi) = true := by
   have _ := hw_ord
-  have hw_dom : wLo.mid ≤ a2_iso ∧ a1_iso ≤ wHi.mid := by
+  have hw_dom : wLo.mid ≤ a2Iso ∧ a1Iso ≤ wHi.mid := by
     rcases bor_eq_true_iff.mp hguard with h1 | h2
     · obtain ⟨hlt1, hlt2⟩ := band_eq_true_iff.mp h1
       exact ⟨(B.lt_sound hlt1 Bmem_mid_of_rad_zero Bmem_cA2).le,
@@ -1270,10 +1284,10 @@ private theorem sd2_piece2_bounds {wLo wHi : B}
       have heq_mid : wLo.mid = wHi.mid :=
         B.exactEq_sound heqW Bmem_mid_of_rad_zero Bmem_mid_of_rad_zero
       rcases bor_eq_true_iff.mp hborA with heq1 | heq2
-      · have hm : wLo.mid = a1_iso := B.exactEq_sound heq1 Bmem_mid_of_rad_zero Bmem_cA1
-        exact ⟨by unfold a1_iso a2_iso at *; linarith, by linarith⟩
-      · have hm : wLo.mid = a2_iso := B.exactEq_sound heq2 Bmem_mid_of_rad_zero Bmem_cA2
-        exact ⟨by linarith, by unfold a1_iso a2_iso at *; linarith⟩
+      · have hm : wLo.mid = a1Iso := B.exactEq_sound heq1 Bmem_mid_of_rad_zero Bmem_cA1
+        exact ⟨by unfold a1Iso a2Iso at *; linarith, by linarith⟩
+      · have hm : wLo.mid = a2Iso := B.exactEq_sound heq2 Bmem_mid_of_rad_zero Bmem_cA2
+        exact ⟨by linarith, by unfold a1Iso a2Iso at *; linarith⟩
   obtain ⟨hmax_ok, hmax_R, hmax_mid⟩ := B_max_rad_zero hwLo_R cA1_exact.2.1
   rw [hwLo_ok, cA1_exact.1] at hmax_ok
   rw [cA1_exact.2.2] at hmax_mid
@@ -1287,18 +1301,18 @@ private theorem sd2_piece2_bounds {wLo wHi : B}
   have hmin_rad : (B.min wHi cA2).rad = 2 / 2 ^ 96 := by
     unfold B.rad; rw [hmin_R]; norm_num
   have hc2 : (2 : ℝ) / 2 ^ 96 ≤ 1 / 1024 := by norm_num
-  have ha1 : a1_iso = 1 / 256 := rfl
-  have ha2 : a2_iso = 1 / 4 := rfl
-  have hmax_lo : a1_iso ≤ max wLo.mid a1_iso := le_max_right _ _
-  have hmax_hi : max wLo.mid a1_iso ≤ a2_iso := max_le hw_dom.1 (by linarith)
-  have hmin_lo : a1_iso ≤ min wHi.mid a2_iso := le_min hw_dom.2 (by linarith)
-  have hmin_hi : min wHi.mid a2_iso ≤ a2_iso := min_le_right _ _
-  have hpLo_mid : (B.max wLo cA1).lower01.mid = max wLo.mid a1_iso - 2 / 2 ^ 96 := by
-    have hlb : (B.max wLo cA1).lbOf = max wLo.mid a1_iso - 2 / 2 ^ 96 := by
+  have ha1 : a1Iso = 1 / 256 := rfl
+  have ha2 : a2Iso = 1 / 4 := rfl
+  have hmax_lo : a1Iso ≤ max wLo.mid a1Iso := le_max_right _ _
+  have hmax_hi : max wLo.mid a1Iso ≤ a2Iso := max_le hw_dom.1 (by linarith)
+  have hmin_lo : a1Iso ≤ min wHi.mid a2Iso := le_min hw_dom.2 (by linarith)
+  have hmin_hi : min wHi.mid a2Iso ≤ a2Iso := min_le_right _ _
+  have hpLo_mid : (B.max wLo cA1).lower01.mid = max wLo.mid a1Iso - 2 / 2 ^ 96 := by
+    have hlb : (B.max wLo cA1).lbOf = max wLo.mid a1Iso - 2 / 2 ^ 96 := by
       unfold B.lbOf; rw [hmax_mid, hmax_rad]
     rw [lower01_mid_eq_lbOf (by rw [hlb]; linarith) (by rw [hlb]; linarith), hlb]
-  have hpHi_mid : (B.min wHi cA2).upper01.mid = min wHi.mid a2_iso + 2 / 2 ^ 96 := by
-    have hub : (B.min wHi cA2).ubOf = min wHi.mid a2_iso + 2 / 2 ^ 96 := by
+  have hpHi_mid : (B.min wHi cA2).upper01.mid = min wHi.mid a2Iso + 2 / 2 ^ 96 := by
+    have hub : (B.min wHi cA2).ubOf = min wHi.mid a2Iso + 2 / 2 ^ 96 := by
       unfold B.ubOf; rw [hmin_mid, hmin_rad]
     rw [upper01_mid_eq_ubOf (by rw [hub]; linarith) (by rw [hub]; linarith), hub]
   have hpLo_lo : 1 / 256 - 2 / 2 ^ 96 ≤ (B.max wLo cA1).lower01.mid := by
@@ -1424,12 +1438,12 @@ private theorem sd2Acc3_sound_piece2 {wLo wHi : B} {w : ℝ}
     (hwLo_ok : wLo.ok = true) (hwHi_ok : wHi.ok = true)
     (hwLo_R : wLo.R = 0) (hwHi_R : wHi.R = 0)
     (hwLo_w : wLo.mid ≤ w) (hw_wHi : w ≤ wHi.mid) (hwHi_half : wHi.mid ≤ 1 / 2)
-    (hw_gt1 : a1_iso < w) (hw_lt2 : w < a2_iso) :
-    Bmem (sd2Acc3 wLo wHi) (S_iso_deriv2_left w) := by
-  have hval : S_iso_deriv2_left w = -(2 * Real.pi * rho_iso_real) / Y_ext w := by
-    unfold S_iso_deriv2_left
+    (hw_gt1 : a1Iso < w) (hw_lt2 : w < a2Iso) :
+    Bmem (sd2Acc3 wLo wHi) (SIsoDeriv2Left w) := by
+  have hval : SIsoDeriv2Left w = -(2 * Real.pi * rhoIsoReal) / YExt w := by
+    unfold SIsoDeriv2Left
     rw [ite_eq_right (not_lt.mpr hw_gt1.le), ite_eq_left hw_lt2,
-      Y_iso_eq_Y_ext hw_gt1.le (by unfold a2_iso at hw_lt2; linarith)]
+      Y_iso_eq_Y_ext hw_gt1.le (by unfold a2Iso at hw_lt2; linarith)]
   rw [hval]
   have hlt_wLo_cA2 : B.lt wLo cA2 = true :=
     lt_true_of_rad_zero hwLo_ok cA2_exact.1 hwLo_R cA2_exact.2.1
@@ -1449,30 +1463,30 @@ private theorem sd2Acc3_sound_piece2 {wLo wHi : B} {w : ℝ}
     rw [hpLo_mid]; have := max_le hwLo_w hw_gt1.le; linarith
   have hw_le_pHi : w ≤ (B.min wHi cA2).upper01.mid := by
     rw [hpHi_mid]; have := le_min hw_wHi hw_lt2.le; linarith
-  have hyLo_mem : Bmem (YValLeft (B.max wLo cA1).lower01) (Y_ext (B.max wLo cA1).lower01.mid) :=
+  have hyLo_mem : Bmem (YValLeft (B.max wLo cA1).lower01) (YExt (B.max wLo cA1).lower01.mid) :=
     YValLeft_ext_sound Bmem_mid_of_rad_zero hpLo_3 (hpLo_le_w.trans (hw_wHi.trans hwHi_half))
   have hyHi_mem : Bmem (bsel (B.exactEq (B.max wLo cA1).lower01 (B.min wHi cA2).upper01)
       (YValLeft (B.max wLo cA1).lower01) (YValLeft (B.min wHi cA2).upper01))
-      (Y_ext (B.min wHi cA2).upper01.mid) := by
+      (YExt (B.min wHi cA2).upper01.mid) := by
     cases heqP : B.exactEq (B.max wLo cA1).lower01 (B.min wHi cA2).upper01
     · rw [bsel_false]
       exact YValLeft_ext_sound Bmem_mid_of_rad_zero (hpLo_3.trans (hpLo_le_w.trans hw_le_pHi))
         hpHi_half
     · rw [bsel_true, ← B.exactEq_sound heqP Bmem_mid_of_rad_zero Bmem_mid_of_rad_zero]
       exact hyLo_mem
-  have hY_lo : Y_ext (B.max wLo cA1).lower01.mid ≤ Y_ext w :=
+  have hY_lo : YExt (B.max wLo cA1).lower01.mid ≤ YExt w :=
     Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3, hpLo_le_w.trans (hw_wHi.trans hwHi_half)⟩
       ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩ hpLo_le_w
-  have hY_hi : Y_ext w ≤ Y_ext (B.min wHi cA2).upper01.mid :=
+  have hY_hi : YExt w ≤ YExt (B.min wHi cA2).upper01.mid :=
     Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩
       ⟨hpLo_3.trans (hpLo_le_w.trans hw_le_pHi), hpHi_half⟩ hw_le_pHi
-  have hYLo_pos : 0 < Y_ext (B.max wLo cA1).lower01.mid := by unfold Y_ext; positivity
-  have hY_pos : 0 < Y_ext w := by unfold Y_ext; positivity
-  have hnum_pos : 0 ≤ 2 * Real.pi * rho_iso_real := by have := rho_iso_gt_one_aux; positivity
-  have htwoPiRho_mem : Bmem (B.mul (B.mul B.two B.fastPi) fastRhoIso) (2 * Real.pi * rho_iso_real)
+  have hYLo_pos : 0 < YExt (B.max wLo cA1).lower01.mid := by unfold YExt; positivity
+  have hY_pos : 0 < YExt w := by unfold YExt; positivity
+  have hnum_pos : 0 ≤ 2 * Real.pi * rhoIsoReal := by have := rho_iso_gt_one_aux; positivity
+  have htwoPiRho_mem : Bmem (B.mul (B.mul B.two B.fastPi) fastRhoIso) (2 * Real.pi * rhoIsoReal)
     :=
     Bmem_mul (Bmem_mul Bmem_two Bmem_fastPi) Bmem_fastRhoIso
-  have hnxt2_mem : Bmem (sd2Nxt2 wLo wHi) (-(2 * Real.pi * rho_iso_real) / Y_ext w) := by
+  have hnxt2_mem : Bmem (sd2Nxt2 wLo wHi) (-(2 * Real.pi * rhoIsoReal) / YExt w) := by
     rw [sd2Nxt2_eq, neg_div]
     refine Bmem_hull (Bmem_neg (Bmem_div htwoPiRho_mem hyLo_mem))
       (Bmem_neg (Bmem_div htwoPiRho_mem hyHi_mem))
@@ -1484,7 +1498,7 @@ private theorem sd2Acc3_sound_piece2 {wLo wHi : B} {w : ℝ}
     rw [hg2, bsel_true]
     exact mergeB_ok_of_right (sd2Nxt2_ok_of_guard hwLo_ok hwHi_ok hwLo_R hwHi_R (hwLo_w.trans
       hw_wHi) hg2)
-  have hacc2_mem : Bmem (sd2Acc2 wLo wHi) (-(2 * Real.pi * rho_iso_real) / Y_ext w) := by
+  have hacc2_mem : Bmem (sd2Acc2 wLo wHi) (-(2 * Real.pi * rhoIsoReal) / YExt w) := by
     unfold sd2Acc2
     rw [hg2, bsel_true]
     exact Bmem_mergeB_right hnxt2_mem
@@ -1497,14 +1511,14 @@ private theorem sd2Acc3_sound_piece3 {wLo wHi : B} {w : ℝ}
     (hwLo_ok : wLo.ok = true) (hwHi_ok : wHi.ok = true)
     (hwLo_R : wLo.R = 0) (hwHi_R : wHi.R = 0)
     (hwLo_w : wLo.mid ≤ w) (hw_wHi : w ≤ wHi.mid) (hwHi_half : wHi.mid ≤ 1 / 2)
-    (hw_gt2 : a2_iso < w) :
-    Bmem (sd2Acc3 wLo wHi) (S_iso_deriv2_left w) := by
+    (hw_gt2 : a2Iso < w) :
+    Bmem (sd2Acc3 wLo wHi) (SIsoDeriv2Left w) := by
   have _ := hwLo_ok
   unfold sd2Acc3
-  have hval : S_iso_deriv2_left w = -(2 * Real.pi) / Y_ext w := by
-    unfold S_iso_deriv2_left
-    rw [ite_eq_right (by unfold a1_iso a2_iso at *; linarith), ite_eq_right (not_lt.mpr hw_gt2.le),
-      Y_iso_eq_Y_ext (by unfold a1_iso a2_iso at *; linarith) (hw_wHi.trans hwHi_half)]
+  have hval : SIsoDeriv2Left w = -(2 * Real.pi) / YExt w := by
+    unfold SIsoDeriv2Left
+    rw [ite_eq_right (by unfold a1Iso a2Iso at *; linarith), ite_eq_right (not_lt.mpr hw_gt2.le),
+      Y_iso_eq_Y_ext (by unfold a1Iso a2Iso at *; linarith) (hw_wHi.trans hwHi_half)]
   rw [hval]
   have hlt_cA2_wHi : B.lt cA2 wHi = true :=
     lt_true_of_rad_zero cA2_exact.1 hwHi_ok cA2_exact.2.1 hwHi_R
@@ -1517,11 +1531,11 @@ private theorem sd2Acc3_sound_piece3 {wLo wHi : B} {w : ℝ}
   have hmax_rad : (B.max wLo cA2).rad = 2 / 2 ^ 96 := by
     unfold B.rad; rw [hmax_R]; norm_num
   have hc2 : (2 : ℝ) / 2 ^ 96 ≤ 1 / 1024 := by norm_num
-  have ha2 : a2_iso = 1 / 4 := rfl
-  have hmax_lo : a2_iso ≤ max wLo.mid a2_iso := le_max_right _ _
-  have hmax_hi : max wLo.mid a2_iso ≤ w := max_le hwLo_w hw_gt2.le
-  have hpLo_mid : (B.max wLo cA2).lower01.mid = max wLo.mid a2_iso - 2 / 2 ^ 96 := by
-    have hlb : (B.max wLo cA2).lbOf = max wLo.mid a2_iso - 2 / 2 ^ 96 := by
+  have ha2 : a2Iso = 1 / 4 := rfl
+  have hmax_lo : a2Iso ≤ max wLo.mid a2Iso := le_max_right _ _
+  have hmax_hi : max wLo.mid a2Iso ≤ w := max_le hwLo_w hw_gt2.le
+  have hpLo_mid : (B.max wLo cA2).lower01.mid = max wLo.mid a2Iso - 2 / 2 ^ 96 := by
+    have hlb : (B.max wLo cA2).lbOf = max wLo.mid a2Iso - 2 / 2 ^ 96 := by
       unfold B.lbOf; rw [hmax_mid, hmax_rad]
     rw [lower01_mid_eq_lbOf (by rw [hlb]; linarith)
       (by rw [hlb]; linarith [hw_wHi, hwHi_half]), hlb]
@@ -1535,13 +1549,13 @@ private theorem sd2Acc3_sound_piece3 {wLo wHi : B} {w : ℝ}
   have hpLo_le_w : (B.max wLo cA2).lower01.mid ≤ w := by rw [hpLo_mid]; linarith
   have hw_le_pHi : w ≤ wHi.upper01.mid := by rw [hpHi_mid]; exact hw_wHi
   have hpHi_half : wHi.upper01.mid ≤ 1 / 2 := by rw [hpHi_mid]; exact hwHi_half
-  have hyLo_mem : Bmem (YValLeft (B.max wLo cA2).lower01) (Y_ext (B.max wLo cA2).lower01.mid) :=
+  have hyLo_mem : Bmem (YValLeft (B.max wLo cA2).lower01) (YExt (B.max wLo cA2).lower01.mid) :=
     YValLeft_ext_sound Bmem_mid_of_rad_zero hpLo_3 (hpLo_le_w.trans (hw_wHi.trans hwHi_half))
   have hyHi_mem : Bmem
       (bsel (B.exactEq wHi.upper01 B.half) B.one
         (bsel (B.exactEq (B.max wLo cA2).lower01 wHi.upper01)
           (YValLeft (B.max wLo cA2).lower01) (YValLeft wHi.upper01)))
-      (Y_ext wHi.upper01.mid) := by
+      (YExt wHi.upper01.mid) := by
     cases heqH : B.exactEq wHi.upper01 B.half
     · rw [bsel_false]
       cases heqP : B.exactEq (B.max wLo cA2).lower01 wHi.upper01
@@ -1551,16 +1565,16 @@ private theorem sd2Acc3_sound_piece3 {wLo wHi : B} {w : ℝ}
       · rw [bsel_true, ← B.exactEq_sound heqP Bmem_mid_of_rad_zero Bmem_mid_of_rad_zero]
         exact hyLo_mem
     · rw [bsel_true, B.exactEq_sound heqH Bmem_mid_of_rad_zero Bmem_half]
-      have h1 : Y_ext (1 / 2) = 1 := by unfold Y_ext; rw [e_ext_half]; norm_num
+      have h1 : YExt (1 / 2) = 1 := by unfold YExt; rw [e_ext_half]; norm_num
       rw [h1]; exact Bmem_one
-  have hY_lo : Y_ext (B.max wLo cA2).lower01.mid ≤ Y_ext w :=
+  have hY_lo : YExt (B.max wLo cA2).lower01.mid ≤ YExt w :=
     Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3, hpLo_le_w.trans (hw_wHi.trans hwHi_half)⟩
       ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩ hpLo_le_w
-  have hY_hi : Y_ext w ≤ Y_ext wHi.upper01.mid :=
+  have hY_hi : YExt w ≤ YExt wHi.upper01.mid :=
     Y_ext_strictMonoOn_left.monotoneOn ⟨hpLo_3.trans hpLo_le_w, hw_wHi.trans hwHi_half⟩
       ⟨hpLo_3.trans (hpLo_le_w.trans hw_le_pHi), hpHi_half⟩ hw_le_pHi
-  have hYLo_pos : 0 < Y_ext (B.max wLo cA2).lower01.mid := by unfold Y_ext; positivity
-  have hY_pos : 0 < Y_ext w := by unfold Y_ext; positivity
+  have hYLo_pos : 0 < YExt (B.max wLo cA2).lower01.mid := by unfold YExt; positivity
+  have hY_pos : 0 < YExt w := by unfold YExt; positivity
   have htwoPi_mem : Bmem (B.mul B.two B.fastPi) (2 * Real.pi) :=
     Bmem_mul Bmem_two Bmem_fastPi
   rw [neg_div]
@@ -1573,7 +1587,7 @@ private theorem sd2Acc3_sound_piece3 {wLo wHi : B} {w : ℝ}
 theorem SD2Encl_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
     (hlo : Bmem uLoB uLo) (hhi : Bmem uHiB uHi)
     (hdom : 0 ≤ uLo ∧ uHi ≤ 1) (hu : uLo ≤ u ∧ u ≤ uHi) (hknot : ¬IsIsoKnot u) :
-    Bmem (SD2Encl uLoB uHiB) (S_iso_deriv2 u) := by
+    Bmem (SD2Encl uLoB uHiB) (SIsoDeriv2 u) := by
   rw [SD2Encl_eq]
   dsimp only []
   apply Bmem_and_ok
@@ -1599,23 +1613,23 @@ theorem SD2Encl_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
   let w : ℝ := if u ≤ 1 / 2 then u else 1 - u
   change wLo.mid ≤ w at hwLo_w
   change w ≤ wHi.mid at hw_wHi
-  have hsd2_eq : S_iso_deriv2 u = S_iso_deriv2_left w := by
-    unfold S_iso_deriv2; dsimp [w]; split_ifs <;> rfl
+  have hsd2_eq : SIsoDeriv2 u = SIsoDeriv2Left w := by
+    unfold SIsoDeriv2; dsimp [w]; split_ifs <;> rfl
   rw [hsd2_eq]
-  have hne1 : u ≠ a1_iso := fun h => hknot (Or.inl h)
-  have hne2 : u ≠ a2_iso := fun h => hknot (Or.inr (Or.inl h))
-  have hne3 : u ≠ 1 - a2_iso := fun h => hknot (Or.inr (Or.inr (Or.inl h)))
-  have hne4 : u ≠ 1 - a1_iso := fun h => hknot (Or.inr (Or.inr (Or.inr h)))
-  have hw_ne1 : w ≠ a1_iso := by
+  have hne1 : u ≠ a1Iso := fun h => hknot (Or.inl h)
+  have hne2 : u ≠ a2Iso := fun h => hknot (Or.inr (Or.inl h))
+  have hne3 : u ≠ 1 - a2Iso := fun h => hknot (Or.inr (Or.inr (Or.inl h)))
+  have hne4 : u ≠ 1 - a1Iso := fun h => hknot (Or.inr (Or.inr (Or.inr h)))
+  have hw_ne1 : w ≠ a1Iso := by
     dsimp [w]; split_ifs with h <;> intro heq
     · exact hne1 heq
     · exact hne4 (by linarith)
-  have hw_ne2 : w ≠ a2_iso := by
+  have hw_ne2 : w ≠ a2Iso := by
     dsimp [w]; split_ifs with h <;> intro heq
     · exact hne2 heq
     · exact hne3 (by linarith)
-  rcases lt_trichotomy w a1_iso with hw_lt1 | hw_eq1 | hw_gt1
-  · have hval : S_iso_deriv2_left w = 0 := by unfold S_iso_deriv2_left; rw [ite_eq_left hw_lt1]
+  rcases lt_trichotomy w a1Iso with hw_lt1 | hw_eq1 | hw_gt1
+  · have hval : SIsoDeriv2Left w = 0 := by unfold SIsoDeriv2Left; rw [ite_eq_left hw_lt1]
     rw [hval]
     have hlt_wLo_cA1 : B.lt wLo cA1 = true :=
       lt_true_of_rad_zero hwLo_ok cA1_exact.1 hwLo_R cA1_exact.2.1
@@ -1639,7 +1653,7 @@ theorem SD2Encl_sound {uLoB uHiB : B} {uLo uHi u : ℝ}
     · rw [bsel_false]; exact hacc2.2
     · rw [bsel_true]; exact Bmem_mergeB_left hacc2.1 hacc2.2
   · exact absurd hw_eq1 hw_ne1
-  · rcases lt_trichotomy w a2_iso with hw_lt2 | hw_eq2 | hw_gt2
+  · rcases lt_trichotomy w a2Iso with hw_lt2 | hw_eq2 | hw_gt2
     · exact sd2Acc3_sound_piece2 hwLo_ok hwHi_ok hwLo_R hwHi_R hwLo_w hw_wHi hwHi_half hw_gt1 hw_lt2
     · exact absurd hw_eq2 hw_ne2
     · exact sd2Acc3_sound_piece3 hwLo_ok hwHi_ok hwLo_R hwHi_R hwLo_w hw_wHi hwHi_half hw_gt2

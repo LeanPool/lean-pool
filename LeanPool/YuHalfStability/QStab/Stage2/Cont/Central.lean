@@ -3,6 +3,10 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+-- Long proofs were split into smaller lemmas.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage2.Cont.Edge
@@ -334,14 +338,14 @@ theorem first_level_spread (ρ : ℝ) (g : (ι → Bool) → ℝ) (hw1 : 0 < W1 
       Real.sqrt (spreadW g) ≤ Real.sqrt (V0 ρ g) + cSpread g * Real.sqrt (W1 g * H0 g) := by
   set b : ι → ℝ := fun i => fc g {i} with hb_def
   set w1 := W1 g with hw1_def
-  have hw1_pow : w1 = pow_sum b 2 := rfl
-  set σ4 := pow_sum b 4 with hσ4_def
-  set σ6 := pow_sum b 6 with hσ6_def
+  have hw1_pow : w1 = powSum b 2 := rfl
+  set σ4 := powSum b 4 with hσ4_def
+  set σ6 := powSum b 6 with hσ6_def
   set W := spreadW g with hW_def
   have hW_eq : W = 2 * (w1 ^ 2 - σ4) := rfl
   -- Part 1: w1 - maxL1 ≤ W / (2 * w1)
   have hσ4_le_max : σ4 ≤ maxL1 g * w1 := by
-    unfold σ4 w1 pow_sum W1
+    unfold σ4 w1 powSum W1
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ => ?_
     calc b i ^ 4 = b i ^ 2 * b i ^ 2 := by ring
@@ -416,17 +420,17 @@ theorem first_level_spread (ρ : ℝ) (g : (ι → Bool) → ℝ) (hw1 : 0 < W1 
       intro x; simp only [Pi, M3, L1]; ring
     rw [FF.E_congr h1, FF.E_sub, E_add, hZg_radSum m, E_smul, hZg_radSum b]
     ring
-  have hsum_m : pow_sum m 2 = 9 * w1 ^ 3 - 12 * w1 * σ4 + 4 * σ6 := by
+  have hsum_m : powSum m 2 = 9 * w1 ^ 3 - 12 * w1 * σ4 + 4 * σ6 := by
     have e : ∀ i, m i ^ 2 = 9 * w1 ^ 2 * b i ^ 2 + (-12 * w1) * b i ^ 4 + 4 * b i ^ 6 :=
       fun i => by simp only [m]; ring
-    unfold pow_sum
+    unfold powSum
     rw [Finset.sum_congr rfl fun i _ => e i, Finset.sum_add_distrib, Finset.sum_add_distrib,
       ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, hσ4_def, hσ6_def, hw1_pow]
-    unfold pow_sum
+    unfold powSum
     ring
-  have hL3m : E (fun x => L1 x ^ 3 * radSum m x) = pow_sum m 2 := by
+  have hL3m : E (fun x => L1 x ^ 3 * radSum m x) = powSum m 2 := by
     rw [FF.E_mul_radSum]
-    unfold pow_sum
+    unfold powSum
     exact Finset.sum_congr rfl fun i _ => by rw [FF.fc_singleton, hLm, sq]
   have hM3_sq : E (fun x => M3 x ^ 2) = 6 * w1 ^ 3 - 18 * w1 * σ4 + 12 * σ6 := by
     have e : ∀ x, M3 x ^ 2 = L1 x ^ 6 + (-2) * (L1 x ^ 3 * radSum m x) + radSum m x ^ 2 :=
@@ -437,7 +441,7 @@ theorem first_level_spread (ρ : ℝ) (g : (ι → Bool) → ℝ) (hw1 : 0 < W1 
   have hb2W : ∀ i, b i ^ 2 ≤ w1 := fun i =>
     Finset.single_le_sum (f := fun j => b j ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i)
   have hσ6 : σ6 ≤ w1 * σ4 := by
-    rw [hσ6_def, hσ4_def]; unfold pow_sum
+    rw [hσ6_def, hσ4_def]; unfold powSum
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => by
       calc b i ^ 6 = b i ^ 2 * b i ^ 4 := by ring

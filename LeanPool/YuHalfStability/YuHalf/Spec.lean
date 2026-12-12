@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import Mathlib.Analysis.Real.Sqrt
@@ -119,7 +122,7 @@ def YuHalfEndpointOne : Prop :=
     IsBalanced f → IsBounded f → |ρ| = 1 →
       0 ≤ deficit ρ f ∧ (deficit ρ f = 0 ↔ IsBoolean f)
 
-/-! ## Stage H1: High-Correlation Regime (`9/10 ≤ |ρ| ≤ 1`, Javanmard–Mirrokni Theorem 1.1) -/
+/-! ## Stage H1: High-correlation regime (`9/10 ≤ |ρ| ≤ 1`, Theorem 4.17 and the endpoint) -/
 
 /-- **H1a (High-correlation Boolean inequality):** For every `N ≥ 0`, every balanced Boolean
 `f : {-1,1}^N → {-1,1}`, and every `ρ` with `9/10 ≤ |ρ| ≤ 1`, `E[D(T_ρ f)] ≥ D(|ρ|)` (`Δ_ρ(f) ≥ 0`).

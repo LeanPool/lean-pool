@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.QStab.Stage2.Cont.Cert.Checker
@@ -462,8 +465,8 @@ theorem dxG_mem : (dxG r z).mem (Gamma1 ρ x) :=
   Iv.mem_congr (Iv.mem_sub hz.hv (Iv.mem_dbl (Iv.mem_mul hr.hps (Iv.mem_mul hz.hf hz.hfp))))
     (by rw [Gamma1_eq_vAux]; ring)
 
-theorem drG_mem : (drG r z).mem (dGamma_rho ρ x) :=
-  Iv.mem_congr (Iv.mem_neg (Iv.mem_mul hr.hdps (mem_thOf hz.hf hr.hM))) (by unfold dGamma_rho; ring)
+theorem drG_mem : (drG r z).mem (dGammaRho ρ x) :=
+  Iv.mem_congr (Iv.mem_neg (Iv.mem_mul hr.hdps (mem_thOf hz.hf hr.hM))) (by unfold dGammaRho; ring)
 
 theorem valL_mem : (valL r z).mem (lM ρ x) :=
   Iv.mem_add hr.hPM (Iv.mem_mul hr.hps (mem_thOf hz.hf hr.hM))
@@ -471,7 +474,7 @@ theorem valL_mem : (valL r z).mem (lM ρ x) :=
 theorem dxL_mem : (dxL r z).mem (pstar ρ * Theta1 x) :=
   Iv.mem_mul hr.hps (mem_t1Of hz.hf hz.hfp)
 
-theorem drL_mem : (drL r z).mem (dlM_rho ρ x) :=
+theorem drL_mem : (drL r z).mem (dlMRho ρ x) :=
   Iv.mem_mul hr.hdps (mem_thOf hz.hf hr.hM)
 
 theorem valQ_mem (wn wd : ℕ) (hwd : 0 < wd) :
@@ -493,12 +496,12 @@ theorem dxQ_mem (wn wd : ℕ) (hwd : 0 < wd) :
     (by unfold Qw1 Z1 C0; push_cast; ring)
 
 theorem drQ_mem (wn wd : ℕ) (hwd : 0 < wd) :
-    (drQ wn wd r z).mem (dQw_rho ((wn : ℝ) / (wd : ℝ)) ρ x) :=
+    (drQ wn wd r z).mem (dQwRho ((wn : ℝ) / (wd : ℝ)) ρ x) :=
   Iv.mem_congr (Iv.mem_add (Iv.mem_add (Iv.mem_dbl (wmul_mem (Iv.mem_mul (Iv.mem_mul
       (mem_ROf hz.hf hr.hal hz.hx) hr.hdal) hz.hx) wn wd hwd))
       (Iv.mem_mul hr.hdlam (Iv.mem_sub hz.hdd hr.hdd)))
       (Iv.mem_divNat (Iv.mem_dbl (Iv.mem_mul (mem_thOf hz.hf hr.hM) hr.hdM)) (by norm_num : 0 < 5)))
-    (by unfold dQw_rho C0; push_cast; ring)
+    (by unfold dQwRho C0; push_cast; ring)
 
 theorem valP_mem : (valP r z).mem (P0 ρ x - PhiM ρ / (pi0 : ℝ)) :=
   Iv.mem_congr (Iv.mem_sub (Iv.mem_add (Iv.mem_sub (Iv.mem_mul (Iv.mem_mul hr.hal hz.hx)
@@ -513,12 +516,12 @@ theorem dxP_mem : (dxP r z).mem (P01 ρ x) :=
       (Iv.mem_mul hr.hlam hz.hph))
     (by unfold P01 Z1; ring)
 
-theorem drP_mem : (drP r z).mem (dP_rho ρ x) :=
+theorem drP_mem : (drP r z).mem (dPRho ρ x) :=
   Iv.mem_congr (Iv.mem_sub (Iv.mem_add (Iv.mem_dbl (Iv.mem_mul (Iv.mem_mul
       (mem_ROf hz.hf hr.hal hz.hx) hr.hdal) hz.hx)) (Iv.mem_mul hr.hdlam (Iv.mem_sub hz.hdd
         hr.hdd)))
       (Iv.mem_divNat (Iv.mem_mulNat hr.hdPM 250) (by norm_num : 0 < 3)))
-    (by unfold dP_rho pi0; push_cast; ring)
+    (by unfold dPRho pi0; push_cast; ring)
 
 theorem valXm_mem : (valXm r z).mem (XiMinus ρ x) :=
   Iv.mem_congr (Iv.mem_add (Iv.mem_sub (Iv.mem_sub (wmul_mem (Iv.mem_sq (Iv.mem_sub hz.hf
@@ -532,10 +535,10 @@ theorem dxXm_mem : (dxXm r z).mem (XiMinus1 ρ x) :=
       hz.hfp) hr.hal)
     (by rw [XiMinus1_eq_factored]; push_cast; ring)
 
-theorem drXm_mem : (drXm r z).mem (dXiMinus_rho ρ x) :=
+theorem drXm_mem : (drXm r z).mem (dXiMinusRho ρ x) :=
   Iv.mem_congr (Iv.mem_add (Iv.mem_neg (wmul_mem hr.hdM 11 25 (by norm_num))) (Iv.mem_mul hr.hdal
     hz.hx))
-    (by unfold dXiMinus_rho k0; push_cast; ring)
+    (by unfold dXiMinusRho k0; push_cast; ring)
 
 theorem valXp_mem : (valXp r z).mem (XiPlus ρ x) :=
   Iv.mem_congr (Iv.mem_sub (Iv.mem_sub (Iv.mem_sub (wmul_mem (Iv.mem_sq (Iv.mem_add hz.hf
@@ -549,10 +552,10 @@ theorem dxXp_mem : (dxXp r z).mem (XiPlus1 ρ x) :=
       hz.hfp) hr.hal)
     (by rw [XiPlus1_eq_factored]; push_cast; ring)
 
-theorem drXp_mem : (drXp r z).mem (dXiPlus_rho ρ x) :=
+theorem drXp_mem : (drXp r z).mem (dXiPlusRho ρ x) :=
   Iv.mem_congr (Iv.mem_sub (Iv.mem_neg (wmul_mem hr.hdM 11 25 (by norm_num))) (Iv.mem_mul hr.hdal
     hz.hx))
-    (by unfold dXiPlus_rho k0; push_cast; ring)
+    (by unfold dXiPlusRho k0; push_cast; ring)
 
 theorem valQxx_mem (wn wd : ℕ) (hwd : 0 < wd) :
     (valQxx wn wd r z).mem (Qw2 ((wn : ℝ) / (wd : ℝ)) ρ x) := by
@@ -633,11 +636,11 @@ theorem testTPl_sound {a m b : PD} (ha : a.Sound) (hm : m.Sound) (hb : b.Sound) 
   intro ρ hρ y hy
   simp only [testTPl, Bool.or_eq_true] at h
   rcases h with h | h
-  · exact Or.inr ((vt_sound (f := lM) (fx := fun ρ y => pstar ρ * Theta1 y) (fr := dlM_rho)
+  · exact Or.inr ((vt_sound (f := lM) (fx := fun ρ y => pstar ρ * Theta1 y) (fr := dlMRho)
       valL_mem dxL_mem drL_mem (fun ρ y hy => hasDerivAt_lM ρ hy) (fun ρ y hρ => hasDerivAt_lM_rho
         hρ y)
       hcell hρm hcm hcr hdR ha hm hb ham hmb h ρ hρ y hy).2 rfl)
-  · exact Or.inl ((vt_sound (f := Gamma) (fx := Gamma1) (fr := dGamma_rho)
+  · exact Or.inl ((vt_sound (f := Gamma) (fx := Gamma1) (fr := dGammaRho)
       valG_mem dxG_mem drG_mem (fun ρ y hy => hasDerivAt_Gamma ρ hy)
       (fun ρ y hρ => hasDerivAt_Gamma_rho hρ y)
       hcell hρm hcm hcr hdR ha hm hb ham hmb h ρ hρ y hy).1 rfl)
@@ -648,7 +651,7 @@ theorem testQ_sound (wn wd : ℕ) (hwd : 0 < wd) {a m b : PD} (ha : a.Sound) (hm
     ∀ ρ ∈ Icc ra rb, ∀ x ∈ Icc (xr a.n) (xr b.n), 0 < Qw ((wn : ℝ) / (wd : ℝ)) ρ x := by
   intro ρ hρ x hx
   exact (vt_sound (f := Qw ((wn : ℝ) / (wd : ℝ))) (fx := Qw1 ((wn : ℝ) / (wd : ℝ)))
-    (fr := dQw_rho ((wn : ℝ) / (wd : ℝ)))
+    (fr := dQwRho ((wn : ℝ) / (wd : ℝ)))
     (fun r z ρ x hr hz => valQ_mem r z ρ x hr hz wn wd hwd)
     (fun r z ρ x hr hz => dxQ_mem r z ρ x hr hz wn wd hwd)
     (fun r z ρ x hr hz => drQ_mem r z ρ x hr hz wn wd hwd)
@@ -660,7 +663,7 @@ theorem testQT_sound (wn wd : ℕ) (hwd : 0 < wd) {fs : Iv} (hfs : fs.mem Fsup) 
     (h : vtT (valQ wn wd) (drQ wn wd) true cm cr dR fs a = true) :
     ∀ ρ ∈ Icc ra rb, ∀ x ∈ Ico (xr a.n) 1, 0 < Qw ((wn : ℝ) / (wd : ℝ)) ρ x := by
   intro ρ hρ x hx
-  exact (vtT_sound (f := Qw ((wn : ℝ) / (wd : ℝ))) (fr := dQw_rho ((wn : ℝ) / (wd : ℝ)))
+  exact (vtT_sound (f := Qw ((wn : ℝ) / (wd : ℝ))) (fr := dQwRho ((wn : ℝ) / (wd : ℝ)))
     (fun r z ρ x hr hz => valQ_mem r z ρ x hr hz wn wd hwd)
     (fun r z ρ x hr hz => drQ_mem r z ρ x hr hz wn wd hwd)
     (fun ρ x hρ => hasDerivAt_Qw_rho _ hρ x)
@@ -670,7 +673,7 @@ theorem testP_sound {a m b : PD} (ha : a.Sound) (hm : m.Sound) (hb : b.Sound)
     (ham : a.n ≤ m.n) (hmb : m.n ≤ b.n) (h : vt valP dxP drP true cm cr dR a m b = true) :
     ∀ ρ ∈ Icc ra rb, ∀ x ∈ Icc (xr a.n) (xr b.n), 0 < P0 ρ x - PhiM ρ / (pi0 : ℝ) := by
   intro ρ hρ x hx
-  exact (vt_sound (f := fun ρ x => P0 ρ x - PhiM ρ / (pi0 : ℝ)) (fx := P01) (fr := dP_rho)
+  exact (vt_sound (f := fun ρ x => P0 ρ x - PhiM ρ / (pi0 : ℝ)) (fx := P01) (fr := dPRho)
     valP_mem dxP_mem drP_mem (fun ρ x hx => (hasDerivAt_P0 ρ hx).sub_const _)
     (fun ρ x hρ => hasDerivAt_P_rho hρ x)
     hcell hρm hcm hcr hdR ha hm hb ham hmb h ρ hρ x hx).1 rfl
@@ -679,7 +682,7 @@ theorem testPT_sound {fs : Iv} (hfs : fs.mem Fsup) {a : PD} (ha : a.Sound)
     (h : vtT valP drP true cm cr dR fs a = true) :
     ∀ ρ ∈ Icc ra rb, ∀ x ∈ Ico (xr a.n) 1, 0 < P0 ρ x - PhiM ρ / (pi0 : ℝ) := by
   intro ρ hρ x hx
-  exact (vtT_sound (f := fun ρ x => P0 ρ x - PhiM ρ / (pi0 : ℝ)) (fr := dP_rho)
+  exact (vtT_sound (f := fun ρ x => P0 ρ x - PhiM ρ / (pi0 : ℝ)) (fr := dPRho)
     valP_mem drP_mem (fun ρ x hρ => hasDerivAt_P_rho hρ x)
     hcell hρm hcm hcr hdR hfs ha h ρ hρ x hx).1 rfl
 
@@ -689,10 +692,10 @@ theorem testKA_sound (pos : Bool) {a m b : PD} (ha : a.Sound) (hm : m.Sound) (hb
       x) := by
   intro ρ hρ x hx
   simp only [testKA, Bool.and_eq_true] at h
-  exact ⟨vt_sound (f := XiMinus) (fx := XiMinus1) (fr := dXiMinus_rho) valXm_mem dxXm_mem drXm_mem
+  exact ⟨vt_sound (f := XiMinus) (fx := XiMinus1) (fr := dXiMinusRho) valXm_mem dxXm_mem drXm_mem
       (fun ρ x hx => hasDerivAt_XiMinus ρ hx) (fun ρ x hρ => hasDerivAt_XiMinus_rho hρ x)
       hcell hρm hcm hcr hdR ha hm hb ham hmb h.1 ρ hρ x hx,
-    vt_sound (f := XiPlus) (fx := XiPlus1) (fr := dXiPlus_rho) valXp_mem dxXp_mem drXp_mem
+    vt_sound (f := XiPlus) (fx := XiPlus1) (fr := dXiPlusRho) valXp_mem dxXp_mem drXp_mem
       (fun ρ x hx => hasDerivAt_XiPlus ρ hx) (fun ρ x hρ => hasDerivAt_XiPlus_rho hρ x)
       hcell hρm hcm hcr hdR ha hm hb ham hmb h.2 ρ hρ x hx⟩
 
@@ -701,9 +704,9 @@ theorem testKAT_sound {fs : Iv} (hfs : fs.mem Fsup) {a : PD} (ha : a.Sound)
     ∀ ρ ∈ Icc ra rb, ∀ x ∈ Ico (xr a.n) 1, 0 < XiMinus ρ x ∧ 0 < XiPlus ρ x := by
   intro ρ hρ x hx
   simp only [Bool.and_eq_true] at h
-  exact ⟨(vtT_sound (f := XiMinus) (fr := dXiMinus_rho) valXm_mem drXm_mem
+  exact ⟨(vtT_sound (f := XiMinus) (fr := dXiMinusRho) valXm_mem drXm_mem
       (fun ρ x hρ => hasDerivAt_XiMinus_rho hρ x) hcell hρm hcm hcr hdR hfs ha h.1 ρ hρ x hx).1 rfl,
-    (vtT_sound (f := XiPlus) (fr := dXiPlus_rho) valXp_mem drXp_mem
+    (vtT_sound (f := XiPlus) (fr := dXiPlusRho) valXp_mem drXp_mem
       (fun ρ x hρ => hasDerivAt_XiPlus_rho hρ x) hcell hρm hcm hcr hdR hfs ha h.2 ρ hρ x hx).1 rfl⟩
 
 end tests

@@ -3,6 +3,9 @@ Copyright (c) 2026 Google LLC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Google Research
 -/
+
+-- Modified by Lean Pool for its module layout and pinned dependency versions.
+
 module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.KernelEval
@@ -34,6 +37,7 @@ open YuHalf.Cert.KernelEval
 
 /-! ## 0a. Exact Rational Band Partition Check -/
 
+/-- Check that one correlation band has valid parameters and endpoints. -/
 def checkBandWellFormed (b : BandSpec) : Bool :=
   band (Nat.blt 0 b.dLo.den)
     (band (Nat.blt 0 b.dHi.den)
@@ -47,6 +51,7 @@ def checkBandWellFormed (b : BandSpec) : Bool :=
                     (band (decide (b.al.num < Int.ofNat b.al.den))
                       (decide (b.mu.num * Int.ofNat b.lam.den < b.lam.num * Int.ofNat b.mu.den)))))))))))
 
+/-- Check that successive correlation bands meet at their endpoints. -/
 def checkBandChain : List BandSpec → Bool
   | [] => false
   | [b] =>
@@ -57,6 +62,7 @@ def checkBandChain : List BandSpec → Bool
       (band (decide (b1.dHi.num * Int.ofNat b2.dLo.den = b2.dLo.num * Int.ofNat b1.dHi.den))
         (checkBandChain (b2 :: rest)))
 
+/-- Verify the correlation-band data used by the analytic checks. -/
 def checkBands : Bool :=
   match allBands with
   | [] => false
@@ -65,6 +71,7 @@ def checkBands : Bool :=
 
 /-! ## 0b. Global Strict Concavity `G''(p) < 0` on `(0, 1)` -/
 
+/-- Check positivity of the lower interval bound for `w0` on the prescribed partition. -/
 def checkW0Loop : Nat → Bool
   | 0 => true
   | k + 1 =>
@@ -77,6 +84,7 @@ def checkW0Loop : Nat → Bool
     let rem := B.sub B.one (B.mul (B.sq tk) w0)
     band (band (B.pos w0) (B.pos rem)) (checkW0Loop k)
 
+/-- Recursively certify a negative second derivative on a dyadic interval. -/
 def checkNegGppRec : Nat → B → B → Bool
   | 0, pa, pb => B.pos (B.neg (GJet (B.hull pa pb)).2.2)
   | fuel + 1, pa, pb =>
@@ -85,6 +93,7 @@ def checkNegGppRec : Nat → B → B → Bool
       (let pm := B.midPt pa pb
        band (checkNegGppRec fuel pa pm) (checkNegGppRec fuel pm pb))
 
+/-- Check second-derivative negativity on the interior partition intervals. -/
 def checkNegGppInteriorLoop : Nat → Bool
   | 0 => true
   | k + 1 =>
@@ -92,11 +101,13 @@ def checkNegGppInteriorLoop : Nat → Bool
     let pb := B.ofRat (Int.ofNat (Nat.add 5 k)) 64
     band (checkNegGppRec 6 pa pb) (checkNegGppInteriorLoop k)
 
+/-- Check the interior and endpoint bounds used to prove kernel concavity. -/
 def checkConcavity : Bool :=
   band (checkW0Loop 16) (checkNegGppInteriorLoop 56)
 
 /-! ## 0c. Strict Monotonicity `gtilde'(t) < 0` on `[0, 1/8]` and `gtilde(1/8) > 0` -/
 
+/-- Certify the sign of the derivative of the normalized kernel on the partition. -/
 def checkGtildeDerivLoop : Nat → Bool
   | 0 => true
   | k + 1 =>
@@ -108,21 +119,26 @@ def checkGtildeDerivLoop : Nat → Bool
       (B.add (B.mul (B.mul B.two tk) pj0) (B.mul (B.sq tk) pj1))
     band (B.negPred gtp) (checkGtildeDerivLoop k)
 
+/-- Check the normalized kernel inequalities used in Check 0. -/
 def checkGtilde : Bool :=
   band (checkGtildeDerivLoop 8) (B.pos (gtildeVal (B.ofRat 1 8)))
 
 /-! ## 0d. Strict Monotonicity of `K_ode(t²)` and `d / s(d)²` on `t ∈ [0, 1/4]` -/
 
+/-- First-order interval jet for the square root. -/
 def j1Sqrt (a : B × B) : B × B :=
   let s := B.sqrt a.1
   (s, B.div a.2 (B.mul B.two s))
 
+/-- First-order interval jet for a product, using the product rule. -/
 def j1Mul (a b : B × B) : B × B :=
   (B.mul a.1 b.1, B.add (B.mul a.2 b.1) (B.mul a.1 b.2))
 
+/-- First-order interval jet for a quotient, using the quotient rule. -/
 def j1Div (a b : B × B) : B × B :=
   (B.div a.1 b.1, B.div (B.sub (B.mul a.2 b.1) (B.mul a.1 b.2)) (B.sq b.1))
 
+/-- Check monotonicity bounds for the ODE coefficient on the noise partition. -/
 def checkKOdeLoop : Nat → Bool
   | 0 => true
   | k + 1 =>
@@ -137,6 +153,7 @@ def checkKOdeLoop : Nat → Bool
 
 /-! ## 0e. Corner-Constant Sign Conditions -/
 
+/-- Check the finite collection of corner bounds used by the kernel inequalities. -/
 def checkCornerBounds : Bool :=
   let cD0 := precomputeCornerConsts (B.ofRat 1 16) 8
   let cT0Small := precomputeCornerConsts (B.ofRat 1 64) 4
