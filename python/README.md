@@ -1,7 +1,10 @@
 # lean-pool python tooling
 
-Scripts that fetch data from [Reservoir](https://reservoir.lean-lang.org)
-and decide which Lean projects belong in `lean-pool`.
+Tools for building, validating, and documenting `lean-pool`.
+
+The Reservoir discovery CLI writes its local cache and report to
+`.candidate-discovery/`. See [the contributor guide](../CONTRIBUTING.md)
+for project proposals.
 
 Managed with [uv](https://docs.astral.sh/uv/).
 

@@ -44,7 +44,7 @@ SOURCE_KEY_ORDER = ("arxiv", "doi", "url")
 LICENSE_VALUES = {"Apache-2.0", "MIT"}
 # Provenance of a project's Lean proofs: written by a human (`human`), by an AI
 # system (`AI`), or by a mix of both (`mix`). Every project entry must declare
-# one; enforced below. See candidates/provenance.md for the rubric.
+# one; enforced below.
 PROVENANCE_VALUES = {"human", "AI", "mix"}
 # Kept identical to partial_port_audit.GITHUB_REPO_RE on purpose: a project is
 # auditable for partial imports only when source.github_repo matches this

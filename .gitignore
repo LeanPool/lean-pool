@@ -15,10 +15,10 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 
-# Aggregator: the Reservoir manifest is fetched on demand and kept
-# locally only. Curated per-package files in candidates/packages/
-# are the source of truth that gets committed.
+# Local Reservoir discovery data.
+/.candidate-discovery/
 /candidates/raw_data/
+
 # Ignore local Claude state, but version-control shared skills.
 .claude/*
 !.claude/skills/
