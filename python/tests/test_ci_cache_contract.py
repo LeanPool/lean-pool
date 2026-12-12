@@ -16,6 +16,13 @@ from lean_pool.validation_cache import GLOBAL_INPUTS
 WORKFLOWS = Path(__file__).resolve().parents[2] / ".github/workflows"
 
 
+DEPENDENCY_PIN = (
+    "LeanDependencies-v1-${{ runner.os }}-"
+    "${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}"
+)
+DEPENDENCY_ARCHIVE_SUFFIX = "-${{ github.run_id }}-${{ github.run_attempt }}-archive"
+
+
 def test_shared_cache_paths_and_keys_match() -> None:
     """Cache versions include paths, so consumers must match the producer's contract."""
     contracts = {}
@@ -30,7 +37,23 @@ def test_shared_cache_paths_and_keys_match() -> None:
                 key = settings.get("key", "")
                 if key.startswith("LeanDependencies-v1-"):
                     category = "dependencies"
-                    identity = key
+                    # One archive per refresh under the pin. A restore names a
+                    # key that never exists, so the newest archive under the
+                    # pin matches by prefix, and then the pin itself, which is
+                    # the key of archives saved before the refresh existed.
+                    assert key.startswith(DEPENDENCY_PIN), path
+                    identity = DEPENDENCY_PIN
+                    suffix = key[len(DEPENDENCY_PIN) :]
+                    looks_up = settings.get("lookup-only") is True
+                    if (
+                        step["uses"].startswith("actions/cache/restore@")
+                        and not looks_up
+                    ):
+                        assert suffix == "-", path
+                        assert settings["restore-keys"].strip() == DEPENDENCY_PIN, path
+                    else:
+                        assert suffix == DEPENDENCY_ARCHIVE_SUFFIX, path
+                        assert "restore-keys" not in settings, path
                 elif key.startswith("LeanPoolBuild-v1-"):
                     category = "build"
                     identity = key.rsplit("-${{", 1)[0] + "-"

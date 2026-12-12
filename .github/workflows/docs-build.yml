@@ -54,7 +54,9 @@ jobs:
         path: |
           ~/.elan
           .lake/packages
-        key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+        key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+        restore-keys: |
+          LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
     # Keyed only by inputs that change every page. Per-project progress inside
     # the checkpoint decides which projects a pool edit sends back to Lake.
     - name: Restore documentation checkpoint

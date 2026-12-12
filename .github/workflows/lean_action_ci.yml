@@ -295,7 +295,9 @@ jobs:
           path: |
             ~/.elan
             .lake/packages
-          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          restore-keys: |
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
         uses: ./.github/actions/install-lean
@@ -553,14 +555,44 @@ jobs:
           path: .lake/validation-cache/v1
           key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
 
+      # New archives use the same pin prefix so older restore sites can
+      # find them. Cache maintenance retires older archives after a complete
+      # replacement has settled, allowing restores already in progress to finish.
+      - name: Count dependency modules this build compiled
+        id: dependency-builds
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key != ''
+        run: |
+          # No pipe after the counter: its failure must reach this test.
+          if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log > "$RUNNER_TEMP/dependency-builds.txt"; then
+            tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/dependency-builds.txt"
+          else
+            echo "::warning title=Dependency cache not checked::Could not count the dependency modules this build compiled. The dependency cache stays as it is."
+          fi
+
       - name: Save Lean dependencies
-        if: always() && github.ref == 'refs/heads/main' && steps.mathlib-cache.outcome == 'success' && steps.dependency-cache.outputs.cache-hit != 'true'
+        id: save-dependencies
+        if: >-
+          always() && github.ref == 'refs/heads/main' &&
+          (steps.dependency-builds.outputs.outdated == 'true' ||
+           (steps.mathlib-cache.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key == ''))
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+
+      - name: Verify Lean dependencies cache
+        if: always() && steps.save-dependencies.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+          lookup-only: true
+          fail-on-cache-miss: true
 
       # The cache archive is as large as a quarter of the build and is written
       # beside it. No later step runs Lean, so the toolchain and the compiled
@@ -645,7 +677,9 @@ jobs:
           path: |
             ~/.elan
             .lake/packages
-          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          restore-keys: |
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
         uses: ./.github/actions/install-lean
@@ -830,7 +864,9 @@ jobs:
           path: |
             ~/.elan
             .lake/packages
-          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          restore-keys: |
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
         uses: ./.github/actions/install-lean
@@ -1085,14 +1121,44 @@ jobs:
           path: .lake/validation-cache/v1
           key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
 
+      # New archives use the same pin prefix so older restore sites can
+      # find them. Cache maintenance retires older archives after a complete
+      # replacement has settled, allowing restores already in progress to finish.
+      - name: Count dependency modules this build compiled
+        id: dependency-builds
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key != ''
+        run: |
+          # No pipe after the counter: its failure must reach this test.
+          if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log > "$RUNNER_TEMP/dependency-builds.txt"; then
+            tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/dependency-builds.txt"
+          else
+            echo "::warning title=Dependency cache not checked::Could not count the dependency modules this build compiled. The dependency cache stays as it is."
+          fi
+
       - name: Save Lean dependencies
-        if: always() && github.ref == 'refs/heads/main' && steps.mathlib-cache.outcome == 'success' && steps.dependency-cache.outputs.cache-hit != 'true'
+        id: save-dependencies
+        if: >-
+          always() && github.ref == 'refs/heads/main' &&
+          (steps.dependency-builds.outputs.outdated == 'true' ||
+           (steps.mathlib-cache.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key == ''))
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+
+      - name: Verify Lean dependencies cache
+        if: always() && steps.save-dependencies.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+          lookup-only: true
+          fail-on-cache-miss: true
 
       # The cache archive is as large as a quarter of the build and is written
       # beside it. No later step runs Lean, so the toolchain and the compiled
@@ -1171,7 +1237,9 @@ jobs:
           path: |
             ~/.elan
             .lake/packages
-          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          restore-keys: |
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
