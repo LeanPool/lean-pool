@@ -56,6 +56,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Besicovitch               https://github.com/CoolRmal/Besicovitchs-1-2
   LeanPool/BeyondBethe               https://github.com/nimaanari/formalization-beyond-bethe
   LeanPool/BicausalOT                https://github.com/maxwellapexlab/bicausalot-palomar
+  LeanPool/BlaschkeLebesgue          https://github.com/lowrank/3d-blaschke-lebesgue
   LeanPool/BlockSpectralSensitivity  https://github.com/Timeroot/BS_Lam
   LeanPool/BolMoufangDistance        https://github.com/TaifengYi/Bol-loops-are-not-quadratic
   LeanPool/BollobasNikiforov         https://github.com/ShengtongZhang-alt/BN
@@ -162,6 +163,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Erdos137                  https://github.com/scottdhughes/erdos137
   LeanPool/Erdos346                  https://github.com/KitaKen1/erdos346-ratio-limit-lean
   LeanPool/Erdos367                  https://github.com/scottdhughes/erdos367
+  LeanPool/Erdos36LowerBound         https://github.com/hhmm-umr/erdos-36-lower-bound
   LeanPool/Erdos403                  https://github.com/gotrevor/erdos-403
   LeanPool/Erdos548                  https://github.com/tadamcz/erdos548
   LeanPool/Erdos711                  https://github.com/nil-commits/erdos711-half-cauchy
@@ -190,6 +192,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/FastDynamo                https://github.com/lukasniebel/fast_dynamo_lean
   LeanPool/Feige                     https://github.com/pengzhang91/Feige
   LeanPool/Fekete                    https://github.com/Egly443/lean-fekete
+  LeanPool/FermiWindowDepletion      https://github.com/VanGogh7777/c181-lean
   LeanPool/Fineqs                    https://github.com/nasqret/fineqs
   LeanPool/FiniteGraphFundamentalGroup
                                      https://github.com/Arthur742Ramos/finite-graph-fundamental-group
@@ -241,6 +244,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/HalflineCapacityBounds    https://github.com/VanGogh7777/c112-lean
   LeanPool/HansonWright              https://github.com/Lean-MoDS/StatsMLlib
   LeanPool/HardSphereNBC             https://github.com/ukiyois/hs-virial-nbc-identity
+  LeanPool/HardyH6Shift              https://github.com/syz51/hardy-h6-backward-shift-norm-palomar
   LeanPool/HasseMinkowski            https://github.com/jayyswan/hasse-minkowski
   LeanPool/HighContrastHomogenization
                                      https://github.com/scottnarmstrong/HighContrastHomogenization
@@ -279,6 +283,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/KrohnRhodes               https://github.com/adii800/krohn-rhodes-lean
   LeanPool/Kurosh                    https://github.com/Arthur742Ramos/KuroshSubgroupTheorem
   LeanPool/LCAnalysis                https://github.com/glaroton/LCAnalysis
+  LeanPool/LPPCommonDirection        https://github.com/cjanjigi/LPP
   LeanPool/LanguageGeneration        https://github.com/xiaoyulics/language-generation-characterization
   LeanPool/LargePrimeGaps            https://github.com/razeghi71/large-prime-gaps
   LeanPool/LatinQuarter              https://github.com/RichardBean/latin-quarter-lean
