@@ -12,26 +12,7 @@ public import LeanPool.ExponentialGraph.BoxSmallRelation
 public import LeanPool.ExponentialGraph.IntegerEvaluationHeight
 import Mathlib.Tactic.ReduceModChar
 import Mathlib.Tactic.Polynomial.Basic
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Parity
-import Mathlib.Tactic.NormNum.Ordinal
-import Mathlib.Tactic.NormNum.NatSqrt
-import Mathlib.Tactic.NormNum.NatLog
-import Mathlib.Tactic.NormNum.NatFib
-import Mathlib.Tactic.NormNum.ModEq
-import Mathlib.Tactic.NormNum.LegendreSymbol
-import Mathlib.Tactic.NormNum.IsSquare
-import Mathlib.Tactic.NormNum.IsCoprime
-import Mathlib.Tactic.NormNum.Irrational
 import Mathlib.Tactic.Monotonicity.Lemmas
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
-import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
-import Mathlib.Tactic.Inclusion.Extension.Core.Core
-import Mathlib.Tactic.Echelon.Zsqrtd
 import Mathlib.Tactic.ENatToNat
 import Mathlib.Tactic.Basify
 import Mathlib.Tactic.TypeStar
@@ -65,6 +46,33 @@ lemma tangent_sum {n : ℕ} {R J : Type*} [CommRing R] (i : Fin n) (s : Finset J
   induction s using Finset.induction_on with
   | empty => simp [tangent]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, tangent_add, ih]
+
+/-- The two exponent vectors produced by the tangent action on each input monomial. -/
+noncomputable def tangentMonomialExponent {n : ℕ} {J : Type*} (i : Fin n) (e : J → Vars n →₀ ℕ) :
+    J ⊕ J → Vars n →₀ ℕ :=
+  Sum.elim (fun j ↦ e j - Finsupp.single (Sum.inl i) 1) e
+
+/-- The coefficient factors in the two branches of the tangent action. -/
+def tangentMonomialCoefficient {n : ℕ} {R J : Type*} [CommRing R] (i : Fin n)
+    (e : J → Vars n →₀ ℕ) (c : J → R) : J ⊕ J → R :=
+  Sum.elim (fun j ↦ c j * (e j (Sum.inl i) : R)) (fun j ↦ (e j (Sum.inr i) : R) * c j)
+
+/-- The tangent action gives two terms per monomial and preserves exponent bounds. -/
+theorem tangent_sum_monomial {n : ℕ} {R J : Type*} [CommRing R] [Fintype J]
+    (i : Fin n) (e : J → Vars n →₀ ℕ) (c : J → R) (a : ℕ) (he : ∀ j v, e j v ≤ a) :
+    tangent i (∑ j, monomial (e j) (c j)) =
+        ∑ j, monomial (tangentMonomialExponent i e j) (tangentMonomialCoefficient i e c j) ∧
+      ∀ j v, tangentMonomialExponent i e j v ≤ a := by
+  constructor
+  · simp only [tangent_sum, tangent_monomial, Finset.sum_add_distrib, Fintype.sum_sum_type,
+      tangentMonomialExponent, tangentMonomialCoefficient, Sum.elim_inl, Sum.elim_inr,
+      MvPolynomial.smul_monomial, nsmul_eq_mul]
+  · intro j v
+    cases j with
+    | inl j =>
+      have hj : e j - Finsupp.single (Sum.inl i) 1 ≤ e j := tsub_le_self
+      exact (hj v).trans (he j v)
+    | inr j => exact he j v
 
 lemma integralBox_rat {n k : ℕ} (c : BoxExponents n k → ℤ) :
     integralBox ℚ c = fromBox (fun j ↦ (c j : ℚ)) := by
@@ -159,26 +167,22 @@ theorem exists_auxiliary_polynomial {n : ℕ} (hn : 0 < n) : ∃ C : ℝ, 1 ≤ 
   have hq0 : aeval (coordinate γ) (tangent i P) ≠ 0 := by simpa only [P, integralBox_rat] using hi
   refine ⟨c, i, ?_, ?_, ?_⟩
   · rw [← map_integralBox (algebraMap ℚ ℂ) c, ← heval, hp0, map_zero]
-  · let f : J ⊕ J → Vars n → ℕ := Sum.elim
-      (fun (e : J) (j : Vars n) ↦ ((boxExponent e - Finsupp.single (Sum.inl i) 1 : Vars n →₀ ℕ) j))
-      (fun (e : J) (j : Vars n) ↦ (e j : ℕ))
-    let a : J ⊕ J → ℤ := Sum.elim (fun e ↦ c e * (e (Sum.inl i) : ℕ))
-      (fun e ↦ (e (Sum.inr i) : ℕ) * c e)
-    have hf (e : J ⊕ J) (j : Vars n) : f e j ≤ 2 * k := by
-      cases e with
-      | inl e =>
-        change ((boxExponent e - Finsupp.single (Sum.inl i) 1 : Vars n →₀ ℕ) j) ≤ 2 * k
-        have hle : boxExponent e - Finsupp.single (Sum.inl i) 1 ≤ boxExponent e := tsub_le_self
-        exact (hle j).trans (by rw [boxExponent_apply]; exact (e j).isLt.le)
-      | inr e => exact (e j).isLt.le
-    have hval : aeval (coordinate γ) (tangent i P) = ∑ e, (a e : K) * ∏ j, coordinate γ j ^ f e j
-      := by
-      rw [show P = ∑ e : J, monomial (boxExponent e) (c e : ℚ) from rfl, tangent_sum]
-      simp only [tangent_monomial, map_sum, map_add, nsmul_eq_mul, aeval_monomial,
-        map_mul, map_intCast, map_natCast, Fintype.sum_sum_type,
-        f, a, Sum.elim_inl, Sum.elim_inr, Int.cast_mul, Int.cast_natCast, boxExponent_apply,
-        ← mul_assoc, Finset.sum_add_distrib]
-      simp_rw [Finsupp.prod_fintype _ _ (fun _ ↦ pow_zero _), boxExponent_apply]
+  · let f := tangentMonomialExponent i (boxExponent (n := n) (k := 2 * k))
+    let a := tangentMonomialCoefficient i boxExponent c
+    have he (e : J) (j : Vars n) : boxExponent e j ≤ 2 * k := by
+      rw [boxExponent_apply]
+      exact (e j).isLt.le
+    obtain ⟨hexp, hf⟩ := tangent_sum_monomial i boxExponent (fun j ↦ (c j : ℚ)) (2 * k) he
+    have hcast (e : J ⊕ J) :
+        algebraMap ℚ (tupleField γ)
+            (tangentMonomialCoefficient i boxExponent (fun j ↦ (c j : ℚ)) e) =
+          (a e : tupleField γ) := by
+      cases e <;> simp [a, tangentMonomialCoefficient]
+    have hval : aeval (coordinate γ) (tangent i P) =
+        ∑ e, (a e : K) * ∏ j, coordinate γ j ^ f e j := by
+      rw [show P = ∑ e : J, monomial (boxExponent e) (c e : ℚ) from rfl, hexp]
+      simp only [map_sum, aeval_monomial, hcast]
+      simp_rw [Finsupp.prod_fintype _ _ (fun _ ↦ pow_zero _), f]
     have hW₁ : 1 ≤ W := by
       rw [show W = Real.exp (B * k * (M / d)) from rfl]
       exact Real.one_le_exp (mul_nonneg (mul_nonneg hB (by positivity)) (zero_le_one.trans hMd))
@@ -207,7 +211,8 @@ theorem exists_auxiliary_polynomial {n : ℕ} (hn : 0 < n) : ∃ C : ℝ, 1 ≤ 
         _ = H := by simp only [H, Finset.sum_const, Finset.card_univ, Fintype.card_sum,
           Nat.cast_add, nsmul_eq_mul, ← show N = Fintype.card J from rfl]; ring
     let : Nonempty J := ⟨fun _ ↦ ⟨0, by omega⟩⟩
-    have hh := logHeight_integral_monomial_sum (coordinate γ) f (2 * k) hf a H hH₁ ha
+    have hh :=
+      logHeight_integral_monomial_sum (coordinate γ) (fun e j ↦ f e j) (2 * k) hf a H hH₁ ha
     rw [← hval] at hh
     have hlogH : Real.log H ≤ (B + 2 * m + 4) * k * (M / d) := by
       dsimp only [H, W]

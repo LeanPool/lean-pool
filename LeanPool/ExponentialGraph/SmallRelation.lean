@@ -8,43 +8,22 @@ Authors: Quanyu Tang, Lei Wu, and Shenhao Xu
 
 module
 
-public import LeanPool.ExponentialGraph.BoxCoefficients
 public import LeanPool.ExponentialGraph.CoordinateProjection
-public import LeanPool.ExponentialGraph.EvaluationMinorHeight
-public import LeanPool.ExponentialGraph.LatticePresentation
 public import LeanPool.ExponentialGraph.MatrixImage
 public import LeanPool.ExponentialGraph.QuantitativeAvoidance
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Parity
-import Mathlib.Tactic.NormNum.Ordinal
-import Mathlib.Tactic.NormNum.NatSqrt
-import Mathlib.Tactic.NormNum.NatLog
-import Mathlib.Tactic.NormNum.NatFib
-import Mathlib.Tactic.NormNum.ModEq
-import Mathlib.Tactic.NormNum.LegendreSymbol
-import Mathlib.Tactic.NormNum.IsSquare
-import Mathlib.Tactic.NormNum.IsCoprime
-import Mathlib.Tactic.NormNum.Irrational
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
-import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
-import Mathlib.Tactic.Inclusion.Extension.Core.Core
-import Mathlib.Tactic.Echelon.Zsqrtd
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.TypeStar
 
 /-! # Lattice avoidance with prescribed tangent rank -/
 
 public section
 namespace ExponentialGraph
-open Matrix Finset MvPolynomial
+open Matrix Finset
 
 /-- The integer box argument, with the excluded subspace determined by the
 actual evaluation and tangent maps. -/
 theorem exists_integral_relation_from_presentation {J K : Type*} [Fintype J]
-    [Field K] [NumberField K] {r t : ℕ} (ht : 0 < t)
+    [AddCommGroup K] [Module ℚ K] {r t : ℕ} (ht : 0 < t)
     (A : Matrix (Fin r) J ℤ) (hA : Function.Surjective A.mulVec)
     (b : Fin r → K) (hb : LinearIndependent ℚ b) (u : J → K)
     (hu : ∀ j, u j = ∑ i, (A i j : ℚ) • b i)
@@ -122,7 +101,7 @@ theorem exists_integral_relation_from_presentation {J K : Type*} [Fintype J]
     exact (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hh r)).trans_eq (by rw [mul_pow]; simp [D,
       mul_assoc])
   obtain ⟨x, y, hxy, hAy, hVxy⟩ := exists_small_difference A.mulVec V s r
-    (Module.finrank ℚ G.range) D (ht.trans_le ht') hD hN hproj himage
+    (Module.finrank ℚ G.range) D (ht.trans_le ht') hN hproj himage
   let c := x - y
   have hcast (j : J) : (c j : ℚ) = (x j : ℚ) - (y j : ℚ) := Int.cast_sub ..
   have hAz : (fun j ↦ (c j : ℚ)) ∈ F.ker := by

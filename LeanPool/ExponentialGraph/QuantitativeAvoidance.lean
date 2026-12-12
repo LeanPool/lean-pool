@@ -10,25 +10,6 @@ module
 
 public import LeanPool.ExponentialGraph.FiberAvoidance
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Parity
-import Mathlib.Tactic.NormNum.Ordinal
-import Mathlib.Tactic.NormNum.NatSqrt
-import Mathlib.Tactic.NormNum.NatLog
-import Mathlib.Tactic.NormNum.NatFib
-import Mathlib.Tactic.NormNum.ModEq
-import Mathlib.Tactic.NormNum.LegendreSymbol
-import Mathlib.Tactic.NormNum.IsSquare
-import Mathlib.Tactic.NormNum.IsCoprime
-import Mathlib.Tactic.NormNum.Irrational
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
-import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
-import Mathlib.Tactic.Inclusion.Extension.Core.Core
-import Mathlib.Tactic.Echelon.Zsqrtd
 import Mathlib.Tactic.ENatToNat
 import Mathlib.Tactic.Basify
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
@@ -48,7 +29,7 @@ subspace, yields an integral relation with coefficient radius at most
 avoidance argument; it does not assert an image count for an evaluation map. -/
 theorem exists_small_difference {ι A : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq A]
     (f : (ι → ℤ) → A) (V : Submodule ℚ (ι → ℚ)) (s : Finset ι) (r t B : ℕ)
-    (ht : 0 < t) (hB : 1 ≤ B) (hN : Fintype.card ι = r + s.card + t)
+    (ht : 0 < t) (hN : Fintype.card ι = r + s.card + t)
     (hinj : ∀ v ∈ V, (∀ i ∈ s, v i = 0) → v = 0)
     (himage : ∀ H : ℕ, ((Finset.Icc (0 : ι → ℤ) (fun _ ↦ (H : ℤ))).image f).card ≤
       B * (H + 1) ^ r) :

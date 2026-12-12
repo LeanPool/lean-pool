@@ -11,25 +11,6 @@ module
 public import LeanPool.ExponentialGraph.EmbeddingMinor
 public import LeanPool.ExponentialGraph.IntegralProjectiveHeight
 public import LeanPool.ExponentialGraph.HeightConjugation
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Parity
-import Mathlib.Tactic.NormNum.Ordinal
-import Mathlib.Tactic.NormNum.NatSqrt
-import Mathlib.Tactic.NormNum.NatLog
-import Mathlib.Tactic.NormNum.NatFib
-import Mathlib.Tactic.NormNum.ModEq
-import Mathlib.Tactic.NormNum.LegendreSymbol
-import Mathlib.Tactic.NormNum.IsSquare
-import Mathlib.Tactic.NormNum.IsCoprime
-import Mathlib.Tactic.NormNum.Irrational
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
-import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
-import Mathlib.Tactic.Inclusion.Extension.Core.Core
-import Mathlib.Tactic.Echelon.Zsqrtd
 import Mathlib.Tactic.ENatToNat
 import Mathlib.Tactic.Basify
 import Mathlib.Tactic.TypeStar
@@ -122,8 +103,6 @@ theorem log_maximal_eval_minor_le {K I J V : Type*} [Field K] [NumberField K]
     (Height.mulHeight₁_pos _) _
   have hdL : (0 : ℝ) < Module.finrank ℚ L := by exact_mod_cast (Module.finrank_pos : 0 <
     Module.finrank ℚ L)
-  have hdK : (0 : ℝ) < Module.finrank ℚ K := by exact_mod_cast (Module.finrank_pos : 0 <
-    Module.finrank ℚ K)
   have Hlog := Real.log_le_log (pow_pos hh (Module.finrank ℚ L)) H
   change Real.log (h ^ Module.finrank ℚ L) ≤
     Real.log (f ^ Module.finrank ℚ L * ∏ q : I × V, Height.mulHeight₁ (Y q) ^ a) at Hlog

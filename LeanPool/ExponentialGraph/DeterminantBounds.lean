@@ -10,25 +10,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import Mathlib.NumberTheory.Height.MvPolynomial
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Parity
-import Mathlib.Tactic.NormNum.Ordinal
-import Mathlib.Tactic.NormNum.NatSqrt
-import Mathlib.Tactic.NormNum.NatLog
-import Mathlib.Tactic.NormNum.NatFib
-import Mathlib.Tactic.NormNum.ModEq
-import Mathlib.Tactic.NormNum.LegendreSymbol
-import Mathlib.Tactic.NormNum.IsSquare
-import Mathlib.Tactic.NormNum.IsCoprime
-import Mathlib.Tactic.NormNum.Irrational
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
-import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
-import Mathlib.Tactic.Inclusion.Extension.Core.Core
-import Mathlib.Tactic.Echelon.Zsqrtd
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Tactic.Measurability.Init
 import Mathlib.Tactic.TypeStar
@@ -39,7 +20,8 @@ public section
 namespace ExponentialGraph
 open Matrix Finset Equiv
 
-private theorem abv_det_term_le {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
+private theorem abv_det_term_le {K I : Type*} [CommRing K] [Nontrivial K] [Fintype I]
+    [DecidableEq I]
     (v : AbsoluteValue K ℝ) (A : Matrix I I K) (B : I → NNReal)
     (hA : ∀ i j, v (A i j) ≤ B i) (σ : Perm I) :
     v (Perm.sign σ • ∏ i, A (σ i) i) ≤ ∏ i, (B i : ℝ) := by
@@ -48,7 +30,8 @@ private theorem abv_det_term_le {K I : Type*} [Field K] [Fintype I] [DecidableEq
     (Equiv.prod_comp σ (fun i ↦ (B i : ℝ)))
 
 /-- The ordinary triangle inequality costs a factorial in the local estimate. -/
-theorem abv_det_le_rowBounds {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
+theorem abv_det_le_rowBounds {K I : Type*} [CommRing K] [Nontrivial K] [Fintype I]
+    [DecidableEq I]
     (v : AbsoluteValue K ℝ) (A : Matrix I I K) (B : I → ℝ)
     (hB : ∀ i, 0 ≤ B i) (hA : ∀ i j, v (A i j) ≤ B i) :
     v A.det ≤ ((Fintype.card I).factorial : ℝ) * ∏ i, B i := by
@@ -60,7 +43,8 @@ theorem abv_det_le_rowBounds {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
     _ = _ := by simp [Fintype.card_perm, nsmul_eq_mul]
 
 /-- At a nonarchimedean absolute value the same estimate has no factorial. -/
-theorem nonarch_det_le_rowBounds {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
+theorem nonarch_det_le_rowBounds {K I : Type*} [CommRing K] [Nontrivial K] [Fintype I]
+    [DecidableEq I]
     (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v) (A : Matrix I I K) (B : I → ℝ)
     (hB : ∀ i, 0 ≤ B i) (hA : ∀ i j, v (A i j) ≤ B i) :
     v A.det ≤ ∏ i, B i := by

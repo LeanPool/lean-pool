@@ -9,26 +9,7 @@ Authors: Quanyu Tang, Lei Wu, and Shenhao Xu
 module
 
 public import LeanPool.ExponentialGraph.PolynomialBounds
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.NormNum.Parity
-import Mathlib.Tactic.NormNum.Ordinal
-import Mathlib.Tactic.NormNum.NatSqrt
-import Mathlib.Tactic.NormNum.NatLog
-import Mathlib.Tactic.NormNum.NatFib
-import Mathlib.Tactic.NormNum.ModEq
-import Mathlib.Tactic.NormNum.LegendreSymbol
-import Mathlib.Tactic.NormNum.IsSquare
-import Mathlib.Tactic.NormNum.IsCoprime
-import Mathlib.Tactic.NormNum.Irrational
 import Mathlib.Tactic.Monotonicity.Lemmas
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
-import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
-import Mathlib.Tactic.Inclusion.Extension.Core.Core
-import Mathlib.Tactic.Echelon.Zsqrtd
 import Mathlib.Tactic.TypeStar
 
 /-! # Bounds on the first and second tangent polynomials -/
@@ -44,26 +25,16 @@ theorem tangent_monomialSum {n : ℕ} {J : Type*} [Fintype J]
       tangent i (monomialSum e c) = monomialSum f b ∧ (∀ j v, f j v ≤ a) ∧
       (∑ j, ‖b j‖) ≤ 2 * (a : ℝ) * ∑ j, ‖c j‖ := by
   classical
-  let f : J ⊕ J → Vars n →₀ ℕ := Sum.elim (fun j ↦ e j - Finsupp.single (Sum.inl i) 1) e
-  let b : J ⊕ J → ℂ := Sum.elim (fun j ↦ c j * (e j (Sum.inl i) : ℂ))
-    (fun j ↦ (e j (Sum.inr i) : ℂ) * c j)
-  refine ⟨f, b, ?_, ?_, ?_⟩
-  · simp only [monomialSum, tangent_sum, tangent_monomial, Finset.sum_add_distrib,
-      Fintype.sum_sum_type, f, b, Sum.elim_inl, Sum.elim_inr, MvPolynomial.smul_monomial,
-      nsmul_eq_mul]
-  · intro j v
-    cases j with
-    | inl j =>
-      have hj : e j - Finsupp.single (Sum.inl i) 1 ≤ e j := tsub_le_self
-      exact (hj v).trans (he j v)
-    | inr j => exact he j v
-  · have h (v : Vars n) : (∑ j, ‖c j‖ * (e j v : ℝ)) ≤ (∑ j, ‖c j‖) * a := by
-      rw [Finset.sum_mul]
-      exact Finset.sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_left (by exact_mod_cast he j v)
-        (norm_nonneg _)
-    simp only [Fintype.sum_sum_type, b, Sum.elim_inl, Sum.elim_inr, norm_mul, Complex.norm_natCast]
-    simp_rw [mul_comm ((↑(e _ (Sum.inr i))) : ℝ)]
-    linarith only [h (Sum.inl i), h (Sum.inr i)]
+  obtain ⟨hexp, hf⟩ := tangent_sum_monomial i e c a he
+  refine ⟨tangentMonomialExponent i e, tangentMonomialCoefficient i e c, hexp, hf, ?_⟩
+  have h (v : Vars n) : (∑ j, ‖c j‖ * (e j v : ℝ)) ≤ (∑ j, ‖c j‖) * a := by
+    rw [Finset.sum_mul]
+    exact Finset.sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_left (by exact_mod_cast he j v)
+      (norm_nonneg _)
+  simp only [Fintype.sum_sum_type, tangentMonomialCoefficient, Sum.elim_inl, Sum.elim_inr,
+    norm_mul, Complex.norm_natCast]
+  simp_rw [mul_comm ((↑(e _ (Sum.inr i))) : ℝ)]
+  linarith only [h (Sum.inl i), h (Sum.inr i)]
 
 /-- Common scalar controlling both difference estimates and the second derivative. -/
 theorem integralBox_uniform_bounds {n k : ℕ} (hn : 0 < n) (hk : 1 ≤ k)
