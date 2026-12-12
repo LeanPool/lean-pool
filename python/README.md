@@ -3,8 +3,8 @@
 Tools for building, validating, and documenting `lean-pool`.
 
 The Reservoir discovery CLI writes its local cache and report to
-`.candidate-discovery/`. Project proposals go in
-[Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209).
+`.candidate-discovery/`. See [the contributor guide](../CONTRIBUTING.md)
+for project proposals.
 
 Managed with [uv](https://docs.astral.sh/uv/).
 

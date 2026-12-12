@@ -6,6 +6,7 @@ import argparse
 import os
 import re
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 
 from lean_pool.ci_artifacts import github_json
@@ -131,28 +132,41 @@ def queue_commits(root: Path, base: str, head: str) -> list[str]:
     return commits
 
 
-def changed_files(root: Path, base: str, head: str) -> dict[str, str]:
-    """Read destination paths and Git change statuses, preserving special names."""
-    entries = iter(
-        git(root, "diff", "--name-status", "--find-renames", "-z", base, head).split(
-            "\0"
-        )[:-1]
+@dataclass(frozen=True)
+class FileChange:
+    """A Git diff entry, keyed by its destination path."""
+
+    status: str
+    new_mode: str
+    old_blob: str
+    new_blob: str
+
+
+def changed_files(root: Path, base: str, head: str) -> dict[str, FileChange]:
+    """Read diff metadata and destination paths from Git's raw NUL-delimited output."""
+    output = subprocess.check_output(
+        ["git", "diff", "--raw", "--no-abbrev", "--find-renames", "-z", base, head],
+        cwd=root,
     )
+    entries = iter(os.fsdecode(output).split("\0")[:-1])
     files = {}
-    for status in entries:
+    for metadata in entries:
+        _, new_mode, old_blob, new_blob, status = metadata.split()
         path = next(entries)
         if status.startswith(("R", "C")):
             path = next(entries)
-        files[path] = status
+        files[path] = FileChange(status, new_mode, old_blob, new_blob)
     return files
 
 
-def contributes_lean(files: dict[str, str]) -> bool:
-    """Recognize added or edited Lean files, including renames with edits."""
+def contributes_lean(files: dict[str, FileChange]) -> bool:
+    """Recognize added or edited regular Lean files, including renames with edits."""
     return any(
         path.endswith(".lean")
-        and (status in {"A", "M"} or (status.startswith("R") and status != "R100"))
-        for path, status in files.items()
+        and (change.status in {"A", "M"} or change.status.startswith("R"))
+        and change.new_mode in {"100644", "100755"}
+        and change.old_blob != change.new_blob
+        for path, change in files.items()
     )
 
 
@@ -175,13 +189,14 @@ def queue_author(repository: str, commit: str) -> str:
 
 
 def check_changes(
-    files: dict[str, str], *, author: str, legacy: bool, base_has_marker: bool
+    files: dict[str, FileChange], *, author: str, legacy: bool, base_has_marker: bool
 ) -> None:
     """Apply both guard policies to a single PR."""
     if author.casefold() != MAINTAINER and not contributes_lean(files):
         raise SystemExit(
             "::error::PRs must add or modify a Lean file. "
-            "Suggest projects at https://github.com/LeanPool/lean-pool/issues/1209."
+            "Open an issue to suggest a project: "
+            "https://github.com/LeanPool/lean-pool/issues/new"
         )
     errors = separation_errors(
         list(files), legacy=legacy, base_has_marker=base_has_marker

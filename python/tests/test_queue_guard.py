@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from lean_pool import queue_guard
-from lean_pool.queue_guard import challenge_migration, separation_errors
+from lean_pool.queue_guard import FileChange, challenge_migration, separation_errors
 
 
 def test_separate_content_and_infrastructure_prs_can_share_batch(
@@ -119,21 +119,25 @@ def test_project_formalization_is_allowed_with_content_or_tooling() -> None:
 
 
 @pytest.mark.parametrize(
-    ("files", "accepted"),
+    ("path", "change", "accepted"),
     [
-        ({"README.md": "M"}, False),
-        ({"LeanPool/projects/a.yaml": "A"}, False),
-        ({"LeanPool/A.lean": "D"}, False),
-        ({"LeanPool/A.lean": "R100"}, False),
-        ({"LeanPool/A.lean": "R090"}, True),
-        ({"LeanPool/A.lean": "M"}, True),
-        ({"LeanPool/A.lean": "A"}, True),
+        ("README.md", FileChange("M", "100644", "old", "new"), False),
+        ("LeanPool/projects/a.yaml", FileChange("A", "100644", "0", "new"), False),
+        ("LeanPool/A.lean", FileChange("D", "000000", "old", "0"), False),
+        ("LeanPool/A.lean", FileChange("R100", "100644", "old", "old"), False),
+        ("LeanPool/A.lean", FileChange("R090", "100644", "old", "new"), True),
+        ("LeanPool/A.lean", FileChange("M", "100644", "old", "new"), True),
+        ("LeanPool/A.lean", FileChange("M", "100755", "old", "old"), False),
+        ("LeanPool/A.lean", FileChange("A", "100644", "0", "new"), True),
+        ("LeanPool/A.lean", FileChange("A", "120000", "0", "new"), False),
+        ("LeanPool/A.lean", FileChange("A", "160000", "0", "new"), False),
     ],
 )
 def test_contribution_requires_added_or_modified_lean(
-    files: dict[str, str], accepted: bool
+    path: str, change: FileChange, accepted: bool
 ) -> None:
     """Files must include a Lean contribution for PRs by other users."""
+    files = {path: change}
     assert queue_guard.contributes_lean(files) is accepted
     queue_guard.check_changes(
         files, author="Vilin97", legacy=False, base_has_marker=True
@@ -147,6 +151,55 @@ def test_contribution_requires_added_or_modified_lean(
             queue_guard.check_changes(
                 files, author="another_user", legacy=False, base_has_marker=True
             )
+
+
+@pytest.mark.parametrize(
+    ("change_kind", "expected_status", "accepted"),
+    [
+        ("mode only", "M", False),
+        ("mode and content", "M", True),
+        ("rename only", "R", False),
+        ("rename and content", "R", True),
+        ("symlink", "A", False),
+    ],
+)
+def test_contribution_with_real_git_changes(
+    tmp_path: Path, change_kind: str, expected_status: str, accepted: bool
+) -> None:
+    """Check real blob identities, modes and destination paths."""
+
+    def git(*args: str) -> str:
+        return queue_guard.git(tmp_path, *args)
+
+    git("init")
+    git("config", "user.email", "test@example.org")
+    git("config", "user.name", "Test")
+    path = tmp_path / "A file.lean"
+    path.write_text("".join(f"-- Common source line {i}\n" for i in range(20)))
+    git("add", ".")
+    git("commit", "-m", "base")
+
+    if change_kind.startswith("mode"):
+        path.chmod(0o755)
+        git("config", "core.fileMode", "true")
+    if change_kind.startswith("rename"):
+        destination = tmp_path / "Renamed file.lean"
+        path.rename(destination)
+        path = destination
+    if change_kind.endswith("content"):
+        with path.open("a") as source:
+            source.write("-- Added source line\n")
+    if change_kind == "symlink":
+        target = path
+        path = tmp_path / "Alias.lean"
+        path.symlink_to(target.name)
+    git("add", "-A")
+    git("commit", "-m", change_kind)
+
+    files = queue_guard.changed_files(tmp_path, "HEAD^", "HEAD")
+    assert list(files) == [path.name]
+    assert files[path.name].status.startswith(expected_status)
+    assert queue_guard.contributes_lean(files) is accepted
 
 
 @pytest.mark.parametrize("verified", [True, False])

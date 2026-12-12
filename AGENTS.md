@@ -62,8 +62,8 @@ Run `lake update`, then import the project you need, for example `import LeanPoo
 
 ### Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull requests. Suggest projects in
-[Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull requests and project proposals.
+Browse the migrated candidate lists in [Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209).
 
 Every PR, including drafts, gets an advisory compile-cost comment, refreshed
 after pushes. PRs without added or modified Lean files get a no-files report.
@@ -114,7 +114,7 @@ To cite Lean Pool, use the [paper](https://arxiv.org/abs/2609.25199):
 
 # Contributing to Lean Pool
 
-Lean Pool welcomes completed, medium- to large-scale formalizations of mathematics and related disciplines (see [`MOTIVATION.md`](MOTIVATION.md)). Browse [`LeanPool/`](LeanPool/) for examples and [the review criteria](.github/REVIEW_RULES.md) for what we include.
+Lean Pool welcomes completed, medium- to large-scale formalizations of mathematics and related disciplines (see [`MOTIVATION.md`](MOTIVATION.md)). Browse [`LeanPool/`](LeanPool/) for examples and [the candidate criteria](candidates/CRITERIA.txt) for what we include.
 
 ## Opt out
 
@@ -129,7 +129,7 @@ Ceti, and the pool.
 
 There are two paths:
 
-- **Propose a repo.** Comment in [Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209) with the GitHub URL and a brief description. Name the part you want imported if your proposal covers only part of the repository.
+- **Propose a repo.** [Open an issue](https://github.com/LeanPool/lean-pool/issues/new) with the GitHub URL and a brief description. Name the part you want imported if your proposal covers only part of the repository.
 - **Open a content PR.** Add your project under `LeanPool/<YourProject>/`, register it in [`LeanPool/projects/<slug>.yaml`](LeanPool/projects/) — the card must declare `provenance` (`human`, `AI`, or `mix`; see below) — and regenerate the indexes with `lake exe mk_all`. Commit `LeanPool/<YourProject>/Imports.lean`, which publicly imports the verified project modules. Lake discovers all pool modules automatically; keep `LeanPool.lean` unchanged. To use a project, import `LeanPool.<YourProject>.Imports`.
 
 Either way the result must pass CI (build, linters, and quality checks — see [Linting and testing](#linting-and-testing)) and an [LLM review](.github/REVIEW_RULES.md) of fit and significance. The verified library of each accepted project must be `sorry`-free, introduce no axioms beyond `Classical.choice`/`propext`/`Quot.sound`, and avoid `unsafe`/`partial`. Each project card must also declare its **provenance** — who wrote the Lean proofs — as `human` (written by people), `AI` (mostly produced by an AI system), or `mix` (both contributed substantially). (Every PR gets an automatic proof-profile comment, refreshed after pushes and available on demand via `/profile`. It is informational, not a gate: added files get an absolute profile, while modified files get a base→head compile-cost comparison — useful for checking that a refactor doesn't regress compile time.)
@@ -176,7 +176,7 @@ The whole-library checks (`lake exe runLinter LeanPool`, `lake exe lint-style Le
 
 ## Pull requests
 
-- **Contribute Lean code.** Pull requests must add or modify at least one `.lean` file. `Vilin97` can also open pull requests for repository maintenance.
+- **Contribute Lean code.** Pull requests must add a regular `.lean` file or change the contents of one. `Vilin97` can also open pull requests for repository maintenance.
 
 - **Don't mix content and non-content changes.** A content PR may modify **only** `LeanPool/**/*.lean`, `LeanPool/projects/<slug>.yaml`, and `LeanPool/<YourProject>/formalization.yaml`. Infra / CI / tooling / doc changes may touch other files, but must not be bundled with content. This is enforced by [`content-pr-guard.yml`](.github/workflows/content-pr-guard.yml).
 - **Never change the checks or gates.** Do not modify `.github/workflows/`, `.github/CODE_QUALITY.md`, `python/lean_pool/quality.py`, `scripts/nolints-style.txt`, the `[leanOptions]`/lint settings in `lakefile.toml`, or any other CI step or linter config — and do not add a waiver of any kind (a `size-limit-ok` comment, a `nolints-style.txt` entry, `set_option linter.X false`, etc.) — unless explicitly asked. If a check fails, fix the code, not the check. This applies to everyone, and especially to AI agents.
