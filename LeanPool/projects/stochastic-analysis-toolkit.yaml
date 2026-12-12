@@ -1,0 +1,118 @@
+slug: stochastic-analysis-toolkit
+title: Stochastic analysis toolkit
+summary: General, reusable probability lemmas for Stein's method, discrete Malliavin calculus,
+  Poisson distributions and relative entropy, each stated in Mathlib's language. It
+  bounds the Kolmogorov distance to a law with bounded density by the square root of the
+  1-Wasserstein distance, within a small theory of integral probability metrics; develops the
+  discrete Malliavin calculus of functionals of finitely many independent finite random
+  variables (gradient, divergence and number operator, integration by parts, the Hoeffding
+  chaos decomposition, the spectral decomposition of the number operator, the carré du champ
+  and a covariance representation); proves the L² orthogonality and the Parseval identity for
+  centred products of independent bounded variables; proves the Mecke identity and the change
+  of intensity (one-dimensional Girsanov theorem) for Poisson distributions and their finite
+  products; and gives the equality case of the data processing inequality for almost surely
+  invertible maps, the Gibbs variational principle attained at the tilted measure, and the
+  relative entropy between two Poisson distributions.
+branch: probability theory
+entry_module: LeanPool.StochasticAnalysisToolkit
+authors:
+- Michel Hua
+source:
+  doi: 10.1016/j.spa.2018.07.019
+  title: Malliavin and Dirichlet structures for independent random variables
+  authors:
+  - Laurent Decreusefond
+  - Hélène Halconruy
+  github_repo: mycaule/lean-verifications
+license: Apache-2.0
+status: verified
+provenance: mix
+main_declarations:
+- MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
+- ProbabilityTheory.DiscreteMalliavin.integration_by_parts
+- ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
+- ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
+- ProbabilityTheory.DiscreteMalliavin.covariance_eq
+- ProbabilityTheory.integral_sq_sum_coeff_prod_centered
+- ProbabilityTheory.integral_mul_poissonMeasure
+- ProbabilityTheory.pi_poissonMeasure_eq_withDensity
+- InformationTheory.klDiv_map_eq_of_ae_leftInverse
+- InformationTheory.isGreatest_integral_sub_toReal_klDiv
+- InformationTheory.klDiv_poissonMeasure
+main_results:
+- declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
+  informal: Let μ be a probability measure on ℝ with a density bounded by C, and ν a
+    probability measure with |∫ h dν - ∫ h dμ| ≤ d for every 1-Lipschitz function h. Then
+    |ν(-∞, x) - μ(-∞, x)| ≤ √(2 C d) for every real x; that is, the Kolmogorov distance is at
+    most the square root of 2 C times the 1-Wasserstein distance.
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    Proposition 1.2.
+- declaration: ProbabilityTheory.DiscreteMalliavin.integration_by_parts
+  informal: On a finite product of finite probability spaces, with D_a F = F - E[F | X_b, b ≠
+    a] and δ U = ∑_a D_a U_a, one has ∑_a E[D_a F · U_a] = E[F · δ U] for every functional F
+    and every family U.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+- declaration: ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
+  informal: On a finite product of finite probability spaces, every functional F is the sum,
+    over the subsets S of the index set, of its Hoeffding components π_S F = ∑_{T ⊆ S}
+    (-1)^{|S \ T|} E[F | X_T].
+  source_ref: W. Hoeffding, A class of statistics with asymptotically normal distribution, Ann.
+    Math. Statist. 19 (1948), 293–325; L. Decreusefond and H. Halconruy, Malliavin and
+    Dirichlet structures for independent random variables, Stoch. Process. Appl. 129 (2019),
+    2611–2653.
+- declaration: ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
+  informal: For the number operator L = -∑_a D_a on a finite product of finite probability
+    spaces and every natural number k, a functional F satisfies L F = -k F if and only if F
+    equals its projection on the k-th chaos.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+- declaration: ProbabilityTheory.DiscreteMalliavin.covariance_eq
+  informal: On a finite product of finite probability spaces, Cov(F, G) = ∑_a E[D_a F · D_a
+    (-L⁻¹ G)], where L⁻¹ is the pseudo-inverse of the number operator.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+- declaration: ProbabilityTheory.integral_sq_sum_coeff_prod_centered
+  informal: For finitely many independent bounded real random variables X_i with means m_i,
+    a finite family T of index sets and real coefficients a_J, E[(∑_{J ∈ T} a_J ∏_{i ∈ J} (X_i
+    - m_i))²] = ∑_{J ∈ T} a_J² ∏_{i ∈ J} Var(X_i).
+  source_ref: W. Hoeffding, A class of statistics with asymptotically normal distribution, Ann.
+    Math. Statist. 19 (1948), 293–325.
+- declaration: ProbabilityTheory.integral_mul_poissonMeasure
+  informal: If N has the Poisson distribution with parameter r, then E[N f(N)] = r E[f(N +
+    1)] for every real function f on the natural numbers, with no integrability assumption.
+  source_ref: J. Mecke, Stationäre zufällige Maße auf lokalkompakten Abelschen Gruppen, Z.
+    Wahrscheinlichkeitstheorie verw. Geb. 9 (1967), 36–58.
+- declaration: ProbabilityTheory.pi_poissonMeasure_eq_withDensity
+  informal: For finitely many positive intensities l_i and nonnegative intensities m_i, the
+    product of the Poisson distributions with parameters m_i has density ∏_i exp(l_i - m_i)
+    (m_i / l_i)^{n_i} with respect to the product of the Poisson distributions with
+    parameters l_i.
+  source_ref: G. Last and M. Penrose, Lectures on the Poisson Process, Cambridge University Press
+    (2017).
+- declaration: InformationTheory.klDiv_map_eq_of_ae_leftInverse
+  informal: If a measurable map Y has a measurable left inverse almost everywhere for two
+    finite measures μ and ν, then the Kullback–Leibler divergence of the image measures Y_*μ
+    and Y_*ν equals that of μ and ν.
+- declaration: InformationTheory.isGreatest_integral_sub_toReal_klDiv
+  informal: For a probability measure ρ and a function f such that exp f and f exp f are
+    ρ-integrable, log ∫ exp f dρ is the greatest value of ∫ f dμ - KL(μ ‖ ρ) over the
+    probability measures μ ≪ ρ for which f and the log-likelihood ratio are μ-integrable,
+    attained at the tilted measure of density exp f / ∫ exp f dρ.
+  source_ref: M. D. Donsker and S. R. S. Varadhan, Asymptotic evaluation of certain Markov
+    process expectations for large time. I, Comm. Pure Appl. Math. 28 (1975), 1–47.
+- declaration: InformationTheory.klDiv_poissonMeasure
+  informal: For positive reals a and b, the Kullback–Leibler divergence of the Poisson
+    distribution with parameter a from the Poisson distribution with parameter b is a log(a /
+    b) - a + b.
+tags:
+- malliavin-calculus
+- poisson-distribution
+- kullback-leibler
+- probability-metrics
+msc:
+- 60E05
+- 60H07
+- 60G55
+- 94A17
+- 60F05
