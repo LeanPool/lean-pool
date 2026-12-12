@@ -81,9 +81,16 @@ private theorem kernelDetectorBlock_of_check (block : Fin 32)
   · simp only [kernelDetectorCheck, symplectic, Bool.not_false, Bool.true_or]
   · simp only [boolSymplecticB, Fin.isValue, blockPairing, blockRows, Matrix.cons_val_zero,
       Matrix.cons_val, Matrix.cons_val_one, Bool.and_eq_true, Bool.not_eq_eq_eq_not,
-      Bool.not_true, and_assoc] at symplectic
-    obtain ⟨lowThird, middleLast, lowMiddle, lowLast, middleThird, thirdLast⟩ :=
-      symplectic
+      Bool.not_true] at symplectic
+    have pairings :
+        rowPairing middle (lastRow block) = true ∧
+        rowPairing middle (thirdRow block high) = false ∧
+        rowPairing (thirdRow block high) (lastRow block) = false ∧
+        rowPairing low (thirdRow block high) = true ∧
+        rowPairing low middle = false ∧
+        rowPairing low (lastRow block) = false := by
+      simpa only [and_assoc, and_left_comm, and_comm] using symplectic
+    obtain ⟨middleLast, middleThird, thirdLast, lowThird, lowMiddle, lowLast⟩ := pairings
     rw [kernelDetectorBlockCheck] at checked
     have checkedMiddle := List.all_eq_true.mp checked middle (List.mem_finRange middle)
     simp only [middleLast, Bool.not_true, Bool.false_or] at checkedMiddle
