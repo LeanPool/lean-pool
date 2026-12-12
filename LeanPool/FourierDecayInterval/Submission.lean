@@ -30,11 +30,3 @@ public theorem problem_norm_integral_mul_cexp_le_of_lipschitzOn :
         ‖∫ y in a..b, (h y : ℂ) * Complex.exp (ω * y * Complex.I)‖ ≤
           2 * (|h a| + |h b| + K * (b - a)) / |ω| :=
   _root_.LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_lipschitzOn
-
-public theorem problem_integral_mul_cexp_eq_of_hasDerivWithinAt :
-    ∀ {a b : ℝ} {h h' : ℝ → ℝ}, a ≤ b →
-      (∀ x ∈ Set.Icc a b, HasDerivWithinAt h (h' x) (Set.Icc a b) x) →
-      ContinuousOn h' (Set.Icc a b) → h a = 0 → h b = 0 → ∀ {ω : ℝ}, ω ≠ 0 →
-        ∫ y in a..b, (h y : ℂ) * Complex.exp (ω * y * Complex.I) =
-          -((ω : ℂ) * Complex.I)⁻¹ * ∫ y in a..b, (h' y : ℂ) * Complex.exp (ω * y * Complex.I) :=
-  _root_.LeanPool.FourierDecayInterval.integral_mul_cexp_eq_of_hasDerivWithinAt

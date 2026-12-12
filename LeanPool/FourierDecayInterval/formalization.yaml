@@ -2,8 +2,9 @@
 version: v0.4
 project:
   name: Fourier decay on a compact interval
-  description: Proves the classical integration-by-parts decay estimates for the Fourier
-    transform of a function on a compact interval, with explicit constants.
+  description: Proves two integration-by-parts decay estimates, with explicit constants, for
+    the Fourier integral of a real-valued function on a compact interval at every nonzero real
+    frequency.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -15,7 +16,12 @@ classification:
 sources:
 - title: An Introduction to Harmonic Analysis
   id: https://doi.org/10.1017/CBO9781139165372
-  relationship: formalizes
+  location: Chapter I, Section 4
+  relationship: adapts
+  note: Katznelson bounds Fourier coefficients of periodic functions on the circle by
+    integration by parts (O(1/|n|) under bounded variation, O(|n|^-k) for smoother
+    functions). The results here are adaptations to the Fourier integral over a compact
+    interval at a real frequency, with the endpoint terms in the constants.
   authors:
   - Yitzhak Katznelson
 status:
@@ -24,7 +30,6 @@ status:
   main_results:
   - declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_contDiffOn
   - declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_lipschitzOn
-  - declaration: LeanPool.FourierDecayInterval.integral_mul_cexp_eq_of_hasDerivWithinAt
 automation:
   methods:
   - method: other
