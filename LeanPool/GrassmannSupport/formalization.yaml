@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Minimum support of low-degree Boolean functions on Grassmann graphs
+  description: Finds the exact minimum size of a nonempty degree-at-most-d family of k-dimensional
+    subspaces over a finite field when 2k ≤ n. The proof constructs a nonnegative dual certificate
+    from counts of subspaces with prescribed intersection dimensions. It also gives a sharp sum bound
+    for nonnegative real functions and proves that every minimizing Boolean family is d-intersecting.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05E30
+  - 05D05
+sources:
+- title: Minimum Support of Low-Degree Boolean Functions on Grassmann Graphs
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.25106897
+  type: original-proof
+  location: https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/blob/e58f17ea32c7145521feaf0dbeeabfad40d8ffb3/RESEARCH_NOTE.pdf
+  note: Le, Theorem 1, parts (1)–(3).
+- title: The Structure of Low Degree Boolean Functions on Grassmann Graphs
+  id: https://arxiv.org/abs/2612.11396
+  type: paper
+  relationship: background
+  note: Filmus and Ihringer, Section 7, equation (19).
+- title: The degree of functions in the Johnson and q-Johnson schemes
+  id: https://arxiv.org/abs/2405.07572
+  type: paper
+  relationship: background
+  note: Kiermaier, Mannaert, and Wassermann, Remark 4.5.
+related_formalizations:
+- name: linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632
+  id: https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/tree/e58f17ea32c7145521feaf0dbeeabfad40d8ffb3
+  relationship: adapts
+  note: 'Source revision recorded on import: e58f17ea32c7145521feaf0dbeeabfad40d8ffb3.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GrassmannMinSupport.conjecture_holds
+  - declaration: GrassmannMinSupport.nonneg_sum_ge_gaussBinom_mul
+  - declaration: GrassmannMinSupport.min_support_d_intersecting
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+  notes: The author discloses extensive AI assistance in proof search and Lean formalization.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
