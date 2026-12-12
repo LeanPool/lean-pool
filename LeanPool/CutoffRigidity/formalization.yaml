@@ -40,6 +40,9 @@ project:
     norm of the coordinate metric controls coordinate L² norms and gradients. Every
     element of the Friedrichs form domain admits smooth core approximations whose
     coordinate gradients converge in this chart L² space.
+    Positive-time smoothing gives pointwise transition kernels. On a complete
+    connected manifold, they form a conservative Markov semigroup and satisfy
+    the pointwise Dynkin identity on smooth compactly supported tests.
   authors:
   - Djalil Chafaï
   license: Apache-2.0
@@ -106,6 +109,8 @@ status:
   - declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
   - declaration: CutoffRigidity.Riemann.Diff.chartLocSob_resolvent
   - declaration: CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
+  - declaration: CutoffRigidity.Riemann.Diff.friedrichsKernel_markov_dynkin
+  - declaration: CutoffRigidity.Riemann.Diff.smooth_friedrichsKernel_integral
 automation:
   methods:
   - method: other

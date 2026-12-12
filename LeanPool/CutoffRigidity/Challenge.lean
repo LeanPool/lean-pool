@@ -26,6 +26,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.DiffusionPositivity
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionResolventLaplace
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionTransitionKernel
 public import LeanPool.CutoffRigidity.Friedrichs.FormContraction
+public import LeanPool.CutoffRigidity.Friedrichs.FriedrichsKernel
 public import LeanPool.CutoffRigidity.Friedrichs.Resolvent
 public import LeanPool.CutoffRigidity.Friedrichs.ResolventLaplace
 public import LeanPool.CutoffRigidity.Friedrichs.SemigroupSmoothing
@@ -1181,7 +1182,7 @@ public theorem problem_exists_gradient_limit :
                Filter.atTop (nhds (CutoffRigidity.Riemann.Diff.lpPullLp F hV hμ x₀ u)) :=
   sorry
 
-open Bundle Filter MeasureTheory Set CutCur CutoffRigidity.Riemann.Diff
+open Bundle Filter MeasureTheory ProbabilityTheory Set CutCur CutoffRigidity.Riemann.Diff
 open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal Topology
 
 public theorem problem_exists_chart_weak_gradient :
@@ -1287,4 +1288,24 @@ public theorem problem_smooth_rep_semigroup :
       {t : ℝ≥0} (_ : t ≠ 0) (g : M →₂[μ] ℝ),
       ∃ v : M → ℝ, MSmooth F v ∧
         ((diffFormData F hV hμ).semigroup t g : M → ℝ) =ᵐ[μ] v :=
+  sorry
+
+public theorem problem_friedrichsKernel_markov_dynkin :
+    ∀ (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+      [MeasurableSpace F] [BorelSpace F]
+      {M : Type} [EMetricSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
+      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
+      [MeasurableSpace M] [BorelSpace M]
+      {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
+      (hμ : IsWeightedVolume F μ V)
+      [IsRiemannianManifold 𝓘(ℝ, F) M] [ConnectedSpace M] [CompleteSpace M],
+      (∀ t, IsMarkovKernel (friedrichsKernel F hV hμ t)) ∧
+      (∀ s t, friedrichsKernel F hV hμ (s + t) =
+        friedrichsKernel F hV hμ t ∘ₖ friedrichsKernel F hV hμ s) ∧
+      (∀ t, μ.bind (friedrichsKernel F hV hμ t) = μ) ∧
+      ∀ (f : testSub F M) (x : M) (t : ℝ≥0),
+        ∫ y, (f : M → ℝ) y ∂friedrichsKernel F hV hμ t x = (f : M → ℝ) x +
+          ∫ s in (0 : ℝ)..(t : ℝ),
+            ∫ y, mgenerator F V (f : M → ℝ) y ∂friedrichsKernel F hV hμ s.toNNReal x :=
   sorry
