@@ -330,6 +330,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     name: Check deployment freshness
+    permissions:
+      actions: read
+      contents: read
+      deployments: read
+      pages: read
     outputs:
       deploy: ${{ steps.check.outputs.deploy }}
     steps:
@@ -337,35 +342,92 @@ jobs:
       id: check
       env:
         GH_TOKEN: ${{ github.token }}
-      run: |
+      run: &deployment_freshness_script |
         set -euo pipefail
-        # A re-run of an old run must not replace the site a newer run
-        # published. GitHub reports `succeed` for the commit Pages serves,
-        # so this run is superseded only when that commit belongs to a newer
-        # run. A newer run that is waiting, was cancelled or ended without
-        # publishing has left the site as it was: counting such a run
-        # discarded a finished 25-hour cold run on December 12, 2026.
+        published_run_number() {
+          local commit=$1 query publication run_path run_number run_commit
+          local prefix="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/"
+          # The Pages status is keyed by commit. For a shared commit, also
+          # require the deployment job's URL, which comes from Deploy Pages.
+          # A job that only waited or skipped the action has no such output.
+          query=$(cat <<'GRAPHQL'
+        query($owner: String!, $name: String!, $commit: GitObjectID!) {
+          repository(owner: $owner, name: $name) {
+            object(oid: $commit) { ... on Commit {
+              deployments(first: 20, environments: ["github-pages"],
+                  orderBy: {field: CREATED_AT, direction: DESC}) {
+                pageInfo { hasNextPage }
+                nodes {
+                  statuses(first: 10) {
+                    pageInfo { hasNextPage }
+                    nodes { logUrl environmentUrl }
+                  }
+                }
+              }
+            } }
+          }
+        }
+        GRAPHQL
+          )
+          publication=$(gh api graphql \
+            -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" \
+            -f commit="$commit" -f query="$query" --jq '
+                .data.repository.object.deployments
+                | if .pageInfo.hasNextPage != false or any(.nodes[]; .statuses.pageInfo.hasNextPage != false)
+                  then error("Incomplete Pages deployment history")
+                  else [.nodes[].statuses.nodes[] | select((.environmentUrl // "") != "") | .logUrl][0] // ""
+                  end') || return 1
+          run_path=${publication#"$prefix"}
+          if [[ "$run_path" == "$publication" ]] || ! [[ "$run_path" =~ ^([0-9]+)/job/[0-9]+$ ]]; then
+            echo "::error::Could not identify the Documentation run that published $commit." >&2
+            return 1
+          fi
+          publication=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${BASH_REMATCH[1]}" --jq '
+            select(.path == ".github/workflows/docs-publish.yml" and .head_branch == "main")
+            | "\(.run_number) \(.head_sha)"') || return 1
+          read -r run_number run_commit <<< "$publication"
+          if ! [[ "$run_number" =~ ^[0-9]+$ ]] || [ "$run_commit" != "$commit" ]; then
+            echo "::error::Could not verify the Documentation run that published $commit." >&2
+            return 1
+          fi
+          echo "$run_number"
+        }
+
         created=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)
         runs=$(gh api --paginate --method GET \
           "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
           -f branch=main -f created=">=${created}" -F exclude_pull_requests=true -F per_page=100 \
           --jq '.workflow_runs[] | "\(.run_number) \(.head_sha)"')
-        if ! grep -q "^${GITHUB_RUN_NUMBER} " <<< "$runs" \
+        if ! grep -qx "${GITHUB_RUN_NUMBER} ${GITHUB_SHA}" <<< "$runs" \
           || grep -qv '^[0-9][0-9]* [0-9a-f]\{40\}$' <<< "$runs"; then
           echo "::error::Could not read the Documentation runs on main since this run was created."
           exit 1
         fi
         deploy=true
+        checked_current_commit=false
         while read -r number commit; do
           if (( number <= GITHUB_RUN_NUMBER )); then
             continue
           fi
-          status=$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${commit}" --jq .status)
-          if [ "$status" = succeed ]; then
-            deploy=false
-            echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; run $number has published commit $commit."
-            break
+          if [ "$commit" = "$GITHUB_SHA" ]; then
+            if [ "$checked_current_commit" = true ]; then
+              continue
+            fi
+            checked_current_commit=true
           fi
+          status=$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${commit}" --jq .status)
+          if [ "$status" != succeed ]; then
+            continue
+          fi
+          if [ "$commit" = "$GITHUB_SHA" ]; then
+            publisher=$(published_run_number "$commit")
+            if (( publisher <= GITHUB_RUN_NUMBER )); then
+              continue
+            fi
+          fi
+          deploy=false
+          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; a newer run published commit $commit."
+          break
         done <<< "$runs"
         echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
   deploy:
@@ -376,9 +438,16 @@ jobs:
     if: needs.deployment_freshness.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     name: Deploy documentation
+    permissions:
+      actions: write
+      contents: read
+      deployments: read
+      id-token: write
+      pages: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      # Deploy Pages sets page_url before its polling has confirmed publication.
+      url: ${{ steps.deployment.outcome == 'success' && steps.deployment.outputs.page_url || '' }}
     steps:
     - name: Download documentation artifact
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -419,37 +488,7 @@ jobs:
       id: final-freshness
       env:
         GH_TOKEN: ${{ github.token }}
-      run: |
-        set -euo pipefail
-        # A re-run of an old run must not replace the site a newer run
-        # published. GitHub reports `succeed` for the commit Pages serves,
-        # so this run is superseded only when that commit belongs to a newer
-        # run. A newer run that is waiting, was cancelled or ended without
-        # publishing has left the site as it was: counting such a run
-        # discarded a finished 25-hour cold run on December 12, 2026.
-        created=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)
-        runs=$(gh api --paginate --method GET \
-          "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -f created=">=${created}" -F exclude_pull_requests=true -F per_page=100 \
-          --jq '.workflow_runs[] | "\(.run_number) \(.head_sha)"')
-        if ! grep -q "^${GITHUB_RUN_NUMBER} " <<< "$runs" \
-          || grep -qv '^[0-9][0-9]* [0-9a-f]\{40\}$' <<< "$runs"; then
-          echo "::error::Could not read the Documentation runs on main since this run was created."
-          exit 1
-        fi
-        deploy=true
-        while read -r number commit; do
-          if (( number <= GITHUB_RUN_NUMBER )); then
-            continue
-          fi
-          status=$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${commit}" --jq .status)
-          if [ "$status" = succeed ]; then
-            deploy=false
-            echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; run $number has published commit $commit."
-            break
-          fi
-        done <<< "$runs"
-        echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+      run: *deployment_freshness_script
     - name: Deploy Pages
       id: deployment
       if: steps.final-freshness.outputs.deploy == 'true'
