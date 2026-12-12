@@ -60,7 +60,8 @@ Run `lake update`, then import the project you need, for example `import LeanPoo
 
 ### Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull requests. Suggest projects in
+[Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209).
 
 Every PR, including drafts, gets an advisory compile-cost comment, refreshed
 after pushes. PRs without added or modified Lean files get a no-files report.

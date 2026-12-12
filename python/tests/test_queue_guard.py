@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from lean_pool.queue_guard import challenge_migration, group_changes, separation_errors
+from lean_pool import queue_guard
+from lean_pool.queue_guard import challenge_migration, separation_errors
 
 
 def test_separate_content_and_infrastructure_prs_can_share_batch(
@@ -30,7 +31,11 @@ def test_separate_content_and_infrastructure_prs_can_share_batch(
     (tmp_path / "README.md").write_text("documentation")
     git("add", ".")
     git("commit", "-m", "infrastructure PR")
-    changes = group_changes(tmp_path, base, "HEAD")
+    commits = queue_guard.queue_commits(tmp_path, base, "HEAD")
+    changes = [
+        list(queue_guard.changed_files(tmp_path, f"{commit}^", commit))
+        for commit in commits
+    ]
     assert len(changes) == 2
     assert all(not separation_errors(paths) for paths in changes)
     assert separation_errors([path for paths in changes for path in paths])
@@ -111,3 +116,60 @@ def test_project_formalization_is_allowed_with_content_or_tooling() -> None:
     assert not separation_errors([tooling, metadata])
     assert separation_errors([proof, tooling, metadata]) == [tooling]
     assert separation_errors([proof, "LeanPool/A/sub/formalization.yaml"])
+
+
+@pytest.mark.parametrize(
+    ("files", "accepted"),
+    [
+        ({"README.md": "M"}, False),
+        ({"LeanPool/projects/a.yaml": "A"}, False),
+        ({"LeanPool/A.lean": "D"}, False),
+        ({"LeanPool/A.lean": "R100"}, False),
+        ({"LeanPool/A.lean": "R090"}, True),
+        ({"LeanPool/A.lean": "M"}, True),
+        ({"LeanPool/A.lean": "A"}, True),
+    ],
+)
+def test_contribution_requires_added_or_modified_lean(
+    files: dict[str, str], accepted: bool
+) -> None:
+    """Files must include a Lean contribution for PRs by other users."""
+    assert queue_guard.contributes_lean(files) is accepted
+    queue_guard.check_changes(
+        files, author="Vilin97", legacy=False, base_has_marker=True
+    )
+    if accepted:
+        queue_guard.check_changes(
+            files, author="another_user", legacy=False, base_has_marker=True
+        )
+    else:
+        with pytest.raises(SystemExit, match="must add or modify a Lean file"):
+            queue_guard.check_changes(
+                files, author="another_user", legacy=False, base_has_marker=True
+            )
+
+
+@pytest.mark.parametrize("verified", [True, False])
+def test_queue_attribution_requires_a_github_signed_squash(
+    monkeypatch: pytest.MonkeyPatch, verified: bool
+) -> None:
+    """Resolve the PR submitter through GitHub before applying the exemption."""
+    responses = {
+        "repos/owner/repo/commits/sha": {
+            "commit": {
+                "message": "Maintenance (#42)\n\nDetails",
+                "verification": {"verified": verified},
+            },
+            "committer": {"login": "web-flow"},
+        },
+        "repos/owner/repo/pulls/42": {
+            "base": {"repo": {"full_name": "Owner/repo"}},
+            "user": {"login": "Vilin97"},
+        },
+    }
+    monkeypatch.setattr(queue_guard, "github_json", responses.__getitem__)
+    if verified:
+        assert queue_guard.queue_author("owner/repo", "sha") == "Vilin97"
+    else:
+        with pytest.raises(ValueError, match="Cannot identify a GitHub squash"):
+            queue_guard.queue_author("owner/repo", "sha")

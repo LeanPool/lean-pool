@@ -1,8 +1,0 @@
-# Codex import queue.
-#
-# Run with:
-#   scripts/run-import-queue.sh --agent codex --jobs 1 --urls-file candidates/codex-queue.txt --ci-timeout 0
-#
-# This queue contains clearly licensed shortlist entries and is disjoint from
-# candidates/claude-queue.txt. Very large projects and no-license projects are
-# intentionally left out for manual scheduling.

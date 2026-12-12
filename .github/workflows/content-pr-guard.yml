@@ -42,89 +42,31 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.merge_group.base_sha }}
           HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
           PYTHONPATH=python python3 -m lean_pool.queue_guard
           --base "$BASE_SHA" --head "$HEAD_SHA"
 
-      - name: Reject mixed content and non-content changes
+      - name: Check the submitted PR
         if: github.event_name != 'merge_group'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           set -euo pipefail
-          files="$(gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename')"
-          echo "Files changed in this PR:"
-          printf '%s\n' "$files" | sed 's/^/  /'
-          echo
-
-          base=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq '.base.sha')
-          content_re='^(LeanPool\.lean|LeanPool/.+\.lean|LeanPool/projects\.yml|LeanPool/projects/[A-Za-z0-9_-]+\.yaml)$'
-          if ! git cat-file -e "$base:LeanPool/projects.yml" 2>/dev/null \
-            && printf '%s\n' "$files" | grep -qx 'LeanPool.lean'; then
-            echo '::error::LeanPool.lean is fixed; PRs must not edit the shared root.'
-            exit 1
-          fi
-          content="$(printf '%s\n' "$files" | { grep -E "$content_re" || true; })"
-          # Project formalization records can accompany content or metadata tooling.
-          formalization_re='^LeanPool/[^/]+/formalization\.yaml$'
-          non_content="$(printf '%s\n' "$files" | { grep -vE "$content_re|$formalization_re" || true; })"
-
-          if [ -n "$content" ] && [ -n "$non_content" ]; then
-            if printf '%s\n' "$files" | PYTHONPATH=python python3 -m lean_pool.queue_guard \
-              --base "$base" --check-challenge-migration; then
-              echo "✓ One-time Challenge/Submission migration."
-              exit 0
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            if [[ ! "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+              echo '::error::Expected a numeric pull request number.'
+              exit 1
             fi
-
-            bump_metadata_re='^(lean-toolchain|lakefile\.toml|lake-manifest\.json|docbuild/(lean-toolchain|lakefile\.toml|lake-manifest\.json)|\.github/workflows/content-pr-guard\.yml)$'
-            non_bump_metadata="$(printf '%s\n' "$non_content" | { grep -vE "$bump_metadata_re" || true; })"
-            bump_metadata="$(printf '%s\n' "$non_content" | { grep -E "$bump_metadata_re" || true; })"
-
-            if [ -n "$bump_metadata" ] && [ -z "$non_bump_metadata" ]; then
-              echo "✓ Content plus Lean/lake version-bump metadata."
-              echo "Allowed bump metadata files:"
-              while IFS= read -r f; do
-                [ -n "$f" ] || continue
-                echo "  - $f"
-              done <<< "$bump_metadata"
-              exit 0
-            fi
-
-            echo "::error::This PR mixes content and non-content changes."
-            echo "Content files may be changed only in content-only PRs:"
-            echo "  - LeanPool/**/*.lean"
-            echo "  - LeanPool/projects/*.yaml"
-            echo "(Exception: a version bump may also touch lean-toolchain,"
-            echo " lake-manifest.json, and lakefile.toml.)"
-            echo
-            echo "Lean/lake bump PRs may additionally change only:"
-            echo "  - lean-toolchain"
-            echo "  - lakefile.toml"
-            echo "  - lake-manifest.json"
-            echo "  - docbuild/lean-toolchain"
-            echo "  - docbuild/lakefile.toml"
-            echo "  - docbuild/lake-manifest.json"
-            echo
-            echo "Content files in this PR:"
-            while IFS= read -r f; do
-              [ -n "$f" ] || continue
-              echo "  - $f"
-            done <<< "$content"
-            echo
-            echo "Non-content files in this PR:"
-            while IFS= read -r f; do
-              [ -n "$f" ] || continue
-              echo "  - $f"
-              echo "::error file=$f::mixed with LeanPool content; split content and non-content changes into separate PRs"
-            done <<< "$non_bump_metadata"
-            exit 1
+            metadata=$(gh api "repos/$REPO/pulls/$PR_NUMBER" \
+              --jq '[.base.sha, .head.sha, .user.login] | @tsv')
+            IFS=$'\t' read -r BASE_SHA HEAD_SHA PR_AUTHOR <<< "$metadata"
+            git fetch --no-tags origin "$BASE_SHA" "refs/pull/$PR_NUMBER/head"
           fi
-          if [ -n "$content" ] && [ -n "$non_content" ]; then
-            echo "✓ Version-bump PR: content alongside toolchain/manifest only."
-          elif [ -n "$content" ]; then
-            echo "✓ Content-only PR."
-          else
-            echo "✓ Non-content-only PR."
-          fi
+          PYTHONPATH=python python3 -m lean_pool.queue_guard \
+            --base "$BASE_SHA" --head "$HEAD_SHA" --author "$PR_AUTHOR"
