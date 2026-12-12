@@ -104,6 +104,17 @@ def snap15BChunk0 : List (List Int) := [
 /-- Clenshaw state matrix B after 15 steps. -/
 def snap15B : List (List Int) := snap15BChunk0
 
+section ClenshawCheckpoints
+
+private abbrev CheckpointState := List (List Int) × List (List Int)
+
+-- Boolean equality traverses the matrices without building an equality proof for each cell.
+@[instance_reducible]
+private def checkpointDecidableEq : DecidableEq CheckpointState :=
+  fun first second => decidable_of_iff ((first == second) = true) beq_iff_eq
+
+attribute [local instance] checkpointDecidableEq
+
 theorem h_snap15 : clenshawAdvance 0 15 ([], []) = (snap15A, snap15B) := by decide +kernel
 theorem h_snap25 : clenshawAdvance 15 10 (snap15A, snap15B) = (snap25A, snap25B) := by
   decide +kernel
@@ -112,10 +123,76 @@ theorem h_snap40 : clenshawAdvance 25 15 (snap25A, snap25B) = (snap40A, snap40B)
 theorem h_snap50 : clenshawAdvance 40 10 (snap40A, snap40B) = (snap50A, snap50B) := by
   decide +kernel
 theorem h_snap58 : clenshawAdvance 50 8 (snap50A, snap50B) = (snap58A, snap58B) := by decide +kernel
-theorem h_snap65 : clenshawAdvance 58 7 (snap58A, snap58B) = (snap65A, snap65B) := by decide +kernel
-theorem h_snap71 : clenshawAdvance 65 6 (snap65A, snap65B) = (snap71A, snap71B) := by decide +kernel
-theorem h_snap76 : clenshawAdvance 71 5 (snap71A, snap71B) = (snap76A, snap76B) := by decide +kernel
-theorem h_snap80 : clenshawAdvance 76 4 (snap76A, snap76B) = (snap80A, snap80B) := by decide +kernel
+
+private def takeCheckpointRows (count : Nat) (state : CheckpointState) : CheckpointState :=
+  (state.1.take count, state.2.take count)
+
+private def dropCheckpointRows (count : Nat) (state : CheckpointState) : CheckpointState :=
+  (state.1.drop count, state.2.drop count)
+
+private theorem list_eq_of_take_drop {α : Type} {left right : List α} {count : Nat}
+    (prefixEquality : left.take count = right.take count)
+    (suffixEquality : left.drop count = right.drop count) : left = right := by
+  rw [← List.take_append_drop count left, prefixEquality, suffixEquality, List.take_append_drop]
+
+private theorem checkpoint_eq_of_rows {left right : CheckpointState} {count : Nat}
+    (prefixEquality : takeCheckpointRows count left = takeCheckpointRows count right)
+    (suffixEquality : dropCheckpointRows count left = dropCheckpointRows count right) : left = right :=
+  Prod.ext
+    (list_eq_of_take_drop (congrArg Prod.fst prefixEquality) (congrArg Prod.fst suffixEquality))
+    (list_eq_of_take_drop (congrArg Prod.snd prefixEquality) (congrArg Prod.snd suffixEquality))
+
+-- The later matrices have more entries in their first rows. Check a shorter prefix and
+-- the remaining rows in separate kernel reductions to bound the live reduction cache.
+private theorem snap65_rows_prefix :
+    takeCheckpointRows 21 (clenshawAdvance 58 7 (snap58A, snap58B)) =
+      takeCheckpointRows 21 (snap65A, snap65B) := by decide +kernel
+
+private theorem snap65_rows_suffix :
+    dropCheckpointRows 21 (clenshawAdvance 58 7 (snap58A, snap58B)) =
+      dropCheckpointRows 21 (snap65A, snap65B) := by decide +kernel
+
+theorem h_snap65 : clenshawAdvance 58 7 (snap58A, snap58B) = (snap65A, snap65B) := by
+  as_aux_lemma =>
+    exact checkpoint_eq_of_rows snap65_rows_prefix snap65_rows_suffix
+
+private theorem snap71_rows_prefix :
+    takeCheckpointRows 23 (clenshawAdvance 65 6 (snap65A, snap65B)) =
+      takeCheckpointRows 23 (snap71A, snap71B) := by decide +kernel
+
+private theorem snap71_rows_suffix :
+    dropCheckpointRows 23 (clenshawAdvance 65 6 (snap65A, snap65B)) =
+      dropCheckpointRows 23 (snap71A, snap71B) := by decide +kernel
+
+theorem h_snap71 : clenshawAdvance 65 6 (snap65A, snap65B) = (snap71A, snap71B) := by
+  as_aux_lemma =>
+    exact checkpoint_eq_of_rows snap71_rows_prefix snap71_rows_suffix
+
+private theorem snap76_rows_prefix :
+    takeCheckpointRows 25 (clenshawAdvance 71 5 (snap71A, snap71B)) =
+      takeCheckpointRows 25 (snap76A, snap76B) := by decide +kernel
+
+private theorem snap76_rows_suffix :
+    dropCheckpointRows 25 (clenshawAdvance 71 5 (snap71A, snap71B)) =
+      dropCheckpointRows 25 (snap76A, snap76B) := by decide +kernel
+
+theorem h_snap76 : clenshawAdvance 71 5 (snap71A, snap71B) = (snap76A, snap76B) := by
+  as_aux_lemma =>
+    exact checkpoint_eq_of_rows snap76_rows_prefix snap76_rows_suffix
+
+private theorem snap80_rows_prefix :
+    takeCheckpointRows 26 (clenshawAdvance 76 4 (snap76A, snap76B)) =
+      takeCheckpointRows 26 (snap80A, snap80B) := by decide +kernel
+
+private theorem snap80_rows_suffix :
+    dropCheckpointRows 26 (clenshawAdvance 76 4 (snap76A, snap76B)) =
+      dropCheckpointRows 26 (snap80A, snap80B) := by decide +kernel
+
+theorem h_snap80 : clenshawAdvance 76 4 (snap76A, snap76B) = (snap80A, snap80B) := by
+  as_aux_lemma =>
+    exact checkpoint_eq_of_rows snap80_rows_prefix snap80_rows_suffix
+
+end ClenshawCheckpoints
 
 /-- Common denominator of the bivariate kernel coefficients. -/
 def DDen : Int := qDenSq * (2 ^ 81 : Int)

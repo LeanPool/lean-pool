@@ -154,19 +154,95 @@ def checkChunkLoop (approx : List Int) :
     let ok := Int.natAbs (S56 * numR - denR * appR) ≤ Int.natAbs denR
     ok && checkChunkLoop approx rem (r + 1) powNext st2rp1
 
+/-- Check the zeroth moment and initialize the chosen moment recurrence. -/
+def checkMomChunkWith
+    (loop : Nat → Nat → Int → List (Int × Int × Int × Int) → Bool)
+    (lo hi : Nat) (approx : List Int) : Bool :=
+  let pairs := edgeChunkPairs lo hi
+  let numerator := 2 * sumList (pairs.map fun (edge, weight) => weight * edge)
+  let denominator : Int := 256000
+  let ok := Int.natAbs (S56 * numerator - denominator * approx.getD 0 0) ≤ Int.natAbs denominator
+  let state := pairs.map fun (edge, weight) => (edge, weight, (1 : Int), edge)
+  ok && loop 80 1 256 state
+
 /-- Check the rounded Chebyshev moments contributed by one block of weight bins. -/
 def checkMomChunk (lo hi : Nat) (approx : List Int) : Bool :=
-  let pairs := edgeChunkPairs lo hi
-  let num0 := 2 * sumList (pairs.map fun (e, w) => w * e)
-  let den0 : Int := 256000
-  let ok0 := Int.natAbs (S56 * num0 - den0 * approx.getD 0 0) ≤ Int.natAbs den0
-  let st0 := pairs.map fun (e, w) => (e, w, (1 : Int), e)
-  ok0 && checkChunkLoop approx 80 1 256 st0
+  checkMomChunkWith (checkChunkLoop approx) lo hi approx
+
+private abbrev MomentEdgeState := Int × Int × Int × Int
+
+/-- Advance each edge twice and accumulate its contribution to the new moment numerator. -/
+private def momentStep (r : Int) : List MomentEdgeState → Int × List MomentEdgeState
+  | [] => (0, [])
+  | (edge, weight, previous, current) :: rest =>
+    let twiceEdge := 2 * edge
+    let middle := twiceEdge * current - 65536 * previous
+    let next := twiceEdge * middle - 65536 * current
+    let term := weight * ((2 * r - 1) * next - (2 * r + 1) * 65536 * current)
+    let tail := momentStep r rest
+    (term + tail.1, (edge, weight, middle, next) :: tail.2)
+
+private theorem momentStep_eq (r : Int) (state : List MomentEdgeState) :
+    momentStep r state =
+      let step := fun (edge, weight, previous, current) =>
+        (edge, weight, current, 2 * edge * current - 65536 * previous)
+      let next := (state.map step).map step
+      (sumList ((state.zip next).map fun ((_, w, _, previous), (_, _, _, current)) =>
+        w * ((2 * r - 1) * current - (2 * r + 1) * 65536 * previous)), next) := by
+  induction state with
+  | nil => rfl
+  | cons entry rest ih =>
+    rcases entry with ⟨edge, weight, previous, current⟩
+    simp only [momentStep, ih, List.map_cons, List.zip_cons_cons, sumList]
+
+/-- Check the moment recurrence using one traversal of the edge state per step. -/
+private def checkMomentLoop (approx : List Int) :
+    Nat → Nat → Int → List MomentEdgeState → Bool
+  | 0, _, _, _ => true
+  | remaining + 1, r, scale, state =>
+    let result := momentStep r state
+    let nextScale := scale * 65536
+    let denominator : Int := 1000 * (2 * (r : Int) + 1) * (2 * (r : Int) - 1) * nextScale
+    let ok := Int.natAbs (S56 * result.1 - denominator * approx.getD r 0) ≤ Int.natAbs denominator
+    ok && checkMomentLoop approx remaining (r + 1) nextScale result.2
+
+private theorem checkMomentLoop_eq (approx : List Int) (remaining r : Nat) (scale : Int)
+    (state : List MomentEdgeState) :
+    checkMomentLoop approx remaining r scale state =
+      checkChunkLoop approx remaining r scale state := by
+  induction remaining generalizing r scale state with
+  | zero => rfl
+  | succ remaining ih =>
+    simp only [checkMomentLoop, momentStep_eq, ih]
+    rfl
+
+/-- Replay the moment chunk using the fused edge traversal. -/
+private def checkMomChunkFused (lo hi : Nat) (approx : List Int) : Bool :=
+  checkMomChunkWith (checkMomentLoop approx) lo hi approx
+
+private theorem checkMomChunkFused_eq (lo hi : Nat) (approx : List Int) :
+    checkMomChunkFused lo hi approx = checkMomChunk lo hi approx := by
+  have loop_eq : checkMomentLoop approx = checkChunkLoop approx := by
+    funext remaining r scale state
+    exact checkMomentLoop_eq approx remaining r scale state
+  unfold checkMomChunkFused checkMomChunk
+  rw [loop_eq]
+
+section MomentChecks
+
+@[instance_reducible]
+private def checkMomChunkDecidable (lo hi : Nat) (approx : List Int) :
+    Decidable (checkMomChunk lo hi approx = true) :=
+  decidable_of_iff (checkMomChunkFused lo hi approx = true) (by rw [checkMomChunkFused_eq])
+
+attribute [local instance] checkMomChunkDecidable
 
 theorem h_mom_chunk0 : checkMomChunk 0 20 momChunk0 = true := by decide +kernel
 theorem h_mom_chunk1 : checkMomChunk 20 40 momChunk1 = true := by decide +kernel
 theorem h_mom_chunk2 : checkMomChunk 40 60 momChunk2 = true := by decide +kernel
 theorem h_mom_chunk3 : checkMomChunk 60 78 momChunk3 = true := by decide +kernel
+
+end MomentChecks
 
 /-- Combine the 4 chunk bounds (each `≤ 2^-56`, total `≤ 2^-54`) with the `x = 1` endpoint term
 and verify `|chunkSum + endTerm - momApprox[r]/2^52| ≤ 3 / 2^54`, giving total error `≤ 2^-52`. -/
