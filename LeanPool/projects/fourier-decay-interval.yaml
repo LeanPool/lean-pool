@@ -1,0 +1,47 @@
+slug: fourier-decay-interval
+title: Fourier decay on a compact interval
+summary: Proves the classical integration-by-parts decay estimates for the Fourier transform
+  of a function on a compact interval, with explicit constants. A Lipschitz function has
+  transform O(1/|ω|), and a C^p function whose p-th derivative is Lipschitz and whose lower
+  derivatives vanish at both ends has transform O(|ω|^-(p+1)).
+branch: harmonic analysis
+entry_module: LeanPool.FourierDecayInterval
+authors:
+- Michel Hua
+source:
+  title: An Introduction to Harmonic Analysis
+  authors:
+  - Yitzhak Katznelson
+  doi: 10.1017/CBO9781139165372
+  github_repo: mycaule/lean-pool
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_contDiffOn
+- LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_lipschitzOn
+- LeanPool.FourierDecayInterval.integral_mul_cexp_eq_of_hasDerivWithinAt
+main_results:
+- declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_contDiffOn
+  informal: If h is C^p on [a, b], its p-th derivative is K-Lipschitz there, and its
+    derivatives of order below p vanish at a and b, then for ω ≠ 0 the integral of
+    h(y) e^{iωy} over [a, b] has norm at most
+    2 (|h^(p)(a)| + |h^(p)(b)| + K (b - a)) / |ω|^(p+1).
+  source_ref: Katznelson, Chapter I, Section 4
+- declaration: LeanPool.FourierDecayInterval.norm_integral_mul_cexp_le_of_lipschitzOn
+  informal: If h is K-Lipschitz on [a, b], then for ω ≠ 0 the integral of h(y) e^{iωy}
+    over [a, b] has norm at most 2 (|h(a)| + |h(b)| + K (b - a)) / |ω|, by one
+    integration by parts for absolutely continuous functions.
+  source_ref: Katznelson, Chapter I, Section 4
+- declaration: LeanPool.FourierDecayInterval.integral_mul_cexp_eq_of_hasDerivWithinAt
+  informal: If h is C^1 on [a, b] and vanishes at both ends, its Fourier integral over
+    [a, b] equals -(iω)^-1 times that of h'.
+  source_ref: Katznelson, Chapter I, Section 4
+tags:
+- fourier-analysis
+- integration-by-parts
+- harmonic-analysis
+msc:
+- 42A38
+- 42A16
+- 26A46
