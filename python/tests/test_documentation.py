@@ -1299,54 +1299,68 @@ def test_unknown_newest_run_is_not_run_again(
 
 
 DEPLOY_GUARD_FAKE_GH = """#!/bin/sh
-# Stands in for gh: the Pages settings and the relation of two commits.
-case "$2" in
-  repos/LeanPool/lean-pool/pages) answer='{"html_url": "https://pages.test/pool/"}' ;;
-  "repos/LeanPool/lean-pool/compare/$RUN_COMMIT...$PUBLISHED")
-    echo "$2" >> "$CALLS"
-    [ -n "$RELATION" ] || exit 1
-    answer="{\\"status\\": \\"$RELATION\\"}" ;;
-  *) echo "unexpected gh call: $*" >&2; exit 2 ;;
-esac
-[ "$1 $3" = "api --jq" ] || exit 2
-printf '%s' "$answer" | jq -r "$4"
-"""
-DEPLOY_GUARD_FAKE_CURL = """#!/bin/sh
-# Stands in for curl: serves the site's record of its source commit.
+# Stands in for gh: answers from files and applies the caller's --jq program.
+program=
 for argument in "$@"; do
-  if [ "$previous" = --output ]; then output=$argument; fi
+  if [ "$previous" = --jq ]; then program=$argument; fi
   previous=$argument
 done
-[ "$argument" = https://pages.test/pool/SOURCE_SHA ] || exit 2
-[ "$HTTP_STATUS" != unreachable ] || exit 7
-printf '%s\\n' "$PUBLISHED" > "$output"
-printf '%s' "$HTTP_STATUS"
+case " $* " in
+  *" repos/LeanPool/lean-pool/actions/runs/7100 "*) pages=$FIXTURES/run.json ;;
+  *" repos/LeanPool/lean-pool/actions/workflows/docs-publish.yml/runs "*)
+    case " $* " in *" branch=main "*) ;; *) exit 2 ;; esac
+    # History older than the asking run is never requested.
+    case " $* " in *" created=>=2026-12-11T00:08:46Z "*) ;; *) exit 2 ;; esac
+    case " $* " in
+      *" --paginate "*) pages=$(ls "$FIXTURES"/runs-*.json) ;;
+      *) pages=$FIXTURES/runs-1.json ;;
+    esac ;;
+  *" repos/LeanPool/lean-pool/pages/deployments/"*)
+    commit=${*#*pages/deployments/}
+    pages=$FIXTURES/status-${commit%% *}.json ;;
+  *) echo "unexpected gh call: $*" >&2; exit 2 ;;
+esac
+for page in $pages; do
+  [ -f "$page" ] || exit 1
+  jq -r "$program" "$page" || exit 1
+done
+"""
+# Nothing but GitHub's own record is evidence: the site is not asked.
+DEPLOY_GUARD_FAKE_CURL = """#!/bin/sh
+echo "$@" >> "$FIXTURES/curl-calls"
+exit 2
 """
 DEPLOY_GUARDS = [("deployment_freshness", "check"), ("deploy", "final-freshness")]
-RUN_COMMIT = "7" * 40
-OTHER_COMMIT = "3" * 40
+
+
+def _commit(number: int) -> str:
+    """Return the commit that documentation run ``number`` was dispatched on."""
+    return f"{number:040x}"
 
 
 def _deploy_guard(
     tmp_path: Path,
     guard: tuple[str, str],
+    runs: list[int] | list[list[int]] | str,
+    statuses: dict[int, str | None] | None = None,
     *,
-    published: str = OTHER_COMMIT,
-    relation: str = "",
-    http_status: str = "200",
-) -> tuple[int, str, list[str]]:
-    """Run one of the two deployment guards with a fake ``gh`` and ``curl``.
+    created: str | None = "2026-12-11T00:08:46Z",
+) -> tuple[int, str]:
+    """Run one of run 71's two deployment guards with a fake ``gh``.
 
     Args:
-        tmp_path: Directory for the fakes, their record and the step's output.
+        tmp_path: Directory for the fake, its answers and the step's output.
         guard: Job and step identifier of the guard.
-        published: What the site serves as its source commit.
-        relation: How GitHub places the published commit relative to the
-            run's: ``ahead``, ``behind`` or ``diverged``. Empty fails the request.
-        http_status: Status of the request to the site, or ``unreachable``.
+        runs: Numbers of the documentation runs on ``main`` created since run
+            71, newest first, as one page or as several pages, or the raw
+            answer to the request for them.
+        statuses: Pages deployment status of a run's commit; a commit that is
+            not listed was never published. ``None`` fails the request.
+        created: Creation time GitHub reports for run 71, or ``None`` to fail
+            the request.
 
     Returns:
-        The step's exit status, its outputs and the comparisons it requested.
+        The step's exit status and what it wrote to its outputs.
     """
     workflows = Path(__file__).resolve().parents[2] / ".github/workflows"
     job, identifier = guard
@@ -1362,114 +1376,118 @@ def _deploy_guard(
     ]:
         (binaries / name).write_text(script)
         (binaries / name).chmod(0o755)
+    if created is not None:
+        (tmp_path / "run.json").write_text(json.dumps({"created_at": created}))
+    if isinstance(runs, str):
+        (tmp_path / "runs-1.json").write_text(runs)
+    else:
+        pages = runs if runs and isinstance(runs[0], list) else [runs]
+        for index, page in enumerate(pages, start=1):
+            listed = [
+                {"run_number": number, "head_sha": _commit(number)} for number in page
+            ]
+            (tmp_path / f"runs-{index}.json").write_text(
+                json.dumps({"total_count": 200, "workflow_runs": listed})
+            )
+        for number in {number for page in pages for number in page}:
+            status = (statuses or {}).get(number, "")
+            if status is not None:
+                (tmp_path / f"status-{_commit(number)}.json").write_text(
+                    json.dumps({"status": status})
+                )
     output = tmp_path / "output"
     output.write_text("")
-    calls = tmp_path / "calls"
-    calls.write_text("")
     result = subprocess.run(
         ["bash", "-c", step["run"]],
         env={
             "PATH": f"{binaries}:/usr/bin:/bin",
-            "TMPDIR": str(tmp_path),
             "GITHUB_REPOSITORY": "LeanPool/lean-pool",
             "GITHUB_RUN_NUMBER": "71",
-            "GITHUB_SHA": RUN_COMMIT,
+            "GITHUB_RUN_ID": "7100",
+            "GITHUB_SHA": _commit(71),
             "GITHUB_OUTPUT": str(output),
-            "RUN_COMMIT": RUN_COMMIT,
-            "PUBLISHED": published,
-            "RELATION": relation,
-            "HTTP_STATUS": http_status,
-            "CALLS": str(calls),
+            "FIXTURES": str(tmp_path),
         },
         capture_output=True,
         text=True,
         check=False,
     )
-    return result.returncode, output.read_text(), calls.read_text().splitlines()
-
-
-@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
-def test_finished_run_publishes_over_an_older_site(
-    tmp_path: Path, guard: tuple[str, str]
-) -> None:
-    """Run 71 finished after 25 hours while run 72 only waited, and published nothing.
-
-    Whatever newer runs exist and however they ended, a site built from an
-    earlier commit is replaced: a newer run that succeeded with its deployment
-    skipped has left that older site in place.
-    """
-    status, output, calls = _deploy_guard(tmp_path, guard, relation="behind")
-    assert (status, output) == (0, "deploy=true\n")
-    assert len(calls) == 1
-
-
-@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
-def test_older_run_does_not_replace_a_site_built_from_a_later_commit(
-    tmp_path: Path, guard: tuple[str, str]
-) -> None:
-    """A re-run of an old run must not undo a newer publication.
-
-    The site itself is the evidence, so the newer run may have failed its
-    verification, or lost its runner, after the site was published.
-    """
-    status, output, _ = _deploy_guard(tmp_path, guard, relation="ahead")
-    assert (status, output) == (0, "deploy=false\n")
+    assert not (tmp_path / "curl-calls").exists()
+    return result.returncode, output.read_text()
 
 
 @pytest.mark.parametrize("guard", DEPLOY_GUARDS)
 @pytest.mark.parametrize(
-    ("published", "relation", "http_status", "comparisons"),
+    ("runs", "statuses"),
     [
-        # The same commit again, for instance a re-run of the newest run.
-        (RUN_COMMIT, "", "200", 0),
-        # A site built outside this history is not a newer one.
-        (OTHER_COMMIT, "diverged", "200", 1),
-        # A site that records no commit holds nothing newer to lose.
-        ("<html>Not Found</html>", "", "404", 0),
+        # Run 72 waited while run 71 finished its 25-hour cold analysis.
+        ([72, 71], {}),
+        ([71], {}),
+        # Run 71's own earlier attempt published; no newer run has.
+        ([73, 72, 71], {71: "succeed"}),
+        # A newer run is publishing, or its publication failed.
+        ([72, 71], {72: "deployment_in_progress"}),
+        ([72, 71], {72: "deployment_failed"}),
     ],
 )
-def test_site_without_a_later_commit_is_replaced(
-    tmp_path: Path,
-    guard: tuple[str, str],
-    published: str,
-    relation: str,
-    http_status: str,
-    comparisons: int,
+def test_newer_run_that_published_nothing_does_not_discard_a_finished_site(
+    tmp_path: Path, guard: tuple[str, str], runs: list[int], statuses: dict
 ) -> None:
-    """Only a later commit on the site supersedes a run."""
-    status, output, calls = _deploy_guard(
-        tmp_path, guard, published=published, relation=relation, http_status=http_status
-    )
-    assert (status, output) == (0, "deploy=true\n")
-    assert len(calls) == comparisons
+    """A run that waits, was cancelled or skipped its deployment changed no site.
+
+    How the newer run ended is not asked: run 71 itself ended successfully
+    with its deployment skipped.
+    """
+    assert _deploy_guard(tmp_path, guard, runs, statuses) == (0, "deploy=true\n")
 
 
 @pytest.mark.parametrize("guard", DEPLOY_GUARDS)
 @pytest.mark.parametrize(
-    ("published", "relation", "http_status"),
+    ("runs", "statuses"),
     [
-        (OTHER_COMMIT, "behind", "503"),
-        (OTHER_COMMIT, "behind", "unreachable"),
-        ("<html>maintenance</html>", "behind", "200"),
-        ("", "behind", "200"),
-        (OTHER_COMMIT[:12], "behind", "200"),
-        # The comparison fails, or answers something that is no relation.
-        (OTHER_COMMIT, "", "200"),
-        (OTHER_COMMIT, "null", "200"),
-        (OTHER_COMMIT, "identical", "200"),
+        # However the newer run ended afterwards, and whatever the site's
+        # cache still serves, GitHub records its publication.
+        ([72, 71], {72: "succeed"}),
+        ([73, 72, 71], {72: "succeed"}),
+        # The newer run is on a later page of the answer.
+        ([[73, 72], [74, 71]], {74: "succeed"}),
     ],
 )
-def test_unread_site_stops_the_deployment(
+def test_older_run_does_not_replace_a_site_a_newer_run_published(
+    tmp_path: Path, guard: tuple[str, str], runs: list, statuses: dict
+) -> None:
+    """A re-run of an old run must not put its older site over a newer one."""
+    assert _deploy_guard(tmp_path, guard, runs, statuses) == (0, "deploy=false\n")
+
+
+@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
+@pytest.mark.parametrize(
+    ("runs", "statuses", "created"),
+    [
+        ([72, 71], {72: "succeed"}, None),
+        ("{}", {}, "2026-12-11T00:08:46Z"),
+        ("", {}, "2026-12-11T00:08:46Z"),
+        # The answer must contain the run that asks, or it was not read.
+        ([73, 72], {}, "2026-12-11T00:08:46Z"),
+        # A run without a commit cannot be checked.
+        (
+            '{"workflow_runs": [{"run_number": 72}, {"run_number": 71}]}',
+            {},
+            "2026-12-11T00:08:46Z",
+        ),
+        # The newer run's publication cannot be read.
+        ([72, 71], {72: None}, "2026-12-11T00:08:46Z"),
+    ],
+)
+def test_unread_runs_stop_the_deployment(
     tmp_path: Path,
     guard: tuple[str, str],
-    published: str,
-    relation: str,
-    http_status: str,
+    runs: list[int] | str,
+    statuses: dict,
+    created: str | None,
 ) -> None:
-    """Without the published commit the step cannot tell a superseded run."""
-    status, output, _ = _deploy_guard(
-        tmp_path, guard, published=published, relation=relation, http_status=http_status
-    )
+    """Without the answer the step cannot tell a superseded run, so it fails."""
+    status, output = _deploy_guard(tmp_path, guard, runs, statuses, created=created)
     assert status != 0
     assert output == ""
 
@@ -1490,12 +1508,6 @@ def test_both_deployment_guards_ask_the_same_question() -> None:
     assert deploy["if"] == "needs.deployment_freshness.outputs.deploy == 'true'"
     publish = next(step for step in deploy["steps"] if step.get("id") == "deployment")
     assert publish["if"] == "steps.final-freshness.outputs.deploy == 'true'"
-    # The guards read the record that the deployment itself checks and publishes.
-    validation = next(
-        step for step in deploy["steps"] if "site/SOURCE_SHA" in step.get("run", "")
-    )
-    assert 'test "$(cat site/SOURCE_SHA)" = "$GITHUB_SHA"' in validation["run"]
-    assert deploy["steps"].index(validation) < deploy["steps"].index(publish)
 
 
 def test_stage_job_outlasts_its_analysis_allowance() -> None:
