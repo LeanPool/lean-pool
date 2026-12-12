@@ -333,23 +333,27 @@ jobs:
     outputs:
       deploy: ${{ steps.check.outputs.deploy }}
     steps:
-    - name: Compare with latest Documentation run
+    - name: Compare with the newest successful Documentation run
       id: check
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
-        latest_run=$(gh api --method GET \
+        # Runs of this workflow take turns, so a newer run that is waiting,
+        # running or cancelled has published nothing. Only a newer run that
+        # succeeded supersedes this one: counting a waiting run discarded a
+        # finished 25-hour cold run on December 12, 2026.
+        published_run=$(gh api --method GET \
           "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=1 \
-          --jq '.workflow_runs[0].run_number')
-        if ! [[ "$latest_run" =~ ^[0-9]+$ ]]; then
-          echo "::error::Could not determine the latest Documentation run on main."
+          -f branch=main -f status=success -F exclude_pull_requests=true -F per_page=1 \
+          --jq 'if .total_count == 0 then 0 else .workflow_runs[0].run_number end')
+        if ! [[ "$published_run" =~ ^[0-9]+$ ]]; then
+          echo "::error::Could not determine the newest successful Documentation run on main."
           exit 1
         fi
-        if (( latest_run > GITHUB_RUN_NUMBER )); then
+        if (( published_run > GITHUB_RUN_NUMBER )); then
           echo "deploy=false" >> "$GITHUB_OUTPUT"
-          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; main has run $latest_run."
+          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; run $published_run on main has succeeded."
         else
           echo "deploy=true" >> "$GITHUB_OUTPUT"
         fi
@@ -406,17 +410,21 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
-        latest_run=$(gh api --method GET \
+        # Runs of this workflow take turns, so a newer run that is waiting,
+        # running or cancelled has published nothing. Only a newer run that
+        # succeeded supersedes this one: counting a waiting run discarded a
+        # finished 25-hour cold run on December 12, 2026.
+        published_run=$(gh api --method GET \
           "repos/${GITHUB_REPOSITORY}/actions/workflows/docs-publish.yml/runs" \
-          -f branch=main -F exclude_pull_requests=true -F per_page=1 \
-          --jq '.workflow_runs[0].run_number')
-        if ! [[ "$latest_run" =~ ^[0-9]+$ ]]; then
-          echo "::error::Could not determine the latest Documentation run on main."
+          -f branch=main -f status=success -F exclude_pull_requests=true -F per_page=1 \
+          --jq 'if .total_count == 0 then 0 else .workflow_runs[0].run_number end')
+        if ! [[ "$published_run" =~ ^[0-9]+$ ]]; then
+          echo "::error::Could not determine the newest successful Documentation run on main."
           exit 1
         fi
-        if (( latest_run > GITHUB_RUN_NUMBER )); then
+        if (( published_run > GITHUB_RUN_NUMBER )); then
           echo "deploy=false" >> "$GITHUB_OUTPUT"
-          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; main has run $latest_run."
+          echo "::notice::Skipping superseded Documentation run $GITHUB_RUN_NUMBER; run $published_run on main has succeeded."
         else
           echo "deploy=true" >> "$GITHUB_OUTPUT"
         fi

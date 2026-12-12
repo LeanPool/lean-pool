@@ -1298,6 +1298,146 @@ def test_unknown_newest_run_is_not_run_again(
     assert calls == []
 
 
+DEPLOY_GUARD_FAKE_GH = """#!/bin/sh
+# Stands in for gh: lists the documentation runs on main as GitHub filters them.
+case " $* " in
+  *" repos/LeanPool/lean-pool/actions/workflows/docs-publish.yml/runs "*) ;;
+  *) echo "unexpected gh call: $*" >&2; exit 2 ;;
+esac
+case " $* " in *" branch=main "*) ;; *) exit 2 ;; esac
+[ "$LIST_STATUS" = 0 ] || exit "$LIST_STATUS"
+case " $* " in *" status=success "*) response=$SUCCESSFUL ;; *) response=$ANY ;; esac
+program=
+while [ $# -gt 0 ]; do
+  if [ "$1" = --jq ]; then program=$2; fi
+  shift
+done
+printf '%s' "$response" | jq -r "$program"
+"""
+DEPLOY_GUARDS = [("deployment_freshness", "check"), ("deploy", "final-freshness")]
+
+
+def _run_list(*numbers: int) -> str:
+    """Return GitHub's answer for documentation runs, newest first."""
+    runs = [{"run_number": number} for number in numbers]
+    return json.dumps({"total_count": len(runs), "workflow_runs": runs})
+
+
+def _deploy_guard(
+    tmp_path: Path,
+    guard: tuple[str, str],
+    *,
+    successful: str,
+    any_state: str = "",
+    list_status: int = 0,
+) -> tuple[int, str]:
+    """Run one of run 71's two deployment guards with a fake ``gh``.
+
+    Args:
+        tmp_path: Directory for the fake and the step's output.
+        guard: Job and step identifier of the guard.
+        successful: GitHub's list of the successful runs on ``main``.
+        any_state: GitHub's list of the runs on ``main`` in any state.
+        list_status: Exit status of listing the runs.
+
+    Returns:
+        The step's exit status and what it wrote to its outputs.
+    """
+    workflow = (
+        Path(__file__).resolve().parents[2] / ".github/workflows/docs-publish.yml"
+    )
+    job, identifier = guard
+    steps = yaml.safe_load(workflow.read_text())["jobs"][job]["steps"]
+    (step,) = [step for step in steps if step.get("id") == identifier]
+    binaries = tmp_path / "bin"
+    binaries.mkdir()
+    (binaries / "gh").write_text(DEPLOY_GUARD_FAKE_GH)
+    (binaries / "gh").chmod(0o755)
+    output = tmp_path / "output"
+    output.write_text("")
+    result = subprocess.run(
+        ["bash", "-c", step["run"]],
+        env={
+            "PATH": f"{binaries}:/usr/bin:/bin",
+            "GITHUB_REPOSITORY": "LeanPool/lean-pool",
+            "GITHUB_RUN_NUMBER": "71",
+            "GITHUB_OUTPUT": str(output),
+            "SUCCESSFUL": successful,
+            "ANY": any_state or successful,
+            "LIST_STATUS": str(list_status),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode, output.read_text()
+
+
+@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
+def test_waiting_newer_run_does_not_discard_a_finished_site(
+    tmp_path: Path, guard: tuple[str, str]
+) -> None:
+    """Run 71 finished after 25 hours while run 72 waited, and published nothing."""
+    outcome = _deploy_guard(
+        tmp_path, guard, successful=_run_list(70, 69), any_state=_run_list(72, 71, 70)
+    )
+    assert outcome == (0, "deploy=true\n")
+
+
+@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
+@pytest.mark.parametrize(
+    ("successful", "deploy"),
+    [
+        (_run_list(72, 70), "false"),
+        (_run_list(71, 70), "true"),
+        (_run_list(70), "true"),
+        (_run_list(), "true"),
+    ],
+)
+def test_only_a_newer_successful_run_supersedes_a_deployment(
+    tmp_path: Path, guard: tuple[str, str], successful: str, deploy: str
+) -> None:
+    """A re-run of an old run must not replace the site a newer run published."""
+    outcome = _deploy_guard(tmp_path, guard, successful=successful)
+    assert outcome == (0, f"deploy={deploy}\n")
+
+
+@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
+@pytest.mark.parametrize(
+    ("successful", "list_status"),
+    [("{}", 0), ('{"total_count": 1, "workflow_runs": [{}]}', 0), (_run_list(70), 1)],
+)
+def test_unknown_newest_successful_run_stops_the_deployment(
+    tmp_path: Path, guard: tuple[str, str], successful: str, list_status: int
+) -> None:
+    """Without the answer the step cannot tell a superseded run, so it fails."""
+    status, output = _deploy_guard(
+        tmp_path, guard, successful=successful, list_status=list_status
+    )
+    assert status != 0
+    assert output == ""
+
+
+def test_both_deployment_guards_ask_the_same_question() -> None:
+    """The job-level guard and the recheck before publishing must not drift apart."""
+    workflow = (
+        Path(__file__).resolve().parents[2] / ".github/workflows/docs-publish.yml"
+    )
+    jobs = yaml.safe_load(workflow.read_text())["jobs"]
+    scripts = [
+        step["run"]
+        for job, identifier in DEPLOY_GUARDS
+        for step in jobs[job]["steps"]
+        if step.get("id") == identifier
+    ]
+    assert len(scripts) == 2
+    assert scripts[0] == scripts[1]
+    deploy = jobs["deploy"]
+    assert deploy["if"] == "needs.deployment_freshness.outputs.deploy == 'true'"
+    publish = next(step for step in deploy["steps"] if step.get("id") == "deployment")
+    assert publish["if"] == "steps.final-freshness.outputs.deploy == 'true'"
+
+
 def test_stage_job_outlasts_its_analysis_allowance() -> None:
     """A job stopped before its allowance ends would save no checkpoint at all."""
     workflow = Path(__file__).resolve().parents[2] / ".github/workflows/docs-build.yml"
