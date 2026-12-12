@@ -11,7 +11,7 @@ module
 public import LeanPool.YuHalfStability.YuHalf.Cert.KernelEval
 
 /-!
-# `YuHalf.Cert.Check2Eval`: Check 2 Pure-Core Verifier (Theorem 5.1 Two-Point Inequality)
+# `YuHalf.Cert.Check2Eval`: Pure verifier for Check 2 (Theorem 4.20)
 
 Pure Lean 4 core (`YuHalf.Cert.KernelEval` only — zero Mathlib imports).
 Implements the exact region-by-region domain partition and positivity evaluators for Check 2

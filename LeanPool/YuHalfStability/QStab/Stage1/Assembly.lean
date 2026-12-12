@@ -132,7 +132,7 @@ theorem quarter_pos {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f =
     have hlt' := hstrict.trans_le hgle
     exact ⟨hlt'.le, fun heq => absurd heq hlt'.ne'⟩
 
-/-- (M) Theorem 1.6 for `|ρ| ≤ 1/4`, Boolean inputs: the inequality. -/
+/-- The Boolean inequality for `|ρ| ≤ 1/4` from Theorem 4.6 and Proposition 4.2(2). -/
 theorem boolean_quarter_ineq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0) {ρ : ℝ}
     (hρ : |ρ| ≤ 1 / 4) :
     Spec.D |ρ| ≤ E (fun x => Spec.D (T ρ f x)) := by
@@ -143,7 +143,7 @@ theorem boolean_quarter_ineq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hba
     simp_rw [hT, E_const, le_refl]
   · exact (quarter_pos hB hbal h0 hρ).1
 
-/-- (M) Theorem 1.6 for `|ρ| ≤ 1/4`, Boolean inputs: equality only for dictators. -/
+/-- Theorem 4.6: equality for a balanced Boolean input at `0 < |ρ| ≤ 1/4` requires a dictator. -/
 theorem boolean_quarter_eq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0) {ρ : ℝ}
     (hρ0 : 0 < |ρ|) (hρ : |ρ| ≤ 1 / 4) (heq : E (fun x => Spec.D (T ρ f x)) = Spec.D |ρ|) :
     IsDictator f := by

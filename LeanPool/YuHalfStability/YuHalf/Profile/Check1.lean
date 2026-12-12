@@ -15,7 +15,7 @@ public import LeanPool.YuHalfStability.YuHalf.Profile.IsoProfile
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check1Eval
 
 /-!
-# `YuHalf.Profile.Check1`: Curvature Ceiling, Small-`x`, and Linear Half-Collar Closure (Prop. 4.2)
+# `YuHalf.Profile.Check1`: Curvature ceiling and Check 1
 
 Connects `YuHalf.Cert.Check1Eval.check1All_true` to `ℝ`:
 1. `1 < rho_iso_real`, `0 < kap0_iso_real`, and global curvature ceiling
