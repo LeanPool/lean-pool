@@ -568,7 +568,7 @@ theorem classicalTotalFlux_periodic {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 theorem classicalDefectField_continuous {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)] [∀ i, CompleteSpace (h i)]
+    [∀ i, CompleteSpace (h i)]
     {b : ℝ → Vec 2 → Vec 2} {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
@@ -639,7 +639,6 @@ theorem coarseTested_algebra {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
 test `ψ`: `∫ coarseTestedRhs ψ = ∫ ⟪g₁, ψ⟫ - ∫ ∑_j ⟪(F_coarse)_j, ∂_j ψ⟫`. -/
 theorem coarseTestedRhs_integral_eq {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H K k r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}

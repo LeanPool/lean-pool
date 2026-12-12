@@ -468,7 +468,6 @@ theorem flux_sub {kc : ℕ} {cr σ₀ : ℝ} {Lc : ℕ} {θ₁ θ₂ Ain Cfl : �
 /-- The change of radius `ρ ↦ s ρ` for a mass clause, in a form with the length as a parameter. -/
 theorem flux_scale {ι : Type} [Fintype ι] {h : ι → Type}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] (k : ℕ) (ν ρ ρ' s : ℝ) (π : ι → ℝ) (hν : 0 < ν) (hs : 0 ≤ s)
     (hρ : s * ρ = ρ') (hπ : ∀ v, 0 < π v) (I : Set ℝ) (Y : ℝ)
     (G : ∀ v : ι, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v)))

@@ -741,7 +741,6 @@ theorem wordsMass_final_arith {f F S Q X₁ X₂ : ℝ} (hf0 : 0 ≤ f) (hfF : f
 /-- The residual norm bound for one word. -/
 theorem wordsMass_word_bound {ι : Type} [Fintype ι] {h : ι → Type}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, MeasurableSpace (h i)]
     [∀ i, CompleteSpace (h i)] (k : ℕ) (ν r : ℝ) (π : ι → ℝ) (hπ : ∀ v, 0 < π v) (tp tf : ℝ)
     (R₁ R₂ : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v)))
     (q : ∀ v, ℝ → TorusHk k (h v)) (X₁ X₂ : ℝ)

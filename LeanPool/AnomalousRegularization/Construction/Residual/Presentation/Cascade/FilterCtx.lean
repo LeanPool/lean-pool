@@ -355,7 +355,7 @@ def stageDefectData (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ 
 
 /-- A value-jet representative of a classical field is a classical representative. -/
 theorem classicalRep {K : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [CompleteSpace E] [MeasurableSpace E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
     (W : TorusHk (K + 1) E) (a : Vec 2 → E)
     (hC : ContDiff ℝ ((K + 1 : ℕ) : ℕ∞) a) (hp : IsZ2Periodic a)
     (hW : W.toFunction.jet (valueIndex2 (K + 1)) =ᵐ[volume.restrict unitCube] a) :

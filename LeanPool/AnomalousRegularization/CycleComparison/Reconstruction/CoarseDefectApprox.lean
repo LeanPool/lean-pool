@@ -852,7 +852,7 @@ theorem fluxApprox_isClassicalRep {ι : Type*} [Fintype ι] [DecidableEq ι] {h 
 /-- The flux approximant is `∑_f m_f(x) ∫_{cell} m_f (Fc_v)_j`. -/
 theorem fluxApprox_eq_modeProj {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-    [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
+    [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (n : ℕ) {k : ℕ}
     (Fc : ∀ v, TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (y : Vec 2) (j : Fin 2) (v : ι) :
     fluxApprox n Fc y j v = ∑ f : Fin (RealFourierDimension n), scalarMode n f y •

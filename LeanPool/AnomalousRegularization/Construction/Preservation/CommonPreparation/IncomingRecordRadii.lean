@@ -317,7 +317,7 @@ theorem nativeCopyEnvelopes_mono (G : GenStage D hr Dm bw j₀) {k k' : InvConst
 
 /-- **The seed case**: the copied envelopes of the seed at the requested orders and the constants
 of `k_I`, from its invariant and its supplied pointwise envelope at `k_S`. -/
-theorem seedCopyEnvelopes [∀ r, MeasurableSpace (hr r)]
+theorem seedCopyEnvelopes
     [∀ r, CompleteSpace (hr r)]
     (G seed : GenStage D hr Dm bw j₀) (hGS : G = seed) (law : BirthLaw) (kS kI : InvConsts)
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
@@ -728,15 +728,15 @@ open CopyJoint
 
 /-- The additive group and Sobolev norm on the periodic Sobolev carrier. -/
 local instance copiedModelTorusNormed {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     NormedAddCommGroup (TorusHk K E) := inferInstance
 /-- The real inner product on the periodic Sobolev carrier. -/
 local instance copiedModelTorusInner {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     InnerProductSpace ℝ (TorusHk K E) := inferInstance
 /-- The real normed-space structure on the periodic Sobolev carrier. -/
 local instance copiedModelTorusSpace {K : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [CompleteSpace E] :
+    [InnerProductSpace ℝ E] [CompleteSpace E] :
     NormedSpace ℝ (TorusHk K E) := inferInstance
 
 variable {ι : Type*} [Fintype ι] {h : ι → Type*}
@@ -777,7 +777,7 @@ def preparationCopiedModelMap (K : ι × Fin (H + 1) → ℕ) (Mout : ℕ)
     (∀ i, TorusHk 0 (h i)) →ₗ[ℝ] (∀ i, TorusHk Mout (h i)) :=
   (preparationCopiedReadoutMap K Mout Pd Pg).comp ((preparationCopiedDatumMap K).comp B)
 
-omit [∀ (i : ι), BorelSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- Exact hmap of CopyJointBridge, preserving the supplied joint blocks
 and the same high buffered datum, before either mass or any datum is chosen. -/
 theorem preparation_copied_model_apply (K : ι × Fin (H + 1) → ℕ) (Mout : ℕ)
