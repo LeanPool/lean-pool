@@ -34,12 +34,16 @@ related_formalizations:
   id: https://github.com/Guilhermefds/gieseking-lean/tree/8ff2144a595f66473f6fc57fd717cc89739a4016
   relationship: adapts
   note: 'Source revision recorded on import: 8ff2144a595f66473f6fc57fd717cc89739a4016.'
+- name: Tau Ceti principal integer-weight polylogarithms
+  id: https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Analysis/SpecialFunctions/Polylogarithm
+  relationship: builds-on
+  note: Uses the weight-two definition, derivative, and open disk series from the pinned library.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
   - declaration: BibliotecaDoG.G_e_Clausen
-  - declaration: LiDoisFora.F_derivada_log
+  - declaration: LiDoisFora.F_e_Li2_no_disco_fechado
   - declaration: IntegralDaCorda.Clausen_integral
   - declaration: MahlerNoToro.smyth_no_toro
 automation:

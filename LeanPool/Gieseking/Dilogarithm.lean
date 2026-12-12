@@ -8,9 +8,8 @@ module
 -- Upstream MIT notice and permission terms: see LeanPool/Gieseking.lean.
 
 public import LeanPool.Gieseking.Clausen
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.Calculus.MeanValue
+public import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
+import TauCeti.Analysis.SpecialFunctions.Polylogarithm.DiscSeries
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -20,9 +19,9 @@ import Mathlib.Tactic.Ring
 /-!
 # The principal-branch dilogarithm
 
-An integral defines the dilogarithm on the slit plane.
-Its derivative is computed by differentiation under the integral. The integral agrees with
-the power series on the open unit disk and on its boundary away from one.
+Tau Ceti’s principal polylogarithm of weight two agrees with the dilogarithm series
+on the closed unit disk away from one. The agreement on the unit circle identifies
+the derivative of the Clausen function.
 -/
 
 @[expose] public section
@@ -32,176 +31,37 @@ open scoped Interval
 
 namespace LiDoisFora
 
-/-- O domínio: o plano menos o raio [1, ∞). -/
+open TauCeti.Polylog
+
+/-- The slit domain of the principal dilogarithm. -/
 def D : Set ℂ := {z | 1 - z ∈ slitPlane}
 
-lemma slit_aberto : IsOpen slitPlane := by
-  have e : slitPlane = {b : ℂ | 0 < b.re} ∪ {y : ℂ | y.im ≠ 0} := Set.ext fun _ => Iff.rfl
-  rw [e]
-  exact (isOpen_lt continuous_const continuous_re).union (isOpen_ne_fun continuous_im
-    continuous_const)
+/-- The principal dilogarithm, using Tau Ceti’s polylogarithm of weight two. -/
+noncomputable def F : ℂ → ℂ := polylog 2
 
-lemma D_aberto : IsOpen D := slit_aberto.preimage (by fun_prop)
+/-- The radial integral representation of the principal dilogarithm. -/
+theorem F_eq_integral (z : ℂ) :
+    F z = ∫ t in (0 : ℝ)..1, -Complex.log (1 - z * t) / (t : ℂ) := by
+  simpa [F, mul_comm z] using polylog_nat_add_two 0 z
 
-/-- O disco aberto está dentro do domínio. -/
-lemma disco_em_D (z : ℂ) (hz : ‖z‖ < 1) : z ∈ D := by
-  change 1 - z ∈ slitPlane
-  rw [mem_slitPlane_iff]
-  left
-  have := re_le_norm z
-  simp only [sub_re, one_re]
-  linarith
-
-/-- Para z no domínio e 0 ≤ t ≤ 1, 1 − z·t não cai no corte do logaritmo. -/
-lemma corte (z : ℂ) (hz : z ∈ D) (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 - z * t ∈ slitPlane := by
-  have hre : (1 - z * (t : ℂ)).re = 1 - z.re * t := by simp
-  have him : (1 - z * (t : ℂ)).im = -(z.im * t) := by simp
-  have hz' : 0 < 1 - z.re ∨ z.im ≠ 0 := by
-    have h := hz
-    simp only [D, mem_ofPred_eq, mem_slitPlane_iff] at h
-    simpa using h
-  rw [mem_slitPlane_iff, hre, him]
-  rcases hz' with h | h
-  · left
-    rcases h1.lt_or_eq with h1' | h1'
-    · nlinarith [mul_nonneg h0 h.le]
-    · subst h1'
-      linarith
-  · by_cases ht : t = 0
-    · left
-      simp [ht]
-    · right
-      exact neg_ne_zero.mpr (mul_ne_zero h ht)
-
-/-- O integrando, −log(1 − z·t)/t. -/
-noncomputable def f (z : ℂ) (t : ℝ) : ℂ := -Complex.log (1 - z * t) / t
-
-/-- A derivada do integrando em z: 1/(1 − z·t). -/
-lemma derivada_integrando (z : ℂ) (t : ℝ) (hs : 1 - z * t ∈ slitPlane) (ht : t ≠ 0) :
-    HasDerivAt (fun w => f w t) (1 / (1 - z * t)) z := by
-  have h1 : HasDerivAt (fun w : ℂ => 1 - w * (t : ℂ)) (-(t : ℂ)) z := by
-    simpa using ((hasDerivAt_id z).mul_const (t : ℂ)).const_sub 1
-  have h2 := ((hasDerivAt_log hs).comp z h1).neg.div_const (t : ℂ)
-  have ht' : (t : ℂ) ≠ 0 := ofReal_ne_zero.mpr ht
-  have e : -((1 - z * (t : ℂ))⁻¹ * -(t : ℂ)) / (t : ℂ) = 1 / (1 - z * t) := by
-    rw [mul_neg, neg_neg, mul_div_assoc, div_self ht', mul_one, one_div]
-  rw [e] at h2
-  exact h2
-
-/-- A derivada em t de −log(1 − z·t): z/(1 − z·t). -/
-lemma derivada_g (z : ℂ) (s : ℝ) (hs : 1 - z * s ∈ slitPlane) :
-    HasDerivAt (fun r : ℝ => -Complex.log (1 - z * r)) (z / (1 - z * s)) s := by
-  have h1 : HasDerivAt (fun w : ℂ => 1 - z * w) (-z) (s : ℂ) := by
-    simpa using ((hasDerivAt_id (s : ℂ)).const_mul z).const_sub 1
-  have h2 := ((hasDerivAt_log hs).comp (s : ℂ) h1).neg.comp_ofReal
-  have e : -((1 - z * (s : ℂ))⁻¹ * -z) = z / (1 - z * s) := by
-    rw [mul_neg, neg_neg, div_eq_mul_inv, mul_comm]
-  rw [e] at h2
-  exact h2
-
-/-- **A cota uniforme**: perto de cada ponto do domínio, |1 − z·t| fica longe de zero, para 0 ≤ t ≤
-1. -/
-lemma cota_uniforme (z₀ : ℂ) (hz₀ : z₀ ∈ D) :
-    ∃ ε > 0, closedBall z₀ ε ⊆ D ∧ ∃ δ > 0, ∀ z ∈ closedBall z₀ ε, ∀ t ∈ Icc (0 : ℝ) 1,
-      δ ≤ ‖1 - z * (t : ℂ)‖ := by
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp D_aberto z₀ hz₀
-  have hsub : closedBall z₀ (ε / 2) ⊆ D := (closedBall_subset_ball (by linarith)).trans hball
-  refine ⟨ε / 2, by positivity, hsub, ?_⟩
-  have hK : IsCompact (closedBall z₀ (ε / 2) ×ˢ Icc (0 : ℝ) 1) :=
-    (isCompact_closedBall _ _).prod isCompact_Icc
-  have hne : (closedBall z₀ (ε / 2) ×ˢ Icc (0 : ℝ) 1).Nonempty :=
-    ⟨(z₀, 0), mem_closedBall_self (by positivity), left_mem_Icc.mpr zero_le_one⟩
-  obtain ⟨p, hp, hmin⟩ := hK.exists_isMinOn hne
-    (by fun_prop : Continuous fun p : ℂ × ℝ => ‖1 - p.1 * (p.2 : ℂ)‖).continuousOn
-  refine ⟨‖1 - p.1 * (p.2 : ℂ)‖, ?_, fun z hz t ht => isMinOn_iff.mp hmin (z, t) ⟨hz, ht⟩⟩
-  exact norm_pos_iff.mpr (slitPlane_ne_zero (corte p.1 (hsub hp.1) p.2 hp.2.1 hp.2.2))
-
-/-- **A integrabilidade**: perto de t = 0, o log é pequeno (pelo valor médio), e o integrando é
-limitado. -/
-lemma integravel (z₀ : ℂ) (hz₀ : z₀ ∈ D) : IntervalIntegrable (f z₀) volume 0 1 := by
-  obtain ⟨ε, hε, _, δ, hδ, hcota⟩ := cota_uniforme z₀ hz₀
-  have hz₀b : z₀ ∈ closedBall z₀ ε := mem_closedBall_self hε.le
-  refine IntervalIntegrable.mono_fun' (g := fun _ => ‖z₀‖ / δ) intervalIntegrable_const ?_ ?_
-  · exact (by unfold f; fun_prop : Measurable (f z₀)).aestronglyMeasurable
-  · refine (ae_restrict_iff' measurableSet_uIoc).mpr (ae_of_all _ fun t ht => ?_)
-    rw [uIoc_of_le zero_le_one] at ht
-    have hmv := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-      (f := fun r : ℝ => -Complex.log (1 - z₀ * r)) (f' := fun s => z₀ / (1 - z₀ * s)) (C := ‖z₀‖
-        / δ)
-      (s := Icc (0 : ℝ) 1)
-      (fun s hs => (derivada_g z₀ s (corte z₀ hz₀ s hs.1 hs.2)).hasDerivWithinAt)
-      (fun s hs => by
-        rw [norm_div]
-        exact div_le_div_of_nonneg_left (norm_nonneg _) hδ (hcota z₀ hz₀b s hs))
-      (convex_Icc 0 1) (left_mem_Icc.mpr zero_le_one) ⟨ht.1.le, ht.2⟩
-    simp only [ofReal_zero, mul_zero, sub_zero, Complex.log_one, neg_zero, Real.norm_eq_abs,
-      abs_of_pos ht.1] at hmv
-    change ‖f z₀ t‖ ≤ ‖z₀‖ / δ
-    simp only [f, norm_div, norm_real, Real.norm_eq_abs, abs_of_pos ht.1]
-    rw [div_le_iff₀ ht.1]
-    exact hmv
-
-/-- **O dilogaritmo fora do disco**: F(z) = ∫₀¹ −log(1 − z·t)/t dt, em todo o domínio. -/
-noncomputable def F (z : ℂ) : ℂ := ∫ t in (0 : ℝ)..1, f z t
-
-/-- No disco, F é o Li₂ (a etapa 2). -/
+/-- The principal dilogarithm agrees with its power series on the open unit disk. -/
 theorem F_e_Li2 (z : ℂ) (hz : ‖z‖ < 1) : F z = BibliotecaDoG.Li2 z := by
-  unfold F f
-  exact (BibliotecaDoG.Li2_integral z hz).symm
+  have positiveIndices : HasSum (fun n : ℕ ↦ z ^ (n + 1) / ((n + 1 : ℕ) : ℂ) ^ 2) (F z) := by
+    simpa [F, zpow_two, pow_two] using hasSum_polylog 2 hz
+  have allIndices :=
+    HasSum.zero_add (f := fun n : ℕ ↦ z ^ n / (n : ℂ) ^ 2) positiveIndices
+  simpa [BibliotecaDoG.Li2] using allIndices.tsum_eq.symm
 
-/-- **Derivar sob a integral**: F'(z) = ∫₀¹ dt/(1 − z·t). -/
-theorem F_derivada (z₀ : ℂ) (hz₀ : z₀ ∈ D) :
-    HasDerivAt F (∫ t in (0 : ℝ)..1, 1 / (1 - z₀ * t)) z₀ := by
-  obtain ⟨ε, hε, hball, δ, hδ, hcota⟩ := cota_uniforme z₀ hz₀
-  have hs : closedBall z₀ ε ∈ 𝓝 z₀ := closedBall_mem_nhds z₀ hε
-  have hbound : ∀ᵐ t ∂(volume : Measure ℝ), t ∈ Ι (0 : ℝ) 1 → ∀ z ∈ closedBall z₀ ε,
-      ‖1 / (1 - z * (t : ℂ))‖ ≤ 1 / δ := by
-    refine ae_of_all _ fun t ht z hz => ?_
-    rw [uIoc_of_le zero_le_one] at ht
-    rw [norm_div, norm_one]
-    exact one_div_le_one_div_of_le hδ (hcota z hz t ⟨ht.1.le, ht.2⟩)
-  have hdiff : ∀ᵐ t ∂(volume : Measure ℝ), t ∈ Ι (0 : ℝ) 1 → ∀ z ∈ closedBall z₀ ε,
-      HasDerivAt (fun x => f x t) (1 / (1 - z * (t : ℂ))) z := by
-    refine ae_of_all _ fun t ht z hz => ?_
-    rw [uIoc_of_le zero_le_one] at ht
-    exact derivada_integrando z t (corte z (hball hz) t ht.1.le ht.2) ht.1.ne'
-  have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (F := f) (F' := fun z t => 1 / (1 - z * (t : ℂ))) (bound := fun _ => 1 / δ) (μ := volume)
-    (a := 0) (b := 1) hs
-    (Eventually.of_forall fun z => (by unfold f; fun_prop : Measurable (f z)).aestronglyMeasurable)
-    (integravel z₀ hz₀)
-    ((by fun_prop : Measurable fun t : ℝ => 1 / (1 - z₀ * (t : ℂ))).aestronglyMeasurable)
-    hbound intervalIntegrable_const hdiff
-  exact key.2
+/-- The derivative of the principal dilogarithm on the slit plane. -/
+theorem F_derivada (z : ℂ) (hz : z ∈ D) :
+    HasDerivAt F (∫ t in (0 : ℝ)..1, 1 / (1 - z * (t : ℂ))) z := by
+  simpa [F, mul_comm z, one_div] using hasDerivAt_polylog_nat_add_two 0 hz
 
-/-- ∫₀¹ dt/(1 − z·t) = −log(1 − z)/z. -/
-theorem integral_inverso (z : ℂ) (hz : z ∈ D) (hz0 : z ≠ 0) :
-    ∫ t in (0 : ℝ)..1, 1 / (1 - z * t) = -Complex.log (1 - z) / z := by
-  have hderiv : ∀ s ∈ uIcc (0 : ℝ) 1,
-      HasDerivAt (fun r : ℝ => -Complex.log (1 - z * r) / z) (1 / (1 - z * s)) s := by
-    intro s hs
-    rw [uIcc_of_le zero_le_one] at hs
-    have hc := corte z hz s hs.1 hs.2
-    have h := (derivada_g z s hc).div_const z
-    have e : z / (1 - z * (s : ℂ)) / z = 1 / (1 - z * s) := by rw [div_right_comm, div_self hz0]
-    rw [e] at h
-    exact h
-  have hint : IntervalIntegrable (fun t : ℝ => 1 / (1 - z * (t : ℂ))) volume 0 1 := by
-    refine ContinuousOn.intervalIntegrable fun s hs => ?_
-    rw [uIcc_of_le zero_le_one] at hs
-    have hne : 1 - z * (s : ℂ) ≠ 0 := slitPlane_ne_zero (corte z hz s hs.1 hs.2)
-    have hg : ContinuousAt (fun t : ℝ => 1 - z * (t : ℂ)) s := by fun_prop
-    exact (continuousAt_const.div hg hne).continuousWithinAt
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
-  simp
-
-/-- **A etapa 3**: no domínio, fora do zero, F'(z) = −log(1 − z)/z. -/
+/-- Off zero, the derivative of the principal dilogarithm is `-log (1 - z) / z`. -/
 theorem F_derivada_log (z : ℂ) (hz : z ∈ D) (hz0 : z ≠ 0) :
     HasDerivAt F (-Complex.log (1 - z) / z) z := by
-  rw [← integral_inverso z hz hz0]
-  exact F_derivada z hz
-
-/-! ## Etapa 4: na borda do círculo, F é o Li₂ (menos no ponto 1) (A105) -/
+  simpa only [F, show (2 : ℤ) - 1 = 1 by decide, polylog_one] using
+    hasDerivAt_polylog 2 hz hz0
 
 /-- O disco fechado sem o ponto 1 está dentro do domínio. -/
 lemma borda_em_D (z : ℂ) (hz : ‖z‖ ≤ 1) (h1 : z ≠ 1) : z ∈ D := by
@@ -224,7 +84,7 @@ theorem F_e_Li2_no_disco_fechado (z : ℂ) (hz : ‖z‖ ≤ 1) (h1 : z ≠ 1) :
   := by
   have hEq : EqOn F BibliotecaDoG.Li2 (ball 0 1) := fun w hw => F_e_Li2 w (mem_ball_zero_iff.mp hw)
   have hFc : ContinuousOn F (closedBall 0 1 \ {1}) := fun w hw =>
-    (F_derivada w (borda_em_D w (mem_closedBall_zero_iff.mp hw.1)
+    (differentiableAt_polylog 2 (borda_em_D w (mem_closedBall_zero_iff.mp hw.1)
       (fun h => hw.2 (mem_singleton_iff.mpr h)))).continuousAt.continuousWithinAt
   have hLc : ContinuousOn BibliotecaDoG.Li2 (closedBall 0 1 \ {1}) :=
     BibliotecaDoG.Li2_continuo.mono sdiff_subset

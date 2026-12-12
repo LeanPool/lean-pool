@@ -9,9 +9,6 @@ module
 
 public import LeanPool.Gieseking.CharacterSeries
 public import Mathlib.NumberTheory.ZetaValues
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.GCongr
@@ -519,79 +516,5 @@ theorem Li2_no_dodecagono :
     dodecagono_trinta]
   push_cast
   ring
-
-/-! ## 8. Etapa 2 do roteiro: o dilogaritmo como integral, dentro do disco (A103) -/
-
-/-- Os termos da série de −log(1 − zt)/t: zⁿ⁺¹·tⁿ/(n + 1). -/
-lemma termo_log (z : ℂ) (t : ℝ) (ht : t ≠ 0) (hz : ‖z‖ * |t| < 1) :
-    HasSum (fun n : ℕ => z ^ (n + 1) * (t : ℂ) ^ n / ((n : ℂ) + 1)) (-Complex.log (1 - z * t) / t)
-      := by
-  have hw : ‖z * (t : ℂ)‖ < 1 := by
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-    exact hz
-  have h := (Complex.hasSum_taylorSeries_neg_log' hw).div_const (t : ℂ)
-  have ht' : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ht
-  convert h using 1
-  funext n
-  have hn : ((n : ℂ) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
-  rw [mul_pow, pow_succ (t : ℂ) n]
-  field_simp
-
-/-- **O dilogaritmo como integral** (a etapa 2): para |z| < 1, Li₂(z) = ∫₀¹ −log(1 − z·t)/t dt. -/
-theorem Li2_integral (z : ℂ) (hz : ‖z‖ < 1) :
-    Li2 z = ∫ t in (0 : ℝ)..1, -Complex.log (1 - z * t) / t := by
-  have h01 : Set.uIoc (0 : ℝ) 1 = Set.Ioc 0 1 := Set.uIoc_of_le zero_le_one
-  have hbound : ∀ n : ℕ, ∀ᵐ t ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ), t ∈ Set.uIoc (0 :
-    ℝ) 1 →
-      ‖z ^ (n + 1) * (t : ℂ) ^ n / ((n : ℂ) + 1)‖ ≤ ‖z‖ ^ (n + 1) := by
-    intro n
-    refine MeasureTheory.ae_of_all _ fun t ht => ?_
-    rw [h01] at ht
-    have hn : (1 : ℝ) ≤ ‖((n : ℂ) + 1)‖ := by
-      rw [show ((n : ℂ) + 1) = ((n + 1 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]
-      exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
-    rw [norm_div, norm_mul, norm_pow, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos
-      ht.1]
-    calc ‖z‖ ^ (n + 1) * t ^ n / ‖(n : ℂ) + 1‖ ≤ ‖z‖ ^ (n + 1) * 1 / 1 := by
-          gcongr
-          exact pow_le_one₀ ht.1.le ht.2
-      _ = ‖z‖ ^ (n + 1) := by ring
-  have hsum : ∀ᵐ t ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ), t ∈ Set.uIoc (0 : ℝ) 1 →
-      Summable fun n : ℕ => ‖z‖ ^ (n + 1) :=
-    MeasureTheory.ae_of_all _ fun _ _ =>
-      ((summable_geometric_of_lt_one (norm_nonneg z) hz).mul_left ‖z‖).congr fun n => by ring
-  have hlim : ∀ᵐ t ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ), t ∈ Set.uIoc (0 : ℝ) 1 →
-      HasSum (fun n : ℕ => z ^ (n + 1) * (t : ℂ) ^ n / ((n : ℂ) + 1)) (-Complex.log (1 - z * t) /
-        t) := by
-    refine MeasureTheory.ae_of_all _ fun t ht => ?_
-    rw [h01] at ht
-    refine termo_log z t ht.1.ne' ?_
-    rw [abs_of_pos ht.1]
-    calc ‖z‖ * t ≤ ‖z‖ * 1 := by gcongr; exact ht.2
-      _ < 1 := by rw [mul_one]; exact hz
-  have hmain := intervalIntegral.hasSum_integral_of_dominated_convergence
-    (fun (n : ℕ) (_ : ℝ) => ‖z‖ ^ (n + 1))
-    (fun n => (by fun_prop : Continuous fun t : ℝ => z ^ (n + 1) * (t : ℂ) ^ n / ((n : ℂ) +
-      1)).aestronglyMeasurable)
-    hbound hsum intervalIntegrable_const hlim
-  have hterm : ∀ n : ℕ, ∫ t in (0 : ℝ)..1, z ^ (n + 1) * (t : ℂ) ^ n / ((n : ℂ) + 1) =
-      z ^ (n + 1) / ((n : ℂ) + 1) ^ 2 := by
-    intro n
-    have e : (fun t : ℝ => z ^ (n + 1) * (t : ℂ) ^ n / ((n : ℂ) + 1)) =
-        fun t : ℝ => (z ^ (n + 1) / ((n : ℂ) + 1)) * ((t ^ n : ℝ) : ℂ) := by
-      funext t
-      push_cast
-      ring
-    rw [e, intervalIntegral.integral_const_mul, intervalIntegral.integral_ofReal, integral_pow]
-    rw [show ((1 : ℝ) ^ (n + 1) - 0 ^ (n + 1)) / ((n : ℝ) + 1) = 1 / ((n : ℝ) + 1) by simp]
-    have hn : ((n : ℂ) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
-    push_cast
-    rw [div_mul_div_comm, mul_one, ← sq]
-  rw [show (fun n : ℕ => ∫ t in (0 : ℝ)..1, z ^ (n + 1) * (t : ℂ) ^ n / ((n : ℂ) + 1)) =
-      fun n : ℕ => z ^ (n + 1) / ((n : ℂ) + 1) ^ 2 from funext hterm] at hmain
-  rw [← hmain.tsum_eq]
-  unfold Li2
-  rw [(Li2_somavel z hz.le).tsum_eq_zero_add]
-  simp
 
 end BibliotecaDoG

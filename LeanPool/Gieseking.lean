@@ -22,7 +22,7 @@ public import LeanPool.Gieseking.TorusMahlerMeasure
 Source: doi:10.1017/S0004972700006894, url:https://github.com/Guilhermefds/gieseking-lean/tree/8ff2144a595f66473f6fc57fd717cc89739a4016
 Authors: Guilherme Ferreira da Silva, Claude (AI)
 Status: verified
-Main declarations: `BibliotecaDoG.G_e_Clausen`, `LiDoisFora.F_derivada_log`,
+Main declarations: `BibliotecaDoG.G_e_Clausen`, `LiDoisFora.F_e_Li2_no_disco_fechado`,
   `IntegralDaCorda.Clausen_integral`, `MahlerNoToro.smyth_no_toro`
 Tags: special-functions, dilogarithm, mahler-measure
 MSC: 33E20, 11R06

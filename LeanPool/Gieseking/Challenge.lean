@@ -22,9 +22,9 @@ public theorem problem_G_e_Clausen :
     BibliotecaDoG.Cl2 (π / 3) = SerieDoTres.G :=
   sorry
 
-public theorem problem_F_derivada_log :
-    ∀ (z : ℂ), z ∈ LiDoisFora.D → z ≠ 0 →
-      HasDerivAt LiDoisFora.F (-Complex.log (1 - z) / z) z :=
+public theorem problem_F_e_Li2_no_disco_fechado :
+    ∀ (z : ℂ), ‖z‖ ≤ 1 → z ≠ 1 →
+      LiDoisFora.F z = BibliotecaDoG.Li2 z :=
   sorry
 
 public theorem problem_Clausen_integral :

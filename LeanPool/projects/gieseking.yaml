@@ -22,7 +22,7 @@ provenance_evidence: >-
   Guilherme Ferreira da Silva directed Claude to write the imported Lean code and proofs.
 main_declarations:
 - BibliotecaDoG.G_e_Clausen
-- LiDoisFora.F_derivada_log
+- LiDoisFora.F_e_Li2_no_disco_fechado
 - IntegralDaCorda.Clausen_integral
 - MahlerNoToro.smyth_no_toro
 main_results:
@@ -32,11 +32,11 @@ main_results:
   source_ref: >-
     G_e_Clausen in upstream Clausen.lean, Calegari–Dimitrov–Tang (arXiv:2408.15403),
     Introduction, for the L-value identity, and DLMF 25.12.7 for the Clausen series.
-- declaration: LiDoisFora.F_derivada_log
+- declaration: LiDoisFora.F_e_Li2_no_disco_fechado
   informal: >-
-    On the principal branch domain, away from zero, the dilogarithm integral has derivative -log(1-z)/z.
+    Tau Ceti’s principal polylogarithm of weight two equals the power series on the closed unit disk away from one.
   source_ref: >-
-    F_derivada_log in upstream LiDoisFora.lean, and Maximon (2003), equations (2.1) and (2.2).
+    F_e_Li2_no_disco_fechado in upstream LiDoisFora.lean. See Maximon (2003), equations (2.2) and (3.1) and the sentence introducing (3.1).
 - declaration: IntegralDaCorda.Clausen_integral
   informal: >-
     For angles in [0, 2pi], the Clausen sine series equals the log-sine integral.
