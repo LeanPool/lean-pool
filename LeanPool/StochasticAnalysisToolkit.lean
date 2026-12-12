@@ -7,15 +7,26 @@ module
 
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavin
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
+public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
+public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
+public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
+public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
+public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
+public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
 
 /-!
 # Discrete Malliavin–Stein calculus for independent random variables
@@ -35,7 +46,18 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.integral_mul_poissonMeasure`,
   `ProbabilityTheory.pi_poissonMeasure_eq_withDensity`,
   `InformationTheory.klDiv_map_eq_of_ae_leftInverse`,
-  `InformationTheory.isGreatest_integral_sub_toReal_klDiv`, `InformationTheory.klDiv_poissonMeasure`
+  `InformationTheory.isGreatest_integral_sub_toReal_klDiv`,
+  `InformationTheory.klDiv_poissonMeasure`, `InformationTheory.klDiv_pi_poissonMeasure`,
+  `MeasureTheory.Measure.poissonLaw_withDensity_eq`,
+  `InformationTheory.klDiv_poissonLaw_withDensity`,
+  `ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding`,
+  `InformationTheory.klDiv_map_eq_iff`, `InformationTheory.integral_sub_integral_le_sqrt_klDiv`,
+  `MeasureTheory.abs_measureReal_Iio_sub_le_rpow`,
+  `ProbabilityTheory.DiscreteMalliavin.variance_uStatistic`,
+  `ProbabilityTheory.mgf_sub_integral_pi_poissonMeasure_le`,
+  `InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure`,
+  `InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure`,
+  `InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
-MSC: 60E05, 60H07, 60G55, 94A17, 60F05
+MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/

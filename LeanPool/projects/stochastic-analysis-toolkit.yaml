@@ -15,6 +15,21 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   a signed Bochner-integral form of the scalar Poisson Mecke identity, Poisson changes of
   intensity, KL invariance under measurable maps with an almost-sure measurable left inverse,
   the Gibbs variational principle, and the relative entropy between two Poisson distributions.
+  Further files extend this beyond finite state spaces. For independent variables with
+  arbitrary measurable state spaces they give the Hoeffding decomposition of bounded
+  functionals, with the gradient and number operator acting diagonally on it and the covariance
+  formula. For Poisson random measures of finite intensity they give the Girsanov density
+  under a change of intensity, mutual absolute continuity, and the relative entropy
+  KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ. They prove Campbell's formula for σ-finite
+  intensities and compute the relative entropy of finite products of Poisson laws.
+  On the entropy side they also give Bennett's inequality for 1-Lipschitz
+  functionals of Poisson laws, of their finite products and of finitely many cell counts of a
+  Poisson random measure, and the dual transport inequality r klFun(1 + |∫ g dν - ∫ g dπ|
+  / r) ≤ KL(ν ‖ π); the transport inequality for sub-Gaussian test functions; and the equality
+  case of the data processing inequality, which holds exactly for sufficient maps. Finally they
+  give Hoeffding's variance formula for U-statistics of finitely many i.i.d. variables with
+  finite range, and the bound of the Kolmogorov distance to a law of bounded density by a power
+  1/(k + 1) of the smooth Wasserstein distance of order k.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -46,6 +61,18 @@ main_declarations:
 - InformationTheory.klDiv_map_eq_of_ae_leftInverse
 - InformationTheory.isGreatest_integral_sub_toReal_klDiv
 - InformationTheory.klDiv_poissonMeasure
+- InformationTheory.klDiv_pi_poissonMeasure
+- MeasureTheory.Measure.poissonLaw_withDensity_eq
+- InformationTheory.klDiv_poissonLaw_withDensity
+- ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
+- InformationTheory.klDiv_map_eq_iff
+- InformationTheory.integral_sub_integral_le_sqrt_klDiv
+- MeasureTheory.abs_measureReal_Iio_sub_le_rpow
+- ProbabilityTheory.DiscreteMalliavin.variance_uStatistic
+- ProbabilityTheory.mgf_sub_integral_pi_poissonMeasure_le
+- InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
+- InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
+- InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -142,6 +169,97 @@ main_results:
   informal: For positive reals a and b, the Kullback–Leibler divergence of the Poisson
     distribution with parameter a from the Poisson distribution with parameter b is a log(a /
     b) - a + b.
+- declaration: InformationTheory.klDiv_pi_poissonMeasure
+  informal: For positive rates a_i and b_i indexed by a finite set, the Kullback–Leibler
+    divergence of the product of the Poisson laws with rates a_i from the product with
+    rates b_i is ∑_i (a_i log(a_i / b_i) - a_i + b_i).
+- declaration: MeasureTheory.Measure.poissonLaw_withDensity_eq
+  informal: Let Λ be a finite measure and φ a measurable function with 0 < φ < ∞ and ∫ φ dΛ <
+    ∞. The law of the Poisson random measure with intensity φΛ has density ξ ↦ exp(Λ(X) -
+    (φΛ)(X)) ∏_{x ∈ ξ} φ(x) (product over the atoms of ξ, with multiplicity) with respect to
+    the law of the Poisson random measure with intensity Λ.
+  source_ref: A. F. Karr, Point Processes and Their Statistical Inference, 2nd ed. (1991);
+    R.-D. Reiss, A Course on Point Processes, Springer (1993), doi:10.1007/978-1-4613-9308-5.
+- declaration: InformationTheory.klDiv_poissonLaw_withDensity
+  informal: Under the same hypotheses, and if φ log φ is Λ-integrable, the Kullback–Leibler
+    divergence of the Poisson random measure with intensity φΛ from the one with intensity Λ
+    is ∫ (φ log φ - φ + 1) dΛ.
+  source_ref: L. Leskelä, Information divergences and likelihood ratios of Poisson processes and
+    point patterns, IEEE Trans. Inform. Theory (2024), doi:10.1109/TIT.2024.3472448.
+- declaration: ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
+  informal: For independent variables X_i (i in a finite set) with values in arbitrary
+    measurable spaces and bounded measurable functionals F and G of them, Cov(F, G) is the sum
+    over the nonempty subsets S of E[F_S G_S], where F_S = ∑_{T ⊆ S} (-1)^{|S \ T|} E[F |
+    X_T] is the Hoeffding component of F on S.
+  source_ref: Polarization of the orthogonal ANOVA decomposition for independent inputs in
+    B. Efron and C. Stein, The jackknife estimate of variance, Ann. Statist. 9 (1981), §2,
+    doi:10.1214/aos/1176345462. The U-statistic precursor is W. Hoeffding, A class of statistics
+    with asymptotically normal distribution, Ann. Math. Statist. 19 (1948),
+    doi:10.1214/aoms/1177730196.
+- declaration: InformationTheory.klDiv_map_eq_iff
+  informal: Let μ and ν be finite measures with KL(μ ‖ ν) < ∞ and Y a measurable map. Then
+    KL(Y_*μ ‖ Y_*ν) = KL(μ ‖ ν) if and only if μ = g(Y) · ν for some measurable g ≥ 0, that is,
+    Y is sufficient for {μ, ν}.
+  source_ref: S. Kullback and R. A. Leibler, On information and sufficiency, Ann. Math. Statist.
+    22 (1951), 79–86, doi:10.1214/aoms/1177729694. The proof uses Csiszár's Pythagorean identity
+    for the I-projection, Ann. Probab. 3 (1975), 146–158, doi:10.1214/aop/1176996454.
+- declaration: InformationTheory.integral_sub_integral_le_sqrt_klDiv
+  informal: Let ρ and μ be probability measures with KL(μ ‖ ρ) < ∞ and f a μ-integrable function
+    such that f - ∫ f dρ is sub-Gaussian with variance proxy c under ρ. Then ∫ f dμ - ∫ f dρ ≤
+    √(2 c KL(μ ‖ ρ)).
+  source_ref: S. G. Bobkov and F. Götze, Exponential integrability and transportation cost
+    related to logarithmic Sobolev inequalities, J. Funct. Anal. 163 (1999), 1–28,
+    doi:10.1006/jfan.1998.3326. This is the direction from exponential integrability to the
+    transport inequality, for one test function.
+- declaration: MeasureTheory.abs_measureReal_Iio_sub_le_rpow
+  informal: Let μ be a probability measure on ℝ with a density bounded by C and ν a probability
+    measure with |∫ h dν - ∫ h dμ| ≤ δ ≤ 1 for every C^k function h whose derivatives of order 0
+    to k are bounded by 1. Then |ν(-∞, t) - μ(-∞, t)| ≤ (C + K_k) δ^(1/(k+1)) for every t, where
+    K_k ≥ 1 bounds the first k derivatives of Mathlib's smooth transition function and is not
+    explicit.
+  source_ref: R. E. Gaunt and S. Li, Bounding Kolmogorov distances through Wasserstein and related
+    integral probability metrics, J. Math. Anal. Appl. 522 (2023), 126985,
+    doi:10.1016/j.jmaa.2022.126985, Proposition 2.1, which has the same exponent with explicit
+    constants and a larger class of test functions.
+- declaration: ProbabilityTheory.DiscreteMalliavin.variance_uStatistic
+  informal: Let X_1, …, X_n be i.i.d. with values in a finite set, h a symmetric kernel of order k
+    ≤ n and U_n = C(n,k)⁻¹ ∑_{|S| = k} h(X_S). Then Var(U_n) = C(n,k)⁻¹ ∑_{c=1}^{k} C(k,c)
+    C(n-k,k-c) σ_c², where σ_c² = Cov(h(X_S), h(X_T)) for |S| = |T| = k and |S ∩ T| = c.
+  source_ref: W. Hoeffding, A class of statistics with asymptotically normal distribution, Ann.
+    Math. Statist. 19 (1948), 293–325, doi:10.1214/aoms/1177730196, here for variables with
+    finite range.
+- declaration: ProbabilityTheory.mgf_sub_integral_pi_poissonMeasure_le
+  informal: Let r_i ≥ 0 for i in a finite set and F a function on ℕ^ι that changes by at most 1
+    when one coordinate increases by 1. Under the product of the Poisson laws Po(r_i), for t ≥
+    0, E exp(t (F - E F)) ≤ exp((∑ r_i)(e^t - t - 1)).
+  source_ref: S. G. Bobkov and M. Ledoux, On modified logarithmic Sobolev inequalities for
+    Bernoulli and Poisson measures, J. Funct. Anal. 156 (1998), 347–365,
+    doi:10.1006/jfan.1997.3187; L. Wu, A new modified logarithmic Sobolev inequality for Poisson
+    point processes and several applications, Probab. Theory Related Fields 118 (2000), 427–438,
+    doi:10.1007/PL00008749, Proposition 3.1, equation (3.5). The proof here uses the binomial
+    law and the Poisson limit theorem.
+- declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
+  informal: For r > 0, a function g on ℕ with |g(k + 1) - g(k)| ≤ 1 and a probability measure ν
+    on ℕ with KL(ν ‖ Po(r)) < ∞, r klFun(1 + |∫ g dν - ∫ g dPo(r)| / r) ≤ KL(ν ‖ Po(r)), where
+    klFun(1 + u) = (1 + u) log(1 + u) - u.
+  source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
+    Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
+    equation (2.5), tested against a single 1-Lipschitz observable.
+- declaration: InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
+  informal: The same inequality for the product of the Poisson laws Po(r_i) over a finite set,
+    with r replaced by R = ∑ r_i > 0, for functions F on ℕ^ι that change by at most 1 when one
+    coordinate increases by 1.
+  source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
+    Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
+    equation (2.4), on the finite discrete intensity space.
+- declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
+  informal: Let π be the law of a Poisson random measure with finite intensity Λ, Λ(X) > 0,
+    A_1, …, A_n disjoint measurable sets and Φ(ξ) = F(ξ(A_1), …, ξ(A_n)) with F as above. For
+    every probability measure ν with KL(ν ‖ π) < ∞, Λ(X) klFun(1 + |∫ Φ dν - ∫ Φ dπ| / Λ(X)) ≤
+    KL(ν ‖ π).
+  source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
+    Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
+    equation (2.4), tested against an observable of finitely many disjoint cell counts.
 tags:
 - malliavin-calculus
 - steins-method
@@ -154,3 +272,4 @@ msc:
 - 60G55
 - 94A17
 - 60F05
+- 60E15
