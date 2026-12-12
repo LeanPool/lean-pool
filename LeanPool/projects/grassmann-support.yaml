@@ -45,7 +45,7 @@ main_results:
     informal: >-
       Any Boolean family of that minimum size and degree at most d has
       intersection dimension at least d between each pair of its members.
-    source_ref: Le, Theorem 1(3).
+    source_ref: Le, Theorem 1(3), extended to the automatic case d = 0.
 tags:
   - Grassmann graphs
   - finite fields

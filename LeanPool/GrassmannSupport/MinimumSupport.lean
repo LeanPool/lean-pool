@@ -16,13 +16,15 @@ import Mathlib.Tactic.Lemma
 /-!
 # Minimum support and the incidence certificate
 
-Resolves the conjecture of Filmus–Ihringer (`arXiv:2612.11396`, Section 7, eq. (19)) and
-Kiermaier–Mannaert–Wassermann (2025, Remark 4.5) affirmatively: for every
-finite field `K` (`q = |K|`) and all `n ≥ 2k`, `0 ≤ d ≤ k`,
-`m_q(n, k, d) = [n - d choose k - d]_q`.
+Kiermaier–Mannaert–Wassermann (arXiv:2405.07572, Remark 4.5) pose the
+minimum-support question, give the general upper bound, and record equality
+for degree one. Filmus–Ihringer (arXiv:2612.11396, Section 7, equation (19))
+prove equality for fixed q and d with k and n − k sufficiently large, and
+conjecture it in general. Le's Theorem 1(2) resolves this conjecture for every
+finite field and all `n ≥ 2k` and `0 ≤ d ≤ k`.
 
 ## Proof Architecture
-The formalization is split into four modules mirroring the paper:
+The formalization is split into four proof modules following Le's note:
 
 1. `GaussianBinomial` — natural-number recursion, Gaussian absorption, basis-counting product
    identity, and the closed-form intersection counts `tailCount` (`C_{r, s}`).
@@ -32,18 +34,19 @@ The formalization is split into four modules mirroring the paper:
 3. `SubspaceCounting` — zero-quotient double counting of subspace extensions yielding
    `|Ω_k(V)| = [n choose k]_q`, `|S_A| = [n - d choose k - d]_q`, and Le's Lemma 3
    (`|{Y ∈ Ω_k(V) : A ≤ Y, dim (X ∩ Y) = s}| = C_{r, s}`).
-4. `Solution` (this file) — constructs the fractional `q`-Steiner dual certificate
-   `h_X = 1_{X} + g_X` pinned at `X`, establishes the exact inner-product identity (eq. (14)),
-   and proves Theorem 1 (sharp `ℓ₁/ℓ_∞` bound `nonneg_sum_ge_gaussBinom_mul`, exact minimum
+4. `MinimumSupport` (this file) — constructs the fractional `q`-Steiner dual certificate
+   `h_X = 1_{X} + g_X` pinned at `X` and establishes Le's exact inner-product identity
+   (Section 3, equation (8)). It proves Theorem 1 (sharp `ℓ₁/ℓ_∞` bound
+   `nonneg_sum_ge_gaussBinom_mul`, exact minimum
    support `conjecture_holds`, and the `d`-intersecting equality criterion
-   `min_support_d_intersecting`), closing `main_target`.
+   `min_support_d_intersecting`, including the degree-zero case).
 -/
 
 @[expose] public section
 
 namespace GrassmannMinSupport
 
-/-! ## Dual Certificate and Inner-Product Identity (`1 ≤ d < k`) -/
+/-! ## Dual Certificate and Inner-Product Identity (`d < k`) -/
 
 /-- The tail weight function `g_X : Ω_k(V) → ℝ` pinned at `X`, supported on
 `{Y ∈ Ω_k(V) : dim (X ∩ Y) < d}` with value `w_{dim (X ∩ Y)}`. -/
@@ -67,6 +70,20 @@ private lemma tailPart_nonneg {K : Type} [Field K] [Fintype K] {n k d : ℕ}
   · exact le_of_lt (tailWeight_pos Fintype.one_lt_card hn hd hlt)
   · exact le_rfl
 
+private lemma sum_dualCert_mul {K : Type} [Field K] [Fintype K] {n k d : ℕ}
+    [Fintype (SubspaceOfDim K n k)] (X : SubspaceOfDim K n k)
+    (f : SubspaceOfDim K n k → ℝ) :
+    ∑ Y : SubspaceOfDim K n k, dualCert d X Y * f Y =
+      f X + ∑ Y : SubspaceOfDim K n k, tailPart d X Y * f Y := by
+  classical
+  have hterm (Y : SubspaceOfDim K n k) :
+      dualCert d X Y * f Y = (if Y = X then f Y else 0) + tailPart d X Y * f Y := by
+    unfold dualCert
+    split_ifs <;> ring
+  simp_rw [hterm]
+  rw [Finset.sum_add_distrib, Finset.sum_ite_eq']
+  simp
+
 /-- Every `d`-pencil `[A]` sums to `[n - d choose k - d]_q` over `Ω_k(V)`. -/
 private lemma sum_pencil_eq_gaussBinom {K : Type} [Field K] [Fintype K] {n k d : ℕ}
     [Fintype (SubspaceOfDim K n k)] (hd : d ≤ k) (hk : k ≤ n) (A : SubspaceOfDim K n d) :
@@ -89,19 +106,7 @@ private lemma dualCert_inner_pencil {K : Type} [Field K] [Fintype K] {n k d : �
     (X : SubspaceOfDim K n k) (A : SubspaceOfDim K n d) :
     ∑ Y : SubspaceOfDim K n k, dualCert d X Y * pencil K n k A.1 Y = 1 := by
   classical
-  have hsplit :
-      ∑ Y : SubspaceOfDim K n k, dualCert d X Y * pencil K n k A.1 Y =
-        pencil K n k A.1 X + ∑ Y : SubspaceOfDim K n k, tailPart d X Y * pencil K n k A.1 Y := by
-    have hterm : ∀ Y : SubspaceOfDim K n k,
-        dualCert d X Y * pencil K n k A.1 Y =
-          (if Y = X then pencil K n k A.1 Y else 0) + tailPart d X Y * pencil K n k A.1 Y := by
-      intro Y
-      unfold dualCert
-      split_ifs <;> ring
-    simp_rw [hterm]
-    rw [Finset.sum_add_distrib, Finset.sum_ite_eq']
-    simp
-  rw [hsplit]
+  rw [sum_dualCert_mul]
   by_cases hAX : A.1 ≤ X.1
   · have hpX : pencil K n k A.1 X = 1 := by simp [pencil, Set.indicator, hAX]
     have htail : ∑ Y : SubspaceOfDim K n k, tailPart d X Y * pencil K n k A.1 Y = 0 := by
@@ -184,9 +189,11 @@ private lemma dualCert_inner_pencil {K : Type} [Field K] [Fintype K] {n k d : �
       omega
     exact tailWeight_sum_eq_one hq1 hn (by omega) hrd
 
-/-- Exact dual-certificate identity (Le, Section 3): for every degree-`≤ d` function `f`
-(`1 ≤ d < k`, `n ≥ 2k`) and every `X ∈ Ω_k(V)`,
-`(1 / [n - d choose k - d]_q) · ∑_Y f(Y) = f(X) + ∑_Y g_X(Y) · f(Y)`. -/
+/-- Le's dual-certificate identity (Section 3, equation (8)) for a function `f` of
+degree at most `d` and a vertex `X`, under `n ≥ 2k`:
+`(1 / [n - d choose k - d]_q) · ∑_Y f(Y) = f(X) + ∑_Y g_X(Y) · f(Y)`.
+The source treats `1 ≤ d < k`. Here `d = 0` is also allowed, with `f` constant
+and `g_X` identically zero. -/
 theorem dualCert_identity {K : Type} [Field K] [Fintype K] {n k d : ℕ}
     [Fintype (SubspaceOfDim K n k)] (hn : 2 * k ≤ n) (hd : d < k)
     {f : SubspaceOfDim K n k → ℝ} (hf : HasDegreeLe K n k d f)
@@ -224,15 +231,7 @@ theorem dualCert_identity {K : Type} [Field K] [Fintype K] {n k d : ℕ}
         (Finset.mul_sum _ _ _).symm
       rw [h1, h2, ih]
       ring
-  rw [← hinner]
-  have hterm : ∀ Y : SubspaceOfDim K n k,
-      dualCert d X Y * f Y = (if Y = X then f Y else 0) + tailPart d X Y * f Y := by
-    intro Y
-    unfold dualCert
-    split_ifs <;> ring
-  simp_rw [hterm]
-  rw [Finset.sum_add_distrib, Finset.sum_ite_eq']
-  simp
+  rw [← hinner, sum_dualCert_mul]
 
 private lemma charFun_nonneg {K : Type} [Field K] {n k : ℕ}
     (F : Finset (SubspaceOfDim K n k)) (Y : SubspaceOfDim K n k) :
@@ -254,23 +253,6 @@ private lemma sum_charFun {K : Type} [Field K] {n k : ℕ} [Fintype (SubspaceOfD
 
 /-! ## Theorem 1: Sharp `ℓ₁/ℓ_∞` Bound, Minimum Support, and `d`-Intersecting Extremals -/
 
-private lemma hasDegreeLe_zero_const {K : Type} [Field K] {n k : ℕ}
-    {f : SubspaceOfDim K n k → ℝ} (hf : HasDegreeLe K n k 0 f) :
-    ∃ c : ℝ, ∀ X, f X = c := by
-  have hsub :
-      { g : SubspaceOfDim K n k → ℝ | ∃ A : SubspaceOfDim K n 0, g = pencil K n k A.1 } ⊆
-        {(fun _ : SubspaceOfDim K n k => (1 : ℝ))} := by
-    rintro g ⟨A, rfl⟩
-    rw [Set.mem_singleton_iff]
-    have hbot : A.1 = ⊥ := Submodule.finrank_eq_zero.mp A.2
-    ext X
-    simp [pencil, hbot, Set.indicator]
-  have hf' : f ∈ Submodule.span ℝ ({(fun _ : SubspaceOfDim K n k => (1 : ℝ))} : Set _) :=
-    Submodule.span_mono hsub hf
-  rw [Submodule.mem_span_singleton] at hf'
-  obtain ⟨c, rfl⟩ := hf'
-  exact ⟨c, fun _ => by simp⟩
-
 /-- Theorem 1(1) (Sharp `ℓ₁/ℓ_∞` Bound): every nonnegative degree-`≤ d` function
 `f : Ω_k(V) → ℝ` (`n ≥ 2k`, `0 ≤ d ≤ k`) satisfies
 `[n - d choose k - d]_q · f(X) ≤ ∑_{Y ∈ Ω_k(V)} f(Y)` for every `X ∈ Ω_k(V)`. -/
@@ -280,31 +262,27 @@ theorem nonneg_sum_ge_gaussBinom_mul {K : Type} [Field K] [Fintype K] {n k d : �
     (hnonneg : ∀ Y, 0 ≤ f Y) (X : SubspaceOfDim K n k) :
     (gaussBinom (Fintype.card K) (n - d) (k - d) : ℝ) * f X ≤
       ∑ Y : SubspaceOfDim K n k, f Y := by
-  by_cases hd0 : d = 0
-  · subst hd0
-    obtain ⟨c, hc⟩ := hasDegreeLe_zero_const hf
-    simp_rw [hc, Nat.sub_zero]
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, card_subspaceOfDim K (by omega)]
-  · by_cases hdk : d = k
-    · subst hdk
-      rw [Nat.sub_self, gaussBinom_zero_right, Nat.cast_one, one_mul]
-      exact Finset.single_le_sum (fun Y _ => hnonneg Y) (Finset.mem_univ X)
-    · have hlt : d < k := lt_of_le_of_ne hd hdk
-      have hid := dualCert_identity hn hlt hf X
-      have htail_nonneg : 0 ≤ ∑ Y : SubspaceOfDim K n k, tailPart d X Y * f Y :=
-        Finset.sum_nonneg (fun Y _ => mul_nonneg (tailPart_nonneg hn hlt X Y) (hnonneg Y))
-      have hM_pos : (0 : ℝ) < (gaussBinom (Fintype.card K) (n - d) (k - d) : ℝ) :=
-        Nat.cast_pos.mpr (gaussBinom_pos (Fintype.card K) (by omega))
-      have hle : f X ≤ (∑ Y : SubspaceOfDim K n k, f Y) /
-          (gaussBinom (Fintype.card K) (n - d) (k - d) : ℝ) := by
-        rw [← one_div_mul_eq_div, hid]
-        exact le_add_of_nonneg_right htail_nonneg
-      rw [mul_comm]
-      exact (le_div_iff₀ hM_pos).mp hle
+  by_cases hdk : d = k
+  · subst hdk
+    rw [Nat.sub_self, gaussBinom_zero_right, Nat.cast_one, one_mul]
+    exact Finset.single_le_sum (fun Y _ => hnonneg Y) (Finset.mem_univ X)
+  · have hlt : d < k := lt_of_le_of_ne hd hdk
+    have hid := dualCert_identity hn hlt hf X
+    have htail_nonneg : 0 ≤ ∑ Y : SubspaceOfDim K n k, tailPart d X Y * f Y :=
+      Finset.sum_nonneg (fun Y _ => mul_nonneg (tailPart_nonneg hn hlt X Y) (hnonneg Y))
+    have hM_pos : (0 : ℝ) < (gaussBinom (Fintype.card K) (n - d) (k - d) : ℝ) :=
+      Nat.cast_pos.mpr (gaussBinom_pos (Fintype.card K) (by omega))
+    have hle : f X ≤ (∑ Y : SubspaceOfDim K n k, f Y) /
+        (gaussBinom (Fintype.card K) (n - d) (k - d) : ℝ) := by
+      rw [← one_div_mul_eq_div, hid]
+      exact le_add_of_nonneg_right htail_nonneg
+    rw [mul_comm]
+    exact (le_div_iff₀ hM_pos).mp hle
 
-/-- Theorem 1(3) (Self-Contained `d`-Intersecting Equality Criterion): if `1 ≤ d ≤ k`, `n ≥ 2k`,
-and a nonempty family `F ⊆ Ω_k(V)` of degree `≤ d` attains `|F| = [n - d choose k - d]_q`,
-then `dim (X ∩ Y) ≥ d` for all `X, Y ∈ F`. -/
+/-- Le's Theorem 1(3): for `n ≥ 2k` and `1 ≤ d ≤ k`, if a nonempty family
+`F ⊆ Ω_k(V)` of degree at most `d` attains `|F| = [n - d choose k - d]_q`,
+then `dim (X ∩ Y) ≥ d` for all `X, Y ∈ F`. This also covers `d = 0`,
+where the intersection bound holds automatically. -/
 theorem min_support_d_intersecting {K : Type} [Field K] [Fintype K] {n k d : ℕ}
     (hn : 2 * k ≤ n) (hd : d ≤ k)
     (F : Finset (SubspaceOfDim K n k))

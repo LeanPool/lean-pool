@@ -14,10 +14,11 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 /-!
 # Grassmann-graph degree, incidence functions, and minimum support
 
-The minimum-support question is asked in Kiermaier–Mannaert–Wassermann,
-Remark 4.5 (arXiv:2405.07572). Filmus–Ihringer, Section 7, equation (19)
-(arXiv:2612.11396), give the expected formula for fixed q and d and
-sufficiently large k and n − k, and conjecture it in general.
+Kiermaier–Mannaert–Wassermann (arXiv:2405.07572, Remark 4.5) pose the
+minimum-support question, give the general upper bound, and record equality
+for degree one. Filmus–Ihringer (arXiv:2612.11396, Section 7, equation (19))
+prove equality for fixed q and d with k and n − k sufficiently large, and
+conjecture it in general.
 
 Over a finite field `K = 𝔽_q` (`q = Fintype.card K`, a prime power `q ≥ 2`), let
 `V(n, q) = (Fin n → K)` be the `n`-dimensional vector space over `K`. For `n ≥ 2k` and
@@ -85,10 +86,14 @@ noncomputable def minNonemptySupportSize (K : Type) [Field K] (n k d : ℕ) : �
   sInf { m : ℕ | ∃ F : Finset (SubspaceOfDim K n k),
     F.Nonempty ∧ HasDegreeLe K n k d (charFun K n k F) ∧ F.card = m }
 
-/-- Filmus–Ihringer (Section 7, Eq. (19)) / Kiermaier–Mannaert–Wassermann (Remark 4.5):
-for every finite field `K` (of cardinality `q = |K|`) and all `n, k, d : ℕ` with `n ≥ 2k` and
-`d ≤ k`, the minimum size `m_q(n, k, d)` of a nonempty family of `k`-subspaces of `V(n, q)`
-of degree at most `d` equals the Gaussian binomial coefficient `[n - d choose k - d]_q`. -/
+/-- The general equality conjectured by Filmus–Ihringer (Section 7, equation (19)).
+Kiermaier–Mannaert–Wassermann (Remark 4.5) ask for this minimum, give the upper
+bound, and record equality in degree one. Filmus–Ihringer prove equality for
+fixed q and d when k and n − k are sufficiently large.
+
+For every finite field `K` of size `q` and `n ≥ 2k` and `d ≤ k`, the minimum
+size `m_q(n, k, d)` of a nonempty family of degree at most `d` equals
+`[n - d choose k - d]_q`. -/
 def ConjectureStatement : Prop :=
   ∀ (K : Type) [Field K] [Fintype K] (n k d : ℕ),
     2 * k ≤ n → d ≤ k →
