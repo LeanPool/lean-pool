@@ -10,7 +10,6 @@ public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.Geometry.Manifold.Instances.Icc
 -- Reuse Mathlib's congruence helper for `LinearEquiv.toContinuousLinearEquiv`.
 import all Mathlib.Algebra.Module.ZLattice.Summable -- shake: keep
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6

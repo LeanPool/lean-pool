@@ -6,7 +6,6 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Dynamics.Flow
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.CuspFibre.CoordinateProjection
@@ -19,7 +18,6 @@ import all LeanPool.HopfProblem.Recognition.Smale2
 import all LeanPool.HopfProblem.Recognition.Smale3
 import all LeanPool.HopfProblem.Recognition.Smale4
 import all LeanPool.HopfProblem.Recognition.Smale5
-import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology1
 
 /-!
 # Hopf problem: recognition · degree 1

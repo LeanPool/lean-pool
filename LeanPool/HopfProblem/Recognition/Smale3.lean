@@ -8,7 +8,6 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Algebra.Ring.IsFormallyReal
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Recognition.Smale2

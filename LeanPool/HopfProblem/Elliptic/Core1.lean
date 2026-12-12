@@ -8,7 +8,6 @@ public import Mathlib.Tactic.NormNum.Parity
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Lattice.Core2
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint

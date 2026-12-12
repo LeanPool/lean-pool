@@ -9,7 +9,6 @@ public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.Dynamics.OmegaLimit
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.TwoAffineCharts
@@ -2962,6 +2961,45 @@ private theorem
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem
+    MorseCancel.transfer_quadratic_level_exit {E M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
+    {f : M → ℝ} {p : M} (c : Smale.ManifoldMorse.SignedMorseChart (E := E) f p)
+    {V : (x : M) → TangentSpace 𝓘(ℝ, E) x}
+    (hV : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).tangent) 1 (fun x => (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, E) M)))
+    (F : Flow ℝ M) (hF : ∀ x, IsMIntegralCurve (fun t => F t x) V) {r : ℝ}
+    (hbox :
+      Metric.closedBall (0 : c.NegativeCoordinates) (2 * r) ×ˢ
+          Metric.closedBall (0 : c.PositiveCoordinates) (2 * r) ⊆
+        c.splitChart.target)
+    (heq :
+      ∀
+        z ∈
+          Metric.closedBall (0 : c.NegativeCoordinates) (2 * r) ×ˢ
+            Metric.closedBall (0 : c.PositiveCoordinates) (2 * r),
+        ∀ᶠ y in 𝓝 (c.splitChart.symm z), V y = c.descentField y)
+    {x : M} (hx : x ∈ c.splitChart.source) {T level : ℝ}
+    (hstay : ∀ s ∈ Set.uIcc (0 : ℝ) T,
+      Smale.MorseHandle.descentFlow s (c.splitChart x) ∈
+        Metric.closedBall (0 : c.NegativeCoordinates) (2 * r) ×ˢ
+          Metric.closedBall (0 : c.PositiveCoordinates) (2 * r))
+    (hlevel : Smale.MorseHandle.quadratic (Smale.MorseHandle.descentFlow T (c.splitChart x)) =
+      level) :
+    f (F T x) = f p + level ∧ F T x ∈ c.splitChart.source ∧
+      c.splitChart (F T x) = Smale.MorseHandle.descentFlow T (c.splitChart x) := by
+  have hflow :=
+    c.flow_eq_descentModel_of_mem_uIcc hV F hF hx (fun s hs => hbox (hstay s hs))
+      (fun s hs => heq _ (hstay s hs))
+  have htarget := hbox (hstay T Set.right_mem_uIcc)
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hflow, c.splitChart_inverse_equation htarget, ← hlevel]
+    simp only [Smale.MorseHandle.quadratic, sub_eq_add_neg, add_assoc]
+  · rw [hflow]
+    exact c.splitChart.map_target' htarget
+  · rw [hflow]
+    exact c.splitChart.right_inv' htarget
+
+attribute [local instance 100] Classical.propDecidable in
+private theorem
     MorseCancel.exists_lower_morse_section_neighborhood {E M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ} {p : M}
     (c : Smale.ManifoldMorse.SignedMorseChart (E := E) f p) {r : ℝ} (hr : 0 < r)
@@ -3056,25 +3094,10 @@ private theorem
                 Metric.closedBall (0 : c.NegativeCoordinates) (2 * r) ×ˢ
                   Metric.closedBall (0 : c.PositiveCoordinates) (2 * r) := by
   obtain ⟨T, hT, hlevel, hstay, hsmall⟩ := exists_backward_morse_quadratic_level_exit hr hn hp hne
-  have hdomain (s : ℝ) (hs : s ∈ Set.uIcc (0 : ℝ) T) :=
-    hstay s (by simpa only [Set.uIcc_of_ge hT.le] using hs)
-  have hflow :=
-    c.flow_eq_descentModel_of_mem_uIcc hV F hF hx (fun s hs => hbox (hdomain s hs))
-      (fun s hs => heq _ (hdomain s hs))
-  have htarget := hbox (hstay T ⟨le_rfl, hT.le⟩)
-  have hsource : F T x ∈ c.splitChart.source := by
-    rw [hflow]
-    exact c.splitChart.map_target' htarget
-  have hcoord : c.splitChart (F T x) = Smale.MorseHandle.descentFlow T (c.splitChart x) := by
-    rw [hflow]
-    exact c.splitChart.right_inv' htarget
-  refine ⟨T, hT, ?_, hsource, ?_, ?_⟩
-  · rw [hflow, c.splitChart_inverse_equation htarget]
-    change
-      -‖(Smale.MorseHandle.descentFlow T (c.splitChart x)).1‖ ^ 2 +
-          ‖(Smale.MorseHandle.descentFlow T (c.splitChart x)).2‖ ^ 2 =
-        r ^ 2 at hlevel
-    linarith only [hlevel]
+  obtain ⟨hvalue, hsource, hcoord⟩ :=
+    transfer_quadratic_level_exit c hV F hF hbox heq hx
+      (fun s hs => hstay s (by simpa only [Set.uIcc_of_ge hT.le] using hs)) hlevel
+  refine ⟨T, hT, hvalue, hsource, ?_, ?_⟩
   · simpa only [hcoord] using hsmall
   · rw [hcoord]
     exact hstay T ⟨le_rfl, hT.le⟩
@@ -3108,25 +3131,10 @@ private theorem
                 Metric.closedBall (0 : c.NegativeCoordinates) (2 * r) ×ˢ
                   Metric.closedBall (0 : c.PositiveCoordinates) (2 * r) := by
   obtain ⟨T, hT, hlevel, hstay, hsmall⟩ := exists_forward_morse_quadratic_level_exit hr hn hp hne
-  have hdomain (s : ℝ) (hs : s ∈ Set.uIcc (0 : ℝ) T) :=
-    hstay s (by simpa only [Set.uIcc_of_le hT.le] using hs)
-  have hflow :=
-    c.flow_eq_descentModel_of_mem_uIcc hV F hF hx (fun s hs => hbox (hdomain s hs))
-      (fun s hs => heq _ (hdomain s hs))
-  have htarget := hbox (hstay T ⟨hT.le, le_rfl⟩)
-  have hsource : F T x ∈ c.splitChart.source := by
-    rw [hflow]
-    exact c.splitChart.map_target' htarget
-  have hcoord : c.splitChart (F T x) = Smale.MorseHandle.descentFlow T (c.splitChart x) := by
-    rw [hflow]
-    exact c.splitChart.right_inv' htarget
-  refine ⟨T, hT, ?_, hsource, ?_, ?_⟩
-  · rw [hflow, c.splitChart_inverse_equation htarget]
-    change
-      -‖(Smale.MorseHandle.descentFlow T (c.splitChart x)).1‖ ^ 2 +
-          ‖(Smale.MorseHandle.descentFlow T (c.splitChart x)).2‖ ^ 2 =
-        -(r ^ 2) at hlevel
-    linarith only [hlevel]
+  obtain ⟨hvalue, hsource, hcoord⟩ :=
+    transfer_quadratic_level_exit c hV F hF hbox heq hx
+      (fun s hs => hstay s (by simpa only [Set.uIcc_of_le hT.le] using hs)) hlevel
+  refine ⟨T, hT, (by simpa only [sub_eq_add_neg] using hvalue), hsource, ?_, ?_⟩
   · simpa only [hcoord] using hsmall
   · rw [hcoord]
     exact hstay T ⟨hT.le, le_rfl⟩
@@ -3738,13 +3746,11 @@ private theorem Degree.FlowCancellation.exists_flow_no_return_neighborhood {X : 
   intro x hx t ht htx s hs
   by_cases hshort : s ≤ T
   · exact hx.1 s ⟨by linarith only [hT, hs, hs.1], hshort⟩
-  have hTs : T < s := lt_of_not_ge hshort
   by_cases hshort' : t - s ≤ T
   · have hh := htx.1 (s - t) (show s - t ∈ Set.Icc (-T) T from ⟨by linarith only [hshort'],
     by linarith only [hT, hs, hs.2]⟩)
     rw [← F.map_add, sub_add_cancel] at hh
     exact hh
-  have hTs' : T < t - s := lt_of_not_ge hshort'
   by_contra hout
   obtain ⟨v, hv, hleave⟩ := hEsc (F s x) hout
   have htime : s + v ∈ Set.Icc (0 : ℝ) t := ⟨by linarith only [hshort, hv, hv.1],
@@ -5649,6 +5655,85 @@ private theorem Smale.SupportedDiffeomorph.exists_supported_shear_isotopy {E F :
   have hh := normalBumpFamily_chart Φ β b (show p.1 ∈ Φ.source from Set.mem_univ _) p.2
   change A (1, p) = (p.1 - β p.1 • b p.2, p.2) at hh
   rwa [hp₁, one_smul, hp₂, sub_neg_eq_add] at hh
+
+attribute [local instance 100] Classical.propDecidable in
+private theorem
+    Smale.ManifoldMorse.MorseSurgeryData.surjective_beltNormal_mfderiv {E M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
+    [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] {f : M → ℝ} {p : M}
+    (d : Smale.ManifoldMorse.MorseSurgeryData E f p) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ f)
+    (hnz : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)
+    (v : Smale.PuncturedHandle.UnitSphere d.chart.PositiveCoordinates) :
+    letI := Smale.RegularLevel.chartedSpace hf d.upper_regular
+    Function.Surjective
+      (mfderiv 𝓘(ℝ, Smale.RegularLevel.Model E) 𝓘(ℝ, d.chart.NegativeCoordinates) d.beltNormal
+        (d.surgery.beltSphere v)) := by
+  let _ := Smale.RegularLevel.chartedSpace hf d.upper_regular
+  let w : d.chart.PositiveCoordinates := d.radius • (v : d.chart.PositiveCoordinates)
+  let γ : d.chart.NegativeCoordinates → M := fun u => d.chart.splitChart.symm (u, w)
+  let n : M → d.chart.NegativeCoordinates := fun x => (d.chart.splitChart x).1
+  have hmodel : (0, w) ∈ d.chart.splitChart.target := d.belt_model_mem_target v
+  have hγ : ContMDiffAt 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, E) ∞ γ 0 :=
+    (d.chart.splitChart.contMDiffOn_invFun.contMDiffAt
+          (d.chart.splitChart.open_target.mem_nhds hmodel)).comp
+      0 (contDiffAt_id.prodMk contDiffAt_const).contMDiffAt
+  have hpoint : γ 0 = (d.surgery.beltSphere v : M) := by rw [d.belt_eq, d.chart.beltCoreMap_coe]
+  have hn :
+    ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) ∞ n (d.surgery.beltSphere v : M) :=
+    contDiff_fst.contMDiff.contMDiffAt.comp _
+      (d.chart.splitChart.contMDiffOn_toFun.contMDiffAt
+        (d.chart.splitChart.open_source.mem_nhds (d.belt_mem_normalDomain v)))
+  have hnear : ∀ᶠ u : d.chart.NegativeCoordinates in 𝓝 0, (u, w) ∈ d.chart.splitChart.target :=
+    (continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds
+      (d.chart.splitChart.open_target.mem_nhds hmodel)
+  have hheight :
+    f ∘ γ =ᶠ[𝓝 (0 : d.chart.NegativeCoordinates)] (fun u => f p - ‖u‖ ^ 2 + ‖w‖ ^ 2) := by
+    filter_upwards [hnear] with u hu
+    exact d.chart.splitChart_inverse_equation hu
+  have hheight₀ : mfderiv 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, ℝ) (f ∘ γ) 0 = 0 := by
+    rw [hheight.mfderiv_eq', mfderiv_eq_fderiv, fderiv_add_const, fderiv_const_sub,
+      fderiv_norm_sq_apply]
+    simp only [comp_apply, map_zero, nsmul_zero, neg_zero, ContinuousLinearMap.zero_comp,
+        ContinuousLinearMap.comp_zero]
+    rfl
+  have hnormal : n ∘ γ =ᶠ[𝓝 (0 : d.chart.NegativeCoordinates)] id := by
+    filter_upwards [hnear] with u hu
+    exact congrArg Prod.fst (d.chart.splitChart.right_inv' hu)
+  have hnormal₀ :
+    mfderiv 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, d.chart.NegativeCoordinates) (n ∘ γ) 0 =
+      ContinuousLinearMap.id ℝ d.chart.NegativeCoordinates := by
+    rw [hnormal.mfderiv_eq', mfderiv_id]
+    rfl
+  let R : d.chart.NegativeCoordinates →L[ℝ] E :=
+    mfderiv 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, E) γ 0
+  let L : E →L[ℝ] ℝ := mvfderiv 𝓘(ℝ, E) f (d.surgery.beltSphere v : M)
+  let B : E →L[ℝ] d.chart.NegativeCoordinates :=
+    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (d.surgery.beltSphere v : M)
+  have hLpoint : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f (γ 0) : E →L[ℝ] ℝ) = L := by
+    rw [hpoint]
+    rfl
+  have hLR₀ : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f (γ 0) : E →L[ℝ] ℝ).comp R = 0 :=
+    (mfderiv_comp 0 (hf.mdifferentiableAt hnz) (hγ.mdifferentiableAt hnz)).symm.trans
+      hheight₀
+  have hLR : L.comp R = 0 := (congrArg (fun T : E →L[ℝ] ℝ => T.comp R) hLpoint).symm.trans hLR₀
+  have hnγ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (γ 0) := by
+    rw [hpoint]
+    exact hn.mdifferentiableAt hnz
+  have hBpoint :
+    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (γ 0) :
+        E →L[ℝ] d.chart.NegativeCoordinates) =
+      B := by rw [hpoint]
+  have hBR₀ :
+    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (γ 0) :
+            E →L[ℝ] d.chart.NegativeCoordinates).comp
+        R =
+      ContinuousLinearMap.id ℝ d.chart.NegativeCoordinates :=
+    (mfderiv_comp 0 hnγ (hγ.mdifferentiableAt hnz)).symm.trans hnormal₀
+  have hBR : B.comp R = ContinuousLinearMap.id ℝ d.chart.NegativeCoordinates :=
+    (congrArg (fun T : E →L[ℝ] d.chart.NegativeCoordinates => T.comp R) hBpoint).symm.trans hBR₀
+  exact
+    Smale.RegularLevel.surjective_normal_derivative_of_tangent_lift hf d.upper_regular
+      (d.surgery.beltSphere v) (hn.mdifferentiableAt hnz) R hLR hBR
 
 end Mathoverflow1973
 

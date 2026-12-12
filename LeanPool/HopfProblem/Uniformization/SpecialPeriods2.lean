@@ -13,7 +13,6 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Algebra.Ring.IsFormallyReal
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods3
@@ -503,9 +502,19 @@ private theorem SpecialPeriods.triangleLatticeRepresentation_generator₂ :
     triangleLatticeRepresentation triangleGenerator₂ = triangleLatticeT₂ :=
   triangleLift_generator₂ ..
 
+private theorem SpecialPeriods.triangleLatticeT₁_inv :
+    triangleLatticeT₁⁻¹ = triangleLatticeT₁ ^ 2 :=
+  inv_eq_iff_mul_eq_one.mpr (by rw [← pow_succ', triangleLatticeT₁_cube])
+
+private theorem SpecialPeriods.triangleLatticeT₂_inv :
+    triangleLatticeT₂⁻¹ = triangleLatticeT₂ ^ 3 :=
+  inv_eq_iff_mul_eq_one.mpr (by rw [← pow_succ', triangleLatticeT₂_fourth])
+
 private theorem SpecialPeriods.triangleLatticeRepresentation_cusp_matrix :
     (triangleLatticeRepresentation triangleCuspGenerator : LatticeMatrix) = T₀ := by
-  rw [triangleLatticeRepresentation, triangleLift_cusp]
+  rw [triangleLatticeRepresentation, triangleLift_cusp, mul_inv_rev, triangleLatticeT₁_inv,
+    triangleLatticeT₂_inv]
+  change T₂ ^ 3 * T₁ ^ 2 = T₀
   decide
 
 /-- The contragredient automorphism of the special linear lattice group. -/
@@ -532,20 +541,25 @@ def SpecialPeriods.triangleDualRepresentation : TriangleGroup →* SL(4, ℤ) :=
 private theorem SpecialPeriods.triangleDualRepresentation_generator₁_matrix :
     (triangleDualRepresentation triangleGenerator₁ : LatticeMatrix) = A₁ := by
   rw [triangleDualRepresentation, MonoidHom.comp_apply, triangleLatticeRepresentation_generator₁]
-  decide
+  change ((triangleLatticeT₁⁻¹ : SL(4, ℤ)) : LatticeMatrix).transpose = A₁
+  rw [triangleLatticeT₁_inv]
+  exact A₁_eq_transpose_sq.symm
 
 private theorem SpecialPeriods.triangleDualRepresentation_generator₂_matrix :
     (triangleDualRepresentation triangleGenerator₂ : LatticeMatrix) = A₂ := by
-  rw [triangleDualRepresentation, MonoidHom.comp_apply, triangleLatticeRepresentation_generator₂]
-  decide
+  change
+    (((triangleLatticeRepresentation triangleGenerator₂)⁻¹ : SL(4, ℤ)) : LatticeMatrix).transpose =
+      A₂
+  rw [triangleLatticeRepresentation_generator₂, triangleLatticeT₂_inv]
+  exact A₂_eq_transpose_cube.symm
 
 private theorem SpecialPeriods.triangleDualRepresentation_cusp_matrix :
     (triangleDualRepresentation triangleCuspGenerator : LatticeMatrix) = M₀ := by
   change
-    (Matrix.adjugate
-          (triangleLatticeRepresentation triangleCuspGenerator : LatticeMatrix)).transpose =
-      M₀
-  rw [triangleLatticeRepresentation_cusp_matrix]
+    (((triangleLatticeRepresentation triangleCuspGenerator)⁻¹ : SL(4, ℤ)) :
+      LatticeMatrix).transpose = M₀
+  rw [triangleLatticeRepresentation, triangleLift_cusp, inv_inv]
+  change (T₁ * T₂).transpose = M₀
   decide
 
 private def SpecialPeriods.Triangle.realSLPermutation : SL(2, ℝ) →* Equiv.Perm ℍ :=

@@ -9,10 +9,7 @@ public import Mathlib.Tactic.NormNum.Parity
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 public import LeanPool.HopfProblem.Pi1.MappingTorus
-import LeanPool.HopfProblem.Lattice.Core1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Pi1.MappingTorus

@@ -7,15 +7,13 @@ module
 public import Mathlib.Topology.Gluing
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Topology.Sets.OpenCover
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology4
 public import LeanPool.HopfProblem.Elliptic.Core3
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
@@ -23,7 +21,6 @@ import all LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.CuspFibre.CuspPositiveRetraction
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Pi1.MappingTorus
-import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology7
 import all LeanPool.HopfProblem.CuspFibre.CuspSpecialization
 import all LeanPool.HopfProblem.HomologyOfX.CuspCoinvariants

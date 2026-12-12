@@ -43,3 +43,15 @@ public import Mathlib.Tactic.WLOG -- shake: keep
 Retain the support imports marked for downstream use by Mathlib, together with the shared tactics.
 The original `Prelude` remains available through the project entry points.
 -/
+
+namespace Mathoverflow1973
+
+/-- Smoothness has positive differentiability order. -/
+public theorem smoothOrder_ne_zero : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0 :=
+  WithTop.coe_eq_zero.not.mpr ENat.top_ne_zero
+
+/-- Smoothness implies differentiability of order one. -/
+public theorem one_le_smoothOrder : (1 : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞)) :=
+  WithTop.le_coe_top.mpr WithTop.one_ne_top
+
+end Mathoverflow1973

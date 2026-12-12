@@ -5,12 +5,11 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Tactic.NormNum.Parity
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldHomologyStarCoproduct
 public import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology5
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1

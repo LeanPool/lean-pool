@@ -6,7 +6,6 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Tactic.NormNum.Parity
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldHomology3
@@ -15,8 +14,7 @@ import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
 import all LeanPool.HopfProblem.Hurewicz.SecondHurewicz
 import all LeanPool.HopfProblem.Hurewicz.ThirdHurewicz
-import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology5
-import all Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # Hopf problem: hurewicz · higher hurewicz 1

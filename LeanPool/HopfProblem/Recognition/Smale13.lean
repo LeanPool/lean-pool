@@ -1121,11 +1121,6 @@ private theorem AdaptedWindows.exists_labelled_integer_slide {E M : Type} [Norme
     cases j using Fin.cases with
     | zero => simp only [Fin.cases_zero, Function.comp_apply, he0]
     | succ j => rfl
-  have hγcases : Fin.cases (γ q) (fun j => γ (e j.succ)) = γ ∘ e := by
-    funext j
-    cases j using Fin.cases with
-    | zero => simp only [Fin.cases_zero, Function.comp_apply, he0]
-    | succ j => rfl
   have hfamily :
     MorseCancel.IsNativeMiddleBasinFamily S hf ha (Fin.cases (p q) (fun j => p (e j.succ)))
       (Fin.cases (fun x => γ q x) (fun j x => γ (e j.succ) x)) := by

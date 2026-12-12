@@ -10,14 +10,12 @@ public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.PeriodDomain
 public import LeanPool.HopfProblem.Recognition.ForwardFlowLimits
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Foundations.Core3

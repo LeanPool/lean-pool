@@ -12,9 +12,7 @@ public import LeanPool.HopfProblem.MainTheorem.SixSphereCube2
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.Recognition.Smale1
-import LeanPool.HopfProblem.HomologyTheory.SphereHomology1
 import all LeanPool.HopfProblem.HomologyTheory.SphereHomology2
-import LeanPool.HopfProblem.HomologyTheory.SphereHomology3
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz2
 import all LeanPool.HopfProblem.Hurewicz.SecondHurewicz
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3

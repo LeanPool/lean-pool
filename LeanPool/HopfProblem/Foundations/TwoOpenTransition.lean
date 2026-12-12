@@ -6,7 +6,7 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Topology.Covering.Basic
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldHomology1

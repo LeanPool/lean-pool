@@ -8,7 +8,6 @@ public import Mathlib.Tactic.NormNum.Parity
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.LineBundleTransport
-import LeanPool.HopfProblem.Foundations.Core1
 
 /-!
 # Hopf problem: lattice · core 1

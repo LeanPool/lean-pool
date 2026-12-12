@@ -9,7 +9,6 @@ public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import Mathlib.Analysis.CStarAlgebra.Classes
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods4
@@ -803,6 +802,37 @@ private theorem SpecialPeriods.tau_covariant_cusp_coe {τ : ℍ → ℍ} (hτ : 
     (τ (triangleGeometricRepresentation triangleCuspGenerator z) : ℂ) = (τ z : ℂ) - 1 := by
   rw [tau_covariant_triangle_action hτ, triangleModularAction_cusp_coe]
 
+private theorem SpecialPeriods.modular_lift_monodromy_deriv_of_mdifferentiable {τ : ℍ → ℍ}
+    (hτ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) τ) (A : SL(2, ℝ)) (a : ℍ) (hAa : A • a = a) (k : ℕ)
+    (horder :
+      analyticOrderAt (fun z : ℂ => (τ (UpperHalfPlane.ofComplex z) : ℂ) - (τ a : ℂ)) (a : ℂ) =
+        (k : ℕ∞))
+    (γ : SL(2, ℤ)) (hγ : ∀ z : ℍ, γ • τ z = τ (A • z)) :
+    deriv (fun w : ℂ => ((γ • UpperHalfPlane.ofComplex w : ℍ) : ℂ)) (τ a : ℂ) =
+      Triangle.slMultiplier A a ^ k := by
+  have hγfix : γ • τ a = τ a := by simpa only [hAa] using hγ a
+  let t : ℂ → ℂ := fun z => (τ (UpperHalfPlane.ofComplex z) : ℂ)
+  let α : ℂ → ℂ := fun z => ((A • UpperHalfPlane.ofComplex z : ℍ) : ℂ)
+  let β : ℂ → ℂ := fun z => ((γ • UpperHalfPlane.ofComplex z : ℍ) : ℂ)
+  have ht : AnalyticAt ℂ t (a : ℂ) :=
+    ModularGermLift.analyticAt_upperHalfPlane_lift hτ a
+  have hα : AnalyticAt ℂ α (a : ℂ) :=
+    ModularGermLift.analyticAt_upperHalfPlane_lift
+      ((Triangle.specialLinear_holomorphic A).mdifferentiable WithTop.top_ne_zero) a
+  have hβ : AnalyticAt ℂ β (τ a : ℂ) :=
+    ModularGermLift.analyticAt_upperHalfPlane_lift
+      ((modularSL_holomorphic γ).mdifferentiable WithTop.top_ne_zero) (τ a)
+  have ht₀ : t (a : ℂ) = (τ a : ℂ) := by simp only [t, UpperHalfPlane.ofComplex_apply]
+  have hα₀ : α (a : ℂ) = (a : ℂ) := by simp only [α, UpperHalfPlane.ofComplex_apply, hAa]
+  have hβ₀ : β (τ a : ℂ) = (τ a : ℂ) := by simp only [β, UpperHalfPlane.ofComplex_apply, hγfix]
+  have hsem : t ∘ α =ᶠ[𝓝 (a : ℂ)] β ∘ t := by
+    filter_upwards with w
+    simpa only [t, α, β, Function.comp_apply, UpperHalfPlane.ofComplex_apply] using
+      (congrArg (fun z : ℍ => (z : ℂ)) (hγ (UpperHalfPlane.ofComplex w))).symm
+  have hm :=
+    analytic_semiconjugacy_deriv_pow t α β (a : ℂ) (τ a : ℂ) k ht ht₀ horder hα hα₀ hβ hβ₀ hsem
+  simpa only [α, β, Triangle.sl_deriv_smul] using hm
+
 private theorem
     SpecialPeriods.modular_lift_action_of_order {τ : ℍ → ℍ} (hτ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω τ)
     (A : SL(2, ℝ)) (a : ℍ) (hAa : A • a = a) (k : ℕ)
@@ -817,32 +847,10 @@ private theorem
     (hx : modularJ (τ x) ∈ modularRegularValues) : ∀ z : ℍ, τ (A • z) = B • τ z := by
   obtain ⟨γ, hγ⟩ := modularJ_invariant_lift_action hτ A hJ x hx
   have hγfix : γ • τ a = τ a := by simpa only [hAa] using hγ a
-  let t : ℂ → ℂ := fun z => (τ (UpperHalfPlane.ofComplex z) : ℂ)
-  let α : ℂ → ℂ := fun z => ((A • UpperHalfPlane.ofComplex z : ℍ) : ℂ)
-  let β : ℂ → ℂ := fun z => ((γ • UpperHalfPlane.ofComplex z : ℍ) : ℂ)
-  have ht : AnalyticAt ℂ t (a : ℂ) :=
-    ModularGermLift.analyticAt_upperHalfPlane_lift (hτ.mdifferentiable (by simp only [ne_eq,
-      WithTop.top_ne_zero, not_false_eq_true])) a
-  have hα : AnalyticAt ℂ α (a : ℂ) :=
-    ModularGermLift.analyticAt_upperHalfPlane_lift
-      ((Triangle.specialLinear_holomorphic A).mdifferentiable (by simp only [ne_eq,
-        WithTop.top_ne_zero, not_false_eq_true])) a
-  have hβ : AnalyticAt ℂ β (τ a : ℂ) :=
-    ModularGermLift.analyticAt_upperHalfPlane_lift
-      ((modularSL_holomorphic γ).mdifferentiable (by simp only [ne_eq, WithTop.top_ne_zero,
-        not_false_eq_true])) (τ a)
-  have ht₀ : t (a : ℂ) = (τ a : ℂ) := by simp only [t, UpperHalfPlane.ofComplex_apply]
-  have hα₀ : α (a : ℂ) = (a : ℂ) := by simp only [α, UpperHalfPlane.ofComplex_apply, hAa]
-  have hβ₀ : β (τ a : ℂ) = (τ a : ℂ) := by simp only [β, UpperHalfPlane.ofComplex_apply, hγfix]
-  have hsem : t ∘ α =ᶠ[𝓝 (a : ℂ)] β ∘ t := by
-    filter_upwards with w
-    simpa only [t, α, β, Function.comp_apply, UpperHalfPlane.ofComplex_apply] using
-      (congrArg (fun z : ℍ => (z : ℂ)) (hγ (UpperHalfPlane.ofComplex w))).symm
-  have hm :=
-    analytic_semiconjugacy_deriv_pow t α β (a : ℂ) (τ a : ℂ) k ht ht₀ horder hα hα₀ hβ hβ₀ hsem
-  have hderiv :
-    deriv (fun z : ℂ => ((γ • UpperHalfPlane.ofComplex z : ℍ) : ℂ)) (τ a : ℂ) =
-      Triangle.slMultiplier A a ^ k := by simpa only [α, β, Triangle.sl_deriv_smul] using hm
+  have hderiv :=
+    modular_lift_monodromy_deriv_of_mdifferentiable
+      (hτ.mdifferentiable (by simp only [ne_eq, WithTop.top_ne_zero, not_false_eq_true]))
+      A a hAa k horder γ hγ
   have he := modularSL_actions_eq_of_fixed_deriv γ B (τ a) hγfix hBb (hderiv.trans hBderiv.symm)
   intro z
   exact (hγ z).symm.trans (he (τ z))
@@ -923,32 +931,10 @@ private theorem SpecialPeriods.modular_lift_monodromy_deriv_of_order {τ : ℍ �
         (k : ℕ∞))
     (γ : SL(2, ℤ)) (hγ : ∀ z : ℍ, γ • τ z = τ (A • z)) :
     deriv (fun w : ℂ => ((γ • UpperHalfPlane.ofComplex w : ℍ) : ℂ)) (τ a : ℂ) =
-      Triangle.slMultiplier A a ^ k := by
-  have hγfix := modular_lift_monodromy_fixes_image A a hAa γ hγ
-  let t : ℂ → ℂ := fun z => (τ (UpperHalfPlane.ofComplex z) : ℂ)
-  let α : ℂ → ℂ := fun z => ((A • UpperHalfPlane.ofComplex z : ℍ) : ℂ)
-  let β : ℂ → ℂ := fun z => ((γ • UpperHalfPlane.ofComplex z : ℍ) : ℂ)
-  have ht : AnalyticAt ℂ t (a : ℂ) :=
-    ModularGermLift.analyticAt_upperHalfPlane_lift (hτ.mdifferentiable (by simp only [ne_eq,
-      WithTop.top_ne_zero, not_false_eq_true])) a
-  have hα : AnalyticAt ℂ α (a : ℂ) :=
-    ModularGermLift.analyticAt_upperHalfPlane_lift
-      ((Triangle.specialLinear_holomorphic A).mdifferentiable (by simp only [ne_eq,
-        WithTop.top_ne_zero, not_false_eq_true])) a
-  have hβ : AnalyticAt ℂ β (τ a : ℂ) :=
-    ModularGermLift.analyticAt_upperHalfPlane_lift
-      ((modularSL_holomorphic γ).mdifferentiable (by simp only [ne_eq, WithTop.top_ne_zero,
-        not_false_eq_true])) (τ a)
-  have ht₀ : t (a : ℂ) = (τ a : ℂ) := by simp only [t, UpperHalfPlane.ofComplex_apply]
-  have hα₀ : α (a : ℂ) = (a : ℂ) := by simp only [α, UpperHalfPlane.ofComplex_apply, hAa]
-  have hβ₀ : β (τ a : ℂ) = (τ a : ℂ) := by simp only [β, UpperHalfPlane.ofComplex_apply, hγfix]
-  have hsem : t ∘ α =ᶠ[𝓝 (a : ℂ)] β ∘ t := by
-    filter_upwards with w
-    simpa only [t, α, β, Function.comp_apply, UpperHalfPlane.ofComplex_apply] using
-      (congrArg (fun z : ℍ => (z : ℂ)) (hγ (UpperHalfPlane.ofComplex w))).symm
-  have hm :=
-    analytic_semiconjugacy_deriv_pow t α β (a : ℂ) (τ a : ℂ) k ht ht₀ horder hα hα₀ hβ hβ₀ hsem
-  simpa only [α, β, Triangle.sl_deriv_smul] using hm
+      Triangle.slMultiplier A a ^ k :=
+  modular_lift_monodromy_deriv_of_mdifferentiable
+    (hτ.mdifferentiable (by simp only [ne_eq, WithTop.top_ne_zero, not_false_eq_true]))
+    A a hAa k horder γ hγ
 
 private theorem SpecialPeriods.modular_lift_generatorTwo_monodromy_deriv {τ : ℍ → ℍ}
     (hτ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω τ)

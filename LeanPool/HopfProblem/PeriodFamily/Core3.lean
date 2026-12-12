@@ -6,19 +6,16 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.GroupTheory.SemidirectProduct
-import all Mathlib.Topology.Homotopy.Lifting
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Pi1.ThreefoldOverlapMappingTorus2
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldHomology2
 public import LeanPool.HopfProblem.PeriodFamily.SemidirectGenerators
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3
@@ -45,7 +42,6 @@ import all LeanPool.HopfProblem.Uniformization.SpecialPeriods8
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods9
 import all LeanPool.HopfProblem.Toric.DiagonalQuotient2
 import all LeanPool.HopfProblem.Foundations.SplitGroupExtension
-import LeanPool.HopfProblem.Uniformization.CuspUniformization4
 import all LeanPool.HopfProblem.HomologyOfX.ThreefoldHomology2
 import all LeanPool.HopfProblem.Pi1.ThreefoldOverlapMappingTorus2
 

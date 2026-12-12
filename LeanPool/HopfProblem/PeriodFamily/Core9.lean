@@ -5,20 +5,17 @@ Authors: Boris Alexeev
 -/
 module
 public import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
-import all Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.CuspFibre.CuspBoundaryTopVanishing
 public import LeanPool.HopfProblem.MainTheorem.SixSphereCube2
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
-import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3
 import all LeanPool.HopfProblem.Lattice.Core2
 import all LeanPool.HopfProblem.Elliptic.Core1
@@ -43,7 +40,6 @@ import all LeanPool.HopfProblem.PeriodFamily.Core3
 import all LeanPool.HopfProblem.PeriodFamily.Core4
 import all LeanPool.HopfProblem.Pi1.TwistGroup
 import all LeanPool.HopfProblem.PeriodFamily.Core5
-import LeanPool.HopfProblem.Elliptic.Core7
 import all LeanPool.HopfProblem.PeriodFamily.Core6
 import all LeanPool.HopfProblem.PeriodFamily.Core7
 import all LeanPool.HopfProblem.HomologyOfX.ThreefoldHomology3

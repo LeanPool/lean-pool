@@ -5,7 +5,6 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Tactic.NormNum.Parity
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.Core5
@@ -3144,21 +3143,41 @@ private theorem ThirdHurewicz.fourSimplexTetrahedron_sum (s : FirstHurewicz.Simp
   change s 0 + (s 1 + (s 2 + s 3)) = 1 at h
   linarith
 
+private theorem ThirdHurewicz.fourSimplexFillA_zero (u : Fin 3 → unitInterval) :
+  fourSimplexFillA u 0 = 1 - Max.max (u 0 : ℝ) (u 1 : ℝ) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillA_one (u : Fin 3 → unitInterval) :
+  fourSimplexFillA u 1 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillA_two (u : Fin 3 → unitInterval) :
+  fourSimplexFillA u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillA_three (u : Fin 3 → unitInterval) :
+  fourSimplexFillA u 3 =
+    Min.min (u 1 : ℝ) (u 2 : ℝ) - Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) :=
+  rfl
+
+private theorem ThirdHurewicz.fourSimplexFillA_four (u : Fin 3 → unitInterval) :
+  fourSimplexFillA u 4 = Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillB_zero (u : Fin 3 → unitInterval) :
+  fourSimplexFillB u 0 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (u 1 : ℝ) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillB_one (u : Fin 3 → unitInterval) :
+  fourSimplexFillB u 1 = 1 - Max.max (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillB_two (u : Fin 3 → unitInterval) :
+  fourSimplexFillB u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillB_three (u : Fin 3 → unitInterval) :
+  fourSimplexFillB u 3 = Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) := rfl
+
+private theorem ThirdHurewicz.fourSimplexFillB_four (u : Fin 3 → unitInterval) :
+  fourSimplexFillB u 4 = (u 2 : ℝ) - Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
+
 private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_zero (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillA (Geometry.cubeTetrahedron (Geometry.cubePermutation 0) s) : Fin 5 → ℝ) =
       ![s 0, s 1, s 2, 0, s 3] := by
-  have fourSimplexFillA_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 0 = 1 - Max.max (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillA_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 1 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillA_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillA_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 3 =
-      Min.min (u 1 : ℝ) (u 2 : ℝ) - Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) :=
-    rfl
-  have fourSimplexFillA_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 4 = Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3171,16 +3190,6 @@ private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_zero (s : FirstHurewi
 private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_zero (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillB (Geometry.cubeTetrahedron (Geometry.cubePermutation 0) s) : Fin 5 → ℝ) =
       ![s 1, s 0, s 2, s 3, 0] := by
-  have fourSimplexFillB_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 0 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillB_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 1 = 1 - Max.max (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillB_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 3 = Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 4 = (u 2 : ℝ) - Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3193,18 +3202,6 @@ private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_zero (s : FirstHurewi
 private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_one (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillA (Geometry.cubeTetrahedron (Geometry.cubePermutation 1) s) : Fin 5 → ℝ) =
       ![s 0, s 1, 0, 0, s 2 + s 3] := by
-  have fourSimplexFillA_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 0 = 1 - Max.max (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillA_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 1 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillA_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillA_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 3 =
-      Min.min (u 1 : ℝ) (u 2 : ℝ) - Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) :=
-    rfl
-  have fourSimplexFillA_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 4 = Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3217,16 +3214,6 @@ private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_one (s : FirstHurewic
 private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_one (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillB (Geometry.cubeTetrahedron (Geometry.cubePermutation 1) s) : Fin 5 → ℝ) =
       ![s 1 + s 2, s 0, 0, s 3, 0] := by
-  have fourSimplexFillB_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 0 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillB_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 1 = 1 - Max.max (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillB_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 3 = Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 4 = (u 2 : ℝ) - Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3239,18 +3226,6 @@ private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_one (s : FirstHurewic
 private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_two (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillA (Geometry.cubeTetrahedron (Geometry.cubePermutation 2) s) : Fin 5 → ℝ) =
       ![s 0, 0, s 1 + s 2, 0, s 3] := by
-  have fourSimplexFillA_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 0 = 1 - Max.max (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillA_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 1 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillA_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillA_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 3 =
-      Min.min (u 1 : ℝ) (u 2 : ℝ) - Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) :=
-    rfl
-  have fourSimplexFillA_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 4 = Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3263,16 +3238,6 @@ private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_two (s : FirstHurewic
 private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_two (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillB (Geometry.cubeTetrahedron (Geometry.cubePermutation 2) s) : Fin 5 → ℝ) =
       ![0, s 0, s 1 + s 2, s 3, 0] := by
-  have fourSimplexFillB_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 0 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillB_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 1 = 1 - Max.max (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillB_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 3 = Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 4 = (u 2 : ℝ) - Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3285,18 +3250,6 @@ private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_two (s : FirstHurewic
 private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_three (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillA (Geometry.cubeTetrahedron (Geometry.cubePermutation 3) s) : Fin 5 → ℝ) =
       ![s 0 + s 1, 0, 0, 0, s 2 + s 3] := by
-  have fourSimplexFillA_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 0 = 1 - Max.max (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillA_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 1 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillA_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillA_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 3 =
-      Min.min (u 1 : ℝ) (u 2 : ℝ) - Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) :=
-    rfl
-  have fourSimplexFillA_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 4 = Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3309,16 +3262,6 @@ private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_three (s : FirstHurew
 private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_three (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillB (Geometry.cubeTetrahedron (Geometry.cubePermutation 3) s) : Fin 5 → ℝ) =
       ![s 2, s 0, 0, s 3, s 1] := by
-  have fourSimplexFillB_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 0 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillB_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 1 = 1 - Max.max (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillB_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 3 = Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 4 = (u 2 : ℝ) - Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3331,18 +3274,6 @@ private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_three (s : FirstHurew
 private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_four (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillA (Geometry.cubeTetrahedron (Geometry.cubePermutation 4) s) : Fin 5 → ℝ) =
       ![s 0, 0, s 1, s 2, s 3] := by
-  have fourSimplexFillA_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 0 = 1 - Max.max (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillA_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 1 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillA_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillA_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 3 =
-      Min.min (u 1 : ℝ) (u 2 : ℝ) - Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) :=
-    rfl
-  have fourSimplexFillA_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 4 = Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3355,16 +3286,6 @@ private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_four (s : FirstHurewi
 private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_four (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillB (Geometry.cubeTetrahedron (Geometry.cubePermutation 4) s) : Fin 5 → ℝ) =
       ![0, s 0, s 1, s 3, s 2] := by
-  have fourSimplexFillB_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 0 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillB_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 1 = 1 - Max.max (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillB_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 3 = Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 4 = (u 2 : ℝ) - Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3377,18 +3298,6 @@ private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_four (s : FirstHurewi
 private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_five (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillA (Geometry.cubeTetrahedron (Geometry.cubePermutation 5) s) : Fin 5 → ℝ) =
       ![s 0 + s 1, 0, 0, s 2, s 3] := by
-  have fourSimplexFillA_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 0 = 1 - Max.max (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillA_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 1 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillA_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillA_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 3 =
-      Min.min (u 1 : ℝ) (u 2 : ℝ) - Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) :=
-    rfl
-  have fourSimplexFillA_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillA u 4 = Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i
@@ -3401,16 +3310,6 @@ private theorem ThirdHurewicz.fourSimplexFillA_tetrahedron_five (s : FirstHurewi
 private theorem ThirdHurewicz.fourSimplexFillB_tetrahedron_five (s : FirstHurewicz.Simplex 3) :
     (fourSimplexFillB (Geometry.cubeTetrahedron (Geometry.cubePermutation 5) s) : Fin 5 → ℝ) =
       ![0, s 0, 0, s 3, s 1 + s 2] := by
-  have fourSimplexFillB_zero (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 0 = (u 0 : ℝ) - Min.min (u 0 : ℝ) (u 1 : ℝ) := rfl
-  have fourSimplexFillB_one (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 1 = 1 - Max.max (u 0 : ℝ) (Max.max (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_two (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 2 = (u 1 : ℝ) - Min.min (u 1 : ℝ) (u 2 : ℝ) := rfl
-  have fourSimplexFillB_three (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 3 = Min.min (u 0 : ℝ) (Min.min (u 1 : ℝ) (u 2 : ℝ)) := rfl
-  have fourSimplexFillB_four (u : Fin 3 → unitInterval) :
-    fourSimplexFillB u 4 = (u 2 : ℝ) - Min.min (u 0 : ℝ) (u 2 : ℝ) := rfl
   have hca := fourSimplexTetrahedron_tail_le_first s
   have hs := fourSimplexTetrahedron_sum s
   funext i

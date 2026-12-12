@@ -8,18 +8,15 @@ public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Geometry.Manifold.Complex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 public import Mathlib.Analysis.Complex.Conformal
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods5
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology1
 public import LeanPool.HopfProblem.Uniformization.UpperHalfPlaneDenominator
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import LeanPool.HopfProblem.Uniformization.HolomorphicCousin
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Foundations.LocalOrbitQuotient
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2

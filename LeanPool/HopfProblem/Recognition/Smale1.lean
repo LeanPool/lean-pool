@@ -4079,7 +4079,6 @@ private theorem Smale.MorseHandle.notMem_interior_attachmentRegion_of_bounds {N 
     simpa only [one_smul, Prod.eta] using mem_interior_iff_mem_nhds.mp hi
   obtain ⟨r, hr, hmem⟩ := hnear.exists_gt
   have hrpos : 0 < r := lt_trans zero_lt_one hr
-  have hvpos : 0 < ‖z.2‖ := hρ.trans_le hv
   have hnorm : ‖r • z.2‖ = r * ‖z.2‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos hrpos]
   have hnormlt : ‖z.2‖ < ‖r • z.2‖ := by
     rw [hnorm]

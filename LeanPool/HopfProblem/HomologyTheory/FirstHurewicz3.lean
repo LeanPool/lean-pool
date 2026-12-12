@@ -9,9 +9,7 @@ public import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
-import LeanPool.HopfProblem.HomologyTheory.SphereHomology1
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
-import LeanPool.HopfProblem.HomologyTheory.SphereHomology3
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz2
 import all LeanPool.HopfProblem.Hurewicz.SecondHurewicz
 

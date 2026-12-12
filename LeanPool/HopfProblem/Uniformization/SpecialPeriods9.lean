@@ -6,12 +6,10 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Topology.Subpath
 public import Mathlib.Tactic.NormNum.Parity
-import all Mathlib.Topology.Homotopy.Lifting
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.HomologyOfX.IntegerProductRank
-import LeanPool.HopfProblem.Foundations.TriangleRegularBaseFundamentalGroup
 import all LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen1
 import all LeanPool.HopfProblem.Foundations.TwoOpenTransition
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods8

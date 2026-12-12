@@ -13,7 +13,6 @@ import all Mathlib.Algebra.Module.ZLattice.Summable -- shake: keep
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Toric.ToricSpace1
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.Foundations.Core2
 

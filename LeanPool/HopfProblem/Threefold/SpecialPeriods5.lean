@@ -10,7 +10,6 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods4
-import LeanPool.HopfProblem.Uniformization.CuspUniformization1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods4
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods4

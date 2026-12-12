@@ -6,13 +6,11 @@ Authors: Boris Alexeev
 module
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Analysis.Normed.Module.Normalize
-import all Mathlib.Topology.Homotopy.Lifting
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.CuspFibre.CuspPositiveRetraction
 public import LeanPool.HopfProblem.Elliptic.Core1
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Foundations.TriangleRegularBaseFundamentalGroup
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.Toric.ToricSpace2
@@ -153,7 +151,9 @@ private theorem CuspHoneycombHexagon.secondCoordinate_vertex (i : Fin 6) :
 
 private theorem CuspHoneycombHexagon.coordinates_exhaustive (i : Fin 6) (j : Fin 3) :
     j = ToricComponent.zeroCoordinate i ∨ j = firstCoordinate i ∨ j = secondCoordinate i := by
-  fin_cases i <;> fin_cases j <;> decide
+  exact (show ∀ (i : Fin 6) (j : Fin 3),
+    j = ToricComponent.zeroCoordinate i ∨ j = firstCoordinate i ∨ j = secondCoordinate i by
+      decide) i j
 
 private def CuspHoneycombHexagon.liftCoordinates (i : Fin 6) (z : ToricCharts.CoordinateSpace 2) :
     ToricCharts.CoordinateSpace 3 :=
@@ -259,6 +259,27 @@ private theorem CuspHoneycombHexagon.chartPoint_mem_rayDivisor_iff (i k : Fin 6)
     · subst k
       exact ⟨secondCoordinate i, (liftCoordinates_second i z).trans hz, secondCoordinate_vertex i⟩
 
+private theorem CuspHoneycombHexagon.monomial_inverse_second (z : ToricCharts.CoordinateSpace 3) :
+    ToricCharts.monomial !![1, 1, 0; 0, -1, 0; 0, 1, 1] z = ![z 0 * z 1, (z 1)⁻¹, z 1 * z 2] := by
+  ext j
+  fin_cases j <;>
+    norm_num [ToricCharts.monomial, Fin.prod_univ_succ, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.cons_val_four, Matrix.vecHead, Matrix.vecTail]
+
+private theorem CuspHoneycombHexagon.monomial_inverse_third (z : ToricCharts.CoordinateSpace 3) :
+    ToricCharts.monomial !![0, 0, -1; 1, 0, 1; 0, 1, 1] z = ![(z 2)⁻¹, z 0 * z 2, z 1 * z 2] := by
+  ext j
+  fin_cases j <;>
+    norm_num [ToricCharts.monomial, Fin.prod_univ_succ, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.cons_val_four, Matrix.vecHead, Matrix.vecTail]
+
+private theorem CuspHoneycombHexagon.monomial_inverse_first (z : ToricCharts.CoordinateSpace 3) :
+    ToricCharts.monomial !![1, 1, 0; 1, 0, 1; -1, 0, 0] z = ![z 0 * z 1, z 0 * z 2, (z 0)⁻¹] := by
+  ext j
+  fin_cases j <;>
+    norm_num [ToricCharts.monomial, Fin.prod_univ_succ, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.cons_val_four, Matrix.vecHead, Matrix.vecTail]
+
 private def CuspHoneycombHexagon.nextTransitionMatrix : Fin 6 → Matrix (Fin 3) (Fin 3) ℤ :=
   ![!![1, 1, 0; 0, -1, 0; 0, 1, 1], !![0, 0, -1; 1, 0, 1; 0, 1, 1],
     !![0, 0, -1; 1, 0, 1; 0, 1, 1], !![1, 1, 0; 0, -1, 0; 0, 1, 1],
@@ -285,10 +306,9 @@ private theorem CuspHoneycombHexagon.next_transition (i : Fin 6) (a b : ℂ) :
       liftCoordinates (i + 1) ![a * b, a⁻¹] := by
   change ToricCharts.monomial (ToricFan.Triangle.transition _ _) _ = _
   rw [transition_next, liftCoordinates_vector, liftCoordinates_vector]
-  fin_cases i <;> ext j <;> fin_cases j <;>
-    norm_num [ToricCharts.monomial, nextTransitionMatrix, Fin.prod_univ_succ, Fin.add_def,
-      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.vecHead,
-      Matrix.vecTail, mul_comm]
+  fin_cases i <;>
+    norm_num [nextTransitionMatrix, Fin.add_def, monomial_inverse_first, monomial_inverse_second,
+      monomial_inverse_third, mul_comm]
 
 private theorem CuspHoneycombHexagon.chartPoint_next (i : Fin 6) (a b : ℂ) (ha : a ≠ 0) :
     chartPoint (i + 1) ![a * b, a⁻¹] = chartPoint i ![a, b] := by
@@ -360,10 +380,9 @@ private theorem CuspHoneycombHexagon.previous_transition (i : Fin 6) (a b : ℂ)
       liftCoordinates (i + 5) ![b⁻¹, a * b] := by
   change ToricCharts.monomial (ToricFan.Triangle.transition _ _) _ = _
   rw [transition_previous, liftCoordinates_vector, liftCoordinates_vector]
-  fin_cases i <;> ext j <;> fin_cases j <;>
-      norm_num [ToricCharts.monomial, previousTransitionMatrix, Fin.prod_univ_succ, Fin.add_def,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.vecHead,
-        Matrix.vecTail, mul_comm]
+  fin_cases i <;>
+    norm_num [previousTransitionMatrix, Fin.add_def, monomial_inverse_first,
+      monomial_inverse_second, monomial_inverse_third, mul_comm]
 
 private theorem CuspHoneycombHexagon.chartPoint_previous (i : Fin 6) (a b : ℂ) (hb : b ≠ 0) :
     chartPoint (i + 5) ![b⁻¹, a * b] = chartPoint i ![a, b] := by
@@ -405,50 +424,39 @@ private theorem CuspHoneycombHexagon.chartPoint_offset_four (i : Fin 6) (a b : �
   simpa only [hi, hm, inv_inv] using
     (chartPoint_next (i + 3) a⁻¹ b⁻¹ (inv_ne_zero ha)).trans (chartPoint_offset_three i a b ha hb)
 
-private theorem CuspHoneycombHexagon.chartPoint_eq_offset_two_iff (i : Fin 6) (a b c d : ℂ) :
-    chartPoint i ![a, b] = chartPoint (i + 2) ![c, d] ↔ a ≠ 0 ∧ b ≠ 0 ∧ c = b ∧ d = (a * b)⁻¹ := by
+private theorem CuspHoneycombHexagon.chartPoint_eq_offset_iff
+    (i : Fin 6) {offset : Fin 6} (hne : offset ≠ 0) (hnext : offset ≠ 1)
+    (hprevious : offset + 1 ≠ 0) {a b c d u v : ℂ}
+    (htransition : a ≠ 0 → b ≠ 0 → chartPoint (i + offset) ![u, v] = chartPoint i ![a, b]) :
+    chartPoint i ![a, b] = chartPoint (i + offset) ![c, d] ↔
+      a ≠ 0 ∧ b ≠ 0 ∧ c = u ∧ d = v := by
   constructor
-  · intro he
-    obtain ⟨ha, hb⟩ :=
-      chartPoint_eq_nonadjacent_nonzero (by fin_cases i <;> decide : i + 2 ≠ i)
-        (by fin_cases i <;> decide : i + 2 ≠ i + 1) (by fin_cases i <;> decide : i ≠ (i + 2) + 1)
-        he
-    have hw : ![c, d] = ![b, (a * b)⁻¹] :=
-      chartPoint_injective (i + 2) (he.symm.trans (chartPoint_offset_two i a b ha hb).symm)
+  · intro h
+    have h₁ : i + offset ≠ i := fun e => hne (add_left_cancel (e.trans (add_zero i).symm))
+    have h₂ : i + offset ≠ i + 1 := fun e => hnext (add_left_cancel e)
+    have h₃ : i ≠ (i + offset) + 1 := by
+      rw [add_assoc]
+      exact fun e => hprevious (add_left_cancel (e.symm.trans (add_zero i).symm))
+    obtain ⟨ha, hb⟩ := chartPoint_eq_nonadjacent_nonzero h₁ h₂ h₃ h
+    have hw := chartPoint_injective (i + offset) (h.symm.trans (htransition ha hb).symm)
     exact ⟨ha, hb, congrFun hw 0, congrFun hw 1⟩
-  · rintro ⟨ha, hb, hc, hd⟩
-    subst c d
-    exact (chartPoint_offset_two i a b ha hb).symm
+  · rintro ⟨ha, hb, rfl, rfl⟩
+    exact (htransition ha hb).symm
+
+private theorem CuspHoneycombHexagon.chartPoint_eq_offset_two_iff (i : Fin 6) (a b c d : ℂ) :
+    chartPoint i ![a, b] = chartPoint (i + 2) ![c, d] ↔ a ≠ 0 ∧ b ≠ 0 ∧ c = b ∧ d = (a * b)⁻¹ :=
+  chartPoint_eq_offset_iff i (by decide) (by decide) (by decide)
+    (chartPoint_offset_two i a b)
 
 private theorem CuspHoneycombHexagon.chartPoint_eq_offset_three_iff (i : Fin 6) (a b c d : ℂ) :
-    chartPoint i ![a, b] = chartPoint (i + 3) ![c, d] ↔ a ≠ 0 ∧ b ≠ 0 ∧ c = a⁻¹ ∧ d = b⁻¹ := by
-  constructor
-  · intro he
-    obtain ⟨ha, hb⟩ :=
-      chartPoint_eq_nonadjacent_nonzero (by fin_cases i <;> decide : i + 3 ≠ i)
-        (by fin_cases i <;> decide : i + 3 ≠ i + 1) (by fin_cases i <;> decide : i ≠ (i + 3) + 1)
-        he
-    have hw : ![c, d] = ![a⁻¹, b⁻¹] :=
-      chartPoint_injective (i + 3) (he.symm.trans (chartPoint_offset_three i a b ha hb).symm)
-    exact ⟨ha, hb, congrFun hw 0, congrFun hw 1⟩
-  · rintro ⟨ha, hb, hc, hd⟩
-    subst c d
-    exact (chartPoint_offset_three i a b ha hb).symm
+    chartPoint i ![a, b] = chartPoint (i + 3) ![c, d] ↔ a ≠ 0 ∧ b ≠ 0 ∧ c = a⁻¹ ∧ d = b⁻¹ :=
+  chartPoint_eq_offset_iff i (by decide) (by decide) (by decide)
+    (chartPoint_offset_three i a b)
 
 private theorem CuspHoneycombHexagon.chartPoint_eq_offset_four_iff (i : Fin 6) (a b c d : ℂ) :
-    chartPoint i ![a, b] = chartPoint (i + 4) ![c, d] ↔ a ≠ 0 ∧ b ≠ 0 ∧ c = (a * b)⁻¹ ∧ d = a := by
-  constructor
-  · intro he
-    obtain ⟨ha, hb⟩ :=
-      chartPoint_eq_nonadjacent_nonzero (by fin_cases i <;> decide : i + 4 ≠ i)
-        (by fin_cases i <;> decide : i + 4 ≠ i + 1) (by fin_cases i <;> decide : i ≠ (i + 4) + 1)
-        he
-    have hw : ![c, d] = ![(a * b)⁻¹, a] :=
-      chartPoint_injective (i + 4) (he.symm.trans (chartPoint_offset_four i a b ha hb).symm)
-    exact ⟨ha, hb, congrFun hw 0, congrFun hw 1⟩
-  · rintro ⟨ha, hb, hc, hd⟩
-    subst c d
-    exact (chartPoint_offset_four i a b ha hb).symm
+    chartPoint i ![a, b] = chartPoint (i + 4) ![c, d] ↔ a ≠ 0 ∧ b ≠ 0 ∧ c = (a * b)⁻¹ ∧ d = a :=
+  chartPoint_eq_offset_iff i (by decide) (by decide) (by decide)
+    (chartPoint_offset_four i a b)
 
 private theorem CuspHoneycombHexagon.unitSquare_mul_eq_one_iff {a b : ℝ} (ha : a ∈ Set.Icc 0 1)
     (hb : b ∈ Set.Icc 0 1) : a * b = 1 ↔ a = 1 ∧ b = 1 := by

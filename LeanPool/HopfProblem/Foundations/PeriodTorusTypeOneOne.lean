@@ -8,11 +8,7 @@ public import LeanPool.HopfProblem.Lattice.Core2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Elliptic.Core7
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
-import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
-import LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3
-import LeanPool.HopfProblem.Lattice.Core2
 import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology7

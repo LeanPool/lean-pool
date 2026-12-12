@@ -8,9 +8,7 @@ public import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
-import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.HomologyTheory.SphereHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
 

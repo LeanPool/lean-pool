@@ -5,16 +5,13 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Tactic.NormNum.Parity
-import all Mathlib.Topology.Homotopy.Lifting
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
+import Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.Core5
 public import LeanPool.HopfProblem.Foundations.PeriodTorusTypeOneOne
 public import LeanPool.HopfProblem.PeriodFamily.CoverColumns
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
-import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
@@ -27,7 +24,6 @@ import all LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap1
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz3
 import all LeanPool.HopfProblem.Lattice.Core2
 import all LeanPool.HopfProblem.Elliptic.Core1
-import LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Pi1.MappingTorus
 import all LeanPool.HopfProblem.Pi1.ThreefoldOverlapMappingTorus1
 import all LeanPool.HopfProblem.Elliptic.Core2
@@ -37,7 +33,6 @@ import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology7
 import all LeanPool.HopfProblem.PeriodFamily.Core1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods6
-import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology8
 import all LeanPool.HopfProblem.PeriodFamily.Core2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods7
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods6

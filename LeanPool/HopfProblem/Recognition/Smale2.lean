@@ -1919,8 +1919,7 @@ private theorem
       Smale.FlowConstruction.frontier_sublevel_eq_of_strict_flow hf.continuous F hmono hbottom,
       hlower, hupper, ?_, hband⟩
   apply
-    c.followsModelBoundaryOrbits_of_flow (hV.of_le (by simp only [WithTop.le_coe_top, ne_eq,
-      WithTop.one_ne_top, not_false_eq_true])) F hcurve ρ hρ hblock (e := e)
+    c.followsModelBoundaryOrbits_of_flow (hV.of_le one_le_smoothOrder) F hcurve ρ hρ hblock (e := e)
       (horbit := horbit)
   intro z hz
   filter_upwards [hW.mem_nhds (hblockW hz).2] with y hy

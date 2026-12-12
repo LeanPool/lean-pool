@@ -10,7 +10,6 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Uniformization.CuspUniformization3
 public import LeanPool.HopfProblem.Recognition.Degree2
-import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1

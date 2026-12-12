@@ -5,16 +5,13 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Tactic.NormNum.Parity
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods12
-import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.Recognition.Smale1
 import all LeanPool.HopfProblem.HomologyTheory.SphereHomology1
 import all LeanPool.HopfProblem.HomologyTheory.SphereHomology2
-import LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz2
 import all LeanPool.HopfProblem.Hurewicz.SecondHurewicz
 import all LeanPool.HopfProblem.Recognition.Smale2
@@ -22,9 +19,7 @@ import all LeanPool.HopfProblem.Recognition.Smale3
 import all LeanPool.HopfProblem.Recognition.Smale4
 import all LeanPool.HopfProblem.Recognition.Smale5
 import all LeanPool.HopfProblem.Recognition.Degree1
-import LeanPool.HopfProblem.Recognition.Degree2
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods8
-import all LeanPool.HopfProblem.Recognition.Smale6
 import all LeanPool.HopfProblem.Recognition.Smale8
 import all LeanPool.HopfProblem.Recognition.Smale9
 import all LeanPool.HopfProblem.Recognition.Smale10
@@ -2377,12 +2372,10 @@ private theorem
       (mfderiv (𝓡 2) 𝓘(ℝ, Smale.RegularLevel.Model E) ((S.data p).surgery.attachingSphere ∘ e) x)
   rw [mfderiv_comp x (((S.data p).attaching_smooth hf 2).mdifferentiableAt (by simp only [ne_eq,
     WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
-      (e.contMDiff.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-        not_false_eq_true]))]
+      (e.contMDiff.mdifferentiableAt smoothOrder_ne_zero)]
   exact
     ((S.data p).attaching_derivative_injective hf 2 (e x)).comp
-      (e.mfderivToContinuousLinearEquiv (by simp only [ne_eq, WithTop.coe_eq_zero,
-        ENat.top_ne_zero, not_false_eq_true]) x).injective
+      (e.mfderivToContinuousLinearEquiv smoothOrder_ne_zero x).injective
 
 private theorem AdaptedWindows.exists_canonical_basin_sphere {E M : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -3304,11 +3297,23 @@ private theorem AdaptedWindows.exists_common_cut_value_exchange {E M : Type} [No
   have hnoconnection :=
     S.no_connection_above_canonical_cut hf p q hpq hq
       (hal.trans (S.toSurgeryWindows.lower_lt_value p)) γ horbit
-  obtain ⟨g, hg, hmg, hcrit, hgp, hgq, hdesc, hexterior, hpgerm, hqgerm, hothers, hindices⟩ :=
+  obtain ⟨g, rearrangement⟩ :=
     Degree.MorseRearrangement.exists_morse_rearrangement_of_no_connection hf hm S.smooth S.flow
       S.integral S.zero S.descent S.distinct (S.data p).chart (S.data q).chart
       (S.critical_model_germ p) (S.critical_model_germ q) hpband hqband hpq hqband hpband
       (MorseCancel.surgery_pair_band_isolation S.toSurgeryWindows p q hconsecutive) hnoconnection
+  have hg := rearrangement.1
+  have hmg := rearrangement.2.1
+  have hcrit := rearrangement.2.2.1
+  have hgp := rearrangement.2.2.2.1
+  have hgq := rearrangement.2.2.2.2.1
+  have rearrangement2 := rearrangement.2.2.2.2.2
+  have hdesc := rearrangement2.1
+  have hexterior := rearrangement2.2.1
+  have hpgerm := rearrangement2.2.2.1
+  have hqgerm := rearrangement2.2.2.2.1
+  have hothers := rearrangement2.2.2.2.2.1
+  have hindices := rearrangement2.2.2.2.2.2
   have hinjg : Set.InjOn g (Smale.ManifoldMorse.criticalPoints E g) := by
     rw [hcrit]
     exact
@@ -3453,10 +3458,8 @@ private theorem MorseCancel.nativeMiddleBasinFamily_equalCut {E M : Type} [Norme
     change Function.Injective (mfderiv (𝓡 2) 𝓘(ℝ, Smale.RegularLevel.Model E) (e ∘ γ j) x)
     rw [mfderiv_comp x (e.contMDiff.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
       ENat.top_ne_zero, not_false_eq_true]))
-        ((hs j).mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-          not_false_eq_true]))]
-    exact (e.mfderivToContinuousLinearEquiv (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]) (γ j x)).injective.comp (hi j x)
+        ((hs j).mdifferentiableAt smoothOrder_ne_zero)]
+    exact (e.mfderivToContinuousLinearEquiv smoothOrder_ne_zero (γ j x)).injective.comp (hi j x)
   · intro i j hij
     apply Set.disjoint_left.mpr
     intro y hiy hjy
@@ -4145,11 +4148,30 @@ private theorem
     by_contra h
     exact
       hband q ⟨le_of_not_gt h, (S.toSurgeryWindows.value_lt_upper q).le.trans hu.le⟩ q.property
-  obtain
-    ⟨r, C, W, V, H, G, hr, hrbound, hC, hCband, hW, hH, hgeometry, hV, hG, hzero, hdesc, hgerms,
-      houtside, hend, hheight, hleft, hright, hprotected⟩ :=
+  obtain ⟨r, C, W, V, H, G, holonomy⟩ :=
     Degree.FlowSuspension.exists_relative_regular_level_isotopy_realization hf S.smooth S.descent
       S.flow S.integral hl hu hband (S.data q).upper_regular z D K P hK I
+  have hr := holonomy.1
+  have hrbound := holonomy.2.1
+  have hC := holonomy.2.2.1
+  have hCband := holonomy.2.2.2.1
+  have hW := holonomy.2.2.2.2.1
+  have holonomy2 := holonomy.2.2.2.2.2
+  have hH := holonomy2.1
+  have hgeometry := holonomy2.2.1
+  have hV := holonomy2.2.2.1
+  have hG := holonomy2.2.2.2.1
+  have hzero := holonomy2.2.2.2.2.1
+  have holonomy3 := holonomy2.2.2.2.2.2
+  have hdesc := holonomy3.1
+  have hgerms := holonomy3.2.1
+  have houtside := holonomy3.2.2.1
+  have hend := holonomy3.2.2.2.1
+  have hheight := holonomy3.2.2.2.2.1
+  have holonomy4 := holonomy3.2.2.2.2.2
+  have hleft := holonomy4.1
+  have hright := holonomy4.2.1
+  have hprotected := holonomy4.2.2
   have hmodel (p : Smale.ManifoldMorse.criticalPoints E f) :
     ∀ᶠ y in 𝓝 p.val, V y = (S.data p).chart.descentField y := by
     filter_upwards [hgerms p.val p.property, S.critical_model_germ p] with y hy hys
@@ -4790,8 +4812,7 @@ private theorem MorseCancel.exists_relative_sheet_passages_with_normal_change {E
     ⟨R, ε, hε, Φ, A, hprod, hfx, hgy, hgl, hgr, hrecf, hrecg, hΦO, ?_,
       A.whole_sheet_crossing_iff hfe.injective hge.injective hdisj hrecf hrecg x y hfx hgy h0,
       A.whole_sheet_transverse (hf.mdifferentiable (by simp only [ne_eq, WithTop.coe_eq_zero,
-        ENat.top_ne_zero, not_false_eq_true]) x) (hg.mdifferentiable (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]) y)
+        ENat.top_ne_zero, not_false_eq_true]) x) (hg.mdifferentiable smoothOrder_ne_zero y)
         (hfi x) (hgi y) hrecf hrecg hfx hgy h0⟩
   intro t z hz
   exact A.fixed_outside_target t z (fun h => hΦO h hz)
@@ -5215,8 +5236,7 @@ private theorem MorseCancel.LongitudinalTubeMotion.normal_trace_mfderiv {U H X N
   have hα0 : α x = 0 := by change P (a x) = 0; rw [ha0, map_zero]
   let η : ℝ → ℝ := fun t => Real.smoothTransition t * A.destination
   have hη : HasDerivAt η (deriv Real.smoothTransition A.time * A.destination) A.time :=
-    ((Real.smoothTransition.contDiff (n := ⊤)).differentiable (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])
+    ((Real.smoothTransition.contDiff (n := ⊤)).differentiable smoothOrder_ne_zero
           A.time).hasDerivAt.mul_const
       _
   let G : (ℝ × U) → N := fun z => n (Φ₁ (1 + z.1, (z.2, 0)))
@@ -5497,10 +5517,8 @@ private theorem MorseCancel.exists_centered_passage_normal_factors {E M Y Z N : 
     (hnF.comp (A.time, x) hF.contMDiffAt).mdifferentiableAt (by simp only [ne_eq,
       WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])
   have hNFbij : Function.Bijective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, N) NF (A.time, x)) :=
-    bijective_trace_normal_of_native_transverse (hF.mdifferentiable (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]) (A.time, x))
-      (hn.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-        not_false_eq_true])) hpoint.symm htrans hsurj hzero
+    bijective_trace_normal_of_native_transverse (hF.mdifferentiable smoothOrder_ne_zero (A.time, x))
+      (hn.mdifferentiableAt smoothOrder_ne_zero) hpoint.symm htrans hsurj hzero
       (by simp only [Module.finrank_prod, Module.finrank_self, finrank_euclideanSpace_fin, hdimN])
   have hret :
     fderiv ℝ (fun z : (EuclideanSpace ℝ (Fin 3)) => n (T.family ((Ψ z).1, f (Ψ z).2))) 0 =
@@ -5514,8 +5532,8 @@ private theorem MorseCancel.exists_centered_passage_normal_factors {E M Y Z N : 
       B.comp
         ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) c).prodMap
           (C.toContinuousLinearMap.comp K)) :=
-    A.normal_trace_mfderiv Φ₀ Φ₁ C R (hf.mdifferentiable (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]) x) h0 hΦ₀ hΦx hrec₀ hleft
+    A.normal_trace_mfderiv Φ₀ Φ₁ C R (hf.mdifferentiable
+      smoothOrder_ne_zero x) h0 hΦ₀ hΦx hrec₀ hleft
       hright n B hB
   have heq :
     fderiv ℝ (fun z : (EuclideanSpace ℝ (Fin 3)) => n (T.family ((Ψ z).1, f (Ψ z).2))) 0 =
@@ -5540,8 +5558,7 @@ private theorem MorseCancel.exists_centered_passage_normal_factors {E M Y Z N : 
   have hdiff :
     DifferentiableAt ℝ (fun z : (EuclideanSpace ℝ (Fin 3)) => n (T.family ((Ψ z).1, f (Ψ z).2)))
       0 :=
-    (hH'.comp 0 (Ψ.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-      not_false_eq_true]) hΨ0)).differentiableAt
+    (hH'.comp 0 (Ψ.mdifferentiableAt smoothOrder_ne_zero hΨ0)).differentiableAt
   have hder :
     HasFDerivAt (fun z : (EuclideanSpace ℝ (Fin 3)) => n (T.family ((Ψ z).1, f (Ψ z).2)))
       (B.comp ((passageNormalProduct c hc.ne' C).toContinuousLinearMap.comp P)) 0 := by
@@ -5669,7 +5686,8 @@ private theorem
   obtain ⟨P, B, hchoices⟩ :=
     exists_centered_passage_normal_factors hα (d.belt_smooth hf 2) hαe
       d.belt_isClosedEmbedding.isEmbedding hαi (d.belt_derivative_injective hf 2) hdisj hb hbc
-      hleveldim x v hx hv γ d.beltNormal hn (d.surjective_beltNormal_derivative hf v)
+      hleveldim x v hx hv γ d.beltNormal hn
+      (d.surjective_beltNormal_mfderiv hf smoothOrder_ne_zero v)
       (d.beltNormal_derivative_comp_belt hf 2 v) (by exact Fact.out)
   exact opposite_centered_passages_of_normal_factors d.beltNormal (by exact Fact.out) P B hchoices
 

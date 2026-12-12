@@ -9,14 +9,12 @@ public import Mathlib.Tactic.NormNum.Parity
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology8
 public import LeanPool.HopfProblem.HomologyOfX.CuspCoinvariants
-import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology3
-import LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology4
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.Toric.ToricSpace2
 import all LeanPool.HopfProblem.CuspFibre.CuspPositiveRetraction
@@ -25,7 +23,6 @@ import all LeanPool.HopfProblem.Elliptic.Core1
 import all LeanPool.HopfProblem.Toric.CuspHoneycombHexagon
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology6
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology7
-import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology1
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology3
 import all LeanPool.HopfProblem.CuspFibre.CuspSpecialization
 import all LeanPool.HopfProblem.HomologyOfX.CuspCoinvariants

@@ -11,15 +11,11 @@ public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Elliptic.Core6
 public import LeanPool.HopfProblem.Threefold.MeridianConjugacy
 import all LeanPool.HopfProblem.Lattice.Core1
-import LeanPool.HopfProblem.Foundations.Core2
-import LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen1
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization1
-import LeanPool.HopfProblem.Foundations.Core3
 import all LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap1
 import all LeanPool.HopfProblem.Elliptic.Core1
-import LeanPool.HopfProblem.Foundations.Core4
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods1
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods1
@@ -37,14 +33,12 @@ import all LeanPool.HopfProblem.Uniformization.TriangleUniformizationGluing
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods7
 import all LeanPool.HopfProblem.Elliptic.Core4
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods8
-import LeanPool.HopfProblem.Foundations.TwoOpenTransition
 import all LeanPool.HopfProblem.Elliptic.Core5
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods8
 import all LeanPool.HopfProblem.Threefold.SpecialPeriods9
 import all LeanPool.HopfProblem.Toric.DiagonalQuotient2
 import all LeanPool.HopfProblem.Foundations.SplitGroupExtension
 import all LeanPool.HopfProblem.Uniformization.CuspUniformization4
-import LeanPool.HopfProblem.Pi1.ThreefoldOverlapMappingTorus2
 import all LeanPool.HopfProblem.PeriodFamily.Core3
 import all LeanPool.HopfProblem.Elliptic.Core6
 

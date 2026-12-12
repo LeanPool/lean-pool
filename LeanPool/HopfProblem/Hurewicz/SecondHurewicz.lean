@@ -8,7 +8,6 @@ public import Mathlib.Topology.UniformSpace.Uniformizable
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Analysis.Convex.GaugeRescale
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.InvariantSubsetQuotient

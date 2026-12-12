@@ -8,7 +8,6 @@ public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Analysis.InnerProductSpace.OfNorm
 public import Mathlib.Analysis.Calculus.Deriv.Star
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.Core2

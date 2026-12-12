@@ -5,7 +5,6 @@ Authors: Boris Alexeev
 -/
 module
 public import Mathlib.Tactic.NormNum.Parity
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Recognition.Degree2
@@ -1345,6 +1344,36 @@ private theorem Degree.FlowCancellation.continuousOn_band_entryTime {X : Type*} 
       (forwardInvariant_sublevel_of_boundary F hf hD hder hlower) hentry
       (fun x hx => ⟨T, hT.le, (hforward x hx).le⟩)
 
+private theorem MorseCancel.boundary_descent_of_exterior_agreement {E M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ}
+    {V W : (x : M) → TangentSpace 𝓘(ℝ, E) x} {p q : M} {c d : ℝ} {K : Set M}
+    (hpq : f p < f q) (hc : c < f p) (hd : f q < d)
+    (hpair : ∀ x ∈ Smale.ManifoldMorse.criticalPoints E f,
+      f x ∈ Set.Icc c d → x = p ∨ x = q)
+    (hdesc : ∀ x ∉ Smale.ManifoldMorse.criticalPoints E f, mvfderiv 𝓘(ℝ, E) f x (V x) < 0)
+    (hsupport : K ⊆ f ⁻¹' Set.Ioo c d) (hagree : ∀ x ∉ K, ∀ᶠ y in 𝓝 x, W y = V y)
+    (x : M) (hx : f x = c ∨ f x = d) : mvfderiv 𝓘(ℝ, E) f x (W x) < 0 := by
+  have hcd := hc.trans (hpq.trans hd)
+  have hxK : x ∉ K := by
+    intro hmem
+    obtain ⟨hleft, hright⟩ := hsupport hmem
+    rcases hx with hx | hx
+    · exact (lt_irrefl c) (hx ▸ hleft)
+    · exact (lt_irrefl d) (hx ▸ hright)
+  have hregular : x ∉ Smale.ManifoldMorse.criticalPoints E f := by
+    have hband : f x ∈ Set.Icc c d := by
+      rcases hx with h | h <;> rw [h]
+      · exact ⟨le_rfl, hcd.le⟩
+      · exact ⟨hcd.le, le_rfl⟩
+    intro hcritical
+    rcases hpair x hcritical hband with hp | hq
+    · rw [hp] at hx
+      exact hx.elim hc.ne' (hpq.trans hd).ne
+    · rw [hq] at hx
+      exact hx.elim (hc.trans hpq).ne' hd.ne
+  rw [(hagree x hxK).self_of_nhds]
+  exact hdesc x hregular
+
 private theorem Degree.FlowCancellation.exists_native_flow_band_crossing {E M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [CompactSpace M]
@@ -1484,27 +1513,9 @@ private theorem
     intro x hx
     obtain ⟨z, hz, rfl⟩ := hNU (hKN hx)
     exact ⟨Φ.map_source' (hCΦ (interior_subset hz)), (hCsub (interior_subset hz)).2⟩
-  have hcd : c ≤ d := by linarith only [hpq, hc, hd]
-  have hboundary (x : M) (hx : f x = c ∨ f x = d) : mvfderiv 𝓘(ℝ, E) f x (V' x) < 0 := by
-    have hxK : x ∉ K := by
-      intro hxK
-      have hh : f x ∈ Set.Ioo c d := (hKsub hxK).2
-      rcases hx with hx | hx <;> rw [hx] at hh
-      · exact (lt_irrefl c) hh.1
-      · exact (lt_irrefl d) hh.2
-    have hreg : x ∉ Smale.ManifoldMorse.criticalPoints E f := by
-      intro hcrit
-      have hxb : f x ∈ Set.Icc c d := by
-        rcases hx with hx | hx <;> rw [hx]
-        · exact ⟨le_rfl, hcd⟩
-        · exact ⟨hcd, le_rfl⟩
-      rcases hpair x hcrit hxb with he | he
-      · rw [he] at hx
-        rcases hx with hx | hx <;> linarith
-      · rw [he] at hx
-        rcases hx with hx | hx <;> linarith
-    rw [(hkeep x hxK).self_of_nhds]
-    exact hdesc x hreg
+  have hboundary :=
+    boundary_descent_of_exterior_agreement hpq hc hd hpair hdesc
+      (fun _ hx => (hKsub hx).2) hkeep
   refine ⟨K, V', hK, hKsub, hV', hzeros, hkeep, hpass, ?_⟩
   exact
     Degree.FlowCancellation.exists_native_flow_band_crossing hf hV'
@@ -2533,26 +2544,9 @@ private theorem
     exists_cubic_connection_finite_passage σ hσ ha Φ haxis hf V hV hmodel F hcurve hzero hdesc
       hinj hp hq hpq hc hd hpair hunique
   have hcd : c < d := lt_trans hc (lt_trans hpq hd)
-  have hboundary (x : M) (hx : f x = c ∨ f x = d) : mvfderiv 𝓘(ℝ, E) f x (V' x) < 0 := by
-    have hxK : x ∉ K := by
-      intro hxK
-      have hh : f x ∈ Set.Ioo c d := (hKsub hxK).2
-      rcases hx with hx | hx <;> rw [hx] at hh
-      · exact (lt_irrefl c) hh.1
-      · exact (lt_irrefl d) hh.2
-    have hreg : x ∉ Smale.ManifoldMorse.criticalPoints E f := by
-      intro hcrit
-      have hxb : f x ∈ Set.Icc c d := by
-        rcases hx with hx | hx <;> rw [hx]
-        · exact ⟨le_rfl, hcd.le⟩
-        · exact ⟨hcd.le, le_rfl⟩
-      rcases hpair x hcrit hxb with he | he
-      · rw [he] at hx
-        rcases hx with hx | hx <;> linarith
-      · rw [he] at hx
-        rcases hx with hx | hx <;> linarith
-    rw [(hkeep x hxK).self_of_nhds]
-    exact hdesc x hreg
+  have hboundary :=
+    boundary_descent_of_exterior_agreement hpq hc hd hpair hdesc
+      (fun _ hx => (hKsub hx).2) hkeep
   have hneq : Φ (a, (0 : Fin m → ℝ)) ≠ Φ (-a, 0) := by
     intro h
     exact hpq.ne (congrArg f h)
@@ -3667,78 +3661,9 @@ private theorem Smale.ManifoldMorse.MorseSurgeryData.surjective_beltNormal_deriv
     letI := Smale.RegularLevel.chartedSpace hf d.upper_regular
     Function.Surjective
       (mfderiv 𝓘(ℝ, Smale.RegularLevel.Model E) 𝓘(ℝ, d.chart.NegativeCoordinates) d.beltNormal
-        (d.surgery.beltSphere v)) := by
-  let _ := Smale.RegularLevel.chartedSpace hf d.upper_regular
-  let w : d.chart.PositiveCoordinates := d.radius • (v : d.chart.PositiveCoordinates)
-  let γ : d.chart.NegativeCoordinates → M := fun u => d.chart.splitChart.symm (u, w)
-  let n : M → d.chart.NegativeCoordinates := fun x => (d.chart.splitChart x).1
-  have hmodel : (0, w) ∈ d.chart.splitChart.target := d.belt_model_mem_target v
-  have hγ : ContMDiffAt 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, E) ∞ γ 0 :=
-    (d.chart.splitChart.contMDiffOn_invFun.contMDiffAt
-          (d.chart.splitChart.open_target.mem_nhds hmodel)).comp
-      0 (contDiffAt_id.prodMk contDiffAt_const).contMDiffAt
-  have hpoint : γ 0 = (d.surgery.beltSphere v : M) := by rw [d.belt_eq, d.chart.beltCoreMap_coe]
-  have hn :
-    ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) ∞ n (d.surgery.beltSphere v : M) :=
-    contDiff_fst.contMDiff.contMDiffAt.comp _
-      (d.chart.splitChart.contMDiffOn_toFun.contMDiffAt
-        (d.chart.splitChart.open_source.mem_nhds (d.belt_mem_normalDomain v)))
-  have hnear : ∀ᶠ u : d.chart.NegativeCoordinates in 𝓝 0, (u, w) ∈ d.chart.splitChart.target :=
-    (continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds
-      (d.chart.splitChart.open_target.mem_nhds hmodel)
-  have hheight :
-    f ∘ γ =ᶠ[𝓝 (0 : d.chart.NegativeCoordinates)] (fun u => f p - ‖u‖ ^ 2 + ‖w‖ ^ 2) := by
-    filter_upwards [hnear] with u hu
-    exact d.chart.splitChart_inverse_equation hu
-  have hheight₀ : mfderiv 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, ℝ) (f ∘ γ) 0 = 0 := by
-    rw [hheight.mfderiv_eq', mfderiv_eq_fderiv, fderiv_add_const, fderiv_const_sub,
-      fderiv_norm_sq_apply]
-    simp only [comp_apply, map_zero, nsmul_zero, neg_zero, ContinuousLinearMap.zero_comp,
-        ContinuousLinearMap.comp_zero]
-    rfl
-  have hnormal : n ∘ γ =ᶠ[𝓝 (0 : d.chart.NegativeCoordinates)] id := by
-    filter_upwards [hnear] with u hu
-    exact congrArg Prod.fst (d.chart.splitChart.right_inv' hu)
-  have hnormal₀ :
-    mfderiv 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, d.chart.NegativeCoordinates) (n ∘ γ) 0 =
-      ContinuousLinearMap.id ℝ d.chart.NegativeCoordinates := by
-    rw [hnormal.mfderiv_eq', mfderiv_id]
-    rfl
-  let R : d.chart.NegativeCoordinates →L[ℝ] E :=
-    mfderiv 𝓘(ℝ, d.chart.NegativeCoordinates) 𝓘(ℝ, E) γ 0
-  let L : E →L[ℝ] ℝ := mvfderiv 𝓘(ℝ, E) f (d.surgery.beltSphere v : M)
-  let B : E →L[ℝ] d.chart.NegativeCoordinates :=
-    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (d.surgery.beltSphere v : M)
-  have hLpoint : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f (γ 0) : E →L[ℝ] ℝ) = L := by
-    rw [hpoint]
-    rfl
-  have hLR₀ : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f (γ 0) : E →L[ℝ] ℝ).comp R = 0 :=
-    (mfderiv_comp 0 (hf.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true])) (hγ.mdifferentiableAt (by simp only [ne_eq,
-      WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))).symm.trans
-      hheight₀
-  have hLR : L.comp R = 0 := (congrArg (fun T : E →L[ℝ] ℝ => T.comp R) hLpoint).symm.trans hLR₀
-  have hnγ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (γ 0) := by
-    rw [hpoint]
-    exact hn.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-      not_false_eq_true])
-  have hBpoint :
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (γ 0) :
-        E →L[ℝ] d.chart.NegativeCoordinates) =
-      B := by rw [hpoint]
-  have hBR₀ :
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, d.chart.NegativeCoordinates) n (γ 0) :
-            E →L[ℝ] d.chart.NegativeCoordinates).comp
-        R =
-      ContinuousLinearMap.id ℝ d.chart.NegativeCoordinates :=
-    (mfderiv_comp 0 hnγ (hγ.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]))).symm.trans hnormal₀
-  have hBR : B.comp R = ContinuousLinearMap.id ℝ d.chart.NegativeCoordinates :=
-    (congrArg (fun T : E →L[ℝ] d.chart.NegativeCoordinates => T.comp R) hBpoint).symm.trans hBR₀
-  exact
-    Smale.RegularLevel.surjective_normal_derivative_of_tangent_lift hf d.upper_regular
-      (d.surgery.beltSphere v) (hn.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-        ENat.top_ne_zero, not_false_eq_true])) R hLR hBR
+        (d.surgery.beltSphere v)) :=
+  d.surjective_beltNormal_mfderiv hf
+    (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]) v
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem
@@ -3946,8 +3871,7 @@ private theorem Smale.NativeEuclideanEmbedding.SmoothRetraction.mfderiv_sheetCoo
   have hsum :=
     Smale.TransverseCoordinates.hasFDerivAt_sumMap_zero (heF.differentiableAt (by simp only
       [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
-      (heG.differentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-        not_false_eq_true]))
+      (heG.differentiableAt smoothOrder_ne_zero)
   have hbase :
     Smale.TransverseCoordinates.sumMap (e.toFun ∘ f) (e.toFun ∘ g) (0, 0) = e.toFun (f 0) := by
     rw [Smale.TransverseCoordinates.sumMap_right]
@@ -3958,15 +3882,14 @@ private theorem Smale.NativeEuclideanEmbedding.SmoothRetraction.mfderiv_sheetCoo
     rw [hbase]
     exact
       (r.smooth.contMDiffAt (r.open_domain.mem_nhds (r.contains ⟨f 0, rfl⟩))).mdifferentiableAt
-        (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])
+        smoothOrder_ne_zero
   have hdf :
     fderiv ℝ (e.toFun ∘ f) 0 =
       (mfderiv 𝓘(ℝ, E) (𝓡 e.ambientDimension) e.toFun (f 0)).comp (mfderiv 𝓘(ℝ, D) 𝓘(ℝ, E) f 0) :=
     by
     simpa only [mfderiv_eq_fderiv] using!
-      (mfderiv_comp 0 (e.smooth.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-        ENat.top_ne_zero, not_false_eq_true])) (hf.mdifferentiableAt (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true])))
+      (mfderiv_comp 0 (e.smooth.mdifferentiableAt smoothOrder_ne_zero) (hf.mdifferentiableAt
+        smoothOrder_ne_zero))
   have hdg :
     fderiv ℝ (e.toFun ∘ g) 0 =
       (mfderiv 𝓘(ℝ, E) (𝓡 e.ambientDimension) e.toFun (f 0)).comp (mfderiv 𝓘(ℝ, Z) 𝓘(ℝ, E) g 0) :=
@@ -3974,10 +3897,8 @@ private theorem Smale.NativeEuclideanEmbedding.SmoothRetraction.mfderiv_sheetCoo
     apply ContinuousLinearMap.ext
     intro v
     simpa only [mfderiv_eq_fderiv] using!
-      (mfderiv_comp_apply_of_eq 0 (e.smooth.mdifferentiableAt (by simp only [ne_eq,
-        WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
-        (hg.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero,
-          not_false_eq_true])) hzero v)
+      (mfderiv_comp_apply_of_eq 0 (e.smooth.mdifferentiableAt smoothOrder_ne_zero)
+        (hg.mdifferentiableAt smoothOrder_ne_zero) hzero v)
   rw [sheetCoordinates, mfderiv_comp (0, 0) hr hsum.differentiableAt.mdifferentiableAt,
     mfderiv_eq_fderiv, hsum.fderiv, hbase, hdf, hdg]
   apply ContinuousLinearMap.ext
@@ -4884,12 +4805,10 @@ private theorem Smale.StripCoordinates.normalDerivative_blend {A B : Type*} [Nor
     simpa only [one_smul, id_eq] using (hasDerivAt_id (0 : ℝ)).smul_const (v t)
   have hd₀ :=
     hasDerivAt_verticalSlice (t :=
-      t) (s := 0) (hF₀.snd.contDiffAt.differentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]))
+      t) (s := 0) (hF₀.snd.contDiffAt.differentiableAt smoothOrder_ne_zero)
   have hd₁ :=
     hasDerivAt_verticalSlice (t :=
-      t) (s := 0) (hF₁.snd.contDiffAt.differentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero,
-      ENat.top_ne_zero, not_false_eq_true]))
+      t) (s := 0) (hF₁.snd.contDiffAt.differentiableAt smoothOrder_ne_zero)
   have hterm₀ : β₀ t • (normalDerivative F₀ t - v t) = 0 := by
     by_cases h : β₀ t = 0
     · rw [h, zero_smul]

@@ -113,8 +113,15 @@ private theorem Degree.FlowTimeChange.exists_orbit_preserving_ambient_band_bridg
     ∃ D : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞,
       D '' {x : M | f x = a} = {x : M | f x = b} ∧
         D '' {x : M | f x ≤ a} = {x : M | f x ≤ b} ∧ ∀ x, ∃ t, F t x = D x := by
-  obtain ⟨U, W, G, hU, hIU, hW, hG, -, -, hspeed, -, -, hgeometry⟩ :=
+  obtain ⟨U, W, G, normalization⟩ :=
     exists_orbit_preserving_band_normalization hf hV hdesc F hF hband
+  have hU := normalization.1
+  have hIU := normalization.2.1
+  have hW := normalization.2.2.1
+  have hG := normalization.2.2.2.1
+  have normalization2 := normalization.2.2.2.2.2
+  have hspeed := normalization2.2.1
+  have hgeometry := normalization2.2.2.2.2
   have hshift := native_local_height_translation hf G hG hU hIU hspeed
   let D := Degree.SmoothODE.nativeFlowTimeDiffeomorph_of_field hW G hG (a - b)
   refine
@@ -743,8 +750,18 @@ private theorem Degree.FlowTimeChange.exists_normalized_whole_level_cylinder {E 
     rw [hcrit]
     exact
       hband y ⟨(div_le_div_iff_of_pos_right hr).mp hy.1, (div_le_div_iff_of_pos_right hr).mp hy.2⟩
-  obtain ⟨U, W, G, hU, hIU, hW, hG, hzero, hneg, hspeed, hgerm, -, hgeometry⟩ :=
+  obtain ⟨U, W, G, normalization⟩ :=
     exists_orbit_preserving_band_normalization hg hV hdescent F hF hregular
+  have hU := normalization.1
+  have hIU := normalization.2.1
+  have hW := normalization.2.2.1
+  have hG := normalization.2.2.2.1
+  have hzero := normalization.2.2.2.2.1
+  have normalization2 := normalization.2.2.2.2.2
+  have hneg := normalization2.1
+  have hspeed := normalization2.2.1
+  have hgerm := normalization2.2.2.1
+  have hgeometry := normalization2.2.2.2.2
   have hnegf (y : M) (hy : y ∉ Smale.ManifoldMorse.criticalPoints E f) :
     mvfderiv 𝓘(ℝ, E) f y (W y) < 0 :=
     (descending_height_div_const_iff (hf.mdifferentiableAt (by simp)) hr (W y)).mp
@@ -1029,9 +1046,21 @@ private theorem Degree.FlowSuspension.exists_native_whole_level_holonomy {Z E N 
                                       V' x =
                                         VectorField.mpullback 𝓘(ℝ, E) (𝓘(ℝ, Z).prod 𝓘(ℝ, ℝ))
                                           A.symm (nativeSuspensionField Ψ) x := by
-  obtain
-    ⟨Ψ, hL, hΨheight, hleft, hright, hW, hF, hWheight, hWzero, hfix, -, hend, -, -, hfixed⟩ :=
+  obtain ⟨Ψ, suspension⟩ :=
     exists_compact_native_level_suspension D hK I
+  have hL := suspension.1
+  have hΨheight := suspension.2.1
+  have hleft := suspension.2.2.1
+  have hright := suspension.2.2.2.1
+  have hW := suspension.2.2.2.2.1
+  have suspension2 := suspension.2.2.2.2.2
+  have hF := suspension2.1
+  have hWheight := suspension2.2.1
+  have hWzero := suspension2.2.2.1
+  have hfix := suspension2.2.2.2.1
+  have suspension3 := suspension2.2.2.2.2.2
+  have hend := suspension3.1
+  have hfixed := suspension3.2.2.2
   let L : Set (N × ℝ) := K ×ˢ Set.Icc (1 / 3 : ℝ) (2 / 3)
   have hLA : L ⊆ A.source := by rw [hsource]; exact Set.subset_univ L
   have hvertical (p : N × ℝ) (_ : p ∈ A.source) : nativeVerticalField (Z := Z) p ≠ 0 := by
@@ -1193,16 +1222,39 @@ private theorem Degree.FlowSuspension.exists_native_regular_level_isotopy_realiz
         exact ⟨d, fun x => (hd x).symm⟩
       fixedOutside := fun _ x hx => (hx (Set.mem_univ x)).elim
       fixedOn := fun _ _ hx => hx.elim }
-  obtain
-    ⟨r, W, H, A, hr, hrbound, hW, hH, hWzero, hWneg, hWgerm, hgeometry, hsource, -, hformula,
-      hheight, hmodel⟩ :=
+  obtain ⟨r, W, H, A, normalization⟩ :=
     Degree.FlowTimeChange.exists_normalized_whole_level_cylinder hf hV hdesc F hF ha hb hband hreg
       z
-  obtain
-    ⟨C, V', G, Ψ, hC, hCsub, hV', hG, hzero, hneg, hgerm, -, -, hfull, hend, -, -, hleft, hright,
-      -⟩ :=
+  have hr := normalization.1
+  have hrbound := normalization.2.1
+  have hW := normalization.2.2.1
+  have hH := normalization.2.2.2.1
+  have hWzero := normalization.2.2.2.2.1
+  have normalization2 := normalization.2.2.2.2.2
+  have hWneg := normalization2.1
+  have hWgerm := normalization2.2.1
+  have hgeometry := normalization2.2.2.1
+  have hsource := normalization2.2.2.2.1
+  have normalization3 := normalization2.2.2.2.2.2
+  have hformula := normalization3.1
+  have hheight := normalization3.2.1
+  have hmodel := normalization3.2.2
+  obtain ⟨C, V', G, Ψ, holonomy⟩ :=
     exists_native_whole_level_holonomy A hsource hf hr (fun p hp => hheight p ⟨hp.1.le, hp.2.le⟩)
       W hW hmodel H hH D isCompact_univ I
+  have hC := holonomy.1
+  have hCsub := holonomy.2.1
+  have hV' := holonomy.2.2.1
+  have hG := holonomy.2.2.2.1
+  have hzero := holonomy.2.2.2.2.1
+  have holonomy2 := holonomy.2.2.2.2.2
+  have hneg := holonomy2.1
+  have hgerm := holonomy2.2.1
+  have hfull := holonomy2.2.2.2.2.1
+  have holonomy3 := holonomy2.2.2.2.2.2
+  have hend := holonomy3.1
+  have hleft := holonomy3.2.2.2.1
+  have hright := holonomy3.2.2.2.2.1
   have hCband : C ⊆ f ⁻¹' Set.Ioo a b := by
     intro y hy
     have hh := (hCsub hy).2
@@ -1952,8 +2004,18 @@ private theorem Degree.FlowTimeChange.exists_arbitrary_gap_flow_cylinder {E M : 
     rw [hcrit]
     exact
       hband y ⟨(div_le_div_iff_of_pos_right hr).mp hy.1, (div_le_div_iff_of_pos_right hr).mp hy.2⟩
-  obtain ⟨H, W, G, hH, hIH, hW, hG, hzero, hneg, hspeed, hgerms, _, hgeometry⟩ :=
+  obtain ⟨H, W, G, normalization⟩ :=
     exists_orbit_preserving_band_normalization hg hV hdescent F hF hregular
+  have hH := normalization.1
+  have hIH := normalization.2.1
+  have hW := normalization.2.2.1
+  have hG := normalization.2.2.2.1
+  have hzero := normalization.2.2.2.2.1
+  have normalization2 := normalization.2.2.2.2.2
+  have hneg := normalization2.1
+  have hspeed := normalization2.2.1
+  have hgerms := normalization2.2.2.1
+  have hgeometry := normalization2.2.2.2.2
   have hc : c / r ∈ Set.Icc (a / r) (b / r) :=
     ⟨div_le_div_of_nonneg_right ha.le hr.le, div_le_div_of_nonneg_right hb.le hr.le⟩
   have hreg (y : M) (hy : g y = c / r) : y ∉ Smale.ManifoldMorse.criticalPoints E g :=
@@ -2115,10 +2177,23 @@ private theorem Degree.FlowTimeChange.exists_normalized_connection_cylinder {E M
     change F (t - t₀) (F t₀ x) = y
     rw [← F.map_add, sub_add_cancel]
     exact ht
-  obtain
-    ⟨r, W, G, U, A, hr, hW, hG, hWzero, hWdesc, hgerms, hgeometry, hU, h0U, hsource, haxis,
-      hheight, hfield⟩ :=
+  obtain ⟨r, W, G, U, A, cylinder⟩ :=
     exists_arbitrary_gap_flow_cylinder hf hdim hV hdesc F hF hlob hbhi hband ht₀
+  have hr := cylinder.1
+  have hW := cylinder.2.1
+  have hG := cylinder.2.2.1
+  have hWzero := cylinder.2.2.2.1
+  have hWdesc := cylinder.2.2.2.2.1
+  have cylinder2 := cylinder.2.2.2.2.2
+  have hgerms := cylinder2.1
+  have hgeometry := cylinder2.2.1
+  have hU := cylinder2.2.2.1
+  have h0U := cylinder2.2.2.2.1
+  have hsource := cylinder2.2.2.2.2.1
+  have cylinder3 := cylinder2.2.2.2.2.2
+  have haxis := cylinder3.1
+  have hheight := cylinder3.2.1
+  have hfield := cylinder3.2.2
   have hzeros : ∀ y ∈ Smale.ManifoldMorse.criticalPoints E f, W y = 0 := fun y hy =>
     (hWzero y).mpr (hzero y hy)
   have huniqueG :
@@ -2695,8 +2770,18 @@ private theorem Degree.TransverseGerms.exists_common_transverse_coordinates {D B
   have hHs : H.source ⊆ Qe.source := fun _ hu => hu.1
   have hHt : H.target ⊆ Pe.source := fun _ hu => hu.1
   have hdiagram (u : B) (hu : u ∈ H.source) : Pe (H u) = Qe u := Pe.right_inv' hu.2
-  obtain ⟨Q', P', U, hU, h0U, hQs, hPs, hQt, hPt, hUsub, hQmap, hPmap⟩ :=
+  obtain ⟨Q', P', U, coordinates⟩ :=
     exists_common_transverse_range Qe Pe H h0 hQezero hHs hHt hdiagram
+  have hU := coordinates.1
+  have h0U := coordinates.2.1
+  have hQs := coordinates.2.2.1
+  have hPs := coordinates.2.2.2.1
+  have hQt := coordinates.2.2.2.2.1
+  have coordinates2 := coordinates.2.2.2.2.2
+  have hPt := coordinates2.1
+  have hUsub := coordinates2.2.1
+  have hQmap := coordinates2.2.2.1
+  have hPmap := coordinates2.2.2.2
   refine
     ⟨Q', P', H, U, hU, h0U, h0, hH0, (hQmap 0).trans hQezero, (hPmap 0).trans hPezero, hQs, hPs,
       hQt, hPt, ?_, ?_, ?_, hQmap, hPmap, ?_, fun _ => rfl⟩
@@ -3328,18 +3413,49 @@ private theorem MorseCancel.exists_actual_connection_slice_data {E M : Type*} [N
                                     Nonempty
                                       (NativeEndpointSliceData σ (1 / 2) Ψq Ψp B Rq Rp Tq Tp) := by
   have ha : (0 : ℝ) < 1 / 2 := by norm_num
-  obtain
-    ⟨σ, Φp, Φq, hσ, hpc, hpv, hqc, hqv, hpfield, hqfield, hpbasin, hqbasin, hptail, hqtail⟩ :=
+  obtain ⟨σ, Φp, Φq, endpoints⟩ :=
     exists_matched_connection_basin_endpoints cp cq hf hdim hindex (hV.of_le (by simp)) F hF hmono
       hxp hxq hp hq heqp heqq
-  obtain ⟨Ψp, Rp, δp, Tp, hps, hpval, hRp, hδp, hpbox, hpslice, hpf, hpaxis, hplimits⟩ :=
+  have hσ := endpoints.1
+  have hpc := endpoints.2.1
+  have hpv := endpoints.2.2.1
+  have hqc := endpoints.2.2.2.1
+  have hqv := endpoints.2.2.2.2.1
+  have endpoints2 := endpoints.2.2.2.2.2
+  have hpfield := endpoints2.1
+  have hqfield := endpoints2.2.1
+  have hpbasin := endpoints2.2.2.1
+  have hqbasin := endpoints2.2.2.2.1
+  have hptail := endpoints2.2.2.2.2.1
+  have hqtail := endpoints2.2.2.2.2.2
+  obtain ⟨Ψp, Rp, δp, Tp, incoming⟩ :=
     exists_basin_preserving_endpoint_clock σ ha Φp hV hpfield F hF
       (show (1 / 2 : ℝ) ∈ Set.Icc (-(1 / 2 : ℝ)) (1 / 2) by constructor <;> norm_num) rfl hpc x
       (by rw [hpv]; exact hp) hptail
-  obtain ⟨Ψq, Rq, δq, Tq, hqs, hqval, hRq, hδq, hqbox, hqslice, hqf, hqaxis, hqlimits⟩ :=
+  have hps := incoming.1
+  have hpval := incoming.2.1
+  have hRp := incoming.2.2.1
+  have hδp := incoming.2.2.2.1
+  have hpbox := incoming.2.2.2.2.1
+  have incoming2 := incoming.2.2.2.2.2
+  have hpslice := incoming2.1
+  have hpf := incoming2.2.1
+  have hpaxis := incoming2.2.2.1
+  have hplimits := incoming2.2.2.2
+  obtain ⟨Ψq, Rq, δq, Tq, outgoing⟩ :=
     exists_basin_preserving_endpoint_clock σ ha Φq hV hqfield F hF
       (show (-(1 / 2 : ℝ)) ∈ Set.Icc (-(1 / 2 : ℝ)) (1 / 2) by constructor <;> norm_num) (by ring)
       hqc x (by rw [hqv]; exact hq) hqtail
+  have hqs := outgoing.1
+  have hqval := outgoing.2.1
+  have hRq := outgoing.2.2.1
+  have hδq := outgoing.2.2.2.1
+  have hqbox := outgoing.2.2.2.2.1
+  have outgoing2 := outgoing.2.2.2.2.2
+  have hqslice := outgoing2.1
+  have hqf := outgoing2.2.1
+  have hqaxis := outgoing2.2.2.1
+  have hqlimits := outgoing2.2.2.2
   have hqp : Ψq (cubicFlowCylinder σ (1 / 2) (0, Tq)) = A (0, Tq) :=
     (hqaxis Tq (Metric.ball_subset_closedBall (hqslice 0 (by simpa using hδq.le)))).trans
       (hAaxis Tq).symm
@@ -5069,10 +5185,28 @@ private theorem Degree.FlowTimeChange.exists_native_matched_phase_cylinder {E Z 
   let v : E → ℝ := fun z => v₁ z - v₀ z
   have hv : ContDiff ℝ ∞ v := hv₁.sub hv₀
   have hvzero : v 0 = 0 := by simp only [v, hv₁zero, hv₀zero, sub_self]
-  obtain
-    ⟨N, g, W, G, hN, hNsub, _, hgerm, _, hW, hG, hzero, hdesc, hfield, hgeometry, _, _, _, Ξ,
-      hΞsource, hΞtarget, hΞmodel, hΞleft, hΞright, hΞaxis, _⟩ :=
+  obtain ⟨N, g, W, G, flowFacts⟩ :=
     exists_native_phase_realization Ψ Q.open_source hQ0 hΨsource V hV hΨmodel F hF hv hvzero
+  have hN := flowFacts.1
+  have hNsub := flowFacts.2.1
+  have hgerm := flowFacts.2.2.2.1
+  have flowFacts2 := flowFacts.2.2.2.2.2
+  have hW := flowFacts2.1
+  have hG := flowFacts2.2.1
+  have hzero := flowFacts2.2.2.1
+  have hdesc := flowFacts2.2.2.2.1
+  have hfield := flowFacts2.2.2.2.2.1
+  have flowFacts3 := flowFacts2.2.2.2.2.2
+  have hgeometry := flowFacts3.1
+  obtain ⟨Ξ, chartFacts⟩ :=
+    flowFacts3.2.2.2.2
+  have hΞsource := chartFacts.1
+  have hΞtarget := chartFacts.2.1
+  have hΞmodel := chartFacts.2.2.1
+  have hΞleft := chartFacts.2.2.2.1
+  have hΞright := chartFacts.2.2.2.2.1
+  have chartFacts2 := chartFacts.2.2.2.2.2
+  have hΞaxis := chartFacts2.1
   have hsmall₀ : ∀ᶠ z in 𝓝 (0 : E), v₀ z ∈ Set.Ioo (-(1 / 2 : ℝ)) (1 / 2) :=
     hv₀.continuous.continuousAt.eventually
       (isOpen_Ioo.mem_nhds (by rw [hv₀zero]; constructor <;> norm_num))
@@ -5171,12 +5305,31 @@ private theorem Degree.FlowSuspension.exists_unique_phase_corrected_cylinder {A 
   have hrelative :=
     relative_intersection_of_native_unique_connection Φ hsource h0U F hflow Q P H h0 hH0 hQ0 hHs
       hQU hdiagram hleftBasin hrightBasin hold
-  obtain
-    ⟨L₁, L₂, N₁, V₁, G₁, Ω, hN₁, hN₁sub, hV₁, hG₁, hzero₁, hdesc₁, hgerm₁, hout₁, hΩsource,
-      hΩtarget, hΩfield, hΩflow, hΩleft, haxis₁, hΩsection, hleftTail, hrightTail, hsection,
-      hΩright⟩ :=
+  obtain ⟨L₁, L₂, N₁, V₁, G₁, Ω, holonomy⟩ :=
     exists_native_block_holonomy Φ hsource hf hheight V hV hmodel F hF Q P H h0 hH0 hQ0 hP0 hHs
       hHt hQU hPU hdiagram htrans hrelative
+  have hN₁ := holonomy.1
+  have hN₁sub := holonomy.2.1
+  have hV₁ := holonomy.2.2.1
+  have hG₁ := holonomy.2.2.2.1
+  have hzero₁ := holonomy.2.2.2.2.1
+  have holonomy2 := holonomy.2.2.2.2.2
+  have hdesc₁ := holonomy2.1
+  have hgerm₁ := holonomy2.2.1
+  have hout₁ := holonomy2.2.2.1
+  have hΩsource := holonomy2.2.2.2.1
+  have hΩtarget := holonomy2.2.2.2.2.1
+  have holonomy3 := holonomy2.2.2.2.2.2
+  have hΩfield := holonomy3.1
+  have hΩflow := holonomy3.2.1
+  have hΩleft := holonomy3.2.2.1
+  have haxis₁ := holonomy3.2.2.2.1
+  have hΩsection := holonomy3.2.2.2.2.1
+  have holonomy4 := holonomy3.2.2.2.2.2
+  have hleftTail := holonomy4.1
+  have hrightTail := holonomy4.2.1
+  have hsection := holonomy4.2.2.1
+  have hΩright := holonomy4.2.2.2
   have hunique₁ :=
     corrected_cylinder_unique_connection Φ Ω h0U hsource hΩsource hΩtarget F G₁ hflow hΩflow
       hΩsection hleftTail hrightTail hout₁ Q P hQ0 H.source H.target hleftBasin hrightBasin
@@ -5184,11 +5337,24 @@ private theorem Degree.FlowSuspension.exists_unique_phase_corrected_cylinder {A 
   let L := L₁.prodCongr L₂
   have hv₁L : ContDiff ℝ ∞ (fun u : A × B => v₁ (L u)) := hv₁.comp L.contDiff
   have hv₁L0 : v₁ (L (0 : A × B)) = 0 := by rw [map_zero, hv₁zero]
-  obtain
-    ⟨N₂, W, G, Ξ, hN₂, hN₂sub, hW, hG, hzero₂, hdesc₂, hgerm₂, hgeometry, hΞsource, hΞtarget,
-      hΞfield, hΞaxis, hΞmatch⟩ :=
+  obtain ⟨N₂, W, G, Ξ, matching⟩ :=
     Degree.FlowTimeChange.exists_native_matched_phase_cylinder Φ Ω hΩsource Q hQtarget (hHs h0)
       hQ0 (fun u => P (L u)) hv₀ hv₁L hv₀zero hv₁L0 V₁ hV₁ hΩfield G₁ hG₁ hΩleft hΩright
+  have hN₂ := matching.1
+  have hN₂sub := matching.2.1
+  have hW := matching.2.2.1
+  have hG := matching.2.2.2.1
+  have hzero₂ := matching.2.2.2.2.1
+  have matching2 := matching.2.2.2.2.2
+  have hdesc₂ := matching2.1
+  have hgerm₂ := matching2.2.1
+  have hgeometry := matching2.2.2.1
+  have hΞsource := matching2.2.2.2.1
+  have hΞtarget := matching2.2.2.2.2.1
+  have matching3 := matching2.2.2.2.2.2
+  have hΞfield := matching3.1
+  have hΞaxis := matching3.2.1
+  have hΞmatch := matching3.2.2
   let N := N₁ ∪ N₂
   have hN : IsCompact N := hN₁.union hN₂
   have hNsub : N ⊆ Φ.target := by
