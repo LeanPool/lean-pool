@@ -91,6 +91,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.DiffusionTransitionKernel
 public import LeanPool.CutoffRigidity.Friedrichs.EnergyForm
 public import LeanPool.CutoffRigidity.Friedrichs.FormContraction
 public import LeanPool.CutoffRigidity.Friedrichs.FormSublevels
+public import LeanPool.CutoffRigidity.Friedrichs.FriedrichsKernel
 public import LeanPool.CutoffRigidity.Friedrichs.FunctionalCalculusSemigroup
 public import LeanPool.CutoffRigidity.Friedrichs.PositiveContraction
 public import LeanPool.CutoffRigidity.Friedrichs.Resolvent
