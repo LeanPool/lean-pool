@@ -41,7 +41,7 @@ theorem hasContinuousDiffusion : HasContinuousDiffusion F hV hμ := by
   exact ⟨⟨f, hf.continuous⟩, heq⟩
 
 /-- The transition kernel of the weighted Friedrichs semigroup. -/
-noncomputable def friedrichsKernel (t : ℝ≥0) : Kernel M M :=
+@[expose] noncomputable def friedrichsKernel (t : ℝ≥0) : Kernel M M :=
   diffusionTransitionKernel F hV hμ (hasContinuousDiffusion F hV hμ) t
 
 /-- The action of the positive-time transition kernel on weighted L² data is smooth. -/
