@@ -3,7 +3,8 @@ version: v0.4
 project:
   name: Minimum support of low-degree Boolean functions on Grassmann graphs
   description: Finds the exact minimum size of a nonempty degree-at-most-d family of k-dimensional
-    subspaces over a finite field when 2k ≤ n. The proof constructs a nonnegative dual certificate
+    subspaces over a finite field when 2k ≤ n and d ≤ k. The proof constructs a nonnegative
+    dual certificate
     from counts of subspaces with prescribed intersection dimensions. It also gives a sharp sum bound
     for nonnegative real functions and proves that every minimizing Boolean family is d-intersecting.
   authors:
