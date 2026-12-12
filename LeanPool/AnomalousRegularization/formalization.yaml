@@ -4,9 +4,10 @@ project:
   name: Anomalous regularization of passive scalars up to the Obukhov–Corrsin exponent
   description: Constructs a periodic divergence-free drift that gives uniform positive-time
     Hölder regularity and exponential variance decay for passive scalars on the two-dimensional
-    torus along diffusivity bands accumulating at zero. The construction also gives
-    local regularity in moving tubes and compactness and transport equations for global
-    and local vanishing-diffusivity limits.
+    torus along diffusivity bands accumulating at zero. It proves Hölder bounds for
+    essential left L² traces on admissible tubes following the finite-stage flow,
+    and subsequential transport limits along diffusivities in those bands tending to
+    zero. The local limit uses a common outer tube and a uniform normalized space-time L² bound.
   authors:
   - Scott Armstrong
   - Vlad Vicol

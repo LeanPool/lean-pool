@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousRegularization.Proofs.Main.InteriorRegularityConstruction
@@ -18,7 +19,7 @@ namespace AVRegularity
 
 /-- **Theorem A for the construction.** Fix `0 < α < 1/3`, `0 < s < (1-α)/2`, an admissible
 `q` and fast profile `ζ`. There is `Λ₀ ≥ 128` such that for every integer `Λ ≥ Λ₀` the
-stream recursion of Section 1 can be carried out, its velocities `b_M = ∇^⊥ φ_M` converge to a
+stream recursion of Section 2 can be carried out, its velocities `b_M = ∇^⊥ φ_M` converge to a
 bounded, periodic, divergence-free `b ∈ C^α`, and, with `β = 1+α` and the bands
 `𝒦 = ⋃_{M ≥ 1} [ε_M^{β-γ}/2, 2ε_M^{β-γ}]`, for every `0 < t₀ < T` there is `C` such that for all
 `a ∈ ℝ`, `κ ∈ 𝒦`, `f ∈ L²(𝕋²)` a weak solution with `θ(a) = f` on `[a, a+T]` exists and every

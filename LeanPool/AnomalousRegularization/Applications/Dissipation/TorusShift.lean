@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Roots.UnitCube
@@ -16,7 +17,7 @@ import Mathlib.Algebra.Order.Chebyshev
 
 /-! # A Poincaré inequality on the torus through small translates
 
-Step 3 of the proof of Lemma 8.4 of the paper. For a mean-zero periodic `g`, averaging
+Step 3 of the proof of Lemma 9.4 of the paper. For a mean-zero periodic `g`, averaging
 `A_g(z) = ∫_{𝕋²} |g(x + z) - g(x)|² dx` over `z ∈ Q = [-1/2, 1/2]²` gives `2 ‖g‖₂²`;
 telescoping `g(· + N w) - g` over `N` steps gives `A_g(N w) ≤ N² A_g(w)`, and the change of
 variables `z = N w` gives the inequality.
@@ -276,7 +277,7 @@ private theorem integral_smallBox_comp_smul (A : Vec 2 → ℝ) {R : ℝ} (hR : 
   rw [hind, Measure.integral_comp_smul, Module.finrank_fin_fun, smul_eq_mul,
     abs_of_pos (inv_pos.2 (pow_pos hR 2))]
 
-/-- **Torus inequality** (Step 3 of the proof of Lemma 8.4 of the paper). A continuous periodic
+/-- **Torus inequality** (Step 3 of the proof of Lemma 9.4 of the paper). A continuous periodic
 mean-zero `g` is controlled
 by its increments over the translates `w ∈ Q/N = [-1/(2N), 1/(2N)]²`:
 `2 ‖g‖₂² ≤ N⁴ ∫_{Q/N} ∫_{𝕋²} |g(x + w) - g(x)|² dx dw`. -/

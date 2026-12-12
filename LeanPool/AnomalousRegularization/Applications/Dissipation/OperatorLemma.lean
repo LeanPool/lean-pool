@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousRegularization.Statements.Definitions.TorusDist
@@ -18,11 +19,11 @@ import LeanPool.AnomalousRegularization.Applications.Dissipation.Rows
 Let `P : L²(𝕋²) → C(𝕋²)` be linear, positive,
 with `P1 = 1`, `∫ P f = ∫ f`, `‖P f‖_∞ ≤ C ‖f‖₂` and `|P f(x) - P f(y)| ≤ C d(x,y)^s ‖f‖₂`,
 `C ≥ 1`, `s > 0`. Then `‖P f‖₂² ≤ (1 - 1/(2N⁴)) ‖f‖₂²` for mean-zero `f`, `N = ⌈C^{1/s}⌉`.
-Lemma 8.4 of the paper follows from it.
+Lemma 9.4 of the paper follows from it.
 
 Carriers: `L²(𝕋²)` is `Lp ℝ 2 (volume.restrict unitCube)`; `C(𝕋²)` is continuous functions on
 `Vec 2` (periodicity of `P f` follows from the Hölder bound, since `d(x, x + n) = 0`); `d` is
-`torusDist`. The proof is that of Lemma 8.4 of the paper: Riesz rows `k_x` with
+`torusDist`. The proof is that of Lemma 9.4 of the paper: Riesz rows `k_x` with
 `P f(x) = ⟪k_x, f⟫`, `k_x ≥ 0`, `∫ k_x dx = 1` in `L²`, the kernel `H(x,y) = ⟪k_x, k_y⟫`, the
 adjoint `P*g = ∫ g(x) k_x dx` and the identity (8.18), and the torus inequality
 (`integral_sq_le_of_small_translates`, module `Dissipation.TorusShift`). -/
@@ -136,7 +137,7 @@ private theorem torusDist_add_le_of_mem_box {N : ℕ} (hN : 1 ≤ N) (x w : Vec 
 /-! ### The gap `‖g‖² - ‖P^* g‖² ≥ ‖g‖²/(2N⁴)` -/
 
 /-- `‖g‖² - ‖P^* g‖² ≥ ‖g‖²/(2N⁴)` for a continuous periodic mean-zero `g` (the end of Step 3 of
-the proof of Lemma 8.4 of the paper). -/
+the proof of Lemma 9.4 of the paper). -/
 private theorem norm_sq_integral_smul_rows_le {P : Lp ℝ 2 (volume.restrict unitCube) →ₗ[ℝ]
       (Vec 2 → ℝ)} {k : Vec 2 → Lp ℝ 2 (volume.restrict unitCube)}
     (hk : ∀ x f, ⟪k x, f⟫_ℝ = P f x) (hkc : Continuous k) {s C : ℝ} (hs : 0 < s) (hC : 1 ≤ C)
@@ -228,7 +229,7 @@ private theorem norm_sq_integral_smul_rows_le {P : Lp ℝ 2 (volume.restrict uni
   rw [hexp]
   linarith
 
-/-- **Operator lemma**, from which Lemma 8.4 of the paper follows. A linear `P` from `L²(𝕋²)` to
+/-- **Operator lemma**, from which Lemma 9.4 of the paper follows. A linear `P` from `L²(𝕋²)` to
 continuous functions
 that is positive, fixes `1`, preserves the integral and satisfies the sup and `s`-Hölder bounds
 with constant `C ≥ 1` contracts mean-zero functions:

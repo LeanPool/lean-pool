@@ -3,9 +3,10 @@ title: Anomalous regularization of passive scalars up to the Obukhov–Corrsin e
 summary: >-
   Constructs a periodic divergence-free drift that gives uniform positive-time Hölder
   regularity and exponential variance decay for passive scalars on the two-dimensional
-  torus along diffusivity bands accumulating at zero. The construction also gives
-  local regularity in moving tubes and compactness and transport equations for
-  global and local vanishing-diffusivity limits.
+  torus along diffusivity bands accumulating at zero. It proves Hölder bounds for
+  essential left L² traces on admissible tubes following the finite-stage flow,
+  and subsequential transport limits along diffusivities in those bands tending to
+  zero. The local limit uses a common outer tube and a uniform normalized space-time L² bound.
 branch: analysis of partial differential equations
 entry_module: LeanPool.AnomalousRegularization
 authors:
@@ -39,11 +40,14 @@ main_results:
     Theorems A and B (Section 3), Theorem C (Section 9.4), and Corollary D
     (Section 9.5), with shared parameters
   informal: >-
-    For every admissible exponent and fast profile, there is a single
-    scale threshold above which the stream recursion gives one limit
-    drift satisfying the global regularity and dissipation estimates,
-    the moving-tube theorem, and the global and local transport-limit
-    conclusions.
+    For admissible α, s, q and a fast profile, one scale threshold works for
+    every stream sequence satisfying the recursion at or above that threshold.
+    Each sequence defines one limit drift with the global regularity and
+    dissipation bounds in the prescribed diffusivity bands. On admissible tubes
+    following the finite-stage flow, the smaller-disc essential left L² traces
+    satisfy spatial Hölder bounds after the waiting time. The global and local
+    transport limits take diffusivities tending to zero within the bands. The
+    local limit uses a common outer tube and a uniform normalized space-time L² bound.
 - declaration: AVRegularity.interior_regularity_and_dissipation
   source_ref: Theorems A and B, Section 3, equations (3.2)–(3.6), existential form
   informal: >-
@@ -65,9 +69,12 @@ main_results:
 - declaration: AVRegularity.local_interior_regularity
   source_ref: Theorem C, Section 9.4
   informal: >-
-    Local energy solutions on the outer material tube have continuous representatives
-    on the smaller moving discs. Their spatial C^s estimates are controlled by the
-    normalized L² space-time average on the outer tube.
+    For diffusivities in the prescribed bands, consider a local energy solution
+    on an admissible outer tube following the specified finite-stage flow. At
+    every time after the waiting time in the observation window, its essential
+    left L² trace has a continuous spatial representative on the smaller moving
+    disc with a C^s estimate controlled by the normalized space-time L² average
+    on the outer tube.
 - declaration: AVRegularity.vanishing_diffusivity_limits
   source_ref: Corollary D(a), Section 9.5
   informal: >-
@@ -78,10 +85,12 @@ main_results:
 - declaration: AVRegularity.vanishing_diffusivity_limits_local
   source_ref: Corollary D(b), Section 9.5
   informal: >-
-    Bounded local energy solutions with vanishing diffusivity have a subsequence
-    whose continuous representatives converge uniformly on compact subsets of the
-    smaller material tube. The limit solves the transport equation in the interior
-    and satisfies the local estimates.
+    Let diffusivities in the prescribed bands tend to zero. For local energy
+    solutions on a fixed admissible outer tube following the finite-stage flow,
+    assume a uniform normalized space-time L² bound on that tube. The continuous
+    representatives converge along a subsequence uniformly on compact subsets of
+    the smaller tube. The limit solves the transport equation in the interior and
+    satisfies the local estimates.
 tags:
 - advection-diffusion
 - anomalous-dissipation

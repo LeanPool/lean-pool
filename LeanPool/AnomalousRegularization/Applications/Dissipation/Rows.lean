@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousRegularization.Statements.Definitions.TorusDist
@@ -15,7 +16,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 /-! # Riesz rows of a positive Hölder-smoothing operator
 
-Steps 1 and 2 of the proof of Lemma 8.4 of the paper. Let `P : L²(𝕋²) → (Vec 2 → ℝ)` be linear
+Steps 1 and 2 of the proof of Lemma 9.4 of the paper. Let `P : L²(𝕋²) → (Vec 2 → ℝ)` be linear
 with `|P f x| ≤ C ‖f‖` and `|P f x - P f y| ≤ C d(x,y)^s ‖f‖`, `L²(𝕋²) = Lp ℝ 2 (volume.restrict
 unitCube)`. The rows are any family `k : Vec 2 → L²(𝕋²)` with `⟪k x, f⟫ = P f x`
 (`exists_riesz_rows`, by the Riesz representation theorem). For them:

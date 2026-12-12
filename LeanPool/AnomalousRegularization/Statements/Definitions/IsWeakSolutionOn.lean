@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousRegularization.Statements.Definitions.IsWindowTestFunction
@@ -11,7 +12,7 @@ public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Roots.L2NormSq
 public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Roots.SpaceGrad
 
 /-! Weak (energy-class) solutions of `∂ₜθ + b·∇θ − κΔθ = 0` on `[t₁, t₂] × 𝕋²` with `θ(t₁) = f`: the
-weak solutions of the initial-value problems (2.2) of Theorem A and (3.1) of the paper. The
+weak solutions of the initial-value problems (3.2) of Theorem A and (3.4) of Theorem B. The
 time-window analogue of `AVenhance.IsWeakSolutionGrad`. -/
 
 @[expose] public section

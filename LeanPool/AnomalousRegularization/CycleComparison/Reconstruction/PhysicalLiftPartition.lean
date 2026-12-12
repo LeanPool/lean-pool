@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 import LeanPool.AnomalousRegularization.CycleComparison.Reconstruction.ReconForceBill
@@ -509,11 +510,10 @@ theorem ReconWindowAt.physical_lift
     rw [Real.volume_Icc, ENNReal.toReal_ofReal (by linarith [w.hTobs])]
     ring
   rw [hT] at hqint
-  have hqfin := hqint.trans (add_le_add (q_bill_le Nc Acl hν hB hℓ hρ he hd
+  have hqfin := hqint.trans (add_le_add (q_bill_le Nc Acl hB hℓ hρ he hd
     (reconTailS_nonneg _ _ _ _ _ _ _ _ _) hθ0 (tailForceConst_nonneg _ _ _ _ _ _ _)
-    (liftForceConst_nonneg _ _ _ _ _ _ _) hCs hCy hM w.hTobs.le hX0 hXM hY0 hYM htt le_rfl
-    le_rfl (div_nonneg (sq_nonneg X) hB.le) (mul_nonneg hB.le (sq_nonneg Y)) hb4 hb5 _
-    (by positivity)) hPM')
+    (liftForceConst_nonneg _ _ _ _ _ _ _) hCs hCy hM hX0 hXM hY0 hYM htt le_rfl le_rfl
+    hb4 hb5 _) hPM')
   -- the constant
   obtain ⟨CR, hCR⟩ : ∃ CR : ℝ, CR = Real.sqrt (2 ^ (Kmax + 1) * 3 *
       (tailPhysConst H Nc D Acl Kmax m' (pulseChartD Nχ) *

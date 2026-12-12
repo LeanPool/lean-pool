@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousRegularization.Statements.Construction.SlowEnvelope
@@ -11,7 +12,7 @@ public import LeanPool.AnomalousRegularization.Statements.Construction.OcShear
 public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Construction.StreamVelLipschitz
 public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Construction.StreamVelContinuous
 public import LeanPool.AnomalousDiffusion.AVenhance.Statements.FlowDefs.FlowInv
-/-! One step of the stream recursion, display (1.12) of the paper. -/
+/-! One step of the stream recursion, display (2.12) of the paper. -/
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousRegularization.Statements.Definitions.IsWindowTestFunction
@@ -13,7 +14,7 @@ public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Roots.SpaceGrad
 /-! Weak (energy-class) solutions of
 `∂ₜθ + b·∇θ − κΔθ = 0` on `[t₁, t₂] × 𝕋²` with `θ(t₁) = f`, with the gradient `Dθ` named
 (the weak solutions of Theorems A and B of the paper; the dissipation
-`κ‖∇θ‖²_{L²((a,a+1)×𝕋²)}` of display (2.5) of Theorem B). The body is the body of the
+`κ‖∇θ‖²_{L²((a,a+1)×𝕋²)}` of display (3.5) of Theorem B). The body is the body of the
 existential in `IsWeakSolutionOn`, so that
 `IsWeakSolutionOn b κ t₁ t₂ f θ ↔ ∃ Dθ, IsWeakSolutionOnGrad b κ t₁ t₂ f θ Dθ`
 holds by `Iff.rfl`. -/

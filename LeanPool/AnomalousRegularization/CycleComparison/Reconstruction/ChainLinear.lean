@@ -3,6 +3,7 @@ Copyright (c) 2026 Scott Armstrong and Vlad Vicol. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong and Vlad Vicol
 -/
+-- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
 public import LeanPool.AnomalousRegularization.CycleComparison.Assembly.BillBound
@@ -794,16 +795,15 @@ section QBill
 integrals `I_G ≤ X²/B`, `I_F ≤ B Y²`, `X ≤ C_s M`, `Y ≤ C_y M 𝔱`, and the bill terms
 `(d/ρ)^{N_c} Z`, `(d/ρ)² Z 𝔱` at most `bill`:
 `√(2c) (√(T_F (ℓ⁻²(d/ρ)^{N_c+1}(e/ρ)^A ρ S)²) √T √I_G + √(L_F (ρ⁻¹(e/ρ)^A)²(d/ρ)²θ²) √T √I_F)
-  ≤ √(2c) (√T_F S C_s + √L_F θ C_y) · bill · M`.
-The hypotheses `0 < ν`, `0 ≤ T`, `0 ≤ I_G`, `0 ≤ I_F`, `0 ≤ c` are not needed by the proof. -/
+  ≤ √(2c) (√T_F S C_s + √L_F θ C_y) · bill · M`. -/
 theorem q_bill_le {ν B ℓ ρ e d S θ TF LF Cs Cy M X Y tt bill T IG IF : ℝ} (Nc A : ℕ)
-    (_hν : 0 < ν) (hB : 0 < B) (hℓ : 0 < ℓ) (hρ : 0 < ρ)
+    (hB : 0 < B) (hℓ : 0 < ℓ) (hρ : 0 < ρ)
     (he : e = ℓ * Real.sqrt ν) (hd : d = ℓ * Real.sqrt B) (hS : 0 ≤ S) (hθ : 0 ≤ θ)
-    (hTF : 0 ≤ TF) (hLF : 0 ≤ LF) (hCs : 0 ≤ Cs) (hCy : 0 ≤ Cy) (hM : 0 ≤ M) (_hT : 0 ≤ T)
+    (hTF : 0 ≤ TF) (hLF : 0 ≤ LF) (hCs : 0 ≤ Cs) (hCy : 0 ≤ Cy) (hM : 0 ≤ M)
     (hX0 : 0 ≤ X) (hX : X ≤ Cs * M) (hY0 : 0 ≤ Y) (hY : Y ≤ Cy * M * tt) (htt : 0 ≤ tt)
-    (hIG : IG ≤ X ^ 2 / B) (hIF : IF ≤ B * Y ^ 2) (_hIG0 : 0 ≤ IG) (_hIF0 : 0 ≤ IF)
+    (hIG : IG ≤ X ^ 2 / B) (hIF : IF ≤ B * Y ^ 2)
     (hb1 : (d / ρ) ^ Nc * (Real.sqrt T / ℓ * (e / ρ) ^ A) ≤ bill)
-    (hb2 : (d / ρ) ^ 2 * (Real.sqrt T / ℓ * (e / ρ) ^ A) * tt ≤ bill) (c : ℝ) (_hc : 0 ≤ c) :
+    (hb2 : (d / ρ) ^ 2 * (Real.sqrt T / ℓ * (e / ρ) ^ A) * tt ≤ bill) (c : ℝ) :
     Real.sqrt (2 * c) *
         (Real.sqrt (TF * ((ℓ ^ 2)⁻¹ * (d / ρ) ^ (Nc + 1) * (e / ρ) ^ A * ρ * S) ^ 2) *
             Real.sqrt T * Real.sqrt IG +
