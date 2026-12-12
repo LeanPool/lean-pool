@@ -154,14 +154,20 @@ def checkChunkLoop (approx : List Int) :
     let ok := Int.natAbs (S56 * numR - denR * appR) ≤ Int.natAbs denR
     ok && checkChunkLoop approx rem (r + 1) powNext st2rp1
 
+/-- Check the zeroth moment and initialize the chosen moment recurrence. -/
+def checkMomChunkWith
+    (loop : Nat → Nat → Int → List (Int × Int × Int × Int) → Bool)
+    (lo hi : Nat) (approx : List Int) : Bool :=
+  let pairs := edgeChunkPairs lo hi
+  let numerator := 2 * sumList (pairs.map fun (edge, weight) => weight * edge)
+  let denominator : Int := 256000
+  let ok := Int.natAbs (S56 * numerator - denominator * approx.getD 0 0) ≤ Int.natAbs denominator
+  let state := pairs.map fun (edge, weight) => (edge, weight, (1 : Int), edge)
+  ok && loop 80 1 256 state
+
 /-- Check the rounded Chebyshev moments contributed by one block of weight bins. -/
 def checkMomChunk (lo hi : Nat) (approx : List Int) : Bool :=
-  let pairs := edgeChunkPairs lo hi
-  let num0 := 2 * sumList (pairs.map fun (e, w) => w * e)
-  let den0 : Int := 256000
-  let ok0 := Int.natAbs (S56 * num0 - den0 * approx.getD 0 0) ≤ Int.natAbs den0
-  let st0 := pairs.map fun (e, w) => (e, w, (1 : Int), e)
-  ok0 && checkChunkLoop approx 80 1 256 st0
+  checkMomChunkWith (checkChunkLoop approx) lo hi approx
 
 private abbrev MomentEdgeState := Int × Int × Int × Int
 
@@ -212,17 +218,15 @@ private theorem checkMomentLoop_eq (approx : List Int) (remaining r : Nat) (scal
 
 /-- Replay the moment chunk using the fused edge traversal. -/
 private def checkMomChunkFused (lo hi : Nat) (approx : List Int) : Bool :=
-  let pairs := edgeChunkPairs lo hi
-  let numerator := 2 * sumList (pairs.map fun (e, w) => w * e)
-  let denominator : Int := 256000
-  let ok := Int.natAbs (S56 * numerator - denominator * approx.getD 0 0) ≤ Int.natAbs denominator
-  let state := pairs.map fun (e, w) => (e, w, (1 : Int), e)
-  ok && checkMomentLoop approx 80 1 256 state
+  checkMomChunkWith (checkMomentLoop approx) lo hi approx
 
 private theorem checkMomChunkFused_eq (lo hi : Nat) (approx : List Int) :
     checkMomChunkFused lo hi approx = checkMomChunk lo hi approx := by
-  simp only [checkMomChunkFused, checkMomentLoop_eq]
-  rfl
+  have loop_eq : checkMomentLoop approx = checkChunkLoop approx := by
+    funext remaining r scale state
+    exact checkMomentLoop_eq approx remaining r scale state
+  unfold checkMomChunkFused checkMomChunk
+  rw [loop_eq]
 
 section MomentChecks
 
