@@ -32,32 +32,32 @@ jobs:
     runs-on: ubuntu-latest
     name: Content / non-content separation
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Check out protected policy
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
+          # Keep proposed sources in Git's object store. All policy imports
+          # come from main, pinned to the merge queue's protected base.
+          ref: >-
+            ${{ (github.event.merge_group.base_ref == 'refs/heads/main' &&
+              github.event.merge_group.base_sha) || 'refs/heads/main' }}
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check every PR in the combined queue commit
-        if: github.event_name == 'merge_group'
-        env:
-          BASE_SHA: ${{ github.event.merge_group.base_sha }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: >-
-          PYTHONPATH=python python3 -m lean_pool.queue_guard
-          --base "$BASE_SHA" --head "$HEAD_SHA"
-
-      - name: Check the submitted PR
-        if: github.event_name != 'merge_group'
+      - name: Check the submitted PR or merge group
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          QUEUE_BASE_REF: ${{ github.event.merge_group.base_ref }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == merge_group && "$QUEUE_BASE_REF" != refs/heads/main ]]; then
+            echo '::error::Expected a merge queue for refs/heads/main.'
+            exit 1
+          fi
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             if [[ ! "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
               echo '::error::Expected a numeric pull request number.'
@@ -66,7 +66,45 @@ jobs:
             metadata=$(gh api "repos/$REPO/pulls/$PR_NUMBER" \
               --jq '[.base.sha, .head.sha, .user.login] | @tsv')
             IFS=$'\t' read -r BASE_SHA HEAD_SHA PR_AUTHOR <<< "$metadata"
-            git fetch --no-tags origin "$BASE_SHA" "refs/pull/$PR_NUMBER/head"
           fi
-          PYTHONPATH=python python3 -m lean_pool.queue_guard \
-            --base "$BASE_SHA" --head "$HEAD_SHA" --author "$PR_AUTHOR"
+          if [[ ! "$BASE_SHA" =~ ^[0-9a-f]{40}$ || ! "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Expected full Git commit IDs for the comparison.'
+            exit 1
+          fi
+          if ! git cat-file -e "$BASE_SHA^{commit}" || ! git cat-file -e "$HEAD_SHA^{commit}"; then
+            git fetch --no-tags origin "$BASE_SHA" "$HEAD_SHA"
+          fi
+
+          export PYTHONPATH=python
+          if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then
+            python3 -m lean_pool.queue_guard --base "$BASE_SHA" --head "$HEAD_SHA"
+            exit 0
+          fi
+          if [[ -z "$PR_AUTHOR" ]]; then
+            echo '::error::Expected a GitHub PR author.'
+            exit 1
+          fi
+          guard_help=$(python3 -m lean_pool.queue_guard --help)
+          if [[ "$guard_help" == *--author* ]]; then
+            python3 -m lean_pool.queue_guard --base "$BASE_SHA" --head "$HEAD_SHA" --author "$PR_AUTHOR"
+            exit 0
+          fi
+
+          # The protected policy before rollout accepts only queue commits at
+          # its CLI. Use its separation predicate for the full PR comparison.
+          python3 - "$BASE_SHA" "$HEAD_SHA" <<'PY'
+          import os
+          import subprocess
+          import sys
+
+          from lean_pool.queue_guard import base_contains_marker, separation_errors
+
+          base, head = sys.argv[1:]
+          ancestor = subprocess.check_output(["git", "merge-base", base, head], text=True).strip()
+          diff = subprocess.check_output(["git", "diff", "--name-only", "--find-renames", "-z", ancestor, head])
+          legacy = subprocess.run(["git", "cat-file", "-e", f"{base}:LeanPool/projects.yml"], capture_output=True).returncode == 0
+          errors = separation_errors(os.fsdecode(diff).split("\0")[:-1], legacy=legacy, base_has_marker=base_contains_marker(base))
+          if errors:
+              raise SystemExit("::error::Content separation failed: " + ", ".join(errors))
+          print("The PR preserves content separation")
+          PY

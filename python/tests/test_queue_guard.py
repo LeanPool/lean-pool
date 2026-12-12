@@ -202,27 +202,95 @@ def test_contribution_with_real_git_changes(
     assert queue_guard.contributes_lean(files) is accepted
 
 
-@pytest.mark.parametrize("verified", [True, False])
-def test_queue_attribution_requires_a_github_signed_squash(
-    monkeypatch: pytest.MonkeyPatch, verified: bool
-) -> None:
-    """Resolve the PR submitter through GitHub before applying the exemption."""
-    responses = {
-        "repos/owner/repo/commits/sha": {
-            "commit": {
-                "message": "Maintenance (#42)\n\nDetails",
-                "verification": {"verified": verified},
-            },
-            "committer": {"login": "web-flow"},
+@pytest.fixture
+def github_squash(monkeypatch: pytest.MonkeyPatch) -> dict:
+    """Provide the API record of a signed one-PR squash commit."""
+    squash = {
+        "commit": {
+            "message": "Maintenance (#42)\n\nDetails",
+            "verification": {"verified": True},
         },
-        "repos/owner/repo/pulls/42": {
-            "base": {"repo": {"full_name": "Owner/repo"}},
-            "user": {"login": "Vilin97"},
+        "committer": {"login": "web-flow"},
+    }
+    responses = {"repos/owner/repo/commits/queue-sha": squash}
+    monkeypatch.setattr(queue_guard, "github_json", responses.__getitem__)
+    return squash
+
+
+def test_queue_attribution_requires_a_github_signed_squash(
+    github_squash: dict,
+) -> None:
+    """An unverifiable squash cannot carry an author exemption."""
+    github_squash["commit"]["verification"]["verified"] = False
+    with pytest.raises(ValueError, match="queue-sha.*Cannot identify a GitHub squash"):
+        queue_guard.queue_author("owner/repo", "queue-sha")
+
+
+@pytest.mark.usefixtures("github_squash")
+@pytest.mark.parametrize(
+    ("queue_head", "merged", "merge_head", "expected"),
+    [
+        ("queue-sha", False, None, "Vilin97"),
+        (None, True, "queue-sha", "Vilin97"),
+        ("superseding-sha", False, None, None),
+        (None, False, "queue-sha", None),
+        (None, True, "different-sha", None),
+        (None, False, None, None),
+    ],
+)
+def test_queue_attribution_requires_exact_github_association(
+    monkeypatch: pytest.MonkeyPatch,
+    queue_head: str | None,
+    merged: bool,
+    merge_head: str | None,
+    expected: str | None,
+) -> None:
+    """Require an active entry or final merge for this exact squash SHA."""
+    pulls = {
+        ("owner/repo", 42): {
+            "author": {"login": "Vilin97"},
+            "baseRepository": {"nameWithOwner": "Owner/repo"},
+            "mergeQueueEntry": {"headCommit": {"oid": queue_head}}
+            if queue_head
+            else None,
+            "merged": merged,
+            "mergeCommit": {"oid": merge_head} if merge_head else None,
         },
     }
-    monkeypatch.setattr(queue_guard, "github_json", responses.__getitem__)
-    if verified:
-        assert queue_guard.queue_author("owner/repo", "sha") == "Vilin97"
+    monkeypatch.setattr(queue_guard, "queue_pull", lambda *key: pulls[key])
+    if expected is None:
+        with pytest.raises(ValueError, match="queue-sha.*associate PR #42"):
+            queue_guard.queue_author("owner/repo", "queue-sha")
     else:
-        with pytest.raises(ValueError, match="Cannot identify a GitHub squash"):
-            queue_guard.queue_author("owner/repo", "sha")
+        assert queue_guard.queue_author("owner/repo", "queue-sha") == expected
+
+
+@pytest.mark.usefixtures("github_squash")
+def test_queue_attribution_requires_available_metadata(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Report the squash SHA when GitHub metadata cannot be fetched."""
+
+    def time_out(*_args: object, **_kwargs: object) -> None:
+        raise subprocess.TimeoutExpired("gh api graphql", 60)
+
+    monkeypatch.setattr(subprocess, "check_output", time_out)
+    with pytest.raises(ValueError, match="queue-sha.*timed out"):
+        queue_guard.queue_author("owner/repo", "queue-sha")
+
+
+@pytest.mark.usefixtures("github_squash")
+@pytest.mark.parametrize(
+    ("metadata", "reason"),
+    [
+        (b'{"errors":[{"message":"unavailable"}]}', "incomplete"),
+        (b'{"data":{"repository":{"pullRequest":null}}}', "Cannot read queue PR #42"),
+    ],
+)
+def test_queue_attribution_rejects_incomplete_metadata(
+    monkeypatch: pytest.MonkeyPatch, metadata: bytes, reason: str
+) -> None:
+    """Missing or partially available GraphQL data fails with the squash SHA."""
+    monkeypatch.setattr(subprocess, "check_output", lambda *_, **__: metadata)
+    with pytest.raises(ValueError, match=f"queue-sha.*{reason}"):
+        queue_guard.queue_author("owner/repo", "queue-sha")

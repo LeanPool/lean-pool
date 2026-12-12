@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -12,6 +13,19 @@ from pathlib import Path
 from lean_pool.ci_artifacts import github_json
 
 MAINTAINER = "vilin97"
+QUEUE_PULL_QUERY = """
+query($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      author { login }
+      baseRepository { nameWithOwner }
+      mergeQueueEntry { headCommit { oid } }
+      merged
+      mergeCommit { oid }
+    }
+  }
+}
+"""
 BUMP_METADATA = {
     "lean-toolchain",
     "lakefile.toml",
@@ -170,22 +184,74 @@ def contributes_lean(files: dict[str, FileChange]) -> bool:
     )
 
 
+def queue_pull(repository: str, number: int) -> dict | None:
+    """Read GitHub's current queue entry and final merge metadata for a PR."""
+    owner, name = repository.split("/", 1)
+    response = json.loads(
+        subprocess.check_output(
+            [
+                "gh",
+                "api",
+                "graphql",
+                "-f",
+                f"query={QUEUE_PULL_QUERY}",
+                "-F",
+                f"owner={owner}",
+                "-F",
+                f"name={name}",
+                "-F",
+                f"number={number}",
+            ],
+            timeout=60,
+        )
+    )
+    if response.get("errors"):
+        raise ValueError("GitHub returned incomplete pull request metadata")
+    return (response["data"]["repository"] or {}).get("pullRequest")
+
+
 def queue_author(repository: str, commit: str) -> str:
-    """Resolve the PR author through GitHub's signed squash and PR metadata."""
-    endpoint = f"repos/{repository}"
-    squash = github_json(f"{endpoint}/commits/{commit}")
-    message = squash["commit"]["message"].splitlines()[0]
-    number = re.search(r"\(#(\d+)\)$", message)
-    if (
-        number is None
-        or not squash["commit"]["verification"]["verified"]
-        or (squash["committer"] or {}).get("login") != "web-flow"
-    ):
-        raise ValueError(f"Cannot identify a GitHub squash for {commit}")
-    pull = github_json(f"{endpoint}/pulls/{number[1]}")
-    if pull["base"]["repo"]["full_name"].casefold() != repository.casefold():
-        raise ValueError(f"Queue PR #{number[1]} belongs to another repository")
-    return pull["user"]["login"]
+    """Require GitHub to associate the signed squash with the named PR."""
+    try:
+        squash = github_json(f"repos/{repository}/commits/{commit}")
+        subject = squash["commit"]["message"].partition("\n")[0]
+        number = re.search(r"\(#(\d+)\)$", subject)
+        if (
+            number is None
+            or squash["commit"]["verification"]["verified"] is not True
+            or (squash["committer"] or {}).get("login") != "web-flow"
+        ):
+            raise ValueError("Cannot identify a GitHub squash")
+
+        pull = queue_pull(repository, int(number[1]))
+        if pull is None:
+            raise ValueError(f"Cannot read queue PR #{number[1]}")
+        base_repository = (pull["baseRepository"] or {}).get("nameWithOwner", "")
+        if base_repository.casefold() != repository.casefold():
+            raise ValueError(f"Queue PR #{number[1]} belongs to another repository")
+
+        queue_entry = pull["mergeQueueEntry"] or {}
+        queue_head = (queue_entry.get("headCommit") or {}).get("oid")
+        merged_head = (pull["mergeCommit"] or {}).get("oid")
+        if queue_head != commit and (
+            pull["merged"] is not True or merged_head != commit
+        ):
+            raise ValueError(
+                f"GitHub does not associate PR #{number[1]} with this squash"
+            )
+        author = (pull["author"] or {}).get("login")
+        if not isinstance(author, str) or not author:
+            raise ValueError(f"GitHub does not identify the author of PR #{number[1]}")
+        return author
+    except (
+        AttributeError,
+        KeyError,
+        OSError,
+        TypeError,
+        ValueError,
+        subprocess.SubprocessError,
+    ) as error:
+        raise ValueError(f"Cannot attribute queue commit {commit}: {error}") from error
 
 
 def check_changes(

@@ -164,7 +164,7 @@ The checker also has `--write-project-cards` to regenerate entry-point module do
 
 ### 3. PR Separation
 
-[`content-pr-guard.yml`](workflows/content-pr-guard.yml) enforces PR scope separation.
+[`content-pr-guard.yml`](workflows/content-pr-guard.yml) checks Lean contributions and PR scope separation. The guard loads its Python policy from the protected default branch and uses the proposed commits as Git diff inputs. It accepts an added regular `.lean` file or a change to the contents of one. The maintainer can also submit repository maintenance changes.
 
 Content files are:
 

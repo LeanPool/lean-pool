@@ -17,6 +17,8 @@ __pycache__/
 
 # Local Reservoir discovery data.
 /.candidate-discovery/
+/candidates/raw_data/
+
 # Ignore local Claude state, but version-control shared skills.
 .claude/*
 !.claude/skills/
