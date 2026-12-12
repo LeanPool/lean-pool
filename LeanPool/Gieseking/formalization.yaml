@@ -19,7 +19,7 @@ sources:
   - Christopher J. Smyth
 - title: The dilogarithm function for complex argument
   id: https://doi.org/10.1098/rspa.2003.1156
-  relationship: formalizes
+  relationship: background
   authors:
   - Leonard C. Maximon
 - title: The linear independence of 1, ζ(2), and L(2, χ₋₃)
@@ -37,7 +37,10 @@ related_formalizations:
 - name: Tau Ceti principal integer-weight polylogarithms
   id: https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Analysis/SpecialFunctions/Polylogarithm
   relationship: builds-on
-  note: Uses the weight-two definition, derivative, and open disk series from the pinned library.
+  note: >-
+    Uses the weight-two definition, derivative, and open disk series. The integral agrees
+    with Maximon’s equation (2.2) on the slit plane and uses Tau Ceti’s lower boundary value
+    on the real cut above one.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

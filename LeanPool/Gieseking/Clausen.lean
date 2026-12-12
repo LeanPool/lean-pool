@@ -250,54 +250,7 @@ theorem par_do_espelho : Cl2 (π / 6) - Cl2 (5 * π / 6) = G / 2 := by
   rw [show 2 * (π / 6) = π / 3 by ring, show π - π / 6 = 5 * π / 6 by ring, G_e_Clausen] at h
   linarith
 
-/-! ## 3. A parte real em 60° -/
-
-/-- Σ cos(n·π/3)/n² = π²/36, pela série de Fourier do polinômio de Bernoulli B₂. -/
-theorem parte_real_sessenta : HasSum (fun n : ℕ => cos (n * (π / 3)) / (n : ℝ) ^ 2) (π ^ 2 / 36)
-  := by
-  have h := hasSum_one_div_nat_pow_mul_cos (k := 1) one_ne_zero (x := 1 / 6) ⟨by norm_num, by
-    norm_num⟩
-  have hB : (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli (2 * 1))).eval (1 / 6 : ℝ) =
-      bernoulliFun 2 (1 / 6) := rfl
-  rw [hB, bernoulliFun_two] at h
-  convert h using 1
-  · funext n
-    rw [show 2 * π * (n : ℝ) * (1 / 6) = n * (π / 3) by ring]
-    norm_num
-    ring
-  · norm_num [Nat.factorial]
-    ring
-
-/-! ## 4. O dilogaritmo no círculo e a fórmula de Euler do G -/
-
-/-- **O dilogaritmo no círculo**: Li₂(e^(iθ)) = Σ e^(inθ)/n². -/
-noncomputable def Li2circ (θ : ℝ) : ℂ :=
-  ∑' n : ℕ, Complex.exp ((((n : ℝ) * θ : ℝ) : ℂ) * Complex.I) / ((n : ℂ) ^ 2)
-
-/-- O dilogaritmo no círculo é a soma dos cossenos mais i vezes a Clausen. -/
-theorem Li2circ_partes (θ : ℝ) :
-    Li2circ θ = ((∑' n : ℕ, cos (n * θ) / (n : ℝ) ^ 2 : ℝ) : ℂ) + (Cl2 θ : ℂ) * Complex.I := by
-  have hc : Summable fun n : ℕ => cos (n * θ) / (n : ℝ) ^ 2 := somavel_de_cota 1 fun _ =>
-    abs_cos_le_one _
-  have hs := Cl2_somavel θ
-  have hA : Summable fun n : ℕ => ((cos (n * θ) / (n : ℝ) ^ 2 : ℝ) : ℂ) :=
-    Complex.summable_ofReal.mpr hc
-  have hB : Summable fun n : ℕ => ((sin (n * θ) / (n : ℝ) ^ 2 : ℝ) : ℂ) * Complex.I :=
-    (Complex.summable_ofReal.mpr hs).mul_right _
-  unfold Li2circ Cl2
-  rw [Complex.ofReal_tsum, Complex.ofReal_tsum, ← tsum_mul_right, ← hA.tsum_add hB]
-  congr 1
-  funext n
-  rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-  push_cast
-  ring
-
-/-- **A fórmula de Euler do G**: Li₂(e^(iπ/3)) = π²/36 + i·G. -/
-theorem formula_de_euler_do_G :
-    Li2circ (π / 3) = ((π ^ 2 / 36 : ℝ) : ℂ) + (G : ℂ) * Complex.I := by
-  rw [Li2circ_partes, parte_real_sessenta.tsum_eq, G_e_Clausen]
-
-/-! ## 5. A parte real em qualquer ângulo, os pontos 1 e −1, e a continuidade -/
+/-! ## 3. A parte real em qualquer ângulo -/
 
 /-- Σ cos(nθ)/n² = π²/6 − θ(2π − θ)/4, para 0 ≤ θ ≤ 2π (o polinômio de Bernoulli B₂). -/
 theorem parte_real (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 2 * π) :
@@ -322,6 +275,47 @@ theorem parte_real (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 2 * π) :
     field_simp
     ring
 
+/-- Σ cos(n·π/3)/n² = π²/36. -/
+theorem parte_real_sessenta :
+    HasSum (fun n : ℕ => cos (n * (π / 3)) / (n : ℝ) ^ 2) (π ^ 2 / 36) := by
+  convert parte_real (π / 3) (by positivity) (by linarith [pi_pos]) using 1
+  ring
+
+/-! ## 4. O dilogaritmo no círculo e a fórmula de Euler do G -/
+
+/-- **O dilogaritmo** no disco fechado: Li₂(z) = Σ zⁿ/n². -/
+noncomputable def Li2 (z : ℂ) : ℂ := ∑' n : ℕ, z ^ n / (n : ℂ) ^ 2
+
+/-- **O dilogaritmo no círculo**: Li₂(e^(iθ)) = Σ e^(inθ)/n². -/
+noncomputable def Li2circ (θ : ℝ) : ℂ :=
+  Li2 (Complex.exp ((θ : ℂ) * Complex.I))
+
+/-- O dilogaritmo no círculo é a soma dos cossenos mais i vezes a Clausen. -/
+theorem Li2circ_partes (θ : ℝ) :
+    Li2circ θ = ((∑' n : ℕ, cos (n * θ) / (n : ℝ) ^ 2 : ℝ) : ℂ) + (Cl2 θ : ℂ) * Complex.I := by
+  have hc : Summable fun n : ℕ => cos (n * θ) / (n : ℝ) ^ 2 := somavel_de_cota 1 fun _ =>
+    abs_cos_le_one _
+  have hs := Cl2_somavel θ
+  have hA : Summable fun n : ℕ => ((cos (n * θ) / (n : ℝ) ^ 2 : ℝ) : ℂ) :=
+    Complex.summable_ofReal.mpr hc
+  have hB : Summable fun n : ℕ => ((sin (n * θ) / (n : ℝ) ^ 2 : ℝ) : ℂ) * Complex.I :=
+    (Complex.summable_ofReal.mpr hs).mul_right _
+  unfold Li2circ Li2 Cl2
+  rw [Complex.ofReal_tsum, Complex.ofReal_tsum, ← tsum_mul_right, ← hA.tsum_add hB]
+  congr 1
+  funext n
+  rw [← Complex.exp_nat_mul, ← mul_assoc, ← Complex.ofReal_natCast, ← Complex.ofReal_mul,
+    Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+  push_cast
+  ring
+
+/-- **A fórmula de Euler do G**: Li₂(e^(iπ/3)) = π²/36 + i·G. -/
+theorem formula_de_euler_do_G :
+    Li2circ (π / 3) = ((π ^ 2 / 36 : ℝ) : ℂ) + (G : ℂ) * Complex.I := by
+  rw [Li2circ_partes, parte_real_sessenta.tsum_eq, G_e_Clausen]
+
+/-! ## 5. Os pontos 1 e −1 e a continuidade -/
+
 /-- Li₂(1) = π²/6 = ζ(2). -/
 theorem Li2_em_um : Li2circ 0 = ((π ^ 2 / 6 : ℝ) : ℂ) := by
   rw [Li2circ_partes, (parte_real 0 le_rfl (by positivity)).tsum_eq, Cl2_zero]
@@ -345,9 +339,6 @@ theorem Cl2_continua : Continuous Cl2 := by
 
 /-! ## 6. Etapa 1 do roteiro: o dilogaritmo no disco fechado -/
 
-/-- **O dilogaritmo** no disco fechado: Li₂(z) = Σ zⁿ/n². -/
-noncomputable def Li2 (z : ℂ) : ℂ := ∑' n : ℕ, z ^ n / (n : ℂ) ^ 2
-
 lemma Li2_cota (z : ℂ) (hz : ‖z‖ ≤ 1) (n : ℕ) : ‖z ^ n / (n : ℂ) ^ 2‖ ≤ 1 / (n : ℝ) ^ 2 := by
   rw [norm_div, norm_pow, norm_pow, Complex.norm_natCast]
   gcongr
@@ -366,13 +357,7 @@ theorem Li2_continuo : ContinuousOn Li2 (Metric.closedBall 0 1) := by
   · exact Li2_cota z (by simpa [Metric.mem_closedBall, dist_zero_right] using hz) n
 
 /-- A ponte com o círculo: Li₂(e^(iθ)) é o dilogaritmo no círculo. -/
-theorem Li2circ_e_Li2 (θ : ℝ) : Li2circ θ = Li2 (Complex.exp ((θ : ℂ) * Complex.I)) := by
-  unfold Li2circ Li2
-  exact tsum_congr fun n => by
-    rw [← Complex.exp_nat_mul]
-    congr 2
-    push_cast
-    ring
+theorem Li2circ_e_Li2 (θ : ℝ) : Li2circ θ = Li2 (Complex.exp ((θ : ℂ) * Complex.I)) := rfl
 
 /-- Li₂(1) = π²/6. -/
 theorem Li2_um : Li2 1 = ((π ^ 2 / 6 : ℝ) : ℂ) := by

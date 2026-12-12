@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Gieseking
+public import LeanPool.Gieseking.Algebraicity
 public import LeanPool.Gieseking.CharacterSeries
 public import LeanPool.Gieseking.Clausen
 public import LeanPool.Gieseking.Dilogarithm

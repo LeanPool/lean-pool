@@ -50,19 +50,16 @@ lemma media_em_x (y : ℂ) : circleAverage (fun x : ℂ => Real.log ‖1 + x + y
 /-- A corda de −1 até e^(iθ): |1 + e^(iθ)| = 2·|cos(θ/2)|. -/
 lemma corda (θ : ℝ) : ‖1 + circleMap 0 1 θ‖ = 2 * |Real.cos (θ / 2)| := by
   rw [circleMap_zero, Complex.ofReal_one, one_mul]
-  have h1 : (1 + Complex.exp (θ * Complex.I)) =
-      ((1 + Real.cos θ : ℝ) : ℂ) + ((Real.sin θ : ℝ) : ℂ) * Complex.I := by
-    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-    push_cast
-    ring
-  have hc : Real.cos θ = 2 * Real.cos (θ / 2) ^ 2 - 1 := by
-    rw [← Real.cos_two_mul]
-    congr 1
-    ring
-  rw [h1, Complex.norm_add_mul_I,
-    show (1 + Real.cos θ) ^ 2 + Real.sin θ ^ 2 = (2 * Real.cos (θ / 2)) ^ 2 by
-      linear_combination Real.sin_sq_add_cos_sq θ + 2 * hc,
-    Real.sqrt_sq_eq_abs, abs_mul, abs_two]
+  have shifted : Complex.exp (Complex.I * ((θ + π : ℝ) : ℂ)) =
+      -Complex.exp ((θ : ℂ) * Complex.I) := by
+    rw [Complex.ofReal_add, mul_add, mul_comm Complex.I (θ : ℂ), mul_comm Complex.I (π : ℂ),
+      Complex.exp_add, Complex.exp_pi_mul_I, mul_neg_one]
+  have chord := Complex.norm_exp_I_mul_ofReal_sub_one (θ + π)
+  rw [shifted, show -Complex.exp ((θ : ℂ) * Complex.I) - 1 =
+      -(1 + Complex.exp ((θ : ℂ) * Complex.I)) by ring, norm_neg,
+    Real.norm_eq_abs, abs_mul, abs_two,
+    show (θ + π) / 2 = θ / 2 + π / 2 by ring, Real.sin_add_pi_div_two] at chord
+  exact chord
 
 /-- A fatia no ângulo θ de y = e^(iθ). -/
 noncomputable def fatiaCos (θ : ℝ) : ℝ := log⁺ (2 * |Real.cos (θ / 2)|)

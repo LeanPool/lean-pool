@@ -6,6 +6,7 @@ Authors: Guilherme Ferreira da Silva, Claude (AI)
 
 module
 
+public import LeanPool.Gieseking.Algebraicity
 public import LeanPool.Gieseking.CharacterSeries
 public import LeanPool.Gieseking.Clausen
 public import LeanPool.Gieseking.Dilogarithm

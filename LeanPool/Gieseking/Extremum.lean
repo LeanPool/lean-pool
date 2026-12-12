@@ -108,15 +108,10 @@ theorem volta (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 2 * π) : Cl2 θ ≤ G := 
 
 /-- **O pico do G**: para todo θ, Cl₂(θ) ≤ G. -/
 theorem pico_do_G (θ : ℝ) : Cl2 θ ≤ G := by
-  have hpi := Real.pi_pos
-  have h2 : 0 < 2 * π := by positivity
-  have hper : Function.Periodic Cl2 (2 * π) := fun x => Cl2_periodo x
-  have hn1 : ((⌊θ / (2 * π)⌋ : ℤ) : ℝ) ≤ θ / (2 * π) := Int.floor_le _
-  have hn2 : θ / (2 * π) < ((⌊θ / (2 * π)⌋ : ℤ) : ℝ) + 1 := Int.lt_floor_add_one _
-  rw [le_div_iff₀ h2] at hn1
-  rw [div_lt_iff₀ h2] at hn2
-  rw [← hper.sub_int_mul_eq ⌊θ / (2 * π)⌋]
-  exact volta _ (by linarith) (by linarith)
+  have periodic : Function.Periodic Cl2 (2 * π) := Cl2_periodo
+  obtain ⟨φ, hφ, heq⟩ := periodic.exists_mem_Ico₀ (by positivity) θ
+  rw [heq]
+  exact volta φ hφ.1 hφ.2.le
 
 /-- O G é o máximo da Clausen, atingido em 60°. -/
 theorem maximo_em_sessenta : IsMaxOn Cl2 univ (π / 3) :=

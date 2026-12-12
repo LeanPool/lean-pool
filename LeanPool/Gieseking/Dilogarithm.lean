@@ -29,6 +29,17 @@ the derivative of the Clausen function.
 open Complex Set MeasureTheory Filter Topology Metric
 open scoped Interval
 
+namespace SerieRapida
+
+/-- A corda de 1 a e^(ix) vale 2·sen(x/2), para 0 ≤ x ≤ 2π. -/
+lemma corda (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 2 * Real.pi) :
+    ‖1 - exp ((x : ℂ) * I)‖ = 2 * Real.sin (x / 2) := by
+  have hs : 0 ≤ Real.sin (x / 2) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
+  rw [norm_sub_rev, mul_comm, Complex.norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs,
+    abs_of_nonneg (mul_nonneg zero_le_two hs)]
+
+end SerieRapida
+
 namespace LiDoisFora
 
 open TauCeti.Polylog
@@ -39,7 +50,11 @@ def D : Set ℂ := {z | 1 - z ∈ slitPlane}
 /-- The principal dilogarithm, using Tau Ceti’s polylogarithm of weight two. -/
 noncomputable def F : ℂ → ℂ := polylog 2
 
-/-- The radial integral representation of the principal dilogarithm. -/
+/-- Tau Ceti’s radial integral for the weight-two polylogarithm.
+
+On the slit plane this is [Maximon’s equation (2.2)](https://doi.org/10.1098/rspa.2003.1156).
+On the real cut above one, the principal logarithm in Tau Ceti’s integral gives the lower
+boundary value. -/
 theorem F_eq_integral (z : ℂ) :
     F z = ∫ t in (0 : ℝ)..1, -Complex.log (1 - z * t) / (t : ℂ) := by
   simpa [F, mul_comm z] using polylog_nat_add_two 0 z
@@ -166,14 +181,9 @@ theorem derivada_Clausen (θ : ℝ) (h0 : 0 < θ) (h1 : θ < 2 * Real.pi) :
 
 /-- Em 60°, a corda de 1 a e^(iπ/3) vale 1, o raio: o triângulo equilátero. -/
 lemma corda_sessenta : ‖1 - exp (((Real.pi / 3 : ℝ) : ℂ) * I)‖ = 1 := by
-  have e : (1 : ℂ) - exp (((Real.pi / 3 : ℝ) : ℂ) * I) = exp (((-(Real.pi / 3) : ℝ) : ℂ) * I) := by
-    apply Complex.ext
-    · rw [sub_re, one_re, exp_ofReal_mul_I_re, exp_ofReal_mul_I_re, Real.cos_neg,
-      Real.cos_pi_div_three]
-      norm_num
-    · rw [sub_im, one_im, exp_ofReal_mul_I_im, exp_ofReal_mul_I_im, Real.sin_neg]
-      ring
-  rw [e, norm_exp_ofReal_mul_I]
+  rw [SerieRapida.corda (Real.pi / 3) (by positivity) (by linarith [Real.pi_pos]),
+    show Real.pi / 3 / 2 = Real.pi / 6 by ring, Real.sin_pi_div_six]
+  norm_num
 
 /-- **A margem zera em 60°**: Cl₂'(π/3) = 0, onde a corda vale o raio (a condição de primeira ordem
 do pico do G). -/
@@ -183,17 +193,6 @@ theorem margem_zera_em_sessenta : HasDerivAt BibliotecaDoG.Cl2 0 (Real.pi / 3) :
   exact h
 
 end LiDoisFora
-
-namespace SerieRapida
-
-/-- A corda de 1 a e^(ix) vale 2·sen(x/2), para 0 ≤ x ≤ 2π. -/
-lemma corda (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 2 * Real.pi) :
-    ‖1 - exp ((x : ℂ) * I)‖ = 2 * Real.sin (x / 2) := by
-  have hs : 0 ≤ Real.sin (x / 2) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
-  rw [norm_sub_rev, mul_comm, Complex.norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs,
-    abs_of_nonneg (mul_nonneg zero_le_two hs)]
-
-end SerieRapida
 
 namespace PicoDoG
 

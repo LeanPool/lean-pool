@@ -26,7 +26,7 @@ The proof studies the imaginary part of the dilogarithm on the imaginary axis.
 @[expose] public section
 
 open Complex Set Filter Topology
-open LiDoisFora (F D F_derivada_log F_e_Li2 F_e_Li2_no_disco_fechado derivada_Clausen)
+open LiDoisFora (F D F_derivada_log F_e_Li2 F_e_Li2_no_disco_fechado)
 open BibliotecaDoG (Cl2 Li2 catalanK)
 open SerieDoTres (G)
 
@@ -115,12 +115,10 @@ theorem derivada_h (θ : ℝ) (h0 : 0 < θ) (h1 : θ < Real.pi / 2) : HasDerivAt
   have ht : 0 < Real.tan θ := by rw [Real.tan_eq_sin_div_cos]; positivity
   have hA := derivada_fio θ h0 h1
   have hB := (hasDerivAt_id' θ).mul ((Real.hasDerivAt_tan hc.ne').log ht.ne')
-  have hC := (derivada_Clausen (2 * θ) (by linarith) (by linarith)).comp θ ((hasDerivAt_id'
+  have hC := (PicoDoG.margem (2 * θ) (by linarith) (by linarith)).comp θ ((hasDerivAt_id'
     θ).const_mul 2)
-  have hD := (derivada_Clausen (Real.pi - 2 * θ) (by linarith) (by linarith)).comp θ
+  have hD := (PicoDoG.margem (Real.pi - 2 * θ) (by linarith) (by linarith)).comp θ
     (((hasDerivAt_id' θ).const_mul 2).const_sub Real.pi)
-  rw [corda (2 * θ) (by linarith) (by linarith)] at hC
-  rw [corda (Real.pi - 2 * θ) (by linarith) (by linarith)] at hD
   have H := (hA.sub hB).sub ((hC.add hD).div_const 2)
   refine H.congr_deriv ?_
   have e1 : 2 * θ / 2 = θ := by ring
@@ -137,21 +135,15 @@ theorem h_constante : h (Real.pi / 6) = h (Real.pi / 4) := by
   have hpi := Real.pi_pos
   have hd : ∀ x ∈ Icc (Real.pi / 6) (Real.pi / 4), HasDerivAt h 0 x := fun x hx =>
     derivada_h x (by linarith [hx.1]) (by linarith [hx.2])
-  obtain ⟨c, _, hc⟩ := exists_hasDerivAt_eq_slope h (fun _ => (0 : ℝ))
-    (by linarith : Real.pi / 6 < Real.pi / 4)
-    (fun x hx => (hd x hx).continuousAt.continuousWithinAt)
-    (fun x hx => hd x (Ioo_subset_Icc_self hx))
-  have hne : Real.pi / 4 - Real.pi / 6 ≠ 0 := by linarith
-  have hc' := hc.symm
-  rcases div_eq_zero_iff.mp hc' with h' | h'
-  · linarith
-  · exact absurd h' hne
+  have continuous : ContinuousOn h (Icc (Real.pi / 6) (Real.pi / 4)) :=
+    fun x hx => (hd x hx).continuousAt.continuousWithinAt
+  exact (constant_of_has_deriv_right_zero continuous
+    (fun x hx => (hd x ⟨hx.1, hx.2.le⟩).hasDerivWithinAt)
+    (Real.pi / 4) ⟨by linarith, le_rfl⟩).symm
 
 /-- e^(iπ/2) = i. -/
 lemma exp_noventa : exp (((Real.pi / 2 : ℝ) : ℂ) * I) = I := by
-  apply Complex.ext
-  · rw [exp_ofReal_mul_I_re, Real.cos_pi_div_two, I_re]
-  · rw [exp_ofReal_mul_I_im, Real.sin_pi_div_two, I_im]
+  simpa only [Complex.ofReal_div, Complex.ofReal_ofNat] using Complex.exp_pi_div_two_mul_I
 
 /-- Em 45°: Im F(i) = Im Li₂(i) = K, a Catalan. -/
 theorem fio_quarenta_e_cinco : fio (Real.pi / 4) = catalanK := by
