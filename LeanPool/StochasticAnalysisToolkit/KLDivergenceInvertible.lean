@@ -19,9 +19,11 @@ does).
 ## Main results
 
 * `InformationTheory.klDiv_map_eq_of_ae_leftInverse`: `KL(Y_* μ ‖ Y_* ν) = KL(μ ‖ ν)` when `Y` has
-  a measurable left inverse almost everywhere for both `μ` and `ν`.
-* `InformationTheory.klDiv_map_le_of_map_eq`: if `ν.map Y = μ`, then `KL(Y_* μ ‖ μ) ≤ KL(μ ‖ ν)`,
-  with equality (`klDiv_map_eq_of_map_eq`) when `Y` is almost surely left invertible.
+  a measurable left inverse almost everywhere for both `μ` and `ν`. The domain and codomain
+  may be different measurable spaces.
+* `InformationTheory.klDiv_map_le_of_map_eq`: if a measurable self-map `Y` satisfies
+  `ν.map Y = μ`, then `KL(Y_* μ ‖ μ) ≤ KL(μ ‖ ν)`, with equality (`klDiv_map_eq_of_map_eq`)
+  when `Y` is almost surely left invertible.
 -/
 
 @[expose] public section
@@ -34,17 +36,20 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
 section Invertible
 
-variable {μ ν : Measure Ω} [IsFiniteMeasure μ] [IsFiniteMeasure ν] {Y Z : Ω → Ω}
+variable {μ ν : Measure Ω} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
 /-- Equality case of the data processing inequality: if `Y` has a measurable left inverse `Z`
 almost everywhere for both `μ` and `ν`, then `KL(Y_* μ ‖ Y_* ν) = KL(μ ‖ ν)`. -/
-theorem klDiv_map_eq_of_ae_leftInverse (hY : Measurable Y) (hZ : Measurable Z)
+theorem klDiv_map_eq_of_ae_leftInverse {Ω' : Type*} {mΩ' : MeasurableSpace Ω'}
+    {Y : Ω → Ω'} {Z : Ω' → Ω} (hY : Measurable Y) (hZ : Measurable Z)
     (hμ : ∀ᵐ ω ∂μ, Z (Y ω) = ω) (hν : ∀ᵐ ω ∂ν, Z (Y ω) = ω) :
     klDiv (μ.map Y) (ν.map Y) = klDiv μ ν := by
   refine le_antisymm (klDiv_map_le μ ν hY) ?_
   have h {m : Measure Ω} (hm : ∀ᵐ ω ∂m, Z (Y ω) = ω) : (m.map Y).map Z = m := by
     rw [Measure.map_map hZ hY, Measure.map_congr (f := Z ∘ Y) (g := id) hm, Measure.map_id]
   simpa only [h hμ, h hν] using klDiv_map_le (μ.map Y) (ν.map Y) hZ
+
+variable {Y Z : Ω → Ω}
 
 /-- Abstract form of the entropy inequality for a map `Y` which transports a measure `ν` onto the
 reference measure `μ` (as a Girsanov transform does): `KL(Y_* μ ‖ μ) ≤ KL(μ ‖ ν)`. -/

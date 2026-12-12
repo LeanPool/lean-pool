@@ -12,9 +12,9 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   covariance representation), with the L² orthogonality and Parseval identity for centred
   products of independent variables. Supporting files bound Kolmogorov distance to a law
   of bounded density in terms of uniform control of 1-Lipschitz expectations. They also give
-  the scalar Poisson Mecke identity, change of intensity and the equality case of the data
-  processing inequality for almost surely invertible maps, the Gibbs variational principle, and
-  the relative entropy between two Poisson distributions.
+  a signed Bochner-integral form of the scalar Poisson Mecke identity, Poisson changes of
+  intensity, KL invariance under measurable maps with an almost-sure measurable left inverse,
+  the Gibbs variational principle, and the relative entropy between two Poisson distributions.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -53,14 +53,17 @@ main_results:
     (1 + √(2/π)) E|1 - ∑_a D_a F · D_a G| + ∑_a E[|D_a G| · E'_a (F - F^(a))²], where F^(a) is F
     with the a-th variable replaced by an independent copy and E'_a averages over that copy.
   source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
-    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653, Theorem 5.9, adapted
-    to finite products and Lipschitz tests using the Gaussian Stein factors.
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653, Theorem 5.9.
+    This finite-product variant uses all 1-Lipschitz tests and the Gaussian Stein coefficient
+    1 + √(2/π) on the gradient discrepancy.
 - declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
     -L⁻¹F and a differentiable f with |f'| ≤ A and f' B-Lipschitz, |E[f'(F) - F f(F)]| ≤ A E|1 -
     ∑_a D_a F · D_a G| + (B/2) ∑_a E[|D_a G| · E'_a (F - F^(a))²].
   source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
-    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653, §5.2.
+    This auxiliary inequality extracts their coordinate resampling and Taylor argument with
+    abstract bounds on the derivative and its Lipschitz constant.
 - declaration: ProbabilityTheory.lipschitzWith_deriv_steinSolution
   informal: For a K-Lipschitz function h, the solution f_h of the Gaussian Stein equation f'(w) -
     w f(w) = h(w) - E h(Z) has a 2K-Lipschitz derivative.
@@ -89,32 +92,34 @@ main_results:
   informal: On a finite product of finite probability spaces, every functional F is the sum,
     over the subsets S of the index set, of its Hoeffding components π_S F = ∑_{T ⊆ S}
     (-1)^{|S \ T|} E[F | X_T].
-  source_ref: W. Hoeffding, A class of statistics with asymptotically normal distribution, Ann.
-    Math. Statist. 19 (1948), 293–325; L. Decreusefond and H. Halconruy, Malliavin and
-    Dirichlet structures for independent random variables, Stoch. Process. Appl. 129 (2019),
-    2611–2653.
+  source_ref: C. Döbler, New bounds for normal approximation on product spaces with applications
+    to monochromatic edges, random sums and an infinite de Jong CLT, arXiv:2403.14334,
+    equations (10)–(11). Hoeffding's 1948 decomposition of U-statistics is background.
 - declaration: ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
   informal: For the number operator L = -∑_a D_a on a finite product of finite probability
     spaces and every natural number k, a functional F satisfies L F = -k F if and only if F
     equals its projection on the k-th chaos.
-  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
-    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+  source_ref: C. Döbler, New bounds for normal approximation on product spaces,
+    arXiv:2403.14334, Proposition 2.9, specialized to finite products.
 - declaration: ProbabilityTheory.DiscreteMalliavin.covariance_eq
   informal: On a finite product of finite probability spaces, Cov(F, G) = ∑_a E[D_a F · D_a
     (-L⁻¹ G)], where L⁻¹ is the pseudo-inverse of the number operator.
-  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for independent
-    random variables, Stoch. Process. Appl. 129 (2019), 2611–2653.
+  source_ref: C. Döbler, New bounds for normal approximation on product spaces,
+    arXiv:2403.14334, Proposition 2.13, with the arguments interchanged by covariance symmetry.
 - declaration: ProbabilityTheory.integral_sq_sum_coeff_prod_centered
-  informal: For finitely many independent bounded real random variables X_i with means m_i,
-    a finite family T of index sets and real coefficients a_J, E[(∑_{J ∈ T} a_J ∏_{i ∈ J} (X_i
+  informal: For an independent family of uniformly bounded real random variables X_i with means
+    m_i, a finite family T of finite index sets and real coefficients a_J, E[(∑_{J ∈ T} a_J ∏_{i ∈ J} (X_i
     - m_i))²] = ∑_{J ∈ T} a_J² ∏_{i ∈ J} Var(X_i).
-  source_ref: W. Hoeffding, A class of statistics with asymptotically normal distribution, Ann.
-    Math. Statist. 19 (1948), 293–325.
+  source_ref: A finite-product consequence of independence and orthogonality of the centered
+    products. Hoeffding's 1948 decomposition of U-statistics is background.
 - declaration: ProbabilityTheory.integral_mul_poissonMeasure
-  informal: If N has the Poisson distribution with parameter r, then E[N f(N)] = r E[f(N +
-    1)] for every real function f on the natural numbers, with no integrability assumption.
+  informal: For the Poisson law Po(r) and any real function f on the natural numbers,
+    the Bochner integrals satisfy ∫ n f(n) dPo(r) = r ∫ f(n + 1) dPo(r).
+    Mathlib assigns zero to a Bochner integral whose integrand is nonintegrable.
   source_ref: J. Mecke, Stationäre zufällige Maße auf lokalkompakten Abelschen Gruppen, Z.
-    Wahrscheinlichkeitstheorie verw. Geb. 9 (1967), 36–58.
+    Wahrscheinlichkeitstheorie verw. Geb. 9 (1967), 36–58, equation (3.1); G. Last and M. Penrose,
+    Lectures on the Poisson Process (2017), Proposition 1.1. The formal result is the signed
+    Bochner-integral form of the scalar identity.
 - declaration: ProbabilityTheory.pi_poissonMeasure_eq_withDensity
   informal: For finitely many positive intensities l_i and nonnegative intensities m_i, the
     product of the Poisson distributions with parameters m_i has density ∏_i exp(l_i - m_i)
@@ -123,9 +128,9 @@ main_results:
   source_ref: G. Last and M. Penrose, Lectures on the Poisson Process, Cambridge University Press
     (2017).
 - declaration: InformationTheory.klDiv_map_eq_of_ae_leftInverse
-  informal: If a measurable map Y has a measurable left inverse almost everywhere for two
-    finite measures μ and ν, then the Kullback–Leibler divergence of the image measures Y_*μ
-    and Y_*ν equals that of μ and ν.
+  informal: Let Y map between measurable spaces and let μ and ν be finite measures on its
+    domain. If Y and a left inverse Z are measurable and Z ∘ Y equals the identity almost
+    everywhere under each of μ and ν, then KL(Y_*μ ‖ Y_*ν) = KL(μ ‖ ν).
 - declaration: InformationTheory.isGreatest_integral_sub_toReal_klDiv
   informal: For a probability measure ρ and a function f such that exp f and f exp f are
     ρ-integrable, log ∫ exp f dρ is the greatest value of ∫ f dμ - KL(μ ‖ ρ) over the

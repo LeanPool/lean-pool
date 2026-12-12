@@ -6,9 +6,7 @@ Authors: Michel Hua
 module
 
 public import Mathlib.Probability.Independence.Integration
-public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Order.Filter.AtTopBot.Finset
 
 /-!
 # Hoeffding products of independent bounded variables
@@ -47,7 +45,11 @@ open MeasureTheory Filter
 
 namespace Finset
 
-variable {ι R : Type*} [CommRing R]
+variable {ι R : Type*}
+
+section Ring
+
+variable [CommRing R]
 
 /-- Expanding each product `∏_{α ∈ H} x_α = ∏_{α ∈ H} (m_α + (x_α - m_α))` over the subsets
 `J ⊆ H` (inclusion–exclusion / Hoeffding expansion of a sum of products). -/
@@ -77,6 +79,12 @@ theorem sum_prod_eq_sum_coeff_prod_sub [Fintype ι] [DecidableEq ι] (𝓗 : Fin
   rw [← sum_filter, sum_const, nsmul_eq_mul]
   ring
 
+end Ring
+
+section ZeroOne
+
+variable [CommMonoidWithZero R]
+
 /-- A product of `{0,1}`-valued numbers is `1` if all factors are `1`, and `0` otherwise. -/
 theorem prod_eq_ite_of_mem_zero_one (s : Finset ι) (z : ι → R) (hz : ∀ i, z i = 0 ∨ z i = 1)
     [Decidable (∀ i ∈ s, z i = 1)] :
@@ -105,6 +113,8 @@ theorem prod_prod_eq_prod_biUnion_of_mem_zero_one {κ : Type*} [DecidableEq ι] 
       fun h α hα => prod_eq_one fun i hi => h i α hα hi⟩
   simp only [key]
 
+end ZeroOne
+
 end Finset
 
 namespace ProbabilityTheory
@@ -114,20 +124,13 @@ variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 /-- For independent real random variables, the expectation of `∏_{i ∈ s} g_i (X_i)` factorises,
 for any measurable `g_i` (no integrability needed: `0 * ∞` conventions of the Bochner integral
 are handled by Mathlib's `iIndepFun.integral_fun_prod_comp`). -/
-theorem iIndepFun.integral_finset_prod_comp [Finite ι] {X : ι → Ω → ℝ}
+theorem iIndepFun.integral_finset_prod_comp {X : ι → Ω → ℝ}
     (hX : iIndepFun X μ) (mX : ∀ i, Measurable (X i)) (s : Finset ι) (g : ι → ℝ → ℝ)
     (hg : ∀ i, Measurable (g i)) :
     ∫ ω, ∏ i ∈ s, g i (X i ω) ∂μ = ∏ i ∈ s, ∫ ω, g i (X i ω) ∂μ := by
-  classical
-  have := Fintype.ofFinite ι
-  have := hX.isProbabilityMeasure
-  have h := hX.integral_fun_prod_comp (f := fun i x => if i ∈ s then g i x else 1)
-    (fun i => (mX i).aemeasurable)
-    fun i => by
-      by_cases hi : i ∈ s <;> simp [hi, (hg i).aestronglyMeasurable, aestronglyMeasurable_const]
-  simp only [Fintype.prod_ite_mem] at h
-  rw [h, ← Fintype.prod_ite_mem s]
-  exact Finset.prod_congr rfl fun i _ => by by_cases hi : i ∈ s <;> simp [hi]
+  simp_rw [← Finset.prod_coe_sort s]
+  exact (hX.restrict s).integral_fun_prod_comp (f := fun i : s => g i)
+    (fun i => (mX i).aemeasurable) (fun i => (hg i).aestronglyMeasurable)
 
 /-- A finite product of measurable functions bounded by constants is integrable. -/
 theorem integrable_finset_prod_of_bound [IsFiniteMeasure μ] (s : Finset ι)
@@ -142,12 +145,11 @@ theorem integrable_finset_prod_of_bound [IsFiniteMeasure μ] (s : Finset ι)
 variables `X_i` with means `m_i`, the products `∏_{i ∈ I} (X_i - m_i)` and
 `∏_{i ∈ J} (X_i - m_i)` are orthogonal in `L²` when `I ≠ J`, and the square of such a product has
 expectation `∏_{i ∈ I} Var(X_i)`. -/
-theorem integral_prod_centered_mul_prod_centered [Finite ι] [DecidableEq ι] {X : ι → Ω → ℝ}
+theorem integral_prod_centered_mul_prod_centered [DecidableEq ι] {X : ι → Ω → ℝ}
     (hX : iIndepFun X μ) (mX : ∀ i, Measurable (X i)) (C : ℝ) (hC : ∀ i ω, |X i ω| ≤ C)
     (m : ι → ℝ) (hm : ∀ i, ∫ ω, X i ω ∂μ = m i) (I J : Finset ι) :
     ∫ ω, (∏ i ∈ I, (X i ω - m i)) * ∏ i ∈ J, (X i ω - m i) ∂μ =
       if I = J then ∏ i ∈ I, ∫ ω, (X i ω - m i) ^ 2 ∂μ else 0 := by
-  have := Fintype.ofFinite ι
   have := hX.isProbabilityMeasure
   set g : ι → ℝ → ℝ := fun i x =>
     (if i ∈ I then x - m i else 1) * (if i ∈ J then x - m i else 1) with hg_def
@@ -155,27 +157,28 @@ theorem integral_prod_centered_mul_prod_centered [Finite ι] [DecidableEq ι] {X
     simp only [hg_def]
     split_ifs <;> fun_prop
   have hpt (ω : Ω) : (∏ i ∈ I, (X i ω - m i)) * ∏ i ∈ J, (X i ω - m i) =
-      ∏ i ∈ Finset.univ, g i (X i ω) := by
-    simp only [hg_def, Finset.prod_mul_distrib, Fintype.prod_ite_mem]
+      ∏ i ∈ I ∪ J, g i (X i ω) := by
+    simp only [hg_def, Finset.prod_mul_distrib, Finset.prod_ite_mem,
+      Finset.union_inter_cancel_left, Finset.union_inter_cancel_right]
   simp_rw [hpt]
-  rw [hX.integral_finset_prod_comp mX Finset.univ g hg]
+  rw [hX.integral_finset_prod_comp mX (I ∪ J) g hg]
   have hint : ∀ i, Integrable (X i) μ := fun i =>
     Integrable.of_bound (mX i).aestronglyMeasurable C (ae_of_all _ fun ω => hC i ω)
   have hcent (i : ι) : ∫ ω, (X i ω - m i) ∂μ = 0 := by
     simp [integral_sub (hint i) (integrable_const _), hm i]
   split_ifs with hIJ
   · subst hIJ
-    rw [← Fintype.prod_ite_mem I]
-    exact Finset.prod_congr rfl fun i _ => by by_cases hi : i ∈ I <;> simp [hg_def, hi, sq]
+    rw [Finset.union_self]
+    exact Finset.prod_congr rfl fun i hi => by simp [hg_def, hi, sq]
   · obtain ⟨i, hi⟩ : ∃ i, (i ∈ I ∧ i ∉ J) ∨ (i ∉ I ∧ i ∈ J) := by
       by_contra! h
       exact hIJ (Finset.ext fun i => by have := h i; tauto)
-    refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
+    refine Finset.prod_eq_zero (Finset.mem_union.2 (hi.imp And.left And.right)) ?_
     rcases hi with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> simp [hg_def, h1, h2, hcent i]
 
 /-- **Parseval identity for the Hoeffding decomposition** with respect to independent bounded
 variables: `E[(∑_{J ∈ T} a_J ∏_{i ∈ J} (X_i - m_i))²] = ∑_{J ∈ T} a_J² ∏_{i ∈ J} Var(X_i)`. -/
-theorem integral_sq_sum_coeff_prod_centered [Finite ι] {X : ι → Ω → ℝ}
+theorem integral_sq_sum_coeff_prod_centered {X : ι → Ω → ℝ}
     (hX : iIndepFun X μ) (mX : ∀ i, Measurable (X i)) (C : ℝ) (hC : ∀ i ω, |X i ω| ≤ C)
     (m : ι → ℝ) (hm : ∀ i, ∫ ω, X i ω ∂μ = m i) (T : Finset (Finset ι)) (a : Finset ι → ℝ) :
     ∫ ω, (∑ J ∈ T, a J * ∏ i ∈ J, (X i ω - m i)) ^ 2 ∂μ =

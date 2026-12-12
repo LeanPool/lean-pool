@@ -39,8 +39,13 @@ The first two results hold more generally for any `G` with `∑ a, D_a G = F`
 `abs_expect_sub_integral_gaussianReal_le_of_sum_grad_eq`); `G = -L⁻¹ F` is the canonical choice
 (`sum_grad_neg_pseudoInv`).
 
-The proof follows Stein's method: `E[F f(F)] = ∑ a, E[D_a G · D_a f(F)]` because `D_a` is a
-self-adjoint idempotent, and a second order Taylor expansion of `f` around `F` gives
+This finite-product version of Decreusefond and Halconruy's Theorem 5.9 uses all
+`1`-Lipschitz test functions and the coefficient `1 + √(2/π)` on the gradient discrepancy.
+The abstract inequality isolates the resampling and Taylor argument for arbitrary bounds
+on the derivative and its Lipschitz constant.
+
+The proof follows Stein's method. The identity `E[F f(F)] = ∑ a, E[D_a G · D_a f(F)]` uses that
+`D_a` is a self-adjoint idempotent. A second order Taylor expansion of `f` around `F` gives
 `D_a f(F) = f'(F) D_a F - E'_a R` with `|R| ≤ (B / 2) (F - F⁽ᵃ⁾)²`. The Wasserstein bound then
 applies this to the solution `ProbabilityTheory.steinSolution` of the Gaussian Stein equation,
 whose derivative is bounded by `1 + √(2/π)` and is `2`-Lipschitz
@@ -143,6 +148,15 @@ theorem expect_const_mul (c : ℝ) (H : (∀ i, Ω i) → ℝ) :
     expect p (fun x => c * H x) = c * expect p H :=
   expect_smul c H
 
+/-- The expected absolute difference between the gradient product sum and one. -/
+noncomputable def gradientDiscrepancy (p : ∀ i, Ω i → ℝ) (F G : (∀ i, Ω i) → ℝ) : ℝ :=
+  expect p (fun x => |1 - ∑ a, grad p a F x * grad p a G x|)
+
+/-- The squared coordinate resampling differences weighted by the gradient of `G`. -/
+noncomputable def resamplingError (p : ∀ i, Ω i → ℝ) (F G : (∀ i, Ω i) → ℝ) : ℝ :=
+  ∑ a, expect p (fun x => |grad p a G x| *
+    ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2)
+
 /-- **Abstract discrete Malliavin–Stein inequality**, for any `G` with `∑ a, D_a G = F`. If `f`
 is differentiable with `|f'| ≤ A` and `f'` `B`-Lipschitz, then
 `|E[f'(F) - F f(F)]| ≤ A E|1 - ∑ a, D_a F D_a G| + (B / 2) ∑ a, E[|D_a G| E'_a (F - F⁽ᵃ⁾)²]`,
@@ -151,9 +165,7 @@ theorem abs_expect_deriv_sub_mul_le_of_sum_grad_eq (hp : IsProbWeights p)
     {F G : (∀ i, Ω i) → ℝ} (hG : ∑ a, grad p a G = F) {f f' : ℝ → ℝ} {A : ℝ} {B : ℝ≥0}
     (hf : ∀ x, HasDerivAt f (f' x) x) (hA : ∀ x, |f' x| ≤ A) (hB : LipschitzWith B f') :
     |expect p (fun x => f' (F x) - F x * f (F x))| ≤
-      A * expect p (fun x => |1 - ∑ a, grad p a F x * grad p a G x|) +
-        B / 2 * ∑ a, expect p (fun x => |grad p a G x| *
-          ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2) := by
+      A * gradientDiscrepancy p F G + B / 2 * resamplingError p F G := by
   -- the Taylor remainder: `|f'(F) D_a F - D_a f(F)| ≤ (B / 2) E'_a (F - F⁽ᵃ⁾)²`
   have hrem (a : ι) (x : ∀ i, Ω i) :
       |f' (F x) * grad p a F x - grad p a (fun x => f (F x)) x| ≤
@@ -187,11 +199,11 @@ theorem abs_expect_deriv_sub_mul_le_of_sum_grad_eq (hp : IsProbWeights p)
   rw [hdecomp]
   refine (abs_add_le _ _).trans (add_le_add ?_ ((abs_sum_le_sum_abs _ _).trans ?_))
   · refine (abs_expect_le hp _).trans ?_
-    rw [← expect_const_mul]
+    rw [gradientDiscrepancy, ← expect_const_mul]
     refine expect_mono hp fun x => ?_
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_right (hA _) (abs_nonneg _)
-  · rw [mul_sum]
+  · rw [resamplingError, mul_sum]
     refine sum_le_sum fun a _ => (abs_expect_le hp _).trans ?_
     rw [← expect_const_mul]
     refine expect_mono hp fun x => ?_
@@ -206,9 +218,7 @@ theorem abs_expect_deriv_sub_mul_le (hp : IsProbWeights p) {F : (∀ i, Ω i) �
     (hF : expect p F = 0) {f f' : ℝ → ℝ} {A : ℝ} {B : ℝ≥0} (hf : ∀ x, HasDerivAt f (f' x) x)
     (hA : ∀ x, |f' x| ≤ A) (hB : LipschitzWith B f') :
     |expect p (fun x => f' (F x) - F x * f (F x))| ≤
-      A * expect p (fun x => |1 - ∑ a, grad p a F x * grad p a (-pseudoInv p F) x|) +
-        B / 2 * ∑ a, expect p (fun x => |grad p a (-pseudoInv p F) x| *
-          ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2) :=
+      A * gradientDiscrepancy p F (-pseudoInv p F) + B / 2 * resamplingError p F (-pseudoInv p F) :=
   abs_expect_deriv_sub_mul_le_of_sum_grad_eq hp (sum_grad_neg_pseudoInv hp hF) hf hA hB
 
 /-- **Discrete Malliavin–Stein bound for Lipschitz test functions**, for any `G` with
@@ -218,9 +228,7 @@ theorem abs_expect_deriv_sub_mul_le (hp : IsProbWeights p) {F : (∀ i, Ω i) �
 theorem abs_expect_sub_integral_gaussianReal_le_of_sum_grad_eq (hp : IsProbWeights p)
     {F G : (∀ i, Ω i) → ℝ} (hG : ∑ a, grad p a G = F) {h : ℝ → ℝ} (hh : LipschitzWith 1 h) :
     |expect p (fun x => h (F x)) - ∫ z, h z ∂gaussianReal 0 1| ≤
-      (1 + √(2 / Real.pi)) * expect p (fun x => |1 - ∑ a, grad p a F x * grad p a G x|) +
-        ∑ a, expect p (fun x => |grad p a G x| *
-          ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2) := by
+      (1 + √(2 / Real.pi)) * gradientDiscrepancy p F G + resamplingError p F G := by
   have key := abs_expect_deriv_sub_mul_le_of_sum_grad_eq hp hG (f := steinSolution h)
     (f' := deriv (steinSolution h)) (A := 1 + √(2 / Real.pi)) (B := 2 * 1)
     (fun x => (hasDerivAt_steinSolution hh x).differentiableAt.hasDerivAt)
@@ -242,10 +250,8 @@ theorem abs_expect_sub_integral_gaussianReal_le_of_sum_grad_eq (hp : IsProbWeigh
 theorem abs_expect_sub_integral_gaussianReal_le (hp : IsProbWeights p) {F : (∀ i, Ω i) → ℝ}
     (hF : expect p F = 0) {h : ℝ → ℝ} (hh : LipschitzWith 1 h) :
     |expect p (fun x => h (F x)) - ∫ z, h z ∂gaussianReal 0 1| ≤
-      (1 + √(2 / Real.pi)) *
-          expect p (fun x => |1 - ∑ a, grad p a F x * grad p a (-pseudoInv p F) x|) +
-        ∑ a, expect p (fun x => |grad p a (-pseudoInv p F) x| *
-          ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2) :=
+      (1 + √(2 / Real.pi)) * gradientDiscrepancy p F (-pseudoInv p F) +
+        resamplingError p F (-pseudoInv p F) :=
   abs_expect_sub_integral_gaussianReal_le_of_sum_grad_eq hp (sum_grad_neg_pseudoInv hp hF) hh
 
 variable (p) in
@@ -276,10 +282,8 @@ theorem isProbabilityMeasure_law (hp : IsProbWeights p) (F : (∀ i, Ω i) → �
 theorem wasserstein_gaussianReal_le (hp : IsProbWeights p) {F : (∀ i, Ω i) → ℝ}
     (hF : expect p F = 0) :
     ipm {h : ℝ → ℝ | LipschitzWith 1 h} (law p F) (gaussianReal 0 1) ≤
-      ENNReal.ofReal ((1 + √(2 / Real.pi)) *
-          expect p (fun x => |1 - ∑ a, grad p a F x * grad p a (-pseudoInv p F) x|) +
-        ∑ a, expect p (fun x => |grad p a (-pseudoInv p F) x| *
-          ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2)) :=
+      ENNReal.ofReal ((1 + √(2 / Real.pi)) * gradientDiscrepancy p F (-pseudoInv p F) +
+        resamplingError p F (-pseudoInv p F)) :=
   iSup₂_le fun h hh => ENNReal.ofReal_le_ofReal <| by
     rw [integral_law hp]
     exact abs_expect_sub_integral_gaussianReal_le hp hF hh
@@ -317,7 +321,7 @@ theorem abs_expect_sum_sub_integral_gaussianReal_le (hp : IsProbWeights p)
     ext x
     simp only [Finset.sum_apply, hgrad]
   have key := abs_expect_sub_integral_gaussianReal_le_of_sum_grad_eq hp hG hh
-  simp only [hgrad, ← sq] at key
+  simp only [gradientDiscrepancy, resamplingError, hgrad, ← sq] at key
   simpa only [sum_sub_sum_update] using key
 
 end ProbabilityTheory.DiscreteMalliavin

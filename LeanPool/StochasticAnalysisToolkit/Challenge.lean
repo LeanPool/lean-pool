@@ -24,10 +24,8 @@ public theorem problem_wasserstein_gaussianReal_le :
     ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
       {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {F : (∀ i, Ω i) → ℝ} (_hF : expect p F = 0),
       ipm {h : ℝ → ℝ | LipschitzWith 1 h} (law p F) (gaussianReal 0 1) ≤
-        ENNReal.ofReal ((1 + √(2 / Real.pi)) *
-            expect p (fun x => |1 - ∑ a, grad p a F x * grad p a (-pseudoInv p F) x|) +
-          ∑ a, expect p (fun x => |grad p a (-pseudoInv p F) x| *
-            ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2)) :=
+        ENNReal.ofReal ((1 + √(2 / Real.pi)) * gradientDiscrepancy p F (-pseudoInv p F) +
+          resamplingError p F (-pseudoInv p F)) :=
   sorry
 
 public theorem problem_abs_expect_deriv_sub_mul_le :
@@ -36,9 +34,8 @@ public theorem problem_abs_expect_deriv_sub_mul_le :
       {f f' : ℝ → ℝ} {A : ℝ} {B : ℝ≥0} (_hf : ∀ x, HasDerivAt f (f' x) x)
       (_hA : ∀ x, |f' x| ≤ A) (_hB : LipschitzWith B f'),
       |expect p (fun x => f' (F x) - F x * f (F x))| ≤
-        A * expect p (fun x => |1 - ∑ a, grad p a F x * grad p a (-pseudoInv p F) x|) +
-          B / 2 * ∑ a, expect p (fun x => |grad p a (-pseudoInv p F) x| *
-            ∑ y, p a y * (F x - F (Function.update x a y)) ^ 2) :=
+        A * gradientDiscrepancy p F (-pseudoInv p F) +
+          B / 2 * resamplingError p F (-pseudoInv p F) :=
   sorry
 
 public theorem problem_lipschitzWith_deriv_steinSolution :
@@ -86,7 +83,7 @@ public theorem problem_covariance_eq :
   sorry
 
 public theorem problem_integral_sq_sum_coeff_prod_centered :
-    ∀ {Ω ι : Type*} {_mΩ : MeasurableSpace Ω} {μ : Measure Ω} [Finite ι]
+    ∀ {Ω ι : Type*} {_mΩ : MeasurableSpace Ω} {μ : Measure Ω}
       {X : ι → Ω → ℝ} (_hX : iIndepFun X μ) (_mX : ∀ i, Measurable (X i))
       (C : ℝ) (_hC : ∀ i ω, |X i ω| ≤ C) (m : ι → ℝ) (_hm : ∀ i, ∫ ω, X i ω ∂μ = m i)
       (T : Finset (Finset ι)) (a : Finset ι → ℝ),
@@ -106,9 +103,10 @@ public theorem problem_pi_poissonMeasure_eq_withDensity :
           (fun n ↦ ENNReal.ofReal (∏ i, poissonLR (l i) (m i) (n i))) :=
   sorry
 
-public theorem problem_klDiv_map_eq_of_ae_leftInverse.{u} :
+public theorem problem_klDiv_map_eq_of_ae_leftInverse.{u, v} :
     ∀ {Ω : Type u} {_mΩ : MeasurableSpace Ω} {μ ν : Measure Ω}
-      [IsFiniteMeasure μ] [IsFiniteMeasure ν] {Y Z : Ω → Ω}
+      [IsFiniteMeasure μ] [IsFiniteMeasure ν] {Ω' : Type v} {_mΩ' : MeasurableSpace Ω'}
+      {Y : Ω → Ω'} {Z : Ω' → Ω}
       (_hY : Measurable Y) (_hZ : Measurable Z)
       (_hμ : ∀ᵐ ω ∂μ, Z (Y ω) = ω) (_hν : ∀ᵐ ω ∂ν, Z (Y ω) = ω),
       InformationTheory.klDiv (μ.map Y) (ν.map Y) = InformationTheory.klDiv μ ν :=

@@ -15,10 +15,10 @@ project:
     operator, the carré du champ and a covariance representation), with the L² orthogonality
     and Parseval identity for centred products of independent variables. Supporting
     files bound Kolmogorov distance to a law of bounded density in terms of uniform
-    control of 1-Lipschitz expectations. They also give the scalar Poisson Mecke identity,
-    change of intensity and the equality case of the data processing inequality for
-    almost surely invertible maps, the Gibbs variational principle, and the relative
-    entropy between two Poisson distributions.
+    control of 1-Lipschitz expectations. They also give a signed Bochner-integral form
+    of the scalar Poisson Mecke identity, Poisson changes of intensity, KL invariance
+    under measurable maps with an almost-sure measurable left inverse, the Gibbs
+    variational principle, and the relative entropy between two Poisson distributions.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -36,6 +36,24 @@ sources:
   authors:
   - Laurent Decreusefond
   - Hélène Halconruy
+  note: The finite-product form of Theorem 5.9 uses all 1-Lipschitz tests and its
+    Gaussian Stein coefficient on the gradient discrepancy.
+- title: New bounds for normal approximation on product spaces with applications
+    to monochromatic edges, random sums and an infinite de Jong CLT
+  id: https://arxiv.org/abs/2403.14334
+  relationship: formalizes
+  authors:
+  - Christian Döbler
+  note: Equations (10)–(11) and Propositions 2.9 and 2.13 give the decomposition,
+    eigenspace characterization, and covariance formula specialized here.
+- title: Lectures on the Poisson Process
+  id: https://doi.org/10.1017/9781316104477
+  relationship: formalizes
+  authors:
+  - Günter Last
+  - Mathew Penrose
+  note: Proposition 1.1 gives the scalar identity for nonnegative tests. The Lean
+    statement uses Bochner integrals of signed tests.
 - title: Normal Approximation by Stein’s Method
   id: https://doi.org/10.1007/978-3-642-15007-4
   relationship: formalizes

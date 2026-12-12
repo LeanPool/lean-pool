@@ -12,8 +12,8 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 /-!
 # Integral probability metrics and the Kolmogorov distance
 
-The integral probability metric (Zolotarev's ideal metric) associated with a class `H` of real
-test functions is `ipm H P Q = ⨆ h ∈ H, |∫ h dP - ∫ h dQ|`, valued in `ℝ≥0∞`. Taking for `H` the
+The integral probability metric associated with a class `H` of real test functions is
+`ipm H P Q = ⨆ h ∈ H, |∫ h dP - ∫ h dQ|`, valued in `ℝ≥0∞`. Taking for `H` the
 `1`-Lipschitz functions gives the `1`-Wasserstein distance for probability measures with finite
 first moments (Kantorovich–Rubinstein duality). Taking the indicators of half-lines gives the
 Kolmogorov distance.
@@ -47,7 +47,7 @@ namespace MeasureTheory
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The integral probability metric (Zolotarev's ideal metric) associated with a class `H` of
+/-- The integral probability metric associated with a class `H` of
 real test functions: `ipm H P Q = sup_{h ∈ H} |∫ h dP - ∫ h dQ|`, valued in `ℝ≥0∞`.
 (Bochner integrals: a non-integrable `h` contributes its junk value `0`.) -/
 def ipm (H : Set (X → ℝ)) (P Q : Measure X) : ℝ≥0∞ :=

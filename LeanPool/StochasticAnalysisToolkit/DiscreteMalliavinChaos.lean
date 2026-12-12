@@ -41,6 +41,9 @@ which the gradient and the number operator act diagonally.
 
 * L. Decreusefond and H. Halconruy, *Malliavin and Dirichlet structures for independent random
   variables*, Stochastic Process. Appl. 129 (2019) 2611–2653, doi:10.1016/j.spa.2018.07.019.
+* C. Döbler, *New bounds for normal approximation on product spaces with applications to
+  monochromatic edges, random sums and an infinite de Jong CLT*, arXiv:2403.14334, equations
+  (10)–(11) and Propositions 2.9 and 2.13.
 * W. Hoeffding, *A class of statistics with asymptotically normal distribution*,
   Ann. Math. Statist. 19 (1948) 293–325, doi:10.1214/aoms/1177730196.
 * B. Efron and C. Stein, *The jackknife estimate of variance*, Ann. Statist. 9 (1981) 586–596,
