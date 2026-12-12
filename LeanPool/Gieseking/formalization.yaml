@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Clausen, dilogarithm and Mahler measure identities for Gieseking’s constant
+  description: >-
+    Develops the Clausen sine series, the principal-branch dilogarithm, and the Lobachevsky log-sine integral. It identifies the Clausen value at pi/3 with the mod-three character series defining Gieseking’s constant and proves Smyth’s logarithmic Mahler measure formula for 1+x+y on the two-torus. The library includes boundary agreement between series and integral, dilogarithm differentiation, and a rapidly convergent series for G.
+  authors:
+  - Guilherme Ferreira da Silva
+  license: MIT
+classification:
+  msc2020:
+  - 33E20
+  - 11R06
+sources:
+- title: On measures of polynomials in several variables
+  id: https://doi.org/10.1017/S0004972700006894
+  relationship: formalizes
+  authors:
+  - Christopher J. Smyth
+- title: The dilogarithm function for complex argument
+  id: https://doi.org/10.1098/rspa.2003.1156
+  relationship: formalizes
+  authors:
+  - Leonard C. Maximon
+- title: The linear independence of 1, ζ(2), and L(2, χ₋₃)
+  id: https://arxiv.org/abs/2408.15403
+  relationship: background
+  authors:
+  - Frank Calegari
+  - Vesselin Dimitrov
+  - Yunqing Tang
+related_formalizations:
+- name: Guilhermefds/gieseking-lean
+  id: https://github.com/Guilhermefds/gieseking-lean/tree/8ff2144a595f66473f6fc57fd717cc89739a4016
+  relationship: adapts
+  note: 'Source revision recorded on import: 8ff2144a595f66473f6fc57fd717cc89739a4016.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BibliotecaDoG.G_e_Clausen
+  - declaration: LiDoisFora.F_derivada_log
+  - declaration: IntegralDaCorda.Clausen_integral
+  - declaration: MahlerNoToro.smyth_no_toro
+automation:
+  methods:
+  - method: other
+  notes: Claude wrote the Lean proofs under the direction of Guilherme Ferreira da Silva.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
