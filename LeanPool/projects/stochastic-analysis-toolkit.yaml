@@ -77,6 +77,7 @@ main_declarations:
 - ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
 - MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
 - MeasureTheory.abs_measureReal_convex_pi_sub_le
+- ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -293,6 +294,14 @@ main_results:
     each of μ-measure at most 4 d C ε by Fubini.
   source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
     doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to convex sets of R^d.
+- declaration: ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator
+  informal: A probability measure μ on ℝ with a finite first moment is the standard Gaussian law
+    if ∫ (f'(x) - x f(x)) dμ(x) = 0 for every twice differentiable f with |f| ≤ a, |f'| ≤ b and
+    |f''| ≤ c (any a, b, c > 0); the converse holds by Gaussian integration by parts.
+  source_ref: C. Stein, A bound for the error in the normal approximation to the distribution of
+    a sum of dependent random variables, Proc. Sixth Berkeley Symp. Math. Statist. Probab. 2
+    (1972), 583–602; N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011),
+    210–293, doi:10.1214/11-PS182, Lemma 2.1, here for a smaller class of test functions.
 tags:
 - malliavin-calculus
 - steins-method

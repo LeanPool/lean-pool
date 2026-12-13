@@ -34,7 +34,8 @@ project:
     holds exactly for sufficient maps. Finally they give Hoeffding's variance formula for
     U-statistics of finitely many i.i.d. variables with finite range, and the bound of the
     Kolmogorov distance to a law of bounded density by a power 1/(k + 1) of the smooth
-    Wasserstein distance of order k.
+    Wasserstein distance of order k, and Stein's characterization of the standard Gaussian law
+    by the operator f' - x f on bounded smooth test functions.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -112,7 +113,9 @@ sources:
   authors:
   - Nathan Ross
   note: The smoothing argument of Proposition 1.2, from Lipschitz test functions to indicators,
-    is extended here to orthants and convex sets of R^d through a boundary layer.
+    is extended here to orthants and convex sets of R^d through a boundary layer. Lemma 2.1
+    (Stein's lemma, after C. Stein, Proc. Sixth Berkeley Symp. 1972) is formalized for bounded
+    test functions with bounded first two derivatives, through the characteristic function.
 - title: On Hoeffding decomposition in L_p
   id: https://doi.org/10.1215/ijm/1336049990
   relationship: formalizes
@@ -229,6 +232,7 @@ status:
   - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
   - declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
   - declaration: MeasureTheory.abs_measureReal_convex_pi_sub_le
+  - declaration: ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator
 automation:
   methods:
   - method: other

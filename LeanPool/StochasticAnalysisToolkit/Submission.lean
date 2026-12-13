@@ -7,6 +7,7 @@ module
 
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
@@ -285,3 +286,10 @@ public theorem problem_abs_measureReal_convex_pi_sub_le :
       {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
       |ν.real K - (Measure.pi m).real K| ≤ 4 * Fintype.card ι * √(C * δ) :=
   _root_.MeasureTheory.abs_measureReal_convex_pi_sub_le
+
+public theorem problem_eq_gaussianReal_of_integral_steinOperator :
+    ∀ {μ : Measure ℝ} [IsProbabilityMeasure μ] (_hμ : Integrable id μ) {a b c : ℝ}
+      (_ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c)
+      (_h : ∀ F ∈ steinClass a b c, ∫ x, (F.2.1 x - x * F.1 x) ∂μ = 0),
+      μ = gaussianReal 0 1 :=
+  _root_.ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator
