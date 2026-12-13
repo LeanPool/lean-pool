@@ -59,6 +59,11 @@ public theorem problem_abs_deriv_steinSolution_le :
       |deriv (steinSolution h) w| ≤ (1 + √(2 / Real.pi)) * K :=
   sorry
 
+public theorem problem_abs_deriv_steinSolution_le_sqrt_two_div_pi :
+    ∀ {K : ℝ≥0} {h : ℝ → ℝ} (_hh : LipschitzWith K h) (w : ℝ),
+      |deriv (steinSolution h) w| ≤ √(2 / Real.pi) * K :=
+  sorry
+
 public theorem problem_abs_measureReal_Iio_sub_le_sqrt :
     ∀ (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
       {C d : ℝ} (_hC : 0 ≤ C) (_hμ : μ ≤ ENNReal.ofReal C • volume) (_hd0 : 0 ≤ d)

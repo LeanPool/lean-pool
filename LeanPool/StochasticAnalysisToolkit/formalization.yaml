@@ -202,6 +202,7 @@ status:
   - declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
   - declaration: ProbabilityTheory.lipschitzWith_deriv_steinSolution
   - declaration: ProbabilityTheory.abs_deriv_steinSolution_le
+  - declaration: ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi
   - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
   - declaration: ProbabilityTheory.DiscreteMalliavin.integration_by_parts
   - declaration: ProbabilityTheory.DiscreteMalliavin.sum_hoeffding

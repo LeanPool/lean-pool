@@ -15,7 +15,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 For a `K`-Lipschitz test function `h : ℝ → ℝ`, the Stein equation of the standard Gaussian law is
 `f' w - w f w = h w - E[h(Z)]`, `Z ∼ N(0, 1)`. The solution considered here is
 `f_h w = φ(w)⁻¹ ∫_{-∞}^w (h z - E[h(Z)]) φ(z) dz`, where `φ` is the standard Gaussian density.
-The function `f_h` is differentiable, and its derivative is bounded by `(1 + √(2/π)) K` and is
+The function `f_h` is differentiable, and its derivative is bounded by `√(2/π) K` and is
 `2K`-Lipschitz. These are the two bounds on the Stein solution needed
 to bound the `1`-Wasserstein distance to the Gaussian law by Stein's method.
 
@@ -23,7 +23,9 @@ to bound the `1`-Wasserstein distance to the Gaussian law by Stein's method.
 
 * `ProbabilityTheory.hasDerivAt_steinSolution`: `f_h` solves the Stein equation
   `f_h' w = w f_h w + h w - E[h(Z)]`.
-* `ProbabilityTheory.abs_deriv_steinSolution_le`: `|f_h'| ≤ (1 + √(2/π)) K`.
+* `ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi`: the sharp bound
+  `|f_h'| ≤ √(2/π) K`.
+* `ProbabilityTheory.abs_deriv_steinSolution_le`: the weaker bound `|f_h'| ≤ (1 + √(2/π)) K`.
 * `ProbabilityTheory.lipschitzWith_deriv_steinSolution`: `f_h'` is `2K`-Lipschitz.
 * `ProbabilityTheory.mul_integral_Ioi_gaussianPDFReal_le` and
   `ProbabilityTheory.mul_gaussianPDFReal_le_integral_Ioi`: the Mills ratio bound
@@ -38,7 +40,10 @@ combinations of `P` and `Q` whose coefficients are nonnegative by the Mills rati
 `w T(w) ≤ φ(w)` and Gordon's bound `w φ(w) ≤ (1 + w²) T(w)`. The Lipschitz bounds
 `|P| ≤ K (w Φ + φ)` and `|Q| ≤ K (φ - w T)` then give `|(w f_h)'| ≤ K` exactly, hence the
 Lipschitz bound `2K` on `f_h' = w f_h + h - E[h(Z)]`; this is the argument of Chen, Goldstein
-and Shao (2011, Lemma 2.4) with the derivative of `h` integrated by parts away.
+and Shao (2011, Lemma 2.4) with the derivative of `h` integrated by parts away. The same
+coefficients give `|f_h'(w)| ≤ 2 K a(w) b(w) / φ(w)` with `a = w Φ + φ` and `b = φ - w T`, and
+the sharp constant `√(2/π) = 2 φ(0)` follows from `a b ≤ φ(0) φ`, proved by three monotonicity
+arguments resting on Gordon's bound.
 
 ## References
 
@@ -200,6 +205,258 @@ theorem hasDerivAt_inv_gaussianPDFReal_zero_one (w : ℝ) :
 
 end Gaussian
 
+/-! ### The product bound behind the sharp constant
+
+Write `a(w) = E[(w - Z)⁺] = w Φ(w) + φ(w)` and `b(w) = E[(Z - w)⁺] = φ(w) - w T(w)`. The bound
+`|f_h'(w)| ≤ 2 K a(w) b(w) / φ(w)` reduces the sharp constant to `a b ≤ φ(0) φ`, that is, to
+`a b / φ` being antitone on `[0, ∞)`. Its derivative is `n / φ` with `n = Φ b - T a + w a b`,
+and `(n / b²)' = -a V / b³` with `V = 2 T² - 2 w T b - 3 b²`. Finally `V' = -2 w B` with
+`B = T² + w φ T - φ²`, and `B' = φ (w φ - (1 + w²) T) ≤ 0` by Gordon's bound. Since `B` and `V`
+tend to `0` at `∞` and `n(0) = 0`, this gives `B ≥ 0`, then `V ≥ 0` and `n ≤ 0` on `[0, ∞)`. -/
+
+section ProductBound
+
+/-- The standard Gaussian distribution function `Φ(w) = P(Z ≤ w)`. -/
+private def stdCDF (w : ℝ) : ℝ := ∫ z in Iic w, gaussianPDFReal 0 1 z
+
+private theorem hasDerivAt_stdCDF (w : ℝ) : HasDerivAt stdCDF (gaussianPDFReal 0 1 w) w :=
+  hasDerivAt_integral_Iic
+    (continuous_iff_continuousAt.2 fun z => (hasDerivAt_gaussianPDFReal 0 1 z).continuousAt)
+    (integrable_gaussianPDFReal 0 1) w
+
+private theorem hasDerivAt_gaussianPDFReal_zero_one (w : ℝ) :
+    HasDerivAt (gaussianPDFReal 0 1) (-(w * gaussianPDFReal 0 1 w)) w := by
+  have := hasDerivAt_gaussianPDFReal 0 1 w
+  simp only [sub_zero, NNReal.coe_one, div_one, neg_mul] at this
+  exact this
+
+private theorem integral_Ioi_eq_one_sub_stdCDF (w : ℝ) :
+    ∫ z in Ioi w, gaussianPDFReal 0 1 z = 1 - stdCDF w := by
+  have hφi := integrable_gaussianPDFReal 0 1
+  have := intervalIntegral.integral_Iic_add_Ioi (b := w) hφi.integrableOn hφi.integrableOn
+  rw [integral_gaussianPDFReal_eq_one 0 one_ne_zero] at this
+  rw [stdCDF]
+  linarith
+
+private theorem stdCDF_neg (w : ℝ) : stdCDF (-w) = 1 - stdCDF w := by
+  rw [← integral_Ioi_eq_one_sub_stdCDF, stdCDF, integral_Iic_gaussianPDFReal_eq, neg_neg]
+
+private theorem stdCDF_zero : stdCDF 0 = 1 / 2 := by
+  have := stdCDF_neg 0
+  rw [neg_zero] at this
+  linarith
+
+private theorem one_sub_stdCDF_nonneg (w : ℝ) : 0 ≤ 1 - stdCDF w := by
+  rw [← integral_Ioi_eq_one_sub_stdCDF]
+  exact setIntegral_nonneg measurableSet_Ioi fun z _ => gaussianPDFReal_nonneg 0 1 z
+
+private theorem mul_one_sub_stdCDF_le (w : ℝ) : w * (1 - stdCDF w) ≤ gaussianPDFReal 0 1 w := by
+  rw [← integral_Ioi_eq_one_sub_stdCDF]
+  exact mul_integral_Ioi_gaussianPDFReal_le w
+
+private theorem mul_gaussianPDFReal_le_one_sub_stdCDF (w : ℝ) :
+    w * gaussianPDFReal 0 1 w ≤ (1 + w ^ 2) * (1 - stdCDF w) := by
+  rw [← integral_Ioi_eq_one_sub_stdCDF]
+  exact mul_gaussianPDFReal_le_integral_Ioi w
+
+private theorem tendsto_gaussianPDFReal_atTop : Tendsto (gaussianPDFReal 0 1) atTop (𝓝 0) :=
+  tendsto_gaussianPDFReal_zero_one_cocompact.mono_left atTop_le_cocompact
+
+private theorem tendsto_mul_one_sub_stdCDF :
+    Tendsto (fun w => w * (1 - stdCDF w)) atTop (𝓝 0) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds tendsto_gaussianPDFReal_atTop
+    ((eventually_ge_atTop 0).mono fun w hw => mul_nonneg hw (one_sub_stdCDF_nonneg w))
+    (Eventually.of_forall mul_one_sub_stdCDF_le)
+
+private theorem tendsto_one_sub_stdCDF : Tendsto (fun w => 1 - stdCDF w) atTop (𝓝 0) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds tendsto_mul_one_sub_stdCDF
+    (Eventually.of_forall one_sub_stdCDF_nonneg)
+    ((eventually_ge_atTop 1).mono fun w hw => le_mul_of_one_le_left (one_sub_stdCDF_nonneg w) hw)
+
+/-- **Birnbaum's bound** `φ(w)² ≤ T(w)² + w φ(w) T(w)`. -/
+private theorem sq_gaussianPDFReal_le (w : ℝ) :
+    gaussianPDFReal 0 1 w ^ 2 ≤
+      (1 - stdCDF w) ^ 2 + w * (1 - stdCDF w) * gaussianPDFReal 0 1 w := by
+  let φ := gaussianPDFReal 0 1
+  let B : ℝ → ℝ := fun x => (1 - stdCDF x) ^ 2 + x * (1 - stdCDF x) * φ x - φ x ^ 2
+  have hB : ∀ x, HasDerivAt B (φ x * (x * φ x - (1 + x ^ 2) * (1 - stdCDF x))) x := by
+    intro x
+    have hT : HasDerivAt (fun x => 1 - stdCDF x) (-φ x) x := by
+      simpa using (hasDerivAt_stdCDF x).const_sub 1
+    have hφ := hasDerivAt_gaussianPDFReal_zero_one x
+    convert ((hT.pow 2).add (((hasDerivAt_id' x).mul hT).mul hφ)).sub (hφ.pow 2) using 1
+    simp only [Pi.mul_apply, Nat.cast_ofNat, φ]
+    ring
+  have hanti : Antitone B := antitone_of_hasDerivAt_nonpos hB fun x =>
+    mul_nonpos_of_nonneg_of_nonpos (gaussianPDFReal_nonneg 0 1 x)
+      (sub_nonpos.2 (mul_gaussianPDFReal_le_one_sub_stdCDF x))
+  have hlim : Tendsto B atTop (𝓝 0) := by
+    have h := ((tendsto_one_sub_stdCDF.pow 2).add
+      (tendsto_mul_one_sub_stdCDF.mul tendsto_gaussianPDFReal_atTop)).sub
+      (tendsto_gaussianPDFReal_atTop.pow 2)
+    convert h using 2
+    norm_num
+  have := le_of_tendsto hlim (eventually_atTop.2 ⟨w, fun x hx => hanti hx⟩)
+  simp only [B, φ] at this
+  linarith
+
+private theorem one_sub_stdCDF_pos (w : ℝ) : 0 < 1 - stdCDF w := by
+  refine lt_of_le_of_ne (one_sub_stdCDF_nonneg w) fun h => ?_
+  have := sq_gaussianPDFReal_le w
+  rw [← h] at this
+  have := gaussianPDFReal_pos 0 1 w one_ne_zero
+  nlinarith
+
+/-- `E[(Z - w)⁺] = φ(w) - w T(w)` is positive. -/
+private theorem sub_mul_one_sub_stdCDF_pos (w : ℝ) :
+    0 < gaussianPDFReal 0 1 w - w * (1 - stdCDF w) := by
+  have hb : ∀ x, HasDerivAt (fun x => gaussianPDFReal 0 1 x - x * (1 - stdCDF x))
+      (-(1 - stdCDF x)) x := by
+    intro x
+    have hT : HasDerivAt (fun x => 1 - stdCDF x) (-gaussianPDFReal 0 1 x) x := by
+      simpa using (hasDerivAt_stdCDF x).const_sub 1
+    convert (hasDerivAt_gaussianPDFReal_zero_one x).sub ((hasDerivAt_id' x).mul hT) using 1
+    ring
+  have hanti := strictAnti_of_hasDerivAt_neg hb fun x => neg_neg_of_pos (one_sub_stdCDF_pos x)
+  have h1 := hanti (lt_add_one w)
+  have h2 := mul_one_sub_stdCDF_le (w + 1)
+  simp only at h1
+  linarith
+
+/-- For `w ≥ 0`, with `T = 1 - Φ(w)` and `b = φ(w) - w T`: `3 b² + 2 w T b ≤ 2 T²`. -/
+private theorem three_mul_sq_add_le {w : ℝ} (hw : 0 ≤ w) :
+    3 * (gaussianPDFReal 0 1 w - w * (1 - stdCDF w)) ^ 2 +
+      2 * (w * (1 - stdCDF w)) * (gaussianPDFReal 0 1 w - w * (1 - stdCDF w)) ≤
+      2 * (1 - stdCDF w) ^ 2 := by
+  let φ := gaussianPDFReal 0 1
+  let V : ℝ → ℝ := fun x => 2 * (1 - stdCDF x) ^ 2 -
+    2 * (x * (1 - stdCDF x)) * (φ x - x * (1 - stdCDF x)) - 3 * (φ x - x * (1 - stdCDF x)) ^ 2
+  have hV : ∀ x, HasDerivAt V
+      (-(2 * x) * ((1 - stdCDF x) ^ 2 + x * (1 - stdCDF x) * φ x - φ x ^ 2)) x := by
+    intro x
+    have hT : HasDerivAt (fun x => 1 - stdCDF x) (-φ x) x := by
+      simpa using (hasDerivAt_stdCDF x).const_sub 1
+    have hxT := (hasDerivAt_id' x).mul hT
+    have hb := (hasDerivAt_gaussianPDFReal_zero_one x).sub hxT
+    convert (((hT.pow 2).const_mul 2).sub ((hxT.const_mul 2).mul hb)).sub
+      ((hb.pow 2).const_mul 3) using 1
+    simp only [Nat.cast_ofNat, Pi.mul_apply, Pi.sub_apply, φ]
+    ring
+  have hanti : AntitoneOn V (Ici 0) := by
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
+      (fun x _ => (hV x).continuousAt.continuousWithinAt) (fun x _ => (hV x).hasDerivWithinAt) ?_
+    intro x hx
+    rw [interior_Ici] at hx
+    have := sq_gaussianPDFReal_le x
+    exact mul_nonpos_of_nonpos_of_nonneg (by linarith [mem_Ioi.1 hx]) (by linarith)
+  have hlim : Tendsto V atTop (𝓝 0) := by
+    have hb := tendsto_gaussianPDFReal_atTop.sub tendsto_mul_one_sub_stdCDF
+    have h := (((tendsto_one_sub_stdCDF.pow 2).const_mul 2).sub
+      ((tendsto_mul_one_sub_stdCDF.const_mul 2).mul hb)).sub ((hb.pow 2).const_mul 3)
+    convert h using 2
+    norm_num
+  have := le_of_tendsto hlim (eventually_atTop.2 ⟨w, fun x hx =>
+    hanti (mem_Ici.2 hw) (mem_Ici.2 (hw.trans hx)) hx⟩)
+  simp only [V, φ] at this
+  linarith
+
+/-- For `w ≥ 0`, with `a = w Φ + φ` and `b = φ - w T`: `Φ b - T a + w a b ≤ 0`; this is the
+derivative of `a b / φ` times `φ`. -/
+private theorem stdCDF_mul_sub_le {w : ℝ} (hw : 0 ≤ w) :
+    stdCDF w * (gaussianPDFReal 0 1 w - w * (1 - stdCDF w)) -
+      (1 - stdCDF w) * (w * stdCDF w + gaussianPDFReal 0 1 w) +
+      w * ((w * stdCDF w + gaussianPDFReal 0 1 w) *
+        (gaussianPDFReal 0 1 w - w * (1 - stdCDF w))) ≤ 0 := by
+  let φ := gaussianPDFReal 0 1
+  let a : ℝ → ℝ := fun x => x * stdCDF x + φ x
+  let b : ℝ → ℝ := fun x => φ x - x * (1 - stdCDF x)
+  let n : ℝ → ℝ := fun x => stdCDF x * b x - (1 - stdCDF x) * a x + x * (a x * b x)
+  have hbpos : ∀ x, 0 < b x := sub_mul_one_sub_stdCDF_pos
+  have hN : ∀ x, HasDerivAt (fun x => n x / b x ^ 2)
+      (a x * (3 * b x ^ 2 + 2 * (x * (1 - stdCDF x)) * b x - 2 * (1 - stdCDF x) ^ 2) /
+        b x ^ 3) x := by
+    intro x
+    have hC := hasDerivAt_stdCDF x
+    have hT : HasDerivAt (fun x => 1 - stdCDF x) (-φ x) x := by simpa using hC.const_sub 1
+    have hφ := hasDerivAt_gaussianPDFReal_zero_one x
+    have ha := ((hasDerivAt_id' x).mul hC).add hφ
+    have hb := hφ.sub ((hasDerivAt_id' x).mul hT)
+    have hn := ((hC.mul hb).sub (hT.mul ha)).add ((hasDerivAt_id' x).mul (ha.mul hb))
+    convert hn.div (hb.pow 2) (pow_ne_zero 2 (hbpos x).ne') using 1
+    have := (hbpos x).ne'
+    simp only [Nat.cast_ofNat, Pi.mul_apply, Pi.sub_apply, Pi.add_apply, Pi.pow_apply, a, b,
+      φ] at this ⊢
+    field_simp
+    ring
+  have hanti : AntitoneOn (fun x => n x / b x ^ 2) (Ici 0) := by
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
+      (fun x _ => (hN x).continuousAt.continuousWithinAt) (fun x _ => (hN x).hasDerivWithinAt) ?_
+    intro x hx
+    rw [interior_Ici] at hx
+    have hx := (mem_Ioi.1 hx).le
+    have ha : 0 ≤ a x := add_nonneg (mul_nonneg hx (setIntegral_nonneg measurableSet_Iic
+      fun z _ => gaussianPDFReal_nonneg 0 1 z)) (gaussianPDFReal_nonneg 0 1 x)
+    exact div_nonpos_of_nonpos_of_nonneg
+      (mul_nonpos_of_nonneg_of_nonpos ha (by linarith [three_mul_sq_add_le hx]))
+      (pow_pos (hbpos x) 3).le
+  have h0 : n 0 / b 0 ^ 2 = 0 := by
+    simp only [n, a, b, stdCDF_zero]
+    ring
+  have := hanti (mem_Ici.2 le_rfl) (mem_Ici.2 hw) hw
+  simp only at this
+  rw [h0] at this
+  have := (div_le_iff₀ (pow_pos (hbpos w) 2)).1 this
+  simp only [zero_mul, n, a, b, φ] at this
+  exact this
+
+/-- For `w ≥ 0`: `E[(w - Z)⁺] E[(Z - w)⁺] ≤ φ(0) φ(w)`. -/
+private theorem mul_le_gaussianPDFReal_of_nonneg {w : ℝ} (hw : 0 ≤ w) :
+    (w * stdCDF w + gaussianPDFReal 0 1 w) * (gaussianPDFReal 0 1 w - w * (1 - stdCDF w)) ≤
+      gaussianPDFReal 0 1 0 * gaussianPDFReal 0 1 w := by
+  let φ := gaussianPDFReal 0 1
+  let R : ℝ → ℝ := fun x => (x * stdCDF x + φ x) * (φ x - x * (1 - stdCDF x)) / φ x
+  have hφpos : ∀ x, 0 < φ x := fun x => gaussianPDFReal_pos 0 1 x one_ne_zero
+  have hR : ∀ x, HasDerivAt R ((stdCDF x * (φ x - x * (1 - stdCDF x)) -
+      (1 - stdCDF x) * (x * stdCDF x + φ x) +
+      x * ((x * stdCDF x + φ x) * (φ x - x * (1 - stdCDF x)))) / φ x) x := by
+    intro x
+    have hC := hasDerivAt_stdCDF x
+    have hT : HasDerivAt (fun x => 1 - stdCDF x) (-φ x) x := by simpa using hC.const_sub 1
+    have hφ := hasDerivAt_gaussianPDFReal_zero_one x
+    have ha := ((hasDerivAt_id' x).mul hC).add hφ
+    have hb := hφ.sub ((hasDerivAt_id' x).mul hT)
+    convert (ha.mul hb).div hφ (hφpos x).ne' using 1
+    have := (hφpos x).ne'
+    simp only [Pi.mul_apply, Pi.sub_apply, Pi.add_apply, φ] at this ⊢
+    field_simp
+    ring
+  have hanti : AntitoneOn R (Ici 0) := by
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
+      (fun x _ => (hR x).continuousAt.continuousWithinAt) (fun x _ => (hR x).hasDerivWithinAt) ?_
+    intro x hx
+    rw [interior_Ici] at hx
+    exact div_nonpos_of_nonpos_of_nonneg (stdCDF_mul_sub_le (mem_Ioi.1 hx).le) (hφpos x).le
+  have := hanti (mem_Ici.2 le_rfl) (mem_Ici.2 hw) hw
+  have h0 : R 0 = φ 0 := by
+    have := (hφpos 0).ne'
+    simp only [R, zero_mul, zero_add, sub_zero]
+    field_simp
+  rw [h0] at this
+  exact (div_le_iff₀ (hφpos w)).1 this
+
+/-- `E[(w - Z)⁺] E[(Z - w)⁺] ≤ φ(0) φ(w)` for every `w`. -/
+private theorem mul_le_gaussianPDFReal (w : ℝ) :
+    (w * stdCDF w + gaussianPDFReal 0 1 w) * (gaussianPDFReal 0 1 w - w * (1 - stdCDF w)) ≤
+      gaussianPDFReal 0 1 0 * gaussianPDFReal 0 1 w := by
+  rcases le_total 0 w with hw | hw
+  · exact mul_le_gaussianPDFReal_of_nonneg hw
+  · have := mul_le_gaussianPDFReal_of_nonneg (neg_nonneg.2 hw)
+    rw [stdCDF_neg, gaussianPDFReal_zero_neg] at this
+    convert this using 1
+    ring
+
+end ProductBound
+
 /-! ### The Stein solution and its derivative -/
 
 variable {K : ℝ≥0} {h : ℝ → ℝ}
@@ -240,7 +497,8 @@ private theorem exists_steinSolution_decomp (hh : LipschitzWith K h) (w : ℝ) :
       gaussianPDFReal 0 1 w * steinSolution h w = -T * P + Φ * Q ∧
       h w - ∫ y, h y ∂gaussianReal 0 1 = P + Q ∧
       w * gaussianPDFReal 0 1 w ≤ (1 + w ^ 2) * T ∧ -w * gaussianPDFReal 0 1 w ≤ (1 + w ^ 2) * Φ ∧
-      w * T ≤ gaussianPDFReal 0 1 w ∧ -w * Φ ≤ gaussianPDFReal 0 1 w := by
+      w * T ≤ gaussianPDFReal 0 1 w ∧ -w * Φ ≤ gaussianPDFReal 0 1 w ∧
+      Φ = ∫ z in Iic w, gaussianPDFReal 0 1 z := by
   set φ := gaussianPDFReal 0 1
   have hφi : Integrable φ := integrable_gaussianPDFReal 0 1
   have hhi : Integrable fun z => h z * φ z := integrable_mul_gaussianPDFReal_of_lipschitzWith hh
@@ -259,7 +517,7 @@ private theorem exists_steinSolution_decomp (hh : LipschitzWith K h) (w : ℝ) :
   have hΦ0 : 0 ≤ Φ := setIntegral_nonneg measurableSet_Iic fun z _ => gaussianPDFReal_nonneg 0 1 z
   have hT0 : 0 ≤ T := setIntegral_nonneg measurableSet_Ioi fun z _ => gaussianPDFReal_nonneg 0 1 z
   refine ⟨h w * Φ - A, h w * T - B, Φ, T, hΦT, hΦ0, hT0, ?_, ?_, ?_, ?_,
-    mul_gaussianPDFReal_le_integral_Ioi w, ?_, mul_integral_Ioi_gaussianPDFReal_le w, ?_⟩
+    mul_gaussianPDFReal_le_integral_Ioi w, ?_, mul_integral_Ioi_gaussianPDFReal_le w, ?_, hΦ⟩
   · -- `|P| ≤ K (w Φ + φ w)`
     have hP : h w * Φ - A = ∫ z in Iic w, (h w - h z) * φ z := by
       simp only [sub_mul]
@@ -412,7 +670,7 @@ theorem two_mul_inv_sqrt_two_mul_pi : 2 * (√(2 * π))⁻¹ = √(2 / π) := by
 `|f_h'| ≤ (1 + √(2/π)) K`. -/
 theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
     |deriv (steinSolution h) w| ≤ (1 + √(2 / π)) * K := by
-  obtain ⟨P, Q, Φ, T, hsum, hΦ, hT, hP, hQ, hf, hPQ, g1, g2, m1, m2⟩ :=
+  obtain ⟨P, Q, Φ, T, hsum, hΦ, hT, hP, hQ, hf, hPQ, g1, g2, m1, m2, -⟩ :=
     exists_steinSolution_decomp hh w
   rw [deriv_steinSolution hh, hPQ]
   refine (abs_mul_add_le_of_decomp K.2 (gaussianPDFReal_pos 0 1 w one_ne_zero) hsum hΦ hT hP hQ hf
@@ -424,6 +682,62 @@ theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
     linarith
   rw [mul_comm]
   exact mul_le_mul_of_nonneg_right (by linarith) K.2
+
+/-- The algebra behind the sharp bound on `f_h'`: with `a = w Φ + φ` and `b = φ - w T`,
+`w f + P + Q = (b P + a Q) / φ`, both coefficients are nonnegative by the Mills ratio bound, and
+`b (w Φ + φ) + a (φ - w T) = 2 a b`; so `a b ≤ c φ` gives the bound `2 c K`. -/
+private theorem abs_mul_add_le_of_decomp_of_mul_le {K w φ P Q Φ T f c : ℝ} (hφ : 0 < φ)
+    (hP : |P| ≤ K * (w * Φ + φ)) (hQ : |Q| ≤ K * (φ - w * T))
+    (hf : φ * f = -T * P + Φ * Q) (m1 : w * T ≤ φ) (m2 : -w * Φ ≤ φ)
+    (hab : (w * Φ + φ) * (φ - w * T) ≤ c * φ) (hK : 0 ≤ K) :
+    |w * f + (P + Q)| ≤ 2 * c * K := by
+  set M := φ⁻¹
+  have hM : M * φ = 1 := inv_mul_cancel₀ hφ.ne'
+  have hM0 : 0 < M := inv_pos.2 hφ
+  have hf' : f = M * (-T * P + Φ * Q) := by rw [← hf, ← mul_assoc, hM, one_mul]
+  have d1 : 0 ≤ 1 - w * M * T := by
+    have := mul_le_mul_of_nonneg_left m1 hM0.le
+    linear_combination this + hM
+  have d2 : 0 ≤ 1 + w * M * Φ := by
+    have := mul_le_mul_of_nonneg_left m2 hM0.le
+    linear_combination this + hM
+  have heq : w * f + (P + Q) = (1 - w * M * T) * P + (1 + w * M * Φ) * Q := by
+    rw [hf']
+    ring
+  have hid : (1 - w * M * T) * (w * Φ + φ) + (1 + w * M * Φ) * (φ - w * T) =
+      2 * (M * ((w * Φ + φ) * (φ - w * T))) := by
+    linear_combination (-(w * Φ - w * T + 2 * φ)) * hM
+  have hc : M * ((w * Φ + φ) * (φ - w * T)) ≤ c := by
+    have := mul_le_mul_of_nonneg_left hab hM0.le
+    linear_combination this + c * hM
+  rw [heq]
+  calc |(1 - w * M * T) * P + (1 + w * M * Φ) * Q|
+      ≤ (1 - w * M * T) * |P| + (1 + w * M * Φ) * |Q| := by
+        refine (abs_add_le _ _).trans ?_
+        rw [abs_mul, abs_mul, abs_of_nonneg d1, abs_of_nonneg d2]
+    _ ≤ (1 - w * M * T) * (K * (w * Φ + φ)) + (1 + w * M * Φ) * (K * (φ - w * T)) := by
+        gcongr
+    _ = 2 * (M * ((w * Φ + φ) * (φ - w * T))) * K := by
+        rw [← hid]
+        ring
+    _ ≤ 2 * c * K := by gcongr
+
+/-- **Sharp bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
+`|f_h'| ≤ √(2/π) K`. -/
+theorem abs_deriv_steinSolution_le_sqrt_two_div_pi (hh : LipschitzWith K h) (w : ℝ) :
+    |deriv (steinSolution h) w| ≤ √(2 / π) * K := by
+  obtain ⟨P, Q, Φ, T, hsum, -, -, hP, hQ, hf, hPQ, -, -, m1, m2, hΦ⟩ :=
+    exists_steinSolution_decomp hh w
+  have hab : (w * Φ + gaussianPDFReal 0 1 w) * (gaussianPDFReal 0 1 w - w * T) ≤
+      gaussianPDFReal 0 1 0 * gaussianPDFReal 0 1 w := by
+    have := mul_le_gaussianPDFReal w
+    rw [show T = 1 - Φ by linarith, hΦ]
+    exact this
+  rw [deriv_steinSolution hh, hPQ]
+  refine (abs_mul_add_le_of_decomp_of_mul_le (gaussianPDFReal_pos 0 1 w one_ne_zero) hP hQ hf
+    m1 m2 hab K.2).trans (le_of_eq ?_)
+  rw [gaussianPDFReal_zero_one, ← two_mul_inv_sqrt_two_mul_pi]
+  simp
 
 /-- **Lipschitz bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
 `f_h'` is `2K`-Lipschitz. -/
@@ -437,7 +751,7 @@ theorem lipschitzWith_deriv_steinSolution (hh : LipschitzWith K h) :
   have hgK : LipschitzWith K fun w => w * steinSolution h w := by
     refine lipschitzWith_of_nnNorm_deriv_le (fun w => (hg w).differentiableAt) fun w => ?_
     rw [(hg w).deriv, ← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs]
-    obtain ⟨P, Q, Φ, T, hsum, -, -, hP, hQ, hf, hPQ, g1, g2, -, -⟩ :=
+    obtain ⟨P, Q, Φ, T, hsum, -, -, hP, hQ, hf, hPQ, g1, g2, -, -, -⟩ :=
       exists_steinSolution_decomp hh w
     rw [hPQ]
     exact abs_one_add_sq_mul_add_le_of_decomp (gaussianPDFReal_pos 0 1 w one_ne_zero) hsum hP hQ

@@ -50,6 +50,7 @@ main_declarations:
 - ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
 - ProbabilityTheory.lipschitzWith_deriv_steinSolution
 - ProbabilityTheory.abs_deriv_steinSolution_le
+- ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi
 - MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
 - ProbabilityTheory.DiscreteMalliavin.integration_by_parts
 - ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
@@ -105,6 +106,11 @@ main_results:
     equation is bounded by (1 + √(2/π)) K.
   source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
     Springer (2011), Lemma 2.4 (with the sharper constant √(2/π)).
+- declaration: ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi
+  informal: For a K-Lipschitz function h, the derivative of the solution f_h of the Gaussian Stein
+    equation is bounded by √(2/π) K.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's Method,
+    Springer (2011), Lemma 2.4.
 - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
   informal: Let μ be a probability measure on ℝ with a density bounded by C, and ν a
     probability measure with |∫ h dν - ∫ h dμ| ≤ d for every 1-Lipschitz function h. Then
