@@ -56,6 +56,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Besicovitch               https://github.com/CoolRmal/Besicovitchs-1-2
   LeanPool/BeyondBethe               https://github.com/nimaanari/formalization-beyond-bethe
   LeanPool/BicausalOT                https://github.com/maxwellapexlab/bicausalot-palomar
+  LeanPool/BicyclicCores             https://github.com/skoll43/lean-pool
   LeanPool/BlaschkeLebesgue          https://github.com/lowrank/3d-blaschke-lebesgue
   LeanPool/BlockSpectralSensitivity  https://github.com/Timeroot/BS_Lam
   LeanPool/BolMoufangDistance        https://github.com/TaifengYi/Bol-loops-are-not-quadratic
@@ -185,6 +186,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/ExoticFourSphere          https://github.com/openai/math
   LeanPool/ExpAlpha                  https://github.com/gvconly/efunctions-lean
   LeanPool/ExpChaotic                https://github.com/LR-UK/exp-chaotic
+  LeanPool/ExponentialGraph          https://github.com/QuanyuTang-alt/exponential-graph-metric-palomar
   LeanPool/ExtriangulatedRealization https://github.com/haruhisa-enomoto/extriangulated-triangulated-embedding
   LeanPool/FBLOrderContinuity        https://github.com/pedrotradacete/FBLOrderContinuousLH
   LeanPool/FLTEichlerShimura         https://github.com/loefflerd/KN-scratch
@@ -212,6 +214,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/FormalLearningTheory      https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
   LeanPool/FormalizingGMT            https://github.com/uw-math-ai/FormalizingGMT
   LeanPool/FourExponentials          https://github.com/carlok/four-exponentials-palomar
+  LeanPool/FourierDecayInterval      https://github.com/mycaule/lean-pool
   LeanPool/Freely290                 https://github.com/vchangv520-lgtm/freely290
   LeanPool/FriezePatterns            https://github.com/Antoine-dSG/frieze_patterns
   LeanPool/FrontierMathOpenHypergraphs
@@ -233,6 +236,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/GraphExtremal             https://github.com/Egly443/lean-graph-extremal
   LeanPool/GraphIso                  https://github.com/troyjlee/graph-iso-lean
   LeanPool/GraphMinor                https://github.com/mahdi-jfri/GraphMinor
+  LeanPool/GrassmannSupport          https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632
   LeanPool/GreenOpenProblem54        https://github.com/yooeonwoo/green-open-problem-54-lean
   LeanPool/GrothendieckBessel        https://github.com/lukasliehr/GrothendieckBessel
   LeanPool/GrothendieckInfinityGroupoids
@@ -457,6 +461,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/StallingsFolding          https://github.com/Arthur742Ramos/stallings-folding
   LeanPool/SteinEquidissection       https://github.com/yooeonwoo/stein-equidissection-lean
   LeanPool/SteinerSpanners           https://github.com/goranzuzic/high-dimensional-steiner-spanners
+  LeanPool/StochasticAnalysisToolkit https://github.com/mycaule/lean-pool
   LeanPool/StructuralGraphClasses    https://github.com/jtraverso/lean-pool
   LeanPool/SumDifferenceExponent     https://github.com/linhaowei1/sum-diff-proof
   LeanPool/SumOfSetsInSeveralDimensions
@@ -559,6 +564,7 @@ MIT permission notice that follows them.
   LeanPool/FourAP                    https://github.com/boonsuan/4ap
   LeanPool/GaussianMomentsCounterexamples
                                      https://github.com/long-mathematics/gaussian-moments-counterexamples
+  LeanPool/Gieseking                 https://github.com/Guilhermefds/gieseking-lean
   LeanPool/GinibrePoincare           https://github.com/djalilchafai/ginibre-poincare
   LeanPool/GrahamLPT                 https://github.com/JD-Jones-ASES/graham-lpt-lean
   LeanPool/HSDInteriorPointLP        https://github.com/makoto-yamashita/proof-on-a-homogeneous-self-dual-interior-point-method-for-linear-programming

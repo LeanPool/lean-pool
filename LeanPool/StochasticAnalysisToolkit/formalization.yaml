@@ -106,6 +106,28 @@ sources:
   - Charles Stein
   note: Section 2 gives the orthogonal ANOVA decomposition for general independent inputs.
     The covariance formula is its polarization.
+- title: Fundamentals of Stein's method
+  id: https://doi.org/10.1214/11-PS182
+  relationship: formalizes
+  authors:
+  - Nathan Ross
+  note: The smoothing argument of Proposition 1.2, from Lipschitz test functions to indicators,
+    is extended here to orthants and convex sets of R^d through a boundary layer.
+- title: On Hoeffding decomposition in L_p
+  id: https://doi.org/10.1215/ijm/1336049990
+  relationship: formalizes
+  authors:
+  - Stanisław Kwapień
+  note: Section 1 writes the finite-set projections as sums of Hoeffding components and proves
+    their convergence by the martingale convergence theorem; formalized here in L² for an
+    independent sequence.
+- title: On the Malliavin calculus on product spaces and an infinite de Jong theorem
+  id: https://arxiv.org/abs/2609.15725
+  relationship: formalizes
+  authors:
+  - Christian Döbler
+  note: Proposition 2.1 gives the orthogonal Hoeffding expansion of a square-integrable
+    functional of infinitely many independent variables.
 - title: On Information and Sufficiency
   id: https://doi.org/10.1214/aoms/1177729694
   relationship: formalizes
@@ -204,6 +226,10 @@ status:
   - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
   - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
   - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
+  - declaration: ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
+  - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
+  - declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+  - declaration: MeasureTheory.abs_measureReal_convex_pi_sub_le
 automation:
   methods:
   - method: other
