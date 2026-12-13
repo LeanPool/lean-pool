@@ -22,8 +22,8 @@ license: Apache-2.0
 status: verified
 provenance: AI
 provenance_evidence: >-
-  The upstream README and formalization.yaml credit Gemini and Claude with extensive
-  assistance on proof search and Lean formalization under Linh V. H. Le's direction.
+  The upstream README discloses extensive AI assistance. The upstream formalization.yaml
+  names Gemini and Claude for proof search and Lean formalization under Linh V. H. Le's direction.
 main_declarations:
 - MinimalSubshift.exists_non_finitely_generated_minimal_subshift
 - MinimalSubshift.closure_SV_eq_top

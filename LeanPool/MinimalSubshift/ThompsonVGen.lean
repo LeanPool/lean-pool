@@ -10,6 +10,8 @@ public import LeanPool.MinimalSubshift.ThompsonVBase
 public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Data.Fintype.Card
 
+-- Modified by Lean Pool contributors for this port.
+
 /-! # Finite and normal generation of Thompson's group V -/
 
 @[expose] public section

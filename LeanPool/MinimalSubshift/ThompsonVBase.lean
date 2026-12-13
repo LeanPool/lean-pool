@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Data.Finset.Image
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+-- Modified by Lean Pool contributors for this port.
 /-! # Prefix substitutions and the Cantor action of Thompson's group V -/
 @[expose] public section
 namespace MinimalSubshift

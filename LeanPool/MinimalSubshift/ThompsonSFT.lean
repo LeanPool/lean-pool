@@ -8,6 +8,8 @@ module
 public import LeanPool.MinimalSubshift.Defs
 public import LeanPool.MinimalSubshift.ThompsonV
 
+-- Modified by Lean Pool contributors for this port.
+
 /-! # A finite-type presentation of the Cantor action of Thompson's group V -/
 
 @[expose] public section
@@ -356,6 +358,34 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
       exact ⟨prepend (rc₁.leaves[k]'hk_rc) θ, rfl⟩
     · rw [hg k hk_dom θ, hB_idx]
 
+private theorem image_cyl_eq_of_filter {T : List (List Bool)} (hT : IsCompleteCode T)
+    {U : Set Cantor} {keep : List Bool → Bool}
+    (hkeep : ∀ w ∈ T, ∀ η : Cantor, prepend w η ∈ U ↔ keep w = true)
+    (g : ↥V) (wordPrefix : List Bool) (tree : BinTree)
+    (hlen : tree.leaves.length = (T.filter keep).length)
+    (hmap : ∀ (i : ℕ) (hi : i < tree.leaves.length) (η : Cantor),
+      g.1 (prepend wordPrefix (prepend (tree.leaves[i]'hi) η)) =
+        prepend ((T.filter keep)[i]'(hlen ▸ hi)) η) :
+    g.1 '' cyl wordPrefix = U := by
+  ext ζ
+  constructor
+  · rintro ⟨_, ⟨η, rfl⟩, rfl⟩
+    obtain ⟨i, hi, _⟩ := isCompleteCode_leaves tree η
+    obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hi
+    rw [← hθ, hmap]
+    have hi_filter : i.1 < (T.filter keep).length := hlen ▸ i.2
+    obtain ⟨hw, hkw⟩ := List.mem_filter.mp (List.getElem_mem hi_filter)
+    exact (hkeep _ hw θ).mpr hkw
+  · intro hζ
+    obtain ⟨i, hi, _⟩ := hT ζ
+    obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
+    have hmem : (T[i.1]'i.2) ∈ T.filter keep := by
+      exact List.mem_filter.mpr ⟨List.getElem_mem i.2, (hkeep _ (List.getElem_mem i.2) θ).mp hζ⟩
+    obtain ⟨j, hj, hji⟩ := List.getElem_of_mem hmem
+    have hj_tree : j < tree.leaves.length := hlen.symm ▸ hj
+    refine ⟨prepend wordPrefix (prepend (tree.leaves[j]'hj_tree) θ), ⟨_, rfl⟩, ?_⟩
+    rw [hmap, hji]
+
 /-- Lemma 3(2): `V` acts transitively on ordered proper 3-partitions of `Cantor`. -/
 theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     (h₁ : IsClopenCyl U₁) (h₂ : IsClopenCyl U₂)
@@ -446,112 +476,53 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
   have hrc₃ : rc₃.leaves.length = L₃.length := rightCombTree_leaves_length hL₃_pos
   let sub12 := BinTree.node rc₁ rc₂
   let domTree := BinTree.node sub12 rc₃
+  have hsub12_len : sub12.leaves.length = L₁.length + L₂.length := by
+    simp only [sub12, BinTree.leaves, List.length_append, List.length_map, hrc₁, hrc₂]
+  have hdomTree_len : domTree.leaves.length = L₁.length + L₂.length + L₃.length := by
+    simp only [domTree, BinTree.leaves, List.length_append, List.length_map, hsub12_len, hrc₃]
   have hdom_len : domTree.leaves.length = B.length := by
-    simp [domTree, sub12, BinTree.leaves, B, hrc₁, hrc₂, hrc₃]
+    rw [hdomTree_len]
+    simp only [B, List.length_append]
   have hex_g : ∃ g : ↥V, ∀ (k : ℕ) (hk : k < domTree.leaves.length) (η : Cantor),
       g.1 (prepend (domTree.leaves[k]'hk) η) = prepend (B[k]'(hdom_len ▸ hk)) η :=
     ⟨mkV domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len,
      mkV_prepend domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len⟩
   obtain ⟨g, hg⟩ := hex_g
-  refine ⟨g, ?_, ?_⟩
-  · ext ζ
-    constructor
-    · rintro ⟨ξ, ⟨η, rfl⟩, rfl⟩
-      obtain ⟨j, hj, _⟩ := isCompleteCode_leaves rc₁ η
-      obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hj
-      have hj_lt_L₁ : j.1 < L₁.length := hrc₁ ▸ j.2
-      have hj_sub12 : j.1 < sub12.leaves.length := by simp [sub12, BinTree.leaves, hrc₁]; omega
-      have hj_dom : j.1 < domTree.leaves.length := by
-        simp [domTree, sub12, BinTree.leaves, hrc₁]; omega
-      have hdom_idx : domTree.leaves[j.1]'hj_dom = false :: false :: (rc₁.leaves[j.1]'j.2) := by
-        rw [BinTree.getElem_leaves_node_left sub12 rc₃ hj_sub12 hj_dom,
-          BinTree.getElem_leaves_node_left rc₁ rc₂ j.2 hj_sub12]
-      have hj_L12 : j.1 < (L₁ ++ L₂).length := by simp; omega
-      have hB_idx : B[j.1]'(hdom_len ▸ hj_dom) = L₁[j.1]'hj_lt_L₁ := by
-        change ((L₁ ++ L₂) ++ L₃)[j.1]'(hdom_len ▸ hj_dom) = _
-        rw [List.getElem_append_left hj_L12, List.getElem_append_left hj_lt_L₁]
-      have hpre : prepend [false, false] η = prepend (domTree.leaves[j.1]'hj_dom) θ := by
-        rw [hdom_idx, ← hθ]; rfl
-      rw [hpre, hg j.1 hj_dom θ, hB_idx]
-      obtain ⟨hmem_T, hin⟩ := List.mem_filter.mp (List.getElem_mem hj_lt_L₁)
-      exact (hin1_iff _ hmem_T θ).mpr hin
-    · intro hζ
-      obtain ⟨i, hi, _⟩ := hT_code ζ
-      obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-      have hin : in1 (T[i.1]'i.2) = true := (hin1_iff _ (List.getElem_mem i.2) θ).mp hζ
-      obtain ⟨k, hk_lt, hk_eq⟩ := List.getElem_of_mem
-        (List.mem_filter.mpr ⟨List.getElem_mem i.2, hin⟩ : (T[i.1]'i.2) ∈ L₁)
-      have hk_rc : k < rc₁.leaves.length := hrc₁.symm ▸ hk_lt
-      have hk_sub12 : k < sub12.leaves.length := by simp [sub12, BinTree.leaves, hrc₁]; omega
-      have hk_dom : k < domTree.leaves.length := by
-        simp [domTree, sub12, BinTree.leaves, hrc₁]; omega
-      have hdom_idx : domTree.leaves[k]'hk_dom = false :: false :: (rc₁.leaves[k]'hk_rc) := by
-        rw [BinTree.getElem_leaves_node_left sub12 rc₃ hk_sub12 hk_dom,
-          BinTree.getElem_leaves_node_left rc₁ rc₂ hk_rc hk_sub12]
-      have hk_L12 : k < (L₁ ++ L₂).length := by simp; omega
-      have hB_idx : B[k]'(hdom_len ▸ hk_dom) = T[i.1]'i.2 := by
-        change ((L₁ ++ L₂) ++ L₃)[k]'(hdom_len ▸ hk_dom) = _
-        rw [List.getElem_append_left hk_L12, List.getElem_append_left hk_lt, hk_eq]
-      refine ⟨prepend (domTree.leaves[k]'hk_dom) θ, ?_, ?_⟩
-      · rw [hdom_idx]; exact ⟨prepend (rc₁.leaves[k]'hk_rc) θ, rfl⟩
-      · rw [hg k hk_dom θ, hB_idx]
-  · ext ζ
-    constructor
-    · rintro ⟨ξ, ⟨η, rfl⟩, rfl⟩
-      obtain ⟨j, hj, _⟩ := isCompleteCode_leaves rc₂ η
-      obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hj
-      have hj_lt_L₂ : j.1 < L₂.length := hrc₂ ▸ j.2
-      have hj_sub12 : L₁.length + j.1 < sub12.leaves.length := by
-        simpa only [sub12, BinTree.leaves, List.length_append, List.length_map, hrc₁, hrc₂,
-          Nat.add_lt_add_iff_left] using hj_lt_L₂
-      have hj_dom : L₁.length + j.1 < domTree.leaves.length := by
-        simp [domTree, sub12, BinTree.leaves, hrc₁, hrc₂]; omega
-      have hge_rc1 : rc₁.leaves.length ≤ L₁.length + j.1 := by omega
-      have hdom_idx : domTree.leaves[L₁.length + j.1]'hj_dom =
-          false :: true :: (rc₂.leaves[j.1]'j.2) := by
-        rw [BinTree.getElem_leaves_node_left sub12 rc₃ hj_sub12 hj_dom,
-          BinTree.getElem_leaves_node_right rc₁ rc₂ hge_rc1 hj_sub12]
-        congr 2
-        exact getElem_congr_idx rc₂.leaves (by omega) _ j.2
-      have hj_L12 : L₁.length + j.1 < (L₁ ++ L₂).length := by
-        simpa only [List.length_append, Nat.add_lt_add_iff_left] using hj_lt_L₂
-      have hB_idx : B[L₁.length + j.1]'(hdom_len ▸ hj_dom) = L₂[j.1]'hj_lt_L₂ := by
-        change ((L₁ ++ L₂) ++ L₃)[L₁.length + j.1]'(hdom_len ▸ hj_dom) = _
-        rw [List.getElem_append_left hj_L12, List.getElem_append_right (Nat.le_add_right _ _)]
-        exact getElem_congr_idx L₂ (Nat.add_sub_cancel_left _ _) _ hj_lt_L₂
-      have hpre : prepend [false, true] η = prepend (domTree.leaves[L₁.length + j.1]'hj_dom) θ := by
-        rw [hdom_idx, ← hθ]; rfl
-      rw [hpre, hg (L₁.length + j.1) hj_dom θ, hB_idx]
-      obtain ⟨hmem_T, hin⟩ := List.mem_filter.mp (List.getElem_mem hj_lt_L₂)
-      exact (hin2_iff _ hmem_T θ).mpr hin
-    · intro hζ
-      obtain ⟨i, hi, _⟩ := hT_code ζ
-      obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-      have hin : in2 (T[i.1]'i.2) = true := (hin2_iff _ (List.getElem_mem i.2) θ).mp hζ
-      obtain ⟨k, hk_lt, hk_eq⟩ := List.getElem_of_mem
-        (List.mem_filter.mpr ⟨List.getElem_mem i.2, hin⟩ : (T[i.1]'i.2) ∈ L₂)
-      have hk_rc : k < rc₂.leaves.length := hrc₂.symm ▸ hk_lt
-      have hk_sub12 : L₁.length + k < sub12.leaves.length := by
-        simp [sub12, BinTree.leaves, hrc₁, hrc₂]; omega
-      have hk_dom : L₁.length + k < domTree.leaves.length := by
-        simp [domTree, sub12, BinTree.leaves, hrc₁, hrc₂]; omega
-      have hge_rc1 : rc₁.leaves.length ≤ L₁.length + k := by omega
-      have hdom_idx : domTree.leaves[L₁.length + k]'hk_dom =
-          false :: true :: (rc₂.leaves[k]'hk_rc) := by
-        rw [BinTree.getElem_leaves_node_left sub12 rc₃ hk_sub12 hk_dom,
-          BinTree.getElem_leaves_node_right rc₁ rc₂ hge_rc1 hk_sub12]
-        congr 2
-        exact getElem_congr_idx rc₂.leaves (by omega) _ hk_rc
-      have hk_L12 : L₁.length + k < (L₁ ++ L₂).length := by
-        simpa only [List.length_append, Nat.add_lt_add_iff_left] using hk_lt
-      have hB_idx : B[L₁.length + k]'(hdom_len ▸ hk_dom) = T[i.1]'i.2 := by
-        change ((L₁ ++ L₂) ++ L₃)[L₁.length + k]'(hdom_len ▸ hk_dom) = _
-        rw [List.getElem_append_left hk_L12, List.getElem_append_right (Nat.le_add_right _ _),
-          ← hk_eq]
-        exact getElem_congr_idx L₂ (Nat.add_sub_cancel_left _ _) _ hk_lt
-      refine ⟨prepend (domTree.leaves[L₁.length + k]'hk_dom) θ, ?_, ?_⟩
-      · rw [hdom_idx]; exact ⟨prepend (rc₂.leaves[k]'hk_rc) θ, rfl⟩
-      · rw [hg (L₁.length + k) hk_dom θ, hB_idx]
+  refine ⟨g, image_cyl_eq_of_filter hT_code hin1_iff g [false, false] rc₁ hrc₁ ?_,
+    image_cyl_eq_of_filter hT_code hin2_iff g [false, true] rc₂ hrc₂ ?_⟩
+  · intro j hj θ
+    have hj_lt_L₁ : j < L₁.length := hrc₁ ▸ hj
+    have hj_sub12 : j < sub12.leaves.length := by omega
+    have hj_dom : j < domTree.leaves.length := by omega
+    have hdom_idx : domTree.leaves[j]'hj_dom = false :: false :: (rc₁.leaves[j]'hj) := by
+      rw [BinTree.getElem_leaves_node_left sub12 rc₃ hj_sub12 hj_dom,
+        BinTree.getElem_leaves_node_left rc₁ rc₂ hj hj_sub12]
+    have hj_L12 : j < (L₁ ++ L₂).length := by simp only [List.length_append]; omega
+    have hB_idx : B[j]'(hdom_len ▸ hj_dom) = L₁[j]'hj_lt_L₁ := by
+      change ((L₁ ++ L₂) ++ L₃)[j]'(hdom_len ▸ hj_dom) = _
+      rw [List.getElem_append_left hj_L12, List.getElem_append_left hj_lt_L₁]
+    change g.1 (prepend (false :: false :: (rc₁.leaves[j]'hj)) θ) = _
+    rw [← hdom_idx, hg j hj_dom θ, hB_idx]
+  · intro j hj θ
+    have hj_lt_L₂ : j < L₂.length := hrc₂ ▸ hj
+    have hj_sub12 : L₁.length + j < sub12.leaves.length := by omega
+    have hj_dom : L₁.length + j < domTree.leaves.length := by omega
+    have hge_rc1 : rc₁.leaves.length ≤ L₁.length + j := by omega
+    have hdom_idx : domTree.leaves[L₁.length + j]'hj_dom =
+        false :: true :: (rc₂.leaves[j]'hj) := by
+      rw [BinTree.getElem_leaves_node_left sub12 rc₃ hj_sub12 hj_dom,
+        BinTree.getElem_leaves_node_right rc₁ rc₂ hge_rc1 hj_sub12]
+      exact congrArg (fun word => false :: true :: word)
+        (getElem_congr_idx rc₂.leaves (show L₁.length + j - rc₁.leaves.length = j by
+          rw [hrc₁, Nat.add_sub_cancel_left]) _ hj)
+    have hj_L12 : L₁.length + j < (L₁ ++ L₂).length := by
+      simpa only [List.length_append, Nat.add_lt_add_iff_left] using hj_lt_L₂
+    have hB_idx : B[L₁.length + j]'(hdom_len ▸ hj_dom) = L₂[j]'hj_lt_L₂ := by
+      change ((L₁ ++ L₂) ++ L₃)[L₁.length + j]'(hdom_len ▸ hj_dom) = _
+      rw [List.getElem_append_left hj_L12, List.getElem_append_right (Nat.le_add_right _ _)]
+      exact getElem_congr_idx L₂ (Nat.add_sub_cancel_left _ _) _ hj_lt_L₂
+    change g.1 (prepend (false :: true :: (rc₂.leaves[j]'hj)) θ) = _
+    rw [← hdom_idx, hg (L₁.length + j) hj_dom θ, hB_idx]
 
 /-! ### Part 3: Proposition 1 — `thompsonSubshift = Set.range Φ` Is a Non-Trivial `V`-SFT -/
 

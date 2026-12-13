@@ -9,6 +9,8 @@ public import LeanPool.MinimalSubshift.Defs
 public import LeanPool.MinimalSubshift.ThompsonVBase
 public import LeanPool.MinimalSubshift.ThompsonVGen
 
+-- Modified by Lean Pool contributors for this port.
+
 /-! # The prefix-code model of Thompson's group V -/
 
 @[expose] public section

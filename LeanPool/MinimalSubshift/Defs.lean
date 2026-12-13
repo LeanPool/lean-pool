@@ -11,6 +11,8 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Order
 
+-- Modified by Lean Pool contributors for this port.
+
 /-! # Subshifts and finite local constraints on groups -/
 
 @[expose] public section

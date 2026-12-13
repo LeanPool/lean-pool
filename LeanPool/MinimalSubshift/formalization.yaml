@@ -56,9 +56,9 @@ status:
 automation:
   methods:
   - method: other
-  notes: The upstream README and formalization.yaml credit Gemini and Claude with
-    extensive assistance on proof search and Lean formalization under Linh V. H. Le's
-    direction.
+  notes: The upstream README discloses extensive AI assistance. The upstream
+    formalization.yaml names Gemini and Claude for proof search and Lean formalization
+    under Linh V. H. Le's direction.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.

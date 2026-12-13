@@ -10,6 +10,8 @@ public import LeanPool.MinimalSubshift.ThompsonV
 public import LeanPool.MinimalSubshift.ThompsonSFT
 public import LeanPool.MinimalSubshift.GroupK
 
+-- Modified by Lean Pool contributors for this port.
+
 /-! # The minimal subshift on a semidirect product -/
 
 @[expose] public section

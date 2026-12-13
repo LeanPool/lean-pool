@@ -12,6 +12,8 @@ public import Mathlib.Basic.Countable.Basic
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.GroupTheory.SemidirectProduct
 
+-- Modified by Lean Pool contributors for this port.
+
 /-! # The wandering subgroup and the semidirect product -/
 
 @[expose] public section
