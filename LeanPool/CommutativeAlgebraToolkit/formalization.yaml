@@ -23,7 +23,10 @@ project:
     2 ≠ 0 in K, and the Vandermonde product ∏_{i<j} (Xᵢ − Xⱼ) itself is when 2 = 0 in K.
     For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
     vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for
-    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x.
+    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x. Two linear maps g and h
+    from a projective module P to a module X have the same range exactly when (g, 0)
+    and (h, 0) differ by an automorphism of P × P, which can be taken to be a product
+    of four block unitriangular automorphisms.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -36,6 +39,7 @@ classification:
   - 11C08
   - 13A50
   - 20F05
+  - 13C10
 sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
@@ -66,6 +70,11 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/00a05570e63b1257ee1dd3b4536be3c8c6d22f19/Literature/Combinatorics/Alderliefste2612_00481Envelope.lean
   relationship: adapts
   note: Source of the unimodular presentation adaptation, including the modulus-one extension.
+- name: GrothendieckArchivesProofs surjective towers proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/32889970a497038421616c000bc88039261f49e5/Literature/RingTheory/Alderliefste2612_00979SurjectiveTowers.lean
+  relationship: adapts
+  note: Source of the four block operations and of the same-range automorphism, generalized
+    here to rings that need not be commutative and completed by the converse.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -87,6 +96,9 @@ status:
   - declaration: MvPolynomial.isUnit_or_associated_vandermonde_sq_of_dvd
   - declaration: Unimodular.exists_addMonoidHom_int
   - declaration: Unimodular.map_neg_of_add
+  - declaration: LinearMap.range_eq_range_iff_exists_linearEquiv_prod
+  - declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
+  - declaration: LinearMap.comp_fst_comp_prodShearSwap
 automation:
   methods:
   - method: other

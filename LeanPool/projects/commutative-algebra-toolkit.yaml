@@ -20,7 +20,10 @@ summary: A collection of general results in commutative algebra and neighbouring
   e₁, …, eₘ when 2 ≠ 0 in K, and the Vandermonde product ∏_{i<j} (Xᵢ − Xⱼ) itself is when 2 = 0
   in K. For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
   vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for every
-  basis (x, y) of R² is isomorphic to R² by [x] ↦ x.
+  basis (x, y) of R² is isomorphic to R² by [x] ↦ x. Two linear maps g and h from a projective
+  module P to a module X have the same range exactly when (g, 0) and (h, 0) differ by an
+  automorphism of P × P, which can be taken to be a product of four block unitriangular
+  automorphisms.
 branch: commutative algebra
 entry_module: LeanPool.CommutativeAlgebraToolkit
 authors:
@@ -48,6 +51,7 @@ main_declarations:
 - Unimodular.ker_sum_int
 - Unimodular.ker_sum_zmod
 - Unimodular.ker_sum_field
+- LinearMap.range_eq_range_iff_exists_linearEquiv_prod
 main_results:
 - declaration: Polynomial.intValuedBasis
   informal: The binomial polynomials X choose n, for n ≥ 0, form a basis over ℤ of the
@@ -113,6 +117,21 @@ main_results:
 - declaration: Unimodular.map_neg_of_add
   informal: Over any commutative ring, if φ(x + y) = φ(x) + φ(y) for every basis (x, y) of R²,
     then φ(−x) = −φ(x) for every unimodular x.
+- declaration: LinearMap.range_eq_range_iff_exists_linearEquiv_prod
+  informal: Over a ring R, for a projective module P and linear maps g and h from P to X, the
+    ranges of g and h are equal if and only if (g ∘ pr₁) ∘ e = h ∘ pr₁ for some automorphism e
+    of P × P, where pr₁ is the first projection of P × P onto P.
+  source_ref: Alderliefste, "Uniform presentation bounds on surjective towers",
+    hexagon:2612.00979v1 (https://hexagonmath.org/2612.00979v1), Lemma 2.1, the elementary
+    operations of one step, for an arbitrary projective module.
+- declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
+  informal: If P is projective and g, h from P to X have the same range, there are
+    endomorphisms B, C of P (with g B = h and h C = g) such that the composite of the four shears
+    (x, y) ↦ (x − y, y) ↦ (x − y, x) ↦ (x − y, x − C(x − y)) ↦ (x − y + B(x − C(x − y)), …)
+    of P × P carries (g ∘ pr₁) to (h ∘ pr₁).
+- declaration: LinearMap.comp_fst_comp_prodShearSwap
+  informal: For linear maps g, h from P to X and endomorphisms B, C of P with g B = h and
+    h C = g, the composite of the four shears above carries (g ∘ pr₁) to (h ∘ pr₁).
 tags:
 - commutative-algebra
 - integer-valued-polynomials
@@ -126,3 +145,4 @@ msc:
 - 11C08
 - 13A50
 - 20F05
+- 13C10

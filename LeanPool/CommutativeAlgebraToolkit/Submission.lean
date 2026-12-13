@@ -12,6 +12,7 @@ public import LeanPool.CommutativeAlgebraToolkit.InjectiveIffDivisible
 public import LeanPool.CommutativeAlgebraToolkit.IsNoetherianRingIffFinitePresentation
 public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
+public import LeanPool.CommutativeAlgebraToolkit.ProjectiveSameRange
 public import LeanPool.CommutativeAlgebraToolkit.UnimodularPresentation
 public import LeanPool.CommutativeAlgebraToolkit.VandermondeIrreducible
 meta import LeanPoolLinters.Challenge
@@ -156,3 +157,12 @@ public theorem problem_ker_sum_zmod :
 public theorem problem_ker_sum_field.{u_1} :
     ∀ (K : Type u_1) [Field K], (Unimodular.sum K).ker = Unimodular.relations K :=
   _root_.Unimodular.ker_sum_field
+
+public theorem problem_range_eq_range_iff_exists_linearEquiv_prod.{u_1, u_2, u_3} :
+    ∀ {R : Type u_1} {P : Type u_2} {X : Type u_3} [Ring R] [AddCommGroup P]
+      [Module R P] [AddCommGroup X] [Module R X]
+      [Module.Projective R P] {g h : P →ₗ[R] X},
+      LinearMap.range g = LinearMap.range h ↔
+        ∃ e : (P × P) ≃ₗ[R] (P × P),
+          (g ∘ₗ LinearMap.fst R P P) ∘ₗ e.toLinearMap = h ∘ₗ LinearMap.fst R P P :=
+  _root_.LinearMap.range_eq_range_iff_exists_linearEquiv_prod

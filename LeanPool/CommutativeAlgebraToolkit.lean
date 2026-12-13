@@ -24,6 +24,7 @@ public import LeanPool.CommutativeAlgebraToolkit.NoetherianIsOpenOfStableUnderGe
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIntegerValued
 public import LeanPool.CommutativeAlgebraToolkit.PolynomialIsCoprimeX
 public import LeanPool.CommutativeAlgebraToolkit.PrimaryComponentInjective
+public import LeanPool.CommutativeAlgebraToolkit.ProjectiveSameRange
 public import LeanPool.CommutativeAlgebraToolkit.RatSmulMemIndivisible
 public import LeanPool.CommutativeAlgebraToolkit.ResultantProdXSubC
 public import LeanPool.CommutativeAlgebraToolkit.SemilocalStableRange
@@ -45,7 +46,8 @@ Main declarations: `Polynomial.intValuedBasis`, `Polynomial.exists_eq_sum_intCas
   `Module.FinitePresentation.piRightHom_bijective`, `Submodule.IsAssociatedPrime.comap_eq_of_flat`,
   `MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde_sq`,
   `MvPolynomial.irreducible_esymmAlgEquiv_symm_vandermonde`, `Unimodular.ker_sum_int`,
-  `Unimodular.ker_sum_zmod`, `Unimodular.ker_sum_field`
+  `Unimodular.ker_sum_zmod`, `Unimodular.ker_sum_field`,
+  `LinearMap.range_eq_range_iff_exists_linearEquiv_prod`
 Tags: commutative-algebra, integer-valued-polynomials, injective-modules, hasse-derivatives
-MSC: 13C11, 13E05, 13F20, 13N15, 11C08, 13A50, 20F05
+MSC: 13C11, 13E05, 13F20, 13N15, 11C08, 13A50, 20F05, 13C10
 -/
