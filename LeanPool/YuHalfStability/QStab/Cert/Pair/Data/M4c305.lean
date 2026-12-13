@@ -8,7 +8,7 @@ Authors: Google Research
 
 module
 
-public import LeanPool.YuHalfStability.QStab.Cert.Pair.Leaf
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3DataCache
 
 /-!
 # Pair certificate data: Stage B cell 4 (`QStab.Sec9.cell 4`), Case 3, part 6/6
@@ -21,7 +21,7 @@ of the bisection tree of the Case 3 root box (`QStab.Cert.Pair.checkTree`); 34 t
 
 namespace QStab.Cert.Pair.Data
 
-open QStab.Cert.Pair PTree
+open QStab.Cert.Pair PTree QStab.Cert.Pair.Case3Cache
 
 theorem M4c3_0178 :
     checkTree (evB3 (cqB 4)) (sp 1 (sp 1 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 (sp 1 lf lf) lf)
@@ -31,6 +31,7 @@ theorem M4c3_0178 :
       2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf))
       (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9412523221204336640, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0179 :
@@ -42,6 +43,7 @@ theorem M4c3_0179 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       0 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9412523221204336640, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0180 :
@@ -51,6 +53,7 @@ theorem M4c3_0180 :
       2 (sp 0 lf lf) (sp 1 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf
       lf))))))
       ⟨9583660007044415488, 171136785840078848, 0, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0181 :
@@ -63,6 +66,7 @@ theorem M4c3_0181 :
       (sp 2 lf lf) (sp 2 lf lf)))) (sp 0 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf
       lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))))))
       ⟨9583660007044415488, 171136785840078848, 2738188573441261568, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0182 :
@@ -74,6 +78,7 @@ theorem M4c3_0182 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9583660007044415488, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0183 :
@@ -84,6 +89,7 @@ theorem M4c3_0183 :
       2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf))
       (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9583660007044415488, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0184 :
@@ -95,6 +101,7 @@ theorem M4c3_0184 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp
       1 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9583660007044415488, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0185 :
@@ -106,6 +113,7 @@ theorem M4c3_0185 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9754796792884494336, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0186 :
@@ -116,6 +124,7 @@ theorem M4c3_0186 :
       (sp 2 lf lf)))) (sp 1 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp
       2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9754796792884494336, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0187 :
@@ -127,6 +136,7 @@ theorem M4c3_0187 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp
       1 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9754796792884494336, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0188 :
@@ -135,6 +145,7 @@ theorem M4c3_0188 :
       lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf (sp 0 lf lf)))
       (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9925933578724573184, 171136785840078848, 0, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0189 :
@@ -147,6 +158,7 @@ theorem M4c3_0189 :
       lf)))) (sp 0 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2
       lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))))))
       ⟨9925933578724573184, 171136785840078848, 2738188573441261568, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0190 :
@@ -158,6 +170,7 @@ theorem M4c3_0190 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9925933578724573184, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0191 :
@@ -168,6 +181,7 @@ theorem M4c3_0191 :
       lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))) (sp 1 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf)
       (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9925933578724573184, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0192 :
@@ -179,6 +193,7 @@ theorem M4c3_0192 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp
       1 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨9925933578724573184, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0193 :
@@ -190,6 +205,7 @@ theorem M4c3_0193 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10097070364564652032, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0194 :
@@ -200,6 +216,7 @@ theorem M4c3_0194 :
       lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))) (sp 1 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf)
       (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10097070364564652032, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0195 :
@@ -211,6 +228,7 @@ theorem M4c3_0195 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp
       1 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10097070364564652032, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0196 :
@@ -219,6 +237,7 @@ theorem M4c3_0196 :
       lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp
       2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10268207150404730880, 171136785840078848, 0, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0197 :
@@ -231,6 +250,7 @@ theorem M4c3_0197 :
       0 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp
       2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))))))
       ⟨10268207150404730880, 171136785840078848, 2738188573441261568, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0198 :
@@ -242,6 +262,7 @@ theorem M4c3_0198 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10268207150404730880, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0199 :
@@ -252,6 +273,7 @@ theorem M4c3_0199 :
       2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))) (sp 1 (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf
       lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10268207150404730880, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0200 :
@@ -263,6 +285,7 @@ theorem M4c3_0200 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp
       1 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10268207150404730880, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0201 :
@@ -274,6 +297,7 @@ theorem M4c3_0201 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10439343936244809728, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0202 :
@@ -285,6 +309,7 @@ theorem M4c3_0202 :
       2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 0 (sp 2 lf lf) (sp 2 lf
       lf))))))
       ⟨10439343936244809728, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0203 :
@@ -296,6 +321,7 @@ theorem M4c3_0203 :
       (sp 1 (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf)
       (sp 2 lf lf)) (sp 1 (sp 2 (sp 2 lf lf) (sp 0 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))))))
       ⟨10439343936244809728, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0204 :
@@ -304,6 +330,7 @@ theorem M4c3_0204 :
       lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp
       2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10610480722084888576, 171136785840078848, 0, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0205 :
@@ -316,6 +343,7 @@ theorem M4c3_0205 :
       (sp 2 (sp 2 lf lf) (sp 0 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 0 (sp 2 lf lf) (sp 2 lf
       lf)) (sp 2 (sp 2 lf lf) (sp 0 lf lf)))))))
       ⟨10610480722084888576, 171136785840078848, 2738188573441261568, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0206 :
@@ -327,6 +355,7 @@ theorem M4c3_0206 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10610480722084888576, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0207 :
@@ -338,6 +367,7 @@ theorem M4c3_0207 :
       lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp
       2 lf lf))))))
       ⟨10610480722084888576, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0208 :
@@ -350,6 +380,7 @@ theorem M4c3_0208 :
       (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 (sp 2 lf lf) (sp 0 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp
       2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))))))
       ⟨10610480722084888576, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0209 :
@@ -361,6 +392,7 @@ theorem M4c3_0209 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp
       2 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10781617507924967424, 85568392920039424, 5476377146882523136, 1369094286720630784, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0210 :
@@ -372,6 +404,7 @@ theorem M4c3_0210 :
       (sp 2 lf lf) (sp 2 lf lf)) (sp 1 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 1 (sp 2 lf lf) (sp 2 lf lf)) (sp
       1 (sp 2 lf lf) (sp 2 lf lf))))))
       ⟨10781617507924967424, 85568392920039424, 8214565720323784704, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 theorem M4c3_0211 :
@@ -385,6 +418,7 @@ theorem M4c3_0211 :
       1 (sp 2 (sp 2 lf lf) (sp 2 lf lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf))) (sp 1 (sp 2 (sp 2 lf lf) (sp 2 lf
       lf)) (sp 2 (sp 2 lf lf) (sp 2 lf lf)))))))
       ⟨10781617507924967424, 85568392920039424, 9583660007044415488, 684547143360315392, 1756403854674493440, 454863562364420096⟩ = true := by
+  rw [← checkTreeCase3_eq]
   decide +kernel
 
 end QStab.Cert.Pair.Data

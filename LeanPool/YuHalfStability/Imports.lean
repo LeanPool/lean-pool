@@ -52,6 +52,17 @@ public import LeanPool.YuHalfStability.QStab.Cert.Pair.Assembly
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Ball
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.BallSound
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.BoxBridge
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3DataCache
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Evaluator
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Lookup
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows0
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows1
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows2
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows3
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows4
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows5
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows6
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Case3Rows7
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Data.M0c100
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Data.M0c101
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Data.M0c200
