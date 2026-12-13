@@ -1,0 +1,56 @@
+slug: critical-kpz
+title: Construction and convergence of the critical two-dimensional KPZ process
+summary: >-
+  Constructs the critical two-dimensional stochastic heat flow for each fixed critical
+  parameter. Proves that the associated KPZ field is measurable with respect to the heat
+  flow and is locally in every negative Sobolev space. The heat-kernel regularizations
+  converge in probability in localized negative Sobolev seminorms and in finite
+  Lᵖ against smooth compactly supported tests. The lattice fields for planar simple random
+  walk with independent standard Gaussian disorder converge jointly in law at finitely
+  many positive times and bounded continuous initial conditions.
+branch: stochastic partial differential equations
+entry_module: LeanPool.CriticalKPZ
+authors:
+- Scott Armstrong
+- Ahmed Bou-Rabee
+source:
+  title: The Critical 2D KPZ Process
+  arxiv: '2610.31614v1'
+  url: https://github.com/scottnarmstrong/Critical2DKPZ/tree/f1c98dacb2a83737096bd976019dfa2c5986ee5a
+  github_repo: scottnarmstrong/Critical2DKPZ
+  commit: f1c98dacb2a83737096bd976019dfa2c5986ee5a
+  announcement_url: https://x.com/scottnarmstrong/status/2114387112820670885
+  announcement_date: '2026-10-25T16:02:25Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream README credits AI agents for the proofs under Scott Armstrong's
+  supervision. Scott Armstrong is the upstream citation author. Ahmed Bou-Rabee
+  is credited in the imported lattice and analysis source headers.
+main_declarations:
+- Critical2DKPZ.Provider.exists_isCriticalSHF
+- Critical2DKPZ.Provider.criticalKPZ_main
+main_results:
+- declaration: Critical2DKPZ.Provider.exists_isCriticalSHF
+  informal: >-
+    For every real parameter there is a critical stochastic heat flow in the
+    Gaussian directed-polymer approximation sense of Theorem A.
+- declaration: Critical2DKPZ.Provider.criticalKPZ_main
+  informal: >-
+    For every such heat flow there is a heat-flow-measurable critical KPZ field.
+    At any positive time and bounded continuous initial condition it belongs
+    almost surely to every local negative Sobolev class. Spatial regularizations
+    converge in probability in localized negative Sobolev seminorms and in every
+    finite Lᵖ against test functions. The lattice fields converge jointly in law
+    in products of local negative Sobolev spaces at finitely many times and
+    initial conditions, as in Theorem 1.2 and Remark 6.5.
+tags:
+- kpz
+- stochastic-heat-flow
+- directed-polymers
+- convergence-in-distribution
+msc:
+- 60H17
+- 60G60
+- 82D60
