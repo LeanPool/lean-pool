@@ -4,9 +4,9 @@ summary: >-
   Proves finiteness up to scalar of the logical transversal operations of a finite
   quantum code that detects every single-site error. If the code has dimension at
   least two, a logical unitary stays a positive distance from every transversal
-  logical operation even after arbitrary rescaling. The proof uses an open subgroup
-  of a compact product of unitary groups and applies to transversal gates across
-  several code blocks.
+  logical operation even after arbitrary rescaling. The scalar-action subgroup is
+  open in the compact group of logical transversal gates. The argument also applies
+  to transversal gates across several code blocks.
 branch: quantum information
 entry_module: LeanPool.EastinKnill
 authors:
@@ -35,13 +35,19 @@ main_results:
   source_ref: Eastin and Knill (2009), Equation (1) and Lemma 1.
 - declaration: EastinKnill.finitely_many_logical_gates
   informal: If a code detects every single-site error, logical transversal gates have only finitely many actions on the code up to scalar.
-  source_ref: Eastin and Knill (2009), Theorem 1 and its proof, with the scalar freedom made explicit.
+  source_ref: Eastin and Knill (2009), Theorem 1 and its proof. Blore's Lean formulation makes
+    scalar freedom explicit.
 - declaration: EastinKnill.eastin_knill
   informal: For a code of rank at least two detecting every single-site error, some logical unitary is at uniformly positive entrywise distance on the code from every rescaled logical transversal gate.
-  source_ref: Eastin and Knill (2009), Theorem 1.
+  source_ref: Eastin and Knill (2009), Theorem 1 for non-universality. The uniform entrywise gap
+    over arbitrary complex rescalings is Blore's Lean formulation of that conclusion.
 - declaration: EastinKnill.eastin_knill_transversal
-  informal: The finiteness and non-universality conclusions hold for gates transversal across several code blocks detecting all single-site errors, with the same rank requirement for non-universality.
-  source_ref: Eastin and Knill (2009), Corollary 1.
+  informal: Gates transversal across code blocks that detect all single-site errors have finitely
+    many logical actions up to scalar for any combined code rank. If the combined rank is at least
+    two, the uniform entrywise separation conclusion also holds.
+  source_ref: Eastin and Knill (2009), Corollary 1 for non-universality. Blore's Lean formulation
+    applies the phase-corrected finiteness argument to the transversal parts without a rank
+    hypothesis and gives the uniform entrywise gap on the combined code.
 tags:
 - quantum-information
 - quantum-error-correction

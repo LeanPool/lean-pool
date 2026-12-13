@@ -89,13 +89,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → Type*} [∀ i, F
 
 /-- A code of dimension at least two contains two nonzero orthogonal vectors. -/
 lemma exists_code_vectors {n : Type*} [Fintype n] {P : Matrix n n ℂ}
-    (hP : IsCodeProjector P) (hdim : 2 ≤ P.rank) :
+    (hP : IsIdempotentElem P) (hdim : 2 ≤ P.rank) :
     ∃ a w : n → ℂ, P *ᵥ a = a ∧ P *ᵥ w = w ∧ a ≠ 0 ∧ w ≠ 0 ∧ star a ⬝ᵥ w = 0 := by
   classical
   set R := LinearMap.range P.mulVecLin
   have hR : ∀ r ∈ R, P *ᵥ r = r := by
     rintro _ ⟨u, rfl⟩
-    rw [mulVecLin_apply, mulVec_mulVec, hP.mul_self]
+    rw [mulVecLin_apply, mulVec_mulVec, hP.eq]
   have hfin : 1 < Module.finrank ℂ R := hdim
   obtain ⟨x, hx⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (by omega : 0 < Module.finrank ℂ R)
   obtain ⟨y, hxy⟩ := exists_linearIndependent_pair_of_one_lt_finrank hfin hx
@@ -124,18 +124,18 @@ lemma exists_pos_forall_le {α : Type*} {S : Set α} (hS : S.Finite) (f : α →
     exact ⟨f x, hf x hx, hmin⟩
   · exact ⟨1, one_pos, fun x hx => (hs ⟨x, hx⟩).elim⟩
 
-/-- **The Eastin–Knill theorem.** For a code of dimension at least two that detects every error
-on a single site, the logical transversal gates are not universal: some logical unitary `V`
-stays a positive distance `ε`, in some matrix entry, from every logical transversal gate times
-every scalar, on the code. -/
-theorem eastin_knill_aux (P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ) (hP : IsCodeProjector P)
+/-- Eastin and Knill's Theorem 1 proves non-universality for a code of dimension at least two
+that detects every single-site error. Blore's Lean formulation finds a logical unitary `V` and
+a uniform `ε > 0` such that the difference between the code action of `V` and that of any
+complex rescaling of any logical transversal gate has a matrix entry of norm at least `ε`. -/
+theorem eastin_knill (P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ) (hP : IsCodeProjector P)
     (hdet : DetectsSingleSiteErrors P) (hdim : 2 ≤ P.rank) :
     ∃ V ∈ Matrix.unitaryGroup ((i : ι) → X i) ℂ, V * P = P * V ∧
       ∃ ε > 0, ∀ g, IsLogical P g → ∀ z : ℂ, ∃ x y,
         ε ≤ ‖(z • (transversal g * P) - V * P) x y‖ := by
   classical
-  obtain ⟨S, hSfin, -, hS⟩ := finitely_many_logical_gates_aux P hP hdet
-  obtain ⟨a, w, haP, hwP, ha, hw, horth⟩ := exists_code_vectors hP hdim
+  obtain ⟨S, hSfin, -, hS⟩ := finitely_many_logical_gates P hP hdet
+  obtain ⟨a, w, haP, hwP, ha, hw, horth⟩ := exists_code_vectors hP.isIdempotentElem hdim
   -- `N` rotations by distinct roots of unity
   set N := S.ncard + 1 with hN
   have hN0 : N ≠ 0 := by omega
@@ -188,7 +188,7 @@ theorem eastin_knill_aux (P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ) 
   have hgood : ∀ k ∈ S, ∀ c : ℂ, rotation a (t j) * P ≠ c • M k := fun k hk c h =>
     hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _, k, hk, c, h⟩)
   set V := rotation a (t j)
-  refine ⟨V, rotation_mem_unitaryGroup ha (ht j), rotation_commute hP.conjTranspose_eq haP _, ?_⟩
+  refine ⟨V, rotation_mem_unitaryGroup ha (ht j), rotation_commute hP.isSelfAdjoint haP _, ?_⟩
   -- the distance from `V P` to each line is positive
   set L : Gates X → Submodule ℂ (Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ) :=
     fun k => Submodule.span ℂ {M k}

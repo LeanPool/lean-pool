@@ -77,7 +77,7 @@ theorem exists_transversal_mul_eq_smul {P : Matrix ((i : ι) → X i) ((i : ι) 
     (h2 : ∀ i, ‖((g i : Matrix (X i) (X i) ℂ) - 1)‖ < 2)
     (hsum : ∑ i, ‖argSelfAdjoint (g i)‖ < π) :
     ∃ z : ℂ, transversal g * P = z • P := by
-  set H : (i : ι) → Matrix (X i) (X i) ℂ := fun i => (argSelfAdjoint (g i) : _) with hH
+  set H : (i : ι) → Matrix (X i) (X i) ℂ := fun i => (argSelfAdjoint (g i) : _)
   have hgi : ∀ i, (g i : Matrix (X i) (X i) ℂ) = exp (Complex.I • H i) := by
     intro i
     have := congrArg Subtype.val (expUnitary_argSelfAdjoint (A := Matrix (X i) (X i) ℂ) (h2 i))
@@ -111,7 +111,7 @@ theorem exists_transversal_mul_eq_smul {P : Matrix ((i : ι) → X i) ((i : ι) 
   have hcomm : Commute (transversal g) P := hg
   have hcomm' : Commute (star (transversal g)) P := by
     have := hcomm.star_star
-    rwa [star_eq_conjTranspose P, hP.conjTranspose_eq] at this
+    rwa [hP.isSelfAdjoint.star_eq] at this
   have hHsP : Commute Hs P := by
     rw [hcfc]
     exact Commute.cfc hcomm hcomm' _
@@ -121,7 +121,7 @@ theorem exists_transversal_mul_eq_smul {P : Matrix ((i : ι) → X i) ((i : ι) 
     rw [hHs, Finset.mul_sum, Finset.sum_mul, Finset.sum_smul]
     exact Finset.sum_congr rfl fun i _ => hc i
   have hHP : Hs * P = (∑ i, c i) • P := by
-    rw [← hPHP, ← hP.mul_self, ← mul_assoc, hHsP.eq, hP.mul_self]
+    rw [← hPHP, ← hP.isIdempotentElem.eq, ← mul_assoc, hHsP.eq, hP.isIdempotentElem.eq]
   refine ⟨NormedSpace.exp (Complex.I * ∑ i, c i), ?_⟩
   rw [hT]
   apply exp_mul_of_mul_eq_smul

@@ -5,9 +5,9 @@ project:
   description: Proves finiteness up to scalar of the logical transversal operations
     of a finite quantum code that detects every single-site error. If the code has
     dimension at least two, a logical unitary stays a positive distance from every
-    transversal logical operation even after arbitrary rescaling. The proof uses an
-    open subgroup of a compact product of unitary groups and applies to transversal
-    gates across several code blocks.
+    transversal logical operation even after arbitrary rescaling. The scalar-action
+    subgroup is open in the compact group of logical transversal gates. The argument
+    also applies to transversal gates across several code blocks.
   authors:
   - Zayn Blore
   license: Apache-2.0
@@ -22,13 +22,16 @@ sources:
   - Bryan Eastin
   - Emanuel Knill
   relationship: formalizes
-  note: Equation (1), Lemma 1, Theorem 1 and Corollary 1. The port uses the open scalar-action
-    subgroup of the compact product group.
+  note: Equation (1), Lemma 1, Theorem 1 and Corollary 1. Theorem 1 and Corollary 1 state
+    non-universality for nontrivial codes. The scalar-action subgroup in the port is open in the
+    compact group of logical transversal gates.
 related_formalizations:
 - name: zblore/eastin-knill-lean
   id: https://github.com/zblore/eastin-knill-lean/tree/bbdd876e794a6137ae2fdcc35cf4d88a15dd346a
   relationship: adapts
-  note: 'Source revision recorded on import: bbdd876e794a6137ae2fdcc35cf4d88a15dd346a.'
+  note: Blore's Lean formulation gives a uniform entrywise gap over arbitrary complex rescalings.
+    For multiple blocks, it applies phase-corrected finiteness to the transversal parts without a
+    rank hypothesis. Source revision bbdd876e794a6137ae2fdcc35cf4d88a15dd346a.
 - name: Transversal diagonal gates
   id: https://github.com/xh-xihe/sslp-classification/blob/6b5249a620b8cb451e4fec4a675be72182356e3d/MainTheory/EastinKnill.lean
   relationship: independent

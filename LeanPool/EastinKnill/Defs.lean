@@ -5,9 +5,12 @@ Authors: Zayn Blore
 -/
 module
 
+public import Mathlib.Algebra.Star.StarProjection
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Analysis.Complex.Basic
+
+-- Modified by Lean Pool contributors for this port.
 
 /-!
 # Definitions for the Eastin–Knill theorem
@@ -40,9 +43,8 @@ def transversal (g : (i : ι) → Matrix.unitaryGroup (X i) ℂ) :
   piKron fun i => (g i : Matrix (X i) (X i) ℂ)
 
 /-- A **code**: an orthogonal projector `P` (Hermitian and idempotent) onto the code space. -/
-structure IsCodeProjector {n : Type*} [Fintype n] (P : Matrix n n ℂ) : Prop where
-  conjTranspose_eq : Pᴴ = P
-  mul_self : P * P = P
+abbrev IsCodeProjector {n : Type*} [Fintype n] (P : Matrix n n ℂ) : Prop :=
+  IsStarProjection P
 
 /-- The code **detects every error on a single site**: for each site `i` and every operator `E`
 on that site, `P E P` is a multiple of `P`. -/

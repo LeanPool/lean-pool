@@ -53,7 +53,7 @@ lemma continuous_transversal : Continuous (transversal : Gates X → _) := by
   exact hv.matrix_elem (x i) (y i)
 
 /-- The **logical** transversal gates of a code: a subgroup of the transversal gates. -/
-def logicalGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (hP : IsCodeProjector P) :
+def logicalGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (hP : IsSelfAdjoint P) :
     Subgroup (Gates X) where
   carrier := {g | IsLogical P g}
   mul_mem' {g h} hg hh := by
@@ -65,21 +65,21 @@ def logicalGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (hP : Is
   inv_mem' {g} hg := by
     change transversal g⁻¹ * P = P * transversal g⁻¹
     have := congrArg conjTranspose hg
-    rwa [conjTranspose_mul, conjTranspose_mul, transversal_conjTranspose, hP.conjTranspose_eq,
+    rwa [conjTranspose_mul, conjTranspose_mul, transversal_conjTranspose, show Pᴴ = P from hP,
       eq_comm] at this
 
 lemma isClosed_logicalGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ}
-    (hP : IsCodeProjector P) : IsClosed ((logicalGroup hP : Subgroup (Gates X)) : Set (Gates X)) :=
+    (hP : IsSelfAdjoint P) : IsClosed ((logicalGroup hP : Subgroup (Gates X)) : Set (Gates X)) :=
   isClosed_eq (continuous_transversal.mul continuous_const)
     (continuous_const.mul continuous_transversal)
 
-instance {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (hP : IsCodeProjector P) :
+instance {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (hP : IsSelfAdjoint P) :
     CompactSpace (logicalGroup hP) :=
   isCompact_iff_compactSpace.mp (isClosed_logicalGroup hP).isCompact
 
 /-- The logical gates that act on the code as a scalar. -/
 def phaseGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (hP : IsCodeProjector P) :
-    Subgroup (logicalGroup hP) where
+    Subgroup (logicalGroup hP.isSelfAdjoint) where
   carrier := {g | ∃ z : ℂ, transversal (g : Gates X) * P = z • P}
   mul_mem' {g h} := by
     rintro ⟨z, hz⟩ ⟨w, hw⟩

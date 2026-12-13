@@ -39,12 +39,14 @@ lemma argSelfAdjoint_one {A : Type*} [CStarAlgebra A] :
   simpa using argSelfAdjoint_expUnitary (A := A) (x := 0) (by simpa using Real.pi_pos)
 
 lemma isOpen_phaseGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (hP : IsCodeProjector P)
-    (hdet : DetectsSingleSiteErrors P) : IsOpen (phaseGroup hP : Set (logicalGroup hP)) := by
+    (hdet : DetectsSingleSiteErrors P) :
+    IsOpen (phaseGroup hP : Set (logicalGroup hP.isSelfAdjoint)) := by
   refine Subgroup.isOpen_of_mem_nhds _ (g := 1) ?_
-  have hcont : ∀ i, Continuous fun g : logicalGroup hP => ((g : Gates X) i) :=
+  have hcont : ∀ i, Continuous fun g : logicalGroup hP.isSelfAdjoint => ((g : Gates X) i) :=
     fun i => (continuous_apply i).comp continuous_subtype_val
   -- the arguments of the single-site factors tend to `0` at the identity
-  have harg : Tendsto (fun g : logicalGroup hP => ∑ i, ‖argSelfAdjoint ((g : Gates X) i)‖)
+  have harg : Tendsto
+      (fun g : logicalGroup hP.isSelfAdjoint => ∑ i, ‖argSelfAdjoint ((g : Gates X) i)‖)
       (𝓝 1) (𝓝 0) := by
     rw [show (0 : ℝ) = ∑ _i : ι, (0 : ℝ) by simp]
     refine tendsto_finsetSum _ fun i _ => ?_
@@ -52,15 +54,15 @@ lemma isOpen_phaseGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (
       continuousOn_argSelfAdjoint.continuousAt (Metric.ball_mem_nhds _ two_pos)
     have := (hat.tendsto.comp ((hcont i).tendsto 1)).norm
     simpa [argSelfAdjoint_one] using this
-  have hsub : ∀ i, Tendsto (fun g : logicalGroup hP =>
+  have hsub : ∀ i, Tendsto (fun g : logicalGroup hP.isSelfAdjoint =>
       ‖(((g : Gates X) i : Matrix (X i) (X i) ℂ) - 1)‖) (𝓝 1) (𝓝 0) := by
     intro i
-    have hc : Continuous fun g : logicalGroup hP =>
+    have hc : Continuous fun g : logicalGroup hP.isSelfAdjoint =>
         ‖(((g : Gates X) i : Matrix (X i) (X i) ℂ) - 1)‖ :=
       ((continuous_subtype_val.comp (hcont i)).sub
         (continuous_const (y := (1 : Matrix (X i) (X i) ℂ)))).norm
     simpa using hc.tendsto 1
-  have hev : ∀ᶠ g : logicalGroup hP in 𝓝 1,
+  have hev : ∀ᶠ g : logicalGroup hP.isSelfAdjoint in 𝓝 1,
       (∀ i, ‖(((g : Gates X) i : Matrix (X i) (X i) ℂ) - 1)‖ < 2) ∧
         ∑ i, ‖argSelfAdjoint ((g : Gates X) i)‖ < π :=
     (eventually_all.mpr fun i => (hsub i).eventually (gt_mem_nhds two_pos)).and
@@ -71,22 +73,24 @@ lemma isOpen_phaseGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (
 /-- **Finitely many logical transversal gates, up to phase.** For a code that detects every
 error on a single site, there is a finite set `S` of logical transversal gates such that every
 logical transversal gate acts on the code as some gate of `S`, times a scalar. -/
-theorem finitely_many_logical_gates_aux (P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ)
+theorem finitely_many_logical_gates (P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ)
     (hP : IsCodeProjector P) (hdet : DetectsSingleSiteErrors P) :
     ∃ S : Set ((i : ι) → Matrix.unitaryGroup (X i) ℂ), S.Finite ∧ (∀ g ∈ S, IsLogical P g) ∧
       ∀ g, IsLogical P g → ∃ g' ∈ S, ∃ z : ℂ, transversal g * P = z • (transversal g' * P) := by
-  have : Finite (logicalGroup hP ⧸ phaseGroup hP) :=
+  have : Finite (logicalGroup hP.isSelfAdjoint ⧸ phaseGroup hP) :=
     Subgroup.quotient_finite_of_isOpen _ (isOpen_phaseGroup hP hdet)
-  let representatives (q : logicalGroup hP ⧸ phaseGroup hP) : Gates X := q.out.val
+  let representatives (q : logicalGroup hP.isSelfAdjoint ⧸ phaseGroup hP) : Gates X := q.out.val
   refine ⟨Set.range representatives, Set.finite_range _, ?_, ?_⟩
   · rintro _ ⟨q, rfl⟩
     exact q.out.2
   · intro g hg
-    set q : logicalGroup hP ⧸ phaseGroup hP := QuotientGroup.mk (⟨g, hg⟩ : logicalGroup hP)
+    set q : logicalGroup hP.isSelfAdjoint ⧸ phaseGroup hP :=
+      QuotientGroup.mk (⟨g, hg⟩ : logicalGroup hP.isSelfAdjoint)
     obtain ⟨z, hz⟩ : q.out⁻¹ * ⟨g, hg⟩ ∈ phaseGroup hP :=
       QuotientGroup.eq.mp (by rw [QuotientGroup.out_eq'])
     refine ⟨_, ⟨q, rfl⟩, z, ?_⟩
-    have hsplit : g = (q.out : Gates X) * ((q.out⁻¹ * ⟨g, hg⟩ : logicalGroup hP) : Gates X) := by
+    have hsplit : g = (q.out : Gates X) *
+        ((q.out⁻¹ * ⟨g, hg⟩ : logicalGroup hP.isSelfAdjoint) : Gates X) := by
       simp
     rw [hsplit, transversal_mul, mul_assoc, hz, mul_smul_comm]
 

@@ -70,14 +70,16 @@ lemma blockCode_eq (P : (b : β) → Matrix ((i : ι) → Y b i) ((i : ι) → Y
 omit [∀ b i, DecidableEq (Y b i)] in
 lemma isCodeProjector_blockCode {P : (b : β) → Matrix ((i : ι) → Y b i) ((i : ι) → Y b i) ℂ}
     (hP : ∀ b, IsCodeProjector (P b)) : IsCodeProjector (blockCode P) where
-  conjTranspose_eq := by
+  isSelfAdjoint := by
+    change (blockCode P)ᴴ = blockCode P
     rw [blockCode_eq, conjTranspose_submatrix, piKron_conjTranspose]
     exact congrArg (fun A => (piKron A).submatrix regroup regroup)
-      (funext fun b => (hP b).conjTranspose_eq)
-  mul_self := by
+      (funext fun b => (hP b).isSelfAdjoint)
+  isIdempotentElem := by
+    change blockCode P * blockCode P = blockCode P
     rw [blockCode_eq, submatrix_mul_equiv, piKron_mul]
     exact congrArg (fun A => (piKron A).submatrix regroup regroup)
-      (funext fun b => (hP b).mul_self)
+      (funext fun b => (hP b).isIdempotentElem.eq)
 
 omit [DecidableEq β] [∀ b i, Fintype (Y b i)] in
 /-- A product of single-site operators, one per block, on part `i`, is the product over blocks of
@@ -123,11 +125,12 @@ lemma detects_blockCode {P : (b : β) → Matrix ((i : ι) → Y b i) ((i : ι) 
     mul_one], map_smul, onSiteHom_apply, single_eq_piKron, mul_smul_comm, smul_mul_assoc, hc u v,
     smul_smul]
 
-/-- **Eastin and Knill's Corollary 1: several code blocks.** If every block code detects every
-error on a single site, then for transversal gates, one unitary per part:
-* up to a scalar on the code, there are finitely many logical transversal gates;
-* if the whole code has dimension at least two, they are not universal. -/
-theorem eastin_knill_transversal_aux (P : (b : β) → Matrix ((i : ι) → Y b i) ((i : ι) → Y b i) ℂ)
+/-- Eastin and Knill's Corollary 1 proves non-universality for several code blocks that detect
+single-site errors when the combined code has dimension at least two. Blore's Lean formulation
+gives a uniform entrywise gap on the combined code over arbitrary complex rescalings of
+logical transversal gates. It also proves finiteness up to scalar for every combined code rank
+by applying the phase-corrected finiteness argument to the transversal parts. -/
+theorem eastin_knill_transversal (P : (b : β) → Matrix ((i : ι) → Y b i) ((i : ι) → Y b i) ℂ)
     (hP : ∀ b, IsCodeProjector (P b)) (hdet : ∀ b, DetectsSingleSiteErrors (P b)) :
     (∃ S : Set ((i : ι) → Matrix.unitaryGroup ((b : β) → Y b i) ℂ), S.Finite ∧
         (∀ g ∈ S, IsLogical (blockCode P) g) ∧
@@ -138,7 +141,7 @@ theorem eastin_knill_transversal_aux (P : (b : β) → Matrix ((i : ι) → Y b 
           V * blockCode P = blockCode P * V ∧
             ∃ ε > 0, ∀ g, IsLogical (blockCode P) g → ∀ z : ℂ, ∃ x y,
               ε ≤ ‖(z • (transversal g * blockCode P) - V * blockCode P) x y‖) :=
-  ⟨finitely_many_logical_gates_aux _ (isCodeProjector_blockCode hP) (detects_blockCode hdet),
-    fun hdim => eastin_knill_aux _ (isCodeProjector_blockCode hP) (detects_blockCode hdet) hdim⟩
+  ⟨finitely_many_logical_gates _ (isCodeProjector_blockCode hP) (detects_blockCode hdet),
+    fun hdim => eastin_knill _ (isCodeProjector_blockCode hP) (detects_blockCode hdet) hdim⟩
 
 end EastinKnill
