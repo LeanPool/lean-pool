@@ -16,6 +16,14 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part5
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part6
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part7
 
+/-!
+# Shared Region 4b profile enclosures
+
+The same exact spatial intervals recur across noise bands and subdivision trees.
+Each cached value and derivative enclosure is checked against the original evaluator.
+The lookup uses the original evaluator for intervals outside the table.
+-/
+
 @[expose] public section
 
 namespace YuHalf.Cert.Data
