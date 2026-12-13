@@ -224,11 +224,10 @@ theorem measurableSpace_eq_comap_vagueProductReadoutFlat {ι X : Type*}
     ← MeasurableSpace.comap_comp]
   rw [e.measurableEmbedding.comap_eq]
 
-/-- A law on a finite or countable product of vague measure spaces is
-determined by the finite joint laws of the countable compact-test family. -/
+/-- A law on a product of vague measure spaces is determined by the finite
+joint laws of the countable compact-test family in each factor. -/
 theorem probabilityMeasure_eq_of_finite_vagueProductReadoutLaws {ι X : Type*}
-    [Countable ι] [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] [BorelSpace X] [T2Space X]
+    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [BorelSpace X] [T2Space X]
     [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X)
     (P Q : ProbabilityMeasure (ι → PositiveRadonMeasure X))
