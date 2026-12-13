@@ -30,20 +30,32 @@ def Proper (a : E → A) (b : E → B) (c : E → Color) : Prop :=
 
 /-- Maximum incidence degree, with each parallel edge counted separately. -/
 noncomputable def maxDegree [Fintype A] [Fintype B] [Finite E]
-    (a : E → A) (b : E → B) : ℕ :=
-  max (univ.sup fun x => Nat.card {e // a e = x})
-      (univ.sup fun y => Nat.card {e // b e = y})
+    (a : E → A) (b : E → B) : ℕ := by
+  classical
+  let _ := Fintype.ofFinite E
+  exact max (univ.sup fun x => Fintype.card {e // a e = x})
+    (univ.sup fun y => Fintype.card {e // b e = y})
+
+private theorem maxDegree_eq [Fintype A] [Fintype B] [Finite E]
+    (a : E → A) (b : E → B) :
+    maxDegree a b = max (univ.sup fun x => Nat.card {e // a e = x})
+      (univ.sup fun y => Nat.card {e // b e = y}) := by
+  classical
+  let _ := Fintype.ofFinite E
+  simp only [maxDegree, Nat.card_eq_fintype_card]
 
 theorem degreeA_le_maxDegree [Fintype A] [Fintype B] [Finite E]
     (a : E → A) (b : E → B) (x : A) :
-    Nat.card {e // a e = x} ≤ maxDegree a b :=
-  (Finset.le_sup (f := fun x => Nat.card {e // a e = x}) (mem_univ x)).trans
+    Nat.card {e // a e = x} ≤ maxDegree a b := by
+  rw [maxDegree_eq]
+  exact (Finset.le_sup (f := fun x => Nat.card {e // a e = x}) (mem_univ x)).trans
     (le_max_left _ _)
 
 theorem degreeB_le_maxDegree [Fintype A] [Fintype B] [Finite E]
     (a : E → A) (b : E → B) (y : B) :
-    Nat.card {e // b e = y} ≤ maxDegree a b :=
-  (Finset.le_sup (f := fun y => Nat.card {e // b e = y}) (mem_univ y)).trans
+    Nat.card {e // b e = y} ≤ maxDegree a b := by
+  rw [maxDegree_eq]
+  exact (Finset.le_sup (f := fun y => Nat.card {e // b e = y}) (mem_univ y)).trans
     (le_max_right _ _)
 
 /-- Galvin's list-edge-coloring theorem, allowing any common degree bound k. -/
@@ -127,6 +139,7 @@ theorem maxDegree_le_of_proper [Fintype A] [Fintype B] [Finite E] [Fintype Color
     (a : E → A) (b : E → B) (c : E → Color) (hc : Proper a b c) :
     maxDegree a b ≤ Fintype.card Color := by
   have h := degree_bounds_of_proper a b c hc
+  rw [maxDegree_eq]
   exact max_le (Finset.sup_le fun x _ => h.1 x) (Finset.sup_le fun y _ => h.2 y)
 
 /-- Exact ordinary chromatic-index threshold, including empty edge sets. -/
