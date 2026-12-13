@@ -34,7 +34,10 @@ project:
     holds exactly for sufficient maps. Finally they give Hoeffding's variance formula for
     U-statistics of finitely many i.i.d. variables with finite range, and the bound of the
     Kolmogorov distance to a law of bounded density by a power 1/(k + 1) of the smooth
-    Wasserstein distance of order k.
+    Wasserstein distance of order k. On finite products they also give the Ornstein–Uhlenbeck
+    semigroup with its Mehler formula and commutation with the gradient, the integral formula
+    for the pseudo-inverse of the number operator and the uniqueness of the Hoeffding
+    decomposition.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -54,7 +57,10 @@ sources:
   - Laurent Decreusefond
   - Hélène Halconruy
   note: The finite-product form of Theorem 5.9 uses all 1-Lipschitz tests and its
-    Gaussian Stein coefficient on the gradient discrepancy.
+    Gaussian Stein coefficient on the gradient discrepancy. Theorems 2.12 (Mehler formula)
+    and 2.13 are formalized for finite products, with the keep and refresh probabilities
+    e^{-t} and 1 - e^{-t} so that P_0 is the identity, and with the semigroup on the right of
+    (6) acting on the coordinates other than a.
 - title: New bounds for normal approximation on product spaces with applications
     to monochromatic edges, random sums and an infinite de Jong CLT
   id: https://arxiv.org/abs/2403.14334
@@ -229,6 +235,10 @@ status:
   - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
   - declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
   - declaration: MeasureTheory.abs_measureReal_convex_pi_sub_le
+  - declaration: ProbabilityTheory.DiscreteMalliavin.hoeffding_eq_of_sum
+  - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample
+  - declaration: ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
+  - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
 automation:
   methods:
   - method: other

@@ -10,6 +10,7 @@ public import LeanPool.StochasticAnalysisToolkit
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavin
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz

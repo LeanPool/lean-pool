@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
@@ -285,3 +286,30 @@ public theorem problem_abs_measureReal_convex_pi_sub_le :
       {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
       |ν.real K - (Measure.pi m).real K| ≤ 4 * Fintype.card ι * √(C * δ) :=
   _root_.MeasureTheory.abs_measureReal_convex_pi_sub_le
+
+public theorem problem_hoeffding_eq_of_sum :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {W : Finset ι → (∀ i, Ω i) → ℝ}
+      (_hW : ∀ S, IsHoeffdingTerm p S (W S)) {F : (∀ i, Ω i) → ℝ} (_hF : F = ∑ S, W S)
+      (S : Finset ι),
+      hoeffding p S F = W S :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.hoeffding_eq_of_sum
+
+public theorem problem_ouSemigroup_eq_resample :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (t : ℝ) (F : (∀ i, Ω i) → ℝ),
+      ouSemigroup p t F = resample p univ t F :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample
+
+public theorem problem_integral_ouSemigroup :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} {F : (∀ i, Ω i) → ℝ} (_hF : expect p F = 0) (x : ∀ i, Ω i),
+      ∫ t in Set.Ioi 0, ouSemigroup p t F x = -pseudoInv p F x :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
+
+public theorem problem_ouSemigroup_grad_eq_resample :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (a : ι) (t : ℝ) (F : (∀ i, Ω i) → ℝ),
+      ouSemigroup p t (grad p a F) =
+        Real.exp (-t) • resample p (univ.erase a) t (grad p a F) :=
+  _root_.ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
