@@ -84,8 +84,7 @@ theorem extendCurve_eq_of_mem {a b : ℝ} (hab : a ≤ b) (u : C(Icc a b, E))
     {t : ℝ} (ht : t ∈ Icc a b) : extendCurve hab u t = u ⟨t, ht⟩ := by
   simp [extendCurve, clampPoint, max_eq_right ht.1, min_eq_right ht.2]
 
-variable [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
-  [SecondCountableTopology E]
+variable [NormedSpace ℝ E] [SecondCountableTopology E]
 
 /-- Data for a bounded measurable linear equation with an L¹ forcing on `[a,b]`. -/
 structure ActionODEData (a b : ℝ) (hab : a ≤ b) where
