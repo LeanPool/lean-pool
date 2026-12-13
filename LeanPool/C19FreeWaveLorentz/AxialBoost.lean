@@ -5,8 +5,10 @@ Authors: G. D. Partin
 -/
 
 /-
-Adapted from gpartin/LeanLorentzInvariance at commit
-d57b98dc2b62998b4b7b140c95c5940babd85f2a.
+Introduced in Vasily Ilin's LeanPool PR #1325 review revision
+e19538f82cda038ad2ec24d4e8ad6874699f0a18.
+The upstream port appears in gpartin/LeanLorentzInvariance at commit
+a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a.
 The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 -/
 

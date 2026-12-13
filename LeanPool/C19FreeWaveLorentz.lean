@@ -9,6 +9,11 @@ Original port from gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
 The project card below records the current source pin for the later additions.
 The upstream source is licensed under the MIT License.
+
+Vasily Ilin's LeanPool PR #1325 review clarified the statement hypotheses in
+2aed9b44bf932740dd5f7acd5b992ac1364e3f91 and shared the chart comparison and phase
+proofs and reused the sixth stencil moment results in
+e19538f82cda038ad2ec24d4e8ad6874699f0a18. These revisions are retained here.
 -/
 
 /-

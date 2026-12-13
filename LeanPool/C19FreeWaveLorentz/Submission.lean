@@ -5,8 +5,10 @@ Authors: Lean Pool contributors
 -/
 
 /-
-Adapted from gpartin/LeanLorentzInvariance at commit
+The first three exercises adapt gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
+The later packet, dispersion, and frame exercises use upstream commit
+a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a.
 The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 -/
 module
