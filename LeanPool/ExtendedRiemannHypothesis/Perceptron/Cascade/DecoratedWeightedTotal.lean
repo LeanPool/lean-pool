@@ -187,7 +187,7 @@ lemma fractionalLogMoment_abs_le {X S : Type} [MeasurableSpace X] [MeasurableSpa
   · apply (div_le_iff₀ hb).mpr
     nlinarith
 
-lemma fractionalLogMoment_centered {X S : Type} [MeasurableSpace X] [MeasurableSpace S]
+lemma fractionalLogMoment_centered {X S : Type} [MeasurableSpace S]
     (ν : ProbabilityMeasure S) {b : ℝ} (hb : b ≠ 0) {f : X × S → ℝ} (x : X)
     (hI : Integrable (fun s => Real.exp (b * f (x, s))) ν) :
     Integrable (fun s => Real.exp (b*(f (x,s)-fractionalLogMoment ν b f x))) ν ∧
