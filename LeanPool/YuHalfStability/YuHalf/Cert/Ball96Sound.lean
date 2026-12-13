@@ -8,6 +8,7 @@ Authors: Google Research
 
 module
 
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Arithmetic
 public import LeanPool.YuHalfStability.YuHalf.Cert.Ball96
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -31,6 +32,8 @@ Connects the pure-core `YuHalf.Cert.B` arithmetic (`Init` only) to `ℝ`, `Real.
 @[expose] public section
 
 namespace YuHalf.Cert
+
+open QStab.Cert.Pair (natsub_cast shl_cast shr_bounds div_bounds mul_err inv_err)
 
 /-! ## Real Semantics -/
 
@@ -165,12 +168,6 @@ theorem Bmem_half : Bmem B.half (1 / 2) := by
 theorem B.ofRat_ok (n : Int) (d : Nat) : (B.ofRat n d).ok = true := by
   cases n <;> rfl
 
-private theorem natsub_cast96 (p q : ℕ) :
-    ((p - q : ℕ) : ℝ) = (p : ℝ) - q + ((q - p : ℕ) : ℝ) := by
-  rcases le_total p q with h | h
-  · rw [Nat.sub_eq_zero_of_le h, Nat.cast_sub h]; push_cast; ring
-  · rw [Nat.sub_eq_zero_of_le h, Nat.cast_sub h]; push_cast; ring
-
 private theorem cS_cast96 : ((B.cS : ℕ) : ℝ) = 2 ^ 96 := by unfold B.cS; norm_num
 
 private theorem cO_cast96 : ((B.cO : ℕ) : ℝ) = 2 ^ 192 := by unfold B.cO; norm_num
@@ -179,31 +176,6 @@ private theorem cO2_cast96 : ((B.cO2 : ℕ) : ℝ) = 2 * 2 ^ 192 := by unfold B.
 
 private theorem cC_cast96 : ((B.cC : ℕ) : ℝ) = 2 ^ 192 * 2 ^ 192 + 2 ^ 192 * 2 ^ 96 := by
   unfold B.cC; norm_num
-
-private theorem shl_cast96 (x n : ℕ) : ((Nat.shiftLeft x n : ℕ) : ℝ) = (x : ℝ) * 2 ^ n := by
-  rw [show Nat.shiftLeft x n = x * 2 ^ n from Nat.shiftLeft_eq x n]
-  push_cast; ring
-
-private theorem shr_bounds96 (x n : ℕ) :
-    ((Nat.shiftRight x n : ℕ) : ℝ) * 2 ^ n ≤ x ∧
-      (x : ℝ) < ((Nat.shiftRight x n : ℕ) + 1) * 2 ^ n := by
-  rw [show Nat.shiftRight x n = x / 2 ^ n from Nat.shiftRight_eq_div_pow x n]
-  have h1 := Nat.div_mul_le_self x (2 ^ n)
-  have h2 := Nat.lt_div_mul_add (a := x) (b := 2 ^ n) (by positivity)
-  constructor
-  · have : (((x / 2 ^ n) * 2 ^ n : ℕ) : ℝ) ≤ x := by exact_mod_cast h1
-    push_cast at this; exact this
-  · have : (x : ℝ) < (((x / 2 ^ n) * 2 ^ n + 2 ^ n : ℕ) : ℝ) := by exact_mod_cast h2
-    push_cast at this; linarith
-
-private theorem div_bounds96 (x d : ℕ) (hd : 0 < d) :
-    ((x / d : ℕ) : ℝ) * d ≤ x ∧ (x : ℝ) < ((x / d : ℕ) + 1) * d := by
-  have h1 := Nat.div_mul_le_self x d
-  have h2 := Nat.lt_div_mul_add (a := x) (b := d) hd
-  constructor
-  · exact_mod_cast h1
-  · have : (x : ℝ) < (((x / d) * d + d : ℕ) : ℝ) := by exact_mod_cast h2
-    push_cast at this; linarith
 
 private theorem am_cast96 (a : B) : (B.am a : ℝ) = |(a.M : ℝ) - 2 ^ 192| := by
   unfold B.am
@@ -264,7 +236,7 @@ private theorem Bin_ofRat_nat96 (k d : ℕ) : Bin (B.ofRat (Int.ofNat k) d) ((k 
     rw [hv]; exact Bin_of_M_eq_cO hM
   rw [Bin_iff_scaled]
   simp only [B.ofRat]
-  have hk : ((Nat.shiftLeft k 96 : ℕ) : ℝ) = (k : ℝ) * 2 ^ 96 := shl_cast96 k 96
+  have hk : ((Nat.shiftLeft k 96 : ℕ) : ℝ) = (k : ℝ) * 2 ^ 96 := shl_cast k 96
   have hdm : d * Nat.div (Nat.shiftLeft k 96) d + Nat.mod (Nat.shiftLeft k 96) d =
       Nat.shiftLeft k 96 := Nat.div_add_mod _ _
   have hmod : Nat.mod (Nat.shiftLeft k 96) d < d := Nat.mod_lt _ hd
@@ -292,7 +264,7 @@ private theorem Bin_ofRat_neg96 (k d : ℕ) :
   rw [Bin_iff_scaled]
   simp only [B.ofRat]
   have hk : ((Nat.shiftLeft (Nat.add k 1) 96 : ℕ) : ℝ) = ((k : ℝ) + 1) * 2 ^ 96 := by
-    rw [shl_cast96]; push_cast; ring
+    rw [shl_cast]; push_cast; ring
   have hdm : d * Nat.div (Nat.shiftLeft (Nat.add k 1) 96) d +
       Nat.mod (Nat.shiftLeft (Nat.add k 1) 96) d =
       Nat.shiftLeft (Nat.add k 1) 96 := Nat.div_add_mod _ _
@@ -302,7 +274,7 @@ private theorem Bin_ofRat_neg96 (k d : ℕ) :
   generalize Nat.shiftLeft (Nat.add k 1) 96 = x at *
   have h := frac_le_bsel96 hd hdm hmod
   simp only [Nat.sub_eq, Nat.add_eq]
-  rw [natsub_cast96, cO_cast96]
+  rw [natsub_cast, cO_cast96]
   push_cast
   have hres : (0 : ℝ) ≤ ((q - B.cO : ℕ) : ℝ) := Nat.cast_nonneg _
   have e : -((k : ℝ) + 1) / d * 2 ^ 96 - (2 ^ 192 - q + ((q - B.cO : ℕ) : ℝ) - 2 ^ 192) =
@@ -328,7 +300,7 @@ theorem Bmem_ofInt (n : Int) : Bmem (B.ofInt n) (n : ℝ) := by
 theorem Bmem_ofDyadic (n : Int) (e : Nat) : Bmem (B.ofDyadic n e) ((n : ℝ) / 2 ^ e) := by
   unfold B.ofDyadic
   have hd : ((Nat.shiftLeft 1 e : ℕ) : ℝ) = 2 ^ e := by
-    rw [shl_cast96]; ring
+    rw [shl_cast]; ring
   rw [← hd]
   exact Bmem_ofRat n (Nat.shiftLeft 1 e)
 
@@ -352,10 +324,10 @@ theorem Bin_fromShifted {loShift hiExact shift : Nat} {x : ℝ} (k : Bool)
   rw [Bin_iff_scaled]
   unfold B.fromShifted
   simp only [Nat.add_eq, Nat.sub_eq]
-  obtain ⟨m1, m2⟩ := shr_bounds96 (loShift + hiExact - shift) 1
-  obtain ⟨r1, r2⟩ := shr_bounds96 (hiExact + shift - loShift) 1
-  have hs1 := natsub_cast96 (loShift + hiExact) shift
-  have hs2 := natsub_cast96 (hiExact + shift) loShift
+  obtain ⟨m1, m2⟩ := shr_bounds (loShift + hiExact - shift) 1
+  obtain ⟨r1, r2⟩ := shr_bounds (hiExact + shift - loShift) 1
+  have hs1 := natsub_cast (loShift + hiExact) shift
+  have hs2 := natsub_cast (hiExact + shift) loShift
   generalize Nat.shiftRight (loShift + hiExact - shift) 1 = M' at m1 m2 ⊢
   generalize Nat.shiftRight (hiExact + shift - loShift) 1 = R' at r1 r2 ⊢
   generalize shift - (loShift + hiExact) = v1 at hs1 ⊢
@@ -555,7 +527,7 @@ theorem B.lowerBall_spec (a : B) :
   have hlb : (a.lowerBall).lbOf = a.lbOf := by
     unfold B.lowerBall B.lbOf B.mid B.rad
     simp only [Nat.sub_eq]
-    rw [natsub_cast96 a.M a.R]
+    rw [natsub_cast a.M a.R]
     ring
   refine ⟨rfl, hlb, ?_⟩
   rw [Bin_iff_Icc, hlb]
@@ -652,7 +624,7 @@ theorem B.lower01_upper01_spec {a : B} {x : ℝ} (hx : Bin a x) (hx0 : 0 ≤ x) 
     have hhi_ge : x * 2 ^ 96 ≤ (B.hiNat a : ℝ) := by
       unfold B.hiNat
       simp only [Nat.sub_eq, Nat.add_eq]
-      rw [natsub_cast96 (a.M + a.R) B.cO, cO_cast96]
+      rw [natsub_cast (a.M + a.R) B.cO, cO_cast96]
       push_cast
       have hnn : (0 : ℝ) ≤ ((B.cO - (a.M + a.R) : ℕ) : ℝ) := Nat.cast_nonneg _
       linarith only [hxa2, hnn]
@@ -679,26 +651,12 @@ theorem B.midPt_split {a b : B} {x : ℝ} (hlo : a.lbOf ≤ x) (hhi : x ≤ b.ub
 
 /-! ## Checked Field & Square-Root Operations -/
 
-private theorem mul_err96 {x y a b r s : ℝ} (hx : |x - a| ≤ r) (hy : |y - b| ≤ s) :
-    |x * y - a * b| ≤ |a| * s + (|b| + s) * r := by
-  have hy' : |y| ≤ |b| + s := by
-    have := abs_sub_abs_le_abs_sub y b
-    linarith
-  have e : x * y - a * b = a * (y - b) + (x - a) * y := by ring
-  rw [e]
-  calc |a * (y - b) + (x - a) * y| ≤ |a * (y - b)| + |(x - a) * y| := abs_add_le _ _
-    _ = |a| * |y - b| + |x - a| * |y| := by rw [abs_mul, abs_mul]
-    _ ≤ |a| * s + r * (|b| + s) := by
-        gcongr
-        exact (abs_nonneg _).trans hx
-    _ = |a| * s + (|b| + s) * r := by ring
-
 private theorem Bin_addR96 {a b : B} {x y : ℝ} (k : Bool) (ha : Bin a x) (hb : Bin b y) :
     Bin (B.addR a b k) (x + y) := by
   rw [Bin_iff_scaled] at *
   change |(x + y) * 2 ^ 96 - (((a.M + b.M - B.cO : ℕ) : ℝ) - 2 ^ 192)| ≤
     ((a.R + b.R + (B.cO - (a.M + b.M)) : ℕ) : ℝ)
-  rw [natsub_cast96, cO_cast96]
+  rw [natsub_cast, cO_cast96]
   push_cast
   have hr : (0 : ℝ) ≤ ((B.cO - (a.M + b.M) : ℕ) : ℝ) := Nat.cast_nonneg _
   rw [abs_le] at *
@@ -707,7 +665,7 @@ private theorem Bin_addR96 {a b : B} {x y : ℝ} (k : Bool) (ha : Bin a x) (hb :
 private theorem Bin_negR96 {a : B} {x : ℝ} (k : Bool) (ha : Bin a x) : Bin (B.negR a k) (-x) := by
   rw [Bin_iff_scaled] at *
   change |(-x) * 2 ^ 96 - (((B.cO2 - a.M : ℕ) : ℝ) - 2 ^ 192)| ≤ ((a.R + (a.M - B.cO2) : ℕ) : ℝ)
-  rw [natsub_cast96, cO2_cast96]
+  rw [natsub_cast, cO2_cast96]
   push_cast
   have hr : (0 : ℝ) ≤ ((a.M - B.cO2 : ℕ) : ℝ) := Nat.cast_nonneg _
   rw [abs_le] at *
@@ -716,13 +674,13 @@ private theorem Bin_negR96 {a : B} {x : ℝ} (k : Bool) (ha : Bin a x) : Bin (B.
 private theorem Bin_mulR96 {a b : B} {x y : ℝ} (k : Bool) (ha : Bin a x) (hb : Bin b y) :
     Bin (B.mulR a b k) (x * y) := by
   rw [Bin_iff_scaled] at *
-  have hm := mul_err96 ha hb
+  have hm := mul_err ha hb
   rw [← am_cast96, ← am_cast96] at hm
   change |x * y * 2 ^ 96 - (((Nat.shiftRight (a.M * b.M + B.cC - Nat.shiftLeft (a.M + b.M) 192) 96
     : ℕ) :
       ℝ) - 2 ^ 192)| ≤ (((Nat.shiftRight (B.am a * b.R + (B.am b + b.R) * a.R) 96 + 3 +
         Nat.shiftRight (Nat.shiftLeft (a.M + b.M) 192 - (a.M * b.M + B.cC)) 96 : ℕ) : ℝ))
-  have hQ := shl_cast96 (a.M + b.M) 192
+  have hQ := shl_cast (a.M + b.M) 192
   push_cast at hQ
   generalize hPd : a.M * b.M + B.cC = P at *
   generalize hQd : Nat.shiftLeft (a.M + b.M) 192 = Q at *
@@ -731,10 +689,10 @@ private theorem Bin_mulR96 {a b : B} {x y : ℝ} (k : Bool) (ha : Bin a x) (hb :
   generalize hTd : B.am a * b.R + (B.am b + b.R) * a.R = T at *
   have hT : (T : ℝ) = (B.am a : ℝ) * b.R + ((B.am b : ℝ) + b.R) * a.R := by
     rw [← hTd]; push_cast; ring
-  obtain ⟨f1, f2⟩ := shr_bounds96 (P - Q) 96
-  obtain ⟨f3, f4⟩ := shr_bounds96 (Q - P) 96
-  obtain ⟨f5, f6⟩ := shr_bounds96 T 96
-  have hPQ := natsub_cast96 P Q
+  obtain ⟨f1, f2⟩ := shr_bounds (P - Q) 96
+  obtain ⟨f3, f4⟩ := shr_bounds (Q - P) 96
+  obtain ⟨f5, f6⟩ := shr_bounds T 96
+  have hPQ := natsub_cast P Q
   generalize Nat.shiftRight (P - Q) 96 = M' at *
   generalize Nat.shiftRight (Q - P) 96 = V' at *
   generalize Nat.shiftRight T 96 = T' at *
@@ -786,7 +744,7 @@ private theorem Bin_mulNonnegR96 {a b : B} {x y : ℝ} (k : Bool)
     · rw [div_le_iff₀ hS]
       have hm1 : (B.loNat a : ℝ) * B.loNat b ≤ (x * 2 ^ 96) * (y * 2 ^ 96) :=
         mul_le_mul hA1 hB1 hB0 (by linarith)
-      obtain ⟨s1, _⟩ := shr_bounds96 (Nat.mul (B.loNat a) (B.loNat b)) 96
+      obtain ⟨s1, _⟩ := shr_bounds (Nat.mul (B.loNat a) (B.loNat b)) 96
       simp only [Nat.mul_eq, Nat.cast_mul] at s1
       have hm2 : ((Nat.shiftRight (Nat.mul (B.loNat a) (B.loNat b)) 96 : ℕ) : ℝ) * 2 ^ 96 ≤
           (x * y * 2 ^ 96) * 2 ^ 96 := by
@@ -799,7 +757,7 @@ private theorem Bin_mulNonnegR96 {a b : B} {x y : ℝ} (k : Bool)
     · rw [le_div_iff₀ hS]
       have hm1 : (x * 2 ^ 96) * (y * 2 ^ 96) ≤ (B.hiNat a : ℝ) * B.hiNat b :=
         mul_le_mul hA2 hB2 (by linarith) (by linarith)
-      obtain ⟨_, s2⟩ := shr_bounds96 (Nat.mul (B.hiNat a) (B.hiNat b)) 96
+      obtain ⟨_, s2⟩ := shr_bounds (Nat.mul (B.hiNat a) (B.hiNat b)) 96
       simp only [Nat.mul_eq, Nat.cast_mul] at s2
       have hm2 : (x * y * 2 ^ 96) * 2 ^ 96 ≤
           ((Nat.add (Nat.shiftRight (Nat.mul (B.hiNat a) (B.hiNat b)) 96) 1 : ℕ) : ℝ) * 2 ^ 96 := by
@@ -917,7 +875,7 @@ private theorem Bin_sqR96 {a : B} {x : ℝ} (k : Bool) (ha : Bin a x) :
       have hm1 : (Nat.sub (B.am a) a.R : ℝ) * (Nat.sub (B.am a) a.R : ℝ) ≤
           |x * 2 ^ 96| * |x * 2 ^ 96| :=
         mul_le_mul habs_lo habs_lo h0 (abs_nonneg _)
-      obtain ⟨s1, _⟩ := shr_bounds96 (Nat.mul (Nat.sub (B.am a) a.R) (Nat.sub (B.am a) a.R)) 96
+      obtain ⟨s1, _⟩ := shr_bounds (Nat.mul (Nat.sub (B.am a) a.R) (Nat.sub (B.am a) a.R)) 96
       simp only [Nat.mul_eq, Nat.cast_mul] at s1
       have hm2 :
           ((Nat.shiftRight (Nat.mul (Nat.sub (B.am a) a.R) (Nat.sub (B.am a) a.R)) 96 : ℕ) : ℝ) *
@@ -932,7 +890,7 @@ private theorem Bin_sqR96 {a : B} {x : ℝ} (k : Bool) (ha : Bin a x) :
       have hm1 : |x * 2 ^ 96| * |x * 2 ^ 96| ≤
           (Nat.add (B.am a) a.R : ℝ) * (Nat.add (B.am a) a.R : ℝ) :=
         mul_le_mul habs_hi habs_hi (abs_nonneg _) (Nat.cast_nonneg _)
-      obtain ⟨_, s2⟩ := shr_bounds96 (Nat.mul (Nat.add (B.am a) a.R) (Nat.add (B.am a) a.R)) 96
+      obtain ⟨_, s2⟩ := shr_bounds (Nat.mul (Nat.add (B.am a) a.R) (Nat.add (B.am a) a.R)) 96
       simp only [Nat.mul_eq, Nat.add_eq, Nat.cast_mul, Nat.cast_add] at s2
       have hm2 : (x ^ 2 * 2 ^ 96) * 2 ^ 96 ≤
           ((Nat.add (Nat.shiftRight (Nat.mul (Nat.add (B.am a) a.R) (Nat.add (B.am a) a.R)) 96) 1 :
@@ -958,32 +916,6 @@ theorem Bmem_sq {a : B} {x : ℝ} (ha : Bmem a x) :
   intro hok
   rw [B.sq, sqR_ok] at hok
   exact Bin_sqR96 _ (ha hok)
-
-private theorem inv_err96 {X A R : ℝ} (hx : |X - A| ≤ R) (hR : 0 ≤ R) (hRA : R < |A|) :
-    |X⁻¹ - A / (A ^ 2 - R ^ 2)| ≤ R / (A ^ 2 - R ^ 2) := by
-  have hA2 : R ^ 2 < A ^ 2 := by
-    rw [← sq_abs A]
-    exact pow_lt_pow_left₀ hRA hR (by norm_num)
-  have hD : 0 < A ^ 2 - R ^ 2 := by linarith
-  have hXpos : 0 < |X| := by
-    have := abs_sub_abs_le_abs_sub A X
-    rw [abs_sub_comm] at this
-    linarith
-  have hX : X ≠ 0 := abs_pos.mp hXpos
-  have key : |A ^ 2 - R ^ 2 - A * X| ≤ R * |X| := by
-    have he : (X - A) ^ 2 ≤ R ^ 2 := by
-      have h := abs_le.mp hx
-      nlinarith [h.1, h.2]
-    have hsq : (A ^ 2 - R ^ 2 - A * X) ^ 2 ≤ (R * |X|) ^ 2 := by
-      rw [mul_pow, sq_abs]
-      nlinarith [he, hA2, sq_nonneg (X - A), mul_nonneg (sub_nonneg.mpr he) (sub_nonneg.mpr hA2.le)]
-    exact abs_le_of_sq_le_sq hsq (by positivity)
-  have e : X⁻¹ - A / (A ^ 2 - R ^ 2) = (A ^ 2 - R ^ 2 - A * X) / (X * (A ^ 2 - R ^ 2)) := by
-    field_simp
-  rw [e, abs_div, abs_mul, abs_of_pos hD, div_le_div_iff₀ (by positivity) hD]
-  calc |A ^ 2 - R ^ 2 - A * X| * (A ^ 2 - R ^ 2) ≤ R * |X| * (A ^ 2 - R ^ 2) :=
-        mul_le_mul_of_nonneg_right key hD.le
-    _ = R * (|X| * (A ^ 2 - R ^ 2)) := by ring
 
 theorem ne_zero_of_invV {a : B} {x : ℝ} (hv : B.invV a = true) (ha : Bin a x) : x ≠ 0 := by
   rw [Bin_iff_scaled] at ha
@@ -1013,7 +945,7 @@ private theorem Bin_invR96 {a : B} {x : ℝ} (k : Bool) (hv : B.invV a = true) (
     have : a.R * a.R < B.am a * B.am a := Nat.mul_self_lt_mul_self hlt
     omega
   have hpn : ((a.M - B.cO : ℕ) : ℝ) - ((B.cO - a.M : ℕ) : ℝ) = (a.M : ℝ) - 2 ^ 192 := by
-    rw [natsub_cast96 a.M B.cO, cO_cast96]; ring
+    rw [natsub_cast a.M B.cO, cO_cast96]; ring
   change |x⁻¹ * 2 ^ 96 - (((B.cO + Nat.shiftLeft (a.M - B.cO) 192 / B.invD a -
       Nat.shiftLeft (B.cO - a.M) 192 / B.invD a : ℕ) : ℝ) - 2 ^ 192)| ≤
     ((Nat.shiftLeft a.R 192 / B.invD a + 3 +
@@ -1022,12 +954,12 @@ private theorem Bin_invR96 {a : B} {x : ℝ} (k : Bool) (hv : B.invV a = true) (
         ℕ) : ℝ)
   generalize hDd : B.invD a = D at *
   have hDr : (0 : ℝ) < D := by exact_mod_cast hDpos
-  obtain ⟨q1, q2⟩ := div_bounds96 (Nat.shiftLeft (a.M - B.cO) 192) D hDpos
-  obtain ⟨q3, q4⟩ := div_bounds96 (Nat.shiftLeft (B.cO - a.M) 192) D hDpos
-  obtain ⟨q5, q6⟩ := div_bounds96 (Nat.shiftLeft a.R 192) D hDpos
-  rw [shl_cast96] at q1 q2 q3 q4 q5 q6
+  obtain ⟨q1, q2⟩ := div_bounds (Nat.shiftLeft (a.M - B.cO) 192) D hDpos
+  obtain ⟨q3, q4⟩ := div_bounds (Nat.shiftLeft (B.cO - a.M) 192) D hDpos
+  obtain ⟨q5, q6⟩ := div_bounds (Nat.shiftLeft a.R 192) D hDpos
+  rw [shl_cast] at q1 q2 q3 q4 q5 q6
   have hres :=
-    natsub_cast96 (B.cO + Nat.shiftLeft (a.M - B.cO) 192 / D) (Nat.shiftLeft (B.cO - a.M) 192 / D)
+    natsub_cast (B.cO + Nat.shiftLeft (a.M - B.cO) 192 / D) (Nat.shiftLeft (B.cO - a.M) 192 / D)
   generalize Nat.shiftLeft (a.M - B.cO) 192 / D = pq at *
   generalize Nat.shiftLeft (B.cO - a.M) 192 / D = nq at *
   generalize Nat.shiftLeft a.R 192 / D = rq at *
@@ -1039,7 +971,7 @@ private theorem Bin_invR96 {a : B} {x : ℝ} (k : Bool) (hv : B.invV a = true) (
   set A := (a.M : ℝ) - 2 ^ 192
   set X := x * 2 ^ 96
   have hR0 : (0 : ℝ) ≤ a.R := Nat.cast_nonneg _
-  have hinv := inv_err96 ha hR0 hlt'
+  have hinv := inv_err ha hR0 hlt'
   rw [← hDcast] at hinv
   have hxinv : x⁻¹ * 2 ^ 96 = 2 ^ 192 * X⁻¹ := by
     simp only [X]; field_simp
@@ -1099,7 +1031,7 @@ private theorem sqrtE_gt96 {s N : ℕ} (hs : 0 < s) :
       · have h' : (N : ℝ) ≤ (s : ℝ) ^ 2 := by rw [sq]; exact_mod_cast h
         rw [Nat.sub_eq_zero_of_le h, Nat.add_zero, Nat.cast_sub h, abs_of_nonneg (by linarith)]
         push_cast; ring
-    obtain ⟨_, d2⟩ := div_bounds96 ((s * s - N) + (N - s * s)) s hs
+    obtain ⟨_, d2⟩ := div_bounds ((s * s - N) + (N - s * s)) s hs
     rw [hsum] at d2
     push_cast
     rw [div_lt_iff₀ hsr]
@@ -1123,7 +1055,7 @@ private theorem sqrtLoNat_le {X : ℕ} (hv : B.sqrtPtV X = true) :
   unfold B.sqrtLoNat
   dsimp only []
   generalize B.newton (Nat.shiftLeft X 96) = s at hv ⊢
-  have hN : ((Nat.shiftLeft X 96 : ℕ) : ℝ) = (X : ℝ) * 2 ^ 96 := shl_cast96 X 96
+  have hN : ((Nat.shiftLeft X 96 : ℕ) : ℝ) = (X : ℝ) * 2 ^ 96 := shl_cast X 96
   generalize Nat.shiftLeft X 96 = N at hN ⊢
   cases hb : Nat.beq X 0
   · rw [hb, bsel_false] at hv
@@ -1146,7 +1078,7 @@ private theorem le_sqrtHiNat {X : ℕ} (hv : B.sqrtPtV X = true) :
   unfold B.sqrtHiNat
   dsimp only []
   generalize B.newton (Nat.shiftLeft X 96) = s at hv ⊢
-  have hN : ((Nat.shiftLeft X 96 : ℕ) : ℝ) = (X : ℝ) * 2 ^ 96 := shl_cast96 X 96
+  have hN : ((Nat.shiftLeft X 96 : ℕ) : ℝ) = (X : ℝ) * 2 ^ 96 := shl_cast X 96
   generalize Nat.shiftLeft X 96 = N at hN ⊢
   cases hb : Nat.beq X 0
   · rw [hb, bsel_false] at hv
@@ -1197,7 +1129,7 @@ private theorem Bin_sqrtNonnegR96 {a : B} {x : ℝ} (k : Bool)
       rw [le_div_iff₀ hS]
       unfold B.hiNat
       simp only [Nat.sub_eq, Nat.add_eq]
-      rw [natsub_cast96 (a.M + a.R) B.cO, cO_cast96]
+      rw [natsub_cast (a.M + a.R) B.cO, cO_cast96]
       push_cast
       have : (0 : ℝ) ≤ ((B.cO - (a.M + a.R) : ℕ) : ℝ) := Nat.cast_nonneg _
       linarith [hxa.2]

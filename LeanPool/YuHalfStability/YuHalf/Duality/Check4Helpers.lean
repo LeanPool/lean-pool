@@ -13,7 +13,6 @@ public import LeanPool.YuHalfStability.YuHalf.Duality.Coefficients
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check4Eval
 public import LeanPool.YuHalfStability.YuHalf.Kernel.Check0
 public import LeanPool.YuHalfStability.YuHalf.Profile.YTableSound
-public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -73,280 +72,6 @@ theorem S_iso_hasDerivWithinAt_Icc {u : ℝ} (hu : u ∈ Set.Icc (0 : ℝ) 1) :
       have h1mx1 : 1 - x ≤ a1Iso := by change 1 - a1Iso < x at hx; linarith
       rw [← S_iso_symm x, S_iso_linear_collar h1mx0 h1mx1]
     · exact (S_iso_hasDerivAt hu0 hu1).hasDerivWithinAt
-
-private theorem erfInt_real_hasDerivAt (e : ℝ) :
-    HasDerivAt erfIntReal (Real.exp (-(e ^ 2))) e := by
-  have hcont : Continuous (fun t : ℝ => Real.exp (-(t ^ 2))) :=
-    Real.continuous_exp.comp (continuous_pow 2).neg
-  exact intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable _ _)
-    hcont.aestronglyMeasurable.stronglyMeasurableAtFilter hcont.continuousAt
-
-private theorem e_iso_half : eIso (1 / 2) = 0 := by
-  have hS := S_iso_half
-  unfold SIso SIsoLeft a1Iso a2Iso at hS
-  norm_num at hS
-  unfold YIso at hS
-  have hexp : -(eIso (1 / 2)) ^ 2 = 0 := Real.exp_injective (by rw [hS, Real.exp_zero])
-  nlinarith [sq_nonneg (eIso (1 / 2))]
-
-private theorem Y_iso_deriv_half : YIsoDeriv (1 / 2) = 0 := by
-  unfold YIsoDeriv
-  rw [e_iso_half]
-  ring
-
-private theorem e_iso_continuousOn : ContinuousOn eIso (Set.Icc a1Iso (1 / 2)) := by
-  have hY : ContinuousOn YIso (Set.Icc a1Iso (1 / 2)) :=
-    fun x hx => (Y_iso_hasDerivAt hx.1 hx.2).continuousWithinAt
-  have hcomp : ContinuousOn (fun x => Real.sqrt (-Real.log (YIso x))) (Set.Icc a1Iso (1 / 2)) :=
-    Real.continuous_sqrt.comp_continuousOn ((hY.log fun _ _ => (Real.exp_pos _).ne').neg)
-  refine hcomp.congr fun x hx => ?_
-  dsimp only
-  unfold YIso
-  rw [Real.log_exp, neg_neg, Real.sqrt_sq (e_iso_spec hx.1 hx.2).1.1]
-
-private theorem e_iso_hasDerivWithinAt {c : ℝ} (hc : c ∈ Set.Icc a1Iso (1 / 2)) :
-    HasDerivWithinAt eIso (-Real.sqrt Real.pi / YIso c) (Set.Icc a1Iso (1 / 2)) c := by
-  set I := Set.Icc a1Iso (1 / 2)
-  rw [hasDerivWithinAt_iff_tendsto_slope]
-  have hspi : 0 < Real.sqrt Real.pi := Real.sqrt_pos.mpr Real.pi_pos
-  have he_ne : ∀ y ∈ I \ {c}, eIso y ≠ eIso c := by
-    intro y hy heq
-    have hyI : y ∈ I := hy.1
-    have hne : y ≠ c := hy.2
-    have h1 := (e_iso_spec hyI.1 hyI.2).2
-    have h2 := (e_iso_spec hc.1 hc.2).2
-    rw [heq] at h1
-    have : (Real.sqrt Real.pi / 2) * (1 - 2 * y) = (Real.sqrt Real.pi / 2) * (1 - 2 * c) :=
-      h1.symm.trans h2
-    have hmul : Real.sqrt Real.pi * (y - c) = 0 := by linarith
-    rcases mul_eq_zero.mp hmul with h0 | h0
-    · linarith
-    · exact hne (sub_eq_zero.mp h0)
-  have he_tendsto : Tendsto eIso (𝓝[I \ {c}] c) (𝓝[≠] (eIso c)) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-    · exact (e_iso_continuousOn c hc).mono Set.sdiff_subset
-    · exact eventually_nhdsWithin_of_forall fun y hy => he_ne y hy
-  have herf_slope : Tendsto (fun y => slope erfIntReal (eIso c) (eIso y))
-      (𝓝[I \ {c}] c) (𝓝 (YIso c)) := by
-    have hd : HasDerivAt erfIntReal (YIso c) (eIso c) := erfInt_real_hasDerivAt (eIso c)
-    exact hd.tendsto_slope.comp he_tendsto
-  have hquot : Tendsto (fun y => -Real.sqrt Real.pi / slope erfIntReal (eIso c) (eIso y))
-      (𝓝[I \ {c}] c) (𝓝 (-Real.sqrt Real.pi / YIso c)) :=
-    tendsto_const_nhds.div herf_slope (Real.exp_pos _).ne'
-  refine hquot.congr' (eventually_nhdsWithin_of_forall fun y hy => ?_)
-  have hyI : y ∈ I := hy.1
-  have hne : y - c ≠ 0 := sub_ne_zero.mpr hy.2
-  have hene : eIso y - eIso c ≠ 0 := sub_ne_zero.mpr (he_ne y hy)
-  have herf_diff : erfIntReal (eIso y) - erfIntReal (eIso c) = -Real.sqrt Real.pi * (y - c) :=
-    by
-    rw [(e_iso_spec hyI.1 hyI.2).2, (e_iso_spec hc.1 hc.2).2]; ring
-  have hnum_ne : -Real.sqrt Real.pi * (y - c) ≠ 0 := mul_ne_zero (neg_ne_zero.mpr hspi.ne') hne
-  rw [slope_def_field, slope_def_field, herf_diff]
-  field_simp [hne, hene, hnum_ne]
-
-private theorem Y_iso_deriv_hasDerivWithinAt {c : ℝ} (hc : c ∈ Set.Icc a1Iso (1 / 2)) :
-    HasDerivWithinAt YIsoDeriv (-(2 * Real.pi) / YIso c) (Set.Icc a1Iso (1 / 2)) c := by
-  unfold YIsoDeriv
-  have h := (e_iso_hasDerivWithinAt hc).const_mul (2 * Real.sqrt Real.pi)
-  refine h.congr_deriv ?_
-  have hsq : Real.sqrt Real.pi * Real.sqrt Real.pi = Real.pi := Real.mul_self_sqrt Real.pi_pos.le
-  calc 2 * Real.sqrt Real.pi * (-Real.sqrt Real.pi / YIso c)
-      = -(2 * (Real.sqrt Real.pi * Real.sqrt Real.pi)) / YIso c := by ring
-    _ = -(2 * Real.pi) / YIso c := by rw [hsq]
-
-theorem S_iso_deriv_continuous : Continuous SIsoDeriv := by
-  have hYd_cont : ContinuousOn YIsoDeriv (Set.Icc a1Iso (1 / 2)) :=
-    e_iso_continuousOn.const_mul (2 * Real.sqrt Real.pi)
-  set YExt : ℝ → ℝ := fun c => YIsoDeriv (min (1 / 2) (max a1Iso c))
-  have hclamp_cont : Continuous (fun c : ℝ => min (1 / 2) (max a1Iso c)) :=
-    continuous_const.min (continuous_const.max continuous_id)
-  have hclamp_mem : ∀ c : ℝ, min (1 / 2) (max a1Iso c) ∈ Set.Icc a1Iso (1 / 2) := by
-    intro c
-    have ha1 : a1Iso ≤ 1 / 2 := by unfold a1Iso; norm_num
-    exact ⟨le_min ha1 (le_max_left _ _), min_le_left _ _⟩
-  have hYext_cont : Continuous YExt := hYd_cont.comp_continuous hclamp_cont hclamp_mem
-  set f_mid : ℝ → ℝ := fun c =>
-    if c ≤ a2Iso then kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YExt c) else YExt c
-  have hf_mid_cont : Continuous f_mid := by
-    refine Continuous.if_le ?_ hYext_cont continuous_id continuous_const fun x hx => ?_
-    · exact continuous_const.sub (continuous_const.mul (continuous_const.sub hYext_cont))
-    · subst hx
-      have hcl : YExt a2Iso = YIsoDeriv a2Iso := by
-        dsimp [YExt]; unfold a1Iso a2Iso; norm_num
-      rw [hcl]; unfold kap0IsoReal; ring
-  set f_left : ℝ → ℝ := fun c => if c ≤ a1Iso then kap0IsoReal else f_mid c
-  have hf_left_cont : Continuous f_left := by
-    refine Continuous.if_le continuous_const hf_mid_cont continuous_id continuous_const fun x hx =>
-      ?_
-    subst hx
-    dsimp [f_mid, YExt]
-    have ha12 : a1Iso ≤ a2Iso := by unfold a1Iso a2Iso; norm_num
-    have ha1h : a1Iso ≤ 1 / 2 := by unfold a1Iso; norm_num
-    rw [ite_eq_left ha12, max_self, min_eq_right ha1h]
-    ring
-  have hleft_eq : Set.EqOn SIsoDerivLeft f_left (Set.Iic (1 / 2)) := by
-    intro c hc
-    change c ≤ 1 / 2 at hc
-    unfold SIsoDerivLeft
-    dsimp [f_left, f_mid, YExt]
-    split_ifs with h1 h2
-    · rfl
-    · have ha1c : a1Iso ≤ c := le_of_not_ge h1
-      rw [max_eq_right ha1c, min_eq_right hc]
-    · have ha1c : a1Iso ≤ c := le_of_not_ge h1
-      rw [max_eq_right ha1c, min_eq_right hc]
-  have hleft_contOn : ContinuousOn SIsoDerivLeft (Set.Iic (1 / 2)) :=
-    hf_left_cont.continuousOn.congr hleft_eq
-  have hright_contOn : ContinuousOn (fun c => -SIsoDerivLeft (1 - c))
-      {c : ℝ | (1 / 2 : ℝ) ≤ c} := by
-    refine (hleft_contOn.comp (continuous_const.sub continuous_id).continuousOn ?_).neg
-    intro c hc
-    change 1 / 2 ≤ c at hc
-    change 1 - c ≤ 1 / 2
-    linarith
-  unfold SIsoDeriv
-  refine continuous_if_le continuous_id continuous_const hleft_contOn hright_contOn fun x hx => ?_
-  subst hx
-  have hhalf : SIsoDerivLeft (1 / 2) = 0 := by
-    unfold SIsoDerivLeft a1Iso a2Iso
-    norm_num
-    exact Y_iso_deriv_half
-  norm_num [hhalf]
-
-private theorem S_iso_deriv_symm (c : ℝ) : SIsoDeriv (1 - c) = -SIsoDeriv c := by
-  unfold SIsoDeriv
-  rcases lt_trichotomy c (1 / 2) with hlt | rfl | hgt
-  · have h1 : ¬ (1 - c ≤ 1 / 2) := by linarith
-    rw [ite_eq_right h1, ite_eq_left hlt.le, sub_sub_cancel]
-  · have hhalf : SIsoDerivLeft (1 / 2) = 0 := by
-      unfold SIsoDerivLeft a1Iso a2Iso; norm_num; exact Y_iso_deriv_half
-    norm_num [hhalf]
-  · have h1 : 1 - c ≤ 1 / 2 := by linarith
-    have h2 : ¬ (c ≤ 1 / 2) := by linarith
-    rw [ite_eq_left h1, ite_eq_right h2, neg_neg]
-
-private theorem S_iso_hasDeriv2_left_lt_half {u : ℝ}
-    (hu0 : 0 < u) (huh : u < 1 / 2) (hknot : ¬IsIsoKnot u) :
-    HasDerivAt SIsoDeriv (SIsoDeriv2 u) u := by
-  let _ := hu0
-  have hnot1 : u ≠ a1Iso := fun h => hknot (Or.inl h)
-  have hnot2 : u ≠ a2Iso := fun h => hknot (Or.inr (Or.inl h))
-  rcases lt_trichotomy u a1Iso with hlt1 | rfl | hgt1
-  · have hd2 : SIsoDeriv2 u = 0 := by
-      unfold SIsoDeriv2 SIsoDeriv2Left
-      rw [ite_eq_left huh.le, ite_eq_left hlt1]
-    rw [hd2]
-    have hconst : HasDerivAt (fun _ : ℝ => kap0IsoReal) 0 u := hasDerivAt_const u kap0IsoReal
-    refine hconst.congr_of_eventuallyEq ?_
-    have hnhds : Set.Iio a1Iso ∈ 𝓝 u := Iio_mem_nhds hlt1
-    refine (Filter.eventually_of_mem hnhds) fun x hx => ?_
-    change x < a1Iso at hx
-    have hxh : x ≤ 1 / 2 := hx.le.trans (by unfold a1Iso; norm_num)
-    unfold SIsoDeriv SIsoDerivLeft
-    rw [ite_eq_left hxh, ite_eq_left hx.le]
-  · exact absurd rfl hnot1
-  · rcases lt_trichotomy u a2Iso with hlt2 | rfl | hgt2
-    · have hd2 : SIsoDeriv2 u = -(2 * Real.pi * rhoIsoReal) / YIso u := by
-        unfold SIsoDeriv2 SIsoDeriv2Left
-        rw [ite_eq_left huh.le, ite_eq_right (not_lt.mpr hgt1.le), ite_eq_left hlt2]
-      rw [hd2]
-      have huI : u ∈ Set.Icc a1Iso (1 / 2) := ⟨hgt1.le, huh.le⟩
-      have hI_nhds : Set.Icc a1Iso (1 / 2) ∈ 𝓝 u := Icc_mem_nhds hgt1 huh
-      have hYd : HasDerivAt YIsoDeriv (-(2 * Real.pi) / YIso u) u :=
-        (Y_iso_deriv_hasDerivWithinAt huI).hasDerivAt hI_nhds
-      have hfn : HasDerivAt
-          (fun x => kap0IsoReal - rhoIsoReal * (YIsoDeriv a1Iso - YIsoDeriv x))
-          (-(2 * Real.pi * rhoIsoReal) / YIso u) u := by
-        have h1 := ((hasDerivAt_const u (YIsoDeriv a1Iso)).sub hYd).const_mul rhoIsoReal
-        have h2 := (hasDerivAt_const u kap0IsoReal).sub h1
-        exact h2.congr_deriv (by ring)
-      refine hfn.congr_of_eventuallyEq ?_
-      have hnhds : Set.Ioo a1Iso a2Iso ∈ 𝓝 u := Ioo_mem_nhds hgt1 hlt2
-      refine (Filter.eventually_of_mem hnhds) fun x hx => ?_
-      have hxh : x ≤ 1 / 2 := hx.2.le.trans (by unfold a2Iso; norm_num)
-      unfold SIsoDeriv SIsoDerivLeft
-      rw [ite_eq_left hxh, ite_eq_right (not_le.mpr hx.1), ite_eq_left hx.2.le]
-    · exact absurd rfl hnot2
-    · have hd2 : SIsoDeriv2 u = -(2 * Real.pi) / YIso u := by
-        unfold SIsoDeriv2 SIsoDeriv2Left
-        rw [ite_eq_left huh.le, ite_eq_right (not_lt.mpr hgt1.le),
-          ite_eq_right (not_lt.mpr hgt2.le)]
-      rw [hd2]
-      have huI : u ∈ Set.Icc a1Iso (1 / 2) := ⟨hgt1.le, huh.le⟩
-      have hI_nhds : Set.Icc a1Iso (1 / 2) ∈ 𝓝 u := Icc_mem_nhds hgt1 huh
-      have hYd : HasDerivAt YIsoDeriv (-(2 * Real.pi) / YIso u) u :=
-        (Y_iso_deriv_hasDerivWithinAt huI).hasDerivAt hI_nhds
-      refine hYd.congr_of_eventuallyEq ?_
-      have hnhds : Set.Ioo a2Iso (1 / 2) ∈ 𝓝 u := Ioo_mem_nhds hgt2 huh
-      refine (Filter.eventually_of_mem hnhds) fun x hx => ?_
-      have hx1 : ¬ (x ≤ a1Iso) := not_le.mpr (lt_trans (by unfold a1Iso a2Iso; norm_num) hx.1)
-      unfold SIsoDeriv SIsoDerivLeft
-      rw [ite_eq_left hx.2.le, ite_eq_right hx1, ite_eq_right (not_le.mpr hx.1)]
-
-theorem S_iso_hasDeriv2_off_knots {u : ℝ}
-    (hu0 : 0 < u) (hu1 : u < 1) (hknot : ¬IsIsoKnot u) :
-    HasDerivAt SIsoDeriv (SIsoDeriv2 u) u := by
-  rcases lt_trichotomy u (1 / 2) with hlt | rfl | hgt
-  · exact S_iso_hasDeriv2_left_lt_half hu0 hlt hknot
-  · have hd2 : SIsoDeriv2 (1 / 2) = -(2 * Real.pi) / YIso (1 / 2) := by
-      unfold SIsoDeriv2 SIsoDeriv2Left a1Iso a2Iso; norm_num
-    rw [hd2]
-    have hhalf_mem : (1 / 2 : ℝ) ∈ Set.Icc a1Iso (1 / 2) :=
-      ⟨by unfold a1Iso; norm_num, le_rfl⟩
-    have hYd : HasDerivWithinAt YIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
-        (Set.Icc a1Iso (1 / 2)) (1 / 2) :=
-      Y_iso_deriv_hasDerivWithinAt hhalf_mem
-    have hLeft : HasDerivWithinAt SIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
-        (Set.Iic (1 / 2)) (1 / 2) := by
-      have hsub : HasDerivWithinAt YIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
-          (Set.Iic (1 / 2)) (1 / 2) :=
-        hYd.mono_of_mem_nhdsWithin (by
-          rw [mem_nhdsWithin]
-          exact ⟨Set.Ioi a1Iso, isOpen_Ioi, by unfold a1Iso; norm_num,
-            fun x hx => ⟨hx.1.le, hx.2⟩⟩)
-      refine hsub.congr_of_eventuallyEq ?_ (by
-        unfold SIsoDeriv SIsoDerivLeft a1Iso a2Iso; norm_num)
-      have hnhds : Set.Ioi a2Iso ∈ 𝓝 (1 / 2 : ℝ) := Ioi_mem_nhds (by unfold a2Iso; norm_num)
-      refine Filter.eventually_inf_principal.mpr ((Filter.eventually_of_mem hnhds) fun x hx hxle =>
-        ?_)
-      change a2Iso < x at hx
-      change x ≤ 1 / 2 at hxle
-      have hx1 : ¬ (x ≤ a1Iso) := not_le.mpr (lt_trans (by unfold a1Iso a2Iso; norm_num) hx)
-      unfold SIsoDeriv SIsoDerivLeft
-      rw [ite_eq_left hxle, ite_eq_right hx1, ite_eq_right (not_le.mpr hx)]
-    have hRight : HasDerivWithinAt SIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
-        (Set.Ici (1 / 2)) (1 / 2) := by
-      have hrefl : HasDerivWithinAt (fun x : ℝ => 1 - x) (-1) (Set.Ici (1 / 2)) (1 / 2) :=
-        ((hasDerivAt_id (1 / 2 : ℝ)).const_sub 1).hasDerivWithinAt
-      have hLeft' : HasDerivWithinAt SIsoDeriv (-(2 * Real.pi) / YIso (1 / 2))
-          (Set.Iic (1 / 2)) (1 - (1 / 2 : ℝ)) := by norm_num; exact hLeft
-      have hcomp := (hLeft'.comp (1 / 2) hrefl (fun x hx => by
-        change 1 / 2 ≤ x at hx; change 1 - x ≤ 1 / 2; linarith)).neg
-      have hcomp' := hcomp.congr_deriv (show -((-(2 * Real.pi) / YIso (1 / 2)) * (-1)) =
-        -(2 * Real.pi) / YIso (1 / 2) by ring)
-      exact hcomp'.congr (fun x _ => by dsimp; rw [S_iso_deriv_symm, neg_neg])
-        (by dsimp; rw [S_iso_deriv_symm, neg_neg])
-    have hunion := hLeft.union hRight
-    rwa [Set.Iic_union_Ici, hasDerivWithinAt_univ] at hunion
-  · have h1mu0 : 0 < 1 - u := by linarith
-    have h1muh : 1 - u < 1 / 2 := by linarith
-    have hknot' : ¬IsIsoKnot (1 - u) := by
-      intro hk
-      rcases hk with h | h | h | h
-      · exact hknot (Or.inr (Or.inr (Or.inr (by linarith))))
-      · exact hknot (Or.inr (Or.inr (Or.inl (by linarith))))
-      · exact hknot (Or.inr (Or.inl (by linarith)))
-      · exact hknot (Or.inl (by linarith))
-    have hd_mirror := S_iso_hasDeriv2_left_lt_half h1mu0 h1muh hknot'
-    have hrefl : HasDerivAt (fun x : ℝ => 1 - x) (-1) u := (hasDerivAt_id u).const_sub 1
-    have hcomp := (hd_mirror.comp u hrefl).neg
-    have hd2_eq : -((SIsoDeriv2 (1 - u)) * (-1)) = SIsoDeriv2 u := by
-      have hring : -((SIsoDeriv2 (1 - u)) * (-1)) = SIsoDeriv2 (1 - u) := by ring
-      rw [hring]
-      unfold SIsoDeriv2
-      rw [ite_eq_left h1muh.le, ite_eq_right (not_le.mpr hgt)]
-    exact (hcomp.congr_deriv hd2_eq).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun x => by dsimp; rw [S_iso_deriv_symm, neg_neg])
 
 /-! ## 2. General Base-Point `C^{1,1}` Quadratic Taylor Lower Bound (`c11_taylor_lower_at`) -/
 
@@ -845,7 +570,7 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
   have hx0 : 0 < x := by linarith only [hcDom1, hx1]
   have hx1' : x < 1 := by linarith only [hx2, hcDom2]
   have hd2_Sc : HasDerivAt SIsoDeriv (SIsoDeriv2 x) x :=
-    S_iso_hasDeriv2_off_knots hx0 hx1' hx_nk
+    S_iso_deriv_hasDerivAt hx0 hx1' hx_nk
   have hBM_d2Cx : Bmem d2C (SIsoDeriv2 x) := hd2C_fn x hx_cc hx_nk
   have huP_nk : ¬IsIsoKnot (uPlus x) := by
     intro hk
@@ -861,7 +586,7 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
     exact (hasDerivAt_id x).add (hd_xL.div_const 2)
   have hd2_SP : HasDerivAt (fun c => aR * (spR * SIsoDeriv (uPlus c)))
       (aR * (spR ^ 2 * SIsoDeriv2 (uPlus x))) x := by
-    have hc1 := (S_iso_hasDeriv2_off_knots (huP_bounds x hx_cc).1
+    have hc1 := (S_iso_deriv_hasDerivAt (huP_bounds x hx_cc).1
       (huP_bounds x hx_cc).2.1 huP_nk).comp x hd_uPx
     exact ((hc1.const_mul spR).const_mul aR).congr_deriv (by ring)
   have hBM_d2Px : Bmem d2PB (SIsoDeriv2 (uPlus x)) :=
@@ -903,7 +628,7 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
         exact (hasDerivAt_id x).sub (hd_xL.div_const 2)
       have hd2_SM : HasDerivAt (fun c => bR * (smR * SIsoDeriv (uMinus c)))
           (bR * (smR ^ 2 * SIsoDeriv2 (uMinus x))) x := by
-        have hc1 := (S_iso_hasDeriv2_off_knots huM_pos
+        have hc1 := (S_iso_deriv_hasDerivAt huM_pos
           (huM_bounds x hx_cc).2.1 huM_nk).comp x hd_uMx
         exact ((hc1.const_mul smR).const_mul bR).congr_deriv (by ring)
       exact ⟨hd2_SM, hd2MB_fn (uMinus x) ⟨(huM_bounds x hx_cc).2.2.1, (huM_bounds x hx_cc).2.2.2⟩

@@ -806,17 +806,15 @@ theorem S_iso_le_kap0_mul {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
 
 /-! ## Evaluator Soundness: `SValDerivPt_sound` & `SD2Encl_sound` -/
 
-private theorem cA1_exact : cA1.ok = true ∧ cA1.R = 0 ∧ cA1.mid = a1Iso := by
+/-- The exact fixed-point representation of the first profile knot. -/
+theorem cA1_exact : cA1.ok = true ∧ cA1.R = 0 ∧ cA1.mid = a1Iso := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_cA1 (by decide +kernel))).symm
 
-private theorem cA2_exact : cA2.ok = true ∧ cA2.R = 0 ∧ cA2.mid = a2Iso := by
+/-- The exact fixed-point representation of the second profile knot. -/
+theorem cA2_exact : cA2.ok = true ∧ cA2.R = 0 ∧ cA2.mid = a2Iso := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_cA2 (by decide +kernel))).symm
-
-private theorem half_exact_R : B.half.ok = true ∧ B.half.R = 0 ∧ B.half.mid = 1 / 2 := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  exact (eq_mid_of_Bin_rad_zero (by decide +kernel) (Bmem_half (by decide +kernel))).symm
 
 private def sResLeft (p : B) (yp : B × B) : B × B :=
   bsel (B.exactEq p B.zero) (B.zero, fastKap0Iso)
@@ -1097,168 +1095,6 @@ theorem S_iso_deriv_hasDerivAt {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) (hknot : ¬
       ext x; exact S_iso_deriv_symm x
     rw [hfn, S_iso_deriv2_symm c] at hcomp
     simpa using hcomp.neg
-
-private theorem mk_M_raw (M R : Nat) (k : Bool) : (B.mk M R k).M = M := rfl
-private theorem mk_R_raw (M R : Nat) (k : Bool) : (B.mk M R k).R = R := rfl
-private theorem mk_ok_raw (M R : Nat) (k : Bool) : (B.mk M R k).ok = k := rfl
-
-private theorem lower01_eq_mk (a : B) :
-    a.lower01 = B.mk (Nat.add B.cO (B.natMin B.cS (B.loNat a))) 0 a.ok := rfl
-
-private theorem upper01_eq_mk (a : B) :
-    a.upper01 = B.mk (Nat.add B.cO (B.natMin B.cS (B.hiNat a))) 0 a.ok := rfl
-
-private theorem lower01_ok (a : B) : (a.lower01).ok = a.ok :=
-  (congrArg B.ok (lower01_eq_mk a)).trans (mk_ok_raw _ _ _)
-
-private theorem upper01_ok (a : B) : (a.upper01).ok = a.ok :=
-  (congrArg B.ok (upper01_eq_mk a)).trans (mk_ok_raw _ _ _)
-
-private theorem lower01_R (a : B) : (a.lower01).R = 0 :=
-  (congrArg B.R (lower01_eq_mk a)).trans (mk_R_raw _ _ _)
-
-private theorem upper01_R (a : B) : (a.upper01).R = 0 :=
-  (congrArg B.R (upper01_eq_mk a)).trans (mk_R_raw _ _ _)
-
-private theorem lower01_M_raw (a : B) :
-    (a.lower01).M = Nat.add B.cO (B.natMin B.cS (B.loNat a)) :=
-  (congrArg B.M (lower01_eq_mk a)).trans (mk_M_raw _ _ _)
-
-private theorem upper01_M_raw (a : B) :
-    (a.upper01).M = Nat.add B.cO (B.natMin B.cS (B.hiNat a)) :=
-  (congrArg B.M (upper01_eq_mk a)).trans (mk_M_raw _ _ _)
-
-private theorem natMin_eq_right_of_le {x y : ℕ} (h : y ≤ x) : B.natMin x y = y := by
-  unfold B.natMin
-  cases hb : Nat.blt x y
-  · rfl
-  · exfalso; exact Nat.not_lt_of_ge h (Eq.mp Nat.blt_eq hb)
-
-private theorem lower01_mid_eq_lbOf {a : B} (h0 : 0 ≤ a.lbOf) (h1 : a.lbOf ≤ 1) :
-    (a.lower01).mid = a.lbOf := by
-  have hS : (0 : ℝ) < 2 ^ 96 := by positivity
-  have hcO : (B.cO : ℝ) = 2 ^ 192 := by unfold B.cO; norm_num
-  have hcS : (B.cS : ℝ) = 2 ^ 96 := by unfold B.cS; norm_num
-  have hM_raw := lower01_M_raw a
-  unfold B.loNat at hM_raw
-  generalize B.cO = cO_n at hcO hM_raw
-  generalize B.cS = cS_n at hcS hM_raw
-  unfold B.lbOf B.mid B.rad at h0 h1 ⊢
-  have hge : cO_n + a.R ≤ a.M := by
-    have hR : (cO_n : ℝ) + a.R ≤ a.M := by
-      rw [hcO]
-      linarith [(le_div_iff₀ hS).mp (by linarith : 0 ≤ ((a.M : ℝ) - 2 ^ 192 - a.R) / 2 ^ 96)]
-    exact_mod_cast hR
-  have hle : a.M - (cO_n + a.R) ≤ cS_n := by
-    have hR : ((a.M - (cO_n + a.R) : ℕ) : ℝ) ≤ cS_n := by
-      rw [Nat.cast_sub hge, Nat.cast_add, hcO, hcS]
-      linarith [(div_le_one hS).mp (by linarith : ((a.M : ℝ) - 2 ^ 192 - a.R) / 2 ^ 96 ≤ 1)]
-    exact_mod_cast hR
-  simp only [Nat.add_eq, Nat.sub_eq] at hM_raw
-  rw [hM_raw, natMin_eq_right_of_le hle, Nat.cast_add, Nat.cast_sub hge, Nat.cast_add, hcO]
-  ring
-
-private theorem upper01_mid_eq_ubOf {a : B} (h0 : 0 ≤ a.ubOf) (h1 : a.ubOf ≤ 1) :
-    (a.upper01).mid = a.ubOf := by
-  have hS : (0 : ℝ) < 2 ^ 96 := by positivity
-  have hcO : (B.cO : ℝ) = 2 ^ 192 := by unfold B.cO; norm_num
-  have hcS : (B.cS : ℝ) = 2 ^ 96 := by unfold B.cS; norm_num
-  have hM_raw := upper01_M_raw a
-  unfold B.hiNat at hM_raw
-  generalize B.cO = cO_n at hcO hM_raw
-  generalize B.cS = cS_n at hcS hM_raw
-  unfold B.ubOf B.mid B.rad at h0 h1 ⊢
-  have hge : cO_n ≤ a.M + a.R := by
-    have hR : (cO_n : ℝ) ≤ (a.M : ℝ) + a.R := by
-      rw [hcO]
-      linarith [(le_div_iff₀ hS).mp (by linarith : 0 ≤ ((a.M : ℝ) - 2 ^ 192 + a.R) / 2 ^ 96)]
-    exact_mod_cast hR
-  have hle : (a.M + a.R) - cO_n ≤ cS_n := by
-    have hR : (((a.M + a.R) - cO_n : ℕ) : ℝ) ≤ cS_n := by
-      rw [Nat.cast_sub hge, Nat.cast_add, hcO, hcS]
-      linarith [(div_le_one hS).mp (by linarith : ((a.M : ℝ) - 2 ^ 192 + a.R) / 2 ^ 96 ≤ 1)]
-    exact_mod_cast hR
-  simp only [Nat.add_eq, Nat.sub_eq] at hM_raw
-  rw [hM_raw, natMin_eq_right_of_le hle, Nat.cast_add, Nat.cast_sub hge, Nat.cast_add, hcO]
-  ring
-
-private theorem lt_true_of_rad_zero {a b : B}
-    (ha_ok : a.ok = true) (hb_ok : b.ok = true)
-    (ha_R : a.R = 0) (hb_R : b.R = 0) (hlt : a.mid < b.mid) :
-    B.lt a b = true := by
-  unfold B.mid at hlt
-  have hS : (0 : ℝ) < 2 ^ 96 := by positivity
-  have hM : (a.M : ℝ) < b.M := by linarith [(div_lt_div_iff_of_pos_right hS).mp hlt]
-  have hMnat : a.M < b.M := (Nat.cast_lt (α := ℝ)).mp hM
-  unfold B.lt
-  rw [ha_ok, hb_ok, ha_R, hb_R]
-  simp only [band, Nat.add_eq, Nat.add_zero]
-  rw [Nat.blt_eq.mpr hMnat]
-
-private theorem sd2_wPair_spec {ul uh : B} {u : ℝ}
-    (hul_ok : ul.ok = true) (huh_ok : uh.ok = true)
-    (hul_R : ul.R = 0) (huh_R : uh.R = 0)
-    (hul0 : 0 ≤ ul.mid) (hul_u : ul.mid ≤ u) (hu_uh : u ≤ uh.mid) (huh1 : uh.mid ≤ 1) :
-    let wPair :=
-      bsel (B.le uh B.half) (ul, uh)
-        (bsel (B.le B.half ul) ((B.sub B.one uh).lower01, (B.sub B.one ul).upper01)
-          ((B.min ul (B.sub B.one uh).lower01).lower01, B.half))
-    let w := if u ≤ 1 / 2 then u else 1 - u
-    wPair.1.ok = true ∧ wPair.2.ok = true ∧ wPair.1.R = 0 ∧ wPair.2.R = 0 ∧
-    0 ≤ wPair.1.mid ∧ wPair.1.mid ≤ w ∧ w ≤ wPair.2.mid ∧ wPair.2.mid ≤ 1 / 2 := by
-  dsimp only []
-  cases hle1 : B.le uh B.half
-  · rw [bsel_false]
-    obtain ⟨h1uh_ok, h1uh_R⟩ := sub_one_rad_zero huh_ok huh_R Bmem_mid_of_rad_zero huh1
-    have h1uh_mid : (B.sub B.one uh).mid = 1 - uh.mid :=
-      (eq_mid_of_Bin_rad_zero h1uh_R ((Bmem_sub Bmem_one Bmem_mid_of_rad_zero) h1uh_ok)).symm
-    obtain ⟨h1uh_lo_ok_eq, _, _, _, h1uh_lo0, h1uh_lo_le, _, _⟩ :=
-      B.lower01_upper01_spec (Bmem_sub Bmem_one Bmem_mid_of_rad_zero h1uh_ok)
-        (by linarith) (by linarith)
-    have h1uh_lo_ok : (B.sub B.one uh).lower01.ok = true := h1uh_lo_ok_eq.trans h1uh_ok
-    cases hle2 : B.le B.half ul
-    · rw [bsel_false]
-      have hmin_mem := Bmem_min (a := ul) (b := (B.sub B.one uh).lower01)
-        Bmem_mid_of_rad_zero Bmem_mid_of_rad_zero
-      have hmin_ok : (B.min ul (B.sub B.one uh).lower01).ok = true := by
-        change band ul.ok (B.sub B.one uh).lower01.ok = true
-        rw [hul_ok, h1uh_lo_ok]; rfl
-      have hmin_ge0 : 0 ≤ min ul.mid (B.sub B.one uh).lower01.mid := le_min hul0 h1uh_lo0
-      have hmin_le_w : min ul.mid (B.sub B.one uh).lower01.mid ≤ (if u ≤ 1 / 2 then u else 1 - u)
-        := by
-        split_ifs with hu_half
-        · exact (min_le_left _ _).trans hul_u
-        · exact (min_le_right _ _).trans (h1uh_lo_le.trans (by linarith))
-      have hw_le_half : (if u ≤ 1 / 2 then u else 1 - u) ≤ 1 / 2 := by
-        split_ifs with hu_half <;> linarith
-      obtain ⟨hwLo_ok_eq, _, _, _, hwLo0, hwLo_le, _, _⟩ :=
-        B.lower01_upper01_spec (hmin_mem hmin_ok) hmin_ge0 (hmin_le_w.trans (by linarith))
-      exact ⟨hwLo_ok_eq.trans hmin_ok, half_exact_R.1, rfl, half_exact_R.2.1,
-        hwLo0, hwLo_le.trans hmin_le_w, hw_le_half.trans half_exact_R.2.2.symm.le,
-        half_exact_R.2.2.le⟩
-    · rw [bsel_true]
-      have hul_ge_half : 1 / 2 ≤ ul.mid :=
-        B.le_sound hle2 Bmem_half Bmem_mid_of_rad_zero
-      obtain ⟨h1ul_ok, h1ul_R⟩ :=
-        sub_one_rad_zero hul_ok hul_R Bmem_mid_of_rad_zero (hu_uh.trans huh1 |>.trans' hul_u)
-      have h1ul_mid : (B.sub B.one ul).mid = 1 - ul.mid :=
-        (eq_mid_of_Bin_rad_zero h1ul_R ((Bmem_sub Bmem_one Bmem_mid_of_rad_zero) h1ul_ok)).symm
-      have h1ul_rad : (B.sub B.one ul).rad = 0 := by unfold B.rad; rw [h1ul_R]; simp
-      have h1ul_ub : (B.sub B.one ul).ubOf = 1 - ul.mid := by
-        unfold B.ubOf; rw [h1ul_mid, h1ul_rad, add_zero]
-      have hwHi_mid : (B.sub B.one ul).upper01.mid = 1 - ul.mid := by
-        rw [upper01_mid_eq_ubOf (by rw [h1ul_ub]; linarith) (by rw [h1ul_ub]; linarith), h1ul_ub]
-      have hw_eq : (if u ≤ 1 / 2 then u else 1 - u) = 1 - u := by
-        split_ifs with hu_half <;> linarith
-      rw [hw_eq]
-      have h1ul_hi_ok : (B.sub B.one ul).upper01.ok = true := (upper01_ok _).trans h1ul_ok
-      exact ⟨h1uh_lo_ok, h1ul_hi_ok, lower01_R _, upper01_R _, h1uh_lo0,
-        h1uh_lo_le.trans (by linarith), by rw [hwHi_mid]; linarith, by rw [hwHi_mid]; linarith⟩
-  · rw [bsel_true]
-    have huh_half : uh.mid ≤ 1 / 2 := B.le_sound hle1 Bmem_mid_of_rad_zero Bmem_half
-    have hw_eq : (if u ≤ 1 / 2 then u else 1 - u) = u := ite_eq_left (hu_uh.trans huh_half)
-    rw [hw_eq]
-    exact ⟨hul_ok, huh_ok, hul_R, huh_R, hul0, hul_u, hu_uh, huh_half⟩
 
 private theorem sd2_piece2_bounds {wLo wHi : B}
     (hwLo_ok : wLo.ok = true) (hwHi_ok : wHi.ok = true)

@@ -8,6 +8,7 @@ Authors: Google Research
 
 module
 
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Arithmetic
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Ball
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Generic
 public import LeanPool.YuHalfStability.QStab.Stage2.RealArithmetic
@@ -69,11 +70,6 @@ def Bin (a : B) (x : ℝ) : Prop := |x - a.mid| ≤ a.rad
 theorem band_eq_true' {x y : Bool} : band x y = true ↔ x = true ∧ y = true := by
   cases x <;> cases y <;> simp [band]
 
-theorem natsub_cast (p q : ℕ) : ((p - q : ℕ) : ℝ) = (p : ℝ) - q + ((q - p : ℕ) : ℝ) := by
-  rcases le_total p q with h | h
-  · rw [Nat.sub_eq_zero_of_le h, Nat.cast_sub h]; push_cast; ring
-  · rw [Nat.sub_eq_zero_of_le h, Nat.cast_sub h]; push_cast; ring
-
 theorem cO_cast : ((B.cO : ℕ) : ℝ) = 2 ^ 128 := by unfold B.cO; norm_num
 
 theorem cO2_cast : ((B.cO2 : ℕ) : ℝ) = 2 * 2 ^ 128 := by unfold B.cO2; norm_num
@@ -83,33 +79,6 @@ theorem cC_cast : ((B.cC : ℕ) : ℝ) = 2 ^ 128 * 2 ^ 128 + 2 ^ 128 * 2 ^ 64 :=
 
 theorem cC2_cast : ((B.cC2 : ℕ) : ℝ) = 2 * (2 ^ 128 * 2 ^ 128) + 2 ^ 128 * 2 ^ 64 := by
   unfold B.cC2; norm_num
-
-theorem shl_cast (x n : ℕ) : ((Nat.shiftLeft x n : ℕ) : ℝ) = (x : ℝ) * 2 ^ n := by
-  rw [show Nat.shiftLeft x n = x * 2 ^ n from Nat.shiftLeft_eq x n]
-  push_cast; ring
-
-/-- Floor bounds for `x >>> n`. -/
-theorem shr_bounds (x n : ℕ) :
-    ((Nat.shiftRight x n : ℕ) : ℝ) * 2 ^ n ≤ x ∧ (x : ℝ) < ((Nat.shiftRight x n : ℕ) + 1) * 2 ^ n
-      := by
-  rw [show Nat.shiftRight x n = x / 2 ^ n from Nat.shiftRight_eq_div_pow x n]
-  have h1 := Nat.div_mul_le_self x (2 ^ n)
-  have h2 := Nat.lt_div_mul_add (a := x) (b := 2 ^ n) (by positivity)
-  constructor
-  · have : (((x / 2 ^ n) * 2 ^ n : ℕ) : ℝ) ≤ x := by exact_mod_cast h1
-    push_cast at this; exact this
-  · have : (x : ℝ) < (((x / 2 ^ n) * 2 ^ n + 2 ^ n : ℕ) : ℝ) := by exact_mod_cast h2
-    push_cast at this; linarith
-
-/-- Floor bounds for `x / d`, `d > 0`. -/
-theorem div_bounds (x d : ℕ) (hd : 0 < d) :
-    ((x / d : ℕ) : ℝ) * d ≤ x ∧ (x : ℝ) < ((x / d : ℕ) + 1) * d := by
-  have h1 := Nat.div_mul_le_self x d
-  have h2 := Nat.lt_div_mul_add (a := x) (b := d) hd
-  constructor
-  · exact_mod_cast h1
-  · have : (x : ℝ) < (((x / d) * d + d : ℕ) : ℝ) := by exact_mod_cast h2
-    push_cast at this; linarith
 
 theorem am_cast (a : B) : (B.am a : ℝ) = |(a.M : ℝ) - 2 ^ 128| := by
   unfold B.am
@@ -130,21 +99,6 @@ theorem Bin_iff (a : B) (x : ℝ) :
   have e : x * 2 ^ 64 - ((a.M : ℝ) - 2 ^ 128) = (x - ((a.M : ℝ) - 2 ^ 128) / 2 ^ 64) * 2 ^ 64 := by
     field_simp
   rw [e, abs_mul, abs_of_pos hS, le_div_iff₀ hS]
-
-/-- `|xy - ab| ≤ |a| s + (|b| + s) r` for `|x - a| ≤ r`, `|y - b| ≤ s`. -/
-theorem mul_err {x y a b r s : ℝ} (hx : |x - a| ≤ r) (hy : |y - b| ≤ s) :
-    |x * y - a * b| ≤ |a| * s + (|b| + s) * r := by
-  have hy' : |y| ≤ |b| + s := by
-    have := abs_sub_abs_le_abs_sub y b
-    linarith
-  have e : x * y - a * b = a * (y - b) + (x - a) * y := by ring
-  rw [e]
-  calc |a * (y - b) + (x - a) * y| ≤ |a * (y - b)| + |(x - a) * y| := abs_add_le _ _
-    _ = |a| * |y - b| + |x - a| * |y| := by rw [abs_mul, abs_mul]
-    _ ≤ |a| * s + r * (|b| + s) := by
-        gcongr
-        exact (abs_nonneg _).trans hx
-    _ = |a| * s + (|b| + s) * r := by ring
 
 /-! ## Raw soundness: sum, negation -/
 
@@ -276,34 +230,6 @@ theorem Bin_dot2 {x1 y1 x2 y2 : B} {a b c d : ℝ} (k : Bool) (h1 : Bin x1 a) (h
   constructor <;> linarith [hm'.1, hm'.2]
 
 /-! ## Inverse -/
-
-/-- Symmetric enclosure of the inverse: `|1/X - A/(A² - R²)| ≤ R/(A² - R²)` for `|X - A| ≤ R < |A|`.
--/
-theorem inv_err {X A R : ℝ} (hx : |X - A| ≤ R) (hR : 0 ≤ R) (hRA : R < |A|) :
-    |X⁻¹ - A / (A ^ 2 - R ^ 2)| ≤ R / (A ^ 2 - R ^ 2) := by
-  have hA2 : R ^ 2 < A ^ 2 := by
-    rw [← sq_abs A]
-    exact pow_lt_pow_left₀ hRA hR (by norm_num)
-  have hD : 0 < A ^ 2 - R ^ 2 := by linarith
-  have hXpos : 0 < |X| := by
-    have := abs_sub_abs_le_abs_sub A X
-    rw [abs_sub_comm] at this
-    linarith
-  have hX : X ≠ 0 := abs_pos.mp hXpos
-  have key : |A ^ 2 - R ^ 2 - A * X| ≤ R * |X| := by
-    have he : (X - A) ^ 2 ≤ R ^ 2 := by
-      have h := abs_le.mp hx
-      nlinarith [h.1, h.2]
-    have hsq : (A ^ 2 - R ^ 2 - A * X) ^ 2 ≤ (R * |X|) ^ 2 := by
-      rw [mul_pow, sq_abs]
-      nlinarith [he, hA2, sq_nonneg (X - A), mul_nonneg (sub_nonneg.mpr he) (sub_nonneg.mpr hA2.le)]
-    exact abs_le_of_sq_le_sq hsq (by positivity)
-  have e : X⁻¹ - A / (A ^ 2 - R ^ 2) = (A ^ 2 - R ^ 2 - A * X) / (X * (A ^ 2 - R ^ 2)) := by
-    field_simp
-  rw [e, abs_div, abs_mul, abs_of_pos hD, div_le_div_iff₀ (by positivity) hD]
-  calc |A ^ 2 - R ^ 2 - A * X| * (A ^ 2 - R ^ 2) ≤ R * |X| * (A ^ 2 - R ^ 2) :=
-        mul_le_mul_of_nonneg_right key hD.le
-    _ = R * (|X| * (A ^ 2 - R ^ 2)) := by ring
 
 theorem ne_zero_of_invV {a : B} {x : ℝ} (hv : B.invV a = true) (ha : Bin a x) : x ≠ 0 := by
   rw [Bin_iff] at ha

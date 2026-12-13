@@ -548,6 +548,14 @@ private theorem psi_kern_existsJet2At {tB : B} {t : ℝ}
     dsimp only
     congr 1 <;> ring
 
+/-- The first two derivatives of the reflected-corner kernel on [0, 1). -/
+theorem psi_kern_derivs {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
+    HasDerivAt psiKern (deriv psiKern t) t ∧
+    HasDerivAt (deriv psiKern) (deriv (deriv psiKern) t) t := by
+  have ht : Bmem ⟨0, 0, false⟩ t := fun h => Bool.noConfusion h
+  have hj := (psi_kern_existsJet2At ht ht0 ht1).to_deriv
+  exact ⟨hj.deriv1.self_of_nhds, hj.deriv2⟩
+
 /-- Exact corner derivative identities on `t ∈ (0, 3/4]`. -/
 theorem G_deriv_corner_zero {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 3 / 4) :
     deriv GKern (t ^ 2) = 4 * cLReal - t * phi1Kern t ∧
