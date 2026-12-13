@@ -6,7 +6,8 @@ summary: 'Formalizes the finite-N Kuramoto model of coupled phase oscillators: t
   Lyapunov descent along trajectories, pairwise and semicircle contraction estimates,
   Hebbian phase/weight dynamics, and full convergence to synchrony under all-to-all
   coupling from initial phases in an open semicircle. The discrete model has
-  diameter convergence under a step bound, including two unit-coupled nodes.
+  diameter convergence under a step bound for positive off-diagonal couplings
+  and initial phase diameter below π, including two unit-coupled nodes.
   For detuned dynamics, one memory value per node admits zero-skew locked states
   with unequal natural frequencies.'
 branch: dynamical systems

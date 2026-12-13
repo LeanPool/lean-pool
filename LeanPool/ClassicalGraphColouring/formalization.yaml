@@ -7,7 +7,7 @@ project:
     A stable-matching theorem for strict preferences and incomplete acceptability
     lists supplies kernels for Galvin's orientation of the line graph. This gives
     list edge colouring from lists of size at least the maximum degree and the Dinitz
-    array theorem. A simple bipartite gadget extends Galvin's and Kőnig's theorems
+    array theorem. A bipartite gadget extends Galvin's list edge-colouring theorem
     to multigraphs, counting parallel edges in the degree.
     Gallai–Hasse–Roy–Vitaver relates graph colourings to directed paths
     (with a bridge to Lean Pool's digraph simple-path API), while Wilf's and Hoffman's
@@ -39,6 +39,8 @@ related_formalizations:
   id: https://github.com/jtraverso/galvin-dinitz/tree/84dcda4c2a760f2b52b7e813affe7e6968f8bfce/GalvinMultigraph
   relationship: adapts
   note: Ports Gadget.lean and Main.lean using Lean Pool's simple-graph Galvin theorem.
+    Ordinary multigraph edge colouring is a corollary in this endpoint model.
+    Tau Ceti proves the ordinary Kőnig theorem for its indexed multigraphs.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
