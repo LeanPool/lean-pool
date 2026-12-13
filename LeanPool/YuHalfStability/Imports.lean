@@ -804,6 +804,16 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C4B9P01
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C4B9P02
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C4B9P03
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C4B9P04
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part0
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part1
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part2
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part3
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part4
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part5
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part6
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfile.Part7
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfileCache
+public import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfileLookup
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.YTabValid0
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.YTabValid1
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.YTabValid2

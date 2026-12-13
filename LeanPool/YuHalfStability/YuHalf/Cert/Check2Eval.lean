@@ -548,8 +548,10 @@ def checkReg4aLeaf (al mu ma mb za zb dlB dhB : B) (tag : Nat) : Bool :=
 
 /-! ## Region 4b: Strictly Off-Diagonal Compact Body -/
 
-/-- Verify the pair-inequality box checked by the remaining region 4b formulas. -/
-def checkReg4bLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
+/-- Replay a region 4b box through the supplied interval value and derivative enclosures. -/
+def checkReg4bLeafWith
+    (values derivatives : B → B → B)
+    (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
   if tag == 0 then
     B.le p1b p0a
   else if tag == 1 then
@@ -569,8 +571,8 @@ def checkReg4bLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
       let dHiPt := B.div (B.sub (B.sub (B.add (GArb (B.add p0b (B.mul dhB zPt)))
         (GArb (B.sub p1a (B.mul dhB zPt)))) (GArb p0b)) (GArb p1a)) B.two
       let dOverD := B.div dHiPt.lowerBall dhB
-      let g0Lo := (GValEncl p0a p0b).lowerBall
-      let g1Lo := (GValEncl p1a p1b).lowerBall
+      let g0Lo := (values p0a p0b).lowerBall
+      let g1Lo := (values p1a p1b).lowerBall
       let spLo := B.add (B.mul al g1Lo) (B.mul (B.sub B.one al) g0Lo)
       let dLoVal := bsel (B.exactEq dlB B.zero) B.zero (B.mul dlB dOverD)
       let shHi := (shEnclNonneg p0a p0b p1a p1b).upperBall
@@ -606,18 +608,18 @@ def checkReg4bLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
         let fHi := B.div (B.sub (B.sub (B.add (GArb (B.add p0a (B.mul dhB zHiB)))
           (GArb (B.sub p1b (B.mul dhB zHiB)))) (GArb p0a)) (GArb p1b)) (B.mul B.two dhB)
         let fIv := B.hull dOverD fHi.upperBall
-        let g0Iv := GValEncl p0a p0b
-        let g1Iv := GValEncl p1a p1b
+        let g0Iv := values p0a p0b
+        let g1Iv := values p1a p1b
         let spIv := B.add (B.mul al g1Iv) (B.mul (B.sub B.one al) g0Iv)
         let shIv := shEnclNonneg p0a p0b p1a p1b
         let pdLo := (B.add (B.mul (B.sub B.one dhB) p0a) (B.mul dhB p1a)).lowerBall
         let pdHi := (B.add (B.mul (B.sub B.one dhB) p0b) (B.mul dhB p1b)).upperBall
         let p1dLo := (B.add (B.mul dhB p0a) (B.mul (B.sub B.one dhB) p1a)).lowerBall
         let p1dHi := (B.add (B.mul dhB p0b) (B.mul (B.sub B.one dhB) p1b)).upperBall
-        let gpPd := GDerivSafe pdLo pdHi
-        let gpP1d := GDerivSafe p1dLo p1dHi
-        let gp0 := GDerivSafe p0a p0b
-        let gp1 := GDerivSafe p1a p1b
+        let gpPd := derivatives pdLo pdHi
+        let gpP1d := derivatives p1dLo p1dHi
+        let gp0 := derivatives p0a p0b
+        let gp1 := derivatives p1a p1b
         let dF0Direct := B.div (B.sub (B.add (B.mul (B.sub B.one dhB) gpPd) (B.mul dhB gpP1d)) gp0)
           (B.mul B.two dhB)
         let dF1Direct := B.div (B.sub (B.add (B.mul dhB gpPd) (B.mul (B.sub B.one dhB) gpP1d)) gp1)
@@ -641,6 +643,9 @@ def checkReg4bLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
       false
   else
     false
+/-- Verify the pair-inequality box checked by the remaining region 4b formulas. -/
+def checkReg4bLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
+  checkReg4bLeafWith GValEncl GDerivSafe al mu lam p0a p0b p1a p1b dlB dhB tag
 
 /-! ## Master Band Witness Proposition (`C2BandHolds`) -/
 
