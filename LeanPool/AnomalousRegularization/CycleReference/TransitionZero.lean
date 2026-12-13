@@ -304,7 +304,7 @@ theorem asymp_mul {C D x y X Y : ℝ} (hC : 0 < C) (hD : 0 < D)
   · have h := mul_le_mul hx.2 hy.2 hy0 (mul_nonneg hC.le hX)
     simpa only [mul_assoc, mul_left_comm, mul_comm] using h
 
-theorem asymp_trans {C D x y z : ℝ} (hC : 0 < C) (_hD : 0 < D)
+theorem asymp_trans {C D x y z : ℝ} (hC : 0 < C)
     (hx : ocAsymp C x y) (hy : ocAsymp D y z) : ocAsymp (C * D) x z := by
   constructor
   · have h := (mul_le_mul_of_nonneg_left hy.1 (inv_pos.mpr hC).le).trans hx.1
@@ -332,7 +332,7 @@ theorem asymp_div {C D x y X Y : ℝ} (hC : 0 < C) (hD : 0 < D)
   · convert hlow using 1; simp only [div_eq_mul_inv, mul_inv]; ring
   · convert hupp using 1; simp only [div_eq_mul_inv, mul_inv, inv_inv]; ring
 
-theorem asymp_sqrt {C x X : ℝ} (hC : 0 < C) (_hX : 0 ≤ X)
+theorem asymp_sqrt {C x X : ℝ} (hC : 0 < C)
     (h : ocAsymp C x X) : ocAsymp (Real.sqrt C) (Real.sqrt x) (Real.sqrt X) := by
   have hl := Real.sqrt_le_sqrt h.1
   have hu := Real.sqrt_le_sqrt h.2
@@ -350,7 +350,7 @@ theorem asymp_rpow_nonneg {C x X p : ℝ} (hC : 0 < C) (hX : 0 ≤ X)
   exact ⟨hl, hu⟩
 
 theorem quotient_upper_bound {A B x y X Y : ℝ} (hA : 0 < A) (hB : 0 < B)
-    (hX : 0 ≤ X) (hY : 0 < Y) (_hy : 0 < y)
+    (hX : 0 ≤ X) (hY : 0 < Y)
     (hx : x ≤ A * X) (hyl : B⁻¹ * Y ≤ y) : x / y ≤ (A * B) * (X / Y) := by
   have h := div_le_div₀ (mul_nonneg hA.le hX) hx (mul_pos (inv_pos.mpr hB) hY) hyl
   convert h using 1; simp only [div_eq_mul_inv, mul_inv, inv_inv]; ring
@@ -358,8 +358,7 @@ theorem quotient_upper_bound {A B x y X Y : ℝ} (hA : 0 < A) (hB : 0 < B)
 theorem asymp_one_self (x : ℝ) : ocAsymp 1 x x := by
   simp only [ocAsymp, inv_one, one_mul, le_refl, and_self]
 
-theorem quotient_lower_bound {A B x y X Y : ℝ} (_hA : 0 < A) (_hB : 0 < B)
-    (_hX : 0 ≤ X) (_hY : 0 < Y) (hx : 0 ≤ x) (hy : 0 < y)
+theorem quotient_lower_bound {A B x y X Y : ℝ} (hx : 0 ≤ x) (hy : 0 < y)
     (hxl : A⁻¹ * X ≤ x) (hyu : y ≤ B * Y) : (A * B)⁻¹ * (X / Y) ≤ x / y := by
   have h := div_le_div₀ hx hxl hy hyu
   convert h using 1; simp only [div_eq_mul_inv, mul_inv]; ring
@@ -681,7 +680,7 @@ theorem rounded_power_ratio_near_one {q : ℝ} (hq : 1 ≤ q) :
 
 theorem covariance_power_normalizations {E β γ δ C Cp Ct X B h P : ℝ}
     (hE : 0 < E) (hC : 0 ≤ C) (hCp : 0 < Cp) (hCt : 0 < Ct)
-    (_hX : 0 ≤ X) (hB : 0 < B) (hh : 0 < h) (hP : 0 < P)
+    (hB : 0 < B) (hh : 0 < h) (hP : 0 < P)
     (hx : X ≤ C * B * P) (hBu : B ≤ Cp * E ^ (β + γ))
     (hPu : P ≤ Ct * E ^ (2 - β + 3 * δ))
     (hhl : Ct⁻¹ * E ^ (2 - β + 2 * δ) ≤ h) :
@@ -746,7 +745,7 @@ theorem covariance_power_normalizations {E β γ δ C Cp Ct X B h P : ℝ}
       have heq : C * B * P / (B * h) = C * (P / h) := by field_simp
       exact ha.trans_eq heq
     have hc := quotient_upper_bound hCt hCt (Real.rpow_pos_of_pos hE _).le
-      (Real.rpow_pos_of_pos hE _) hh hPu hhl
+      (Real.rpow_pos_of_pos hE _) hPu hhl
     rw [← Real.rpow_sub hE] at hc
     have hc' : P / h ≤ Ct ^ 2 * E ^ δ := by
       have hid : (2 - β + 3 * δ) - (2 - β + 2 * δ) = δ := by ring

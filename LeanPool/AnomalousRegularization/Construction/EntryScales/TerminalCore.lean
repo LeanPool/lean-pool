@@ -42,7 +42,7 @@ theorem aPow_div {C D x y E a b : ℝ} (hE : 0 < E) (hC : 0 < C) (hD : 0 < D)
 
 theorem aPow_sqrt {C x E a : ℝ} (hE : 0 < E) (hC : 0 < C)
     (hx : ocAsymp C x (E ^ a)) : ocAsymp (Real.sqrt C) (Real.sqrt x) (E ^ (a / 2)) := by
-  have h := asymp_sqrt hC (Real.rpow_nonneg hE.le a) hx
+  have h := asymp_sqrt hC hx
   have e1 : Real.sqrt (E ^ a) = E ^ (a / 2) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hE.le]; congr 1; ring
   rwa [e1] at h
@@ -62,8 +62,7 @@ theorem aPow_const_mul {C x X c : ℝ} (hC : 0 < C) (hc : 0 < c) (hX : 0 ≤ X)
       exact mul_le_mul_of_nonneg_right this hX
     · exact mul_le_mul_of_nonneg_right (le_max_left _ _) hX
   have h2 := asymp_scale_left hc.le hx
-  have hm : 0 < max c c⁻¹ := lt_max_of_lt_left hc
-  exact asymp_trans hC hm h2 h1
+  exact asymp_trans hC h2 h1
 
 theorem asymp_sandwich {K ν B X : ℝ} (hK : 1 ≤ K) (hX : 0 ≤ X) (hlo : ν ≤ B)
     (hhi : B ≤ 2 * ν) (h : ocAsymp K ν X) : ocAsymp (2 * K) B X := by
@@ -132,15 +131,9 @@ theorem tauRatio_bound {α s q : ℝ}
     refine h1.2.trans ?_
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left hxa (by positivity)
-  have hy : 0 < ocTauP α q Λ m := by
-    unfold ocTauP
-    have hL : 0 < (ocL α q Λ m : ℝ) := by
-      have : 0 < ocL α q Λ m := by unfold ocL; omega
-      exact_mod_cast this
-    exact div_pos (AVRegularity.Construction.Stream.ocTauPP_pos hΛ1) hL
   have hq' := quotient_upper_bound (by positivity) (by positivity)
     (Real.rpow_nonneg hE.1.le (q * (2 - (1 + α) + 2 * ocDelta α q)))
-    (Real.rpow_pos_of_pos hE.1 (2 - (1 + α) + 3 * ocDelta α q)) hy hxle h2.1
+    (Real.rpow_pos_of_pos hE.1 (2 - (1 + α) + 3 * ocDelta α q)) hxle h2.1
   refine hq'.trans (le_of_eq ?_)
   rw [← Real.rpow_sub hE.1]
   have hmem := memory_exponent_identity (α := α) hq.1
@@ -403,7 +396,7 @@ theorem terminal_comparisons {α s q : ℝ}
   have hp1 := h1 Λ M hΛ1 hM
   rw [enhancement_exponent_identity hq.1] at hp1
   have hν' : ocAsymp (2 * K1) ν (ocEpsilon q Λ (M - 1) ^ ((1 + α) + ocGamma α q)) :=
-    asymp_trans (by norm_num) (by linarith) hband hp1
+    asymp_trans (by norm_num) hband hp1
   have hp2 := h2 Λ M hΛ2 hM
   rw [Real.rpow_one, mul_one] at hp2
   have hK1p : 0 < K1 := by linarith
@@ -575,12 +568,14 @@ theorem width_exponent_gaps {α s q : ℝ}
   · have h1 : 0 < q * tT := mul_pos (by linarith) ht
     nlinarith
 
-theorem widths_core {α s q : ℝ}
+/-- The four width bounds at any passage index in a longer diffusivity band chain. -/
+theorem widths_core_on_band_chain {α s q : ℝ}
     (hα0 : 0 < α) (hα1 : α < 1 / 3) (hs0 : 0 < s) (hs1 : s < (1 - α) / 2)
     (hq : IsAdmissibleQ α s q) {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) :
     ∃ Λ₀ : ℕ, 128 ≤ Λ₀ ∧ ∀ Λ : ℕ, Λ₀ ≤ Λ → ∀ σw tT c₀ cr : ℝ,
       0 < σw → 0 < tT → 0 < c₀ → 0 < cr →
-      ∃ C : ℝ, 0 < C ∧ ∀ M : ℕ, 3 ≤ M → ∀ κ : ℕ → ℝ, IsOCBandChain α q Λ ζ M κ →
+      ∃ C : ℝ, 0 < C ∧ ∀ T : ℕ, ∀ κ : ℕ → ℝ, IsOCBandChain α q Λ ζ T κ →
+      ∀ M : ℕ, 3 ≤ M → M ≤ T →
       ocEpsilon q Λ M ^ (1 + σw) /
           (c₀ * min (ocEpsilon q Λ (M - 1))
             (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1)))) ≤
@@ -622,7 +617,7 @@ theorem widths_core {α s q : ℝ}
   have hp3 : 0 < K1 ^ (1 + ocC α q + tT) := Real.rpow_pos_of_pos hK1p _
   have hinvp : 0 < (c₀ * Cm)⁻¹ := inv_pos.2 hmul1
   have hCfp : 0 < Cf := by rw [hCfdef]; positivity
-  refine ⟨Cf, hCfp, fun M hM κ hκ => ?_⟩
+  refine ⟨Cf, hCfp, fun T κ hκ M hM hMT => ?_⟩
   have hE0 := AVRegularity.Scales.epsilon_basic (m := M - 1) hq.1 h128
   have hY0 := AVRegularity.Scales.epsilon_basic (m := M - 1 - 1) hq.1 h128
   have hx0 := AVRegularity.Scales.epsilon_basic (m := M) hq.1 h128
@@ -636,8 +631,8 @@ theorem widths_core {α s q : ℝ}
   have hEY : ocEpsilon q Λ (M - 1) ≤ K1 * ocEpsilon q Λ (M - 1 - 1) ^ q := by
     have := (h1 Λ (M - 1) hΛ1 (by omega)).2
     simpa using this
-  have hB := hi Λ hΛi M (by omega) κ hκ (M - 1) (by omega) (by omega)
-  have hB2 := hi Λ hΛi M (by omega) κ hκ (M - 1 - 1) (by omega) (by omega)
+  have hB := hi Λ hΛi T (by omega) κ hκ (M - 1) (by omega) (by omega)
+  have hB2 := hi Λ hΛi T (by omega) κ hκ (M - 1 - 1) (by omega) (by omega)
   have hhM := ocTauPP_asymp hα0 hα1 hs0 hs1 hq h128 (m := M)
   have hhM1 := ocTauPP_asymp hα0 hα1 hs0 hs1 hq h128 (m := M - 1)
   have hρ := rho_asymp (α := α) (q := q) hE0.1 hCip (by positivity) hcr hB hhM
@@ -676,8 +671,6 @@ theorem widths_core {α s q : ℝ}
     rw [inv_inv]
     calc c₀ * Cm * E ^ (1 + ocGamma α q / 2) = c₀ * (Cm * E ^ (1 + ocGamma α q / 2)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hmin hc₀.le
-  have hρs0 : 0 < c₀ * min E (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1))) := by
-    refine mul_pos hc₀ (lt_min hE0.1 (Real.sqrt_pos.2 (div_pos hB0 hApos)))
   -- numerators
   have hxσ : x ^ (1 + σw) ≤ K1 ^ (1 + σw) * E ^ (q * (1 + σw)) :=
     pow_bound hE0.1.le hK1p.le hx0.1.le hx (by linarith)
@@ -687,11 +680,9 @@ theorem widths_core {α s q : ℝ}
   have t1 : 0 < K1 ^ (1 + σw) * (c₀ * Cm)⁻¹ := mul_pos hp1 hinvp
   have hww : ∀ r : ℝ, E ^ r / E ^ (1 + ocGamma α q / 2) = E ^ (r - (1 + ocGamma α q / 2)) :=
     fun r => (Real.rpow_sub hE0.1 _ _).symm
-  have hρpos : 0 < cr * Real.sqrt (κ (M - 1 - 1) * ocTauPP α q Λ (M - 1)) :=
-    mul_pos hcr (Real.sqrt_pos.2 (mul_pos hB20 hh10))
   -- (1)
   have hq1 := quotient_upper_bound hp1 hinvp (hEn (q * (1 + σw)))
-    (Real.rpow_pos_of_pos hE0.1 (1 + ocGamma α q / 2)) hρs0 hxσ hρs
+    (Real.rpow_pos_of_pos hE0.1 (1 + ocGamma α q / 2)) hxσ hρs
   have e1 : E ^ (q * (1 + σw)) / E ^ (1 + ocGamma α q / 2) =
       E ^ (q * ocGamma α q + 4 * ocDelta α q + q * σw) := by
     rw [hww]; congr 1; rw [hcdef] at hid; linarith [hid]
@@ -702,7 +693,7 @@ theorem widths_core {α s q : ℝ}
     rw [Real.rpow_add hE0.1, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right hρ.2 (hEn _)
   have hq2 := quotient_upper_bound hCρp hinvp (hEn ((1 + ocC α q) + tT))
-    (Real.rpow_pos_of_pos hE0.1 (1 + ocGamma α q / 2)) hρs0 hn2 hρs
+    (Real.rpow_pos_of_pos hE0.1 (1 + ocGamma α q / 2)) hn2 hρs
   have e2 : E ^ ((1 + ocC α q) + tT) / E ^ (1 + ocGamma α q / 2) =
       E ^ (ocDelta α q + tT) := by
     rw [hww]; congr 1; rw [hcdef]; ring
@@ -715,7 +706,7 @@ theorem widths_core {α s q : ℝ}
     rw [mul_assoc]
     exact hxσ.trans (mul_le_mul_of_nonneg_left hEq hp1.le)
   have hq3 := quotient_upper_bound (by positivity) hCρp (hYn (q * (q * (1 + σw))))
-    (Real.rpow_pos_of_pos hY0.1 (1 + ocC α q)) hρpos hn3 hρn.1
+    (Real.rpow_pos_of_pos hY0.1 (1 + ocC α q)) hn3 hρn.1
   have e3 : Y ^ (q * (q * (1 + σw))) / Y ^ (1 + ocC α q) =
       Y ^ (q ^ 2 * (1 + σw) - 1 - ocC α q) := by
     rw [← Real.rpow_sub hY0.1]; congr 1; ring
@@ -728,7 +719,7 @@ theorem widths_core {α s q : ℝ}
       (Cρ * K1 ^ ((1 + ocC α q) + tT)) * Y ^ (q * ((1 + ocC α q) + tT)) := by
     exact hn2.trans (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hEr hCρp.le)
   have hq4 := quotient_upper_bound (by positivity) hCρp (hYn (q * ((1 + ocC α q) + tT)))
-    (Real.rpow_pos_of_pos hY0.1 (1 + ocC α q)) hρpos hn4 hρn.1
+    (Real.rpow_pos_of_pos hY0.1 (1 + ocC α q)) hn4 hρn.1
   have e4 : Y ^ (q * ((1 + ocC α q) + tT)) / Y ^ (1 + ocC α q) =
       Y ^ (q * (1 + ocC α q + tT) - 1 - ocC α q) := by
     rw [← Real.rpow_sub hY0.1]; congr 1; ring
@@ -738,6 +729,32 @@ theorem widths_core {α s q : ℝ}
   · exact mul_le_mul_of_nonneg_right (by rw [hCfdef]; linarith) (hEn _)
   · exact mul_le_mul_of_nonneg_right (by rw [hCfdef]; linarith) (hYn _)
   · exact mul_le_mul_of_nonneg_right (by rw [hCfdef]; linarith) (hYn _)
+
+/-- The width bounds at the terminal index of a diffusivity band chain. -/
+theorem widths_core {α s q : ℝ}
+    (hα0 : 0 < α) (hα1 : α < 1 / 3) (hs0 : 0 < s) (hs1 : s < (1 - α) / 2)
+    (hq : IsAdmissibleQ α s q) {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) :
+    ∃ Λ₀ : ℕ, 128 ≤ Λ₀ ∧ ∀ Λ : ℕ, Λ₀ ≤ Λ → ∀ σw tT c₀ cr : ℝ,
+      0 < σw → 0 < tT → 0 < c₀ → 0 < cr →
+      ∃ C : ℝ, 0 < C ∧ ∀ M : ℕ, 3 ≤ M → ∀ κ : ℕ → ℝ, IsOCBandChain α q Λ ζ M κ →
+      ocEpsilon q Λ M ^ (1 + σw) /
+          (c₀ * min (ocEpsilon q Λ (M - 1))
+            (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1)))) ≤
+        C * ocEpsilon q Λ (M - 1) ^ (q * ocGamma α q + 4 * ocDelta α q + q * σw) ∧
+      cr * Real.sqrt (κ (M - 1) * ocTauPP α q Λ M) * ocEpsilon q Λ (M - 1) ^ tT /
+          (c₀ * min (ocEpsilon q Λ (M - 1))
+            (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1)))) ≤
+        C * ocEpsilon q Λ (M - 1) ^ (ocDelta α q + tT) ∧
+      ocEpsilon q Λ M ^ (1 + σw) /
+          (cr * Real.sqrt (κ (M - 1 - 1) * ocTauPP α q Λ (M - 1))) ≤
+        C * ocEpsilon q Λ (M - 1 - 1) ^ (q ^ 2 * (1 + σw) - 1 - ocC α q) ∧
+      cr * Real.sqrt (κ (M - 1) * ocTauPP α q Λ M) * ocEpsilon q Λ (M - 1) ^ tT /
+          (cr * Real.sqrt (κ (M - 1 - 1) * ocTauPP α q Λ (M - 1))) ≤
+        C * ocEpsilon q Λ (M - 1 - 1) ^ (q * (1 + ocC α q + tT) - 1 - ocC α q) := by
+  obtain ⟨Λ₀, hΛ₀, bounds⟩ := widths_core_on_band_chain hα0 hα1 hs0 hs1 hq hζ
+  refine ⟨Λ₀, hΛ₀, fun Λ hΛ σw tT c₀ cr hσ ht hc₀ hcr => ?_⟩
+  obtain ⟨C, hC, ratios⟩ := bounds Λ hΛ σw tT c₀ cr hσ ht hc₀ hcr
+  exact ⟨C, hC, fun M hM κ hκ => ratios M κ hκ M hM le_rfl⟩
 end
 
 /-! The terminal scale ledger (the scales of Lemma 14.1(b) of the paper) in plain real
@@ -845,7 +862,7 @@ theorem terminal_scales_core {α s q : ℝ}
     constructor
     · nlinarith [hx0.1]
     · nlinarith [hx0.1]
-  have hdE : ocAsymp (2 * K) (x * Real.sqrt (B / ν)) (E ^ q) := asymp_trans (by norm_num) hKp hd hx
+  have hdE : ocAsymp (2 * K) (x * Real.sqrt (B / ν)) (E ^ q) := asymp_trans (by norm_num) hd hx
   have hcell : ocAsymp (2 * K * Cr) (x * Real.sqrt (B / ν) / (cr * Real.sqrt (B * h)))
       (E ^ (q - (1 + ocC α q))) := aPow_div hE0.1 (by positivity) (by positivity) hρpos hdE hρ
   have hcell' : ocAsymp (2 * K * Cr) (x * Real.sqrt (B / ν) / (cr * Real.sqrt (B * h)))

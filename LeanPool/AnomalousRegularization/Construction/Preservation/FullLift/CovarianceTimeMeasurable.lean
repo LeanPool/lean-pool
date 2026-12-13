@@ -232,7 +232,7 @@ theorem bandChain_balanced_peclet_bound {α s q : ℝ}
     congr 1
     ring
   rw [hpower] at hh
-  have hs := asymp_sqrt (mul_pos hCfp hCpp) (sq_nonneg _) hh
+  have hs := asymp_sqrt (mul_pos hCfp hCpp) hh
   rw [Real.sqrt_sq (Real.rpow_nonneg he.le _)] at hs
   have hCpos : 0 < Real.sqrt (Cf * Cp) := zero_lt_one.trans_le hCs
   apply balanced_peclet_le _ _ _ _
@@ -247,8 +247,7 @@ end
 end
 
 section
-/-! Copy-adapt the entry width ledger to every interior passage of a longer band chain.
-The terminal index is independent of the passage index. -/
+/-! The entry width estimates apply at each interior passage of a longer band chain. -/
 @[expose] public noncomputable section
 namespace AVRegularity.Construction.Preservation.FullLift
 open AVRegularity.CycleReference AVRegularity.EntryScales
@@ -273,151 +272,8 @@ theorem band_interior_width_ratios {α s q : ℝ}
         C * ocEpsilon q Λ (M - 1 - 1) ^ (q ^ 2 * (1 + σw) - 1 - ocC α q) ∧
       cr * Real.sqrt (κ (M - 1) * ocTauPP α q Λ M) * ocEpsilon q Λ (M - 1) ^ tT /
           (cr * Real.sqrt (κ (M - 1 - 1) * ocTauPP α q Λ (M - 1))) ≤
-        C * ocEpsilon q Λ (M - 1 - 1) ^ (q * (1 + ocC α q + tT) - 1 - ocC α q) := by
-  obtain ⟨Ci, hCi, Li, hLi, hi⟩ := bandChain_interior_diffusivities hα0 hα1 hs0 hs1 hq hζ
-  obtain ⟨K1, hK1, L1, hL1, h1⟩ := epsilon_power_scale_asymp hq.1 1
-  have hγ := (AVRegularity.Scales.admissible_exponent_facts hα0 hα1 hs0 hs1 hq).1
-  have hδ := (AVRegularity.Scales.admissible_exponent_facts hα0 hα1 hs0 hs1 hq).2.1
-  have hCip : 0 < Ci := by linarith
-  have hK1p : 0 < K1 := by linarith
-  refine ⟨max Li L1, hLi.trans (le_max_left _ _), fun Λ hΛ σw tT c₀ cr hσ ht hc₀ hcr => ?_⟩
-  have hΛi : Li ≤ Λ := (le_max_left _ _).trans hΛ
-  have hΛ1 : L1 ≤ Λ := (le_max_right _ _).trans hΛ
-  have h128 : 128 ≤ Λ := hLi.trans hΛi
-  have hΛpos : 1 ≤ Λ := by omega
-  -- constants depending only on the data
-  set Cρ : ℝ := Real.sqrt (Ci * 2 ^ (26 : ℕ)) * max cr cr⁻¹ with hCρ
-  have hCρp : 0 < Cρ := mul_pos (Real.sqrt_pos.2 (by positivity)) (lt_max_of_lt_left hcr)
-  set Cm : ℝ := (Real.sqrt (Ci * 1))⁻¹ ⊓ 1 with hCm
-  have hCmp : 0 < Cm := lt_min (inv_pos.2 (Real.sqrt_pos.2 (by positivity))) one_pos
-  have hmul1 : 0 < c₀ * Cm := mul_pos hc₀ hCmp
-  have hsr : 0 < Real.sqrt (Ci * 1) := Real.sqrt_pos.2 (by positivity)
-  obtain ⟨Cf, hCfdef⟩ : ∃ Cf : ℝ, Cf =
-      (K1 ^ (1 + σw) * (c₀ * Cm)⁻¹) + (Cρ * (c₀ * Cm)⁻¹) +
-      (K1 ^ (1 + σw) * K1 ^ (q * (1 + σw)) * Cρ) + (Cρ * K1 ^ (1 + ocC α q + tT) * Cρ) :=
-    ⟨_, rfl⟩
-  have hp1 : 0 < K1 ^ (1 + σw) := Real.rpow_pos_of_pos hK1p _
-  have hp2 : 0 < K1 ^ (q * (1 + σw)) := Real.rpow_pos_of_pos hK1p _
-  have hp3 : 0 < K1 ^ (1 + ocC α q + tT) := Real.rpow_pos_of_pos hK1p _
-  have hinvp : 0 < (c₀ * Cm)⁻¹ := inv_pos.2 hmul1
-  have hCfp : 0 < Cf := by rw [hCfdef]; positivity
-  refine ⟨Cf, hCfp, fun T κ hκ M hM hMT => ?_⟩
-  have hE0 := AVRegularity.Scales.epsilon_basic (m := M - 1) hq.1 h128
-  have hY0 := AVRegularity.Scales.epsilon_basic (m := M - 1 - 1) hq.1 h128
-  have hx0 := AVRegularity.Scales.epsilon_basic (m := M) hq.1 h128
-  have hB0 : 0 < κ (M - 1) := bandChain_pos hΛpos hζ hκ (by omega)
-  have hB20 : 0 < κ (M - 1 - 1) := bandChain_pos hΛpos hζ hκ (by omega)
-  have hh0 : 0 < ocTauPP α q Λ M := AVRegularity.Construction.Stream.ocTauPP_pos hΛpos
-  have hh10 : 0 < ocTauPP α q Λ (M - 1) := AVRegularity.Construction.Stream.ocTauPP_pos hΛpos
-  have hx : ocEpsilon q Λ M ≤ K1 * ocEpsilon q Λ (M - 1) ^ q := by
-    have := (h1 Λ M hΛ1 (by omega)).2
-    simpa using this
-  have hEY : ocEpsilon q Λ (M - 1) ≤ K1 * ocEpsilon q Λ (M - 1 - 1) ^ q := by
-    have := (h1 Λ (M - 1) hΛ1 (by omega)).2
-    simpa using this
-  have hB := hi Λ hΛi T (by omega) κ hκ (M - 1) (by omega) (by omega)
-  have hB2 := hi Λ hΛi T (by omega) κ hκ (M - 1 - 1) (by omega) (by omega)
-  have hhM := ocTauPP_asymp hα0 hα1 hs0 hs1 hq h128 (m := M)
-  have hhM1 := ocTauPP_asymp hα0 hα1 hs0 hs1 hq h128 (m := M - 1)
-  have hρ := rho_asymp (α := α) (q := q) hE0.1 hCip (by positivity) hcr hB hhM
-  have hρn := rho_asymp (α := α) (q := q) hY0.1 hCip (by positivity) hcr hB2 hhM1
-  set E := ocEpsilon q Λ (M - 1) with hEd
-  set Y := ocEpsilon q Λ (M - 1 - 1) with hYd
-  set x := ocEpsilon q Λ M with hxd
-  have hEn : ∀ r : ℝ, 0 ≤ E ^ r := fun r => Real.rpow_nonneg hE0.1.le r
-  have hYn : ∀ r : ℝ, 0 ≤ Y ^ r := fun r => Real.rpow_nonneg hY0.1.le r
-  have hid := prepared_radius_exponent_identity (α := α) hq.1
-  have hcdef : ocC α q = ocGamma α q / 2 + ocDelta α q := rfl
-  -- molecular radius lower bound
-  have hA : ocA α q Λ (M - 1) = E ^ ((1 + α) - 2) := rfl
-  have hApos : 0 < ocA α q Λ (M - 1) := by rw [hA]; exact Real.rpow_pos_of_pos hE0.1 _
-  have hAas : ocAsymp 1 (ocA α q Λ (M - 1)) (E ^ ((1 + α) - 2)) := by
-    rw [hA]; exact asymp_one_self _
-  have hBA := aPow_div hE0.1 hCip one_pos hApos hB hAas
-  have hS := aPow_sqrt hE0.1 (by positivity) hBA
-  have hS' : ocAsymp (Real.sqrt (Ci * 1)) (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1)))
-      (E ^ (1 + ocGamma α q / 2)) := aPow_congr (by ring) hS
-  have hEw : E ^ (1 + ocGamma α q / 2) ≤ E := by
-    have := Real.rpow_le_rpow_of_exponent_ge hE0.1 hE0.2.1
-      (show (1 : ℝ) ≤ 1 + ocGamma α q / 2 by linarith)
-    simpa using this
-  have hmin : Cm * E ^ (1 + ocGamma α q / 2) ≤
-      min E (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1))) := by
-    refine le_min ?_ ?_
-    · have hC1 : Cm ≤ 1 := min_le_right _ _
-      calc Cm * E ^ (1 + ocGamma α q / 2) ≤ 1 * E ^ (1 + ocGamma α q / 2) :=
-            mul_le_mul_of_nonneg_right hC1 (hEn _)
-        _ ≤ E := by rw [one_mul]; exact hEw
-    · have hC1 : Cm ≤ (Real.sqrt (Ci * 1))⁻¹ := min_le_left _ _
-      exact (mul_le_mul_of_nonneg_right hC1 (hEn _)).trans hS'.1
-  have hρs : (((c₀ * Cm)⁻¹)⁻¹) * E ^ (1 + ocGamma α q / 2) ≤
-      c₀ * min E (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1))) := by
-    rw [inv_inv]
-    calc c₀ * Cm * E ^ (1 + ocGamma α q / 2) = c₀ * (Cm * E ^ (1 + ocGamma α q / 2)) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left hmin hc₀.le
-  have hρs0 : 0 < c₀ * min E (Real.sqrt (κ (M - 1) / ocA α q Λ (M - 1))) := by
-    refine mul_pos hc₀ (lt_min hE0.1 (Real.sqrt_pos.2 (div_pos hB0 hApos)))
-  -- numerators
-  have hxσ : x ^ (1 + σw) ≤ K1 ^ (1 + σw) * E ^ (q * (1 + σw)) :=
-    pow_bound hE0.1.le hK1p.le hx0.1.le hx (by linarith)
-  have t2 : 0 < Cρ * (c₀ * Cm)⁻¹ := mul_pos hCρp hinvp
-  have t3 : 0 < K1 ^ (1 + σw) * K1 ^ (q * (1 + σw)) * Cρ := by positivity
-  have t4 : 0 < Cρ * K1 ^ (1 + ocC α q + tT) * Cρ := by positivity
-  have t1 : 0 < K1 ^ (1 + σw) * (c₀ * Cm)⁻¹ := mul_pos hp1 hinvp
-  have hww : ∀ r : ℝ, E ^ r / E ^ (1 + ocGamma α q / 2) = E ^ (r - (1 + ocGamma α q / 2)) :=
-    fun r => (Real.rpow_sub hE0.1 _ _).symm
-  have hρpos : 0 < cr * Real.sqrt (κ (M - 1 - 1) * ocTauPP α q Λ (M - 1)) :=
-    mul_pos hcr (Real.sqrt_pos.2 (mul_pos hB20 hh10))
-  -- (1)
-  have hq1 := quotient_upper_bound hp1 hinvp (hEn (q * (1 + σw)))
-    (Real.rpow_pos_of_pos hE0.1 (1 + ocGamma α q / 2)) hρs0 hxσ hρs
-  have e1 : E ^ (q * (1 + σw)) / E ^ (1 + ocGamma α q / 2) =
-      E ^ (q * ocGamma α q + 4 * ocDelta α q + q * σw) := by
-    rw [hww]; congr 1; rw [hcdef] at hid; linarith [hid]
-  rw [e1] at hq1
-  -- (2)
-  have hn2 : cr * Real.sqrt (κ (M - 1) * ocTauPP α q Λ M) * E ^ tT ≤
-      Cρ * E ^ ((1 + ocC α q) + tT) := by
-    rw [Real.rpow_add hE0.1, ← mul_assoc]
-    exact mul_le_mul_of_nonneg_right hρ.2 (hEn _)
-  have hq2 := quotient_upper_bound hCρp hinvp (hEn ((1 + ocC α q) + tT))
-    (Real.rpow_pos_of_pos hE0.1 (1 + ocGamma α q / 2)) hρs0 hn2 hρs
-  have e2 : E ^ ((1 + ocC α q) + tT) / E ^ (1 + ocGamma α q / 2) =
-      E ^ (ocDelta α q + tT) := by
-    rw [hww]; congr 1; rw [hcdef]; ring
-  rw [e2] at hq2
-  -- (3)
-  have hEq : E ^ (q * (1 + σw)) ≤ K1 ^ (q * (1 + σw)) * Y ^ (q * (q * (1 + σw))) :=
-    pow_bound hY0.1.le hK1p.le hE0.1.le hEY (mul_nonneg (by linarith [hq.1]) (by linarith))
-  have hn3 : x ^ (1 + σw) ≤
-      (K1 ^ (1 + σw) * K1 ^ (q * (1 + σw))) * Y ^ (q * (q * (1 + σw))) := by
-    rw [mul_assoc]
-    exact hxσ.trans (mul_le_mul_of_nonneg_left hEq hp1.le)
-  have hq3 := quotient_upper_bound (by positivity) hCρp (hYn (q * (q * (1 + σw))))
-    (Real.rpow_pos_of_pos hY0.1 (1 + ocC α q)) hρpos hn3 hρn.1
-  have e3 : Y ^ (q * (q * (1 + σw))) / Y ^ (1 + ocC α q) =
-      Y ^ (q ^ 2 * (1 + σw) - 1 - ocC α q) := by
-    rw [← Real.rpow_sub hY0.1]; congr 1; ring
-  rw [e3] at hq3
-  -- (4)
-  have hEr : E ^ ((1 + ocC α q) + tT) ≤
-      K1 ^ ((1 + ocC α q) + tT) * Y ^ (q * ((1 + ocC α q) + tT)) :=
-    pow_bound hY0.1.le hK1p.le hE0.1.le hEY (by rw [hcdef]; linarith)
-  have hn4 : cr * Real.sqrt (κ (M - 1) * ocTauPP α q Λ M) * E ^ tT ≤
-      (Cρ * K1 ^ ((1 + ocC α q) + tT)) * Y ^ (q * ((1 + ocC α q) + tT)) := by
-    exact hn2.trans (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hEr hCρp.le)
-  have hq4 := quotient_upper_bound (by positivity) hCρp (hYn (q * ((1 + ocC α q) + tT)))
-    (Real.rpow_pos_of_pos hY0.1 (1 + ocC α q)) hρpos hn4 hρn.1
-  have e4 : Y ^ (q * ((1 + ocC α q) + tT)) / Y ^ (1 + ocC α q) =
-      Y ^ (q * (1 + ocC α q + tT) - 1 - ocC α q) := by
-    rw [← Real.rpow_sub hY0.1]; congr 1; ring
-  rw [e4] at hq4
-  refine ⟨hq1.trans ?_, hq2.trans ?_, hq3.trans ?_, hq4.trans ?_⟩
-  · exact mul_le_mul_of_nonneg_right (by rw [hCfdef]; linarith) (hEn _)
-  · exact mul_le_mul_of_nonneg_right (by rw [hCfdef]; linarith) (hEn _)
-  · exact mul_le_mul_of_nonneg_right (by rw [hCfdef]; linarith) (hYn _)
-  · exact mul_le_mul_of_nonneg_right (by rw [hCfdef]; linarith) (hYn _)
-
+        C * ocEpsilon q Λ (M - 1 - 1) ^ (q * (1 + ocC α q + tT) - 1 - ocC α q) :=
+  widths_core_on_band_chain hα0 hα1 hs0 hs1 hq hζ
 
 end AVRegularity.Construction.Preservation.FullLift
 end

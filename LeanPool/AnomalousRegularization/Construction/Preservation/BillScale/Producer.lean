@@ -301,10 +301,10 @@ theorem band_inverse_cell_length {α s q : ℝ}
     convert h using 1; ring
   have hscale := hk Λ m ((le_max_right _ _).trans hΛ) hm
   rw [hexp] at hscale
-  have hsq := asymp_trans hCip hKp hquot hscale
+  have hsq := asymp_trans hCip hquot hscale
   rw [← ocEll_sq_eq hν] at hsq
   have hℓ : 0 < ocEll q Λ m (κ m) := div_pos he (Real.sqrt_pos.mpr hν)
-  have hroot := asymp_sqrt hCK (Real.rpow_pos_of_pos hE _).le hsq
+  have hroot := asymp_sqrt hCK hsq
   have hsqrt : Real.sqrt (ocEpsilon q Λ (m - 1) ^ (2 - (1 + α) + 8 * ocDelta α q)) =
       ocEpsilon q Λ (m - 1) ^ ((2 - (1 + α) + 8 * ocDelta α q) * (1 / 2)) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hE.le]

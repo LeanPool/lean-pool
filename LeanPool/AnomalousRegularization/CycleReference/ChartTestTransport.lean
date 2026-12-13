@@ -194,7 +194,7 @@ theorem bandChain_memory_scale {α s q : ℝ}
   have hupper : ocEpsilon q Λ m ^ 2 / κ m ≤ (D * K) *
       ocEpsilon q Λ (m - 1) ^ (2 - (1 + α) + 8 * ocDelta α q) := by
     have h := quotient_upper_bound (by norm_num : (0 : ℝ) < 1) hDp
-      (sq_nonneg (ocEpsilon q Λ m)) (Real.rpow_pos_of_pos he _) hν
+      (sq_nonneg (ocEpsilon q Λ m)) (Real.rpow_pos_of_pos he _)
       (show ocEpsilon q Λ m ^ 2 ≤ 1 * ocEpsilon q Λ m ^ 2 by simp) hnuLower
     simp only [one_mul, hpower] at h
     have h' := h.trans (mul_le_mul_of_nonneg_left hscale.2 hDp.le)
@@ -202,7 +202,7 @@ theorem bandChain_memory_scale {α s q : ℝ}
   rw [ocEll_sq_eq hν]
   constructor
   · have h := quotient_upper_bound (mul_pos hDp hKp) hTp (Real.rpow_pos_of_pos hE _).le
-      (Real.rpow_pos_of_pos hE _) hτ hupper htime.1
+      (Real.rpow_pos_of_pos hE _) hupper htime.1
     simpa only [hparentPower] using h
   · intro hlt
     have hnu := asymp_mono_constant hCip hCiD (Real.rpow_pos_of_pos he _).le
@@ -211,7 +211,7 @@ theorem bandChain_memory_scale {α s q : ℝ}
       (sq_nonneg (ocEpsilon q Λ m)) (Real.rpow_pos_of_pos he _) hν
       (asymp_one_self (ocEpsilon q Λ m ^ 2)) hnu
     simp only [one_mul, hpower] at hquot
-    have hscaled := asymp_trans hDp hKp hquot hscale
+    have hscaled := asymp_trans hDp hquot hscale
     have h := asymp_div (mul_pos hDp hKp) hTp (Real.rpow_pos_of_pos hE _).le
       (Real.rpow_pos_of_pos hE _) hτ hscaled htime
     simpa only [hparentPower] using h
@@ -247,8 +247,7 @@ theorem bandChain_renewal_radius {α s q : ℝ}
     unfold ocC
     ring
   rw [hexp] at hmul
-  have h := asymp_sqrt (mul_pos hCpp (by norm_num : (0 : ℝ) < 2 ^ (26 : ℕ)))
-    (Real.rpow_pos_of_pos he _).le hmul
+  have h := asymp_sqrt (mul_pos hCpp (by norm_num : (0 : ℝ) < 2 ^ (26 : ℕ))) hmul
   have hsqrt : Real.sqrt (ocEpsilon q Λ (m - 1) ^ (2 * (1 + ocC α q))) =
       ocEpsilon q Λ (m - 1) ^ (1 + ocC α q) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul he.le]
@@ -364,9 +363,7 @@ theorem bandChain_renewal_relaxation {α s q : ℝ}
   have hmemb := hb Λ hΛ M hM κ hκ m hm hmM
   rw [hidentity]
   constructor
-  · have h := quotient_lower_bound (by norm_num : (0 : ℝ) < 81) hCp
-      (Real.rpow_pos_of_pos he.1 _).le (Real.rpow_pos_of_pos he.1 _)
-      (sq_nonneg (ocL α q Λ m : ℝ)) hR hL2'.1 hmemb.1
+  · have h := quotient_lower_bound (sq_nonneg (ocL α q Λ m : ℝ)) hR hL2'.1 hmemb.1
     simpa only [hpower] using h
   · intro hlt
     have h := asymp_div (by norm_num : (0 : ℝ) < 81) hCp

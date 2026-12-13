@@ -558,7 +558,7 @@ theorem bandChain_parent_comparisons {α s q : ℝ}
     simpa only [enhancement_exponent_identity hq.1] using hk Λ m hΛk hm
   have hE := (AVRegularity.Scales.epsilon_basic (m := m - 1) hq.1 (hLc.trans hΛc)).1
   exact ⟨asymp_mono_constant hCp (by nlinarith) (Real.rpow_pos_of_pos hE _).le hi,
-    asymp_trans hCp hKp hi (asymp_symm hKp hpowers)⟩
+    asymp_trans hCp hi (asymp_symm hKp hpowers)⟩
 
 end AVRegularity.CycleReference
 end
@@ -712,7 +712,7 @@ theorem bandChain_interior_contrast {α s q : ℝ}
     congr 1
     ring
   rw [hpower] at hratio
-  have hsratio := asymp_sqrt (mul_pos hCpp hCfp) (Real.rpow_pos_of_pos he _).le hratio
+  have hsratio := asymp_sqrt (mul_pos hCpp hCfp) hratio
   have hsPower : Real.sqrt (ocEpsilon q Λ m ^ (-2 * ocGamma α q)) =
       ocEpsilon q Λ m ^ (-ocGamma α q) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul he.le]
@@ -720,7 +720,7 @@ theorem bandChain_interior_contrast {α s q : ℝ}
     ring
   rw [hsPower] at hsratio
   have hscale := hk Λ m hΛk hm
-  have h := asymp_trans hsp hKp hsratio hscale
+  have h := asymp_trans hsp hsratio hscale
   simpa only [mul_neg] using h
 
 /-! Bounded contrast at the permitted terminal band. -/
@@ -996,7 +996,7 @@ theorem bandChain_molecular_radius {α s q : ℝ}
     congr 1
     ring
   simp only [mul_one, hpow] at hquot
-  have hroot := asymp_sqrt hCip (Real.rpow_pos_of_pos he _).le hquot
+  have hroot := asymp_sqrt hCip hquot
   have hsPower : Real.sqrt (ocEpsilon q Λ m ^ (2 + ocGamma α q)) =
       ocEpsilon q Λ m ^ (1 + ocGamma α q / 2) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul he.le]

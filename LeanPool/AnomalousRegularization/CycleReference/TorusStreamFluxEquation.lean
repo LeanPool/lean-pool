@@ -200,7 +200,7 @@ theorem bandChain_prepared_cell_length {α s q : ℝ}
   have hRhUpper : d / r ≤ (Cd * Cr) * E ^ (3 * ocDelta α q) := by
     rw [hRhRatio]
     have h := quotient_upper_bound hCdp hCrp (Real.rpow_pos_of_pos hE a).le
-      (Real.rpow_pos_of_pos hE _) (div_pos hrp hE) hdr.1 hrE.1
+      (Real.rpow_pos_of_pos hE _) hdr.1 hrE.1
     simpa only [hPowRh] using h
   refine ⟨hParUpper.trans (mul_le_mul_of_nonneg_right hCdC (Real.rpow_pos_of_pos hE _).le),
     hRhUpper, ?_⟩
@@ -690,7 +690,7 @@ theorem bandChain_covariance_estimates {α s q : ℝ}
         ((inv_le_inv₀ hTp (by norm_num : (0 : ℝ) < 2 ^ (26 : ℕ))).2 hTsmall)
           (Real.rpow_pos_of_pos hE _).le).trans hhl
   have hn := covariance_power_normalizations (β := 1 + α) hE hCvp.le hCpp hTp
-    (abs_nonneg _) hB hh hP hcov hBu hPu hhl'
+    hB hh hP hcov hBu hPu hhl'
   have hfirst := hcov.trans (by
     have h := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hCvC hB.le) hP.le
