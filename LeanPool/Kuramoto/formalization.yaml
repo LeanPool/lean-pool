@@ -8,9 +8,13 @@ project:
     and uniqueness, Lyapunov descent along trajectories, pairwise and semicircle contraction
     estimates, Hebbian phase/weight dynamics, and full convergence to synchrony under
     all-to-all coupling from initial phases in an open semicircle. The discrete model
-    has diameter convergence under a step bound, including two unit-coupled nodes.
-    For detuned dynamics, one memory value per node admits zero-skew locked states
-    with unequal natural frequencies.'
+    has diameter convergence under a step bound, positive off-diagonal couplings,
+    and an initial real phase diameter below π. For two unit-coupled nodes the
+    Euler step and coupling strength must be positive, with product at most one
+    half. With detuning, local memory admits zero-diameter locked states even
+    when natural frequencies differ. With nonzero step and gain, positive
+    coupling strength, and a positive off-diagonal weight floor, every
+    memory-locked state of real phase diameter below π has zero diameter.'
   authors:
   - Ben Cassie
   license: MIT

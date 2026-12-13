@@ -36,9 +36,10 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # Discrete weighted Kuramoto dynamics
 
-A forward Euler step preserves the interval between the smallest and largest phases if the
-phases start in an open semicircle and the step size times each weighted coupling row sum
-is at most one. Iterating gives a uniform bound on the phase diameter.
+With nonnegative coupling strength and off-diagonal weights, a forward Euler step preserves
+the interval between the smallest and largest phases if the phases start in an open semicircle
+and the step size times the strength and each coupling row sum is at most one. Iterating gives a
+uniform bound on the phase diameter.
 -/
 
 @[expose] public section
@@ -59,6 +60,12 @@ noncomputable def discreteFlow (K h : ℝ) (N : ℕ) (W : Fin N → Fin N → �
     ℕ → (Fin N → ℝ) :=
   fun k => (discreteStep K h N W)^[k] θ₀
 
+/-- The next point of the discrete trajectory is one Euler step from the current point. -/
+theorem discreteFlow_succ (K h : ℝ) (N : ℕ) (W : Fin N → Fin N → ℝ)
+    (θ₀ : Fin N → ℝ) (k : ℕ) :
+    discreteFlow K h N W θ₀ (k + 1) = discreteStep K h N W (discreteFlow K h N W θ₀ k) := by
+  simp only [discreteFlow, Function.iterate_succ', Function.comp_apply]
+
 /-- Off-diagonal coupling row sum `S_i = ∑_{j ≠ i} W i j` — the per-node coupling budget the
 step bound constrains. -/
 def rowSum (N : ℕ) (W : Fin N → Fin N → ℝ) (i : Fin N) : ℝ :=
@@ -73,20 +80,33 @@ noncomputable def phaseMin [NeZero N] (θ : Fin N → ℝ) : ℝ := univ.inf' un
 /-- Phase **skew**: the spread between the leading and trailing clocks. -/
 noncomputable def diameter [NeZero N] (θ : Fin N → ℝ) : ℝ := phaseMax θ - phaseMin θ
 
+/-- The real phase spread is nonnegative. -/
+theorem diameter_nonneg [NeZero N] (θ : Fin N → ℝ) : 0 ≤ diameter θ := by
+  unfold diameter
+  have h1 : phaseMin θ ≤ θ (Classical.arbitrary (Fin N)) := Finset.inf'_le θ (mem_univ _)
+  have h2 : θ (Classical.arbitrary (Fin N)) ≤ phaseMax θ := Finset.le_sup' θ (mem_univ _)
+  linarith
+
+/-- The real phase spread bounds each pairwise absolute phase difference. -/
+theorem phase_diff_abs_le [NeZero N] (θ : Fin N → ℝ) (i j : Fin N) :
+    |θ j - θ i| ≤ diameter θ := by
+  rw [abs_le]
+  have hiU : θ i ≤ phaseMax θ := Finset.le_sup' θ (mem_univ i)
+  have hjU : θ j ≤ phaseMax θ := Finset.le_sup' θ (mem_univ j)
+  have hiL : phaseMin θ ≤ θ i := Finset.inf'_le θ (mem_univ i)
+  have hjL : phaseMin θ ≤ θ j := Finset.inf'_le θ (mem_univ j)
+  unfold diameter
+  constructor <;> linarith
+
 /-- **The per-step invariance lemma.** Under the step bound `h·K·rowSum ≤ 1` and a
 half-circle skew (`diameter θ < π`), one discrete step does not increase the skew. The step
 bound is load-bearing: it is precisely what keeps every node — including a non-extremal one
 that is rising — from overshooting the current maximum. -/
-theorem discreteStep_diam_le [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 ≤ h)
-    (W : Fin N → Fin N → ℝ) (w_min : ℝ) (hw : 0 < w_min)
-    (hWfloor : ∀ i j, i ≠ j → w_min ≤ W i j)
+theorem discreteStep_diam_le [NeZero N] (K h : ℝ) (hK : 0 ≤ K) (hh : 0 ≤ h)
+    (W : Fin N → Fin N → ℝ) (hW : ∀ i j, i ≠ j → 0 ≤ W i j)
     (θ : Fin N → ℝ) (hdiam : diameter θ < π)
     (hstep : ∀ i, h * K * rowSum N W i ≤ 1) :
     diameter (discreteStep K h N W θ) ≤ diameter θ := by
-  -- nonnegativity of the coupling row sum
-  have hrow_nn : ∀ i, 0 ≤ rowSum N W i := by
-    intro i; apply Finset.sum_nonneg; intro j hj
-    exact le_trans (le_of_lt hw) (hWfloor i j (Finset.ne_of_mem_erase hj).symm)
   -- the coupling sum is bounded by the room to the top / floor to the bottom
   have hinner_up : ∀ i, ∑ j, W i j * sin (θ j - θ i) ≤ rowSum N W i * (phaseMax θ - θ i) := by
     intro i
@@ -95,24 +115,15 @@ theorem discreteStep_diam_le [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 ≤ h)
       rowSum, Finset.sum_mul]
     apply Finset.sum_le_sum
     intro j hj
-    have hji : i ≠ j := (Finset.ne_of_mem_erase hj).symm
-    have hWij : (0 : ℝ) ≤ W i j := le_trans (le_of_lt hw) (hWfloor i j hji)
+    have hWij := hW i j (Finset.ne_of_mem_erase hj).symm
     have hsin : sin (θ j - θ i) ≤ phaseMax θ - θ i := by
       rcases le_total 0 (θ j - θ i) with hpos | hnp
-      · have h1 : sin (θ j - θ i) ≤ θ j - θ i := by
-          rcases eq_or_lt_of_le hpos with he | hlt
-          · rw [← he]; simp
-          · exact le_of_lt (Real.sin_lt hlt)
-        have h2 : θ j ≤ phaseMax θ := Finset.le_sup' θ (mem_univ j)
-        linarith
-      · have hbound : -π < θ j - θ i := by
-          have hle : θ i - θ j ≤ diameter θ := by
-            have hi_le : θ i ≤ phaseMax θ := Finset.le_sup' θ (mem_univ i)
-            have lo_le : phaseMin θ ≤ θ j := Finset.inf'_le θ (mem_univ j)
-            unfold diameter; linarith
-          linarith
+      · have hj : θ j ≤ phaseMax θ := Finset.le_sup' θ (mem_univ j)
+        linarith [Real.sin_le hpos]
+      · have hbound : -π ≤ θ j - θ i := by
+          linarith [(abs_le.mp (phase_diff_abs_le θ i j)).1]
         have hs0 : sin (θ j - θ i) ≤ 0 :=
-          Real.sin_nonpos_of_nonpos_of_neg_pi_le hnp (le_of_lt hbound)
+          Real.sin_nonpos_of_nonpos_of_neg_pi_le hnp hbound
         have h2 : θ i ≤ phaseMax θ := Finset.le_sup' θ (mem_univ i)
         linarith
     exact mul_le_mul_of_nonneg_left hsin hWij
@@ -123,24 +134,13 @@ theorem discreteStep_diam_le [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 ≤ h)
       rowSum, Finset.sum_mul]
     apply Finset.sum_le_sum
     intro j hj
-    have hji : i ≠ j := (Finset.ne_of_mem_erase hj).symm
-    have hWij : (0 : ℝ) ≤ W i j := le_trans (le_of_lt hw) (hWfloor i j hji)
+    have hWij := hW i j (Finset.ne_of_mem_erase hj).symm
     have hsin : phaseMin θ - θ i ≤ sin (θ j - θ i) := by
       rcases le_total (θ j - θ i) 0 with hnp | hp
-      · have h1 : θ j - θ i ≤ sin (θ j - θ i) := by
-          rcases eq_or_lt_of_le hnp with he | hlt
-          · rw [he]; simp
-          · have hy : 0 < -(θ j - θ i) := by linarith
-            have := Real.sin_lt hy
-            rw [Real.sin_neg] at this; linarith
-        have h2 : phaseMin θ ≤ θ j := Finset.inf'_le θ (mem_univ j)
-        linarith
-      · have hbound : θ j - θ i ≤ π := by
-          have hle : θ j - θ i ≤ diameter θ := by
-            have hj_le : θ j ≤ phaseMax θ := Finset.le_sup' θ (mem_univ j)
-            have lo_le : phaseMin θ ≤ θ i := Finset.inf'_le θ (mem_univ i)
-            unfold diameter; linarith
-          linarith
+      · have hj : phaseMin θ ≤ θ j := Finset.inf'_le θ (mem_univ j)
+        linarith [Real.le_sin hnp]
+      · have hbound : θ j - θ i ≤ π :=
+          ((abs_le.mp (phase_diff_abs_le θ i j)).2).trans hdiam.le
         have hs0 : 0 ≤ sin (θ j - θ i) :=
           Real.sin_nonneg_of_nonneg_of_le_pi hp hbound
         have h2 : phaseMin θ ≤ θ i := Finset.inf'_le θ (mem_univ i)
@@ -155,7 +155,7 @@ theorem discreteStep_diam_le [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 ≤ h)
       calc h * (K * ∑ j, W i j * sin (θ j - θ i))
           ≤ h * (K * (rowSum N W i * (phaseMax θ - θ i))) := by
             apply mul_le_mul_of_nonneg_left _ hh
-            exact mul_le_mul_of_nonneg_left (hinner_up i) (le_of_lt hK)
+            exact mul_le_mul_of_nonneg_left (hinner_up i) hK
         _ = h * K * rowSum N W i * (phaseMax θ - θ i) := by ring
         _ ≤ 1 * (phaseMax θ - θ i) := mul_le_mul_of_nonneg_right (hstep i) hdnn
         _ = phaseMax θ - θ i := one_mul _
@@ -173,7 +173,7 @@ theorem discreteStep_diam_le [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 ≤ h)
         _ = h * (K * (rowSum N W i * (phaseMin θ - θ i))) := by ring
         _ ≤ h * (K * ∑ j, W i j * sin (θ j - θ i)) := by
             apply mul_le_mul_of_nonneg_left _ hh
-            exact mul_le_mul_of_nonneg_left (hinner_lo i) (le_of_lt hK)
+            exact mul_le_mul_of_nonneg_left (hinner_lo i) hK
     simp only [discreteStep, weightedKuramotoF]
     linarith
   -- assemble: max drops (weakly), min rises (weakly), so the skew does not grow
@@ -187,9 +187,8 @@ theorem discreteStep_diam_le [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 ≤ h)
 /-- **Headline — coordinator-free bounded skew.** Started inside an open half-circle and
 stepped below the step bound, the fleet's phase skew never grows: it stays below `π` for all
 discrete time, with no coordinator. This is the "when" half of the fleet clock. -/
-theorem discreteFlow_bounded_skew [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 ≤ h)
-    (W : Fin N → Fin N → ℝ) (w_min : ℝ) (hw : 0 < w_min)
-    (hWfloor : ∀ i j, i ≠ j → w_min ≤ W i j)
+theorem discreteFlow_bounded_skew [NeZero N] (K h : ℝ) (hK : 0 ≤ K) (hh : 0 ≤ h)
+    (W : Fin N → Fin N → ℝ) (hW : ∀ i j, i ≠ j → 0 ≤ W i j)
     (θ₀ : Fin N → ℝ) (hdiam0 : diameter θ₀ < π)
     (hstep : ∀ i, h * K * rowSum N W i ≤ 1) :
     ∀ k, diameter (discreteFlow K h N W θ₀ k) ≤ diameter θ₀ := by
@@ -198,12 +197,8 @@ theorem discreteFlow_bounded_skew [NeZero N] (K h : ℝ) (hK : 0 < K) (hh : 0 �
   | zero => simp [discreteFlow]
   | succ n ih =>
     have hdn : diameter (discreteFlow K h N W θ₀ n) < π := lt_of_le_of_lt ih hdiam0
-    have hstepeq : discreteFlow K h N W θ₀ (n + 1)
-        = discreteStep K h N W (discreteFlow K h N W θ₀ n) := by
-      simp only [discreteFlow, Function.iterate_succ', Function.comp_apply]
-    rw [hstepeq]
-    exact le_trans
-      (discreteStep_diam_le K h hK hh W w_min hw hWfloor _ hdn hstep) ih
+    rw [discreteFlow_succ]
+    exact (discreteStep_diam_le K h hK hh W hW _ hdn hstep).trans ih
 
 /-! ### Concrete witness — two nodes, all-to-all, step at the boundary
 
@@ -225,8 +220,8 @@ theorem fleet_clock_two_nodes_bounded_skew :
       Finset.le_inf' _ _ (fun i _ => by fin_cases i <;> norm_num)
     have hpi : (1 : ℝ) < π := by have := Real.pi_gt_three; linarith
     unfold diameter; linarith
-  exact discreteFlow_bounded_skew 1 1 (by norm_num) (by norm_num) (fun _ _ => 1) 1 (by norm_num)
-    (fun i j _ => le_refl 1) ![0, 1] hdiam0
+  exact discreteFlow_bounded_skew 1 1 (by norm_num) (by norm_num) (fun _ _ => 1)
+    (fun _ _ _ => zero_le_one) ![0, 1] hdiam0
     (fun i => by rw [rowSum_ones_two]; norm_num)
 
 end Kuramoto

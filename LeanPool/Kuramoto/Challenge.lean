@@ -48,7 +48,7 @@ public theorem problem_memory_separation :
       0 < K → h ≠ 0 → γ ≠ 0 → 0 < R →
       ∀ (W : Fin N → Fin N → ℝ) (w_min : ℝ), 0 < w_min →
       (∀ i j, i ≠ j → w_min ≤ W i j) →
-      (∀ i j, 0 ≤ W i j) → (∀ i, Kuramoto.rowSum N W i ≤ R) →
+      (∀ i, Kuramoto.rowSum N W i ≤ R) →
       ∀ ω : Fin N → ℝ, 0 < Kuramoto.phaseMax ω - Kuramoto.phaseMin ω →
       (∀ θ Ω, Kuramoto.DetunedLocked K h W ω θ Ω →
         0 < (Kuramoto.phaseMax ω - Kuramoto.phaseMin ω) / (2 * K * R) ∧

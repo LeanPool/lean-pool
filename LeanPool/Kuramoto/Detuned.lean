@@ -53,7 +53,7 @@ variable {N : ℕ} [NeZero N]
 /-- The neighbour correction visible to node `i`. -/
 noncomputable def localCoupling (W : Fin N → Fin N → ℝ)
     (θ : Fin N → ℝ) (i : Fin N) : ℝ :=
-  ∑ j, W i j * sin (θ j - θ i)
+  weightedKuramotoF 1 N W i θ
 
 /-- A detuned Euler step with natural frequencies. -/
 noncomputable def detunedStep (K h : ℝ) (W : Fin N → Fin N → ℝ)
@@ -87,28 +87,13 @@ def MemoryLocked (K h γ : ℝ) (W : Fin N → Fin N → ℝ)
   (∀ i, (memoryStep K h γ W ω θ ν).1 i = θ i + h * Ω) ∧
   (∀ i, (memoryStep K h γ W ω θ ν).2 i = ν i)
 
-private lemma phase_diff_abs_le (θ : Fin N → ℝ) (i j : Fin N) :
-    |θ j - θ i| ≤ diameter θ := by
-  rw [abs_le]
-  have hiU : θ i ≤ phaseMax θ := Finset.le_sup' θ (mem_univ i)
-  have hjU : θ j ≤ phaseMax θ := Finset.le_sup' θ (mem_univ j)
-  have hiL : phaseMin θ ≤ θ i := Finset.inf'_le θ (mem_univ i)
-  have hjL : phaseMin θ ≤ θ j := Finset.inf'_le θ (mem_univ j)
-  unfold diameter
-  constructor <;> linarith
-
 private lemma coupling_abs_le (K R : ℝ) (hK : 0 ≤ K)
-    (W : Fin N → Fin N → ℝ) (hW : ∀ i j, 0 ≤ W i j)
+    (W : Fin N → Fin N → ℝ) (hW : ∀ i j, i ≠ j → 0 ≤ W i j)
     (hrow : ∀ i, rowSum N W i ≤ R) (θ : Fin N → ℝ) (i : Fin N) :
     |K * localCoupling W θ i| ≤ K * R * diameter θ := by
-  have hterm : ∀ j, |W i j * sin (θ j - θ i)| ≤ W i j * diameter θ := by
-    intro j
-    rw [abs_mul, abs_of_nonneg (hW i j)]
-    apply mul_le_mul_of_nonneg_left _ (hW i j)
-    exact Real.abs_sin_le_abs.trans (phase_diff_abs_le θ i j)
   have hcoupling : localCoupling W θ i =
       ∑ j ∈ univ.erase i, W i j * sin (θ j - θ i) := by
-    unfold localCoupling
+    simp only [localCoupling, weightedKuramotoF, one_mul]
     exact (Finset.sum_erase (s := univ) (a := i)
       (f := fun j => W i j * sin (θ j - θ i)) (by simp)).symm
   have hsum : |localCoupling W θ i| ≤ rowSum N W i * diameter θ := by
@@ -118,20 +103,18 @@ private lemma coupling_abs_le (K R : ℝ) (hK : 0 ≤ K)
       |∑ j ∈ univ.erase i, W i j * sin (θ j - θ i)|
           ≤ ∑ j ∈ univ.erase i, |W i j * sin (θ j - θ i)| := Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ j ∈ univ.erase i, W i j * diameter θ :=
-        Finset.sum_le_sum (fun j _ => hterm j)
+        Finset.sum_le_sum fun j hj => by
+          have hw := hW i j (Finset.ne_of_mem_erase hj).symm
+          rw [abs_mul, abs_of_nonneg hw]
+          exact mul_le_mul_of_nonneg_left (Real.abs_sin_le_abs.trans (phase_diff_abs_le θ i j)) hw
       _ = (∑ j ∈ univ.erase i, W i j) * diameter θ := by rw [Finset.sum_mul]
-  have hD : 0 ≤ diameter θ := by
-    have iU : θ i ≤ phaseMax θ := Finset.le_sup' θ (mem_univ i)
-    have iL : phaseMin θ ≤ θ i := Finset.inf'_le θ (mem_univ i)
-    unfold diameter
-    linarith
   calc
     |K * localCoupling W θ i| = K * |localCoupling W θ i| := by
       rw [abs_mul, abs_of_nonneg hK]
     _ ≤ K * (rowSum N W i * diameter θ) := mul_le_mul_of_nonneg_left hsum hK
     _ ≤ K * (R * diameter θ) := by
       exact mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_right (hrow i) hD) hK
+        (mul_le_mul_of_nonneg_right (hrow i) (diameter_nonneg θ)) hK
     _ = K * R * diameter θ := by ring
 
 omit [NeZero N] in
@@ -148,7 +131,7 @@ private lemma detuned_locked_balance (K h : ℝ) (hh : h ≠ 0)
 /-- The textbook locked-state drift floor, stated without division. -/
 theorem detuned_locked_drift_le (K h R : ℝ) (hK : 0 < K) (hh : h ≠ 0)
     (W : Fin N → Fin N → ℝ)
-    (hW : ∀ i j, 0 ≤ W i j) (hrow : ∀ i, rowSum N W i ≤ R)
+    (hW : ∀ i j, i ≠ j → 0 ≤ W i j) (hrow : ∀ i, rowSum N W i ≤ R)
     (ω θ : Fin N → ℝ) (Ω : ℝ) (hl : DetunedLocked K h W ω θ Ω) :
     phaseMax ω - phaseMin ω ≤ 2 * K * R * diameter θ := by
   obtain ⟨iM, _, hiM⟩ := Finset.exists_mem_eq_sup' univ_nonempty ω
@@ -165,7 +148,7 @@ theorem detuned_locked_drift_le (K h R : ℝ) (hK : 0 < K) (hh : h ≠ 0)
 memoryless locked state. -/
 theorem detuned_locked_diameter_ge (K h R : ℝ) (hK : 0 < K) (hh : h ≠ 0)
     (hR : 0 < R) (W : Fin N → Fin N → ℝ)
-    (hW : ∀ i j, 0 ≤ W i j) (hrow : ∀ i, rowSum N W i ≤ R)
+    (hW : ∀ i j, i ≠ j → 0 ≤ W i j) (hrow : ∀ i, rowSum N W i ≤ R)
     (ω θ : Fin N → ℝ) (Ω : ℝ) (hl : DetunedLocked K h W ω θ Ω) :
     (phaseMax ω - phaseMin ω) / (2 * K * R) ≤ diameter θ := by
   have hp : 0 < 2 * K * R := by positivity
@@ -205,11 +188,7 @@ theorem memory_locked_diameter_zero (K h γ : ℝ)
     exact Finset.le_sup' θ (mem_univ j)
   by_contra hne
   have hgap : 0 < θ iM - θ im := by
-    have hD : 0 ≤ diameter θ := by
-      unfold diameter phaseMax phaseMin
-      rw [hiM, him]
-      linarith [hmin iM]
-    have hDpos : 0 < diameter θ := lt_of_le_of_ne hD (Ne.symm hne)
+    have hDpos : 0 < diameter θ := lt_of_le_of_ne (diameter_nonneg θ) (Ne.symm hne)
     unfold diameter phaseMax phaseMin at hDpos
     rw [hiM, him] at hDpos
     exact hDpos
@@ -230,7 +209,7 @@ theorem memory_locked_diameter_zero (K h γ : ℝ)
     have hwpos : 0 < W im iM := lt_of_lt_of_le hw (hWfloor im iM hdiff)
     exact mul_pos hwpos (Real.sin_pos_of_pos_of_lt_pi hgap hgap_pi)
   have hle : W im iM * sin (θ iM - θ im) ≤ localCoupling W θ im := by
-    unfold localCoupling
+    simp only [localCoupling, weightedKuramotoF, one_mul]
     exact Finset.single_le_sum (fun j _ => hterm_nn j) (mem_univ iM)
   linarith
 
@@ -240,13 +219,13 @@ theorem memory_locked_exists (K h γ : ℝ) (W : Fin N → Fin N → ℝ)
     (ω : Fin N → ℝ) (a Ω : ℝ) :
     ∃ θ ν : Fin N → ℝ, MemoryLocked K h γ W ω θ ν Ω ∧ diameter θ = 0 := by
   refine ⟨fun _ => a, fun i => ω i - Ω, ?_, ?_⟩
-  · constructor <;> intro i <;> simp [memoryStep, localCoupling]
+  · constructor <;> intro i <;> simp [memoryStep, localCoupling, weightedKuramotoF]
   · simp [diameter, phaseMax, phaseMin]
 
 /-- Unequal drifts exclude a zero-skew locked state of the memoryless clock. -/
 theorem detuned_no_zero_skew_locked (K h R : ℝ) (hK : 0 < K) (hh : h ≠ 0)
     (W : Fin N → Fin N → ℝ)
-    (hW : ∀ i j, 0 ≤ W i j) (hrow : ∀ i, rowSum N W i ≤ R)
+    (hW : ∀ i j, i ≠ j → 0 ≤ W i j) (hrow : ∀ i, rowSum N W i ≤ R)
     (ω θ : Fin N → ℝ) (hspread : 0 < phaseMax ω - phaseMin ω)
     (hzero : diameter θ = 0) : ¬ ∃ Ω, DetunedLocked K h W ω θ Ω := by
   rintro ⟨Ω, hl⟩
@@ -263,7 +242,7 @@ theorem memory_separation (K h γ R : ℝ) (hK : 0 < K) (hh : h ≠ 0)
     (hγ : γ ≠ 0) (hR : 0 < R)
     (W : Fin N → Fin N → ℝ) (w_min : ℝ) (hw : 0 < w_min)
     (hWfloor : ∀ i j, i ≠ j → w_min ≤ W i j)
-    (hW : ∀ i j, 0 ≤ W i j) (hrow : ∀ i, rowSum N W i ≤ R)
+    (hrow : ∀ i, rowSum N W i ≤ R)
     (ω : Fin N → ℝ) (hspread : 0 < phaseMax ω - phaseMin ω) :
     (∀ θ Ω, DetunedLocked K h W ω θ Ω →
       0 < (phaseMax ω - phaseMin ω) / (2 * K * R) ∧
@@ -273,7 +252,8 @@ theorem memory_separation (K h γ R : ℝ) (hK : 0 < K) (hh : h ≠ 0)
   refine ⟨?_, memory_locked_exists K h γ W ω 0 0, ?_⟩
   · intro θ Ω hl
     exact ⟨div_pos hspread (by positivity),
-      detuned_locked_diameter_ge K h R hK hh hR W hW hrow ω θ Ω hl⟩
+      detuned_locked_diameter_ge K h R hK hh hR W
+        (fun i j hij => hw.le.trans (hWfloor i j hij)) hrow ω θ Ω hl⟩
   · intro θ ν Ω hl hhalf
     exact memory_locked_diameter_zero K h γ hK hh hγ W w_min hw hWfloor ω θ ν Ω hl hhalf
 
@@ -285,7 +265,7 @@ theorem two_node_detuned_locked :
     DetunedLocked 1 1 (fun _ _ => 1) ![-(1/2 : ℝ), 1/2] ![0, π/6] 0 := by
   intro i
   fin_cases i <;>
-    simp [detunedStep, localCoupling, Fin.sum_univ_two, Real.sin_pi_div_six,
+    simp [detunedStep, localCoupling, weightedKuramotoF, Fin.sum_univ_two, Real.sin_pi_div_six,
       Real.sin_neg, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 /-- The witness has positive drift spread and diameter at most `21/20` times
@@ -337,10 +317,7 @@ theorem two_node_locked_near_floor :
       · exact le_rfl
       · exact (by positivity : (0 : ℝ) ≤ π / 6)
   have hπ := Real.pi_lt_d2
-  have hrow : ∀ i : Fin 2, rowSum 2 (fun _ _ => (1 : ℝ)) i = 1 := by
-    intro i
-    fin_cases i <;> norm_num [rowSum, Fin.sum_univ_two]
-  refine ⟨two_node_detuned_locked, ?_, ?_, ?_, hrow, ?_⟩
+  refine ⟨two_node_detuned_locked, ?_, ?_, ?_, rowSum_ones_two, ?_⟩
   · rw [hωmax, hωmin]; norm_num
   · simp [diameter, hθmax, hθmin]
   · rw [diameter, hθmax, hθmin]
@@ -348,7 +325,7 @@ theorem two_node_locked_near_floor :
     linarith
   · exact detuned_locked_diameter_ge 1 1 1 (by norm_num) (by norm_num)
       (by norm_num) (fun _ _ => 1) (by intros; norm_num)
-      (fun i => (hrow i).le) _ _ 0 two_node_detuned_locked
+      (fun i => (rowSum_ones_two i).le) _ _ 0 two_node_detuned_locked
 
 /-- A zero-skew state with unequal natural frequencies violates the drift floor and
 cannot be locked. This is a concrete control for the lockedness hypothesis. -/
@@ -365,13 +342,10 @@ theorem two_node_unlocked_violates_floor :
       fin_cases i <;> rfl
     rw [heq]
     simp [diameter, phaseMax, phaseMin]
-  have hrow : ∀ i : Fin 2, rowSum 2 (fun _ _ => (1 : ℝ)) i ≤ 1 := by
-    intro i
-    fin_cases i <;> norm_num [rowSum, Fin.sum_univ_two]
   have hnotlocked : ¬ ∃ Ω, DetunedLocked 1 1 (fun _ _ => 1)
       ![-(1/2 : ℝ), 1/2] ![0, 0] Ω := by
     apply detuned_no_zero_skew_locked 1 1 1 (by norm_num) (by norm_num)
-      (fun _ _ => 1) (by intros; norm_num) hrow
+      (fun _ _ => 1) (by intros; norm_num) (fun i => (rowSum_ones_two i).le)
       ![-(1/2 : ℝ), 1/2] ![0, 0]
     · rw [hs]; norm_num
     · exact hz

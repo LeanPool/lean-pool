@@ -75,10 +75,7 @@ theorem two_node_step_gap (K h : ℝ) (θ : Fin 2 → ℝ) :
 
 theorem two_node_gap_nonneg (a D : ℝ) (ha : 0 ≤ a) (ha_le : a ≤ 1 / 2)
     (hD : 0 ≤ D) : 0 ≤ D - 2 * a * sin D := by
-  have hs : sin D ≤ D := by
-    rcases eq_or_lt_of_le hD with h | h
-    · rw [← h]; simp
-    · exact (Real.sin_lt h).le
+  have hs := Real.sin_le hD
   nlinarith [mul_nonneg (show 0 ≤ 1 - 2 * a by linarith) hD]
 
 theorem two_node_gap_contract (a D D₀ : ℝ) (ha : 0 ≤ a)
@@ -134,57 +131,20 @@ theorem two_node_flow_tendsto_zero (K h : ℝ) (hK : 0 < K) (hh : 0 < h)
     intro i
     rw [rowSum_ones_two]
     nlinarith
-  have hbs : ∀ k, diameter (discreteFlow K h 2 (fun _ _ => 1) θ₀ k) ≤
-      diameter θ₀ :=
-    discreteFlow_bounded_skew K h hK hh.le (fun _ _ => 1) 1
-      (by norm_num) (fun _ _ _ => le_refl 1) θ₀ hpi hstep
-  have hnn : ∀ k, 0 ≤ diameter (discreteFlow K h 2 (fun _ _ => 1) θ₀ k) :=
-    fun k => diameter_nonneg _
-  rcases eq_or_lt_of_le (diameter_nonneg θ₀) with hzero | hpos
-  · have hz : ∀ k, diameter (discreteFlow K h 2 (fun _ _ => 1) θ₀ k) = 0 := by
-      intro k
-      have hb := hbs k
-      have hn := hnn k
-      rw [← hzero] at hb
-      linarith
-    simp [hz]
-  · set κ := 1 - 2 * (h * K) * sinc (diameter θ₀) with hκdef
-    have hsinc_pos : 0 < sinc (diameter θ₀) := by
-      rw [Real.sinc_of_ne_zero (ne_of_gt hpos)]
-      exact div_pos (Real.sin_pos_of_pos_of_lt_pi hpos hpi) hpos
+  let κ := 1 - 2 * (h * K) * sinc (diameter θ₀)
+  refine discreteFlow_tendsto_zero_of_contract K h (fun _ _ => 1) θ₀ κ
+    (discreteFlow_bounded_skew K h hK.le hh.le (fun _ _ => 1)
+      (fun _ _ _ => zero_le_one) θ₀ hpi hstep) ?_ ?_
+  · intro hpos
+    have hsinc_pos : 0 < sinc (diameter θ₀) := Real.sinc_pos (by rwa [abs_of_pos hpos])
     have hsinc_le : sinc (diameter θ₀) ≤ 1 := Real.sinc_le_one _
-    have hκnn : 0 ≤ κ := by
-      have hm := mul_le_mul_of_nonneg_left hsinc_le (show 0 ≤ 2 * (h * K) by positivity)
+    constructor
+    · have hm := mul_le_mul_of_nonneg_left hsinc_le (show 0 ≤ 2 * (h * K) by positivity)
       dsimp [κ]
       nlinarith
-    have hκlt : κ < 1 := by
-      dsimp [κ]
+    · dsimp [κ]
       nlinarith [mul_pos (show 0 < 2 * (h * K) by positivity) hsinc_pos]
-    have hgeom : ∀ k, diameter (discreteFlow K h 2 (fun _ _ => 1) θ₀ k) ≤
-        κ ^ k * diameter θ₀ := by
-      intro k
-      induction k with
-      | zero => simp [discreteFlow]
-      | succ n ih =>
-        have hcontract := two_node_step_diam_contract K h ha ha_le
-          (discreteFlow K h 2 (fun _ _ => 1) θ₀ n)
-          (diameter θ₀) hpos hpi (hbs n)
-        have hstepeq : discreteFlow K h 2 (fun _ _ => 1) θ₀ (n + 1) =
-            discreteStep K h 2 (fun _ _ => 1)
-              (discreteFlow K h 2 (fun _ _ => 1) θ₀ n) := by
-          simp only [discreteFlow, Function.iterate_succ', Function.comp_apply]
-        rw [hstepeq]
-        calc
-          diameter (discreteStep K h 2 (fun _ _ => 1)
-              (discreteFlow K h 2 (fun _ _ => 1) θ₀ n))
-              ≤ κ * diameter (discreteFlow K h 2 (fun _ _ => 1) θ₀ n) := hcontract
-          _ ≤ κ * (κ ^ n * diameter θ₀) := mul_le_mul_of_nonneg_left ih hκnn
-          _ = κ ^ (n + 1) * diameter θ₀ := by ring
-    have htend : Filter.Tendsto (fun k => κ ^ k * diameter θ₀)
-        Filter.atTop (nhds 0) := by
-      have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one hκnn hκlt).mul_const (diameter θ₀)
-      simpa using ht
-    exact squeeze_zero hnn hgeom htend
-
+  · intro hpos θ hbound
+    exact two_node_step_diam_contract K h ha ha_le θ (diameter θ₀) hpos hpi hbound
 
 end Kuramoto

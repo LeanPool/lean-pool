@@ -68,12 +68,6 @@ open Finset Real
 
 variable {N : ℕ}
 
-theorem diameter_nonneg [NeZero N] (θ : Fin N → ℝ) : 0 ≤ diameter θ := by
-  unfold diameter
-  have h1 : phaseMin θ ≤ θ (Classical.arbitrary (Fin N)) := Finset.inf'_le θ (mem_univ _)
-  have h2 : θ (Classical.arbitrary (Fin N)) ≤ phaseMax θ := Finset.le_sup' θ (mem_univ _)
-  linarith
-
 /-! ### The two engine lemmas (see module doc) -/
 
 /-- Sinc is bounded below by its value at the diameter: chord bound from concavity of `sin`. -/
@@ -81,9 +75,7 @@ theorem sinc_lower {D y : ℝ} (hD : 0 < D) (hDpi : D < π) (hy0 : 0 ≤ y) (hyD
     Real.sinc D ≤ Real.sinc y := by
   rcases eq_or_lt_of_le hy0 with hy | hy
   · rw [← hy, Real.sinc_zero]; exact Real.sinc_le_one D
-  · have hDne : D ≠ 0 := ne_of_gt hD
-    have hyne : y ≠ 0 := ne_of_gt hy
-    have hconc := strictConcaveOn_sin_Icc.concaveOn
+  · have hconc := strictConcaveOn_sin_Icc.concaveOn
     have h0 : (0:ℝ) ∈ Set.Icc 0 π := ⟨le_rfl, Real.pi_pos.le⟩
     have hDmem : D ∈ Set.Icc (0:ℝ) π := ⟨hD.le, hDpi.le⟩
     have hb : (0:ℝ) ≤ y / D := div_nonneg hy0 hD.le
@@ -233,9 +225,7 @@ theorem contract_factor (hN : 3 ≤ N) (K h : ℝ) (hK : 0 < K) (hh : 0 < h)
       ∧ 1 - ((N:ℝ) - 2) * (h * K * w_min * Real.sinc D₀) < 1 := by
   have hi0 : Fin N := ⟨0, by omega⟩
   have hhK : (0:ℝ) ≤ h * K := by positivity
-  have hsincD0_pos : 0 < Real.sinc D₀ := by
-    rw [Real.sinc_of_ne_zero (ne_of_gt hD0)]
-    exact div_pos (Real.sin_pos_of_pos_of_lt_pi hD0 hD0pi) hD0
+  have hsincD0_pos : 0 < Real.sinc D₀ := Real.sinc_pos (by rwa [abs_of_pos hD0])
   have hsincD0_le : Real.sinc D₀ ≤ 1 := Real.sinc_le_one _
   have hNR : (3:ℝ) ≤ (N:ℝ) := by exact_mod_cast hN
   -- rowSum ≥ (N-1) w_min
@@ -288,18 +278,10 @@ theorem discreteStep_diam_contract [NeZero N] (hN : 3 ≤ N) (K h : ℝ) (hK : 0
   set α := h * K * w_min * Real.sinc D₀ with hαdef
   set P := Pmat K h N W θ with hPdef
   have hhK : (0:ℝ) ≤ h * K := by positivity
-  have hsincD0_pos : 0 < Real.sinc D₀ := by
-    rw [Real.sinc_of_ne_zero (ne_of_gt hD0)]
-    exact div_pos (Real.sin_pos_of_pos_of_lt_pi hD0 hD0pi) hD0
+  have hsincD0_pos : 0 < Real.sinc D₀ := Real.sinc_pos (by rwa [abs_of_pos hD0])
   have hα_pos : 0 < α := by rw [hαdef]; positivity
   have hWij_nn : ∀ i j, i ≠ j → 0 ≤ W i j := fun i j h => le_trans hw.le (hWfloor i j h)
-  have hgap : ∀ i j, |θ j - θ i| ≤ D₀ := by
-    intro i j
-    have h1 : θ j ≤ phaseMax θ := Finset.le_sup' θ (mem_univ j)
-    have h2 : phaseMin θ ≤ θ j := Finset.inf'_le θ (mem_univ j)
-    have h3 : θ i ≤ phaseMax θ := Finset.le_sup' θ (mem_univ i)
-    have h4 : phaseMin θ ≤ θ i := Finset.inf'_le θ (mem_univ i)
-    rw [abs_le]; unfold diameter at hle; constructor <;> linarith
+  have hgap : ∀ i j, |θ j - θ i| ≤ D₀ := fun i j => (phase_diff_abs_le θ i j).trans hle
   have hoff : ∀ i j, i ≠ j → α ≤ P i j := by
     intro i j hij
     rw [hPdef]
@@ -350,7 +332,34 @@ theorem discreteStep_diam_contract [NeZero N] (hN : 3 ≤ N) (K h : ℝ) (hK : 0
         ≤ (1 - ((N:ℝ) - 2) * α) * (phaseMax θ - phaseMin θ) := hdob
       _ = (1 - ((N:ℝ) - 2) * α) * diameter θ := by unfold diameter; ring
 
-/-! ### Geometric convergence to zero skew (the CLAIM) -/
+/-! ### Geometric convergence to zero skew -/
+
+/-- A bounded-skew trajectory tends to zero if its steps uniformly contract the diameter
+inside the initial spread with a factor in `[0, 1)`. Zero initial skew stays zero by boundedness. -/
+theorem discreteFlow_tendsto_zero_of_contract [NeZero N] (K h : ℝ)
+    (W : Fin N → Fin N → ℝ) (θ₀ : Fin N → ℝ) (κ : ℝ)
+    (hbounded : ∀ k, diameter (discreteFlow K h N W θ₀ k) ≤ diameter θ₀)
+    (hfactor : 0 < diameter θ₀ → 0 ≤ κ ∧ κ < 1)
+    (hcontract : 0 < diameter θ₀ → ∀ θ, diameter θ ≤ diameter θ₀ →
+      diameter (discreteStep K h N W θ) ≤ κ * diameter θ) :
+    Filter.Tendsto (fun k => diameter (discreteFlow K h N W θ₀ k)) Filter.atTop (nhds 0) := by
+  have hnn : ∀ k, 0 ≤ diameter (discreteFlow K h N W θ₀ k) := fun k => diameter_nonneg _
+  rcases eq_or_lt_of_le (diameter_nonneg θ₀) with hzero | hpos
+  · have hz : ∀ k, diameter (discreteFlow K h N W θ₀ k) = 0 := by
+      intro k
+      exact le_antisymm ((hbounded k).trans hzero.ge) (hnn k)
+    simp [hz]
+  · obtain ⟨hκnn, hκlt⟩ := hfactor hpos
+    have hgeom : ∀ k, diameter (discreteFlow K h N W θ₀ k) ≤ κ ^ k * diameter θ₀ := by
+      intro k
+      induction k with
+      | zero => simp [discreteFlow]
+      | succ n ih =>
+        rw [discreteFlow_succ, pow_succ', mul_assoc]
+        exact (hcontract hpos _ (hbounded n)).trans (mul_le_mul_of_nonneg_left ih hκnn)
+    have htend : Filter.Tendsto (fun k => κ ^ k * diameter θ₀) Filter.atTop (nhds 0) := by
+      simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hκnn hκlt).mul_const (diameter θ₀)
+    exact squeeze_zero hnn hgeom htend
 
 /-- **Headline — the fleet clock converges.** With `N ≥ 3`, `0 < h`, the step bound, and a
 half-circle start, the phase skew tends to zero: the fleet reaches a common phase, coordinator-
@@ -361,38 +370,16 @@ theorem discreteFlow_tendsto_zero [NeZero N] (hN : 3 ≤ N) (K h : ℝ) (hK : 0 
     (θ₀ : Fin N → ℝ) (hpi : diameter θ₀ < π)
     (hstep : ∀ i, h * K * rowSum N W i ≤ 1) :
     Filter.Tendsto (fun k => diameter (discreteFlow K h N W θ₀ k)) Filter.atTop (nhds 0) := by
-  set κ := 1 - ((N:ℝ) - 2) * (h * K * w_min * Real.sinc (diameter θ₀)) with hκdef
-  have hbs : ∀ k, diameter (discreteFlow K h N W θ₀ k) ≤ diameter θ₀ :=
-    discreteFlow_bounded_skew K h hK hh.le W w_min hw hWfloor θ₀ hpi hstep
-  have hnn : ∀ k, 0 ≤ diameter (discreteFlow K h N W θ₀ k) := fun k => diameter_nonneg _
-  rcases eq_or_lt_of_le (diameter_nonneg θ₀) with h0 | hpos
-  · -- synced start: everything is already zero skew
-    have hz : ∀ k, diameter (discreteFlow K h N W θ₀ k) = 0 := by
-      intro k; have hb := hbs k; have hn := hnn k; rw [← h0] at hb; linarith
-    simp [hz]
-  · -- positive skew: geometric contraction
-    have hfac := contract_factor hN K h hK hh W w_min hw hWfloor (diameter θ₀) hpos hpi hstep
-    have hκnn : 0 ≤ κ := hfac.1.le
-    have hκlt : κ < 1 := hfac.2
-    have hgeom : ∀ k, diameter (discreteFlow K h N W θ₀ k) ≤ κ ^ k * diameter θ₀ := by
-      intro k
-      induction k with
-      | zero => simp [discreteFlow]
-      | succ n ih =>
-        have hdn : diameter (discreteFlow K h N W θ₀ n) ≤ diameter θ₀ := hbs n
-        have hcontract := discreteStep_diam_contract hN K h hK hh W w_min hw hWfloor
-          (discreteFlow K h N W θ₀ n) (diameter θ₀) hpos hpi hdn hstep
-        have hstepeq : discreteFlow K h N W θ₀ (n + 1)
-            = discreteStep K h N W (discreteFlow K h N W θ₀ n) := by
-          simp only [discreteFlow, Function.iterate_succ', Function.comp_apply]
-        rw [hstepeq]
-        calc diameter (discreteStep K h N W (discreteFlow K h N W θ₀ n))
-            ≤ κ * diameter (discreteFlow K h N W θ₀ n) := hcontract
-          _ ≤ κ * (κ ^ n * diameter θ₀) := mul_le_mul_of_nonneg_left ih hκnn
-          _ = κ ^ (n + 1) * diameter θ₀ := by ring
-    have htend : Filter.Tendsto (fun k => κ ^ k * diameter θ₀) Filter.atTop (nhds 0) := by
-      have := (tendsto_pow_atTop_nhds_zero_of_lt_one hκnn hκlt).mul_const (diameter θ₀)
-      simpa using this
-    exact squeeze_zero hnn hgeom htend
+  let κ := 1 - ((N : ℝ) - 2) * (h * K * w_min * Real.sinc (diameter θ₀))
+  refine discreteFlow_tendsto_zero_of_contract K h W θ₀ κ
+    (discreteFlow_bounded_skew K h hK.le hh.le W
+      (fun i j hij => hw.le.trans (hWfloor i j hij)) θ₀ hpi hstep) ?_ ?_
+  · intro hpos
+    obtain ⟨hκpos, hκlt⟩ :=
+      contract_factor hN K h hK hh W w_min hw hWfloor (diameter θ₀) hpos hpi hstep
+    exact ⟨hκpos.le, hκlt⟩
+  · intro hpos θ hbound
+    exact discreteStep_diam_contract hN K h hK hh W w_min hw hWfloor
+      θ (diameter θ₀) hpos hpi hbound hstep
 
 end Kuramoto
