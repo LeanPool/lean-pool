@@ -7,8 +7,9 @@ project:
     A stable-matching theorem for strict preferences and incomplete acceptability
     lists supplies kernels for Galvin's orientation of the line graph. This gives
     list edge colouring from lists of size at least the maximum degree and the Dinitz
-    array theorem. A bipartite gadget extends Galvin's list edge-colouring theorem
-    to multigraphs, counting parallel edges in the degree.
+    array theorem. A bipartite gadget derives Galvin's original multigraph
+    theorem from Lean Pool's simple-graph formalization, counting parallel edges
+    in the degree.
     Gallai–Hasse–Roy–Vitaver relates graph colourings to directed paths
     (with a bridge to Lean Pool's digraph simple-path API), while Wilf's and Hoffman's
     eigenvalue bounds control the chromatic and independence numbers. Two interface

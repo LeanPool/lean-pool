@@ -6,8 +6,9 @@ summary: >-
   A stable-matching theorem for strict preferences and incomplete acceptability
   lists supplies kernels for Galvin's orientation of the line graph. This gives
   list edge colouring from lists of size at least the maximum degree and the
-  Dinitz array theorem. A bipartite gadget extends Galvin's list edge-colouring theorem
-  to multigraphs, counting parallel edges in the degree.
+  Dinitz array theorem. A bipartite gadget derives Galvin's original multigraph
+  theorem from Lean Pool's simple-graph formalization, counting parallel edges
+  in the degree.
   Gallai–Hasse–Roy–Vitaver relates graph colourings to
   directed paths (with a bridge to Lean Pool's digraph simple-path API), while
   Wilf's and Hoffman's eigenvalue bounds control the
@@ -118,8 +119,9 @@ main_results:
   informal: >-
     In a finite bipartite multigraph, lists of size at least the maximum incidence
     degree admit a proper edge colouring. Distinct parallel edges receive distinct colours.
-  source_ref: Galvin (1995), doi:10.1006/jctb.1995.1011. The port uses the simple-graph
-    gadget reduction from jtraverso/galvin-dinitz at 84dcda4c2a760f2b52b7e813affe7e6968f8bfce.
+  source_ref: Galvin (1995), Theorem 4.1, doi:10.1006/jctb.1995.1011.
+    The port uses the simple-graph gadget reduction from jtraverso/galvin-dinitz
+    at 84dcda4c2a760f2b52b7e813affe7e6968f8bfce.
 tags:
 - graph-theory
 - edge-colouring

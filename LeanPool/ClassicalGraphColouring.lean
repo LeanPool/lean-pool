@@ -29,6 +29,8 @@ Kőnig's edge-colouring theorem supplies a proper colouring of a finite bipartit
 `Δ(G)` colours. Galvin's orientation and kernel argument upgrades this to a colouring from
 arbitrary edge lists of size at least `Δ(G)`. The development also proves the Gale–Shapley
 stable-matching theorem used to construct the kernels and deduces the Dinitz array theorem.
+A bipartite gadget derives Galvin's original multigraph theorem from the simple-graph
+formalization, counting parallel edges with their multiplicities.
 Gallai–Hasse–Roy–Vitaver relates proper colourings to longest directed paths in orientations.
 Its path predicate is bridged to Lean Pool's `Digraph.IsSimplePath` API.
 Wilf's and Hoffman's bounds compare the chromatic and independence numbers with adjacency

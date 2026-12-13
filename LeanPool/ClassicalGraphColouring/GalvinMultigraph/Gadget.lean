@@ -179,8 +179,13 @@ theorem index_injective_left (a : E → A) (b : E → B) (e : E) (i : Fin k) :
   apply Subtype.ext
   rcases v with (x | ⟨f, j⟩) | (y | ⟨f, j⟩) <;>
     rcases w with (x' | ⟨g, l⟩) | (y' | ⟨g, l⟩) <;>
-    simp only [graph, cross] at hv hw <;>
-    simp only [index] at h <;> aesop
+    simp only [mem_neighborSet, graph, cross] at hv hw <;>
+    simp only [index] at h
+  · exact congrArg (fun y => Sum.inr (Sum.inl y)) (hv.1.symm.trans hw.1)
+  · exact (hw.2.elim (fun hi => hi hv.2) (fun hl => hl h.symm)).elim
+  · exact (hv.2.elim (fun hi => hi hw.2) (fun hj => hj h)).elim
+  · change Sum.inr (Sum.inr (f, j)) = Sum.inr (Sum.inr (g, l))
+    rw [← hv.1, ← hw.1, h]
 
 theorem index_injective_right (a : E → A) (b : E → B) (e : E) (j : Fin k) :
     Function.Injective (fun v : (graph a b).neighborSet (Sum.inr (Sum.inr (e, j))) =>
@@ -189,8 +194,13 @@ theorem index_injective_right (a : E → A) (b : E → B) (e : E) (j : Fin k) :
   apply Subtype.ext
   rcases v with (x | ⟨f, i⟩) | (y | ⟨f, i⟩) <;>
     rcases w with (x' | ⟨g, l⟩) | (y' | ⟨g, l⟩) <;>
-    simp only [graph, cross] at hv hw <;>
-    simp only [index] at h <;> aesop
+    simp only [mem_neighborSet, graph, cross] at hv hw <;>
+    simp only [index] at h
+  · exact congrArg (fun x => Sum.inl (Sum.inl x)) (hv.1.symm.trans hw.1)
+  · exact (hw.2.elim (fun hl => hl h.symm) (fun hj => hj hv.2)).elim
+  · exact (hv.2.elim (fun hi => hi h) (fun hj => hj hw.2)).elim
+  · change Sum.inl (Sum.inr (f, i)) = Sum.inl (Sum.inr (g, l))
+    rw [hv.1, hw.1, h]
 
 theorem degree_a [Fintype A] [Fintype B] [Fintype E]
     (a : E → A) (b : E → B) (x : A) :

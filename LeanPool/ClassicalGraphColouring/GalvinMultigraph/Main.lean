@@ -29,16 +29,19 @@ def Proper (a : E → A) (b : E → B) (c : E → Color) : Prop :=
   ∀ e f, e ≠ f → a e = a f ∨ b e = b f → c e ≠ c f
 
 /-- Maximum incidence degree, with each parallel edge counted separately. -/
-noncomputable def maxDegree [Fintype A] [Fintype B] (a : E → A) (b : E → B) : ℕ :=
+noncomputable def maxDegree [Fintype A] [Fintype B] [Finite E]
+    (a : E → A) (b : E → B) : ℕ :=
   max (univ.sup fun x => Nat.card {e // a e = x})
       (univ.sup fun y => Nat.card {e // b e = y})
 
-theorem degreeA_le_maxDegree [Fintype A] [Fintype B] (a : E → A) (b : E → B) (x : A) :
+theorem degreeA_le_maxDegree [Fintype A] [Fintype B] [Finite E]
+    (a : E → A) (b : E → B) (x : A) :
     Nat.card {e // a e = x} ≤ maxDegree a b :=
   (Finset.le_sup (f := fun x => Nat.card {e // a e = x}) (mem_univ x)).trans
     (le_max_left _ _)
 
-theorem degreeB_le_maxDegree [Fintype A] [Fintype B] (a : E → A) (b : E → B) (y : B) :
+theorem degreeB_le_maxDegree [Fintype A] [Fintype B] [Finite E]
+    (a : E → A) (b : E → B) (y : B) :
     Nat.card {e // b e = y} ≤ maxDegree a b :=
   (Finset.le_sup (f := fun y => Nat.card {e // b e = y}) (mem_univ y)).trans
     (le_max_right _ _)
