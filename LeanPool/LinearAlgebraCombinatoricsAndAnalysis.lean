@@ -18,6 +18,7 @@ public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MonoidRightZero
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MulPowCommutator
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QBinomial
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QuasiSoberPiCoreCompact
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.RealMatrixComplexEigenvector
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.SingularValuesSigmaTwo
 
 /-!
@@ -30,7 +31,10 @@ Main declarations: `LinearMap.sum_powersetCard_two_prod_singularValues_add_le`, 
   `Monoid.exists_forall_mul_eq_self_iff_of_finite`, `Homeomorph.curryOfR1Space`,
   `ContDiffOn.isMeagre_image`, `MeasureTheory.fugledeKadisonDet_mul`,
   `MeasureTheory.eventually_fugledeKadisonDet_lt`,
-  `MeasureTheory.exists_not_tendsto_fugledeKadisonDet`
+  `MeasureTheory.exists_not_tendsto_fugledeKadisonDet`,
+  `Matrix.linearIndependent_re_im_of_mulVec_eq_smul`,
+  `LinearMap.linearIndependent_pair_of_rotation`,
+  `LinearMap.toMatrix_restrict_span_pair_of_rotation`, `Matrix.orderOf_planeRotation_two_pi_div`
 Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma
 MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25
 -/
