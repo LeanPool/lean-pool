@@ -8,11 +8,14 @@ module
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
@@ -244,4 +247,41 @@ public theorem problem_mul_klFun_le_toReal_klDiv_poissonLaw :
           (1 + |∫ ξ, F (cellCounts A ξ) ∂ν - ∫ ξ, F (cellCounts A ξ) ∂Λ.poissonLaw| /
             (Λ Set.univ).toReal) ≤
         (InformationTheory.klDiv ν Λ.poissonLaw).toReal :=
+  sorry
+
+public theorem problem_integral_sq_eq_sum_hoeffding :
+    ∀ {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)] [Fintype ι] [DecidableEq ι]
+      {μ : ∀ i, Measure (Ω i)} [∀ i, IsProbabilityMeasure (μ i)] {F : (∀ i, Ω i) → ℝ}
+      (_hF : MemLp F 2 (Measure.pi μ)),
+      ∫ x, F x ^ 2 ∂Measure.pi μ =
+        ∑ S, ∫ x, ProductMalliavin.hoeffding μ S F x ^ 2 ∂Measure.pi μ :=
+  sorry
+
+public theorem problem_tendsto_eLpNorm_sum_hoeffdingKeep_sub :
+    ∀ {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : ∀ n, Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (μ n)] {F : (∀ n, Ω n) → ℝ}
+      (_hF : MemLp F 2 (Measure.infinitePi μ)),
+      Filter.Tendsto (fun n => eLpNorm
+          (∑ S ∈ (Finset.Iic n).powerset, ProductMalliavin.hoeffdingKeep μ S F - F) 2
+          (Measure.infinitePi μ)) Filter.atTop (nhds 0) :=
+  sorry
+
+public theorem problem_abs_measureReal_orthant_sub_le_sqrt :
+    ∀ {ι : Type*} [Fintype ι] (μ ν : Measure (ι → ℝ)) [IsProbabilityMeasure μ]
+      [IsProbabilityMeasure ν] {C δ : ℝ} (_hC : 0 ≤ C) (_hδ : 0 ≤ δ)
+      (_hμ : ∀ i, μ.map (fun x => x i) ≤ ENNReal.ofReal C • volume)
+      (_hd : ∀ h : (ι → ℝ) → ℝ, LipschitzWith 1 h → |∫ x, h x ∂ν - ∫ x, h x ∂μ| ≤ δ)
+      (t : ι → ℝ),
+      |ν.real (Set.univ.pi fun i => Set.Iio (t i)) - μ.real (Set.univ.pi fun i => Set.Iio (t i))| ≤
+        2 * √(2 * Fintype.card ι * C * δ) :=
+  sorry
+
+public theorem problem_abs_measureReal_convex_pi_sub_le :
+    ∀ {ι : Type*} [Fintype ι] (m : ι → Measure ℝ) [∀ i, IsProbabilityMeasure (m i)]
+      (ν : Measure (ι → ℝ)) [IsProbabilityMeasure ν] {C δ : ℝ} (_hC : 0 ≤ C) (_hδ : 0 ≤ δ)
+      (_hm : ∀ i, m i ≤ ENNReal.ofReal C • volume)
+      (_hd : ∀ h : (ι → ℝ) → ℝ, LipschitzWith 1 h →
+        |∫ x, h x ∂ν - ∫ x, h x ∂(Measure.pi m)| ≤ δ)
+      {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
+      |ν.real K - (Measure.pi m).real K| ≤ 4 * Fintype.card ι * √(C * δ) :=
   sorry

@@ -73,6 +73,10 @@ main_declarations:
 - InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
 - InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
 - InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
+- ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
+- ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
+- MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+- MeasureTheory.abs_measureReal_convex_pi_sub_le
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -260,6 +264,35 @@ main_results:
   source_ref: Y. Ma, S. Shen, X. Wang, and L. Wu, Transportation inequalities from Poisson to
     Gibbs measures, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8,
     equation (2.4), tested against an observable of finitely many disjoint cell counts.
+- declaration: ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
+  informal: For a square-integrable functional F of finitely many independent variables with
+    arbitrary state spaces, E[F²] = ∑_S E[F_S²], where F_S are the components of the Hoeffding
+    decomposition. The components are in L², centred for S ≠ ∅ and orthogonal.
+  source_ref: B. Efron and C. Stein, The jackknife estimate of variance, Ann. Statist. 9 (1981),
+    586–596, doi:10.1214/aos/1176345462, Section 2.
+- declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
+  informal: For a square-integrable functional F of an independent sequence X_0, X_1, …, the
+    partial sums ∑_{S ⊆ {0, …, n}} F_S of its Hoeffding decomposition converge to F in L², by
+    the L^p martingale convergence theorem.
+  source_ref: S. Kwapień, On Hoeffding decomposition in L_p, Illinois J. Math. 54 (2010),
+    1205–1211, doi:10.1215/ijm/1336049990, Section 1; C. Döbler, On the Malliavin calculus on
+    product spaces and an infinite de Jong theorem, arXiv:2609.15725 (2026), Proposition 2.1.
+    The Malliavin construction follows L. Decreusefond and H. Halconruy, Stochastic Process.
+    Appl. 129 (2019), 2611–2653, doi:10.1016/j.spa.2018.07.019.
+- declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+  informal: Let μ, ν be probability measures on ℝ^d with the sup metric, where the marginals of μ
+    have densities bounded by C, and |∫ h dν - ∫ h dμ| ≤ δ for every 1-Lipschitz h. Then for
+    every orthant K = ∏ (-∞, t_i), |ν(K) - μ(K)| ≤ 2 √(2 d C δ).
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to orthants.
+- declaration: MeasureTheory.abs_measureReal_convex_pi_sub_le
+  informal: Let μ = ⊗ m_i on ℝ^d with the sup metric, where every m_i is a probability measure
+    with density bounded by C, and let ν satisfy |∫ h dν - ∫ h dμ| ≤ δ for every 1-Lipschitz h.
+    Then every measurable convex K satisfies |ν(K) - μ(K)| ≤ 4 d √(C δ). The boundary layer of K
+    is covered by d sets of points that leave the ε-neighbourhood of K along a coordinate axis,
+    each of μ-measure at most 4 d C ε by Fubini.
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to convex sets of R^d.
 tags:
 - malliavin-calculus
 - steins-method
