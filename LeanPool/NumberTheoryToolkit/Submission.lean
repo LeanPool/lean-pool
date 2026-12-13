@@ -12,6 +12,8 @@ public import LeanPool.NumberTheoryToolkit.OrderOfTraceMatrix
 public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
 public import LeanPool.NumberTheoryToolkit.RationalDigitsPeriodic
 public import LeanPool.NumberTheoryToolkit.SigmaRatio
+public import LeanPool.NumberTheoryToolkit.SqAddMulSqEqOne
+public import LeanPool.NumberTheoryToolkit.SquareRootsOfOne
 public import LeanPool.NumberTheoryToolkit.SquarefreePowers
 meta import LeanPoolLinters.Challenge
 
@@ -114,3 +116,24 @@ public theorem problem_orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt.{u_1} :
                       (!![α, -1; 1, 0] : Matrix (Fin 2) (Fin 2) k) =
                     m :=
   _root_.Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt
+
+public theorem problem_card_sq_add_mul_sq_eq_one.{u_1} :
+    ∀ {F : Type u_1} [Field F] [Fintype F] [DecidableEq F],
+      ringChar F ≠ 2 →
+        ∀ {d : F},
+          d ≠ 0 →
+            ((Finset.filter (fun x : F × F ↦ x.1 ^ 2 + d * x.2 ^ 2 = 1) Finset.univ).card : ℤ) =
+              (Fintype.card F : ℤ) - quadraticChar F (-d) :=
+  _root_.FiniteField.card_sq_add_mul_sq_eq_one
+
+public theorem problem_natCard_sq_eq_one_of_odd :
+    ∀ {N : ℕ},
+      Odd N → Nat.card {u : ZMod N // u ^ 2 = 1} = 2 ^ ArithmeticFunction.cardDistinctFactors N :=
+  _root_.ZMod.natCard_sq_eq_one_of_odd
+
+public theorem problem_natCard_isIdempotentElem_of_odd :
+    ∀ {N : ℕ},
+      Odd N →
+        Nat.card {e : ZMod N // IsIdempotentElem e} =
+          2 ^ ArithmeticFunction.cardDistinctFactors N :=
+  _root_.ZMod.natCard_isIdempotentElem_of_odd

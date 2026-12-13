@@ -22,7 +22,11 @@ project:
     Ψ₂ₚ ≡ (X + 2)^((p−1)/2) modulo an odd prime p. For a root α of Ψₙ in a field, the
     matrix [[α, −1], [1, 0]] has order n in characteristic 0. In characteristic p, with
     n = pʳ m and p ∤ m, its order is m when m > 2, p when m = 1 (then α = 2), and 2p when
-    m = 2 (then α = −2).
+    m = 2 (then α = −2). Over a finite field with q elements and odd characteristic,
+    the conic x² + d y² = 1 with d ≠ 0 has q − χ(−d) points, χ the quadratic character,
+    so p − (−d/p) points modulo an odd prime p not dividing d. For odd N, the ring ℤ/N
+    has 2^ω(N) square roots of one and as many idempotents, where ω(N) counts the distinct
+    prime factors.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -37,6 +41,7 @@ classification:
   - 11A63
   - 11A51
   - 11R18
+  - 11T24
 sources:
 - title: Divisor sums, the Legendre symbol at 3, perfect powers and two series
   id: https://github.com/Commutator-IO/EulerArchivesProofs
@@ -55,6 +60,12 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3b0861cd44fee5e47a06d5339a0ca303717c823f/Literature/Geometry/Alderliefste2612_00011RotationOrders.lean
   relationship: adapts
   note: Source for the reductions and matrix order adaptation.
+- name: GrothendieckArchivesProofs Farey support planes proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/32889970a497038421616c000bc88039261f49e5/Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean
+  relationship: adapts
+  note: Source of the point count of x² + 3 y² = 1 modulo a prime, generalized here to
+    x² + d y² = 1 over finite fields, and of the count of square roots of one and idempotents
+    modulo N.
 - name: Markoff mod p
   id: https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120
   relationship: builds-on
@@ -98,6 +109,16 @@ status:
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_prime_pow
   - declaration: Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_two_mul_prime_pow
+  - declaration: FiniteField.card_sq_add_mul_sq_eq_one
+  - declaration: ZMod.natCard_sq_eq_one_of_odd
+  - declaration: ZMod.natCard_isIdempotentElem_of_odd
+  - declaration: ZMod.card_sq_add_mul_sq_eq_one
+  - declaration: IsLocalRing.sq_eq_one_iff
+  - declaration: ZMod.sq_eq_one_iff_of_prime_pow
+  - declaration: ZMod.natCard_sq_eq_one_mul
+  - declaration: ZMod.natCard_sq_eq_one_prime_pow
+  - declaration: IsIdempotentElem.equivSqEqOne
+  - declaration: ArithmeticFunction.two_pow_cardDistinctFactors_eq_two_iff
 automation:
   methods:
   - method: other

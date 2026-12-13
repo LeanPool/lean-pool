@@ -16,5 +16,7 @@ public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
 public import LeanPool.NumberTheoryToolkit.PrimesBelowProduct
 public import LeanPool.NumberTheoryToolkit.RationalDigitsPeriodic
 public import LeanPool.NumberTheoryToolkit.SigmaRatio
+public import LeanPool.NumberTheoryToolkit.SqAddMulSqEqOne
+public import LeanPool.NumberTheoryToolkit.SquareRootsOfOne
 public import LeanPool.NumberTheoryToolkit.SquarefreePowers
 public import LeanPool.NumberTheoryToolkit.Submission
