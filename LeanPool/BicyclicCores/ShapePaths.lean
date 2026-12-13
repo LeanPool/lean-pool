@@ -286,16 +286,15 @@ private theorem edge_count_of_one_four [Finite V] (a : V)
     Nat.card G.edgeSet = Nat.card V + 1 := by
   let _ := Fintype.ofFinite V
   classical
-  have hdegrees (v : V) : G.degree v = 2 + if v = a then 2 else 0 := by
-    rw [← G.ncard_neighborSet]
+  have hdegrees (v : V) : (G.neighborSet v).ncard = 2 + if v = a then 2 else 0 := by
     by_cases h : v = a
     · subst v; simp [ha]
     · simp [h, hrest v h]
-  have hs := G.sum_degrees_eq_twice_card_edges
-  simp only [hdegrees, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
-    smul_eq_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, edgeFinset_card] at hs
-  simp only [Nat.card_eq_fintype_card]
-  omega
+  have hminimum (v : V) : 2 ≤ (G.neighborSet v).ncard := by
+    rw [hdegrees]
+    exact Nat.le_add_right _ _
+  apply (degree_excess_sum_eq_iff G hminimum 1).mp
+  simp [hdegrees]
 
 private theorem edge_count_of_two_three [Finite V] (a b : V) (hab : a ≠ b)
     (ha : (G.neighborSet a).ncard = 3) (hb : (G.neighborSet b).ncard = 3)
@@ -303,19 +302,18 @@ private theorem edge_count_of_two_three [Finite V] (a b : V) (hab : a ≠ b)
     Nat.card G.edgeSet = Nat.card V + 1 := by
   let _ := Fintype.ofFinite V
   classical
-  have hdegrees (v : V) : G.degree v = 2 + (if v = a then 1 else 0) +
-      (if v = b then 1 else 0) := by
-    rw [← G.ncard_neighborSet]
+  have hdegrees (v : V) : (G.neighborSet v).ncard =
+      2 + ((if v = a then 1 else 0) + (if v = b then 1 else 0)) := by
     by_cases hva : v = a
     · subst v; simp [ha, hab]
     by_cases hvb : v = b
     · subst v; simp [hb, hab.symm]
     · simp [hva, hvb, hrest v hva hvb]
-  have hs := G.sum_degrees_eq_twice_card_edges
-  simp only [hdegrees, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
-    smul_eq_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, edgeFinset_card] at hs
-  simp only [Nat.card_eq_fintype_card]
-  omega
+  have hminimum (v : V) : 2 ≤ (G.neighborSet v).ncard := by
+    rw [hdegrees]
+    exact Nat.le_add_right _ _
+  apply (degree_excess_sum_eq_iff G hminimum 1).mp
+  simp [hdegrees, Finset.sum_add_distrib]
 
 theorem FigureEight.edge_count [Finite V] (F : FigureEight G) :
     Nat.card G.edgeSet = Nat.card V + 1 :=

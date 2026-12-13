@@ -53,27 +53,32 @@ def BicyclicCore.mapInclusion {V W : Type} {G : SimpleGraph V} {H : SimpleGraph 
   edge_count := C.edge_count
   min_degree := C.min_degree
 
+/-- For a finite graph of minimum degree two, the total excess of degrees over two
+is twice the excess of edges over vertices. -/
+theorem degree_excess_sum_eq_iff {V : Type} [Fintype V] (G : SimpleGraph V)
+    (hminimum : ∀ v, 2 ≤ (G.neighborSet v).ncard) (excess : ℕ) :
+    (∑ v : V, ((G.neighborSet v).ncard - 2)) = 2 * excess ↔
+      Nat.card G.edgeSet = Nat.card V + excess := by
+  classical
+  have hsum : (∑ v : V, ((G.neighborSet v).ncard - 2)) +
+      2 * Nat.card V = 2 * Nat.card G.edgeSet := by
+    calc
+      _ = ∑ v : V, (((G.neighborSet v).ncard - 2) + 2) := by
+        simp [Finset.sum_add_distrib, Nat.card_eq_fintype_card, mul_comm]
+      _ = ∑ v : V, G.degree v := by
+        apply Finset.sum_congr rfl
+        intro v _
+        rw [← G.ncard_neighborSet]
+        exact Nat.sub_add_cancel (hminimum v)
+      _ = 2 * Nat.card G.edgeSet := by
+        rw [G.sum_degrees_eq_twice_card_edges, edgeFinset_card, Nat.card_eq_fintype_card]
+  omega
+
 /-- The total amount by which degrees exceed two is exactly two. -/
 theorem BicyclicCore.degree_excess_sum {V : Type} {G : SimpleGraph V}
     (C : BicyclicCore G) [Fintype C.Vertex] :
-    ∑ v : C.Vertex, ((C.graph.neighborSet v).ncard - 2) = 2 := by
-  classical
-  have hsum : (∑ v : C.Vertex, ((C.graph.neighborSet v).ncard - 2)) +
-      2 * Fintype.card C.Vertex = 2 * Nat.card C.graph.edgeSet := by
-    calc
-      _ = ∑ v : C.Vertex, (((C.graph.neighborSet v).ncard - 2) + 2) := by
-        simp [Finset.sum_add_distrib, mul_comm]
-      _ = ∑ v : C.Vertex, C.graph.degree v := by
-        apply Finset.sum_congr rfl
-        intro v _
-        rw [← C.graph.ncard_neighborSet]
-        exact Nat.sub_add_cancel (C.min_degree v)
-      _ = 2 * Nat.card C.graph.edgeSet := by
-        rw [C.graph.sum_degrees_eq_twice_card_edges, edgeFinset_card,
-          Nat.card_eq_fintype_card]
-  rw [C.edge_count] at hsum
-  simp only [Nat.card_eq_fintype_card] at hsum
-  omega
+    ∑ v : C.Vertex, ((C.graph.neighborSet v).ncard - 2) = 2 :=
+  (degree_excess_sum_eq_iff C.graph C.min_degree 1).mpr C.edge_count
 
 /-- Every vertex of the extracted core has degree at most four. -/
 theorem BicyclicCore.degree_le_four {V : Type} {G : SimpleGraph V}

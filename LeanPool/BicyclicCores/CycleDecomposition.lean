@@ -12,7 +12,7 @@ import Lean.Elab.Tactic.Omega
 /-!
 # Paths, saturated cycles, and graphs of degree zero or two
 
-These are finite graph lemmas. No drawing is changed or contracted.
+The saturation and cycle-existence arguments use finite ambient graphs.
 -/
 
 @[expose] public section
@@ -187,9 +187,9 @@ theorem eq_of_saturated [Finite V] (hconn : G.Connected) {H : SimpleGraph V}
   rw [saturated_neighbors hle (hsat v (hall v))]
   exact hvw
 
-theorem walkGraph_degree_pos_iff {a b v : V} [Finite V] {p : G.Walk a b}
+theorem walkGraph_degree_pos_iff {a b v : V} {p : G.Walk a b}
     (hn : ¬ p.Nil) : 0 < ((walkGraph p).neighborSet v).ncard ↔ v ∈ p.support := by
-  rw [Set.ncard_pos]
+  rw [Subgraph.neighborSet_spanningCoe, Set.ncard_pos p.finite_neighborSet_toSubgraph]
   constructor
   · rintro ⟨w, hw⟩
     exact p.mem_verts_toSubgraph.mp (p.toSubgraph.edge_vert hw)
@@ -198,20 +198,20 @@ theorem walkGraph_degree_pos_iff {a b v : V} [Finite V] {p : G.Walk a b}
     obtain ⟨w, rfl⟩ := Sym2.mem_iff_exists.mp hve
     exact ⟨w, p.adj_toSubgraph_iff_mem_edges.mpr he⟩
 
-theorem vertices_of_cover_two [Finite V] {a b c d v : V}
+theorem vertices_of_cover_two {a b c d v : V}
     (p : G.Walk a b) (q : G.Walk c d) (hcover : G = walkGraph p ⊔ walkGraph q)
     (hpos : 0 < (G.neighborSet v).ncard) : v ∈ p.support ∨ v ∈ q.support := by
-  obtain ⟨w, hw⟩ := (Set.ncard_pos (Set.toFinite _)).mp hpos
+  obtain ⟨w, hw⟩ := Set.nonempty_of_ncard_ne_zero hpos.ne.symm
   have hadj : (walkGraph p ⊔ walkGraph q).Adj v w := by rw [← hcover]; exact hw
   rcases hadj with h | h
   · exact Or.inl (p.mem_verts_toSubgraph.mp (p.toSubgraph.edge_vert h))
   · exact Or.inr (q.mem_verts_toSubgraph.mp (q.toSubgraph.edge_vert h))
 
-theorem vertices_of_cover_three [Finite V] {a b c d e f v : V}
+theorem vertices_of_cover_three {a b c d e f v : V}
     (p : G.Walk a b) (q : G.Walk c d) (r : G.Walk e f)
     (hcover : G = walkGraph p ⊔ walkGraph q ⊔ walkGraph r)
     (hpos : 0 < (G.neighborSet v).ncard) : v ∈ p.support ∨ v ∈ q.support ∨ v ∈ r.support := by
-  obtain ⟨w, hw⟩ := (Set.ncard_pos (Set.toFinite _)).mp hpos
+  obtain ⟨w, hw⟩ := Set.nonempty_of_ncard_ne_zero hpos.ne.symm
   have hadj : (walkGraph p ⊔ walkGraph q ⊔ walkGraph r).Adj v w := by
     rw [← hcover]; exact hw
   rcases hadj with (h | h) | h

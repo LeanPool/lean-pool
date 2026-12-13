@@ -159,6 +159,27 @@ private theorem degree_mono {H K : SimpleGraph V} (hle : H ≤ K) (v : V) :
     (H.neighborSet v).ncard ≤ (K.neighborSet v).ncard :=
   Set.ncard_le_ncard (neighborSet_mono hle v)
 
+private theorem two_le_degree_sup_of_pos {H K : SimpleGraph V} {v : V}
+    (disjoint : Disjoint H K)
+    (left : 0 < (H.neighborSet v).ncard → 2 ≤ (H.neighborSet v).ncard)
+    (right : 0 < (K.neighborSet v).ncard → 2 ≤ (K.neighborSet v).ncard)
+    (positive : 0 < ((H ⊔ K).neighborSet v).ncard) :
+    2 ≤ ((H ⊔ K).neighborSet v).ncard := by
+  rw [degree_sup disjoint] at positive ⊢
+  by_cases leftPositive : 0 < (H.neighborSet v).ncard
+  · have := left leftPositive
+    omega
+  · have := right (by omega)
+    omega
+
+omit [Finite V] in
+private theorem two_le_walk_degree_of_pos {a b v : V} (p : G.Walk a b)
+    (nonempty : ¬ p.Nil)
+    (degree : v ∈ p.support → ((walkGraph p).neighborSet v).ncard = 2)
+    (positive : 0 < ((walkGraph p).neighborSet v).ncard) :
+    2 ≤ ((walkGraph p).neighborSet v).ncard :=
+  (degree ((walkGraph_degree_pos_iff nonempty).mp positive)).ge
+
 /-- The single degree-four vertex is the meeting point of two cycles. -/
 theorem figureEight_of_degree_four (hconn : G.Connected) (a : V)
     (ha : (G.neighborSet a).ncard = 4)
@@ -199,16 +220,13 @@ theorem figureEight_of_degree_four (hconn : G.Connected) (a : V)
         cycle_degree hq q.start_mem_support]
       omega
     · intro v hpos
-      rw [degree_sup hd] at hpos ⊢
       by_cases hva : v = a
       · subst v
-        rw [ha, cycle_degree hp p.start_mem_support, cycle_degree hq q.start_mem_support]
+        rw [ha, degree_sup hd, cycle_degree hp p.start_mem_support,
+          cycle_degree hq q.start_mem_support]
       rw [hrest v hva]
-      by_cases hvp : v ∈ p.support
-      · rw [cycle_degree hp hvp]; omega
-      · rw [walkGraph_degree_zero p hvp] at hpos ⊢
-        have hvq : v ∈ q.support := (walkGraph_degree_pos_iff hq.not_nil).mp (by omega)
-        rw [cycle_degree hq hvq]
+      exact two_le_degree_sup_of_pos hd (two_le_walk_degree_of_pos p hp.not_nil (cycle_degree hp))
+        (two_le_walk_degree_of_pos q hq.not_nil (cycle_degree hq)) hpos
   refine ⟨⟨a, p, q, hp, hq, hmeet, hcover, fun v => vertices_of_cover_two p q hcover ?_⟩⟩
   by_cases hva : v = a
   · subst v; rw [ha]; omega
@@ -265,19 +283,17 @@ theorem theta_or_dumbbell_of_degree_three (hconn : G.Connected) (a b : V)
       · rw [degree_sup hpc, path_degree_start hp hab, cycle_degree hc c.start_mem_support]
         omega
       · intro v hpos
-        rw [degree_sup hpc] at hpos ⊢
         by_cases hva : v = a
         · subst v
-          rw [ha, path_degree_start hp hab, cycle_degree hc c.start_mem_support]
+          rw [ha, degree_sup hpc, path_degree_start hp hab, cycle_degree hc c.start_mem_support]
         by_cases hvb : v = b
         · subst v
-          rw [hb, path_degree_end hp hab, cycle_degree hc hbc]
+          rw [hb, degree_sup hpc, path_degree_end hp hab, cycle_degree hc hbc]
         rw [hrest v hva hvb]
-        by_cases hvp : v ∈ p.support
-        · rw [path_degree_internal hp hvp hva hvb]; omega
-        · rw [walkGraph_degree_zero p hvp] at hpos ⊢
-          have hvc : v ∈ c.support := (walkGraph_degree_pos_iff hc.not_nil).mp (by omega)
-          rw [cycle_degree hc hvc]
+        exact two_le_degree_sup_of_pos hpc
+          (two_le_walk_degree_of_pos p (Walk.not_nil_of_ne hab)
+            (fun hv => path_degree_internal hp hv hva hvb))
+          (two_le_walk_degree_of_pos c hc.not_nil (cycle_degree hc)) hpos
     refine ⟨⟨a, b, hab, c, hc, hbc, p, hp, hinter c hc hc_le, hpc, hcover,
       fun v => vertices_of_cover_two p c hcover ?_⟩⟩
     by_cases hva : v = a
@@ -323,24 +339,23 @@ theorem theta_or_dumbbell_of_degree_three (hconn : G.Connected) (a b : V)
           cycle_degree hc c.start_mem_support]
         omega
       · intro v hpos
-        rw [degree_sup hpcd, degree_sup hpc] at hpos ⊢
         by_cases hva : v = a
         · subst v
-          rw [ha, path_degree_start hp hab, cycle_degree hc c.start_mem_support]
+          rw [ha, degree_sup hpcd, degree_sup hpc, path_degree_start hp hab,
+            cycle_degree hc c.start_mem_support]
           omega
         by_cases hvb : v = b
         · subst v
-          rw [hb, path_degree_end hp hab, cycle_degree hd d.start_mem_support]
+          rw [hb, degree_sup hpcd, degree_sup hpc, path_degree_end hp hab,
+            cycle_degree hd d.start_mem_support]
           omega
         rw [hrest v hva hvb]
-        by_cases hvp : v ∈ p.support
-        · rw [path_degree_internal hp hvp hva hvb]; omega
-        · rw [walkGraph_degree_zero p hvp] at hpos ⊢
-          by_cases hvc : v ∈ c.support
-          · rw [cycle_degree hc hvc]; omega
-          · rw [walkGraph_degree_zero c hvc] at hpos ⊢
-            have hvd : v ∈ d.support := (walkGraph_degree_pos_iff hd.not_nil).mp (by omega)
-            rw [cycle_degree hd hvd]
+        exact two_le_degree_sup_of_pos hpcd
+          (two_le_degree_sup_of_pos hpc
+            (two_le_walk_degree_of_pos p (Walk.not_nil_of_ne hab)
+              (fun hv => path_degree_internal hp hv hva hvb))
+            (two_le_walk_degree_of_pos c hc.not_nil (cycle_degree hc)))
+          (two_le_walk_degree_of_pos d hd.not_nil (cycle_degree hd)) hpos
     refine ⟨⟨a, b, hab, c, d, p, hc, hd, hp, hcd, hleft, hright, hcover,
       fun v => vertices_of_cover_three p c d hcover ?_⟩⟩
     by_cases hva : v = a
