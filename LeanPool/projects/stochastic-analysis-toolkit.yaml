@@ -313,15 +313,15 @@ main_results:
   source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for
     independent random variables, Stoch. Process. Appl. 129 (2019), 2611–2653,
     doi:10.1016/j.spa.2018.07.019, Theorem 2.12, with the keep and refresh probabilities as
-    above so that P_0 is the identity.
+    above so that P_0 is the identity. The operator identity extends algebraically to all real t.
 - declaration: ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
   informal: For a centred functional F, -L⁻¹ F = ∫_0^∞ P_t F dt.
   source_ref: C. Döbler, On the Malliavin calculus on product spaces and an infinite de Jong
     theorem, arXiv:2609.15725v1, Lemma 2.14, specialized to finite products.
 - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
-  informal: P_t D_a F = e^{-t} P^{(a)}_t D_a F, where P^{(a)}_t refreshes every coordinate but a;
-    together with D_a P_t = P_t D_a this is the commutation between the gradient and the
-    semigroup.
+  informal: The algebraic identities D_a P_t = P_t D_a and
+    P_t D_a F = e^{-t} P^{(a)}_t D_a F hold for every real t. For t ≥ 0 the operator
+    P^{(a)}_t refreshes the coordinates other than a.
   source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for
     independent random variables, Stoch. Process. Appl. 129 (2019), 2611–2653,
     doi:10.1016/j.spa.2018.07.019, Theorem 2.13, equation (6), with the semigroup on the right
@@ -330,12 +330,14 @@ main_results:
   informal: For m > 0 and φ ≠ 1, the infinite products ⊗ Po(m) and ⊗ Po(φ m) on ℕ → ℕ are mutually
     singular.
   source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948), 214–224,
-    doi:10.2307/1969123 (dichotomy); proved here directly by the strong law of large numbers.
+    doi:10.2307/1969123 (background). The Poisson result here follows directly from the
+    strong law of large numbers, including when φ = 0.
 - declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
   informal: If m_i ≠ 0 for all i and φ_i = 1 outside a finite set I, then ⊗ Po(φ_i m_i) has density
     ∏_{i ∈ I} dPo(φ_i m_i)/dPo(m_i)(ω_i) with respect to ⊗ Po(m_i).
   source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948), 214–224,
-    doi:10.2307/1969123 (the case of factors that differ in finitely many coordinates).
+    doi:10.2307/1969123 (background). The one-sided density follows directly by multiplying
+    the finitely many marginal likelihood ratios and allows zero factors.
 - declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
   informal: If m_i = m₀ and φ_i = g for all i ≥ K, with m_i ≠ 0 and φ_i > 0, then ⊗ Po(φ_i m_i) and
     ⊗ Po(m_i) are equivalent iff g = 1.
