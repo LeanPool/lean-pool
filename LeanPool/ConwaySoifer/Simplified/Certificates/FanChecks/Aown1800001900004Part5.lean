@@ -155,37 +155,6 @@ theorem checkedWitnessForExcluded37_1 :
       100 = true := by
   certify_fan
 
-private theorem checkedFan37Owner2Left :
-    ExclusionHint.check (model37.B 2 ++ [step37.q]) 9000000000000
-      (model37.caps 2) (model37.ord 2) 12
-    (.witnessedFan (.next ([630000000000,
-      -9000000000000], [0, 9000000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next ([7380000000000,
-      0], [990000000000, 9000000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next ([7500000000000,
-      0], [1080000000000, 9000000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next ([7380000000000,
-      -9000000000000], [1620000000000, 9000000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next
-      ([5925000000000, 0], [1620000000000, 9000000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next
-      ([420000000000, -9000000000000], [120000000000, 9000000000000]) (some (0, 5, 2)) (some (0, 5,
-      2)) (.next ([120000000000], [90000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next
-      ([1500000000000], [1620000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next ([1380000000000],
-      [1530000000000]) (some (0, 2, 2)) (some (0, 2, 2)) fan37Owner2Part0))))))))))
-      0 38 12300 = true := by
-  certify_fan
-
-private theorem checkedFan37Owner2Right :
-    ExclusionHint.check (model37.B 2 ++ [step37.q]) 9000000000000
-      (model37.caps 2) (model37.ord 2) 12
-    (.witnessedFan
-      (.next ([2085000000000], [75000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next
-      ([630000000000, -9000000000000], [0, 9000000000000]) (some (0, 5, 2)) (some (0, 5, 2)) (.next
-      ([7380000000000, -9000000000000], [1620000000000, 9000000000000]) (some (0, 5, 2)) (some (0,
-      5, 2)) (.next ([5925000000000, 0], [1620000000000, 9000000000000]) (some (0, 5, 2)) (some (0,
-      5, 2)) (.next ([420000000000, -9000000000000], [120000000000, 9000000000000]) (some (0, 5, 2))
-      (some (0, 5, 2)) (.next ([120000000000], [90000000000]) (some (0, 5, 2)) (some (0, 5, 2))
-      (.next ([1500000000000], [1620000000000]) (some (0, 5, 2)) (some (0, 5, 2))
-      fan37Owner2Part1))))))))
-      38 123 12300 = true := by
-  certify_fan
-
 theorem checkedWitnessForExcluded37_2 :
     ExclusionHint.check
       (model37.B 2 ++ [step37.q])
@@ -215,8 +184,9 @@ theorem checkedWitnessForExcluded37_2 :
       1
       100 = true := by
   as_aux_lemma =>
-    exact split_check_of_checks (by decide) (by decide) (by decide) checkedFan37Owner2Left
-      checkedFan37Owner2Right
+    refine split_check_of_checks (by decide) (by decide) (by decide) ?_ ?_
+    · certify_fan
+    · certify_fan
 
 theorem checkedWitnessForExcluded37_3 :
     ExclusionHint.check
