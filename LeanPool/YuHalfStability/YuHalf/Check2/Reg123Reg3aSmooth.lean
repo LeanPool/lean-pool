@@ -2483,31 +2483,24 @@ private theorem smoothLeafCenteredEstimate
   unfold P3Smooth at hP_pos
   linarith only [hP_pos]
 
-private theorem smoothLeafDerivativeComparison
+private theorem smoothDifferenceBoxEnclosure
     (b : BandSpec) (s0a s0b sva svb da db : B) (qs0 qsv qd : ℝ)
     (hSub : ExactSubBox B.zero (B.ofRat 3 4) B.zero t1Corner b.dLo.toB.lowerBall
       b.dHi.toB.upperBall s0a s0b sva svb da db qs0 qsv qd)
     (unpack : SmoothLeafUnpack b s0a s0b sva svb da db)
     (bounds : SmoothLeafBounds unpack qs0 qsv qd)
     (noisy : SmoothNoisyBounds unpack) :
-    b.muR * sReal qd ^ 2 * shTwoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
-      DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
-        (SpairTwoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
-          b.lamR * DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
-  have hhs0_eq := unpack.hhs0_eq
-  have hhsv_eq := unpack.hhsv_eq
-  have hhd_eq := unpack.hhd_eq
+    let p0a_val := s0a.sq.lbOf
+    let p0b_val := s0b.sq.ubOf
+    let p1a_val := (B.one.sub svb.sq.upperBall).lbOf
+    let p1b_val := 1 - sva.sq.lbOf
+    ∀ (u0 u1 ud : ℝ),
+      p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val →
+      da.mid ≤ ud → ud ≤ db.mid → Bmem unpack.dBigIv (DTwoPt u0 u1 ud) := by
+  intro p0a_val p0b_val p1a_val p1b_val
   have hdLoInner_eq := unpack.hdLoInner_eq
   have hdHiInner_eq := unpack.hdHiInner_eq
-  have hgpPd_eq := unpack.hgpPd_eq
-  have hgpP1d_eq := unpack.hgpP1d_eq
-  have hgp0_eq := unpack.hgp0_eq
-  have hgpv_eq := unpack.hgpv_eq
   have hdBig_eq := unpack.hdBig_eq
-  have hzIv_eq := unpack.hzIv_eq
-  have hspIv_eq := unpack.hspIv_eq
-  have hshIv_eq := unpack.hshIv_eq
-  have hsIv_eq := unpack.hsIv_eq
   have hs0a_nn := bounds.hs0a_nn
   have hqs0_lo := bounds.hqs0_lo
   have hqs0_hi := bounds.hqs0_hi
@@ -2517,12 +2510,9 @@ private theorem smoothLeafDerivativeComparison
   have hqd_hi := bounds.hqd_hi
   have hda_pos := bounds.hda_pos
   have hdb_half := bounds.hdb_half
-  have hsda_ok := bounds.hsda_ok
-  have hsdb_ok := bounds.hsdb_ok
   have hdLoIn_ok := bounds.hdLoIn_ok
   have hdHiIn_ok := bounds.hdHiIn_ok
   have hp0a_nn := bounds.hp0a_nn
-  have hva_nn := bounds.hva_nn
   have hp0a_le_sq := bounds.hp0a_le_sq
   have hp0b_ge_sq := bounds.hp0b_ge_sq
   have hmem_p0a := bounds.hmem_p0a
@@ -2534,42 +2524,24 @@ private theorem smoothLeafDerivativeComparison
   have hp0b_nn := bounds.hp0b_nn
   have hp1a_le1 := bounds.hp1a_le1
   have hp0b_lt1 := bounds.hp0b_lt1
-  have hvb_lt1 := bounds.hvb_lt1
-  have hmem_pdLo := noisy.hmem_pdLo
-  have hmem_pdHi := noisy.hmem_pdHi
-  have hmem_p1dLo := noisy.hmem_p1dLo
-  have hmem_p1dHi := noisy.hmem_p1dHi
   have hpdLo_pos := noisy.hpdLo_pos
   have hp1dHi_lt1 := noisy.hp1dHi_lt1
   have hpdHi_lt1 := noisy.hpdHi_lt1
   have hp1dLo_nn := noisy.hp1dLo_nn
-  have hbox_p0 := noisy.hbox_p0
-  have hbox_v := noisy.hbox_v
   have hbox_p1 := noisy.hbox_p1
   have hbox_q0 := noisy.hbox_q0
   have hbox_q1 := noisy.hbox_q1
-  let s0m : B := s0a.midPt s0b
-  let svm : B := sva.midPt svb
-  let dm : B := da.midPt db
   let p0a : B := s0a.sq.lowerBall
   let p0b : B := s0b.sq.upperBall
   let va : B := sva.sq.lowerBall
   let vb : B := svb.sq.upperBall
   let p1a : B := (B.one.sub vb).lowerBall
   let p1b : B := (B.one.sub va).upperBall
-  let p0a_val : ℝ := s0a.sq.lbOf
-  let p0b_val : ℝ := s0b.sq.ubOf
   let va_val : ℝ := sva.sq.lbOf
-  let vb_val : ℝ := svb.sq.ubOf
-  let p1a_val : ℝ := (B.one.sub vb).lbOf
-  let p1b_val : ℝ := 1 - va_val
   let pdLo_val : ℝ := unpack.pdLoIn.lbOf
   let pdHi_val : ℝ := unpack.pdHiIn.ubOf
   let p1dLo_val : ℝ := unpack.p1dLoIn.lbOf
   let p1dHi_val : ℝ := unpack.p1dHiIn.ubOf
-  change (s0b.sub s0m).upperBall.max (s0m.sub s0a).upperBall = unpack.hs0 at hhs0_eq
-  change (svb.sub svm).upperBall.max (svm.sub sva).upperBall = unpack.hsv at hhsv_eq
-  change (db.sub dm).upperBall.max (dm.sub da).upperBall = unpack.hdB at hhd_eq
   change ((((GArb (p0b.add (da.mul (p1a.sub p0b)))).add
                   (GArb (p1a.sub (da.mul (p1a.sub p0b))))).sub
               (GArb p0b)).sub
@@ -2582,15 +2554,7 @@ private theorem smoothLeafDerivativeComparison
           (GArb p1b)).div
       B.two =
     unpack.dHiInner at hdHiInner_eq
-  change GDerivSafe p0a p0b = unpack.gp0 at hgp0_eq
-  change GDerivSafe va vb = unpack.gpv at hgpv_eq
-  change (p1a.sub p0b).hull (p1b.sub p0a) = unpack.zIv at hzIv_eq
-  change (b.al.toB.mul (GValEncl p1a p1b)).add
-      ((B.one.sub b.al.toB).mul (GValEncl p0a p0b)) =
-    unpack.spIv at hspIv_eq
-  change shEnclNonneg p0a p0b p1a p1b = unpack.shIv at hshIv_eq
   change 0 ≤ p0a_val at hp0a_nn
-  change 0 ≤ va_val at hva_nn
   change p0a_val ≤ s0a.mid ^ 2 at hp0a_le_sq
   change s0b.mid ^ 2 ≤ p0b_val at hp0b_ge_sq
   change p0b_val < p1a_val at hp0b_lt_p1a
@@ -2598,15 +2562,10 @@ private theorem smoothLeafDerivativeComparison
   change 0 ≤ p0b_val at hp0b_nn
   change p1a_val ≤ 1 at hp1a_le1
   change p0b_val < 1 at hp0b_lt1
-  change vb_val < 1 at hvb_lt1
   change 0 < pdLo_val at hpdLo_pos
   change p1dHi_val < 1 at hp1dHi_lt1
   change pdHi_val < 1 at hpdHi_lt1
   change 0 ≤ p1dLo_val at hp1dLo_nn
-  change ∀ (x0 : ℝ),
-    s0a.mid ≤ x0 → x0 ≤ s0b.mid → p0a_val ≤ x0 ^ 2 ∧ x0 ^ 2 ≤ p0b_val at hbox_p0
-  change ∀ (xv : ℝ),
-    sva.mid ≤ xv → xv ≤ svb.mid → va_val ≤ xv ^ 2 ∧ xv ^ 2 ≤ vb_val at hbox_v
   change ∀ (xv : ℝ),
     sva.mid ≤ xv →
       xv ≤ svb.mid → p1a_val ≤ 1 - xv ^ 2 ∧ 1 - xv ^ 2 ≤ p1b_val at hbox_p1
@@ -2628,7 +2587,6 @@ private theorem smoothLeafDerivativeComparison
               ud ≤ db.mid →
                 p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
                   u1 - ud * (u1 - u0) ≤ p1dHi_val at hbox_q1
-  -- `unpack.dBigIv` and `unpack.sIv` enclosures over the sub-box
   have hmem_dLoIn : Bmem unpack.dLoInner (DTwoPt p0b_val p1a_val da.mid) := by
     exact differenceLowerCornerEnclosure b s0a s0b sva svb da db qs0 qsv qd hSub hs0a_nn
       hqs0_lo hqs0_hi hqsv_lo hqsv_hi hqd_lo hqd_hi unpack.dLoInner unpack.pdLoIn unpack.pdHiIn
@@ -2645,33 +2603,119 @@ private theorem smoothLeafDerivativeComparison
     ((Bin_iff_Icc _ _).mp (hmem_dLoIn hdLoIn_ok)).1
   have hdHi_ge_D : DTwoPt p0a_val p1b_val db.mid ≤ unpack.dHiInner.ubOf :=
     ((Bin_iff_Icc _ _).mp (hmem_dHiIn hdHiIn_ok)).2
-  have hbox_dBig : ∀ (u0 u1 ud : ℝ),
-      p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val →
-      da.mid ≤ ud → ud ≤ db.mid →
-      Bmem unpack.dBigIv (DTwoPt u0 u1 ud) := by
-    intro u0 u1 ud hu0a hu0b hu1a hu1b huda hudb
-    rw [← hdBig_eq]
-    have hu0_nn : 0 ≤ u0 := hp0a_nn.trans hu0a
-    have hud_pos : 0 < ud := lt_of_lt_of_le hda_pos huda
-    have hud_half : ud ≤ 1 / 2 := hudb.trans hdb_half
-    have hlo_D : DTwoPt p0b_val p1a_val da.mid ≤ DTwoPt u0 u1 ud :=
-      (D_twoPt_anti_p0 hu0_nn hu0b hp0b_lt_p1a.le hp1a_le1 hda_pos (hqd_lo.trans hqd_hi
-        |>.trans hdb_half)).trans
-        ((D_twoPt_mono_p1 hu0_nn (hu0b.trans hp0b_lt_p1a.le) hu1a (hu1b.trans hp1b_le1)
-          hda_pos (hqd_lo.trans hqd_hi |>.trans hdb_half)).trans
-          (D_twoPt_mono_d hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) (hu1b.trans hp1b_le1)
-            hda_pos.le huda hud_half))
-    have hhi_D : DTwoPt u0 u1 ud ≤ DTwoPt p0a_val p1b_val db.mid :=
-      (D_twoPt_mono_d hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) (hu1b.trans hp1b_le1)
-        hud_pos.le hudb hdb_half).trans
-        ((D_twoPt_mono_p1 hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) hu1b hp1b_le1
-          (lt_of_lt_of_le hud_pos hudb) hdb_half).trans
-          (D_twoPt_anti_p0 hp0a_nn hu0a ((hu0b.trans (hp0b_lt_p1a.le.trans hu1a)).trans hu1b)
-            hp1b_le1
-            (lt_of_lt_of_le hud_pos hudb) hdb_half))
-    exact Bmem_hull (Bmem_lowerBall_lbOf unpack.dLoInner) (Bmem_upperBall_ubOf unpack.dHiInner)
-      ⟨(min_le_left _ _).trans (hdLo_le_D.trans hlo_D),
-       (hhi_D.trans hdHi_ge_D).trans (le_max_right _ _)⟩
+  intro u0 u1 ud hu0a hu0b hu1a hu1b huda hudb
+  rw [← hdBig_eq]
+  have hu0_nn : 0 ≤ u0 := hp0a_nn.trans hu0a
+  have hud_pos : 0 < ud := lt_of_lt_of_le hda_pos huda
+  have hud_half : ud ≤ 1 / 2 := hudb.trans hdb_half
+  have hlo_D : DTwoPt p0b_val p1a_val da.mid ≤ DTwoPt u0 u1 ud :=
+    (D_twoPt_anti_p0 hu0_nn hu0b hp0b_lt_p1a.le hp1a_le1 hda_pos (hqd_lo.trans hqd_hi
+      |>.trans hdb_half)).trans
+      ((D_twoPt_mono_p1 hu0_nn (hu0b.trans hp0b_lt_p1a.le) hu1a (hu1b.trans hp1b_le1)
+        hda_pos (hqd_lo.trans hqd_hi |>.trans hdb_half)).trans
+        (D_twoPt_mono_d hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) (hu1b.trans hp1b_le1)
+          hda_pos.le huda hud_half))
+  have hhi_D : DTwoPt u0 u1 ud ≤ DTwoPt p0a_val p1b_val db.mid :=
+    (D_twoPt_mono_d hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) (hu1b.trans hp1b_le1)
+      hud_pos.le hudb hdb_half).trans
+      ((D_twoPt_mono_p1 hu0_nn (hu0b.trans (hp0b_lt_p1a.le.trans hu1a)) hu1b hp1b_le1
+        (lt_of_lt_of_le hud_pos hudb) hdb_half).trans
+        (D_twoPt_anti_p0 hp0a_nn hu0a ((hu0b.trans (hp0b_lt_p1a.le.trans hu1a)).trans hu1b)
+          hp1b_le1
+          (lt_of_lt_of_le hud_pos hudb) hdb_half))
+  exact Bmem_hull (Bmem_lowerBall_lbOf unpack.dLoInner) (Bmem_upperBall_ubOf unpack.dHiInner)
+    ⟨(min_le_left _ _).trans (hdLo_le_D.trans hlo_D),
+     (hhi_D.trans hdHi_ge_D).trans (le_max_right _ _)⟩
+
+private theorem smoothLeafDerivativeComparison
+    (b : BandSpec) (s0a s0b sva svb da db : B) (qs0 qsv qd : ℝ)
+    (hSub : ExactSubBox B.zero (B.ofRat 3 4) B.zero t1Corner b.dLo.toB.lowerBall
+      b.dHi.toB.upperBall s0a s0b sva svb da db qs0 qsv qd)
+    (unpack : SmoothLeafUnpack b s0a s0b sva svb da db)
+    (bounds : SmoothLeafBounds unpack qs0 qsv qd)
+    (noisy : SmoothNoisyBounds unpack) :
+    b.muR * sReal qd ^ 2 * shTwoPt (qs0 ^ 2) (1 - qsv ^ 2) ^ 2 ≤
+      DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd *
+        (SpairTwoPt b.alR (qs0 ^ 2) (1 - qsv ^ 2) +
+          b.lamR * DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
+  have hgpPd_eq := unpack.hgpPd_eq
+  have hgpP1d_eq := unpack.hgpP1d_eq
+  have hspIv_eq := unpack.hspIv_eq
+  have hshIv_eq := unpack.hshIv_eq
+  have hsIv_eq := unpack.hsIv_eq
+  have hqd_lo := bounds.hqd_lo
+  have hqd_hi := bounds.hqd_hi
+  have hda_pos := bounds.hda_pos
+  have hdb_half := bounds.hdb_half
+  have hsda_ok := bounds.hsda_ok
+  have hsdb_ok := bounds.hsdb_ok
+  have hp0a_nn := bounds.hp0a_nn
+  have hmem_p0a := bounds.hmem_p0a
+  have hmem_p0b := bounds.hmem_p0b
+  have hmem_p1a := bounds.hmem_p1a
+  have hp0b_lt_p1a := bounds.hp0b_lt_p1a
+  have hmem_p1b := bounds.hmem_p1b
+  have hp1b_le1 := bounds.hp1b_le1
+  have hp0b_nn := bounds.hp0b_nn
+  have hp0b_lt1 := bounds.hp0b_lt1
+  have hmem_pdLo := noisy.hmem_pdLo
+  have hmem_pdHi := noisy.hmem_pdHi
+  have hmem_p1dLo := noisy.hmem_p1dLo
+  have hmem_p1dHi := noisy.hmem_p1dHi
+  have hpdLo_pos := noisy.hpdLo_pos
+  have hp1dHi_lt1 := noisy.hp1dHi_lt1
+  have hpdHi_lt1 := noisy.hpdHi_lt1
+  have hp1dLo_nn := noisy.hp1dLo_nn
+  have hbox_q0 := noisy.hbox_q0
+  have hbox_q1 := noisy.hbox_q1
+  let p0a : B := s0a.sq.lowerBall
+  let p0b : B := s0b.sq.upperBall
+  let va : B := sva.sq.lowerBall
+  let vb : B := svb.sq.upperBall
+  let p1a : B := (B.one.sub vb).lowerBall
+  let p1b : B := (B.one.sub va).upperBall
+  let p0a_val : ℝ := s0a.sq.lbOf
+  let p0b_val : ℝ := s0b.sq.ubOf
+  let va_val : ℝ := sva.sq.lbOf
+  let p1a_val : ℝ := (B.one.sub vb).lbOf
+  let p1b_val : ℝ := 1 - va_val
+  let pdLo_val : ℝ := unpack.pdLoIn.lbOf
+  let pdHi_val : ℝ := unpack.pdHiIn.ubOf
+  let p1dLo_val : ℝ := unpack.p1dLoIn.lbOf
+  let p1dHi_val : ℝ := unpack.p1dHiIn.ubOf
+  change (b.al.toB.mul (GValEncl p1a p1b)).add
+      ((B.one.sub b.al.toB).mul (GValEncl p0a p0b)) =
+    unpack.spIv at hspIv_eq
+  change shEnclNonneg p0a p0b p1a p1b = unpack.shIv at hshIv_eq
+  change 0 ≤ p0a_val at hp0a_nn
+  change p0b_val < p1a_val at hp0b_lt_p1a
+  change p1b_val ≤ 1 at hp1b_le1
+  change 0 ≤ p0b_val at hp0b_nn
+  change p0b_val < 1 at hp0b_lt1
+  change 0 < pdLo_val at hpdLo_pos
+  change p1dHi_val < 1 at hp1dHi_lt1
+  change pdHi_val < 1 at hpdHi_lt1
+  change 0 ≤ p1dLo_val at hp1dLo_nn
+  change ∀ (u0 u1 ud : ℝ),
+    p0a_val ≤ u0 →
+      u0 ≤ p0b_val →
+        p1a_val ≤ u1 →
+          u1 ≤ p1b_val →
+            da.mid ≤ ud →
+              ud ≤ db.mid →
+                pdLo_val ≤ u0 + ud * (u1 - u0) ∧
+                  u0 + ud * (u1 - u0) ≤ pdHi_val at hbox_q0
+  change ∀ (u0 u1 ud : ℝ),
+    p0a_val ≤ u0 →
+      u0 ≤ p0b_val →
+        p1a_val ≤ u1 →
+          u1 ≤ p1b_val →
+            da.mid ≤ ud →
+              ud ≤ db.mid →
+                p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
+                  u1 - ud * (u1 - u0) ≤ p1dHi_val at hbox_q1
+  have hbox_dBig := smoothDifferenceBoxEnclosure b s0a s0b sva svb da db qs0 qsv qd
+    hSub unpack bounds noisy
   have hbox_sIv : ∀ ud : ℝ, da.mid ≤ ud → ud ≤ db.mid → Bmem unpack.sIv (sReal ud) := by
     intro ud huda hudb
     rw [← hsIv_eq]
@@ -2746,21 +2790,10 @@ private theorem smoothLeafEndpointComparison
           b.lamR * DTwoPt (qs0 ^ 2) (1 - qsv ^ 2) qd) := by
   have hpdLoPosB := unpack.hpdLoPosB
   have hp1dHiLt1B := unpack.hp1dHiLt1B
-  have hhs0_eq := unpack.hhs0_eq
-  have hhsv_eq := unpack.hhsv_eq
-  have hhd_eq := unpack.hhd_eq
-  have hpmVal_eq := unpack.hpmVal_eq
-  have hdLoInner_eq := unpack.hdLoInner_eq
-  have hdHiInner_eq := unpack.hdHiInner_eq
   have hpdLoIn_eq := unpack.hpdLoIn_eq
   have hpdHiIn_eq := unpack.hpdHiIn_eq
   have hp1dLoIn_eq := unpack.hp1dLoIn_eq
   have hp1dHiIn_eq := unpack.hp1dHiIn_eq
-  have hgp0_eq := unpack.hgp0_eq
-  have hgpv_eq := unpack.hgpv_eq
-  have hzIv_eq := unpack.hzIv_eq
-  have hspIv_eq := unpack.hspIv_eq
-  have hshIv_eq := unpack.hshIv_eq
   have hs0a_nn := bounds.hs0a_nn
   have hsva_nn := bounds.hsva_nn
   have hdb_lt16 := bounds.hdb_lt16
@@ -2771,25 +2804,15 @@ private theorem smoothLeafEndpointComparison
   have hqd_lo := bounds.hqd_lo
   have hqd_hi := bounds.hqd_hi
   have hda_pos := bounds.hda_pos
-  have hex_s0m := bounds.hex_s0m
-  have hex_svm := bounds.hex_svm
-  have hex_dm := bounds.hex_dm
   have hp0a_nn := bounds.hp0a_nn
-  have hva_nn := bounds.hva_nn
   have hp0a_le_sq := bounds.hp0a_le_sq
   have hp0b_ge_sq := bounds.hp0b_ge_sq
   have hmem_p0a := bounds.hmem_p0a
   have hmem_p0b := bounds.hmem_p0b
-  have hmem_va := bounds.hmem_va
-  have hmem_vb := bounds.hmem_vb
   have hmem_p1a := bounds.hmem_p1a
   have hp0b_lt_p1a := bounds.hp0b_lt_p1a
   have hmem_p1b := bounds.hmem_p1b
-  have hp1b_le1 := bounds.hp1b_le1
   have hp0b_nn := bounds.hp0b_nn
-  have hp1a_le1 := bounds.hp1a_le1
-  have hp0b_lt1 := bounds.hp0b_lt1
-  have hvb_lt1 := bounds.hvb_lt1
   have hgpPd_ok := endpoints.hgpPd_ok
   have hok_sq_s0a := endpoints.hok_sq_s0a
   have hok_sq_s0b := endpoints.hok_sq_s0b
@@ -2798,9 +2821,6 @@ private theorem smoothLeafEndpointComparison
   have hvb_ge_sq := endpoints.hvb_ge_sq
   have hp1a_le_1mvb := endpoints.hp1a_le_1mvb
   have hex_va := endpoints.hex_va
-  let s0m : B := s0a.midPt s0b
-  let svm : B := sva.midPt svb
-  let dm : B := da.midPt db
   let p0a : B := s0a.sq.lowerBall
   let p0b : B := s0b.sq.upperBall
   let va : B := sva.sq.lowerBall
@@ -2813,84 +2833,23 @@ private theorem smoothLeafEndpointComparison
   let vb_val : ℝ := svb.sq.ubOf
   let p1a_val : ℝ := (B.one.sub vb).lbOf
   let p1b_val : ℝ := 1 - va_val
-  change BExact s0m at hex_s0m
-  change BExact svm at hex_svm
-  change BExact dm at hex_dm
-  change (s0b.sub s0m).upperBall.max (s0m.sub s0a).upperBall = unpack.hs0 at hhs0_eq
-  change (svb.sub svm).upperBall.max (svm.sub sva).upperBall = unpack.hsv at hhsv_eq
-  change (db.sub dm).upperBall.max (dm.sub da).upperBall = unpack.hdB at hhd_eq
-  change ((((((GArb (s0m.sq.add (dm.mul ((B.one.sub svm.sq).sub s0m.sq)))).add
-                          (GArb
-                            ((B.one.sub svm.sq).sub
-                              (dm.mul
-                                ((B.one.sub svm.sq).sub s0m.sq))))).sub
-                      (GArb s0m.sq)).sub
-                  (GArb (B.one.sub svm.sq))).div
-              B.two).mul
-          (((b.al.toB.mul (GArb (B.one.sub svm.sq))).add
-                ((B.one.sub b.al.toB).mul (GArb s0m.sq))).add
-            (b.lam.toB.mul
-              (((((GArb
-                                (s0m.sq.add
-                                  (dm.mul
-                                    ((B.one.sub svm.sq).sub s0m.sq)))).add
-                            (GArb
-                              ((B.one.sub svm.sq).sub
-                                (dm.mul
-                                  ((B.one.sub svm.sq).sub s0m.sq))))).sub
-                        (GArb s0m.sq)).sub
-                    (GArb (B.one.sub svm.sq))).div
-                B.two)))).sub
-      (b.mu.toB.mul
-        ((sArb dm).sq.mul
-          (((B.one.sub svm.sq).sub
-                  ((GArb (B.one.sub svm.sq)).div fourL)).sub
-              (s0m.sq.sub ((GArb s0m.sq).div fourL))).sq)) =
-    unpack.pmVal at hpmVal_eq
-  change ((((GArb (p0b.add (da.mul (p1a.sub p0b)))).add
-                  (GArb (p1a.sub (da.mul (p1a.sub p0b))))).sub
-              (GArb p0b)).sub
-          (GArb p1a)).div
-      B.two =
-    unpack.dLoInner at hdLoInner_eq
-  change ((((GArb (p0a.add (db.mul (p1b.sub p0a)))).add
-                  (GArb (p1b.sub (db.mul (p1b.sub p0a))))).sub
-              (GArb p0a)).sub
-          (GArb p1b)).div
-      B.two =
-    unpack.dHiInner at hdHiInner_eq
   change ((B.one.sub da).mul p0a).add (da.mul p1a) = unpack.pdLoIn at hpdLoIn_eq
   change ((B.one.sub db).mul p0b).add (db.mul p1b) = unpack.pdHiIn at hpdHiIn_eq
   change (db.mul p0a).add ((B.one.sub db).mul p1a) = unpack.p1dLoIn at hp1dLoIn_eq
   change (da.mul p0b).add ((B.one.sub da).mul p1b) = unpack.p1dHiIn at hp1dHiIn_eq
-  change GDerivSafe p0a p0b = unpack.gp0 at hgp0_eq
-  change GDerivSafe va vb = unpack.gpv at hgpv_eq
-  change (p1a.sub p0b).hull (p1b.sub p0a) = unpack.zIv at hzIv_eq
-  change (b.al.toB.mul (GValEncl p1a p1b)).add
-      ((B.one.sub b.al.toB).mul (GValEncl p0a p0b)) =
-    unpack.spIv at hspIv_eq
-  change shEnclNonneg p0a p0b p1a p1b = unpack.shIv at hshIv_eq
   change (B.one.sub vb).ok = true at hok_1mvb
   change 0 ≤ p0a_val at hp0a_nn
-  change 0 ≤ va_val at hva_nn
   change p0a_val ≤ s0a.mid ^ 2 at hp0a_le_sq
   change s0b.mid ^ 2 ≤ p0b_val at hp0b_ge_sq
   change va_val ≤ sva.mid ^ 2 at hva_le_sq
   change svb.mid ^ 2 ≤ vb_val at hvb_ge_sq
   change Bmem p0a p0a_val at hmem_p0a
   change Bmem p0b p0b_val at hmem_p0b
-  change Bmem va va_val at hmem_va
-  change Bmem vb vb_val at hmem_vb
   change Bmem p1a p1a_val at hmem_p1a
   change p1a_val ≤ 1 - vb_val at hp1a_le_1mvb
   change p0b_val < p1a_val at hp0b_lt_p1a
   change Bmem p1b p1b_val at hmem_p1b
-  change p1b_val ≤ 1 at hp1b_le1
   change 0 ≤ p0b_val at hp0b_nn
-  change p1a_val ≤ 1 at hp1a_le1
-  change p0b_val < 1 at hp0b_lt1
-  change vb_val < 1 at hvb_lt1
-  -- Endpoint enclosures `pdLo, pdHi, p1dLo, p1dHi`
   have hok_pdLoIn : unpack.pdLoIn.ok = true := by
     have h := B.ok_pos hpdLoPosB; rwa [B.ok_lowerBall] at h
   have hok_p1dHiIn : unpack.p1dHiIn.ok = true := by
@@ -3002,6 +2961,75 @@ private theorem smoothLeafEndpointComparison
     hbox_q0 := hbox_q0
     hbox_q1 := hbox_q1 }
 
+/-- Validity of the enclosures used after the smooth evaluator accepts a leaf. -/
+private structure SmoothEvaluatorValidity {b : BandSpec} {s0a s0b sva svb da db : B}
+    (unpack : SmoothLeafUnpack b s0a s0b sva svb da db) : Prop where
+  hdPDs0_ok : unpack.dPDs0.ok = true
+  hdPDsv_ok : unpack.dPDsv.ok = true
+  hdPDd_ok : unpack.dPDd.ok = true
+  hsda_ok : (sArb da).ok = true
+  hsdb_ok : (sArb db).ok = true
+  hdLoIn_ok : unpack.dLoInner.ok = true
+  hdHiIn_ok : unpack.dHiInner.ok = true
+  hgpPd_ok : (GDerivSafe unpack.pdLoIn.lowerBall unpack.pdHiIn.upperBall).ok = true
+
+private theorem smoothEvaluatorValidity {b : BandSpec} {s0a s0b sva svb da db : B}
+    (unpack : SmoothLeafUnpack b s0a s0b sva svb da db) :
+    SmoothEvaluatorValidity unpack := by
+  have hLeaf := unpack.hLeaf
+  have hdLoPosB := unpack.hdLoPosB
+  have hgpPd_eq := unpack.hgpPd_eq
+  have hdBig_eq := unpack.hdBig_eq
+  have hdDDs0_eq := unpack.hdDDs0_eq
+  have hsIv_eq := unpack.hsIv_eq
+  have hdtFac_eq := unpack.hdtFac_eq
+  have h2ms_eq := unpack.h2ms_eq
+  have hdPDs0_eq := unpack.hdPDs0_eq
+  have hrad_eq := unpack.hrad_eq
+  -- The positive leaf margin certifies that the interval arithmetic succeeded.
+  have hpLo_ok : (B.sub unpack.pmVal.lowerBall unpack.rad).ok = true := B.ok_pos hLeaf
+  have hrad_ok : unpack.rad.ok = true := ok_of_sub_right hpLo_ok
+  have hrad_ok' := hrad_ok; rw [← hrad_eq] at hrad_ok'
+  have hdPDs0_ok : unpack.dPDs0.ok = true := by
+    have h := (B.ok_mul (ok_of_add_left hrad_ok')).1
+    rwa [B.ok_absMax] at h
+  have hdPDsv_ok : unpack.dPDsv.ok = true := by
+    have h := (B.ok_mul (ok_of_add_left (ok_of_add_right hrad_ok'))).1
+    rwa [B.ok_absMax] at h
+  have hdPDd_ok : unpack.dPDd.ok = true := by
+    have h := (B.ok_mul (ok_of_add_right (ok_of_add_right hrad_ok'))).1
+    rwa [B.ok_absMax] at h
+  have hdPDs0_ok' := hdPDs0_ok; rw [← hdPDs0_eq] at hdPDs0_ok'
+  have hdtFac_ok : unpack.dtFac.ok = true :=
+    (B.ok_mul (ok_of_add_left (ok_of_sub_left hdPDs0_ok'))).1
+  have hdDDs0_ok : unpack.dDDs0.ok = true :=
+    (B.ok_mul (ok_of_add_left (ok_of_sub_left hdPDs0_ok'))).2
+  have h2ms_ok : unpack.twoMuS2Sh.ok = true :=
+    (B.ok_mul (ok_of_sub_right hdPDs0_ok')).1
+  have hsIv_ok : unpack.sIv.ok = true := by
+    have h := h2ms_ok; rw [← h2ms_eq] at h
+    have h2 := (B.ok_mul (B.ok_mul h).2).1
+    rwa [B.ok_sq] at h2
+  have hsda_ok : (sArb da).ok = true := by
+    have h := hsIv_ok; rw [← hsIv_eq, B.ok_hull, band_eq_true_iff] at h
+    have h1 := h.1; rwa [B.ok_lowerBall] at h1
+  have hsdb_ok : (sArb db).ok = true := by
+    have h := hsIv_ok; rw [← hsIv_eq, B.ok_hull, band_eq_true_iff] at h
+    have h2 := h.2; rwa [B.ok_upperBall] at h2
+  have hdBig_ok : unpack.dBigIv.ok = true := by
+    have h := hdtFac_ok; rw [← hdtFac_eq] at h
+    exact (B.ok_mul (ok_of_add_right h)).2
+  have hdLoIn_ok : unpack.dLoInner.ok = true := by
+    have h := B.ok_pos hdLoPosB; rwa [B.ok_lowerBall] at h
+  have hdHiIn_ok : unpack.dHiInner.ok = true := by
+    have h := hdBig_ok; rw [← hdBig_eq, B.ok_hull, band_eq_true_iff] at h
+    have h2 := h.2; rwa [B.ok_upperBall] at h2
+  have hgpPd_ok : (GDerivSafe unpack.pdLoIn.lowerBall unpack.pdHiIn.upperBall).ok = true := by
+    have h := hdDDs0_ok; rw [← hdDDs0_eq] at h
+    have h2 := (B.ok_mul (ok_of_add_left (ok_of_sub_left (B.ok_mul h).2))).2
+    rwa [hgpPd_eq]
+  exact ⟨hdPDs0_ok, hdPDsv_ok, hdPDd_ok, hsda_ok, hsdb_ok, hdLoIn_ok, hdHiIn_ok, hgpPd_ok⟩
+
 theorem reg3ab_smooth_sound_aux {b : BandSpec} (hb : b.Valid)
     (hdLo : 5 / 1000 ≤ b.dLoR)
     (h3 : C2Cover (checkReg3aSmoothLeaf b.al.toB b.mu.toB b.lam.toB)
@@ -3072,60 +3100,9 @@ theorem reg3ab_smooth_sound_aux {b : BandSpec} (hb : b.Valid)
   set p1b := (B.sub B.one va).upperBall
   have unpack : SmoothLeafUnpack b s0a s0b sva svb da db :=
     smoothBody_unpack b.al.toB b.mu.toB b.lam.toB s0a s0b sva svb da db hLeaf0
-  have hLeaf := unpack.hLeaf
-  have hdLoPosB := unpack.hdLoPosB
+  have validity := smoothEvaluatorValidity unpack
   have hp0bLtP1aB := unpack.hp0bLtP1aB
-  have hgpPd_eq := unpack.hgpPd_eq
-  have hdBig_eq := unpack.hdBig_eq
-  have hdDDs0_eq := unpack.hdDDs0_eq
-  have hsIv_eq := unpack.hsIv_eq
-  have hdtFac_eq := unpack.hdtFac_eq
-  have h2ms_eq := unpack.h2ms_eq
-  have hdPDs0_eq := unpack.hdPDs0_eq
-  have hrad_eq := unpack.hrad_eq
   exact (by
-      -- The positive leaf margin certifies that the interval arithmetic succeeded.
-      have hpLo_ok : (B.sub unpack.pmVal.lowerBall unpack.rad).ok = true := B.ok_pos hLeaf
-      have hrad_ok : unpack.rad.ok = true := ok_of_sub_right hpLo_ok
-      have hrad_ok' := hrad_ok; rw [← hrad_eq] at hrad_ok'
-      have hdPDs0_ok : unpack.dPDs0.ok = true := by
-        have h := (B.ok_mul (ok_of_add_left hrad_ok')).1
-        rwa [B.ok_absMax] at h
-      have hdPDsv_ok : unpack.dPDsv.ok = true := by
-        have h := (B.ok_mul (ok_of_add_left (ok_of_add_right hrad_ok'))).1
-        rwa [B.ok_absMax] at h
-      have hdPDd_ok : unpack.dPDd.ok = true := by
-        have h := (B.ok_mul (ok_of_add_right (ok_of_add_right hrad_ok'))).1
-        rwa [B.ok_absMax] at h
-      have hdPDs0_ok' := hdPDs0_ok; rw [← hdPDs0_eq] at hdPDs0_ok'
-      have hdtFac_ok : unpack.dtFac.ok = true :=
-        (B.ok_mul (ok_of_add_left (ok_of_sub_left hdPDs0_ok'))).1
-      have hdDDs0_ok : unpack.dDDs0.ok = true :=
-        (B.ok_mul (ok_of_add_left (ok_of_sub_left hdPDs0_ok'))).2
-      have h2ms_ok : unpack.twoMuS2Sh.ok = true :=
-        (B.ok_mul (ok_of_sub_right hdPDs0_ok')).1
-      have hsIv_ok : unpack.sIv.ok = true := by
-        have h := h2ms_ok; rw [← h2ms_eq] at h
-        have h2 := (B.ok_mul (B.ok_mul h).2).1
-        rwa [B.ok_sq] at h2
-      have hsda_ok : (sArb da).ok = true := by
-        have h := hsIv_ok; rw [← hsIv_eq, B.ok_hull, band_eq_true_iff] at h
-        have h1 := h.1; rwa [B.ok_lowerBall] at h1
-      have hsdb_ok : (sArb db).ok = true := by
-        have h := hsIv_ok; rw [← hsIv_eq, B.ok_hull, band_eq_true_iff] at h
-        have h2 := h.2; rwa [B.ok_upperBall] at h2
-      have hdBig_ok : unpack.dBigIv.ok = true := by
-        have h := hdtFac_ok; rw [← hdtFac_eq] at h
-        exact (B.ok_mul (ok_of_add_right h)).2
-      have hdLoIn_ok : unpack.dLoInner.ok = true := by
-        have h := B.ok_pos hdLoPosB; rwa [B.ok_lowerBall] at h
-      have hdHiIn_ok : unpack.dHiInner.ok = true := by
-        have h := hdBig_ok; rw [← hdBig_eq, B.ok_hull, band_eq_true_iff] at h
-        have h2 := h.2; rwa [B.ok_upperBall] at h2
-      have hgpPd_ok : (GDerivSafe unpack.pdLoIn.lowerBall unpack.pdHiIn.upperBall).ok = true := by
-        have h := hdDDs0_ok; rw [← hdDDs0_eq] at h
-        have h2 := (B.ok_mul (ok_of_add_left (ok_of_sub_left (B.ok_mul h).2))).2
-        rwa [hgpPd_eq]
       -- Sub-box `p0`, `v`, `p1` endpoint bounds
       set p0a_val := (B.sq s0a).lbOf
       set p0b_val := (B.sq s0b).ubOf
@@ -3212,13 +3189,13 @@ theorem reg3ab_smooth_sound_aux {b : BandSpec} (hb : b.Valid)
         hm_s0 := hm_s0
         hm_sv := hm_sv
         hm_d := hm_d
-        hdPDs0_ok := hdPDs0_ok
-        hdPDsv_ok := hdPDsv_ok
-        hdPDd_ok := hdPDd_ok
-        hsda_ok := hsda_ok
-        hsdb_ok := hsdb_ok
-        hdLoIn_ok := hdLoIn_ok
-        hdHiIn_ok := hdHiIn_ok
+        hdPDs0_ok := validity.hdPDs0_ok
+        hdPDsv_ok := validity.hdPDsv_ok
+        hdPDd_ok := validity.hdPDd_ok
+        hsda_ok := validity.hsda_ok
+        hsdb_ok := validity.hsdb_ok
+        hdLoIn_ok := validity.hdLoIn_ok
+        hdHiIn_ok := validity.hdHiIn_ok
         hp0a_nn := hp0a_nn
         hva_nn := hva_nn
         hp0a_le_sq := hp0a_le_sq
@@ -3241,7 +3218,7 @@ theorem reg3ab_smooth_sound_aux {b : BandSpec} (hb : b.Valid)
         hqs0_sq_le := hqs0_sq_le
         hqp01_lt := hqp01_lt }
       exact smoothLeafEndpointComparison b s0a s0b sva svb da db qs0 qsv qd hSub unpack bounds {
-        hgpPd_ok := hgpPd_ok
+        hgpPd_ok := validity.hgpPd_ok
         hok_sq_s0a := hok_sq_s0a
         hok_sq_s0b := hok_sq_s0b
         hok_1mvb := hok_1mvb
