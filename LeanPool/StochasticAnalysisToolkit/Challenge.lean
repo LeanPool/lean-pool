@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
@@ -18,6 +19,7 @@ public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
@@ -290,6 +292,55 @@ public theorem problem_abs_measureReal_convex_pi_sub_le :
         |∫ x, h x ∂ν - ∫ x, h x ∂(Measure.pi m)| ≤ δ)
       {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
       |ν.real K - (Measure.pi m).real K| ≤ 4 * Fintype.card ι * √(C * δ) :=
+  sorry
+
+public theorem problem_hoeffding_eq_of_sum :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {W : Finset ι → (∀ i, Ω i) → ℝ}
+      (_hW : ∀ S, IsHoeffdingTerm p S (W S)) {F : (∀ i, Ω i) → ℝ} (_hF : F = ∑ S, W S)
+      (S : Finset ι),
+      hoeffding p S F = W S :=
+  sorry
+
+public theorem problem_ouSemigroup_eq_resample :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (t : ℝ) (F : (∀ i, Ω i) → ℝ),
+      ouSemigroup p t F = resample p univ t F :=
+  sorry
+
+public theorem problem_integral_ouSemigroup :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} {F : (∀ i, Ω i) → ℝ} (_hF : expect p F = 0) (x : ∀ i, Ω i),
+      ∫ t in Set.Ioi 0, ouSemigroup p t F x = -pseudoInv p F x :=
+  sorry
+
+public theorem problem_ouSemigroup_grad_eq_resample :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (a : ι) (t : ℝ) (F : (∀ i, Ω i) → ℝ),
+      ouSemigroup p t (grad p a F) =
+        Real.exp (-t) • resample p (univ.erase a) t (grad p a F) :=
+  sorry
+
+public theorem problem_mutuallySingular_infinitePi_poissonMeasure :
+    ∀ {m φ : ℝ≥0} (_hm : 0 < m) (_hφ : φ ≠ 1),
+      Measure.infinitePi (fun _ : ℕ => poissonMeasure m) ⟂ₘ
+        Measure.infinitePi (fun _ : ℕ => poissonMeasure (φ * m)) :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_eq_withDensity :
+    ∀ {m φ : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0) {I : Finset ℕ} (_hφ : ∀ i ∉ I, φ i = 1),
+      Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i)) =
+        (Measure.infinitePi (fun i ↦ poissonMeasure (m i))).withDensity
+          (fun ω ↦ ENNReal.ofReal (∏ i ∈ I, poissonLR (m i) (φ i * m i) (ω i))) :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_equivalent_iff :
+    ∀ {m φ : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0) (_hφ0 : ∀ i, 0 < φ i) {K : ℕ} {m₀ g : ℝ≥0}
+      (_hmK : ∀ i, K ≤ i → m i = m₀) (_hφK : ∀ i, K ≤ i → φ i = g),
+      (Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ∧
+        Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i))) ↔ g = 1 :=
   sorry
 
 public theorem problem_eq_gaussianReal_of_integral_steinOperator :

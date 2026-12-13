@@ -25,7 +25,7 @@ to bound the `1`-Wasserstein distance to the Gaussian law by Stein's method.
   `f_h' w = w f_h w + h w - E[h(Z)]`.
 * `ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi`: the sharp bound
   `|f_h'| ≤ √(2/π) K`.
-* `ProbabilityTheory.abs_deriv_steinSolution_le` (deprecated): the weaker bound
+* `ProbabilityTheory.abs_deriv_steinSolution_le`: the weaker bound
   `|f_h'| ≤ (1 + √(2/π)) K`.
 * `ProbabilityTheory.lipschitzWith_deriv_steinSolution`: `f_h'` is `2K`-Lipschitz.
 * `ProbabilityTheory.mul_integral_Ioi_gaussianPDFReal_le` and
@@ -724,9 +724,8 @@ theorem abs_deriv_steinSolution_le_sqrt_two_div_pi (hh : LipschitzWith K h) (w :
   simp
 
 /-- **Bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
-`|f_h'| ≤ (1 + √(2/π)) K`. Superseded by the sharp bound
-`abs_deriv_steinSolution_le_sqrt_two_div_pi`. -/
-@[deprecated abs_deriv_steinSolution_le_sqrt_two_div_pi (since := "2026-12-13")]
+`|f_h'| ≤ (1 + √(2/π)) K`. This is the form stated in the challenge. For the sharper
+constant, use `abs_deriv_steinSolution_le_sqrt_two_div_pi`. -/
 theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
     |deriv (steinSolution h) w| ≤ (1 + √(2 / π)) * K :=
   (abs_deriv_steinSolution_le_sqrt_two_div_pi hh w).trans
