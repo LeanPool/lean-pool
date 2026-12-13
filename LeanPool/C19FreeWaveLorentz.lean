@@ -5,8 +5,9 @@ Authors: G. D. Partin
 -/
 
 /-
-Adapted from gpartin/LeanLorentzInvariance at commit
+Original port from gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
+The project card below records the current source pin for the later additions.
 The upstream source is licensed under the MIT License.
 -/
 

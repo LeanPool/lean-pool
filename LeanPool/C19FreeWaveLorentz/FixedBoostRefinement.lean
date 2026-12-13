@@ -91,7 +91,8 @@ theorem centered_squared_rate_native_error (native dt θ : ℝ) (hdt : 0 < dt)
   · apply (div_le_iff₀ hdtSq).2
     nlinarith only [hquart, ht4]
 
-/-- Shrinking the time step at fixed native force leaves the positive native frequency. -/
+/-- Shrinking the time step at fixed native force gives the nonnegative principal
+native frequency. The limit is zero when the native force is zero. -/
 theorem centered_native_frequency_tendsto {α : Type*} {l : Filter α}
     (native : ℝ) (dt angle : α → ℝ) (hdt : ∀ n, 0 < dt n)
     (hangle : ∀ n, angle n ∈ Set.Icc 0 1)

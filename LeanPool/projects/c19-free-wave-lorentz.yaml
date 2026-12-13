@@ -69,36 +69,39 @@ main_results:
     both supplied amplitude discrepancies.
 - declaration: LeanLorentz.massive_wave_interference_bound
   informal: >-
-    Bounds the difference of two native massive packet components with positive time steps
-    at most 1/40 by the norm of their reconstructed corrected-packet difference, the
-    supplied amplitude discrepancies, and the two phase remainders. The corrected packet
-    sums all complex modes before taking the norm.
+    Compares two native massive packet components with positive time steps at most 1/40.
+    It sums the complex phase-corrected modes in each chart before taking the norm of
+    the difference. The bound also includes the supplied amplitude discrepancies and
+    the two phase remainders.
 - declaration: LeanLorentz.dirac_axial_packet_interference_bound
   informal: >-
-    For a reference state satisfying the free Dirac residual, constructs data for its
-    axially boosted companion chart. The reference momenta and events are related by
-    that boost, and both chart time steps are positive and at most 1/40. It compares a
-    native centered Dirac component after pulling the second spinor into the first frame.
-    The amplitude budget follows from the position data and the actual centered velocity.
+    Takes two centered matter packet charts with positive steps at most 1/40 and with
+    reference momenta and events related by one axial boost. The first chart's reference
+    data satisfy the free Dirac residual. The theorem constructs spinor data for the
+    supplied second chart and compares one native component after inverse transport.
+    The bound uses the centered-velocity amplitude errors and the sums of the complex
+    phase-corrected modes.
 - declaration: LeanLorentz.centered_equal_wavelength_sharp
   informal: >-
     Bounds squared centered-frequency direction differences on the same branch and
     at equal wave-number magnitude q by (36/25) times (q^6/60 + q^8/560). The modes lie
-    in a common momentum cube of radius at most 1/2 and their phases are in [0,1] at
-    the same positive step. The underlying sixth-order spatial spread is attained
-    to leading order by an axis and face-diagonal pair.
+    in a common momentum cube of radius at most 1/2. Both phases are in [0, 1] and
+    satisfy their centered dispersion laws at one common positive step. The axis and
+    face diagonal attain the leading sixth-order spatial spread.
 - declaration: LeanLorentz.dirac_frame_packet_bound
   informal: >-
-    Compares the four-component centered Dirac readouts of prepared free massive
-    packets at related events, after inverse transport of the second readout.
-    Both positive time steps are at most 1/40. The reference momenta and the event
-    transform along the same generated path. The bound combines the cubical
-    centered-amplitude estimates and signed phase budgets in Euclidean norm.
+    Takes two centered matter packet charts with positive steps at most 1/40. Their
+    reference momenta and events are related by the same generated path, and the first
+    chart's reference data satisfy the free Dirac residual. The theorem constructs
+    spinor data for the supplied second chart. After inverse transport it bounds the
+    four-component Euclidean difference using the centered amplitudes and signed phase
+    budgets, which sum the complex corrected modes before taking the norm.
 - declaration: LeanLorentz.face_diagonal_frame_direction
   informal: >-
-    Identifies the pure boost obtained by conjugating an axial boost with the
-    inherited 45-degree rotation. For a rest reference four-vector
-    the new spatial direction has equal x and y components and zero z.
+    Conjugates an axial boost by the inherited 45-degree rotation. In the transformed
+    rest four-vector, the x and y components are equal multiples of the rest energy,
+    and the z component vanishes. The x and y components are positive for positive
+    rapidity and positive rest energy.
 - declaration: LeanLorentz.dirac_joint_packet_bound
   informal: >-
     Bounds the four-component distance between centered massive readouts using
