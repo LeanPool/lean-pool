@@ -95,7 +95,7 @@ namespace AVRegularity.CoupledEnergyPlane
 /-! An actual bounded ODE whose drift and forcing land in a projection range stays in that range. -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-  [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+  [SecondCountableTopology E]
 
 /-- Range preservation follows from the actual Bochner integral equation. -/
 theorem ActionODEData.IsSolution.invariantProjection {a b : ℝ} {hab : a ≤ b}
