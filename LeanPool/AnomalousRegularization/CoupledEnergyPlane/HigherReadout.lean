@@ -435,7 +435,6 @@ theorem exists_projectedPlaneEvolution_with_timeRegularity {K : ι → ℕ} {D :
   let : ∀ i, SecondCountableTopology (Lp (h i) 2 (volume : Measure (Vec 2))) :=
     fun _ => Lp.SecondCountableTopology
   let : SecondCountableTopology (ProjectedFamily h) := PiLp.secondCountableTopology 2 _
-  borelize (ProjectedFamily h)
   let data := intervalProjectedODEData hab C hc N ν f F hF g hg
   obtain ⟨u, hu, _⟩ := data.existsUnique_solution
   refine ⟨u, ?_, ?_, ?_, ?_⟩
@@ -524,7 +523,6 @@ theorem intervalProjectedRhs_intervalIntegrable {K : ι → ℕ} {D : ℕ} {a b 
   let : ∀ i, SecondCountableTopology (Lp (h i) 2 (volume : Measure (Vec 2))) :=
     fun _ => Lp.SecondCountableTopology
   let : SecondCountableTopology (ProjectedFamily h) := PiLp.secondCountableTopology 2 _
-  borelize (ProjectedFamily h)
   let f : ∀ i, PlaneHk Set.univ (K i) (h i) := fun _ => 0
   exact (intervalProjectedODEData hab C hc N ν f F hF g hg).rhs_intervalIntegrable u
 
