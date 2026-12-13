@@ -26,6 +26,8 @@ MSC: 60E15, 60G42
 /-!
 # Variance-sensitive and finite concentration inequalities
 
-This project develops Bennett--Bernstein sub-gamma estimates, a Freedman--Bernstein inequality for
-adapted sums, and conditional and independent-variable Hoeffding bounds.
+This project develops Bennett--Bernstein sub-gamma estimates, a fixed-time Freedman--Bernstein
+inequality for adapted sums, and conditional and independent-variable Hoeffding bounds. The pinned
+source supplies `Contrib.Freedman.subgamma_bernstein_tail`. The maximal and anytime crossing bounds
+are Lean Pool extensions of that fixed-time theorem.
 -/

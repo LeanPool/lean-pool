@@ -377,18 +377,18 @@ The maximal and anytime extensions were formalized with Codex (OpenAI GPT-6).
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω]
   {μ : Measure Ω} {hm : m ≤ mΩ} {X : Ω → ℝ} {v c : ℝ≥0}
 
-private lemma kernel_avoids [IsFiniteMeasure μ] {s : Set Ω} (hs : MeasurableSet[m] s)
+private lemma ae_mem_iff_of_condExpKernel [IsFiniteMeasure μ] {s : Set Ω} (hs : MeasurableSet[m] s)
     (hm : m ≤ mΩ) :
-    ∀ᵐ ω ∂μ.trim hm, ω ∉ s → ∀ᵐ z ∂condExpKernel μ m ω, z ∉ s := by
-  have hmeas : MeasurableSet s := hm s hs
-  have h := condExpKernel_ae_eq_trim_condExp (μ := μ) hm hmeas
-  rw [condExp_of_stronglyMeasurable hm (stronglyMeasurable_const.indicator hs)
-    ((integrable_const (1 : ℝ)).indicator hmeas)] at h
-  filter_upwards [h] with ω hω
-  intro hn
-  have hz : (condExpKernel μ m ω).real s = 0 := by
-    simpa [hn] using hω
-  simpa [ae_iff] using ((measureReal_eq_zero_iff (measure_ne_top _ _)).mp hz)
+    ∀ᵐ ω ∂μ.trim hm, ∀ᵐ z ∂condExpKernel μ m ω, ω ∈ s ↔ z ∈ s := by
+  apply Measure.ae_ae_of_ae_compProd (p := fun p ↦ p.1 ∈ s ↔ p.2 ∈ s)
+  rw [compProd_trim_condExpKernel hm]
+  let : MeasurableSpace (Ω × Ω) := m.prod mΩ
+  have hdiag : Measurable (Function.diag : Ω → Ω × Ω) :=
+    (measurable_id'' hm).prodMk measurable_id
+  have hfst := (@measurable_fst Ω Ω m mΩ) hs
+  have hsnd := (@measurable_snd Ω Ω m mΩ) (hm s hs)
+  exact (ae_map_iff hdiag.aemeasurable (hfst.iff hsnd)).2 <|
+    Filter.Eventually.of_forall fun _ ↦ Iff.rfl
 
 /-- A predictable decision to skip an increment preserves its variance budget. -/
 lemma HasCondSubgammaMGF.indicator [IsFiniteMeasure μ] (h : HasCondSubgammaMGF m hm X v c μ)
@@ -403,18 +403,18 @@ lemma HasCondSubgammaMGF.indicator [IsFiniteMeasure μ] (h : HasCondSubgammaMGF 
       (integrable_const (1 : ℝ)).integrableOn).congr ?_
     filter_upwards with ω
     by_cases hω : ω ∈ s <;> simp [Set.piecewise, hω]
-  · filter_upwards [Kernel.HasSubgammaMGF.mgf_le h, kernel_avoids (μ := μ) hs hm,
-      kernel_avoids (μ := μ) hs.compl hm] with ω hmgf hout hin
+  · filter_upwards [Kernel.HasSubgammaMGF.mgf_le h, ae_mem_iff_of_condExpKernel (μ := μ) hs hm]
+      with ω hmgf hmem
     intro t ht htc
     by_cases hω : ω ∈ s
     · have hEq : s.indicator X =ᵐ[condExpKernel μ m ω] X := by
-        filter_upwards [hin (by simpa using hω)] with z hz
-        exact Set.indicator_of_mem (by simpa using hz) _
+        filter_upwards [hmem] with z hz
+        exact Set.indicator_of_mem (hz.mp hω) _
       rw [mgf_congr hEq]
       exact hmgf t ht htc
     · have hEq : s.indicator X =ᵐ[condExpKernel μ m ω] 0 := by
-        filter_upwards [hout hω] with z hz
-        exact Set.indicator_of_notMem hz _
+        filter_upwards [hmem] with z hz
+        exact Set.indicator_of_notMem (mt hz.mpr hω) _
       rw [mgf_congr hEq, mgf_zero_fun, probReal_univ]
       exact Real.one_le_exp (div_nonneg (by positivity)
         (mul_nonneg (by norm_num) (sub_nonneg.mpr htc.le)))
@@ -500,22 +500,16 @@ theorem subgamma_bernstein_anytime (ha : StronglyAdapted ℱ Y)
     (hc : 0 < c) {ε : ℝ} (hε : 0 ≤ ε) :
     μ.real {ω | ∃ k : ℕ, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω} ≤
       Real.exp (-ε ^ 2 / (2 * ((B : ℝ) + (c : ℝ) * ε))) := by
-  let A := fun n : ℕ ↦ {ω | ∃ k < n, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω}
-  have hmono : Monotone A := by
-    rintro n m h ω ⟨k, hk, hε'⟩
-    exact ⟨k, hk.trans_le h, hε'⟩
-  have hun : {ω | ∃ k : ℕ, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω} = ⋃ n, A n := by
-    ext ω
-    rw [Set.mem_iUnion]
-    constructor
-    · rintro ⟨k, hk⟩
-      exact ⟨k + 1, k, Nat.lt_succ_self _, hk⟩
-    · rintro ⟨n, k, _, hk⟩
-      exact ⟨k, hk⟩
-  rw [hun, measureReal_def]
+  let A := fun k : ℕ ↦ {ω | ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω}
+  rw [← Set.iUnion_ofPred, measureReal_def]
   have hlim := (ENNReal.tendsto_toReal (measure_ne_top μ (⋃ n, A n))).comp
-    (tendsto_measure_iUnion_atTop (μ := μ) hmono)
-  exact le_of_tendsto hlim (Filter.Eventually.of_forall fun n ↦
-    subgamma_bernstein_maximal ha h0 n (fun i _ ↦ hsub i) (hV n) hB hc hε)
+    (tendsto_measure_iUnion_accumulate (μ := μ) (s := A))
+  refine le_of_tendsto hlim (Filter.Eventually.of_forall fun n ↦ ?_)
+  have hacc : Set.accumulate A n = {ω | ∃ k < n + 1, ε ≤ ∑ j ∈ Finset.range (k + 1), Y j ω} := by
+    ext ω
+    simp [A, Set.mem_accumulate]
+  change μ.real (Set.accumulate A n) ≤ _
+  rw [hacc]
+  exact subgamma_bernstein_maximal ha h0 (n + 1) (fun i _ ↦ hsub i) (hV (n + 1)) hB hc hε
 
 end Contrib.Freedman
