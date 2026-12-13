@@ -19,14 +19,14 @@ classification:
   - 65M06
 sources:
 - title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/6d9b2df936716af6407c46f2270d62a21c46fede
   relationship: other
   note: Upstream formalization of the results.
 related_formalizations:
 - name: gpartin/LeanLorentzInvariance
   id: https://github.com/gpartin/LeanLorentzInvariance
   relationship: adapts
-  note: 'Source revision recorded on import: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a.'
+  note: 'Source revision recorded on import: 6d9b2df936716af6407c46f2270d62a21c46fede.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -40,6 +40,10 @@ status:
   - declaration: LeanLorentz.centered_equal_wavelength_sharp
   - declaration: LeanLorentz.dirac_frame_packet_bound
   - declaration: LeanLorentz.face_diagonal_frame_direction
+  - declaration: LeanLorentz.dirac_joint_packet_bound
+  - declaration: LeanLorentz.dirac_packet_window_bound
+  - declaration: LeanLorentz.fixed_boost_rest_dispersion_floor
+  - declaration: LeanLorentz.fixed_calibrated_cell_cannot_shrink
 automation:
   methods:
   - method: other

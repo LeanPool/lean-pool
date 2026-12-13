@@ -15,9 +15,9 @@ source:
   title: LeanLorentzInvariance
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/6d9b2df936716af6407c46f2270d62a21c46fede
   github_repo: gpartin/LeanLorentzInvariance
-  commit: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  commit: 6d9b2df936716af6407c46f2270d62a21c46fede
 license: MIT
 status: verified
 provenance: AI
@@ -34,6 +34,10 @@ main_declarations:
 - LeanLorentz.centered_equal_wavelength_sharp
 - LeanLorentz.dirac_frame_packet_bound
 - LeanLorentz.face_diagonal_frame_direction
+- LeanLorentz.dirac_joint_packet_bound
+- LeanLorentz.dirac_packet_window_bound
+- LeanLorentz.fixed_boost_rest_dispersion_floor
+- LeanLorentz.fixed_calibrated_cell_cannot_shrink
 main_results:
 - declaration: LeanLorentz.free_wave_frame_refinement
   informal: >-
@@ -95,6 +99,26 @@ main_results:
     Identifies the pure boost obtained by conjugating an axial boost with the
     inherited 45-degree rotation. For a rest reference four-vector
     the new spatial direction has equal x and y components and zero z.
+- declaration: LeanLorentz.dirac_joint_packet_bound
+  informal: >-
+    Bounds the four-component distance between centered massive readouts using
+    positive time steps at most 1/40. The corrected reconstructions keep the two
+    exact native amplitudes inside their respective mode sums, and the separate
+    remainders bound the signed phase approximations.
+- declaration: LeanLorentz.dirac_packet_window_bound
+  informal: >-
+    Gives a single four-component bound for all related observation events with
+    prescribed bounds on the first chart time and the charts' time difference.
+    The reference momenta and events are related by the same generated path.
+- declaration: LeanLorentz.fixed_boost_rest_dispersion_floor
+  informal: >-
+    At fixed nonzero axial rapidity and admitted boosted-rest momentum, gives a
+    positive lower bound on the squared-frequency deficit once the centered
+    time error is smaller than the specified quartic spatial budget.
+- declaration: LeanLorentz.fixed_calibrated_cell_cannot_shrink
+  informal: >-
+    For a common unit conversion, a native gap tending to 19 and positive
+    physical rest-frequency and cone-speed limits forbid a vanishing cell scale.
 tags:
 - mathematical-physics
 - cubic-lattice
