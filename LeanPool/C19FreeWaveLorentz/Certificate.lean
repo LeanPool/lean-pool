@@ -41,7 +41,7 @@ theorem branch_frequency_sq_band (branch : PropagatingBranch) (k : LeanDirac.Lat
   cases branch <;> simp only [branchNativeSq, branchMassSq, chi0] <;> constructor <;> linarith
 
 /-- The chart can be built from its momentum band and step. Its phase
-is the positive principal root of the native centered law. -/
+is the nonnegative principal root of the native centered law. -/
 def packetChartOnBand {I : Type*} (branch : PropagatingBranch)
     (k : I → LeanDirac.LatticeMomentum) (dt r : ℝ)
     (hdt : 0 < dt) (hstep : dt ≤ 1 / 40)

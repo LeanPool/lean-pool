@@ -217,8 +217,10 @@ theorem free_chart_frequency_envelope {I : Type*} {branch : PropagatingBranch}
   · exact light_chart_frequency_envelope chart i hstep
   · exact matter_chart_frequency_envelope chart i
 
-/-- The refined phase errors for two free charts add, while amplitude
-transport errors remain explicit. -/
+/-- Compare two native free packets whose chart steps are at most `1/4` and whose
+reference momenta and observation event transform exactly by the given frame steps.
+The bound includes each chart's native amplitude discrepancies from the common reference
+and the two centered phase errors. -/
 theorem free_wave_frame_refinement {I : Type*} [Fintype I] {branch : PropagatingBranch}
     (a b : PacketChart I branch) (nativeA nativeB reference : I → ℂ)
     (t t' : ℝ) (x x' : Fin 3 → ℝ) (steps : List FrameStep)

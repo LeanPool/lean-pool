@@ -1,7 +1,11 @@
 slug: c19-free-wave-lorentz
 title: Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 summary: >-
-  Derives finite-spacing Lorentz comparison bounds for prepared free light and massive matter packets with the native centered C19 update. The formalization bounds directional discrepancies across equal-wavelength modes, constructs the boosted chart under a whole-packet momentum-band condition, and retains an exact finite-spacing obstruction.
+  Derives finite-spacing Lorentz comparison bounds for prepared free light and massive
+  matter packets with the native centered C19 update. It bounds directional discrepancies
+  across equal-wavelength modes, constructs a nonnegative principal-frequency chart for an
+  axial boost under a whole-packet momentum-band condition, and retains an exact
+  finite-spacing obstruction.
 branch: mathematical physics
 entry_module: LeanPool.C19FreeWaveLorentz
 authors:
@@ -26,13 +30,24 @@ main_declarations:
 main_results:
 - declaration: LeanLorentz.free_wave_frame_refinement
   informal: >-
-    Bounds the difference between finite free light or matter wave packets in admitted Lorentz-related charts, keeping the two component-amplitude errors and the branch-specific centered phase errors.
+    Compares finite free packets on the same light or matter branch when both chart
+    time steps are at most 1/4 and the reference momenta and observation event transform
+    exactly by the given frame steps. The bound includes the supplied discrepancies
+    between each chart's native amplitudes and the common reference amplitudes, as well
+    as the branch-specific centered phase errors.
 - declaration: LeanLorentz.centered_equal_wavelength_bound
   informal: >-
-    Bounds the difference between squared centered-time frequencies of same-branch modes of equal momentum magnitude in arbitrary admitted directions by 12/125 times the sixth power of that magnitude.
+    For same-branch modes with equal momentum magnitude and a common band radius at
+    most 1/2, assume both phases lie in [0, 1] and satisfy the centered dispersion law
+    at one common positive time step. The squared frequencies differ by at most
+    12/125 times the sixth power of the momentum magnitude.
 - declaration: LeanLorentz.construct_axially_boosted_free_chart
   informal: >-
-    Constructs the positive-frequency native chart of an entire axis-boosted packet from a sufficient bound on its momentum radius.
+    Constructs the nonnegative principal-frequency chart of an entire axially boosted
+    packet. The computed whole-packet momentum bound from the input radius and boost
+    rapidity must fit within the requested output radius, which must lie in [0, 1/2].
+    The output chart uses one common time step dt with 0 < dt ≤ 1/40.
+    The light branch permits zero frequency.
 tags:
 - mathematical-physics
 - cubic-lattice

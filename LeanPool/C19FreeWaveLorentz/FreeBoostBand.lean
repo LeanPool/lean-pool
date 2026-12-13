@@ -161,8 +161,9 @@ theorem boosted_wave_momentum_matches_shell (branch : PropagatingBranch) (axis :
   · funext j
     exact hv j
 
-/-- The transformed Fourier momenta and their positive continuum energies
-can be constructed for an entire input packet under one radius test. -/
+/-- Construct the nonnegative principal-frequency chart for an entire axial boost.
+The output radius lies in `[0, 1/2]` and contains the whole-packet momentum bound.
+The output time step satisfies `0 < dt ≤ 1/40`. The light branch allows zero frequency. -/
 theorem construct_axially_boosted_free_chart {I : Type*} {branch : PropagatingBranch}
     (a : PacketChart I branch) (axis : Fin 3) (η radius dt : ℝ)
     (hr : 0 ≤ radius) (hsmall : 2 * radius ≤ 1)

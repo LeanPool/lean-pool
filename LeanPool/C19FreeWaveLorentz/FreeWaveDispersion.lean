@@ -185,9 +185,9 @@ private theorem low_phase_square_difference (x y : ℝ)
   dsimp [a,b] at hprod
   nlinarith only [hprod]
 
-/-- The all-direction sixth-order bound persists for the actual centered
-frequencies, at a common time step. The two branches may have different
-rest gaps, but the compared pair uses the same branch. -/
+/-- The all-direction sixth-order bound holds for squared centered frequencies of two
+equal-wavelength modes on the same branch. Both phases lie in `[0, 1]` and satisfy
+the centered dispersion law at a common positive time step. -/
 theorem centered_equal_wavelength_bound (branch : PropagatingBranch)
     (k k' : LeanDirac.LatticeMomentum) (r dt θ θ' : ℝ)
     (hr : 0 ≤ r) (hk : ∀ j, |k j| ≤ r) (hk' : ∀ j, |k' j| ≤ r)

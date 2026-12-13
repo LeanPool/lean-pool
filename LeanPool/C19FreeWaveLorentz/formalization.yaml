@@ -3,7 +3,11 @@ version: v0.4
 project:
   name: Quantitative Lorentz bounds for free waves on the C19 cubic lattice
   description: >-
-    Derives finite-spacing Lorentz comparison bounds for prepared free light and massive matter packets with the native centered C19 update. The formalization bounds directional discrepancies across equal-wavelength modes, constructs the boosted chart under a whole-packet momentum-band condition, and retains an exact finite-spacing obstruction.
+    Derives finite-spacing Lorentz comparison bounds for prepared free light and massive
+    matter packets with the native centered C19 update. It bounds directional discrepancies
+    across equal-wavelength modes, constructs a nonnegative principal-frequency chart for an
+    axial boost under a whole-packet momentum-band condition, and retains an exact
+    finite-spacing obstruction.
   authors:
   - G. D. Partin
   license: MIT
