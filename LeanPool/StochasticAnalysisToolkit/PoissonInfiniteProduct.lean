@@ -7,9 +7,8 @@ module
 
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import TauCeti.Probability.Distributions.Poisson.Basic
+public import TauCeti.Probability.StrongLaw
 public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.Probability.Independence.InfinitePi
-public import Mathlib.Probability.StrongLaw
 
 /-!
 # Equivalence and singularity of infinite products of Poisson laws
@@ -46,34 +45,13 @@ open scoped NNReal ENNReal
 namespace ProbabilityTheory
 
 /-- **Strong law of large numbers for i.i.d. counts**: under the product law `P^ℕ` on `ℕ → ℕ`,
-`(1/n) ∑_{k<n} ω k → E_P[k]` almost surely (Mathlib's `strong_law_ae_real` applied to the
-coordinates, which are independent and identically distributed under `Measure.infinitePi`). -/
+`(1/n) ∑_{k<n} ω k → E_P[k]` almost surely. -/
 theorem ae_tendsto_avg_infinitePi (P : Measure ℕ) [IsProbabilityMeasure P]
     (hP : Integrable (fun n : ℕ => (n : ℝ)) P) :
     ∀ᵐ ω ∂Measure.infinitePi (fun _ : ℕ => P),
       Tendsto (fun n : ℕ => (∑ k ∈ range n, (ω k : ℝ)) / n) atTop (𝓝 (∫ k, (k : ℝ) ∂P)) := by
-  set μ := Measure.infinitePi fun _ : ℕ => P
-  have hind : iIndepFun (fun (i : ℕ) (ω : ℕ → ℕ) => (ω i : ℝ)) μ :=
-    iIndepFun_infinitePi (X := fun _ (n : ℕ) => (n : ℝ)) fun _ => measurable_from_nat
-  have hmap (i : ℕ) : μ.map (fun ω => ω i) = P := Measure.infinitePi_map_eval _ i
-  have hm (i : ℕ) : Measurable fun ω : ℕ → ℕ => (ω i : ℝ) :=
-    measurable_from_nat.comp (measurable_pi_apply i)
-  have hint : Integrable (fun ω : ℕ → ℕ => (ω 0 : ℝ)) μ := by
-    rw [← hmap 0] at hP
-    exact hP.comp_measurable (measurable_pi_apply 0)
-  have hid (i : ℕ) : IdentDistrib (fun ω : ℕ → ℕ => (ω i : ℝ)) (fun ω => (ω 0 : ℝ)) μ μ :=
-    ⟨(hm i).aemeasurable, (hm 0).aemeasurable, by
-      have h (j : ℕ) : μ.map (fun ω => (ω j : ℝ)) = P.map (fun n : ℕ => (n : ℝ)) := by
-        rw [← hmap j, Measure.map_map measurable_from_nat (measurable_pi_apply j)]
-        rfl
-      rw [h, h]⟩
-  have h := strong_law_ae_real (fun (i : ℕ) (ω : ℕ → ℕ) => (ω i : ℝ)) hint
-    (fun i j hij => hind.indepFun hij) hid
-  have hmean : ∫ ω, (ω 0 : ℝ) ∂μ = ∫ k, (k : ℝ) ∂P := by
-    conv_rhs => rw [← hmap 0]
-    exact (integral_map (measurable_pi_apply (X := fun _ : ℕ => ℕ) 0).aemeasurable
-      measurable_from_nat.aestronglyMeasurable).symm
-  simpa [hmean] using h
+  simpa only [div_eq_inv_mul, smul_eq_mul] using
+    TauCeti.Probability.strong_law_ae_infinitePi P hP
 
 /-- Under i.i.d. `Po(r)` counts, the empirical intensity `(1/n) ∑_{k<n} ω k` tends to `r`
 almost surely. -/
