@@ -3,8 +3,8 @@ version: v0.4
 project:
   name: Bennett--Bernstein, Freedman, and Hoeffding concentration inequalities
   description: Develops variance-sensitive sub-gamma moment-generating-function estimates,
-    Bennett and Bernstein bounds, a Freedman--Bernstein upper tail for finite adapted
-    sums, conditional and independent-variable Hoeffding inequalities.
+    Bennett and Bernstein bounds, terminal and maximal Freedman--Bernstein bounds
+    for adapted sums, and conditional and independent-variable Hoeffding inequalities.
   authors:
   - Juan Pablo Traverso Gianini
   license: Apache-2.0
@@ -27,6 +27,8 @@ status:
   sorry_in_definitions: 0
   main_results:
   - declaration: Contrib.Freedman.subgamma_bernstein_tail
+  - declaration: Contrib.Freedman.subgamma_bernstein_maximal
+  - declaration: Contrib.Freedman.subgamma_bernstein_anytime
   - declaration: Contrib.Bennett.hasSubgammaMGF_of_bounded_above
   - declaration: Contrib.ConditionalHoeffding.hasCondSubgaussianMGF_of_mem_Icc
   - declaration: Contrib.Hoeffding.hoeffding_upper
@@ -34,7 +36,7 @@ automation:
   methods:
   - method: other
   notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
-    credits: Aristotle.'
+    credits: Aristotle. Codex (OpenAI GPT-6) formalized the maximal and anytime bounds.'
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.
