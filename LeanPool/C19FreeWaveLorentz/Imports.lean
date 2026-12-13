@@ -15,6 +15,7 @@ public import LeanPool.C19FreeWaveLorentz.FiniteLatticeDiagnostics
 public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
 public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
 public import LeanPool.C19FreeWaveLorentz.FreeWavePhase
+public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
 public import LeanPool.C19FreeWaveLorentz.NativePacketEvolution
 public import LeanPool.C19FreeWaveLorentz.Obstructions
 public import LeanPool.C19FreeWaveLorentz.PacketBand

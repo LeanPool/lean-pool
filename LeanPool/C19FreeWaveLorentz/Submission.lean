@@ -14,6 +14,7 @@ module
 public import LeanPool.C19FreeWaveLorentz.FreeWavePhase
 public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
 public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
+public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -57,3 +58,17 @@ public theorem problem_construct_axially_boosted_free_chart :
         ∀ i, observedMomentum branch (b.k i) =
           nativeContinuumBoost axis η (observedMomentum branch (a.k i)) :=
   _root_.LeanLorentz.construct_axially_boosted_free_chart
+
+public theorem problem_massive_wave_frame_refinement :
+    ∀ {I : Type*} [Fintype I],
+      ∀ (a b : PacketChart I .matter) (nativeA nativeB reference : I → ℂ)
+        (t t' : ℝ) (x x' : Fin 3 → ℝ) (steps : List FrameStep),
+      ∀ (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40)
+        (_hmode : ∀ i, observedMomentum .matter (b.k i) =
+          steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i)))
+        (_hevent : observedEvent t' x' =
+          steps.foldl (fun v step => step.apply v) (observedEvent t x)),
+      ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
+        ((∑ i, ‖nativeA i - reference i‖) + (∑ i, ‖nativeB i - reference i‖)) +
+          ∑ i, ‖reference i‖ * matterPacketPhaseError a b t t' i :=
+  _root_.LeanLorentz.massive_wave_frame_refinement

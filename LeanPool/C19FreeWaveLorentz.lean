@@ -39,17 +39,19 @@ module
 public import LeanPool.C19FreeWaveLorentz.FreeWavePhase
 public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
 public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
+public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
 public import LeanPool.C19FreeWaveLorentz.Obstructions
 public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
 
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 
-Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/d57b98dc2b62998b4b7b140c95c5940babd85f2a
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/42c525ca70cd0b86e2459a1645851ba2e6a87897
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanLorentz.free_wave_frame_refinement`,
-  `LeanLorentz.centered_equal_wavelength_bound`, `LeanLorentz.construct_axially_boosted_free_chart`
+  `LeanLorentz.centered_equal_wavelength_bound`, `LeanLorentz.construct_axially_boosted_free_chart`,
+  `LeanLorentz.massive_wave_frame_refinement`
 Tags: mathematical-physics, cubic-lattice, lorentz-invariance, wave-equations, dispersion
 MSC: 81T25, 35L05, 65M06
 -/

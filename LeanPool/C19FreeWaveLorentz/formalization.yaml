@@ -7,7 +7,8 @@ project:
     matter packets with the native centered C19 update. It bounds directional discrepancies
     across equal-wavelength modes, constructs a nonnegative principal-frequency chart for an
     axial boost under a whole-packet momentum-band condition, and retains an exact
-    finite-spacing obstruction.
+    finite-spacing obstruction. The massive refinement certifies the remainder of
+    a signed frequency correction and carries it through the two-frame phase comparison.
   authors:
   - G. D. Partin
   license: MIT
@@ -18,14 +19,14 @@ classification:
   - 65M06
 sources:
 - title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/d57b98dc2b62998b4b7b140c95c5940babd85f2a
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/42c525ca70cd0b86e2459a1645851ba2e6a87897
   relationship: other
   note: Upstream formalization of the results.
 related_formalizations:
 - name: gpartin/LeanLorentzInvariance
   id: https://github.com/gpartin/LeanLorentzInvariance
   relationship: adapts
-  note: 'Source revision recorded on import: d57b98dc2b62998b4b7b140c95c5940babd85f2a.'
+  note: 'Source revision recorded on import: 42c525ca70cd0b86e2459a1645851ba2e6a87897.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -33,6 +34,7 @@ status:
   - declaration: LeanLorentz.free_wave_frame_refinement
   - declaration: LeanLorentz.centered_equal_wavelength_bound
   - declaration: LeanLorentz.construct_axially_boosted_free_chart
+  - declaration: LeanLorentz.massive_wave_frame_refinement
 automation:
   methods:
   - method: other
