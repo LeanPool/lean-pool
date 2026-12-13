@@ -548,9 +548,29 @@ lemma veluY_summand_negY (x y : F) (Q : F × F) :
   rcases eq_or_ne x Q.1 with h | h
   · simp [h, sub_self]
   · have hd : x - Q.1 ≠ 0 := sub_ne_zero.mpr h
-    simp only [veluT, veluU, veluGx, veluGy, Affine.negY]
-    field_simp
-    ring
+    have negated : 2 * W.toAffine.negY x y + W.a₁ * x + W.a₃ = -(2 * y + W.a₁ * x + W.a₃) := by
+      simp only [Affine.negY]
+      ring1
+    have combined : (W.a₁ * (x - Q.1) + W.toAffine.negY x y - Q.2)
+        + (W.a₁ * (x - Q.1) + y - Q.2) = W.a₁ * (x - Q.1) + W.veluGy Q.1 Q.2 := by
+      simp only [Affine.negY, veluGy]
+      ring1
+    have fraction : W.a₁ * (W.veluT Q.1 Q.2 / (x - Q.1) + W.veluU Q.1 Q.2 / (x - Q.1) ^ 2) =
+        (W.a₁ * (W.veluT Q.1 Q.2 * (x - Q.1) + W.veluU Q.1 Q.2)) / (x - Q.1) ^ 2 := by
+      field_simp
+    rw [eq_sub_iff_add_eq, fraction, negated]
+    calc
+      _ = (W.veluT Q.1 Q.2 * ((W.a₁ * (x - Q.1) + W.toAffine.negY x y - Q.2)
+            + (W.a₁ * (x - Q.1) + y - Q.2))
+          + 2 * (W.a₁ * W.veluU Q.1 Q.2
+            - W.veluGx Q.1 Q.2 * W.veluGy Q.1 Q.2)) / (x - Q.1) ^ 2 := by
+        field_simp
+        ring1
+      _ = _ := by
+        rw [combined]
+        congr 1
+        simp only [veluT, veluU]
+        ring1
 
 lemma veluY_negY (S : Finset (F × F)) (x y : F) :
     W.veluY S x (W.toAffine.negY x y)
@@ -714,8 +734,7 @@ theorem velu_orbitSumY_singleton_cleared {x₀ y₀ x y : R}
         + (W.a₁ * x₀ + W.a₃) * (x - x₀) ^ 3 := by
   rw [Affine.equation_iff] at hP hQ
   simp only [veluYNum, veluT, veluU, veluGx, veluGy]
-  linear_combination (2 * W.a₁ * x - W.a₁ * x₀ + W.a₃ + 2 * y) * hP
-    + (-2 * W.a₁ * x + W.a₁ * x₀ - W.a₃ - 2 * y) * hQ
+  linear_combination (2 * W.a₁ * x - W.a₁ * x₀ + W.a₃ + 2 * y) * (hP - hQ)
 
 end CommRing
 section Field
@@ -735,18 +754,34 @@ theorem veluX_singleton_eq_orbitSum [DecidableEq F] {x₀ y₀ x y : F}
   field_simp
   linear_combination key
 
+/-- Clear the cubic denominator in the addition formula for a single slope. -/
+private lemma addY_slope_mul_cube [DecidableEq F] {x x₀ : F} (y z : F) (hx : x ≠ x₀) :
+    W.toAffine.addY x x₀ y (W.toAffine.slope x x₀ y z) * (x - x₀) ^ 3 =
+      -(y - z) * (((y - z) ^ 2 + W.a₁ * (y - z) * (x - x₀)
+        - (W.a₂ + x + x₀) * (x - x₀) ^ 2) - x * (x - x₀) ^ 2)
+      - y * (x - x₀) ^ 3
+      - W.a₁ * ((y - z) ^ 2 + W.a₁ * (y - z) * (x - x₀)
+        - (W.a₂ + x + x₀) * (x - x₀) ^ 2) * (x - x₀)
+      - W.a₃ * (x - x₀) ^ 3 := by
+  have hd : x - x₀ ≠ 0 := sub_ne_zero.mpr hx
+  simp only [Affine.slope_of_X_ne hx, Affine.addY, Affine.negAddY, Affine.addX, Affine.negY]
+  field_simp
+  ring1
+
 theorem veluY_singleton_eq_orbitSum [DecidableEq F] {x₀ y₀ x y : F}
     (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀) (hx : x ≠ x₀) :
     W.veluY {(x₀, y₀)} x y
       = y + W.toAffine.addY x x₀ y (W.toAffine.slope x x₀ y y₀)
           + W.toAffine.addY x x₀ y (W.toAffine.slope x x₀ y (W.toAffine.negY x₀ y₀))
           - y₀ - W.toAffine.negY x₀ y₀ := by
-  have hd : x - x₀ ≠ 0 := sub_ne_zero.mpr hx
-  have key := W.velu_orbitSumY_singleton_cleared hP hQ
-  rw [W.veluY_singleton x₀ y₀ y hx]
-  simp only [Affine.slope_of_X_ne hx, Affine.addY, Affine.negAddY, Affine.addX, Affine.negY]
-  field_simp
-  linear_combination key
+  have hd : (x - x₀) ^ 3 ≠ 0 := pow_ne_zero 3 (sub_ne_zero.mpr hx)
+  have negate : y₀ + W.toAffine.negY x₀ y₀ = -(W.a₁ * x₀ + W.a₃) := by
+    simp only [Affine.negY]
+    ring1
+  rw [W.veluY_singleton x₀ y₀ y hx, div_eq_iff hd, sub_sub, sub_mul, add_mul, add_mul,
+    addY_slope_mul_cube W y y₀ hx, addY_slope_mul_cube W y (W.toAffine.negY x₀ y₀) hx,
+    negate, neg_mul (W.a₁ * x₀ + W.a₃) ((x - x₀) ^ 3), sub_neg_eq_add]
+  simpa only [Affine.negY] using W.velu_orbitSumY_singleton_cleared hP hQ
 
 end Field
 end WeierstrassCurve
@@ -1207,17 +1242,8 @@ theorem veluDeficitLinearTerm_mul_cube_eq {x₀ y₀ r s : R}
       - (W.veluT x₀ y₀ * (r - x₀) + W.veluU x₀ y₀) * W.veluGx r s * (r - x₀)
       + (5 * W.veluT x₀ y₀ * r + W.b₂ * W.veluT x₀ y₀ + 7 * W.veluW x₀ y₀) * (r - x₀) ^ 3
       = -(W.veluU x₀ y₀) ^ 2 - 3 * W.veluT x₀ y₀ * W.veluU x₀ y₀ * (r - x₀)
-        - (3 * (W.veluT x₀ y₀) ^ 2 + 6 * (W.Ψ₃).eval x₀) * (r - x₀) ^ 2 := by
-  rw [Affine.equation_iff] at hP hQ
-  rw [W.eval_Ψ₃_eq_b']
-  simp only [veluT, veluU, veluW, veluGx, veluGy, b₂, b₄, b₆, b₈]
-  linear_combination
-    (-2*W.a₁ ^ 2*r*x₀ - 2*W.a₁ ^ 2*x₀ ^ 2 - 2*W.a₁*W.a₃*r - 6*W.a₁*W.a₃*x₀ - 16*W.a₁*x₀*y₀
-        - 8*W.a₂*r*x₀ + 8*W.a₂*x₀ ^ 2 - 4*W.a₃ ^ 2 - 16*W.a₃*y₀ - 4*W.a₄*r + 4*W.a₄*x₀
-        - 12*r*x₀ ^ 2 + 12*x₀ ^ 3 - 16*y₀ ^ 2) * hP
-    + (-6*W.a₁ ^ 2*r ^ 2 + 14*W.a₁ ^ 2*r*x₀ - 4*W.a₁ ^ 2*x₀ ^ 2 + 2*W.a₁*W.a₃*r + 6*W.a₁*W.a₃*x₀
-        + 16*W.a₁*x₀*y₀ - 24*W.a₂*r ^ 2 + 56*W.a₂*r*x₀ - 32*W.a₂*x₀ ^ 2 + 4*W.a₃ ^ 2 + 16*W.a₃*y₀
-        + 4*W.a₄*r - 4*W.a₄*x₀ - 72*r ^ 2*x₀ + 156*r*x₀ ^ 2 - 84*x₀ ^ 3 + 16*y₀ ^ 2) * hQ
+        - (3 * (W.veluT x₀ y₀) ^ 2 + 6 * (W.Ψ₃).eval x₀) * (r - x₀) ^ 2 :=
+  W.velu_cleared_linear_deficit hP hQ
 
 end ClearedIdentity
 section FieldLaurent
@@ -1232,10 +1258,13 @@ lemma veluDeficitLinearTerm_mul_cube {x₀ y₀ r s : F} (hr : r ≠ x₀) :
         - (W.veluT x₀ y₀ * (r - x₀) + W.veluU x₀ y₀) * W.veluGx r s * (r - x₀)
         + (5 * W.veluT x₀ y₀ * r + W.b₂ * W.veluT x₀ y₀ + 7 * W.veluW x₀ y₀) * (r - x₀) ^ 3 := by
   have hd : r - x₀ ≠ 0 := sub_ne_zero.mpr hr
+  have gradient : 2 * s + W.a₁ * r + W.a₃ = -W.veluGy r s := by
+    rw [veluGy, neg_neg]
   unfold veluDeficitLinearTerm
-  simp only [veluX, veluY, veluGy, Finset.sum_singleton]
+  simp only [veluX, veluY, Finset.sum_singleton, add_sub_cancel_left, sub_sub_cancel_left, gradient]
+  generalize r - x₀ = denominator at hd ⊢
   field_simp
-  ring
+  ring1
 
 theorem veluDeficitLinearTerm_eq {x₀ y₀ r s : F}
     (hP : W.toAffine.Equation r s) (hQ : W.toAffine.Equation x₀ y₀) (hr : r ≠ x₀) :
@@ -1322,9 +1351,17 @@ def veluDeficitPsiCofactor (x₀ x : R) : R :=
     + 30*x ^ 4*x₀ - 48*x ^ 3*x₀ ^ 2 + 36*x ^ 2*x₀ ^ 3 - 18*x*x₀ ^ 4 + 6*x₀ ^ 5
 
 lemma eval_Ψ₃_eq' (x : R) :
-    (W.Ψ₃).eval x = 3 * x ^ 4 + W.b₂ * x ^ 3 + 3 * W.b₄ * x ^ 2 + 3 * W.b₆ * x + W.b₈ := by
-  rw [Ψ₃]
-  simp only [eval_C, eval_X, eval_add, eval_mul, eval_pow, eval_ofNat]
+    (W.Ψ₃).eval x = 3 * x ^ 4 + W.b₂ * x ^ 3 + 3 * W.b₄ * x ^ 2 + 3 * W.b₆ * x + W.b₈ :=
+  W.eval_Ψ₃_eq_b' x
+
+/-- Express the expanded cofactor using the division polynomial and the distance from the
+kernel point. -/
+private theorem veluDeficitPsiCofactor_eq_shifted (x₀ x : R) :
+    W.veluDeficitPsiCofactor x₀ x =
+      (x - x₀) ^ 2 * (3 * W.Ψ₂Sq.eval x₀ + 2 * (6 * x₀ ^ 2 + W.b₂ * x₀ + W.b₄) * (x - x₀)
+        - 6 * (x - x₀) ^ 3) := by
+  simp only [veluDeficitPsiCofactor, Ψ₂Sq, eval_C, eval_X, eval_add, eval_mul, eval_pow, b₂, b₄, b₆]
+  ring1
 
 theorem velu_singleton_deficit_cleared_eq_psi {x₀ y₀ x y : R}
     (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀) :
@@ -1334,21 +1371,9 @@ theorem velu_singleton_deficit_cleared_eq_psi {x₀ y₀ x y : R}
         + (W.a₄ - 5 * W.veluT x₀ y₀) * W.veluXNum x₀ y₀ x * (x - x₀) ^ 4
         + (W.a₆ - W.b₂ * W.veluT x₀ y₀ - 7 * W.veluW x₀ y₀) * (x - x₀) ^ 6)
       = W.veluDeficitPsiCofactor x₀ x * (W.Ψ₃).eval x₀ := by
-  rw [W.velu_singleton_deficit_cleared_factored hP hQ]
-  rw [Affine.equation_iff] at hQ
-  have division :
-      (W.a₂ + 3 * x₀) * (-W.veluGy x₀ y₀) ^ 2
-        - W.a₁ * (-W.veluGy x₀ y₀) * W.veluGx x₀ y₀ - W.veluGx x₀ y₀ ^ 2 =
-      (W.Ψ₃).eval x₀ := by
-    rw [W.eval_Ψ₃_eq']
-    simp only [veluGx, veluGy, b₂, b₄, b₆, b₈]
-    linear_combination (W.a₁ ^ 2 + 4 * (W.a₂ + 3 * x₀)) * hQ
-  have cofactor :
-      (x - x₀) ^ 2 * (3 * W.veluU x₀ y₀ + 2 * W.veluT x₀ y₀ * (x - x₀)
-        - 6 * (x - x₀) ^ 3) = W.veluDeficitPsiCofactor x₀ x := by
-    simp only [veluDeficitPsiCofactor, veluU, veluT, veluGx, veluGy]
-    linear_combination 12 * (x - x₀) ^ 2 * hQ
-  rw [division, cofactor]
+  refine (W.velu_singleton_deficit_cleared_factored hP hQ).trans ?_
+  rw [W.velu_shifted_division_eq_eval hQ, W.veluU_eq_Ψ₂Sq_eval hQ, W.veluT_eq,
+    ← W.veluDeficitPsiCofactor_eq_shifted]
 
 end PsiCofactor
 section PsiField
@@ -1703,8 +1728,10 @@ def veluDeficitPsiCofactorReduced (x₀ x : R) : R :=
 
 theorem veluDeficitPsiCofactor_eq_sq_mul_reduced (x₀ x : R) :
     W.veluDeficitPsiCofactor x₀ x = (x - x₀) ^ 2 * W.veluDeficitPsiCofactorReduced x₀ x := by
-  simp only [veluDeficitPsiCofactor, veluDeficitPsiCofactorReduced, b₂, b₄, b₆]
-  ring
+  rw [W.veluDeficitPsiCofactor_eq_shifted, veluDeficitPsiCofactorReduced]
+  congr 1
+  simp only [Ψ₂Sq, eval_C, eval_X, eval_add, eval_mul, eval_pow]
+  ring1
 
 def veluDeficitPsiCofactorReducedPoly (x₀ : R) : R[X] :=
   C (-6) * X ^ 3 + C (18 * x₀) * X ^ 2 + C (2 * W.b₂ * x₀ + 2 * W.b₄ - 6 * x₀ ^ 2) * X
