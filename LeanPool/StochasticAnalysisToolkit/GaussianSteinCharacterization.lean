@@ -224,12 +224,10 @@ theorem integral_steinOperator_eq_zero_iff {μ : Measure ℝ} [IsProbabilityMeas
     (∀ F ∈ steinClass a b c, ∫ x, (F.2.1 x - x * F.1 x) ∂μ = 0) ↔ μ = gaussianReal 0 1 := by
   refine ⟨eq_gaussianReal_of_integral_steinOperator hμ ha hb hc, ?_⟩
   rintro rfl ⟨f, f', f''⟩ ⟨hf, hf', hfa, hfb, -⟩
-  have hN : Integrable id (gaussianReal 0 1) :=
-    memLp_one_iff_integrable.1 (memLp_id_gaussianReal 1)
   have cf : Continuous f := continuous_iff_continuousAt.2 fun x => (hf x).continuousAt
   have cf' : Continuous f' := continuous_iff_continuousAt.2 fun x => (hf' x).continuousAt
   have hd : deriv f = f' := funext fun x => (hf x).deriv
-  have hxf := integrable_mul_of_abs_le hN cf hfa
+  have hxf := integrable_mul_of_abs_le hμ cf hfa
   have hf'i : Integrable f' (gaussianReal 0 1) := integrable_of_abs_le cf' hfb
   rw [integral_sub hf'i hxf, TauCeti.Probability.integral_mul_eq_integral_deriv_gaussianReal f
     (fun x => (hf x).differentiableAt) hxf (hd ▸ hf'i), hd, sub_self]
