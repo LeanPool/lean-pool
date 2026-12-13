@@ -88,9 +88,6 @@ theorem preparation_following_retained_endpoint_error_summary (D Ks Kmax Jchart 
     let G := windowCoverCellMetric α q Λ m (Φ (m - 1)) hφ l₀ P ν y₀
       (windowCoverFollowingChartIndex P _cov.P_pos)
     let v := ocCellDrift α q Λ ζfast m ν yc'
-    let _A := preparationReferenceCellSourceCoefficient F hφ
-      (((l₀ + 1 : ℤ) : ℝ) * ocTauPP α q Λ m)
-      ν (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) actual K yc'
     ∀ (n N J : ℕ) (Cw : ℕ → ℝ)
       (_W : ChartWeights G v τ (d - τ) ϖ 0 N Cw)
       (_WM : ChartWeights (fun t _ => G t 0) v τ (d - τ) ϖ 0 N Cw)
@@ -173,7 +170,7 @@ theorem preparation_following_retained_endpoint_error_summary (D Ks Kmax Jchart 
   intro Λ m hΛ128 Φ hφ tS tZ Cpad Cage Npad l₀ P ν Bcover ρ g g0 strain B₀ lam Cb qJ y₀
     cov hΛ heE ha hgsmall hg0 hD ι _ h _ _ _ _ _ _ P' Ctx F hmeas hwmeas π hπ K hK actual B hB
     hprep henv hcover hnext hm hseq htorus Nperiod hperiod θ hrow hcol hdesc hKs hθ hqJ
-    ϖ ζ yc' H hdepth τ d hτd hdb hblock hwindow hlength G v A
+    ϖ ζ yc' H hdepth τ d hτd hdb hblock hwindow hlength G v
     n N J Cw W WM L hL hreserve hgain hN τend hτend X _ _ Tpre hTpre seed yc0 tp htp lf
   have hp := hs.2.2.2.2 Λ m hΛ128 Φ hφ tS tZ Cpad Cage Npad l₀ P ν Bcover ρ g g0 strain B₀ lam Cb
     qJ y₀ cov hΛ heE ha hgsmall hg0 hD F hmeas hwmeas π hπ K hK actual B hB

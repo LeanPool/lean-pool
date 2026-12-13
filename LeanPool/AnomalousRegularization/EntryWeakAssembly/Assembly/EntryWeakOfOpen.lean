@@ -23,14 +23,9 @@ comparison at the reserves, the weak identity, the readout bound and linearity, 
 the pair, the schedule, the coefficients and the quiet trace (`weak_passage_quiet_trace`) are
 proved and are used here.
 
-**Plan conditions** (the common plan; no analysis):
-* `WeakPassageLanePlanOK pp pricesS seed`: the conditions of the readout energy, of the price of the
-slot residuals and of the first gluing term on
-  the passage plan;
-* `WeakEntryLanePlanOK plan pp`: the conditions of the entry plan, with `IdentityPlanOK plan pp`
-  tying the two plans.
-Their joint satisfiability is the common plan. The price floor of the first gluing term
-(`priceT`) reads the constant of the readout energy through a choice.
+`WeakEntryLanePlanOK plan pp` includes `IdentityPlanOK plan pp`, which ties the entry and
+passage plans. The price floor of the first gluing term (`priceT`) uses the constant of the
+readout energy.
 
 `entry_weak_of_lifted` and `weak_passage_comparison_of_lifted` take instead
 `WeakLiftedComparisonStatement pp`, the conclusion of the reconstruction window at a weak
@@ -49,22 +44,6 @@ open AVRegularity.Providers.WeakGen AVRegularity.Providers.WeakGen.Residual
   AVRegularity.Providers.WeakGen.Reduction AVRegularity.Providers.WeakGen.Comparison
   AVRegularity.WeakEntryProofs.Identity AVRegularity.WeakEntryProofs.ReadoutLinear
   AVRegularity.Providers.WeakGen.Readout
-
-/-- **The plan conditions of the passage side**: (iv) at the two energy orders, the price of the
-slot residuals at the named constant of (iv), and the conditions of the first gluing term. -/
-structure WeakPassageLanePlanOK (pp : WeakPassagePlan) (pricesS seed : WeakGluingPrices) :
-    Prop where
-  common : WeakPassageCommonOK pp
-  coarseS : WeakCoarseReadoutPlanOK pp pricesS.order
-  priceS : WeakGluingPricePlanOK pp pricesS (fun R => weakCoarseReadoutConst (pp.radius R) R)
-  coarseT : WeakCoarseReadoutPlanOK pp (weakGluingTimePrices pp seed).order
-  time : WeakGluingTimePlanOK pp (weakGluingTimePrices pp seed)
-  force : ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} (R : WeakPassageRequest A),
-    0 < pp.forceC R
-  priceT : ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} (R : WeakPassageRequest A)
-    (j₀ : ℕ),
-    weakGluingPriceFloor pp (weakGluingTimePrices pp seed) (weakCoarseReadoutEnergy common coarseT)
-      (weak_gluing_time_absorption pp seed) force R ≤ pp.levelFloor R j₀
 
 /-- **The plan conditions of the entry side.** -/
 structure WeakEntryLanePlanOK (plan : WeakEntryGluePlan) (pp : WeakPassagePlan) : Prop where

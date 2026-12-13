@@ -106,48 +106,6 @@ end
 end
 
 section
-/-! The constituent bounds split into periodic pairing and strong-source calculus. -/
-@[expose] public noncomputable section
-open Homogenization MeasureTheory AVRegularity.Sobolev
-open scoped ENNReal
-namespace AVRegularity.CycleWords.Assembly
-
-/-- One constituent and its row/column perturbations, with literal classical budgets. -/
-structure TransverseBlockFrame (d j : ℕ) (R : ℝ) where
-  hd : 2 ≤ d
-  /-- The transverse frequency vector. -/
-  θ : Vec 2
-  /-- The perturbation scale bounding the norm of the transverse frequency. -/
-  ε : ℝ
-  /-- The constant controlling both row and column Sobolev perturbations. -/
-  M : ℝ
-  /-- The scalar rate in the transverse block bounds. -/
-  b : ℝ
-  hε : 0 ≤ ε
-  hR : ε ≤ R
-  hθ : Real.sqrt (vecDot θ θ) ≤ ε
-  hM : 0 ≤ M
-  /-- The array of vector coefficients indexed by the transverse derivative words. -/
-  a : DerivativeWord2 (d - 1) → Vec 2 → Vec 2
-  ha : ∀ α, ContDiff ℝ (j + d) (a α) ∧ AVenhance.IsZ2Periodic (a α)
-  hb : ∀ α (i : ℕ), i ≤ j + d → ∀ z, ‖iteratedFDeriv ℝ i (a α) z‖ ≤ b
-  /-- The periodic row multiplier, close to one in the cell Sobolev norm. -/
-  ℓ : Vec 2 → ℂ
-  /-- The periodic column perturbation, small in the cell Sobolev norm. -/
-  r : Vec 2 → ℂ
-  hℓ : ContDiff ℝ (j + d) ℓ
-  hpℓ : AVenhance.IsZ2Periodic ℓ
-  hr : ContDiff ℝ (j + d) r
-  hpr : AVenhance.IsZ2Periodic r
-  hℓnorm : cellSobolevNorm (j + d) (fun z => ℓ z - 1) ≤ ENNReal.ofReal (M * ε)
-  hrnorm : cellSobolevNorm (j + d) r ≤ ENNReal.ofReal (M * ε)
-
-end AVRegularity.CycleWords.Assembly
-end
-end
-end
-
-section
 section
 /-! # Periodization against quasi-periodic tests
 

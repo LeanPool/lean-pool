@@ -93,14 +93,7 @@ section
 open MeasureTheory Homogenization AVRegularity.Sobolev
 namespace AVRegularity
 
-/-! The **finite-order scalar package** `ScalarPackageUpTo J_req`: the fields of
-`FibreScalarData`, `CoreScalarPackage` and `ScalarPackage`, with every
-order-indexed clause (graph, row, decay and smoothing jets, the high-band smoothing, the replacement
-graphs/rows, the Taylor rows and the phase jets) restricted to orders `≤ J_req`. The terminal
-proof asserts this record for each finite requested order, with its threshold after that order;
-the all-order record is not supplied by the terminal argument.
-Decay entrances are periodic at every order; fast/adjoint decay and smoothing
-outputs are periodic, so they can serve as later entrances. -/
+/-! Scalar fibre data and their core package restricted to a requested finite order. -/
 
 /-- The scalar fibre data and propagation bounds restricted to the requested finite derivative
 order. -/
@@ -288,33 +281,6 @@ structure CoreScalarPackageUpTo (Jreq : ℕ) (K : ScalarConstants) (η : ℝ)
           weightedJetNorm (fun _ : Unit => (1 : ℝ)) (-(p : ℝ)) k ϖ 1
             (fun x a w' => planeJetOrder (f x) a w')
 
-
-/-- The full scalar coefficient package with regularity and estimates through the requested order.
--/
-structure ScalarPackageUpTo (Jreq : ℕ) (K : ScalarConstants) (η : ℝ) (G : ℝ → Matrix (Fin 2) (Fin
-  2) ℝ)
-    (v : ℝ → Vec 2 → Vec 2) (t₀ S ϖ : ℝ) (reg : BlockRegions)
-    extends CoreScalarPackageUpTo Jreq K η G v t₀ S ϖ reg where
-  gauss : ∀ ξ : Fin 2 → ℂ, (∀ i, (ξ i).im = 0) → fibreNorm ξ ≤ 2 * K.ξlo →
-    (∫ τ in t₀..(t₀ + S), fibreSeriesC actual.lam ξ τ).re ≤ -K.cGauss * S * fibreNorm ξ ^ 2 ∧
-    ∀ N : ℕ, 2 ≤ N → N ≤ Jreq →
-      (∫ τ in t₀..(t₀ + S), ∑ n ∈ Finset.range (N + 1), fibreHomogeneous actual.lam ξ n τ).re ≤
-        -K.cGauss * S * fibreNorm ξ ^ 2
-  phase_jets : ∀ (n : ℕ) (j : Fin n → Fin 2) (ξ : Fin 2 → ℂ), 1 ≤ n → n ≤ Jreq → fibreNorm ξ < K.ξ0
-    →
-    ∀ s t : ℝ, t₀ ≤ s → s ≤ t → t ≤ t₀ + S →
-      ‖iteratedFDeriv ℂ n (fun ξ' : Fin 2 → ℂ => ∫ τ in s..t, fibreSeriesC actual.lam ξ' τ) ξ
-          (fun i => Pi.single (j i) (1 : ℂ))‖ ≤
-        K.Cj n * Real.sqrt S ^ n * (if n = 1 then Real.sqrt S * fibreNorm ξ else 1)
-  marks_in : ∀ j, ∀ m ∈ reg.marks j, t₀ ≤ m ∧ m + K.θs ≤ t₀ + S
-  marks_sep : ∀ j, ∀ m ∈ reg.marks j, ∀ m' ∈ reg.marks j, m ≠ m' →
-    m + K.θs ≤ m' ∨ m' + K.θs ≤ m
-  marks_count : ∀ j, K.cadm * S / K.θs ≤ ((reg.marks j).card : ℝ)
-  high_marks : ∀ ξ : Fin 2 → ℂ, (∀ i, (ξ i).im = 0 ∧ |(ξ i).re| ≤ Real.pi / Real.sqrt η) →
-    K.ξlo ≤ fibreNorm ξ → ∃ j : Fin 2, ∀ m ∈ reg.marks j, ∀ D : ℝ → RawJet2 1 ℂ,
-      IsCellSolution (Set.Icc m (m + K.θs)) (fibreCoefficients η G v ξ (fun _ => 0))
-        (fun _ _ => 0) (fun _ _ => 0) D →
-      cellL2Norm (cellValue D (m + K.θs)) ≤ ENNReal.ofReal (1 / 2) * cellL2Norm (cellValue D m)
 
 end AVRegularity
 end

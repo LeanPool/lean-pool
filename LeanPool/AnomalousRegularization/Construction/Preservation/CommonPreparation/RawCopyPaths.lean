@@ -487,47 +487,6 @@ section
 @[expose] public noncomputable section
 
 section
-open MeasureTheory Homogenization AVRegularity.Sobolev AVenhance
-open AVRegularity.CoupledEnergy.Variational
-open AVRegularity.Providers.WeakGen.Comparison
-namespace AVRegularity.Construction.Preservation.CommonPreparation
-
-/-! The physical moment price on the SAME whole-window finite insertion route.
-The actual positive copies have zero initial trace, so the already proved
-post-buffer extension costs no extra factor. The original datum pays the
-actual high buffered datum through its existing buffer bound.
-
-The degenerate cases are included: H=0 has no positive defect. Empty and singleton families, D=2,
-zero/constants, identity geometry, edgeless seeds and degenerate post-buffer windows retain
-these maps and bounds. No second evolution or mass-dependent map is chosen. -/
-
-attribute [local instance] preparationNativeFamilyNormed preparationNativeFamilyModule
-  preparationNativeContinuousModule preparationWeightedCarrierSMul
-  preparationWeightedLowSMul preparationWeightedLowSpace
-  preparationNeutralEnergyAdd preparationNeutralEnergyMonoid preparationNeutralEnergyModule
-variable {ι : Type*} [Fintype ι] {h : ι → Type}
-  [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
-  [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
-  [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
-  {D H Kbase : ℕ} {Part : Type*} {Ctx : Part → Type*}
-  {family : ChartedFamily ι h D Part Ctx}
-
-/-- The fixed original frame with its requested descending-copy envelopes. -/
-structure PreparationNeutralLayerFrame (family : ChartedFamily ι h D Part Ctx)
-    (H Kbase : ℕ) where
-  /-- The original plain frame supporting the neutral copy layers. -/
-  base : PreparationPlainFrame family
-  max_slot : ∀ v : ι × Fin (H + 1), preparationNeutralSlots H D Kbase v ≤ base.Kmax
-  pointwise : ∀ l, IsPointwiseMolecularEnvelope family base.π
-    (fun i => preparationNeutralSlots H D Kbase (i, l))
-    (ChartedFamily.Domain.onWindow family (Set.Icc base.a base.b))
-    base.ν base.e base.E base.ρ base.Cm base.Jm
-    (fun v u => Real.sqrt (base.π u / base.π v) * base.A v u)
-
-end AVRegularity.Construction.Preservation.CommonPreparation
-end
-
-section
 namespace AVRegularity.Construction.Preservation.CommonPreparation
 
 /-! **`RawCopiedEnergyPathsStatement` is proved**: the copied energy

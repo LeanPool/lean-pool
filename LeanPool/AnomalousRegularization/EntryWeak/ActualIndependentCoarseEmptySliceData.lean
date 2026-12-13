@@ -671,68 +671,6 @@ def liftProductionOrder (base D N R hh n : ℕ) : ℕ :=
 def liftProductionTopOrder (base D N R : ℕ) : ℕ := 4 * liftProductionOrder base D N R 0 0 + 2 * D +
   7
 
-/-- Metric, drift, edge and initial lift data for the local scalar coefficient estimates. -/
-structure LocalLiftProductionData (ι : Type*) [Fintype ι] [DecidableEq ι]
-    (base D N R L : ℕ) (BG BV BE : ℝ) where
-  /-- The left endpoint of the local coefficient window. -/
-  a : ℝ
-  /-- The right endpoint of the local coefficient window. -/
-  b : ℝ
-  window : a < b
-  /-- The fast-variable derivative order required by the lift sequence. -/
-  sZ : ℕ
-  /-- The open carrier on which the coefficient estimates are tested. -/
-  U : Set (Vec 2)
-  open_carrier : IsOpen U
-  /-- The lift operator whose recurrence is solved. -/
-  Q : LiftOperatorData ι (fun _ => ℝ) D
-  contrast : Q.η = 1
-  /-- The coefficients of the lift indexed by depth and degree. -/
-  Cc : ℕ → ℕ → LiftCoeff ι (fun _ => ℝ)
-  /-- The nonnegative matrix used to price the constituent paths. -/
-  M : ι → ι → ℝ
-  matrix_nonneg : ∀ v u, 0 ≤ M v u
-  initial : ∀ a₀ : Vec 2 → ι → ℝ, ContDiff ℝ (⊤ : ℕ∞) a₀ → ∀ t ∈ Icc a b, ∀ X z,
-    liftApply 0 (Cc 0 0) (fun _ => a₀) t X z = a₀ X
-  positive_zero_degree : ∀ hh, 1 ≤ hh → hh ≤ R → ∀ m α t X z v u, Cc hh 0 m α t X z v u = 0
-  above_degree : ∀ hh, hh ≤ R → ∀ n, N < n → ∀ m α t X z v u, Cc hh n m α t X z v u = 0
-  support : ∀ hh, hh ≤ R → ∀ n m, n < m → ∀ α t X z v u, Cc hh n m α t X z v u = 0
-  symmetric : ∀ hh, hh ≤ R → ∀ n m (α : DerivativeWord2 m) (σ : Equiv.Perm (Fin m)),
-    Cc hh n m (α ∘ σ) = Cc hh n m α
-  inverse : ∀ hh, hh ≤ R → ∀ n, 1 ≤ n → n ≤ N →
-    ∀ a₀ : Vec 2 → ι → ℝ, ContDiff ℝ (⊤ : ℕ∞) a₀ → ∀ Y ∈ U,
-      IsCellFieldInverse (fun t => Matrix.of (Q.G t Y)) Q.v sZ a b 0
-        (fun t z => liftCellSource Q Cc (fun _ => a₀) hh n t Y z)
-        (fun t z => liftApply n (Cc hh n) (fun _ => a₀) t Y z)
-  /-- The finite joint reserves of the scalar entries of the time-dependent metric. -/
-  metricEntries : ∀ i j, JointSourceReserve (liftProductionTopOrder base D N R) (fun t _ Y => Q.G
-    t Y i j)
-  /-- The finite joint reserves of the scalar entries of the periodic cell drift. -/
-  driftEntries : ∀ i, JointSourceReserve (liftProductionTopOrder base D N R) (fun t z _ => Q.v t z
-    i)
-  /-- The joint source derivative reserves of the individual edges. -/
-  edges : ∀ v u d, ∀ γ ∈ Q.edge v u d, ∀ α,
-    JointSourceReserve (liftProductionTopOrder base D N R) (fun t z Y => γ.coeff α t Y z)
-  metric_bound : ∀ i j k, k ≤ liftProductionTopOrder base D N R → (metricEntries i j).budget k ≤ BG
-  drift_bound : ∀ i k, k ≤ liftProductionTopOrder base D N R → (driftEntries i).budget k ≤ BV
-  edge_bound : ∀ v u d γ hγ α k, k ≤ liftProductionTopOrder base D N R →
-    (edges v u d γ hγ α).budget k ≤ M v u * BE
-  edge_maps : ∀ v u d γ, γ ∈ Q.edge v u d → ‖γ.map‖ ≤ 1
-  edge_lengths : ∀ v u d, (Q.edge v u d).length ≤ L
-  /-- The finite parameter regularity and derivative bounds of the local lift metric. -/
-  metric : ParameterMetricReserve (liftProductionTopOrder base D N R) (fun t Y => Matrix.of (Q.G t
-    Y))
-  metric_reserve_bound : ∀ k ≤ liftProductionTopOrder base D N R, metric.budget k ≤ BG
-  /-- The molecular data on each slow-variable slice. -/
-  molecular : Vec 2 → MolecularData
-  molecular_coefficients : ∀ Y, dataCoefficients (molecular Y) =
-    ⟨matrixParameterJet (fun t Y => Matrix.of (Q.G t Y)) 0 Y, (molecular Y).v, 0, 0⟩
-  molecular_metric : ∀ Y, (molecular Y).G = fun t => Matrix.of (Q.G t Y)
-  molecular_drift : ∀ Y, (molecular Y).v = Q.v
-  /-- The required uniform finite drift bounds for each sampled molecular datum. -/
-  molecularBudget : ∀ Y k, k ≤ 3 * liftProductionOrder base D N R 0 0 + 5 →
-    MolecularFiniteDriftBudget (molecular Y) k
-
 /-- A scalar coefficient of the lift with its local derivative and size guarantees. -/
 structure LocalScalarCoefficientProduction {ι : Type*}
     (H n : ℕ) (a b : ℝ) (U : Set (Vec 2)) (c : LiftCoeff ι (fun _ => ℝ))

@@ -9,43 +9,14 @@ module
 public import LeanPool.AnomalousRegularization.EntryTerminal.Ingredients.ForcedEnergy.StageForced
 import LeanPool.AnomalousRegularization.EntryTerminal.Ingredients.ForcedEnergy.ComponentStrong
 import LeanPool.AnomalousRegularization.Construction.Preservation.FullLift.KernelRegularizerScalarTransfer
-public import LeanPool.AnomalousRegularization.EntryTerminal.Assembly.Route.Ingredients
+public import LeanPool.AnomalousRegularization.EntryTerminal.Assembly.Route.ForcedEnergyStatement
 import Mathlib.Algebra.Order.Star.Real
 
-/-! **Forced energy on the weak stage, with the reserve premise**.
-`TerminalForcedEnergyReserveStatement` is `TerminalForcedEnergyStatement` with the premise
-`kW.G0 ≤ kW.Hprod + 1` placed after `A.k₀ ≤ kW.Ks` and before `∃ Ca`. -/
+/-! The terminal forced-energy estimate under the prescribed Sobolev reserve. -/
+
 @[expose] public noncomputable section
 open MeasureTheory Homogenization AVRegularity.Sobolev AVenhance
 namespace AVRegularity.EntryTerminal.Route
-
-/-- The uniform terminal forced-energy estimate at the prescribed Sobolev reserve. -/
-def TerminalForcedEnergyReserveStatement : Prop :=
-  ∀ X : TermConstruction, ∃ Λ₀ : ℕ, 128 ≤ Λ₀ ∧ ∀ A : TermArgs X, Λ₀ ≤ A.Λ → A.Valid →
-  ∀ (nW : ℕ+) (cK CL Cχ : ℝ) (kW : InvConsts), 0 < cK → kW.c₀ = cK → A.k₀ ≤ kW.Ks →
-    kW.G0 ≤ kW.Hprod + 1 →
-  ∃ Ca : ℝ, 0 ≤ Ca ∧ ∀ j₀ : ℕ, ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → ∀ D : OCData, IsTermData X A.Λ M D →
-  ∀ (a : ℝ) (lawW : BirthLaw) (PW : ProvParams) (Gw : GenStage D ScalarH A.Dt A.bw j₀) (aM : ℝ),
-    IsWeakStage lawW PW A.φ₀ A.hφ₀ M (M + A.Jw) A.Jw A.dW A.DW nW kW a A.T₀ A.σw CL Cχ A.χw
-      Gw aM →
-  ∀ tp : ℝ, aM ≤ tp → tp ≤ a + A.T₀ →
-  ∀ (e₀ : ∀ v : CompIn Gw.comps, TorusHk A.k₀ (ScalarH v.1.root))
-    (F : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g U : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (ScalarH v.1.root))
-    (W : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.k₀ + 1) (ScalarH v.1.root))
-    (Y : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (A.k₀ + A.Dt - 1) (ScalarH u.1.root)),
-    (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc tp (a + A.T₀)))) →
-    (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc tp (a + A.T₀)))) →
-    Gw.IsRegSolution PW (A.Kw_ D M nW) (A.Kw_ D M nW) A.φ₀ A.hφ₀ (D.κ M) (streamVel (D.Φ M))
-      A.k₀ tp (a + A.T₀) e₀ F g U W Y →
-  ∀ Xr : ℝ, 0 ≤ Xr →
-    (∀ j, j ≤ A.k₀ → ∀ β : DerivativeWord2 j,
-      residualNorm (D.κ M) (Gw.mass lawW) (Set.Icc tp (a + A.T₀))
-          (fun t x i v => D.termRStar cK M ^ j • (torusJetOrder (F v t) j β x) i)
-          (fun t x v => D.termRStar cK M ^ j • torusJetOrder (g v t) j β x) ≤
-        ENNReal.ofReal Xr) →
-    strongEnergy (D.termRStar cK M) (D.κ M) (Gw.mass lawW) tp (a + A.T₀) U W ≤
-      ENNReal.ofReal (Ca * (weightedNorm (D.termRStar cK M) (Gw.mass lawW) (fun _ => 1) e₀ + Xr))
 
 theorem grad_aemeasurable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] {k : ℕ} (ρ : ℝ)
@@ -125,7 +96,7 @@ theorem term_stage_bound {X : TermConstruction} (A : TermArgs X) (nW : ℕ+) (cK
   exact h
 
 
-theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyReserveStatement := by
+theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyStatement := by
   intro X
   refine ⟨128, le_rfl, ?_⟩
   intro A hΛ hValid nW cK CL Cχ kW hcK hc0 hKs hG0

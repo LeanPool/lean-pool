@@ -537,8 +537,6 @@ theorem twoBlockMoment_body (D Ks Kmax Jchart Jm : ℕ) (hchart : Kmax + D + 2 �
     let v := ocCellDrift α q Λ ζ m ν yc
     let r := ρ / ocEpsilon q Λ m
     let σ := ((l₀ + 1 : ℤ) : ℝ) * ocTauPP α q Λ m
-    let _A := preparationReferenceCellSourceCoefficient F hφ σ
-      ν e (ocEpsilon q Λ (m - 1)) actual K yc
     e = ocEpsilon q Λ m →
     IsTorusCompatible F actual (ocEpsilon q Λ (m - 1)) →
     ∀ Nperiod : ℕ, (ocEpsilon q Λ m)⁻¹ = (Nperiod : ℝ) →
@@ -552,9 +550,6 @@ theorem twoBlockMoment_body (D Ks Kmax Jchart Jm : ℕ) (hchart : Kmax + D + 2 �
     let hΛ1 : 1 ≤ Λ := (by omega)
     let seed := ocTransition α q Λ m (Φ (m - 1)) hφ (l₀ - 1) l₀ y₀
     let yc0 := ocCellCentre α q Λ m (Φ (m - 1)) hφ (l₀ - 1) seed 1
-    let _S := preparationReferenceCellTransitionFamilyLinearMap hprep hcover
-      (Construction.Stream.ocTauPP_pos hΛ1).le ha K (fun i => by have hh := _hK i; omega)
-      σ hnext (ocEpsilon q Λ m) (Construction.Stream.ocEpsilon_pos hΛ1).ne' yc0 yc tp htp
     ∀ (n : ℕ) (Cw : ℕ → ℝ) (ϖ : ℝ) (_W : ChartWeights G v a (b - a) ϖ 0 n Cw),
     ∀ {X : Type (max u v)} [AddCommGroup X] [Module ℝ X]
       (Upre : X →ₗ[ℝ] (∀ i, PlaneHk Set.univ (K i) (h i)))

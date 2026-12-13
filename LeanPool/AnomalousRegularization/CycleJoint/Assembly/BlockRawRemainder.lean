@@ -70,8 +70,6 @@ theorem following_actual_endpoint_energy
     let v := ocCellDrift α q Λ ζ m ν yc
     let r := ρ / ocEpsilon q Λ m
     let σ := ((l₀ + 1 : ℤ) : ℝ) * ocTauPP α q Λ m
-    let _A := preparationReferenceCellSourceCoefficient F hφ σ
-      ν e (ocEpsilon q Λ (m - 1)) actual K yc
     e = ocEpsilon q Λ m →
     IsTorusCompatible F actual (ocEpsilon q Λ (m - 1)) →
     ∀ Nperiod : ℕ, (ocEpsilon q Λ m)⁻¹ = (Nperiod : ℝ) →
@@ -85,9 +83,6 @@ theorem following_actual_endpoint_energy
     let hΛ1 : 1 ≤ Λ := (by omega)
     let seed := ocTransition α q Λ m (Φ (m - 1)) hφ (l₀ - 1) l₀ y₀
     let yc0 := ocCellCentre α q Λ m (Φ (m - 1)) hφ (l₀ - 1) seed 1
-    let _S := preparationReferenceCellTransitionFamilyLinearMap hprep hcover
-      (Construction.Stream.ocTauPP_pos hΛ1).le ha K (fun i => by have hh := _hK i; omega)
-      σ hnext (ocEpsilon q Λ m) (Construction.Stream.ocEpsilon_pos hΛ1).ne' yc0 yc tp htp
     ∀ (n : ℕ) (Cw : ℕ → ℝ) (ϖ : ℝ) (_W : ChartWeights G v a (b - a) ϖ 0 n Cw),
     ∀ {X : Type y} [AddCommGroup X] [Module ℝ X]
       (Upre : X →ₗ[ℝ] (∀ i, PlaneHk Set.univ (K i) (h i)))
@@ -118,9 +113,14 @@ theorem following_actual_endpoint_energy
   intro α q Λ m Φ hφ tS tZ Cpad Cage Npad l₀ P ν e ρ hν hρ hρe heE
     ι _ h _ _ _ _ _ _ P' Ctx F π hπ K hK actual B hB hprep hcover hmeas hwmeas henv
     hnext a b θ hsub hrow hcol H hdepth hdesc ζ Bcover g g0 strain B₀ lam Cb qJ CG y₀ cov hΛ
-    hζ hab ic hwindow hqJ hg4 hD yc G v r σ A he htorus Nperiod hperiod
-    s hα0 hα1 hs0 hs1 hq hseq hm ha tp htp htime hblock hΛ1 seed yc0 S
+    hζ hab ic hwindow hqJ hg4 hD yc G v r σ he htorus Nperiod hperiod
+    s hα0 hα1 hs0 hs1 hq hseq hm ha tp htp htime hblock hΛ1 seed yc0
     n Cw ϖ W X _ _ Upre hUinit Uphys Uwphys hphysical htrace Cjet Cactual ξ t ht
+  let A := preparationReferenceCellSourceCoefficient F hφ σ
+    ν e (ocEpsilon q Λ (m - 1)) actual K yc
+  let S := preparationReferenceCellTransitionFamilyLinearMap hprep hcover
+    (Construction.Stream.ocTauPP_pos hΛ1).le ha K (fun i => by have hh := hK i; omega)
+    σ hnext (ocEpsilon q Λ m) (Construction.Stream.ocEpsilon_pos hΛ1).ne' yc0 yc tp htp
   let U := fun i => preparationWindowReferenceCellNativeCurve hprep hcover σ hnext ha
     (K i) (by have hh := hK i; omega) ν (ocEpsilon q Λ m)
     (Construction.Stream.ocEpsilon_pos hΛ1).ne' yc (Uphys ξ i)

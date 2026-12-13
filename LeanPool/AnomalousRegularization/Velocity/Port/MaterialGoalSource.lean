@@ -993,33 +993,6 @@ def materialIterateGradientEntry (b : ℝ → Vec 2 → Vec 2) (ell : ℕ)
   constructionMaterialIterate b ell
     (fun r x => fderiv ℝ (F r) x (basisVec j) i)
 
-/-- `p.material.goal` in coordinate Fréchet-derivative form at one scale.
-The exponents use the relation `β = 1 + α`. The second line is stated
-on its defined range `n ≥ 1`, since the display `∇^(n-1)` is undefined
-at `n = 0`. -/
-structure PMaterialGoalSourceData {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
-    (D : JetRecursionData α s q Λ ζ) (Φ : ℕ → ℝ → Vec 2 → ℝ)
-    (Cmat : ℝ) (m : ℕ) : Prop where
-  constant_ge_one : 1 ≤ Cmat
-  velocity_material_bound : ∀ n ell : ℕ,
-    1 ≤ n + ell → n + ell ≤ AVenhance.Nstar (1 + α) → ∀ t : ℝ, ∀ x : Vec 2,
-      ∀ J : Fin n → Fin 2,
-        ‖iteratedFDeriv ℝ n
-          (materialIterateVector (streamVel (Φ m)) ell (streamVel (Φ m)) t)
-          x (fun k => basisVec (J k))‖ ≤
-            Cmat * D.epsilon m ^ ((1 + α) - 1) *
-              (D.epsilon m ^ ((1 + α) - 2)) ^ ell *
-              (D.epsilon m)⁻¹ ^ n
-  gradient_material_bound : ∀ n ell : ℕ,
-    1 ≤ n → n + ell ≤ AVenhance.Nstar (1 + α) → ∀ t : ℝ, ∀ x : Vec 2,
-      ∀ i j : Fin 2, ∀ J : Fin (n - 1) → Fin 2,
-        ‖iteratedFDeriv ℝ (n - 1)
-          (materialIterateGradientEntry (streamVel (Φ m)) ell
-            (streamVel (Φ m)) i j t) x (fun k => basisVec (J k))‖ ≤
-              Cmat * D.epsilon m ^ ((1 + α) - 2) *
-                (D.epsilon m ^ ((1 + α) - 2)) ^ ell *
-                (D.epsilon m)⁻¹ ^ (n - 1)
-
 /-- Iteration of an ordinary time derivative, for the displayed
 `∂ₜ^ell` in `c.material.goal`. -/
 def iteratedTimeDerivative {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] :
@@ -1036,8 +1009,7 @@ noncomputable def inverseJacobianPulledBack {α s q : ℝ} {Λ : ℕ} {ζ : ℝ 
   Section2FlowIdentities.constructionFlowInvJacobian D hseq m r s
     (Section2FlowIdentities.constructionFlow D hseq m (s + r) x s)
 
-/-- `c.material.goal` in componentwise form at one scale. Its quantitative
-input is recorded separately from `PMaterialGoalSourceData`. -/
+/-- `c.material.goal` in componentwise form at one scale. -/
 structure CMaterialGoalSourceData {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
     (D : JetRecursionData α s q Λ ζ) (Φ : ℕ → ℝ → Vec 2 → ℝ)
     (hseq : AVRegularity.IsOCStreamSeq α q Λ ζ Φ)

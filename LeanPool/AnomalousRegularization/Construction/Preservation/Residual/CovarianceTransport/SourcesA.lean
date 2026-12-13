@@ -1037,30 +1037,6 @@ end
 end
 
 section
-/-! Jet-level coefficients. A coefficient that is a continuous linear map on the whole `m`-jet
-space has uniform window data in the sense of `NativeUniformCoeff` when it is smooth, periodic,
-jointly continuous on the window and has constant spatial jet bounds (`JetCoeff`); its word
-coefficients, the images under fixed linear maps, then have `NativeUniformCoeff`. -/
-@[expose] public noncomputable section
-open MeasureTheory Homogenization Set AVenhance AVRegularity AVRegularity.Sobolev
-open scoped ContDiff
-namespace AVRegularity.Construction.Preservation.Residual.CovarianceTransport
-
-/-- Uniform window data of a coefficient with values in the continuous linear maps of a normed
-space (the jet space): smooth, periodic, jointly continuous on the window, constant jet bounds. -/
-structure JetCoeff {E W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup W] [NormedSpace ℝ W] (a b : ℝ) (K : ℕ) (A : ℝ → Vec 2 → E →L[ℝ] W) :
-    Prop where
-  smooth : ∀ t ∈ Icc a b, ContDiff ℝ (K : ℕ) (A t)
-  periodic : ∀ t ∈ Icc a b, IsZ2Periodic (A t)
-  continuous : Continuous (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => A z.1.1 z.1.2)
-  bound : ∀ n ≤ K, ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x, ‖iteratedFDeriv ℝ n (A t) x‖ ≤ C
-
-end AVRegularity.Construction.Preservation.Residual.CovarianceTransport
-end
-end
-
-section
 /-! Source budgets, part A: the macro flux and the macro residual at the orders the lift needs,
 and the lift budget from the jet statement of the glued lift. -/
 @[expose] public noncomputable section

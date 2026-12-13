@@ -96,8 +96,8 @@ Conditional assemblies:
 * `entryTerminalPreparation`: `entry_terminal_preparation` (the text copy
   `EntryTerminal.Route.PreparationStatement`), proved: `preparation_of_seam` at
   `cycleSeamStatement_of_quietMarginDatum quietMarginDatum`.
-* `entryWeak`: `entry_weak` in the text copy
-  `EntryTerminal.Assembly.EntryWeakStatement`.
+* `entryWeak`: `entry_weak` in the shared statement
+  `WeakEntryProofs.Assembly.EntryWeakStatement`.
 * `entryTerminalOfWeak_of_errorEnergy'`: `entry_terminal_of_weak` from the error energy bound
   (`entry_terminal_error_energy`, text copy `EntryTerminal.Route.ErrorEnergyStatement`) alone:
   `entry_terminal_of_weak_of_route` with the preparation above and the thirteen proved route
@@ -116,9 +116,9 @@ theorem entryTerminalPreparation : EntryTerminal.Route.PreparationStatement :=
   EntryTerminal.Route.preparation_of_seam
     (CycleWords.Seam.cycleSeamStatement_of_quietMarginDatum CycleWords.Seam.quietMarginDatum)
 
-/-- `entry_weak` in the text copy of the entry-terminal assembly. -/
-theorem entryWeak : EntryTerminal.Assembly.EntryWeakStatement :=
-  fun α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ => Providers.entry_weak α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ
+/-- The weak-entry theorem used by the terminal assembly. -/
+theorem entryWeak : WeakEntryProofs.Assembly.EntryWeakStatement :=
+  Providers.entry_weak
 
 /-- **`entry_terminal_of_weak` from the error energy bound alone.** -/
 theorem entryTerminalOfWeak_of_errorEnergy' (h9 : EntryTerminal.Route.ErrorEnergyStatement) :

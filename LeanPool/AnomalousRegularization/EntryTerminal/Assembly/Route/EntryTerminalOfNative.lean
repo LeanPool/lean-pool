@@ -94,14 +94,10 @@ theorem entryTerminalOfWeak_of_native (hN : NativeTemporalRepresentativesStateme
 `entry_terminal` (its text copy) depends only on `NativeTemporalRepresentativesStatement`
 (`entryTerminalOfWeak_of_native`). -/
 
-/-- The text copy of `entry_weak` holds (`entry_weak`). -/
-theorem entryWeak_copy : Assembly.EntryWeakStatement :=
-  Providers.entry_weak
-
 /-- **The full terminal entry from the native temporal representatives.** -/
 theorem entryTerminal_of_native (hN : NativeTemporalRepresentativesStatement) :
     Assembly.EntryTerminalStatement :=
-  Assembly.entry_terminal_of_ingredients entryWeak_copy (entryTerminalOfWeak_of_native hN)
+  Assembly.entry_terminal_of_ingredients Providers.entry_weak (entryTerminalOfWeak_of_native hN)
 
 end AVRegularity.EntryTerminal.Route
 end

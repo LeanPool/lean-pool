@@ -6,6 +6,7 @@ Authors: Scott Armstrong and Vlad Vicol
 -- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
+import LeanPool.AnomalousRegularization.Construction.Preservation.RetainedEnergy.Contracts
 public import LeanPool.AnomalousRegularization.Construction.Preservation.Assembly.SuccessorResidualIdentitiesOfIngredients
 import LeanPool.AnomalousRegularization.Construction.Preservation.FullLift.NativeChartDiagonalRegularity
 import LeanPool.AnomalousRegularization.Construction.Preservation.FullLift.KernelRegularizerScalarTransfer
@@ -31,6 +32,7 @@ open MeasureTheory Homogenization AVenhance AVRegularity.Sobolev Filter Topology
 namespace AVRegularity.Construction.Preservation.Assembly
 
 open AVRegularity.Construction.Preservation.FullLift
+open RetainedEnergy
 
 private theorem retained_absorption_threshold {q τ : ℝ} {Λ : ℕ}
     (hq : 1 < q) (hΛ : 128 ≤ Λ) (hτ : 0 < τ) (A CI : ℝ) :
@@ -48,48 +50,6 @@ private theorem retained_level_thresholds (mc mr md mo ma mExist mEnergy j₀ m 
     mc ≤ m ∧ mr ≤ m ∧ md ≤ m ∧ mo + 1 ≤ m - 1 ∧ ma ≤ m ∧
       mExist ≤ m ∧ mEnergy ≤ m ∧ j₀ ≤ m ∧ j₀ ≤ m - 1 ∧ 2 ≤ m ∧ 1 ≤ m - 1 := by
   omega
-
-private def RetainedCertificatesAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 → ℝ) (hφ₀ :
-  Integrable φ₀)
-    (bw Ce τe : ℝ) (kS : InvConsts) (r₀ D₀ H J N p nk npad sX sZ : ℕ) (σ₀ : ℝ)
-    (kI : InvConsts) (CI Cw : ℝ) (j₀ : ℕ) (mStar : ℕ) : Prop :=
-  ∀ (D : OCData), D.α = α → D.q = q → D.Λ = Λ → D.ζ = ζ → IsOCStreamSeq α q Λ ζ D.Φ →
-    ∀ (M : ℕ), IsOCBandChain α q Λ ζ M D.κ → D.term = M → ∀ Mnat : ℕ, M ≤ Mnat →
-    ∀ (law : BirthLaw),
-      IsSuccessorLaw α q s (wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card law →
-    ∀ {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
-      [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
-      [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
-      (seedK freshK : ℕ → KernelSpec),
-      (∀ b', 1 ≤ b' → b' < M → IsFreshKernel D kI.cr σ₀ nk.toPNat' b' (freshK b')) →
-    ∀ (seed : GenStage D hr (succSchedD D₀ N p (H + 1)) bw j₀) (n : ℕ) (tS tf : ℝ),
-      IsGeneratedSeed law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀
-        Mnat kS seed n tS tf Ce τe r₀ D₀ →
-    ∀ (m : ℕ), mStar ≤ m → m ≤ n → n < M →
-    ∀ tA : ℝ, tS ≤ tA →
-    ∀ (G G' : GenStage D hr (succSchedD D₀ N p (H + 1)) bw j₀),
-      IsCascadeStage D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
-        (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) seed G →
-      G.level = m →
-      IsStageInvariant law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
-        hφ₀ Mnat kI tA tf (CI * D.eps m ^ min (ocDelta α q / 4) τe)
-        (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
-      IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
-        (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-      let Gr := G'.retained m H J
-      Gr.IsNatural Mnat ∧ Gr.IsShiftInvariant ∧ Gr.IsSlotTransverse ∧
-        Gr.IsContextCertified kI ∧
-        markedLedger (Gr.mass law) (Gr.marker law) Gr.fam ≤
-          CI * D.eps (m - 1) ^ min (ocDelta α q / 4) τe ∧
-        (∀ v u (γ : Gr.fam.Γ v u),
-          (Gr.kernelOf (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK
-            v u γ).width = (Gr.fam.identity v u γ).record.width ∧
-          ∀ ρ : ℝ, 0 < ρ → IsSpatialRegularizerTorus ρ 0
-            (succSchedD D₀ N p (H + 1)) (tA + 3 * ocTau α q Λ m) tf kI.cker
-            (Gr.kernelOf (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK
-              v u γ).width
-            (Gr.sysS (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK
-              φ₀ hφ₀ v u γ))
 
 private def RetainedProductionAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable
   φ₀)
@@ -141,74 +101,6 @@ private def RetainedProductionAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (�
       RetainedHigherValuesStatement (G'.retained m H J) Naux tp tf Y ∧
       RetainedReadoutBudgetStatement law G (G'.retained m H J) m p Naux N k hk
         (succEta0 α q s) kI.cr tp tf Cread Ain Y Yw
-
-private def UniformRecordLengths (α q : ℝ) (ζ : ℝ → ℝ) (Λ₀ : ℕ) : Prop :=
-  ∀ (hr : ℕ → Type) [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)],
-    ∀ D : OCData, D.α = α → D.q = q → D.ζ = ζ → Λ₀ ≤ D.Λ →
-    IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
-    ∀ (Dm : ℕ) (bw : ℝ) (j₀ : ℕ) (Mn : SuccMenu)
-      (Cw cr σ₀ η₀ : ℝ) (N p : ℕ), cr ≤ 1 →
-    ∀ seed G : GenStage D hr Dm bw j₀,
-    seed.HasTags (succProvParams D Cw cr σ₀ η₀ N p) →
-    (∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
-      (seed.fam.identity v u γ).record.length ≤ D.eps seed.level) →
-    seed.level ≤ D.term →
-    IsCascadeStage D (succProvParams D Cw cr σ₀ η₀ N p) Mn seed G → 1 ≤ G.level →
-    ∀ v u (γ : G.fam.Γ v u), 1 ≤ (G.fam.identity v u γ).record.birthExcess →
-      (G.fam.identity v u γ).record.length ≤ D.eps G.level
-
-private def EnhancedRadiusAt (α q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (c₀ cr : ℝ) (m₀ : ℕ) : Prop :=
-  ∀ D : OCData,
-      D.α = α → D.q = q → D.Λ = Λ → D.ζ = ζ →
-      IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
-    ∀ m : ℕ, m₀ ≤ m → m ≤ D.term → rhoEnh D cr m ≤ rhoStar D c₀ (m - 1)
-
-private def EnhancedDriftAt (α q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (cr : ℝ) (m₀ : ℕ) : Prop :=
-  ∀ Φ : ℕ → ℝ → Vec 2 → ℝ,
-        IsOCStreamSeq α q Λ ζ Φ → ∀ M : ℕ, ∀ κ : ℕ → ℝ,
-        IsOCBandChain α q Λ ζ M κ → ∀ m : ℕ, m₀ ≤ m → m ≤ M →
-        let ρ := cr * Real.sqrt (κ (m - 1) * ocTauPP α q Λ m)
-        0 < κ (m - 1) ∧ 0 < ρ ∧
-        1024 * ρ / ocEpsilon q Λ (m - 1) ≤ 1 / 2 ∧
-        (Buffer.actualDriftJetConstant * ocA α q Λ (m - 1)) * 1024 * ρ ^ 2 ≤
-          κ (m - 1) / 8 ∧
-        ∀ t : ℝ, ∀ j : ℕ, 1 ≤ j → ∀ x : Vec 2,
-          ‖coefficientDerivativeArray (driftCoefficient (streamVel (Φ (m - 1)) t)) j x‖ ≤
-            (Buffer.actualDriftJetConstant * ocA α q Λ (m - 1)) *
-              1024 ^ j * (j.factorial : ℝ) *
-                (ocEpsilon q Λ (m - 1)) ^ ((1 : ℤ) - j)
-
-private def NativeKernelOperatorsAt (α q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (bw : ℝ) (n Dm : ℕ)
-    (c : ℕ → ℝ) (A : ℝ) (m₀ : ℕ) : Prop :=
-  ∀ (hr : ℕ → Type) [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
-        [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)]
-        [∀ r, BorelSpace (hr r)] [∀ r, CompleteSpace (hr r)],
-      ∀ D : OCData, D.α = α → D.q = q → D.Λ = Λ → D.ζ = ζ →
-      IsOCStreamSeq α q Λ ζ D.Φ → ∀ (j₀ M : ℕ) (G : GenStage D hr Dm bw j₀) (k : InvConsts),
-      G.IsContextCertified k → G.IsNatural M → G.IsShiftInvariant → m₀ + 1 ≤ G.level →
-      ∀ (_hi : 1 ≤ G.level) (_hj : j₀ ≤ G.level),
-      0 < D.eps (G.level - 1) → 0 < D.eps G.level → 0 < D.kap G.level →
-      G.IsSlotTransverse → (∀ v : CompIn G.comps, 0 ≤ compReserve k v.1) →
-      (∀ v : CompIn G.comps, compReserve k v.1 ≤ 2) →
-      ∀ (P : ProvParams) (seedK freshK : ℕ → KernelSpec),
-      (∀ v u γ, (G.kernelOf P seedK freshK v u γ).width = (G.fam.identity v u γ).record.width) →
-      ∀ (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (a b ρ Sbound : ℝ) (π marker : CompIn G.comps → ℝ),
-      a ≤ b → 0 < ρ → ρ ≤ D.eps (G.level - 1) → ρ ≤ D.eps G.level →
-      (∀ v u (γ : G.fam.Γ v u), 3 ≤ (G.fam.identity v u γ).maxOrder →
-        (G.fam.identity v u γ).record.length ≤ D.eps (G.level - 1)) →
-      (∀ v, 0 < π v) → (∀ v, 0 < marker v) → markedLedger π marker G.fam ≤ Sbound →
-      A * Sbound ≤ 1 / 8 →
-      (∀ v u γ, IsSpatialRegularizerTorus ρ 0 Dm a b c
-        (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ)) →
-      ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = marker →
-      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-          (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ (D.kap G.level) n Dm,
-        R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-          (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1) ∧
-        R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-          ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
-        R.S = G.sysS P seedK freshK φ₀ hφ₀ ∧ R.π = (fun v => π v / w v ^ 2) ∧
-        R.r = (fun v u γ => (G.kernelOf P seedK freshK v u γ).width) ∧ R.c = c ∧ R.θ = A * Sbound
 
 private def RetainedAnalyticTailStatement : Prop :=
   ∀ {α s q : ℝ}, 0 < α → 0 < s → IsAdmissibleQ α s q → ∀ (Λ : ℕ) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable
@@ -537,8 +429,7 @@ theorem retained_production_bundle_of_certificates {α s q : ℝ}
   have hc := hc0.2
   refine (uniform_cascade_record_length hα₀ hα₁ hs₀ hs₁ hq hζ).elim fun Λl hl0 => ?_
   have hΛl := hl0.1
-  have hlength := hl0.2
-  change UniformRecordLengths α q ζ Λl at hlength
+  have hlength : UniformRecordLengths α q ζ Λl := hl0.2
   refine (uniform_enhanced_radius_le_parent_molecular hα₀ hα₁ hs₀ hs₁ hq hζ).elim
     fun Λr hr0 => ?_
   have hΛr := hr0.1
@@ -571,9 +462,9 @@ theorem retained_production_bundle_of_certificates {α s q : ℝ}
   refine (hc kI hkI).elim fun CIthr h1 => h1.elim fun Cwthr hc => ?_
   refine ⟨CIthr, Cwthr, ?_⟩
   intro CI Cw j₀ hledger hstart k hk CQ Cpr mExist mEnergy hmExist hmEnergy
-  refine (hc CI Cw j₀ hledger hstart).elim fun mc hc => ?_
-  change RetainedCertificatesAt α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk npad sX sZ
-    σ₀ kI CI Cw j₀ mc at hc
+  refine (hc CI Cw j₀ hledger hstart).elim fun mc
+    (hc : RetainedCertificatesAt α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk npad sX sZ
+      σ₀ kI CI Cw j₀ mc) => ?_
   obtain ⟨hc0I, hcrI, hprod⟩ := Buffer.invariantAdmissible_molecular_parameters hkI
   have hc0pos : 0 < kI.c₀ := hc0I.symm ▸ hc₀
   have hc0le : kI.c₀ ≤ 1 := hc0I.symm ▸ hc₀upper.trans (min_le_right _ _)
@@ -583,18 +474,16 @@ theorem retained_production_bundle_of_certificates {α s q : ℝ}
     Buffer.preparation_schedule_order_ge_two D₀ N p H
   refine (hradius Λ (by omega) kI.c₀ kI.cr hc0pos hcrpos).elim fun mr hr1 => ?_
   have hmr := hr1.1
-  have hradius := hr1.2
-  change EnhancedRadiusAt α q ζ Λ kI.c₀ kI.cr mr at hradius
+  have hradius : EnhancedRadiusAt α q ζ Λ kI.c₀ kI.cr mr := hr1.2
   refine (hdrift Λ (by omega) kI.cr hcrpos).elim fun md hd1 => ?_
-  have hdrift := hd1.2
-  change EnhancedDriftAt α q ζ Λ kI.cr md at hdrift
+  have hdrift : EnhancedDriftAt α q ζ Λ kI.cr md := hd1.2
   let c : ℕ → ℝ := fun j => max (kI.cker j) 0
   refine (uniform_native_kernel_operator_of_certificates
     α s q hα₀ hα₁ hs₀ hs₁ hq Λ h128 ζ hζ bw hbw Naux
     (succSchedD D₀ N p (H + 1)) hDm c (fun _ _ => le_max_right _ _)).elim fun A hA1 =>
     hA1.2.elim fun mo hmo1 => ?_
-  have hop := hmo1.2
-  change NativeKernelOperatorsAt α q ζ Λ bw Naux (succSchedD D₀ N p (H + 1)) c A mo at hop
+  have hop : NativeKernelOperatorsAt α q ζ Λ bw Naux (succSchedD D₀ N p (H + 1)) c A mo :=
+    hmo1.2
   have hδ : 0 < ocDelta α q := (Scales.admissible_exponent_facts hα₀ hα₁ hs₀ hs₁ hq).2.1
   have hτ : 0 < min (ocDelta α q / 4) τe := lt_min (div_pos hδ (by norm_num)) hτe
   refine (retained_absorption_threshold hq.1 h128 hτ A CI).elim fun ma habs => ?_

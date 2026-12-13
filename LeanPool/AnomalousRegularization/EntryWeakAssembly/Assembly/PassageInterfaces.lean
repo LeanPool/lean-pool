@@ -23,36 +23,6 @@ namespace AVRegularity.WeakEntryProofs.Assembly
 open Homogenization MeasureTheory AVRegularity.Sobolev AVenhance AVRegularity.EntryWeakProofs
 open AVRegularity.CycleComparison.Lift
 
-/-- One actual previous weak passage, with precisely the hypotheses of the native lift API. -/
-structure NativePassageContext where
-  /-- The Obukhov–Corrsin construction data used in the weak stage. -/
-  D : OCData
-  /-- Common derivative order of the generated components. -/
-  Dm : ℕ
-  /-- Bandwidth used in the common carrier construction. -/
-  bw : ℝ
-  /-- Starting generation of the carrier construction. -/
-  j₀ : ℕ
-  /-- The incoming generated stage of the actual weak passage. -/
-  G : GenStage D ScalarH Dm bw j₀
-  /-- The outgoing generated stage of the actual weak passage. -/
-  G' : GenStage D ScalarH Dm bw j₀
-  /-- The provenance parameters of the stage and its coefficients. -/
-  P : ProvParams
-  /-- The weak menu specifying jet orders and terminal level. -/
-  Mn : WeakMenu
-  /-- The radius of the weak kernels used across the passage. -/
-  rW : ℝ
-  /-- The input derivative reserve required by this passage. -/
-  Din : ℕ
-  passage : IsWeakPassage D P Mn rW Din G G'
-  tags : G'.HasTags P
-  q_gt_one : 1 < D.q
-  base_ge : 128 ≤ D.Λ
-  profile : IsFastProfile D.ζ
-  band : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ
-  carrier_small : bw ≤ 1 / 10000
-
 /-- Construction data before all thresholds. -/
 structure WeakCoefficientBase where
   /-- The Hölder exponent of the drift. -/

@@ -315,8 +315,6 @@ theorem sourceNativeFamily_timeRegularity_of_alignment {a b : ℝ} (hab : a ≤ 
       =ᵐ[volume.restrict (Set.Icc a b)] fun t => hilbertProjection (E := h j) N
         (planeHkValueOperator (E := h j) (K j + 1) (weakHighCarrier (h := h) K a b W j t))) :
     let Cc := sourceProjectedCoefficients (h := h) a b ρ hρ v hv V hV hbv K D A hAc hAf
-    let _hc := sourceProjectedCoefficients_isMeasurable (h := h) a b ρ hρ v hv hvm V hV hbv K D A
-      hAc hAf hAm
     let U := fun j => weakHighCarrierTimeCLM (h := h) K a b j W
     let Φ := fun j => (hF j).toLp (F j)
     let RF := fun j => (planeResidualFluxTime (h := h) hab ρ hρ K D A hAc hAf hAm U Φ N j :
@@ -329,7 +327,9 @@ theorem sourceNativeFamily_timeRegularity_of_alignment {a b : ℝ} (hab : a ≤ 
       (∀ᵐ t ∂volume, t ∈ Set.Icc a b → HasDerivAt (extendCurve hab qN)
         (projectedOperator (Cc.reindex (clampPoint a b hab)) N ν t (extendCurve hab qN t) +
           projectedSource N RF Rg t) t) := by
-  intro Cc hc U Φ RF Rg qN
+  intro Cc U Φ RF Rg qN
+  have hc := sourceProjectedCoefficients_isMeasurable (h := h) a b ρ hρ v hv hvm V hV hbv
+    K D A hAc hAf hAm
   have he := sourceNativeFamily_residualRhs_of_alignment (h := h) hab ρ hρ v hv V hV hbv K D A hAc
     hAf hvm hAm
     Kmax hK strain B lam hstrain hB hlam hjets W hW ν F hF g N (extendCurve hab qN) hq
@@ -393,8 +393,6 @@ theorem planeWeakSolution_nativeFamily_timeRegularity {a b : ℝ} (hab : a ≤ b
     (hsol : IsCoupledWeakSolutionPlane ν a b v D K A f F g u w) (N : ℕ) :
     let W := planeCarrierHighTime (h := h) K a b w hsol.2.1
     let Cc := sourceProjectedCoefficients (h := h) a b ρ hρ v hv V hV hbv K D A hAc hAf
-    let _hc := sourceProjectedCoefficients_isMeasurable (h := h) a b ρ hρ v hv hvm V hV hbv K D A
-      hAc hAf hAm
     let U := fun j => weakHighCarrierTimeCLM (h := h) K a b j W
     let Φ := fun j => (hF j).toLp (F j)
     let RF := fun j => (planeResidualFluxTime (h := h) hab ρ hρ K D A hAc hAf hAm U Φ N j :
@@ -407,7 +405,7 @@ theorem planeWeakSolution_nativeFamily_timeRegularity {a b : ℝ} (hab : a ≤ b
       (∀ᵐ t ∂volume, t ∈ Set.Icc a b → HasDerivAt (extendCurve hab qN)
         (projectedOperator (Cc.reindex (clampPoint a b hab)) N ν t (extendCurve hab qN t) +
           projectedSource N RF Rg t) t) := by
-  intro W Cc hc U Φ RF Rg qN
+  intro W Cc U Φ RF Rg qN
   have hq := fun i => planeWeakSolution_nativeFamily_alignment_ae (h := h) hab ρ hρ v hv V hV hbv K
     D A hAc hAf hvm hAm
     Kmax hK strain B lam hstrain hB hlam hjets ν F hF g hg f u w hsol N i

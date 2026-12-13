@@ -7,7 +7,7 @@ Authors: Scott Armstrong and Vlad Vicol
 module
 
 import LeanPool.AnomalousDiffusion.AVenhance.Infra.Parabolic.WeakUniqueness.DivergenceFreeEnergy
-public import LeanPool.AnomalousRegularization.Statements.Definitions.IsWindowTestFunction
+public import LeanPool.AnomalousRegularization.Statements.Definitions.IsWeakSolutionOnGrad
 public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Roots.L2NormSq
 public import Mathlib.Order.CompletePartialOrder
 public import LeanPool.AnomalousDiffusion.AVenhance.Statements.Roots.IsPeriodicH1With
@@ -645,25 +645,7 @@ so `IsWeakSolutionOn` is, by definition, the existence of such a `Dθ`. The expl
 form is the one the energy tools consume, since the dissipation integral involves `Dθ`. -/
 
 /-- `IsWeakSolutionOn` with the gradient field `Dθ` as a parameter. -/
-def IsWeakSolutionOnWith (b : ℝ → Vec 2 → Vec 2) (κ t₁ t₂ : ℝ) (f : Vec 2 → ℝ)
-    (θ : ℝ → Vec 2 → ℝ) (Dθ : ℝ → Vec 2 → Vec 2) : Prop :=
-  (∀ t ∈ Set.Icc t₁ t₂, IsZ2Periodic (θ t) ∧ MemL2On unitCube (θ t)) ∧
-    (∃ C : ℝ, ∀ t ∈ Set.Icc t₁ t₂, l2NormSq (θ t) ≤ C) ∧
-    MemLp (fun p : ℝ × Vec 2 => θ p.1 p.2) 2
-      (volume.restrict (Set.Ioo t₁ t₂ ×ˢ unitCube)) ∧
-    (∀ i : Fin 2, MemLp (fun p : ℝ × Vec 2 => Dθ p.1 p.2 i) 2
-      (volume.restrict (Set.Ioo t₁ t₂ ×ˢ unitCube))) ∧
-    (∀ᵐ t ∂(volume.restrict (Set.Ioo t₁ t₂)), IsPeriodicH1With (θ t) (Dθ t)) ∧
-    Integrable (fun p : ℝ × Vec 2 => vecDot (b p.1 p.2) (Dθ p.1 p.2))
-      (volume.restrict (Set.Ioo t₁ t₂ ×ˢ unitCube)) ∧
-    (∀ ψ : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → IsZ2Periodic ψ →
-      ContinuousOn (fun t => ∫ x in unitCube, θ t x * ψ x) (Set.Icc t₁ t₂)) ∧
-    (∀ φ : ℝ → Vec 2 → ℝ, IsWindowTestFunction t₂ φ →
-      ∫ p in Set.Ioo t₁ t₂ ×ˢ unitCube,
-        (-(θ p.1 p.2) * deriv (fun s => φ s p.2) p.1
-          + vecDot (b p.1 p.2) (Dθ p.1 p.2) * φ p.1 p.2
-          + κ * vecDot (Dθ p.1 p.2) (spaceGrad (φ p.1) p.2))
-        = ∫ x in unitCube, f x * φ t₁ x)
+abbrev IsWeakSolutionOnWith := IsWeakSolutionOnGrad
 
 end AVRegularity.Applications
 end
