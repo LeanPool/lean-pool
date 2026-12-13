@@ -153,7 +153,7 @@ def vagueProductReadoutFlat {ι X : Type*} [TopologicalSpace X] [MeasurableSpace
 /-- Every finite family of compact-test integrals is continuous on the countable product of vague
 measure spaces. -/
 theorem continuous_finite_vagueProductReadoutFlat {ι X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     (s : Finset (ι × ((ℕ × ℕ) ⊕ ℕ))) :

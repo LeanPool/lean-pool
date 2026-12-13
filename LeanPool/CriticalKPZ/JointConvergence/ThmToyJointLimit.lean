@@ -350,7 +350,7 @@ private theorem exists_kpzRegularizedReversed_test_L2_limit
     intro hsu
     exact (hZ.1 s u hsu.1 hsu.2).comap_le
   obtain ⟨X, hXm, hRate⟩ :=
-    @exists_L2_limit_of_log_cauchy_ae_representatives Ω mΩ (shfSigma Z) hm P inferInstance
+    @exists_L2_limit_of_log_cauchy_ae_representatives Ω mΩ (shfSigma Z) hm P
       Y C δ₁ hC hrep hmem hCauchyY
   refine ⟨X, hXm, ?_, ?_⟩
   · intro δ hδ

@@ -32,7 +32,7 @@ namespace Critical2DKPZ.RandomMeasure
 mass of any compact window containing its support. -/
 theorem vague_test_pairing_abs_le_window_mass {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [T2Space X] [LocallyCompactSpace X]
+    [T2Space X]
     (K : CompactExhaustion X)
     (μ : PositiveRadonMeasure X) (n : ℕ) (f : C_c(X, ℝ))
     (hf : tsupport (f : X → ℝ) ⊆ K n) :
@@ -55,7 +55,7 @@ theorem vague_test_pairing_abs_le_window_mass {X : Type*}
 countable compact-test family converges. -/
 theorem exists_strictMono_subseq_countableReadout_tendsto {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     (μ : ℕ → PositiveRadonMeasure X)
     (hmass : ∀ k : ℕ, ∃ C : ℝ, ∀ n : ℕ,
@@ -177,7 +177,7 @@ noncomputable def vagueLimitValue {X : Type*}
 /-- The selected subsequence of test pairings converges to the limiting functional. -/
 theorem tendsto_vagueLimitValue {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     (μ : ℕ → PositiveRadonMeasure X)
     (hmass : ∀ k : ℕ, ∃ C : ℝ, ∀ n : ℕ,
@@ -191,7 +191,7 @@ theorem tendsto_vagueLimitValue {X : Type*}
 /-- The pointwise limit of vague pairings is a linear functional on `C_c`. -/
 noncomputable def vagueLimitLinearMap {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     (μ : ℕ → PositiveRadonMeasure X)
     (hmass : ∀ k : ℕ, ∃ C : ℝ, ∀ n : ℕ,
@@ -228,7 +228,7 @@ noncomputable def vagueLimitLinearMap {X : Type*}
 /-- The limit functional is positive, so Riesz representation applies. -/
 noncomputable def vagueLimitPositiveLinearMap {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     (μ : ℕ → PositiveRadonMeasure X)
     (hmass : ∀ k : ℕ, ∃ C : ℝ, ∀ n : ℕ,

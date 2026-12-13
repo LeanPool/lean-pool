@@ -52,7 +52,7 @@ instance instVagueTopology (X : Type*) [TopologicalSpace X] [MeasurableSpace X]
 
 /-- The vague test pairing is continuous. -/
 theorem continuous_vaguePairing {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] [LocallyCompactSpace X] [T2Space X] (f : C_c(X, ℝ)) :
+    (f : C_c(X, ℝ)) :
     Continuous (fun μ : PositiveRadonMeasure X => vaguePairing μ f) := by
   have h : Continuous (fun μ : PositiveRadonMeasure X => fun g : C_c(X, ℝ) =>
       vaguePairing μ g) := continuous_induced_dom
@@ -61,7 +61,7 @@ theorem continuous_vaguePairing {X : Type*} [TopologicalSpace X] [MeasurableSpac
 /-- Vague convergence is equivalent to convergence of every compactly supported continuous test
 pairing. -/
 theorem tendsto_vague_iff_forall_test {X : Type*} [TopologicalSpace X]
-    [MeasurableSpace X] [OpensMeasurableSpace X] [LocallyCompactSpace X] [T2Space X]
+    [MeasurableSpace X]
     {ι : Type*} {l : Filter ι} (μ : ι → PositiveRadonMeasure X)
     (ν : PositiveRadonMeasure X) :
     Tendsto μ l (𝓝 ν) ↔ ∀ f : C_c(X, ℝ),

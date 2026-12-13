@@ -31,7 +31,7 @@ namespace Critical2DKPZ.SHF.Tsai
 /-- The literal signed chain moment identity on arbitrary `L²` endpoint representatives,
 including almost-sure inner integrability and integrability of the product moment. -/
 theorem integral_prod_chainProduct_eq {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P] (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
+    (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
     (B : ℕ → Ω → Measure (Plane × Plane)) (hB : ∀ k ≤ K, HasDeltaBoseMoments θ (τ k) P (B k))
     (hind : iIndepFun (fun k : Fin (K + 1) => B k) P)
     {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 4) (w : Fin n → ℕ → ℕ → Plane → ℝ)

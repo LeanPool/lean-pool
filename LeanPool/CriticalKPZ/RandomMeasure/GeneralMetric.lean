@@ -309,7 +309,7 @@ theorem vagueMetricSpaceOnVagueTopology_topology {X : Type*}
 space are separable for the vague topology. -/
 theorem vagueSeparableSpace {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] :
     @SeparableSpace (PositiveRadonMeasure X) (vagueTopology X) := by
   let _ : SecondCountableTopology (PositiveRadonMeasure X) :=

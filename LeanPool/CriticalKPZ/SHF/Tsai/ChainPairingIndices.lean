@@ -28,7 +28,7 @@ namespace Critical2DKPZ.SHF.Tsai
 
 section Indexed
 
-variable {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+variable {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
   (B : ℕ → Ω → Measure (Plane × Plane)) (hB : ∀ k ≤ K, HasDeltaBoseMoments θ (τ k) P (B k))
   (hind : iIndepFun (fun k : Fin (K + 1) => B k) P)
@@ -62,7 +62,7 @@ end Indexed
 /-- Finite arrays of independent moment blocks give integrable actual endpoint tests
 and `L⁴` pairings, at any independently chosen connector indices. -/
 theorem chainPairing_four_finiteBlocks {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P] (K : ℕ) (τ : Fin (K + 1) → ℝ)
+    {P : Measure Ω} (K : ℕ) (τ : Fin (K + 1) → ℝ)
     (hτ : ∀ i, 0 < τ i) (B : Fin (K + 1) → Ω → Measure (Plane × Plane))
     (hB : ∀ i, HasDeltaBoseMoments θ (τ i) P (B i)) (hind : iIndepFun B P)
     (u : ℕ → ℕ → Plane → ℝ) (hu : ∀ k, IsL2ApplicableMollifier (u k)) (q : ℕ → ℕ)

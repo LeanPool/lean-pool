@@ -74,7 +74,7 @@ theorem mem_locallyFiniteEvent_iff {Ω X : Type*}
 
 /-- The local-finiteness predicate of a measurable random measure is a measurable event. -/
 theorem measurableSet_isLocallyFiniteMeasure {Ω X : Type*}
-    [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (hF : Measurable F) :
     MeasurableSet {ω | IsLocallyFiniteMeasure (F ω)} := by
@@ -112,7 +112,7 @@ theorem measurable_locallyFiniteMeasureModification {Ω X : Type*}
 
 /-- On a locally finite value the canonical modification returns the original measure. -/
 theorem locallyFiniteMeasureModification_apply_of_isLocallyFinite {Ω X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (ω : Ω)
     (hF : IsLocallyFiniteMeasure (F ω)) :
@@ -152,8 +152,8 @@ theorem locallyFinite_locallyFiniteMeasureModification {Ω X : Type*}
 measures by replacing its non-locally-finite values with zero. -/
 @[expose]
 noncomputable def radonValuedModification {Ω X : Type*}
-    [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] [BorelSpace X] [T2Space X]
+    [TopologicalSpace X] [MeasurableSpace X]
+    [BorelSpace X] [T2Space X]
     [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (ω : Ω) :
     PositiveRadonMeasure X :=
@@ -192,7 +192,7 @@ theorem measurable_radonValuedModification {Ω X : Type*}
 Radon-valued modification agrees with it almost surely. -/
 theorem ae_eq_radonValuedModification {Ω X : Type*}
     [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] [BorelSpace X] [T2Space X]
+    [BorelSpace X] [T2Space X]
     [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (P : Measure Ω) (F : Ω → Measure X)
     (hLF : ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (F ω)) :
@@ -209,7 +209,7 @@ theorem ae_eq_radonValuedModification {Ω X : Type*}
 finite modification. -/
 theorem exists_measurable_locallyFinite_modification {Ω X : Type*}
     [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] [BorelSpace X] [T2Space X]
+    [BorelSpace X] [T2Space X]
     [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (P : Measure Ω) (F : Ω → Measure X)
     (hF : AEMeasurable F P) (hLF : ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (F ω)) :

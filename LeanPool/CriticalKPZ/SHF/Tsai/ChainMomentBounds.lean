@@ -32,7 +32,7 @@ namespace Critical2DKPZ.SHF.Tsai
 absolute value by the endpoint `L²` norms with one constant uniform in the mollifier index and
 tests. -/
 theorem exists_chainPairing_moment_bound {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P] (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
+    {P : Measure Ω} (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
     (B : ℕ → Ω → Measure (Plane × Plane)) (hB : ∀ k ≤ K, HasDeltaBoseMoments θ (τ k) P (B k))
     (hind : iIndepFun (fun k : Fin (K + 1) => B k) P)
     {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 4) (w : Fin n → ℕ → ℕ → Plane → ℝ)
@@ -65,7 +65,7 @@ theorem exists_chainPairing_moment_bound {θ : ℝ} {Ω : Type*} [MeasurableSpac
 /-- The chain pairing has an integrable second moment bounded by the squared endpoint `L²` norms,
 uniformly in the mollifier index. -/
 theorem exists_chainPairing_sq_bound {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P] (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
+    {P : Measure Ω} (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
     (B : ℕ → Ω → Measure (Plane × Plane)) (hB : ∀ k ≤ K, HasDeltaBoseMoments θ (τ k) P (B k))
     (hind : iIndepFun (fun k : Fin (K + 1) => B k) P)
     (w : ℕ → ℕ → Plane → ℝ) (hw : ∀ k, IsL2ApplicableMollifier (w k)) :

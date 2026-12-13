@@ -160,7 +160,7 @@ theorem exists_pos_sequence_tendsto_zero_below_prefix {R : ℕ → ℝ}
 /-- A diagonal positive sequence makes the expected local-energy increments summable on each
 fixed localizer, using only the two-parameter Cauchy hypothesis. -/
 theorem exists_sequence_expected_localizer_increment_bound
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (F : ℝ → Ω → Distr)
     (hC : ∀ a : ℝ, 0 < a → ∀ χ : TestFn, Tendsto
       (fun p : ℝ × ℝ =>

@@ -731,7 +731,7 @@ theorem iIndepFun_map_pairSwap {Ω ι : Type*} [MeasurableSpace Ω]
 /-- Equality of random-measure laws transfers almost-sure local finiteness. -/
 theorem ae_locallyFinite_of_map_eq {Ω Ω' X : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω'] [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (P : Measure Ω) (P' : Measure Ω')
     (F : Ω → Measure X) (F' : Ω' → Measure X) (hF : Measurable F) (hF' : Measurable F')
     (hLaw : P.map F = P'.map F') (hLF : ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (F ω)) :
@@ -1178,7 +1178,7 @@ theorem memLp_indicator_null {A : Set Plane} (hA0 : volume A = 0) :
 -/
 theorem ae_nullCoordinateMeasure_of_fdd {θ : ℝ} {D : Set ℝ}
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
+    {P : Measure Ω} {P' : Measure Ω'}
     {Z : ℝ → ℝ → Ω → Measure (Plane × Plane)}
     {Z' : ℝ → ℝ → Ω' → Measure (Plane × Plane)}
     (hZ : IsDenseSHF θ D P Z)

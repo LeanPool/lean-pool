@@ -27,7 +27,7 @@ namespace Critical2DKPZ.SHF.Tsai
 
 /-- Volume-equivalent endpoint tests give equal chain pairings almost surely. -/
 theorem ae_integral_chainProduct_congr {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P] (K : ℕ) (τ : ℕ → ℝ)
+    {P : Measure Ω} (K : ℕ) (τ : ℕ → ℝ)
     (hτ : ∀ k ≤ K, 0 < τ k) (B : ℕ → Ω → Measure (Plane × Plane))
     (hB : ∀ k ≤ K, HasDeltaBoseMoments θ (τ k) P (B k))
     (hind : iIndepFun (fun k : Fin (K + 1) => B k) P)

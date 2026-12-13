@@ -29,7 +29,7 @@ namespace Critical2DKPZ.SHF.Tsai
 /-- Two applicable connector families have vanishing fourth-moment difference;
 every fourth-power error is integrable. -/
 theorem tendsto_integral_chainProduct_sub_pow_four {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P] (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
+    {P : Measure Ω} (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
     (B : ℕ → Ω → Measure (Plane × Plane)) (hB : ∀ k ≤ K, HasDeltaBoseMoments θ (τ k) P (B k))
     (hind : iIndepFun (fun k : Fin (K + 1) => B k) P)
     (u v : ℕ → ℕ → Plane → ℝ) (hu : ∀ k, IsL2ApplicableMollifier (u k))

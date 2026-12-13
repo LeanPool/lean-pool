@@ -1135,7 +1135,7 @@ theorem memLp_centered_integral_test_of_uniform_square
 representatives gives an `m`-measurable `L²` limit `X` with `‖Y δ - X‖₂ ≤ C |log δ|^(-1/40)`. -/
 theorem exists_L2_limit_of_log_cauchy_ae_representatives
     {Ω : Type*} [m0 : MeasurableSpace Ω] (m : MeasurableSpace Ω)
-    (hm : m ≤ m0) (P : @Measure Ω m0) [IsProbabilityMeasure P]
+    (hm : m ≤ m0) (P : @Measure Ω m0)
     (Y : ℝ → Ω → ℝ) (C δ₁ : ℝ) (hC : 0 ≤ C)
     (hrep : ∀ δ ∈ Set.Ioo 0 δ₁, ∃ f : Ω → ℝ,
       Measurable[m] f ∧ f =ᵐ[P] Y δ)

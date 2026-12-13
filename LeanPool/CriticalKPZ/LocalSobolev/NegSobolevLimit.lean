@@ -493,7 +493,7 @@ theorem exists_negSobolev_limit {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Mea
           (nhdsWithin 0 (Set.Ioi 0)) (𝓝 0) := by
   classical
   have hdiagonal := @exists_sequence_expected_localizer_increment_bound
-    Ω mΩ P (inferInstance : IsProbabilityMeasure P) F hC
+    Ω mΩ P F hC
   obtain ⟨δ, hδpos, hδtend, hbound⟩ := hdiagonal
   let T : ℕ → Ω → Distr := fun n ω => F (δ n) ω
   have hTmeas (n : ℕ) (φ : TestFn) : Measurable[m] fun ω => T n ω φ :=

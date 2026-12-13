@@ -133,7 +133,7 @@ theorem continuous_test_for_countableVagueTopology {X : Type*}
 /-- The countable test coordinates generate exactly the vague topology. -/
 theorem countableVagueTopology_eq_vague {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X) :
     countableVagueTopology K = vagueTopology X := by
   have hfull : @Continuous (PositiveRadonMeasure X)
@@ -151,7 +151,7 @@ theorem countableVagueTopology_eq_vague {X : Type*}
 Hausdorff space is second-countable. -/
 theorem vagueTopology_secondCountable {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] :
     @SecondCountableTopology (PositiveRadonMeasure X) (vagueTopology X) := by
   rw [← countableVagueTopology_eq_vague (vagueCompactExhaustion X)]
@@ -160,7 +160,7 @@ theorem vagueTopology_secondCountable {X : Type*}
 /-- The vague topology on positive Radon measures is second-countable. -/
 instance instSecondCountableVagueTopology {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] :
     SecondCountableTopology (PositiveRadonMeasure X) :=
   vagueTopology_secondCountable
@@ -196,7 +196,7 @@ theorem measurable_vaguePairing_eval {X : Type*}
 evaluation sigma-algebra on locally finite measures. -/
 theorem vague_borel_le_eval {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] :
     @borel (PositiveRadonMeasure X) (vagueTopology X) ≤
       MeasurableSpace.comap Subtype.val inferInstance := by
@@ -393,7 +393,7 @@ theorem eval_eq_vague_borel {X : Type*}
 -/
 theorem vague_borel_eq_countableReadout {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X) :
     @borel (PositiveRadonMeasure X) (vagueTopology X) =
       MeasurableSpace.comap (countableVagueReadout K) inferInstance := by

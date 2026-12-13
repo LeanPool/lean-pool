@@ -30,7 +30,7 @@ namespace Critical2DKPZ.SHF.Tsai
 
 /-- The full positive product moment of chains is the moment-kernel path integral. -/
 theorem lintegral_prod_chainProduct_eq_lintegral_momentPaths
-    {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (K : ℕ) (τ : ℕ → ℝ) (hτ : ∀ k ≤ K, 0 < τ k)
     (B : ℕ → Ω → Measure (Plane × Plane))
     (hB : ∀ k ≤ K, HasDeltaBoseMoments θ (τ k) P (B k))
