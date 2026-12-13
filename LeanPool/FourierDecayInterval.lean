@@ -7,7 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Calculus.TangentCone.Real
@@ -115,15 +114,13 @@ private theorem abs_integral_mul_le_of_hasDerivAt {h g g' : ℝ → ℝ} {K : �
     exact hg' x
   simpa only [hd] using abs_integral_mul_deriv_le_of_lipschitzOn hab hh hac hM
 
-private theorem hasDerivAt_sin_div (ω x : ℝ) (hω : ω ≠ 0) :
-    HasDerivAt (fun x => Real.sin (ω * x) / ω) (Real.cos (ω * x)) x := by
-  convert ((hasDerivAt_id' x).const_mul ω).sin.div_const ω using 1
-  field_simp
-
-private theorem hasDerivAt_neg_cos_div (ω x : ℝ) (hω : ω ≠ 0) :
-    HasDerivAt (fun x => -Real.cos (ω * x) / ω) (Real.sin (ω * x)) x := by
-  convert (((hasDerivAt_id' x).const_mul ω).cos.neg).div_const ω using 1
-  field_simp
+private theorem hasDerivAt_cexp_div (ω x : ℝ) (hω : ω ≠ 0) :
+    HasDerivAt (fun y : ℝ => exp (ω * y * I) / (ω * I)) (exp (ω * x * I)) x := by
+  have h1 : HasDerivAt (fun y : ℝ => (ω : ℂ) * y * I) (ω * I) x := by
+    simpa [mul_comm, mul_left_comm, mul_assoc] using
+      ((hasDerivAt_id x).ofReal_comp).const_mul ((ω : ℂ) * I)
+  convert h1.cexp.div_const ((ω : ℂ) * I) using 1
+  rw [mul_div_cancel_right₀ _ (by simp [hω])]
 
 /-- **Decay of the Fourier transform of a Lipschitz function on an interval.** Let `a ≤ b` and
 let `h : ℝ → ℝ` be `K`-Lipschitz on `[a, b]`. Then for every nonzero real frequency `ω`,
@@ -137,41 +134,30 @@ theorem norm_integral_mul_cexp_le_of_lipschitzOn {h : ℝ → ℝ} {K : ℝ≥0}
     (hh : LipschitzOnWith K h (Icc a b)) {ω : ℝ} (hω : ω ≠ 0) :
     ‖∫ y in a..b, (h y : ℂ) * exp (ω * y * I)‖ ≤
       2 * (|h a| + |h b| + K * (b - a)) / |ω| := by
-  have hcont : ContinuousOn h (uIcc a b) := uIcc_of_le hab ▸ hh.continuousOn
-  have hc1 : IntervalIntegrable (fun x => ((h x * Real.cos (ω * x) : ℝ) : ℂ)) volume a b :=
-    (continuous_ofReal.comp_continuousOn (hcont.mul (by fun_prop))).intervalIntegrable
-  have hc2 : IntervalIntegrable (fun x => ((h x * Real.sin (ω * x) : ℝ) : ℂ)) volume a b :=
-    (continuous_ofReal.comp_continuousOn (hcont.mul (by fun_prop))).intervalIntegrable
-  have hsplit : ∫ y in a..b, (h y : ℂ) * exp (ω * y * I) =
-      ((∫ x in a..b, h x * Real.cos (ω * x) : ℝ) : ℂ) +
-      ((∫ x in a..b, h x * Real.sin (ω * x) : ℝ) : ℂ) * I := by
-    rw [← intervalIntegral.integral_ofReal, ← intervalIntegral.integral_ofReal,
-      ← intervalIntegral.integral_mul_const,
-      ← intervalIntegral.integral_add hc1 (hc2.mul_const I)]
-    refine intervalIntegral.integral_congr fun x _ => ?_
-    rw [show (ω : ℂ) * x * I = ((ω * x : ℝ) : ℂ) * I by push_cast; ring, exp_mul_I]
-    push_cast
-    ring
-  -- the antiderivatives `sin (ω x) / ω` and `-cos (ω x) / ω` are bounded by `1 / |ω|`
-  have hbd (c : ℝ) (hc : |c| ≤ 1) : |c / ω| ≤ 1 / |ω| := by
-    rw [abs_div]
-    gcongr
-  have hA := abs_integral_mul_le_of_hasDerivAt hab hh (fun x => hasDerivAt_sin_div ω x hω)
-    (fun x => Real.abs_cos_le_one _) fun x _ => hbd _ (Real.abs_sin_le_one _)
-  have hB := abs_integral_mul_le_of_hasDerivAt hab hh (fun x => hasDerivAt_neg_cos_div ω x hω)
-    (fun x => Real.abs_sin_le_one _) fun x _ => hbd _ ((abs_neg _).trans_le (Real.abs_cos_le_one _))
-  rw [hsplit]
-  refine (norm_add_le _ _).trans ?_
-  simp only [norm_mul, norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
-  exact (add_le_add hA hB).trans_eq (by ring)
-
-private theorem hasDerivAt_cexp_div (ω x : ℝ) (hω : ω ≠ 0) :
-    HasDerivAt (fun y : ℝ => exp (ω * y * I) / (ω * I)) (exp (ω * x * I)) x := by
-  have h1 : HasDerivAt (fun y : ℝ => (ω : ℂ) * y * I) (ω * I) x := by
-    simpa [mul_comm, mul_left_comm, mul_assoc] using
-      ((hasDerivAt_id x).ofReal_comp).const_mul ((ω : ℂ) * I)
-  convert h1.cexp.div_const ((ω : ℂ) * I) using 1
-  rw [mul_div_cancel_right₀ _ (by simp [hω])]
+  let phase (x : ℝ) : ℂ := exp (ω * x * I)
+  let antiderivative (x : ℝ) : ℂ := phase x / (ω * I)
+  have norm_phase (x : ℝ) : ‖phase x‖ = 1 := by
+    simpa only [phase, ofReal_mul] using norm_exp_ofReal_mul_I (ω * x)
+  have norm_antiderivative (x : ℝ) : ‖antiderivative x‖ = 1 / |ω| := by
+    change ‖phase x / ((ω : ℂ) * I)‖ = _
+    rw [norm_div, norm_phase, norm_mul, norm_I, mul_one, norm_real,
+      Real.norm_eq_abs]
+  have integrable : IntervalIntegrable (fun x => h x • phase x) volume a b :=
+    ((uIcc_of_le hab ▸ hh.continuousOn).smul
+      (by fun_prop : Continuous phase).continuousOn).intervalIntegrable
+  have bound_component (component : ℂ →L[ℝ] ℝ) (bound : ∀ z, |component z| ≤ ‖z‖) :
+      |component (∫ x in a..b, h x • phase x)| ≤
+        (|h a| + |h b| + K * (b - a)) * (1 / |ω|) := by
+    rw [← component.intervalIntegral_comp_comm integrable]
+    simp only [map_smul, smul_eq_mul]
+    refine abs_integral_mul_le_of_hasDerivAt hab hh
+      (fun x => component.hasFDerivAt.comp_hasDerivAt x (hasDerivAt_cexp_div ω x hω))
+      (fun x => (bound (phase x)).trans_eq (norm_phase x)) ?_
+    exact fun x _ => (bound (antiderivative x)).trans_eq (norm_antiderivative x)
+  change ‖∫ x in a..b, h x • phase x‖ ≤ _
+  refine (norm_le_abs_re_add_abs_im _).trans ?_
+  exact (add_le_add (bound_component reCLM abs_re_le_norm)
+    (bound_component imCLM abs_im_le_norm)).trans_eq (by ring)
 
 /-- One integration by parts without boundary terms: let `a ≤ b`, and let `h : ℝ → ℝ` have
 derivative `h'` within `[a, b]`, continuous on `[a, b]`, with `h a = h b = 0`. Then for every
