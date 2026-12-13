@@ -5,13 +5,18 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.CentredBernoulliMoments
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavin
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
+public import LeanPool.StochasticAnalysisToolkit.HarrisBernoulli
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionFinite
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
@@ -22,6 +27,7 @@ public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
+public import LeanPool.StochasticAnalysisToolkit.LindebergFellerConverse
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
@@ -30,6 +36,8 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
+public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
+public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
 
@@ -75,7 +83,12 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample`,
   `ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure`,
   `ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity`,
-  `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`
+  `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`,
+  `ProbabilityTheory.lindeberg_of_tendstoInDistribution_sum`,
+  `ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg`,
+  `ProbabilityTheory.ProductMalliavin.abs_integral_sub_gaussianReal_le_fourthMoment_pi`,
+  `ProbabilityTheory.steinSolution_indicator_Iic`, `ProbabilityTheory.abs_steinKolmogorovDeriv_le`,
+  `ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/
