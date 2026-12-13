@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Bicyclic cores and the three obstructions to pseudoforests
+  description: A simple graph has at most as many edges as vertices in every finite
+    subgraph if and only if it contains no figure eight, theta or dumbbell. The proof
+    extracts a connected core of minimum degree two and decomposes it into paths and
+    cycles. Hall's theorem then characterizes the same graphs by the existence of
+    distinct incident vertices for their edges.
+  authors:
+  - buncho fais
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C38
+  - 05C75
+sources:
+- title: Defining bicircular matroids in monadic logic
+  relationship: background
+  id: https://arxiv.org/abs/2005.04526
+  note: Section 1 of arXiv:2005.04526v2, page 1, after Conjecture 1.1, recalls the
+    three shapes of a bicycle. The formalization proves the corresponding edge-count
+    criterion for subgraphs of simple graphs. The endpoint criterion follows from
+    Mathlib's infinite Hall theorem.
+  authors:
+  - Daryl Funk
+  - Dillon Mayhew
+  - Mike Newman
+related_formalizations:
+- name: Hall's marriage theorem in Mathlib
+  id: https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Combinatorics/Hall/Basic.lean
+  relationship: builds-on
+  note: The endpoint equivalence uses Finset.all_card_le_biUnion_card_iff_exists_injective.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BicyclicCores.containsBicycle_of_excess
+  - declaration: BicyclicCores.allSubgraphsSparse_iff
+  - declaration: BicyclicCores.not_containsBicycle_iff_endpoints
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+  notes: AI agents wrote most of the Lean proofs. Codex adapted the graph
+    modules and proved the obstruction and endpoint equivalences.
+review:
+  status: agent-reviewed
+  notes: Local compilation and axiom audits cover the verified modules. The separate
+    challenge file contains only exercises paired with the checked submissions.
