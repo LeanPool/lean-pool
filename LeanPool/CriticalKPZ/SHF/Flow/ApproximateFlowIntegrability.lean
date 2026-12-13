@@ -25,7 +25,6 @@ namespace Critical2DKPZ.SHF.Flow
 
 /-- The separated polymer slab product belongs to `L²` at every finite scale. -/
 theorem memLp_slabProduct_two (ϑ : ℝ) (N : ℕ) {s t t' u : ℝ}
-    (_hs : 0 ≤ s) (_hst : s < t) (_htt' : t < t') (_ht'u : t' < u)
     (Φ : C_c(Plane × Plane, ℝ)) :
     MemLp (fun ω => kernelProductPairing (polymerMeasure ϑ N s t ω)
       (slabMeanKernel ϑ N t t') (polymerMeasure ϑ N t' u ω) Φ) 2 disorderLaw := by
@@ -53,7 +52,6 @@ theorem memLp_slabProduct_two (ϑ : ℝ) (N : ℕ) {s t t' u : ℝ}
 
 /-- The separated smoothed slab product belongs to `L²` at every finite scale. -/
 theorem memLp_slabSmoothedProduct_two (ϑ : ℝ) (N : ℕ) {s t t' u : ℝ}
-    (_hs : 0 ≤ s) (_hst : s < t) (_htt' : t < t') (_ht'u : t' < u)
     (Φ : C_c(Plane × Plane, ℝ)) (w : Plane → ℝ) (hw : Continuous w)
     (hwc : HasCompactSupport w) :
     MemLp (fun ω => kernelProductPairing (polymerMeasure ϑ N s t ω)

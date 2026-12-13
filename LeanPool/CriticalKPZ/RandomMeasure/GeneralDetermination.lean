@@ -26,7 +26,7 @@ noncomputable section
 
 namespace Critical2DKPZ.RandomMeasure
 
-/-- Sets depending on finitely many coordinates in a countable real product. -/
+/-- Sets depending on finitely many coordinates in a real product. -/
 def finiteRealCylinder {ι : Type*} : Set (Set (ι → ℝ)) :=
   {A | ∃ s : Finset ι, ∃ U : ι → Set ℝ,
     (∀ i ∈ s, MeasurableSet (U i)) ∧ A = Set.pi (s : Set ι) U}
@@ -82,8 +82,7 @@ theorem finiteRealCylinder_isPiSystem {ι : Type*} :
         have hright : x i ∈ (if i ∈ t then V i else Set.univ) := hmem.2
         simpa [hi'] using hright
 
-/-- Finite-coordinate cylinders generate the product Borel σ-algebra on a
-countable real product. -/
+/-- Finite-coordinate cylinders generate the product σ-algebra on a real product. -/
 theorem finiteRealCylinder_generateFrom {ι : Type*} :
     MeasurableSpace.generateFrom (finiteRealCylinder (ι := ι)) =
       (MeasurableSpace.pi : MeasurableSpace (ι → ℝ)) := by
@@ -103,9 +102,8 @@ theorem finiteRealCylinder_generateFrom {ι : Type*} :
     · ext x
       simp
 
-/-- A law on a countable real product is determined by all its finite
-coordinate marginal laws. -/
-theorem measure_eq_of_finiteCoordinateLaws {ι : Type*} [Countable ι]
+/-- A law on a real product is determined by all its finite coordinate marginal laws. -/
+theorem measure_eq_of_finiteCoordinateLaws {ι : Type*}
     (μ ν : Measure (ι → ℝ)) [IsFiniteMeasure μ]
     (h : ∀ s : Finset ι,
       Measure.map (fun x : ι → ℝ => fun i : s => x i.1) μ =

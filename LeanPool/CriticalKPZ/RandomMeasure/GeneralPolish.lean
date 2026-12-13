@@ -158,7 +158,7 @@ theorem vague_isCompletelyMetrizableSpace {X : Type*}
 
 /-- The vague space of positive Radon measures is Polish on every locally
 compact, second-countable Hausdorff carrier. -/
-theorem vaguePolishSpace {X : Type*}
+instance vaguePolishSpace {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] : PolishSpace (PositiveRadonMeasure X) := by

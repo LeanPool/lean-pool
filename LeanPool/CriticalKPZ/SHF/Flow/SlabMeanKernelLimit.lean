@@ -27,39 +27,20 @@ open scoped Topology
 namespace Critical2DKPZ.SHF.Flow
 
 
-/-- The annealed slab connector converges uniformly to the heat kernel on compact endpoint sets. -/
-theorem tendsto_slabMeanKernel_uniformOn_compact (ϑ : ℝ) {t : ℝ} (ht : 0 ≤ t)
-    {v : ℝ} (hv : 0 < v) (K : Set (Plane × Plane)) (hK : IsCompact K) :
+/-- The mean slab kernel converges uniformly when only the endpoint displacement is bounded.
+The local CLT and lattice mesh errors are uniform over all sites, so no compactness of the
+absolute endpoint locations is needed. -/
+theorem tendsto_slabMeanKernel_uniformOn_differenceBall (ϑ : ℝ) {t : ℝ} (ht : 0 ≤ t)
+    {v : ℝ} (hv : 0 < v) (R : ℝ) (hR : 0 ≤ R) :
     ∀ ε > 0, ∀ᶠ N : ℕ in atTop,
-      ∀ x y, (x, y) ∈ K →
+      ∀ x y, ‖y - x‖ ≤ R →
         |slabMeanKernel ϑ N t (t + v) x y - heatKernel v (y - x)| < ε := by
   intro ε hε
-  let Kx : Set Plane := Prod.fst '' K
-  let Ky : Set Plane := Prod.snd '' K
-  have hKx : IsCompact Kx := hK.image continuous_fst
-  have hKy : IsCompact Ky := hK.image continuous_snd
-  obtain ⟨Rx₀, hRx₀⟩ :=
-    (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hKx.isBounded
-  obtain ⟨Ry₀, hRy₀⟩ :=
-    (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hKy.isBounded
-  let Rx := max Rx₀ 0
-  let Ry := max Ry₀ 0
-  let R := Rx + Ry + 4
-  have hRx : 0 ≤ Rx := le_max_right _ _
-  have hRy : 0 ≤ Ry := le_max_right _ _
-  have hR : 0 ≤ R := by dsimp [R]; positivity
-  have hKxnorm {x : Plane} (hx : x ∈ Kx) : ‖x‖ ≤ Rx := by
-    have hxball := hRx₀ hx
-    have hxnorm : ‖x‖ ≤ Rx₀ := by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hxball
-    exact hxnorm.trans (le_max_left _ _)
-  have hKynorm {y : Plane} (hy : y ∈ Ky) : ‖y‖ ≤ Ry := by
-    have hyball := hRy₀ hy
-    have hynorm : ‖y‖ ≤ Ry₀ := by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hyball
-    exact hynorm.trans (le_max_left _ _)
-  let Kheat : Set (ℝ × Plane) := Set.Icc (v / 2) (2 * v) ×ˢ Metric.closedBall 0 R
-  have hKheat : IsCompact Kheat := isCompact_Icc.prod (isCompact_closedBall 0 R)
+  let Rheat := R + 4
+  have hRheat : 0 ≤ Rheat := by dsimp [Rheat]; positivity
+  let Kheat : Set (ℝ × Plane) := Set.Icc (v / 2) (2 * v) ×ˢ
+    Metric.closedBall 0 Rheat
+  have hKheat : IsCompact Kheat := isCompact_Icc.prod (isCompact_closedBall 0 Rheat)
   have hheatContinuous : ContinuousOn
       (fun p : ℝ × Plane => heatKernel p.1 p.2) Kheat := by
     exact Critical2DKPZ.DeltaBose.continuousOn_heatKernel.mono (by
@@ -90,15 +71,20 @@ theorem tendsto_slabMeanKernel_uniformOn_compact (ϑ : ℝ) {t : ℝ} (ht : 0 �
       dist ((n N : ℝ) / N) v < δ / 2 := by
     filter_upwards [htime.eventually (Metric.ball_mem_nhds v (half_pos hδ))] with N hN
     simpa only [Metric.mem_ball] using hN
-  have hmesh : ∀ᶠ N : ℕ in atTop, (Real.sqrt ((N : ℝ) / 2))⁻¹ < δ / 4 := by
-    filter_upwards [tendsto_lattice_mesh.eventually (Iio_mem_nhds (by positivity : 0 < δ / 4))]
-      with N hN
+  have hmesh : ∀ᶠ N : ℕ in atTop,
+      (Real.sqrt ((N : ℝ) / 2))⁻¹ < min (δ / 4) 1 := by
+    filter_upwards [tendsto_lattice_mesh.eventually
+      (Iio_mem_nhds (by positivity : 0 < min (δ / 4) 1))] with N hN
     exact hN
   have hNlarge : ∀ᶠ N : ℕ in atTop, (2 / v : ℝ) < N :=
     (tendsto_natCast_atTop_atTop : Tendsto (fun N : ℕ => (N : ℝ)) atTop atTop)
       (eventually_gt_atTop (2 / v))
   filter_upwards [eventually_gt_atTop 0, herror, htimeWindow, htimeClose, hmesh, hNlarge]
       with N hN hNerr hNtime hNclose hNmesh hNlarge
+  have hNmeshδ : (Real.sqrt ((N : ℝ) / 2))⁻¹ < δ / 4 :=
+    lt_of_lt_of_le hNmesh (min_le_left _ _)
+  have hNmeshOne : (Real.sqrt ((N : ℝ) / 2))⁻¹ < 1 :=
+    lt_of_lt_of_le hNmesh (min_le_right _ _)
   have hNpos : 0 < (N : ℝ) := by exact_mod_cast hN
   have hlargeProduct : 1 < (v / 2) * (N : ℝ) := by
     have hmul := mul_lt_mul_of_pos_right hNlarge (by positivity : 0 < v / 2)
@@ -147,43 +133,40 @@ theorem tendsto_slabMeanKernel_uniformOn_compact (ϑ : ℝ) {t : ℝ} (ht : 0 �
     calc
       ‖(cellSample N y - y) - (cellSample N x - x)‖ ≤
           ‖cellSample N y - y‖ + ‖cellSample N x - x‖ := norm_sub_le _ _
-      _ = dist (cellSample N y) y + dist (cellSample N x) x := by rw [dist_eq_norm, dist_eq_norm]
+      _ = dist (cellSample N y) y + dist (cellSample N x) x := by
+        rw [dist_eq_norm, dist_eq_norm]
       _ ≤ 2 * (Real.sqrt ((N : ℝ) / 2))⁻¹ := by linarith [hysample, hxsample]
-      _ < δ := by nlinarith [hNmesh]
+      _ < δ := by nlinarith [hNmeshδ]
   intro x y hxy
-  have hxK : x ∈ Kx := ⟨(x, y), hxy, rfl⟩
-  have hyK : y ∈ Ky := ⟨(x, y), hxy, rfl⟩
-  have hxnorm := hKxnorm hxK
-  have hynorm := hKynorm hyK
-  have hsamplex : ‖cellSample N x‖ ≤ Rx + 2 :=
-    Critical2DKPZ.norm_cellSample_le hRx hxnorm N
-  have hsampley : ‖cellSample N y‖ ≤ Ry + 2 :=
-    Critical2DKPZ.norm_cellSample_le hRy hynorm N
-  have hdisp (p q : Plane) (hp : ‖p‖ ≤ Rx) (hq : ‖q‖ ≤ Ry) : ‖q - p‖ ≤ Rx + Ry := by
+  have hxsample := Critical2DKPZ.dist_cellSample_le hN x
+  have hysample := Critical2DKPZ.dist_cellSample_le hN y
+  have hsampleX : ‖cellSample N x - x‖ ≤ (Real.sqrt ((N : ℝ) / 2))⁻¹ := by
+    simpa only [dist_eq_norm] using hxsample
+  have hsampleY : ‖cellSample N y - y‖ ≤ (Real.sqrt ((N : ℝ) / 2))⁻¹ := by
+    simpa only [dist_eq_norm] using hysample
+  have hdispSample : ‖cellSample N y - cellSample N x‖ ≤ R + 2 := by
+    have hdecomp : cellSample N y - cellSample N x =
+        (y - x) + ((cellSample N y - y) - (cellSample N x - x)) := by abel
+    rw [hdecomp]
     calc
-      ‖q - p‖ ≤ ‖q‖ + ‖p‖ := norm_sub_le _ _
-      _ ≤ Ry + Rx := add_le_add hq hp
-      _ = Rx + Ry := by ring
-  have hdispSample : ‖cellSample N y - cellSample N x‖ ≤ Rx + Ry + 4 := by
-    calc
-      ‖cellSample N y - cellSample N x‖ ≤ ‖cellSample N y‖ + ‖cellSample N x‖ :=
-        norm_sub_le _ _
-      _ ≤ (Ry + 2) + (Rx + 2) := add_le_add hsampley hsamplex
-      _ = Rx + Ry + 4 := by ring
-  have hdispLimit : ‖y - x‖ ≤ Rx + Ry := hdisp x y hxnorm hynorm
+      _ ≤ ‖y - x‖ + ‖(cellSample N y - y) - (cellSample N x - x)‖ := norm_add_le _ _
+      _ ≤ R + (‖cellSample N y - y‖ + ‖cellSample N x - x‖) := by
+        exact add_le_add hxy (norm_sub_le _ _)
+      _ ≤ R + 2 := by nlinarith [hsampleX, hsampleY, hNmeshOne]
   have hp : ((n N : ℝ) / N, cellSample N y - cellSample N x) ∈ Kheat := by
     change ((n N : ℝ) / N ∈ Set.Icc (v / 2) (2 * v)) ∧
-      (cellSample N y - cellSample N x ∈ Metric.closedBall 0 R)
+      (cellSample N y - cellSample N x ∈ Metric.closedBall 0 Rheat)
     constructor
     · exact ⟨hNtime.1.le, hNtime.2.le⟩
-    · simpa only [Metric.mem_closedBall, dist_zero_right, R] using hdispSample
+    · simpa only [Metric.mem_closedBall, dist_zero_right, Rheat] using
+        hdispSample.trans (by linarith)
   have hq : (v, y - x) ∈ Kheat := by
-    change (v ∈ Set.Icc (v / 2) (2 * v)) ∧ (y - x ∈ Metric.closedBall 0 R)
+    change (v ∈ Set.Icc (v / 2) (2 * v)) ∧ (y - x ∈ Metric.closedBall 0 Rheat)
     constructor
     · exact ⟨by linarith, by linarith⟩
     · apply Metric.mem_closedBall.mpr
       rw [dist_zero_right]
-      dsimp [R]
+      dsimp [Rheat]
       linarith
   have hpairclose : dist ((n N : ℝ) / N, cellSample N y - cellSample N x)
       (v, y - x) < δ := by
@@ -222,6 +205,25 @@ theorem tendsto_slabMeanKernel_uniformOn_compact (ϑ : ℝ) {t : ℝ} (ht : 0 �
       have hhalves : ε / 2 + ε / 2 = ε := by ring
       rw [← hhalves]
       exact add_lt_add hcltError' hheat'
+
+/-- The annealed slab connector converges uniformly to the heat kernel on compact endpoint sets. -/
+theorem tendsto_slabMeanKernel_uniformOn_compact (ϑ : ℝ) {t : ℝ} (ht : 0 ≤ t)
+    {v : ℝ} (hv : 0 < v) (K : Set (Plane × Plane)) (hK : IsCompact K) :
+    ∀ ε > 0, ∀ᶠ N : ℕ in atTop,
+      ∀ x y, (x, y) ∈ K →
+        |slabMeanKernel ϑ N t (t + v) x y - heatKernel v (y - x)| < ε := by
+  let displacement : Plane × Plane → Plane := fun p => p.2 - p.1
+  have hbound : Bornology.IsBounded (displacement '' K) :=
+    (hK.image (continuous_snd.sub continuous_fst)).isBounded
+  obtain ⟨R, hR⟩ := hbound.subset_closedBall (0 : Plane)
+  intro ε hε
+  filter_upwards [tendsto_slabMeanKernel_uniformOn_differenceBall ϑ ht hv
+    (max R 0) (le_max_right _ _) ε hε] with N hN
+  intro x y hxy
+  apply hN x y
+  have hmem : y - x ∈ Metric.closedBall (0 : Plane) R := hR ⟨(x, y), hxy, rfl⟩
+  exact (show ‖y - x‖ ≤ R by simpa only [Metric.mem_closedBall, dist_zero_right] using hmem).trans
+    (le_max_left _ _)
 
 end Critical2DKPZ.SHF.Flow
 

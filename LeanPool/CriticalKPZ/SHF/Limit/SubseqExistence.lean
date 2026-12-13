@@ -37,46 +37,17 @@ private def polymerSubseqLimitMeasure (D : Set ℝ)
 
 private theorem measurable_polymerSubseqLimitMeasure (D : Set ℝ)
     (s t : ℝ) :
-    letI : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.vagueTopology (Plane × Plane)
-    letI : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-      RandomMeasure.vagueTopology Plane
-    letI : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel⟩
-    letI : BorelSpace
-        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
     Measurable (fun m : PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) =>
         polymerSubseqLimitMeasure D m s t) := by
   classical
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
-  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel⟩
-  let _ : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
   by_cases h : s ∈ D ∧ t ∈ D ∧ s < t
   · simp only [polymerSubseqLimitMeasure, dite_eq_left h]
     have hEval : Measurable (fun m : PolymerPairIndex D →
         (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) =>
         m (polymerPairIndexOfProof h)) :=
       measurable_pi_apply (polymerPairIndexOfProof h)
-    have hfst : @Measurable
-        (PolymerPairIndex D →
-          (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure))
-        RandomMeasure.PlanePairRadonMeasure inferInstance
-        (@borel _ (RandomMeasure.vagueTopology (Plane × Plane)))
-        (fun m => (m (polymerPairIndexOfProof h)).1) := by
-      rw [RandomMeasure.borel_positiveRadonMeasure_eq_comap]
-      rw [measurable_comap_iff]
-      exact measurable_subtype_coe.comp (measurable_fst.comp hEval)
-    exact RandomMeasure.measurable_coe_positiveRadonMeasure.comp hfst
+    exact measurable_subtype_coe.comp (measurable_fst.comp hEval)
   · simp only [polymerSubseqLimitMeasure, dite_eq_right h]
     exact measurable_const
 
@@ -99,31 +70,7 @@ private def polymerPairMarginalCompactFlatReadout {D : Set ℝ} {k : ℕ}
 private theorem continuous_polymerPairMarginalCompactFlatReadout {D : Set ℝ} {k : ℕ}
     (s t : Fin k → ℝ) (hTimes : ∀ i, s i ∈ D ∧ t i ∈ D ∧ s i < t i)
     (φ : Fin k → C_c(Plane × Plane, ℝ)) (χ : Fin k → C_c(Plane, ℝ)) :
-    letI : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.vagueTopology (Plane × Plane)
-    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-      RandomMeasure.vagueTopology Plane
-    letI : TopologicalSpace
-        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : ∀ _i : PolymerPairIndex D, TopologicalSpace
-        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
-      fun _ => inferInstance
-    letI : TopologicalSpace (PolymerPairIndex D →
-        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
-      Pi.topologicalSpace
     Continuous (polymerPairMarginalCompactFlatReadout s t hTimes φ χ) := by
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
-  let _ : TopologicalSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : ∀ _i : PolymerPairIndex D, TopologicalSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
-    fun _ => inferInstance
-  let _ : TopologicalSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
-    Pi.topologicalSpace
   apply continuous_pi
   intro i
   let j := polymerSubseqIndexOfTimes s t hTimes i
@@ -142,43 +89,9 @@ theorem exists_polymerSubseqLimit (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)),
       IsPolymerSubseqLimit ϑ D (φ ∘ ψ) P Z := by
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
-  let _ : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-  let _ : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
   let _ : Countable D := hD.to_subtype
   let _ : Countable (D × D) := inferInstance
   let _ : Countable (PolymerPairIndex D) := inferInstance
-  let _ : TopologicalSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
-    Pi.topologicalSpace
-  let _ : MeasurableSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
-  let _ : PolishSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
-    RandomMeasure.countableFunctionPolishSpace
-  let _ : BorelSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
-    RandomMeasure.countableFunctionBorelSpace
-  let _ : OpensMeasurableSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
   obtain ⟨ψ, hψ, hφψ, Q, hweak⟩ :=
     exists_subseq_tendsto_polymerPairMarginalRadonProcessLaw ϑ D hD φ hφ
   let Ω := PolymerPairIndex D →

@@ -51,24 +51,9 @@ private theorem polymerPairing_tendstoInDistribution_of_processLaw_tendsto
     (φ : Fin m → C_c(Plane × Plane, ℝ))
     (Q : ProbabilityMeasure (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure))
     (hweak :
-      letI : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-        RandomMeasure.vagueTopology (Plane × Plane)
-      letI : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-        RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-      letI : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-        ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-      letI : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-        ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
       letI : Countable D := hD.to_subtype
-      letI : Countable (PolymerPairIndex D) := inferInstance
-      letI : TopologicalSpace
-        (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) := Pi.topologicalSpace
-      letI : PolishSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-        RandomMeasure.vagueCountableProductPolishSpace
       letI : BorelSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
         RandomMeasure.countableFunctionBorelSpace
-      letI : OpensMeasurableSpace
-        (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) := inferInstance
       Tendsto (fun n => polymerRadonProcessLaw ϑ (η n) D) atTop (𝓝 Q)) :
     TendstoInDistribution
       (fun n (ω : Disorder) i =>
@@ -79,26 +64,10 @@ private theorem polymerPairing_tendstoInDistribution_of_processLaw_tendsto
           (q ⟨(⟨s i, (hTimes i).1⟩, ⟨t i, (hTimes i).2.1⟩), (hTimes i).2.2⟩) (φ i))
       (fun _ => disorderLaw) (Q : Measure _) := by
   classical
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
   let _ : Countable D := hD.to_subtype
   let _ : Countable (PolymerPairIndex D) := inferInstance
-  let _ : TopologicalSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    Pi.topologicalSpace
-  let _ : PolishSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    RandomMeasure.vagueCountableProductPolishSpace
-  let _ : MeasurableSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    inferInstance
   let _ : BorelSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
     RandomMeasure.countableFunctionBorelSpace
-  let _ : OpensMeasurableSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    inferInstance
   let ind : Fin m → PolymerPairIndex D := fun i =>
     ⟨(⟨s i, (hTimes i).1⟩, ⟨t i, (hTimes i).2.1⟩), (hTimes i).2.2⟩
   let F : (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) → Fin m → ℝ :=
@@ -169,33 +138,14 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
     (k : ℕ) (t : Fin (k + 1) → ℝ) (ht : StrictMono t) (htD : ∀ i, t i ∈ D) :
     iIndepFun (fun i : Fin k => Z (t i.castSucc) (t i.succ)) P := by
   classical
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
   let _ : Countable D := hD.to_subtype
   let _ : Countable (D × D) := inferInstance
   let _ : Countable (PolymerPairIndex D) := inferInstance
-  let _ : TopologicalSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    Pi.topologicalSpace
-  let _ : PolishSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    RandomMeasure.vagueCountableProductPolishSpace
-  let _ : MeasurableSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    inferInstance
   let _ : BorelSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
     RandomMeasure.countableFunctionBorelSpace
-  let _ : OpensMeasurableSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
-    inferInstance
-  let _ : TopologicalSpace (Fin k → RandomMeasure.PlanePairRadonMeasure) := Pi.topologicalSpace
-  let _ : PolishSpace (Fin k → RandomMeasure.PlanePairRadonMeasure) := inferInstance
-  let _ : MeasurableSpace (Fin k → RandomMeasure.PlanePairRadonMeasure) := inferInstance
+  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure := inferInstance
   let _ : BorelSpace (Fin k → RandomMeasure.PlanePairRadonMeasure) :=
     RandomMeasure.countableFunctionBorelSpace
-  let _ : OpensMeasurableSpace (Fin k → RandomMeasure.PlanePairRadonMeasure) := inferInstance
   let idx : Fin k → PolymerPairIndex D := fun i =>
     ⟨(⟨t i.castSucc, htD i.castSucc⟩, ⟨t i.succ, htD i.succ⟩),
       ht i.castSucc_lt_succ⟩

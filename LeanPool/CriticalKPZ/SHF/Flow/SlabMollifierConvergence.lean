@@ -239,8 +239,7 @@ private theorem exists_nonneg_slab_test_bound (Φ : C_c(Plane × Plane, ℝ)) :
 /-- At a fixed positive slab width, the two separated products become close in annealed
 second moment as the mollifier shrinks. -/
 theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
-    (_hPolymerMomentInput : PolymerMomentLimit ϑ) (_hFlatSixthMomentInput : FlatSixthMomentBound ϑ)
-    {s t u : ℝ} (hs : 0 ≤ s) (hst : s < t) (_htu : t < u)
+    {s t u : ℝ} (hs : 0 ≤ s) (hst : s < t)
     (Φ : C_c(Plane × Plane, ℝ)) (w : Plane → ℝ)
     (hw : ContDiff ℝ (⊤ : ℕ∞) w) (hwc : HasCompactSupport w)
     (hw0 : ∀ x, 0 ≤ w x) (hw1 : ∫ x, w x = 1) {v : ℝ} (hv : 0 < v)

@@ -27,58 +27,6 @@ noncomputable section
 
 namespace Critical2DKPZ.SHF.Existence
 
-private theorem aemeasurable_polymerMeasure_compact_pairing (ϑ : ℝ) (N : ℕ) (s t : ℝ)
-    (f : C_c(Plane × Plane, ℝ)) :
-    AEMeasurable (fun ω => ∫ p, f p ∂(polymerMeasure ϑ N s t ω)) disorderLaw := by
-  have hpair := SHF.Moments.integrable_pairing_rescaledP2P ϑ N s t
-    f.continuous f.hasCompactSupport
-  have hmeas0 := hpair.swap.aestronglyMeasurable.integral_prod_right'.aemeasurable
-  have hmeas : AEMeasurable (fun ω =>
-      ∫ p, f p * rescaledP2P ϑ N s t p ω ∂(volume : Measure (Plane × Plane)))
-      disorderLaw := by
-    change AEMeasurable (fun ω =>
-      ∫ p, (f : Plane × Plane → ℝ) p * rescaledP2P ϑ N s t p ω) disorderLaw at hmeas0
-    exact hmeas0
-  have hEq : (fun ω => ∫ p, f p ∂(polymerMeasure ϑ N s t ω)) =ᵐ[disorderLaw]
-      (fun ω => ∫ p, f p * rescaledP2P ϑ N s t p ω) :=
-    Filter.Eventually.of_forall fun ω => integral_polymerMeasure ϑ N s t ω f
-  exact hmeas.congr hEq.symm
-
-private theorem aemeasurable_polymerMeasure_first_marginal_pairing (ϑ : ℝ) (N : ℕ) (s t : ℝ)
-    (f : C_c(Plane, ℝ)) :
-    AEMeasurable (fun ω => ∫ x, f x ∂((polymerMeasure ϑ N s t ω).map Prod.fst))
-      disorderLaw := by
-  by_cases hN0 : N = 0
-  · subst N
-    have hzero (ω : Disorder) : polymerMeasure ϑ 0 s t ω = 0 := by
-      rw [polymerMeasure]
-      ext A hA
-      simp [rescaledP2P]
-    have hEq : (fun ω =>
-        ∫ x, f x ∂((polymerMeasure ϑ 0 s t ω).map Prod.fst)) =ᵐ[disorderLaw]
-        fun _ => (0 : ℝ) := by
-      filter_upwards [] with ω
-      rw [hzero]
-      simp
-    exact aemeasurable_const.congr hEq.symm
-  · have hN : 1 ≤ N := Nat.one_le_iff_ne_zero.mpr hN0
-    have hmeas := aemeasurable_rescaledP2Plane_pairing ϑ N s t f
-    have hEq : (fun ω => ∫ x, f x ∂((polymerMeasure ϑ N s t ω).map Prod.fst)) =ᵐ[
-        disorderLaw] fun ω => ∫ x, f x * rescaledP2Plane ϑ N s t x ω :=
-      Filter.Eventually.of_forall fun ω => integral_map_fst_polymerMeasure ϑ hN s t ω f
-    exact hmeas.congr hEq.symm
-
-private theorem aemeasurable_polymerMeasure_pair_and_marginal_integrals (ϑ : ℝ) (N k : ℕ)
-    (s t : Fin k → ℝ) (φ : Fin k → C_c(Plane × Plane, ℝ))
-    (χ : Fin k → C_c(Plane, ℝ)) :
-    AEMeasurable (fun ω i =>
-      ((∫ p, φ i p ∂(polymerMeasure ϑ N (s i) (t i) ω)),
-       (∫ x, χ i x ∂((polymerMeasure ϑ N (s i) (t i) ω).map Prod.fst)))) disorderLaw := by
-  apply aemeasurable_pi_iff.mpr
-  intro i
-  exact (aemeasurable_polymerMeasure_compact_pairing ϑ N (s i) (t i) (φ i)).prodMk
-    (aemeasurable_polymerMeasure_first_marginal_pairing ϑ N (s i) (t i) (χ i))
-
 /-- The topology of weak convergence on the finite-dimensional pairing laws. -/
 local instance projectiveSHFPairingProbabilityMeasureTopology (k : ℕ) :
     TopologicalSpace { μ : Measure (Fin k → ℝ × ℝ) // IsProbabilityMeasure μ } :=
@@ -115,7 +63,7 @@ theorem projectiveSHFCommonProcess_pairings_tendsto (ϑ : ℝ)
      (∫ x, χ i x ∂((projectiveSHFCommonProcess (s i) (t i) ω).map Prod.fst)))
   have hsource : ∀ N, AEMeasurable (sourceReadout N) disorderLaw := by
     intro N
-    exact aemeasurable_polymerMeasure_pair_and_marginal_integrals ϑ N k s t φ χ
+    exact aemeasurable_polymerReadout ϑ N k s t φ χ
   obtain ⟨ψ₀, hψ₀, Ω₀, mΩ₀, P₀, hP₀, Z₀, hZ₀⟩ :=
     exists_polymerSubseqLimit ϑ D hD hD0 (fun n => n) strictMono_id
   let η₀ := (fun n => n) ∘ ψ₀

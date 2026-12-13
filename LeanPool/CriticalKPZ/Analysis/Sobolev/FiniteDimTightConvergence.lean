@@ -26,81 +26,6 @@ open scoped Topology
 
 namespace Critical2DKPZ.Analysis.Sobolev
 
-private def finiteRealCylinderAll {ι : Type*} : Set (Set (ι → ℝ)) :=
-  {A | ∃ s : Finset ι, ∃ U : ι → Set ℝ,
-    (∀ i ∈ s, MeasurableSet (U i)) ∧ A = Set.pi (s : Set ι) U}
-
-private theorem finiteRealCylinderAll_isPiSystem {ι : Type*} :
-    IsPiSystem (finiteRealCylinderAll (ι := ι)) := by
-  classical
-  rintro A ⟨s, U, hU, rfl⟩ B ⟨t, V, hV, rfl⟩ _
-  let W : ι → Set ℝ := fun i =>
-    (if i ∈ s then U i else Set.univ) ∩ (if i ∈ t then V i else Set.univ)
-  refine ⟨s ∪ t, W, ?_, ?_⟩
-  · intro i hi
-    rcases Finset.mem_union.mp hi with his | hit
-    · by_cases hti : i ∈ t
-      · simpa [W, his, hti] using (hU i his).inter (hV i hti)
-      · simpa [W, his, hti] using hU i his
-    · by_cases hsi : i ∈ s
-      · simpa [W, hsi, hit] using (hU i hsi).inter (hV i hit)
-      · simpa [W, hsi, hit] using hV i hit
-  · ext x
-    change (x ∈ Set.pi (s : Set ι) U ∧ x ∈ Set.pi (t : Set ι) V) ↔
-      x ∈ Set.pi ((s ∪ t : Finset ι) : Set ι) W
-    constructor
-    · rintro ⟨hxs, hxt⟩ i hi
-      rcases Finset.mem_union.mp hi with his | hit
-      · have hleft : x i ∈ (if i ∈ s then U i else Set.univ) := by
-          have hxs' : x i ∈ U i := hxs i (by simpa using his)
-          simpa [his] using hxs'
-        have hright : x i ∈ (if i ∈ t then V i else Set.univ) := by
-          by_cases hti : i ∈ t
-          · simpa [hti] using hxt i hti
-          · simp [hti]
-        exact ⟨hleft, hright⟩
-      · have hright : x i ∈ (if i ∈ t then V i else Set.univ) := by
-          have hxt' : x i ∈ V i := hxt i (by simpa using hit)
-          simpa [hit] using hxt'
-        have hleft : x i ∈ (if i ∈ s then U i else Set.univ) := by
-          by_cases hsi : i ∈ s
-          · simpa [hsi] using hxs i hsi
-          · simp [hsi]
-        exact ⟨hleft, hright⟩
-    · intro hx
-      constructor
-      · intro i hi
-        have hi' : i ∈ s := by simpa using hi
-        have hmem := hx i (Finset.mem_union.mpr (Or.inl hi'))
-        have hleft : x i ∈ (if i ∈ s then U i else Set.univ) := hmem.1
-        simpa [hi'] using hleft
-      · intro i hi
-        have hi' : i ∈ t := by simpa using hi
-        have hmem := hx i (Finset.mem_union.mpr (Or.inr hi'))
-        have hright : x i ∈ (if i ∈ t then V i else Set.univ) := hmem.2
-        simpa [hi'] using hright
-
-private theorem finiteRealCylinderAll_generateFrom {ι : Type*} :
-    MeasurableSpace.generateFrom (finiteRealCylinderAll (ι := ι)) =
-      (MeasurableSpace.pi : MeasurableSpace (ι → ℝ)) := by
-  classical
-  apply le_antisymm
-  · apply MeasurableSpace.generateFrom_le
-    rintro A ⟨s, U, hU, rfl⟩
-    exact MeasurableSet.pi (Set.Finite.countable (Finset.finite_toSet s)) hU
-  · rw [MeasurableSpace.pi_eq_generateFrom_projections]
-    apply MeasurableSpace.generateFrom_mono
-    intro A hA
-    change ∃ i : ι, ∃ B : Set ℝ, MeasurableSet B ∧ Function.eval i ⁻¹' B = A at hA
-    obtain ⟨i, B, hB, rfl⟩ := hA
-    refine ⟨{i}, fun j => if j = i then B else Set.univ, ?_, ?_⟩
-    · intro j hj
-      have hji : j = i := Finset.mem_singleton.mp hj
-      subst j
-      simpa using hB
-    · ext x
-      simp
-
 private theorem measure_eq_of_finite_readout_laws
     {E ι : Type*} [MeasurableSpace E]
     (F : E → ι → ℝ)
@@ -113,52 +38,15 @@ private theorem measure_eq_of_finite_readout_laws
       Measure.map (fun x : E => fun i : s => F x i.1) μ =
         Measure.map (fun x : E => fun i : s => F x i.1) ν) :
     μ = ν := by
-  classical
-  let C : Set (Set E) :=
-    {A | ∃ B ∈ finiteRealCylinderAll (ι := ι),
-      F ⁻¹' B = A}
-  have hCgen : (inferInstance : MeasurableSpace E) = MeasurableSpace.generateFrom C := by
-    calc
-      (inferInstance : MeasurableSpace E) =
-          (MeasurableSpace.pi : MeasurableSpace (ι → ℝ)).comap F := hreadout
-      _ = (MeasurableSpace.generateFrom
-          (finiteRealCylinderAll (ι := ι))).comap F := by
-            rw [finiteRealCylinderAll_generateFrom]
-      _ = MeasurableSpace.generateFrom C := by
-        rw [MeasurableSpace.comap_generateFrom]
-        rfl
-  have hCpi : IsPiSystem C := by
-    change IsPiSystem {A | ∃ B ∈
-      finiteRealCylinderAll (ι := ι), F ⁻¹' B = A}
-    exact finiteRealCylinderAll_isPiSystem.comap F
-  have hCeq : ∀ A, A ∈ C → μ A = ν A := by
-    intro A hA
-    obtain ⟨B, hB, rfl⟩ := hA
-    change ∃ s : Finset ι, ∃ U : ι → Set ℝ,
-      (∀ i ∈ s, MeasurableSet (U i)) ∧ B = Set.pi (s : Set ι) U at hB
-    obtain ⟨s, U, hU, rfl⟩ := hB
-    let π : E → s → ℝ := fun x i => F x i.1
-    have hπ : Measurable π := by
-      apply measurable_pi_iff.mpr
-      intro i
-      exact (measurable_pi_iff.mp hmeas) i.1
-    let B' : Set (s → ℝ) := Set.pi Set.univ fun i => U i.1
-    have hB'meas : MeasurableSet B' :=
-      MeasurableSet.univ_pi fun i => hU i.1 i.2
-    have hfinite := congrArg (fun m : Measure (s → ℝ) => m B') (h s)
-    rw [Measure.map_apply hπ hB'meas, Measure.map_apply hπ hB'meas] at hfinite
-    have hpre : π ⁻¹' B' = F ⁻¹' Set.pi (s : Set ι) U := by
-      ext x
-      simp [π, B', Set.mem_pi]
-    rw [← hpre]
-    exact hfinite
-  have htotal : μ Set.univ = ν Set.univ := by
-    have hempty := congrArg
-      (fun m : Measure ((∅ : Finset ι) → ℝ) => m Set.univ) (h ∅)
-    rw [Measure.map_apply (by fun_prop) MeasurableSet.univ,
-      Measure.map_apply (by fun_prop) MeasurableSet.univ] at hempty
-    simpa using hempty
-  exact ext_of_generate_finite C hCgen hCpi hCeq htotal
+  have hmap : μ.map F = ν.map F :=
+    RandomMeasure.measure_eq_of_finiteCoordinateLaws (μ.map F) (ν.map F) fun s => by
+      have hprojection : Measurable (fun f : ι → ℝ => fun i : s => f i.1) := by fun_prop
+      rw [Measure.map_map hprojection hmeas, Measure.map_map hprojection hmeas]
+      exact h s
+  ext A hA
+  have hA' : @MeasurableSet E (MeasurableSpace.comap F inferInstance) A := hreadout ▸ hA
+  obtain ⟨B, hB, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hA'
+  rw [← Measure.map_apply hmeas hB, ← Measure.map_apply hmeas hB, hmap]
 
 /-- Tight laws on a separable metrizable space converge weakly if their finite-dimensional marginals
 under continuous real-valued maps converge and those maps generate the Borel sigma algebra. -/

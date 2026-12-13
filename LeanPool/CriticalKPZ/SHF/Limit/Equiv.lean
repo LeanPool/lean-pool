@@ -24,23 +24,6 @@ noncomputable section
 
 namespace Critical2DKPZ.SHF.Limit
 
-private theorem aemeasurable_polymerCompactPairing (ϑ : ℝ) (N : ℕ) (s t : ℝ)
-    (f : C_c(Plane × Plane, ℝ)) :
-    AEMeasurable (fun ω => ∫ p, f p ∂(polymerMeasure ϑ N s t ω)) disorderLaw := by
-  have hpair := SHF.Moments.integrable_pairing_rescaledP2P ϑ N s t
-    f.continuous f.hasCompactSupport
-  have hmeas0 := hpair.swap.aestronglyMeasurable.integral_prod_right'.aemeasurable
-  have hmeas : AEMeasurable (fun ω =>
-      ∫ p, f p * rescaledP2P ϑ N s t p ω ∂(volume : Measure (Plane × Plane)))
-      disorderLaw := by
-    change AEMeasurable (fun ω => ∫ p,
-      (f : Plane × Plane → ℝ) p * rescaledP2P ϑ N s t p ω) disorderLaw at hmeas0
-    exact hmeas0
-  have hEq : (fun ω => ∫ p, f p ∂(polymerMeasure ϑ N s t ω)) =ᵐ[disorderLaw]
-      (fun ω => ∫ p, f p * rescaledP2P ϑ N s t p ω) :=
-    Filter.Eventually.of_forall fun ω => integral_polymerMeasure ϑ N s t ω f
-  exact hmeas.congr hEq.symm
-
 private theorem aemeasurable_polymerMarginalPairing (ϑ : ℝ) (N : ℕ) (s t : ℝ)
     (f : C_c(Plane, ℝ)) :
     AEMeasurable (fun ω => ∫ x, f x ∂((polymerMeasure ϑ N s t ω).map Prod.fst))
@@ -74,7 +57,15 @@ private theorem aemeasurable_frozenCompactPairing (ϑ : ℝ) (N : ℕ) (s t : �
     (f : Plane × Plane → ℝ) p * rescaledP2P ϑ N s t p ω) disorderLaw at hmeas0
   exact hmeas0
 
-private theorem aemeasurable_polymerReadout (ϑ : ℝ) (N : ℕ) (k : ℕ)
+private theorem aemeasurable_polymerCompactPairing (ϑ : ℝ) (N : ℕ) (s t : ℝ)
+    (f : C_c(Plane × Plane, ℝ)) :
+    AEMeasurable (fun ω => ∫ p, f p ∂(polymerMeasure ϑ N s t ω)) disorderLaw :=
+  (aemeasurable_frozenCompactPairing ϑ N s t f).congr
+    (Filter.Eventually.of_forall fun ω => (integral_polymerMeasure ϑ N s t ω f).symm)
+
+/-- The joint compact and first-marginal readout of finitely many polymer measures is
+almost everywhere measurable under the disorder law. -/
+theorem aemeasurable_polymerReadout (ϑ : ℝ) (N : ℕ) (k : ℕ)
     (s t : Fin k → ℝ) (φ : Fin k → C_c(Plane × Plane, ℝ))
     (χ : Fin k → C_c(Plane, ℝ)) :
     AEMeasurable (fun ω i =>

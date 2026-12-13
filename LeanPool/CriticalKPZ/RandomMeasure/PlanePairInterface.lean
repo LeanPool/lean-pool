@@ -33,6 +33,20 @@ theorem polishSpace_positiveRadonMeasure_planePair :
     PolishSpace PlanePairRadonMeasure := by
   exact vaguePolishSpace
 
+/-- The coupled pair and marginal carrier has the product Borel structure. -/
+instance instBorelSpacePlanePairMarginal :
+    BorelSpace (PlanePairRadonMeasure × PlaneRadonMeasure) := by
+  let _ : BorelSpace PlanePairRadonMeasure := inferInstance
+  let _ : BorelSpace PlaneRadonMeasure := inferInstance
+  infer_instance
+
+/-- The product of the vague pair and marginal carriers is Polish. -/
+instance instPolishSpacePlanePairMarginal :
+    PolishSpace (PlanePairRadonMeasure × PlaneRadonMeasure) := by
+  let _ : PolishSpace PlanePairRadonMeasure := vaguePolishSpace
+  let _ : PolishSpace PlaneRadonMeasure := vaguePolishSpace
+  infer_instance
+
 /-- The vague Borel σ-algebra for measures on `ℝ² × ℝ²` is their measure-evaluation σ-algebra. -/
 theorem borel_positiveRadonMeasure_eq_comap :
     @borel PlanePairRadonMeasure inferInstance =

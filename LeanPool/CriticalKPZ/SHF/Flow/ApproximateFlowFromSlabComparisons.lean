@@ -81,7 +81,7 @@ theorem smoothedProduct_approx_flow_of_comparisons
     have := hvmin.trans_le ((min_le_right _ _).trans (min_le_right _ _))
     linarith
   obtain ⟨η, hη, hThree⟩ := slabSmoothedProduct_sub_slabProduct_sq_small_of
-    ϑ hPolymerMomentInput hFlatSixthMomentInput hs hst htu Φ w hw hwc hw0 hw1 hv hvu (ε / 9) hε9
+    ϑ hs hst Φ w hw hwc hw0 hw1 hv hvu (ε / 9) hε9
   refine ⟨min η 1, lt_min hη zero_lt_one, ?_⟩
   intro e he heη
   have heη' : e < η := heη.trans_le (min_le_left _ _)
@@ -106,13 +106,12 @@ theorem smoothedProduct_approx_flow_of_comparisons
     (polymerMeasure ϑ N s t ω) (slabMeanKernel ϑ N t (t + v))
     (polymerMeasure ϑ N (t + v) u ω) Φ
   let D : Disorder → ℝ := fun ω => ∫ p, Φ p ∂(polymerMeasure ϑ N s u ω)
-  have htv : t < t + v := by linarith
   have hA : MemLp A 2 disorderLaw :=
     memLp_smoothedProductPairing_two ϑ N s t t u Φ we hwe hwec
   have hB : MemLp B 2 disorderLaw :=
-    memLp_slabSmoothedProduct_two ϑ N hs hst htv hvu Φ we hwe hwec
+    memLp_slabSmoothedProduct_two ϑ N Φ we hwe hwec
   have hC : MemLp C 2 disorderLaw :=
-    memLp_slabProduct_two ϑ N hs hst htv hvu Φ
+    memLp_slabProduct_two ϑ N Φ
   have hD : MemLp D 2 disorderLaw := memLp_polymerPairing_two ϑ N s u Φ
   have hAB : Integrable (fun ω => (A ω - B ω) ^ 2) disorderLaw :=
     (hA.sub hB).integrable_sq

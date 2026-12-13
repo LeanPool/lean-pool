@@ -397,12 +397,6 @@ theorem isTight_polymerRadonProcessLaws (ϑ : ℝ) (D : Set ℝ) (hD : D.Countab
     IsTightMeasureSet (Set.range fun N : ℕ =>
       (polymerRadonProcessLaw ϑ N D : Measure
         (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure))) := by
-  let : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
   let : Countable D := hD.to_subtype
   let : Countable (D × D) := inferInstance
   let : Countable (PolymerPairIndex D) := inferInstance
@@ -413,33 +407,19 @@ theorem isTight_polymerRadonProcessLaws (ϑ : ℝ) (D : Set ℝ) (hD : D.Countab
 /-- Every reindexed sequence of polymer process laws has a weakly convergent subsequence. -/
 theorem exists_subseq_tendsto_polymerRadonProcessLaw (ϑ : ℝ) (D : Set ℝ)
     (hD : D.Countable) (φ : ℕ → ℕ) (hφ : StrictMono φ) :
-    let : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-    let : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-    let : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-    let : Countable D := hD.to_subtype
-    let : Countable (PolymerPairIndex D) := inferInstance
-    let : OpensMeasurableSpace
-      (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) := inferInstance
+    letI : Countable D := hD.to_subtype
+    letI : BorelSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
+      RandomMeasure.countableFunctionBorelSpace
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ StrictMono (φ ∘ ψ) ∧
       ∃ Q : ProbabilityMeasure
         (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure),
         Tendsto (fun n => polymerRadonProcessLaw ϑ (φ (ψ n)) D) atTop (𝓝 Q) := by
   classical
-  let : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
   let : Countable D := hD.to_subtype
-  let : Countable (PolymerPairIndex D) := inferInstance
-  let : OpensMeasurableSpace
-    (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) := inferInstance
   let : BorelSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
     RandomMeasure.countableFunctionBorelSpace
+  let : PolishSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
+    RandomMeasure.countableFunctionPolishSpace
   obtain ⟨ψ, Q, hψ, hlim⟩ :=
     RandomMeasure.exists_subseq_tendsto_of_tight_reindexing_probability_laws
       (fun N => polymerRadonProcessLaw ϑ N D)

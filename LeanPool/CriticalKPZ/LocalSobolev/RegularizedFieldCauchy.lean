@@ -42,92 +42,6 @@ universe u
 
 namespace Critical2DKPZ.LocalSobolev
 
-private theorem ae_locallyIntegrable_kpzRegularized_of_initial (ϑ : ℝ)
-    {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
-    (hsym : ShfSymmetriesAt ϑ P Z) {t δ : ℝ} (hδ : 0 < δ) (hδt : δ < t)
-    (h₀ : Plane →ᵇ ℝ) :
-    ∀ᵐ ω ∂P, LocallyIntegrable (fun x => kpzRegularized P Z t δ h₀ x ω) volume := by
-  obtain ⟨Y, hYmeas, hYeq, hYloc⟩ :=
-    kpzRegularized_flat_locallyIntegrable_version_of ϑ P Z hZ hsym hδ hδt
-  have hXhmeas := kpzRegularized_joint_aestronglyMeasurable_of_initial
-    ϑ P Z hZ hδ hδt h₀
-  have hX0meas := kpzRegularized_joint_aestronglyMeasurable_of_initial
-    ϑ P Z hZ hδ hδt (0 : Plane →ᵇ ℝ)
-  let Xh : Ω × Plane → ℝ := fun q => kpzRegularized P Z t δ h₀ q.2 q.1
-  let X0 : Ω × Plane → ℝ := fun q => kpzRegularized P Z t δ 0 q.2 q.1
-  let D : Ω × Plane → ℝ := fun q => Xh q - X0 q
-  have hXh : AEStronglyMeasurable Xh (P.prod volume) := by
-    simpa only [Xh] using hXhmeas
-  have hX0 : AEStronglyMeasurable X0 (P.prod volume) := by
-    simpa only [X0] using hX0meas
-  have hD : AEStronglyMeasurable D (P.prod volume) := hXh.sub hX0
-  let Dswap : Plane × Ω → ℝ := fun q => D (q.2, q.1)
-  have hDswap : AEStronglyMeasurable Dswap (volume.prod P) := by
-    simpa only [Dswap, Function.comp_def, Prod.swap] using
-      hD.comp_measurePreserving
-        (Measure.measurePreserving_swap (μ := volume) (ν := P))
-  let E : Set ℝ := {r | |r| > ‖h₀‖}
-  let Bad : Set (Plane × Ω) := Dswap ⁻¹' E
-  have hE : MeasurableSet E := by
-    dsimp [E]
-    exact (isOpen_lt continuous_const continuous_abs).measurableSet
-  have hBadMeas : NullMeasurableSet Bad (volume.prod P) :=
-    hDswap.aemeasurable.nullMeasurableSet_preimage hE
-  have hBadSlice (x : Plane) : P ((fun ω => (x, ω)) ⁻¹' Bad) = 0 := by
-    have hAvoid : ∀ᵐ ω ∂P, |Dswap (x, ω)| ≤ ‖h₀‖ := by
-      filter_upwards [kpzRegularized_shift_bound_ae ϑ P Z hZ hsym hδ hδt h₀ x]
-        with ω hω
-      simpa [Dswap, D, Xh, X0] using hω
-    have hAvoidZero : P {ω | ¬ |Dswap (x, ω)| ≤ ‖h₀‖} = 0 := (ae_iff).1 hAvoid
-    simpa [Bad, E, not_le] using hAvoidZero
-  have hBadZero : (volume.prod P) Bad = 0 := by
-    rw [Measure.prod_apply₀ hBadMeas]
-    calc
-      _ = ∫⁻ x : Plane, (0 : ℝ≥0∞) ∂volume := by
-        apply lintegral_congr
-        intro x
-        exact hBadSlice x
-      _ = 0 := by simp
-  have hDswapBound : ∀ᵐ q : Plane × Ω ∂volume.prod P, |Dswap q| ≤ ‖h₀‖ := by
-    rw [ae_iff]
-    simpa [Bad, E, not_le] using hBadZero
-  have hDbound : ∀ᵐ q : Ω × Plane ∂P.prod volume, |D q| ≤ ‖h₀‖ := by
-    have h := (Measure.measurePreserving_swap (μ := P) (ν := volume)).quasiMeasurePreserving.ae
-      hDswapBound
-    simpa only [Dswap, Prod.swap] using h
-  have hDsectionBound : ∀ᵐ ω ∂P, ∀ᵐ x ∂volume, |D (ω, x)| ≤ ‖h₀‖ :=
-    Measure.ae_ae_of_ae_prod hDbound
-  let Dm : Ω × Plane → ℝ := hD.aemeasurable.mk D
-  have hDmeas : Measurable Dm := hD.aemeasurable.measurable_mk
-  have hDeq : D =ᵐ[P.prod volume] Dm := hD.aemeasurable.ae_eq_mk
-  have hDsectionMeas : ∀ᵐ ω ∂P, AEStronglyMeasurable (fun x => D (ω, x)) volume := by
-    filter_upwards [Measure.ae_ae_of_ae_prod hDeq] with ω hω
-    have hm : Measurable (fun x : Plane => Dm (ω, x)) :=
-      hDmeas.comp (measurable_const.prodMk measurable_id)
-    have hω' : (fun x : Plane => Dm (ω, x)) =ᵐ[volume] (fun x => D (ω, x)) :=
-      hω.mono fun x hx => hx.symm
-    exact hm.aestronglyMeasurable.congr hω'
-  have hDloc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => D (ω, x)) volume := by
-    filter_upwards [hDsectionMeas, hDsectionBound] with ω hωmeas hωbound
-    have hωbound' : ∀ᵐ x ∂volume, ‖D (ω, x)‖ ≤ ‖h₀‖ := by
-      filter_upwards [hωbound] with x hx
-      simpa [Real.norm_eq_abs] using hx
-    exact locallyIntegrable_of_ae_norm_bound hωmeas hωbound'
-  have hFlatLoc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => X0 (ω, x)) volume := by
-    filter_upwards [Measure.ae_ae_of_ae_prod hYeq] with ω hω
-    have hEq : (fun x => Y (ω, x)) =ᵐ[volume] (fun x => X0 (ω, x)) := by
-      filter_upwards [hω] with x hx
-      simpa [X0] using hx
-    exact (hYloc ω).congr hEq
-  filter_upwards [hFlatLoc, hDloc] with ω hω0 hωD
-  have hsum : (fun x => X0 (ω, x)) + (fun x => D (ω, x)) =ᵐ[volume]
-      (fun x => Xh (ω, x)) := by
-    filter_upwards [] with x
-    simp [D, Xh, X0]
-  have hXhLoc := (hω0.add hωD).congr hsum
-  simpa only [Xh] using hXhLoc
-
 private theorem aemeasurable_kpzRegularizedDistribution_eval_of_initial (ϑ : ℝ)
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
@@ -135,7 +49,7 @@ private theorem aemeasurable_kpzRegularizedDistribution_eval_of_initial (ϑ : �
     (h₀ : Plane →ᵇ ℝ) (φ : TestFn) :
     AEMeasurable (fun ω => Distribution.ofFun ⊤
       (fun x => kpzRegularized P Z t δ h₀ x ω) volume ⊤ φ) P := by
-  have hLI := ae_locallyIntegrable_kpzRegularized_of_initial
+  have hLI := kpzRegularized_locallyIntegrable_ae_of_initial
     ϑ P Z hZ hsym hδ hδt h₀
   have hPair := aemeasurable_integral_kpzRegularized_of ϑ P Z hZ hδ hδt h₀ φ
   have hEq : (fun ω => Distribution.ofFun ⊤
@@ -946,7 +860,7 @@ theorem kpzRegularized_negSobolev_cauchy_of (hVD : Smoothing.PropVDBound) (ϑ : 
   have hFpairEq (δ : ℝ) (hδ : 0 < δ) (hδt : δ < t / 2) (φ : TestFn) :
       (fun ω => F δ ω φ) =ᵐ[P]
         (fun ω => ∫ x, φ x * kpzRegularized P Z t δ h₀ x ω) := by
-    filter_upwards [ae_locallyIntegrable_kpzRegularized_of_initial
+    filter_upwards [kpzRegularized_locallyIntegrable_ae_of_initial
       ϑ P Z hZ hsym (t := t) (δ := δ) hδ (by linarith [hδt, ht]) h₀] with ω hω
     exact Distribution.ofFun_apply (hω.locallyIntegrableOn _)
   have hDpair (p : ℝ × ℝ) (hp : 0 < p.1 ∧ p.1 < t / 2 ∧ 0 < p.2 ∧ p.2 < t / 2)

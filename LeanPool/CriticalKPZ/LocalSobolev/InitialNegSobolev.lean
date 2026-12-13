@@ -97,6 +97,48 @@ private theorem ae_section_measurable_and_bounded_of_ae_abs_le
     exact hm.aestronglyMeasurable.congr hω'
   exact ⟨hDsectionBound, hDsectionMeas⟩
 
+/-- For every admissible smoothing width, the regularized field with bounded continuous initial data
+has locally integrable spatial sections almost surely. -/
+theorem kpzRegularized_locallyIntegrable_ae_of_initial
+    (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
+    (hsym : ShfSymmetriesAt ϑ P Z) {t δ : ℝ} (hδ : 0 < δ) (hδt : δ < t)
+    (h₀ : Plane →ᵇ ℝ) :
+    ∀ᵐ ω ∂P, LocallyIntegrable (fun x => kpzRegularized P Z t δ h₀ x ω) volume := by
+  obtain ⟨Y, -, hYeq, hYloc⟩ :=
+    kpzRegularized_flat_locallyIntegrable_version_of ϑ P Z hZ hsym hδ hδt
+  have hXhmeas := kpzRegularized_joint_aestronglyMeasurable_of_initial
+    ϑ P Z hZ hδ hδt h₀
+  have hX0meas := kpzRegularized_joint_aestronglyMeasurable_of_initial
+    ϑ P Z hZ hδ hδt (0 : Plane →ᵇ ℝ)
+  let Xh : Ω × Plane → ℝ := fun q => kpzRegularized P Z t δ h₀ q.2 q.1
+  let X0 : Ω × Plane → ℝ := fun q => kpzRegularized P Z t δ 0 q.2 q.1
+  let D : Ω × Plane → ℝ := fun q => Xh q - X0 q
+  have hXh : AEStronglyMeasurable Xh (P.prod volume) := by
+    simpa only [Xh] using hXhmeas
+  have hX0 : AEStronglyMeasurable X0 (P.prod volume) := by
+    simpa only [X0] using hX0meas
+  have hD : AEStronglyMeasurable D (P.prod volume) := hXh.sub hX0
+  obtain ⟨hDsectionBound, hDsectionMeas⟩ :=
+    ae_section_measurable_and_bounded_of_ae_abs_le P D ‖h₀‖ hD (fun x => by
+      simpa [D, Xh, X0] using kpzRegularized_shift_bound_ae ϑ P Z hZ hsym hδ hδt h₀ x)
+  have hDloc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => D (ω, x)) volume := by
+    filter_upwards [hDsectionMeas, hDsectionBound] with ω hωmeas hωbound
+    exact locallyIntegrable_of_ae_norm_bound hωmeas (by
+      simpa only [Real.norm_eq_abs] using hωbound)
+  have hFlatLoc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => X0 (ω, x)) volume := by
+    filter_upwards [Measure.ae_ae_of_ae_prod hYeq] with ω hω
+    have hEq : (fun x => Y (ω, x)) =ᵐ[volume] (fun x => X0 (ω, x)) := by
+      filter_upwards [hω] with x hx
+      simpa [X0] using hx
+    exact (hYloc ω).congr hEq
+  filter_upwards [hFlatLoc, hDloc] with ω hω0 hωD
+  have hsum : (fun x => X0 (ω, x)) + (fun x => D (ω, x)) =ᵐ[volume]
+      (fun x => Xh (ω, x)) := by
+    filter_upwards [] with x
+    simp [D, Xh, X0]
+  exact (hω0.add hωD).congr hsum
+
 /-- Uniform negative Sobolev moment bound for a bounded initial profile. -/
 theorem kpzRegularized_negSobolev_moment_le_of (hVD : Smoothing.PropVDBound) (ϑ : ℝ)
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
@@ -158,10 +200,8 @@ theorem kpzRegularized_negSobolev_moment_le_of (hVD : Smoothing.PropVDBound) (ϑ
         kpzRegularized_shift_bound_ae ϑ P Z hZ hsym hδ hδt h₀ x)
   have hDloc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => D (ω, x)) volume := by
     filter_upwards [hDsectionMeas, hDsectionBound] with ω hωmeas hωbound
-    have hωbound' : ∀ᵐ x ∂volume, ‖D (ω, x)‖ ≤ M := by
-      filter_upwards [hωbound] with x hx
-      simpa [Real.norm_eq_abs] using hx
-    exact locallyIntegrable_of_ae_norm_bound hωmeas hωbound'
+    exact locallyIntegrable_of_ae_norm_bound hωmeas (by
+      simpa only [Real.norm_eq_abs] using hωbound)
   have hFlatLoc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => X0 (ω, x)) volume := by
     filter_upwards [Measure.ae_ae_of_ae_prod hYeq] with ω hω
     have hEq : (fun x => Y (ω, x)) =ᵐ[volume] (fun x => X0 (ω, x)) := by

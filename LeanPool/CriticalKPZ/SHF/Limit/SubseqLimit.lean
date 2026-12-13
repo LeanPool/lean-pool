@@ -556,27 +556,6 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
     (hbox : ∀ x ∈ tsupport (f : Plane → ℝ), ‖x‖ ≤ B)
     (Q : ProbabilityMeasure
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :
-    letI : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.vagueTopology (Plane × Plane)
-    letI : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-    letI : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-      RandomMeasure.vagueTopology Plane
-    letI : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-    letI : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-    letI : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
     Tendsto
         (fun n => polymerPairMarginalCoordinateLaw ϑ (ψ n) D i)
         atTop (𝓝 Q) →
@@ -586,27 +565,6 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
             have hk : (0 : ℝ) ≤ (k : ℝ) := by exact_mod_cast (Nat.zero_le k)
             linarith [hB, hk])) z)
           atTop (𝓝 (polymerFlatPairing f z)) := by
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
-  let _ : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-  let _ : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
   intro hweak
   let Qn : ℕ → ProbabilityMeasure
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
@@ -709,12 +667,6 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
       rw [hQn, hmapInt]
       simpa [F, A, Bfun, cutoff, radius, ε] using hBoundSource
     exact ⟨hstateQ, hbound⟩
-  let _ : TopologicalSpace (RandomMeasure.PlanePairRadonMeasure ×
-      RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : BorelSpace (RandomMeasure.PlanePairRadonMeasure ×
-      RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : OpensMeasurableSpace (RandomMeasure.PlanePairRadonMeasure ×
-      RandomMeasure.PlaneRadonMeasure) := inferInstance
   have hε : Tendsto ε atTop (𝓝 0) := by
     let r : ℕ → ℝ := fun k => radius k
     let K : ℝ := C * Real.exp (a * B ^ 2) * (4 * Real.pi / a) *
@@ -915,53 +867,11 @@ private theorem ae_polymerPairMarginal_test_eq_projection
     (hbox : ∀ x ∈ tsupport (f : Plane → ℝ), ‖x‖ ≤ B)
     (Q : ProbabilityMeasure
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :
-    letI : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.vagueTopology (Plane × Plane)
-    letI : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-    letI : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-      RandomMeasure.vagueTopology Plane
-    letI : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-    letI : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-    letI : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
     Tendsto (fun n => polymerPairMarginalCoordinateLaw ϑ (ψ n) D i)
       atTop (𝓝 Q) → ∀ᵐ z ∂(Q : Measure _),
         Integrable f (Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane))) ∧
           polymerFlatPairing f z =
             ∫ x, f x ∂Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)) := by
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
-  let _ : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-  let _ : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
   intro hweak
   filter_upwards [ae_polymerPairMarginal_cutoff_tendsto ϑ D hD0 i ψ hψ f hf hf1
       B hB hbox Q hweak] with z hz
@@ -1003,54 +913,12 @@ theorem ae_polymerPairMarginal_projection_locallyFinite
     (i : PolymerPairIndex D) (ψ : ℕ → ℕ) (hψ : StrictMono ψ)
     (Q : ProbabilityMeasure
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :
-    letI : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.vagueTopology (Plane × Plane)
-    letI : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-    letI : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-      RandomMeasure.vagueTopology Plane
-    letI : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-    letI : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-    letI : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
     Tendsto (fun n => polymerPairMarginalCoordinateLaw ϑ (ψ n) D i)
       atTop (𝓝 Q) →
     ∀ᵐ z : RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure
       ∂(Q : Measure (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)),
       IsLocallyFiniteMeasure
       (Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane))) := by
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
-  let _ : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-  let _ : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
   intro hweak
   let K : CompactExhaustion Plane := RandomMeasure.vagueCompactExhaustion Plane
   have hfinite (n : ℕ) :
@@ -1098,54 +966,12 @@ theorem ae_polymerPairMarginal_pairing_eq_projection
     (Q : ProbabilityMeasure
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure))
     (f : C_c(Plane, ℝ)) :
-    letI : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.vagueTopology (Plane × Plane)
-    letI : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-      RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-    letI : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-      ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-      RandomMeasure.vagueTopology Plane
-    letI : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-    letI : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel⟩
-    letI : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-    letI : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    letI : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
     Tendsto (fun n => polymerPairMarginalCoordinateLaw ϑ (ψ n) D i)
       atTop (𝓝 Q) →
     ∀ᵐ z : RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure
       ∂(Q : Measure (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)),
       polymerFlatPairing f z =
         ∫ x, f x ∂Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)) := by
-  let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.vagueTopology (Plane × Plane)
-  let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
-    RandomMeasure.polishSpace_positiveRadonMeasure_planePair
-  let _ : BorelSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
-    ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
-  let _ : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel⟩
-  let _ : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
-  let _ : PolishSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : BorelSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-  let _ : OpensMeasurableSpace
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
   intro hweak
   let K : CompactExhaustion Plane := RandomMeasure.vagueCompactExhaustion Plane
   obtain ⟨n, hsupport⟩ := RandomMeasure.exists_vagueExhaustionWindow_support K f

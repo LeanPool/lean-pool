@@ -12,7 +12,6 @@ module
 public import LeanPool.CriticalKPZ.Assembly.LatticeCentring
 public import LeanPool.CriticalKPZ.LocalSobolev.LatticeReversalPointwiseL1
 public import LeanPool.CriticalKPZ.LocalSobolev.DistributionValuedLimits
-import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic
 
 
@@ -29,87 +28,6 @@ open MeasureTheory Filter
 open scoped BoundedContinuousFunction Topology
 
 namespace Critical2DKPZ.LocalSobolev
-
-private theorem tested_eLpNorm_one_le_clockError (E : Plane → Disorder → ℝ)
-    (φ : TestFn) (B : ℝ) (hm : Measurable (Function.uncurry E))
-    (hi : ∀ x, Integrable (E x) disorderLaw)
-    (hb : ∀ x, (∫ ω, |E x ω| ∂disorderLaw) ≤ B) :
-    eLpNorm (fun ω => ∫ x, φ x * E x ω) 1 disorderLaw ≤
-      ENNReal.ofReal ((∫ x, |φ x|) * B) := by
-  let F : Plane × Disorder → ℝ := fun p => φ p.1 * E p.1 p.2
-  have hF : Measurable F := (φ.continuous.measurable.comp measurable_fst).mul hm
-  have hφ : Integrable (fun x => |φ x|) :=
-    (φ.continuous.integrable_of_hasCompactSupport φ.hasCompactSupport).abs
-  have hs (x : Plane) : Integrable (fun ω => F (x, ω)) disorderLaw :=
-    (hi x).const_mul (φ x)
-  have hmean (x : Plane) : (∫ ω, ‖F (x, ω)‖ ∂disorderLaw) =
-      |φ x| * ∫ ω, |E x ω| ∂disorderLaw := by
-    simp only [F, Real.norm_eq_abs, abs_mul, integral_const_mul]
-  have hmajor (x : Plane) : ‖∫ ω, ‖F (x, ω)‖ ∂disorderLaw‖ ≤ |φ x| * B := by
-    rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun _ => norm_nonneg _), hmean]
-    exact mul_le_mul_of_nonneg_left (hb x) (abs_nonneg _)
-  have hmarg : Integrable (fun x => ∫ ω, ‖F (x, ω)‖ ∂disorderLaw) :=
-    (hφ.mul_const B).mono'
-      hF.stronglyMeasurable.norm.integral_prod_right'.aestronglyMeasurable
-      (Eventually.of_forall hmajor)
-  have hprod : Integrable F (volume.prod disorderLaw) :=
-    (integrable_prod_iff hF.aestronglyMeasurable).mpr
-      ⟨Eventually.of_forall hs, hmarg⟩
-  have htested : Integrable (fun ω => ∫ x, φ x * E x ω) disorderLaw :=
-    hprod.integral_prod_right
-  have habsInt : Integrable (fun ω => ∫ x, ‖F (x, ω)‖) disorderLaw :=
-    hprod.norm.integral_prod_right
-  have hnorm : (∫ ω, ‖∫ x, φ x * E x ω‖ ∂disorderLaw) ≤
-      (∫ x, |φ x|) * B := by
-    calc
-      _ ≤ ∫ ω, (∫ x, ‖F (x, ω)‖) ∂disorderLaw :=
-        integral_mono_ae htested.norm habsInt
-          (Eventually.of_forall fun _ => norm_integral_le_integral_norm _)
-      _ = ∫ x, ∫ ω, ‖F (x, ω)‖ ∂disorderLaw :=
-        (integral_integral_swap hprod.norm).symm
-      _ ≤ ∫ x, |φ x| * B := integral_mono_ae hmarg (hφ.mul_const B)
-        (Eventually.of_forall fun x => by
-          change (∫ ω, ‖F (x, ω)‖ ∂disorderLaw) ≤ |φ x| * B
-          rw [hmean]
-          exact mul_le_mul_of_nonneg_left (hb x) (abs_nonneg _))
-      _ = _ := integral_mul_const _ _
-  rw [eLpNorm_one_eq_lintegral_eNorm htested.aestronglyMeasurable,
-    ← ofReal_integral_norm_eq_lintegral_eNorm htested]
-  exact ENNReal.ofReal_le_ofReal hnorm
-
-private theorem measurable_kpzLattice_exactReverse_error (ϑ : ℝ) {N m L : ℕ}
-    (hN : 0 < N) (hm : 1 ≤ m) (hmEven : Even m) (hLEven : Even L) (hmL : m ≤ L)
-    (h₀ : Plane →ᵇ ℝ) :
-    Measurable (fun p : Plane × Disorder =>
-      kpzLattice ϑ N ((m : ℝ) / N) h₀ p.1 p.2 -
-        kpzLatticeReversed ϑ N (((L - m : ℕ) : ℝ) / N) ((L : ℝ) / N) h₀ p.1
-          (PolymerCalculus.reversedDisorder L p.2)) := by
-  let β := criticalBeta ϑ N
-  let f : Site → ℝ := cellAverage N (fun y => Real.exp (h₀ y))
-  let ξ : Disorder → Disorder := fun ω =>
-    Smoothing.shiftEnvironment (L - m) (PolymerCalculus.reversedDisorder L ω)
-  let A : Site → Disorder → ℝ := fun z ω =>
-    β * ω (m, z) - β ^ 2 / 2 +
-      (Real.log (profileP2Fun 0 (m - 1) m (endpointDist β (m - 1) z (ξ ω)) f (ξ ω)) -
-        Real.log (profileP2Fun β (m - 1) m (endpointDist β (m - 1) z (ξ ω)) f (ξ ω))) +
-      ((∫ ζ, Real.log (pointToPlane β 0 m 0 ζ) ∂disorderLaw) -
-        kpzLatticeCentring ϑ N ((m : ℝ) / N))
-  have hξ : Measurable ξ := (Smoothing.measurable_shiftEnvironment _).comp
-    (PolymerCalculus.measurePreserving_reversedDisorder L).measurable
-  have hA (z : Site) : Measurable (A z) := by
-    have hη (w : Site) : Measurable (fun ω => endpointDist β (m - 1) z (ξ ω) w) :=
-      (Polymer.measurable_endpointDist β (m - 1) z w).comp hξ
-    have hprof (γ : ℝ) := Smoothing.measurable_profileP2Fun_param γ (m - 1) m f hη hξ
-    exact (((measurable_pi_apply (m, z)).const_mul β).sub_const _).add
-      ((hprof 0).log.sub (hprof β).log) |>.add_const _
-  have hsite : Measurable (fun p : Site × Disorder => A p.1 p.2) :=
-    measurable_from_prod_countable_right hA
-  have hmap : Measurable (fun p : Plane × Disorder =>
-      (latticePoint N p.1, p.2)) :=
-    ((measurable_latticePoint N).comp measurable_fst).prodMk measurable_snd
-  convert hsite.comp hmap using 1
-  funext p
-  exact kpzLattice_sub_exactReverseField_eq ϑ hN hm hmEven hLEven hmL h₀ p.1 p.2
 
 /-- Testing the pointwise exact-clock reversal estimate preserves its uniform bound, including
 integrability, at a single specified pair of even clocks. -/
@@ -143,7 +61,7 @@ theorem eLpNorm_tested_kpzLattice_exactReverseClock_le (ϑ : ℝ) {N m L : ℕ}
       (hpoint x).1
   have hb (x : Plane) : (∫ ω, |E x ω| ∂disorderLaw) ≤ B := by
     simpa only [E, B] using (hpoint x).2
-  simpa only [E, B] using tested_eLpNorm_one_le_clockError E φ B hmE hi hb
+  simpa only [E, B] using tested_eLpNorm_one_le E φ B hmE hi hb
 
 /-- The tested exact-clock reversal error tends to zero even when the even clocks vary with
 `N`, provided the reflected forward clock is eventually positive and no later than the horizon. -/
