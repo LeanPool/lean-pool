@@ -1,0 +1,64 @@
+/-
+Copyright (c) 2026 Linh V. H. Le. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Linh V. H. Le
+-/
+module
+
+public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Order
+
+/-! # Subshifts and finite local constraints on groups -/
+
+@[expose] public section
+
+namespace MinimalSubshift
+
+/-- Left-shift action `(g · x)(h) = x(g⁻¹ h)` of a group `G` on `A^G`
+(`arXiv:2507.05474v2`, Section 2.2, PDF p. 6). -/
+def shiftLeft {G A : Type*} [Group G] (g : G) (x : G → A) : G → A :=
+  fun h => x (g⁻¹ * h)
+
+/-- For a finite support `F : Finset G` and an `F`-pattern `p : F → A`, the cylinder set
+`C_p = {x ∈ A^G : x|_F = p}` (`arXiv:2507.05474v2`, Section 2.2, eq. (2.4), PDF p. 7). -/
+def cylinder {G A : Type*} (F : Finset G) (p : F → A) : Set (G → A) :=
+  {x : G → A | ∀ f : F, x f.1 = p f}
+
+/-- A subshift `X ∈ 𝒮(A^G)` is a non-empty, closed, `G`-shift-invariant subset of `A^G`
+equipped with the product topology (`arXiv:2507.05474v2`, Definition 2.1 & Section 2.2,
+PDF pp. 5–7). -/
+def IsSubshift {G A : Type*} [Group G] [TopologicalSpace A]
+    (X : Set (G → A)) : Prop :=
+  X.Nonempty ∧ IsClosed X ∧ ∀ (g : G) (x : G → A), x ∈ X → shiftLeft g x ∈ X
+
+/-- A subshift `X ∈ 𝒮(A^G)` is minimal (`X ∈ 𝒮_min(A^G)`) if it has no proper subshifts
+(`arXiv:2507.05474v2`, Definition 2.4 & Section 2.2, PDF pp. 6–7). -/
+def IsMinimalSubshift {G A : Type*} [Group G] [TopologicalSpace A]
+    (X : Set (G → A)) : Prop :=
+  IsSubshift X ∧ ∀ (Y : Set (G → A)), IsSubshift Y → Y ⊆ X → Y = X
+
+/-- A subshift `X ⊆ A^G` is of finite type (`IsSFT`, `arXiv:2507.05474v2`, Section 2.2,
+eq. (2.5), PDF p. 7) if `X` is non-empty and there exist a finite defining window `F : Finset G`
+and a collection `P : Set (F → A)` of forbidden `F`-patterns (automatically finite whenever `A`
+is finite) such that `X` consists of all configurations whose `G`-shifts avoid every `p ∈ P`. -/
+def IsSFT {G A : Type*} [Group G] (X : Set (G → A)) : Prop :=
+  X.Nonempty ∧
+    ∃ (F : Finset G) (P : Set (F → A)),
+      X = {x : G → A | ∀ (g : G) (p : F → A), p ∈ P → shiftLeft g x ∉ cylinder F p}
+
+/-- Question 7.18(i) (`\label{q:sofic-min-exist}`) of Doucha, Melleray, and Tsankov
+(*"Dense and comeager conjugacy classes in zero-dimensional dynamics"*, `arXiv:2507.05474v2`,
+Section 7.3, PDF p. 31; also Question 1 of Salo, `arXiv:2507.06599`, Section 1, PDF p. 1):
+does there exist a countable non-finitely generated group `G` which admits a non-trivial,
+minimal subshift of finite type over a finite discrete alphabet `A`? -/
+def ExistsNonFGMinimalSFT : Prop :=
+  ∃ (G : Type) (_ : Group G) (_ : Countable G),
+    ¬ Group.FG G ∧
+    ∃ (A : Type) (_ : Fintype A) (_ : TopologicalSpace A)
+      (_ : DiscreteTopology A) (X : Set (G → A)),
+      X.Nontrivial ∧ IsSFT X ∧ IsMinimalSubshift X
+
+end MinimalSubshift
