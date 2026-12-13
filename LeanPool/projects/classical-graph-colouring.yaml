@@ -6,7 +6,9 @@ summary: >-
   A stable-matching theorem for strict preferences and incomplete acceptability
   lists supplies kernels for Galvin's orientation of the line graph. This gives
   list edge colouring from lists of size at least the maximum degree and the
-  Dinitz array theorem. Gallai–Hasse–Roy–Vitaver relates graph colourings to
+  Dinitz array theorem. A simple bipartite gadget extends Galvin's and Kőnig's
+  theorems to multigraphs, counting parallel edges in the degree.
+  Gallai–Hasse–Roy–Vitaver relates graph colourings to
   directed paths (with a bridge to Lean Pool's digraph simple-path API), while
   Wilf's and Hoffman's eigenvalue bounds control the
   chromatic and independence numbers. Two interface corollaries turn the
@@ -42,6 +44,7 @@ provenance: AI
 main_declarations:
 - Galvin.galvin
 - SpectralBounds.hoffman_chromatic
+- GalvinMultigraph.galvin
 main_results:
 - declaration: Konig.lineGraph_colorable_of_colorable_two
   informal: >-
@@ -107,6 +110,10 @@ main_results:
     Every finite graph has an orientation whose directed paths have at most
     floor of its largest adjacency eigenvalue plus one vertices.
   source_ref: Interface corollary of the proved Wilf and Gallai–Roy theorems.
+- declaration: GalvinMultigraph.galvin
+  informal: >-
+    In a finite bipartite multigraph, lists of size at least the maximum incidence
+    degree admit a proper edge colouring. Distinct parallel edges receive distinct colours.
 tags:
 - graph-theory
 - edge-colouring

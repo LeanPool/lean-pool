@@ -58,3 +58,15 @@ public theorem problem_csoka_countable :
           ∀ {c : ℕ → ℝ}, (∀ i, 0 ≤ c i) → HasSum c 1 →
             μ.real {ω | t ≤ ∑' i, c i * ξ i ω} ≤ 1 - (1 - p) ^ 2 :=
   sorry
+
+public theorem problem_uniform_all_ground_sets :
+    ∃ r₀ : ℕ, ∀ r ≥ r₀, ∀ n, ∀ F : Finset (Finset (Fin n)),
+      (∀ S ∈ F, S.card = r) →
+      (¬ ∃ X ∈ F, ∃ Y ∈ F, ∃ Z ∈ F,
+        X ≠ Y ∧ X ≠ Z ∧ Y ≠ Z ∧ Disjoint X Y ∧ Disjoint X Z ∧ Disjoint Y Z) →
+      F.card ≤ max ((3 * r - 1).choose r) (n.choose r - (n - 2).choose r) :=
+  sorry
+
+public theorem problem_csoka_near_diagonal :
+    1 - (1 - (0.38 : ℝ)) ^ 2 < FullEMC.piP 0.38 0.4 :=
+  sorry

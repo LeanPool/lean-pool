@@ -7,6 +7,7 @@ module
 
 public import LeanPool.ClassicalGraphColouring.Konig.Basic
 public import LeanPool.ClassicalGraphColouring.Galvin.Galvin
+public import LeanPool.ClassicalGraphColouring.GalvinMultigraph.Main
 public import LeanPool.ClassicalGraphColouring.Orientations.GallaiRoy
 public import LeanPool.ClassicalGraphColouring.Spectrum.Bounds
 
@@ -16,7 +17,7 @@ public import LeanPool.ClassicalGraphColouring.Spectrum.Bounds
 Source: doi:10.1006/jctb.1995.1011, url:https://github.com/jtraverso/galvin-dinitz/tree/0aa98fc17e1e96ec408f7bad3198ce37a08d26fc
 Authors: Juan Pablo Traverso Gianini
 Status: verified
-Main declarations: `Galvin.galvin`, `SpectralBounds.hoffman_chromatic`
+Main declarations: `Galvin.galvin`, `SpectralBounds.hoffman_chromatic`, `GalvinMultigraph.galvin`
 Tags: graph-theory, edge-colouring, list-colouring, orientations, spectral-graph-theory
 MSC: 05C15, 05C70, 91B68, 05C50
 -/

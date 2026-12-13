@@ -5,7 +5,10 @@ summary: 'Formalizes the finite-N Kuramoto model of coupled phase oscillators: t
   and local Lipschitz continuity of the vector field with ODE existence and uniqueness,
   Lyapunov descent along trajectories, pairwise and semicircle contraction estimates,
   Hebbian phase/weight dynamics, and full convergence to synchrony under all-to-all
-  coupling from initial phases in an open semicircle.'
+  coupling from initial phases in an open semicircle. The discrete model has
+  diameter convergence under a step bound, including two unit-coupled nodes.
+  For detuned dynamics, one memory value per node admits zero-skew locked states
+  with unequal natural frequencies.'
 branch: dynamical systems
 entry_module: LeanPool.Kuramoto
 authors:
@@ -22,6 +25,8 @@ provenance: AI
 main_declarations:
 - kuramotoR_norm_le_one
 - weighted_lyapunov_descent
+- Kuramoto.two_node_flow_tendsto_zero
+- Kuramoto.memory_separation
 main_results:
 - declaration: kuramotoR_norm_le_one
   informal: The Kuramoto order parameter has norm at most one for any phase configuration.
@@ -33,6 +38,15 @@ main_results:
   informal: Under all-to-all coupling with positive strength and initial phases in
     an open semicircle, the order parameter norm tends to one, i.e. the oscillators
     synchronize.
+- declaration: Kuramoto.two_node_flow_tendsto_zero
+  informal: With unit coupling, two discrete-time oscillators synchronize from
+    phases in an open semicircle when the positive Euler step times coupling
+    strength is at most one half.
+- declaration: Kuramoto.memory_separation
+  informal: Unequal natural frequencies impose a positive lower bound on the
+    diameter of locked phases without memory. The memory update admits a
+    zero-diameter locked state, and every memory-locked state in an open
+    semicircle has zero diameter under the stated coupling hypotheses.
 tags:
 - dynamical-systems
 - synchronization
