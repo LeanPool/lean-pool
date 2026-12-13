@@ -942,17 +942,7 @@ private theorem integrable_sq_limit_of_tendstoInDistribution
 field, uniformly in its spatial center. -/
 theorem shf_heatStartLogField_square_bound (ϑ : ℝ) {Ω : Type*}
     [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
-    (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ → ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-      (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane =>
-        heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-      Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-      (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-      TendstoInDistribution
-        (fun (N : ℕ) (ω : Disorder) =>
-          ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t ω))
-        atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g)
-        (fun _ => disorderLaw) P)
+    (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane)
       (g : Fin k → (Plane →ᵇ ℝ)),
       (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
@@ -984,7 +974,7 @@ theorem shf_heatStartLogField_square_bound (ϑ : ℝ) {Ω : Type*}
       (Real.Gamma_pos_of_pos (by norm_num)).le
   refine ⟨M, hM, ?_⟩
   intro x
-  have hconv := heatStart_log_tendsto_of ϑ P Z hZ hpair hjoint hpos T h₀ 1
+  have hconv := heatStart_log_tendsto_of ϑ P Z hjoint hpos T h₀ 1
     (fun _ => s) (fun _ => δ) (fun _ => x)
     (by intro i; exact ⟨hs, hsT, hδ⟩)
   have hscalar := hconv.2.1.continuous_comp (g := fun v : Fin 1 → ℝ => v 0)

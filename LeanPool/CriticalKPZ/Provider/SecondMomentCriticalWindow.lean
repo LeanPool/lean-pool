@@ -37,8 +37,9 @@ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
 /-! # Second moments in the critical window
 
-Claim B.1 and equation (4.1) of the paper follow from the critical renewal limit and a uniform
-logarithmic renewal bound.
+The fixed-time asymptotic preceding (4.1) and the bound in (4.1) of
+[Berger et al., §4.1](https://arxiv.org/html/2610.31614v1#S4.E1) follow from the critical
+renewal limit and the logarithmic renewal bound, respectively.
 -/
 
 @[expose] public section
@@ -50,9 +51,9 @@ open scoped CompactlySupported Distributions BoundedContinuousFunction ENNReal P
 
 namespace Critical2DKPZ.Provider
 
-/-- The point-to-plane second moment has a positive logarithmic asymptotic at each fixed positive
-time and satisfies a uniform logarithmic bound throughout the critical window (Claim B.1 and
-equation (4.1) of the paper). -/
+/-- The point-to-plane second moment has the positive logarithmic asymptotic at fixed positive
+time stated before (4.1). Its rescaled second moment also satisfies the bound in (4.1), uniformly
+for `1 ≤ k ≤ N` at fixed `ϑ`. -/
 theorem secondMoment_criticalWindow (ϑ : ℝ) :
     (∀ t : ℝ, 0 < t → ∃ C : ℝ, 0 < C ∧
       Tendsto (fun N : ℕ => (∫ ω, pointToPlane (criticalBeta ϑ N) 0 (evenCeil (N * t)) 0 ω ^ 2

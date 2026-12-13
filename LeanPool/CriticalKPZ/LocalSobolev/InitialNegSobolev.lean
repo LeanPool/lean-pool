@@ -30,7 +30,8 @@ universe u
 
 namespace Critical2DKPZ.LocalSobolev
 
-private theorem locallyIntegrable_of_ae_bound {f : Plane → ℝ} {M : ℝ}
+/-- An almost everywhere bounded and strongly measurable field is locally integrable. -/
+theorem locallyIntegrable_of_ae_norm_bound {f : Plane → ℝ} {M : ℝ}
     (hf : AEStronglyMeasurable f volume)
     (hbound : ∀ᵐ x ∂volume, ‖f x‖ ≤ M) : LocallyIntegrable f volume := by
   rw [locallyIntegrable_iff]
@@ -160,7 +161,7 @@ theorem kpzRegularized_negSobolev_moment_le_of (hVD : Smoothing.PropVDBound) (ϑ
     have hωbound' : ∀ᵐ x ∂volume, ‖D (ω, x)‖ ≤ M := by
       filter_upwards [hωbound] with x hx
       simpa [Real.norm_eq_abs] using hx
-    exact locallyIntegrable_of_ae_bound hωmeas hωbound'
+    exact locallyIntegrable_of_ae_norm_bound hωmeas hωbound'
   have hFlatLoc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => X0 (ω, x)) volume := by
     filter_upwards [Measure.ae_ae_of_ae_prod hYeq] with ω hω
     have hEq : (fun x => Y (ω, x)) =ᵐ[volume] (fun x => X0 (ω, x)) := by

@@ -603,7 +603,7 @@ theorem heatStart_logField_tendsto_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace �
     exact mul_nonneg (mul_nonneg (hCprof i).1 (by norm_num))
       (Real.Gamma_pos_of_pos (by norm_num)).le
   let Mlim : Fin k → ℝ := fun i => Classical.choose
-    (shf_heatStartLogField_square_bound ϑ P Z hZ hpair hjoint hpos T (h₀ i)
+    (shf_heatStartLogField_square_bound ϑ P Z hjoint hpos T (h₀ i)
       (hs i).1 (hs i).2.1 (hs i).2.2)
   have hMlim (i : Fin k) : 0 ≤ Mlim i ∧ ∀ x : Plane,
       Integrable (fun ω => |Real.log (shfPairing Z (s i) T
@@ -613,7 +613,7 @@ theorem heatStart_logField_tendsto_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace �
         (fun y => heatKernel (δ i) (y - x))
         (fun y => Real.exp (h₀ i y)) ω)| ^ 2 ∂P ≤ Mlim i := by
     exact Classical.choose_spec
-      (shf_heatStartLogField_square_bound ϑ P Z hZ hpair hjoint hpos T (h₀ i)
+      (shf_heatStartLogField_square_bound ϑ P Z hjoint hpos T (h₀ i)
         (hs i).1 (hs i).2.1 (hs i).2.2)
   let meshCoeff : ℕ → Fin k → ℝ := fun j i =>
     Real.exp (R j) * (‖g i‖ * (Ckernel / Real.sqrt (δ i))) *

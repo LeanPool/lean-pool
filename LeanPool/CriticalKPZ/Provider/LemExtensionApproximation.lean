@@ -44,8 +44,9 @@ import LeanPool.CriticalKPZ.Smoothing.LatticeSmoothingRescaling
 
 /-! # Approximation with a general terminal profile
 
-Lemma 5.3 of the paper follows from geometric block moments, the one-point moment comparison and the
-smoothing estimate for a unit time interval.
+The lattice estimate of [Lemma 5.3](https://arxiv.org/html/2610.31614v1#S5.Thmtheorem3)
+supplies the rate used in equation (5.13). The proof uses geometric block moments,
+the one-point moment comparison and the smoothing estimate for a unit time interval.
 -/
 
 open EhrhardGaussian
@@ -60,10 +61,10 @@ open scoped CompactlySupported Distributions BoundedContinuousFunction ENNReal P
 
 namespace Critical2DKPZ.Provider
 
-/-- The tested reversed lattice field and its temporal regularization differ in L² by at most a
-constant times the negative one-fortieth power of the absolute logarithm of the regularization
-scale, asymptotically and uniformly on compact time-gap and parameter intervals (Lemma 5.3 of the
-paper). -/
+/-- The tested reversed lattice field and its temporal regularization satisfy the asymptotic
+L² bound of Lemma 5.3 with rate `|log δ| ^ (-1 / 40)`. The constants are chosen for the given
+full initial profile and test function. They are uniform on the indicated compact time-gap and
+critical parameter intervals. -/
 theorem lem_extension_approximation (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (a b A : ℝ)
     (ha : 0 < a) (hab : a ≤ b) :
     ∃ C δ₁ : ℝ, 0 < δ₁ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₁ →

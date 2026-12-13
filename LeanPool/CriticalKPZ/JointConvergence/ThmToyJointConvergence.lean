@@ -18,7 +18,9 @@ public import LeanPool.CriticalKPZ.JointConvergence.LawUniqueness
 public import LeanPool.CriticalKPZ.JointConvergence.MomentConvergence
 public import LeanPool.CriticalKPZ.FutureProfiles.EndpointTranslation
 public import LeanPool.CriticalKPZ.Definitions.ShfSigma
+import LeanPool.CriticalKPZ.RandomMeasure.Carrier
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import Mathlib.Probability.IdentDistrib
 import Mathlib.Tactic
 
 
@@ -36,46 +38,6 @@ open Critical2DKPZ.SHF.Limit
 open scoped BoundedContinuousFunction ENNReal Topology
 
 namespace Critical2DKPZ.JointConvergence
-
-private theorem integral_eq_of_map_eq_aux {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) {X Y : Ω → ℝ} (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
-    (hlaw : P.map X = P.map Y) : (∫ ω, X ω ∂P) = ∫ ω, Y ω ∂P := by
-  let hidX : AEStronglyMeasurable (fun x : ℝ => x) (P.map X) :=
-    measurable_id.aestronglyMeasurable
-  let hidY : AEStronglyMeasurable (fun x : ℝ => x) (P.map Y) :=
-    measurable_id.aestronglyMeasurable
-  by_cases hIX : Integrable X P
-  · have hIpushX : Integrable (fun x : ℝ => x) (P.map X) := by
-      have h := (integrable_map_measure hidX hX).2 hIX
-      simpa only [Function.comp_def] using h
-    have hIpushY : Integrable (fun x : ℝ => x) (P.map Y) := by
-      rw [← hlaw]
-      exact hIpushX
-    have hIY : Integrable Y P := by
-      have h := (integrable_map_measure hidY hY).1 hIpushY
-      simpa only [Function.comp_def] using h
-    have hmapX := integral_map hX hidX
-    have hmapY := integral_map hY hidY
-    calc
-      (∫ ω, X ω ∂P) = ∫ x, x ∂P.map X := hmapX.symm
-      _ = ∫ x, x ∂P.map Y := by rw [hlaw]
-      _ = ∫ ω, Y ω ∂P := hmapY
-  · have hIpushX : ¬ Integrable (fun x : ℝ => x) (P.map X) := by
-      intro h
-      apply hIX
-      have h' := (integrable_map_measure hidX hX).1 h
-      simpa only [Function.comp_def] using h'
-    have hIpushY : ¬ Integrable (fun x : ℝ => x) (P.map Y) := by
-      intro h
-      apply hIpushX
-      rw [← hlaw] at h
-      exact h
-    have hIY : ¬ Integrable Y P := by
-      intro h
-      apply hIpushY
-      have h' := (integrable_map_measure hidY hY).2 h
-      simpa only [Function.comp_def] using h'
-    rw [integral_undef hIX, integral_undef hIY]
 
 private theorem integral_log_profile_heatStart_translate (β : ℝ) (a b m : ℕ)
     (x : Site) :
@@ -108,7 +70,9 @@ private theorem integral_log_profile_heatStart_translate (β : ℝ) (a b m : ℕ
   have hG : AEMeasurable G disorderLaw := by
     rw [hG_eq]
     exact hF.comp_aemeasurable hτ.measurable.aemeasurable
-  exact integral_eq_of_map_eq_aux disorderLaw hG hF.aemeasurable hlaw
+  have hIdentDistrib : ProbabilityTheory.IdentDistrib G F disorderLaw disorderLaw :=
+    ⟨hG, hF.aemeasurable, hlaw⟩
+  exact hIdentDistrib.integral_eq
 
 private theorem profileP2Fun_heatStart_one_eq (β : ℝ) (N a b m : ℕ)
     (hN : 0 < N) (hm : Even m) (hab : Even (b - a)) (ω : Disorder) :
@@ -142,17 +106,7 @@ private theorem profileP2Fun_heatStart_one_eq (β : ℝ) (N a b m : ℕ)
 mean. The square-integrability companion is `heatStartLogProfile_square_bound`. -/
 theorem tendsto_heatStartLogProfile_mean (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
-    (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
-    (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ → ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-      (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane =>
-        heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-      Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-      (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-      TendstoInDistribution
-        (fun (N : ℕ) (ω : Disorder) =>
-          ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t ω))
-        atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g)
-        (fun _ => disorderLaw) P)
+    (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane)
       (g : Fin k → (Plane →ᵇ ℝ)),
       (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
@@ -174,7 +128,7 @@ theorem tendsto_heatStartLogProfile_mean (ϑ : ℝ) {Ω : Type*} [MeasurableSpac
     Tendsto (fun N : ℕ => ∫ ω, heatStartLogProfile ϑ N s T δ x h₀ ω ∂disorderLaw)
       atTop (𝓝 (∫ ω, Real.log (shfPairing Z s T
         (fun y => heatKernel δ (y - x)) (fun y => Real.exp (h₀ y)) ω) ∂P)) := by
-  have hfield := heatStart_log_tendsto_of ϑ P Z hZ hpair hjoint hpos T h₀ 1
+  have hfield := heatStart_log_tendsto_of ϑ P Z hjoint hpos T h₀ 1
     (fun _ => s) (fun _ => δ) (fun _ => x)
     (by intro i; exact ⟨hs, hsT, hδ⟩)
   have hdist := hfield.2.1.continuous_comp (g := fun v : Fin 1 → ℝ => v 0)
@@ -427,7 +381,7 @@ theorem kpzLatticeReversedReg_tendstoInDistribution
           ∫ ω, heatStartLogProfile ϑ N (t i + δ i) T (δ i) 0 0 ω ∂disorderLaw := by
       filter_upwards [eventually_atTop.2 ⟨1, fun N hN => hN⟩] with N hN
       exact disorderCenter_eq_heatStart_mean ϑ N (t i) T (δ i) (by exact_mod_cast hN)
-    have hmean := tendsto_heatStartLogProfile_mean ϑ P Z hZ hpair hjoint hpos
+    have hmean := tendsto_heatStartLogProfile_mean ϑ P Z hjoint hpos
       T (t i + δ i) (δ i) 0 0 (by linarith) hi.2.2 hi.2.1
     have hcenter' := hcenter.mono fun N hN => hN.symm
     have hcenterT := Tendsto.congr' hcenter' hmean
@@ -467,7 +421,7 @@ theorem kpzLatticeReversedReg_tendstoInDistribution
           (fun ω => Real.log (shfPairing Z s T (fun y => heatKernel (δ i) (y - x))
             (fun y => Real.exp (h₀ i y)) ω)) P :=
         (hpos s T (δ i) x (h₀ i) hs hsT (ht i).2.1).2.aestronglyMeasurable
-      obtain ⟨M, hM, hSq⟩ := shf_heatStartLogField_square_bound ϑ P Z hZ hpair
+      obtain ⟨M, hM, hSq⟩ := shf_heatStartLogField_square_bound ϑ P Z
         hjoint hpos T (h₀ i) (s := s) (δ := δ i) hs hsT (ht i).2.1
       have hProd := integrable_test_mul_joint P hF hFsec hM hSq (φ i)
       exact Integrable.prod_left_ae hProd
@@ -1167,22 +1121,6 @@ theorem exists_L2_limit_of_log_cauchy_ae_representatives
       intro δ hδ δ' hδ'
       simpa [ε, mul_add] using hCauchy δ hδ δ' hδ')
 
-private theorem locallyFinite_of_closedBall_mass (μ : Measure (Plane × Plane))
-    (hμ : ∀ n : ℕ, μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) < ∞) :
-    IsLocallyFiniteMeasure μ := by
-  have hfc : IsFiniteMeasureOnCompacts μ := by
-    refine ⟨?_⟩
-    intro K hK
-    obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall (0 : Plane × Plane)
-    obtain ⟨n, hn⟩ := exists_nat_gt r
-    calc
-      μ K ≤ μ (Metric.closedBall (0 : Plane × Plane) r) := measure_mono hr
-      _ ≤ μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) :=
-        measure_mono (Metric.closedBall_subset_closedBall (le_of_lt hn))
-      _ < ∞ := hμ n
-  let _ : IsFiniteMeasureOnCompacts μ := hfc
-  infer_instance
-
 /-- A regularized spatial log pairing has a version measurable with respect to the sigma algebra
 generated by the SHF coordinates. -/
 theorem exists_shfSigma_measurable_kpzRegularizedReversed_integral
@@ -1216,7 +1154,7 @@ theorem exists_shfSigma_measurable_kpzRegularizedReversed_integral
     (ae_map_iff hcoordA hSmeas).2 hsource
   have hlocalLaw : ∀ᵐ m ∂ν, IsLocallyFiniteMeasure m := by
     filter_upwards [hmassLaw] with m hm
-    apply locallyFinite_of_closedBall_mass
+    apply RandomMeasure.locallyFinite_of_closedBall_mass _ (0 : Plane × Plane)
     intro n
     exact hm n
   let c : ℝ := ∫ ω, Real.log (shfPairing Z s T

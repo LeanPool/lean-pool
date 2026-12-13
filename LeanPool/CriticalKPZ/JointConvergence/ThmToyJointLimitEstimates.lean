@@ -407,18 +407,6 @@ private theorem integral_test_rpow_bound_of_uniform_rpow
 private theorem shf_heatStartLogField_rpow_log_width_bound
     (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
-    (hZ : IsCriticalSHF ϑ P Z)
-    (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ →
-      ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-        (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane =>
-          heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-        Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-        (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-        TendstoInDistribution
-          (fun (N : ℕ) (ω : Disorder) =>
-            ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t ω))
-          atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g)
-          (fun _ => disorderLaw) P)
     (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane)
       (g : Fin k → (Plane →ᵇ ℝ)),
       (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
@@ -457,7 +445,7 @@ private theorem shf_heatStartLogField_rpow_log_width_bound
       0 < (fun _ : Fin 1 => δ) i := by
     intro i
     exact ⟨hs, hsT, hδpos⟩
-  have hsource := heatStart_log_tendsto_of ϑ P Z hZ hpair hjoint hpos
+  have hsource := heatStart_log_tendsto_of ϑ P Z hjoint hpos
     T h₀ 1 (fun _ => t + δ) (fun _ => δ) (fun _ => x) hparams
   have hcoord := hsource.2.1.continuous_comp
     (g := fun v : Fin 1 → ℝ => v 0) (continuous_apply 0)
@@ -487,17 +475,6 @@ theorem kpzRegularizedReversed_test_rpow_log_width_bound
     (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (hZ : IsCriticalSHF ϑ P Z)
-    (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ →
-      ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-        (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane =>
-          heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-        Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-        (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-        TendstoInDistribution
-          (fun (N : ℕ) (ω : Disorder) =>
-            ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t ω))
-          atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g)
-          (fun _ => disorderLaw) P)
     (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane)
       (g : Fin k → (Plane →ᵇ ℝ)),
       (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
@@ -526,13 +503,13 @@ theorem kpzRegularizedReversed_test_rpow_log_width_bound
         C * (1 + Real.log (1 + |Real.log δ|)) ^ q := by
   classical
   obtain ⟨Mq, hMq, hFieldq⟩ := shf_heatStartLogField_rpow_log_width_bound
-    ϑ P Z hZ hpair hjoint hpos t T δ₁ ht htT hδ₁ hδ₁T h₀ ‖h₀‖ le_rfl
+    ϑ P Z hjoint hpos t T δ₁ ht htT hδ₁ hδ₁T h₀ ‖h₀‖ le_rfl
     (q := q) (by linarith)
   obtain ⟨M2, hM2, hField2⟩ := shf_heatStartLogField_rpow_log_width_bound
-    ϑ P Z hZ hpair hjoint hpos t T δ₁ ht htT hδ₁ hδ₁T h₀ ‖h₀‖ le_rfl
+    ϑ P Z hjoint hpos t T δ₁ ht htT hδ₁ hδ₁T h₀ ‖h₀‖ le_rfl
     (q := 2) (by norm_num)
   obtain ⟨M1, hM1, hField1⟩ := shf_heatStartLogField_rpow_log_width_bound
-    ϑ P Z hZ hpair hjoint hpos t T δ₁ ht htT hδ₁ hδ₁T (0 : Plane →ᵇ ℝ) 0
+    ϑ P Z hjoint hpos t T δ₁ ht htT hδ₁ hδ₁T (0 : Plane →ᵇ ℝ) 0
     (by simp) (q := 1) (by norm_num)
   let Kφ : ℝ := ∫ x, φ x
   have hKφint : Integrable φ :=

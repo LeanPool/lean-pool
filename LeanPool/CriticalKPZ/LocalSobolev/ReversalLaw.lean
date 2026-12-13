@@ -13,6 +13,7 @@ public import LeanPool.CriticalKPZ.LocalSobolev.Inputs
 import LeanPool.CriticalKPZ.JointConvergence.KPZRegularizedReversal
 import LeanPool.CriticalKPZ.SHF.Symmetries.LatticeReversal
 import Mathlib.MeasureTheory.Measure.GiryMonad
+import Mathlib.Probability.IdentDistrib
 import Mathlib.Tactic
 
 
@@ -33,46 +34,6 @@ universe u
 namespace Critical2DKPZ.LocalSobolev
 
 open Critical2DKPZ.SHF.Limit
-
-private theorem integral_eq_of_map_eq {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) {X Y : Ω → ℝ} (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
-    (hlaw : P.map X = P.map Y) : (∫ ω, X ω ∂P) = ∫ ω, Y ω ∂P := by
-  let hidX : AEStronglyMeasurable (fun x : ℝ => x) (P.map X) :=
-    measurable_id.aestronglyMeasurable
-  let hidY : AEStronglyMeasurable (fun x : ℝ => x) (P.map Y) :=
-    measurable_id.aestronglyMeasurable
-  by_cases hIX : Integrable X P
-  · have hIpushX : Integrable (fun x : ℝ => x) (P.map X) := by
-      have h := (integrable_map_measure hidX hX).2 hIX
-      simpa only [Function.comp_def] using h
-    have hIpushY : Integrable (fun x : ℝ => x) (P.map Y) := by
-      rw [← hlaw]
-      exact hIpushX
-    have hIY : Integrable Y P := by
-      have h := (integrable_map_measure hidY hY).1 hIpushY
-      simpa only [Function.comp_def] using h
-    have hmapX := integral_map hX hidX
-    have hmapY := integral_map hY hidY
-    calc
-      (∫ ω, X ω ∂P) = ∫ x, x ∂P.map X := hmapX.symm
-      _ = ∫ x, x ∂P.map Y := by rw [hlaw]
-      _ = ∫ ω, Y ω ∂P := hmapY
-  · have hIpushX : ¬ Integrable (fun x : ℝ => x) (P.map X) := by
-      intro h
-      apply hIX
-      have h' := (integrable_map_measure hidX hX).1 h
-      simpa only [Function.comp_def] using h'
-    have hIpushY : ¬ Integrable (fun x : ℝ => x) (P.map Y) := by
-      intro h
-      apply hIpushX
-      rw [← hlaw] at h
-      exact h
-    have hIY : ¬ Integrable Y P := by
-      intro h
-      apply hIpushY
-      have h' := (integrable_map_measure hidY hY).2 h
-      simpa only [Function.comp_def] using h'
-    rw [integral_undef hIX, integral_undef hIY]
 
 private theorem measurable_log_heatPairing (δ : ℝ) (hδ : 0 < δ) (x : Plane)
     (g : Plane → ℝ) (hg : Measurable g) (hgn : ∀ y, 0 ≤ g y) :
@@ -118,13 +79,12 @@ theorem shfReversal_measureLaw_of (ϑ : ℝ) {Ω : Type u} [MeasurableSpace Ω] 
 /-- At finitely many points, the forward regularized field has the law of its time-reversed form. -/
 theorem kpzRegularized_reverse_pointLaw_of (ϑ : ℝ) {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
-    (hsym : ShfSymmetriesAt ϑ P Z) (T : ℝ) (k : ℕ) (t δ : Fin k → ℝ)
+    (T : ℝ) (k : ℕ) (t δ : Fin k → ℝ)
     (h₀ : Fin k → (Plane →ᵇ ℝ)) (x : Fin k → Plane)
     (ht : ∀ i, 0 < δ i ∧ δ i < t i ∧ t i ≤ T) :
     P.map (fun ω i => kpzRegularized P Z (t i) (δ i) (h₀ i) (x i) ω) =
       P.map (fun ω i => kpzRegularizedReversed P Z (T - t i) T (δ i) (h₀ i) (x i) ω) := by
   classical
-  have _hsym : ShfSymmetriesAt ϑ P Z := hsym
   let s : Fin k → ℝ := fun i => T - t i + δ i
   let Zrev : ℝ → ℝ → Ω → Measure (Plane × Plane) :=
     fun a b ω => (Z (T - b) (T - a) ω).map Prod.swap
@@ -171,31 +131,11 @@ theorem kpzRegularized_reverse_pointLaw_of (ϑ : ℝ) {Ω : Type u} [MeasurableS
     simpa only [C, sub_zero, Function.comp_def] using
       (measurable_log_heatPairing (δ i) (ht i).1 (0 : Plane) (fun _ => 1)
         measurable_const (fun _ => by norm_num)).comp (measurable_pi_apply i)
-  have hCcoord (i : Fin k) : Measurable (fun m => C m i) :=
-    (measurable_pi_apply i).comp hC
-  have hClaw : P.map (fun ω => C (W ω)) = P.map (fun ω => C (V ω)) := by
-    calc
-      P.map (fun ω => C (W ω)) = (P.map W).map C :=
-        (AEMeasurable.map_map_of_aemeasurable hC.aemeasurable hW.aemeasurable).symm
-      _ = (P.map V).map C := congrArg (fun μ : Measure (Fin k → Measure (Plane × Plane)) => μ.map C)
-        hmeasureLaw
-      _ = P.map (fun ω => C (V ω)) :=
-        AEMeasurable.map_map_of_aemeasurable hC.aemeasurable hV.aemeasurable
+  have hIdentDistrib : ProbabilityTheory.IdentDistrib W V P P :=
+    ⟨hW.aemeasurable, hV.aemeasurable, hmeasureLaw⟩
   have hCeq (i : Fin k) :
-      (∫ ω, C (W ω) i ∂P) = ∫ ω, C (V ω) i ∂P := by
-    have hproj : Measurable (fun z : Fin k → ℝ => z i) := measurable_pi_apply i
-    have hlaw : P.map (fun ω => C (W ω) i) = P.map (fun ω => C (V ω) i) := by
-      calc
-        P.map (fun ω => C (W ω) i) = (P.map (fun ω => C (W ω))).map (fun z => z i) :=
-          (AEMeasurable.map_map_of_aemeasurable hproj.aemeasurable
-            (hC.comp hW).aemeasurable).symm
-        _ = (P.map (fun ω => C (V ω))).map (fun z => z i) :=
-          congrArg (fun μ : Measure (Fin k → ℝ) => μ.map (fun z => z i)) hClaw
-        _ = P.map (fun ω => C (V ω) i) :=
-          AEMeasurable.map_map_of_aemeasurable hproj.aemeasurable
-            (hC.comp hV).aemeasurable
-    exact integral_eq_of_map_eq P ((hCcoord i).comp hW).aemeasurable
-      ((hCcoord i).comp hV).aemeasurable hlaw
+      (∫ ω, C (W ω) i ∂P) = ∫ ω, C (V ω) i ∂P :=
+    (hIdentDistrib.comp ((measurable_pi_apply i).comp hC)).integral_eq
   let cW : Fin k → ℝ := fun i => ∫ ω, C (W ω) i ∂P
   let cV : Fin k → ℝ := fun i => ∫ ω, C (V ω) i ∂P
   have hc : cW = cV := by

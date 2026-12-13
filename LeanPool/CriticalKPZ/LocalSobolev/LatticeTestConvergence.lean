@@ -283,7 +283,7 @@ process. -/
 theorem kpzLattice_testFn_tendsto_of (ϑ : ℝ) {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
-    (_hsym : ShfSymmetriesAt ϑ P Z) (hC12 : ToyJointAt ϑ P Z)
+    (hC12 : ToyJointAt ϑ P Z)
     (hrevN : LatticeReverseLawClose ϑ)
     (H : ℝ → (Plane →ᵇ ℝ) → Ω → Distr) (hH : IsCriticalKPZ P Z H)
     (k : ℕ) (t : Fin k → ℝ) (h₀ : Fin k → (Plane →ᵇ ℝ))

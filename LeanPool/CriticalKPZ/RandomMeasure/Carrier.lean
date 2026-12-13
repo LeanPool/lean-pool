@@ -13,6 +13,7 @@ public import LeanPool.CriticalPolymerMoments.Definitions.Plane
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-! Locally finite positive Borel measures on locally compact second-countable Hausdorff spaces are
 Radon measures and carry the vague topology. -/
@@ -20,10 +21,22 @@ Radon measures and carry the vague topology. -/
 public section
 
 open MeasureTheory
-open scoped CompactlySupported
+open scoped CompactlySupported ENNReal
 
 namespace Critical2DKPZ.RandomMeasure
 
+
+/-- A measure is locally finite if the closed balls of integer radius about one point have
+finite mass. -/
+theorem locallyFinite_of_closedBall_mass {X : Type*} [MetricSpace X] [WeaklyLocallyCompactSpace X]
+    [MeasurableSpace X] (μ : Measure X) (x : X)
+    (finiteMass : ∀ n : ℕ, μ (Metric.closedBall x (n : ℝ)) < ∞) : IsLocallyFiniteMeasure μ := by
+  let _ : IsFiniteMeasureOnCompacts μ := ⟨fun K hK => by
+    obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall x
+    obtain ⟨n, hn⟩ := exists_nat_gt r
+    exact (measure_mono (hr.trans (Metric.closedBall_subset_closedBall hn.le))).trans_lt
+      (finiteMass n)⟩
+  infer_instance
 
 /-- A locally finite positive measure, represented by its underlying measure and its
 local-finiteness property. -/

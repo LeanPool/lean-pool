@@ -12,9 +12,11 @@ module
 public import LeanPool.CriticalKPZ.JointConvergence.KPZRegularizedReversal
 public import LeanPool.CriticalKPZ.JointConvergence.LogHeatFieldMeasurability
 public import LeanPool.CriticalKPZ.Definitions.IsCriticalSHF
+import LeanPool.CriticalKPZ.RandomMeasure.Carrier
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Probability.IdentDistrib
 import Mathlib.Tactic
 
 /-! # Time reversal in law for regularized KPZ fields -/
@@ -27,58 +29,6 @@ open MeasureTheory
 open scoped BoundedContinuousFunction ENNReal
 
 namespace Critical2DKPZ.JointConvergence
-
-private theorem integral_eq_of_map_eq {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) {X Y : Ω → ℝ} (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
-    (hlaw : P.map X = P.map Y) : (∫ ω, X ω ∂P) = ∫ ω, Y ω ∂P := by
-  let hidX : AEStronglyMeasurable (fun x : ℝ => x) (P.map X) :=
-    measurable_id.aestronglyMeasurable
-  let hidY : AEStronglyMeasurable (fun x : ℝ => x) (P.map Y) :=
-    measurable_id.aestronglyMeasurable
-  by_cases hIX : Integrable X P
-  · have hIpushX : Integrable (fun x : ℝ => x) (P.map X) := by
-      have h := (integrable_map_measure hidX hX).2 hIX
-      simpa only [Function.comp_def] using h
-    have hIpushY : Integrable (fun x : ℝ => x) (P.map Y) := by
-      rw [← hlaw]
-      exact hIpushX
-    have hIY : Integrable Y P := by
-      have h := (integrable_map_measure hidY hY).1 hIpushY
-      simpa only [Function.comp_def] using h
-    have hmapX := integral_map hX hidX
-    have hmapY := integral_map hY hidY
-    calc
-      (∫ ω, X ω ∂P) = ∫ x, x ∂P.map X := hmapX.symm
-      _ = ∫ x, x ∂P.map Y := by rw [hlaw]
-      _ = ∫ ω, Y ω ∂P := hmapY
-  · have hIpushX : ¬ Integrable (fun x : ℝ => x) (P.map X) := by
-      intro h
-      apply hIX
-      have h' := (integrable_map_measure hidX hX).1 h
-      simpa only [Function.comp_def] using h'
-    have hIpushY : ¬ Integrable (fun x : ℝ => x) (P.map Y) := by
-      intro h
-      apply hIpushX
-      rw [← hlaw] at h
-      exact h
-    have hIY : ¬ Integrable Y P := by
-      intro h
-      apply hIpushY
-      have h' := (integrable_map_measure hidY hY).2 h
-      simpa only [Function.comp_def] using h'
-    rw [integral_undef hIX, integral_undef hIY]
-
-private theorem integral_comp_eq_of_map_eq {Ω E : Type*} [MeasurableSpace Ω]
-    [MeasurableSpace E] (P : Measure Ω) {X Y : Ω → E} (hX : AEMeasurable X P)
-    (hY : AEMeasurable Y P) (hlaw : P.map X = P.map Y) {f : E → ℝ} (hf : Measurable f) :
-    (∫ ω, f (X ω) ∂P) = ∫ ω, f (Y ω) ∂P := by
-  apply integral_eq_of_map_eq P (hf.comp_aemeasurable hX) (hf.comp_aemeasurable hY)
-  calc
-    P.map (fun ω => f (X ω)) = (P.map X).map f :=
-      (AEMeasurable.map_map_of_aemeasurable hf.aemeasurable hX).symm
-    _ = (P.map Y).map f := by rw [hlaw]
-    _ = P.map (fun ω => f (Y ω)) :=
-      AEMeasurable.map_map_of_aemeasurable hf.aemeasurable hY
 
 private theorem measurable_log_heatPairing (δ : ℝ) (hδ : 0 < δ) (g : Plane → ℝ)
     (hg : Measurable g) (hgn : ∀ y, 0 ≤ g y) :
@@ -105,22 +55,6 @@ private theorem measurable_log_heatPairing (δ : ℝ) (hδ : 0 < δ) (g : Plane 
     exact congrArg Real.log (congrFun heq μ)
   rw [hEqFun]
   exact Real.measurable_log.comp hlin.ennreal_toReal
-
-private theorem isLocallyFinite_of_closedBall_mass (μ : Measure (Plane × Plane))
-    (hμ : ∀ n : ℕ, μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) < ∞) :
-    IsLocallyFiniteMeasure μ := by
-  have hfc : IsFiniteMeasureOnCompacts μ := by
-    refine ⟨?_⟩
-    intro K hK
-    obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall (0 : Plane × Plane)
-    obtain ⟨n, hn⟩ := exists_nat_gt r
-    calc
-      μ K ≤ μ (Metric.closedBall (0 : Plane × Plane) r) := measure_mono hr
-      _ ≤ μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) :=
-        measure_mono (Metric.closedBall_subset_closedBall (le_of_lt hn))
-      _ < ∞ := hμ n
-  let _ : IsFiniteMeasureOnCompacts μ := hfc
-  infer_instance
 
 /-- A joint reversal law for the heat flow gives the corresponding joint law for tested regularized
 KPZ fields. -/
@@ -193,7 +127,7 @@ theorem kpzRegularized_reverse_law_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace �
   have hlocalLaw (i : Fin k) :
       ∀ᵐ m ∂P.map W, IsLocallyFiniteMeasure (m i) := by
     filter_upwards [hmassLaw] with m hm
-    apply isLocallyFinite_of_closedBall_mass
+    apply RandomMeasure.locallyFinite_of_closedBall_mass _ (0 : Plane × Plane)
     intro n
     exact hm i n
   let C : Fin k → ℝ := fun i => ∫ ω, Real.log
@@ -220,10 +154,11 @@ theorem kpzRegularized_reverse_law_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace �
     · exact measurable_const
     · intro y
       norm_num
+  have hIdentDistrib : ProbabilityTheory.IdentDistrib R W P P :=
+    ⟨hRmeas.aemeasurable, hWmeas.aemeasurable, hlaw⟩
   have hcenterEq (i : Fin k) :
       (∫ ω, Q i (R ω i) ∂P) = ∫ ω, Q i (W ω i) ∂P :=
-    integral_comp_eq_of_map_eq P hRmeas.aemeasurable hWmeas.aemeasurable hlaw
-      ((hQ i).comp (measurable_pi_apply i))
+    (hIdentDistrib.comp ((hQ i).comp (measurable_pi_apply i))).integral_eq
   have hcenterR (i : Fin k) (ω : Ω) : Q i (R ω i) =
       Real.log (shfPairing Z 0 (t i - δ i) (fun _ => 1)
         (fun y => heatKernel (δ i) y) ω) := by

@@ -49,10 +49,11 @@ public import LeanPool.CriticalKPZ.LocalSobolev.LatticeReversalClose
 
 /-! # Construction and convergence of the critical KPZ process
 
-Theorem 1.2 and Remark 6.5 in [Berger et al., *The Critical 2D KPZ Process*]
-(https://arxiv.org/abs/2610.31614v1) follow from the one-point moment comparison,
-heat-start logarithm convergence, stochastic heat flow symmetries and joint lattice-field
-convergence. The law convergence statement uses the ambient distribution topology given by
+This is the fixed-coupling Gaussian case of Theorem 1.2 and Remark 6.5 in
+[Berger et al., *The Critical 2D KPZ Process*](https://arxiv.org/abs/2610.31614v1).
+The lattice field uses the same critical parameter `ϑ` at every size `N`. Its continuum
+regularization uses the heat flow at time `t - δ` as in (1.18). The law convergence
+statement uses the ambient distribution topology given by
 the extended local negative Sobolev seminorms. The lattice and limiting laws are supported
 on finite-energy distributions in that topology.
 -/
@@ -70,7 +71,7 @@ open scoped CompactlySupported Distributions BoundedContinuousFunction ENNReal P
 namespace Critical2DKPZ.Provider
 
 /-- Every critical SHF admits an associated critical KPZ process with the regularity and convergence
-properties of Theorem 1.2 of the paper. -/
+properties of Theorem 1.2 and Remark 6.5 for Gaussian disorder at a fixed critical parameter. -/
 theorem criticalKPZ_main (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z) :
     ∃ H : ℝ → (Plane →ᵇ ℝ) → Ω → Distr,

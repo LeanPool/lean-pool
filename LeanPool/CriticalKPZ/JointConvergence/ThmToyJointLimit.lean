@@ -14,6 +14,7 @@ public import LeanPool.CriticalKPZ.Definitions.IsCriticalKPZ
 public import LeanPool.CriticalKPZ.JointConvergence.ThmToyJointLimitEstimates
 public import LeanPool.CriticalKPZ.JointConvergence.ThmToyJointLimitHighLp
 public import LeanPool.CriticalKPZ.JointConvergence.ThmToyJointLimitLattice
+import LeanPool.CriticalKPZ.RandomMeasure.Carrier
 import LeanPool.CriticalKPZ.SHF.Tsai.FiniteVectorConvergence
 import Mathlib.Tactic
 
@@ -217,17 +218,6 @@ private theorem exists_kpzRegularizedReversed_test_L2_limit
     (ϑ : ℝ) {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (hZ : IsCriticalSHF ϑ P Z)
-    (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ →
-      ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-        (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane =>
-          heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-        Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-        (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-        TendstoInDistribution
-          (fun (N : ℕ) (ω : Disorder) =>
-            ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t ω))
-          atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g)
-          (fun _ => disorderLaw) P)
     (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane)
       (g : Fin k → (Plane →ᵇ ℝ)),
       (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
@@ -300,7 +290,7 @@ private theorem exists_kpzRegularizedReversed_test_L2_limit
       dsimp [G]
       exact (hpos s T δ x h₀ hs (by dsimp [s]; exact hsT) hδ.1).2.aestronglyMeasurable
     obtain ⟨M₁, hM₁, hSq₁⟩ := shf_heatStartLogField_square_bound
-      ϑ P Z hZ hpair hjoint hpos T h₀ (s := s) (δ := δ) hs
+      ϑ P Z hjoint hpos T h₀ (s := s) (δ := δ) hs
       (by dsimp [s]; exact hsT) hδ.1
     let G₀ : Plane × Ω → ℝ := fun q => Real.log
       (shfPairing Z s T (fun y => heatKernel δ (y - q.1)) (fun _ => 1) q.2)
@@ -312,7 +302,7 @@ private theorem exists_kpzRegularizedReversed_test_L2_limit
       simpa [G₀] using
         (hpos s T δ x 0 hs (by dsimp [s]; exact hsT) hδ.1).2.aestronglyMeasurable
     obtain ⟨M₀, hM₀, hSq₀⟩ := shf_heatStartLogField_square_bound
-      ϑ P Z hZ hpair hjoint hpos T (0 : Plane →ᵇ ℝ) (s := s) (δ := δ) hs
+      ϑ P Z hjoint hpos T (0 : Plane →ᵇ ℝ) (s := s) (δ := δ) hs
       (by dsimp [s]; exact hsT) hδ.1
     let c : ℝ := ∫ ω, G₀ (0, ω) ∂P
     have hcSq : c ^ 2 ≤ M₀ := by
@@ -441,7 +431,7 @@ private theorem exists_thm_toy_joint_l2_family
       dsimp [δ₀]
       exact (min_le_right _ _).trans (min_le_right _ _)
     obtain ⟨X₀, hX₀, hRate₀, _⟩ := exists_kpzRegularizedReversed_test_L2_limit
-      ϑ P Z hZ hpair hjoint hpos T t a₀ ha₀ ht hta₀ h₀ φ C₀ δc₀ hC₀
+      ϑ P Z hZ hjoint hpos T t a₀ ha₀ ht hta₀ h₀ φ C₀ δc₀ hC₀
       δ₀ hδ₀ hδ₀c hδ₀a hδ₀exp hCauchy₀
     exact ⟨X₀, hX₀, C₀, δ₀, hC₀, hδ₀, hRate₀⟩
   let X : ℝ → (Plane →ᵇ ℝ) → TestFn → Ω → ℝ := fun t h₀ φ =>
@@ -476,7 +466,7 @@ private theorem exists_thm_toy_joint_l2_family
     have hchosen := Classical.choose_spec (hLocal t h₀ φ ht htT)
     rcases hchosen with ⟨hXmeas, C₀, δ₀, hC₀, hδ₀, hRate₀⟩
     obtain ⟨X₀, hX₀meas, hRateLocal, hRateLocalScaled⟩ :=
-      exists_kpzRegularizedReversed_test_L2_limit ϑ P Z hZ hpair hjoint hpos
+      exists_kpzRegularizedReversed_test_L2_limit ϑ P Z hZ hjoint hpos
         T t a ha ht hta h₀ φ C δc hC δlocal hδlocal hδlocalc hδlocala hδlocalexp hCauchy
     let δcommon : ℝ := min δ₀ δlocal
     have hδcommon : 0 < δcommon := by dsimp [δcommon]; positivity
@@ -555,26 +545,10 @@ private theorem tendstoInMeasure_of_logarithmic_L2_rate
     exact hrate δ hδ.1 hδ.2
   exact tendstoInMeasure_of_tendsto_eLpNorm (p := (2 : ℝ≥0∞)) (by norm_num) hnorm
 
-private theorem isLocallyFinite_of_closedBall_mass (μ : Measure (Plane × Plane))
-    (hμ : ∀ n : ℕ, μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) < ∞) :
-    IsLocallyFiniteMeasure μ := by
-  have hfc : IsFiniteMeasureOnCompacts μ := by
-    refine ⟨?_⟩
-    intro K hK
-    obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall (0 : Plane × Plane)
-    obtain ⟨n, hn⟩ := exists_nat_gt r
-    calc
-      μ K ≤ μ (Metric.closedBall (0 : Plane × Plane) r) := measure_mono hr
-      _ ≤ μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) :=
-        measure_mono (Metric.closedBall_subset_closedBall (le_of_lt hn))
-      _ < ∞ := hμ n
-  let _ : IsFiniteMeasureOnCompacts μ := hfc
-  infer_instance
-
 private theorem locallyFinite_map_prodSwap {μ : Measure (Plane × Plane)}
     (hμ : IsLocallyFiniteMeasure μ) :
     IsLocallyFiniteMeasure (μ.map Prod.swap) := by
-  apply isLocallyFinite_of_closedBall_mass
+  apply RandomMeasure.locallyFinite_of_closedBall_mass _ (0 : Plane × Plane)
   intro n
   rw [Measure.map_apply measurable_swap (Metric.isClosed_closedBall.measurableSet)]
   have hpre : Prod.swap ⁻¹' Metric.closedBall (0 : Plane × Plane) (n : ℝ) =
@@ -635,14 +609,6 @@ private theorem tendsto_kpzRegularizedReversed_finite_Lp
     (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
     (T : ℝ)
-    (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ → ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-      (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane => heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-      Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-      (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-      TendstoInDistribution
-        (fun (N : ℕ) (ω : Disorder) => ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t
-          ω))
-        atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) (fun _ => disorderLaw) P)
     (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane) (g : Fin k → (Plane →ᵇ ℝ)),
       (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
       TendstoInDistribution
@@ -739,7 +705,7 @@ private theorem tendsto_kpzRegularizedReversed_finite_Lp
     have hqMoment : 1 < 2 * q := by linarith
     obtain ⟨M, hM, hMomentBound⟩ :=
       kpzRegularizedReversed_test_rpow_log_width_bound
-        ϑ P Z hZ hpair hjoint hpos t T c ht htT hc hcc0 h₀ φ
+        ϑ P Z hZ hjoint hpos t T c ht htT hc hcc0 h₀ φ
         (q := 2 * q) hqMoment
     have hMoment : ∃ M : ℝ, 0 ≤ M ∧ ∀ δ ∈ Set.Ioo 0 c,
         AEStronglyMeasurable (Y δ) P ∧
@@ -834,7 +800,7 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
   obtain ⟨X, hXm, hRate⟩ := exists_thm_toy_joint_l2_family
     ϑ P Z hZ hpair hjoint hpos hC11 T hT
   refine ⟨X, hXm, hRate, ?_, ?_, ?_⟩
-  · exact tendsto_kpzRegularizedReversed_finite_Lp ϑ P Z hZ T hpair hjoint hpos X hRate
+  · exact tendsto_kpzRegularizedReversed_finite_Lp ϑ P Z hZ T hjoint hpos X hRate
   · intro k t h₀ φ ht
     exact thm_toy_joint_lattice_limit_of ϑ P Z hZ T hT hpair hjoint hpos hC11 X hXm hRate
       k t h₀ φ ht
@@ -941,7 +907,7 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
     have hGcoordMeas (n : ℕ) (i : Fin k) :
         AEStronglyMeasurable (fun ω => G n ω i) P := by
       obtain ⟨M, hM, hmoment⟩ := kpzRegularizedReversed_test_rpow_log_width_bound
-        ϑ P Z hZ hpair hjoint hpos (t i) T (c i) (ht i).1 (ht i).2 (hc i)
+        ϑ P Z hZ hjoint hpos (t i) T (c i) (ht i).1 (ht i).2 (hc i)
         (by simpa [u] using hcu i) (h₀ i) (φ i) (q := 2) (by norm_num)
       have hδmem : δseq n i ∈ Set.Ioo 0 (c i) := by
         exact ⟨hδpos n i, hδltc n i⟩

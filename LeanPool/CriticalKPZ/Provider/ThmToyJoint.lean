@@ -55,8 +55,9 @@ public import LeanPool.CriticalKPZ.SHF.Symmetries.LatticeReversal
 
 /-! # Joint convergence of the lattice fields
 
-Theorem 5.1 of the paper follows from positive heat pairings, time reversal of the stochastic heat
-flow and the lattice smoothing estimate for general terminal profiles.
+This is the fixed-coupling form of Theorem 5.1 in
+[Berger et al.](https://arxiv.org/html/2610.31614v1#S5.Thmtheorem1), with the rate from (5.13).
+For joint lattice convergence, Remark 6.5 allows a different initial profile in each coordinate.
 -/
 
 open EhrhardGaussian
@@ -72,9 +73,10 @@ open scoped CompactlySupported Distributions BoundedContinuousFunction ENNReal P
 namespace Critical2DKPZ.Provider
 
 /-- Tested reversed lattice fields converge jointly in law to measurable stochastic heat flow
-observables, with finite-order Lᵖ convergence and a quantitative L² rate for their temporal
-regularizations and joint law equal to that of any associated critical KPZ field (Theorem 5.1 of the
-paper). -/
+observables with the joint law of any associated critical KPZ field (Theorem 5.1 and Remark 6.5).
+The temporal regularizations converge in Lᵖ for `1 ≤ p < ∞`. For the L² rate from (5.13), the
+constants may depend on the fixed coupling, terminal time, full initial profile, test function,
+and time-gap lower bound. They are uniform in time on `[0, T - a]`. -/
 theorem thm_toy_joint (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
     (T : ℝ) (hT : 0 < T) :

@@ -16,6 +16,7 @@ public import LeanPool.CriticalKPZ.Definitions.ShfSigma
 public import LeanPool.CriticalKPZ.JointConvergence.LogHeatFieldMeasurability
 public import LeanPool.CriticalKPZ.JointConvergence.KPZRegularizedReversal
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
+import LeanPool.CriticalKPZ.RandomMeasure.Carrier
 import Mathlib.Tactic
 
 /-! # Measurable distribution versions of regularized fields -/
@@ -28,22 +29,6 @@ open MeasureTheory
 open scoped ENNReal BoundedContinuousFunction
 
 namespace Critical2DKPZ.LocalSobolev
-
-private theorem locallyFinite_of_closedBall_mass (μ : Measure (Plane × Plane))
-    (hμ : ∀ n : ℕ, μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) < ∞) :
-    IsLocallyFiniteMeasure μ := by
-  have hfc : IsFiniteMeasureOnCompacts μ := by
-    refine ⟨?_⟩
-    intro K hK
-    obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall (0 : Plane × Plane)
-    obtain ⟨n, hn⟩ := exists_nat_gt r
-    calc
-      μ K ≤ μ (Metric.closedBall (0 : Plane × Plane) r) := measure_mono hr
-      _ ≤ μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) :=
-        measure_mono (Metric.closedBall_subset_closedBall (le_of_lt hn))
-      _ < ∞ := hμ n
-  let _ : IsFiniteMeasureOnCompacts μ := hfc
-  infer_instance
 
 private theorem measurableSet_locallyIntegrable_section
     {Ω : Type*} (m : MeasurableSpace Ω) (G : Ω × Plane → ℝ)
@@ -204,7 +189,7 @@ theorem exists_shfSigma_measurable_kpzRegularized_distribution
     (ae_map_iff hμ.aemeasurable hS).2 hsource
   have hlocalLaw : ∀ᵐ m ∂ν, IsLocallyFiniteMeasure m := by
     filter_upwards [hmass] with m hm
-    exact locallyFinite_of_closedBall_mass m hm
+    exact RandomMeasure.locallyFinite_of_closedBall_mass m 0 hm
   let g : Plane → ℝ := fun y => Real.exp (h₀ y)
   have hg : Measurable g := Real.continuous_exp.measurable.comp h₀.continuous.measurable
   have hgn : ∀ y, 0 ≤ g y := fun y => (Real.exp_pos _).le

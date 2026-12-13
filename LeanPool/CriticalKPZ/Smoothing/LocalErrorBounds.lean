@@ -89,7 +89,7 @@ private theorem abs_le_sq_add_one (x : ℝ) : |x| ≤ x ^ 2 + 1 := by
 /-- A uniformly square-integrable measurable field, paired against an integrable spatial weight,
 has an integrable product field and an integrable square of its spatial integral. -/
 theorem weighted_field_integrability
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [SFinite μ] [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     {Z : Ω → Plane → ℝ} (φ : Plane → ℝ) (hφ : Measurable φ)
     (hφint : Integrable φ) (hZ : Measurable (fun p : Ω × Plane => Z p.1 p.2))
     (hZmem : ∀ x, MemLp (fun ω => Z ω x) 2 μ) (B : ℝ) (_hB : 0 ≤ B)
@@ -520,7 +520,7 @@ private theorem covariance_log_smoothed_le_truncatedGreen (β : ℝ) (hβ : 0 �
 
 
 private theorem integral_sq_centered_field_eq_covariance
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [SFinite μ] [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     {X : Ω → Plane → ℝ}
     (hXint : ∀ᵐ ω ∂μ, Integrable (X ω))
     (hXprod : Integrable (fun p : Ω × (Plane × Plane) =>
@@ -570,7 +570,7 @@ private theorem integral_sq_centered_field_eq_covariance
 /-- The square integral of a centered spatial pairing is bounded by an integrable pointwise
 covariance majorant. -/
 theorem integral_sq_centered_field_le_of_covariance
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [SFinite μ] [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     {X : Ω → Plane → ℝ} (K : Plane × Plane → ℝ)
     (hXint : ∀ᵐ ω ∂μ, Integrable (X ω))
     (hXprod : Integrable (fun p : Ω × (Plane × Plane) =>

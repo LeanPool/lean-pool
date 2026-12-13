@@ -1106,15 +1106,7 @@ private theorem heatStart_clamped_vector_error (ϑ T : ℝ) (h₀ : Plane →ᵇ
 
 /-- Joint logarithmic heat-start convergence and convergence of every positive absolute moment. -/
 theorem heatStart_log_tendsto_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-    [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (_hZ : IsCriticalSHF ϑ P Z)
-    (_hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ → ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-      (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane => heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-      Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-      (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-      TendstoInDistribution
-        (fun (N : ℕ) (ω : Disorder) => ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t
-          ω))
-        atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) (fun _ => disorderLaw) P)
+    [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane) (g : Fin k → (Plane →ᵇ ℝ)),
       (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
       TendstoInDistribution

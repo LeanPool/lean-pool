@@ -43,9 +43,7 @@ theorem heatStartLogAt_of_isCriticalSHF (ϑ : ℝ) {Ω : Type u} [MeasurableSpac
     (P : Measure Ω) [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (hZ : IsCriticalSHF ϑ P Z) : HeatStartLogAt ϑ P Z :=
   fun T h₀ k s δ x hs =>
-    JointConvergence.heatStart_log_tendsto_of ϑ P Z hZ
-      (fun hs hst hδ x g =>
-        SHF.Positivity.isCriticalSHF_heat_bounded_pairing ϑ P Z hZ hs hst hδ x g)
+    JointConvergence.heatStart_log_tendsto_of ϑ P Z
       (fun k s t δ x g h =>
         SHF.Positivity.isCriticalSHF_heat_bounded_pairing_joint ϑ P Z hZ k s t δ x g h)
       (fun s t δ x h₀ hs hst hδ =>

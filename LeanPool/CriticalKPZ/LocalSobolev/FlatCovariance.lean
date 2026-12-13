@@ -294,7 +294,7 @@ theorem kpzRegularized_flat_covariance_le_of (hVD : Smoothing.PropVDBound) (ϑ :
   let Rev : Ω → Fin 2 → ℝ := fun ω i =>
     kpzRegularizedReversed P Z 0 t (d i) 0 (z i) ω
   have hpointLaw : P.map Fwd = P.map Rev := by
-    simpa [Fwd, Rev] using kpzRegularized_reverse_pointLaw_of ϑ P Z hZ hsym
+    simpa [Fwd, Rev] using kpzRegularized_reverse_pointLaw_of ϑ P Z hZ
       t 2 (fun _ => t) d (fun _ => 0) z (by
         intro i
         have hi := hdt i

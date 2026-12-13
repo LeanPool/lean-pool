@@ -115,8 +115,8 @@ private theorem criticalKPZ_main_of_internal (hVD : Smoothing.PropVDBound) (ϑ :
       (ht : ∀ i, 0 < t i) {a : ℝ} (ha : 0 < a) :=
     kpzLattice_localSobolevTuple_tendsto_internal ϑ P Z hZ hsym hC12 hrevN
       H hH hHmeas hHmem t h₀ ht ha (hLatticeEnergy k t h₀ ht ha)
-      (fun hH' hsym' hC12' hrevN' k' t' h₀' φ' ht' =>
-        kpzLattice_testFn_tendsto_of ϑ P Z hZ hsym' hC12' hrevN'
+      (fun hH' _ hC12' hrevN' k' t' h₀' φ' ht' =>
+        kpzLattice_testFn_tendsto_of ϑ P Z hZ hC12' hrevN'
           H hH' k' t' h₀' φ' ht')
   refine ⟨H, hH, hHmeas, hHmem, hHloc, hHprob, ?_, ?_⟩
   · intro t ht h₀ φ p hp hpTop

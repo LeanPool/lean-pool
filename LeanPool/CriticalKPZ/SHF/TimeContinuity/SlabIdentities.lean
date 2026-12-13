@@ -156,7 +156,9 @@ private theorem sfinite_polymerMeasure (ϑ : ℝ) (N : ℕ) (s t : ℝ) (ω : Di
 
 attribute [local instance] sfinite_polymerMeasure
 
-private theorem integrable_slabMeanKernel_test (ϑ : ℝ) {N : ℕ} (hN : 0 < N)
+/-- A compactly supported test times the initial-slab mean kernel is integrable against the
+corresponding product of Lebesgue measure and a locally finite measure. -/
+theorem integrable_slabMeanKernel_test (ϑ : ℝ) {N : ℕ} (hN : 0 < N)
     (s s' : ℝ) (ν : Measure (Plane × Plane))
     (hν : IsLocallyFiniteMeasure ν) (Φ : C_c(Plane × Plane, ℝ)) :
     Integrable
@@ -291,7 +293,9 @@ private theorem integrable_slabMeanKernel_test (ϑ : ℝ) {N : ℕ} (hN : 0 < N)
   · simpa [Set.indicator_of_mem hq] using hbound q
   · simp [hq, hzero q hq]
 
-private theorem integrable_slabMeanKernel_test_right (ϑ : ℝ) {N : ℕ} (hN : 0 < N)
+/-- A compactly supported test times the terminal-slab mean kernel is integrable against the
+corresponding product of Lebesgue measure and a locally finite measure. -/
+theorem integrable_slabMeanKernel_test_right (ϑ : ℝ) {N : ℕ} (hN : 0 < N)
     (s s' : ℝ) (μ : Measure (Plane × Plane))
     (hμ : IsLocallyFiniteMeasure μ) (Φ : C_c(Plane × Plane, ℝ)) :
     Integrable

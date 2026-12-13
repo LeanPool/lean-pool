@@ -70,9 +70,8 @@ theorem integral_sq_le_of_eLpNorm_le {Ω : Type*} [MeasurableSpace Ω]
 moment. The product-field integrability needed for the second-moment calculation is included in
 the hypotheses. -/
 theorem eLpNorm_integral_mul_le_of_uniform_secondMoment
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [SFinite μ]
-    [IsProbabilityMeasure μ] {Z : Ω → Plane → ℝ} (φ : Plane → ℝ)
-    (hφ : Measurable φ) (hφint : Integrable φ)
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {Z : Ω → Plane → ℝ} (φ : Plane → ℝ) (hφ : Measurable φ) (hφint : Integrable φ)
     (hZ : Measurable (fun p : Ω × Plane => Z p.1 p.2))
     (hZmem : ∀ x, MemLp (fun ω => Z ω x) 2 μ) (B : ℝ) (hB : 0 ≤ B)
     (hZsq : ∀ x, Integrable (fun ω => Z ω x ^ 2) μ ∧

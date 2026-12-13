@@ -165,7 +165,8 @@ private theorem integral_kpzLattice_flat_sq_eq_zeroSite (ϑ : ℝ) {N : ℕ}
           exact (memLp_kpzLattice_flat ϑ hN hnt (0 : Plane)).aestronglyMeasurable.pow 2
         _ = _ := by rw [hmp.map_eq]
 
-private theorem kpzLattice_flat_uniform_secondMoment (ϑ : ℝ) {N : ℕ}
+/-- The flat lattice field has a finite second-moment bound uniform in the spatial point. -/
+theorem kpzLattice_flat_uniform_secondMoment (ϑ : ℝ) {N : ℕ}
     (hN : 0 < N) {t : ℝ} (hnt : 1 ≤ evenCeil ((N : ℝ) * t)) :
     ∃ C : ℝ≥0∞, C < ⊤ ∧ ∀ x : Plane,
       (∫⁻ ω, ENNReal.ofReal (kpzLattice ϑ N t 0 x ω ^ 2) ∂disorderLaw) ≤ C := by
@@ -527,7 +528,8 @@ private theorem lintegral_heatKernel_mul_covarianceLogEnvelope_le {p : ℝ}
   rw [hAeq, ← ENNReal.ofReal_add (by norm_num) (by positivity)] at hbound
   exact hbound
 
-private theorem testFn_norm_data (χ : TestFn) :
+/-- The norm of a compactly supported test is bounded and integrable. -/
+theorem testFn_norm_data (χ : TestFn) :
     ∃ B : ℝ, 0 ≤ B ∧ (∀ x : Plane, ‖χ x‖ ≤ B) ∧
       Integrable (fun x : Plane => ‖χ x‖) volume := by
   have hK : IsCompact (tsupport χ) := χ.hasCompactSupport.isCompact
@@ -577,7 +579,9 @@ private theorem lintegral_testFn_heatEnvelope_le (χ : TestFn) {p : ℝ}
     _ = ENNReal.ofReal (B * (1 + A * u ^ (-1 / p))) := by
           rw [← ENNReal.ofReal_mul hB]
 
-private theorem lintegral_testFn_pair_heatEnvelope_le (χ : TestFn) {p : ℝ}
+/-- A compactly supported test on each coordinate bounds the integrated heat kernel times the
+logarithmic covariance envelope by a constant times `1 + (2 * u) ^ (-1 / p)`. -/
+theorem lintegral_testFn_pair_heatEnvelope_le (χ : TestFn) {p : ℝ}
     (hp : 1 < p) :
     ∃ B L A : ℝ, 0 ≤ B ∧ 0 ≤ L ∧ 0 ≤ A ∧
       ∀ u : ℝ, 0 < u →
@@ -771,7 +775,9 @@ private theorem kpzLattice_spatial_covariance_integral_le (ϑ : ℝ) {N : ℕ}
       _ ≤ _ := hrealBound
   simpa [f, mul_assoc, mul_left_comm, mul_comm] using hintegral
 
-private theorem lintegral_rpow_exp_neg_finite {s : ℝ} (hs : -1 < s) :
+/-- A power of exponent greater than `-1` times the decaying exponential is integrable on
+the positive half-line. -/
+theorem lintegral_rpow_exp_neg_finite {s : ℝ} (hs : -1 < s) :
     (∫⁻ u : ℝ in Ioi 0, ENNReal.ofReal (u ^ s * Real.exp (-u))) < ⊤ := by
   have hInt : IntegrableOn (fun u : ℝ => u ^ s * Real.exp (-u)) (Ioi 0) := by
     simpa only [Real.rpow_one] using
@@ -1024,7 +1030,9 @@ private theorem integrable_rescaledP2P_flat_spatial (ϑ : ℝ) {N : ℕ}
   rw [integral_undef hnot] at hmassEq
   exact (ne_of_gt hmassPos) hmassEq.symm
 
-private theorem kpzLattice_initialShift_bound (ϑ : ℝ) {N : ℕ}
+/-- Changing the flat initial condition changes the lattice field by at most the supremum norm
+of the initial condition. -/
+theorem kpzLattice_initialShift_bound (ϑ : ℝ) {N : ℕ}
     (hN : 0 < N) (t : ℝ) (h₀ : Plane →ᵇ ℝ) (x : Plane) (ω : Disorder) :
     |kpzLattice ϑ N t h₀ x ω - kpzLattice ϑ N t 0 x ω| ≤ ‖h₀‖ := by
   let f : Plane → ℝ := fun y => rescaledP2P ϑ N 0 t (y, x) ω

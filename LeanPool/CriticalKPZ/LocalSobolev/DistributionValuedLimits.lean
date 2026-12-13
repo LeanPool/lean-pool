@@ -20,6 +20,7 @@ public import LeanPool.CriticalKPZ.Analysis.Sobolev.FunctionBound
 public import LeanPool.CriticalKPZ.Analysis.Sobolev.LocNegSobolevCompactness
 public import LeanPool.CriticalKPZ.LocalSobolev.TupleConvergence
 public import LeanPool.CriticalPolymerMoments.SHF.Moments.PairingFubini
+import LeanPool.CriticalKPZ.RandomMeasure.Carrier
 import LeanPool.CriticalKPZ.JointConvergence.LogHeatFieldMeasurability
 import LeanPool.CriticalKPZ.JointConvergence.KPZRegularizedReversal
 import LeanPool.CriticalKPZ.Smoothing.UnitHorizonBounds
@@ -39,36 +40,6 @@ open scoped BoundedContinuousFunction ENNReal Topology
 open Critical2DKPZ.Analysis.Sobolev.Rellich
 
 namespace Critical2DKPZ.LocalSobolev
-
-private theorem locallyIntegrable_of_aestronglyMeasurable_ae_bound {f : Plane → ℝ} {M : ℝ}
-    (hf : AEStronglyMeasurable f volume) (hbound : ∀ᵐ x ∂volume, ‖f x‖ ≤ M) :
-    LocallyIntegrable f volume := by
-  rw [locallyIntegrable_iff]
-  intro K hK
-  rw [IntegrableOn]
-  have hKfinite : volume K < ⊤ := hK.measure_lt_top
-  have hconstant : Integrable (fun _ : Plane => M) (volume.restrict K) := by
-    exact (integrableOn_const_iff (μ := volume) (s := K) (C := M)).2
-      (Or.inr hKfinite)
-  refine hconstant.mono' hf.restrict ?_
-  filter_upwards [ae_restrict_of_ae hbound] with x hx
-  exact hx
-
-private theorem locallyFinite_of_closedBall_mass (μ : Measure (Plane × Plane))
-    (hμ : ∀ n : ℕ, μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) < ∞) :
-    IsLocallyFiniteMeasure μ := by
-  have hfc : IsFiniteMeasureOnCompacts μ := by
-    refine ⟨?_⟩
-    intro K hK
-    obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall (0 : Plane × Plane)
-    obtain ⟨n, hn⟩ := exists_nat_gt r
-    calc
-      μ K ≤ μ (Metric.closedBall (0 : Plane × Plane) r) := measure_mono hr
-      _ ≤ μ (Metric.closedBall (0 : Plane × Plane) (n : ℝ)) :=
-        measure_mono (Metric.closedBall_subset_closedBall (le_of_lt hn))
-      _ < ∞ := hμ n
-  let _ : IsFiniteMeasureOnCompacts μ := hfc
-  infer_instance
 
 /-- View the regularized field through the distribution associated to its spatial function. -/
 def kpzRegularizedDistribution {Ω : Type*} [MeasurableSpace Ω]
@@ -478,7 +449,7 @@ theorem kpzRegularized_locallyIntegrable_ae_of_initial
     have hωbound' : ∀ᵐ x ∂volume, ‖D (ω, x)‖ ≤ ‖h₀‖ := by
       filter_upwards [hωbound] with x hx
       simpa [Real.norm_eq_abs] using hx
-    exact locallyIntegrable_of_aestronglyMeasurable_ae_bound hωmeas hωbound'
+    exact locallyIntegrable_of_ae_norm_bound hωmeas hωbound'
   have hFlatLoc : ∀ᵐ ω ∂P, LocallyIntegrable (fun x => X0 (ω, x)) volume := by
     filter_upwards [Measure.ae_ae_of_ae_prod hYeq] with ω hω
     have hEq : (fun x => Y (ω, x)) =ᵐ[volume] (fun x => X0 (ω, x)) := by
@@ -792,7 +763,7 @@ theorem exists_shfSigma_measurable_kpzRegularized_integral
   have hmassLaw : ∀ᵐ m ∂ν, m ∈ S := (ae_map_iff hμmeas.aemeasurable hSmeas).2 hsource
   have hνlocal : ∀ᵐ m ∂ν, IsLocallyFiniteMeasure m := by
     filter_upwards [hmassLaw] with m hm
-    apply locallyFinite_of_closedBall_mass
+    apply RandomMeasure.locallyFinite_of_closedBall_mass _ (0 : Plane × Plane)
     intro n
     exact hm n
   let c : ℝ := ∫ ω, Real.log

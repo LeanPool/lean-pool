@@ -37,7 +37,7 @@ private theorem abs_le_sq_add_one (x : ℝ) : |x| ≤ x ^ 2 + 1 := by
 
 /-- Integrability of a test-weighted field from a uniform pointwise second-moment bound. -/
 theorem integrable_test_weighted_field_of_uniform_secondMoment
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [SFinite P] [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → Plane → ℝ) (hX : Measurable (fun p : Ω × Plane => X p.1 p.2))
     (hXmem : ∀ x, MemLp (fun ω => X ω x) 2 P) (B : ℝ)
     (hXsq : ∀ x, Integrable (fun ω => X ω x ^ 2) P ∧
@@ -93,7 +93,7 @@ theorem integrable_test_weighted_field_of_uniform_secondMoment
 /-- The two weighted point fields form an integrable product on probability space times the
 two-point spatial space. The second-moment integral bound is included in the hypotheses. -/
 private theorem integrable_test_pair_product_of_uniform_secondMoment
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [SFinite P] [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → Plane → ℝ) (hX : Measurable (fun p : Ω × Plane => X p.1 p.2))
     (hXmem : ∀ x, MemLp (fun ω => X ω x) 2 P) (B : ℝ)
     (hXsq : ∀ x, Integrable (fun ω => X ω x ^ 2) P ∧
@@ -194,7 +194,7 @@ private theorem integrable_test_pair_product_of_uniform_secondMoment
 /-- A jointly measurable field with a uniform pointwise second moment has the expected covariance
 formula after testing in space. The right-hand test-kernel integral is asserted integrable. -/
 theorem covariance_test_integral_eq_of
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [SFinite P] [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → Plane → ℝ) (hX : Measurable (fun p : Ω × Plane => X p.1 p.2))
     (hXmem : ∀ x, MemLp (fun ω => X ω x) 2 P) (B : ℝ)
     (hXsq : ∀ x, Integrable (fun ω => X ω x ^ 2) P ∧
