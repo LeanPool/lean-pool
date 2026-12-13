@@ -97,23 +97,16 @@ theorem emc_diagonal {r : ℕ} (hr : 1 ≤ r) (F : Finset (Finset (Fin (3 * r)))
   have flip : ∀ X ∈ A, ∑ Y ∈ powersetCard r Xᶜ, f (Xᶜ \ Y) = ∑ Y ∈ powersetCard r Xᶜ, f Y := by
     intro X hX
     have hX' := (mem_powersetCard.mp hX).2
-    refine sum_nbij' (fun Y => Xᶜ \ Y) (fun Y => Xᶜ \ Y) ?_ ?_ ?_ ?_ ?_
-    · intro Y hY
+    have closed : ∀ Y ∈ powersetCard r Xᶜ, Xᶜ \ Y ∈ powersetCard r Xᶜ := by
+      intro Y hY
       rw [mem_powersetCard] at hY ⊢
       refine ⟨sdiff_subset, ?_⟩
       rw [card_sdiff_of_subset hY.1, card_compl, Fintype.card_fin, hX', hY.2]
       omega
-    · intro Y hY
-      rw [mem_powersetCard] at hY ⊢
-      refine ⟨sdiff_subset, ?_⟩
-      rw [card_sdiff_of_subset hY.1, card_compl, Fintype.card_fin, hX', hY.2]
-      omega
-    · intro Y hY
-      exact Finset.sdiff_sdiff_eq_self (mem_powersetCard.mp hY).1
-    · intro Y hY
-      exact Finset.sdiff_sdiff_eq_self (mem_powersetCard.mp hY).1
-    · intro Y _
-      rfl
+    have involution : ∀ Y ∈ powersetCard r Xᶜ, Xᶜ \ (Xᶜ \ Y) = Y :=
+      fun _ hY => Finset.sdiff_sdiff_eq_self (mem_powersetCard.mp hY).1
+    exact sum_nbij' (fun Y => Xᶜ \ Y) (fun Y => Xᶜ \ Y)
+      closed closed involution involution (fun _ _ => rfl)
   -- swapping the roles of `X` and `Y`
   have swap : ∑ X ∈ A, ∑ Y ∈ powersetCard r Xᶜ, f Y = ∑ Y ∈ A, f Y * (2 * r).choose r := by
     have e : ∀ X ∈ A, powersetCard r Xᶜ = A.filter fun Y => Disjoint X Y := by
@@ -227,9 +220,10 @@ theorem clique_lt_star {r : ℕ} (hr : 2 ≤ r) {n : ℕ} (hn : 3 * r + 1 ≤ n)
   rw [show 3 * (k + 1) - 1 = 3 * k + 2 by omega, show m + 2 - 2 = m by omega]
   omega
 
-/-- **Corollary 1.3.**  For `r ≥ r₀` and every `n`, a family of `r`-subsets of `[n]` without three
-pairwise disjoint members has at most
-`max(C(3r-1, r), C(n, r) - C(n-2, r))` members: the Erdős Matching Conjecture for `s = 2`. -/
+/-- For `r ≥ r₀` and every `n`, a family of `r`-subsets of `[n]` without three pairwise disjoint
+members has at most `max(C(3r-1, r), C(n, r) - C(n-2, r))` members: the Erdős Matching
+Conjecture for `s = 2`. Section 1.2 of Bence-Muk's paper gives the result in the paragraph
+after Theorem 1.2, combining that theorem with Kleitman's bound at `n = 3r`. -/
 theorem EMC_all_n : ∃ r₀ : ℕ, ∀ r ≥ r₀, ∀ n, ∀ F : Finset (Finset (Fin n)), (∀ S ∈ F, S.card = r) →
     (¬ ∃ X ∈ F, ∃ Y ∈ F, ∃ Z ∈ F, X ≠ Y ∧ X ≠ Z ∧ Y ≠ Z ∧ Disjoint X Y ∧ Disjoint X Z ∧
       Disjoint Y Z) →
@@ -365,6 +359,12 @@ theorem split_last {m r : ℕ} (hr : 1 ≤ r) (hm : 3 * r ≤ m + 1) {F : Finset
     have := congrArg (fun S => S.erase (Fin.last m)) e
     simp only [erase_insert (last_notMem_map _)] at this
     exact map_injective _ this
+  have size : ∀ T : Finset (Fin m), insert (Fin.last m) (T.map Fin.castSuccEmb) ∈ F →
+      #T = r - 1 := by
+    intro T hT
+    have := hF _ hT
+    rw [card_insert_of_notMem (last_notMem_map T), card_map] at this
+    omega
   refine ⟨univ.filter fun T => T.map Fin.castSuccEmb ∈ F,
     univ.filter fun T => insert (Fin.last m) (T.map Fin.castSuccEmb) ∈ F, ?_, ?_, ?_, ?_, ?_⟩
   · have c₀ : #(univ.filter fun T : Finset (Fin m) => T.map Fin.castSuccEmb ∈ F) =
@@ -388,18 +388,9 @@ theorem split_last {m r : ℕ} (hr : 1 ≤ r) (hm : 3 * r ≤ m + 1) {F : Finset
     exact h ⟨_, hX, _, hY, _, hZ, (map_injective _).ne n₁, (map_injective _).ne n₂,
       (map_injective _).ne n₃,
       (disjoint_map _).mpr d₁, (disjoint_map _).mpr d₂, (disjoint_map _).mpr d₃⟩
-  · intro T hT
-    have := hF _ (mem_filter.mp hT).2
-    rw [card_insert_of_notMem (last_notMem_map T), card_map] at this
-    omega
+  · exact fun T hT => size T (mem_filter.mp hT).2
   · rintro ⟨X, hX, Y, hY, Z, hZ, -, -, -, d₁, d₂, d₃⟩
     simp only [mem_filter, mem_univ, true_and] at hX hY hZ
-    have size : ∀ T : Finset (Fin m), insert (Fin.last m) (T.map Fin.castSuccEmb) ∈ F →
-      #T = r - 1 := by
-      intro T hT
-      have := hF _ hT
-      rw [card_insert_of_notMem (last_notMem_map T), card_map] at this
-      omega
     -- two points of `[m]` outside `X ∪ Y ∪ Z`
     have hU : 1 < #(univ \ (X ∪ Y ∪ Z)) := by
       rw [card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
