@@ -31,13 +31,17 @@ main_declarations:
 main_results:
 - declaration: MinimalSubshift.exists_non_finitely_generated_minimal_subshift
   informal: Some countable non-finitely generated group admits a nontrivial minimal subshift of finite type over a finite discrete alphabet.
-  source_ref: Le, Theorem 1. This answers Doucha–Melleray–Tsankov (arXiv:2507.05474v2), Question 7.18(i), and Salo (arXiv:2507.06599), Question 1.
+  source_ref: Le, Theorem 1 and its proof in §4. This answers Doucha–Melleray–Tsankov
+    (arXiv:2507.05474v2), Question 7.18(i), and Salo (arXiv:2507.06599), Question 1.
 - declaration: MinimalSubshift.closure_SV_eq_top
   informal: The six specified prefix substitutions generate Thompson's group V.
-  source_ref: Upstream ThompsonVGen.lean, closure_SV_eq_top. Le uses finite generation of V in the proof of Proposition 4.
+  source_ref: Upstream ThompsonVGen.lean, closure_SV_eq_top. Le uses finite generation of V
+    in the proof of Proposition 4(2).
 - declaration: MinimalSubshift.normalClosure_c3_eq_top
   informal: The normal closure in Thompson's group V of the specified three-cycle is all of V.
-  source_ref: Upstream ThompsonVGen.lean, normalClosure_c3_eq_top. Le uses simplicity of V to derive this step in Proposition 4.
+  source_ref: Upstream ThompsonVGen.lean, normalClosure_c3_eq_top, for the cycle on the prefixes
+    00000, 00010, and 00001. Le uses simplicity of V for the analogous step with the cycle on
+    000, 010, and 001 in the proof of Proposition 4(3).
 tags:
 - symbolic-dynamics
 - group-actions

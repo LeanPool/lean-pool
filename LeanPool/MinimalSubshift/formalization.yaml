@@ -21,8 +21,9 @@ sources:
   authors:
   - Linh V. H. Le
   relationship: formalizes
-  note: Theorem 1. The Lean model constructs the wandering subgroup as a kernel in
-    the free group on two generators.
+  note: Theorem 1 and its proof in §4, with the Thompson coding in Lemma 2 and Proposition 3
+    and the group construction in Proposition 4. The Lean model adapts the wandering subgroup
+    as a kernel in the free group on two generators.
 - title: Dense and comeager conjugacy classes in zero-dimensional dynamics
   id: https://arxiv.org/abs/2507.05474v2
   authors:
@@ -30,7 +31,8 @@ sources:
   - Julien Melleray
   - Todor Tsankov
   relationship: background
-  note: Question 7.18(i), on subshifts of finite type.
+  note: Question 7.18(i), on subshifts of finite type. Definition 2.1, Definition 2.5, and §2.2
+    give the subflow, minimality, and subshift definitions used in the development.
 - title: Minimal sofic shift on a group that is not finitely-generated
   id: https://arxiv.org/abs/2507.06599
   authors:
@@ -41,7 +43,8 @@ related_formalizations:
 - name: linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i
   id: https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i
   relationship: adapts
-  note: 'Source revision recorded on import: e4ffeebbecd610d84f3148c77d0d26d6992c2384.'
+  note: The exact six-generator and longer-cycle normal-closure theorems are in ThompsonVGen.lean
+    at revision e4ffeebbecd610d84f3148c77d0d26d6992c2384.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

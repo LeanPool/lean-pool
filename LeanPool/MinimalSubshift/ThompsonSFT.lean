@@ -151,7 +151,7 @@ lemma IsClopenCyl.image_V (g : ↥V) {U : Set Cantor} (hU : IsClopenCyl U) :
   rw [hgξ, hgη, ← take_takePrefix NU _ hv_ge, ← take_takePrefix NU _ hv_ge,
     takePrefix_prepend, takePrefix_prepend]
 
-/-! ### Part 2: Transitivity of `V` on Clopen Partitions (Lemma 3(1) & 3(2)) -/
+/-! ### Part 2: Transitivity of `V` on Clopen Partitions (Le, Lemma 2(1)–(2)) -/
 
 /-- Distinct indices of a list have distinct entries. -/
 def ListElemInj {α : Type*} (L : List α) : Prop :=
@@ -260,7 +260,7 @@ lemma isCompleteCode_of_elemInj_iff {A B : List (List Bool)} (hA : IsCompleteCod
       exact getElem_congr_idx A hi₁_val hi₁_lt iA.2
     exact Fin.ext (hBinj j.1 k j.2 hk_lt hB_eq)
 
-/-- Lemma 3(1): `V` acts transitively on proper nonempty clopen sets. -/
+/-- `V` acts transitively on proper nonempty clopen sets (Le, Lemma 2(1)). -/
 theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
     (hne : U.Nonempty) (hproper : U ≠ Set.univ) :
     ∃ g : ↥V, g.1 '' cyl [false] = U := by
@@ -386,7 +386,7 @@ private theorem image_cyl_eq_of_filter {T : List (List Bool)} (hT : IsCompleteCo
     refine ⟨prepend wordPrefix (prepend (tree.leaves[j]'hj_tree) θ), ⟨_, rfl⟩, ?_⟩
     rw [hmap, hji]
 
-/-- Lemma 3(2): `V` acts transitively on ordered proper 3-partitions of `Cantor`. -/
+/-- `V` acts transitively on ordered clopen 3-partitions of `Cantor` (Le, Lemma 2(2)). -/
 theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     (h₁ : IsClopenCyl U₁) (h₂ : IsClopenCyl U₂)
     (hne₁ : U₁.Nonempty) (hne₂ : U₂.Nonempty)
@@ -524,7 +524,7 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     change g.1 (prepend (false :: true :: (rc₂.leaves[j]'hj)) θ) = _
     rw [← hdom_idx, hg (L₁.length + j) hj_dom θ, hB_idx]
 
-/-! ### Part 3: Proposition 1 — `thompsonSubshift = Set.range Φ` Is a Non-Trivial `V`-SFT -/
+/-! ### Part 3: `thompsonSubshift = Set.range Φ` Is a Non-Trivial `V`-SFT (Le, Proposition 3) -/
 
 lemma mem_sft_valid_iff {G A : Type*} [Group G] (F : Finset G) (Valid : (F → A) → Prop)
     (x : G → A) :
@@ -729,7 +729,7 @@ private lemma inv_mul_mem_H0_of_same_cylinder_image (g₀ g : ↥V)
       rw [← hb'', bcons_head_tail]
     · rfl
 
-/-- Proposition 1: `x ∈ thompsonSubshift` if and only if `x = Φ ξ` for some `ξ : Cantor`. -/
+/-- `x ∈ thompsonSubshift` if and only if `x = Φ ξ` for some `ξ : Cantor` (Le, Proposition 3). -/
 theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Cantor, x = Φ ξ := by
   constructor
   · intro hx

@@ -20,32 +20,33 @@ public import Mathlib.Topology.Order
 namespace MinimalSubshift
 
 /-- Left-shift action `(g · x)(h) = x(g⁻¹ h)` of a group `G` on `A^G`
-(`arXiv:2507.05474v2`, Section 2.2, PDF p. 6). -/
+(`arXiv:2507.05474v2`, §2.2, PDF p. 8). -/
 def shiftLeft {G A : Type*} [Group G] (g : G) (x : G → A) : G → A :=
   fun h => x (g⁻¹ * h)
 
 /-- For a finite support `F : Finset G` and an `F`-pattern `p : F → A`, the cylinder set
-`C_p = {x ∈ A^G : x|_F = p}` (`arXiv:2507.05474v2`, Section 2.2, eq. (2.4), PDF p. 7). -/
+`C_p = {x ∈ A^G : x|_F = p}` (`arXiv:2507.05474v2`, §2.2, equation (2.5), PDF p. 8). -/
 def cylinder {G A : Type*} (F : Finset G) (p : F → A) : Set (G → A) :=
   {x : G → A | ∀ f : F, x f.1 = p f}
 
 /-- A subshift `X ∈ 𝒮(A^G)` is a non-empty, closed, `G`-shift-invariant subset of `A^G`
-equipped with the product topology (`arXiv:2507.05474v2`, Definition 2.1 & Section 2.2,
-PDF pp. 5–7). -/
+equipped with the product topology (`arXiv:2507.05474v2`, Definition 2.1 on PDF p. 6
+and §2.2 on PDF p. 8). -/
 def IsSubshift {G A : Type*} [Group G] [TopologicalSpace A]
     (X : Set (G → A)) : Prop :=
   X.Nonempty ∧ IsClosed X ∧ ∀ (g : G) (x : G → A), x ∈ X → shiftLeft g x ∈ X
 
 /-- A subshift `X ∈ 𝒮(A^G)` is minimal (`X ∈ 𝒮_min(A^G)`) if it has no proper subshifts
-(`arXiv:2507.05474v2`, Definition 2.4 & Section 2.2, PDF pp. 6–7). -/
+(`arXiv:2507.05474v2`, Definition 2.5 on PDF p. 7 and §2.2 on PDF p. 8). -/
 def IsMinimalSubshift {G A : Type*} [Group G] [TopologicalSpace A]
     (X : Set (G → A)) : Prop :=
   IsSubshift X ∧ ∀ (Y : Set (G → A)), IsSubshift Y → Y ⊆ X → Y = X
 
-/-- A subshift `X ⊆ A^G` is of finite type (`IsSFT`, `arXiv:2507.05474v2`, Section 2.2,
-eq. (2.5), PDF p. 7) if `X` is non-empty and there exist a finite defining window `F : Finset G`
-and a collection `P : Set (F → A)` of forbidden `F`-patterns (automatically finite whenever `A`
-is finite) such that `X` consists of all configurations whose `G`-shifts avoid every `p ∈ P`. -/
+/-- A subshift `X ⊆ A^G` is of finite type if `X` is non-empty and there exist a finite defining
+window `F : Finset G` and a collection `P : Set (F → A)` of forbidden `F`-patterns (automatically
+finite whenever `A` is finite) such that `X` consists of all configurations whose `G`-shifts
+avoid every `p ∈ P`. See equation (2.6) and the defining-window paragraph in §2.2 of
+`arXiv:2507.05474v2` (PDF p. 9). -/
 def IsSFT {G A : Type*} [Group G] (X : Set (G → A)) : Prop :=
   X.Nonempty ∧
     ∃ (F : Finset G) (P : Set (F → A)),

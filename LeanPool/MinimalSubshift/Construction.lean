@@ -76,7 +76,7 @@ lemma isMinimalSubshift_of_dense_orbit {H A : Type*} [Group H] [TopologicalSpace
     exact hY.2.2 g y hyY
   exact Set.Subset.antisymm hYX hX_sub_Y
 
-/-! ### Part 2: Pullback `K`-SFT `pullbackSubshift` (Lemma 8) -/
+/-! ### Part 2: Pullback `K`-SFT `pullbackSubshift` (Le, §4, proof of Theorem 1) -/
 
 /-- The local window for the pullback to the group `K`. -/
 noncomputable def pullbackWindow : Finset ↥K :=
@@ -108,7 +108,8 @@ noncomputable def pullbackSubshift : Set (↥K → Bool) :=
   {y | ∀ (k : ↥K) (q : pullbackWindow → Bool), q ∈ pullbackForbidden →
       shiftLeft k y ∉ cylinder pullbackWindow q}
 
-/-- Lemma 8: `y ∈ pullbackSubshift` if and only if `y = (Φ ξ) ∘ evalOne` for some `ξ : Cantor`. -/
+/-- `y ∈ pullbackSubshift` if and only if `y = (Φ ξ) ∘ evalOne` for some `ξ : Cantor`
+(Le, §4, proof of Theorem 1). -/
 theorem mem_X_K_iff (y : ↥K → Bool) :
     y ∈ pullbackSubshift ↔ ∃ ξ : Cantor, y = fun k => Φ ξ (evalOne k) := by
   constructor
@@ -170,7 +171,7 @@ theorem mem_X_K_iff (y : ↥K → Bool) :
         simp
       rwa [hfun]
 
-/-! ### Part 3: Co-Induced `G`-SFT `coinducedSubshift` (Lemma 9) -/
+/-! ### Part 3: Co-Induced `G`-SFT `coinducedSubshift` (Le, §4, proof of Theorem 1) -/
 
 /-- The embedding of `K` as the left factor of the semidirect product. -/
 def embK : ↥K ↪ G :=
@@ -242,8 +243,8 @@ lemma z_cfg_mem_X_G (ξ : ↥D → Cantor) : coinducedConfiguration ξ ∈ coind
   funext k
   simp [coinducedConfiguration, evalOne]
 
-/-- Lemma 9: `z ∈ coinducedSubshift` if and only if
-`z = coinducedConfiguration ξ` for some `ξ : ↥D → Cantor`. -/
+/-- `z ∈ coinducedSubshift` if and only if `z = coinducedConfiguration ξ` for some
+`ξ : ↥D → Cantor` (Le, §4, proof of Theorem 1). -/
 theorem mem_X_G_iff (z : G → Bool) :
     z ∈ coinducedSubshift ↔ ∃ ξ : ↥D → Cantor, z = coinducedConfiguration ξ := by
   constructor

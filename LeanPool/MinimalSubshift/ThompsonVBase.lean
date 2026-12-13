@@ -611,7 +611,8 @@ lemma u_imp_inv_apply (ξ : Cantor) :
     (impulseRight⁻¹).1 ξ = evalTable (swapTable impulseRightTable) ξ := rfl
 /-- The commutator of the two transpositions in the wandering cylinder. -/
 def c₃ : ↥V := impulseLeft * impulseRight * impulseLeft⁻¹ * impulseRight⁻¹
-/-- The prefix substitution table for `threeCycle`. -/
+/-- The prefix substitution table for the cycle on `00000`, `00010`, and `00001`
+(Le's upstream Lean file `ThompsonVBase.lean`, `T_c3`). -/
 def threeCycleTable : List (List Bool × List Bool) :=
   [([false, false, false, false, false], [false, false, false, true, false]),
    ([false, false, false, true, false], [false, false, false, false, true]),
@@ -779,7 +780,10 @@ lemma iota1_mem_closure_SV {g : ↥V} (hg : g ∈ Subgroup.closure thompsonGener
     · rw [iota1_t1]; exact s1_mem_SV
     · rw [iota1_s1]; exact mul_mem (mul_mem x0_mem_SV s1_mem_SV) (inv_mem x0_mem_SV)
   exact hle hg
-/-! ### Part 6: Explicit Conjugate Factorizations for Lemma 5 -/
+/-! ### Part 6: Explicit Conjugate Factorizations (Upstream `ThompsonVGen.lean`)
+
+These factorizations support `normalClosure_c3_eq_top`.
+-/
 /-- The explicit prefix table for `tauConjugatorZero`. -/
 def tauConjugatorZeroTable : List (List Bool × List Bool) :=
   [([false, false, false, false], [false]),
