@@ -175,12 +175,7 @@ theorem checked0 : StepValid model0 9000000000000 step0 0 1 200 := by
     · exact excluded0_8
     · exact excluded0_9
 theorem next0 : model0.insert step0 = model1 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded1_0 : ExcludedOn (model1.B 0 ++ [step1.q]) 9000000000000 (model1.caps 0) (model1.ord
     0) 0 1 200 := by
@@ -295,12 +290,7 @@ theorem checked1 : StepValid model1 9000000000000 step1 0 1 200 := by
     · exact excluded1_8
     · exact excluded1_9
 theorem next1 : model1.insert step1 = model2 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded2_1 : ExcludedOn (model2.B 1 ++ [step2.q]) 9000000000000 (model2.caps 1) (model2.ord
     1) 0 1 200 := by
@@ -429,12 +419,7 @@ theorem checked2 : StepValid model2 9000000000000 step2 0 1 200 := by
     · exact excluded2_8
     · exact excluded2_9
 theorem next2 : model2.insert step2 = model3 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded3_1 : ExcludedOn (model3.B 1 ++ [step3.q]) 9000000000000 (model3.caps 1) (model3.ord
     1) 0 1 200 := by
@@ -548,12 +533,7 @@ theorem checked3 : StepValid model3 9000000000000 step3 0 1 200 := by
     · exact excluded3_8
     · exact excluded3_9
 theorem next3 : model3.insert step3 = model4 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 end Across017500022500
 end ConwaySoifer.Simplified.Certificates

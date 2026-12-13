@@ -60,32 +60,17 @@ public meta section
 
 open Lean Elab Tactic
 
-/-- Prove a closed checkpoint equality, checking points, caps, and flags in that
-order across the ten owners. The order preserves the generated auxiliary lemmas. -/
+/-- Prove a closed checkpoint equality by checking each field in owner order.
+The field checks use auxiliary reflexivity proofs in points, caps, and flags order. -/
 elab (name := tacticCheckCheckpointFields) "check_checkpoint_fields" : tactic =>
   withoutRecover <| focusAndDone do
     evalTactic (← `(tactic| (
-      apply Model.ext_checkpoint_owners
-      intro owner
-      fin_cases owner
-      all_goals refine ⟨?_, ?_, ?_⟩)))
-    let goals := (← getGoals).toArray
-    let fields := #[
-      ((← `(term| List IPoint)), "point lists"),
-      ((← `(term| List Cap)), "cap lists"),
-      ((← `(term| Option (Fin 6))), "flags")]
-    let ownerCount := 10
-    unless goals.size == ownerCount * fields.size do
-      throwError "checkpoint replay expected a point, cap, and flag equality for each of ten owners"
-    -- Split goals are grouped by owner, while auxiliary numbering follows field order.
-    for ((fieldType, label), field) in fields.zipIdx do
-      setGoals ((List.range ownerCount).map fun owner => goals[fields.size * owner + field]!)
-      let mismatch := Syntax.mkStrLit s!"checkpoint replay expected an equality of {label}"
-      evalTactic (← `(tactic| all_goals
-        first
-        | guard_target = (_ : $fieldType) = _
-        | fail $mismatch
-        as_aux_lemma => rfl))
+      apply Model.ext_checkpoint_field_checks
+      all_goals
+        repeat' apply And.intro
+        all_goals
+          change _ = _
+          as_aux_lemma => rfl)))
 
 end
 

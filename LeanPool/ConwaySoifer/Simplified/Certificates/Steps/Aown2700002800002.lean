@@ -369,12 +369,7 @@ theorem checked16 : StepValid model16 9000000000000 step16 0 1 100 := by
     · exact excluded16_8
     · exact excluded16_9
 theorem next16 : model16.insert step16 = model17 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded17_0 : ExcludedOn (model17.B 0 ++ [step17.q]) 9000000000000 (model17.caps 0)
     (model17.ord 0) 0 1 100 := by
@@ -469,12 +464,7 @@ theorem checked17 : StepValid model17 9000000000000 step17 0 1 100 := by
     · exact excluded17_8
     · exact excluded17_9
 theorem next17 : model17.insert step17 = model18 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded18_1 : ExcludedOn (model18.B 1 ++ [step18.q]) 9000000000000 (model18.caps 1)
     (model18.ord 1) 0 1 100 := by
@@ -576,12 +566,7 @@ theorem checked18 : StepValid model18 9000000000000 step18 0 1 100 := by
     · exact excluded18_8
     · exact excluded18_9
 theorem next18 : model18.insert step18 = model19 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded19_1 : ExcludedOn (model19.B 1 ++ [step19.q]) 9000000000000 (model19.caps 1)
     (model19.ord 1) 0 1 100 := by
@@ -682,12 +667,7 @@ theorem checked19 : StepValid model19 9000000000000 step19 0 1 100 := by
     · exact excluded19_8
     · exact excluded19_9
 theorem next19 : model19.insert step19 = model20 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 theorem excluded20_1 : ExcludedOn (model20.B 1 ++ [step20.q]) 9000000000000 (model20.caps 1)
     (model20.ord 1) 0 1 100 := by
@@ -775,12 +755,7 @@ theorem checked20 : StepValid model20 9000000000000 step20 0 1 100 := by
     · exact excluded20_8
     · exact excluded20_9
 theorem next20 : model20.insert step20 = model21 := by
-  apply Model.ext_checkpoint_field_checks
-  all_goals
-    repeat' apply And.intro
-    all_goals
-      change _ = _
-      as_aux_lemma => rfl
+  check_checkpoint_fields
 
 end Aown270000280000
 end ConwaySoifer.Simplified.Certificates
