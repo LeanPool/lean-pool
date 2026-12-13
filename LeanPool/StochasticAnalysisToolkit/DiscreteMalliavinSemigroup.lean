@@ -303,38 +303,39 @@ theorem expect_hoeffding_eq_zero (hp : IsProbWeights p) {S : Finset ι} (hS : S 
   rw [← expect_condOut hp {a}, condOut_hoeffding_of_mem hp ha]
   simp [expect]
 
+private theorem ouSemigroup_apply_eq_expect_add (t : ℝ) (F : (∀ i, Ω i) → ℝ) (x : ∀ i, Ω i) :
+    ouSemigroup p t F x = expect p F +
+      ∑ S ∈ univ.erase ∅, Real.exp (-(#S : ℝ) * t) * hoeffding p S F x := by
+  rw [ouSemigroup_apply_apply, ← add_sum_erase _ _ (mem_univ ∅), hoeffding_empty]
+  simp
+
+private theorem cast_card_pos_of_mem_erase_empty {S : Finset ι} (hS : S ∈ univ.erase ∅) :
+    (0 : ℝ) < #S :=
+  Nat.cast_pos.2 (card_pos.2 (nonempty_iff_ne_empty.2 (ne_of_mem_erase hS)))
+
 /-- `P_t F → E[F]` as `t → ∞`. -/
 theorem tendsto_ouSemigroup (F : (∀ i, Ω i) → ℝ) (x : ∀ i, Ω i) :
     Tendsto (fun t => ouSemigroup p t F x) atTop (𝓝 (expect p F)) := by
-  have h (t : ℝ) : ouSemigroup p t F x = expect p F +
-      ∑ S ∈ univ.erase ∅, Real.exp (-(#S : ℝ) * t) * hoeffding p S F x := by
-    rw [ouSemigroup_apply_apply, ← add_sum_erase _ _ (mem_univ ∅), hoeffding_empty]
-    simp
-  simp only [h]
+  simp only [ouSemigroup_apply_eq_expect_add]
   rw [show 𝓝 (expect p F) =
     𝓝 (expect p F + ∑ S ∈ univ.erase ∅, 0 * hoeffding p S F x) by simp]
   refine tendsto_const_nhds.add (tendsto_finsetSum _ fun S hS => Tendsto.mul_const _ ?_)
-  have hpos : (0 : ℝ) < #S := Nat.cast_pos.2 (card_pos.2 (nonempty_iff_ne_empty.2
-    (ne_of_mem_erase hS)))
-  exact (Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop hpos)).congr
+  exact (Real.tendsto_exp_neg_atTop_nhds_zero.comp
+    (tendsto_id.const_mul_atTop (cast_card_pos_of_mem_erase_empty hS))).congr
     fun t => by simp [neg_mul]
 
 /-- `-L⁻¹ F = ∫_0^∞ P_t F dt` for a centred `F`. -/
 theorem integral_ouSemigroup {F : (∀ i, Ω i) → ℝ}
     (hF : expect p F = 0) (x : ∀ i, Ω i) :
     ∫ t in Set.Ioi 0, ouSemigroup p t F x = -pseudoInv p F x := by
-  have h (t : ℝ) : ouSemigroup p t F x =
-      ∑ S ∈ univ.erase ∅, Real.exp (-(#S : ℝ) * t) * hoeffding p S F x := by
-    rw [ouSemigroup_apply_apply, ← add_sum_erase _ _ (mem_univ ∅), hoeffding_empty]
-    simp [hF]
-  have hpos (S : Finset ι) (hS : S ∈ univ.erase ∅) : (0 : ℝ) < #S :=
-    Nat.cast_pos.2 (card_pos.2 (nonempty_iff_ne_empty.2 (ne_of_mem_erase hS)))
-  simp only [h]
-  rw [integral_finsetSum _ fun S hS => (exp_neg_integrableOn_Ioi 0 (hpos S hS)).mul_const _]
+  simp only [ouSemigroup_apply_eq_expect_add, hF, zero_add]
+  rw [integral_finsetSum _ fun S hS =>
+    (exp_neg_integrableOn_Ioi 0 (cast_card_pos_of_mem_erase_empty hS)).mul_const _]
   simp only [pseudoInv, LinearMap.neg_apply, LinearMap.sum_apply, LinearMap.smul_apply,
     Pi.neg_apply, neg_neg, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   refine sum_congr rfl fun S hS => ?_
-  rw [integral_mul_const, integral_exp_mul_Ioi (by linarith [hpos S hS])]
+  rw [integral_mul_const,
+    integral_exp_mul_Ioi (neg_lt_zero.mpr (cast_card_pos_of_mem_erase_empty hS))]
   simp only [mul_zero, Real.exp_zero]
   field_simp
 
@@ -374,25 +375,27 @@ theorem expect_chaos_mul_chaos (hp : IsProbWeights p) (n : ℕ) (F : (∀ i, Ω 
   rw [h T]
   split_ifs <;> simp [expect]
 
+omit [DecidableEq ι] in
+private theorem sum_by_cardinality {M : Type*} [AddCommMonoid M] (f : ℕ → Finset ι → M) :
+    ∑ S, f (#S) S = ∑ n ∈ range (Fintype.card ι + 1), ∑ S with #S = n, f n S := by
+  rw [← sum_fiberwise_of_maps_to (g := fun S : Finset ι => #S)
+    (fun S _ => mem_range.2 (Nat.lt_succ_of_le (card_le_univ S)))]
+  refine sum_congr rfl fun n _ => sum_congr rfl fun S hS => ?_
+  rw [(mem_filter.1 hS).2]
+
 /-- `∑_S |S| E[(π_S F)²] = ∑_n n E[(π_n F)²]`. -/
 theorem sum_card_mul_eq_sum_chaos (hp : IsProbWeights p) (F : (∀ i, Ω i) → ℝ) :
     ∑ S, (#S : ℝ) * expect p (hoeffding p S F * hoeffding p S F) =
       ∑ n ∈ range (Fintype.card ι + 1), (n : ℝ) * expect p (chaos p n F * chaos p n F) := by
   simp only [expect_chaos_mul_chaos hp, mul_sum]
-  rw [← sum_fiberwise_of_maps_to (g := fun S : Finset ι => #S)
-    (fun S _ => mem_range.2 (Nat.lt_succ_of_le (card_le_univ S)))]
-  refine sum_congr rfl fun n _ => sum_congr rfl fun S hS => ?_
-  rw [(mem_filter.1 hS).2]
+  exact sum_by_cardinality fun n S => (n : ℝ) * expect p (hoeffding p S F * hoeffding p S F)
 
 /-- The spectral semigroup written with the chaos projections: `P_t = ∑_n e^{-n t} π_n`. -/
 theorem ouSemigroup_eq_sum_chaos (t : ℝ) (F : (∀ i, Ω i) → ℝ) :
     ouSemigroup p t F =
       ∑ n ∈ range (Fintype.card ι + 1), Real.exp (-(n : ℝ) * t) • chaos p n F := by
   simp only [chaos_apply, smul_sum, ouSemigroup_apply]
-  rw [← sum_fiberwise_of_maps_to (g := fun S : Finset ι => #S)
-    (fun S _ => mem_range.2 (Nat.lt_succ_of_le (card_le_univ S)))]
-  refine sum_congr rfl fun n _ => sum_congr rfl fun S hS => ?_
-  rw [(mem_filter.1 hS).2]
+  exact sum_by_cardinality fun n S => Real.exp (-(n : ℝ) * t) • hoeffding p S F
 
 /-- The spectrum of `L` is contained in `-ℕ`: if `L F = c F` with `F ≠ 0`, then `c = -k` for
 some `k ≤ |A|`. -/
