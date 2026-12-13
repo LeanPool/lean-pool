@@ -4,12 +4,11 @@ project:
   name: Construction and convergence of the critical two-dimensional KPZ process
   description: Constructs the critical two-dimensional stochastic heat flow for each
     fixed critical parameter. Proves that the associated KPZ field is measurable with
-    respect to the heat flow and is locally in every negative Sobolev space. The heat-kernel
-    regularizations converge in probability in localized negative Sobolev seminorms
-    and in finite Lᵖ against smooth compactly supported tests. The lattice fields
-    for planar simple random walk with independent standard Gaussian disorder converge
-    jointly in law at finitely many positive times and bounded continuous initial
-    conditions.
+    respect to the heat flow and is locally in every negative Sobolev space. The centered
+    log heat-kernel pairings of the flow at time t − δ converge in probability in localized
+    negative Sobolev seminorms and in Lᵖ for 1 ≤ p < ∞ against smooth compactly supported tests.
+    The lattice fields for planar simple random walk with independent standard Gaussian disorder
+    converge jointly in law at finitely many positive times and bounded continuous initial conditions.
   authors:
   - Scott Armstrong
   - Ahmed Bou-Rabee

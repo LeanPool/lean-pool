@@ -10,10 +10,10 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import LeanPool.CriticalKPZ.PolymerCalculus.PathMoments
-public import LeanPool.CriticalKPZ.Gaussian.Harris
 public import LeanPool.EhrhardGaussian.Gaussian.GaussianLaw
 public import Mathlib.Probability.Moments.Covariance
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import LeanPool.FPPLimitShape.AhlbergHoffman.Strict.Percolation.Harris.HarrisInequality
 import Mathlib.Tactic
 
 /-! Under Gaussian product disorder, integrable increasing finite-coordinate functions with
@@ -83,13 +83,14 @@ theorem disorder_harris_dependsOn (S : Finset (ℕ × Site)) {f g : Disorder →
           (norm_nonneg _) (norm_nonneg _))
       (ae_of_all _ fun x => (tendsto_clamp (f x)).mul (tendsto_clamp (g x)))
   exact le_of_tendsto_of_tendsto ((hc hfm hfi).mul (hc hgm hgi)) hprod
-    (Filter.Eventually.of_forall fun k => Gaussian.infinitePi_harris_dependsOn
-      (fun _ : ℕ × Site => gaussianReal 0 1) S ((monotone_clamp k).comp hf)
-      ((monotone_clamp k).comp hg) ((measurable_clamp k).comp hfm)
-      ((measurable_clamp k).comp hgm)
-      (fun _ _ h => congrArg (clamp k) (hfs h))
-      (fun _ _ h => congrArg (clamp k) (hgs h))
-      (fun x => norm_clamp_le k (f x)) (fun x => norm_clamp_le k (g x)))
+    (Filter.Eventually.of_forall fun k =>
+      AhlbergHoffman.Strict.Percolation.infinitePi_harris_dependsOn
+        (fun _ : ℕ × Site => gaussianReal 0 1) S ((monotone_clamp k).comp hf)
+        ((monotone_clamp k).comp hg) ((measurable_clamp k).comp hfm)
+        ((measurable_clamp k).comp hgm)
+        (fun _ _ h => congrArg (clamp k) (hfs h))
+        (fun _ _ h => congrArg (clamp k) (hgs h))
+        (fun x => norm_clamp_le k (f x)) (fun x => norm_clamp_le k (g x)))
 
 /-- Square-integrable increasing observables of the same finite Gaussian coordinates associate. -/
 theorem covariance_nonneg_disorder_dependsOn (S T : Finset (ℕ × Site))

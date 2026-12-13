@@ -190,7 +190,6 @@ public import LeanPool.CriticalKPZ.FutureProfiles.SplitInputs
 public import LeanPool.CriticalKPZ.FutureProfiles.SplitTranslationConsequences
 public import LeanPool.CriticalKPZ.FutureProfiles.WalkBounds
 public import LeanPool.CriticalKPZ.FutureProfiles.WeightedOriginComparison
-public import LeanPool.CriticalKPZ.Gaussian.Harris
 public import LeanPool.CriticalKPZ.JointConvergence.Approximation
 public import LeanPool.CriticalKPZ.JointConvergence.Basic
 public import LeanPool.CriticalKPZ.JointConvergence.HeatKernelCellApprox

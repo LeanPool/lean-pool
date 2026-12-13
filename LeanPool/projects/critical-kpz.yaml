@@ -3,11 +3,11 @@ title: Construction and convergence of the critical two-dimensional KPZ process
 summary: >-
   Constructs the critical two-dimensional stochastic heat flow for each fixed critical
   parameter. Proves that the associated KPZ field is measurable with respect to the heat
-  flow and is locally in every negative Sobolev space. The heat-kernel regularizations
-  converge in probability in localized negative Sobolev seminorms and in finite
-  Lᵖ against smooth compactly supported tests. The lattice fields for planar simple random
-  walk with independent standard Gaussian disorder converge jointly in law at finitely
-  many positive times and bounded continuous initial conditions.
+  flow and is locally in every negative Sobolev space. The centered log heat-kernel pairings
+  of the flow at time t − δ converge in probability in localized negative Sobolev seminorms
+  and in Lᵖ for 1 ≤ p < ∞ against smooth compactly supported tests. The lattice fields for
+  planar simple random walk with independent standard Gaussian disorder converge jointly in law
+  at finitely many positive times and bounded continuous initial conditions.
 branch: stochastic partial differential equations
 entry_module: LeanPool.CriticalKPZ
 authors:
@@ -57,10 +57,10 @@ main_results:
   informal: >-
     For every such heat flow there is a heat-flow-measurable critical KPZ field.
     At any positive time and bounded continuous initial condition it belongs
-    almost surely to every local negative Sobolev class. Spatial regularizations
-    converge in probability in localized negative Sobolev seminorms and in every
-    finite Lᵖ against test functions. The lattice fields converge jointly in law
-    at finitely many times and initial conditions in products of distributions
+    almost surely to every local negative Sobolev class. The centered log heat-kernel pairings
+    of the flow at time t − δ converge in probability in localized negative Sobolev seminorms
+    and in Lᵖ for 1 ≤ p < ∞ against smooth compactly supported tests. The lattice fields
+    converge jointly in law at finitely many times and initial conditions in products of distributions
     with the extended local negative Sobolev seminorm topology.
 tags:
 - kpz
