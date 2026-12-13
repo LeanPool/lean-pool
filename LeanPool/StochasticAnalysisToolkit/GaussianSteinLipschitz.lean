@@ -25,7 +25,8 @@ to bound the `1`-Wasserstein distance to the Gaussian law by Stein's method.
   `f_h' w = w f_h w + h w - E[h(Z)]`.
 * `ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi`: the sharp bound
   `|f_h'| ≤ √(2/π) K`.
-* `ProbabilityTheory.abs_deriv_steinSolution_le`: the weaker bound `|f_h'| ≤ (1 + √(2/π)) K`.
+* `ProbabilityTheory.abs_deriv_steinSolution_le` (deprecated): the weaker bound
+  `|f_h'| ≤ (1 + √(2/π)) K`.
 * `ProbabilityTheory.lipschitzWith_deriv_steinSolution`: `f_h'` is `2K`-Lipschitz.
 * `ProbabilityTheory.mul_integral_Ioi_gaussianPDFReal_le` and
   `ProbabilityTheory.mul_gaussianPDFReal_le_integral_Ioi`: the Mills ratio bound
@@ -666,23 +667,6 @@ theorem two_mul_inv_sqrt_two_mul_pi : 2 * (√(2 * π))⁻¹ = √(2 / π) := by
   rw [show (2 : ℝ) / π = 2 ^ 2 / (2 * π) by field_simp, Real.sqrt_div' _ (by positivity),
     Real.sqrt_sq zero_le_two, div_eq_mul_inv]
 
-/-- **Bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
-`|f_h'| ≤ (1 + √(2/π)) K`. -/
-theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
-    |deriv (steinSolution h) w| ≤ (1 + √(2 / π)) * K := by
-  obtain ⟨P, Q, Φ, T, hsum, hΦ, hT, hP, hQ, hf, hPQ, g1, g2, m1, m2, -⟩ :=
-    exists_steinSolution_decomp hh w
-  rw [deriv_steinSolution hh, hPQ]
-  refine (abs_mul_add_le_of_decomp K.2 (gaussianPDFReal_pos 0 1 w one_ne_zero) hsum hΦ hT hP hQ hf
-    g1 g2 m1 m2).trans ?_
-  have hle : 2 * gaussianPDFReal 0 1 w ≤ √(2 / π) := by
-    rw [← two_mul_inv_sqrt_two_mul_pi]
-    have := gaussianPDFReal_le 0 1 w
-    rw [NNReal.coe_one, mul_one] at this
-    linarith
-  rw [mul_comm]
-  exact mul_le_mul_of_nonneg_right (by linarith) K.2
-
 /-- The algebra behind the sharp bound on `f_h'`: with `a = w Φ + φ` and `b = φ - w T`,
 `w f + P + Q = (b P + a Q) / φ`, both coefficients are nonnegative by the Mills ratio bound, and
 `b (w Φ + φ) + a (φ - w T) = 2 a b`; so `a b ≤ c φ` gives the bound `2 c K`. -/
@@ -738,6 +722,15 @@ theorem abs_deriv_steinSolution_le_sqrt_two_div_pi (hh : LipschitzWith K h) (w :
     m1 m2 hab K.2).trans (le_of_eq ?_)
   rw [gaussianPDFReal_zero_one, ← two_mul_inv_sqrt_two_mul_pi]
   simp
+
+/-- **Bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
+`|f_h'| ≤ (1 + √(2/π)) K`. Superseded by the sharp bound
+`abs_deriv_steinSolution_le_sqrt_two_div_pi`. -/
+@[deprecated abs_deriv_steinSolution_le_sqrt_two_div_pi (since := "2026-12-13")]
+theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
+    |deriv (steinSolution h) w| ≤ (1 + √(2 / π)) * K :=
+  (abs_deriv_steinSolution_le_sqrt_two_div_pi hh w).trans
+    (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) K.2)
 
 /-- **Lipschitz bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
 `f_h'` is `2K`-Lipschitz. -/

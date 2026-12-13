@@ -232,7 +232,8 @@ theorem abs_expect_sub_integral_gaussianReal_le_of_sum_grad_eq (hp : IsProbWeigh
   have key := abs_expect_deriv_sub_mul_le_of_sum_grad_eq hp hG (f := steinSolution h)
     (f' := deriv (steinSolution h)) (A := 1 + √(2 / Real.pi)) (B := 2 * 1)
     (fun x => (hasDerivAt_steinSolution hh x).differentiableAt.hasDerivAt)
-    (fun x => by simpa using abs_deriv_steinSolution_le hh x)
+    (fun x => ((by simpa using abs_deriv_steinSolution_le_sqrt_two_div_pi hh x :
+      |deriv (steinSolution h) x| ≤ √(2 / Real.pi))).trans (le_add_of_nonneg_left zero_le_one))
     (lipschitzWith_deriv_steinSolution hh)
   have hE : expect p (fun x => deriv (steinSolution h) (F x) - F x * steinSolution h (F x)) =
       expect p (fun x => h (F x)) - ∫ z, h z ∂gaussianReal 0 1 := by

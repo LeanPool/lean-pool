@@ -58,7 +58,8 @@ public theorem problem_lipschitzWith_deriv_steinSolution :
 public theorem problem_abs_deriv_steinSolution_le :
     ∀ {K : ℝ≥0} {h : ℝ → ℝ} (_hh : LipschitzWith K h) (w : ℝ),
       |deriv (steinSolution h) w| ≤ (1 + √(2 / Real.pi)) * K :=
-  _root_.ProbabilityTheory.abs_deriv_steinSolution_le
+  fun hh w => (_root_.ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi hh w).trans
+    (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (NNReal.coe_nonneg _))
 
 public theorem problem_abs_deriv_steinSolution_le_sqrt_two_div_pi :
     ∀ {K : ℝ≥0} {h : ℝ → ℝ} (_hh : LipschitzWith K h) (w : ℝ),
