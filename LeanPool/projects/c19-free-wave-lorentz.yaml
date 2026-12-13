@@ -15,9 +15,9 @@ source:
   title: LeanLorentzInvariance
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
   github_repo: gpartin/LeanLorentzInvariance
-  commit: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  commit: 63307b2a2c82d27e4cebdbd56b67887a3b00070f
 license: MIT
 status: verified
 provenance: AI
@@ -34,6 +34,10 @@ main_declarations:
 - LeanLorentz.centered_equal_wavelength_sharp
 - LeanLorentz.dirac_frame_packet_bound
 - LeanLorentz.face_diagonal_frame_direction
+- LeanLorentz.counterpropagating_fringe_intensity
+- LeanLorentz.clock_fringe_motion_correction
+- LeanLorentz.aligned_material_receiver_residual
+- LeanLorentz.clock_normalized_axis_face_rotation
 main_results:
 - declaration: LeanLorentz.free_wave_frame_refinement
   informal: >-
@@ -95,6 +99,27 @@ main_results:
     Identifies the pure boost obtained by conjugating an axial boost with the
     inherited 45-degree rotation. For a rest reference four-vector
     the new spatial direction has equal x and y components and zero z.
+- declaration: LeanLorentz.counterpropagating_fringe_intensity
+  informal: >-
+    Two opposed equal-frequency carriers at wavenumbers q/2 and -q/2
+    give an intensity dependent on cos(q*x), defining one fringe per matched
+    optical wavelength. The centered dispersion gives equal opposed frequencies.
+- declaration: LeanLorentz.clock_fringe_motion_correction
+  informal: >-
+    Uses signed spatial fringes to remove the received plane carrier's change
+    from receiver displacement. Conversion from the receiver clock to a
+    common reference clock gives the optical frequency per reference tick.
+- declaration: LeanLorentz.aligned_material_receiver_residual
+  informal: >-
+    Splits the aligned exterior-area force into its optical pickup from
+    clock curvature and the remaining aligned matter and orthogonal optical
+    products at any complex-C3 layer.
+- declaration: LeanLorentz.clock_normalized_axis_face_rotation
+  informal: >-
+    Bounds the signed difference of squared optical cycles per rest-clock
+    cycle between equal-wavelength axis and face-diagonal modes. Both are on
+    the low centered phase band and share the native zero-momentum matter
+    clock. The positive bounds scale as the sixth power of wavenumber.
 tags:
 - mathematical-physics
 - cubic-lattice

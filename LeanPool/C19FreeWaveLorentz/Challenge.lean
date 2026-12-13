@@ -18,12 +18,13 @@ public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
 public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
 public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
 public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
+public import LeanPool.C19FreeWaveLorentz.RotationReadout
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
 challenge_pair
 
-open LeanLorentz BigOperators
+open LeanLorentz BigOperators LeanEinstein.V37Substrate
 
 public theorem problem_free_wave_frame_refinement :
     ∀ {I : Type*} [Fintype I] {branch : PropagatingBranch},
@@ -165,4 +166,54 @@ public theorem problem_face_diagonal_frame_direction :
         (Real.cosh η * energy,
           ![Real.sqrt 2 / 2 * Real.sinh η * energy,
             Real.sqrt 2 / 2 * Real.sinh η * energy, 0]) :=
+  sorry
+
+public theorem problem_counterpropagating_fringe_intensity :
+    ∀ (q ω t x : ℝ),
+      ‖wavePhase (q / 2 * x - ω * t) + wavePhase (-(q / 2 * x) - ω * t)‖ ^ 2 =
+        2 * (1 + Real.cos (q * x)) :=
+  sorry
+
+public theorem problem_clock_fringe_motion_correction :
+    ∀ (q ω clock movingClock duration displacement : ℝ)
+    (_hclock : clock ≠ 0) (_hmoving : movingClock ≠ 0) (_htime : duration ≠ 0),
+      let optical := (ω * duration - q * displacement) / (2 * Real.pi)
+      let fringes := q * displacement / (2 * Real.pi)
+      let receiver := movingClock * duration / (2 * Real.pi)
+      let reference := clock * duration / (2 * Real.pi)
+      ((optical + fringes) / receiver) * (receiver / reference) = ω / clock :=
+  sorry
+
+public theorem problem_aligned_material_receiver_residual :
+    ∀ {S : Type} (g : C19Lattice S) (state : State S) (i : S),
+      let p := state.psi
+      let c := state.chi
+      let gy := receiverDifference g (fun j => cartesianCross (c j) (p j) 1) i
+      let gx := receiverDifference g (fun j => cartesianCross (c j) (p j) 0) i
+      let basis := receiverDifference g (fun j => c j 2 * p j 0) i
+      let mix := receiverDifference g (fun j => c j 0 * p j 2) i
+      let aligned := -(2 / (chi0 : ℂ) ^ 2) * (gx * star (c i 1) - gy * star (c i 0))
+      aligned = (2 / (chi0 : ℂ) ^ 2) * basis * star (c i 0) -
+          (2 / (chi0 : ℂ) ^ 2) * (mix * star (c i 0) + gx * star (c i 1)) :=
+  sorry
+
+public theorem problem_clock_normalized_axis_face_rotation :
+    ∀ (v r dt axis face clock : ℝ)
+    (_hr : 0 ≤ r) (_hsmall : 2 * r ≤ 1)
+    (_ha : ∀ j, |axialMomentum (Real.sqrt 2 * v) j| ≤ r)
+    (_hf : ∀ j, |(![v, v, 0] : LeanDirac.LatticeMomentum) j| ≤ r)
+    (_hv : v ≠ 0) (_hdt : 0 < dt) (_hclock : clock ∈ Set.Icc 0 1)
+    (_hrest : 2 * (1 - Real.cos clock) =
+      dt ^ 2 * branchNativeSq .matter (axialMomentum 0))
+    (_haxis : axis ∈ Set.Icc 0 1) (_hface : face ∈ Set.Icc 0 1)
+    (_hla : 2 * (1 - Real.cos axis) =
+      dt ^ 2 * branchNativeSq .light (axialMomentum (Real.sqrt 2 * v)))
+    (_hlf : 2 * (1 - Real.cos face) =
+      dt ^ 2 * branchNativeSq .light ![v, v, 0]),
+      let s := 2 * v ^ 2
+      let restRate := clock / dt
+      let gap := (face / clock) ^ 2 - (axis / clock) ^ 2
+      0 < (s ^ 3 / 60 - s ^ 4 / 560) / restRate ^ 2 ∧
+        (s ^ 3 / 60 - s ^ 4 / 560) / restRate ^ 2 ≤ gap ∧
+        gap ≤ (36 / 25 : ℝ) * (s ^ 3 / 60 + s ^ 4 / 560) / restRate ^ 2 :=
   sorry

@@ -19,14 +19,14 @@ classification:
   - 65M06
 sources:
 - title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
   relationship: other
   note: Upstream formalization of the results.
 related_formalizations:
 - name: gpartin/LeanLorentzInvariance
   id: https://github.com/gpartin/LeanLorentzInvariance
   relationship: adapts
-  note: 'Source revision recorded on import: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a.'
+  note: 'Source revision recorded on import: 63307b2a2c82d27e4cebdbd56b67887a3b00070f.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -40,6 +40,10 @@ status:
   - declaration: LeanLorentz.centered_equal_wavelength_sharp
   - declaration: LeanLorentz.dirac_frame_packet_bound
   - declaration: LeanLorentz.face_diagonal_frame_direction
+  - declaration: LeanLorentz.counterpropagating_fringe_intensity
+  - declaration: LeanLorentz.clock_fringe_motion_correction
+  - declaration: LeanLorentz.aligned_material_receiver_residual
+  - declaration: LeanLorentz.clock_normalized_axis_face_rotation
 automation:
   methods:
   - method: other
