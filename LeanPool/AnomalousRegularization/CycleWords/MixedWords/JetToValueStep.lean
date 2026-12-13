@@ -104,6 +104,7 @@ theorem transverseRegularity_of_ingredients
 end AVRegularity.CycleWords.Assembly
 end
 end
+end
 
 section
 section
