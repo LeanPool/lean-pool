@@ -44,9 +44,10 @@ Let `A = K^ε`, which is open and convex, and `τ = 2 d ε`.
   `|ν(K) - γ(K)| ≤ 2 d √(2 δ)`.
 
 The constant `4 d²` is far from the best known order. For the standard Gaussian, Ball (1993)
-bounds the Gaussian surface area of convex sets by `O(d^{1/4})`, and Bentkus (2003) turns this
-into `γ((∂K)^ε) ≤ c d^{1/4} ε` with an absolute constant `c`, which would give `2 √c d^{1/8} √δ`.
-That bound is not proved here.
+bounds the Gaussian surface area of convex sets by `O(d^{1/4})`, and Bentkus (2003) gives
+`γ((∂K)^ε) ≤ c d^{1/4} ε` for the Euclidean boundary layer, with an absolute constant `c`.
+For the sup metric used here, the inclusion into the Euclidean layer of radius `√d ε`
+gives an `O(d^{3/4} ε)` boundary-layer bound from those results.
 
 ## References
 
