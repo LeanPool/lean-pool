@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # Multivariate Kolmogorov distance versus Wasserstein distance
@@ -34,10 +34,12 @@ half-lines are replaced by sets `K` of a metric space, and the bound becomes
   same for closed boxes, with `4 d C` in place of `2 d C`.
 * `abs_measureReal_orthant_sub_stdGaussian_le`: for the standard Gaussian target the orthant
   bound reads `2 √(d δ)`.
-* `abs_measureReal_convex_sub_le_sqrt`: in a finite-dimensional normed space, if the target
+* `abs_measureReal_convex_sub_le_sqrt`: in a real normed space, if the target
   satisfies `μ((∂K)^ε) ≤ L ε` for every convex `K`, then `|ν(K) - μ(K)| ≤ 2 √(L δ)` for every
-  measurable convex `K`. The boundary estimate itself (Ball's `d^{1/4}` bound for the Gaussian) is
-  not proved here.
+  measurable convex `K`. The frontier estimate is a hypothesis in the ambient metric. Ball
+  bounds the Euclidean Gaussian perimeter of convex bodies. Bentkus, equations (1.3)–(1.4),
+  gives finite-width bounds of order `d^{1/4} ε` for the inner and outer Euclidean Gaussian
+  boundary layers.
 
 ## The choice of `ι → ℝ`
 
@@ -54,6 +56,8 @@ results imply their Euclidean versions.
   doi:10.1214/11-PS182.
 * K. Ball, *The reverse isoperimetric problem for Gaussian measure*, Discrete Comput. Geom. 10
   (1993) 411–420, doi:10.1007/BF02573986.
+* V. Bentkus, *A Lyapunov-type bound in R^d*, Theory Probab. Appl. 49 (2005) 311–323,
+  doi:10.1137/S0040585X97981123.
 -/
 
 @[expose] public section
@@ -106,8 +110,8 @@ theorem measureReal_sub_le_of_lipschitz (μ ν : Measure X) [IsFiniteMeasure μ]
   rcases K.eq_empty_or_nonempty with rfl | hne
   · simp only [measureReal_empty, sub_self]
     positivity
-  have hI : ∀ (m : Measure X) [IsFiniteMeasure m] (s : Set X), MeasurableSet s →
-      ∫ x, ε * s.indicator 1 x ∂m = ε * m.real s := fun m _ s hs => by
+  have hI : ∀ (m : Measure X) (s : Set X), MeasurableSet s →
+      ∫ x, ε * s.indicator 1 x ∂m = ε * m.real s := fun m s hs => by
     rw [integral_const_mul, integral_indicator_one hs]
   have hIi : ∀ (m : Measure X) [IsFiniteMeasure m] (s : Set X), MeasurableSet s →
       Integrable (fun x => ε * s.indicator (1 : X → ℝ) x) m := fun m _ s hs =>
@@ -378,31 +382,28 @@ end Product
 
 section Convex
 
-/-! ### Convex sets in a finite-dimensional normed space -/
+/-! ### Convex sets in a real normed space -/
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- In a finite-dimensional real normed space, the boundary layer of `K` lies in the
-`ε`-neighbourhood of the frontier of `K`. -/
+/-- The boundary layer of `K` lies in the `ε`-neighbourhood of its frontier. -/
 theorem boundaryLayer_subset_thickening_frontier (ε : ℝ) (K : Set E) :
     boundaryLayer ε K ⊆ thickening ε (frontier K) := by
-  rintro x ⟨hx1, hx2⟩
-  have hK : K.Nonempty := (mem_thickening_iff.1 hx1).imp fun _ h => h.1
-  have hKc : Kᶜ.Nonempty := (mem_thickening_iff.1 hx2).imp fun _ h => h.1
-  rw [mem_thickening_iff_infDist_lt hK] at hx1
-  rw [mem_thickening_iff_infDist_lt hKc] at hx2
-  by_cases hx : x ∈ K
-  · obtain ⟨y, hy, hxy⟩ := exists_mem_frontier_infDist_compl_eq_dist hx
-      (fun h => hKc.ne_empty (by rw [h, compl_univ]))
-    exact mem_thickening_iff.2 ⟨y, hy, hxy ▸ hx2⟩
-  · obtain ⟨y, hy, hxy⟩ := exists_mem_frontier_infDist_compl_eq_dist (s := Kᶜ) hx
-      (fun h => hK.ne_empty (by rw [← compl_compl K, h, compl_univ]))
-    rw [frontier_compl, compl_compl] at *
-    exact mem_thickening_iff.2 ⟨y, hy, hxy ▸ hx1⟩
+  rintro x ⟨hxK, hxKc⟩
+  obtain ⟨y, hyK, hxy⟩ := mem_thickening_iff.1 hxK
+  obtain ⟨z, hzKc, hxz⟩ := mem_thickening_iff.1 hxKc
+  have hcover : ball x ε ⊆ closure K ∪ closure Kᶜ := by
+    simp only [← closure_union, union_compl_self, closure_univ, subset_univ]
+  obtain ⟨w, hw, hwfrontier⟩ := isPreconnected_closed_iff.1
+    (isPreconnected_ball (x := x) (r := ε)) _ _ isClosed_closure isClosed_closure hcover
+    ⟨y, mem_ball.2 (dist_comm x y ▸ hxy), subset_closure hyK⟩
+    ⟨z, mem_ball.2 (dist_comm x z ▸ hxz), subset_closure hzKc⟩
+  rw [mem_thickening_iff, frontier_eq_closure_inter_closure]
+  exact ⟨w, hwfrontier, dist_comm w x ▸ mem_ball.1 hw⟩
 
-variable [MeasurableSpace E] [BorelSpace E]
+variable [MeasurableSpace E] [OpensMeasurableSpace E]
 
-/-- **Kolmogorov-type bound from a frontier estimate.** In a finite-dimensional real normed space,
+/-- **Kolmogorov-type bound from a frontier estimate.** In a real normed space,
 if `|∫ h dν - ∫ h dμ| ≤ δ` for every `1`-Lipschitz `h` and `μ((∂K)^ε) ≤ L ε` for every `ε > 0`,
 then `|ν(K) - μ(K)| ≤ 2 √(L δ)` for the measurable set `K`. -/
 theorem abs_measureReal_sub_le_sqrt_of_frontier (μ ν : Measure E) [IsProbabilityMeasure μ]
