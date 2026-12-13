@@ -7,6 +7,8 @@ summary: >-
   axial boost under a whole-packet momentum-band condition, and retains an exact
   finite-spacing obstruction. The signed massive-wave estimate compares leading
   phase corrections across charts before taking their difference in absolute value.
+  For admitted axial and face-diagonal light modes, it bounds a positive directional
+  difference in squared optical frequency measured against a common matter rest clock.
 branch: mathematical physics
 entry_module: LeanPool.C19FreeWaveLorentz
 authors:
@@ -23,7 +25,8 @@ status: verified
 provenance: AI
 provenance_evidence: >-
   G. D. Partin directed the project. AI agents produced most of the Lean
-  implementation, including the port and verification tooling.
+  implementation, including the port and verification tooling. This port retains
+  Vilin97's proof revisions from LeanPool PR #1325 at e19538f82cda038ad2ec24d4e8ad6874699f0a18.
 main_declarations:
 - LeanLorentz.free_wave_frame_refinement
 - LeanLorentz.centered_equal_wavelength_bound
@@ -34,7 +37,6 @@ main_declarations:
 - LeanLorentz.centered_equal_wavelength_sharp
 - LeanLorentz.dirac_frame_packet_bound
 - LeanLorentz.face_diagonal_frame_direction
-- LeanLorentz.counterpropagating_fringe_intensity
 - LeanLorentz.clock_fringe_motion_correction
 - LeanLorentz.aligned_material_receiver_residual
 - LeanLorentz.clock_normalized_axis_face_rotation
@@ -76,7 +78,7 @@ main_results:
 - declaration: LeanLorentz.dirac_axial_packet_interference_bound
   informal: >-
     Takes two centered matter packet charts with positive steps at most 1/40 and with
-    reference momenta and events related by one axial boost. The first chart's reference
+    reference momenta related by one axial boost. The first chart's reference
     data satisfy the free Dirac residual. The theorem constructs spinor data for the
     supplied second chart and compares one native component after inverse transport.
     The bound uses the centered-velocity amplitude errors and the sums of the complex
@@ -91,7 +93,7 @@ main_results:
 - declaration: LeanLorentz.dirac_frame_packet_bound
   informal: >-
     Takes two centered matter packet charts with positive steps at most 1/40. Their
-    reference momenta and events are related by the same generated path, and the first
+    reference momenta are related by the given generated path, and the first
     chart's reference data satisfy the free Dirac residual. The theorem constructs
     spinor data for the supplied second chart. After inverse transport it bounds the
     four-component Euclidean difference using the centered amplitudes and signed phase
@@ -102,27 +104,27 @@ main_results:
     rest four-vector, the x and y components are equal multiples of the rest energy,
     and the z component vanishes. The x and y components are positive for positive
     rapidity and positive rest energy.
-- declaration: LeanLorentz.counterpropagating_fringe_intensity
-  informal: >-
-    Two opposed equal-frequency carriers at wavenumbers q/2 and -q/2
-    give an intensity dependent on cos(q*x), defining one fringe per matched
-    optical wavelength. The centered dispersion gives equal opposed frequencies.
 - declaration: LeanLorentz.clock_fringe_motion_correction
   informal: >-
-    Uses signed spatial fringes to remove the received plane carrier's change
-    from receiver displacement. Conversion from the receiver clock to a
-    common reference clock gives the optical frequency per reference tick.
+    A phase-count identity for a plane carrier and a fringe ruler with the same
+    wave number. With nonzero elapsed time and nonzero receiver and reference
+    clock rates, adding signed displacement fringes to the received carrier count
+    and converting to reference ticks gives the optical-to-reference rate ratio.
 - declaration: LeanLorentz.aligned_material_receiver_residual
   informal: >-
-    Splits the aligned exterior-area force into its optical pickup from
-    clock curvature and the remaining aligned matter and orthogonal optical
-    products at any complex-C3 layer.
+    Expands the specified aligned cross-product stencil at a site of a complex
+    field layer. The pickup is a scalar C19 difference of the product of two
+    field components, multiplied by the local conjugate optical component and
+    the stated coefficient. The identity keeps the two remaining products explicit.
 - declaration: LeanLorentz.clock_normalized_axis_face_rotation
   informal: >-
-    Bounds the signed difference of squared optical cycles per rest-clock
-    cycle between equal-wavelength axis and face-diagonal modes. Both are on
-    the low centered phase band and share the native zero-momentum matter
-    clock. The positive bounds scale as the sixth power of wavenumber.
+    For equal nonzero wave-number magnitude q in a common momentum cube of
+    radius at most 1/2, the face-diagonal squared optical-to-clock frequency
+    ratio exceeds the axial one. The two optical phases lie in [0, 1] and the
+    zero-momentum matter clock phase is nonnegative. All three phases satisfy
+    their native centered laws at the same positive time step. The theorem gives
+    positive lower and upper bounds proportional to q^6 with q^8 corrections,
+    divided by the common squared rest-clock frequency.
 tags:
 - mathematical-physics
 - cubic-lattice

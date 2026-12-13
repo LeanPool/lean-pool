@@ -75,25 +75,24 @@ theorem positive_dirac_chart_residual {I : Type*} (a : PacketChart I .matter) (i
   fin_cases j
   all_goals first | exact sub_eq_zero.mpr hj.symm | exact neg_eq_zero.mpr (sub_eq_zero.mpr hj.symm)
 
-/-- The spinor representation of the same path acting on momenta and events. -/
-def FrameStep.spinorStep : FrameStep → CovariantObservableLorentzStep
-  | .boost axis η => .boost axis η
-  | .rotate axis angle => .rotation axis angle
+/-- The spinor step uses the inherited frame step directly.
+Retained for packet-window clients written against the explicit conversion. -/
+abbrev FrameStep.spinorStep (step : FrameStep) : CovariantObservableLorentzStep := step
 
 private def momentumState (mode : FourVector) : CovariantObservableMomentumState :=
   ⟨mode.1, mode.2⟩
 
 private theorem frame_spinor_kinematics (steps : List FrameStep) (mode : FourVector) :
-    covariantObservableApplyKinematicWord (steps.map FrameStep.spinorStep) (momentumState mode) =
+    covariantObservableApplyKinematicWord steps (momentumState mode) =
       momentumState (steps.foldl (fun value step => step.apply value) mode) := by
   induction steps generalizing mode with
   | nil => rfl
   | cons step rest ih =>
-    simp only [List.map_cons, covariantObservableApplyKinematicWord, List.foldl_cons]
+    simp only [covariantObservableApplyKinematicWord, List.foldl_cons]
     cases step with
     | boost axis η =>
       exact ih (nativeContinuumBoost axis η mode)
-    | rotate axis angle =>
+    | rotation axis angle =>
       exact ih (nativeContinuumRotation axis angle mode)
 
 private theorem rotation_component_error (axis : Fin 3) (angle : ℝ) (z w : CubicalCell4)
@@ -153,26 +152,20 @@ def transportedDiracChartData {I : Type*} (a b : PacketChart I .matter)
     (steps : List FrameStep) (data : I → UniformTwoChannelPhase) (i : I) : UniformTwoChannelPhase :=
   let p := (observedMomentum .matter (b.k i)).2
   cubicalPhaseReadoutInverse chi0 (p 0) (p 1) (p 2)
-    (covariantObservableApplyLorentzWord (steps.map FrameStep.spinorStep)
+    (covariantObservableApplyLorentzWord steps
       (diracChartSpinor a i (data i)))
 
 /-- Four-component Euclidean size in the first chart's spinor coordinates. -/
 def diracSpinorSize (z : CubicalCell4) : ℝ := Real.sqrt (∑ j, ‖z j‖ ^ 2)
 
-/-- The signed phase and centered amplitude budget for an entire free spinor packet.
-Both end charts follow the unchanged C19 centered evolution, and only the reference
-momenta, events, and readout coordinates follow the generated path. -/
-theorem dirac_frame_packet_bound {I : Type*} [Fintype I]
+private theorem dirac_frame_component_bound {I : Type*} [Fintype I]
     (a b : PacketChart I .matter) (data : I → UniformTwoChannelPhase)
     (steps : List FrameStep) (t t' : ℝ) (x x' : Fin 3 → ℝ)
-    (hstepA : a.dt ≤ 1 / 40) (hstepB : b.dt ≤ 1 / 40)
+    (j : Fin 4) (hstepA : a.dt ≤ 1 / 40) (hstepB : b.dt ≤ 1 / 40)
     (hsolve : ∀ i, diracChartResidual a i (data i) = 0)
     (hmode : ∀ i, observedMomentum .matter (b.k i) =
-      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i)))
-    (hevent : observedEvent t' x' =
-      steps.foldl (fun v step => step.apply v) (observedEvent t x)) :
-    let forward := steps.map FrameStep.spinorStep
-    let backward := covariantObservableInverseLorentzWord forward
+      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i))) :
+    let backward := covariantObservableInverseLorentzWord steps
     let moved := transportedDiracChartData a b steps data
     let reference (j : Fin 4) (i : I) := diracChartSpinor a i (data i) j
     let nativeA (j : Fin 4) (i : I) := centeredDiracChartSpinor a i (data i).1 j
@@ -181,17 +174,13 @@ theorem dirac_frame_packet_bound {I : Type*} [Fintype I]
     let amp := (∑ i, diracChartAmplitudeError a i (data i).1) +
       (∑ i, (backward.map diracStepErrorFactor).prod * diracChartAmplitudeError b i (moved i).1)
     let phase (j : Fin 4) :=
-      min (‖correctedMatterPacket a (reference j) t x -
-          correctedMatterPacket b (reference j) t' x'‖)
-        (∑ i, ‖reference j i‖ *
-          |t * matterFrequencyCorrection a.dt (a.k i) -
-            t' * matterFrequencyCorrection b.dt (b.k i)|) +
+      ‖correctedMatterPacket a (reference j) t x -
+        correctedMatterPacket b (reference j) t' x'‖ +
       (correctedMatterPacketRemainder a (reference j) t +
         correctedMatterPacketRemainder b (reference j) t')
-    diracSpinorSize (fun j => chartPacket a (nativeA j) t x - chartPacket b (nativeB j) t' x') ≤
-      Real.sqrt (∑ j, (amp + phase j) ^ 2) := by
+    ‖chartPacket a (nativeA j) t x - chartPacket b (nativeB j) t' x'‖ ≤ amp + phase j := by
   dsimp only
-  let forward := steps.map FrameStep.spinorStep
+  let forward := steps
   let backward := covariantObservableInverseLorentzWord forward
   let moved := transportedDiracChartData a b steps data
   have hread (i : I) : diracChartSpinor b i (moved i) =
@@ -204,13 +193,6 @@ theorem dirac_frame_packet_bound {I : Type*} [Fintype I]
     rw [hread, hmode, ← frame_spinor_kinematics]
     exact covariant_observable_lorentz_word_preserves_solutions forward chi0
       (momentumState (observedMomentum .matter (a.k i))) _ (hsolve i)
-  unfold diracSpinorSize
-  apply Real.sqrt_le_sqrt
-  apply Finset.sum_le_sum
-  intro j _
-  apply pow_le_pow_left₀ (norm_nonneg _)
-  rw [min_eq_left (corrected_matter_interference_le_mode_sum a b
-    (fun i => diracChartSpinor a i (data i) j) t t' x x' steps hmode hevent)]
   apply (massive_wave_interference_bound a b _ _ _ t t' x x' hstepA hstepB).trans
   apply add_le_add _ le_rfl
   apply add_le_add
@@ -225,10 +207,73 @@ theorem dirac_frame_packet_bound {I : Type*} [Fintype I]
     rw [hread, covariant_observable_apply_inverse_lorentz_word] at h
     exact h
 
+/-- The signed phase and centered amplitude budget for an entire free spinor packet.
+Both end charts follow the C19 centered evolution. The path relates their
+reference momenta and spinor coordinates. The bound uses the actual
+phase-corrected gap at the supplied observation events. -/
+theorem dirac_frame_packet_bound {I : Type*} [Fintype I]
+    (a b : PacketChart I .matter) (data : I → UniformTwoChannelPhase)
+    (steps : List FrameStep) (t t' : ℝ) (x x' : Fin 3 → ℝ)
+    (hstepA : a.dt ≤ 1 / 40) (hstepB : b.dt ≤ 1 / 40)
+    (hsolve : ∀ i, diracChartResidual a i (data i) = 0)
+    (hmode : ∀ i, observedMomentum .matter (b.k i) =
+      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i))) :
+    let backward := covariantObservableInverseLorentzWord steps
+    let moved := transportedDiracChartData a b steps data
+    let reference (j : Fin 4) (i : I) := diracChartSpinor a i (data i) j
+    let nativeA (j : Fin 4) (i : I) := centeredDiracChartSpinor a i (data i).1 j
+    let nativeB (j : Fin 4) (i : I) := covariantObservableApplyLorentzWord backward
+      (centeredDiracChartSpinor b i (moved i).1) j
+    let amp := (∑ i, diracChartAmplitudeError a i (data i).1) +
+      (∑ i, (backward.map diracStepErrorFactor).prod * diracChartAmplitudeError b i (moved i).1)
+    let phase (j : Fin 4) :=
+      ‖correctedMatterPacket a (reference j) t x -
+        correctedMatterPacket b (reference j) t' x'‖ +
+      (correctedMatterPacketRemainder a (reference j) t +
+        correctedMatterPacketRemainder b (reference j) t')
+    diracSpinorSize (fun j => chartPacket a (nativeA j) t x - chartPacket b (nativeB j) t' x') ≤
+      Real.sqrt (∑ j, (amp + phase j) ^ 2) := by
+  dsimp only [diracSpinorSize]
+  apply Real.sqrt_le_sqrt
+  exact Finset.sum_le_sum fun j _ =>
+    pow_le_pow_left₀ (norm_nonneg _)
+      (dirac_frame_component_bound a b data steps t t' x x' j hstepA hstepB hsolve hmode) 2
+
+/-- Interference comparison for one component of the actual centered Dirac spinor.
+The second spinor is inverse-boosted into the first chart before comparing components.
+The amplitude budget uses the mode positions and centered differences in the two charts. -/
+theorem dirac_axial_packet_interference_bound {I : Type*} [Fintype I]
+    (a b : PacketChart I .matter) (data : I → LeanDirac.UniformTwoChannelPhase)
+    (axis : Fin 3) (η t t' : ℝ) (x x' : Fin 3 → ℝ) (j : Fin 4)
+    (hstepA : a.dt ≤ 1 / 40) (hstepB : b.dt ≤ 1 / 40)
+    (hsolve : ∀ i, diracChartResidual a i (data i) = 0)
+    (hmode : ∀ i, observedMomentum .matter (b.k i) =
+      nativeContinuumBoost axis η (observedMomentum .matter (a.k i))) :
+    let boosted := boostedDiracChartData a b axis η data
+    let reference i := diracChartSpinor a i (data i) j
+    let nativeA i := centeredDiracChartSpinor a i (data i).1 j
+    let nativeB i := LeanDirac.standardCubicalFiniteBoost axis (-η)
+      (centeredDiracChartSpinor b i (boosted i).1) j
+    let factor := |Real.cosh ((-η) / 2)| + |Real.sinh ((-η) / 2)|
+    let correctedGap :=
+      ‖correctedMatterPacket a reference t x - correctedMatterPacket b reference t' x'‖
+    ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
+      ((∑ i, diracChartAmplitudeError a i (data i).1) +
+        (∑ i, factor * diracChartAmplitudeError b i (boosted i).1)) +
+      (correctedGap +
+        (correctedMatterPacketRemainder a reference t +
+          correctedMatterPacketRemainder b reference t')) := by
+  have h := dirac_frame_component_bound a b data [.boost axis η] t t' x x' j hstepA hstepB hsolve
+    (fun i => by simpa only [List.foldl_cons, List.foldl_nil, FrameStep.apply] using hmode i)
+  simpa only [covariantObservableInverseLorentzWord, List.reverse_singleton, List.map_cons,
+    List.map_nil, covariantObservableInverseLorentzStep, covariantObservableApplyLorentzWord,
+    covariantObservableApplyLorentzStep, List.prod_cons, List.prod_nil, mul_one,
+    diracStepErrorFactor, transportedDiracChartData, boostedDiracChartData] using h
+
 /-- Conjugate a positive x boost by the inherited 45-degree rotation.
 Only the two end charts have native histories. -/
 def faceDiagonalFrame (η : ℝ) : List FrameStep :=
-  [.rotate 0 (Real.pi / 4), .boost 2 (-η), .rotate 0 (-(Real.pi / 4))]
+  [.rotation 0 (Real.pi / 4), .boost 2 (-η), .rotation 0 (-(Real.pi / 4))]
 
 /-- The transformed rest four-vector has equal x and y components proportional to its
 rest energy, and zero z component. Positive rapidity and positive rest energy

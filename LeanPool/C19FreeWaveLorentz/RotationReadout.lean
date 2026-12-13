@@ -12,6 +12,8 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 module
 
 public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
+public import LeanPool.C19FreeWaveLorentz.PacketPhase
+public import LeanPool.C19FieldSectors.Stage1.OrbitTools
 
 /-! # Clock and fringe readouts of C19 optical rotation -/
 
@@ -47,21 +49,25 @@ theorem opposite_native_centered_phase (branch : PropagatingBranch)
   rw [native_optical_and_matter_pitch_reversal] at h₂
   linarith only [h₁, h₂]
 
-/-- Two oppositely directed equal-frequency matter carriers set the intensity ruler.
-Their individual wave numbers are half the wave number of the ruler intensity. -/
+/-- Two opposed carriers with a shared frequency give a standing intensity pattern.
+For nonzero `q` its fringe spacing is `2 * π / |q|`. The shared native phase
+for opposite momenta follows from `opposite_native_centered_phase`. -/
 theorem counterpropagating_fringe_intensity (q ω t x : ℝ) :
     ‖wavePhase (q / 2 * x - ω * t) + wavePhase (-(q / 2 * x) - ω * t)‖ ^ 2 =
       2 * (1 + Real.cos (q * x)) := by
   set a := q / 2 * x
   rw [sub_eq_add_neg, sub_eq_add_neg (-a), wave_phase_add, wave_phase_add, ← add_mul,
     norm_mul, wave_phase_norm, mul_one]
-  have hsum : wavePhase a + wavePhase (-a) = (2 : ℂ) * (Real.cos a : ℂ) := by
-    simp only [wave_phase_eq_cos_add_sin_mul_I, Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]
+  have hsum : wavePhase a + wavePhase (-a) =
+      (1 - wavePhase (q * x + Real.pi)) * wavePhase (-a) := by
+    have hphase : (q * x + Real.pi) + -a = a + Real.pi := by dsimp [a]; ring
+    rw [sub_mul, one_mul, ← wave_phase_add, hphase]
+    simp only [wave_phase_eq_cos_add_sin_mul_I, Real.cos_add_pi, Real.sin_add_pi,
+      Complex.ofReal_neg]
     ring
-  rw [hsum, norm_mul]
-  rw [Complex.norm_two]
-  simp only [Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs]
-  rw [show q * x = 2 * a by dsimp [a]; ring, Real.cos_two_mul]
+  rw [hsum, norm_mul, wave_phase_norm, mul_one, ← Complex.normSq_eq_norm_sq]
+  unfold wavePhase
+  rw [LeanDirac.normSq_one_sub_exp_I, Real.cos_add_pi]
   ring
 
 /-- A signed fringe displacement and the received carrier advance restore the
@@ -91,28 +97,25 @@ theorem opposite_carriers_fringe_corrected
   congr 1
   ring
 
-/-- Scalar weighted C19 difference on a measured local field product. -/
-def receiverDifference (g : C19Lattice S) (u : S → ℂ) (i : S) : ℂ :=
-  ∑ n, (c19Weight n : ℂ) * (u i - u (g.neighbor i n))
-
-/-- The aligned exterior-area force after removal of the local onsite contribution.
-The leading pickup is the conjugate optical component times the clock curvature.
-The extra aligned matter and orthogonal optical components remain in the residual. -/
+/-- A local identity for the aligned cross-product stencil. The pickup applies the
+scalar C19 difference to the product of two field components, then multiplies by
+the local conjugate optical component. The two other products remain explicit. -/
 theorem aligned_material_receiver_residual (g : C19Lattice S) (state : State S) (i : S) :
     let p := state.psi
     let c := state.chi
-    let gy := receiverDifference g (fun j => cartesianCross (c j) (p j) 1) i
-    let gx := receiverDifference g (fun j => cartesianCross (c j) (p j) 0) i
-    let basis := receiverDifference g (fun j => c j 2 * p j 0) i
-    let mix := receiverDifference g (fun j => c j 0 * p j 2) i
+    let gy := Stage1Native.scalarC19Laplacian g (fun j => cartesianCross (c j) (p j) 1) i
+    let gx := Stage1Native.scalarC19Laplacian g (fun j => cartesianCross (c j) (p j) 0) i
+    let basis := Stage1Native.scalarC19Laplacian g (fun j => c j 2 * p j 0) i
+    let mix := Stage1Native.scalarC19Laplacian g (fun j => c j 0 * p j 2) i
     let aligned := -(2 / (chi0 : ℂ) ^ 2) * (gx * star (c i 1) - gy * star (c i 0))
     aligned = (2 / (chi0 : ℂ) ^ 2) * basis * star (c i 0) -
         (2 / (chi0 : ℂ) ^ 2) * (mix * star (c i 0) + gx * star (c i 1)) := by
   dsimp only
-  have hy : receiverDifference g (fun j => cartesianCross (state.chi j) (state.psi j) 1) i =
-      receiverDifference g (fun j => state.chi j 2 * state.psi j 0) i -
-        receiverDifference g (fun j => state.chi j 0 * state.psi j 2) i := by
-    unfold receiverDifference
+  have hy : Stage1Native.scalarC19Laplacian g (fun j =>
+      cartesianCross (state.chi j) (state.psi j) 1) i =
+      Stage1Native.scalarC19Laplacian g (fun j => state.chi j 2 * state.psi j 0) i -
+        Stage1Native.scalarC19Laplacian g (fun j => state.chi j 0 * state.psi j 2) i := by
+    unfold Stage1Native.scalarC19Laplacian
     rw [← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro n _
@@ -151,7 +154,7 @@ theorem clock_normalized_axis_face_rotation (v r dt axis face clock : ℝ)
     (hr : 0 ≤ r) (hsmall : 2 * r ≤ 1)
     (ha : ∀ j, |axialMomentum (Real.sqrt 2 * v) j| ≤ r)
     (hf : ∀ j, |(![v, v, 0] : LeanDirac.LatticeMomentum) j| ≤ r)
-    (hv : v ≠ 0) (hdt : 0 < dt) (hclock : clock ∈ Set.Icc 0 1)
+    (hv : v ≠ 0) (hdt : 0 < dt) (hclock : 0 ≤ clock)
     (hrest : 2 * (1 - Real.cos clock) =
       dt ^ 2 * branchNativeSq .matter (axialMomentum 0))
     (haxis : axis ∈ Set.Icc 0 1) (hface : face ∈ Set.Icc 0 1)
@@ -166,7 +169,7 @@ theorem clock_normalized_axis_face_rotation (v r dt axis face clock : ℝ)
       (s ^ 3 / 60 - s ^ 4 / 560) / restRate ^ 2 ≤ gap ∧
       gap ≤ (36 / 25 : ℝ) * (s ^ 3 / 60 + s ^ 4 / 560) / restRate ^ 2 := by
   have hc : 0 < clock := by
-    refine lt_of_le_of_ne hclock.1 ?_
+    refine lt_of_le_of_ne hclock ?_
     intro zero
     rw [← zero] at hrest
     have hz : axialMomentum 0 = fun _ => 0 := by

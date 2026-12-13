@@ -5,8 +5,9 @@ Authors: Lean Pool contributors
 -/
 
 /-
-Adapted from gpartin/LeanLorentzInvariance at commit
+Original port from gpartin/LeanLorentzInvariance at commit
 d57b98dc2b62998b4b7b140c95c5940babd85f2a.
+The collected statements adapt the results at 63307b2a2c82d27e4cebdbd56b67887a3b00070f.
 The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 -/
 module
@@ -96,8 +97,7 @@ public theorem problem_dirac_axial_packet_interference_bound :
       (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40)
       (_hsolve : ∀ i, diracChartResidual a i (data i) = 0)
       (_hmode : ∀ i, observedMomentum .matter (b.k i) =
-        nativeContinuumBoost axis η (observedMomentum .matter (a.k i)))
-      (_hevent : observedEvent t' x' = nativeContinuumBoost axis η (observedEvent t x)),
+        nativeContinuumBoost axis η (observedMomentum .matter (a.k i))),
       let boosted := boostedDiracChartData a b axis η data
       let reference i := diracChartSpinor a i (data i) j
       let nativeA i := centeredDiracChartSpinor a i (data i).1 j
@@ -106,12 +106,10 @@ public theorem problem_dirac_axial_packet_interference_bound :
       let factor := |Real.cosh ((-η) / 2)| + |Real.sinh ((-η) / 2)|
       let correctedGap :=
         ‖correctedMatterPacket a reference t x - correctedMatterPacket b reference t' x'‖
-      let signedSum := ∑ i, ‖reference i‖ * |t * matterFrequencyCorrection a.dt (a.k i) -
-        t' * matterFrequencyCorrection b.dt (b.k i)|
       ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
         ((∑ i, diracChartAmplitudeError a i (data i).1) +
           (∑ i, factor * diracChartAmplitudeError b i (boosted i).1)) +
-        (min correctedGap signedSum +
+        (correctedGap +
           (correctedMatterPacketRemainder a reference t +
             correctedMatterPacketRemainder b reference t')) :=
   _root_.LeanLorentz.dirac_axial_packet_interference_bound
@@ -135,11 +133,8 @@ public theorem problem_dirac_frame_packet_bound :
     (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40)
     (_hsolve : ∀ i, diracChartResidual a i (data i) = 0)
     (_hmode : ∀ i, observedMomentum .matter (b.k i) =
-      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i)))
-    (_hevent : observedEvent t' x' =
-      steps.foldl (fun v step => step.apply v) (observedEvent t x)),
-      let forward := steps.map FrameStep.spinorStep
-      let backward := LeanDirac.covariantObservableInverseLorentzWord forward
+      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i))),
+      let backward := LeanDirac.covariantObservableInverseLorentzWord steps
       let moved := transportedDiracChartData a b steps data
       let reference (j : Fin 4) (i : I) := diracChartSpinor a i (data i) j
       let nativeA (j : Fin 4) (i : I) := centeredDiracChartSpinor a i (data i).1 j
@@ -148,11 +143,8 @@ public theorem problem_dirac_frame_packet_bound :
       let amp := (∑ i, diracChartAmplitudeError a i (data i).1) +
         (∑ i, (backward.map diracStepErrorFactor).prod * diracChartAmplitudeError b i (moved i).1)
       let phase (j : Fin 4) :=
-        min (‖correctedMatterPacket a (reference j) t x -
-            correctedMatterPacket b (reference j) t' x'‖)
-          (∑ i, ‖reference j i‖ *
-            |t * matterFrequencyCorrection a.dt (a.k i) -
-              t' * matterFrequencyCorrection b.dt (b.k i)|) +
+        ‖correctedMatterPacket a (reference j) t x -
+        correctedMatterPacket b (reference j) t' x'‖ +
         (correctedMatterPacketRemainder a (reference j) t +
           correctedMatterPacketRemainder b (reference j) t')
       diracSpinorSize (fun j => chartPacket a (nativeA j) t x - chartPacket b (nativeB j) t' x') ≤
@@ -168,12 +160,6 @@ public theorem problem_face_diagonal_frame_direction :
             Real.sqrt 2 / 2 * Real.sinh η * energy, 0]) :=
   _root_.LeanLorentz.face_diagonal_frame_direction
 
-public theorem problem_counterpropagating_fringe_intensity :
-    ∀ (q ω t x : ℝ),
-      ‖wavePhase (q / 2 * x - ω * t) + wavePhase (-(q / 2 * x) - ω * t)‖ ^ 2 =
-        2 * (1 + Real.cos (q * x)) :=
-  _root_.LeanLorentz.counterpropagating_fringe_intensity
-
 public theorem problem_clock_fringe_motion_correction :
     ∀ (q ω clock movingClock duration displacement : ℝ)
     (_hclock : clock ≠ 0) (_hmoving : movingClock ≠ 0) (_htime : duration ≠ 0),
@@ -188,10 +174,10 @@ public theorem problem_aligned_material_receiver_residual :
     ∀ {S : Type} (g : C19Lattice S) (state : State S) (i : S),
       let p := state.psi
       let c := state.chi
-      let gy := receiverDifference g (fun j => cartesianCross (c j) (p j) 1) i
-      let gx := receiverDifference g (fun j => cartesianCross (c j) (p j) 0) i
-      let basis := receiverDifference g (fun j => c j 2 * p j 0) i
-      let mix := receiverDifference g (fun j => c j 0 * p j 2) i
+      let gy := Stage1Native.scalarC19Laplacian g (fun j => cartesianCross (c j) (p j) 1) i
+      let gx := Stage1Native.scalarC19Laplacian g (fun j => cartesianCross (c j) (p j) 0) i
+      let basis := Stage1Native.scalarC19Laplacian g (fun j => c j 2 * p j 0) i
+      let mix := Stage1Native.scalarC19Laplacian g (fun j => c j 0 * p j 2) i
       let aligned := -(2 / (chi0 : ℂ) ^ 2) * (gx * star (c i 1) - gy * star (c i 0))
       aligned = (2 / (chi0 : ℂ) ^ 2) * basis * star (c i 0) -
           (2 / (chi0 : ℂ) ^ 2) * (mix * star (c i 0) + gx * star (c i 1)) :=
@@ -202,7 +188,7 @@ public theorem problem_clock_normalized_axis_face_rotation :
     (_hr : 0 ≤ r) (_hsmall : 2 * r ≤ 1)
     (_ha : ∀ j, |axialMomentum (Real.sqrt 2 * v) j| ≤ r)
     (_hf : ∀ j, |(![v, v, 0] : LeanDirac.LatticeMomentum) j| ≤ r)
-    (_hv : v ≠ 0) (_hdt : 0 < dt) (_hclock : clock ∈ Set.Icc 0 1)
+    (_hv : v ≠ 0) (_hdt : 0 < dt) (_hclock : 0 ≤ clock)
     (_hrest : 2 * (1 - Real.cos clock) =
       dt ^ 2 * branchNativeSq .matter (axialMomentum 0))
     (_haxis : axis ∈ Set.Icc 0 1) (_hface : face ∈ Set.Icc 0 1)

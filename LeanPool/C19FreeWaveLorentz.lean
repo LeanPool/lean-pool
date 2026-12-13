@@ -59,8 +59,8 @@ Main declarations: `LeanLorentz.free_wave_frame_refinement`,
   `LeanLorentz.massive_wave_frame_refinement`, `LeanLorentz.massive_wave_interference_bound`,
   `LeanLorentz.dirac_axial_packet_interference_bound`,
   `LeanLorentz.centered_equal_wavelength_sharp`, `LeanLorentz.dirac_frame_packet_bound`,
-  `LeanLorentz.face_diagonal_frame_direction`, `LeanLorentz.counterpropagating_fringe_intensity`,
-  `LeanLorentz.clock_fringe_motion_correction`, `LeanLorentz.aligned_material_receiver_residual`,
+  `LeanLorentz.face_diagonal_frame_direction`, `LeanLorentz.clock_fringe_motion_correction`,
+  `LeanLorentz.aligned_material_receiver_residual`,
   `LeanLorentz.clock_normalized_axis_face_rotation`
 Tags: mathematical-physics, cubic-lattice, lorentz-invariance, wave-equations, dispersion
 MSC: 81T25, 35L05, 65M06
