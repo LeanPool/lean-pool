@@ -6,6 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinLyapunov
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
@@ -18,6 +19,7 @@ public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
@@ -312,4 +314,35 @@ public theorem problem_ouSemigroup_grad_eq_resample :
       {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) (a : ι) (t : ℝ) (F : (∀ i, Ω i) → ℝ),
       ouSemigroup p t (grad p a F) =
         Real.exp (-t) • resample p (univ.erase a) t (grad p a F) :=
+  sorry
+
+public theorem problem_abs_expect_sum_sub_integral_gaussianReal_le_three :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
+      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {X : ∀ a, Ω a → ℝ}
+      (_hX : ∀ a, ∑ y, p a y * X a y = 0) (_hσ : ∑ a, ∑ y, p a y * X a y ^ 2 = 1)
+      {h : ℝ → ℝ} (_hh : LipschitzWith 1 h),
+      |expect p (fun x => h (∑ a, X a (x a))) - ∫ z, h z ∂gaussianReal 0 1| ≤
+        3 * ∑ a, ∑ y, p a y * |X a y| ^ 3 :=
+  sorry
+
+public theorem problem_mutuallySingular_infinitePi_poissonMeasure :
+    ∀ {m φ : ℝ≥0} (_hm : 0 < m) (_hφ : φ ≠ 1),
+      Measure.infinitePi (fun _ : ℕ => poissonMeasure m) ⟂ₘ
+        Measure.infinitePi (fun _ : ℕ => poissonMeasure (φ * m)) :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_eq_withDensity :
+    ∀ {m φ : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0) {I : Finset ℕ} (_hφ : ∀ i ∉ I, φ i = 1),
+      Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i)) =
+        (Measure.infinitePi (fun i ↦ poissonMeasure (m i))).withDensity
+          (fun ω ↦ ENNReal.ofReal (∏ i ∈ I, poissonLR (m i) (φ i * m i) (ω i))) :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_equivalent_iff :
+    ∀ {m φ : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0) (_hφ0 : ∀ i, 0 < φ i) {K : ℕ} {m₀ g : ℝ≥0}
+      (_hmK : ∀ i, K ≤ i → m i = m₀) (_hφK : ∀ i, K ≤ i → φ i = g),
+      (Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ∧
+        Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i))) ↔ g = 1 :=
   sorry

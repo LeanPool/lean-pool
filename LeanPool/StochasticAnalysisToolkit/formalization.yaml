@@ -37,7 +37,10 @@ project:
     Wasserstein distance of order k. On finite products they also give the Ornstein–Uhlenbeck
     semigroup with its Mehler formula and commutation with the gradient, the integral formula
     for the pseudo-inverse of the number operator and the uniqueness of the Hoeffding
-    decomposition.
+    decomposition, and Lyapunov's third-moment Wasserstein bound for sums of independent
+    variables. For infinite products of Poisson laws they prove mutual singularity under a
+    constant change of intensity, equivalence when only finitely many intensities change, and
+    the resulting criterion for eventually constant intensities.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -50,6 +53,20 @@ classification:
   - 60F05
   - 60E15
 sources:
+- title: On Equivalence of Infinite Product Measures
+  id: https://doi.org/10.2307/1969123
+  relationship: formalizes
+  authors:
+  - Shizuo Kakutani
+  note: The equivalence/singularity dichotomy, in the two cases needed for infinite products of
+    Poisson laws; singularity is proved through the strong law of large numbers.
+- title: Fundamentals of Stein's method
+  id: https://doi.org/10.1214/11-PS182
+  relationship: formalizes
+  authors:
+  - Nathan Ross
+  note: Section 3.1, the third-moment variant of Theorem 3.2 for sums of independent variables,
+    formalized on finite products with constant 3.
 - title: Malliavin and Dirichlet structures for independent random variables
   relationship: formalizes
   id: https://doi.org/10.1016/j.spa.2018.07.019
@@ -239,6 +256,10 @@ status:
   - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample
   - declaration: ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
   - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
+  - declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_sum_sub_integral_gaussianReal_le_three
+  - declaration: ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
+  - declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
+  - declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
 automation:
   methods:
   - method: other
