@@ -328,6 +328,7 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.O
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.Functions
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.LowerSlope
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.OffsetPowers
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.UpperSlope
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestZero
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.PathDerivative

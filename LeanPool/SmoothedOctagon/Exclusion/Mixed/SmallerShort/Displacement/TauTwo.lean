@@ -92,7 +92,8 @@ private noncomputable def disc3 (a S u v : ℝ) : ℝ :=
 For each corner, `P` is the discriminant cleared of its positive denominator, and
 `P_pos` writes a positive multiple of `P` in the Bernstein basis
 `(S - 3)^i (19 - 6S)^(4-i)` of `S ∈ [3, 19/6]`, with coefficients polynomials in `10a - 11 ≥ 0`
-with nonnegative integer coefficients, plus a positive constant. -/
+with nonnegative integer coefficients, plus a positive constant. Explicit natural exponents
+keep elaboration of the certificate equalities from repeating power instance search. -/
 
 
 /-- The corner polynomial `b2_34_3` (`B_2` at `u = 3/4`, `p = 1/3`). -/
@@ -119,20 +120,27 @@ private theorem P_b2_34_3_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 40000 * P_b2_34_3 a S =
-      3169182160 + 1 * right ^ 4 + 11336686580 * left * right ^ 3 + 211475011185 * left ^ 2 *
-        right ^ 2 + 1315456747010 * left ^ 3 * right + 2728599383540 * left ^ 4
-      + (4269063694 * right ^ 4 + 109027258216 * left * right ^ 3 + 1043142823950 * left ^ 2 *
-        right ^ 2 + 4431784716652 * left ^ 3 * right + 7054799952952 * left ^ 4) * shape
-      + (1429893455 * right ^ 4 + 35932084508 * left * right ^ 3 + 338382003039 * left ^ 2 * right
-        ^ 2 + 1415383526702 * left ^ 3 * right + 2218738218332 * left ^ 4) * shape ^ 2
-      + (212969700 * right ^ 4 + 5321008752 * left * right ^ 3 + 49822628196 * left ^ 2 * right ^
-        2 + 207207119208 * left ^ 3 * right + 322956624528 * left ^ 4) * shape ^ 3
-      + (16019295 * right ^ 4 + 399375468 * left * right ^ 3 + 3731470479 * left ^ 2 * right ^ 2 +
-        15485511582 * left ^ 3 * right + 24084162012 * left ^ 4) * shape ^ 4
-      + (589806 * right ^ 4 + 14698152 * left * right ^ 3 + 137271246 * left ^ 2 * right ^ 2 +
-        569436588 * left ^ 3 * right + 885264408 * left ^ 4) * shape ^ 5
-      + (8289 * right ^ 4 + 206724 * left * right ^ 3 + 1932129 * left ^ 2 * right ^ 2 + 8020914 *
-        left ^ 3 * right + 12478644 * left ^ 4) * shape ^ 6 := by
+      3169182160 + 1 * right ^ (4 : ℕ) + 11336686580 * left * right ^ (3 : ℕ)
+        + 211475011185 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 1315456747010 * left ^ (3 : ℕ) * right
+        + 2728599383540 * left ^ (4 : ℕ)
+      + (4269063694 * right ^ (4 : ℕ) + 109027258216 * left * right ^ (3 : ℕ)
+        + 1043142823950 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 4431784716652 * left ^ (3 : ℕ) * right
+        + 7054799952952 * left ^ (4 : ℕ)) * shape
+      + (1429893455 * right ^ (4 : ℕ) + 35932084508 * left * right ^ (3 : ℕ)
+        + 338382003039 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 1415383526702 * left ^ (3 : ℕ) * right
+        + 2218738218332 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (212969700 * right ^ (4 : ℕ) + 5321008752 * left * right ^ (3 : ℕ)
+        + 49822628196 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 207207119208 * left ^ (3 : ℕ) * right
+        + 322956624528 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (16019295 * right ^ (4 : ℕ) + 399375468 * left * right ^ (3 : ℕ)
+        + 3731470479 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 15485511582 * left ^ (3 : ℕ) * right
+        + 24084162012 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (589806 * right ^ (4 : ℕ) + 14698152 * left * right ^ (3 : ℕ)
+        + 137271246 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 569436588 * left ^ (3 : ℕ) * right
+        + 885264408 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (8289 * right ^ (4 : ℕ) + 206724 * left * right ^ (3 : ℕ)
+        + 1932129 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 8020914 * left ^ (3 : ℕ) * right
+        + 12478644 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b2_34_3
     ring
@@ -183,24 +191,35 @@ private theorem P_b2_34_a_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 4000000 * P_b2_34_a a S =
-      394285360000 + 3241 * right ^ 4 + 1401762294452 * left * right ^ 3 + 26143764051465 * left ^
-        2 * right ^ 2 + 162597148443794 * left ^ 3 * right + 337217468111444 * left ^ 4
-      + (600285298932 * right ^ 4 + 15487118321664 * left * right ^ 3 + 149616775460724 * left ^ 2
-        * right ^ 2 + 641556362370264 * left ^ 3 * right + 1030394549196144 * left ^ 4) * shape
-      + (273808271420 * right ^ 4 + 6928568852096 * left * right ^ 3 + 65690772127788 * left ^ 2 *
-        right ^ 2 + 276590855745704 * left ^ 3 * right + 436394108137664 * left ^ 4) * shape ^ 2
-      + (62082686844 * right ^ 4 + 1557429308064 * left * right ^ 3 + 14639806057884 * left ^ 2 *
-        right ^ 2 + 61114959117864 * left ^ 3 * right + 95602208032944 * left ^ 4) * shape ^ 3
-      + (8138290670 * right ^ 4 + 203301701480 * left * right ^ 3 + 1903001706990 * left ^ 2 *
-        right ^ 2 + 7910744635820 * left ^ 3 * right + 12322312424120 * left ^ 4) * shape ^ 4
-      + (645657516 * right ^ 4 + 16098382272 * left * right ^ 3 + 150404873580 * left ^ 2 * right
-        ^ 2 + 624062203944 * left ^ 3 * right + 970272648144 * left ^ 4) * shape ^ 5
-      + (30492492 * right ^ 4 + 759827424 * left * right ^ 3 + 7095035004 * left ^ 2 * right ^ 2 +
-        29423699304 * left ^ 3 * right + 45725222784 * left ^ 4) * shape ^ 6
-      + (782820 * right ^ 4 + 19510176 * left * right ^ 3 + 182221188 * left ^ 2 * right ^ 2 +
-        755893464 * left ^ 3 * right + 1175057424 * left ^ 4) * shape ^ 7
-      + (8289 * right ^ 4 + 206724 * left * right ^ 3 + 1932129 * left ^ 2 * right ^ 2 + 8020914 *
-        left ^ 3 * right + 12478644 * left ^ 4) * shape ^ 8 := by
+      394285360000 + 3241 * right ^ (4 : ℕ) + 1401762294452 * left * right ^ (3 : ℕ)
+        + 26143764051465 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 162597148443794 * left ^ (3 : ℕ) * right + 337217468111444 * left ^ (4 : ℕ)
+      + (600285298932 * right ^ (4 : ℕ) + 15487118321664 * left * right ^ (3 : ℕ)
+        + 149616775460724 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 641556362370264 * left ^ (3 : ℕ) * right + 1030394549196144 * left ^ (4 : ℕ)) * shape
+      + (273808271420 * right ^ (4 : ℕ) + 6928568852096 * left * right ^ (3 : ℕ)
+        + 65690772127788 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 276590855745704 * left ^ (3 : ℕ) * right
+        + 436394108137664 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (62082686844 * right ^ (4 : ℕ) + 1557429308064 * left * right ^ (3 : ℕ)
+        + 14639806057884 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 61114959117864 * left ^ (3 : ℕ) * right
+        + 95602208032944 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (8138290670 * right ^ (4 : ℕ) + 203301701480 * left * right ^ (3 : ℕ)
+        + 1903001706990 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 7910744635820 * left ^ (3 : ℕ) * right
+        + 12322312424120 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (645657516 * right ^ (4 : ℕ) + 16098382272 * left * right ^ (3 : ℕ)
+        + 150404873580 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 624062203944 * left ^ (3 : ℕ) * right
+        + 970272648144 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (30492492 * right ^ (4 : ℕ) + 759827424 * left * right ^ (3 : ℕ)
+        + 7095035004 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 29423699304 * left ^ (3 : ℕ) * right
+        + 45725222784 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ)
+      + (782820 * right ^ (4 : ℕ) + 19510176 * left * right ^ (3 : ℕ)
+        + 182221188 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 755893464 * left ^ (3 : ℕ) * right
+        + 1175057424 * left ^ (4 : ℕ)) * shape ^ (7 : ℕ)
+      + (8289 * right ^ (4 : ℕ) + 206724 * left * right ^ (3 : ℕ)
+        + 1932129 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 8020914 * left ^ (3 : ℕ) * right
+        + 12478644 * left ^ (4 : ℕ)) * shape ^ (8 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b2_34_a
     ring
@@ -250,20 +269,27 @@ private theorem P_b2_19_3_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 20000 * P_b2_19_3 a S =
-      35898958660 + 12 * right ^ 4 + 196134093817 * left * right ^ 3 + 3666152140673 * left ^ 2 *
-        right ^ 2 + 22851315765090 * left ^ 3 * right + 47495894990040 * left ^ 4
-      + (74580501332 * right ^ 4 + 1911059721310 * left * right ^ 3 + 18341864639498 * left ^ 2 *
-        right ^ 2 + 78155944151964 * left ^ 3 * right + 124762130136288 * left ^ 4) * shape
-      + (26715789364 * right ^ 4 + 672032284495 * left * right ^ 3 + 6334979938891 * left ^ 2 *
-        right ^ 2 + 26523484395198 * left ^ 3 * right + 41616963203256 * left ^ 4) * shape ^ 2
-      + (4067720616 * right ^ 4 + 101703083620 * left * right ^ 3 + 952952787004 * left ^ 2 *
-        right ^ 2 + 3965997932232 * left ^ 3 * right + 6185776408704 * left ^ 4) * shape ^ 3
-      + (308364504 * right ^ 4 + 7692636535 * left * right ^ 3 + 71919661551 * left ^ 2 * right ^
-        2 + 298654133598 * left ^ 3 * right + 464784917256 * left ^ 4) * shape ^ 4
-      + (11369988 * right ^ 4 + 283515582 * left * right ^ 3 + 2649467562 * left ^ 2 * right ^ 2 +
-        10997431452 * left ^ 3 * right + 17107572384 * left ^ 4) * shape ^ 5
-      + (159396 * right ^ 4 + 3977825 * left * right ^ 3 + 37202389 * left ^ 2 * right ^ 2 +
-        154539522 * left ^ 3 * right + 240583464 * left ^ 4) * shape ^ 6 := by
+      35898958660 + 12 * right ^ (4 : ℕ) + 196134093817 * left * right ^ (3 : ℕ)
+        + 3666152140673 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 22851315765090 * left ^ (3 : ℕ) * right
+        + 47495894990040 * left ^ (4 : ℕ)
+      + (74580501332 * right ^ (4 : ℕ) + 1911059721310 * left * right ^ (3 : ℕ)
+        + 18341864639498 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 78155944151964 * left ^ (3 : ℕ) * right + 124762130136288 * left ^ (4 : ℕ)) * shape
+      + (26715789364 * right ^ (4 : ℕ) + 672032284495 * left * right ^ (3 : ℕ)
+        + 6334979938891 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 26523484395198 * left ^ (3 : ℕ) * right
+        + 41616963203256 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (4067720616 * right ^ (4 : ℕ) + 101703083620 * left * right ^ (3 : ℕ)
+        + 952952787004 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 3965997932232 * left ^ (3 : ℕ) * right
+        + 6185776408704 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (308364504 * right ^ (4 : ℕ) + 7692636535 * left * right ^ (3 : ℕ)
+        + 71919661551 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 298654133598 * left ^ (3 : ℕ) * right
+        + 464784917256 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (11369988 * right ^ (4 : ℕ) + 283515582 * left * right ^ (3 : ℕ)
+        + 2649467562 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 10997431452 * left ^ (3 : ℕ) * right
+        + 17107572384 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (159396 * right ^ (4 : ℕ) + 3977825 * left * right ^ (3 : ℕ)
+        + 37202389 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 154539522 * left ^ (3 : ℕ) * right
+        + 240583464 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b2_19_3
     ring
@@ -314,27 +340,36 @@ private theorem P_b2_19_a_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 2000000 * P_b2_19_a a S =
-      4451457190000 + 1368 * right ^ 4 + 24250789423825 * left * right ^ 3 + 453220798595681 *
-        left ^ 2 * right ^ 2 + 2824519012184850 * left ^ 3 * right + 5869901788220088 * left ^ 4
-      + (9958055655372 * right ^ 4 + 258603629996756 * left * right ^ 3 + 2513467657071448 * left
-        ^ 2 * right ^ 2 + 10838429985929832 * left ^ 3 * right + 17498731857854544 * left ^ 4) *
-        shape
-      + (4954136037460 * right ^ 4 + 125621488407876 * left * right ^ 3 + 1193391631479416 * left
-        ^ 2 * right ^ 2 + 5034287586838104 * left ^ 3 * right + 7957337431523760 * left ^ 4) *
-        shape ^ 2
-      + (1164627929196 * right ^ 4 + 29252381308140 * left * right ^ 3 + 275303764228384 * left ^
-        2 * right ^ 2 + 1150635382857912 * left ^ 3 * right + 1802032017258384 * left ^ 4) * shape
-        ^ 3
-      + (155301815140 * right ^ 4 + 3883500960870 * left * right ^ 3 + 36388016877890 * left ^ 2 *
-        right ^ 2 + 151416185749020 * left ^ 3 * right + 236092923511200 * left ^ 4) * shape ^ 4
-      + (12416432388 * right ^ 4 + 309861079340 * left * right ^ 3 + 2897600397496 * left ^ 2 *
-        right ^ 2 + 12033691634520 * left ^ 3 * right + 18726768888048 * left ^ 4) * shape ^ 5
-      + (587900892 * right ^ 4 + 14661340836 * left * right ^ 3 + 137013459088 * left ^ 2 * right
-        ^ 2 + 568668567672 * left ^ 3 * right + 884453947344 * left ^ 4) * shape ^ 6
-      + (15087300 * right ^ 4 + 376286996 * left * right ^ 3 + 3516957136 * left ^ 2 * right ^ 2 +
-        14599616904 * left ^ 3 * right + 22712024880 * left ^ 4) * shape ^ 7
-      + (159396 * right ^ 4 + 3977825 * left * right ^ 3 + 37202389 * left ^ 2 * right ^ 2 +
-        154539522 * left ^ 3 * right + 240583464 * left ^ 4) * shape ^ 8 := by
+      4451457190000 + 1368 * right ^ (4 : ℕ) + 24250789423825 * left * right ^ (3 : ℕ)
+        + 453220798595681 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 2824519012184850 * left ^ (3 : ℕ) * right + 5869901788220088 * left ^ (4 : ℕ)
+      + (9958055655372 * right ^ (4 : ℕ) + 258603629996756 * left * right ^ (3 : ℕ)
+        + 2513467657071448 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 10838429985929832 * left ^ (3 : ℕ) * right + 17498731857854544 * left ^ (4 : ℕ)) * shape
+      + (4954136037460 * right ^ (4 : ℕ) + 125621488407876 * left * right ^ (3 : ℕ)
+        + 1193391631479416 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 5034287586838104 * left ^ (3 : ℕ) * right
+        + 7957337431523760 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (1164627929196 * right ^ (4 : ℕ) + 29252381308140 * left * right ^ (3 : ℕ)
+        + 275303764228384 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 1150635382857912 * left ^ (3 : ℕ) * right
+        + 1802032017258384 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (155301815140 * right ^ (4 : ℕ) + 3883500960870 * left * right ^ (3 : ℕ)
+        + 36388016877890 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 151416185749020 * left ^ (3 : ℕ) * right
+        + 236092923511200 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (12416432388 * right ^ (4 : ℕ) + 309861079340 * left * right ^ (3 : ℕ)
+        + 2897600397496 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 12033691634520 * left ^ (3 : ℕ) * right
+        + 18726768888048 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (587900892 * right ^ (4 : ℕ) + 14661340836 * left * right ^ (3 : ℕ)
+        + 137013459088 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 568668567672 * left ^ (3 : ℕ) * right
+        + 884453947344 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ)
+      + (15087300 * right ^ (4 : ℕ) + 376286996 * left * right ^ (3 : ℕ)
+        + 3516957136 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 14599616904 * left ^ (3 : ℕ) * right
+        + 22712024880 * left ^ (4 : ℕ)) * shape ^ (7 : ℕ)
+      + (159396 * right ^ (4 : ℕ) + 3977825 * left * right ^ (3 : ℕ)
+        + 37202389 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 154539522 * left ^ (3 : ℕ) * right
+        + 240583464 * left ^ (4 : ℕ)) * shape ^ (8 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b2_19_a
     ring
@@ -383,20 +418,27 @@ private theorem P_b3_34_3_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 40000 * P_b3_34_3 a S =
-      28141650600 + 32 * right ^ 4 + 155555393272 * left * right ^ 3 + 2897963846591 * left ^ 2 *
-        right ^ 2 + 17997134264238 * left ^ 3 * right + 37257675658383 * left ^ 4
-      + (70714821792 * right ^ 4 + 1838452661776 * left * right ^ 3 + 17890642835618 * left ^ 2 *
-        right ^ 2 + 77247381975844 * left ^ 3 * right + 124881690299154 * left ^ 4) * shape
-      + (28406299096 * right ^ 4 + 724704415816 * left * right ^ 3 + 6927605376961 * left ^ 2 *
-        right ^ 2 + 29409464025426 * left ^ 3 * right + 46784803759121 * left ^ 4) * shape ^ 2
-      + (4940771264 * right ^ 4 + 124946510304 * left * right ^ 3 + 1184157070844 * left ^ 2 *
-        right ^ 2 + 4984784278584 * left ^ 3 * right + 7864270030364 * left ^ 4) * shape ^ 3
-      + (441955256 * right ^ 4 + 11117556296 * left * right ^ 3 + 104810383681 * left ^ 2 * right
-        ^ 2 + 438889075666 * left ^ 3 * right + 688778323761 * left ^ 4) * shape ^ 4
-      + (20123936 * right ^ 4 + 504558096 * left * right ^ 3 + 4740997730 * left ^ 2 * right ^ 2 +
-        19786889892 * left ^ 3 * right + 30949289042 * left ^ 4) * shape ^ 5
-      + (372008 * right ^ 4 + 9310392 * left * right ^ 3 + 87327359 * left ^ 2 * right ^ 2 +
-        363820590 * left ^ 3 * right + 568059695 * left ^ 4) * shape ^ 6 := by
+      28141650600 + 32 * right ^ (4 : ℕ) + 155555393272 * left * right ^ (3 : ℕ)
+        + 2897963846591 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 17997134264238 * left ^ (3 : ℕ) * right
+        + 37257675658383 * left ^ (4 : ℕ)
+      + (70714821792 * right ^ (4 : ℕ) + 1838452661776 * left * right ^ (3 : ℕ)
+        + 17890642835618 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 77247381975844 * left ^ (3 : ℕ) * right + 124881690299154 * left ^ (4 : ℕ)) * shape
+      + (28406299096 * right ^ (4 : ℕ) + 724704415816 * left * right ^ (3 : ℕ)
+        + 6927605376961 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 29409464025426 * left ^ (3 : ℕ) * right
+        + 46784803759121 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (4940771264 * right ^ (4 : ℕ) + 124946510304 * left * right ^ (3 : ℕ)
+        + 1184157070844 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 4984784278584 * left ^ (3 : ℕ) * right
+        + 7864270030364 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (441955256 * right ^ (4 : ℕ) + 11117556296 * left * right ^ (3 : ℕ)
+        + 104810383681 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 438889075666 * left ^ (3 : ℕ) * right
+        + 688778323761 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (20123936 * right ^ (4 : ℕ) + 504558096 * left * right ^ (3 : ℕ)
+        + 4740997730 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 19786889892 * left ^ (3 : ℕ) * right
+        + 30949289042 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (372008 * right ^ (4 : ℕ) + 9310392 * left * right ^ (3 : ℕ)
+        + 87327359 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 363820590 * left ^ (3 : ℕ) * right
+        + 568059695 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b3_34_3
     ring
@@ -450,27 +492,36 @@ private theorem P_b3_34_a_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 4000000 * P_b3_34_a a S =
-      3798344172000 + 2888 * right ^ 4 + 24882304689976 * left * right ^ 3 + 464488399031687 *
-        left ^ 2 * right ^ 2 + 2890565611749630 * left ^ 3 * right + 5996727496187895 * left ^ 4
-      + (9550604862320 * right ^ 4 + 258493057249952 * left * right ^ 3 + 2607725562548476 * left
-        ^ 2 * right ^ 2 + 11631434230796728 * left ^ 3 * right + 19367784793919148 * left ^ 4) *
-        shape
-      + (4972658059200 * right ^ 4 + 130956048068448 * left * right ^ 3 + 1289423684790308 * left
-        ^ 2 * right ^ 2 + 5627607260617288 * left ^ 3 * right + 9188455310431748 * left ^ 4) *
-        shape ^ 2
-      + (1262768252688 * right ^ 4 + 32655069756512 * left * right ^ 3 + 316108711541204 * left ^
-        2 * right ^ 2 + 1357784069171560 * left ^ 3 * right + 2183752744923940 * left ^ 4) * shape
-        ^ 3
-      + (190755372080 * right ^ 4 + 4865741589840 * left * right ^ 3 + 46485442225570 * left ^ 2 *
-        right ^ 2 + 197150095671460 * left ^ 3 * right + 313206250284610 * left ^ 4) * shape ^ 4
-      + (17907181968 * right ^ 4 + 452573853536 * left * right ^ 3 + 4285066650212 * left ^ 2 *
-        right ^ 2 + 18014899937800 * left ^ 3 * right + 28375192437940 * left ^ 4) * shape ^ 5
-      + (1008884160 * right ^ 4 + 25359105632 * left * right ^ 3 + 238836569396 * left ^ 2 * right
-        ^ 2 + 998928558568 * left ^ 3 * right + 1565503434388 * left ^ 4) * shape ^ 6
-      + (30565360 * right ^ 4 + 766032288 * left * right ^ 3 + 7194356428 * left ^ 2 * right ^ 2 +
-        30009119448 * left ^ 3 * right + 46908029308 * left ^ 4) * shape ^ 7
-      + (372008 * right ^ 4 + 9310392 * left * right ^ 3 + 87327359 * left ^ 2 * right ^ 2 +
-        363820590 * left ^ 3 * right + 568059695 * left ^ 4) * shape ^ 8 := by
+      3798344172000 + 2888 * right ^ (4 : ℕ) + 24882304689976 * left * right ^ (3 : ℕ)
+        + 464488399031687 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 2890565611749630 * left ^ (3 : ℕ) * right + 5996727496187895 * left ^ (4 : ℕ)
+      + (9550604862320 * right ^ (4 : ℕ) + 258493057249952 * left * right ^ (3 : ℕ)
+        + 2607725562548476 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 11631434230796728 * left ^ (3 : ℕ) * right + 19367784793919148 * left ^ (4 : ℕ)) * shape
+      + (4972658059200 * right ^ (4 : ℕ) + 130956048068448 * left * right ^ (3 : ℕ)
+        + 1289423684790308 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 5627607260617288 * left ^ (3 : ℕ) * right
+        + 9188455310431748 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (1262768252688 * right ^ (4 : ℕ) + 32655069756512 * left * right ^ (3 : ℕ)
+        + 316108711541204 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 1357784069171560 * left ^ (3 : ℕ) * right
+        + 2183752744923940 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (190755372080 * right ^ (4 : ℕ) + 4865741589840 * left * right ^ (3 : ℕ)
+        + 46485442225570 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 197150095671460 * left ^ (3 : ℕ) * right
+        + 313206250284610 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (17907181968 * right ^ (4 : ℕ) + 452573853536 * left * right ^ (3 : ℕ)
+        + 4285066650212 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 18014899937800 * left ^ (3 : ℕ) * right
+        + 28375192437940 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (1008884160 * right ^ (4 : ℕ) + 25359105632 * left * right ^ (3 : ℕ)
+        + 238836569396 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 998928558568 * left ^ (3 : ℕ) * right
+        + 1565503434388 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ)
+      + (30565360 * right ^ (4 : ℕ) + 766032288 * left * right ^ (3 : ℕ)
+        + 7194356428 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 30009119448 * left ^ (3 : ℕ) * right
+        + 46908029308 * left ^ (4 : ℕ)) * shape ^ (7 : ℕ)
+      + (372008 * right ^ (4 : ℕ) + 9310392 * left * right ^ (3 : ℕ)
+        + 87327359 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 363820590 * left ^ (3 : ℕ) * right
+        + 568059695 * left ^ (4 : ℕ)) * shape ^ (8 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b3_34_a
     ring
@@ -520,21 +571,29 @@ private theorem P_b3_19_3_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 40000 * P_b3_19_3 a S =
-      422892225800 + 24 * right ^ 4 + 5436448482040 * left * right ^ 3 + 101460770859303 * left ^
-        2 * right ^ 2 + 631201597945640 * left ^ 3 * right + 1308955669875504 * left ^ 4
-      + (2332779184896 * right ^ 4 + 61090005944144 * left * right ^ 3 + 598437203200930 * left ^
-        2 * right ^ 2 + 2599607327965680 * left ^ 3 * right + 4226108686038432 * left ^ 4) * shape
-      + (1010310843616 * right ^ 4 + 25833188720344 * left * right ^ 3 + 247468882298633 * left ^
-        2 * right ^ 2 + 1052672608517528 * left ^ 3 * right + 1677770304212304 * left ^ 4) * shape
-        ^ 2
-      + (181764306944 * right ^ 4 + 4601734566176 * left * right ^ 3 + 43658369110972 * left ^ 2 *
-        right ^ 2 + 183968777263392 * left ^ 3 * right + 290519980698816 * left ^ 4) * shape ^ 3
-      + (16582106336 * right ^ 4 + 417451385704 * left * right ^ 3 + 3938437959673 * left ^ 2 *
-        right ^ 2 + 16503893490008 * left ^ 3 * right + 25918668296784 * left ^ 4) * shape ^ 4
-      + (763712768 * right ^ 4 + 19160984976 * left * right ^ 3 + 180160336930 * left ^ 2 * right
-        ^ 2 + 752391140592 * left ^ 3 * right + 1177573572000 * left ^ 4) * shape ^ 5
-      + (14188832 * right ^ 4 + 355328008 * left * right ^ 3 + 3334838423 * left ^ 2 * right ^ 2 +
-        13901805288 * left ^ 3 * right + 21718727856 * left ^ 4) * shape ^ 6 := by
+      422892225800 + 24 * right ^ (4 : ℕ) + 5436448482040 * left * right ^ (3 : ℕ)
+        + 101460770859303 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 631201597945640 * left ^ (3 : ℕ) * right + 1308955669875504 * left ^ (4 : ℕ)
+      + (2332779184896 * right ^ (4 : ℕ) + 61090005944144 * left * right ^ (3 : ℕ)
+        + 598437203200930 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 2599607327965680 * left ^ (3 : ℕ) * right + 4226108686038432 * left ^ (4 : ℕ)) * shape
+      + (1010310843616 * right ^ (4 : ℕ) + 25833188720344 * left * right ^ (3 : ℕ)
+        + 247468882298633 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 1052672608517528 * left ^ (3 : ℕ) * right
+        + 1677770304212304 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (181764306944 * right ^ (4 : ℕ) + 4601734566176 * left * right ^ (3 : ℕ)
+        + 43658369110972 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 183968777263392 * left ^ (3 : ℕ) * right
+        + 290519980698816 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (16582106336 * right ^ (4 : ℕ) + 417451385704 * left * right ^ (3 : ℕ)
+        + 3938437959673 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 16503893490008 * left ^ (3 : ℕ) * right
+        + 25918668296784 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (763712768 * right ^ (4 : ℕ) + 19160984976 * left * right ^ (3 : ℕ)
+        + 180160336930 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 752391140592 * left ^ (3 : ℕ) * right
+        + 1177573572000 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (14188832 * right ^ (4 : ℕ) + 355328008 * left * right ^ (3 : ℕ)
+        + 3334838423 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 13901805288 * left ^ (3 : ℕ) * right
+        + 21718727856 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b3_19_3
     ring
@@ -588,30 +647,37 @@ private theorem P_b3_19_a_pos {a S : ℝ} (ha : 11 / 10 ≤ a) (hS : 3 ≤ S) (h
   have hright : 0 ≤ right := by dsimp only [right]; linarith only [hS2]
   have hshape : 0 ≤ shape := by dsimp only [shape]; linarith only [ha]
   have e : 4000000 * P_b3_19_a a S =
-      36989762720000 + 3744 * right ^ 4 + 862443500922616 * left * right ^ 3 + 16132665791768847 *
-        left ^ 2 * right ^ 2 + 100597720879521512 * left ^ 3 * right + 209111011781918256 * left ^
-        4
-      + (262652033951552 * right ^ 4 + 7336782336012960 * left * right ^ 3 + 75982370320987468 *
-        left ^ 2 * right ^ 2 + 346506695459531744 * left ^ 3 * right + 588037356722248128 * left ^
-        4) * shape
-      + (155725920712320 * right ^ 4 + 4154093114600752 * left * right ^ 3 + 41370215513354484 *
-        left ^ 2 * right ^ 2 + 182400392118071200 * left ^ 3 * right + 300542607546366528 * left ^
-        4) * shape ^ 2
-      + (42822509971392 * right ^ 4 + 1113874095283328 * left * right ^ 3 + 10840392744351268 *
-        left ^ 2 * right ^ 2 + 46792396323791648 * left ^ 3 * right + 75599634584252736 * left ^
-        4) * shape ^ 3
-      + (6834679035200 * right ^ 4 + 174828217109440 * left * right ^ 3 + 1674647307114370 * left
-        ^ 2 * right ^ 2 + 7119965045593840 * left ^ 3 * right + 11337654484041120 * left ^ 4) *
-        shape ^ 4
-      + (663502674624 * right ^ 4 + 16795724944416 * left * right ^ 3 + 159268585112532 * left ^ 2
-        * right ^ 2 + 670563456084512 * left ^ 3 * right + 1057687006441536 * left ^ 4) * shape ^
-        5
-      + (38048199552 * right ^ 4 + 957398677520 * left * right ^ 3 + 9026359655908 * left ^ 2 *
-        right ^ 2 + 37790912783264 * left ^ 3 * right + 59284020886848 * left ^ 4) * shape ^ 6
-      + (1162262080 * right ^ 4 + 29151677632 * left * right ^ 3 + 273995800764 * left ^ 2 * right
-        ^ 2 + 1143760447200 * left ^ 3 * right + 1789180118208 * left ^ 4) * shape ^ 7
-      + (14188832 * right ^ 4 + 355328008 * left * right ^ 3 + 3334838423 * left ^ 2 * right ^ 2 +
-        13901805288 * left ^ 3 * right + 21718727856 * left ^ 4) * shape ^ 8 := by
+      36989762720000 + 3744 * right ^ (4 : ℕ) + 862443500922616 * left * right ^ (3 : ℕ)
+        + 16132665791768847 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 100597720879521512 * left ^ (3 : ℕ) * right + 209111011781918256 * left ^ (4 : ℕ)
+      + (262652033951552 * right ^ (4 : ℕ) + 7336782336012960 * left * right ^ (3 : ℕ)
+        + 75982370320987468 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 346506695459531744 * left ^ (3 : ℕ) * right + 588037356722248128 * left ^ (4 : ℕ)) * shape
+      + (155725920712320 * right ^ (4 : ℕ) + 4154093114600752 * left * right ^ (3 : ℕ)
+        + 41370215513354484 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 182400392118071200 * left ^ (3 : ℕ) * right
+        + 300542607546366528 * left ^ (4 : ℕ)) * shape ^ (2 : ℕ)
+      + (42822509971392 * right ^ (4 : ℕ) + 1113874095283328 * left * right ^ (3 : ℕ)
+        + 10840392744351268 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 46792396323791648 * left ^ (3 : ℕ) * right
+        + 75599634584252736 * left ^ (4 : ℕ)) * shape ^ (3 : ℕ)
+      + (6834679035200 * right ^ (4 : ℕ) + 174828217109440 * left * right ^ (3 : ℕ)
+        + 1674647307114370 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 7119965045593840 * left ^ (3 : ℕ) * right
+        + 11337654484041120 * left ^ (4 : ℕ)) * shape ^ (4 : ℕ)
+      + (663502674624 * right ^ (4 : ℕ) + 16795724944416 * left * right ^ (3 : ℕ)
+        + 159268585112532 * left ^ (2 : ℕ) * right ^ (2 : ℕ)
+        + 670563456084512 * left ^ (3 : ℕ) * right
+        + 1057687006441536 * left ^ (4 : ℕ)) * shape ^ (5 : ℕ)
+      + (38048199552 * right ^ (4 : ℕ) + 957398677520 * left * right ^ (3 : ℕ)
+        + 9026359655908 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 37790912783264 * left ^ (3 : ℕ) * right
+        + 59284020886848 * left ^ (4 : ℕ)) * shape ^ (6 : ℕ)
+      + (1162262080 * right ^ (4 : ℕ) + 29151677632 * left * right ^ (3 : ℕ)
+        + 273995800764 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 1143760447200 * left ^ (3 : ℕ) * right
+        + 1789180118208 * left ^ (4 : ℕ)) * shape ^ (7 : ℕ)
+      + (14188832 * right ^ (4 : ℕ) + 355328008 * left * right ^ (3 : ℕ)
+        + 3334838423 * left ^ (2 : ℕ) * right ^ (2 : ℕ) + 13901805288 * left ^ (3 : ℕ) * right
+        + 21718727856 * left ^ (4 : ℕ)) * shape ^ (8 : ℕ) := by
     dsimp only [left, right, shape]
     unfold P_b3_19_a
     ring

@@ -9,6 +9,7 @@ Authors: The-Anh Vu-Le
 module
 
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.Residue
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.OffsetPowers
 
 /-! # Test F₁ at the lower outer-face slope -/
 
@@ -17,12 +18,6 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.O
 namespace SmoothedOctagon
 
 open Set Real
-
-/-- Bound successive powers of the nonnegative offset from `x = 3/2`. -/
-theorem lro_pow_succ_le_half {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1 / 2) (n : ℕ) :
-    z ^ (n + 1) ≤ z ^ n * (1 / 2) := by
-  rw [pow_succ]
-  exact mul_le_mul_of_nonneg_left hz1 (pow_nonneg hz0 n)
 
 theorem lro_A_M1_lm_num {z : ℝ} (hz0 : 0 ≤ z) (_hz1 : z ≤ (1 / 2 : ℝ)) :
     (0 : ℝ) < 3698 / 2296875 * z ^ 9 + 2524057 / 1531250 * z ^ 8 + 12094033489 / 73500000

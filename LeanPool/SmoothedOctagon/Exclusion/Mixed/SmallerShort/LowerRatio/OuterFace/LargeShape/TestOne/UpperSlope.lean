@@ -9,7 +9,7 @@ Authors: The-Anh Vu-Le
 module
 
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.Residue
-import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.LowerSlope
+import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.OffsetPowers
 
 /-! # Test F₁ at the upper outer-face slope -/
 
