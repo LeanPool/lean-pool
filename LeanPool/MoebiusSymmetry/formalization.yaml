@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The sharp 4n bound for Möbius symmetries of real curves of bidegree (n, n)
+  description: 'Let C be an irreducible curve of bidegree (n, n), n ≥ 2, in P¹ × P¹
+    over the complex numbers, real for the structure (x, y) ↦ (ȳ, x̄), whose real
+    points lie on the sphere of fixed points (z, z̄). Let F be a finite group of Möbius
+    and anti-Möbius maps of the sphere preserving C, whose holomorphic part is cyclic
+    or dihedral. The project proves that F has order at most 4n. More precisely, if
+    N is the largest order of a holomorphic element of F, then |F| ≤ 4N when N ≤ n,
+    and when N > n the number N is even, N ≤ 2n − 2 and |F| ≤ 2N. The bound is sharp
+    in every degree: for every n ≥ 2 there are such a curve, with infinitely many
+    real points, and such a group, with dihedral holomorphic part of order 2n, for
+    which |F| = 4n. Preserving the curve is stated on the equation: the map sends
+    the equation to a nonzero multiple of itself. Polyhedral holomorphic parts are
+    outside the theorem. The library also proves that the explicit curve XⁿYⁿ − 2(Xⁿ
+    + Yⁿ) + 1 = 0 attains the bound. This is Theorem 4 and the existential consequence
+    of Theorem 8 of the author''s draft note, which is not refereed.'
+  authors:
+  - Carlo Perassi
+  license: MIT
+classification:
+  msc2020:
+  - 14H37
+  - 14P05
+  - 51B10
+sources:
+- title: The largest Möbius symmetry group of a real curve of bidegree (n,n) on the
+    ellipsoid (unpublished draft, 11 December 2026), Theorems 4 and 8
+  relationship: formalizes
+  id: https://github.com/carlok/moebius-symmetry-curves-lean/blob/94c90e7c2f41bcd662f0941bde7081ae32e28612/paper/moebius_symmetry_bound.pdf
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Carlo Perassi
+related_formalizations:
+- name: carlok/moebius-symmetry-curves-lean
+  id: https://github.com/carlok/moebius-symmetry-curves-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 94c90e7c2f41bcd662f0941bde7081ae32e28612.'
+- name: carlok/curve-symmetry-lean
+  id: https://github.com/carlok/curve-symmetry-lean
+  relationship: builds-on
+  note: 'The proof uses 48 of its modules at ad8d3945934cac8630ae5c7a1405dcdb0064ce64; 30 are imported
+    from LeanPool.SharpSymmetryBounds and 18 are vendored in this project.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MoebiusSymmetry.Main.sharp_four_n_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
