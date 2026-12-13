@@ -70,11 +70,22 @@ private lemma integrable_of_abs_le {μ : Measure ℝ} [IsFiniteMeasure μ] {f : 
   (integrable_const C).mono' hf.aestronglyMeasurable (Filter.Eventually.of_forall h)
 
 private lemma integrable_mul_of_abs_le {μ : Measure ℝ} (hμ : Integrable id μ) {f : ℝ → ℝ}
-    (hf : Continuous f) {C : ℝ} (h : ∀ x, |f x| ≤ C) : Integrable (fun x => x * f x) μ := by
-  refine (hμ.norm.const_mul C).mono' (continuous_id.mul hf).aestronglyMeasurable
-    (Filter.Eventually.of_forall fun x => ?_)
-  rw [Real.norm_eq_abs, abs_mul, id, Real.norm_eq_abs, mul_comm]
-  exact mul_le_mul_of_nonneg_right (h x) (abs_nonneg x)
+    (hf : Continuous f) {C : ℝ} (h : ∀ x, |f x| ≤ C) : Integrable (fun x => x * f x) μ :=
+  hμ.mul_bdd hf.aestronglyMeasurable (Filter.Eventually.of_forall fun x =>
+    by simpa only [Real.norm_eq_abs] using h x)
+
+private lemma abs_scaled_le {ε x C : ℝ} (hx : |x| ≤ 1) (hε : |ε| ≤ C) : |ε * x| ≤ C := by
+  rw [abs_mul]
+  exact (mul_le_of_le_one_right (abs_nonneg ε) hx).trans hε
+
+private lemma integral_mul_eq_of_scaled_stein {μ : Measure ℝ} {f df : ℝ → ℝ} {ε k : ℝ}
+    (hε : 0 < ε) (hf : Integrable (fun x => x * f x) μ) (hdf : Integrable df μ)
+    (h : ∫ x, ((ε * k) * df x - x * (ε * f x)) ∂μ = 0) :
+    ∫ x, x * f x ∂μ = k * ∫ x, df x ∂μ := by
+  simp only [mul_left_comm _ ε] at h
+  rw [integral_sub (hdf.const_mul _) (hf.const_mul _), integral_const_mul, integral_const_mul,
+    mul_assoc, ← mul_sub, mul_eq_zero_iff_left hε.ne'] at h
+  exact (sub_eq_zero.mp h).symm
 
 /-- `∫ g(x) e^{itx} dμ = ∫ g(x) cos(tx) dμ + i ∫ g(x) sin(tx) dμ`. -/
 private lemma integral_mul_exp_eq {μ : Measure ℝ} (g : ℝ → ℝ) (t : ℝ)
@@ -103,6 +114,14 @@ theorem eq_gaussianReal_of_integral_steinOperator {μ : Measure ℝ} [IsProbabil
     μ = gaussianReal 0 1 := by
   set m := min a (min b c) with hm
   have hm0 : 0 < m := lt_min ha (lt_min hb hc)
+  have integrableCos (t : ℝ) : Integrable (fun x => Real.cos (t * x)) μ :=
+    integrable_of_abs_le (by fun_prop) fun x => Real.abs_cos_le_one _
+  have integrableSin (t : ℝ) : Integrable (fun x => Real.sin (t * x)) μ :=
+    integrable_of_abs_le (by fun_prop) fun x => Real.abs_sin_le_one _
+  have integrableMulCos (t : ℝ) : Integrable (fun x => x * Real.cos (t * x)) μ :=
+    integrable_mul_of_abs_le hμ (by fun_prop) fun x => Real.abs_cos_le_one _
+  have integrableMulSin (t : ℝ) : Integrable (fun x => x * Real.sin (t * x)) μ :=
+    integrable_mul_of_abs_le hμ (by fun_prop) fun x => Real.abs_sin_le_one _
   -- the two Stein identities for `cos(t ·)` and `sin(t ·)`
   have key (t : ℝ) :
       ∫ x, x * Real.cos (t * x) ∂μ = -t * ∫ x, Real.sin (t * x) ∂μ ∧
@@ -110,13 +129,17 @@ theorem eq_gaussianReal_of_integral_steinOperator {μ : Measure ℝ} [IsProbabil
     set ε := m / (1 + t ^ 2) with hε
     have h1 : 0 < 1 + t ^ 2 := by positivity
     have hε0 : 0 < ε := div_pos hm0 h1
-    have hεa : ε ≤ a := (div_le_self hm0.le (by nlinarith)).trans (min_le_left _ _)
-    have hεb : ε * |t| ≤ b := by
+    have hεa : |ε| ≤ a := by
+      rw [abs_of_pos hε0]
+      exact (div_le_self hm0.le (by nlinarith)).trans (min_le_left _ _)
+    have hεb : |ε * t| ≤ b := by
+      rw [abs_mul, abs_of_pos hε0]
       have : ε * |t| ≤ m := by
         rw [hε, div_mul_eq_mul_div, div_le_iff₀ h1]
         nlinarith [sq_abs t, abs_nonneg t, sq_nonneg (|t| - 1)]
       exact this.trans ((min_le_right _ _).trans (min_le_left _ _))
-    have hεc : ε * t ^ 2 ≤ c := by
+    have hεc : |-(ε * t ^ 2)| ≤ c := by
+      rw [abs_neg, abs_of_nonneg (by positivity)]
       have : ε * t ^ 2 ≤ m := by
         rw [hε, div_mul_eq_mul_div, div_le_iff₀ h1]
         nlinarith
@@ -127,61 +150,28 @@ theorem eq_gaussianReal_of_integral_steinOperator {μ : Measure ℝ} [IsProbabil
     have hsin (x : ℝ) : HasDerivAt (fun x => Real.sin (t * x)) (Real.cos (t * x) * t) x := by
       exact ((Real.hasDerivAt_sin (t * x)).comp x
         ((hasDerivAt_id x).const_mul t)).congr_deriv (by simp)
-    have ic : Integrable (fun x => Real.cos (t * x)) μ :=
-      integrable_of_abs_le (by fun_prop) fun x => Real.abs_cos_le_one _
-    have is : Integrable (fun x => Real.sin (t * x)) μ :=
-      integrable_of_abs_le (by fun_prop) fun x => Real.abs_sin_le_one _
-    have ixc : Integrable (fun x => x * Real.cos (t * x)) μ :=
-      integrable_mul_of_abs_le hμ (by fun_prop) fun x => Real.abs_cos_le_one _
-    have ixs : Integrable (fun x => x * Real.sin (t * x)) μ :=
-      integrable_mul_of_abs_le hμ (by fun_prop) fun x => Real.abs_sin_le_one _
-    have habs {u v : ℝ} (hu : |u| ≤ 1) (hv : 0 ≤ v) : |v * u| ≤ v := by
-      rw [abs_mul, abs_of_nonneg hv]; exact mul_le_of_le_one_right hv hu
     -- `f = ε cos(t ·)`
     have m1 : ((fun x => ε * Real.cos (t * x)), (fun x => -(ε * t) * Real.sin (t * x)),
         (fun x => -(ε * t ^ 2) * Real.cos (t * x))) ∈ steinClass a b c := by
       refine ⟨fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩
       · convert (hcos x).const_mul ε using 1; ring
       · convert (hsin x).const_mul (-(ε * t)) using 1; ring
-      · exact (habs (Real.abs_cos_le_one _) hε0.le).trans hεa
-      · rw [abs_mul, abs_neg, abs_mul, abs_of_pos hε0]
-        exact (mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)).trans hεb
-      · rw [abs_mul, abs_neg, abs_of_nonneg (by positivity)]
-        exact (mul_le_of_le_one_right (by positivity) (Real.abs_cos_le_one _)).trans hεc
+      · exact abs_scaled_le (Real.abs_cos_le_one _) hεa
+      · exact abs_scaled_le (Real.abs_sin_le_one _) (by simpa only [abs_neg] using hεb)
+      · exact abs_scaled_le (Real.abs_cos_le_one _) hεc
     -- `f = ε sin(t ·)`
     have m2 : ((fun x => ε * Real.sin (t * x)), (fun x => ε * t * Real.cos (t * x)),
         (fun x => -(ε * t ^ 2) * Real.sin (t * x))) ∈ steinClass a b c := by
       refine ⟨fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩
       · convert (hsin x).const_mul ε using 1; ring
       · convert (hcos x).const_mul (ε * t) using 1; ring
-      · exact (habs (Real.abs_sin_le_one _) hε0.le).trans hεa
-      · rw [abs_mul, abs_mul, abs_of_pos hε0]
-        exact (mul_le_of_le_one_right (by positivity) (Real.abs_cos_le_one _)).trans hεb
-      · rw [abs_mul, abs_neg, abs_of_nonneg (by positivity)]
-        exact (mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)).trans hεc
-    have e1 := h _ m1
-    have e2 := h _ m2
-    rw [integral_sub ((is.const_mul _)) ((ixc.const_mul ε).congr (Filter.Eventually.of_forall
-      fun x => by simp only; ring)), integral_const_mul] at e1
-    rw [integral_sub ((ic.const_mul _)) ((ixs.const_mul ε).congr (Filter.Eventually.of_forall
-      fun x => by simp only; ring)), integral_const_mul] at e2
-    have r1 : ∫ x, x * (ε * Real.cos (t * x)) ∂μ = ε * ∫ x, x * Real.cos (t * x) ∂μ := by
-      rw [← integral_const_mul]; congr 1; funext x; ring
-    have r2 : ∫ x, x * (ε * Real.sin (t * x)) ∂μ = ε * ∫ x, x * Real.sin (t * x) ∂μ := by
-      rw [← integral_const_mul]; congr 1; funext x; ring
-    rw [r1] at e1
-    rw [r2] at e2
+      · exact abs_scaled_le (Real.abs_sin_le_one _) hεa
+      · exact abs_scaled_le (Real.abs_cos_le_one _) hεb
+      · exact abs_scaled_le (Real.abs_sin_le_one _) hεc
     constructor
-    · have : ε * (∫ x, x * Real.cos (t * x) ∂μ + t * ∫ x, Real.sin (t * x) ∂μ) = 0 := by
-        linear_combination -e1
-      rcases mul_eq_zero.1 this with h0 | h0
-      · exact absurd h0 hε0.ne'
-      · linarith
-    · have : ε * (t * ∫ x, Real.cos (t * x) ∂μ - ∫ x, x * Real.sin (t * x) ∂μ) = 0 := by
-        linear_combination e2
-      rcases mul_eq_zero.1 this with h0 | h0
-      · exact absurd h0 hε0.ne'
-      · linarith
+    · apply integral_mul_eq_of_scaled_stein hε0 (integrableMulCos t) (integrableSin t)
+      simpa only [mul_neg] using h _ m1
+    · exact integral_mul_eq_of_scaled_stein hε0 (integrableMulSin t) (integrableCos t) (h _ m2)
   -- the characteristic function solves `φ' = -t φ`
   have hL1 : MemLp id ((1 : ℕ) : ℝ≥0∞) μ := by
     rw [Nat.cast_one]; exact memLp_one_iff_integrable.2 hμ
@@ -190,17 +180,13 @@ theorem eq_gaussianReal_of_integral_steinOperator {μ : Measure ℝ} [IsProbabil
   have hφ (t : ℝ) : charFun μ t =
       ((∫ x, Real.cos (t * x) ∂μ : ℝ) : ℂ) + ((∫ x, Real.sin (t * x) ∂μ : ℝ) : ℂ) * I := by
     rw [charFun_apply_real]
-    have ic : Integrable (fun x => (1 : ℝ) * Real.cos (t * x)) μ :=
-      integrable_of_abs_le (by fun_prop) fun x => by simpa using Real.abs_cos_le_one (t * x)
-    have is : Integrable (fun x => (1 : ℝ) * Real.sin (t * x)) μ :=
-      integrable_of_abs_le (by fun_prop) fun x => by simpa using Real.abs_sin_le_one (t * x)
-    simpa using integral_mul_exp_eq (μ := μ) (fun _ => 1) t ic is
+    simpa using integral_mul_exp_eq (μ := μ) (fun _ => 1) t
+      ((integrableCos t).const_mul 1) ((integrableSin t).const_mul 1)
   have hderiv (t : ℝ) : deriv (charFun μ) t = -t * charFun μ t := by
     have h1 := iteratedDeriv_charFun (t := t) hL1
     rw [iteratedDeriv_one, pow_one] at h1
     have h2 := integral_mul_exp_eq (μ := μ) (fun x => x) t
-      (integrable_mul_of_abs_le hμ (by fun_prop) fun x => Real.abs_cos_le_one _)
-      (integrable_mul_of_abs_le hμ (by fun_prop) fun x => Real.abs_sin_le_one _)
+      (integrableMulCos t) (integrableMulSin t)
     simp only [pow_one] at h1
     rw [h1, h2, hφ t, (key t).1, (key t).2]
     push_cast
@@ -252,17 +238,17 @@ theorem integral_steinOperator_eq_zero_iff {μ : Measure ℝ} [IsProbabilityMeas
 variable `Y` is `𝒩(0, 1)` if and only if `E[f'(Y) - Y f(Y)] = 0` for every `(f, f', f'')` in
 `steinClass a b c` (any `a, b, c > 0`). -/
 theorem map_eq_gaussianReal_iff {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
-    [IsProbabilityMeasure P] {Y : Ω → ℝ} (hY : Measurable Y) (hYi : Integrable Y P) {a b c : ℝ}
+    [IsProbabilityMeasure P] {Y : Ω → ℝ} (hYi : Integrable Y P) {a b c : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     (∀ F ∈ steinClass a b c, ∫ ω, (F.2.1 (Y ω) - Y ω * F.1 (Y ω)) ∂P = 0) ↔
       P.map Y = gaussianReal 0 1 := by
   have hμ : Integrable id (P.map Y) := (integrable_map_measure
-    aestronglyMeasurable_id hY.aemeasurable).2 hYi
+    aestronglyMeasurable_id hYi.aemeasurable).2 hYi
   rw [← integral_steinOperator_eq_zero_iff hμ ha hb hc]
   refine forall₂_congr fun F hF => ?_
   have cf : Continuous F.1 := continuous_iff_continuousAt.2 fun x => (hF.1 x).continuousAt
   have cf' : Continuous F.2.1 :=
     continuous_iff_continuousAt.2 fun x => (hF.2.1 x).continuousAt
-  rw [integral_map hY.aemeasurable (by fun_prop)]
+  rw [integral_map hYi.aemeasurable (by fun_prop)]
 
 end ProbabilityTheory

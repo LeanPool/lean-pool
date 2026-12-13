@@ -264,7 +264,7 @@ status:
   - declaration: ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
   - declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
   - declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
-  - declaration: ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator
+  - declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
 automation:
   methods:
   - method: other

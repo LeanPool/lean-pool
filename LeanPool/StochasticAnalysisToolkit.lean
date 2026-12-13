@@ -77,7 +77,7 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure`,
   `ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity`,
   `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`,
-  `ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator`
+  `ProbabilityTheory.integral_steinOperator_eq_zero_iff`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/

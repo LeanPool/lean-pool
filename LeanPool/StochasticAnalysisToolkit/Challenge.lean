@@ -343,9 +343,8 @@ public theorem problem_infinitePi_poissonMeasure_equivalent_iff :
           Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i))) ↔ g = 1 :=
   sorry
 
-public theorem problem_eq_gaussianReal_of_integral_steinOperator :
+public theorem problem_integral_steinOperator_eq_zero_iff :
     ∀ {μ : Measure ℝ} [IsProbabilityMeasure μ] (_hμ : Integrable id μ) {a b c : ℝ}
-      (_ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c)
-      (_h : ∀ F ∈ steinClass a b c, ∫ x, (F.2.1 x - x * F.1 x) ∂μ = 0),
-      μ = gaussianReal 0 1 :=
+      (_ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c),
+      (∀ F ∈ steinClass a b c, ∫ x, (F.2.1 x - x * F.1 x) ∂μ = 0) ↔ μ = gaussianReal 0 1 :=
   sorry

@@ -85,7 +85,7 @@ main_declarations:
 - ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
 - ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
 - ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
-- ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator
+- ProbabilityTheory.integral_steinOperator_eq_zero_iff
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -350,10 +350,10 @@ main_results:
     ⊗ Po(m_i) are equivalent iff g = 1.
   source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948), 214–224,
     doi:10.2307/1969123.
-- declaration: ProbabilityTheory.eq_gaussianReal_of_integral_steinOperator
+- declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
   informal: A probability measure μ on ℝ with a finite first moment is the standard Gaussian law
-    if ∫ (f'(x) - x f(x)) dμ(x) = 0 for every twice differentiable f with |f| ≤ a, |f'| ≤ b and
-    |f''| ≤ c (any a, b, c > 0); the converse holds by Gaussian integration by parts.
+    if and only if ∫ (f'(x) - x f(x)) dμ(x) = 0 for every twice differentiable f with |f| ≤ a,
+    |f'| ≤ b and |f''| ≤ c, for any fixed a, b, c > 0.
   source_ref: C. Stein, A bound for the error in the normal approximation to the distribution of
     a sum of dependent random variables, Proc. Sixth Berkeley Symp. Math. Statist. Probab. 2
     (1972), 583–602; N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011),
