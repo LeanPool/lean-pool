@@ -5,8 +5,8 @@ summary: >-
   symmetric nonnegative conductances with total conductance at most Λ at each vertex, a
   nonnegative killing term k and a mass m > 0. If u solves m u + k u + Σ_y a(·,y)(u − u(y)) = f
   and ψ changes by at most 1 along every edge, then Σ (e^{μψ} u)² ≤ (2/m)² Σ (e^{μψ} f)² for
-  every μ ≥ 0 with Λ (cosh μ − 1) ≤ m/2. The rate arcosh(1 + m/(2Λ)), which gives equality, is
-  admissible, and it behaves like √(m/Λ) for small m/Λ. A pointwise bound
+  every μ ≥ 0 with Λ (cosh μ − 1) ≤ m/2. For Λ > 0, the rate arcosh(1 + m/(2Λ))
+  saturates this sufficient condition and behaves like √(m/Λ) for small m/Λ. A pointwise bound
   |u(x)| ≤ (2/m) e^{−μψ(x)} ‖e^{μψ} f‖₂ follows. Mathlib and Tau Ceti have no Combes–Thomas
   or Agmon estimate; the pool's Superdiffusion project has a continuous Agmon-type estimate
   for divergence-form operators on domains of ℝ^d.

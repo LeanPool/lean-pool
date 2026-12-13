@@ -38,9 +38,10 @@ every `μ ≥ 0` with `Λ (cosh μ - 1) ≤ m / 2`,
 
 `∑_x (e^{μ ψ x} u x)² ≤ (2/m)² ∑_x (e^{μ ψ x} f x)²`.
 
-So `u` decays like `e^{-μ ψ}` away from the support of `f`. The largest admissible rate is
-`μ = arcosh (1 + m / (2Λ))`, which is `≈ √(m/Λ)` for small `m/Λ`: the resolvent of the graph
-Laplacian at distance `m` below the spectrum decays at the rate `√(m/Λ)` in the graph distance.
+Taking `ψ` to vanish on the support of `f` gives decay in `ψ`. For `Λ > 0`, the largest
+rate satisfying the sufficient condition `Λ (cosh μ - 1) ≤ m / 2` is
+`μ = arcosh (1 + m / (2Λ))`, asymptotic to `√(m/Λ)` as `m/Λ` tends to zero from above.
+For `Λ = 0` the sufficient condition holds for every `μ ≥ 0`.
 
 The proof is the energy method behind the Combes–Thomas estimate: test the equation against
 `e^{2μψ} u` and write `w = e^{μψ} u`. For each pair `x, y`, with `δ = μ (ψ x - ψ y)`,
@@ -241,7 +242,7 @@ theorem abs_le_of_combesThomas {a : V → V → ℝ} (ha0 : ∀ x y, 0 ≤ a x y
         mul_le_mul_of_nonneg_left h1 (exp_pos _).le
     _ = _ := by ring
 
-/-- The largest rate allowed by `sum_sq_exp_mul_le`: `arcosh (1 + m/(2Λ))`. -/
+/-- For `Λ > 0`, the rate `arcosh (1 + m/(2Λ))` saturates the sufficient rate condition. -/
 def combesThomasRate (m Λ : ℝ) : ℝ := arcosh (1 + m / (2 * Λ))
 
 theorem combesThomasRate_nonneg {m Λ : ℝ} (hm : 0 ≤ m) (hΛ : 0 < Λ) :
