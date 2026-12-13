@@ -230,8 +230,9 @@ Only the two end charts have native histories. -/
 def faceDiagonalFrame (η : ℝ) : List FrameStep :=
   [.rotate 0 (Real.pi / 4), .boost 2 (-η), .rotate 0 (-(Real.pi / 4))]
 
-/-- A rest four-vector acquires equal positive-x and positive-y spatial coefficients
-for positive rapidity. The z component vanishes. -/
+/-- The transformed rest four-vector has equal x and y components proportional to its
+rest energy, and zero z component. Positive rapidity and positive rest energy
+give positive x and y components. -/
 theorem face_diagonal_frame_direction (η energy : ℝ) :
     (faceDiagonalFrame η).foldl (fun value step => step.apply value)
       (energy, fun _ => 0) =
