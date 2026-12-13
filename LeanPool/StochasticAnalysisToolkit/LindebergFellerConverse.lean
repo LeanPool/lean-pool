@@ -6,6 +6,7 @@ Authors: Michel Hua
 module
 
 public import TauCeti.Probability.CentralLimitTheorem.Lindeberg
+import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Probability.Independence.CharacteristicFunction
@@ -45,19 +46,20 @@ Lindeberg condition holds.
 
 ## Implementation notes
 
-The proof is the characteristic function argument found in Billingsley (Section 27, the converse
-to the Lindeberg theorem) and Durrett (Section 3.4). Write `φᵢ = φ_{X n i}(t)` and
-`wᵢ = φᵢ - 1`. The infinitesimality gives `maxᵢ ‖wᵢ‖ → 0` and `∑ᵢ ‖wᵢ‖ ≤ 2 t²`, so
+Billingsley's Example 28.4 gives the converse in the Gaussian case. The Lean proof uses
+the characteristic-function product approximation in equation (28.7). Write
+`φᵢ = φ_{X n i}(t)` and `wᵢ = φᵢ - 1`. Infinitesimality gives `maxᵢ ‖wᵢ‖ → 0` and
+`∑ᵢ ‖wᵢ‖ ≤ 2 t²`, so
 `‖∏ᵢ φᵢ - exp (∑ᵢ wᵢ)‖ ≤ ∑ᵢ ‖wᵢ‖² → 0`. Since `∏ᵢ φᵢ → exp (-t² / 2)`, taking norms gives
-`Re ∑ᵢ wᵢ → -t² / 2`, that is `∑ᵢ E[t² X n i ² / 2 - (1 - cos (t X n i))] → 0`. The integrand is
-nonnegative, and at least `(t² / 2 - 2 / ε²) X n i ²` where `ε ≤ |X n i|`. One value of `t`, with
-`t² / 2 - 2 / ε² ≥ 1`, suffices for each `ε`. No complex logarithm is needed.
+`Re ∑ᵢ wᵢ → -t² / 2`, that is `∑ᵢ E[t² X n i ² / 2 - (1 - cos (t X n i))] → 0`.
+The Lean proof then bounds the tails directly using the cosine. The integrand is nonnegative
+and at least `(t² / 2 - 2 / ε²) X n i ²` where `ε ≤ |X n i|`. One value of `t` with
+`t² / 2 - 2 / ε² ≥ 1` suffices for each `ε`.
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, Section 27.
-* R. Durrett, *Probability: Theory and Examples*, 5th ed., Cambridge University Press, 2019,
-  Section 3.4.
+* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, Section 28, equation (28.7)
+  and Example 28.4.
 * W. Feller, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung,
   *Mathematische Zeitschrift* 40 (1936), 521–559, doi:10.1007/BF01218878.
 -/
@@ -353,12 +355,8 @@ variable {Ω₀ : Type*} {mΩ₀ : MeasurableSpace Ω₀} {μ : Measure Ω₀} [
 theorem integral_zero_one_affine {B : Ω₀ → ℝ} (hB : Measurable B) (h01 : ∀ ω, B ω = 0 ∨ B ω = 1)
     {p : ℝ} (hp : μ[B] = p) (c d : ℝ) :
     ∫ ω, (B ω * c + (1 - B ω) * d) ∂μ = p * c + (1 - p) * d := by
-  have hi : Integrable B μ := Integrable.of_bound hB.aestronglyMeasurable 1
-    (ae_of_all _ fun ω ↦ by rcases h01 ω with h | h <;> simp [h])
-  have hi1 : Integrable (fun ω ↦ 1 - B ω) μ := (integrable_const 1).sub hi
-  rw [integral_add (hi.mul_const c) (hi1.mul_const d),
-    integral_mul_const, integral_mul_const, integral_sub (integrable_const 1) hi, hp]
-  simp
+  simpa [add_comm] using integral_comp_of_mem_zero_one hB h01 hp
+    (fun x ↦ x * c + (1 - x) * d)
 
 end Bernoulli
 
@@ -402,14 +400,11 @@ theorem tendstoInDistribution_sum_bernoulli_iff {ι : ℕ → Type*} [∀ n, Fin
         gcongr
         refine (abs_sub _ _).trans ?_
         rcases h01 n i ω with h | h <;> simp [h])
-  -- pointwise: `Z = B a (1 - p) + (1 - B) (-a p)`
-  have hpt n i ω (f : ℝ → ℝ) : f (Z n i ω) =
-      B n i ω * f (a n i * (1 - p n i)) + (1 - B n i ω) * f (-(a n i * p n i)) := by
-    rcases h01 n i ω with h | h <;> simp [hZ, h, mul_neg]
   have hint n i (f : ℝ → ℝ) : ∫ ω, f (Z n i ω) ∂(P n) =
-      p n i * f (a n i * (1 - p n i)) + (1 - p n i) * f (-(a n i * p n i)) := by
-    simp_rw [hpt n i _ f]
-    exact integral_zero_one_affine (hB n i) (h01 n i) (hp n i) _ _
+      (1 - p n i) * f (-(a n i * p n i)) + p n i * f (a n i * (1 - p n i)) := by
+    simpa only [hZ, zero_sub, mul_neg] using
+      integral_comp_of_mem_zero_one (hB n i) (h01 n i) (hp n i)
+        (fun x ↦ f (a n i * (x - p n i)))
   have hp0 n i : 0 ≤ p n i := by
     rw [← hp n i]
     exact integral_nonneg fun ω ↦ by rcases h01 n i ω with h | h <;> simp [h]

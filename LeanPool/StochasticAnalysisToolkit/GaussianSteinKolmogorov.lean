@@ -16,7 +16,8 @@ public import Mathlib.Analysis.Convex.Deriv
 For `z ∈ ℝ` and the test function `h_z = 1_{(-∞, z]}`, the Stein equation
 `f'(w) - w f(w) = h_z(w) - Φ(z)` of the standard Gaussian law has the solution
 `f_z(w) = (Φ(min w z) - Φ(w) Φ(z)) / φ(w)`, where `Φ` and `φ` are the standard Gaussian distribution
-function and density. It is `ProbabilityTheory.steinSolution` for `h_z`, but `h_z` is not
+function and density (Chen–Goldstein–Shao 2011, Section 2.1, equation (2.3)). It is
+`ProbabilityTheory.steinSolution` for `h_z`, but `h_z` is not
 Lipschitz, so the bounds of `LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz` do not
 apply: `f_z` is only piecewise `C¹`, and its derivative jumps by `-1` at `z`. Here `f_z'` is the
 function given by the Stein equation, `w f_z(w) + 1_{w ≤ z} - Φ(z)`, which is the derivative of

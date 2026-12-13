@@ -68,17 +68,18 @@ sources:
   relationship: formalizes
   authors:
   - William Feller
-  note: Necessity of the Lindeberg condition for infinitesimal triangular arrays, proved with
-    the characteristic function argument of Billingsley, Probability and Measure, Section 27.
+  note: Necessity of the Lindeberg condition for infinitesimal triangular arrays. The Lean proof uses
+    the product approximation in Billingsley, Probability and Measure, Section 28, equation (28.7),
+    and a direct cosine-tail estimate. Example 28.4 supplies the corresponding Gaussian characterization.
 - title: Quantitative de Jong theorems in any dimension
   id: https://doi.org/10.1214/16-EJP19
   relationship: formalizes
   authors:
   - Christian Döbler
   - Giovanni Peccati
-  note: The fourth-moment bound of Theorem 1.3 and its proof, for independent variables with
-    arbitrary laws, with the constant √(2/π) and the fourth-order remainder kept explicit. The
-    chaos condition and the vanishing of the high-order components of F² - 1 are hypotheses.
+  note: A resampling variant inspired by the proof of Theorem 1.3, for independent variables
+    with arbitrary laws. The Lean result uses an explicit fourth-order resampling remainder
+    and assumes the chaos condition and vanishing of the high-order components of F² − 1.
 - title: A lower bound for the critical probability in a certain percolation process
   id: https://doi.org/10.1017/S0305004100034241
   relationship: background
@@ -134,8 +135,8 @@ sources:
   - Louis H. Y. Chen
   - Larry Goldstein
   - Qi-Man Shao
-  note: The bounds on the Gaussian Stein solution use Lemma 2.4 for Lipschitz test functions
-    and Lemma 2.3 for the indicators 1_{(-∞, z]}.
+  note: Section 2.1, equation (2.3), gives the Gaussian Stein solution for 1_{(-∞, z]}. The bounds
+    use Lemma 2.3 for these indicators and Lemma 2.4 for Lipschitz test functions.
 - title: Information Divergences and Likelihood Ratios of Poisson Processes and Point Patterns
   id: https://doi.org/10.1109/TIT.2024.3472448
   relationship: formalizes

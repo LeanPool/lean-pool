@@ -59,22 +59,14 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 theorem abs_integral_sub_pow_le_of_zero_one [IsProbabilityMeasure μ] {Y : Ω → ℝ} (mY : Measurable Y)
     (h01 : ∀ ω, Y ω = 0 ∨ Y ω = 1) {r : ℝ} (hr : ∫ ω, Y ω ∂μ = r) {m : ℕ} (hm : 2 ≤ m) :
     |∫ ω, (Y ω - r) ^ m ∂μ| ≤ r := by
-  have hpt : ∀ ω, (Y ω - r) ^ m = ((1 - r) ^ m - (-r) ^ m) * Y ω + (-r) ^ m := fun ω => by
-    rcases h01 ω with h | h <;> simp [h]
-  have hY : Integrable Y μ := Integrable.of_bound mY.aestronglyMeasurable 1
-    (ae_of_all _ fun ω => by rcases h01 ω with h | h <;> simp [h])
   have hr0 : 0 ≤ r := hr ▸ integral_nonneg fun ω => by rcases h01 ω with h | h <;> simp [h]
   have hr1 : r ≤ 1 := by
     rw [← hr]
-    calc ∫ ω, Y ω ∂μ ≤ ∫ _, (1 : ℝ) ∂μ :=
-          integral_mono hY (integrable_const 1) fun ω => by rcases h01 ω with h | h <;> simp [h]
-      _ = 1 := by simp
-  simp_rw [hpt]
-  rw [integral_add (hY.const_mul _) (integrable_const _), integral_const_mul, hr,
-    integral_const, probReal_univ, one_smul]
-  have e : ((1 - r) ^ m - (-r) ^ m) * r + (-r) ^ m = r * (1 - r) ^ m + (1 - r) * (-r) ^ m := by
-    ring
-  rw [e]
+    refine (integral_mono_of_nonneg (ae_of_all _ fun ω => ?_) (integrable_const (1 : ℝ))
+      (ae_of_all _ fun ω => ?_)).trans (by simp)
+    · rcases h01 ω with h | h <;> simp [h]
+    · rcases h01 ω with h | h <;> simp [h]
+  rw [integral_comp_of_mem_zero_one mY h01 hr (fun x => (x - r) ^ m), zero_sub, add_comm]
   have h1 : (1 - r) ^ m ≤ 1 - r := pow_le_of_le_one (by linarith) (by linarith) (by omega)
   have h2 : |(-r) ^ m| ≤ r ^ 2 := by
     rw [abs_pow, abs_neg, abs_of_nonneg hr0]

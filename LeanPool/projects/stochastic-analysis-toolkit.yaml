@@ -373,8 +373,10 @@ main_results:
     distribution to a standard Gaussian, then for every ε > 0 the Lindeberg sum
     ∑_i E[X_{n,i}²; |X_{n,i}| ≥ ε] tends to 0.
   source_ref: W. Feller, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung,
-    Math. Z. 40 (1936), 521–559, doi:10.1007/BF01218878. The proof is the characteristic
-    function argument of P. Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 27.
+    Math. Z. 40 (1936), 521–559, doi:10.1007/BF01218878. The Lean proof uses the characteristic-function
+    product approximation in P. Billingsley, Probability and Measure, 3rd ed., Wiley, 1995,
+    Section 28, equation (28.7), and finishes the converse with a direct cosine-tail estimate.
+    Section 28, Example 28.4 gives the corresponding Gaussian characterization.
 - declaration: ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg
   informal: Under the same hypotheses on the array (independent centred square-integrable rows,
     row variances eventually summing to 1, max_i Var X_{n,i} → 0), the row sums converge in
@@ -390,21 +392,22 @@ main_results:
     |E h(F) - E h(N)| ≤ √(2/π) √((E[F⁴] - 3)/3 + R/(12k)) + √(R/(2k)), where N is standard
     Gaussian and R = ∑_a E E'[(F(x) - F(x^a))⁴], x^a being x with its a-th coordinate resampled.
   source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension,
-    Electron. J. Probab. 22 (2017), paper no. 2, doi:10.1214/16-EJP19, Theorem 1.3 and its
-    proof, here for arbitrary laws, with the constant √(2/π) and the remainder R kept explicit.
+    Electron. J. Probab. 22 (2017), paper no. 2, doi:10.1214/16-EJP19. The Lean result is a
+    resampling variant inspired by the proof of Theorem 1.3. It uses an explicit fourth-order
+    resampling remainder R and assumes that the components of F² − 1 above order 2k vanish.
 - declaration: ProbabilityTheory.steinSolution_indicator_Iic
   informal: The solution of the Gaussian Stein equation f'(w) - w f(w) = 1_{w ≤ z} - Φ(z) given
     by the standard formula is f_z(w) = (Φ(min(w, z)) - Φ(w) Φ(z)) / φ(w).
   source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's
-    Method, Springer, 2011, doi:10.1007/978-3-642-15007-4, Section 2.2.
+    Method, Springer, 2011, doi:10.1007/978-3-642-15007-4, Section 2.1, equation (2.3).
 - declaration: ProbabilityTheory.abs_steinKolmogorovDeriv_le
   informal: For all w and z, |f_z'(w)| ≤ 1, where f_z'(w) = w f_z(w) + 1_{w ≤ z} - Φ(z) is the
     derivative of f_z off z and its left derivative at z.
   source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's
     Method, Springer, 2011, doi:10.1007/978-3-642-15007-4, Lemma 2.3.
 - declaration: ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
-  informal: Gaussian deconvolution. Let U_k and V_k be independent on probability spaces that
-    may depend on k, with E[U_k²] ≤ 1 and E[V_k²] ≤ 1, and let a_k → a₀ and b_k → b₀ with
+  informal: Gaussian deconvolution. Let U_k and V_k be independent and square integrable on
+    probability spaces that may depend on k, with E[U_k²] ≤ 1 and E[V_k²] ≤ 1. Let a_k → a₀ and b_k → b₀ with
     a₀² + b₀² = 1 and b₀ ≠ 0. If U_k converges in distribution to N(0, 1) (or a₀ = 0) and
     a_k U_k + b_k V_k converges in distribution to N(0, 1), then V_k converges in distribution
     to N(0, 1).

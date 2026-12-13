@@ -58,16 +58,14 @@ theorem charFun_gaussianReal_zero_one (t : ℝ) :
 
 /-- `φ_{a U + b V}(t) = φ_U(a t) φ_V(b t)` for independent `U` and `V`. -/
 theorem charFun_map_mul_add_mul {Ω₀ : Type*} {m₀ : MeasurableSpace Ω₀} {P : Measure Ω₀}
-    [IsProbabilityMeasure P] {U V : Ω₀ → ℝ} (hU : Measurable U) (hV : Measurable V)
+    [IsFiniteMeasure P] {U V : Ω₀ → ℝ} (hU : AEMeasurable U P) (hV : AEMeasurable V P)
     (hUV : IndepFun U V P) (a b t : ℝ) :
     charFun (P.map fun ω => a * U ω + b * V ω) t =
       charFun (P.map U) (a * t) * charFun (P.map V) (b * t) := by
   have hind : IndepFun (fun ω => a * U ω) (fun ω => b * V ω) P :=
     hUV.comp (measurable_const_mul a) (measurable_const_mul b)
-  have h := IndepFun.charFun_map_fun_add_eq_mul (hU.const_mul a).aemeasurable
-    (hV.const_mul b).aemeasurable hind
-  rw [h, Pi.mul_apply, charFun_map_mul_comp hU.aemeasurable,
-    charFun_map_mul_comp hV.aemeasurable]
+  have h := IndepFun.charFun_map_fun_add_eq_mul (hU.const_mul a) (hV.const_mul b) hind
+  rw [h, Pi.mul_apply, charFun_map_mul_comp hU, charFun_map_mul_comp hV]
 
 variable {Ω : ℕ → Type*} {mΩ : ∀ k, MeasurableSpace (Ω k)} {μ : (k : ℕ) → Measure (Ω k)}
   [∀ k, IsProbabilityMeasure (μ k)]
@@ -99,20 +97,19 @@ theorem tendsto_charFun_mul_of_or {U : (k : ℕ) → Ω k → ℝ} (hU : ∀ k, 
 `a² + b² = 1`, `U k → N(0, 1)` unless `a = 0`, and `V k → N(0, 1)` unless `b = 0`, then
 `a U k + b V k → N(0, 1)`. -/
 theorem tendstoInDistribution_const_mul_add_const_mul {U V : (k : ℕ) → Ω k → ℝ}
-    (hUm : ∀ k, Measurable (U k)) (hVm : ∀ k, Measurable (V k))
+    (hUm : ∀ k, AEMeasurable (U k) (μ k)) (hVm : ∀ k, AEMeasurable (V k) (μ k))
     (hind : ∀ k, IndepFun (U k) (V k) (μ k)) {a b : ℝ} (hab : a ^ 2 + b ^ 2 = 1)
     (hU : a = 0 ∨ TendstoInDistribution U atTop id μ (gaussianReal 0 1))
     (hV : b = 0 ∨ TendstoInDistribution V atTop id μ (gaussianReal 0 1)) :
     TendstoInDistribution (fun k ω => a * U k ω + b * V k ω) atTop id μ (gaussianReal 0 1) := by
   refine (tendstoInDistribution_gaussian_iff_charFun
     (U := fun k ω => a * U k ω + b * V k ω) fun k =>
-    (((hUm k).const_mul a).add ((hVm k).const_mul b)).aemeasurable).2 fun t => ?_
+    ((hUm k).const_mul a).add ((hVm k).const_mul b)).2 fun t => ?_
   have e : ∀ k, charFun ((μ k).map fun ω => a * U k ω + b * V k ω) t =
       charFun ((μ k).map (U k)) (a * t) * charFun ((μ k).map (V k)) (b * t) := fun k =>
     charFun_map_mul_add_mul (hUm k) (hVm k) (hind k) a b t
   simp_rw [e]
-  have h := (tendsto_charFun_mul_of_or (fun k => (hUm k).aemeasurable) hU t).mul
-    (tendsto_charFun_mul_of_or (fun k => (hVm k).aemeasurable) hV t)
+  have h := (tendsto_charFun_mul_of_or hUm hU t).mul (tendsto_charFun_mul_of_or hVm hV t)
   convert h using 2
   rw [← Complex.exp_add]
   congr 1
@@ -124,23 +121,23 @@ theorem tendstoInDistribution_const_mul_add_const_mul {U V : (k : ℕ) → Ω k 
 `a² + b² = 1`, `b ≠ 0`, `U k → N(0, 1)` unless `a = 0`, and `a U k + b V k → N(0, 1)`, then
 `V k → N(0, 1)`. -/
 theorem tendstoInDistribution_gaussian_of_const_mul_add_const_mul {U V : (k : ℕ) → Ω k → ℝ}
-    (hUm : ∀ k, Measurable (U k)) (hVm : ∀ k, Measurable (V k))
+    (hUm : ∀ k, AEMeasurable (U k) (μ k)) (hVm : ∀ k, AEMeasurable (V k) (μ k))
     (hind : ∀ k, IndepFun (U k) (V k) (μ k)) {a b : ℝ} (hab : a ^ 2 + b ^ 2 = 1) (hb : b ≠ 0)
     (hU : a = 0 ∨ TendstoInDistribution U atTop id μ (gaussianReal 0 1))
     (hS : TendstoInDistribution (fun k ω => a * U k ω + b * V k ω) atTop id μ
       (gaussianReal 0 1)) :
     TendstoInDistribution V atTop id μ (gaussianReal 0 1) := by
-  refine (tendstoInDistribution_gaussian_iff_charFun fun k => (hVm k).aemeasurable).2 fun s => ?_
+  refine (tendstoInDistribution_gaussian_iff_charFun hVm).2 fun s => ?_
   set t := s / b
   have hts : b * t = s := by simp only [t]; field_simp
   have hSt := (tendstoInDistribution_gaussian_iff_charFun
     (U := fun k ω => a * U k ω + b * V k ω) fun k =>
-    (((hUm k).const_mul a).add ((hVm k).const_mul b)).aemeasurable).1 hS t
+    ((hUm k).const_mul a).add ((hVm k).const_mul b)).1 hS t
   have e : ∀ k, charFun ((μ k).map fun ω => a * U k ω + b * V k ω) t =
       charFun ((μ k).map (U k)) (a * t) * charFun ((μ k).map (V k)) (b * t) := fun k =>
     charFun_map_mul_add_mul (hUm k) (hVm k) (hind k) a b t
   simp_rw [e] at hSt
-  have hUt := tendsto_charFun_mul_of_or (fun k => (hUm k).aemeasurable) hU t
+  have hUt := tendsto_charFun_mul_of_or hUm hU t
   have hne : cexp (-(((a * t : ℝ) : ℂ) ^ 2 / 2)) ≠ 0 := Complex.exp_ne_zero _
   have hdiv := hSt.div hUt hne
   have hev : ∀ᶠ k in atTop, charFun ((μ k).map (U k)) (a * t) ≠ 0 :=
@@ -175,7 +172,6 @@ theorem integral_sq_mul_add_mul_le {Ω₀ : Type*} {m₀ : MeasurableSpace Ω₀
 /-- Varying coefficients `a k → a`, `b k → b` can be replaced by their limits when
 `E[U k ^ 2], E[V k ^ 2] ≤ 1`. -/
 theorem tendstoInDistribution_mul_add_mul_iff_const {U V : (k : ℕ) → Ω k → ℝ}
-    (hUm : ∀ k, Measurable (U k)) (hVm : ∀ k, Measurable (V k))
     (hU2 : ∀ k, MemLp (U k) 2 (μ k)) (hV2 : ∀ k, MemLp (V k) 2 (μ k))
     (hU1 : ∀ k, ∫ ω, U k ω ^ 2 ∂μ k ≤ 1) (hV1 : ∀ k, ∫ ω, V k ω ^ 2 ∂μ k ≤ 1)
     {a b : ℕ → ℝ} {a₀ b₀ : ℝ} (ha : Tendsto a atTop (𝓝 a₀)) (hb : Tendsto b atTop (𝓝 b₀)) :
@@ -185,9 +181,11 @@ theorem tendstoInDistribution_mul_add_mul_iff_const {U V : (k : ℕ) → Ω k �
         (gaussianReal 0 1) := by
   have he : ∀ k ω, a₀ * U k ω + b₀ * V k ω - (a k * U k ω + b k * V k ω) =
       (a₀ - a k) * U k ω + (b₀ - b k) * V k ω := fun k ω => by ring
+  have measurableSum (k : ℕ) (a b : ℝ) :
+      AEMeasurable (fun ω => a * U k ω + b * V k ω) (μ k) :=
+    (((hU2 k).const_mul a).add ((hV2 k).const_mul b)).aestronglyMeasurable.aemeasurable
   refine tendstoInDistribution_iff_of_integral_sq_sub
-    (fun k => (((hUm k).const_mul _).add ((hVm k).const_mul _)).aemeasurable)
-    (fun k => (((hUm k).const_mul _).add ((hVm k).const_mul _)).aemeasurable)
+    (fun k => measurableSum k (a k) (b k)) (fun k => measurableSum k a₀ b₀)
     (fun k => ?_) ?_
   · simp_rw [he]
     exact (((hU2 k).const_mul _).add ((hV2 k).const_mul _)).integrable_sq
@@ -205,7 +203,6 @@ theorem tendstoInDistribution_mul_add_mul_iff_const {U V : (k : ℕ) → Ω k �
 and `E[V k ^ 2] ≤ 1`, and `a k → a`, `b k → b` with `a² + b² = 1`. If `U k → N(0, 1)` unless
 `a = 0` and `V k → N(0, 1)` unless `b = 0`, then `a k U k + b k V k → N(0, 1)`. -/
 theorem tendstoInDistribution_mul_add_mul_gaussian {U V : (k : ℕ) → Ω k → ℝ}
-    (hUm : ∀ k, Measurable (U k)) (hVm : ∀ k, Measurable (V k))
     (hind : ∀ k, IndepFun (U k) (V k) (μ k))
     (hU2 : ∀ k, MemLp (U k) 2 (μ k)) (hV2 : ∀ k, MemLp (V k) 2 (μ k))
     (hU1 : ∀ k, ∫ ω, U k ω ^ 2 ∂μ k ≤ 1) (hV1 : ∀ k, ∫ ω, V k ω ^ 2 ∂μ k ≤ 1)
@@ -215,14 +212,15 @@ theorem tendstoInDistribution_mul_add_mul_gaussian {U V : (k : ℕ) → Ω k →
     (hV : b₀ = 0 ∨ TendstoInDistribution V atTop id μ (gaussianReal 0 1)) :
     TendstoInDistribution (fun k ω => a k * U k ω + b k * V k ω) atTop id μ
       (gaussianReal 0 1) :=
-  (tendstoInDistribution_mul_add_mul_iff_const hUm hVm hU2 hV2 hU1 hV1 ha hb).2
-    (tendstoInDistribution_const_mul_add_const_mul hUm hVm hind hab hU hV)
+  (tendstoInDistribution_mul_add_mul_iff_const hU2 hV2 hU1 hV1 ha hb).2
+    (tendstoInDistribution_const_mul_add_const_mul
+      (fun k => (hU2 k).aestronglyMeasurable.aemeasurable)
+      (fun k => (hV2 k).aestronglyMeasurable.aemeasurable) hind hab hU hV)
 
 /-- **Gaussian deconvolution.** Let `U k`, `V k` be independent with `E[U k ^ 2] ≤ 1` and
 `E[V k ^ 2] ≤ 1`, and `a k → a`, `b k → b` with `a² + b² = 1` and `b ≠ 0`. If `U k → N(0, 1)`
 unless `a = 0`, and `a k U k + b k V k → N(0, 1)`, then `V k → N(0, 1)`. -/
 theorem tendstoInDistribution_gaussian_of_mul_add_mul {U V : (k : ℕ) → Ω k → ℝ}
-    (hUm : ∀ k, Measurable (U k)) (hVm : ∀ k, Measurable (V k))
     (hind : ∀ k, IndepFun (U k) (V k) (μ k))
     (hU2 : ∀ k, MemLp (U k) 2 (μ k)) (hV2 : ∀ k, MemLp (V k) 2 (μ k))
     (hU1 : ∀ k, ∫ ω, U k ω ^ 2 ∂μ k ≤ 1) (hV1 : ∀ k, ∫ ω, V k ω ^ 2 ∂μ k ≤ 1)
@@ -232,7 +230,9 @@ theorem tendstoInDistribution_gaussian_of_mul_add_mul {U V : (k : ℕ) → Ω k 
     (hS : TendstoInDistribution (fun k ω => a k * U k ω + b k * V k ω) atTop id μ
       (gaussianReal 0 1)) :
     TendstoInDistribution V atTop id μ (gaussianReal 0 1) :=
-  tendstoInDistribution_gaussian_of_const_mul_add_const_mul hUm hVm hind hab hb₀ hU
-    ((tendstoInDistribution_mul_add_mul_iff_const hUm hVm hU2 hV2 hU1 hV1 ha hb).1 hS)
+  tendstoInDistribution_gaussian_of_const_mul_add_const_mul
+    (fun k => (hU2 k).aestronglyMeasurable.aemeasurable)
+    (fun k => (hV2 k).aestronglyMeasurable.aemeasurable) hind hab hb₀ hU
+    ((tendstoInDistribution_mul_add_mul_iff_const hU2 hV2 hU1 hV1 ha hb).1 hS)
 
 end ProbabilityTheory

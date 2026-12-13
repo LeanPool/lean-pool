@@ -50,9 +50,9 @@ Hoeffding components, is not proved here.
 ## Implementation notes
 
 The resampled point is `{a}.piecewise y x` for `y` drawn from `P` (`Finset.piecewise_singleton`),
-so that the lemmas of `HoeffdingDecompositionL2` on `condOn μ {a}` apply. Every integrand is a
-polynomial of degree at most `4` in `F(x)` and `F(x with x_a := z)` (or a function of linear
-growth of them), and is integrable by domination (`integrable_of_abs_le_sum_four`). The carré
+so that the lemmas of `HoeffdingDecompositionL2` on `condOn μ {a}` apply. The resampled difference
+lies in `L⁴`, which gives integrability of its square, absolute cube and fourth power. The mixed
+integrands are integrable by domination (`integrable_of_abs_le_sum_four`). The carré
 du champ bound uses the Hoeffding decomposition of `F² - 1`, whose components of order `> 2k`
 vanish, and its orthogonality (`integral_sum_mul_sum_hoeffding`); the identity
 `3 (s² - t²)² = 4 (s³ - t³)(s - t) - (s - t)⁴` turns `E[(F² - 1) L(F² - 1)]` into
@@ -132,13 +132,6 @@ theorem condOn_singleton_of_invariant {G : (∀ i, Ω i) → ℝ} {a : ι}
   simp only [condOn, apply_piecewise_singleton_of_invariant hG, integral_const, probReal_univ,
     one_smul]
 
-omit [DecidableEq ι] in
-/-- The first sample of a pair is a sample. -/
-theorem measurePreserving_fst_pi :
-    MeasurePreserving (fun z : (∀ i, Ω i) × (∀ i, Ω i) => z.1)
-      ((Measure.pi μ).prod (Measure.pi μ)) (Measure.pi μ) :=
-  measurePreserving_fst
-
 /-- **Integration by parts for the resampling of a coordinate**:
 `E ∫ (G - G^a)(H - H^a) = 2 (E[G H] - E[G E_a H])`, where `G^a` is `G` with its `a`-th coordinate
 resampled. -/
@@ -156,7 +149,7 @@ theorem integral_sub_mul_sub_resample (a : ι) {G H : (∀ i, Ω i) → ℝ}
   have hr : MeasurePreserving r (P.prod P) P := measurePreserving_piecewise_swap {a}
   have hGHm : AEStronglyMeasurable (fun x => G x * H x) P := hGH.aestronglyMeasurable
   have h1 : Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) => G z.1 * H z.1) (P.prod P) :=
-    measurePreserving_fst_pi.integrable_comp_of_integrable hGH
+    measurePreserving_fst.integrable_comp_of_integrable hGH
   have h4 : Integrable (fun z => G (r z) * H (r z)) (P.prod P) :=
     hr.integrable_comp_of_integrable hGH
   have e : (fun z : (∀ i, Ω i) × (∀ i, Ω i) => (G z.1 - G (r z)) * (H z.1 - H (r z))) =
@@ -164,7 +157,7 @@ theorem integral_sub_mul_sub_resample (a : ι) {G H : (∀ i, Ω i) → ℝ}
     funext z
     ring
   have i1 : ∫ z, G z.1 * H z.1 ∂P.prod P = ∫ x, G x * H x ∂P :=
-    integral_comp_of_measurePreserving (g := fun x => G x * H x) measurePreserving_fst_pi hGHm
+    integral_comp_of_measurePreserving (g := fun x => G x * H x) measurePreserving_fst hGHm
   have i4 : ∫ z, G (r z) * H (r z) ∂P.prod P = ∫ x, G x * H x ∂P :=
     integral_comp_of_measurePreserving (g := fun x => G x * H x) hr hGHm
   have i2 : ∫ z, G z.1 * H (r z) ∂P.prod P = ∫ x, G x * condOn μ {a} H x ∂P := by
@@ -348,7 +341,7 @@ theorem integrable_resample_of_abs_le {F : (∀ i, Ω i) → ℝ} (hFm : Measura
       ({a} : Finset ι).piecewise z.2 z.1) ((Measure.pi μ).prod (Measure.pi μ)) (Measure.pi μ) :=
     measurePreserving_piecewise_swap {a}
   have hu : MemLp (fun z : (∀ i, Ω i) × (∀ i, Ω i) => F z.1) 4
-      ((Measure.pi μ).prod (Measure.pi μ)) := hF4.comp_measurePreserving measurePreserving_fst_pi
+      ((Measure.pi μ).prod (Measure.pi μ)) := hF4.comp_measurePreserving measurePreserving_fst
   have hv : MemLp (fun z : (∀ i, Ω i) × (∀ i, Ω i) => F (({a} : Finset ι).piecewise z.2 z.1)) 4
       ((Measure.pi μ).prod (Measure.pi μ)) := hF4.comp_measurePreserving hr
   have hm : Measurable fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
@@ -357,6 +350,52 @@ theorem integrable_resample_of_abs_le {F : (∀ i, Ω i) → ℝ} (hFm : Measura
   refine integrable_of_abs_le_sum_four ![fun z => F z.1, fun z => F (({a} : Finset ι).piecewise
     z.2 z.1)] (fun j => by fin_cases j; exacts [hu, hv]) hm.aestronglyMeasurable C fun z => ?_
   simpa [Fin.sum_univ_two, add_assoc] using hb (F z.1) (F (({a} : Finset ι).piecewise z.2 z.1))
+
+
+/-- The difference of the original and resampled functionals is in `L⁴` on the product law. -/
+private theorem memLp_resample_sub {F : (∀ i, Ω i) → ℝ}
+    (hF4 : MemLp F 4 (Measure.pi μ)) (a : ι) :
+    MemLp (fun z : (∀ i, Ω i) × (∀ i, Ω i) => F z.1 - F (({a} : Finset ι).piecewise z.2 z.1))
+      4 ((Measure.pi μ).prod (Measure.pi μ)) :=
+  (hF4.comp_measurePreserving measurePreserving_fst).sub
+    (hF4.comp_measurePreserving (measurePreserving_piecewise_swap {a}))
+
+private theorem integrable_resample_sub_sq {F : (∀ i, Ω i) → ℝ}
+    (hF4 : MemLp F 4 (Measure.pi μ)) (a : ι) :
+    Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
+      (F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ^ 2)
+      ((Measure.pi μ).prod (Measure.pi μ)) :=
+  ((memLp_resample_sub hF4 a).mono_exponent (by norm_num : (2 : ENNReal) ≤ 4)).integrable_sq
+
+private theorem integrable_resample_sub_abs_cube {F : (∀ i, Ω i) → ℝ}
+    (hF4 : MemLp F 4 (Measure.pi μ)) (a : ι) :
+    Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
+      |F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)| ^ 3)
+      ((Measure.pi μ).prod (Measure.pi μ)) := by
+  have h3 := (memLp_resample_sub hF4 a).mono_exponent
+    (by norm_num : ((3 : ℕ) : ENNReal) ≤ 4)
+  simpa only [Real.norm_eq_abs] using h3.integrable_norm_pow'
+
+private theorem integrable_resample_sub_fourth {F : (∀ i, Ω i) → ℝ}
+    (hF4 : MemLp F 4 (Measure.pi μ)) (a : ι) :
+    Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
+      (F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ^ 4)
+      ((Measure.pi μ).prod (Measure.pi μ)) := by
+  have h4 : MemLp (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
+      F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ((4 : ℕ) : ENNReal)
+        ((Measure.pi μ).prod (Measure.pi μ)) := by
+    exact_mod_cast memLp_resample_sub hF4 a
+  simpa only [Real.norm_eq_abs, (show Even (4 : ℕ) from by decide).pow_abs] using
+    h4.integrable_norm_pow'
+
+omit [DecidableEq ι] in
+private theorem memLp_sq_sub_one {F : (∀ i, Ω i) → ℝ} (hFm : Measurable F)
+    (hF4 : MemLp F 4 (Measure.pi μ)) : MemLp (fun x => F x ^ 2 - 1) 2 (Measure.pi μ) := by
+  refine (memLp_two_iff_integrable_sq (by fun_prop)).2 ?_
+  exact integrable_comp_of_abs_le hFm hF4 (g := fun s => (s ^ 2 - 1) ^ 2) (by fun_prop) 3
+    fun s => by
+      rw [abs_of_nonneg (sq_nonneg _)]
+      nlinarith [sq_le_one_add_pow_four s, sq_nonneg s]
 
 end Resample
 
@@ -501,16 +540,10 @@ theorem integral_mul_gammaPi {F g : (∀ i, Ω i) → ℝ}
   refine Finset.sum_congr rfl fun a _ => ?_
   ring
 
-theorem integrable_gammaPi {F : (∀ i, Ω i) → ℝ} (hFm : Measurable F)
-    (hF4 : MemLp F 4 (Measure.pi μ)) : Integrable (gammaPi μ F) (Measure.pi μ) := by
-  have hi : ∀ a : ι, Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
-      (F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ^ 2)
-      ((Measure.pi μ).prod (Measure.pi μ)) := fun a =>
-    integrable_resample_of_abs_le (g := fun s t => (s - t) ^ 2) hFm hF4 a
-      (by fun_prop) 2 fun s t => by
-        rw [abs_of_nonneg (sq_nonneg _)]; exact sub_sq_le_one_add_pow_four s t
-  have := (integrable_finsetSum univ fun a _ => (hi a).integral_prod_left)
-  exact this.const_mul (1 / 2)
+theorem integrable_gammaPi {F : (∀ i, Ω i) → ℝ}
+    (hF4 : MemLp F 4 (Measure.pi μ)) : Integrable (gammaPi μ F) (Measure.pi μ) :=
+  (integrable_finsetSum univ fun a _ =>
+    (integrable_resample_sub_sq hF4 a).integral_prod_left).const_mul (1 / 2)
 
 /-- **Stein's bound for the resampling of one coordinate**: if `∑_a (F - E_a F) = k F`
 (`k ≥ 1`) and `F ∈ L⁴`, then for every `1`-Lipschitz `h`,
@@ -565,20 +598,12 @@ theorem abs_integral_sub_gaussianReal_le_pi {F : (∀ i, Ω i) → ℝ} (hFm : M
     have h5 : 0 ≤ t ^ 4 := by positivity
     nlinarith [abs_nonneg t, abs_nonneg (f 0), abs_nonneg s]
   -- integrability
-  have iF : Integrable F P := hF4.integrable (by norm_num)
   have ifF : Integrable (fun x => f (F x) * F x) P :=
     integrable_comp_of_abs_le hFm hF4 (g := fun s => f s * s) (by fun_prop) (4 * A) fun s => by
       nlinarith [hfmul s s]
   have if' : Integrable (fun x => f' (F x)) P :=
     integrable_comp_of_abs_le hFm hF4 hf'c L fun s => by
       nlinarith [hb s, pow_nonneg (sq_nonneg s) 2]
-  have ih : Integrable (fun x => h (F x)) P := by
-    refine integrable_comp_of_abs_le hFm hF4 hh.continuous (|h 0| + 1) fun s => ?_
-    have := hh.dist_le_mul s 0
-    simp only [Real.dist_eq, sub_zero, NNReal.coe_one, one_mul] at this
-    have h1 := abs_le_one_add_pow_four s
-    have h2 : 0 ≤ s ^ 4 := by positivity
-    nlinarith [abs_sub_abs_le_abs_sub (h s) (h 0), abs_nonneg (h 0)]
   have i2 : ∀ a : ι, Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
       f (F z.1) * F (({a} : Finset ι).piecewise z.2 z.1)) (P.prod P) := fun a =>
     integrable_resample_of_abs_le hFm hF4 a (g := fun s t => f s * t) (by fun_prop) (2 * A)
@@ -608,14 +633,8 @@ theorem abs_integral_sub_gaussianReal_le_pi {F : (∀ i, Ω i) → ℝ} (hFm : M
         have h4 : (s - t) ^ 2 * |s - t| = |s - t| ^ 3 := by rw [← sq_abs]; ring
         have h5 : 0 ≤ s ^ 4 + t ^ 4 := by positivity
         nlinarith [mul_le_mul_of_nonneg_right h1 (abs_nonneg (s - t))]
-  have ic : ∀ a : ι, Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
-      |F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)| ^ 3) (P.prod P) := fun a =>
-    integrable_resample_of_abs_le hFm hF4 a (g := fun s t => |s - t| ^ 3) (by fun_prop) 9
-      fun s t => by
-        rw [abs_of_nonneg (by positivity)]
-        have h5 : 0 ≤ s ^ 4 + t ^ 4 := by positivity
-        nlinarith [abs_pow_three_le_one_add_pow_four (s - t), sub_pow_four_le_one_add_pow_four s t]
-  have iΓ := integrable_gammaPi hFm hF4 (μ := μ)
+  have ic (a : ι) := integrable_resample_sub_abs_cube hF4 a
+  have iΓ := integrable_gammaPi hF4 (μ := μ)
   -- the integration by parts
   have hK : ∑ a, ∫ z, (f (F z.1) - f (F (({a} : Finset ι).piecewise z.2 z.1))) *
       (F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ∂P.prod P =
@@ -768,14 +787,7 @@ theorem integral_sq_numberOp_eq_sum_hoeffding {H : (∀ i, Ω i) → ℝ}
     conv_lhs => rw [← sum_hoeffding (μ := μ) H]
     simp [Finset.sum_apply]
   have hL := numberOp_ae_eq_sum_hoeffding (μ := μ) (hH.integrable one_le_two)
-  refine ⟨?_, ?_, fun q => ?_⟩
-  · have := integral_sum_mul_sum_hoeffding hH (fun _ => 1) (fun _ => 1)
-    simp only [one_mul] at this
-    rw [← this]
-    refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    dsimp only
-    rw [sq]
-    congr 1 <;> simpa using hHx x
+  refine ⟨integral_sq_eq_sum_hoeffding hH, ?_, fun q => ?_⟩
   · have := integral_sum_mul_sum_hoeffding hH (fun _ => 1) (fun S => (#S : ℝ))
     simp only [one_mul] at this
     rw [← this]
@@ -971,8 +983,7 @@ theorem integral_mul_numberOp_sq_sub_one {F : (∀ i, Ω i) → ℝ} (hFm : Meas
       pow_nonneg (sq_nonneg t) 2, mul_nonneg (sq_nonneg s) (sq_nonneg t)]
   have hA := sum_integral_sub_mul_sub_resample_eq_numberOp (μ := μ)
     (G := fun x => F x ^ 2 - 1) (H := fun x => F x ^ 2 - 1)
-    (integrable_comp_of_abs_le hFm hF4 (g := fun s => (s ^ 2 - 1) * (s ^ 2 - 1)) (by fun_prop)
-      6 fun s => by nlinarith [hb2 s s])
+    (by simpa only [pow_two] using (memLp_sq_sub_one hFm hF4).integrable_sq)
     (fun a => integrable_resample_of_abs_le hFm hF4 a
       (g := fun s t => (s ^ 2 - 1) * (t ^ 2 - 1)) (by fun_prop) 3 hb2)
     (fun a => integrable_resample_of_abs_le hFm hF4 a
@@ -997,11 +1008,7 @@ theorem integral_mul_numberOp_sq_sub_one {F : (∀ i, Ω i) → ℝ} (hFm : Meas
         have h2 := abs_pow_three_mul_le_one_add_pow_four t s
         rw [abs_le] at h1 h2 ⊢
         constructor <;> nlinarith [pow_nonneg (sq_nonneg s) 2, pow_nonneg (sq_nonneg t) 2]
-  have i4 : ∀ a : ι, Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
-      (F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ^ 4) (P.prod P) := fun a =>
-    integrable_resample_of_abs_le hFm hF4 a (g := fun s t => (s - t) ^ 4) (by fun_prop) 8
-      fun s t => by
-        rw [abs_of_nonneg (by positivity)]; exact sub_pow_four_le_one_add_pow_four s t
+  have i4 (a : ι) := integrable_resample_sub_fourth hF4 a
   have hC : ∀ a : ι, ∫ z, ((F z.1 ^ 2 - 1) - (F (({a} : Finset ι).piecewise z.2 z.1) ^ 2 - 1)) *
       ((F z.1 ^ 2 - 1) - (F (({a} : Finset ι).piecewise z.2 z.1) ^ 2 - 1)) ∂P.prod P =
       (4 * ∫ z, (F z.1 ^ 3 - F (({a} : Finset ι).piecewise z.2 z.1) ^ 3) *
@@ -1041,12 +1048,7 @@ theorem integral_one_sub_gammaPi_sq_le {F : (∀ i, Ω i) → ℝ} (hFm : Measur
   have iF4 : Integrable (fun x => F x ^ 4) P :=
     integrable_comp_of_abs_le hFm hF4 (g := fun s => s ^ 4) (by fun_prop) 1 fun s => by
       rw [abs_of_nonneg (by positivity), one_mul]; linarith
-  have hH : MemLp (fun x => F x ^ 2 - 1) 2 P := by
-    refine (memLp_two_iff_integrable_sq (by fun_prop)).2 ?_
-    exact integrable_comp_of_abs_le hFm hF4 (g := fun s => (s ^ 2 - 1) ^ 2) (by fun_prop) 3
-      fun s => by
-        rw [abs_of_nonneg (sq_nonneg _)]
-        nlinarith [sq_le_one_add_pow_four s, sq_nonneg s]
+  have hH := memLp_sq_sub_one hFm hF4
   have hq' : ∀ S : Finset ι, 2 * k < #S →
       ∫ x, hoeffding μ S (fun x => F x ^ 2 - 1) x ^ 2 ∂P = 0 := fun S hS => by
     rw [integral_congr_ae ((hq S hS).mono fun x hx => by rw [hx])]
@@ -1098,23 +1100,9 @@ theorem cubic_le_sqrt_remainderPi {F : (∀ i, Ω i) → ℝ} (hFm : Measurable 
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   have hsq := sum_integral_resample_sq hFm hF4 hL
   rw [h2, mul_one] at hsq
-  have i2 : ∀ a : ι, Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
-      (F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ^ 2) (P.prod P) := fun a =>
-    integrable_resample_of_abs_le (g := fun s t => (s - t) ^ 2) hFm hF4 a
-      (by fun_prop) 2 fun s t => by
-        rw [abs_of_nonneg (sq_nonneg _)]; exact sub_sq_le_one_add_pow_four s t
-  have i4 : ∀ a : ι, Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
-      (F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)) ^ 4) (P.prod P) := fun a =>
-    integrable_resample_of_abs_le hFm hF4 a (g := fun s t => (s - t) ^ 4) (by fun_prop) 8
-      fun s t => by
-        rw [abs_of_nonneg (by positivity)]; exact sub_pow_four_le_one_add_pow_four s t
-  have ic : ∀ a : ι, Integrable (fun z : (∀ i, Ω i) × (∀ i, Ω i) =>
-      |F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)| ^ 3) (P.prod P) := fun a =>
-    integrable_resample_of_abs_le hFm hF4 a (g := fun s t => |s - t| ^ 3) (by fun_prop) 9
-      fun s t => by
-        rw [abs_of_nonneg (by positivity)]
-        have h5 : 0 ≤ s ^ 4 + t ^ 4 := by positivity
-        nlinarith [abs_pow_three_le_one_add_pow_four (s - t), sub_pow_four_le_one_add_pow_four s t]
+  have i2 (a : ι) := integrable_resample_sub_sq hF4 a
+  have i4 (a : ι) := integrable_resample_sub_fourth hF4 a
+  have ic (a : ι) := integrable_resample_sub_abs_cube hF4 a
   have key : ∀ t : ℝ, 0 < t → 1 / (2 * k) * ∑ a, ∫ z,
       |F z.1 - F (({a} : Finset ι).piecewise z.2 z.1)| ^ 3 ∂P.prod P ≤
       t * (1 / 2) + remainderPi μ F / (4 * k) / t := by
@@ -1166,12 +1154,7 @@ theorem abs_integral_sub_gaussianReal_le_fourthMoment_pi {F : (∀ i, Ω i) → 
         remainderPi μ F / (12 * k)) + √(remainderPi μ F / (2 * k)) := by
   have h1 := abs_integral_sub_gaussianReal_le_pi hFm hF4 hk hL hh
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-  have hH : MemLp (fun x => F x ^ 2 - 1) 2 (Measure.pi μ) := by
-    refine (memLp_two_iff_integrable_sq (by fun_prop)).2 ?_
-    exact integrable_comp_of_abs_le hFm hF4 (g := fun s => (s ^ 2 - 1) ^ 2) (by fun_prop) 3
-      fun s => by
-        rw [abs_of_nonneg (sq_nonneg _)]
-        nlinarith [sq_le_one_add_pow_four s, sq_nonneg s]
+  have hH := memLp_sq_sub_one hFm hF4
   have hLH : MemLp (numberOp μ (fun x => F x ^ 2 - 1)) 2 (Measure.pi μ) := by
     unfold numberOp grad
     exact memLp_finsetSum' _ fun a _ => hH.sub (memLp_condOn one_le_two hH {a})

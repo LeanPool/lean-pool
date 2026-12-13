@@ -145,12 +145,6 @@ variable {Ω : ℕ → Type*} {mΩ : ∀ k, MeasurableSpace (Ω k)} {μ : (k : �
   {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {P' : Measure Ω'} [IsProbabilityMeasure P']
   {Y : Ω' → E}
 
-/-- Convergence in distribution passes to subsequences. -/
-theorem TendstoInDistribution.comp_subseq {X : (k : ℕ) → Ω k → E}
-    (h : TendstoInDistribution X atTop Y μ P') {ns : ℕ → ℕ} (hns : Tendsto ns atTop atTop) :
-    TendstoInDistribution (fun k => X (ns k)) atTop Y (fun k => μ (ns k)) P' :=
-  ⟨fun k => h.forall_aemeasurable (ns k), h.aemeasurable_limit, h.tendsto.comp hns⟩
-
 /-- **The subsequence principle for convergence in distribution**: if every subsequence has a
 further subsequence converging in distribution to `Y`, the whole sequence converges to `Y`. -/
 theorem tendstoInDistribution_of_subseq {X : (k : ℕ) → Ω k → E}

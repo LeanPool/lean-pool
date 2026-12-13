@@ -401,7 +401,6 @@ public theorem problem_abs_steinKolmogorovDeriv_le :
 public theorem problem_tendstoInDistribution_gaussian_of_mul_add_mul :
     ∀ {Ω : ℕ → Type*} {_mΩ : ∀ k, MeasurableSpace (Ω k)} {μ : (k : ℕ) → Measure (Ω k)}
       [∀ k, IsProbabilityMeasure (μ k)] {U V : (k : ℕ) → Ω k → ℝ}
-      (_hUm : ∀ k, Measurable (U k)) (_hVm : ∀ k, Measurable (V k))
       (_hind : ∀ k, IndepFun (U k) (V k) (μ k))
       (_hU2 : ∀ k, MemLp (U k) 2 (μ k)) (_hV2 : ∀ k, MemLp (V k) 2 (μ k))
       (_hU1 : ∀ k, ∫ ω, U k ω ^ 2 ∂μ k ≤ 1) (_hV1 : ∀ k, ∫ ω, V k ω ^ 2 ∂μ k ≤ 1)
