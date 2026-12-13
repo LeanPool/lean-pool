@@ -18,6 +18,7 @@ public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
@@ -62,7 +63,8 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw`,
   `ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding`,
   `ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub`,
-  `MeasureTheory.abs_measureReal_orthant_sub_le_sqrt`
+  `MeasureTheory.abs_measureReal_orthant_sub_le_sqrt`,
+  `MeasureTheory.abs_measureReal_convex_pi_sub_le`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/

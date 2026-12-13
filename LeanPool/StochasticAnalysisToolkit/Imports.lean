@@ -20,6 +20,7 @@ public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett

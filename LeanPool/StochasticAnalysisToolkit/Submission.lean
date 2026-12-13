@@ -15,6 +15,7 @@ public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
@@ -274,3 +275,13 @@ public theorem problem_abs_measureReal_orthant_sub_le_sqrt :
       |ν.real (Set.univ.pi fun i => Set.Iio (t i)) - μ.real (Set.univ.pi fun i => Set.Iio (t i))| ≤
         2 * √(2 * Fintype.card ι * C * δ) :=
   _root_.MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+
+public theorem problem_abs_measureReal_convex_pi_sub_le :
+    ∀ {ι : Type*} [Fintype ι] (m : ι → Measure ℝ) [∀ i, IsProbabilityMeasure (m i)]
+      (ν : Measure (ι → ℝ)) [IsProbabilityMeasure ν] {C δ : ℝ} (_hC : 0 ≤ C) (_hδ : 0 ≤ δ)
+      (_hm : ∀ i, m i ≤ ENNReal.ofReal C • volume)
+      (_hd : ∀ h : (ι → ℝ) → ℝ, LipschitzWith 1 h →
+        |∫ x, h x ∂ν - ∫ x, h x ∂(Measure.pi m)| ≤ δ)
+      {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
+      |ν.real K - (Measure.pi m).real K| ≤ 4 * Fintype.card ι * √(C * δ) :=
+  _root_.MeasureTheory.abs_measureReal_convex_pi_sub_le
