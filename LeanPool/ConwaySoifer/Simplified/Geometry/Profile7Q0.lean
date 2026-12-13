@@ -51,6 +51,52 @@ def profile7q0Point (s : ℝ) : Fin 4 → Point :=
   ![(1, 1), (1, (2 * s)), ((1 + ((-7 / 4) * s)), 1), (((1 / 10) + ((-9 / 50) * s)), ((9 / 10) +
       ((-81 / 50) * s)))]
 
+-- These support polynomials recur on several parameter intervals.
+private theorem squared_support_gap_east {s : ℝ} :
+    (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (1, 0) (profile7q0Point s 2)
+      (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (1, 0) := by
+  simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
+
+private theorem squared_support_gap_first_ray_points_230 {s : ℝ} :
+    (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
+      10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
+      (profile7q0Point s 2) (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
+      ((-181 / 50) * s)), ((19 / 5) * s)) := by
+  simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
+
+private theorem squared_support_gap_first_ray_points_210 {s : ℝ} :
+    (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
+      10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
+      (profile7q0Point s 2) (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
+      ((-181 / 50) * s)), ((19 / 5) * s)) := by
+  simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
+
+private theorem squared_support_gap_second_ray_points_210 {s : ℝ} :
+    ((9 / 100) + ((-38837 / 4000) * (s ^ 3)) + ((-2349 / 1000) * s) + ((242989 / 40000) *
+      (s ^ 2)) + ((299209 / 40000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-157 / 100) * s)), ((1
+      / 10) + ((81 / 50) * s))) (profile7q0Point s 2) (profile7q0Point s 1) (profile7q0Point s 0))
+      ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))) := by
+  simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
+
+private theorem squared_support_gap_second_ray_points_310 {s : ℝ} :
+    ((9 / 100) + ((-38837 / 4000) * (s ^ 3)) + ((-2349 / 1000) * s) + ((242989 / 40000) *
+      (s ^ 2)) + ((299209 / 40000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-157 / 100) * s)), ((1
+      / 10) + ((81 / 50) * s))) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s 0))
+      ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))) := by
+  simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
+
+private theorem squared_support_gap_last_ray {s : ℝ} :
+    (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (-1, 1) (profile7q0Point s 3)
+      (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (-1, 1) := by
+  simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
+
+private theorem squared_support_gap_first_ray_points_310 {s : ℝ} :
+    ((-1539 / 10000) + ((-408447 / 125000) * (s ^ 2)) + ((13239 / 3125) * s) + ((680724 /
+      78125) * (s ^ 3)) + ((239351841 / 6250000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 /
+      50) * s)), ((19 / 5) * s)) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s
+      0)) ^ 2 - normSq (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) := by
+  simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
+
 private theorem arithmeticBound0 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 40) - s) :
     0 < cross (1, 0) (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) := by
@@ -80,11 +126,7 @@ private theorem arithmeticBound1 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (1, 0) (profile7q0Point s 2)
-        (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (1, 0) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_east ▸ hp)
 
 private theorem arithmeticBound2 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 40) - s) :
@@ -109,13 +151,7 @@ private theorem arithmeticBound2 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
-        10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
-        (profile7q0Point s 2) (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
-        ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_230 ▸ hp)
 
 private theorem arithmeticBound3 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 40) - s) :
@@ -154,13 +190,7 @@ private theorem arithmeticBound4 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
-        10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
-        (profile7q0Point s 2) (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
-        ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_210 ▸ hp)
 
 private theorem arithmeticBound5 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 40) - s) :
@@ -187,13 +217,7 @@ private theorem arithmeticBound5 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((9 / 100) + ((-38837 / 4000) * (s ^ 3)) + ((-2349 / 1000) * s) + ((242989 / 40000) *
-        (s ^ 2)) + ((299209 / 40000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-157 / 100) * s)), ((1
-        / 10) + ((81 / 50) * s))) (profile7q0Point s 2) (profile7q0Point s 1) (profile7q0Point s 0))
-        ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_second_ray_points_210 ▸ hp)
 
 private theorem arithmeticBound6 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 40) - s) :
@@ -231,13 +255,7 @@ private theorem arithmeticBound7 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((9 / 100) + ((-38837 / 4000) * (s ^ 3)) + ((-2349 / 1000) * s) + ((242989 / 40000) *
-        (s ^ 2)) + ((299209 / 40000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-157 / 100) * s)), ((1
-        / 10) + ((81 / 50) * s))) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s 0))
-        ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_second_ray_points_310 ▸ hp)
 
 private theorem arithmeticBound8 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 40) - s) :
@@ -257,11 +275,7 @@ private theorem arithmeticBound8 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (-1, 1) (profile7q0Point s 3)
-        (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (-1, 1) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_last_ray ▸ hp)
 
 private theorem arithmeticBound9 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 40) ∧ 0 ≤ (3 / 80) - s) :
@@ -292,11 +306,7 @@ private theorem arithmeticBound10 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (1, 0) (profile7q0Point s 2)
-        (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (1, 0) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_east ▸ hp)
 
 private theorem arithmeticBound11 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 40) ∧ 0 ≤ (3 / 80) - s) :
@@ -321,13 +331,7 @@ private theorem arithmeticBound11 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
-        10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
-        (profile7q0Point s 2) (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
-        ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_230 ▸ hp)
 
 private theorem arithmeticBound12 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 40) ∧ 0 ≤ (3 / 80) - s) :
@@ -366,13 +370,7 @@ private theorem arithmeticBound13 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
-        10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
-        (profile7q0Point s 2) (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
-        ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_210 ▸ hp)
 
 private theorem arithmeticBound14 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 40) ∧ 0 ≤ (3 / 80) - s) :
@@ -399,13 +397,7 @@ private theorem arithmeticBound14 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((9 / 100) + ((-38837 / 4000) * (s ^ 3)) + ((-2349 / 1000) * s) + ((242989 / 40000) *
-        (s ^ 2)) + ((299209 / 40000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-157 / 100) * s)), ((1
-        / 10) + ((81 / 50) * s))) (profile7q0Point s 2) (profile7q0Point s 1) (profile7q0Point s 0))
-        ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_second_ray_points_210 ▸ hp)
 
 private theorem arithmeticBound15 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 40) ∧ 0 ≤ (3 / 80) - s) :
@@ -443,13 +435,7 @@ private theorem arithmeticBound16 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((9 / 100) + ((-38837 / 4000) * (s ^ 3)) + ((-2349 / 1000) * s) + ((242989 / 40000) *
-        (s ^ 2)) + ((299209 / 40000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-157 / 100) * s)), ((1
-        / 10) + ((81 / 50) * s))) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s 0))
-        ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_second_ray_points_310 ▸ hp)
 
 private theorem arithmeticBound17 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 40) ∧ 0 ≤ (3 / 80) - s) :
@@ -469,11 +455,7 @@ private theorem arithmeticBound17 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (-1, 1) (profile7q0Point s 3)
-        (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (-1, 1) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_last_ray ▸ hp)
 
 private theorem arithmeticBound18 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 80) ∧ 0 ≤ (13 / 320) - s) :
@@ -505,11 +487,7 @@ private theorem arithmeticBound19 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (1, 0) (profile7q0Point s 2)
-        (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (1, 0) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_east ▸ hp)
 
 private theorem arithmeticBound20 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 80) ∧ 0 ≤ (13 / 320) - s) :
@@ -543,8 +521,7 @@ private theorem arithmeticBound20 {s : ℝ}
         (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)),
         ((1 / 10) + ((81 / 50) * s))) := by
       simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (heq ▸ hp)
 
 private theorem arithmeticBound21 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 80) ∧ 0 ≤ (13 / 320) - s) :
@@ -583,13 +560,7 @@ private theorem arithmeticBound22 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((9 / 100) + ((-38837 / 4000) * (s ^ 3)) + ((-2349 / 1000) * s) + ((242989 / 40000) *
-        (s ^ 2)) + ((299209 / 40000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-157 / 100) * s)), ((1
-        / 10) + ((81 / 50) * s))) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s 0))
-        ^ 2 - normSq (((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_second_ray_points_310 ▸ hp)
 
 private theorem arithmeticBound23 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 80) ∧ 0 ≤ (13 / 320) - s) :
@@ -609,11 +580,7 @@ private theorem arithmeticBound23 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (-1, 1) (profile7q0Point s 3)
-        (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (-1, 1) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_last_ray ▸ hp)
 
 private theorem arithmeticBound24 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (13 / 320) ∧ 0 ≤ (7 / 160) - s) :
@@ -644,11 +611,7 @@ private theorem arithmeticBound25 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (1, 0) (profile7q0Point s 2)
-        (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (1, 0) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_east ▸ hp)
 
 private theorem arithmeticBound26 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (13 / 320) ∧ 0 ≤ (7 / 160) - s) :
@@ -673,13 +636,7 @@ private theorem arithmeticBound26 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
-        10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
-        (profile7q0Point s 2) (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
-        ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_230 ▸ hp)
 
 private theorem arithmeticBound27 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (13 / 320) ∧ 0 ≤ (7 / 160) - s) :
@@ -718,13 +675,7 @@ private theorem arithmeticBound28 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((-1539 / 10000) + ((-408447 / 125000) * (s ^ 2)) + ((13239 / 3125) * s) + ((680724 /
-        78125) * (s ^ 3)) + ((239351841 / 6250000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 /
-        50) * s)), ((19 / 5) * s)) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s
-        0)) ^ 2 - normSq (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_310 ▸ hp)
 
 private theorem arithmeticBound29 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (13 / 320) ∧ 0 ≤ (7 / 160) - s) :
@@ -744,11 +695,7 @@ private theorem arithmeticBound29 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (-1, 1) (profile7q0Point s 3)
-        (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (-1, 1) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_last_ray ▸ hp)
 
 private theorem arithmeticBound30 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 160) ∧ 0 ≤ (1 / 20) - s) :
@@ -779,11 +726,7 @@ private theorem arithmeticBound31 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (1, 0) (profile7q0Point s 2)
-        (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (1, 0) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_east ▸ hp)
 
 private theorem arithmeticBound32 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 160) ∧ 0 ≤ (1 / 20) - s) :
@@ -808,13 +751,7 @@ private theorem arithmeticBound32 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
-        10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
-        (profile7q0Point s 2) (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
-        ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_230 ▸ hp)
 
 private theorem arithmeticBound33 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 160) ∧ 0 ≤ (1 / 20) - s) :
@@ -853,13 +790,7 @@ private theorem arithmeticBound34 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((-1539 / 10000) + ((-408447 / 125000) * (s ^ 2)) + ((13239 / 3125) * s) + ((680724 /
-        78125) * (s ^ 3)) + ((239351841 / 6250000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 /
-        50) * s)), ((19 / 5) * s)) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s
-        0)) ^ 2 - normSq (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_310 ▸ hp)
 
 private theorem arithmeticBound35 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 160) ∧ 0 ≤ (1 / 20) - s) :
@@ -879,11 +810,7 @@ private theorem arithmeticBound35 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (-1, 1) (profile7q0Point s 3)
-        (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (-1, 1) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_last_ray ▸ hp)
 
 private theorem arithmeticBound36 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 20) ∧ 0 ≤ (1 / 10) - s) :
@@ -914,11 +841,7 @@ private theorem arithmeticBound37 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (1, 0) (profile7q0Point s 2)
-        (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (1, 0) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_east ▸ hp)
 
 private theorem arithmeticBound38 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 20) ∧ 0 ≤ (1 / 10) - s) :
@@ -943,13 +866,7 @@ private theorem arithmeticBound38 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((-50949 / 2500) * (s ^ 3)) + ((9 / 50) * s) + ((79 / 500) * (s ^ 2)) + ((395641 /
-        10000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s))
-        (profile7q0Point s 2) (profile7q0Point s 3) (profile7q0Point s 0)) ^ 2 - normSq (((9 / 10) +
-        ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_230 ▸ hp)
 
 private theorem arithmeticBound39 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 20) ∧ 0 ≤ (1 / 10) - s) :
@@ -988,13 +905,7 @@ private theorem arithmeticBound40 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : ((-1539 / 10000) + ((-408447 / 125000) * (s ^ 2)) + ((13239 / 3125) * s) + ((680724 /
-        78125) * (s ^ 3)) + ((239351841 / 6250000) * (s ^ 4))) = (supportNum (((9 / 10) + ((-181 /
-        50) * s)), ((19 / 5) * s)) (profile7q0Point s 3) (profile7q0Point s 1) (profile7q0Point s
-        0)) ^ 2 - normSq (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_first_ray_points_310 ▸ hp)
 
 private theorem arithmeticBound41 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 20) ∧ 0 ≤ (1 / 10) - s) :
@@ -1014,11 +925,25 @@ private theorem arithmeticBound41 {s : ℝ}
         ring
       rw [heq]
       positivity
-    have heq : (((18 / 5) * s) + ((81 / 25) * (s ^ 2))) = (supportNum (-1, 1) (profile7q0Point s 3)
-        (profile7q0Point s 1) (profile7q0Point s 0)) ^ 2 - normSq (-1, 1) := by
-      simp [profile7q0Point, supportNum, cross, rot, normSq]; ring
-    rw [heq] at hp
-    linarith
+    exact sub_nonneg.mp (squared_support_gap_last_ray ▸ hp)
+
+private theorem profile_cone_end {Q : EquilateralTriangle} {u v : Point}
+    (cone : ConeBound Q u v) : SupportBound Q v := by
+  obtain ⟨p₀, h₀, p₁, h₁, p₂, h₂, _, hv⟩ := cone
+  exact ⟨p₀, h₀, p₁, h₁, p₂, h₂, hv⟩
+
+private theorem profile_bound_of_two_cones {Q : EquilateralTriangle} {u : Point}
+    (hq : 0 < Q.side) (start : 0 < cross (1, 0) u) (first : ConeBound Q (1, 0) u)
+    (finish : 0 < cross u (-1, 1)) (last : ConeBound Q u (-1, 1)) : 1 ≤ Q.side :=
+  one_le_side_of_fan hq (vs := [u, (-1, 1)])
+    ⟨start, first, finish, last, by norm_num [rot, eastDir], profile_cone_end last⟩
+
+private theorem profile_bound_of_three_cones {Q : EquilateralTriangle} {u v : Point}
+    (hq : 0 < Q.side) (start : 0 < cross (1, 0) u) (first : ConeBound Q (1, 0) u)
+    (middle : 0 < cross u v) (second : ConeBound Q u v)
+    (finish : 0 < cross v (-1, 1)) (last : ConeBound Q v (-1, 1)) : 1 ≤ Q.side :=
+  one_le_side_of_fan hq (vs := [u, v, (-1, 1)])
+    ⟨start, first, middle, second, finish, last, by norm_num [rot, eastDir], profile_cone_end last⟩
 
 theorem profile7q0_obstruction {Q : EquilateralTriangle} {s : ℝ}
     (hs0 : 0 < s) (hs : s ≤ (1 / 10)) (hq : 0 < Q.side)
@@ -1049,12 +974,7 @@ theorem profile7q0_obstruction {Q : EquilateralTriangle} {s : ℝ}
           :=
         ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0,
             hb2_0, hb2_1⟩
-      have hend : SupportBound Q (-1, 1) :=
-        ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0,
-            hb2_1⟩
-      apply one_le_side_of_fan hq (vs := [(((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)), (((9 /
-          10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))), (-1, 1)])
-      exact ⟨hd0, hc0, hd1, hc1, hd2, hc2, by norm_num [rot, eastDir], hend⟩
+      exact profile_bound_of_three_cones hq hd0 hc0 hd1 hc1 hd2 hc2
     · by_cases hsplit : s ≤ (3 / 80)
       · have hl : 0 ≤ s - (1 / 40) := by
           linarith
@@ -1080,12 +1000,7 @@ theorem profile7q0_obstruction {Q : EquilateralTriangle} {s : ℝ}
             1) :=
           ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0,
               hb2_0, hb2_1⟩
-        have hend : SupportBound Q (-1, 1) :=
-          ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0,
-              hb2_1⟩
-        apply one_le_side_of_fan hq (vs := [(((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)), (((9 /
-            10) + ((-157 / 100) * s)), ((1 / 10) + ((81 / 50) * s))), (-1, 1)])
-        exact ⟨hd0, hc0, hd1, hc1, hd2, hc2, by norm_num [rot, eastDir], hend⟩
+        exact profile_bound_of_three_cones hq hd0 hc0 hd1 hc1 hd2 hc2
       · by_cases hsplit : s ≤ (7 / 160)
         · by_cases hsplit : s ≤ (13 / 320)
           · have hl : 0 ≤ s - (3 / 80) := by
@@ -1106,12 +1021,7 @@ theorem profile7q0_obstruction {Q : EquilateralTriangle} {s : ℝ}
                 (-1, 1) :=
               ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts
                   0, hb1_0, hb1_1⟩
-            have hend : SupportBound Q (-1, 1) :=
-              ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts
-                  0, hb1_1⟩
-            apply one_le_side_of_fan hq (vs := [(((9 / 10) + ((-157 / 100) * s)), ((1 / 10) + ((81 /
-                50) * s))), (-1, 1)])
-            exact ⟨hd0, hc0, hd1, hc1, by norm_num [rot, eastDir], hend⟩
+            exact profile_bound_of_two_cones hq hd0 hc0 hd1 hc1
           · have hl : 0 ≤ s - (13 / 320) := by
               linarith
             have hh : 0 ≤ (7 / 160) - s := by
@@ -1128,12 +1038,7 @@ theorem profile7q0_obstruction {Q : EquilateralTriangle} {s : ℝ}
             have hc1 : ConeBound Q (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) (-1, 1) :=
               ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts
                   0, hb1_0, hb1_1⟩
-            have hend : SupportBound Q (-1, 1) :=
-              ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts
-                  0, hb1_1⟩
-            apply one_le_side_of_fan hq (vs := [(((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)),
-                (-1, 1)])
-            exact ⟨hd0, hc0, hd1, hc1, by norm_num [rot, eastDir], hend⟩
+            exact profile_bound_of_two_cones hq hd0 hc0 hd1 hc1
         · have hl : 0 ≤ s - (7 / 160) := by
             linarith
           have hh : 0 ≤ (1 / 20) - s := by
@@ -1150,12 +1055,7 @@ theorem profile7q0_obstruction {Q : EquilateralTriangle} {s : ℝ}
           have hc1 : ConeBound Q (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) (-1, 1) :=
             ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0,
                 hb1_0, hb1_1⟩
-          have hend : SupportBound Q (-1, 1) :=
-            ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0,
-                hb1_1⟩
-          apply one_le_side_of_fan hq (vs := [(((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)), (-1,
-              1)])
-          exact ⟨hd0, hc0, hd1, hc1, by norm_num [rot, eastDir], hend⟩
+          exact profile_bound_of_two_cones hq hd0 hc0 hd1 hc1
   · have hl : 0 ≤ s - (1 / 20) := by
       linarith
     have hh : 0 ≤ (1 / 10) - s := by
@@ -1172,9 +1072,6 @@ theorem profile7q0_obstruction {Q : EquilateralTriangle} {s : ℝ}
     have hc1 : ConeBound Q (((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)) (-1, 1) :=
       ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0, hb1_0,
           hb1_1⟩
-    have hend : SupportBound Q (-1, 1) :=
-      ⟨profile7q0Point s 3, hpts 3, profile7q0Point s 1, hpts 1, profile7q0Point s 0, hpts 0, hb1_1⟩
-    apply one_le_side_of_fan hq (vs := [(((9 / 10) + ((-181 / 50) * s)), ((19 / 5) * s)), (-1, 1)])
-    exact ⟨hd0, hc0, hd1, hc1, by norm_num [rot, eastDir], hend⟩
+    exact profile_bound_of_two_cones hq hd0 hc0 hd1 hc1
 
 end ConwaySoifer.Simplified

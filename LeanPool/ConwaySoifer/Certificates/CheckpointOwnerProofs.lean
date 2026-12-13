@@ -41,6 +41,21 @@ theorem Model.ext_checkpoint_owners (M N : Model)
   Model.ext_fields M N (fun owner => (fields owner).1)
     (fun owner => (fields owner).2.1) (fun owner => (fields owner).2.2)
 
+/-- Reconstruct a checkpoint model from point, cap, and flag checks on its owners.
+
+Using `List.finRange` retains the enumeration used by `fin_cases`, so each field
+check has the same owner order and the same auxiliary equality statements. -/
+theorem Model.ext_checkpoint_field_checks (M N : Model)
+    (points : List.Forall (fun owner => M.B owner = N.B owner) (List.finRange 10))
+    (caps : List.Forall (fun owner => M.caps owner = N.caps owner) (List.finRange 10))
+    (flags : List.Forall (fun owner => M.ord owner = N.ord owner) (List.finRange 10)) :
+    M = N := by
+  have check {predicate : Fin 10 → Prop}
+      (checks : List.Forall predicate (List.finRange 10)) (owner : Fin 10) :
+      predicate owner :=
+    List.forall_iff_forall_mem.mp checks owner (List.mem_finRange owner)
+  exact Model.ext_fields M N (check points) (check caps) (check flags)
+
 public meta section
 
 open Lean Elab Tactic

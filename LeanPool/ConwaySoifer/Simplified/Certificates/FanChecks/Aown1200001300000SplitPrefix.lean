@@ -135,26 +135,30 @@ theorem checkedReplayFanForExcluded7_0
     · decide
     · decide
     · decide
-    · simp only [ExclusionHint.check, FanWitness.check, tail0,
-        Bool.and_eq_true, and_true]
-      repeat' apply And.intro
-      all_goals decide
+    · as_aux_lemma =>
+        simp only [ExclusionHint.check, FanWitness.check, tail0,
+          Bool.and_eq_true, and_true]
+        repeat' apply And.intro
+        all_goals decide
     · refine split_check_of_checks ?_ ?_ ?_ ?_ ?_
       · decide
       · decide
       · decide
-      · simp only [ExclusionHint.check, FanWitness.check, tail1,
-          Bool.and_eq_true, and_true]
-        repeat' apply And.intro
-        all_goals decide
-      · simp only [ExclusionHint.check, FanWitness.check, tail2,
-          Bool.and_eq_true, and_true]
-        repeat' apply And.intro
-        all_goals decide
-  · simp only [ExclusionHint.check, FanWitness.check, tail3,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+      · as_aux_lemma =>
+          simp only [ExclusionHint.check, FanWitness.check, tail1,
+            Bool.and_eq_true, and_true]
+          repeat' apply And.intro
+          all_goals decide
+      · as_aux_lemma =>
+          simp only [ExclusionHint.check, FanWitness.check, tail2,
+            Bool.and_eq_true, and_true]
+          repeat' apply And.intro
+          all_goals decide
+  · as_aux_lemma =>
+      simp only [ExclusionHint.check, FanWitness.check, tail3,
+        Bool.and_eq_true, and_true]
+      repeat' apply And.intro
+      all_goals decide
 
 end Aown120000130000
 end ConwaySoifer.Simplified.Certificates
