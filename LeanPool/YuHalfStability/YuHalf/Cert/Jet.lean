@@ -19,9 +19,11 @@ A normalized Taylor jet represents `[f(x), f'(x), f''(x)/2!, ..., f^(K)(x)/K!]`:
 * `Jet2`: order `K = 2` (`(c0, c1, c2)`), used for `G_jet`, `psi_jet`, and order-1 monotonicity checks.
 * `Jet4`: order `K = 4` (`(c0, c1, c2, c3, c4)`), used for `G_taylor(..., order=4)` in Check 2 Region 4a.
 
-All operations (`const`, `var`, `add`, `neg`, `sub`, `scale`, `mul`, `div`, `sqrt`) match `tj_mul`, `tj_div`,
-and `tj_sqrt` in `refs/adel_090_1_gm/cert_yu_gm_arb.py` (lines 209–242) verbatim. Their soundness against
-`ContDiffAt ℝ K` and `iteratedDeriv k f x / k!` is proved once in `YuHalf/Cert/JetSound.lean`.
+The multiplication, division and square-root rules follow `tj_mul`, `tj_div` and `tj_sqrt` in
+`yu_gm_090_1_bundle/cert_yu_gm_arb.py` (lines 209–242) from the
+[released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
+`YuHalf/Cert/JetSound.lean` proves soundness against `ContDiffAt ℝ K` and
+`iteratedDeriv k f x / k!`.
 -/
 
 @[expose] public section

@@ -15,7 +15,10 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.KernelEval
 
 Pure Lean 4 core (`YuHalf.Cert.KernelEval` only — zero Mathlib imports).
 Implements the exact region-by-region domain partition and positivity evaluators for Check 2
-across all 19 bands (`refs/adel_090_1_gm/cert_yu_gm_arb.py`, lines 766–1460):
+across all 19 bands. The reference implementation is
+`yu_gm_090_1_bundle/cert_yu_gm_arb.py` (lines 766–1469) from the
+[released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
+
 * **Region 1 (`checkReg1`)**: Corner `0 ≤ p₀ ≤ p₁ ≤ 1/256`.
 * **Region 2 (`checkReg2Leaf`)**: Polar quadrant `63/64 ≤ p₀ ≤ p₁ ≤ 1` (`r ∈ [0, 1]`, `t₀ ∈ [0, 1/8]`).
 * **Region 3a/3b (`checkReg3aSmoothLeaf`, `checkReg3aQuadLeaf`, `checkReg3bQuadLeaf`)**:

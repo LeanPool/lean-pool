@@ -17,10 +17,11 @@ public import LeanPool.YuHalfStability.QStab.Stage2.Theorem91
 
 Combines:
 * Stage 1 (`|ρ| ≤ 1/4`, `QStab.Stage1.Assembly`): `boolean_quarter_ineq`, `boolean_quarter_eq`;
-* Section 10 extended continuation (`1/4 ≤ |ρ| ≤ 27/50`, `QStab.Stage2.Cont.Theorem`):
-`Cont.flow_ineq`, `Cont.flow_eq`;
-* Section 9 dimension induction (`13/25 ≤ |ρ| ≤ R_old`, `QStab.Stage2.Theorem91`):
-`Sec9.boolean_section9_ineq`, `Sec9.boolean_section9_eq`;
+* Semigroup continuation (`1/4 ≤ |ρ| ≤ 27/50`), [Section 4.3](https://arxiv.org/html/2612.11578v1#S4.SS3) and
+  [Appendix D](https://arxiv.org/html/2612.11578v1#A4). The Lean results are `Cont.flow_ineq` and `Cont.flow_eq`.
+* Dimension induction (`13/25 ≤ |ρ| ≤ R_old`), [Section 4.4](https://arxiv.org/html/2612.11578v1#S4.SS4) and
+  [Appendix E](https://arxiv.org/html/2612.11578v1#A5). The Lean results are `Sec9.boolean_section9_ineq` and
+  `Sec9.boolean_section9_eq`.
 * `spec_of_boolean` (`QStab.Stage1.Assembly`) to lift from balanced Boolean functions to balanced
 bounded functions `[-1, 1]` on `Fin N → Bool`.
 

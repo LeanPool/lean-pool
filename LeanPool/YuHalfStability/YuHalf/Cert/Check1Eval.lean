@@ -15,8 +15,10 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.ProfileEval
 # `YuHalf.Cert.Check1Eval`: Check 1 Pure-Core Verifier (`S_iso`, Curvature, Small-`x` & Half-Collar)
 
 Pure Lean 4 core (`YuHalf.Cert.KernelEval` and `YuHalf.Cert.ProfileEval` only — zero Mathlib imports,
-zero external data). Implements `check1All : Bool`, matching `run_check1()` in
-`refs/adel_090_1_gm/cert_yu_gm_arb.py` (lines 660–751):
+zero external data). `check1All` follows `run_check1()` (lines 660–760) in
+`yu_gm_090_1_bundle/cert_yu_gm_arb.py` from the
+[released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
+
 * **1a (`checkProfileProps`)**: `ρ_iso > 1`, `κ₀ > 0`, `0.002 · κ₀ < 2`, and `S_iso(a₁) < Y(a₁)`.
 * **1b (`checkCurvatureBounds`)**: `K_sup = ub(π · ρ_iso / 4) < 79186 / 100000`,
   `s_ratio_lo = 1 - κ₀ / 1000 > 0`, and `K_eff = K_sup / s_ratio_lo ≤ 79715422 / 100000000`.

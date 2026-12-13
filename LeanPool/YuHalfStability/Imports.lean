@@ -266,7 +266,6 @@ public import LeanPool.YuHalfStability.Submission
 public import LeanPool.YuHalfStability.YuHalf.Bridge.Endpoint
 public import LeanPool.YuHalfStability.YuHalf.Cert.Ball96
 public import LeanPool.YuHalfStability.YuHalf.Cert.Ball96Sound
-public import LeanPool.YuHalfStability.YuHalf.Cert.CertContracts
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check0Eval
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check1Eval
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check2All

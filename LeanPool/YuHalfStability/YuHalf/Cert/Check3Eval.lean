@@ -14,16 +14,18 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.ProfileEval
 /-!
 # `YuHalf.Cert.Check3Eval`: Check 3 Pure-Core Verifier (`n ≤ 3` Base Cases & `n = 4` `b₄` Bound)
 
-Pure Lean 4 core (`YuHalf.Cert.KernelEval` and `YuHalf.Cert.ProfileEval` only — zero Mathlib imports,
-zero external data). Implements `check3All : Bool`, matching `run_check3()` in
-`refs/adel_090_1_gm/cert_yu_gm_arb.py` (lines 1475–1611):
+Pure Lean 4 core with dependencies on `YuHalf.Cert.KernelEval` and `YuHalf.Cert.ProfileEval`.
+`check3All` follows the third check (lines 1475–1611) in
+`yu_gm_090_1_bundle/cert_yu_gm_arb.py` from the
+[released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
+
 * **3a (`checkMono3Base`)**: Enumerates all 256 truth tables `mask < 256` on `{0, 1}³`, verifies
-  exact counts (`2` constants, `3` dictators, `15` strict non-constant non-dictators), and for each of
-  the 15 strict functions certifies `√(y(d) · z(d)) - S_iso(k / 8) ≥ 2221670 / 100000000 > 0`
+  exact counts (`2` constants, `3` dictators, `15` with strict inequality). For each of those
+  15 functions it certifies `√(y(d) · z(d)) - S_iso(k / 8) ≥ 2221670 / 100000000 > 0`
   uniformly across all 64 contiguous rational intervals partitioning `d ∈ [0, 1/20]`.
-* **3b (`checkMono4B4`)**: Enumerates all monotone truth tables on `{0, 1}⁴` as pairs `(lo8, hi8)` of
-  monotone `{0, 1}³` truth tables with `lo8 ≤ hi8` bitwise (verifying count `= 168`), and checks
-  `∑_{b=0}^3 Inf_b(h) ≤ b₄(2 E[h] - 1)` (scaled by `8`, i.e., `totDiff ≤ min(12, 18 - |2 k4 - 16|, 4 min(k4, 16 - k4))`).
+* **3b (`checkMono4B4`)**: Represents monotone truth tables on `{0, 1}⁴` by pairs
+  `(lo8, hi8)` of monotone `{0, 1}³` tables with `lo8 ≤ hi8` bitwise. There are 168 pairs.
+  It verifies `∑_{b=0}^3 Inf_b(h) ≤ b₄(2 E[h] - 1)` in units scaled by 8.
 -/
 
 @[expose] public section

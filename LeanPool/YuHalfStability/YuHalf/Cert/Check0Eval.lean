@@ -14,8 +14,10 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.KernelEval
 # `YuHalf.Cert.Check0Eval`: Check 0 Pure-Core Verifier (Kernel Concavity & Monotonicity)
 
 Pure Lean 4 core (`YuHalf.Cert.KernelEval` only — zero Mathlib imports, zero external data).
-Implements `check0All : Bool`, matching `run_check0()` in `refs/adel_090_1_gm/cert_yu_gm_arb.py`
-(lines 561–654):
+`check0All` follows `run_check0()` (lines 561–654) in
+`yu_gm_090_1_bundle/cert_yu_gm_arb.py` from the
+[released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
+
 * **0a (`checkBands`)**: Contiguous rational band partition of `(0, 1/20]` across all 19 bands,
   with `1/2 < α < 1` and `0 < μ < Λ`.
 * **0b (`checkConcavity`)**:

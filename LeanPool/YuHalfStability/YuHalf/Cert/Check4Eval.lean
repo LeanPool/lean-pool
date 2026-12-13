@@ -15,11 +15,11 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.YTable
 /-!
 # `YuHalf.Cert.Check4Eval`: Check 4 Pure-Core Verifier (2D Cauchy–Schwarz Duality)
 
-Pure Lean 4 core (`YuHalf.Cert.KernelEval`, `YuHalf.Cert.ProfileEval`, and `YuHalf.Cert.YTable` only — zero Mathlib imports).
-Implements `checkC4Leaf`, `quadMinSym`, `evalHLinePairPos`, binary algebraic witness tree `C4Tree` +
-compositional cover predicate `C4Cover` + `C4BandHolds`, matching
-`refs/adel_090_1_gm/cert_yu_gm_arb.py` (lines 1617–1868) with zero coordinate drift (`B.midPt`
-bisection on exact dyadic `(c, θ)` coordinates).
+Defines `checkC4Leaf`, `quadMinSym`, `evalHLinePairPos`, the witness tree `C4Tree`,
+and the cover predicates `C4Cover` and `C4BandHolds`. The checker uses exact dyadic
+bisection of `(c, θ)` with `B.midPt`. The reference implementation is
+`yu_gm_090_1_bundle/cert_yu_gm_arb.py` (lines 1617–1868) from the
+[released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
 -/
 
 @[expose] public section

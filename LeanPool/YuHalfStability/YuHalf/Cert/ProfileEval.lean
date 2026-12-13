@@ -22,9 +22,10 @@ Implements certified enclosures of:
 * `YValDerivLeft c`: `(Y(c), Y'(c))` on `c ∈ [1/256, 1/2]` (`Y(c) = exp(-e²)`, `Y'(c) = 2 √π e` where
   `∫₀ᵉ exp(-t²) dt = (√π / 2)(1 - 2c)`), using an untrusted 60-bit fixed-point Newton guess verified
   *a posteriori* by monotonicity of `erfInt32` at exact radius-0 bracket endpoints `[e_lo, e_hi] ⊆ [0, 2]`.
-* `A1`, `A2`, `rhoIso`, `kap0Iso`, `SValPt`, `SDerivPt`, `SValDerivPt`, `SD2Encl` matching
-  `refs/adel_090_1_gm/cert_yu_gm_arb.py` (lines 81–86, 435–556) verbatim, with `B.withStrict` and
-  kernel-verified pre-evaluated rational tables eliminating call-by-name WHNF re-evaluation.
+* `A1`, `A2`, `rhoIso`, `kap0Iso`, `SValPt`, `SDerivPt`, `SValDerivPt` and `SD2Encl`
+  follow the profile formulas in `yu_gm_090_1_bundle/cert_yu_gm_arb.py` (lines 81–86 and 435–556)
+  from the [released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
+  The evaluator uses `B.withStrict` and kernel-checked rational tables to avoid repeated reduction.
 -/
 
 @[expose] public section

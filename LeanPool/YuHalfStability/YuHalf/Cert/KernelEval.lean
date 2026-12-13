@@ -12,14 +12,15 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.Ball96
 public import LeanPool.YuHalfStability.YuHalf.Cert.Jet
 
 /-!
-# `YuHalf.Cert.KernelEval`: Pure-Core Kernel & Band Evaluators for Adel's `[0.90, 1]` Proof
+# Kernel and band evaluators for high correlations
 
 Pure Lean 4 core (`YuHalf.Cert.Ball96` and `YuHalf.Cert.Jet` only — zero Mathlib imports).
 Implements the exact rational parameters (`L`, `U`, `V`, `BandSpec`, `allBands`) and certified
 interval/jet evaluators (`eta0Arb`, `sArb`, `KOdeArb`, `dOverS2Arb`, `bArb`, `GArb`, `GTaylor4`,
 `GJet`, `psiJet`, `psiVal`, `gtildeVal`, `KdRArb`, `KdAbArb`, `GDerivPt`, `GDerivSafe`,
-`GValEncl`, `shEnclNonneg`, `quadMinInterval`, `CornerConsts`, `precomputeCornerConsts`)
-matching `refs/adel_090_1_gm/cert_yu_gm_arb.py` (lines 66–425).
+`GValEncl`, `shEnclNonneg`, `quadMinInterval`, `CornerConsts`, `precomputeCornerConsts`).
+The reference implementation is `yu_gm_090_1_bundle/cert_yu_gm_arb.py` (lines 66–425)
+from the [released high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst).
 -/
 
 @[expose] public section

@@ -37,6 +37,15 @@ produce the upstream Check 2, Check 4, and lookup data. QStab’s development ge
 base, closure, and continuation data were omitted from the release, as explained in its
 [source notes](https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d792fccc54fb9d4cd7a61ac6756678141d/SOURCE_COMMENT_NOTES.md).
 The certificates are checked by the Lean kernel from the included witnesses.
+
+For example, to re-export the upstream `C4_B0a_P07.lean`, take
+`yu_gm_090_1_bundle/cert_yu_gm_arb.py` from the [high-correlation bundle](https://github.com/google-research/symmetric-q-stability-lean/releases/download/v1.0.0/yu_gm_090_1_bundle.tar.zst)
+at the exporter's `refs/adel_090_1_gm/cert_yu_gm_arb.py` input path in a scratch upstream checkout.
+`generators/export_certs.py` writes the raw band files. Stage those files in `scratch/raw_certs/`
+and run `generators/reformat_trees.py` to obtain the chunked shard. The Lean Pool version,
+`C4B0aP07.lean`, adapts imports, module names and identifiers and includes Lean Pool documentation.
+Replaying `lake build +LeanPool.YuHalfStability.YuHalf.Cert.Data.C4B0aP07` checks the binary trees
+and their leaf certificates from the imported file.
 -/
 
 @[expose] public section

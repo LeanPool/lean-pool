@@ -18,7 +18,9 @@ public import Mathlib.Analysis.Convex.Deriv
 /-!
 # `YuHalf.Kernel.Defs`: Real Asymmetric Kernel `G`, Corner Functions, and Evaluator Soundness
 
-Defines the mathematical real functions from Section 3 of Adel's `[0.90, 1]` proof:
+Defines the real kernel and its normalizations from [Section 4.5](https://arxiv.org/html/2612.11578v1#S4.SS5).
+
+The corner and second-difference formulas are from [Appendix F.1](https://arxiv.org/html/2612.11578v1#A6.SS1).
 * Exact rational parameters `cL_real = 672/1000`, `cU_real = -174/1000`, `cV_real = 197/1000`.
 * Symmetric excess kernel `b_kern p = 2 (√p + √(1 - p) - 1)` (`D(2p - 1) = 1 + b_kern p / 2`).
 * Asymmetric kernel `G_kern p = b_kern p · (1 + (2p - 1) / (1 + b_kern p · λ(b_kern p)))`.
@@ -686,7 +688,8 @@ theorem G_deriv_corner_zero {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 3 / 4) :
     linarith [hpart2, huniq2, hsub]
   exact ⟨hpart1, hpart2, hpart3⟩
 
-/-- Square-root second-difference identity (eq. 11 in paper). -/
+/-- The square-root second-difference identity following Equation (101) in
+[Appendix F.1](https://arxiv.org/html/2612.11578v1#A6.E101). -/
 theorem sqrt_second_diff_eq {d a b : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1 / 2)
     (ha : 0 ≤ a) (hab : a ≤ b) (hb1 : b ≤ 1) (hb0 : 0 < b) (had : 0 < a + d) :
     Real.sqrt (a + d * (b - a)) + Real.sqrt (b - d * (b - a)) - Real.sqrt a - Real.sqrt b =

@@ -17,7 +17,9 @@ public import LeanPool.YuHalfStability.YuHalf.Check2.Reg123Reg3abQuad
 public import LeanPool.YuHalfStability.YuHalf.Check2.Reg123Reg3c
 
 /-!
-# `YuHalf.Check2.Regions123`: Algebraic Tree Cover Soundness & Regions 1, 2, 3a, 3b, 3c (Section 5)
+# Tree cover and regions 1–3 of Check 2
+
+The region estimates follow the proof of Theorem 4.20 in [Appendix F.3](https://arxiv.org/html/2612.11578v1#A6.SS3).
 
 Proves:
 1. Soundness of `YuHalf.Cert.Check2Eval.evalC2Tree` and `C2Cover` (`0` `sorry`, via
