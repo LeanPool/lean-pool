@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # A discrete Combes–Thomas estimate
@@ -16,8 +15,7 @@ Source: doi:10.1007/BF01646473
 Authors: Michel Hua
 Status: verified
 Main declarations: `LeanPool.DiscreteCombesThomas.sum_sq_exp_mul_le`,
-  `LeanPool.DiscreteCombesThomas.abs_le_of_combesThomas`,
-  `LeanPool.DiscreteCombesThomas.combesThomasRate_admissible`
+  `LeanPool.DiscreteCombesThomas.abs_le_of_combesThomas`
 Tags: combes-thomas, exponential-decay, graph-laplacian, resolvent
 MSC: 35J10, 05C50, 47B39
 -/
@@ -38,10 +36,9 @@ every `μ ≥ 0` with `Λ (cosh μ - 1) ≤ m / 2`,
 
 `∑_x (e^{μ ψ x} u x)² ≤ (2/m)² ∑_x (e^{μ ψ x} f x)²`.
 
-Taking `ψ` to vanish on the support of `f` gives decay in `ψ`. For `Λ > 0`, the largest
-rate satisfying the sufficient condition `Λ (cosh μ - 1) ≤ m / 2` is
-`μ = arcosh (1 + m / (2Λ))`, asymptotic to `√(m/Λ)` as `m/Λ` tends to zero from above.
-For `Λ = 0` the sufficient condition holds for every `μ ≥ 0`.
+Taking `ψ` to vanish on the support of `f` gives decay in `ψ`. For `m ≥ 0` and `Λ > 0`, the rate
+helpers prove that `μ = arcosh (1 + m / (2Λ))` is nonnegative and satisfies
+`Λ (cosh μ - 1) ≤ m / 2`. This supplies an admissible rate for both estimates when `m > 0`.
 
 The proof is the energy method behind the Combes–Thomas estimate: test the equation against
 `e^{2μψ} u` and write `w = e^{μψ} u`. For each pair `x, y`, with `δ = μ (ψ x - ψ y)`,
@@ -52,26 +49,31 @@ and `cosh δ ≤ cosh μ` along the conductances.
 
 * `sum_sq_exp_mul_le`: the weighted `ℓ²` estimate above.
 * `abs_le_of_combesThomas`: the pointwise form, `|u x| ≤ (2/m) e^{-μ ψ x} ‖e^{μψ} f‖₂`.
-* `combesThomasRate`, `combesThomasRate_admissible`: the rate `arcosh (1 + m/(2Λ))`.
 
 ## Relation to Mathlib, Tau Ceti and the pool
 
-Mathlib and Tau Ceti have no Combes–Thomas or Agmon estimate. The pool's
-`Superdiffusion` project proves an Agmon-type weighted estimate for divergence-form operators on
-domains of `ℝ^d` (`DivergenceFormProcess.Decay.exponentialWeight_gradient_le`); the statements
-here are for finite weighted graphs, with the explicit rate `arcosh (1 + m/(2Λ))`.
+The proof uses Mathlib's finite-sum inequalities and hyperbolic functions.
+Tau Ceti's `TauCeti.le_mul_cosh_div_cosh_of_mul_le_laplacian` bounds a smooth subsolution
+at the center of a continuum ball using a boundary bound and a cosh ratio.
+The pool's `Superdiffusion` project proves an Agmon-type weighted estimate for
+divergence-form operators on domains of `ℝ^d`
+(`DivergenceFormProcess.Decay.exponentialWeight_gradient_le`). This module gives
+weighted estimates for the forced equation on a finite graph.
 
 ## References
 
 * J.-M. Combes and L. Thomas, *Asymptotic behaviour of eigenfunctions for multiparticle
-  Schrödinger operators*, Comm. Math. Phys. 34 (1973) 251–270, doi:10.1007/BF01646473. The
-  exponential-weight argument there is for Schrödinger operators on `ℝ^n`; the statements here
-  are its discrete form on a finite weighted graph with a mass term.
+  Schrödinger operators*, Comm. Math. Phys. 34 (1973) 251–270, doi:10.1007/BF01646473.
+  This is the historical source of the exponential-weight method.
+* H. Abdul-Rahman, C. Fischbacher, and G. Stolz, *Entanglement bounds in the XXZ quantum
+  spin chain*, [arXiv:1907.11420v2](https://arxiv.org/pdf/1907.11420v2#page=11),
+  Proposition 3.1. Their related graph resolvent estimate assumes a relative form bound for
+  the hopping term and a bound on the weighted resolvent.
 -/
 
 noncomputable section
 
-open Finset Real
+open Real
 
 namespace LeanPool
 namespace DiscreteCombesThomas
@@ -100,6 +102,12 @@ theorem sum_sum_symm {a : V → V → ℝ} (ha : ∀ x y, a x y = a y x) (F : V 
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   rw [ha]
 
+private theorem sum_sum_add_swap {a : V → V → ℝ} (ha : ∀ x y, a x y = a y x)
+    (F : V → V → ℝ) :
+    ∑ x, ∑ y, a x y * (F x y + F y x) = 2 * (∑ x, ∑ y, a x y * F x y) := by
+  simp_rw [mul_add, Finset.sum_add_distrib]
+  rw [sum_sum_symm ha F, two_mul]
+
 /-- **Weighted `ℓ²` (Combes–Thomas) estimate.** For a solution of
 `m u + k u + ∑_y a(·,y)(u - u y) = f` with symmetric nonnegative conductances of row sums at most
 `Λ`, `k ≥ 0`, `ψ` `1`-Lipschitz along the conductances and `Λ (cosh μ - 1) ≤ m/2`,
@@ -113,17 +121,16 @@ theorem sum_sq_exp_mul_le {a : V → V → ℝ} (ha0 : ∀ x y, 0 ≤ a x y)
   set s : V → ℝ := fun x => exp (μ * ψ x) with hs
   set w : V → ℝ := fun x => s x * u x with hw
   set W := ∑ x, w x ^ 2 with hW
-  set F := ∑ x, (s x * f x) ^ 2 with hF
+  set F := ∑ x, (s x * f x) ^ 2
   have hc1 : 0 ≤ cosh μ - 1 := by linarith [one_le_cosh μ]
   -- The double sum `D = ∑_x ∑_y a x y s x² u x (u x - u y)`.
-  set D := ∑ x, ∑ y, a x y * (s x ^ 2 * u x * (u x - u y)) with hD
+  set D := ∑ x, ∑ y, a x y * (s x ^ 2 * u x * (u x - u y))
   -- Testing the equation against `s² u`.
   have htest : ∑ x, w x * (s x * f x) = m * W + ∑ x, k x * w x ^ 2 + D := by
     have : ∀ x, w x * (s x * f x) =
         m * w x ^ 2 + k x * w x ^ 2 + ∑ y, a x y * (s x ^ 2 * u x * (u x - u y)) := by
       intro x
       rw [← hu x, hw]
-      simp only
       rw [mul_add, mul_add, Finset.mul_sum, Finset.mul_sum]
       congr 1
       · ring
@@ -133,13 +140,11 @@ theorem sum_sq_exp_mul_le {a : V → V → ℝ} (ha0 : ∀ x y, 0 ≤ a x y)
       Finset.sum_add_distrib, ← Finset.mul_sum]
   -- Symmetrisation: `2 D = ∑_x ∑_y a x y (u x - u y)(s x² u x - s y² u y)`.
   have hsym : 2 * D = ∑ x, ∑ y, a x y * ((u x - u y) * (s x ^ 2 * u x - s y ^ 2 * u y)) := by
-    have h2 : ∑ x, ∑ y, a x y * (s y ^ 2 * u y * (u y - u x)) = D :=
-      sum_sum_symm ha (fun x y => s x ^ 2 * u x * (u x - u y))
-    have : ∀ x y, a x y * ((u x - u y) * (s x ^ 2 * u x - s y ^ 2 * u y)) =
-        a x y * (s x ^ 2 * u x * (u x - u y)) + a x y * (s y ^ 2 * u y * (u y - u x)) := by
+    have hfactor : ∀ x y, (u x - u y) * (s x ^ 2 * u x - s y ^ 2 * u y) =
+        s x ^ 2 * u x * (u x - u y) + s y ^ 2 * u y * (u y - u x) := by
       intro x y; ring
-    simp_rw [this, Finset.sum_add_distrib]
-    rw [h2]; ring
+    simp_rw [hfactor]
+    exact (sum_sum_add_swap ha (fun x y => s x ^ 2 * u x * (u x - u y))).symm
   -- Lower bound on each term.
   have hterm : ∀ x y, -(a x y * ((cosh μ - 1) * (w x ^ 2 + w y ^ 2))) ≤
       a x y * ((u x - u y) * (s x ^ 2 * u x - s y ^ 2 * u y)) := by
@@ -168,22 +173,15 @@ theorem sum_sq_exp_mul_le {a : V → V → ℝ} (ha0 : ∀ x y, 0 ≤ a x y)
     rw [← hsym] at hsum
     have hsplit : ∑ x, ∑ y, a x y * ((cosh μ - 1) * (w x ^ 2 + w y ^ 2)) =
         2 * ((cosh μ - 1) * ∑ x, w x ^ 2 * ∑ y, a x y) := by
-      have h1 : ∑ x, ∑ y, a x y * ((cosh μ - 1) * w y ^ 2) =
-          ∑ x, ∑ y, a x y * ((cosh μ - 1) * w x ^ 2) :=
-        sum_sum_symm ha (fun x _ => (cosh μ - 1) * w x ^ 2)
-      have h2 : ∀ x y, a x y * ((cosh μ - 1) * (w x ^ 2 + w y ^ 2)) =
-          a x y * ((cosh μ - 1) * w x ^ 2) + a x y * ((cosh μ - 1) * w y ^ 2) := by
-        intro x y; ring
-      have h3 : ∀ x, ∑ y, a x y * ((cosh μ - 1) * w x ^ 2) =
+      simp_rw [mul_add (cosh μ - 1)]
+      rw [sum_sum_add_swap ha (fun x _ => (cosh μ - 1) * w x ^ 2)]
+      have hrow : ∀ x, ∑ y, a x y * ((cosh μ - 1) * w x ^ 2) =
           (cosh μ - 1) * (w x ^ 2 * ∑ y, a x y) := by
         intro x
         rw [Finset.mul_sum, Finset.mul_sum]
         exact Finset.sum_congr rfl fun y _ => by ring
-      simp_rw [h2, Finset.sum_add_distrib]
-      rw [h1]
-      simp_rw [h3]
+      simp_rw [hrow]
       rw [← Finset.mul_sum]
-      ring
     have hbound : ∑ x, w x ^ 2 * ∑ y, a x y ≤ Λ * W := by
       rw [hW, Finset.mul_sum]
       refine Finset.sum_le_sum fun x _ => ?_
@@ -242,7 +240,7 @@ theorem abs_le_of_combesThomas {a : V → V → ℝ} (ha0 : ∀ x y, 0 ≤ a x y
         mul_le_mul_of_nonneg_left h1 (exp_pos _).le
     _ = _ := by ring
 
-/-- For `Λ > 0`, the rate `arcosh (1 + m/(2Λ))` saturates the sufficient rate condition. -/
+/-- The rate `arcosh (1 + m/(2Λ))` for the finite-graph estimate when `Λ > 0`. -/
 def combesThomasRate (m Λ : ℝ) : ℝ := arcosh (1 + m / (2 * Λ))
 
 theorem combesThomasRate_nonneg {m Λ : ℝ} (hm : 0 ≤ m) (hΛ : 0 < Λ) :

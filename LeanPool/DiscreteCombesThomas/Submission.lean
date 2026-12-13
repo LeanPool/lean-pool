@@ -31,8 +31,3 @@ public theorem problem_abs_le_of_combesThomas :
       ∀ (x : V), |u x| ≤
         2 / m * Real.exp (-(μ * ψ x)) * √(∑ y, (Real.exp (μ * ψ y) * f y) ^ 2) :=
   _root_.LeanPool.DiscreteCombesThomas.abs_le_of_combesThomas
-
-public theorem problem_combesThomasRate_admissible :
-    ∀ {m Λ : ℝ}, 0 ≤ m → 0 < Λ →
-      Λ * (Real.cosh (LeanPool.DiscreteCombesThomas.combesThomasRate m Λ) - 1) ≤ m / 2 :=
-  _root_.LeanPool.DiscreteCombesThomas.combesThomasRate_admissible
