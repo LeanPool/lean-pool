@@ -31,9 +31,9 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 open YuHalf.Kernel
 
-private theorem lbOf_one_sub_nonneg {d : B} (hex : ExactPt d) (hle : d.ubOf ≤ 1) :
+private theorem lbOf_one_sub_nonneg {d : B} (hex : BExact d) (hle : d.ubOf ≤ 1) :
     0 ≤ (B.sub B.one d).lbOf := by
-  rw [hex.ubOf_eq_mid] at hle
+  rw [hex.ubOf_eq] at hle
   unfold B.mid at hle
   have hS : (0 : ℝ) < 2 ^ 96 := by positivity
   have hO_eq : ((B.cO : ℕ) : ℝ) = 2 ^ 192 := by unfold B.cO; norm_num
@@ -47,7 +47,7 @@ private theorem lbOf_one_sub_nonneg {d : B} (hex : ExactPt d) (hle : d.ubOf ≤ 
   have hcS_le : B.cS ≤ B.cO := by unfold B.cS B.cO; omega
   rw [lbOf_nonneg_iff]
   unfold B.sub B.subR B.addR B.negR B.one
-  rw [hex.1]
+  rw [hex.2]
   dsimp only [Nat.add_eq, Nat.sub_eq]
   omega
 
@@ -3147,8 +3147,8 @@ private theorem centeredBoxValueAndDerivativeBounds
     hdP1M_mem hcLamR_def hFR_eq_D hpm_mem hdOverD_pos hBoxEncl hx0_partial hx1_partial
 
 private theorem centeredLeafComparisonFromChecker (b : BandSpec) (p0a p0b p1a p1b dlB dhB : B)
-    (p0 p1 d : ℝ) (hd0 : 0 < d) (hp01 : p0 ≤ p1) (hEx0 : ExactPt p0a ∧ ExactPt p0b)
-    (hEx1 : ExactPt p1a ∧ ExactPt p1b) (hD : LeafDBounds dlB dhB d) :
+    (p0 p1 d : ℝ) (hd0 : 0 < d) (hp01 : p0 ≤ p1) (hEx0 : BExact p0a ∧ BExact p0b)
+    (hEx1 : BExact p1a ∧ BExact p1b) (hD : LeafDBounds dlB dhB d) :
     let alB : B := b.al.toB;
     let muB : B := b.mu.toB;
     let lamB : B := b.lam.toB;
@@ -3268,8 +3268,10 @@ private theorem centeredLeafComparisonFromChecker (b : BandSpec) (p0a p0b p1a p1
   set p1mR := p1m.mid
   have hp0m_mem : Bmem p0m p0mR := Bmem_mid p0m
   have hp1m_mem : Bmem p1m p1mR := Bmem_mid p1m
-  have hp0m_bds : p0aR ≤ p0mR ∧ p0mR ≤ p0bR := hEx0.1.midPt_bounds hEx0.2 hp0_box.1 hp0_box.2
-  have hp1m_bds : p1aR ≤ p1mR ∧ p1mR ≤ p1bR := hEx1.1.midPt_bounds hEx1.2 hp1_box.1 hp1_box.2
+  have hp0m_bds : p0aR ≤ p0mR ∧ p0mR ≤ p0bR :=
+    hEx0.1.midPt_endpoint_bounds hEx0.2 hp0_box.1 hp0_box.2
+  have hp1m_bds : p1aR ≤ p1mR ∧ p1mR ≤ p1bR :=
+    hEx1.1.midPt_endpoint_bounds hEx1.2 hp1_box.1 hp1_box.2
   set h0R := max (p0bR - p0mR) (p0mR - p0aR)
   set h1R := max (p1bR - p1mR) (p1mR - p1aR)
   have hh0_mem : Bmem h0 h0R := Bmem_max (Bmem_sub hp0b_mem hp0m_mem) (Bmem_sub hp0m_mem hp0a_mem)
@@ -3293,17 +3295,17 @@ private theorem centeredLeafComparisonFromChecker (b : BandSpec) (p0a p0b p1a p1
     (B.mul_ok (B.add_ok (B.mul_ok (B.add_ok hdP0Ok).1).2).2).1
   have hfHiOk : fHi.ok = true := B.upperBall_ok (B.hull_ok hfIvOk).2
   have hbPdLo_ok :=
-    add_ok_of (mul_ok_of (sub_ok_of (a := B.one) rfl hD.exact_dh.2) hEx0.1.2) (mul_ok_of
-      hD.exact_dh.2 hEx1.1.2)
+    add_ok_of (mul_ok_of (sub_ok_of (a := B.one) rfl hD.exact_dh.1) hEx0.1.1) (mul_ok_of
+      hD.exact_dh.1 hEx1.1.1)
   have hbPdHi_ok :=
-    add_ok_of (mul_ok_of (sub_ok_of (a := B.one) rfl hD.exact_dh.2) hEx0.2.2) (mul_ok_of
-      hD.exact_dh.2 hEx1.2.2)
+    add_ok_of (mul_ok_of (sub_ok_of (a := B.one) rfl hD.exact_dh.1) hEx0.2.1) (mul_ok_of
+      hD.exact_dh.1 hEx1.2.1)
   have hbP1dLo_ok :=
-    add_ok_of (mul_ok_of hD.exact_dh.2 hEx0.1.2) (mul_ok_of (sub_ok_of (a := B.one) rfl
-      hD.exact_dh.2) hEx1.1.2)
+    add_ok_of (mul_ok_of hD.exact_dh.1 hEx0.1.1) (mul_ok_of (sub_ok_of (a := B.one) rfl
+      hD.exact_dh.1) hEx1.1.1)
   have hbP1dHi_ok :=
-    add_ok_of (mul_ok_of hD.exact_dh.2 hEx0.2.2) (mul_ok_of (sub_ok_of (a := B.one) rfl
-      hD.exact_dh.2) hEx1.2.2)
+    add_ok_of (mul_ok_of hD.exact_dh.1 hEx0.2.1) (mul_ok_of (sub_ok_of (a := B.one) rfl
+      hD.exact_dh.1) hEx1.2.1)
   -- Wrap all `B` endpoints into opaque `ℝ` witnesses so `linarith` never unfolds `B` terms
   have hdh_lb_nn : 0 ≤ dhB.lbOf := by rw [hD.exact_dh.lbOf_eq_ubOf]; exact hdh_pos.le
   have hom_dh_nn : 0 ≤ (B.sub B.one dhB).lbOf := lbOf_one_sub_nonneg hD.exact_dh hdh_le1
@@ -3350,8 +3352,8 @@ theorem checkReg4bLeaf_sound {b : BandSpec} (hb : b.Valid)
          (7 / 8 ≤ m ∧ m ≤ 31 / 32 ∧ z ≤ 1 / 128) ∨
          (31 / 32 ≤ m ∧ m ≤ 1009 / 1024 ∧ z ≤ 1 / 512))) →
       TwoPtIneq b.alR b.muR b.lamR q0 q1 d)
-    (hEx0 : ExactPt p0a ∧ ExactPt p0b)
-    (hEx1 : ExactPt p1a ∧ ExactPt p1b)
+    (hEx0 : BExact p0a ∧ BExact p0b)
+    (hEx1 : BExact p1a ∧ BExact p1b)
     (hD : LeafDBounds dlB dhB d)
     (hEval : checkReg4bLeaf b.al.toB b.mu.toB b.lam.toB p0a p0b p1a p1b dlB dhB tag = true)
     (hBox : Box3 p0a p0b p1a p1b dlB dhB p0 p1 d) :

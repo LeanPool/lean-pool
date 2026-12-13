@@ -274,49 +274,6 @@ theorem lbOf_mul_nonneg {a b : B} (ha : 0 ≤ a.lbOf) (hb : 0 ≤ b.lbOf) :
 
 /-! ## 3. Exact-Radius Balls & `d`-Band Invariants Across `C2Cover` -/
 
-/-- A dyadic point with zero radius and a valid encoding. -/
-def ExactPt (a : B) : Prop := a.R = 0 ∧ a.ok = true
-
-theorem ExactPt.lbOf_eq_mid {a : B} (h : ExactPt a) : a.lbOf = a.mid := by
-  unfold B.lbOf B.rad; rw [h.1]; simp
-
-theorem ExactPt.ubOf_eq_mid {a : B} (h : ExactPt a) : a.ubOf = a.mid := by
-  unfold B.ubOf B.rad; rw [h.1]; simp
-
-theorem ExactPt.lbOf_eq_ubOf {a : B} (h : ExactPt a) : a.lbOf = a.ubOf := by
-  rw [h.lbOf_eq_mid, h.ubOf_eq_mid]
-
-theorem ExactPt.midPt {a b : B} (ha : ExactPt a) (hb : ExactPt b) :
-    ExactPt (B.midPt a b) := by
-  refine ⟨rfl, ?_⟩
-  simp [B.midPt, ha.2, hb.2, band]
-
-theorem ExactPt.midPt_bounds {a b : B} {u : ℝ} (ha : ExactPt a) (hb : ExactPt b)
-    (hlo : a.lbOf ≤ u) (hhi : u ≤ b.ubOf) :
-    a.lbOf ≤ (B.midPt a b).mid ∧ (B.midPt a b).mid ≤ b.ubOf := by
-  rw [ha.lbOf_eq_mid] at hlo ⊢
-  rw [hb.ubOf_eq_mid] at hhi ⊢
-  have hle : a.mid ≤ b.mid := hlo.trans hhi
-  unfold B.mid at hle ⊢
-  have hS : (0 : ℝ) < 2 ^ 96 := by positivity
-  have hM_real : (a.M : ℝ) ≤ (b.M : ℝ) := by
-    have := mul_le_mul_of_nonneg_right hle hS.le
-    have ea : ((a.M : ℝ) - 2 ^ 192) / 2 ^ 96 * 2 ^ 96 = (a.M : ℝ) - 2 ^ 192 := by field_simp
-    have eb : ((b.M : ℝ) - 2 ^ 192) / 2 ^ 96 * 2 ^ 96 = (b.M : ℝ) - 2 ^ 192 := by field_simp
-    linarith
-  have hM : a.M ≤ b.M := by exact_mod_cast hM_real
-  unfold B.midPt
-  dsimp only []
-  have hsh : Nat.shiftRight (Nat.add a.M b.M) 1 = (a.M + b.M) / 2 := by
-    simp only [Nat.add_eq]
-    exact Nat.shiftRight_eq_div_pow _ 1
-  rw [hsh]
-  have hm1 : a.M ≤ (a.M + b.M) / 2 := by omega
-  have hm2 : (a.M + b.M) / 2 ≤ b.M := by omega
-  have hm1' : (a.M : ℝ) ≤ (((a.M + b.M) / 2 : ℕ) : ℝ) := by exact_mod_cast hm1
-  have hm2' : (((a.M + b.M) / 2 : ℕ) : ℝ) ≤ (b.M : ℝ) := by exact_mod_cast hm2
-  constructor <;> exact div_le_div_of_nonneg_right (by linarith) hS.le
-
 private def negUlpBall : B := ⟨B.cO - 1, 0, true⟩
 
 private theorem KOdeArb_negUlp_mem_one : Bmem (KOdeArb negUlpBall) 1 := by
@@ -334,8 +291,8 @@ private theorem KOdeArb_negUlp_mem_one : Bmem (KOdeArb negUlpBall) 1 := by
 /-- Certified `d`-band properties preserved from `(b.dLo.toB.lowerBall, b.dHi.toB.upperBall)`
 down to every leaf covering `d`. -/
 structure LeafDBounds (dlB dhB : B) (d : ℝ) : Prop where
-  exact_dl   : ExactPt dlB
-  exact_dh   : ExactPt dhB
+  exact_dl   : BExact dlB
+  exact_dh   : BExact dhB
   dl_le_d    : dlB.lbOf ≤ d
   d_le_dh    : d ≤ dhB.ubOf
   dh_pos     : 0 < dhB.ubOf
@@ -345,8 +302,8 @@ structure LeafDBounds (dlB dhB : B) (d : ℝ) : Prop where
     ^ 2
 
 private structure RawDInv (dlB dhB : B) (d : ℝ) : Prop where
-  exact_dl : ExactPt dlB
-  exact_dh : ExactPt dhB
+  exact_dl : BExact dlB
+  exact_dh : BExact dhB
   dl_le_d  : dlB.lbOf ≤ d
   d_le_dh  : d ≤ dhB.ubOf
   dh_le    : dhB.ubOf ≤ 1 / 16
@@ -408,20 +365,20 @@ private theorem RawDInv.split {dlB dhB : B} {d : ℝ}
     (d ≤ m2.ubOf → RawDInv dlB m2 d) ∧
     (m2.lbOf ≤ d → RawDInv m2 dhB d) := by
   intro m2
-  have hm_ex : ExactPt m2 := h.exact_dl.midPt h.exact_dh
-  have hm_bds := h.exact_dl.midPt_bounds h.exact_dh h.dl_le_d h.d_le_dh
+  have hm_ex : BExact m2 := h.exact_dl.midPt h.exact_dh
+  have hm_bds := h.exact_dl.midPt_endpoint_bounds h.exact_dh h.dl_le_d h.d_le_dh
   constructor
   · intro hdm
     refine ⟨h.exact_dl, hm_ex, h.dl_le_d, hdm, ?_, h.dl_cases⟩
-    rw [hm_ex.ubOf_eq_mid]
+    rw [hm_ex.ubOf_eq]
     exact hm_bds.2.trans h.dh_le
   · intro hmd
     refine ⟨hm_ex, h.exact_dh, hmd, h.d_le_dh, h.dh_le, Or.inl ?_⟩
     rcases h.dl_cases with hnn | rfl
-    · rw [hm_ex.lbOf_eq_mid]
+    · rw [hm_ex.lbOf_eq]
       exact hnn.trans hm_bds.1
     · have hdh_pos : 0 < dhB.mid := by
-        rw [← h.exact_dh.ubOf_eq_mid]; exact lt_of_lt_of_le hd0 h.d_le_dh
+        rw [← h.exact_dh.ubOf_eq]; exact lt_of_lt_of_le hd0 h.d_le_dh
       have hdhM : B.cO + 1 ≤ dhB.M := by
         unfold B.mid at hdh_pos
         have hS : (0 : ℝ) < 2 ^ 96 := by positivity
@@ -506,14 +463,15 @@ private theorem root_RawDInv {b : BandSpec} (hb : b.Valid) {d : ℝ}
       have hsub1 : Nat.sub 0 B.cO = 0 := Nat.zero_sub B.cO
       rw [hsub1]
       rfl
-  have hex_dl : ExactPt b.dLo.toB.lowerBall := by
+  have hdLo_radius_le : b.dLo.toB.R ≤ b.dLo.toB.M := by
     rcases h_dl_cases with ⟨_, hRM⟩ | heq
-    · refine ⟨?_, by rw [(B.lowerBall_spec b.dLo.toB).1, hdLo_ok]⟩
-      unfold B.lowerBall; dsimp only [Nat.sub_eq]; omega
-    · rw [heq]; refine ⟨?_, rfl⟩
-      have hcO : 1 ≤ B.cO := by unfold B.cO; omega
-      unfold B.lowerBall; dsimp only [Nat.sub_eq]; omega
-  have hex_dh : ExactPt b.dHi.toB.upperBall := ⟨rfl, hdHi_ok⟩
+    · exact hRM
+    · rw [heq]
+      change 1 ≤ B.cO
+      unfold B.cO
+      omega
+  have hex_dl := (BExact.lowerBall_of_ge hdLo_ok hdLo_radius_le).1
+  have hex_dh : BExact b.dHi.toB.upperBall := BExact.upperBall hdHi_ok
   have hdh_ub : b.dHi.toB.ubOf ≤ 1 / 16 := by
     -- `b.dHi.toB` encloses `b.dHiR ≤ 1/20` with radius `≤ 2⁻⁹⁶` (or `b.dHiR > 0` gives
     -- `Int.ofNat`).
@@ -557,11 +515,11 @@ private theorem evalC2Tree_sound_inv {leafFn : B → B → B → B → B → B �
     {P : ℝ → ℝ → ℝ → Prop}
     {a0 b0 a1 b1 a2 b2 : B} {t : C2Tree} {u0 u1 d : ℝ} (hd0 : 0 < d)
     (hEval : evalC2Tree leafFn a0 b0 a1 b1 a2 b2 t = true)
-    (hEx0 : ExactPt a0 ∧ ExactPt b0) (hEx1 : ExactPt a1 ∧ ExactPt b1)
+    (hEx0 : BExact a0 ∧ BExact b0) (hEx1 : BExact a1 ∧ BExact b1)
     (hD : RawDInv a2 b2 d)
     (hBox : Box3 a0 b0 a1 b1 a2 b2 u0 u1 d)
     (hLeaf : ∀ x0 y0 x1 y1 x2 y2 tag,
-      ExactPt x0 ∧ ExactPt y0 → ExactPt x1 ∧ ExactPt y1 → RawDInv x2 y2 d →
+      BExact x0 ∧ BExact y0 → BExact x1 ∧ BExact y1 → RawDInv x2 y2 d →
       leafFn x0 y0 x1 y1 x2 y2 tag = true →
       Box3 x0 y0 x1 y1 x2 y2 u0 u1 d → P u0 u1 d) :
     P u0 u1 d := by
@@ -585,20 +543,20 @@ private theorem evalC2Tree_sound_inv {leafFn : B → B → B → B → B → B �
     · exact ihL hEval.1 hEx0 hEx1 (hsp.1 hm.2) ⟨hBox.1, hBox.2.1, hm⟩
     · exact ihR hEval.2 hEx0 hEx1 (hsp.2 hm.1) ⟨hBox.1, hBox.2.1, hm⟩
 
-/-- Enhanced `C2Cover` soundness propagating `ExactPt` on spatial coordinates and `LeafDBounds`
+/-- Enhanced `C2Cover` soundness propagating `BExact` on spatial coordinates and `LeafDBounds`
 on the `d`-interval `[b.dLo.toB.lowerBall, b.dHi.toB.upperBall]`. -/
 theorem C2Cover_sound_band {b : BandSpec} (hb : b.Valid)
     {leafFn : B → B → B → B → B → B → Nat → Bool}
     {P : ℝ → ℝ → ℝ → Prop}
     {a0 b0 a1 b1 : B} {u0 u1 d : ℝ}
     (hd : 0 < d ∧ b.dLoR ≤ d ∧ d ≤ b.dHiR)
-    (hEx0 : ExactPt a0 ∧ ExactPt b0)
-    (hEx1 : ExactPt a1 ∧ ExactPt b1)
+    (hEx0 : BExact a0 ∧ BExact b0)
+    (hEx1 : BExact a1 ∧ BExact b1)
     (hBox0 : a0.lbOf ≤ u0 ∧ u0 ≤ b0.ubOf)
     (hBox1 : a1.lbOf ≤ u1 ∧ u1 ≤ b1.ubOf)
     (hCov : C2Cover leafFn a0 b0 a1 b1 b.dLo.toB.lowerBall b.dHi.toB.upperBall)
     (hLeaf : ∀ x0 y0 x1 y1 x2 y2 tag,
-      ExactPt x0 ∧ ExactPt y0 → ExactPt x1 ∧ ExactPt y1 →
+      BExact x0 ∧ BExact y0 → BExact x1 ∧ BExact y1 →
       LeafDBounds x2 y2 d →
       leafFn x0 y0 x1 y1 x2 y2 tag = true →
       Box3 x0 y0 x1 y1 x2 y2 u0 u1 d → P u0 u1 d) :
@@ -607,7 +565,7 @@ theorem C2Cover_sound_band {b : BandSpec} (hb : b.Valid)
   have hdMax : d ≤ 1 / 20 := hd.2.2.trans hb.dHi_le_max
   suffices ∀ x0 y0 x1 y1 x2 y2,
       C2Cover leafFn x0 y0 x1 y1 x2 y2 →
-      ExactPt x0 ∧ ExactPt y0 → ExactPt x1 ∧ ExactPt y1 →
+      BExact x0 ∧ BExact y0 → BExact x1 ∧ BExact y1 →
       RawDInv x2 y2 d →
       Box3 x0 y0 x1 y1 x2 y2 u0 u1 d → P u0 u1 d by
     exact this a0 b0 a1 b1 _ _ hCov hEx0 hEx1 hD0 ⟨hBox0, hBox1, hD0.dl_le_d, hD0.d_le_dh⟩

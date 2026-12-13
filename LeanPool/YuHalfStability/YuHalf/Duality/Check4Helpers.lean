@@ -22,7 +22,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 Private support module imported only by `YuHalf.Duality.Check4`:
 1. Analytic regularity of `S_iso`, `S_iso_deriv`, and `S_iso_deriv2` on `[0, 1]`.
 2. General base-point `C^{1,1}` quadratic Taylor lower bound `c11_taylor_lower_at`.
-3. Exact dyadic ball invariants (`ExactBall`, `C4Cover_sound_exact`) and soundness of
+3. Exact dyadic ball invariants (`BExact`, `C4Cover_sound_exact`) and soundness of
    `quadMinSym`, `evalHLinePairPos`, `checkC4Leaf`, `C4StripHolds`, and `C4StripListHolds`.
 -/
 
@@ -193,63 +193,16 @@ theorem c11_taylor_lower_at {H H' H'' : ℝ → ℝ} {K : Finset ℝ} {cA cB c0 
 
 /-! ## 3. Exact Dyadic Balls, `C4Cover_sound_exact`, and `quadMinSym_sound` -/
 
-/-- A valid ball representing one exact dyadic value. -/
-def ExactBall (a : B) : Prop := a.ok = true ∧ a.R = 0
-
-theorem ExactBall.rad_zero {a : B} (ha : ExactBall a) : a.rad = 0 := by
-  unfold B.rad; rw [ha.2]; simp
-
-theorem ExactBall.lbOf_eq {a : B} (ha : ExactBall a) : a.lbOf = a.mid := by
-  unfold B.lbOf; rw [ha.rad_zero]; ring
-
-theorem ExactBall.ubOf_eq {a : B} (ha : ExactBall a) : a.ubOf = a.mid := by
-  unfold B.ubOf; rw [ha.rad_zero]; ring
-
-theorem ExactBall.bmem_mid {a : B} (ha : ExactBall a) : Bmem a a.mid := by
-  rw [Bmem_iff_Icc, ha.lbOf_eq, ha.ubOf_eq]
-  exact fun _ => ⟨le_rfl, le_rfl⟩
-
-theorem ExactBall.eq_mid {a : B} {v : ℝ} (ha : ExactBall a) (hv : Bmem a v) : v = a.mid := by
-  have h := (Bmem_iff_Icc a v).mp hv ha.1
-  rw [ha.lbOf_eq, ha.ubOf_eq] at h
-  linarith
-
-theorem ExactBall.midPt {a b : B} (ha : ExactBall a) (hb : ExactBall b) :
-    ExactBall (B.midPt a b) := by
-  refine ⟨?_, rfl⟩
-  rw [(B.midPt_spec a b).1, ha.1, hb.1]
-  rfl
-
-theorem midPt_mid_bounds {a b : B} (hab : a.mid ≤ b.mid) :
-    a.mid ≤ (B.midPt a b).mid ∧ (B.midPt a b).mid ≤ b.mid := by
-  have hS : (0 : ℝ) < 2 ^ 96 := by positivity
-  have hM_le_R : (a.M : ℝ) ≤ (b.M : ℝ) := by
-    unfold B.mid at hab
-    have := (div_le_div_iff_of_pos_right hS).mp hab
-    linarith
-  have hM_le : a.M ≤ b.M := by exact_mod_cast hM_le_R
-  have hmidM : (B.midPt a b).M = (a.M + b.M) / 2 := by
-    change Nat.shiftRight (a.M + b.M) 1 = (a.M + b.M) / 2
-    rw [show Nat.shiftRight (a.M + b.M) 1 = (a.M + b.M) / 2 ^ 1 from
-      Nat.shiftRight_eq_div_pow (a.M + b.M) 1]
-    rfl
-  have hnat : a.M ≤ (a.M + b.M) / 2 ∧ (a.M + b.M) / 2 ≤ b.M := by omega
-  have hR1 : (a.M : ℝ) ≤ ((B.midPt a b).M : ℝ) := by rw [hmidM]; exact_mod_cast hnat.1
-  have hR2 : ((B.midPt a b).M : ℝ) ≤ (b.M : ℝ) := by rw [hmidM]; exact_mod_cast hnat.2
-  unfold B.mid
-  exact ⟨div_le_div_of_nonneg_right (by linarith) hS.le,
-         div_le_div_of_nonneg_right (by linarith) hS.le⟩
-
 theorem evalC4Tree_sound_exact {leafFn : B → B → B → B → Nat → Nat → Bool}
     {P : ℝ → ℝ → Prop}
     {cLo cHi thLo thHi cA cB thA thB : B} {t : C4Tree}
-    (hcA : ExactBall cA) (hcB : ExactBall cB)
-    (hthA : ExactBall thA) (hthB : ExactBall thB)
+    (hcA : BExact cA) (hcB : BExact cB)
+    (hthA : BExact thA) (hthB : BExact thB)
     (hcOrd : cLo.mid ≤ cA.mid ∧ cA.mid ≤ cB.mid ∧ cB.mid ≤ cHi.mid)
     (hthOrd : thLo.mid ≤ thA.mid ∧ thA.mid ≤ thB.mid ∧ thB.mid ≤ thHi.mid)
     (hEval : evalC4Tree leafFn cA cB thA thB t = true)
     (hLeaf : ∀ xA xB tA tB u1N u2N c th,
-      ExactBall xA → ExactBall xB → ExactBall tA → ExactBall tB →
+      BExact xA → BExact xB → BExact tA → BExact tB →
       (cLo.mid ≤ xA.mid ∧ xA.mid ≤ xB.mid ∧ xB.mid ≤ cHi.mid) →
       (thLo.mid ≤ tA.mid ∧ tA.mid ≤ tB.mid ∧ tB.mid ≤ thHi.mid) →
       leafFn xA xB tA tB u1N u2N = true →
@@ -262,7 +215,7 @@ theorem evalC4Tree_sound_exact {leafFn : B → B → B → B → Nat → Nat →
   | spC l r ihL ihR =>
     simp only [evalC4Tree, band_eq_true_iff] at hEval
     have hcM := hcA.midPt hcB
-    obtain ⟨hm1, hm2⟩ := midPt_mid_bounds hcOrd.2.1
+    obtain ⟨hm1, hm2⟩ := BExact.midPt_bounds hcOrd.2.1
     intro c th hc hth
     rcases le_total c (B.midPt cA cB).mid with hle | hge
     · exact ihL hcA hcM hthA hthB ⟨hcOrd.1, hm1, hm2.trans hcOrd.2.2⟩ hthOrd hEval.1
@@ -272,7 +225,7 @@ theorem evalC4Tree_sound_exact {leafFn : B → B → B → B → Nat → Nat →
   | spT l r ihL ihR =>
     simp only [evalC4Tree, band_eq_true_iff] at hEval
     have hthM := hthA.midPt hthB
-    obtain ⟨hm1, hm2⟩ := midPt_mid_bounds hthOrd.2.1
+    obtain ⟨hm1, hm2⟩ := BExact.midPt_bounds hthOrd.2.1
     intro c th hc hth
     rcases le_total th (B.midPt thA thB).mid with hle | hge
     · exact ihL hcA hcB hthA hthM hcOrd ⟨hthOrd.1, hm1, hm2.trans hthOrd.2.2⟩ hEval.1
@@ -284,12 +237,12 @@ theorem C4Cover_sound_exact {leafFn : B → B → B → B → Nat → Nat → Bo
     {P : ℝ → ℝ → Prop}
     {cLo cHi thLo thHi cA cB thA thB : B}
     (hCov : C4Cover leafFn cA cB thA thB)
-    (hcA : ExactBall cA) (hcB : ExactBall cB)
-    (hthA : ExactBall thA) (hthB : ExactBall thB)
+    (hcA : BExact cA) (hcB : BExact cB)
+    (hthA : BExact thA) (hthB : BExact thB)
     (hcOrd : cLo.mid ≤ cA.mid ∧ cA.mid ≤ cB.mid ∧ cB.mid ≤ cHi.mid)
     (hthOrd : thLo.mid ≤ thA.mid ∧ thA.mid ≤ thB.mid ∧ thB.mid ≤ thHi.mid)
     (hLeaf : ∀ xA xB tA tB u1N u2N c th,
-      ExactBall xA → ExactBall xB → ExactBall tA → ExactBall tB →
+      BExact xA → BExact xB → BExact tA → BExact tB →
       (cLo.mid ≤ xA.mid ∧ xA.mid ≤ xB.mid ∧ xB.mid ≤ cHi.mid) →
       (thLo.mid ≤ tA.mid ∧ tA.mid ≤ tB.mid ∧ tB.mid ≤ thHi.mid) →
       leafFn xA xB tA tB u1N u2N = true →
@@ -300,14 +253,14 @@ theorem C4Cover_sound_exact {leafFn : B → B → B → B → Nat → Nat → Bo
     exact evalC4Tree_sound_exact hcA hcB hthA hthB hcOrd hthOrd hEval hLeaf
   | spC _ _ ihL ihR =>
     have hcM := hcA.midPt hcB
-    obtain ⟨hm1, hm2⟩ := midPt_mid_bounds hcOrd.2.1
+    obtain ⟨hm1, hm2⟩ := BExact.midPt_bounds hcOrd.2.1
     intro c th hc hth
     rcases le_total c (B.midPt _ _).mid with hle | hge
     · exact ihL hcA hcM hthA hthB ⟨hcOrd.1, hm1, hm2.trans hcOrd.2.2⟩ hthOrd c th ⟨hc.1, hle⟩ hth
     · exact ihR hcM hcB hthA hthB ⟨hcOrd.1.trans hm1, hm2, hcOrd.2.2⟩ hthOrd c th ⟨hge, hc.2⟩ hth
   | spT _ _ ihL ihR =>
     have hthM := hthA.midPt hthB
-    obtain ⟨hm1, hm2⟩ := midPt_mid_bounds hthOrd.2.1
+    obtain ⟨hm1, hm2⟩ := BExact.midPt_bounds hthOrd.2.1
     intro c th hc hth
     rcases le_total th (B.midPt _ _).mid with hle | hge
     · exact ihL hcA hcB hthA hthM hcOrd ⟨hthOrd.1, hm1, hm2.trans hthOrd.2.2⟩ c th hc ⟨hth.1, hle⟩
@@ -645,7 +598,7 @@ private theorem certifiedLineCurvature (cA cB d2C alphaX aB bB d2PB d2MB : B)
 private theorem evalHLineSingle_sound
     {cA cB cM hC scM sdcM d2C alphaX betaX aB bB c0B supMB sdupMB sumMB sdumMB d2PB d2MB : B}
     {alXR beXR aR bR c0R : ℝ}
-    (hcM : ExactBall cM)
+    (hcM : BExact cM)
     (hcAB : cA.mid ≤ cM.mid ∧ cM.mid ≤ cB.mid)
     (hcDom : 1 / 512 ≤ cA.mid ∧ cB.mid ≤ 1 / 2)
     (hhC : Bmem hC (max (cB.mid - cM.mid) (cM.mid - cA.mid)))
@@ -837,7 +790,7 @@ private theorem evalHLineSingle_sound
 private theorem evalHLinePairPos_sound
     {cA cB cM hC scM sdcM d2C alphaX betaX aLo bLo aHi bHi c0 : B}
     {alXR beXR aLoR bLoR aHiR bHiR c0R : ℝ}
-    (hcA : ExactBall cA) (hcB : ExactBall cB) (hcM : ExactBall cM)
+    (hcA : BExact cA) (hcB : BExact cB) (hcM : BExact cM)
     (hcAB : cA.mid ≤ cM.mid ∧ cM.mid ≤ cB.mid)
     (hcDom : 1 / 512 ≤ cA.mid ∧ cB.mid ≤ 1 / 2)
     (hhC : Bmem hC (max (cB.mid - cM.mid) (cM.mid - cA.mid)))
@@ -1342,7 +1295,7 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
     (hsLo : Bmem sLoB (sReal b.dLoR))
     (hsHi : Bmem sHiB (sReal b.dHiR))
     (hal : Bmem alB b.alR) (hmu : Bmem muB b.muR) (hlam_b : Bmem lamB b.lamR)
-    (hat : ExactBall atSlope) (hbt : ExactBall btInt)
+    (hat : BExact atSlope) (hbt : BExact btInt)
     (hxBot : Bmem xBot xBotR) (hxBot_pos : 0 < xBotR)
     (hxBot_lt : xBotR < atSlope.mid * cLo.mid + btInt.mid)
     (hcDom : 1 / 512 ≤ cLo.mid ∧ cHi.mid ≤ 1 / 2)
@@ -1350,8 +1303,8 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
     (hat_deg : atSlope.mid = 2 → btInt.mid = 0)
     (htop_rng : ∀ c ∈ Set.Icc cLo.mid cHi.mid,
       atSlope.mid * c + btInt.mid ≤ min (2 * c) (3 / 8))
-    (hcA : ExactBall cA) (hcB : ExactBall cB)
-    (hthA : ExactBall thA) (hthB : ExactBall thB)
+    (hcA : BExact cA) (hcB : BExact cB)
+    (hthA : BExact thA) (hthB : BExact thB)
     (hcOrd : cLo.mid ≤ cA.mid ∧ cA.mid ≤ cB.mid ∧ cB.mid ≤ cHi.mid)
     (hthOrd : (0 : ℝ) ≤ thA.mid ∧ thA.mid ≤ thB.mid ∧ thB.mid ≤ 1)
     (hLeaf : checkC4Leaf sLoB sHiB alB muB lamB
@@ -1376,8 +1329,8 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
   obtain ⟨hLineA, hLineB⟩ := band_eq_true_iff.mp hBothLines
   let u1 := uOfNat32 u1N
   let u2 := uOfNat32 u2N
-  have hu1_ex : ExactBall u1 := ⟨rfl, rfl⟩
-  have hu2_ex : ExactBall u2 := ⟨rfl, rfl⟩
+  have hu1_ex : BExact u1 := ⟨rfl, rfl⟩
+  have hu2_ex : BExact u2 := ⟨rfl, rfl⟩
   let u1R := u1.mid
   let u2R := u2.mid
   have hBM_u1 : Bmem u1 u1R := hu1_ex.bmem_mid
@@ -1512,8 +1465,8 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
   have hBM_bHi := Bmem_sqrt (Bmem_mul hBM_c2Hi1 hBM_c1Hi2)
   have hBM_c0 := Bmem_sqrt (Bmem_mul hBM_c01 hBM_c02)
   let cM := B.midPt cA cB
-  have hcM : ExactBall cM := hcA.midPt hcB
-  have hcAB : cA.mid ≤ cM.mid ∧ cM.mid ≤ cB.mid := midPt_mid_bounds hcOrd.2.1
+  have hcM : BExact cM := hcA.midPt hcB
+  have hcAB : cA.mid ≤ cM.mid ∧ cM.mid ≤ cB.mid := BExact.midPt_bounds hcOrd.2.1
   have hcDom_leaf : 1 / 512 ≤ cA.mid ∧ cB.mid ≤ 1 / 2 :=
     ⟨hcDom.1.trans hcOrd.1, hcOrd.2.2.trans hcDom.2⟩
   have hcDom_l1 : 1 / 512 ≤ cA.mid := hcDom_leaf.1
@@ -1561,7 +1514,7 @@ private theorem checkC4Leaf_sound_aux {b : BandSpec}
 
 theorem checkC4Leaf_sound {b : BandSpec} (hb : b.Valid)
     {atSlope btInt xBot cLo cHi cA cB thA thB : B} {xBotR : ℝ} {u1N u2N : Nat}
-    (hat : ExactBall atSlope) (hbt : ExactBall btInt)
+    (hat : BExact atSlope) (hbt : BExact btInt)
     (hxBot : Bmem xBot xBotR) (hxBot_pos : 0 < xBotR)
     (hxBot_lt : xBotR < atSlope.mid * cLo.mid + btInt.mid)
     (hcDom : 1 / 512 ≤ cLo.mid ∧ cHi.mid ≤ 1 / 2)
@@ -1569,8 +1522,8 @@ theorem checkC4Leaf_sound {b : BandSpec} (hb : b.Valid)
     (hat_deg : atSlope.mid = 2 → btInt.mid = 0)
     (htop_rng : ∀ c ∈ Set.Icc cLo.mid cHi.mid,
       atSlope.mid * c + btInt.mid ≤ min (2 * c) (3 / 8))
-    (hcA : ExactBall cA) (hcB : ExactBall cB)
-    (hthA : ExactBall thA) (hthB : ExactBall thB)
+    (hcA : BExact cA) (hcB : BExact cB)
+    (hthA : BExact thA) (hthB : BExact thB)
     (hcOrd : cLo.mid ≤ cA.mid ∧ cA.mid ≤ cB.mid ∧ cB.mid ≤ cHi.mid)
     (hthOrd : (0 : ℝ) ≤ thA.mid ∧ thA.mid ≤ thB.mid ∧ thB.mid ≤ 1)
     (hLeaf : checkC4Leaf (sArb b.dLo.toB) (sArb b.dHi.toB) b.al.toB b.mu.toB b.lam.toB
@@ -1600,8 +1553,8 @@ theorem checkC4Leaf_sound {b : BandSpec} (hb : b.Valid)
 
 theorem C4StripHolds_sound {b : BandSpec} (hb : b.Valid)
     {atSlope btInt cLo cHi : B}
-    (hat : ExactBall atSlope) (hbt : ExactBall btInt)
-    (hcLo : ExactBall cLo) (hcHi : ExactBall cHi)
+    (hat : BExact atSlope) (hbt : BExact btInt)
+    (hcLo : BExact cLo) (hcHi : BExact cHi)
     (hcDom : 1 / 512 ≤ cLo.mid ∧ cLo.mid ≤ cHi.mid ∧ cHi.mid ≤ 1 / 2)
     (hat_rng : 0 ≤ atSlope.mid ∧ atSlope.mid ≤ 2 ∧ 0 ≤ btInt.mid)
     (hat_deg : atSlope.mid = 2 → btInt.mid = 0)
@@ -1676,10 +1629,6 @@ theorem C4StripHolds_sound {b : BandSpec} (hb : b.Valid)
     change xBotR * (1 - th) + th * xTop = x
     rw [h1, div_mul_cancel₀ _ hden.ne']
     ring
-  have hB0 : ExactBall B.zero := ⟨rfl, rfl⟩
-  have hB1 : ExactBall B.one := ⟨rfl, rfl⟩
-  have hmid0 : B.zero.mid = 0 := (hB0.eq_mid Bmem_zero).symm
-  have hmid1 : B.one.mid = 1 := (hB1.eq_mid Bmem_one).symm
   have hCover := C4Cover_sound_exact
     (P := fun c' th' =>
       let x' := xBotR * (1 - th') + th' * (atSlope.mid * c' + btInt.mid)
@@ -1695,31 +1644,31 @@ theorem C4StripHolds_sound {b : BandSpec} (hb : b.Valid)
         SIso c' < csA b t1 t2 sHi * SIso (c' + x' / 2) + csB b t1 t2 sHi * SIso (c' - x' / 2)
           + csBandConstant b t1 t2 * x')
     (cLo := cLo) (cHi := cHi) (thLo := B.zero) (thHi := B.one)
-    hCov hcLo hcHi hB0 hB1
+    hCov hcLo hcHi BExact_zero BExact_one
     ⟨le_rfl, hcDom.2.1, le_rfl⟩
-    ⟨le_rfl, by rw [hmid0, hmid1]; exact zero_le_one, le_rfl⟩
+    ⟨le_rfl, by rw [B.zero_mid, B.one_mid]; exact zero_le_one, le_rfl⟩
     (fun xA xB tA tB u1N u2N c' th' hxA hxB htA htB hcOrd hthOrd hLf hc' hth' => by
-      rw [hmid0, hmid1] at hthOrd
+      rw [B.zero_mid, B.one_mid] at hthOrd
       exact checkC4Leaf_sound hb hat hbt hBM_xBot hxBot_pos hxBot_lt
         ⟨hcDom.1, hcDom.2.2⟩ hat_rng hat_deg htop_rng hxA hxB htA htB hcOrd hthOrd hLf c' th' hc'
           hth')
-  have hRes := hCover c th hc ⟨by rw [hmid0]; exact hth0, by rw [hmid1]; exact hth1⟩
+  have hRes := hCover c th hc ⟨by rw [B.zero_mid]; exact hth0, by rw [B.one_mid]; exact hth1⟩
   dsimp only at hRes
   rwa [hx_eq] at hRes
 
 private theorem exact_ofRat (n : Int) (d : Nat)
     (hok : (B.ofRat n d).ok = true := by decide +kernel)
     (hR : (B.ofRat n d).R = 0 := by decide +kernel) :
-    ExactBall (B.ofRat n d) ∧ (B.ofRat n d).mid = (n : ℝ) / (d : ℝ) := by
-  have hex : ExactBall (B.ofRat n d) := ⟨hok, hR⟩
-  exact ⟨hex, (hex.eq_mid (Bmem_ofRat n d)).symm⟩
+    BExact (B.ofRat n d) ∧ (B.ofRat n d).mid = (n : ℝ) / (d : ℝ) := by
+  have hex : BExact (B.ofRat n d) := ⟨hok, hR⟩
+  exact ⟨hex, (hex.eq_of_bmem (Bmem_ofRat n d)).symm⟩
 
 private theorem C4StripHolds_at {b : BandSpec} (hb : b.Valid)
     {atSlope btInt cLo cHi : B} {a β lo hi : ℝ}
-    (hat : ExactBall atSlope) (hat_m : atSlope.mid = a)
-    (hbt : ExactBall btInt) (hbt_m : btInt.mid = β)
-    (hcLo : ExactBall cLo) (hcLo_m : cLo.mid = lo)
-    (hcHi : ExactBall cHi) (hcHi_m : cHi.mid = hi)
+    (hat : BExact atSlope) (hat_m : atSlope.mid = a)
+    (hbt : BExact btInt) (hbt_m : btInt.mid = β)
+    (hcLo : BExact cLo) (hcLo_m : cLo.mid = lo)
+    (hcHi : BExact cHi) (hcHi_m : cHi.mid = hi)
     (hcDom : 1 / 512 ≤ lo ∧ lo ≤ hi ∧ hi ≤ 1 / 2)
     (hat_rng : 0 ≤ a ∧ a ≤ 2 ∧ 0 ≤ β)
     (hat_deg : a = 2 → β = 0)
@@ -1764,12 +1713,6 @@ theorem C4BandHolds_sound {b : BandSpec} (hb : b.Valid) (hBand : C4BandHolds b)
         csBandConstant b t1 t2 * x ∧
       SIso c < csA b t1 t2 sHi * SIso (c + x / 2) + csB b t1 t2 sHi * SIso (c - x / 2) +
         csBandConstant b t1 t2 * x := by
-  have hB0 : ExactBall B.zero := ⟨rfl, rfl⟩
-  have hB1 : ExactBall B.one := ⟨rfl, rfl⟩
-  have hB2 : ExactBall B.two := ⟨rfl, rfl⟩
-  have hm0 : B.zero.mid = 0 := (hB0.eq_mid Bmem_zero).symm
-  have hm1 : B.one.mid = 1 := (hB1.eq_mid Bmem_one).symm
-  have hm2 : B.two.mid = 2 := (hB2.eq_mid Bmem_two).symm
   have hr1_512 := exact_ofRat 1 512
   have hr1_256 := exact_ofRat 1 256
   have hr1_128 := exact_ofRat 1 128
@@ -1791,26 +1734,26 @@ theorem C4BandHolds_sound {b : BandSpec} (hb : b.Valid) (hBand : C4BandHolds b)
       exact le_min (by linarith only [hu2]) (by linarith only [hu2, hhi])
     obtain ⟨hs0, hs1, hs2, hs3, hs4, -⟩ := hBand.seg0
     rcases le_total c (1 / 256) with h1 | h1
-    · exact C4StripHolds_at hb hB2 hm2 hB0 hm0
+    · exact C4StripHolds_at hb BExact_two B.two_mid BExact_zero B.zero_mid
         hr1_512.1 (by rw [hr1_512.2]; norm_num) hr1_256.1 (by rw [hr1_256.2]; norm_num)
         (by norm_num) (by norm_num) (fun _ => rfl) (htop0 _ _ (by norm_num))
         hs0 ⟨hc0, h1⟩ hxLo hxHi'
     rcases le_total c (1 / 128) with h2 | h2
-    · exact C4StripHolds_at hb hB2 hm2 hB0 hm0
+    · exact C4StripHolds_at hb BExact_two B.two_mid BExact_zero B.zero_mid
         hr1_256.1 (by rw [hr1_256.2]; norm_num) hr1_128.1 (by rw [hr1_128.2]; norm_num)
         (by norm_num) (by norm_num) (fun _ => rfl) (htop0 _ _ (by norm_num))
         hs1 ⟨h1, h2⟩ hxLo hxHi'
     rcases le_total c (1 / 64) with h3 | h3
-    · exact C4StripHolds_at hb hB2 hm2 hB0 hm0
+    · exact C4StripHolds_at hb BExact_two B.two_mid BExact_zero B.zero_mid
         hr1_128.1 (by rw [hr1_128.2]; norm_num) hr1_64.1 (by rw [hr1_64.2]; norm_num)
         (by norm_num) (by norm_num) (fun _ => rfl) (htop0 _ _ (by norm_num))
         hs2 ⟨h2, h3⟩ hxLo hxHi'
     rcases le_total c (1 / 32) with h4 | h4
-    · exact C4StripHolds_at hb hB2 hm2 hB0 hm0
+    · exact C4StripHolds_at hb BExact_two B.two_mid BExact_zero B.zero_mid
         hr1_64.1 (by rw [hr1_64.2]; norm_num) hr1_32.1 (by rw [hr1_32.2]; norm_num)
         (by norm_num) (by norm_num) (fun _ => rfl) (htop0 _ _ (by norm_num))
         hs3 ⟨h3, h4⟩ hxLo hxHi'
-    · exact C4StripHolds_at hb hB2 hm2 hB0 hm0
+    · exact C4StripHolds_at hb BExact_two B.two_mid BExact_zero B.zero_mid
         hr1_32.1 (by rw [hr1_32.2]; norm_num) hr1_16.1 (by rw [hr1_16.2]; norm_num)
         (by norm_num) (by norm_num) (fun _ => rfl) (htop0 _ _ (by norm_num))
         hs4 ⟨h4, hc_s0⟩ hxLo hxHi'
@@ -1825,21 +1768,21 @@ theorem C4BandHolds_sound {b : BandSpec} (hb : b.Valid) (hBand : C4BandHolds b)
         exact le_min (by linarith only [hlo, hu1]) (by linarith only [hu2, hhi])
       obtain ⟨hs0, hs1, hs2, hs3, -⟩ := hBand.seg1
       rcases le_total c (1 / 8) with h1 | h1
-      · exact C4StripHolds_at hb hB1 hm1 hr1_16.1 (by rw [hr1_16.2]; norm_num)
+      · exact C4StripHolds_at hb BExact_one B.one_mid hr1_16.1 (by rw [hr1_16.2]; norm_num)
           hr1_16.1 (by rw [hr1_16.2]; norm_num) hr1_8.1 (by rw [hr1_8.2]; norm_num)
           (by norm_num) (by norm_num) (by norm_num) (htop1 _ _ (by norm_num) (by norm_num))
           hs0 ⟨hc_gt0, h1⟩ hxLo hxHi'
       rcases le_total c (3 / 16) with h2 | h2
-      · exact C4StripHolds_at hb hB1 hm1 hr1_16.1 (by rw [hr1_16.2]; norm_num)
+      · exact C4StripHolds_at hb BExact_one B.one_mid hr1_16.1 (by rw [hr1_16.2]; norm_num)
           hr1_8.1 (by rw [hr1_8.2]; norm_num) hr3_16.1 (by rw [hr3_16.2]; norm_num)
           (by norm_num) (by norm_num) (by norm_num) (htop1 _ _ (by norm_num) (by norm_num))
           hs1 ⟨h1, h2⟩ hxLo hxHi'
       rcases le_total c (1 / 4) with h3 | h3
-      · exact C4StripHolds_at hb hB1 hm1 hr1_16.1 (by rw [hr1_16.2]; norm_num)
+      · exact C4StripHolds_at hb BExact_one B.one_mid hr1_16.1 (by rw [hr1_16.2]; norm_num)
           hr3_16.1 (by rw [hr3_16.2]; norm_num) hr1_4.1 (by rw [hr1_4.2]; norm_num)
           (by norm_num) (by norm_num) (by norm_num) (htop1 _ _ (by norm_num) (by norm_num))
           hs2 ⟨h2, h3⟩ hxLo hxHi'
-      · exact C4StripHolds_at hb hB1 hm1 hr1_16.1 (by rw [hr1_16.2]; norm_num)
+      · exact C4StripHolds_at hb BExact_one B.one_mid hr1_16.1 (by rw [hr1_16.2]; norm_num)
           hr1_4.1 (by rw [hr1_4.2]; norm_num) hr5_16.1 (by rw [hr5_16.2]; norm_num)
           (by norm_num) (by norm_num) (by norm_num) (htop1 _ _ (by norm_num) (by norm_num))
           hs3 ⟨h3, hc_s1⟩ hxLo hxHi'
@@ -1852,11 +1795,11 @@ theorem C4BandHolds_sound {b : BandSpec} (hb : b.Valid) (hBand : C4BandHolds b)
         exact le_min (by linarith only [hlo, hu1]) (by linarith only [hu1])
       obtain ⟨hs0, hs1, -⟩ := hBand.seg2
       rcases le_total c (3 / 8) with h1 | h1
-      · exact C4StripHolds_at hb hB0 hm0 hr3_8.1 (by rw [hr3_8.2]; norm_num)
+      · exact C4StripHolds_at hb BExact_zero B.zero_mid hr3_8.1 (by rw [hr3_8.2]; norm_num)
           hr5_16.1 (by rw [hr5_16.2]; norm_num) hr3_8.1 (by rw [hr3_8.2]; norm_num)
           (by norm_num) (by norm_num) (by norm_num) (htop2 _ _ (by norm_num))
           hs0 ⟨hc_gt1, h1⟩ hxLo hxHi'
-      · exact C4StripHolds_at hb hB0 hm0 hr3_8.1 (by rw [hr3_8.2]; norm_num)
+      · exact C4StripHolds_at hb BExact_zero B.zero_mid hr3_8.1 (by rw [hr3_8.2]; norm_num)
           hr3_8.1 (by rw [hr3_8.2]; norm_num) hr1_2.1 (by rw [hr1_2.2]; norm_num)
           (by norm_num) (by norm_num) (by norm_num) (htop2 _ _ (by norm_num))
           hs1 ⟨h1, hc1⟩ hxLo hxHi'

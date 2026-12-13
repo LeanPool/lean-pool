@@ -28,14 +28,14 @@ theorem checkReg1_sound_aux {b : BandSpec} (hb : b.Valid)
     (h1 : checkReg1 b.al.toB b.mu.toB = true)
     {p0 p1 d : ℝ} (hd : 0 < d ∧ d ≤ b.dHiR)
     (hp : 0 ≤ p0 ∧ p0 ≤ p1 ∧ p1 ≤ 1 / 256) :
-    TwoPtIneqAux b.alR b.muR b.lamR p0 p1 d := by
+    TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   have hd16 : d ≤ 1 / 16 := hd.2.trans (hb.dHi_le_max.trans (by norm_num))
   have hd2 : d ≤ 1 / 2 := hd16.trans (by norm_num)
   have hp1_le1 : p1 ≤ 1 := hp.2.2.trans (by norm_num)
   have hD_nn : 0 ≤ DTwoPt p0 p1 d :=
     D_twoPt_nonneg hp.1 hp.2.1 hp1_le1 hd.1.le (hd2.trans (by norm_num))
   rcases hp.2.1.eq_or_lt with rfl | hp01
-  · unfold TwoPtIneqAux DTwoPt shTwoPt; simp
+  · exact twoPtIneq_diag b.alR b.muR b.lamR p0 d
   · refine ⟨hD_nn, ?_⟩
     set z := p1 - p0
     have hz : 0 < z := sub_pos.mpr hp01

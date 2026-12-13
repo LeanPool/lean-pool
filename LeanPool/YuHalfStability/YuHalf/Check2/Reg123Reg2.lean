@@ -857,7 +857,7 @@ private theorem firstMethodConclude
     _ ≤ DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) :=
         hprod_D_Sp
 
-private theorem differenceEvaluatorEnclosure (p0 p1 : ℝ) (_hp : 63 / 64 ≤ p0 ∧ p0 ≤ p1 ∧ p1 ≤ 1)
+private theorem differenceEvaluatorEnclosure
     (r0 r1 t0a t0b dhS : B) (qr qt0 : ℝ) (hqr0 : 0 ≤ qr) (hqt0_pos : 0 < qt0)
     (hr0_nn : 0 ≤ r0.mid) (hqr_lo : r0.mid ≤ qr) (hqr_hi : qr ≤ r1.mid)
     (hqt0_lo : t0a.mid ≤ qt0) (hqt0_hi : qt0 ≤ t0b.mid) (hdh_pos : 0 < dhS.mid)
@@ -908,11 +908,8 @@ private theorem differenceEvaluatorEnclosure (p0 p1 : ℝ) (_hp : 63 / 64 ≤ p0
       ⟨le_trans (min_le_left _ _) hp1_lo, le_trans hp1_hi (le_max_right _ _)⟩)
     hmem_dh hqp0_pos.le hqp01.le hqp1_le1 hdh_pos.le hdh2
 
-private theorem secondMethodRemainderEnclosure (b : BandSpec)
-    (_h2 : C2Cover
-      (checkReg2Leaf b.al.toB b.mu.toB b.lam.toB
-        (B.one.add (B.two.mul (b.al.toB.mul (B.one.sub b.al.toB)).sqrt)))
-      B.zero B.one B.zero tQuad b.dLo.toB.lowerBall b.dHi.toB.upperBall) (r0 t0a t0b dhS : B)
+private theorem secondMethodRemainderEnclosure
+    (r0 t0a t0b dhS : B)
     (qr qt0 qd : ℝ) (hqr1 : qr < 1) (hqt0_pos : 0 < qt0) (hqd0 : 0 < qd) (hr0_nn : 0 ≤ r0.mid)
     (ht0b_8 : t0b.mid ≤ 1 / 8) (hqr_lo : r0.mid ≤ qr) (hqt0_lo : t0a.mid ≤ qt0)
     (hqt0_hi : qt0 ≤ t0b.mid) (hqd_dh : qd ≤ dhS.mid) (hdh_lt16 : dhS.mid < 1 / 16)
@@ -1057,11 +1054,7 @@ private theorem secondMethodPairLowerBound (b : BandSpec) (r0 r1 t0a t0b : B) (q
       qt0) := by ring
 
 private theorem secondMethodLambdaEnclosure (b : BandSpec)
-    (_h2 : C2Cover
-      (checkReg2Leaf b.al.toB b.mu.toB b.lam.toB
-        (B.one.add (B.two.mul (b.al.toB.mul (B.one.sub b.al.toB)).sqrt)))
-      B.zero B.one B.zero tQuad b.dLo.toB.lowerBall b.dHi.toB.upperBall) (p0 p1 : ℝ)
-    (_hp : 63 / 64 ≤ p0 ∧ p0 ≤ p1 ∧ p1 ≤ 1) (r1 t0a dlS : B) (qr qt0 qd : ℝ) (hqr0 : 0 ≤ qr)
+    (r1 t0a dlS : B) (qr qt0 qd : ℝ) (hqr0 : 0 ≤ qr)
     (hqt0_pos : 0 < qt0) (hqd0 : 0 < qd) (hr1_le1 : r1.mid ≤ 1) (hqr_hi : qr ≤ r1.mid)
     (hdl_qd : dlS.mid ≤ qd) (hqd2 : qd ≤ 1 / 2) :
     let qp0 : ℝ := 1 - qt0 ^ 2;
@@ -1644,11 +1637,7 @@ private theorem secondMethodIntervalComparison
         mul_le_mul hD_pol_bound hSp_B (mul_pos hqt0_pos htot_pos).le hD_nn
 
 private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
-    (h2 : C2Cover
-      (checkReg2Leaf b.al.toB b.mu.toB b.lam.toB
-        (B.one.add (B.two.mul (b.al.toB.mul (B.one.sub b.al.toB)).sqrt)))
-      B.zero B.one B.zero tQuad b.dLo.toB.lowerBall b.dHi.toB.upperBall) (p0 p1 : ℝ)
-    (hp : 63 / 64 ≤ p0 ∧ p0 ≤ p1 ∧ p1 ≤ 1) (r0 r1 t0a t0b dlS dhS : B) (tag : ℕ) (qr qt0 qd : ℝ)
+    (r0 r1 t0a t0b dlS dhS : B) (tag : ℕ) (qr qt0 qd : ℝ)
     (hLeaf : (have kloS := KOdeArb dlS;
       if (tag == 0 || tag == 1) = true then
         if t0b.le (B.ofRat 1 64) = true then
@@ -1930,7 +1919,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
         have hmem_kd : Bmem kd (KdReal dhS.mid (qr ^ 2) 1) := by
           rw [← hkd_eq]; exact Bmem_KdRArb hmem_rIv hmem_dh hqr0 hqr1.le hdh_pos.le hdh2
         have hmem_kdPq : Bmem kdPq (KdReal dhS.mid qp0 qp1) := by
-          exact differenceEvaluatorEnclosure p0 p1 hp r0 r1 t0a t0b dhS qr qt0 hqr0 hqt0_pos
+          exact differenceEvaluatorEnclosure r0 r1 t0a t0b dhS qr qt0 hqr0 hqt0_pos
             hr0_nn hqr_lo hqr_hi hqt0_lo hqt0_hi hdh_pos hdh2 hqp0_pos hqp01 hqp1_le1 hmem_r0
             hmem_r1 hmem_t0a hmem_t0b hmem_dh ht0a_pos kdPq hkdPq_eq
         have hmem_rem1 : Bmem rem1_raw ((w0w.ubOf * t0b.mid ^ 2) / ((1 - dhS.mid) * (1 +
@@ -1946,7 +1935,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
             qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) *
               (4 * kd.lbOf + 4 * t0a.mid ^ 3 * kdPq.lbOf - remUse_val) ≤
               DTwoPt qp0 qp1 qd := by
-          exact secondMethodRemainderEnclosure b h2 r0 t0a t0b dhS qr qt0 qd hqr1 hqt0_pos hqd0
+          exact secondMethodRemainderEnclosure r0 t0a t0b dhS qr qt0 qd hqr1 hqt0_pos hqd0
             hr0_nn ht0b_8 hqr_lo hqt0_lo hqt0_hi hqd_dh hdh_lt16 hqd2 hmem_r0 hmem_t0a hmem_t0b
             ht0a_pos kd kdPq w0w rem1_raw rem2_raw hrem2_eq remUse hremUse_eq dPol hok_dPol
             hok_kd hok_kdPq hok_remUse hw0w_nn hw0w_bd hmem_kd hmem_kdPq hrem1_ub
@@ -1977,7 +1966,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
             hmem_t0b hok_gRt hok_gT
         have hlamPol_ex : ∃ lamPol_val : ℝ, Bmem lamPol lamPol_val ∧
             qt0 * lamPol_val ≤ b.lamR * DTwoPt qp0 qp1 qd := by
-          exact secondMethodLambdaEnclosure b h2 p0 p1 hp r1 t0a dlS qr qt0 qd hqr0 hqt0_pos
+          exact secondMethodLambdaEnclosure b r1 t0a dlS qr qt0 qd hqr0 hqt0_pos
             hqd0 hr1_le1 hqr_hi hdl_qd hqd2 hqr2_lt1 hD_nn hlam_pos hmem_r1 hmem_dl kd kdPq
             dPol lamPol hlamPol_eq remUse_val hmem_dPol hdPol_pos hD_pol_bound
         obtain ⟨lamPol_val, hmem_lamPol, hlamPol_le⟩ := hlamPol_ex
@@ -1997,9 +1986,9 @@ theorem reg2_sound_aux {b : BandSpec} (hb : b.Valid)
       B.zero B.one B.zero tQuad b.dLo.toB.lowerBall b.dHi.toB.upperBall)
     {p0 p1 d : ℝ} (hd : 0 < d ∧ b.dLoR ≤ d ∧ d ≤ b.dHiR)
     (hp : 63 / 64 ≤ p0 ∧ p0 ≤ p1 ∧ p1 ≤ 1) :
-    TwoPtIneqAux b.alR b.muR b.lamR p0 p1 d := by
+    TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   rcases hp.2.1.eq_or_lt with rfl | hp01
-  · unfold TwoPtIneqAux DTwoPt shTwoPt; simp
+  · exact twoPtIneq_diag b.alR b.muR b.lamR p0 d
   · -- Polar reparametrization `p0 = 1 - t0_pt^2`, `p1 = 1 - r_pt^2 * t0_pt^2`
     have h1mp0_pos : 0 < 1 - p0 := by linarith [hp.2.2]
     have h1mp1_nn : 0 ≤ 1 - p1 := by linarith [hp.2.2]
@@ -2026,7 +2015,7 @@ theorem reg2_sound_aux {b : BandSpec} (hb : b.Valid)
     have hdE := BandSpec_dEndpoints hb
     refine C2Cover_sound_exact
       (P := fun qr qt0 qd => 0 ≤ qr → qr < 1 → 0 < qt0 → qt0 ≤ 1 / 8 → 0 < qd → qd ≤ b.dHiR →
-        TwoPtIneqAux b.alR b.muR b.lamR (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd)
+        TwoPtIneq b.alR b.muR b.lamR (1 - qt0 ^ 2) (1 - qr ^ 2 * qt0 ^ 2) qd)
       h2 ⟨BExact_zero, BExact_one, BExact_zero, BExact_tQuad, hdE.1, hdE.2.1⟩
       ?_ r_pt t0_pt d
       ⟨by rw [mid_zero]; exact hr_pt_nn, by rw [mid_one]; exact hr_pt_lt1.le⟩
@@ -2114,7 +2103,7 @@ theorem reg2_sound_aux {b : BandSpec} (hb : b.Valid)
           hmem_cqs hcqs_bd hmem_kd hD_A1 hD_A2
       · rw [ite_eq_right ht0b64B] at hLeaf; cases hLeaf
     · -- Method B (`tag = 2`, `t0a > 0`, `t0b ≤ 1/8`)
-      exact secondMethodComparison b hb h2 p0 p1 hp r0 r1 t0a t0b dlS dhS tag qr qt0 qd hLeaf hqr0
+      exact secondMethodComparison b hb r0 r1 t0a t0b dlS dhS tag qr qt0 qd hLeaf hqr0
         hqr1 hqt0_pos hqt0_8 hqd0 hr0_nn hr1_le1 ht0a_nn ht0b_8 hqr_lo hqr_hi hqt0_lo hqt0_hi
         hdl_qd hqd_dh hdh_lt16 hdh_pos hqd2 hdh2 hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn
         hal_pos hal_lt1 hlam_pos hmem_r0 hmem_r1 hmem_t0a hmem_t0b hmem_dl hmem_dh hmem_rIv klo_val

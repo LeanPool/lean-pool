@@ -26,13 +26,16 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 open YuHalf.Kernel
 
-/-! ## Auxiliary Mirror Definitions (Defeq to `Regions123.TwoPtIneq` and `Regions123.Box3`) -/
-
-/-- Analytic pair inequality stated with the explicit band parameters. -/
-def TwoPtIneqAux (al mu lam p0 p1 d : ℝ) : Prop :=
+/-- The pointwise target of Theorem 4.20 at `(p0, p1, d)` with band parameters
+`(al, mu, lam)`. -/
+def TwoPtIneq (al mu lam p0 p1 d : ℝ) : Prop :=
   0 ≤ DTwoPt p0 p1 d ∧
   mu * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 ≤
     DTwoPt p0 p1 d * (SpairTwoPt al p0 p1 + lam * DTwoPt p0 p1 d)
+
+theorem twoPtIneq_diag (al mu lam p d : ℝ) : TwoPtIneq al mu lam p p d := by
+  unfold TwoPtIneq DTwoPt shTwoPt
+  simp
 
 /-! ## Basic `B.rad`, `lbOf`, `ubOf`, and `.ok` Propagation -/
 
@@ -264,93 +267,6 @@ theorem B.sqrt_lbOf_nonneg (a : B) : 0 ≤ (B.sqrt a).lbOf :=
 
 /-! ## Radius-Zero Exact Balls (`BExact`) and Sub-Box Cover Soundness -/
 
-/-- A valid dyadic ball with zero radius. -/
-def BExact (a : B) : Prop := a.ok = true ∧ a.R = 0
-
-instance (a : B) : Decidable (BExact a) :=
-  inferInstanceAs (Decidable (a.ok = true ∧ a.R = 0))
-
-theorem B.zero_mid : B.zero.mid = 0 := by
-  unfold B.zero B.mid; rw [B.cO_eq]; norm_num
-
-theorem B.one_mid : B.one.mid = 1 := by
-  unfold B.one B.mid; rw [Nat.add_eq]; push_cast; rw [B.cO_eq, B.cS_eq]; ring
-
-namespace BExact
-
-theorem rad_eq {a : B} (h : BExact a) : a.rad = 0 := by
-  simp [B.rad, h.2]
-
-theorem lbOf_eq {a : B} (h : BExact a) : a.lbOf = a.mid := by
-  simp [B.lbOf, h.rad_eq]
-
-theorem ubOf_eq {a : B} (h : BExact a) : a.ubOf = a.mid := by
-  simp [B.ubOf, h.rad_eq]
-
-theorem bin_mid {a : B} (h : BExact a) : Bin a a.mid := by
-  rw [Bin_iff_Icc, h.lbOf_eq, h.ubOf_eq]; exact ⟨le_rfl, le_rfl⟩
-
-theorem bmem_mid {a : B} (h : BExact a) : Bmem a a.mid :=
-  Bmem_of_Bin h.bin_mid
-
-theorem eq_of_bmem {a : B} {x : ℝ} (h : BExact a) (hx : Bmem a x) : x = a.mid := by
-  have hbin := (Bin_iff_Icc a x).mp (hx h.1)
-  rw [h.lbOf_eq, h.ubOf_eq] at hbin
-  linarith [hbin.1, hbin.2]
-
-theorem mid_le_iff_M_le {a b : B} : a.mid ≤ b.mid ↔ a.M ≤ b.M := by
-  unfold B.mid
-  have hpos : (0 : ℝ) < 2 ^ 96 := by positivity
-  rw [div_le_div_iff_of_pos_right hpos, sub_le_sub_iff_right]
-  exact_mod_cast Iff.rfl
-
-theorem midPt {a b : B} (ha : BExact a) (hb : BExact b) : BExact (B.midPt a b) := by
-  refine ⟨?_, rfl⟩
-  simp [B.midPt, ha.1, hb.1, band]
-
-theorem midPt_bounds {a b : B} (hle : a.mid ≤ b.mid) :
-    a.mid ≤ (B.midPt a b).mid ∧ (B.midPt a b).mid ≤ b.mid := by
-  have hM : a.M ≤ b.M := mid_le_iff_M_le.mp hle
-  have hmM : (B.midPt a b).M = (a.M + b.M) / 2 := by
-    simp only [B.midPt, Nat.shiftRight_eq, Nat.shiftRight_eq_div_pow, Nat.add_eq]
-  exact ⟨mid_le_iff_M_le.mpr (by omega), mid_le_iff_M_le.mpr (by omega)⟩
-
-theorem upperBall {a : B} (hok : a.ok = true) : BExact a.upperBall :=
-  ⟨hok, rfl⟩
-
-theorem lowerBall_of_ge {a : B} (hok : a.ok = true) (hR : a.R ≤ a.M) :
-    BExact a.lowerBall ∧ a.lowerBall.mid = a.lbOf := by
-  have hR0 : a.lowerBall.R = 0 := by simp only [B.lowerBall, Nat.sub_eq]; omega
-  have hex : BExact a.lowerBall := ⟨hok, hR0⟩
-  have hlb := (B.lowerBall_spec a).2.1
-  rw [hex.lbOf_eq] at hlb
-  exact ⟨hex, hlb⟩
-
-theorem one_sub_exact {v : B} (hv : BExact v) (h0 : 0 ≤ v.mid) (h1 : v.mid ≤ 1) :
-    BExact (B.sub B.one v) ∧ (B.sub B.one v).mid = 1 - v.mid := by
-  have hv0 : B.cO ≤ v.M := by
-    have h0' : B.zero.mid ≤ v.mid := by rwa [B.zero_mid]
-    exact mid_le_iff_M_le.mp h0'
-  have hv1 : v.M ≤ B.cO + B.cS := by
-    have h1' : v.mid ≤ B.one.mid := by rwa [B.one_mid]
-    have hM := mid_le_iff_M_le.mp h1'
-    simpa only [B.one, Nat.add_eq] using hM
-  have hcO2 : B.cO2 = 2 * B.cO := by unfold B.cO2 B.cO; decide
-  have hcS : B.cS < B.cO := by unfold B.cS B.cO; decide
-  have hR : (B.sub B.one v).R = 0 := by
-    simp only [B.sub, B.subR, B.addR, B.negR, B.one, hv.2, hcO2, Nat.add_eq, Nat.sub_eq]
-    omega
-  have hok : (B.sub B.one v).ok = true := by
-    rw [B.ok_sub]; simp [B.one, hv.1, band]
-  have hex : BExact (B.sub B.one v) := ⟨hok, hR⟩
-  have hmem : Bmem (B.sub B.one v) (1 - v.mid) := Bmem_sub Bmem_one hv.bmem_mid
-  exact ⟨hex, (hex.eq_of_bmem hmem).symm⟩
-
-end BExact
-
-theorem BExact_zero : BExact B.zero := by decide +kernel
-theorem BExact_one : BExact B.one := by decide +kernel
-theorem BExact_half : BExact B.half := by decide +kernel
 theorem BExact_pMid : BExact pMid := by decide +kernel
 theorem BExact_pQuad : BExact pQuad := by decide +kernel
 theorem BExact_tQuad : BExact tQuad := by decide +kernel

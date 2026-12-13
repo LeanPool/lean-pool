@@ -30,15 +30,9 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 open YuHalf.Kernel
 
-private theorem exactPt_bounds {c : B} {v : ℝ} (hc : ExactPt c) (hmem : Bmem c v) :
-    c.lbOf = v ∧ c.ubOf = v := by
-  have h := (Bin_iff_Icc c v).mp (hmem hc.2)
-  have heq := hc.lbOf_eq_ubOf
-  exact ⟨by linarith [h.1, h.2], by linarith [h.1, h.2]⟩
-
 private theorem reg4a_strip_sound {b : BandSpec} (hb : b.Valid)
     {ma mb zb : B} {maR mbR zbR p0 p1 d : ℝ}
-    (hExMa : ExactPt ma) (hExMb : ExactPt mb) (hExZb : ExactPt zb)
+    (hExMa : BExact ma) (hExMb : BExact mb) (hExZb : BExact zb)
     (hMemMa : Bmem ma maR) (hMemMb : Bmem mb mbR) (hMemZb : Bmem zb zbR)
     (hCov : C2Cover (checkReg4aLeaf b.al.toB b.mu.toB)
       ma mb B.zero zb b.dLo.toB.lowerBall b.dHi.toB.upperBall)
@@ -47,11 +41,11 @@ private theorem reg4a_strip_sound {b : BandSpec} (hb : b.Valid)
     (hmLo : maR ≤ (p0 + p1) / 2) (hmHi : (p0 + p1) / 2 ≤ mbR)
     (hzHi : p1 - p0 ≤ zbR) :
     TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
-  have hExZ0 : ExactPt B.zero := ⟨by decide +kernel, by decide +kernel⟩
-  have hMa := (exactPt_bounds hExMa hMemMa).1
-  have hMb := (exactPt_bounds hExMb hMemMb).2
-  have hZa := (exactPt_bounds hExZ0 Bmem_zero).1
-  have hZb := (exactPt_bounds hExZb hMemZb).2
+  have hExZ0 : BExact B.zero := BExact_zero
+  have hMa := (hExMa.endpoints_of_bmem hMemMa).1
+  have hMb := (hExMb.endpoints_of_bmem hMemMb).2
+  have hZa := (hExZ0.endpoints_of_bmem Bmem_zero).1
+  have hZb := (hExZb.endpoints_of_bmem hMemZb).2
   let m := (p0 + p1) / 2
   let z := p1 - p0
   have hIneq : TwoPtIneq b.alR b.muR b.lamR (m - z / 2) (m + z / 2) d :=
@@ -146,7 +140,7 @@ theorem reg4a_sound {b : BandSpec} (hb : b.Valid)
 private theorem reg4b_rect_sound {b : BandSpec} (hb : b.Valid)
     {p0a p0b p1a p1b : B} {p0aR p0bR p1aR p1bR p0 p1 d : ℝ}
     (h4a_done : ∀ q0 q1 : ℝ, InReg4aUnion q0 q1 → TwoPtIneq b.alR b.muR b.lamR q0 q1 d)
-    (hEx0 : ExactPt p0a ∧ ExactPt p0b) (hEx1 : ExactPt p1a ∧ ExactPt p1b)
+    (hEx0 : BExact p0a ∧ BExact p0b) (hEx1 : BExact p1a ∧ BExact p1b)
     (hMem0a : Bmem p0a p0aR) (hMem0b : Bmem p0b p0bR)
     (hMem1a : Bmem p1a p1aR) (hMem1b : Bmem p1b p1bR)
     (hCov : C2Cover (checkReg4bLeaf b.al.toB b.mu.toB b.lam.toB)
@@ -155,10 +149,10 @@ private theorem reg4b_rect_sound {b : BandSpec} (hb : b.Valid)
     (hp01 : p0 ≤ p1)
     (hb0 : p0aR ≤ p0 ∧ p0 ≤ p0bR) (hb1 : p1aR ≤ p1 ∧ p1 ≤ p1bR) :
     TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
-  have h0a := (exactPt_bounds hEx0.1 hMem0a).1
-  have h0b := (exactPt_bounds hEx0.2 hMem0b).2
-  have h1a := (exactPt_bounds hEx1.1 hMem1a).1
-  have h1b := (exactPt_bounds hEx1.2 hMem1b).2
+  have h0a := (hEx0.1.endpoints_of_bmem hMem0a).1
+  have h0b := (hEx0.2.endpoints_of_bmem hMem0b).2
+  have h1a := (hEx1.1.endpoints_of_bmem hMem1a).1
+  have h1b := (hEx1.2.endpoints_of_bmem hMem1b).2
   exact C2Cover_sound_band hb (P := fun q0 q1 d' => TwoPtIneq b.alR b.muR b.lamR q0 q1 d')
     hd hEx0 hEx1
     ⟨by rw [h0a]; exact hb0.1, by rw [h0b]; exact hb0.2⟩
@@ -179,10 +173,10 @@ theorem reg4b_sound {b : BandSpec} (hb : b.Valid)
     (hd : 0 < d ∧ b.dLoR ≤ d ∧ d ≤ b.dHiR)
     (hp : 0 ≤ p0 ∧ p0 ≤ p1 ∧ p0 ≤ 63 / 64 ∧ 1 / 256 ≤ p1 ∧ p1 ≤ 255 / 256) :
     TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
-  have hEx0 : ExactPt B.zero := ⟨by decide +kernel, by decide +kernel⟩
-  have hExD0 : ExactPt delta0 := ⟨by decide +kernel, by decide +kernel⟩
-  have hExPQ : ExactPt pQuad := ⟨by decide +kernel, by decide +kernel⟩
-  have hExD1 : ExactPt (B.sub B.one delta1) := ⟨by decide +kernel, by decide +kernel⟩
+  have hEx0 : BExact B.zero := BExact_zero
+  have hExD0 : BExact delta0 := BExact_delta0
+  have hExPQ : BExact pQuad := BExact_pQuad
+  have hExD1 : BExact (B.sub B.one delta1) := BExact_oneSubDelta1
   have hMemD0 : Bmem delta0 (1 / 256) := by simpa [delta0] using Bmem_ofRat 1 256
   have hMemPQ : Bmem pQuad (63 / 64) := by simpa [pQuad] using Bmem_ofRat 63 64
   have hMemD1 : Bmem (B.sub B.one delta1) (255 / 256) := by

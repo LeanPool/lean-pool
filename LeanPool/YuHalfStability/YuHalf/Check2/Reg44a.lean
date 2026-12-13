@@ -35,10 +35,10 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 open YuHalf.Kernel
 
-private theorem sum_pos_of_midPt_pos {za zb : B} (hza : ExactPt za) (hzb : ExactPt zb)
+private theorem sum_pos_of_midPt_pos {za zb : B} (hza : BExact za) (hzb : BExact zb)
     (hpos : 0 < (B.midPt za zb).mid) :
     0 < za.lbOf + zb.ubOf := by
-  rw [hza.lbOf_eq_mid, hzb.ubOf_eq_mid]
+  rw [hza.lbOf_eq, hzb.ubOf_eq]
   unfold B.midPt B.mid at hpos
   unfold B.mid
   dsimp only [] at hpos
@@ -1756,8 +1756,8 @@ private theorem centeredLeafComparison
 theorem checkReg4aLeaf_sound {b : BandSpec} (hb : b.Valid)
     {ma mb za zb dlB dhB : B} {tag : Nat} {m z d : ℝ}
     (hd0 : 0 < d) (hz0 : 0 < z)
-    (hExM : ExactPt ma ∧ ExactPt mb)
-    (hExZ : ExactPt za ∧ ExactPt zb)
+    (hExM : BExact ma ∧ BExact mb)
+    (hExZ : BExact za ∧ BExact zb)
     (hD : LeafDBounds dlB dhB d)
     (hEval : checkReg4aLeaf b.al.toB b.mu.toB ma mb za zb dlB dhB tag = true)
     (hBox : Box3 ma mb za zb dlB dhB m z d) :
@@ -1791,8 +1791,8 @@ theorem checkReg4aLeaf_sound {b : BandSpec} (hb : b.Valid)
   set zmR := zm.mid
   have hmm_mem : Bmem mm mmR := Bmem_mid mm
   have hzm_mem : Bmem zm zmR := Bmem_mid zm
-  have hmm_bds : maR ≤ mmR ∧ mmR ≤ mbR := hExM.1.midPt_bounds hExM.2 hm_box.1 hm_box.2
-  have hzm_bds : zaR ≤ zmR ∧ zmR ≤ zbR := hExZ.1.midPt_bounds hExZ.2 hz_box.1 hz_box.2
+  have hmm_bds : maR ≤ mmR ∧ mmR ≤ mbR := hExM.1.midPt_endpoint_bounds hExM.2 hm_box.1 hm_box.2
+  have hzm_bds : zaR ≤ zmR ∧ zmR ≤ zbR := hExZ.1.midPt_endpoint_bounds hExZ.2 hz_box.1 hz_box.2
   let hm := B.max (B.sub mb mm) (B.sub mm ma)
   let hz := B.max (B.sub zb zm) (B.sub zm za)
   set hmR := max (mbR - mmR) (mmR - maR)

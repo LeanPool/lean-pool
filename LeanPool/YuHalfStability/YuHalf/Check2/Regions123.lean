@@ -38,17 +38,6 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 open YuHalf.Kernel
 
-/-- The pointwise target of Theorem 4.20 at `(p0, p1, d)` with band parameters
-`(al, mu, lam)`. -/
-def TwoPtIneq (al mu lam p0 p1 d : ℝ) : Prop :=
-  0 ≤ DTwoPt p0 p1 d ∧
-  mu * (sReal d) ^ 2 * (shTwoPt p0 p1) ^ 2 ≤
-    DTwoPt p0 p1 d * (SpairTwoPt al p0 p1 + lam * DTwoPt p0 p1 d)
-
-theorem twoPtIneq_diag (al mu lam p d : ℝ) : TwoPtIneq al mu lam p p d := by
-  unfold TwoPtIneq DTwoPt shTwoPt
-  simp
-
 /-! ## Soundness of 3-Axis Algebraic Tree & Cover (`evalC2Tree` / `C2Cover`) -/
 
 /-- Three-dimensional box membership for closed dyadic interval endpoints. -/

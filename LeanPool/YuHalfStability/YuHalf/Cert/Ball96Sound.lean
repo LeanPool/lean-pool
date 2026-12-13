@@ -1279,4 +1279,127 @@ theorem B.exactEq_sound {a b : B} {x y : ℝ} (h : B.exactEq a b = true)
   rcases ab with ⟨a0, b0⟩
   simp [B.withStrict2]
 
+/-! ## Exact Dyadic Balls -/
+
+/-- A valid dyadic ball with zero radius. -/
+def BExact (a : B) : Prop := a.ok = true ∧ a.R = 0
+
+instance (a : B) : Decidable (BExact a) :=
+  inferInstanceAs (Decidable (a.ok = true ∧ a.R = 0))
+
+theorem BExact_zero : BExact B.zero := by decide +kernel
+theorem BExact_one : BExact B.one := by decide +kernel
+theorem BExact_two : BExact B.two := by decide +kernel
+theorem BExact_half : BExact B.half := by decide +kernel
+
+namespace BExact
+
+theorem rad_eq {a : B} (h : BExact a) : a.rad = 0 := by
+  simp [B.rad, h.2]
+
+theorem lbOf_eq {a : B} (h : BExact a) : a.lbOf = a.mid := by
+  simp [B.lbOf, h.rad_eq]
+
+theorem ubOf_eq {a : B} (h : BExact a) : a.ubOf = a.mid := by
+  simp [B.ubOf, h.rad_eq]
+
+theorem bin_mid {a : B} (h : BExact a) : Bin a a.mid := by
+  rw [Bin_iff_Icc, h.lbOf_eq, h.ubOf_eq]; exact ⟨le_rfl, le_rfl⟩
+
+theorem bmem_mid {a : B} (h : BExact a) : Bmem a a.mid :=
+  Bmem_of_Bin h.bin_mid
+
+theorem eq_of_bmem {a : B} {x : ℝ} (h : BExact a) (hx : Bmem a x) : x = a.mid := by
+  have hbin := (Bin_iff_Icc a x).mp (hx h.1)
+  rw [h.lbOf_eq, h.ubOf_eq] at hbin
+  linarith [hbin.1, hbin.2]
+
+theorem mid_le_iff_M_le {a b : B} : a.mid ≤ b.mid ↔ a.M ≤ b.M := by
+  unfold B.mid
+  have hpos : (0 : ℝ) < 2 ^ 96 := by positivity
+  rw [div_le_div_iff_of_pos_right hpos, sub_le_sub_iff_right]
+  exact_mod_cast Iff.rfl
+
+theorem midPt {a b : B} (ha : BExact a) (hb : BExact b) : BExact (B.midPt a b) := by
+  refine ⟨?_, rfl⟩
+  simp [B.midPt, ha.1, hb.1, band]
+
+theorem midPt_bounds {a b : B} (hle : a.mid ≤ b.mid) :
+    a.mid ≤ (B.midPt a b).mid ∧ (B.midPt a b).mid ≤ b.mid := by
+  have hM : a.M ≤ b.M := mid_le_iff_M_le.mp hle
+  have hmM : (B.midPt a b).M = (a.M + b.M) / 2 := by
+    simp only [B.midPt, Nat.shiftRight_eq, Nat.shiftRight_eq_div_pow, Nat.add_eq]
+  exact ⟨mid_le_iff_M_le.mpr (by omega), mid_le_iff_M_le.mpr (by omega)⟩
+
+theorem lbOf_eq_ubOf {a : B} (ha : BExact a) : a.lbOf = a.ubOf := by
+  rw [ha.lbOf_eq, ha.ubOf_eq]
+
+theorem endpoints_of_bmem {a : B} {x : ℝ} (ha : BExact a) (hx : Bmem a x) :
+    a.lbOf = x ∧ a.ubOf = x :=
+  ⟨ha.lbOf_eq.trans (ha.eq_of_bmem hx).symm, ha.ubOf_eq.trans (ha.eq_of_bmem hx).symm⟩
+
+theorem midPt_endpoint_bounds {a b : B} {u : ℝ} (ha : BExact a) (hb : BExact b)
+    (hlo : a.lbOf ≤ u) (hhi : u ≤ b.ubOf) :
+    a.lbOf ≤ (a.midPt b).mid ∧ (a.midPt b).mid ≤ b.ubOf := by
+  rw [ha.lbOf_eq] at hlo ⊢
+  rw [hb.ubOf_eq] at hhi ⊢
+  exact midPt_bounds (hlo.trans hhi)
+
+theorem upperBall {a : B} (hok : a.ok = true) : BExact a.upperBall :=
+  ⟨hok, rfl⟩
+
+theorem lowerBall_of_ge {a : B} (hok : a.ok = true) (hR : a.R ≤ a.M) :
+    BExact a.lowerBall ∧ a.lowerBall.mid = a.lbOf := by
+  have hR0 : a.lowerBall.R = 0 := by simp only [B.lowerBall, Nat.sub_eq]; omega
+  have hex : BExact a.lowerBall := ⟨hok, hR0⟩
+  have hlb := (B.lowerBall_spec a).2.1
+  rw [hex.lbOf_eq] at hlb
+  exact ⟨hex, hlb⟩
+
+theorem lowerBall_eq {a : B} (ha : BExact a) : a.lowerBall = a := by
+  cases a with
+  | mk M R ok =>
+    have hR : R = 0 := ha.2
+    subst hR
+    simp only [B.lowerBall, Nat.sub_eq, Nat.sub_zero, Nat.zero_sub]
+
+theorem upperBall_eq {a : B} (ha : BExact a) : a.upperBall = a := by
+  cases a with
+  | mk M R ok =>
+    have hR : R = 0 := ha.2
+    subst hR
+    rfl
+
+theorem one_sub_exact {v : B} (hv : BExact v) (h0 : 0 ≤ v.mid) (h1 : v.mid ≤ 1) :
+    BExact (B.sub B.one v) ∧ (B.sub B.one v).mid = 1 - v.mid := by
+  have hv0 : B.cO ≤ v.M := by
+    have h0' : B.zero.mid ≤ v.mid := by rwa [← BExact_zero.eq_of_bmem Bmem_zero]
+    exact mid_le_iff_M_le.mp h0'
+  have hv1 : v.M ≤ B.cO + B.cS := by
+    have h1' : v.mid ≤ B.one.mid := by rwa [← BExact_one.eq_of_bmem Bmem_one]
+    have hM := mid_le_iff_M_le.mp h1'
+    simpa only [B.one, Nat.add_eq] using hM
+  have hcO2 : B.cO2 = 2 * B.cO := by unfold B.cO2 B.cO; decide
+  have hcS : B.cS < B.cO := by unfold B.cS B.cO; decide
+  have hR : (B.sub B.one v).R = 0 := by
+    simp only [B.sub, B.subR, B.addR, B.negR, B.one, hv.2, hcO2, Nat.add_eq, Nat.sub_eq]
+    omega
+  have hok : (B.sub B.one v).ok = true := by
+    change band B.one.ok v.ok = true
+    simp [B.one, hv.1, band]
+  have hex : BExact (B.sub B.one v) := ⟨hok, hR⟩
+  have hmem : Bmem (B.sub B.one v) (1 - v.mid) := Bmem_sub Bmem_one hv.bmem_mid
+  exact ⟨hex, (hex.eq_of_bmem hmem).symm⟩
+
+end BExact
+
+/-- The real midpoint of the exact ball for zero. -/
+theorem B.zero_mid : B.zero.mid = 0 := (BExact_zero.eq_of_bmem Bmem_zero).symm
+
+/-- The real midpoint of the exact ball for one. -/
+theorem B.one_mid : B.one.mid = 1 := (BExact_one.eq_of_bmem Bmem_one).symm
+
+/-- The real midpoint of the exact ball for two. -/
+theorem B.two_mid : B.two.mid = 2 := (BExact_two.eq_of_bmem Bmem_two).symm
+
 end YuHalf.Cert

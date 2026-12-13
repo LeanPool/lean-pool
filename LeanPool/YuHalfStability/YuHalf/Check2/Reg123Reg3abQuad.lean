@@ -1670,7 +1670,7 @@ private theorem reg3a_quad_sound_aux {b : BandSpec} (hb : b.Valid)
     {p0 p1 d : ℝ} (hd : 0 < d ∧ b.dLoR ≤ d ∧ d ≤ b.dHiR)
     (hp : 0 ≤ p0 ∧ p0 ≤ 1 / 2 ∧ 255 / 256 ≤ p1 ∧ p1 ≤ 1)
     (h3a_cond : 1 - p1 ≤ 1024 * d) :
-    TwoPtIneqAux b.alR b.muR b.lamR p0 p1 d := by
+    TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   have hdE := BandSpec_dEndpoints hb
   obtain ⟨_, _, _, hcg_pos, _, hcg_8, _, _, _, _, hcg_bd, _⟩ := fastCD0_props
   have hmem_cg0 : Bmem fastCD0.cgHi fastCD0.cgHi.ubOf := Bmem_ubOf _
@@ -1685,7 +1685,7 @@ private theorem reg3a_quad_sound_aux {b : BandSpec} (hb : b.Valid)
   rw [← hp1_eq]
   refine C2Cover_sound_exact
     (P := fun qp0 qt qd =>
-      0 < qd → qd ≤ b.dHiR → qt * qd ≤ 1 / 256 → TwoPtIneqAux b.alR b.muR b.lamR qp0 (1 - qt * qd)
+      0 < qd → qd ≤ b.dHiR → qt * qd ≤ 1 / 256 → TwoPtIneq b.alR b.muR b.lamR qp0 (1 - qt * qd)
         qd)
     h3a ⟨BExact_zero, BExact_pMid, BExact_zero, BExact_1024, hdE.1, hdE.2.1⟩
     ?_ p0 t_pt d
@@ -1846,7 +1846,7 @@ private theorem reg3b_quad_sound_aux {b : BandSpec} (hb : b.Valid)
     {p0 p1 d : ℝ} (hd : 0 < d ∧ b.dLoR ≤ d ∧ d ≤ b.dHiR)
     (hp : 0 ≤ p0 ∧ p0 ≤ 1 / 2 ∧ 255 / 256 ≤ p1 ∧ p1 ≤ 1)
     (h3b_cond : 1024 * d ≤ 1 - p1) :
-    TwoPtIneqAux b.alR b.muR b.lamR p0 p1 d := by
+    TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   have hdE := BandSpec_dEndpoints hb
   obtain ⟨_, _, _, hcg_pos, _, hcg_8, _, _, _, _, hcg_bd, _⟩ := fastCD0_props
   have hmem_cg0 : Bmem fastCD0.cgHi fastCD0.cgHi.ubOf := Bmem_ubOf _
@@ -1860,7 +1860,7 @@ private theorem reg3b_quad_sound_aux {b : BandSpec} (hb : b.Valid)
   refine C2Cover_sound_exact
     (P := fun qp0 qv qd =>
       0 < qd → b.dLoR ≤ qd → qd ≤ b.dHiR → 1024 * qd ≤ qv →
-      TwoPtIneqAux b.alR b.muR b.lamR qp0 (1 - qv) qd)
+      TwoPtIneq b.alR b.muR b.lamR qp0 (1 - qv) qd)
     h3b ⟨BExact_zero, BExact_pMid, BExact_zero, BExact_delta1, hdE.1, hdE.2.1⟩
     ?_ p0 v_pt d
     ⟨by rw [mid_zero]; exact hp.1, by rw [mid_pMid]; exact hp.2.1⟩
@@ -2048,7 +2048,7 @@ theorem reg3ab_quad_sound_aux {b : BandSpec} (hb : b.Valid)
       B.zero pMid B.zero delta1 b.dLo.toB.lowerBall b.dHi.toB.upperBall)
     {p0 p1 d : ℝ} (hd : 0 < d ∧ b.dLoR ≤ d ∧ d ≤ b.dHiR)
     (hp : 0 ≤ p0 ∧ p0 ≤ 1 / 2 ∧ 255 / 256 ≤ p1 ∧ p1 ≤ 1) :
-    TwoPtIneqAux b.alR b.muR b.lamR p0 p1 d := by
+    TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   rcases le_total (1 - p1) (1024 * d) with h3a_cond | h3b_cond
   · exact reg3a_quad_sound_aux hb h3a hd hp h3a_cond
   · exact reg3b_quad_sound_aux hb h3b hd hp h3b_cond

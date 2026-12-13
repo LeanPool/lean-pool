@@ -527,10 +527,10 @@ theorem reg3c_sound_aux {b : BandSpec} (hb : b.Valid)
       pMid pQuad (B.sub B.one delta1) B.one b.dLo.toB.lowerBall b.dHi.toB.upperBall)
     {p0 p1 d : ℝ} (hd : 0 < d ∧ b.dLoR ≤ d ∧ d ≤ b.dHiR)
     (hp : 1 / 2 ≤ p0 ∧ p0 ≤ 63 / 64 ∧ 255 / 256 ≤ p1 ∧ p1 ≤ 1) :
-    TwoPtIneqAux b.alR b.muR b.lamR p0 p1 d := by
+    TwoPtIneq b.alR b.muR b.lamR p0 p1 d := by
   have hdE := BandSpec_dEndpoints hb
   refine C2Cover_sound_exact
-    (P := fun q0 q1 qd => 0 < qd → qd ≤ b.dHiR → TwoPtIneqAux b.alR b.muR b.lamR q0 q1 qd)
+    (P := fun q0 q1 qd => 0 < qd → qd ≤ b.dHiR → TwoPtIneq b.alR b.muR b.lamR q0 q1 qd)
     h3c ⟨BExact_pMid, BExact_pQuad, BExact_oneSubDelta1, BExact_one, hdE.1, hdE.2.1⟩
     ?_ p0 p1 d
     ⟨by rw [mid_pMid]; exact hp.1, by rw [mid_pQuad]; exact hp.2.1⟩
