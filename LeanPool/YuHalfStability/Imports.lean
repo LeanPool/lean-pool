@@ -47,6 +47,7 @@ public import LeanPool.YuHalfStability.QStab.Cert.ClosureSound
 public import LeanPool.YuHalfStability.QStab.Cert.Linkage
 public import LeanPool.YuHalfStability.QStab.Cert.NatRat
 public import LeanPool.YuHalfStability.QStab.Cert.NatRatCore
+public import LeanPool.YuHalfStability.QStab.Cert.Pair.Arithmetic
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Assembly
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.Ball
 public import LeanPool.YuHalfStability.QStab.Cert.Pair.BallSound
@@ -274,6 +275,7 @@ public import LeanPool.YuHalfStability.YuHalf.Cert.Check3Eval
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check4All
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check4Eval
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check4Fast
+public import LeanPool.YuHalfStability.YuHalf.Cert.Check4StripBounds
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C2B0a
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C2B0aBase
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C2B0aP00

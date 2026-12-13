@@ -552,6 +552,7 @@ private theorem psi_kern_existsJet2At {tB : B} {t : ℝ}
 theorem psi_kern_derivs {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) :
     HasDerivAt psiKern (deriv psiKern t) t ∧
     HasDerivAt (deriv psiKern) (deriv (deriv psiKern) t) t := by
+  -- An invalid ball imposes no enclosure, so the jet lemma gives the derivatives at any `t`.
   have ht : Bmem ⟨0, 0, false⟩ t := fun h => Bool.noConfusion h
   have hj := (psi_kern_existsJet2At ht ht0 ht1).to_deriv
   exact ⟨hj.deriv1.self_of_nhds, hj.deriv2⟩
