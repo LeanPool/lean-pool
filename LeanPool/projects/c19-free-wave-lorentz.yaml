@@ -112,16 +112,22 @@ main_results:
   informal: >-
     Gives a single four-component bound for all related observation events with
     prescribed bounds on the first chart time and the charts' time difference.
-    The reference momenta and events are related by the same generated path.
+    Both centered matter charts have positive time steps at most 1/40. The
+    reference momenta and events are related by the same generated path.
 - declaration: LeanLorentz.fixed_boost_rest_dispersion_floor
   informal: >-
-    At fixed nonzero axial rapidity and admitted boosted-rest momentum, gives a
-    positive lower bound on the squared-frequency deficit once the centered
-    time error is smaller than the specified quartic spatial budget.
+    At fixed nonzero axial rapidity and boosted-rest momentum k with |k| ≤ 1/2,
+    bounds the squared-frequency deficit below by the positive quantity
+    (119/240) k^4. This requires a positive step dt and phase θ in [0, 1]
+    satisfying 2(1 − cos θ) = dt² N, where N is the native squared rate at k,
+    and the sufficient step condition (12/121) dt² N² ≤ (119/240) k^4.
 - declaration: LeanLorentz.fixed_calibrated_cell_cannot_shrink
   informal: >-
-    For a common unit conversion, a native gap tending to 19 and positive
-    physical rest-frequency and cone-speed limits forbid a vanishing cell scale.
+    Along a nontrivial filter, the cell scale cannot tend to zero when the
+    native gap tends to 19 and the physical rest frequency and cone speed
+    tend to positive limits. The frequency is the native gap divided by the
+    tick, and the speed is the fixed C19 native cone speed times the cell
+    scale divided by the same tick. Each tick and native gap is nonzero.
 tags:
 - mathematical-physics
 - cubic-lattice
