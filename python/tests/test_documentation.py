@@ -1314,6 +1314,9 @@ case " $* " in
   *" repos/LeanPool/lean-pool/actions/runs/"*)
     run=${*#*actions/runs/}
     pages=$FIXTURES/run-${run%% *}.json ;;
+  *" repos/LeanPool/lean-pool/actions/jobs/"*)
+    job=${*#*actions/jobs/}
+    pages=$FIXTURES/job-${job%% *}.json ;;
   *" repos/LeanPool/lean-pool/actions/workflows/docs-publish.yml/runs "*)
     case " $* " in *" branch=main "*) ;; *) exit 2 ;; esac
     # History older than the asking run is never requested.
@@ -1355,6 +1358,7 @@ def _deploy_guard(
     commits: dict[int, str] | None = None,
     deployments: dict | None = None,
     publisher_runs: dict[int, dict] | None = None,
+    deployment_jobs: dict[int, dict] | None = None,
 ) -> tuple[int, str]:
     """Run one of run 71's two deployment guards with a fake ``gh``.
 
@@ -1371,6 +1375,7 @@ def _deploy_guard(
         commits: Overrides for runs that document the same commit.
         deployments: The GitHub GraphQL deployment response, if available.
         publisher_runs: Workflow run records referenced by deployment statuses.
+        deployment_jobs: Workflow jobs referenced by deployment statuses.
 
     Returns:
         The step's exit status and what it wrote to its outputs.
@@ -1395,6 +1400,8 @@ def _deploy_guard(
         (tmp_path / "deployments.json").write_text(json.dumps(deployments))
     for run_id, run in (publisher_runs or {}).items():
         (tmp_path / f"run-{run_id}.json").write_text(json.dumps(run))
+    for job_id, job in (deployment_jobs or {}).items():
+        (tmp_path / f"job-{job_id}.json").write_text(json.dumps(job))
     commits = commits or {}
     if isinstance(runs, str):
         (tmp_path / "runs-1.json").write_text(runs)
@@ -1496,19 +1503,42 @@ def _deployment_record(
     number: int, state: str, *, published: bool, truncated: bool = False
 ) -> dict:
     """Model a workflow environment deployment and its latest status."""
+    log_url = f"https://github.com/LeanPool/lean-pool/actions/runs/{number}00/job"
     return {
         "statuses": {
             "pageInfo": {"hasNextPage": truncated},
             "nodes": [
                 {
                     "state": state,
-                    "logUrl": f"https://github.com/LeanPool/lean-pool/actions/runs/{number}00/job/900",
+                    "logUrl": f"{log_url}/{_deployment_job_id(number)}",
                     "environmentUrl": (
                         "https://leanpool.github.io/lean-pool/" if published else None
                     ),
                 }
             ],
         }
+    }
+
+
+def _deployment_job_id(number: int) -> int:
+    """Return the job ID referenced by a run's deployment records."""
+    return number * 100 + 1
+
+
+def _deployment_job(number: int, conclusion: str | None, **fields: object) -> dict:
+    """Model a deploy job with a recorded conclusion for its Pages step."""
+    return {
+        "id": _deployment_job_id(number),
+        "run_id": number * 100,
+        "head_sha": _commit(71),
+        "steps": [
+            {
+                "name": "Deploy Pages",
+                "status": "completed" if conclusion is not None else "in_progress",
+                "conclusion": conclusion,
+            }
+        ],
+        **fields,
     }
 
 
@@ -1519,6 +1549,7 @@ def _same_commit_guard(
     *,
     truncated: bool = False,
     publisher_fields: dict | None = None,
+    deployment_jobs: dict[int, dict] | None = None,
 ) -> tuple[int, str]:
     """Run the guards when both listed runs have the commit currently served."""
     response = {
@@ -1553,18 +1584,21 @@ def _same_commit_guard(
         commits={72: _commit(71)},
         deployments=response,
         publisher_runs=publisher_runs,
+        deployment_jobs=deployment_jobs,
     )
 
 
 @pytest.mark.parametrize("guard", DEPLOY_GUARDS)
 @pytest.mark.parametrize(
-    ("publisher", "publisher_state", "newer_attempt", "expected"),
+    ("publisher", "publisher_state", "other_attempt", "expected"),
     [
         (70, "SUCCESS", None, "true"),
-        (71, "SUCCESS", "WAITING", "true"),
-        (71, "SUCCESS", "FAILURE", "true"),
+        (71, "SUCCESS", (72, "WAITING"), "true"),
+        (71, "SUCCESS", (72, "FAILURE"), "true"),
         # The deploy job can succeed even when its conditional Pages step is skipped.
-        (71, "SUCCESS", "SUCCESS", "true"),
+        (71, "SUCCESS", (72, "SUCCESS"), "true"),
+        # A late rerun of an older workflow does not supersede the asking run.
+        (71, "SUCCESS", (70, "FAILURE"), "true"),
         (72, "SUCCESS", None, "false"),
         # The separate verification step can fail after the Pages step succeeds.
         (72, "FAILURE", None, "false"),
@@ -1575,14 +1609,71 @@ def test_same_commit_uses_the_run_that_published(
     guard: tuple[str, str],
     publisher: int,
     publisher_state: str,
-    newer_attempt: str | None,
+    other_attempt: tuple[int, str] | None,
     expected: str,
 ) -> None:
     """Only a later publication supersedes a finished build at the same commit."""
     records = [_deployment_record(publisher, publisher_state, published=True)]
-    if newer_attempt is not None:
-        records.insert(0, _deployment_record(72, newer_attempt, published=False))
-    assert _same_commit_guard(tmp_path, guard, records) == (0, f"deploy={expected}\n")
+    jobs = {}
+    if other_attempt is not None:
+        number, state = other_attempt
+        records.insert(0, _deployment_record(number, state, published=False))
+        if number > 71 and state != "WAITING":
+            jobs[_deployment_job_id(number)] = _deployment_job(number, "skipped")
+    assert _same_commit_guard(tmp_path, guard, records, deployment_jobs=jobs) == (
+        0,
+        f"deploy={expected}\n",
+    )
+
+
+@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
+def test_same_commit_pages_step_can_confirm_publication_without_a_url(
+    tmp_path: Path, guard: tuple[str, str]
+) -> None:
+    """The Pages step can finish before the environment deployment records its URL."""
+    records = [
+        _deployment_record(72, "IN_PROGRESS", published=False),
+        _deployment_record(71, "SUCCESS", published=True),
+    ]
+    jobs = {_deployment_job_id(72): _deployment_job(72, "success")}
+    assert _same_commit_guard(tmp_path, guard, records, deployment_jobs=jobs) == (
+        0,
+        "deploy=false\n",
+    )
+
+
+@pytest.mark.parametrize("guard", DEPLOY_GUARDS)
+@pytest.mark.parametrize(
+    ("state", "job"),
+    [
+        ("IN_PROGRESS", _deployment_job(72, None)),
+        ("FAILURE", _deployment_job(72, "failure")),
+        ("FAILURE", _deployment_job(72, "cancelled")),
+        ("FAILURE", _deployment_job(72, "timed_out")),
+        ("FAILURE", _deployment_job(72, "success", run_id=7100)),
+        ("FAILURE", _deployment_job(72, "skipped", head_sha=_commit(72))),
+        ("FAILURE", _deployment_job(72, None, steps=[])),
+        (
+            "FAILURE",
+            _deployment_job(
+                72, None, steps=_deployment_job(72, "skipped")["steps"] * 2
+            ),
+        ),
+        ("FAILURE", None),
+    ],
+)
+def test_unresolved_later_attempt_blocks_same_commit_deployment(
+    tmp_path: Path, guard: tuple[str, str], state: str, job: dict | None
+) -> None:
+    """An older publisher cannot establish what the later attempt actually served."""
+    records = [
+        _deployment_record(72, state, published=False),
+        _deployment_record(71, "SUCCESS", published=True),
+    ]
+    jobs = {_deployment_job_id(72): job} if job is not None else {}
+    status, output = _same_commit_guard(tmp_path, guard, records, deployment_jobs=jobs)
+    assert status != 0
+    assert output == ""
 
 
 @pytest.mark.parametrize("guard", DEPLOY_GUARDS)
