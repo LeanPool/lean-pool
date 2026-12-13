@@ -19,13 +19,7 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 
 /-- Parameters for correlation band B1a in Check 2. -/
-def bandC2B1a : BandSpec :=
-  { name := "B1a"
-    dLo  := ⟨3, 10000⟩
-    dHi  := ⟨6, 10000⟩
-    al   := ⟨808, 1000⟩
-    mu   := ⟨8199, 10000⟩
-    lam  := ⟨835, 1000⟩ }
+def bandC2B1a : BandSpec := bandB1a
 
 /-- Check 2 leaf evaluator for region 2 of band B1a. -/
 abbrev region2B1aLeaf := checkReg2Leaf bandC2B1a.al.toB bandC2B1a.mu.toB bandC2B1a.lam.toB

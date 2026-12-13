@@ -19,13 +19,7 @@ open YuHalf.Cert.KernelEval
 open YuHalf.Cert.Check2Eval
 
 /-- Parameters for correlation band B5 in Check 2. -/
-def bandC2B5 : BandSpec :=
-  { name := "B5"
-    dLo  := ⟨90, 10000⟩
-    dHi  := ⟨140, 10000⟩
-    al   := ⟨72, 100⟩
-    mu   := ⟨8810, 10000⟩
-    lam  := ⟨970, 1000⟩ }
+def bandC2B5 : BandSpec := bandB5
 
 /-- Check 2 leaf evaluator for region 2 of band B5. -/
 abbrev region2B5Leaf := checkReg2Leaf bandC2B5.al.toB bandC2B5.mu.toB bandC2B5.lam.toB

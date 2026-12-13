@@ -511,11 +511,6 @@ theorem c4_B9_sub_69 :
       (.spT (.spC (.lf 1269166628 1957816901) (.lf 1269166628 1957816901)) (.lf 1694162792 2662262598)) = true :=
   (evalC4Tree_of_params p_fn4_B9_s1_1 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B9_bot_s1_2 :
-    (let xBot := (B.mul (SValPt (B.ofRat 3 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 3 16)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 private theorem c4_B9_sub_71_p0 :
     evalC4Tree check4B9Segment1Strip2 ⟨6277101735386680763835789423222521696573780007762824003584, 0, true⟩ ⟨6277101735386680763835789423222676439078690680297186394112, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spC (.spT (.spC (.spT (.lf 14913336 20235098) (.lf 17197361 23325248)) (.spT (.lf 14913336 20201575) (.lf 17197361 23291725))) (.lf 21752190 29493337)) (.spT (.spT (.lf 14903234 20169738) (.lf 17147092 23317837)) (.lf 21730968 29429672))) = true :=
@@ -790,11 +785,6 @@ theorem c4_B9_sub_79 :
     evalC4Tree check4B9Segment1Strip2 ⟨6277101735386680763835789423222521696573780007762824003584, 0, true⟩ ⟨6277101735386680763835789423227473456730921528862420500480, 0, true⟩ ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423286894578616619782057578463232, 0, true⟩
       (.spT (.spT (.lf 1262134203 1749692230) (.lf 1386722558 1933866320)) (.lf 1827952463 2608317746)) = true :=
   (evalC4Tree_of_params p_fn4_B9_s1_2 _ _ _ _ _).trans (by decide +kernel)
-
-theorem c4_B9_bot_s1_3 :
-    (let xBot := (B.mul (SValPt (B.ofRat 1 4)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 1 4)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
 
 private theorem c4_B9_sub_81_p0 :
     evalC4Tree check4B9Segment1Strip3 ⟨6277101735386680763835789423227473456730921528862420500480, 0, true⟩ ⟨6277101735386680763835789423227628199235832201396782891008, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩

@@ -44,6 +44,9 @@ at the exporter's `refs/adel_090_1_gm/cert_yu_gm_arb.py` input path in a scratch
 `generators/export_certs.py` writes the raw band files. Stage those files in `scratch/raw_certs/`
 and run `generators/reformat_trees.py` to obtain the chunked shard. The Lean Pool version,
 `C4B0aP07.lean`, adapts imports, module names and identifiers and includes Lean Pool documentation.
+In the base shard, refer to the matching band record in `Cert.KernelEval`. Omit the strip
+lower-bound proofs emitted into individual shards and use `Cert.Check4StripBounds` for
+those proofs in the band assembly. Keep the subdivision trees and their leaf checks.
 Replaying `lake build +LeanPool.YuHalfStability.YuHalf.Cert.Data.C4B0aP07` checks the binary trees
 and their leaf certificates from the imported file.
 -/

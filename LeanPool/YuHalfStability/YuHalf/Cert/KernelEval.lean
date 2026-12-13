@@ -72,28 +72,88 @@ def fourL : B := B.mul B.four cL
 /-- `2 L`. -/
 def twoL : B := B.mul B.two cL
 
+/-- Exact kernel parameters for correlation band B0a. -/
+def bandB0a : BandSpec :=
+  ⟨"B0a", ⟨0, 1⟩, ⟨1, 100000⟩, ⟨808, 1000⟩, ⟨8061, 10000⟩, ⟨815, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B0b. -/
+def bandB0b : BandSpec :=
+  ⟨"B0b", ⟨1, 100000⟩, ⟨5, 100000⟩, ⟨808, 1000⟩, ⟨8086, 10000⟩, ⟨820, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B0c. -/
+def bandB0c : BandSpec :=
+  ⟨"B0c", ⟨5, 100000⟩, ⟨15, 100000⟩, ⟨808, 1000⟩, ⟨8118, 10000⟩, ⟨825, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B0d. -/
+def bandB0d : BandSpec :=
+  ⟨"B0d", ⟨15, 100000⟩, ⟨3, 10000⟩, ⟨808, 1000⟩, ⟨8159, 10000⟩, ⟨830, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B1a. -/
+def bandB1a : BandSpec :=
+  ⟨"B1a", ⟨3, 10000⟩, ⟨6, 10000⟩, ⟨808, 1000⟩, ⟨8199, 10000⟩, ⟨835, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B1b. -/
+def bandB1b : BandSpec :=
+  ⟨"B1b", ⟨6, 10000⟩, ⟨12, 10000⟩, ⟨808, 1000⟩, ⟨8255, 10000⟩, ⟨845, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B2a. -/
+def bandB2a : BandSpec :=
+  ⟨"B2a", ⟨12, 10000⟩, ⟨22, 10000⟩, ⟨808, 1000⟩, ⟨8334, 10000⟩, ⟨860, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B2b. -/
+def bandB2b : BandSpec :=
+  ⟨"B2b", ⟨22, 10000⟩, ⟨35, 10000⟩, ⟨808, 1000⟩, ⟨8427, 10000⟩, ⟨875, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B3. -/
+def bandB3 : BandSpec :=
+  ⟨"B3", ⟨35, 10000⟩, ⟨50, 10000⟩, ⟨808, 1000⟩, ⟨8518, 10000⟩, ⟨890, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B4. -/
+def bandB4 : BandSpec :=
+  ⟨"B4", ⟨50, 10000⟩, ⟨90, 10000⟩, ⟨74, 100⟩, ⟨8624, 10000⟩, ⟨960, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B5. -/
+def bandB5 : BandSpec :=
+  ⟨"B5", ⟨90, 10000⟩, ⟨140, 10000⟩, ⟨72, 100⟩, ⟨8810, 10000⟩, ⟨970, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B6. -/
+def bandB6 : BandSpec :=
+  ⟨"B6", ⟨140, 10000⟩, ⟨200, 10000⟩, ⟨70, 100⟩, ⟨8988, 10000⟩, ⟨1000, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B7. -/
+def bandB7 : BandSpec :=
+  ⟨"B7", ⟨200, 10000⟩, ⟨260, 10000⟩, ⟨70, 100⟩, ⟨9160, 10000⟩, ⟨970, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B8. -/
+def bandB8 : BandSpec :=
+  ⟨"B8", ⟨260, 10000⟩, ⟨320, 10000⟩, ⟨68, 100⟩, ⟨9305, 10000⟩, ⟨1000, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B9. -/
+def bandB9 : BandSpec :=
+  ⟨"B9", ⟨320, 10000⟩, ⟨370, 10000⟩, ⟨68, 100⟩, ⟨9432, 10000⟩, ⟨990, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B10. -/
+def bandB10 : BandSpec :=
+  ⟨"B10", ⟨370, 10000⟩, ⟨420, 10000⟩, ⟨68, 100⟩, ⟨9528, 10000⟩, ⟨975, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B11. -/
+def bandB11 : BandSpec :=
+  ⟨"B11", ⟨420, 10000⟩, ⟨460, 10000⟩, ⟨68, 100⟩, ⟨9616, 10000⟩, ⟨980, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B12. -/
+def bandB12 : BandSpec :=
+  ⟨"B12", ⟨460, 10000⟩, ⟨485, 10000⟩, ⟨68, 100⟩, ⟨9682, 10000⟩, ⟨985, 1000⟩⟩
+
+/-- Exact kernel parameters for correlation band B13. -/
+def bandB13 : BandSpec :=
+  ⟨"B13", ⟨485, 10000⟩, ⟨500, 10000⟩, ⟨68, 100⟩, ⟨9722, 10000⟩, ⟨985, 1000⟩⟩
+
 /-- Exact 19-band partition covering `d ∈ (0, 0.05]` (`ρ ∈ [0.90, 1)`). -/
-def allBands : List BandSpec := [
-  ⟨"B0a", ⟨0, 1⟩,       ⟨1, 100000⟩,  ⟨808, 1000⟩, ⟨8061, 10000⟩, ⟨815, 1000⟩⟩,
-  ⟨"B0b", ⟨1, 100000⟩,  ⟨5, 100000⟩,  ⟨808, 1000⟩, ⟨8086, 10000⟩, ⟨820, 1000⟩⟩,
-  ⟨"B0c", ⟨5, 100000⟩,  ⟨15, 100000⟩, ⟨808, 1000⟩, ⟨8118, 10000⟩, ⟨825, 1000⟩⟩,
-  ⟨"B0d", ⟨15, 100000⟩, ⟨3, 10000⟩,   ⟨808, 1000⟩, ⟨8159, 10000⟩, ⟨830, 1000⟩⟩,
-  ⟨"B1a", ⟨3, 10000⟩,   ⟨6, 10000⟩,   ⟨808, 1000⟩, ⟨8199, 10000⟩, ⟨835, 1000⟩⟩,
-  ⟨"B1b", ⟨6, 10000⟩,   ⟨12, 10000⟩,  ⟨808, 1000⟩, ⟨8255, 10000⟩, ⟨845, 1000⟩⟩,
-  ⟨"B2a", ⟨12, 10000⟩,  ⟨22, 10000⟩,  ⟨808, 1000⟩, ⟨8334, 10000⟩, ⟨860, 1000⟩⟩,
-  ⟨"B2b", ⟨22, 10000⟩,  ⟨35, 10000⟩,  ⟨808, 1000⟩, ⟨8427, 10000⟩, ⟨875, 1000⟩⟩,
-  ⟨"B3",  ⟨35, 10000⟩,  ⟨50, 10000⟩,  ⟨808, 1000⟩, ⟨8518, 10000⟩, ⟨890, 1000⟩⟩,
-  ⟨"B4",  ⟨50, 10000⟩,  ⟨90, 10000⟩,  ⟨74, 100⟩,   ⟨8624, 10000⟩, ⟨960, 1000⟩⟩,
-  ⟨"B5",  ⟨90, 10000⟩,  ⟨140, 10000⟩, ⟨72, 100⟩,   ⟨8810, 10000⟩, ⟨970, 1000⟩⟩,
-  ⟨"B6",  ⟨140, 10000⟩, ⟨200, 10000⟩, ⟨70, 100⟩,   ⟨8988, 10000⟩, ⟨1000, 1000⟩⟩,
-  ⟨"B7",  ⟨200, 10000⟩, ⟨260, 10000⟩, ⟨70, 100⟩,   ⟨9160, 10000⟩, ⟨970, 1000⟩⟩,
-  ⟨"B8",  ⟨260, 10000⟩, ⟨320, 10000⟩, ⟨68, 100⟩,   ⟨9305, 10000⟩, ⟨1000, 1000⟩⟩,
-  ⟨"B9",  ⟨320, 10000⟩, ⟨370, 10000⟩, ⟨68, 100⟩,   ⟨9432, 10000⟩, ⟨990, 1000⟩⟩,
-  ⟨"B10", ⟨370, 10000⟩, ⟨420, 10000⟩, ⟨68, 100⟩,   ⟨9528, 10000⟩, ⟨975, 1000⟩⟩,
-  ⟨"B11", ⟨420, 10000⟩, ⟨460, 10000⟩, ⟨68, 100⟩,   ⟨9616, 10000⟩, ⟨980, 1000⟩⟩,
-  ⟨"B12", ⟨460, 10000⟩, ⟨485, 10000⟩, ⟨68, 100⟩,   ⟨9682, 10000⟩, ⟨985, 1000⟩⟩,
-  ⟨"B13", ⟨485, 10000⟩, ⟨500, 10000⟩, ⟨68, 100⟩,   ⟨9722, 10000⟩, ⟨985, 1000⟩⟩
-]
+def allBands : List BandSpec := [bandB0a, bandB0b, bandB0c, bandB0d,
+   bandB1a, bandB1b, bandB2a, bandB2b,
+   bandB3, bandB4, bandB5, bandB6,
+   bandB7, bandB8, bandB9, bandB10,
+   bandB11, bandB12, bandB13]
 
 /-! ## Cancellation-Free Kernel & Auxiliary Functions -/
 

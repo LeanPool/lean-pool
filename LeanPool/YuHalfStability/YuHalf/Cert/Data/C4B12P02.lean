@@ -336,11 +336,6 @@ theorem c4_B12_sub_68 :
       (.spT (.spC (.lf 1212897312 1952596240) (.lf 1212897312 1952596240)) (.lf 1619050999 2664756130)) = true :=
   (evalC4Tree_of_params p_fn4_B12_s1_1 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B12_bot_s1_2 :
-    (let xBot := (B.mul (SValPt (B.ofRat 3 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 3 16)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 private theorem c4_B12_sub_70_p0 :
     evalC4Tree check4B12Segment1Strip2 ⟨6277101735386680763835789423222521696573780007762824003584, 0, true⟩ ⟨6277101735386680763835789423222676439078690680297186394112, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spC (.spT (.spC (.spT (.lf 14276055 20209818) (.lf 16443960 23293060)) (.spT (.lf 14259997 20185777) (.lf 16443960 23269019))) (.lf 20799247 29451810)) (.spT (.spT (.lf 14257292 20143411) (.lf 16403896 23219141)) (.lf 20789096 29390904))) = true :=
@@ -615,11 +610,6 @@ theorem c4_B12_sub_78 :
     evalC4Tree check4B12Segment1Strip2 ⟨6277101735386680763835789423222521696573780007762824003584, 0, true⟩ ⟨6277101735386680763835789423227473456730921528862420500480, 0, true⟩ ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423286894578616619782057578463232, 0, true⟩
       (.spT (.spT (.lf 1207036163 1739117246) (.lf 1320518195 1914498569)) (.lf 1756652645 2592929935)) = true :=
   (evalC4Tree_of_params p_fn4_B12_s1_2 _ _ _ _ _).trans (by decide +kernel)
-
-theorem c4_B12_bot_s1_3 :
-    (let xBot := (B.mul (SValPt (B.ofRat 1 4)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 1 4)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
 
 private theorem c4_B12_sub_80_p0 :
     evalC4Tree check4B12Segment1Strip3 ⟨6277101735386680763835789423227473456730921528862420500480, 0, true⟩ ⟨6277101735386680763835789423227628199235832201396782891008, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩

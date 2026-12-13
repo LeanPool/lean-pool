@@ -22,13 +22,7 @@ open YuHalf.Cert.Check4Eval
 open YuHalf.Cert.Check4Fast
 
 /-- Parameters for correlation band B2b in Check 4. -/
-def bandC4B2b : BandSpec :=
-  { name := "B2b"
-    dLo  := ⟨22, 10000⟩
-    dHi  := ⟨35, 10000⟩
-    al   := ⟨808, 1000⟩
-    mu   := ⟨8427, 10000⟩
-    lam  := ⟨875, 1000⟩ }
+def bandC4B2b : BandSpec := bandB2b
 
 /-- Check 4 leaf evaluator for band B2b, segment 0, strip 0. -/
 abbrev check4B2bSegment0Strip0 := checkC4Leaf (sArb bandC4B2b.dLo.toB) (sArb bandC4B2b.dHi.toB)

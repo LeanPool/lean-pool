@@ -751,9 +751,4 @@ theorem c4_B0a_sub_160 :
       (.spT (.spC (.spT (.spC (.spT (.lf 1219720098 1440754451) (.lf 1284972613 1531104088)) (.spT (.lf 1226866895 1432710628) (.lf 1292501750 1521065240))) (.spC (.lf 1527628386 1876528803) (.lf 1527628386 1876528803))) (.spT (.spC (.spT (.lf 1235959360 1434155016) (.lf 1296744247 1520266939)) (.spT (.lf 1244207457 1436411289) (.lf 1310769996 1523454609))) (.spC (.lf 1551180270 1867488686) (.lf 1551180270 1867488686)))) (.spC (.spT (.spC (.lf 1756719835 2234491642) (.lf 1756719835 2234491642)) (.spC (.lf 1967458588 2613815714) (.lf 1971308801 2594564652))) (.spT (.spC (.lf 1784141287 2209447194) (.lf 1784141287 2209447194)) (.spC (.lf 1998830487 2549988684) (.lf 2008590402 2549988684))))) = true :=
   (evalC4Tree_spT_of (thM := ⟨6277101735386680763835789423267087537988053697659192475648, 0, true⟩) (by decide +kernel) (evalC4Tree_spC_of (cM := ⟨6277101735386680763835789423220045816495209247213025755136, 0, true⟩) (by decide +kernel) c4_B0a_sub_160_p0 c4_B0a_sub_160_p1) c4_B0a_sub_160_p2)
 
-theorem c4_B0a_bot_s1_2 :
-    (let xBot := (B.mul (SValPt (B.ofRat 3 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 3 16)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 end YuHalf.Cert.Data

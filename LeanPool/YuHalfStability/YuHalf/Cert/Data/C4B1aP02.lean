@@ -631,11 +631,6 @@ theorem c4_B1a_sub_50 :
       (.spT (.spC (.spT (.spC (.lf 1137088187 1644616979) (.lf 1137088187 1644616979)) (.lf 1243993914 1863287784)) (.spT (.lf 1191450969 1698728081) (.lf 1303467727 1922761597))) (.spC (.spT (.lf 1562384702 2590968836) (.lf 1659628563 2856768723)) (.lf 1699459649 2903238323))) = true :=
   (evalC4Tree_of_params p_fn4_B1a_s0_3 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B1a_bot_s0_4 :
-    (let xBot := (B.mul (SValPt (B.ofRat 1 32)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.two) (B.ofRat 1 32)) (B.zero)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 private theorem c4_B1a_sub_52_p0 :
     evalC4Tree check4B1aSegment0Strip4 ⟨6277101735386680763835789423210142296180926205013832761344, 0, true⟩ ⟨6277101735386680763835789423210180981807153873147423358976, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spT (.spC (.spC (.spT (.lf 16666214 16666214) (.lf 18522388 19745038)) (.spT (.lf 16621445 16621445) (.lf 18486247 19699861))) (.spT (.lf 16554931 16554931) (.lf 18414316 19618930))) (.spC (.lf 28057073 29969285) (.lf 28057073 29969285))) = true :=

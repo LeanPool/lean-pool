@@ -281,11 +281,6 @@ theorem c4_B2b_sub_104 :
       (.spT (.spT (.spC (.lf 1338712665 1641553383) (.lf 1338712665 1641553383)) (.lf 1578994426 1990534035)) (.spT (.lf 1810830909 2334325576) (.lf 2024531451 2660500088))) = true :=
   (evalC4Tree_of_params p_fn4_B2b_s1_2 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B2b_bot_s1_3 :
-    (let xBot := (B.mul (SValPt (B.ofRat 1 4)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 1 4)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 private theorem c4_B2b_sub_106_p0 :
     evalC4Tree check4B2bSegment1Strip3 ⟨6277101735386680763835789423227473456730921528862420500480, 0, true⟩ ⟨6277101735386680763835789423227628199235832201396782891008, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spT (.spC (.spT (.lf 17550140 17550140) (.lf 19379735 20862133)) (.spT (.lf 17522843 17522843) (.lf 19360828 20833773))) (.lf 30031011 32410834)) = true :=
@@ -585,11 +580,6 @@ theorem c4_B2b_sub_114 :
     evalC4Tree check4B2bSegment1Strip3 ⟨6277101735386680763835789423227473456730921528862420500480, 0, true⟩ ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423286894578616619782057578463232, 0, true⟩
       (.spT (.spT (.lf 1446368919 1698558332) (.lf 1718335724 2044697902)) (.spT (.lf 1956453847 2380577748) (.spC (.lf 2179238446 2696526816) (.lf 2179238446 2696526816)))) = true :=
   (evalC4Tree_of_params p_fn4_B2b_s1_3 _ _ _ _ _).trans (by decide +kernel)
-
-theorem c4_B2b_bot_s2_0 :
-    (let xBot := (B.mul (SValPt (B.ofRat 5 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.zero) (B.ofRat 5 16)) (B.ofRat 3 8)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
 
 private theorem c4_B2b_sub_116_p0 :
     evalC4Tree check4B2bSegment2Strip0 ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423232579959392973722496379387904, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩

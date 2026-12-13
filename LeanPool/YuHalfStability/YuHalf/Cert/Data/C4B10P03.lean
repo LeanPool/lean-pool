@@ -126,11 +126,6 @@ theorem c4_B10_sub_89 :
       (.spT (.spT (.lf 1356994852 1759839621) (.lf 1612156278 2113586142)) (.spT (.lf 1969265761 2603943061) (.lf 2080806204 2761638171))) = true :=
   (evalC4Tree_of_params p_fn4_B10_s1_3 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B10_bot_s2_0 :
-    (let xBot := (B.mul (SValPt (B.ofRat 5 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.zero) (B.ofRat 5 16)) (B.ofRat 3 8)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 private theorem c4_B10_sub_91_p0 :
     evalC4Tree check4B10Segment2Strip0 ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423232579959392973722496379387904, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spT (.spC (.spT (.lf 15904437 19112750) (.lf 18676770 22322819)) (.spT (.lf 15888935 19079471) (.lf 18658566 22286412))) (.lf 29560980 35393653)) = true :=
@@ -415,11 +410,6 @@ theorem c4_B10_sub_99 :
     evalC4Tree check4B10Segment2Strip0 ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423237376977045204571061613494272, 0, true⟩ ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423286894578616619782057578463232, 0, true⟩
       (.spT (.spT (.lf 1409964335 1687907321) (.lf 1675085833 2025334683)) (.spT (.lf 1930907720 2338935227) (.lf 2162297488 2634156656))) = true :=
   (evalC4Tree_of_params p_fn4_B10_s2_0 _ _ _ _ _).trans (by decide +kernel)
-
-theorem c4_B10_bot_s2_1 :
-    (let xBot := (B.mul (SValPt (B.ofRat 3 8)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.zero) (B.ofRat 3 8)) (B.ofRat 3 8)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
 
 private theorem c4_B10_sub_101_p0 :
     evalC4Tree check4B10Segment2Strip1 ⟨6277101735386680763835789423237376977045204571061613494272, 0, true⟩ ⟨6277101735386680763835789423237531719550115243595975884800, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩

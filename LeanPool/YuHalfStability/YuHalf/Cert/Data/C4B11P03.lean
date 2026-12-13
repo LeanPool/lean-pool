@@ -56,11 +56,6 @@ theorem c4_B11_sub_89 :
       (.spT (.spT (.lf 1344950755 1759099420) (.lf 1597847478 2109706241)) (.spT (.lf 1951787413 2602429682) (.lf 2058525787 2758725159))) = true :=
   (evalC4Tree_of_params p_fn4_B11_s1_3 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B11_bot_s2_0 :
-    (let xBot := (B.mul (SValPt (B.ofRat 5 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.zero) (B.ofRat 5 16)) (B.ofRat 3 8)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 private theorem c4_B11_sub_91_p0 :
     evalC4Tree check4B11Segment2Strip0 ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423232579959392973722496379387904, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spT (.spC (.spT (.lf 15770355 18988701) (.lf 18519316 22316391)) (.spT (.lf 15754984 18955845) (.lf 18501266 22280291))) (.lf 29311767 35331182)) = true :=
@@ -355,11 +350,6 @@ theorem c4_B11_sub_99 :
     evalC4Tree check4B11Segment2Strip0 ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423237376977045204571061613494272, 0, true⟩ ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423286894578616619782057578463232, 0, true⟩
       (.spT (.spT (.lf 1396941827 1684957819) (.lf 1664313488 2018421352)) (.spT (.lf 1916664270 2334952257) (.spC (.lf 2146347178 2627995967) (.lf 2146347178 2627995967)))) = true :=
   (evalC4Tree_of_params p_fn4_B11_s2_0 _ _ _ _ _).trans (by decide +kernel)
-
-theorem c4_B11_bot_s2_1 :
-    (let xBot := (B.mul (SValPt (B.ofRat 3 8)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.zero) (B.ofRat 3 8)) (B.ofRat 3 8)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
 
 private theorem c4_B11_sub_101_p0 :
     evalC4Tree check4B11Segment2Strip1 ⟨6277101735386680763835789423237376977045204571061613494272, 0, true⟩ ⟨6277101735386680763835789423237531719550115243595975884800, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩

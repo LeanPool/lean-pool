@@ -846,9 +846,4 @@ theorem c4_B0a_sub_94 :
       (.spT (.spC (.spT (.spC (.spT (.lf 1193074537 1566691886) (.lf 1251750334 1674264181)) (.lf 1270359110 1696594712)) (.spC (.lf 1486103775 2122482774) (.lf 1515707436 2149126069))) (.spT (.spC (.spT (.lf 1271925835 1654249272) (.lf 1334479564 1763718299)) (.lf 1352977301 1787501103)) (.spC (.lf 1582267925 2227584615) (.lf 1607383289 2255839400)))) (.spC (.spT (.spC (.lf 1741536770 2645845756) (.lf 1766197202 2673057268)) (.spC (.lf 1931283433 3169699119) (.lf 1961938726 3202270367))) (.spT (.spC (.lf 1839651517 2750270788) (.spT (.lf 1863006468 2771829204) (.lf 1921225420 2906460531))) (.spC (.spT (.lf 1990210142 3133383339) (.lf 2046159825 3285246763)) (.spT (.lf 2039424043 3184368149) (.lf 2154090455 3487415095)))))) = true :=
   (evalC4Tree_spT_of (thM := ⟨6277101735386680763835789423267087537988053697659192475648, 0, true⟩) (by decide +kernel) (evalC4Tree_spC_of (cM := ⟨6277101735386680763835789423211380236220211585288731885568, 0, true⟩) (by decide +kernel) c4_B0a_sub_94_p0 c4_B0a_sub_94_p1) (evalC4Tree_spC_of (cM := ⟨6277101735386680763835789423211380236220211585288731885568, 0, true⟩) (by decide +kernel) c4_B0a_sub_94_p2 c4_B0a_sub_94_p3))
 
-theorem c4_B0a_bot_s1_0 :
-    (let xBot := (B.mul (SValPt (B.ofRat 1 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 1 16)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 end YuHalf.Cert.Data

@@ -91,11 +91,6 @@ theorem c4_B5_sub_95 :
       (.spT (.spT (.lf 1469796778 1777432397) (.lf 1746168821 2129178634)) (.spT (.lf 1996788015 2465307567) (.lf 2227821339 2778852793))) = true :=
   (evalC4Tree_of_params p_fn4_B5_s1_3 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B5_bot_s2_0 :
-    (let xBot := (B.mul (SValPt (B.ofRat 5 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.zero) (B.ofRat 5 16)) (B.ofRat 3 8)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 private theorem c4_B5_sub_97_p0 :
     evalC4Tree check4B5Segment2Strip0 ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423232579959392973722496379387904, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spT (.spC (.spT (.lf 17331410 19239773) (.lf 20259548 22484467)) (.spT (.lf 17314476 19203355) (.lf 20239753 22444878))) (.lf 32012448 35535145)) = true :=
@@ -380,11 +375,6 @@ theorem c4_B5_sub_105 :
     evalC4Tree check4B5Segment2Strip0 ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423237376977045204571061613494272, 0, true⟩ ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423286894578616619782057578463232, 0, true⟩
       (.spT (.spT (.lf 1509808977 1716936642) (.lf 1793704683 2058901923)) (.spT (.lf 2050270172 2374575208) (.spC (.lf 2291442652 2672370792) (.lf 2291442652 2672370792)))) = true :=
   (evalC4Tree_of_params p_fn4_B5_s2_0 _ _ _ _ _).trans (by decide +kernel)
-
-theorem c4_B5_bot_s2_1 :
-    (let xBot := (B.mul (SValPt (B.ofRat 3 8)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.zero) (B.ofRat 3 8)) (B.ofRat 3 8)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
 
 private theorem c4_B5_sub_107_p0 :
     evalC4Tree check4B5Segment2Strip1 ⟨6277101735386680763835789423237376977045204571061613494272, 0, true⟩ ⟨6277101735386680763835789423237531719550115243595975884800, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩

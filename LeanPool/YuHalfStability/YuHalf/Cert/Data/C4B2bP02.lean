@@ -936,9 +936,4 @@ theorem c4_B2b_sub_59 :
       (.spT (.spC (.spT (.lf 1235289466 1898401492) (.lf 1351427792 2135957158)) (.spT (.lf 1314985561 1967709847) (.lf 1438616682 2214972090))) (.spC (.lf 1785019132 3169108348) (.lf 1838892948 3210411608))) = true :=
   (evalC4Tree_of_params p_fn4_B2b_s0_4 _ _ _ _ _).trans (by decide +kernel)
 
-theorem c4_B2b_bot_s1_0 :
-    (let xBot := (B.mul (SValPt (B.ofRat 1 16)).lowerBall xSmallRatio).lowerBall
-     band (B.pos xBot) (B.lt xBot (B.add (B.mul (B.one) (B.ofRat 1 16)) (B.ofRat 1 16)))) = true := by
-  simp (config := { zeta := false }) only [fastSValPt_eq]; decide +kernel
-
 end YuHalf.Cert.Data
