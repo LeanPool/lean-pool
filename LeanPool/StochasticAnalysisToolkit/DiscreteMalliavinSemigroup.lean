@@ -54,10 +54,10 @@ with probability `1 - e^{-t}` (the Mehler formula).
 ## Implementation notes
 
 `ouSemigroup` is defined spectrally, `P_t = ∑_S e^{-|S| t} π_S`, and the Mehler formula
-identifies it with the resampling operator. For `t ≥ 0`, a coordinate keeps its value with probability
-`e^{-t}` and is refreshed with probability `1 - e^{-t}`, so that `P_0` is the identity; the
-arXiv version (1707.07915v3) of Theorem 2.12 prints the two probabilities the other way round.
-Equation (6) of Theorem 2.13 reads `D_a P_t = e^{-t} P_t D_a`; here `D_a P_t = P_t D_a`
+identifies it with the resampling operator. For `t ≥ 0`, a coordinate keeps its value with
+probability `e^{-t}` and is refreshed with probability `1 - e^{-t}`, so that `P_0` is the
+identity; the arXiv version (1707.07915v3) of Theorem 2.12 prints the two probabilities the
+other way round. Equation (6) of Theorem 2.13 reads `D_a P_t = e^{-t} P_t D_a`; here `D_a P_t = P_t D_a`
 (`grad_ouSemigroup`) and the factor `e^{-t}` comes with the semigroup `P^{(a)}_t` that leaves the
 coordinate `a` fixed (`ouSemigroup_grad_eq_resample`).
 -/
