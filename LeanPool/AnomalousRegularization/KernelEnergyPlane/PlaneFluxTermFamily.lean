@@ -470,8 +470,8 @@ theorem exists_flux (t : ℝ) (ht : t ∈ Set.Icc a b) (V : ∀ i, PlaneHk Set.u
       massNormSq ρ P.π (fun i => (Q i).val) ≤
         (ν * P.θ) ^ 2 * massGradNormSq ρ P.π (fun i => (V i).val) := by
   obtain ⟨Y, Q, hY, hQ, hb⟩ := AVRegularity.Providers.kernel_flux_bound_plane
-    a b P.htime ρ P.radius_pos ν P.diffusivity_pos k D P.order_ge_two P.π P.hπ
-    P.B P.hB_meas P.hB_smooth P.hB_fin P.C P.S P.c P.r P.hr P.hS P.θ P.hθ P.hschur t ht V
+    a b ρ P.radius_pos ν P.diffusivity_pos k D P.order_ge_two P.π P.hπ
+    P.B P.hB_smooth P.hB_fin P.C P.S P.c P.r P.hr P.hS P.θ P.hschur t ht V
   have he : Y = P.lift t ht V := by
     funext i j α
     apply PlaneHk.ext_value isOpen_univ

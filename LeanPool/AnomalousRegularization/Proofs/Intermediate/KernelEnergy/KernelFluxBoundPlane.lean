@@ -415,7 +415,7 @@ private theorem planeKernelFluxTerm_base_ae_of_lift (t₀ t₁ ρ : ℝ) (hρ : 
   exact htermx.trans (congrArg (B i j α d t x) harrayx)
 
 /-- **Kernel flux bound** on the plane. -/
-theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (_ht : t₀ ≤ t₁) (ρ : ℝ) (hρ : 0 < ρ)
+theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (ν : ℝ) (hν : 0 < ν) (k : ℕ)
     (D : ℕ) (hD : 2 ≤ D)
     {ι : Type*} [Fintype ι] {h : ι → Type*}
@@ -429,8 +429,6 @@ theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (_ht : t₀ ≤ t₁) (ρ : �
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
       (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
-    (_hB_meas : ∀ i j α d, Measurable fun p : Set.Icc t₀ t₁ × Vec 2 =>
-      B i j α d p.1 p.2)
     (hB_smooth : ∀ i j α d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (B i j α d t))
     (hB_fin : ∀ i j α d, coefficientSeminorm ρ k t₀ t₁ (B i j α d) ≠ ⊤)
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
@@ -439,7 +437,7 @@ theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (_ht : t₀ ≤ t₁) (ρ : �
       (Lp (G i j α) 2 (volume.restrict (Set.univ : Set (Vec 2)))))
     (c : ℕ → ℝ) (r : ∀ i j, Γ i j → ℝ) (hr : ∀ i j α, 0 < r i j α)
     (hS : ∀ i j α, IsSpatialRegularizer ρ k D t₀ t₁ c (r i j α) (S i j α))
-    (θ : ℝ) (_hθ : θ ≤ 1 / 8)
+    (θ : ℝ)
     (hschur : SchurBound θ (kernelSchurMatrix ν ρ π k D t₀ t₁ c r C B))
     (t : ℝ) (ht_mem : t ∈ Set.Icc t₀ t₁)
     (V : ∀ i, PlaneHk Set.univ (k + 1) (h i)) :

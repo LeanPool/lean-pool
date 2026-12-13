@@ -6,6 +6,7 @@ Authors: Scott Armstrong and Vlad Vicol
 -- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 module
 
+public import LeanPool.AnomalousRegularization.Analysis.TimeOperator
 import LeanPool.AnomalousDiffusion.AVenhance.Infra.Classical.PeriodicCalculus
 import LeanPool.AnomalousRegularization.CoupledEnergy.Variational.PullbackForm
 public import LeanPool.AnomalousRegularization.Sobolev.Multiply.OperatorProduct
@@ -221,43 +222,34 @@ on each fixed vector suffice. -/
 
 variable {T H G : Type*} [MeasurableSpace T]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
-  [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
 /-- Strong operator measurability permits evaluation along a measurable vector field. -/
 theorem stronglyMeasurable_operator_action (L : T → H →L[ℝ] G)
     (hL : ∀ x, StronglyMeasurable (fun t => L t x))
     {u : T → H} (hu : StronglyMeasurable u) :
-    StronglyMeasurable (fun t => L t (u t)) := by
-  have hm := stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable
-    (fun t => (L t).continuous) hL
-  exact hm.comp_measurable (hu.measurable.prodMk measurable_id)
+    StronglyMeasurable (fun t => L t (u t)) :=
+  Analysis.timeOperator_stronglyMeasurable L hL u hu
 
 /-- The evaluation statement also respects almost-everywhere representatives. -/
 theorem aestronglyMeasurable_operator_action (L : T → H →L[ℝ] G)
     (hL : ∀ x, StronglyMeasurable (fun t => L t x))
     {μ : Measure T} {u : T → H} (hu : AEStronglyMeasurable u μ) :
-    AEStronglyMeasurable (fun t => L t (u t)) μ := by
-  have hm : AEStronglyMeasurable (fun t => L t (hu.mk u t)) μ :=
-    (stronglyMeasurable_operator_action L hL hu.stronglyMeasurable_mk).aestronglyMeasurable
-  apply hm.congr
-  filter_upwards [hu.ae_eq_mk] with t ht
-  rw [ht]
+    AEStronglyMeasurable (fun t => L t (u t)) μ :=
+  Analysis.timeOperator_aestronglyMeasurable μ L
+    (fun x => (hL x).aestronglyMeasurable) u hu
 
 /-- Uniformly bounded strongly measurable operator actions preserve time L². -/
 theorem memLp_operator_action (L : T → H →L[ℝ] G)
     (hL : ∀ x, StronglyMeasurable (fun t => L t x))
     {μ : Measure T} {u : T → H} (hu : MemLp u 2 μ)
     {M : ℝ} (hM : 0 ≤ M) (hb : ∀ t, ‖L t‖ ≤ M) :
-    MemLp (fun t => L t (u t)) 2 μ := by
-  apply (hu.const_smul M).of_le
-  · exact aestronglyMeasurable_operator_action L hL hu.aestronglyMeasurable
-  · apply Filter.Eventually.of_forall
-    intro t
-    calc
-      ‖L t (u t)‖ ≤ ‖L t‖ * ‖u t‖ := (L t).le_opNorm _
-      _ ≤ M * ‖u t‖ := mul_le_mul_of_nonneg_right (hb t) (norm_nonneg _)
-      _ = ‖M • u t‖ := by rw [norm_smul, Real.norm_of_nonneg hM]
+    MemLp (fun t => L t (u t)) 2 μ :=
+  Analysis.memLp_operator_action μ L hL M hM hb hu
+
+export AVRegularity.Analysis
+  (timeOperatorValue timeOperatorValue_ae timeOperatorLinearMap timeOperatorValue_norm_le
+    timeOperatorCLM)
 
 end AVRegularity.CoupledEnergy.Variational
 end
@@ -743,76 +735,6 @@ theorem timeL2_integral_square_clm_tendsto (μ : Measure T) (L : E →L[ℝ] F)
     rfl
   simpa only [Function.comp_def, he] using hh
 end
-
-end AVRegularity.CoupledEnergy.Variational
-end
-end
-
-section
-@[expose] public noncomputable section
-open MeasureTheory
-open scoped Topology
-namespace AVRegularity.CoupledEnergy.Variational
-
-/-! A uniformly bounded strongly measurable action gives one fixed Bochner
-operator. Scalar testing of this operator is therefore preserved by weak limits. -/
-
-variable {T H G : Type*} [MeasurableSpace T]
-  [NormedAddCommGroup H] [NormedSpace ℝ H]
-  [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
-  [NormedAddCommGroup G] [NormedSpace ℝ G]
-  (μ : Measure T) (L : T → H →L[ℝ] G)
-  (hL : ∀ x, StronglyMeasurable (fun t => L t x))
-  (M : ℝ) (hM : 0 ≤ M) (hb : ∀ t, ‖L t‖ ≤ M)
-
-/-- The actual time-dependent action on equivalence classes. -/
-def timeOperatorValue (u : Lp H 2 μ) : Lp G 2 μ :=
-  (memLp_operator_action L hL (Lp.memLp u) hM hb).toLp (fun t => L t (u t))
-
-theorem timeOperatorValue_ae (u : Lp H 2 μ) :
-    timeOperatorValue μ L hL M hM hb u =ᵐ[μ] fun t => L t (u t) :=
-  (memLp_operator_action L hL (Lp.memLp u) hM hb).coeFn_toLp
-
-/-- Linearity of the coefficient action survives the Bochner quotient. -/
-def timeOperatorLinearMap : Lp H 2 μ →ₗ[ℝ] Lp G 2 μ where
-  toFun := timeOperatorValue μ L hL M hM hb
-  map_add' := by
-    intro u v
-    apply Lp.ext
-    filter_upwards [timeOperatorValue_ae μ L hL M hM hb (u + v),
-      timeOperatorValue_ae μ L hL M hM hb u,
-      timeOperatorValue_ae μ L hL M hM hb v, Lp.coeFn_add u v,
-      Lp.coeFn_add (timeOperatorValue μ L hL M hM hb u)
-        (timeOperatorValue μ L hL M hM hb v)] with t huv hu hv hi ho
-    rw [huv, ho, hi]
-    simp only [Pi.add_apply]
-    rw [hu, hv]
-    exact (L t).map_add _ _
-  map_smul' := by
-    intro c u
-    apply Lp.ext
-    filter_upwards [timeOperatorValue_ae μ L hL M hM hb (c • u),
-      timeOperatorValue_ae μ L hL M hM hb u, Lp.coeFn_smul c u,
-      Lp.coeFn_smul c (timeOperatorValue μ L hL M hM hb u)] with t hcu hu hi ho
-    change timeOperatorValue μ L hL M hM hb (c • u) t =
-      (c • timeOperatorValue μ L hL M hM hb u) t
-    rw [hcu, ho, hi]
-    simp only [Pi.smul_apply]
-    rw [hu]
-    exact (L t).map_smul c _
-
-theorem timeOperatorValue_norm_le (u : Lp H 2 μ) :
-    ‖timeOperatorValue μ L hL M hM hb u‖ ≤ M * ‖u‖ := by
-  apply Lp.norm_le_mul_norm_of_ae_le_mul
-  filter_upwards [timeOperatorValue_ae μ L hL M hM hb u] with t ht
-  rw [ht]
-  exact ((L t).le_opNorm _).trans
-    (mul_le_mul_of_nonneg_right (hb t) (norm_nonneg _))
-
-/-- One fixed bounded linear operator for the entire variable-coefficient time action. -/
-def timeOperatorCLM : Lp H 2 μ →L[ℝ] Lp G 2 μ :=
-  (timeOperatorLinearMap μ L hL M hM hb).mkContinuous M
-    (timeOperatorValue_norm_le μ L hL M hM hb)
 
 end AVRegularity.CoupledEnergy.Variational
 end
