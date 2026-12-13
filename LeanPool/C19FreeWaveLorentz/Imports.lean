@@ -12,6 +12,7 @@ public import LeanPool.C19FreeWaveLorentz.CanonicalAction
 public import LeanPool.C19FreeWaveLorentz.CenteredMode
 public import LeanPool.C19FreeWaveLorentz.Certificate
 public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
+public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
 public import LeanPool.C19FreeWaveLorentz.FiniteLatticeDiagnostics
 public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
 public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion

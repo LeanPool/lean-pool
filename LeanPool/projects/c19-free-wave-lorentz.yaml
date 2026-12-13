@@ -15,9 +15,9 @@ source:
   title: LeanLorentzInvariance
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLorentzInvariance/tree/a69bb4502977d4aee25a175147554f6ae95223f1
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
   github_repo: gpartin/LeanLorentzInvariance
-  commit: a69bb4502977d4aee25a175147554f6ae95223f1
+  commit: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
 license: MIT
 status: verified
 provenance: AI
@@ -32,6 +32,8 @@ main_declarations:
 - LeanLorentz.massive_wave_interference_bound
 - LeanLorentz.dirac_axial_packet_interference_bound
 - LeanLorentz.centered_equal_wavelength_sharp
+- LeanLorentz.dirac_frame_packet_bound
+- LeanLorentz.face_diagonal_frame_direction
 main_results:
 - declaration: LeanLorentz.free_wave_frame_refinement
   informal: >-
@@ -81,6 +83,18 @@ main_results:
     in a common momentum cube of radius at most 1/2 and their phases are in [0,1] at
     the same positive step. The underlying sixth-order spatial spread is attained
     to leading order by an axis and face-diagonal pair.
+- declaration: LeanLorentz.dirac_frame_packet_bound
+  informal: >-
+    Compares the four-component centered Dirac readouts of prepared free massive
+    packets at related events, after inverse transport of the second readout.
+    Both positive time steps are at most 1/40. The reference momenta and the event
+    transform along the same generated path. The bound combines the cubical
+    centered-amplitude estimates and signed phase budgets in Euclidean norm.
+- declaration: LeanLorentz.face_diagonal_frame_direction
+  informal: >-
+    Identifies the pure boost obtained by conjugating an axial boost with the
+    inherited 45-degree rotation. For a rest reference four-vector
+    the new spatial direction has equal x and y components and zero z.
 tags:
 - mathematical-physics
 - cubic-lattice

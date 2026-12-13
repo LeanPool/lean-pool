@@ -19,14 +19,14 @@ classification:
   - 65M06
 sources:
 - title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/a69bb4502977d4aee25a175147554f6ae95223f1
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
   relationship: other
   note: Upstream formalization of the results.
 related_formalizations:
 - name: gpartin/LeanLorentzInvariance
   id: https://github.com/gpartin/LeanLorentzInvariance
   relationship: adapts
-  note: 'Source revision recorded on import: a69bb4502977d4aee25a175147554f6ae95223f1.'
+  note: 'Source revision recorded on import: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -38,6 +38,8 @@ status:
   - declaration: LeanLorentz.massive_wave_interference_bound
   - declaration: LeanLorentz.dirac_axial_packet_interference_bound
   - declaration: LeanLorentz.centered_equal_wavelength_sharp
+  - declaration: LeanLorentz.dirac_frame_packet_bound
+  - declaration: LeanLorentz.face_diagonal_frame_direction
 automation:
   methods:
   - method: other

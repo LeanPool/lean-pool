@@ -17,6 +17,7 @@ public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
 public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
 public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
 public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
+public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -124,4 +125,44 @@ public theorem problem_centered_equal_wavelength_sharp :
       (_hlaw' : 2 * (1 - Real.cos θ') = dt ^ 2 * branchNativeSq branch k'),
       |(θ / dt) ^ 2 - (θ' / dt) ^ 2| ≤
         (36 / 25 : ℝ) * (momentumNormSq k ^ 3 / 60 + momentumNormSq k ^ 4 / 560) :=
+  sorry
+
+public theorem problem_dirac_frame_packet_bound :
+    ∀ {I : Type*} [Fintype I]
+    (a b : PacketChart I .matter) (data : I → LeanDirac.UniformTwoChannelPhase)
+    (steps : List FrameStep) (t t' : ℝ) (x x' : Fin 3 → ℝ)
+    (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40)
+    (_hsolve : ∀ i, diracChartResidual a i (data i) = 0)
+    (_hmode : ∀ i, observedMomentum .matter (b.k i) =
+      steps.foldl (fun v step => step.apply v) (observedMomentum .matter (a.k i)))
+    (_hevent : observedEvent t' x' =
+      steps.foldl (fun v step => step.apply v) (observedEvent t x)),
+      let forward := steps.map FrameStep.spinorStep
+      let backward := LeanDirac.covariantObservableInverseLorentzWord forward
+      let moved := transportedDiracChartData a b steps data
+      let reference (j : Fin 4) (i : I) := diracChartSpinor a i (data i) j
+      let nativeA (j : Fin 4) (i : I) := centeredDiracChartSpinor a i (data i).1 j
+      let nativeB (j : Fin 4) (i : I) := LeanDirac.covariantObservableApplyLorentzWord backward
+        (centeredDiracChartSpinor b i (moved i).1) j
+      let amp := (∑ i, diracChartAmplitudeError a i (data i).1) +
+        (∑ i, (backward.map diracStepErrorFactor).prod * diracChartAmplitudeError b i (moved i).1)
+      let phase (j : Fin 4) :=
+        min (‖correctedMatterPacket a (reference j) t x -
+            correctedMatterPacket b (reference j) t' x'‖)
+          (∑ i, ‖reference j i‖ *
+            |t * matterFrequencyCorrection a.dt (a.k i) -
+              t' * matterFrequencyCorrection b.dt (b.k i)|) +
+        (correctedMatterPacketRemainder a (reference j) t +
+          correctedMatterPacketRemainder b (reference j) t')
+      diracSpinorSize (fun j => chartPacket a (nativeA j) t x - chartPacket b (nativeB j) t' x') ≤
+        Real.sqrt (∑ j, (amp + phase j) ^ 2) :=
+  sorry
+
+public theorem problem_face_diagonal_frame_direction :
+    ∀ (η energy : ℝ),
+      (faceDiagonalFrame η).foldl (fun value step => step.apply value)
+        (energy, fun _ => 0) =
+        (Real.cosh η * energy,
+          ![Real.sqrt 2 / 2 * Real.sinh η * energy,
+            Real.sqrt 2 / 2 * Real.sinh η * energy, 0]) :=
   sorry

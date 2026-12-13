@@ -42,19 +42,22 @@ public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
 public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
 public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
 public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
+public import LeanPool.C19FreeWaveLorentz.DiracPacketFrame
 public import LeanPool.C19FreeWaveLorentz.Obstructions
 public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
 
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
 
-Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/a69bb4502977d4aee25a175147554f6ae95223f1
+Source: url:https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanLorentz.free_wave_frame_refinement`,
   `LeanLorentz.centered_equal_wavelength_bound`, `LeanLorentz.construct_axially_boosted_free_chart`,
   `LeanLorentz.massive_wave_frame_refinement`, `LeanLorentz.massive_wave_interference_bound`,
-  `LeanLorentz.dirac_axial_packet_interference_bound`, `LeanLorentz.centered_equal_wavelength_sharp`
+  `LeanLorentz.dirac_axial_packet_interference_bound`,
+  `LeanLorentz.centered_equal_wavelength_sharp`, `LeanLorentz.dirac_frame_packet_bound`,
+  `LeanLorentz.face_diagonal_frame_direction`
 Tags: mathematical-physics, cubic-lattice, lorentz-invariance, wave-equations, dispersion
 MSC: 81T25, 35L05, 65M06
 -/

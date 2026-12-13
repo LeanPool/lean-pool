@@ -77,7 +77,8 @@ theorem centered_dirac_chart_amplitude_bound {I : Type*} (chart : PacketChart I 
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_right (add_le_add le_rfl hrate) (by positivity)) (by norm_num)
 
-private theorem standard_gamma_component_error (axis : Fin 3)
+/-- Each axial cubical generator is a signed unit-modulus coordinate permutation. -/
+theorem standard_gamma_component_error (axis : Fin 3)
     (z w : LeanDirac.CubicalCell4) (error : ℝ) (h : ∀ j, ‖z j - w j‖ ≤ error) (j : Fin 4) :
     ‖LeanDirac.standardCubicalGamma axis z j - LeanDirac.standardCubicalGamma axis w j‖ ≤
       error := by
