@@ -149,7 +149,12 @@ theorem checkedWitnessForExcluded9_2 :
       0
       1
       100 = true := by
-  decide +kernel
+  as_aux_lemma =>
+    refine split_check_of_checks (by decide) (by decide) (by decide) ?_ ?_
+    · certify_fan
+    · refine split_check_of_checks (by decide) (by decide) (by decide) ?_ ?_
+      · certify_fan
+      · certify_fan
 
 theorem checkedWitnessForExcluded9_3 :
     ExclusionHint.check
