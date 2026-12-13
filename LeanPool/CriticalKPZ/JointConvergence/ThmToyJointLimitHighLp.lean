@@ -103,7 +103,7 @@ theorem memLp_limit_of_summable_eLpNorm_differences
   exact memLp_of_ae_eq_lp P (ae_eq_of_measure_limits P hfMeasure hgMeasure)
 
 private theorem eLpNorm_interpolate_bound
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {q A B : ℝ} (hq : 2 < q) (hA : 0 ≤ A) (hB : 0 ≤ B)
     (f : Ω → ℝ)
     (h2 : eLpNorm f 2 P ≤ ENNReal.ofReal A)
@@ -229,7 +229,7 @@ private theorem log_rate_at_double_exp_scale {c C C0 : ℝ} (hc : 0 < c)
   exact hfinal
 
 private theorem summable_interpolated_steps {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P] {q C0 K D0 : ℝ} (hq : 2 < q) (hC0 : 0 ≤ C0)
+    (P : Measure Ω) {q C0 K D0 : ℝ} (hq : 2 < q) (hC0 : 0 ≤ C0)
     (hK : 0 < K) (hD0 : 1 ≤ D0) (f : ℕ → Ω → ℝ)
     (hstep2' : ∀ n : ℕ, eLpNorm (fun ω => f n ω - f n.succ ω) 2 P ≤
       ENNReal.ofReal (4 * C0 * Real.exp (-(n : ℝ) / 40)))

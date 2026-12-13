@@ -597,7 +597,7 @@ theorem smoothedEndpoint_inverseMoment_smallDelta (A : ℝ) :
     exact hrootlt'
   have hx : 16 < 1 / Real.sqrt δ := by
     rw [lt_div_iff₀ hrootpos]
-    nlinarith
+    linarith only [hrootlt]
   have hδsqrt : δ ≤ Real.sqrt δ := by
     exact (Real.le_sqrt hδ.le hδ.le).2 (by nlinarith [hδlt1])
   have hδN : ∀ᶠ N : ℕ in atTop, 1 ≤ δ * (N : ℝ) :=
@@ -673,10 +673,10 @@ theorem smoothedEndpoint_inverseMoment_smallDelta (A : ℝ) :
     have hfirst : Real.log ((n : ℝ) / m) ≤ Real.log (2 * x) := by
       apply Real.log_le_log hratioPos
       simpa [x, div_eq_mul_inv] using hratio
+    have h2x : 0 < 2 * x := mul_pos (by norm_num) (div_pos zero_lt_one hrootpos)
     have hquadlog : Real.log (2 * x) ≤ 2 * Real.log (1 + x / 2) := by
       calc
-        _ ≤ Real.log ((1 + x / 2) ^ 2) :=
-          Real.log_le_log (by dsimp [x]; positivity) (by nlinarith [hquad])
+        _ ≤ Real.log ((1 + x / 2) ^ 2) := Real.log_le_log h2x hquad
         _ = _ := by rw [Real.log_pow]; norm_num
     have hxhalf : x / 2 = 1 / (2 * Real.sqrt δ) := by dsimp [x]; ring
     have hlast : Real.log (1 + x / 2) ≤ Real.log (1 + (N : ℝ) / n) := by
@@ -687,9 +687,10 @@ theorem smoothedEndpoint_inverseMoment_smallDelta (A : ℝ) :
   have hlog9le : Real.log 9 ≤ Real.log (1 + (N : ℝ) / n) := by
     apply Real.log_le_log (by norm_num)
     have hx8 : 8 < 1 / (2 * Real.sqrt δ) := by
-      rw [lt_div_iff₀ (by positivity)]
-      nlinarith [hx]
-    linarith [hNratio]
+      rw [lt_div_iff₀ (mul_pos (by norm_num) hrootpos)]
+      have hmul := (lt_div_iff₀ hrootpos).1 hx
+      linarith only [hmul]
+    linarith only [hx8, hNratio]
   have hdenpos : 0 < Real.log (1 + (N : ℝ) / n) :=
     lt_of_lt_of_le hlog9 hlog9le
   have hRdiffnonneg : 0 ≤ Critical2DKPZ.replicaOverlap n -
@@ -717,13 +718,10 @@ theorem smoothedEndpoint_inverseMoment_smallDelta (A : ℝ) :
     have hpiBound : Real.pi * (Critical2DKPZ.replicaOverlap n -
         Critical2DKPZ.replicaOverlap m) ≤
           (2 + C_R / Real.log 9) * Real.log (1 + (N : ℝ) / n) := by
-      nlinarith [hpiDiff, hCRscale]
-    dsimp [K]
-    calc
-      _ ≤ ((2 + C_R / Real.log 9) * Real.log (1 + (N : ℝ) / n)) / Real.pi := by
-        apply (le_div_iff₀ Real.pi_pos).2
-        nlinarith [hpiBound]
-      _ = _ := by ring
+      linarith only [hpiDiff, hCRscale]
+    dsimp only [K]
+    rw [div_mul_eq_mul_div]
+    exact (le_div_iff₀ Real.pi_pos).2 (by simpa only [mul_comm] using hpiBound)
   have hratioBound :
       (Critical2DKPZ.replicaOverlap n - Critical2DKPZ.replicaOverlap m) /
         Real.log (1 + (N : ℝ) / n) ≤ K := by

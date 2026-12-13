@@ -28,7 +28,7 @@ namespace Critical2DKPZ.RandomMeasure
 
 /-- Finiteness on a compact exhaustion is equivalent to local finiteness. -/
 theorem locallyFinite_iff_finite_compactExhaustion {X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X) (μ : Measure X) :
     IsLocallyFiniteMeasure μ ↔ ∀ n : ℕ, μ (K n) < ∞ := by
@@ -54,8 +54,8 @@ def locallyFiniteEvent {Ω X : Type*} [TopologicalSpace X] [MeasurableSpace X]
 measure. -/
 theorem measurableSet_locallyFiniteEvent {Ω X : Type*}
     [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
-    [SecondCountableTopology X] (K : CompactExhaustion X) (F : Ω → Measure X)
+    [BorelSpace X] [T2Space X]
+    (K : CompactExhaustion X) (F : Ω → Measure X)
     (hF : Measurable F) : MeasurableSet (locallyFiniteEvent K F) := by
   rw [locallyFiniteEvent, ofPred_forall]
   apply MeasurableSet.iInter
@@ -66,7 +66,7 @@ theorem measurableSet_locallyFiniteEvent {Ω X : Type*}
 
 /-- Membership in the compact-exhaustion event is exactly local finiteness of the measure value. -/
 theorem mem_locallyFiniteEvent_iff {Ω X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (ω : Ω) :
     ω ∈ locallyFiniteEvent K F ↔ IsLocallyFiniteMeasure (F ω) := by
@@ -87,16 +87,15 @@ theorem measurableSet_isLocallyFiniteMeasure {Ω X : Type*}
 /-- Replace a measure-valued map by zero wherever its value is not locally finite. -/
 @[expose]
 noncomputable def locallyFiniteMeasureModification {Ω X : Type*}
-    [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     (K : CompactExhaustion X) (F : Ω → Measure X) : Ω → Measure X := by
   classical
   exact fun ω => if ω ∈ locallyFiniteEvent K F then F ω else 0
 
 /-- The canonical locally finite modification agrees with the input on its locally
 finite event and is zero outside that event. -/
-@[simp]
 theorem locallyFiniteMeasureModification_apply {Ω X : Type*}
-    [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (ω : Ω) :
     let _ : Decidable (ω ∈ locallyFiniteEvent K F) := Classical.propDecidable _
     locallyFiniteMeasureModification K F ω =
@@ -105,7 +104,7 @@ theorem locallyFiniteMeasureModification_apply {Ω X : Type*}
 /-- The canonical locally finite modification of a measurable measure map is measurable. -/
 theorem measurable_locallyFiniteMeasureModification {Ω X : Type*}
     [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X]
+    [BorelSpace X] [T2Space X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (hF : Measurable F) :
     Measurable (locallyFiniteMeasureModification K F) := by
   classical
@@ -113,7 +112,7 @@ theorem measurable_locallyFiniteMeasureModification {Ω X : Type*}
 
 /-- On a locally finite value the canonical modification returns the original measure. -/
 theorem locallyFiniteMeasureModification_apply_of_isLocallyFinite {Ω X : Type*}
-    [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (ω : Ω)
     (hF : IsLocallyFiniteMeasure (F ω)) :
@@ -124,7 +123,7 @@ theorem locallyFiniteMeasureModification_apply_of_isLocallyFinite {Ω X : Type*}
 
 /-- The canonical locally finite modification commutes with precomposition. -/
 theorem locallyFiniteMeasureModification_comp {Ω Ω' X : Type*}
-    [MeasurableSpace Ω] [MeasurableSpace Ω'] [TopologicalSpace X] [MeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (g : Ω' → Ω) :
     locallyFiniteMeasureModification K (F ∘ g) = locallyFiniteMeasureModification K F ∘ g := by
   funext ω
@@ -134,8 +133,8 @@ theorem locallyFiniteMeasureModification_comp {Ω Ω' X : Type*}
 
 /-- Every value of the modified measure map is locally finite. -/
 theorem locallyFinite_locallyFiniteMeasureModification {Ω X : Type*}
-    [MeasurableSpace Ω] [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] [BorelSpace X] [T2Space X]
+    [TopologicalSpace X] [MeasurableSpace X]
+    [BorelSpace X] [T2Space X]
     [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (F : Ω → Measure X) (ω : Ω) :
     IsLocallyFiniteMeasure (locallyFiniteMeasureModification K F ω) := by

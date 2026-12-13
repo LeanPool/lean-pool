@@ -147,6 +147,17 @@ theorem exists_subseq_tendsto_of_tight_reindexing_probability_laws {X : Type*}
     exists_subseq_tendsto_of_tight_probability_laws (fun n => P (ψ n)) hP'
   exact ⟨φ, Plim, hφ, hlim⟩
 
+/-- A countable product of copies of a Polish space has the product Polish topology. -/
+theorem countableFunctionPolishSpace {ι X : Type*} [Countable ι]
+    [TopologicalSpace X] [PolishSpace X] : PolishSpace (ι → X) := by
+  infer_instance
+
+/-- A countable product of a second-countable Borel space carries the product Borel structure. -/
+theorem countableFunctionBorelSpace {ι X : Type*} [Countable ι]
+    [TopologicalSpace X] [MeasurableSpace X] [SecondCountableTopology X] [BorelSpace X] :
+    BorelSpace (ι → X) :=
+  Pi.borelSpace
+
 /-- A countable product of copies of the vague space of positive locally finite measures is Polish.
 -/
 theorem vagueCountableProductPolishSpace {ι X : Type*} [Countable ι]
@@ -155,7 +166,7 @@ theorem vagueCountableProductPolishSpace {ι X : Type*} [Countable ι]
     [SecondCountableTopology X] :
     PolishSpace (ι → PositiveRadonMeasure X) := by
   let _ : PolishSpace (PositiveRadonMeasure X) := vaguePolishSpace
-  infer_instance
+  exact countableFunctionPolishSpace
 
 
 

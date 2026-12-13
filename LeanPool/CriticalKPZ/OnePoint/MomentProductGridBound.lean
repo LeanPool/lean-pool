@@ -467,19 +467,11 @@ theorem log_secondMoment_div_inv_moment_grid_le_of (hC6 : BlockMomentsBound)
   have hDnn : 0 ≤ D := hDpos.le
   let q := Real.sqrt (Real.sqrt D)
   have hqpos : 0 < q := by dsimp [q]; positivity
-  have hqSq : q ^ 2 = Real.sqrt D := by
-    dsimp [q]
-    exact Real.sq_sqrt (Real.sqrt_nonneg D)
-  have hqgeone : 1 ≤ q := by
-    have hsqrtD : 1 ≤ Real.sqrt D := Real.one_le_sqrt.mpr hD1
-    nlinarith [Real.sqrt_nonneg (Real.sqrt D)]
-  have hqleSqrtD : q ≤ Real.sqrt D := by nlinarith [hqSq]
-  have hqleone : q ≤ D := by
-    have hsqrtDle : Real.sqrt D ≤ D := by
-      apply Real.sqrt_le_iff.mpr
-      refine ⟨hDnn, ?_⟩
-      nlinarith [sq_nonneg (D - 1)]
-    exact hqleSqrtD.trans hsqrtDle
+  have hsqrtD : 1 ≤ Real.sqrt D := Real.one_le_sqrt.mpr hD1
+  have hqgeone : 1 ≤ q := Real.one_le_sqrt.mpr hsqrtD
+  have hqleSqrtD : q ≤ Real.sqrt D := Real.sqrt_le_self_iff.mpr (Or.inr hsqrtD)
+  have hqleone : q ≤ D :=
+    hqleSqrtD.trans (Real.sqrt_le_self_iff.mpr (Or.inr hD1))
   have hBfourth : B ^ 4 ≤ D := by
     calc
       B ^ 4 ≤ (J₀ : ℝ) := hJpower

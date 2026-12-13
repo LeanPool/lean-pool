@@ -268,7 +268,7 @@ private theorem smoothedProductPairing_scale {a : ℝ} (ha : 0 < a)
       rw [← mul_assoc, hccReal]
 
 private theorem integral_scalePairMeasure {a : ℝ} (ha : 0 < a)
-    (μ : Measure (Plane × Plane)) [IsLocallyFiniteMeasure μ]
+    (μ : Measure (Plane × Plane))
     (hμ : IsLocallyFiniteMeasure (scalePairMeasure ha μ))
     (f : C_c(Plane × Plane, ℝ)) :
     Integrable f (scalePairMeasure ha μ) ∧

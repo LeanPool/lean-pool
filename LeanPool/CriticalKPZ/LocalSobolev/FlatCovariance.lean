@@ -60,7 +60,7 @@ private theorem memLp_two_of_fourth {Ω : Type*} [MeasurableSpace Ω]
     (integrable_sq_of_fourth hf h4)
 
 private theorem integrable_mul_sq_of_fourth {Ω : Type*} [MeasurableSpace Ω]
-    {μ : Measure Ω} [IsFiniteMeasure μ] {f g : Ω → ℝ}
+    {μ : Measure Ω} {f g : Ω → ℝ}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     (hF : Integrable (fun ω => |f ω| ^ (4 : ℕ)) μ)
     (hG : Integrable (fun ω => |g ω| ^ (4 : ℕ)) μ) :

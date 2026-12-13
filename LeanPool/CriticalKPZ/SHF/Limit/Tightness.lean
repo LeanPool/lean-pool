@@ -438,6 +438,8 @@ theorem exists_subseq_tendsto_polymerRadonProcessLaw (ϑ : ℝ) (D : Set ℝ)
   let : Countable (PolymerPairIndex D) := inferInstance
   let : OpensMeasurableSpace
     (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) := inferInstance
+  let : BorelSpace (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) :=
+    RandomMeasure.countableFunctionBorelSpace
   obtain ⟨ψ, Q, hψ, hlim⟩ :=
     RandomMeasure.exists_subseq_tendsto_of_tight_reindexing_probability_laws
       (fun N => polymerRadonProcessLaw ϑ N D)

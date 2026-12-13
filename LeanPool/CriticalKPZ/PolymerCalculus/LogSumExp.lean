@@ -10,7 +10,9 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.Ring
 
 /-! A finite nonnegative weighted sum of exponentials of convex functions has convex logarithm
 whenever at least one weight is positive. -/

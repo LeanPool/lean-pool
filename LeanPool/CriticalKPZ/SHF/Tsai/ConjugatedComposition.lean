@@ -25,7 +25,7 @@ namespace Critical2DKPZ.SHF.Tsai
 Measurability of the middle weight ensures measurability of the dual test functions. -/
 theorem WeightedFormBound.comp_conjugateExponent {X Y Z : Type*} [MeasurableSpace X]
   [MeasurableSpace Y]
-    [MeasurableSpace Z] {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} [SFinite μ] [SigmaFinite ν]
+    [MeasurableSpace Z] {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} [SigmaFinite ν]
     [SFinite ρ] {wX : X → ℝ} {wY : Y → ℝ} {wZ : Z → ℝ} {p : ℝ} (hp : 1 < p)
     (hwY : Measurable wY) {K : X → Y → ℝ≥0∞} {L : Y → Z → ℝ≥0∞} {c d : ℝ≥0∞}
     (hKm : Measurable (Function.uncurry K)) (hLm : Measurable (Function.uncurry L))

@@ -30,7 +30,7 @@ have the same finite-dimensional random-measure laws. -/
 theorem projectiveSHFCommonProcess_fdd_eq_of_subseqLimit (ϑ : ℝ)
     (hDenseSubseqLimitsInput : SubseqLimitsAreDense.{0} ϑ)
     (hT : DenseSHFUnique.{0, 0} (ϑ - Real.eulerMascheroniConstant))
-    {μ : Measure (SHFTimePair → SHFPairRadonMeasure)} [IsProbabilityMeasure μ]
+    {μ : Measure (SHFTimePair → SHFPairRadonMeasure)}
     (hProjective : IsProjectiveLimit (α := fun _ : SHFTimePair => SHFPairRadonMeasure) μ
       (projectiveSHFFamily ϑ))
     (B : ℝ) (hB : 0 < B) (D : Set ℝ) (hD : D.Countable)

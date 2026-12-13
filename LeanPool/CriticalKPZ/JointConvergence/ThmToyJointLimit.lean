@@ -68,7 +68,7 @@ private theorem integral_sq_mean_le_of_uniform_square
     _ ≤ M := hM
 
 private theorem ae_eq_of_vanishing_l2_approximations
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (Y : ℝ → Ω → ℝ) (X X' : Ω → ℝ) (ε ε' : ℝ → ℝ) (δ₁ : ℝ)
     (hδ₁ : 0 < δ₁)
     (hε : Tendsto ε (𝓝[>] 0) (𝓝 0)) (hε' : Tendsto ε' (𝓝[>] 0) (𝓝 0))

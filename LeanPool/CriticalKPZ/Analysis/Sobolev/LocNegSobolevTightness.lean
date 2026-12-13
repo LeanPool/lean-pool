@@ -25,7 +25,7 @@ namespace Critical2DKPZ.Analysis.Sobolev
 /-- Finite tuples of local negative Sobolev distributions of order `s > 0` have tight laws if their
 expected energies of order `s/2` are uniformly bounded along the countable cutoff exhaustion. -/
 theorem isTightMeasureSet_of_expected_localEnergy (s : ℝ) (hs : 0 < s) {k : ℕ}
-    (μ : ℕ → Measure (Fin k → LocNegSobolevCarrier s)) [∀ n, IsProbabilityMeasure (μ n)]
+    (μ : ℕ → Measure (Fin k → LocNegSobolevCarrier s))
     (hE : ∀ (i : Fin k) (m : ℕ), ∃ M : ℝ≥0∞, M ≠ ⊤ ∧ ∀ n : ℕ,
       ∫⁻ x, localNegSobolevSq (s / 2) (x i).1.toDistr (localizer m) ∂(μ n) ≤ M) :
     IsTightMeasureSet (Set.range μ) := by

@@ -94,7 +94,7 @@ private theorem headFactorReindex {α β : CollisionPair 4}
   ac_rfl
 
 private theorem lintegral_iterated_mul {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-    {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν]
+    {μ : Measure X} {ν : Measure Y} [SFinite ν]
     (f : X → ℝ≥0∞) (g : Y → ℝ≥0∞) (hf : Measurable f) (hg : Measurable g) :
     (∫⁻ x, ∫⁻ y, f x * g y ∂ν ∂μ) = (∫⁻ x, f x ∂μ) * ∫⁻ y, g y ∂ν := by
   have hm : Measurable (fun z : X × Y => f z.1 * g z.2) :=
@@ -105,7 +105,7 @@ private theorem lintegral_iterated_mul {X Y : Type*} [MeasurableSpace X] [Measur
     _ = _ := lintegral_prod_mul hf.aemeasurable hg.aemeasurable
 
 private theorem lintegral_pair_comp {X Y : Type*} [MeasureSpace X] [MeasureSpace Y]
-    [SFinite (volume : Measure X)] [SFinite (volume : Measure Y)]
+    [SFinite (volume : Measure Y)]
     (e : X ≃ᵐ Y) (hMP : MeasurePreserving e (volume : Measure X) (volume : Measure Y))
     {f : Y → Y → ℝ≥0∞} (hf : Measurable (Function.uncurry f)) :
     (∫⁻ x : X, ∫⁻ x' : X, f (e x) (e x')) =

@@ -966,19 +966,21 @@ theorem closedDiscrepancy_sq_integral_le (A : ℝ) :
     positivity
   have hC₀base : 2 * D * G ≤ C₀ := by
     dsimp [C₀]
-    have hlog₀ : 0 ≤ Real.log ρ₀ := (Real.log_pos hρ₀).le
     have hsqrt : 0 ≤ Real.sqrt (Real.log ρ₀) := Real.sqrt_nonneg _
-    linarith
+    linarith only [hsqrt]
   have hρ₀exp : ρ₀ ≤ Real.exp (C₀ ^ 2) := by
     have hlog₀ : 0 < Real.log ρ₀ := Real.log_pos hρ₀
     have hsqrtSq : (Real.sqrt (Real.log ρ₀)) ^ 2 = Real.log ρ₀ :=
       Real.sq_sqrt hlog₀.le
+    have hDGnonneg : 0 ≤ 2 * D * G := mul_nonneg (mul_nonneg (by norm_num) hDpos.le) hGpos.le
     have hrootle : Real.sqrt (Real.log ρ₀) ≤ C₀ := by
-      dsimp [C₀]
-      nlinarith [Real.sqrt_nonneg (Real.log ρ₀), hDpos, hGpos]
-    have hsqle : Real.log ρ₀ ≤ C₀ ^ 2 := by nlinarith [Real.sqrt_nonneg (Real.log ρ₀)]
+      dsimp only [C₀]
+      linarith only [hDGnonneg]
+    have hsqle : Real.log ρ₀ ≤ C₀ ^ 2 := by
+      rw [← hsqrtSq]
+      exact (sq_le_sq₀ (Real.sqrt_nonneg _) hC₀pos.le).2 hrootle
     calc
-      ρ₀ = Real.exp (Real.log ρ₀) := (Real.exp_log (by linarith : 0 < ρ₀)).symm
+      ρ₀ = Real.exp (Real.log ρ₀) := (Real.exp_log (zero_lt_one.trans hρ₀)).symm
       _ ≤ Real.exp (C₀ ^ 2) := Real.exp_le_exp.mpr hsqle
   refine ⟨C, C₀, hC₀pos, ?_⟩
   intro ρ hρ
@@ -991,17 +993,16 @@ theorem closedDiscrepancy_sq_integral_le (A : ℝ) :
       simpa only [Real.exp_zero] using Real.exp_lt_exp.mpr hC₀sq
     exact lt_trans hexp hρ
   have hLpos : 0 < Real.log ρ := Real.log_pos hρone
+  have hcardBase : 1 ≤ 2 * D * G := by
+    have hDGe := le_mul_of_one_le_right hDpos.le hG
+    linarith only [hDGe, hDtwo]
+  have hC₀ge : 1 ≤ C₀ := hcardBase.trans hC₀base
   have hLone : 1 ≤ Real.log ρ := by
-    have hDGe : 1 ≤ 2 * D * G := by nlinarith [hDtwo, hG]
-    have hC₀ge : 1 ≤ C₀ := by
-      dsimp [C₀]
-      have hsqrt : 0 ≤ Real.sqrt (Real.log ρ₀) := Real.sqrt_nonneg _
-      nlinarith [hDpos, hGpos]
-    have hsq : 1 ≤ C₀ ^ 2 := by nlinarith
-    linarith
-  have hLleρ : Real.log ρ ≤ ρ := by
-    have h := Real.log_le_sub_one_of_pos (show 0 < ρ by linarith)
-    linarith
+    have hsq : (1 : ℝ) ^ 2 ≤ C₀ ^ 2 := (sq_le_sq₀ zero_le_one hC₀pos.le).2 hC₀ge
+    rw [one_pow] at hsq
+    exact hsq.trans hlogρ.le
+  have hLleρ : Real.log ρ ≤ ρ :=
+    (Real.log_le_sub_one_of_pos (zero_lt_one.trans hρone)).trans (sub_le_self _ zero_le_one)
   filter_upwards [hstring, hgridRaw ρ hρlarge, blockTime_monotone hρone] with
     N hstringN hgridN htimeMono
   intro ϑ hϑ u v hu huv hvK
@@ -1039,10 +1040,6 @@ theorem closedDiscrepancy_sq_integral_le (A : ℝ) :
     have hvKreal' : (v : ℝ) < blockCount N ρ := by exact_mod_cast (by omega : v < blockCount N ρ)
     exact sub_pos.mpr hvKreal'
   have hDenpos : 0 < Den := by dsimp [Den]; positivity
-  have hcardBase : 1 ≤ 2 * D * G := by
-    have hGone : 1 ≤ G := by linarith
-    nlinarith
-  have hC0large : 2 * D * G ≤ C₀ := hC₀base
   have hterm : ∀ S ∈ (Finset.Ioo u v).powerset,
       C₅ ^ (S.card + 2) *
           renewalStringSum ϑ N (S.card + 1)
@@ -1089,12 +1086,10 @@ theorem closedDiscrepancy_sq_integral_le (A : ℝ) :
       _ = C ^ 2 * (C₀ ^ (2 * d) / (Real.sqrt L) ^ (2 * d)) := by rw [div_pow]
       _ = _ := by rw [hrootPow]; ring
   have hbasepow : (2 * D * G) ^ d ≤ C₀ ^ (2 * d) := by
-    have hbase : 1 ≤ 2 * D * G := hcardBase
     calc
-      (2 * D * G) ^ d ≤ C₀ ^ d := pow_le_pow_left₀ (by positivity) hC₀base _
-      _ ≤ C₀ ^ (2 * d) := by
-        apply pow_le_pow_right₀ (by linarith [hC₀pos])
-        omega
+      (2 * D * G) ^ d ≤ C₀ ^ d :=
+        pow_le_pow_left₀ (zero_le_one.trans hcardBase) hC₀base _
+      _ ≤ C₀ ^ (2 * d) := pow_le_pow_right₀ hC₀ge (by omega)
   have hconst : 2 * D ^ 3 * G ^ 2 ≤ C ^ 2 := by
     calc
       2 * D ^ 3 * G ^ 2 ≤ 4 * D ^ 4 * G ^ 2 := by
@@ -1123,9 +1118,7 @@ theorem closedDiscrepancy_sq_integral_le (A : ℝ) :
         _ = (C ^ 2 * C₀ ^ (2 * d)) / (L ^ d * Den) := by rw [div_div]
         _ = _ := by congr 1; ring
     rw [hdiv]
-    have hDenL : 0 < Den * L ^ d := mul_pos hDenpos (pow_pos hLpos _)
-    apply (div_le_div_iff₀ hDenL hDenL).2
-    exact mul_le_mul_of_nonneg_right htargetNumerator hDenL.le
+    exact div_le_div_of_nonneg_right htargetNumerator (mul_pos hDenpos (pow_pos hLpos _)).le
   exact hsumResult.trans hfinal
 
 end Critical2DKPZ.Blocks

@@ -32,7 +32,7 @@ namespace Critical2DKPZ.RandomMeasure
 continuous test integral. -/
 theorem vaguePairing_eq_of_countableReadout_eq {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     {μ ν : PositiveRadonMeasure X}
     (hread : countableVagueReadout K μ = countableVagueReadout K ν)
@@ -159,8 +159,8 @@ noncomputable def vagueEmbeddingMetricSpace {X : Type*}
 /-- The compact-test coordinate map is a bijection from locally finite measures onto its image. -/
 @[expose]
 noncomputable def vagueEmbeddingEquiv {X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X) :
     PositiveRadonMeasure X ≃ VagueEmbedding K :=
   PiNatEmbed.toPiNatEquiv _ _ _
@@ -168,8 +168,8 @@ noncomputable def vagueEmbeddingEquiv {X : Type*}
 /-- Applying the inverse compact-test coordinate map recovers the original measure. -/
 @[simp]
 theorem vagueEmbeddingEquiv_ofPiNat {X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     (μ : PositiveRadonMeasure X) :
     (vagueEmbeddingEquiv K μ).ofPiNat = μ := rfl
@@ -197,6 +197,7 @@ theorem vagueEmbeddingEquiv_isometry {X : Type*}
   let _ : MetricSpace (VagueEmbedding K) := vagueEmbeddingMetricSpace K
   exact MetricSpace.isometry_induced _ (vagueEmbeddingEquiv K).injective
 
+/-- The topology on positive Radon measures induced by the countable-test vague metric. -/
 abbrev vagueMetricTopology {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X]

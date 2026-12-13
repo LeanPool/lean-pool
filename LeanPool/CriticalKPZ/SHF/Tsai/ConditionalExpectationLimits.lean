@@ -32,7 +32,7 @@ namespace Critical2DKPZ.SHF.Tsai
 with integrability of all tested random variables. -/
 theorem tendsto_integral_prod_boundedContinuous_of_fiberwise_tendstoInMeasure
     {Ω Ω' E : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (P : Measure Ω) (P' : Measure Ω') [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     (X : ℕ → Ω' × Ω → E) (Y : Ω' × Ω → E)
     (hX : ∀ n, AEStronglyMeasurable (X n) (P'.prod P))

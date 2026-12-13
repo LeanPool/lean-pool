@@ -13,7 +13,7 @@ public import Mathlib.Probability.Kernel.MeasurableLIntegral
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Tactic
+import Mathlib.Tactic.SplitIfs
 
 /-! # Measurability of parameter integrals against random measures -/
 
@@ -31,7 +31,7 @@ measurable nonnegative parameter integral. The finite-mass cutoffs make each app
 an s-finite kernel, even when the original measure family is only locally finite almost surely. -/
 theorem measurable_lintegral_measurableMeasure
     {α β Ω : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace Ω]
-    (ν : Measure β) (P : Measure Ω) [SFinite ν] [SFinite P]
+    (ν : Measure β) (P : Measure Ω) [SFinite P]
     (μ : Ω → Measure α) (hμ : Measurable μ)
     (K : ℕ → Set α) (hKmeas : ∀ n, MeasurableSet (K n))
     (hKmono : Monotone K) (hKcover : ⋃ n, K n = Set.univ)

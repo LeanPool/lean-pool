@@ -347,7 +347,7 @@ theorem integral_pairSwapTest_map (μ : Measure (Plane × Plane))
 /-- A common linear isometry transforms the smoothed product pairing by its pulled-back tests and
 mollifier. -/
 theorem smoothedProductPairing_map_linearIsometry (R : Plane ≃ₗᵢ[ℝ] Plane)
-    (μ ν : Measure (Plane × Plane)) [SFinite μ] [SFinite ν]
+    (μ ν : Measure (Plane × Plane)) [SFinite ν]
     (w : Plane → ℝ) (hw : Continuous w) (f : C_c(Plane × Plane, ℝ)) :
     smoothedProductPairing (μ.map (pairLinearIsometryMeas R))
       (fun x => w (R.symm x)) (ν.map (pairLinearIsometryMeas R)) f =
@@ -574,7 +574,7 @@ theorem momentClause_map_pairSwap {θ : ℝ} {D : Set ℝ} {Ω : Type*}
 /-- A common linear isometry preserves well-definedness of the smoothed product. -/
 theorem smoothedProductWellDefined_map_linearIsometry
     (R : Plane ≃ₗᵢ[ℝ] Plane) (μ ν : Measure (Plane × Plane))
-    [SFinite μ] [SFinite ν] (w : Plane → ℝ)
+    [SFinite ν] (w : Plane → ℝ)
     (hdef : SmoothedProductWellDefined μ w ν) :
     SmoothedProductWellDefined (μ.map (pairLinearIsometryMeas R))
       (fun x => w (R.symm x)) (ν.map (pairLinearIsometryMeas R)) := by
@@ -605,7 +605,7 @@ theorem smoothedProductWellDefined_map_linearIsometry
 -/
 theorem measurable_map_homeomorph {Ω X Y : Type*} [MeasurableSpace Ω]
     [TopologicalSpace X] [TopologicalSpace Y] [MeasurableSpace X] [MeasurableSpace Y]
-    [OpensMeasurableSpace X] [OpensMeasurableSpace Y] [BorelSpace Y]
+    [OpensMeasurableSpace X] [BorelSpace Y]
     (e : X ≃ₜ Y) (F : Ω → Measure X) (hF : Measurable F) :
     Measurable (fun ω => (F ω).map e) := by
   exact (Measure.measurable_map e e.continuous.measurable).comp hF
@@ -1002,7 +1002,6 @@ theorem finiteProductMoment_of_map_eq {Ω Ω' X ι : Type*}
 endpoint tests. -/
 theorem momentClause_of_fdd_eq_measurable {θ : ℝ} {D : Set ℝ} {Ω Ω' : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {P' : Measure Ω'}
-    [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     {Z : ℝ → ℝ → Ω → Measure (Plane × Plane)}
     {Z' : ℝ → ℝ → Ω' → Measure (Plane × Plane)}
     (hZ : IsDenseSHF θ D P Z)
@@ -1088,7 +1087,7 @@ theorem integral_momentKernel_one_indicator_null {θ h : ℝ} {A : Set Plane}
 /-- Equality of finite-dimensional laws transfers almost-sure vanishing on null rectangles. -/
 theorem ae_measureReal_null_rectangle_of_fdd {θ : ℝ} {D : Set ℝ}
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
+    {P : Measure Ω} {P' : Measure Ω'}
     {Z : ℝ → ℝ → Ω → Measure (Plane × Plane)}
     {Z' : ℝ → ℝ → Ω' → Measure (Plane × Plane)}
     (hZ : IsDenseSHF θ D P Z)

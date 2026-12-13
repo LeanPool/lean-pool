@@ -221,7 +221,7 @@ theorem exists_convReal_derivative_bound {d : ℕ} {D : Set (Space d)}
     calc ‖q w‖ = |∫ t, φ t * g (⟨x, hx⟩, ⟨w, hwV⟩) t| := by
           rw [he, Real.norm_eq_abs]
       _ ≤ C := hp
-      _ ≤ C * ∏ i, ‖w i‖ := by nlinarith
+      _ ≤ C * ∏ i, ‖w i‖ := le_mul_of_one_le_right hC.le hprod
   · have hz : iteratedFDeriv ℝ k (convReal φ ρ) x = 0 := by
       by_contra hn
       exact hx ((tsupport_convReal_subset_sum hD hφ hρcs)

@@ -160,7 +160,7 @@ private theorem aemeasurable_kpzRegularizedDistribution_eval_of_initial (ϑ : �
   exact hPair.congr hEq.symm
 
 private theorem aemeasurable_uncurry_of_continuous_of_aemeasurable
-    {α : Type*} [MeasurableSpace α] {ν : Measure Plane} {μ : Measure α} [SFinite μ]
+    {α : Type*} [MeasurableSpace α] {ν : Measure Plane} {μ : Measure α}
     {f : Plane → α → ℂ}
     (hfcont : ∀ x, Continuous fun i => f i x)
     (hf : ∀ i, AEMeasurable (f i) μ) :
@@ -458,7 +458,7 @@ private theorem lintegral_weightedFourier_eq_pairings
         lintegral_add_left' hcos]
 
 private theorem tendsto_lintegral_ofReal_sq_of_eLpNorm
-    {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
+    {ι : Type*} {l : Filter ι}
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f : ι → Ω → ℝ)
     (hmeas : ∀ᶠ i in l, AEMeasurable (f i) μ)
     (hnorm : Tendsto (fun i => eLpNorm (f i) 2 μ) l (𝓝 (0 : ℝ≥0∞))) :

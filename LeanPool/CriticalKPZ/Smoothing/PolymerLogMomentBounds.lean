@@ -11,7 +11,6 @@ module
 
 public import LeanPool.CriticalKPZ.Smoothing.Basic
 public import LeanPool.CriticalKPZ.Definitions.GaussianityDefect
-import Mathlib.Tactic
 
 /-! # One-point moment bounds for logarithmic smoothing -/
 

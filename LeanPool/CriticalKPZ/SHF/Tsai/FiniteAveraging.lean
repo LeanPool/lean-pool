@@ -29,7 +29,7 @@ namespace Critical2DKPZ.SHF.Tsai
 /-- Averaging over a finite factor preserves `L²`; the row integrals are absolutely convergent
 almost everywhere, and the squared seminorm has the finite-measure bound. -/
 theorem memLp_integral_finite_right {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-    (μ : Measure X) (ν : Measure Y) [SigmaFinite μ] [IsFiniteMeasure ν]
+    (μ : Measure X) (ν : Measure Y) [IsFiniteMeasure ν]
     {f : X × Y → ℝ} (hfm : Measurable f) (hf : MemLp f 2 (μ.prod ν)) :
     MemLp (fun x => ∫ y, f (x, y) ∂ν) 2 μ ∧
     (∀ᵐ x ∂μ, Integrable (fun y => f (x, y)) ν) ∧

@@ -11,7 +11,10 @@ module
 
 public import LeanPool.CriticalPolymerMoments.Analysis.Heat.Basic
 public import LeanPool.CriticalKPZ.Definitions.KpzRegularized
-import Mathlib.Tactic
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-! # Deterministic comparison for regularized fields -/
 

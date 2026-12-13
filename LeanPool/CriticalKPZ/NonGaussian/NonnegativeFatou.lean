@@ -11,7 +11,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Tactic
 
 /-! # Real integrability and upper bounds from nonnegative Fatou -/
 

@@ -423,10 +423,12 @@ private theorem isTight_polymerPairMarginalRadonProcessLaws (ϑ : ℝ) (D : Set 
         (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
   let _ : PolishSpace
       (PolymerPairIndex D →
-        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+    RandomMeasure.countableFunctionPolishSpace
   let _ : BorelSpace
       (PolymerPairIndex D →
-        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+    RandomMeasure.countableFunctionBorelSpace
   let _ : OpensMeasurableSpace
       (PolymerPairIndex D →
         (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
@@ -459,9 +461,11 @@ theorem exists_subseq_tendsto_polymerPairMarginalRadonProcessLaw
     letI : Countable (D × D) := inferInstance
     letI : Countable (PolymerPairIndex D) := inferInstance
     letI : PolishSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+      RandomMeasure.countableFunctionPolishSpace
     letI : BorelSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+      RandomMeasure.countableFunctionBorelSpace
     letI : OpensMeasurableSpace (PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ StrictMono (φ ∘ ψ) ∧
@@ -496,9 +500,11 @@ theorem exists_subseq_tendsto_polymerPairMarginalRadonProcessLaw
   let _ : MeasurableSpace (PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
   let _ : PolishSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+    RandomMeasure.countableFunctionPolishSpace
   let _ : BorelSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+    RandomMeasure.countableFunctionBorelSpace
   let _ : OpensMeasurableSpace (PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
   obtain ⟨ψ, Q, hψ, hlim⟩ :=

@@ -11,7 +11,12 @@ module
 
 public import LeanPool.CriticalKPZ.Smoothing.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! # Logarithmic and interpolation inequalities for smoothing -/
 

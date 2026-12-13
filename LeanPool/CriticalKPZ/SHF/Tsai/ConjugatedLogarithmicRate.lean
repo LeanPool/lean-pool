@@ -10,7 +10,8 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-! # Logarithmic rate comparisons for conjugated collision diagrams -/
 

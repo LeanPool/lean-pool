@@ -242,7 +242,7 @@ private theorem aemeasurable_shf_heatPairing_clamp_at {Ω : Type*}
     simp [μ, g, heatStartExpTerminal_apply, shfPairing])
 
 private theorem aemeasurable_latticeSiteSum {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P] (m : ℕ) (S : Finset Site)
+    (P : Measure Ω) (m : ℕ) (S : Finset Site)
     (F : Site → Ω → ℝ) (hF : ∀ z, AEMeasurable (F z) P) :
     AEMeasurable (fun q : Plane × Ω =>
       ∑ z : S.attach, if latticePoint m q.1 = z.1 then F z.1 q.2 else 0)

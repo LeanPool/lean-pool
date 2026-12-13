@@ -16,7 +16,10 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-! L¹ closeness and a uniform integrable second-moment bound on the first random vector give
 asymptotically equal bounded continuous expectations. -/

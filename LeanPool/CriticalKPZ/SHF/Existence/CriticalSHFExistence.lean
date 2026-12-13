@@ -79,6 +79,7 @@ private theorem aemeasurable_polymerMeasure_pair_and_marginal_integrals (ϑ : �
   exact (aemeasurable_polymerMeasure_compact_pairing ϑ N (s i) (t i) (φ i)).prodMk
     (aemeasurable_polymerMeasure_first_marginal_pairing ϑ N (s i) (t i) (χ i))
 
+/-- The topology of weak convergence on the finite-dimensional pairing laws. -/
 local instance projectiveSHFPairingProbabilityMeasureTopology (k : ℕ) :
     TopologicalSpace { μ : Measure (Fin k → ℝ × ℝ) // IsProbabilityMeasure μ } :=
   ProbabilityMeasure.instTopologicalSpace

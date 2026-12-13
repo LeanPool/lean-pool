@@ -11,7 +11,9 @@ module
 
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 /-! # Partitions with endpoints in a dense time set
 

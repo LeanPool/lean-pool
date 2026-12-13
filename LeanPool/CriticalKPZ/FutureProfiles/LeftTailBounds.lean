@@ -176,7 +176,7 @@ private theorem integral_invSqrt_smoothedRatio_le (β : ℝ) (hβ : 0 ≤ β)
 
 /-- A negative half-power moment gives an exponential lower-tail estimate. -/
 theorem measure_lt_exp_neg_le_of_integrable_rpow_neg
-    {μ : Measure Disorder} [IsFiniteMeasure μ] (X : Disorder → ℝ) (u B : ℝ)
+    {μ : Measure Disorder} (X : Disorder → ℝ) (u B : ℝ)
     (hXpos : ∀ ω, 0 < X ω)
     (hXint : Integrable (fun ω => X ω ^ (-(1 / 2 : ℝ))) μ)
     (hXbound : ∫ ω, X ω ^ (-(1 / 2 : ℝ)) ∂μ ≤ B) :

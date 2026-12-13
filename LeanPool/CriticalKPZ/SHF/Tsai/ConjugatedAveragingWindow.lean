@@ -10,7 +10,8 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! # A rate-dependent time window for uniform Laplace averaging -/
 

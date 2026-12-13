@@ -12,7 +12,9 @@ module
 public import Mathlib.Probability.Moments.ComplexMGF
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! # Uniqueness of Laplace transforms on the positive half-line -/
 

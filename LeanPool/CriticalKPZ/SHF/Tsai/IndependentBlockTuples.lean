@@ -33,7 +33,7 @@ namespace Critical2DKPZ.SHF.Tsai
 /-- The joint tuple moment measure of independent modified blocks is the product of moment-kernel
 measures. -/
 theorem bind_pi_blockTupleModification_eq {θ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P] (m : ℕ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 4)
+    (P : Measure Ω) (m : ℕ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 4)
     (τ : Fin m → ℝ) (hτ : ∀ k, 0 < τ k)
     (B : Fin m → Ω → Measure (Plane × Plane))
     (hB : ∀ k, HasDeltaBoseMoments θ (τ k) P (B k)) (hind : iIndepFun B P)

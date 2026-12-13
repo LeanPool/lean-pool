@@ -172,7 +172,7 @@ theorem vaguePolishSpace {X : Type*}
 window. -/
 theorem vagueMassTest_pairing_le_next_window {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     (K : CompactExhaustion X) (μ : PositiveRadonMeasure X) (k : ℕ) :
     vaguePairing μ (vagueMassTest K k) ≤ μ.measure.real (K (k + 1)) := by
   let _ : IsLocallyFiniteMeasure μ.measure := μ.2

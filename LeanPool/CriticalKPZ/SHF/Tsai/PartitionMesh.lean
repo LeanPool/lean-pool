@@ -12,7 +12,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
 
 /-! # Power sums on partitions with small mesh
 

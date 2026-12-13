@@ -327,19 +327,14 @@ theorem log_green_to_plane_bound (S B K : ℝ) (hS : 0 ≤ S) (hB : 0 < B)
   have hdInv : 0 < d⁻¹ := inv_pos.mpr hd
   have hlogInv : Real.log (1 + d⁻¹) ≤ Real.log 2 + u := by
     by_cases ha : d⁻¹ ≤ 1
-    · have harg : 1 + d⁻¹ ≤ 2 := by linarith
-      have hl := Real.log_le_log (by positivity) harg
-      have hu : 0 ≤ u := le_max_left _ _
-      have hlog2 : 0 ≤ Real.log (2 : ℝ) := Real.log_nonneg (by norm_num)
-      dsimp [u]
-      linarith
-    · have ha' : 1 < d⁻¹ := lt_of_not_ge ha
-      have harg : 1 + d⁻¹ ≤ 2 * d⁻¹ := by linarith
-      have hl := Real.log_le_log (by positivity) harg
+    · have harg : 1 + d⁻¹ ≤ 2 := by linarith only [ha]
+      have hl := Real.log_le_log (add_pos zero_lt_one hdInv) harg
+      exact hl.trans (le_add_of_nonneg_right (le_max_left _ _))
+    · have harg : 1 + d⁻¹ ≤ 2 * d⁻¹ := by linarith only [lt_of_not_ge ha]
+      have hl := Real.log_le_log (add_pos zero_lt_one hdInv) harg
       rw [Real.log_mul (by norm_num) hdInv.ne'] at hl
       have hu : Real.log d⁻¹ ≤ u := le_max_right _ _
-      dsimp [u]
-      linarith
+      exact hl.trans (add_le_add le_rfl hu)
   have hpoly : 1 + K₀ / d ^ 2 ≤ (1 + K₀) * (1 + d⁻¹) ^ 2 := by
     have hclear : d ^ 2 + K₀ ≤ (1 + K₀) * (d + 1) ^ 2 := by
       nlinarith [sq_nonneg d, mul_nonneg hK₀.le (sq_nonneg d)]

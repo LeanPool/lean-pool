@@ -172,9 +172,11 @@ theorem exists_polymerSubseqLimit (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
   let _ : MeasurableSpace (PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
   let _ : PolishSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+    RandomMeasure.countableFunctionPolishSpace
   let _ : BorelSpace (PolymerPairIndex D →
-      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
+      (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) :=
+    RandomMeasure.countableFunctionBorelSpace
   let _ : OpensMeasurableSpace (PolymerPairIndex D →
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)) := inferInstance
   obtain ⟨ψ, hψ, hφψ, Q, hweak⟩ :=

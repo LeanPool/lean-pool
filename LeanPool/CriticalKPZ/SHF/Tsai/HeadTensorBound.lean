@@ -72,7 +72,7 @@ theorem WeightedFormBound.pullback {X Y X' Y' : Type*}
   exact h
 
 private theorem lintegral_weighted_planar_section_norm
-    {X : Type*} [MeasurableSpace X] {μ : Measure X} [SFinite μ]
+    {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {N : X → ℝ} {g : X × Plane → ℝ≥0∞} {a p : ℝ}
     (hp0 : 0 < p) (hN : Measurable N) (hg : Measurable g) :
     let Eξ : Plane → ℝ≥0∞ := fun ξ => ENNReal.ofReal (Real.exp (a * planeOneNorm ξ))
@@ -150,7 +150,7 @@ private theorem lintegral_weighted_planar_section_norm
 
 private theorem lintegral_planar_kernel_pairing
     {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-    (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν]
+    (μ : Measure X) (ν : Measure Y) [SFinite ν]
     {K : X × Plane → Y → ℝ≥0∞} {g : X × Plane → ℝ≥0∞} {f : Y → ℝ≥0∞}
     (hK : Measurable (Function.uncurry K)) (hg : Measurable g) (hf : Measurable f) :
     (∫⁻ q : X × Plane, g q * (∫⁻ y : Y, K q y * f y ∂ν) ∂μ.prod volume) =
@@ -169,7 +169,7 @@ private theorem lintegral_planar_kernel_pairing
 test function before applying the remaining kernel form bound. -/
 theorem WeightedFormBound.planarHeatFactor_of_eval {X Y : Type*}
     [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
-    [SFinite μ] [SFinite ν] {N : X → ℝ} {η : Y → Plane} {a p : ℝ}
+    [SFinite ν] {N : X → ℝ} {η : Y → Plane} {a p : ℝ}
     {R : X → Y → ℝ≥0∞} {d : ℝ≥0∞} {c : ℝ}
     (hp : 1 < p) (ha : 0 ≤ a)
     (hN : Measurable N) (hη : Measurable η)

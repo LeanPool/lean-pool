@@ -26,7 +26,7 @@ namespace Critical2DKPZ.SHF.Tsai
 /-- Equal single-interval laws give equal joint laws for consecutive flow increments. -/
 theorem isDenseSHF_consecutive_law_eq_of_law_eq (θ : ℝ) (D : Set ℝ)
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    (P : Measure Ω) (P' : Measure Ω') [IsProbabilityMeasure P] [IsProbabilityMeasure P']
+    (P : Measure Ω) (P' : Measure Ω')
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (Z' : ℝ → ℝ → Ω' → Measure (Plane × Plane))
     (hZ : IsDenseSHF θ D P Z) (hZ' : IsDenseSHF θ D P' Z')

@@ -346,7 +346,7 @@ theorem polymerSubseqLimit_nonnegProduct_integrable_of
           (G q * ballCutoff (R n) q.1.2 * ballCutoff (R n) q.2.1) ∂(μ.prod ν))
         atTop (𝓝 (full ω)) := by
       simpa [full, G, μ, ν] using
-        @cutoffProduct_pairing_lintegral_tendsto μ ν hμ.1 hν.1 Φ hΦ k hk hk0 R hRmono hRtop
+        cutoffProduct_pairing_lintegral_tendsto μ ν Φ hΦ k hk hk0 R hRmono hRtop
     have hcutTendsto : Tendsto (fun n => ENNReal.ofReal (C n ω)) atTop (𝓝 (full ω)) := by
       apply Tendsto.congr' (Filter.Eventually.of_forall fun n => (hcutEq n).symm)
       exact hspatial

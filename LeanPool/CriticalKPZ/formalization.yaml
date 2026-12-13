@@ -23,6 +23,21 @@ sources:
 - title: The Critical 2D KPZ Process
   relationship: formalizes
   id: https://arxiv.org/abs/2610.31614v1
+  note: Berger et al., Theorem A in the fixed-parameter Gaussian setting (based on
+    Caravenna, Sun and Zygouras, Theorems 1.1 and 9.1), and Theorem 1.2 with Remark
+    6.5.
+  authors:
+  - Quentin Berger
+  - Francesco Caravenna
+  - Jeremy Clark
+  - Alexander Dunlap
+  - Yu Gu
+  - Ziyang Liu
+  - Shuta Nakajima
+  - Rongfeng Sun
+  - Li-Cheng Tsai
+  - Zuodi Xie
+  - Nikos Zygouras
 related_formalizations:
 - name: scottnarmstrong/Critical2DKPZ
   id: https://github.com/scottnarmstrong/Critical2DKPZ/tree/f1c98dacb2a83737096bd976019dfa2c5986ee5a

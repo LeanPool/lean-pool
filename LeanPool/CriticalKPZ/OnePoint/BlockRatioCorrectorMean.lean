@@ -522,7 +522,9 @@ theorem abs_integral_truncatedCorrector_le (A : ℝ) :
   have hVpos : 0 < V := by dsimp [V]; positivity
   have hCinvV : Cinv ≤ V := le_max_left _ _
   have hD2small : X ≤ a ^ 2 / d ^ 2 := by
-    have hden : d ^ 2 ≤ dU * d := by nlinarith
+    have hden : d ^ 2 ≤ dU * d := by
+      rw [sq]
+      exact mul_le_mul_of_nonneg_right hd_le_dU hdpos.le
     have hdiv : (Ck * α ^ (v - u)) ^ 2 / (dU * d) ≤
         (Ck * α ^ (v - u)) ^ 2 / d ^ 2 :=
       div_le_div_of_nonneg_left (sq_nonneg _) hdSqpos hden
@@ -772,16 +774,15 @@ theorem abs_integral_closedDiscrepancy_mul_truncatedInverse_sq_prod_le (A : ℝ)
     hLpow hcancel hsplit
   let a : ℝ := |Ck| * α ^ (v - u)
   have hD2small : X ≤ a ^ 2 / d ^ 2 := by
-    have hden : d ^ 2 ≤ dU * d := by nlinarith
+    have hden : d ^ 2 ≤ dU * d := by
+      rw [sq]
+      exact mul_le_mul_of_nonneg_right hd_le_dU hdpos.le
     have hdiv : (Ck * α ^ (v - u)) ^ 2 / (dU * d) ≤
         (Ck * α ^ (v - u)) ^ 2 / d ^ 2 :=
       div_le_div_of_nonneg_left (sq_nonneg _) (sq_pos_of_pos hdpos) hden
     have hnum : (Ck * α ^ (v - u)) ^ 2 = a ^ 2 := by
-      dsimp [a]
-      calc
-        (Ck * α ^ (v - u)) ^ 2 = Ck ^ 2 * (α ^ (v - u)) ^ 2 := by rw [mul_pow]
-        _ = |Ck| ^ 2 * (α ^ (v - u)) ^ 2 := by rw [← sq_abs]
-        _ = (|Ck| * α ^ (v - u)) ^ 2 := by rw [mul_pow]
+      dsimp only [a]
+      rw [mul_pow, mul_pow, sq_abs]
     calc
       X ≤ (Ck * α ^ (v - u)) ^ 2 / (dU * d) := by simpa [X] using hD2
       _ ≤ (Ck * α ^ (v - u)) ^ 2 / d ^ 2 := hdiv

@@ -35,19 +35,26 @@ def projectiveSHFPairEnd (i : SHFTimePair) : ℝ := i.1.2
 /-- One countable-time subsequential limit whose time set includes a given
 finite family of pair endpoints. -/
 structure FiniteSHFSubsequenceLimit (ϑ : ℝ) (J : Finset SHFTimePair) where
+  /-- The upper endpoint of the time window. -/
   B : ℝ
   hB : 0 < B
+  /-- The countable dense set of times on which the limit is defined. -/
   D : Set ℝ
   hD : D.Countable
   hDB : D ⊆ Set.Icc 0 B
   hdense : Set.Icc 0 B ⊆ closure D
   htimes : ∀ j : J, projectiveSHFPairStart j ∈ D ∧ projectiveSHFPairEnd j ∈ D
+  /-- The chosen subsequence of lattice sizes. -/
   ψ : ℕ → ℕ
   hψ : StrictMono ψ
+  /-- The sample space carrying the subsequential limit. -/
   Ω : Type
+  /-- The sigma algebra on the sample space. -/
   mΩ : MeasurableSpace Ω
+  /-- The law on the sample space. -/
   P : Measure Ω
   hP : IsProbabilityMeasure P
+  /-- The limiting random measures indexed by time pairs. -/
   Z : ℝ → ℝ → Ω → Measure (Plane × Plane)
   hZ : @IsPolymerSubseqLimit ϑ D ψ Ω mΩ P hP Z
 

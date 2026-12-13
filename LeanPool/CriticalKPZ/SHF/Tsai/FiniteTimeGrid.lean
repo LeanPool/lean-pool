@@ -11,7 +11,6 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Data.Finset.Sort
-import Mathlib.Tactic
 
 /-! # A common finite grid for finitely many strict time intervals
 

@@ -70,6 +70,7 @@ private theorem locallyFinite_of_closedBall_mass (μ : Measure (Plane × Plane))
   let _ : IsFiniteMeasureOnCompacts μ := hfc
   infer_instance
 
+/-- View the regularized field through the distribution associated to its spatial function. -/
 def kpzRegularizedDistribution {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (t δ : ℝ) (h₀ : Plane →ᵇ ℝ) (ω : Ω) : Distr :=
@@ -849,7 +850,7 @@ theorem exists_shfSigma_measurable_kpzRegularized_integral
     _ = ∫ x, φ x * kpzRegularized P Z t δ h₀ x ω := (congrFun hEq ω).symm
 
 /-- The lattice field's logarithmic integral at a lattice terminal site. -/
-def kpzLattice_siteValue (ϑ : ℝ) (N : ℕ) (t : ℝ)
+def kpzLatticeSiteValue (ϑ : ℝ) (N : ℕ) (t : ℝ)
     (h₀ : Plane →ᵇ ℝ) (z : Site) (ω : Disorder) : ℝ :=
   Real.log (∫ y : Plane, Real.exp (h₀ y) *
     ((N / 4 : ℝ) * pointToPoint (criticalBeta ϑ N) 0
@@ -857,9 +858,9 @@ def kpzLattice_siteValue (ϑ : ℝ) (N : ℕ) (t : ℝ)
     kpzLatticeCentring ϑ N t
 
 /-- A fixed lattice-site value of the lattice field is measurable in the disorder. -/
-theorem measurable_kpzLattice_siteValue (ϑ : ℝ) (N : ℕ) (t : ℝ)
+theorem measurable_kpzLatticeSiteValue (ϑ : ℝ) (N : ℕ) (t : ℝ)
     (h₀ : Plane →ᵇ ℝ) (z : Site) :
-    Measurable (fun ω : Disorder => kpzLattice_siteValue ϑ N t h₀ z ω) := by
+    Measurable (fun ω : Disorder => kpzLatticeSiteValue ϑ N t h₀ z ω) := by
   let ψ : Plane × Disorder → ℝ := fun q => Real.exp (h₀ q.1) *
     ((N / 4 : ℝ) * pointToPoint (criticalBeta ϑ N) 0
       (evenCeil ((N : ℝ) * t)) (latticePoint N q.1) z q.2)
@@ -900,11 +901,11 @@ theorem measurable_kpzLattice_siteValue (ϑ : ℝ) (N : ℕ) (t : ℝ)
         (mul_nonneg (by positivity)
           (Critical2DKPZ.Polymer.pointToPoint_nonneg _ _ _ _ _ _))
     · exact (hψ.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable
-  have hrepr : (fun ω : Disorder => kpzLattice_siteValue ϑ N t h₀ z ω) =
+  have hrepr : (fun ω : Disorder => kpzLatticeSiteValue ϑ N t h₀ z ω) =
       fun ω => Real.log ((∫⁻ y : Plane,
         ENNReal.ofReal (ψ (y, ω)) ∂volume).toReal) - kpzLatticeCentring ϑ N t := by
     funext ω
-    dsimp [kpzLattice_siteValue]
+    dsimp [kpzLatticeSiteValue]
     have hEq : (∫ y : Plane, Real.exp (h₀ y) *
         ((N / 4 : ℝ) * pointToPoint (criticalBeta ϑ N) 0
           (evenCeil ((N : ℝ) * t)) (latticePoint N y) z ω) ∂volume) =
@@ -917,19 +918,19 @@ theorem measurable_kpzLattice_siteValue (ϑ : ℝ) (N : ℕ) (t : ℝ)
 /-- The field at all lattice sites is jointly measurable in site and disorder. -/
 theorem measurable_kpzLattice_siteProduct (ϑ : ℝ) (N : ℕ) (t : ℝ)
     (h₀ : Plane →ᵇ ℝ) :
-    Measurable (fun q : Disorder × Site => kpzLattice_siteValue ϑ N t h₀ q.2 q.1) :=
-  measurable_from_prod_countable_left fun z => measurable_kpzLattice_siteValue ϑ N t h₀ z
+    Measurable (fun q : Disorder × Site => kpzLatticeSiteValue ϑ N t h₀ q.2 q.1) :=
+  measurable_from_prod_countable_left fun z => measurable_kpzLatticeSiteValue ϑ N t h₀ z
 
 /-- The site-value field evaluated at its nearest lattice point is jointly measurable. -/
 theorem measurable_kpzLattice_sitePullback (ϑ : ℝ) (N : ℕ) (t : ℝ)
     (h₀ : Plane →ᵇ ℝ) :
     Measurable (fun q : Disorder × Plane =>
-      kpzLattice_siteValue ϑ N t h₀ (latticePoint N q.2) q.1) := by
+      kpzLatticeSiteValue ϑ N t h₀ (latticePoint N q.2) q.1) := by
   have hmap : Measurable (fun q : Disorder × Plane => (q.1, latticePoint N q.2)) :=
     measurable_fst.prodMk ((measurable_latticePoint N).comp measurable_snd)
   have hfactor : (fun q : Disorder × Plane =>
-      kpzLattice_siteValue ϑ N t h₀ (latticePoint N q.2) q.1) =
-      (fun q : Disorder × Site => kpzLattice_siteValue ϑ N t h₀ q.2 q.1) ∘
+      kpzLatticeSiteValue ϑ N t h₀ (latticePoint N q.2) q.1) =
+      (fun q : Disorder × Site => kpzLatticeSiteValue ϑ N t h₀ q.2 q.1) ∘
         (fun q : Disorder × Plane => (q.1, latticePoint N q.2)) := by
     funext q
     rfl
@@ -940,9 +941,9 @@ theorem measurable_kpzLattice_sitePullback (ϑ : ℝ) (N : ℕ) (t : ℝ)
 theorem kpzLattice_eq_siteValue_latticePoint (ϑ : ℝ) (N : ℕ) (t : ℝ)
     (h₀ : Plane →ᵇ ℝ) :
     (fun q : Disorder × Plane => kpzLattice ϑ N t h₀ q.2 q.1) =
-      fun q => kpzLattice_siteValue ϑ N t h₀ (latticePoint N q.2) q.1 := by
+      fun q => kpzLatticeSiteValue ϑ N t h₀ (latticePoint N q.2) q.1 := by
   funext q
-  simp [kpzLattice_siteValue, kpzLattice, rescaledP2P]
+  simp [kpzLatticeSiteValue, kpzLattice, rescaledP2P]
 
 /-- Joint measurability of the discrete KPZ lattice field. -/
 theorem measurable_kpzLattice_joint (ϑ : ℝ) (N : ℕ) (t : ℝ)

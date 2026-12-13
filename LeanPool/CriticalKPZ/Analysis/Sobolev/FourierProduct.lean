@@ -53,10 +53,10 @@ private theorem iteratedFDeriv_fourierProductCosFamily_apply
     (ψ.mulCos z).contDiff.of_le (by simp)
   have hsin : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => ψ.mulSin z y) :=
     (ψ.mulSin z).contDiff.of_le (by simp)
-  have hca : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => a • ψ.mulCos z y) := by
-    fun_prop
-  have hsb : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => b • ψ.mulSin z y) := by
-    fun_prop
+  have hca : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => a • ψ.mulCos z y) :=
+    hcos.const_smul a
+  have hsb : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => b • ψ.mulSin z y) :=
+    hsin.const_smul b
   change iteratedFDeriv ℝ n
     ((fun y : Plane => a • ψ.mulCos z y) + (fun y : Plane => b • ψ.mulSin z y)) x = _
   rw [iteratedFDeriv_add_apply hca.contDiffAt hsb.contDiffAt,
@@ -77,10 +77,10 @@ private theorem iteratedFDeriv_fourierProductSinFamily_apply
     (ψ.mulSin z).contDiff.of_le (by simp)
   have hcos : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => ψ.mulCos z y) :=
     (ψ.mulCos z).contDiff.of_le (by simp)
-  have hsa : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => a • ψ.mulSin z y) := by
-    fun_prop
-  have hcb : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => b • ψ.mulCos z y) := by
-    fun_prop
+  have hsa : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => a • ψ.mulSin z y) :=
+    hsin.const_smul a
+  have hcb : ContDiff ℝ (n : WithTop ℕ∞) (fun y : Plane => b • ψ.mulCos z y) :=
+    hcos.const_smul b
   change iteratedFDeriv ℝ n
     ((fun y : Plane => a • ψ.mulSin z y) - (fun y : Plane => b • ψ.mulCos z y)) x = _
   rw [iteratedFDeriv_sub_apply hsa.contDiffAt hcb.contDiffAt,
@@ -114,8 +114,8 @@ private theorem exists_uniform_testFnMulTrig_jet (ψ : TestFn) (trig : ℝ → �
     fun p => ψ p.2 * trig (inner ℝ p.1 p.2)
   let J : Plane →L[ℝ] Plane × Plane := ContinuousLinearMap.inr ℝ Plane Plane
   let K : Compacts Plane := ⟨tsupport ψ, ψ.hasCompactSupport.isCompact⟩
-  obtain ⟨m, C, hC, hG⟩ :=
-    (hasTemperateGrowth_testFnTrigKernel ψ trig htrig).norm_iteratedFDeriv_le_uniform n
+  have hgrowth := hasTemperateGrowth_testFnTrigKernel ψ trig htrig
+  obtain ⟨m, C, hC, hG⟩ := hgrowth.norm_iteratedFDeriv_le_uniform n
   obtain ⟨R, hR⟩ := K.2.bddAbove_image continuous_norm.continuousOn
   change ∀ y ∈ (fun x : Plane => ‖x‖) '' (K : Set Plane), y ≤ R at hR
   have hR0 : 0 ≤ max R 0 := le_max_right R 0
@@ -126,8 +126,7 @@ private theorem exists_uniform_testFnMulTrig_jet (ψ : TestFn) (trig : ℝ → �
   have hshift : ∀ z : Plane, ContDiff ℝ (⊤ : ℕ∞)
       (fun p : Plane × Plane => G ((z, 0) + p)) := by
     intro z
-    exact ((hasTemperateGrowth_testFnTrigKernel ψ trig htrig).1).comp
-      (contDiff_const.add contDiff_id)
+    exact hgrowth.1.comp (contDiff_const.add contDiff_id)
   let D : ℝ := max ‖J‖ 1
   have hD : 0 ≤ D := (by norm_num : (0 : ℝ) ≤ 1).trans (le_max_right _ _)
   have hJ : ‖J‖ ≤ D := le_max_left _ _

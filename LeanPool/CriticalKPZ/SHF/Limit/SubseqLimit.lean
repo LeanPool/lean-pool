@@ -238,7 +238,7 @@ the approximation index, the observables converge to the target almost surely un
 -/
 theorem ae_tendsto_of_bounded_weak_approximation {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] (Qn : ℕ → ProbabilityMeasure X) (Q : ProbabilityMeasure X)
+    (Qn : ℕ → ProbabilityMeasure X) (Q : ProbabilityMeasure X)
     (hweak : Tendsto Qn atTop (𝓝 Q)) (A : ℕ → X → ℝ) (B : X → ℝ)
     (hAcont : ∀ R, Continuous (A R)) (hBcont : Continuous B)
     (hAmono : ∀ x, Monotone (fun R => A R x))

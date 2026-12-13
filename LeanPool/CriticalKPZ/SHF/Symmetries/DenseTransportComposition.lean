@@ -164,7 +164,7 @@ interval transfers smoothed composition convergence, provided the smoothed pairi
 surely absolutely integrable in both realizations. -/
 theorem compositionLimit_of_fdd_eq_of_wellDefined {θ : ℝ} {D : Set ℝ}
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
+    {P : Measure Ω} {P' : Measure Ω'}
     {Z : ℝ → ℝ → Ω → Measure (Plane × Plane)}
     {Z' : ℝ → ℝ → Ω' → Measure (Plane × Plane)}
     (hZ : IsDenseSHF θ D P Z)

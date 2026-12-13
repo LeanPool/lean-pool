@@ -82,7 +82,7 @@ theorem integrable_smoothedProductMeasure_iff (μ : Measure (Plane × Plane)) (w
 
 /-- The exact endpoint-product pairing identity used in dense-time uniqueness. -/
 theorem integral_smoothedProductMeasure (μ : Measure (Plane × Plane)) (w : Plane → ℝ)
-    (ν : Measure (Plane × Plane)) [SigmaFinite μ] [SigmaFinite ν] (hw : ∀ x, 0 ≤ w x)
+    (ν : Measure (Plane × Plane)) (hw : ∀ x, 0 ≤ w x)
     (hwm : Measurable w) (f : C_c(Plane × Plane, ℝ)) (hdef : SmoothedProductWellDefined μ w ν) :
     ∫ p, f p ∂(smoothedProductMeasure μ w ν) = smoothedProductPairing μ w ν f := by
   have hfi : Integrable (f : Plane × Plane → ℝ) (smoothedProductMeasure μ w ν) :=

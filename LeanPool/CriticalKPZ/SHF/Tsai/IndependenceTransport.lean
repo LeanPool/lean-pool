@@ -27,7 +27,7 @@ namespace Critical2DKPZ.SHF.Tsai
 -/
 theorem iIndepFun_comp_measurePreserving {Ω Ω' ι X : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω'] [Finite ι] [MeasurableSpace X]
-    {P : Measure Ω} {Q : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
+    {P : Measure Ω} {Q : Measure Ω'} [IsProbabilityMeasure Q]
     (B : ι → Ω → X) (hB : ∀ i, Measurable (B i)) (hind : iIndepFun B P)
     {φ : Ω' → Ω} (hφ : MeasurePreserving φ Q P) :
     iIndepFun (fun i ω => B i (φ ω)) Q := by

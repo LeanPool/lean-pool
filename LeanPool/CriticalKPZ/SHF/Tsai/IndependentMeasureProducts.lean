@@ -27,7 +27,7 @@ namespace Critical2DKPZ.SHF.Tsai
 
 /-- Expectation commutes with a finite product of independent kernels with sigma-finite means. -/
 theorem bind_piMeasure_eq_pi_bind_of_iIndepFun {Ω X : Type*}
-    [MeasurableSpace Ω] [MeasurableSpace X] (P : Measure Ω) [IsProbabilityMeasure P]
+    [MeasurableSpace Ω] [MeasurableSpace X] (P : Measure Ω)
     (n : ℕ) (κ : Fin n → Kernel Ω X) (hκ : ∀ i, IsSFiniteKernel (κ i))
     (hsf : ∀ i ω, SigmaFinite (κ i ω))
     (hind : iIndepFun (fun i ω => κ i ω) P)

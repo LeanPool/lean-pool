@@ -76,7 +76,7 @@ def KpzTransportAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
 
 /-- Regularized flat fields have finite second moments and nonnegative covariances bounded by a
 double logarithm of inverse separation. -/
-def FlatCovarianceAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+def FlatCovarianceAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) : Prop :=
   ∀ ⦃t₀ t₁ : ℝ⦄, 0 < t₀ →
   ∃ C : ℝ, ∀ t ∈ Set.Icc t₀ t₁, ∀ δ δ' : ℝ,
@@ -98,7 +98,7 @@ def ShrinkingVarianceAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
 
 /-- Finite-dimensional measure laws are invariant under simultaneous time reversal and exchange of
 spatial endpoints. -/
-def ShfReversalLawAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+def ShfReversalLawAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) : Prop :=
   ∀ T : ℝ, ∀ (k : ℕ) (s t : Fin k → ℝ),
     (∀ i, 0 ≤ s i ∧ s i < t i ∧ t i ≤ T) →
@@ -107,7 +107,7 @@ def ShfReversalLawAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProb
 
 /-- Heat-start pairings have finite second moments bounded by one plus a constant times the
 logarithm of inverse smoothing time. -/
-def HeatStartSqAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+def HeatStartSqAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) : Prop :=
   ∀ ⦃τ₀ τ₁ : ℝ⦄, 0 < τ₀ →
   ∃ C δ₀ : ℝ, 0 < δ₀ ∧

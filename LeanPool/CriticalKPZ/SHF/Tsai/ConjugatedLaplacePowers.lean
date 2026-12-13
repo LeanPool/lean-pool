@@ -11,7 +11,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
 
 /-! # Laplace endpoint powers in the conjugated diagram chain -/
 

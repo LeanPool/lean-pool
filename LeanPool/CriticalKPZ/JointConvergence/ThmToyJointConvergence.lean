@@ -1035,7 +1035,7 @@ theorem memLp_integral_test_sub_const_of_uniform_square
 have an `m`-measurable `L²` limit `X` with `‖Y δ - X‖₂ ≤ ε δ`. -/
 theorem exists_L2_limit_of_cauchy_ae_representatives
     {Ω : Type*} [m0 : MeasurableSpace Ω] (m : MeasurableSpace Ω)
-    (hm : m ≤ m0) (P : @Measure Ω m0) [IsProbabilityMeasure P]
+    (hm : m ≤ m0) (P : @Measure Ω m0)
     (Y : ℝ → Ω → ℝ) (ε : ℝ → ℝ) (δ₁ : ℝ)
     (hrep : ∀ δ ∈ Set.Ioo 0 δ₁, ∃ f : Ω → ℝ,
       Measurable[m] f ∧ f =ᵐ[P] Y δ)
@@ -1073,7 +1073,7 @@ theorem exists_L2_limit_of_cauchy_ae_representatives
         filter_upwards [(hRspec δ hδ).2, (hRspec δ' hδ').2] with ω hω hω'
         rw [hω, hω']
       _ ≤ ENNReal.ofReal (ε δ + ε δ') := hC δ hδ δ' hδ'
-  obtain ⟨X, hXm, hRateR⟩ := @exists_L2_limit_of_cauchy Ω m0 m hm P inferInstance R ε δ₁
+  obtain ⟨X, hXm, hRateR⟩ := @exists_L2_limit_of_cauchy Ω m0 m hm P R ε δ₁
     (fun δ hδ => ⟨hRmeas δ hδ, hRmem δ hδ⟩) hε hε0 hRC
   refine ⟨X, hXm, ?_⟩
   intro δ hδ
@@ -1162,7 +1162,7 @@ theorem exists_L2_limit_of_log_cauchy_ae_representatives
     intro δ _
     dsimp [ε]
     exact mul_nonneg hC (Real.rpow_nonneg (abs_nonneg _) _)
-  exact @exists_L2_limit_of_cauchy_ae_representatives Ω m0 m hm P inferInstance Y ε δ₁
+  exact @exists_L2_limit_of_cauchy_ae_representatives Ω m0 m hm P Y ε δ₁
     hrep hmem hε hε0 (by
       intro δ hδ δ' hδ'
       simpa [ε, mul_add] using hCauchy δ hδ δ' hδ')

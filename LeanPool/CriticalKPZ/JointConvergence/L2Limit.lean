@@ -13,7 +13,11 @@ public import LeanPool.CriticalKPZ.JointConvergence.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! # Sub-sigma measurable representatives of L2 limits -/
 
@@ -28,7 +32,7 @@ namespace Critical2DKPZ.JointConvergence
 
 /-- A rate-controlled family that is Cauchy in `L²` has a measurable limit with the same rate. -/
 theorem exists_L2_limit_of_cauchy {Ω : Type*} [m0 : MeasurableSpace Ω] (m : MeasurableSpace Ω)
-    (_hm : m ≤ m0) (P : @Measure Ω m0) [IsProbabilityMeasure P]
+    (_hm : m ≤ m0) (P : @Measure Ω m0)
     (Y : ℝ → Ω → ℝ) (ε : ℝ → ℝ) (δ₁ : ℝ)
     (hY : ∀ δ ∈ Set.Ioo 0 δ₁, Measurable[m] (Y δ) ∧ MemLp (Y δ) 2 P)
     (hε : Tendsto ε (𝓝[>] 0) (𝓝 0)) (hε0 : ∀ δ ∈ Set.Ioo 0 δ₁, 0 ≤ ε δ)

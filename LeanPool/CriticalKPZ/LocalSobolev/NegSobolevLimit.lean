@@ -574,7 +574,6 @@ theorem exists_negSobolev_limit {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Mea
       ∫⁻ ω, localNegSobolevSq a (F δ₀ ω - H ω) χ ∂P ≤
         Filter.liminf (fun j => ∫⁻ ω, localNegSobolevSq a (F δ₀ ω - T j ω) χ ∂P) atTop := by
     exact @lintegral_localNegSobolevSq_le_liminf_of_ae_pairings Ω mΩ P
-      (inferInstance : IsProbabilityMeasure P)
       (fun j ω => F δ₀ ω - T j ω) (fun ω => F δ₀ ω - H ω)
       (fun j φ => (hFmeasΩ δ₀ hδ₀ φ).sub (hTmeasΩ j φ))
       (fun φ => (hFmeasΩ δ₀ hδ₀ φ).sub (hHmeasΩ φ))
@@ -589,7 +588,7 @@ theorem exists_negSobolev_limit {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Mea
   apply ENNReal.tendsto_nhds_zero.mpr
   intro ε hε
   obtain ⟨r, hr, hsmall⟩ := @exists_pos_radius_expected_localNegSobolevSq_lt
-    Ω mΩ P (inferInstance : IsProbabilityMeasure P) F a χ (hC a ha χ) ε hε
+    Ω mΩ P F a χ (hC a ha χ) ε hε
   have hδsmall : ∀ᶠ n : ℕ in atTop, δ n < r :=
     hδtend.eventually (nhdsWithin_le_nhds (Iio_mem_nhds hr))
   filter_upwards [nhdsWithin_le_nhds (Iio_mem_nhds hr), self_mem_nhdsWithin] with δ₀ hδr hδ

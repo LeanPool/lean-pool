@@ -28,7 +28,7 @@ namespace Critical2DKPZ.SHF.Tsai
 
 /-- The actual smoothed product converges on compact endpoint tensors. -/
 theorem tendstoInMeasure_smoothedProductPairing_compactTensor (θ : ℝ) (D : Set ℝ) {Ω : Type*}
-    [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    [MeasurableSpace Ω] (P : Measure Ω)
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsDenseSHF θ D P Z)
     {t₀ t₁ t₂ : ℝ} (h₀ : t₀ ∈ D) (h₁ : t₁ ∈ D) (h₂ : t₂ ∈ D) (h₀₁ : t₀ < t₁) (h₁₂ : t₁ < t₂)
     (w : ℕ → Plane → ℝ) (hw : IsL2ApplicableMollifier w)

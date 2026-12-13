@@ -89,7 +89,7 @@ theorem lintegral_endpointTupleMeasure_tensor {n : ℕ} (μ : Fin n → Measure 
 
 /-- Integrability of a one-particle endpoint tuple is exactly integrability in its endpoint measure.
 -/
-theorem integrable_endpointTupleMeasure_one_iff (μ : Measure (Plane × Plane)) [SigmaFinite μ]
+theorem integrable_endpointTupleMeasure_one_iff (μ : Measure (Plane × Plane))
     (H : Plane × Plane → ℝ) :
     Integrable (fun q : Configuration 1 × Configuration 1 => H (q.1 0, q.2 0))
       (endpointTupleMeasure (fun _ : Fin 1 => μ)) ↔ Integrable H μ := by

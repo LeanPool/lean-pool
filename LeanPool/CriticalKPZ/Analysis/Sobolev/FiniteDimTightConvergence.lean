@@ -108,7 +108,7 @@ private theorem measure_eq_of_finite_readout_laws
     (hreadout : (inferInstance : MeasurableSpace E) =
       MeasurableSpace.comap F
         (MeasurableSpace.pi : MeasurableSpace (ι → ℝ)))
-    (μ ν : Measure E) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (μ ν : Measure E) [IsFiniteMeasure μ]
     (h : ∀ s : Finset ι,
       Measure.map (fun x : E => fun i : s => F x i.1) μ =
         Measure.map (fun x : E => fun i : s => F x i.1) ν) :

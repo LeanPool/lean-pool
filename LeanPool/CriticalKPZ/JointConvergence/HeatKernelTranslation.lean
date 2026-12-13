@@ -11,7 +11,14 @@ module
 
 public import LeanPool.CriticalPolymerMoments.Analysis.Heat.Moments
 public import LeanPool.CriticalPolymerMoments.Analysis.Heat.Semigroup
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! # Translation continuity of the planar heat kernel in `L¹` -/
 

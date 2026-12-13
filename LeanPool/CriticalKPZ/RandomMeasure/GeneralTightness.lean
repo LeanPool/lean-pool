@@ -36,8 +36,8 @@ space. -/
 /-- Compact-window mass is Borel measurable for the vague topology. -/
 theorem measurable_vagueCompactWindowMass {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
-    [SecondCountableTopology X] (K : CompactExhaustion X) (k : ℕ) :
+    [T2Space X]
+    (K : CompactExhaustion X) (k : ℕ) :
     Measurable (vagueCompactWindowMass K k) := by
   change @Measurable (PositiveRadonMeasure X) ℝ≥0∞
     (MeasurableSpace.comap Subtype.val inferInstance) inferInstance _
@@ -47,8 +47,8 @@ theorem measurable_vagueCompactWindowMass {X : Type*}
 /-- Markov's inequality for a compact-window mass evaluation. -/
 theorem measure_ge_vagueCompactWindowMass_le {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
-    [SecondCountableTopology X] (K : CompactExhaustion X)
+    [T2Space X]
+    (K : CompactExhaustion X)
     (P : ProbabilityMeasure (PositiveRadonMeasure X))
     {k : ℕ} {R : ℝ≥0∞} (hR0 : R ≠ 0) (hRtop : R ≠ ∞) :
     (P : Measure (PositiveRadonMeasure X))

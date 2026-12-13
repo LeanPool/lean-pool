@@ -42,7 +42,7 @@ open Critical2DKPZ.Blocks
 
 /-- A fourth moment controls the measure of the event where the absolute value exceeds one half. -/
 theorem measure_abs_gt_half_le_integral_four {Ω : Type*}
-    [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    [MeasurableSpace Ω] {μ : Measure Ω}
     (f : Ω → ℝ) (hf : Measurable f)
     (hfi : Integrable (fun ω => |f ω| ^ 4) μ) :
     (μ {ω | (1 / 2 : ℝ) < |f ω|}).toReal ≤

@@ -32,7 +32,7 @@ namespace Critical2DKPZ.NonGaussian
 
 /-- A deterministic subprobability subsequential limit of averaged endpoint pairings
 under Gaussianity of a tested KPZ field. -/
-def EndpointLimitAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+def EndpointLimitAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (H : ℝ → (Plane →ᵇ ℝ) → Ω → Distr) : Prop :=
   ∀ ⦃t : ℝ⦄, 0 < t → ∀ ψ : TestFn, (∀ x, 0 ≤ ψ x) → ∫ x, ψ x = 1 →
@@ -43,7 +43,7 @@ def EndpointLimitAt {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProba
           atTop (𝓝 0)
 
 /-- Tsai’s SHF axioms on every countable set of nonnegative times. -/
-def DenseSHFAt (ϑ : ℝ) {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+def DenseSHFAt (ϑ : ℝ) {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) : Prop :=
   ∀ D : Set ℝ, D.Countable → (∀ s ∈ D, 0 ≤ s) →
     SHF.Tsai.IsDenseSHF (ϑ - Real.eulerMascheroniConstant) D P Z

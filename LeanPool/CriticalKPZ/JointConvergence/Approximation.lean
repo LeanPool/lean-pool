@@ -13,7 +13,10 @@ public import LeanPool.CriticalKPZ.JointConvergence.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-! # Convergence in law under an asymptotically accurate approximation -/
 

@@ -181,8 +181,7 @@ theorem cutoffProduct_pairing_mono
 /-- Spatial monotone convergence identifies the increasing cutoff integrals with the full
 nonnegative product integral. -/
 theorem cutoffProduct_pairing_lintegral_tendsto
-    (μ ν : Measure (Plane × Plane)) [IsLocallyFiniteMeasure μ]
-    [IsLocallyFiniteMeasure ν]
+    (μ ν : Measure (Plane × Plane))
     (Φ : C_c(Plane × Plane, ℝ)) (hΦ : ∀ p, 0 ≤ Φ p)
     (k : Plane → ℝ) (hk : Continuous k) (hk0 : ∀ x, 0 ≤ k x)
     (R : ℕ → ℝ) (hRmono : Monotone R)

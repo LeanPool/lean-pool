@@ -39,7 +39,7 @@ private theorem measurable_signedCompactTestIntegral {X : Type*} [TopologicalSpa
   exact hp.ennreal_toReal.sub hn.ennreal_toReal
 
 private theorem signedCompactTestIntegral_eq_integral {X : Type*} [TopologicalSpace X]
-    [MeasurableSpace X] [OpensMeasurableSpace X] [LocallyCompactSpace X] [T2Space X]
+    [MeasurableSpace X] [OpensMeasurableSpace X]
     (μ : Measure X) (hμ : IsLocallyFiniteMeasure μ) (f : C_c(X, ℝ)) :
     signedCompactTestIntegral f μ = ∫ x, f x ∂μ := by
   have hfc : IsFiniteMeasureOnCompacts μ :=

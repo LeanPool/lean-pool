@@ -406,7 +406,7 @@ private theorem lintegral_testFn_pair_heatEnvelope_le (χ : TestFn) {p : ℝ}
           ring
 
 private theorem kpzRegularized_spatial_covariance_integral_le
-    {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (X : Ω → Plane → ℝ)
     (Ccov : ℝ) (hCcov : 0 ≤ Ccov)
     (hcov : ∀ᵐ q : Plane × Plane ∂volume.prod volume,
@@ -852,7 +852,7 @@ private def kpzShiftSwappedSHF {Ω : Type u} (Z : ℝ → ℝ → Ω → Measure
     (δ : ℝ) : ℝ → ℝ → Ω → Measure (Plane × Plane) := fun s t ω =>
   (Z (s + δ) (t + δ) ω).map Prod.swap
 
-private theorem shfPairing_shiftSwap_eq {Ω : Type u} [MeasurableSpace Ω]
+private theorem shfPairing_shiftSwap_eq {Ω : Type u}
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (t δ : ℝ)
     (h₀ : Plane →ᵇ ℝ) (x : Plane) (ω : Ω) :
     shfPairing (kpzShiftSwappedSHF Z δ) 0 (t - δ)

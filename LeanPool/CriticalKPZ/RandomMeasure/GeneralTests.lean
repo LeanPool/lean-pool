@@ -112,7 +112,6 @@ theorem exists_denseVagueTest_approx {X : Type*} [TopologicalSpace X]
 
 /-- Every compactly supported test is supported in an exhaustion window. -/
 theorem exists_vagueExhaustionWindow_support {X : Type*} [TopologicalSpace X]
-    [LocallyCompactSpace X] [SecondCountableTopology X]
     (K : CompactExhaustion X) (f : C_c(X, ℝ)) :
     ∃ n, tsupport (f : X → ℝ) ⊆ K n := by
   exact K.exists_superset_of_isCompact (by
@@ -147,7 +146,7 @@ theorem vagueMassTest_spec {X : Type*} [TopologicalSpace X] [T2Space X]
 
 /-- Each compact-window mass is bounded by its positive cutoff integral. -/
 theorem vague_window_mass_le_test {X : Type*} [TopologicalSpace X]
-    [MeasurableSpace X] [OpensMeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace X] [OpensMeasurableSpace X]
     [T2Space X] [LocallyCompactSpace X]
     (K : CompactExhaustion X) (μ : PositiveRadonMeasure X) (n : ℕ) :
     μ.measure.real (K n) ≤ ∫ x, vagueMassTest K n x ∂μ.measure := by
@@ -174,8 +173,8 @@ theorem vague_window_mass_le_test {X : Type*} [TopologicalSpace X]
 /-- Uniform approximation on a common compact support bounds the integral
 error by the mass of that compact window. -/
 theorem vague_test_integral_error {X : Type*} [TopologicalSpace X]
-    [MeasurableSpace X] [OpensMeasurableSpace X] [BorelSpace X]
-    [T2Space X] [LocallyCompactSpace X]
+    [MeasurableSpace X] [OpensMeasurableSpace X]
+    [T2Space X]
     (K : CompactExhaustion X) (μ : PositiveRadonMeasure X)
     (n : ℕ) (f g : C_c(X, ℝ))
     (hf : tsupport (f : X → ℝ) ⊆ K n)

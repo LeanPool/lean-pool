@@ -10,7 +10,8 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import LeanPool.CriticalPolymerMoments.Gaussian.DisorderLaws
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-! # The initial Gaussian slice in lattice time reversal -/
 

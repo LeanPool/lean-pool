@@ -29,7 +29,7 @@ namespace Critical2DKPZ.LocalSobolev
 /-- A two-parameter expected-energy limit provides a common positive radius on which every pair
 of positive smoothing parameters has small expected energy. -/
 theorem exists_pos_radius_expected_localNegSobolevSq_lt
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (F : ℝ → Ω → Distr) (a : ℝ) (χ : TestFn)
     (hC : Tendsto
       (fun p : ℝ × ℝ =>
@@ -57,7 +57,7 @@ theorem exists_pos_radius_expected_localNegSobolevSq_lt
 
 /-- One radius works for finitely many of the canonical localizers. -/
 theorem exists_pos_radius_expected_localizer_energies_lt
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (F : ℝ → Ω → Distr) (a : ℝ) (K : Finset ℕ)
     (hC : ∀ k ∈ K, Tendsto
       (fun p : ℝ × ℝ =>
@@ -364,7 +364,7 @@ theorem localNegSobolevSq_le_liminf_of_pairings {T : ℕ → Distr} {Tlim : Dist
 /-- Fatou's lemma transfers almost-sure convergence of all test pairings to an expected local
 Sobolev lower bound. -/
 theorem lintegral_localNegSobolevSq_le_liminf_of_ae_pairings
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (T : ℕ → Ω → Distr) (Tlim : Ω → Distr)
     (hT : ∀ n φ, Measurable (fun ω => T n ω φ))
     (hTlim : ∀ φ, Measurable (fun ω => Tlim ω φ))

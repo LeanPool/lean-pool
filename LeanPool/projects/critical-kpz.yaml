@@ -15,6 +15,22 @@ authors:
 - Ahmed Bou-Rabee
 source:
   title: The Critical 2D KPZ Process
+  authors:
+  - Quentin Berger
+  - Francesco Caravenna
+  - Jeremy Clark
+  - Alexander Dunlap
+  - Yu Gu
+  - Ziyang Liu
+  - Shuta Nakajima
+  - Rongfeng Sun
+  - Li-Cheng Tsai
+  - Zuodi Xie
+  - Nikos Zygouras
+  mathematical_source: >-
+    Berger et al., Theorem A in the fixed-parameter Gaussian setting
+    (based on Caravenna, Sun and Zygouras, Theorems 1.1 and 9.1),
+    and Theorem 1.2 with Remark 6.5.
   arxiv: '2610.31614v1'
   url: https://github.com/scottnarmstrong/Critical2DKPZ/tree/f1c98dacb2a83737096bd976019dfa2c5986ee5a
   github_repo: scottnarmstrong/Critical2DKPZ
@@ -34,8 +50,9 @@ main_declarations:
 main_results:
 - declaration: Critical2DKPZ.Provider.exists_isCriticalSHF
   informal: >-
-    For every real parameter there is a critical stochastic heat flow in the
-    Gaussian directed-polymer approximation sense of Theorem A.
+    For every fixed real parameter there is a critical stochastic heat flow
+    characterized by simultaneous compact-test convergence in law of the
+    Gaussian directed-polymer point-to-point and point-to-plane approximations.
 - declaration: Critical2DKPZ.Provider.criticalKPZ_main
   informal: >-
     For every such heat flow there is a heat-flow-measurable critical KPZ field.
@@ -43,8 +60,8 @@ main_results:
     almost surely to every local negative Sobolev class. Spatial regularizations
     converge in probability in localized negative Sobolev seminorms and in every
     finite Lᵖ against test functions. The lattice fields converge jointly in law
-    in products of local negative Sobolev spaces at finitely many times and
-    initial conditions, as in Theorem 1.2 and Remark 6.5.
+    at finitely many times and initial conditions in products of distributions
+    with the extended local negative Sobolev seminorm topology.
 tags:
 - kpz
 - stochastic-heat-flow

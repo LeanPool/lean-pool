@@ -10,7 +10,10 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! # Truncation bounds for cutoff-tail moments -/
 
@@ -23,7 +26,7 @@ namespace Critical2DKPZ.SHF.Flow
 /-- A small first moment of one tail controls the squared product with another local mass, if
 both local masses are dominated by a variable with bounded sixth moment. -/
 theorem integral_mul_sq_le_truncation {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P]
+    (P : Measure Ω)
     (X T Y : Ω → ℝ) (L : ℝ) (hL : 0 < L)
     (hTm : Measurable T) (hYm : Measurable Y)
     (hX : 0 ≤ᵐ[P] X) (hT : 0 ≤ᵐ[P] T) (hY : 0 ≤ᵐ[P] Y)
@@ -105,7 +108,7 @@ theorem integral_mul_sq_le_truncation {Ω : Type*} [MeasurableSpace Ω]
 /-- A small first moment of a tail controls its squared product with a local mass from another
 block. The two local masses need separate sixth-moment bounds. -/
 theorem integral_mul_sq_le_two_sixth_truncation {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P]
+    (P : Measure Ω)
     (X Y T V : Ω → ℝ) (L : ℝ) (hL : 0 < L)
     (hXm : Measurable X) (hYm : Measurable Y) (hTm : Measurable T) (hVm : Measurable V)
     (hX : 0 ≤ᵐ[P] X) (hY : 0 ≤ᵐ[P] Y) (hT : 0 ≤ᵐ[P] T) (hV : 0 ≤ᵐ[P] V)

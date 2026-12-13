@@ -56,7 +56,7 @@ theorem measurable_log_heatPairingMeasure (δ : ℝ) (hδ : 0 < δ) (x : Plane) 
   exact Real.measurable_log.comp hlin.ennreal_toReal
 
 /-- The logarithmic heat-start pairing after swapping the two coordinates of the SHF measure. -/
-def swappedHeatStartLog {Ω : Type*} [MeasurableSpace Ω]
+def swappedHeatStartLog {Ω : Type*}
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (t δ : ℝ) (x : Plane) (ω : Ω) : ℝ :=
   Real.log (∫ p, heatKernel δ (p.1 - x) ∂((Z 0 (t - δ) ω).map Prod.swap))
 

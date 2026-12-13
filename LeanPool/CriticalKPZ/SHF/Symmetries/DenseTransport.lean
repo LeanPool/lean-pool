@@ -274,7 +274,7 @@ private theorem momentClause_map_linearIsometry {θ : ℝ} {D : Set ℝ} {Ω : T
           integral_momentKernel_linearIsometry n θ (t - s) R g g'
 
 private theorem smoothedProductPairing_map_translate (z : Plane)
-    (μ ν : Measure (Plane × Plane)) [SFinite μ] [SFinite ν] (w : Plane → ℝ)
+    (μ ν : Measure (Plane × Plane)) [SFinite ν] (w : Plane → ℝ)
     (hw : Continuous w) (f : C_c(Plane × Plane, ℝ)) :
     smoothedProductPairing (μ.map (pairTranslateMeas z)) w
       (ν.map (pairTranslateMeas z)) f =
@@ -305,7 +305,7 @@ private theorem smoothedProductPairing_map_translate (z : Plane)
       rw [pairTranslateTest_apply, add_sub_add_right_eq_sub]
 
 private theorem smoothedProductWellDefined_map_translate (z : Plane)
-    (μ ν : Measure (Plane × Plane)) [SFinite μ] [SFinite ν]
+    (μ ν : Measure (Plane × Plane)) [SFinite ν]
     (w : Plane → ℝ)
     (hdef : SmoothedProductWellDefined μ w ν) :
     SmoothedProductWellDefined (μ.map (pairTranslateMeas z)) w

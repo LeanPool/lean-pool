@@ -10,7 +10,7 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
 
 /-! # Scalar cancellation in the Laplace-averaged diagram bound -/
 

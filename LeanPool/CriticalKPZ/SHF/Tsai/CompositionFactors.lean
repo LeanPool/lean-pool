@@ -28,7 +28,7 @@ namespace Critical2DKPZ.SHF.Tsai
 /-- The composition axiom determines a coarse increment measurably from the two adjacent increments.
 -/
 theorem IsDenseSHF.exists_measurable_composition_factor {θ : ℝ} {D : Set ℝ} {Ω : Type*}
-    [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    [MeasurableSpace Ω] (P : Measure Ω)
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsDenseSHF θ D P Z)
     {a b c : ℝ} (ha : a ∈ D) (hb : b ∈ D) (hc : c ∈ D) (hab : a < b) (hbc : b < c) :
     ∃ φ : (Measure (Plane × Plane)) × (Measure (Plane × Plane)) → Measure (Plane × Plane),

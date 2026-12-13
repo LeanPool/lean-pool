@@ -415,38 +415,20 @@ theorem exists_testFunctions_abs_integral_le (K : ℝ) {η : ℝ} (hη : 0 < η)
   have hscaledInt : Integrable (fun ω => V ω ^ 2 / R) μ := by
     simpa [div_eq_mul_inv, mul_comm] using hVsqInt.const_mul R⁻¹
   have hdiffBound : |(∫ ω, h₁ (V ω) ∂μ) - m| ≤ (∫ ω, V ω ^ 2 ∂μ) / R := by
-    have hpoint (ω : Ω) :
-        -(V ω ^ 2 / R) ≤ h₁ (V ω) - V ω ∧ h₁ (V ω) - V ω ≤ V ω ^ 2 / R := by
-      have h := scaledIdentityTest_sub_bound hR (V ω)
-      have habs := abs_le.mp h
-      constructor
-      · have hleft := habs.1
-        change -(V ω ^ 2 / R) ≤ h₁ (V ω) - V ω
-        simpa [h₁] using hleft
-      · have hright := habs.2
-        change h₁ (V ω) - V ω ≤ V ω ^ 2 / R
-        simpa [h₁] using hright
-    have hupper := integral_mono hdiffInt hscaledInt (fun ω => (hpoint ω).2)
-    have hlower := integral_mono hscaledInt.neg hdiffInt (fun ω => (hpoint ω).1)
-    have hW : ∫ ω, V ω ^ 2 / R ∂μ = (∫ ω, V ω ^ 2 ∂μ) / R := by
-      exact integral_div R (fun ω => V ω ^ 2)
-    have hdiffEq : ∫ ω, h₁ (V ω) - V ω ∂μ =
-        (∫ ω, h₁ (V ω) ∂μ) - m := by
-      rw [integral_sub h1Vint hVint]
-    change ∫ ω, -(V ω ^ 2 / R) ∂μ ≤ ∫ ω, h₁ (V ω) - V ω ∂μ at hlower
-    rw [integral_neg, hdiffEq, hW] at hlower
-    rw [hdiffEq, hW] at hupper
-    rw [abs_le]
-    constructor <;> linarith
+    calc
+      |(∫ ω, h₁ (V ω) ∂μ) - m| = |∫ ω, h₁ (V ω) - V ω ∂μ| := by
+        rw [integral_sub h1Vint hVint]
+      _ ≤ ∫ ω, |h₁ (V ω) - V ω| ∂μ := abs_integral_le_integral_abs
+      _ ≤ ∫ ω, V ω ^ 2 / R ∂μ :=
+        integral_mono hdiffInt.abs hscaledInt (fun ω => scaledIdentityTest_sub_bound hR (V ω))
+      _ = (∫ ω, V ω ^ 2 ∂μ) / R := integral_div R (fun ω => V ω ^ 2)
   have herrBound : (∫ ω, V ω ^ 2 ∂μ) / R ≤ η / 2 := by
     apply (div_le_iff₀ hR).2
-    have hnonneg : 0 ≤ K₀ + M ^ 2 := by positivity
-    calc
-      _ ≤ K₀ + M ^ 2 := hsecondBound
-      _ ≤ η / 2 * R := by
-        rw [show R = 1 + 2 * (K₀ + M ^ 2) / η by rfl]
-        field_simp [ne_of_gt hη]
-        nlinarith [hnonneg, hη]
+    have hscale : η / 2 * R = η / 2 + (K₀ + M ^ 2) := by
+      dsimp only [R]
+      field_simp [hη.ne']
+    rw [hscale]
+    exact hsecondBound.trans (le_add_of_nonneg_left (half_pos hη).le)
   have hmeanSmall : |m| ≤ η := by
     have hcloseAbs : |∫ ω, h₁ (V ω) ∂μ| ≤ δ := h1Vclose
     have htriangle : |m| ≤ |(∫ ω, h₁ (V ω) ∂μ) - m| +

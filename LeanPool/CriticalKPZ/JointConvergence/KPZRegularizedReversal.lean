@@ -12,7 +12,7 @@ module
 public import LeanPool.CriticalKPZ.JointConvergence.Basic
 public import LeanPool.CriticalKPZ.Definitions.KpzRegularized
 public import LeanPool.CriticalKPZ.Definitions.KpzRegularizedReversed
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
 
 /-! # Pointwise time reversal for regularized KPZ fields -/
 

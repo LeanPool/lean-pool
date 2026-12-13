@@ -12,7 +12,10 @@ module
 public import LeanPool.CriticalKPZ.JointConvergence.Basic
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Tactic
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! # Moment convergence under weak convergence -/
 

@@ -32,8 +32,8 @@ namespace Critical2DKPZ.RandomMeasure
 mass of any compact window containing its support. -/
 theorem vague_test_pairing_abs_le_window_mass {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
-    [SecondCountableTopology X] (K : CompactExhaustion X)
+    [T2Space X] [LocallyCompactSpace X]
+    (K : CompactExhaustion X)
     (μ : PositiveRadonMeasure X) (n : ℕ) (f : C_c(X, ℝ))
     (hf : tsupport (f : X → ℝ) ⊆ K n) :
     |vaguePairing μ f| ≤
@@ -103,7 +103,7 @@ theorem exists_strictMono_subseq_countableReadout_tendsto {X : Type*}
 compact-test integral a Cauchy sequence. -/
 theorem vaguePairing_cauchySeq_of_countableReadout_tendsto {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
+    [T2Space X] [LocallyCompactSpace X]
     [SecondCountableTopology X] (K : CompactExhaustion X)
     (μ : ℕ → PositiveRadonMeasure X)
     (hmass : ∀ k : ℕ, ∃ C : ℝ, ∀ n : ℕ,
@@ -169,9 +169,8 @@ theorem vaguePairing_cauchySeq_of_countableReadout_tendsto {X : Type*}
 /-- The limit of a compact-test integral along a sequence with uniformly bounded compact-window
 masses and convergent selected test integrals. -/
 noncomputable def vagueLimitValue {X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
-    [SecondCountableTopology X] (μ : ℕ → PositiveRadonMeasure X)
+    [TopologicalSpace X] [MeasurableSpace X]
+    (μ : ℕ → PositiveRadonMeasure X)
     (f : C_c(X, ℝ)) : ℝ :=
   Filter.limUnder atTop (fun n => vaguePairing (μ n) f)
 
@@ -254,9 +253,9 @@ noncomputable def vagueLimitPositiveLinearMap {X : Type*}
 
 /-- Riesz representation of a positive functional is finite on compact sets. -/
 theorem rieszMeasure_isFiniteOnCompacts {X : Type*}
-    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X]
     [BorelSpace X] [T2Space X] [LocallyCompactSpace X]
-    [SecondCountableTopology X] (K : CompactExhaustion X)
+    (K : CompactExhaustion X)
     (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ) :
     IsFiniteMeasureOnCompacts (RealRMK.rieszMeasure Λ) := by
   refine ⟨fun L hL => ?_⟩

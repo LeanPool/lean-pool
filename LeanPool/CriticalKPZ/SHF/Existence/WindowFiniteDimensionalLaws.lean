@@ -29,7 +29,7 @@ namespace Critical2DKPZ.SHF.Existence
 the finite-dimensional equality. -/
 theorem projectiveSHFRadonifiedFDD_eq_of_pairFDD_eq {k : ℕ}
     {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    (P : Measure Ω) (P' : Measure Ω') [IsProbabilityMeasure P] [IsProbabilityMeasure P']
+    (P : Measure Ω) (P' : Measure Ω')
     (Z : Fin k → Ω → Measure (Plane × Plane))
     (Z' : Fin k → Ω' → Measure (Plane × Plane))
     (hZ : ∀ i, Measurable (Z i)) (hZ' : ∀ i, Measurable (Z' i))
