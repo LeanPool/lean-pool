@@ -221,7 +221,7 @@ theorem boundaryLayer_pi_subset (S : ι → Set ℝ) (ε : ℝ) :
 omit [Fintype ι] in
 /-- If the `i`-th marginal of `μ` has a density bounded by `C`, then
 `μ(x_i ∈ A) ≤ C r` whenever `λ(A) ≤ r`. -/
-theorem measureReal_preimage_eval_le {μ : Measure (ι → ℝ)} [IsFiniteMeasure μ] {C : ℝ}
+theorem measureReal_preimage_eval_le {μ : Measure (ι → ℝ)} {C : ℝ}
     (hC : 0 ≤ C) {i : ι} (hμ : μ.map (fun x => x i) ≤ ENNReal.ofReal C • volume) {A : Set ℝ}
     (hA : MeasurableSet A) {r : ℝ} (hr : 0 ≤ r) (hAr : volume A ≤ ENNReal.ofReal r) :
     μ.real ((fun x : ι → ℝ => x i) ⁻¹' A) ≤ C * r := by
