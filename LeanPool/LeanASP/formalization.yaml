@@ -1,0 +1,45 @@
+# Modified by Lean Pool to describe the imported project.
+version: v0.4
+project:
+  name: LeanASP executable answer set semantics
+  description: Formalizes finite normal logic programs with executable reducts, stable-model
+    enumeration, Clark completion, positive dependency graphs, here-and-there models,
+    and modular evaluation. It also supplies disjunctive programs, finite grounding,
+    aggregates, and checked derivation certificates.
+  authors:
+  - Nelson Higuera Ruiz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68N17
+  - 03B70
+sources:
+- title: 'LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model
+    Semantics in Lean 4'
+  relationship: formalizes
+  id: https://arxiv.org/abs/2612.15324
+related_formalizations:
+- name: pudumagico/LeanASP
+  id: https://github.com/pudumagico/LeanASP
+  relationship: adapts
+  note: 'Source revision recorded on import: 0a94fa9240f92027de5a1b71a0a95cbcb5145a49.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanASP.stable_iff_minimal_reduct
+  - declaration: LeanASP.stable_iff_sat_completion_of_tight
+  - declaration: LeanASP.stable_iff_sat_completion_strictLoops
+  - declaration: LeanASP.equilibrium_iff_stable
+  - declaration: LeanASP.stronglyEquiv_iff_htEquiv
+  - declaration: LeanASP.splitting_theorem
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5
+  notes: The upstream Lean commits credit both Nelson Higuera Ruiz and Claude Opus
+    5. The history does not allocate individual proofs between co-authors.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
