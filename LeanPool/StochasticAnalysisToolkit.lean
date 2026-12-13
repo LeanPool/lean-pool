@@ -8,6 +8,7 @@ module
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavin
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
+public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
@@ -24,6 +25,7 @@ public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
@@ -66,7 +68,14 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding`,
   `ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub`,
   `MeasureTheory.abs_measureReal_orthant_sub_le_sqrt`,
-  `MeasureTheory.abs_measureReal_convex_pi_sub_le`
+  `MeasureTheory.abs_measureReal_convex_pi_sub_le`,
+  `ProbabilityTheory.DiscreteMalliavin.hoeffding_eq_of_sum`,
+  `ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample`,
+  `ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup`,
+  `ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample`,
+  `ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure`,
+  `ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity`,
+  `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/

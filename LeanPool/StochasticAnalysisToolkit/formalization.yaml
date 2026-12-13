@@ -34,7 +34,13 @@ project:
     holds exactly for sufficient maps. Finally they give Hoeffding's variance formula for
     U-statistics of finitely many i.i.d. variables with finite range, and the bound of the
     Kolmogorov distance to a law of bounded density by a power 1/(k + 1) of the smooth
-    Wasserstein distance of order k.
+    Wasserstein distance of order k. On finite products they also give the Ornstein–Uhlenbeck
+    semigroup with its Mehler formula and commutation with the gradient, the integral formula
+    for the pseudo-inverse of the number operator and the uniqueness of the Hoeffding
+    decomposition. For infinite products of Poisson laws they prove mutual singularity for
+    distinct constant rates with positive base rate, a density formula for finite changes
+    from positive base rates, and an equivalence criterion for eventually constant rates
+    and positive factors.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -47,6 +53,13 @@ classification:
   - 60F05
   - 60E15
 sources:
+- title: On Equivalence of Infinite Product Measures
+  id: https://doi.org/10.2307/1969123
+  relationship: formalizes
+  authors:
+  - Shizuo Kakutani
+  note: The dichotomy for equivalent product factors motivates these Poisson results.
+    Singularity for distinct constant Poisson rates is proved through the strong law.
 - title: Malliavin and Dirichlet structures for independent random variables
   relationship: formalizes
   id: https://doi.org/10.1016/j.spa.2018.07.019
@@ -54,7 +67,17 @@ sources:
   - Laurent Decreusefond
   - Hélène Halconruy
   note: The finite-product form of Theorem 5.9 uses all 1-Lipschitz tests and its
-    Gaussian Stein coefficient on the gradient discrepancy.
+    Gaussian Stein coefficient on the gradient discrepancy. Theorems 2.12 (Mehler formula)
+    and 2.13 are formalized for finite products, with the keep and refresh probabilities
+    e^{-t} and 1 - e^{-t} so that P_0 is the identity, and with the semigroup on the right of
+    (6) acting on the coordinates other than a.
+- title: On the Malliavin calculus on product spaces and an infinite de Jong theorem
+  relationship: formalizes
+  id: https://arxiv.org/abs/2609.15725v1
+  authors:
+  - Christian Döbler
+  note: Proposition 2.13 gives the Mehler interpretation for nonnegative time, Remark 2.12
+    explains the gradient commutation, and Lemma 2.14 gives the centered pseudo-inverse formula.
 - title: New bounds for normal approximation on product spaces with applications
     to monochromatic edges, random sums and an infinite de Jong CLT
   id: https://arxiv.org/abs/2403.14334
@@ -230,6 +253,13 @@ status:
   - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
   - declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
   - declaration: MeasureTheory.abs_measureReal_convex_pi_sub_le
+  - declaration: ProbabilityTheory.DiscreteMalliavin.hoeffding_eq_of_sum
+  - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample
+  - declaration: ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
+  - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
+  - declaration: ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
+  - declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
+  - declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
 automation:
   methods:
   - method: other
