@@ -79,26 +79,8 @@ open scoped BigOperators
 open AVRegularity.CycleEvolution
 namespace AVRegularity.CycleDamping.Graph
 
-/-! Literal Taylor coefficients of the quadratic metric and drift-mean fibre symbol. -/
-
-/-- The actual degree-two coefficient of the metric contribution to the fibre symbol. -/
-def fibreCoefficientMetricSymbol (η : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
-    (p : ℕ × ℕ) (t : ℝ) : ℂ :=
-  -(η : ℂ) * ∑ i : Fin 2, ∑ j : Fin 2,
-    if p = cellJetDirection i + cellJetDirection j then (G t i j : ℂ) else 0
-
-/-- The actual coordinate-shifted multiplier mean contribution to the fibre symbol. -/
-def fibreCoefficientDriftSymbol (η : ℝ) (v : ℝ → Vec 2 → Vec 2)
-    (r : ℕ × ℕ → ℝ → RawJet2 1 ℂ) (p : ℕ × ℕ) (t : ℝ) : ℂ :=
-  ∑ j ∈ fibreCoefficientDirections p, -Complex.I *
-    cellMean (fun x => fibreDriftCoupling η v (fibreCoordinateFrequency j) t x *
-      cellValue (r (fibreCoefficientPrevious p j)) t x)
-
-/-- The literal Taylor family of the graph symbol, formed from the actual graph coefficients. -/
-def fibreCoefficientSymbol (η : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
-    (v : ℝ → Vec 2 → Vec 2) (r : ℕ × ℕ → ℝ → RawJet2 1 ℂ)
-    (p : ℕ × ℕ) (t : ℝ) : ℂ :=
-  fibreCoefficientMetricSymbol η G p t + fibreCoefficientDriftSymbol η v r p t
+export AVRegularity.CycleEvolution
+  (fibreCoefficientMetricSymbol fibreCoefficientDriftSymbol fibreCoefficientSymbol)
 
 end AVRegularity.CycleDamping.Graph
 end
@@ -191,29 +173,7 @@ open scoped BigOperators
 open AVRegularity.CycleEvolution
 namespace AVRegularity.CycleDamping.Graph
 
-/-! Exact convergent series for the literal quadratic metric symbol. -/
-
-/-- The actual metric symbol coefficients sum to the literal quadratic symbol at every frequency. -/
-theorem fibreCoefficientMetricSymbol_hasSum (η : ℝ)
-    (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (ξ : Fin 2 → ℂ) (t : ℝ) :
-    HasSum (fun p => fibreMonomial ξ p * fibreCoefficientMetricSymbol η G p t)
-      (-(η : ℂ) * fibreQuad (G t) ξ) := by
-  let H := fun (i j : Fin 2) (p : ℕ × ℕ) =>
-    fibreMonomial ξ p * (if p = cellJetDirection i + cellJetDirection j then (G t i j : ℂ) else 0)
-  have hh (i j : Fin 2) : HasSum (H i j)
-      (fibreMonomial ξ (cellJetDirection i + cellJetDirection j) * (G t i j : ℂ)) :=
-    fibreMonomial_delta_hasSum ξ _ _
-  have hs : HasSum (fun p => ∑ i : Fin 2, ∑ j : Fin 2, H i j p)
-      (∑ i : Fin 2, ∑ j : Fin 2,
-        fibreMonomial ξ (cellJetDirection i + cellJetDirection j) * (G t i j : ℂ)) := by
-    simpa only [Fin.sum_univ_two] using ((hh 0 0).add (hh 0 1)).add ((hh 1 0).add (hh 1 1))
-  have hm := hs.mul_left (-(η : ℂ))
-  convert hm using 1
-  · funext p
-    simp only [fibreCoefficientMetricSymbol, H, Fin.sum_univ_two]
-    ring
-  · simp only [fibreQuad, Fin.sum_univ_two, fibreMonomial_add, fibreMonomial_direction]
-    ring
+export AVRegularity.CycleEvolution (fibreCoefficientMetricSymbol_hasSum)
 
 end AVRegularity.CycleDamping.Graph
 end
@@ -226,27 +186,7 @@ namespace AVRegularity.CycleDamping.Graph
 
 /-! The literal convergent coefficient flux equals the graph flux. -/
 
-/-- Actual convergence identifies the coefficient flux sum with the arbitrary-frequency graph flux.
--/
-theorem fibreCoefficientFlux_series_of_summable (η : ℝ)
-    (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (r : ℕ × ℕ → ℝ → RawJet2 1 ℂ)
-    (ξ : Fin 2 → ℂ) (t : ℝ) (x : Vec 2)
-    (hF : Summable (fun p => fibreCoefficientScaledFlux η G r ξ p t x))
-    (hr : Summable (fun p => fibreMonomial ξ p * cellValue (r p) t x)) :
-    (∑' p, fibreCoefficientScaledFlux η G r ξ p t x) =
-      fibreGraphFlux η G ξ (fun s y => ∑' p, fibreMonomial ξ p * cellValue (r p) s y) t x := by
-  apply WithLp.ofLp_injective
-  funext k
-  have hp := (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin 2 => ℂ) k).map_tsum hF
-  change (∑' p, fibreCoefficientScaledFlux η G r ξ p t x) k = _
-  have hp' : (∑' p, fibreCoefficientScaledFlux η G r ξ p t x) k =
-      ∑' p, fibreCoefficientScaledFlux η G r ξ p t x k := hp
-  rw [hp']
-  simp_rw [fibreCoefficientScaledFlux_coordinate]
-  rw [tsum_mul_left, fibreTaylor_linear_series ξ (fun j => (G t k j : ℂ))
-    (fun p => cellValue (r p) t x) hr]
-  simp only [fibreGraphFlux, PiLp.toLp_apply]
-  ring
+export AVRegularity.CycleEvolution (fibreCoefficientFlux_series_of_summable)
 
 /-! Convergence of the actual quadratic scalar coefficient expression. -/
 
@@ -438,28 +378,7 @@ namespace AVRegularity.CycleDamping.Graph
 
 /-! Uniform time bounds for the literal drift-mean symbol coefficients. -/
 
-/-- Actual lower inverse states control the coordinate mean symbol uniformly at every time. -/
-theorem fibreCoefficientDriftSymbol_uniform_le (η Cw : ℝ) {v : ℝ → Vec 2 → Vec 2}
-    (hv : IsCellDrift v)
-    (hw : ∀ t x, Real.sqrt η * Real.sqrt (∑ i, v t x i ^ 2) ≤ Cw)
-    {C : CellCoefficients} (A : ℕ × ℕ → CellInverseDatum C) (p : ℕ × ℕ) :
-    (⨆ t, ‖fibreCoefficientDriftSymbol η v (fun a => (A a).raw) p t‖ₑ) ≤
-      ∑ j ∈ fibreCoefficientDirections p, ENNReal.ofReal Cw *
-        cellEnergyNorm Set.univ (A (fibreCoefficientPrevious p j)).raw := by
-  apply iSup_le
-  intro t
-  apply (eNorm_sum_le _ _).trans
-  apply Finset.sum_le_sum
-  intro j _
-  let b := fibreDriftCoupling η v (fibreCoordinateFrequency j)
-  have hb := fibreDriftCoupling_measurable η hv (fibreCoordinateFrequency j)
-  have hB s x : ‖b s x‖ ≤ Cw := by
-    simpa only [fibreCoordinateFrequency_norm, mul_one] using
-      fibreDriftCoupling_norm_le η Cw v hw (fibreCoordinateFrequency j) s x
-  have hi : ‖-Complex.I‖ₑ = 1 := by simp [eNorm_eq_nnNorm]
-  rw [eNorm_mul, hi, one_mul]
-  exact cellBoundedMean_energy_bound b Cw hb hB
-    (A (fibreCoefficientPrevious p j)).isInverse.1 t
+export AVRegularity.CycleEvolution (fibreCoefficientDriftSymbol_uniform_le)
 
 end AVRegularity.CycleDamping.Graph
 end
@@ -472,48 +391,11 @@ namespace AVRegularity.CycleDamping.Graph
 
 /-! Exact vanishing of the constant and linear symbol coefficients. -/
 
-/-- The metric symbol is exactly quadratic and has no lower coefficients. -/
-theorem fibreCoefficientMetricSymbol_low_order (η : ℝ)
-    (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (p : ℕ × ℕ) (hp : p.1 + p.2 ≤ 1) (t : ℝ) :
-    fibreCoefficientMetricSymbol η G p t = 0 := by
-  have hne (i j : Fin 2) : p ≠ cellJetDirection i + cellJetDirection j := by
-    have hi : (cellJetDirection i).1 + (cellJetDirection i).2 = 1 := by
-      simpa using cellJetDirection_order (0 : ℕ × ℕ) i
-    have hij := cellJetDirection_order (cellJetDirection i) j
-    intro he
-    rw [← he] at hij
-    omega
-  simp only [fibreCoefficientMetricSymbol, hne, ite_false, Finset.sum_const_zero, mul_zero]
+export AVRegularity.CycleEvolution (fibreCoefficientMetricSymbol_low_order)
 
-/-- Any correction with zero constant coefficient gives a drift symbol without constant or linear
-terms. -/
-theorem fibreCoefficientDriftSymbol_low_order (η : ℝ) (v : ℝ → Vec 2 → Vec 2)
-    (r : ℕ × ℕ → ℝ → RawJet2 1 ℂ) (hr : r 0 = 0)
-    (p : ℕ × ℕ) (hp : p.1 + p.2 ≤ 1) (t : ℝ) :
-    fibreCoefficientDriftSymbol η v r p t = 0 := by
-  apply Finset.sum_eq_zero
-  intro j hj
-  have ho := fibreCoefficientPrevious_order hj
-  have hz : fibreCoefficientPrevious p j = 0 := by
-    apply Prod.ext
-    · change (fibreCoefficientPrevious p j).1 = 0
-      omega
-    · change (fibreCoefficientPrevious p j).2 = 0
-      omega
-  rw [hz, hr]
-  simp [cellValue, cellMean]
+export AVRegularity.CycleEvolution (fibreCoefficientDriftSymbol_low_order)
 
-/-- The actual symbol family has exactly zero constant and linear coefficients. -/
-theorem fibreCoefficientFamily_symbol_low_order (η Cw : ℝ) (hη : η ≤ 1)
-    (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
-    (hG : IsCellMetric (fun t _ => G t)) {v : ℝ → Vec 2 → Vec 2}
-    (hv : IsCellDrift v)
-    (hw : ∀ t x, Real.sqrt η * Real.sqrt (∑ i, v t x i ^ 2) ≤ Cw)
-    (p : ℕ × ℕ) (hp : p.1 + p.2 ≤ 1) (t : ℝ) :
-    fibreCoefficientSymbol η G v (fibreCoefficientFamily η Cw hη G hG hv hw) p t = 0 := by
-  rw [fibreCoefficientSymbol, fibreCoefficientMetricSymbol_low_order η G p hp t,
-    fibreCoefficientDriftSymbol_low_order η v _
-      (fibreCoefficientFamily_zero η Cw hη G hG hv hw) p hp t, zero_add]
+export AVRegularity.CycleEvolution (fibreCoefficientFamily_symbol_low_order)
 
 end AVRegularity.CycleDamping.Graph
 end

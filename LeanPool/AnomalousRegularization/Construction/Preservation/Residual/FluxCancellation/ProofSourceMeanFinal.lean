@@ -75,9 +75,11 @@ open scoped Classical in
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 /-- **The glue.** If the per-pulse identity holds at every pulse of nonzero cut-off, the grade-zero
 mean flux of order `n` at the recentred actual context is `ℓ` of the Hilbert mean flux. -/
-theorem fsDiag_mean_of_term {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
+theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMenu}
+    {G G' : GenStage D hr Dm b j₀}
     {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
-    (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ)
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
+    (p : OddSlot) (t : ℝ)
     (hp : G'.fam.weight p t ≠ 0) (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
     (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ)
     (hterm : ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
@@ -878,7 +880,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- **`ℓ` of the Hilbert pulse flux of a smooth frozen field is the pushed scalar label flux of
 the native chain.** -/
-theorem fsd_hilbert_pulse (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
+theorem fsd_hilbert_pulse {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
     (t : ℝ) {k : ℤ} (hk : Odd k) (hc : ocCutoff D.α D.q D.Λ G.level k t ≠ 0)
     (T : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
     (hT : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => T y v)) (n : ℕ) (v : CompIn G.comps)

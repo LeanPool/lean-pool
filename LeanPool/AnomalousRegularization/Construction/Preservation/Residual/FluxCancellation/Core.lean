@@ -1026,10 +1026,11 @@ def CovFluxReg.ActualFluxJointSmooth (G : GenStage D hr Dm b j₀) : Prop :=
     (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ n : ℕ,
     ContDiff ℝ (n : ℕ∞) (Function.uncurry (G.fam.flux p (G.actual p) v u γ d I t))
 
-/-- What the split uses of an incoming stage `G`, its extended successor `G'` and the actual lift
-`CcT` of `G` (the first clause of `IsLiftedField` / `IsTerminalLiftedField`), at the slow length
-`ρ` and the covariance anchor `s₀` of the menu. See the module docstring for `range`; its last two
-conjuncts are the lift reserves in the form of the cascade's floors (at the terminal menu the
+/-- The common first-source and flux-cancellation data of an incoming stage `G`, its successor
+`G'` and the actual lift `CcT` of `G` (the first clause of `IsLiftedField` /
+`IsTerminalLiftedField`), at the slow length `ρ` and the covariance anchor `s₀` of the menu.
+See the module docstring for `range`. Its last two conjuncts are the lift reserves in the form
+of the cascade's floors (at the terminal menu the
 floors are existential, and are chosen above these). Field `edge`: a context certificate of `G` with
 slot transversality and the reserve bounds
 `0 ≤ compReserve k v ≤ 2` (joint smoothness of the flux coefficients of the incoming stage).
@@ -1043,14 +1044,15 @@ history geometry.
 Field `start`: the carrier start at the constants `1, 1`
 (admissibility of the appended children, and the availability interval of an active finer slot
 lies where a single coarser pulse acts).
-Conjunct `2 ≤ Dord` of `range`: the path means of the degrees
-`n > N + max 2 Dord` vanish (one term of the lift flux needs `n - 2 > N` whatever the edges), and
-the letters cover the degrees `n ≤ nMax`.
+In the full split, the lower bound on `Dord` is two. The path means of the degrees
+`n > N + max 2 Dord` vanish (one term of the lift flux needs `n - 2 > N` whatever the edges),
+and the letters cover the degrees `n ≤ nMax`. The first-source identity permits
+any incoming degree, so its lower bound is zero.
 Fields `alpha_pos`, `q_gt`: the parameter range `0 < α`, `1 < q`
 of the stream (hypotheses of `context_strain_physical`, used by the first source); no other field
 constrains the sign of `α`. -/
-structure SplitInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ)
+structure SourceInput (minimumDegree : ℕ) (P : ProvParams) (Mn : SuccMenu)
+    (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop where
   stage : StageSuccessor.Input P Mn G
   successor : IsActualSuccessor D P Mn G G'
@@ -1062,7 +1064,7 @@ structure SplitInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) Mn.N depth
       (CcT k)
   range : ∃ Dord nMax hMax npad : ℕ, Mn.A = succAlphabet nMax hMax Mn.p npad ∧
-    Mn.N + Dord ≤ nMax ∧ 2 ≤ Dord ∧
+    Mn.N + Dord ≤ nMax ∧ minimumDegree ≤ Dord ∧
     (∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ℕ) (I : DerivativeWord2 (d - 1)), Dord < d →
         G.fam.flux p c v u γ d I = fun _ _ _ => 0) ∧
@@ -1076,6 +1078,16 @@ structure SplitInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b
   start : IsCarrierStart D.α D.q D.Λ b 1 1 j₀
   alpha_pos : 0 < D.α
   q_gt : 1 < D.q
+
+/-- The first-source identity uses the shared input at every incoming degree. -/
+abbrev FirstSourceInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+  SourceInput 0 P Mn G G' depth CcT
+
+/-- The full cancellation split requires degree at least two in the shared range certificate. -/
+abbrev SplitInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+  SourceInput 2 P Mn G G' depth CcT
 
 /-- **The split on a classical field** (generic over the stage and the menu). For a field `g` on
 the incoming components which is `C^K` and periodic at every time of `[ta, tb]`,

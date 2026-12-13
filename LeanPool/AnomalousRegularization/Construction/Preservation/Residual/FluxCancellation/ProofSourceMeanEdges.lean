@@ -136,28 +136,32 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
   {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
 
 /-- The recentred actual context of a piece is the native context at the label `Φ_p(t,·)⁻¹ x`. -/
-theorem fsAlg_ctx_native (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2) :
+theorem fsAlg_ctx_native {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2) :
     fsCtx G' p t x = ⟨G'.level - 1, [p.1],
       D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t, []⟩ := by
   have hnat : G'.IsNatural Mn.M := hin.successor.2.2.2.1
   unfold fsCtx
   rw [hnat.2.2.1 p, nativeChain_recenter, tc_material_symm hnat]
 
-theorem fsAlg_level_pos (hin : SplitInput P Mn G G' depth CcT) :
+theorem fsAlg_level_pos {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) :
     1 ≤ G'.level ∧ j₀ ≤ G'.level ∧ G'.level = G.level - 1 := by
   have hL : G'.level = G.level - 1 := hin.successor.2.1
   have := hin.stage.level
   omega
 
 /-- The recentred actual context is admissible. -/
-theorem fsAlg_ctx_adm (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2) :
+theorem fsAlg_ctx_adm {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2) :
     IsAdmissibleChain D b j₀ G'.level p.1 (fsCtx G' p t x) := by
   obtain ⟨h1, h2, -⟩ := fsAlg_level_pos hin
   rw [fsAlg_ctx_native hin]
   exact nativeChain_isCarrier D b j₀ G'.level p.1 2 h1 h2 p.2 _
 
 /-- The hypothesis of the strain step, read at the native context. -/
-theorem fsAlg_strain_native (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (t : ℝ)
+theorem fsAlg_strain_native {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (p : OddSlot) (t : ℝ)
     (hSS : ∀ Y : Vec 2, contextStrain D (G.level - 1) p.1 t ((G'.actual p).1.recenter D Y)
           ((D.eps (G.level - 1))⁻¹ • Y) =
         jacMatrix (streamVel (D.Φ (G.level - 1)) t)
@@ -174,7 +178,8 @@ theorem fsAlg_strain_native (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot)
 
 /-- **The commutator flux of `firstSourceFlux` at the recentred actual context is that of the
 physical velocity, translated to the centre `x`.** -/
-theorem fsAlg_JH_rel (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2)
+theorem fsAlg_JH_rel {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2)
     (hSS : ∀ Y : Vec 2, contextStrain D (G.level - 1) p.1 t ((G'.actual p).1.recenter D Y)
           ((D.eps (G.level - 1))⁻¹ • Y) =
         jacMatrix (streamVel (D.Φ (G.level - 1)) t)
@@ -206,7 +211,8 @@ theorem fsAlg_JH_rel (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (t : �
 
 /-- The three chart facts used by the unfolding: the centre is fixed, the pull-back of a
 relabelled field is the translated field, the Piola factor cancels the Jacobian. -/
-theorem fsAlg_chart_facts (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2)
+theorem fsAlg_chart_facts {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2)
     (f : Vec 2 → ℝ) :
     (fsCtx G' p t x).famMap D t 0 = 0 ∧
     ((fun y => f (((G'.fam.piece p).material t) (((G'.fam.piece p).material t).symm x + y))) ∘
@@ -231,7 +237,8 @@ theorem fsAlg_chart_facts (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (
 
 /-- **The Eulerian reading, unfolded.** Given the strain step, `fsEulerRead` is `Q_p` of the
 translated commutator sum plus the diagonal flux of `P_p` of the translated field, at the centre. -/
-theorem fsAlg_unfold (hin : SplitInput P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2)
+theorem fsAlg_unfold {minimumDegree : ℕ}
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (p : OddSlot) (t : ℝ) (x : Vec 2)
     (hSS : ∀ Y : Vec 2, contextStrain D (G.level - 1) p.1 t ((G'.actual p).1.recenter D Y)
           ((D.eps (G.level - 1))⁻¹ • Y) =
         jacMatrix (streamVel (D.Φ (G.level - 1)) t)

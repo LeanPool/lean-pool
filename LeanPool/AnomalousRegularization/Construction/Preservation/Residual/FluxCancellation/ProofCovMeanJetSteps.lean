@@ -461,10 +461,11 @@ theorem fiber_edge_boxSmooth (G : GenStage D hr Dm b j₀) (hE : ActualFluxJoint
 omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), FiniteDimensional ℝ (hr
   r)] in
 /-- **The glued mean flux is `C^s` in space.** -/
-theorem menuGluedMeanFlux_contDiff (P : ProvParams) (Mn : SuccMenu)
+theorem menuGluedMeanFlux_contDiff {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (hin : SplitInput P Mn G G' depth CcT) (s : ℕ) (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (s : ℕ)
+    (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
     (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
@@ -588,10 +589,11 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, CompleteSpace (hr r)] [∀ (r :
   ℕ), FiniteDimensional ℝ (hr r)] in
-/-- The floors of `SplitInput.range` give the orders needed at `s = 2p`. -/
-theorem floors' (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
+/-- The floors of `SourceInput.range` give the orders needed at `s = 2p`. -/
+theorem floors' {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
+    (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (hin : SplitInput P Mn G G' depth CcT) :
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) :
     2 * Mn.p + Dm ≤ Mn.sX ∧ 2 * Mn.p + Dm ≤ Mn.sZ := by
   obtain ⟨Dord, nMax, hMax, npad, _, _, _, _, _, h1, h2⟩ := hin.range
   have := le_max_right (Mn.N + Dord) (2 * Mn.p)
@@ -619,10 +621,10 @@ theorem menuMeanFluxE_contDiff (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage
 omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), FiniteDimensional ℝ (hr
   r)] in
 /-- **Clause 1: the temporal flux is `C^{2p}`.** -/
-theorem menuTemporalFlux_contDiff (P : ProvParams) (Mn : SuccMenu)
+theorem menuTemporalFlux_contDiff {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
     (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (hin : SplitInput P Mn G G' depth CcT) (K : ℕ) (hK : Mn.N + Dm + 4 * Mn.p ≤ K)
+    (hin : SourceInput minimumDegree P Mn G G' depth CcT) (K : ℕ) (hK : Mn.N + Dm + 4 * Mn.p ≤ K)
     (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
     (hg : ∀ v, ContDiff ℝ (K : ℕ∞) (fun x => g t x v)) (v : CompIn G.comps) :
     ContDiff ℝ ((2 * Mn.p : ℕ) : ℕ∞) (fun y => menuTemporalFlux Mn G G.level Mn.N Mn.p CcT g t v y)

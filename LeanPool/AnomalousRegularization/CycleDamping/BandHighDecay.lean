@@ -548,23 +548,13 @@ namespace AVRegularity.CycleDamping
 /-! Literal symbol coefficients associated with the committed cell coefficient construction. -/
 
 /-- The complex coordinate symbol coefficients of the constructed cell metric. -/
-def canonicalMetricSymbol (η : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
-    (p : ℕ × ℕ) (t : ℝ) : ℂ :=
-  -(η : ℂ) * ∑ i : Fin 2, ∑ j : Fin 2,
-    if p = cellJetDirection i + cellJetDirection j then (G t i j : ℂ) else 0
+abbrev canonicalMetricSymbol := @fibreCoefficientMetricSymbol
 
 /-- The drift part of the canonical cell frequency symbol at the specified Taylor coefficient. -/
-def canonicalDriftSymbol (η : ℝ) (v : ℝ → Vec 2 → Vec 2)
-    (r : ℕ × ℕ → ℝ → RawJet2 1 ℂ) (p : ℕ × ℕ) (t : ℝ) : ℂ :=
-  ∑ j ∈ fibreCoefficientDirections p, -Complex.I *
-    cellMean (fun x => fibreDriftCoupling η v (fibreCoordinateFrequency j) t x *
-      cellValue (r (fibreCoefficientPrevious p j)) t x)
+abbrev canonicalDriftSymbol := @fibreCoefficientDriftSymbol
 
 /-- The complete canonical cell symbol assembled from the metric and drift. -/
-def canonicalSymbol (η : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
-    (v : ℝ → Vec 2 → Vec 2) (r : ℕ × ℕ → ℝ → RawJet2 1 ℂ)
-    (p : ℕ × ℕ) (t : ℝ) : ℂ :=
-  canonicalMetricSymbol η G p t + canonicalDriftSymbol η v r p t
+abbrev canonicalSymbol := @fibreCoefficientSymbol
 
 theorem homogeneous_scalar_two (a : ℕ × ℕ → ℝ → ℂ) (ξ : Fin 2 → ℂ) (t : ℝ) :
     fibreHomogeneous a ξ 2 t =
@@ -575,9 +565,9 @@ theorem homogeneous_scalar_two (a : ℕ × ℕ → ℝ → ℂ) (ξ : Fin 2 → 
 
 theorem canonicalMetricSymbol_quadratic (η : ℝ)
     (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (ξ : Fin 2 → ℂ) (t : ℝ) :
-    fibreHomogeneous (canonicalMetricSymbol η G) ξ 2 t = -(η : ℂ) * fibreQuad (G t) ξ := by
+    fibreHomogeneous (fibreCoefficientMetricSymbol η G) ξ 2 t = -(η : ℂ) * fibreQuad (G t) ξ := by
   rw [homogeneous_scalar_two]
-  norm_num [canonicalMetricSymbol, cellJetDirection, Fin.sum_univ_two, Prod.add_def,
+  norm_num [fibreCoefficientMetricSymbol, cellJetDirection, Fin.sum_univ_two, Prod.add_def,
     fibreQuad]
   ring
 
@@ -595,10 +585,10 @@ theorem canonicalSymbol_aestronglyMeasurable (η Cw : ℝ) (hη : η ≤ 1)
     (hG : IsCellMetric (fun t _ => G t)) {v : ℝ → Vec 2 → Vec 2}
     (hv : IsCellDrift v)
     (hw : ∀ t x, Real.sqrt η * Real.sqrt (∑ i, v t x i ^ 2) ≤ Cw) (p : ℕ × ℕ) :
-    AEStronglyMeasurable (canonicalSymbol η G v
+    AEStronglyMeasurable (fibreCoefficientSymbol η G v
       (fibreCoefficientFamily η Cw hη G hG hv hw) p) volume := by
-  have hm : Measurable (canonicalMetricSymbol η G p) := by
-    unfold canonicalMetricSymbol
+  have hm : Measurable (fibreCoefficientMetricSymbol η G p) := by
+    unfold fibreCoefficientMetricSymbol
     apply measurable_const.mul
     apply Finset.measurable_sum
     intro i _
@@ -609,7 +599,7 @@ theorem canonicalSymbol_aestronglyMeasurable (η Cw : ℝ) (hη : η ≤ 1)
         ((cellMetric_entry_measurable hG i j).comp
           (measurable_id.prodMk (measurable_const (a := (0 : Vec 2)))))
     · exact measurable_const
-  have hd : AEStronglyMeasurable (canonicalDriftSymbol η v
+  have hd : AEStronglyMeasurable (fibreCoefficientDriftSymbol η v
       (fibreCoefficientFamily η Cw hη G hG hv hw) p) (volume.restrict Set.univ) := by
     have hj (j : Fin 2) : AEStronglyMeasurable (fun t => -Complex.I *
         cellMean (fun x => fibreDriftCoupling η v (fibreCoordinateFrequency j) t x *
@@ -623,8 +613,8 @@ theorem canonicalSymbol_aestronglyMeasurable (η Cw : ℝ) (hη : η ≤ 1)
           (fibreCoefficientPrevious p j)).1.2.2.2.1 (valueIndex2 1))
     apply (Finset.aestronglyMeasurable_sum (fibreCoefficientDirections p) (fun j _ => hj j)).congr
     exact Filter.Eventually.of_forall (fun t => by
-      simp only [canonicalDriftSymbol, Finset.sum_apply])
-  have hd' : AEStronglyMeasurable (canonicalDriftSymbol η v
+      simp only [fibreCoefficientDriftSymbol, Finset.sum_apply])
+  have hd' : AEStronglyMeasurable (fibreCoefficientDriftSymbol η v
       (fibreCoefficientFamily η Cw hη G hG hv hw) p) volume := by
     simpa only [Measure.restrict_univ] using hd
   exact hm.aestronglyMeasurable.add hd'
@@ -839,14 +829,14 @@ theorem canonicalDriftSymbol_quadratic (η : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (hi : ∀ i j : Fin 2, Integrable (fun x =>
       fibreDriftCoupling η v (fibreCoordinateFrequency i) t x *
         cellValue (r (cellJetDirection j)) t x) (volume.restrict AVenhance.unitCube)) :
-    fibreHomogeneous (canonicalDriftSymbol η v r) ξ 2 t =
+    fibreHomogeneous (fibreCoefficientDriftSymbol η v r) ξ 2 t =
       -Complex.I * cellMean (fun x => fibreDriftCoupling η v ξ t x *
         ∑ j : Fin 2, ξ j * cellValue (r (cellJetDirection j)) t x) := by
   have hd20 : fibreCoefficientDirections (2, 0) = {0} := by decide
   have hd11 : fibreCoefficientDirections (1, 1) = {0, 1} := by decide
   have hd02 : fibreCoefficientDirections (0, 2) = {1} := by decide
   rw [homogeneous_scalar_two]
-  simp only [canonicalDriftSymbol, hd20, hd11, hd02, Finset.sum_singleton,
+  simp only [fibreCoefficientDriftSymbol, hd20, hd11, hd02, Finset.sum_singleton,
     Finset.sum_insert, Finset.mem_singleton, show (0 : Fin 2) ≠ 1 by decide,
     not_false_eq_true]
   have hp20 : fibreCoefficientPrevious (2, 0) 0 = cellJetDirection 0 := by decide
@@ -890,7 +880,7 @@ theorem canonicalSymbol_quadratic_bridge (η Cw : ℝ) (hη : η ≤ 1)
     (hχ : ∀ j, IsCellInverseValue ⟨fun t _ => G t, v, 0, 0⟩
       (fun t => cellQ0 (fun x => ((Real.sqrt η * v t x j : ℝ) : ℂ))) 0 (χ j))
     (ξ : Fin 2 → ℂ) (t : ℝ) :
-    fibreHomogeneous (canonicalSymbol η G v
+    fibreHomogeneous (fibreCoefficientSymbol η G v
       (fibreCoefficientFamily η Cw hη G hG hv hw)) ξ 2 t =
       -(∑ i, ∑ j, ξ i * fibreBridgeMatrix η G v χ t i j * ξ j) := by
   let r := fibreCoefficientFamily η Cw hη G hG hv hw
@@ -908,10 +898,10 @@ theorem canonicalSymbol_quadratic_bridge (η Cw : ℝ) (hη : η ≤ 1)
     have hf := (fibreCoefficientFamily_isInverse η Cw hη G hG hv hw (cellJetDirection j)).1.2.2.1
       t (Set.mem_univ t)
     exact (cellMultiplier_memLp _ _ Cw hm hb hf.1).integrable (by norm_num)
-  have hsplit : fibreHomogeneous (canonicalSymbol η G v r) ξ 2 t =
-      fibreHomogeneous (canonicalMetricSymbol η G) ξ 2 t +
-        fibreHomogeneous (canonicalDriftSymbol η v r) ξ 2 t := by
-    simp only [homogeneous_scalar_two, canonicalSymbol]
+  have hsplit : fibreHomogeneous (fibreCoefficientSymbol η G v r) ξ 2 t =
+      fibreHomogeneous (fibreCoefficientMetricSymbol η G) ξ 2 t +
+        fibreHomogeneous (fibreCoefficientDriftSymbol η v r) ξ 2 t := by
+    simp only [homogeneous_scalar_two, fibreCoefficientSymbol]
     ring
   rw [hsplit, canonicalMetricSymbol_quadratic, canonicalDriftSymbol_quadratic η v r ξ t hi]
   simpa only [sub_eq_add_neg, neg_mul, r] using

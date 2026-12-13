@@ -19,6 +19,7 @@ import LeanPool.AnomalousRegularization.Proofs.GenSem.LiftOn.Omega
 import LeanPool.AnomalousRegularization.EntryTerminal.Ingredients.Recon.CoarseWeak.First3
 import LeanPool.AnomalousRegularization.EntryTerminal.Ingredients.Recon.Times.Times
 import LeanPool.AnomalousRegularization.CycleComparison.Coarse.Energy.Zero
+import LeanPool.AnomalousRegularization.Construction.Preservation.Residual.FluxCancellation.ProofCovMeanJetSteps
 
 /-! **The native input of the terminal frame** (step W.b of the coarse weak equation).
 
@@ -487,7 +488,7 @@ theorem terminalFirstInput
     alpha_pos := by rw [hDα]; exact X.hα₀
     q_gt := by rw [hDq]; exact X.hq.1 }
   · simpa only [hlev, TermArgs.Mt, termMenu] using c.lift.1
-  · refine ⟨A.DW, A.NT + A.DW, A.dW, 0, rfl, le_rfl, ?_, ?_, hsX, hsZ⟩
+  · refine ⟨A.DW, A.NT + A.DW, A.dW, 0, rfl, le_rfl, Nat.zero_le _, ?_, ?_, hsX, hsZ⟩
     · intro p ctx v u γ d I hd
       apply c.Gw.fam.flux_zero
       have hb := (c.weak.2.2.2.2.2.2.1 v u γ).1
@@ -618,7 +619,7 @@ theorem terminalReconstruct_low : TerminalLowOrderReconstructStatement := by
       (∀ y, menuCovFlux Mn c.Gw M A.NT A.pT A.dW c.CcT x.aZ v s y =
         covTemporalAt Mn c.Gw M A.NT A.pT c.CcT x.aZ v s y) ∧
       Continuous (menuCovFlux Mn c.Gw M A.NT A.pT A.dW c.CcT x.aZ v s) := by
-    have hT := CovFluxReg.s47_menuTemporalFlux_contDiff (A.Pt c.D Cw cr M) Mn
+    have hT := CovFluxReg.menuTemporalFlux_contDiff (A.Pt c.D Cw cr M) Mn
       c.Gw c.Gt' A.dW c.CcT hin (A.Khat Kout - 2) haux' x.aZ s
       (fun w => (hrep w s hs).2.1) v
     simp only [hlev, termMenu, Mn] at hT

@@ -433,44 +433,10 @@ section
 open MeasureTheory Homogenization AVRegularity.Sobolev AVenhance
 namespace AVRegularity.Construction.Preservation.Residual.FluxCancellation
 
-/-! First-source input without the degree cutoff, which is used only by the path-mean matching.
-This private terminal adapter retains the actual menu and all analytic premises. The first-source
-proof uses the alphabet, the lift reserves and the other fields, but not the lower bound two on
-Dord. The original shared core is untouched. -/
-
 open CovarianceTransport
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
   [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
-
-/-- The coarse weak reconstruction data required to form the first source identity. -/
-structure FirstSourceInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop where
-  stage : StageSuccessor.Input P Mn G
-  successor : IsActualSuccessor D P Mn G G'
-  lift : ∀ (k : ℤ) (hk : Odd k),
-    IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k) (Mn.lenFactor * liftLength D
-      G.level)
-        (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
-      Mn.sX Mn.sZ (D.slotStart G.level k / D.cellScaleSq G.level)
-      ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) Mn.N depth
-      (CcT k)
-  range : ∃ Dord nMax hMax npad : ℕ, Mn.A = succAlphabet nMax hMax Mn.p npad ∧
-    Mn.N + Dord ≤ nMax ∧
-    (∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ℕ) (I : DerivativeWord2 (d - 1)), Dord < d →
-        G.fam.flux p c v u γ d I = fun _ _ _ => 0) ∧
-    (∀ h, StagePath G h → h ≤ hMax ∧ h ≤ depth) ∧
-    max (Mn.N + Dord) (2 * Mn.p) + Dm + 2 ≤ Mn.sX ∧
-    max (Mn.N + Dord) (2 * Mn.p) + Dm + 2 ≤ Mn.sZ
-  edge : ∃ k : InvConsts, G.IsContextCertified k ∧ G.IsSlotTransverse ∧
-    ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1 ∧ compReserve k v.1 ≤ 2
-  stream : IsOCStreamSeq D.α D.q D.Λ D.ζ D.Φ
-  history : ∃ Mtop : ℕ, StageHistoryInvariant G Mtop
-  start : IsCarrierStart D.α D.q D.Λ b 1 1 j₀
-  alpha_pos : 0 < D.α
-  q_gt : 1 < D.q
 
 /-- Identify the first source in the terminal reconstruction at the supplied finite regularity. -/
 def FirstSourceIdentityStatement' : Prop :=

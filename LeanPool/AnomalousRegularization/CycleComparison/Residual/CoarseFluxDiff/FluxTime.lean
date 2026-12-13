@@ -29,12 +29,6 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
   [∀ i, CompleteSpace (h i)]
 
-/-- The per-degree weight `J_{n,p} = liftJetConst · ∑_q coarseConst`. -/
-def jetWeight (n p : ℕ) : ℝ := liftJetConst n p * ∑ q ∈ Finset.Icc 1 (p + n), coarseConst q
-
-theorem jetWeight_nonneg (n p : ℕ) : 0 ≤ jetWeight n p :=
-  mul_nonneg (liftJetConst_nonneg n p) (Finset.sum_nonneg fun q _ => coarseConst_nonneg q)
-
 /-- The number of pairs of subwords: `∑_{a+b=j} 2^b`. -/
 def wordCount (j : ℕ) : ℝ := ∑ ab ∈ Finset.HasAntidiagonal.antidiagonal j, (2 : ℝ) ^ ab.2
 
@@ -782,34 +776,6 @@ end
 residual density by the flux density of the coarse flux. -/
 
 section
-theorem ite_enorm_sq {E : Type*} [NormedAddCommGroup E] (p : Prop) [Decidable p] (a : E) :
-    ‖(if p then a else 0)‖ₑ ^ 2 = if p then ‖a‖ₑ ^ 2 else 0 := by
-  split_ifs <;> simp
-
-theorem lintegral_bound_split (P : Prop) [Decidable P] (S : Finset ℕ) (a : Vec 2 → ℝ≥0∞)
-    (ha : Measurable a) (w : ℕ → ℝ≥0∞) (b : ℕ → Vec 2 → ℝ≥0∞) (hb : ∀ n ∈ S, Measurable (b n))
-    (U : Vec 2 → ℝ≥0∞)
-    (hU : ∀ x, U x ≤ 2 * (if P then a x else 0) + ∑ n ∈ S, w n * b n x) :
-    ∫⁻ x in AVenhance.unitCube, U x ≤
-      2 * (if P then ∫⁻ x in AVenhance.unitCube, a x else 0) +
-        ∑ n ∈ S, w n * ∫⁻ x in AVenhance.unitCube, b n x := by
-  have hm1 : Measurable fun x => 2 * (if P then a x else 0) := by
-    by_cases hP : P
-    · simp only [hP, ite_true]; exact ha.const_mul _
-    · simp only [hP, ite_false]; exact measurable_const
-  calc ∫⁻ x in AVenhance.unitCube, U x
-      ≤ ∫⁻ x in AVenhance.unitCube, (2 * (if P then a x else 0) + ∑ n ∈ S, w n * b n x) :=
-        lintegral_mono hU
-    _ = (∫⁻ x in AVenhance.unitCube, 2 * (if P then a x else 0)) +
-          ∫⁻ x in AVenhance.unitCube, ∑ n ∈ S, w n * b n x := lintegral_add_left hm1 _
-    _ = _ := by
-        congr 1
-        · rw [lintegral_const_mul' _ _ (by simp)]
-          congr 1
-          by_cases hP : P <;> simp [hP]
-        · rw [lintegral_finsetSum _ fun n hn => (hb n hn).const_mul _]
-          exact Finset.sum_congr rfl fun n hn => lintegral_const_mul _ (hb n hn)
-
 section Flux
 
 variable {ι : Type*} [Fintype ι] {h : ι → Type*}

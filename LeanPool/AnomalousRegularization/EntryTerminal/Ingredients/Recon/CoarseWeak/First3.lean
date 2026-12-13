@@ -8,7 +8,7 @@ module
 
 public import LeanPool.AnomalousRegularization.EntryTerminal.Ingredients.Recon.CoarseWeak.First1
 import LeanPool.AnomalousRegularization.Construction.Preservation.Residual.FluxCancellation.ProofCovMeanJetPoly
-import LeanPool.AnomalousRegularization.Construction.Preservation.Residual.FluxCancellation.ProofSourceMeanFinal
+public import LeanPool.AnomalousRegularization.Construction.Preservation.Residual.FluxCancellation.ProofSourceMeanFinal
 import LeanPool.AnomalousRegularization.Proofs.GenSem.Op.FamChart
 import LeanPool.AnomalousRegularization.Construction.Preservation.Residual.FluxCancellation.ProofTransferCollapseMain
 import LeanPool.AnomalousRegularization.Proofs.Results.Construction.SuccessorFluxUnique
@@ -18,6 +18,7 @@ import LeanPool.AnomalousRegularization.Proofs.GenSem.Jet.Chart
 import LeanPool.AnomalousDiffusion.AVenhance.Infra.Construction.StreamAdmissible
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.TotallySplit
+import LeanPool.AnomalousRegularization.Construction.Preservation.Residual.FluxCancellation.ProofCovMeanJetSteps
 
 /-! Terminal first-source proof: the generic first-source proof, with the degree cutoff omitted
 only from its input. -/
@@ -37,9 +38,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The commutator sum of a translated field. -/
 theorem fsAlg_sum_shift' (bv : Vec 2 → Vec 2) (Hc : Matrix (Fin 2) (Fin 2) ℝ) (p : ℕ) (x : Vec 2)
     (f : Vec 2 → ℝ) (z : Vec 2) :
-    fsAlgSum' Hc p (commutatorFluxJH (fun y => bv (x + y)) Hc) (fun y => f (x + y)) z =
-      fsAlgSum' Hc p (commutatorFluxJH bv Hc) f (x + z) := by
-  unfold fsAlgSum'
+    fsAlgSum Hc p (commutatorFluxJH (fun y => bv (x + y)) Hc) (fun y => f (x + y)) z =
+      fsAlgSum Hc p (commutatorFluxJH bv Hc) f (x + z) := by
+  unfold fsAlgSum
   refine Finset.sum_congr rfl fun l _ => ?_
   congr 1
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -51,8 +52,8 @@ theorem fsAlg_scalar_sum' (bv : Vec 2 → Vec 2) (hbv : ContDiff ℝ (⊤ : ℕ�
     (hA : ContDiff ℝ (K : ℕ∞) A) (ℓ : E →L[ℝ] ℝ) (κ : Fin 2) (y : Vec 2) :
     ℓ ((∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a' ∈ Finset.range l,
         (covOperator Hc)^[a'] (commFluxE bv Hc ((covOperator Hc)^[l - 1 - a'] A)) y) κ) =
-      fsAlgSum' Hc p (commutatorFluxJH bv Hc) (fun y => ℓ (A y)) y κ := by
-  unfold fsAlgSum'
+      fsAlgSum Hc p (commutatorFluxJH bv Hc) (fun y => ℓ (A y)) y κ := by
+  unfold fsAlgSum
   simp only [Finset.sum_apply, Pi.smul_apply, map_sum, map_smul, smul_eq_mul]
   refine Finset.sum_congr rfl fun l hl => ?_
   have hl' := Finset.mem_Icc.mp hl
@@ -81,7 +82,7 @@ def FSStepDiagShift' : Prop :=
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a t y v)) →
     ∀ (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2),
       diagFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) Mn.N W.Cc0 t
-          (fsCtx' G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)
+          (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)
           (fun y => ℓ (a t (x + y) v)) x' j =
         ℓ (menuDiagFluxPhys Mn G G.level Mn.N CcT a t (x + x') v j)
 
@@ -97,7 +98,7 @@ def FSStepAlgebraConcl' : Prop :=
       (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root), FSField' Mn G K ta tb g →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2, ∀ p : OddSlot,
       G'.fam.weight p t ≠ 0 → ∀ (ℓ : hr v.1.root →L[ℝ] ℝ) (κ : Fin 2),
-      fsEulerRead' Mn G G' W.Cc0 p t x (fun y => ℓ (g t y v)) κ =
+      fsEulerRead Mn G G' W.Cc0 p t x (fun y => ℓ (g t y v)) κ =
         -ℓ (covTemporalAt Mn G G.level Mn.N Mn.p CcT g v t x κ)
 
 /-- **Sub-step Algebra from the strain step and the corrected diagonal step.** -/
@@ -112,7 +113,7 @@ theorem fs_algebra_of_steps' (SS : FSStepStrain') (SD : FSStepDiagShift') : FSSt
   have hbv : ContDiff ℝ (⊤ : ℕ∞) (streamVel (D.Φ (G.level - 1)) t) :=
     ((AVenhance.Infra.Construction.smoothPeriodic_streamVel (D.hΦ (G.level - 1))).smooth).comp
       (contDiff_const.prodMk contDiff_id)
-  have hT := CovFluxReg.s47_menuTemporalFlux_contDiff P Mn G G' depth CcT hin K hK g t hgt v
+  have hT := CovFluxReg.menuTemporalFlux_contDiff P Mn G G' depth CcT hin K hK g t hgt v
   -- the diagonal field and its regularity
   set Hc := menuCovPrimitive D Mn G.level t with hHc
   set a' : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.1.root := fun s y w =>
@@ -129,12 +130,12 @@ theorem fs_algebra_of_steps' (SS : FSStepStrain') (SD : FSStepDiagShift') : FSSt
         y) :=
     fun κ' y => rfl
   -- the unfolded left-hand side
-  rw [fsAlg_unfold' hin p t x hSS W.Cc0 (fun y => ℓ (g t y v))]
-  have hfun : (fun x' => -(fsAlgSum' Hc Mn.p
+  rw [fsAlg_unfold hin p t x hSS W.Cc0 (fun y => ℓ (g t y v))]
+  have hfun : (fun x' => -(fsAlgSum Hc Mn.p
           (commutatorFluxJH (fun y => streamVel (D.Φ (G.level - 1)) t (x + y)) Hc)
           (fun y => ℓ (g t (x + y) v)) x') +
         diagFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) Mn.N W.Cc0 t
-          (fsCtx' G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)
+          (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)
           (covPolyP Hc Mn.p (fun y => ℓ (g t (x + y) v))) x') =
       fun x' => fun κ' => -ℓ (menuTemporalFlux Mn G G.level Mn.N Mn.p CcT g t v (x + x') κ') := by
     funext x' κ'
@@ -197,110 +198,6 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
   [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
-/-- The mean flux of order `n` and grade `0` of the native family of the pulse `k` (without the
-cut-off), the summand of `menuGluedMeanFlux`. -/
-def fsPulseRaw' (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (n : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (z : Vec 2)
-    (v : CompIn G.comps) (k : ℤ) : Fin 2 → hr v.1.root :=
-  if hk : Odd k then
-    pulseMeanFluxEuler (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
-      (ocDStar D.q D.Λ G.level (D.κ G.level) (D.κ (G.level - 1)) / (Mn.lenFactor * liftLength D
-        G.level))
-      n 0 (familyLiftData D G.level k (nativeChain G.level k) (Mn.lenFactor * liftLength D G.level)
-        (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k)
-      (fun s' y => D.flowOf (G.level - 1) s' y (D.slotAnchor G.level k))
-      (fun s' y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y s') a t z v
-  else 0
-
-omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
-  [∀ r, CompleteSpace (hr r)] in
-theorem fsDiag_glued_eq' (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (n : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (z : Vec 2)
-    (v : CompIn G.comps) :
-    menuGluedMeanFlux Mn G G.level {0} {n} CcT a t z v =
-      ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t,
-        ocCutoff D.α D.q D.Λ G.level k t • fsPulseRaw' Mn G n CcT a t z v k := by
-  unfold menuGluedMeanFlux fsPulseRaw'
-  refine Finset.sum_congr rfl fun k _ => ?_
-  simp only [Finset.sum_singleton]
-  split_ifs <;> simp
-
-omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, CompleteSpace (hr r)] in
-open scoped Classical in
-omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
-/-- **The glue.** If the per-pulse identity holds at every pulse of nonzero cut-off, the grade-zero
-mean flux of order `n` at the recentred actual context is `ℓ` of the Hilbert mean flux. -/
-theorem fsDiag_mean_of_term' {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
-    (hin : FirstSourceInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ)
-    (hp : G'.fam.weight p t ≠ 0) (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ)
-    (hterm : ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
-      (if IsAdmissibleChain D b j₀ G.level k
-          ((fsCtx' G' p t x).appendChild D k t
-            ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) then
-        pushFlux (((fsCtx' G' p t x).appendChild D k t
-            ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMap D t)
-          (((fsCtx' G' p t x).appendChild D k t
-            ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMapInv D t)
-          (diagLabelFlux D Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 k
-            ((fsCtx' G' p t x).appendChild D k t
-              ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) n t)
-          (fun y => ℓ (a t (x + y) v)) x'
-       else 0) j = ℓ (fsPulseRaw' Mn G n CcT a t (x + x') v k j)) :
-    diagMeanFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 t
-        (fsCtx' G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) n
-        (fun y => ℓ (a t (x + y) v)) x' j =
-      ℓ (menuGluedMeanFlux Mn G G.level {0} {n} CcT a t (x + x') v j) := by
-  classical
-  obtain ⟨h1, -, hL⟩ := fsAlg_level_pos' hin
-  have hnat : G'.IsNatural Mn.M := hin.successor.2.2.2.1
-  have hΛ : 1 ≤ D.Λ := hin.stage.base
-  have hτ : 0 < ocTau D.α D.q D.Λ G'.level := Construction.Stream.ocTau_pos hΛ
-  have hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
-  have htc : t ∈ ocPulseWindow D.α D.q D.Λ (G.level - 1) p.1 := by
-    rw [← hL]; exact Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcp
-  have hlev : G.level - 1 + 1 = G.level := by omega
-  set X : ℤ → Vec 2 := fun k =>
-    if IsAdmissibleChain D b j₀ G.level k
-        ((fsCtx' G' p t x).appendChild D k t
-          ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) then
-      pushFlux (((fsCtx' G' p t x).appendChild D k t
-            ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMap D t)
-          (((fsCtx' G' p t x).appendChild D k t
-            ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMapInv D t)
-          (diagLabelFlux D Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 k
-            ((fsCtx' G' p t x).appendChild D k t
-              ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) n t)
-          (fun y => ℓ (a t (x + y) v)) x'
-    else 0 with hX
-  have e1 := finsum_sched_eq_sum (D := D) hΛ (m := G.level - 1) (c := p.1) htc X
-  rw [hlev] at e1
-  have hslot : (fsCtx' G' p t x).slot = p.1 := by rw [fsAlg_ctx_native' hin]; rfl
-  have e2 : diagMeanFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 t
-        (fsCtx' G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) n
-        (fun y => ℓ (a t (x + y) v)) x' =
-      ∑ᶠ (k : ℤ) (_ : Odd k ∧ IsScheduledIn D (G.level - 1) k p.1),
-        ocCutoff D.α D.q D.Λ G.level k t • X k := by
-    unfold diagMeanFluxCtx
-    rw [hslot]
-    refine finsum_congr fun k => finsum_congr fun hk => ?_
-    simp only [hX]
-    split_ifs <;> simp
-  rw [e2, e1, fsDiag_glued_eq']
-  have e3 := tc_sum_obsPulses_eq_activeSlots D hΛ (G.level - 1) t (E := ℝ)
-    (fun k => ℓ (fsPulseRaw' Mn G n CcT a t (x + x') v k j))
-  rw [hlev] at e3
-  simp only [Finset.sum_apply, Pi.smul_apply, map_sum, map_smul, smul_eq_mul] at e3 ⊢
-  rw [e3]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  by_cases hc : ocCutoff D.α D.q D.Λ G.level k.1 t = 0
-  · simp [hc]
-  · congr 1
-    exact hterm k.1 k.2 hc
-
 /-- **Sub-step Diagonal** from the per-pulse identity. -/
 def FSDiagTerm' : Prop :=
   ∀ {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
@@ -316,17 +213,17 @@ def FSDiagTerm' : Prop :=
       2 ≤ n → n ≤ Mn.N + 1 → ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
       (open scoped Classical in
         if IsAdmissibleChain D b j₀ G.level k
-            ((fsCtx' G' p t x).appendChild D k t
+            ((fsCtx G' p t x).appendChild D k t
               ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) then
-          pushFlux (((fsCtx' G' p t x).appendChild D k t
+          pushFlux (((fsCtx G' p t x).appendChild D k t
               ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMap D t)
-            (((fsCtx' G' p t x).appendChild D k t
+            (((fsCtx G' p t x).appendChild D k t
               ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMapInv D t)
             (diagLabelFlux D Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 k
-              ((fsCtx' G' p t x).appendChild D k t
+              ((fsCtx G' p t x).appendChild D k t
                 ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) n t)
             (fun y => ℓ (a t (x + y) v)) x'
-         else 0) j = ℓ (fsPulseRaw' Mn G n CcT a t (x + x') v k j)
+         else 0) j = ℓ (fsPulseRaw Mn G n CcT a t (x + x') v k j)
 
 /-- **Sub-step Diagonal (corrected form) from the per-pulse identity.** -/
 theorem fsStepDiagShift_of_term' (T : FSDiagTerm') : FSStepDiagShift' := by
@@ -334,10 +231,10 @@ theorem fsStepDiagShift_of_term' (T : FSDiagTerm') : FSStepDiagShift' := by
   have hN : 1 ≤ Mn.N := hin.stage.cutoff
   have hmean : ∀ n, 2 ≤ n → n ≤ Mn.N + 1 →
       diagMeanFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 t
-        (fsCtx' G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) n
+        (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) n
         (fun y => ℓ (a t (x + y) v)) x' j =
       ℓ (menuGluedMeanFlux Mn G G.level {0} {n} CcT a t (x + x') v j) := fun n h2 h3 =>
-    fsDiag_mean_of_term' hin W p t hp x a v ℓ x' j n (fun k hk hc =>
+    fsDiag_mean_of_term hin W p t hp x a v ℓ x' j n (fun k hk hc =>
       T P Mn G G' depth CcT hin W p t hp x a ha v ℓ x' j n h2 h3 k hk hc)
   have hdiff : DifferentiableAt ℝ (fun y => a t y v) (x + x') :=
     ((ha v).differentiable (by norm_cast; omega)) _
@@ -371,14 +268,14 @@ def fsDiagLhs' (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
     (Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)) (p : OddSlot) (t : ℝ)
     (x : Vec 2) (k : ℤ) (n : ℕ) (f : Vec 2 → ℝ) (x' : Vec 2) : Vec 2 :=
   if IsAdmissibleChain D b j₀ G.level k
-      ((fsCtx' G' p t x).appendChild D k t
+      ((fsCtx G' p t x).appendChild D k t
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) then
-    pushFlux (((fsCtx' G' p t x).appendChild D k t
+    pushFlux (((fsCtx G' p t x).appendChild D k t
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMap D t)
-      (((fsCtx' G' p t x).appendChild D k t
+      (((fsCtx G' p t x).appendChild D k t
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)).famMapInv D t)
       (diagLabelFlux D Dm G.level (Mn.lenFactor * liftLength D G.level) Cc0 k
-        ((fsCtx' G' p t x).appendChild D k t
+        ((fsCtx G' p t x).appendChild D k t
           ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) n t)
       f x'
   else 0
@@ -397,7 +294,7 @@ def FSDiagSmooth' : Prop :=
     ∀ (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ),
       2 ≤ n → n ≤ Mn.N + 1 → ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
       fsDiagLhs' Mn G G' W.Cc0 p t x k n (fun y => ℓ (T (x + y) v)) x' j =
-        ℓ (fsPulseRaw' Mn G n CcT (fun _ => T) t (x + x') v k j)
+        ℓ (fsPulseRaw Mn G n CcT (fun _ => T) t (x + x') v k j)
 
 /-- **Jet locality of the left side**, among scalar fields of class `C^{N+Dm}`. -/
 def FSDiagJetL' : Prop :=
@@ -426,7 +323,7 @@ def FSDiagJetR' : Prop :=
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a₂ t y v)) →
       (∀ v, SameJetAt (Mn.N + Dm) z (fun y => a₁ t y v) (fun y => a₂ t y v)) →
     ∀ (n : ℕ) (v : CompIn G.comps) (k : ℤ), Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
-      fsPulseRaw' Mn G n CcT a₁ t z v k = fsPulseRaw' Mn G n CcT a₂ t z v k
+      fsPulseRaw Mn G n CcT a₁ t z v k = fsPulseRaw Mn G n CcT a₂ t z v k
 
 /-- **The per-pulse identity from the smooth case and the two jet localities.** -/
 theorem fsDiagTerm_of_steps' (S : FSDiagSmooth') (JL : FSDiagJetL') (JR : FSDiagJetR') :
@@ -464,95 +361,6 @@ namespace AVRegularity.Construction.Preservation.Residual.FluxCancellation
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation
 
 namespace AVRegularity.Construction.Preservation.Residual.FluxCancellation
-open CovarianceTransport
-
-variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
-  [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
-  [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
-  {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} {depth : ℕ}
-  {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
-
-/-- **`ℓ` of the Hilbert pulse flux of a smooth frozen field is the pushed scalar label flux of
-the native chain.** -/
-theorem fsd_hilbert_pulse' (hin : FirstSourceInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
-    (t : ℝ) {k : ℤ} (hk : Odd k) (hc : ocCutoff D.α D.q D.Λ G.level k t ≠ 0)
-    (T : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (hT : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => T y v)) (n : ℕ) (v : CompIn G.comps)
-    (ℓ : hr v.1.root →L[ℝ] ℝ) (z₀ : Vec 2) (j : Fin 2) :
-    ℓ (fsPulseRaw' Mn G n CcT (fun _ => T) t z₀ v k j) =
-      pushFlux (fun y => D.flowOf (G.level - 1) t y (D.slotAnchor G.level k))
-        (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y t)
-        (diagLabelFlux D Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 k
-          (nativeChain G.level k) n t) (fun y => ℓ (T y v)) z₀ j := by
-  have hi := hin.stage
-  have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hi.base
-  have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hi.base hi.profile hi.band G.level
-  have hm1 : 1 ≤ G.level := by have := hi.level; omega
-  have hj : j₀ ≤ G.level := by have := hi.level; omega
-  have hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) :=
-    nativeChain_isCarrier D b j₀ G.level k 2 hm1 hj hk 0
-  have ht' := CovFluxReg.clock_mem_window D G.level k t hτ hcc hc
-  obtain ⟨Dord, nMax, hMax, npad, -, -, -, -, hfX, hfZ⟩ := hin.range
-  have hsX : Mn.N + Dm + 2 ≤ Mn.sX := by
-    have := le_max_left (Mn.N + Dord) (2 * Mn.p)
-    omega
-  have hsZ : Mn.N + Dm + 2 ≤ Mn.sZ := by
-    have := le_max_left (Mn.N + Dord) (2 * Mn.p)
-    omega
-  have hkapL : D.kap G.level = D.κ G.level := by simp only [OCData.kap, min_eq_left hi.top]
-  have hkapL1 : D.kap (G.level - 1) = D.κ (G.level - 1) := by
-    simp only [OCData.kap, min_eq_left ((Nat.sub_le _ _).trans hi.top)]
-  have ha : ∀ s : ℝ, ContDiff ℝ (⊤ : ℕ∞) ((fun (s' : ℝ) (X' : Vec 2) =>
-      T (D.flowOf (G.level - 1) (D.cellScaleSq G.level * s')
-        ((Mn.lenFactor * liftLength D G.level) • X') (D.slotAnchor G.level k))) s) := fun s =>
-    contDiff_pi.2 fun w => (hT w).comp
-      ((Providers.QuietAtlas.flowOf_contDiff D _ _ _).comp (contDiff_const_smul _))
-  have hladder : ∀ X : Vec 2, X ∈ ladderOmega D b j₀ G.level k (nativeChain G.level k)
-      (Mn.lenFactor * liftLength D G.level) := by
-    intro X
-    change IsAdmissibleChain D b j₀ G.level k ((nativeChain G.level k).recenter D _)
-    rw [AVRegularity.nativeChain_recenter D]
-    exact nativeChain_isCarrier D b j₀ G.level k 2 hm1 hj hk _
-  have hGZ := fun k' : Fin 2 => hilbertLiftGradeZero P Mn G hi hsX hsZ _ rfl depth CcT k hk hadm
-    (hin.lift k hk) _ ht' _ ha n
-    ((Mn.lenFactor * liftLength D G.level)⁻¹ •
-      D.flowOf (G.level - 1) (D.slotAnchor G.level k) z₀ t) (hladder _) k' v ℓ
-    (W.Cc0 k (nativeChain G.level k)) (W.diag k _ hk hadm)
-  have hfield : (fun (s' : ℝ) (X' : Vec 2) => fun _ : Fin 1 =>
-      ℓ (T (D.flowOf (G.level - 1) (D.cellScaleSq G.level * s')
-        ((Mn.lenFactor * liftLength D G.level) • X') (D.slotAnchor G.level k)) v))
-        ((D.cellScaleSq G.level)⁻¹ * t) =
-      (fun (_ : ℝ) (X' : Vec 2) => fun _ : Fin 1 =>
-      ℓ (T (D.flowOf (G.level - 1) t
-        ((Mn.lenFactor * liftLength D G.level) • X') (D.slotAnchor G.level k)) v))
-        ((D.cellScaleSq G.level)⁻¹ * t) := by
-    funext X' _
-    change ℓ (T (D.flowOf (G.level - 1) (D.cellScaleSq G.level * ((D.cellScaleSq G.level)⁻¹ * t))
-      _ _) v) = _
-    rw [mul_inv_cancel_left₀ hcc.ne']
-  have hpush := fsj_push_eq_pulse D G.level (Mn.lenFactor * liftLength D G.level)
-    (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D G.level k (nativeChain G.level k)
-      (Mn.lenFactor * liftLength D G.level) (fun _ _ _ => []))
-    (W.Cc0 k (nativeChain G.level k)) n t
-    (fun y => D.flowOf (G.level - 1) t y (D.slotAnchor G.level k))
-    (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y t) (fun y => ℓ (T y v)) z₀
-  unfold diagLabelFlux
-  rw [hpush]
-  unfold fsPulseRaw' pulseMeanFluxEuler
-  simp only [hk, dite_true, map_sum, map_smul, smul_eq_mul]
-  refine Finset.sum_congr rfl fun k' _ => ?_
-  rw [hGZ k', hkapL, hkapL1, fsd_liftFluxX_field_congr
-    (a := fun (s' : ℝ) (X' : Vec 2) => fun _ : Fin 1 =>
-      ℓ (T (D.flowOf (G.level - 1) (D.cellScaleSq G.level * s')
-        ((Mn.lenFactor * liftLength D G.level) • X') (D.slotAnchor G.level k)) v))
-    (a' := fun (_ : ℝ) (X' : Vec 2) => fun _ : Fin 1 =>
-      ℓ (T (D.flowOf (G.level - 1) t
-        ((Mn.lenFactor * liftLength D G.level) • X') (D.slotAnchor G.level k)) v))
-    _ _ n hfield]
-
-end AVRegularity.Construction.Preservation.Residual.FluxCancellation
-
-namespace AVRegularity.Construction.Preservation.Residual.FluxCancellation
 open CycleComparison.LiftMeanEntrywise Uniqueness Providers.GenSem Providers.QuietAtlas
 
 variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
@@ -575,13 +383,13 @@ theorem fsDiagJetL' : FSDiagJetL' := by
   classical
   unfold fsDiagLhs'
   by_cases hadm : IsAdmissibleChain D b j₀ G.level k
-      ((fsCtx' G' p t x).appendChild D k t
+      ((fsCtx G' p t x).appendChild D k t
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x))
   · simp only [hadm, ↓reduceIte]
     have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hin.stage.base
     have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hin.stage.base hin.stage.profile
       hin.stage.band G.level
-    obtain ⟨hX, hZ⟩ := CovFluxReg.s47_floors' P Mn G G' depth CcT hin
+    obtain ⟨hX, hZ⟩ := CovFluxReg.floors' P Mn G G' depth CcT hin
     have hseq := W.diag k _ hk hadm
     have ht' := CovFluxReg.clock_mem_window D G.level k t hτ hcc hc
     have hle : 0 + Dm + Mn.N = Mn.N + Dm := by omega
@@ -600,7 +408,7 @@ theorem fsDiagJetR' : FSDiagJetR' := by
   have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hin.stage.base
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hin.stage.base hin.stage.profile
     hin.stage.band G.level
-  obtain ⟨hX, hZ⟩ := CovFluxReg.s47_floors' P Mn G G' depth CcT hin
+  obtain ⟨hX, hZ⟩ := CovFluxReg.floors' P Mn G G' depth CcT hin
   have hle : 0 + Dm + Mn.N ≤ Mn.N + Dm := by omega
   have ha : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root,
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a t y v)) →
@@ -630,7 +438,7 @@ theorem fsDiagJetR' : FSDiagJetR' := by
     ((CycleReference.streamFlow_spatial_smooth (D.hΦ (G.level - 1))
       (D.slotAnchor G.level k) t).of_le (by exact_mod_cast le_top))
     (flow_chart_label D (G.level - 1) (D.slotAnchor G.level k) t z)
-  unfold fsPulseRaw'
+  unfold fsPulseRaw
   simp only [hk, dite_true]
   exact sameJet_zero_iff.1 hT.2.2
 
@@ -657,9 +465,9 @@ open CovarianceTransport
 theorem fsj_comm_triple' (bv : Vec 2 → Vec 2) (hbv : ContDiff ℝ (⊤ : ℕ∞) bv)
     (Hc : Matrix (Fin 2) (Fin 2) ℝ) (p K : ℕ) (hK : 4 * p ≤ K) (x : Vec 2) (g₁ g₂ : Vec 2 → ℝ)
     (hg₁ : ContDiff ℝ (K : ℕ∞) g₁) (hg₂ : ContDiff ℝ (K : ℕ∞) g₂) (hj : SameJetAt K x g₁ g₂) :
-    Triple (2 * p) x (fsAlgSum' Hc p (commutatorFluxJH bv Hc) g₁)
-      (fsAlgSum' Hc p (commutatorFluxJH bv Hc) g₂) := by
-  unfold fsAlgSum'
+    Triple (2 * p) x (fsAlgSum Hc p (commutatorFluxJH bv Hc) g₁)
+      (fsAlgSum Hc p (commutatorFluxJH bv Hc) g₂) := by
+  unfold fsAlgSum
   refine triple_sum _ fun l hl => triple_smul _ (triple_sum _ fun a ha => ?_)
   obtain ⟨hl1, hlp⟩ := Finset.mem_Icc.mp hl
   have hal := Finset.mem_range.mp ha
@@ -680,10 +488,10 @@ theorem fsj_inner_triple' {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (D : OCData) (hζ : 
     (hK : Mn.N + Dm + 4 * Mn.p ≤ K) (x₀ : Vec 2) (g₁ g₂ : Vec 2 → ℝ)
     (hg₁ : ContDiff ℝ (K : ℕ∞) g₁) (hg₂ : ContDiff ℝ (K : ℕ∞) g₂) (hj : SameJetAt K x₀ g₁ g₂) :
     Triple (2 * Mn.p) x₀
-      (fun x' => -(fsAlgSum' Hc Mn.p (commutatorFluxJH bv Hc) g₁ x') +
+      (fun x' => -(fsAlgSum Hc Mn.p (commutatorFluxJH bv Hc) g₁ x') +
         diagFluxCtx D b j₀ Dm m (Mn.lenFactor * liftLength D m) Mn.N Cc0 t ch ζ
           (covPolyP Hc Mn.p g₁) x')
-      (fun x' => -(fsAlgSum' Hc Mn.p (commutatorFluxJH bv Hc) g₂ x') +
+      (fun x' => -(fsAlgSum Hc Mn.p (commutatorFluxJH bv Hc) g₂ x') +
         diagFluxCtx D b j₀ Dm m (Mn.lenFactor * liftLength D m) Mn.N Cc0 t ch ζ
           (covPolyP Hc Mn.p g₂) x') := by
   have hcomm := fsj_comm_triple' bv hbv Hc Mn.p K (by omega) x₀ g₁ g₂ hg₁ hg₂ hj
@@ -712,9 +520,9 @@ def FSPiolaOperator' : Prop :=
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
     ∀ (x : Vec 2) (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
     ∀ u : Vec 2 → ℝ, ContDiff ℝ (K : ℕ∞) u →
-      fsLabelOp' Mn G G' W.Cc0 p t x u 0 =
+      fsLabelOp Mn G G' W.Cc0 p t x u 0 =
         ∑ d ∈ Finset.Icc 1 (Mn.N + 1 + 4 * Mn.p), ∑ I : DerivativeWord2 (d - 1),
-          orderedDerivative I u 0 • fluxCoeff (fsLabelOp' Mn G G' W.Cc0 p t x) d I 0
+          orderedDerivative I u 0 • fluxCoeff (fsLabelOp Mn G G' W.Cc0 p t x) d I 0
 
 /-- **Lemma Piola-B.** The label operator kills constants (no zeroth-order term). -/
 def FSPiolaConstant' : Prop :=
@@ -726,7 +534,7 @@ def FSPiolaConstant' : Prop :=
     FirstSourceInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
     ∀ (x : Vec 2) (I : DerivativeWord2 (1 - 1)),
-      fluxCoeff (fsLabelOp' Mn G G' W.Cc0 p t x) 1 I 0 = 0
+      fluxCoeff (fsLabelOp Mn G G' W.Cc0 p t x) 1 I 0 = 0
 
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
   [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
@@ -819,15 +627,15 @@ theorem fsStepPiola_of_lemmas' (PA : FSPiolaOperator') (PB : FSPiolaConstant') :
     rw [hVψ] at hP2
     simp only [smul_eq_mul] at hP2
     refine hP2.trans ?_
-    have hadm := fsAlg_ctx_adm' hin p t x
+    have hadm := fsAlg_ctx_adm hin p t x
     have hu : ContDiff ℝ (K : ℕ∞) (fun y => f (((G'.fam.piece p).material t) (ψ x + y))) :=
       hfK.comp ((hχ.of_le (by exact_mod_cast le_top)).comp (contDiff_const.add contDiff_id))
-    unfold fsEulerRead'
+    unfold fsEulerRead
     simp only [hadm, ↓reduceIte]
     rw [PA P Mn G G' depth CcT hin W p t hp x K hK _ hu, fsPiola_mulVec]
     refine Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun I _ =>
       Finset.sum_congr rfl fun i _ => ?_
-    have hB' : B d I = fluxCoeff (fsLabelOp' Mn G G' W.Cc0 p t x) d I 0 := by
+    have hB' : B d I = fluxCoeff (fsLabelOp Mn G G' W.Cc0 p t x) d I 0 := by
       have hadm' : IsAdmissibleChain D b j₀ G'.level p.1
           (RealChain.recenter D (G'.actual p).1 (((G'.fam.piece p).material t).symm x)) := hadm
       simp only [hB, fsPieceArray', hadm', ↓reduceIte]
@@ -862,9 +670,9 @@ def FSPiolaSmooth' : Prop :=
     FirstSourceInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
     ∀ (x : Vec 2) (u : Vec 2 → ℝ), ContDiff ℝ (⊤ : ℕ∞) u →
-      fsLabelOp' Mn G G' W.Cc0 p t x u 0 =
+      fsLabelOp Mn G G' W.Cc0 p t x u 0 =
         ∑ d ∈ Finset.Icc 1 (Mn.N + 1 + 4 * Mn.p), ∑ I : DerivativeWord2 (d - 1),
-          orderedDerivative I u 0 • fluxCoeff (fsLabelOp' Mn G G' W.Cc0 p t x) d I 0
+          orderedDerivative I u 0 • fluxCoeff (fsLabelOp Mn G G' W.Cc0 p t x) d I 0
 
 /-- **Jet locality of the label operator at the centre**, among fields of class `C^K`,
 `K ≥ N + Dm + 4p`. -/
@@ -879,7 +687,7 @@ def FSLabelOpJet' : Prop :=
     ∀ (x : Vec 2) (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
     ∀ u₁ u₂ : Vec 2 → ℝ, ContDiff ℝ (K : ℕ∞) u₁ → ContDiff ℝ (K : ℕ∞) u₂ →
       SameJetAt K 0 u₁ u₂ →
-      fsLabelOp' Mn G G' W.Cc0 p t x u₁ 0 = fsLabelOp' Mn G G' W.Cc0 p t x u₂ 0
+      fsLabelOp Mn G G' W.Cc0 p t x u₁ 0 = fsLabelOp Mn G G' W.Cc0 p t x u₂ 0
 
 /-- **Lemma Piola-A from the smooth case and jet locality.** -/
 theorem fsPiolaOperator_of_jet' (S : FSPiolaSmooth') (J : FSLabelOpJet') : FSPiolaOperator' := by
@@ -964,30 +772,30 @@ theorem fsLabelOpJet' : FSLabelOpJet' := by
   have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hin.stage.base
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hin.stage.base hin.stage.profile
     hin.stage.band G.level
-  obtain ⟨hX, hZ⟩ := CovFluxReg.s47_floors' P Mn G G' depth CcT hin
+  obtain ⟨hX, hZ⟩ := CovFluxReg.floors' P Mn G G' depth CcT hin
   have hbv : ContDiff ℝ (⊤ : ℕ∞) (fun y => streamVel (D.Φ (G.level - 1)) t (x + y)) :=
     (((AVenhance.Infra.Construction.smoothPeriodic_streamVel (D.hΦ (G.level - 1))).smooth).comp
       (contDiff_const.prodMk contDiff_id)).comp (contDiff_const.add contDiff_id)
-  have hf := Providers.GenSem.scheduledSlots_finite D (G.level - 1) (fsCtx' G' p t x).slot (by
+  have hf := Providers.GenSem.scheduledSlots_finite D (G.level - 1) (fsCtx G' p t x).slot (by
     simpa only [Nat.sub_add_cancel hm] using hτ)
-  have hS : ∀ k, k ∈ hf.toFinset ↔ Odd k ∧ IsScheduledIn D (G.level - 1) k (fsCtx' G' p t x).slot :=
+  have hS : ∀ k, k ∈ hf.toFinset ↔ Odd k ∧ IsScheduledIn D (G.level - 1) k (fsCtx G' p t x).slot :=
     fun k => hf.mem_toFinset
-  have hΦi : ContDiff ℝ (K : ℕ∞) ((fsCtx' G' p t x).famMapInv D t) :=
-    (Providers.GenSem.contDiff_famMapInv (fsCtx' G' p t x) t).of_le (by exact_mod_cast le_top)
-  have h0 : (fsCtx' G' p t x).famMapInv D t ((fsCtx' G' p t x).famMap D t 0) = 0 :=
-    Providers.GenSem.famMapInv_famMap hζ (fsCtx' G' p t x) t 0
-  have hgj : SameJetAt K ((fsCtx' G' p t x).famMap D t 0) (u₁ ∘ (fsCtx' G' p t x).famMapInv D t)
-      (u₂ ∘ (fsCtx' G' p t x).famMapInv D t) :=
+  have hΦi : ContDiff ℝ (K : ℕ∞) ((fsCtx G' p t x).famMapInv D t) :=
+    (Providers.GenSem.contDiff_famMapInv (fsCtx G' p t x) t).of_le (by exact_mod_cast le_top)
+  have h0 : (fsCtx G' p t x).famMapInv D t ((fsCtx G' p t x).famMap D t 0) = 0 :=
+    Providers.GenSem.famMapInv_famMap hζ (fsCtx G' p t x) t 0
+  have hgj : SameJetAt K ((fsCtx G' p t x).famMap D t 0) (u₁ ∘ (fsCtx G' p t x).famMapInv D t)
+      (u₂ ∘ (fsCtx G' p t x).famMapInv D t) :=
     sameJet_comp _ K _ u₁ u₂ hΦi hu₁ hu₂ (by rw [h0]; exact hj)
   have hT := fsj_inner_triple' D hζ Mn G.level W.Cc0 W.diag hin.stage.order hτ hcc hX hZ t
-    (fsCtx' G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) hf.toFinset hS _
+    (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) hf.toFinset hS _
     hbv (ocCovariance D.α D.q D.Λ D.ζ G.level (D.κ G.level) (D.κ (G.level - 1)) Mn.anchor t) K hK
     _ _ _ (hu₁.comp hΦi) (hu₂.comp hΦi) hgj
   have hQ := covPolyQJet
     (ocCovariance D.α D.q D.Λ D.ζ G.level (D.κ G.level) (D.κ (G.level - 1)) Mn.anchor t) Mn.p _ _ _
     hT.1 hT.2.1 hT.2.2
-  unfold fsLabelOp'
-  rw [fsAlg_firstSourceFlux_eq', fsAlg_firstSourceFlux_eq', fsAlg_JH_rel' hin p t x hSS]
+  unfold fsLabelOp
+  rw [fsAlg_firstSourceFlux_eq, fsAlg_firstSourceFlux_eq, fsAlg_JH_rel hin p t x hSS]
   exact congrArg _ hQ
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation
@@ -1010,42 +818,42 @@ theorem fsPiolaSmooth' : FSPiolaSmooth' := by
     unfold liftLength
     exact (mul_pos hi.length_factor (Real.sqrt_pos.2 (mul_pos hκ
       (Construction.Stream.ocTauPP_pos hi.base)))).ne'
-  have hch : (fsCtx' G' p t x).WellSlotted := (fsAlg_ctx_adm' hin p t x).2.2.1
-  have hf := Providers.GenSem.scheduledSlots_finite D (G.level - 1) (fsCtx' G' p t x).slot (by
+  have hch : (fsCtx G' p t x).WellSlotted := (fsAlg_ctx_adm hin p t x).2.2.1
+  have hf := Providers.GenSem.scheduledSlots_finite D (G.level - 1) (fsCtx G' p t x).slot (by
     simpa only [Nat.sub_add_cancel hm] using hτ)
-  have hS : ∀ k, k ∈ hf.toFinset ↔ Odd k ∧ IsScheduledIn D (G.level - 1) k (fsCtx' G' p t x).slot :=
+  have hS : ∀ k, k ∈ hf.toFinset ↔ Odd k ∧ IsScheduledIn D (G.level - 1) k (fsCtx G' p t x).slot :=
     fun k => hf.mem_toFinset
   have hstrain : ∀ a c, ContDiff ℝ ((4 * Mn.p : ℕ) : WithTop ℕ∞)
-      (fun y => Providers.GenSem.strainAt D G.level t (fsCtx' G' p t x)
+      (fun y => Providers.GenSem.strainAt D G.level t (fsCtx G' p t x)
         ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) y a c) := by
     intro a c
     exact ((Providers.GenSem.contDiff_contextStrain_recenter D hi.profile (G.level - 1)
-      (fsCtx' G' p t x).slot t (fsCtx' G' p t x) hch _ a c).comp
-      (Providers.GenSem.contDiff_famMapInv (fsCtx' G' p t x) t)).of_le
+      (fsCtx G' p t x).slot t (fsCtx G' p t x) hch _ a c).comp
+      (Providers.GenSem.contDiff_famMapInv (fsCtx G' p t x) t)).of_le
         (WithTop.coe_le_coe.mpr le_top)
-  obtain ⟨Dord, nMax, hMax, npad, -, -, -, -, hfX, hfZ⟩ := hin.range
+  obtain ⟨Dord, nMax, hMax, npad, -, -, -, -, -, hfX, hfZ⟩ := hin.range
   have hR : 2 * Mn.p + Dm + 2 ≤ Mn.sX ∧ 2 * Mn.p + Dm + 2 ≤ Mn.sZ := by
     have := le_max_right (Mn.N + Dord) (2 * Mn.p)
     omega
   have he : ∀ (g : Vec 2 → ℝ), ContDiff ℝ (⊤ : ℕ∞) g → ∀ c,
-      fsLabelOp' Mn G G' W.Cc0 p t x g 0 c =
+      fsLabelOp Mn G G' W.Cc0 p t x g 0 c =
         Providers.GenSem.applyArr (Mn.N + 4 * Mn.p)
           (Providers.GenSem.fsArr D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) Mn.N
-            Mn.p Mn.anchor W.Cc0 hf.toFinset t (fsCtx' G' p t x)
+            Mn.p Mn.anchor W.Cc0 hf.toFinset t (fsCtx G' p t x)
             ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) c) g 0 0 := by
     intro g hg c
     have h1 := Providers.GenSem.firstSourceFlux_applyArr (b := b) (j₀ := j₀) (Dm := Dm)
       (N := Mn.N) (p := Mn.p) (s₀ := Mn.anchor) (Cc0 := W.Cc0) hi.profile hρ hi.cutoff t
-      (fsCtx' G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) hf.toFinset hS
+      (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) hf.toFinset hS
       hstrain
       (fun n _ _ k hk hA hcut => Providers.GenSem.liftRegular_of_isLiftSequence D G.level k
         hA.2.2.1 _ (W.diag k _ ((hS k).mp hk).1 hA) hR.1 hR.2 0 le_rfl n _
         (CovFluxReg.clock_mem_window D G.level k t hτ hcc hcut) 0) hg 0 c
-    unfold fsLabelOp'
+    unfold fsLabelOp
     rw [h1, Providers.GenSem.applyArr_eq_of_supp (by omega)
       (StageSuccessor.first_source_array_support hi.cutoff _ t _ _ c)]
   have key := Providers.QuietAtlas.arrOp_eq_sum_fluxCoeff (Mn.N + 4 * Mn.p) _
-    (fsLabelOp' Mn G G' W.Cc0 p t x) he hu
+    (fsLabelOp Mn G G' W.Cc0 p t x) he hu
   have hn : Mn.N + 1 + 4 * Mn.p = Mn.N + 4 * Mn.p + 1 := by ring
   rw [Providers.QuietAtlas.sum_Icc_one_eq_sum_range, hn]
   exact key
@@ -1075,7 +883,7 @@ theorem fsPiolaConstant' : FSPiolaConstant' := by
   have hζ := hin.stage.profile
   have hκ := hin.stage.band
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκ G.level
-  unfold fluxCoeff fsLabelOp'
+  unfold fluxCoeff fsLabelOp
   have h1 : (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) = fun _ => 1 := by
     funext Y
     simp
@@ -1093,7 +901,7 @@ open CovarianceTransport
 theorem fsDiagSmooth' : FSDiagSmooth' := by
   intro hr _ _ _ _ _ _ D Dm b j₀ P Mn G G' depth CcT hin W p t hp x T hT v ℓ x' j n h2 hn k hk hc
   have hi := hin.stage
-  obtain ⟨h1, hj0, hL'⟩ := fsAlg_level_pos' hin
+  obtain ⟨h1, hj0, hL'⟩ := fsAlg_level_pos hin
   have hL : G.level = G'.level + 1 := by have := hi.level; omega
   have hnat : G'.IsNatural Mn.M := hin.successor.2.2.2.1
   have hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
@@ -1105,7 +913,7 @@ theorem fsDiagSmooth' : FSDiagSmooth' := by
     unfold liftLength
     exact (mul_pos hi.length_factor (Real.sqrt_pos.2 (mul_pos hκ
       (Construction.Stream.ocTauPP_pos hi.base)))).ne'
-  have hctx := fsAlg_ctx_native' hin p t x
+  have hctx := fsAlg_ctx_native hin p t x
   have hsymm : ((G'.fam.piece p).material t).symm x =
       D.flowOf (G'.level - 1) (D.slotAnchor G'.level p.1) x t :=
     congrFun (tc_material_symm hnat p t) x
@@ -1120,7 +928,7 @@ theorem fsDiagSmooth' : FSDiagSmooth' := by
   rw [hctx, hsymm]
   simp only [key.1, ↓reduceIte]
   rw [key.2]
-  exact (fsd_hilbert_pulse' hin W t hk hc T hT n v ℓ (x + x') j).symm
+  exact (fsd_hilbert_pulse hin W t hk hc T hT n v ℓ (x + x') j).symm
 
 /-- **The per-pulse identity** (sub-step Diagonal). -/
 theorem fsDiagTerm' : FSDiagTerm' := fsDiagTerm_of_steps' fsDiagSmooth' fsDiagJetL' fsDiagJetR'
