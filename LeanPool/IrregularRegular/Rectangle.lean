@@ -39,16 +39,22 @@ theorem threshold_rectangle (s a b : ℕ) (hs : 1 ≤ s) (hab : a ≤ b) (hb : b
       intro u v hu hv
       rw [abs_le] at hu hv
       simp only [Bool.false_eq_true, ↓reduceIte]
-      refine ⟨by linarith, by linarith, by linarith, ?_, by linarith⟩
-      rw [abs_of_nonneg (by linarith : 0 ≤ u), abs_of_nonneg (by linarith : 0 ≤ v)]
-      linarith
+      refine ⟨?_, ?_, ?_, ?absolute, ?_⟩
+      case absolute =>
+        rw [abs_of_nonneg (by linarith only [hu.1, hu.2] : 0 ≤ u),
+          abs_of_nonneg (by linarith only [hv.1, hv.2] : 0 ≤ v)]
+        linarith only [hu.1, hu.2, hv.1, hv.2]
+      all_goals linarith only [hrab, hrb, hra, hsr, hS, hu.1, hu.2, hv.1, hv.2]
     · refine ⟨1 / 2, 3 / 4, ?_⟩
       intro u v hu hv
       rw [abs_le] at hu hv
       simp only [↓reduceIte]
-      refine ⟨by linarith, by linarith, by linarith, ?_, by linarith⟩
-      rw [abs_of_nonneg (by linarith : 0 ≤ u), abs_of_nonneg (by linarith : 0 ≤ v)]
-      linarith
+      refine ⟨?_, ?_, ?_, ?absolute, ?_⟩
+      case absolute =>
+        rw [abs_of_nonneg (by linarith only [hu.1, hu.2] : 0 ≤ u),
+          abs_of_nonneg (by linarith only [hv.1, hv.2] : 0 ≤ v)]
+        linarith only [hu.1, hu.2, hv.1, hv.2]
+      all_goals linarith only [hrab, hrb, hra, hsr, hS, hu.1, hu.2, hv.1, hv.2]
   · have hS : (a : ℝ) + b = s := by exact_mod_cast hsum
     by_cases ha : a = 0
     · have hA : (a : ℝ) = 0 := by exact_mod_cast ha
@@ -58,31 +64,43 @@ theorem threshold_rectangle (s a b : ℕ) (hs : 1 ≤ s) (hab : a ≤ b) (hb : b
         intro u v hu hv
         rw [abs_le] at hu hv
         simp only [Bool.false_eq_true, ↓reduceIte]
-        refine ⟨by linarith, by linarith, by linarith, ?_, by linarith⟩
-        rw [abs_of_nonneg (by linarith : 0 ≤ u), abs_of_nonpos (by linarith : v ≤ 0)]
-        linarith
+        refine ⟨?_, ?_, ?_, ?absolute, ?_⟩
+        case absolute =>
+          rw [abs_of_nonneg (by linarith only [hu.1, hu.2] : 0 ≤ u),
+            abs_of_nonpos (by linarith only [hv.1, hv.2] : v ≤ 0)]
+          linarith only [hu.1, hu.2, hv.1, hv.2]
+        all_goals linarith only [hrab, hrb, hra, hsr, hS, hA, hB, hu.1, hu.2, hv.1, hv.2]
       · refine ⟨1 / 2, -1 / 4, ?_⟩
         intro u v hu hv
         rw [abs_le] at hu hv
         simp only [↓reduceIte]
-        refine ⟨by linarith, by linarith, by linarith, ?_, by linarith⟩
-        rw [abs_of_nonneg (by linarith : 0 ≤ u), abs_of_nonpos (by linarith : v ≤ 0)]
-        linarith
+        refine ⟨?_, ?_, ?_, ?absolute, ?_⟩
+        case absolute =>
+          rw [abs_of_nonneg (by linarith only [hu.1, hu.2] : 0 ≤ u),
+            abs_of_nonpos (by linarith only [hv.1, hv.2] : v ≤ 0)]
+          linarith only [hu.1, hu.2, hv.1, hv.2]
+        all_goals linarith only [hrab, hrb, hra, hsr, hS, hA, hB, hu.1, hu.2, hv.1, hv.2]
     · have hA : (1 : ℝ) ≤ a := by exact_mod_cast (show 1 ≤ a by omega)
       cases present
       · refine ⟨-1 / 2, 1 / 4, ?_⟩
         intro u v hu hv
         rw [abs_le] at hu hv
         simp only [Bool.false_eq_true, ↓reduceIte]
-        refine ⟨by linarith, by linarith, by linarith, ?_, by linarith⟩
-        rw [abs_of_nonpos (by linarith : u ≤ 0), abs_of_nonneg (by linarith : 0 ≤ v)]
-        linarith
+        refine ⟨?_, ?_, ?_, ?absolute, ?_⟩
+        case absolute =>
+          rw [abs_of_nonpos (by linarith only [hu.1, hu.2] : u ≤ 0),
+            abs_of_nonneg (by linarith only [hv.1, hv.2] : 0 ≤ v)]
+          linarith only [hu.1, hu.2, hv.1, hv.2]
+        all_goals linarith only [hrab, hrb, hra, hsr, hS, hA, hu.1, hu.2, hv.1, hv.2]
       · refine ⟨1 / 4, 1 / 2, ?_⟩
         intro u v hu hv
         rw [abs_le] at hu hv
         simp only [↓reduceIte]
-        refine ⟨by linarith, by linarith, by linarith, ?_, by linarith⟩
-        rw [abs_of_nonneg (by linarith : 0 ≤ u), abs_of_nonneg (by linarith : 0 ≤ v)]
-        linarith
+        refine ⟨?_, ?_, ?_, ?absolute, ?_⟩
+        case absolute =>
+          rw [abs_of_nonneg (by linarith only [hu.1, hu.2] : 0 ≤ u),
+            abs_of_nonneg (by linarith only [hv.1, hv.2] : 0 ≤ v)]
+          linarith only [hu.1, hu.2, hv.1, hv.2]
+        all_goals linarith only [hrab, hrb, hra, hsr, hS, hA, hu.1, hu.2, hv.1, hv.2]
 
 end IrregularRegular
