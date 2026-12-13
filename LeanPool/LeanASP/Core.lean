@@ -145,9 +145,12 @@ def Program.headAtoms (P : Program α) : List α := (P.map Rule.head).eraseDups
 def Program.factAtoms (P : Program α) : List α :=
   ((P.filter (fun r => r.pos.isEmpty && r.neg.isEmpty)).map Rule.head).eraseDups
 
+/-- Heads outside a supplied set of already fixed atoms. -/
+def Program.headsOutside (P : Program α) (fixed : Interp α) : Interp α :=
+  P.headAtoms.filter (fun a => decide (a ∉ fixed))
+
 /-- Heads that are not already forced by a fact — the only real choices. -/
-def Program.openAtoms (P : Program α) : List α :=
-  P.headAtoms.filter (fun a => decide (a ∉ P.factAtoms))
+def Program.openAtoms (P : Program α) : List α := P.headsOutside P.factAtoms
 
 /-- Stability, decided through `leastModelFast`. -/
 def IsStableModelFast (P : Program α) (I : Interp α) : Prop :=
@@ -161,6 +164,7 @@ instance (P : Program α) (I : Interp α) : Decidable (IsStableModelFast P I) :=
     most atoms are facts or body-only, so this is `2^{|open heads|}` instead
     of `2^{|atoms|}`. Proved equivalent to `stableModels` in `Theorems.lean`. -/
 def Program.stableModelsFast (P : Program α) : List (Interp α) :=
-  ((List.allSubsets P.openAtoms).map (P.factAtoms ++ ·)).filter (IsStableModelFast P ·)
+  let fixed := P.factAtoms
+  ((List.allSubsets (P.headsOutside fixed)).map (fixed ++ ·)).filter (IsStableModelFast P ·)
 
 end LeanASP

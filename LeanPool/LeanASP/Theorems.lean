@@ -414,22 +414,7 @@ theorem stable_supported {P : Program α} {I : Interp α}
   have hFwd : x ∈ leastModel (reduct P I) := by
     have := (List.all_eq_true.mp hS.1) x hx
     simpa using this
-  have hxR : x ∈ (reduct P I).atoms :=
-    stepIter_subset_atoms (reduct P I) _ hFwd
-  -- atoms of reduct ⊆ atoms of P (heads/pos preserved; neg stripped).
-  unfold Program.atoms at hxR ⊢
-  rw [List.mem_flatMap] at hxR
-  rcases hxR with ⟨r', hr', hxr'⟩
-  rcases (mem_reduct_iff P I r').mp hr' with ⟨r, hr, _, heq⟩
-  rw [List.mem_flatMap]
-  refine ⟨r, hr, ?_⟩
-  -- Inside r', the atom list is `head :: pos ++ []`; inside r, `head :: pos ++ neg`.
-  rw [heq] at hxr'
-  rcases List.mem_cons.mp hxr' with hxH | hxRest
-  · exact List.mem_cons.mpr (.inl hxH)
-  · rcases List.mem_append.mp hxRest with hpos | hneg
-    · exact List.mem_cons.mpr (.inr (List.mem_append.mpr (.inl hpos)))
-    · cases hneg
+  exact atoms_reduct_subset P I (stepIter_subset_atoms (reduct P I) _ hFwd)
 
 /-! ## Soundness of `stableModels`: every enumerated `I` is stable. -/
 
@@ -801,23 +786,17 @@ theorem stableModelsFast_complete (P : Program α) {I : Interp α}
     exact List.mem_filter.mpr ⟨hheads x hxI, hxF⟩
   obtain ⟨K, hKmem, hKeq⟩ := exists_mem_allSubsets P.openAtoms _ hopen
   obtain ⟨hK₁, hK₂⟩ := (equiv_iff _ K).mp hKeq
-  refine ⟨P.factAtoms ++ K, (mem_stableModelsFast_iff P _).mpr
-    ⟨List.mem_map.mpr ⟨K, hKmem, rfl⟩, isStableModel_congr ?_ hS⟩, ?_⟩ <;>
+  have hequiv : Interp.equiv I (P.factAtoms ++ K) = true := by
     refine (equiv_iff I (P.factAtoms ++ K)).mpr ⟨fun x hx => ?_, fun x hx => ?_⟩
-  · by_cases hxF : x ∈ P.factAtoms
-    · exact List.mem_append.mpr (.inl hxF)
-    · exact List.mem_append.mpr (.inr
-        (hK₁ x (List.mem_filter.mpr ⟨hx, decide_eq_true hxF⟩)))
-  · rcases List.mem_append.mp hx with h | h
-    · exact hfacts x h
-    · exact (List.mem_filter.mp (hK₂ x h)).1
-  · by_cases hxF : x ∈ P.factAtoms
-    · exact List.mem_append.mpr (.inl hxF)
-    · exact List.mem_append.mpr (.inr
-        (hK₁ x (List.mem_filter.mpr ⟨hx, decide_eq_true hxF⟩)))
-  · rcases List.mem_append.mp hx with h | h
-    · exact hfacts x h
-    · exact (List.mem_filter.mp (hK₂ x h)).1
+    · by_cases hxF : x ∈ P.factAtoms
+      · exact List.mem_append.mpr (.inl hxF)
+      · exact List.mem_append.mpr (.inr
+          (hK₁ x (List.mem_filter.mpr ⟨hx, decide_eq_true hxF⟩)))
+    · rcases List.mem_append.mp hx with h | h
+      · exact hfacts x h
+      · exact (List.mem_filter.mp (hK₂ x h)).1
+  exact ⟨P.factAtoms ++ K, (mem_stableModelsFast_iff P _).mpr
+    ⟨List.mem_map.mpr ⟨K, hKmem, rfl⟩, isStableModel_congr hequiv hS⟩, hequiv⟩
 
 theorem stableModelsFast_correct (P : Program α) (I : Interp α) :
     (∃ J ∈ P.stableModelsFast, Interp.equiv I J = true) ↔ IsStableModel P I := by

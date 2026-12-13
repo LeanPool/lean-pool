@@ -44,7 +44,10 @@ main_results:
     informal: Equilibrium models of the propositional translation are exactly the stable models of the program.
     source_ref: Higuera Ruiz, section 3, Pearce equilibrium characterization.
   - declaration: LeanASP.stronglyEquiv_iff_htEquiv
-    informal: Two propositional theories have the same equilibrium models under all common extensions exactly when they have the same here-and-there models.
+    informal: >-
+      Two finite propositional theories have the same finite equilibrium models
+      under every finite common extension exactly when they have the same
+      here-and-there models with finitely many true atoms in each world.
     source_ref: Higuera Ruiz, section 3, Lifschitz–Pearce–Valverde theorem.
   - declaration: LeanASP.splitting_theorem
     informal: Stability of a normal program relative to a splitting set decomposes into stability of the bottom and stability of the partially evaluated top.

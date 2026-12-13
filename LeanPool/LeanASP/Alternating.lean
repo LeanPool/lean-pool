@@ -138,14 +138,20 @@ searching. -/
 /-- Atoms fixed true before the search: derived by propagation, or facts. -/
 def Program.wfFixed (P : Program α) : Interp α := (P.wfLowerC ++ P.factAtoms).eraseDups
 
+/-- Heads within an upper bound that have not been fixed true. -/
+def Program.headsInWindow (P : Program α) (upper fixed : Interp α) : Interp α :=
+  (P.headAtoms.filter (fun a => decide (a ∈ upper ∧ a ∉ fixed))).eraseDups
+
 /-- The atoms left undecided: heads that propagation neither forces nor rules
     out. -/
-def Program.wfOpen (P : Program α) : Interp α :=
-  (P.headAtoms.filter (fun a => decide (a ∈ P.wfUpperC ∧ a ∉ P.wfFixed))).eraseDups
+def Program.wfOpen (P : Program α) : Interp α := P.headsInWindow P.wfUpperC P.wfFixed
 
 /-- Enumerate the stable models inside that window. -/
 def Program.stableModelsWF (P : Program α) : List (Interp α) :=
-  ((List.allSubsets P.wfOpen).map (P.wfFixed ++ ·)).filter (IsStableModelFast P ·)
+  let lower := P.wfLowerC
+  let fixed := (lower ++ P.factAtoms).eraseDups
+  let openAtoms := P.headsInWindow (gamma P lower) fixed
+  ((List.allSubsets openAtoms).map (fixed ++ ·)).filter (IsStableModelFast P ·)
 
 theorem mem_stableModelsWF_iff (P : Program α) (I : Interp α) :
     I ∈ P.stableModelsWF ↔
@@ -204,7 +210,9 @@ forces true, and the heads it rules out. -/
 
 /-- `(true atoms, false atoms)` after propagation. -/
 def Program.wellFounded (P : Program α) : Interp α × Interp α :=
-  (P.wfLowerC, P.headAtoms.filter (fun a => decide (a ∉ P.wfUpperC)))
+  let lower := P.wfLowerC
+  let upper := gamma P lower
+  (lower, P.headAtoms.filter (fun a => decide (a ∉ upper)))
 
 theorem wellFounded_sound {P : Program α} {I : Interp α} (hS : IsStableModel P I) :
     (∀ x ∈ P.wellFounded.1, x ∈ I) ∧ (∀ x ∈ P.wellFounded.2, x ∉ I) := by
