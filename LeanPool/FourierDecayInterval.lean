@@ -47,16 +47,17 @@ The integration-by-parts steps are library results: Mathlib's
 `AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul` (for the Lipschitz step) and
 `intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt` (for the identity
 `integral_mul_cexp_eq_of_hasDerivWithinAt`, which is only a helper here). What is added are the
-two bounds above, at every real frequency and with explicit endpoint constants:
+two bounds above, at every nonzero real frequency and with explicit endpoint constants:
 
 * Tau Ceti's `TauCeti.fourierCoeffOn_ae_derivative` gives the same integration by parts for
   absolutely continuous functions, but only at the frequencies `2πn / (b - a)` of
   `fourierCoeffOn` and as an identity, not a bound.
 * Mathlib's `Real.one_add_pow_mul_norm_fourier_le` and Tau Ceti's
-  `TauCeti.pow_mul_norm_fourier_le_integral_norm_iteratedFDeriv` bound the Fourier transform of a
-  function that is `C^N` on all of `ℝ`. The zero extension of `h` from `[a, b]` is in general only
-  `C^{p-1}` (its `p`-th derivative jumps at `a` and `b`), so these give the rate `|ω|^{-(p-1)}`;
-  here the endpoint terms of `h^{(p)}` and its Lipschitz constant give `|ω|^{-(p+1)}`.
+  `TauCeti.pow_mul_norm_fourier_le_integral_norm_iteratedFDeriv` are whole-line estimates.
+  Mathlib assumes global `C^N` regularity. Tau Ceti assumes differentiability below order `N`
+  and integrability through order `N`. For `p ≥ 1`, the zero extension need not be `C^p`
+  when the `p`-th derivative does not vanish at an endpoint. The interval-local hypotheses
+  here suffice for the `|ω|^{-(p+1)}` bound with explicit endpoint constants.
 
 ## References
 
@@ -232,10 +233,9 @@ theorem norm_integral_mul_cexp_eq_iteratedDerivWithin {p : ℕ} {h : ℝ → ℝ
 `[a, b]` and `h^{(k)}(a) = h^{(k)}(b) = 0` for `k < p`, then for every nonzero real frequency `ω`,
 `‖∫_a^b h(y) e^{iωy} dy‖ ≤ 2 (|h^{(p)}(a)| + |h^{(p)}(b)| + K (b - a)) / |ω|^{p+1}`.
 
-Mathlib's `Real.one_add_pow_mul_norm_fourier_le` and Tau Ceti's
-`TauCeti.pow_mul_norm_fourier_le_integral_norm_iteratedFDeriv` need `C^N` on all of `ℝ`; the zero
-extension of `h` is only `C^{p-1}`, so they give the rate `|ω|^{-(p-1)}`. The endpoint terms of
-`h^{(p)}` and its Lipschitz constant give the rate `|ω|^{-(p+1)}` with an explicit constant. -/
+The whole-line decay estimates in Mathlib and Tau Ceti require derivatives on all of `ℝ`.
+For `p ≥ 1`, a nonzero `p`-th derivative at an endpoint can prevent the zero extension from
+being `C^p`. This bound uses derivatives within the interval and includes the endpoint terms. -/
 theorem norm_integral_mul_cexp_le_of_contDiffOn {p : ℕ} {h : ℝ → ℝ} {K : ℝ≥0} (hab : a < b)
     (hc : ContDiffOn ℝ p h (Icc a b))
     (hK : LipschitzOnWith K (iteratedDerivWithin p h (Icc a b)) (Icc a b))

@@ -6,9 +6,9 @@ summary: >-
   nonzero real frequency ω. If h is Lipschitz on [a, b], the integral is O(1/|ω|). If
   a < b, h is C^p on [a, b], its p-th derivative within [a, b] is Lipschitz, and its
   derivatives within [a, b] of order below p vanish at both ends, the integral is
-  O(|ω|^-(p+1)). Mathlib and Tau Ceti have the integration-by-parts identities and
-  Fourier decay for functions that are C^N on all of ℝ; the zero extension of such an h
-  is only C^(p-1), so they give at best the rate |ω|^-(p-1).
+  O(|ω|^-(p+1)). The whole-line Fourier decay estimates in Mathlib and Tau Ceti
+  require global derivatives. For p ≥ 1, the zero extension need not be C^p
+  when the p-th derivative does not vanish at an endpoint.
 branch: harmonic analysis
 entry_module: LeanPool.FourierDecayInterval
 authors:
