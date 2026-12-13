@@ -8,6 +8,8 @@ module
 public import LeanPool.EastinKnill.Logical
 public import LeanPool.EastinKnill.Blocks
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # The Eastin–Knill theorem for transversal quantum gates
 

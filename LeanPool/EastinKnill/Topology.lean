@@ -9,6 +9,8 @@ public import LeanPool.EastinKnill.PiKron
 public import Mathlib.Topology.Algebra.Star.Unitary
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # The groups of transversal and logical gates
 

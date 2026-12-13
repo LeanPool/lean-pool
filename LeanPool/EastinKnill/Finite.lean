@@ -8,6 +8,8 @@ module
 public import LeanPool.EastinKnill.NearIdentity
 public import LeanPool.EastinKnill.Topology
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # Finitely many logical transversal gates, up to phase
 

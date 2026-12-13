@@ -7,6 +7,8 @@ module
 
 public import LeanPool.EastinKnill.NotUniversal
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # Several code blocks: Eastin and Knill's Corollary 1
 

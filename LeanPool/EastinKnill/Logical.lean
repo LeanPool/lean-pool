@@ -7,6 +7,8 @@ module
 
 public import LeanPool.EastinKnill.PiKron
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # Logical gates
 

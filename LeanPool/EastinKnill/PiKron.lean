@@ -8,6 +8,8 @@ module
 public import LeanPool.EastinKnill.Defs
 public import Mathlib.Topology.Instances.Matrix
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # Tensor products of site operators
 

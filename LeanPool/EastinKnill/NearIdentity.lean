@@ -10,6 +10,8 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Connected
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # Transversal gates near the identity act on the code as a phase
 

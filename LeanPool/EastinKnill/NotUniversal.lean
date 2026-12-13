@@ -8,6 +8,8 @@ module
 public import LeanPool.EastinKnill.Finite
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
+-- Modified by Lean Pool contributors for this port.
+
 /-!
 # The Eastin–Knill theorem: transversal gates are not universal
 
