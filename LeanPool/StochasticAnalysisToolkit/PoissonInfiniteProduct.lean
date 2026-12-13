@@ -14,9 +14,9 @@ public import Mathlib.Probability.StrongLaw
 /-!
 # Equivalence and singularity of infinite products of Poisson laws
 
-Laws of sequences of independent Poisson counts, `⊗_i Po(m_i)` on `ℕ → ℕ`, are either equivalent
-or mutually singular (Kakutani's dichotomy). This file proves the two cases that arise when the
-intensities are changed by factors `φ_i`:
+Kakutani's dichotomy gives equivalence or mutual singularity for products with equivalent
+coordinate laws, including Poisson laws with positive rates. Here we study laws of independent
+counts on `ℕ → ℕ` when the rates are multiplied by factors `φ_i`.
 
 ## Main results
 
@@ -24,11 +24,13 @@ intensities are changed by factors `φ_i`:
   `φ ≠ 1`, the laws `⊗ Po(m)` and `⊗ Po(φ m)` are mutually singular. The strong law of large
   numbers (`ae_tendsto_avg_infinitePi`) separates them through the empirical mean.
 * `ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity` and
-  `infinitePi_poissonMeasure_equivalent`: if `φ_i = 1` outside a finite set `I`, then
+  `infinitePi_poissonMeasure_equivalent`: for positive base rates `m_i`, if `φ_i = 1` outside a
+  finite set `I`, then
   `⊗ Po(φ_i m_i)` has density `∏_{i ∈ I} dPo(φ_i m_i)/dPo(m_i)(ω_i)` with respect to
   `⊗ Po(m_i)`, and for positive factors the two laws are equivalent.
 * `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`: if the intensities and the factors
-  are eventually constant, equal to `m₀` and `g`, the laws are equivalent iff `g = 1`.
+  are eventually constant, equal to `m₀` and `g`, with all rates and factors positive, the
+  laws are equivalent iff `g = 1`.
 
 ## References
 
@@ -172,14 +174,7 @@ theorem infinitePi_map_add_right {X : Type*} [MeasurableSpace X] (μ : ℕ → M
     [∀ i, IsProbabilityMeasure (μ i)] (K : ℕ) :
     (Measure.infinitePi μ).map (fun ω i ↦ ω (i + K)) =
       Measure.infinitePi (fun i ↦ μ (i + K)) := by
-  refine Measure.eq_infinitePi _ fun s t ht ↦ ?_
-  rw [Measure.map_apply (by fun_prop) (.pi s.countable_toSet fun _ _ ↦ ht _)]
-  have : (fun (ω : ℕ → X) i ↦ ω (i + K)) ⁻¹' ((s : Set ℕ).pi t) =
-      ((s.map (addRightEmbedding K) : Finset ℕ) : Set ℕ).pi (fun j ↦ t (j - K)) := by
-    ext ω
-    simp
-  rw [this, Measure.infinitePi_pi _ (fun i _ ↦ ht _), prod_map]
-  simp
+  exact Measure.map_infinitePi_infinitePi_of_inj (P := μ) (addRightEmbedding K).injective
 
 /-- **Equivalence criterion for eventually constant intensities.** If `m i = m₀` and `φ i = g`
 for every `i ≥ K`, with `m i ≠ 0` and `φ i > 0` for every `i`, then `⊗ Po(φ_i m_i)` and

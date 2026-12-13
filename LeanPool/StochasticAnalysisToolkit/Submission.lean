@@ -6,7 +6,6 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
-public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinLyapunov
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
@@ -315,15 +314,6 @@ public theorem problem_ouSemigroup_grad_eq_resample :
       ouSemigroup p t (grad p a F) =
         Real.exp (-t) • resample p (univ.erase a) t (grad p a F) :=
   _root_.ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
-
-public theorem problem_abs_expect_sum_sub_integral_gaussianReal_le_three :
-    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)]
-      {p : ∀ i, Ω i → ℝ} (_hp : IsProbWeights p) {X : ∀ a, Ω a → ℝ}
-      (_hX : ∀ a, ∑ y, p a y * X a y = 0) (_hσ : ∑ a, ∑ y, p a y * X a y ^ 2 = 1)
-      {h : ℝ → ℝ} (_hh : LipschitzWith 1 h),
-      |expect p (fun x => h (∑ a, X a (x a))) - ∫ z, h z ∂gaussianReal 0 1| ≤
-        3 * ∑ a, ∑ y, p a y * |X a y| ^ 3 :=
-  _root_.ProbabilityTheory.DiscreteMalliavin.abs_expect_sum_sub_integral_gaussianReal_le_three
 
 public theorem problem_mutuallySingular_infinitePi_poissonMeasure :
     ∀ {m φ : ℝ≥0} (_hm : 0 < m) (_hφ : φ ≠ 1),
