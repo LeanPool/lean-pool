@@ -188,14 +188,14 @@ private theorem fiberPattern_prob {V : Type*} [Fintype V] [DecidableEq V]
   simp only [pow_add, ← show p = (y - x) / (1 - x) from rfl, mul_assoc]
 
 /-- The ordered erased-degree event at fixed endpoint labels. -/
-def orderedFiber {V : Type*} [DecidableEq V] (S T : Finset V) (x y : ℝ) (a b : ℕ) :
+def orderedFiber {V : Type*} (S T : Finset V) (x y : ℝ) (a b : ℕ) :
     Set (V → ℝ) := {z | (blockHits S {r | 1 ≤ x + r} z).card = a ∧
       (blockHits T {r | 1 ≤ y + r} z).card = b}
 
 /-- On every fiber in the rectangle from Lemma 3.3, the two erased degrees
 have joint mass bounded below by an absolute constant times `(s+1)⁻²`. -/
 theorem orderedFiber_bound : ∃ γ : ℝ, 0 < γ ∧
-    ∀ {V : Type*} [Fintype V] [DecidableEq V] (S T : Finset V) (s a b : ℕ),
+    ∀ {V : Type*} [Fintype V] (S T : Finset V) (s a b : ℕ),
       S.card = s → T.card = s → 1 ≤ s → a ≤ b → b ≤ s → (a + b = s - 1 ∨ a + b = s) →
       ∀ x y : ℝ, (3 / 16 : ℝ) / (s : ℝ) ≤ x → (3 / 16 : ℝ) / (s : ℝ) ≤ y - x →
         (3 / 16 : ℝ) / (s : ℝ) ≤ 1 - y → |(s : ℝ) * x - a|+|(s : ℝ) * y - b| ≤ 2 →
@@ -203,7 +203,7 @@ theorem orderedFiber_bound : ∃ γ : ℝ, 0 < γ ∧
   obtain ⟨γ₁, hγ₁, hbin⟩ := binomial_mass_near_mean (3 / 16) 2 (by norm_num)
   obtain ⟨γ₂, hγ₂, hconv⟩ := threshold_convolution_bound
   refine ⟨γ₁ * γ₂, mul_pos hγ₁ hγ₂, ?_⟩
-  intro V _ _ S T s a b hS hT hs hab hb hsum x y hx hxy hy hdist
+  intro V _ S T s a b hS hT hs hab hb hsum x y hx hxy hy hdist
   classical
   let C := S ∩ T
   let P := S \ T

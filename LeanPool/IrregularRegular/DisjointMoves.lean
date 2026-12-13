@@ -22,10 +22,15 @@ namespace IrregularRegular
 
 /-- An oriented presentation of a signed edge request. `present` is true for deletion. -/
 structure SignedMove (V : Type*) where
+  /-- The first endpoint of the proposed edge. -/
   u : V
+  /-- The second endpoint of the proposed edge. -/
   v : V
+  /-- The first requested degree with the edge excluded. -/
   a : ℕ
+  /-- The second requested degree with the edge excluded. -/
   b : ℕ
+  /-- Whether the edge is present before the move. -/
   present : Bool
 
 /-- The unordered pair of vertices of a move. -/

@@ -15,12 +15,10 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
-universe u
-
 open IrregularRegular
 
 /-- Every admissible almost-uniform degree histogram is realized by a spanning subgraph. -/
-public theorem exact_histogram : ∀ (ε : ℝ), 0 < ε → ∃ N : ℕ,
+public theorem exact_histogram.{u} : ∀ (ε : ℝ), 0 < ε → ∃ N : ℕ,
     ∀ (V : Type u) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ),
       N ≤ Fintype.card V → 2 ≤ d →
       (d : ℝ) ≤ (Fintype.card V : ℝ) ^ ((1 : ℝ) / 12 - ε) →
@@ -31,7 +29,7 @@ public theorem exact_histogram : ∀ (ε : ℝ), 0 < ε → ∃ N : ℕ,
   sorry
 
 /-- Some spanning subgraph has every degree class within one of the mean. -/
-public theorem histogram_within_one : ∀ (ε : ℝ), 0 < ε → ∃ N : ℕ,
+public theorem histogram_within_one.{u} : ∀ (ε : ℝ), 0 < ε → ∃ N : ℕ,
     ∀ (V : Type u) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ),
       N ≤ Fintype.card V → 2 ≤ d →
       (d : ℝ) ≤ (Fintype.card V : ℝ) ^ ((1 : ℝ) / 12 - ε) →

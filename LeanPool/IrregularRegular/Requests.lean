@@ -22,8 +22,11 @@ namespace IrregularRegular
 
 /-- The degrees after ignoring the edge, and whether the edge is to be deleted. -/
 structure Request where
+  /-- The first requested endpoint degree with the edge excluded. -/
   a : ℕ
+  /-- The second requested endpoint degree with the edge excluded. -/
   b : ℕ
+  /-- Whether to delete the edge. A false value requests insertion. -/
   delete : Bool
   deriving DecidableEq
 
