@@ -616,8 +616,8 @@ def checkReg4bLeafWith
         let pdHi := (B.add (B.mul (B.sub B.one dhB) p0b) (B.mul dhB p1b)).upperBall
         let p1dLo := (B.add (B.mul dhB p0a) (B.mul (B.sub B.one dhB) p1a)).lowerBall
         let p1dHi := (B.add (B.mul dhB p0b) (B.mul (B.sub B.one dhB) p1b)).upperBall
-        let gpPd := derivatives pdLo pdHi
-        let gpP1d := derivatives p1dLo p1dHi
+        let gpPd := GDerivSafe pdLo pdHi
+        let gpP1d := GDerivSafe p1dLo p1dHi
         let gp0 := derivatives p0a p0b
         let gp1 := derivatives p1a p1b
         let dF0Direct := B.div (B.sub (B.add (B.mul (B.sub B.one dhB) gpPd) (B.mul dhB gpP1d)) gp0)
