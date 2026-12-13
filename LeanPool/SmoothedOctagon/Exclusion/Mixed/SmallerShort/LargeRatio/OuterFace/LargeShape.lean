@@ -8,7 +8,7 @@ Authors: The-Anh Vu-Le
 
 module
 
-public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.LargeShape.Circuit
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.SignChange
 
 /-!
@@ -34,49 +34,6 @@ nonpositive higher coefficients, and positive values at `Y = 0, 33/5`.
 @[expose] public section
 
 namespace SmoothedOctagon
-
-/-- **The four-term cubic identity**: a cubic positive at both ends, with positive
-inner control values `f(p) + (q - p)f'(p)/3`, `f(q) - (q - p)f'(q)/3`, is positive on `[p, q]`. -/
-theorem lgr_cubic_pos {m0 m1 m2 m3 p q y : ℝ} (hpq : p < q) (hpy : p ≤ y) (hyq : y ≤ q)
-    (h0 : 0 < m0 + m1 * p + m2 * p ^ 2 + m3 * p ^ 3)
-    (h1 : 0 < m0 + m1 * p + m2 * p ^ 2 + m3 * p ^ 3 +
-      (q - p) / 3 * (m1 + 2 * m2 * p + 3 * m3 * p ^ 2))
-    (h2 : 0 < m0 + m1 * q + m2 * q ^ 2 + m3 * q ^ 3 -
-      (q - p) / 3 * (m1 + 2 * m2 * q + 3 * m3 * q ^ 2))
-    (h3 : 0 < m0 + m1 * q + m2 * q ^ 2 + m3 * q ^ 3) :
-    0 < m0 + m1 * y + m2 * y ^ 2 + m3 * y ^ 3 := by
-  have e : (q - p) ^ 3 * (m0 + m1 * y + m2 * y ^ 2 + m3 * y ^ 3) =
-      (q - y) ^ 3 * (m0 + m1 * p + m2 * p ^ 2 + m3 * p ^ 3) +
-      3 * (y - p) * (q - y) ^ 2 * (m0 + m1 * p + m2 * p ^ 2 + m3 * p ^ 3 +
-        (q - p) / 3 * (m1 + 2 * m2 * p + 3 * m3 * p ^ 2)) +
-      3 * (y - p) ^ 2 * (q - y) * (m0 + m1 * q + m2 * q ^ 2 + m3 * q ^ 3 -
-        (q - p) / 3 * (m1 + 2 * m2 * q + 3 * m3 * q ^ 2)) +
-      (y - p) ^ 3 * (m0 + m1 * q + m2 * q ^ 2 + m3 * q ^ 3) := by ring
-  have hqp' : 0 < q - p := by linarith
-  have hqp : 0 < (q - p) ^ 3 := by positivity
-  have hpos : 0 < (q - p) ^ 3 * (m0 + m1 * y + m2 * y ^ 2 + m3 * y ^ 3) := by
-    rw [e]
-    have t1 : 0 ≤ 3 * (y - p) * (q - y) ^ 2 * (m0 + m1 * p + m2 * p ^ 2 + m3 * p ^ 3 +
-        (q - p) / 3 * (m1 + 2 * m2 * p + 3 * m3 * p ^ 2)) :=
-      mul_nonneg (mul_nonneg (by linarith) (by positivity)) h1.le
-    have t2 : 0 ≤ 3 * (y - p) ^ 2 * (q - y) * (m0 + m1 * q + m2 * q ^ 2 + m3 * q ^ 3 -
-        (q - p) / 3 * (m1 + 2 * m2 * q + 3 * m3 * q ^ 2)) :=
-      mul_nonneg (mul_nonneg (by positivity) (by linarith)) h2.le
-    rcases eq_or_lt_of_le hyq with hy | hy
-    · subst hy
-      have : 0 < (y - p) ^ 3 * (m0 + m1 * y + m2 * y ^ 2 + m3 * y ^ 3) := by
-        have : 0 < y - p := by linarith
-        positivity
-      have : 0 ≤ (y - y) ^ 3 * (m0 + m1 * p + m2 * p ^ 2 + m3 * p ^ 3) := by simp
-      linarith
-    · have : 0 < (q - y) ^ 3 * (m0 + m1 * p + m2 * p ^ 2 + m3 * p ^ 3) := by
-        have : 0 < q - y := by linarith
-        positivity
-      have : 0 ≤ (y - p) ^ 3 * (m0 + m1 * q + m2 * q ^ 2 + m3 * q ^ 3) :=
-        mul_nonneg (pow_nonneg (by linarith) 3) h3.le
-      linarith
-  exact pos_of_mul_pos_right hpos hqp.le
-
 
 /-- **The cubic identity on lists**: a list of at most four coefficients (a cubic in the outer
 variable) satisfying the four control conditions is positive on `[p, q]`. -/
@@ -108,136 +65,6 @@ theorem lgr_cubic_list (F : List (List ℝ)) (hF : F.length ≤ 4) {A p q y : �
   rw [(hm q).1] at h3
   exact lgr_cubic_pos hpq hpy hyq h0 h1 h2 h3
 
-/-- The sign-change comparison: `p(A)A_m^{r+1} ≥ p(A_m)A^{r+1}` gives `p(A) > 0`. -/
-theorem lgr_sc_core {A Am pA pAm : ℝ} {n : ℕ} (hA : 0 ≤ A) (hAm : A ≤ Am) (h0 : A = 0 → 0 < pA)
-    (hend : 0 < pAm) (hkey : pAm * A ^ n ≤ pA * Am ^ n) : 0 < pA := by
-  rcases eq_or_lt_of_le hA with h | h
-  · exact h0 h.symm
-  · have hAm0 : 0 < Am := h.trans_le hAm
-    have : 0 < pAm * A ^ n := by positivity
-    have : 0 < pA * Am ^ n := by linarith
-    exact pos_of_mul_pos_left this (by positivity)
-
-theorem lgr_pow_mono {A Am : ℝ} (hA : 0 ≤ A) (hAm : A ≤ Am) (n : ℕ) : A ^ n ≤ Am ^ n :=
-  pow_le_pow_left₀ hA hAm n
-
-/-- **One sign change, `r = 2`**: `c₀ > 0`, `c₁, c₂ ≥ 0`, `c₄, c₅ ≤ 0`. -/
-theorem lgr_sc2 {l0 l1 l2 l3 l4 l5 : List ℝ} {X A : ℝ} (hX : 2 / 5 ≤ X) (hX7 : X ≤ 7) (hA : 0 ≤ A)
-    (hAm : A ≤ 3 / 5 * X + 3 / 5)
-    (h0 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l0 X)
-    (h1 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l1 X)
-    (h2 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l2 X)
-    (h4 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → polyHorner l4 X < 0)
-    (h5 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → polyHorner l5 X < 0)
-    (hend : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner (lgrSlant (3 / 5) (3 / 5) [l0, l1, l2, l3,
-      l4, l5]) X) :
-    0 < lgrH2 [l0, l1, l2, l3, l4, l5] A X := by
-  have he := hend X hX hX7
-  rw [lgr_horner_slant] at he
-  simp only [lgrH2, List.map, polyHorner] at he ⊢
-  set Am := 3 / 5 * X + 3 / 5
-  set c0 := polyHorner l0 X; set c1 := polyHorner l1 X; set c2 := polyHorner l2 X
-  set c3 := polyHorner l3 X; set c4 := polyHorner l4 X; set c5 := polyHorner l5 X
-  have p0 := h0 X hX hX7; have p1 := h1 X hX hX7; have p2 := h2 X hX hX7
-  have p4 := h4 X hX hX7; have p5 := h5 X hX hX7
-  have hAm0 : 0 ≤ Am := hA.trans hAm
-  apply lgr_sc_core (n := 3) hA hAm (fun h => by subst h; simpa using p0) he
-  have k0 : 0 ≤ c0 * (Am ^ 3 - A ^ 3) := mul_nonneg p0.le (by linarith [lgr_pow_mono hA hAm 3])
-  have k1 : 0 ≤ c1 * (A * Am * (Am ^ 2 - A ^ 2)) :=
-    mul_nonneg p1.le (mul_nonneg (mul_nonneg hA hAm0) (by linarith [lgr_pow_mono hA hAm 2]))
-  have k2 : 0 ≤ c2 * (A ^ 2 * Am ^ 2 * (Am - A)) :=
-    mul_nonneg p2.le (mul_nonneg (by positivity) (by linarith))
-  have k4 : 0 ≤ c4 * (A ^ 3 * Am ^ 3 * (A - Am)) :=
-    mul_nonneg_of_nonpos_of_nonpos p4.le (mul_nonpos_of_nonneg_of_nonpos (by positivity) (by
-      linarith))
-  have k5 : 0 ≤ c5 * (A ^ 3 * Am ^ 3 * (A ^ 2 - Am ^ 2)) :=
-    mul_nonneg_of_nonpos_of_nonpos p5.le
-      (mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith [lgr_pow_mono hA hAm 2]))
-  nlinarith [k0, k1, k2, k4, k5]
-
-/-- **One sign change, `r = 3`**: `c₀ > 0`, `c₁, c₂, c₃ ≥ 0`, `c₅ ≤ 0`. -/
-theorem lgr_sc3 {l0 l1 l2 l3 l4 l5 : List ℝ} {X A : ℝ} (hX : 2 / 5 ≤ X) (hX7 : X ≤ 7) (hA : 0 ≤ A)
-    (hAm : A ≤ 3 / 5 * X + 3 / 5)
-    (h0 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l0 X)
-    (h1 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l1 X)
-    (h2 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l2 X)
-    (h3 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l3 X)
-    (h5 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → polyHorner l5 X < 0)
-    (hend : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner (lgrSlant (3 / 5) (3 / 5) [l0, l1, l2, l3,
-      l4, l5]) X) :
-    0 < lgrH2 [l0, l1, l2, l3, l4, l5] A X := by
-  have he := hend X hX hX7
-  rw [lgr_horner_slant] at he
-  simp only [lgrH2, List.map, polyHorner] at he ⊢
-  set Am := 3 / 5 * X + 3 / 5
-  set c0 := polyHorner l0 X; set c1 := polyHorner l1 X; set c2 := polyHorner l2 X
-  set c3 := polyHorner l3 X; set c4 := polyHorner l4 X; set c5 := polyHorner l5 X
-  have p0 := h0 X hX hX7; have p1 := h1 X hX hX7; have p2 := h2 X hX hX7
-  have p3 := h3 X hX hX7; have p5 := h5 X hX hX7
-  have hAm0 : 0 ≤ Am := hA.trans hAm
-  apply lgr_sc_core (n := 4) hA hAm (fun h => by subst h; simpa using p0) he
-  have k0 : 0 ≤ c0 * (Am ^ 4 - A ^ 4) := mul_nonneg p0.le (by linarith [lgr_pow_mono hA hAm 4])
-  have k1 : 0 ≤ c1 * (A * Am * (Am ^ 3 - A ^ 3)) :=
-    mul_nonneg p1.le (mul_nonneg (mul_nonneg hA hAm0) (by linarith [lgr_pow_mono hA hAm 3]))
-  have k2 : 0 ≤ c2 * (A ^ 2 * Am ^ 2 * (Am ^ 2 - A ^ 2)) :=
-    mul_nonneg p2.le (mul_nonneg (by positivity) (by linarith [lgr_pow_mono hA hAm 2]))
-  have k3 : 0 ≤ c3 * (A ^ 3 * Am ^ 3 * (Am - A)) :=
-    mul_nonneg p3.le (mul_nonneg (by positivity) (by linarith))
-  have k5 : 0 ≤ c5 * (A ^ 4 * Am ^ 4 * (A - Am)) :=
-    mul_nonneg_of_nonpos_of_nonpos p5.le (mul_nonpos_of_nonneg_of_nonpos (by positivity) (by
-      linarith))
-  nlinarith [k0, k1, k2, k3, k5]
-
-/-- **No sign change, `r = 4`**: `c₀ > 0`, `c₁, …, c₄ ≥ 0` (`c₅` arbitrary). -/
-theorem lgr_sc4 {l0 l1 l2 l3 l4 l5 : List ℝ} {X A : ℝ} (hX : 2 / 5 ≤ X) (hX7 : X ≤ 7) (hA : 0 ≤ A)
-    (hAm : A ≤ 3 / 5 * X + 3 / 5)
-    (h0 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l0 X)
-    (h1 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l1 X)
-    (h2 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l2 X)
-    (h3 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l3 X)
-    (h4 : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner l4 X)
-    (hend : ∀ X, 2 / 5 ≤ X → X ≤ 7 → 0 < polyHorner (lgrSlant (3 / 5) (3 / 5) [l0, l1, l2, l3,
-      l4, l5]) X) :
-    0 < lgrH2 [l0, l1, l2, l3, l4, l5] A X := by
-  have he := hend X hX hX7
-  rw [lgr_horner_slant] at he
-  simp only [lgrH2, List.map, polyHorner] at he ⊢
-  set Am := 3 / 5 * X + 3 / 5
-  set c0 := polyHorner l0 X; set c1 := polyHorner l1 X; set c2 := polyHorner l2 X
-  set c3 := polyHorner l3 X; set c4 := polyHorner l4 X; set c5 := polyHorner l5 X
-  have p0 := h0 X hX hX7; have p1 := h1 X hX hX7; have p2 := h2 X hX hX7
-  have p3 := h3 X hX hX7; have p4 := h4 X hX hX7
-  have hAm0 : 0 ≤ Am := hA.trans hAm
-  apply lgr_sc_core (n := 5) hA hAm (fun h => by subst h; simpa using p0) he
-  have k0 : 0 ≤ c0 * (Am ^ 5 - A ^ 5) := mul_nonneg p0.le (by linarith [lgr_pow_mono hA hAm 5])
-  have k1 : 0 ≤ c1 * (A * Am * (Am ^ 4 - A ^ 4)) :=
-    mul_nonneg p1.le (mul_nonneg (mul_nonneg hA hAm0) (by linarith [lgr_pow_mono hA hAm 4]))
-  have k2 : 0 ≤ c2 * (A ^ 2 * Am ^ 2 * (Am ^ 3 - A ^ 3)) :=
-    mul_nonneg p2.le (mul_nonneg (by positivity) (by linarith [lgr_pow_mono hA hAm 3]))
-  have k3 : 0 ≤ c3 * (A ^ 3 * Am ^ 3 * (Am ^ 2 - A ^ 2)) :=
-    mul_nonneg p3.le (mul_nonneg (by positivity) (by linarith [lgr_pow_mono hA hAm 2]))
-  have k4 : 0 ≤ c4 * (A ^ 4 * Am ^ 4 * (Am - A)) :=
-    mul_nonneg p4.le (mul_nonneg (by positivity) (by linarith))
-  nlinarith [k0, k1, k2, k3, k4]
-
-/-- The large-shape numerator of the `T` test (`u = u_b`) as a polynomial in `β` (outer variable;
-the inner lists are constants in `x`, `α`), computed from the factored formula. -/
-noncomputable def lgrFLT (x a : ℝ) : List (List ℝ) :=
-  lgrNoL 56 4 56 392 336 (-189) 2352 [[x + 1]] [[a]] (lgrAdd2 [[a]] [[0], [1]]) [[x + 74]] [[100]]
-    (lgrcD [[x]] [[a]] [[0], [1]])
-
-theorem lgrFLT_link (x a b : ℝ) :
-    lgrNoT (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFLT x a) b 0 := by
-  have h6 := lgr_H2_cD [[x]] [[a]] [[0], [1]] b 0
-  unfold lgrFLT
-  rw [lgr_H2_NoTL, h6]
-  simp [lgrH2, polyHorner, lgrAdd2, lgrAdd, Horner.add]
-
-/-- The large-shape numerator of the `T` test is a cubic in `β`. -/
-theorem lgrFLT_len (x a : ℝ) : (lgrFLT x a).length ≤ 4 := by
-  simp [lgrFLT, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul]
-
 /-- `P_{T0}(A, X)`, grouped by powers of `A = α - (2x + 3)/5`, with
 coefficients polynomials in `X = x - 2`. -/
 noncomputable def lgrPT0 : List (List ℝ) :=
@@ -255,8 +82,8 @@ noncomputable def lgrPT0 : List (List ℝ) :=
 theorem lgrPT0_eq (x a : ℝ) :
     lgrH2 (lgrFLT x a) (x + (3 / 5) * (a - 1)) 0 =
       (4 / 125) * lgrH2 lgrPT0 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFLT, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrH2, List.map, polyHorner, lgrPT0]
+  rw [← lgrFLT_link]
+  simp only [lgrNoT, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT0]
   ring
 
 /-- **`P_{T0} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -408,8 +235,8 @@ noncomputable def lgrPT3 : List (List ℝ) :=
 theorem lgrPT3_eq (x a : ℝ) :
     lgrH2 (lgrFLT x a) (x + (3 / 2) * (a - 1)) 0 =
       2 * lgrH2 lgrPT3 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFLT, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrH2, List.map, polyHorner, lgrPT3]
+  rw [← lgrFLT_link]
+  simp only [lgrNoT, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT3]
   ring
 
 /-- **`P_{T3} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -451,30 +278,11 @@ theorem lgr_largeT {x a b : ℝ} (hx : 12 / 5 ≤ x) (hx9 : x ≤ 9) (ham : (2 *
   have hA : 0 ≤ a - (2 * x + 3) / 5 := by linarith
   have hAm : a - (2 * x + 3) / 5 ≤ 3 / 5 * (x - 2) + 3 / 5 := by linarith
   apply lgr_cubic_list _ (lgrFLT_len x a) (p := (x + (3 / 5) * (a - 1))) (q := (x + (3 / 2)
-    * (a - 1))) (by nlinarith) (by linarith) (by linarith)
+    * (a - 1))) (by linarith only [ham, hx]) hb hb'
   · rw [lgrPT0_eq]; have := lgrPT0_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrPT1_eq]; have := lgrPT1_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrPT2_eq]; have := lgrPT2_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrPT3_eq]; have := lgrPT3_pos (by linarith) (by linarith) hA hAm; positivity
-
-/-- The large-shape numerator of the `8` test (`u = u_b`) as a polynomial in `β` (outer variable;
-the inner lists are constants in `x`, `α`), computed from the factored formula. -/
-noncomputable def lgrFL8 (x a : ℝ) : List (List ℝ) :=
-  lgrNoL 1008 72 896 7056 5922 (-2618) 36848 [[x + 1]] [[a]] (lgrAdd2 [[a]] [[0], [1]]) [[x
-    + 74]] [[100]]
-    (lgrcD [[x]] [[a]] [[0], [1]])
-
-theorem lgrFL8_link (x a b : ℝ) :
-    lgrNo8 (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFL8 x a) b 0 := by
-  have h6 := lgr_H2_cD [[x]] [[a]] [[0], [1]] b 0
-  unfold lgrFL8
-  rw [lgr_H2_No8L, h6]
-  simp [lgrH2, polyHorner, lgrAdd2, lgrAdd, Horner.add]
-
-/-- The large-shape numerator of the `8` test is a cubic in `β`. -/
-theorem lgrFL8_len (x a : ℝ) : (lgrFL8 x a).length ≤ 4 := by
-  simp [lgrFL8, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul]
 
 /-- `P_{80}(A, X)`, grouped by powers of `A = α - (2x + 3)/5`, with
 coefficients polynomials in `X = x - 2`. -/
@@ -493,8 +301,8 @@ noncomputable def lgrP80 : List (List ℝ) :=
 theorem lgrP80_eq (x a : ℝ) :
     lgrH2 (lgrFL8 x a) (x + (3 / 5) * (a - 1)) 0 =
       (8 / 125) * lgrH2 lgrP80 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL8, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrH2, List.map, polyHorner, lgrP80]
+  rw [← lgrFL8_link]
+  simp only [lgrNo8, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP80]
   ring
 
 /-- **`P_{80} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -647,8 +455,8 @@ noncomputable def lgrP83 : List (List ℝ) :=
 theorem lgrP83_eq (x a : ℝ) :
     lgrH2 (lgrFL8 x a) (x + (3 / 2) * (a - 1)) 0 =
       2 * lgrH2 lgrP83 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL8, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrH2, List.map, polyHorner, lgrP83]
+  rw [← lgrFL8_link]
+  simp only [lgrNo8, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP83]
   ring
 
 /-- **`P_{83} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -690,30 +498,11 @@ theorem lgr_large8 {x a b : ℝ} (hx : 12 / 5 ≤ x) (hx9 : x ≤ 9) (ham : (2 *
   have hA : 0 ≤ a - (2 * x + 3) / 5 := by linarith
   have hAm : a - (2 * x + 3) / 5 ≤ 3 / 5 * (x - 2) + 3 / 5 := by linarith
   apply lgr_cubic_list _ (lgrFL8_len x a) (p := (x + (3 / 5) * (a - 1))) (q := (x + (3 / 2)
-    * (a - 1))) (by nlinarith) (by linarith) (by linarith)
+    * (a - 1))) (by linarith only [ham, hx]) hb hb'
   · rw [lgrP80_eq]; have := lgrP80_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrP81_eq]; have := lgrP81_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrP82_eq]; have := lgrP82_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrP83_eq]; have := lgrP83_pos (by linarith) (by linarith) hA hAm; positivity
-
-/-- The large-shape numerator of the `2` test (`u = u_b`) as a polynomial in `β` (outer variable;
-the inner lists are constants in `x`, `α`), computed from the factored formula. -/
-noncomputable def lgrFL2 (x a : ℝ) : List (List ℝ) :=
-  lgrNoL 504 180 0 3528 2268 7903 (-3528) [[x + 1]] [[a]] (lgrAdd2 [[a]] [[0], [1]]) [[x
-    + 74]] [[100]]
-    (lgrcD [[x]] [[a]] [[0], [1]])
-
-theorem lgrFL2_link (x a b : ℝ) :
-    lgrNo2 (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFL2 x a) b 0 := by
-  have h6 := lgr_H2_cD [[x]] [[a]] [[0], [1]] b 0
-  unfold lgrFL2
-  rw [lgr_H2_No2L, h6]
-  simp [lgrH2, polyHorner, lgrAdd2, lgrAdd, Horner.add]
-
-/-- The large-shape numerator of the `2` test is a cubic in `β`. -/
-theorem lgrFL2_len (x a : ℝ) : (lgrFL2 x a).length ≤ 4 := by
-  simp [lgrFL2, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul]
 
 /-- `P_{20}(A, X)`, grouped by powers of `A = α - (2x + 3)/5`, with
 coefficients polynomials in `X = x - 2`. -/
@@ -732,8 +521,8 @@ noncomputable def lgrP20 : List (List ℝ) :=
 theorem lgrP20_eq (x a : ℝ) :
     lgrH2 (lgrFL2 x a) (x + (3 / 5) * (a - 1)) 0 =
       (4 / 25) * lgrH2 lgrP20 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL2, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrH2, List.map, polyHorner, lgrP20]
+  rw [← lgrFL2_link]
+  simp only [lgrNo2, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP20]
   ring
 
 /-- **`P_{20} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -885,8 +674,8 @@ noncomputable def lgrP23 : List (List ℝ) :=
 theorem lgrP23_eq (x a : ℝ) :
     lgrH2 (lgrFL2 x a) (x + (3 / 2) * (a - 1)) 0 =
       2 * lgrH2 lgrP23 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL2, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrH2, List.map, polyHorner, lgrP23]
+  rw [← lgrFL2_link]
+  simp only [lgrNo2, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP23]
   ring
 
 /-- **`P_{23} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -928,7 +717,7 @@ theorem lgr_large2 {x a b : ℝ} (hx : 12 / 5 ≤ x) (hx9 : x ≤ 9) (ham : (2 *
   have hA : 0 ≤ a - (2 * x + 3) / 5 := by linarith
   have hAm : a - (2 * x + 3) / 5 ≤ 3 / 5 * (x - 2) + 3 / 5 := by linarith
   apply lgr_cubic_list _ (lgrFL2_len x a) (p := (x + (3 / 5) * (a - 1))) (q := (x + (3 / 2)
-    * (a - 1))) (by nlinarith) (by linarith) (by linarith)
+    * (a - 1))) (by linarith only [ham, hx]) hb hb'
   · rw [lgrP20_eq]; have := lgrP20_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrP21_eq]; have := lgrP21_pos (by linarith) (by linarith) hA hAm; positivity
   · rw [lgrP22_eq]; have := lgrP22_pos (by linarith) (by linarith) hA hAm; positivity

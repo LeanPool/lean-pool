@@ -292,6 +292,7 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.C
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.FaceSigns
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.LargeShape
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.LargeShape.Circuit
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.Strip
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.Strip.Boundaries
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.Strip.Boundaries.Circuit
@@ -318,6 +319,7 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.C
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2.CurvaturePolynomials
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2.CurvatureSign
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2.CurvatureTranslation
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape3
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.DerivativeRatio
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.FaceFunctions
@@ -325,6 +327,8 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.O
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.BetaSum
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.Functions
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.LowerSlope
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestOne.UpperSlope
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.LargeShape.TestZero
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.PathDerivative
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.OuterFace.RationalForms
