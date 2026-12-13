@@ -90,6 +90,14 @@ def veluYNum (x₀ y₀ x y : R) : R :=
     + W.veluT x₀ y₀ * (W.a₁ * (x - x₀) + y - y₀) * (x - x₀)
     + (W.a₁ * W.veluU x₀ y₀ - W.veluGx x₀ y₀ * W.veluGy x₀ y₀) * (x - x₀))
 
+/-- Evaluate a quadratic expression in an affine function of a curve coordinate. -/
+private lemma velu_square_affine (slope intercept coefficient linear y value : R)
+    (hlinear : 2 * intercept + coefficient = slope * linear)
+    (hcurve : y ^ 2 + linear * y = value) :
+    (slope * y + intercept) ^ 2 + coefficient * (slope * y + intercept) =
+      slope ^ 2 * value + intercept * (intercept + coefficient) := by
+  linear_combination slope ^ 2 * hcurve + slope * y * hlinear
+
 /-- Compute the residual of the quotient equation in coordinates centred at the kernel point. -/
 private lemma velu_singleton_shifted_deficit (a b c g t u d e X Y : R)
     (ht : t = 2 * g + a * b) (hu : u = b ^ 2)
@@ -100,9 +108,45 @@ private lemma velu_singleton_shifted_deficit (a b c g t u d e X Y : R)
     Y ^ 2 + a * X * Y * d + b * Y * d ^ 3 - X ^ 3 - c * X ^ 2 * d ^ 2
       - (g - 5 * t) * X * d ^ 4 + ((a ^ 2 + 4 * c) * t + 7 * u) * d ^ 6 =
       d ^ 2 * (3 * u + 2 * t * d - 6 * d ^ 3) * (c * b ^ 2 - a * b * g - g ^ 2) := by
-  rw [hY, hX, ht, hu]
-  linear_combination
-    (d ^ 3 - (2 * g + a * b) * d - 2 * b ^ 2) ^ 2 * hcurve
+  let slope := d ^ 3 - t * d - 2 * u
+  let intercept := -a * t * d ^ 2 - (2 * a * u + g * b) * d - b * u
+  let yCoeff := a * X * d + b * d ^ 3
+  let factor := d ^ 2 * (3 * u + 2 * t * d - 6 * d ^ 3)
+  have linear : 2 * intercept + yCoeff = slope * (a * d + b) := by
+    dsimp only [intercept, yCoeff, slope]
+    rw [hX, ht, hu]
+    ring1
+  have curve : e ^ 2 + (a * d + b) * e = d ^ 3 + g * d + c * d ^ 2 := by
+    linear_combination hcurve
+  have square : Y ^ 2 + yCoeff * Y =
+      slope ^ 2 * (d ^ 3 + g * d + c * d ^ 2) + intercept * (intercept + yCoeff) := by
+    have numerator : Y = slope * e + intercept := by
+      dsimp only [slope, intercept]
+      linear_combination hY
+    rw [numerator]
+    exact velu_square_affine slope intercept yCoeff (a * d + b) e _ linear curve
+  -- After eliminating `e`, collect the constant part and the coefficient of `c` separately.
+  have constantPart : slope ^ 2 * (d ^ 3 + g * d) + intercept * (intercept + yCoeff) - X ^ 3
+      - (g - 5 * t) * X * d ^ 4 + (a ^ 2 * t + 7 * u) * d ^ 6 =
+      factor * (-a * b * g - g ^ 2) := by
+    dsimp only [slope, intercept, yCoeff, factor]
+    rw [hX, ht, hu]
+    ring1
+  have quadratic : slope ^ 2 * d ^ 2 - X ^ 2 * d ^ 2 + 4 * t * d ^ 6 = factor * u := by
+    dsimp only [slope, factor]
+    rw [hX]
+    ring1
+  change _ = factor * _
+  calc
+    _ = slope ^ 2 * (d ^ 3 + g * d) + intercept * (intercept + yCoeff) - X ^ 3
+          - (g - 5 * t) * X * d ^ 4 + (a ^ 2 * t + 7 * u) * d ^ 6
+          + c * (slope ^ 2 * d ^ 2 - X ^ 2 * d ^ 2 + 4 * t * d ^ 6) := by
+      dsimp only [yCoeff] at square ⊢
+      linear_combination square
+    _ = _ := by
+      rw [quadratic, constantPart, mul_left_comm c factor u, ← mul_add, hu]
+      congr 1
+      ring1
 
 /-- Keep the curve equation and three-division relation in translated coordinates. -/
 private lemma velu_singleton_shifted_certificate (a b c g t u d e X Y : R)
@@ -183,6 +227,35 @@ theorem velu_singleton_deficit_cleared_factored {x₀ y₀ x y : R}
     (W.veluYNum x₀ y₀ x y - y₀ * (x - x₀) ^ 3) ht hu hX hY
     (velu_singleton_curve_translate W hP hQ)
 
+/-- The three-division expression in coordinates centred at a point on the curve. -/
+theorem velu_shifted_division_eq_eval {x₀ y₀ : R} (hQ : W.toAffine.Equation x₀ y₀) :
+    (W.a₂ + 3 * x₀) * (-W.veluGy x₀ y₀) ^ 2
+      - W.a₁ * (-W.veluGy x₀ y₀) * W.veluGx x₀ y₀ - W.veluGx x₀ y₀ ^ 2 =
+    (W.Ψ₃).eval x₀ := by
+  let shift : VariableChange R := ⟨1, x₀, 0, y₀⟩
+  have constantCoefficient : (shift • W).a₆ = 0 :=
+    Affine.equation_zero.mp ((Affine.equation_iff_variableChange x₀ y₀).mp hQ)
+  have first : (shift • W).a₁ = W.a₁ := by
+    simp only [shift, variableChange_a₁, inv_one, Units.val_one, mul_zero, add_zero, one_mul]
+  have second : (shift • W).a₂ = W.a₂ + 3 * x₀ := by
+    simp only [shift, variableChange_a₂, inv_one, Units.val_one, one_pow, one_mul, zero_mul,
+      sub_zero, zero_pow (Nat.succ_ne_zero 1)]
+  have third : (shift • W).a₃ = -W.veluGy x₀ y₀ := by
+    simp only [shift, variableChange_a₃, inv_one, Units.val_one, one_pow, one_mul, veluGy, neg_neg]
+    ring1
+  have fourth : (shift • W).a₄ = W.veluGx x₀ y₀ := by
+    simp only [shift, variableChange_a₄, inv_one, Units.val_one, one_pow, one_mul, veluGx,
+      zero_mul, mul_zero, add_zero, sub_zero]
+    ring1
+  calc
+    _ = (shift • W).b₈ := by
+      simp only [b₈, constantCoefficient, first, second, third, fourth, mul_zero, zero_add]
+      ring1
+    _ = _ := by
+      rw [variableChange_b₈, W.eval_Ψ₃_eq]
+      simp only [shift, inv_one, Units.val_one, one_pow, one_mul]
+      ring1
+
 theorem velu_singleton_equation_cleared {x₀ y₀ x y : R}
     (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀)
     (hΨ : (W.Ψ₃).eval x₀ = 0) :
@@ -194,11 +267,7 @@ theorem velu_singleton_equation_cleared {x₀ y₀ x y : R}
   have hdivision :
       (W.a₂ + 3 * x₀) * (-W.veluGy x₀ y₀) ^ 2
         - W.a₁ * (-W.veluGy x₀ y₀) * W.veluGx x₀ y₀ - W.veluGx x₀ y₀ ^ 2 = 0 := by
-    rw [Affine.equation_iff] at hQ
-    rw [W.eval_Ψ₃_eq] at hΨ
-    simp only [b₂, b₄, b₆, b₈] at hΨ
-    simp only [veluGx, veluGy]
-    linear_combination hΨ + (W.a₁ ^ 2 + 4 * (W.a₂ + 3 * x₀)) * hQ
+    exact (W.velu_shifted_division_eq_eval hQ).trans hΨ
   obtain ⟨ht, hu, hX, hY⟩ := velu_singleton_numerators_translate W x₀ y₀ x y
   apply sub_eq_zero.mp
   rw [velu_singleton_equation_translate W hQ]
@@ -207,6 +276,52 @@ theorem velu_singleton_equation_cleared {x₀ y₀ x y : R}
     (W.veluXNum x₀ y₀ x - x₀ * (x - x₀) ^ 2)
     (W.veluYNum x₀ y₀ x y - y₀ * (x - x₀) ^ 3) ht hu hX hY
     (velu_singleton_curve_translate W hP hQ) hdivision
+
+/-- Compute the cleared linear deficit in translated coordinates. The curve equation
+absorbs the terms involving the translated ordinate. -/
+private lemma velu_shifted_linear_deficit (a b c g t u d e : R)
+    (ht : t = 2 * g + a * b) (hu : u = b ^ 2)
+    (hcurve : e ^ 2 + a * d * e + b * e - d ^ 3 - c * d ^ 2 - g * d = 0) :
+    -(u * (-(2 * e + a * d + b)) - t * (a * d + e) * d - (a * u + g * b) * d)
+        * (-(2 * e + a * d + b))
+      - (t * d + u) * (g + 2 * c * d + 3 * d ^ 2 - a * e) * d
+      + ((a ^ 2 + 4 * c) * t + 7 * u + 5 * t * d) * d ^ 3 =
+    -u ^ 2 - 3 * t * u * d - (3 * t ^ 2 + 6 * (c * b ^ 2 - a * b * g - g ^ 2)) * d ^ 2 := by
+  rw [ht, hu]
+  linear_combination -(4 * b ^ 2 + 2 * (2 * g + a * b) * d) * hcurve
+
+/-- Expand the linear part of the singleton Vélu deficit using the curve equation in
+coordinates centred at the kernel point. -/
+theorem velu_cleared_linear_deficit {x₀ y₀ r s : R}
+    (hP : W.toAffine.Equation r s) (hQ : W.toAffine.Equation x₀ y₀) :
+    -(W.veluU x₀ y₀ * W.veluGy r s
+        - W.veluT x₀ y₀ * (W.a₁ * (r - x₀) + s - y₀) * (r - x₀)
+        - (W.a₁ * W.veluU x₀ y₀ - W.veluGx x₀ y₀ * W.veluGy x₀ y₀) * (r - x₀)) * W.veluGy r s
+      - (W.veluT x₀ y₀ * (r - x₀) + W.veluU x₀ y₀) * W.veluGx r s * (r - x₀)
+      + (5 * W.veluT x₀ y₀ * r + W.b₂ * W.veluT x₀ y₀ + 7 * W.veluW x₀ y₀) * (r - x₀) ^ 3
+      = -(W.veluU x₀ y₀) ^ 2 - 3 * W.veluT x₀ y₀ * W.veluU x₀ y₀ * (r - x₀)
+        - (3 * (W.veluT x₀ y₀) ^ 2 + 6 * (W.Ψ₃).eval x₀) * (r - x₀) ^ 2 := by
+  have hy : W.veluGy r s = -(2 * (s - y₀) + W.a₁ * (r - x₀) + (-W.veluGy x₀ y₀)) := by
+    simp only [veluGy]
+    ring1
+  have hx : W.veluGx r s = W.veluGx x₀ y₀ + 2 * (W.a₂ + 3 * x₀) * (r - x₀)
+      + 3 * (r - x₀) ^ 2 - W.a₁ * (s - y₀) := by
+    simp only [veluGx]
+    ring1
+  have correction : 5 * W.veluT x₀ y₀ * r + W.b₂ * W.veluT x₀ y₀ + 7 * W.veluW x₀ y₀ =
+      (W.a₁ ^ 2 + 4 * (W.a₂ + 3 * x₀)) * W.veluT x₀ y₀ + 7 * W.veluU x₀ y₀
+        + 5 * W.veluT x₀ y₀ * (r - x₀) := by
+    simp only [b₂, veluW]
+    ring1
+  obtain ⟨ht, hu, -, -⟩ := velu_singleton_numerators_translate W x₀ y₀ r s
+  have mixed : W.a₁ * W.veluU x₀ y₀ - W.veluGx x₀ y₀ * W.veluGy x₀ y₀ =
+      W.a₁ * W.veluU x₀ y₀ + W.veluGx x₀ y₀ * (-W.veluGy x₀ y₀) := by
+    rw [mul_neg, sub_eq_add_neg]
+  rw [hy, hx, correction, mixed, add_sub_assoc (W.a₁ * (r - x₀)) s y₀,
+    ← W.velu_shifted_division_eq_eval hQ]
+  exact velu_shifted_linear_deficit W.a₁ (-W.veluGy x₀ y₀) (W.a₂ + 3 * x₀)
+    (W.veluGx x₀ y₀) (W.veluT x₀ y₀) (W.veluU x₀ y₀) (r - x₀) (s - y₀) ht hu
+    (velu_singleton_curve_translate W hP hQ)
 
 end CommRing
 
