@@ -1,0 +1,30 @@
+/-
+Copyright (c) 2026 OpenAI. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+-/
+
+module
+
+public import Mathlib.Algebra.Ring.Subring.Basic
+public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Layout
+
+/-!
+# Restrictions with entries in a fixed subring
+
+Analogous to `Layout.Res`, requiring local matrices to have entries
+in the subring (in particular we can limit the scalars to integral
+elements at a finite place).
+-/
+
+@[expose] public section
+
+namespace OAI.NumberTheory.Transcendence.Tensor.Layout
+
+/-- Integral restriction, i.e. restriction via a pure kernel over the subring.
+As for `Res`, intended for use under finiteness hypotheses. -/
+def IRes {K S X Y : Type} [CommRing K] (R : Subring K)
+    (L : Layout S X) (T : X → K) (M : Layout S Y) (U : Y → K) : Prop :=
+  ∃ f : X × Y → R, (L.prod M).Pure f ∧ ∀ y, U y = ∑ᶠ x, T x * f (x, y)
+
+end OAI.NumberTheory.Transcendence.Tensor.Layout
