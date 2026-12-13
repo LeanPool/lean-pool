@@ -1,0 +1,45 @@
+# Modified by Lean Pool to describe the imported project.
+version: v0.4
+project:
+  name: Irregular subgraphs of regular graphs
+  description: Realizes prescribed nearly uniform degree histograms by spanning subgraphs
+    of finite regular graphs. The proof develops finite binomial convolution bounds,
+    concentration for dependent edge counts, and vertex-disjoint edge corrections.
+  authors:
+  - Quanyu Tang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C07
+  - 05D40
+  - 05C35
+sources:
+- title: Irregular subgraph in a regular graph
+  relationship: formalizes
+  id: https://arxiv.org/abs/2607.06465v1
+  authors:
+  - Tianyue Cao
+  - Quanyu Tang
+  - Hehui Wu
+related_formalizations:
+- name: QuanyuTang-alt/irregular-regular-graphs-palomar
+  id: https://github.com/QuanyuTang-alt/irregular-regular-graphs-palomar
+  relationship: adapts
+  note: 'Source revision recorded on import: a0eb96f111693d7546164584198627f74fe9dede.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: IrregularRegular.exact_degree_histogram
+  - declaration: IrregularRegular.degree_histogram_within_one
+automation:
+  methods:
+  - method: agent
+    models:
+    - Doubao
+    - Codex
+  notes: The upstream repository credits Doubao with producing the Lean formalization
+    under Quanyu Tang's direction and credits Codex with review and revisions.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
