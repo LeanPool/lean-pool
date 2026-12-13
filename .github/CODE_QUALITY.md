@@ -144,7 +144,7 @@ Current checks:
 - project entries have required fields: `slug`, `title`, `entry_module`, `authors`, `source`, `status`, `provenance`, `main_declarations`, and `tags`
 - project entries also carry documentation metadata: `summary`, `branch`, `main_results`, and `msc`
 - project `status` is `verified`
-- project `provenance` records who wrote the Lean proofs and is one of `human`, `AI`, or `mix` (see [`candidates/provenance.md`](../candidates/provenance.md) for the rubric): `human` when the proofs were written by people, `AI` when they mostly came from an AI system, and `mix` when both contributed substantially
+- project `provenance` records who wrote the Lean proofs and is one of `human`, `AI`, or `mix`: `human` when the proofs were written by people, `AI` when they mostly came from an AI system, and `mix` when both contributed substantially
 - project `source` includes at least one recognized primary source key among `arxiv`, `doi`, and `url` (more than one is fine)
 - project authors, main declarations, and tags are nonempty string lists
 - project summaries and branches are nonempty strings, MSC codes are a nonempty string list, and `main_results` is a nonempty list of `declaration` / `informal` entries
@@ -164,7 +164,7 @@ The checker also has `--write-project-cards` to regenerate entry-point module do
 
 ### 3. PR Separation
 
-[`content-pr-guard.yml`](workflows/content-pr-guard.yml) enforces PR scope separation.
+[`content-pr-guard.yml`](workflows/content-pr-guard.yml) checks Lean contributions and PR scope separation. The guard loads its Python policy from the protected default branch and uses the proposed commits as Git diff inputs. It accepts an added regular `.lean` file or a change to the contents of one. The maintainer can also submit repository maintenance changes.
 
 Content files are:
 
