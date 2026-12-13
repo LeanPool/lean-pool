@@ -15,6 +15,8 @@ public import LeanPool.C19FreeWaveLorentz.FreeWavePhase
 public import LeanPool.C19FreeWaveLorentz.FreeWaveDispersion
 public import LeanPool.C19FreeWaveLorentz.FreeBoostBand
 public import LeanPool.C19FreeWaveLorentz.MassiveWaveCertificate
+public import LeanPool.C19FreeWaveLorentz.MatterPacketInterference
+public import LeanPool.C19FreeWaveLorentz.DiracPacketAmplitude
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -71,4 +73,55 @@ public theorem problem_massive_wave_frame_refinement :
       ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
         ((∑ i, ‖nativeA i - reference i‖) + (∑ i, ‖nativeB i - reference i‖)) +
           ∑ i, ‖reference i‖ * matterPacketPhaseError a b t t' i :=
+  sorry
+
+
+public theorem problem_massive_wave_interference_bound :
+    ∀ {I : Type*} [Fintype I],
+      ∀ (a b : PacketChart I .matter) (nativeA nativeB reference : I → ℂ)
+      (t t' : ℝ) (x x' : Fin 3 → ℝ) (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40),
+      ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
+        ((∑ i, ‖nativeA i - reference i‖) + (∑ i, ‖nativeB i - reference i‖)) +
+          (‖correctedMatterPacket a reference t x - correctedMatterPacket b reference t' x'‖ +
+            (correctedMatterPacketRemainder a reference t +
+              correctedMatterPacketRemainder b reference t')) :=
+  sorry
+
+public theorem problem_dirac_axial_packet_interference_bound :
+    ∀ {I : Type*} [Fintype I],
+      ∀ (a b : PacketChart I .matter) (data : I → LeanDirac.UniformTwoChannelPhase)
+      (axis : Fin 3) (η t t' : ℝ) (x x' : Fin 3 → ℝ) (j : Fin 4)
+      (_hstepA : a.dt ≤ 1 / 40) (_hstepB : b.dt ≤ 1 / 40)
+      (_hsolve : ∀ i, diracChartResidual a i (data i) = 0)
+      (_hmode : ∀ i, observedMomentum .matter (b.k i) =
+        nativeContinuumBoost axis η (observedMomentum .matter (a.k i)))
+      (_hevent : observedEvent t' x' = nativeContinuumBoost axis η (observedEvent t x)),
+      let boosted := boostedDiracChartData a b axis η data
+      let reference i := diracChartSpinor a i (data i) j
+      let nativeA i := centeredDiracChartSpinor a i (data i).1 j
+      let nativeB i := LeanDirac.standardCubicalFiniteBoost axis (-η)
+        (centeredDiracChartSpinor b i (boosted i).1) j
+      let factor := |Real.cosh ((-η) / 2)| + |Real.sinh ((-η) / 2)|
+      let correctedGap :=
+        ‖correctedMatterPacket a reference t x - correctedMatterPacket b reference t' x'‖
+      let signedSum := ∑ i, ‖reference i‖ * |t * matterFrequencyCorrection a.dt (a.k i) -
+        t' * matterFrequencyCorrection b.dt (b.k i)|
+      ‖chartPacket a nativeA t x - chartPacket b nativeB t' x'‖ ≤
+        ((∑ i, diracChartAmplitudeError a i (data i).1) +
+          (∑ i, factor * diracChartAmplitudeError b i (boosted i).1)) +
+        (min correctedGap signedSum +
+          (correctedMatterPacketRemainder a reference t +
+            correctedMatterPacketRemainder b reference t')) :=
+  sorry
+
+public theorem problem_centered_equal_wavelength_sharp :
+    ∀ (branch : PropagatingBranch)
+      (k k' : LeanDirac.LatticeMomentum) (r dt θ θ' : ℝ)
+      (_hr : 0 ≤ r) (_hk : ∀ j, |k j| ≤ r) (_hk' : ∀ j, |k' j| ≤ r)
+      (_hsmall : 2 * r ≤ 1) (_hequal : momentumNormSq k = momentumNormSq k')
+      (_hdt : 0 < dt) (_hθ : θ ∈ Set.Icc 0 1) (_hθ' : θ' ∈ Set.Icc 0 1)
+      (_hlaw : 2 * (1 - Real.cos θ) = dt ^ 2 * branchNativeSq branch k)
+      (_hlaw' : 2 * (1 - Real.cos θ') = dt ^ 2 * branchNativeSq branch k'),
+      |(θ / dt) ^ 2 - (θ' / dt) ^ 2| ≤
+        (36 / 25 : ℝ) * (momentumNormSq k ^ 3 / 60 + momentumNormSq k ^ 4 / 560) :=
   sorry

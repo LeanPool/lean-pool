@@ -15,9 +15,9 @@ source:
   title: LeanLorentzInvariance
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLorentzInvariance/tree/42c525ca70cd0b86e2459a1645851ba2e6a87897
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/a69bb4502977d4aee25a175147554f6ae95223f1
   github_repo: gpartin/LeanLorentzInvariance
-  commit: 42c525ca70cd0b86e2459a1645851ba2e6a87897
+  commit: a69bb4502977d4aee25a175147554f6ae95223f1
 license: MIT
 status: verified
 provenance: AI
@@ -29,6 +29,9 @@ main_declarations:
 - LeanLorentz.centered_equal_wavelength_bound
 - LeanLorentz.construct_axially_boosted_free_chart
 - LeanLorentz.massive_wave_frame_refinement
+- LeanLorentz.massive_wave_interference_bound
+- LeanLorentz.dirac_axial_packet_interference_bound
+- LeanLorentz.centered_equal_wavelength_sharp
 main_results:
 - declaration: LeanLorentz.free_wave_frame_refinement
   informal: >-
@@ -58,6 +61,26 @@ main_results:
     per-mode bound subtracts the signed leading frequency corrections after
     multiplying by the observation times, then adds the remainders and retains
     both supplied amplitude discrepancies.
+- declaration: LeanLorentz.massive_wave_interference_bound
+  informal: >-
+    Bounds the difference of two native massive packet components with positive time steps
+    at most 1/40 by the norm of their reconstructed corrected-packet difference, the
+    supplied amplitude discrepancies, and the two phase remainders. The corrected packet
+    sums all complex modes before taking the norm.
+- declaration: LeanLorentz.dirac_axial_packet_interference_bound
+  informal: >-
+    For a reference state satisfying the free Dirac residual, constructs data for its
+    axially boosted companion chart. The reference momenta and events are related by
+    that boost, and both chart time steps are positive and at most 1/40. It compares a
+    native centered Dirac component after pulling the second spinor into the first frame.
+    The amplitude budget follows from the position data and the actual centered velocity.
+- declaration: LeanLorentz.centered_equal_wavelength_sharp
+  informal: >-
+    Bounds squared centered-frequency direction differences on the same branch and
+    at equal wave-number magnitude q by (36/25) times (q^6/60 + q^8/560). The modes lie
+    in a common momentum cube of radius at most 1/2 and their phases are in [0,1] at
+    the same positive step. The underlying sixth-order spatial spread is attained
+    to leading order by an axis and face-diagonal pair.
 tags:
 - mathematical-physics
 - cubic-lattice
