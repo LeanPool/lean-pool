@@ -415,7 +415,8 @@ jobs:
             fi
             checked_current_commit=true
           fi
-          status=$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${commit}" --jq .status)
+          status=$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${commit}" --jq '
+            if (.status | type) == "string" then .status else error("Missing Pages deployment status") end')
           if [ "$status" != succeed ]; then
             continue
           fi

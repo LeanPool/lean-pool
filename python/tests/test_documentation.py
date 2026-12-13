@@ -1349,7 +1349,7 @@ def _deploy_guard(
     tmp_path: Path,
     guard: tuple[str, str],
     runs: list[int] | list[list[int]] | str,
-    statuses: dict[int, str | None] | None = None,
+    statuses: dict[int, str | dict[str, str] | None] | None = None,
     *,
     created: str | None = "2026-12-11T00:08:46Z",
     commits: dict[int, str] | None = None,
@@ -1422,7 +1422,11 @@ def _deploy_guard(
         for commit, status in status_by_commit.items():
             if status is not None:
                 path = tmp_path / f"status-{commit}.json"
-                path.write_text(json.dumps({"status": status}))
+                path.write_text(
+                    json.dumps(
+                        status if isinstance(status, dict) else {"status": status}
+                    )
+                )
     output = tmp_path / "output"
     output.write_text("")
     result = subprocess.run(
@@ -1637,6 +1641,7 @@ def test_unverified_same_commit_publisher_stops_the_deployment(
         ),
         # The newer run's publication cannot be read.
         ([72, 71], {72: None}, "2026-12-11T00:08:46Z"),
+        ([72, 71], {72: {}}, "2026-12-11T00:08:46Z"),
     ],
 )
 def test_unread_runs_stop_the_deployment(
