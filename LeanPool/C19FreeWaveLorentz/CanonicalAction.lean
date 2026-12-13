@@ -17,10 +17,10 @@ public import LeanPool.LatticeDiracDerivation.SubstrateAction
 
 /-! # LORENTZ-001
 
-The action is the pinned V3.7 finite C19 action. This stage exposes the position
-energy in local terms and connects its two-step action to the unrestricted
-centered equations. The tests in the variational statement are independent
-complex site fields.
+The action is the pinned V3.7 finite C19 action. This stage expresses the area
+bond density using the Cartesian cross product and connects the inherited
+two-step action to the unrestricted centered equations. The variational
+statement uses independent complex site fields.
 -/
 
 @[expose] public section
@@ -28,7 +28,6 @@ complex site fields.
 namespace LeanLorentz
 noncomputable section
 open LeanEinstein.V37Substrate
-open BigOperators
 
 /-- Cross product components in Cartesian order, as in the framework lock. -/
 def cartesianCross (u v : C3) : C3 :=
@@ -48,20 +47,11 @@ theorem area_bond_cross_density (u v u' v' : C3) :
   ring
 
 /-- The real-valued V3.7 action for two complex fields on a finite C19 lattice. -/
-def canonicalAction [Fintype S] (g : C19Lattice S) (q : State S) (v : Velocity S) :
-    ℝ :=
-  (∑ i, density (v.psiDot i)) / 2 + (∑ i, density (v.chiDot i)) / 2 -
-    ((∑ i, ((density (q.chi i) - 19 ^ 2) ^ 6 / (4 * 19 ^ 8) +
-        density (q.chi i) * density (q.psi i) / 2 + density (q.psi i) ^ 2 / 4)) +
-      (∑ e : C19Edge S, c19Weight e.2 / (2 * 19 ^ 2) *
-        density (difference (wedge (q.chi e.1) (q.psi e.1))
-          (wedge (q.chi (g.neighbor e.1 e.2)) (q.psi (g.neighbor e.1 e.2))))) +
-      ∑ e : C19Edge S, c19Weight e.2 / 2 *
-        density (difference (q.chi e.1) (q.chi (g.neighbor e.1 e.2))))
+abbrev canonicalAction [Fintype S] (g : C19Lattice S) (q : State S) (v : Velocity S) : ℝ :=
+  action g q v
 
 theorem canonical_action_eq [Fintype S] (g : C19Lattice S) (q : State S)
-    (v : Velocity S) : canonicalAction g q v = action g q v := by
-  simp only [canonicalAction, action, kinetic, potential, radialWell, chi0, one_mul]
+    (v : Velocity S) : canonicalAction g q v = action g q v := rfl
 
 /-- Agreement with the pinned free Dirac project's action, before any
 restriction on the fields, velocities, directions or amplitudes. -/
@@ -70,19 +60,18 @@ theorem canonical_action_eq_dirac [Fintype S] (g : C19Lattice S) (q : State S)
     canonicalAction g q v =
       LeanDirac.normalizedSubstrateC19Lagrangian ⟨q.psi, q.chi⟩ ⟨v.psiDot, v.chiDot⟩
         ⟨g.neighbor, g.neighbor_reverse⟩ := by
-  rw [canonical_action_eq, LeanDirac.normalized_substrate_action_uses_equal_grade_kinetic_weight]
+  change action g q v = _
+  rw [LeanDirac.normalized_substrate_action_uses_equal_grade_kinetic_weight]
   rfl
 
 /-- The sum of two left-endpoint discrete actions with shared middle state `q`. -/
-def canonicalTwoStepAction [Fintype S] (g : C19Lattice S) (dt : ℝ)
+abbrev canonicalTwoStepAction [Fintype S] (g : C19Lattice S) (dt : ℝ)
     (p q r : State S) : ℝ :=
-  dt * canonicalAction g p (Stage1Native.stateDifferenceVelocity dt p q) +
-  dt * canonicalAction g q (Stage1Native.stateDifferenceVelocity dt q r)
+  LeanEinstein.Stage1.twoStepAction g dt p q r
 
 theorem canonical_two_step_eq [Fintype S] (g : C19Lattice S) (dt : ℝ)
     (p q r : State S) :
-    canonicalTwoStepAction g dt p q r = LeanEinstein.Stage1.twoStepAction g dt p q r := by
-  simp only [canonicalTwoStepAction, LeanEinstein.Stage1.twoStepAction, canonical_action_eq]
+    canonicalTwoStepAction g dt p q r = LeanEinstein.Stage1.twoStepAction g dt p q r := rfl
 
 open Stage1Native (stateLine purePsiDirection pureChiDirection
   psiMomentumPair chiMomentumPair centeredSecondDifference
@@ -95,11 +84,7 @@ theorem canonical_middle_variation [Fintype S] (g : C19Lattice S)
     HasDerivAt (fun t => canonicalTwoStepAction g dt p (stateLine q u t) r)
       (Stage1Native.discreteActionFirstVariation chi0 1 dt p q r u (c19Bond g) -
         dt * LeanEinstein.FlatClock.variationDelta g q u) 0 := by
-  have same (p q r : State S) :
-      canonicalTwoStepAction g dt p q r = LeanEinstein.FlatClock.twoStepAction g dt p q r :=
-    (canonical_two_step_eq g dt p q r).trans rfl
-  simpa only [same] using
-    LeanEinstein.FlatClock.middle_variation g dt p q r u
+  exact LeanEinstein.FlatClock.middle_variation g dt p q r u
 
 /-- V3.7 stationarity in both independent fields is equivalent to the
 reciprocal centered equations at any nonzero time step. -/
@@ -117,8 +102,7 @@ theorem lorentz_stage1 [Fintype S] (g : C19Lattice S) (dt : ℝ) (hdt : dt ≠ 0
       chiMomentumPair 1 (centeredSecondDifference dt p q r) e =
         chiEulerLagrangeForce chi0 q (c19Bond g) e -
           LeanEinstein.FlatClock.variationDelta g q (pureChiDirection e) := by
-  simpa only [canonical_two_step_eq] using
-    LeanEinstein.Stage1.equations_of_motion g dt hdt p q r
+  exact LeanEinstein.Stage1.equations_of_motion g dt hdt p q r
 
 end
 end LeanLorentz

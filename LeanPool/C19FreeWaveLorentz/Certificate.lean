@@ -12,6 +12,7 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 
 module
 
+public import LeanPool.C19FreeWaveLorentz.AxialBoost
 public import LeanPool.C19FreeWaveLorentz.PacketSectorReadouts
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 
@@ -171,41 +172,6 @@ theorem free_packet_frame_certificate {I : Type*} [Fintype I] {branch : Propagat
   exact (matched_packet_readout_bound a b nativeA nativeB reference t t' x x' hpair).trans
     (add_le_add (add_le_add le_rfl (chart_uniform_budget a reference t))
       (add_le_add le_rfl (chart_uniform_budget b reference t')))
-
-/-- The lattice-coordinate axial momentum of a massive rest mode after a reference boost. -/
-def axialRestBoostMomentum (η : ℝ) : ℝ :=
-  chi0 * Real.sinh η / LeanDirac.c19ContinuumSpeed
-
-theorem axial_rest_boost_on_mass_shell (η : ℝ) :
-    nativeContinuumBoost 0 η (observedMomentum .matter (axialMomentum 0)) =
-      observedMomentum .matter (axialMomentum (axialRestBoostMomentum η)) := by
-  have hc : 0 < LeanDirac.c19ContinuumSpeed := by unfold LeanDirac.c19ContinuumSpeed; positivity
-  have hc2 : LeanDirac.c19ContinuumSpeed ^ 2 = 12 := by
-    unfold LeanDirac.c19ContinuumSpeed
-    exact Real.sq_sqrt (by norm_num)
-  have hm : 0 < chi0 := by norm_num [chi0]
-  have he0 : Real.sqrt (branchContinuumSq .matter (axialMomentum 0)) = chi0 := by
-    simpa [branchContinuumSq, branchMassSq, axialMomentum, momentumNormSq, Matrix.head_cons,
-      Matrix.tail_cons] using Real.sqrt_sq hm.le
-  have he : Real.sqrt (branchContinuumSq .matter (axialMomentum (axialRestBoostMomentum η))) =
-      chi0 * Real.cosh η := by
-    apply (Real.sqrt_eq_iff_eq_sq (branch_continuum_nonnegative _ _) (by positivity)).2
-    simp [branchContinuumSq, branchMassSq, axialMomentum, momentumNormSq, axialRestBoostMomentum,
-      div_pow, hc2]
-    linear_combination - (chi0 ^ 2) * Real.cosh_sq_sub_sinh_sq η
-  have hC : Real.cosh (η / 2) ^ 2 + Real.sinh (η / 2) ^ 2 = Real.cosh η := by
-    rw [← Real.cosh_two_mul, show 2 * (η / 2) = η by ring]
-  have hS : 2 * Real.cosh (η / 2) * Real.sinh (η / 2) = Real.sinh η := by
-    rw [mul_right_comm, ← Real.sinh_two_mul, show 2 * (η / 2) = η by ring]
-  apply Prod.ext
-  · simp only [nativeContinuumBoost, observedMomentum, he0, he]
-    simp [LeanDirac.covariantObservableFiniteBoostEnergy, axialMomentum, hC, mul_comm]
-  · simp only [nativeContinuumBoost, observedMomentum, he0]
-    funext j
-    fin_cases j <;>
-      simp [LeanDirac.covariantObservableFiniteBoostMomentum, axialMomentum, hS,
-        axialRestBoostMomentum]
-    field_simp
 
 theorem axial_rest_boost_band_iff (η r : ℝ) :
     |axialRestBoostMomentum η| ≤ r ↔

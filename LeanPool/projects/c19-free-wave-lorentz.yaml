@@ -47,6 +47,7 @@ main_results:
     packet. The computed whole-packet momentum bound from the input radius and boost
     rapidity must fit within the requested output radius, which must lie in [0, 1/2].
     The output chart uses one common time step dt with 0 < dt ≤ 1/40.
+    Its reference four-momenta are the axial boosts of the input reference four-momenta.
     The light branch permits zero frequency.
 tags:
 - mathematical-physics

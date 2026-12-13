@@ -21,21 +21,18 @@ public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
 
 namespace LeanLorentz
 noncomputable section
-open BigOperators
 
 /-- Forward difference on a single mode. Both the spatial circulation and
 the temporal electric readout use this multiplier with their own increments. -/
 def forwardWaveSlope (step angle : ℝ) : ℂ :=
   (wavePhase angle - 1) / (step : ℂ)
 
-theorem forward_wave_slope_error (step angle : ℝ) (hs : step ≠ 0) (ha : |angle| ≤ 1) :
+theorem forward_wave_slope_error (step angle : ℝ) (ha : |angle| ≤ 1) :
     ‖forwardWaveSlope step angle - Complex.I * (angle / step : ℝ)‖ ≤ angle ^ 2 / |step| := by
-  have hstep : (step : ℂ) ≠ 0 := by exact_mod_cast hs
   have hq : forwardWaveSlope step angle - Complex.I * (angle / step : ℝ) =
       (Complex.exp (Complex.I * (angle : ℂ)) - 1 - Complex.I * (angle : ℂ)) /
         (step : ℂ) := by
-    simp only [forwardWaveSlope, wavePhase, Complex.ofReal_div]
-    field_simp
+    simp only [forwardWaveSlope, wavePhase, Complex.ofReal_div, ← mul_div_assoc, ← sub_div]
   rw [hq, norm_div, Complex.norm_real, Real.norm_eq_abs]
   apply div_le_div_of_nonneg_right _ (abs_nonneg _)
   have h := Complex.norm_exp_sub_one_sub_id_le
@@ -46,19 +43,21 @@ theorem forward_wave_slope_error (step angle : ℝ) (hs : step ≠ 0) (ha : |ang
 def centeredWaveSlope (step angle : ℝ) : ℂ :=
   (wavePhase angle - wavePhase (-angle)) / (2 * (step : ℂ))
 
-theorem centered_wave_slope_eq (step angle : ℝ) (hstep : step ≠ 0) :
+theorem centered_wave_slope_eq (step angle : ℝ) :
     centeredWaveSlope step angle = Complex.I * (Real.sin angle / step : ℝ) := by
-  have hs : (step : ℂ) ≠ 0 := by exact_mod_cast hstep
-  simp [centeredWaveSlope, wave_phase_eq_multiplier, phaseMultiplier, Real.cos_neg, Real.sin_neg]
-  field_simp
-  ring
+  have hn : wavePhase angle - wavePhase (-angle) =
+      2 * (Complex.I * (Real.sin angle : ℂ)) := by
+    simp only [wave_phase_eq_cos_add_sin_mul_I, Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]
+    ring
+  rw [centeredWaveSlope, hn, mul_div_mul_left _ _ (by norm_num : (2 : ℂ) ≠ 0),
+    Complex.ofReal_div, mul_div_assoc]
 
 /-- Integer-layer velocity alignment gives a quadratic time step error
 when the phase increment is proportional to the time step. -/
-theorem centered_wave_slope_error (step angle : ℝ) (hs : step ≠ 0) (ha : 0 ≤ angle) :
+theorem centered_wave_slope_error (step angle : ℝ) (ha : 0 ≤ angle) :
     ‖centeredWaveSlope step angle - Complex.I * (angle / step : ℝ)‖ ≤
       angle ^ 3 / (6 * |step|) := by
-  rw [centered_wave_slope_eq step angle hs, ← mul_sub, norm_mul, Complex.norm_I, one_mul,
+  rw [centered_wave_slope_eq step angle, ← mul_sub, norm_mul, Complex.norm_I, one_mul,
     ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, ← sub_div, abs_div]
   have hlo := Real.sin_ge_sub_cube ha
   have hup : Real.sin angle ≤ angle := (le_abs_self _).trans
@@ -90,26 +89,6 @@ theorem dirac_readout_velocity_bound (mass px py pz : ℂ) (u a b : LeanDirac.Un
   have cancel (c x y : ℂ) : c + x - (c + y)=x - y := by ring
   fin_cases j <;> norm_num [LeanDirac.cubicalPhaseReadout, cancel,
       LeanDirac.cubicalPhaseLower, diff, norm_div, norm_mul] <;> first | exact left | exact right
-
-/-- Varying both phase and readout amplitude over a packet introduces two
-separate terms. An upstream readout bound can be substituted into the
-amplitude term independently of the frequency error. -/
-theorem packet_component_error {I : Type*} [Fintype I]
-    (a b : I → ℂ) (phase native reference : I → ℝ) (t : ℝ) :
-    ‖phasePacket a phase native t - phasePacket b phase reference t‖ ≤
-      (∑ i, ‖a i - b i‖) + |t| * ∑ i, ‖b i‖ * |native i - reference i| := by
-  have hab : ‖phasePacket a phase native t - phasePacket b phase native t‖ ≤
-      ∑ i, ‖a i - b i‖ := by
-    unfold phasePacket
-    rw [← Finset.sum_sub_distrib]
-    apply (norm_sum_le _ _).trans
-    apply Finset.sum_le_sum
-    intro i _
-    rw [← sub_mul, norm_mul, wave_phase_norm, mul_one]
-  have h := dist_triangle (phasePacket a phase native t) (phasePacket b phase native t)
-    (phasePacket b phase reference t)
-  simp only [dist_eq_norm] at h
-  exact h.trans (add_le_add hab (phase_packet_error b phase native reference t))
 
 end
 end LeanLorentz

@@ -13,6 +13,7 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 module
 
 public import LeanPool.C19FreeWaveLorentz.VacuumQuadratic
+public import Mathlib.Analysis.Complex.Trigonometric
 
 /-! # Centered evolution from a scalar quadratic mode action -/
 
@@ -74,25 +75,33 @@ theorem mode_stationary_iff (dt frequencySq : ℝ) (hdt : dt ≠ 0) (p q r : ℂ
       ring
     simpa [hR] using mode_directional_derivative dt frequencySq hdt p q r e
 
-/-- The unit complex factor for a phase advance of `θ` in one time step. -/
-def phaseMultiplier (θ : ℝ) : ℂ := (Real.cos θ : ℂ) + (Real.sin θ : ℂ) * Complex.I
+/-- The unit complex factor for a real phase angle in radians. -/
+def wavePhase (phase : ℝ) : ℂ := Complex.exp (Complex.I * (phase : ℂ))
+
+/-- The scalar recurrence's phase factor. -/
+abbrev phaseMultiplier := wavePhase
+
+theorem wave_phase_eq_cos_add_sin_mul_I (a : ℝ) :
+    wavePhase a = (Real.cos a : ℂ) + (Real.sin a : ℂ) * Complex.I := by
+  unfold wavePhase
+  rw [mul_comm, Complex.exp_ofReal_mul_I]
 
 /-- The phase of a nonzero mode solves the native recurrence exactly when
 its cosine satisfies the centered time dispersion. -/
 theorem centered_phase_iff (dt frequencySq θ : ℝ) (q : ℂ) (hq : q ≠ 0) :
-    phaseMultiplier θ * q =
-      2 * q - phaseMultiplier (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q ↔
+    wavePhase θ * q =
+      2 * q - wavePhase (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q ↔
     2 * (1 - Real.cos θ) = dt ^ 2 * frequencySq := by
-  have hsum : phaseMultiplier θ + phaseMultiplier (-θ) =
+  have hsum : wavePhase θ + wavePhase (-θ) =
       (2 * Real.cos θ : ℝ) := by
-    simp [phaseMultiplier, Real.cos_neg, Real.sin_neg]
+    simp [wave_phase_eq_cos_add_sin_mul_I, Real.cos_neg, Real.sin_neg]
     ring
   have heq :
-      phaseMultiplier θ * q -
-        (2 * q - phaseMultiplier (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q) =
+      wavePhase θ * q -
+        (2 * q - wavePhase (-θ) * q - (dt ^ 2 * frequencySq : ℝ) * q) =
       ((2 * Real.cos θ - 2 + dt ^ 2 * frequencySq : ℝ) : ℂ) * q := by
     calc
-      _ = (phaseMultiplier θ + phaseMultiplier (-θ) - 2 + (dt ^ 2 * frequencySq : ℝ)) * q := by ring
+      _ = (wavePhase θ + wavePhase (-θ) - 2 + (dt ^ 2 * frequencySq : ℝ)) * q := by ring
       _ = _ := by rw [hsum]; push_cast; ring
   rw [← sub_eq_zero, heq, mul_eq_zero, or_iff_left hq, Complex.ofReal_eq_zero]
   constructor <;> intro h <;> linarith

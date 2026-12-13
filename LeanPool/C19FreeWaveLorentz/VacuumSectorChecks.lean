@@ -13,7 +13,6 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 module
 
 public import LeanPool.C19FreeWaveLorentz.VacuumSpectrum
-public import LeanPool.C19FreeWaveLorentz.CenteredMode
 public import LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell
 
 /-! # The registered light and matter branches in the full vacuum spectrum -/

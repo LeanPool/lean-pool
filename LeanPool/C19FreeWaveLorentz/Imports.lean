@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.C19FreeWaveLorentz
+public import LeanPool.C19FreeWaveLorentz.AxialBoost
 public import LeanPool.C19FreeWaveLorentz.CanonicalAction
 public import LeanPool.C19FreeWaveLorentz.CenteredMode
 public import LeanPool.C19FreeWaveLorentz.Certificate

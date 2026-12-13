@@ -12,8 +12,9 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 
 module
 
-public import LeanPool.C19FreeWaveLorentz.Certificate
+public import LeanPool.C19FreeWaveLorentz.PacketBand
 public import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Direction-independent fourth order and a uniform C19 angular bound -/
 
