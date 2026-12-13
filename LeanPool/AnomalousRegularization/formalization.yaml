@@ -6,8 +6,10 @@ project:
     Hölder regularity and exponential variance decay for passive scalars on the two-dimensional
     torus along diffusivity bands accumulating at zero. It proves Hölder bounds for
     essential left L² traces on admissible tubes following the finite-stage flow,
-    and subsequential transport limits along diffusivities in those bands tending to
-    zero. The local limit uses a common outer tube and a uniform normalized space-time L² bound.
+    and subsequential transport limits along diffusivities in those bands tending to zero.
+    The global limit uses weak solutions on every finite forward interval from a common
+    initial time, with locally uniform convergence strictly after that time. The local
+    limit uses a common outer tube and a uniform normalized space-time L² bound.
   authors:
   - Scott Armstrong
   - Vlad Vicol

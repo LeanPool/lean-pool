@@ -5,8 +5,10 @@ summary: >-
   regularity and exponential variance decay for passive scalars on the two-dimensional
   torus along diffusivity bands accumulating at zero. It proves Hölder bounds for
   essential left L² traces on admissible tubes following the finite-stage flow,
-  and subsequential transport limits along diffusivities in those bands tending to
-  zero. The local limit uses a common outer tube and a uniform normalized space-time L² bound.
+  and subsequential transport limits along diffusivities in those bands tending to zero.
+  The global limit uses weak solutions on every finite forward interval from a common
+  initial time, with locally uniform convergence strictly after that time. The local
+  limit uses a common outer tube and a uniform normalized space-time L² bound.
 branch: analysis of partial differential equations
 entry_module: LeanPool.AnomalousRegularization
 authors:
@@ -46,8 +48,12 @@ main_results:
     dissipation bounds in the prescribed diffusivity bands. On admissible tubes
     following the finite-stage flow, the smaller-disc essential left L² traces
     satisfy spatial Hölder bounds after the waiting time. The global and local
-    transport limits take diffusivities tending to zero within the bands. The
-    local limit uses a common outer tube and a uniform normalized space-time L² bound.
+    transport limits take diffusivities tending to zero within the bands. For the
+    global limit, the weak solutions have uniformly bounded L² initial data and
+    solve the equation on every finite forward interval from a common initial time.
+    A subsequence of continuous representatives converges locally uniformly strictly
+    after that time. The local limit uses a common outer tube and a uniform normalized
+    space-time L² bound.
 - declaration: AVRegularity.interior_regularity_and_dissipation
   source_ref: Theorems A and B, Section 3, equations (3.2)–(3.6), existential form
   informal: >-
@@ -78,10 +84,12 @@ main_results:
 - declaration: AVRegularity.vanishing_diffusivity_limits
   source_ref: Corollary D(a), Section 9.5
   informal: >-
-    Along diffusivities in the bands tending to zero, weak solutions with uniformly
-    bounded L² initial data have locally uniformly convergent continuous
-    representatives on a subsequence. The limit solves the transport equation,
-    has the weak initial trace, and retains the regularity bounds.
+    Let diffusivities in the prescribed bands tend to zero. The weak solutions have
+    uniformly bounded L² initial data at one common time a and solve the equation
+    on every finite forward interval from a. On a subsequence their continuous
+    representatives converge locally uniformly for t > a. The limit solves the
+    transport equation, has the weak L² limit of the subsequence's initial data as
+    its weak initial trace, and retains the regularity bounds.
 - declaration: AVRegularity.vanishing_diffusivity_limits_local
   source_ref: Corollary D(b), Section 9.5
   informal: >-
