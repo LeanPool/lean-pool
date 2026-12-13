@@ -446,12 +446,9 @@ theorem iii_pt_B {us ud ρ : ℝ} (hud0 : 0 ≤ ud) (hud1 : ud ≤ 1) :
 end FF
 
 /-- (M) Lemma 7.3(i): `W ≤ a² + min{α, √3 α^{3/2}}`, written as two bounds. -/
-theorem fourierFacts_i {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (_hbal : E f = 0) (hmono : Monotone
-  f)
-    {i0 : ι} (_hmax : ∀ j, fc f {j} ≤ fc f {i0}) :
+theorem fourierFacts_i {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hmono : Monotone f) {i0 : ι} :
     W1 f ≤ 1 - fc f {i0} + fc f {i0} ^ 2 ∧
       W1 f ≤ fc f {i0} ^ 2 + Real.sqrt (3 * (1 - fc f {i0}) ^ 3) := by
-  clear _hmax _hbal
   have hcases := FF.secSD_cases hB hmono i0
   have hEd : E (secD i0 f) = fc f {i0} := FF.E_secD f i0
   set a := fc f {i0} with ha_def
@@ -706,12 +703,10 @@ theorem fourierFacts_ii {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E
   exact FF.ii_arith hX0 hVa hVQ hQ
 
 /-- (M) Lemma 7.3(iii): for `0 ≤ ρ ≤ 1/√3`, `Var(u²) ≤ ρ⁴ α (4 + 18α + 8ρ²)`. -/
-theorem fourierFacts_iii {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0) (hmono : Monotone
-  f)
-    {i0 : ι} (_hmax : ∀ j, fc f {j} ≤ fc f {i0}) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : 3 * ρ ^ 2 ≤ 1) :
+theorem fourierFacts_iii {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0)
+    (hmono : Monotone f) {i0 : ι} {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : 3 * ρ ^ 2 ≤ 1) :
     Var (fun x => T ρ f x ^ 2) ≤
       ρ ^ 4 * (1 - fc f {i0}) * (4 + 18 * (1 - fc f {i0}) + 8 * ρ ^ 2) := by
-  clear _hmax
   have hcases := FF.secSD_cases hB hmono i0
   have hEd : E (secD i0 f) = fc f {i0} := FF.E_secD f i0
   have hEs : E (secS i0 f) = 0 := by rw [FF.E_secS, hbal]
@@ -832,11 +827,10 @@ theorem fourierFacts_iv {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E
 
 /-- (M) Lemma 7.4, first part: `E L⁴ ≤ E₂(a, W)` and `E L⁶ ≤ E₃(a, W)` for `a = max_i |a_i|`
 (attained). -/
-theorem moments_L {f : (ι → Bool) → ℝ} (_hB : IsBoolean f) {a : ℝ} (ha : ∀ j, |fc f {j}| ≤ a)
+theorem moments_L {f : (ι → Bool) → ℝ} {a : ℝ} (ha : ∀ j, |fc f {j}| ≤ a)
     (hatt : ∃ i, |fc f {i}| = a) :
     E (fun x => radSum (fun i => fc f {i}) x ^ 4) ≤ E2 a (W1 f) ∧
       E (fun x => radSum (fun i => fc f {i}) x ^ 6) ≤ E3 a (W1 f) := by
-  clear _hB
   obtain ⟨i0, hi0⟩ := hatt
   set b : ι → ℝ := fun i => fc f {i} with hb
   have hW : W1 f = powSum b 2 := rfl
@@ -1062,7 +1056,7 @@ theorem moments_u_four {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E 
     (ha : ∀ j, |fc f {j}| ≤ a) (hatt : ∃ i, |fc f {i}| = a) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : 3 * ρ ^ 2
       ≤ 1) :
     E (fun x => T ρ f x ^ 4) ≤ ρ ^ 4 * Pk 2 (E2 a (W1 f)) ρ (W1 f) := by
-  have hL4 := (moments_L hB ha hatt).1
+  have hL4 := (moments_L ha hatt).1
   have hW1 : W1 f ≤ 1 := W1_le_one hB
   have hg2 := FF.E_sub_radSum_sq hB
   have hρ1' : ρ ≤ 1 := by nlinarith
@@ -1123,7 +1117,7 @@ theorem moments_u_six {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f
     (ha : ∀ j, |fc f {j}| ≤ a) (hatt : ∃ i, |fc f {i}| = a) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : 5 * ρ ^ 2
       ≤ 1) :
     E (fun x => T ρ f x ^ 6) ≤ ρ ^ 6 * Pk 3 (E3 a (W1 f)) ρ (W1 f) := by
-  have hL6 := (moments_L hB ha hatt).2
+  have hL6 := (moments_L ha hatt).2
   have hW1 : W1 f ≤ 1 := W1_le_one hB
   have hg2 := FF.E_sub_radSum_sq hB
   have hρ1' : ρ ≤ 1 := by nlinarith

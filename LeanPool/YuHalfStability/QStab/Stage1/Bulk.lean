@@ -72,7 +72,7 @@ theorem bulk_domain {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f =
   -- Lemma 7.5
   -- with `F = f`, `β = a²/W` (`a_j² ≤ a² = βW`; `β ≤ 1/3` iff `3a² ≤ W`) the low-influence cap.
   have ha0 : ∀ j, 0 ≤ fc f {j} := fc_singleton_nonneg_of_monotone hmono
-  have hfi := fourierFacts_i hB hbal hmono hmax
+  have hfi := fourierFacts_i (i0 := i0) hB hmono
   have habs : ∀ j, |fc f {j}| ≤ fc f {i0} := fun j => by
     rw [abs_of_nonneg (ha0 j)]
     exact hmax j

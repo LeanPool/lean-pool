@@ -47,7 +47,7 @@ With `α = 1 - a ∈ (0, 1/10]`, `W = W₁(f)`, `u = T_ρ f`, `μ = E u²`, `V =
 
 /-- (M) Proposition 7.8: `E D(T_ρ f) > D(ρ)` in the near-dictator regime. -/
 theorem near_dictator {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f = 0) (hmono : Monotone f)
-    {i0 : ι} (hmax : ∀ j, fc f {j} ≤ fc f {i0}) (ha0 : 9 / 10 ≤ fc f {i0}) (ha1 : fc f {i0} < 1)
+    {i0 : ι} (ha0 : 9 / 10 ≤ fc f {i0}) (ha1 : fc f {i0} < 1)
     {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1 / 4) :
     Spec.D ρ < E (fun x => Spec.D (T ρ f x)) := by
   -- Notation: `a = f̂({i0})`, `α = 1 - a`, `W = W₁(f)`, `u = T_ρ f`, `μ = E u²`, `V = Var(u²)`.
@@ -72,7 +72,7 @@ theorem near_dictator {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f
   -- (M) Lemma 7.3 (iv): `μ ≤ ρ² W + ρ⁴ (1 - W)`.
   have hiv : μ ≤ ρ ^ 2 * W + ρ ^ 4 * (1 - W) := fourierFacts_iv hB hbal hρabs
   -- (M) Lemma 7.3 (i): `W ≤ a² + √(3 α³)`.
-  have hi : W ≤ a ^ 2 + Real.sqrt (3 * (1 - a) ^ 3) := (fourierFacts_i hB hbal hmono hmax).2
+  have hi : W ≤ a ^ 2 + Real.sqrt (3 * (1 - a) ^ 3) := (fourierFacts_i (i0 := i0) hB hmono).2
   -- `√(3 α³) ≤ (548/1000) α`, since `3 α ≤ 3/10 ≤ (548/1000)²`.
   have hsqrt : Real.sqrt (3 * (1 - a) ^ 3) ≤ 548 / 1000 * (1 - a) := by
     rw [Real.sqrt_le_left (by linarith)]
@@ -83,7 +83,7 @@ theorem near_dictator {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f
     nlinarith [mul_nonneg hα.le (by linarith : (0 : ℝ) ≤ a - 9 / 10)]
   -- (M) Lemma 7.3 (iii): `Var(u²) ≤ ρ⁴ α (4 + 18 α + 8 ρ²)`.
   have hiii : V ≤ ρ ^ 4 * (1 - a) * (4 + 18 * (1 - a) + 8 * ρ ^ 2) :=
-    fourierFacts_iii hB hbal hmono hmax hρ0.le (by nlinarith)
+    fourierFacts_iii (i0 := i0) hB hbal hmono hρ0.le (by nlinarith)
   -- Bounds on `μ`: `0 ≤ μ`, `ρ² - μ ≥ ρ² (1 - ρ²)(1 - W) ≥ ρ² (15/16)(1352/1000) α > 0`, `μ ≤
   -- 1/16`.
   have hμ0 : 0 ≤ μ := by

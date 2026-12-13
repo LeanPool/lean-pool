@@ -128,7 +128,7 @@ theorem quarter_pos {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (hbal : E f =
     have hstrict : Spec.D ρ < E (fun x => Spec.D (T ρ g x)) := by
       rcases le_or_gt (fc g {i0}) (9 / 10) with h9 | h9
       · exact bulk_main hgB hgbal hgmono hmax h9 hρ0 hρ1
-      · exact near_dictator hgB hgbal hgmono hmax h9.le hlt hρ0 hρ1
+      · exact near_dictator hgB hgbal hgmono h9.le hlt hρ0 hρ1
     have hlt' := hstrict.trans_le hgle
     exact ⟨hlt'.le, fun heq => absurd heq hlt'.ne'⟩
 
