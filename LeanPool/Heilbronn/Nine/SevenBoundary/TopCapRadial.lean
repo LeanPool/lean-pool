@@ -387,7 +387,9 @@ theorem cvx_XFH (H : ConvHyp a h b c d e f g k) : 0 < sarea (g, k) (f, 1) (0, h)
 theorem exterior_convex (H : ConvHyp a h b c d e f g k) :
     IsConvexPolygon (exteriorOctagon a h b c d e f (g, k)) := by
   intro i j l hij hjl
-  fin_cases i <;> fin_cases j <;> (try simp at hij) <;> fin_cases l <;> (try simp at hjl)
+  fin_cases i <;> fin_cases j <;>
+    simp only [Fin.reduceFinMk, Fin.reduceLT] at hij <;> fin_cases l <;>
+    simp only [Fin.reduceFinMk, Fin.reduceLT] at hjl
   exacts [cvx_ABC H, cvx_ABD H, cvx_ABE H, cvx_ABX H, cvx_ABF H, cvx_ABH H, cvx_ACD H, cvx_ACE H,
       cvx_ACX H, cvx_ACF H, cvx_ACH H, cvx_ADE H, cvx_ADX H, cvx_ADF H, cvx_ADH H, cvx_AEX H,
       cvx_AEF H, cvx_AEH H, cvx_AXF H, cvx_AXH H, cvx_AFH H, cvx_BCD H, cvx_BCE H, cvx_BCX H,

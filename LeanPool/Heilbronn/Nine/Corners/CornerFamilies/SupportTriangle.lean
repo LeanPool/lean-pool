@@ -5,6 +5,7 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+public import Mathlib.Analysis.Convex.Combination
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies.Stars
 public import LeanPool.Heilbronn.Nine.Corners.OppositeCorners
 
@@ -236,13 +237,13 @@ theorem support_core {n : ℕ} (hn : 6 ≤ n) (P : Fin n → Point) (hP : ∀ i,
         rw [Mx, hc]; ext <;> simp only <;> field_simp
       have e2 : M (P p) = (0, h) := by
         rw [Mx]; ext
-        · show ((P p).2 - ρ * (P p).1) / (1 - ρ) = 0
+        · change ((P p).2 - ρ * (P p).1) / (1 - ρ) = 0
           rw [hρp, sub_self, zero_div]
         · rfl
       have e3 : M (P q) = (f, 1) := by
         rw [Mx]; ext
         · rfl
-        · show ((P q).1 - η * (P q).2) / (1 - η) = 1
+        · change ((P q).1 - η * (P q).2) / (1 - η) = 1
           rw [div_eq_one_iff_eq h1η.ne']; linarith
       intro i
       fin_cases i <;> simp [OppositeCorners.halfSquareConfig, e0, e1, e2, e3]
@@ -305,22 +306,22 @@ theorem nontriangularHullLemma_affine {n : ℕ} (hn : 6 ≤ n) (P : Fin n → Po
         · exfalso; linarith
         · exact h'
       refine ⟨div_nonneg h3 hS0.le, ?_, ?_⟩
-      · show sarea W U (P i) / S ≤ 1 - sarea V W (P i) / S
+      · change sarea W U (P i) / S ≤ 1 - sarea V W (P i) / S
         have : (sarea W U (P i) + sarea V W (P i)) / S ≤ 1 := by
           rw [div_le_one hS0]; linarith
         rw [add_div] at this; linarith
-      · show 1 - sarea V W (P i) / S ≤ 1
+      · change 1 - sarea V W (P i) / S ≤ 1
         have := div_nonneg h2 hS0.le; linarith
     · have hS0 : S < 0 := by
         rcases hUVW.lt_or_gt with h' | h'
         · exact h'
         · exfalso; linarith
       refine ⟨div_nonneg_of_nonpos h3 hS0.le, ?_, ?_⟩
-      · show sarea W U (P i) / S ≤ 1 - sarea V W (P i) / S
+      · change sarea W U (P i) / S ≤ 1 - sarea V W (P i) / S
         have : (sarea W U (P i) + sarea V W (P i)) / S ≤ 1 := by
           rw [div_le_iff_of_neg hS0]; linarith
         rw [add_div] at this; linarith
-      · show 1 - sarea V W (P i) / S ≤ 1
+      · change 1 - sarea V W (P i) / S ≤ 1
         have := div_nonneg_of_nonpos h2 hS0.le; linarith
   have hLa : (L ∘ P) a = (0, 0) := by
     simp only [Function.comp, Lx, ha]
@@ -393,10 +394,12 @@ theorem endpointLemma (P : Fin 7 → Point) (hP : ∀ i, P i ∈ lowerTriangle)
   obtain ⟨h3r, h3c, h3a⟩ := h3
   obtain ⟨h4r, h4c, h4a⟩ := h4
   have hARC : 0 < sarea (P a) (P r) (P c) := by
-    rw [ha, hc]; unfold sarea; simp
+    rw [ha, hc]
+    simp only [sarea, sub_zero, mul_one, sub_pos]
     have := (hP r).2.1
     have hne := sarea_ne_zero_of_min_pos hpos a r c (Ne.symm hra) hrc hac
-    rw [ha, hc] at hne; unfold sarea at hne; simp at hne
+    rw [ha, hc] at hne
+    simp only [sarea, sub_zero, mul_one] at hne
     exact lt_of_le_of_ne this (fun h => hne (by linarith))
   have inside : ∀ i, i ≠ r → i ≠ c → i ≠ a → InsideTriangle (P i) (P a) (P r) (P c) := by
     intro i hir hic hia
@@ -469,16 +472,40 @@ theorem typeIII_le1upper (U V W X Y Z : Point) (hU : U ∈ unitSquare) (hV : V �
   obtain ⟨j, hj⟩ := hj
   fin_cases j
   · exact typeIII_five_lower hU hV hW hX hY hZ 1 2 3 4 5 (by decide)
-      (by intro e he; simp at he; apply hj; rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
+      (by
+        intro e he
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+        apply hj
+        rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
   · exact typeIII_five_lower hU hV hW hX hY hZ 0 2 3 4 5 (by decide)
-      (by intro e he; simp at he; apply hj; rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
+      (by
+        intro e he
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+        apply hj
+        rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
   · exact typeIII_five_lower hU hV hW hX hY hZ 0 1 3 4 5 (by decide)
-      (by intro e he; simp at he; apply hj; rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
+      (by
+        intro e he
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+        apply hj
+        rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
   · exact typeIII_five_lower hU hV hW hX hY hZ 0 1 2 4 5 (by decide)
-      (by intro e he; simp at he; apply hj; rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
+      (by
+        intro e he
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+        apply hj
+        rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
   · exact typeIII_five_lower hU hV hW hX hY hZ 0 1 2 3 5 (by decide)
-      (by intro e he; simp at he; apply hj; rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
+      (by
+        intro e he
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+        apply hj
+        rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
   · exact typeIII_five_lower hU hV hW hX hY hZ 0 1 2 3 4 (by decide)
-      (by intro e he; simp at he; apply hj; rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
+      (by
+        intro e he
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+        apply hj
+        rcases he with rfl | rfl | rfl | rfl | rfl <;> decide)
 
 end Heilbronn.Nine.CornerFamilies

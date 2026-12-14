@@ -166,7 +166,7 @@ theorem endpoint_bounds_of_isolates_C {h c d f : ℝ} {L M X P : Point} (hS : Co
     rw [le_div_iff₀ c0]; nlinarith
   have e1 : h * c * c - 8 / 73 * ((c + h * f) + c) = c * (h * c - 2 * (8 / 73) - 8 / 73 * (h * f /
       c)) := by
-    field_simp; try ring
+    field_simp; ring
   have hb : 0 < h * c - 2 * (8 / 73) - 8 / 73 * (h * f / c) := by
     rw [e1] at b1; exact pos_of_mul_pos_right b1 c0.le
   have hG : 0 ≤ endpointG (h * c) (h * f / c) := by

@@ -355,7 +355,7 @@ theorem box_some_poly_neg (h u v r : ℝ) (hh : 49 / 60 ≤ h) (hh' : h ≤ 1)
         ConvexPairCert.ehD, Cert.Expr.eval_plus, Cert.Expr.eval_minus, Cert.Expr.eval_times,
         Cert.Expr.eval_k, Cert.Expr.eval_v, Cert.Expr.eval_one, pointOf_zero, pointOf_succ,
         reducedHCDF, poly0, areaA, areaU, areaΔ]
-      push_cast; field_simp
+      push_cast; field_simp; ring
     simp only [Cert.Expr.eval_minus, Cert.Expr.eval_zero, e] at hpos
     nlinarith
   · right; left
@@ -364,7 +364,7 @@ theorem box_some_poly_neg (h u v r : ℝ) (hh : 49 / 60 ≤ h) (hh' : h ≤ 1)
       simp only [TriangularPairCert.eP1, ConvexPairCert.eU, Cert.Expr.eval_plus,
         Cert.Expr.eval_minus, Cert.Expr.eval_times, Cert.Expr.eval_k, Cert.Expr.eval_v,
         Cert.Expr.eval_one, pointOf_zero, pointOf_succ, reducedHCDF, poly1, areaU]
-      push_cast; field_simp
+      push_cast; field_simp; ring
     simp only [Cert.Expr.eval_minus, Cert.Expr.eval_zero, e] at hpos
     nlinarith
   · right; right; left
@@ -384,7 +384,7 @@ theorem box_some_poly_neg (h u v r : ℝ) (hh : 49 / 60 ≤ h) (hh' : h ≤ 1)
         Cert.Expr.eval_plus, Cert.Expr.eval_minus, Cert.Expr.eval_times, Cert.Expr.eval_k,
         Cert.Expr.eval_v, Cert.Expr.eval_one, pointOf_zero, pointOf_succ, reducedHCDF, poly3,
         capT, areaU]
-      push_cast; field_simp
+      push_cast; field_simp; ring
     simp only [Cert.Expr.eval_minus, Cert.Expr.eval_zero, e] at hpos
     linarith
 
