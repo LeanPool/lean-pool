@@ -227,7 +227,7 @@ lemma localPoly_char :
     rw [← mul_one X, reverse_X_mul, reverse_one]
   split
   · rw [pow_one,reverse_add_C]
-    simp [sub_eq_add_neg, reverse_X]
+    simp only [sub_eq_add_neg, reverse_X, natDegree_X, pow_one, map_neg, neg_mul]
   · simp [reverse_one]
 
 end Artin

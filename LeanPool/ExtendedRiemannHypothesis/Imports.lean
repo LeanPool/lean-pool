@@ -963,6 +963,7 @@ public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.SpectralBo
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.SpectralBooks.Wick
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.Wave
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.ZariskiCurve
+public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Crossing
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Diagonal.Bound
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Diagonal.BoundCore
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Diagonal.Clip

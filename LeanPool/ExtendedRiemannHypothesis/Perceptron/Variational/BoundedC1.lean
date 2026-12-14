@@ -309,39 +309,6 @@ lemma parametricHeatJet_deriv_nonpos (g : Jet3) (θ : ℝ) (ps : List HeatInterv
   change (-1/2:ℝ)*heatBoundarySum g θ ps 0 x ≤ 0
   exact mul_nonpos_of_nonpos_of_nonneg (by norm_num) (heatBoundarySum_nonneg g θ ps 0 ht x)
 
-lemma heatLogBCF_time_continuousAt_all (g : Jet3) (d : ℝ≥0) (s : ℝ) :
-    ContinuousAt (fun t : ℝ => heatLogBCF t.toNNReal d g.f) s := by
-  by_cases hd : d = 0
-  · subst d
-    have he : (fun t : ℝ => heatLogBCF t.toNNReal 0 g.f) =
-        (fun t => gaussianAverageBCF t.toNNReal g.f) := by ext t x; simp [heatLog]
-    rw [he]
-    exact (gaussianAverageBCF_time_continuous_of_deriv g.f g.d1 g.has1).continuousAt
-  let A : ℝ → (ℝ →ᵇ ℝ) := fun t => gaussianAverageBCF t.toNNReal (expBCF d g.f)
-  let c : ℝ := Real.exp (-(d : ℝ)*‖g.f‖)
-  have hc : 0 < c := Real.exp_pos _
-  have hb t : ∀ x, c ≤ A t x := fun x =>
-    (gaussianAverage_exp_bounds t.toNNReal d d.coe_nonneg g.f x).1
-  have ha : ContinuousAt A s :=
-    (gaussianAverageBCF_time_continuous_of_deriv
-      (g.exp d).f (g.exp d).d1 (g.exp d).has1).continuousAt
-  have hbd t : ‖heatLogBCF t.toNNReal d g.f - heatLogBCF s.toNNReal d g.f‖ ≤
-      (d : ℝ)⁻¹*c⁻¹*‖A t-A s‖ := by
-    apply (BoundedContinuousFunction.norm_le (by positivity)).mpr
-    intro x
-    change |heatLog t.toNNReal d g.f x-heatLog s.toNNReal d g.f x| ≤ _
-    simp only [heatLog,hd,↓reduceIte,← mul_sub,abs_mul,abs_inv,abs_of_nonneg d.coe_nonneg]
-    calc
-      _ ≤ (d : ℝ)⁻¹*(c⁻¹*|A t x-A s x|) :=
-        mul_le_mul_of_nonneg_left (log_lipschitz_above hc (hb s x) (hb t x)) (by positivity)
-      _ ≤ (d : ℝ)⁻¹*c⁻¹*‖A t-A s‖ := by
-        rw [← mul_assoc]
-        exact mul_le_mul_of_nonneg_left ((A t-A s).norm_coe_le_norm x) (by positivity)
-  have ht : Tendsto (fun t => (d : ℝ)⁻¹*c⁻¹*‖A t-A s‖) (𝓝 s) (𝓝 0) := by
-    simpa only [Pi.sub_apply,sub_self,norm_zero,mul_zero] using
-      (ha.sub (continuousAt_const (y := A s))).norm.const_mul ((d : ℝ)⁻¹*c⁻¹) |>.tendsto
-  exact tendsto_sub_nhds_zero_iff.mp (squeeze_zero_norm hbd ht)
-
 lemma heatLogBCF_terminal_norm_le (s d : ℝ≥0) (f h : ℝ →ᵇ ℝ) :
     ‖heatLogBCF s d f-heatLogBCF s d h‖ ≤ ‖f-h‖ := by
   have hb (u : ℝ →ᵇ ℝ) : ‖heatTiltCLM s d u‖ ≤ 1 := by

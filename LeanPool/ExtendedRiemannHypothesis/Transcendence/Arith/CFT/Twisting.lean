@@ -63,7 +63,8 @@ lemma exists_cycChar : ∃ ψ : Hecke K, Match (cycChar K φ) ψ ∧
 
 end
 
-private lemma order_test {q d : ℕ} (hq : 1 < q) (hd : 0 < d)
+/-- A unit represented by `q` modulo `q ^ d - 1` has order `d`. -/
+lemma orderOf_unit_eq_of_val {q d : ℕ} (hq : 1 < q) (hd : 0 < d)
     (a : (ZMod (q ^ d - 1))ˣ) (ha : a.val = q) :
     orderOf a = d := by
   have he (m : ℕ) : a ^ m = 1 ↔ q^d - 1 ∣ q^m - 1 := by
@@ -95,7 +96,7 @@ lemma test_frob {p : ℕ} [Fact p.Prime] {ι : qbar →+* Qpbar p}
     exact hp.not_dvd_one ((Nat.dvd_add_right hb).mp
       ((Nat.sub_add_cancel hqd.le).symm ▸ dvd_pow ha χ.orderOf_pos.ne'))
   have ho : orderOf (modCyc m g) = orderOf χ :=
-    order_test hq χ.orderOf_pos _ (by simpa using hg.modCyc_inv hm)
+    orderOf_unit_eq_of_val hq χ.orderOf_pos _ (by simpa using hg.modCyc_inv hm)
   obtain ⟨φ,hφ⟩ := exists_char_eq (modCyc m g) (z := χ g)
     (by rw [ho, ← Char.pow_apply, pow_orderOf_eq_one, Char.one_apply])
   exact ⟨m, inferInstance, φ, hm, hφ⟩

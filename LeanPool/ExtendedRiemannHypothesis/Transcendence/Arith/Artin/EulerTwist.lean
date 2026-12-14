@@ -46,21 +46,6 @@ private lemma atPrime_cyc :
     exact (congrArg φ (modCyc_inertia (pointAt v) hg hm)).trans (map_one _)
   rw [Char.atPrime, ite_eq_left hu]; rfl
 
-private lemma power_test {q d : ℕ} (hq : 1 < q) (hd : 0 < d)
-    (a : (ZMod (q ^ d - 1))ˣ) (ha : a.val = q) :
-    orderOf a = d := by
-  have he (m : ℕ) : a ^ m = 1 ↔ q^d - 1 ∣ q^m - 1 := by
-    rw [Units.ext_iff, Units.val_pow_eq_pow_val, ha, Units.val_one,
-      ← ZMod.natCast_eq_zero_iff, Nat.cast_sub (one_le_pow₀ hq.le), Nat.cast_pow, Nat.cast_one,
-      sub_eq_zero]
-  rw [orderOf_eq_iff hd]
-  refine ⟨(he _).mpr dvd_rfl, fun m hm hm' h => ?_⟩
-  have h1 : 1 < q^m := one_lt_pow₀ hq hm'.ne'
-  have h2 := Nat.le_of_dvd (Nat.sub_pos_of_lt h1) ((he _).mp h)
-  have h3 : q^m < q^d := pow_lt_pow_right₀ hq hm
-  omega
-
-
 theorem exists_atPrime (z : qbar) (hz : IsOfFinOrder z) :
     ∃ χ : GalChar K, χ.atPrime v = z ∧
       ∀ {L : IntermediateField ℚ ℂ} [NumberField L] (e : K ≤ L) (w : FinPlace L),
@@ -77,7 +62,7 @@ theorem exists_atPrime (z : qbar) (hz : IsOfFinOrder z) :
     intro hb
     exact hp.not_dvd_one ((Nat.dvd_add_right hb).mp
       ((Nat.sub_add_cancel hqd.le).symm ▸ dvd_pow ha hz.orderOf_pos.ne'))
-  have ho := power_test hq hz.orderOf_pos _ (mod_frob v hm)
+  have ho := orderOf_unit_eq_of_val hq hz.orderOf_pos _ (mod_frob v hm)
   obtain ⟨φ,hφ⟩ := exists_char_eq (modCyc m (arithFrob v)) (z := z)
     (by rw [ho,pow_orderOf_eq_one])
   refine ⟨cycChar K φ,(atPrime_cyc v φ hm).trans hφ,?_⟩

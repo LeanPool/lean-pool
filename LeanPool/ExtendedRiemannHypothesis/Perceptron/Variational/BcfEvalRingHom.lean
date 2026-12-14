@@ -48,14 +48,19 @@ lemma gaussianAverage_scaling (s : ℝ≥0) (f : ℝ →ᵇ ℝ) (x : ℝ) :
   exact (hL.integral_comp (by fun_prop : AEStronglyMeasurable
     (fun z => f (x+z)) (gaussianReal 0 s))).symm
 
-lemma gaussianAverageBCF_scaling (s : ℝ≥0) (g : Jet3) :
-    gaussianAverageBCF s g.f = ∫ z, shiftBCF g.f (Real.sqrt s*z) ∂gaussianReal 0 1 := by
-  have hi := shiftBCF_gaussian_integrable g.f g.d1 g.has1 (Real.sqrt s)
+lemma gaussianAverageBCF_scaling_of_deriv (s : ℝ≥0) (f f' : ℝ →ᵇ ℝ)
+    (hf : ∀ x, HasDerivAt (f : ℝ → ℝ) (f' x) x) :
+    gaussianAverageBCF s f = ∫ z, shiftBCF f (Real.sqrt s*z) ∂gaussianReal 0 1 := by
+  have hi := shiftBCF_gaussian_integrable f f' hf (Real.sqrt s)
   ext x
   have he := (BoundedContinuousFunction.evalCLM ℝ x).integral_comp_comm hi
-  change gaussianAverage s g.f x = _
+  change gaussianAverage s f x = _
   rw [gaussianAverage_scaling]
   exact he
+
+lemma gaussianAverageBCF_scaling (s : ℝ≥0) (g : Jet3) :
+    gaussianAverageBCF s g.f = ∫ z, shiftBCF g.f (Real.sqrt s*z) ∂gaussianReal 0 1 :=
+  gaussianAverageBCF_scaling_of_deriv s g.f g.d1 g.has1
 
 lemma gaussianAverageBCF_time_hasDerivAt (g : Jet3) (s : ℝ) (hs : 0 < s) :
     HasDerivAt (fun t : ℝ => gaussianAverageBCF t.toNNReal g.f)
@@ -136,20 +141,42 @@ lemma log_lipschitz_above {a b c : ℝ} (hc : 0 < c) (ha : c ≤ a) (hb : c ≤ 
   rw [Real.norm_eq_abs,abs_inv,abs_of_pos (hc.trans_le hx)]
   exact inv_anti₀ hc hx
 
-lemma heatLogBCF_time_continuousAt (g : Jet3) (d : ℝ≥0) (s : ℝ) (hs : 0 < s) :
+lemma gaussianAverageBCF_time_continuous_of_deriv (f f' : ℝ →ᵇ ℝ)
+    (hf : ∀ x, HasDerivAt (f : ℝ → ℝ) (f' x) x) :
+    Continuous (fun t : ℝ => gaussianAverageBCF t.toNNReal f) := by
+  have he : (fun t : ℝ => gaussianAverageBCF t.toNNReal f) =
+      (fun t : ℝ => ∫ z, shiftBCF f (Real.sqrt t.toNNReal*z) ∂gaussianReal 0 1) := by
+    ext t x
+    exact congrArg (fun h : ℝ →ᵇ ℝ => h x) (gaussianAverageBCF_scaling_of_deriv t.toNNReal f f' hf)
+  rw [he]
+  apply continuous_of_dominated (bound := fun _ => ‖f‖)
+  · intro t
+    exact (shiftBCF_gaussian_integrable f f' hf (Real.sqrt t.toNNReal)).aestronglyMeasurable
+  · intro t
+    exact ae_of_all _ (fun z => shiftBCF_norm_le f (Real.sqrt t.toNNReal*z))
+  · exact integrable_const _
+  · apply ae_of_all
+    intro z
+    apply (shiftBCF_lipschitz f f' hf).continuous.comp
+    exact (Real.continuous_sqrt.comp (NNReal.continuous_coe.comp
+      continuous_real_toNNReal)).mul_const z
+
+lemma heatLogBCF_time_continuousAt_all (g : Jet3) (d : ℝ≥0) (s : ℝ) :
     ContinuousAt (fun t : ℝ => heatLogBCF t.toNNReal d g.f) s := by
   by_cases hd : d = 0
   · subst d
     have he : (fun t : ℝ => heatLogBCF t.toNNReal 0 g.f) =
         (fun t => gaussianAverageBCF t.toNNReal g.f) := by ext t x; simp [heatLog]
     rw [he]
-    exact (gaussianAverageBCF_time_hasDerivAt g s hs).continuousAt
+    exact (gaussianAverageBCF_time_continuous_of_deriv g.f g.d1 g.has1).continuousAt
   let A : ℝ → (ℝ →ᵇ ℝ) := fun t => gaussianAverageBCF t.toNNReal (expBCF d g.f)
   let c : ℝ := Real.exp (-(d : ℝ)*‖g.f‖)
   have hc : 0 < c := Real.exp_pos _
-  have hb t : ∀ x,
-    c ≤ A t x := fun x => (gaussianAverage_exp_bounds t.toNNReal d d.coe_nonneg g.f x).1
-  have ha : ContinuousAt A s := (gaussianAverageBCF_time_hasDerivAt (g.exp d) s hs).continuousAt
+  have hb t : ∀ x, c ≤ A t x := fun x =>
+    (gaussianAverage_exp_bounds t.toNNReal d d.coe_nonneg g.f x).1
+  have ha : ContinuousAt A s :=
+    (gaussianAverageBCF_time_continuous_of_deriv
+      (g.exp d).f (g.exp d).d1 (g.exp d).has1).continuousAt
   have hbd t : ‖heatLogBCF t.toNNReal d g.f - heatLogBCF s.toNNReal d g.f‖ ≤
       (d : ℝ)⁻¹*c⁻¹*‖A t-A s‖ := by
     apply (BoundedContinuousFunction.norm_le (by positivity)).mpr
@@ -166,6 +193,10 @@ lemma heatLogBCF_time_continuousAt (g : Jet3) (d : ℝ≥0) (s : ℝ) (hs : 0 < 
     simpa only [Pi.sub_apply,sub_self,norm_zero,mul_zero] using
       (ha.sub (continuousAt_const (y := A s))).norm.const_mul ((d : ℝ)⁻¹*c⁻¹) |>.tendsto
   exact tendsto_sub_nhds_zero_iff.mp (squeeze_zero_norm hbd ht)
+
+lemma heatLogBCF_time_continuousAt (g : Jet3) (d : ℝ≥0) (s : ℝ) (_hs : 0 < s) :
+    ContinuousAt (fun t : ℝ => heatLogBCF t.toNNReal d g.f) s :=
+  heatLogBCF_time_continuousAt_all g d s
 
 private def bcfEvalRingHom (x : ℝ) : (ℝ →ᵇ ℝ) →+* ℝ where
   toFun := fun f => f x
@@ -248,36 +279,6 @@ lemma heatLogBCF_time_hasDerivAt (g : Jet3) (d : ℝ≥0) (s : ℝ) (hs : 0 < s)
   apply hh.hasDerivAt.congr_deriv
   simpa only [ContinuousLinearMap.comp_apply,ContinuousLinearMap.toSpanSingleton_apply,
     one_smul] using he
-
-lemma gaussianAverageBCF_scaling_of_deriv (s : ℝ≥0) (f f' : ℝ →ᵇ ℝ)
-    (hf : ∀ x, HasDerivAt (f : ℝ → ℝ) (f' x) x) :
-    gaussianAverageBCF s f = ∫ z, shiftBCF f (Real.sqrt s*z) ∂gaussianReal 0 1 := by
-  have hi := shiftBCF_gaussian_integrable f f' hf (Real.sqrt s)
-  ext x
-  have he := (BoundedContinuousFunction.evalCLM ℝ x).integral_comp_comm hi
-  change gaussianAverage s f x = _
-  rw [gaussianAverage_scaling]
-  exact he
-
-lemma gaussianAverageBCF_time_continuous_of_deriv (f f' : ℝ →ᵇ ℝ)
-    (hf : ∀ x, HasDerivAt (f : ℝ → ℝ) (f' x) x) :
-    Continuous (fun t : ℝ => gaussianAverageBCF t.toNNReal f) := by
-  have he : (fun t : ℝ => gaussianAverageBCF t.toNNReal f) =
-      (fun t : ℝ => ∫ z, shiftBCF f (Real.sqrt t.toNNReal*z) ∂gaussianReal 0 1) := by
-    ext t x
-    exact congrArg (fun h : ℝ →ᵇ ℝ => h x) (gaussianAverageBCF_scaling_of_deriv t.toNNReal f f' hf)
-  rw [he]
-  apply continuous_of_dominated (bound := fun _ => ‖f‖)
-  · intro t
-    exact (shiftBCF_gaussian_integrable f f' hf (Real.sqrt t.toNNReal)).aestronglyMeasurable
-  · intro t
-    exact ae_of_all _ (fun z => shiftBCF_norm_le f (Real.sqrt t.toNNReal*z))
-  · exact integrable_const _
-  · apply ae_of_all
-    intro z
-    apply (shiftBCF_lipschitz f f' hf).continuous.comp
-    exact (Real.continuous_sqrt.comp (NNReal.continuous_coe.comp
-      continuous_real_toNNReal)).mul_const z
 
 lemma heatTiltBCF_time_continuous_of_deriv (f f' h h' : ℝ →ᵇ ℝ)
     (hf : ∀ x, HasDerivAt (f : ℝ → ℝ) (f' x) x)

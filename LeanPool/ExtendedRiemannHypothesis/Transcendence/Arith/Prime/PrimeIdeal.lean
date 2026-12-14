@@ -94,13 +94,17 @@ theorem x_small (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
     ‖x v s‖ ≤ (normReal v)⁻¹ := by
   simpa [Real.rpow_neg (norm_pos v).le] using x_bound v hs
 
+theorem d_bound_of_norm_le_inv (v : FinPlace K) {z : ℂ} (hz : ‖z‖ ≤ (normReal v)⁻¹) :
+    1 / 2 ≤ ‖1 + -z‖ := by
+  have hsmall := hz.trans (inv_anti₀ (by norm_num) (norm_two v))
+  have h := norm_add_le (1 + -z) z
+  rw [neg_add_cancel_right, norm_one] at h
+  linarith
+
 open scoped Classical in
 theorem d_bound (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
-    1/2 ≤ ‖d v s‖ := by
-  have hx := (x_small v hs).trans (inv_anti₀ (by norm_num) (norm_two v))
-  have h := norm_add_le (d v s) (x v s)
-  rw [show d v s + x v s = 1 by simp [d], norm_one] at h
-  linarith
+    1/2 ≤ ‖d v s‖ :=
+  d_bound_of_norm_le_inv v (x_small v hs)
 
 open scoped Classical in
 theorem d_ne (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
@@ -171,19 +175,19 @@ theorem R_sum : Summable R :=
   ((Real.summable_nat_rpow.mpr (by norm_num : -(3/2:ℝ) < -1)).subtype _).mul_left 8
 
 open scoped Classical in
-theorem error_bound (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
-    ‖error v s‖ ≤ R v.resPrime := by
+theorem error_bound_of_norm_le (v : FinPlace K) {z : ℂ} (hz : ‖z‖ ≤ normReal v ^ (-1 : ℝ)) :
+    ‖(Real.log (normReal v) : ℂ) * z ^ (if v.f = 1 then 2 else 1 : ℕ) / (1 + -z)‖ ≤
+      R v.resPrime := by
   let j : ℕ := if v.f = 1 then 2 else 1
   have nh := norm_pos v
   have ph : 1 < (v.resPrime.val : ℝ) := by exact_mod_cast v.resPrime.property.one_lt
-  rw [error, norm_div, norm_mul, norm_pow, Complex.norm_real,
+  rw [norm_div, norm_mul, norm_pow, Complex.norm_real,
     Real.norm_of_nonneg (Real.log_nonneg (by linarith [norm_two v]))]
   calc
     _ ≤ normReal v ^ (1/4 : ℝ) / (1/4) * ((normReal v) ^ (-1 : ℝ)) ^ j / (1/2) := by
       gcongr
       · exact Real.log_le_rpow_div nh.le (by norm_num)
-      · exact x_bound v hs
-      · exact d_bound v hs
+      · exact d_bound_of_norm_le_inv v (by simpa [Real.rpow_neg nh.le] using hz)
     _ = 8 * normReal v ^ (1/4 + -1 * (j : ℝ)) := by
       rw [Real.rpow_add nh, Real.rpow_mul_natCast nh.le]; ring
     _ ≤ R v.resPrime := by
@@ -195,6 +199,11 @@ theorem error_bound (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
       · have : 2 ≤ (v.f : ℝ) := by exact_mod_cast (show 2 ≤ v.f by have := v.f_pos; omega)
         push_cast
         linarith
+
+open scoped Classical in
+theorem error_bound (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
+    ‖error v s‖ ≤ R v.resPrime :=
+  error_bound_of_norm_le v (x_bound v hs)
 
 open scoped Classical in
 def fiberEquiv (K : Type u) [Field K] [NumberField K] :
@@ -322,32 +331,40 @@ theorem pole (s : ℂ) :
   rw [meromorphicOrderAt_inv, order_eq]
   simp
 
-open scoped Classical in
-theorem limit {s : ℂ} (hs : 1 ≤ s.re) :
-    Tendsto (fun r : ℝ => r * (F K (s+r)).re) (𝓝[>] 0) (𝓝 (res K s)) := by
-  obtain ⟨g, hg, he⟩ := pole K s
+omit [Thesis.LTheory.{u}] in
+theorem limit_of_pole_expansion {s : ℂ} {f correction g : ℂ → ℂ} {m : ℤ} (hs : 1 ≤ s.re)
+    (hg : ContinuousAt g s) (he : ∀ᶠ z in 𝓝[≠] s, f z = m / (z - s) + g z)
+    (hc : ContinuousWithinAt correction {z : ℂ | 1 ≤ z.re} s) :
+    Tendsto (fun r : ℝ => r * (f (s + r) - correction (s + r)).re) (𝓝[>] 0) (𝓝 (m : ℝ)) := by
   have ht : Tendsto (fun r : ℝ => (r : ℂ)) (𝓝[>] 0) (𝓝 0) := by
     simpa using (Complex.continuous_ofReal.tendsto 0).mono_left
       (nhdsWithin_le_nhds (s := Set.Ioi 0))
   have hz := ht.const_add s
   rw [add_zero] at hz
-  have hw := tendsto_nhdsWithin_iff.mpr ⟨hz, show ∀ᶠ r : ℝ in 𝓝[>] 0, s + r ∈ ({s} : Set ℂ)ᶜ from by
+  have hw : Tendsto (fun r : ℝ => s + (r : ℂ)) (𝓝[>] 0) (𝓝[≠] s) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨hz, ?_⟩
     filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
-    simpa using hr.ne'⟩
-  have hE := (E_cts K s hs).tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hz, by
+    simpa using hr.ne'
+  have hcorrection := hc.tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hz, by
     filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
     exact show 1 ≤ (s + r).re by simp; linarith⟩)
   have hl := (Complex.continuous_re.tendsto _).comp
-    ((ht.mul ((hg.tendsto.comp hz).sub hE)).const_add (res K s : ℂ))
+    ((ht.mul ((hg.tendsto.comp hz).sub hcorrection)).const_add (m : ℂ))
   rw [zero_mul, add_zero, Complex.intCast_re] at hl
   apply hl.congr'
   filter_upwards [hw.eventually he, self_mem_nhdsWithin] with r hr (hp : 0 < r)
-  simp only [Function.comp_apply, F, hr, add_sub_cancel_left]
+  simp only [Function.comp_apply, hr, add_sub_cancel_left]
   rw [← Complex.re_ofReal_mul]
   congr 1
   have : (r : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
   field_simp
   ring
+
+open scoped Classical in
+theorem limit {s : ℂ} (hs : 1 ≤ s.re) :
+    Tendsto (fun r : ℝ => r * (F K (s+r)).re) (𝓝[>] 0) (𝓝 (res K s)) := by
+  obtain ⟨g, hg, he⟩ := pole K s
+  exact limit_of_pole_expansion hs hg he (E_cts K s hs)
 
 /-! ### Nonvanishing -/
 

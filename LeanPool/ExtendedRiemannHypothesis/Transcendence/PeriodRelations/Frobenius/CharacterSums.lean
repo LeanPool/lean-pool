@@ -29,7 +29,7 @@ namespace OAI.NumberTheory.Transcendence.PeriodRelations.Frobenius.CharacterSums
 
 open Arith Filter
 open Arith.Prime.PIT
-open Arith.Prime.PIT.Analytic (normReal norm_eq norm_two norm_pos R R_sum card_bound
+open Arith.Prime.PIT.Analytic (normReal norm_eq norm_pos R R_sum card_bound
   fiberSum expansion)
 open scoped Topology
 
@@ -86,11 +86,8 @@ theorem x_small (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
 
 open scoped Classical in
 theorem d_bound (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
-    1/2 ≤ ‖d χ v s‖ := by
-  have hx := (x_small χ v hs).trans (inv_anti₀ (by norm_num) (norm_two v))
-  have h := norm_add_le (d χ v s) (x χ v s)
-  rw [show d χ v s + x χ v s = 1 by simp [d], norm_one] at h
-  linarith
+    1/2 ≤ ‖d χ v s‖ :=
+  Analytic.d_bound_of_norm_le_inv v (x_small χ v hs)
 
 open scoped Classical in
 theorem d_ne (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
@@ -155,29 +152,8 @@ theorem error_cts (v : FinPlace K) :
 
 open scoped Classical in
 theorem error_bound (v : FinPlace K) {s : ℂ} (hs : 1 ≤ s.re) :
-    ‖error χ v s‖ ≤ R v.resPrime := by
-  let j : ℕ := if v.f = 1 then 2 else 1
-  have nh := norm_pos v
-  have ph : 1 < (v.resPrime.val : ℝ) := by exact_mod_cast v.resPrime.property.one_lt
-  rw [error, norm_div, norm_mul, norm_pow, Complex.norm_real,
-    Real.norm_of_nonneg (Real.log_nonneg (by linarith [norm_two v]))]
-  calc
-    _ ≤ normReal v ^ (1/4 : ℝ) / (1/4) * ((normReal v) ^ (-1 : ℝ)) ^ j / (1/2) := by
-      gcongr
-      · exact Real.log_le_rpow_div nh.le (by norm_num)
-      · exact x_bound χ v hs
-      · exact d_bound χ v hs
-    _ = 8 * normReal v ^ (1/4 + -1 * (j : ℝ)) := by
-      rw [Real.rpow_add nh, Real.rpow_mul_natCast nh.le]; ring
-    _ ≤ R v.resPrime := by
-      rw [norm_eq, ← Real.rpow_natCast_mul (by positivity), R]
-      refine mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le ph.le ?_) (by norm_num)
-      unfold j
-      split
-      · next h => rw [h]; norm_num
-      · have : 2 ≤ (v.f : ℝ) := by exact_mod_cast (show 2 ≤ v.f by have := v.f_pos; omega)
-        push_cast
-        linarith
+    ‖error χ v s‖ ≤ R v.resPrime :=
+  Analytic.error_bound_of_norm_le v (x_bound χ v hs)
 
 open scoped Classical in
 def term (p : Nat.Primes) (s : ℂ) := ∑ v ∈ pPlaces K p.val, error χ v s
@@ -261,28 +237,7 @@ open scoped Classical in
 theorem limit {s : ℂ} (hs : 1 ≤ s.re) :
     Tendsto (fun r : ℝ => r * (F χ (s+r)).re) (𝓝[>] 0) (𝓝 (res χ s)) := by
   obtain ⟨g, hg, he⟩ := pole χ s
-  have ht : Tendsto (fun r : ℝ => (r : ℂ)) (𝓝[>] 0) (𝓝 0) := by
-    simpa using (Complex.continuous_ofReal.tendsto 0).mono_left
-      (nhdsWithin_le_nhds (s := Set.Ioi 0))
-  have hz := ht.const_add s
-  rw [add_zero] at hz
-  have hw := tendsto_nhdsWithin_iff.mpr ⟨hz, show ∀ᶠ r : ℝ in 𝓝[>] 0, s + r ∈ ({s} : Set ℂ)ᶜ from by
-    filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
-    simpa using hr.ne'⟩
-  have hE := (E_cts χ s hs).tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hz, by
-    filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
-    exact show 1 ≤ (s + r).re by simp; linarith⟩)
-  have hl := (Complex.continuous_re.tendsto _).comp
-    ((ht.mul ((hg.tendsto.comp hz).sub hE)).const_add (res χ s : ℂ))
-  rw [zero_mul, add_zero, Complex.intCast_re] at hl
-  apply hl.congr'
-  filter_upwards [hw.eventually he, self_mem_nhdsWithin] with r hr (hp : 0 < r)
-  simp only [Function.comp_apply, F, hr, add_sub_cancel_left]
-  rw [← Complex.re_ofReal_mul]
-  congr 1
-  have : (r : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
-  field_simp
-  ring
+  exact Analytic.limit_of_pole_expansion hs hg he (E_cts χ s hs)
 
 /-! ### Nonvanishing -/
 

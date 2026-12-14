@@ -19,16 +19,8 @@ public import LeanPool.ExtendedRiemannHypothesis.Transcendence.PeriodRelations.S
   exactly rates.
 * `PriceHull` joint convexity & CAT hull on TensorPrice prices.
 * `LabelCopyBound` copying on TensorPrice prices (infinite fields).
-* `Recession` dilation limits on a flat.
-* `RankLine` existence of the line for TensorPrice prices.
 
-These don't depend on knowing existence of flat prices above dimension 1.
-(This matters for one application.)
-
-Also:
-
-* `ProfileSpan` identifies with an earlier plane convention.
-* `Planar` existence of floor price.
+These interfaces do not assume the existence of flat prices above dimension one.
 
 For more API on TensorPrice prices also try TensorPrice.Labels onwards. In
 particular, if trying *not* to invoke existence of the plane, don't
@@ -94,64 +86,5 @@ class LabelCopyBound : Prop where
     (read : ∀ i, Reads L t (a i)) :
     p (stamp L t b).obj ≤ p (Raw.of L (∑ j, t j)).obj +
       (p.width (Sum.elim a b) - p.width a) * bits J
-
-open Filter Topology
-
-open scoped Classical in
-/-- Translation and dilation. -/
-class Recession : Prop where
-  translate {K E : Type} [Field K] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (p : Price K E) (hp : p.d = dist) (v : E) (x : Obj K E) :
-    p (Obj.map (· + v) x) = p x
-  ratio {K E : Type} [Field K] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (p : Price K E) (hp : p.d = dist) (x : Obj K E) :
-    MonotoneOn (fun r : ℝ => p (Obj.map (r • ·) x) / r) (Set.Ioi 0)
-  up {K E : Type} [Field K] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (p : Price K E) (hp : p.d = dist) :
-    ∃ q : Price K E, q.d = dist ∧ ConeRates (q : Obj K E → ℝ) ∧
-      (∀ x, p x ≤ q x) ∧
-      ∀ x, Tendsto (fun r : ℝ => p (Obj.map (r • ·) x) / r) atTop (𝓝 (q x))
-  down {K E : Type} [Field K] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (p : Price K E) (hp : p.d = dist) :
-    ∃ q : Price K E, q.d = dist ∧ ConeRates (q : Obj K E → ℝ) ∧
-      (∀ x, q x ≤ p x) ∧
-      ∀ x, Tendsto (fun r : ℝ => p (Obj.map (r • ·) x) / r) (𝓝[>] 0) (𝓝 (q x))
-
-open scoped Classical in
-/-- Existence of a price inducing the usual distance on the real line. -/
-class RankLine : Prop where
-  line (K : Type) [Field K] : ∃ p : Price K ℝ, p.d = dist
-
-open scoped Classical in
-/-- Plane calibration. -/
-class ProfileSpan : Prop where
-  price (v : Flat.Profile) (hv : v.Tight) :
-    ∃ p : Price ℂ Plane, p.d = dist ∧
-      ∀ {X : Type} [Finite X] [Nonempty X] (L : Layout Plane X) (t : X → ℂ),
-        p.ρ (Raw.of L t).obj = v.ρ L t
-  profile (p : Price ℂ Plane) (hd : p.d = dist) :
-    ∃ v : Flat.Profile, v.Tight ∧
-      ∀ {X : Type} [Finite X] [Nonempty X] (L : Layout Plane X) (t : X → ℂ),
-        p.ρ (Raw.of L t).obj = v.ρ L t
-
-  restrict {K : Type} [Field K] (σ : K →+* ℂ)
-    (v : Flat.Profile) (hv : v.Tight) (hc : PeriodRelations.Score.Conic v) :
-    ∃ p, Exact p ∧
-      ∀ {X : Type} [Finite X] [Nonempty X] (L : Layout Plane X) (t : X → K),
-        p (Raw.of L t).obj = Real.log (v.ρ L (σ ∘ t))
-  extend {K : Type} [Field K] (σ : K →+* ℂ)
-    (p : Obj K Plane → ℝ) (h : Exact p) :
-    ∃ v : Flat.Profile, v.Tight ∧ PeriodRelations.Score.Conic v ∧
-      ∀ {X : Type} [Finite X] [Nonempty X] (L : Layout Plane X) (t : X → K),
-        p (Raw.of L t).obj = Real.log (v.ρ L (σ ∘ t))
-
-  nats {K : Type} [Field K] (p : Price K Plane)
-    (h : p.d = dist) (hc : ConeRates (p : Obj K Plane → ℝ)) :
-    Exact (fun x => p x * Real.log 2)
-
-open scoped Classical in
-/-- Existence of a floor price on the Euclidean plane over each number field. -/
-class Planar : Prop where
-  plane (K : Type) [Field K] [NumberField K] : ∃ p : Price K Plane, FloorPrice p
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate

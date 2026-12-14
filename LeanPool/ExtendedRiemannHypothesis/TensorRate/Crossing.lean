@@ -8,13 +8,12 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Schanuel.TensorPrice.Labels
-import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.SpectralBooks.Extraction
-import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.SpectralBooks.Energy
+import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Crossing
 
 /-!
 # Crossing for tensor prices
 
-Generalize the complex crossing decomposition in `Tensor.WireGeometry` to an arbitrary field.
+Use the shared wire crossing decomposition to bound tensor prices over any field.
 -/
 
 noncomputable section
@@ -23,73 +22,14 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Crossing
 
 open OAI.NumberTheory.Transcendence
 
-open Tensor Schanuel.TensorPrice
+open Tensor Tensor.Crossing Schanuel.TensorPrice
 open Filter Topology
 
 variable (K : Type) [Field K]
 
 abbrev W (X : Type) := wire X K
 abbrev wl {S : Type} := @Layout.wire S
-abbrev Quad (X Y : Type) := (X × X) × (Y × Y)
-def rev {X Y : Type} (q : Quad X Y) : Quad X Y := (q.1, q.2.swap)
-
-variable {X Y R R' : Type}
-
-structure Cut (X Y R : Type) where
-  left : X → Y → R → K
-  right : X → Y → R → K
-
-variable {K}
-def Cut.eval [Fintype R] (f : Cut K X Y R) (q : Quad X Y) : K :=
-  ∑ r, f.left q.1.1 q.2.1 r * f.right q.1.2 q.2.2 r
-
-def Works [Fintype R] [Fintype R'] (f : Cut K X Y R) (g : Cut K X Y R') :=
-  tmul (W K X) (W K Y) = f.eval + g.eval ∘ rev
-
-/-! ## The shifted decomposition -/
-
-variable (K)
-open OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
-
-/-- Predicate on dimension rates and scale, with all the types existential. -/
-def CutSizes (x y r r' : ℝ) (n : ℕ) :=
-  ∃ (X Y R R' : Type) (_ : Fintype X) (_ : Fintype Y) (_ : Fintype R) (_ : Fintype R')
-    (f : Cut K X Y R) (g : Cut K X Y R'),
-    bits X = x * n ∧ bits Y = y * n ∧ bits R = r * n ∧ bits R' = r' * n ∧ Works f g
-
-theorem shifted (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
-    (hl : -(t ^ 2 + u ^ 2) < δ) (hr : δ < t ^ 2 + u ^ 2) :
-    ∃ x y r r' : ℕ → ℝ,
-      Tendsto x atTop (𝓝 t) ∧ Tendsto y atTop (𝓝 u) ∧
-      Tendsto r atTop (𝓝 (Real.sqrt (t^2 + u^2 + δ))) ∧
-      Tendsto r' atTop (𝓝 (Real.sqrt (t^2 + u^2 - δ))) ∧
-      ∀ᶠ n in atTop, CutSizes K (x n) (y n) (r n) (r' n) n := by
-  obtain ⟨H,E,s, _, hx,hy,hp,hm⟩ := exists_scaled_dimensions t u δ ht hu hl hr
-  refine ⟨_,_,_,_, hx,hy,hp,hm, ?_⟩
-  filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
-  obtain ⟨B,hB⟩ := pairing_left_inverse (H n)
-  have h := coefficientIdentity_of_truncated
-    (truncatedIdentity_of_laurent laurentCrossingIdentity)
-  obtain ⟨F,hF⟩ := exists_integral_factors h
-    (fun i j hij => by simp [pairing, stateMinor, Ne.symm hij]) (H n) (E n) (s n) B hB
-  refine ⟨_,_,_,_, inferInstance, inferInstance, inferInstance, inferInstance,
-    ⟨fun i a k => F.plusLeft i a k, fun j b k => F.plusRight j b k⟩,
-    ⟨fun i a k => F.minusLeft i a k, fun j b k => F.minusRight j b k⟩,
-    ?_, ?_, ?_, ?_, ?_⟩
-  all_goals try rw [bits_eq, div_mul_cancel₀ _ (by positivity)]
-  · rw [Fintype.card_coe]
-  · rw [card_channel, Fintype.card_coe]
-  · rw [card_channel, Fintype.card_coe]
-  · funext ⟨⟨i,j⟩,a,b⟩
-    by_cases he : a = b <;> by_cases he' : i = j <;>
-      simpa [W, wire, Cut.eval, rev, Factors.entry, he,
-        he'] using congrArg (Int.cast : ℤ → K) (hF i j a b).symm
-
-theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
-    (he : bits X = x * n) : Nonempty X := by
-  by_contra! he'
-  rw [bits_subsingleton] at he
-  exact (mul_pos hx (by exact_mod_cast hn)).ne he
+variable {X Y R : Type}
 
 /-! ## A charge calculus (compare TP) -/
 

@@ -361,29 +361,9 @@ lemma decoratedCascade_log_second_moment_bound {X S : Type} [MeasurableSpace X] 
     (∫ η, (Real.log (Real.exp c*decoratedWeightedTotal step n F (x,η) /
       decoratedWeightedTotal step n (fun _ _ => 0) (x,η))-c)^2 ∂decoratedCascadeLaw ν n z) ≤
         cascadeLogFluctuationConstant n z := by
-  have hid := decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 F hF hI hM x
-  have hiz := decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 (fun _ _ => 0)
-    (fun _ => measurable_const) (by
-      intro i y
-      simp only [mul_zero, Real.exp_zero]
-      exact integrable_const 1)
-    (by intro i y; simp) x
-  have hld := hid.comp Real.measurable_log
-  have hlz := hiz.comp Real.measurable_log
-  have hL := cascadeTotal_log_memLp_two n z hz hz0 hz1
-  have hmD := hld.memLp_iff.mpr hL
-  have hmZ := hlz.memLp_iff.mpr hL
-  have hp := (cascadeTotal_regular n z hz hz0 hz1).1
-  have hdpos := hid.symm.ae_snd measurableSet_Ioi hp
-  have hzpos := hiz.symm.ae_snd measurableSet_Ioi hp
-  have he : (fun η => Real.log (Real.exp c*decoratedWeightedTotal step n F (x,η) /
-      decoratedWeightedTotal step n (fun _ _ => 0) (x,η))) =ᵐ[(decoratedCascadeLaw ν n z : Measure
-        (DecoratedCascade S n))]
-      (fun η => c+Real.log (decoratedWeightedTotal step n F (x,η))-
-        Real.log (decoratedWeightedTotal step n (fun _ _ => 0) (x,η))) := by
-    filter_upwards [hdpos,hzpos] with η hη hg
-    rw [Real.log_div (mul_ne_zero (Real.exp_ne_zero _) hη.ne') hg.ne',
-      Real.log_mul (Real.exp_ne_zero _) hη.ne',Real.log_exp]
+  obtain ⟨hld, hlz, hmD, hmZ⟩ :=
+    decoratedCascade_log_total_laws ν step hstep n z hz hz0 hz1 F hF hI hM x
+  have he := decoratedCascade_log_ratio_ae ν step hstep n z hz hz0 hz1 F hF hI hM x c
   refine ⟨(memLp_congr_ae he).mpr (((memLp_const c).add hmD).sub hmZ),?_⟩
   have heD := (hld.comp (by fun_prop : Measurable (fun t : ℝ => t^2))).integral_eq
   have heZ := (hlz.comp (by fun_prop : Measurable (fun t : ℝ => t^2))).integral_eq
@@ -407,7 +387,6 @@ lemma decoratedCascade_log_second_moment_bound {X S : Type} [MeasurableSpace X] 
         Real.log (decoratedWeightedTotal step n (fun _ _ => 0) (x,η)))]
     _ = _ := by
       have hsplit := integral_add (hmD.integrable_sq.const_mul 2) (hmZ.integrable_sq.const_mul 2)
-      simp only [Function.comp_apply] at hsplit
       rw [hsplit,integral_const_mul,integral_const_mul,heD,heZ]
       unfold cascadeLogFluctuationConstant
       ring

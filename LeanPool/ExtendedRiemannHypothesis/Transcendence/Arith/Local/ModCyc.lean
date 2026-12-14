@@ -416,12 +416,4 @@ theorem ker_cycHat_le_iff {H : Subgroup GQ} (hH : IsOpen (H : Set GQ)) :
   · rintro ⟨n, _, hn⟩
     exact (ker_cycHat_le_modCyc n).trans hn
 
-/-- The 2-primary Kronecker–Weber theorem for finite abelian
-quotients, in kernel form. Assembly node. -/
-class KWTwo : Prop where
-  kernel (H : Subgroup GQ) (op : IsOpen (H : Set GQ))
-    (comm : ∀ x y, x * y * x⁻¹ * y⁻¹ ∈ H)
-    (n : ℕ) (ex : ∀ x, x ^ (2 ^ n : ℕ) ∈ H) :
-    ∃ m : ℕ, m ≠ 0 ∧ (modCyc m).ker ≤ H
-
 end OAI.NumberTheory.Transcendence.Arith.Local

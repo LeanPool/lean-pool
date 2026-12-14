@@ -8,9 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.WireGeometry.LogPrice
-import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Price.Basic
-import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.SpectralBooks.Extraction
-import LeanPool.ExtendedRiemannHypothesis.Transcendence.Shared.SpectralBooks.Energy
+import LeanPool.ExtendedRiemannHypothesis.Transcendence.Tensor.Crossing
 
 /-! # Crossings and cuts in tensor wire geometry -/
 
@@ -19,79 +17,11 @@ noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.WireGeometry
 
 open Filter Topology
+open Tensor.Crossing
 
 abbrev W (X : Type) := wire X ℂ
 abbrev wl {S : Type} := @Layout.wire S
-abbrev Quad (X Y : Type) := (X × X) × (Y × Y)
-def rev {X Y : Type} (q : Quad X Y) : Quad X Y := (q.1, q.2.swap)
-
 variable {X Y R R' : Type}
-
-structure Cut (X Y R : Type) where
-  left : X → Y → R → ℂ
-  right : X → Y → R → ℂ
-
-def Cut.eval [Fintype R] (f : Cut X Y R) (q : Quad X Y) : ℂ :=
-  ∑ r, f.left q.1.1 q.2.1 r * f.right q.1.2 q.2.2 r
-
-def Works [Fintype R] [Fintype R'] (f : Cut X Y R) (g : Cut X Y R') :=
-  tmul (W X) (W Y) = f.eval + g.eval ∘ rev
-
-/-! ## The shifted decomposition -/
-
-open OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
-
-/-- Predicate on dimension rates and scale, with all the types existential. -/
-def CutSizes (x y r r' : ℝ) (n : ℕ) :=
-  ∃ (X Y R R' : Type) (_ : Fintype X) (_ : Fintype Y) (_ : Fintype R) (_ : Fintype R')
-    (f : Cut X Y R) (g : Cut X Y R'),
-    bits X = x * n ∧ bits Y = y * n ∧ bits R = r * n ∧ bits R' = r' * n ∧ Works f g
-
-theorem shifted (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
-    (hl : -(t ^ 2 + u ^ 2) < δ) (hr : δ < t ^ 2 + u ^ 2) :
-    ∃ x y r r' : ℕ → ℝ,
-      Tendsto x atTop (𝓝 t) ∧ Tendsto y atTop (𝓝 u) ∧
-      Tendsto r atTop (𝓝 (Real.sqrt (t^2 + u^2 + δ))) ∧
-      Tendsto r' atTop (𝓝 (Real.sqrt (t^2 + u^2 - δ))) ∧
-      ∀ᶠ n in atTop, CutSizes (x n) (y n) (r n) (r' n) n := by
-  obtain ⟨H,E,s, _, hx,hy,hp,hm⟩ := exists_scaled_dimensions t u δ ht hu hl hr
-  refine ⟨_,_,_,_, hx,hy,hp,hm, ?_⟩
-  filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
-  obtain ⟨B,hB⟩ := pairing_left_inverse (H n)
-  have h := coefficientIdentity_of_truncated
-    (truncatedIdentity_of_laurent laurentCrossingIdentity)
-  obtain ⟨F,hF⟩ := exists_integral_factors h
-    (fun i j hij => by simp [pairing, stateMinor, Ne.symm hij]) (H n) (E n) (s n) B hB
-  refine ⟨_,_,_,_, inferInstance, inferInstance, inferInstance, inferInstance,
-    ⟨fun i a k => F.plusLeft i a k, fun j b k => F.plusRight j b k⟩,
-    ⟨fun i a k => F.minusLeft i a k, fun j b k => F.minusRight j b k⟩,
-    ?_, ?_, ?_, ?_, ?_⟩
-  all_goals try rw [bits_eq, div_mul_cancel₀ _ (by positivity)]
-  · rw [Fintype.card_coe]
-  · rw [card_channel, Fintype.card_coe]
-  · rw [card_channel, Fintype.card_coe]
-  · funext ⟨⟨i,j⟩,a,b⟩
-    by_cases he : a = b <;> by_cases he' : i = j <;>
-      simpa [W, wire, Cut.eval, rev, Factors.entry, he,
-        he'] using congrArg (Int.cast : ℤ → ℂ) (hF i j a b).symm
-
-theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
-    (he : bits X = x * n) : Nonempty X := by
-  by_contra! he'
-  rw [bits_subsingleton] at he
-  exact (mul_pos hx (by exact_mod_cast hn)).ne he
-
-def Cut.sub {X' : Type} (f : Cut X Y R) (i : X' → X) : Cut X' Y R :=
-  ⟨f.left ∘ i, f.right ∘ i⟩
-
-theorem Works.sub {X' : Type} [Fintype R] [Fintype R'] {f : Cut X Y R} {g : Cut X Y R'}
-    (h : Works f g) {i : X' → X} (hi : Function.Injective i) :
-    Works (f.sub i) (g.sub i) := by
-  funext ⟨⟨a,b⟩,q⟩
-  classical
-  have he : W X' (a,b) = W X (i a, i b) := if_congr hi.eq_iff.symm rfl rfl
-  rw [tmul_apply, he]
-  exact congrFun h ((i a, i b), q)
 
 /-- A very unbalanced crossing. With prescribed first wire X, we can
 shift the cut sizes by any rate c with arbitrarily small error, relative
@@ -100,7 +30,7 @@ theorem unbalanced (X : Type) [Finite X] (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop,
       ∃ (Y R R' : Type) (_ : Fintype Y) (_ : Fintype R) (_ : Fintype R')
         (_ : Nonempty Y) (_ : Nonempty R) (_ : Nonempty R')
-        (f : Cut (Fin n → X) Y R) (g : Cut (Fin n → X) Y R'),
+        (f : Cut ℂ (Fin n → X) Y R) (g : Cut ℂ (Fin n → X) Y R'),
         Works f g ∧ bits R ≤ bits Y + (c + ε)*n ∧ bits R' ≤ bits Y + (-c + ε)*n := by
   let := Fintype.ofFinite X
   obtain ⟨t,htx,htc⟩ := exists_gt (max (bits X) |c|) |>.imp fun _ => max_lt_iff.mp
@@ -110,7 +40,7 @@ theorem unbalanced (X : Type) [Finite X] (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
   rw [max_lt_iff, div_lt_iff₀ (by positivity : 0 < 2*ε)] at hu
   have hp : 0 < t^2 + u^2 + 2*u*c := by linarith only [hsq, sq_nonneg (u+c)]
   have hm : 0 < t^2 + u^2 - 2*u*c := by linarith only [hsq, sq_nonneg (u-c)]
-  obtain ⟨x,y,r,r', hx,hy,hr,hr', hs⟩ := shifted t u (2*u*c) ht (ht.trans hu.1)
+  obtain ⟨x,y,r,r', hx,hy,hr,hr', hs⟩ := shifted ℂ t u (2*u*c) ht (ht.trans hu.1)
     (by linarith only [hp]) (by linarith only [hm])
   have hpr : Real.sqrt (t^2 + u^2 + 2*u*c) < u + (c+ε) := by
     rw [Real.sqrt_lt' (by linarith only [hu.1,(abs_lt.mp htc).1,hε])]
@@ -302,7 +232,7 @@ def cost (x y z w p p' : S) (t u v : ℝ) :=
   t * (P.d x p + P.d y p') + u * (P.d z p + P.d w p') + v * P.d p p'
 
 omit [Fintype X] [Fintype Y] in
-theorem cut [Finite Y] [Finite X] [Fintype R] [Nonempty R] (f : Cut X Y R) (x y z w p p' : S) :
+theorem cut [Finite Y] [Finite X] [Fintype R] [Nonempty R] (f : Cut ℂ X Y R) (x y z w p p' : S) :
     P.Charge ((wl x y X).prod (wl z w Y)) f.eval
       (P.cost x y z w p p' (bits X) (bits Y) (bits R)) := by
   let := Fintype.ofFinite X
@@ -321,7 +251,8 @@ theorem cut [Finite Y] [Finite X] [Fintype R] [Nonempty R] (f : Cut X Y R) (x y 
   · unfold cost; ring
 
 omit [Fintype X] [Fintype Y] in
-theorem cut_rev [Finite Y] [Finite X] [Fintype R] [Nonempty R] (f : Cut X Y R) (x y z w p p' : S) :
+theorem cut_rev [Finite Y] [Finite X] [Fintype R] [Nonempty R]
+    (f : Cut ℂ X Y R) (x y z w p p' : S) :
     P.Charge ((wl x y X).prod (wl z w Y)) (f.eval ∘ rev)
       (P.cost x y w z p p' (bits X) (bits Y) (bits R)) :=
   (P.cut f x y w z _ _).pull (f := rev) (fun _ _ _ h => ⟨h.1,h.2.2,h.2.1⟩)
@@ -334,7 +265,7 @@ theorem crossing (x y z w : S) (t u δ : ℝ)
     t * P.d x y + u * P.d z w ≤
       max (P.cost x y z w p p' t u (Real.sqrt (t ^ 2 + u ^ 2 + δ)))
           (P.cost x y w z m m' t u (Real.sqrt (t ^ 2 + u ^ 2 - δ))) := by
-  obtain ⟨t', u', r, s, ht', hu', hr', hs, h⟩ := shifted t u δ ht hu hl hr
+  obtain ⟨t', u', r, s, ht', hu', hr', hs, h⟩ := shifted ℂ t u δ ht hu hl hr
   have cp (z w p p' : S) {v : ℝ} {v' : ℕ → ℝ} (hv : Tendsto v' atTop (𝓝 v)) :
       Tendsto (fun n => P.cost x y z w p p' (t' n) (u' n) (v' n)) atTop
         (𝓝 (P.cost x y z w p p' t u v)) :=
@@ -533,7 +464,7 @@ theorem split_finite [Finite Y] [Finite I] [Finite Z] [Finite X]
     [Fintype R] [Nonempty R] [Fintype R'] [Nonempty R']
     {T : X × Z × I → ℂ} (ht : T ≠ 0) {k B : ℝ} (hk : 0 < k) (L : Layout S I)
     (h : ∀ x y, P.val (placed X Z L x y) T = k * f x y + B)
-    {a b : S} (x₀ y₀ : S) {F : Cut X Y R} {G : Cut X Y R'} (hw : Works F G)
+    {a b : S} (x₀ y₀ : S) {F : Cut ℂ X Y R} {G : Cut ℂ X Y R'} (hw : Works F G)
     {c ε : ℝ} (hp : (bits R - bits Y) * P.d a b ≤ k * (c + ε))
     (hm : (bits R' - bits Y) * P.d a b ≤ k * (-c + ε))
     (hpen : P.penalty ≤ k * ε) :

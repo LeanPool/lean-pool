@@ -81,6 +81,67 @@ lemma decoratedWeightedTotal_identDistrib {X S : Type} [MeasurableSpace X] [Meas
   rw [← Measure.map_map (cascadeTotal_measurable n) hT,decoratedCascadeTransform_law ν step hstep n
     z hz0 hz1 F hF hI hM]
 
+private lemma decoratedWeightedTotals_identDistrib {X S : Type}
+    [MeasurableSpace X] [MeasurableSpace S]
+    [Nonempty S] (ν : ProbabilityMeasure S) (step : X × S → X) (hstep : Measurable step)
+    (n : ℕ) (z : Fin n → ℝ) (hz0 : ∀ i, 0 < z i) (hz1 : ∀ i, z i < 1)
+    (F : Fin n → X × S → ℝ) (hF : ∀ i, Measurable (F i))
+    (hI : ∀ i x, Integrable (fun s => Real.exp (z i * F i (x, s))) ν)
+    (hM : ∀ i x, (∫ s, Real.exp (z i * F i (x, s)) ∂ν) = 1) (x : X) :
+    let μ : Measure (DecoratedCascade S n) := decoratedCascadeLaw ν n z
+    IdentDistrib (fun η => decoratedWeightedTotal step n F (x, η)) (cascadeTotal n)
+      μ (cascadeLaw n z) ∧
+    IdentDistrib (fun η => decoratedWeightedTotal step n (fun _ _ => 0) (x, η)) (cascadeTotal n)
+      μ (cascadeLaw n z) := by
+  refine ⟨decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 F hF hI hM x, ?_⟩
+  exact decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 (fun _ _ => 0)
+    (fun _ => measurable_const) (by
+      intro i y
+      simp only [mul_zero, Real.exp_zero]
+      exact integrable_const 1)
+    (by intro i y; simp) x
+
+/-- The marked and unmarked log totals each have the cascade log-total law and lie in L². -/
+lemma decoratedCascade_log_total_laws {X S : Type} [MeasurableSpace X] [MeasurableSpace S]
+    [Nonempty S] (ν : ProbabilityMeasure S) (step : X × S → X) (hstep : Measurable step)
+    (n : ℕ) (z : Fin n → ℝ) (hz : StrictMono z) (hz0 : ∀ i, 0 < z i) (hz1 : ∀ i, z i < 1)
+    (F : Fin n → X × S → ℝ) (hF : ∀ i, Measurable (F i))
+    (hI : ∀ i x, Integrable (fun s => Real.exp (z i * F i (x, s))) ν)
+    (hM : ∀ i x, (∫ s, Real.exp (z i * F i (x, s)) ∂ν) = 1) (x : X) :
+    let μ : Measure (DecoratedCascade S n) := decoratedCascadeLaw ν n z
+    let logMarked η := Real.log (decoratedWeightedTotal step n F (x, η))
+    let logUnmarked η := Real.log (decoratedWeightedTotal step n (fun _ _ => 0) (x, η))
+    let logTotal := Real.log ∘ cascadeTotal n
+    IdentDistrib logMarked logTotal μ (cascadeLaw n z) ∧
+    IdentDistrib logUnmarked logTotal μ (cascadeLaw n z) ∧
+    MemLp logMarked 2 μ ∧ MemLp logUnmarked 2 μ := by
+  obtain ⟨hmarked, hunmarked⟩ :=
+    decoratedWeightedTotals_identDistrib ν step hstep n z hz0 hz1 F hF hI hM x
+  have hld := hmarked.comp Real.measurable_log
+  have hlz := hunmarked.comp Real.measurable_log
+  have hL := cascadeTotal_log_memLp_two n z hz hz0 hz1
+  exact ⟨hld, hlz, hld.memLp_iff.mpr hL, hlz.memLp_iff.mpr hL⟩
+
+/-- Almost surely, the log of the scaled ratio is the shifted difference of the two log totals. -/
+lemma decoratedCascade_log_ratio_ae {X S : Type} [MeasurableSpace X] [MeasurableSpace S]
+    [Nonempty S] (ν : ProbabilityMeasure S) (step : X × S → X) (hstep : Measurable step)
+    (n : ℕ) (z : Fin n → ℝ) (hz : StrictMono z) (hz0 : ∀ i, 0 < z i) (hz1 : ∀ i, z i < 1)
+    (F : Fin n → X × S → ℝ) (hF : ∀ i, Measurable (F i))
+    (hI : ∀ i x, Integrable (fun s => Real.exp (z i * F i (x, s))) ν)
+    (hM : ∀ i x, (∫ s, Real.exp (z i * F i (x, s)) ∂ν) = 1) (x : X) (c : ℝ) :
+    (fun η => Real.log (Real.exp c * decoratedWeightedTotal step n F (x, η) /
+      decoratedWeightedTotal step n (fun _ _ => 0) (x, η))) =ᵐ[
+      (decoratedCascadeLaw ν n z : Measure (DecoratedCascade S n))]
+    (fun η => c + Real.log (decoratedWeightedTotal step n F (x, η)) -
+      Real.log (decoratedWeightedTotal step n (fun _ _ => 0) (x, η))) := by
+  obtain ⟨hmarked, hunmarked⟩ :=
+    decoratedWeightedTotals_identDistrib ν step hstep n z hz0 hz1 F hF hI hM x
+  have hp := (cascadeTotal_regular n z hz hz0 hz1).1
+  filter_upwards [hmarked.symm.ae_snd measurableSet_Ioi hp,
+    hunmarked.symm.ae_snd measurableSet_Ioi hp] with η hη hg
+  rw [Real.log_div (mul_ne_zero (Real.exp_ne_zero _) hη.ne') hg.ne',
+    Real.log_mul (Real.exp_ne_zero _) hη.ne', Real.log_exp]
+
 theorem decoratedCascade_log_identity {X S : Type} [MeasurableSpace X] [MeasurableSpace S]
     [Nonempty S] (ν : ProbabilityMeasure S) (step : X × S → X) (hstep : Measurable step)
     (n : ℕ) (z : Fin n → ℝ) (hz : StrictMono z) (hz0 : ∀ i, 0 < z i) (hz1 : ∀ i, z i < 1)
@@ -89,29 +150,11 @@ theorem decoratedCascade_log_identity {X S : Type} [MeasurableSpace X] [Measurab
     (hM : ∀ i x, (∫ s, Real.exp (z i * F i (x, s)) ∂ν) = 1) (x : X) (c : ℝ) :
     (∫ η, Real.log (Real.exp c*decoratedWeightedTotal step n F (x,η) /
       decoratedWeightedTotal step n (fun _ _ => 0) (x,η)) ∂(decoratedCascadeLaw ν n z)) = c := by
-  have hid := decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 F hF hI hM x
-  have hiz := decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 (fun _ _ => 0)
-    (fun _ => measurable_const) (by
-      intro i y
-      simp only [mul_zero, Real.exp_zero]
-      exact integrable_const 1)
-    (by intro i y; simp) x
-  have hld := hid.comp Real.measurable_log
-  have hlz := hiz.comp Real.measurable_log
-  have hL := cascadeTotal_log_memLp_two n z hz hz0 hz1
-  have hId := MemLp.integrable (by norm_num : (1:ℝ≥0∞) ≤ 2) (hld.memLp_iff.mpr hL)
-  have hIz := MemLp.integrable (by norm_num : (1:ℝ≥0∞) ≤ 2) (hlz.memLp_iff.mpr hL)
-  have hp := (cascadeTotal_regular n z hz hz0 hz1).1
-  have hdpos := hid.symm.ae_snd measurableSet_Ioi hp
-  have hzpos := hiz.symm.ae_snd measurableSet_Ioi hp
-  have he : (fun η => Real.log (Real.exp c*decoratedWeightedTotal step n F (x,η) /
-      decoratedWeightedTotal step n (fun _ _ => 0) (x,η))) =ᵐ[(decoratedCascadeLaw ν n z : Measure
-        (DecoratedCascade S n))]
-      (fun η => c+Real.log (decoratedWeightedTotal step n F (x,η))-
-        Real.log (decoratedWeightedTotal step n (fun _ _ => 0) (x,η))) := by
-    filter_upwards [hdpos,hzpos] with η hη hg
-    rw [Real.log_div (mul_ne_zero (Real.exp_ne_zero _) hη.ne') hg.ne',
-      Real.log_mul (Real.exp_ne_zero _) hη.ne',Real.log_exp]
+  obtain ⟨hld, hlz, hmD, hmZ⟩ :=
+    decoratedCascade_log_total_laws ν step hstep n z hz hz0 hz1 F hF hI hM x
+  have hId := hmD.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+  have hIz := hmZ.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+  have he := decoratedCascade_log_ratio_ae ν step hstep n z hz hz0 hz1 F hF hI hM x c
   have hsplit := integral_sub ((integrable_const c).add hId) hIz
   have hadd := integral_add (integrable_const c) hId
   have hdint := hld.integral_eq
@@ -129,17 +172,9 @@ lemma decoratedCascade_log_difference_memLp {X S : Type} [MeasurableSpace X] [Me
     MemLp (fun η => Real.log (decoratedWeightedTotal step n F (x,η))-
         Real.log (decoratedWeightedTotal step n (fun _ _ => 0) (x,η))) 2
       (decoratedCascadeLaw ν n z : Measure (DecoratedCascade S n)) := by
-  have hid := decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 F hF hI hM x
-  have hiz := decoratedWeightedTotal_identDistrib ν step hstep n z hz0 hz1 (fun _ _ => 0)
-    (fun _ => measurable_const) (by
-      intro i y
-      simp only [mul_zero, Real.exp_zero]
-      exact integrable_const 1)
-    (by intro i y; simp) x
-  have hld := hid.comp Real.measurable_log
-  have hlz := hiz.comp Real.measurable_log
-  have hL := cascadeTotal_log_memLp_two n z hz hz0 hz1
-  exact (hld.memLp_iff.mpr hL).sub (hlz.memLp_iff.mpr hL)
+  obtain ⟨_, _, hmD, hmZ⟩ :=
+    decoratedCascade_log_total_laws ν step hstep n z hz hz0 hz1 F hF hI hM x
+  exact hmD.sub hmZ
 
 /-- The logarithmic exponential moment of a mark at state `x`, divided by the exponent `b`. -/
 def fractionalLogMoment {X S : Type} [MeasurableSpace S]
