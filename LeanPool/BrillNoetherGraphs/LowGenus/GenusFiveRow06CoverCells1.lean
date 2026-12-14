@@ -53,8 +53,8 @@ private theorem cell97_check_hints : cell97.certificate.checkClosedRowsAtHints 4
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 18, 5, 12]
-      [13, 21, 15, 40, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell97 [0, 8, 2, 2, 3, 18, 5, 12]
+      [13, 21, 15, 40, 41, 42, 17, 29] rfl rfl
 
 private theorem cell97_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell97_check_hints) := by
@@ -95,8 +95,8 @@ private theorem cell98_check_hints : cell98.certificate.checkClosedRowsAtHints 4
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 18, 5, 12]
-      [13, 22, 23, 24, 15, 40, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell98 [0, 9, 2, 2, 3, 18, 5, 12]
+      [13, 22, 23, 24, 15, 40, 41, 42, 17, 29] rfl rfl
 
 private theorem cell98_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell98_check_hints) := by
@@ -137,8 +137,8 @@ private theorem cell99_check_hints : cell99.certificate.checkClosedRowsAtHints 4
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 18, 5, 12]
-      [13, 22, 23, 25, 15, 40, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell99 [0, 10, 2, 2, 3, 18, 5, 12]
+      [13, 22, 23, 25, 15, 40, 41, 42, 17, 29] rfl rfl
 
 private theorem cell99_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell99_check_hints) := by
@@ -179,8 +179,8 @@ private theorem cell100_check_hints : cell100.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 18, 5, 12]
-      [13, 26, 27, 28, 15, 40, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell100 [0, 11, 2, 2, 3, 18, 5, 12]
+      [13, 26, 27, 28, 15, 40, 41, 42, 17, 29] rfl rfl
 
 private theorem cell100_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell100_check_hints) := by
@@ -222,8 +222,8 @@ private theorem cell101_check_hints : cell101.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 21, 22, 0, 0, 6, 23]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 3, 18, 5, 13]
-      [13, 19, 20, 15, 40, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell101 [0, 7, 2, 2, 3, 18, 5, 13]
+      [13, 19, 20, 15, 40, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell101_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell101_check_hints) := by
@@ -264,8 +264,8 @@ private theorem cell102_check_hints : cell102.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 18, 5, 13]
-      [13, 21, 15, 40, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell102 [0, 8, 2, 2, 3, 18, 5, 13]
+      [13, 21, 15, 40, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell102_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell102_check_hints) := by
@@ -307,8 +307,8 @@ private theorem cell103_check_hints : cell103.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 18, 5, 13]
-      [13, 22, 23, 24, 15, 40, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell103 [0, 9, 2, 2, 3, 18, 5, 13]
+      [13, 22, 23, 24, 15, 40, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell103_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell103_check_hints) := by
@@ -350,8 +350,8 @@ private theorem cell104_check_hints : cell104.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 18, 5, 13]
-      [13, 22, 23, 25, 15, 40, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell104 [0, 10, 2, 2, 3, 18, 5, 13]
+      [13, 22, 23, 25, 15, 40, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell104_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell104_check_hints) := by
@@ -393,8 +393,8 @@ private theorem cell105_check_hints : cell105.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 18, 5, 13]
-      [13, 26, 27, 28, 15, 40, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell105 [0, 11, 2, 2, 3, 18, 5, 13]
+      [13, 26, 27, 28, 15, 40, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell105_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell105_check_hints) := by
@@ -436,8 +436,8 @@ private theorem cell106_check_hints : cell106.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 21, 22, 0, 0, 6, 23]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 3, 18, 5, 14]
-      [13, 19, 20, 15, 40, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell106 [0, 7, 2, 2, 3, 18, 5, 14]
+      [13, 19, 20, 15, 40, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell106_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell106_check_hints) := by
@@ -478,8 +478,8 @@ private theorem cell107_check_hints : cell107.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 18, 5, 14]
-      [13, 21, 15, 40, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell107 [0, 8, 2, 2, 3, 18, 5, 14]
+      [13, 21, 15, 40, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell107_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell107_check_hints) := by
@@ -521,8 +521,8 @@ private theorem cell108_check_hints : cell108.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 18, 5, 14]
-      [13, 22, 23, 24, 15, 40, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell108 [0, 9, 2, 2, 3, 18, 5, 14]
+      [13, 22, 23, 24, 15, 40, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell108_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell108_check_hints) := by
@@ -564,8 +564,8 @@ private theorem cell109_check_hints : cell109.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 18, 5, 14]
-      [13, 22, 23, 25, 15, 40, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell109 [0, 10, 2, 2, 3, 18, 5, 14]
+      [13, 22, 23, 25, 15, 40, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell109_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell109_check_hints) := by
@@ -607,8 +607,8 @@ private theorem cell110_check_hints : cell110.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 18, 5, 14]
-      [13, 26, 27, 28, 15, 40, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell110 [0, 11, 2, 2, 3, 18, 5, 14]
+      [13, 26, 27, 28, 15, 40, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell110_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell110_check_hints) := by
@@ -650,8 +650,8 @@ private theorem cell111_check_hints : cell111.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 22, 21, 23]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 3, 18, 5, 16]
-      [13, 19, 20, 15, 40, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell111 [0, 7, 2, 2, 3, 18, 5, 16]
+      [13, 19, 20, 15, 40, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell111_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell111_check_hints) := by
@@ -692,8 +692,8 @@ private theorem cell112_check_hints : cell112.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 20, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 18, 5, 16]
-      [13, 21, 15, 40, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell112 [0, 8, 2, 2, 3, 18, 5, 16]
+      [13, 21, 15, 40, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell112_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell112_check_hints) := by
@@ -735,8 +735,8 @@ private theorem cell113_check_hints : cell113.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 18, 5, 16]
-      [13, 22, 23, 24, 15, 40, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell113 [0, 9, 2, 2, 3, 18, 5, 16]
+      [13, 22, 23, 24, 15, 40, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell113_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell113_check_hints) := by
@@ -778,8 +778,8 @@ private theorem cell114_check_hints : cell114.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 18, 5, 16]
-      [13, 22, 23, 25, 15, 40, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell114 [0, 10, 2, 2, 3, 18, 5, 16]
+      [13, 22, 23, 25, 15, 40, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell114_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell114_check_hints) := by
@@ -821,8 +821,8 @@ private theorem cell115_check_hints : cell115.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 18, 5, 16]
-      [13, 26, 27, 28, 15, 40, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell115 [0, 11, 2, 2, 3, 18, 5, 16]
+      [13, 26, 27, 28, 15, 40, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell115_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell115_check_hints) := by
@@ -863,8 +863,8 @@ private theorem cell116_check_hints : cell116.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 21]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 3, 19, 5, 12]
-      [13, 19, 20, 15, 43, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell116 [0, 7, 2, 2, 3, 19, 5, 12]
+      [13, 19, 20, 15, 43, 41, 42, 17, 29] rfl rfl
 
 private theorem cell116_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell116_check_hints) := by
@@ -904,8 +904,8 @@ private theorem cell117_check_hints : cell117.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 19, 5, 12]
-      [13, 21, 15, 43, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell117 [0, 8, 2, 2, 3, 19, 5, 12]
+      [13, 21, 15, 43, 41, 42, 17, 29] rfl rfl
 
 private theorem cell117_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell117_check_hints) := by
@@ -946,8 +946,8 @@ private theorem cell118_check_hints : cell118.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 19, 5, 12]
-      [13, 22, 23, 24, 15, 43, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell118 [0, 9, 2, 2, 3, 19, 5, 12]
+      [13, 22, 23, 24, 15, 43, 41, 42, 17, 29] rfl rfl
 
 private theorem cell118_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell118_check_hints) := by
@@ -988,8 +988,8 @@ private theorem cell119_check_hints : cell119.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 19, 5, 12]
-      [13, 22, 23, 25, 15, 43, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell119 [0, 10, 2, 2, 3, 19, 5, 12]
+      [13, 22, 23, 25, 15, 43, 41, 42, 17, 29] rfl rfl
 
 private theorem cell119_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell119_check_hints) := by
@@ -1030,8 +1030,8 @@ private theorem cell120_check_hints : cell120.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 19, 5, 12]
-      [13, 26, 27, 28, 15, 43, 41, 42, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell120 [0, 11, 2, 2, 3, 19, 5, 12]
+      [13, 26, 27, 28, 15, 43, 41, 42, 17, 29] rfl rfl
 
 private theorem cell120_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell120_check_hints) := by
@@ -1072,8 +1072,8 @@ private theorem cell121_check_hints : cell121.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 19, 5, 13]
-      [13, 21, 15, 43, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell121 [0, 8, 2, 2, 3, 19, 5, 13]
+      [13, 21, 15, 43, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell121_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell121_check_hints) := by
@@ -1114,8 +1114,8 @@ private theorem cell122_check_hints : cell122.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 19, 5, 14]
-      [13, 21, 15, 43, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell122 [0, 8, 2, 2, 3, 19, 5, 14]
+      [13, 21, 15, 43, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell122_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell122_check_hints) := by
@@ -1156,8 +1156,8 @@ private theorem cell123_check_hints : cell123.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 20, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 19, 5, 16]
-      [13, 21, 15, 43, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell123 [0, 8, 2, 2, 3, 19, 5, 16]
+      [13, 21, 15, 43, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell123_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell123_check_hints) := by
@@ -1199,8 +1199,8 @@ private theorem cell124_check_hints : cell124.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 19, 5, 13]
-      [13, 22, 23, 24, 15, 43, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell124 [0, 9, 2, 2, 3, 19, 5, 13]
+      [13, 22, 23, 24, 15, 43, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell124_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell124_check_hints) := by
@@ -1242,8 +1242,8 @@ private theorem cell125_check_hints : cell125.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 19, 5, 14]
-      [13, 22, 23, 24, 15, 43, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell125 [0, 9, 2, 2, 3, 19, 5, 14]
+      [13, 22, 23, 24, 15, 43, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell125_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell125_check_hints) := by
@@ -1285,8 +1285,8 @@ private theorem cell126_check_hints : cell126.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 19, 5, 16]
-      [13, 22, 23, 24, 15, 43, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell126 [0, 9, 2, 2, 3, 19, 5, 16]
+      [13, 22, 23, 24, 15, 43, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell126_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell126_check_hints) := by
@@ -1328,8 +1328,8 @@ private theorem cell127_check_hints : cell127.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 19, 5, 13]
-      [13, 22, 23, 25, 15, 43, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell127 [0, 10, 2, 2, 3, 19, 5, 13]
+      [13, 22, 23, 25, 15, 43, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell127_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell127_check_hints) := by
@@ -1371,8 +1371,8 @@ private theorem cell128_check_hints : cell128.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 19, 5, 14]
-      [13, 22, 23, 25, 15, 43, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell128 [0, 10, 2, 2, 3, 19, 5, 14]
+      [13, 22, 23, 25, 15, 43, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell128_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell128_check_hints) := by
@@ -1414,8 +1414,8 @@ private theorem cell129_check_hints : cell129.certificate.checkClosedRowsAtHints
      0, 0, 20, 11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 19, 5, 16]
-      [13, 22, 23, 25, 15, 43, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell129 [0, 10, 2, 2, 3, 19, 5, 16]
+      [13, 22, 23, 25, 15, 43, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell129_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell129_check_hints) := by
@@ -1457,8 +1457,8 @@ private theorem cell130_check_hints : cell130.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 19, 5, 13]
-      [13, 26, 27, 28, 15, 43, 41, 42, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell130 [0, 11, 2, 2, 3, 19, 5, 13]
+      [13, 26, 27, 28, 15, 43, 41, 42, 17, 30, 31, 32] rfl rfl
 
 private theorem cell130_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell130_check_hints) := by
@@ -1500,8 +1500,8 @@ private theorem cell131_check_hints : cell131.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 19, 5, 14]
-      [13, 26, 27, 28, 15, 43, 41, 42, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell131 [0, 11, 2, 2, 3, 19, 5, 14]
+      [13, 26, 27, 28, 15, 43, 41, 42, 17, 33, 31, 32] rfl rfl
 
 private theorem cell131_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell131_check_hints) := by
@@ -1543,8 +1543,8 @@ private theorem cell132_check_hints : cell132.certificate.checkClosedRowsAtHints
      11], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 19, 5, 16]
-      [13, 26, 27, 28, 15, 43, 41, 42, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell132 [0, 11, 2, 2, 3, 19, 5, 16]
+      [13, 26, 27, 28, 15, 43, 41, 42, 17, 36, 37, 38] rfl rfl
 
 private theorem cell132_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell132_check_hints) := by
@@ -1585,8 +1585,8 @@ private theorem cell133_check_hints : cell133.certificate.checkClosedRowsAtHints
      18], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 21]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 3, 21, 5, 12]
-      [13, 19, 20, 15, 46, 47, 48, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell133 [0, 7, 2, 2, 3, 21, 5, 12]
+      [13, 19, 20, 15, 46, 47, 48, 17, 29] rfl rfl
 
 private theorem cell133_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell133_check_hints) := by
@@ -1626,8 +1626,8 @@ private theorem cell134_check_hints : cell134.certificate.checkClosedRowsAtHints
      17], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 21, 5, 12]
-      [13, 21, 15, 46, 47, 48, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell134 [0, 8, 2, 2, 3, 21, 5, 12]
+      [13, 21, 15, 46, 47, 48, 17, 29] rfl rfl
 
 private theorem cell134_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell134_check_hints) := by
@@ -1668,8 +1668,8 @@ private theorem cell135_check_hints : cell135.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 21, 5, 12]
-      [13, 22, 23, 24, 15, 46, 47, 48, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell135 [0, 9, 2, 2, 3, 21, 5, 12]
+      [13, 22, 23, 24, 15, 46, 47, 48, 17, 29] rfl rfl
 
 private theorem cell135_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell135_check_hints) := by
@@ -1710,8 +1710,8 @@ private theorem cell136_check_hints : cell136.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 21, 5, 12]
-      [13, 22, 23, 25, 15, 46, 47, 48, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell136 [0, 10, 2, 2, 3, 21, 5, 12]
+      [13, 22, 23, 25, 15, 46, 47, 48, 17, 29] rfl rfl
 
 private theorem cell136_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell136_check_hints) := by
@@ -1752,8 +1752,8 @@ private theorem cell137_check_hints : cell137.certificate.checkClosedRowsAtHints
      19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 21, 5, 12]
-      [13, 26, 27, 28, 15, 46, 47, 48, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell137 [0, 11, 2, 2, 3, 21, 5, 12]
+      [13, 26, 27, 28, 15, 46, 47, 48, 17, 29] rfl rfl
 
 private theorem cell137_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell137_check_hints) := by
@@ -1794,8 +1794,8 @@ private theorem cell138_check_hints : cell138.certificate.checkClosedRowsAtHints
      17], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 21, 5, 13]
-      [13, 21, 15, 46, 47, 48, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell138 [0, 8, 2, 2, 3, 21, 5, 13]
+      [13, 21, 15, 46, 47, 48, 17, 30, 31, 32] rfl rfl
 
 private theorem cell138_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell138_check_hints) := by
@@ -1836,8 +1836,8 @@ private theorem cell139_check_hints : cell139.certificate.checkClosedRowsAtHints
      17], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 21, 5, 14]
-      [13, 21, 15, 46, 47, 48, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell139 [0, 8, 2, 2, 3, 21, 5, 14]
+      [13, 21, 15, 46, 47, 48, 17, 33, 31, 32] rfl rfl
 
 private theorem cell139_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell139_check_hints) := by
@@ -1878,8 +1878,8 @@ private theorem cell140_check_hints : cell140.certificate.checkClosedRowsAtHints
      17], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 20, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 3, 21, 5, 16]
-      [13, 21, 15, 46, 47, 48, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell140 [0, 8, 2, 2, 3, 21, 5, 16]
+      [13, 21, 15, 46, 47, 48, 17, 36, 37, 38] rfl rfl
 
 private theorem cell140_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell140_check_hints) := by
@@ -1921,8 +1921,8 @@ private theorem cell141_check_hints : cell141.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 21, 5, 13]
-      [13, 22, 23, 24, 15, 46, 47, 48, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell141 [0, 9, 2, 2, 3, 21, 5, 13]
+      [13, 22, 23, 24, 15, 46, 47, 48, 17, 30, 31, 32] rfl rfl
 
 private theorem cell141_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell141_check_hints) := by
@@ -1964,8 +1964,8 @@ private theorem cell142_check_hints : cell142.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 21, 5, 14]
-      [13, 22, 23, 24, 15, 46, 47, 48, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell142 [0, 9, 2, 2, 3, 21, 5, 14]
+      [13, 22, 23, 24, 15, 46, 47, 48, 17, 33, 31, 32] rfl rfl
 
 private theorem cell142_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell142_check_hints) := by
@@ -2007,8 +2007,8 @@ private theorem cell143_check_hints : cell143.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 3, 21, 5, 16]
-      [13, 22, 23, 24, 15, 46, 47, 48, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell143 [0, 9, 2, 2, 3, 21, 5, 16]
+      [13, 22, 23, 24, 15, 46, 47, 48, 17, 36, 37, 38] rfl rfl
 
 private theorem cell143_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell143_check_hints) := by
@@ -2050,8 +2050,8 @@ private theorem cell144_check_hints : cell144.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 21, 5, 13]
-      [13, 22, 23, 25, 15, 46, 47, 48, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell144 [0, 10, 2, 2, 3, 21, 5, 13]
+      [13, 22, 23, 25, 15, 46, 47, 48, 17, 30, 31, 32] rfl rfl
 
 private theorem cell144_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell144_check_hints) := by
@@ -2093,8 +2093,8 @@ private theorem cell145_check_hints : cell145.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 21, 5, 14]
-      [13, 22, 23, 25, 15, 46, 47, 48, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell145 [0, 10, 2, 2, 3, 21, 5, 14]
+      [13, 22, 23, 25, 15, 46, 47, 48, 17, 33, 31, 32] rfl rfl
 
 private theorem cell145_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell145_check_hints) := by
@@ -2136,8 +2136,8 @@ private theorem cell146_check_hints : cell146.certificate.checkClosedRowsAtHints
      18, 19, 20, 19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22,
      24]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 3, 21, 5, 16]
-      [13, 22, 23, 25, 15, 46, 47, 48, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell146 [0, 10, 2, 2, 3, 21, 5, 16]
+      [13, 22, 23, 25, 15, 46, 47, 48, 17, 36, 37, 38] rfl rfl
 
 private theorem cell146_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell146_check_hints) := by
@@ -2179,8 +2179,8 @@ private theorem cell147_check_hints : cell147.certificate.checkClosedRowsAtHints
      19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 21, 5, 13]
-      [13, 26, 27, 28, 15, 46, 47, 48, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell147 [0, 11, 2, 2, 3, 21, 5, 13]
+      [13, 26, 27, 28, 15, 46, 47, 48, 17, 30, 31, 32] rfl rfl
 
 private theorem cell147_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell147_check_hints) := by
@@ -2222,8 +2222,8 @@ private theorem cell148_check_hints : cell148.certificate.checkClosedRowsAtHints
      19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 0, 0, 6, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 21, 5, 14]
-      [13, 26, 27, 28, 15, 46, 47, 48, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell148 [0, 11, 2, 2, 3, 21, 5, 14]
+      [13, 26, 27, 28, 15, 46, 47, 48, 17, 33, 31, 32] rfl rfl
 
 private theorem cell148_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell148_check_hints) := by
@@ -2265,8 +2265,8 @@ private theorem cell149_check_hints : cell149.certificate.checkClosedRowsAtHints
      19], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 23, 22, 24]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 3, 21, 5, 16]
-      [13, 26, 27, 28, 15, 46, 47, 48, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell149 [0, 11, 2, 2, 3, 21, 5, 16]
+      [13, 26, 27, 28, 15, 46, 47, 48, 17, 36, 37, 38] rfl rfl
 
 private theorem cell149_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell149_check_hints) := by
@@ -2304,8 +2304,8 @@ private theorem cell150_check_hints : cell150.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 15, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 9], [0, 0, 0,
      0, 0, 0, 0, 0, 17, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 18]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 22, 4, 5, 6]
-      [13, 14, 49, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell150 [0, 1, 2, 2, 22, 4, 5, 6]
+      [13, 14, 49, 16, 17, 18] rfl rfl
 
 private theorem cell150_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell150_check_hints) := by
@@ -2345,8 +2345,8 @@ private theorem cell151_check_hints : cell151.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 23, 4, 5, 6]
-      [13, 14, 50, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell151 [0, 1, 2, 2, 23, 4, 5, 6]
+      [13, 14, 50, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell151_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell151_check_hints) := by
@@ -2386,8 +2386,8 @@ private theorem cell152_check_hints : cell152.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 24, 4, 5, 6]
-      [13, 14, 52, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell152 [0, 1, 2, 2, 24, 4, 5, 6]
+      [13, 14, 52, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell152_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell152_check_hints) := by
@@ -2426,8 +2426,8 @@ private theorem cell153_check_hints : cell153.certificate.checkClosedRowsAtHints
      0, 0, 13, 14, 15, 16], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 9], [0, 0,
      0, 0, 0, 0, 0, 0, 18, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 19]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 25, 4, 5, 6]
-      [13, 14, 53, 54, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell153 [0, 1, 2, 2, 25, 4, 5, 6]
+      [13, 14, 53, 54, 16, 17, 18] rfl rfl
 
 private theorem cell153_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell153_check_hints) := by
@@ -2467,8 +2467,8 @@ private theorem cell154_check_hints : cell154.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 26, 4, 5, 6]
-      [13, 14, 55, 56, 57, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell154 [0, 1, 2, 2, 26, 4, 5, 6]
+      [13, 14, 55, 56, 57, 16, 17, 18] rfl rfl
 
 private theorem cell154_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell154_check_hints) := by
@@ -2507,8 +2507,8 @@ private theorem cell155_check_hints : cell155.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 16, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 9], [0, 0, 0,
      0, 0, 0, 0, 0, 18, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 19]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 22, 4, 5, 6]
-      [13, 19, 20, 49, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell155 [0, 7, 2, 2, 22, 4, 5, 6]
+      [13, 19, 20, 49, 16, 17, 18] rfl rfl
 
 private theorem cell155_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell155_check_hints) := by
@@ -2546,8 +2546,8 @@ private theorem cell156_check_hints : cell156.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 15, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 9], [0, 0, 0,
      0, 0, 0, 0, 0, 17, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 18]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 22, 4, 5, 6]
-      [13, 21, 49, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell156 [0, 8, 2, 2, 22, 4, 5, 6]
+      [13, 21, 49, 16, 17, 18] rfl rfl
 
 private theorem cell156_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell156_check_hints) := by
@@ -2587,8 +2587,8 @@ private theorem cell157_check_hints : cell157.certificate.checkClosedRowsAtHints
      [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 22, 4, 5, 6]
-      [13, 22, 23, 24, 49, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell157 [0, 9, 2, 2, 22, 4, 5, 6]
+      [13, 22, 23, 24, 49, 16, 17, 18] rfl rfl
 
 private theorem cell157_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell157_check_hints) := by
@@ -2628,8 +2628,8 @@ private theorem cell158_check_hints : cell158.certificate.checkClosedRowsAtHints
      [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 22, 4, 5, 6]
-      [13, 22, 23, 25, 49, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell158 [0, 10, 2, 2, 22, 4, 5, 6]
+      [13, 22, 23, 25, 49, 16, 17, 18] rfl rfl
 
 private theorem cell158_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell158_check_hints) := by
@@ -2668,8 +2668,8 @@ private theorem cell159_check_hints : cell159.certificate.checkClosedRowsAtHints
      0, 0, 0, 17, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 9], [0, 0, 0, 0,
      0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 22, 4, 5, 6]
-      [13, 26, 27, 28, 49, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell159 [0, 11, 2, 2, 22, 4, 5, 6]
+      [13, 26, 27, 28, 49, 16, 17, 18] rfl rfl
 
 private theorem cell159_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell159_check_hints) := by
@@ -2710,8 +2710,8 @@ private theorem cell160_check_hints : cell160.certificate.checkClosedRowsAtHints
      0, 19, 9], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      21]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 23, 4, 5, 6]
-      [13, 19, 20, 50, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell160 [0, 7, 2, 2, 23, 4, 5, 6]
+      [13, 19, 20, 50, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell160_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell160_check_hints) := by
@@ -2751,8 +2751,8 @@ private theorem cell161_check_hints : cell161.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 23, 4, 5, 6]
-      [13, 21, 50, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell161 [0, 8, 2, 2, 23, 4, 5, 6]
+      [13, 21, 50, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell161_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell161_check_hints) := by
@@ -2793,8 +2793,8 @@ private theorem cell162_check_hints : cell162.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 23, 4, 5, 6]
-      [13, 22, 23, 24, 50, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell162 [0, 9, 2, 2, 23, 4, 5, 6]
+      [13, 22, 23, 24, 50, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell162_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell162_check_hints) := by
@@ -2835,8 +2835,8 @@ private theorem cell163_check_hints : cell163.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 23, 4, 5, 6]
-      [13, 22, 23, 25, 50, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell163 [0, 10, 2, 2, 23, 4, 5, 6]
+      [13, 22, 23, 25, 50, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell163_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell163_check_hints) := by
@@ -2877,8 +2877,8 @@ private theorem cell164_check_hints : cell164.certificate.checkClosedRowsAtHints
      20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 23, 4, 5, 6]
-      [13, 26, 27, 28, 50, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell164 [0, 11, 2, 2, 23, 4, 5, 6]
+      [13, 26, 27, 28, 50, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell164_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell164_check_hints) := by
@@ -2919,8 +2919,8 @@ private theorem cell165_check_hints : cell165.certificate.checkClosedRowsAtHints
      0, 19, 9], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      21]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 24, 4, 5, 6]
-      [13, 19, 20, 52, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell165 [0, 7, 2, 2, 24, 4, 5, 6]
+      [13, 19, 20, 52, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell165_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell165_check_hints) := by
@@ -2960,8 +2960,8 @@ private theorem cell166_check_hints : cell166.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 24, 4, 5, 6]
-      [13, 21, 52, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell166 [0, 8, 2, 2, 24, 4, 5, 6]
+      [13, 21, 52, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell166_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell166_check_hints) := by
@@ -3002,8 +3002,8 @@ private theorem cell167_check_hints : cell167.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 24, 4, 5, 6]
-      [13, 22, 23, 24, 52, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell167 [0, 9, 2, 2, 24, 4, 5, 6]
+      [13, 22, 23, 24, 52, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell167_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell167_check_hints) := by
@@ -3044,8 +3044,8 @@ private theorem cell168_check_hints : cell168.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 24, 4, 5, 6]
-      [13, 22, 23, 25, 52, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell168 [0, 10, 2, 2, 24, 4, 5, 6]
+      [13, 22, 23, 25, 52, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell168_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell168_check_hints) := by
@@ -3086,8 +3086,8 @@ private theorem cell169_check_hints : cell169.certificate.checkClosedRowsAtHints
      20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 24, 4, 5, 6]
-      [13, 26, 27, 28, 52, 51, 42, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell169 [0, 11, 2, 2, 24, 4, 5, 6]
+      [13, 26, 27, 28, 52, 51, 42, 16, 17, 18] rfl rfl
 
 private theorem cell169_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell169_check_hints) := by
@@ -3128,8 +3128,8 @@ private theorem cell170_check_hints : cell170.certificate.checkClosedRowsAtHints
      0, 19, 9], [0, 0, 0, 0, 0, 0, 0, 0, 20, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      21]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 7, 2, 2, 26, 4, 5, 6]
-      [13, 19, 20, 55, 56, 57, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell170 [0, 7, 2, 2, 26, 4, 5, 6]
+      [13, 19, 20, 55, 56, 57, 16, 17, 18] rfl rfl
 
 private theorem cell170_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell170_check_hints) := by
@@ -3169,8 +3169,8 @@ private theorem cell171_check_hints : cell171.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 8, 2, 2, 26, 4, 5, 6]
-      [13, 21, 55, 56, 57, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell171 [0, 8, 2, 2, 26, 4, 5, 6]
+      [13, 21, 55, 56, 57, 16, 17, 18] rfl rfl
 
 private theorem cell171_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell171_check_hints) := by
@@ -3211,8 +3211,8 @@ private theorem cell172_check_hints : cell172.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 9, 2, 2, 26, 4, 5, 6]
-      [13, 22, 23, 24, 55, 56, 57, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell172 [0, 9, 2, 2, 26, 4, 5, 6]
+      [13, 22, 23, 24, 55, 56, 57, 16, 17, 18] rfl rfl
 
 private theorem cell172_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell172_check_hints) := by
@@ -3253,8 +3253,8 @@ private theorem cell173_check_hints : cell173.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 5, 22]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 10, 2, 2, 26, 4, 5, 6]
-      [13, 22, 23, 25, 55, 56, 57, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell173 [0, 10, 2, 2, 26, 4, 5, 6]
+      [13, 22, 23, 25, 55, 56, 57, 16, 17, 18] rfl rfl
 
 private theorem cell173_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell173_check_hints) := by
@@ -3295,8 +3295,8 @@ private theorem cell174_check_hints : cell174.certificate.checkClosedRowsAtHints
      20, 9], [0, 0, 0, 0, 0, 0, 0, 0, 21, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 11, 2, 2, 26, 4, 5, 6]
-      [13, 26, 27, 28, 55, 56, 57, 16, 17, 18] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell174 [0, 11, 2, 2, 26, 4, 5, 6]
+      [13, 26, 27, 28, 55, 56, 57, 16, 17, 18] rfl rfl
 
 private theorem cell174_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell174_check_hints) := by
@@ -3334,8 +3334,8 @@ private theorem cell175_check_hints : cell175.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 15, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 9], [0, 0, 0,
      0, 0, 0, 0, 0, 17, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 18]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 22, 4, 5, 12]
-      [13, 14, 49, 16, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell175 [0, 1, 2, 2, 22, 4, 5, 12]
+      [13, 14, 49, 16, 17, 29] rfl rfl
 
 private theorem cell175_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell175_check_hints) := by
@@ -3374,8 +3374,8 @@ private theorem cell176_check_hints : cell176.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 15, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 9], [0, 0, 0,
      0, 0, 0, 0, 0, 17, 8], [0, 0, 0, 0, 0, 0, 0, 0, 18, 19, 0, 0, 6, 20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 22, 4, 5, 13]
-      [13, 14, 49, 16, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell176 [0, 1, 2, 2, 22, 4, 5, 13]
+      [13, 14, 49, 16, 17, 30, 31, 32] rfl rfl
 
 private theorem cell176_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell176_check_hints) := by
@@ -3414,8 +3414,8 @@ private theorem cell177_check_hints : cell177.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 15, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 9], [0, 0, 0,
      0, 0, 0, 0, 0, 17, 8], [0, 0, 0, 0, 0, 0, 0, 0, 18, 19, 0, 0, 6, 20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 22, 4, 5, 14]
-      [13, 14, 49, 16, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell177 [0, 1, 2, 2, 22, 4, 5, 14]
+      [13, 14, 49, 16, 17, 33, 31, 32] rfl rfl
 
 private theorem cell177_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell177_check_hints) := by
@@ -3455,8 +3455,8 @@ private theorem cell178_check_hints : cell178.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 0, 17, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 19, 0, 0, 0, 0, 13, 14,
      13, 14]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 22, 4, 5, 15]
-      [13, 14, 49, 16, 17, 34, 35] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell178 [0, 1, 2, 2, 22, 4, 5, 15]
+      [13, 14, 49, 16, 17, 34, 35] rfl rfl
 
 private theorem cell178_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell178_check_hints) := by
@@ -3495,8 +3495,8 @@ private theorem cell179_check_hints : cell179.certificate.checkClosedRowsAtHints
      0, 0, 0, 0, 15, 10], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 9], [0, 0, 0,
      0, 0, 0, 0, 0, 17, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 19, 18, 20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 22, 4, 5, 16]
-      [13, 14, 49, 16, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell179 [0, 1, 2, 2, 22, 4, 5, 16]
+      [13, 14, 49, 16, 17, 36, 37, 38] rfl rfl
 
 private theorem cell179_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell179_check_hints) := by
@@ -3536,8 +3536,8 @@ private theorem cell180_check_hints : cell180.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 23, 4, 5, 12]
-      [13, 14, 50, 51, 42, 16, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell180 [0, 1, 2, 2, 23, 4, 5, 12]
+      [13, 14, 50, 51, 42, 16, 17, 29] rfl rfl
 
 private theorem cell180_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell180_check_hints) := by
@@ -3578,8 +3578,8 @@ private theorem cell181_check_hints : cell181.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 23, 4, 5, 13]
-      [13, 14, 50, 51, 42, 16, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell181 [0, 1, 2, 2, 23, 4, 5, 13]
+      [13, 14, 50, 51, 42, 16, 17, 30, 31, 32] rfl rfl
 
 private theorem cell181_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell181_check_hints) := by
@@ -3620,8 +3620,8 @@ private theorem cell182_check_hints : cell182.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 23, 4, 5, 14]
-      [13, 14, 50, 51, 42, 16, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell182 [0, 1, 2, 2, 23, 4, 5, 14]
+      [13, 14, 50, 51, 42, 16, 17, 33, 31, 32] rfl rfl
 
 private theorem cell182_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell182_check_hints) := by
@@ -3662,8 +3662,8 @@ private theorem cell183_check_hints : cell183.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
      21, 0, 0, 0, 0, 13, 14, 13, 14]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 23, 4, 5, 15]
-      [13, 14, 50, 51, 42, 16, 17, 34, 35] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell183 [0, 1, 2, 2, 23, 4, 5, 15]
+      [13, 14, 50, 51, 42, 16, 17, 34, 35] rfl rfl
 
 private theorem cell183_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell183_check_hints) := by
@@ -3704,8 +3704,8 @@ private theorem cell184_check_hints : cell184.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 20, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 23, 4, 5, 16]
-      [13, 14, 50, 51, 42, 16, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell184 [0, 1, 2, 2, 23, 4, 5, 16]
+      [13, 14, 50, 51, 42, 16, 17, 36, 37, 38] rfl rfl
 
 private theorem cell184_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell184_check_hints) := by
@@ -3745,8 +3745,8 @@ private theorem cell185_check_hints : cell185.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 24, 4, 5, 12]
-      [13, 14, 52, 51, 42, 16, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell185 [0, 1, 2, 2, 24, 4, 5, 12]
+      [13, 14, 52, 51, 42, 16, 17, 29] rfl rfl
 
 private theorem cell185_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell185_check_hints) := by
@@ -3787,8 +3787,8 @@ private theorem cell186_check_hints : cell186.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 24, 4, 5, 13]
-      [13, 14, 52, 51, 42, 16, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell186 [0, 1, 2, 2, 24, 4, 5, 13]
+      [13, 14, 52, 51, 42, 16, 17, 30, 31, 32] rfl rfl
 
 private theorem cell186_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell186_check_hints) := by
@@ -3829,8 +3829,8 @@ private theorem cell187_check_hints : cell187.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 24, 4, 5, 14]
-      [13, 14, 52, 51, 42, 16, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell187 [0, 1, 2, 2, 24, 4, 5, 14]
+      [13, 14, 52, 51, 42, 16, 17, 33, 31, 32] rfl rfl
 
 private theorem cell187_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell187_check_hints) := by
@@ -3871,8 +3871,8 @@ private theorem cell188_check_hints : cell188.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
      21, 0, 0, 0, 0, 13, 14, 13, 14]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 24, 4, 5, 15]
-      [13, 14, 52, 51, 42, 16, 17, 34, 35] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell188 [0, 1, 2, 2, 24, 4, 5, 15]
+      [13, 14, 52, 51, 42, 16, 17, 34, 35] rfl rfl
 
 private theorem cell188_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell188_check_hints) := by
@@ -3913,8 +3913,8 @@ private theorem cell189_check_hints : cell189.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 20, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 24, 4, 5, 16]
-      [13, 14, 52, 51, 42, 16, 17, 36, 37, 38] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell189 [0, 1, 2, 2, 24, 4, 5, 16]
+      [13, 14, 52, 51, 42, 16, 17, 36, 37, 38] rfl rfl
 
 private theorem cell189_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell189_check_hints) := by
@@ -3954,8 +3954,8 @@ private theorem cell190_check_hints : cell190.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
      20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 26, 4, 5, 12]
-      [13, 14, 55, 56, 57, 16, 17, 29] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell190 [0, 1, 2, 2, 26, 4, 5, 12]
+      [13, 14, 55, 56, 57, 16, 17, 29] rfl rfl
 
 private theorem cell190_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell190_check_hints) := by
@@ -3996,8 +3996,8 @@ private theorem cell191_check_hints : cell191.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 26, 4, 5, 13]
-      [13, 14, 55, 56, 57, 16, 17, 30, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell191 [0, 1, 2, 2, 26, 4, 5, 13]
+      [13, 14, 55, 56, 57, 16, 17, 30, 31, 32] rfl rfl
 
 private theorem cell191_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell191_check_hints) := by
@@ -4038,8 +4038,8 @@ private theorem cell192_check_hints : cell192.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 20, 21, 0, 0, 6, 22]]
      = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 26, 4, 5, 14]
-      [13, 14, 55, 56, 57, 16, 17, 33, 31, 32] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell192 [0, 1, 2, 2, 26, 4, 5, 14]
+      [13, 14, 55, 56, 57, 16, 17, 33, 31, 32] rfl rfl
 
 private theorem cell192_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell192_check_hints) := by
@@ -4080,8 +4080,8 @@ private theorem cell193_check_hints : cell193.certificate.checkClosedRowsAtHints
      0, 18, 9], [0, 0, 0, 0, 0, 0, 0, 0, 19, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20,
      21, 0, 0, 0, 0, 13, 14, 13, 14]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 1, 2, 2, 26, 4, 5, 15]
-      [13, 14, 55, 56, 57, 16, 17, 34, 35] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell193 [0, 1, 2, 2, 26, 4, 5, 15]
+      [13, 14, 55, 56, 57, 16, 17, 34, 35] rfl rfl
 
 private theorem cell193_check_indexed :
     type_of% (CertificateData.checkClosedRows_of_checkClosedRowsAtHints cell193_check_hints) := by

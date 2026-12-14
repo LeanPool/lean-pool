@@ -7,6 +7,7 @@ module
 
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverData
 public import LeanPool.BrillNoetherGraphs.LowGenus.PairedCoverReplay
+import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03ReceiptReplay
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.IndexedClosedCheck
 import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03CoverCodes
 
@@ -35,8 +36,8 @@ theorem cell96_check_indexed : cell96.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 16, 4, 0, 0, 0, 0, 0, 0, 0, 0, 20, 18, 0, 0, 0, 0, 0, 0,
      21, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 31, 35, 0, 0, 3, 41]
-      [28, 65, 15, 26, 74, 75, 76, 87, 88] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell96 [0, 0, 31, 35, 0, 0, 3, 41]
+      [28, 65, 15, 26, 74, 75, 76, 87, 88] rfl rfl
 
 theorem cell97_check_indexed : cell97.certificate.checkClosedRows 4
     [[], [], [13, 6, 6, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -44,8 +45,8 @@ theorem cell97_check_indexed : cell97.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 17, 15, 15, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 19, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 29, 47, 0, 0, 3, 45]
-      [62, 63, 15, 38, 96, 99, 88, 97] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell97 [0, 0, 29, 47, 0, 0, 3, 45]
+      [62, 63, 15, 38, 96, 99, 88, 97] rfl rfl
 
 theorem cell98_check_indexed : cell98.certificate.checkClosedRows 4
     [[], [], [13, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -53,8 +54,8 @@ theorem cell98_check_indexed : cell98.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 17, 15, 15, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 19, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 31, 47, 0, 0, 3, 45]
-      [28, 65, 15, 38, 96, 99, 88, 97] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell98 [0, 0, 31, 47, 0, 0, 3, 45]
+      [28, 65, 15, 38, 96, 99, 88, 97] rfl rfl
 
 theorem cell99_check_indexed : cell99.certificate.checkClosedRows 4
     [[], [], [13, 6, 6, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -62,8 +63,8 @@ theorem cell99_check_indexed : cell99.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16, 0, 0, 0, 0, 0, 0, 20, 18, 0, 0, 0, 0, 0, 0,
      21, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 29, 39, 0, 0, 3, 48]
-      [62, 63, 15, 38, 83, 84, 85, 100, 88] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell99 [0, 0, 29, 39, 0, 0, 3, 48]
+      [62, 63, 15, 38, 83, 84, 85, 100, 88] rfl rfl
 
 theorem cell100_check_indexed : cell100.certificate.checkClosedRows 4
     [[], [], [13, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -71,8 +72,8 @@ theorem cell100_check_indexed : cell100.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16, 0, 0, 0, 0, 0, 0, 20, 18, 0, 0, 0, 0, 0, 0,
      21, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 31, 39, 0, 0, 3, 48]
-      [28, 65, 15, 38, 83, 84, 85, 100, 88] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell100 [0, 0, 31, 39, 0, 0, 3, 48]
+      [28, 65, 15, 38, 83, 84, 85, 100, 88] rfl rfl
 
 theorem cell101_check_indexed : cell101.certificate.checkClosedRows 4
     [[], [], [0, 0, 1, 13, 0, 0, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 16, 17, 17,
@@ -80,8 +81,8 @@ theorem cell101_check_indexed : cell101.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 20, 15, 15, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 19, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 30, 44, 0, 0, 3, 45]
-      [41, 64, 15, 93, 94, 95, 88, 96, 97] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell101 [0, 0, 30, 44, 0, 0, 3, 45]
+      [41, 64, 15, 93, 94, 95, 88, 96, 97] rfl rfl
 
 theorem cell102_check_indexed : cell102.certificate.checkClosedRows 4
     [[], [], [0, 0, 1, 13, 0, 0, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -89,8 +90,8 @@ theorem cell102_check_indexed : cell102.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 17, 15, 15, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 19, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 30, 47, 0, 0, 3, 45]
-      [41, 64, 15, 38, 96, 99, 88, 97] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell102 [0, 0, 30, 47, 0, 0, 3, 45]
+      [41, 64, 15, 38, 96, 99, 88, 97] rfl rfl
 
 theorem cell103_check_indexed : cell103.certificate.checkClosedRows 4
     [[], [], [0, 0, 1, 13, 0, 0, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -98,8 +99,8 @@ theorem cell103_check_indexed : cell103.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16, 0, 0, 0, 0, 0, 0, 20, 18, 0, 0, 0, 0, 0, 0,
      21, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 30, 39, 0, 0, 3, 48]
-      [41, 64, 15, 38, 83, 84, 85, 100, 88] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell103 [0, 0, 30, 39, 0, 0, 3, 48]
+      [41, 64, 15, 38, 83, 84, 85, 100, 88] rfl rfl
 
 theorem cell104_check_indexed : cell104.certificate.checkClosedRows 4
     [[], [], [13, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -107,8 +108,8 @@ theorem cell104_check_indexed : cell104.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16, 0, 0, 0, 0, 0, 0, 0, 0, 17, 18, 0, 0, 0, 0,
      19, 20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 31, 39, 0, 0, 3, 49]
-      [28, 65, 15, 38, 83, 84, 85, 71] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell104 [0, 0, 31, 39, 0, 0, 3, 49]
+      [28, 65, 15, 38, 83, 84, 85, 71] rfl rfl
 
 theorem cell105_check_indexed : cell105.certificate.checkClosedRows 4
     [[], [], [0, 0, 1, 13, 0, 0, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 16, 4, 0, 0,
@@ -116,8 +117,8 @@ theorem cell105_check_indexed : cell105.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 16, 4, 0, 0, 0, 0, 0, 0, 0, 0, 20, 18, 0, 0, 0, 0, 0, 0,
      21, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 30, 35, 0, 0, 3, 41]
-      [41, 64, 15, 26, 74, 75, 76, 87, 88] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell105 [0, 0, 30, 35, 0, 0, 3, 41]
+      [41, 64, 15, 26, 74, 75, 76, 87, 88] rfl rfl
 
 theorem cell106_check_indexed : cell106.certificate.checkClosedRows 4
     [[], [], [0, 0, 1, 13, 0, 0, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 16, 4, 0, 0,
@@ -125,8 +126,8 @@ theorem cell106_check_indexed : cell106.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 20, 15, 15, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 19, 15]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 30, 46, 0, 0, 3, 45]
-      [41, 64, 15, 26, 97, 98, 88, 96] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell106 [0, 0, 30, 46, 0, 0, 3, 45]
+      [41, 64, 15, 26, 97, 98, 88, 96] rfl rfl
 
 theorem cell107_check_indexed : cell107.certificate.checkClosedRows 4
     [[], [], [0, 0, 1, 13, 0, 0, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16,
@@ -134,10 +135,10 @@ theorem cell107_check_indexed : cell107.certificate.checkClosedRows 4
      0, 0, 0, 0, 0, 7, 15], [0, 0, 0, 0, 0, 0, 3, 16, 0, 0, 0, 0, 0, 0, 0, 0, 17, 18, 0, 0, 0, 0,
      19, 20]] = true := by
   as_aux_lemma =>
-    exact checkRowsUsingWitnessCodes [0, 0, 30, 39, 0, 0, 3, 49]
-      [41, 64, 15, 38, 83, 84, 85, 71] (by rfl)
+    exact checkRowsUsingOrderedWitnessCodes cell107 [0, 0, 30, 39, 0, 0, 3, 49]
+      [41, 64, 15, 38, 83, 84, 85, 71] rfl rfl
 
-attribute [local instance 2000] CompactCellTree.decidableCheckPaired
+attribute [local instance 2000] decidableCheckPairedRow03
 
 theorem treePart0_check_paired :
     treePart0.checkPaired splitForms farkasReceiptLookup cells

@@ -244,6 +244,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.ConfigurationThreeChain
 public import LeanPool.BrillNoetherGraphs.LowGenus.ConfigurationTwo
 public import LeanPool.BrillNoetherGraphs.LowGenus.Generated
 public import LeanPool.BrillNoetherGraphs.LowGenus.Generated.G4Row096
+public import LeanPool.BrillNoetherGraphs.LowGenus.Generated.G4Row096Witnesses
 public import LeanPool.BrillNoetherGraphs.LowGenus.Generated.G4Row099
 public import LeanPool.BrillNoetherGraphs.LowGenus.Generated.G4Row100
 public import LeanPool.BrillNoetherGraphs.LowGenus.Generated.GenusFiveCanonicalClassifierData
@@ -275,6 +276,8 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverCheck
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverChecks8
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverChecks9
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverData
+public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03ReceiptReplay
+public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03TreeParts
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverBase
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverCells0
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverCells1
@@ -288,6 +291,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04FixedCoverCheck
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04FixedCoverChecks4
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04FixedCoverChecks5
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04FixedCoverData
+public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04ReceiptReplay
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04Symmetry
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow05
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow05Symmetry
@@ -303,6 +307,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverReceipts
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06FixedCover
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06FixedCoverChecks
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06FixedCoverData
+public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06PrefixReplay
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06Symmetry
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow08
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow08ChamberOne
@@ -494,6 +499,7 @@ public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.Arith
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.ClosedAuto
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.ClosedVertexCut
+public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.DirectReplay
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.Leaf
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.LeggedChecks
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.RichChipBridge

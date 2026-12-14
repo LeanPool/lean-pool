@@ -8,6 +8,7 @@ module
 
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.Tree
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFourCubicAtlas
+import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.ClosedRowProof.DirectReplay
 
 /-!
 # Generated proof data for `g4row099`
@@ -2740,6 +2741,21 @@ def proof : PProof where
                 [(11, 1)], [], 1⟩, ⟨1, [(14, 1)], [], 0⟩, ⟨1, [(13, 1), (14, 1)], [], 1⟩])
               (.use 26 [⟨1, [(10, 1)], [], 1⟩, ⟨1, [(9, 1)], [], 1⟩, ⟨1, [(12, 1)], [], 1⟩, ⟨1,
                 [(11, 1)], [], 1⟩, ⟨1, [(14, 1)], [], 1⟩, ⟨1, [(13, 1)], [], 1⟩]))))))
+
+private theorem coreLoopless : Certificate.ExplicitPotential.allFin
+    (fun edge : Fin 9 => decide (core.tail edge ≠ core.head edge)) = true := by
+  decide +kernel
+
+private theorem coreConnected : core.connectedCheck = true := by
+  decide +kernel
+
+@[instance_reducible]
+private noncomputable def decidableChecksIn (subtree : PTree)
+    (entries : List (List Form)) (context : Context) :
+    Decidable (subtree.checksIn 9 core 3 entries context = true) :=
+  subtree.decidableChecksInDirect 9 core 3 coreLoopless coreConnected entries context
+
+attribute [local instance 2000] decidableChecksIn
 
 /-- Check named subtrees separately so one kernel reduction does not retain every replay. -/
 private theorem checksBySubtree :
