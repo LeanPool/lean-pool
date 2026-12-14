@@ -10,22 +10,34 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
+public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingHasSum
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingProjectionL2
+public import LeanPool.StochasticAnalysisToolkit.InfinitePiKernel
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceSufficiency
+public import LeanPool.StochasticAnalysisToolkit.Kakutani
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvex
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvexCorrelated
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
+public import LeanPool.StochasticAnalysisToolkit.LocalDensityMartingale
+public import LeanPool.StochasticAnalysisToolkit.MalliavinClarkInfinite
+public import LeanPool.StochasticAnalysisToolkit.MalliavinInfinitePi
+public import LeanPool.StochasticAnalysisToolkit.MalliavinL2
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
 public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
+public import LeanPool.StochasticAnalysisToolkit.PoissonGirsanovMapping
 public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
+public import LeanPool.StochasticAnalysisToolkit.PoissonKakutani
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
@@ -75,7 +87,17 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample`,
   `ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure`,
   `ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity`,
-  `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`
+  `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`,
+  `ProbabilityTheory.DoblerPeccati.dpConstant_two`,
+  `ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant`,
+  `MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le`,
+  `ProbabilityTheory.Kakutani.kakutani_rnDeriv`,
+  `ProbabilityTheory.Kakutani.infinitePi_equivalent_or_mutuallySingular`,
+  `ProbabilityTheory.Kakutani.infinitePi_poissonMeasure_absolutelyContinuous_iff`,
+  `MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff`,
+  `MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular`,
+  `MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw`,
+  `ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/

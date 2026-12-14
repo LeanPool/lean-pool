@@ -24,6 +24,11 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
+public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
+public import LeanPool.StochasticAnalysisToolkit.Kakutani
+public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvexCorrelated
+public import LeanPool.StochasticAnalysisToolkit.MalliavinClarkInfinite
+public import LeanPool.StochasticAnalysisToolkit.PoissonKakutani
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -340,4 +345,88 @@ public theorem problem_infinitePi_poissonMeasure_equivalent_iff :
           Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ∧
         Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ≪
           Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i))) ↔ g = 1 :=
+  sorry
+
+public theorem problem_dpConstant_two :
+    DoblerPeccati.dpConstant 2 = 19 :=
+  sorry
+
+public theorem problem_centralBinom_coeff_lt_dpConstant :
+    ∀ {k : ℕ} (_hk : 1 ≤ k),
+      ((6 * (2 * k - 1) * ((2 * k - 2).choose (k - 1) + 2) : ℕ) : ℚ) <
+        12 * (DoblerPeccati.dpConstant k + 2 * k) :=
+  sorry
+
+public theorem problem_abs_measureReal_convex_sub_gaussian_map_le :
+    ∀ {ι : Type*} [Fintype ι] (A : (ι → ℝ) ≃L[ℝ] (ι → ℝ)) (ν : Measure (ι → ℝ))
+      [IsProbabilityMeasure ν] {δ : ℝ} (_hδ : 0 ≤ δ)
+      (_hd : ∀ h : (ι → ℝ) → ℝ, LipschitzWith 1 h →
+        |∫ x, h x ∂ν - ∫ x, h x ∂((Measure.pi fun _ : ι => gaussianReal 0 1).map A)| ≤ δ)
+      {K : Set (ι → ℝ)} (_hK : Convex ℝ K) (_hKm : MeasurableSet K),
+      |ν.real K - ((Measure.pi fun _ : ι => gaussianReal 0 1).map A).real K| ≤
+        2 * Fintype.card ι * √(2 * (‖(A.symm : (ι → ℝ) →L[ℝ] (ι → ℝ))‖ * δ)) :=
+  sorry
+
+public theorem problem_kakutani_rnDeriv :
+    ∀ {X : ℕ → Type*} [∀ i, MeasurableSpace (X i)] {μ ν : ∀ i, Measure (X i)}
+      [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)]
+      (_hac : ∀ i, ν i ≪ μ i),
+      (Measure.infinitePi ν ≪ Measure.infinitePi μ ↔
+        Summable fun i ↦ 1 - ∫ x, √((ν i).rnDeriv (μ i) x).toReal ∂μ i) ∧
+      (Measure.infinitePi μ ⟂ₘ Measure.infinitePi ν ↔
+        ¬ Summable fun i ↦ 1 - ∫ x, √((ν i).rnDeriv (μ i) x).toReal ∂μ i) :=
+  sorry
+
+public theorem problem_infinitePi_equivalent_or_mutuallySingular :
+    ∀ {X : ℕ → Type*} [∀ i, MeasurableSpace (X i)] {μ ν : ∀ i, Measure (X i)}
+      [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)]
+      (_hac : ∀ i, ν i ≪ μ i) (_hac' : ∀ i, μ i ≪ ν i),
+      (Measure.infinitePi ν ≪ Measure.infinitePi μ ∧
+        Measure.infinitePi μ ≪ Measure.infinitePi ν) ∨
+        Measure.infinitePi μ ⟂ₘ Measure.infinitePi ν :=
+  sorry
+
+public theorem problem_infinitePi_poissonMeasure_absolutelyContinuous_iff :
+    ∀ {m r : ℕ → ℝ≥0} (_hm : ∀ i, m i ≠ 0),
+      Measure.infinitePi (fun i ↦ poissonMeasure (r i)) ≪
+          Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ↔
+        Summable fun i ↦ (√(m i : ℝ) - √(r i : ℝ)) ^ 2 :=
+  sorry
+
+public theorem problem_poissonLaw_withDensity_absolutelyContinuous_iff :
+    ∀ {X : Type*} [MeasurableSpace X] {Λ : Measure X} [SigmaFinite Λ] {φ : X → ℝ≥0∞}
+      (_hφ : Measurable φ) (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞)
+      [SigmaFinite (Λ.withDensity φ)],
+      (Λ.withDensity φ).poissonLaw ≪ Λ.poissonLaw ↔
+        ∫⁻ x, ENNReal.ofReal ((1 - √(φ x).toReal) ^ 2) ∂Λ ≠ ∞ :=
+  sorry
+
+public theorem problem_poissonLaw_withDensity_equivalent_or_mutuallySingular :
+    ∀ {X : Type*} [MeasurableSpace X] {Λ : Measure X} [SigmaFinite Λ] {φ : X → ℝ≥0∞}
+      (_hφ : Measurable φ) (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞)
+      [SigmaFinite (Λ.withDensity φ)],
+      ((Λ.withDensity φ).poissonLaw ≪ Λ.poissonLaw ∧
+        Λ.poissonLaw ≪ (Λ.withDensity φ).poissonLaw) ∨
+        Λ.poissonLaw ⟂ₘ (Λ.withDensity φ).poissonLaw :=
+  sorry
+
+public theorem problem_lintegral_comp_map_mul_rnDeriv_poissonLaw :
+    ∀ {X : Type*} [MeasurableSpace X] {Λ : Measure X} [SigmaFinite Λ] {φ : X → ℝ≥0∞}
+      (_hφ : Measurable φ) (_hφ0 : ∀ x, φ x ≠ 0) (_hφt : ∀ x, φ x ≠ ∞)
+      [SigmaFinite (Λ.withDensity φ)]
+      (_h : ∫⁻ x, ENNReal.ofReal ((1 - √(φ x).toReal) ^ 2) ∂Λ ≠ ∞) {γ : X → X}
+      (_hγ : Measurable γ) (_hmap : (Λ.withDensity φ).map γ = Λ) {f : Measure X → ℝ≥0∞}
+      (_hf : Measurable f),
+      ∫⁻ ξ, f (ξ.map γ) * (Λ.withDensity φ).poissonLaw.rnDeriv Λ.poissonLaw ξ ∂Λ.poissonLaw =
+        ∫⁻ ξ, f ξ ∂Λ.poissonLaw :=
+  sorry
+
+public theorem problem_tendsto_eLpNorm_clark_condExp :
+    ∀ {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {μ : ∀ n, Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (μ n)] {F : (∀ n, Ω n) → ℝ}
+      (_hF : MemLp F 2 (Measure.infinitePi μ)),
+      Filter.Tendsto (fun n => eLpNorm (fun x => ∑ a ∈ range n, (Measure.infinitePi μ)[F -
+          (Measure.infinitePi μ)[F | ProductMalliavin.sigmaExcept Ω a] | Filtration.piLE a] x -
+          (F x - ∫ y, F y ∂Measure.infinitePi μ)) 2 (Measure.infinitePi μ)) Filter.atTop
+        (nhds 0) :=
   sorry

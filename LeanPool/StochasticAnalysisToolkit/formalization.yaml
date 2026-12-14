@@ -40,7 +40,15 @@ project:
     decomposition. For infinite products of Poisson laws they prove mutual singularity for
     distinct constant rates with positive base rate, a density formula for finite changes
     from positive base rates, and an equivalence criterion for eventually constant rates
-    and positive factors.
+    and positive factors. Kakutani's dichotomy for infinite products of probability measures
+    is proved, in the series form with the Hellinger affinities, and applied to products of
+    Poisson laws and to Poisson random measures with σ-finite intensity, which are equivalent
+    or mutually singular according as ∫ (1 - √φ)² dΛ is finite or not; the Girsanov identity
+    under a change of intensity and marks follows. For infinitely many independent variables
+    they give the unconditional Hoeffding expansion in L², the gradient, number operator,
+    Efron–Stein inequality and the Clark formula. They also compute Döbler and Peccati's
+    combinatorial constant C_d for d ≤ 10 and transfer the convex-set Kolmogorov bound to
+    correlated Gaussian targets.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -58,8 +66,9 @@ sources:
   relationship: formalizes
   authors:
   - Shizuo Kakutani
-  note: The dichotomy for equivalent product factors motivates these Poisson results.
-    Singularity for distinct constant Poisson rates is proved through the strong law.
+  note: The dichotomy for products of equivalent factors is proved in its series form with the
+    Hellinger affinities, and applied to Poisson laws and Poisson random measures. Singularity
+    for distinct constant Poisson rates is also proved through the strong law.
 - title: Malliavin and Dirichlet structures for independent random variables
   relationship: formalizes
   id: https://doi.org/10.1016/j.spa.2018.07.019
@@ -212,6 +221,32 @@ sources:
   - Colin McDiarmid
   note: The bounded differences inequality, taken from Tau Ceti and restated for finite product
     weights.
+- title: Quantitative de Jong theorems in any dimension
+  id: https://doi.org/10.1214/16-EJP19
+  relationship: formalizes
+  authors:
+  - Christian Döbler
+  - Giovanni Peccati
+  note: The combinatorial constant C_d of equation (50), computed for d ≤ 10.
+- title: Absolute Continuity of Poisson Random Fields
+  id: https://doi.org/10.2977/prims/1195170849
+  relationship: formalizes
+  authors:
+  - Yoichiro Takahashi
+  note: Equivalence or mutual singularity of Poisson random measures with intensities Λ and φΛ,
+    according as ∫ (1 - √φ)² dΛ is finite or not.
+- title: The Representation of Functionals of Brownian Motion by Stochastic Integrals
+  id: https://doi.org/10.1214/aoms/1177696903
+  relationship: background
+  authors:
+  - J. M. C. Clark
+  note: The Clark formula, formalized here in its discrete form for independent sequences.
+- title: Stochastic analysis of Bernoulli processes
+  id: https://doi.org/10.1214/08-PS139
+  relationship: background
+  authors:
+  - Nicolas Privault
+  note: The discrete gradient and the Clark formula for Bernoulli sequences.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -260,6 +295,16 @@ status:
   - declaration: ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
   - declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
   - declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
+  - declaration: ProbabilityTheory.DoblerPeccati.dpConstant_two
+  - declaration: ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant
+  - declaration: MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
+  - declaration: ProbabilityTheory.Kakutani.kakutani_rnDeriv
+  - declaration: ProbabilityTheory.Kakutani.infinitePi_equivalent_or_mutuallySingular
+  - declaration: ProbabilityTheory.Kakutani.infinitePi_poissonMeasure_absolutelyContinuous_iff
+  - declaration: MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff
+  - declaration: MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
+  - declaration: MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
+  - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
 automation:
   methods:
   - method: other
