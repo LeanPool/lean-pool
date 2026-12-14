@@ -24,7 +24,7 @@ open Heilbronn.CertificateData
 open Cover Model
 
 /-- The sign tree of the case [3, 3, 3, 5]. -/
-noncomputable def tree7_0 : Cover.Tree Split :=
+noncomputable def coverTree244 : Cover.Tree Split :=
   .node .three [.node (.tri 5 6 8) [.cert (certificate1186), .node (.tri 0 6 8) [.cert
     (certificate1187), .node (.tri 1 5 6) [.cert (certificate1188), .cert (certificate1189)]]],
     .node (.tri 6 7 8) [.node (.tri 4 5 6) [.node (.tri 1 5 8) [.cert (certificate1190), .node
@@ -37,7 +37,7 @@ noncomputable def tree7_0 : Cover.Tree Split :=
 
 /-- The cases of chunk 7 with their trees. -/
 noncomputable def chunk7 : List (List ℕ × Cover.Tree Split) :=
-  [([3, 3, 3, 5], tree7_0)]
+  [([3, 3, 3, 5], coverTree244)]
 
 theorem chunk7_ok : chunk7.all (fun p => checkTree (spec p.1) [] p.2) = true := by
   tree_decide

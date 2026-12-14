@@ -23,57 +23,57 @@ open Heilbronn.CertificateData
 open Cover
 
 /-- The tree of the cell `(false, 3, 7)`. -/
-noncomputable def tree7_0 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree244 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate188)
 
 /-- The tree of the cell `(false, 3, 8)`. -/
-noncomputable def tree7_1 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree245 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate189)
 
 /-- The tree of the cell `(false, 3, 9)`. -/
-noncomputable def tree7_2 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree246 : Cover.Tree C1ZeroLower.Model.Split :=
   .node (.tri 2 7 8) [.cert (certificate190), .cert (certificate191)]
 
 /-- The tree of the cell `(false, 3, 10)`. -/
-noncomputable def tree7_3 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree247 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate156)
 
 /-- The tree of the cell `(false, 3, 11)`. -/
-noncomputable def tree7_4 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree248 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate157)
 
 /-- The tree of the cell `(false, 3, 12)`. -/
-noncomputable def tree7_5 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree249 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate158)
 
 /-- The tree of the cell `(false, 3, 13)`. -/
-noncomputable def tree7_6 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree250 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate159)
 
 /-- The tree of the cell `(false, 3, 14)`. -/
-noncomputable def tree7_7 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree251 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate160)
 
 /-- The tree of the cell `(false, 3, 15)`. -/
-noncomputable def tree7_8 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree252 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate161)
 
 /-- The tree of the cell `(false, 3, 16)`. -/
-noncomputable def tree7_9 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree253 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate162)
 
 /-- The cells of chunk 7 with their trees. -/
 noncomputable def chunk7 : List ((Bool × ℕ × ℕ) × Cover.Tree C1ZeroLower.Model.Split) :=
-  [((false, 3, 7), tree7_0),
-    ((false, 3, 8), tree7_1),
-    ((false, 3, 9), tree7_2),
-    ((false, 3, 10), tree7_3),
-    ((false, 3, 11), tree7_4),
-    ((false, 3, 12), tree7_5),
-    ((false, 3, 13), tree7_6),
-    ((false, 3, 14), tree7_7),
-    ((false, 3, 15), tree7_8),
-    ((false, 3, 16), tree7_9)]
+  [((false, 3, 7), coverTree244),
+    ((false, 3, 8), coverTree245),
+    ((false, 3, 9), coverTree246),
+    ((false, 3, 10), coverTree247),
+    ((false, 3, 11), coverTree248),
+    ((false, 3, 12), coverTree249),
+    ((false, 3, 13), coverTree250),
+    ((false, 3, 14), coverTree251),
+    ((false, 3, 15), coverTree252),
+    ((false, 3, 16), coverTree253)]
 
 theorem chunk7_ok : chunk7.all (fun p => checkTree ((fun k => spec k.1 k.2.1 k.2.2) p.1) [] p.2) =
     true := by

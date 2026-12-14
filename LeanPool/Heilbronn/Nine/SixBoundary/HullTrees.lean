@@ -67,7 +67,7 @@ noncomputable def root : Cover.Tree Split :=
           .node (.vertex 6 3) [
             .node (.vertex 6 4) [
             .node (.vertex 7 5) [
-            .node (.vertex 7 2) [part_0_0_0_0_0_0_0_0, part_0_0_0_0_0_0_0_1],
+            .node (.vertex 7 2) [coverPart1, coverPart2],
             .node (.vertex 7 2) [
             rootPart1,
             rootPart2]]]]],
@@ -75,7 +75,7 @@ noncomputable def root : Cover.Tree Split :=
           .node (.vertex 6 3) [
             .node (.vertex 6 4) [
             .node (.vertex 7 5) [
-            .node (.vertex 7 2) [part_0_0_1_0_0_0_0_0, part_0_0_1_0_0_0_0_1],
+            .node (.vertex 7 2) [coverPart3, coverPart4],
             .node (.vertex 7 2) [
             rootPart3,
             rootPart4]]]]],
@@ -83,7 +83,7 @@ noncomputable def root : Cover.Tree Split :=
           .node (.vertex 6 3) [
             .node (.vertex 6 4) [
             .node (.vertex 7 5) [
-            .node (.vertex 7 2) [part_0_0_2_0_0_0_0_0, part_0_0_2_0_0_0_0_1],
+            .node (.vertex 7 2) [coverPart5, coverPart6],
             .node (.vertex 7 2) [
             rootPart5,
             rootPart6]]]]]]],
@@ -93,8 +93,8 @@ noncomputable def root : Cover.Tree Split :=
           .node (.vertex 6 3) [
             .node (.vertex 6 4) [
             .node (.vertex 7 5) [
-            .node (.vertex 7 2) [part_1_0_0_0_0_0_0_0, .node (.vertex 7 0)
-              [part_1_0_0_0_0_0_0_1_0, part_1_0_0_0_0_0_0_1_1, part_1_0_0_0_0_0_0_1_2]],
+            .node (.vertex 7 2) [coverPart11, .node (.vertex 7 0)
+              [coverPart12, coverPart13, coverPart14]],
             .node (.vertex 7 2) [
             rootPart7,
             rootPart8]]]],
@@ -117,7 +117,7 @@ noncomputable def root : Cover.Tree Split :=
           .node (.vertex 6 3) [
             .node (.vertex 6 4) [
             .node (.vertex 7 5) [
-            .node (.vertex 7 2) [part_1_0_1_1_0_0_0_0, part_1_0_1_1_0_0_0_1],
+            .node (.vertex 7 2) [coverPart19, coverPart20],
             .node (.vertex 7 2) [
             rootPart15,
             rootPart16]]]],

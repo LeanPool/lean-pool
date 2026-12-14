@@ -23,138 +23,138 @@ open Heilbronn.CertificateData
 open Cover Model
 
 /-- The tree of the case [23, 55]. -/
-noncomputable def tree9_0 : Cover.Tree Split :=
+noncomputable def coverTree329 : Cover.Tree Split :=
   .cert (certificate1550)
 
 /-- The tree of the case [24, 25]. -/
-noncomputable def tree9_1 : Cover.Tree Split :=
+noncomputable def coverTree330 : Cover.Tree Split :=
   .cert (certificate1551)
 
 /-- The tree of the case [24, 26]. -/
-noncomputable def tree9_2 : Cover.Tree Split :=
+noncomputable def coverTree331 : Cover.Tree Split :=
   .cert (certificate1552)
 
 /-- The tree of the case [24, 27]. -/
-noncomputable def tree9_3 : Cover.Tree Split :=
+noncomputable def coverTree332 : Cover.Tree Split :=
   .cert (certificate1553)
 
 /-- The tree of the case [24, 28]. -/
-noncomputable def tree9_4 : Cover.Tree Split :=
+noncomputable def coverTree333 : Cover.Tree Split :=
   .cert (certificate1554)
 
 /-- The tree of the case [24, 31]. -/
-noncomputable def tree9_5 : Cover.Tree Split :=
+noncomputable def coverTree334 : Cover.Tree Split :=
   .cert (certificate1555)
 
 /-- The tree of the case [24, 32]. -/
-noncomputable def tree9_6 : Cover.Tree Split :=
+noncomputable def coverTree335 : Cover.Tree Split :=
   .cert (certificate1556)
 
 /-- The tree of the case [24, 33]. -/
-noncomputable def tree9_7 : Cover.Tree Split :=
+noncomputable def coverTree336 : Cover.Tree Split :=
   .cert (certificate1557)
 
 /-- The tree of the case [24, 34]. -/
-noncomputable def tree9_8 : Cover.Tree Split :=
+noncomputable def coverTree337 : Cover.Tree Split :=
   .cert (certificate1558)
 
 /-- The tree of the case [24, 35]. -/
-noncomputable def tree9_9 : Cover.Tree Split :=
+noncomputable def coverTree338 : Cover.Tree Split :=
   .cert (certificate1559)
 
 /-- The tree of the case [24, 36]. -/
-noncomputable def tree9_10 : Cover.Tree Split :=
+noncomputable def coverTree339 : Cover.Tree Split :=
   .cert (certificate1560)
 
 /-- The tree of the case [24, 44]. -/
-noncomputable def tree9_11 : Cover.Tree Split :=
+noncomputable def coverTree340 : Cover.Tree Split :=
   .node (.cut 9 (1 / 2)) [.node (.cut 9 (1 / 4)) [.cert (certificate1561), .cert
     (certificate1562)], .cert (certificate1563)]
 
 /-- The tree of the case [24, 45]. -/
-noncomputable def tree9_12 : Cover.Tree Split :=
+noncomputable def coverTree341 : Cover.Tree Split :=
   .cert (certificate1564)
 
 /-- The tree of the case [24, 46]. -/
-noncomputable def tree9_13 : Cover.Tree Split :=
+noncomputable def coverTree342 : Cover.Tree Split :=
   .cert (certificate1565)
 
 /-- The tree of the case [24, 48]. -/
-noncomputable def tree9_14 : Cover.Tree Split :=
+noncomputable def coverTree343 : Cover.Tree Split :=
   .cert (certificate1566)
 
 /-- The tree of the case [24, 49]. -/
-noncomputable def tree9_15 : Cover.Tree Split :=
+noncomputable def coverTree344 : Cover.Tree Split :=
   .cert (certificate1567)
 
 /-- The tree of the case [24, 50]. -/
-noncomputable def tree9_16 : Cover.Tree Split :=
+noncomputable def coverTree345 : Cover.Tree Split :=
   .cert (certificate1568)
 
 /-- The tree of the case [24, 55]. -/
-noncomputable def tree9_17 : Cover.Tree Split :=
+noncomputable def coverTree346 : Cover.Tree Split :=
   .cert (certificate1569)
 
 /-- The tree of the case [25, 28]. -/
-noncomputable def tree9_18 : Cover.Tree Split :=
+noncomputable def coverTree347 : Cover.Tree Split :=
   .cert (certificate1570)
 
 /-- The tree of the case [25, 29]. -/
-noncomputable def tree9_19 : Cover.Tree Split :=
+noncomputable def coverTree348 : Cover.Tree Split :=
   .cert (certificate1571)
 
 /-- The tree of the case [25, 30]. -/
-noncomputable def tree9_20 : Cover.Tree Split :=
+noncomputable def coverTree349 : Cover.Tree Split :=
   .cert (certificate1572)
 
 /-- The tree of the case [25, 39]. -/
-noncomputable def tree9_21 : Cover.Tree Split :=
+noncomputable def coverTree350 : Cover.Tree Split :=
   .cert (certificate1573)
 
 /-- The tree of the case [25, 41]. -/
-noncomputable def tree9_22 : Cover.Tree Split :=
+noncomputable def coverTree351 : Cover.Tree Split :=
   .cert (certificate1574)
 
 /-- The tree of the case [25, 42]. -/
-noncomputable def tree9_23 : Cover.Tree Split :=
+noncomputable def coverTree352 : Cover.Tree Split :=
   .cert (certificate1575)
 
 /-- The tree of the case [25, 55]. -/
-noncomputable def tree9_24 : Cover.Tree Split :=
+noncomputable def coverTree353 : Cover.Tree Split :=
   .cert (certificate1576)
 
 /-- The tree of the case [26, 28]. -/
-noncomputable def tree9_25 : Cover.Tree Split :=
+noncomputable def coverTree354 : Cover.Tree Split :=
   .cert (certificate1577)
 
 /-- The cases of chunk 9 with their trees. -/
 noncomputable def chunk9 : List (List ℕ × Cover.Tree Split) :=
-  [([23, 55], tree9_0),
-    ([24, 25], tree9_1),
-    ([24, 26], tree9_2),
-    ([24, 27], tree9_3),
-    ([24, 28], tree9_4),
-    ([24, 31], tree9_5),
-    ([24, 32], tree9_6),
-    ([24, 33], tree9_7),
-    ([24, 34], tree9_8),
-    ([24, 35], tree9_9),
-    ([24, 36], tree9_10),
-    ([24, 44], tree9_11),
-    ([24, 45], tree9_12),
-    ([24, 46], tree9_13),
-    ([24, 48], tree9_14),
-    ([24, 49], tree9_15),
-    ([24, 50], tree9_16),
-    ([24, 55], tree9_17),
-    ([25, 28], tree9_18),
-    ([25, 29], tree9_19),
-    ([25, 30], tree9_20),
-    ([25, 39], tree9_21),
-    ([25, 41], tree9_22),
-    ([25, 42], tree9_23),
-    ([25, 55], tree9_24),
-    ([26, 28], tree9_25)]
+  [([23, 55], coverTree329),
+    ([24, 25], coverTree330),
+    ([24, 26], coverTree331),
+    ([24, 27], coverTree332),
+    ([24, 28], coverTree333),
+    ([24, 31], coverTree334),
+    ([24, 32], coverTree335),
+    ([24, 33], coverTree336),
+    ([24, 34], coverTree337),
+    ([24, 35], coverTree338),
+    ([24, 36], coverTree339),
+    ([24, 44], coverTree340),
+    ([24, 45], coverTree341),
+    ([24, 46], coverTree342),
+    ([24, 48], coverTree343),
+    ([24, 49], coverTree344),
+    ([24, 50], coverTree345),
+    ([24, 55], coverTree346),
+    ([25, 28], coverTree347),
+    ([25, 29], coverTree348),
+    ([25, 30], coverTree349),
+    ([25, 39], coverTree350),
+    ([25, 41], coverTree351),
+    ([25, 42], coverTree352),
+    ([25, 55], coverTree353),
+    ([26, 28], coverTree354)]
 
 theorem chunk9_ok : chunk9.all (fun p => checkTree (spec p.1) [] p.2) = true := by
   tree_decide

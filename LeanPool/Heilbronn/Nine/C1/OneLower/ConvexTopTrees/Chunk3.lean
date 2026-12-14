@@ -23,48 +23,48 @@ open Heilbronn.CertificateData
 open Cover
 
 /-- The tree of the cell `(false, 1, 19)`. -/
-noncomputable def tree3_0 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree120 : Cover.Tree C1ZeroLower.Model.Split :=
   .node (.tri 4 7 8) [.node (.tri 5 7 8) [.cert (certificate95), .cert (certificate97)], .node
     (.tri 5 7 8) [.cert (certificate96), .cert (certificate98)]]
 
 /-- The tree of the cell `(false, 1, 20)`. -/
-noncomputable def tree3_1 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree121 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate100)
 
 /-- The tree of the cell `(false, 1, 21)`. -/
-noncomputable def tree3_2 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree122 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate101)
 
 /-- The tree of the cell `(false, 1, 22)`. -/
-noncomputable def tree3_3 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree123 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate102)
 
 /-- The tree of the cell `(false, 1, 23)`. -/
-noncomputable def tree3_4 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree124 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate103)
 
 /-- The tree of the cell `(false, 1, 24)`. -/
-noncomputable def tree3_5 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree125 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate104)
 
 /-- The tree of the cell `(false, 1, 25)`. -/
-noncomputable def tree3_6 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree126 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate105)
 
 /-- The tree of the cell `(false, 1, 26)`. -/
-noncomputable def tree3_7 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree127 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate106)
 
 /-- The cells of chunk 3 with their trees. -/
 noncomputable def chunk3 : List ((Bool × ℕ × ℕ) × Cover.Tree C1ZeroLower.Model.Split) :=
-  [((false, 1, 19), tree3_0),
-    ((false, 1, 20), tree3_1),
-    ((false, 1, 21), tree3_2),
-    ((false, 1, 22), tree3_3),
-    ((false, 1, 23), tree3_4),
-    ((false, 1, 24), tree3_5),
-    ((false, 1, 25), tree3_6),
-    ((false, 1, 26), tree3_7)]
+  [((false, 1, 19), coverTree120),
+    ((false, 1, 20), coverTree121),
+    ((false, 1, 21), coverTree122),
+    ((false, 1, 22), coverTree123),
+    ((false, 1, 23), coverTree124),
+    ((false, 1, 24), coverTree125),
+    ((false, 1, 25), coverTree126),
+    ((false, 1, 26), coverTree127)]
 
 theorem chunk3_ok : chunk3.all (fun p => checkTree ((fun k => spec k.1 k.2.1 k.2.2) p.1) [] p.2) =
     true := by

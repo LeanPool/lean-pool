@@ -49,7 +49,7 @@ noncomputable def tree : Cover.Tree Split :=
           .node (.vertex 1) [.node (.vertex 3) [], .node (.vertex 3) [], .node (.vertex 3) []],
           .node (.vertex 1) [.node (.vertex 3) [], .node (.vertex 3) [], .node (.vertex 3) []],
           .node (.vertex 1) [.node (.vertex 3) [], .node (.vertex 3) [], .node (.vertex 3) []]]],
-      part_0_1,
+      coverPart7,
       .node (.vertex 5) [
         .node (.vertex 0) [
           .node (.vertex 1) [
@@ -57,10 +57,10 @@ noncomputable def tree : Cover.Tree Split :=
             .node (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) [.cert (certificate4597)]]]],
           .node (.vertex 1) [.node (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) []]], .node
             (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) [.cert (certificate4600)]]]]],
-        part_0_2_1,
-        part_0_2_2]],
-    .node (.vertex 2) [part_1_0, part_1_1, part_1_2],
-    part_2]
+        coverPart8,
+        coverPart9]],
+    .node (.vertex 2) [coverPart10, coverPart25, coverPart26],
+    coverPart27]
 
 theorem tree_ok : checkTree spec [] tree = true := by
   tree_decide using part_0_1_ok, part_0_2_1_ok, part_0_2_2_ok, part_1_0_ok, part_1_1_ok,

@@ -24,191 +24,191 @@ open Heilbronn.CertificateData
 open Cover Model
 
 /-- The cell tree of the base pair 597, words [21, 46]. -/
-noncomputable def tree30_0 : Cover.Tree Split :=
+noncomputable def coverTree809 : Cover.Tree Split :=
   .cert (certificate4230)
 
-theorem tree30_0_ok : checkTree (spec 21 46) [] tree30_0 = true := by
+theorem tree30_0_ok : checkTree (spec 21 46) [] coverTree809 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 598, words [21, 49]. -/
-noncomputable def tree30_1 : Cover.Tree Split :=
+noncomputable def coverTree810 : Cover.Tree Split :=
   .cert (certificate4231)
 
-theorem tree30_1_ok : checkTree (spec 21 49) [] tree30_1 = true := by
+theorem tree30_1_ok : checkTree (spec 21 49) [] coverTree810 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 599, words [21, 50]. -/
-noncomputable def tree30_2 : Cover.Tree Split :=
+noncomputable def coverTree811 : Cover.Tree Split :=
   .cert (certificate4232)
 
-theorem tree30_2_ok : checkTree (spec 21 50) [] tree30_2 = true := by
+theorem tree30_2_ok : checkTree (spec 21 50) [] coverTree811 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 600, words [21, 51]. -/
-noncomputable def tree30_3 : Cover.Tree Split :=
+noncomputable def coverTree812 : Cover.Tree Split :=
   .cert (certificate4233)
 
-theorem tree30_3_ok : checkTree (spec 21 51) [] tree30_3 = true := by
+theorem tree30_3_ok : checkTree (spec 21 51) [] coverTree812 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 601, words [22, 23]. -/
-noncomputable def tree30_4 : Cover.Tree Split :=
+noncomputable def coverTree813 : Cover.Tree Split :=
   .cert (certificate4234)
 
-theorem tree30_4_ok : checkTree (spec 22 23) [] tree30_4 = true := by
+theorem tree30_4_ok : checkTree (spec 22 23) [] coverTree813 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 602, words [22, 24]. -/
-noncomputable def tree30_5 : Cover.Tree Split :=
+noncomputable def coverTree814 : Cover.Tree Split :=
   .cert (certificate4235)
 
-theorem tree30_5_ok : checkTree (spec 22 24) [] tree30_5 = true := by
+theorem tree30_5_ok : checkTree (spec 22 24) [] coverTree814 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 603, words [22, 25]. -/
-noncomputable def tree30_6 : Cover.Tree Split :=
+noncomputable def coverTree815 : Cover.Tree Split :=
   .cert (certificate4236)
 
-theorem tree30_6_ok : checkTree (spec 22 25) [] tree30_6 = true := by
+theorem tree30_6_ok : checkTree (spec 22 25) [] coverTree815 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 604, words [22, 28]. -/
-noncomputable def tree30_7 : Cover.Tree Split :=
+noncomputable def coverTree816 : Cover.Tree Split :=
   .cert (certificate4237)
 
-theorem tree30_7_ok : checkTree (spec 22 28) [] tree30_7 = true := by
+theorem tree30_7_ok : checkTree (spec 22 28) [] coverTree816 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 605, words [22, 29]. -/
-noncomputable def tree30_8 : Cover.Tree Split :=
+noncomputable def coverTree817 : Cover.Tree Split :=
   .cert (certificate4238)
 
-theorem tree30_8_ok : checkTree (spec 22 29) [] tree30_8 = true := by
+theorem tree30_8_ok : checkTree (spec 22 29) [] coverTree817 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 606, words [22, 30]. -/
-noncomputable def tree30_9 : Cover.Tree Split :=
+noncomputable def coverTree818 : Cover.Tree Split :=
   .cert (certificate4239)
 
-theorem tree30_9_ok : checkTree (spec 22 30) [] tree30_9 = true := by
+theorem tree30_9_ok : checkTree (spec 22 30) [] coverTree818 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 607, words [22, 31]. -/
-noncomputable def tree30_10 : Cover.Tree Split :=
+noncomputable def coverTree819 : Cover.Tree Split :=
   .cert (certificate4240)
 
-theorem tree30_10_ok : checkTree (spec 22 31) [] tree30_10 = true := by
+theorem tree30_10_ok : checkTree (spec 22 31) [] coverTree819 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 608, words [22, 32]. -/
-noncomputable def tree30_11 : Cover.Tree Split :=
+noncomputable def coverTree820 : Cover.Tree Split :=
   .cert (certificate4241)
 
-theorem tree30_11_ok : checkTree (spec 22 32) [] tree30_11 = true := by
+theorem tree30_11_ok : checkTree (spec 22 32) [] coverTree820 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 609, words [22, 33]. -/
-noncomputable def tree30_12 : Cover.Tree Split :=
+noncomputable def coverTree821 : Cover.Tree Split :=
   .cert (certificate4242)
 
-theorem tree30_12_ok : checkTree (spec 22 33) [] tree30_12 = true := by
+theorem tree30_12_ok : checkTree (spec 22 33) [] coverTree821 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 610, words [22, 34]. -/
-noncomputable def tree30_13 : Cover.Tree Split :=
+noncomputable def coverTree822 : Cover.Tree Split :=
   .cert (certificate4243)
 
-theorem tree30_13_ok : checkTree (spec 22 34) [] tree30_13 = true := by
+theorem tree30_13_ok : checkTree (spec 22 34) [] coverTree822 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 611, words [22, 38]. -/
-noncomputable def tree30_14 : Cover.Tree Split :=
+noncomputable def coverTree823 : Cover.Tree Split :=
   .cert (certificate4244)
 
-theorem tree30_14_ok : checkTree (spec 22 38) [] tree30_14 = true := by
+theorem tree30_14_ok : checkTree (spec 22 38) [] coverTree823 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 612, words [22, 39]. -/
-noncomputable def tree30_15 : Cover.Tree Split :=
+noncomputable def coverTree824 : Cover.Tree Split :=
   .cert (certificate4245)
 
-theorem tree30_15_ok : checkTree (spec 22 39) [] tree30_15 = true := by
+theorem tree30_15_ok : checkTree (spec 22 39) [] coverTree824 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 613, words [22, 40]. -/
-noncomputable def tree30_16 : Cover.Tree Split :=
+noncomputable def coverTree825 : Cover.Tree Split :=
   .cert (certificate4246)
 
-theorem tree30_16_ok : checkTree (spec 22 40) [] tree30_16 = true := by
+theorem tree30_16_ok : checkTree (spec 22 40) [] coverTree825 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 614, words [22, 41]. -/
-noncomputable def tree30_17 : Cover.Tree Split :=
+noncomputable def coverTree826 : Cover.Tree Split :=
   .cert (certificate4247)
 
-theorem tree30_17_ok : checkTree (spec 22 41) [] tree30_17 = true := by
+theorem tree30_17_ok : checkTree (spec 22 41) [] coverTree826 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 615, words [22, 42]. -/
-noncomputable def tree30_18 : Cover.Tree Split :=
+noncomputable def coverTree827 : Cover.Tree Split :=
   .cert (certificate4248)
 
-theorem tree30_18_ok : checkTree (spec 22 42) [] tree30_18 = true := by
+theorem tree30_18_ok : checkTree (spec 22 42) [] coverTree827 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 616, words [22, 43]. -/
-noncomputable def tree30_19 : Cover.Tree Split :=
+noncomputable def coverTree828 : Cover.Tree Split :=
   .cert (certificate4249)
 
-theorem tree30_19_ok : checkTree (spec 22 43) [] tree30_19 = true := by
+theorem tree30_19_ok : checkTree (spec 22 43) [] coverTree828 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 617, words [22, 44]. -/
-noncomputable def tree30_20 : Cover.Tree Split :=
+noncomputable def coverTree829 : Cover.Tree Split :=
   .cert (certificate4250)
 
-theorem tree30_20_ok : checkTree (spec 22 44) [] tree30_20 = true := by
+theorem tree30_20_ok : checkTree (spec 22 44) [] coverTree829 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 618, words [22, 45]. -/
-noncomputable def tree30_21 : Cover.Tree Split :=
+noncomputable def coverTree830 : Cover.Tree Split :=
   .cert (certificate4251)
 
-theorem tree30_21_ok : checkTree (spec 22 45) [] tree30_21 = true := by
+theorem tree30_21_ok : checkTree (spec 22 45) [] coverTree830 = true := by
   tree_decide
 
 /-- The cell tree of the base pair 619, words [22, 46]. -/
-noncomputable def tree30_22 : Cover.Tree Split :=
+noncomputable def coverTree831 : Cover.Tree Split :=
   .cert (certificate4252)
 
-theorem tree30_22_ok : checkTree (spec 22 46) [] tree30_22 = true := by
+theorem tree30_22_ok : checkTree (spec 22 46) [] coverTree831 = true := by
   tree_decide
 
 /-- The base pairs of chunk 30 with their trees. -/
 noncomputable def chunk30 : List ((ℕ × ℕ) × Cover.Tree Split) :=
-  [((21, 46), tree30_0),
-    ((21, 49), tree30_1),
-    ((21, 50), tree30_2),
-    ((21, 51), tree30_3),
-    ((22, 23), tree30_4),
-    ((22, 24), tree30_5),
-    ((22, 25), tree30_6),
-    ((22, 28), tree30_7),
-    ((22, 29), tree30_8),
-    ((22, 30), tree30_9),
-    ((22, 31), tree30_10),
-    ((22, 32), tree30_11),
-    ((22, 33), tree30_12),
-    ((22, 34), tree30_13),
-    ((22, 38), tree30_14),
-    ((22, 39), tree30_15),
-    ((22, 40), tree30_16),
-    ((22, 41), tree30_17),
-    ((22, 42), tree30_18),
-    ((22, 43), tree30_19),
-    ((22, 44), tree30_20),
-    ((22, 45), tree30_21),
-    ((22, 46), tree30_22)]
+  [((21, 46), coverTree809),
+    ((21, 49), coverTree810),
+    ((21, 50), coverTree811),
+    ((21, 51), coverTree812),
+    ((22, 23), coverTree813),
+    ((22, 24), coverTree814),
+    ((22, 25), coverTree815),
+    ((22, 28), coverTree816),
+    ((22, 29), coverTree817),
+    ((22, 30), coverTree818),
+    ((22, 31), coverTree819),
+    ((22, 32), coverTree820),
+    ((22, 33), coverTree821),
+    ((22, 34), coverTree822),
+    ((22, 38), coverTree823),
+    ((22, 39), coverTree824),
+    ((22, 40), coverTree825),
+    ((22, 41), coverTree826),
+    ((22, 42), coverTree827),
+    ((22, 43), coverTree828),
+    ((22, 44), coverTree829),
+    ((22, 45), coverTree830),
+    ((22, 46), coverTree831)]
 
 theorem chunk30_ok :
     chunk30.all (fun p => checkTree (spec p.1.1 p.1.2) [] p.2) = true := by

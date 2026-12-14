@@ -21,43 +21,43 @@ open Heilbronn.CertificateData
 open Cert Cert.Expr Cover SixRadial
 
 /-- Word 31, branch `l_high`. -/
-noncomputable def res31_1 : Cover.Tree Split :=
+noncomputable def residualTree9 : Cover.Tree Split :=
   .cert (certificate4629)
 
 theorem res31_1_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 31 ++ [Sum.inr (res31.getD 1
-    0)]) res31_1 = true := by
+    0)]) residualTree9 = true := by
   tree_decide
 
 /-- Word 31, branch `m_low`. -/
-noncomputable def res31_2 : Cover.Tree Split :=
+noncomputable def residualTree10 : Cover.Tree Split :=
   .cert (certificate4631)
 
 theorem res31_2_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 31 ++ [Sum.inr (res31.getD 2
-    0)]) res31_2 = true := by
+    0)]) residualTree10 = true := by
   tree_decide
 
 /-- Word 31, branch `g_high`. -/
-noncomputable def res31_3 : Cover.Tree Split :=
+noncomputable def residualTree11 : Cover.Tree Split :=
   .cert (certificate4627)
 
 theorem res31_3_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 31 ++ [Sum.inr (res31.getD 3
-    0)]) res31_3 = true := by
+    0)]) residualTree11 = true := by
   tree_decide
 
 /-- Word 31, branch `c_low`. -/
-noncomputable def res31_4 : Cover.Tree Split :=
+noncomputable def residualTree12 : Cover.Tree Split :=
   .cert (certificate4626)
 
 theorem res31_4_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 31 ++ [Sum.inr (res31.getD 4
-    0)]) res31_4 = true := by
+    0)]) residualTree12 = true := by
   tree_decide
 
 /-- Word 31, branch `k_low`. -/
-noncomputable def res31_5 : Cover.Tree Split :=
+noncomputable def residualTree13 : Cover.Tree Split :=
   .cert (certificate4628)
 
 theorem res31_5_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 31 ++ [Sum.inr (res31.getD 5
-    0)]) res31_5 = true := by
+    0)]) residualTree13 = true := by
   tree_decide
 
 /-- Word 32 `[3, 2, 4, 3, 5, 4, 3, 4]`. -/

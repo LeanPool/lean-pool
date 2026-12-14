@@ -22,7 +22,7 @@ open Heilbronn.CertificateData
 open Cover Model
 
 /-- A subtree of the cover (2383 certificate terms). -/
-noncomputable def part_1_1 : Cover.Tree Split :=
+noncomputable def coverPart25 : Cover.Tree Split :=
   .node (.vertex 5) [
     .node (.vertex 0) [
       .node (.vertex 1) [
@@ -59,7 +59,8 @@ noncomputable def part_1_1 : Cover.Tree Split :=
         .node (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) [.closed 1]], .node (.vertex 4)
           [.node (.vertex 6) [.cert (certificate4569)]]]]]]
 
-theorem part_1_1_ok : checkTree spec (pathFacts spec [] [(.vertex 7, 1), (.vertex 2, 1)]) part_1_1
+theorem part_1_1_ok : checkTree spec (pathFacts spec [] [(.vertex 7, 1), (.vertex 2, 1)])
+  coverPart25
   = true := by
   tree_decide
 

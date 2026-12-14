@@ -23,10 +23,10 @@ open Cert Cert.Expr Cover Model
 /-- The subtree with the sequence of splits recorded in its check theorem. -/
 noncomputable def rootPart12 : Cover.Tree Split :=
   .node (.vertex 7 2) [
-            part_1_0_0_2_0_0_0_0,
+            coverPart16,
             .node (.vertex 7 0) [
-            part_1_0_0_2_0_0_0_1_0,
-            part_1_0_0_2_0_0_0_1_1,
+            coverPart17,
+            coverPart18,
             .node (.vertex 7 1) [
             .node (.vertex 7 3) [],
             .node (.vertex 7 3) [.node (.vertex 7 4) []],

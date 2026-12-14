@@ -42,19 +42,19 @@ theorem tree53_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 53) tree53 = tr
   tree_decide
 
 /-- Word 54, branch `x_low`. -/
-noncomputable def res54_0 : Cover.Tree Split :=
+noncomputable def residualTree14 : Cover.Tree Split :=
   .cert (certificate3023)
 
 theorem res54_0_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 54 ++ [Sum.inr (res54.getD 0
-    0)]) res54_0 = true := by
+    0)]) residualTree14 = true := by
   tree_decide
 
 /-- Word 54, branch `y_low`. -/
-noncomputable def res54_1 : Cover.Tree Split :=
+noncomputable def residualTree15 : Cover.Tree Split :=
   .cert (certificate3024)
 
 theorem res54_1_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 54 ++ [Sum.inr (res54.getD 1
-    0)]) res54_1 = true := by
+    0)]) residualTree15 = true := by
   tree_decide
 
 /-- Word 55 `[4, 3, 3, 3, 2, 4, 4, 5]`. -/

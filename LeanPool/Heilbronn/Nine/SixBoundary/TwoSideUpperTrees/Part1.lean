@@ -23,7 +23,7 @@ open Heilbronn.CertificateData
 open Cover Model
 
 /-- A subtree of the cover (1301 certificate terms). -/
-noncomputable def part_0_2_1 : Cover.Tree Split :=
+noncomputable def coverPart8 : Cover.Tree Split :=
   .node (.vertex 0) [
     .node (.vertex 1) [
       .node (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) [.cert (certificate4531)]]],
@@ -36,11 +36,11 @@ noncomputable def part_0_2_1 : Cover.Tree Split :=
       .node (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) [.cert (certificate4585)]]]]]
 
 theorem part_0_2_1_ok : checkTree spec (pathFacts spec [] [(.vertex 7, 0), (.vertex 2, 2), (.vertex
-  5, 1)]) part_0_2_1 = true := by
+  5, 1)]) coverPart8 = true := by
   tree_decide
 
 /-- A subtree of the cover (1201 certificate terms). -/
-noncomputable def part_0_2_2 : Cover.Tree Split :=
+noncomputable def coverPart9 : Cover.Tree Split :=
   .node (.vertex 0) [
     .node (.vertex 1) [
       .node (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) [.cert (certificate4523)]]],
@@ -54,7 +54,7 @@ noncomputable def part_0_2_2 : Cover.Tree Split :=
       (.vertex 3) [.node (.vertex 4) [.node (.vertex 6) [.cert (certificate4573)]]]]]
 
 theorem part_0_2_2_ok : checkTree spec (pathFacts spec [] [(.vertex 7, 0), (.vertex 2, 2), (.vertex
-  5, 2)]) part_0_2_2 = true := by
+  5, 2)]) coverPart9 = true := by
   tree_decide
 
 end Heilbronn.Nine.SixBoundaryTwoSideUpper.Trees

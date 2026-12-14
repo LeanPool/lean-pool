@@ -513,7 +513,7 @@ noncomputable def rootPart9 : Cover.Tree Split :=
             .node (.vertex 7 3) [.node (.vertex 7 4) []]],
             .node (.vertex 7 1) [.node (.vertex 7 3) [], .node (.vertex 7 3) [.node (.vertex 7 4)
               []], .node (.vertex 7 3) [.node (.vertex 7 4) []]]],
-            part_1_0_0_1_0_0_0_1]
+            coverPart15]
 
 theorem rootPart9_ok :
     checkTree spec (pathFacts spec []

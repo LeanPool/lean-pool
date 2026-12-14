@@ -21,206 +21,206 @@ open Heilbronn.CertificateData
 open Cert Cert.Expr Cover SixRadial
 
 /-- Cell 181: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 2, 4, 3, 4, 3, 2]`. -/
-noncomputable def cell_3_25 : Cover.Tree Split :=
+noncomputable def coverCell182 : Cover.Tree Split :=
   .cert (certificate4793)
 
-theorem cell_3_25_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 25) cell_3_25 = true := by
+theorem cell_3_25_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 25) coverCell182 = true := by
   tree_decide
 
 /-- Cell 182: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 3, 2, 2, 3, 4, 4]`. -/
-noncomputable def cell_3_26 : Cover.Tree Split :=
+noncomputable def coverCell183 : Cover.Tree Split :=
   .cert (certificate4794)
 
-theorem cell_3_26_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 26) cell_3_26 = true := by
+theorem cell_3_26_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 26) coverCell183 = true := by
   tree_decide
 
 /-- Cell 183: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 3, 2, 3, 3, 4, 3]`. -/
-noncomputable def cell_3_27 : Cover.Tree Split :=
+noncomputable def coverCell184 : Cover.Tree Split :=
   .cert (certificate4795)
 
-theorem cell_3_27_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 27) cell_3_27 = true := by
+theorem cell_3_27_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 27) coverCell184 = true := by
   tree_decide
 
 /-- Cell 184: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 3, 3, 2, 3, 3, 4]`. -/
-noncomputable def cell_3_28 : Cover.Tree Split :=
+noncomputable def coverCell185 : Cover.Tree Split :=
   .cert (certificate4796)
 
-theorem cell_3_28_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 28) cell_3_28 = true := by
+theorem cell_3_28_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 28) coverCell185 = true := by
   tree_decide
 
 /-- Cell 185: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 3, 3, 3, 3, 3, 3]`. -/
-noncomputable def cell_3_29 : Cover.Tree Split :=
+noncomputable def coverCell186 : Cover.Tree Split :=
   .cert (certificate4797)
 
-theorem cell_3_29_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 29) cell_3_29 = true := by
+theorem cell_3_29_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 29) coverCell186 = true := by
   tree_decide
 
 /-- Cell 186: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 3, 4, 3, 3, 3, 2]`. -/
-noncomputable def cell_3_30 : Cover.Tree Split :=
+noncomputable def coverCell187 : Cover.Tree Split :=
   .cert (certificate4798)
 
-theorem cell_3_30_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 30) cell_3_30 = true := by
+theorem cell_3_30_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 30) coverCell187 = true := by
   tree_decide
 
 /-- Cell 187: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 4, 3, 2, 3, 2, 4]`. -/
-noncomputable def cell_3_31 : Cover.Tree Split :=
+noncomputable def coverCell188 : Cover.Tree Split :=
   .cert (certificate4799)
 
-theorem cell_3_31_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 31) cell_3_31 = true := by
+theorem cell_3_31_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 31) coverCell188 = true := by
   tree_decide
 
 /-- Cell 188: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 4, 3, 3, 3, 2, 3]`. -/
-noncomputable def cell_3_32 : Cover.Tree Split :=
+noncomputable def coverCell189 : Cover.Tree Split :=
   .cert (certificate4800)
 
-theorem cell_3_32_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 32) cell_3_32 = true := by
+theorem cell_3_32_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 32) coverCell189 = true := by
   tree_decide
 
 /-- Cell 189: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 4, 4, 3, 3, 2, 2]`. -/
-noncomputable def cell_3_33 : Cover.Tree Split :=
+noncomputable def coverCell190 : Cover.Tree Split :=
   .cert (certificate4801)
 
-theorem cell_3_33_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 33) cell_3_33 = true := by
+theorem cell_3_33_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 33) coverCell190 = true := by
   tree_decide
 
 /-- Cell 190: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [3, 5, 4, 3, 3, 2, 1]`. -/
-noncomputable def cell_3_34 : Cover.Tree Split :=
+noncomputable def coverCell191 : Cover.Tree Split :=
   .cert (certificate4803)
 
-theorem cell_3_34_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 34) cell_3_34 = true := by
+theorem cell_3_34_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 34) coverCell191 = true := by
   tree_decide
 
 /-- Cell 191: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 3, 2, 2, 1, 4, 5]`. -/
-noncomputable def cell_3_35 : Cover.Tree Split :=
+noncomputable def coverCell192 : Cover.Tree Split :=
   .cert (certificate4804)
 
-theorem cell_3_35_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 35) cell_3_35 = true := by
+theorem cell_3_35_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 35) coverCell192 = true := by
   tree_decide
 
 /-- Cell 192: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 3, 2, 2, 2, 4, 4]`. -/
-noncomputable def cell_3_36 : Cover.Tree Split :=
+noncomputable def coverCell193 : Cover.Tree Split :=
   .cert (certificate4805)
 
-theorem cell_3_36_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 36) cell_3_36 = true := by
+theorem cell_3_36_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 36) coverCell193 = true := by
   tree_decide
 
 /-- Cell 193: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 3, 2, 3, 2, 4, 3]`. -/
-noncomputable def cell_3_37 : Cover.Tree Split :=
+noncomputable def coverCell194 : Cover.Tree Split :=
   .cert (certificate4806)
 
-theorem cell_3_37_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 37) cell_3_37 = true := by
+theorem cell_3_37_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 37) coverCell194 = true := by
   tree_decide
 
 /-- Cell 194: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 3, 3, 2, 1, 3, 5]`. -/
-noncomputable def cell_3_38 : Cover.Tree Split :=
+noncomputable def coverCell195 : Cover.Tree Split :=
   .cert (certificate4807)
 
-theorem cell_3_38_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 38) cell_3_38 = true := by
+theorem cell_3_38_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 38) coverCell195 = true := by
   tree_decide
 
 /-- Cell 195: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 3, 3, 2, 2, 3, 4]`. -/
-noncomputable def cell_3_39 : Cover.Tree Split :=
+noncomputable def coverCell196 : Cover.Tree Split :=
   .cert (certificate4808)
 
-theorem cell_3_39_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 39) cell_3_39 = true := by
+theorem cell_3_39_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 39) coverCell196 = true := by
   tree_decide
 
 /-- Cell 196: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 3, 3, 3, 2, 3, 3]`. -/
-noncomputable def cell_3_40 : Cover.Tree Split :=
+noncomputable def coverCell197 : Cover.Tree Split :=
   .cert (certificate4809)
 
-theorem cell_3_40_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 40) cell_3_40 = true := by
+theorem cell_3_40_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 40) coverCell197 = true := by
   tree_decide
 
 /-- Cell 197: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 3, 4, 3, 2, 3, 2]`. -/
-noncomputable def cell_3_41 : Cover.Tree Split :=
+noncomputable def coverCell198 : Cover.Tree Split :=
   .cert (certificate4810)
 
-theorem cell_3_41_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 41) cell_3_41 = true := by
+theorem cell_3_41_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 41) coverCell198 = true := by
   tree_decide
 
 /-- Cell 198: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 4, 3, 2, 1, 2, 5]`. -/
-noncomputable def cell_3_42 : Cover.Tree Split :=
+noncomputable def coverCell199 : Cover.Tree Split :=
   .cert (certificate4811)
 
-theorem cell_3_42_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 42) cell_3_42 = true := by
+theorem cell_3_42_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 42) coverCell199 = true := by
   tree_decide
 
 /-- Cell 199: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 4, 3, 2, 2, 2, 4]`. -/
-noncomputable def cell_3_43 : Cover.Tree Split :=
+noncomputable def coverCell200 : Cover.Tree Split :=
   .cert (certificate4812)
 
-theorem cell_3_43_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 43) cell_3_43 = true := by
+theorem cell_3_43_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 43) coverCell200 = true := by
   tree_decide
 
 /-- Cell 200: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 4, 3, 3, 2, 2, 3]`. -/
-noncomputable def cell_3_44 : Cover.Tree Split :=
+noncomputable def coverCell201 : Cover.Tree Split :=
   .cert (certificate4815)
 
-theorem cell_3_44_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 44) cell_3_44 = true := by
+theorem cell_3_44_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 44) coverCell201 = true := by
   tree_decide
 
 /-- Cell 201: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 4, 4, 3, 2, 2, 2]`. -/
-noncomputable def cell_3_45 : Cover.Tree Split :=
+noncomputable def coverCell202 : Cover.Tree Split :=
   .cert (certificate4816)
 
-theorem cell_3_45_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 45) cell_3_45 = true := by
+theorem cell_3_45_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 45) coverCell202 = true := by
   tree_decide
 
 /-- Cell 202: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [4, 5, 4, 3, 2, 2, 1]`. -/
-noncomputable def cell_3_46 : Cover.Tree Split :=
+noncomputable def coverCell203 : Cover.Tree Split :=
   .cert (certificate4817)
 
-theorem cell_3_46_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 46) cell_3_46 = true := by
+theorem cell_3_46_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 46) coverCell203 = true := by
   tree_decide
 
 /-- Cell 203: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [5, 4, 3, 2, 1, 1, 5]`. -/
-noncomputable def cell_3_47 : Cover.Tree Split :=
+noncomputable def coverCell204 : Cover.Tree Split :=
   .cert (certificate4818)
 
-theorem cell_3_47_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 47) cell_3_47 = true := by
+theorem cell_3_47_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 47) coverCell204 = true := by
   tree_decide
 
 /-- Cell 204: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [5, 4, 3, 2, 2, 1, 4]`. -/
-noncomputable def cell_3_48 : Cover.Tree Split :=
+noncomputable def coverCell205 : Cover.Tree Split :=
   .cert (certificate4819)
 
-theorem cell_3_48_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 48) cell_3_48 = true := by
+theorem cell_3_48_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 48) coverCell205 = true := by
   tree_decide
 
 /-- Cell 205: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [5, 4, 3, 3, 2, 1, 3]`. -/
-noncomputable def cell_3_49 : Cover.Tree Split :=
+noncomputable def coverCell206 : Cover.Tree Split :=
   .cert (certificate4820)
 
-theorem cell_3_49_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 49) cell_3_49 = true := by
+theorem cell_3_49_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 49) coverCell206 = true := by
   tree_decide
 
 /-- Cell 206: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [5, 4, 4, 3, 2, 1, 2]`. -/
-noncomputable def cell_3_50 : Cover.Tree Split :=
+noncomputable def coverCell207 : Cover.Tree Split :=
   .cert (certificate4821)
 
-theorem cell_3_50_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 50) cell_3_50 = true := by
+theorem cell_3_50_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 50) coverCell207 = true := by
   tree_decide
 
 /-- Cell 207: `r(P) = [4, 3, 2, 1, 1, 5, 5]`, `r(Q) = [5, 5, 4, 3, 2, 1, 1]`. -/
-noncomputable def cell_3_51 : Cover.Tree Split :=
+noncomputable def coverCell208 : Cover.Tree Split :=
   .cert (certificate4822)
 
-theorem cell_3_51_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 51) cell_3_51 = true := by
+theorem cell_3_51_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 3 51) coverCell208 = true := by
   tree_decide
 
 /-- Cell 208: `r(P) = [4, 3, 2, 1, 2, 5, 4]`, `r(Q) = [1, 1, 5, 5, 4, 3, 2]`. -/
-noncomputable def cell_4_0 : Cover.Tree Split :=
+noncomputable def coverCell209 : Cover.Tree Split :=
   .cert (certificate4823)
 
-theorem cell_4_0_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 4 0) cell_4_0 = true := by
+theorem cell_4_0_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 4 0) coverCell209 = true := by
   tree_decide
 
 /-- Cell 209: `r(P) = [4, 3, 2, 1, 2, 5, 4]`, `r(Q) = [1, 2, 5, 4, 4, 3, 2]`. -/
-noncomputable def cell_4_1 : Cover.Tree Split :=
+noncomputable def coverCell210 : Cover.Tree Split :=
   .cert (certificate4824)
 
-theorem cell_4_1_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 4 1) cell_4_1 = true := by
+theorem cell_4_1_ok : checkTree (pkg.spec Pkg.noClosed) (cellFacts 4 1) coverCell210 = true := by
   tree_decide
 
 end Heilbronn.Nine.SixBoundaryTwoTopTriangular.Model

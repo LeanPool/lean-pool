@@ -120,11 +120,11 @@ theorem tree30_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 30) tree30 = tr
   tree_decide
 
 /-- Word 31, branch `l_low`. -/
-noncomputable def res31_0 : Cover.Tree Split :=
+noncomputable def residualTree8 : Cover.Tree Split :=
   .cert (certificate4630)
 
 theorem res31_0_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 31 ++ [Sum.inr (res31.getD 0
-    0)]) res31_0 = true := by
+    0)]) residualTree8 = true := by
   tree_decide
 
 end Heilbronn.Nine.SixBoundaryTwoTopConvex.Model

@@ -12,7 +12,7 @@ public import LeanPool.Heilbronn.Common.DataReader
 
 /-! # Zero-lower C1 cover, chunk 10, part 2
 
-Subtrees of the cover `tree10_0` of `Heilbronn.Nine.C1.ZeroLowerModel` (1333 certificate terms),
+Subtrees of the cover `coverTree361` of `Heilbronn.Nine.C1.ZeroLowerModel` (1333 certificate terms),
 each checked by `tree_decide` from the facts known below its path of splits. -/
 
 @[expose] public section
@@ -24,7 +24,7 @@ open Heilbronn.CertificateData
 open Cover Model
 
 /-- A subtree of the cover (1333 certificate terms). -/
-noncomputable def tree10_part_1_1_1 : Cover.Tree Split :=
+noncomputable def coverTree367 : Cover.Tree Split :=
   .node (.tri 0 6 7) [
     .node (.tri 1 6 7) [
       .node (.tri 4 5 7) [.cert (certificate1265), .cert (certificate1266)],
@@ -33,7 +33,7 @@ noncomputable def tree10_part_1_1_1 : Cover.Tree Split :=
       .cert (certificate1271)]]
 
 theorem tree10_part_1_1_1_ok : checkTree (spec [3, 3, 4, 7]) (pathFacts (spec [3, 3, 4, 7]) []
-    [(.tri 0 5 8, 1), (.tri 5 7 8, 1), (.tri 0 7 8, 1)]) tree10_part_1_1_1 = true := by
+    [(.tri 0 5 8, 1), (.tri 5 7 8, 1), (.tri 0 7 8, 1)]) coverTree367 = true := by
   tree_decide
 
 end Heilbronn.Nine.C1ZeroLower.Trees

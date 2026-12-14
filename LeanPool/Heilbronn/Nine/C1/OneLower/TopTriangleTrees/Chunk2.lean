@@ -23,15 +23,15 @@ open Heilbronn.CertificateData
 open Cover
 
 /-- The tree of the cell `(1, 1, 11)`. -/
-noncomputable def tree2_0 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree88 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate844)
 
 /-- The tree of the cell `(1, 1, 12)`. -/
-noncomputable def tree2_1 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree89 : Cover.Tree C1ZeroLower.Model.Split :=
   .cert (certificate845)
 
 /-- The tree of the cell `(1, 1, 13)`. -/
-noncomputable def tree2_2 : Cover.Tree C1ZeroLower.Model.Split :=
+noncomputable def coverTree90 : Cover.Tree C1ZeroLower.Model.Split :=
   .node (.tri 0 6 7) [.node (.tri 3 6 7) [.node (.tri 4 6 8) [.node (.tri 5 7 8) [.cert
     (certificate846), .cert (certificate860)], .node (.tri 5 7 8) [.cert (certificate856), .cert
     (certificate850)]], .node (.tri 4 6 8) [.node (.tri 5 7 8) [.cert (certificate854), .cert
@@ -43,9 +43,9 @@ noncomputable def tree2_2 : Cover.Tree C1ZeroLower.Model.Split :=
 
 /-- The cells of chunk 2 with their trees. -/
 noncomputable def chunk2 : List ((ℕ × ℕ × ℕ) × Cover.Tree C1ZeroLower.Model.Split) :=
-  [((1, 1, 11), tree2_0),
-    ((1, 1, 12), tree2_1),
-    ((1, 1, 13), tree2_2)]
+  [((1, 1, 11), coverTree88),
+    ((1, 1, 12), coverTree89),
+    ((1, 1, 13), coverTree90)]
 
 theorem chunk2_ok : chunk2.all (fun p => checkTree ((fun k => spec k.1 k.2.1 k.2.2) p.1) [] p.2) =
     true := by

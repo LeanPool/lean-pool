@@ -21,59 +21,59 @@ open Heilbronn.CertificateData
 open Cert Cert.Expr Cover SixRadial
 
 /-- Word 23, branch `x_low`. -/
-noncomputable def res23_0 : Cover.Tree Split :=
+noncomputable def residualTree1 : Cover.Tree Split :=
   .cert (certificate2988)
 
 theorem res23_0_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 23 ++ [Sum.inr (res23.getD 0
-    0)]) res23_0 = true := by
+    0)]) residualTree1 = true := by
   tree_decide
 
 /-- Word 23, branch `y_low`. -/
-noncomputable def res23_1 : Cover.Tree Split :=
+noncomputable def residualTree2 : Cover.Tree Split :=
   .cert (certificate2989)
 
 theorem res23_1_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 23 ++ [Sum.inr (res23.getD 1
-    0)]) res23_1 = true := by
+    0)]) residualTree2 = true := by
   tree_decide
 
 /-- Word 23, branch `l_low`. -/
-noncomputable def res23_2 : Cover.Tree Split :=
+noncomputable def residualTree3 : Cover.Tree Split :=
   .cert (certificate2986)
 
 theorem res23_2_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 23 ++ [Sum.inr (res23.getD 2
-    0)]) res23_2 = true := by
+    0)]) residualTree3 = true := by
   tree_decide
 
 /-- Word 23, branch `l_high`. -/
-noncomputable def res23_3 : Cover.Tree Split :=
+noncomputable def residualTree4 : Cover.Tree Split :=
   .cert (certificate2985)
 
 theorem res23_3_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 23 ++ [Sum.inr (res23.getD 3
-    0)]) res23_3 = true := by
+    0)]) residualTree4 = true := by
   tree_decide
 
 /-- Word 23, branch `m_low`. -/
-noncomputable def res23_4 : Cover.Tree Split :=
+noncomputable def residualTree5 : Cover.Tree Split :=
   .cert (certificate2987)
 
 theorem res23_4_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 23 ++ [Sum.inr (res23.getD 4
-    0)]) res23_4 = true := by
+    0)]) residualTree5 = true := by
   tree_decide
 
 /-- Word 23, branch `g_high`. -/
-noncomputable def res23_5 : Cover.Tree Split :=
+noncomputable def residualTree6 : Cover.Tree Split :=
   .cert (certificate2984)
 
 theorem res23_5_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 23 ++ [Sum.inr (res23.getD 5
-    0)]) res23_5 = true := by
+    0)]) residualTree6 = true := by
   tree_decide
 
 /-- Word 23, branch `c_low`. -/
-noncomputable def res23_6 : Cover.Tree Split :=
+noncomputable def residualTree7 : Cover.Tree Split :=
   .cert (certificate2983)
 
 theorem res23_6_ok : checkTree (pkg.spec Pkg.noClosed) (leafFacts 23 ++ [Sum.inr (res23.getD 6
-    0)]) res23_6 = true := by
+    0)]) residualTree7 = true := by
   tree_decide
 
 /-- Word 24 `[3, 2, 4, 3, 5, 4, 3, 4]`. -/

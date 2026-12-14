@@ -23,11 +23,11 @@ open Heilbronn.CertificateData
 open Cover
 
 /-- The tree of the cell `(0, 1, 1)`. -/
-noncomputable def tree3_0 : Cover.Tree MSplit :=
+noncomputable def coverTree120 : Cover.Tree MSplit :=
   .cert (certificate266)
 
 /-- The tree of the cell `(0, 1, 2)`. -/
-noncomputable def tree3_1 : Cover.Tree MSplit :=
+noncomputable def coverTree121 : Cover.Tree MSplit :=
   .node (.tri 6 7 8) [.node (.tri 0 6 7) [.node (.tri 3 5 8) [.cert (certificate267), .cert
     (certificate268)], .node (.tri 4 6 8) [.node (.tri 3 5 8) [.cert (certificate269), .cert
     (certificate270)], .cert (certificate271)]], .node (.tri 1 6 8) [.cert (certificate272), .node
@@ -35,8 +35,8 @@ noncomputable def tree3_1 : Cover.Tree MSplit :=
 
 /-- The cells of chunk 3 with their trees. -/
 noncomputable def chunk3 : List ((ℕ × ℕ × ℕ) × Cover.Tree MSplit) :=
-  [((0, 1, 1), tree3_0),
-    ((0, 1, 2), tree3_1)]
+  [((0, 1, 1), coverTree120),
+    ((0, 1, 2), coverTree121)]
 
 theorem chunk3_ok : chunk3.all (fun p => checkTree (spec p.1) [] p.2) = true := by
   tree_decide

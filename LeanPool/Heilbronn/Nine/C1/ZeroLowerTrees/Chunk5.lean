@@ -23,183 +23,183 @@ open Heilbronn.CertificateData
 open Cover Model
 
 /-- The sign tree of the case [0, 3, 6, 8]. -/
-noncomputable def tree5_0 : Cover.Tree Split :=
+noncomputable def coverTree182 : Cover.Tree Split :=
   .cert (certificate1136)
 
 /-- The sign tree of the case [0, 3, 7, 8]. -/
-noncomputable def tree5_1 : Cover.Tree Split :=
+noncomputable def coverTree183 : Cover.Tree Split :=
   .cert (certificate1137)
 
 /-- The sign tree of the case [0, 3, 7, 9]. -/
-noncomputable def tree5_2 : Cover.Tree Split :=
+noncomputable def coverTree184 : Cover.Tree Split :=
   .cert (certificate1138)
 
 /-- The sign tree of the case [0, 3, 8, 9]. -/
-noncomputable def tree5_3 : Cover.Tree Split :=
+noncomputable def coverTree185 : Cover.Tree Split :=
   .cert (certificate1139)
 
 /-- The sign tree of the case [0, 3, 8, 10]. -/
-noncomputable def tree5_4 : Cover.Tree Split :=
+noncomputable def coverTree186 : Cover.Tree Split :=
   .cert (certificate1140)
 
 /-- The sign tree of the case [0, 3, 9, 10]. -/
-noncomputable def tree5_5 : Cover.Tree Split :=
+noncomputable def coverTree187 : Cover.Tree Split :=
   .cert (certificate1141)
 
 /-- The sign tree of the case [0, 4, 5, 8]. -/
-noncomputable def tree5_6 : Cover.Tree Split :=
+noncomputable def coverTree188 : Cover.Tree Split :=
   .cert (certificate1142)
 
 /-- The sign tree of the case [0, 4, 7, 8]. -/
-noncomputable def tree5_7 : Cover.Tree Split :=
+noncomputable def coverTree189 : Cover.Tree Split :=
   .cert (certificate1143)
 
 /-- The sign tree of the case [0, 4, 8, 10]. -/
-noncomputable def tree5_8 : Cover.Tree Split :=
+noncomputable def coverTree190 : Cover.Tree Split :=
   .cert (certificate1144)
 
 /-- The sign tree of the case [0, 5, 6, 8]. -/
-noncomputable def tree5_9 : Cover.Tree Split :=
+noncomputable def coverTree191 : Cover.Tree Split :=
   .cert (certificate1145)
 
 /-- The sign tree of the case [0, 5, 7, 8]. -/
-noncomputable def tree5_10 : Cover.Tree Split :=
+noncomputable def coverTree192 : Cover.Tree Split :=
   .cert (certificate1146)
 
 /-- The sign tree of the case [0, 5, 8, 9]. -/
-noncomputable def tree5_11 : Cover.Tree Split :=
+noncomputable def coverTree193 : Cover.Tree Split :=
   .cert (certificate1147)
 
 /-- The sign tree of the case [0, 5, 8, 10]. -/
-noncomputable def tree5_12 : Cover.Tree Split :=
+noncomputable def coverTree194 : Cover.Tree Split :=
   .cert (certificate1148)
 
 /-- The sign tree of the case [0, 6, 7, 8]. -/
-noncomputable def tree5_13 : Cover.Tree Split :=
+noncomputable def coverTree195 : Cover.Tree Split :=
   .cert (certificate1149)
 
 /-- The sign tree of the case [0, 7, 8, 9]. -/
-noncomputable def tree5_14 : Cover.Tree Split :=
+noncomputable def coverTree196 : Cover.Tree Split :=
   .cert (certificate1150)
 
 /-- The sign tree of the case [1, 2, 3, 3]. -/
-noncomputable def tree5_15 : Cover.Tree Split :=
+noncomputable def coverTree197 : Cover.Tree Split :=
   .cert (certificate1151)
 
 /-- The sign tree of the case [1, 2, 3, 8]. -/
-noncomputable def tree5_16 : Cover.Tree Split :=
+noncomputable def coverTree198 : Cover.Tree Split :=
   .cert (certificate1152)
 
 /-- The sign tree of the case [1, 3, 3, 3]. -/
-noncomputable def tree5_17 : Cover.Tree Split :=
+noncomputable def coverTree199 : Cover.Tree Split :=
   .cert (certificate1153)
 
 /-- The sign tree of the case [1, 3, 3, 4]. -/
-noncomputable def tree5_18 : Cover.Tree Split :=
+noncomputable def coverTree200 : Cover.Tree Split :=
   .cert (certificate1154)
 
 /-- The sign tree of the case [1, 3, 3, 6]. -/
-noncomputable def tree5_19 : Cover.Tree Split :=
+noncomputable def coverTree201 : Cover.Tree Split :=
   .node (.tri 1 5 6) [.node (.tri 1 5 7) [.node (.tri 4 7 8) [.cert (certificate1155), .cert
     (certificate1156)], .cert (certificate1157)], .cert (certificate1158)]
 
 /-- The sign tree of the case [1, 3, 3, 7]. -/
-noncomputable def tree5_20 : Cover.Tree Split :=
+noncomputable def coverTree202 : Cover.Tree Split :=
   .cert (certificate1159)
 
 /-- The sign tree of the case [1, 3, 3, 9]. -/
-noncomputable def tree5_21 : Cover.Tree Split :=
+noncomputable def coverTree203 : Cover.Tree Split :=
   .cert (certificate1160)
 
 /-- The sign tree of the case [1, 3, 3, 10]. -/
-noncomputable def tree5_22 : Cover.Tree Split :=
+noncomputable def coverTree204 : Cover.Tree Split :=
   .cert (certificate1161)
 
 /-- The sign tree of the case [1, 3, 4, 8]. -/
-noncomputable def tree5_23 : Cover.Tree Split :=
+noncomputable def coverTree205 : Cover.Tree Split :=
   .cert (certificate1162)
 
 /-- The sign tree of the case [1, 3, 6, 8]. -/
-noncomputable def tree5_24 : Cover.Tree Split :=
+noncomputable def coverTree206 : Cover.Tree Split :=
   .cert (certificate1163)
 
 /-- The sign tree of the case [1, 3, 7, 8]. -/
-noncomputable def tree5_25 : Cover.Tree Split :=
+noncomputable def coverTree207 : Cover.Tree Split :=
   .cert (certificate1164)
 
 /-- The sign tree of the case [1, 3, 8, 9]. -/
-noncomputable def tree5_26 : Cover.Tree Split :=
+noncomputable def coverTree208 : Cover.Tree Split :=
   .cert (certificate1165)
 
 /-- The sign tree of the case [1, 3, 8, 10]. -/
-noncomputable def tree5_27 : Cover.Tree Split :=
+noncomputable def coverTree209 : Cover.Tree Split :=
   .cert (certificate1166)
 
 /-- The sign tree of the case [2, 3, 3, 3]. -/
-noncomputable def tree5_28 : Cover.Tree Split :=
+noncomputable def coverTree210 : Cover.Tree Split :=
   .cert (certificate1167)
 
 /-- The sign tree of the case [2, 3, 3, 4]. -/
-noncomputable def tree5_29 : Cover.Tree Split :=
+noncomputable def coverTree211 : Cover.Tree Split :=
   .cert (certificate1168)
 
 /-- The sign tree of the case [2, 3, 3, 6]. -/
-noncomputable def tree5_30 : Cover.Tree Split :=
+noncomputable def coverTree212 : Cover.Tree Split :=
   .cert (certificate1169)
 
 /-- The sign tree of the case [2, 3, 3, 9]. -/
-noncomputable def tree5_31 : Cover.Tree Split :=
+noncomputable def coverTree213 : Cover.Tree Split :=
   .cert (certificate1170)
 
 /-- The sign tree of the case [2, 3, 4, 8]. -/
-noncomputable def tree5_32 : Cover.Tree Split :=
+noncomputable def coverTree214 : Cover.Tree Split :=
   .cert (certificate1171)
 
 /-- The sign tree of the case [2, 3, 6, 8]. -/
-noncomputable def tree5_33 : Cover.Tree Split :=
+noncomputable def coverTree215 : Cover.Tree Split :=
   .cert (certificate1172)
 
 /-- The sign tree of the case [2, 3, 8, 9]. -/
-noncomputable def tree5_34 : Cover.Tree Split :=
+noncomputable def coverTree216 : Cover.Tree Split :=
   .cert (certificate1173)
 
 /-- The cases of chunk 5 with their trees. -/
 noncomputable def chunk5 : List (List ℕ × Cover.Tree Split) :=
-  [([0, 3, 6, 8], tree5_0),
-    ([0, 3, 7, 8], tree5_1),
-    ([0, 3, 7, 9], tree5_2),
-    ([0, 3, 8, 9], tree5_3),
-    ([0, 3, 8, 10], tree5_4),
-    ([0, 3, 9, 10], tree5_5),
-    ([0, 4, 5, 8], tree5_6),
-    ([0, 4, 7, 8], tree5_7),
-    ([0, 4, 8, 10], tree5_8),
-    ([0, 5, 6, 8], tree5_9),
-    ([0, 5, 7, 8], tree5_10),
-    ([0, 5, 8, 9], tree5_11),
-    ([0, 5, 8, 10], tree5_12),
-    ([0, 6, 7, 8], tree5_13),
-    ([0, 7, 8, 9], tree5_14),
-    ([1, 2, 3, 3], tree5_15),
-    ([1, 2, 3, 8], tree5_16),
-    ([1, 3, 3, 3], tree5_17),
-    ([1, 3, 3, 4], tree5_18),
-    ([1, 3, 3, 6], tree5_19),
-    ([1, 3, 3, 7], tree5_20),
-    ([1, 3, 3, 9], tree5_21),
-    ([1, 3, 3, 10], tree5_22),
-    ([1, 3, 4, 8], tree5_23),
-    ([1, 3, 6, 8], tree5_24),
-    ([1, 3, 7, 8], tree5_25),
-    ([1, 3, 8, 9], tree5_26),
-    ([1, 3, 8, 10], tree5_27),
-    ([2, 3, 3, 3], tree5_28),
-    ([2, 3, 3, 4], tree5_29),
-    ([2, 3, 3, 6], tree5_30),
-    ([2, 3, 3, 9], tree5_31),
-    ([2, 3, 4, 8], tree5_32),
-    ([2, 3, 6, 8], tree5_33),
-    ([2, 3, 8, 9], tree5_34)]
+  [([0, 3, 6, 8], coverTree182),
+    ([0, 3, 7, 8], coverTree183),
+    ([0, 3, 7, 9], coverTree184),
+    ([0, 3, 8, 9], coverTree185),
+    ([0, 3, 8, 10], coverTree186),
+    ([0, 3, 9, 10], coverTree187),
+    ([0, 4, 5, 8], coverTree188),
+    ([0, 4, 7, 8], coverTree189),
+    ([0, 4, 8, 10], coverTree190),
+    ([0, 5, 6, 8], coverTree191),
+    ([0, 5, 7, 8], coverTree192),
+    ([0, 5, 8, 9], coverTree193),
+    ([0, 5, 8, 10], coverTree194),
+    ([0, 6, 7, 8], coverTree195),
+    ([0, 7, 8, 9], coverTree196),
+    ([1, 2, 3, 3], coverTree197),
+    ([1, 2, 3, 8], coverTree198),
+    ([1, 3, 3, 3], coverTree199),
+    ([1, 3, 3, 4], coverTree200),
+    ([1, 3, 3, 6], coverTree201),
+    ([1, 3, 3, 7], coverTree202),
+    ([1, 3, 3, 9], coverTree203),
+    ([1, 3, 3, 10], coverTree204),
+    ([1, 3, 4, 8], coverTree205),
+    ([1, 3, 6, 8], coverTree206),
+    ([1, 3, 7, 8], coverTree207),
+    ([1, 3, 8, 9], coverTree208),
+    ([1, 3, 8, 10], coverTree209),
+    ([2, 3, 3, 3], coverTree210),
+    ([2, 3, 3, 4], coverTree211),
+    ([2, 3, 3, 6], coverTree212),
+    ([2, 3, 3, 9], coverTree213),
+    ([2, 3, 4, 8], coverTree214),
+    ([2, 3, 6, 8], coverTree215),
+    ([2, 3, 8, 9], coverTree216)]
 
 theorem chunk5_ok : chunk5.all (fun p => checkTree (spec p.1) [] p.2) = true := by
   tree_decide
