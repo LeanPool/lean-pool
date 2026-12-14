@@ -41,15 +41,13 @@ namespace Samc
 
 universe u
 
-/-- Theorem 1.1 (`thm:samc-connected`):
-"If G is a simple, connected, bipartite graph with a spanning subgraph F
-which is a union of rings of length > 2k, SAMC is ergodic on fully packed
-configurations inside G with k chains and an arbitrary number of rings."
+/-- The finite-swap connectivity assertion of Cantarella and Nelson, arXiv:2612.17966v1,
+Theorem 1.1 and its proof in Section 2.
 
-The witness called F here in the paper is named T, as in Section 2.
-The conclusion is exactly the requested reflexive-transitive closure of swaps.
-The proof uses Theorem 2.4 and finiteness/maximal neighborhoods, as in
-the paper's corollary proof. -/
+With `T` a spanning two-factor whose cycles have more than twice the positive path count,
+any two fully packed states are joined by finitely many legal endpoint swaps.
+Theorem 2.4 identifies their maximal neighborhoods. The paper uses connectivity together
+with assumptions on the transition rule to deduce Markov-chain ergodicity. -/
 theorem thm_samc_connected {V : Type u} [Fintype V]
     (G T : SimpleGraph V) (k : ℕ)
     (hk : 1 ≤ k) (hconnected : G.Connected) (hbipartite : G.IsBipartite)

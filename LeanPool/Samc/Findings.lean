@@ -34,7 +34,7 @@ module
 public import LeanPool.Samc.SwapBasics
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
-/-! # A six-cycle counterexample to a local completion claim -/
+/-! # Occupied edges joining two endpoints -/
 
 public section
 
@@ -42,7 +42,7 @@ namespace Samc.Findings
 
 open SimpleGraph
 
-/-- The six-cycle used to check the first local-picture claim in 2.5. -/
+/-- The six-cycle realizing a degree-one occupied neighbor in Figure 2, Case 1. -/
 @[expose] def hexagon : SimpleGraph (Fin 6) := SimpleGraph.cycleGraph 6
 
 instance : DecidableRel hexagon.Adj :=
@@ -108,8 +108,7 @@ lemma hexagon_standing : StandingHypotheses hexagon hexagon 2 := by
     rw [hs]
     simp
 
-/-- This example meets the maximal-neighborhood hypothesis independently of
-the unproved paper results: every state here has exactly four edges. -/
+/-- Every state here has four edges, so the neighborhood has maximal overlap with the six-cycle. -/
 lemma twoGapState_maximal :
     IsMaximalNeighborhood hexagon hexagon 2 (neighborhood hexagon hexagon 2 twoGapState) := by
   apply maximalNeighborhood_of_overlap_bound twoGapState_isState
@@ -120,8 +119,8 @@ lemma twoGapState_maximal :
   have hq := q_le_card_edges hexagon Δ
   omega
 
-/-- The black neighbor of endpoint 1 is endpoint 2, contradicting the solid
-(non-endpoint) neighbor in the paper's claimed Case 1 local picture. -/
+/-- The occupied neighbor of endpoint 1 is also an endpoint. This realizes the degree-one
+possibility allowed by Figure 2, Case 1, of Cantarella and Nelson, arXiv:2612.17966v1. -/
 lemma completion_picture_counterexample :
     StandingHypotheses hexagon hexagon 2 ∧ IsState hexagon 2 twoGapState ∧
     IsMaximalNeighborhood hexagon hexagon 2 (neighborhood hexagon hexagon 2 twoGapState) ∧
@@ -132,8 +131,7 @@ lemma completion_picture_counterexample :
   · exact (twoGapState_endpoint 2).mpr (by decide)
   · constructor <;> unfold Occupied <;> decide
 
-/-- The solid black neighbor in the claimed Case 1 picture cannot be
-required of every endpoint, even at a maximal neighborhood. -/
+/-- Even at a maximal neighborhood, an endpoint's occupied neighbor need not have degree two. -/
 lemma completion_picture_claim_false :
     ¬ (∀ x y : Fin 6, Endpoint twoGapState x → Black hexagon twoGapState s(x, y) →
       ¬ Endpoint twoGapState y) := by

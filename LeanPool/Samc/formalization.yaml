@@ -100,16 +100,16 @@ review:
   reviewers:
   - Jason Cantarella (main statement and definitions)
   - OpenAI Codex (proof review and mechanical checks)
-  notes: The author accepted the main statement and definitions after a walkthrough.
-    The informal proof and Lean proof were reviewed with Codex, and corrections were
-    adopted in the manuscript. This is not a claim of external human peer review or
-    a line-by-line human check of every Lean proof. Local verification on 2026-12-09
-    built the proof, compared independently built Challenge and Solution exports using
-    Comparator, checked the allowed axioms, and replayed the proof with Lean's kernel,
-    con-ron in verified mode, and NanoDa. These native checks passed. The Linux sandbox
-    was not used; a full Palomar verification, isolated dependency reconstruction,
-    challenge rendering, and automated editorial review remain pending. No Palomar
-    acceptance is claimed.
+  notes: In the upstream review on 2026-12-09, Jason Cantarella accepted the
+    main statement and definitions after a walkthrough. The Lean and informal
+    proofs were reviewed with Codex, and the resulting corrections were adopted
+    in the manuscript. Local upstream checks compared independently built
+    Challenge and Solution exports with Comparator and replayed the proof with
+    Lean, con-ron, and NanoDa. Palomar registered the pinned upstream revision on
+    2026-12-11. Its immutable record lists mechanical verification and a challenge
+    render for that revision. Lean Pool checks the independently ported library
+    and its own challenge/submission pair.
+    See https://data.palomar-registry.org/entries/PALOMAR-2026-12-11-000013-v1.json.
 alignment:
   namespace: Samc
   statements:
