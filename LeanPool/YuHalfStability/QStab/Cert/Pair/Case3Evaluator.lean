@@ -68,23 +68,41 @@ theorem projectNMR {α : Type} (A : Arith α) (t : Tup α) (w : Which) :
     NMR (twoNodeArith A) (project t) w = project (NMR (tupArith A) t w) :=
   NMR_rel (project_rel A) (show project t = project t from rfl) w
 
+/-- Intermediate values of the Case 3 `N` expression at its first node. -/
 structure LeftValues (α : Type) where
+  /-- The positive square root of `1 - y²`. -/
   cosine : α
+  /-- Twice the first-node coordinate. -/
   twiceY : α
+  /-- The product `2 * y * cosine`. -/
   wave : α
+  /-- The linear term in the slope polynomial, with coefficient `UG`. -/
   linear : α
+  /-- The wave value scaled by `VG`, before the second multiplication. -/
   weighted : α
+  /-- The quadratic term in the slope polynomial, with coefficient `VG`. -/
   quadratic : α
+  /-- The constant and linear terms of the slope polynomial. -/
   slopeLinear : α
+  /-- The slope polynomial evaluated at the wave value. -/
   slope : α
+  /-- The inverse of `1 + wave * slope`. -/
   eta : α
+  /-- The inverse of `1 + cosine`. -/
   inverseOnePlusCosine : α
+  /-- The product of the node coordinate and the inverse of `1 + cosine`. -/
   quotient : α
+  /-- The difference between one and the quotient. -/
   contraction : α
+  /-- Twice the contraction factor. -/
   twiceContraction : α
+  /-- The slope multiplied by the cosine. -/
   cosineSlope : α
+  /-- The sum of the node coordinate and the cosine-weighted slope. -/
   numerator : α
+  /-- The numerator after multiplication by twice the contraction. -/
   numeratorScaled : α
+  /-- The value of `N` after multiplying the scaled numerator by `eta`. -/
   result : α
   deriving DecidableEq
 
@@ -152,6 +170,7 @@ def nWithLeft {α : Type} (A : Arith α) (y : TwoNode α) (saved : LeftValues α
 theorem nWithLeft_eq {α : Type} (A : Arith α) (y : TwoNode α) :
     nWithLeft A y (leftValues A y.t0) = NMR (twoNodeArith A) y .N := rfl
 
+/-- Evaluate both Case 3 pair expressions using the supplied first-node values. -/
 def pair3WithLeft {α : Type} (A : Arith α) (al la mu l u d : α) (saved : LeftValues α) : α × α :=
   let TA := twoNodeArith A
   let one := A.ofInt 1
@@ -181,8 +200,11 @@ theorem pair3WithLeft_eq {α : Type} (A : Arith α) (al la mu l u d : α) :
   simp only [pair3WithLeft, pair3, nWithLeft_id_eq, projectNMR]
   rfl
 
+/-- The two evaluation modes stored for one first-axis interval. -/
 structure AxisValues where
+  /-- The interval-jet values used for enclosure and positivity checks. -/
   jet : LeftValues J
+  /-- The values at the interval's centre used by the fallback check. -/
   centre : LeftValues B
 
 /-- The only key is the first axis's exact interval. -/
@@ -190,6 +212,7 @@ def axisValues (lo h : Nat) : AxisValues :=
   ⟨leftValues jetArith ⟨valB lo h, exB h, B.zero, B.zero⟩,
     leftValues ballArith (ctrB lo h)⟩
 
+/-- Check a Case 3 leaf after obtaining first-node values for the box. -/
 def checkLeafWithLeft (read : Nat → Nat → AxisValues) (q : CellQ) (b : DBox) : Bool :=
   let saved := read b.lo0 b.h0
   let r := pair3WithLeft jetArith (J.ofRat q.aN q.aD) (J.ofRat q.lN q.lD)
@@ -221,6 +244,7 @@ theorem checkLeafWithLeft_eq (read : Nat → Nat → AxisValues)
     rfl
   simp only [checkLeafWithLeft, checkLeaf, hj', hc']
 
+/-- Check the Case 3 splits and leaves with a shared first-axis lookup. -/
 def checkTreeWithLeft (read : Nat → Nat → AxisValues) (q : CellQ) : PTree → DBox → Bool
   | .lf, b => checkLeafWithLeft read q b
   | .sp a left right, b =>

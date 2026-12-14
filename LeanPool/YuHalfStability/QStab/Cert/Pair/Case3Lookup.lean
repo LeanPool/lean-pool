@@ -14,8 +14,11 @@ namespace QStab.Cert.Pair.Case3Cache
 
 /-- A stored interval and its checked left-node computations. -/
 structure Entry where
+  /-- The exact lower endpoint of the first-axis interval, in dyadic units. -/
   lower : Nat
+  /-- The exact half-width of the first-axis interval, in dyadic units. -/
   halfWidth : Nat
+  /-- The stored jet and centre evaluations for the interval. -/
   value : AxisValues
   exactValue : value = axisValues lower halfWidth
 
@@ -27,6 +30,7 @@ inductive Index where
 /-- Pack the interval for ordering. The lookup checks both coordinates before using a row. -/
 def keyOf (lower halfWidth : Nat) : Nat := Nat.add (Nat.shiftLeft lower 64) halfWidth
 
+/-- Read a matching interval entry, evaluating the original expression on a miss. -/
 def readIndex (key lower halfWidth : Nat) : Index → AxisValues
   | .empty => axisValues lower halfWidth
   | .node rowKey entry below above =>
@@ -59,6 +63,7 @@ theorem readIndex_eq (key lower halfWidth : Nat) (index : Index) :
             simpa only [Nat.eq_of_beq_eq_true hLower, Nat.eq_of_beq_eq_true hWidth]
               using entry.exactValue
 
+/-- Look up a first-axis interval by its packed key and verify its exact coordinates. -/
 def readBalanced (index : Index) (lower halfWidth : Nat) : AxisValues :=
   readIndex (keyOf lower halfWidth) lower halfWidth index
 

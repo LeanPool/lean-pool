@@ -15,6 +15,7 @@ Each entry checks the entire jet and centre record using the original arithmetic
 
 namespace QStab.Cert.Pair.Case3Cache
 
+/-- Checked first-axis jet and centre values for Case 3 interval 38. -/
 def row038 : Entry :=
   ⟨3166030538041458688, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481540120772177413064, 7611109351629145, true⟩,
@@ -104,6 +105,7 @@ def row038 : Entry :=
      ⟨340282366920938463484406528979981795186, 42, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 39. -/
 def row039 : Entry :=
   ⟨3251598930961498112, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481524797698834253508, 7819416409745124, true⟩,
@@ -193,6 +195,7 @@ def row039 : Entry :=
      ⟨340282366920938463484347044667733143035, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 40. -/
 def row040 : Entry :=
   ⟨3251598930961498112, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481516979966069115305, 15955541360414651, true⟩,
@@ -282,6 +285,7 @@ def row040 : Entry :=
      ⟨340282366920938463484317610438939318169, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 41. -/
 def row041 : Entry :=
   ⟨3337167323881537536, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481509057923610506570, 8028265217722015, true⟩,
@@ -371,6 +375,7 @@ def row041 : Entry :=
      ⟨340282366920938463484288377385539195731, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 42. -/
 def row042 : Entry :=
   ⟨3422735716801576960, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481492900360510858289, 8237672143225499, true⟩,
@@ -460,6 +465,7 @@ def row042 : Entry :=
      ⟨340282366920938463484230502613926776749, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 43. -/
 def row043 : Entry :=
   ⟨3422735716801576960, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481484664560188565506, 16794132613942805, true⟩,
@@ -549,6 +555,7 @@ def row043 : Entry :=
      ⟨340282366920938463484201854856698908642, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 44. -/
 def row044 : Entry :=
   ⟨3422735716801576960, 171136785840078848, ⟨
     ⟨⟨⟨340282366920938463481467878207271867338, 34869384958805117, true⟩,
@@ -638,6 +645,7 @@ def row044 : Entry :=
      ⟨340282366920938463484145123668965359188, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 45. -/
 def row045 : Entry :=
   ⟨3422735716801576960, 342273571680157696, ⟨
     ⟨⟨⟨340282366920938463481433042357823811516, 74913894115245142, true⟩,
@@ -727,6 +735,7 @@ def row045 : Entry :=
      ⟨340282366920938463484033836366637746285, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 46. -/
 def row046 : Entry :=
   ⟨3508304109721616384, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481476323890784977918, 8447653756164545, true⟩,
@@ -816,6 +825,7 @@ def row046 : Entry :=
      ⟨340282366920938463484173396196386546467, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 47. -/
 def row047 : Entry :=
   ⟨3593872502641655808, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481459327362522388577, 8658226835909286, true⟩,
@@ -905,6 +915,7 @@ def row047 : Entry :=
      ⟨340282366920938463484117034332218387782, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 48. -/
 def row048 : Entry :=
   ⟨3593872502641655808, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481450671207297623258, 17637445819501020, true⟩,
@@ -994,6 +1005,7 @@ def row048 : Entry :=
      ⟨340282366920938463484089125265528598941, 43, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 49. -/
 def row049 : Entry :=
   ⟨3679440895561695232, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481441909590232889083, 8869408378694746, true⟩,
@@ -1083,6 +1095,7 @@ def row049 : Entry :=
      ⟨340282366920938463484061393569675790675, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 50. -/
 def row050 : Entry :=
   ⟨3765009288481734656, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481424069354412154719, 9081215605218521, true⟩,
@@ -1172,6 +1185,7 @@ def row050 : Entry :=
      ⟨340282366920938463484006450799395534629, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 51. -/
 def row051 : Entry :=
   ⟨3765009288481734656, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481414990422171408577, 18485754567580404, true⟩,
@@ -1261,6 +1275,7 @@ def row051 : Entry :=
      ⟨340282366920938463483979234031742855931, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 52. -/
 def row052 : Entry :=
   ⟨3765009288481734656, 171136785840078848, ⟨
     ⟨⟨⟨340282366920938463481396514128967024777, 38271471534220019, true⟩,
@@ -1350,6 +1365,7 @@ def row052 : Entry :=
      ⟨340282366920938463483925295653327653609, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 53. -/
 def row053 : Entry :=
   ⟨3850577681401774080, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481405805401092128513, 9293665968440792, true⟩,
@@ -1439,6 +1455,7 @@ def row053 : Entry :=
      ⟨340282366920938463483952183248099333559, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 54. -/
 def row054 : Entry :=
   ⟨3936146074321813504, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481387116441375797794, 9506777161595440, true⟩,
@@ -1528,6 +1545,7 @@ def row054 : Entry :=
      ⟨340282366920938463483898568472554455243, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 55. -/
 def row055 : Entry :=
   ⟨3936146074321813504, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481377612171669716090, 19339339873224511, true⟩,
@@ -1617,6 +1635,7 @@ def row055 : Entry :=
      ⟨340282366920938463483871998950994875975, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 56. -/
 def row056 : Entry :=
   ⟨4021714467241852928, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481368001150955933245, 9720567126421368, true⟩,
@@ -1706,6 +1725,7 @@ def row056 : Entry :=
      ⟨340282366920938463483845584353780657224, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 57. -/
 def row057 : Entry :=
   ⟨4107282860161892352, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481348458169617349463, 9935054061623494, true⟩,
@@ -1795,6 +1815,7 @@ def row057 : Entry :=
      ⟨340282366920938463483793209091491094834, 47, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 58. -/
 def row058 : Entry :=
   ⟨4107282860161892352, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481338525859841406699, 20198490695579648, true⟩,
@@ -1884,6 +1905,7 @@ def row058 : Entry :=
      ⟨340282366920938463483767243054763185018, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 59. -/
 def row059 : Entry :=
   ⟨4107282860161892352, 171136785840078848, ⟨
     ⟨⟨⟨340282366920938463481318338711901750919, 41717924946149864, true⟩,
@@ -1973,6 +1995,7 @@ def row059 : Entry :=
      ⟨340282366920938463483715740885721475822, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 60. -/
 def row060 : Entry :=
   ⟨4107282860161892352, 342273571680157696, ⟨
     ⟨⟨⟨340282366920938463481276669170037116981, 88782207149486096, true⟩,
@@ -2062,6 +2085,7 @@ def row060 : Entry :=
      ⟨340282366920938463483614382968718787790, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 61. -/
 def row061 : Entry :=
   ⟨4192851253081931776, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481328486100722227031, 10150256431573328, true⟩,
@@ -2151,6 +2175,7 @@ def row061 : Entry :=
      ⟨340282366920938463483741421198755155536, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 62. -/
 def row062 : Entry :=
   ⟨4278419646001971200, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481308083510678016294, 10366192975259440, true⟩,
@@ -2240,6 +2265,7 @@ def row062 : Entry :=
      ⟨340282366920938463483690199496871457671, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 63. -/
 def row063 : Entry :=
   ⟨4278419646001971200, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481297720311987542578, 21063504486843084, true⟩,
@@ -2329,6 +2355,7 @@ def row063 : Entry :=
      ⟨340282366920938463483664794432219724521, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 64. -/
 def row064 : Entry :=
   ⟨4363988038922010624, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481287248928387422443, 10582882715498537, true⟩,
@@ -2418,6 +2445,7 @@ def row064 : Entry :=
      ⟨340282366920938463483639523110439522494, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 65. -/
 def row065 : Entry :=
   ⟨4449556431842050048, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481265980844679949925, 10800344968418394, true⟩,
@@ -2507,6 +2535,7 @@ def row065 : Entry :=
      ⟨340282366920938463483589371462618886056, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 66. -/
 def row066 : Entry :=
   ⟨4449556431842050048, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481255183757624296420, 21934687773194888, true⟩,
@@ -2596,6 +2625,7 @@ def row066 : Entry :=
      ⟨340282366920938463483564486065935940143, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 67. -/
 def row067 : Entry :=
   ⟨4449556431842050048, 171136785840078848, ⟨
     ⟨⟨⟨340282366920938463481233262507361245532, 45213572161878671, true⟩,
@@ -2685,6 +2715,7 @@ def row067 : Entry :=
      ⟨340282366920938463483515083586364618133, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 68. -/
 def row068 : Entry :=
   ⟨4535124824762089472, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481244277711724461777, 11018599353224358, true⟩,
@@ -2774,6 +2805,7 @@ def row068 : Entry :=
      ⟨340282366920938463483539724270564663605, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 69. -/
 def row069 : Entry :=
   ⟨4620693217682128896, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481222137942422186029, 11237665802261605, true⟩,
@@ -2863,6 +2895,7 @@ def row069 : Entry :=
      ⟨340282366920938463483490561541028813918, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 70. -/
 def row070 : Entry :=
   ⟨4620693217682128896, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481210903812281480670, 22812356770526387, true⟩,
@@ -2952,6 +2985,7 @@ def row070 : Entry :=
      ⟨340282366920938463483466155679954572840, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 71. -/
 def row071 : Entry :=
   ⟨4706261610602168320, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481199559909779576818, 11457564571385991, true⟩,
@@ -3041,6 +3075,7 @@ def row071 : Entry :=
      ⟨340282366920938463483441863566116575071, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 72. -/
 def row072 : Entry :=
   ⟨4791830003522207744, 42784196460019712, ⟨
     ⟨⟨⟨340282366920938463481176541946260412290, 11678316250656792, true⟩,
@@ -3130,6 +3165,7 @@ def row072 : Entry :=
      ⟨340282366920938463483393610919187757509, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 73. -/
 def row073 : Entry :=
   ⟨4791830003522207744, 85568392920039424, ⟨
     ⟨⟨⟨340282366920938463481164867458066901264, 23696838038030703, true⟩,
@@ -3219,6 +3255,7 @@ def row073 : Entry :=
      ⟨340282366920938463483369645598819511000, 44, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 74. -/
 def row074 : Entry :=
   ⟨4791830003522207744, 171136785840078848, ⟨
     ⟨⟨⟨340282366920938463481141186381262834414, 48763549915650133, true⟩,
@@ -3308,6 +3345,7 @@ def row074 : Entry :=
      ⟨340282366920938463483322025124435712897, 45, true⟩⟩⟩,
     by decide +kernel⟩
 
+/-- Checked first-axis jet and centre values for Case 3 interval 75. -/
 def row075 : Entry :=
   ⟨4791830003522207744, 342273571680157696, ⟨
     ⟨⟨⟨340282366920938463481092489568187133705, 103082758033961941, true⟩,
