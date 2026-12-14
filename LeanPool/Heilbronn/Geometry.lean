@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import Mathlib.Analysis.Real.Sqrt
 public import LeanPool.Heilbronn.Common.Tactics
 public import Mathlib.Data.Fin.VecNotation
@@ -19,12 +21,10 @@ the Heilbronn number `H_n`; the eight symmetries of the square and congruence of
 configurations; and, for each case treated, the definitions its statement needs (for nine points,
 the optimal configuration).
 
-Every case is a separate Palomar entry, and its Challenge (`Palomar/<Case>/Challenge.lean`)
-restates this file word for word; Comparator checks that the two elaborate identically. That
-needs every definition here, in this order, in every Challenge: Lean names the auxiliary lemmas
-inside a definition, such as the proof of `Nat.AtLeastTwo 2` behind the real numeral `2`, after
-the first definition in the file that needs them. Edit here only:
-`scripts/verify-comparator.sh --write` copies the definitions into every Challenge.
+Upstream, each Palomar challenge restates these definitions so Comparator can check that they
+elaborate identically. In Lean Pool, `LeanPool/Heilbronn/Challenge.lean` states the three
+nine-point results using these definitions, and `LeanPool/Heilbronn/Submission.lean` supplies
+the proofs from `Heilbronn.Nine`.
 -/
 
 @[expose] public section

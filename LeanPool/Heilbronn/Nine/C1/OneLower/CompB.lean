@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.C1.OneLower.GeomB
 
 /-! # Competitive C1 configurations for the one-lower hull packages

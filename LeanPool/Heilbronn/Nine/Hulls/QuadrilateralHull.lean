@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Setup.Families
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies.SixPoint
 public import LeanPool.Heilbronn.Nine.Corners.OppositeCorners
@@ -207,11 +209,11 @@ theorem isExtremalImage_of_eq {A B C D P Q : Point} {W : ℝ} (hW : 0 < W)
   · simp [affineMap, sixQuadExtremal]
   · simp [affineMap, sixQuadExtremal, hC]; constructor <;> ring
   · simp [affineMap, sixQuadExtremal]
-  · show P = affineMap _ _ _ _ _ _ (1 / 4, 1 / 2)
+  · change P = affineMap _ _ _ _ _ _ (1 / 4, 1 / 2)
     refine eq_of_two_sarea (E := B) (F := D) (G := A) (H := C) hdet2 ?_ ?_
     · rw [hP1, show W / 8 = sarea A B D / 4 by rw [hα]; ring]; unfold sarea affineMap; ring
     · rw [hP2, show W / 8 = sarea A B D / 4 by rw [hα]; ring, hC]; unfold sarea affineMap; ring
-  · show Q = affineMap _ _ _ _ _ _ (3 / 4, 1 / 2)
+  · change Q = affineMap _ _ _ _ _ _ (3 / 4, 1 / 2)
     refine eq_of_two_sarea (E := B) (F := D) (G := A) (H := C) hdet2 ?_ ?_
     · have : sarea B D Q = -sarea D B Q := by unfold sarea; ring
       rw [this, hQ1, show W / 8 = sarea A B D / 4 by rw [hα]; ring]; unfold sarea affineMap; ring
@@ -779,7 +781,6 @@ theorem convexQuad_Q0 {h c d f : ℝ} (hC : C1Anchors h c d f) :
   · nlinarith [mul_nonneg (sub_nonneg.2 hh1.le) (sub_nonneg.2 hfc)]
 
 open Classical in
-
 /-- `X` lies strictly inside the anchor hexagon `A B C D F H` of family N
 (`A=(0,a), B=(b,0), C=(c,0), D=(1,d), F=(f,1), H=(0,h)`, counterclockwise). -/
 def InNHexagon (a h b c d f : ℝ) (X : Point) : Prop :=

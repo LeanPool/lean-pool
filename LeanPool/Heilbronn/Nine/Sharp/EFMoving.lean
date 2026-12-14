@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Sharp.DFMoving
 
 /-! # A simultaneous E/F sharp chamber under rational bounds

@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.SixBoundary.SixBCommon
 
 /-! # The hull octagon `A, B, C, X, D, E, F, H` of the side-two-top case

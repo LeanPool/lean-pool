@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Construction
 public import LeanPool.Heilbronn.Common.Optimum
 public import LeanPool.Heilbronn.Nine.Setup.Families
@@ -20,8 +22,8 @@ Everything reduces to one statement about maximizers (`maximizer_congruent`): a 
 the square whose least triangle area is largest and at least `A₀` is a relabelling of the image of
 the construction under a symmetry of the square. With the construction
 (`Heilbronn/Nine/Construction.lean`) it gives the optimum of nine points, `optimum : Optimum 9`,
-from which `Heilbronn/Common/Optimum.lean` derives the three theorems of the Palomar entry of nine
-points (`Palomar/Nine/Challenge.lean`): `optimal_value`, `heilbronn_number` and
+from which `Heilbronn/Common/Optimum.lean` derives the three theorems in the nine-point Palomar
+entry and `LeanPool/Heilbronn/Challenge.lean`: `optimal_value`, `heilbronn_number` and
 `optimal_configurations`.
 
 `maximizer_congruent` proceeds in four steps.

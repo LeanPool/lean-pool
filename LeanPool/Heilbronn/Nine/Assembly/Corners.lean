@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Corners.OppositeCorners
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies
 public import LeanPool.Heilbronn.Nine.TypeII.Unbalanced.FinalLowerWedge

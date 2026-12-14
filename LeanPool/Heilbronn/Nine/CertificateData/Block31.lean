@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 meta import LeanPool.Heilbronn.Common.DataReader
 
 /-! # Polynomial certificate data for the nine-point proof -/

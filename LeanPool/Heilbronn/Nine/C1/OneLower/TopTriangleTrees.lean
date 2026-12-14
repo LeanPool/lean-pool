@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.C1.OneLower.TopTriangleTrees.Chunk0
 public import LeanPool.Heilbronn.Nine.C1.OneLower.TopTriangleTrees.Chunk1
 public import LeanPool.Heilbronn.Nine.C1.OneLower.TopTriangleTrees.Chunk2

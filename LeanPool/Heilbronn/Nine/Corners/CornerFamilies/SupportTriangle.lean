@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import Mathlib.Analysis.Convex.Combination
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies.Stars
 public import LeanPool.Heilbronn.Nine.Corners.OppositeCorners

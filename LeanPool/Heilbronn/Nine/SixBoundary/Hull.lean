@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.SixBoundary.Setting
 public import LeanPool.Heilbronn.Nine.SixBoundary.HullTrees
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies.SixPoint

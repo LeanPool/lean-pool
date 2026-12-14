@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies.SixPoint
 public import LeanPool.Heilbronn.Nine.Corners.OppositeCorners
 
@@ -613,8 +615,8 @@ theorem discr_of_isolates_A_ccw {A B C D P Q : Point} {σ : ℝ} (hσ : 0 < σ) 
 orienting `PQ` so that `d_A < 0 < d_B`, `d_D > 0` forces `d_C > 0`; so `(d_D, d_C)` is `(+,+)`,
 `(-,+)` or `(-,-)`. -/
 theorem sarea_C_pos_of_sarea_D_pos (A B C D P Q : Point) (hq : IsConvexQuad A B C D)
-    (hc : CentralPair A B C D P Q) (hgp : 0 < minTriangleArea (quadConfig A B C D P Q))
-    (hJ : 0 < overlapJ A B C D) (hA : sarea P Q A < 0) (hB : 0 < sarea P Q B)
+    (hc : CentralPair A B C D P Q) (_hgp : 0 < minTriangleArea (quadConfig A B C D P Q))
+    (_hJ : 0 < overlapJ A B C D) (_hA : sarea P Q A < 0) (hB : 0 < sarea P Q B)
     (hD : 0 < sarea P Q D) : 0 < sarea P Q C := by
   rcases hq with hq | hq
   · obtain ⟨ha, hb, -, -⟩ := ccw_signs hq
@@ -628,10 +630,10 @@ theorem sarea_C_pos_of_sarea_D_pos (A B C D P Q : Point) (hq : IsConvexQuad A B 
 
 /-- The middle case, at any threshold `σ > 0`: if `d_A < 0 < d_B` and `d_D < 0 < d_C`, then `P`
 is strictly inside `DCQ`, so `3σ ≤ 2[DCQ] ≤ max(2[DCA], 2[DCB]) = max(W - b, W - a)`. -/
-theorem three_mul_le_max_of_middle_signs (A B C D P Q : Point) (σ : ℝ) (hσ : 0 < σ)
+theorem three_mul_le_max_of_middle_signs (A B C D P Q : Point) (σ : ℝ) (_hσ : 0 < σ)
     (hq : IsConvexQuad A B C D) (hc : CentralPair A B C D P Q)
     (hmin : σ / 2 ≤ minTriangleArea (quadConfig A B C D P Q))
-    (hA : sarea P Q A < 0) (hB : 0 < sarea P Q B) (hD : sarea P Q D < 0) (hC : 0 < sarea P Q C) :
+    (_hA : sarea P Q A < 0) (_hB : 0 < sarea P Q B) (hD : sarea P Q D < 0) (hC : 0 < sarea P Q C) :
     3 * σ ≤ max (areaW A B C D - areaB A B C D) (areaW A B C D - areaA A B C D) := by
   rcases hq with hq | hq
   · obtain ⟨ha, hb, hc', he⟩ := ccw_signs hq
@@ -1043,8 +1045,10 @@ theorem discr_of_same_side (A B C D P Q : Point) (σ : ℝ) (hσ : 0 < σ) (hq :
       rw [min_comm] at this
       linarith
   obtain ⟨-, -, pa, pb, -, -, -⟩ := quad_abs hq
-  have hW : 0 < areaW A B C D := by have := (quad_abs hq).1; have := (quad_abs hq).2.2.2.2.2.1;
-      linarith
+  have hW : 0 < areaW A B C D := by
+    have := (quad_abs hq).1
+    have := (quad_abs hq).2.2.2.2.2.1
+    linarith
   have hv : 0 < min |sarea A B P| |sarea A B Q| := by
     have h1 : σ ≤ |sarea A B P| := OppositeCorners.abs_sarea_ge hmin 0 1 4
     have h2 : σ ≤ |sarea A B Q| := OppositeCorners.abs_sarea_ge hmin 0 1 5
@@ -1054,7 +1058,7 @@ theorem discr_of_same_side (A B C D P Q : Point) (σ : ℝ) (hσ : 0 < σ) (hq :
 /-- The opposite-edge height bound: for a central pair with `a ≥ b`, at any threshold `σ > 0`
 with `J > 0`, each point `X ∈ {P, Q}` has `2[ABX] ≤ b - σa/(W - b)` (for `W = 1`:
 `2[ABX] ≤ b - σa/(1 - b) ≤ b - σb/(1 - b)`). -/
-theorem central_height_bound (A B C D P Q : Point) (σ : ℝ) (hσ : 0 < σ) (hq : IsConvexQuad A B C D)
+theorem central_height_bound (A B C D P Q : Point) (σ : ℝ) (_hσ : 0 < σ) (hq : IsConvexQuad A B C D)
     (hc : CentralPair A B C D P Q) (hmin : σ / 2 ≤ minTriangleArea (quadConfig A B C D P Q))
     (hJ : 0 < overlapJ A B C D) (hab : areaB A B C D ≤ areaA A B C D) :
     |sarea A B P| ≤ areaB A B C D - σ * areaA A B C D / (areaW A B C D - areaB A B C D) ∧

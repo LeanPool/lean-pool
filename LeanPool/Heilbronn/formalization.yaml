@@ -17,6 +17,10 @@ sources:
   - title: Heilbronn n=9, complete exact proof and equality classification
     id: https://github.com/vltanh/lean4-heilbronn/pull/1
     relationship: formalizes
+  - title: Successful Lean build and axiom audit for the pinned formalization
+    id: https://github.com/vltanh/lean4-heilbronn/actions/runs/44005175455/job/133801332446
+    relationship: background
+    note: The Lean build and axiom audit passed on 2026-11-17.
   - title: New lower bounds for Heilbronn numbers
     id: doi:10.37236/1623
     relationship: background

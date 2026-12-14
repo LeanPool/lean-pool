@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.TypeII.TypeIICompletion.Balanced
 
 /-! # Excluding the right mixed cell in balanced Type II

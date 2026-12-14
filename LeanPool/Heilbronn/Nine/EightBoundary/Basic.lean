@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Setup.Families
 public import LeanPool.Heilbronn.Nine.EightBoundary.RadialCatalogue
 public import LeanPool.Heilbronn.Nine.EightBoundary.Support
@@ -272,9 +274,15 @@ theorem inCentralRegion_of_A₀_le {a b c d e f g h : ℝ} {O : Point} (hA : Eig
     have i7 := hin 7
     intro i
     fin_cases i
-    · simp; rw [sarea_cycle]; simpa using q0
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.zero_eta,
+        Matrix.cons_val_zero, finRotate_apply, zero_add, Matrix.cons_val_one]
+      rw [sarea_cycle]
+      simpa using q0
     · simpa [finRotate_apply] using i3
-    · simp [finRotate_apply]; rw [sarea_cycle]; simpa using q4
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val,
+        finRotate_apply, Fin.reduceAdd]
+      rw [sarea_cycle]
+      simpa using q4
     · simpa [finRotate_apply] using i7
   · have q2 := pos_of_not_quad hin 2 (by simpa using hq.2.1)
     have q6 := pos_of_not_quad hin 6 (by simpa using hq.2.2.2)
@@ -283,9 +291,15 @@ theorem inCentralRegion_of_A₀_le {a b c d e f g h : ℝ} {O : Point} (hA : Eig
     intro i
     fin_cases i
     · simpa [finRotate_apply] using i1
-    · simp [finRotate_apply]; rw [sarea_cycle]; simpa using q2
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.mk_one, Matrix.cons_val_one,
+        Matrix.cons_val_zero, finRotate_apply, Fin.reduceAdd, Matrix.cons_val]
+      rw [sarea_cycle]
+      simpa using q2
     · simpa [finRotate_apply] using i5
-    · simp [finRotate_apply]; rw [sarea_cycle]; simpa using q6
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val,
+        finRotate_apply, Fin.reduceAdd, Matrix.cons_val_zero]
+      rw [sarea_cycle]
+      simpa using q6
 
 /-! ### Two adjacent double wedges -/
 
@@ -804,9 +818,9 @@ theorem minTriangleArea_lt_of_single_corner_cap {a b c d e f g h : ℝ} {O : Poi
     (le_sarea_of_min hcon 0 3 8 (hc.1 0).le) (le_sarea_of_min hcon 4 7 8 (hc.1 2).le)
     (le_sarea_of_min hcon 6 1 8 (hc.2 3).le)
     (le_sarea_of_min hcon 1 2 8 (by
-      show 0 ≤ sarea (b, 0) (c, 0) (x, y); simp only [sarea]; nlinarith))
+      change 0 ≤ sarea (b, 0) (c, 0) (x, y); simp only [sarea]; nlinarith))
     (le_sarea_of_min hcon 5 6 8 (by
-      show 0 ≤ sarea (f, 1) (g, 1) (x, y); simp only [sarea]; nlinarith)) hcg.le hbf.le
+      change 0 ≤ sarea (f, 1) (g, 1) (x, y); simp only [sarea]; nlinarith)) hcg.le hbf.le
 
 /-! ### The double wedge with no neighbouring corner cap -/
 
@@ -867,13 +881,13 @@ theorem minTriangleArea_lt_of_no_corner_cap {a b c d e f g h : ℝ} {O : Point} 
     (le_sarea_of_min hcon 6 2 8 (hCFG 2)) (le_sarea_of_min hcon 1 4 8 hBE)
     (le_sarea_of_min hcon 3 6 8 hDG)
     (le_sarea_of_min hcon 1 2 8 (by
-      show 0 ≤ sarea (b, 0) (c, 0) (x, y); simp only [sarea]; nlinarith))
+      change 0 ≤ sarea (b, 0) (c, 0) (x, y); simp only [sarea]; nlinarith))
     (le_sarea_of_min hcon 5 6 8 (by
-      show 0 ≤ sarea (f, 1) (g, 1) (x, y); simp only [sarea]; nlinarith))
+      change 0 ≤ sarea (f, 1) (g, 1) (x, y); simp only [sarea]; nlinarith))
     (le_sarea_of_min hcon 3 4 8 (by
-      show 0 ≤ sarea (1, d) (1, e) (x, y); simp only [sarea]; nlinarith))
+      change 0 ≤ sarea (1, d) (1, e) (x, y); simp only [sarea]; nlinarith))
     (le_sarea_of_min hcon 7 0 8 (by
-      show 0 ≤ sarea (0, h) (0, a) (x, y); simp only [sarea]; nlinarith))
+      change 0 ≤ sarea (0, h) (0, a) (x, y); simp only [sarea]; nlinarith))
     hcg.le hbf.le hae.le hdh.le
 
 end Heilbronn.Nine.EightBoundary

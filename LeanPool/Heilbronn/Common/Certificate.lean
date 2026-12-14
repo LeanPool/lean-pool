@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Common.Tactics
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Basic.Real.Basic

@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.SixBoundary.SingleTop.Basic
 public import LeanPool.Heilbronn.Nine.SixBoundary.SingleCommon.Basic
 public import LeanPool.Heilbronn.Nine.SixBoundary.SingleTop.Words

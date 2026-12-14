@@ -17,8 +17,8 @@ source:
   commit: a405d9b79c16eb34dc1c199b765d69231c7d17cf
   announcement_date: '2026-11-15T03:55:27Z'
   announcement_url: https://github.com/vltanh/lean4-heilbronn/pull/1
-  completion_date: '2026-11-15T19:12:50Z'
-  completion_url: https://github.com/vltanh/lean4-heilbronn/pull/1
+  completion_date: '2026-11-17T03:45:28Z'
+  completion_url: https://github.com/vltanh/lean4-heilbronn/actions/runs/44005175455/job/133801332446
   provenance_url: https://github.com/vltanh/lean4-heilbronn/blob/a405d9b79c16eb34dc1c199b765d69231c7d17cf/docs/contributors.md
 license: Apache-2.0
 status: verified

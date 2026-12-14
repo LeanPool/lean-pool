@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.SixBoundary.Hull
 public import LeanPool.Heilbronn.Nine.Hulls.QuadrilateralHull
 public import LeanPool.Heilbronn.Nine.TypeII.TypeII.EndpointTriangle

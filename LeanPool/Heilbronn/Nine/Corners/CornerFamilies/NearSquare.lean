@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies.SixPoint
 public import LeanPool.Heilbronn.Nine.Corners.FourCorners
 
@@ -129,17 +131,17 @@ theorem projMap_vertices (ε η : ℝ) (hε : 0 ≤ ε) (hη : 0 ≤ η) (hr : 0
   · unfold projMap; rw [d0]; simp
   · unfold projMap; rw [d1]; ext
     · simp
-    · show (nsG ε η * 0 + nsE ε η * 1) / nsE ε η = 1
+    · change (nsG ε η * 0 + nsE ε η * 1) / nsE ε η = 1
       rw [mul_zero, zero_add, mul_one, div_self he.ne']
   · unfold projMap; rw [d2]; ext
-    · show nsAlpha ε η * 1 / nsAlpha ε η = 1
+    · change nsAlpha ε η * 1 / nsAlpha ε η = 1
       rw [mul_one, div_self hα.ne']
-    · show (nsG ε η * 1 + nsE ε η * 1) / nsAlpha ε η = 1
+    · change (nsG ε η * 1 + nsE ε η * 1) / nsAlpha ε η = 1
       rw [mul_one, mul_one, s3, div_self hα.ne']
   · unfold projMap; rw [d3]; ext
-    · show nsAlpha ε η * (1 - ε) / (1 - η) = 1
+    · change nsAlpha ε η * (1 - ε) / (1 - η) = 1
       rw [s5, div_self h2.ne']
-    · show (nsG ε η * (1 - ε) + nsE ε η * η) / (1 - η) = 0
+    · change (nsG ε η * (1 - ε) + nsE ε η * η) / (1 - η) = 0
       rw [s6, zero_div]
 
 /-- `F` maps the quadrilateral `ABCR` into the unit square: `F_x ≥ 0 ↔ x ≥ 0`,
@@ -161,15 +163,15 @@ theorem projMap_mapsTo_unitSquare (ε η : ℝ) (hε : 0 ≤ ε) (hη : 0 ≤ η
     simp only [nsDenom, nsG, nsE, nsH]; field_simp; ring
   have hα : 0 < nsAlpha ε η := by unfold nsAlpha; positivity
   refine ⟨?_, ?_, ?_, ?_⟩
-  · show 0 ≤ nsAlpha ε η * p.1 / nsDenom ε η p
+  · change 0 ≤ nsAlpha ε η * p.1 / nsDenom ε η p
     exact div_nonneg (mul_nonneg hα.le x0) hq0.le
-  · show nsAlpha ε η * p.1 / nsDenom ε η p ≤ 1
+  · change nsAlpha ε η * p.1 / nsDenom ε η p ≤ 1
     rw [div_le_one hq0]
     have : 0 ≤ sarea (1 - ε, η) (1, 1) p / (1 - ε - η) := by positivity
     linarith
-  · show 0 ≤ (nsG ε η * p.1 + nsE ε η * p.2) / nsDenom ε η p
+  · change 0 ≤ (nsG ε η * p.1 + nsE ε η * p.2) / nsDenom ε η p
     rw [eA]; positivity
-  · show (nsG ε η * p.1 + nsE ε η * p.2) / nsDenom ε η p ≤ 1
+  · change (nsG ε η * p.1 + nsE ε η * p.2) / nsDenom ε η p ≤ 1
     rw [div_le_one hq0]; linarith
 
 /-- The area factor of `F`: for three points of the quadrilateral,
@@ -385,9 +387,8 @@ theorem typeIII_2plus4 (U V W X Y Z : Point) (hU : U ∈ unitSquare) (hV : V ∈
     have e2 : P 2 = (1, 1) := by simp [hPdef, typeIIIConfig]
     have e1 : P (fr e) = F e := typeIII_fr U V W X Y Z e
     rw [e0, e2, e1] at hd
-    unfold sarea at hd; simp at hd
     push Not at hn
-    exact lt_of_le_of_ne hn (fun h => hd (by linarith))
+    exact lt_of_le_of_ne hn fun h => hd (by simp [sarea, h])
   have hT : 3 < ((Finset.univ : Finset (Fin 6)).erase u₁ |>.erase u₂).card := by
     rw [Finset.card_erase_of_mem (by simp [Ne.symm hu]), Finset.card_erase_of_mem (by simp)]
     simp
@@ -441,7 +442,6 @@ theorem typeIII_2plus4 (U V W X Y Z : Point) (hU : U ∈ unitSquare) (hV : V ∈
   · linarith
   have hu₁ := (hup u₁).2 (Or.inl rfl)
   have hu₂ := (hup u₂).2 (Or.inr rfl)
-
   fin_cases r
   · exact absurd rfl hr0
   · exact absurd rfl hr1

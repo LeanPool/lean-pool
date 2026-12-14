@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import Mathlib.Data.Set.Card
 public import LeanPool.Heilbronn.Nine.Setup.Value
 public import LeanPool.Heilbronn.Nine.EightBoundary.Setting

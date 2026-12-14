@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 /-! # The heptagon words
 
 The 57 radial words of a point strictly inside a strictly convex heptagon `V₀, …, V₆`

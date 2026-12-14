@@ -5,6 +5,8 @@ Authors: The-Anh Vu-Le
 -/
 module
 
+-- Modified for Lean Pool from vltanh/lean4-heilbronn.
+
 public import LeanPool.Heilbronn.Nine.Corners.CornerFamilies.SupportTriangle
 
 /-! # Corner families: three interior points and the seven-face mesh
@@ -459,8 +461,9 @@ theorem exists_mesh_labelling (A B C P Q R : Point) (hd : Distributed A B C P Q 
         InsideTriangle (![P, Q, R] (σ 0)) B C (![P, Q, R] (σ 1)) := by
   rcases hd.1 with h | h
   · exact labelling_ccw (inTri_pos h) hd hgp
-  · have hp : 0 < sarea C B A := by have := inTri_pos h; linarith [sarea_cycle A C B, sarea_cycle
-      C B A]
+  · have hp : 0 < sarea C B A := by
+      have := inTri_pos h
+      linarith [sarea_cycle A C B, sarea_cycle C B A]
     obtain ⟨σ, h1, h2⟩ := labelling_ccw hp (distributed_rev hd)
       (lt_of_lt_of_le hgp (min_sub (le_refl _) _ ![2, 1, 0, 3, 4, 5] (by norm_num) (by decide)
         (by intro i; fin_cases i <;> simp)))
