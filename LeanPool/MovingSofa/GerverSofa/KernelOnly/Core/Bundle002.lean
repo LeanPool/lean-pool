@@ -7,31 +7,13 @@ module
 
 public import Aesop
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle001
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.Deriv.Slope
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Data.List.GetD
-public import Mathlib.Data.List.Zip
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
-public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Tactic
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.NormNum
 public import Mathlib.Topology.Algebra.ContinuousAffineMap.Topology
-public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-public import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -715,33 +697,23 @@ theorem path_zero_of_mem_box_and_equations
 
 /-- The exact direct-system box orders the four physical switching times. -/
 theorem switchOrder_of_mem_box {p : Params} (hp : p ∈ box) : SwitchOrder p := by
-  dsimp [box, qR] at hp
-  have hphiLo :
-      ((1958868239504182093160893749 : ℝ) /
-        50000000000000000000000000000) ≤ p.phi := by
-    aesop
-  have hphiHi :
-      p.phi ≤ ((78354729580167283726435751 : ℝ) /
-        2000000000000000000000000000) := by
-    aesop
-  have hthetaLo :
-      ((34065075469136244723692787727 : ℝ) /
-        50000000000000000000000000000) ≤ p.theta := by
-    aesop
-  have hthetaHi :
-      p.theta ≤ ((34065075469136244723692787983 : ℝ) /
-        50000000000000000000000000000) := by
-    aesop
+  dsimp only [box, Set.mem_ofPred_eq] at hp
+  -- The last four bounds in the box constrain the two switching angles.
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    _, phiUpper, thetaLower, thetaUpper⟩ := hp
   have hphiTheta : p.phi ≤ p.theta := by
-    norm_num at hphiHi hthetaLo
-    linarith
+    calc
+      p.phi ≤ _ := phiUpper
+      _ ≤ _ := by norm_num [qR]
+      _ ≤ p.theta := thetaLower
   have hthetaEta : p.theta ≤ Real.pi / 2 - p.theta := by
-    norm_num at hthetaHi
-    nlinarith [Real.pi_gt_three]
+    have ht : p.theta ≤ 3 / 4 := thetaUpper.trans (by norm_num [qR])
+    linarith only [ht, Real.pi_gt_three]
   exact
     { phi_le_theta := hphiTheta
       theta_le_eta := hthetaEta
-      eta_le_tau := by linarith }
+      eta_le_tau := sub_le_sub_left hphiTheta _ }
 
 /-- The certified box and the positional equations discharge the path
 continuity field needed by the moving-sofa assembly. -/
@@ -3566,193 +3538,215 @@ constant, so `ring` cannot see that the right-hand side is just a rotation.
 These `rfl` lemmas expose exactly the public normal form needed by the four
 derivative-matching equations. -/
 private theorem pathPrime1_eq_rot (p : Params) (t : ℝ) :
-    pathPrime1 p t = rot t (alphaBeta1 p t) := rfl
+    pathPrime1 p t = rot t (alphaBeta1 p t) := by
+  rw [pathPrime1]
+  rfl
 
 private theorem pathPrime2_eq_rot (p : Params) (t : ℝ) :
-    pathPrime2 p t = rot t (alphaBeta2 p t) := rfl
+    pathPrime2 p t = rot t (alphaBeta2 p t) := by
+  rw [pathPrime2]
+  rfl
 
 private theorem pathPrime3_eq_rot (p : Params) (t : ℝ) :
-    pathPrime3 p t = rot t (alphaBeta3 p t) := rfl
+    pathPrime3 p t = rot t (alphaBeta3 p t) := by
+  rw [pathPrime3]
+  rfl
 
-/-! The semantic identification is split coordinatewise so each normalization
-gets its own heartbeat budget.  A single 22-way `fin_cases <;> simp <;> ring`
-command is mathematically fine but deterministically exhausts 200000 heartbeats. -/
+/-! Select the list and vector entries by definitional reduction before simplifying the
+corresponding scalar equation. -/
 
 private theorem fullDualOutput_model_eq_0 (x : Vec 22) :
     ((fullDualOutput.getD 0 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (0 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  rw [fullDualOutput]
+  rfl
 
 private theorem fullDualOutput_model_eq_1 (x : Vec 22) :
     ((fullDualOutput.getD 1 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (1 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change ((fullVars.e2 + fullVars.a2).model.value x) =
+    x 19 + x 11
+  rfl
 
 private theorem fullDualOutput_model_eq_2 (x : Vec 22) :
     ((fullDualOutput.getD 2 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (2 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]; ring
+  change ((fullVars.d1 + fullVars.b1 - (1 / 4 : ℚ) * piDual).model.value x) =
+    x 16 + x 12 - Real.pi / 4
+  simp [fullVars]
+  ring
 
 private theorem fullDualOutput_model_eq_3 (x : Vec 22) :
     ((fullDualOutput.getD 3 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (3 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]; ring
+  change ((fullVars.d2 - fullVars.b2 - (1 / 4 : ℚ) * piDual *
+      ((2 : ℚ) * fullVars.b1 - (1 / 4 : ℚ) * piDual)).model.value x) =
+    x 17 - x 13 - Real.pi / 4 * (2 * x 12 - Real.pi / 4)
+  simp [fullVars]
+  ring
 
 private theorem fullDualOutput_model_eq_4 (x : Vec 22) :
     ((fullDualOutput.getD 4 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (4 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]; ring
+  change ((fullVars.c2 - fullVars.c1 + (1 / 2 : ℚ) * piDual).model.value x) =
+    x 15 - x 14 + Real.pi / 2
+  simp [fullVars]
+  ring
 
 private theorem fullDualOutput_model_eq_5 (x : Vec 22) :
     ((fullDualOutput.getD 5 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (5 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change ((fullVars.k11 - SoundDual.pointConst 1 + fullVars.a1).model.value x) =
+    x 0 - 1 + x 10
+  simp [fullVars]
 
 private theorem fullDualOutput_model_eq_6 (x : Vec 22) :
     ((fullDualOutput.getD 6 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (6 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change ((fullVars.k12 - SoundDual.pointConst (1 / 4)).model.value x) =
+    x 1 - 1 / 4
+  simp [fullVars]
 
 private theorem fullDualOutput_model_eq_7 (x : Vec 22) :
     ((fullDualOutput.getD 7 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (7 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change ((fullVars.a2 + SoundDual.pointConst (1 / 4)).model.value x) =
+    x 11 + 1 / 4
+  simp [fullVars]
 
 private theorem fullDualOutput_model_eq_8 (x : Vec 22) :
     ((fullDualOutput.getD 8 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (8 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 1 phiDual).1 -
+      (pathPieceDual 2 phiDual).1).model.value x) =
+    (path1 (coordEquiv.symm x) (x 20)).1 -
+      (path2 (coordEquiv.symm x) (x 20)).1
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path1, path2, addK, rot]
 
 private theorem fullDualOutput_model_eq_9 (x : Vec 22) :
     ((fullDualOutput.getD 9 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (9 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 1 phiDual).2 -
+      (pathPieceDual 2 phiDual).2).model.value x) =
+    (path1 (coordEquiv.symm x) (x 20)).2 -
+      (path2 (coordEquiv.symm x) (x 20)).2
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path1, path2, addK, rot]
 
 private theorem fullDualOutput_model_eq_10 (x : Vec 22) :
     ((fullDualOutput.getD 10 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (10 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1_eq_rot,
-    pathPrime2_eq_rot, pathPrime3_eq_rot, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPrimeDual 1 phiDual).1 -
+      (pathPrimeDual 2 phiDual).1).model.value x) =
+    (pathPrime1 (coordEquiv.symm x) (x 20)).1 -
+      (pathPrime2 (coordEquiv.symm x) (x 20)).1
+  simp [fullVars, coordEquiv, pathPrimeDual, alphaBetaDual, rotDual, pathPrime1_eq_rot,
+    pathPrime2_eq_rot, alphaBeta1, alphaBeta2, rot]
 
 private theorem fullDualOutput_model_eq_11 (x : Vec 22) :
     ((fullDualOutput.getD 11 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (11 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1_eq_rot,
-    pathPrime2_eq_rot, pathPrime3_eq_rot, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPrimeDual 1 phiDual).2 -
+      (pathPrimeDual 2 phiDual).2).model.value x) =
+    (pathPrime1 (coordEquiv.symm x) (x 20)).2 -
+      (pathPrime2 (coordEquiv.symm x) (x 20)).2
+  simp [fullVars, coordEquiv, pathPrimeDual, alphaBetaDual, rotDual, pathPrime1_eq_rot,
+    pathPrime2_eq_rot, alphaBeta1, alphaBeta2, rot]
 
 private theorem fullDualOutput_model_eq_12 (x : Vec 22) :
     ((fullDualOutput.getD 12 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (12 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 2 thetaDual).1 -
+      (pathPieceDual 3 thetaDual).1).model.value x) =
+    (path2 (coordEquiv.symm x) (x 21)).1 -
+      (path3 (coordEquiv.symm x) (x 21)).1
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path2, path3, addK, rot]
 
 private theorem fullDualOutput_model_eq_13 (x : Vec 22) :
     ((fullDualOutput.getD 13 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (13 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 2 thetaDual).2 -
+      (pathPieceDual 3 thetaDual).2).model.value x) =
+    (path2 (coordEquiv.symm x) (x 21)).2 -
+      (path3 (coordEquiv.symm x) (x 21)).2
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path2, path3, addK, rot]
 
 private theorem fullDualOutput_model_eq_14 (x : Vec 22) :
     ((fullDualOutput.getD 14 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (14 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1_eq_rot,
-    pathPrime2_eq_rot, pathPrime3_eq_rot, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPrimeDual 2 thetaDual).1 -
+      (pathPrimeDual 3 thetaDual).1).model.value x) =
+    (pathPrime2 (coordEquiv.symm x) (x 21)).1 -
+      (pathPrime3 (coordEquiv.symm x) (x 21)).1
+  simp [fullVars, coordEquiv, pathPrimeDual, alphaBetaDual, rotDual, pathPrime2_eq_rot,
+    pathPrime3_eq_rot, alphaBeta2, alphaBeta3, rot]
 
 private theorem fullDualOutput_model_eq_15 (x : Vec 22) :
     ((fullDualOutput.getD 15 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (15 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1_eq_rot,
-    pathPrime2_eq_rot, pathPrime3_eq_rot, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPrimeDual 2 thetaDual).2 -
+      (pathPrimeDual 3 thetaDual).2).model.value x) =
+    (pathPrime2 (coordEquiv.symm x) (x 21)).2 -
+      (pathPrime3 (coordEquiv.symm x) (x 21)).2
+  simp [fullVars, coordEquiv, pathPrimeDual, alphaBetaDual, rotDual, pathPrime2_eq_rot,
+    pathPrime3_eq_rot, alphaBeta2, alphaBeta3, rot]
 
 private theorem fullDualOutput_model_eq_16 (x : Vec 22) :
     ((fullDualOutput.getD 16 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (16 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 3 etaDual).1 -
+      (pathPieceDual 4 etaDual).1).model.value x) =
+    (path3 (coordEquiv.symm x) (Real.pi / 2 - x 21)).1 -
+      (path4 (coordEquiv.symm x) (Real.pi / 2 - x 21)).1
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path3, path4, addK, rot]
 
 private theorem fullDualOutput_model_eq_17 (x : Vec 22) :
     ((fullDualOutput.getD 17 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (17 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 3 etaDual).2 -
+      (pathPieceDual 4 etaDual).2).model.value x) =
+    (path3 (coordEquiv.symm x) (Real.pi / 2 - x 21)).2 -
+      (path4 (coordEquiv.symm x) (Real.pi / 2 - x 21)).2
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path3, path4, addK, rot]
 
 private theorem fullDualOutput_model_eq_18 (x : Vec 22) :
     ((fullDualOutput.getD 18 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (18 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 4 tauDual).1 -
+      (pathPieceDual 5 tauDual).1).model.value x) =
+    (path4 (coordEquiv.symm x) (Real.pi / 2 - x 20)).1 -
+      (path5 (coordEquiv.symm x) (Real.pi / 2 - x 20)).1
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path4, path5, addK, rot]
 
 private theorem fullDualOutput_model_eq_19 (x : Vec 22) :
     ((fullDualOutput.getD 19 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (19 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 4 tauDual).2 -
+      (pathPieceDual 5 tauDual).2).model.value x) =
+    (path4 (coordEquiv.symm x) (Real.pi / 2 - x 20)).2 -
+      (path5 (coordEquiv.symm x) (Real.pi / 2 - x 20)).2
+  simp [fullVars, coordEquiv, pathPieceDual, rotDual, path4, path5, addK, rot]
 
 private theorem fullDualOutput_model_eq_20 (x : Vec 22) :
     ((fullDualOutput.getD 20 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (20 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 1 phiDual).1 - ((pathPieceDual 3 etaDual).1 -
+      (alphaBetaDual 3 etaDual).1 * etaDual.sin)).model.value x) =
+    (path1 (coordEquiv.symm x) (x 20)).1 -
+      ((path3 (coordEquiv.symm x) (Real.pi / 2 - x 21)).1 -
+        (alphaBeta3 (coordEquiv.symm x) (Real.pi / 2 - x 21)).1 * Real.sin (Real.pi / 2 - x 21))
+  simp [fullVars, coordEquiv, pathPieceDual, alphaBetaDual, path1, path3, alphaBeta3, rotDual,
+    rot, addK]
 
 private theorem fullDualOutput_model_eq_21 (x : Vec 22) :
     ((fullDualOutput.getD 21 (SoundDual.pointConst 0)).model.value x) =
       vectorSystem x (21 : Fin 22) := by
-  simp [fullDualOutput, fullVars, rotDual, pathPieceDual,
-    alphaBetaDual, pathPrimeDual, vectorSystem, coordEquiv, system, rot,
-    addK, path1, path2, path3, path4, path5, pathPrime1, pathPrime2,
-    pathPrime3, alphaBeta1, alphaBeta2, alphaBeta3]
+  change (((pathPieceDual 1 phiDual).2 - ((pathPieceDual 3 etaDual).2 +
+      (alphaBetaDual 3 etaDual).1 * etaDual.cos)).model.value x) =
+    (path1 (coordEquiv.symm x) (x 20)).2 -
+      ((path3 (coordEquiv.symm x) (Real.pi / 2 - x 21)).2 +
+        (alphaBeta3 (coordEquiv.symm x) (Real.pi / 2 - x 21)).1 * Real.cos (Real.pi / 2 - x 21))
+  simp [fullVars, coordEquiv, pathPieceDual, alphaBetaDual, path1, path3, alphaBeta3, rotDual,
+    rot, addK]
 
 /-- The real models carried by `fullDualOutput` are exactly the 22 manuscript
 functions in finite-vector coordinates. -/

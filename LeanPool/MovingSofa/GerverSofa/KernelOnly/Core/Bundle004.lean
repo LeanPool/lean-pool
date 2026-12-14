@@ -7,8 +7,6 @@ module
 
 public import LeanPool.MovingSofa.Development.IntervalArithmetic.Foundations.Development002
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle002
-public import Mathlib.Analysis.Normed.Operator.Banach
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -1066,402 +1064,274 @@ theorem reduced_systemEval_eq (u : Fin 4 → ℝ) :
 
 /-! Full 22D semantic correspondence through the already proved public
 `fullDualOutput_model_eq`.  This avoids unfolding the private pathPrime helper. -/
+section
+
+open Romik
+
+-- The semantic bridge is shared by all coordinates. Each proof selects the corresponding
+-- syntax and dual entries before simplifying the scalar equation.
+private theorem fullExpr_value_eq (u : Fin 22 → ℝ) (coordinate : Fin 22)
+    (value : evalFin (fullExpr coordinate) u =
+      ((fullDualOutput.getD coordinate.val (SoundDual.pointConst 0)).model.value (fullAffine u))) :
+    evalFin (fullExpr coordinate) u = vectorSystem (fullAffine u) coordinate :=
+  value.trans (congrFun (fullDualOutput_model_eq (fullAffine u)) coordinate)
+
 theorem fullExpr_eval_0 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (0 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (0 : Fin 22) := by
-  calc
-    evalFin (fullExpr (0 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 0 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (0 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (0 : Fin 22)
+  apply fullExpr_value_eq
+  rw [fullExpr, fullExprList]
+  change evalFin (esub (fv 18) (fv 10)) u =
+    ((fullVars.e1 - fullVars.a1).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, ec, ev, evalFin, finEnv,
+    fullVars, inputDual]
+  ring
+
 theorem fullExpr_eval_1 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (1 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (1 : Fin 22) := by
-  calc
-    evalFin (fullExpr (1 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 1 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]
-    _ = Romik.vectorSystem (fullAffine u) (1 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (1 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (eadd (fv 19) (fv 11)) u =
+    ((fullVars.e2 + fullVars.a2).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, emul, ec, ev, evalFin, finEnv,
+    fullVars, inputDual]
+
 theorem fullExpr_eval_2 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (2 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (2 : Fin 22) := by
-  calc
-    evalFin (fullExpr (2 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 2 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (2 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (2 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (eadd (fv 16) (fv 12)) (escale (1 / 4) epi)) u =
+    ((fullVars.d1 + fullVars.b1 - (1 / 4 : ℚ) * piDual).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, escale, ec, ev, epi,
+    evalFin, finEnv, fullVars, inputDual, piDual]
+  ring
+
 theorem fullExpr_eval_3 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (3 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (3 : Fin 22) := by
-  calc
-    evalFin (fullExpr (3 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 3 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (3 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (3 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (esub (fv 17) (fv 13))
+    (emul (escale (1 / 4) epi) (esub (escale 2 (fv 12)) (escale (1 / 4) epi)))) u =
+    ((fullVars.d2 - fullVars.b2 - (1 / 4 : ℚ) * piDual *
+    ((2 : ℚ) * fullVars.b1 - (1 / 4 : ℚ) * piDual)).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, escale, ec, ev, epi,
+    evalFin, finEnv, fullVars, inputDual, piDual]
+  ring
+
 theorem fullExpr_eval_4 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (4 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (4 : Fin 22) := by
-  calc
-    evalFin (fullExpr (4 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 4 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (4 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (4 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (eadd (esub (fv 15) (fv 14)) (escale (1 / 2) epi)) u =
+    ((fullVars.c2 - fullVars.c1 + (1 / 2 : ℚ) * piDual).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, escale, ec, ev, epi,
+    evalFin, finEnv, fullVars, inputDual, piDual]
+  ring
+
 theorem fullExpr_eval_5 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (5 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (5 : Fin 22) := by
-  calc
-    evalFin (fullExpr (5 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 5 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (5 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (5 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (eadd (esub (fv 0) (ec 1)) (fv 10)) u =
+    ((fullVars.k11 - SoundDual.pointConst 1 + fullVars.a1).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, ec, ev, evalFin, finEnv,
+    fullVars, inputDual]
+  ring
+
 theorem fullExpr_eval_6 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (6 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (6 : Fin 22) := by
-  calc
-    evalFin (fullExpr (6 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 6 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (6 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (6 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (fv 1) (ec (1 / 4))) u =
+    ((fullVars.k12 - SoundDual.pointConst (1 / 4)).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, ec, ev, evalFin, finEnv,
+    fullVars, inputDual]
+  ring
+
 theorem fullExpr_eval_7 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (7 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (7 : Fin 22) := by
-  calc
-    evalFin (fullExpr (7 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 7 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]
-    _ = Romik.vectorSystem (fullAffine u) (7 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (7 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (eadd (fv 11) (ec (1 / 4))) u =
+    ((fullVars.a2 + SoundDual.pointConst (1 / 4)).model.value (fullAffine u))
+  simp [fv, fullAffine, affineFromBox, scaledVar, eadd, emul, ec, ev, evalFin, finEnv,
+    fullVars, inputDual]
+
 theorem fullExpr_eval_8 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (8 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (8 : Fin 22) := by
-  calc
-    evalFin (fullExpr (8 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 8 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (8 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (8 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 1 phiE).1 (pathPieceE 2 phiE).1) u =
+    (((pathPieceDual 1 phiDual fullVars).1 -
+    (pathPieceDual 2 phiDual fullVars).1).model.value (fullAffine u))
+  simp [fv, phiE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, phiDual, rotDual,
+    pathPieceDual]
+  ring
+
 theorem fullExpr_eval_9 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (9 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (9 : Fin 22) := by
-  calc
-    evalFin (fullExpr (9 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 9 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (9 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (9 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 1 phiE).2 (pathPieceE 2 phiE).2) u =
+    (((pathPieceDual 1 phiDual fullVars).2 -
+    (pathPieceDual 2 phiDual fullVars).2).model.value (fullAffine u))
+  simp [fv, phiE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, phiDual, rotDual,
+    pathPieceDual]
+  ring
+
 theorem fullExpr_eval_10 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (10 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (10 : Fin 22) := by
-  calc
-    evalFin (fullExpr (10 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 10 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (10 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (10 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPrimeE 1 phiE).1 (pathPrimeE 2 phiE).1) u =
+    (((pathPrimeDual 1 phiDual fullVars).1 -
+    (pathPrimeDual 2 phiDual fullVars).1).model.value (fullAffine u))
+  simp [fv, phiE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
+    phiDual, rotDual, alphaBetaDual, pathPrimeDual]
+  ring
+
 theorem fullExpr_eval_11 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (11 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (11 : Fin 22) := by
-  calc
-    evalFin (fullExpr (11 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 11 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (11 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (11 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPrimeE 1 phiE).2 (pathPrimeE 2 phiE).2) u =
+    (((pathPrimeDual 1 phiDual fullVars).2 -
+    (pathPrimeDual 2 phiDual fullVars).2).model.value (fullAffine u))
+  simp [fv, phiE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
+    phiDual, rotDual, alphaBetaDual, pathPrimeDual]
+  ring
+
 theorem fullExpr_eval_12 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (12 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (12 : Fin 22) := by
-  calc
-    evalFin (fullExpr (12 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 12 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (12 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (12 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 2 thetaE).1 (pathPieceE 3 thetaE).1) u =
+    (((pathPieceDual 2 thetaDual fullVars).1 -
+    (pathPieceDual 3 thetaDual fullVars).1).model.value (fullAffine u))
+  simp [fv, thetaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, thetaDual, rotDual,
+    pathPieceDual]
+  ring_nf
+
 theorem fullExpr_eval_13 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (13 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (13 : Fin 22) := by
-  calc
-    evalFin (fullExpr (13 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 13 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (13 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (13 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 2 thetaE).2 (pathPieceE 3 thetaE).2) u =
+    (((pathPieceDual 2 thetaDual fullVars).2 -
+    (pathPieceDual 3 thetaDual fullVars).2).model.value (fullAffine u))
+  simp [fv, thetaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, thetaDual, rotDual,
+    pathPieceDual]
+  ring_nf
+
 theorem fullExpr_eval_14 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (14 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (14 : Fin 22) := by
-  calc
-    evalFin (fullExpr (14 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 14 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (14 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (14 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPrimeE 2 thetaE).1 (pathPrimeE 3 thetaE).1) u =
+    (((pathPrimeDual 2 thetaDual fullVars).1 -
+    (pathPrimeDual 3 thetaDual fullVars).1).model.value (fullAffine u))
+  simp [fv, thetaE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
+    thetaDual, rotDual, alphaBetaDual, pathPrimeDual]
+  ring_nf
+
 theorem fullExpr_eval_15 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (15 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (15 : Fin 22) := by
-  calc
-    evalFin (fullExpr (15 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 15 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring
-    _ = Romik.vectorSystem (fullAffine u) (15 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (15 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPrimeE 2 thetaE).2 (pathPrimeE 3 thetaE).2) u =
+    (((pathPrimeDual 2 thetaDual fullVars).2 -
+    (pathPrimeDual 3 thetaDual fullVars).2).model.value (fullAffine u))
+  simp [fv, thetaE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
+    thetaDual, rotDual, alphaBetaDual, pathPrimeDual]
+  ring_nf
+
 theorem fullExpr_eval_16 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (16 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (16 : Fin 22) := by
-  calc
-    evalFin (fullExpr (16 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 16 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring_nf
-    _ = Romik.vectorSystem (fullAffine u) (16 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (16 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 3 etaE).1 (pathPieceE 4 etaE).1) u =
+    (((pathPieceDual 3 etaDual fullVars).1 -
+    (pathPieceDual 4 etaDual fullVars).1).model.value (fullAffine u))
+  simp [fv, thetaE, etaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
+    thetaDual, etaDual, rotDual, pathPieceDual]
+  ring_nf
+
 theorem fullExpr_eval_17 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (17 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (17 : Fin 22) := by
-  calc
-    evalFin (fullExpr (17 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 17 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring_nf
-    _ = Romik.vectorSystem (fullAffine u) (17 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (17 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 3 etaE).2 (pathPieceE 4 etaE).2) u =
+    (((pathPieceDual 3 etaDual fullVars).2 -
+    (pathPieceDual 4 etaDual fullVars).2).model.value (fullAffine u))
+  simp [fv, thetaE, etaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
+    thetaDual, etaDual, rotDual, pathPieceDual]
+  ring_nf
+
 theorem fullExpr_eval_18 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (18 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (18 : Fin 22) := by
-  calc
-    evalFin (fullExpr (18 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 18 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring_nf
-    _ = Romik.vectorSystem (fullAffine u) (18 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (18 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 4 tauE).1 (pathPieceE 5 tauE).1) u =
+    (((pathPieceDual 4 tauDual fullVars).1 -
+    (pathPieceDual 5 tauDual fullVars).1).model.value (fullAffine u))
+  simp [fv, phiE, tauE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
+    phiDual, tauDual, rotDual, pathPieceDual]
+  ring_nf
+
 theorem fullExpr_eval_19 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (19 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (19 : Fin 22) := by
-  calc
-    evalFin (fullExpr (19 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 19 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring_nf
-    _ = Romik.vectorSystem (fullAffine u) (19 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (19 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 4 tauE).2 (pathPieceE 5 tauE).2) u =
+    (((pathPieceDual 4 tauDual fullVars).2 -
+    (pathPieceDual 5 tauDual fullVars).2).model.value (fullAffine u))
+  simp [fv, phiE, tauE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
+    phiDual, tauDual, rotDual, pathPieceDual]
+  ring_nf
+
 theorem fullExpr_eval_20 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (20 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (20 : Fin 22) := by
-  calc
-    evalFin (fullExpr (20 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 20 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring_nf
-    _ = Romik.vectorSystem (fullAffine u) (20 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (20 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 1 phiE).1
+    (esub (pathPieceE 3 etaE).1 (emul (alphaBetaE 3 etaE).1 (esin etaE)))) u =
+    (((pathPieceDual 1 phiDual fullVars).1 -
+    ((pathPieceDual 3 etaDual fullVars).1 -
+      (alphaBetaDual 3 etaDual fullVars).1 * etaDual.sin)).model.value (fullAffine u))
+  simp [fv, phiE, thetaE, etaE, rotE, pathPieceE, alphaBetaE, fullAffine, affineFromBox,
+    scaledVar, eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv,
+    fullVars, inputDual, piDual, phiDual, thetaDual, etaDual, rotDual, pathPieceDual,
+    alphaBetaDual]
+  ring_nf
+
 theorem fullExpr_eval_21 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (21 : Fin 22)) u =
       Romik.vectorSystem (fullAffine u) (21 : Fin 22) := by
-  calc
-    evalFin (fullExpr (21 : Fin 22)) u =
-        ((Romik.fullDualOutput.getD 21 (Romik.SoundDual.pointConst 0)).model.value
-          (fullAffine u)) := by
-      simp [fullExpr, fullExprList, fv, phiE, thetaE, etaE, tauE,
-        rotE, pathPieceE, alphaBetaE, pathPrimeE,
-        fullAffine, affineFromBox, scaledVar, boxMid, boxRad,
-        eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi,
-        evalFin, finEnv,
-        Romik.fullDualOutput, Romik.fullVars, Romik.inputDual, Romik.piDual,
-        Romik.phiDual, Romik.thetaDual, Romik.etaDual, Romik.tauDual,
-        Romik.rotDual, Romik.pathPieceDual, Romik.alphaBetaDual,
-        Romik.pathPrimeDual]; ring_nf
-    _ = Romik.vectorSystem (fullAffine u) (21 : Fin 22) := by
-      exact congrFun (Romik.fullDualOutput_model_eq (fullAffine u)) (21 : Fin 22)
+  apply fullExpr_value_eq
+  change evalFin (esub (pathPieceE 1 phiE).2
+    (eadd (pathPieceE 3 etaE).2 (emul (alphaBetaE 3 etaE).1 (ecos etaE)))) u =
+    (((pathPieceDual 1 phiDual fullVars).2 -
+    ((pathPieceDual 3 etaDual fullVars).2 +
+      (alphaBetaDual 3 etaDual fullVars).1 * etaDual.cos)).model.value (fullAffine u))
+  simp [fv, phiE, thetaE, etaE, rotE, pathPieceE, alphaBetaE, fullAffine, affineFromBox,
+    scaledVar, eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv,
+    fullVars, inputDual, piDual, phiDual, thetaDual, etaDual, rotDual, pathPieceDual,
+    alphaBetaDual]
+  ring_nf
+
+end
 
 theorem full_systemEval_eq (u : Fin 22 → ℝ) :
     systemEval fullExpr u = Romik.vectorSystem (fullAffine u) := by
