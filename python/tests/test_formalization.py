@@ -155,11 +155,11 @@ def _git(directory: Path, *arguments: str, check: bool = True) -> str:
     ).stdout.strip()
 
 
-@pytest.mark.parametrize("manifest_state", ["valid", "missing", "stale"])
+@pytest.mark.parametrize("manifest_state", ["valid", "missing", "stale", "declined"])
 def test_import_checks_committed_manifest_after_cleanup(
     tmp_path: Path, project: Path, manifest_state: str
 ) -> None:
-    """Exercise the wrapper against a local remote with a deterministic fake agent."""
+    """Exercise publication guards against a local remote with a fake agent."""
     assert check(tmp_path, initialize=True) == (1, [])
     imported = tmp_path / "source"
     imported.mkdir()
@@ -173,6 +173,10 @@ def test_import_checks_committed_manifest_after_cleanup(
         manifest["status"]["main_results"][0]["declaration"] = "Example.stale"
     if manifest_state != "missing":
         (imported / FILENAME).write_text(yaml.safe_dump(manifest))
+    if manifest_state == "declined":
+        (imported / "IMPORT_NOTES.md").write_text(
+            "# Import declined on significance\n\nOne line of routine Lean.\n"
+        )
 
     checkout = tmp_path / "lean-pool"
     checkout.mkdir()
@@ -213,6 +217,10 @@ def test_import_checks_committed_manifest_after_cleanup(
             'cp "$IMPORT_TEST_SOURCE/card.yaml" LeanPool/projects/imported.yaml\n'
             'if [ -f "$IMPORT_TEST_SOURCE/formalization.yaml" ]; then\n'
             '  cp "$IMPORT_TEST_SOURCE/formalization.yaml" LeanPool/Imported/\n'
+            "fi\n"
+            'if [ -f "$IMPORT_TEST_SOURCE/IMPORT_NOTES.md" ]; then\n'
+            '  cp "$IMPORT_TEST_SOURCE/IMPORT_NOTES.md" .\n'
+            '  echo "example : True := trivial" > LeanPool/Imported/Draft.lean\n'
             "fi\n"
             'echo "out-of-scope change" > LeanPool/Example/formalization.yaml'
         ),
@@ -260,3 +268,5 @@ def test_import_checks_committed_manifest_after_cleanup(
         assert result.returncode != 0
         assert "Worktree left at" in result.stderr
         assert not _git(remote, "show-ref", "--verify", branch, check=False)
+    if manifest_state == "declined":
+        assert "Import declined on significance" in result.stderr
