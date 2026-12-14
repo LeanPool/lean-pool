@@ -59,7 +59,7 @@ theorem SurfaceSliceMass.real_integrals {m : ℕ} {c : Space (m + 2)}
       rfl
 
 /-- Averaged coarea data for a polytope and a finite rectangular barrier. -/
-noncomputable def finite_polytope_coarea {m : ℕ} (V : Finset (Space (m + 2)))
+noncomputable def finitePolytopeCoarea {m : ℕ} (V : Finset (Space (m + 2)))
     (hP : FullBody (convexHull ℝ (V : Set (Space (m + 2))))) {ι : Type} [Fintype ι]
     (F : ι → Set (Space (m + 2))) (hF : ∀ i, ∃ (f : Space (m + 1) → Space (m + 2))
       (w : Fin (m + 1) → ℝ), Isometry f ∧ F i = f '' coordinateRectangle w)
@@ -127,7 +127,7 @@ theorem finite_polytope_haar_bound {m : ℕ} (hplane : PlanarWidthEstimate (1 / 
   have D : FixedBodyCoarea (orthogonalHaar (m + 2)) G.chart (convexHull ℝ (V : Set (Space (m + 2))))
     (⋃ i, F i) := by
     rw [hchart]
-    exact finite_polytope_coarea V hP F hF c U hf
+    exact finitePolytopeCoarea V hP F hF c U hf
   have h := competitorGap_of_slices (by positivity) ha hop hplane (haarSliceData hP (ha _) hf G D)
   apply h.trans
   apply sub_le_sub_right

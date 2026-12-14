@@ -49,7 +49,7 @@ private theorem sheetParameter_finrank (m : ℕ) :
 
 private theorem hausdorffMeasure_affine_image {U V : Type*}
     [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U]
-    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [MeasurableSpace U] [BorelSpace U] [MeasurableSpace V] [BorelSpace V]
     (A : U →ᵃ[ℝ] V) (s : Set U) :
     Measure.euclideanHausdorffMeasure (Module.finrank ℝ U) (A '' s) =

@@ -81,7 +81,7 @@ theorem fixedBodyGap_of_planar_strict
       simp [x, smul_smul, hv0.ne']
     let U := LinearIsometryEquiv.refl ℝ (Space (m + 2))
     have hbp : BlocksLines P B := fun p hp => hop p (hb' hp)
-    have hco := finite_polytope_coarea V hP F hF c U hfinite
+    have hco := finitePolytopeCoarea V hP F hF c U hfinite
     have hgap := competitor_gap_of_central_sections (orthogonalHaar (m + 2)) c hr₀ ht hball
       (hb'.trans hout) hstrict hcentral (haarPlaneChart c U) (chart_center_distance c U) hbp hco
     have hsurf := contracted_surface hK hP c hv0 hs
