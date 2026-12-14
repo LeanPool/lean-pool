@@ -9,26 +9,12 @@ module
 public import LeanPool.MacMahon.Partitions
 public import LeanPool.MacMahon.WitnessData
 
-import Mathlib.Tactic.FinCases
-
 /-!
 # Sufficiency of the ten candidate inventories
 -/
 
 @[expose] public section
 namespace MacMahon
-private def partitionWitnessesValid (b : Fin 10) : Bool :=
-  (List.finRange 6).all fun i => (List.finRange 6).all fun j =>
-    (i == j) || (decide (List.ofFn (witness b i j)).Nodup &&
-      (List.finRange 8).all fun k =>
-        let variety := witness b i j k
-        (winner b variety == 1) && (cornerList variety.1 variety.2).contains (cornerAt i j k))
-
-private theorem partitionWitnessesValid_eq_true (b : Fin 10) :
-    partitionWitnessesValid b = true := by
-  -- Kernel-check each partition separately to bound the size of a reduction.
-  fin_cases b <;> decide +kernel
-
 /-- Check each inventory's eight assigned varieties as a list of distinct entries,
 then test each entry for inventory membership and the required corner. -/
 private theorem witness_check :
@@ -40,7 +26,9 @@ private theorem witness_check :
             (winner b variety == 1) && (cornerList variety.1 variety.2).contains (cornerAt i j k)))
       = true := by
   as_aux_lemma =>
-    exact List.all_eq_true.mpr fun b _ => partitionWitnessesValid_eq_true b
+    -- Kernel-check two batches to bound the size of each reduction.
+    rw [← List.take_append_drop 5 (List.finRange 10), List.all_append, Bool.and_eq_true_iff]
+    constructor <;> decide +kernel
 
 theorem witness_facts : ∀ b : Fin 10, ∀ i j : Label, i ≠ j →
     Function.Injective (witness b i j) ∧ ∀ k : Slot,
