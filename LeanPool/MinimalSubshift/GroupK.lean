@@ -492,33 +492,25 @@ def productGenerators : List (↥D → ↥V) :=
 def K : Subgroup (↥D → ↥V) :=
   Subgroup.closure {x | x ∈ productGenerators}
 
-theorem fg_K : Group.FG ↥K := by
-  rw [Group.fg_iff]
-  let S_sub : Set ↥K := {k | k.1 ∈ productGenerators}
-  have hfin : S_sub.Finite := by
-    have hmap : S_sub = {k : ↥K | k ∈ (productGenerators.attach.map fun x =>
-        (⟨x.1, Subgroup.subset_closure x.2⟩ : ↥K))} := by
-      ext k
-      simp only [S_sub, Set.mem_ofPred_eq, List.mem_map, List.mem_attach, true_and, Subtype.ext_iff]
-      constructor
-      · intro hk; exact ⟨⟨k.1, hk⟩, rfl⟩
-      · rintro ⟨x, hx⟩; rw [← hx]; exact x.2
-    rw [hmap]
-    exact List.finite_toSet _
-  refine ⟨S_sub, ?_, hfin⟩
-  rw [eq_top_iff]
-  rintro ⟨x, hx⟩ _
-  have himg : Subgroup.map K.subtype (Subgroup.closure S_sub) = K := by
-    rw [MonoidHom.map_closure]
-    congr 1
-    ext y
+/-- The generators of `K` as elements of the subgroup. -/
+def productGeneratorsInK : List ↥K :=
+  productGenerators.attach.map fun x => ⟨x.1, Subgroup.subset_closure x.2⟩
+
+private lemma closure_productGeneratorsInK :
+    Subgroup.closure {g | g ∈ productGeneratorsInK} = ⊤ := by
+  have hpreimage : {g | g ∈ productGeneratorsInK} = K.subtype ⁻¹' {g | g ∈ productGenerators} := by
+    ext g
     constructor
-    · rintro ⟨⟨z, _⟩, hz, rfl⟩; exact hz
-    · intro hy; exact ⟨⟨y, Subgroup.subset_closure hy⟩, hy, rfl⟩
-  have hx_map : x ∈ Subgroup.map K.subtype (Subgroup.closure S_sub) := himg.symm ▸ hx
-  obtain ⟨k', hk', heq⟩ := hx_map
-  have hk_eq : k' = ⟨x, hx⟩ := Subtype.ext heq
-  exact hk_eq ▸ hk'
+    · intro hg
+      obtain ⟨x, _, rfl⟩ := List.mem_map.mp hg
+      exact x.2
+    · intro hg
+      exact List.mem_map.mpr ⟨⟨g.1, hg⟩, List.mem_attach _ _, Subtype.ext rfl⟩
+  rw [hpreimage]
+  exact Subgroup.closure_preimage_eq_top _
+
+theorem fg_K : Group.FG ↥K :=
+  Group.fg_iff.mpr ⟨_, closure_productGeneratorsInK, List.finite_toSet _⟩
 
 instance countable_K : Countable ↥K := by
   obtain ⟨S, hcl, hfin⟩ := Group.fg_iff.mp fg_K
@@ -556,18 +548,7 @@ lemma constV_pi_mem_K (w : FreeGroup Bool) : constV (pingPongHom w) ∈ K := by
   · intro _ _ ihu ihv
     simpa using K.mul_mem ihu ihv
 
-/-- Left translation of the index in the group of functions from `D` to `V`. -/
-def shiftDV (e : ↥D) (γ : ↥D → ↥V) : ↥D → ↥V :=
-  fun d => γ (e⁻¹ * d)
-
-lemma shiftDV_one (γ : ↥D → ↥V) : shiftDV 1 γ = γ := by
-  funext d; simp [shiftDV]
-
-lemma shiftDV_mul (e₁ e₂ : ↥D) (γ : ↥D → ↥V) :
-    shiftDV (e₁ * e₂) γ = shiftDV e₁ (shiftDV e₂ γ) := by
-  funext d; simp [shiftDV, mul_assoc]
-
-lemma shiftDV_mem_K (e : ↥D) {γ : ↥D → ↥V} (hγ : γ ∈ K) : shiftDV e γ ∈ K := by
+lemma shiftLeft_mem_K (e : ↥D) {γ : ↥D → ↥V} (hγ : γ ∈ K) : shiftLeft e γ ∈ K := by
   refine Subgroup.closure_induction
     (fun x hx => ?_)
     K.one_mem
@@ -577,10 +558,10 @@ lemma shiftDV_mem_K (e : ↥D) {γ : ↥D → ↥V} (hγ : γ ∈ K) : shiftDV e
   simp only [productGenerators, Set.mem_ofPred_eq, List.mem_append, List.mem_map, List.mem_cons,
     List.not_mem_nil, or_false] at hx
   rcases hx with ⟨s, _, rfl⟩ | rfl | rfl | rfl
-  · have heq : shiftDV e (diagConj s) =
+  · have heq : shiftLeft e (diagConj s) =
         (constV (pingPongHom e.1))⁻¹ * diagConj s * constV (pingPongHom e.1) := by
       funext d
-      simp only [shiftDV, diagConj, constV, MonoidHom.coe_mk, OneHom.coe_mk,
+      simp only [shiftLeft, diagConj, constV, MonoidHom.coe_mk, OneHom.coe_mk,
         Pi.mul_apply, Pi.inv_apply, Subgroup.coe_mul, Subgroup.coe_inv, map_mul, map_inv,
         mul_inv_rev, inv_inv, mul_assoc]
     rw [heq]
@@ -592,17 +573,17 @@ lemma shiftDV_mem_K (e : ↥D) {γ : ↥D → ↥V} (hγ : γ ∈ K) : shiftDV e
 
 /-- The permutation of `K` induced by shifting indices by an element of `D`. -/
 def shiftProductAut (e : ↥D) : MulAut ↥K where
-  toFun k := ⟨shiftDV e k.1, shiftDV_mem_K e k.2⟩
-  invFun k := ⟨shiftDV e⁻¹ k.1, shiftDV_mem_K e⁻¹ k.2⟩
-  left_inv k := Subtype.ext (by dsimp only; rw [← shiftDV_mul, inv_mul_cancel, shiftDV_one])
-  right_inv k := Subtype.ext (by dsimp only; rw [← shiftDV_mul, mul_inv_cancel, shiftDV_one])
+  toFun k := ⟨shiftLeft e k.1, shiftLeft_mem_K e k.2⟩
+  invFun k := ⟨shiftLeft e⁻¹ k.1, shiftLeft_mem_K e⁻¹ k.2⟩
+  left_inv k := Subtype.ext (by dsimp only; rw [← shiftLeft_mul, inv_mul_cancel, shiftLeft_one])
+  right_inv k := Subtype.ext (by dsimp only; rw [← shiftLeft_mul, mul_inv_cancel, shiftLeft_one])
   map_mul' _ _ := rfl
 
 /-- The action by automorphisms used in the semidirect product. -/
 def shiftProduct : ↥D →* MulAut ↥K where
   toFun := shiftProductAut
-  map_one' := MulEquiv.ext fun k => Subtype.ext (shiftDV_one k.1)
-  map_mul' e₁ e₂ := MulEquiv.ext fun k => Subtype.ext (shiftDV_mul e₁ e₂ k.1)
+  map_one' := MulEquiv.ext fun k => Subtype.ext (shiftLeft_one k.1)
+  map_mul' e₁ e₂ := MulEquiv.ext fun k => Subtype.ext (shiftLeft_mul e₁ e₂ k.1)
 
 @[simp] lemma sigma_K_apply (e : ↥D) (k : ↥K) (d : ↥D) :
     (shiftProduct e k).1 d = k.1 (e⁻¹ * d) := rfl
@@ -649,23 +630,23 @@ theorem singleDV_mem_K (e : ↥D) (a : ↥V) : singleDV e a ∈ K := by
       exact comm_eq_one_of_disjoint (pingPongHom d.1) (pi_F2_disjoint hd_val)
   have hc3_one : singleDV 1 c₃ ∈ K := hw₀_eq ▸ hw₀_mem
   have hc3_e : singleDV e c₃ ∈ K := by
-    have hsh : shiftDV e (singleDV 1 c₃) = singleDV e c₃ := by
+    have hsh : shiftLeft e (singleDV 1 c₃) = singleDV e c₃ := by
       funext d
       classical
-      simp only [shiftDV, singleDV, inv_mul_eq_one, eq_comm]
-    exact hsh ▸ shiftDV_mem_K e hc3_one
+      simp only [shiftLeft, singleDV, inv_mul_eq_one, eq_comm]
+    exact hsh ▸ shiftLeft_mem_K e hc3_one
   let M : Subgroup ↥V := K.comap (singleDVHom e)
   have hM_norm : M.Normal := by
     refine ⟨fun x hx g => ?_⟩
     change singleDV e (g * x * g⁻¹) ∈ K
-    let γ := shiftDV e (diagConj g)
-    have hγ : γ ∈ K := shiftDV_mem_K e (diagConj_mem_K g)
+    let γ := shiftLeft e (diagConj g)
+    have hγ : γ ∈ K := shiftLeft_mem_K e (diagConj_mem_K g)
     have hconj : γ * singleDV e x * γ⁻¹ = singleDV e (g * x * g⁻¹) := by
       funext d
       classical
       by_cases hd : d = e
       · subst hd
-        simp [γ, shiftDV, diagConj]
+        simp [γ, shiftLeft, diagConj]
       · simp [singleDV, hd]
     rw [← hconj]
     exact K.mul_mem (K.mul_mem hγ hx) (K.inv_mem hγ)
@@ -713,10 +694,6 @@ noncomputable def projN1 : ↥K →* ↥K where
         ((singleDV 1 (k₁.1 1) d)⁻¹ * k₁.1 d) * ((singleDV 1 (k₂.1 1) d)⁻¹ * k₂.1 d)
       simp [singleDV_of_ne _ hd]
 
-/-- The generators of `K` as elements of the subgroup. -/
-def productGeneratorsInK : List ↥K :=
-  productGenerators.attach.map fun x => ⟨x.1, Subgroup.subset_closure x.2⟩
-
 /-- The projected list of generators for the kernel of evaluation. -/
 noncomputable def kernelGenerators : List ↥K :=
   productGeneratorsInK.map projN1
@@ -730,22 +707,8 @@ the projected generators of `K` from the proof of Le's Proposition 4(4). -/
 theorem mem_closure_S_N1List_of_evalOne_eq_one {k : ↥K} (hk : evalOne k = 1) :
     k ∈ Subgroup.closure {n | n ∈ kernelGenerators} := by
   have hk_cl : k ∈ Subgroup.closure {g | g ∈ productGeneratorsInK} := by
-    have himg : Subgroup.map K.subtype (Subgroup.closure {g | g ∈ productGeneratorsInK}) = K := by
-      rw [MonoidHom.map_closure]
-      congr 1
-      ext y
-      constructor
-      · rintro ⟨z, hz, rfl⟩
-        obtain ⟨x, _, rfl⟩ := List.mem_map.mp hz
-        exact x.2
-      · intro hy
-        exact ⟨⟨y, Subgroup.subset_closure hy⟩,
-          List.mem_map.mpr ⟨⟨y, hy⟩, List.mem_attach _ _, rfl⟩, rfl⟩
-    have hx_map : k.1 ∈ Subgroup.map K.subtype (Subgroup.closure {g | g ∈ productGeneratorsInK}) :=
-      himg.symm ▸ k.2
-    obtain ⟨k', hk', heq⟩ := hx_map
-    have hk_eq : k' = k := Subtype.ext heq
-    exact hk_eq ▸ hk'
+    rw [closure_productGeneratorsInK]
+    trivial
   have hproj_mem : projN1 k ∈ Subgroup.closure {n | n ∈ kernelGenerators} := by
     have hle : Subgroup.closure {g | g ∈ productGeneratorsInK} ≤
         (Subgroup.closure {n | n ∈ kernelGenerators}).comap projN1 := by

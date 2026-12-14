@@ -675,28 +675,21 @@ lemma isV_iotaBitPerm (bit : Bool) {g : Equiv.Perm Cantor} (hg : IsV g) :
       change (if (bcons b (prepend u η)) 0 == bit then bcons bit (g (btail (bcons b (prepend u η))))
         else bcons b (prepend u η)) = bcons bit (prepend v η)
       simp [hbb', hv]
+/-- Embed Thompson's group in the first-level cylinder with the given bit. -/
+def iotaBit (bit : Bool) : ↥V →* ↥V where
+  toFun g := ⟨iotaBitPerm bit g.1, isV_iotaBitPerm bit g.2⟩
+  map_one' := by
+    apply Subtype.ext; apply Equiv.ext; intro ξ
+    change (if ξ 0 == bit then bcons bit (btail ξ) else ξ) = ξ
+    cases bit <;> cases h0 : ξ 0 <;> simp [← h0, bcons_head_tail]
+  map_mul' g₁ g₂ := by
+    apply Subtype.ext; apply Equiv.ext; intro ξ
+    change (if ξ 0 == bit then bcons bit (g₁.1 (g₂.1 (btail ξ))) else ξ) = _
+    cases bit <;> cases h0 : ξ 0 <;> simp [iotaBitPerm, h0]
 /-- The embedding of Thompson's group supported on the left branch. -/
-def ι₀ : ↥V →* ↥V where
-  toFun g := ⟨iotaBitPerm false g.1, isV_iotaBitPerm false g.2⟩
-  map_one' := by
-    apply Subtype.ext; apply Equiv.ext; intro ξ
-    change (if ξ 0 == false then bcons false (btail ξ) else ξ) = ξ
-    cases h0 : ξ 0 <;> simp [← h0, bcons_head_tail]
-  map_mul' g₁ g₂ := by
-    apply Subtype.ext; apply Equiv.ext; intro ξ
-    change (if ξ 0 == false then bcons false (g₁.1 (g₂.1 (btail ξ))) else ξ) = _
-    cases h0 : ξ 0 <;> simp [iotaBitPerm, h0]
+def ι₀ : ↥V →* ↥V := iotaBit false
 /-- The embedding of Thompson's group supported on the right branch. -/
-def ι₁ : ↥V →* ↥V where
-  toFun g := ⟨iotaBitPerm true g.1, isV_iotaBitPerm true g.2⟩
-  map_one' := by
-    apply Subtype.ext; apply Equiv.ext; intro ξ
-    change (if ξ 0 == true then bcons true (btail ξ) else ξ) = ξ
-    cases h0 : ξ 0 <;> simp [← h0, bcons_head_tail]
-  map_mul' g₁ g₂ := by
-    apply Subtype.ext; apply Equiv.ext; intro ξ
-    change (if ξ 0 == true then bcons true (g₁.1 (g₂.1 (btail ξ))) else ξ) = _
-    cases h0 : ξ 0 <;> simp [iotaBitPerm, h0]
+def ι₁ : ↥V →* ↥V := iotaBit true
 lemma iota0_apply (g : ↥V) (ξ : Cantor) :
     (ι₀ g).1 ξ = if ξ 0 == false then bcons false (g.1 (btail ξ)) else ξ := rfl
 lemma iota1_apply (g : ↥V) (ξ : Cantor) :

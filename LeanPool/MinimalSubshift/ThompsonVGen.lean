@@ -7,7 +7,6 @@ module
 
 public import LeanPool.MinimalSubshift.Defs
 public import LeanPool.MinimalSubshift.ThompsonVBase
-public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Data.Fintype.Card
 
 -- Modified by Lean Pool contributors for this port.
@@ -774,115 +773,85 @@ lemma exists_binTree_of_isCompleteCode :
     · obtain ⟨i, hi⟩ := h_has_nil
       exact exists_binTree_of_nil_mem hB i hi
     · push Not at h_has_nil
-      let P₀ : Fin B.length → Bool := fun i => (B[i.1]'i.2).head? == some false
-      let P₁ : Fin B.length → Bool := fun i => (B[i.1]'i.2).head? == some true
+      let headMatches (bit : Bool) (i : Fin B.length) : Bool :=
+        (B[i.1]'i.2).head? == some bit
+      let indices (bit : Bool) := (List.finRange B.length).filter (headMatches bit)
+      let tails (bit : Bool) := (indices bit).map fun i => (B[i.1]'i.2).tail
+      let P₀ := headMatches false
+      let P₁ := headMatches true
+      let L₀ := indices false
+      let L₁ := indices true
+      let B₀ := tails false
+      let B₁ := tails true
       have hP_part : ∀ i : Fin B.length, P₁ i = !P₀ i := by
         intro i
         rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)
-        · cases b <;> simp [P₀, P₁, hBi]
-      let L₀ : List (Fin B.length) := (List.finRange B.length).filter P₀
-      let L₁ : List (Fin B.length) := (List.finRange B.length).filter P₁
-      let B₀ : List (List Bool) := L₀.map fun i => (B[i.1]'i.2).tail
-      let B₁ : List (List Bool) := L₁.map fun i => (B[i.1]'i.2).tail
+        · cases b <;> simp [P₀, P₁, headMatches, hBi]
       have hB_cons : ∀ i : Fin B.length,
           B[i.1]'i.2 = (if P₀ i then false else true) :: (B[i.1]'i.2).tail := by
         intro i
         rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)
-        · cases b <;> simp [P₀, hBi]
-      have hM₀ : ∀ u ∈ B₀, u.length ≤ m := by
+        · cases b <;> simp [P₀, headMatches, hBi]
+      have htailLength (bit : Bool) : ∀ u ∈ tails bit, u.length ≤ m := by
         intro u hu
         obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
         have hlen := hM (B[i.1]'i.2) (List.getElem_mem i.2)
         rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)
         · simp [hBi] at hlen ⊢; omega
-      have hM₁ : ∀ u ∈ B₁, u.length ≤ m := by
-        intro u hu
-        obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
-        have hlen := hM (B[i.1]'i.2) (List.getElem_mem i.2)
-        rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
-        · exact False.elim (h_has_nil i hBi)
-        · simp [hBi] at hlen ⊢; omega
-      have hL₀_nodup : L₀.Nodup := (List.nodup_finRange _).filter _
-      have hL₁_nodup : L₁.Nodup := (List.nodup_finRange _).filter _
-      have hB₀_code : IsCompleteCode B₀ := by
+      have hcode (bit : Bool) : IsCompleteCode (tails bit) := by
         intro η
-        obtain ⟨i, hi, huniq⟩ := hB (bcons false η)
-        have hP₀i : P₀ i = true := by
-          cases hp : P₀ i
-          · rw [hB_cons i, hp] at hi; simp [matchPrefix] at hi
-          · rfl
-        have hi_mem : i ∈ L₀ := List.mem_filter.mpr ⟨List.mem_finRange i, hP₀i⟩
-        obtain ⟨k₀, hk₀_lt, hk₀_eq⟩ := List.getElem_of_mem hi_mem
-        let idx₀ : Fin B₀.length := ⟨k₀, by simp [B₀, hk₀_lt]⟩
-        have hget₀ : B₀[idx₀.1]'idx₀.2 = (B[i.1]'i.2).tail := by simp [B₀, idx₀, hk₀_eq]
-        have hi_tail : matchPrefix (B[i.1]'i.2).tail η ≠ none := by
-          rw [hB_cons i, hP₀i] at hi; simpa [matchPrefix] using hi
-        refine ⟨idx₀, ?_, ?_⟩
-        · change matchPrefix (B₀[idx₀.1]'idx₀.2) η ≠ none
-          rwa [hget₀]
-        · intro k hk
-          change matchPrefix (B₀[k.1]'k.2) η ≠ none at hk
-          have hk_lt : k.1 < L₀.length := by simpa [B₀] using k.2
-          let j := L₀[k.1]'hk_lt
-          have hP₀j : P₀ j = true := (List.mem_filter.mp (List.getElem_mem hk_lt)).2
-          have hget_k : B₀[k.1]'k.2 = (B[j.1]'j.2).tail := by simp [B₀, j]
-          rw [hget_k] at hk
-          have hj_match : matchPrefix (B[j.1]'j.2) (bcons false η) ≠ none := by
-            rw [hB_cons j, hP₀j]; simpa [matchPrefix] using hk
-          have hji : j = i := huniq j hj_match
-          have hk_eq : k.1 = k₀ :=
-            (List.Nodup.getElem_inj_iff hL₀_nodup).mp (hji.trans hk₀_eq.symm)
-          exact Fin.ext hk_eq
-      have hB₁_code : IsCompleteCode B₁ := by
-        intro η
-        obtain ⟨i, hi, huniq⟩ := hB (bcons true η)
-        have hP₀i : P₀ i = false := by
-          cases hp : P₀ i
-          · rfl
-          · rw [hB_cons i, hp] at hi; simp [matchPrefix] at hi
-        have hP₁i : P₁ i = true := by rw [hP_part, hP₀i]; rfl
-        have hi_mem : i ∈ L₁ := List.mem_filter.mpr ⟨List.mem_finRange i, hP₁i⟩
-        obtain ⟨k₁, hk₁_lt, hk₁_eq⟩ := List.getElem_of_mem hi_mem
-        let idx₁ : Fin B₁.length := ⟨k₁, by simp [B₁, hk₁_lt]⟩
-        have hget₁ : B₁[idx₁.1]'idx₁.2 = (B[i.1]'i.2).tail := by simp [B₁, idx₁, hk₁_eq]
-        have hi_tail : matchPrefix (B[i.1]'i.2).tail η ≠ none := by
-          rw [hB_cons i, hP₀i] at hi; simpa [matchPrefix] using hi
-        refine ⟨idx₁, ?_, ?_⟩
-        · change matchPrefix (B₁[idx₁.1]'idx₁.2) η ≠ none
-          rwa [hget₁]
-        · intro k hk
-          change matchPrefix (B₁[k.1]'k.2) η ≠ none at hk
-          have hk_lt : k.1 < L₁.length := by simpa [B₁] using k.2
-          let j := L₁[k.1]'hk_lt
-          have hP₁j : P₁ j = true := (List.mem_filter.mp (List.getElem_mem hk_lt)).2
-          have hP₀j : P₀ j = false := by
-            cases hb : P₀ j
-            · rfl
-            · have hpj := hP_part j
-              rw [hP₁j, hb] at hpj
-              cases hpj
-          have hget_k : B₁[k.1]'k.2 = (B[j.1]'j.2).tail := by simp [B₁, j]
-          rw [hget_k] at hk
-          have hj_match : matchPrefix (B[j.1]'j.2) (bcons true η) ≠ none := by
-            rw [hB_cons j, hP₀j]; simpa [matchPrefix] using hk
-          have hji : j = i := huniq j hj_match
-          have hk_eq : k.1 = k₁ :=
-            (List.Nodup.getElem_inj_iff hL₁_nodup).mp (hji.trans hk₁_eq.symm)
-          exact Fin.ext hk_eq
-      obtain ⟨t₀, e₀, ht₀⟩ := ih B₀ hM₀ hB₀_code
-      obtain ⟨t₁, e₁, ht₁⟩ := ih B₁ hM₁ hB₁_code
+        have hcons (i : Fin B.length) (hi : headMatches bit i = true) :
+            B[i.1]'i.2 = bit :: (B[i.1]'i.2).tail := by
+          have hhead : (B[i.1]'i.2).head? = some bit := beq_iff_eq.mp hi
+          exact (List.cons_head?_tail (by rw [hhead]; simp)).symm
+        obtain ⟨i, hi, huniq⟩ := hB (bcons bit η)
+        have hP : headMatches bit i = true := by
+          rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
+          · exact False.elim (h_has_nil i hBi)
+          · by_cases heq : bit = b
+            · simp [headMatches, hBi, heq]
+            · simp [hBi, matchPrefix, heq] at hi
+        have hi_mem : i ∈ indices bit := List.mem_filter.mpr ⟨List.mem_finRange i, hP⟩
+        obtain ⟨k, hk_lt, hk_eq⟩ := List.getElem_of_mem hi_mem
+        let index : Fin (tails bit).length := ⟨k, by simp [tails, hk_lt]⟩
+        refine ⟨index, ?_, ?_⟩
+        · change matchPrefix ((tails bit)[index.1]'index.2) η ≠ none
+          have hget : (tails bit)[index.1]'index.2 = (B[i.1]'i.2).tail := by
+            simp [tails, index, hk_eq]
+          rw [hget]
+          rw [hcons i hP] at hi
+          simpa [matchPrefix] using hi
+        · intro j hj
+          change matchPrefix ((tails bit)[j.1]'j.2) η ≠ none at hj
+          have hj_lt : j.1 < (indices bit).length := by simpa [tails] using j.2
+          let original := (indices bit)[j.1]'hj_lt
+          have hPj : headMatches bit original = true :=
+            (List.mem_filter.mp (List.getElem_mem hj_lt)).2
+          have hget : (tails bit)[j.1]'j.2 = (B[original.1]'original.2).tail := by
+            simp [tails, original]
+          rw [hget] at hj
+          have hmatch : matchPrefix (B[original.1]'original.2) (bcons bit η) ≠ none := by
+            rw [hcons original hPj]
+            simpa [matchPrefix] using hj
+          have hnodup : (indices bit).Nodup := (List.nodup_finRange _).filter _
+          exact Fin.ext ((List.Nodup.getElem_inj_iff hnodup).mp ((huniq original hmatch).trans
+            hk_eq.symm))
+      obtain ⟨t₀, e₀, ht₀⟩ := ih B₀ (htailLength false) (hcode false)
+      obtain ⟨t₁, e₁, ht₁⟩ := ih B₁ (htailLength true) (hcode true)
       classical
       let f₀ : ∀ (i : Fin B.length), P₀ i = true → Fin B₀.length := fun i h =>
         let hmem : i ∈ L₀ := List.mem_filter.mpr ⟨List.mem_finRange i, h⟩
         ⟨Classical.choose (List.getElem_of_mem hmem),
-          by simp [B₀, (Classical.choose_spec (List.getElem_of_mem hmem)).1]⟩
+          by simpa only [B₀, tails, List.length_map] using
+            (Classical.choose_spec (List.getElem_of_mem hmem)).1⟩
       let f₁ : ∀ (i : Fin B.length), P₁ i = true → Fin B₁.length := fun i h =>
         let hmem : i ∈ L₁ := List.mem_filter.mpr ⟨List.mem_finRange i, h⟩
         ⟨Classical.choose (List.getElem_of_mem hmem),
-          by simp [B₁, (Classical.choose_spec (List.getElem_of_mem hmem)).1]⟩
+          by simpa only [B₁, tails, List.length_map] using
+            (Classical.choose_spec (List.getElem_of_mem hmem)).1⟩
       let f : Fin B.length → Fin (BinTree.node t₀ t₁).leaves.length := fun i =>
         if h : P₀ i = true then
           ⟨(e₀ (f₀ i h)).1, by simp [BinTree.leaves]; omega⟩
@@ -1030,29 +999,6 @@ lemma fg_V : Group.FG ↥V := by
   rw [Group.fg_iff]
   exact ⟨thompsonGeneratorSet, closure_SV_eq_top, List.finite_toSet thompsonGenerators⟩
 
-instance countable_V : Countable ↥V := by
-  obtain ⟨S, hcl, hfin⟩ := Group.fg_iff.mp fg_V
-  classical
-  let F : Finset ↥V := hfin.toFinset
-  let f : Fin F.card → ↥V := fun i => (F.equivFin.symm i).1
-  let φ : FreeGroup (Fin F.card) →* ↥V := FreeGroup.lift f
-  have hsurj : Function.Surjective φ := by
-    intro g
-    have hg : g ∈ (⊤ : Subgroup ↥V) := trivial
-    rw [← hcl] at hg
-    refine Subgroup.closure_induction (fun s hs => ?_) ⟨1, map_one φ⟩
-      (fun _ _ _ _ ⟨w₁, hw₁⟩ ⟨w₂, hw₂⟩ => ⟨w₁ * w₂, by rw [map_mul, hw₁, hw₂]⟩)
-      (fun _ _ ⟨w, hw⟩ => ⟨w⁻¹, by rw [map_inv, hw]⟩) hg
-    have hsF : s ∈ F := hfin.mem_toFinset.mpr hs
-    let idx : Fin F.card := F.equivFin ⟨s, hsF⟩
-    refine ⟨FreeGroup.of idx, ?_⟩
-    simp [φ, f, idx]
-  have hsurj_mk :
-      Function.Surjective (FreeGroup.mk : List (Fin F.card × Bool) → FreeGroup (Fin F.card)) :=
-    Quot.exists_rep
-  have : Countable (FreeGroup (Fin F.card)) := hsurj_mk.countable
-  exact hsurj.countable
-
 /-!
 ### Part 2: Stabilizer (Le, Lemma 2(3)) and Normal Closure (Upstream `ThompsonVGen.lean`)
 -/
@@ -1084,138 +1030,71 @@ lemma iota1_mem_H0 (g : ↥V) : ι₁ g ∈ H₀ := by
   rw [iota1_apply]
   cases h0 : η 0 <;> simp [h0]
 
+private lemma rebuildFirstBit (h : ↥V) (hh : h ∈ H₀) (ξ : Cantor) :
+    bcons (ξ 0) (btail (h.1 ξ)) = h.1 ξ := by
+  rw [← mem_H0_iff.mp hh ξ, bcons_head_tail]
+
+private def restrictFirstBitPerm (h : ↥V) (hh : h ∈ H₀) (bit : Bool) : Equiv.Perm Cantor where
+  toFun η := btail (h.1 (bcons bit η))
+  invFun η := btail (h⁻¹.1 (bcons bit η))
+  left_inv η := by
+    change btail (h⁻¹.1 (bcons bit (btail (h.1 (bcons bit η))))) = η
+    have rebuild := rebuildFirstBit h hh (bcons bit η)
+    rw [bcons_zero] at rebuild
+    rw [rebuild, V_inv_apply_self, btail_bcons]
+  right_inv η := by
+    change btail (h.1 (bcons bit (btail (h⁻¹.1 (bcons bit η))))) = η
+    have rebuild := rebuildFirstBit h⁻¹ (H₀.inv_mem hh) (bcons bit η)
+    rw [bcons_zero] at rebuild
+    rw [rebuild, V_apply_inv_self, btail_bcons]
+
+private def restrictFirstBit (h : ↥V) (hh : h ∈ H₀) (bit : Bool) : ↥V :=
+  ⟨restrictFirstBitPerm h hh bit, by
+    obtain ⟨N, hN⟩ := h.2
+    refine ⟨N, fun w hw => ?_⟩
+    obtain ⟨v, hv⟩ := isV_at_mono (Nat.le_succ N) hN (bit :: w) (by simp [hw])
+    cases v with
+    | nil =>
+      exfalso
+      have heq := congrFun (hv (fun _ => !bit)) 0
+      rw [mem_H0_iff.mp hh _] at heq
+      change bit = !bit at heq
+      cases bit <;> simp at heq
+    | cons b tail =>
+      refine ⟨tail, fun η => ?_⟩
+      change btail (h.1 (prepend (bit :: w) η)) = prepend tail η
+      rw [hv η]
+      rfl⟩
+
 /-- The cylinder stabilizer is generated by the two copies of the generators of `V`
 acting on the first-level cylinders (Le, Lemma 2(3)). -/
 theorem mem_H0_iff_mem_closure_S_H0 (h : ↥V) :
     h ∈ H₀ ↔ h ∈ Subgroup.closure stabilizerGeneratorSet := by
   constructor
   · intro hh
-    have hh_fn : ∀ η : Cantor, (h.1 η) 0 = η 0 := mem_H0_iff.mp hh
-    have hh_inv : ∀ η : Cantor, (h⁻¹.1 η) 0 = η 0 := mem_H0_iff.mp (H₀.inv_mem hh)
-    let g₀_perm : Equiv.Perm Cantor := {
-      toFun := fun η => btail (h.1 (bcons false η))
-      invFun := fun η => btail (h⁻¹.1 (bcons false η))
-      left_inv := fun η => by
-        have h0 : (h.1 (bcons false η)) 0 = false := hh_fn (bcons false η)
-        have hcons : bcons false (btail (h.1 (bcons false η))) = h.1 (bcons false η) := by
-          have := bcons_head_tail (h.1 (bcons false η))
-          rwa [h0] at this
-        dsimp only
-        rw [hcons, V_inv_apply_self, btail_bcons]
-      right_inv := fun η => by
-        have h0 : (h⁻¹.1 (bcons false η)) 0 = false := hh_inv (bcons false η)
-        have hcons : bcons false (btail (h⁻¹.1 (bcons false η))) = h⁻¹.1 (bcons false η) := by
-          have := bcons_head_tail (h⁻¹.1 (bcons false η))
-          rwa [h0] at this
-        dsimp only
-        rw [hcons, V_apply_inv_self, btail_bcons]
-    }
-    have hg₀_V : IsV g₀_perm := by
-      obtain ⟨N, hN⟩ := h.2
-      refine ⟨N, fun w hw => ?_⟩
-      obtain ⟨v, hv⟩ := isV_at_mono (Nat.le_succ N) hN (false :: w) (by simp [hw])
-      cases v with
-      | nil =>
-        exfalso
-        have h1 := congrFun (hv (fun _ => true)) 0
-        have hlhs : (h.1 (prepend (false :: w) (fun _ => true))) 0 = false :=
-          hh_fn (prepend (false :: w) (fun _ => true))
-        rw [hlhs] at h1
-        exact Bool.false_ne_true h1
-      | cons b v' =>
-        refine ⟨v', fun η => ?_⟩
-        change btail (h.1 (prepend (false :: w) η)) = prepend v' η
-        rw [hv η]
-        rfl
-    let g₁_perm : Equiv.Perm Cantor := {
-      toFun := fun η => btail (h.1 (bcons true η))
-      invFun := fun η => btail (h⁻¹.1 (bcons true η))
-      left_inv := fun η => by
-        have h0 : (h.1 (bcons true η)) 0 = true := hh_fn (bcons true η)
-        have hcons : bcons true (btail (h.1 (bcons true η))) = h.1 (bcons true η) := by
-          have := bcons_head_tail (h.1 (bcons true η))
-          rwa [h0] at this
-        dsimp only
-        rw [hcons, V_inv_apply_self, btail_bcons]
-      right_inv := fun η => by
-        have h0 : (h⁻¹.1 (bcons true η)) 0 = true := hh_inv (bcons true η)
-        have hcons : bcons true (btail (h⁻¹.1 (bcons true η))) = h⁻¹.1 (bcons true η) := by
-          have := bcons_head_tail (h⁻¹.1 (bcons true η))
-          rwa [h0] at this
-        dsimp only
-        rw [hcons, V_apply_inv_self, btail_bcons]
-    }
-    have hg₁_V : IsV g₁_perm := by
-      obtain ⟨N, hN⟩ := h.2
-      refine ⟨N, fun w hw => ?_⟩
-      obtain ⟨v, hv⟩ := isV_at_mono (Nat.le_succ N) hN (true :: w) (by simp [hw])
-      cases v with
-      | nil =>
-        exfalso
-        have h1 := congrFun (hv (fun _ => false)) 0
-        have hlhs : (h.1 (prepend (true :: w) (fun _ => false))) 0 = true :=
-          hh_fn (prepend (true :: w) (fun _ => false))
-        rw [hlhs] at h1
-        exact Bool.false_ne_true h1.symm
-      | cons b v' =>
-        refine ⟨v', fun η => ?_⟩
-        change btail (h.1 (prepend (true :: w) η)) = prepend v' η
-        rw [hv η]
-        rfl
-    let g₀ : ↥V := ⟨g₀_perm, hg₀_V⟩
-    let g₁ : ↥V := ⟨g₁_perm, hg₁_V⟩
+    let g₀ := restrictFirstBit h hh false
+    let g₁ := restrictFirstBit h hh true
     have hh_eq : h = ι₀ g₀ * ι₁ g₁ := by
       apply Subtype.ext; apply Equiv.ext; intro ξ
       rw [V_mul_apply, iota0_apply, iota1_apply]
-      cases h0 : ξ 0
-      · have hξ : bcons false (btail ξ) = ξ := by
-          have := bcons_head_tail ξ; rwa [h0] at this
-        have hbit : (h.1 ξ) 0 = false := (hh_fn ξ).trans h0
-        have heval : (if (if false == true then bcons true (g₁.1 (btail ξ)) else ξ) 0 == false
-            then bcons false (g₀.1 (btail
-              (if false == true then bcons true (g₁.1 (btail ξ)) else ξ)))
-            else if false == true then bcons true (g₁.1 (btail ξ)) else ξ) =
-            bcons false (btail (h.1 (bcons false (btail ξ)))) := by
-          simp [h0, g₀, g₀_perm]
-        rw [heval, hξ]
-        have := bcons_head_tail (h.1 ξ)
-        rw [hbit] at this
-        exact this.symm
-      · have hξ : bcons true (btail ξ) = ξ := by
-          have := bcons_head_tail ξ; rwa [h0] at this
-        have hbit : (h.1 ξ) 0 = true := (hh_fn ξ).trans h0
-        have heval : (if (if true == true then bcons true (g₁.1 (btail ξ)) else ξ) 0 == false
-            then bcons false (g₀.1 (btail
-              (if true == true then bcons true (g₁.1 (btail ξ)) else ξ)))
-            else if true == true then bcons true (g₁.1 (btail ξ)) else ξ) =
-            bcons true (btail (h.1 (bcons true (btail ξ)))) := by
-          simp [g₁, g₁_perm]
-        rw [heval, hξ]
-        have := bcons_head_tail (h.1 ξ)
-        rw [hbit] at this
-        exact this.symm
-    have hiota0_mem : ∀ g : ↥V, ι₀ g ∈ Subgroup.closure stabilizerGeneratorSet := by
-      intro g
+      have hrestrict : bcons (ξ 0) ((restrictFirstBit h hh (ξ 0)).1 (btail ξ)) = h.1 ξ := by
+        change bcons (ξ 0) (btail (h.1 (bcons (ξ 0) (btail ξ)))) = h.1 ξ
+        rw [bcons_head_tail, rebuildFirstBit h hh ξ]
+      cases h0 : ξ 0 <;> simpa [h0, g₀, g₁] using hrestrict.symm
+    have hiota_mem (bit : Bool) (g : ↥V) :
+        iotaBit bit g ∈ Subgroup.closure stabilizerGeneratorSet := by
       have hg_top : g ∈ Subgroup.closure thompsonGeneratorSet := by rw [closure_SV_eq_top]; trivial
       have hle : Subgroup.closure thompsonGeneratorSet ≤
-          (Subgroup.closure stabilizerGeneratorSet).comap ι₀ := by
+          (Subgroup.closure stabilizerGeneratorSet).comap (iotaBit bit) := by
         rw [Subgroup.closure_le]
         intro s hs
         apply Subgroup.subset_closure
-        exact List.mem_append_left _ (List.mem_map_of_mem hs)
-      exact hle hg_top
-    have hiota1_mem : ∀ g : ↥V, ι₁ g ∈ Subgroup.closure stabilizerGeneratorSet := by
-      intro g
-      have hg_top : g ∈ Subgroup.closure thompsonGeneratorSet := by rw [closure_SV_eq_top]; trivial
-      have hle : Subgroup.closure thompsonGeneratorSet ≤
-          (Subgroup.closure stabilizerGeneratorSet).comap ι₁ := by
-        rw [Subgroup.closure_le]
-        intro s hs
-        apply Subgroup.subset_closure
-        exact List.mem_append_right _ (List.mem_map_of_mem hs)
+        cases bit
+        · exact List.mem_append_left _ (List.mem_map_of_mem hs)
+        · exact List.mem_append_right _ (List.mem_map_of_mem hs)
       exact hle hg_top
     rw [hh_eq]
-    exact mul_mem (hiota0_mem g₀) (hiota1_mem g₁)
+    exact mul_mem (hiota_mem false g₀) (hiota_mem true g₁)
   · have hle : Subgroup.closure stabilizerGeneratorSet ≤ H₀ := by
       rw [Subgroup.closure_le]
       intro h hh

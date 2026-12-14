@@ -24,6 +24,27 @@ namespace MinimalSubshift
 def shiftLeft {G A : Type*} [Group G] (g : G) (x : G → A) : G → A :=
   fun h => x (g⁻¹ * h)
 
+lemma shiftLeft_one {H A : Type*} [Group H] (x : H → A) :
+    shiftLeft (1 : H) x = x := by
+  funext h
+  simp [shiftLeft]
+
+lemma shiftLeft_mul {H A : Type*} [Group H] (g₁ g₂ : H) (x : H → A) :
+    shiftLeft (g₁ * g₂) x = shiftLeft g₁ (shiftLeft g₂ x) := by
+  funext h
+  simp [shiftLeft, mul_assoc]
+
+/-- Right invariance under generators implies right invariance under their subgroup. -/
+lemma apply_mul_eq_of_mem_closure {G A : Type*} [Group G] (x : G → A) {S : Set G}
+    (hgen : ∀ s ∈ S, ∀ g, x (g * s) = x g) {s : G} (hs : s ∈ Subgroup.closure S) :
+    ∀ g, x (g * s) = x g := by
+  refine Subgroup.closure_induction hgen (fun g => by simp) ?_ ?_ hs
+  · intro a b _ _ ha hb g
+    rw [← mul_assoc, hb (g * a), ha g]
+  · intro a _ ha g
+    have h := ha (g * a⁻¹)
+    rwa [inv_mul_cancel_right, eq_comm] at h
+
 /-- For a finite support `F : Finset G` and an `F`-pattern `p : F → A`, the cylinder set
 `C_p = {x ∈ A^G : x|_F = p}` (`arXiv:2507.05474v2`, §2.2, equation (2.5), PDF p. 8). -/
 def cylinder {G A : Type*} (F : Finset G) (p : F → A) : Set (G → A) :=

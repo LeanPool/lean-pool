@@ -20,16 +20,6 @@ namespace MinimalSubshift
 
 /-! ### Part 1: General SFT Subshift & Dense-Orbit Minimality Equivalence -/
 
-lemma shiftLeft_one {H A : Type*} [Group H] (x : H → A) :
-    shiftLeft (1 : H) x = x := by
-  funext h
-  simp [shiftLeft]
-
-lemma shiftLeft_mul {H A : Type*} [Group H] (g₁ g₂ : H) (x : H → A) :
-    shiftLeft (g₁ * g₂) x = shiftLeft g₁ (shiftLeft g₂ x) := by
-  funext h
-  simp [shiftLeft, mul_assoc]
-
 lemma continuous_shiftLeft {H A : Type*} [Group H] [TopologicalSpace A] (g : H) :
     Continuous (shiftLeft g : (H → A) → (H → A)) :=
   continuous_pi fun h => continuous_apply (g⁻¹ * h)
@@ -119,18 +109,8 @@ theorem mem_X_K_iff (y : ↥K → Bool) :
     have hy_N1 : ∀ (k n : ↥K), evalOne n = 1 → y (k * n) = y k := by
       intro k n hn
       have hn_cl := mem_closure_S_N1List_of_evalOne_eq_one hn
-      revert k
-      refine Subgroup.closure_induction
-        (fun m hm k => by
-          have := (hv k).1 m hm
-          simpa using this)
-        (fun k => by simp)
-        (fun m₁ m₂ _ _ ih₁ ih₂ k => by rw [← mul_assoc, ih₂ (k * m₁), ih₁ k])
-        (fun m _ ih k => by
-          have := ih (k * m⁻¹)
-          rw [inv_mul_cancel_right] at this
-          exact this.symm)
-        hn_cl
+      exact apply_mul_eq_of_mem_closure y (fun m hm a => by
+        simpa using (hv a).1 m hm) hn_cl k
     have hy_fact : ∀ k : ↥K, y k = y (secK (evalOne k)) := by
       intro k
       let n : ↥K := (secK (evalOne k))⁻¹ * k

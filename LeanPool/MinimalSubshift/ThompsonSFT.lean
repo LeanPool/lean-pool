@@ -153,12 +153,9 @@ lemma IsClopenCyl.image_V (g : ↥V) {U : Set Cantor} (hU : IsClopenCyl U) :
 
 /-! ### Part 2: Transitivity of `V` on Clopen Partitions (Le, Lemma 2(1)–(2)) -/
 
-/-- Distinct indices of a list have distinct entries. -/
-def ListElemInj {α : Type*} (L : List α) : Prop :=
-  ∀ (i j : ℕ) (hi : i < L.length) (hj : j < L.length), L[i]'hi = L[j]'hj → i = j
-
-lemma listElemInj_of_isCompleteCode {A : List (List Bool)} (hA : IsCompleteCode A) :
-    ListElemInj A := by
+private lemma nodup_of_isCompleteCode {A : List (List Bool)} (hA : IsCompleteCode A) :
+    A.Nodup := by
+  apply List.nodup_iff_eq_of_getElem_eq.mpr
   intro i j hi hj hij
   let fi : Fin A.length := ⟨i, hi⟩
   let fj : Fin A.length := ⟨j, hj⟩
@@ -170,76 +167,8 @@ lemma listElemInj_of_isCompleteCode {A : List (List Bool)} (hA : IsCompleteCode 
     exact hmi
   exact congrArg Fin.val ((hA ξ).unique hmi hmj)
 
-lemma listElemInj_cons_iff {α : Type*} {a : α} {tl : List α} :
-    ListElemInj (a :: tl) ↔ a ∉ tl ∧ ListElemInj tl := by
-  constructor
-  · intro h
-    refine ⟨?_, ?_⟩
-    · intro hmem
-      obtain ⟨k, hk_lt, hk_eq⟩ := List.getElem_of_mem hmem
-      have h0k := h 0 (k + 1) (by simp) (by simp [hk_lt]) (by simp [hk_eq])
-      omega
-    · intro i j hi hj hij
-      have hsucc := h (i + 1) (j + 1) (by simp [hi]) (by simp [hj]) (by simpa using hij)
-      omega
-  · rintro ⟨hnot, htl⟩ i j hi hj hij
-    cases i with
-    | zero =>
-      cases j with
-      | zero => rfl
-      | succ jm =>
-        exfalso
-        simp only [List.getElem_cons_zero, List.getElem_cons_succ] at hij
-        exact hnot (hij ▸ List.getElem_mem _)
-    | succ im =>
-      cases j with
-      | zero =>
-        exfalso
-        simp only [List.getElem_cons_succ, List.getElem_cons_zero] at hij
-        exact hnot (hij.symm ▸ List.getElem_mem _)
-      | succ jm =>
-        simp only [List.getElem_cons_succ] at hij
-        have heq := htl im jm (Nat.lt_of_succ_lt_succ hi) (Nat.lt_of_succ_lt_succ hj) hij
-        omega
-
-lemma listElemInj_filter {α : Type*} {L : List α} (hL : ListElemInj L) (P : α → Bool) :
-    ListElemInj (L.filter P) := by
-  induction L with
-  | nil => intro i _ hi; simp at hi
-  | cons a tl ih =>
-    obtain ⟨hnot, htl⟩ := listElemInj_cons_iff.mp hL
-    simp only [List.filter_cons]
-    cases P a
-    · exact ih htl
-    · simp only [↓reduceIte, listElemInj_cons_iff]
-      exact ⟨fun hm => hnot (List.mem_of_mem_filter hm), ih htl⟩
-
-lemma listElemInj_append {α : Type*} {L₁ L₂ : List α} (h₁ : ListElemInj L₁) (h₂ : ListElemInj L₂)
-    (hdisj : ∀ x, x ∈ L₁ → x ∉ L₂) :
-    ListElemInj (L₁ ++ L₂) := by
-  intro i j hi hj hij
-  by_cases hi1 : i < L₁.length
-  · by_cases hj1 : j < L₁.length
-    · rw [List.getElem_append_left hi1, List.getElem_append_left hj1] at hij
-      exact h₁ i j hi1 hj1 hij
-    · exfalso
-      have hj_ge : L₁.length ≤ j := Nat.le_of_not_lt hj1
-      rw [List.getElem_append_left hi1, List.getElem_append_right hj_ge] at hij
-      exact hdisj (L₁[i]'hi1) (List.getElem_mem hi1) (hij ▸ List.getElem_mem _)
-  · have hi_ge : L₁.length ≤ i := Nat.le_of_not_lt hi1
-    by_cases hj1 : j < L₁.length
-    · exfalso
-      rw [List.getElem_append_right hi_ge, List.getElem_append_left hj1] at hij
-      exact hdisj (L₁[j]'hj1) (List.getElem_mem hj1) (hij.symm ▸ List.getElem_mem _)
-    · have hj_ge : L₁.length ≤ j := Nat.le_of_not_lt hj1
-      rw [List.getElem_append_right hi_ge, List.getElem_append_right hj_ge] at hij
-      have hi_lt : i - L₁.length < L₂.length := by simp at hi; omega
-      have hj_lt : j - L₁.length < L₂.length := by simp at hj; omega
-      have := h₂ (i - L₁.length) (j - L₁.length) hi_lt hj_lt hij
-      omega
-
-lemma isCompleteCode_of_elemInj_iff {A B : List (List Bool)} (hA : IsCompleteCode A)
-    (hBinj : ListElemInj B) (hmem : ∀ w, w ∈ B ↔ w ∈ A) :
+private lemma isCompleteCode_of_nodup_of_mem_iff {A B : List (List Bool)} (hA : IsCompleteCode A)
+    (hB_nodup : B.Nodup) (hmem : ∀ w, w ∈ B ↔ w ∈ A) :
     IsCompleteCode B := by
   intro ξ
   obtain ⟨iA, hiA, huniqA⟩ := hA ξ
@@ -258,7 +187,35 @@ lemma isCompleteCode_of_elemInj_iff {A B : List (List Bool)} (hA : IsCompleteCod
     have hB_eq : B[j.1]'j.2 = B[k]'hk_lt := by
       rw [← hi₁_eq, hk_eq]
       exact getElem_congr_idx A hi₁_val hi₁_lt iA.2
-    exact Fin.ext (hBinj j.1 k j.2 hk_lt hB_eq)
+    exact Fin.ext (hB_nodup.eq_of_getElem_eq j.2 hk_lt hB_eq)
+
+private theorem image_cyl_eq_of_filter {T : List (List Bool)} (hT : IsCompleteCode T)
+    {U : Set Cantor} {keep : List Bool → Bool}
+    (hkeep : ∀ w ∈ T, ∀ η : Cantor, prepend w η ∈ U ↔ keep w = true)
+    (g : ↥V) (wordPrefix : List Bool) (tree : BinTree)
+    (hlen : tree.leaves.length = (T.filter keep).length)
+    (hmap : ∀ (i : ℕ) (hi : i < tree.leaves.length) (η : Cantor),
+      g.1 (prepend wordPrefix (prepend (tree.leaves[i]'hi) η)) =
+        prepend ((T.filter keep)[i]'(hlen ▸ hi)) η) :
+    g.1 '' cyl wordPrefix = U := by
+  ext ζ
+  constructor
+  · rintro ⟨_, ⟨η, rfl⟩, rfl⟩
+    obtain ⟨i, hi, _⟩ := isCompleteCode_leaves tree η
+    obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hi
+    rw [← hθ, hmap]
+    have hi_filter : i.1 < (T.filter keep).length := hlen ▸ i.2
+    obtain ⟨hw, hkw⟩ := List.mem_filter.mp (List.getElem_mem hi_filter)
+    exact (hkeep _ hw θ).mpr hkw
+  · intro hζ
+    obtain ⟨i, hi, _⟩ := hT ζ
+    obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
+    have hmem : (T[i.1]'i.2) ∈ T.filter keep := by
+      exact List.mem_filter.mpr ⟨List.getElem_mem i.2, (hkeep _ (List.getElem_mem i.2) θ).mp hζ⟩
+    obtain ⟨j, hj, hji⟩ := List.getElem_of_mem hmem
+    have hj_tree : j < tree.leaves.length := hlen.symm ▸ hj
+    refine ⟨prepend wordPrefix (prepend (tree.leaves[j]'hj_tree) θ), ⟨_, rfl⟩, ?_⟩
+    rw [hmap, hji]
 
 /-- `V` acts transitively on proper nonempty clopen sets (Le, Lemma 2(1)). -/
 theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
@@ -268,7 +225,7 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
   classical
   let T := (fullTree N).leaves
   have hT_code : IsCompleteCode T := isCompleteCode_leaves (fullTree N)
-  have hT_inj : ListElemInj T := listElemInj_of_isCompleteCode hT_code
+  have hT_nodup : T.Nodup := nodup_of_isCompleteCode hT_code
   let inU : List Bool → Bool := fun w => decide (prepend w (fun _ => false) ∈ U)
   have hinU_iff : ∀ w ∈ T, ∀ η : Cantor, prepend w η ∈ U ↔ inU w = true := by
     intro w hw η
@@ -299,8 +256,9 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
       List.mem_filter.mpr ⟨List.getElem_mem i.2, by simp [hfalse]⟩
     exact List.length_pos_of_mem hmem
   let B := L₁ ++ L₂
-  have hB_inj : ListElemInj B := by
-    apply listElemInj_append (listElemInj_filter hT_inj _) (listElemInj_filter hT_inj _)
+  have hB_nodup : B.Nodup := by
+    apply (hT_nodup.filter _).append (hT_nodup.filter _)
+    apply List.disjoint_left.mpr
     intro w hw₁ hw₂
     have h1 := (List.mem_filter.mp hw₁).2
     have h2 := (List.mem_filter.mp hw₂).2
@@ -309,7 +267,7 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
     intro w
     simp only [B, L₁, L₂, List.mem_append, List.mem_filter]
     cases inU w <;> simp
-  have hB_code : IsCompleteCode B := isCompleteCode_of_elemInj_iff hT_code hB_inj hB_mem
+  have hB_code : IsCompleteCode B := isCompleteCode_of_nodup_of_mem_iff hT_code hB_nodup hB_mem
   let rc₁ := rightCombTree L₁.length
   let rc₂ := rightCombTree L₂.length
   have hrc₁ : rc₁.leaves.length = L₁.length := rightCombTree_leaves_length hL₁_pos
@@ -322,69 +280,17 @@ theorem exists_V_image_cyl_false {U : Set Cantor} (hU : IsClopenCyl U)
     ⟨mkV domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len,
      mkV_prepend domTree.leaves B (isCompleteCode_leaves domTree) hB_code hdom_len⟩
   obtain ⟨g, hg⟩ := hex_g
-  refine ⟨g, ?_⟩
-  ext ζ
-  constructor
-  · rintro ⟨ξ, ⟨η, rfl⟩, rfl⟩
-    obtain ⟨j, hj, _⟩ := isCompleteCode_leaves rc₁ η
-    obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hj
-    have hj_lt_L₁ : j.1 < L₁.length := hrc₁ ▸ j.2
-    have hj_dom : j.1 < domTree.leaves.length := by
-      simp [domTree, BinTree.leaves, hrc₁]; omega
-    have hdom_idx : domTree.leaves[j.1]'hj_dom = false :: (rc₁.leaves[j.1]'j.2) :=
-      BinTree.getElem_leaves_node_left rc₁ rc₂ j.2 hj_dom
-    have hB_idx : B[j.1]'(hdom_len ▸ hj_dom) = L₁[j.1]'hj_lt_L₁ :=
-      List.getElem_append_left hj_lt_L₁
-    have hpre : prepend [false] η = prepend (domTree.leaves[j.1]'hj_dom) θ := by
-      rw [hdom_idx, ← hθ]; rfl
-    rw [hpre, hg j.1 hj_dom θ, hB_idx]
-    obtain ⟨hmem_T, hin⟩ := List.mem_filter.mp (List.getElem_mem hj_lt_L₁)
-    exact (hinU_iff _ hmem_T θ).mpr hin
-  · intro hζ
-    obtain ⟨i, hi, _⟩ := hT_code ζ
-    obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-    have hin : inU (T[i.1]'i.2) = true := (hinU_iff _ (List.getElem_mem i.2) θ).mp hζ
-    have hmem_L₁ : (T[i.1]'i.2) ∈ L₁ := List.mem_filter.mpr ⟨List.getElem_mem i.2, hin⟩
-    obtain ⟨k, hk_lt, hk_eq⟩ := List.getElem_of_mem hmem_L₁
-    have hk_rc : k < rc₁.leaves.length := hrc₁.symm ▸ hk_lt
-    have hk_dom : k < domTree.leaves.length := by
-      simp [domTree, BinTree.leaves, hrc₁]; omega
-    have hdom_idx : domTree.leaves[k]'hk_dom = false :: (rc₁.leaves[k]'hk_rc) :=
-      BinTree.getElem_leaves_node_left rc₁ rc₂ hk_rc hk_dom
-    have hB_idx : B[k]'(hdom_len ▸ hk_dom) = T[i.1]'i.2 := by
-      rw [List.getElem_append_left hk_lt, hk_eq]
-    refine ⟨prepend (domTree.leaves[k]'hk_dom) θ, ?_, ?_⟩
-    · rw [hdom_idx]
-      exact ⟨prepend (rc₁.leaves[k]'hk_rc) θ, rfl⟩
-    · rw [hg k hk_dom θ, hB_idx]
-
-private theorem image_cyl_eq_of_filter {T : List (List Bool)} (hT : IsCompleteCode T)
-    {U : Set Cantor} {keep : List Bool → Bool}
-    (hkeep : ∀ w ∈ T, ∀ η : Cantor, prepend w η ∈ U ↔ keep w = true)
-    (g : ↥V) (wordPrefix : List Bool) (tree : BinTree)
-    (hlen : tree.leaves.length = (T.filter keep).length)
-    (hmap : ∀ (i : ℕ) (hi : i < tree.leaves.length) (η : Cantor),
-      g.1 (prepend wordPrefix (prepend (tree.leaves[i]'hi) η)) =
-        prepend ((T.filter keep)[i]'(hlen ▸ hi)) η) :
-    g.1 '' cyl wordPrefix = U := by
-  ext ζ
-  constructor
-  · rintro ⟨_, ⟨η, rfl⟩, rfl⟩
-    obtain ⟨i, hi, _⟩ := isCompleteCode_leaves tree η
-    obtain ⟨θ, hθ⟩ := matchPrefix_ne_none_iff.mp hi
-    rw [← hθ, hmap]
-    have hi_filter : i.1 < (T.filter keep).length := hlen ▸ i.2
-    obtain ⟨hw, hkw⟩ := List.mem_filter.mp (List.getElem_mem hi_filter)
-    exact (hkeep _ hw θ).mpr hkw
-  · intro hζ
-    obtain ⟨i, hi, _⟩ := hT ζ
-    obtain ⟨θ, rfl⟩ := matchPrefix_ne_none_iff.mp hi
-    have hmem : (T[i.1]'i.2) ∈ T.filter keep := by
-      exact List.mem_filter.mpr ⟨List.getElem_mem i.2, (hkeep _ (List.getElem_mem i.2) θ).mp hζ⟩
-    obtain ⟨j, hj, hji⟩ := List.getElem_of_mem hmem
-    have hj_tree : j < tree.leaves.length := hlen.symm ▸ hj
-    refine ⟨prepend wordPrefix (prepend (tree.leaves[j]'hj_tree) θ), ⟨_, rfl⟩, ?_⟩
-    rw [hmap, hji]
+  refine ⟨g, image_cyl_eq_of_filter hT_code hinU_iff g [false] rc₁ hrc₁ ?_⟩
+  intro j hj θ
+  have hj_lt_L₁ : j < L₁.length := hrc₁ ▸ hj
+  have hj_dom : j < domTree.leaves.length := by
+    simp [domTree, BinTree.leaves, hrc₁]; omega
+  have hdom_idx : domTree.leaves[j]'hj_dom = false :: (rc₁.leaves[j]'hj) :=
+    BinTree.getElem_leaves_node_left rc₁ rc₂ hj hj_dom
+  have hB_idx : B[j]'(hdom_len ▸ hj_dom) = L₁[j]'hj_lt_L₁ :=
+    List.getElem_append_left hj_lt_L₁
+  change g.1 (prepend (false :: (rc₁.leaves[j]'hj)) θ) = _
+  rw [← hdom_idx, hg j hj_dom θ, hB_idx]
 
 /-- `V` acts transitively on ordered clopen 3-partitions of `Cantor` (Le, Lemma 2(2)). -/
 theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
@@ -400,7 +306,7 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
   classical
   let T := (fullTree N).leaves
   have hT_code : IsCompleteCode T := isCompleteCode_leaves (fullTree N)
-  have hT_inj : ListElemInj T := listElemInj_of_isCompleteCode hT_code
+  have hT_nodup : T.Nodup := nodup_of_isCompleteCode hT_code
   let in1 : List Bool → Bool := fun w => decide (prepend w (fun _ => false) ∈ U₁)
   let in2 : List Bool → Bool := fun w => decide (prepend w (fun _ => false) ∈ U₂)
   have hin1_iff : ∀ w ∈ T, ∀ η : Cantor, prepend w η ∈ U₁ ↔ in1 w = true := by
@@ -451,12 +357,14 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     exact List.length_pos_of_mem
       (List.mem_filter.mpr ⟨List.getElem_mem i.2, by simp [hf1, hf2]⟩)
   let B := (L₁ ++ L₂) ++ L₃
-  have hL12_inj : ListElemInj (L₁ ++ L₂) := by
-    apply listElemInj_append (listElemInj_filter hT_inj _) (listElemInj_filter hT_inj _)
+  have hL12_nodup : (L₁ ++ L₂).Nodup := by
+    apply (hT_nodup.filter _).append (hT_nodup.filter _)
+    apply List.disjoint_left.mpr
     intro w hw₁ hw₂
     exact hnot_both w ⟨(List.mem_filter.mp hw₁).2, (List.mem_filter.mp hw₂).2⟩
-  have hB_inj : ListElemInj B := by
-    apply listElemInj_append hL12_inj (listElemInj_filter hT_inj _)
+  have hB_nodup : B.Nodup := by
+    apply hL12_nodup.append (hT_nodup.filter _)
+    apply List.disjoint_left.mpr
     intro w hw₁₂ hw₃
     have h3 := (List.mem_filter.mp hw₃).2
     rcases List.mem_append.mp hw₁₂ with hw₁ | hw₂
@@ -467,7 +375,7 @@ theorem exists_V_image_cyl_pair {U₁ U₂ : Set Cantor}
     simp only [B, L₁, L₂, L₃, List.mem_append, List.mem_filter]
     have hnb := hnot_both w
     cases h_a : in1 w <;> cases h_b : in2 w <;> simp_all
-  have hB_code : IsCompleteCode B := isCompleteCode_of_elemInj_iff hT_code hB_inj hB_mem
+  have hB_code : IsCompleteCode B := isCompleteCode_of_nodup_of_mem_iff hT_code hB_nodup hB_mem
   let rc₁ := rightCombTree L₁.length
   let rc₂ := rightCombTree L₂.length
   let rc₃ := rightCombTree L₃.length
@@ -739,18 +647,8 @@ theorem mem_X_V_iff (x : ↥V → Bool) : x ∈ thompsonSubshift ↔ ∃ ξ : Ca
       intro g h hh
       have hh_cl : h ∈ Subgroup.closure stabilizerGeneratorSet :=
         (mem_H0_iff_mem_closure_S_H0 h).mp hh
-      revert g
-      refine Subgroup.closure_induction
-        (fun s hs g => by
-          have := (hv g).1 s hs
-          simpa using this)
-        (fun g => by simp)
-        (fun h₁ h₂ _ _ ih₁ ih₂ g => by rw [← mul_assoc, ih₂ (g * h₁), ih₁ g])
-        (fun h _ ih g => by
-          have := ih (g * h⁻¹)
-          rw [inv_mul_cancel_right] at this
-          exact this.symm)
-        hh_cl
+      exact apply_mul_eq_of_mem_closure x (fun s hs a => by
+        simpa using (hv a).1 s hs) hh_cl g
     classical
     let μ : Set Cantor → ℕ := fun U =>
       if U = ∅ then 0
