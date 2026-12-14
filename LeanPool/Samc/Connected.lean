@@ -71,6 +71,4 @@ theorem thm_samc_connected {V : Type u} [Fintype V]
   rw [heq] at hΓA hΓ'A
   exact hΓA.2.2.reverse.trans hΓ'A.2.2
 
--- Trust audit: the numbered results still inherit any unfinished dependencies.
-
 end Samc
