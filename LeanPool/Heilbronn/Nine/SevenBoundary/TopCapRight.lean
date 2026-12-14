@@ -803,16 +803,36 @@ theorem inCentralRegion_exteriorOctagon {a h b c d e f g k : ℝ} (hN : SevenNor
     linarith
   refine ⟨?_, ?_⟩
   · intro i
-    fin_cases i <;> simp [exteriorOctagon, finRotate_apply]
-    · exact hAD
-    · exact hDE
-    · rw [sarea_swap₁₂]; linarith
-    · exact hHA
+    fin_cases i
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.zero_eta,
+        Matrix.cons_val_zero, finRotate_apply, zero_add, Matrix.cons_val_one]
+      exact hAD
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.mk_one, Matrix.cons_val_one,
+        Matrix.cons_val_zero, finRotate_apply, Fin.reduceAdd, Matrix.cons_val]
+      exact hDE
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val,
+        finRotate_apply, Fin.reduceAdd]
+      change 0 < sarea (1, e) (0, h) P
+      rw [sarea_swap₁₂]
+      exact neg_pos.mpr hHE
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val,
+        finRotate_apply, Fin.reduceAdd, Matrix.cons_val_zero]
+      exact hHA
   · intro i
-    fin_cases i <;> simp [exteriorOctagon, finRotate_apply]
-    · exact hBC
-    · exact hCX
-    · exact hXFP
-    · rw [sarea_swap₁₂]; linarith
+    fin_cases i
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.zero_eta,
+        Matrix.cons_val_zero, finRotate_apply, zero_add, Matrix.cons_val_one]
+      exact hBC
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.mk_one, Matrix.cons_val_one,
+        Matrix.cons_val_zero, finRotate_apply, Fin.reduceAdd, Matrix.cons_val]
+      exact hCX
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val,
+        finRotate_apply, Fin.reduceAdd]
+      exact hXFP
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val,
+        finRotate_apply, Fin.reduceAdd, Matrix.cons_val_zero]
+      change 0 < sarea (f, 1) (b, 0) P
+      rw [sarea_swap₁₂]
+      exact neg_pos.mpr hBF
 
 end Heilbronn.Nine.SevenBoundaryTopCapRight

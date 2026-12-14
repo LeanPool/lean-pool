@@ -554,7 +554,7 @@ theorem Conf.wordP (H : Conf a h b c d f X P Q) :
       have hn : ¬ 0 < sarea X (ptB b) P := fun hh => nBCX ⟨p2, e1, hh⟩
       have := sarea_swap₁₂ (ptB b) X P
       exact H.pos 1 3 7 (hpos := by
-        show 0 ≤ sarea (ptB b) X P
+        change 0 ≤ sarea (ptB b) X P
         linarith [not_lt.1 hn])
     exact (hr 1 2 (by norm_num) (by norm_num)).1 hBX
   have r1hi : r 1 ≤ 4 := by
@@ -567,7 +567,7 @@ theorem Conf.wordP (H : Conf a h b c d f X P Q) :
   · have h6 := hr 6 3 (by norm_num) (by norm_num)
     have hne : sarea (ptH h) (ptC c) P ≠ 0 := H.ne 6 2 7
     have hsw := sarea_swap₁₂ (ptH h) (ptC c) P
-    show r 6 < 3 ↔ InLowerQuad a h b c P
+    change r 6 < 3 ↔ InLowerQuad a h b c P
     constructor
     · intro hlt3
       have hnp : ¬ 0 < sarea (ptH h) (ptC c) P := fun hh => by
@@ -636,7 +636,7 @@ theorem wordAt_of_radial {m w : ℕ} {R : Point} (hm : cfg a h b c d f X P Q m =
   have h1 : 1 ≤ (j + 7 - i) % 7 := by omega
   have h2 : (j + 7 - i) % 7 < 7 := Nat.mod_lt _ (by norm_num)
   have e : cyc (⟨i, hi⟩ : Fin 7) ((j + 7 - i) % 7) = ⟨j, hj⟩ :=
-    Fin.ext (by show (i + (j + 7 - i) % 7) % 7 = j; omega)
+    Fin.ext (by change (i + (j + 7 - i) % 7) % 7 = j; omega)
   have := hr ⟨i, hi⟩ ((j + 7 - i) % 7) h1 h2
   rw [e, heptagonX_eq (P := P) (Q := Q), heptagonX_eq (P := P) (Q := Q)] at this
   rw [hm]
@@ -851,17 +851,16 @@ theorem forcedB_none {b1 b2 b3 b4 : Bool} {v : ℕ} (h6 : v ≠ 6) (h2 : v ≠ 2
   unfold forcedB
   cases b1 <;> cases b2 <;> cases b3 <;> cases b4 <;> simp [h6, h2, h4, h5]
 
-/-- The forced signs are the true pair-line signs (a finite check; the `Decidable` instance of the
-unfolded relation exceeds the default instance size). -/
+/-- The forced signs are the true pair-line signs.
+The finite check splits on the four ray signs. -/
 theorem forced_bool : ∀ bP6 bQ6 bP2 bQ2 s6 s2 s4 s5 : Bool,
     ForcedRel bP6 bQ6 bP2 bQ2 s6 s2 s4 s5 →
     (∀ sg, forcedB bP6 bQ6 bP2 bQ2 6 = some sg → sg = s6) ∧
     (∀ sg, forcedB bP6 bQ6 bP2 bQ2 2 = some sg → sg = s2) ∧
     (∀ sg, forcedB bP6 bQ6 bP2 bQ2 4 = some sg → sg = s4) ∧
     (∀ sg, forcedB bP6 bQ6 bP2 bQ2 5 = some sg → sg = s5) := by
-  intro bP6 bQ6 bP2 bQ2 s6 s2 s4 s5
-  cases bP6 <;> cases bQ6 <;> cases bP2 <;> cases bQ2 <;> cases s6 <;> cases s2 <;> cases s4 <;>
-    cases s5 <;> unfold ForcedRel <;> decide
+  intro bP6 bQ6 bP2 bQ2
+  cases bP6 <;> cases bQ6 <;> cases bP2 <;> cases bQ2 <;> simp [ForcedRel, forcedB]
 
 theorem wsign_eq {Pt : ℕ → Point} {m w : ℕ} (W : WordAt Pt m w) {i j : ℕ} (hi : i < 7)
     (hj : j < 7) (hij : i ≠ j) : Model.wsign w i j = decide (0 < sarea (Pt i) (Pt j) (Pt m)) :=
@@ -929,12 +928,12 @@ theorem Conf.base_sound (H : Conf a h b c d f X P Q) (WP : WordAt (cfg a h b c d
   obtain ⟨t, ht, sg, hsg, rfl⟩ := hg
   obtain ⟨t1, t2, t3⟩ := mem_lexTriples ht
   refine ⟨t1, t2, t3, ?_⟩
-  show OrientHolds sg (sarea (cfg a h b c d f X P Q t.1) (cfg a h b c d f X P Q t.2.1)
+  change OrientHolds sg (sarea (cfg a h b c d f X P Q t.1) (cfg a h b c d f X P Q t.2.1)
     (cfg a h b c d f X P Q t.2.2))
   unfold Model.baseSign at hsg
   split_ifs at hsg with a1 a2 a3
   · cases hsg
-    show 0 < _
+    change 0 < _
     exact H.hull t (mem_hullTriples _ _ _ t1 t2 a1)
   · cases hsg
     have h7 : t.2.2 = 7 := a3

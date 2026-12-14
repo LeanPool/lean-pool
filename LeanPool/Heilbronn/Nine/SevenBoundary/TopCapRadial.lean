@@ -475,7 +475,23 @@ theorem radialWord_mem_catalogue {a h b c d e f g k : ℝ} (hN : SevenNormal a h
   obtain ⟨hAB, hBC, hCD, hDE, hEF, hFH, hHA⟩ := hP'
   have hO : InPolygon (exteriorOctagon a h b c d e f (g, k)) P := by
     intro i
-    fin_cases i <;> simp [exteriorOctagon, finRotate_apply] <;> assumption
+    fin_cases i
+    · simp only [Fin.zero_eta, Fin.isValue, finRotate_apply, zero_add]
+      exact hAB
+    · simp only [Fin.mk_one, Fin.isValue, finRotate_apply, Fin.reduceAdd]
+      exact hBC
+    · simp only [Fin.reduceFinMk, Fin.isValue, finRotate_apply, Fin.reduceAdd]
+      exact hCD
+    · simp only [Fin.reduceFinMk, Fin.isValue, finRotate_apply, Fin.reduceAdd]
+      exact hDE
+    · simp only [Fin.reduceFinMk, Fin.isValue, finRotate_apply, Fin.reduceAdd]
+      exact hEX
+    · simp only [Fin.reduceFinMk, Fin.isValue, finRotate_apply, Fin.reduceAdd]
+      exact hXF
+    · simp only [Fin.reduceFinMk, Fin.isValue, finRotate_apply, Fin.reduceAdd]
+      exact hFH
+    · simp only [Fin.reduceFinMk, Fin.isValue, finRotate_apply, Fin.reduceAdd]
+      exact hHA
   have hnd := raysNondegenerate_of_min (lt_of_lt_of_le (by norm_num) hmin)
   have hq : OutsideSideQuads (exteriorOctagon a h b c d e f (g, k)) P := by
     refine ⟨fun hq => ?_, fun hq => ?_, fun hq => ?_, fun hq => ?_⟩

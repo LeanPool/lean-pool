@@ -90,9 +90,9 @@ theorem cap00_scalar' {a h b c : ℝ} (ha : 0 < a) (hah : a < h) (hb : 0 < b) (h
 /-- Let `A = (0,a)`, `H = (0,h)`, `B = (b,0)`, `C = (c,0)` with `0 < a < h ≤ 1`, `0 < b < c ≤ 1`,
 and let `X` lie in the closed triangle `conv{(0,0), A, B}`. Then one of the triangles
 `AHX, BCX, ABX` has ordinary area strictly less than `hc/20 ≤ 1/20`. -/
-theorem cap00_triangle_lt {a h b c : ℝ} {X : Point} (ha : 0 < a) (hah : a < h) (hh : h ≤ 1) (hb :
+theorem cap00_triangle_lt {a h b c : ℝ} {X : Point} (ha : 0 < a) (hah : a < h) (_hh : h ≤ 1) (hb :
     0 < b)
-    (hbc : b < c) (hc : c ≤ 1) (hX1 : 0 ≤ X.1) (hX2 : 0 ≤ X.2)
+    (hbc : b < c) (_hc : c ≤ 1) (hX1 : 0 ≤ X.1) (hX2 : 0 ≤ X.2)
     (hXAB : sarea (ptA a) (ptB b) X ≤ 0) :
     triangleArea (ptA a) (ptH h) X < h * c / 20 ∨ triangleArea (ptB b) (ptC c) X < h * c / 20 ∨
       triangleArea (ptA a) (ptB b) X < h * c / 20 := by
@@ -129,7 +129,7 @@ theorem cap00_triangle_lt {a h b c : ℝ} {X : Point} (ha : 0 < a) (hah : a < h)
 /-- In a competitive configuration (least area at least `A₀`) of family N, the closed exterior
 cap `conv{(0,0), A, B}` contains no free point. -/
 theorem not_inCap00 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAnchors a h b c d f)
-    (hX : X ∈ unitSquare) (hY : Y ∈ unitSquare) (hZ : Z ∈ unitSquare)
+    (_hX : X ∈ unitSquare) (_hY : Y ∈ unitSquare) (_hZ : Z ∈ unitSquare)
     (hmin : A₀ ≤ minTriangleArea (nConfig a h b c d f X Y Z)) :
     ¬ InCap00 a b X ∧ ¬ InCap00 a b Y ∧ ¬ InCap00 a b Z := by
   obtain ⟨ha, hah, hh, hb, hbc, hc, -⟩ := hN
@@ -316,7 +316,7 @@ theorem sideCap_mul_sq_le_one {u g W : ℝ} (hu : 0 < u) (hu1 : u < 1) (hW1 : 1 
         linarith
       · rw [div_le_one hu]; exact hq
 
-theorem sideCap_g_mono {u v W : ℝ} (hu : 0 < u) (hu1 : u < 1) (hv : 0 < v) (hW0 : 0 ≤ W)
+theorem sideCap_g_mono {u v W : ℝ} (hu : 0 < u) (hu1 : u < 1) (hv : 0 < v) (_hW0 : 0 ≤ W)
     (hW2 : W ^ 2 = 57 / 7 * u) (hvp : 1 - u < v) (hWp : 1 < W * (1 - u)) :
     57 / 7 / (u + v) - 1 / (u * v) ≤ 57 / 7 - 1 / u - 1 / (1 - u) := by
   set p := 1 - u with hp
@@ -430,7 +430,7 @@ theorem sideCap_scalar_reduction {m w b c d h : ℝ} (hm0 : 0 < m) (hw0 : 0 < w)
 `(1 - p₁)(d - q₂)` of `[DPQ]` is the one that is at least `s`. -/
 theorem sideCap_core' {a h b c d f p1 p2 q1 q2 : ℝ} (hN : NAnchors a h b c d f) (hp1 : p1 ≤ 1)
     (hBCP : 7 / 64 ≤ (c - b) * p2) (hBCQ : 7 / 64 ≤ (c - b) * q2)
-    (hCDP : 7 / 64 ≤ d * (p1 - c) - (1 - c) * p2) (hCDQ : 7 / 64 ≤ d * (q1 - c) - (1 - c) * q2)
+    (hCDP : 7 / 64 ≤ d * (p1 - c) - (1 - c) * p2) (_hCDQ : 7 / 64 ≤ d * (q1 - c) - (1 - c) * q2)
     (hq1 : q1 ≤ 1) (hA : 7 / 64 ≤ (1 - p1) * (d - q2)) (hABC : 7 / 64 ≤ a * (c - b))
     (hABH : 7 / 64 ≤ b * (h - a)) (hHDF : 7 / 64 ≤ 1 - h + f * (h - d)) : False := by
   obtain ⟨ha, hah, hh, hb, hbc, hc, had, hdh, hbf, hfc⟩ := hN
@@ -477,7 +477,7 @@ theorem sideCap_core {a h b c d f p1 p2 q1 q2 : ℝ} (hN : NAnchors a h b c d f)
 `conv{(1,0), C, D}` and `conv{(0,1), F, H}` contains at most one free point. This holds
 throughout family N, with any number of additional hull vertices. -/
 theorem atMostOne_sideCaps {a h b c d f : ℝ} {X Y Z : Point} (hN : NAnchors a h b c d f)
-    (hX : X ∈ unitSquare) (hY : Y ∈ unitSquare) (hZ : Z ∈ unitSquare)
+    (_hX : X ∈ unitSquare) (_hY : Y ∈ unitSquare) (_hZ : Z ∈ unitSquare)
     (hmin : 7 / 128 ≤ minTriangleArea (nConfig a h b c d f X Y Z)) :
     AtMostOne (InCapR c d) X Y Z ∧ AtMostOne (InCapL f h) X Y Z := by
   have hp : (0 : ℝ) < 7 / 128 := by norm_num
@@ -811,14 +811,14 @@ theorem octagon_inPolygon {a h b c d f : ℝ} (hN : NAnchors a h b c d f) {E G O
     exact pos_of_mul_pos_left this hDEF.le
   intro i
   fin_cases i
-  · show 0 < sarea (ptA a) (ptB b) O; exact o01
-  · show 0 < sarea (ptB b) (ptC c) O; exact o12
-  · show 0 < sarea (ptC c) (ptD d) O; exact o23
-  · show 0 < sarea (ptD d) E O; exact h1.1
-  · show 0 < sarea E G O; exact hEG
-  · show 0 < sarea G (ptF f) O; exact h2.2.1
-  · show 0 < sarea (ptF f) (ptH h) O; exact o67
-  · show 0 < sarea (ptH h) (ptA a) O; exact o70
+  · change 0 < sarea (ptA a) (ptB b) O; exact o01
+  · change 0 < sarea (ptB b) (ptC c) O; exact o12
+  · change 0 < sarea (ptC c) (ptD d) O; exact o23
+  · change 0 < sarea (ptD d) E O; exact h1.1
+  · change 0 < sarea E G O; exact hEG
+  · change 0 < sarea G (ptF f) O; exact h2.2.1
+  · change 0 < sarea (ptF f) (ptH h) O; exact o67
+  · change 0 < sarea (ptH h) (ptA a) O; exact o70
 
 /-- The triangular-hull alternative of `oppositeCap_octagon`: if one cap point `O` is extreme as
 seen from
@@ -1163,7 +1163,7 @@ theorem occupiedSideCap_scalar {m w b : ℝ} (hm : 0 < m) (hw : 0 < w) (hb : 0 <
 /-- The scalar form of `occupiedSideCap_ear_lt`: an occupied right cap and `[ABH] ≥ 3s` are
 incompatible. -/
 theorem occupiedSideCap_core {a h b c d f x y : ℝ} (hN : NAnchors a h b c d f) (hx1 : x ≤ 1)
-    (hy0 : 0 ≤ y) (hBCX : 7 / 64 ≤ (c - b) * y) (hCDX : 7 / 64 ≤ d * (x - c) - (1 - c) * y)
+    (_hy0 : 0 ≤ y) (hBCX : 7 / 64 ≤ (c - b) * y) (hCDX : 7 / 64 ≤ d * (x - c) - (1 - c) * y)
     (hABC : 7 / 64 ≤ a * (c - b)) (hHDF : 7 / 64 ≤ 1 - h + f * (h - d))
     (hABH : 3 * (7 / 64) ≤ b * (h - a)) : False := by
   obtain ⟨ha, hah, hh, hb, hbc, hc, had, hdh, hbf, hfc⟩ := hN
@@ -1210,7 +1210,7 @@ theorem three_s_of_inTriangle {n : ℕ} {P : Fin n → Point} (hmin : 7 / 128 �
 cap `CD(1,0)`, then `[ABH] < 3s`, so `ABH` contains no further point. Transposed: if `X` lies in
 the upper-left cap `FH(0,1)`, then `[ABC] < 3s` and `ABC` contains no further point. -/
 theorem occupiedSideCap_ear_lt {a h b c d f : ℝ} {X Y Z : Point} (hN : NAnchors a h b c d f)
-    (hX : X ∈ unitSquare) (hY : Y ∈ unitSquare) (hZ : Z ∈ unitSquare)
+    (_hX : X ∈ unitSquare) (_hY : Y ∈ unitSquare) (_hZ : Z ∈ unitSquare)
     (hmin : 7 / 128 ≤ minTriangleArea (nConfig a h b c d f X Y Z)) :
     (InCapR c d X →
       sarea (ptA a) (ptB b) (ptH h) < 3 * (7 / 64) ∧
@@ -1335,8 +1335,8 @@ theorem anchorPairBound_slide_capR {a h b c d f μ : ℝ} (hN : NAnchors a h b c
   · exact absN hx (by linarith [mul_nonneg hha x0]) (by linarith [mul_nonneg hha htx])
   · exact absP hx (by linarith [mul_nonneg ha.le hxc', mul_nonneg hb.le y0, mul_nonneg ha.le hcb])
       (by linarith [mul_nonneg ha.le htx])
-  · exact absP hx (by linarith [mul_nonneg ha.le hxc', mul_nonneg hc0 y0]) (by linarith
-      [mul_nonneg ha.le htx])
+  · exact absP hx (by linarith [mul_nonneg ha.le hxc', mul_nonneg hc0 y0])
+      (by linarith [mul_nonneg ha.le htx])
   · refine absN hx ?_ (by linarith [mul_nonneg (sub_nonneg.2 had) htx])
     by_contra hneg
     push Not at hneg
@@ -1344,19 +1344,20 @@ theorem anchorPairBound_slide_capR {a h b c d f μ : ℝ} (hN : NAnchors a h b c
     have h2 : 0 ≤ a * (1 - c) + c * d := by
       have := mul_nonneg ha.le (sub_nonneg.2 hc.le); have := mul_nonneg hc0 hd.le; linarith
     linarith [mul_nonneg (sub_nonneg.2 x1) h2]
-  · exact absN hx (by linarith [mul_nonneg hf0 (sub_nonneg.2 y1), mul_nonneg h1a hxc', mul_nonneg
-      h1a hcf]) (by linarith [mul_nonneg h1a htx])
+  · exact absN hx
+      (by linarith [mul_nonneg hf0 (sub_nonneg.2 y1), mul_nonneg h1a hxc', mul_nonneg h1a hcf])
+      (by linarith [mul_nonneg h1a htx])
   · exact absP hx (by linarith [mul_nonneg hb.le y0, mul_nonneg hh0 hxc', mul_nonneg hh0 hcb]) (by
       linarith [mul_nonneg hh0 htx])
-  · exact absP hx (by linarith [mul_nonneg hh0 hxc', mul_nonneg hc0 y0]) (by linarith [mul_nonneg
-      hh0 htx])
+  · exact absP hx (by linarith [mul_nonneg hh0 hxc', mul_nonneg hc0 y0])
+      (by linarith [mul_nonneg hh0 htx])
   · rw [le_abs]; right; linarith [mul_nonneg (sub_nonneg.2 hdh) (sub_nonneg.2 ht1), mul_nonneg hc0
       (sub_nonneg.2 hyd)]
   · exact absN hx (by linarith [mul_nonneg hf0 (sub_nonneg.2 (hyd.trans hdh)), mul_nonneg h1h x0])
       (by linarith [mul_nonneg h1h htx])
   · refine hx.trans (le_of_eq ?_); congr 1; ring
-  · exact absN hx (by linarith [mul_nonneg hcb (sub_nonneg.2 hyd)]) (by linarith [mul_nonneg hd.le
-      htx])
+  · exact absN hx (by linarith [mul_nonneg hcb (sub_nonneg.2 hyd)])
+      (by linarith [mul_nonneg hd.le htx])
   · exact absN hx (by linarith [mul_nonneg (sub_nonneg.2 hbf) (sub_nonneg.2 y1)]) (by linarith)
   · exact absN hx (by linarith) (by linarith [mul_nonneg hd.le htx])
   · exact absN hx (by linarith [mul_nonneg hcf y0]) (by linarith)

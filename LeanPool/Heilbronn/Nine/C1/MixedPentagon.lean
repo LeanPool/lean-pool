@@ -131,14 +131,14 @@ theorem c1_mem {h c d f : ℝ} (hanch : C1Anchors h c d f) {W X Y Z : Point}
   obtain ⟨hd, hdh, hh1, hf, hfc, hc1⟩ := hanch
   intro i
   fin_cases i
-  · show ((0 : ℝ), (0 : ℝ)) ∈ unitSquare; exact ⟨le_rfl, by norm_num, le_rfl, by norm_num⟩
-  · show ((c, 0) : Point) ∈ unitSquare
+  · change ((0 : ℝ), (0 : ℝ)) ∈ unitSquare; exact ⟨le_rfl, by norm_num, le_rfl, by norm_num⟩
+  · change ((c, 0) : Point) ∈ unitSquare
     exact ⟨by linarith, hc1.le, le_rfl, by norm_num⟩
-  · show ((1, d) : Point) ∈ unitSquare
+  · change ((1, d) : Point) ∈ unitSquare
     exact ⟨by norm_num, le_rfl, by linarith, by linarith⟩
-  · show ((f, 1) : Point) ∈ unitSquare
+  · change ((f, 1) : Point) ∈ unitSquare
     exact ⟨by linarith, by linarith, by norm_num, le_rfl⟩
-  · show ((0, h) : Point) ∈ unitSquare
+  · change ((0, h) : Point) ∈ unitSquare
     exact ⟨le_rfl, by norm_num, by linarith, hh1.le⟩
   · exact hW
   · exact hX
@@ -301,7 +301,7 @@ theorem signs_PQ_OD {h c d f : ℝ} {L M P Q : Point} (hS : Setting h c d f L M 
   obtain ⟨hd, hdh, hh, hf, hfc, hc⟩ := hS.anchors
   have hq : QuadrilateralHull.ConvexQuad (c1Config h c d f L M P Q 0)
       (c1Config h c d f L M P Q 1) (c1Config h c d f L M P Q 2) (c1Config h c d f L M P Q 4) := by
-    show QuadrilateralHull.ConvexQuad ptO (ptC c) (ptD d) (ptH h)
+    change QuadrilateralHull.ConvexQuad ptO (ptC c) (ptD d) (ptH h)
     refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [sarea, ptO, ptC, ptD, ptH] <;>
       nlinarith [mul_pos c0 hd, mul_nonneg h0.le (by linarith : (0 : ℝ) ≤ 1 - c)]
   obtain ⟨S1, S2, S3, S4⟩ :=
@@ -328,7 +328,7 @@ theorem signs_PQ_OD {h c d f : ℝ} {L M P Q : Point} (hS : Setting h c d f L M 
         (c1Config h c d f L M P Q 0) (c1Config h c d f L M P Q 1) (c1Config h c d f L M P Q 2)
         (c1Config h c d f L M P Q 4)} := by
     intro m X hm hX hCD hX0
-    show FourInteriorQuadrilaterals.InSector _ ptO (ptC c) (ptD d) (ptH h)
+    change FourInteriorQuadrilaterals.InSector _ ptO (ptC c) (ptD d) (ptH h)
     rw [hm]
     exact ⟨⟨hX.1, hCD, hDO X hX0⟩, hX⟩
   have lowS4 : ∀ (m : Fin 9) (X : Point), c1Config h c d f L M P Q m = X → InLower h c X →
@@ -337,7 +337,7 @@ theorem signs_PQ_OD {h c d f : ℝ} {L M P Q : Point} (hS : Setting h c d f L M 
         (c1Config h c d f L M P Q 4) (c1Config h c d f L M P Q 0) (c1Config h c d f L M P Q 1)
         (c1Config h c d f L M P Q 2)} := by
     intro m X hm hX hDH hX0
-    show FourInteriorQuadrilaterals.InSector _ (ptH h) ptO (ptC c) (ptD d)
+    change FourInteriorQuadrilaterals.InSector _ (ptH h) ptO (ptC c) (ptD d)
     rw [hm]
     exact ⟨⟨hX.2.2, hX.1, hX.2.1⟩, ⟨hX.2.2, hX0, hDH⟩⟩
   have upS2 : ∀ (m : Fin 9) (X : Point), c1Config h c d f L M P Q m = X →
@@ -347,7 +347,7 @@ theorem signs_PQ_OD {h c d f : ℝ} {L M P Q : Point} (hS : Setting h c d f L M 
         (c1Config h c d f L M P Q 1) (c1Config h c d f L M P Q 2) (c1Config h c d f L M P Q 4)
         (c1Config h c d f L M P Q 0)} := by
     intro m X hm hX hDH hy hX0
-    show FourInteriorQuadrilaterals.InSector _ (ptC c) (ptD d) (ptH h) ptO
+    change FourInteriorQuadrilaterals.InSector _ (ptC c) (ptD d) (ptH h) ptO
     rw [hm]
     exact ⟨⟨hX.2.1, hDH, hX.1⟩, ⟨hX.2.1, hDO X hX0, by simp only [sarea, ptO, ptC]; nlinarith⟩⟩
   have upS3 : ∀ (m : Fin 9) (X : Point), c1Config h c d f L M P Q m = X →
@@ -357,7 +357,7 @@ theorem signs_PQ_OD {h c d f : ℝ} {L M P Q : Point} (hS : Setting h c d f L M 
         (c1Config h c d f L M P Q 2) (c1Config h c d f L M P Q 4) (c1Config h c d f L M P Q 0)
         (c1Config h c d f L M P Q 1)} := by
     intro m X hm hX hDH hx hX0
-    show FourInteriorQuadrilaterals.InSector _ (ptD d) (ptH h) ptO (ptC c)
+    change FourInteriorQuadrilaterals.InSector _ (ptD d) (ptH h) ptO (ptC c)
     rw [hm]
     exact ⟨⟨hDH, by simp only [sarea, ptO, ptH]; nlinarith, hX0⟩, ⟨hDH, hX.1, hX.2.1⟩⟩
   have nL : sarea ptO (ptD d) L ≠ 0 := ar_ne (by norm_num) (ar hmin 0 2 5)
@@ -579,7 +579,7 @@ theorem split_by_OF {h c d f : ℝ} {L M P Q : Point} (hS : Setting h c d f L M 
     linarith⟩
   have hsq := c1_mem hS.anchors hS.memL hS.memM hS.memP hS.memQ
   have cap := ThreeInteriorTriangles.triangleCapacityTwo_of_A₀_le hsq hmin 0 1 3
-    (by show 0 < sarea ptO (ptC c) (ptF f); simp only [sarea, ptO, ptC, ptF]; linarith)
+    (by change 0 < sarea ptO (ptC c) (ptF f); simp only [sarea, ptO, ptC, ptF]; linarith)
   have nL : sarea ptO (ptF f) L ≠ 0 := ar_ne (by norm_num) (ar hmin 0 3 5)
   have nP : sarea ptO (ptF f) P ≠ 0 := ar_ne (by norm_num) (ar hmin 0 3 7)
   have toOCF : ∀ X : Point, 0 < sarea ptO (ptC c) X → 0 < sarea (ptC c) (ptF f) X →

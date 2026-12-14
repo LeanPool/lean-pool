@@ -453,7 +453,7 @@ theorem base_holds (hS : CapSetting a h b c d f E G O) :
     rwa [← cfg_oct a h b c d f E G O, ← cfg_oct a h b c d f E G O,
       ← cfg_oct a h b c d f E G O] at this
   · exact hDGF.1
-  · show sarea (1, d) (f, 1) O < 0
+  · change sarea (1, d) (f, 1) O < 0
     have := hDEF.2.2
     have e : sarea (1, d) (f, 1) O = -sarea (f, 1) (1, d) O := by simp only [sarea]; ring
     change 0 < sarea (f, 1) (1, d) O at this

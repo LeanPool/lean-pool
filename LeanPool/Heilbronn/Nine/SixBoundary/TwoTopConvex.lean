@@ -313,8 +313,8 @@ theorem fam_hull (hfam : ConvexFamily a h b c d f E G O)
     intro i j hij h0
     have := cfg_area hmin (E := E) (G := G) (O := O) (i := i.val) (j := j.val) (k := 8)
       (by omega) (by omega) (by norm_num) (fun e => hij (Fin.ext e)) (by omega) (by omega)
-    rw [cfg_oct i.val i.isLt, cfg_oct j.val j.isLt, show cfg a h b c d f E G O 8 = O from rfl] at
-      this
+    rw [cfg_oct i.val i.isLt, cfg_oct j.val j.isLt,
+      show cfg a h b c d f E G O 8 = O from rfl] at this
     simp only [Fin.eta] at this
     rw [h0, abs_zero] at this
     norm_num at this
@@ -515,12 +515,12 @@ theorem eval_tri (t : ℕ × ℕ × ℕ) :
   rw [← ptEval_zeta, ← ptEval_zeta, ← ptEval_zeta]; rfl
 
 /-- The 31 affine factors are nonnegative. -/
-theorem fac_nonneg (f1 : 1 / 8 ≤ a) (f2 : 1 / 8 ≤ b) (f3 : 4 * (8 / 73) ≤ h)
+theorem fac_nonneg (f1 : 1 / 8 ≤ a) (f2 : 1 / 8 ≤ b) (_f3 : 4 * (8 / 73) ≤ h)
     (f4 : 4 * (8 / 73) ≤ c) (f5 : h ≤ 1) (f6 : c ≤ 1) (f7 : a ≤ d) (f8 : d ≤ h) (f9 : b ≤ f)
-    (f10 : f ≤ c) (f11 : f ≤ d) (f12 : 1 / 8 ≤ d) (f13 : 1 / 8 ≤ f) (f14 : d ≤ 255 / 511)
+    (f10 : f ≤ c) (f11 : f ≤ d) (_f12 : 1 / 8 ≤ d) (_f13 : 1 / 8 ≤ f) (f14 : d ≤ 255 / 511)
     (f15 : f ≤ 17 / 50) (f16 : 50 * (8 / 73) / 17 ≤ h - a) (f17 : 511 * (8 / 73) / 255 ≤ c - b)
-    (f18 : 64 / 511 ≤ E.1 - f) (f19 : 64 / 511 ≤ E.2 - d) (f20 : E.1 ≤ 1) (f21 : E.2 ≤ 1)
-    (f22 : 64 / 511 ≤ G.1 - f) (f23 : 64 / 511 ≤ G.2 - d) (f24 : G.1 ≤ 1) (f25 : G.2 ≤ 1)
+    (_f18 : 64 / 511 ≤ E.1 - f) (f19 : 64 / 511 ≤ E.2 - d) (f20 : E.1 ≤ 1) (f21 : E.2 ≤ 1)
+    (f22 : 64 / 511 ≤ G.1 - f) (_f23 : 64 / 511 ≤ G.2 - d) (_f24 : G.1 ≤ 1) (f25 : G.2 ≤ 1)
     (f26 : 8 / 73 ≤ E.1 - G.1) (f27 : 8 / 73 ≤ G.2 - E.2) (f28 : 8 / 73 ≤ O.1)
     (f29 : O.1 ≤ 1 - 8 / 73) (f30 : 8 / 73 ≤ O.2) (f31 : O.2 ≤ 1 - 8 / 73) :
     ∀ e ∈ Model.factors, 0 ≤ e.eval (zeta a h b c d f E G O) := by
@@ -793,16 +793,16 @@ theorem word31_EFMoving (hfam : ConvexFamily a h b c d f E G O)
   · exact c2
   · exact c3
   · exact c4
-  · show 0 < sarea (ptF f) (ptH h) G
+  · change 0 < sarea (ptF f) (ptH h) G
     simp only [sarea] at c5 ⊢; linarith
-  · show 0 < sarea (ptF f) E G
+  · change 0 < sarea (ptF f) E G
     simp only [sarea] at c6 ⊢; linarith
   · exact w6
   · exact w7
-  · show 0 < sarea (ptB b) O E
+  · change 0 < sarea (ptB b) O E
     simp only [sarea] at w8 ⊢; linarith
   · exact w9
-  · show 0 < sarea O (ptC c) G
+  · change 0 < sarea O (ptC c) G
     simp only [sarea] at w10 ⊢; linarith
 
 /-- The normalized theorem (`f ≤ d`). -/
@@ -840,7 +840,7 @@ theorem main_normalized (hfam : ConvexFamily a h b c d f E G O) (hfd : f ≤ d) 
       by linarith, hk⟩
     have := congrFun hopt i
     simp only [Function.comp_apply] at this
-    show nConfig a h b c d f E G O (nIdx i) = _
+    change nConfig a h b c d f E G O (nIdx i) = _
     rw [this]
     simp [SquareSymmetry.apply]
 

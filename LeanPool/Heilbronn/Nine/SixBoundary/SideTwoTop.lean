@@ -332,7 +332,7 @@ theorem fam_hyp (hfam : SideTwoTopFamily a h b c d f X E O)
         (by simp [Fin.lt_def]; omega)
       simp only [SFact.Holds, OrientHolds, ite_true]
       rwa [cfg_oct t.1 (by omega), cfg_oct t.2.1 (by omega), cfg_oct t.2.2 h3]
-    · show sarea (1, d) (f, 1) O < 0
+    · change sarea (1, d) (f, 1) O < 0
       have := hin.2.2
       have e : sarea (f, 1) (1, d) O = -sarea (1, d) (f, 1) O := sarea_swap₁₂ _ _ _
       change 0 < sarea (f, 1) (1, d) O at this
@@ -366,7 +366,7 @@ theorem leaf_false (hfam : SideTwoTopFamily a h b c d f X E O)
   refine Model.pkg.sound_cert H (allHold_inl ?_) hT
   have e : Model.words.getD n [] = Model.words[n] := by
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hn]; rfl
-  show AllHold _ (wordFacts 8 8 (Model.words.getD n []))
+  change AllHold _ (wordFacts 8 8 (Model.words.getD n []))
   rw [e]
   exact wordFacts_holds hr hgen (fun i hi => cfg_oct i hi) rfl le_rfl hrw'
 
@@ -393,7 +393,7 @@ variable {a h b c d f : ℝ} {X Y Z : Point}
 
 /-- `δ = (1-d)(1-f) < 7/16 < 4s` (`f ≥ b > 1/8`, `d > 1/2`). -/
 theorem delta_lt (hN : NAnchors a h b c d f)
-    (hX : InCapR c d X) (hY : InCapT d f Y) (hZ : InCapT d f Z)
+    (hX : InCapR c d X) (_hY : InCapT d f Y) (_hZ : InCapT d f Z)
     (hmin : 4 / 73 ≤ minTriangleArea (nConfig a h b c d f X Y Z)) :
     (1 - d) * (1 - f) < 7 / 16 ∧ (7 / 16 : ℝ) < 4 * (8 / 73) := by
   obtain ⟨hABC, hABH, hBCX, hCXD⟩ := side_areas hN hX hmin
@@ -476,8 +476,8 @@ theorem exists_triangular_cap (hN : NAnchors a h b c d f)
   · -- quadrilateral `D Z Y F`
     exfalso
     refine quad fun ht => quad_not_triangular (P0 := ptD d) (P1 := Z) (P2 := Y) (P3 := ptF f)
-      (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith) (by simp only [sarea] at s1 s2 sY sZ ⊢;
-          linarith)
+      (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith)
+      (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith)
       (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith)
       (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith) ?_
     have e : ![ptD d, Z, Y, ptF f] ∘ (Equiv.swap (1 : Fin 4) 3) = ![ptD d, ptF f, Y, Z] := by
@@ -485,16 +485,16 @@ theorem exists_triangular_cap (hN : NAnchors a h b c d f)
     exact TypeII.triangularHull_comp_perm _ (Equiv.swap (1 : Fin 4) 3) (by rw [e]; exact ht)
   · -- `Y` inside `D Z F`
     have hin : InTriangle Y (ptD d) Z (ptF f) :=
-      ⟨by simp only [sarea] at s1 s2 sY sZ ⊢; linarith, by simp only [sarea] at s1 s2 sY sZ ⊢;
-          linarith,
+      ⟨by simp only [sarea] at s1 s2 sY sZ ⊢; linarith,
+        by simp only [sarea] at s1 s2 sY sZ ⊢; linarith,
         by simp only [sarea] at s1 s2 sY sZ ⊢; linarith⟩
     obtain ⟨t1, t2⟩ := tri Z Y hin (nConfig_area hmin 4 8 7) (nConfig_area hmin 8 5 7)
       (nConfig_area hmin 5 4 7) hZ.1
     exact ⟨Z, Y, Or.inr ⟨rfl, rfl⟩, hin, t1, t2⟩
   · -- `Z` inside `D Y F`
     have hin : InTriangle Z (ptD d) Y (ptF f) :=
-      ⟨s1, by simp only [sarea] at s1 s2 sY sZ ⊢; linarith, by simp only [sarea] at s1 s2 sY sZ ⊢;
-          linarith⟩
+      ⟨s1, by simp only [sarea] at s1 s2 sY sZ ⊢; linarith,
+        by simp only [sarea] at s1 s2 sY sZ ⊢; linarith⟩
     obtain ⟨t1, t2⟩ := tri Y Z hin (nConfig_area hmin 4 7 8) (nConfig_area hmin 7 5 8)
       (nConfig_area hmin 5 4 8) hY.1
     exact ⟨Y, Z, Or.inl ⟨rfl, rfl⟩, hin, t1, t2⟩
@@ -502,8 +502,8 @@ theorem exists_triangular_cap (hN : NAnchors a h b c d f)
     exfalso
     refine quad fun ht => quad_not_triangular (P0 := ptD d) (P1 := Y) (P2 := Z) (P3 := ptF f)
       s1 (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith)
-      (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith) (by simp only [sarea] at s1 s2 sY sZ ⊢;
-          linarith) ?_
+      (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith)
+      (by simp only [sarea] at s1 s2 sY sZ ⊢; linarith) ?_
     have e : ![ptD d, Y, Z, ptF f] ∘ (Equiv.swap (1 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) =
         ![ptD d, ptF f, Y, Z] := by
       funext m; fin_cases m <;> rfl

@@ -192,16 +192,19 @@ theorem edge_sign {n : ℕ} {V : Fin n → Point} (hV : IsConvexPolygon V) (i m 
   obtain ⟨q, hqn, hmq⟩ : ∃ q, q < n ∧ m = cyc i q := by
     rcases le_or_gt i.val m.val with h1 | h1
     · refine ⟨m.val - i.val, by omega, Fin.ext ?_⟩
-      show m.val = (i.val + (m.val - i.val)) % n
+      change m.val = (i.val + (m.val - i.val)) % n
       rw [show i.val + (m.val - i.val) = m.val by omega, Nat.mod_eq_of_lt hm]
     · refine ⟨m.val + n - i.val, by omega, Fin.ext ?_⟩
-      show m.val = (i.val + (m.val + n - i.val)) % n
+      change m.val = (i.val + (m.val + n - i.val)) % n
       rw [show i.val + (m.val + n - i.val) = m.val + n by omega, Nat.add_mod_right,
         Nat.mod_eq_of_lt hm]
   have key : 1 < q → 0 < sarea (V i) (V (cyc i 1)) (V m) := fun h => by
     rw [hmq]; exact rc_convex_cyc hV i (by norm_num) h hqn
   have z0 : q = 0 → m = i := fun h => by
-    rw [hmq, h]; apply Fin.ext; show (i.val + 0) % n = i.val; rw [Nat.add_zero, Nat.mod_eq_of_lt hi]
+    rw [hmq, h]
+    apply Fin.ext
+    change (i.val + 0) % n = i.val
+    rw [Nat.add_zero, Nat.mod_eq_of_lt hi]
   have z1 : q = 1 → m = cyc i 1 := fun h => by rw [hmq, h]
   refine ⟨?_, fun h1 h2 => key (by
     rcases Nat.lt_or_ge q 2 with h | h

@@ -863,8 +863,8 @@ theorem false_of_cellI_of_below_CE (h : Row123 l b P Q R S T)
     obtain ⟨b1, b2, b3⟩ := hT2
     obtain ⟨c1, c2, c3⟩ := hQ3
     rcases hiso with ⟨hR, hC, hE⟩ | ⟨hR, hC, hE⟩
-    · have hB : 0 < sarea Q T (ptB b) := by nlinarith [mul_pos e2 (neg_pos.2 hE), mul_pos e1
-        (neg_pos.2 hC)]
+    · have hB : 0 < sarea Q T (ptB b) := by
+        nlinarith [mul_pos e2 (neg_pos.2 hE), mul_pos e1 (neg_pos.2 hC)]
       have hS : sarea Q T S < 0 := by nlinarith [mul_pos b2 hB, mul_pos b3 hR]
       nlinarith [mul_pos c2 (neg_pos.2 hE), mul_pos c1 (neg_pos.2 hC), mul_pos c3 (neg_pos.2 hS)]
     · have hB : sarea Q T (ptB b) < 0 := by nlinarith [mul_pos e2 hE, mul_pos e1 hC]

@@ -774,14 +774,22 @@ theorem sector_counts {P : Fin 9 → Point} (hA : A₀ ≤ minTriangleArea P)
       Set.ncard {m | (q m ∧ d m) ∧ ¬ c m} := ncard_split _ _
   have e5 : Set.ncard {m | q m ∧ ¬ d m} = Set.ncard {m | (q m ∧ ¬ d m) ∧ c m} +
       Set.ncard {m | (q m ∧ ¬ d m) ∧ ¬ c m} := ncard_split _ _
-  have f1 : {m | (q m ∧ d m) ∧ c m} = {m | (q m ∧ c m) ∧ d m} := by ext m; simp only
-      [Set.mem_ofPred_eq]; tauto
-  have f2 : {m | (q m ∧ d m) ∧ ¬ c m} = {m | (q m ∧ ¬ c m) ∧ d m} := by ext m; simp only
-      [Set.mem_ofPred_eq]; tauto
-  have f3 : {m | (q m ∧ ¬ d m) ∧ c m} = {m | (q m ∧ c m) ∧ ¬ d m} := by ext m; simp only
-      [Set.mem_ofPred_eq]; tauto
-  have f4 : {m | (q m ∧ ¬ d m) ∧ ¬ c m} = {m | (q m ∧ ¬ c m) ∧ ¬ d m} := by ext m; simp only
-      [Set.mem_ofPred_eq]; tauto
+  have f1 : {m | (q m ∧ d m) ∧ c m} = {m | (q m ∧ c m) ∧ d m} := by
+    ext m
+    simp only [Set.mem_ofPred_eq]
+    tauto
+  have f2 : {m | (q m ∧ d m) ∧ ¬ c m} = {m | (q m ∧ ¬ c m) ∧ d m} := by
+    ext m
+    simp only [Set.mem_ofPred_eq]
+    tauto
+  have f3 : {m | (q m ∧ ¬ d m) ∧ c m} = {m | (q m ∧ c m) ∧ ¬ d m} := by
+    ext m
+    simp only [Set.mem_ofPred_eq]
+    tauto
+  have f4 : {m | (q m ∧ ¬ d m) ∧ ¬ c m} = {m | (q m ∧ ¬ c m) ∧ ¬ d m} := by
+    ext m
+    simp only [Set.mem_ofPred_eq]
+    tauto
   rw [f1, f2] at e4; rw [f3, f4] at e5
   have e0 : Set.ncard {m | InQuad (P m) (P i) (P j) (P k) (P l)} = Set.ncard {m | q m} := rfl
   rw [e0]

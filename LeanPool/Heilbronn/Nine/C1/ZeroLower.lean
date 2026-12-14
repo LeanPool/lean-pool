@@ -325,7 +325,15 @@ theorem mem_convexHull_of_sarea {A B C X : Point} (hABC : 0 < sarea A B C)
       simp only [S, sarea]; ring
   rw [hX]
   refine (convex_convexHull ℝ _).sum_mem (fun i _ => ?_) ?_ (fun i _ => ?_)
-  · fin_cases i <;> simp <;> positivity
+  · fin_cases i
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.isValue,
+        Matrix.cons_val_zero]
+      positivity
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
+        Matrix.cons_val_zero]
+      positivity
+    · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, Matrix.cons_val]
+      positivity
   · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     field_simp; linarith
@@ -337,8 +345,13 @@ theorem three_le_ncard {α : Type*} {s : Set α} {a b e : α} (ha : a ∈ s) (hb
     (hab : a ≠ b) (hae : a ≠ e) (hbe : b ≠ e) (hs : s.Finite) : 3 ≤ s.ncard := by
   have : ({a, b, e} : Set α).ncard = 3 := Set.ncard_eq_three.2 ⟨a, b, e, hab, hae, hbe, rfl⟩
   rw [← this]
-  exact Set.ncard_le_ncard (by intro x hx; simp at hx; rcases hx with rfl | rfl | rfl <;>
-    assumption) hs
+  refine Set.ncard_le_ncard ?_ hs
+  intro x hx
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+  rcases hx with rfl | rfl | rfl
+  · exact ha
+  · exact hb
+  · exact he
 
 /-- Four distinct members give `card ≥ 4`. -/
 theorem four_le_card {p : Fin 9 → Prop} [DecidablePred p] {a b e g : Fin 9} (ha : p a)

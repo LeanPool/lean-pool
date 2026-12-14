@@ -600,8 +600,9 @@ theorem q89_bound {b q : ℝ} (hb6 : b ≤ 1 / 6) (hq67 : 67 / 80 < q) (hq1 : q 
   push Not at hcon
   have h0 : 0 ≤ q - 67 / 80 := by linarith
   have h1 : 0 ≤ 8 / 9 - q := by linarith
-  have hAr : 0 ≤ (q - 7 / 64) * (1 - 5 * q / 6) - 7 / 64 * q := by nlinarith [mul_nonneg
-      (pow_nonneg h0 0) (pow_nonneg h1 2), mul_nonneg (pow_nonneg h0 1) (pow_nonneg h1 1),
+  have hAr : 0 ≤ (q - 7 / 64) * (1 - 5 * q / 6) - 7 / 64 * q := by
+    nlinarith [mul_nonneg (pow_nonneg h0 0) (pow_nonneg h1 2),
+      mul_nonneg (pow_nonneg h0 1) (pow_nonneg h1 1),
       mul_nonneg (pow_nonneg h0 2) (pow_nonneg h1 0)]
   have hGr : ((q - 7 / 64) * (1 - 5 * q / 6) - 7 / 64 * q) ^ 2 <
       4 * (7 / 64 * q * (1 - q)) * (1 - 5 * q / 6) * (1 + 0 * (1 - 5 * q / 6)) := by

@@ -180,7 +180,7 @@ theorem Conf.cap (H : Conf a h b c d f X P Q) (hfd : f ≤ d) :
   have hb8 := H.anchor.2.2.2.2.2.1
   have hDXF : 8 / 73 ≤ sarea (ptD d) X (ptF f) := by
     have := H.ge 3 4 5 (hpos := by
-      show 0 ≤ sarea (ptD d) X (ptF f)
+      change 0 ≤ sarea (ptD d) X (ptF f)
       rw [sarea_swap₂₃]; linarith)
     simpa only [cfg] using this
   obtain ⟨e1, e2⟩ := sarea_DXF_eq d f X
@@ -410,7 +410,7 @@ theorem Conf.mixedP (H : Conf a h b c d f X P Q) (hlow : sarea (ptH h) (ptC c) P
   have h711 := seven_eleven_lt
   have hhc' : 7 / 11 ≤ h * c := by linarith
   have hCHP : 8 / 73 ≤ sarea (ptC c) (ptH h) P := H.ge 2 6 7 (hpos := by
-    show 0 ≤ sarea (ptC c) (ptH h) P
+    change 0 ≤ sarea (ptC c) (ptH h) P
     rw [sarea_swap₁₂]; linarith)
   have hHA : 8 / 73 ≤ sarea (ptH h) (ptA a) P := H.ge 6 0 7 (hpos := p6.le)
   have hBC : 8 / 73 ≤ sarea (ptB b) (ptC c) P := H.ge 1 2 7 (hpos := p2.le)
@@ -513,7 +513,7 @@ theorem Conf.edgesP (H : Conf a h b c d f X P Q) :
         (X.1 - 1) * sarea (ptD d) (ptF f) P - (P.1 - 1) * sarea (ptD d) (ptF f) X := by
       simp only [sarea]; ring
     refine H.pos 3 4 7 (hpos := ?_)
-    show 0 ≤ sarea (ptD d) X P
+    change 0 ≤ sarea (ptD d) X P
     nlinarith [mul_nonneg (show 0 ≤ 1 - X.1 by linarith) p4.le,
       mul_nonneg (show 0 ≤ 1 - P.1 by linarith) (show 0 ≤ -sarea (ptD d) (ptF f) X by linarith)]
   · have e : (d - 1) * sarea (ptF f) X P =
@@ -525,7 +525,7 @@ theorem Conf.edgesP (H : Conf a h b c d f X P Q) :
       simp only [sarea]; ring
     have e3 : sarea X (ptF f) P = -sarea (ptF f) X P := by simp only [sarea]; ring
     refine H.pos 4 5 7 (hpos := ?_)
-    show 0 ≤ sarea X (ptF f) P
+    change 0 ≤ sarea X (ptF f) P
     rw [e1, e2] at e
     nlinarith [mul_nonneg (show 0 ≤ 1 - X.2 by linarith) p4.le,
       mul_nonneg (show 0 ≤ 1 - P.2 by linarith) (show 0 ≤ -sarea (ptD d) (ptF f) X by linarith)]
@@ -649,7 +649,7 @@ theorem wordAt_of_radial {m w : ℕ} {R : Point} (hm : cfg a h b c d f X P Q m =
   have h1 : 1 ≤ (j + 7 - i) % 7 := by omega
   have h2 : (j + 7 - i) % 7 < 7 := Nat.mod_lt _ (by norm_num)
   have e : cyc (⟨i, hi⟩ : Fin 7) ((j + 7 - i) % 7) = ⟨j, hj⟩ :=
-    Fin.ext (by show (i + (j + 7 - i) % 7) % 7 = j; omega)
+    Fin.ext (by change (i + (j + 7 - i) % 7) % 7 = j; omega)
   have := hr ⟨i, hi⟩ ((j + 7 - i) % 7) h1 h2
   rw [e, heptagon_eq (P := P) (Q := Q), heptagon_eq (P := P) (Q := Q)] at this
   rw [hm]
@@ -924,15 +924,16 @@ theorem forcedB_none {b1 b2 b3 b4 : Bool} {v : ℕ} (h6 : v ≠ 6) (h2 : v ≠ 2
   unfold forcedB
   cases b1 <;> cases b2 <;> cases b3 <;> cases b4 <;> simp [h6, h2, h3, h5]
 
-/-- The forced signs are the true pair-line signs (a finite check; the decidability instance of
-this proposition needs more than the default 128 instance nodes). -/
+/-- The forced signs are the true pair-line signs.
+The finite check splits on the four ray signs. -/
 theorem forced_bool : ∀ bP6 bQ6 bP2 bQ2 s6 s2 s3 s5 : Bool,
     ForcedRel bP6 bQ6 bP2 bQ2 s6 s2 s3 s5 →
     (forcedB bP6 bQ6 bP2 bQ2 6 = none ∨ forcedB bP6 bQ6 bP2 bQ2 6 = some s6) ∧
     (forcedB bP6 bQ6 bP2 bQ2 2 = none ∨ forcedB bP6 bQ6 bP2 bQ2 2 = some s2) ∧
     (forcedB bP6 bQ6 bP2 bQ2 3 = none ∨ forcedB bP6 bQ6 bP2 bQ2 3 = some s3) ∧
     (forcedB bP6 bQ6 bP2 bQ2 5 = none ∨ forcedB bP6 bQ6 bP2 bQ2 5 = some s5) := by
-  unfold ForcedRel; decide
+  intro bP6 bQ6 bP2 bQ2
+  cases bP6 <;> cases bQ6 <;> cases bP2 <;> cases bQ2 <;> simp [ForcedRel, forcedB]
 
 theorem wsign_eq {Pt : ℕ → Point} {m w : ℕ} (W : WordAt Pt m w) {i j : ℕ} (hi : i < 7)
     (hj : j < 7) (hij : i ≠ j) : Model.wsign w i j = decide (0 < sarea (Pt i) (Pt j) (Pt m)) :=
@@ -1004,12 +1005,12 @@ theorem Conf.base_sound (H : Conf a h b c d f X P Q) (WP : WordAt (cfg a h b c d
   obtain ⟨t, ht, sg, hsg, rfl⟩ := hg
   obtain ⟨t1, t2, t3⟩ := mem_lexTriples ht
   refine ⟨t1, t2, t3, ?_⟩
-  show OrientHolds sg (sarea (cfg a h b c d f X P Q t.1) (cfg a h b c d f X P Q t.2.1)
+  change OrientHolds sg (sarea (cfg a h b c d f X P Q t.1) (cfg a h b c d f X P Q t.2.1)
     (cfg a h b c d f X P Q t.2.2))
   unfold Model.baseSign at hsg
   split_ifs at hsg with a1 a2 a3
   · cases hsg
-    show 0 < _
+    change 0 < _
     exact H.hull t (mem_hullTriples _ _ _ t1 t2 a1)
   · cases hsg
     have h7 : t.2.2 = 7 := a3

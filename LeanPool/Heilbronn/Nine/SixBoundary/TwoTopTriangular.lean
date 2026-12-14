@@ -810,7 +810,7 @@ theorem fam_hyp (hfam : TriangularFamily a h b c d f X P Q) (hfd : f ≤ d)
       rwa [cfg_hept t.1 (by omega), cfg_hept t.2.1 (by omega), cfg_hept t.2.2 h3]
     · exact i1
     · exact i2
-    · show sarea (1, d) (f, 1) P < 0
+    · change sarea (1, d) (f, 1) P < 0
       have e := sarea_swap₁₂ (1, d) (f, 1) P
       change 0 < sarea (f, 1) (1, d) P at i3
       linarith
@@ -859,7 +859,7 @@ theorem enum_bases (hfam : TriangularFamily a h b c d f X P Q)
     rcases hg with rfl | rfl | rfl
     · exact i1
     · exact i2
-    · show sarea (1, d) (f, 1) P < 0
+    · change sarea (1, d) (f, 1) P < 0
       have e := sarea_swap₁₂ (1, d) (f, 1) P
       change 0 < sarea (f, 1) (1, d) P at i3
       linarith

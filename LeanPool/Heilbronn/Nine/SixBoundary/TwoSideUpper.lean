@@ -600,14 +600,14 @@ theorem Oct.inPolygon {a h b c d f x y z w : ℝ} (H : Oct a h b c d f x y z w) 
     (hQ : InUpperQuad h c d f Q) : InPolygon (octagonXY a h b c d f (x, y) (z, w)) Q := by
   obtain ⟨hHCQ, hCDQ, hDFQ, hFHQ⟩ := hQ
   have hHCD : 0 < sarea (0, h) (c, 0) (1, d) := by
-    rw [show sarea (0, h) (c, 0) (1, d) = sarea (c, 0) (1, d) (0, h) by simp only [sarea]; ring]
+    rw [← sarea_cycle (0, h) (c, 0) (1, d)]
     exact H.t247
   have hHDF : 0 < sarea (0, h) (1, d) (f, 1) := by
-    rw [show sarea (0, h) (1, d) (f, 1) = sarea (1, d) (f, 1) (0, h) by simp only [sarea]; ring]
+    rw [← sarea_cycle (0, h) (1, d) (f, 1)]
     exact H.t457
   intro i
   fin_cases i
-  · show 0 < sarea (0, a) (b, 0) Q
+  · change 0 < sarea (0, a) (b, 0) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (by exact H.t017.le)
       (by exact H.t012.le)
@@ -615,7 +615,7 @@ theorem Oct.inPolygon {a h b c d f x y z w : ℝ} (H : Oct a h b c d f x y z w) 
       (by exact H.t015.le)
       (Or.inl (by exact H.t017))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
-  · show 0 < sarea (b, 0) (c, 0) Q
+  · change 0 < sarea (b, 0) (c, 0) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (by exact H.t127.le)
       (le_of_eq (by simp only [sarea]; ring))
@@ -623,7 +623,7 @@ theorem Oct.inPolygon {a h b c d f x y z w : ℝ} (H : Oct a h b c d f x y z w) 
       (by exact H.t125.le)
       (Or.inl (by exact H.t127))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
-  · show 0 < sarea (c, 0) (x, y) Q
+  · change 0 < sarea (c, 0) (x, y) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (by exact H.t237.le)
       (le_of_eq (by simp only [sarea]; ring))
@@ -631,57 +631,45 @@ theorem Oct.inPolygon {a h b c d f x y z w : ℝ} (H : Oct a h b c d f x y z w) 
       (by exact H.t235.le)
       (Or.inl (by exact H.t237))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
-  · show 0 < sarea (x, y) (1, d) Q
+  · change 0 < sarea (x, y) (1, d) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (by exact H.t347.le)
-      (by rw [show sarea (x, y) (1, d) (c, 0) = sarea (c, 0) (x, y) (1, d) by simp only [sarea];
-          ring]; exact H.t234.le)
+      (by rw [sarea_cycle (c, 0) (x, y) (1, d)]; exact H.t234.le)
       (le_of_eq (by simp only [sarea]; ring))
       (by exact H.t345.le)
       (Or.inl (by exact H.t347))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
-  · show 0 < sarea (1, d) (f, 1) Q
+  · change 0 < sarea (1, d) (f, 1) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (by exact H.t457.le)
-      (by rw [show sarea (1, d) (f, 1) (c, 0) = sarea (c, 0) (1, d) (f, 1) by simp only [sarea];
-          ring]; exact H.t245.le)
+      (by rw [sarea_cycle (c, 0) (1, d) (f, 1)]; exact H.t245.le)
       (le_of_eq (by simp only [sarea]; ring))
       (le_of_eq (by simp only [sarea]; ring))
       (Or.inl (by exact H.t457))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
-  · show 0 < sarea (f, 1) (z, w) Q
+  · change 0 < sarea (f, 1) (z, w) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (by exact H.t567.le)
-      (by rw [show sarea (f, 1) (z, w) (c, 0) = sarea (c, 0) (f, 1) (z, w) by simp only [sarea];
-          ring]; exact H.t256.le)
-      (by rw [show sarea (f, 1) (z, w) (1, d) = sarea (1, d) (f, 1) (z, w) by simp only [sarea];
-          ring]; exact H.t456.le)
+      (by rw [sarea_cycle (c, 0) (f, 1) (z, w)]; exact H.t256.le)
+      (by rw [sarea_cycle (1, d) (f, 1) (z, w)]; exact H.t456.le)
       (le_of_eq (by simp only [sarea]; ring))
       (Or.inl (by exact H.t567))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
-  · show 0 < sarea (z, w) (0, h) Q
+  · change 0 < sarea (z, w) (0, h) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (le_of_eq (by simp only [sarea]; ring))
-      (by rw [show sarea (z, w) (0, h) (c, 0) = sarea (c, 0) (z, w) (0, h) by simp only [sarea];
-          ring]; exact H.t267.le)
-      (by rw [show sarea (z, w) (0, h) (1, d) = sarea (1, d) (z, w) (0, h) by simp only [sarea];
-          ring]; exact H.t467.le)
-      (by rw [show sarea (z, w) (0, h) (f, 1) = sarea (f, 1) (z, w) (0, h) by simp only [sarea];
-          ring]; exact H.t567.le)
-      (Or.inr (by rw [show sarea (z, w) (0, h) (1, d) = sarea (1, d) (z, w) (0, h) by simp only
-          [sarea]; ring]; exact H.t467))
+      (by rw [sarea_cycle (c, 0) (z, w) (0, h)]; exact H.t267.le)
+      (by rw [sarea_cycle (1, d) (z, w) (0, h)]; exact H.t467.le)
+      (by rw [sarea_cycle (f, 1) (z, w) (0, h)]; exact H.t567.le)
+      (Or.inr (by rw [sarea_cycle (1, d) (z, w) (0, h)]; exact H.t467))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
-  · show 0 < sarea (0, h) (0, a) Q
+  · change 0 < sarea (0, h) (0, a) Q
     exact edge_pos (H := (0, h)) (C := (c, 0)) (D := (1, d)) (F := (f, 1))
       (le_of_eq (by simp only [sarea]; ring))
-      (by rw [show sarea (0, h) (0, a) (c, 0) = sarea (0, a) (c, 0) (0, h) by simp only [sarea];
-          ring]; exact H.t027.le)
-      (by rw [show sarea (0, h) (0, a) (1, d) = sarea (0, a) (1, d) (0, h) by simp only [sarea];
-          ring]; exact H.t047.le)
-      (by rw [show sarea (0, h) (0, a) (f, 1) = sarea (0, a) (f, 1) (0, h) by simp only [sarea];
-          ring]; exact H.t057.le)
-      (Or.inr (by rw [show sarea (0, h) (0, a) (1, d) = sarea (0, a) (1, d) (0, h) by simp only
-          [sarea]; ring]; exact H.t047))
+      (by rw [← sarea_cycle (0, h) (0, a) (c, 0)]; exact H.t027.le)
+      (by rw [← sarea_cycle (0, h) (0, a) (1, d)]; exact H.t047.le)
+      (by rw [← sarea_cycle (0, h) (0, a) (f, 1)]; exact H.t057.le)
+      (Or.inr (by rw [← sarea_cycle (0, h) (0, a) (1, d)]; exact H.t047))
       hHCQ hCDQ hDFQ hFHQ hHCD hHDF
 
 /-! ### The certificate cover -/
@@ -1109,7 +1097,7 @@ theorem radialWord_eq_qStar (hN : NAnchors a h b c d f)
       simp only [SFact.Holds, OrientHolds, ite_true]
       rwa [← cfg_oct a h b c d f X Y Q, ← cfg_oct a h b c d f X Y Q,
         ← cfg_oct a h b c d f X Y Q] at this
-    · show sarea (c, 0) (0, h) Q < 0
+    · change sarea (c, 0) (0, h) Q < 0
       have := sarea_swap₁₂ (0, h) (c, 0) Q; linarith [hQu.1]
     · exact hQu.2.1
     · exact hQu.2.2.2

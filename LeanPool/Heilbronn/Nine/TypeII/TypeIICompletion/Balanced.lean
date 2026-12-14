@@ -71,11 +71,11 @@ theorem Q_snd_lt_fst {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlacement l 
   set Pc := typeIIConfig l b L P Q R S
   have hsq : ∀ k, Pc k ∈ unitSquare := by
     intro k; fin_cases k
-    · show ((0 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
-    · show ((1 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
-    · show ((0 : ℝ), l) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
+    · change ((0 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
+    · change ((1 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
+    · change ((0 : ℝ), l) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
       exact ⟨le_refl _, by norm_num, hl.le, hl1.le⟩
-    · show (b, (0 : ℝ)) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
+    · change (b, (0 : ℝ)) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
       exact ⟨hb.le, hb1.le, le_refl _, by norm_num⟩
     · exact hLsq
     · exact hPsq
@@ -244,9 +244,8 @@ theorem QS_outside_EBR_inside_ECR {l b : ℝ} {L P Q R S : Point} (hpl : Balance
       (sarea_ne_zero_of_min_pos hpos 2 3 8)
   refine ⟨hQn, hSn, ?_, ?_⟩
   · have hBRQ : 0 < sarea (ptB b) R Q := by
-      refine tc_pos_of_inTri hQ ?_ ?_ ?_ ?_ <;> simp only [IsRight, sarea, ptD, ptB, ptC] at hR hg
-          ⊢ <;>
-        nlinarith
+      refine tc_pos_of_inTri hQ ?_ ?_ ?_ ?_ <;>
+        simp only [IsRight, sarea, ptD, ptB, ptC] at hR hg ⊢ <;> nlinarith
     have hEBQ : 0 < sarea (ptE l) (ptB b) Q := by
       refine tc_pos_of_inTri hQ ?_ ?_ ?_ ?_ <;> simp only [sarea, ptD, ptB, ptC, ptE] <;>
         nlinarith
@@ -309,11 +308,11 @@ theorem config_sq {l b : ℝ} {L P Q R S : Point} (hd : TypeIIData l b L P Q R S
     ∀ k, typeIIConfig l b L P Q R S k ∈ unitSquare := by
   obtain ⟨hb, hb1, hl, hl1, hLsq, hPsq, hQsq, hRsq, hSsq⟩ := hd
   intro k; fin_cases k
-  · show ((0 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
-  · show ((1 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
-  · show ((0 : ℝ), l) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
+  · change ((0 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
+  · change ((1 : ℝ), (1 : ℝ)) ∈ unitSquare; simp [unitSquare]
+  · change ((0 : ℝ), l) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
     exact ⟨le_refl _, by norm_num, hl.le, hl1.le⟩
-  · show (b, (0 : ℝ)) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
+  · change (b, (0 : ℝ)) ∈ unitSquare; simp only [unitSquare, Set.mem_ofPred_eq]
     exact ⟨hb.le, hb1.le, le_refl _, by norm_num⟩
   · exact hLsq
   · exact hPsq
@@ -402,7 +401,7 @@ theorem quad_DERC_sectors {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlaceme
   have hLs : (4 : Fin 9) ∈ {m | FourInteriorQuadrilaterals.InSector (Pc m) (Pc 0) (Pc 2) (Pc 7)
       (Pc 1)} := by
     refine ⟨⟨qL.1, qL.2.1, ?_⟩, hLDEC⟩
-    show 0 < sarea R ptD L
+    change 0 < sarea R ptD L
     linarith [sarea_swap₁₂ ptD R L]
   have hDRP : 0 < sarea ptD R P := by
     have h0 : sarea ptD R P ≠ 0 := sarea_ne_zero_of_min_pos hpos 0 7 5
@@ -410,7 +409,7 @@ theorem quad_DERC_sectors {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlaceme
     · exfalso
       refine ncard_one_ne sDE hLs (c := (5 : Fin 9)) ?_ (by decide)
       refine ⟨⟨qP.1, qP.2.1, ?_⟩, hPDEC⟩
-      show 0 < sarea R ptD P
+      change 0 < sarea R ptD P
       linarith [sarea_swap₁₂ ptD R P]
     · exact h
   -- `Q` and `S`
@@ -418,19 +417,19 @@ theorem quad_DERC_sectors {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlaceme
       InQuad ptD (ptE l) R ptC X → sarea ptD R X < 0 →
       k ∈ {m | FourInteriorQuadrilaterals.InSector (Pc m) (Pc 2) (Pc 7) (Pc 1) (Pc 0)} := by
     intro k X hk hX qX hneg
-    show FourInteriorQuadrilaterals.InSector (Pc k) (Pc 2) (Pc 7) (Pc 1) (Pc 0)
+    change FourInteriorQuadrilaterals.InSector (Pc k) (Pc 2) (Pc 7) (Pc 1) (Pc 0)
     rw [hk]
     refine ⟨hX, hX.1, ?_, qX.1⟩
-    show 0 < sarea R ptD X
+    change 0 < sarea R ptD X
     linarith [sarea_swap₁₂ ptD R X]
   have hRC : ∀ (k : Fin 9) (X : Point), Pc k = X → InTriangle X (ptE l) R ptC →
       InQuad ptD (ptE l) R ptC X → 0 < sarea ptD R X →
       k ∈ {m | FourInteriorQuadrilaterals.InSector (Pc m) (Pc 7) (Pc 1) (Pc 0) (Pc 2)} := by
     intro k X hk hX qX hp
-    show FourInteriorQuadrilaterals.InSector (Pc k) (Pc 7) (Pc 1) (Pc 0) (Pc 2)
+    change FourInteriorQuadrilaterals.InSector (Pc k) (Pc 7) (Pc 1) (Pc 0) (Pc 2)
     rw [hk]
     refine ⟨⟨hX.2.1, qX.2.2.2, ?_⟩, ⟨hX.2.1, hX.2.2, hX.1⟩⟩
-    show 0 < sarea ptD R X
+    change 0 < sarea ptD R X
     exact hp
   have hQ0 : sarea ptD R Q ≠ 0 := sarea_ne_zero_of_min_pos hpos 0 7 6
   have hS0 : sarea ptD R S ≠ 0 := sarea_ne_zero_of_min_pos hpos 0 7 8

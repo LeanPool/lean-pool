@@ -540,12 +540,12 @@ theorem exists_min_enclosing_parallelogram {P : Fin 9 → Point} (hP : ∀ i, P 
     have h2 : 2 / |D| ≤ 4 / |D| := by gcongr; norm_num
     intro k
     fin_cases k
-    · show |v 0| ≤ _; linarith
-    · show |v 1| ≤ _; linarith
-    · show |v 2| ≤ _; linarith
-    · show |v 3| ≤ _; linarith
+    · change |v 0| ≤ _; linarith
+    · change |v 1| ≤ _; linarith
+    · change |v 2| ≤ _; linarith
+    · change |v 3| ≤ _; linarith
     · -- the translation `e = x(P₀) - a P₀.1 - b P₀.2`
-      show |v 4| ≤ _
+      change |v 4| ≤ _
       have a0 := L0; have a1 := L1
       have t1 : |v 0 * (P 0).1| ≤ 2 / |D| := by
         rw [abs_mul]
@@ -562,7 +562,7 @@ theorem exists_min_enclosing_parallelogram {P : Fin 9 → Point} (hP : ∀ i, P 
       have h22 : 2 / |D| + 2 / |D| = 4 / |D| := by ring
       rw [abs_le] at t1 t2 ⊢
       constructor <;> linarith [m0.1, m0.2.1]
-    · show |v 5| ≤ _
+    · change |v 5| ≤ _
       have a0 := L2; have a1 := L3
       have t1 : |v 2 * (P 0).1| ≤ 2 / |D| := by
         rw [abs_mul]

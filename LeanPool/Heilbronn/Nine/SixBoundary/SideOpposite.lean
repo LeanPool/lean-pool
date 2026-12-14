@@ -417,11 +417,11 @@ theorem eval_tri (t : ℕ × ℕ × ℕ) :
 /-- The 32 affine factors are nonnegative. -/
 theorem fac_nonneg (f1 : 1 / 7 ≤ a) (f2 : 1 / 8 ≤ b) (f3 : 1 / 2 ≤ h) (f4 : 4 * (8 / 73) ≤ c)
     (f5 : 1 / 2 ≤ d) (f6 : h ≤ 1) (f7 : c ≤ 1 - 8 / 73) (f8 : d ≤ 1 - 8 / 73)
-    (f9 : f ≤ 1 - 8 / 73) (f10 : a ≤ d) (f11 : d ≤ h) (f12 : b ≤ f) (f13 : f ≤ c)
+    (_f9 : f ≤ 1 - 8 / 73) (f10 : a ≤ d) (f11 : d ≤ h) (f12 : b ≤ f) (f13 : f ≤ c)
     (f14 : 8 / 73 ≤ h - a) (f15 : 8 / 73 ≤ c - b) (f16 : X.1 ≤ 1) (f17 : 8 / 73 ≤ X.1 - c)
     (f18 : 1 / 7 ≤ X.2) (f19 : 7 / 36 ≤ d - X.2) (f20 : Y.1 ≤ 1) (f21 : Y.2 ≤ 1)
-    (f22 : 8 / 73 ≤ Y.1 - f) (f23 : 8 / 73 ≤ Y.2 - d) (f24 : 8 / 73 ≤ Q.1)
-    (f25 : Q.1 ≤ 1 - 8 / 73) (f26 : 8 / 73 ≤ Q.2) (f27 : Q.2 ≤ 1 - 8 / 73) (f28 : 1 / 8 ≤ Q.1)
+    (_f22 : 8 / 73 ≤ Y.1 - f) (f23 : 8 / 73 ≤ Y.2 - d) (_f24 : 8 / 73 ≤ Q.1)
+    (f25 : Q.1 ≤ 1 - 8 / 73) (_f26 : 8 / 73 ≤ Q.2) (f27 : Q.2 ≤ 1 - 8 / 73) (f28 : 1 / 8 ≤ Q.1)
     (f29 : 1 / 7 ≤ Q.2) (f30 : 2 * (8 / 73) ≤ Y.1 - f) (f31 : 1 / 8 ≤ Y.2 - d)
     (f32 : b ≤ 29 / 64) :
     ∀ e ∈ Model.factors, 0 ≤ e.eval (zetaS a h b c d f X Y Q) := by
@@ -539,7 +539,7 @@ theorem fam_hyp (hfam : SideOppositeFamily a h b c d f X Y Q)
     · exact q3
     · exact q4
     · -- `[BXQ] > 0`: `Q` is not in `BCX`
-      show 0 < sarea (b, 0) X Q
+      change 0 < sarea (b, 0) X Q
       have hCX : 0 < sarea (c, 0) X Q := hpoly 2
       have hne := hgen 3 1 (by decide)
       change sarea X (b, 0) Q ≠ 0 at hne
@@ -547,7 +547,7 @@ theorem fam_hyp (hfam : SideOppositeFamily a h b c d f X Y Q)
       have hsw := sarea_swap₁₂ (b, 0) X Q
       rcases lt_or_gt_of_ne hne with h' | h' <;> [linarith; exact absurd h' hnot]
     · -- `[BHQ] < 0`: `Q` is not in `ABH`
-      show sarea (b, 0) (0, h) Q < 0
+      change sarea (b, 0) (0, h) Q < 0
       have hne := hgen 1 7 (by decide)
       change sarea (b, 0) (0, h) Q ≠ 0 at hne
       have : ¬ 0 < sarea (b, 0) (0, h) Q := fun h' => nABH ⟨q1, h', q6⟩
@@ -823,16 +823,16 @@ theorem word23_DFMoving (hfam : SideOppositeFamily a h b c d f X Y Q)
   · exact c2
   · exact c3
   · exact c4
-  · show 0 < sarea (ptF f) (ptH h) Y
+  · change 0 < sarea (ptF f) (ptH h) Y
     simp only [sarea] at c5 ⊢; linarith
-  · show 0 < sarea (ptF f) (ptD d) Y
+  · change 0 < sarea (ptF f) (ptD d) Y
     simp only [sarea] at c6 ⊢; linarith
   · exact w6
   · exact w7
-  · show 0 < sarea (ptB b) Q (ptD d)
+  · change 0 < sarea (ptB b) Q (ptD d)
     simp only [sarea] at w8 ⊢; linarith
   · exact w9
-  · show 0 < sarea Q (ptC c) Y
+  · change 0 < sarea Q (ptC c) Y
     simp only [sarea] at w10 ⊢; linarith
 
 /-- In the residual region of word 54, after the rotation `R(u,v) = (v,1-u)` and the labels
@@ -894,20 +894,20 @@ theorem word54_BDMoving (hfam : SideOppositeFamily a h b c d f X Y Q)
   intro i
   rw [rot]
   fin_cases i
-  · show 0 < sarea (ptC c) X (ptB b)
+  · change 0 < sarea (ptC c) X (ptB b)
     simp only [sarea] at c1 ⊢; linarith
   · exact c2
-  · show 0 < sarea (ptC c) (ptA a) (ptB b)
+  · change 0 < sarea (ptC c) (ptA a) (ptB b)
     simp only [sarea] at c3 ⊢; linarith
   · exact c4
   · exact c5
   · exact c6
   · exact w6
   · exact w7
-  · show 0 < sarea X Q (ptF f)
+  · change 0 < sarea X Q (ptF f)
     simp only [sarea] at w8 ⊢; linarith
   · exact w9
-  · show 0 < sarea Q (ptD d) (ptH h)
+  · change 0 < sarea Q (ptD d) (ptH h)
     simp only [sarea] at w10 ⊢; linarith
 
 /-- The word-23 branch: the D/F sharp chamber. -/
@@ -932,7 +932,7 @@ theorem sharp23 (hfam : SideOppositeFamily a h b c d f X Y Q)
       fun i => ?_⟩, by linarith, hk⟩
     have := congrFun hopt i
     simp only [Function.comp_apply] at this
-    show nConfig a h b c d f X Y Q (SixBoundarySideTwoTop.nIdx i) = _
+    change nConfig a h b c d f X Y Q (SixBoundarySideTwoTop.nIdx i) = _
     rw [this]
     simp [SquareSymmetry.apply]
 
@@ -966,7 +966,7 @@ theorem sharp54 (hfam : SideOppositeFamily a h b c d f X Y Q)
       fun i => ?_⟩, by linarith, by linarith⟩
     have := congrFun hopt i
     simp only [Function.comp_apply] at this
-    show nConfig a h b c d f X Y Q (τ i) = _
+    change nConfig a h b c d f X Y Q (τ i) = _
     rw [← this]
     simp [rotation, SquareSymmetry.apply]
 
