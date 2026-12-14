@@ -9,9 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Basic.Complex.BigOperators
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
 import Mathlib.RingTheory.Complex
 import Mathlib.RingTheory.RootsOfUnity.Complex
-import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 
@@ -179,19 +179,15 @@ theorem linearIndependent_re_im_of_mulVec_eq_smul (M : Matrix n n ℝ) {v : n �
 
 /-- The rotation matrix `[[cos θ, sin θ], [−sin θ, cos θ]]`. -/
 noncomputable def planeRotation (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ]
-
-private theorem planeRotation_eq_coe_rotation (θ : ℝ) :
-    planeRotation θ = (SpecialLinearGroup.rotation θ : Matrix (Fin 2) (Fin 2) ℝ) :=
-  (SpecialLinearGroup.coe_rotation θ).symm
+  (SpecialLinearGroup.rotation θ : Matrix (Fin 2) (Fin 2) ℝ)
 
 theorem planeRotation_mul (θ φ : ℝ) :
     planeRotation θ * planeRotation φ = planeRotation (θ + φ) := by
-  simp only [planeRotation_eq_coe_rotation, ← SpecialLinearGroup.coe_mul,
+  simp only [planeRotation, ← SpecialLinearGroup.coe_mul,
     ← SpecialLinearGroup.rotation_add]
 
 theorem planeRotation_zero : planeRotation 0 = 1 := by
-  rw [planeRotation_eq_coe_rotation, SpecialLinearGroup.rotation_zero, SpecialLinearGroup.coe_one]
+  rw [planeRotation, SpecialLinearGroup.rotation_zero, SpecialLinearGroup.coe_one]
 
 theorem planeRotation_pow (θ : ℝ) (k : ℕ) : planeRotation θ ^ k = planeRotation (k * θ) := by
   induction k with
@@ -209,7 +205,7 @@ theorem orderOf_planeRotation_two_pi_div {h : ℕ} (hh : 0 < h) :
     orderOf (planeRotation (2 * π / h)) = h := by
   have hMatrix (θ : ℝ) : planeRotation θ = Algebra.leftMulMatrix Complex.basisOneI
       (Complex.exp (((-θ : ℝ) : ℂ) * I)) := by
-    rw [planeRotation, Algebra.leftMulMatrix_complex,
+    rw [planeRotation, SpecialLinearGroup.coe_rotation, Algebra.leftMulMatrix_complex,
       Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
     simp
   have hAngle : (((-(2 * π / h) : ℝ) : ℂ) * I) = -(2 * π * I / h) := by

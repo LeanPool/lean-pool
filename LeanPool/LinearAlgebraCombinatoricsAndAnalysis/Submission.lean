@@ -113,13 +113,3 @@ public theorem problem_toMatrix_restrict_span_pair_of_rotation.{u_1, u_2} :
           (c.restrict (LinearMap.mapsTo_span_pair_of_rotation c hx hy)) =
         !![a, b; -b, a] :=
   _root_.LinearMap.toMatrix_restrict_span_pair_of_rotation
-
-public theorem problem_orderOf_planeRotation_two_pi_div :
-    ∀ {h : ℕ},
-      0 < h →
-        orderOf
-            (!![Real.cos (2 * Real.pi / h), Real.sin (2 * Real.pi / h);
-              -Real.sin (2 * Real.pi / h), Real.cos (2 * Real.pi / h)] :
-              Matrix (Fin 2) (Fin 2) ℝ) =
-          h :=
-  _root_.Matrix.orderOf_planeRotation_two_pi_div

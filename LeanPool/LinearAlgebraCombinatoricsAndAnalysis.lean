@@ -34,7 +34,7 @@ Main declarations: `LinearMap.sum_powersetCard_two_prod_singularValues_add_le`, 
   `MeasureTheory.exists_not_tendsto_fugledeKadisonDet`,
   `Matrix.linearIndependent_re_im_of_mulVec_eq_smul`,
   `LinearMap.linearIndependent_pair_of_rotation`,
-  `LinearMap.toMatrix_restrict_span_pair_of_rotation`, `Matrix.orderOf_planeRotation_two_pi_div`
+  `LinearMap.toMatrix_restrict_span_pair_of_rotation`
 Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma
 MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25
 -/

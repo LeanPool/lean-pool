@@ -27,8 +27,9 @@ project:
     discontinuity on invertible L^∞ elements. For a real square matrix with a complex
     eigenvector x + i y for a non-real eigenvalue a + b i, the real and imaginary parts
     x and y are linearly independent and span a plane stable under the matrix, on which
-    it acts in the basis (x, y) by [[a, b], [−b, a]]; the rotation matrix through 2π/h
-    has order h by Mathlib’s primitive-root theorem. Supporting files restate,
+    it acts in the basis (x, y) by [[a, b], [−b, a]]. A supporting result computes the
+    order of Tau Ceti's rotation through 2π/h via Mathlib's primitive-root theorem.
+    Supporting files restate,
     in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
     lemma (Tau Ceti), the finite q-binomial theorem (in the pool) and the class-two
@@ -109,12 +110,10 @@ status:
   - declaration: MeasureTheory.eventually_fugledeKadisonDet_one_add_lt
   - declaration: Matrix.linearIndependent_re_im_of_mulVec_eq_smul
   - declaration: LinearMap.toMatrix_restrict_span_pair_of_rotation
-  - declaration: Matrix.orderOf_planeRotation_two_pi_div
   - declaration: Matrix.mulVec_re_of_mulVec_eq_smul
   - declaration: Matrix.mulVec_im_of_mulVec_eq_smul
   - declaration: LinearMap.linearIndependent_pair_of_rotation
   - declaration: LinearMap.mapsTo_span_pair_of_rotation
-  - declaration: Matrix.planeRotation_pow_eq_one_iff
 automation:
   methods:
   - method: other

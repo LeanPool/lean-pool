@@ -22,8 +22,9 @@ summary: A collection of general results centred on linear algebra. For linear m
   It treats the corresponding domain in 1 + L¹(μ) and gives an L¹ discontinuity example on
   invertible L^∞ elements. For a real square matrix with a complex eigenvector x + i y for a
   non-real eigenvalue a + b i, the real and imaginary parts x and y are linearly independent and
-  span a plane stable under the matrix, on which it acts in the basis (x, y) by [[a, b], [−b, a]];
-  the rotation matrix through 2π/h has order h by Mathlib’s primitive-root theorem. Supporting files restate,
+  span a plane stable under the matrix, on which it acts in the basis (x, y) by [[a, b], [−b, a]].
+  A supporting result computes the order of Tau Ceti's rotation through 2π/h via Mathlib's
+  primitive-root theorem. Supporting files restate,
   in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet for minors
   (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead lemma (Tau Ceti), the
   finite q-binomial theorem (in the pool) and the class-two power formula (Tau Ceti); they are
@@ -51,7 +52,6 @@ main_declarations:
 - Matrix.linearIndependent_re_im_of_mulVec_eq_smul
 - LinearMap.linearIndependent_pair_of_rotation
 - LinearMap.toMatrix_restrict_span_pair_of_rotation
-- Matrix.orderOf_planeRotation_two_pi_div
 main_results:
 - declaration: LinearMap.sum_powersetCard_two_prod_singularValues_add_le
   informal: Writing σ₂(T) for the second elementary symmetric function of the n largest
@@ -145,12 +145,6 @@ main_results:
   informal: Over a commutative ring, if c x = a x − b y and c y = b x + a y with x and y
     linearly independent, the restriction of c to their span has matrix [[a, b], [−b, a]] in
     the basis (x, y).
-- declaration: Matrix.planeRotation_pow_eq_one_iff
-  informal: For 0 < h and k ≤ h, the k-th power of the rotation matrix
-    [[cos θ, sin θ], [−sin θ, cos θ]] with θ = 2π/h is the identity if and only if k = 0 or k = h.
-- declaration: Matrix.orderOf_planeRotation_two_pi_div
-  informal: For h > 0, the rotation matrix [[cos θ, sin θ], [−sin θ, cos θ]] with θ = 2π/h has
-    order h.
 tags:
 - singular-values
 - ky-fan-inequality
