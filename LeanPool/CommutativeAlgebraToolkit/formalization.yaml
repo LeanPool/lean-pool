@@ -61,8 +61,8 @@ sources:
     on countable surjective ring towers
   id: https://hexagonmath.org/2612.00979v1
   relationship: formalizes
-  note: Floris Alderliefste's proof of Lemma 2.1 supplies the four block operations.
-    The Lean result extends that step to arbitrary projective modules and adds the converse.
+  note: Floris Alderliefste is the Hexagon contributor. The proof of Lemma 2.1 supplies the
+    four block operations for finite generating tuples.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
@@ -79,8 +79,14 @@ related_formalizations:
 - name: GrothendieckArchivesProofs surjective towers proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/32889970a497038421616c000bc88039261f49e5/Literature/RingTheory/Alderliefste2612_00979SurjectiveTowers.lean
   relationship: adapts
-  note: Source of the four block operations and of the same-range automorphism, generalized
-    here to rings that need not be commutative and completed by the converse.
+  note: The declarations comp_fourStep and exists_equiv_of_range_eq adapt the calculation to
+    projective modules over commutative rings. The four-shear result here permits semiring
+    scalars and an additive commutative monoid codomain.
+- name: Tau Ceti same-range stabilization
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Module/Projective/Schanuel.lean#L67-L75
+  relationship: builds-on
+  note: The forward implication specializes the two-projective-module theorem to a common
+    domain. The converse recovers equality of ranges by surjectivity.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
