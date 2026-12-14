@@ -158,7 +158,7 @@ theorem kσ_le_sarea_CXL {h c d f : ℝ} {L M X P : Point} (hS : CommonCellSetti
 /-- The scalar content of `capG_nonneg_xStar`: from `[OFL], [HFL], [OXL], [CDX] ≥ s` and `[CXL] ≥
 ρ`, the
 bounds `G₀, G₁ ≥ 0`, `U > 0` and `x ≤ x*`, and `G₀, G₁ ≥ 0` at `x = x*`. -/
-theorem scal_7_9 {h c d f x Y l y : ℝ} (h0 : 0 < h) (hh : h ≤ 1) (c0 : 0 < c) (hdh : d ≤ h)
+theorem scal_7_9 {h c d f x Y l y : ℝ} (h0 : 0 < h) (hh : h ≤ 1) (_c0 : 0 < c) (hdh : d ≤ h)
     (hxc : x < c) (hY0 : 0 < Y) (ha : 0 < x - f * Y) (hT : 0 < c * Y + 8 / 73 - 49 / 60)
     (hOFL : 8 / 73 ≤ l - f * y) (hHFL : 8 / 73 ≤ h * f + (1 - h) * l - f * y)
     (hOXL : 8 / 73 ≤ x * y - Y * l) (hCXL : 49 / 60 ≤ (c - l) * Y - (c - x) * y)

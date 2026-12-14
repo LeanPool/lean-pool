@@ -139,9 +139,8 @@ theorem secondShear_spec {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlacemen
     rw [← hRR]; exact hRCE
   · refine shear_mem hr1 hu1' hLsq ?_
     rw [← hRR]
-    refine (tc_pos_of_inTri hL ?_ hRCE ?_ ?_).le <;> simp only [sarea, ptD, ptC, ptE, ptB] at hRCE
-        ⊢ <;>
-      nlinarith
+    refine (tc_pos_of_inTri hL ?_ hRCE ?_ ?_).le <;>
+      simp only [sarea, ptD, ptC, ptE, ptB] at hRCE ⊢ <;> nlinarith
   · refine shear_mem hr1 hu1' hPsq ?_
     rw [← hRR]; exact (RC_pos_of_central hb hP hR hu1).le
   · refine shear_mem hr1 hu1' hQsq ?_
@@ -282,9 +281,8 @@ theorem second_shear_sq {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlacement
     simp only [sarea, ptB, ptC]; nlinarith
   · refine shear_mem hr1 hu1' hLsq ?_
     rw [← hRR]
-    refine (tc_pos_of_inTri hL ?_ hRCE ?_ ?_).le <;> simp only [sarea, ptD, ptC, ptE, ptB] at hRCE
-        ⊢ <;>
-      nlinarith
+    refine (tc_pos_of_inTri hL ?_ hRCE ?_ ?_).le <;>
+      simp only [sarea, ptD, ptC, ptE, ptB] at hRCE ⊢ <;> nlinarith
   · refine shear_mem hr1 hu1' hPsq ?_
     rw [← hRR]; exact (RC_pos_of_central hb hP hR hu1).le
   · refine shear_mem hr1 hu1' hQsq ?_
@@ -308,11 +306,11 @@ theorem minTriangleArea_lt_A₀_of_R_snd_eq_zero {l b : ℝ} {L P Q R S : Point}
         (typeIIConfig l b L P Q R S ∘ shearPerm0) := by
     funext i
     fin_cases i
-    · show ((0 : ℝ), (0 : ℝ)) = ψ R
+    · change ((0 : ℝ), (0 : ℝ)) = ψ R
       rw [hψa, hu]; ext <;> simp
-    · show ((0 : ℝ), (1 : ℝ)) = ψ ptC
+    · change ((0 : ℝ), (1 : ℝ)) = ψ ptC
       rw [hψa]; ext <;> simp [ptC]
-    · show ((1 : ℝ), (1 : ℝ)) = ψ ptD
+    · change ((1 : ℝ), (1 : ℝ)) = ψ ptD
       rw [hψa]; ext <;> simp [ptD]
     all_goals rfl
   have := CornerFamilies.typeIII_lt_A₀ _ _ _ _ _ _ hE hB hL hP hQ hSq
@@ -376,7 +374,7 @@ theorem secondShear_frame {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlaceme
   have hBDL := hLt.2.2
   refine ⟨by rw [e, min_shear_perm], ⟨hb'0, hb'1, hu, hu1', hSq, hP, hQ, hL, hE⟩, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · show sarea ptD (ptB b') (ψ S) < 0
+  · change sarea ptD (ptB b') (ψ S) < 0
     rw [eCB]; linarith [sarea_swap₁₂ (ptB b) ptC S]
   · refine ⟨?_, ?_, ?_⟩
     · rw [eCB]; linarith [hPc.2.1, sarea_swap₁₂ (ptB b) ptC P]
@@ -386,9 +384,9 @@ theorem secondShear_frame {l b : ℝ} {L P Q R S : Point} (hpl : BalancedPlaceme
     · rw [eCB]; linarith [hQc.2.1, sarea_swap₁₂ (ptB b) ptC Q]
     · rw [eBD]; linarith [hQc.1, sarea_swap₁₂ ptD (ptB b) Q]
     · rw [eDC]; linarith [hQc.2.2, sarea_swap₁₂ ptC ptD Q]
-  · show sarea (ptB b') ptC (ψ L) < 0
+  · change sarea (ptB b') ptC (ψ L) < 0
     rw [eBD]; linarith
-  · show sarea (ptB b') ptC (ψ (ptE l)) < 0
+  · change sarea (ptB b') ptC (ψ (ptE l)) < 0
     rw [eBD]; simp only [sarea, ptB, ptD, ptE]; nlinarith
   · refine ⟨?_, ?_, ?_⟩
     · rw [eCR]; linarith [sarea_swap₁₂ R ptC P]

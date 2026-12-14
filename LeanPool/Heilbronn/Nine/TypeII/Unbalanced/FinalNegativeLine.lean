@@ -195,7 +195,7 @@ theorem F_nonneg (h : NegSetting l b P Q R S T) (hneg : sarea Q T (ptE l) < 0) :
   have hqr : 0 < (1 - l) * R.1 := mul_pos (by linarith [h.row.l_lt]) (by linarith)
   have hv : 0 < 1 - R.2 := by linarith
   refine ⟨hH, hd, ?_⟩
-  show 0 ≤ ((1 - l) * R.1 - 8 / 73) * sarea ptC (ptE l) T -
+  change 0 ≤ ((1 - l) * R.1 - 8 / 73) * sarea ptC (ptE l) T -
     8 / 73 * (2 * (1 - l) * R.1 + (1 - R.2) + sarea ptD R T)
   nlinarith [mul_le_mul_of_nonneg_left a4 hH.le, mul_le_mul_of_nonneg_right a3 hd.le,
     mul_le_mul_of_nonneg_right a1 hv.le, mul_le_mul_of_nonneg_right a3 hqr.le,
@@ -407,7 +407,7 @@ theorem F_le_max (h : NegSetting l b P Q R S T) (_hneg : sarea Q T (ptE l) < 0) 
     rw [show 1 - (1 - R.2) = R.2 by ring]; exact hRCT
   have h6 : 8 / 73 ≤ (1 - R.2) * T.1 - R.1 * (1 - T.2) := hd
   rw [eH, ed]
-  show fxy (8 / 73) (1 - l) R.1 (1 - R.2) T.1 T.2 ≤
+  change fxy (8 / 73) (1 - l) R.1 (1 - R.2) T.1 T.2 ≤
     max (f0Fn (8 / 73) (1 - l) R.1 (1 - R.2)) (f1Fn (8 / 73) (1 - l) R.1 (1 - R.2))
   rcases le_total R.1 T.1 with hx | hx
   · exact (tl_right (by norm_num) hqr (by linarith) hα hq hx h4).trans (le_max_right _ _)

@@ -242,11 +242,11 @@ theorem minTriangleArea_lt_A₀_of_balanced_counts {l b : ℝ} {V W X Y Z : Poin
       · rfl
       · rfl
       · rfl
-      · show pts iL = Pc (τ 4); simp only [τ]; rw [← hfree]; rfl
-      · show pts iP = Pc (τ 5); simp only [τ]; rw [← hfree]; rfl
-      · show pts iQ = Pc (τ 6); simp only [τ]; rw [← hfree]; rfl
-      · show pts iR = Pc (τ 7); simp only [τ]; rw [← hfree]; rfl
-      · show pts iS = Pc (τ 8); simp only [τ]; rw [← hfree]; rfl
+      · change pts iL = Pc (τ 4); simp only [τ]; rw [← hfree]; rfl
+      · change pts iP = Pc (τ 5); simp only [τ]; rw [← hfree]; rfl
+      · change pts iQ = Pc (τ 6); simp only [τ]; rw [← hfree]; rfl
+      · change pts iR = Pc (τ 7); simp only [τ]; rw [← hfree]; rfl
+      · change pts iS = Pc (τ 8); simp only [τ]; rw [← hfree]; rfl
     rw [e]; exact hcon.trans (le_min_comp (by norm_num) Pc hτinj)
   exact balancedRow_excluded ⟨⟨hb, hb1, hl, hl1, hsq iL, hsq iP, hsq iQ, hsq iR, hsq iS⟩, hb2,
     cL, cP, cQ, cR, cS⟩ hmin'

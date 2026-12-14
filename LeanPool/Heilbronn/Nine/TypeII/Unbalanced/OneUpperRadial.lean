@@ -417,8 +417,8 @@ theorem P_scalar {b q r v x y : ℝ} (hbq : 7 / 64 ≤ b * q) (hq : q ≤ 177 / 
     by_contra hb; push Not at hb
     nlinarith [mul_le_mul_of_nonneg_right hb hq0.le]
   have hy1 : 7 / 64 + v * x ≤ y := by nlinarith [mul_le_mul_of_nonneg_right hr hy0]
-  have hx2 : 7 / 64 + 5 / 2 * (7 / 64) * y ≤ x := by nlinarith [mul_le_mul_of_nonneg_right hb.le
-      hy0]
+  have hx2 : 7 / 64 + 5 / 2 * (7 / 64) * y ≤ x := by
+    nlinarith [mul_le_mul_of_nonneg_right hb.le hy0]
   have hy2 : 1 / 4 < y := by nlinarith [mul_le_mul_of_nonneg_right hv.le hx0]
   have hy3 : y ≤ 2 / 5 * (1 - x) - 7 / 64 := by
     nlinarith [mul_le_mul_of_nonneg_right (by linarith : q ≤ 2 / 5) (by linarith : (0 : ℝ) ≤ 1 - x)]

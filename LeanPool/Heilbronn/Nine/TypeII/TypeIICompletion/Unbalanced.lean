@@ -331,19 +331,19 @@ theorem t12_sectors {l b : ℝ} {P Q R S T : Point} (hu : UnbalancedTriRight l b
       InQuad ptD (ptE l) R ptC X → sarea ptD R X < 0 →
       k ∈ {m | FourInteriorQuadrilaterals.InSector (Pc m) (Pc 2) (Pc 6) (Pc 1) (Pc 0)} := by
     intro k X hk hX qX hneg
-    show FourInteriorQuadrilaterals.InSector (Pc k) (Pc 2) (Pc 6) (Pc 1) (Pc 0)
+    change FourInteriorQuadrilaterals.InSector (Pc k) (Pc 2) (Pc 6) (Pc 1) (Pc 0)
     rw [hk]
     refine ⟨hX, hX.1, ?_, qX.1⟩
-    show 0 < sarea R ptD X
+    change 0 < sarea R ptD X
     linarith [sarea_swap₁₂ ptD R X]
   have hRC : ∀ (k : Fin 9) (X : Point), Pc k = X → InTriangle X (ptE l) R ptC →
       InQuad ptD (ptE l) R ptC X → 0 < sarea ptD R X →
       k ∈ {m | FourInteriorQuadrilaterals.InSector (Pc m) (Pc 6) (Pc 1) (Pc 0) (Pc 2)} := by
     intro k X hk hX qX hp
-    show FourInteriorQuadrilaterals.InSector (Pc k) (Pc 6) (Pc 1) (Pc 0) (Pc 2)
+    change FourInteriorQuadrilaterals.InSector (Pc k) (Pc 6) (Pc 1) (Pc 0) (Pc 2)
     rw [hk]
     refine ⟨⟨hX.2.1, qX.2.2.2, ?_⟩, ⟨hX.2.1, hX.2.2, hX.1⟩⟩
-    show 0 < sarea ptD R X
+    change 0 < sarea ptD R X
     exact hp
   have hST : (0 < sarea ptD R S ∧ sarea ptD R T < 0) ∨ (sarea ptD R S < 0 ∧ 0 < sarea ptD R T) := by
     rcases lt_or_gt_of_ne hS0 with hs | hs <;> rcases lt_or_gt_of_ne hT0 with ht | ht
@@ -951,17 +951,17 @@ theorem tri5_apex {b : ℝ} {R S T : Point} (hb : 0 < b) (hb1 : b < 1) (hRsq : R
   have hx : ∀ m, V m = ptB b ∨ (ptB b).1 < (V m).1 := by
     intro m; fin_cases m
     · left; rfl
-    · right; show b < 1; exact hb1
+    · right; change b < 1; exact hb1
     · right; exact (hrt R hRsq hR).1
     · right; exact (hrt S hSsq hS).1
     · right; exact (hrt T hTsq hT).1
   have hy : ∀ m, V m = ptC ∨ -(V m).2 > -(ptC).2 := by
     intro m; fin_cases m
-    · right; show -(0 : ℝ) > -1; norm_num
+    · right; change -(0 : ℝ) > -1; norm_num
     · left; rfl
-    · right; show -R.2 > -1; linarith [(hrt R hRsq hR).2]
-    · right; show -S.2 > -1; linarith [(hrt S hSsq hS).2]
-    · right; show -T.2 > -1; linarith [(hrt T hTsq hT).2]
+    · right; change -R.2 > -1; linarith [(hrt R hRsq hR).2]
+    · right; change -S.2 > -1; linarith [(hrt S hSsq hS).2]
+    · right; change -T.2 > -1; linarith [(hrt T hTsq hT).2]
   have hrange : ∀ A ∈ ({V i, V j, V k} : Set Point), ∃ m, A = V m := by
     intro A hA
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hA

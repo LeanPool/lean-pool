@@ -273,7 +273,9 @@ theorem HDF_empty_OFH_capacity_one (hS : Row h c d f X Y L Q) :
     by_contra hn; push Not at hn
     have hneg : sarea (ptD d) (ptH h) Q < 0 := lt_of_le_of_ne hn hne
     exact noDFH 3 ⟨hU.2.2.1, hU.2.2.2, by
-      have := sarea_swap₁₂ (ptD d) (ptH h) Q; show 0 < sarea (ptH h) (ptD d) Q; linarith⟩
+      have := sarea_swap₁₂ (ptD d) (ptH h) Q
+      change 0 < sarea (ptH h) (ptD d) Q
+      linarith⟩
 
 /-- The lower point gives `hc ≥ 3s`, so `c ≥ 3s`, and `ℓ_x, ℓ_y ≥ s`, `c - ℓ_x, h - ℓ_y ≥ 2s`,
 `ℓ_x + ℓ_y ≤ 1 - s`. -/
@@ -583,18 +585,24 @@ theorem Row.word_L (hS : Row h c d f X Y L Q) :
   rcases hne.lt_or_gt with h03 | h03
   · left
     refine ⟨wordAtL_of_lt (by decide) fun u v huv => ?_, h03⟩
-    fin_cases u <;> fin_cases v <;> simp at huv ⊢ <;>
+    fin_cases u <;> fin_cases v <;>
       first
-      | exact oh_pos h01 | exact oh_pos h02 | exact oh_neg h03 | exact oh_neg h04
-      | exact oh_pos h12 | exact oh_pos h13 | exact oh_pos h14 | exact oh_pos h23
-      | exact oh_pos h24 | exact oh_pos h34
+      | exact (not_lt_of_ge (by decide) huv).elim
+      | simp only [List.getD_eq_getElem?_getD]
+        first
+        | exact oh_pos h01 | exact oh_pos h02 | exact oh_neg h03 | exact oh_neg h04
+        | exact oh_pos h12 | exact oh_pos h13 | exact oh_pos h14 | exact oh_pos h23
+        | exact oh_pos h24 | exact oh_pos h34
   · right
     refine ⟨wordAtL_of_lt (by decide) fun u v huv => ?_, h03⟩
-    fin_cases u <;> fin_cases v <;> simp at huv ⊢ <;>
+    fin_cases u <;> fin_cases v <;>
       first
-      | exact oh_pos h01 | exact oh_pos h02 | exact oh_pos h03 | exact oh_neg h04
-      | exact oh_pos h12 | exact oh_pos h13 | exact oh_pos h14 | exact oh_pos h23
-      | exact oh_pos h24 | exact oh_pos h34
+      | exact (not_lt_of_ge (by decide) huv).elim
+      | simp only [List.getD_eq_getElem?_getD]
+        first
+        | exact oh_pos h01 | exact oh_pos h02 | exact oh_pos h03 | exact oh_neg h04
+        | exact oh_pos h12 | exact oh_pos h13 | exact oh_pos h14 | exact oh_pos h23
+        | exact oh_pos h24 | exact oh_pos h34
 
 end
 

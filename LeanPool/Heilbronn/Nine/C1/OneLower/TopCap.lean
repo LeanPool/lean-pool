@@ -436,16 +436,16 @@ theorem atMostInside_one_CDX_XFH_OFH_DFH (hS : Placement h c d f L P Q X) (hfd :
   refine ⟨?_, ?_, ?_, ?_⟩
   · exact cap_one H (a := 1) (b := 2) (e := 8) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num)
-      (by show |sarea (ptC c) (ptD d) X| < ρ; rw [abs_of_pos c1]; linarith)
+      (by change |sarea (ptC c) (ptD d) X| < ρ; rw [abs_of_pos c1]; linarith)
   · exact cap_one H (a := 8) (b := 3) (e := 4) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num)
-      (by show |sarea X (ptF f) (ptH h)| < ρ; rw [abs_of_pos x1]; linarith)
+      (by change |sarea X (ptF f) (ptH h)| < ρ; rw [abs_of_pos x1]; linarith)
   · exact cap_one H (a := 0) (b := 3) (e := 4) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num)
-      (by show |sarea ptO (ptF f) (ptH h)| < ρ; rw [abs_of_pos hO0]; exact hO1)
+      (by change |sarea ptO (ptF f) (ptH h)| < ρ; rw [abs_of_pos hO0]; exact hO1)
   · exact cap_one H (a := 2) (b := 3) (e := 4) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num)
-      (by show |sarea (ptD d) (ptF f) (ptH h)| < ρ; rw [abs_of_pos hU0]; exact hU)
+      (by change |sarea (ptD d) (ptF f) (ptH h)| < ρ; rw [abs_of_pos hU0]; exact hU)
 
 /-- The positive area `α = [XFH] = (1-h)g + f(h-k)` is below `1 - 7s/3 < ρ` (for `k ≥ h`,
 `α ≤ 1 - h ≤ 1 - 3s`; for `k < h`, `(1-f)k ≥ s` and AM-GM give
@@ -654,9 +654,9 @@ theorem count_le_two {V : Fin 6 → Point} {L P Q : Point} {wL wP wQ : HullWord 
   rw [decide_eq_true_eq]
   simp only [insideCount, List.countP_cons, List.countP_nil]
   rcases h1 : hullInside wL a b e <;> rcases h2 : hullInside wP a b e <;>
-    rcases h3 : hullInside wQ a b e <;> simp
-  exact hcap a b e ((hasHullWord_inside_iff hL hab hbe).1 h1)
-    ((hasHullWord_inside_iff hP hab hbe).1 h2) ((hasHullWord_inside_iff hQ hab hbe).1 h3)
+    rcases h3 : hullInside wQ a b e <;> try decide
+  exact (hcap a b e ((hasHullWord_inside_iff hL hab hbe).1 h1)
+    ((hasHullWord_inside_iff hP hab hbe).1 h2) ((hasHullWord_inside_iff hQ hab hbe).1 h3)).elim
 
 /-- Helper (count test, capacity one): if the triangle `V_aV_bV_e` has capacity one, the words
 pass its capacity-one test of `prelimTest`. -/
@@ -680,11 +680,11 @@ theorem count_le_one {V : Fin 6 → Point} {L P Q X : Point} {wL wP wQ : HullWor
   have iP := hasHullWord_inside_iff hP hab hbe
   have iQ := hasHullWord_inside_iff hQ hab hbe
   rcases h1 : hullInside wL a b e <;> rcases h2 : hullInside wP a b e <;>
-    rcases h3 : hullInside wQ a b e <;> simp
-  · exact two 1 2 (by decide) (iP.1 h2) (iQ.1 h3)
-  · exact two 0 2 (by decide) (iL.1 h1) (iQ.1 h3)
-  · exact two 0 1 (by decide) (iL.1 h1) (iP.1 h2)
-  · exact two 0 1 (by decide) (iL.1 h1) (iP.1 h2)
+    rcases h3 : hullInside wQ a b e <;> try decide
+  · exact (two 1 2 (by decide) (iP.1 h2) (iQ.1 h3)).elim
+  · exact (two 0 2 (by decide) (iL.1 h1) (iQ.1 h3)).elim
+  · exact (two 0 1 (by decide) (iL.1 h1) (iP.1 h2)).elim
+  · exact (two 0 1 (by decide) (iL.1 h1) (iP.1 h2)).elim
 
 /-- Helper (global capacity two, `OneCorner.globalC1OccupancyCorollary`): no triangle of three
 hull vertices contains all of `L, P, Q`. -/
@@ -803,11 +803,11 @@ theorem hexagon_edges {h c d f : ℝ} (hA : C1Anchors h c d f) {X : Point}
   have hx : 0 < x := by linarith
   intro i k h1 h2
   fin_cases i <;> fin_cases k <;> simp [hexagon, sarea, ptO, ptC, ptD, ptF, ptH] at h1 h2 ⊢
-  · exact mul_pos h0c hd
-  · exact mul_pos h0c hy
-  · exact h0c
-  · exact mul_pos h0c h0h
-  · exact mul_pos hd h0c
+  · linarith [mul_pos h0c hd]
+  · linarith [mul_pos h0c hy]
+  · linarith [h0c]
+  · linarith [mul_pos h0c h0h]
+  · linarith [mul_pos hd h0c]
   · linarith [mul_pos h1c hyd, mul_nonneg hd.le h1x]
   · linarith [mul_nonneg hd.le hcf]
   · linarith [mul_pos h1c h0h, mul_pos hd h0c]
@@ -823,10 +823,10 @@ theorem hexagon_edges {h c d f : ℝ} (hA : C1Anchors h c d f) {X : Point}
   · linarith [mul_nonneg h1h.le hcf]
   · linarith [mul_pos h1h h1f, mul_pos hf h1d]
   · linarith [mul_pos h1h hxf, mul_nonneg hf.le h1y]
-  · exact mul_pos h0h h0c
-  · exact h0h
-  · exact mul_pos h0h hx
-  · exact mul_pos h0h hf
+  · linarith [mul_pos h0h h0c]
+  · linarith [h0h]
+  · linarith [mul_pos h0h hx]
+  · linarith [mul_pos h0h hf]
 
 /-- Helper: an upper point of the top-cap hexagon `O, C, D, X, F, H` is strictly inside `HCD` or
 `HDF` (no zero area against `H, D`), so it is strictly left of every hexagon edge. -/

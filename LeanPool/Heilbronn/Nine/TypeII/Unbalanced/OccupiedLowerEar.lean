@@ -156,7 +156,7 @@ theorem stress_nonneg_of_Q_inside_EBR (h : OccSetting l b P Q R S T) (hQ : InTri
     3 * s ≤ δ ∧ s ≤ Z ∧ s ≤ sarea (ptB b) T Q ∧ 0 ≤ (δ - 2 * s) * A - s * (δ + Z) ∧
       s < A := by
   intro s δ A Z
-  show 3 * (8 / 73) ≤ sarea (ptE l) (ptB b) R ∧ 8 / 73 ≤ sarea (ptB b) R T ∧
+  change 3 * (8 / 73) ≤ sarea (ptE l) (ptB b) R ∧ 8 / 73 ≤ sarea (ptB b) R T ∧
     8 / 73 ≤ sarea (ptB b) T Q ∧ 0 ≤ (sarea (ptE l) (ptB b) R - 2 * (8 / 73)) *
       sarea (ptE l) (ptB b) T - 8 / 73 * (sarea (ptE l) (ptB b) R + sarea (ptB b) R T) ∧
     8 / 73 < sarea (ptE l) (ptB b) T
@@ -236,9 +236,9 @@ theorem stress_nonneg_at_q0 (h : OccSetting l b P Q R S T) (hQ : InTriangle Q (p
   rw [eδ] at hδ3
   have hΔ : 0 ≤ (1 - l) - q0Fn (8 / 73) b := by linarith
   refine ⟨hDEB, hq3, hq0, hm1, hm2, ?_, ?_⟩
-  · show 3 * (8 / 73) ≤ deltaFn (q0Fn (8 / 73) b) b R.1 R.2
+  · change 3 * (8 / 73) ≤ deltaFn (q0Fn (8 / 73) b) b R.1 R.2
     rw [hδq]; nlinarith [mul_nonneg hΔ (sub_nonneg.2 hbr.le)]
-  · show 0 ≤ (deltaFn (q0Fn (8 / 73) b) b R.1 R.2 - 2 * (8 / 73)) * aFn (q0Fn (8 / 73) b) b T -
+  · change 0 ≤ (deltaFn (q0Fn (8 / 73) b) b R.1 R.2 - 2 * (8 / 73)) * aFn (q0Fn (8 / 73) b) b T -
       8 / 73 * (deltaFn (q0Fn (8 / 73) b) b R.1 R.2 + sarea (ptB b) R T)
     rw [hδq, haq]
     nlinarith [mul_nonneg hΔ (mul_nonneg (sub_nonneg.2 hbr.le) (by linarith : (0 : ℝ) ≤
@@ -343,7 +343,7 @@ theorem occ_parameter_bounds (h : OccSetting l b P Q R S T) :
         (c' - ((1 - R.1) * c' / (1 - b) + b * (8 / 73) / (1 - R.1))) * ((1 - b) * (1 - R.1)) := by
       rw [e]; unfold deltaFn; simp only [hc', cFn] at key ⊢; linarith
     exact le_of_mul_le_mul_right this (by positivity)
-  show deltaFn (q0Fn (8 / 73) b) b R.1 R.2 ≤ c' - 2 * Real.sqrt (c' * (b * (8 / 73) / (1 - b)))
+  change deltaFn (q0Fn (8 / 73) b) b R.1 R.2 ≤ c' - 2 * Real.sqrt (c' * (b * (8 / 73) / (1 - b)))
   linarith
 
 /-- The scalar facts used by `b_bounds_of_Q_inside_EBR`, `r_bounds_of_Q_inside_EBR`,
@@ -784,12 +784,12 @@ theorem h1Fn_nonneg_or_h2Fn_nonneg (h : OccSetting l b P Q R S T) (hQ : InTriang
   refine ⟨h15, hFCB, hV2, h16, hK, hE0, ?_⟩
   rcases hK with hK | hK
   · left
-    show 0 ≤ h1Fn (8 / 73) (q0Fn (8 / 73) b) b R.1 R.2
+    change 0 ≤ h1Fn (8 / 73) (q0Fn (8 / 73) b) b R.1 R.2
     unfold h1Fn
     exact add_nonneg (mul_nonneg (mul_nonneg hL.le (sq_nonneg b)) hK)
       (mul_nonneg (by norm_num) hE0)
   · right
-    show 0 ≤ h2Fn (8 / 73) (q0Fn (8 / 73) b) b R.1 R.2
+    change 0 ≤ h2Fn (8 / 73) (q0Fn (8 / 73) b) b R.1 R.2
     unfold h2Fn
     exact mul_nonneg (mul_nonneg hL.le (sq_nonneg b)) hK
 

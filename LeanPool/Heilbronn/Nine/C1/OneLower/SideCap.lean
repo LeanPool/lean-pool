@@ -270,21 +270,21 @@ theorem atMostInside_one_OFH_CDF_FXH_OXH (hS : Placement h c d f L P Q X) :
   refine ⟨?_, ?_, ?_, ?_⟩
   · refine C1OneLowerTopCap.cap_one H (a := 0) (b := 3) (e := 4) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
-    show |sarea ptO (ptF f) (ptH h)| < ρ
+    change |sarea ptO (ptF f) (ptH h)| < ρ
     rw [abs_of_pos oO]; simp only [sarea, ptO, ptF, ptH]; nlinarith
   · refine C1OneLowerTopCap.cap_one H (a := 1) (b := 2) (e := 3) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
-    show |sarea (ptC c) (ptD d) (ptF f)| < ρ
+    change |sarea (ptC c) (ptD d) (ptF f)| < ρ
     rw [abs_of_pos oC]; simp only [sarea, ptC, ptD, ptF]
     nlinarith [mul_nonneg (sub_nonneg.2 (hdh.trans hh.le)) (sub_nonneg.2 hfc)]
   · refine C1OneLowerTopCap.cap_one H (a := 3) (b := 8) (e := 4) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
-    show |sarea (ptF f) X (ptH h)| < ρ
+    change |sarea (ptF f) X (ptH h)| < ρ
     rw [abs_of_pos oF]; simp only [sarea, ptF, ptH]
     nlinarith [mul_nonneg hf.le (sub_nonneg.2 y1), mul_nonneg (sub_nonneg.2 hh.le) x0]
   · refine C1OneLowerTopCap.cap_one H (a := 0) (b := 8) (e := 4) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
-    show |sarea ptO X (ptH h)| < ρ
+    change |sarea ptO X (ptH h)| < ρ
     rw [abs_of_pos oX]; simp only [sarea, ptO, ptH]
     nlinarith [mul_le_mul_of_nonneg_left (show X.1 ≤ f by linarith) h0.le]
 
@@ -321,11 +321,11 @@ theorem hexagon_edges {h c d f : ℝ} (hA : C1Anchors h c d f) {X : Point} (hX :
   have hhd : 0 ≤ h - d := by linarith
   intro i k h1 h2
   fin_cases i <;> fin_cases k <;> simp [hexagon, sarea, ptO, ptC, ptD, ptF, ptH] at h1 h2 ⊢
-  · exact mul_pos h0c hd
-  · exact h0c
-  · exact mul_pos h0c hy
-  · exact mul_pos h0c h0h
-  · exact mul_pos hd h0c
+  · linarith [mul_pos h0c hd]
+  · linarith [h0c]
+  · linarith [mul_pos h0c hy]
+  · linarith [mul_pos h0c h0h]
+  · linarith [mul_pos hd h0c]
   · linarith [mul_nonneg hd.le hcf]
   · linarith [mul_pos hd hcx, mul_pos h1c hy]
   · linarith [mul_pos h1c h0h, mul_pos hd h0c]
@@ -341,10 +341,10 @@ theorem hexagon_edges {h c d f : ℝ} (hA : C1Anchors h c d f) {X : Point} (hX :
   · linarith [mul_pos hx hy, mul_pos hyh hcx]
   · linarith [mul_pos hyh h1x, mul_nonneg hx.le hyd]
   · linarith
-  · exact mul_pos h0h h0c
-  · exact h0h
-  · exact mul_pos h0h hf
-  · exact mul_pos h0h hx
+  · linarith [mul_pos h0h h0c]
+  · linarith [h0h]
+  · linarith [mul_pos h0h hf]
+  · linarith [mul_pos h0h hx]
 
 /-- Helper: the hull hexagon `O, C, D, F, X, H` is convex (counterclockwise). -/
 theorem convex_hexagon {h c d f : ℝ} {L P Q X : Point} (hS : Placement h c d f L P Q X) :
@@ -667,7 +667,7 @@ theorem occupancyBound_le_abs_sarea {P : Fin 9 → Point} (hmin : A₀ ≤ minTr
     obtain ⟨a2, b2, e2, h2⟩ := hS j2 (by rw [hj]; simp)
     have hι : Function.Injective ![a, b, e, j1, j2] := by
       intro x y hxy
-      fin_cases x <;> fin_cases y <;> simp at hxy <;>
+      fin_cases x <;> fin_cases y <;>
         first | rfl | exact absurd hxy ‹_› | exact absurd hxy.symm ‹_›
     have hm : A₀ ≤ minTriangleArea ![P a, P b, P e, P j1, P j2] := by
       refine le_minTriangleArea (by norm_num) _ fun x y w hxy hyw => ?_
