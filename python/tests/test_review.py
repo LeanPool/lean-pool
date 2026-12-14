@@ -901,6 +901,30 @@ def test_infra_skip_comment_is_sticky_and_explains_itself() -> None:
     assert "**Verdict:**" not in body
 
 
+@pytest.mark.parametrize("old_job_prefix", ["", "[job:llm-review]\n\n"])
+def test_post_reuses_legacy_and_tagged_reviews(
+    monkeypatch: pytest.MonkeyPatch, old_job_prefix: str
+) -> None:
+    """Updating an existing sticky review puts the job tag before its marker."""
+    from lean_pool import review
+
+    marker = review.LLM_REVIEW_MARKER
+    published = []
+
+    def run_gh(*args, stdin=None):
+        if stdin is None:
+            return json.dumps([{"id": 42, "body": old_job_prefix + marker}])
+        published.append((args, json.loads(stdin)["body"]))
+
+    monkeypatch.setattr(review, "run_gh", run_gh)
+    review.post_comment("7", marker + "\nUpdated review", "acme/pool")
+
+    assert len(published) == 1
+    arguments, body = published[0]
+    assert arguments[:4] == ("api", "-X", "PATCH", "repos/acme/pool/issues/comments/42")
+    assert body == f"[job:llm-review]\n\n{marker}\nUpdated review"
+
+
 def test_render_pr_context_handles_an_empty_description() -> None:
     """An author who wrote no description is reported as such, not blank."""
     from lean_pool.review import PullRequestContext, render_pr_context

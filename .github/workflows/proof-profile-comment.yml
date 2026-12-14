@@ -67,13 +67,14 @@ jobs:
           # Marker so subsequent runs update the same comment instead of
           # stacking new ones.
           marker="<!-- proof-profile-comment -->"
+          job_label="[job:proof-profile]"
           {
-            printf '%s\n' "$marker"
+            printf '%s\n\n%s\n' "$job_label" "$marker"
             cat payload/proof-profile.md
           } > comment-body.md
 
           existing=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
-            --jq "[.[] | select(.body | startswith(\"$marker\"))] | first | .id // empty")
+            --jq "[.[] | select(.body | startswith(\"$marker\") or startswith(\"$job_label\n\n$marker\"))] | first | .id // empty")
 
           if [ -n "$existing" ]; then
             jq -n --rawfile body comment-body.md '{body: $body}' \

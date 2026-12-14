@@ -91,7 +91,7 @@ def test_render_comment_includes_marker_and_metadata_table() -> None:
         ]
     )
 
-    assert body.startswith(ADVISORY_MARKER)
+    assert body.startswith(f"[job:project-advisory]\n\n{ADVISORY_MARKER}")
     assert "| `demo` | added | [acme/demo](https://github.com/acme/demo) |" in body
     assert "`Apache-2.0`" in body
     assert "`2026-06-20`" in body
@@ -102,7 +102,7 @@ def test_render_comment_handles_pr_without_project_changes() -> None:
     """Non-content PRs still get a clear advisory comment."""
     body = render_comment([])
 
-    assert body.startswith(ADVISORY_MARKER)
+    assert body.startswith(f"[job:project-advisory]\n\n{ADVISORY_MARKER}")
     assert "No added or changed `LeanPool/projects.yml`" in body
 
 
@@ -780,15 +780,16 @@ def test_a_marker_in_someone_elses_comment_is_not_the_sticky_comment(
     )
 
 
+@pytest.mark.parametrize("job_prefix", ["", "[job:project-advisory]\n\n"])
 def test_the_writers_own_comment_is_found_after_someone_elses(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, job_prefix: str
 ) -> None:
     """An earlier comment with the marker does not hide the sticky one."""
     comments = [
         {"id": 98, "body": f"{ADVISORY_MARKER}\ntheirs", "user": {"login": "x"}},
         {
             "id": 99,
-            "body": f"{ADVISORY_MARKER}\nold",
+            "body": f"{job_prefix}{ADVISORY_MARKER}\nold",
             "user": {"login": ADVISORY_AUTHOR},
         },
     ]

@@ -1,5 +1,9 @@
 # Lean Pool supervisory review
 
+Start each inline review comment and thread reply with `[job:greptile]` on its
+own line, followed by a blank line. The review summary already gets this label
+from the repository configuration.
+
 Apply this rubric to every pull request that adds or materially changes a pooled
 formalization. It is the same review standard used by Lean Pool's daily project
 acquisition automation. Your comparative advantage is repository-wide,

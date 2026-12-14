@@ -732,12 +732,13 @@ jobs:
           # Same marker as the companion workflow, so either poster updates
           # the other's comment instead of stacking a duplicate.
           marker="<!-- proof-profile-comment -->"
+          job_label="[job:proof-profile]"
           {
-            printf '%s\n' "$marker"
+            printf '%s\n\n%s\n' "$job_label" "$marker"
             cat proof-profile.md
           } > comment-body.md
           existing=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
-            --jq "[.[] | select(.body | startswith(\"$marker\"))] | first | .id // empty")
+            --jq "[.[] | select(.body | startswith(\"$marker\") or startswith(\"$job_label\n\n$marker\"))] | first | .id // empty")
           if [ -n "$existing" ]; then
             jq -n --rawfile body comment-body.md '{body: $body}' \
               | gh api -X PATCH "repos/$REPO/issues/comments/$existing" --input -

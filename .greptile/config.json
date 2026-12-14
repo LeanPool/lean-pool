@@ -20,5 +20,5 @@
   },
   "statusCheck": true,
   "statusCommentsEnabled": true,
-  "comment": "Advisory cross-file review against Lean Pool's supervisory rubric. This is not by itself a significance, source-verification, or merge verdict."
+  "comment": "[job:greptile]\n\nAdvisory cross-file review against Lean Pool's supervisory rubric. This is not by itself a significance, source-verification, or merge verdict."
 }
