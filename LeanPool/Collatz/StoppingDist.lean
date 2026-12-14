@@ -189,10 +189,82 @@ theorem goodSet_card_ten : (goodSet 10).card = 960 := by
   have h2 : ∑ s ∈ range (10 + 1), (aliveRow 10).getD s 0 = 64 := by decide +kernel
   omega
 
+/-- Pair each count with its predecessor in a single traversal of the row. -/
+private def advanceAliveRow (level : ℕ) (row : List ℕ) : List ℕ :=
+  (List.zipWith (· + ·) (row ++ [0]) (0 :: row)).zipIdx.map fun (count, index) =>
+    if 2 ^ level ≤ 3 ^ index then count else 0
+
+private theorem getElem_append_zero (row : List ℕ) (index : ℕ)
+    (bound : index < (row ++ [0]).length) :
+    (row ++ [0])[index] = row.getD index 0 := by
+  by_cases within : index < row.length
+  · rw [List.getElem_append_left within, List.getD_eq_getElem _ _ within]
+  · have last : index = row.length := by
+      simp only [List.length_append, List.length_singleton] at bound
+      omega
+    subst index
+    rw [List.getElem_append_right (le_refl _), List.getD_eq_default _ _ (le_refl _)]
+    simp
+
+private theorem getElem_cons_zero (row : List ℕ) (index : ℕ)
+    (bound : index < (0 :: row).length) :
+    (0 :: row)[index] = if index = 0 then 0 else row.getD (index - 1) 0 := by
+  cases index with
+  | zero => simp
+  | succ index =>
+    have within : index < row.length := by
+      simpa only [List.length_cons, Nat.succ_lt_succ_iff] using bound
+    simp only [List.getElem_cons_succ, Nat.succ_ne_zero, ite_false, Nat.succ_sub_one,
+      List.getD_eq_getElem _ _ within]
+
+private theorem advanceAliveRow_eq (k : ℕ) (row : List ℕ) (length : row.length = k + 1) :
+    advanceAliveRow (k + 1) row = (List.range (k + 2)).map (fun s =>
+      if 2 ^ (k + 1) ≤ 3 ^ s then row.getD s 0 + (if s = 0 then 0 else row.getD (s - 1) 0)
+      else 0) := by
+  unfold advanceAliveRow
+  apply List.ext_getElem
+  · simp [length]
+  · intro index _ _
+    rw [List.getElem_map, List.getElem_map, List.getElem_zipIdx, List.getElem_zipWith,
+      List.getElem_range]
+    simp only [Nat.zero_add, getElem_append_zero, getElem_cons_zero]
+
+private def linearAliveRow (k : ℕ) : List ℕ :=
+  Nat.rec [1] (fun k row => advanceAliveRow (k + 1) row) k
+
+private theorem aliveRow_length (k : ℕ) : (aliveRow k).length = k + 1 := by
+  cases k <;> simp [aliveRow]
+
+private theorem linearAliveRow_eq (k : ℕ) : linearAliveRow k = aliveRow k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    change advanceAliveRow (k + 1) (linearAliveRow k) = _
+    rw [ih]
+    exact advanceAliveRow_eq k _ (aliveRow_length k)
+
+private theorem sum_getD_range (row : List ℕ) :
+    (∑ s ∈ range row.length, row.getD s 0) = row.sum := by
+  induction row with
+  | nil => simp
+  | cons count tail ih =>
+    rw [List.length_cons, sum_range_succ', List.sum_cons]
+    simp only [List.getD_cons_zero, List.getD_cons_succ, ih, Nat.add_comm]
+
+private theorem linearAliveSum_eq (k : ℕ) :
+    (∑ s ∈ range (k + 1), (aliveRow k).getD s 0) = (linearAliveRow k).sum := by
+  rw [linearAliveRow_eq]
+  conv_lhs => rw [← aliveRow_length k]
+  exact sum_getD_range _
+
+private theorem linearAliveSum_hundred :
+    (linearAliveRow 100).sum = 302560669500543257546172187 := by decide +kernel
+
 theorem goodSet_card_hundred : (goodSet 100).card = 2 ^ 100 - 302560669500543257546172187 := by
   have h := goodSet_card_add 100
   have h2 : ∑ s ∈ range (100 + 1), (aliveRow 100).getD s 0 = 302560669500543257546172187 := by
-    decide +kernel
+    as_aux_lemma =>
+      exact (linearAliveSum_eq 100).trans linearAliveSum_hundred
   omega
 
 end Collatz
