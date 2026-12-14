@@ -1,0 +1,112 @@
+slug: anomalous-regularization
+title: Anomalous regularization of passive scalars up to the Obukhov–Corrsin exponent
+summary: >-
+  Constructs a periodic divergence-free drift that gives uniform positive-time Hölder
+  regularity and exponential variance decay for passive scalars on the two-dimensional
+  torus along diffusivity bands accumulating at zero. It proves Hölder bounds for
+  essential left L² traces on admissible tubes following the finite-stage flow,
+  and subsequential transport limits along diffusivities in those bands tending to zero.
+  The global limit uses weak solutions with uniformly bounded L² initial data on
+  every finite forward interval from a common initial time. Convergence is locally
+  uniform strictly after that time. The local limit uses a common outer tube and a
+  uniform normalized space-time L² bound.
+branch: analysis of partial differential equations
+entry_module: LeanPool.AnomalousRegularization
+authors:
+- Scott Armstrong
+- Vlad Vicol
+source:
+  title: Anomalous regularization of passive scalars up to the Obukhov–Corrsin exponent
+  url: https://hexagonmath.org/2611.00165v1
+  upstream_url: https://github.com/scottnarmstrong/AVAnomalousRegularization/tree/49cf93805f946b1b716118d083c8680d07bac0ea
+  github_repo: scottnarmstrong/AVAnomalousRegularization
+  commit: 49cf93805f946b1b716118d083c8680d07bac0ea
+  announcement_date: '2026-11-06'
+  announcement_url: https://hexagonmath.org/2611.00165v1
+  palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-06-000001&version=1
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  Armstrong and Vicol developed the mathematics, specified the main statements,
+  and directed the formalization. The upstream record credits the Lean code to
+  Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.1 Sol, and GPT-6 Luna.
+main_declarations:
+- AVRegularity.PaperFacing.paper_main_results
+- AVRegularity.interior_regularity_and_dissipation
+- AVRegularity.local_interior_regularity
+- AVRegularity.vanishing_diffusivity_limits
+- AVRegularity.vanishing_diffusivity_limits_local
+main_results:
+- declaration: AVRegularity.PaperFacing.paper_main_results
+  source_ref: >-
+    Theorems A and B (Section 3), Theorem C (Section 9.4), and Corollary D
+    (Section 9.5), with shared parameters
+  informal: >-
+    For admissible α, s, q and a fast profile, one scale threshold works for
+    every stream sequence satisfying the recursion at or above that threshold.
+    Each sequence defines one limit drift with the global regularity and
+    dissipation bounds in the prescribed diffusivity bands. On admissible tubes
+    following the finite-stage flow, the smaller-disc essential left L² traces
+    satisfy spatial Hölder bounds after the waiting time. The global and local
+    transport limits take diffusivities tending to zero within the bands. For the
+    global limit, the weak solutions have uniformly bounded L² initial data and
+    solve the equation on every finite forward interval from a common initial time.
+    A subsequence of continuous representatives converges locally uniformly strictly
+    after that time. The local limit uses a common outer tube and a uniform normalized
+    space-time L² bound.
+- declaration: AVRegularity.interior_regularity_and_dissipation
+  source_ref: Theorems A and B, Section 3, equations (3.2)–(3.6), existential form
+  informal: >-
+    For each 0 < α < 1/3 and 0 < s < (1 − α)/2, one bounded periodic divergence-free
+    α-Hölder drift and one sequence of disjoint diffusivity bands give uniform
+    positive-time spatial C^s regularity for weak solutions with L² data and
+    exponential decay of their variance.
+- declaration: AVRegularity.interior_regularity_construction
+  source_ref: Theorem A, Section 3, equations (3.2)–(3.3)
+  informal: >-
+    The drift obtained from the prescribed stream recursion satisfies the global
+    positive-time C^s estimate, uniformly over the prescribed diffusivity bands.
+- declaration: AVRegularity.uniform_anomalous_dissipation_construction
+  source_ref: Theorem B, Section 3, equations (3.4)–(3.6)
+  informal: >-
+    For the constructed drift and prescribed diffusivity bands, dissipation on
+    each unit time interval is bounded below by a fixed fraction of the variance
+    at its start. The variance satisfies an exponential upper bound.
+- declaration: AVRegularity.local_interior_regularity
+  source_ref: Theorem C, Section 9.4
+  informal: >-
+    For diffusivities in the prescribed bands, consider a local energy solution
+    on an admissible outer tube following the specified finite-stage flow. At
+    every time after the waiting time in the observation window, its essential
+    left L² trace has a continuous spatial representative on the smaller moving
+    disc with a C^s estimate controlled by the normalized space-time L² average
+    on the outer tube.
+- declaration: AVRegularity.vanishing_diffusivity_limits
+  source_ref: Corollary D(a), Section 9.5
+  informal: >-
+    Let diffusivities in the prescribed bands tend to zero. The weak solutions have
+    uniformly bounded L² initial data at one common time a and solve the equation
+    on every finite forward interval from a. On a subsequence their continuous
+    representatives converge locally uniformly for t > a. The limit solves the
+    transport equation, has the weak L² limit of the subsequence's initial data as
+    its weak initial trace, and retains the regularity bounds.
+- declaration: AVRegularity.vanishing_diffusivity_limits_local
+  source_ref: Corollary D(b), Section 9.5
+  informal: >-
+    Let diffusivities in the prescribed bands tend to zero. For local energy
+    solutions on a fixed admissible outer tube following the finite-stage flow,
+    assume a uniform normalized space-time L² bound on that tube. The continuous
+    representatives converge along a subsequence uniformly on compact subsets of
+    the smaller tube. The limit solves the transport equation in the interior and
+    satisfies the local estimates.
+tags:
+- advection-diffusion
+- anomalous-dissipation
+- homogenization
+- transport-equations
+msc:
+- 35B65
+- 35B27
+- 35Q35
+- 76F25
