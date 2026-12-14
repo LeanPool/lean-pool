@@ -121,12 +121,12 @@ main_results:
   informal: Over a ring R, for a projective module P and linear maps g and h from P to X, the
     ranges of g and h are equal if and only if (g ∘ pr₁) ∘ e = h ∘ pr₁ for some automorphism e
     of P × P, where pr₁ is the first projection of P × P onto P.
-  source_ref: Alderliefste, "Uniform presentation bounds on surjective towers",
-    hexagon:2612.00979v1 (https://hexagonmath.org/2612.00979v1), Lemma 2.1, the elementary
-    operations of one step, for an arbitrary projective module.
+  source_ref: Floris Alderliefste, hexagon:2612.00979v1 (https://hexagonmath.org/2612.00979v1),
+    proof of Lemma 2.1. The four elementary operations apply here to an arbitrary projective
+    module.
 - declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
   informal: If P is projective and g, h from P to X have the same range, there are
-    endomorphisms B, C of P (with g B = h and h C = g) such that the composite of the four shears
+    endomorphisms B, C of P such that the composite of the four shears
     (x, y) ↦ (x − y, y) ↦ (x − y, x) ↦ (x − y, x − C(x − y)) ↦ (x − y + B(x − C(x − y)), …)
     of P × P carries (g ∘ pr₁) to (h ∘ pr₁).
 - declaration: LinearMap.comp_fst_comp_prodShearSwap

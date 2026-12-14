@@ -57,6 +57,12 @@ sources:
   id: https://hexagonmath.org/2612.00009v2
   relationship: formalizes
   note: Theorem 7.1 covers the integers and residue rings of modulus at least two.
+- title: Uniform presentation bounds characterize ordinary finite-presentation effectivity
+    on countable surjective ring towers
+  id: https://hexagonmath.org/2612.00979v1
+  relationship: formalizes
+  note: Floris Alderliefste's proof of Lemma 2.1 supplies the four block operations.
+    The Lean result extends that step to arbitrary projective modules and adds the converse.
 related_formalizations:
 - name: mycaule/lean-pool
   id: https://github.com/mycaule/lean-pool
