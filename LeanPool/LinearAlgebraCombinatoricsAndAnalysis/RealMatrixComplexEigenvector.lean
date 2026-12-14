@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Basic.Complex.BigOperators
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.RingTheory.Complex
+import Mathlib.RingTheory.RootsOfUnity.Complex
+import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 
@@ -24,8 +27,10 @@ plane, stable under `M`, on which `M` acts in the basis `(x, y)` by the matrix `
 For `ζ = e^{iθ}` this is the rotation matrix `[[cos θ, sin θ], [−sin θ, cos θ]]`, and the rotation
 through `2π / h` has order `h`.
 
-The statements on the plane are proved over any ordered field, for a linear endomorphism `c` of
-a vector space and vectors `x, y` with `c x = a x − b y` and `c y = b x + a y`.
+For a module with the same action equations, span preservation works over any ring and the
+matrix calculation over any commutative ring. Linear independence holds for a torsion-free
+module over a linearly ordered commutative ring. The rotation laws follow from Tau Ceti’s
+special linear group rotation. Its order follows from Mathlib’s primitive-root theorem.
 
 ## Main definitions
 
@@ -79,11 +84,12 @@ end Matrix
 
 namespace LinearMap
 
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+variable {K V : Type*}
 
 /-- If `c x = a x − b y` and `c y = b x + a y` with `b ≠ 0`, and `x`, `y` are not both zero, then
 `x` and `y` are linearly independent. -/
-theorem linearIndependent_pair_of_rotation [LinearOrder K] [IsStrictOrderedRing K]
+theorem linearIndependent_pair_of_rotation [CommRing K] [AddCommGroup V] [Module K V]
+    [LinearOrder K] [IsStrictOrderedRing K] [Module.IsTorsionFree K V]
     (c : V →ₗ[K] V) {x y : V} {a b : K} (hb : b ≠ 0) (hx : c x = a • x - b • y)
     (hy : c y = b • x + a • y) (hxy : x ≠ 0 ∨ y ≠ 0) :
     LinearIndependent K ![x, y] := by
@@ -110,15 +116,15 @@ theorem linearIndependent_pair_of_rotation [LinearOrder K] [IsStrictOrderedRing 
 
 /-- If `c x = a x − b y` and `c y = b x + a y`, then `c` maps the span of `x` and `y` into
 itself. -/
-theorem mapsTo_span_pair_of_rotation (c : V →ₗ[K] V) {x y : V} {a b : K}
+theorem mapsTo_span_pair_of_rotation [Ring K] [AddCommGroup V] [Module K V]
+    (c : V →ₗ[K] V) {x y : V} {a b : K}
     (hx : c x = a • x - b • y) (hy : c y = b • x + a • y) :
     Set.MapsTo c (Submodule.span K (Set.range ![x, y])) (Submodule.span K (Set.range ![x, y])) := by
   intro v hv
   have hxm : x ∈ Submodule.span K (Set.range ![x, y]) := Submodule.subset_span ⟨0, rfl⟩
   have hym : y ∈ Submodule.span K (Set.range ![x, y]) := Submodule.subset_span ⟨1, rfl⟩
-  have : Submodule.span K (Set.range ![x, y]) ≤
-      (Submodule.span K (Set.range ![x, y])).comap c := by
-    rw [Submodule.span_le]
+  have hImage := (Submodule.image_span_subset c (Set.range ![x, y])
+    (Submodule.span K (Set.range ![x, y]))).2 (by
     rintro _ ⟨i, rfl⟩
     fin_cases i
     · change c x ∈ Submodule.span K (Set.range ![x, y])
@@ -126,12 +132,13 @@ theorem mapsTo_span_pair_of_rotation (c : V →ₗ[K] V) {x y : V} {a b : K}
       exact Submodule.sub_mem _ (Submodule.smul_mem _ _ hxm) (Submodule.smul_mem _ _ hym)
     · change c y ∈ Submodule.span K (Set.range ![x, y])
       rw [hy]
-      exact Submodule.add_mem _ (Submodule.smul_mem _ _ hxm) (Submodule.smul_mem _ _ hym)
-  exact this hv
+      exact Submodule.add_mem _ (Submodule.smul_mem _ _ hxm) (Submodule.smul_mem _ _ hym))
+  exact hImage ⟨v, hv, rfl⟩
 
 /-- If `c x = a x − b y` and `c y = b x + a y` with `x`, `y` linearly independent, the matrix of
 `c` on the plane spanned by `x` and `y`, in the basis `(x, y)`, is `[[a, b], [−b, a]]`. -/
-theorem toMatrix_restrict_span_pair_of_rotation (c : V →ₗ[K] V) {x y : V} {a b : K}
+theorem toMatrix_restrict_span_pair_of_rotation [CommRing K] [AddCommGroup V] [Module K V]
+    (c : V →ₗ[K] V) {x y : V} {a b : K}
     (hx : c x = a • x - b • y) (hy : c y = b • x + a • y) (hli : LinearIndependent K ![x, y]) :
     LinearMap.toMatrix (Module.Basis.span hli) (Module.Basis.span hli)
         (c.restrict (mapsTo_span_pair_of_rotation c hx hy)) = !![a, b; -b, a] := by
@@ -174,15 +181,17 @@ theorem linearIndependent_re_im_of_mulVec_eq_smul (M : Matrix n n ℝ) {v : n �
 noncomputable def planeRotation (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ]
 
+private theorem planeRotation_eq_coe_rotation (θ : ℝ) :
+    planeRotation θ = (SpecialLinearGroup.rotation θ : Matrix (Fin 2) (Fin 2) ℝ) :=
+  (SpecialLinearGroup.coe_rotation θ).symm
+
 theorem planeRotation_mul (θ φ : ℝ) :
     planeRotation θ * planeRotation φ = planeRotation (θ + φ) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [planeRotation, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+  simp only [planeRotation_eq_coe_rotation, ← SpecialLinearGroup.coe_mul,
+    ← SpecialLinearGroup.rotation_add]
 
 theorem planeRotation_zero : planeRotation 0 = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [planeRotation]
+  rw [planeRotation_eq_coe_rotation, SpecialLinearGroup.rotation_zero, SpecialLinearGroup.coe_one]
 
 theorem planeRotation_pow (θ : ℝ) (k : ℕ) : planeRotation θ ^ k = planeRotation (k * θ) := by
   induction k with
@@ -192,35 +201,36 @@ theorem planeRotation_pow (θ : ℝ) (k : ℕ) : planeRotation θ ^ k = planeRot
 theorem planeRotation_eq_one_iff {θ : ℝ} (h₁ : -(2 * π) < θ) (h₂ : θ < 2 * π) :
     planeRotation θ = 1 ↔ θ = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ planeRotation_zero⟩
-  have := congrFun (congrFun h 0) 0
-  simp only [planeRotation, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.one_apply_eq] at this
-  exact (Real.cos_eq_one_iff_of_lt_of_lt h₁ h₂).mp this
+  have hEntry := congrArg (fun m : Matrix (Fin 2) (Fin 2) ℝ ↦ m 0 0) h
+  exact (Real.cos_eq_one_iff_of_lt_of_lt h₁ h₂).mp (by simpa [planeRotation] using hEntry)
+
+/-- The rotation through `2π / h` has order `h`. -/
+theorem orderOf_planeRotation_two_pi_div {h : ℕ} (hh : 0 < h) :
+    orderOf (planeRotation (2 * π / h)) = h := by
+  have hMatrix (θ : ℝ) : planeRotation θ = Algebra.leftMulMatrix Complex.basisOneI
+      (Complex.exp (((-θ : ℝ) : ℂ) * I)) := by
+    rw [planeRotation, Algebra.leftMulMatrix_complex,
+      Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    simp
+  have hAngle : (((-(2 * π / h) : ℝ) : ℂ) * I) = -(2 * π * I / h) := by
+    push_cast
+    ring
+  rw [hMatrix, hAngle, Complex.exp_neg]
+  change orderOf ((Algebra.leftMulMatrix Complex.basisOneI).toMonoidHom
+    (Complex.exp (2 * π * I / h))⁻¹) = h
+  rw [orderOf_injective _ (Algebra.leftMulMatrix_injective _)]
+  exact (Complex.isPrimitiveRoot_exp h hh.ne').inv.eq_orderOf.symm
 
 /-- The `k`-th power of the rotation through `2π / h`, for `k ≤ h`, is the identity exactly when
 `k = 0` or `k = h`. -/
 theorem planeRotation_pow_eq_one_iff {h k : ℕ} (hh : 0 < h) (hk : k ≤ h) :
     planeRotation (2 * π / h) ^ k = 1 ↔ k = 0 ∨ k = h := by
-  have hpos : (0 : ℝ) < h := by exact_mod_cast hh
-  rcases eq_or_lt_of_le hk with rfl | hlt
-  · simp only [planeRotation_pow, or_true, iff_true]
-    rw [mul_div_cancel₀ _ hpos.ne']
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [planeRotation]
-  · have hlt' : (k : ℝ) < h := by exact_mod_cast hlt
-    rw [planeRotation_pow, planeRotation_eq_one_iff]
-    · simp [Real.pi_ne_zero, hpos.ne', hlt.ne]
-    · have : 0 ≤ (k : ℝ) * (2 * π / h) := by positivity
-      linarith [Real.pi_pos]
-    · rw [mul_div_assoc', div_lt_iff₀ hpos]
-      nlinarith [Real.pi_pos]
-
-/-- The rotation through `2π / h` has order `h`. -/
-theorem orderOf_planeRotation_two_pi_div {h : ℕ} (hh : 0 < h) :
-    orderOf (planeRotation (2 * π / h)) = h := by
-  refine (orderOf_eq_iff hh).2 ⟨((planeRotation_pow_eq_one_iff hh le_rfl).2 (Or.inr rfl)),
-    fun m hm hm0 ↦ ?_⟩
-  rw [Ne, planeRotation_pow_eq_one_iff hh hm.le]
-  omega
+  rw [← orderOf_dvd_iff_pow_eq_one, orderOf_planeRotation_two_pi_div hh]
+  constructor
+  · intro hDvd
+    by_cases hk0 : k = 0
+    · exact Or.inl hk0
+    · exact Or.inr (hk.antisymm (Nat.le_of_dvd (Nat.pos_of_ne_zero hk0) hDvd))
+  · rintro (rfl | rfl) <;> simp
 
 end Matrix

@@ -91,8 +91,8 @@ public theorem problem_exists_not_tendsto_fugledeKadisonDet.{u_1, u_3} :
   sorry
 
 public theorem problem_linearIndependent_pair_of_rotation.{u_1, u_2} :
-    ∀ {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V] [Module K V] [LinearOrder K]
-      [IsStrictOrderedRing K] (c : V →ₗ[K] V) {x y : V} {a b : K},
+    ∀ {K : Type u_1} {V : Type u_2} [CommRing K] [AddCommGroup V] [Module K V] [LinearOrder K]
+      [IsStrictOrderedRing K] [Module.IsTorsionFree K V] (c : V →ₗ[K] V) {x y : V} {a b : K},
       b ≠ 0 →
         c x = a • x - b • y →
           c y = b • x + a • y → x ≠ 0 ∨ y ≠ 0 → LinearIndependent K ![x, y] :=
@@ -106,7 +106,7 @@ public theorem problem_linearIndependent_re_im_of_mulVec_eq_smul.{u_1} :
   sorry
 
 public theorem problem_toMatrix_restrict_span_pair_of_rotation.{u_1, u_2} :
-    ∀ {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V] [Module K V] (c : V →ₗ[K] V)
+    ∀ {K : Type u_1} {V : Type u_2} [CommRing K] [AddCommGroup V] [Module K V] (c : V →ₗ[K] V)
       {x y : V} {a b : K} (hx : c x = a • x - b • y) (hy : c y = b • x + a • y)
       (hli : LinearIndependent K ![x, y]),
       LinearMap.toMatrix (Module.Basis.span hli) (Module.Basis.span hli)

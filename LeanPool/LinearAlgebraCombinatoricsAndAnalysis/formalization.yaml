@@ -28,7 +28,7 @@ project:
     eigenvector x + i y for a non-real eigenvalue a + b i, the real and imaginary parts
     x and y are linearly independent and span a plane stable under the matrix, on which
     it acts in the basis (x, y) by [[a, b], [−b, a]]; the rotation matrix through 2π/h
-    has order h. Supporting files restate,
+    has order h by Mathlib’s primitive-root theorem. Supporting files restate,
     in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
     lemma (Tau Ceti), the finite q-binomial theorem (in the pool) and the class-two
@@ -82,7 +82,10 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/63e29584130873cdfe56cd69e6d7db2ce24afc97/Grothendieck/RepresentationTheory/Folder123KostantCoxeterPlane.lean
   relationship: adapts
   note: Source for the real and imaginary parts of a complex eigenvector and the rotation
-    plane, generalised here to ordered fields where possible.
+    plane. The generalization gives span preservation over a ring, the restriction matrix
+    over a commutative ring, and pair independence for torsion-free modules over linearly
+    ordered commutative rings. The rotation laws use Tau Ceti’s special linear group
+    rotation and its order uses Mathlib’s primitive-root theorem.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
