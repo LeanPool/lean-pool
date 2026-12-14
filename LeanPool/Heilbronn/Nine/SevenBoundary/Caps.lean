@@ -64,7 +64,7 @@ def capK : ℝ := 4 + 2 * Real.sqrt 3
 /-! ### Helpers: area costs from the standing hypothesis -/
 
 /-- Evaluates a signed area of a named configuration. -/
-macro "sa_eval" : tactic =>
+macro (name := signedAreaEval) "sa_eval" : tactic =>
   `(tactic| (simp [sevenConfig, sevenConfig₁, sevenAnchorConfig, sarea] <;> ring))
 
 /-- A triangle of nonnegative orientation in a configuration of least area at least `7/128` has

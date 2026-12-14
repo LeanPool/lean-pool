@@ -514,9 +514,10 @@ theorem triangularHullLemma (A B C : Point) (X : Fin 4 → Point)
 /-! ### At least four upper points -/
 
 /-- Injectivity of an explicit index vector from the pairwise distinctness facts in context. -/
-macro "inj_tac" : tactic => `(tactic| (intro x y hxy; fin_cases x <;> fin_cases y <;>
-  first | rfl | (simp at hxy; done) |
-    (exfalso; simp at hxy; first | exact absurd hxy ‹_› | exact absurd hxy.symm ‹_›)))
+macro (name := injectiveIndexVector) "inj_tac" : tactic =>
+  `(tactic| (intro x y hxy; fin_cases x <;> fin_cases y <;>
+    first | rfl | (simp at hxy; done) |
+      (exfalso; simp at hxy; first | exact absurd hxy ‹_› | exact absurd hxy.symm ‹_›)))
 
 /-- The index of the free point `i` in `typeIIIConfig`. -/
 def fr (a : Fin 6) : Fin 9 := ⟨a.val + 3, by omega⟩

@@ -132,7 +132,7 @@ theorem inTriangle_edges [NeZero n] (hn : 3 ≤ n) {V : Fin n → Point} (hV : I
 theorem ofFn_getD (r : Fin n → ℕ) (i : Fin n) : (List.ofFn r).getD i.val 0 = r i := by
   simp [List.getD_eq_getElem?_getD]
 
-theorem lastOK_ofFn_take [NeZero n] {r : Fin n → ℕ} (hr : HullAntisymm r) (i : ℕ) (hi : i < n) :
+theorem lastOK_ofFn_take {r : Fin n → ℕ} (hr : HullAntisymm r) (i : ℕ) (hi : i < n) :
     lastOK n ((List.ofFn r).take (i + 1)) = true := by
   unfold lastOK
   simp only [List.length_take, List.length_ofFn, List.all_eq_true, List.mem_range]
