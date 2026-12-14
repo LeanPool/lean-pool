@@ -1897,16 +1897,20 @@ def render_infra_skip_comment(reviewed_head_sha: str) -> str:
 def post_comment(pr_number: str, body: str, repo_full_name: str) -> None:
     """Create or update the sticky LLM review PR comment."""
     job_prefix = f"{LLM_REVIEW_JOB_LABEL}\n\n"
+    publisher_id = int(run_gh("api", "user", "--jq", ".id"))
     comments_json = run_gh(
         "api",
+        "--paginate",
+        "--slurp",
         f"repos/{repo_full_name}/issues/{pr_number}/comments?per_page=100",
     )
-    comments = json.loads(comments_json)
     existing_id = next(
         (
             comment["id"]
-            for comment in comments
-            if (comment.get("body") or "").startswith(
+            for page in json.loads(comments_json)
+            for comment in page
+            if (comment.get("user") or {}).get("id") == publisher_id
+            and (comment.get("body") or "").startswith(
                 (LLM_REVIEW_MARKER, job_prefix + LLM_REVIEW_MARKER)
             )
         ),

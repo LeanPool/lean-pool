@@ -20,5 +20,5 @@
   },
   "statusCheck": true,
   "statusCommentsEnabled": true,
-  "comment": "[job:greptile]\n\nAdvisory cross-file review against Lean Pool's supervisory rubric. This is not by itself a significance, source-verification, or merge verdict."
+  "instructions": "Start the review summary, each inline review comment, and each thread reply with [job:greptile] on its own first line, followed by a blank line. Describe the summary as an advisory cross-file review against Lean Pool's supervisory rubric."
 }

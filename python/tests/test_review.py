@@ -901,27 +901,54 @@ def test_infra_skip_comment_is_sticky_and_explains_itself() -> None:
     assert "**Verdict:**" not in body
 
 
-@pytest.mark.parametrize("old_job_prefix", ["", "[job:llm-review]\n\n"])
-def test_post_reuses_legacy_and_tagged_reviews(
-    monkeypatch: pytest.MonkeyPatch, old_job_prefix: str
+@pytest.mark.parametrize("old_job_prefix", ["", "[job:llm-review]\n\n", None])
+def test_post_uses_only_the_authenticated_review_publisher(
+    monkeypatch: pytest.MonkeyPatch, old_job_prefix: str | None
 ) -> None:
-    """Updating an existing sticky review puts the job tag before its marker."""
+    """Update the publisher's sticky review or create one if only copies exist."""
     from lean_pool import review
 
     marker = review.LLM_REVIEW_MARKER
     published = []
 
     def run_gh(*args, stdin=None):
+        if args == ("api", "user", "--jq", ".id"):
+            return "17\n"
         if stdin is None:
-            return json.dumps([{"id": 42, "body": old_job_prefix + marker}])
-        published.append((args, json.loads(stdin)["body"]))
+            assert args[:3] == ("api", "--paginate", "--slurp")
+            pages = [
+                [
+                    {"id": 1, "user": {"id": 99}, "body": marker},
+                    {"id": 2, "user": None, "body": marker},
+                    {
+                        "id": 3,
+                        "user": {"id": 99},
+                        "body": f"[job:llm-review]\n\n{marker}",
+                    },
+                ],
+            ]
+            if old_job_prefix is not None:
+                pages.append(
+                    [{"id": 42, "user": {"id": 17}, "body": old_job_prefix + marker}]
+                )
+            return json.dumps(pages)
+        published.append((args, stdin))
 
     monkeypatch.setattr(review, "run_gh", run_gh)
     review.post_comment("7", marker + "\nUpdated review", "acme/pool")
 
     assert len(published) == 1
     arguments, body = published[0]
-    assert arguments[:4] == ("api", "-X", "PATCH", "repos/acme/pool/issues/comments/42")
+    if old_job_prefix is None:
+        assert arguments[:3] == ("pr", "comment", "7")
+    else:
+        assert arguments[:4] == (
+            "api",
+            "-X",
+            "PATCH",
+            "repos/acme/pool/issues/comments/42",
+        )
+        body = json.loads(body)["body"]
     assert body == f"[job:llm-review]\n\n{marker}\nUpdated review"
 
 
