@@ -386,7 +386,7 @@ theorem atMostOne_inDBRandDER (h : Row123 l b P Q R S T)
       field_simp
     · simp only [hsF, hΛ_def, radialLambda]
       field_simp
-      try ring
+      ring
   have hsr : ∀ p q r, sarea (m p) (m q) (m r) = -sarea p q r / Λ := by
     intro p q r; rw [hm_def, sarea_affineMap, hdet, hDRW]; field_simp
   have tH : ∀ Y : Point, InTriangle Y ptD (ptE l) R → InTriangle (m Y) hsA hsE (hsH hh) := by
@@ -503,7 +503,7 @@ theorem noPointInside_EBR_of_upper_cut (h : Row123 l b P Q R S T)
   refine ⟨h1, h2, h3, h4, ?_, hR, hS, hT, ?_⟩
   · have hm : (7 / 64 : ℝ) / 2 ≤ minTriangleArea (typeIIConfig l b P Q R S T) := by linarith
     exact noPointInside_of_lt (a := 2) (b := 3) (c := 6) hm (by
-      show sarea (ptE l) (ptB b) R < 3 * (7 / 64); linarith)
+      change sarea (ptE l) (ptB b) R < 3 * (7 / 64); linarith)
   · obtain ⟨-, hbr, -, -, -, -, -⟩ := quad_order hb hb1 h.R_mem h.S_mem hq.1
     have hu1 : R.2 < 1 := by have := h.R_right; simp only [sarea, ptB, ptC] at this; nlinarith
     refine ⟨?_, ?_, ?_, ?_⟩

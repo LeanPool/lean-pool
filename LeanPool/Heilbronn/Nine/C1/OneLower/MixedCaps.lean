@@ -440,8 +440,7 @@ theorem count_eight {P : Fin 9 → Point} (ι : Fin 8 → Fin 9) (hι : Function
           · have hne : k ≠ m + 1 := by
               intro e'; rw [e'] at e
               have : (m + 1 : Fin 8) - m = (m - 1) - m := by rw [e]
-              simp at this
-              exact absurd this (by decide)
+              exact (by decide : (1 : Fin 8) ≠ -1) (by simpa using this)
             have := edge_pos (n := 8) (by norm_num) hV m k hkm hne
             simp only [Function.comp_apply] at this
             linarith

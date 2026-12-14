@@ -236,7 +236,7 @@ theorem G_nonneg (h : WedgeSetting l b P Q R S T) :
     let B₁ := sarea (ptE l) S ptC
     0 ≤ (B₁ - 2 * s) * sarea (ptE l) R S - s * (A + B₁) ∧ 3 * s < B₁ := by
   intro s A B₁
-  show 0 ≤ (sarea (ptE l) S ptC - 2 * (8 / 73)) * sarea (ptE l) R S -
+  change 0 ≤ (sarea (ptE l) S ptC - 2 * (8 / 73)) * sarea (ptE l) R S -
       8 / 73 * (sarea (ptE l) R ptC + sarea (ptE l) S ptC) ∧ 3 * (8 / 73) < sarea (ptE l) S ptC
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hA, hB⟩ := wedge_facts h
   obtain ⟨-, e2, -, hδ, hδA, -⟩ := wedge_identities h
@@ -339,7 +339,7 @@ theorem fStar_gStar_nonneg (h : WedgeSetting l b P Q R S T) :
   rw [e4] at hFs hGs
   refine ⟨hDER, by unfold fStar deltaStar; exact hFs, by unfold gStar deltaStar; exact hGs, hr3,
     hr65, ?_, hq910⟩
-  show 3 * (8 / 73) / R.1 ≤ 1 - l
+  change 3 * (8 / 73) / R.1 ≤ 1 - l
   rw [div_le_iff₀ hr0]; linarith
 
 /-- The weighted sum `W = F_* + (7/2)G_*` is the concave quadratic
@@ -568,7 +568,11 @@ theorem counts_to_labels {l b : ℝ} {V W X Y Z : Point} (hd : TypeII.TypeIIData
     TypeII.freeIdx m, TypeII.freeIdx n] ?_ ?_
   · intro x y hxy
     have hv := congrArg Fin.val hxy
-    fin_cases x <;> fin_cases y <;> first | rfl | (exfalso; simp [hfi] at hv; try omega)
+    fin_cases x <;> fin_cases y
+    any_goals rfl
+    all_goals exfalso
+    all_goals simp [hfi] at hv
+    all_goals omega
   · funext x
     fin_cases x
     any_goals rfl
@@ -596,7 +600,7 @@ theorem tri_of_right {b : ℝ} {R S T : Point} (h : RightHullTriangular (ptB b) 
     TypeII.TriangularHull ![TypeII.ptB b, TypeII.ptC, R, S, T] := by
   rcases h with ⟨hS, hT⟩ | ⟨hR, hT⟩ | ⟨hR, hS⟩
   · refine ⟨0, 2, 1, fun i => ?_⟩
-    show _ ∈ convexHull ℝ ({ptB b, R, ptC} : Set Point)
+    change _ ∈ convexHull ℝ ({ptB b, R, ptC} : Set Point)
     fin_cases i
     · exact subset_convexHull ℝ _ (by simp [ptB, ptC, TypeII.ptB, TypeII.ptC])
     · exact subset_convexHull ℝ _ (by simp [ptB, ptC, TypeII.ptB, TypeII.ptC])
@@ -604,7 +608,7 @@ theorem tri_of_right {b : ℝ} {R S T : Point} (h : RightHullTriangular (ptB b) 
     · exact mem_of_inTriangle hS
     · exact mem_of_inTriangle hT
   · refine ⟨0, 3, 1, fun i => ?_⟩
-    show _ ∈ convexHull ℝ ({ptB b, S, ptC} : Set Point)
+    change _ ∈ convexHull ℝ ({ptB b, S, ptC} : Set Point)
     fin_cases i
     · exact subset_convexHull ℝ _ (by simp [ptB, ptC, TypeII.ptB, TypeII.ptC])
     · exact subset_convexHull ℝ _ (by simp [ptB, ptC, TypeII.ptB, TypeII.ptC])
@@ -612,7 +616,7 @@ theorem tri_of_right {b : ℝ} {R S T : Point} (h : RightHullTriangular (ptB b) 
     · exact subset_convexHull ℝ _ (by simp [ptB, ptC, TypeII.ptB, TypeII.ptC])
     · exact mem_of_inTriangle hT
   · refine ⟨0, 4, 1, fun i => ?_⟩
-    show _ ∈ convexHull ℝ ({ptB b, T, ptC} : Set Point)
+    change _ ∈ convexHull ℝ ({ptB b, T, ptC} : Set Point)
     fin_cases i
     · exact subset_convexHull ℝ _ (by simp [ptB, ptC, TypeII.ptB, TypeII.ptC])
     · exact subset_convexHull ℝ _ (by simp [ptB, ptC, TypeII.ptB, TypeII.ptC])

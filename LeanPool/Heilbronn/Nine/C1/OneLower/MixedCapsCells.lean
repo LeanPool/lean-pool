@@ -910,10 +910,11 @@ theorem MCell.branch (C : MCell key h c d f Q) (fs : List SFact) (sp : Model.MSp
       have hx' := hall x hx
       simp only [signBranches, List.mem_cons, List.not_mem_nil, or_false] at hbr
       have ha9 : x.1.1 ≠ 9 := by
-        rcases hbr with rfl | rfl <;> simp at hx <;> subst hx <;> simp <;> omega
+        rcases hbr with rfl | rfl <;> simp only [List.mem_singleton] at hx <;>
+          subst hx <;> simp <;> omega
       simp only [MHolds, ha9, ite_false]
-      refine ⟨?_, ?_, ?_, hx'⟩ <;> rcases hbr with rfl | rfl <;> simp at hx <;> subst hx <;>
-        simp <;> omega
+      refine ⟨?_, ?_, ?_, hx'⟩ <;> rcases hbr with rfl | rfl <;>
+        simp only [List.mem_singleton] at hx <;> subst hx <;> simp <;> omega
     · exact ⟨[], by simp, by simp [AllHold]⟩
   | cut =>
     simp only [Model.branches]

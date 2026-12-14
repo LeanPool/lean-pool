@@ -267,9 +267,9 @@ private theorem rightAndTwoTop {h c d f : ℝ} {P : Fin 4 → Point} {x y z l : 
     · rw [s0]; exact hx
     · rw [s1]; exact hz
     · rw [s2]; exact hy
-    · rw [s1, s2]; show 0 < sarea (1, d) (P z) (P y)
+    · rw [s1, s2]; change 0 < sarea (1, d) (P z) (P y)
       have := sarea_swap₂₃ (1, d) (P y) (P z); linarith
-    · rw [s1, s2]; show 0 < sarea (P z) (P y) (f, 1)
+    · rw [s1, s2]; change 0 < sarea (P z) (P y) (f, 1)
       have := sarea_swap₁₂ (P y) (P z) (f, 1); linarith
   · -- `Y` inside `D Z F`
     exfalso
@@ -364,7 +364,7 @@ theorem exists_perm_oneEach_or_twoTop {h c d f : ℝ} {W X Y Z : Point} (hA : C1
           (ane i 2 (by norm_num)) (mem_hull_of_inTriangle ⟨u1, u2, ?_⟩)
         have hneg' : sarea (0, h) (1, d) (P i) < 0 := hneg
         have := sarea_swap₁₂ (0, h) (1, d) (P i)
-        show 0 < sarea (1, d) (0, h) (P i); linarith
+        change 0 < sarea (1, d) (0, h) (P i); linarith
       · exact notIn i hi 4 2 3 (ane i 4 (by norm_num)) (ane i 2 (by norm_num))
           (ane i 3 (by norm_num)) (mem_hull_of_inTriangle ⟨hpos, u3, u4⟩)
     · exact hR
@@ -427,14 +427,14 @@ theorem exists_perm_oneEach_or_twoTop {h c d f : ℝ} {W X Y Z : Point} (hA : C1
     have H' := H.relabel σ
     have topc : ∀ k : Fin 3, InTopCap d f ((P ∘ σ) k.castSucc) := by
       intro k; fin_cases k
-      · show InTopCap d f (P (σ 0)); rw [s0]; exact hx
-      · show InTopCap d f (P (σ 1)); rw [s1]; exact hy
-      · show InTopCap d f (P (σ 2)); rw [s2]; exact hz
+      · change InTopCap d f (P (σ 0)); rw [s0]; exact hx
+      · change InTopCap d f (P (σ 1)); rw [s1]; exact hy
+      · change InTopCap d f (P (σ 2)); rw [s2]; exact hz
     have nl : ∀ k : Fin 3, σ k.castSucc ≠ l := by
       intro k; fin_cases k
-      · show σ 0 ≠ l; rw [s0]; exact hxl
-      · show σ 1 ≠ l; rw [s1]; exact hyl
-      · show σ 2 ≠ l; rw [s2]; exact hzl
+      · change σ 0 ≠ l; rw [s0]; exact hxl
+      · change σ 1 ≠ l; rw [s1]; exact hyl
+      · change σ 2 ≠ l; rw [s2]; exact hzl
     obtain ⟨τ, hin | hin⟩ := three_top_inner H' topc
     · have hne : σ (τ 2).castSucc ≠ σ (τ 1).castSucc := fun e' =>
         (by decide : (2 : Fin 3) ≠ 1) (τ.injective (Fin.castSucc_injective _ (σ.injective e')))
@@ -823,13 +823,29 @@ theorem not_triangularHull_quad {D F X Y : Point} (hDXY : 0 < sarea D X Y)
     intro m
     fin_cases m
     · refine ⟨X, F, by simp; linarith, fun i hi => ?_⟩
-      fin_cases i <;> simp at hi ⊢ <;> first | rw [z] | rw [z'] | linarith
+      fin_cases i
+      · exact (hi rfl).elim
+      · exact (z X F).le
+      · exact (z' X F).le
+      · exact c2.le.trans (neg_nonpos.mpr hXYF.le)
     · refine ⟨D, Y, by simp; linarith, fun i hi => ?_⟩
-      fin_cases i <;> simp at hi ⊢ <;> first | rw [z] | rw [z'] | linarith
+      fin_cases i
+      · exact (z' D Y).le
+      · exact (hi rfl).elim
+      · exact c4.le.trans (neg_nonpos.mpr hDXY.le)
+      · exact (z D Y).le
     · refine ⟨Y, D, by simp; linarith, fun i hi => ?_⟩
-      fin_cases i <;> simp at hi ⊢ <;> first | rw [z] | rw [z'] | linarith
+      fin_cases i
+      · exact (z Y D).le
+      · exact c6.le.trans hDFY.le
+      · exact (hi rfl).elim
+      · exact (z' Y D).le
     · refine ⟨F, X, by simp; linarith, fun i hi => ?_⟩
-      fin_cases i <;> simp at hi ⊢ <;> first | rw [z] | rw [z'] | linarith
+      fin_cases i
+      · exact c8.le.trans hDFX.le
+      · exact (z' F X).le
+      · exact (z F X).le
+      · exact (hi rfl).elim
   have hex : ∀ i j k : Fin 4, ∃ m : Fin 4, m ≠ i ∧ m ≠ j ∧ m ≠ k := by decide
   rintro ⟨i, j, k, hall⟩
   obtain ⟨m, hmi, hmj, hmk⟩ := hex i j k
@@ -1089,21 +1105,23 @@ theorem octOne_edges_lo {h c d f : ℝ} (hA : C1Anchors h c d f) {R X Y : Point}
   intro i k hi h1 h2
   fin_cases i <;> simp at hi <;> fin_cases k <;>
     simp [octagonOneEach, sarea, ptO, ptC, ptD, ptF, ptH] at h1 h2 ⊢
-  · exact mul_pos h0c hry
-  · exact mul_pos h0c hd
-  · exact mul_pos h0c hxy0
-  · exact h0c
-  · exact mul_pos h0c hyy0
-  · exact mul_pos h0c h0h
-  · exact mul_pos hry h0c
+  · linarith [mul_pos h0c hry]
+  · linarith [mul_pos h0c hd]
+  · linarith [mul_pos h0c hxy0]
+  · linarith [h0c]
+  · linarith [mul_pos h0c hyy0]
+  · linarith [mul_pos h0c h0h]
+  · linarith [mul_pos hry h0c]
   · linarith
-  · exact edgeCR_aux hd (by linarith) hxy0 (by linarith [mul_nonneg hd.le h1xx, mul_pos h1c hxd])
-      hry.le
+  · have hEdge := edgeCR_aux (c := c) (rx := rx) (px := xx) hd (by linarith) hxy0
+      (by linarith [mul_nonneg hd.le h1xx, mul_pos h1c hxd]) hry.le
+    linarith only [hEdge]
   · have := edgeCR_aux (c := c) (rx := rx) (px := f) (py := 1) hd (by linarith) one_pos
       (by linarith [mul_nonneg hd.le hcf]) hry.le
     linarith
-  · exact edgeCR_aux hd (by linarith) hyy0
+  · have hEdge := edgeCR_aux (c := c) (rx := rx) (px := yx) hd (by linarith) hyy0
       (by linarith [mul_pos h1c hyy0, mul_nonneg hd.le (show 0 ≤ c - yx by linarith)]) hry.le
+    linarith only [hEdge]
   · linarith [mul_pos hrc h0h, mul_pos hry h0c]
   · linarith [mul_pos h0c hdr]
   · linarith
@@ -1177,12 +1195,12 @@ theorem octOne_edges_hi {h c d f : ℝ} (hA : C1Anchors h c d f) {R X Y : Point}
       linarith)]
   · linarith [mul_nonneg hyx.le h1xy, mul_pos hyh hxf]
   · linarith
-  · exact mul_pos h0h h0c
-  · exact mul_pos h0h hrx0
-  · exact h0h
-  · exact mul_pos h0h hxx0
-  · exact mul_pos h0h hf
-  · exact mul_pos h0h hyx
+  · linarith [mul_pos h0h h0c]
+  · linarith [mul_pos h0h hrx0]
+  · linarith [h0h]
+  · linarith [mul_pos h0h hxx0]
+  · linarith [mul_pos h0h hf]
+  · linarith [mul_pos h0h hyx]
 
 /-- Helper: the edge tests of the `two_top` octagon for the edges `V₀V₁, …, V₃V₄`, from coordinate
 bounds of the three cap points, the convexity of `D, X, Y, F`, the order `x_x > y_x`, `y_y > x_y`
@@ -1223,18 +1241,20 @@ theorem octTwo_edges_lo {h c d f : ℝ} (hA : C1Anchors h c d f) {R X Y : Point}
   intro i k hi h1 h2
   fin_cases i <;> simp at hi <;> fin_cases k <;>
     simp [octagonTwoTop, sarea, ptO, ptC, ptD, ptF, ptH] at h1 h2 ⊢
-  · exact mul_pos h0c hry
-  · exact mul_pos h0c hd
-  · exact mul_pos h0c hxy0
-  · exact mul_pos h0c hyy0
-  · exact h0c
-  · exact mul_pos h0c h0h
-  · exact mul_pos hry h0c
+  · linarith [mul_pos h0c hry]
+  · linarith [mul_pos h0c hd]
+  · linarith [mul_pos h0c hxy0]
+  · linarith [mul_pos h0c hyy0]
+  · linarith [h0c]
+  · linarith [mul_pos h0c h0h]
+  · linarith [mul_pos hry h0c]
   · linarith
-  · exact edgeCR_aux hd (by linarith) hxy0 (by linarith [mul_nonneg hd.le h1xx, mul_pos h1c hxd])
-      hry.le
-  · exact edgeCR_aux hd (by linarith) hyy0 (by linarith [mul_nonneg hd.le h1yx, mul_pos h1c hyd])
-      hry.le
+  · have hEdge := edgeCR_aux (c := c) (rx := rx) (px := xx) hd (by linarith) hxy0
+      (by linarith [mul_nonneg hd.le h1xx, mul_pos h1c hxd]) hry.le
+    linarith only [hEdge]
+  · have hEdge := edgeCR_aux (c := c) (rx := rx) (px := yx) hd (by linarith) hyy0
+      (by linarith [mul_nonneg hd.le h1yx, mul_pos h1c hyd]) hry.le
+    linarith only [hEdge]
   · have := edgeCR_aux (c := c) (rx := rx) (px := f) (py := 1) hd (by linarith) one_pos
       (by linarith [mul_nonneg hd.le hcf]) hry.le
     linarith
@@ -1310,12 +1330,12 @@ theorem octTwo_edges_hi {h c d f : ℝ} (hA : C1Anchors h c d f) {R X Y : Point}
   · linarith [mul_pos h1h h1f, mul_pos hf h1d]
   · linarith [mul_pos h1h hxf, mul_nonneg hf.le h1xy]
   · linarith [mul_pos h1h hyf, mul_nonneg hf.le h1yy]
-  · exact mul_pos h0h h0c
-  · exact mul_pos h0h hrx0
-  · exact h0h
-  · exact mul_pos h0h hxx0
-  · exact mul_pos h0h hyx0
-  · exact mul_pos h0h hf
+  · linarith [mul_pos h0h h0c]
+  · linarith [mul_pos h0h hrx0]
+  · linarith [h0h]
+  · linarith [mul_pos h0h hxx0]
+  · linarith [mul_pos h0h hyx0]
+  · linarith [mul_pos h0h hf]
 
 /-- Helper: a right-cap point with the raw bounds `-[CDR] > s`, `c r_y > s` has `r_y > 0`,
 `r_x > c` and `r_y < d`. -/

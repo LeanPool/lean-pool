@@ -282,7 +282,7 @@ theorem fFn_nonneg_of_Q_above_ES (h : UpperPairSetting l b P Q R S T) (hQ : 0 < 
         8 / 73 * (sarea (ptE l) R ptC + sarea (ptE l) S ptC)) ^ 2 := by nlinarith
   refine ⟨hEST, hQERC, hQESC, hTERC, hTESC, hKA, hKB, hK, show sarea (ptE l) R ptC + 8 / 73 ≤
     sarea (ptE l) R ptC + sarea R S ptC by linarith, hX, hJ, ?_⟩
-  show 0 ≤ fFn (8 / 73) (sarea (ptE l) R ptC) (sarea (ptE l) S ptC)
+  change 0 ≤ fFn (8 / 73) (sarea (ptE l) R ptC) (sarea (ptE l) S ptC)
   unfold fFn
   have hAB : 0 < sarea (ptE l) R ptC * sarea (ptE l) S ptC := mul_pos hERC hESC
   nlinarith [mul_le_mul_of_nonneg_left (show sarea (ptE l) R ptC + 8 / 73 ≤
