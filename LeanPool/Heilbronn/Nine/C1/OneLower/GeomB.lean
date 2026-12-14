@@ -158,7 +158,7 @@ theorem lastOK_ofFn_take {r : Fin n → ℕ} (hr : HullAntisymm r) (i : ℕ) (hi
 
 /-- A radial word with entries in `{1, …, n - 2}` satisfying the complement relation
 `C1OneLowerTopCap.HullAntisymm` passes every pruned enumeration test that `enumW` has checked. -/
-theorem enum_word [NeZero n] {p : List ℕ → Bool} (he : enumW n (n - 2) p n [] = true)
+theorem enum_word {p : List ℕ → Bool} (he : enumW n (n - 2) p n [] = true)
     {r : Fin n → ℕ} (hb : ∀ i, 1 ≤ r i ∧ r i ≤ n - 2) (hr : HullAntisymm r) :
     p (List.ofFn r) = true := by
   have := enumW_sound n (n - 2) p n [] (List.ofFn r) he (by simp) (by
