@@ -295,8 +295,8 @@ theorem quadP_neg (h c Y : ℝ) (hh : 49 / 60 ≤ h) (hh' : h ≤ 1) (hc : 49 / 
     quadP h c Y < 0 := by
   have hx := pointOf_box3 (x := h) (y := c) (z := Y) (p := ((49 / 60 : ℚ), (1 : ℚ)))
     (q := ((49 / 60 : ℚ), (1 : ℚ))) (r := ((49 / 60 : ℚ), (1 : ℚ)))
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-        linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
     ⟨by push_cast; linarith, by push_cast; linarith⟩
   have := Cert.bernsteinBoxCheck_sound quadP_check _ hx
   have h0 : h ≠ 0 := by intro h0; rw [h0] at hh; norm_num at hh

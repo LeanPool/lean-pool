@@ -466,8 +466,8 @@ theorem mesh_phys {X Y Z : Point} (hd : Distributed (0, 0) (0, 1) (1, 1) X Y Z)
     MeshLabelled (0, 0) (0, 1) (1, 1) X Y Z := by
   have hd' : Distributed (1, 1) (0, 1) (0, 0) Z Y X :=
     distributed_swap (distributed_cyc (distributed_cyc (distributed_rev hd)))
-  have hm := meshLabelled_of_distributed (1, 1) (0, 1) (0, 0) Z Y X (by simp only [sarea];
-      norm_num) hd'
+  have hm := meshLabelled_of_distributed (1, 1) (0, 1) (0, 0) Z Y X
+    (by simp only [sarea]; norm_num) hd'
     (lt_of_lt_of_le hgp (min_sub (le_refl _) _ ![2, 1, 0, 5, 4, 3] (by norm_num) (by decide)
       (by intro i; fin_cases i <;> simp))) (inside_swap12.1 hX) (inside_swap12.1 hZ)
   exact meshLabelled_reverse hm
@@ -600,9 +600,8 @@ theorem typeIII_3plus3 (U V W X Y Z : Point) (hU : U ∈ unitSquare) (hV : V ∈
     have e2 : P 2 = (1, 1) := by simp [hPdef, typeIIIConfig]
     have e1 : P (fr e) = F e := typeIII_fr U V W X Y Z e
     rw [e0, e2, e1] at hd
-    unfold sarea at hd; simp at hd
     push Not at hn
-    exact lt_of_le_of_ne hn (fun h => hd (by linarith))
+    exact lt_of_le_of_ne hn fun h => hd (by simp [sarea, h])
   have hT : 2 < (((Finset.univ : Finset (Fin 6)).erase u₁).erase u₂ |>.erase u₃).card := by
     rw [Finset.card_erase_of_mem (by simp [Ne.symm h13, Ne.symm h23]),
       Finset.card_erase_of_mem (by simp [Ne.symm h12]), Finset.card_erase_of_mem (by simp)]

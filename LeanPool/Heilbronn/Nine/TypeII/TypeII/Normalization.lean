@@ -81,7 +81,7 @@ theorem left_mem_TL {b : ℝ} {P : Point} (hb : 0 < b) (hP : P ∈ unitSquare) (
   unfold IsLeft at hL
   apply mem_convexHull_of_sarea (by simp [sarea, ptB, ptD]; linarith)
   · simp [sarea, ptD]; linarith
-  · simp [sarea, ptB]; positivity
+  · simp only [sarea, ptB, sub_zero, zero_mul]; positivity
   · simp only [sarea, ptB, ptD] at hL ⊢; linarith
 
 /-- `E` lies in the closed triangle `T_L = BDO`. -/
@@ -89,7 +89,7 @@ theorem E_mem_TL {l b : ℝ} (hb : 0 < b) (hl : 0 ≤ l) (hl1 : l ≤ 1) :
     ptE l ∈ convexHull ℝ ({ptB b, ptD, (0, 0)} : Set Point) := by
   apply mem_convexHull_of_sarea (by simp [sarea, ptB, ptD]; linarith)
   · simp [sarea, ptD, ptE]
-  · simp [sarea, ptB, ptE]; positivity
+  · simp only [sarea, ptB, ptE, sub_zero, zero_mul]; positivity
   · simp only [sarea, ptB, ptD, ptE]; nlinarith
 
 /-- A right point lies in the closed triangle `T_R = CB(1,0)` (counterclockwise in this order). -/
@@ -260,7 +260,7 @@ theorem shearNormalization (P : Fin 9 → Point) (hP : IsTypeII P)
   · simp [hPdef, typeIIConfig] at hiS
   · simp [hPdef, typeIIConfig] at hiS
   · exact shear_typeII rfl (Equiv.swap 0 1) 2 (by decide) (by decide) (by decide) (by decide)
-      hsq hzero (by simp [hPdef, typeIIConfig]; exact hl) hiS hb0' hb'2
+      hsq hzero (by simpa [hPdef, typeIIConfig] using hl) hiS hb0' hb'2
   · exfalso
     have : τ = 1 - b := by simp [hτ, hPdef, typeIIConfig]
     linarith
@@ -774,7 +774,8 @@ theorem typeIICounts_ne_two_one_three {l b : ℝ} {V W X Y Z : Point} (hd : Type
       funext m; fin_cases m <;> rfl
     have hq4 := fourPoint_support_case (U := ptB b) (V := ptD) (W := (0, 0)) (H := P)
       (F := ptE l) (by simp [sarea, ptB, ptD]; linarith) hBDP
-      (by simp [sarea, ptB]; positivity) (by simp [sarea, ptB, ptD, ptE]; nlinarith)
+      (by simp only [sarea, ptB, sub_zero, zero_mul]; positivity)
+      (by simp [sarea, ptB, ptD, ptE]; nlinarith)
       (by simp [sarea, ptD, ptE]) hq hDEP
       (by rw [hperm, minTriangleArea_comp_perm]; exact hpos4)
     rw [hperm, minTriangleArea_comp_perm, area_TL b hb] at hq4

@@ -224,7 +224,7 @@ identities of the pair-line signs `A[XYD] = b_Y r_X - b_X r_Y`, `U[XYF] = a_X r_
 theorem height_ineq_of_sameSide {A U Δ s aX bX rX aY bY rY dD dF : ℝ} (hA : 0 < A) (hU : 0 < U)
     (hΔ : 0 < Δ)
     (hs : 0 ≤ s)
-    (idX : A * aX + U * bX + Δ * rX = A * U) (idY : A * aY + U * bY + Δ * rY = A * U)
+    (idX : A * aX + U * bX + Δ * rX = A * U) (_idY : A * aY + U * bY + Δ * rY = A * U)
     (haX : s ≤ aX) (hbX : s ≤ bX) (haY : s ≤ aY) (hbY : s ≤ bY) (hrY : 0 ≤ rY)
     (hI1 : A * dD = bY * rX - bX * rY) (hI2 : U * dF = aX * rY - aY * rX) (hrr : rY ≤ rX)
     (hcase : (dD ≤ -s ∧ dF ≤ -s) ∨ (s ≤ dD ∧ s ≤ dF)) :
@@ -596,8 +596,8 @@ theorem not_bracketB_pos_and_discrG_nonneg (h u v : ℝ) (hh : 49 / 60 ≤ h) (h
   rintro ⟨hB, hG⟩
   have hx := pointOf_box3 (x := h) (y := u) (z := v) (p := ((49 / 60 : ℚ), (113 / 125 : ℚ)))
     (q := ((8 / 73 : ℚ), (49 / 60 : ℚ))) (r := ((8 / 73 : ℚ), (49 / 60 : ℚ)))
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-        linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
     ⟨by push_cast; linarith, by push_cast; linarith⟩
   obtain ⟨p, hp, hpos⟩ := ltreeCheck_sound _ _ ConvexPairCert.check _ hx
   have h0 : 0 < h := by linarith

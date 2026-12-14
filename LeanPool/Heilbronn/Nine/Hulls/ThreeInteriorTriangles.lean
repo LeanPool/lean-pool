@@ -642,14 +642,14 @@ theorem three_inside_is_ear {P : Fin 9 → Point} (hP : ∀ i, P i ∈ unitSquar
   · have hext : ∀ m, m ≠ j → m ≠ k → m ≠ i → ¬ InTriangle (P m) (P j) (P k) (P i) →
         BeyondEdge (P m) (P j) (P k) (P i) := fun m hj hk hi hin =>
       ext_r hi hj hk (fun h => hin (inTriangle_rotate.1 h))
-    obtain ⟨e1, e2, e3⟩ := ear_of_forall_beyondEdge (by rw [c1]; exact hccw) (by rw [setrot];
-        exact h3eq) hext
+    obtain ⟨e1, e2, e3⟩ := ear_of_forall_beyondEdge (by rw [c1]; exact hccw)
+      (by rw [setrot]; exact h3eq) hext
     exact ⟨j, k, i, Or.inr (Or.inl ⟨rfl, rfl, rfl⟩), by rw [setrot]; exact h3eq, hext, e1, e2, e3⟩
   · have hext : ∀ m, m ≠ k → m ≠ i → m ≠ j → ¬ InTriangle (P m) (P k) (P i) (P j) →
         BeyondEdge (P m) (P k) (P i) (P j) := fun m hk hi hj hin =>
       ext_r hi hj hk (fun h => hin (inTriangle_rotate.2 h))
-    obtain ⟨e1, e2, e3⟩ := ear_of_forall_beyondEdge (by rw [c2]; exact hccw) (by rw [setrot2];
-        exact h3eq) hext
+    obtain ⟨e1, e2, e3⟩ := ear_of_forall_beyondEdge (by rw [c2]; exact hccw)
+      (by rw [setrot2]; exact h3eq) hext
     exact ⟨k, i, j, Or.inr (Or.inr ⟨rfl, rfl, rfl⟩), by rw [setrot2]; exact h3eq, hext, e1, e2, e3⟩
 
 /-! ### The complete normalized family N -/

@@ -63,8 +63,8 @@ theorem jStar_reduced_neg (h u v : ℝ) (hh : 49 / 60 ≤ h) (hh' : h ≤ 1)
       (reducedHCDF h u v).2.2.2 < 0 := by
   have hx := pointOf_box3 (x := h) (y := u) (z := v) (p := ((49 / 60 : ℚ), (1 : ℚ)))
     (q := ((8 / 73 : ℚ), (49 / 60 : ℚ))) (r := ((8 / 73 : ℚ), (49 / 60 : ℚ)))
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-        linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
     ⟨by push_cast; linarith, by push_cast; linarith⟩
   obtain ⟨p, hp, hpos⟩ := ltreeCheck_sound _ _ cert_check _ hx
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp

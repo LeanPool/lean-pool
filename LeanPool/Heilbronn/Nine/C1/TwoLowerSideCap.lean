@@ -87,12 +87,12 @@ theorem hc_k {h c d f : ℝ} {L M X : Point} (hS : LeftCapSetting h c d f L M X)
   obtain ⟨hd, hdh, hh, hf, hfc, hc⟩ := hS.anchors
   rwa [e, abs_of_nonneg (mul_nonneg (by linarith) (by linarith))] at hk
 
-theorem h78_of {h : ℝ} (h8 : 4 / 5 ≤ h) (hp : 8 / 73 ≤ h * (1 - h)) : h < 7 / 8 := by
+theorem h78_of {h : ℝ} (_h8 : 4 / 5 ≤ h) (hp : 8 / 73 ≤ h * (1 - h)) : h < 7 / 8 := by
   by_contra hn; push Not at hn
   nlinarith [mul_nonneg (show (0 : ℝ) ≤ h - 7 / 8 by linarith) (show (0 : ℝ) ≤ h - 1 / 8 by
       linarith)]
 
-theorem h43_of {h c : ℝ} (hc : 49 / 60 ≤ c) (hG : 0 ≤ capG h c) (hh : h ≤ 1) : h < 43 / 50 := by
+theorem h43_of {h c : ℝ} (hc : 49 / 60 ≤ c) (hG : 0 ≤ capG h c) (_hh : h ≤ 1) : h < 43 / 50 := by
   by_contra hn; push Not at hn
   unfold capG at hG
   have t1 : 49 / 60 * (1 - h) ^ 2 ≤ c * (1 - h) ^ 2 :=
@@ -130,7 +130,7 @@ theorem hH0_of {h c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 1) (hG : 0 ≤ capG h c) 
 theorem scal_1_6 {h c d f x Y : ℝ} (hA : C1AnchorsWeak h c d f)
     (hk : (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ h * c) (hxh : 8 / 73 ≤ h * x)
     (hcapX : 8 / 73 ≤ f * (Y - h) - (1 - h) * x) (hCDF : 8 / 73 ≤ 1 - c + d * (c - f))
-    (x0 : 0 ≤ x) (x1 : x ≤ 1) (y1 : Y ≤ 1) :
+    (_x0 : 0 ≤ x) (_x1 : x ≤ 1) (y1 : Y ≤ 1) :
     (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ h * c ∧ (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ h ∧
       (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ c ∧ (49 / 60 : ℝ) < (4 + 2 * Real.sqrt 3) * (8 / 73) ∧
       h < 1 ∧ x + 8 / 73 / (1 - h) ≤ f ∧ 8 / 73 / (h * (1 - h)) ≤ x + 8 / 73 / (1 - h) ∧
@@ -293,7 +293,7 @@ theorem pt_7_10 {h c d f : ℝ} {X R : Point} (hA : C1AnchorsWeak h c d f)
 `E(h) = (c - 2σ/h)(1 - h) + (h - σ/c)(1 - c(1 - h) - σ/(1 - h))/h < 3σ` for `ρ ≤ h < 1`,
 `0 < c ≤ 1`. -/
 theorem E_bound {h c : ℝ} (hρ : 49 / 60 ≤ h) (h1 : h < 1) (c0 : 0 < c) (c1 : c ≤ 1)
-    (hcs : 8 / 73 < h * c) (hApos : 0 < 1 - 8 / 73 / (1 - h)) :
+    (_hcs : 8 / 73 < h * c) (hApos : 0 < 1 - 8 / 73 / (1 - h)) :
     (c - 2 * (8 / 73) / h) * (1 - h) + (h - 8 / 73 / c) * ((1 - c * (1 - h) - 8 / 73 / (1 - h)) / h)
       < 3 * (8 / 73) := by
   have h0 : 0 < h := by linarith

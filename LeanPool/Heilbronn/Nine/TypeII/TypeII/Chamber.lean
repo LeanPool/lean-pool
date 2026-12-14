@@ -548,7 +548,6 @@ theorem b_le_two_sevenths {l b : ℝ} {P Q : Point} (hb : 0 < b) (hb2 : b ≤ 1 
     · exact mul_pos hB hE
   obtain ⟨-, -, h2, h3⟩ := pq_line_table (s := 7 / 64) (by norm_num) hb (by linarith) hl
     hl1 hPB hPE hQB hQE hmin' hBE
-
   have hq : 0 < 1 - l := by linarith
   have hq1 : 1 - l ≤ 1 := by linarith
   -- `F(1) = (7b-2)(7b-354)/4096 ≥ 0` from `A > 0, F(q) ≥ 0, q ≤ 1`

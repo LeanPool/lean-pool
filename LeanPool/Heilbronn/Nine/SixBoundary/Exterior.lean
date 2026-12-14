@@ -1252,8 +1252,8 @@ theorem occupiedSideCap_ear_lt {a h b c d f : ℝ} {X Y Z : Point} (hN : NAnchor
     have hlt : sarea (ptA a) (ptB b) (ptH h) < 3 * (7 / 64) := by
       by_contra hge
       push Not at hge
-      exact occupiedSideCap_core hN x1 y0 hBCX hCDX hABC hHDF (by simp only [sarea] at hge;
-          linarith)
+      exact occupiedSideCap_core hN x1 y0 hBCX hCDX hABC hHDF
+        (by simp only [sarea] at hge; linarith)
     refine ⟨hlt, fun hY => ?_, fun hZ => ?_⟩
     · have := three_s_of_inTriangle (P := nConfig a h b c d f X Y Z) (i := 0) (j := 2) (k := 1)
         (l := 7) hmin (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) hY
@@ -1274,8 +1274,8 @@ theorem occupiedSideCap_ear_lt {a h b c d f : ℝ} {X Y Z : Point} (hN : NAnchor
     have hlt : sarea (ptA a) (ptB b) (ptC c) < 3 * (7 / 64) := by
       by_contra hge
       push Not at hge
-      exact occupiedSideCap_core hNt y1 x0 hAHX hFHX hABH hCDF (by simp only [sarea] at hge;
-          linarith)
+      exact occupiedSideCap_core hNt y1 x0 hAHX hFHX hABH hCDF
+        (by simp only [sarea] at hge; linarith)
     refine ⟨hlt, fun hY => ?_, fun hZ => ?_⟩
     · have := three_s_of_inTriangle (P := nConfig a h b c d f X Y Z) (i := 0) (j := 2) (k := 3)
         (l := 7) hmin (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) hY

@@ -206,8 +206,8 @@ theorem sameSide_cap_signs_and_bounds {h c d f : ℝ} {L M X : Point} (hS : Sett
 
 /-- `x < c` in scalar form (if `x ≥ c` then `c ≤ 1 - σ`, so `h, Y > 1 - σ`, and
 `|[HFX]| ≤ 1 - min(h, Y) < σ`). -/
-theorem x_lt_c {h c d f x Y : ℝ} (hd : 0 < d) (hdh : d ≤ h) (hh : h ≤ 1) (hf : 0 < f)
-    (hfc : f ≤ c) (hc : c ≤ 1) (x0 : 0 ≤ x) (x1 : x ≤ 1) (y0 : 0 ≤ Y) (y1 : Y ≤ 1) (hfx : f < x)
+theorem x_lt_c {h c d f x Y : ℝ} (hd : 0 < d) (_hdh : d ≤ h) (hh : h ≤ 1) (hf : 0 < f)
+    (hfc : f ≤ c) (hc : c ≤ 1) (_x0 : 0 ≤ x) (x1 : x ≤ 1) (y0 : 0 ≤ Y) (y1 : Y ≤ 1) (hfx : f < x)
     (hk : (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ h * c) (hkY : (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ c * Y)
     (k1 : 8 / 73 ≤ -sarea (ptH h) (ptF f) (x, Y)) (k2 : 8 / 73 ≤ sarea (ptC c) (ptD d) (x, Y)) :
     x < c := by
@@ -416,7 +416,7 @@ theorem rs_data {h c d f : ℝ} {L M X P Q : Point} (hS : Setting h c d f L M X)
 /-- The bound `W = cY + hx ≥ M(1 + σ/(1 - m))` for the setting (`m = min(hc, cY)`,
 `M = max(hc, cY)`). -/
 theorem rs_six {h c d f : ℝ} {L M X : Point} (hS : Setting h c d f L M X)
-    (hLs : 0 < sarea ptO L X) (hMs : 0 < sarea ptO M X) :
+    (_hLs : 0 < sarea ptO L X) (_hMs : 0 < sarea ptO M X) :
     0 < 1 - min (h * c) (c * X.2) ∧
       max (h * c) (c * X.2) * (1 + 8 / 73 / (1 - min (h * c) (c * X.2))) ≤ c * X.2 + h * X.1 := by
   obtain ⟨hd1, hf1, hfx, hdy, k1, kCF, k2, k3, hHC, hhf, hk⟩ := rs_cap hS
@@ -675,12 +675,12 @@ the cap
 bound `(1 - h)x - f(Y - h) ≥ σ`, `hf ≥ σ`, `Y(h - y - σ) ≥ hxy + hσ`, and the coordinate bounds
 of `X`. -/
 theorem scalOF_data {h c f : ℝ} {X P Q : Point}
-    (hf : 0 < f) (hfc : f < c) (hc : c ≤ 1) (hX : X ∈ unitSquare) (hx0 : 0 < X.1)
-    (hxc : X.1 < c) (hHFX : sarea (ptH h) (ptF f) X < 0)
+    (hf : 0 < f) (hfc : f < c) (hc : c ≤ 1) (hX : X ∈ unitSquare) (_hx0 : 0 < X.1)
+    (_hxc : X.1 < c) (hHFX : sarea (ptH h) (ptF f) X < 0)
     (hh : (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ h) (hh1 : h ≤ 1) (hY : (4 + 2 * Real.sqrt 3) * (8 /
         73) ≤ X.2)
     (hP : InLower h c P) (hPX : InTriangle P ptO (ptC c) X)
-    (hQ : InLower h c Q) (hQX : InTriangle Q ptO (ptC c) X)
+    (hQ : InLower h c Q) (_hQX : InTriangle Q ptO (ptC c) X)
     (hmin : 4 / 73 ≤ minTriangleArea ![ptO, ptC c, ptF f, ptH h, X, P, Q])
     (hO : sarea P Q ptO < 0) (hF : sarea P Q (ptF f) < 0) (hC : 0 < sarea P Q (ptC c)) :
     0 < h ∧ 0 ≤ rsE h (h * f) P.2 ∧ 8 / 73 ≤ P.2 ∧ 8 / 73 ≤ (1 - h) * X.1 - f * (X.2 - h) ∧
@@ -922,7 +922,7 @@ the affine map `Ψ(u, v) = (c - u - ((c - x)/Y) v, v)` of determinant `-1` sends
 to `O', C', H', F', X'` satisfying the hypotheses of `pairLine_sep_OF_C_false`. -/
 theorem middle_sameSide_CF_false {h c d f : ℝ} {L M X : Point} (hS : Setting h c d f L M X)
     (hLs : 0 < sarea ptO L X) (hMs : 0 < sarea ptO M X)
-    (hOC : OppSide L M ptO (ptC c)) (hHX : OppSide L M (ptH h) X)
+    (hOC : OppSide L M ptO (ptC c)) (_hHX : OppSide L M (ptH h) X)
     (hCF : SameSide L M (ptC c) (ptF f)) : False := by
   obtain ⟨f', x', L', M', hf'0, hf'c, hc, hX', hx'0, hx'c, hHFX', hkY1, y1, hk1, iL1, iL2, iM1,
     iM2, m1, m2, sO, sF, sC⟩ := psi_data hS hLs hMs

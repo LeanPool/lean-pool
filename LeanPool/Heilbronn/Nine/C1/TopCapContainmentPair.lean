@@ -304,8 +304,8 @@ theorem E_pos {p z : ℝ} (hp : 49 / 60 ≤ p) (hp1 : p ≤ 1) (hz : 8 / 73 ≤ 
         16 := by
   have := bernsteinBoxCheck_sound E_check (pointOf [p, z]) (pointOf_box3' (a := 49 / 60) (b := 1)
       (c := 8 / 73) (d := 1 / 2)
-    (by push_cast; linarith) (by push_cast; linarith) (by push_cast; linarith) (by push_cast;
-        linarith))
+    (by push_cast; linarith) (by push_cast; linarith)
+    (by push_cast; linarith) (by push_cast; linarith))
   simp only [eE, eval_minus, eval_plus, eval_times, eval_k, eval_v, pointOf_zero,
     pointOf_succ] at this
   push_cast at this; nlinarith
@@ -315,8 +315,8 @@ theorem T_pos {p z : ℝ} (hp : 49 / 60 ≤ p) (hp1 : p ≤ 1) (hz : 8 / 73 ≤ 
       2464 * z ^ 2 + 2784 * z + 840 := by
   have := bernsteinBoxCheck_sound T_check (pointOf [p, z]) (pointOf_box3' (a := 49 / 60) (b := 1)
       (c := 8 / 73) (d := 1 / 2)
-    (by push_cast; linarith) (by push_cast; linarith) (by push_cast; linarith) (by push_cast;
-        linarith))
+    (by push_cast; linarith) (by push_cast; linarith)
+    (by push_cast; linarith) (by push_cast; linarith))
   simp only [eT, eval_minus, eval_plus, eval_times, eval_k, eval_v, pointOf_zero,
     pointOf_succ] at this
   push_cast at this; nlinarith

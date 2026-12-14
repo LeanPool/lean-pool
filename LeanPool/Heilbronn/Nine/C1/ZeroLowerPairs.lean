@@ -745,10 +745,10 @@ theorem Comp.three_seeds (H : Comp h c d f Q) (hfd : f ≤ d) {ks : List ℕ}
     ell_pos H.hA lD lF lE hP hDF
   have sq0 : ((0 : ℝ), (0 : ℝ)) ∈ unitSquare := ⟨le_rfl, zero_le_one, le_rfl, zero_le_one⟩
   have lO := pos (0, 0) sq0 (by simp only [sarea]; nlinarith)
-  have lC := pos (c, 0) ⟨by linarith, by linarith, le_rfl, zero_le_one⟩ (by simp only [sarea];
-      nlinarith)
-  have lH := pos (0, h) ⟨le_rfl, zero_le_one, by linarith, by linarith⟩ (by simp only [sarea];
-      nlinarith)
+  have lC := pos (c, 0) ⟨by linarith, by linarith, le_rfl, zero_le_one⟩
+    (by simp only [sarea]; nlinarith)
+  have lH := pos (0, h) ⟨le_rfl, zero_le_one, by linarith, by linarith⟩
+    (by simp only [sarea]; nlinarith)
   have lX := pos (Q 3) (H.hQ 3) U3.df
   have lT : 0 < sarea (Q (σ 1).castSucc) (Q (σ 0).castSucc) (Q (σ 2).castSucc) := by
     have iT : sarea (1, d) (f, 1) (Q (σ 1).castSucc) *

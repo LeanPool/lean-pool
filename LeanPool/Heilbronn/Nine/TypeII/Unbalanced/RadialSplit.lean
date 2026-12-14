@@ -615,13 +615,15 @@ theorem T_DBR_DER (h : Row123 l b P Q R S T) (hc : CellII (ptB b) R S ptC T) (hb
     · exfalso
       have hEBT : 0 < sarea (ptE l) (ptB b) T := by
         apply bary_pos hT1
-        · rw [show sarea (ptE l) (ptB b) ptD = (1 - l) * b by simp only [sarea, ptE, ptB, ptD];
+        · rw [show sarea (ptE l) (ptB b) ptD = (1 - l) * b by
+            simp only [sarea, ptE, ptB, ptD]
             ring]
           nlinarith
         · rw [show sarea (ptE l) (ptB b) (ptB b) = 0 by unfold sarea; ring]
         · rw [show sarea (ptE l) (ptB b) R = sarea (ptE l) (ptB b) R from rfl]
           simp only [sarea, ptE, ptB]; nlinarith
-        · rw [show sarea (ptE l) (ptB b) ptD = (1 - l) * b by simp only [sarea, ptE, ptB, ptD];
+        · rw [show sarea (ptE l) (ptB b) ptD = (1 - l) * b by
+            simp only [sarea, ptE, ptB, ptD]
             ring,
             show sarea (ptE l) (ptB b) (ptB b) = 0 by unfold sarea; ring]
           have : 0 ≤ sarea (ptE l) (ptB b) R := by simp only [sarea, ptE, ptB]; nlinarith

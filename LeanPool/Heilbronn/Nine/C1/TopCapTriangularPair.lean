@@ -341,10 +341,10 @@ theorem box_some_poly_neg (h u v r : ℝ) (hh : 49 / 60 ≤ h) (hh' : h ≤ 1)
   have hx := pointOf_box4 (x := h) (y := u) (z := v) (w := r) (p := ((49 / 60 : ℚ), (1 : ℚ)))
     (q := ((8 / 73 : ℚ), (49 / 60 : ℚ))) (r := ((8 / 73 : ℚ), (49 / 60 : ℚ)))
     (t := ((24 / 73 : ℚ), (4225 / 5329 : ℚ)))
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-        linarith⟩
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-        linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
   obtain ⟨p, hp, hpos⟩ := ltreeCheck_sound _ _ TriangularPairCert.check _ hx
   have h0 : 0 < h := by linarith
   simp only [TriangularPairCert.es, List.mem_cons, List.not_mem_nil, or_false] at hp
