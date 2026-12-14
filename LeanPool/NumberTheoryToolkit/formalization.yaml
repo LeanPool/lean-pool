@@ -63,9 +63,16 @@ related_formalizations:
 - name: GrothendieckArchivesProofs Farey support planes proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/32889970a497038421616c000bc88039261f49e5/Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean
   relationship: adapts
-  note: Source of the point count of x² + 3 y² = 1 modulo a prime, generalized here to
-    x² + d y² = 1 over finite fields, and of the count of square roots of one and idempotents
-    modulo N.
+  note: Source of the point count of x² + 3 y² = 1 modulo a prime and of the counts of square
+    roots of one and idempotents modulo N.
+- name: Tau Ceti diagonal quadric count
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/NumberTheory/LegendreSymbol/QuadraticChar/Quadric.lean#L238
+  relationship: builds-on
+  note: The conic count takes rank two, weights 1 and d, and right-hand side 1.
+- name: Tau Ceti square-root counts at odd prime powers
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/NumberTheory/LegendreSymbol/QuadraticCongruence.lean#L62
+  relationship: builds-on
+  note: The prime-power count takes a = 1.
 - name: Markoff mod p
   id: https://github.com/LeanPool/lean-pool/blob/f7d893b6a338f1d874a8dcda83e142b17358a69f/LeanPool/MarkoffModP/BGS/Markoff/Core/RotationTorus.lean#L120
   relationship: builds-on

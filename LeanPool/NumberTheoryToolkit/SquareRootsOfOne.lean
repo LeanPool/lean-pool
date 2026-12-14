@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Data.ZMod.QuotientRing
+import Mathlib.Logic.Equiv.Prod
 import Mathlib.RingTheory.ZMod.LocalRing
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.ZMod.Count
@@ -81,11 +82,13 @@ end IsIdempotentElem
 namespace IsLocalRing
 
 /-- In a local ring where `2` is a unit, the only square roots of one are `1` and `−1`. -/
-theorem sq_eq_one_iff {R : Type*} [CommRing R] [IsLocalRing R] (h2 : IsUnit (2 : R)) {u : R} :
+theorem sq_eq_one_iff {R : Type*} [Ring R] [IsLocalRing R] (h2 : IsUnit (2 : R)) {u : R} :
     u ^ 2 = 1 ↔ u = 1 ∨ u = -1 := by
-  refine ⟨fun h ↦ ?_, by rintro (rfl | rfl) <;> ring⟩
-  have hprod : (u + 1) * (u - 1) = 0 := by linear_combination h
-  have hsum : (u + 1) + -(u - 1) = 2 := by ring
+  refine ⟨fun h ↦ ?_, by rintro (rfl | rfl) <;> simp [pow_two]⟩
+  have hprod : (u + 1) * (u - 1) = 0 := by
+    rw [← mul_self_sub_one, ← pow_two, h, sub_self]
+  have hsum : (u + 1) + -(u - 1) = 2 := by
+    rw [neg_sub, ← add_sub_assoc, add_assoc, add_sub_cancel_left, one_add_one_eq_two]
   rcases isUnit_or_isUnit_of_isUnit_add (hsum ▸ h2) with hu | hu
   · left
     exact sub_eq_zero.1 ((hu.mul_right_eq_zero).1 hprod)
@@ -120,12 +123,10 @@ private def sqEqOneEquiv {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S)
 
 /-- The square roots of one in a product ring are the pairs of square roots of one. -/
 private def sqEqOneProdEquiv (R S : Type*) [CommRing R] [CommRing S] :
-    {u : R × S // u ^ 2 = 1} ≃ {u : R // u ^ 2 = 1} × {u : S // u ^ 2 = 1} where
-  toFun x := (⟨x.val.1, by simpa using congrArg Prod.fst x.property⟩,
-    ⟨x.val.2, by simpa using congrArg Prod.snd x.property⟩)
-  invFun y := ⟨(y.1.val, y.2.val), by ext <;> simp [y.1.property, y.2.property]⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
+    {u : R × S // u ^ 2 = 1} ≃ {u : R // u ^ 2 = 1} × {u : S // u ^ 2 = 1} :=
+  (Equiv.subtypeEquivRight (q := fun u ↦ u.1 ^ 2 = 1 ∧ u.2 ^ 2 = 1)
+    fun _ ↦ Prod.ext_iff).trans
+    (Equiv.subtypeProdEquivProd (p := fun u : R ↦ u ^ 2 = 1) (q := fun u : S ↦ u ^ 2 = 1))
 
 /-- The number of square roots of one modulo `N` is multiplicative. -/
 theorem natCard_sq_eq_one_mul {m n : ℕ} (h : m.Coprime n) :
@@ -134,7 +135,8 @@ theorem natCard_sq_eq_one_mul {m n : ℕ} (h : m.Coprime n) :
   rw [Nat.card_congr ((sqEqOneEquiv (ZMod.chineseRemainder h)).trans (sqEqOneProdEquiv _ _)),
     Nat.card_prod]
 
-/-- For an odd prime `p` and `k ≠ 0`, there are two square roots of one modulo `pᵏ`. -/
+/-- For an odd prime `p` and `k ≠ 0`, there are two square roots of one modulo `pᵏ`.
+This is the case `a = 1` of Tau Ceti's Legendre-symbol square-root count. -/
 theorem natCard_sq_eq_one_prime_pow {p k : ℕ} [Fact p.Prime] (hp : p ≠ 2) (hk : k ≠ 0) :
     Nat.card {u : ZMod (p ^ k) // u ^ 2 = 1} = 2 := by
   have h := TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one hp hk (a := 1)
@@ -175,7 +177,8 @@ end ZMod
 
 namespace ArithmeticFunction
 
-/-- `2^ω(n) = 2` exactly when `n` is a prime power. -/
+/-- `2^ω(n) = 2` exactly when `n` is a prime power. This reformulates Mathlib's
+`ArithmeticFunction.cardDistinctFactors_eq_one_iff`. -/
 theorem two_pow_cardDistinctFactors_eq_two_iff {n : ℕ} : 2 ^ ω n = 2 ↔ IsPrimePow n := by
   rw [← cardDistinctFactors_eq_one_iff]
   exact ⟨fun h ↦ Nat.pow_right_injective le_rfl (h.trans (pow_one 2).symm),

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.Data.Fintype.Prod
+import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FinCases
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Quadric
 
@@ -19,8 +20,8 @@ Let `F` be a finite field with `q` elements, of odd characteristic, with quadrat
 and let `d ≠ 0`. The affine conic `x² + d y² = 1` has `q − χ(−d)` points over `F`: `q + 1` minus
 the `1 + χ(−d)` points at infinity, where `x² + d y² = 0`. For `F = ℤ/p`, `p` an odd prime not
 dividing `d`, this is `p − (−d/p)`. The source proved the case `d = 3` through the Jacobi sum
-`J(χ, χ) = −χ(−1)`; here the count is read off Tau Ceti's count of the solutions of a diagonal
-quadratic equation in two variables.
+`J(χ, χ) = −χ(−1)`. The count here is the rank-two specialization of Tau Ceti's diagonal
+quadric count with weights `![1, d]` and right-hand side `1`.
 
 ## Main statements
 
@@ -50,15 +51,9 @@ theorem card_sq_add_mul_sq_eq_one (hF : ringChar F ≠ 2) {d : F} (hd : d ≠ 0)
     (by simp) hw 1
   have hcard : #{x : Fin 2 → F | ∑ i, (![1, d] : Fin 2 → F) i * x i ^ 2 = 1} =
       #{x : F × F | x.1 ^ 2 + d * x.2 ^ 2 = 1} := by
-    refine card_bij' (fun x _ ↦ (x 0, x 1)) (fun x _ ↦ ![x.1, x.2]) ?_ ?_ ?_ ?_
-    · intro x hx
-      simpa [Fin.sum_univ_two] using hx
-    · intro x hx
-      simpa [Fin.sum_univ_two] using hx
-    · intro x _
-      ext i; fin_cases i <;> rfl
-    · intro x _
-      rfl
+    refine card_equiv (finTwoArrowEquiv F) fun x ↦ ?_
+    change x ∈ _ ↔ (x 0, x 1) ∈ _
+    simp [Fin.sum_univ_two]
   rw [hcard] at h
   rw [h]
   simp [Fin.prod_univ_two, sub_eq_add_neg]

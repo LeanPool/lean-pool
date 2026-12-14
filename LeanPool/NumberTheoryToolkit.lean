@@ -56,10 +56,12 @@ uses Tau Ceti's `Nat.tendsto_prod_primesLE_filter_notMem_one_sub_inv_inv_atTop`
 with an empty excluded set. The pool's `LongGapsBetweenPrimes.log_le_eulerProduct_one`
 also gives a logarithmic lower bound with a shifted cutoff.
 
-The point count of the conic `x² + d y² = 1` specializes Tau Ceti's count of the solutions of a
-diagonal quadratic equation, `TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two`. The count
-of square roots of one modulo `N` uses Tau Ceti's
-`TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one` and
-`ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors`. Both adapt GrothendieckArchivesProofs'
+The conic point count is the rank-two specialization of Tau Ceti's
+`TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two` with weights `![1, d]` and right-hand
+side `1`. At odd prime powers the square-root count specializes
+`TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one` at `a = 1`. For general odd `N`,
+`ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors` combines those counts. The local-ring
+classification also applies to noncommutative local rings in which `2` is a unit. The conic and
+square-root counts adapt GrothendieckArchivesProofs'
 `Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean`.
 -/

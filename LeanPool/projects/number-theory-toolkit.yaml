@@ -158,13 +158,16 @@ main_results:
   informal: Over a finite field F with q elements and odd characteristic, for d ≠ 0 the equation
     x² + d y² = 1 has q − χ(−d) solutions (x, y), where χ is the quadratic character of F.
   source_ref: R. Lidl and H. Niederreiter, Finite Fields, Encyclopedia of Mathematics and its
-    Applications 20, Cambridge University Press (1997), Theorem 6.26, in two variables. The
-    count is read off Tau Ceti's TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two.
+    Applications 20, Cambridge University Press (1997), Theorem 6.26. This is the rank-two
+    specialization of TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two with weights 1 and d
+    and right-hand side 1.
 - declaration: ZMod.card_sq_add_mul_sq_eq_one
   informal: For an odd prime p and an integer d prime to p, the congruence x² + d y² ≡ 1 (mod p)
     has p − (−d/p) solutions modulo p.
+  source_ref: Prime-field specialization of FiniteField.card_sq_add_mul_sq_eq_one.
 - declaration: IsLocalRing.sq_eq_one_iff
-  informal: In a local ring where 2 is a unit, u² = 1 if and only if u = 1 or u = −1.
+  informal: In a possibly noncommutative local ring where 2 is a unit, u² = 1 if and only if
+    u = 1 or u = −1.
 - declaration: ZMod.sq_eq_one_iff_of_prime_pow
   informal: For an odd prime p and every k, u² = 1 in ℤ/pᵏ if and only if u = 1 or u = −1.
 - declaration: ZMod.natCard_sq_eq_one_mul
@@ -172,6 +175,7 @@ main_results:
     numbers of square roots of one in ℤ/m and in ℤ/n.
 - declaration: ZMod.natCard_sq_eq_one_prime_pow
   informal: For an odd prime p and k ≥ 1, ℤ/pᵏ has exactly two square roots of one.
+  source_ref: The case a = 1 of TauCeti.ZMod.natCard_sqrts_prime_pow_eq_legendreSym_add_one.
 - declaration: ZMod.natCard_sq_eq_one_of_odd
   informal: For odd N, the number of square roots of one in ℤ/N is 2^ω(N), where ω(N) is the
     number of distinct prime factors of N.
@@ -182,6 +186,7 @@ main_results:
   informal: For odd N, the number of idempotents of ℤ/N is 2^ω(N).
 - declaration: ArithmeticFunction.two_pow_cardDistinctFactors_eq_two_iff
   informal: For a natural number n, 2^ω(n) = 2 if and only if n is a prime power.
+  source_ref: Reformulation of Mathlib's ArithmeticFunction.cardDistinctFactors_eq_one_iff.
 tags:
 - divisor-sums
 - legendre-symbol
