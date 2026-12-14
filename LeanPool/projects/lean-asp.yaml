@@ -1,0 +1,61 @@
+slug: lean-asp
+title: LeanASP executable answer set semantics
+summary: >-
+  Formalizes finite normal logic programs with executable reducts,
+  stable-model enumeration, Clark completion, positive dependency graphs,
+  here-and-there models, and modular evaluation. It also supplies disjunctive
+  programs, finite grounding, aggregates, and checked derivation certificates.
+branch: Computational logic
+entry_module: LeanPool.LeanASP
+authors:
+  - Nelson Higuera Ruiz
+source:
+  title: 'LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4'
+  arxiv: '2612.15324'
+  url: https://arxiv.org/abs/2612.15324
+  github_repo: pudumagico/LeanASP
+  commit: 0a94fa9240f92027de5a1b71a0a95cbcb5145a49
+  announcement_url: https://arxiv.org/abs/2612.15324
+  announcement_date: '2026-12-09T17:14:21Z'
+license: Apache-2.0
+status: verified
+provenance: mix
+provenance_evidence: >-
+  The upstream Lean commits credit both Nelson Higuera Ruiz and Claude Opus 5.
+  The history does not allocate individual proofs between co-authors.
+main_declarations:
+  - LeanASP.stable_iff_minimal_reduct
+  - LeanASP.stable_iff_sat_completion_of_tight
+  - LeanASP.stable_iff_sat_completion_strictLoops
+  - LeanASP.equilibrium_iff_stable
+  - LeanASP.stronglyEquiv_iff_htEquiv
+  - LeanASP.splitting_theorem
+main_results:
+  - declaration: LeanASP.stable_iff_minimal_reduct
+    informal: An interpretation is stable exactly when it is a subset-minimal model of its reduct.
+    source_ref: Higuera Ruiz, section 3, Gelfond–Lifschitz characterization.
+  - declaration: LeanASP.stable_iff_sat_completion_of_tight
+    informal: On tight normal programs, stable models are exactly the models of the Clark completion within the program's atoms.
+    source_ref: Higuera Ruiz, section 3, Fages' theorem.
+  - declaration: LeanASP.stable_iff_sat_completion_strictLoops
+    informal: Stable models are exactly the models of the completion and all loop formulas for genuine positive dependency loops, within the program's atoms.
+    source_ref: Higuera Ruiz, section 3, Lin–Zhao theorem.
+  - declaration: LeanASP.equilibrium_iff_stable
+    informal: Equilibrium models of the propositional translation are exactly the stable models of the program.
+    source_ref: Higuera Ruiz, section 3, Pearce equilibrium characterization.
+  - declaration: LeanASP.stronglyEquiv_iff_htEquiv
+    informal: >-
+      Two finite propositional theories have the same finite equilibrium models
+      under every finite common extension exactly when they have the same
+      here-and-there models with finitely many true atoms in each world.
+    source_ref: Higuera Ruiz, section 3, Lifschitz–Pearce–Valverde theorem.
+  - declaration: LeanASP.splitting_theorem
+    informal: Stability of a normal program relative to a splitting set decomposes into stability of the bottom and stability of the partially evaluated top.
+    source_ref: Higuera Ruiz, section 3, Lifschitz–Turner theorem.
+tags:
+  - logic programming
+  - nonmonotonic logic
+  - answer set programming
+msc:
+  - '68N17'
+  - '03B70'
