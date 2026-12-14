@@ -158,11 +158,12 @@ public theorem problem_ker_sum_field.{u_1} :
     ∀ (K : Type u_1) [Field K], (Unimodular.sum K).ker = Unimodular.relations K :=
   sorry
 
-public theorem problem_range_eq_range_iff_exists_linearEquiv_prod.{u_1, u_2, u_3} :
+public theorem problem_exists_comp_fst_comp_prodShearSwap_eq_of_range_eq.{u_1, u_2, u_3} :
     ∀ {R : Type u_1} {P : Type u_2} {X : Type u_3} [Semiring R] [AddCommGroup P]
       [Module R P] [AddCommMonoid X] [Module R X]
       [Module.Projective R P] {g h : P →ₗ[R] X},
-      LinearMap.range g = LinearMap.range h ↔
-        ∃ e : (P × P) ≃ₗ[R] (P × P),
-          (g ∘ₗ LinearMap.fst R P P) ∘ₗ e.toLinearMap = h ∘ₗ LinearMap.fst R P P :=
+      LinearMap.range g = LinearMap.range h →
+        ∃ B C : P →ₗ[R] P,
+          (g ∘ₗ LinearMap.fst R P P) ∘ₗ (LinearEquiv.prodShearSwap B C).toLinearMap =
+            h ∘ₗ LinearMap.fst R P P :=
   sorry

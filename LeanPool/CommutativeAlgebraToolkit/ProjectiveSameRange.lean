@@ -34,12 +34,15 @@ carry `(g, 0)` to `(h, 0)`. The range equivalence uses the stabilization theorem
   `LinearEquiv.skewProd` with identity diagonal blocks.
 * `LinearEquiv.prodShearSwap B C`: the composite of the four shears above for `B, C : P → P`.
 
-## Main statements
+## Main result
+
+* `LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq`: for `P` projective and
+  `range g = range h`, there are `B, C` with `(g ∘ fst) ∘ prodShearSwap B C = h ∘ fst`.
+
+## Supporting results
 
 * `LinearMap.comp_fst_comp_prodShearSwap`: if `g B = h` and `h C = g` then
   `(g ∘ fst) ∘ prodShearSwap B C = h ∘ fst`.
-* `LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq`: for `P` projective and
-  `range g = range h`, there are `B, C` with `(g ∘ fst) ∘ prodShearSwap B C = h ∘ fst`.
 * `LinearMap.range_eq_range_iff_exists_linearEquiv_prod`: for `P` projective,
   `range g = range h` if and only if `(g ∘ fst) ∘ e = h ∘ fst` for some automorphism `e` of
   `P × P`.

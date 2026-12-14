@@ -21,10 +21,9 @@ summary: A collection of general results in commutative algebra and neighbouring
   in K. For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
   vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for every
   basis (x, y) of R² is isomorphic to R² by [x] ↦ x. Over a semiring, two linear maps g and h
-  from a projective semimodule P with an additive group structure have the same range exactly
-  when (g, 0) and (h, 0) differ by an automorphism of P × P. The equivalence uses the same-range
-  stabilization theorem in Tau Ceti. A separate result gives the automorphism explicitly as the
-  product of four block shears.
+  from a projective semimodule P with an additive commutative group structure to a semimodule X
+  with an additive commutative monoid structure admit an explicit four-shear automorphism of
+  P × P when they have equal ranges. Precomposing (g, 0) with this automorphism gives (h, 0).
 branch: commutative algebra
 entry_module: LeanPool.CommutativeAlgebraToolkit
 authors:
@@ -52,7 +51,7 @@ main_declarations:
 - Unimodular.ker_sum_int
 - Unimodular.ker_sum_zmod
 - Unimodular.ker_sum_field
-- LinearMap.range_eq_range_iff_exists_linearEquiv_prod
+- LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
 main_results:
 - declaration: Polynomial.intValuedBasis
   informal: The binomial polynomials X choose n, for n ≥ 0, form a basis over ℤ of the
@@ -118,24 +117,19 @@ main_results:
 - declaration: Unimodular.map_neg_of_add
   informal: Over any commutative ring, if φ(x + y) = φ(x) + φ(y) for every basis (x, y) of R²,
     then φ(−x) = −φ(x) for every unimodular x.
-- declaration: LinearMap.range_eq_range_iff_exists_linearEquiv_prod
-  informal: Over a semiring R, let P be a projective R-semimodule with an additive commutative
-    group structure and X an R-semimodule. The ranges of linear maps g and h from P to X are
-    equal if and only if (g ∘ pr₁) ∘ e = h ∘ pr₁ for some automorphism e of P × P, where pr₁
-    is the first projection.
-  source_ref: The forward direction specializes TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp
-    to a common domain and swaps the two padded coordinates. The other direction recovers equality
-    of ranges by surjectivity of the projection and automorphism.
 - declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
-  informal: Under the same semiring, semimodule, and projectivity hypotheses, if g and h have
-    equal ranges there are endomorphisms B and C of P for which the four block shears carry
-    (g ∘ pr₁) to (h ∘ pr₁).
+  informal: Let R be a semiring, P a projective R-semimodule with an additive commutative
+    group structure, and X an R-semimodule with an additive commutative monoid structure.
+    If linear maps g and h from P to X have equal ranges, there are endomorphisms B and C
+    of P such that precomposing (g, 0) with the four block shears in prodShearSwap B C
+    gives (h, 0).
   source_ref: Lemma 2.1 of Uniform presentation bounds characterize ordinary finite-presentation
     effectivity on countable surjective ring towers gives the finite-free block calculation
     (Hexagon contributor Floris Alderliefste, https://hexagonmath.org/2612.00979v1).
     GrothendieckArchivesProofs extends the calculation to projective modules over commutative rings
     in exists_equiv_of_range_eq. This version works over semirings with an additive group structure
-    on P and an additive commutative monoid structure on X.
+    on P and an additive commutative monoid structure on X. The supporting range equivalence
+    specializes TauCeti.exists_linearEquiv_comp_fst_eq_comp_snd_comp.
 - declaration: LinearMap.comp_fst_comp_prodShearSwap
   informal: Over a semiring, let P have an additive commutative group structure and X be a
     semimodule. For linear maps g and h from P to X and endomorphisms B and C of P with

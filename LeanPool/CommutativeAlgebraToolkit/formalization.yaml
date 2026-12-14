@@ -23,10 +23,10 @@ project:
     2 ≠ 0 in K, and the Vandermonde product ∏_{i<j} (Xᵢ − Xⱼ) itself is when 2 = 0 in K.
     For R equal to ℤ, to ℤ/n with n ≥ 1, or to a field, R² is presented by its unimodular
     vectors, as the free abelian group on them modulo the relations [x + y] = [x] + [y] for
-    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x. Two linear maps g and h
-    from a projective module P to a module X have the same range exactly when (g, 0)
-    and (h, 0) differ by an automorphism of P × P, which can be taken to be a product
-    of four block unitriangular automorphisms.
+    every basis (x, y) of R² is isomorphic to R² by [x] ↦ x. Over a semiring, if
+    g and h are linear maps with equal ranges from a projective semimodule P with an
+    additive commutative group structure to a semimodule with an additive commutative
+    monoid structure, four explicit block shears on P × P carry (g, 0) to (h, 0).
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -83,10 +83,11 @@ related_formalizations:
     projective modules over commutative rings. The four-shear result here permits semiring
     scalars and an additive commutative monoid codomain.
 - name: Tau Ceti same-range stabilization
-  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Module/Projective/Schanuel.lean#L67-L75
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Module/Projective/Schanuel.lean#L66-L90
   relationship: builds-on
-  note: The forward implication specializes the two-projective-module theorem to a common
-    domain. The converse recovers equality of ranges by surjectivity.
+  note: The four-shear theorem uses the projective lifting lemma. The supporting
+    range equivalence specializes the two-projective-module stabilization theorem to
+    a common domain and recovers equality of ranges by surjectivity.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -108,7 +109,6 @@ status:
   - declaration: MvPolynomial.isUnit_or_associated_vandermonde_sq_of_dvd
   - declaration: Unimodular.exists_addMonoidHom_int
   - declaration: Unimodular.map_neg_of_add
-  - declaration: LinearMap.range_eq_range_iff_exists_linearEquiv_prod
   - declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
   - declaration: LinearMap.comp_fst_comp_prodShearSwap
 automation:
