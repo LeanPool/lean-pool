@@ -104,29 +104,75 @@ theorem BiDeg.le {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) {s : 
     (hs : s ∈ P.support) (i : Fin 2) : s i ≤ n :=
   (monomial_le_degreeOf i hs).trans (hP i)
 
+/-- Bidegree at most `(a, b)`. -/
+def BiDeg₂ (a b : ℕ) (P : MvPolynomial (Fin 2) ℂ) : Prop :=
+  P.degreeOf 0 ≤ a ∧ P.degreeOf 1 ≤ b
+
+theorem BiDeg.toBiDeg₂ {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) :
+    BiDeg₂ n n P :=
+  ⟨hP 0, hP 1⟩
+
+theorem BiDeg₂.toBiDeg {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg₂ n n P) :
+    BiDeg n P := by
+  intro i
+  fin_cases i
+  · exact hP.1
+  · exact hP.2
+
+/-- Evaluation of the bihomogeneous form of bidegree `(a, b)` attached to `P`. -/
+noncomputable def homEval₂ (a b : ℕ) (P : MvPolynomial (Fin 2) ℂ) (u₀ u₁ v₀ v₁ : ℂ) : ℂ :=
+  ∑ s ∈ P.support, P.coeff s * (u₀ ^ s 0 * u₁ ^ (a - s 0)) * (v₀ ^ s 1 * v₁ ^ (b - s 1))
+
 /-- The bihomogeneous form of bidegree `(n, n)` attached to `P`. -/
 noncomputable def homEval (n : ℕ) (P : MvPolynomial (Fin 2) ℂ) (u₀ u₁ v₀ v₁ : ℂ) : ℂ :=
-  ∑ s ∈ P.support, P.coeff s * (u₀ ^ s 0 * u₁ ^ (n - s 0)) * (v₀ ^ s 1 * v₁ ^ (n - s 1))
+  homEval₂ n n P u₀ u₁ v₀ v₁
+
+theorem eval_substitute₂ (a b : ℕ) (g : GL (Fin 2) ℂ) (U V P : MvPolynomial (Fin 2) ℂ)
+    (w : Fin 2 → ℂ) :
+    eval w (substitute₂ a b g U V P) =
+      homEval₂ a b P (g 0 0 * eval w U + g 0 1) (g 1 0 * eval w U + g 1 1)
+        (star (g 0 0) * eval w V + star (g 0 1)) (star (g 1 0) * eval w V + star (g 1 1)) := by
+  simp only [substitute₂, homEval₂, map_sum, map_mul, map_pow, map_add, eval_C]
 
 theorem eval_substitute (n : ℕ) (g : GL (Fin 2) ℂ) (U V P : MvPolynomial (Fin 2) ℂ)
     (w : Fin 2 → ℂ) :
     eval w (substitute n g U V P) =
       homEval n P (g 0 0 * eval w U + g 0 1) (g 1 0 * eval w U + g 1 1)
-        (star (g 0 0) * eval w V + star (g 0 1)) (star (g 1 0) * eval w V + star (g 1 1)) := by
-  simp only [substitute, homEval, map_sum, map_mul, map_pow, map_add, eval_C]
+        (star (g 0 0) * eval w V + star (g 0 1)) (star (g 1 0) * eval w V + star (g 1 1)) :=
+  eval_substitute₂ n n g U V P w
+
+theorem homEval₂_of_ne {a b : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg₂ a b P)
+    {u₀ u₁ v₀ v₁ : ℂ}
+    (hu : u₁ ≠ 0) (hv : v₁ ≠ 0) :
+    homEval₂ a b P u₀ u₁ v₀ v₁ = u₁ ^ a * v₁ ^ b * eval ![u₀ / u₁, v₀ / v₁] P := by
+  rw [eval_eq', homEval₂, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun s hs => ?_
+  have h0 : u₁ ^ a = u₁ ^ (a - s 0) * u₁ ^ s 0 := by
+    rw [← pow_add, Nat.sub_add_cancel ((monomial_le_degreeOf 0 hs).trans hP.1)]
+  have h1 : v₁ ^ b = v₁ ^ (b - s 1) * v₁ ^ s 1 := by
+    rw [← pow_add, Nat.sub_add_cancel ((monomial_le_degreeOf 1 hs).trans hP.2)]
+  simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, div_pow]
+  rw [h0, h1]
+  field_simp
 
 theorem homEval_of_ne {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) {u₀ u₁ v₀ v₁ : ℂ}
     (hu : u₁ ≠ 0) (hv : v₁ ≠ 0) :
     homEval n P u₀ u₁ v₀ v₁ = (u₁ * v₁) ^ n * eval ![u₀ / u₁, v₀ / v₁] P := by
-  rw [eval_eq', homEval, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun s hs => ?_
-  have h0 : u₁ ^ n = u₁ ^ (n - s 0) * u₁ ^ s 0 := by
-    rw [← pow_add, Nat.sub_add_cancel (hP.le hs 0)]
-  have h1 : v₁ ^ n = v₁ ^ (n - s 1) * v₁ ^ s 1 := by
-    rw [← pow_add, Nat.sub_add_cancel (hP.le hs 1)]
-  simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, div_pow, mul_pow]
-  rw [h0, h1]
-  field_simp
+  rw [mul_pow]
+  exact homEval₂_of_ne hP.toBiDeg₂ hu hv
+
+theorem pullback₂_self (n : ℕ) (g : GL (Fin 2) ℂ) (P : MvPolynomial (Fin 2) ℂ) :
+    pullback₂ n n g P = pullback n g P := rfl
+
+theorem eval_pullback₂ {a b : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg₂ a b P)
+    (g : GL (Fin 2) ℂ) {x y : ℂ} (hx : g 1 0 * x + g 1 1 ≠ 0)
+    (hy : star (g 1 0) * y + star (g 1 1) ≠ 0) :
+    eval ![x, y] (pullback₂ a b g P) =
+      (g 1 0 * x + g 1 1) ^ a * (star (g 1 0) * y + star (g 1 1)) ^ b *
+        eval ![(g 0 0 * x + g 0 1) / (g 1 0 * x + g 1 1),
+          (star (g 0 0) * y + star (g 0 1)) / (star (g 1 0) * y + star (g 1 1))] P := by
+  rw [pullback₂, eval_substitute₂]
+  simpa using homEval₂_of_ne hP (by simpa using hx) (by simpa using hy)
 
 /-- `(g^* P)(x, y) = (c x + d)ⁿ (c̄ y + d̄)ⁿ P(g x, ḡ y)` away from the poles. -/
 theorem eval_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P)
@@ -136,8 +182,8 @@ theorem eval_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P)
       ((g 1 0 * x + g 1 1) * (star (g 1 0) * y + star (g 1 1))) ^ n *
         eval ![(g 0 0 * x + g 0 1) / (g 1 0 * x + g 1 1),
           (star (g 0 0) * y + star (g 0 1)) / (star (g 1 0) * y + star (g 1 1))] P := by
-  rw [pullback, eval_substitute]
-  simpa using homEval_of_ne hP (by simpa using hx) (by simpa using hy)
+  rw [mul_pow, ← pullback₂_self]
+  exact eval_pullback₂ hP.toBiDeg₂ g hx hy
 
 /-! ## Composition -/
 
@@ -188,23 +234,37 @@ theorem degreeOf_linear_le (c d : ℂ) (i j : Fin 2) :
   · rw [degreeOf_X]
   · rw [degreeOf_C]; exact Nat.zero_le _
 
-theorem biDeg_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P)
-    (g : GL (Fin 2) ℂ) : BiDeg n (pullback n g P) := by
-  intro j
-  refine (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun s hs => ?_)
-  have hp : ∀ (c d : ℂ) (i : Fin 2) (k : ℕ),
+theorem biDeg₂_pullback₂ {a b : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg₂ a b P)
+    (g : GL (Fin 2) ℂ) : BiDeg₂ a b (pullback₂ a b g P) := by
+  have hp : ∀ (c d : ℂ) (i j : Fin 2) (k : ℕ),
       ((C c * X i + C d : MvPolynomial (Fin 2) ℂ) ^ k).degreeOf j ≤ if j = i then k else 0 := by
-    intro c d i k
+    intro c d i j k
     refine (degreeOf_pow_le _ _ _).trans
       ((Nat.mul_le_mul_left k (degreeOf_linear_le c d i j)).trans ?_)
     split_ifs <;> simp
-  have h0 := hP.le hs 0
-  have h1 := hP.le hs 1
-  refine (degreeOf_mul_le _ _ _).trans ((add_le_add ((degreeOf_mul_le _ _ _).trans
-    (add_le_add (degreeOf_C _ _).le ((degreeOf_mul_le _ _ _).trans
-      (add_le_add (hp _ _ _ _) (hp _ _ _ _)))))
-    ((degreeOf_mul_le _ _ _).trans (add_le_add (hp _ _ _ _) (hp _ _ _ _)))).trans ?_)
-  fin_cases j <;> simp <;> omega
+  have hterm : ∀ j : Fin 2, ∀ s ∈ P.support, (C (P.coeff s) *
+      ((C (g 0 0) * X 0 + C (g 0 1)) ^ s 0 * (C (g 1 0) * X 0 + C (g 1 1)) ^ (a - s 0)) *
+      ((C (star (g 0 0)) * X 1 + C (star (g 0 1))) ^ s 1 *
+        (C (star (g 1 0)) * X 1 + C (star (g 1 1))) ^ (b - s 1)) :
+          MvPolynomial (Fin 2) ℂ).degreeOf j ≤
+      0 + ((if j = 0 then s 0 else 0) + (if j = 0 then a - s 0 else 0)) +
+        ((if j = 1 then s 1 else 0) + (if j = 1 then b - s 1 else 0)) := fun j s _ =>
+    (degreeOf_mul_le _ _ _).trans (add_le_add ((degreeOf_mul_le _ _ _).trans
+      (add_le_add (degreeOf_C _ _).le ((degreeOf_mul_le _ _ _).trans
+        (add_le_add (hp _ _ _ _ _) (hp _ _ _ _ _)))))
+      ((degreeOf_mul_le _ _ _).trans (add_le_add (hp _ _ _ _ _) (hp _ _ _ _ _))))
+  constructor
+  · refine (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun s hs => (hterm 0 s hs).trans ?_)
+    have := (monomial_le_degreeOf 0 hs).trans hP.1
+    simp; omega
+  · refine (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun s hs => (hterm 1 s hs).trans ?_)
+    have := (monomial_le_degreeOf 1 hs).trans hP.2
+    simp; omega
+
+theorem biDeg_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P)
+    (g : GL (Fin 2) ℂ) : BiDeg n (pullback n g P) := by
+  rw [← pullback₂_self]
+  exact (biDeg₂_pullback₂ hP.toBiDeg₂ g).toBiDeg
 
 /-- `g^* h^* = (h g)^*`. -/
 theorem pullback_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P)
@@ -258,7 +318,7 @@ theorem biDeg_flip {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) : B
 
 theorem antiPullback_eq_flip (n : ℕ) (g : GL (Fin 2) ℂ) (P : MvPolynomial (Fin 2) ℂ) :
     antiPullback n g P = flip (pullback n g P) := by
-  simp [antiPullback, pullback, flip, substitute]
+  simp [antiPullback, pullback, flip, substitute, substitute₂]
 
 theorem pullback_flip {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) (g : GL (Fin 2) ℂ) :
     pullback n g (flip P) = flip (pullback n (bar g) P) := by
@@ -442,7 +502,7 @@ theorem exists_rep (p : OnePoint ℂ) : ∃ u₀ u₁, Rep u₀ u₁ p := by
 
 theorem homEval_infty {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) (u v : ℂ) :
     homEval n P u 0 v 0 = (u * v) ^ n * P.coeff (exponent n n) := by
-  rw [homEval, Finset.sum_eq_single (exponent n n)]
+  rw [homEval, homEval₂, Finset.sum_eq_single (exponent n n)]
   · simp [mul_pow]; ring
   · intro s hs hne
     have h0 := hP.le hs 0
@@ -523,9 +583,10 @@ theorem homEval_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n 
   refine eq_of_ne (F := fun u₁ v₁ => homEval n (pullback n g P) u₀ u₁ v₀ v₁)
     (G := fun u₁ v₁ => homEval n P (g 0 0 * u₀ + g 0 1 * u₁) (g 1 0 * u₀ + g 1 1 * u₁)
       (star (g 0 0) * v₀ + star (g 0 1) * v₁) (star (g 1 0) * v₀ + star (g 1 1) * v₁))
-    (by unfold homEval; fun_prop) (by unfold homEval; fun_prop) (fun u v hu hv => ?_) u₁ v₁
-  rw [homEval_of_ne (biDeg_pullback hP g) hu hv, pullback, eval_substitute, homEval, homEval,
-    Finset.mul_sum]
+    (by unfold homEval homEval₂; fun_prop) (by unfold homEval homEval₂; fun_prop)
+    (fun u v hu hv => ?_) u₁ v₁
+  rw [homEval_of_ne (biDeg_pullback hP g) hu hv, pullback, eval_substitute,
+    homEval, homEval₂, homEval, homEval₂, Finset.mul_sum]
   refine Finset.sum_congr rfl fun s hs => ?_
   have e : ∀ a b x w : ℂ, w ≠ 0 → a * x + b * w = (a * (x / w) + b) * w := by
     intro a b x w hw; field_simp
@@ -544,14 +605,16 @@ theorem homEval_flip {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) (
     homEval n (flip P) u₀ u₁ v₀ v₁ = homEval n P v₀ v₁ u₀ u₁ := by
   refine eq_of_ne (F := fun u₁ v₁ => homEval n (flip P) u₀ u₁ v₀ v₁)
     (G := fun u₁ v₁ => homEval n P v₀ v₁ u₀ u₁)
-    (by unfold homEval; fun_prop) (by unfold homEval; fun_prop) (fun u v hu hv => ?_) u₁ v₁
+    (by unfold homEval homEval₂; fun_prop) (by unfold homEval homEval₂; fun_prop)
+    (fun u v hu hv => ?_) u₁ v₁
   rw [homEval_of_ne (biDeg_flip hP) hu hv, homEval_of_ne hP hv hu, eval_flip, mul_comm u v]
 
 theorem homEval_C_mul {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) (c u₀ u₁ v₀ v₁ : ℂ) :
     homEval n (C c * P) u₀ u₁ v₀ v₁ = c * homEval n P u₀ u₁ v₀ v₁ := by
   refine eq_of_ne (F := fun u₁ v₁ => homEval n (C c * P) u₀ u₁ v₀ v₁)
     (G := fun u₁ v₁ => c * homEval n P u₀ u₁ v₀ v₁)
-    (by unfold homEval; fun_prop) (by unfold homEval; fun_prop) (fun u v hu hv => ?_) u₁ v₁
+    (by unfold homEval homEval₂; fun_prop) (by unfold homEval homEval₂; fun_prop)
+    (fun u v hu hv => ?_) u₁ v₁
   rw [homEval_of_ne (biDeg_C_mul hP c) hu hv, homEval_of_ne hP hu hv, map_mul, eval_C]
   ring
 
@@ -647,10 +710,10 @@ theorem sharpness (n : ℕ) (hn : 2 ≤ n) :
       ∃ F : Subgroup (Equiv.Perm (OnePoint ℂ)), Finite F ∧ (∀ f ∈ F, IsSymmetry n P f) ∧
         Nonempty (holomorphicPart F ≃* DihedralGroup n) ∧ Nat.card F = 4 * n := by
   have : NeZero n := ⟨by omega⟩
-  have hc := sharp_group_card hn
+  have hc := sharp_group_card (n := n)
   refine ⟨sharpPoly n, isRealCurve_sharpPoly hn, ?_, sharpGroup n,
     Nat.finite_of_card_ne_zero (by rw [hc]; omega), isSymmetry_sharpGroup hn, ?_, hc⟩
   · rw [realPoints_eq]; exact sharp_realLocus_infinite (by omega)
-  · exact (sharp_group_holomorphic hn).map MulEquiv.symm
+  · exact (sharp_group_holomorphic (n := n)).map MulEquiv.symm
 
 end MoebiusSymmetry.Main

@@ -37,6 +37,8 @@ public import LeanPool.MoebiusSymmetry.MobiusPair
 public import LeanPool.MoebiusSymmetry.PolynomialDifferential
 public import LeanPool.MoebiusSymmetry.SharpStatements
 public import LeanPool.MoebiusSymmetry.SmallStatements
+public import LeanPool.MoebiusSymmetry.SphereActions
+public import LeanPool.MoebiusSymmetry.SphereDihedral
 public import LeanPool.MoebiusSymmetry.SphereGeometry
 public import LeanPool.MoebiusSymmetry.Statements
 public import LeanPool.MoebiusSymmetry.Submission

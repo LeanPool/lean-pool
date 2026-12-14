@@ -22,72 +22,6 @@ namespace MoebiusSymmetry.Main
 
 open MvPolynomial OnePoint
 
-/-- Bidegree at most `(a, b)`. -/
-def BiDeg₂ (a b : ℕ) (P : MvPolynomial (Fin 2) ℂ) : Prop :=
-  P.degreeOf 0 ≤ a ∧ P.degreeOf 1 ≤ b
-
-/-- `pullback` for polynomials of bidegree at most `(a, b)`. -/
-noncomputable def pullback₂ (a b : ℕ) (g : GL (Fin 2) ℂ) (P : MvPolynomial (Fin 2) ℂ) :
-    MvPolynomial (Fin 2) ℂ :=
-  ∑ s ∈ P.support, C (P.coeff s) *
-    ((C (g 0 0) * X 0 + C (g 0 1)) ^ s 0 * (C (g 1 0) * X 0 + C (g 1 1)) ^ (a - s 0)) *
-    ((C (star (g 0 0)) * X 1 + C (star (g 0 1))) ^ s 1 *
-      (C (star (g 1 0)) * X 1 + C (star (g 1 1))) ^ (b - s 1))
-
-theorem pullback₂_self (n : ℕ) (g : GL (Fin 2) ℂ) (P : MvPolynomial (Fin 2) ℂ) :
-    pullback₂ n n g P = pullback n g P := rfl
-
-theorem eval_pullback₂ {a b : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg₂ a b P)
-    (g : GL (Fin 2) ℂ) {x y : ℂ} (hx : g 1 0 * x + g 1 1 ≠ 0)
-    (hy : star (g 1 0) * y + star (g 1 1) ≠ 0) :
-    eval ![x, y] (pullback₂ a b g P) =
-      (g 1 0 * x + g 1 1) ^ a * (star (g 1 0) * y + star (g 1 1)) ^ b *
-        eval ![(g 0 0 * x + g 0 1) / (g 1 0 * x + g 1 1),
-          (star (g 0 0) * y + star (g 0 1)) / (star (g 1 0) * y + star (g 1 1))] P := by
-  simp only [pullback₂, map_sum, map_mul, map_pow, map_add, eval_C, eval_X, Matrix.cons_val_zero,
-    Matrix.cons_val_one]
-  rw [eval_eq' _ P, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun s hs => ?_
-  have h0 : (g 1 0 * x + g 1 1) ^ a =
-      (g 1 0 * x + g 1 1) ^ (a - s 0) * (g 1 0 * x + g 1 1) ^ s 0 := by
-    rw [← pow_add, Nat.sub_add_cancel ((monomial_le_degreeOf 0 hs).trans hP.1)]
-  have h1 : (star (g 1 0) * y + star (g 1 1)) ^ b =
-      (star (g 1 0) * y + star (g 1 1)) ^ (b - s 1) *
-        (star (g 1 0) * y + star (g 1 1)) ^ s 1 := by
-    rw [← pow_add, Nat.sub_add_cancel ((monomial_le_degreeOf 1 hs).trans hP.2)]
-  simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, div_pow]
-  rw [h0, h1]
-  generalize g 1 0 * x + g 1 1 = u at hx ⊢
-  generalize star (g 1 0) * y + star (g 1 1) = v at hy ⊢
-  field_simp
-
-theorem biDeg₂_pullback₂ {a b : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg₂ a b P)
-    (g : GL (Fin 2) ℂ) : BiDeg₂ a b (pullback₂ a b g P) := by
-  have hp : ∀ (c d : ℂ) (i j : Fin 2) (k : ℕ),
-      ((C c * X i + C d : MvPolynomial (Fin 2) ℂ) ^ k).degreeOf j ≤ if j = i then k else 0 := by
-    intro c d i j k
-    refine (degreeOf_pow_le _ _ _).trans
-      ((Nat.mul_le_mul_left k (degreeOf_linear_le c d i j)).trans ?_)
-    split_ifs <;> simp
-  have hterm : ∀ j : Fin 2, ∀ s ∈ P.support, (C (P.coeff s) *
-      ((C (g 0 0) * X 0 + C (g 0 1)) ^ s 0 * (C (g 1 0) * X 0 + C (g 1 1)) ^ (a - s 0)) *
-      ((C (star (g 0 0)) * X 1 + C (star (g 0 1))) ^ s 1 *
-        (C (star (g 1 0)) * X 1 + C (star (g 1 1))) ^ (b - s 1)) :
-          MvPolynomial (Fin 2) ℂ).degreeOf j ≤
-      0 + ((if j = 0 then s 0 else 0) + (if j = 0 then a - s 0 else 0)) +
-        ((if j = 1 then s 1 else 0) + (if j = 1 then b - s 1 else 0)) := fun j s _ =>
-    (degreeOf_mul_le _ _ _).trans (add_le_add ((degreeOf_mul_le _ _ _).trans
-      (add_le_add (degreeOf_C _ _).le ((degreeOf_mul_le _ _ _).trans
-        (add_le_add (hp _ _ _ _ _) (hp _ _ _ _ _)))))
-      ((degreeOf_mul_le _ _ _).trans (add_le_add (hp _ _ _ _ _) (hp _ _ _ _ _))))
-  constructor
-  · refine (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun s hs => (hterm 0 s hs).trans ?_)
-    have := (monomial_le_degreeOf 0 hs).trans hP.1
-    simp; omega
-  · refine (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun s hs => (hterm 1 s hs).trans ?_)
-    have := (monomial_le_degreeOf 1 hs).trans hP.2
-    simp; omega
-
 /-- The pullback is multiplicative when the bidegree bounds add up. -/
 theorem pullback₂_mul {a b a' b' : ℕ} {A B : MvPolynomial (Fin 2) ℂ} (hA : BiDeg₂ a b A)
     (hB : BiDeg₂ a' b' B) (g : GL (Fin 2) ℂ) :
@@ -156,18 +90,20 @@ theorem pullback_ne_zero {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n 
   intro h
   refine h0 ?_
   rw [← pullback_inv_pullback hP g, h]
-  simp [pullback, substitute]
+  simp [pullback, substitute, substitute₂]
 
-theorem degreeOf_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : IsRealCurve n P)
+/-- Möbius pullback preserves the positive equal degrees of an irreducible polynomial. -/
+theorem degreeOf_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ}
+    (hn : 0 < n) (hX : P.degreeOf 0 = n) (hY : P.degreeOf 1 = n) (hirr : Irreducible P)
     (g : GL (Fin 2) ℂ) (i : Fin 2) : (pullback n g P).degreeOf i = n := by
-  have hd := biDeg_pullback hP.biDeg g
-  have hn := hP.two_le
+  have hP := BiDeg₂.toBiDeg ⟨hX.le, hY.le⟩
+  have hd := biDeg_pullback hP g
   have one : ∀ a b : ℕ, BiDeg₂ a b (1 : MvPolynomial (Fin 2) ℂ) := fun a b => by
     have h : ∀ i, (1 : MvPolynomial (Fin 2) ℂ).degreeOf i = 0 := fun i => by
       rw [← C_1]; exact degreeOf_C 1 i
     exact ⟨(h 0).trans_le (Nat.zero_le _), (h 1).trans_le (Nat.zero_le _)⟩
   have key := fun a b a' b' hA ha hb => factor_bound (a := a) (b := b) (a' := a') (b' := b')
-    hP.biDeg hP.irreducible hP.degreeOf_X hP.degreeOf_Y g hA (one a' b') ha hb (mul_one _).symm
+    hP hirr hX hY g hA (one a' b') ha hb (mul_one _).symm
   have h0 := hd 0
   have h1 := hd 1
   fin_cases i
@@ -180,20 +116,23 @@ theorem degreeOf_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : IsRealC
     · omega
     · simp only [Fin.mk_one]; omega
 
-theorem irreducible_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : IsRealCurve n P)
+/-- Möbius pullback preserves irreducibility at a positive exact bidegree. -/
+theorem irreducible_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ}
+    (hn : 0 < n) (hX : P.degreeOf 0 = n) (hY : P.degreeOf 1 = n) (hirr : Irreducible P)
     (g : GL (Fin 2) ℂ) : Irreducible (pullback n g P) := by
-  have hn := hP.two_le
-  have hne := pullback_ne_zero hP.biDeg hP.irreducible.ne_zero g
+  have hP := BiDeg₂.toBiDeg ⟨hX.le, hY.le⟩
+  have hdegree := degreeOf_pullback hn hX hY hirr g
+  have hne := pullback_ne_zero hP hirr.ne_zero g
   refine ⟨fun hu => ?_, fun A B hAB => ?_⟩
   · have := degreeOf_of_isUnit hu 0
-    rw [degreeOf_pullback hP] at this
+    rw [hdegree] at this
     omega
   · rw [hAB] at hne
     obtain ⟨hA0, hB0⟩ := mul_ne_zero_iff.mp hne
-    have h0 := degreeOf_pullback hP g 0
-    have h1 := degreeOf_pullback hP g 1
+    have h0 := hdegree 0
+    have h1 := hdegree 1
     rw [hAB, degreeOf_mul_eq hA0 hB0] at h0 h1
-    rcases factor_bound hP.biDeg hP.irreducible hP.degreeOf_X hP.degreeOf_Y g ⟨le_rfl, le_rfl⟩
+    rcases factor_bound hP hirr hX hY g ⟨le_rfl, le_rfl⟩
       ⟨le_rfl, le_rfl⟩ h0 h1 hAB with h | h
     · exact Or.inl (isUnit_of_degreeOf hA0 h.1 h.2)
     · exact Or.inr (isUnit_of_degreeOf hB0 h.1 h.2)
@@ -233,8 +172,11 @@ theorem dagger_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P
 theorem IsRealCurve.pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : IsRealCurve n P)
     (g : GL (Fin 2) ℂ) : IsRealCurve n (Main.pullback n g P) := by
   obtain ⟨lam, hl, h⟩ := hP.real
-  exact ⟨hP.two_le, degreeOf_pullback hP g 0, degreeOf_pullback hP g 1, irreducible_pullback hP g,
-    lam, hl, by rw [dagger_pullback hP.biDeg, h, pullback_C_mul hP.biDeg]⟩
+  have hn := lt_of_lt_of_le (by decide : 0 < 2) hP.two_le
+  have hdegree := degreeOf_pullback hn hP.degreeOf_X hP.degreeOf_Y hP.irreducible g
+  refine ⟨hP.two_le, hdegree 0, hdegree 1,
+    irreducible_pullback hn hP.degreeOf_X hP.degreeOf_Y hP.irreducible g, lam, hl, ?_⟩
+  rw [dagger_pullback hP.biDeg, h, pullback_C_mul hP.biDeg]
 
 /-- Conjugation by `mobius k` takes symmetries of `P` to symmetries of `pullback n k P`. -/
 theorem IsSymmetry.conjugate {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P)

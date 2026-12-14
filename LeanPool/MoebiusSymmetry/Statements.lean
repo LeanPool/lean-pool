@@ -10,12 +10,10 @@ public import LeanPool.SharpSymmetryBounds.GeometricRotation
 public import LeanPool.MoebiusSymmetry.M1Aux
 
 /-!
-# Frozen statements, milestone M1 (Lemmas 1 to 3 of the note)
+# Polynomial support (Lemmas 1 to 3 of the note, milestone M1)
 
-Frozen on 2026-12-11 (commit 5ae5593). The statements (names, hypotheses,
-conclusions, definitions) are unchanged since; only the proof bodies were filled
-in, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a frozen statement that turns
-out false is dropped and reported, never silently edited.
+The upstream project recorded the definitions and statements on 2026-12-11
+(commit `5ae5593`) and added the proofs later that day.
 
 Polynomial model, shared with `curve-symmetry-lean`:
 `BPoly = MvPolynomial (Fin 2) ℂ`, with `X 0` the affine coordinate `X` on the

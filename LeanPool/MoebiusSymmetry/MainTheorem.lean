@@ -10,11 +10,14 @@ public import LeanPool.MoebiusSymmetry.MainBound
 /-!
 # The sharp `4n` bound: statement
 
-Theorem 4 of `paper/moebius_symmetry_bound.tex` and the existential consequence of Theorem 8, as one
-statement, with no cited input as a hypothesis. Theorem 8 for its explicit polynomial is proved
-separately: `sharp_standing`, `sharp_realLocus_infinite`, `isSymmetry_sharpGroup` and
-`sharp_group_card`. Frozen before the proof; the statement is not to be edited afterwards.
-The note is AI-assisted and not refereed.
+The upper bound is the equation-based generalization of Theorem 4 described in Remark 7 of
+`paper/moebius_symmetry_bound.tex`. It uses the real structure and equation preservation, without
+assuming infinitely many real points. The sharpness clause is the existential consequence of
+Theorem 8. The explicit family is treated in `sharp_standing`, `sharp_realLocus_infinite`,
+`isSymmetry_sharpGroup`, and `sharp_group_card`.
+
+The upstream project fixed the headline statement in commit `8329af0` before developing its proof.
+The draft note was prepared with AI assistance and is unpublished.
 -/
 
 @[expose] public section
@@ -32,7 +35,10 @@ element of `H`, then `|F| ≤ 4N` when `N ≤ n`, and when `N > n` the number `N
 `N ≤ 2n - 2` and `|F| ≤ 2N`.
 
 *Sharpness.* For every `n ≥ 2` there are such a curve, with infinitely many real points, and such a
-group, with holomorphic part dihedral of order `2n`, for which `|F| = 4n`. -/
+group, with holomorphic part dihedral of order `2n`, for which `|F| = 4n`.
+
+The bound follows the equation-based form of Theorem 4 described in Remark 7, and the sharpness
+clause follows Theorem 8 of the cited draft. -/
 theorem sharp_four_n_bound :
     (∀ (n : ℕ) (P : MvPolynomial (Fin 2) ℂ), IsRealCurve n P →
       ∀ F : Subgroup (Equiv.Perm (OnePoint ℂ)), Finite F → (∀ f ∈ F, IsSymmetry n P f) →

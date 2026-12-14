@@ -10,13 +10,11 @@ public import Mathlib.Data.Finset.Insert
 public import Mathlib.Algebra.Ring.Parity
 
 /-!
-# Frozen statements, Theorem 21 (polyhedral groups), the degree arithmetic
+# Degree arithmetic for polyhedral groups (Theorem 21)
 
-Frozen on 2026-12-11 (commit eb01cf4), before any proof. The statements are
-unchanged since; only proof bodies and the helper `MoebiusSymmetry.Degree.inS_iff`
-were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
-frozen statement that turns out false is dropped and reported, never silently
-edited.
+The upstream project recorded the statements before writing the proofs
+on 2026-12-11 (commit `eb01cf4`). The proofs and the helper
+`MoebiusSymmetry.Degree.inS_iff` were added later that day.
 
 The necessity argument of Theorem 21 works with the invariant monomials
 `a₃^α b₄^β D₆^ε` (`T`) and `I₆^a I₁₀^b I₁₅^e` (`I`), using facts 1 to 3 of Section 5

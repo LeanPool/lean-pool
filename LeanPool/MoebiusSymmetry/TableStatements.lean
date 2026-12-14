@@ -9,13 +9,11 @@ public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Algebra.Group.Nat.Even
 
 /-!
-# Frozen statements, milestone M5 (Section 5 of the note, Theorem 10)
+# The table of group orders (Theorem 10, milestone M5)
 
-Frozen on 2026-12-11 (commit 410ba1f), before any proof. The statement and the
-definitions are unchanged since; only the proof body and the helpers in namespace
-`MoebiusSymmetry.Table` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
-frozen statement that turns out false is dropped and reported, never silently
-edited.
+The upstream project recorded the statement and definitions before writing the proof
+on 2026-12-11 (commit `410ba1f`). The proof and `MoebiusSymmetry.Table` helpers
+were added later that day.
 
 What is formalized is the proof of Theorem 10 given its inputs: from the facts
 below, the table of `M(n)` follows. The inputs are hypotheses (fields of

@@ -87,7 +87,7 @@ theorem index_holomorphicPart_le {F : Subgroup (Equiv.Perm (OnePoint ℂ))}
     exact one_le_two
 
 /-- Theorem 4(1): `|F| ≤ 4N`. -/
-theorem card_le_four_mul {F : Subgroup (Equiv.Perm (OnePoint ℂ))} [Finite F]
+theorem card_le_four_mul {F : Subgroup (Equiv.Perm (OnePoint ℂ))}
     (hF : ∀ f ∈ F, (∃ g, f = mobius g) ∨ ∃ g, f = antiMobius g)
     (hH : IsCyclic (holomorphicPart F) ∨
       ∃ k : ℕ, Nonempty (holomorphicPart F ≃* DihedralGroup k))

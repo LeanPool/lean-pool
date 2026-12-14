@@ -10,13 +10,11 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
 /-!
-# Frozen statements, milestone M4 (Corollary 6 of the note, `small`)
+# Symmetry-group bounds in small degrees
 
-Frozen on 2026-12-11 (commit 9e63595), before any proof. The statements are
-unchanged since; only proof bodies and the helpers in namespace
-`MoebiusSymmetry.Small` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
-frozen statement that turns out false is dropped and reported, never silently
-edited.
+The upstream milestone M4 recorded its statements before the proofs on 2026-12-11
+(commit `9e63595`). Here `cor6_bound` uses `Nat.card` and subgroup index for an
+arbitrary ambient group.
 
 Corollary 6: a finite subgroup of `G_C` contains no element of odd order `N > n`;
 for `n = 2` the holomorphic part is never `A₄`, `S₄`, `A₅` and `|F| ≤ 8`; for
@@ -140,7 +138,7 @@ theorem cor6_no_polyhedral {H : Type*} [Group H] {n : ℕ}
     exact absurd (h (by decide)) (by omega)
 
 /-- Corollary 6: `|F| ≤ 8` for `n = 2` and `|F| ≤ 48` for `n ≤ 4`. -/
-theorem cor6_bound {F : Type*} [Group F] [_hF : Finite F] (H : Subgroup F) (hidx : H.index ≤ 2)
+theorem cor6_bound {F : Type*} [Group F] (H : Subgroup F) (hidx : H.index ≤ 2)
     {n : ℕ}
     (hklein : IsCyclic H ∨ (∃ k : ℕ, Nonempty (H ≃* DihedralGroup k)) ∨
       Nonempty (H ≃* alternatingGroup (Fin 4)) ∨ Nonempty (H ≃* Equiv.Perm (Fin 4)) ∨

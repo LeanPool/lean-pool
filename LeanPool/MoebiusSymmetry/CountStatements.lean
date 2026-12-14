@@ -8,14 +8,11 @@ module
 public import LeanPool.MoebiusSymmetry.SharpStatements
 
 /-!
-# Frozen statements, milestone M2 (Theorem 4 of the note, `main`)
+# Counting symmetry groups in normal form
 
-Frozen on 2026-12-11 (commit 6f88b3b), before any proof. The statements and the
-definitions above the helpers are unchanged since; only proof bodies and the helper
-lemmas in namespace `MoebiusSymmetry.Count` were added, the same day.
-Rule 5 of `ONBOARDING_PROMPT.md`: a
-frozen statement that turns out false is dropped and reported, never silently
-edited.
+The upstream milestone M2 recorded its statements before the proofs on 2026-12-11
+(commit `6f88b3b`). Here `theorem4_short` uses `Nat.card` and subgroup index for an
+arbitrary ambient group.
 
 What is cited, not formalized: the reduction of the note's proof to normal forms.
 That is, Klein's classification of finite Möbius groups, the conjugation of an
@@ -219,7 +216,7 @@ end Count
 
 /-- Theorem 4(1), group-theoretic part: `|H| ≤ 2N` and `|F| ≤ 2|H|`.
 With `N ≤ n` this gives `|F| ≤ 4N ≤ 4n`. -/
-theorem theorem4_short {F : Type*} [Group F] [_hF : Finite F] (H : Subgroup F)
+theorem theorem4_short {F : Type*} [Group F] (H : Subgroup F)
     (hidx : H.index ≤ 2)
     (hH : IsCyclic H ∨ ∃ k : ℕ, Nonempty (H ≃* DihedralGroup k))
     {N : ℕ} (hN : ∀ h : H, orderOf h ≤ N) :

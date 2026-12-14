@@ -8,14 +8,13 @@ module
 public import LeanPool.MoebiusSymmetry.AxialStatements
 
 /-!
-# Frozen statements, milestone M6, second part (Theorem 17 for `C_Nh`, `S_2N`,
-`D_Nh`; Theorem 20 for `S_4`, `D_2h`; necessity)
+# Horizontal symmetries (milestone M6, second part)
 
-Frozen on 2026-12-11 (commit 69a7e67), before any proof. The statements and the
-definition `hAct` are unchanged since; only proof bodies and the helpers in
-namespace `MoebiusSymmetry.Horiz` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
-frozen statement that turns out false is dropped and reported, never silently
-edited.
+Necessity in Theorem 17 for `C_Nh`, `S_2N`, `D_Nh` and in Theorem 20 for `S_4`, `D_2h`.
+
+The upstream project recorded the statements and `hAct` before writing the proofs
+on 2026-12-11 (commit `69a7e67`). The proofs and `MoebiusSymmetry.Horiz` helpers
+were added later that day.
 
 Coefficient model as in the first part (`AxialStatements.lean`). New here is
 `hAct ω n P`, the action of `h_θ : z ↦ ω / z̄` (`ω = e^{iθ}`): its coefficient at

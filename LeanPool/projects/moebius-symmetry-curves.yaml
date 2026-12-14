@@ -10,15 +10,16 @@ summary: 'Let C be an irreducible curve of bidegree (n, n), n ≥ 2, in P¹ × P
   a group, with dihedral holomorphic part of order 2n, for which |F| = 4n. Preserving the curve is
   stated on the equation: the map sends the equation to a nonzero multiple of itself. Polyhedral
   holomorphic parts are outside the theorem. The library also proves that the explicit curve
-  XⁿYⁿ − 2(Xⁿ + Yⁿ) + 1 = 0 attains the bound. This is Theorem 4 and the existential consequence of
-  Theorem 8 of the author''s draft note, which is not refereed.'
+  XⁿYⁿ − 2(Xⁿ + Yⁿ) + 1 = 0 attains the bound. The upper bound is the equation-based generalization
+  of Theorem 4 described in Remark 7 of the author''s draft, without an infinitude assumption on the
+  real locus. Sharpness is the existential consequence of Theorem 8.'
 branch: real algebraic geometry
 entry_module: LeanPool.MoebiusSymmetry
 authors:
 - Carlo Perassi
 source:
   title: The largest Möbius symmetry group of a real curve of bidegree (n,n) on the ellipsoid
-    (unpublished draft, 11 December 2026), Theorems 4 and 8
+    (unpublished draft, 11 December 2026), Theorem 4, Remark 7, and Theorem 8
   authors:
   - Carlo Perassi
   url: https://github.com/carlok/moebius-symmetry-curves-lean/blob/94c90e7c2f41bcd662f0941bde7081ae32e28612/paper/moebius_symmetry_bound.pdf
@@ -43,7 +44,8 @@ main_results:
     refined bounds in terms of the largest holomorphic order N; and for every n ≥ 2 some such curve,
     with infinitely many real points, and group, with dihedral holomorphic part of order 2n, have
     |F| = 4n.
-  source_ref: Note, Theorem 4 and the existential consequence of Theorem 8
+  source_ref: Equation-based generalization of Theorem 4 (Remark 7) and the existential
+    consequence of Theorem 8
 tags:
 - algebraic-curves
 - symmetry

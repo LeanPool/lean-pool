@@ -14,8 +14,9 @@ project:
     which |F| = 4n. Preserving the curve is stated on the equation: the map sends
     the equation to a nonzero multiple of itself. Polyhedral holomorphic parts are
     outside the theorem. The library also proves that the explicit curve XⁿYⁿ − 2(Xⁿ
-    + Yⁿ) + 1 = 0 attains the bound. This is Theorem 4 and the existential consequence
-    of Theorem 8 of the author''s draft note, which is not refereed.'
+    + Yⁿ) + 1 = 0 attains the bound. The upper bound is the equation-based generalization
+    of Theorem 4 described in Remark 7 of the author''s draft, without an infinitude
+    assumption on the real locus. Sharpness is the existential consequence of Theorem 8.'
   authors:
   - Carlo Perassi
   license: MIT
@@ -26,10 +27,12 @@ classification:
   - 51B10
 sources:
 - title: The largest Möbius symmetry group of a real curve of bidegree (n,n) on the
-    ellipsoid (unpublished draft, 11 December 2026), Theorems 4 and 8
+    ellipsoid (unpublished draft, 11 December 2026), Theorem 4, Remark 7, and Theorem 8
   relationship: formalizes
   id: https://github.com/carlok/moebius-symmetry-curves-lean/blob/94c90e7c2f41bcd662f0941bde7081ae32e28612/paper/moebius_symmetry_bound.pdf
-  note: The manuscript is hosted in the upstream repository.
+  note: Remark 7 explains that Theorem 4 needs no assumption of infinitely many real
+    points. The Lean statement uses equation preservation and proves the existential
+    consequence of Theorem 8 as its sharpness clause.
   authors:
   - Carlo Perassi
 related_formalizations:

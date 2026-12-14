@@ -6,13 +6,13 @@ Authors: Carlo Perassi
 module
 
 public import LeanPool.SharpSymmetryBounds.PaperBounds
-public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+public import LeanPool.MoebiusSymmetry.SphereActions
 
 /-!
 # Sphere geometry
 
-The Riemann sphere as `OnePoint ℂ`, invertible matrices acting on it, and the spherical closure of
-the extremal family `Re(z^m(|z|² + α)) = 0`.
+Projective coordinates on the Riemann sphere and the spherical closure of the extremal family
+`Re(z^m(|z|² + α)) = 0`.
 
 Vendored from `carlok/curve-symmetry-lean` at `ad8d394`.
 -/
@@ -23,12 +23,6 @@ namespace CurveSymmetry
 
 open scoped LinearAlgebra.Projectivization
 open OnePoint
-
-/-- The ordinary one-point compactification of the complex plane. -/
-abbrev Sphere := OnePoint ℂ
-
-/-- Arbitrary invertible matrices, not just the anticipated classified forms. -/
-abbrev MobiusMatrix := Matrix.GeneralLinearGroup (Fin 2) ℂ
 
 /-- Mathlib's standard finite-chart/infinity identification with the projective line.
 This is a set equivalence; no unproved projective-topology compatibility is asserted. -/
@@ -44,15 +38,6 @@ lemma sphereProjectiveEquiv_infinity :
 lemma sphereProjectiveEquiv_action (g : MobiusMatrix) (p : Sphere) :
     sphereProjectiveEquiv (g • p) = g • sphereProjectiveEquiv p :=
   OnePoint.equivProjectivization_smul p
-
-lemma mobius_finite_formula (g : MobiusMatrix) (z : ℂ) :
-    g • (z : Sphere) = if g 1 0 * z + g 1 1 = 0 then ∞
-      else ((g 0 0 * z + g 0 1) / (g 1 0 * z + g 1 1) : ℂ) :=
-  OnePoint.smul_some_eq_ite
-
-lemma mobius_infinity_formula (g : MobiusMatrix) :
-    g • (∞ : Sphere) = if g 1 0 = 0 then ∞ else (g 0 0 / g 1 0 : ℂ) :=
-  OnePoint.smul_infty_eq_ite g
 
 /-- Spherical closure has its ordinary topological meaning from the outset. -/
 noncomputable def sphericalFamily (m : ℕ) (α : ℂ) : Set Sphere :=

@@ -259,15 +259,7 @@ theorem mobius_ne_antiMobius (g g' : GL (Fin 2) ℂ) : mobius g ≠ antiMobius g
   intro h
   have hm : mobius (g'⁻¹ * g) = conj := by
     rw [mobius_mul, mobius_inv, h, antiMobius, inv_mul_cancel_left]
-  obtain ⟨a, -, ha⟩ := eq_rotMap (g := g'⁻¹ * g) (by rw [hm, conj_coe, star_zero])
-    (by rw [hm, conj_infty])
-  have h1 := rotMap_coe a 1
-  have h2 := rotMap_coe a Complex.I
-  rw [← ha, hm, conj_coe, OnePoint.coe_eq_coe] at h1 h2
-  rw [star_one, mul_one] at h1
-  rw [← h1, one_mul] at h2
-  have := congrArg Complex.im h2
-  norm_num at this
+  exact MoebiusSymmetry.Sharp.conj_not_mobius ⟨g'⁻¹ * g, hm⟩
 
 /-- What a symmetry of the form `z ↦ a z` with `|a| = 1` says about the equation. -/
 theorem IsSymmetry.rotate_eq {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) {a : ℂˣ}

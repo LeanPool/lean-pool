@@ -8,13 +8,11 @@ module
 public import LeanPool.MoebiusSymmetry.Statements
 
 /-!
-# Frozen statements, milestone M6, first part (Section 6 of the note, necessity)
+# Axial symmetries (Section 6 of the note, milestone M6, first part)
 
-Frozen on 2026-12-11 (commit eed2c55), before any proof. The statements and the
-definition `invAct` are unchanged since; only proof bodies and the helpers in
-namespace `MoebiusSymmetry.Axial` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
-frozen statement that turns out false is dropped and reported, never silently
-edited.
+The upstream project recorded the necessity statements and `invAct` before writing
+the proofs on 2026-12-11 (commit `eed2c55`). The proofs and
+`MoebiusSymmetry.Axial` helpers were added later that day.
 
 Coefficient model, as in M1: `P` is real-normalized (`P† = P`, hypothesis
 `hdag`), `rotate ω P` is the action of `r_θ : z ↦ ω z` and `antiSwap ω P` that of
