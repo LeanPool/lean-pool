@@ -30,7 +30,7 @@ justifies the name is not formalised here.
 
 ## References
 
-* I. Bengtsson, K. Życzkowski, *Geometry of Quantum States*, 2nd ed., Cambridge University
+* I. Bengtsson, K. Zyczkowski, *Geometry of Quantum States*, 2nd ed., Cambridge University
   Press, 2017, §4.7 (Symplectic geometry and the Fubini–Study measure).
 -/
 
