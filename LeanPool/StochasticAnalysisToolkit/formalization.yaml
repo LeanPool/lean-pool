@@ -41,6 +41,8 @@ project:
     distinct constant rates with positive base rate, a density formula for finite changes
     from positive base rates, and an equivalence criterion for eventually constant rates
     and positive factors.
+    They also prove Stein's characterization of the standard Gaussian law
+    by the operator f' - x f on bounded smooth test functions.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -135,7 +137,9 @@ sources:
   authors:
   - Nathan Ross
   note: The smoothing argument of Proposition 1.2, from Lipschitz test functions to indicators,
-    is extended here to orthants and convex sets of R^d through a boundary layer.
+    is extended here to orthants and convex sets of R^d through a boundary layer. Lemma 2.1
+    (Stein's lemma, after C. Stein, Proc. Sixth Berkeley Symp. 1972) is formalized for bounded
+    test functions with bounded first two derivatives, through the characteristic function.
 - title: On Hoeffding decomposition in L_p
   id: https://doi.org/10.1215/ijm/1336049990
   relationship: formalizes
@@ -260,6 +264,7 @@ status:
   - declaration: ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
   - declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
   - declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
+  - declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
 automation:
   methods:
   - method: other

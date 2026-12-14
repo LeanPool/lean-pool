@@ -11,6 +11,7 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
@@ -75,7 +76,8 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample`,
   `ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure`,
   `ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity`,
-  `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`
+  `ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff`,
+  `ProbabilityTheory.integral_steinOperator_eq_zero_iff`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15
 -/
