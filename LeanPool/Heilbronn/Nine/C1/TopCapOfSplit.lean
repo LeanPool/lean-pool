@@ -310,7 +310,7 @@ theorem bigZ_le_and_fLow_le :
 
 /-- The cap elimination of `oneCap_capR_nonneg` in scalar form. -/
 theorem cap_elim {h c d f x Y : ℝ} (hd : 0 < d) (hdh : d ≤ h) (hh : h ≤ 1) (hf : 0 < f)
-    (hfc : f ≤ c) (hc : c ≤ 1) (x1 : x ≤ 1) (hfx : f < x) (hxc : x < c)
+    (_hfc : f ≤ c) (hc : c ≤ 1) (_x1 : x ≤ 1) (hfx : f < x) (hxc : x < c)
     (hkY : (4 + 2 * Real.sqrt 3) * (8 / 73) ≤ c * Y) (kgt : 49 / 60 < (4 + 2 * Real.sqrt 3) * (8 /
         73))
     (k1 : 8 / 73 ≤ -sarea (ptH h) (ptF f) (x, Y)) (k2 : 8 / 73 ≤ sarea (ptC c) (ptD d) (x, Y))

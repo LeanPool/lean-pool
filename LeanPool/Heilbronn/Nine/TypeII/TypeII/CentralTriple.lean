@@ -9,6 +9,7 @@ module
 
 public import LeanPool.Heilbronn.Nine.TypeII.TypeII.Chamber
 public import LeanPool.Heilbronn.Nine.TypeII.TypeII.Normalization
+public import Mathlib.Data.Fintype.Perm
 
 /-! # Type II: three central points and its affine versions
 
@@ -240,7 +241,8 @@ theorem centralTriple_core (hb : 0 < b) (hb2 : b ≤ 11 / 20) (hl : 0 ≤ l) (hl
     (pk : 0 < sarea Z X Y) (puA : 0 < sarea ptD Z X) (puB : 0 < sarea (ptB b) X Y)
     (puC : 0 < sarea ptC Y Z) (pvA : 0 < sarea ptD X Y) (pvB : 0 < sarea (ptB b) Y Z)
     (pvC : 0 < sarea ptC Z X) : False := by
-  have hm : (7 / 64 : ℝ) / 2 ≤ minTriangleArea ![ptD, ptC, ptE l, ptB b, X, Y, Z] := by linarith
+  have hm : (7 / 64 : ℝ) / 2 ≤ minTriangleArea ![ptD, ptC, ptE l, ptB b, X, Y, Z] := by
+    linarith only [hmin]
   have ge : ∀ {t : ℝ}, 0 < t → 7 / 64 ≤ |t| → 7 / 64 ≤ t := fun h1 h2 => by
     rwa [abs_of_pos h1] at h2
   have hx := ge px (le_abs_sarea_of_le_min hm 0 3 6)
@@ -260,12 +262,13 @@ theorem centralTriple_core (hb : 0 < b) (hb2 : b ≤ 11 / 20) (hl : 0 ≤ l) (hl
   obtain ⟨hk98, hex, hey, -, -⟩ := distributed_mesh_bounds le_rfl hABC hx hy hz ha hb' hc hk huA huB
     huC hvA hvB hvC
   -- `p = bq ≥ s` from `DEB`
+  have hq : 0 < 1 - l := sub_pos.mpr hl1
+  have hp' : 0 < b * (1 - l) := mul_pos hb hq
   have hp : 7 / 64 ≤ b * (1 - l) := by
     have this : 7 / 64 ≤ |sarea ptD (ptE l) (ptB b)| := le_abs_sarea_of_le_min hm 0 2 3
     have e : sarea ptD (ptE l) (ptB b) = b * (1 - l) := by simp [sarea, ptD, ptE, ptB]; ring
-    rwa [e, abs_of_pos (by nlinarith)] at this
-  have hq : 0 < 1 - l := by linarith
-  have hpq : b * (1 - l) ≤ 11 / 20 * (1 - l) := by nlinarith
+    rwa [e, abs_of_pos hp'] at this
+  have hpq : b * (1 - l) ≤ 11 / 20 * (1 - l) := mul_le_mul_of_nonneg_right hb2 hq.le
   -- the identities
   have F1 : ∀ P : Point, sarea (ptE l) ptC P =
       (1 - l) * sarea (ptB b) ptC P - (1 + b * (1 - l) - (1 - l)) * sarea ptC ptD P := by
@@ -299,7 +302,7 @@ theorem centralTriple_core (hb : 0 < b) (hb2 : b ≤ 11 / 20) (hl : 0 ≤ l) (hl
   obtain ⟨xC, xA, xB⟩ := hX
   obtain ⟨yC, yA, yB⟩ := hY
   obtain ⟨zC, zA, zB⟩ := hZ
-  have hα : 0 < 1 + b * (1 - l) - (1 - l) := by nlinarith
+  have hα : 0 < 1 + b * (1 - l) - (1 - l) := by linarith only [hl, hp']
   -- signs of `⟨ECP⟩`
   have eX : 7 / 64 ≤ |sarea (ptE l) ptC X| := le_abs_sarea_of_le_min hm 2 1 4
   have eY : 7 / 64 ≤ |sarea (ptE l) ptC Y| := le_abs_sarea_of_le_min hm 2 1 5
@@ -309,9 +312,8 @@ theorem centralTriple_core (hb : 0 < b) (hb2 : b ≤ 11 / 20) (hl : 0 ≤ l) (hl
   have nz : ∀ {t : ℝ}, 7 / 64 ≤ |t| → t ≠ 0 := fun h h0 => by rw [h0, abs_zero] at h; linarith
   have cut : ∀ {P : Point}, IsCentral b P → (0 < sarea (ptE l) ptC P → InTriangle P ptD (ptE l) ptC)
       ∧ (sarea (ptE l) ptC P < 0 → InTriangle P (ptE l) (ptB b) ptC) := fun hP =>
-    central_cut_gen hb hq (by nlinarith) hP
-  have hp' : 0 < b * (1 - l) := by linarith
-  have hp2 : b * (1 - l) ≤ 11 / 20 := by linarith
+    central_cut_gen hb hq (by nlinarith only [hα]) hP
+  have hp2 : b * (1 - l) ≤ 11 / 20 := hpq.trans (by linarith only [hl])
   have FY := F1 Y
   have FX := F1 X
   have sY1 := Fsum Y
@@ -464,10 +466,8 @@ theorem centralTriple_labelled {l b : ℝ} {X Y Z : Point} (hb : 0 < b) (hb2 : b
     (hmin : 7 / 128 ≤ minTriangleArea ![ptD, ptC, ptE l, ptB b, X, Y, Z]) : False := by
   have hABC : sarea ptD (ptB b) ptC = 1 := by simp [sarea, ptD, ptB, ptC]
   have hm : CornerFamilies.MeshLabelled ptD (ptB b) ptC X Y Z := by
-    first
-      | exact CornerFamilies.meshLabelled_of_distributed _ _ _ _ _ _ hd hgp h1 h2
-      | exact CornerFamilies.meshLabelled_of_distributed _ _ _ _ _ _
-          (by rw [hABC]; norm_num) hd hgp h1 h2
+    exact CornerFamilies.meshLabelled_of_distributed _ _ _ _ _ _
+      (by rw [hABC]; norm_num) hd hgp h1 h2
   have h17 := CornerFamilies.meshLabelled_signs_and_area_sum ptD (ptB b) ptC X Y Z hm
   rw [hABC] at h17
   simp only [one_mul] at h17
@@ -704,10 +704,8 @@ theorem mesh_dispatch {b : ℝ} {X Y Z : Point} (Qp : Point → Point → Point 
       InsideTriangle X (ptB b) ptC Y → False := by
     intro X Y Z hq hd hgp h1 h2
     have hm : CornerFamilies.MeshLabelled ptD (ptB b) ptC X Y Z := by
-      first
-        | exact CornerFamilies.meshLabelled_of_distributed _ _ _ _ _ _ hd hgp h1 h2
-        | exact CornerFamilies.meshLabelled_of_distributed _ _ _ _ _ _
-            (by rw [hABC]; norm_num) hd hgp h1 h2
+      exact CornerFamilies.meshLabelled_of_distributed _ _ _ _ _ _
+        (by rw [hABC]; norm_num) hd hgp h1 h2
     have h17 := CornerFamilies.meshLabelled_signs_and_area_sum ptD (ptB b) ptC X Y Z hm
     rw [hABC] at h17
     simp only [one_mul] at h17

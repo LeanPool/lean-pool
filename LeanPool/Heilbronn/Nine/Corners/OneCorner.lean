@@ -385,14 +385,14 @@ theorem cornerTriangleOccupancy_c1 (h c d f : ℝ) (hanch : C1Anchors h c d f) (
   have hP : ∀ i, c1Config h c d f W X Y Z i ∈ unitSquare := by
     intro i
     fin_cases i
-    · show ((0 : ℝ), (0 : ℝ)) ∈ unitSquare; exact ⟨le_rfl, by norm_num, le_rfl, by norm_num⟩
-    · show ((c, 0) : Point) ∈ unitSquare
+    · change ((0 : ℝ), (0 : ℝ)) ∈ unitSquare; exact ⟨le_rfl, by norm_num, le_rfl, by norm_num⟩
+    · change ((c, 0) : Point) ∈ unitSquare
       exact ⟨by linarith, hc1.le, le_rfl, by norm_num⟩
-    · show ((1, d) : Point) ∈ unitSquare
+    · change ((1, d) : Point) ∈ unitSquare
       exact ⟨by norm_num, le_rfl, by linarith, by linarith⟩
-    · show ((f, 1) : Point) ∈ unitSquare
+    · change ((f, 1) : Point) ∈ unitSquare
       exact ⟨by linarith, by linarith, by norm_num, le_rfl⟩
-    · show ((0, h) : Point) ∈ unitSquare
+    · change ((0, h) : Point) ∈ unitSquare
       exact ⟨le_rfl, by norm_num, by linarith, hh1.le⟩
     · exact hW
     · exact hX
@@ -569,14 +569,14 @@ theorem c1Config_mem {h c d f : ℝ} (hanch : C1Anchors h c d f) {W X Y Z : Poin
   obtain ⟨hd, hdh, hh1, hf, hfc, hc1⟩ := hanch
   intro i
   fin_cases i
-  · show ((0 : ℝ), (0 : ℝ)) ∈ unitSquare; exact ⟨le_rfl, by norm_num, le_rfl, by norm_num⟩
-  · show ((c, 0) : Point) ∈ unitSquare
+  · change ((0 : ℝ), (0 : ℝ)) ∈ unitSquare; exact ⟨le_rfl, by norm_num, le_rfl, by norm_num⟩
+  · change ((c, 0) : Point) ∈ unitSquare
     exact ⟨by linarith, hc1.le, le_rfl, by norm_num⟩
-  · show ((1, d) : Point) ∈ unitSquare
+  · change ((1, d) : Point) ∈ unitSquare
     exact ⟨by norm_num, le_rfl, by linarith, by linarith⟩
-  · show ((f, 1) : Point) ∈ unitSquare
+  · change ((f, 1) : Point) ∈ unitSquare
     exact ⟨by linarith, by linarith, by norm_num, le_rfl⟩
-  · show ((0, h) : Point) ∈ unitSquare
+  · change ((0, h) : Point) ∈ unitSquare
     exact ⟨le_rfl, by norm_num, by linarith, hh1.le⟩
   · exact hW
   · exact hX

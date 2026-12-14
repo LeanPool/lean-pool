@@ -230,7 +230,7 @@ cyclic anchor ears `ABH, ABC, BCD, CDF, DFH, FHA` has doubled area strictly belo
 consequently none of them contains two free points (two interior points need doubled area at
 least `(4 + 2√3)s > ρ`). Valid throughout family N, without the exact-hull hypothesis. -/
 theorem ears_sarea_lt_atMostOne {a h b c d f : ℝ} {X Y Z : Point} (hN : NAnchors a h b c d f)
-    (hX : X ∈ unitSquare) (hY : Y ∈ unitSquare) (hZ : Z ∈ unitSquare)
+    (_hX : X ∈ unitSquare) (_hY : Y ∈ unitSquare) (_hZ : Z ∈ unitSquare)
     (hmin : 7 / 128 ≤ minTriangleArea (nConfig a h b c d f X Y Z)) :
     (sarea (ptA a) (ptB b) (ptH h) < 13 / 16 ∧ sarea (ptA a) (ptB b) (ptC c) < 13 / 16 ∧
       sarea (ptB b) (ptC c) (ptD d) < 13 / 16 ∧ sarea (ptC c) (ptD d) (ptF f) < 13 / 16 ∧
@@ -259,7 +259,7 @@ placement), and every doubled area at least `7/64`, the placements `P, R ∈ HDF
 theorem not_upperPair_HDF_CDF {a h b c d f : ℝ} {Q P R : Point} (hN : NAnchors a h b c d f)
     (hQ : Q ∈ unitSquare) (hP : P ∈ unitSquare) (hR : R ∈ unitSquare)
     (hmin : 7 / 128 ≤ minTriangleArea (nConfig a h b c d f Q P R))
-    (hQl : InLowerQuad a h b c Q) (hPu : InUpperQuad h c d f P) (hRu : InUpperQuad h c d f R) :
+    (_hQl : InLowerQuad a h b c Q) (_hPu : InUpperQuad h c d f P) (_hRu : InUpperQuad h c d f R) :
     ¬ (InTriangle P (ptH h) (ptD d) (ptF f) ∧ InTriangle R (ptH h) (ptD d) (ptF f)) ∧
       ¬ (InTriangle P (ptC c) (ptD d) (ptF f) ∧ InTriangle R (ptC c) (ptD d) (ptF f)) := by
   obtain ⟨-, ⟨-, -, -, hCDF, hDFH, -⟩⟩ := ears_sarea_lt_atMostOne hN hQ hP hR hmin
@@ -467,7 +467,7 @@ theorem branch_holds {X : ℕ → Point} {V : Fin 6 → Point} (hXV : ∀ i : Fi
 
 /-- The pair-line sign forced by a separating ray is the true sign (`sarea_sign_of_radialWord`). -/
 theorem pairSign_sound {X : ℕ → Point} {V : Fin 6 → Point} (hV : IsConvexPolygon V)
-    (hXV : ∀ i : Fin 6, X i = V i) {p q : ℕ} (hp : 6 ≤ p) (hq : 6 ≤ q)
+    (hXV : ∀ i : Fin 6, X i = V i) {p q : ℕ} (_hp : 6 ≤ p) (_hq : 6 ≤ q)
     (hPp : InPolygon V (X p)) (hPq : InPolygon V (X q)) {rp rq : Fin 6 → ℕ}
     (hrp : HasRadialWord V (X p) rp) (hrq : HasRadialWord V (X q) rq)
     {tb : List SFact} (htb : AllHold (SFact.Holds X) tb) {i : ℕ} (hi : i < 6) {sg : Bool}

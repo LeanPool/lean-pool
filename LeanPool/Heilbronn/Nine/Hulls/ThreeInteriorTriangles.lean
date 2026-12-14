@@ -737,37 +737,37 @@ theorem nConfig_no_large_ear_apex0 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have hd1 : d < 1 := by linarith
   have hf1 : f < 1 := by linarith
   have e01 : 0 < sarea (P 0) (P 2) (P 1) := by
-    show 0 < sarea (0, a) (b, 0) (0, h)
+    change 0 < sarea (0, a) (b, 0) (0, h)
     unfold sarea; nlinarith [mul_pos hb (sub_pos.2 hah)]
   have e03 : 0 < sarea (P 0) (P 2) (P 3) := by
-    show 0 < sarea (0, a) (b, 0) (c, 0)
+    change 0 < sarea (0, a) (b, 0) (c, 0)
     unfold sarea; nlinarith [mul_pos ha (sub_pos.2 hbc)]
   have e04 : 0 < sarea (P 0) (P 2) (P 4) := by
-    show 0 < sarea (0, a) (b, 0) (1, d)
+    change 0 < sarea (0, a) (b, 0) (1, d)
     unfold sarea; nlinarith [mul_pos ha (sub_pos.2 hb1), mul_pos hb hd0]
   have e05 : 0 < sarea (P 0) (P 2) (P 5) := by
-    show 0 < sarea (0, a) (b, 0) (f, 1)
+    change 0 < sarea (0, a) (b, 0) (f, 1)
     unfold sarea; nlinarith [mul_pos ha hf0, mul_pos hb (sub_pos.2 ha1)]
   have e13 : 0 < sarea (P 1) (P 0) (P 3) := by
-    show 0 < sarea (0, h) (0, a) (c, 0)
+    change 0 < sarea (0, h) (0, a) (c, 0)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hah) hc0]
   have e14 : 0 < sarea (P 1) (P 0) (P 4) := by
-    show 0 < sarea (0, h) (0, a) (1, d)
+    change 0 < sarea (0, h) (0, a) (1, d)
     unfold sarea; nlinarith [sub_pos.2 hah]
   have e15 : 0 < sarea (P 1) (P 0) (P 5) := by
-    show 0 < sarea (0, h) (0, a) (f, 1)
+    change 0 < sarea (0, h) (0, a) (f, 1)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hah) hf0]
   have s1 : 2 * A₀ ≤ b * (h - a) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 1
-      (by show 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 1) = b * (h - a) := by
-      show sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
     linarith
   have s2 : 2 * A₀ ≤ a * (c - b) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 3
-      (by show 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 3) = a * (c - b) := by
-      show sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
     linarith
   have hb2 : 2 * A₀ ≤ b := by nlinarith
   have ha2 : 2 * A₀ ≤ a := by nlinarith
@@ -776,7 +776,7 @@ theorem nConfig_no_large_ear_apex0 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have g1 := QuadrilateralHull.gamma_one_A₀
   have ear (hD : (11 + 3 * Real.sqrt 5) * A₀ ≤ sarea (P 0) (P 2) (P 1)) : False := by
     have e : sarea (P 0) (P 2) (P 1) = b * (h - a) := by
-      show sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
     rw [e] at hD
     nlinarith [mul_le_mul_of_nonneg_left (sub_nonneg.2 hdh) hf0.le,
       mul_le_mul_of_nonneg_left (sub_nonneg.2 hfc) hd0.le]
@@ -836,37 +836,37 @@ theorem nConfig_no_large_ear_apex2 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have hd1 : d < 1 := by linarith
   have hf1 : f < 1 := by linarith
   have e01 : 0 < sarea (P 0) (P 2) (P 1) := by
-    show 0 < sarea (0, a) (b, 0) (0, h)
+    change 0 < sarea (0, a) (b, 0) (0, h)
     unfold sarea; nlinarith [mul_pos hb (sub_pos.2 hah)]
   have e04 : 0 < sarea (P 0) (P 2) (P 4) := by
-    show 0 < sarea (0, a) (b, 0) (1, d)
+    change 0 < sarea (0, a) (b, 0) (1, d)
     unfold sarea; nlinarith [mul_pos ha (sub_pos.2 hb1), mul_pos hb hd0]
   have e05 : 0 < sarea (P 0) (P 2) (P 5) := by
-    show 0 < sarea (0, a) (b, 0) (f, 1)
+    change 0 < sarea (0, a) (b, 0) (f, 1)
     unfold sarea; nlinarith [mul_pos ha hf0, mul_pos hb (sub_pos.2 ha1)]
   have e20 : 0 < sarea (P 2) (P 3) (P 0) := by
-    show 0 < sarea (b, 0) (c, 0) (0, a)
+    change 0 < sarea (b, 0) (c, 0) (0, a)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hbc) ha]
   have e21 : 0 < sarea (P 2) (P 3) (P 1) := by
-    show 0 < sarea (b, 0) (c, 0) (0, h)
+    change 0 < sarea (b, 0) (c, 0) (0, h)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hbc) hh0]
   have e24 : 0 < sarea (P 2) (P 3) (P 4) := by
-    show 0 < sarea (b, 0) (c, 0) (1, d)
+    change 0 < sarea (b, 0) (c, 0) (1, d)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hbc) hd0]
   have e25 : 0 < sarea (P 2) (P 3) (P 5) := by
-    show 0 < sarea (b, 0) (c, 0) (f, 1)
+    change 0 < sarea (b, 0) (c, 0) (f, 1)
     unfold sarea; nlinarith [sub_pos.2 hbc]
   have s1 : 2 * A₀ ≤ b * (h - a) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 1
-      (by show 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 1) = b * (h - a) := by
-      show sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
     linarith
   have s2 : 2 * A₀ ≤ a * (c - b) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 3
-      (by show 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 3) = a * (c - b) := by
-      show sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
     linarith
   have hb2 : 2 * A₀ ≤ b := by nlinarith
   have ha2 : 2 * A₀ ≤ a := by nlinarith
@@ -875,7 +875,7 @@ theorem nConfig_no_large_ear_apex2 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have g1 := QuadrilateralHull.gamma_one_A₀
   have ear (hD : (11 + 3 * Real.sqrt 5) * A₀ ≤ sarea (P 2) (P 3) (P 0)) : False := by
     have e : sarea (P 2) (P 3) (P 0) = a * (c - b) := by
-      show sarea (b, 0) (c, 0) (0, a) = _; unfold sarea; ring
+      change sarea (b, 0) (c, 0) (0, a) = _; unfold sarea; ring
     rw [e] at hD
     nlinarith [mul_le_mul_of_nonneg_left (sub_nonneg.2 hdh) hf0.le,
       mul_le_mul_of_nonneg_left (sub_nonneg.2 hfc) hd0.le]
@@ -935,37 +935,37 @@ theorem nConfig_no_large_ear_apex3 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have hd1 : d < 1 := by linarith
   have hf1 : f < 1 := by linarith
   have e20 : 0 < sarea (P 2) (P 3) (P 0) := by
-    show 0 < sarea (b, 0) (c, 0) (0, a)
+    change 0 < sarea (b, 0) (c, 0) (0, a)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hbc) ha]
   have e21 : 0 < sarea (P 2) (P 3) (P 1) := by
-    show 0 < sarea (b, 0) (c, 0) (0, h)
+    change 0 < sarea (b, 0) (c, 0) (0, h)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hbc) hh0]
   have e25 : 0 < sarea (P 2) (P 3) (P 5) := by
-    show 0 < sarea (b, 0) (c, 0) (f, 1)
+    change 0 < sarea (b, 0) (c, 0) (f, 1)
     unfold sarea; nlinarith [sub_pos.2 hbc]
   have e30 : 0 < sarea (P 3) (P 4) (P 0) := by
-    show 0 < sarea (c, 0) (1, d) (0, a)
+    change 0 < sarea (c, 0) (1, d) (0, a)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hc1) ha, mul_pos hd0 hc0]
   have e31 : 0 < sarea (P 3) (P 4) (P 1) := by
-    show 0 < sarea (c, 0) (1, d) (0, h)
+    change 0 < sarea (c, 0) (1, d) (0, h)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hc1) hh0, mul_pos hd0 hc0]
   have e32 : 0 < sarea (P 3) (P 4) (P 2) := by
-    show 0 < sarea (c, 0) (1, d) (b, 0)
+    change 0 < sarea (c, 0) (1, d) (b, 0)
     unfold sarea; nlinarith [mul_pos hd0 (sub_pos.2 hbc)]
   have e35 : 0 < sarea (P 3) (P 4) (P 5) := by
-    show 0 < sarea (c, 0) (1, d) (f, 1)
+    change 0 < sarea (c, 0) (1, d) (f, 1)
     unfold sarea; nlinarith [mul_nonneg hd0.le (sub_nonneg.2 hfc)]
   have s1 : 2 * A₀ ≤ b * (h - a) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 1
-      (by show 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 1) = b * (h - a) := by
-      show sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
     linarith
   have s2 : 2 * A₀ ≤ a * (c - b) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 3
-      (by show 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 3) = a * (c - b) := by
-      show sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
     linarith
   have hb2 : 2 * A₀ ≤ b := by nlinarith
   have ha2 : 2 * A₀ ≤ a := by nlinarith
@@ -974,7 +974,7 @@ theorem nConfig_no_large_ear_apex3 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have g1 := QuadrilateralHull.gamma_one_A₀
   have ear (hD : (11 + 3 * Real.sqrt 5) * A₀ ≤ sarea (P 3) (P 4) (P 2)) : False := by
     have e : sarea (P 3) (P 4) (P 2) = d * (c - b) := by
-      show sarea (c, 0) (1, d) (b, 0) = _; unfold sarea; ring
+      change sarea (c, 0) (1, d) (b, 0) = _; unfold sarea; ring
     rw [e] at hD
     nlinarith [mul_le_mul_of_nonneg_left (sub_nonneg.2 hdh) hf0.le,
       mul_le_mul_of_nonneg_left (sub_nonneg.2 hfc) hd0.le]
@@ -1034,37 +1034,37 @@ theorem nConfig_no_large_ear_apex4 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have hd1 : d < 1 := by linarith
   have hf1 : f < 1 := by linarith
   have e30 : 0 < sarea (P 3) (P 4) (P 0) := by
-    show 0 < sarea (c, 0) (1, d) (0, a)
+    change 0 < sarea (c, 0) (1, d) (0, a)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hc1) ha, mul_pos hd0 hc0]
   have e31 : 0 < sarea (P 3) (P 4) (P 1) := by
-    show 0 < sarea (c, 0) (1, d) (0, h)
+    change 0 < sarea (c, 0) (1, d) (0, h)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hc1) hh0, mul_pos hd0 hc0]
   have e32 : 0 < sarea (P 3) (P 4) (P 2) := by
-    show 0 < sarea (c, 0) (1, d) (b, 0)
+    change 0 < sarea (c, 0) (1, d) (b, 0)
     unfold sarea; nlinarith [mul_pos hd0 (sub_pos.2 hbc)]
   have e40 : 0 < sarea (P 4) (P 5) (P 0) := by
-    show 0 < sarea (1, d) (f, 1) (0, a)
+    change 0 < sarea (1, d) (f, 1) (0, a)
     unfold sarea; nlinarith [mul_nonneg (sub_nonneg.2 hf1.le) (sub_nonneg.2 had)]
   have e41 : 0 < sarea (P 4) (P 5) (P 1) := by
-    show 0 < sarea (1, d) (f, 1) (0, h)
+    change 0 < sarea (1, d) (f, 1) (0, h)
     unfold sarea; nlinarith [mul_nonneg hf0.le (sub_nonneg.2 hdh)]
   have e42 : 0 < sarea (P 4) (P 5) (P 2) := by
-    show 0 < sarea (1, d) (f, 1) (b, 0)
+    change 0 < sarea (1, d) (f, 1) (b, 0)
     unfold sarea; nlinarith [mul_pos hd0 (sub_pos.2 hf1), mul_pos (sub_pos.2 hd1) (sub_pos.2 hb1)]
   have e43 : 0 < sarea (P 4) (P 5) (P 3) := by
-    show 0 < sarea (1, d) (f, 1) (c, 0)
+    change 0 < sarea (1, d) (f, 1) (c, 0)
     unfold sarea; nlinarith [mul_pos hd0 (sub_pos.2 hf1), mul_pos (sub_pos.2 hd1) (sub_pos.2 hc1)]
   have s1 : 2 * A₀ ≤ b * (h - a) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 1
-      (by show 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 1) = b * (h - a) := by
-      show sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
     linarith
   have s2 : 2 * A₀ ≤ a * (c - b) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 3
-      (by show 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 3) = a * (c - b) := by
-      show sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
     linarith
   have hb2 : 2 * A₀ ≤ b := by nlinarith
   have ha2 : 2 * A₀ ≤ a := by nlinarith
@@ -1073,7 +1073,7 @@ theorem nConfig_no_large_ear_apex4 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have g1 := QuadrilateralHull.gamma_one_A₀
   have ear (hD : (11 + 3 * Real.sqrt 5) * A₀ ≤ sarea (P 4) (P 5) (P 3)) : False := by
     have e : sarea (P 4) (P 5) (P 3) = 1 - c + d * (c - f) := by
-      show sarea (1, d) (f, 1) (c, 0) = _; unfold sarea; ring
+      change sarea (1, d) (f, 1) (c, 0) = _; unfold sarea; ring
     rw [e] at hD
     nlinarith [mul_le_mul_of_nonneg_left (sub_nonneg.2 hdh) hf0.le,
       mul_le_mul_of_nonneg_left (sub_nonneg.2 hfc) hd0.le]
@@ -1133,37 +1133,37 @@ theorem nConfig_no_large_ear_apex5 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have hd1 : d < 1 := by linarith
   have hf1 : f < 1 := by linarith
   have e40 : 0 < sarea (P 4) (P 5) (P 0) := by
-    show 0 < sarea (1, d) (f, 1) (0, a)
+    change 0 < sarea (1, d) (f, 1) (0, a)
     unfold sarea; nlinarith [mul_nonneg (sub_nonneg.2 hf1.le) (sub_nonneg.2 had)]
   have e42 : 0 < sarea (P 4) (P 5) (P 2) := by
-    show 0 < sarea (1, d) (f, 1) (b, 0)
+    change 0 < sarea (1, d) (f, 1) (b, 0)
     unfold sarea; nlinarith [mul_pos hd0 (sub_pos.2 hf1), mul_pos (sub_pos.2 hd1) (sub_pos.2 hb1)]
   have e43 : 0 < sarea (P 4) (P 5) (P 3) := by
-    show 0 < sarea (1, d) (f, 1) (c, 0)
+    change 0 < sarea (1, d) (f, 1) (c, 0)
     unfold sarea; nlinarith [mul_pos hd0 (sub_pos.2 hf1), mul_pos (sub_pos.2 hd1) (sub_pos.2 hc1)]
   have e50 : 0 < sarea (P 5) (P 1) (P 0) := by
-    show 0 < sarea (f, 1) (0, h) (0, a)
+    change 0 < sarea (f, 1) (0, h) (0, a)
     unfold sarea; nlinarith [mul_pos hf0 (sub_pos.2 hah)]
   have e52 : 0 < sarea (P 5) (P 1) (P 2) := by
-    show 0 < sarea (f, 1) (0, h) (b, 0)
+    change 0 < sarea (f, 1) (0, h) (b, 0)
     unfold sarea; nlinarith [mul_pos hf0 hh0, mul_pos (sub_pos.2 hh1) hb]
   have e53 : 0 < sarea (P 5) (P 1) (P 3) := by
-    show 0 < sarea (f, 1) (0, h) (c, 0)
+    change 0 < sarea (f, 1) (0, h) (c, 0)
     unfold sarea; nlinarith [mul_pos hf0 hh0, mul_pos (sub_pos.2 hh1) hc0]
   have e54 : 0 < sarea (P 5) (P 1) (P 4) := by
-    show 0 < sarea (f, 1) (0, h) (1, d)
+    change 0 < sarea (f, 1) (0, h) (1, d)
     unfold sarea; nlinarith [mul_pos hf0 (sub_pos.2 hd1), mul_pos (sub_pos.2 hh1) (sub_pos.2 hf1)]
   have s1 : 2 * A₀ ≤ b * (h - a) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 1
-      (by show 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 1) = b * (h - a) := by
-      show sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
     linarith
   have s2 : 2 * A₀ ≤ a * (c - b) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 3
-      (by show 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 3) = a * (c - b) := by
-      show sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
     linarith
   have hb2 : 2 * A₀ ≤ b := by nlinarith
   have ha2 : 2 * A₀ ≤ a := by nlinarith
@@ -1172,7 +1172,7 @@ theorem nConfig_no_large_ear_apex5 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have g1 := QuadrilateralHull.gamma_one_A₀
   have ear (hD : (11 + 3 * Real.sqrt 5) * A₀ ≤ sarea (P 5) (P 1) (P 4)) : False := by
     have e : sarea (P 5) (P 1) (P 4) = 1 - h + f * (h - d) := by
-      show sarea (f, 1) (0, h) (1, d) = _; unfold sarea; ring
+      change sarea (f, 1) (0, h) (1, d) = _; unfold sarea; ring
     rw [e] at hD
     nlinarith [mul_le_mul_of_nonneg_left (sub_nonneg.2 hdh) hf0.le,
       mul_le_mul_of_nonneg_left (sub_nonneg.2 hfc) hd0.le]
@@ -1232,37 +1232,37 @@ theorem nConfig_no_large_ear_apex1 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have hd1 : d < 1 := by linarith
   have hf1 : f < 1 := by linarith
   have e12 : 0 < sarea (P 1) (P 0) (P 2) := by
-    show 0 < sarea (0, h) (0, a) (b, 0)
+    change 0 < sarea (0, h) (0, a) (b, 0)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hah) hb]
   have e13 : 0 < sarea (P 1) (P 0) (P 3) := by
-    show 0 < sarea (0, h) (0, a) (c, 0)
+    change 0 < sarea (0, h) (0, a) (c, 0)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hah) hc0]
   have e14 : 0 < sarea (P 1) (P 0) (P 4) := by
-    show 0 < sarea (0, h) (0, a) (1, d)
+    change 0 < sarea (0, h) (0, a) (1, d)
     unfold sarea; nlinarith [sub_pos.2 hah]
   have e15 : 0 < sarea (P 1) (P 0) (P 5) := by
-    show 0 < sarea (0, h) (0, a) (f, 1)
+    change 0 < sarea (0, h) (0, a) (f, 1)
     unfold sarea; nlinarith [mul_pos (sub_pos.2 hah) hf0]
   have e52 : 0 < sarea (P 5) (P 1) (P 2) := by
-    show 0 < sarea (f, 1) (0, h) (b, 0)
+    change 0 < sarea (f, 1) (0, h) (b, 0)
     unfold sarea; nlinarith [mul_pos hf0 hh0, mul_pos (sub_pos.2 hh1) hb]
   have e53 : 0 < sarea (P 5) (P 1) (P 3) := by
-    show 0 < sarea (f, 1) (0, h) (c, 0)
+    change 0 < sarea (f, 1) (0, h) (c, 0)
     unfold sarea; nlinarith [mul_pos hf0 hh0, mul_pos (sub_pos.2 hh1) hc0]
   have e54 : 0 < sarea (P 5) (P 1) (P 4) := by
-    show 0 < sarea (f, 1) (0, h) (1, d)
+    change 0 < sarea (f, 1) (0, h) (1, d)
     unfold sarea; nlinarith [mul_pos hf0 (sub_pos.2 hd1), mul_pos (sub_pos.2 hh1) (sub_pos.2 hf1)]
   have s1 : 2 * A₀ ≤ b * (h - a) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 1
-      (by show 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (0, h); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 1) = b * (h - a) := by
-      show sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (0, h) = _; unfold sarea; ring
     linarith
   have s2 : 2 * A₀ ≤ a * (c - b) := by
     have := sarea_ge_of_le_min_of_pos A₀_pos hA 0 2 3
-      (by show 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
+      (by change 0 < sarea (0, a) (b, 0) (c, 0); unfold sarea; nlinarith)
     have e : sarea (P 0) (P 2) (P 3) = a * (c - b) := by
-      show sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
+      change sarea (0, a) (b, 0) (c, 0) = _; unfold sarea; ring
     linarith
   have hb2 : 2 * A₀ ≤ b := by nlinarith
   have ha2 : 2 * A₀ ≤ a := by nlinarith
@@ -1271,7 +1271,7 @@ theorem nConfig_no_large_ear_apex1 {a h b c d f : ℝ} {X Y Z : Point} (hN : NAn
   have g1 := QuadrilateralHull.gamma_one_A₀
   have ear (hD : (11 + 3 * Real.sqrt 5) * A₀ ≤ sarea (P 1) (P 0) (P 5)) : False := by
     have e : sarea (P 1) (P 0) (P 5) = f * (h - a) := by
-      show sarea (0, h) (0, a) (f, 1) = _; unfold sarea; ring
+      change sarea (0, h) (0, a) (f, 1) = _; unfold sarea; ring
     rw [e] at hD
     nlinarith [mul_le_mul_of_nonneg_left (sub_nonneg.2 hdh) hf0.le,
       mul_le_mul_of_nonneg_left (sub_nonneg.2 hfc) hd0.le]

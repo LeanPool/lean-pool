@@ -177,7 +177,7 @@ theorem cont_8 {h c f l y m t : ℝ} (h0 : 0 < h) (c0 : 0 < c) (hh1 : h ≤ 1) (
     nlinarith
 
 /-- Decreasing `h` to `p` preserves `𝓕 ≥ 0`, and `v ≤ V(p, z)`. -/
-theorem cont_10 {h p z v : ℝ} (hp : 49 / 60 ≤ p) (hp1 : p ≤ 1) (hph : p ≤ h) (hz : 8 / 73 ≤ z)
+theorem cont_10 {h p z v : ℝ} (hp : 49 / 60 ≤ p) (_hp1 : p ≤ 1) (hph : p ≤ h) (hz : 8 / 73 ≤ z)
     (hv : 8 / 73 < v) (hF : 0 ≤ calF h p z v) (hV : (1 + z) * v ≤ p - 8 / 73 * (1 + h)) :
     0 ≤ calF p p z v ∧ v ≤ upperV p z := by
   have hV' : (1 + z) * v ≤ p - 8 / 73 * (1 + p) := by nlinarith
@@ -327,7 +327,7 @@ end ET
 `F(p, z, v) < 0` (`F` is concave in `v` and increasing up to `V`, and
 `(1 + z)²F(p, z, V) = -pT(p, z)/5329` with `T > 0`). -/
 theorem calF_neg (p z v : ℝ) (hp : 49 / 60 ≤ p) (hp' : p ≤ 1) (hz : 8 / 73 ≤ z)
-    (hz' : z ≤ 1 / 2) (hv : 8 / 73 < v) (hv' : v ≤ upperV p z) :
+    (hz' : z ≤ 1 / 2) (_hv : 8 / 73 < v) (hv' : v ≤ upperV p z) :
     calF p p z v < 0 := by
   have hz0 : 0 < 1 + z := by linarith
   have p0 : 0 < p := by linarith

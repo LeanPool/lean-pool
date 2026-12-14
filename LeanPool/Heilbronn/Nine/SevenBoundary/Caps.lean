@@ -314,7 +314,7 @@ theorem minTriangleArea_lt_of_pair_mem_BCF_HCF_HBF {a h b c d e f : ℝ} (hN : S
     have H := anchorCosts hN.1 (hcon.trans (min₁_left.trans minAnchor_of₁))
     obtain ⟨hb1, hc1, hM, -⟩ := H.basic hN.1
     have := capacity_one (P := sevenConfig a h b c d e f P Q) 2 3 6 7 8 (by decide) hP hQ
-      (by show sarea (b, 0) (c, 0) (f, 1) < _; simp only [sarea]; linarith)
+      (by change sarea (b, 0) (c, 0) (f, 1) < _; simp only [sarea]; linarith)
     linarith
   · by_contra hcon; push Not at hcon
     have H := anchorCosts hN.1 (hcon.trans (min₁_left.trans minAnchor_of₁))
@@ -338,14 +338,14 @@ theorem minTriangleArea_lt_of_pair_mem_BCF_HCF_HBF {a h b c d e f : ℝ} (hN : S
         nlinarith [mul_nonneg (show (0 : ℝ) ≤ 1 - c by linarith)
           (show (0 : ℝ) ≤ c - 2 * (7 / 64) by linarith)]
     have := capacity_one (P := sevenConfig a h b c d e f P Q) 1 3 6 7 8 (by decide) hP hQ
-      (by show sarea (0, h) (c, 0) (f, 1) < _; linarith)
+      (by change sarea (0, h) (c, 0) (f, 1) < _; linarith)
     linarith
   · have hU : sarea (0, h) (b, 0) (f, 1) ≤ 1 / 2 := by
       obtain ⟨⟨ha, hah, hh, hb, hbc, hc, hd, hde, he, hbf, hfc⟩, hf⟩ := hN
       simp only [sarea]
       nlinarith [mul_nonneg (show (0 : ℝ) ≤ 1 - h by linarith) (show (0 : ℝ) ≤ f - b by linarith)]
     exact capacity_one (P := sevenConfig a h b c d e f P Q) 1 2 6 7 8 (by decide) hP hQ
-      (by show sarea (0, h) (b, 0) (f, 1) < _; linarith)
+      (by change sarea (0, h) (b, 0) (f, 1) < _; linarith)
 
 /-! ### The smaller side quadrilateral -/
 
@@ -369,8 +369,8 @@ theorem minTriangleArea_lt_of_pair_mem_ABFH {a h b c d e f : ℝ} (hN : SevenNor
       QuadrilateralHull.InClosedQuad X (0, a) (b, 0) (f, 1) (0, h) := by
     intro X hX
     have h0 := hX 0; have h1 := hX 1; have h2 := hX 2; have h3 := hX 3
-    simp [finRotate_apply] at h0 h1 h2 h3
-    exact ⟨h0, h1, h2, h3⟩
+    exact ⟨by simpa [finRotate_apply] using h0, by simpa [finRotate_apply] using h1,
+      by simpa [finRotate_apply] using h2, by simpa [finRotate_apply] using h3⟩
   have key := (QuadrilateralHull.minTriangleArea_six_le_quadArea_div_eight hconv (cq P hP) (cq Q
       hQ)).1
   have hsub : minTriangleArea (sevenConfig a h b c d e f P Q) ≤
@@ -664,7 +664,7 @@ theorem minTriangleArea_lt_of_pair_mem_ACF {a h b c d e f : ℝ} (hN : SevenNorm
   by_contra hcon; push Not at hcon
   have := part1 (hcon.trans (min₁_left.trans minAnchor_of₁))
   have := capacity_one (P := sevenConfig a h b c d e f P Q) 0 3 6 7 8 (by decide) hP hQ
-    (by show sarea (0, a) (c, 0) (f, 1) < _; linarith)
+    (by change sarea (0, a) (c, 0) (f, 1) < _; linarith)
   linarith
 
 /-! ### The upper left overlap -/
@@ -1068,12 +1068,12 @@ theorem minTriangleArea_lt_of_pair_mem_CDF_DEF {a h b c d e f : ℝ} (hN : Seven
   · by_contra hcon; push Not at hcon
     have := (part1 (hcon.trans (min₁_left.trans minAnchor_of₁))).1
     have := capacity_one (P := sevenConfig a h b c d e f P Q) 3 4 6 7 8 (by decide) hP hQ
-      (by show sarea (c, 0) (1, d) (f, 1) < _; linarith)
+      (by change sarea (c, 0) (1, d) (f, 1) < _; linarith)
     linarith
   · by_contra hcon; push Not at hcon
     have := (part1 (hcon.trans (min₁_left.trans minAnchor_of₁))).2
     have := capacity_one (P := sevenConfig a h b c d e f P Q) 4 5 6 7 8 (by decide) hP hQ
-      (by show sarea (1, d) (1, e) (f, 1) < _; linarith)
+      (by change sarea (1, d) (1, e) (f, 1) < _; linarith)
     linarith
 
 /-! ### The two upper exterior caps -/

@@ -105,7 +105,7 @@ theorem cc_quad {h c d f : ℝ} {L M X P : Point} (hS : CommonCellSetting h c d 
 
 /-- The endpoint inequality in scalar form: if `p ≤ 1`, `z ≥ s`, `G(p, z) ≥ 0` and
 `p - 2s - sz > 0`, then `p > 71/80` and `z < 2p - 5/3`. -/
-theorem cc_scal {p z : ℝ} (hp1 : p ≤ 1) (hz : 8 / 73 ≤ z) (hG : 0 ≤ endpointG p z)
+theorem cc_scal {p z : ℝ} (_hp1 : p ≤ 1) (hz : 8 / 73 ≤ z) (hG : 0 ≤ endpointG p z)
     (hb : 0 < p - 2 * (8 / 73) - 8 / 73 * z) : 71 / 80 < p ∧ z < 2 * p - 5 / 3 := by
   unfold endpointG at hG
   -- decrease `z` to `σ`
@@ -183,7 +183,7 @@ theorem endpoint_bounds_of_isolates_C {h c d f : ℝ} {L M X P : Point} (hS : Co
   exact ⟨by linarith, b1, hG, hb, h71, hz5⟩
 
 /-- The cap bound `(1 - h)x + f(h - Y) ≤ 𝒜(hc, c, hf/c)` in scalar form, for `X = (x, Y)`. -/
-theorem cap_bound_scal {h c d f x Y : ℝ} (hd : 0 < d) (hdh : d ≤ h) (h0 : 0 < h) (hh : h ≤ 1)
+theorem cap_bound_scal {h c d f x Y : ℝ} (_hd : 0 < d) (hdh : d ≤ h) (h0 : 0 < h) (hh : h ≤ 1)
     (c0 : 0 < c) (hc : c ≤ 1) (hhρ : 49 / 60 ≤ h) (hcρ : 49 / 60 ≤ c) (hhf : 8 / 73 ≤ h * f)
     (hxc : x < c) (hcY : 49 / 60 ≤ c * Y) (hβ : 8 / 73 ≤ (1 - c) * Y + d * (c - x)) :
     (1 - h) * x + f * (h - Y) ≤ capBound (h * c) c (h * f / c) := by
