@@ -174,7 +174,7 @@ theorem eval_pullback₂ {a b : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg�
   rw [pullback₂, eval_substitute₂]
   simpa using homEval₂_of_ne hP (by simpa using hx) (by simpa using hy)
 
-/-- `(g^* P)(x, y) = (c x + d)ⁿ (c̄ y + d̄)ⁿ P(g x, ḡ y)` away from the poles. -/
+/-- `(g^* P)(x, y) = (c x + d)ⁿ ((conj c) y + (conj d))ⁿ P(g x, (conj g) y)` away from the poles. -/
 theorem eval_pullback {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P)
     (g : GL (Fin 2) ℂ) {x y : ℂ} (hx : g 1 0 * x + g 1 1 ≠ 0)
     (hy : star (g 1 0) * y + star (g 1 1) ≠ 0) :

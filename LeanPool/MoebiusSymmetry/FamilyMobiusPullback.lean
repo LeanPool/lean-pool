@@ -26,7 +26,7 @@ open MvPolynomial
 noncomputable def mobiusX (g : MobiusMatrix) (i : Fin 2) : BPoly :=
   C (g i 0) * X 0 + C (g i 1)
 
-/-- Row `i` of the conjugate of `g` applied to the second coordinate: `ḡ i 0 * Y + ḡ i 1`. -/
+/-- Row `i` of the conjugate of `g` applied to the second coordinate. -/
 noncomputable def mobiusY (g : MobiusMatrix) (i : Fin 2) : BPoly :=
   C (star (g i 0)) * X 1 + C (star (g i 1))
 

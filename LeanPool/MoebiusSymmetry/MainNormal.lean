@@ -270,7 +270,7 @@ theorem IsSymmetry.rotate_eq {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDe
     exact ⟨ν * μ, by rw [← pullback_dilation n a.ne_zero ha, e', e, C_mul, mul_assoc]⟩
   · exact absurd hg (mobius_ne_antiMobius (dilationMatrix a a.ne_zero) g)
 
-/-- What a symmetry of the form `z ↦ a z̄` says about the equation. -/
+/-- What a symmetry of the form `z ↦ a (conj z)` says about the equation. -/
 theorem IsSymmetry.antiSwap_eq {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : BiDeg n P) {a : ℂˣ}
     (h : IsSymmetry n P (conjRotMap a)) : ∃ μ : ℂ, antiSwap (a : ℂ) P = C μ * P := by
   rcases h with ⟨g, hg, -⟩ | ⟨g, hg, μ, -, e⟩
@@ -316,7 +316,7 @@ theorem mobius_normal_form {g : GL (Fin 2) ℂ}
   · exact absurd (h0.trans hi.symm) hne
 
 /-- A Möbius or anti-Möbius map `f` with `f ∘ (z ↦ b z) = (z ↦ c z) ∘ f` and `c ≠ 1` is one of
-`a z`, `a / z`, `a z̄`, `a / z̄`. -/
+`a z`, `a / z`, `a (conj z)`, `a / (conj z)`. -/
 theorem isNormalForm_of_conj {f : Equiv.Perm (OnePoint ℂ)}
     (hf : (∃ g, f = mobius g) ∨ ∃ g, f = antiMobius g) {b c : ℂˣ} (hc : c ≠ 1)
     (h : f * rotMap b = rotMap c * f) : IsNormalForm f := by

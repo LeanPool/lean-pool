@@ -17,8 +17,8 @@ on 2026-12-11 (commit `69a7e67`). The proofs and `MoebiusSymmetry.Horiz` helpers
 were added later that day.
 
 Coefficient model as in the first part (`AxialStatements.lean`). New here is
-`hAct ω n P`, the action of `h_θ : z ↦ ω / z̄` (`ω = e^{iθ}`): its coefficient at
-`(i, j)` is `ω^i ω̄^j p_{n-j, n-i}`, which is `ω^{i-j} p_{n-j, n-i}` for `|ω| = 1`.
+`hAct ω n P`, the action of `h_θ : z ↦ ω / (conj z)` (`ω = e^{iθ}`): its coefficient at
+`(i, j)` is `ω^i (conj ω)^j p_{n-j, n-i}`, which is `ω^{i-j} p_{n-j, n-i}` for `|ω| = 1`.
 So `h_0` (`ω = 1`) is the reflection in the equator and `h_π = -1` (`ω = -1`).
 
 Hypotheses taken from the note without proof:
@@ -28,7 +28,7 @@ Hypotheses taken from the note without proof:
 * Lemma 14 (2): `hminus`, if `-1` sends `P` to `ε P` then `ε = (-1)^n`. It needs
   the dictionary between `P` and functions on the sphere.
 * For `S_2N`: the character value `ε` of `h_{π/N}` is `±1` (Section 5).
-* "`G` is the full group": no reflection `z ↦ ω z̄` sends `P` to a multiple of `P`
+* "`G` is the full group": no reflection `z ↦ ω (conj z)` sends `P` to a multiple of `P`
   (`hnoRefl`), for `C_Nh` and `S_2N`.
 -/
 
@@ -39,9 +39,9 @@ namespace MoebiusSymmetry
 open MvPolynomial
 open CurveSymmetry (BPoly rotate exponent conjugateSwap)
 
-/-- `XⁿYⁿ P̄(ω/Y, ω/X)`-type action of `h : z ↦ ω / z̄` on coefficients, for `P` of
+/-- `XⁿYⁿ (conj P)(ω/Y, ω/X)`-type action of `h : z ↦ ω / (conj z)` on coefficients, for `P` of
 bidegree at most `(n, n)`: `p_kl` moves to `(n - l, n - k)` with factor
-`ω^{n-l} ω̄^{n-k}`. -/
+`ω^{n-l} (conj ω)^{n-k}`. -/
 noncomputable def hAct (ω : ℂ) (n : ℕ) (P : BPoly) : BPoly :=
   ∑ s ∈ P.support, monomial (exponent (n - s 1) (n - s 0))
     (ω ^ (n - s 1) * star ω ^ (n - s 0) * P.coeff s)
@@ -212,7 +212,7 @@ lemma band_zero_of_hAct {n N : ℕ} {P : BPoly} (hP : Standing n P) (hN : 0 < N)
   have h2 : (2 : ℤ) * ((i : ℤ) - j) = 2 * (N * k) := by linear_combination hk
   exact ⟨k, mul_left_cancel₀ two_ne_zero h2⟩
 
-/-- The top band `N = n - 1` (with `2N > n`): if `p_{N,0} p̄_{N+1,1}` is real, Lemma 15
+/-- The top band `N = n - 1` (with `2N > n`): if `p_{N,0} * conj(p_{N+1,1})` is real, Lemma 15
 gives a reflection fixing `P`. -/
 lemma refl_of_top_band {N : ℕ} {P : BPoly} (hP : Standing (N + 1) P)
     (hdag : conjugateSwap P = P) (hN : 2 ≤ N)

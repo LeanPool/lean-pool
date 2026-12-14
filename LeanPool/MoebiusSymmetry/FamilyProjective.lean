@@ -11,8 +11,8 @@ public import LeanPool.MoebiusSymmetry.FamilyCharts
 /-!
 # FamilyProjective
 
-The bihomogeneous equation of the extremal family on `P¹ × P¹`, the real diagonal `p ↦ (p, p̄)`, and
-the complexified Möbius and anti-Möbius actions.
+The bihomogeneous equation of the extremal family on `P¹ × P¹`, the real diagonal
+`p ↦ (p, conj p)`, and the complexified Möbius and anti-Möbius actions.
 
 Vendored from `carlok/curve-symmetry-lean` at `ad8d394`.
 -/

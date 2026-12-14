@@ -18,7 +18,7 @@ What is cited, not formalized: the reduction of the note's proof to normal forms
 That is, Klein's classification of finite Möbius groups, the conjugation of an
 element of order `N` to `z ↦ ζ z`, and the normality of `⟨z ↦ ζ z⟩` in `F`,
 which together give that every element of `F` has one of the four forms
-`z ↦ a z`, `a / z`, `a z̄`, `a / z̄`. Here this is the hypothesis `hforms`.
+`z ↦ a z`, `a / z`, `a (conj z)`, `a / (conj z)`. Here this is the hypothesis `hforms`.
 
 As in M1, the step "a map preserving the curve transforms `P` into a multiple
 of itself" is a hypothesis (`hrot`, `hanti`), not a theorem.
@@ -47,15 +47,15 @@ noncomputable def rotMap (a : ℂˣ) : Equiv.Perm Sphere :=
 noncomputable def invMap (a : ℂˣ) : Equiv.Perm Sphere :=
   sphereInversionPerm a a.ne_zero
 
-/-- `z ↦ a z̄` on the sphere. -/
+/-- `z ↦ a (conj z)` on the sphere. -/
 noncomputable def conjRotMap (a : ℂˣ) : Equiv.Perm Sphere :=
   rotMap a * sphereConjPerm
 
-/-- `z ↦ a / z̄` on the sphere. -/
+/-- `z ↦ a / (conj z)` on the sphere. -/
 noncomputable def conjInvMap (a : ℂˣ) : Equiv.Perm Sphere :=
   invMap a * sphereConjPerm
 
-/-- The four normal forms `a z`, `a / z`, `a z̄`, `a / z̄` with `a ≠ 0`. -/
+/-- The four normal forms `a z`, `a / z`, `a (conj z)`, `a / (conj z)` with `a ≠ 0`. -/
 def IsNormalForm (f : Equiv.Perm Sphere) : Prop :=
   ∃ a : ℂˣ, f = rotMap a ∨ f = invMap a ∨ f = conjRotMap a ∨ f = conjInvMap a
 
@@ -67,7 +67,7 @@ open CurveSymmetry (sphereDilation sphereInversion sphereDilationPerm_apply
   sphereInversionPerm_apply)
 open OnePoint
 
-/-- `ā` as a unit. -/
+/-- `(conj a)` as a unit. -/
 noncomputable def starUnit (b : ℂˣ) : ℂˣ := Units.mk0 (star (b : ℂ)) (star_ne_zero.mpr b.ne_zero)
 
 @[simp] lemma starUnit_val (b : ℂˣ) : ((starUnit b : ℂˣ) : ℂ) = star (b : ℂ) := rfl
@@ -264,7 +264,7 @@ theorem theorem4_long {n N : ℕ} {P : BPoly} (hP : Standing n P) (hNn : n < N)
     rw [← Count.rotMap_mul]; exact hmul _ ha _ hb
   have hRne : R.Nonempty := ⟨ζ, hζF⟩
   have hRcard : R.ncard ≤ N := Count.ncard_le_of_order_le hRfin hRmul hRne hmax
-  -- no map `z ↦ a z̄`
+  -- no map `z ↦ a (conj z)`
   have hK : ∀ a : ℂˣ, conjRotMap a ∉ F := by
     intro a ha
     have hsq : a * Count.starUnit a ∈ R := by

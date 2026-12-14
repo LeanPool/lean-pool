@@ -21,7 +21,8 @@ and complex conjugation.
 
 The Riemann sphere is `OnePoint ℂ`, with Mathlib's action of `GL₂(ℂ)` by Möbius maps. A curve of
 bidegree `(n, n)` in `P¹ × P¹` is given by its affine equation `P ∈ ℂ[X, Y]`, where `X` is `X 0` and
-`Y` is `X 1`. The real structure is `τ(x, y) = (ȳ, x̄)`; its fixed points `(z, z̄)` form the sphere.
+`Y` is `X 1`. The real structure is `τ(x, y) = (conj y, conj x)`. Its fixed points `(z, conj z)`
+form the sphere.
 -/
 
 @[expose] public section
@@ -35,11 +36,12 @@ of the Riemann sphere. -/
 noncomputable def mobius (g : GL (Fin 2) ℂ) : Equiv.Perm (OnePoint ℂ) :=
   MulAction.toPermHom (GL (Fin 2) ℂ) (OnePoint ℂ) g
 
-/-- Complex conjugation `z ↦ z̄` on the Riemann sphere, fixing `∞`. -/
+/-- Complex conjugation on the Riemann sphere, fixing `∞`. -/
 noncomputable def conj : Equiv.Perm (OnePoint ℂ) :=
   sphereConjPerm
 
-/-- The anti-Möbius map `z ↦ (a z̄ + b) / (c z̄ + d)` of the matrix `g = !![a, b; c, d]`. -/
+/-- The anti-Möbius map `z ↦ (a (conj z) + b) / (c (conj z) + d)` associated to
+`g = !![a, b; c, d]`. -/
 noncomputable def antiMobius (g : GL (Fin 2) ℂ) : Equiv.Perm (OnePoint ℂ) :=
   mobius g * conj
 
@@ -51,8 +53,8 @@ noncomputable def substitute₂ (a b : ℕ) (g : GL (Fin 2) ℂ) (U V P : MvPoly
     ((C (star (g 0 0)) * V + C (star (g 0 1))) ^ s 1 *
       (C (star (g 1 0)) * V + C (star (g 1 1))) ^ (b - s 1))
 
-/-- `P((a U + b) / (c U + d), (ā V + b̄) / (c̄ V + d̄)) · (c U + d)ⁿ (c̄ V + d̄)ⁿ`, with
-denominators cleared, for `P` of bidegree at most `(n, n)` and `g = !![a, b; c, d]`. -/
+/-- Substitute the fractional linear actions of `g` at `U` and its conjugate at `V`, clearing
+both denominators with exponent `n` for a polynomial of bidegree at most `(n, n)`. -/
 noncomputable def substitute (n : ℕ) (g : GL (Fin 2) ℂ) (U V P : MvPolynomial (Fin 2) ℂ) :
     MvPolynomial (Fin 2) ℂ :=
   substitute₂ n n g U V P
@@ -62,14 +64,14 @@ noncomputable def pullback₂ (a b : ℕ) (g : GL (Fin 2) ℂ) (P : MvPolynomial
     MvPolynomial (Fin 2) ℂ :=
   substitute₂ a b g (X 0) (X 1) P
 
-/-- The equation of the preimage of the curve `P = 0` under the action `(x, y) ↦ (g x, ḡ y)` of
-the Möbius map of `g` on `P¹ × P¹`. -/
+/-- The preimage equation for `P = 0` under the Möbius action `(x, y) ↦ (g x, (conj g) y)` on
+`P¹ × P¹`. -/
 noncomputable def pullback (n : ℕ) (g : GL (Fin 2) ℂ) (P : MvPolynomial (Fin 2) ℂ) :
     MvPolynomial (Fin 2) ℂ :=
   substitute n g (X 0) (X 1) P
 
-/-- The equation of the preimage of the curve `P = 0` under the action `(x, y) ↦ (g y, ḡ x)` of
-the anti-Möbius map `z ↦ g(z̄)` on `P¹ × P¹`. -/
+/-- The preimage equation for `P = 0` under `(x, y) ↦ (g y, (conj g) x)` on `P¹ × P¹`, the
+action induced by the anti-Möbius map `z ↦ g(conj z)`. -/
 noncomputable def antiPullback (n : ℕ) (g : GL (Fin 2) ℂ) (P : MvPolynomial (Fin 2) ℂ) :
     MvPolynomial (Fin 2) ℂ :=
   substitute n g (X 1) (X 0) P
@@ -87,7 +89,7 @@ structure IsRealCurve (n : ℕ) (P : MvPolynomial (Fin 2) ℂ) : Prop where
   irreducible : Irreducible P
   real : ∃ lam : ℂ, lam ≠ 0 ∧ dagger P = C lam * P
 
-/-- The real points of the curve in the finite chart: the `z` with `P(z, z̄) = 0`. -/
+/-- The real points of the curve in the finite chart: the `z` with `P(z, conj z) = 0`. -/
 def realPoints (P : MvPolynomial (Fin 2) ℂ) : Set ℂ :=
   {z | eval ![z, star z] P = 0}
 

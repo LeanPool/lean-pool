@@ -43,7 +43,7 @@ structure Standing (n : ℕ) (P : BPoly) : Prop where
   irreducible : Irreducible P
   support_symm : ∀ a b : ℕ, P.coeff (exponent a b) ≠ 0 → P.coeff (exponent b a) ≠ 0
 
-/-- `P(a Y, ā X)`: the action of the anti-Möbius map `z ↦ a z̄` on `P¹ × P¹`. -/
+/-- `P(a Y, (conj a) X)`: the action of the anti-Möbius map `z ↦ a (conj z)` on `P¹ × P¹`. -/
 noncomputable def antiSwap (a : ℂ) : BPoly →+* BPoly :=
   eval₂Hom C (fun i => if i = 0 then C a * X 1 else C (star a) * X 0)
 
@@ -102,8 +102,8 @@ theorem lemma2_long {n N : ℕ} {P : BPoly} (hP : Standing n P)
   rw [hform] at hP
   exact M1.not_irreducible_const_form hm2 hA hB hP.irreducible
 
-/-- Lemma 3 (`norefl`). In the situation of Lemma 2, `P(aY, āX) = κ P` is
-impossible when `|a| = 1`: the map `z ↦ a z̄` does not preserve the curve. -/
+/-- Lemma 3 (`norefl`). In the situation of Lemma 2, `P(aY, (conj a)X) = κ P` is
+impossible when `|a| = 1`: the map `z ↦ a (conj z)` does not preserve the curve. -/
 theorem lemma3_norefl {n N : ℕ} {P : BPoly} (hP : Standing n P)
     {ζ μ : ℂ} (hζ : IsPrimitiveRoot ζ N) (hrot : rotate ζ P = C μ * P)
     (hNn : n < N) {a : ℂ} (ha : ‖a‖ = 1) (κ : ℂ) :

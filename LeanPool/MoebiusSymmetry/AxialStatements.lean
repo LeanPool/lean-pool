@@ -16,7 +16,7 @@ the proofs on 2026-12-11 (commit `eed2c55`). The proofs and
 
 Coefficient model, as in M1: `P` is real-normalized (`P† = P`, hypothesis
 `hdag`), `rotate ω P` is the action of `r_θ : z ↦ ω z` and `antiSwap ω P` that of
-`v_θ : z ↦ ω z̄` (`|ω| = 1`), and `invAct κ n P = XⁿYⁿ P(κ/X, κ̄/Y)` that of
+`v_θ : z ↦ ω (conj z)` (`|ω| = 1`), and `invAct κ n P = XⁿYⁿ P(κ/X, (conj κ)/Y)` that of
 `z ↦ κ / z`. "`g` preserves `C`" is, as in M1, "`g` sends `P` to a multiple of
 `P`"; "`g ∉ G_C`" is "`g` sends `P` to no multiple of `P`".
 
@@ -42,8 +42,8 @@ namespace MoebiusSymmetry
 open MvPolynomial
 open CurveSymmetry (BPoly rotate exponent conjugateSwap)
 
-/-- `XⁿYⁿ P(κ/X, κ̄/Y)` for `P` of bidegree at most `(n, n)`: the action of
-`z ↦ κ / z` on coefficients, `p_ij ↦ κ^{n-i} κ̄^{n-j} p_{n-i,n-j}`. -/
+/-- `XⁿYⁿ P(κ/X, (conj κ)/Y)` for `P` of bidegree at most `(n, n)`: the action of
+`z ↦ κ / z` on coefficients, `p_ij ↦ κ^{n-i} (conj κ)^{n-j} p_{n-i,n-j}`. -/
 noncomputable def invAct (κ : ℂ) (n : ℕ) (P : BPoly) : BPoly :=
   ∑ s ∈ P.support, monomial (exponent (n - s 0) (n - s 1)) (κ ^ s 0 * star κ ^ s 1 * P.coeff s)
 
@@ -203,8 +203,8 @@ theorem lemma14_4 {P : BPoly} {N : ℕ} (hN : 0 < N) {ζ ω : ℂ} (hζ : IsPrim
   rw [M1.weight_zpow hζ0] at hone
   exact (hζ.zpow_eq_one_iff_dvd _).mp hone
 
-/-- Lemma 15 (`phase`): if `p_ij ū^i u^j` is real for every off-diagonal coefficient
-(`u = e^{iφ}`), then `v_{-2φ} : z ↦ ū² z̄` fixes `P`. -/
+/-- Lemma 15 (`phase`): if `p_ij (conj u)^i u^j` is real for every off-diagonal coefficient
+(`u = e^{iφ}`), then `v_{-2φ} : z ↦ (conj u)² (conj z)` fixes `P`. -/
 theorem lemma15_phase {P : BPoly} (hdag : conjugateSwap P = P) {u : ℂ} (hu : ‖u‖ = 1)
     (hreal : ∀ i j : ℕ, i ≠ j → (P.coeff (exponent i j) * (star u ^ i * u ^ j)).im = 0) :
     antiSwap (star u ^ 2) P = P := by
@@ -423,7 +423,7 @@ theorem lemma16_swap {n N : ℕ} {P : BPoly} (hP : Standing n P) (hdag : conjuga
   · rfl
 
 /-- Theorem 17, necessity, type `C_N` (`N ≥ 3`): if `G_C` contains `r_{2π/N}` but no
-reflection `z ↦ ω z̄` and no map `z ↦ κ / z`, then `N ≤ n - 1`, or `N` is even and
+reflection `z ↦ ω (conj z)` and no map `z ↦ κ / z`, then `N ≤ n - 1`, or `N` is even and
 `N ≤ 2n - 4`. -/
 theorem thm17_CN {n N : ℕ} {P : BPoly} (hP : Standing n P) (hdag : conjugateSwap P = P)
     (hN : 3 ≤ N) {ζ μ : ℂ} (hζ : IsPrimitiveRoot ζ N) (hrot : rotate ζ P = C μ * P)
@@ -446,7 +446,7 @@ theorem thm17_CN {n N : ℕ} {P : BPoly} (hP : Standing n P) (hdag : conjugateSw
     exact hnoInv κ hκ lam hinv
 
 /-- Theorem 17, necessity, type `D_N` (`N ≥ 3`): if `G_C` contains `r_{2π/N}` but no
-reflection `z ↦ ω z̄`, then `N ≤ n - 1`, or `N` is even and `N ≤ 2n - 2`.
+reflection `z ↦ ω (conj z)`, then `N ≤ n - 1`, or `N` is even and `N ≤ 2n - 2`.
 (The half-turn `u₀ ∈ D_N` is not needed for this half.) -/
 theorem thm17_DN {n N : ℕ} {P : BPoly} (hP : Standing n P) (hdag : conjugateSwap P = P)
     (hN : 3 ≤ N) {ζ μ : ℂ} (hζ : IsPrimitiveRoot ζ N) (hrot : rotate ζ P = C μ * P)
