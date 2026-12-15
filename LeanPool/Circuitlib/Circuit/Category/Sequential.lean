@@ -3,9 +3,12 @@ Copyright (c) 2026 Matt Hunzinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Matt Hunzinger
 -/
+module
 
-import LeanPool.Circuitlib.Circuit.Category.Combinational
-import Mathlib.Data.Stream.Init
+public import LeanPool.Circuitlib.Circuit.Wires
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.Data.Stream.Defs
+import Mathlib.Tactic.Attr.Core
 
 /-! # Sequential circuit category
 
@@ -14,6 +17,8 @@ import Mathlib.Data.Stream.Init
 * [Ghica, Kaye, and Sprunger, *A Complete Theory of Sequential Digital Circuits*][Ghica2025]
 
 -/
+
+@[expose] public section
 
 namespace Circuit
 
@@ -430,12 +435,11 @@ lemma associator_naturality
       | (exfalso; omega)
       | (congr 1 <;>
           first
-            | exact Fin.ext (by simp; try omega)
+            | exact Fin.ext (by simp; omega)
             | (refine congrFun (congrArg _ (funext fun t' => Wires.ext fun k => ?_)) t
                simp only [Stream'.map, Stream'.get, Wires.get_cast,
                  Wires.get_cast_vector, Wires.get_take, Wires.get_take_vector,
-                 Wires.get_drop, Wires.get_drop_vector]
-               all_goals (refine congrArg _ (Fin.ext ?_); simp; omega)))
+                 Wires.get_drop, Wires.get_drop_vector, Nat.add_assoc]))
 
 
 lemma pentagon
@@ -457,7 +461,8 @@ lemma pentagon
   split_ifs <;>
     first
       | (exfalso; omega)
-      | (refine congrArg _ (Fin.ext ?_); simp <;> omega)
+      | rfl
+      | (refine congrArg _ (Fin.ext ?_); simp only []; omega)
 
 
 omit [Preorder V] in
@@ -500,13 +505,12 @@ lemma leftUnitor_naturality
   split_ifs <;>
     first
       | (exfalso; omega)
-      | (congr 1;
-          first
-            | exact Fin.ext (by rfl)
-            | (refine congrFun (congrArg _ (funext fun t' => Wires.ext fun k => ?_)) t
-               simp only [Stream'.map, Stream'.get, Wires.get_cast,
-                 Wires.get_cast_vector, Wires.get_drop]
-               all_goals (refine congrArg _ (Fin.ext ?_); simp)))
+      | (congr 1
+         refine congrFun (congrArg _ (funext fun t' => Wires.ext fun k => ?_)) t
+         simp only [Stream'.map, Stream'.get, Wires.get_cast,
+           Wires.get_cast_vector, Wires.get_drop]
+         refine congrArg _ (Fin.ext ?_)
+         simp)
 
 lemma rightUnitor_naturality
     {X Y : SequentialCircuitCategory V G}
@@ -524,13 +528,11 @@ lemma rightUnitor_naturality
     Wires.get_cast_vector,
     Wires.get_append_wires_vector,
     Wires.get_drop]
-  (split_ifs;
-    congr 1;
-      first
-        | exact Fin.ext (by rfl)
-        | (refine congrFun (congrArg _ (funext fun t' => Wires.ext fun k => ?_)) t
-           simp only [Stream'.map, Stream'.get, Wires.get_cast,
-             Wires.get_cast_vector, Wires.get_take]))
+  split_ifs
+  congr 1
+  refine congrFun (congrArg _ (funext fun t' => Wires.ext fun k => ?_)) t
+  simp only [Stream'.map, Stream'.get, Wires.get_cast,
+    Wires.get_cast_vector, Wires.get_take]
 
 open MonoidalCategory
 
@@ -638,7 +640,7 @@ lemma braiding_hom_inv_id
   split_ifs <;>
     first
       | (exfalso; omega)
-      | (refine congrArg _ (Fin.ext ?_); simp <;> omega)
+      | (refine congrArg _ (Fin.ext ?_); simp only []; omega)
 
 /-- The braiding isomorphism of the symmetric monoidal structure. -/
 @[inline]
@@ -672,16 +674,15 @@ lemma braiding_naturality_left
       | (refine congrArg _ (Fin.ext ?_); simp)
       | (congr 1 <;>
           first
-            | exact Fin.ext (by simp; try omega)
+            | exact Fin.ext (by simp)
             | (refine congrFun (congrArg _ (funext fun t' => Wires.ext fun k => ?_)) t
                simp only [Stream'.map, Stream'.get,
                  Wires.get_cast_vector, Wires.get_append_vector,
                  Wires.get_take, Wires.get_drop, Wires.get_drop_vector]
-               all_goals
-                 split_ifs <;>
-                   first
-                     | (exfalso; omega)
-                     | (refine congrArg _ (Fin.ext ?_); simp)))
+               split_ifs <;>
+                 first
+                   | (exfalso; omega)
+                   | (refine congrArg _ (Fin.ext ?_); simp)))
 
 lemma braiding_naturality_right
     (X : SequentialCircuitCategory V G)
@@ -707,16 +708,15 @@ lemma braiding_naturality_right
       | (refine congrArg _ (Fin.ext ?_); simp)
       | (congr 1 <;>
           first
-            | exact Fin.ext (by simp; try omega)
+            | exact Fin.ext (by simp)
             | (refine congrFun (congrArg _ (funext fun t' => Wires.ext fun k => ?_)) t
                simp only [Stream'.map, Stream'.get,
                  Wires.get_cast_vector, Wires.get_append_vector,
                  Wires.get_take, Wires.get_take_vector, Wires.get_drop]
-               all_goals
-                 split_ifs <;>
-                   first
-                     | (exfalso; omega)
-                     | (refine congrArg _ (Fin.ext ?_); simp)))
+               split_ifs <;>
+                 first
+                   | (exfalso; omega)
+                   | (refine congrArg _ (Fin.ext ?_); simp)))
 
 omit [Preorder V] in
 lemma braiding_add
@@ -808,7 +808,8 @@ lemma hexagon_forward
   split_ifs <;>
     first
       | (exfalso; omega)
-      | (refine congrArg _ (Fin.ext ?_); simp <;> omega)
+      | rfl
+      | (refine congrArg _ (Fin.ext ?_); simp only []; omega)
 
 omit [Preorder V] in
 lemma tensorObj_size_eq_reverse

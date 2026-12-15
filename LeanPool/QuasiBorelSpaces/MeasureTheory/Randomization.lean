@@ -3,22 +3,19 @@ Copyright (c) 2026 Anthony Vandikas, Kiarash Sotoudeh. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Anthony Vandikas, Kiarash Sotoudeh
 -/
+module
 
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import LeanPool.QuasiBorelSpaces.MeasureTheory.Cases
-import LeanPool.QuasiBorelSpaces.MeasureTheory.Pack
-import LeanPool.QuasiBorelSpaces.MeasureTheory.Quantile
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib.MeasureTheory.Measure.Restrict
-import LeanPool.QuasiBorelSpaces.MeasureTheory.Measure
-import LeanPool.QuasiBorelSpaces.MeasureTheory.Option
-import LeanPool.QuasiBorelSpaces.MeasureTheory.StandardBorelSpace
+public import LeanPool.QuasiBorelSpaces.MeasureTheory.Pack
+public import LeanPool.QuasiBorelSpaces.MeasureTheory.Quantile
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.QuasiBorelSpaces.MeasureTheory.Randomization
 
 Imported Lean Pool material for `LeanPool.QuasiBorelSpaces.MeasureTheory.Randomization`.
 -/
+
+@[expose] public section
 
 
 open scoped unitInterval
@@ -40,7 +37,7 @@ lemma measurable_normalize (r) : Measurable (normalize (r := r)) := by
 lemma injective_normalize (r) : Function.Injective (normalize (r := r)) := by
   intro i₁ i₂ hi
   simp only [normalize, Subtype.mk.injEq] at hi
-  rw [div_left_inj'] at hi
+  rw [div_left_inj₀] at hi
   · ext
     exact hi
   · grind
@@ -107,8 +104,10 @@ lemma volume_restrict_normalize : volume.restrict (Set.Ico 0 (1 : I)) = volume :
   apply MeasureTheory.measure_inter_conull
   simp_all
 
-private noncomputable def packI [StandardBorelSpace A] : A → I := unpack ∘ pack
-private noncomputable def unpackI [StandardBorelSpace A] [Nonempty A] : I → A := unpack ∘ pack
+/-- Encode a standard Borel space into the unit interval. -/
+noncomputable def packI [StandardBorelSpace A] : A → I := unpack ∘ pack
+/-- Decode the unit-interval representation of a nonempty standard Borel space. -/
+noncomputable def unpackI [StandardBorelSpace A] [Nonempty A] : I → A := unpack ∘ pack
 
 @[local simp, local fun_prop]
 private lemma measurable_packI [StandardBorelSpace A] : Measurable (packI (A := A)) := by
@@ -131,9 +130,7 @@ private lemma unpackI_packI
 
 private instance [StandardBorelSpace A]
     {μ : Measure A} [IsProbabilityMeasure μ]
-    : IsProbabilityMeasure (μ.map packI) := by
-  apply Measure.isProbabilityMeasure_map
-  fun_prop
+    : IsProbabilityMeasure (μ.map packI) := inferInstance
 
 /-- The function `det μ` is a function such that `volume.map (det μ) = μ`. -/
 noncomputable def det [StandardBorelSpace A] (μ : Measure A) [IsProbabilityMeasure μ] : I → A :=
@@ -184,7 +181,7 @@ lemma measurable_detf
   simp only
   wlog! hμ : μ ≠ 0
   · subst hμ
-    simp only [coe_zero, Pi.ofNat_apply, ENNReal.toReal_zero, ENNReal.inv_zero, smul_zero]
+    have : IsEmpty (Set.Ico (0 : ℝ) ((0 : Measure A) Set.univ).toReal) := by simp
     apply measurable_of_empty
   have : NeZero μ := ⟨hμ⟩
   apply measurable_det <;> fun_prop
@@ -199,15 +196,15 @@ lemma eq_detf_volume
       simp_all
     have : (volume : Measure (Set.Ico (0 : ℝ) ((0 : Measure A) Set.univ).toReal)) = 0 := by
       ext s _
-      simp only [Measure.coe_zero, Pi.zero_apply]
+      simp only [FunLike.coe_zero, Pi.zero_apply]
       rw [show s = ∅ from Set.eq_empty_of_isEmpty s]
       simp only [measure_empty]
     rw [this]
     simp only [Measure.map_zero]
   have : NeZero μ := ⟨hμ⟩
   change map (((μ Set.univ)⁻¹ • μ).det ∘ normalize) (_ • comap normalize volume) = μ
-  simp only [ne_eq, measure_ne_top, not_false_eq_true, ENNReal.ofReal_toReal, Measure.map_smul]
-  rw [← map_map, MeasurableEmbedding.map_comap]
+  simp only [ne_eq, measure_ne_top, not_false_eq_true, ENNReal.ofReal_toReal]
+  rw [Measure.map_smul _ (by fun_prop), ← map_map, MeasurableEmbedding.map_comap]
   · have : 0 < (μ Set.univ).toReal := by
       rw [(by simp : 0 = ENNReal.toReal 0), ENNReal.toReal_lt_toReal]
       · simp only [measure_univ_pos, ne_eq, hμ, not_false_eq_true]

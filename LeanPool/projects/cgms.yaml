@@ -1,0 +1,55 @@
+slug: cgms
+title: An exponential improvement for diagonal Ramsey
+entry_module: LeanPool.CGMS
+authors:
+- Brian Sanders
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Brian Sanders identifies the port as human-directed AI work in the upstream README and in Lean Pool issue 1112.
+source:
+  arxiv: '2303.09521'
+  url: https://github.com/Egly443/CGMS/tree/574314fa5fe53407e75c476139f376aa11d66716
+  github_repo: Egly443/CGMS
+  commit: 574314fa5fe53407e75c476139f376aa11d66716
+  announcement_date: '2026-12-01T09:54:51Z'
+  announcement_url: https://github.com/LeanPool/lean-pool/issues/1112
+summary: >-
+  Formalizes the exponential improvement for diagonal Ramsey numbers by Campos, Griffiths,
+  Morris and Sahasrabudhe, following Lawrence C. Paulson's Isabelle development in
+  the Archive of Formal Proofs. Includes two ranges of off-diagonal estimates and the
+  steps of the book algorithm. Uses the pool's existing multicolour Ramsey number.
+branch: combinatorics
+main_declarations:
+- SimpleGraph.ramseyNumber_le_four_sub_pow
+- SimpleGraph.ramseyNumber_le_four_sub_pow_paulson
+- SimpleGraph.ramseyNumber_le_four_sub_pow_sharp
+- SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_tenth
+- SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_fifth
+main_results:
+- declaration: SimpleGraph.ramseyNumber_le_four_sub_pow
+  informal: For all sufficiently large k, the diagonal Ramsey number R(k,k) is at most (4 - 1/2000)^k.
+  source_ref: Campos, Griffiths, Morris and Sahasrabudhe, Theorem 1.1, instantiated using the proof in the Archive of Formal Proofs.
+- declaration: SimpleGraph.ramseyNumber_le_four_sub_pow_paulson
+  informal: The same eventual bound holds with base 4 - 0.00134.
+  source_ref: Lawrence C. Paulson, The_Proof.Main_1_1, Archive of Formal Proofs, Diagonal_Ramsey.
+- declaration: SimpleGraph.ramseyNumber_le_four_sub_pow_sharp
+  informal: A tighter numerical evaluation in the Lean upstream gives the eventual base 4 - 1/519.
+  source_ref: CGMS/Sharp.lean in the pinned Lean upstream.
+- declaration: SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_tenth
+  informal: >-
+    For any fixed positive lower bound on l/(k+l), bounds R(k,l) by
+    exp(-lk/(20(k+l)) + 1) times C(k+l, l) when l/(k+l) is at most 1/10 and l is large enough.
+  source_ref: Paulson, Far_From_Diagonal.Far_9_1, a variant of Campos–Griffiths–Morris–Sahasrabudhe Theorem 9.1.
+- declaration: SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_fifth
+  informal: >-
+    For any fixed positive lower bound on l/(k+l), bounds R(k,l) by
+    exp(-lk/(40(k+l)) + 3) times C(k+l, l) when l/(k+l) is at most 1/5 and l is large enough.
+  source_ref: Paulson, Closer_To_Diagonal.Closer_10_1, a variant of Campos–Griffiths–Morris–Sahasrabudhe Theorem 10.1.
+tags:
+- Ramsey-theory
+- extremal-combinatorics
+- simple-graphs
+msc:
+- 05C55
+- 05D10

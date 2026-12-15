@@ -3,7 +3,9 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import LeanPool.BrauerGroupNew.Mathlib.Algebra.Algebra.Subalgebra.Directed
 
 /-!
@@ -11,6 +13,8 @@ import LeanPool.BrauerGroupNew.Mathlib.Algebra.Algebra.Subalgebra.Directed
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.Subfield.Defs`.
 -/
+
+@[expose] public section
 
 open Function TensorProduct MulOpposite
 
@@ -39,7 +43,7 @@ instance : SetLike (SubField R A) A where
   coe L := L.1
   coe_injective := SetLike.coe_injective.comp toSubalgebra_injective
 
-instance : PartialOrder (SubField R A) := .ofSetLike (SubField R A) A
+instance : PartialOrder (SubField R A) := .ofSetLike (SubField R A)
 
 lemma mem_carrier : a ∈ L.carrier ↔ a ∈ L := .rfl
 @[simp] lemma mem_toSubalgebra : a ∈ L.toSubalgebra ↔ a ∈ L := .rfl

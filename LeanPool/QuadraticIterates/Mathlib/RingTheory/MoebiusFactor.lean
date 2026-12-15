@@ -3,18 +3,19 @@ Copyright (c) 2026 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Stoll
 -/
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
-import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
-import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 
 import LeanPool.QuadraticIterates.Mathlib.Algebra.BigOperators
 import LeanPool.QuadraticIterates.Mathlib.NumberTheory.Moebius
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.RingTheory.Radical.NatInt
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Integrality of Möbius factors of strong divisibility sequences
@@ -27,6 +28,8 @@ its image in any fraction field is the Möbius formula.
 Auxiliary material for the formalization of M. Stoll, *Galois groups over ℚ of some iterated
 polynomials*, Arch. Math. 59 (1992), 239-244; upstreaming candidates for Mathlib.
 -/
+
+@[expose] public section
 
 open scoped ArithmeticFunction.Moebius
 open UniqueFactorizationMonoid ArithmeticFunction
@@ -79,12 +82,13 @@ omit [IsDomain R] in
 /-- Möbius inversion in the fraction field: `c n = ∏_{d ∣ n} moebiusFactorK c d`. -/
 lemma prod_moebiusFactorK {c : ℕ → R} (hc : ∀ d ≥ 1, c d ≠ 0) (n : ℕ) (hn : 1 ≤ n) :
     algebraMap R K (c n) = ∏ d ∈ n.divisors, moebiusFactorK (K := K) c d :=
-  ((ArithmeticFunction.prod_eq_iff_prod_pow_moebius_eq_of_nonzero
+  ((ArithmeticFunction.prod_eq_iff_prod_pow_moebius_eq_of_ne_zero
       (f := moebiusFactorK (K := K) c) (g := fun k ↦ algebraMap R K (c k))
       (fun n _ ↦ moebiusFactorK_ne_zero hc n)
       (fun k hk ↦ by rw [ne_eq, FaithfulSMul.algebraMap_eq_zero_iff]; exact hc k hk)).mpr
     (fun n _ ↦ by simp [moebiusFactorK]) n hn).symm
 
+omit [IsDomain R] in
 /-- `algebraMap a / algebraMap b` is integral iff `b ∣ a` (for `b ≠ 0`). -/
 theorem isInteger_div_iff_dvd (a b : R) (hb : b ≠ 0) :
     IsLocalization.IsInteger R (algebraMap R K a / algebraMap R K b) ↔ b ∣ a := by
@@ -337,7 +341,9 @@ theorem moebiusFactorR_isRelPrime {c : ℕ → R} (hc : ∀ d ≥ 1, c d ≠ 0)
       1 ≤ factorization (moebiusFactorR c k) p := by
     have h1 : (1 : ℕ∞) ≤ emultiplicity q (moebiusFactorR c k) := by
       rw [← pow_one q] at hdvd
-      exact pow_dvd_iff_le_emultiplicity.mp (by rwa [pow_one] at hdvd ⊢) |>.trans_eq rfl
+      exact pow_dvd_iff_le_emultiplicity.mp (by
+        rw [pow_one] at hdvd ⊢
+        assumption) |>.trans_eq rfl
     rw [emultiplicity_eq_count_normalizedFactors hq.irreducible
       (moebiusFactorR_ne_zero hc hsd k hk)] at h1
     rw [factorization_eq_count]

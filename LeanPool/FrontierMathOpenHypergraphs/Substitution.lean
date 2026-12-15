@@ -3,23 +3,22 @@ Copyright (c) 2026 Dean Cureton. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dean Cureton
 -/
+module
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import LeanPool.FrontierMathOpenHypergraphs.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Multiset.Basic
-import Mathlib.Data.Nat.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import LeanPool.FrontierMathOpenHypergraphs.Basic
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Support gadgets and the substitution theorem
 -/
+
+@[expose] public section
 
 open Finset
 
@@ -691,10 +690,7 @@ theorem substitution_theorem {t : ℕ}
     calc
       (Finset.univ : Finset (Fin t)).sum cap =
           (((Finset.univ : Finset (Fin t)) \ T) ∪ T).sum cap := by
-            simpa using
-              (congrArg (fun S : Finset (Fin t) => S.sum cap)
-                (by simp : ((Finset.univ : Finset (Fin t)) \ T) ∪ T
-                  = (Finset.univ : Finset (Fin t)))).symm
+            simp
       _ = (((Finset.univ : Finset (Fin t)) \ T).sum cap) + T.sum cap :=
         Finset.sum_union (s₁ := ((Finset.univ : Finset (Fin t)) \ T)) (s₂ := T)
           Finset.sdiff_disjoint

@@ -3,20 +3,24 @@ Copyright (c) 2026 Arend Mellendijk. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Arend Mellendijk
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.NumberTheory.ArithmeticFunction.Defs
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.NumberTheory.ArithmeticFunction.Zeta
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import LeanPool.SelbergSieve4.UpperBoundSieve
 import LeanPool.SelbergSieve4.AuxResults
+import LeanPool.SelbergSieve4.ForMathlib.Basic
 import LeanPool.SelbergSieve4.Tactic.AesopDiv
-import LeanPool.SelbergSieve4.UpperBoundSieve
+import LeanPool.SelbergSieve4.Tactic.AesopInit
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.SelbergSieve4.SieveLemmas
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -157,7 +161,7 @@ theorem nu_lt_self_of_dvd_prodPrimes : ∀ d : ℕ, d ∣ P → d ≠ 1 → ν d
       eq_comm.mp (prod_factors_of_mult ν s.nu_mult hd_sq)
     _ < ∏ p ∈ d.primeFactors, 1 := by
       have hd_ne_zero : d ≠ 0 := by aesopDiv
-      apply prod_lt_prod_of_nonempty
+      apply prod_lt_prod_of_nonempty₀
       · intro p hp
         simp only [mem_primeFactors] at hp
         apply s.nu_pos_of_prime p (by aesop) (by aesopDiv)
@@ -189,7 +193,7 @@ theorem one_div_selbergTerms_eq_conv_moebius_nu (l : ℕ) (hl : Squarefree l)
   by
   rw [selbergTerms_apply]
   simp only [one_div, mul_inv, inv_inv, Finset.prod_inv_distrib]
-  rw [(s.nu_mult).prodPrimeFactors_one_sub_of_squarefree _ hl]
+  rw [(s.nu_mult).prodPrimeFactors_one_sub _ hl.ne_zero]
   rw [mul_sum]
   apply symm
   rw [← Nat.sum_divisorsAntidiagonal' fun d e : ℕ => ↑(μ d) * (ν e)⁻¹]
@@ -198,8 +202,8 @@ theorem one_div_selbergTerms_eq_conv_moebius_nu (l : ℕ) (hl : Squarefree l)
   have hd_dvd : d ∣ l := dvd_of_mem_divisors hd
   rw [←div_mult_of_dvd_squarefree ν s.nu_mult l d (dvd_of_mem_divisors hd) hl, inv_div]
   · ring
-  · revert hnu_nonzero; contrapose!
-    exact multiplicative_zero_of_zero_dvd ν s.nu_mult hl hd_dvd
+  · exact fun hd_zero =>
+      hnu_nonzero (multiplicative_zero_of_zero_dvd ν s.nu_mult hl hd_dvd hd_zero)
 
 theorem nu_eq_conv_one_div_selbergTerms (d : ℕ) (hdP : d ∣ P) :
     (ν d)⁻¹ = ∑ l ∈ divisors P, if l ∣ d then 1 / g l else 0 := by
@@ -208,7 +212,8 @@ theorem nu_eq_conv_one_div_selbergTerms (d : ℕ) (hdP : d ∣ P) :
   have hd_pos : 0 < d :=
     Nat.pos_of_ne_zero <| ne_zero_of_dvd_ne_zero s.prodPrimes_ne_zero hdP
   revert hdP; revert d
-  apply (ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq_on _ (fun _ _ => Nat.dvd_trans)).mpr
+  apply (ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq_on {d | d ∣ P}
+    (fun _ _ => Nat.dvd_trans)).mpr
   intro l _ hlP
   rw [sum_divisorsAntidiagonal' (f:=fun x y => (μ <| x) * (ν y)⁻¹) (n:=l)]
   apply symm

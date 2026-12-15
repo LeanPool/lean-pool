@@ -3,11 +3,21 @@ Copyright (c) 2026 Vasily Ilin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin
 -/
+module
+
+public import LeanPool.Clawristotle.CoulombKernel
+public import LeanPool.Clawristotle.TorusInstance
 import LeanPool.Clawristotle.CoulombForceTransport
+import LeanPool.Clawristotle.Section4
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # LeanPool.Clawristotle.CoulombSpatialTransport
 -/
+
+@[expose] public section
 
 /-\!
 # Spatial Transport: Measurability, Joint Integrability, and Continuity
@@ -54,7 +64,8 @@ lemma gradX_stronglyMeasurable_v
   have hF_at : HasFDerivAt F (fderiv ℝ F x₀) (x₀ + (0 : ℝ) • ei) := by
     rw [h_eq]; exact hF_diff.hasFDerivAt
   have hline : HasDerivAt (fun t : ℝ => F (x₀ + t • ei)) (fderiv ℝ F x₀ ei) 0 := by
-    convert hF_at.comp_hasDerivAt (x := (0 : ℝ)) hg using 1 <;> rfl
+    convert hF_at.comp_hasDerivAt (x := (0 : ℝ)) hg using 1
+    rfl
   have htendsto_inv : Filter.Tendsto (fun n : ℕ => ((↑n + 1 : ℝ))⁻¹) Filter.atTop
       (nhdsWithin 0 (Set.Ioi 0)) :=
     tendsto_nhdsWithin_iff.mpr ⟨

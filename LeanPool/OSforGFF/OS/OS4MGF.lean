@@ -3,51 +3,15 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
 
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.Analysis.Distribution.TemperateGrowth
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.ApplyFun
-import Mathlib.Tactic.Convert
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Cases
-import Mathlib.Tactic.Choose
-import Mathlib.Tactic.SimpRw
-import Mathlib.Tactic.SuppressCompilation
-import Mathlib.Tactic.Use
-import Mathlib.Tactic.Set
-import Mathlib.Tactic.Polyrith
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Tactic.Generalize
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Order.Chebyshev
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Schwinger.Defs
-import LeanPool.OSforGFF.Measure.Construct
+public import LeanPool.OSforGFF.Measure.Construct
+public import LeanPool.OSforGFF.Spacetime.TimeTranslation
 import LeanPool.OSforGFF.Measure.IsGaussian
 import LeanPool.OSforGFF.OS.OS2Invariance
-import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
-import LeanPool.OSforGFF.Spacetime.TimeTranslation
-import LeanPool.OSforGFF.OS.Axioms
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # OS4 — Shared Infrastructure
@@ -59,6 +23,8 @@ Shared lemmas for os4Clustering and OS4Ergodicity:
 - Joint MGF factorization: 𝔼[e^{⟨ω,f+T_{−s}g⟩}] = E_f · E_g · exp(S₂(f, T_{−s}g))
 - Exponential bound: |e^z − 1| ≤ |z| · e^{|z|}
 -/
+
+@[expose] public section
 
 open MeasureTheory Real
 open TopologicalSpace
@@ -205,7 +171,7 @@ lemma gff_mgf_formula (m : ℝ) [Fact (0 < m)] (J : TestFunctionℂ) :
     simp only [negI]
     ring_nf
     simp [Complex.I_sq]
-  simp_all
+  simp_all only [one_div, mul_neg, neg_mul, neg_neg]
 
 /-- The GFF generating function is invariant under time translation. -/
 lemma gff_generating_time_invariant (m : ℝ) [Fact (0 < m)] (s : ℝ) (f : TestFunctionℂ) :
@@ -255,12 +221,12 @@ lemma exp_sub_one_bound_general (x : ℂ) : ‖Complex.exp x - 1‖ ≤ ‖x‖ 
   have h2 : Real.exp ‖x‖ - 1 ≤ ‖x‖ * Real.exp ‖x‖ := by
     by_cases hr1 : ‖x‖ ≤ 1
     · have hle : 1 - Real.exp (-‖x‖) ≤ ‖x‖ := by
-        have := Real.add_one_le_exp (-‖x‖); linarith
+        have := Real.add_one_le_exp (-‖x‖); linarith only [this]
       have hkey : Real.exp ‖x‖ - 1 = Real.exp ‖x‖ * (1 - Real.exp (-‖x‖)) := by
         rw [Real.exp_neg]; field_simp
-      nlinarith [mul_le_mul_of_nonneg_left hle (le_of_lt hexp_pos)]
+      linarith only [hexp_pos, hle, hkey, mul_le_mul_of_nonneg_left hle (le_of_lt hexp_pos)]
     · push Not at hr1
-      nlinarith [(le_mul_iff_one_le_left hexp_pos).mpr (le_of_lt hr1)]
-  linarith
+      linarith only [hexp_pos, hr1, (le_mul_iff_one_le_left hexp_pos).mpr (le_of_lt hr1)]
+  linarith only [h1, h2]
 
 end OS4infra

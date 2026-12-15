@@ -3,8 +3,12 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
-import LeanPool.Erdos137.BlockFramework
+public import LeanPool.Erdos137.BlockFramework
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Erdős Problem #137: a refined deterministic overlap bound
@@ -70,6 +74,8 @@ logarithm `k log(k/g) + O(k)`.
   inequalities of `BlockFramework`, restated with `WgRefinedCap g k` in place of `k^k`.
 -/
 
+@[expose] public section
+
 namespace Erdos137
 
 open scoped BigOperators
@@ -103,7 +109,7 @@ def WgRefinedCap (g k : ℕ) : ℕ := ∏ p ∈ Nat.primesBelow (k + 1), p ^ min
 /-- `1 ≤ WgRefinedCap g k` (empty/prime-power factors are all `≥ 1`).
 Mirrors `smoothCapacity_pos`. -/
 lemma wgRefinedCap_pos (g k : ℕ) : 1 ≤ WgRefinedCap g k :=
-  Finset.one_le_prod' fun _p hp => Nat.one_le_pow _ _ (Nat.prime_of_mem_primesBelow hp).pos
+  Finset.one_le_prod fun _p hp => Nat.one_le_pow _ _ (Nat.prime_of_mem_primesBelow hp).pos
 
 lemma wgRefinedCap_ne_zero (g k : ℕ) : WgRefinedCap g k ≠ 0 :=
   Nat.one_le_iff_ne_zero.mp (wgRefinedCap_pos g k)

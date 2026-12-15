@@ -3,15 +3,12 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Matrix.Basis
+module
+
+public import LeanPool.Monlib4.LinearAlgebra.ToMatrixOfEquiv
+public import LeanPool.Monlib4.LinearAlgebra.Matrix.PiMat
 import LeanPool.Monlib4.Preq.Dite
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import LeanPool.Monlib4.LinearAlgebra.ToMatrixOfEquiv
-import LeanPool.Monlib4.LinearAlgebra.Matrix.PiMat
+import Mathlib.Analysis.SpecialFunctions.Bernstein
 
 /-!
 
@@ -23,6 +20,8 @@ import LeanPool.Monlib4.LinearAlgebra.Matrix.PiMat
  The direct sum in these files are sort of misleading.
 
 -/
+
+@[expose] public section
 
 
 open scoped BigOperators
@@ -165,7 +164,7 @@ open scoped Matrix
 theorem single_hMul_trace {R n p : Type _} [Semiring R] [Fintype p] [DecidableEq p]
     [Fintype n] [DecidableEq n] (i : n) (j : p) (x : Matrix p n R) :
     Matrix.trace (single i j (1 : R) * x) = x j i := by
-  simp_rw [Matrix.trace, Matrix.diag, mul_apply, single, of_apply, boole_mul, ite_and,
+  simp_rw [Matrix.trace, Matrix.diag, Matrix.mul_apply, single, of_apply, boole_mul, ite_and,
     Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 theorem ext_iff_trace {R n p : Type _} [Fintype n] [Fintype p]
@@ -232,7 +231,7 @@ theorem smul {k : Type _} [DecidableEq k] {s : k → Type _}
 instance Smul {k : Type _} [DecidableEq k] {s : k → Type _} :
     SMul R (BlockDiagonals R k s)
     where smul a x :=
-    ⟨a • (x : Matrix (Σ i, s i) (Σ i, s i) R), Matrix.IsBlockDiagonal.smul (Subtype.mem x) a⟩
+    ⟨a • (x : Matrix (Σ i, s i) (Σ i, s i) R), Matrix.IsBlockDiagonal.smul x.property a⟩
 
 theorem coe_smul {k : Type _} [DecidableEq k] {s : k → Type _}
     (a : R) (x : (BlockDiagonals R k s)) :

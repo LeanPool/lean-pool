@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Riemann Mapping Theorem
+  description: Formalizes a proof of the Riemann mapping theorem for proper simply
+    connected plane domains with primitives.
+  authors:
+  - Vincent Beffara
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 30C35
+  - 30C20
+sources:
+- title: Riemann Mapping Theorem
+  id: https://github.com/vbeffara/RMT4
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: vbeffara/RMT4
+  id: https://github.com/vbeffara/RMT4
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RMT
+  - declaration: main
+  - declaration: montel
+  - declaration: hurwitz
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

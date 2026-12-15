@@ -3,9 +3,11 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Foundation.Logic.Predicate.Term
-import LeanPool.Incompleteness.Foundation.Logic.Predicate.Quantifier
+public import LeanPool.Incompleteness.Foundation.Logic.Predicate.Term
+public import LeanPool.Incompleteness.Foundation.Logic.Predicate.Quantifier
+import Mathlib.Algebra.Order.Ring.Nat
 
 /-!
 # Rewriting Entailment
@@ -26,6 +28,8 @@ Rewritings `LO.FirstOrder.Rew` is naturally converted to formula Rewritings by
 `LO.FirstOrder.Rew.hom`.
 
 -/
+
+@[expose] public section
 
 namespace LO
 
@@ -895,7 +899,7 @@ def toEmpty [DecidableEq ξ] {n : ℕ} : (t :
 
 @[simp] lemma emb_toEmpty [DecidableEq ξ] (t : Semiterm L ξ n) (ht : t.freeVariables = ∅) :
     Rew.emb (t.toEmpty ht) = t := by
-  induction t <;> try simp [toEmpty, Rew.func, *]
+  induction t <;> simp [toEmpty, Rew.func, *]
   case fvar => simp at ht
 
 end Semiterm
@@ -984,7 +988,7 @@ macro_rules (kind := substituteNotation)
 
 /-- Imported declaration from the Incompleteness formalization. -/
 @[app_unexpander Rewriting.substitute]
-def _root_.unexpsnderSubstitute : Unexpander
+meta def _root_.unexpsnderSubstitute : Unexpander
   | `($_ $φ:term ![$ts:term,*]) => `($φ /[ $ts,* ])
   | _                           => throw ()
 

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# Modified by Lean Pool to describe the imported project.
+version: v0.4
+project:
+  name: A metric conjecture of Waldschmidt on the exponential graph
+  description: Proves a quantitative lower bound on approximation of the exponential graph by algebraic
+    tuples, using their joint field degree and maximum absolute logarithmic Weil height. For each
+    positive dimension, one constant works almost everywhere over both the reals and the complexes.
+    The proof gives auxiliary polynomial bounds and real and complex sublevel estimates.
+  authors:
+  - Quanyu Tang
+  - Lei Wu
+  - Shenhao Xu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J83
+  - 11J82
+sources:
+- title: A metric conjecture of Waldschmidt on the exponential graph
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.01274v1
+  type: paper
+  note: Tang, Wu, and Xu, Theorem 1, equation (1).
+related_formalizations:
+- name: QuanyuTang-alt/exponential-graph-metric-palomar
+  id: https://github.com/QuanyuTang-alt/exponential-graph-metric-palomar/tree/ebb1bc0636896cd229b29ed05ac3364851c4dd21
+  relationship: adapts
+  note: 'Source revision recorded on import: ebb1bc0636896cd229b29ed05ac3364851c4dd21.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ExponentialGraph.metric_simultaneous_approximation
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Doubao
+    - Codex
+  notes: Doubao assisted with proof development. Codex revised intermediate Lean proofs and checked
+    the statement.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
+acknowledgements: >-
+  Lean and Mathlib contributors; Palomar Registry and its starter repository;
+  LeanAutoformalizationSkills. The upstream authors credit the Pólya
+  formalization as inspiration for their repository layout.

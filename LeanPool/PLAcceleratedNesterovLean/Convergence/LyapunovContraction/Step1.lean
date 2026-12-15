@@ -3,12 +3,11 @@ Copyright (c) 2026 M1ngXU. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Max Obreiter, Tobias Steinbrecher, Robert Foerster
 -/
+module
 
-import LeanPool.PLAcceleratedNesterovLean.Core.NesterovScheme
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
+public import LeanPool.PLAcceleratedNesterovLean.Core.Defs
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 
 /-!
@@ -28,6 +27,8 @@ If ε·η ≤ a and 0 ≤ a < 1:
   (1-a)² + ε·η·(1-a) ≤ 1-a
   (1-a)(1+a) ≤ (1+a)² = 2(1-a)λ
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -125,17 +126,10 @@ theorem lsmooth_qub {d : ℕ} (f : E d → ℝ) (L : ℝ≥0)
       have h := ((hasDerivAt_const t ((↑L : ℝ) / 2)).mul hpow).mul_const cn
       simp only [zero_mul, zero_add] at h
       convert h using 1
-      · rfl
-      · rfl
-      · simp_all
-      · ring
+      ring
     have h_comb := ((h1.sub h2).sub h3).sub h4
     simp only [sub_zero] at h_comb
     convert h_comb using 1
-    · rfl
-    · rfl
-    · funext s
-      simp [ψ]
   -- ψ continuous on [0,1]
   have hψ_cont : ContinuousOn ψ (Set.Icc 0 1) := by
     intro t ht

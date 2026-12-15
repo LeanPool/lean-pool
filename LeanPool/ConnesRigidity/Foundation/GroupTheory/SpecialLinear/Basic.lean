@@ -5,13 +5,17 @@ Authors: Utensil Song
 -/
 /-
 -/
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import LeanPool.ConnesRigidity.Core
 import Mathlib.Data.Finsupp.Encodable
-import LeanPool.ConnesRigidity.Core
 
 /-!
 # The special-linear carrier in Zhou's construction
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace SpecialLinear
@@ -25,8 +29,7 @@ abbrev SL3 := Matrix.SpecialLinearGroup (Fin 3) R
 
 /-- Countability of the polynomial ring. Paper: §4. -/
 noncomputable instance : Countable R := by
-  exact Countable.of_equiv (ℕ →₀ F)
-    (AddMonoidAlgebra.coeffEquiv.symm.trans (Polynomial.toFinsuppIso F).toEquiv.symm)
+  exact Countable.of_equiv (ℕ →₀ F) AddMonoidAlgebra.coeffEquiv.symm
 
 /-- Countability of the matrix carrier. Paper: §4. -/
 noncomputable instance : Countable (Matrix (Fin 3) (Fin 3) R) := by

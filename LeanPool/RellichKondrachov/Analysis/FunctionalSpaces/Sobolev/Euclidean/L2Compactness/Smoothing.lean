@@ -3,10 +3,10 @@ Copyright (c) 2026 Adam Benenson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam Benenson
 -/
+module
 
-import LeanPool.RellichKondrachov.MeasureTheory.Function.LpSpace.Restrict
-import Mathlib.Analysis.Convolution
-import Mathlib.Topology.Algebra.Support
+public import LeanPool.RellichKondrachov.MeasureTheory.Function.LpSpace.Restrict
+public import Mathlib.Analysis.Convolution
 
 /-!
 # `L²` compactness criterion: smoothing setup (Euclidean)
@@ -21,6 +21,8 @@ Fréchet–Kolmogorov / Riesz–Kolmogorov approach to Euclidean Rellich–Kondr
 - `RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.smoothL2`:
   a smoothing operator obtained by convolution with a compactly supported continuous kernel `ψ`.
 -/
+
+@[expose] public section
 
 namespace RellichKondrachov
 namespace Analysis
@@ -102,7 +104,7 @@ noncomputable def extendByZeroL2 (hKm : MeasurableSet K)
       MeasureTheory.MemLp (extendByZeroFun (K := K) u) (2 : ℝ≥0∞) (volume : Measure E) := by
     simpa [extendByZeroFun] using
       (MeasureTheory.memLp_indicator_iff_restrict (μ := (volume : Measure E)) (p := (2 : ℝ≥0∞))
-          (s := K) (f := fun x : E => u x) hKm).2 hu
+          (s := K) (f := fun x : E => u x) hKm.nullMeasurableSet).2 hu
   exact hm.toLp (extendByZeroFun (K := K) u)
 
 lemma extendByZeroL2_ae_eq (hKm : MeasurableSet K)
@@ -165,7 +167,7 @@ lemma continuous_smoothFun
       MeasureTheory.Lp.memLp u
     simpa [extendByZeroFun] using
       (MeasureTheory.memLp_indicator_iff_restrict (μ := (volume : Measure E)) (p := (2 : ℝ≥0∞))
-          (s := K) (f := fun x : E => u x) hKm).2 hu
+          (s := K) (f := fun x : E => u x) hKm.nullMeasurableSet).2 hu
   have hf_loc :
       MeasureTheory.LocallyIntegrable (extendByZeroFun (K := K) u)
         (volume : Measure E) := by

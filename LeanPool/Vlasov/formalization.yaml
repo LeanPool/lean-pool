@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Mean-field derivation and well-posedness of the Vlasov equation
+  description: Formalizes the mean-field limit, Dobrushin stability, and forward-in-time
+    well-posedness for the Vlasov equation via Wasserstein-1 optimal transport.
+  authors:
+  - Joseph K. Miller
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35Q83
+  - 82C22
+  - 49Q22
+sources:
+- title: A Formalization of the Mean-Field Derivation of the Vlasov Equation
+  id: https://arxiv.org/abs/2607.08986
+  relationship: formalizes
+  authors:
+  - Joseph K. Miller
+related_formalizations:
+- name: Hydrodynamical/Vlasov_Meanfield_Formalization
+  id: https://github.com/Hydrodynamical/Vlasov_Meanfield_Formalization
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Vlasov.vlasovWellPosedness
+  - declaration: Vlasov.dobrushin
+  - declaration: Vlasov.meanFieldLimit
+  - declaration: Vlasov.weak_isLagrangianVlasovSolutionOn
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

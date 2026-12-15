@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Carlet's Kasami cyclic-additive conjecture
+  description: 'Proves Carlet''s cyclic-additive conjecture for the Kasami power function:
+    over every finite field of characteristic two with cardinality 2^n and every k
+    coprime to n, the normalized derivative image has the exact coefficient triple
+    count 2^(2n-3) for all distinct nonzero slopes. The development combines the Müller--Cohen--Matthews
+    permutation theorem, multiplicative character sums, Fourier inversion, and a Fermat-cubic
+    Frobenius-kernel argument.'
+  authors:
+  - D.S. McNeil
+  - Gábor P. Nagy
+  - Attila Vajda
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11T06
+  - 11T71
+  - 94A60
+sources:
+- title: On a conjecture on the Kasami APN function
+  id: https://arxiv.org/abs/2608.18584
+  relationship: formalizes
+  authors:
+  - Gábor P. Nagy
+  - Attila Vajda
+related_formalizations:
+- name: dsm054/kasami_cyclic_additive
+  id: https://github.com/dsm054/kasami_cyclic_additive
+  relationship: adapts
+  note: 'Source revision recorded on import: c8ab49ebd8e9e53f5aa7585f1d43acf1ff68d10f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KasamiCyclicAdditive.carlet_kasami_cyclic_additive_literature
+  - declaration: KasamiCyclicAdditive.carlet_kasami_cyclic_additive_core
+  - declaration: KasamiCyclicAdditive.kasami_half_size
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Foundational local complex-analytic geometry
+  description: 'Develops a common Lean foundation for several classical local theorems
+    in several complex variables: complex-analytic Weierstrass preparation with full
+    germ uniqueness, Noetherianity of holomorphic-germ rings, finite projection for
+    hypersurface germs, the holomorphic constant-rank normal form, and the finite-family
+    local analytic Nullstellensatz. The imported development also exposes the arbitrary-ideal
+    Nullstellensatz and regular level-set, submersion, and immersion consequences.'
+  authors:
+  - BochaoKong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 32A05
+  - 32A10
+  - 32B05
+  - 32C25
+  - 13E05
+sources:
+- title: Foundational theorems in local complex-analytic geometry
+  id: https://github.com/BochaoKong/nullstellensatz
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: BochaoKong/nullstellensatz
+  id: https://github.com/BochaoKong/nullstellensatz
+  relationship: adapts
+  note: 'Source revision recorded on import: 029697242294aea7989bf5d391199696a43490df.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LocalComplexGeometry.localAnalyticNullstellensatz
+  - declaration: LocalComplexGeometry.holomorphicGerm_isNoetherian
+  - declaration: LocalComplexGeometry.hypersurface_finiteProjection
+  - declaration: LocalComplexGeometry.holomorphic_constantRank_normalForm
+  - declaration: ClassicalComplexWPT.classicalComplexWeierstrassPreparation
+  - declaration: LocalComplexGeometry.analyticNullstellensatz_ideal
+  - declaration: LocalComplexGeometry.holomorphic_regularLevelSet_parametrization
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

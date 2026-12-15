@@ -3,11 +3,19 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.HeckeRIngs.GLn.PrimeDecomposition
-import LeanPool.LeanModularForms.HeckeRIngs.GLn.TransposeAntiInvolution
+public import LeanPool.LeanModularForms.HeckeRIngs.GLn.PrimeDecomposition
+public import LeanPool.LeanModularForms.HeckeRIngs.GLn.TransposeAntiInvolution
+public import LeanPool.LeanModularForms.HeckeRIngs.GL2.Basic
 import LeanPool.LeanModularForms.HeckeRIngs.GL2.MultiplicationTable
-import Mathlib.RingTheory.MvPolynomial.Basic
+import LeanPool.LeanModularForms.HeckeRIngs.GLn.CoprimeMul
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Polynomial Ring Structure of the p-local Hecke Ring
@@ -30,6 +38,8 @@ ring `ℤ[X₁,...,Xₙ]` in `n` variables.
 
 * Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §3.2, Theorem 3.20
 -/
+
+@[expose] public section
 
 open Matrix Subgroup.Commensurable Pointwise HeckeRing DoubleCoset
 
@@ -68,7 +78,7 @@ lemma divChain_T_gen (k : Fin n) :
   by_cases h1 : i < n - 1 - (k : ℕ)
   · by_cases h2 : i + 1 < n - 1 - (k : ℕ) <;> simp [h1, h2]
   · have h2 : ¬ (i + 1 < n - 1 - (k : ℕ)) := by omega
-    simp [h1, h2]
+    simp only [h1, ↓reduceIte, h2, dvd_refl]
 
 variable [NeZero n]
 
@@ -383,7 +393,7 @@ theorem evalHom_injective_one (p : ℕ) (hp : p.Prime) :
   set D := TDiag (n := 1) (fun _ => p ^ (s 0))
   have h0 : (evalHom 1 p R).toFun D = 0 := by rw [hR]; rfl
   apply hcoeff
-  suffices h : ((evalHom 1 p) R).toFun D = MvPolynomial.coeff s R from h ▸ h0
+  suffices h : ((evalHom 1 p) R).toFun D = R.coeff s from h ▸ h0
   -- Adapted for v4.29: use erw for coercion-sensitive rewrites
   -- Reduce to eval₂ and expand as sum, push application D inside
   change (MvPolynomial.eval₂ (Int.castRingHom (HeckeAlgebra 1))

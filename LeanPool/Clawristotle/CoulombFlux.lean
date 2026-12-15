@@ -3,7 +3,13 @@ Copyright (c) 2026 Vasily Ilin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin
 -/
+module
+
+public import LeanPool.Clawristotle.CoulombKernel
+import LeanPool.Clawristotle.IteratedDerivHelpers
 import LeanPool.Clawristotle.NewtonianPotential
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
 /-!
@@ -12,6 +18,8 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 Proves integrability of the Landau collision flux, Schwartz partial decay,
 and AEStronglyMeasurability of flux components for the Coulomb kernel.
 -/
+
+@[expose] public section
 
 open MeasureTheory Matrix Finset BigOperators Real
 
@@ -64,8 +72,7 @@ lemma landau_flux_integrable_coulomb
           · exact ((hf_smooth.continuous_fderiv (by norm_num)).eval_const
               (Pi.single j 1)).aestronglyMeasurable
       convert h_int.1.mul_const ((vGrad f v) j) |>.sub (h_int.2.const_mul (f v)) using 2
-      · rfl
-      · simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
+      simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
     intro i j
     refine (h_inv i j).norm.mono' ?_ ?_
     · refine AEStronglyMeasurable.mul ?_ ?_

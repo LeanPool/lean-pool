@@ -3,13 +3,9 @@ Copyright (c) 2026 M1ngXU. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Max Obreiter, Tobias Steinbrecher, Robert Foerster
 -/
+module
 
-import LeanPool.PLAcceleratedNesterovLean.MorseBott.Defs
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Calculus.Implicit
+public import LeanPool.PLAcceleratedNesterovLean.MorseBott.Defs
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.InnerProductSpace.Dual
 
@@ -19,6 +15,8 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 Proves `ift_gives_graph`: under Hessian coercivity on the normal space,
 the critical set near x₀ is locally a C¹ graph over ker(Hess f(x₀)).
 -/
+
+@[expose] public section
 
 open Filter Topology Metric Submodule Asymptotics
 
@@ -144,9 +142,9 @@ lemma ift_gives_graph_impl (f : E → ℝ) (μ : ℝ) (x₀ : E) (hμ : 0 < μ)
   set T := hessianKer f x₀ with hT_def
   set N := T.orthogonal with hN_def
   set H := hessian f x₀ with hH_def
-  have : CompleteSpace ↥T := FiniteDimensional.complete ℝ ↥T
-  have : CompleteSpace ↥N := FiniteDimensional.complete ℝ ↥N
-  have : CompleteSpace (↥N →L[ℝ] ℝ) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace ↥T := FiniteDimensional.completeSpace ℝ ↥T
+  have : CompleteSpace ↥N := FiniteDimensional.completeSpace ℝ ↥N
+  have : CompleteSpace (↥N →L[ℝ] ℝ) := FiniteDimensional.completeSpace ℝ _
   -- ═══ The product-decomposition map F : T × N → (N →L[ℝ] ℝ) ═══
   let compR := (ContinuousLinearMap.compL ℝ ↥N E ℝ).flip N.subtypeL
   have hcompR_eq : ∀ (L : E →L[ℝ] ℝ) (w : ↥N), compR L w = L ↑w :=
@@ -348,9 +346,9 @@ lemma ift_gives_graph_impl₂ (f : E → ℝ) (μ : ℝ) (x₀ : E) (hμ : 0 < �
   set T := hessianKer f x₀ with hT_def
   set N := T.orthogonal with hN_def
   set H := hessian f x₀ with hH_def
-  have : CompleteSpace ↥T := FiniteDimensional.complete ℝ ↥T
-  have : CompleteSpace ↥N := FiniteDimensional.complete ℝ ↥N
-  have : CompleteSpace (↥N →L[ℝ] ℝ) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace ↥T := FiniteDimensional.completeSpace ℝ ↥T
+  have : CompleteSpace ↥N := FiniteDimensional.completeSpace ℝ ↥N
+  have : CompleteSpace (↥N →L[ℝ] ℝ) := FiniteDimensional.completeSpace ℝ _
   let compR := (ContinuousLinearMap.compL ℝ ↥N E ℝ).flip N.subtypeL
   have hcompR_eq : ∀ (L : E →L[ℝ] ℝ) (w : ↥N), compR L w = L ↑w :=
     fun L w => restrictToN_apply N L w

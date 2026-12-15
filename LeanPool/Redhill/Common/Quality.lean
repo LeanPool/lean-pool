@@ -3,16 +3,19 @@ Copyright (c) 2026 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan
 -/
+module
 
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Radical.Basic
-import LeanPool.Redhill.Common.MaxAbs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.RingTheory.Radical.Basic
+public import LeanPool.Redhill.Common.MaxAbs
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # Qualities of tuples and sets of tuples
 -/
+
+@[expose] public section
 
 
 open Finset Real ENNReal
@@ -63,7 +66,7 @@ lemma quality_ge_of_liminf (f : ℕ → Fin n → ℤ) (s : Set ℕ)
     convert infs.sdiff (Set.finite_lt_nat N₀) using 1
     ext
     simp [and_comm]
-  refine key.image (injs.mono fun _ m ↦ m.2) |>.mono fun a ma ↦ ?_
+  refine key.image (injs.mono fun _ m ↦ And.right m) |>.mono fun a ma ↦ ?_
   obtain ⟨i, li, rfl⟩ := ma
   exact ⟨ms _ li.2, hN₀ _ li.1⟩
 

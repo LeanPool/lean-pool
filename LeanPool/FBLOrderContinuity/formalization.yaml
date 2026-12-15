@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Order continuity of induced homomorphisms between free Banach lattices
+  description: Characterizes order continuity of the lattice homomorphism induced
+    by a bounded operator between real Banach spaces, for every free convexity exponent
+    from one to infinity. Develops concrete free p-convex Banach lattices, their universal
+    property, operator-extension criteria, compact-support witnesses, and equivalent
+    conditions for canonical inclusions between different exponents.
+  authors:
+  - Raúl E. Pariente-Martín
+  - Pedro Tradacete
+  - David Muñoz-Lahoz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46B42
+  - 46A40
+  - 47B60
+sources:
+- title: Order continuity of induced homomorphisms between free Banach lattices
+  id: https://arxiv.org/abs/2611.00451
+  relationship: formalizes
+  authors:
+  - Raúl E. Pariente-Martín
+  - Pedro Tradacete
+related_formalizations:
+- name: pedrotradacete/FBLOrderContinuousLH
+  id: https://github.com/pedrotradacete/FBLOrderContinuousLH
+  relationship: adapts
+  note: 'Source revision recorded on import: ee3cde5070125ff2356b7144ff7a940a8dff2a54.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FBLOrderContinuousLH.intro_infty
+  - declaration: FBLOrderContinuousLH.intro_poe
+  - declaration: FBLOrderContinuousLH.cross_parameter_inclusion
+  - declaration: FBLOrderContinuousLH.cross_parameter_above_two
+  - declaration: FBLOrderContinuousLH.cross_parameter_hilbert
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

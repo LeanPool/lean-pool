@@ -3,13 +3,18 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue.MultipointPV
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+import LeanPool.LeanModularForms.GeneralizedResidueTheory.CauchyPrimitive
+import LeanPool.LeanModularForms.GeneralizedResidueTheory.Homotopy.Integrality
+import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue.MeasureHelpers
 import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue.MultipointPV.DominatedConvergence
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue.Flatness
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue.SectorCurveLemma
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.WindingNumber.Proposition22
-import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
 
 /-!
 # Generalized Residue Theorem -- Base Infrastructure
@@ -36,6 +41,8 @@ The convex-domain theorems `generalizedResidueTheorem`,
 where they are proved as corollaries of the null-homologous versions.
 -/
 
+@[expose] public section
+
 open Complex MeasureTheory Set Filter Topology Metric
 open scoped Real Interval
 
@@ -59,10 +66,12 @@ private lemma cpv_crossing_null
       ⋃ s ∈ (↑S0 : Set ℂ),
         {t | t ∈ Icc γ.a γ.b ∧ γ.toFun t = s} := by
     ext t
-    simp_all
+    simp_all only [mem_Icc, SetLike.mem_coe, mem_ofPred_eq, mem_iUnion, exists_and_left,
+      exists_prop,
+        ↓existsAndEq, and_true]
   rw [h_eq, MeasureTheory.measure_biUnion_null_iff
     (Set.Finite.countable (Finset.finite_toSet S0))]
-  simp_all
+  simp_all only [mem_Icc, SetLike.mem_coe, implies_true]
 
 private lemma finset_min_sep (S0 : Finset ℂ)
     (hS0_nonempty : S0.Nonempty) :
@@ -139,7 +148,7 @@ private lemma cpv_cauchy_of_sum_and_regular (S0 : Finset ℂ) (f : ℂ → ℂ)
             (residueSimplePole f s.val / (γ.toFun t - s.val)) * deriv γ.toFun t
           else 0) (𝓝[>] 0) (𝓝 L) := by
     apply tendsto_finsetSum
-    simp_all
+    simp_all only [gt_iff_lt, ne_eq, Finset.mem_attach, imp_self, implies_true]
   let M := fun ε => ∫ t in γ.a..γ.b,
     cauchyPrincipalValueIntegrandOn S0 f γ.toFun ε t
   let S' := fun ε => ∑ s ∈ S0.attach,
@@ -159,7 +168,7 @@ private lemma cpv_cauchy_of_sum_and_regular (S0 : Finset ℂ) (f : ℂ → ℂ)
     exact multipointPV_diff_tendsto S0 f γ (cpv_crossing_null S0 γ)
       g_reg hg_decomp hg_reg_cont hS0_sep
   have h_M_tendsto : Tendsto M (𝓝[>] 0) (𝓝 (L + G)) := by
-    have h_eq : M = fun ε => S' ε + A ε := by ext ε; simp [M, A, S']
+    have h_eq : M = fun ε => S' ε + A ε := by ext ε; simp only [gt_iff_lt, add_sub_cancel, M, S', A]
     rw [h_eq]
     exact h_sum_tendsto.add h_A_tendsto
   exact h_M_tendsto.cauchy_map
@@ -177,7 +186,9 @@ lemma cauchyPrincipalValueOn_singular_sum (S0 : Finset ℂ) (f : ℂ → ℂ)
   · subst hS0_empty
     unfold CauchyPrincipalValueExistsOn
       cauchyPrincipalValueIntegrandOn
-    simp_all
+    simp_all only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true, Finset.sum_empty,
+      sub_zero, false_and,
+        exists_const, ↓reduceIte, tendsto_const_nhds_iff, exists_eq']
   · have hS0_nonempty : S0.Nonempty :=
       Finset.nonempty_iff_ne_empty.mpr hS0_empty
     unfold CauchyPrincipalValueExistsOn
@@ -212,7 +223,9 @@ private lemma holomorphic_closed_integral_zero (U : Set ℂ) (hU : IsOpen U)
   have h_deriv' :
       ∀ t ∈ Ioo γ.a γ.b \ (↑γ.partition ∩ Ioo γ.a γ.b),
         HasDerivAt (F ∘ γ.toFun) (g (γ.toFun t) * deriv γ.toFun t) t := by
-    simp_all
+    simp_all only [mem_Icc, and_imp, mem_Ioo, sdiff_inter_self_eq_sdiff, Set.mem_sdiff,
+      SetLike.mem_coe,
+        not_false_eq_true, implies_true]
   have h_int :
       IntervalIntegrable (fun t => g (γ.toFun t) * deriv γ.toFun t)
         MeasureTheory.volume γ.a γ.b := by
@@ -368,7 +381,7 @@ private lemma generalizedResidueTheorem'_crossing_formula
       unfold cauchyPrincipalValue'
       simp only [zero_mul]
       apply limUnder_eventually_eq_const
-      simp_all
+      simp_all only [gt_iff_lt, ite_self, intervalIntegral.integral_zero, eventually_true]
     · exact pv_integral_simple_pole γ.toPiecewiseC1Curve s (residueSimplePole f s)
         (single_pole_pv_base_exists γ s (residueSimplePole f s) hc (hPV_singular s hs))
   have h_multipoint_eq_sum :
@@ -388,7 +401,7 @@ private lemma generalizedResidueTheorem'_crossing_formula
     _ = 2 * Real.pi * I *
           ∑ s ∈ S0, generalizedWindingNumber' γ.toFun γ.a γ.b s *
             residueSimplePole f s := by
-        rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro s _; ring
+        rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro s _; ac_rfl
 
 /-- Generalized residue theorem: CPV equals `2πi · Σ winding ·
 residue` even when γ crosses poles. -/
@@ -549,7 +562,7 @@ private lemma residueAt_eq_of_simple_pole_decomp (f : ℂ → ℂ) (z₀ c : ℂ
     circleIntegrable_sub_inv_iff.mpr (Or.inr (by
       rw [Metric.mem_sphere, dist_self, abs_of_pos hr_pos]; exact hr_ne.symm))
   have h_ci_cinv : CircleIntegrable (fun z => c * (z - z₀)⁻¹) z₀ r :=
-    h_ci_inv.const_fun_smul
+    by simpa only [smul_eq_mul] using h_ci_inv.const_fun_smul (a := c)
   have h_int_eq : (∮ z in C(z₀, r), f z) =
       c * (∮ z in C(z₀, r), (z - z₀)⁻¹) + (∮ z in C(z₀, r), g z) := by
     rw [circleIntegral.integral_congr hr_pos.le h_eq_on,
@@ -595,7 +608,7 @@ holds near `s` (on a punctured neighborhood). -/
 private lemma sum_div_sub_decomp (S0 : Finset ℂ) (c : ℂ → ℂ) (s : ℂ) (hs : s ∈ S0) :
     ∀ᶠ z in 𝓝[≠] s, (fun z => ∑ s' ∈ S0, c s' / (z - s')) z =
       c s / (z - s) + ∑ s' ∈ S0.erase s, c s' / (z - s') := by
-  simp_all
+  simp_all only [Finset.sum_erase_eq_sub, add_sub_cancel, eventually_true]
 
 /-- The sum `∑ s ∈ S0, c(s) / (z - s)` has a simple pole at each `s ∈ S0`,
 with coefficient `c(s)` and analytic remainder `∑ s' ∈ S0.erase s, c(s') / (z - s')`. -/

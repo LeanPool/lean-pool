@@ -3,17 +3,24 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
-import Mathlib.Analysis.Calculus.DiffContOnCl
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.DiffContOnCl
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import LeanPool.SardMoreira.LebesgueDensity
-import LeanPool.SardMoreira.ContDiff
 import LeanPool.SardMoreira.ToMathlib.PR32186
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Normed.Affine.AddTorsor
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # LeanPool.SardMoreira.LocalEstimates
 -/
+
+@[expose] public section
 
 open scoped Topology NNReal ENNReal unitInterval
 open Asymptotics Filter MeasureTheory AffineMap Set Metric
@@ -21,7 +28,7 @@ open Asymptotics Filter MeasureTheory AffineMap Set Metric
 theorem UniformSpace.Completion.hasFDerivAt_coe {𝕜 E : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {a : E} :
     HasFDerivAt ((↑) : E → Completion E) (toComplL : E →L[𝕜] Completion E) a := by
-  simpa using (toComplL (𝕜 := 𝕜) (E := E)).hasFDerivAt
+  simpa using (toComplL (S := 𝕜) (α := E)).hasFDerivAt
 
 section NormedField
 
@@ -77,7 +84,7 @@ lemma dist_le_mul_volume_of_norm_fderiv_le {f : E → F} {a b : E} {C : ℝ} {s 
     · exact hf.differentiableAt hs <| hmem_s t ht
   refine dist_le_mul_volume_of_norm_lineDeriv_le hfc hfd (.of_forall hfC) |>.trans ?_
   gcongr
-  · refine ne_top_of_le_ne_top ?_ (measure_mono inter_subset_left)
+  · refine ne_top_of_le_ne_top ?_ (measure_mono fun _ ht ↦ ht.1)
     simp
   · simp +contextual [(hf.differentiableAt hs <| hmem_s _ ‹_›).lineDeriv_eq_fderiv]
 
@@ -85,7 +92,7 @@ theorem sub_isBigO_norm_rpow_add_one_of_fderiv {f : E → F} {a : E} {r : ℝ} (
     (hdf : ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ f x) (hderiv : fderiv ℝ f =O[𝓝 a] (‖· - a‖ ^ r)) :
     (f · - f a) =O[𝓝 a] (‖· - a‖ ^ (r + 1)) := by
   rcases hderiv.exists_pos with ⟨C, hC₀, hC⟩
-  rw [Asymptotics.IsBigOWith_def] at hC
+  rw [Asymptotics.isBigOWith_iff] at hC
   rcases eventually_nhds_iff_ball.mp (hdf.and hC) with ⟨ε, hε₀, hε⟩
   refine .of_bound C ?_
   rw [eventually_nhds_iff_ball]
@@ -145,7 +152,7 @@ theorem sub_isLittleO_norm_rpow_add_one_of_fderiv_of_density_point [FiniteDimens
       rw [EventuallyEq, eventually_nhdsWithin_iff] at hs
       rcases Metric.eventually_nhds_iff_ball.mp hs with ⟨r, hr₀, hr⟩
       filter_upwards [Ioo_mem_nhdsGT hr₀] with δ ⟨hδ₀, hδr⟩
-      rw [inter_assoc, Measure.measure_toMeasurable_inter_of_sFinite, ← inter_assoc,
+      rw [inter_assoc, Measure.measure_toMeasurable_inter_of_sfinite, ← inter_assoc,
         inter_right_comm, inter_eq_self_of_subset_left (_ : s ∩ _ ⊆ _)]
       · refine fun y hy ↦ hr _ (closedBall_subset_ball hδr hy.2) hy.1
       · exact (measurableSet_eq.preimage (measurable_fderiv _ _)).inter measurableSet_closedBall
@@ -168,8 +175,8 @@ theorem sub_isLittleO_norm_rpow_add_one_of_fderiv_of_density_point [FiniteDimens
     replace hr := ENNReal.mul_lt_of_lt_div hr
     have : μ (closedBall a r ∩ s) ≠ ∞ :=
       measure_ne_top_of_subset inter_subset_left measure_closedBall_lt_top.ne
-    rw [inter_comm, ← sdiff_eq, ← ENNReal.add_le_add_iff_left this, measure_inter_add_sdiff _ hsm,
-      ← tsub_le_iff_right, inter_comm]
+    rw [inter_comm, ← Set.sdiff_eq, ← ENNReal.add_le_add_iff_left this,
+      measure_inter_add_sdiff _ hsm, ← tsub_le_iff_right, inter_comm]
     rw [ENNReal.sub_mul, one_mul] at hr
     exacts [hr.le, fun _ _ ↦ measure_closedBall_lt_top.ne]
   rw [eventually_nhds_iff_ball]
@@ -224,11 +231,12 @@ theorem sub_isLittleO_norm_rpow_add_one_of_fderiv_of_density_point [FiniteDimens
           rw [mem_ball, dist_lineMap_left, Real.norm_of_nonneg ht₀.le, dist_comm, hz_mem]
           exact mul_lt_of_lt_one_left (by simpa [sub_eq_zero]) ht₁
         refine ⟨ht₀.le, ?_, this⟩
-        contrapose! ht
+        intro hmem
+        apply ht
         apply hdfs
         · grw [← hsub, ← ball_subset_closedBall]
           exact this
-        · simpa using ht
+        · exact hmem
       grw [H, hz_norm, Real.rpow_add_one' (by positivity) (by positivity)]
       apply le_of_eq
       field_simp

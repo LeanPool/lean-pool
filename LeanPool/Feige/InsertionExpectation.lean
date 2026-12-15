@@ -3,8 +3,10 @@ Copyright (c) 2026 Zhengqing Zhou and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengqing Zhou, GPT-5.6 Pro
 -/
-import LeanPool.Feige.InsertionK
-import LeanPool.Feige.ChainMeasure
+module
+
+public import LeanPool.Feige.InsertionK
+public import LeanPool.Feige.ChainMeasure
 
 /-!
 # Expectations on inserted maximal chains
@@ -14,6 +16,8 @@ states.  Together with `InsertionK` and `InsertionAlgebra`, it is the bridge
 from concrete Boolean chains to the pairwise mass-transport calculation in
 the proof of Theorem 2.1.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -151,8 +155,8 @@ theorem insertionLevelScore_eq_booleanChainTerm {n : ℕ}
     unfold insertedChainState
     rw [dite_eq_right h]
     congr 3
-    all_goals simp only [j]
-    all_goals omega
+    simp only [j]
+    omega
 
 /-- The canonical pairwise score is exactly the concrete expectation of
 the corresponding inserted maximal chain. -/

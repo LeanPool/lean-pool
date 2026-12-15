@@ -11,12 +11,16 @@ Modifications: extracted the projection-valued spectral interface and
 positive-atom argument, adapted namespace and local spectral interfaces, and
 added the later quotient-approximation bridge. Paper: §4. See the upstream PORT_MAP.md.
 -/
-import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.SpectralCriterion
-import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.NormalFixed
+module
+
+public import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.SpectralCriterion
+public import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.NormalFixed
 
 /-!
 The valued spectral measure component of the Connes rigidity formalization.
 -/
+
+@[expose] public section
 
 namespace Connes
 
@@ -322,7 +326,7 @@ theorem exists_quotientFixedUnitVector_with_displacement
       add_lt_add_of_le_of_lt hpupper hzbound
     have hsum' : ‖p‖ + ‖z‖ < 1 := by
       convert hsum using 1
-      all_goals ring
+      ring
     exact (not_lt_of_ge htriangle) hsum'
   have halpha_kappa : α / κ ≤ 1 / 4 := by
     apply (div_le_iff₀ hκ).2
@@ -394,7 +398,7 @@ theorem exists_quotientFixedUnitVector_with_displacement
       ‖((‖(p : K)‖ : ℂ)⁻¹)‖ = (‖(p : K)‖ : ℝ)⁻¹ := by
     simp [norm_inv, Complex.norm_real]
   rw [hscalar]
-  simpa only [Submodule.coe_norm, div_eq_mul_inv, mul_comm] using hfrac
+  simpa only [← Submodule.norm_coe, div_eq_mul_inv, mul_comm] using hfrac
 
 omit [TopologicalSpace A] [DiscreteTopology A]
   [MeasurableSpace (DiscreteCharacterSpace A)]

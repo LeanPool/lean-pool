@@ -3,33 +3,19 @@ Copyright (c) 2026 Dhyan Aranha and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhyan Aranha, contributors
 -/
+module
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.Lift
-import Mathlib.Tactic.Bound
-import Mathlib.Tactic.Measurability
-import Mathlib.Tactic.Abel
-import LeanPool.Monsky.SimplexBasic
-import LeanPool.Monsky.SegmentTriangle
-import LeanPool.Monsky.BasicDefinitions
-import LeanPool.Monsky.RainbowTriangles
-import LeanPool.Monsky.Square
+public import LeanPool.Monsky.Square
+import Mathlib.Tactic.Measurability.Init
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.Monsky.MonskyEven
 
 Imported Lean Pool material for `LeanPool.Monsky.MonskyEven`.
 -/
+
+@[expose] public section
 
 namespace LeanPool.Monsky
 
@@ -343,8 +329,8 @@ lemma zig_zag_covers_square {n : ℕ} (hn : n ≠ 0)
               try linarith [hx 0 ]
             )
             convert sub_nonneg.2 (le_of_lt (Nat.lt_floor_add_one (↑n * x 1))) using 1
-            · rfl
-            · ring
+            simp only [j]
+            ring
           · rw [translateTriangle_det, scaleTriangle_det, mul_ne_zero_iff_right]
             · simp only [one_div, ne_eq, inv_eq_zero, Nat.cast_eq_zero, hn, not_false_eq_true]
             · simp [det, Δ₀']
@@ -365,7 +351,7 @@ lemma zig_zag_covers_square {n : ℕ} (hn : n ≠ 0)
                 translateVector, Tside, scaleVector, Δ₀', hx₁];
               field_simp [hn]
               ring_nf
-              try linarith [hx 0]
+              linarith [hx 0]
             )
           · rw [translateTriangle_det, scaleTriangle_det, mul_ne_zero_iff_right]
             · simp only [one_div, ne_eq, inv_eq_zero, Nat.cast_eq_zero, hn, not_false_eq_true]

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fractional illumination and the exponential rate of Hadwiger covering
+  description: The fractional illumination number of a full-dimensional convex body
+    in positive dimension d is at most 2^d, with equality exactly for parallelotopes.
+    The worst-case covering number has exponential rate 2, with an explicit eventual
+    upper bound. The proof develops fractional covering measures, covariogram estimates,
+    and the equality case for antipodal sets.
+  authors:
+  - Yegor Gorodzha
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52A20
+  - 52C17
+sources:
+- title: Fractional illumination and the optimal exponential rate in Hadwiger's covering
+    conjecture
+  id: https://arxiv.org/abs/2609.23913
+  relationship: formalizes
+related_formalizations:
+- name: egor1729/hadwiger-lean
+  id: https://github.com/egor1729/hadwiger-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: d8f4f5f62a96a88b7ed9cfaa7031b1c0cf5be184.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Hadwiger.fractionalIlluminationNumber_le_and_eq_iff
+  - declaration: Hadwiger.eventually_worstCaseCoveringNumber_le
+  - declaration: Hadwiger.eventually_worstCaseCoveringNumber_rate
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

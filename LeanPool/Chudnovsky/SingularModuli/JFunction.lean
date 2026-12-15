@@ -3,14 +3,12 @@ Copyright (c) 2026 Xuanji Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanji Li
 -/
+module
 
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.RingTheory.PowerSeries.Inverse
+public import LeanPool.Chudnovsky.Basic
+import LeanPool.Chudnovsky.BernoulliValues
+import LeanPool.Chudnovsky.Periodicity
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import LeanPool.Chudnovsky.Ramanujan
 
 /-!
 # The `j`-function: definition, invariance, analyticity, q-expansion (Phase C, chunk B1)
@@ -51,6 +49,8 @@ and `qExpansion_coeff_unique` — no analytic estimate at all. (The η-product s
 harmlessly, in the *boundedness* of `j·q` at the cusp, via
 `tendsto_atImInfty_tprod_one_sub_eta_q_pow`.)
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -98,10 +98,9 @@ theorem J_smul (γ : SL(2, ℤ)) (τ : ℍ) : J (γ • τ) = J τ := by
   have hE₆ : E₆ (γ • τ) = denom γ τ ^ 6 * E₆ τ := by
     have h := modularForm_SL_smul E₆ γ τ
     rwa [zpow_ofNat] at h
-  have h1 : (denom γ τ ^ 4 * E₄ τ) ^ 3 = denom γ τ ^ 12 * E₄ τ ^ 3 := by ring
-  have h2 : (denom γ τ ^ 6 * E₆ τ) ^ 2 = denom γ τ ^ 12 * E₆ τ ^ 2 := by ring
-  rw [J, J, hE₄, hE₆, h1, h2, ← mul_sub,
-    mul_div_mul_left _ _ (pow_ne_zero 12 hd)]
+  rw [J, J, hE₄, hE₆, mul_pow, mul_pow, ← pow_mul, ← pow_mul]
+  norm_num only [Nat.reduceMul]
+  rw [← mul_sub, mul_div_mul_left _ _ (pow_ne_zero 12 hd)]
 
 /-- The `j`-invariant is `SL(2,ℤ)`-invariant: `j (γ • τ) = j τ`. -/
 theorem j_smul (γ : SL(2, ℤ)) (τ : ℍ) : j (γ • τ) = j τ := by
@@ -109,14 +108,11 @@ theorem j_smul (γ : SL(2, ℤ)) (τ : ℍ) : j (γ • τ) = j τ := by
 
 /-- `T`-invariance: `j (τ + 1) = j τ`. -/
 theorem j_vadd_one (τ : ℍ) : j ((1 : ℝ) +ᵥ τ) = j τ := by
-  rw [j_def, j_def]
-  congr 1
-  rw [J, J]
   have hE₄ : E₄ ((1 : ℝ) +ᵥ τ) = E₄ τ :=
     SlashInvariantForm.vAdd_apply_of_mem_strictPeriods E₄ τ one_mem_strictPeriods_SL
   have hE₆ : E₆ ((1 : ℝ) +ᵥ τ) = E₆ τ :=
     SlashInvariantForm.vAdd_apply_of_mem_strictPeriods E₆ τ one_mem_strictPeriods_SL
-  rw [hE₄, hE₆]
+  rw [j_def, j_def, J, J, hE₄, hE₆]
 
 /-- `S`-invariance: `j (-1/τ) = j τ`. -/
 theorem j_S_smul (τ : ℍ) : j (ModularGroup.S • τ) = j τ := j_smul ModularGroup.S τ
@@ -142,15 +138,15 @@ coefficients. These feed the ℤ-refinement `ModularPolynomialZ.lean` downstream
 /-- Every q-expansion coefficient of `E₄` is an integer (`1` at `n = 0`, `240·σ₃(n)` else). -/
 lemma E₄_qExpansion_coeff_int (n : ℕ) :
     ∃ c : ℤ, (qExpansion 1 E₄).coeff n = (c : ℂ) := by
-  have h := EisensteinSeries.E_qExpansion_coeff (k := 4) (by norm_num) (by decide) n
-  have hb : bernoulli 4 = -1 / 30 := by rw [bernoulli, bernoulli'_four]; norm_num
+  have h := EisensteinSeries.E_qExpansion_coeff (k := 4) (by norm_num only) (by decide) n
+  have hb : bernoulli 4 = -1 / 30 := bernoulli_four_value
   rw [hb, show (4 : ℕ) - 1 = 3 from rfl] at h
   by_cases hn : n = 0
-  · exact ⟨1, by rw [h, ite_eq_left hn]; norm_num⟩
+  · exact ⟨1, by rw [h, ite_eq_left hn]; norm_num only⟩
   · refine ⟨240 * ArithmeticFunction.sigma 3 n, ?_⟩
     rw [h, ite_eq_right hn]
     push_cast
-    norm_num
+    norm_num only
 
 /-- Every q-expansion coefficient of the cube `(qExpansion E₄)³` — i.e. of `E₄³` — is an
 integer. This is the numerator side of `j = E₄³/Δ`. -/
@@ -159,7 +155,7 @@ lemma E₄_qExpansion_pow_three_coeff_int (n : ℕ) :
   choose c hc using E₄_qExpansion_coeff_int
   have hmap : qExpansion 1 E₄ = (PowerSeries.mk c).map (Int.castRingHom ℂ) := by
     ext m
-    simp [PowerSeries.coeff_map, PowerSeries.coeff_mk, hc m]
+    simp only [hc m, PowerSeries.coeff_map, PowerSeries.coeff_mk, eq_intCast]
   refine ⟨((PowerSeries.mk c) ^ 3).coeff n, ?_⟩
   rw [hmap, ← map_pow, PowerSeries.coeff_map]
   rfl
@@ -173,14 +169,14 @@ Mathlib's analytic `qExpansion`s. The only arithmetic input is the classical con
 section IntegerQExpansion
 
 /-- The formal power series `∑_{n ≥ 1} σ_k(n) Xⁿ` over `ℤ`. -/
-private def sigmaPS (k : ℕ) : PowerSeries ℤ :=
+def sigmaPS (k : ℕ) : PowerSeries ℤ :=
   PowerSeries.mk fun n ↦ if n = 0 then 0 else (ArithmeticFunction.sigma k n : ℤ)
 
 /-- The integer q-expansion `1 + 240·∑ σ₃(n) qⁿ` of `E₄`. -/
-private def E4Z : PowerSeries ℤ := 1 + 240 * sigmaPS 3
+def E4Z : PowerSeries ℤ := 1 + 240 * sigmaPS 3
 
 /-- The integer q-expansion `1 - 504·∑ σ₅(n) qⁿ` of `E₆`. -/
-private def E6Z : PowerSeries ℤ := 1 - 504 * sigmaPS 5
+def E6Z : PowerSeries ℤ := 1 - 504 * sigmaPS 5
 
 /-- Extract a numeral factor out of a power-series coefficient. -/
 private lemma coeff_ofNat_mul {a : ℕ} [a.AtLeastTwo] (φ : PowerSeries ℤ) (n : ℕ) :
@@ -201,24 +197,15 @@ private lemma coeff_E6Z (n : ℕ) :
   split <;> ring
 
 /-- The Bernoulli number `B₆ = 1/42` (not in Mathlib as a literal). -/
-private lemma bernoulli_six : bernoulli 6 = 1 / 42 := by
-  have h5 : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd ⟨2, rfl⟩ (by norm_num)
-  have h6 : bernoulli' 6 = 1 / 42 := by
-    rw [bernoulli'_def]
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_zero, bernoulli'_zero, bernoulli'_one, bernoulli'_two,
-      bernoulli'_three, bernoulli'_four, h5]
-    norm_num [Nat.choose]
-  rw [bernoulli, h6]
-  norm_num
+private lemma bernoulli_six : bernoulli 6 = 1 / 42 :=
+  bernoulli_six_value
 
 /-- Analytic identification: Mathlib's q-expansion of `E₄` is the formal series `E4Z`. -/
 private lemma qExpansion_E₄_eq :
     qExpansion 1 ⇑E₄ = PowerSeries.map (Int.castRingHom ℂ) E4Z := by
   ext n
   have h := EisensteinSeries.E_qExpansion_coeff (k := 4) (by norm_num) (by decide) n
-  have hb : bernoulli 4 = -1 / 30 := by rw [bernoulli, bernoulli'_four]; norm_num
+  have hb : bernoulli 4 = -1 / 30 := bernoulli_four_value
   rw [hb, show (4 : ℕ) - 1 = 3 from rfl] at h
   rw [PowerSeries.coeff_map, coeff_E4Z, h]
   split_ifs
@@ -265,22 +252,22 @@ private lemma dvd_1728_coeff (m : ℕ) :
   have h24 : (24 : ℤ) ∣ PowerSeries.coeff m (sigmaPS 5 - sigmaPS 3) := by
     rw [map_sub, sigmaPS, sigmaPS, PowerSeries.coeff_mk, PowerSeries.coeff_mk]
     split_ifs
-    · simp
+    · simp only [sub_self, dvd_zero]
     · exact dvd_sigma_sub m
   obtain ⟨c, hc⟩ := h24
-  exact ⟨14 * c, by rw [hc]; ring⟩
+  exact ⟨14 * c, by rw [hc]; ac_rfl⟩
 
 private lemma exists_delta_coeff (m : ℕ) :
     ∃ t : ℤ, PowerSeries.coeff m (E4Z ^ 3 - E6Z ^ 2) = 1728 * t := dvd_1728_coeff m
 
 /-- The integer q-expansion of the discriminant `Δ = q·∏(1-qⁿ)²⁴ = ∑ τ(n) qⁿ`
 (Ramanujan-τ coefficients), obtained as `(E₄³ - E₆²)/1728` in `ℤ⟦q⟧`. -/
-def deltaInt : PowerSeries ℤ := PowerSeries.mk fun m ↦ (exists_delta_coeff m).choose
+def deltaInt : PowerSeries ℤ := PowerSeries.mk fun m ↦ (private_decl% (exists_delta_coeff m)).choose
 
 private lemma deltaInt_spec (m : ℕ) :
     PowerSeries.coeff m (E4Z ^ 3 - E6Z ^ 2) = 1728 * PowerSeries.coeff m deltaInt := by
   rw [deltaInt, PowerSeries.coeff_mk]
-  exact (exists_delta_coeff m).choose_spec
+  exact (private_decl% (exists_delta_coeff m)).choose_spec
 
 /-! ### Analytic identification of `deltaInt` -/
 
@@ -403,12 +390,12 @@ private lemma cuspFunction_qfun_eqOn :
   intro z hz
   by_cases hz0 : z = 0
   · subst hz0
-    simpa using isZeroAtImInfty_qfun.cuspFunction_apply_zero one_pos
+    simpa only [id_eq] using isZeroAtImInfty_qfun.cuspFunction_apply_zero one_pos
   · have him := Function.Periodic.im_invQParam_pos_of_norm_lt_one one_pos
-      (by simpa [dist_zero_right] using hz) hz0
-    simp [cuspFunction, Function.Periodic.cuspFunction_eq_of_nonzero 1 _ hz0,
-      ofComplex_apply_of_im_pos him, q,
-      Function.Periodic.qParam_right_inv one_ne_zero hz0]
+      (by simpa only [Metric.mem_ball, dist_zero_right] using hz) hz0
+    simp only [cuspFunction, q, Function.Periodic.cuspFunction_eq_of_ne_zero 1 _ hz0,
+      Function.comp_apply, ofComplex_apply_of_im_pos him,
+      Function.Periodic.qParam_right_inv one_ne_zero hz0, id_eq]
 
 /-- The q-expansion of the nome itself is the series `X`. -/
 private lemma qExpansion_qfun_eq : qExpansion 1 (fun τ : ℍ ↦ q τ) = PowerSeries.X := by
@@ -417,14 +404,16 @@ private lemma qExpansion_qfun_eq : qExpansion 1 (fun τ : ℍ ↦ q τ) = PowerS
   ext m
   rw [qExpansion_coeff, PowerSeries.coeff_X, Filter.EventuallyEq.iteratedDeriv_eq m heq]
   match m with
-  | 0 => simp
-  | 1 => simp
+  | 0 => simp only [Nat.factorial_zero, Nat.cast_one, inv_one, iteratedDeriv_zero, id_eq, mul_zero,
+    zero_ne_one, ↓reduceIte]
+  | 1 => simp only [Nat.factorial_one, Nat.cast_one, inv_one, iteratedDeriv_one, deriv_id', mul_one,
+    ↓reduceIte]
   | (k + 2) =>
     have hconst : iteratedDeriv (k + 2) (id : ℂ → ℂ) 0 = 0 := by
       rw [iteratedDeriv_succ', deriv_id']
-      simp [iteratedDeriv_const]
+      simp only [iteratedDeriv_const, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte]
     rw [hconst]
-    simp
+    simp only [mul_zero, Nat.reduceEqDiff, ↓reduceIte]
 
 /-- `j·q` is invariant under `τ ↦ τ + 1`. -/
 private lemma jq_vadd_one (τ : ℍ) : j ((1 : ℝ) +ᵥ τ) * q ((1 : ℝ) +ᵥ τ) = j τ * q τ := by
@@ -459,7 +448,7 @@ private lemma isBoundedAtImInfty_jq : IsBoundedAtImInfty (fun τ : ℍ ↦ j τ 
   have hE : IsBoundedAtImInfty ⇑E₄ := ModularFormClass.bdd_at_infty E₄
   have hPinv : Filter.Tendsto (fun τ : ℍ ↦ (∏' n : ℕ, (1 - eta_q n ↑τ) ^ 24)⁻¹)
       atImInfty (nhds 1) := by
-    simpa using tendsto_atImInfty_tprod_one_sub_eta_q_pow.inv₀ one_ne_zero
+    simpa only [inv_one] using tendsto_atImInfty_tprod_one_sub_eta_q_pow.inv₀ one_ne_zero
   have hPb : IsBoundedAtImInfty (fun τ : ℍ ↦ (∏' n : ℕ, (1 - eta_q n ↑τ) ^ 24)⁻¹) :=
     hPinv.isBigO_one ℝ
   exact Filter.BoundedAtFilter.mul hE (Filter.BoundedAtFilter.mul hE
@@ -497,12 +486,8 @@ theorem qExpansion_j_mul_q :
   rw [qExpansion_discriminant_int, deltaInt_eq_X_mul_deltaTail, map_mul,
     PowerSeries.map_X] at hkey
   -- cancel the factor `X`
-  have hX : (PowerSeries.X : PowerSeries ℂ)
-        * (qExpansion 1 (fun τ : ℍ ↦ j τ * q τ)
-            * PowerSeries.map (Int.castRingHom ℂ) deltaTail)
-      = PowerSeries.X * PowerSeries.map (Int.castRingHom ℂ) (E4Z ^ 3) := by
-    linear_combination hkey
-  have hcancel := mul_left_cancel₀ PowerSeries.X_ne_zero hX
+  rw [← mul_assoc, mul_right_comm] at hkey
+  have hcancel := mul_right_cancel₀ PowerSeries.X_ne_zero hkey
   -- multiply by the inverse of the unit `deltaTail`
   have hunit : PowerSeries.map (Int.castRingHom ℂ) deltaTail
       * PowerSeries.map (Int.castRingHom ℂ) (deltaTail.invOfUnit 1) = 1 := by
@@ -515,7 +500,7 @@ theorem qExpansion_j_mul_q :
         rw [hunit, mul_one]
     _ = (qExpansion 1 (fun τ : ℍ ↦ j τ * q τ)
           * PowerSeries.map (Int.castRingHom ℂ) deltaTail)
-        * PowerSeries.map (Int.castRingHom ℂ) (deltaTail.invOfUnit 1) := by ring
+        * PowerSeries.map (Int.castRingHom ℂ) (deltaTail.invOfUnit 1) := (mul_assoc _ _ _).symm
     _ = PowerSeries.map (Int.castRingHom ℂ) (E4Z ^ 3)
         * PowerSeries.map (Int.castRingHom ℂ) (deltaTail.invOfUnit 1) := by rw [hcancel]
     _ = PowerSeries.map (Int.castRingHom ℂ) jqInt := by rw [jqInt, map_mul]
@@ -547,7 +532,7 @@ theorem j_mul_q_qExpansion_coeff_zero :
     PowerSeries.coeff 0 (qExpansion 1 (fun τ : ℍ ↦ j τ * q τ)) = 1 := by
   rw [qExpansion_j_mul_q, PowerSeries.coeff_map,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_jqInt]
-  simp
+  simp only [eq_intCast, Int.cast_one]
 
 /-- **(B1) headline, existential packaging**: `j·q ∈ 1 + q·ℤ⟦q⟧` — there are integers
 `c 0 = 1, c 1 = 744, c 2 = 196884, …` with `j τ · q τ = ∑ c n · q τ ^ n` for all `τ : ℍ`. -/

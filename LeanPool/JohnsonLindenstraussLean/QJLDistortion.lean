@@ -3,10 +3,15 @@ Copyright (c) 2026 claytomode. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: claytomode
 -/
-import LeanPool.JohnsonLindenstraussLean.QJL
+module
+
+
+public import LeanPool.JohnsonLindenstraussLean.QJL
+public import Mathlib.Probability.Moments.SubGaussian
 import LeanPool.JohnsonLindenstraussLean.GaussianTail
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Probability.Moments.SubGaussian
+import Mathlib.Probability.Distributions.Gaussian.Fernique
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 
 /-!
 # QJL distortion / concentration bound
@@ -29,6 +34,8 @@ normalized inner product `⟪key/‖key‖, q⟫` with high probability. It is b
    `P(|qjlEstimator − ⟪key/‖key‖,q⟫| ≥ ε) ≤ (π/2)‖q‖² / (m·ε²)`,
    so `m = O(‖q‖²/(ε²δ))` sign-bits suffice for additive error `ε` with probability `1−δ`.
 -/
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Real
 open scoped ENNReal NNReal RealInnerProductSpace
@@ -223,7 +230,7 @@ abbreviation used by the exponential distortion bound below. -/
 `∫ exp(r·b) d(N(0,v)) = exp(v·r²/2)`. -/
 theorem gaussianReal_mgf_id (r : ℝ) (v : ℝ≥0) :
     ∫ b, rexp (r * b) ∂(gaussianReal 0 v) = rexp ((v : ℝ) * r ^ 2 / 2) := by
-  have h := mgf_gaussianReal (X := (id : ℝ → ℝ)) (p := gaussianReal (0 : ℝ) v) Measure.map_id r
+  have h := mgf_gaussianReal (X := (id : ℝ → ℝ)) (p := gaussianReal (0 : ℝ) v) .id r
   rw [mgf] at h
   simpa using h
 

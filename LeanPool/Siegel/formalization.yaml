@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Siegel's lower bound for real Dirichlet L-functions
+  description: Proves the ineffective uniform lower bound for the value at one of
+    every non-principal real Dirichlet character, including imprimitive characters.
+    Preserves bounded-character-sum and Mellin integral infrastructure, positivity
+    of the auxiliary Dirichlet coefficients, and Goldfeld's exceptional-zero argument.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11M20
+  - 11M06
+sources:
+- title: A Simple Proof of Siegel's Theorem
+  id: https://doi.org/10.1073/pnas.71.4.1055
+  relationship: formalizes
+related_formalizations:
+- name: jtraverso/siegel-theorem
+  id: https://github.com/jtraverso/siegel-theorem
+  relationship: adapts
+  note: 'Source revision recorded on import: dbe9353374a11317bdd2d436e264536258c5762f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SiegelThmLib.siegel
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

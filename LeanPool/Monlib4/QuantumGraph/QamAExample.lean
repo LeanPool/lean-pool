@@ -3,18 +3,20 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import LeanPool.Monlib4.QuantumGraph.Nontracial
-import LeanPool.Monlib4.QuantumGraph.Iso
-import LeanPool.Monlib4.LinearAlgebra.ToMatrixOfEquiv
-import LeanPool.Monlib4.LinearAlgebra.Ips.MatIps
-import LeanPool.Monlib4.QuantumGraph.QamA
-import LeanPool.Monlib4.LinearAlgebra.Matrix.Spectra
+module
+
+public import LeanPool.Monlib4.QuantumGraph.QamA
+public import LeanPool.Monlib4.LinearAlgebra.Matrix.Spectra
+import LeanPool.Monlib4.LinearAlgebra.End
+import LeanPool.Monlib4.LinearAlgebra.Ips.Basic
 
 /-!
 # LeanPool.Monlib4.QuantumGraph.QamAExample
 
 Imported Lean Pool material for `LeanPool.Monlib4.QuantumGraph.QamAExample`.
 -/
+
+@[expose] public section
 
 section
 
@@ -103,7 +105,7 @@ theorem StarAlgEquiv.symm_comp_self {R U V : Type _} [CommSemiring R] [Semiring 
     [Algebra R U] [Algebra R V] [Star U] [Star V] {f : U ≃⋆ₐ[R] V} :
     f.symm.toAlgEquiv.toLinearMap.comp f.toAlgEquiv.toLinearMap = 1 := by
   simp only [LinearMap.ext_iff, LinearMap.comp_apply, AlgEquiv.toLinearMap_apply,
-    StarAlgEquiv.coe_toAlgEquiv, StarAlgEquiv.symm_apply_apply, Module.End.one_apply,
+    StarAlgEquiv.coe_toAlgEquiv, StarAlgEquiv.symm_apply_apply, one_apply_eq_self,
       forall_true_iff]
 
 theorem Qam.iso_preserves_ir_reflexive {φ : Module.Dual ℂ ℍ}
@@ -118,7 +120,7 @@ theorem Qam.iso_preserves_ir_reflexive {φ : Module.Dual ℂ ℍ}
   obtain ⟨f, hf, h⟩ := hxhy
   rw [StarAlgEquiv.comp_eq_iff, LinearMap.comp_assoc] at hf
   have := List.TFAE.out (@Module.Dual.IsFaithfulPosMap.starAlgEquiv_is_isometry_tFAE n _ _ φ _
-    f) 0 4
+    f) 1 5
   have hisometry : StarAlgEquiv.IsIsometry f := by
     change Isometry f
     rw [isometry_iff_norm]
@@ -331,14 +333,14 @@ theorem qamA.finTwoIso (x y : { x : Matrix (Fin 2) (Fin 2) ℂ // x ≠ 0 })
       rw [HX, hx₁, neg_zero, ← Matrix.ext_iff]
       simp_all
     rw [Matrix.diagonal_eq_zero_iff, Matrix.IsAlmostHermitian.eigenvalues_eq_zero_iff] at this
-    exact (Subtype.mem x) this
+    exact x.property this
   have hy₁ : Hy.eigenvalues 1 ≠ 0 := by
     intro hy₁
     have : diagonal Hy.eigenvalues = 0 := by
       rw [HY, hy₁, neg_zero, ← Matrix.ext_iff]
       simp_all
     rw [Matrix.diagonal_eq_zero_iff, Matrix.IsAlmostHermitian.eigenvalues_eq_zero_iff] at this
-    exact (Subtype.mem y) this
+    exact y.property this
   use Units.mk0 (Hx.eigenvalues 1 * (Hy.eigenvalues 1)⁻¹) (mul_ne_zero hx₁ (inv_ne_zero hy₁))
   use Hx.eigenvectorUnitary * star Hy.eigenvectorUnitary
   -- (⟨Hy.eigenvectorMatrix, Hy.eigenvectorMatrix_mem_unitaryGroup⟩ : unitaryGroup (Fin 2) ℂ)

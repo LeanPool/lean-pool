@@ -3,10 +3,11 @@ Copyright (c) 2026 Jiazhen Xia. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jiazhen Xia
 -/
+module
 
-import LeanPool.WhiteheadTheorem.CWComplex.IProd.Iso
+public import LeanPool.WhiteheadTheorem.Compressible.Defs
+public import LeanPool.WhiteheadTheorem.CWComplex.Basic
 import LeanPool.WhiteheadTheorem.HEP.Cofibration
-import LeanPool.WhiteheadTheorem.Compressible.Defs
 
 /-!
 This file proves that if a map is compressible with respect to
@@ -18,6 +19,8 @@ This is the theorem `IsCompressible.relCWComplex_of_diskBoundaryIncl`.
 
 Some proofs are similar to the ones in `Mathlib.CategoryTheory.LiftingProperties.Limits`
 -/
+
+@[expose] public section
 
 
 open CategoryTheory unitInterval
@@ -108,7 +111,7 @@ lemma coprod {A B X Y : TopCat.{u}} {i : A ⟶ X} {j : B ⟶ Y}
     let H := Limits.Sigma.desc fun c ↦ ofHom (h c)
     have hmap c : Limits.Sigma.ι (fun _ ↦ A) c ≫ Limits.Sigma.map (fun _ : cells ↦ i) =
         i ≫ Limits.Sigma.ι (fun _ ↦ X) c := Limits.Sigma.ι_map _ _
-    have hιH c : Limits.Sigma.ι (fun _ ↦ X) c ≫ H = (l c).curriedH := Limits.Sigma.ι_desc _ _
+    have hιH c : Limits.Sigma.ι (fun _ ↦ X) c ≫ H = (l c).curriedH := Limits.Sigma.ι_comp_desc _ _
     refine ⟨Nonempty.intro <| LiftStructUpToRelHomotopy.curriedMk L ?_ H ?_ ?_ fun t ↦ ?_⟩
     · apply Limits.Sigma.hom_ext
       intro c
@@ -116,7 +119,7 @@ lemma coprod {A B X Y : TopCat.{u}} {i : A ⟶ X} {j : B ⟶ Y}
       change Limits.Sigma.ι (fun _ ↦ A) c ≫ (Limits.Sigma.map fun _ ↦ i) ≫ L = _
       rw [← Category.assoc, hmap, Category.assoc]
       change i ≫ Limits.Sigma.ι (fun _ ↦ X) c ≫ Limits.Sigma.desc (fun c ↦ (l c).l) = _
-      rw [Limits.Sigma.ι_desc]
+      rw [Limits.Sigma.ι_comp_desc]
       exact hfac
     · apply Limits.Sigma.hom_ext
       intro c
@@ -126,7 +129,7 @@ lemma coprod {A B X Y : TopCat.{u}} {i : A ⟶ X} {j : B ⟶ Y}
     · apply Limits.Sigma.hom_ext
       intro c
       have h1 := (l c).curriedH_apply_one
-      have hιL : Limits.Sigma.ι (fun _ ↦ X) c ≫ L = (l c).l := Limits.Sigma.ι_desc _ _
+      have hιL : Limits.Sigma.ι (fun _ ↦ X) c ≫ L = (l c).l := Limits.Sigma.ι_comp_desc _ _
       change Limits.Sigma.ι (fun _ ↦ X) c ≫ H ≫ PathSpace.eval₁ Y =
         Limits.Sigma.ι (fun _ ↦ X) c ≫ L ≫ j
       rw [← Category.assoc, hιH, h1, ← Category.assoc, hιL]

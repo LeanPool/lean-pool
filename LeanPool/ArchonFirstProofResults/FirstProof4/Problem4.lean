@@ -3,9 +3,18 @@ Copyright (c) 2026 FrenzyMath. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: FrenzyMath
 -/
+module
+
+public import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.InvPhiN
 import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.BoxPlusRealRoots
 import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.Continuity
 import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.Density
+import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.RealRoots
+import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.RootContinuity
+import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.SignSquarefree
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Problem 4: Harmonic-Mean Inequality for Finite Additive Convolution
@@ -29,6 +38,8 @@ the harmonic mean inequality for Φₙ under box-plus convolution.
 
 - Marcus, Spielman, Srivastava, *Interlacing families II*
 -/
+
+@[expose] public section
 
 open Polynomial BigOperators Nat
 
@@ -318,7 +329,7 @@ private lemma g_eval_lower_at_test_points (n : ℕ) (g : ℝ[X])
     · have hcard : (Finset.univ.erase i).card = n - 1 := by
         rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
       rw [← hcard, ← Finset.prod_const]
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun _ _ => hgap_sub_δ_pos.le)
         (fun j hj => hfar j (Finset.ne_of_mem_erase hj))
     · apply pow_nonneg; linarith

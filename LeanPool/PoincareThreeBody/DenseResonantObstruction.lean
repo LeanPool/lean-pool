@@ -3,8 +3,9 @@ Copyright (c) 2026 Gershon Bialer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gershon Bialer
 -/
+module
 
-import LeanPool.PoincareThreeBody.ResonantActionObstruction
+public import LeanPool.PoincareThreeBody.ResonantActionObstruction
 
 /-!
 # Propagating resonant obstructions by density
@@ -14,6 +15,8 @@ primary orbit.  Consequently, nonconstancy of the disturbing average at every su
 forces the leading integral differential to be dependent on the Kepler frequency everywhere in
 the corresponding fixed-eccentricity action interval.
 -/
+
+@[expose] public section
 
 namespace LeanPool.PoincareThreeBody
 
@@ -26,7 +29,9 @@ def resonantInteriorPositiveActions (eccentricity : ℝ) :
 /-- Rational Kepler resonances are dense even after imposing the open apoapsis constraint. -/
 theorem resonantInteriorPositiveActions_dense (eccentricity : ℝ) :
     Dense (resonantInteriorPositiveActions eccentricity) := by
-  apply Subtype.dense_iff.mpr
+  refine (Subtype.dense_iff
+    (s := {candidate : PositiveAction | candidate.1 ^ 2 * (1 + eccentricity) < 1})
+    (t := resonantInteriorPositiveActions eccentricity)).mpr ?_
   intro action haction
   have hopen : IsOpen
       {candidate : PositiveAction |

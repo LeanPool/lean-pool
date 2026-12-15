@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Komlós and Beck–Fiala bounds with constant 36
+  description: Proves that finitely many real vectors of Euclidean norm at most one
+    admit signs whose sum has every coordinate bounded by 36, and deduces the Beck–Fiala
+    discrepancy bound 36 times the square root of the maximum vertex degree for finite
+    hypergraphs. The Karingula–Lovett splitting argument is supported by reusable
+    finite-distribution, total-variation, transport, convex-hull, and matrix-discrepancy
+    infrastructure. The near-invariant distribution uses discrete squared tent weights,
+    and real vectors are handled by coordinatewise truncation toward zero.
+  authors:
+  - Gabriel Dahia
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11K38
+  - 05C65
+  - 05D40
+sources:
+- title: An elementary proof of the Komlós conjecture
+  id: https://eccc.weizmann.ac.il/report/2026/188/
+  relationship: formalizes
+  authors:
+  - Sankeerth Rao Karingula
+  - Shachar Lovett
+related_formalizations:
+- name: gdahia/Komlos
+  id: https://github.com/gdahia/Komlos
+  relationship: adapts
+  note: 'Source revision recorded on import: d802857449234318d557361b1dbb0a27e0258528.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Komlos.discrepancy_le_of_forall_sum_sq_le_one
+  - declaration: Komlos.exists_isColouring_forall_abs_sum_apply_le
+  - declaration: Hypergraph.exists_isColouring_forall_abs_finsum_le
+  - declaration: Komlos.exists_isColouring_mean_add_sum_mem_convexHull
+  - declaration: Komlos.exists_nearInvariant
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

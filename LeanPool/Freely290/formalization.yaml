@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Bhargava–Hanke 290 theorem
+  description: Proves that a positive-definite integral quadratic form of arbitrary
+    finite rank is universal if it represents each of the 29 Bhargava–Hanke test integers.
+    The proof uses escalation to reduce to 34 ternary models, followed by explicit
+    lattice maps, representation theorems and kernel-checked finite residue certificates.
+    A corollary gives the criterion using all positive integers at most 290.
+  authors:
+  - Chang Su
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11E12
+  - 11E20
+sources:
+- title: A Lean 4 formalization of the Bhargava–Hanke 290 theorem
+  id: https://doi.org/10.5281/zenodo.24570786
+  relationship: formalizes
+related_formalizations:
+- name: vchangv520-lgtm/freely290
+  id: https://github.com/vchangv520-lgtm/freely290
+  relationship: adapts
+  note: 'Source revision recorded on import: cd6e1c9a6b54465d2c59592d71950abd1332ff4b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Freely290.strong290
+  - declaration: Freely290.weak290
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

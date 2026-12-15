@@ -3,34 +3,16 @@ Copyright (c) 2026 Nick Adfor. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nick Adfor
 -/
+module
 
-import Mathlib.Combinatorics.Nullstellensatz
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Nat.Cast.Field
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.MvPolynomial.Variables
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.Algebra.MvPolynomial.Monad
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Finsupp.Multiset
-import Mathlib.Data.Finsupp.Notation
-import Mathlib.Data.Multiset.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.Data.Pi.Interval
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The Vandermonde coefficient formula
@@ -40,7 +22,10 @@ Lemma 3.1 of Alon-Nathanson-Ruzsa: a closed form for the coefficient of
 culminating in `Vandermonde_coefficient_formula`.
 -/
 
+@[expose] public section
+
 open MvPolynomial
+open AddMonoidAlgebra (coeff)
 open Finset
 open Matrix
 open BigOperators
@@ -113,14 +98,14 @@ lemma det_fallingFactorial_eq_det_vandermonde (c : Fin (k + 1) → ℕ) :
       -- For each $j$, we can express $(falling\_factorial (c i) j)$ as a linear combination of $c
       -- i^l$ for $l \leq j$.
       have h_comb : ∀ i j, fallingFactorial (c i) j = ∑ l ∈ Finset.range (j + 1),
-          (Polynomial.coeff
+          (AddMonoidAlgebra.coeff
               (Polynomial.C 1 * (∏ m ∈ Finset.range j, (Polynomial.X - Polynomial.C (m : ℚ))))
               l) * (c i : ℚ) ^ l := by
         intro i j
         have h_poly :
             (∏ m ∈ Finset.range j, (Polynomial.X - Polynomial.C (m : ℚ))) =
               ∑ l ∈ Finset.range (j + 1),
-                Polynomial.C ((Polynomial.coeff
+                Polynomial.C ((AddMonoidAlgebra.coeff
                     (∏ m ∈ Finset.range j, (Polynomial.X - Polynomial.C (m : ℚ))) l) : ℚ) *
                   Polynomial.X ^ l := by
           nth_rw 1 [Polynomial.as_sum_range_C_mul_X_pow (∏ m ∈ Finset.range j,
@@ -129,7 +114,10 @@ lemma det_fallingFactorial_eq_det_vandermonde (c : Fin (k + 1) → ℕ) :
               <;> norm_num [Polynomial.natDegree_sub_eq_left_of_natDegree_lt]
           exact fun i hi => Polynomial.X_sub_C_ne_zero _
         replace h_poly := congr_arg (Polynomial.eval (c i : ℚ)) h_poly
-        simp_all? +decide [Polynomial.eval_prod, Polynomial.eval_finsetSum]
+        simp_all +decide only [map_natCast, Polynomial.eval_prod, Polynomial.eval_sub,
+          Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_finsetSum,
+          Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, map_one,
+          one_mul]
         unfold fallingFactorial
         simp_all only [Nat.cast_ite, Nat.cast_one, Nat.cast_prod]
         split
@@ -156,8 +144,8 @@ lemma det_fallingFactorial_eq_det_vandermonde (c : Fin (k + 1) → ℕ) :
               h_poly
       -- Let $M$ be the matrix whose $(i, j)$-th entry is the coefficient of $c_i^l$ in the
       -- expansion of $(falling\_factorial (c i) j)$.
-      use Matrix.of (fun i j => Polynomial.coeff (Polynomial.C 1 * (∏ m ∈ Finset.range j,
-          (Polynomial.X - Polynomial.C (m : ℚ)))) i)
+      use Matrix.of (fun i j => AddMonoidAlgebra.coeff (Polynomial.C 1 * (∏ m ∈ Finset.range j,
+          (Polynomial.X - Polynomial.C (m : ℚ)))) (i : ℕ))
       -- aesop used to split the conjunction and simplify Polynomial.C 1 * _; do this explicitly
       simp only [Polynomial.C_1, one_mul] at h_comb ⊢
       refine ⟨?_, ?_, ?_⟩
@@ -296,7 +284,8 @@ lemma symmetricSumFixed_eq_expectedValue (c : Fin (k + 1) → ℕ) (m : ℕ) :
         (σ i).val ≤ c i then (∏ i, ((c i).factorial : ℚ)) / (∏ i,
             ((c i - (σ i).val).factorial : ℚ)) else 0 := by
       intro σ; split_ifs
-          <;> simp_all? (config := {decide := Bool.true}) [fallingFactorial_eq_factorial_div]
+          <;> simp_all (config := { decide := Bool.true }) only [fallingFactorial_eq_factorial_div,
+              Nat.cast_ite, CharP.cast_eq_zero, ↓reduceIte, not_forall, not_le]
       · rw [← Finset.prod_div_distrib, Finset.prod_congr rfl]
         intros
         rw [Nat.cast_div (Nat.factorial_dvd_factorial <| Nat.sub_le _ _) (by positivity)]
@@ -314,9 +303,11 @@ lemma symmetricSumFixed_eq_expectedValue (c : Fin (k + 1) → ℕ) (m : ℕ) :
       · convert det_fallingFactorial_eq_det_vandermonde c |> Eq.symm
       · rw [Finset.mul_sum _ _ _]; exact Finset.sum_congr rfl fun _ _ =>
           by rw [h_fallingFactorial]; split_ifs <;> ring
-    rw [h_def, h_final]
-    norm_num [Finset.mul_sum _ _ _, mul_assoc, mul_comm, mul_left_comm, div_eq_mul_inv,
-        Finset.prod_eq_zero_iff, Nat.factorial_ne_zero]
+    have hfactorials : (∏ i, ((c i).factorial : ℚ)) ≠ 0 := by
+      norm_num [Finset.prod_eq_zero_iff, Nat.factorial_ne_zero]
+    rw [h_def, h_final, mul_left_comm, mul_div_cancel_left₀ _ hfactorials, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    split_ifs <;> ring
 
 /-- Multinomial expansion of $(\sum_i X_i)^m$ as a sum over weak compositions of `m`.
 Extracted from `coeff_term` to keep that proof under the 200-line limit. -/
@@ -354,10 +345,13 @@ private lemma sum_X_pow_eq_multinomial_sum (m : ℕ) :
     · apply Finset.mem_sym_iff.mpr
       exact fun i _ => Finset.mem_univ i
     · ext i
-      simp? +decide [Multiset.count_bind]
+      simp +decide only [Sym.coe_mk, Multiset.count_bind, Fin.univ_val_map, List.ofFn_succ,
+          Multiset.sum_coe, List.sum_cons]
       induction i using Fin.inductionOn
-          <;> simp_all? (config := {decide := Bool.true})
-              [Multiset.count_replicate, List.sum_ofFn]
+          <;> simp_all (config := { decide := Bool.true }) only [Multiset.count_replicate_self,
+              Multiset.count_replicate, Fin.succ_ne_zero, ↓reduceIte, List.ofFn_const,
+              List.sum_replicate, nsmul_zero, add_zero, List.sum_ofFn, Fin.succ_inj, sum_ite_eq',
+              mem_univ, Nat.add_eq_right, ite_eq_right_iff]
       exact fun h => absurd h (ne_of_lt (Fin.succ_pos _))
   case h_eq =>
     intro a _
@@ -415,8 +409,8 @@ private lemma sum_X_pow_eq_multinomial_sum (m : ℕ) :
 
 lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 1)))
     (h_sum : ∑ i, c i = m + ((k + 1).choose 2)) :
-    MvPolynomial.coeff (toFinsupp c) (
-        (∑ i : Fin (k + 1), X i) ^ m * ∏ i : Fin (k + 1), X i ^ (σ i : ℕ)) =
+    coeff (
+        (∑ i : Fin (k + 1), X i) ^ m * ∏ i : Fin (k + 1), X i ^ (σ i : ℕ)) (toFinsupp c) =
     if (∀ i, σ i ≤ c i) then (m.factorial : ℚ) / ∏ i : Fin (k + 1),
         ((c i - (σ i : ℕ)).factorial : ℚ) else 0 := by
       rw [MvPolynomial.coeff_mul]
@@ -474,7 +468,8 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
                       one_ne_zero, imp_false] at *
                   contrapose! hd'
                   ext i; replace hd' := congr_arg (fun f => f i) hd'.2; aesop
-                · simp? (config := {decide := Bool.true}) [MvPolynomial.monomial_eq]
+                · simp (config := { decide := Bool.true }) only [monomial_eq, C_1, Finsupp.prod_pow,
+                      one_mul]
                   unfold toFinsupp; aesop
               · simp +zetaDelta only [mem_filter, mem_Iic, not_and, nsmul_eq_mul] at *
                 exact fun h => False.elim <|
@@ -497,7 +492,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
               -- Since snd is a monomial in the product of X_i^( i), its support is exactly the set
               -- of indices where  i is non-zero. Therefore, (snd i) must equal ( i : ℕ).
               have h_snd_support : snd = ∑ i, Finsupp.single i (σ i : ℕ) := by
-                simp_all? (config := {decide := Bool.true}) [MvPolynomial.X_pow_eq_monomial]
+                simp_all (config := { decide := Bool.true }) only [X_pow_eq_monomial]
                 -- Since snd is a monomial in the product of X_i^( i), its support is exactly the
                 -- set of indices where  i is non-zero. Therefore, snd must be equal to the sum of
                 -- the singletons of  i.
@@ -508,13 +503,14 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
                       MvPolynomial.monomial (∑ i, Finsupp.single i (σ i : ℕ)) 1 := by
                     induction (Finset.univ : Finset (Fin (k + 1))) using Finset.induction
                     · simp_all only [prod_empty, sum_empty, monomial_zero', C_1]
-                    · simp_all only [not_false_eq_true, prod_insert, monomial_mul, mul_one,
-                          sum_insert]
+                    · simp_all only [not_false_eq_true, prod_insert, monomial_mul_monomial,
+                          mul_one, sum_insert]
                   simp_all only [coeff_monomial, ite_eq_right_iff, one_ne_zero, imp_false,
                       Decidable.not_not]
                 exact h_snd_support
               simp +decide [h_snd_support, Finsupp.single_apply]
-            simp_all? +decide [Finsupp.ext_iff, toFinsupp]
+            simp_all +decide only [toFinsupp, ne_eq, Finsupp.ext_iff, Finsupp.coe_add, Pi.add_apply,
+                Finsupp.coe_mk, Fin.val_eq_zero_iff, implies_true, and_true]
             exact fun i => eq_tsub_of_add_eq <| a i
           · contrapose!
             unfold toFinsupp
@@ -562,19 +558,18 @@ end AristotleLemmas
 
 theorem Vandermonde_coefficient_formula (c : Fin (k + 1) → ℕ) (m : ℕ)
     (h_sum : ∑ i : Fin (k + 1), c i = m + ((k + 1).choose 2)) :
-    MvPolynomial.coeff (toFinsupp c)
-      ((∑ i : Fin (k + 1), X i) ^ m *
-       ∏ i : Fin (k + 1), ∏ j : Fin (k + 1), if j < i then (X i - X j) else 1)
+    coeff ((∑ i : Fin (k + 1), X i) ^ m *
+       ∏ i : Fin (k + 1), ∏ j : Fin (k + 1), if j < i then (X i - X j) else 1) (toFinsupp c)
     = expectedValue c m := by
   -- The coefficient of $X^c$ in $P$ is the sum over $\sigma$ of $\text{sgn}(\sigma)$ times the
   -- coefficient of $X^c$ in $(\sum X_i)^m \prod_i X_i^{\sigma(i)}$.
-  have h_coeff : MvPolynomial.coeff (toFinsupp c) (
+  have h_coeff : coeff (
       (∑ i, MvPolynomial.X i) ^ m * ∏ i,
       (∏ j,
-          if j < i then (MvPolynomial.X i - MvPolynomial.X j) else 1))
+          if j < i then (MvPolynomial.X i - MvPolynomial.X j) else 1)) (toFinsupp c)
               = ∑ σ : Equiv.Perm (Fin (k + 1)), ((σ.sign : ℤ) : ℚ)
-                  * MvPolynomial.coeff (toFinsupp c) ((∑ i, MvPolynomial.X i) ^ m * ∏ i,
-                      (MvPolynomial.X i) ^ (σ i : ℕ)) := by
+                  * coeff ((∑ i, MvPolynomial.X i) ^ m * ∏ i,
+                      (MvPolynomial.X i) ^ (σ i : ℕ)) (toFinsupp c) := by
     -- The Vandermonde determinant is equal to the sum over permutations of the sign of the
     -- permutation times the product of x^((i)).
     have h_vandermonde : ∏ i : Fin (k + 1), ∏ j : Fin (k + 1),

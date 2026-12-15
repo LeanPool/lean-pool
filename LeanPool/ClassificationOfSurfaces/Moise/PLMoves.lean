@@ -3,9 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.FinitePLHomeomorph
-import LeanPool.ClassificationOfSurfaces.Moise.ConeExtension
-import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangleMove
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.FinitePLHomeomorph
+public import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangleMove
 
 /-!
 # PL certificates for the elementary Schoenflies moves
@@ -13,6 +14,8 @@ import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangleMove
 The topological homeomorphisms used by the Chapter 3 ear shelling were constructed earlier by
 barycentric repositioning.  This file records the missing PL certificates used in Chapter 5.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -444,7 +447,8 @@ theorem thinKiteAmbientHomeomorph_image (δ : ℝ) (hδ : 0 < δ) :
   have hpull : outer.symm '' thinKitePatch δ = diamondPatch := by
     rw [← houter]
     ext p
-    simp
+    simp only [Set.mem_image, exists_exists_and_eq_and, Homeomorph.symm_apply_apply,
+      exists_eq_right]
   have hmove : move '' diamondPatch = diamondPatch :=
     diamondFanAmbientHomeomorph_image
       (thinKiteSource δ) (thinKiteTarget δ)
@@ -495,7 +499,10 @@ theorem transportedThinKiteHomeomorph_image
   let thin := thinKiteAmbientHomeomorph δ hδ
   have hpull : affine.symm '' (affine '' thinKitePatch δ) = thinKitePatch δ := by
     ext p
-    simp [affine]
+    simp only [affineEquivHomeomorph_symm_apply, affineEquivHomeomorph_apply,
+      Set.mem_image,
+    exists_exists_and_eq_and, AffineEquiv.symm_apply_apply, exists_eq_right,
+      affine]
   change (fun p => affine (thin (affine.symm p))) '' (affine '' thinKitePatch δ) =
     affine '' thinKitePatch δ
   rw [← Set.image_image affine (fun p => thin (affine.symm p)),

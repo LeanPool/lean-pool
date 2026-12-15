@@ -71,8 +71,8 @@ lemma unit_inv_conj_not_neg_zeta_runity_aux (u : (𝓞 K)ˣ) [Fact (p.Prime)] (h
   let _ := IsCyclotomicExtension.Rat.isCMField (S := {p}) K ⟨p, rfl, hp⟩
   have hmap := Units.coe_map_inv (N := 𝓞 K ⧸ I) (algebraMap (𝓞 K) (𝓞 K ⧸ I))
     (unitsComplexConj K u)
-  rw [unitsMulComplexConjInv_apply, Units.val_mul, map_mul, ← MonoidHom.coe_coe, ← hmap,
-    Units.mul_inv_eq_one, Units.coe_map, MonoidHom.coe_coe]
+  rw [unitsMulComplexConjInv_apply, Units.val_mul, map_mul, ← MonoidHom.coe_ofClass, ← hmap,
+    Units.mul_inv_eq_one, Units.coe_map, MonoidHom.coe_ofClass]
   exact (RingHom.congr_fun (quotient_zero_sub_one_comp_aut hζ
     (ringOfIntegersComplexConj K).toRingEquiv.toRingHom) (u : 𝓞 K)).symm
 
@@ -92,7 +92,7 @@ theorem unit_inv_conj_not_neg_zeta_runity (u : (𝓞 K)ˣ) (n : ℕ) [Fact (p.Pr
     rw [← neg_eq_iff_eq_neg, ← map_neg, ← Units.val_pow_eq_pow_val, ← Units.val_neg, ← H]
     apply unit_inv_conj_not_neg_zeta_runity_aux hζ u hp
   let _ := Fact.mk hp
-  apply (IsCyclotomicExtension.Rat.two_not_mem_span_zeta_sub_one' _ hζ hp : (2 : 𝓞 K) ∉ I)
+  apply (IsCyclotomicExtension.Rat.two_notMem_span_zeta_sub_one' _ hζ hp : (2 : 𝓞 K) ∉ I)
   rw [← Ideal.Quotient.eq_zero_iff_mem, map_ofNat, ← one_add_one_eq_two,
     ← neg_eq_iff_add_eq_zero]
   exact hμ'.symm.trans hμ

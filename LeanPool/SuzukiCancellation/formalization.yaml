@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Cancellation-aware error bounds for the fourth-order Suzuki formula
+  description: In complete normed algebras with two-sided contractive exponentials,
+    the binary fourth-order Suzuki splitting has a global error expansion through
+    the centered septic term and an eighth-order remainder at fixed nonnegative time.
+    For skew-adjoint generators in a complete C*-algebra, the integral of the transported
+    quintic coefficient determines the leading error norm.
+  authors:
+  - Bingyu Xia
+  - Jue Xu
+  - Yue Wang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47D06
+  - 65J10
+  - 46H30
+sources:
+- title: Trotter Error Bounds in Lean 4 with a Cancellation-Aware Analysis of the
+    Fourth-Order Suzuki Formula
+  id: https://arxiv.org/abs/2611.27359
+  relationship: formalizes
+related_formalizations:
+- name: BryceT233/Foresight-Quantum-Formalization-Projects
+  id: https://github.com/BryceT233/Foresight-Quantum-Formalization-Projects
+  relationship: adapts
+  note: 'Source revision recorded on import: 40b042ff69f569bbc8d94273620ee0b59d272455.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FQFP.BCH.norm_suzukiProduct_pow_sub_septic_midpoint_le_of_skewAdjoint
+  - declaration: FQFP.BCH.isBigO_fiveStageStrangProduct_pow_sub_septic_midpoint
+  - declaration: FQFP.BCH.tendsto_nat_pow_four_mul_norm_suzukiProduct_pow_sub_exp_of_skewAdjoint
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

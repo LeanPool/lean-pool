@@ -13,8 +13,14 @@ Mathlib version: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
 To cite Aristotle, tag @Aristotle-Harmonic on GitHub PRs/issues, and add as co-author to commits:
 Co-authored-by: Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>
 -/
+module
 
-import LeanPool.KrafftSieve.Basic
+public import LeanPool.KrafftSieve.Defs
+public import LeanPool.KrafftSieve.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
 
 
 /-!
@@ -23,6 +29,8 @@ import LeanPool.KrafftSieve.Basic
 This module defines the permitted residue classes $localInterval$ and the global surviving set $A$,
 as well as the indicator function $f(x)$ for survivors in the Krafft Sieve.
 -/
+
+@[expose] public section
 
 namespace KrafftSieve
 
@@ -199,7 +207,7 @@ lemma sieve_equivalence (n : ℕ) (hn : n ≥ 1) (x : ℕ) (hx : x ∈ evalInter
       · interval_cases p <;> norm_num at * <;> omega
     apply And.intro
     · apply prime_of_no_prime_factors_lt
-      any_goals exact 6 * n + 5
+      on_goal 4 => exact 6 * n + 5
       · have h_pos : x ≥ 1 := Nat.pos_of_ne_zero (by
           rintro rfl
           have h_range : 2 * n ≤ 6 * n ^ 2 := by nlinarith
@@ -231,7 +239,7 @@ lemma sieve_equivalence (n : ℕ) (hn : n ≥ 1) (x : ℕ) (hx : x ∈ evalInter
           nlinarith [Nat.sub_add_cancel h_range]
         exact absurd hx h_not
     · apply prime_of_no_prime_factors_lt
-      any_goals exact 6 * n + 5
+      on_goal 4 => exact 6 * n + 5
       · have h_pos : x > 0 := Nat.pos_of_ne_zero (by
           rintro rfl
           have h_range : 2 * n ≤ 6 * n ^ 2 := by nlinarith

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The sharp finite-field Nikodym exponent
+  description: Proves a lower bound for Nikodym sets over arbitrary finite fields
+    and a matching exponent upper construction over sufficiently large prime fields,
+    using interpolation, algebraic degree bounds, and multiquadratic constructions.
+  authors:
+  - Ting-Wei Chao
+  - Zach Hunter
+  - Cosmin Pohoata
+  - Hung-Hsun Hans Yu
+  - Shengtong Zhang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05B25
+  - 11T99
+sources:
+- title: The sharp finite-field Nikodym exponent
+  id: https://github.com/shengtongzhang-alt/nikodym
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: shengtongzhang-alt/nikodym
+  id: https://github.com/shengtongzhang-alt/nikodym
+  relationship: adapts
+  note: 'Source revision recorded on import: 38d16dcdbaef04f6f85e5dee92905b7db2eba930.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Nikodym.card_ge_pow_sub
+  - declaration: Nikodym.exists_isNikodym_card_le
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

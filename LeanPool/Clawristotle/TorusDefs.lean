@@ -3,9 +3,14 @@ Copyright (c) 2026 Vasily Ilin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin
 -/
-import LeanPool.Clawristotle.Defs
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Torus Type Definitions and Differential Operators
@@ -14,6 +19,8 @@ Defines the 3-torus T^3 = (R/Z)^3, the projection `torusMk`, the periodic lift,
 and differential operators (`torusGradX`, `torusDivX`, `torusCurlX`) via the
 periodic lift. The `FlatTorus3` instance is assembled in `TorusInstance.lean`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Matrix Finset BigOperators Real Filter
 
@@ -191,7 +198,7 @@ theorem clairaut_fderiv {n : ℕ} (g : (Fin n → ℝ) → ℝ) (x : Fin n → �
     (i j : Fin n) (hg : ContDiff ℝ 2 g) :
     fderiv ℝ (fun y => fderiv ℝ g y (Pi.single j 1)) x (Pi.single i 1) =
     fderiv ℝ (fun y => fderiv ℝ g y (Pi.single i 1)) x (Pi.single j 1) := by
-  have hsymm := (hg.contDiffAt (x := x)).isSymmSndFDerivAt (by norm_num [minSmoothness])
+  have hsymm := (hg.contDiffAt (x := x)).isSymmSndFDerivAt (by simp)
   have hd : DifferentiableAt ℝ (fderiv ℝ g) x :=
     ((hg.contDiffAt (x := x)).fderiv_right (le_refl _)).differentiableAt one_ne_zero
   have key : ∀ v w, fderiv ℝ (fun y => fderiv ℝ g y v) x w = fderiv ℝ (fderiv ℝ g) x w v := by
@@ -249,7 +256,7 @@ theorem torus_hSpatialPos (g : Torus3 → ℝ) (hg_pos : ∀ x, 0 < g x)
     0 < ∫ x, g x := by
   have h1 : Integrable g :=
     hg_cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace g)
-  exact integral_pos_of_integrable_nonneg_nonzero hg_cont h1
+  exact integral_pos_of_integrable_nonneg_ne_zero hg_cont h1
     (fun x => le_of_lt (hg_pos x)) (ne_of_gt (hg_pos default))
 
 /-- hSpatialNonnegZero: nonneg function with zero integral is zero. -/

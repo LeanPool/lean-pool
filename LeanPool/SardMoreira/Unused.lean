@@ -3,12 +3,27 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.InvariantBasisNumber
 import LeanPool.SardMoreira.ContDiff
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # LeanPool.SardMoreira.Unused
 -/
+
+@[expose] public section
 
 open scoped Topology
 open Filter Set
@@ -40,8 +55,8 @@ def Submodule.topContinuousEquiv {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [TopologicalSpace M] :
     (⊤ : Submodule R M) ≃L[R] M where
   toLinearEquiv := topEquiv
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
+  continuous_toFun := continuous_subtype_val
+  continuous_invFun := continuous_id.subtype_mk _
 
 theorem ContinuousLinearEquiv.map_nhdsWithin_eq {R M N : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [TopologicalSpace M]
@@ -61,8 +76,11 @@ namespace Submodule
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- Linear equivalence between a product submodule and the product of submodules. -/
-def prodEquiv
+/-- Linear equivalence between a product submodule and the product of submodules.
+
+This duplicates `Submodule.prodEquiv`, which Mathlib has since acquired; it is kept under a
+primed name to avoid the clash. -/
+def prodEquiv'
     (s : Submodule R M) (t : Submodule R N) : s.prod t ≃ₗ[R] s × t :=
   { (Equiv.Set.prod (s : Set M) (t : Set N)) with
     map_add' _ _ := rfl
@@ -72,13 +90,13 @@ def prodEquiv
 theorem rank_prod_eq_lift [StrongRankCondition R] (s : Submodule R M) (t : Submodule R N)
     [Module.Free R s] [Module.Free R t] :
     Module.rank R (s.prod t) = (Module.rank R s).lift + (Module.rank R t).lift := by
-  simp [(s.prodEquiv t).rank_eq]
+  simp [(s.prodEquiv' t).rank_eq]
 
 @[simp]
 theorem finrank_prod [StrongRankCondition R] (s : Submodule R M) (t : Submodule R N)
     [Module.Free R s] [Module.Free R t] [Module.Finite R s] [Module.Finite R t] :
     Module.finrank R (s.prod t) = Module.finrank R s + Module.finrank R t := by
-  simp [(s.prodEquiv t).finrank_eq]
+  simp [(s.prodEquiv' t).finrank_eq]
 
 end Submodule
 
@@ -125,8 +143,8 @@ theorem iteratedFDerivWithin_comp_of_eventually
     with ⟨u, ⟨hau, hu⟩, hus, hfu, hgu⟩
   refine .symm <| (hgu.comp hfu (mapsTo_image _ _)).eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl
     hu (mem_of_mem_nhdsWithin ha hau) |>.trans ?_
-  refine iteratedFDerivWithin_congr_set (hus.eventuallyLE.antisymm ?_) _
-  exact set_eventuallyLE_iff_mem_inf_principal.mpr hau
+  refine iteratedFDerivWithin_congr_set (hus.eventuallySubset.antisymm ?_) _
+  exact eventuallySubset_iff_mem_inf_principal.mpr hau
 
 end ContDiff
 
@@ -169,7 +187,8 @@ theorem length_eq_one_iff (hn : n ≠ 0) : c.length = 1 ↔ c = single n hn := b
     rw [funext_iff, Fin.forall_fin_one]
     simpa using hsum
   obtain rfl : emb = fun _ ↦ id := by
-    rw [funext_iff, Fin.forall_fin_one, ← (emb_strictMono 0).range_inj strictMono_id]
+    rw [funext_iff, Fin.forall_fin_one,
+      ← (emb_strictMono 0).range_inj_of_wellFoundedLT strictMono_id]
     simpa [eq_univ_iff_forall, Fin.exists_fin_one] using cover
   rfl
 

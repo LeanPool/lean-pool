@@ -3,10 +3,13 @@ Copyright (c) 2026 Kalle Kytölä. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kalle Kytölä
 -/
-import Mathlib.Data.Sign.Defs
-import LeanPool.VirasoroProject.LieAlgebraModuleUEA
-import LeanPool.VirasoroProject.ToMathlib.LinearAlgebra.Basis.FinsumRepr
-import LeanPool.VirasoroProject.VermaModule
+module
+
+public import Mathlib.Basic.Sign.Defs
+public import LeanPool.VirasoroProject.LieAlgebraModuleUEA
+public import LeanPool.VirasoroProject.ToMathlib.LinearAlgebra.Basis.FinsumRepr
+public import LeanPool.VirasoroProject.VermaModule
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Verma modules for Lie algebras with triangular decomposition
@@ -56,6 +59,8 @@ Verma module, Lie algebra, representation
 
 -/
 
+@[expose] public section
+
 namespace VirasoroProject
 
 section
@@ -77,7 +82,7 @@ namespace TriangularDecomposition
 
 variable {𝕜 𝓰} in
 /-- The triangular decomposition induced by a basis and a partition of the basis indices. -/
-def ofBasis {ι : Type*} [Nontrivial 𝕜] [IsCancelMulZero 𝕜] [Module.IsTorsionFree 𝕜 𝓰]
+noncomputable def ofBasis {ι : Type*} [Nontrivial 𝕜] [IsCancelMulZero 𝕜] [Module.IsTorsionFree 𝕜 𝓰]
     (B : Basis ι 𝕜 𝓰) (Bp : SignType → Set ι)
     (Bp_disj : Pairwise (fun ε₁ ε₂ ↦ Disjoint (Bp ε₁) (Bp ε₂)))
     (Bp_cover : ⋃ ε, Bp ε = Set.univ) :

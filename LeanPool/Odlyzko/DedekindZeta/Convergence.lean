@@ -6,8 +6,8 @@ Authors: The FLT Project
 module
 
 public import LeanPool.Odlyzko.DedekindZeta.Coefficients
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-public import Mathlib.NumberTheory.LSeries.SumCoeff
+
+import Mathlib.Algebra.BigOperators.Ring.Nat
 
 /-! TODO: Add doc-string. -/
 
@@ -38,7 +38,7 @@ theorem tendsto_sum_idealNormCount_div :
       simp [Ideal.absNorm_eq_zero_iff],
     Finset.sum_Ioc_add_eq_sum_Icc n.zero_le,
     ← Finset.card_preimage_eq_sum_card_image_eq
-      (fun k _ ↦ Ideal.finite_setOfPred_absNorm_eq k)]
+      (fun k _ ↦ Ring.HasFiniteQuotients.finite_absNorm_eq k)]
   simp [Set.coe_eq_subtype]
 
 theorem lSeriesSummable_idealNormCount {s : ℂ} (hs : 1 < s.re) :

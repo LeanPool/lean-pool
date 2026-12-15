@@ -3,15 +3,27 @@ Copyright (c) 2026 Sven Manthe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sven Manthe
 -/
+module
 
-import LeanPool.AFormalizationOfBorelDeterminacyInLean.Tree.Trees
-import LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Player
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Tree.Trees
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Player
+public import Mathlib.Order.BourbakiWitt
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.General
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.Meta
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.ApplyFun
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Strategies
 
 Auxiliary declarations for the Borel determinacy formalization.
 -/
+
+@[expose] public section
 
 
 namespace GaleStewartGame
@@ -86,7 +98,7 @@ lemma subtree_induction {S S' : PreStrategy T p} {x} (h : x ∈ S.subtree)
 
 /-- restrict a `PreStrategy` to a subtree of the game tree -/
 def restrictTree (rto : tree A) (hr : rto ≤ T) :
-  PreStrategy rto p := fun x hx a ↦ S ⟨x.val, hr x.prop⟩ hx ⟨a.val, hr a.prop⟩
+  PreStrategy rto p := fun x hx ↦ {a | ⟨a.val, hr a.prop⟩ ∈ S ⟨x.val, hr x.prop⟩ hx}
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
 abbrev restrict (rto : PreStrategy T p.swap) :
   PreStrategy rto.subtree p := S.restrictTree rto.subtree rto.subtree_sub

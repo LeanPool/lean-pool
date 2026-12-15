@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Polynomial ABC (Mason–Stothers) and its corollaries
+  description: Formalizes the Mason–Stothers theorem (the polynomial ABC theorem)
+    and derives the polynomial Fermat's Last Theorem, the Fermat–Catalan inequality,
+    Davenport's theorem, and a no-parametrization corollary.
+  authors:
+  - Seewoo Lee
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11C08
+  - 12E05
+sources:
+- title: Formalization of Polynomial ABC and FLT
+  id: https://arxiv.org/abs/2408.15180
+  relationship: formalizes
+related_formalizations:
+- name: seewoo5/lean-poly-abc
+  id: https://github.com/seewoo5/lean-poly-abc
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPolyABC.Polynomial.abc
+  - declaration: LeanPolyABC.Polynomial.flt
+  - declaration: LeanPolyABC.Polynomial.flt_catalan
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

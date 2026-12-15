@@ -3,9 +3,17 @@ Copyright (c) 2026 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan
 -/
+module
 
-import Mathlib.FieldTheory.Finite.Basic
-import LeanPool.Redhill.Common.VWPair
+public import LeanPool.Redhill.Common.VWPair
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.Zify
 
 /-!
 # Definitions for the general case
@@ -15,6 +23,8 @@ for sufficiently large `h`.
 
 The lower bound `s` for `primeChain` in `U` was originally `200 * Y F ^ 6`.
 -/
+
+@[expose] public section
 
 
 namespace GeneralCase
@@ -113,7 +123,7 @@ lemma le_Y_of_mem_F : f ≤ Y F :=
     _ ≤ (F.erase 0).prod id := by
       obtain rfl | f0 := eq_or_ne f 0
       · simp
-      · exact single_le_prod' (f := id) (by grind) (by simp_all)
+      · exact single_le_prod (f := id) (by grind) (by simp_all)
     _ ≤ _ := by grind [Y]
 
 lemma lt_primeChain_of_mem_F : f < primeChain (100 * Y F ^ 6) n :=

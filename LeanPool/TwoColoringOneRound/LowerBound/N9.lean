@@ -3,21 +3,23 @@ Copyright (c) 2026 Jukka Suomela. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jukka Suomela
 -/
+module
 
+public import Mathlib.Data.Nat.Cast.Prod
+
+public import LeanPool.TwoColoringOneRound.LowerBound.Defs
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Data.Fintype.Prod
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Fintype.CardEmbedding
+import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Polyrith
-import LeanPool.TwoColoringOneRound.LowerBound.Defs
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 ## Warm-up: `n = 9` gives `> 20%`
@@ -30,6 +32,8 @@ This file proves a small “warm-up” theorem matching the report:
 
 All proofs are kernel-checked (no `native_decide`).
 -/
+
+@[expose] public section
 
 namespace Distributed2Coloring.LowerBound
 
@@ -165,7 +169,7 @@ noncomputable instance (f : Coloring9) : Fintype (CycleMonoPairs f) := by
 noncomputable def edgeEmb (e : Edge n) : Emb4 := ⟨e.1, e.2⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev Extra (e : Edge n) : Set Sym9 := (Set.range (edgeEmb e))ᶜ
+noncomputable abbrev Extra (e : Edge n) : Set Sym9 := (Set.range (edgeEmb e))ᶜ
 
 noncomputable instance (e : Edge n) : Fintype (Extra e) := by
   classical
@@ -205,7 +209,8 @@ noncomputable def cyclePairToEdgeExtraK : CyclePairs → EdgeExtraK
         exact idx4_ne_remIndex k i hIdx
       ⟨(e, (r, k)), hr⟩
 
-private def choice (k : Fin 5) : Fin 5 → Option (Fin 4) :=
+/-- The five explicit partial choices used in the nine-symbol lower bound. -/
+def choice (k : Fin 5) : Fin 5 → Option (Fin 4) :=
   match k.1 with
   | 0 =>
       fun i =>

@@ -3,17 +3,23 @@ Copyright (c) 2026 Rémy Degenne, Peter Pfaffelhuber. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rémy Degenne, Peter Pfaffelhuber
 -/
+module
 
+public import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
+public import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
+public import Mathlib.MeasureTheory.Constructions.ClosedCompactCylinders
+public import Mathlib.MeasureTheory.Measure.Regular
+public import Mathlib.Topology.MetricSpace.Polish
 import LeanPool.OSforGFF.KolmogorovExtension4.RegularContent
-import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
-import Mathlib.MeasureTheory.Measure.RegularityCompacts
-import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
+public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 
 /-!
 # Kolmogorov Extension
 
 Auxiliary statements for constructing measures from projective finite-dimensional marginals.
 -/
+
+@[expose] public section
 
 open Set
 
@@ -35,7 +41,7 @@ theorem exists_compact
     ∃ K, IsCompact K ∧ IsClosed K ∧ K ⊆ A ∧ P J (A \ K) ≤ ε := by
   by_cases hPA : P J A = 0
   · refine ⟨∅, isCompact_empty, isClosed_empty, empty_subset _, ?_⟩
-    simp_all
+    simp_all only [sdiff_empty, zero_le]
   have h : P J A - ε < P J A := ENNReal.sub_lt_self (measure_ne_top _ _) hPA hε.ne'
   obtain ⟨K, hKA, ⟨hK_compact, hK_closed⟩, h_lt⟩ := hP_inner J hA (P J A - ε) h
   refine ⟨K, hK_compact, hK_closed, hKA, ?_⟩
@@ -84,7 +90,7 @@ theorem projectiveFamilyContent_sigma_additive_of_innerRegular (hP : IsProjectiv
     (h_disj : Pairwise (Function.onFun Disjoint f)) :
     projectiveFamilyContent hP (⋃ i, f i) = ∑' i, projectiveFamilyContent hP (f i) :=
   addContent_iUnion_eq_sum_of_regular isSetRing_measurableCylinders (projectiveFamilyContent hP)
-    (fun _ _ ↦ projectiveFamilyContent_ne_top hP) isCompactSystem_closedCompactCylinders
+    (fun _ _ ↦ projectiveFamilyContent_ne_top hP) _root_.isCompactSystem_closedCompactCylinders
     (fun _ ↦ mem_measurableCylinders_of_mem_closedCompactCylinders)
     (fun _ ↦ innerRegular_projectiveFamilyContent hP hP_inner) hf hf_Union h_disj
 

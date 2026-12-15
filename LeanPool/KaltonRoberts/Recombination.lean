@@ -12,7 +12,16 @@ from the companion paper.
 
 **Reference**: Lemma 3.2 in Section 3 of the companion paper.
 -/
-import LeanPool.KaltonRoberts.Defs
+module
+
+public import LeanPool.KaltonRoberts.Defs
+public import Mathlib.CategoryTheory.Category.Basic
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Combinatorics.Hall.Basic
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # One-sided recombination
@@ -20,6 +29,8 @@ import LeanPool.KaltonRoberts.Defs
 Witness-level one-sided recombination theorem for approximate additive
 functions.
 -/
+
+@[expose] public section
 
 namespace KaltonRoberts
 
@@ -309,9 +320,18 @@ lemma targetSet_freq_source_count_bound
     (b := (Finset.image (fun v : sourceVertices C i =>
       perItemMatch edge C threshold hexp hfreq i v) Finset.univ).card)
     (Finset.card_le_card ?_) ?_
-  · intro w hw; simp_all +decide [ targetSet ];
-    obtain ⟨ a, b, hw ⟩ := hw; split_ifs at hw <;> simp_all +decide [ edgePiece ];
-    grind +suggestions;
+  · intro w hw
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, targetSet,
+      Finset.mem_biUnion] at hw
+    obtain ⟨⟨a, e⟩, -, hw⟩ := hw
+    split_ifs at hw with hedge
+    · simp only [edgePiece, Finset.mem_filter] at hw
+      obtain ⟨-, hi, hlabel⟩ := hw
+      refine Finset.mem_image.mpr
+        ⟨⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ a, hi⟩⟩, Finset.mem_univ _, ?_⟩
+      rw [← assignLabel_spec edge C threshold hexp hfreq a i hi, hlabel]
+      exact hedge
+    · simp at hw
   · exact Finset.card_image_le.trans ( by simp +decide )
 
 /-

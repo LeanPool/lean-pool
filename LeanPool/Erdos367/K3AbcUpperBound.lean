@@ -3,20 +3,11 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
-import Mathlib.Algebra.Order.Ring.Nat
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Factorization.Defs
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Convert
-import Mathlib.Tactic.GCongr
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Erdős Problem #367 (k = 3 case), conditional on abc
@@ -29,6 +20,8 @@ We formalize:
   5. The abc conjecture (as a hypothesis)
   6. The main theorem:  B₂(n) · B₂(n+1) · B₂(n+2) ≤ C'_ε · n^{2+ε}
 -/
+
+@[expose] public section
 
 open Finset BigOperators Nat
 
@@ -85,14 +78,13 @@ theorem lemma_star (m : ℕ) (hm : 0 < m) :
       (Nat.primeFactors m).prod
           (fun p => p ^ 2 * if 2 ≤ m.factorization p then p ^ m.factorization p else 1) ≤
         (Nat.primeFactors m).prod (fun p => p ^ (2 * m.factorization p)) := by
-    refine Finset.prod_le_prod' ?_
+    refine Finset.prod_le_prod ?_
     intro p hp
     split_ifs with h_factorization
     · rw [← pow_add]
       exact Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hp).one_lt.le (by
         nlinarith)
     · interval_cases _ : m.factorization p <;> simp_all +decide [Nat.pow_succ']
-      simp_all +decide [ Nat.factorization_eq_zero_iff ];
   -- By definition of $rad$ and $powerfulPart$, we can rewrite the left-hand side of the inequality.
   simp only [Nat.rad, Nat.powerfulPart, ge_iff_le] at *
   convert h_term_by_term using 1
@@ -195,7 +187,7 @@ theorem integer_core_ineq (habc : ABCConjecture) (ε : ℝ) (hε : 0 < ε) :
   have h_rad_mul' :
       Nat.rad (n * ((n + 2) * (n + 1) ^ 2)) ≤
         Nat.rad n * (Nat.rad (n + 1) * Nat.rad (n + 2)) := by
-    convert h_rad_mul using 1 <;> ring
+    convert h_rad_mul using 1 <;> ring_nf
   exact_mod_cast h_rad_mul'
 
 /-! ## Helper: product of three LEMMA STAR instances (pure ℕ) -/
@@ -288,10 +280,10 @@ theorem real_analytic_rearrangement (habc : ABCConjecture) (ε : ℝ) (hε : 0 <
           (show 0 ≤ (1 + ε / 4) / 2 by positivity)
         using 1
       · rw [← Real.rpow_natCast _ 2, ← Real.rpow_mul (by positivity)]
-        ring
+        ring_nf
       · rw [Real.div_rpow (by positivity) (by positivity), ← Real.rpow_natCast,
           ← Real.rpow_mul (by positivity)]
-        ring
+        ring_nf
     rw [le_div_iff₀] at *
     · norm_cast at *
       simp_all +decide only [cast_mul, cast_pow, cast_add, cast_one, cast_ofNat]
@@ -305,8 +297,8 @@ theorem real_analytic_rearrangement (habc : ABCConjecture) (ε : ℝ) (hε : 0 <
               positivity)
             ((1 + ε / 4) / 2))
         using 1
-      · ring
-      · ring
+      · ring_nf
+      · ring_nf
     · exact
         Real.rpow_pos_of_pos h_powerful_pos_real _
     · positivity
@@ -369,11 +361,11 @@ theorem real_analytic_rearrangement (habc : ABCConjecture) (ε : ℝ) (hε : 0 <
           (Real.rpow_le_rpow (by positivity) h_bound_simplified (by positivity))
     convert this using 1
     rw [Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_mul (by positivity)]
-    ring
+    ring_nf
     rw [Real.mul_rpow (by positivity) (by positivity),
       Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_mul (by positivity),
       ← Real.rpow_mul (by positivity)]
-    ring
+    ring_nf
   refine
     ⟨(C₁ * 27 ^ (1 + ε / 4)) ^ (2 / (1 + ε / 4)), by positivity, fun n hn => ?_⟩
   exact

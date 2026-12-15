@@ -3,13 +3,20 @@ Copyright (c) 2026 Vincent Beffara. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vincent Beffara
 -/
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import LeanPool.RiemannMappingTheorem.Cindex
 
 /-!
 # LeanPool.RiemannMappingTheorem.ToMathlib
 -/
+
+@[expose] public section
 
 open intervalIntegral Real MeasureTheory Filter Topology Set Metric Interval
 
@@ -50,7 +57,7 @@ lemma has_deriv_at_integral_of_continuous_of_lip
   have h5 : Integrable (fun _ => C) μ := integrable_const _
   have h6 : ∀ᵐ t ∂μ, HasDerivAt (fun z => φ z t) (ψ t) z₀ :=
     (ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall φ_der)
-  exact (hasDerivAt_integral_of_dominated_loc_of_lip (Metric.ball_mem_nhds z₀ δ_pos)
+  exact (_root_.hasDerivAt_integral_of_dominated_loc_of_lip (Metric.ball_mem_nhds z₀ δ_pos)
     h1 h2 h3 h4 h5 h6).2
 
 section uIoo

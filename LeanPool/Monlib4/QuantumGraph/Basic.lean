@@ -3,18 +3,22 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import LeanPool.Monlib4.LinearAlgebra.QuantumSet.SchurMul
-import LeanPool.Monlib4.LinearAlgebra.QuantumSet.Symm
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.Lemmas
-import LeanPool.Monlib4.LinearAlgebra.Ips.MinimalProj
-import LeanPool.Monlib4.LinearAlgebra.PosMapIsReal
-import LeanPool.Monlib4.LinearAlgebra.MyBimodule
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.Submodule
-import LeanPool.Monlib4.LinearAlgebra.QuantumSet.PhiMap
-import LeanPool.Monlib4.LinearAlgebra.Ips.Functional
-import LeanPool.Monlib4.LinearAlgebra.QuantumSet.TensorProduct
-import Mathlib.LinearAlgebra.TensorProduct.Opposite
+module
+
+public import LeanPool.Monlib4.LinearAlgebra.QuantumSet.SchurMul
+public import LeanPool.Monlib4.LinearAlgebra.QuantumSet.Symm
+public import LeanPool.Monlib4.LinearAlgebra.Ips.MinimalProj
+public import LeanPool.Monlib4.LinearAlgebra.QuantumSet.PhiMap
+public import LeanPool.Monlib4.LinearAlgebra.Ips.Functional
+public import LeanPool.Monlib4.LinearAlgebra.QuantumSet.TensorProduct
+public import Mathlib.LinearAlgebra.TensorProduct.Opposite
+public import LeanPool.Monlib4.LinearAlgebra.TensorProduct.FiniteDimensional
+import LeanPool.Monlib4.LinearAlgebra.End
+import LeanPool.Monlib4.LinearAlgebra.Ips.Basic
+import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
 import LeanPool.Monlib4.LinearAlgebra.QuantumSet.Subset
+import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
+import LeanPool.Monlib4.Preq.Finset
 
 /-!
 # LeanPool.Monlib4.QuantumGraph.Basic
@@ -22,11 +26,13 @@ import LeanPool.Monlib4.LinearAlgebra.QuantumSet.Subset
 Imported Lean Pool material for `LeanPool.Monlib4.QuantumGraph.Basic`.
 -/
 
+@[expose] public section
+
 local notation x " ⊗ₘ " y => TensorProduct.map x y
 
 instance FiniteDimensional.innerProductSpace.complete {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] : CompleteSpace E :=
-  FiniteDimensional.complete ℂ E
+  FiniteDimensional.completeSpace ℂ E
 
 theorem symmMap_apply_schurMul {A B : Type*} [starAlgebra A] [starAlgebra B]
     [hA : QuantumSet A] [QuantumSet B] (f g : A →ₗ[ℂ] B) :
@@ -200,7 +206,7 @@ theorem QuantumSet.comm_op_modAut_map_comul_one_eq_Psi (r : ℝ) (f : A →ₗ[�
       (Psi 0 (k A + 1 - r) f))) := ?_
     _ = Psi 0 (k A + 1 - r) f := ?_
   · rw [← tenSwap_lTensor_comul_one_eq_Psi, tenSwap_apply_tenSwap]
-    simp_all
+    simp_all only [LinearEquiv.comp_coe, LinearMap.map_lTensor, LinearEquiv.symm_comp_assoc]
   · congr 1
     simp_rw [AlgEquiv.op_toLinearMap, tenSwap_apply_lTensor,
       ← LinearMap.comp_apply,
@@ -218,7 +224,10 @@ theorem QuantumSet.comm_op_modAut_map_comul_one_eq_Psi (r : ℝ) (f : A →ₗ[�
     nth_rw 2 [← LinearMap.id_apply (R := ℂ) x]
     revert x
     rw [← LinearMap.ext_iff, TensorProduct.ext_iff']
-    simp_all
+    simp_all only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      LinearEquiv.trans_apply, TensorProduct.comm_tmul, LinearEquiv.TensorProduct.map_apply,
+      TensorProduct.map_tmul, unop_apply, op_apply, MulOpposite.op_unop, MulOpposite.unop_op,
+      LinearMap.id_coe, id_eq, implies_true]
 
 open scoped TensorProduct
 
@@ -291,7 +300,9 @@ theorem real_Upsilon_toBimodule {f : A →ₗ[ℂ] B} (gns₁ : hA.k = 0)
       LinearEquiv.lTensor_tmul, rmulMapLmul_apply,
       rmul_adjoint, QuantumSet.modAut_star, QuantumSet.modAut_apply_modAut,
       lmul_adjoint,]
-    simp_all
+    simp_all only [zero_add, mul_zero, neg_zero, zero_sub, neg_neg, neg_add_cancel,
+      starAlgebra.modAut_zero, star_star, AlgEquiv.one_apply, LinearEquiv.coe_coe, unop_apply,
+      MulOpposite.unop_op, op_apply, MulOpposite.op_star, MulOpposite.unop_star]
   obtain ⟨α, β, rfl⟩ := LinearMap.exists_sum_rankOne f
   simp only [map_sum, LinearMap.real_sum, Submodule.coe_sum, this]
 
@@ -350,7 +361,7 @@ theorem QuantumSet.innerOne_map_one_isReal_ofReal
   simp_rw [Coalgebra.inner_eq_counit']
   nth_rw 1 [← star_one]
   rw [hf, QuantumSet.counit_isReal]
-  simp
+  simp only [RCLike.star_def, RingHomCompTriple.comp_apply, RingHom.id_apply]
 /-- The star-algebra structure transported to the opposite algebra. -/
 @[reducible]
 noncomputable def starAlgebra.mulOpposite {A : Type*} [starAlgebra A] :
@@ -661,7 +672,9 @@ theorem orthogonalProjection_submoduleMap_isometry {E E' :
       ∘ₗ (orthogonalProjection' U).toLinearMap
       ∘ₗ f.symm.toLinearMap := by
   let f' : E ≃ₗᵢ[ℂ] E' := ⟨f, (isometry_iff_norm _).mp hf⟩
-  simpa using orthogonalProjection_submoduleMap f'
+  simpa only [orthogonalProjection'_eq, ContinuousLinearMap.toLinearMap_comp,
+    Submodule.toLinearMap_subtypeL, LinearIsometryEquiv.toLinearEquiv_symm] using
+    orthogonalProjection_submoduleMap f'
 
 instance
    StarAlgEquivClass.instLinearMapClass
@@ -718,7 +731,7 @@ instance QuantumGraph.Real.upsilonSubmodule.hasOrthogonalProjection {f : A →�
     (gns : hA.k = 0) (hf : QuantumGraph.Real A f) :
     (upsilonSubmodule gns hf).HasOrthogonalProjection := by
   let : CompleteSpace (upsilonSubmodule gns hf) :=
-    FiniteDimensional.complete ℂ (upsilonSubmodule gns hf)
+    FiniteDimensional.completeSpace ℂ (upsilonSubmodule gns hf)
   infer_instance
 
 theorem QuantumGraph.Real.upsilonOrthogonalProjection {f : A →ₗ[ℂ] A}
@@ -1013,7 +1026,12 @@ theorem Upsilon_apply_comp {C D : Type*} [starAlgebra C] [QuantumSet C]
     rw [← LinearMap.comp_apply, ← LinearMap.comp_apply]
     congr
     rw [TensorProduct.ext_iff']
-    simp_all
+    simp_all only [LinearEquiv.coe_coe, symmMap_symm_apply, LinearEquiv.coe_lTensor,
+      LinearMap.map_comp_lTensor, LinearMap.coe_comp, Function.comp_apply,
+      LinearEquiv.TensorProduct.map_apply, TensorProduct.map_tmul, unop_apply, op_apply,
+      LinearMap.real_apply, MulOpposite.coe_opLinearEquiv_symm, MulOpposite.unop_op,
+      LinearMap.op_apply, MulOpposite.op_star, MulOpposite.unop_star, LinearMap.lTensor_tmul,
+      implies_true]
   · simp only [starAlgebra.modAut_zero, AlgEquiv.one_toLinearMap]; rfl
   · rw [hcd] at h; exact h
 
@@ -1028,10 +1046,7 @@ theorem TensorProduct.toIsBimoduleMap_comp
     (AlgEquiv.TensorProduct.map f g).toLinearMap
       ∘ₗ (TensorProduct.toIsBimoduleMap x).1
       ∘ₗ (AlgEquiv.TensorProduct.map f.symm g.symm).toLinearMap := by
-  induction x using TensorProduct.induction_on with
-  | zero =>
-    simp only [map_zero, ZeroMemClass.coe_zero, AlgEquiv.TensorProduct.map_toLinearMap,
-    LinearMap.zero_comp, LinearMap.comp_zero]
+  induction x with
   | tmul _ _ =>
     rw [TensorProduct.toIsBimoduleMap_apply_coe, AlgEquiv.TensorProduct.map_tmul, rmulMapLmul_apply,
       TensorProduct.ext_iff']
@@ -1089,7 +1104,7 @@ theorem PhiMap_rankOne (x y : B) :
 
 theorem LinearMap.real_zero :
   LinearMap.real (0 : B →ₗ[ℂ] B) = 0 :=
-by ext; simp only [real_apply, zero_apply, star_zero]
+by ext; simp only [real_apply, LinearMap.zero_apply, star_zero]
 
 theorem lTensor_counit_PhiMap_rTensor_algebraLinearMap (x : B →ₗ[ℂ] B) :
   (modAut (-k B)).toLinearMap

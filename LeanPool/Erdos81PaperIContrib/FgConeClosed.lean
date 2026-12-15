@@ -3,13 +3,14 @@ Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Juan Pablo Traverso Gianini
 -/
+module
 
-import Mathlib.Analysis.Convex.Cone.Dual
-import Mathlib.Geometry.Convex.Cone.Simplicial
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+public import Mathlib.Geometry.Convex.Cone.Simplicial
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 
@@ -34,6 +35,8 @@ inner product; they are ported here to an arbitrary real normed space `E`
 (`[NormedAddCommGroup E] [NormedSpace ℝ E]`), which is the natural Mathlib generality.
 
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -99,7 +102,9 @@ lemma conic_caratheodory {R M : Type*} [Field R] [LinearOrder R] [IsStrictOrdere
         (∑ k ∈ s, d k • v k = ∑ k, c k • v k)) ∧
       ∀ t : Finset κ, (∃ d : κ → R, (∀ k, 0 ≤ d k) ∧ (∀ k ∉ t, d k = 0) ∧
         (∑ k ∈ t, d k • v k = ∑ k, c k • v k)) → s.card ≤ t.card := by
-    apply_rules [Set.exists_min_image]
+    apply Set.exists_min_image
+      {s : Finset κ | ∃ d : κ → R, (∀ k, 0 ≤ d k) ∧ (∀ k ∉ s, d k = 0) ∧
+        ∑ k ∈ s, d k • v k = ∑ k, c k • v k} Finset.card
     · exact Set.toFinite _
     · exact ⟨Finset.univ, ⟨c, hc, fun k hk => False.elim <| hk <| Finset.mem_univ _, by
         simp⟩⟩

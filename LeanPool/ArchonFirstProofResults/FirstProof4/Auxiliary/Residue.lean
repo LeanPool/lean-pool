@@ -3,7 +3,13 @@ Copyright (c) 2026 FrenzyMath. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: FrenzyMath
 -/
-import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.PhiN
+module
+
+public import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.PhiN
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Second Derivative, Residue Formula, and Linearity
@@ -21,6 +27,8 @@ linearity of polyBoxPlus in its first argument.
 - `polyBoxPlus_sum`: polyBoxPlus is additive in the first argument
 - `sum_lagrangeBasis_boxPlus_eq_deriv`: ∑ⱼ (ℓⱼ ⊞ rq) = r' (equation 2.18)
 -/
+
+@[expose] public section
 
 open Polynomial BigOperators Nat
 
@@ -196,7 +204,8 @@ lemma rPoly_monic (n : ℕ) (hn : 2 ≤ n) (p : ℝ[X]) (hp : p.Monic) (hdeg : p
     (rPoly n p).Monic := by
   unfold Monic rPoly
   have h1n_ne : (1 : ℝ) / (n : ℝ) ≠ 0 := by positivity
-  rw [Polynomial.leadingCoeff, natDegree_smul p.derivative h1n_ne, coeff_smul,
+  rw [Polynomial.leadingCoeff, natDegree_smul p.derivative h1n_ne,
+    AddMonoidAlgebra.coeff_smul_apply,
     smul_eq_mul, coeff_derivative]
   have hnd : p.derivative.natDegree = n - 1 := by
     simp_all
@@ -622,7 +631,7 @@ lemma polyBoxPlus_derivative_left (m : ℕ) (p q : ℝ[X])
       (eTransform m (fun k ↦ polyToCoeffs (coeffsToPoly c m).derivative m k)).coeff k :=
     congr_arg (·.coeff k) hE_eq
   rw [coeff_eTransform, coeff_eTransform, ite_eq_left hk, ite_eq_left hk] at h1
-  exact (div_left_inj' (descFactorial_ne_zero_real m k hk)).mp h1
+  exact (div_left_inj₀ (descFactorial_ne_zero_real m k hk)).mp h1
 
 /-- The identity `∑_j (lagrangeBasis rp (critPtsP j) ⊞_m rq) = r.derivative`
     (equation 2.18 from the informal proof). This is the key identity for row sums.

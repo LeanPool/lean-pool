@@ -3,9 +3,10 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import LeanPool.FormalLearningTheory.Basic
-import LeanPool.FormalLearningTheory.Data
-import LeanPool.FormalLearningTheory.Learner.Core
+module
+
+public import LeanPool.FormalLearningTheory.Data
+public import LeanPool.FormalLearningTheory.Learner.Core
 
 /-!
 # Gold-Style Success Criteria (Identification in the Limit)
@@ -18,6 +19,8 @@ All share the quantifier pattern:
 
 The variation is in what "..." requires.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -44,8 +47,9 @@ def BCLearnable (X : Type u) (C : ConceptClass X Bool) : Prop :=
         ∃ (t₀ : ℕ), ∀ (t : ℕ), t ≥ t₀ →
           ∀ (x : X), (L.conjecture (dataUpTo T.toDataStream t)) x = c x
 
-/-- Finite learning: EX-learning where the learner makes at most finitely many
-    mind changes and eventually outputs a CORRECT hypothesis. Stronger than EX. -/
+/-- The learner eventually gives the correct conjecture and all subsequent
+    conjectures agree with it. This criterion is equivalent to `EXLearnable`:
+    once every conjecture equals the target, they all agree. -/
 def FiniteLearnable (X : Type u) (C : ConceptClass X Bool) : Prop :=
   ∃ (L : GoldLearner X Bool),
     ∀ (c : Concept X Bool), c ∈ C →

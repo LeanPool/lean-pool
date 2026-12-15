@@ -3,10 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.LinearAlgebra.AffineSpace.Combination
+module
+
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+public import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
 import Mathlib.Order.Fin.Finset
 
 /-!
@@ -16,6 +17,8 @@ Moise Chapter 2 cuts a polygonal region by the finitely many lines containing it
 file develops that construction from its local primitive: when an affine functional has opposite
 signs at the endpoints of an edge, its zero gives the new subdivision vertex on that edge.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -243,7 +246,7 @@ theorem convexHull_inter_of_affine_separation (s t u : Finset Plane)
     rw [← htzero]
     apply Finset.filter_congr
     intro x hx
-    simp [g]
+    simp only [FunLike.coe_neg, Pi.neg_apply, neg_eq_zero, g]
   have hsface := convexHull_inter_affine_zero_of_nonneg s f hs
   rw [hszero] at hsface
   have htface := convexHull_inter_affine_zero_of_nonneg t g hg
@@ -472,7 +475,7 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
       · intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
-          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, AffineMap.coe_neg,
+          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, FunLike.coe_neg,
             Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero, zero_sub, neg_neg,
             Matrix.cons_val, sub_self, neg_zero, Std.le_refl, zero_add, neg_sub, sub_nonneg] <;>
           (try field_simp) <;> nlinarith
@@ -480,15 +483,15 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
           simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_one,
-            Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, tsub_le_iff_right,
             zero_add, Matrix.cons_val, mul_one, sub_self, neg_zero, Std.le_refl] <;>
-          (try field_simp) <;> nlinarith
+          field_simp <;> nlinarith
       · intro x hx
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, Fin.reduceEq,
             Finset.mem_singleton, or_self, or_false, referenceSplitPosition, Matrix.cons_val_zero,
-            AffineMap.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
+            FunLike.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
             zero_sub, neg_neg, one_ne_zero, not_false_eq_true, Finset.inter_insert_of_notMem,
             or_true, Finset.inter_singleton_of_mem, iff_false, Fin.mk_one, Fin.reduceFinMk,
             Matrix.cons_val, sub_self, neg_zero, zero_add, neg_sub] at hx ⊢ <;>
@@ -497,12 +500,12 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, zero_ne_one, Fin.reduceEq,
             Finset.mem_singleton, or_self, Fin.mk_one, or_false, referenceSplitPosition,
-            Matrix.cons_val_one, Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_one, Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, one_ne_zero,
             not_false_eq_true, Finset.inter_insert_of_notMem, or_true,
             Finset.inter_singleton_of_mem, iff_false, Fin.reduceFinMk, Matrix.cons_val, mul_one,
             zero_add, sub_self, neg_zero] at hx ⊢ <;>
-          (try field_simp) <;> nlinarith
+          field_simp <;> nlinarith
     · apply convexHull_image_inter_of_affine_separation _
         (referenceSplitPosition_injective ha0 ha1 hb0 hb1) _ _ (-referenceOuterAffine a b)
       · intro x hx
@@ -512,11 +515,11 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
       · intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
-          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val, AffineMap.coe_neg,
+          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val, FunLike.coe_neg,
             Pi.neg_apply, referenceOuterAffine_planePoint, mul_zero, mul_one, zero_add, neg_sub,
             tsub_le_iff_right, ne_eq, ha0.ne', not_false_eq_true, inv_mul_cancel₀, add_zero,
             sub_self, neg_zero, Std.le_refl, hb0.ne'];
-          (try field_simp); nlinarith
+          field_simp; nlinarith
       · intro x hx
         fin_cases x <;> simp [referenceSplitPosition, referenceOuterAffine_planePoint,
           ha0.ne', hb0.ne'] at hx ⊢
@@ -529,7 +532,7 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
       · intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
-          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, AffineMap.coe_neg,
+          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, FunLike.coe_neg,
             Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero, zero_sub, neg_neg,
             Matrix.cons_val, sub_self, neg_zero, Std.le_refl, zero_add, neg_sub, sub_nonneg] <;>
           (try field_simp) <;> nlinarith
@@ -537,15 +540,15 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
           simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_one,
-            Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, tsub_le_iff_right,
             zero_add, Matrix.cons_val, mul_one, sub_self, neg_zero, Std.le_refl] <;>
-          (try field_simp) <;> nlinarith
+          field_simp <;> nlinarith
       · intro x hx
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, Fin.reduceEq,
             Finset.mem_singleton, or_self, or_false, referenceSplitPosition, Matrix.cons_val_zero,
-            AffineMap.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
+            FunLike.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
             zero_sub, neg_neg, one_ne_zero, not_false_eq_true, Finset.inter_insert_of_notMem,
             or_true, Finset.inter_singleton_of_mem, iff_false, Fin.mk_one, Fin.reduceFinMk,
             Matrix.cons_val, sub_self, neg_zero, zero_add, neg_sub] at hx ⊢ <;>
@@ -554,12 +557,12 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, zero_ne_one, Fin.reduceEq,
             Finset.mem_singleton, or_self, Fin.mk_one, or_false, referenceSplitPosition,
-            Matrix.cons_val_one, Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_one, Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, one_ne_zero,
             not_false_eq_true, Finset.inter_insert_of_notMem, or_true,
             Finset.inter_singleton_of_mem, iff_false, Fin.reduceFinMk, Matrix.cons_val, mul_one,
             zero_add, sub_self, neg_zero] at hx ⊢ <;>
-          (try field_simp) <;> nlinarith
+          field_simp <;> nlinarith
     · simp
     · apply convexHull_image_inter_of_affine_separation _
         (referenceSplitPosition_injective ha0 ha1 hb0 hb1) _ _ (referenceDiagonalAffine a)
@@ -625,10 +628,16 @@ theorem mem_convexHull_range_fin3_of_weights (p : Fin 3 → Plane) (x : Plane)
     x ∈ convexHull ℝ (Set.range p) := by
   rw [convexHull_range_eq_exists_affineCombination]
   refine ⟨Finset.univ, w, fun i _ => hw i, ?_, ?_⟩
-  · simpa [Fin.sum_univ_succ, add_assoc] using hsum
+  · simpa only [Fin.sum_univ_succ, Fin.isValue, Fin.succ_zero_eq_one, Finset.univ_unique,
+    Fin.default_eq_zero,
+    Finset.sum_singleton, Fin.succ_one_eq_two, add_assoc] using hsum
   · rw [Finset.affineCombination_eq_linear_combination]
-    · simpa [Fin.sum_univ_succ, add_assoc] using hx
-    · simpa [Fin.sum_univ_succ, add_assoc] using hsum
+    · simpa only [Fin.sum_univ_succ, Fin.isValue, Fin.succ_zero_eq_one, Finset.univ_unique,
+      Fin.default_eq_zero,
+    Finset.sum_singleton, Fin.succ_one_eq_two, add_assoc] using hx
+    · simpa only [Fin.sum_univ_succ, Fin.isValue, Fin.succ_zero_eq_one, Finset.univ_unique,
+      Fin.default_eq_zero,
+    Finset.sum_singleton, Fin.succ_one_eq_two, add_assoc] using hsum
 
 /-- Cartesian membership criterion for the standard closed triangle. -/
 theorem mem_standardTriangle_iff (x : Plane) :
@@ -721,7 +730,7 @@ theorem referenceSplit_union (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
           exact div_nonneg hx0 ha0.le
         · simp only [Fin.isValue, Fin.reduceFinMk, Matrix.cons_val]
           exact div_nonneg hx1 hb0.le
-      · simp
+      · simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
         ring
       · ext i
         fin_cases i <;> simp [planePoint] <;> field_simp
@@ -737,7 +746,8 @@ theorem referenceSplit_union (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
           fin_cases i
           · simp only [Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero]
             exact div_nonneg hdiag (by linarith)
-          · simpa using hx1
+          · simpa only [Fin.isValue, Fin.mk_one, Matrix.cons_val_one,
+            Matrix.cons_val_zero] using hx1
           · simp only [Fin.isValue, Fin.reduceFinMk, Matrix.cons_val]
             exact div_nonneg (by linarith) (by linarith)
         · simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
@@ -954,10 +964,11 @@ theorem referenceEdgeSplit_union (c : ℝ) (hc0 : 0 < c) (hc1 : c < 1) :
             (div_le_iff₀ hc0).mpr (by nlinarith [hd])
           have : x 0 / c + x 1 ≤ 1 := by linarith
           linarith
-        · simpa using hx1
+        · simpa only [Fin.isValue, Fin.mk_one, Matrix.cons_val_one,
+          Matrix.cons_val_zero] using hx1
         · simp only [Fin.isValue, Fin.reduceFinMk, Matrix.cons_val]
           exact div_nonneg hx0 hc0.le
-      · simp
+      · simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
         ring
       · ext i
         fin_cases i <;> simp [planePoint] ; field_simp [hc0.ne']
@@ -972,10 +983,11 @@ theorem referenceEdgeSplit_union (c : ℝ) (hc0 : 0 < c) (hc1 : c < 1) :
         fin_cases i
         · simp only [Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero]
           exact div_nonneg hd' (by linarith)
-        · simpa using hx1
+        · simpa only [Fin.isValue, Fin.mk_one, Matrix.cons_val_one,
+          Matrix.cons_val_zero] using hx1
         · simp only [Fin.isValue, Fin.reduceFinMk, Matrix.cons_val]
           exact div_nonneg (by linarith) (by linarith)
-      · simp
+      · simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
         field_simp [h1c]
         ring
       · ext i
@@ -1064,11 +1076,11 @@ theorem neg (f : Plane →ᵃ[ℝ] ℝ) (p q : Plane) :
     affineCutPoint (-f) p q = affineCutPoint f p q := by
   unfold affineCutPoint
   congr 1
-  simp only [AffineMap.coe_neg, Pi.neg_apply]
+  simp only [FunLike.coe_neg, Pi.neg_apply]
   by_cases h : f p - f q = 0
   · have hpq : f p = f q := sub_eq_zero.mp h
     rw [hpq]
-    simp
+    simp only [sub_self, div_zero]
   · have hneg : -f p + f q ≠ 0 := by
       intro hneg
       apply h
@@ -1242,7 +1254,7 @@ theorem crossingPairs_neg : M.crossingPairs (-f) = M.crossingPairs f := by
   unfold crossingPairs
   apply Finset.filter_congr
   intro uv huv
-  simp only [AffineMap.coe_neg, Pi.neg_apply]
+  simp only [FunLike.coe_neg, Pi.neg_apply]
   ring_nf
 
 theorem refinementPoints_neg : M.refinementPoints (-f) = M.refinementPoints f := by
@@ -1446,14 +1458,23 @@ theorem strictNegativeLocalMesh_support (t : M.Triangle)
     (M.strictNegativeLocalMesh f t h0 h1 h2).toPlaneComplex.support =
       convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
   rw [show M.strictNegativeLocalMesh f t h0 h1 h2 =
-      (M.strictLocalMesh (-f) t (by simpa) (by simpa) (by simpa)).reindex
+      (M.strictLocalMesh (-f) t (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
+        Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
+        FunLike.coe_neg, Pi.neg_apply, Left.neg_neg_iff])).reindex
         ((↑) : M.RefinedVertex f → Plane) Subtype.val_injective
         (M.refinedVertexNegEquiv f).toEmbedding (fun _ => rfl) by rfl]
   calc
-    _ = (M.strictLocalMesh (-f) t (by simpa) (by simpa) (by simpa)).toPlaneComplex.support := by
+    _ = (M.strictLocalMesh (-f) t (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
+      Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+      Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
+      FunLike.coe_neg, Pi.neg_apply, Left.neg_neg_iff])).toPlaneComplex.support := by
       apply TriangleMesh.reindex_support
     _ = convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) :=
-      M.strictLocalMesh_support (-f) t (by simpa) (by simpa) (by simpa)
+      M.strictLocalMesh_support (-f) t (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
+        FunLike.coe_neg, Pi.neg_apply, Left.neg_neg_iff])
 
 /-! The same strict model for an arbitrary ordering of three vertices. -/
 
@@ -1568,14 +1589,23 @@ theorem strictNegativeMeshFor_support (v : Fin 3 → M.Vertex)
     (M.strictNegativeMeshFor f v hv h0 h1 h2).toPlaneComplex.support =
       convexHull ℝ (Set.range (M.position ∘ v)) := by
   rw [show M.strictNegativeMeshFor f v hv h0 h1 h2 =
-      (M.strictMeshFor (-f) v hv (by simpa) (by simpa) (by simpa)).reindex
+      (M.strictMeshFor (-f) v hv (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
+        Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
+        FunLike.coe_neg, Pi.neg_apply, Left.neg_neg_iff])).reindex
         ((↑) : M.RefinedVertex f → Plane) Subtype.val_injective
         (M.refinedVertexNegEquiv f).toEmbedding (fun _ => rfl) by rfl]
   calc
-    _ = (M.strictMeshFor (-f) v hv (by simpa) (by simpa) (by simpa)).toPlaneComplex.support := by
+    _ = (M.strictMeshFor (-f) v hv (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
+      Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+      Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
+      FunLike.coe_neg, Pi.neg_apply, Left.neg_neg_iff])).toPlaneComplex.support := by
       apply TriangleMesh.reindex_support
     _ = convexHull ℝ (Set.range (M.position ∘ v)) :=
-      M.strictMeshFor_support (-f) v hv (by simpa) (by simpa) (by simpa)
+      M.strictMeshFor_support (-f) v hv (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
+        FunLike.coe_neg, Pi.neg_apply, Left.neg_neg_iff])
 
 /-! The two-triangle model when vertex `2` lies on the cutting line. -/
 
@@ -1709,14 +1739,20 @@ theorem edgeNegativeMeshFor_support (v : Fin 3 → M.Vertex)
     (M.edgeNegativeMeshFor f v hv h0 h1).toPlaneComplex.support =
       convexHull ℝ (Set.range (M.position ∘ v)) := by
   rw [show M.edgeNegativeMeshFor f v hv h0 h1 =
-      (M.edgeMeshFor (-f) v hv (by simpa) (by simpa)).reindex
+      (M.edgeMeshFor (-f) v hv (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
+        Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_neg_iff])).reindex
         ((↑) : M.RefinedVertex f → Plane) Subtype.val_injective
         (M.refinedVertexNegEquiv f).toEmbedding (fun _ => rfl) by rfl]
   calc
-    _ = (M.edgeMeshFor (-f) v hv (by simpa) (by simpa)).toPlaneComplex.support := by
+    _ = (M.edgeMeshFor (-f) v hv (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
+      Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+      Pi.neg_apply, Left.neg_neg_iff])).toPlaneComplex.support := by
       apply TriangleMesh.reindex_support
     _ = convexHull ℝ (Set.range (M.position ∘ v)) :=
-      M.edgeMeshFor_support (-f) v hv (by simpa) (by simpa)
+      M.edgeMeshFor_support (-f) v hv (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
+        Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
+        Pi.neg_apply, Left.neg_neg_iff])
 
 /-! ## Choosing the local model from the signs -/
 
@@ -1860,10 +1896,10 @@ theorem IsMonochromatic.of_neg {N : TriangleMesh}
   rcases hN s hs with h | h
   · right
     intro v hv
-    simpa using h v hv
+    simpa only [FunLike.coe_neg, Pi.neg_apply, Left.nonneg_neg_iff] using h v hv
   · left
     intro v hv
-    simpa using h v hv
+    simpa only [FunLike.coe_neg, Pi.neg_apply, Left.neg_nonpos_iff] using h v hv
 
 theorem IsMonochromatic.reindex {N : TriangleMesh} {V' : Type} [Fintype V']
     [DecidableEq V'] (position' : V' → Plane) (hposition_injective : Function.Injective position')
@@ -2061,20 +2097,24 @@ theorem strictMeshFor_triangles (v : Fin 3 → M.Vertex)
     (M.strictMeshFor f v hv h0 h1 h2).triangles =
       strictPatternTriangles (M.strictVertices f v h0 h1 h2) := by
   ext s
-  simp [strictMeshFor, strictPatternTriangles, referenceSplitMesh,
-    referenceSplitTriangles, TriangleMesh.reindex, TriangleMesh.mapAffineEquiv,
-    strictVerticesEmbedding]
-  rfl
+  simp only [strictMeshFor, reindex, Fin.isValue, referenceSplitMesh, referenceSplitTriangles,
+    mapAffineEquiv,
+    strictVerticesEmbedding, Finset.image_insert, Finset.map_insert,
+    Function.Embedding.coeFn_mk, Finset.map_singleton,
+    Finset.image_singleton,
+    strictPatternTriangles]
 
 theorem edgeMeshFor_triangles (v : Fin 3 → M.Vertex)
     (hv : AffineIndependent ℝ (M.position ∘ v))
     (h0 : 0 < f (M.position (v 0))) (h1 : f (M.position (v 1)) < 0) :
     (M.edgeMeshFor f v hv h0 h1).triangles =
       edgePatternTriangles (M.edgeVertices f v h0 h1) := by
-  simp [edgeMeshFor, edgePatternTriangles, referenceEdgeSplitMesh,
-    referenceEdgeSplitTriangles, TriangleMesh.reindex, TriangleMesh.mapAffineEquiv,
-    edgeVerticesEmbedding]
-  rfl
+  simp only [edgeMeshFor, reindex, Fin.isValue, referenceEdgeSplitMesh,
+    referenceEdgeSplitTriangles,
+    mapAffineEquiv, edgeVerticesEmbedding, Finset.image_insert,
+    Finset.map_insert, Function.Embedding.coeFn_mk,
+    Finset.map_singleton,
+    Finset.image_singleton, edgePatternTriangles]
 
 theorem strictNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
     (hv : AffineIndependent ℝ (M.position ∘ v))
@@ -2093,13 +2133,13 @@ theorem strictNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change f ((M.strictMeshFor (-f) v hv (by simpa) (by simpa) (by simpa)).position y) ≤ 0
-    simpa only [strictMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [strictMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonneg] using hm y hy
   · left
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change 0 ≤ f ((M.strictMeshFor (-f) v hv (by simpa) (by simpa) (by simpa)).position y)
-    simpa only [strictMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [strictMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonpos] using hm y hy
 
 theorem edgeNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
@@ -2119,13 +2159,13 @@ theorem edgeNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change f ((M.edgeMeshFor (-f) v hv (by simpa) (by simpa)).position y) ≤ 0
-    simpa only [edgeMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [edgeMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonneg] using hm y hy
   · left
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change 0 ≤ f ((M.edgeMeshFor (-f) v hv (by simpa) (by simpa)).position y)
-    simpa only [edgeMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [edgeMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonpos] using hm y hy
 
 theorem strictPattern_monochromatic_positive (z : Fin 5 → M.RefinedVertex f)
@@ -2414,93 +2454,100 @@ theorem localRefinementTriangles_monochromatic (t : M.Triangle) :
   split_ifs with h01 h02 h12 h02' h12' h12''
   · rcases signs_of_two_crossings h01 h02 with h | h
     · apply M.strictPattern_monochromatic_positive
-      · simpa using h.1.le
-      · simpa using h.2.1.le
-      · simpa using h.2.2.le
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 1 h01
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 2 h02
+      · exact h.1.le
+      · exact h.2.1.le
+      · exact h.2.2.le
+      · exact M.localCutVertex_apply_eq_zero f t 0 1 h01
+      · exact M.localCutVertex_apply_eq_zero f t 0 2 h02
     · apply M.strictPattern_monochromatic_negative
-      · simpa using h.1.le
-      · simpa using h.2.1.le
-      · simpa using h.2.2.le
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 1 h01
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 2 h02
+      · exact h.1.le
+      · exact h.2.1.le
+      · exact h.2.2.le
+      · exact M.localCutVertex_apply_eq_zero f t 0 1 h01
+      · exact M.localCutVertex_apply_eq_zero f t 0 2 h02
   · have h10 : f (M.position (M.orderedVertex t 1)) *
-        f (M.position (M.orderedVertex t 0)) < 0 := by simpa [mul_comm] using h01
+        f (M.position (M.orderedVertex t 0)) < 0 := by simpa only [Fin.isValue, mul_comm,
+          Function.comp_apply] using h01
     rcases signs_of_two_crossings h10 h12 with h | h
     · apply M.strictPattern_monochromatic_positive
-      · simpa using h.1.le
-      · simpa using h.2.1.le
-      · simpa using h.2.2.le
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 1 h01
-      · simpa using M.localCutVertex_apply_eq_zero f t 1 2 h12
+      · exact h.1.le
+      · exact h.2.1.le
+      · exact h.2.2.le
+      · exact M.localCutVertex_apply_eq_zero f t 0 1 h01
+      · exact M.localCutVertex_apply_eq_zero f t 1 2 h12
     · apply M.strictPattern_monochromatic_negative
-      · simpa using h.1.le
-      · simpa using h.2.1.le
-      · simpa using h.2.2.le
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 1 h01
-      · simpa using M.localCutVertex_apply_eq_zero f t 1 2 h12
+      · exact h.1.le
+      · exact h.2.1.le
+      · exact h.2.2.le
+      · exact M.localCutVertex_apply_eq_zero f t 0 1 h01
+      · exact M.localCutVertex_apply_eq_zero f t 1 2 h12
   · have hz := third_eq_zero_of_one_crossing h01 h02 h12
     rcases mul_neg_iff.mp h01 with h | h
     · apply M.edgePattern_monochromatic_positive
-      · simpa using h.1.le
-      · simpa using h.2.le
-      · simpa using hz
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 1 h01
+      · exact h.1.le
+      · exact h.2.le
+      · exact hz
+      · exact M.localCutVertex_apply_eq_zero f t 0 1 h01
     · apply M.edgePattern_monochromatic_negative
-      · simpa using h.1.le
-      · simpa using h.2.le
-      · simpa using hz
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 1 h01
+      · exact h.1.le
+      · exact h.2.le
+      · exact hz
+      · exact M.localCutVertex_apply_eq_zero f t 0 1 h01
   · have h20 : f (M.position (M.orderedVertex t 2)) *
-        f (M.position (M.orderedVertex t 0)) < 0 := by simpa [mul_comm] using h02'
+        f (M.position (M.orderedVertex t 0)) < 0 := by simpa only [Fin.isValue, mul_comm,
+          Function.comp_apply] using h02'
     have h21 : f (M.position (M.orderedVertex t 2)) *
-        f (M.position (M.orderedVertex t 1)) < 0 := by simpa [mul_comm] using h12'
+        f (M.position (M.orderedVertex t 1)) < 0 := by simpa only [Fin.isValue, mul_comm,
+          Function.comp_apply] using h12'
     rcases signs_of_two_crossings h20 h21 with h | h
     · apply M.strictPattern_monochromatic_positive
-      · simpa using h.1.le
-      · simpa using h.2.1.le
-      · simpa using h.2.2.le
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 2 h02'
-      · simpa using M.localCutVertex_apply_eq_zero f t 1 2 h12'
+      · exact h.1.le
+      · exact h.2.1.le
+      · exact h.2.2.le
+      · exact M.localCutVertex_apply_eq_zero f t 0 2 h02'
+      · exact M.localCutVertex_apply_eq_zero f t 1 2 h12'
     · apply M.strictPattern_monochromatic_negative
-      · simpa using h.1.le
-      · simpa using h.2.1.le
-      · simpa using h.2.2.le
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 2 h02'
-      · simpa using M.localCutVertex_apply_eq_zero f t 1 2 h12'
+      · exact h.1.le
+      · exact h.2.1.le
+      · exact h.2.2.le
+      · exact M.localCutVertex_apply_eq_zero f t 0 2 h02'
+      · exact M.localCutVertex_apply_eq_zero f t 1 2 h12'
   · have h21 : ¬ f (M.position (M.orderedVertex t 2)) *
-        f (M.position (M.orderedVertex t 1)) < 0 := by simpa [mul_comm] using h12'
+        f (M.position (M.orderedVertex t 1)) < 0 := by simpa only [Fin.isValue, mul_comm, not_lt,
+          Function.comp_apply] using h12'
     have hz := third_eq_zero_of_one_crossing h02' h01 h21
     rcases mul_neg_iff.mp h02' with h | h
     · apply M.edgePattern_monochromatic_positive
-      · simpa using h.1.le
-      · simpa using h.2.le
-      · simpa using hz
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 2 h02'
+      · exact h.1.le
+      · exact h.2.le
+      · exact hz
+      · exact M.localCutVertex_apply_eq_zero f t 0 2 h02'
     · apply M.edgePattern_monochromatic_negative
-      · simpa using h.1.le
-      · simpa using h.2.le
-      · simpa using hz
-      · simpa using M.localCutVertex_apply_eq_zero f t 0 2 h02'
+      · exact h.1.le
+      · exact h.2.le
+      · exact hz
+      · exact M.localCutVertex_apply_eq_zero f t 0 2 h02'
   · have h21 : f (M.position (M.orderedVertex t 2)) *
-        f (M.position (M.orderedVertex t 1)) < 0 := by simpa [mul_comm] using h12''
+        f (M.position (M.orderedVertex t 1)) < 0 := by simpa only [Fin.isValue, mul_comm,
+          Function.comp_apply] using h12''
     have h10 : ¬ f (M.position (M.orderedVertex t 1)) *
-        f (M.position (M.orderedVertex t 0)) < 0 := by simpa [mul_comm] using h01
+        f (M.position (M.orderedVertex t 0)) < 0 := by simpa only [Fin.isValue, mul_comm, not_lt,
+          Function.comp_apply] using h01
     have h20 : ¬ f (M.position (M.orderedVertex t 2)) *
-        f (M.position (M.orderedVertex t 0)) < 0 := by simpa [mul_comm] using h02'
+        f (M.position (M.orderedVertex t 0)) < 0 := by simpa only [Fin.isValue, mul_comm, not_lt,
+          Function.comp_apply] using h02'
     have hz := third_eq_zero_of_one_crossing h12'' h10 h20
     rcases mul_neg_iff.mp h12'' with h | h
     · apply M.edgePattern_monochromatic_positive
-      · simpa using h.1.le
-      · simpa using h.2.le
-      · simpa using hz
-      · simpa using M.localCutVertex_apply_eq_zero f t 1 2 h12''
+      · exact h.1.le
+      · exact h.2.le
+      · exact hz
+      · exact M.localCutVertex_apply_eq_zero f t 1 2 h12''
     · apply M.edgePattern_monochromatic_negative
-      · simpa using h.1.le
-      · simpa using h.2.le
-      · simpa using hz
-      · simpa using M.localCutVertex_apply_eq_zero f t 1 2 h12''
+      · exact h.1.le
+      · exact h.2.le
+      · exact hz
+      · exact M.localCutVertex_apply_eq_zero f t 1 2 h12''
   · have hsign := same_closed_side_of_pairwise_products
         (not_lt.mp h01) (not_lt.mp h02') (not_lt.mp h12'')
     intro s hs
@@ -2511,16 +2558,16 @@ theorem localRefinementTriangles_monochromatic (t : M.Triangle) :
       intro x hx
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl
-      · simpa using h.1
-      · simpa using h.2.1
-      · simpa using h.2.2
+      · exact h.1
+      · exact h.2.1
+      · exact h.2.2
     · right
       intro x hx
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl
-      · simpa using h.1
-      · simpa using h.2.1
-      · simpa using h.2.2
+      · exact h.1
+      · exact h.2.1
+      · exact h.2.2
 
 /-- View a mesh whose vertex type is identified with the refined vertex pool as a family of
 triangles on that fixed pool. -/
@@ -2555,60 +2602,110 @@ noncomputable def localMeshTriangles (t : M.Triangle) :
     M.refinedMeshTriangles f (M.unchangedMeshFor f (M.orderedVertex t)
       (M.orderedVertex_affineIndependent t)) rfl
 
+/-- Eliminate the local model choice once, without unfolding the certified meshes. -/
+@[elab_as_elim] private theorem localMeshTriangles_cases (t : M.Triangle)
+    {P : Finset (Finset (M.RefinedVertex f)) → Prop}
+    (positiveStrict : ∀ o : M.PositiveStrictOrdering f t,
+      P (M.strictMeshFor f (M.orderedVertex t ∘ o.perm)
+        (M.orderedVertex_perm_affineIndependent t o.perm)
+        o.positive o.negative_one o.negative_two).triangles)
+    (negativeStrict : ∀ o : M.NegativeStrictOrdering f t,
+      P (M.strictNegativeMeshFor f (M.orderedVertex t ∘ o.perm)
+        (M.orderedVertex_perm_affineIndependent t o.perm)
+        o.negative o.positive_one o.positive_two).triangles)
+    (positiveEdge : ∀ o : M.PositiveEdgeOrdering f t,
+      P (M.edgeMeshFor f (M.orderedVertex t ∘ o.perm)
+        (M.orderedVertex_perm_affineIndependent t o.perm) o.positive o.negative).triangles)
+    (negativeEdge : ∀ o : M.NegativeEdgeOrdering f t,
+      P (M.edgeNegativeMeshFor f (M.orderedVertex t ∘ o.perm)
+        (M.orderedVertex_perm_affineIndependent t o.perm) o.negative o.positive).triangles)
+    (unchanged : ¬Nonempty (M.PositiveStrictOrdering f t) →
+      ¬Nonempty (M.NegativeStrictOrdering f t) →
+      ¬Nonempty (M.PositiveEdgeOrdering f t) →
+      ¬Nonempty (M.NegativeEdgeOrdering f t) →
+      P (M.unchangedMeshFor f (M.orderedVertex t)
+        (M.orderedVertex_affineIndependent t)).triangles) :
+    P (M.localMeshTriangles f t) := by
+  classical
+  unfold localMeshTriangles
+  split_ifs with hp hn hep hen
+  · exact positiveStrict (Classical.choice hp)
+  · exact negativeStrict (Classical.choice hn)
+  · exact positiveEdge (Classical.choice hep)
+  · exact negativeEdge (Classical.choice hen)
+  · exact unchanged hp hn hep hen
+
 theorem card_of_mem_localMeshTriangles (t : M.Triangle)
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) : s.card = 3 := by
-  classical
-  unfold localMeshTriangles at hs
-  split_ifs at hs with hp hn hep hen
-  · exact (M.strictMeshFor f _ _ _ _ _).card_triangle s hs
-  · exact (M.strictNegativeMeshFor f _ _ _ _ _).card_triangle s hs
-  · exact (M.edgeMeshFor f _ _ _ _).card_triangle s hs
-  · exact (M.edgeNegativeMeshFor f _ _ _ _).card_triangle s hs
-  · exact (M.unchangedMeshFor f _ _).card_triangle s hs
+  revert hs
+  refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
+  · intro o hs
+    exact (M.strictMeshFor f _ _ _ _ _).card_triangle s hs
+  · intro o hs
+    exact (M.strictNegativeMeshFor f _ _ _ _ _).card_triangle s hs
+  · intro o hs
+    exact (M.edgeMeshFor f _ _ _ _).card_triangle s hs
+  · intro o hs
+    exact (M.edgeNegativeMeshFor f _ _ _ _).card_triangle s hs
+  · intro _ _ _ _ hs
+    exact (M.unchangedMeshFor f _ _).card_triangle s hs
 
 theorem affineIndependent_of_mem_localMeshTriangles (t : M.Triangle)
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) :
     AffineIndependent ℝ fun v : s => (v.1 : Plane) := by
-  classical
-  unfold localMeshTriangles at hs
-  split_ifs at hs with hp hn hep hen
-  · exact (M.strictMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
-  · exact (M.strictNegativeMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
-  · exact (M.edgeMeshFor f _ _ _ _).affineIndependent_triangle s hs
-  · exact (M.edgeNegativeMeshFor f _ _ _ _).affineIndependent_triangle s hs
-  · exact (M.unchangedMeshFor f _ _).affineIndependent_triangle s hs
+  revert hs
+  refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
+  · intro o hs
+    exact (M.strictMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
+  · intro o hs
+    exact (M.strictNegativeMeshFor f _ _ _ _ _).affineIndependent_triangle s hs
+  · intro o hs
+    exact (M.edgeMeshFor f _ _ _ _).affineIndependent_triangle s hs
+  · intro o hs
+    exact (M.edgeNegativeMeshFor f _ _ _ _).affineIndependent_triangle s hs
+  · intro _ _ _ _ hs
+    exact (M.unchangedMeshFor f _ _).affineIndependent_triangle s hs
 
 theorem localMeshTriangles_monochromatic (t : M.Triangle) :
     M.RefinedTrianglesMonochromatic f (M.localMeshTriangles f t) := by
   classical
-  unfold localMeshTriangles
-  split_ifs with hp hn hep hen
-  all_goals simp only [refinedMeshTriangles]
-  · let o := Classical.choice hp
+  refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
+  · intro o
     rw [M.strictMeshFor_triangles]
     apply M.strictPattern_monochromatic_positive
-    · simpa [o, strictVertices, Function.comp_apply] using o.positive.le
-    · simpa [o, strictVertices, Function.comp_apply] using o.negative_one.le
-    · simpa [o, strictVertices, Function.comp_apply] using o.negative_two.le
+    · simpa only [strictVertices, Fin.isValue, Function.comp_apply,
+      Matrix.cons_val_zero,
+    oldRefinedVertex_val] using o.positive.le
+    · simpa only [strictVertices, Fin.isValue, Function.comp_apply, Matrix.cons_val_one,
+      Matrix.cons_val_zero,
+    oldRefinedVertex_val] using o.negative_one.le
+    · simpa only [strictVertices, Fin.isValue, Function.comp_apply, Matrix.cons_val,
+      oldRefinedVertex_val] using o.negative_two.le
     · rw [M.strictVertices_f]
-      simp
+      simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Function.comp_apply,
+        Matrix.cons_val]
     · rw [M.strictVertices_f]
-      simp
-  · let o := Classical.choice hn
+      simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Function.comp_apply,
+        Matrix.cons_val]
+  · intro o
     exact M.strictNegativeMeshFor_monochromatic f _ _
       o.negative o.positive_one o.positive_two
-  · let o := Classical.choice hep
+  · intro o
     rw [M.edgeMeshFor_triangles]
     apply M.edgePattern_monochromatic_positive
-    · simpa [o, edgeVertices, Function.comp_apply] using o.positive.le
-    · simpa [o, edgeVertices, Function.comp_apply] using o.negative.le
+    · simpa only [edgeVertices, Fin.isValue, Function.comp_apply, Matrix.cons_val_zero,
+      oldRefinedVertex_val] using o.positive.le
+    · simpa only [edgeVertices, Fin.isValue, Function.comp_apply, Matrix.cons_val_one,
+      Matrix.cons_val_zero,
+    oldRefinedVertex_val] using o.negative.le
     · rw [M.edgeVertices_f f _ o.positive o.negative o.zero]
       rfl
     · rw [M.edgeVertices_f f _ o.positive o.negative o.zero]
       rfl
-  · let o := Classical.choice hen
+  · intro o
     exact M.edgeNegativeMeshFor_monochromatic f _ _ o.negative o.positive o.zero
-  · have hpair := pairwise_nonnegative_of_no_orderings M f t hp hn hep hen
+  · intro hp hn hep hen
+    have hpair := pairwise_nonnegative_of_no_orderings M f t hp hn hep hen
     have hsign := same_closed_side_of_pairwise_products hpair.1 hpair.2.1 hpair.2.2
     intro s hs
     unfold unchangedMeshFor at hs
@@ -2638,10 +2735,9 @@ theorem local_child_vertex_old_or_zero (t : M.Triangle)
     {x : M.RefinedVertex f} (hx : x ∈ s) :
     (∃ v ∈ t.1, (x : Plane) = M.position v) ∨ f (x : Plane) = 0 := by
   classical
-  unfold localMeshTriangles at hs
-  split_ifs at hs with hp hn hep hen
-  all_goals simp only [refinedMeshTriangles] at hs
-  · let o := Classical.choice hp
+  revert hs
+  refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
+  · intro o hs
     rw [M.strictMeshFor_triangles] at hs
     obtain ⟨i, rfl⟩ := exists_index_of_mem_strictPattern _ hs hx
     fin_cases i
@@ -2654,7 +2750,7 @@ theorem local_child_vertex_old_or_zero (t : M.Triangle)
     · right
       rw [M.strictVertices_f]
       rfl
-  · let o := Classical.choice hn
+  · intro o hs
     unfold strictNegativeMeshFor at hs
     obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
@@ -2680,7 +2776,7 @@ theorem local_child_vertex_old_or_zero (t : M.Triangle)
         (by simpa using o.negative) (by simpa using o.positive_one)
         (by simpa using o.positive_two) 4
       simpa using h
-  · let o := Classical.choice hep
+  · intro o hs
     rw [M.edgeMeshFor_triangles] at hs
     obtain ⟨i, rfl⟩ := exists_index_of_mem_edgePattern _ hs hx
     fin_cases i
@@ -2690,7 +2786,7 @@ theorem local_child_vertex_old_or_zero (t : M.Triangle)
     · right
       rw [M.edgeVertices_f f _ o.positive o.negative o.zero]
       rfl
-  · let o := Classical.choice hen
+  · intro o hs
     unfold edgeNegativeMeshFor at hs
     obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
@@ -2706,7 +2802,8 @@ theorem local_child_vertex_old_or_zero (t : M.Triangle)
       have h := M.edgeVertices_f (-f) (M.orderedVertex t ∘ o.perm)
         (by simpa using o.negative) (by simpa using o.positive) (by simpa using o.zero) 3
       simpa using h
-  · unfold unchangedMeshFor at hs
+  · intro _ _ _ _ hs
+    unfold unchangedMeshFor at hs
     obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hs
     have hr : r = Finset.univ := Finset.mem_singleton.mp hr
     subst r
@@ -2719,10 +2816,8 @@ theorem localMeshTriangles_support (t : M.Triangle) :
       convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (s : Set (M.RefinedVertex f)))) =
       convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
   classical
-  unfold localMeshTriangles
-  split_ifs with hp hn hep hen
-  · let o := Classical.choice hp
-    dsimp only [Function.comp_apply]
+  refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
+  · intro o
     have h := M.strictMeshFor_support f (M.orderedVertex t ∘ o.perm)
       (M.orderedVertex_perm_affineIndependent t o.perm)
       o.positive o.negative_one o.negative_two
@@ -2730,8 +2825,7 @@ theorem localMeshTriangles_support (t : M.Triangle) :
       o.positive o.negative_one o.negative_two).toPlaneComplex_support] at h
     rw [M.range_orderedVertex_perm t o.perm] at h
     exact h
-  · let o := Classical.choice hn
-    dsimp only [Function.comp_apply]
+  · intro o
     have h := M.strictNegativeMeshFor_support f (M.orderedVertex t ∘ o.perm)
       (M.orderedVertex_perm_affineIndependent t o.perm)
       o.negative o.positive_one o.positive_two
@@ -2739,23 +2833,22 @@ theorem localMeshTriangles_support (t : M.Triangle) :
       o.negative o.positive_one o.positive_two).toPlaneComplex_support] at h
     rw [M.range_orderedVertex_perm t o.perm] at h
     exact h
-  · let o := Classical.choice hep
-    dsimp only [Function.comp_apply]
+  · intro o
     have h := M.edgeMeshFor_support f (M.orderedVertex t ∘ o.perm)
       (M.orderedVertex_perm_affineIndependent t o.perm) o.positive o.negative
     rw [(M.edgeMeshFor f (M.orderedVertex t ∘ o.perm) _
       o.positive o.negative).toPlaneComplex_support] at h
     rw [M.range_orderedVertex_perm t o.perm] at h
     exact h
-  · let o := Classical.choice hen
-    dsimp only [Function.comp_apply]
+  · intro o
     have h := M.edgeNegativeMeshFor_support f (M.orderedVertex t ∘ o.perm)
       (M.orderedVertex_perm_affineIndependent t o.perm) o.negative o.positive
     rw [(M.edgeNegativeMeshFor f (M.orderedVertex t ∘ o.perm) _
       o.negative o.positive).toPlaneComplex_support] at h
     rw [M.range_orderedVertex_perm t o.perm] at h
     exact h
-  · simp only [unchangedMeshFor, TriangleMesh.reindex, TriangleMesh.single,
+  · intro _ _ _ _
+    simp only [unchangedMeshFor, TriangleMesh.reindex, TriangleMesh.single,
       oldVerticesEmbedding]
     have h := M.unchangedMeshFor_support f (M.orderedVertex t)
       (M.orderedVertex_affineIndependent t)
@@ -2770,14 +2863,18 @@ theorem localMeshTriangles_inter (t : M.Triangle)
         convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (u : Set (M.RefinedVertex f))) =
       convexHull ℝ (((↑) : M.RefinedVertex f → Plane) ''
         ((s ∩ u : Finset (M.RefinedVertex f)) : Set (M.RefinedVertex f))) := by
-  classical
-  unfold localMeshTriangles at hs hu
-  split_ifs at hs hu with hp hn hep hen
-  · exact (M.strictMeshFor f _ _ _ _ _).triangle_inter s hs u hu
-  · exact (M.strictNegativeMeshFor f _ _ _ _ _).triangle_inter s hs u hu
-  · exact (M.edgeMeshFor f _ _ _ _).triangle_inter s hs u hu
-  · exact (M.edgeNegativeMeshFor f _ _ _ _).triangle_inter s hs u hu
-  · exact (M.unchangedMeshFor f _ _).triangle_inter s hs u hu
+  revert hs hu
+  refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
+  · intro o hs hu
+    exact (M.strictMeshFor f _ _ _ _ _).triangle_inter s hs u hu
+  · intro o hs hu
+    exact (M.strictNegativeMeshFor f _ _ _ _ _).triangle_inter s hs u hu
+  · intro o hs hu
+    exact (M.edgeMeshFor f _ _ _ _).triangle_inter s hs u hu
+  · intro o hs hu
+    exact (M.edgeNegativeMeshFor f _ _ _ _).triangle_inter s hs u hu
+  · intro _ _ _ _ hs hu
+    exact (M.unchangedMeshFor f _ _).triangle_inter s hs u hu
 
 theorem convexHull_child_subset_parent (t : M.Triangle)
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) :
@@ -2861,7 +2958,7 @@ theorem parent_inter_oppositeCoord_zero (t : M.Triangle) (k : Fin 3) :
       rw [← hix]
       change M.oppositeCoord t k (M.position (M.orderedVertex t i)) = 0
       rw [M.oppositeCoord_vertex]
-      simp [Ne.symm hik]
+      simp only [Ne.symm hik, ↓reduceIte]
   · intro x hx
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx
     change 0 ≤ M.oppositeCoord t k (M.position (M.orderedVertex t i))
@@ -2955,7 +3052,7 @@ theorem exists_oppositeEdgePoints_eq (t : M.Triangle) {e : Finset M.Vertex}
     intro hik
     subst i
     apply hwe
-    simpa [hwk] using hve
+    simpa only [hwk] using hve
 
 /-- An affine functional taking different values at the endpoints of a segment is injective on
 that segment. -/
@@ -3131,8 +3228,8 @@ theorem trace_vertex_eq_endpoint_of_edge_in_line (t : M.Triangle) (k : Fin 3)
   have hzero (j : Fin 3) (hjk : j ≠ k) :
       f (M.position (M.orderedVertex t j)) = 0 := by
     rcases M.orderedVertex_eq_endpoint_of_ne_opposite t k j hedge hjk with hj | hj
-    · simpa [hj] using ha
-    · simpa [hj] using hb
+    · simpa only [hj] using ha
+    · simpa only [hj] using hb
   have hp : ¬ Nonempty (M.PositiveStrictOrdering f t) := by
     rintro ⟨o⟩
     have hne : o.perm 0 ≠ o.perm 1 := o.perm.injective.ne (by decide)
@@ -3211,15 +3308,15 @@ private theorem convexHull_inter_of_opposite_three_point_subsets
   have hCsub : C ⊆ {a, z} := by
     intro x hx
     rcases hCclass x hx with rfl | rfl | rfl
-    · simp
+    · simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
     · exfalso; linarith [hC _ hx]
-    · simp
+    · simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
   have hDsub : D ⊆ {b, z} := by
     intro x hx
     rcases hDclass x hx with rfl | rfl | rfl
     · exfalso; linarith [hD _ hx]
-    · simp
-    · simp
+    · simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
+    · simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
   by_cases hzC : z ∈ C
   · by_cases hzD : z ∈ D
     · have hCzero : (C.image val).filter (fun p ↦ f p = 0) = {(z : Plane)} := by
@@ -3276,13 +3373,14 @@ private theorem convexHull_inter_of_opposite_three_point_subsets
         have hxpair := hDsub hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hxpair
         rcases hxpair with hxb | hxz
-        · simp [hxb]
+        · simp only [hxb, Finset.mem_singleton]
         · exact False.elim (hzD (hxz ▸ hx))
       have hDgeom : convexHull ℝ ((D.image val : Finset Plane) : Set Plane) ⊆ {(b : Plane)} :=
         convexHull_min (by
           intro p hp
           obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hp
-          simpa [val] using hDsingle hx) (convex_singleton _)
+          simpa only [Set.mem_singleton_iff, SetLike.coe_eq_coe, Finset.mem_singleton,
+            val] using hDsingle hx) (convex_singleton _)
       have hCnonneg : convexHull ℝ ((C.image val : Finset Plane) : Set Plane) ⊆
           {p | 0 ≤ f p} := convexHull_min (by
         intro p hp
@@ -3310,21 +3408,22 @@ private theorem convexHull_inter_of_opposite_three_point_subsets
           exfalso
           linarith [hC b hx'.1]
         · intro hx
-          simp at hx
+          simp only [Finset.notMem_empty] at hx
       rw [hleft, hCD]
-      simp
+      simp only [Finset.image_empty, Finset.coe_empty, convexHull_empty]
   · have hCsingle : C ⊆ {a} := by
       intro x hx
       have hxpair := hCsub hx
       simp only [Finset.mem_insert, Finset.mem_singleton] at hxpair
       rcases hxpair with hxa | hxz
-      · simp [hxa]
+      · simp only [hxa, Finset.mem_singleton]
       · exact False.elim (hzC (hxz ▸ hx))
     have hCgeom : convexHull ℝ ((C.image val : Finset Plane) : Set Plane) ⊆ {(a : Plane)} :=
       convexHull_min (by
         intro p hp
         obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hp
-        simpa [val] using hCsingle hx) (convex_singleton _)
+        simpa only [Set.mem_singleton_iff, SetLike.coe_eq_coe, Finset.mem_singleton,
+          val] using hCsingle hx) (convex_singleton _)
     have hDnonpos : convexHull ℝ ((D.image val : Finset Plane) : Set Plane) ⊆
         {p | f p ≤ 0} := convexHull_min (by
       intro p hp
@@ -3352,9 +3451,9 @@ private theorem convexHull_inter_of_opposite_three_point_subsets
         exfalso
         linarith [hD a hx'.2]
       · intro hx
-        simp at hx
+        simp only [Finset.notMem_empty] at hx
     rw [hleft, hCD]
-    simp
+    simp only [Finset.image_empty, Finset.coe_empty, convexHull_empty]
 
 /-- The finite one-dimensional calculation behind compatibility on a cut edge. -/
 theorem convexHull_inter_of_signed_three_point_subsets
@@ -3389,15 +3488,15 @@ theorem convexHull_inter_of_signed_three_point_subsets
     have hAsub : A ⊆ {a, z} := by
       intro x hx
       rcases hAclass x hx with rfl | rfl | rfl
-      · simp
+      · simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
       · exfalso; linarith [hA _ hx]
-      · simp
+      · simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
     have hBsub : B ⊆ {a, z} := by
       intro x hx
       rcases hBclass x hx with rfl | rfl | rfl
-      · simp
+      · simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
       · exfalso; linarith [hB _ hx]
-      · simp
+      · simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
     have hPsub : (AP ∪ BP : Finset Plane) ⊆ {(a : Plane), (z : Plane)} := by
       intro x hx
       rcases Finset.mem_union.mp hx with hx | hx
@@ -3421,14 +3520,14 @@ theorem convexHull_inter_of_signed_three_point_subsets
       intro x hx
       rcases hAclass x hx with rfl | rfl | rfl
       · exfalso; linarith [hA _ hx]
-      · simp
-      · simp
+      · simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
+      · simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
     have hBsub : B ⊆ {b, z} := by
       intro x hx
       rcases hBclass x hx with rfl | rfl | rfl
       · exfalso; linarith [hB _ hx]
-      · simp
-      · simp
+      · simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
+      · simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
     have hPsub : (AP ∪ BP : Finset Plane) ⊆ {(b : Plane), (z : Plane)} := by
       intro x hx
       rcases Finset.mem_union.mp hx with hx | hx
@@ -3695,9 +3794,9 @@ theorem parent_inter_vertexSupportCoord_zero (t : M.Triangle) (i : Fin 3) :
       · rintro rfl
         refine ⟨⟨i, rfl⟩, ?_⟩
         change M.vertexSupportCoord t i (M.position (M.orderedVertex t i)) = 0
-        simp
+        simp only [vertexSupportCoord_vertex, ↓reduceIte]
     rw [hfilter, Finset.coe_singleton, convexHull_singleton]
-    simp [p]
+    simp only [Function.comp_apply, p]
   · intro x hx
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
     change 0 ≤ M.vertexSupportCoord t i (M.position (M.orderedVertex t j))

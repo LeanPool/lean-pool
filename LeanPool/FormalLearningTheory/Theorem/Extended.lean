@@ -3,83 +3,31 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import LeanPool.FormalLearningTheory.Criterion.PAC
-import LeanPool.FormalLearningTheory.Criterion.Extended
-import LeanPool.FormalLearningTheory.Complexity.VCDimension
-import LeanPool.FormalLearningTheory.Complexity.Ordinal
-import LeanPool.FormalLearningTheory.Theorem.Online
-import LeanPool.FormalLearningTheory.Theorem.Separation
-import LeanPool.FormalLearningTheory.Complexity.Structures
-import LeanPool.FormalLearningTheory.Complexity.Generalization
-import LeanPool.FormalLearningTheory.Learner.Active
-import Mathlib.Data.Nat.Pairing
-import Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import LeanPool.FormalLearningTheory.Complexity.Generalization.Core
+import LeanPool.FormalLearningTheory.Complexity.Symmetrization
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-!
 # Extended Theorems
 
-Advice reduction, meta-learning lower-bound infrastructure, and separation
-results for compression and SQ dimension.
+Advice elimination for finite advice sets, and the no-free-lunch sample-complexity
+lower bound applied to the learner a meta-learner outputs.
 -/
+
+@[expose] public section
 
 universe u v
 
 /-! ## Multi-Task Meta-Learning Infrastructure -/
 
-/-- A task environment: a finite collection of concept classes (tasks)
-    that a meta-learner is trained on. Each task is a concept class
-    over the same domain X.
-
-    This is the formalization of Baxter (2000)'s "learning environment."
-    In the full theory, tasks are drawn i.i.d. from a distribution over
-    concept classes; here we use a finite deterministic collection as the
-    base case. -/
-structure TaskEnvironment (X : Type u) where
-  /-- Number of training tasks -/
-  numTasks : ℕ
-  /-- The concept classes for each task -/
-  tasks : Fin numTasks → ConceptClass X Bool
-
-/-- A meta-learner with PAC guarantees: given a task environment (training tasks),
-    produces a BatchLearner and sample complexity function for new tasks.
-
-    Compared to MetaLearner (in Active.lean), this structure:
-    - takes a TaskEnvironment (multiple training tasks) rather than a single ConceptClass
-    - exposes the sample complexity function (not just the learner)
-    - is designed for quantitative PAC bounds, not just learnability
-
-    The key question: does seeing n training tasks reduce the per-task
-    sample complexity on new tasks? Baxter (2000) shows the answer is yes
-    under task similarity, but the NFL lower bound still applies per-task. -/
-structure MetaLearnerPAC (X : Type u) [MeasurableSpace X] where
-  /-- Given training tasks, produce a learner for new tasks -/
-  learn : TaskEnvironment X → BatchLearner X Bool
-  /-- Given training tasks, produce a sample complexity function -/
-  sampleComplexity : TaskEnvironment X → ℝ → ℝ → ℕ
-
-/-- A task sample environment: n training tasks, each with m samples.
-    The meta-learner observes labeled samples from each task and must
-    produce a learner for a new (unseen) task.
-
-    This extends TaskEnvironment by specifying sample sizes and
-    the actual samples drawn. The meta-learner's output may depend
-    on the samples but not on the true concepts. -/
-structure TaskSampleEnvironment (X : Type u) [MeasurableSpace X] where
-  /-- Number of training tasks -/
-  numTasks : ℕ
-  /-- Samples per task -/
-  samplesPerTask : ℕ
-  /-- The concept classes (one per task) -/
-  taskClasses : Fin numTasks → ConceptClass X Bool
-  /-- The true concepts (one per task, each in its class) -/
-  trueConcepts : (j : Fin numTasks) → Concept X Bool
-  /-- Each true concept is in its class -/
-  concept_mem : ∀ j, trueConcepts j ∈ taskClasses j
-
 /-- A sample-based meta-learner: sees labeled samples from n training tasks,
     produces a BatchLearner for new tasks.
-    Unlike MetaLearnerPAC (which takes a TaskEnvironment directly),
-    this meta-learner only sees the data, not the concept classes. -/
+    It only sees the data, not the concept classes. -/
 structure SampleMetaLearner (X : Type u) [MeasurableSpace X] where
   /-- Given n × m labeled samples, produce a learner -/
   learn : {n m : ℕ} → (Fin n → Fin m → X × Bool) → BatchLearner X Bool
@@ -351,7 +299,7 @@ private lemma nat_pair_sample_marginal
     simp only [Set.mem_preimage, Set.mem_ofPred_eq, SuccessSub, p, N, n]
     constructor <;> intro h <;> (convert h using 1; rfl)
   have hSuccessSub_meas : MeasurableSet SuccessSub :=
-    measurableSet_preimage (measurable_pi_lambda _ (fun j => measurable_pi_apply (e₁ j))) hSuccess
+    measurableSet_preimage (Measurable.of_eval (fun j => measurable_pi_apply (e₁ j))) hSuccess
   rw [h_eq, pi_cylinder_set_eq D p SuccessSub hSuccessSub_meas]
   -- Now D^{p}(SuccessSub) and need D^{Fin n}(Success) — reindex via e₁
   have h_mp : MeasureTheory.MeasurePreserving
@@ -405,7 +353,7 @@ private lemma adviceGoodTrain_measurable {X : Type u} [MeasurableSpace X]
         ≤ ENNReal.ofReal (ε / 2)} := by
   have h_label : Measurable
       (fun xs₁ : Fin m₁ → X => fun i : Fin m₁ => (xs₁ i, c (xs₁ i))) :=
-    measurable_pi_lambda _ (fun i =>
+    Measurable.of_eval (fun i =>
       (measurable_pi_apply i).prodMk (hcm.comp (measurable_pi_apply i)))
   have h_joint : Measurable (fun p : (Fin m₁ → X) × X =>
       LA.learnWithAdvice aStar (fun i => (p.1 i, c (p.1 i))) p.2) :=
@@ -446,7 +394,7 @@ private lemma adviceBadVal_measurable {X : Type u} [MeasurableSpace X]
   intro a
   have h_label_a : Measurable
       (fun xs₁ : Fin m₁ → X => fun i : Fin m₁ => (xs₁ i, c (xs₁ i))) :=
-    measurable_pi_lambda _ (fun i =>
+    Measurable.of_eval (fun i =>
       (measurable_pi_apply i).prodMk (hcm.comp (measurable_pi_apply i)))
   have h_joint_a : Measurable (fun q : (Fin m₁ → X) × X =>
       LA.learnWithAdvice a (fun i => (q.1 i, c (q.1 i))) q.2) :=
@@ -487,7 +435,8 @@ private lemma adviceBadVal_measurable {X : Type u} [MeasurableSpace X]
         exact measurableSet_eq_fun h_eval_j h_c_j
       · exact measurable_const
       · exact measurable_const
-  exact (h_trueR.sub h_empR).abs measurableSet_Ici
+  simpa only [Real.norm_eq_abs, Pi.sub_apply, Set.preimage, Set.mem_Ici] using
+    (h_trueR.sub h_empR).norm measurableSet_Ici
 
 private theorem adviceGoodPair_subset_success {X : Type u} [MeasurableSpace X]
     {A : Type*} [Fintype A] [Nonempty A]
@@ -962,71 +911,17 @@ theorem advice_elimination (X : Type u) [MeasurableSpace X]
     have h_snd : (Nat.unpair (Nat.pair m₁ m₂)).2 = m₂ := by simp [Nat.unpair_pair]
     convert h_combined using 10
     all_goals first
-    | simp only [Nat.unpair_pair]
     | (exact (Fin.heq_fun_iff h_fst).mpr (fun i => rfl))
-    | (exact (Fin.heq_fun_iff h_snd).mpr (fun i => rfl))
     | (congr 1 <;> (first
         | (ext a; congr 1; exact (Fin.heq_fun_iff h_fst).mpr (fun i => rfl))
         | (exact (Fin.heq_fun_iff h_snd).mpr (fun j => rfl))))
 
-/-- Baxter base case: any meta-learner's output is subject to the NFL lower bound.
-    Even after seeing arbitrarily many training tasks, the meta-learner's output
-    learner on a NEW task C_new with VCDim = d requires at least ⌈(d-1)/2⌉ samples.
-
-    This is the n=1 (single environment) base case of Baxter (2000).
-    The full Baxter bound (n environments, per-task m ≥ d/(ε²·n)) requires
-    multi-environment product measure infrastructure not yet built.
-
-    Proof: the meta-learner produces a BatchLearner L and sample complexity mf.
-    If (L, mf) achieves PAC on C_new, then mf ε δ is a PAC-valid sample size,
-    so pac_lower_bound_member gives ⌈(d-1)/2⌉ ≤ mf ε δ.
-
-    The full multi-environment Baxter bound is outside this kernel; this theorem
-    records the single-environment lower-bound component. -/
-theorem baxter_base_case (X : Type u) [MeasurableSpace X]
-    [MeasurableSingletonClass X]
-    (ML : MetaLearnerPAC X)
-    (env : TaskEnvironment X)
-    (C_new : ConceptClass X Bool)
-    (d : ℕ) (hd : VCDim X C_new = d) (hd_pos : 1 ≤ d)
-    (ε δ : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1 / 4)
-    (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hδ2 : δ ≤ 1 / 7)
-    (hPAC : ∀ (D : MeasureTheory.Measure X), MeasureTheory.IsProbabilityMeasure D →
-      ∀ c ∈ C_new,
-        MeasureTheory.Measure.pi
-          (fun _ : Fin (ML.sampleComplexity env ε δ) => D)
-          { xs : Fin (ML.sampleComplexity env ε δ) → X |
-            D { x | (ML.learn env).learn (fun i => (xs i, c (xs i))) x ≠ c x }
-              ≤ ENNReal.ofReal ε }
-          ≥ ENNReal.ofReal (1 - δ)) :
-    Nat.ceil ((d - 1 : ℝ) / 2) ≤ ML.sampleComplexity env ε δ := by
-  exact pac_lower_bound_member X C_new d hd ε δ hε hε1 hδ hδ1 hδ2 hd_pos
-    (ML.sampleComplexity env ε δ) ⟨ML.learn env, hPAC⟩
-
-/-- Baxter's multi-task lower bound: any sample-based meta-learner
-    that achieves PAC on a new task C_new with VCDim = d, after seeing
-    n training tasks with m samples each, requires ⌈(d-1)/2⌉ samples
-    for the new task.
-
-    This is the n-independent version. The n-dependent improvement
-    m ≥ Ω(d/(ε²·n)) requires the product-measure information-theoretic
-    argument.
-
-    Key insight: the meta-learner's output (L, mf) is a PAC witness
-    for C_new. By pac_lower_bound_member, any PAC witness requires
-    at least ⌈(d-1)/2⌉ samples. The meta-learner's training phase
-    (seeing n tasks) cannot reduce this bound because the new task's
-    concept class is adversarially chosen AFTER training.
-
-    The n-dependent improvement (Baxter 2000, Theorem 3):
-    For the PRODUCT measure over n tasks × m samples per task,
-    the adversary argument gives m ≥ Ω(d/(ε²·n)).
-    This requires:
-    - TaskDistribution: a measure over concept classes
-    - Product measure: D^(n×m) decomposed as (D^m)^n
-    - Information-theoretic counting: n·m bits vs 2^d labelings
-    This theorem proves the n-independent base case. -/
-theorem baxter_full (X : Type u) [MeasurableSpace X]
+/-- For fixed training data, if the resulting learner satisfies the uniform PAC guarantee
+on a new task `C_new` of VC dimension `d`, then it needs at least `⌈(d - 1) / 2⌉`
+samples from that task. The bound is independent of the number of training tasks and the
+number of examples per training task. This is the no-free-lunch bound
+`pac_lower_bound_member` applied to the learner produced from the training data. -/
+theorem sampleMetaLearner_output_nfl_lower_bound (X : Type u) [MeasurableSpace X]
     [MeasurableSingletonClass X]
     (SML : SampleMetaLearner X)
     (C_new : ConceptClass X Bool)
@@ -1047,104 +942,3 @@ theorem baxter_full (X : Type u) [MeasurableSpace X]
     Nat.ceil ((d - 1 : ℝ) / 2) ≤ SML.sampleComplexity n m ε δ := by
   apply pac_lower_bound_member X C_new d hd ε δ hε hε1 hδ hδ1 hδ2 hd_pos
   exact ⟨SML.learn training_data, hPAC⟩
-
-/-- VC dimension does not determine SQ hardness:
-    there exists a concept class with finite VC dimension but infinite SQ dimension
-    under some distribution at some positive correlation threshold.
-    Witness: singleton indicators on ℕ, with SQDimension = ⊤ at τ = 1.
-    For any probability D on ℕ, the correlation between distinct indicators 1_i, 1_j
-    is |1 - 2(D({i}) + D({j}))| ≤ 1, so every finite subset of C qualifies at τ = 1.
-    Since C is infinite, SQDimension = ⊤.
-    The statement quantifies the measurable domain, distribution, and threshold
-    parameters used by `SQDimension`. -/
-theorem vcdim_not_implies_hardness :
-    ∃ (X : Type) (_ : MeasurableSpace X) (C : ConceptClass X Bool),
-      VCDim X C < ⊤ ∧
-      ∃ (D : MeasureTheory.Measure X) (_ : MeasureTheory.IsProbabilityMeasure D)
-        (τ : ℝ), 0 < τ ∧ SQDimension X C D τ = ⊤ := by
-  -- Witness: X = ℕ, C = singleton indicators {fun x => decide (x = n) | n : ℕ}.
-  -- VCDim = 1: shatters any singleton {n}, cannot shatter any pair {n, m}.
-  -- SQDimension = ⊤ at τ = 1 for ANY probability D:
-  -- Correlation between distinct indicators = |1 - 2(D({i}) + D({j}))| ≤ 1 = τ,
-  -- so every finite subfamily has pairwise |corr| ≤ 1 = τ. Since C is infinite, SQDim = ⊤.
-  let C : ConceptClass ℕ Bool := { f | ∃ n : ℕ, f = fun x => decide (x = n) }
-  refine ⟨ℕ, inferInstance, C, ?_, ?_⟩
-  · -- VCDim C < ⊤: C shatters singletons but not pairs.
-    -- Upper bound: VCDim ≤ 1.
-    -- For any S with |S| ≥ 2, let a, b ∈ S with a ≠ b.
-    -- The labeling f(a) = true, f(b) = true requires ∃ n, (a == n) = true ∧ (b == n) = true,
-    -- i.e., a = n = b, contradicting a ≠ b. So S is not shattered.
-    have hle : VCDim ℕ C ≤ 1 := by
-      unfold VCDim
-      apply iSup₂_le
-      intro S hS
-      -- Show: if S is shattered by C, then |S| ≤ 1.
-      -- Contrapositive: if |S| ≥ 2, S is not shattered.
-      by_contra h
-      push Not at h
-      -- h : (1 : WithTop ℕ) < ↑S.card
-      have hcard : 1 < S.card := by
-        simp_all
-      obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp hcard
-      -- The all-true labeling: every point gets label `true`.
-      obtain ⟨c, hcC, hcall⟩ := hS (fun _ => true)
-      obtain ⟨n, hn⟩ := hcC
-      have ha' := hcall ⟨a, ha⟩
-      have hb' := hcall ⟨b, hb⟩
-      -- c = fun x => decide (x = n), so c a = true means a = n, c b = true means b = n
-      simp_all
-    exact lt_of_le_of_lt hle (WithTop.coe_lt_top 1)
-  · -- SQDimension C D τ = ⊤ at D = Dirac at 0, τ = 1.
-    -- For the Dirac measure δ₀ on ℕ and τ = 1:
-    -- The correlation |∫ (if c₁ x = c₂ x then 1 else -1) dδ₀| ≤ 1 = τ always holds
-    -- (since the integrand is bounded by 1 in absolute value and δ₀ is a probability measure).
-    -- So every finite subfamily of C satisfies the pairwise bound at τ = 1.
-    -- Since C is infinite, SQDim = ⊤.
-    refine ⟨MeasureTheory.Measure.dirac 0,
-            MeasureTheory.Measure.dirac.isProbabilityMeasure,
-            1, one_pos, ?_⟩
-    -- Show SQDimension ℕ C (Measure.dirac 0) 1 = ⊤.
-    -- SQDimension is ⨆ over Finsets S of concepts with S ⊆ C and pairwise |corr| ≤ 1.
-    -- For any n, we can find a Finset of n+1 distinct concepts in C with |corr| ≤ 1.
-    -- The bound |corr| ≤ 1 is trivially satisfied for any integrand bounded by [-1, 1]
-    -- under any probability measure.
-    -- The hard part: constructing the Finset witness with the integral bound.
-    -- The integral ∫ x, (if c₁ x = c₂ x then 1 else -1) ∂(dirac 0) evaluates to
-    -- (if c₁ 0 = c₂ 0 then 1 else -1), and |±1| ≤ 1 = τ.
-    -- So the pairwise correlation condition holds for ALL pairs at τ = 1.
-    -- Strategy: show ∀ b < ⊤, ∃ S with card > b and pairwise |corr| ≤ 1.
-    -- For each n, construct a Finset of n distinct singleton indicators.
-    -- The pairwise |correlation| ≤ 1 holds trivially under Dirac measure
-    -- (∫ f d(dirac 0) = f 0, and |f 0| ≤ 1 since f 0 ∈ {-1, 1}).
-    unfold SQDimension
-    rw [iSup₂_eq_top]
-    intro b hb
-    -- b < ⊤ in WithTop ℕ, so b = ↑n for some n.
-    obtain ⟨n, rfl⟩ := WithTop.ne_top_iff_exists.mp (ne_top_of_lt hb)
-    -- Construct Finset of n+1 distinct concepts from C.
-    classical
-    let mkIndicator : ℕ → Concept ℕ Bool := fun k x => decide (x = k)
-    have hinj : Function.Injective mkIndicator := by
-      intro k₁ k₂ heq
-      have h := congr_fun heq k₁
-      simpa [mkIndicator] using h
-    let S : Finset (Concept ℕ Bool) := (Finset.range (n + 1)).image mkIndicator
-    have hcard : S.card = n + 1 := by
-      rw [Finset.card_image_of_injective _ hinj]
-      exact Finset.card_range (n + 1)
-    -- S ⊆ C: every indicator is in C.
-    have hsubC : ↑S ⊆ C := by
-      intro f hf
-      simp only [S, Finset.coe_image, Set.mem_image, Finset.mem_coe, Finset.mem_range] at hf
-      obtain ⟨k, _, rfl⟩ := hf
-      exact ⟨k, rfl⟩
-    -- Pairwise correlation ≤ 1: under dirac 0, ∫ f d(dirac 0) = f 0.
-    have hcorr : ∀ c₁ ∈ S, ∀ c₂ ∈ S, c₁ ≠ c₂ →
-        |∫ x, (if c₁ x = c₂ x then (1 : ℝ) else -1)
-          ∂MeasureTheory.Measure.dirac (0 : ℕ)| ≤ 1 := by
-      intro c₁ _ c₂ _ _
-      rw [MeasureTheory.integral_dirac]
-      split_ifs <;> simp
-    refine ⟨S, ⟨hsubC, hcorr⟩, ?_⟩
-    rw [hcard]
-    exact WithTop.coe_lt_coe.mpr (Nat.lt_succ_of_le (le_refl n))

@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.ElementaryMove
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.ElementaryMove
 
 /-!
 # Transporting the elementary move to a thin kite
@@ -13,6 +15,8 @@ Schoenflies induction.  This file transports it piecewise-affinely to a kite who
 upper margins are an arbitrary positive `δ`.  The two halves of the outer kite form a
 two-triangle mesh, so the transport is supplied by the canonical realization homeomorphism.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -205,7 +209,7 @@ theorem thinKitePatch_subset_leftCone {δ : ℝ} (hδ : 0 ≤ δ) {p : Plane}
   have hs : thinKiteScale δ = (1 + 2 * δ) / 4 := rfl
   constructor
   · simp only [thinKiteMap, planePoint_apply_zero]
-    linarith
+    linarith only [hLL, hUL]
   · constructor
     · simp only [thinKiteMap, planePoint_apply_zero, planePoint_apply_one]
       rw [hs]
@@ -304,7 +308,7 @@ theorem exists_leftBase_openSegment_mem_kiteTriangle {q : Plane}
       · have htd : t * (dx + dy) < 1 := by
           dsimp [t]
           field_simp
-          nlinarith
+          linarith only []
         linarith
       · nlinarith [mul_nonneg ht.le (sub_nonneg.mpr hyx)]
       · exact mul_nonneg ht.le hy0
@@ -314,7 +318,7 @@ theorem exists_leftBase_openSegment_mem_kiteTriangle {q : Plane}
       fin_cases i <;>
         simp [w, p, kiteTrianglePosition, AffineMap.lineMap_apply_module,
           planePoint, dx, dy]
-      all_goals ring
+      ring
   exact ⟨p, ⟨hpSegment, by simpa using hpNe⟩, hpTriangle⟩
 
 /-- A ray from the right base vertex whose direction lies in the original triangle cone enters
@@ -356,7 +360,7 @@ theorem exists_rightBase_openSegment_mem_kiteTriangle {q : Plane}
       · have htd : t * (dx + dy) < 1 := by
           dsimp [t]
           field_simp
-          nlinarith
+          linarith only []
         linarith
       · exact mul_nonneg ht.le hy0
     · simp [w]
@@ -365,7 +369,7 @@ theorem exists_rightBase_openSegment_mem_kiteTriangle {q : Plane}
       fin_cases i <;>
         simp [w, p, kiteTrianglePosition, AffineMap.lineMap_apply_module,
           planePoint, dx, dy]
-      all_goals ring
+      ring
   exact ⟨p, ⟨hpSegment, by simpa using hpNe⟩, hpTriangle⟩
 
 /-- If a segment leaves the left base vertex without entering the triangle, its direction is
@@ -406,6 +410,20 @@ theorem rightBase_direction_outside_kiteTriangle {q : Plane}
   have hpRight := havoid ⟨hpSegment.1, hpTriangle⟩
   exact hpSegment.2 (by simpa using hpRight)
 
+/-- The left base vertex is fixed by every thin-kite transport. -/
+private theorem thinKitePatch_leftBase_mem (δ : ℝ) :
+    planePoint (-1) 0 ∈ thinKitePatch δ := by
+  exact ⟨planePoint (-1) 0, Or.inl <|
+    subset_convexHull ℝ _ ⟨2, rfl⟩, by
+      simp [thinKiteMap, planePoint]⟩
+
+/-- The right base vertex is fixed by every thin-kite transport. -/
+private theorem thinKitePatch_rightBase_mem (δ : ℝ) :
+    planePoint 1 0 ∈ thinKitePatch δ := by
+  exact ⟨planePoint 1 0, Or.inr <|
+    subset_convexHull ℝ _ ⟨2, rfl⟩, by
+      simp [thinKiteMap, planePoint]⟩
+
 /-- A segment leaving the left base vertex outside the triangle misses every sufficiently thin
 kite except at that vertex. -/
 theorem exists_thinKitePatch_inter_leftSegment_eq_singleton {q : Plane}
@@ -419,7 +437,7 @@ theorem exists_thinKitePatch_inter_leftSegment_eq_singleton {q : Plane}
     apply Set.Subset.antisymm
     · rintro p ⟨hpPatch, hpSegment⟩
       by_cases hpLeft : p = planePoint (-1) 0
-      · simp [hpLeft]
+      · simp only [hpLeft, Set.mem_singleton_iff]
       rw [segment_eq_image_lineMap] at hpSegment
       obtain ⟨t, ht, rfl⟩ := hpSegment
       have htne : t ≠ 0 := by
@@ -430,30 +448,31 @@ theorem exists_thinKitePatch_inter_leftSegment_eq_singleton {q : Plane}
       have hcone := thinKitePatch_subset_leftCone hδ.le hpPatch
       have hcoord0 :
           (AffineMap.lineMap (planePoint (-1) 0) q t) 0 + 1 = t * (q 0 + 1) := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_zero, smul_eq_mul]
         ring
       have hdx0 : q 0 + 1 = 0 := by
         rw [hcoord0] at hcone
-        nlinarith
+        nlinarith only [htpos, hx, hcone.1]
       have hcoord1 :
           (AffineMap.lineMap (planePoint (-1) 0) q t) 1 = t * q 1 := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_one, smul_eq_mul, mul_zero, zero_add]
       rw [hcoord0, hdx0, mul_zero] at hcone
       rw [hcoord1] at hcone
-      have hdy0 : q 1 = 0 := by nlinarith
+      have hdy0 : q 1 = 0 := by nlinarith only [htpos, hcone]
       exfalso
       apply hq
       apply plane_ext
       · simp only [planePoint_apply_zero]
-        linarith
-      · simpa [planePoint] using hdy0
+        linarith only [hdx0]
+      · simpa only [Fin.isValue, planePoint, Matrix.cons_val_one,
+        Matrix.cons_val_fin_one] using hdy0
     · intro p hp
       rw [Set.mem_singleton_iff] at hp
       subst p
       refine ⟨?_, left_mem_segment ℝ _ _⟩
-      exact ⟨planePoint (-1) 0, Or.inl <|
-        subset_convexHull ℝ _ ⟨2, rfl⟩, by
-          simp [thinKiteMap, planePoint]⟩
+      exact thinKitePatch_leftBase_mem δ
   · let ε := -q 1 / (q 0 + 1)
     have hε : 0 < ε := by
       dsimp [ε]
@@ -462,7 +481,7 @@ theorem exists_thinKitePatch_inter_leftSegment_eq_singleton {q : Plane}
     apply Set.Subset.antisymm
     · rintro p ⟨hpPatch, hpSegment⟩
       by_cases hpLeft : p = planePoint (-1) 0
-      · simp [hpLeft]
+      · simp only [hpLeft, Set.mem_singleton_iff]
       rw [segment_eq_image_lineMap] at hpSegment
       obtain ⟨t, ht, rfl⟩ := hpSegment
       have htne : t ≠ 0 := by
@@ -473,24 +492,24 @@ theorem exists_thinKitePatch_inter_leftSegment_eq_singleton {q : Plane}
       have hcone := thinKitePatch_subset_leftCone hδ.le hpPatch
       have hcoord0 :
           (AffineMap.lineMap (planePoint (-1) 0) q t) 0 + 1 = t * (q 0 + 1) := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_zero, smul_eq_mul]
         ring
       have hcoord1 :
           (AffineMap.lineMap (planePoint (-1) 0) q t) 1 = t * q 1 := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_one, smul_eq_mul, mul_zero, zero_add]
       rw [hcoord0, hcoord1] at hcone
       have hmargin : δ * (q 0 + 1) < -q 1 := by
         dsimp [ε] at hδε
         exact (lt_div_iff₀ hx).mp hδε
       exfalso
-      nlinarith
+      nlinarith only [htpos, hmargin, hcone]
     · intro p hp
       rw [Set.mem_singleton_iff] at hp
       subst p
       refine ⟨?_, left_mem_segment ℝ _ _⟩
-      exact ⟨planePoint (-1) 0, Or.inl <|
-        subset_convexHull ℝ _ ⟨2, rfl⟩, by
-          simp [thinKiteMap, planePoint]⟩
+      exact thinKitePatch_leftBase_mem δ
   · let ε := q 1 / (q 0 + 1) - 1
     have hε : 0 < ε := by
       dsimp [ε]
@@ -500,7 +519,7 @@ theorem exists_thinKitePatch_inter_leftSegment_eq_singleton {q : Plane}
     apply Set.Subset.antisymm
     · rintro p ⟨hpPatch, hpSegment⟩
       by_cases hpLeft : p = planePoint (-1) 0
-      · simp [hpLeft]
+      · simp only [hpLeft, Set.mem_singleton_iff]
       rw [segment_eq_image_lineMap] at hpSegment
       obtain ⟨t, ht, rfl⟩ := hpSegment
       have htne : t ≠ 0 := by
@@ -511,26 +530,26 @@ theorem exists_thinKitePatch_inter_leftSegment_eq_singleton {q : Plane}
       have hcone := thinKitePatch_subset_leftCone hδ.le hpPatch
       have hcoord0 :
           (AffineMap.lineMap (planePoint (-1) 0) q t) 0 + 1 = t * (q 0 + 1) := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_zero, smul_eq_mul]
         ring
       have hcoord1 :
           (AffineMap.lineMap (planePoint (-1) 0) q t) 1 = t * q 1 := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_one, smul_eq_mul, mul_zero, zero_add]
       rw [hcoord0, hcoord1] at hcone
       have hmargin : (1 + δ) * (q 0 + 1) < q 1 := by
         dsimp [ε] at hδε
         rw [lt_sub_iff_add_lt] at hδε
         have := (lt_div_iff₀ hx).mp hδε
-        nlinarith
+        simpa only [add_comm] using this
       exfalso
-      nlinarith
+      nlinarith only [htpos, hmargin, hcone]
     · intro p hp
       rw [Set.mem_singleton_iff] at hp
       subst p
       refine ⟨?_, left_mem_segment ℝ _ _⟩
-      exact ⟨planePoint (-1) 0, Or.inl <|
-        subset_convexHull ℝ _ ⟨2, rfl⟩, by
-          simp [thinKiteMap, planePoint]⟩
+      exact thinKitePatch_leftBase_mem δ
 
 /-- A segment leaving the right base vertex outside the triangle misses every sufficiently thin
 kite except at that vertex. -/
@@ -545,7 +564,7 @@ theorem exists_thinKitePatch_inter_rightSegment_eq_singleton {q : Plane}
     apply Set.Subset.antisymm
     · rintro p ⟨hpPatch, hpSegment⟩
       by_cases hpRight : p = planePoint 1 0
-      · simp [hpRight]
+      · simp only [hpRight, Set.mem_singleton_iff]
       rw [segment_eq_image_lineMap] at hpSegment
       obtain ⟨t, ht, rfl⟩ := hpSegment
       have htne : t ≠ 0 := by
@@ -556,30 +575,31 @@ theorem exists_thinKitePatch_inter_rightSegment_eq_singleton {q : Plane}
       have hcone := thinKitePatch_subset_rightCone hδ.le hpPatch
       have hcoord0 :
           1 - (AffineMap.lineMap (planePoint 1 0) q t) 0 = t * (1 - q 0) := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_zero, smul_eq_mul]
         ring
       have hdx0 : 1 - q 0 = 0 := by
         rw [hcoord0] at hcone
-        nlinarith
+        nlinarith only [htpos, hx, hcone.1]
       have hcoord1 :
           (AffineMap.lineMap (planePoint 1 0) q t) 1 = t * q 1 := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_one, smul_eq_mul, mul_zero, zero_add]
       rw [hcoord0, hdx0, mul_zero] at hcone
       rw [hcoord1] at hcone
-      have hdy0 : q 1 = 0 := by nlinarith
+      have hdy0 : q 1 = 0 := by nlinarith only [htpos, hcone]
       exfalso
       apply hq
       apply plane_ext
       · simp only [planePoint_apply_zero]
-        linarith
-      · simpa [planePoint] using hdy0
+        linarith only [hdx0]
+      · simpa only [Fin.isValue, planePoint, Matrix.cons_val_one,
+        Matrix.cons_val_fin_one] using hdy0
     · intro p hp
       rw [Set.mem_singleton_iff] at hp
       subst p
       refine ⟨?_, left_mem_segment ℝ _ _⟩
-      exact ⟨planePoint 1 0, Or.inr <|
-        subset_convexHull ℝ _ ⟨2, rfl⟩, by
-          simp [thinKiteMap, planePoint]⟩
+      exact thinKitePatch_rightBase_mem δ
   · let ε := -q 1 / (1 - q 0)
     have hε : 0 < ε := by
       dsimp [ε]
@@ -588,7 +608,7 @@ theorem exists_thinKitePatch_inter_rightSegment_eq_singleton {q : Plane}
     apply Set.Subset.antisymm
     · rintro p ⟨hpPatch, hpSegment⟩
       by_cases hpRight : p = planePoint 1 0
-      · simp [hpRight]
+      · simp only [hpRight, Set.mem_singleton_iff]
       rw [segment_eq_image_lineMap] at hpSegment
       obtain ⟨t, ht, rfl⟩ := hpSegment
       have htne : t ≠ 0 := by
@@ -599,24 +619,24 @@ theorem exists_thinKitePatch_inter_rightSegment_eq_singleton {q : Plane}
       have hcone := thinKitePatch_subset_rightCone hδ.le hpPatch
       have hcoord0 :
           1 - (AffineMap.lineMap (planePoint 1 0) q t) 0 = t * (1 - q 0) := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_zero, smul_eq_mul]
         ring
       have hcoord1 :
           (AffineMap.lineMap (planePoint 1 0) q t) 1 = t * q 1 := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_one, smul_eq_mul, mul_zero, zero_add]
       rw [hcoord0, hcoord1] at hcone
       have hmargin : δ * (1 - q 0) < -q 1 := by
         dsimp [ε] at hδε
         exact (lt_div_iff₀ hx).mp hδε
       exfalso
-      nlinarith
+      nlinarith only [htpos, hmargin, hcone]
     · intro p hp
       rw [Set.mem_singleton_iff] at hp
       subst p
       refine ⟨?_, left_mem_segment ℝ _ _⟩
-      exact ⟨planePoint 1 0, Or.inr <|
-        subset_convexHull ℝ _ ⟨2, rfl⟩, by
-          simp [thinKiteMap, planePoint]⟩
+      exact thinKitePatch_rightBase_mem δ
   · let ε := q 1 / (1 - q 0) - 1
     have hε : 0 < ε := by
       dsimp [ε]
@@ -626,7 +646,7 @@ theorem exists_thinKitePatch_inter_rightSegment_eq_singleton {q : Plane}
     apply Set.Subset.antisymm
     · rintro p ⟨hpPatch, hpSegment⟩
       by_cases hpRight : p = planePoint 1 0
-      · simp [hpRight]
+      · simp only [hpRight, Set.mem_singleton_iff]
       rw [segment_eq_image_lineMap] at hpSegment
       obtain ⟨t, ht, rfl⟩ := hpSegment
       have htne : t ≠ 0 := by
@@ -637,26 +657,26 @@ theorem exists_thinKitePatch_inter_rightSegment_eq_singleton {q : Plane}
       have hcone := thinKitePatch_subset_rightCone hδ.le hpPatch
       have hcoord0 :
           1 - (AffineMap.lineMap (planePoint 1 0) q t) 0 = t * (1 - q 0) := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_zero, smul_eq_mul]
         ring
       have hcoord1 :
           (AffineMap.lineMap (planePoint 1 0) q t) 1 = t * q 1 := by
-        simp [AffineMap.lineMap_apply_module, planePoint]
+        simp only [AffineMap.lineMap_apply_module, PiLp.add_apply,
+          PiLp.smul_apply, planePoint_apply_one, smul_eq_mul, mul_zero, zero_add]
       rw [hcoord0, hcoord1] at hcone
       have hmargin : (1 + δ) * (1 - q 0) < q 1 := by
         dsimp [ε] at hδε
         rw [lt_sub_iff_add_lt] at hδε
         have := (lt_div_iff₀ hx).mp hδε
-        nlinarith
+        simpa only [add_comm] using this
       exfalso
-      nlinarith
+      nlinarith only [htpos, hmargin, hcone]
     · intro p hp
       rw [Set.mem_singleton_iff] at hp
       subst p
       refine ⟨?_, left_mem_segment ℝ _ _⟩
-      exact ⟨planePoint 1 0, Or.inr <|
-        subset_convexHull ℝ _ ⟨2, rfl⟩, by
-          simp [thinKiteMap, planePoint]⟩
+      exact thinKitePatch_rightBase_mem δ
 
 theorem thinKiteMap_zero_mem_triangle {q : Plane} (hq : q ∈ diamondPatch) :
     thinKiteMap 0 q ∈ convexHull ℝ (Set.range kiteTrianglePosition) := by
@@ -682,7 +702,7 @@ theorem thinKiteMap_zero_mem_triangle {q : Plane} (hq : q ∈ diamondPatch) :
     ring
   · ext i
     fin_cases i <;> simp [w, r, kiteTrianglePosition, thinKiteMap, planePoint]
-    all_goals ring
+    ring
 
 /-- Every open neighborhood of the limiting triangle contains all sufficiently thin normalized
 kites. -/
@@ -821,12 +841,12 @@ theorem thinKiteSource_lower {δ : ℝ} (hδ : 0 < δ) : -2 < thinKiteSource δ 
 theorem thinKiteSource_upper {δ : ℝ} (hδ : 0 < δ) : thinKiteSource δ < 2 := by
   have hd : 0 < 1 + 2 * δ := by positivity
   rw [thinKiteSource, div_lt_iff₀ hd]
-  nlinarith
+  linarith only [hd]
 
 theorem thinKiteTarget_lower {δ : ℝ} (hδ : 0 < δ) : -2 < thinKiteTarget δ := by
   have hd : 0 < 1 + 2 * δ := by positivity
   rw [thinKiteTarget, lt_div_iff₀ hd]
-  nlinarith
+  linarith only [hd]
 
 theorem thinKiteTarget_upper {δ : ℝ} (hδ : 0 < δ) : thinKiteTarget δ < 2 := by
   have hd : 0 < 1 + 2 * δ := by positivity
@@ -1145,6 +1165,25 @@ theorem thinKiteAmbientHomeomorph_image_rightSpoke (δ : ℝ) (hδ : 0 < δ) :
       ⟨c, hc, rfl⟩, thinKiteAmbientHomeomorph_rightSpoke δ hδ c hc⟩
 
 /-- The thin-kite homeomorphism is affine on every subsegment of its left base half. -/
+theorem image_subsegment_of_lineMap_eq (f : Plane → Plane) (p q p' q' : Plane)
+    (hf : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      f (AffineMap.lineMap p q t) = AffineMap.lineMap p' q' t)
+    {a b : Plane} (ha : a ∈ segment ℝ p q) (hb : b ∈ segment ℝ p q) :
+    f '' segment ℝ a b = segment ℝ (f a) (f b) := by
+  rw [segment_eq_image_lineMap] at ha hb
+  obtain ⟨s, hs, rfl⟩ := ha
+  obtain ⟨r, hr, rfl⟩ := hb
+  have hsub : segment ℝ s r ⊆ Set.Icc (0 : ℝ) 1 :=
+    (convex_Icc (0 : ℝ) 1).segment_subset hs hr
+  calc
+    _ = f '' (AffineMap.lineMap p q '' segment ℝ s r) := by
+      rw [image_segment]
+    _ = AffineMap.lineMap p' q' '' segment ℝ s r := by
+      rw [Set.image_image]
+      exact Set.image_congr fun t ht => hf t (hsub ht)
+    _ = _ := by rw [image_segment, hf s hs, hf r hr]
+
+/-- The thin-kite homeomorphism is affine on every subsegment of its left base half. -/
 theorem thinKiteAmbientHomeomorph_image_segment_of_endpoints_mem_leftSpoke
     (δ : ℝ) (hδ : 0 < δ) {a b : Plane}
     (ha : a ∈ segment ℝ (planePoint (-1) 0) (planePoint 0 0))
@@ -1152,42 +1191,8 @@ theorem thinKiteAmbientHomeomorph_image_segment_of_endpoints_mem_leftSpoke
     thinKiteAmbientHomeomorph δ hδ '' segment ℝ a b =
       segment ℝ (thinKiteAmbientHomeomorph δ hδ a)
         (thinKiteAmbientHomeomorph δ hδ b) := by
-  rw [segment_eq_image_lineMap] at ha hb
-  obtain ⟨s, hs, rfl⟩ := ha
-  obtain ⟨r, hr, rfl⟩ := hb
-  let L := planePoint (-1) 0
-  let C := planePoint 0 0
-  let A := planePoint 0 1
-  have hline (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-      thinKiteAmbientHomeomorph δ hδ
-          (AffineMap.lineMap (AffineMap.lineMap L C s)
-            (AffineMap.lineMap L C r) t) =
-        AffineMap.lineMap
-          (thinKiteAmbientHomeomorph δ hδ (AffineMap.lineMap L C s))
-          (thinKiteAmbientHomeomorph δ hδ (AffineMap.lineMap L C r)) t := by
-    have hsr : (1 - t) * s + t * r ∈ Set.Icc (0 : ℝ) 1 := by
-      have hmem := (convex_Icc (0 : ℝ) 1).segment_subset hs hr
-        (lineMap_mem_segment ℝ s r ht)
-      simpa [AffineMap.lineMap_apply_module] using hmem
-    rw [show AffineMap.lineMap (AffineMap.lineMap L C s)
-          (AffineMap.lineMap L C r) t =
-        AffineMap.lineMap L C ((1 - t) * s + t * r) by
-      ext i
-      fin_cases i <;> simp [AffineMap.lineMap_apply_module] <;> ring]
-    rw [thinKiteAmbientHomeomorph_leftSpoke δ hδ _ hsr,
-      thinKiteAmbientHomeomorph_leftSpoke δ hδ s hs,
-      thinKiteAmbientHomeomorph_leftSpoke δ hδ r hr]
-    ext i
-    fin_cases i <;> simp [AffineMap.lineMap_apply_module] ; ring
-  rw [segment_eq_image_lineMap, segment_eq_image_lineMap]
-  ext p
-  constructor
-  · rintro ⟨q, ⟨t, ht, rfl⟩, rfl⟩
-    exact ⟨t, ht, by simpa [L, C] using (hline t ht).symm⟩
-  · rintro ⟨t, ht, rfl⟩
-    exact ⟨AffineMap.lineMap (AffineMap.lineMap L C s)
-      (AffineMap.lineMap L C r) t, ⟨t, ht, rfl⟩,
-        by simpa [L, C] using hline t ht⟩
+  exact image_subsegment_of_lineMap_eq _ _ _ _ _
+    (thinKiteAmbientHomeomorph_leftSpoke δ hδ) ha hb
 
 /-- The thin-kite homeomorphism is affine on every subsegment of its right base half. -/
 theorem thinKiteAmbientHomeomorph_image_segment_of_endpoints_mem_rightSpoke
@@ -1198,42 +1203,8 @@ theorem thinKiteAmbientHomeomorph_image_segment_of_endpoints_mem_rightSpoke
       segment ℝ (thinKiteAmbientHomeomorph δ hδ a)
         (thinKiteAmbientHomeomorph δ hδ b) := by
   rw [segment_symm] at ha hb
-  rw [segment_eq_image_lineMap] at ha hb
-  obtain ⟨s, hs, rfl⟩ := ha
-  obtain ⟨r, hr, rfl⟩ := hb
-  let R := planePoint 1 0
-  let C := planePoint 0 0
-  let A := planePoint 0 1
-  have hline (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-      thinKiteAmbientHomeomorph δ hδ
-          (AffineMap.lineMap (AffineMap.lineMap R C s)
-            (AffineMap.lineMap R C r) t) =
-        AffineMap.lineMap
-          (thinKiteAmbientHomeomorph δ hδ (AffineMap.lineMap R C s))
-          (thinKiteAmbientHomeomorph δ hδ (AffineMap.lineMap R C r)) t := by
-    have hsr : (1 - t) * s + t * r ∈ Set.Icc (0 : ℝ) 1 := by
-      have hmem := (convex_Icc (0 : ℝ) 1).segment_subset hs hr
-        (lineMap_mem_segment ℝ s r ht)
-      simpa [AffineMap.lineMap_apply_module] using hmem
-    rw [show AffineMap.lineMap (AffineMap.lineMap R C s)
-          (AffineMap.lineMap R C r) t =
-        AffineMap.lineMap R C ((1 - t) * s + t * r) by
-      ext i
-      fin_cases i <;> simp [AffineMap.lineMap_apply_module] <;> ring]
-    rw [thinKiteAmbientHomeomorph_rightSpoke δ hδ _ hsr,
-      thinKiteAmbientHomeomorph_rightSpoke δ hδ s hs,
-      thinKiteAmbientHomeomorph_rightSpoke δ hδ r hr]
-    ext i
-    fin_cases i <;> simp [AffineMap.lineMap_apply_module] ; ring
-  rw [segment_eq_image_lineMap, segment_eq_image_lineMap]
-  ext p
-  constructor
-  · rintro ⟨q, ⟨t, ht, rfl⟩, rfl⟩
-    exact ⟨t, ht, by simpa [R, C] using (hline t ht).symm⟩
-  · rintro ⟨t, ht, rfl⟩
-    exact ⟨AffineMap.lineMap (AffineMap.lineMap R C s)
-      (AffineMap.lineMap R C r) t, ⟨t, ht, rfl⟩,
-        by simpa [R, C] using hline t ht⟩
+  exact image_subsegment_of_lineMap_eq _ _ _ _ _
+    (thinKiteAmbientHomeomorph_rightSpoke δ hδ) ha hb
 
 theorem baseSegment_eq_spokes :
     segment ℝ (planePoint (-1) 0) (planePoint 1 0) =

@@ -3,14 +3,25 @@ Copyright (c) 2026 Sven Manthe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sven Manthe
 -/
+module
 
-import LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Games
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Games
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.General
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.Meta
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Data.Set.Subset
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.BuildStrategies
 
 Auxiliary declarations for the Borel determinacy formalization.
 -/
+
+@[expose] public section
 
 
 namespace GaleStewartGame
@@ -87,7 +98,7 @@ lemma _root_.GaleStewartGame.Game.AllWinning.existsWinning
   subset_trans (by simp) (Set.image_mono h.superset)⟩
 /-- Extend a pre-strategy to a quasi-strategy. The definition boundary keeps API-level simp
 lemmas stated through `extQuasi` instead of exposing the `tryAndElse` implementation. -/
-def extQuasi (S : PreStrategy T p) (h : IsPruned T) : QuasiStrategy T p :=
+noncomputable def extQuasi (S : PreStrategy T p) (h : IsPruned T) : QuasiStrategy T p :=
   ⟨tryAndElse S ⊤, quasi_of_planB <| top_isQuasi h⟩
 lemma eq_extQuasi (S : PreStrategy T p) (hT : IsPruned T)
   (h : ∀ (x : S.subtree) (hp : IsPosition x.val p), ∃ a, a ∈ S (S.subtreeIncl x) hp) :
@@ -302,7 +313,7 @@ def defensivePre (G : Game A) (p : Player) : PreStrategy G.tree p :=
 @[congr] lemma defensivePre_subtree {hG : G = G'} {hp : p = p'} :
   (defensivePre G p).subtree = (defensivePre G' p').subtree := by congr!
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
-def defensiveQuasi (G : Game A) (p : Player) := (defensivePre G p).extQuasi
+noncomputable def defensiveQuasi (G : Game A) (p : Player) := (defensivePre G p).extQuasi
 @[congr] lemma defensiveQuasi_subtree {hG : G = G'} {hp : p = p'} h :
   (defensiveQuasi G p h).1.subtree = (defensiveQuasi G' p' (hG ▸ h)).1.subtree := by
   subst hG hp; rfl

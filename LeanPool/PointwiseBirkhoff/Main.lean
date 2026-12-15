@@ -3,26 +3,20 @@ Copyright (c) 2026 Lua Viana Reis, Oliver Butterley, Pietro Monticone. All right
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lua Viana Reis, Oliver Butterley, Pietro Monticone
 -/
+module
 
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
+public import Mathlib.Dynamics.BirkhoffSum.Average
 import Mathlib.Algebra.Order.Group.PartialSups
-import Mathlib.Algebra.Order.SuccPred.PartialSups
 import Mathlib.Dynamics.BirkhoffSum.QuasiMeasurePreserving
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.MeasurableSpace.Invariants
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Polyrith
+import Mathlib.Tactic.Positivity.Finset
 /-!
 # LeanPool.PointwiseBirkhoff.Main
 -/
+
+@[expose] public section
 
 open scoped MeasureTheory
 
@@ -37,7 +31,7 @@ def birkhoffMax (f : α → α) (φ : α → ℝ) : ℕ →o (α → ℝ) :=
 lemma birkhoffMax_succ : birkhoffMax f φ n.succ x = φ x + 0 ⊔ birkhoffMax f φ n (f x) := by
   have : birkhoffSum f φ ∘ .succ = fun k ↦ φ + birkhoffSum f φ k ∘ f := by
     funext k x; dsimp
-    rw [add_comm k 1, birkhoffSum_add f φ 1, birkhoffSum_one];
+    rw [add_comm k 1, birkhoffSum_add_right_apply f φ 1, birkhoffSum_one_apply];
     rfl
   nth_rw 1 [birkhoffMax, this, partialSups_const_add]
   simp only [Pi.add_apply, add_right_inj]
@@ -87,7 +81,7 @@ lemma birkhoffMax_measurable [MeasurableSpace α]
 
 open MeasureTheory Measure MeasurableSpace Filter Topology
 
-variable {α : Type*} [msα : MeasurableSpace α] (μ : Measure α := by volume_tac)
+variable {α : Type*} [msα : MeasurableSpace α] (μ : Measure α)
 
 /-- The supremum of `birkhoffSum f φ (n + 1) x` over `n : ℕ`. -/
 noncomputable def birkhoffSup (f : α → α) (φ : α → ℝ) (x : α) : EReal :=
@@ -100,7 +94,7 @@ lemma birkhoffSup_measurable
   (fun _ ↦ Measurable.coe_real_ereal (birkhoffSum_measurable hf hφ))
 
 /-- The set of points `x` for which `birkhoffSup f φ x = ⊤`. -/
-def divergentSet (f : α → α) (φ : α → ℝ) : Set α := (birkhoffSup f φ)⁻¹' {⊤}
+noncomputable def divergentSet (f : α → α) (φ : α → ℝ) : Set α := (birkhoffSup f φ)⁻¹' {⊤}
 
 lemma divergentSet_invariant : f x ∈ divergentSet f φ ↔ x ∈ divergentSet f φ := by
   constructor
@@ -114,7 +108,7 @@ lemma divergentSet_invariant : f x ∈ divergentSet f φ ↔ x ∈ divergentSet 
     | coe a =>
         rcases hx ↑(- φ x + a) (EReal.coe_lt_top _) with ⟨N, hN⟩
         norm_cast at *
-        rw [neg_add_lt_iff_lt_add, ← birkhoffSum_succ'] at hN
+        rw [neg_add_lt_iff_lt_add, ← birkhoffSum_succ_apply'] at hN
         use N + 1
   · intro hx
     simp only [divergentSet, Set.mem_preimage, birkhoffSup, Set.mem_singleton_iff,
@@ -129,7 +123,7 @@ lemma divergentSet_invariant : f x ∈ divergentSet f φ ↔ x ∈ divergentSet 
       conv =>
         congr
         intro i
-        rw [← add_lt_add_iff_left (φ x), ← birkhoffSum_succ']
+        rw [← add_lt_add_iff_left (φ x), ← birkhoffSum_succ_apply']
       cases N with
       | zero =>
         rcases hx ↑(birkhoffSum f φ 1 x) (EReal.coe_lt_top _) with ⟨N, hNN⟩
@@ -152,8 +146,7 @@ lemma divergentSet_mem_invalg
     {f : α → α} (hf : Measurable f)
     {φ : α → ℝ} (hφ : Measurable φ) :
     MeasurableSet[invariants f] (divergentSet f φ) :=
-  /- should be `Set.ext divergentSet_invariant` but it is VERY slow -/
-  ⟨divergentSet_measurable hf hφ, funext (fun _ ↦ propext divergentSet_invariant)⟩
+  ⟨divergentSet_measurable hf hφ, Set.ext (fun _ ↦ divergentSet_invariant)⟩
 
 lemma birkhoffMax_tendsto_top_mem_divergentSet (hx : x ∈ divergentSet f φ) :
     Tendsto (birkhoffMax f φ · x) atTop atTop := by
@@ -215,11 +208,7 @@ variable {f : α → α} (hf : MeasurePreserving f μ μ)
 
 lemma iterates_integrable {i : ℕ} (hf : MeasurePreserving f μ μ) (hφ : Integrable φ μ) :
     Integrable (φ ∘ f^[i]) μ := by
-  apply (integrable_map_measure _ _).mp
-  · rwa [(hf.iterate i).map_eq]
-  · rw [(hf.iterate i).map_eq]
-    exact hφ.aestronglyMeasurable
-  exact (hf.iterate i).measurable.aemeasurable
+  exact (hf.iterate i).integrable_comp_of_integrable hφ
 
 lemma birkhoffSum_integrable (hf : MeasurePreserving f μ μ) (hφ : Integrable φ μ) :
     Integrable (birkhoffSum f φ n) μ :=
@@ -288,7 +277,7 @@ lemma int_in_divergentSet_nonneg (hf : MeasurePreserving f μ μ)
 /- these seem to be missing? -/
 lemma nullMeasurableSpace_le {μ : Measure α} :
     msα ≤ NullMeasurableSpace.instMeasurableSpace (α := α) (μ := μ) :=
-  fun s hs ↦ ⟨s, hs, ae_eq_refl s⟩
+  fun s hs ↦ ⟨s, hs, EventuallyEqSet.rfl⟩
 
 variable [hμ : IsProbabilityMeasure μ]
 
@@ -326,7 +315,7 @@ lemma limsup_birkhoffAverage_nonpos_of_condexp_neg (hf : MeasurePreserving f μ 
 
 /-- Conditional expectation of an observable onto the invariant measurable space of `f`. -/
 noncomputable def invCondexp
-    (μ : Measure α := by volume_tac) (f : α → α) (φ : α → ℝ) : α → ℝ :=
+    (μ : Measure α) (f : α → α) (φ : α → ℝ) : α → ℝ :=
   μ[φ | invariants f]
 
 theorem birkhoffErgodicTheorem_aux {ε : ℝ} (hε : 0 < ε) (hf : MeasurePreserving f μ μ)

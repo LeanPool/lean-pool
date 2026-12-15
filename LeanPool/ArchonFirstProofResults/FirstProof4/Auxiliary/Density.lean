@@ -3,6 +3,11 @@ Copyright (c) 2026 FrenzyMath. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: FrenzyMath
 -/
+module
+
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
@@ -16,6 +21,8 @@ Monic real-rooted polynomials can be approximated by squarefree ones.
   any ε > 0 admits a monic squarefree polynomial of the same degree,
   also all-real-rooted, with coefficients within ε.
 -/
+
+@[expose] public section
 
 open Polynomial BigOperators Nat Finset
 
@@ -57,7 +64,7 @@ lemma continuous_prodPoly_coeff (m : ℕ) :
     have hprod_eq : ∀ r : Fin (n + 1) → ℝ,
         (∏ i : Fin (n + 1), (X - C (r i))).coeff k =
         ((∏ i : Fin n, (X - C (r (Fin.castSucc i)))) * (X - C (r (Fin.last n)))).coeff k := by
-      intro r; congr 1; exact Fin.prod_univ_castSucc _
+      intro r; rw [Fin.prod_univ_castSucc]
     simp_rw [hprod_eq]
     cases k with
     | zero =>

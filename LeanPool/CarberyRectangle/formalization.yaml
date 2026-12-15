@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nontrivial bounds for Carbery's rectangle problem
+  description: Proves two-sided logarithmic bounds on the largest area guaranteed
+    for an axis-parallel rectangle with four corners in a Lebesgue-measurable subset
+    of the unit square. For sufficiently small prescribed area α, the lower bound
+    is α² divided by 2 log(1/α) + log(log(1/α)) + C, and the upper bound is C α² divided
+    by log(log(log(1/α))). The upper bound is realized by open sets of exact area,
+    constructed using finite-field towers and diagonal dilution. The normalized extremal
+    area tends to zero as α decreases to zero, giving a negative answer to Green's
+    Problem 85.
+  authors:
+  - Vjekoslav Kovač
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 28A75
+  - 05B25
+sources:
+- title: Nontrivial bounds for Carbery's rectangle problem
+  relationship: formalizes
+  id: https://hexagonmath.org/2611.01444v1
+related_formalizations:
+- name: VjekoKovac/lean-carbery-rectangle
+  id: https://github.com/VjekoKovac/lean-carbery-rectangle
+  relationship: adapts
+  note: 'Source revision recorded on import: 40c986f4ba9ff97b56cfe010af2a84de3d7d48b1.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Carbery.rectangle_bounds
+  - declaration: Carbery.rectangle_log_bound
+  - declaration: Carbery.upper_open
+  - declaration: Carbery.extremal_ratio_tendsto_zero
+  - declaration: not_green_85
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,8 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.CommonSubdivision
-import LeanPool.ClassificationOfSurfaces.Moise.ConeExtension
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.CommonSubdivision
+public import LeanPool.ClassificationOfSurfaces.Moise.ConeExtension
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
 /-!
 # Finite PL homeomorphisms on compact plane polyhedra
@@ -13,6 +16,8 @@ This is the concrete PL category needed by Moise Chapters 5 and 6.  A witness re
 finite source complex on which an ambient homeomorphism is affine facewise.  Common subdivision
 and pullback make these witnesses closed under symmetry and composition.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -153,11 +158,12 @@ theorem inverseOn_affineOn_of_subdivides_targetComplex
     have hrange : Set.range (fun v : t => F.complex.position v) =
         F.complex.position '' (t : Set F.complex.Vertex) := by
       ext x
-      simp
+      simp only [Set.mem_range, Subtype.exists, exists_prop, Set.mem_image, SetLike.mem_coe]
     rw [← hrange]
     apply interior_convexHull_nonempty_iff_affineSpan_eq_top.mpr
     exact ((F.complex.affineIndependent t ht).affineSpan_eq_top_iff_card_eq_finrank_add_one).mpr
-      (by simp [htcard, Plane])
+      (by simp only [Fintype.card_coe, htcard, Plane, finrank_euclideanSpace, Fintype.card_fin,
+        Nat.reduceAdd])
   have haInjOn : Set.InjOn a (F.complex.cellCarrier t) := by
     intro x hx y hy hxy
     apply F.injOn

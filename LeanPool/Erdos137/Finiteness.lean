@@ -3,28 +3,12 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
-import Mathlib.NumberTheory.Primorial
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.NumberTheory.SmoothNumbers
-import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-import Mathlib.Algebra.Squarefree.Basic
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Factorization.PrimePow
-import Mathlib.Data.Nat.Prime.Factorial
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Tactic.Bound
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Common
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Erdős Problem #137: powerful products of consecutive integers (conditional finiteness)
@@ -46,6 +30,8 @@ and Langevin / Granville; this is a formalization of the deduction, not a new re
 
 The radical bound `RadLB` is the only nonelementary input and appears as a hypothesis.
 -/
+
+@[expose] public section
 
 namespace Erdos137
 
@@ -102,7 +88,7 @@ lemma factor_le_mul {k n i : ℕ} (_hk : 1 ≤ k) (hn : 1 ≤ n) (hi : i < k) :
 F(k, n) ≤ (k * n) ^ k for n ≥ 1, k ≥ 1.
 -/
 lemma F_le_pow {k n : ℕ} (hk : 1 ≤ k) (hn : 1 ≤ n) : F k n ≤ (k * n) ^ k := by
-  exact le_trans ( Finset.prod_le_prod' fun _ _ => factor_le_mul hk hn ( Finset.mem_range.mp ‹_› ) )
+  exact le_trans ( Finset.prod_le_prod fun _ _ => factor_le_mul hk hn ( Finset.mem_range.mp ‹_› ) )
     ( by norm_num )
 
 /-! ### LEMMA STAR -/
@@ -129,7 +115,7 @@ theorem lemma_star (m : ℕ) (hm : m ≠ 0) : rad m ^ 2 * B2 m ≤ m ^ 2 := by
     rw [ ← Finset.prod_pow ]; rw [ Finset.prod_filter ]; rw [ ← Finset.prod_mul_distrib ];
     congr; ext; split_ifs <;> ring;
   rw [ h_factorization, h_rad_B2 ];
-  exact Finset.prod_le_prod' fun p hp => Nat.pow_le_pow_right ( Nat.pos_of_mem_primeFactors hp )
+  exact Finset.prod_le_prod fun p hp => Nat.pow_le_pow_right ( Nat.pos_of_mem_primeFactors hp )
     ( by split_ifs <;> linarith [ Nat.pos_of_ne_zero ( Finsupp.mem_support_iff.mp hp ) ] )
 
 /-! ### Bridge to ℝ -/

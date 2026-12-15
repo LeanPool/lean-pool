@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteFaceFilling
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteFaceFilling
 
 /-!
 # Cellwise assembly for locally finite PL face fillings
@@ -14,6 +16,8 @@ filled interiors are pairwise disjoint, the replacement graph misses every fille
 the family of filled closed regions is locally finite.  Under these conditions the transported
 maps form a genuine locally finite triangle complex in the plane.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -169,7 +173,8 @@ theorem faceChart_mem_frontier_of_extended_eq
       rw [extendFaceCoordinates_of_mem (K.faceVertices f) x v.2,
         extendFaceCoordinates_of_notMem (K.faceVertices g) y hvNotG] at hc
       exact hc
-    have hzero : (∑ v, x v) = 0 := by simp [hxzero]
+    have hzero : (∑ v, x v) = 0 := by simp only [Finset.univ_eq_attach, hxzero,
+      Finset.sum_const_zero]
     have hone : (∑ v, x v) = 1 := stdSimplex.sum_eq_one x
     rw [hzero] at hone
     norm_num at hone

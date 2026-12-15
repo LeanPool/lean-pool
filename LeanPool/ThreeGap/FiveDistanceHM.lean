@@ -3,9 +3,15 @@ Copyright (c) 2026 Vico Bonfioli. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vico Bonfioli
 -/
+module
+
+public import LeanPool.ThreeGap.SimultaneousApprox
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import LeanPool.ThreeGap.EuclideanAngle
 import LeanPool.ThreeGap.EuclideanGrowthFive
-import LeanPool.ThreeGap.FiveDistance
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Toward the sharp Euclidean five-distance theorem via Haynes–Marklof Theorem 8
@@ -33,6 +39,8 @@ See the module docstring of `RomanovK4` and `MATHLIB_SUCCESSIVE_MINIMA_SCOPE.md`
 (Romanov / lattice-minima) routes; this file pursues the elementary HM Theorem-8 route.
 -/
 
+@[expose] public section
+
 namespace ThreeGap.FiveDistanceHM
 
 open ThreeGap.SimApprox
@@ -57,7 +65,7 @@ theorem norm_recVec_neg (α : Fin 2 → ℝ) (t : ℤ) (p : Fin 2 → ℤ) :
 /-- A record and its antipode point in exactly opposite directions (`angle = π`), when nonzero. -/
 theorem angle_recVec_neg (α : Fin 2 → ℝ) (t : ℤ) (p : Fin 2 → ℤ) (h : recVec α t p ≠ 0) :
     InnerProductGeometry.angle (recVec α t p) (recVec α (-t) (-p)) = Real.pi := by
-  rw [recVec_neg]; exact InnerProductGeometry.angle_self_neg_of_nonzero h
+  rw [recVec_neg]; exact InnerProductGeometry.angle_self_neg_of_ne_zero h
 
 /-! ## Height coordinate (atom HM-2) -/
 

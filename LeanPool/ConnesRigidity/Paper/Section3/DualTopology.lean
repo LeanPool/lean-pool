@@ -10,11 +10,15 @@ topology is transported from the actual compact character group, so the
 coordinate model is not an unrelated product placeholder.
 Paper: §§3--4.
 -/
-import LeanPool.ConnesRigidity.Paper.Section3.DualActions
+module
+
+public import LeanPool.ConnesRigidity.Paper.Section3.DualHaar
 
 /-!
 The dual topology component of the Connes rigidity formalization.
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace PaperDualTopology
@@ -162,9 +166,7 @@ theorem continuous_character_quadratic_eval (c : PaperKernel.C) :
     exact (character_coordinate_eval χ a i).symm
   have hq : ∀ x : TensorAA, Continuous (fun χ => qfun (zfun χ) x) := by
     intro x
-    refine TensorProduct.induction_on x ?_ ?_ ?_
-    · simpa [qfun] using
-        (continuous_const : Continuous (fun _ : CharacterSpace => (0 : k)))
+    refine TensorProduct.inductionOn x ?_ ?_
     · intro a b
       dsimp [qfun]
       have h := ((hcoord a (Sum.inl 0)).mul (hcoord b (Sum.inr 0))).add

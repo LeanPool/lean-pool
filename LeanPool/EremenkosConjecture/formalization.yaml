@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Counterexamples to Eremenko's conjecture
+  description: Proves that every full compact continuum in the complex plane occurs
+    as a connected component of the escaping set of some transcendental entire function.
+    Gives a more detailed example in which only the endpoint of a ray escapes and
+    all other points on the ray have unbounded orbits that do not escape. Develops
+    the entire approximation and dynamical construction behind these results.
+  authors:
+  - Lasse Rempe
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 37F10
+  - 30D05
+  - 37B45
+sources:
+- title: Eremenko's conjecture, wandering Lakes of Wada, and maverick points
+  id: https://doi.org/10.1090/jams/1049
+  relationship: formalizes
+  authors:
+  - David Martí-Pete
+  - Lasse Rempe
+  - James Waterman
+related_formalizations:
+- name: LR-UK/EremenkosConjecture
+  id: https://github.com/LR-UK/EremenkosConjecture
+  relationship: adapts
+  note: 'Source revision recorded on import: b58a02f268523621b842ef306386e7b8903a9a42.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EremenkosConjecture.Palomar.theorem_1_2
+  - declaration: EremenkosConjecture.Palomar.theorem_7_1
+  - declaration: EremenkosConjecture.Palomar.eremenko_conjecture_false
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

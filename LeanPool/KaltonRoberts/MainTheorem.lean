@@ -14,19 +14,29 @@ The proof reduces to two cases (q ≤ q₀ and q ≥ q₀), applies mixed-inters
 constructions and two rounds of expander recombination in each case, and balances
 the resulting inequalities to obtain the bounds C₁ and C₂.
 -/
-import LeanPool.KaltonRoberts.Defs
-import LeanPool.KaltonRoberts.Numerical
+module
+
+public import LeanPool.KaltonRoberts.Defs
+public import Mathlib.Order.BooleanSubalgebra
+import LeanPool.KaltonRoberts.EpsilonRecombination
 import LeanPool.KaltonRoberts.Lemmas
-import LeanPool.KaltonRoberts.Collections
+import LeanPool.KaltonRoberts.Numerical
 import LeanPool.KaltonRoberts.Pipeline
 import LeanPool.KaltonRoberts.PipelineEps
-import LeanPool.KaltonRoberts.EpsilonRecombination
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Main theorem: the Kalton-Roberts upper bound
 
 The final proof that the Kalton-Roberts constant is less than `9919 / 500`.
 -/
+
+@[expose] public section
 
 namespace KaltonRoberts
 
@@ -105,7 +115,7 @@ theorem u_bound {U : Type*} [DecidableEq U] [Fintype U]
     |f Finset.univ| ≤ 1 := by
   have hP : |f P + f Pᶜ - f Finset.univ| ≤ 1 := by
     convert hf.2 P Pᶜ (Finset.disjoint_right.mpr fun x => by aesop) using 1
-    simp +decide [Finset.union_compl]
+    simp +decide
   have hN : |f N + f Nᶜ - f Finset.univ| ≤ 1 := by
     convert hf.2 N Nᶜ ( disjoint_compl_right ) using 1; aesop;
   grind

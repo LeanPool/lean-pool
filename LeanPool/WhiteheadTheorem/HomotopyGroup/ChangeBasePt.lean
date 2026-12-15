@@ -3,18 +3,19 @@ Copyright (c) 2026 Jiazhen Xia. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jiazhen Xia
 -/
+module
 
-import LeanPool.WhiteheadTheorem.Defs
-import LeanPool.WhiteheadTheorem.RelHomotopyGroup.Defs
-import LeanPool.WhiteheadTheorem.HEP.Cube
-import LeanPool.WhiteheadTheorem.HEP.Cofibration
-import LeanPool.WhiteheadTheorem.HomotopyGroup.InducedMaps
+public import LeanPool.WhiteheadTheorem.Defs
+public import LeanPool.WhiteheadTheorem.HEP.Cube
+import Mathlib.Tactic.Measurability.Init
 
 /-!
 # LeanPool.WhiteheadTheorem.HomotopyGroup.ChangeBasePt
 
 Imported Lean Pool material for `LeanPool.WhiteheadTheorem.HomotopyGroup.ChangeBasePt`.
 -/
+
+@[expose] public section
 -- import Mathlib.CategoryTheory.Category.Pointed
 -- import WhiteheadTheorem.HEP.Retract
 -- import Mathlib.CategoryTheory.LiftingProperties.Adjunction
@@ -117,7 +118,7 @@ theorem homotopic_of_levelHomotopy_along_null_loop {f g : Ω^ (Fin n) X x₀}
     H.toContinuousMap.comp <|
     ((ContinuousMap.id _).prodMap ⟨ULift.down, continuous_uliftDown⟩).comp ContinuousMap.prodSwap
   let Fs : C(((∂𝕀 n) × I) × I, X) :=
-    ⟨fun ⟨⟨⟨y⟩, t⟩, s⟩ ↦ pnullHomotopy ⟨s, t⟩, by fun_prop⟩
+    ⟨fun x ↦ pnullHomotopy ⟨x.2, x.1.2⟩, by fun_prop⟩
   have : Fb ∘ ((TopCat.cubeBoundaryIncl n).hom.prodMap (ContinuousMap.id I)) =
       Fs ∘ fun x ↦ (x, 0) := by
     funext ⟨y, t⟩

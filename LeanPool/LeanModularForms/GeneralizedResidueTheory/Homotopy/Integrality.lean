@@ -3,9 +3,14 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Extend
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Winding Number Integrality
@@ -30,6 +35,8 @@ that winding numbers of closed curves avoiding a point are integers.
     an integer
 -/
 
+@[expose] public section
+
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
 
@@ -39,10 +46,10 @@ noncomputable section
 `γ₁ a = γ₁ b`) avoiding `z₀`, where `P` is the finite partition set of points
 at which the derivative of the homotopy may be discontinuous or undefined.
 
-Use this when working with closed piecewise-smooth curves; it is strictly
-stronger than `CurvesHomotopicAvoiding` (which handles open-endpoint curves
-fixed at `z₀`) but weaker than `ClosedCurvesHomotopicAvoiding` (which requires
-a globally continuous derivative without a partition). -/
+Use this when working with closed piecewise-smooth curves; it is weaker than
+`ClosedCurvesHomotopicAvoiding` (which requires a globally continuous derivative
+without a partition) and is not comparable with `CurvesHomotopicAvoiding` (which
+handles open-endpoint curves fixed at `z₀`). -/
 def PiecewiseCurvesHomotopicAvoiding (γ₀ γ₁ : ℝ → ℂ)
     (a b : ℝ) (z₀ : ℂ) (P : Finset ℝ) : Prop :=
   ∃ H : ℝ × ℝ → ℂ,
@@ -97,9 +104,7 @@ ClosedCurvesHomotopicAvoiding
         |
         v  (toPiecewise)
 PiecewiseCurvesHomotopicAvoiding   CurvesHomotopicAvoiding
-        |                                   ^
-        v  (toBasic, when endpoints = z₀)   |
-        (structurally different endpoint conditions)
+                                   (structurally different endpoint conditions)
 ```
 
 `CurvesHomotopicAvoiding` (from `Basic.lean`) requires `H(a,s) = z₀` and
@@ -121,7 +126,8 @@ theorem ClosedCurvesHomotopicAvoiding.toPiecewise
     PiecewiseCurvesHomotopicAvoiding γ₀ γ₁ a b z₀ ∅ := by
   obtain ⟨H, hcont, hH0, hH1, hclosed, havoid, hdiff, hderiv_cont⟩ := h
   refine ⟨H, hcont, hH0, hH1, hclosed, havoid, ?_, ?_, ?_⟩
-  · simp_all
+  · simp_all only [mem_Icc, and_imp, ne_eq, mem_Ioo, Finset.notMem_empty, not_false_eq_true,
+    implies_true]
   · intro p₁ p₂ _hp _hvac _hI
     exact hderiv_cont.continuousOn.mono (Set.subset_univ _)
   · have hK : IsCompact (Set.Icc a b ×ˢ Set.Icc (0 : ℝ) 1) :=
@@ -131,27 +137,6 @@ theorem ClosedCurvesHomotopicAvoiding.toPiecewise
     rcases hK.exists_bound_of_continuousOn hf_cont.continuousOn with ⟨M, hM⟩
     simp only [norm_norm] at hM
     exact ⟨M, fun t ht s hs => hM ⟨t, s⟩ ⟨ht, hs⟩⟩
-
-/-- A piecewise homotopy (forgetting derivative bounds) gives a basic homotopy.
-
-**Note**: this conversion requires an extra hypothesis `hpts` asserting that the
-homotopy `H` (from `h`) satisfies `H(a,s) = z₀` and `H(b,s) = z₀` for all `s`.
-This is the endpoint condition required by `CurvesHomotopicAvoiding` (Basic.lean).
-The piecewise/closed variants only require `H(a,s) = H(b,s)` (closed curves),
-which is a strictly weaker condition — so no hypothesis-free conversion exists. -/
-theorem PiecewiseCurvesHomotopicAvoiding.toBasic
-    {γ₀ γ₁ : ℝ → ℂ} {a b : ℝ} {z₀ : ℂ} {P : Finset ℝ}
-    (h : PiecewiseCurvesHomotopicAvoiding γ₀ γ₁ a b z₀ P)
-    (hpts : ∀ H : ℝ × ℝ → ℂ,
-        Continuous H →
-        (∀ t ∈ Set.Icc a b, H (t, 0) = γ₀ t) →
-        (∀ t ∈ Set.Icc a b, H (t, 1) = γ₁ t) →
-        ∀ s ∈ Set.Icc (0 : ℝ) 1, H (a, s) = z₀ ∧ H (b, s) = z₀) :
-    CurvesHomotopicAvoiding γ₀ γ₁ a b z₀ := by
-  obtain ⟨H, hcont, hH0, hH1, _hclosed, havoid, _hdiff, _hderiv, _hbound⟩ := h
-  exact ⟨H, hcont, hH0, hH1,
-    hpts H hcont hH0 hH1,
-    fun t ht s hs => havoid t (Set.Ioo_subset_Icc_self ht) s hs⟩
 
 /-- If f is eventually equal to a constant, `limUnder` equals that constant. -/
 theorem limUnder_eventually_eq_const {α : Type*} {f : α → ℂ}
@@ -168,9 +153,9 @@ lemma exists_ball_avoiding_finset {P : Finset ℝ} {t : ℝ} (ht : t ∉ P) :
     let d := Finset.inf' P hP_ne (fun p => |p - t|)
     have hd_pos : 0 < d := by
       rw [Finset.lt_inf'_iff]; exact fun p hp => abs_pos.mpr (sub_ne_zero.mpr (h_ne p hp))
-    exact ⟨d / 2, by linarith, fun x hx hxP => by
+    exact ⟨d / 2, by linarith only [hd_pos], fun x hx hxP => by
       have : d ≤ |x - t| := Finset.inf'_le (fun p => |p - t|) hxP
-      have : |x - t| < d := by rw [abs_lt]; constructor <;> linarith [hx.1, hx.2]
+      have : |x - t| < d := by rw [abs_lt]; constructor <;> linarith only [hd_pos, hx, hx.1, hx.2]
       linarith⟩
 
 private lemma bound_away_from_z₀
@@ -203,8 +188,10 @@ private lemma exists_partition_free_subinterval
     exact ⟨by linarith [le_max_right a (t - ε / 2), hs.1],
            by linarith [min_le_right b (t + ε / 2), hs.2]⟩
   · intro x hx
-    simp_all
-  · simp_all
+    simp_all only [mem_Ioo, sub_lt_self_iff, lt_add_iff_pos_right, and_self, not_false_eq_true,
+      gt_iff_lt, and_imp, max_lt_iff, lt_min_iff]
+  · simp_all only [mem_Ioo, sub_lt_self_iff, lt_add_iff_pos_right, and_self, not_false_eq_true,
+    gt_iff_lt, and_imp, max_lt_iff, div_pos_iff_of_pos_left, Nat.ofNat_pos, lt_min_iff]
 
 private lemma logDeriv_integrand_bound
     {γ : ℝ → ℂ} {a b : ℝ} {z₀ : ℂ} {M δ : ℝ}
@@ -477,7 +464,9 @@ theorem exp_integral_eq_endpoint_ratio_piecewise
   have hGb' : (γ b - z₀) *
       Complex.exp (-(∫ s in a..b, deriv γ s / (γ s - z₀))) = γ a - z₀ := by
     have := hG_const b (right_mem_Icc.mpr hab.le)
-    simp_all
+    simp_all only [mem_Ioo, and_imp, mem_Icc, ne_eq, gt_iff_lt, intervalIntegral.integral_same,
+      neg_zero,
+        exp_zero, mul_one]
   have h_neg : Complex.exp (-(∫ t in a..b, deriv γ t / (γ t - z₀))) =
       (γ a - z₀) / (γ b - z₀) := by rw [eq_div_iff hne_b, mul_comm]; exact hGb'
   rw [show Complex.exp (∫ t in a..b, deriv γ t / (γ t - z₀)) =
@@ -498,7 +487,7 @@ theorem winding_integrand_bounded_of_uniform_avoidance
     intro heq
     have h := hδ_bound t ht s hs
     simp only [heq, norm_zero] at h
-    linarith
+    linarith only [hδ_pos, h]
   have h_inv_bound : ‖(H (t, s) - z₀)⁻¹‖ ≤ δ⁻¹ := by
     rw [norm_inv, inv_eq_one_div, inv_eq_one_div]
     exact one_div_le_one_div_of_le hδ_pos (hδ_bound t ht s hs)
@@ -506,7 +495,7 @@ theorem winding_integrand_bounded_of_uniform_avoidance
       ≤ ‖(H (t, s) - z₀)⁻¹‖ * ‖deriv (fun t' => H (t', s)) t‖ := norm_mul_le _ _
     _ ≤ δ⁻¹ * M := mul_le_mul h_inv_bound (hM_bound t ht s hs)
         (norm_nonneg _) (le_of_lt (inv_pos.mpr hδ_pos))
-    _ = M / δ := by ring
+    _ = M / δ := by ac_rfl
 
 private lemma gFunc_constant_smooth
     {γ : ℝ → ℂ} {a b : ℝ} {z₀ : ℂ}
@@ -579,7 +568,8 @@ private lemma exp_endpoint_ratio_from_gFunc
   have hGb' : (γ b - z₀) *
       Complex.exp (-(∫ s in a..b, deriv γ s / (γ s - z₀))) = γ a - z₀ := by
     have := hG_const b (right_mem_Icc.mpr hab.le)
-    simp_all
+    simp_all only [mem_Icc, ne_eq, and_imp, intervalIntegral.integral_same, neg_zero, exp_zero,
+      mul_one]
   have h_neg : Complex.exp (-(∫ t in a..b, deriv γ t / (γ t - z₀))) =
       (γ a - z₀) / (γ b - z₀) := by rw [eq_div_iff hne_b, mul_comm]; exact hGb'
   rw [show Complex.exp (∫ t in a..b, deriv γ t / (γ t - z₀)) =
@@ -619,7 +609,7 @@ private theorem integral_closed_curve_eq_two_pi_int
       (hγ_avoid b (right_mem_Icc.mpr (le_of_lt hab))))
   rw [Complex.exp_eq_one_iff] at hexp
   obtain ⟨n, hn⟩ := hexp
-  exact ⟨n, by rw [hn]; ring⟩
+  exact ⟨n, by rw [hn]; ac_rfl⟩
 
 /-- The winding number of a smooth closed curve avoiding z₀
 is an integer. -/

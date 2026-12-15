@@ -3,7 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteGraphApproximation
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteGraphApproximation
+public import LeanPool.ClassificationOfSurfaces.Moise.ConeExtension
+public import LeanPool.ClassificationOfSurfaces.Moise.GraphRefinement
 
 /-!
 # Finite PL models for locally finite graph replacements
@@ -14,6 +18,8 @@ and adds the two radial spokes. The resulting finite plane complex has exactly t
 replacement edge as support. It is the edge-level input for assembling polygonal face
 boundaries in a common arrangement.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -70,7 +76,7 @@ theorem CentralPolygonalArc.completePath_eq_middle
   rw [A.parameterization.curve_eq]
   congr 1
   simp only [Path.segment_apply, AffineMap.lineMap_apply_module, smul_eq_mul]
-  ring
+  ring_nf
 
 /-- On the final piece, the complete replacement path is the affine second spoke. -/
 theorem CentralPolygonalArc.completePath_eq_right
@@ -261,11 +267,19 @@ private theorem sourcePoint_mem_axis_segment_iff {p : Plane}
   rw [A.parameterization.source_support, segment_eq_image_lineMap] at hp
   obtain ⟨t, ht, rfl⟩ := hp
   constructor
-  · simp [AffineMap.lineMap_apply_module, planePoint]
+  · simp only [Fin.isValue, planePoint, AffineMap.lineMap_apply_module, PiLp.add_apply,
+    PiLp.smul_apply,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, smul_eq_mul, mul_zero,
+    add_zero]
   · have hn : (0 : ℝ) ≤ A.parameterization.length := by positivity
     constructor
-    · simpa [AffineMap.lineMap_apply_module, planePoint] using mul_nonneg ht.1 hn
-    · simp [AffineMap.lineMap_apply_module, planePoint]
+    · simpa only [Fin.isValue, planePoint, AffineMap.lineMap_apply_module, PiLp.add_apply,
+      PiLp.smul_apply,
+    Matrix.cons_val_zero, smul_eq_mul, mul_zero,
+      zero_add] using mul_nonneg ht.1 hn
+    · simp only [Fin.isValue, planePoint, AffineMap.lineMap_apply_module, PiLp.add_apply,
+      PiLp.smul_apply,
+    Matrix.cons_val_zero, smul_eq_mul, mul_zero, zero_add]
       nlinarith [mul_le_mul_of_nonneg_left ht.2 hn]
 
 private theorem mem_sourceSubsegment_of_axis_bounds {p : Plane}
@@ -540,7 +554,7 @@ private theorem exists_trimActive_vertex (i : Fin 2) :
           (({w} : Finset A.trimSubdivision.Vertex) : Set A.trimSubdivision.Vertex) =
           {A.trimSubdivision.position w} := by
         ext z
-        simp
+        simp only [Finset.coe_singleton, Set.image_singleton, Set.mem_singleton_iff]
       rw [himage, convexHull_singleton] at hx
       exact hx
     rw [hxw, hpos]
@@ -562,11 +576,11 @@ private theorem exists_trimActive_vertex (i : Fin 2) :
 
 /-- The `leftTrimVertex` declaration. -/
 noncomputable def leftTrimVertex : A.trimTarget.Vertex :=
-  Classical.choose (A.exists_trimActive_vertex 0)
+  Classical.choose (private_decl% (A.exists_trimActive_vertex 0))
 
 /-- The `rightTrimVertex` declaration. -/
 noncomputable def rightTrimVertex : A.trimTarget.Vertex :=
-  Classical.choose (A.exists_trimActive_vertex 1)
+  Classical.choose (private_decl% (A.exists_trimActive_vertex 1))
 
 theorem leftTrimVertex_face :
     ({A.leftTrimVertex} : Finset A.trimTarget.Vertex) ∈ A.trimTarget.simplexes :=
@@ -579,13 +593,13 @@ theorem rightTrimVertex_face :
 theorem leftTrimVertex_sourcePosition :
     A.trimActive.position A.leftTrimVertex = A.leftSourcePoint := by
   change A.trimActive.position
-    (Classical.choose (A.exists_trimActive_vertex 0)) = A.leftSourcePoint
+    (Classical.choose (private_decl% (A.exists_trimActive_vertex 0))) = A.leftSourcePoint
   exact (Classical.choose_spec (A.exists_trimActive_vertex 0)).2.trans A.trimMark_zero
 
 theorem rightTrimVertex_sourcePosition :
     A.trimActive.position A.rightTrimVertex = A.rightSourcePoint := by
   change A.trimActive.position
-    (Classical.choose (A.exists_trimActive_vertex 1)) = A.rightSourcePoint
+    (Classical.choose (private_decl% (A.exists_trimActive_vertex 1))) = A.rightSourcePoint
   exact (Classical.choose_spec (A.exists_trimActive_vertex 1)).2.trans A.trimMark_one
 
 theorem map_leftSourcePoint :
@@ -642,7 +656,7 @@ noncomputable def completeChain : BrokenLineData (Set.univ : Set Plane) := by
 
 @[simp] theorem completeChain_vertex_zero :
     A.completeChain.vertex 0 = G.vertexImage (K.edgeFirst e) := by
-  simp [completeChain]
+  simp only [completeChain, Fin.val_eq_zero_iff, Fin.coe_ofNat_eq_mod, Nat.zero_mod, ↓reduceIte]
 
 @[simp] theorem completeChain_vertex_one :
     A.completeChain.vertex ⟨1, by simp [completeChain]⟩ = A.leftEndpoint := by

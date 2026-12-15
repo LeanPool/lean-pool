@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Herstein–Smiley theorems on Jordan homomorphisms of prime rings
+  description: Classifies surjective Jordan homomorphisms onto prime rings without
+    two-torsion as multiplicative or anti-multiplicative. Also proves Smiley's square-and-triple-identity
+    form in every characteristic and the Jacobson–Rickart domain form without surjectivity,
+    with counterexamples separating the original hypotheses and general biadditive
+    and prime-ring lemmas.
+  authors:
+  - Stephanie Alexander
+  license: MIT
+classification:
+  msc2020:
+  - 16W10
+  - 16N60
+  - 17C50
+sources:
+- title: Jordan homomorphisms onto prime rings
+  id: https://doi.org/10.1090/S0002-9947-1957-0083484-X
+  relationship: formalizes
+related_formalizations:
+- name: stalex444/herstein-jordan-homomorphisms
+  id: https://github.com/stalex444/herstein-jordan-homomorphisms
+  relationship: adapts
+  note: 'Source revision recorded on import: 34dffa8aace3a1b565b11cbb561db3a58fa203da.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: JordanPrime.jordan_onto_prime
+  - declaration: JordanPrime.twoIdentity_onto_prime
+  - declaration: JordanPrime.twoIdentity_into_domain
+  - declaration: JordanPrime.onto_needed
+  - declaration: JordanPrime.prime_needed
+  - declaration: JordanPrime.two_needed
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

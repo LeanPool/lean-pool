@@ -3,16 +3,10 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Factorization.Defs
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Conditional upper bound on B₂ via a radical lower bound (Erdős #367)
@@ -33,6 +27,8 @@ consecutive integers — as an **explicit hypothesis** (`RadLB`).
 * `B2_upper_bound` (conditional on `RadLB`): for every `ε > 0` there is `C' > 0` with
   `B2 (F k n) ≤ C' * n ^ (2 + ε)` for all `n ≥ 1`.
 -/
+
+@[expose] public section
 
 namespace GeneralK
 
@@ -91,7 +87,7 @@ F(k, n) ≤ (k * n) ^ k for n ≥ 1, k ≥ 1.
 -/
 lemma F_le_pow {k n : ℕ} (hk : 1 ≤ k) (hn : 1 ≤ n) : F k n ≤ (k * n) ^ k := by
   exact le_trans
-    (Finset.prod_le_prod' fun _ _ => factor_le_mul hk hn (Finset.mem_range.mp ‹_›))
+    (Finset.prod_le_prod fun _ _ => factor_le_mul hk hn (Finset.mem_range.mp ‹_›))
     (by norm_num)
 
 /-! ### LEMMA STAR -/
@@ -124,7 +120,7 @@ theorem lemma_star (m : ℕ) (hm : m ≠ 0) : rad m ^ 2 * B2 m ≤ m ^ 2 := by
     rw [ ← Finset.prod_pow ]; rw [ Finset.prod_filter ];
     rw [ ← Finset.prod_mul_distrib ]; congr; ext; split_ifs <;> ring;
   rw [ h_factorization, h_rad_B2 ];
-  exact Finset.prod_le_prod' fun p hp =>
+  exact Finset.prod_le_prod fun p hp =>
     Nat.pow_le_pow_right (Nat.pos_of_mem_primeFactors hp) (by
       split_ifs <;> linarith [Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hp)])
 
@@ -185,13 +181,13 @@ theorem B2_upper_bound (k : ℕ) (hk : 1 ≤ k) (hRadLB : RadLB k) :
           rw [ pow_mul' ]
           exact pow_le_pow_left₀ (Nat.cast_nonneg _) (F_le_pow hk hn) _
       · exact hC n hn;
-    convert h_B2_le using 1; ring;
+    convert h_B2_le using 1; ring_nf;
     norm_num [ sq, mul_assoc, ← Real.rpow_add ( by positivity : 0 < ( n : ℝ ) ),
-      ← Real.rpow_neg ( by positivity : 0 ≤ ( n : ℝ ) ) ]; ring;
+      ← Real.rpow_neg ( by positivity : 0 ≤ ( n : ℝ ) ) ]; ring_nf;
     exact Or.inl (by
       rw [← Real.rpow_natCast, ← Real.rpow_add (by positivity)]
       push_cast
-      ring)
+      ring_nf)
 
 -- Remark (not part of the proof):
 -- ∏_{i=0}^{k-1} B₂(n+i) ≤ B₂(F(n)) up to a factor depending only on k

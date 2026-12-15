@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Archon-FirstProof-Results
+  description: Collects formal solutions from the Archon FirstProof benchmark, including
+    polynomial and graph-theoretic results.
+  authors:
+  - FrenzyMath
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 26D15
+  - 05C50
+  - 15A42
+sources:
+- title: Archon-FirstProof-Results
+  id: https://arxiv.org/abs/2602.05192
+  relationship: formalizes
+related_formalizations:
+- name: frenzymath/Archon-FirstProof-Results
+  id: https://github.com/frenzymath/Archon-FirstProof-Results
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Problem4.harmonic_mean_inequality_full
+  - declaration: Problem6.exists_eps_light_subset
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

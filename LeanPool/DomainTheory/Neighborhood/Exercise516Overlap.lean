@@ -3,8 +3,10 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Exercise516ThueMorse
+public import LeanPool.DomainTheory.Neighborhood.Exercise516ThueMorse
+public import Mathlib.Algebra.Ring.Parity
 
 /-!
 # Exercise 5.16 follow-up (Scott 1981, PRG-19, Lecture V) — overlap-freeness of
@@ -36,6 +38,8 @@ contracts to a period-`q` overlap via the substitution structure, and an odd
 period `≥ 5` forces a
 run of three equal symbols.
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood.Exercise516
 
@@ -113,8 +117,9 @@ theorem no_overlap (p : ℕ) : ∀ i, ¬ Overlap i p := by
       rcases Nat.eq_zero_or_pos q with rfl | hq1
       · -- `p = 1`: three consecutive equal symbols.
         refine no_three_consec i ⟨?_, ?_⟩
-        · have := hrel 0 (by omega); simpa using this
-        · have := hrel 1 (by omega); simpa [show i + 1 + 1 = i + 2 by omega] using this
+        · have := hrel 0 (by omega); simpa only [add_zero, mul_zero, zero_add] using this
+        · have := hrel 1 (by omega); simpa only [mul_zero, zero_add,
+          show i + 1 + 1 = i + 2 by omega] using this
       · -- `p = 2q+1 ≥ 3`.
         obtain ⟨a, hi | hi⟩ := Nat.even_or_odd' i
         · -- `i = 2a`: relations at `k = 0,1,2,3` give a run of three equal symbols at `a+q`.
@@ -247,6 +252,6 @@ theorem tElt_cube_free (u a : Str) (ha : a ≠ []) :
     show u.length + a.length + k - u.length = k + a.length by omega] at e2
   -- Period: `(a++(a++a))[k]? = (a++(a++a))[k+|a|]?`.
   have hper := append_three_period a k (by omega)
-  simp_all
+  simp_all only [ne_eq, List.append_assoc, List.length_append, Option.some.injEq]
 
 end Domain.Neighborhood.Exercise516

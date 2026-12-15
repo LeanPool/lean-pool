@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Dross's fractional triangle decomposition theorem
+  description: Formalizes the exact nine-tenths minimum-degree threshold for fractional
+    triangle decomposition of finite graphs. The proof uses a finite max-flow/min-cut
+    argument and induction that peels high-degree triangles.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C70
+  - 05C35
+sources:
+- title: Fractional Triangle Decompositions in Graphs with Large Minimum Degree
+  id: https://doi.org/10.1137/15M1014310
+  relationship: formalizes
+  authors:
+  - François Dross
+related_formalizations:
+- name: jtraverso/erdos-81-chordal-clique-partitions
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  relationship: adapts
+  note: 'Source revision recorded on import: dec9f4750c2261681e376f2f67db9eda16a4eca0.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.DrossFractionalTriangleDecomposition.dross_fractional_flow_exact
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records substantial human and AI contributions to the proofs.
+    Upstream automation credits: Aristotle.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Optimality of Gerver's sofa
+  description: 'Formalizes Baek''s solution of the moving sofa problem: Gerver''s
+    sofa attains the supremum of the areas of closed connected shapes that can move
+    continuously around a right-angled corner in a unit-width hallway. Includes certified
+    Gerver parameters, admissibility, convex cap geometry, Stieltjes curve area, Jordan
+    separation, polygon approximation, and the concave quadratic upper bound.'
+  authors:
+  - Dean Cureton
+  - Dawid Trela
+  - Rado Kirov
+  - Kirill Alkhimov
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52A40
+  - 52A10
+  - 49Q10
+sources:
+- title: Optimality of Gerver's Sofa
+  id: https://arxiv.org/abs/2411.19826
+  relationship: formalizes
+  authors:
+  - Jineon Baek
+related_formalizations:
+- name: deancureton/MovingSofa
+  id: https://github.com/deancureton/MovingSofa
+  relationship: adapts
+  note: 'Source revision recorded on import: 4d5569131940815f47a9ccf3e90a4c5043c56127.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MovingSofa.sofaConstant_eq_volume_gerversSofa
+  - declaration: MovingSofa.GerversSofa.ABφθSpec.existsUnique
+  - declaration: MovingSofa.isMovingSofa_gerversSofa
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,10 +3,11 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Example43
-import LeanPool.DomainTheory.Neighborhood.Exercise326
-import LeanPool.DomainTheory.Neighborhood.FunctionSpace
+public import LeanPool.DomainTheory.Neighborhood.Example43
+public import LeanPool.DomainTheory.Neighborhood.Exercise326
+public import LeanPool.DomainTheory.Neighborhood.Theorem41
 
 /-!
 # Theorem 5.6 (Scott 1981, PRG-19, §5) — recursive functions are λ-definable
@@ -59,6 +60,8 @@ domain `T`
 (Example 1.2) exactly as `cond`/`zeroMap` already do; the fixed points come from
 Theorem 4.1.
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood.Theorem56
 
@@ -338,7 +341,7 @@ theorem muMap_eq_least {m n₀ : ℕ}
     (hpos : ∀ i < n₀, ∃ j, f.toElementMap (pair (natElem i) (natElem m)) = natElem (j + 1)) :
     (muMap f).toElementMap (natElem m) = natElem n₀ := by
   rw [muMap_natElem]
-  have hclimb := muRec_climb f m n₀ 0 (by simpa using hpos)
+  have hclimb := muRec_climb f m n₀ 0 (by simpa only [Nat.zero_add] using hpos)
   rw [show (zeroElt : N.Element) = natElem 0 from rfl, hclimb, Nat.zero_add]
   exact muRec_found f hzero
 

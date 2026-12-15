@@ -6,8 +6,9 @@ name: Lean Action CI
 # - `skip`: an exact README-only change. It still reports the
 #   protected `Build project` check without spending hours rebuilding Lean.
 # - `single`: the classic one-job pipeline. This is the fast path for the
-#   common case — a PR that adds or edits a project or three — and is
-#   byte-for-byte the pre-sharding behavior.
+#   common case — a PR that adds or edits a project or three.
+# - `rebase`: reuse an earlier green PR build after the automatic merge of
+#   independent pool content, then build the combined root and check metadata.
 # - `sharded`: for the runs that take hours serially (cold cache,
 #   toolchain/manifest bump, refactors touching many projects), the dirty
 #   projects are bin-packed into parallel `shard` build jobs. Pool projects
@@ -23,21 +24,39 @@ name: Lean Action CI
 # single-job workflow used.
 
 on:
+  merge_group:
+    types: [checks_requested]
   push:
     branches:
       - main
     paths:
       - '**/*.lean'
       - 'lakefile.toml'
+      - 'lakefile.lean'
       - 'lean-toolchain'
       - 'lake-manifest.json'
+      - 'LeanPool/projects/**'
       - 'LeanPool/projects.yml'
-      - 'Challenge/challenges.yml'
-      - 'python/lean_pool/challenge.py'
+      - 'LeanPool/*/formalization.yaml'
+      - 'python/lean_pool/formalization.py'
+      - 'python/lean_pool/schemas/formalization-v0.4.schema.json'
+      - 'python/lean_pool/build_time_limits.py'
       - 'python/lean_pool/quality.py'
+      - 'python/lean_pool/challenges.py'
+      - 'python/lean_pool/registry.py'
+      - 'python/lean_pool/indexes.py'
+      - 'python/lean_pool/queue_build.py'
+      - 'python/lean_pool/validation_cache.py'
+      - 'python/lean_pool/shard_validation.py'
+      - 'python/lean_pool/ci_artifacts.py'
+      - 'python/lean_pool/ci_cache.py'
+      - 'python/lean_pool/ci_pr_build.py'
+      - 'python/lean_pool/ci_validation_artifacts.py'
+      - 'python/lean_pool/rebase_fastpath.py'
       - 'python/pyproject.toml'
       - 'python/uv.lock'
       - 'scripts/nolints-style.txt'
+      - 'scripts/nolints.json'
       - 'scripts/ci/**'
       - '.github/CODE_QUALITY.md'
       - '.github/workflows/lean_action_ci.yml'
@@ -49,23 +68,6 @@ on:
       # PR #301 added a 210-file project onto `bump/v4.33.0-rc1` and got no
       # build, no linters, and no quality checks at all.
       - 'bump/**'
-    paths:
-      - 'README.md'
-      - '**/*.lean'
-      - 'lakefile.toml'
-      - 'lean-toolchain'
-      - 'lake-manifest.json'
-      - 'LeanPool/projects.yml'
-      - 'Challenge/challenges.yml'
-      - 'python/lean_pool/challenge.py'
-      - 'python/lean_pool/quality.py'
-      - 'python/pyproject.toml'
-      - 'python/uv.lock'
-      - 'scripts/nolints-style.txt'
-      - 'scripts/ci/**'
-      - '.github/CODE_QUALITY.md'
-      - '.github/workflows/notice.yml'
-      - '.github/workflows/lean_action_ci.yml'
   workflow_dispatch:
     inputs:
       force_full:
@@ -74,65 +76,127 @@ on:
         type: boolean
         default: false
 
-# Cancel superseded runs on the same branch / PR.
+# Let main finish and seed caches; cancel superseded PR runs.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     name: Plan build
+    permissions:
+      contents: read
+      actions: write
     outputs:
+      build_revision: ${{ steps.build-identity.outputs.revision }}
+      base_build_revision: ${{ steps.build-identity.outputs.base_revision }}
+      minimal_build: ${{ steps.plan.outputs.minimal_build }}
+      dependency_tests: ${{ steps.plan.outputs.dependency_tests }}
       mode: ${{ steps.plan.outputs.mode }}
       matrix: ${{ steps.plan.outputs.matrix }}
+      reuse_run_id: ${{ steps.plan.outputs.reuse_run_id }}
+      previous_head: ${{ steps.plan.outputs.previous_head }}
+      queue_build: ${{ steps.plan.outputs.queue_build }}
+      diff_base: ${{ steps.plan.outputs.diff_base }}
     steps:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           fetch-depth: 0
 
-      # Only checks whether a warm build cache exists; a cold cache means a
-      # whole-pool build, which is exactly when sharding pays off most.
+      # A push to main outside the queue (such as the generated-metadata
+      # commit) makes GitHub rebuild every queued group, but the discarded
+      # groups' runs keep building for hours. Their refs are deleted, so
+      # cancel any queue run whose ref no longer exists.
+      - name: Cancel discarded merge-group runs
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          PYTHONPATH=python python3 -m lean_pool.merge_queue_cleanup
+          --repository "$GITHUB_REPOSITORY" --current-run-id "$GITHUB_RUN_ID"
+
+      - name: Install Python tooling runtime
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          enable-cache: true
+
+      - name: Validate project formalization metadata
+        run: >-
+          PYTHONPATH=python uv run --project python --locked
+          python -m lean_pool.formalization --repo .
+
+      - name: Identify compiled Lean sources
+        id: build-identity
+        env:
+          BASE_REF: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          revision=$(PYTHONPATH=python python3 -m lean_pool.ci_cache revision)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          base_revision=$(PYTHONPATH=python python3 -m lean_pool.ci_cache revision --ref "$BASE_REF")
+          echo "base_revision=$base_revision" >> "$GITHUB_OUTPUT"
+
+      # A cold build cache is when whole-pool sharding pays off most.
       - name: Check for a warm build cache
         id: lake-cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           lookup-only: true
-          path: |
-            ~/.elan
-            .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ steps.build-identity.outputs.revision }}
           restore-keys: |
-            Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
 
       - name: Plan the build
         id: plan
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
           BEFORE_SHA: ${{ github.event.before }}
           FORCE_FULL: ${{ inputs.force_full }}
           CACHE_MATCHED: ${{ steps.lake-cache.outputs.cache-matched-key }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           diff_available=true
-          changed_files=""
+          # A file, not an environment variable: a large import's path list
+          # exceeds the kernel's 128 KiB limit on a single environment string.
+          changed_files="$RUNNER_TEMP/changed-files.txt"
+          : > "$changed_files"
+          # The revision this run's own changes are measured from, for the plan
+          # and for every job's build-time gate.
+          diff_base="$BASE_SHA"
           case "$EVENT_NAME" in
+            merge_group)
+              git diff --name-only --no-renames "$BASE_SHA"..HEAD > "$changed_files"
+              ;;
             pull_request)
-              changed_files=$(git diff --name-only "$BASE_SHA"...HEAD | tr '\n' ' ')
+              # The event's base.sha can trail main by days, which would count
+              # everything main merged since as this PR's change. The tested
+              # merge commit's first parent is the main tip it merges into.
+              if [ "$(git rev-parse -q --verify 'HEAD^2' || true)" = "$PR_HEAD" ]; then
+                diff_base=$(git rev-parse 'HEAD^1')
+              fi
+              git diff --name-only --no-renames "$diff_base"...HEAD > "$changed_files"
               ;;
             push)
+              diff_base="$BEFORE_SHA"
               if [ -n "$BEFORE_SHA" ] \
                  && ! printf '%s' "$BEFORE_SHA" | grep -q '^0*$' \
                  && git cat-file -e "$BEFORE_SHA" 2>/dev/null; then
-                changed_files=$(git diff --name-only "$BEFORE_SHA"..HEAD | tr '\n' ' ')
+                git diff --name-only --no-renames "$BEFORE_SHA"..HEAD > "$changed_files"
               else
                 diff_available=false
               fi
@@ -141,54 +205,121 @@ jobs:
               diff_available=false
               ;;
           esac
+          echo "diff_base=$diff_base" >> "$GITHUB_OUTPUT"
+          minimal_build=false
+          if [ "$EVENT_NAME" = pull_request ] && grep -Eq '^(python/lean_pool/(exposition/|ci_artifacts.py$)|scripts/exposition/|.github/workflows/exposition-verify.yml$)' "$changed_files"; then
+            minimal_build=true
+          fi
+          echo "minimal_build=$minimal_build" >> "$GITHUB_OUTPUT"
+          dependency_tests=true
+          if [ "$diff_available" = true ] && [ "$FORCE_FULL" != true ]; then
+            dependency_tests=false
+            # Git may quote names containing Unicode or control characters.
+            if grep -Eq '^"?(lean-toolchain$|lakefile\.toml$|lake-manifest\.json$|python/|scripts/ci/|scripts/exposition/|scripts/ProjectIndexes\.lean$|\.github/workflows/lean_action_ci\.yml$)' "$changed_files"; then
+              dependency_tests=true
+            fi
+          fi
+          echo "dependency_tests=$dependency_tests" >> "$GITHUB_OUTPUT"
           cold=false
           if [ -z "$CACHE_MATCHED" ]; then cold=true; fi
-          plan=$(CHANGED_FILES="$changed_files" DIFF_AVAILABLE="$diff_available" \
+          plan=$(CHANGED_FILES_PATH="$changed_files" DIFF_AVAILABLE="$diff_available" \
                  COLD="$cold" FORCE_FULL="$FORCE_FULL" \
                  python3 scripts/ci/plan-build-shards.py)
+          # Main cannot read merge-queue caches, so after a toolchain bump it
+          # would rebuild the whole pool again; restore the queue's build instead.
+          queue_build=false
+          if [ "$EVENT_NAME" = push ] && [ "$cold" = true ] && [ "$FORCE_FULL" != true ] \
+             && PYTHONPATH=python python3 -m lean_pool.ci_artifacts restore-queue \
+                  --repository "$REPOSITORY" --head "$GITHUB_SHA" --check; then
+            plan='{"mode":"single","matrix":{"include":[{"shard":"00","projects":""}]}}'
+            queue_build=true
+          fi
+          echo "queue_build=$queue_build" >> "$GITHUB_OUTPUT"
+          reuse_run_id=""
+          previous_head=""
+          if [ "$EVENT_NAME" = "pull_request" ] && [ "$FORCE_FULL" != "true" ] && [ "$minimal_build" != true ]; then
+            reuse=$(PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath decide \
+              --repository "$REPOSITORY" --number "$PR_NUMBER" \
+              --head "$PR_HEAD" --base "$BASE_SHA")
+            if [ "$(echo "$reuse" | python3 -c 'import json,sys; print(str(json.load(sys.stdin)["eligible"]).lower())')" = true ]; then
+              reuse_run_id=$(echo "$reuse" | python3 -c 'import json,sys; print(json.load(sys.stdin)["run_id"])')
+              previous_head=$(echo "$reuse" | python3 -c 'import json,sys; print(json.load(sys.stdin)["previous_head"])')
+              plan='{"mode":"rebase","matrix":{"include":[{"shard":"00","projects":""}]}}'
+            else
+              echo "Rebase reuse unavailable: $(echo "$reuse" | python3 -c 'import json,sys; print(json.load(sys.stdin)["reason"])')"
+            fi
+          fi
           echo "Plan: $plan"
           {
             echo "mode=$(echo "$plan" | python3 -c 'import json,sys; print(json.load(sys.stdin)["mode"])')"
             echo "matrix=$(echo "$plan" | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["matrix"]))')"
+            echo "reuse_run_id=$reuse_run_id"
+            echo "previous_head=$previous_head"
           } >> "$GITHUB_OUTPUT"
 
-  # The classic pipeline, unchanged — the fast path for ordinary PRs.
+  # The single-job pipeline is the fast path for ordinary PRs.
   build:
     needs: plan
     if: needs.plan.outputs.mode == 'single'
     runs-on: ubuntu-latest
     name: Build pool
+    permissions:
+      contents: read
+      actions: write
     steps:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           fetch-depth: 0
 
-      - name: Restore caches
+      - name: Free runner disk space
+        uses: ./.github/actions/free-disk-space
+
+      # The pool build is restored before the dependencies in every job: its
+      # archive and the files extracted from it are the job's largest use of
+      # the disk, and they then meet a disk without the dependencies' 15 GiB.
+      - name: Restore pool build
         id: cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+          restore-keys: |
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      # Keep the large toolchain/Mathlib cache independent of per-commit builds.
+      - name: Restore Lean dependencies
+        id: dependency-cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
           restore-keys: |
-            Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
-        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
+        uses: ./.github/actions/install-lean
 
       - name: Install uv
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
 
+      - name: Check compiled artifact dependency tracking with pinned Lean
+        if: needs.plan.outputs.dependency_tests == 'true'
+        env:
+          LEAN_POOL_REQUIRE_TEST_TOOLCHAIN: '1'
+        run: >-
+          uv run --project python --group test pytest -q
+          python/tests/test_ci_pr_build.py python/tests/test_indexes.py
+          python/tests/test_axiom_audit_lean.py
+          python/tests/test_proof_length_linter.py
+          -k 'test_lake_ or test_compiled_axiom_audit'
+
       - name: Install Mathlib cache
+        id: mathlib-cache
         run: |
           if [ ! -d ".lake/packages/mathlib" ]; then
             ~/.elan/bin/lake exe cache get
@@ -196,52 +327,318 @@ jobs:
             echo "Mathlib already present from cache"
           fi
 
-      - name: Check that LeanPool.lean is up to date
+      - name: Check library indexes use the module system and are up to date
         run: |
-          if ! ~/.elan/bin/lake exe mk_all --check; then
-            echo "::error::LeanPool.lean is out of date. Run 'lake exe mk_all' locally and commit the result."
+          if ! ~/.elan/bin/lake exe mk_all --module --check; then
+            echo "::error::Library indexes are out of date or missing module headers. Run 'lake exe mk_all --module' locally and commit the result."
             exit 1
           fi
 
+      - name: Restore the merge queue's full build
+        id: queue-full-build
+        if: needs.plan.outputs.queue_build == 'true' && steps.cache.outputs.cache-matched-key == ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          PYTHONPATH=python python3 -m lean_pool.ci_artifacts restore-queue
+          --head "$GITHUB_SHA"
+
+      # The planner gave up the sharded plan for this restore; one job cannot
+      # rebuild the whole pool in time, so hand off to a sharded full rebuild.
+      - name: Rebuild in shards when the queue build is unavailable
+        if: steps.queue-full-build.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run lean_action_ci.yml --repo "$GITHUB_REPOSITORY" \
+            --ref "$GITHUB_REF_NAME" -f force_full=true
+          echo "::error::Could not restore the merge queue's build; started a sharded full rebuild instead."
+          exit 1
+
+      - name: Reuse compiled projects from merged PRs
+        if: github.event_name == 'push' && steps.cache.outputs.cache-hit != 'true' && steps.queue-full-build.outcome != 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build \
+            --repository "$REPOSITORY" --base "$BEFORE_SHA" --head "$GITHUB_SHA" --merged; then
+            echo 'Restored the successfully merged queue build.'
+          elif git cat-file -e "$BEFORE_SHA" 2>/dev/null; then
+            PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath restore-main \
+              --repository "$REPOSITORY" --head "$BEFORE_SHA" --base "$GITHUB_SHA"
+          fi
+
+      - name: Reuse compiled files from this PR's successful runs
+        if: github.event_name == 'pull_request' && steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_HEAD: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          CURRENT_RUN: ${{ github.run_id }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.ci_pr_build
+          --number "$PR_NUMBER" --branch "$PR_BRANCH"
+          --head "$PR_HEAD" --base "$PR_BASE" --current-run "$CURRENT_RUN"
+
+      - name: Reuse successful queued PR builds
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA"
+
       - name: Build project
+        id: compilation
+        env:
+          BUILD_TIME_BASE: ${{ needs.plan.outputs.diff_base }}
         run: |
           set -euo pipefail
-          ~/.elan/bin/lake build LeanPool 2>&1 | tee lean-build.log
+          # After every cache/artifact restore, `prepare` forces a rebuild of
+          # each changed file whose restored output has no recorded build time,
+          # so `check` judges a time measured in CI for every changed file.
+          # `watch` retains the 60-minute limit.
+          time_base=""
+          if [ -n "$BUILD_TIME_BASE" ] && ! printf '%s' "$BUILD_TIME_BASE" | grep -q '^0*$' \
+             && git cat-file -e "$BUILD_TIME_BASE" 2>/dev/null; then
+            time_base="$BUILD_TIME_BASE"
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits prepare --base "$time_base"
+          fi
+          PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} -- ~/.elan/bin/lake build LeanPool 2>&1 | tee lean-build.log
           if grep -nE '(^|: )warning:' lean-build.log; then
             echo "::error::Lean build emitted warnings; fix them before merging."
             exit 1
           fi
+          if [ -n "$time_base" ]; then
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
+              --log lean-build.log --base "$time_base"
+          fi
 
-      - name: Build challenges and solutions
-        run: ./scripts/ci/build-challenges.sh
+      # Lake writes setup files only as compiler inputs, each listing every
+      # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
+      # caching, or uploading, keep just the local entries our readers use.
+      - name: Slim Lake setup files
+        run: PYTHONPATH=python python3 -m lean_pool.slim_setup
+
+      # A minimal-verifier PR publishes only its own projects; the verifier
+      # overlays them on the main cache. A cold merge-queue build publishes the
+      # full build, for main to restore. Main publishes nothing here: its
+      # `Save pool build` cache holds the same files, and a second archive of
+      # them beside the build left 9 GiB of the runner's disk (2026-12-10).
+      - name: Package build for documentation
+        id: pack-build-archive
+        if: (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
+        env:
+          BUILD_EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$BUILD_EVENT" = pull_request ]; then
+            PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack --base "$BASE_SHA" --head "$HEAD_SHA"
+          else
+            PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack
+          fi
+
+      - name: Share build with documentation
+        if: (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-pool-build
+          path: lean-pool-build.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+      # `Save pool build` writes a cache archive as large as this one. Both
+      # beside the build they hold filled the runner's disk, so this one goes
+      # as soon as it is uploaded, also when an earlier step failed: the save
+      # can run after unrelated failures if removal succeeds.
+      - name: Remove the uploaded build archive
+        id: remove-build-archive
+        if: always()
+        run: rm -f lean-pool-build.tar.zst
+
+      # Actions scopes PR caches to refs/pull/<n>/merge: updates to the same
+      # PR can reuse receipts, while main and other PRs cannot read them.
+      - name: Restore project validation
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/validation-cache/v1
+          key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Recover saved validation when caches were evicted
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
+          BUILD_HEAD: ${{ github.sha }}
+        run: >-
+          PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
+          --event "$BUILD_EVENT" --head "$BUILD_HEAD"
+
+      - name: Install validation dependencies
+        run: cd python && uv sync --locked
+
+      - name: Reuse successful queued PR validation
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
 
       - name: Lint
         run: |
-          ~/.elan/bin/lake exe runLinter LeanPool
-          ~/.elan/bin/lake exe runLinter Challenge
-          ~/.elan/bin/lake exe runLinter Solution
+          cd python
+          uv run python -m lean_pool.validation_cache lint --repo ..
+          cd ..
 
       - name: Text style lint
         run: |
           ~/.elan/bin/lake exe lint-style LeanPool
-          ~/.elan/bin/lake exe lint-style Challenge
-          ~/.elan/bin/lake exe lint-style Solution
 
       - name: Repository quality checks
         run: |
           cd python
-          uv sync --locked
-          uv run python -m lean_pool.quality --repo ..
+          uv run python -m lean_pool.validation_cache quality --repo ..
+          uv run python -m lean_pool.challenges --repo ..
 
-      - name: Save caches
-        if: always() && github.ref == 'refs/heads/main'
+      - name: Retain successful validation independently of build caches
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-validation-receipts
+          path: .lake/validation-cache/v1/passes.json
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
+
+      - name: Package PR project build for later rebases
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
+        run: PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath pack --base "$BASE_SHA" --head "$HEAD_SHA"
+
+      - name: Retain PR project build
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rebase-project-build
+          path: rebase-project-build.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Save project validation
+        # Successful receipts are tiny; retain PR results across registry rebases.
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/validation-cache/v1
+          key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+
+      # New archives use the same pin prefix so older restore sites can
+      # find them. Cache maintenance retires older archives after a complete
+      # replacement has settled, allowing restores already in progress to finish.
+      - name: Count dependency modules this build compiled
+        id: dependency-builds
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key != ''
+        run: |
+          # No pipe after the counter: its failure must reach this test.
+          if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log > "$RUNNER_TEMP/dependency-builds.txt"; then
+            tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/dependency-builds.txt"
+          else
+            echo "::warning title=Dependency cache not checked::Could not count the dependency modules this build compiled. The dependency cache stays as it is."
+          fi
+
+      - name: Save Lean dependencies
+        id: save-dependencies
+        if: >-
+          always() && github.ref == 'refs/heads/main' &&
+          (steps.dependency-builds.outputs.outdated == 'true' ||
+           (steps.mathlib-cache.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key == ''))
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+
+      - name: Verify Lean dependencies cache
+        if: always() && steps.save-dependencies.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+          lookup-only: true
+          fail-on-cache-miss: true
+
+      # The cache archive is as large as a quarter of the build and is written
+      # beside it. No later step runs Lean, so the toolchain and the compiled
+      # dependencies (about 15 GiB) go first.
+      - name: Remove Lean dependencies before saving the pool build
+        id: remove-lean-dependencies
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        run: rm -rf .lake/packages ~/.elan
+
+      - name: Save pool build
+        id: save-build
+        if: >-
+          always() && steps.remove-build-archive.outcome == 'success'
+          && steps.remove-lean-dependencies.outcome == 'success'
+          && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
+          && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+
+      # actions/cache only warns when a save fails; a missing main cache makes
+      # every later run rebuild from an older one, so fail loudly instead.
+      # The listing can trail the save by a moment, so ask for a minute first.
+      - name: Verify pool build cache
+        if: always() && steps.save-build.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --json key --jq length) || saved=0
+            if [ "$saved" != 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" != 6 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
+          exit 1
+
+      - name: Report runner disk headroom
+        if: always()
+        uses: ./.github/actions/report-disk-headroom
 
   shard:
     needs: plan
@@ -261,25 +658,34 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Restore caches
+      - name: Free runner disk space
+        uses: ./.github/actions/free-disk-space
+
+      - name: Restore pool build
+        id: cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+          restore-keys: |
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Restore Lean dependencies
+        id: dependency-cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
           restore-keys: |
-            Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
-        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
+        uses: ./.github/actions/install-lean
 
       - name: Install Mathlib cache
+        id: mathlib-cache
         run: |
           if [ ! -d ".lake/packages/mathlib" ]; then
             ~/.elan/bin/lake exe cache get
@@ -287,9 +693,30 @@ jobs:
             echo "Mathlib already present from cache"
           fi
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          enable-cache: true
+
+      - name: Reuse compiled files from this PR's successful runs
+        if: github.event_name == 'pull_request' && steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          CURRENT_RUN: ${{ github.run_id }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.ci_pr_build
+          --number "$PR_NUMBER" --branch "$PR_BRANCH"
+          --head "$PR_HEAD" --base "$PR_BASE" --current-run "$CURRENT_RUN"
+
       - name: Build this shard's projects
         env:
           PROJECTS: ${{ matrix.projects }}
+          BUILD_TIME_BASE: ${{ needs.plan.outputs.diff_base }}
         run: |
           set -euo pipefail
           touch "$RUNNER_TEMP/build-stamp"
@@ -302,12 +729,41 @@ jobs:
               | tr '\n' ' ')
             modules="$modules $project_modules"
           done
+          # After every cache/artifact restore, `prepare` forces a rebuild of
+          # each changed file whose restored output has no recorded build time,
+          # so `check` judges a time measured in CI for every changed file.
+          # `watch` retains the 60-minute limit.
+          time_base=""
+          if [ -n "$BUILD_TIME_BASE" ] && ! printf '%s' "$BUILD_TIME_BASE" | grep -q '^0*$' \
+             && git cat-file -e "$BUILD_TIME_BASE" 2>/dev/null; then
+            time_base="$BUILD_TIME_BASE"
+            # shellcheck disable=SC2086 # modules is a space-separated list on purpose
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits prepare \
+              --base "$time_base" --modules $modules
+          fi
+          # Given thousands of module targets, Lake starts several jobs for the
+          # one linter plugin they all load, and each overwrites the others'
+          # link inputs: "no such file or directory" for the plugin library.
+          # Built alone first, under the same limits and into the same log,
+          # the plugin is up to date for every one of them.
+          PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} -- ~/.elan/bin/lake build LeanPoolLinters:shared 2>&1 | tee shard-build.log
           # shellcheck disable=SC2086 # modules is a space-separated list on purpose
-          ~/.elan/bin/lake build $modules 2>&1 | tee shard-build.log
+          PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} -- ~/.elan/bin/lake build $modules 2>&1 | tee -a shard-build.log
           if grep -nE '(^|: )warning:' shard-build.log; then
             echo "::error::Lean build emitted warnings; fix them before merging."
             exit 1
           fi
+          if [ -n "$time_base" ]; then
+            # shellcheck disable=SC2086 # modules is a space-separated list on purpose
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
+              --log shard-build.log --base "$time_base" --modules $modules
+          fi
+
+      # Lake writes setup files only as compiler inputs, each listing every
+      # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
+      # caching, or uploading, keep just the local entries our readers use.
+      - name: Slim Lake setup files
+        run: PYTHONPATH=python python3 -m lean_pool.slim_setup
 
       # Ship only what this build produced; unchanged (cache-replayed)
       # files stay out, so `finalize` can layer the shard outputs onto the
@@ -332,6 +788,44 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
+      # Lint and audit this shard's projects here, in parallel with the other
+      # shards, instead of one after another in `finalize`. Only passes are
+      # handed on: `finalize` recomputes every fingerprint and runs whatever
+      # has no matching pass, so a failure here is reported there.
+      - name: Restore project validation
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/validation-cache/v1
+          key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Install validation dependencies
+        continue-on-error: true
+        run: cd python && uv sync --locked
+
+      - name: Lint and audit this shard's projects
+        id: shard-validation
+        continue-on-error: true
+        env:
+          PROJECTS: ${{ matrix.projects }}
+        run: |
+          cd python
+          # shellcheck disable=SC2086 # word-split the project list on purpose
+          uv run python -m lean_pool.shard_validation --repo .. --units $PROJECTS
+
+      - name: Upload validation passes
+        if: always() && steps.shard-validation.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-validation-${{ matrix.shard }}
+          path: .lake/validation-cache/v1/passes.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          compression-level: 1
+          retention-days: 1
+
   finalize:
     needs: [plan, shard]
     # Run even when a shard failed: merging what succeeded and building the
@@ -342,42 +836,81 @@ jobs:
       needs.plan.outputs.mode == 'sharded'
     runs-on: ubuntu-latest
     name: Assemble and lint
+    permissions:
+      contents: read
+      actions: write
     steps:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           fetch-depth: 0
 
-      - name: Restore caches
+      - name: Free runner disk space
+        uses: ./.github/actions/free-disk-space
+
+      - name: Restore pool build
+        id: cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+          restore-keys: |
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Restore Lean dependencies
+        id: dependency-cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
           restore-keys: |
-            Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
-        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
+        uses: ./.github/actions/install-lean
 
       - name: Install uv
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
 
+      - name: Check compiled artifact dependency tracking with pinned Lean
+        if: needs.plan.outputs.dependency_tests == 'true'
+        env:
+          LEAN_POOL_REQUIRE_TEST_TOOLCHAIN: '1'
+        run: >-
+          uv run --project python --group test pytest -q
+          python/tests/test_ci_pr_build.py python/tests/test_indexes.py
+          python/tests/test_axiom_audit_lean.py
+          python/tests/test_proof_length_linter.py
+          -k 'test_lake_ or test_compiled_axiom_audit'
+
       - name: Install Mathlib cache
+        id: mathlib-cache
         run: |
           if [ ! -d ".lake/packages/mathlib" ]; then
             ~/.elan/bin/lake exe cache get
           else
             echo "Mathlib already present from cache"
           fi
+
+      # Recover PR outputs once; fresh shard files are layered on afterwards.
+      - name: Reuse compiled files from this PR's successful runs
+        if: github.event_name == 'pull_request' && steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          CURRENT_RUN: ${{ github.run_id }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.ci_pr_build
+          --number "$PR_NUMBER" --branch "$PR_BRANCH"
+          --head "$PR_HEAD" --base "$PR_BASE" --current-run "$CURRENT_RUN"
 
       - name: Download shard build outputs
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -395,60 +928,470 @@ jobs:
             fi
           done
 
-      - name: Check that LeanPool.lean is up to date
+      - name: Check library indexes use the module system and are up to date
         run: |
-          if ! ~/.elan/bin/lake exe mk_all --check; then
-            echo "::error::LeanPool.lean is out of date. Run 'lake exe mk_all' locally and commit the result."
+          if ! ~/.elan/bin/lake exe mk_all --module --check; then
+            echo "::error::Library indexes are out of date or missing module headers. Run 'lake exe mk_all --module' locally and commit the result."
             exit 1
           fi
 
       # With the shard outputs in place this is mostly cache replay; it
       # builds the root module and anything a shard missed or failed to
       # deliver, so the assembled pool is complete regardless.
+      - name: Reuse successful queued PR builds
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA"
+
       - name: Build project
+        id: compilation
+        env:
+          BUILD_TIME_BASE: ${{ needs.plan.outputs.diff_base }}
         run: |
           set -euo pipefail
-          ~/.elan/bin/lake build LeanPool 2>&1 | tee lean-build.log
+          # After every cache/artifact restore, `prepare` forces a rebuild of
+          # each changed file whose restored output has no recorded build time,
+          # so `check` judges a time measured in CI for every changed file.
+          # `watch` retains the 60-minute limit.
+          time_base=""
+          if [ -n "$BUILD_TIME_BASE" ] && ! printf '%s' "$BUILD_TIME_BASE" | grep -q '^0*$' \
+             && git cat-file -e "$BUILD_TIME_BASE" 2>/dev/null; then
+            time_base="$BUILD_TIME_BASE"
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits prepare --base "$time_base"
+          fi
+          PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} -- ~/.elan/bin/lake build LeanPool 2>&1 | tee lean-build.log
           if grep -nE '(^|: )warning:' lean-build.log; then
             echo "::error::Lean build emitted warnings; fix them before merging."
             exit 1
           fi
+          if [ -n "$time_base" ]; then
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
+              --log lean-build.log --base "$time_base"
+          fi
 
-      - name: Build challenges and solutions
-        run: ./scripts/ci/build-challenges.sh
+      # Lake writes setup files only as compiler inputs, each listing every
+      # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
+      # caching, or uploading, keep just the local entries our readers use.
+      - name: Slim Lake setup files
+        run: PYTHONPATH=python python3 -m lean_pool.slim_setup
+
+      # A minimal-verifier PR publishes only its own projects; the verifier
+      # overlays them on the main cache. A cold merge-queue build publishes the
+      # full build, for main to restore. Main publishes nothing here: its
+      # `Save pool build` cache holds the same files, and a second archive of
+      # them beside the build left 9 GiB of the runner's disk (2026-12-10).
+      - name: Package build for documentation
+        id: pack-build-archive
+        if: (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
+        env:
+          BUILD_EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$BUILD_EVENT" = pull_request ]; then
+            PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack --base "$BASE_SHA" --head "$HEAD_SHA"
+          else
+            PYTHONPATH=python python3 -m lean_pool.ci_artifacts pack
+          fi
+
+      - name: Share build with documentation
+        if: (github.event_name == 'pull_request' && needs.plan.outputs.minimal_build == 'true') || (github.event_name == 'merge_group' && steps.cache.outputs.cache-matched-key == '')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-pool-build
+          path: lean-pool-build.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+      # `Save pool build` writes a cache archive as large as this one. Both
+      # beside the build they hold filled the runner's disk, so this one goes
+      # as soon as it is uploaded, also when an earlier step failed: the save
+      # can run after unrelated failures if removal succeeds.
+      - name: Remove the uploaded build archive
+        id: remove-build-archive
+        if: always()
+        run: rm -f lean-pool-build.tar.zst
+
+      # Actions scopes PR caches to refs/pull/<n>/merge: updates to the same
+      # PR can reuse receipts, while main and other PRs cannot read them.
+      - name: Restore project validation
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/validation-cache/v1
+          key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Recover saved validation when caches were evicted
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_EVENT: ${{ github.event_name }}
+          BUILD_HEAD: ${{ github.sha }}
+        run: >-
+          PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
+          --event "$BUILD_EVENT" --head "$BUILD_HEAD"
+
+      - name: Install validation dependencies
+        run: cd python && uv sync --locked
+
+      - name: Reuse successful queued PR validation
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA" --receipts
+
+      - name: Download shard validation passes
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ci-validation-*
+          path: ${{ runner.temp }}/shard-validation
+
+      - name: Merge shard validation passes
+        continue-on-error: true
+        env:
+          FRAGMENTS: ${{ runner.temp }}/shard-validation
+        run: >-
+          PYTHONPATH=python python3 -m lean_pool.validation_cache merge
+          "$FRAGMENTS"
 
       - name: Lint
         run: |
-          ~/.elan/bin/lake exe runLinter LeanPool
-          ~/.elan/bin/lake exe runLinter Challenge
-          ~/.elan/bin/lake exe runLinter Solution
+          cd python
+          uv run python -m lean_pool.validation_cache lint --repo ..
+          cd ..
 
       - name: Text style lint
         run: |
           ~/.elan/bin/lake exe lint-style LeanPool
-          ~/.elan/bin/lake exe lint-style Challenge
-          ~/.elan/bin/lake exe lint-style Solution
 
       - name: Repository quality checks
         run: |
           cd python
-          uv sync --locked
-          uv run python -m lean_pool.quality --repo ..
+          uv run python -m lean_pool.validation_cache quality --repo ..
+          uv run python -m lean_pool.challenges --repo ..
 
-      - name: Save caches
-        if: always() && github.ref == 'refs/heads/main'
+      - name: Retain successful validation independently of build caches
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-validation-receipts
+          path: .lake/validation-cache/v1/passes.json
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
+
+      - name: Package PR project build for later rebases
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
+        run: PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath pack --base "$BASE_SHA" --head "$HEAD_SHA"
+
+      - name: Retain PR project build
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rebase-project-build
+          path: rebase-project-build.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Save project validation
+        # Successful receipts are tiny; retain PR results across registry rebases.
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/validation-cache/v1
+          key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+
+      # New archives use the same pin prefix so older restore sites can
+      # find them. Cache maintenance retires older archives after a complete
+      # replacement has settled, allowing restores already in progress to finish.
+      - name: Count dependency modules this build compiled
+        id: dependency-builds
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key != ''
+        run: |
+          # No pipe after the counter: its failure must reach this test.
+          if PYTHONPATH=python python3 -m lean_pool.ci_cache dependency-builds --log lean-build.log > "$RUNNER_TEMP/dependency-builds.txt"; then
+            tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/dependency-builds.txt"
+          else
+            echo "::warning title=Dependency cache not checked::Could not count the dependency modules this build compiled. The dependency cache stays as it is."
+          fi
+
+      - name: Save Lean dependencies
+        id: save-dependencies
+        if: >-
+          always() && github.ref == 'refs/heads/main' &&
+          (steps.dependency-builds.outputs.outdated == 'true' ||
+           (steps.mathlib-cache.outcome == 'success' && steps.dependency-cache.outputs.cache-matched-key == ''))
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+
+      - name: Verify Lean dependencies cache
+        if: always() && steps.save-dependencies.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-archive
+          lookup-only: true
+          fail-on-cache-miss: true
+
+      # The cache archive is as large as a quarter of the build and is written
+      # beside it. No later step runs Lean, so the toolchain and the compiled
+      # dependencies (about 15 GiB) go first.
+      - name: Remove Lean dependencies before saving the pool build
+        id: remove-lean-dependencies
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        run: rm -rf .lake/packages ~/.elan
+
+      - name: Save pool build
+        id: save-build
+        if: >-
+          always() && steps.remove-build-archive.outcome == 'success'
+          && steps.remove-lean-dependencies.outcome == 'success'
+          && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
+          && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+
+      # actions/cache only warns when a save fails; a missing main cache makes
+      # every later run rebuild from an older one, so fail loudly instead.
+      # The listing can trail the save by a moment, so ask for a minute first.
+      - name: Verify pool build cache
+        if: always() && steps.save-build.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --json key --jq length) || saved=0
+            if [ "$saved" != 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" != 6 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
+          exit 1
+
+      - name: Report runner disk headroom
+        if: always()
+        uses: ./.github/actions/report-disk-headroom
+
+  # Reuse the prior green project's compiled modules and current main's cache.
+  # A missing artifact falls back to the full validation sequence in this job.
+  rebase:
+    needs: plan
+    if: needs.plan.outputs.mode == 'rebase'
+    runs-on: ubuntu-latest
+    name: Check rebased root
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+
+      - name: Free runner disk space
+        uses: ./.github/actions/free-disk-space
+
+      - name: Restore current main build
+        id: main-build
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.base_build_revision }}
+          restore-keys: |
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Restore Lean dependencies
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          restore-keys: |
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          enable-cache: true
+
+      - name: Reuse newly merged projects while the main cache warms
+        if: steps.main-build.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PREVIOUS_HEAD: ${{ needs.plan.outputs.previous_head }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath restore-main
+          --repository "$REPOSITORY" --head "$PREVIOUS_HEAD" --base "$BASE_SHA"
+
+      - name: Restore previously validated PR modules
+        id: project-build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ needs.plan.outputs.reuse_run_id }}
+          PREVIOUS_HEAD: ${{ needs.plan.outputs.previous_head }}
+          REPOSITORY: ${{ github.repository }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath restore
+          --repository "$REPOSITORY" --run-id "$RUN_ID" --head "$PREVIOUS_HEAD"
+
+      - name: Install Lean
+        uses: ./.github/actions/install-lean
+
+      - name: Check compiled artifact dependency tracking with pinned Lean
+        if: needs.plan.outputs.dependency_tests == 'true'
+        env:
+          LEAN_POOL_REQUIRE_TEST_TOOLCHAIN: '1'
+        run: >-
+          uv run --project python --group test pytest -q
+          python/tests/test_ci_pr_build.py python/tests/test_indexes.py
+          python/tests/test_axiom_audit_lean.py
+          python/tests/test_proof_length_linter.py
+          -k 'test_lake_ or test_compiled_axiom_audit'
+
+      - name: Install Mathlib cache
+        run: |
+          if [ ! -d ".lake/packages/mathlib" ]; then
+            ~/.elan/bin/lake exe cache get
+          fi
+
+      - name: Check generated index
+        run: PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath check-index
+
+      - name: Build combined Lean root
+        env:
+          BUILD_TIME_BASE: ${{ needs.plan.outputs.diff_base }}
+        run: |
+          set -euo pipefail
+          # After every cache/artifact restore, `prepare` forces a rebuild of
+          # each changed file whose restored output has no recorded build time,
+          # so `check` judges a time measured in CI for every changed file.
+          # `watch` retains the 60-minute limit.
+          time_base=""
+          if [ -n "$BUILD_TIME_BASE" ] && ! printf '%s' "$BUILD_TIME_BASE" | grep -q '^0*$' \
+             && git cat-file -e "$BUILD_TIME_BASE" 2>/dev/null; then
+            time_base="$BUILD_TIME_BASE"
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits prepare --base "$time_base"
+          fi
+          PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} -- ~/.elan/bin/lake build LeanPool 2>&1 | tee lean-build.log
+          if grep -nE '(^|: )warning:' lean-build.log; then
+            echo "::error::Lean build emitted warnings; fix them before merging."
+            exit 1
+          fi
+          if [ -n "$time_base" ]; then
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
+              --log lean-build.log --base "$time_base"
+          fi
+
+      # Lake writes setup files only as compiler inputs, each listing every
+      # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
+      # caching, or uploading, keep just the local entries our readers use.
+      - name: Slim Lake setup files
+        run: PYTHONPATH=python python3 -m lean_pool.slim_setup
+
+      - name: Install validation dependencies
+        run: cd python && uv sync --locked
+
+      - name: Validate combined repository metadata
+        if: steps.project-build.outcome == 'success'
+        run: cd python && uv run python -m lean_pool.quality --repo .. --static-only
+
+      - name: Validate combined challenge and submission pairs
+        run: cd python && uv run python -m lean_pool.challenges --repo ..
+
+      - name: Restore validation cache for the combined checkout
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/validation-cache/v1
+          key: LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            LeanValidation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Carry saved checks through the verified rebase
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN: ${{ needs.plan.outputs.reuse_run_id }}
+          BUILD_HEAD: ${{ github.sha }}
+        run: >-
+          PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
+          --event pull_request --head "$BUILD_HEAD" --previous-run "$PREVIOUS_RUN"
+
+      - name: Full validation when the prior artifact is unavailable
+        if: steps.project-build.outcome != 'success'
+        run: |
+          set -euo pipefail
+          (cd python && uv run python -m lean_pool.validation_cache lint --repo ..)
+          ~/.elan/bin/lake exe lint-style LeanPool
+          (cd python && uv run python -m lean_pool.validation_cache quality --repo ..)
+
+      - name: Retain successful validation independently of build caches
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-validation-receipts
+          path: .lake/validation-cache/v1/passes.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 14
+
+      - name: Package PR project build for later rebases
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
+        run: PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath pack --base "$BASE_SHA" --head "$HEAD_SHA"
+
+      - name: Retain PR project build
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rebase-project-build
+          path: rebase-project-build.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
 
   # Single overall verdict under the check name the one-job workflow used,
   # so nothing watching "Build project" needs to change.
   gate:
-    needs: [plan, build, shard, finalize]
+    needs: [plan, build, shard, finalize, rebase]
     if: always()
     runs-on: ubuntu-latest
     name: Build project
@@ -460,6 +1403,7 @@ jobs:
           BUILD_RESULT: ${{ needs.build.result }}
           SHARD_RESULT: ${{ needs.shard.result }}
           FINALIZE_RESULT: ${{ needs.finalize.result }}
+          REBASE_RESULT: ${{ needs.rebase.result }}
         run: |
           set -euo pipefail
           echo "plan=$PLAN_RESULT mode=$MODE build=$BUILD_RESULT shard=$SHARD_RESULT finalize=$FINALIZE_RESULT"
@@ -470,6 +1414,9 @@ jobs:
           case "$MODE" in
             skip)
               echo "No Lean build inputs changed."
+              ;;
+            rebase)
+              [ "$REBASE_RESULT" = "success" ] || { echo "::error::Rebase validation failed."; exit 1; }
               ;;
             single)
               [ "$BUILD_RESULT" = "success" ] || { echo "::error::Build failed."; exit 1; }

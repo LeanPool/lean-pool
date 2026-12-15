@@ -3,20 +3,16 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Factorization.Defs
+public import Mathlib.Data.Nat.Factorization.Defs
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith.Frontend
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
-import Aesop
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # The r = 3 case of the "13/9 theorem" (Erdős #367 r-full extension)
@@ -37,6 +33,8 @@ The construction fixes a prime `s ≠ 3`, a "seed" `t₀` with `1 ≤ t₀ ≤ s
 The "prime supply" (the existence of infinitely many suitable pairs `(s, t₀)`) is kept as a
 hypothesis and is *not* part of this development.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -75,7 +73,7 @@ lemma rFullPart_pow (r m : ℕ) (hm : 1 ≤ m) :
 lemma factorization_rFullPart (r M : ℕ) :
     (rFullPart r M).factorization = M.factorization.filter (fun p => r ≤ M.factorization p) := by
   unfold rFullPart
-  apply Nat.prod_pow_factorization_eq_self
+  apply Nat.factorization_prod_pow_eq_self
   simp_all
 
 /-- If `d ≥ 1` and `d ^ r ∣ M` then `d ^ r ∣ rFullPart r M`: each prime `p ∣ d` has
@@ -225,7 +223,7 @@ theorem T3 (s t₀ : ℕ) (hs : s.Prime) (hs3 : s ≠ 3) (ht₀ : 1 ≤ t₀ ∧
       512 * (nval s t₀ * rFullPart 3 (nval s t₀ + 1)) ^ 9 ≥ nval s t₀ ^ 9 * tval s t₀ ^ 36 := by
     have := Nat.pow_le_pow_left h2BB_ge_nt4 9
     ring_nf at *
-    aesop
+    omega
   simp_all +decide only [gt_iff_lt]
   exact lt_of_lt_of_le
     (by nlinarith [pow_pos hn_pos 9, pow_pos hn_pos 4,

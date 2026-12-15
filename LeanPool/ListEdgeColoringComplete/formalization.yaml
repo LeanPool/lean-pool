@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Häggkvist–Janssen list edge colouring of complete graphs
+  description: Proves that arbitrary lists of at least n colours on the edges of a
+    complete graph with n vertices admit a proper list edge colouring. The proof constructs
+    and proves uniqueness of the local rank certificate, identifies a nonzero extended-star
+    polynomial coefficient, and applies Mathlib's combinatorial Nullstellensatz. This
+    is an alternative proof presentation, not a literal translation of the article's
+    argument. The conclusion uses Mathlib's actual edge type and line-graph colouring,
+    with no certificate hypothesis and no restriction on the colour universe. This
+    formalizes a classical theorem, not a new bound or a solution of the general list-edge
+    conjecture.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+sources:
+- title: New Bounds on the List-Chromatic Index of the Complete Graph and Other Simple
+    Graphs
+  id: https://doi.org/10.1017/S0963548397002927
+  relationship: formalizes
+  authors:
+  - Roland Häggkvist
+  - Jeannette Janssen
+related_formalizations:
+- name: jtraverso/haggkvist-janssen
+  id: https://github.com/jtraverso/haggkvist-janssen
+  relationship: adapts
+  note: 'Source revision recorded on import: 26d7b2ee0e14813f0e42c3f8628d6b216327c8df.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ListEdgeColoringComplete.exists_listEdgeColoring_complete
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

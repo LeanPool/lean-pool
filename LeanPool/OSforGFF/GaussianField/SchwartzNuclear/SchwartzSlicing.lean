@@ -3,9 +3,13 @@ Copyright (c) 2026 Michael R. Douglas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas
 -/
+module
 
+public import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.SchwartzHermiteExpansion
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.ParametricCalculus
-import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.SchwartzHermiteExpansion
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 /-!
 # Schwartz Function Slicing and Partial Hermite Coefficients
@@ -35,6 +39,8 @@ constructions used in the multi-dimensional Hermite expansion proof.
 - `schwartz_slice_partial_pointwise_bound` — pointwise bound via chain rule + CLM norms
 - `schwartz_slice_partial_seminorm_bound` — seminorm bound for scalarized slices
 -/
+
+@[expose] public section
 
 open MeasureTheory Real SchwartzMap Measure
 open scoped ContDiff
@@ -125,7 +131,8 @@ private lemma euclideanSnoc_antilipschitz (d : ℕ)
     · intro j; simp [Fin.snoc_castSucc]
   have hsum : ∑ i, ‖(euclideanSnoc (d+1) y s - euclideanSnoc (d+1) y t) i‖ ^ 2
     = ‖s - t‖ ^ 2 := by
-    simp_all
+    simp_all only [PiLp.sub_apply, norm_eq_abs, ite_pow, sq_abs, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
   change dist s t ≤ dist (euclideanSnoc (d + 1) y s) (euclideanSnoc (d + 1) y t)
   rw [dist_eq_norm, dist_eq_norm (E := EuclideanSpace ℝ _), EuclideanSpace.norm_eq,
     hsum, Real.sqrt_sq (norm_nonneg _)]
@@ -148,7 +155,7 @@ private lemma euclideanSnoc_norm_sq (d : ℕ)
     (∑ j : Fin (d + 1), ‖(euclideanSnoc (d + 1) y t) (Fin.castSucc j)‖ ^ 2) +
     ‖(euclideanSnoc (d + 1) y t) (Fin.last (d + 1))‖ ^ 2 from
     Fin.sum_univ_castSucc _]
-  simp_all
+  simp_all only [norm_eq_abs, sq_abs]
 
 /-- The first `d+1` coordinates contribute to the norm:
 `‖y‖ ≤ ‖euclideanSnoc (d+1) y t‖`.
@@ -160,7 +167,7 @@ private lemma euclideanSnoc_norm_ge_left (d : ℕ)
     ← Real.sqrt_sq (norm_nonneg (euclideanSnoc (d + 1) y t))]
   apply Real.sqrt_le_sqrt
   rw [euclideanSnoc_norm_sq]
-  linarith [sq_nonneg t]
+  linarith only [sq_nonneg t]
 
 /-- The last coordinate contributes to the norm:
 `|t| ≤ ‖euclideanSnoc (d+1) y t‖`.
@@ -172,7 +179,7 @@ private lemma euclideanSnoc_norm_ge_right (d : ℕ)
     ← Real.sqrt_sq (norm_nonneg (euclideanSnoc (d + 1) y t))]
   apply Real.sqrt_le_sqrt
   rw [euclideanSnoc_norm_sq, Real.norm_eq_abs, sq_abs]
-  linarith [sq_nonneg ‖y‖]
+  linarith only [sq_nonneg ‖y‖]
 
 -- A1: Slicing a Schwartz function along the last coordinate
 /-- Restrict `f ∈ S(ℝ^{d+2})` to the hyperplane `{x | x_rest = y}`,
@@ -183,11 +190,11 @@ noncomputable def schwartzSlice (d : ℕ)
     (y : EuclideanSpace ℝ (Fin (d + 1))) :
     SchwartzMap ℝ ℝ where
   toFun t := f (euclideanSnoc (d + 1) y t)
-  smooth' :=
-    (compCLMOfAntilipschitz ℝ (euclideanSnoc_hasTemperateGrowth d y)
+  smooth' := by
+    exact (compCLMOfAntilipschitz ℝ (euclideanSnoc_hasTemperateGrowth d y)
       (euclideanSnoc_antilipschitz d y) f).smooth'
-  decay' :=
-    (compCLMOfAntilipschitz ℝ (euclideanSnoc_hasTemperateGrowth d y)
+  decay' := by
+    exact (compCLMOfAntilipschitz ℝ (euclideanSnoc_hasTemperateGrowth d y)
       (euclideanSnoc_antilipschitz d y) f).decay'
 
 /-! ## A2: Partial Hermite coefficient is Schwartz
@@ -249,7 +256,8 @@ private lemma euclideanSnoc_y_hasTemperateGrowth (d : ℕ) (t : ℝ) :
     rw [one_mul]
     have hdef : ‖L_fun y‖ = ‖euclideanSnoc (d + 1) y 0‖ := rfl
     have h : ‖euclideanSnoc (d + 1) y 0‖ ^ 2 = ‖y‖ ^ 2 := by rw [euclideanSnoc_norm_sq]; ring
-    simp_all
+    simp_all only [norm_nonneg, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_left_inj₀,
+      Std.le_refl]
   set L := L_fun.mkContinuous 1 hL_bound
   have h_eq : (fun y => euclideanSnoc (d + 1) y t) = fun y => c + L y := by
     funext y
@@ -285,7 +293,8 @@ private lemma euclideanSnoc_y_antilipschitz (d : ℕ) (t : ℝ) :
       · simp [Fin.snoc_last]
       · intro j; simp [Fin.snoc_castSucc]]
     rw [euclideanSnoc_norm_sq]; ring
-  simp_all
+  simp_all only [norm_nonneg, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_left_inj₀,
+    Std.le_refl]
 
 /-- For fixed `t`, the composition `f ∘ euclideanSnoc · t` is a Schwartz function of `y`. -/
 private noncomputable def schwartz_slice_y (d : ℕ)
@@ -383,7 +392,7 @@ private lemma schwartz_slice_y_le_seminorm (d : ℕ)
       _ ≤ ‖iteratedFDeriv ℝ m f' (L y)‖ * 1 := by
           gcongr
           calc ∏ _ : Fin m, ‖L‖ ≤ ∏ _ : Fin m, (1 : ℝ) :=
-                Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+                Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
                   (fun _ _ => euclideanSnoc_linearCLM_norm_le d)
             _ = 1 := by simp
       _ = ‖iteratedFDeriv ℝ m f (c + L y)‖ := by rw [mul_one, h_trans]
@@ -497,8 +506,9 @@ private lemma schwartz_partial_hermiteCoeff_decay (d : ℕ)
   -- 4. Integrate against |ψ_n(t)| dt (finite since ψ_n is Schwartz)
   exact ⟨f.seminorm ℝ k m * ∫ t, ‖hermiteFunction n t‖, fun y => by
     obtain ⟨_, h_comm⟩ := contDiff_parametric_hermiteCoeff d f n
-    change ‖y‖ ^ k * ‖iteratedFDeriv ℝ m
-      (fun y' => ∫ t, f (euclideanSnoc (d + 1) y' t) * hermiteFunction n t) y‖ ≤ _
+    have hslice (y') (t : ℝ) :
+        schwartzSlice d f y' t = f (euclideanSnoc (d + 1) y' t) := rfl
+    simp only [hermiteCoeff1D, hslice]
     rw [h_comm]
     -- Factor hermiteFunction n t out of iteratedFDeriv using const_smul
     have h_factor : ∀ t, iteratedFDeriv ℝ m
@@ -546,8 +556,8 @@ noncomputable def schwartzPartialHermiteCoeff (d : ℕ)
     (n : ℕ) :
     SchwartzMap (EuclideanSpace ℝ (Fin (d + 1))) ℝ where
   toFun y := hermiteCoeff1D n (schwartzSlice d f y)
-  smooth' := schwartz_partial_hermiteCoeff_smooth d f n
-  decay' := schwartz_partial_hermiteCoeff_decay d f n
+  smooth' := by exact schwartz_partial_hermiteCoeff_smooth d f n
+  decay' := by exact schwartz_partial_hermiteCoeff_decay d f n
 
 -- A3b: Partial coefficient relates to 1D slice (definitionally true)
 lemma schwartz_partial_hermiteCoeff_eq_1D (d : ℕ)
@@ -640,7 +650,8 @@ Used for the `L_t` norm bound in several places.
 private lemma euclideanSnoc_Pi_single_norm_le (d : ℕ) (t : ℝ) :
     ‖(EuclideanSpace.equiv (Fin (d + 2)) ℝ).symm
       (Pi.single (Fin.last (d + 1)) t)‖ ≤ ‖t‖ := by
-  simp_all
+  simp_all only [PiLp.continuousLinearEquiv_symm_apply, PiLp.toLp_single, PiLp.norm_single,
+    norm_eq_abs, Std.le_refl]
 
 /-- The map `t ↦ euclideanSnoc y t` is smooth (affine in `t`). -/
 private lemma euclideanSnoc_t_contDiff (d : ℕ)
@@ -745,7 +756,7 @@ noncomputable def schwartzSlicePartial (d : ℕ)
             ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
         _ ≤ ‖iteratedFDeriv ℝ b G' (L_t t)‖ * 1 := by
             gcongr; calc ∏ _ : Fin b, ‖L_t‖ ≤ ∏ _ : Fin b, (1 : ℝ) :=
-                  Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun _ _ => h_Lt_norm)
+                  Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun _ _ => h_Lt_norm)
               _ = 1 := by simp
         _ = ‖iteratedFDeriv ℝ b G (c₀ + L_t t)‖ := by
             rw [mul_one]; congr 1; exact iteratedFDeriv_comp_add_left b c₀ (L_t t)
@@ -918,7 +929,7 @@ lemma schwartz_partial_hermiteCoeff_iteratedFDeriv (d : ℕ)
               gcongr; simpa using schwartz_slice_y_le_seminorm d f t 0 l' y
           _ = f.seminorm ℝ 0 l' * ‖hermiteFunction n t‖ := mul_comm _ _)
   rw [ContinuousMultilinearMap.integral_apply h_int v]
-  congr 1; simp_all
+  congr 1; simp_all only
 
 /-- Pointwise bound for the scalarized slice: for each `t`,
 `‖y‖^k * ‖t‖^a * ‖D^b_t[slice_partial](t)‖ ≤ ‖apply w‖ * f.seminorm (k+a) (b+l')`.
@@ -985,7 +996,7 @@ private lemma schwartz_slice_partial_pointwise_bound (d : ℕ)
           ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
       _ ≤ ‖iteratedFDeriv ℝ b G' (L_t t)‖ * 1 := by
           gcongr; calc ∏ _ : Fin b, ‖L_t‖ ≤ ∏ _ : Fin b, (1 : ℝ) :=
-                Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun _ _ => h_Lt_norm)
+                Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun _ _ => h_Lt_norm)
             _ = 1 := by simp
       _ = ‖iteratedFDeriv ℝ b G (c₀ + L_t t)‖ := by
           rw [mul_one]; congr 1; exact iteratedFDeriv_comp_add_left b c₀ (L_t t)
@@ -1063,7 +1074,7 @@ lemma schwartz_slice_partial_seminorm_bound (d : ℕ) (k' l' a b : ℕ) :
             calc ‖A w‖ ≤ ‖A‖ * ∏ i, ‖w i‖ := A.le_opNorm w
               _ = (∏ i, ‖w i‖) * ‖A‖ := mul_comm _ _
       _ ≤ ∏ i, ‖v i‖ := by
-          apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+          apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
           intro i _
           calc ‖w i‖ = ‖L (v i)‖ := rfl
             _ ≤ ‖L‖ * ‖v i‖ := ContinuousLinearMap.le_opNorm L (v i)

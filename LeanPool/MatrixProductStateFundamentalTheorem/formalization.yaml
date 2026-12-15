@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The after-blocking fundamental theorem for matrix product states
+  description: 'Matrix product tensors that agree on all positive-length vectors,
+    or whose vectors are eventually proportional with nonzero scalars, admit compatible
+    block decompositions after a common blocking. Nonempty decompositions are left-canonical.
+    In the proportional case the sectors match up to unit phases and unitary conjugation,
+    and each sufficiently large length has one nonzero scalar relating the coefficients
+    after correction by the corresponding powers of the sector phases. In the equality
+    case the decompositions have matching sector dimensions and copy multiplicities.
+    Sector phases compensate the corresponding copy weights, and a global unitary
+    conjugates the assembled decompositions. The project includes the matrix, spectral
+    and quantum channel lemmas used to construct the decomposition.
+
+    '
+  authors:
+  - Sirui Lu
+  - TNLean contributors
+  - QICLean contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P45
+  - 15B48
+sources:
+- title: Multi-agent Autoformalization of Tensor Network Theory
+  id: https://arxiv.org/abs/2607.07857
+  relationship: formalizes
+related_formalizations:
+- name: LionSR/TNLean
+  id: https://github.com/LionSR/TNLean
+  relationship: adapts
+  note: 'Source revision recorded on import: ba3f53dd916e8a038b9b45bacd15c1a9e1c16ae2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MPSTensor.fundamentalTheorem_equal_afterBlocking_unconditional
+  - declaration: MPSTensor.fundamentalTheorem_proportional_afterBlocking_unconditional
+  - declaration: MPSTensor.exists_common_blockInjective_bnt_presentations_pair
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

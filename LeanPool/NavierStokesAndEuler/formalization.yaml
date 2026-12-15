@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-time breakdown for Navier–Stokes and Euler
+  description: Formalizes forced three-dimensional Navier–Stokes breakdown on Euclidean
+    space and the periodic torus for every positive viscosity, and finite-time singularity
+    formation for unforced Euler from smooth, compactly supported, divergence-free
+    initial data. The Euler result specifies maximal Sobolev lifespan, divergence
+    of the velocity C¹ norm, and divergence of the time integral of the vorticity
+    norm.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35Q30
+  - 35Q31
+  - 35B44
+sources:
+- title: Finite time blowup for Navier–Stokes and Finite time blowup for the Euler
+    equation
+  id: https://github.com/openai/NavierStokesAndEuler
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: openai/NavierStokesAndEuler
+  id: https://github.com/openai/NavierStokesAndEuler
+  relationship: adapts
+  note: 'Source revision recorded on import: 8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NavierStokes.Comparator.navier_stokes_breakdown_R3
+  - declaration: Euler.euler_breakdown_R3
+  - declaration: NavierStokes.Comparator.navier_stokes_breakdown_periodic
+  - declaration: Euler.exists_compact_smooth_euler_singularity
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

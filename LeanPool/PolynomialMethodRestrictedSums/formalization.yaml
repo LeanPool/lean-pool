@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The polynomial method and restricted sums of congruence classes
+  description: Formalizes the polynomial method (Alon–Tarsi-style combinatorial Nullstellensatz
+    arguments) and applies it to restricted sums of congruence classes, including
+    Cauchy–Davenport, Dias da Silva–Hamidoune, and a Vandermonde coefficient formula.
+  authors:
+  - Nick Adfor
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B30
+  - 11B75
+  - 11P70
+sources:
+- title: The polynomial method and restricted sums of congruence classes
+  id: https://github.com/NickAdfor/The-polynomial-method-and-restricted-sums-of-congruence-classes
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: NickAdfor/The-polynomial-method-and-restricted-sums-of-congruence-classes
+  id: https://github.com/NickAdfor/The-polynomial-method-and-restricted-sums-of-congruence-classes
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ANR_polynomial_method
+  - declaration: cauchy_davenport
+  - declaration: dias_da_silva_hamidoune
+  - declaration: restricted_sum_distinct_sizes
+  - declaration: Vandermonde_coefficient_formula
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

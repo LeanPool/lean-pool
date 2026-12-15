@@ -3,14 +3,19 @@ Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rado Kirov
 -/
+module
 
+public import LeanPool.JacobianDiffgeo.Abel.Sufficiency
+import LeanPool.JacobianDiffgeo.Path.Planar
 import LeanPool.JacobianDiffgeo.PeriodLattice.GenericPoints
+import LeanPool.JacobianDiffgeo.PeriodLattice.Membership
 import LeanPool.JacobianDiffgeo.PeriodLattice.Segment
-import LeanPool.JacobianDiffgeo.Abel
-import LeanPool.JacobianDiffgeo.CanonicalForms
-import LeanPool.JacobianDiffgeo.ResidueTheorem
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import LeanPool.JacobianDiffgeo.ResidueTheorem.MFormCompat
+import LeanPool.JacobianDiffgeo.ResidueTheorem.Unconditional
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # Discreteness of the period subgroup (Forster 21.4(a)+(b))
@@ -27,6 +32,8 @@ discharges automatically once that unit's sibling pass proves it unconditionally
 Main declarations: `RS.exists_isolating_nhds_periodSubgroup`, `RS.discreteTopology_periodSubgroup`,
 `RS.periodSubgroup_topologicalClosure_eq`, `RS.discreteTopology_periodSubgroup_topologicalClosure`.
 -/
+
+@[expose] public section
 
 open scoped ContDiff Manifold  Topology
 open Set Filter Metric IsManifold
@@ -476,11 +483,12 @@ theorem discreteTopology_periodSubgroup (hupgrade : DiscretenessHyp X) :
     rwa [hseteq] at hUopen
 
 /-- The closure of `periodSubgroup X` is itself, once it is discrete: discreteness implies
-closedness (`AddSubgroup.isClosed_of_discrete`). -/
+closedness (`AddSubgroup.isClosed_of_discreteTopology`). -/
 theorem periodSubgroup_topologicalClosure_eq (hupgrade : DiscretenessHyp X) :
     (periodSubgroup X).topologicalClosure = periodSubgroup X := by
   have := discreteTopology_periodSubgroup hupgrade
-  exact SetLike.coe_injective (AddSubgroup.isClosed_of_discrete (H := periodSubgroup X)).closure_eq
+  exact SetLike.coe_injective
+    (AddSubgroup.isClosed_of_discreteTopology (U := periodSubgroup X)).closure_eq
 
 /-- The gated `DiscreteTopology` instance for the closure, the shape `jacobian-construction`'s
 ledger needs directly. -/

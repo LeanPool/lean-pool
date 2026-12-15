@@ -3,10 +3,13 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import LeanPool.Erdos97ConvexOctagon.CoverageCertificateConflictCoverTypes
+public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateConflictCoverTypes
 
 /-! # Sharded repeated-pair row-mask covers -/
+
+@[expose] public section
 
 namespace Erdos97Octagon.RawIncidence.StaticDirectCoverage
 
@@ -73,7 +76,7 @@ def conflictCovers24 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 24 passes its audit. -/
 theorem conflictCovers24_valid :
     conflictCovers24.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 /-- Conflict-cover data group 25. -/
 def conflictCovers25 : Array ConflictCover :=
@@ -139,7 +142,7 @@ def conflictCovers25 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 25 passes its audit. -/
 theorem conflictCovers25_valid :
     conflictCovers25.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 /-- Conflict-cover data group 26. -/
 def conflictCovers26 : Array ConflictCover :=
@@ -200,7 +203,7 @@ def conflictCovers26 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 26 passes its audit. -/
 theorem conflictCovers26_valid :
     conflictCovers26.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 /-- Conflict-cover data group 27. -/
 def conflictCovers27 : Array ConflictCover :=
@@ -261,6 +264,6 @@ def conflictCovers27 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 27 passes its audit. -/
 theorem conflictCovers27_valid :
     conflictCovers27.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 end Erdos97Octagon.RawIncidence.StaticDirectCoverage

@@ -5,8 +5,10 @@ Authors: The FLT Project
 -/
 module
 
-public import LeanPool.Odlyzko.FromPrimeNumberTheoremAnd.LogDerivativeResidue
-public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Meromorphic.Order
+import LeanPool.Odlyzko.FromPrimeNumberTheoremAnd.LogDerivativeResidue
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Weighted Disk Argument Principle
@@ -104,7 +106,7 @@ theorem exists_analytic_weightedLogDerivFiniteRemainder_of_mem
   have hg : AnalyticAt ℂ g p := by
     have hdslope : AnalyticAt ℂ (dslope h p) p := by
       obtain ⟨P, hP⟩ := hh
-      exact ⟨P.fslope, hP.has_fpower_series_dslope_fslope⟩
+      exact ⟨P.fslope, hP.dslope_fslope⟩
     apply (hh.mul hu).add (analyticAt_const.mul hdslope) |>.sub
     change AnalyticAt ℂ
       (fun z : ℂ ↦ ∑ q ∈ S.erase p, (h q * (order q : ℂ)) / (z - q)) p

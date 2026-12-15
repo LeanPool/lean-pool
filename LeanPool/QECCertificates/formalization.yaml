@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quantum code certificates and hypergraph-product theory
+  description: Formalizes general binary row reduction, kernel bases and rank certificates;
+    quantum-code distance bounds from witnesses and exhaustive low-weight enumeration;
+    arbitrary-matrix hypergraph-product dimension and X/Z cleaning bounds; and CSS
+    orthogonality of lifted products over finite groups. Includes a Pauli expression
+    translation modulo global phase, a Boolean encoding with proved soundness and
+    model extension, and sound checking of RUP additions in LRAT certificates, bridged
+    to matrix-level distance bounds. Concrete code-family datasets, large certificate
+    replays and measurement protocols are outside this import.
+  authors:
+  - Shuoming An
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P45
+  - 94B05
+  - 03B35
+sources:
+- title: Quantum code parameters, checkable by a certificate of provable size
+  id: https://arxiv.org/abs/2610.03214
+  relationship: formalizes
+  authors:
+  - Shuoming An
+  - Fusheng Yang
+related_formalizations:
+- name: QCL-SUAT/QECCertificates
+  id: https://github.com/QCL-SUAT/QECCertificates
+  relationship: adapts
+  note: 'Source revision recorded on import: 1ced3ae0317725f80640d4a38b9c03eaba84a9c9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QECCertificates.hgp_kunneth
+  - declaration: QECCertificates.hgp_X_distance_ge
+  - declaration: QECCertificates.hgp_Z_distance_ge
+  - declaration: QECCertificates.lp_orthogonal
+  - declaration: QECCertificates.Matrix.rank_eq_length_rowReduce
+  - declaration: QECCertificates.eq_minWeight_of_decide
+  - declaration: QECCertificates.LRAT.unsat_of_checkSteps
+  - declaration: QECCertificates.LRAT.buildPair_complete
+  - declaration: QECCertificates.LRAT.le_minWeight_of_unsat
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

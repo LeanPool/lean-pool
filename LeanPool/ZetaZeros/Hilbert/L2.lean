@@ -7,6 +7,10 @@ module
 
 public import LeanPool.ZetaZeros.Hilbert.Defs
 public import LeanPool.ZetaZeros.Zeta.Finite
+public import LeanPool.ZetaZeros.Zeta.Defs
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 
 /-!
 # The twisted functions live in `L²((-lam, lam))`
@@ -70,7 +74,7 @@ private lemma norm_fz_le (z : ℂ) {u : ℝ} (hu : u ∈ Set.Ioo (-lam) lam) :
 private lemma aestronglyMeasurable_fz (h : IsAdmissible lam eta) (z : ℂ) (s : Set ℝ) :
     AEStronglyMeasurable (fz eta z) (volume.restrict s) := by
   have he : AEStronglyMeasurable (fun u : ℝ => ((eta u : ℝ) : ℂ)) (volume.restrict s) :=
-    Complex.continuous_ofReal.comp_aestronglyMeasurable (h.memLp.1.restrict)
+    Complex.continuous_ofReal.comp_aestronglyMeasurable (h.memLp.aestronglyMeasurable.restrict)
   exact he.mul (continuous_twist z).aestronglyMeasurable
 
 /-- **The twisted function is square-integrable on the interval.** -/

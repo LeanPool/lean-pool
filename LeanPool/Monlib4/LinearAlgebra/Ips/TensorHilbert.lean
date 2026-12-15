@@ -3,8 +3,9 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import Mathlib.Analysis.InnerProductSpace.TensorProduct
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 
 /-!
 
@@ -14,6 +15,8 @@ Compatibility lemmas for Monlib's tensor-product inner-product API. The core
 inner product space structure now lives in Mathlib.
 
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 
@@ -179,10 +182,8 @@ theorem inner_ext_fourfold_iff' (x y : (E ⊗[𝕜] F) ⊗[𝕜] (G ⊗[𝕜] H)
     rw [TensorProduct.ext_iff_inner_right]
     intro p q
     induction p with
-    | zero => simp
     | tmul a b =>
         induction q with
-        | zero => simp
         | tmul c d => exact h a b c d
         | add q₁ q₂ hq₁ hq₂ => simp [TensorProduct.tmul_add, inner_add_right, hq₁, hq₂]
     | add p₁ p₂ hp₁ hp₂ => simp [TensorProduct.add_tmul, inner_add_right, hp₁, hp₂]

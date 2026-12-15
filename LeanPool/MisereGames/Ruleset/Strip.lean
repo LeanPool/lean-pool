@@ -9,9 +9,12 @@ public import LeanPool.MisereGames.GameGraph
 public import LeanPool.MisereGames.Misere.Stride
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Cases
-import Mathlib.Tactic.Linarith
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Order.Lattice.Nat
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 Misere combinatorial games.
@@ -335,7 +338,9 @@ theorem rightmost_of_stride_pos {p : Player} {s : Board}
     (hs : s.stride p ≠ 0) :
     s.board s.rightmostPos = .ofPlayer p ∧ s.rightmostPos + 1 = s.stride p := by
   unfold Strip.Board.stride at ⊢ hs
-  simp_all
+  simp_all only [
+    ne_eq, ite_eq_right_iff, Nat.add_eq_zero_iff, one_ne_zero, and_false, imp_false,
+    Decidable.not_not, ↓reduceIte, and_self]
 
 theorem neg_push_below_rightmost {s : Board} {p : Player} {m : ℕ}
     (hrm : s.board s.rightmostPos = .ofPlayer p)
@@ -457,10 +462,10 @@ theorem weight_lt_of_mem_move {p : Player} {s s' : R}
 
 instance : (graph R).IsWellFounded where
   wf := by
-    refine { wf := WellFounded.intro ?_ }
+    refine WellFounded.intro ?_
     intro s
     induction n : weight s using Nat.strong_induction_on generalizing s with
-    | h n ih =>
+    | ind n ih =>
       refine ⟨?_, fun s' hs' => ?_⟩
       refine ih _ ?_ _ rfl
       obtain ⟨p, hp⟩ := hs'
@@ -478,7 +483,7 @@ theorem moves_toGameForm (p : Player) (s : R) :
 theorem toGameForm_zero_iff (g : R) :
     (Strip.toGameForm g = 0) ↔ (∀ n, board g n = .none) := by
   rw [ ← not_iff_not ]
-  constructor <;> intro h <;> contrapose! h <;>
+  constructor <;> intro h <;> contrapose h <;>
     simp_all +decide only [board_def, GameForm.ext_iff, moves_toGameForm, Form.moves_zero,
       Set.image_eq_empty, Player.forall]
   · unfold Strip.moves; aesop
@@ -625,7 +630,7 @@ theorem stride_neg_zero_of_p_move {s : R} (p : Player) {m : ℕ}
   have h_rightmost : m ≤ (‹Strip R›.rightmostPos s) := by
     rw [rightmostPos_def]
     refine Board.rightmostPos_greatest ?_
-    simp_all
+    simp_all only [board_def, ne_eq, Piece.ofPlayer_ne_none, not_false_eq_true]
   cases lt_or_eq_of_le h_rightmost <;> simp_all +decide only [board_def]
   · apply Board.stride_neg_eq_zero
     have h_rightmost :
@@ -686,7 +691,7 @@ theorem stride_zero_of_push {s : R} {p : Player} {m : ℕ}
     (hs : stride s p = 0) (hm : board s m ≠ .none) :
     stride (push s m) p = 0 := by
   have := stride_push_le p hm
-  simp_all
+  simp_all only [board_def, ne_eq, nonpos_iff_eq_zero]
 
 theorem push_to_empty_is_neg {s : R} {p : Player} {m : ℕ}
     (hs : stride s p = 0)
@@ -717,7 +722,7 @@ theorem isSolved_of_stride_zero {p : Player} {s : R}
     (hs : stride s p = 0) :
     GameForm.IsSolved p (Strip.toGameForm s) := by
   induction n : weight s using Nat.strong_induction_on generalizing s with
-  | h n ih =>
+  | ind n ih =>
     by_cases h_empty : ∀ n, board s n = .none
     · rw [← toGameForm_zero_iff] at h_empty
       rw [h_empty]

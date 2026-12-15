@@ -3,9 +3,10 @@ Copyright (c) 2026 BochaoKong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: BochaoKong
 -/
+module
 
-import LeanPool.LocalComplexGeometry.ClassicalComplexWPT.WeightedCoefficientMap
-import LeanPool.LocalComplexGeometry.ClassicalComplexWPT.L1PowerSeries
+public import LeanPool.LocalComplexGeometry.ClassicalComplexWPT.WeightedCoefficientMap
+public import LeanPool.LocalComplexGeometry.ClassicalComplexWPT.L1PowerSeries
 
 /-!
 # Reconstruction from weighted `ℓ¹` coefficients
@@ -15,6 +16,8 @@ reconstructs the original ambient formal multilinear series wherever the
 change-of-origin expansion converges.  A second theorem identifies the result
 with any function represented by that series on a ball.
 -/
+
+@[expose] public section
 
 
 open scoped ENNReal NNReal Topology
@@ -102,7 +105,7 @@ theorem eval_weightedCoefficientSeries_eq_of_hasFPowerSeriesOnBall {n : ℕ}
     have hpair : (‖(z, w)‖₊ : ℝ≥0∞) ≤
       ‖(z, (0 : ℂ))‖₊ + ‖((0 : Base n), w)‖₊ := by
       rw [show (z, w) = (z, (0 : ℂ)) + ((0 : Base n), w) by ext <;> simp]
-      exact_mod_cast nnnorm_add_le (z, (0 : ℂ)) ((0 : Base n), w)
+      exact_mod_cast nnNorm_add_le (z, (0 : ℂ)) ((0 : Base n), w)
     exact hpair.trans_lt hzw
   simpa only [zero_add] using hp.sum hball
 

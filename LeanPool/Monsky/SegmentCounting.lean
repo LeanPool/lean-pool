@@ -3,33 +3,20 @@ Copyright (c) 2026 Dhyan Aranha and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhyan Aranha, contributors
 -/
+module
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.Lift
-import Mathlib.Tactic.Bound
-import Mathlib.Tactic.Measurability
-import Mathlib.Tactic.Abel
-import LeanPool.Monsky.SimplexBasic
-import LeanPool.Monsky.SegmentTriangle
-import LeanPool.Monsky.BasicDefinitions
-import LeanPool.Monsky.RainbowTriangles
-import LeanPool.Monsky.Square
+public import LeanPool.Monsky.RainbowTriangles
+public import LeanPool.Monsky.Square
+import Mathlib.Tactic.Measurability.Init
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.Monsky.SegmentCounting
 
 Imported Lean Pool material for `LeanPool.Monsky.SegmentCounting`.
 -/
+
+@[expose] public section
 
 namespace LeanPool.Monsky
 
@@ -273,7 +260,7 @@ theorem segment_decomposition {A : Set ℝ²} {X : Finset ℝ²} {S : Segment}
     = toBasicSegments C ∪ (toBasicSegments (reverseChain C)) := by
   generalize Scard : (Finset.filter (fun p ↦ p ∈ openHull S) X).card = n
   induction n using Nat.strong_induction_on generalizing S with
-  | h N hm =>
+  | ind N hm =>
   have hSboundary := boundary_seg (segmentSet_vertex_distinct (avoidingSegmentSet_sub hS))
   by_cases hN : N = 0
   · use @Chain.basic (S 0) (S 1)
@@ -1565,12 +1552,12 @@ lemma rainbowTriangle_purpleSum {Δ : Finset Triangle}
           refine ⟨hT, ?_⟩
           unfold Tside
           fin_cases i
-          all_goals try (simp only [Fin.isValue, true_or, or_true])
+          all_goals simp only [Fin.isValue, true_or, or_true]
         · use T
           refine ⟨hT, ?_⟩
           unfold Tside
           fin_cases i
-          all_goals try (simp only [Fin.isValue, true_or, or_true])
+          all_goals simp only [Fin.isValue, true_or, or_true]
       · exact (nondegen_triangle_imp_nondegen_side i (non_degen T hT))
     · unfold triangulationAvoidingSet
       simp only [Set.disjoint_iUnion_right]
@@ -1620,7 +1607,7 @@ lemma rainbowTriangle_purpleSum {Δ : Finset Triangle}
       exact hs (congrFun h_contra.symm 0)
     unfold Tside
     fin_cases i <;> fin_cases j <;> simp only [Fin.isValue, not_true_eq_false]
-    all_goals try (
+    all_goals (
       simp_all only [ne_eq, coe_univ, Fin.zero_eta, Set.mem_univ, not_true_eq_false]
     )
     all_goals try (rw [not_false_eq_true]; trivial)

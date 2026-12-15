@@ -3,8 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteFaceBoundary
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicFaceModel
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicFaceModel
+public import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
 
 /-!
 # Standard plane models for locally finite faces
@@ -14,6 +16,8 @@ simplex on its three literal global vertices. This file reindexes those coordina
 chosen cyclic `Fin 3` ordering and identifies the result with the standard closed plane
 triangle. The cyclic sides are carried exactly to the corresponding standard polygon sides.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -25,7 +29,7 @@ namespace LocallyFiniteTriangleComplex
 variable {S : Type*} [TopologicalSpace S] (K : LocallyFiniteTriangleComplex S)
 
 /-- The closed standard triangle used as the source model for every locally finite face. -/
-abbrev standardFaceRegion : Set Plane := standardTrianglePlaneComplex.support
+noncomputable abbrev standardFaceRegion : Set Plane := standardTrianglePlaneComplex.support
 
 /-- The frontier of the standard source triangle, as a subtype. -/
 abbrev StandardFaceBoundary :=
@@ -252,7 +256,7 @@ theorem faceEdgeSourcePoint_mem_standardEdge (f : K.Face) (i : ZMod 3)
         Set (Fin 3)) =
       {standardTriangleVertex (K.faceEdgeFirstIndex f i),
         standardTriangleVertex (K.faceEdgeSecondIndex f i)} by
-    ext p; simp [eq_comm]]
+    ext p; simp]
   rw [convexHull_pair, segment_eq_image_lineMap]
   exact ⟨r, hr, rfl⟩
 
@@ -266,7 +270,7 @@ theorem faceEdgeSourcePoint_image_Icc (f : K.Face) (i : ZMod 3) :
         Set (Fin 3)) =
       {standardTriangleVertex (K.faceEdgeFirstIndex f i),
         standardTriangleVertex (K.faceEdgeSecondIndex f i)} by
-    ext p; simp [eq_comm]]
+    ext p; simp]
   rw [convexHull_pair, segment_eq_image_lineMap]
   rfl
 
@@ -309,7 +313,8 @@ theorem supportedOnEdge_endpoint_sum (f : K.Face) (e : K.Edge)
       · exact Or.inr (congrArg Subtype.val h)
   change x a + x b = 1
   calc
-    x a + x b = ∑ v ∈ E, x v := by rw [hE]; simp [hab]
+    x a + x b = ∑ v ∈ E, x v := by rw [hE]; simp only [Finset.mem_singleton, hab,
+      not_false_eq_true, Finset.sum_insert, Finset.sum_singleton]
     _ = ∑ v, x v := by
       apply Finset.sum_subset (Finset.subset_univ E)
       intro v _ hvE
@@ -317,7 +322,7 @@ theorem supportedOnEdge_endpoint_sum (f : K.Face) (e : K.Edge)
       intro hve
       apply hvE
       change v.1 ∈ e.1 at hve
-      simp [E, hve]
+      simp only [Finset.univ_eq_attach, Finset.mem_filter, Finset.mem_attach, hve, and_self, E]
     _ = 1 := x.2.2
 
 theorem faceSide_endpoint_sum (f : K.Face) (i : ZMod 3)
@@ -413,7 +418,7 @@ theorem edgeSimplexInFace_supported (f : K.Face) (e : K.Edge)
     rw [← congrArg Subtype.val hw]
     exact w.2
   rw [hempty]
-  simp
+  simp only [Finset.sum_empty]
 
 /-- Reindexing the canonical edge simplex inside a face gives the same oriented affine
 parameter on the corresponding two standard vertices. -/

@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveTileComplex
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveTileComplex
 
 /-!
 # Conforming fan maps on adaptive midpoint tiles
@@ -13,6 +15,8 @@ successive boundary vertices to the positive barycentric center gives a locally 
 of parametrized triangles in the open subpolyhedron.  This file constructs those maps before
 proving the global face-to-face intersection theorem.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -379,6 +383,14 @@ noncomputable def adaptiveFanSourcePoint (hU : IsOpen U)
     intro p _
     rw [(K.adaptiveFanVertexSource_mem_carrier U hU f p) v hv, mul_zero]
 
+/-- The coordinate function underlying an adaptive fan source point. -/
+theorem adaptiveFanSourcePoint_val (hU : IsOpen U)
+    (f : K.AdaptiveFanFace U hU)
+    (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
+    (K.adaptiveFanSourcePoint U hU f x).1 =
+      (fun v ↦ ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v) := by
+  simp only [adaptiveFanSourcePoint]
+
 theorem adaptiveFanSourcePoint_mem_carrier (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU)
     (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
@@ -387,7 +399,7 @@ theorem adaptiveFanSourcePoint_mem_carrier (hU : IsOpen U)
   by
     classical
     intro v hv
-    change (∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v) = 0
+    rw [K.adaptiveFanSourcePoint_val U hU f x]
     apply Finset.sum_eq_zero
     intro p _
     rw [(K.adaptiveFanVertexSource_mem_carrier U hU f p) v hv, mul_zero]
@@ -413,7 +425,7 @@ theorem adaptiveFanSourcePoint_simplexLineMap (hU : IsOpen U)
           (K.adaptiveFanSourcePoint U hU f y).1 r.1 := by
   classical
   funext v
-  simp only [adaptiveFanSourcePoint, adaptiveFanSimplexLineMap,
+  simp only [adaptiveFanSourcePoint_val, adaptiveFanSimplexLineMap,
     AffineMap.lineMap_apply_module, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   change (∑ p, (((1 - r.1) • x.1 + r.1 • y.1) p) *
       (K.adaptiveFanVertexSource U hU f p).1 v) =
@@ -440,15 +452,15 @@ theorem adaptiveFanSourcePoint_vertex (hU : IsOpen U)
   classical
   apply Subtype.ext
   funext v
-  change (∑ q, (stdSimplex.vertex p :
-        stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) q *
-      (K.adaptiveFanVertexSource U hU f q).1 v) =
-        (K.adaptiveFanVertexSource U hU f p).1 v
+  rw [K.adaptiveFanSourcePoint_val]
+  dsimp only
   rw [Finset.sum_eq_single p]
-  · simp
+  · simp only [stdSimplex.vertex_coe, Pi.single_eq_same, one_mul]
   · intro q _ hqp
-    simp [hqp]
-  · simp
+    simp only [stdSimplex.vertex_coe, ne_eq, hqp, not_false_eq_true, Pi.single_eq_of_ne, zero_mul]
+  · simp only [Finset.univ_eq_attach, Finset.mem_attach, not_true_eq_false,
+    stdSimplex.vertex_coe,
+    Pi.single_eq_same, one_mul, IsEmpty.forall_iff]
 
 /-- Pulling an edge point back through the faithful subdivision gives zero in every coordinate
 outside that edge. -/
@@ -519,6 +531,7 @@ theorem adaptiveFanSourcePoint_opposite (hU : IsOpen U)
       x.1 (K.adaptiveFanCenterVertex U hU f) / 3 := by
   classical
   let c := K.adaptiveFanCenterVertex U hU f
+  rw [K.adaptiveFanSourcePoint_val]
   change (∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1
       ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 (f.2.1 + 2))) = x c / 3
   rw [Finset.sum_eq_single c]
@@ -544,7 +557,7 @@ theorem adaptiveFanSourcePoint_opposite (hU : IsOpen U)
         simpa only [adaptiveFanVertexSource, hp] using
           K.adaptiveEdgeIntervalSecond_source_opposite U hU f.1 f.2.1 f.2.2)
   · intro hcNot
-    simp at hcNot
+    simp only [Finset.univ_eq_attach, Finset.mem_attach, not_true_eq_false] at hcNot
 
 /-- The cone-center contribution is a lower bound for every barycentric coordinate of a fan
 point in its ambient refined face.  At the coordinate opposite the fan base this bound is an
@@ -575,6 +588,7 @@ theorem adaptiveFanSourcePoint_faceVertex_lower_bound (hU : IsOpen U)
   have hqNonneg : 0 ≤ x q * (K.adaptiveFanVertexSource U hU f q).1
       ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i) :=
     mul_nonneg (x.2.1 q) ((K.adaptiveFanVertexSource U hU f q).2.1.1 _)
+  rw [K.adaptiveFanSourcePoint_val]
   change x c / 3 ≤ ∑ r, x r * (K.adaptiveFanVertexSource U hU f r).1
     ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i)
   rw [K.adaptiveFanVertex_univ U hU f,
@@ -607,10 +621,12 @@ theorem adaptiveFanSourcePoint_eq_lineMap_normalizedBase (hU : IsOpen U)
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, K.adaptiveFanFirstVertex_ne_second U hU f]
   funext v
-  change (∑ r, x r * (K.adaptiveFanVertexSource U hU f r).1 v) = _
+  rw [K.adaptiveFanSourcePoint_val]
+  dsimp only
   rw [K.adaptiveFanVertex_univ U hU f,
     Finset.sum_insert hcNot, Finset.sum_insert hpNot, Finset.sum_singleton,
     AffineMap.lineMap_apply_module]
+  rw [K.adaptiveFanSourcePoint_val]
   change x.1 c * _ + (x.1 p * _ + x.1 q * _) =
     (1 - d) * (K.adaptiveFanVertexSource U hU f c).1 v +
       d * (∑ r,
@@ -826,41 +842,8 @@ theorem affineIndependent_adaptiveFanVertexSource_val (hU : IsOpen U)
     exact hthree.range
   · exact K.adaptiveFanVertexSource_val_injective U hU f
 
-/-- The affine combination map is injective when its source points are affinely independent. -/
-theorem affineCombination_injective_of_affineIndependent
-    {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E]
-    (source : ι → E) (hsource : AffineIndependent ℝ source) :
-    Function.Injective (fun x : stdSimplex ℝ ι ↦
-      Finset.univ.affineCombination ℝ source x) := by
-  intro x y hxy
-  have hweights := (hsource.affineCombination_eq_iff_eq x.2.2 y.2.2).mp hxy
-  exact Subtype.ext (funext fun i ↦ hweights i (Finset.mem_univ i))
-
-theorem simplex_eq_of_weighted_sum_eq_of_affineIndependent
-    {ι α : Type*} [Fintype ι]
-    (source : ι → α → ℝ) (hsource : AffineIndependent ℝ source)
-    {x y : stdSimplex ℝ ι}
-    (hxy : (fun v ↦ ∑ p, x p * source p v) =
-      (fun v ↦ ∑ p, y p * source p v)) :
-    x = y := by
-  apply affineCombination_injective_of_affineIndependent source hsource
-  change Finset.univ.affineCombination ℝ source x =
-    Finset.univ.affineCombination ℝ source y
-  rw [Finset.univ.affineCombination_eq_linear_combination source x x.2.2,
-    Finset.univ.affineCombination_eq_linear_combination source y y.2.2]
-  funext v
-  simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using congrFun hxy v
-
-/-- The coordinate function underlying an adaptive fan source point. -/
-theorem adaptiveFanSourcePoint_val (hU : IsOpen U)
-    (f : K.AdaptiveFanFace U hU)
-    (x : stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}) :
-    (K.adaptiveFanSourcePoint U hU f x).1 =
-      (fun v ↦ ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v) := by
-  rfl
-
 /-- The standard simplex parametrizing one adaptive fan face. -/
-abbrev adaptiveFanSimplex (hU : IsOpen U) (f : K.AdaptiveFanFace U hU) :=
+noncomputable abbrev adaptiveFanSimplex (hU : IsOpen U) (f : K.AdaptiveFanFace U hU) :=
   stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU f}
 
 /-- The coordinate-valued source-point map used for injectivity. -/
@@ -874,14 +857,11 @@ theorem adaptiveFanSourcePoint_val_injective (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     Function.Injective (K.adaptiveFanSourcePointVal U hU f) := by
   intro x y hxy
-  let source : {p // p ∈ K.adaptiveFanFaceVertices U hU f} →
-      (K.safeSubdivision f.1.1).refined.Vertex → ℝ :=
-    fun p ↦ (K.adaptiveFanVertexSource U hU f p).1
-  apply simplex_eq_of_weighted_sum_eq_of_affineIndependent source
+  apply simplex_eq_of_weighted_sum_eq_of_affineIndependent
+    (fun p ↦ (K.adaptiveFanVertexSource U hU f p).1)
     (K.affineIndependent_adaptiveFanVertexSource_val U hU f)
-  change (fun v ↦ ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1 v) =
-    (fun v ↦ ∑ p, y p * (K.adaptiveFanVertexSource U hU f p).1 v) at hxy
-  simpa only [source, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hxy
+  exact (K.adaptiveFanSourcePoint_val U hU f x).symm.trans
+    (hxy.trans (K.adaptiveFanSourcePoint_val U hU f y))
 
 /-- One parametrized fan triangle in the open subspace. -/
 noncomputable def adaptiveFanFaceMap (hU : IsOpen U)
@@ -983,9 +963,7 @@ theorem adaptiveFanNormalizedBaseFaceMap_eq_of_same_tile
         (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter) =
       K.adaptiveFanFaceMap U hU ⟨t, j, b⟩
         (K.adaptiveFanNormalizedBasePoint U hU ⟨t, j, b⟩ y hyCenter) := by
-  let cx := x.1 (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)
-  let cy := y.1 (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)
-  have hc : cx = cy :=
+  have hc :=
     K.adaptiveFanCenterWeight_eq_of_faceMap_eq_of_tile_eq U hU t i j a b hxy
   have hsource :
       K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩ x =
@@ -1001,35 +979,19 @@ theorem adaptiveFanNormalizedBaseFaceMap_eq_of_same_tile
           (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)).1 =
         (K.adaptiveFanVertexSource U hU ⟨t, j, b⟩
           (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)).1 := by
+    -- Use the shared center to keep the subdivision homeomorphism folded.
+    change ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1 =
+      ((K.safeSubdivision t.1).homeo.symm (K.adaptiveFaceCenter U t)).1
     rfl
   have hbaseVal :
       (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩
         (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter)).1 =
       (K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩
         (K.adaptiveFanNormalizedBasePoint U hU ⟨t, j, b⟩ y hyCenter)).1 := by
-    funext v
-    have hline :
-        AffineMap.lineMap
-            (K.adaptiveFanVertexSource U hU ⟨t, i, a⟩
-              (K.adaptiveFanCenterVertex U hU ⟨t, i, a⟩)).1
-            (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩
-              (K.adaptiveFanNormalizedBasePoint U hU ⟨t, i, a⟩ x hxCenter)).1
-            (1 - cx) =
-          AffineMap.lineMap
-            (K.adaptiveFanVertexSource U hU ⟨t, j, b⟩
-              (K.adaptiveFanCenterVertex U hU ⟨t, j, b⟩)).1
-            (K.adaptiveFanSourcePoint U hU ⟨t, j, b⟩
-              (K.adaptiveFanNormalizedBasePoint U hU ⟨t, j, b⟩ y hyCenter)).1
-            (1 - cy) := by
-      rw [← hxLine, ← hyLine]
-      exact congrArg Subtype.val hsource
-    have hcoord := congrFun hline v
+    have hline := hxLine.symm.trans ((congrArg Subtype.val hsource).trans hyLine)
     rw [AffineMap.lineMap_apply_module, AffineMap.lineMap_apply_module,
-      ← hc, ← hcenterSource] at hcoord
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hcoord
-    have hd : 1 - cx ≠ 0 := (sub_pos.mpr hxCenter).ne'
-    apply mul_left_cancel₀ hd
-    nlinarith
+      ← hc, ← hcenterSource] at hline
+    exact (smul_right_inj (sub_pos.mpr hxCenter).ne').mp (add_left_cancel hline)
   apply Subtype.ext
   change (K.safeSubdivision t.1).homeo
       (K.adaptiveFanSourcePoint U hU ⟨t, i, a⟩
@@ -1096,6 +1058,7 @@ theorem adaptiveFanSourcePoint_baseSimplexPath_val (hU : IsOpen U)
   have hpNot : p ∉ ({q} : Finset _) := by
     simp [p, q, K.adaptiveFanFirstVertex_ne_second U hU f]
   funext v
+  rw [K.adaptiveFanSourcePoint_val]
   change (∑ z, K.adaptiveFanBaseSimplexPath U hU f r z *
       (K.adaptiveFanVertexSource U hU f z).1 v) = _
   rw [K.adaptiveFanVertex_univ U hU f,
@@ -1149,14 +1112,18 @@ theorem adaptiveFanBaseSimplexPath_zero (hU : IsOpen U)
     K.adaptiveFanBaseSimplexPath U hU f ⟨0, by simp⟩ =
       stdSimplex.vertex (K.adaptiveFanFirstVertex U hU f) := by
   apply Subtype.ext
-  simp [adaptiveFanBaseSimplexPath, AffineMap.lineMap_apply_module]
+  simp only [adaptiveFanBaseSimplexPath, stdSimplex.vertex_coe, AffineMap.lineMap_apply_module,
+    sub_zero,
+    one_smul, zero_smul, add_zero]
 
 theorem adaptiveFanBaseSimplexPath_one (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
     K.adaptiveFanBaseSimplexPath U hU f ⟨1, by simp⟩ =
       stdSimplex.vertex (K.adaptiveFanSecondVertex U hU f) := by
   apply Subtype.ext
-  simp [adaptiveFanBaseSimplexPath, AffineMap.lineMap_apply_module]
+  simp only [adaptiveFanBaseSimplexPath, stdSimplex.vertex_coe, AffineMap.lineMap_apply_module,
+    sub_self,
+    zero_smul, one_smul, zero_add]
 
 theorem adaptiveFanBasePath_zero (hU : IsOpen U)
     (f : K.AdaptiveFanFace U hU) :
@@ -1456,7 +1423,7 @@ theorem levelFaceEdgeParameter_adaptiveFanFaceMap_of_center_eq_zero
         K.adaptiveFanSourcePoint U hU f x := by
     exact (K.safeSubdivision f.1.1).homeo.symm_apply_apply _
   unfold levelFaceEdgeParameter
-  rw [hsymm]
+  rw [hsymm, K.adaptiveFanSourcePoint_val]
   change (∑ r, x r * (K.adaptiveFanVertexSource U hU f r).1
       ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 (f.2.1 + 1))) = _
   rw [K.adaptiveFanVertex_univ U hU f,
@@ -1867,6 +1834,7 @@ theorem adaptiveFanFaceMap_mem_relInterior_of_center_pos (hU : IsOpen U)
     intro p
     exact mul_nonneg (x.2.1 p)
       ((K.adaptiveFanVertexSource U hU f p).2.1.1 _)
+  rw [K.adaptiveFanSourcePoint_val]
   change 0 < ∑ p, x p * (K.adaptiveFanVertexSource U hU f p).1
     ((K.safeSubdivision f.1.1).refined.faceVertex f.1.2.1 i)
   exact lt_of_lt_of_le hterm
@@ -2064,7 +2032,7 @@ theorem adaptiveFanLaterBasePath_subset_earlierBaseEdge_of_faceMap_eq
   have harEdge := hclosureAedge harClosure
   exact (K.adaptiveFacePlaneHomeomorph_mem_edge_iff U f.1 f.2.1
     (hLaterInEarlier (K.adaptiveFanBasePath_mem_baseEdge U hU g r))).mp
-      (by simpa [a, q] using harEdge)
+      (by simpa only [a, q] using harEdge)
 
 /-- A continuous injective path through an open interval matches its two boundary values at the
 domain endpoints, up to reversing their order, provided neither boundary value occurs inside. -/
@@ -2400,7 +2368,9 @@ theorem extendFaceCoordinates_adaptiveFanFace (hU : IsOpen U)
     have hcEq : (⟨c.1, hcMem⟩ :
         {z // z ∈ K.adaptiveFanFaceVertices U hU f}) = c := Subtype.ext rfl
     rw [hcEq]
-    simp [c, p, q, hcp, hcq]
+    simp only [Pi.add_apply, Pi.single_eq_same, ne_eq, hcp, not_false_eq_true, Pi.single_eq_of_ne,
+      add_zero, hcq,
+    c, p, q]
   by_cases hvp : v = p.1
   · subst v
     have hpMem : p.1 ∈ K.adaptiveFanFaceVertices U hU f := p.2
@@ -2408,7 +2378,9 @@ theorem extendFaceCoordinates_adaptiveFanFace (hU : IsOpen U)
     have hpEq : (⟨p.1, hpMem⟩ :
         {z // z ∈ K.adaptiveFanFaceVertices U hU f}) = p := Subtype.ext rfl
     rw [hpEq]
-    simp [c, p, q, hcp, hpq]
+    simp only [Pi.add_apply, ne_eq, hcp, not_false_eq_true, Pi.single_eq_of_ne', Pi.single_eq_same,
+      zero_add, hpq,
+    Pi.single_eq_of_ne, add_zero, p, q, c]
   by_cases hvq : v = q.1
   · subst v
     have hqMem : q.1 ∈ K.adaptiveFanFaceVertices U hU f := q.2
@@ -2416,14 +2388,17 @@ theorem extendFaceCoordinates_adaptiveFanFace (hU : IsOpen U)
     have hqEq : (⟨q.1, hqMem⟩ :
         {z // z ∈ K.adaptiveFanFaceVertices U hU f}) = q := Subtype.ext rfl
     rw [hqEq]
-    simp [c, p, q, hcq, hpq]
+    simp only [Pi.add_apply, ne_eq, hcq, not_false_eq_true, Pi.single_eq_of_ne', hpq, add_zero,
+      Pi.single_eq_same,
+    zero_add, q, p, c]
   · have hvNot : v ∉ K.adaptiveFanFaceVertices U hU f := by
       intro hv
       simp only [adaptiveFanFaceVertices, Finset.mem_insert,
         Finset.mem_singleton] at hv
       exact hv.elim hvc (fun h ↦ h.elim hvp hvq)
     rw [extendFaceCoordinates_of_notMem _ _ hvNot]
-    simp [c, p, q, hvc, hvp, hvq]
+    simp only [Pi.add_apply, ne_eq, hvc, not_false_eq_true, Pi.single_eq_of_ne, hvp, add_zero, hvq,
+      p, q, c]
 
 /-- Radial projection to the fan base recovers the original global coordinates after restoring
 the cone-center weight. -/
@@ -2594,7 +2569,8 @@ theorem adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
   by_cases hxFirst : x (K.adaptiveFanFirstVertex U hU f) = 0
   · right
     have hxSecond : x (K.adaptiveFanSecondVertex U hU f) = 1 := by linarith
-    let rone : Set.Icc (0 : ℝ) 1 := ⟨1, by simp⟩
+    let rone : Set.Icc (0 : ℝ) 1 := ⟨1, by simp only [Set.mem_Icc, zero_le_one, Std.le_refl,
+      and_self]⟩
     have hxPath : K.adaptiveFanBaseSimplexPath U hU f rone = x :=
       K.adaptiveFanBaseSimplexPath_eq_of_secondWeight U hU f x rone
         hxSecond.symm hxCenter
@@ -2607,15 +2583,19 @@ theorem adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
       funext v
       by_cases hv : v = (K.adaptiveFanSecondVertex U hU f).1
       · subst v
-        simp [extendFaceCoordinates,
-          (K.adaptiveFanSecondVertex U hU f).2]
+        simp only [extendFaceCoordinates, (K.adaptiveFanSecondVertex U hU f).2, ↓reduceDIte,
+          Subtype.coe_eta,
+    stdSimplex.vertex_coe, Pi.single_eq_same]
       · by_cases hmem : v ∈ K.adaptiveFanFaceVertices U hU f
         · have hne :
             (⟨v, hmem⟩ : {p // p ∈ K.adaptiveFanFaceVertices U hU f}) ≠
               K.adaptiveFanSecondVertex U hU f := by
             exact fun h ↦ hv (congrArg Subtype.val h)
-          simp [extendFaceCoordinates, hmem, hv, hne]
-        · simp [extendFaceCoordinates, hmem, hv]
+          simp only [extendFaceCoordinates, hmem, ↓reduceDIte, stdSimplex.vertex_coe, ne_eq, hne,
+            not_false_eq_true,
+    Pi.single_eq_of_ne, hv]
+        · simp only [extendFaceCoordinates, hmem, ↓reduceDIte, ne_eq, hv, not_false_eq_true,
+          Pi.single_eq_of_ne]
   · left
     have hxFirstPos : 0 < x (K.adaptiveFanFirstVertex U hU f) :=
       lt_of_le_of_ne hxFirstNonneg (Ne.symm hxFirst)
@@ -2626,7 +2606,8 @@ theorem adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
         exact hxNot ⟨hxFirstPos, hxSecondPos⟩
       · exact hxSecondNonneg
     have hxFirstOne : x (K.adaptiveFanFirstVertex U hU f) = 1 := by linarith
-    let rzero : Set.Icc (0 : ℝ) 1 := ⟨0, by simp⟩
+    let rzero : Set.Icc (0 : ℝ) 1 := ⟨0, by simp only [Set.mem_Icc, Std.le_refl, zero_le_one,
+      and_self]⟩
     have hxPath : K.adaptiveFanBaseSimplexPath U hU f rzero = x :=
       K.adaptiveFanBaseSimplexPath_eq_of_secondWeight U hU f x rzero
         hxSecond.symm hxCenter
@@ -2639,15 +2620,19 @@ theorem adaptiveFanEndpointData_of_center_eq_zero_of_not_base_weights_pos
       funext v
       by_cases hv : v = (K.adaptiveFanFirstVertex U hU f).1
       · subst v
-        simp [extendFaceCoordinates,
-          (K.adaptiveFanFirstVertex U hU f).2]
+        simp only [extendFaceCoordinates, (K.adaptiveFanFirstVertex U hU f).2, ↓reduceDIte,
+          Subtype.coe_eta,
+    stdSimplex.vertex_coe, Pi.single_eq_same]
       · by_cases hmem : v ∈ K.adaptiveFanFaceVertices U hU f
         · have hne :
             (⟨v, hmem⟩ : {p // p ∈ K.adaptiveFanFaceVertices U hU f}) ≠
               K.adaptiveFanFirstVertex U hU f := by
             exact fun h ↦ hv (congrArg Subtype.val h)
-          simp [extendFaceCoordinates, hmem, hv, hne]
-        · simp [extendFaceCoordinates, hmem, hv]
+          simp only [extendFaceCoordinates, hmem, ↓reduceDIte, stdSimplex.vertex_coe, ne_eq, hne,
+            not_false_eq_true,
+    Pi.single_eq_of_ne, hv]
+        · simp only [extendFaceCoordinates, hmem, ↓reduceDIte, ne_eq, hv, not_false_eq_true,
+          Pi.single_eq_of_ne]
 
 theorem adaptiveFanFaceMap_mem_boundaryVertices_of_center_zero_of_not_base_weights_pos
     (hU : IsOpen U) (f : K.AdaptiveFanFace U hU)
@@ -2674,7 +2659,7 @@ def adaptiveFanFace (hU : IsOpen U) (t : K.AdaptiveFace U)
   ⟨t, i, a⟩
 
 /-- The simplex parametrizing a resolved fan face. -/
-abbrev adaptiveFanFaceSimplex (hU : IsOpen U) (t : K.AdaptiveFace U)
+noncomputable abbrev adaptiveFanFaceSimplex (hU : IsOpen U) (t : K.AdaptiveFace U)
     (i : ZMod 3) (a : K.AdaptiveEdgeInterval U hU t i) :=
   stdSimplex ℝ {p // p ∈ K.adaptiveFanFaceVertices U hU
     (K.adaptiveFanFace U hU t i a)}
@@ -3046,6 +3031,7 @@ theorem adaptiveFanFaceMap_eq_of_extendedCoordinates_eq_of_same_tile
   apply congrArg (K.safeSubdivision t.1).homeo
   apply Subtype.ext
   funext v
+  rw [K.adaptiveFanSourcePoint_val, K.adaptiveFanSourcePoint_val]
   change (∑ p, x p * (K.adaptiveFanVertexSource U hU ⟨t, i, a⟩ p).1 v) =
     ∑ p, y p * (K.adaptiveFanVertexSource U hU ⟨t, j, b⟩ p).1 v
   simpa only [adaptiveFanVertexSource] using

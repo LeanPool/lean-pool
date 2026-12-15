@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite information theory, hypothesis testing, and coding
+  description: Builds a finite information theory library on Mathlib's probability
+    mass functions and measure-theoretic KL divergence. It includes exact-size randomized
+    Neyman–Pearson tests, a one-shot bound for deterministic channel codes, lossless
+    source–channel separation with its weak converse, optimal binary prefix length
+    bounds on positive support, and exact iid probabilities for type classes.
+  authors:
+  - Serhat Emre Coban
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 94A17
+  - 94A15
+  - 62G10
+sources:
+- title: LeanInfoTheory v0.3.0
+  relationship: adapts
+  id: https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0
+- title: 'LeanInfoTheory: A Lean 4 Library for Information Theory'
+  relationship: background
+  id: https://arxiv.org/abs/2612.03923
+related_formalizations:
+- name: serhatemrecoban/LeanInfoTheory
+  id: https://github.com/serhatemrecoban/LeanInfoTheory/tree/d12af2d34d49ee493f55c8924cebff815b2953be
+  relationship: adapts
+  note: 'Source revision recorded on import: d12af2d34d49ee493f55c8924cebff815b2953be.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PMF.BinaryTest.exists_likelihoodThresholdTest
+  - declaration: LeanInfoTheory.Shannon.exists_blockChannelCode_errorProbability_le_of_infoDensityThreshold
+  - declaration: LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_errorProbability_zero
+  - declaration: LeanInfoTheory.Shannon.entropy_le_channelCapacity_of_tendsto_sourceChannelErrorProbability
+  - declaration: LeanInfoTheory.Shannon.optimalPrefixLength_iid_div_bounds
+  - declaration: LeanInfoTheory.Shannon.iid_toOuterMeasure_typeClass
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

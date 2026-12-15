@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Small undecidable groups and effective Adian–Rabin families
+  description: Proves the existence of a finitely presented group with three generator
+    slots and nine relator slots whose word problem is undecidable, and effective
+    families with undecidable triviality having respectively four generators and eleven
+    relators, and two generators and ten relators. The dependency closure includes
+    computable machine-to-Thue reductions, synchronized rewriting, Borisov’s group
+    simulator, injective HNN and Tietze compression, and general Miller–Tancer and
+    Gordon constructions. Formalizes the algebraic results of the cited paper; its
+    four-manifold consequences are outside this project.
+  authors:
+  - Marc Kegel
+  - Shana Yunsheng Li
+  - Qiuyu Ren
+  license: MIT
+classification:
+  msc2020:
+  - 20F10
+  - 03D35
+sources:
+- title: Small undecidable groups and unrecognizable 4-manifolds
+  id: https://arxiv.org/abs/2609.10461
+  relationship: formalizes
+related_formalizations:
+- name: 32805433/Adian-Rabin
+  id: https://github.com/32805433/Adian-Rabin
+  relationship: adapts
+  note: 'Source revision recorded on import: fb4a401e8fbdba36e7b35c11fde2baa15592e185.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Undecidability.exists_small_undecidable_presentations
+  - declaration: Undecidability.exists_three_generator_nine_relator_group_with_unsolvable_word_problem
+  - declaration: Undecidability.exists_four_generator_eleven_relator_adian_rabin_family
+  - declaration: Undecidability.exists_two_generator_ten_relator_adian_rabin_family
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

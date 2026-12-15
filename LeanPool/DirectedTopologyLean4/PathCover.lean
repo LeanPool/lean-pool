@@ -3,6 +3,10 @@ Copyright (c) 2026 Dominique Lawson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dominique Lawson, Henning Basold, Peter Bruin
 -/
+module
+
+public import LeanPool.DirectedTopologyLean4.DTop
+public import LeanPool.DirectedTopologyLean4.SplitPath.SplitDipath
 import LeanPool.DirectedTopologyLean4.CoverLemma
 import LeanPool.DirectedTopologyLean4.DipathSubtype
 import LeanPool.DirectedTopologyLean4.SplitPath.SplitProperties
@@ -10,6 +14,8 @@ import LeanPool.DirectedTopologyLean4.SplitPath.SplitProperties
 /-!
 # LeanPool.DirectedTopologyLean4.PathCover
 -/
+
+@[expose] public section
 
 /-
   This file contains the definition of a directed path being n-covered by two subspaces X₁ and X₂:
@@ -170,10 +176,8 @@ lemma covered_partwise_of_covered_by_intervals {hX : X₀ ∪ X₁ = Set.univ} (
           (SplitDipath.SecondPart γ _).extend '' Set.Icc (↑i/(↑(n+1))) ((↑i+1)/(↑(n+1))) ⊆ X₀ ∨
           (SplitDipath.SecondPart γ _).extend '' Set.Icc (↑i/(↑(n+1))) ((↑i+1)/(↑(n+1))) ⊆ X₁ by
         convert hsuff <;> exact (Nat.cast_succ n).symm
-      rw [SplitProperties.secondPart_range_interval_coe γ _ _]
+      rw [SplitProperties.secondPart_range_interval_coe γ hi (Nat.succ_pos n)]
       convert h <;> exact (Nat.cast_succ i).symm
-      · exact hi
-      · exact Nat.succ_pos n
 
 
 /-- A dipath γ that satisfies `coveredPartwise _ γ n` can be covered with n+1 intervals.

@@ -6,13 +6,14 @@ Authors: The FLT Project
 module
 
 public import LeanPool.Odlyzko.CompletedZeta.FunctionalEquation
-public import LeanPool.Odlyzko.CompletedZeta.GammaFactor
-public import LeanPool.Odlyzko.CompletedZeta.TotallyComplex
-public import LeanPool.Odlyzko.DedekindZeta.PrimeIdealEulerProduct
-public import LeanPool.Odlyzko.DedekindZeta.PrimeIdealSummability
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import LeanPool.Odlyzko.DedekindZeta.PrimeIdealFactor
+import LeanPool.Odlyzko.CompletedZeta.TotallyComplex
+import LeanPool.Odlyzko.DedekindZeta.PrimeIdealEulerProduct
+import LeanPool.Odlyzko.DedekindZeta.PrimeIdealSummability
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Tactic.ArithMult.Init
+import Mathlib.Topology.Algebra.InfiniteSum.Field
 
 /-!
 # Vertical Lower Bound
@@ -118,7 +119,7 @@ theorem norm_inv_dedekindZeta_two_add_mul_I_le (t : ℝ) :
     ∏ P ∈ S,
         ‖1 + -inverseNormPower (primeIdealNorm K P) (2 + t * Complex.I)‖ ≤
         ∏ P ∈ S, (1 + (primeIdealNorm K P : ℝ) ^ (-(2 : ℝ))) := by
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun _ _ ↦ norm_nonneg _)
         (fun P _ ↦ norm_one_sub_inverseNormPower_two_add_mul_I_le K P t)
     _ ≤ Real.exp (∑ P ∈ S, (primeIdealNorm K P : ℝ) ^ (-(2 : ℝ))) :=

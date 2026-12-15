@@ -3,7 +3,12 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
+module
+
+public import LeanPool.ClassificationOfSurfaces.CanonicalWords
+public import LeanPool.ClassificationOfSurfaces.RepresentativeCarrier
 import LeanPool.ClassificationOfSurfaces.CanonicalCoordinates
+import LeanPool.ClassificationOfSurfaces.CanonicalPairings
 
 /-!
 # Generator maps for the canonical Eval representatives
@@ -13,6 +18,8 @@ generator relations.  Together with the reverse maps from the trusted Eval const
 maps identify the generated equivalence relations and descend the one-face carrier homeomorphisms
 to the canonical quotient spaces.
 -/
+
+@[expose] public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces.NormalForm
 
@@ -183,7 +190,7 @@ theorem orientableRel_to_polygonEqvGen
               (orientableOccurrencePoint p n
                 (orientableBoundaryPosition p n (Fin.rev i) 2)
                 (unitInterval.symm t)) := by
-        simpa using
+        simpa only [neg_add_rev, Fin.isValue, Fin.rev_rev] using
           orientableBoundary_trustedSource_eq_carrier_c_neg
             (p := p) (Fin.rev i) t
       have htarget :
@@ -193,7 +200,7 @@ theorem orientableRel_to_polygonEqvGen
               (orientableBoundaryWord p n)
               (orientableOccurrencePoint p n
                 (orientableBoundaryPosition p n (Fin.rev i) 0) t) := by
-        simpa using
+        simpa only [neg_sub, Fin.isValue, Fin.rev_rev] using
           orientableBoundary_trustedTarget_eq_carrier_c_pos
             (p := p) (Fin.rev i) t
       rw [hsource, htarget]
@@ -244,7 +251,7 @@ theorem nonOrientableRel_to_polygonEqvGen
               (nonOrientableOccurrencePoint p n
                 (nonOrientableBoundaryPosition p n (Fin.rev i) 2)
                 (unitInterval.symm t)) := by
-        simpa using
+        simpa only [neg_add_rev, Fin.isValue, Fin.rev_rev] using
           nonOrientableBoundary_trustedSource_eq_carrier_c_neg
             (p := p) (Fin.rev i) t
       have htarget :
@@ -254,7 +261,7 @@ theorem nonOrientableRel_to_polygonEqvGen
               (nonOrientableBoundaryWord p n)
               (nonOrientableOccurrencePoint p n
                 (nonOrientableBoundaryPosition p n (Fin.rev i) 0) t) := by
-        simpa using
+        simpa only [neg_sub, Fin.isValue, Fin.rev_rev] using
           nonOrientableBoundary_trustedTarget_eq_carrier_c_pos
             (p := p) (Fin.rev i) t
       rw [hsource, htarget]

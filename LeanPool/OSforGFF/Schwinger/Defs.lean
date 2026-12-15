@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
+public import LeanPool.OSforGFF.Spacetime.Basic
 import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # Generating Functional and Schwinger Functions
@@ -17,6 +19,8 @@ Schwinger n-point functions Sₙ(f₁,...,fₙ) = ∫ ⟨ω,f₁⟩...⟨ω,fₙ
 For centered Gaussian measures: Z[J] = exp(−½⟨J,CJ⟩) and all Sₙ are
 determined by Wick's theorem from the two-point function S₂ = C.
 -/
+
+@[expose] public section
 
 open MeasureTheory Complex
 open TopologicalSpace
@@ -46,22 +50,23 @@ S_n(f₁,...,fₙ) = (-i)ⁿ (coefficient of (iJ)ⁿ/n! in Z[J])
     in the infinite sequence of Schwinger functions {S_n}_{n=1}^∞.
 -/
 def SchwingerFunction (dμ_config : ProbabilityMeasure FieldConfiguration) (n : ℕ)
-  (f : Fin n → TestFunction) : ℝ :=
+  (f : Fin n → OSforGFF.TestFunction) : ℝ :=
   ∫ ω, (∏ i, distributionPairing ω (f i)) ∂dμ_config.toMeasure
 
 /-- The 1-point Schwinger function: the mean field -/
 def SchwingerFunction₁ (dμ_config : ProbabilityMeasure FieldConfiguration)
-  (f : TestFunction) : ℝ :=
+  (f : OSforGFF.TestFunction) : ℝ :=
   SchwingerFunction dμ_config 1 ![f]
 
 /-- The 2-point Schwinger function: the covariance -/
 def SchwingerFunction₂ (dμ_config : ProbabilityMeasure FieldConfiguration)
-  (f g : TestFunction) : ℝ :=
+  (f g : OSforGFF.TestFunction) : ℝ :=
   SchwingerFunction dμ_config 2 ![f, g]
 
 
 /-- The Schwinger function equals the GJ mean for n=1 -/
-lemma schwinger_eq_mean (dμ_config : ProbabilityMeasure FieldConfiguration) (f : TestFunction) :
+lemma schwinger_eq_mean (dμ_config : ProbabilityMeasure FieldConfiguration)
+    (f : OSforGFF.TestFunction) :
   SchwingerFunction₁ dμ_config f = GJMean dμ_config f := by
   unfold SchwingerFunction₁ SchwingerFunction GJMean
   classical
@@ -69,7 +74,7 @@ lemma schwinger_eq_mean (dμ_config : ProbabilityMeasure FieldConfiguration) (f 
 
 /-- The Schwinger function equals the direct covariance integral for n=2 -/
 lemma schwinger_eq_covariance (dμ_config : ProbabilityMeasure FieldConfiguration) (f g :
-  TestFunction) :
+  OSforGFF.TestFunction) :
   SchwingerFunction₂ dμ_config f g = ∫ ω, (distributionPairing ω f) * (distributionPairing ω g)
     ∂dμ_config.toMeasure := by
   unfold SchwingerFunction₂ SchwingerFunction
@@ -78,7 +83,7 @@ lemma schwinger_eq_covariance (dμ_config : ProbabilityMeasure FieldConfiguratio
 
 /-- For centered measures (zero mean), the 1-point function vanishes -/
 lemma schwinger_vanishes_centered (dμ_config : ProbabilityMeasure FieldConfiguration)
-  (h_centered : ∀ f : TestFunction, GJMean dμ_config f = 0) (f : TestFunction) :
+  (h_centered : ∀ f : OSforGFF.TestFunction, GJMean dμ_config f = 0) (f : OSforGFF.TestFunction) :
   SchwingerFunction₁ dμ_config f = 0 := by
   rw [schwinger_eq_mean]
   exact h_centered f
@@ -227,19 +232,6 @@ lemma CovarianceBilinear_of_integrable
               Matrix.cons_val_zero]
   -- Bundle the four identities
   exact And.intro h1 (And.intro h2 (And.intro h3 h4))
-/-! ## Exponential Series Connection to Generating Functional
-
-The key insight: Instead of functional derivatives, we use the constructive exponential series:
-Z[J] = ∫ exp(i⟨ω, J⟩) dμ(ω) = ∑_{n=0}^∞ (i)^n/n! * S_n(J,...,J)
-
-This approach is more elementary and constructive than functional derivatives.
--/
-/-- A (centered) Gaussian field measure: the generating functional is an exponential of a
-quadratic form. -/
-def IsGaussianMeasure (dμ : ProbabilityMeasure FieldConfiguration) : Prop :=
-  ∃ (Cov : TestFunction → TestFunction → ℝ),
-    ∀ J : TestFunction,
-      GJGeneratingFunctional dμ J = Complex.exp ((-(1 : ℂ) / 2) * (Cov J J : ℂ))
 
 /-! ## Basic Distribution Framework
 

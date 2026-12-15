@@ -3,9 +3,15 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
 import LeanPool.LeanModularForms.ContourIntegral.CrossingLimit
 import LeanPool.LeanModularForms.ContourIntegral.WindingNumber
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Single-Crossing Winding Number Framework
@@ -43,6 +49,8 @@ The `SingleCrossingData` structure bundles the 8 obligations of
 `pv_tendsto_of_crossing_limit` together with a target limit value,
 making it easy to instantiate for each geometric case.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 
@@ -117,7 +125,7 @@ private theorem pv_convert {γ : ℝ → ℂ} {a b : ℝ} {s : ℂ} {L : ℂ}
     Tendsto (fun ε => ∫ t in a..b,
       if (ε < ‖(γ t - s : ℂ) - 0‖) then (γ t - s)⁻¹ * deriv (fun t => γ t - s) t else 0)
       (nhdsWithin 0 (Ioi 0)) (nhds L) := by
-  simp_all
+  simp_all only [gt_iff_lt, sub_zero, deriv_sub_const_fun]
 
 /-- Master theorem: compute `generalizedWindingNumber'` from single-crossing data.
 

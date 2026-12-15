@@ -3,8 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.CellComplex
-import LeanPool.ClassificationOfSurfaces.PolygonalQuotient
+module
+
+public import LeanPool.ClassificationOfSurfaces.CellComplex
+public import LeanPool.ClassificationOfSurfaces.PolygonalQuotient
 
 /-!
 # Polygonal realization of surface cell-complex data
@@ -22,6 +24,8 @@ model. The public polygonal gluing relation requires a witness of this predicate
 realization, and the standard one-face examples have occurrence-validity witnesses. The adapter
 derives its orbit conditions from `IsSurfaceValid`.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -148,7 +152,8 @@ def wordEdgeOccurrences {Edge : Type} [DecidableEq Edge]
 theorem mem_wordEdgeOccurrences {Edge : Type} [DecidableEq Edge]
     (word : List (SignedDart Edge)) (e : Edge) (i : Fin word.length) :
     i ∈ wordEdgeOccurrences word e ↔ SignedDart.edgeName (word.get i) = e := by
-  simp [wordEdgeOccurrences]
+  simp only [wordEdgeOccurrences, List.get_eq_getElem, Finset.mem_filter, Finset.mem_univ,
+    true_and]
 
 /-- A one-face presentation is incidence-valid when every edge name occurs once or twice, with
 orientation ignored. Boundary status is then derived from the occurrence count. -/

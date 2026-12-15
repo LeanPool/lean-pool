@@ -3,25 +3,66 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import LeanPool.Erdos97ConvexOctagon.CoveragePairRowIndexMasks
-import LeanPool.Erdos97ConvexOctagon.CoverageSearchRowChoiceSoundness
+public import LeanPool.Erdos97ConvexOctagon.CoveragePairRowIndexMasks
+public import LeanPool.Erdos97ConvexOctagon.CoverageSearchRowChoiceSoundness
+import Mathlib.Tactic.FinCases
 
 /-! # Soundness of the transposed legal-row pair masks -/
 
+@[expose] public section
+
 namespace Erdos97Octagon.RawIncidence
 
-private def pairRowIndexMasksValidAtB (centre : Vertex) : Bool :=
-  (List.range 64).all fun pairIndex =>
-    (List.range 35).all fun rowIndex =>
-      bitSetB ((pairRowIndexMasks.getD centre.val #[]).getD pairIndex 0)
-          rowIndex ==
-        bitSetB ((searchRowChoices.getD centre.val #[]).getD rowIndex
-          ⟨0, 0⟩).pairMask pairIndex
+-- Bound each kernel reduction cache to one centre of the finite table.
+private theorem pairRowIndexMasks_bit_centre_0 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 0 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 0 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
 
-private theorem pairRowIndexMasks_valid (centre : Vertex) :
-    pairRowIndexMasksValidAtB centre = true := by
-  fin_cases centre <;> decide
+private theorem pairRowIndexMasks_bit_centre_1 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 1 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 1 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
+
+private theorem pairRowIndexMasks_bit_centre_2 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 2 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 2 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
+
+private theorem pairRowIndexMasks_bit_centre_3 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 3 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 3 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
+
+private theorem pairRowIndexMasks_bit_centre_4 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 4 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 4 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
+
+private theorem pairRowIndexMasks_bit_centre_5 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 5 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 5 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
+
+private theorem pairRowIndexMasks_bit_centre_6 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 6 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 6 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
+
+private theorem pairRowIndexMasks_bit_centre_7 :
+    ∀ (pairIndex : Fin 64) (rowIndex : Fin 35),
+      bitSetB ((pairRowIndexMasks.getD 7 #[]).getD pairIndex.val 0) rowIndex.val =
+        bitSetB (searchRowChoiceAt 7 rowIndex).pairMask pairIndex.val := by
+  decide +kernel
 
 /-- The transposed pair table records exactly which row choices contain each pair bit. -/
 theorem pairRowIndexMasks_bit
@@ -29,10 +70,17 @@ theorem pairRowIndexMasks_bit
     bitSetB ((pairRowIndexMasks.getD centre.val #[]).getD pairIndex.val 0)
         rowIndex.val =
       bitSetB (searchRowChoiceAt centre rowIndex).pairMask pairIndex.val := by
-  have hpair := (List.all_eq_true.mp (pairRowIndexMasks_valid centre))
-    pairIndex.val (List.mem_range.mpr pairIndex.isLt)
-  have hrow := (List.all_eq_true.mp hpair)
-    rowIndex.val (List.mem_range.mpr rowIndex.isLt)
-  simpa only [pairRowIndexMasksValidAtB, beq_iff_eq, searchRowChoiceAt] using hrow
+  revert centre pairIndex rowIndex
+  as_aux_lemma =>
+    intro centre
+    fin_cases centre
+    · exact pairRowIndexMasks_bit_centre_0
+    · exact pairRowIndexMasks_bit_centre_1
+    · exact pairRowIndexMasks_bit_centre_2
+    · exact pairRowIndexMasks_bit_centre_3
+    · exact pairRowIndexMasks_bit_centre_4
+    · exact pairRowIndexMasks_bit_centre_5
+    · exact pairRowIndexMasks_bit_centre_6
+    · exact pairRowIndexMasks_bit_centre_7
 
 end Erdos97Octagon.RawIncidence

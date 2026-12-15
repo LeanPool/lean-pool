@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Identification and fixed-window weak-nonlinearity limits of a thermal network
+  description: Complete-law identification for the stated stationary quartic diffusion realizations, plus
+    the regular-graph finite normalized jet and Hellinger rate, the Rook–Shrikhande path and initial
+    fourth coefficients, and the positive fixed-window all-competitors profile limit. For the stationary
+    scalar Gibbs marginals, the formalization gives a fourth-order Hermite expansion of the density
+    difference relative to the common harmonic law and the exact leading unhalved squared Hellinger limit.
+    The Gibbs-started physical path families and independent harmonic initialization are model inputs; unconditional construction
+    of those families and duration-uniform nonlinear bounds are outside these claims.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60H10
+  - 62M05
+sources:
+- title: Exact identification and weak-nonlinearity limits of a thermal network coordinate
+  id: https://github.com/VanGogh7777/c173-lean/tree/bea8a3daae28c0f1068848636218dcfa651613de
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+- title: Exact identification and weak-nonlinearity limits of a thermal network coordinate
+  id: https://github.com/VanGogh7777/c173-lean/blob/0eb0d1b032c268469ee2b158e955b81d10a0b2ac/higher-theorems/paper/C173_POSTCRITIC_FINAL_20261106.pdf
+  relationship: formalizes
+  note: Unchanged 18-page post-critic final of 6 November 2026, SHA-256 f8e93be9c6cf7ea301a54f73581e505f6bf4f102bf8fdcba7f6b9433729ed7a2;
+    selected printed Theorems 4–6. Appendix I records the earlier bounded verification; the dated continuation
+    note describes the new scope.
+- title: C173 native verification continuation, 9 December 2026
+  id: https://github.com/VanGogh7777/c173-lean/blob/0eb0d1b032c268469ee2b158e955b81d10a0b2ac/higher-theorems/paper/NATIVE_COVERAGE_20261209.md
+  relationship: other
+  note: Dated later coverage and root/log normalization map; the primary manuscript and its historical
+    Appendix I are unchanged. Complete native cold and joined scientific review passed; venue validation
+    remains separate.
+related_formalizations:
+- name: VanGogh7777/c173-lean
+  id: https://github.com/VanGogh7777/c173-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: bea8a3daae28c0f1068848636218dcfa651613de.'
+- name: C173 fixed-window Theorems 4–6 source
+  id: https://github.com/VanGogh7777/c173-lean/tree/0eb0d1b032c268469ee2b158e955b81d10a0b2ac/higher-theorems
+  relationship: adapts
+  note: All 515 files in this immutable higher source match the editorially corrected Palomar source.
+    The published Theorem 1 source is recorded separately above.
+- name: C173 higher Theorems 4–6 in Palomar Registry
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000014&version=1
+  relationship: other
+  note: Version 1 registers the seven higher and static companion declarations from the immutable higher source above.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C173.complete_law_identification
+  - declaration: C173.Hierarchy.native_regular_hierarchy_theorem4_joint
+  - declaration: C173.RookPath.actual_rook_shrikhande_theorem5
+  - declaration: C173.StaticEq30.actual_static_density_eq30
+  - declaration: C173.StaticEq30.actual_static_hellinger_profile_limit
+  - declaration: C173.StaticEq30.actual_static_unit_profile
+  - declaration: C173.StaticEq30.actual_static_unit_hellinger_eq30
+  - declaration: C173.Call47.nativeProfile_actual_theorem6
+automation:
+  methods:
+  - method: other
+  notes: Proofs predominantly generated with OpenAI Codex and ChatGPT assistance, under Mark Gladden as
+    research author and responsible maintainer. Existing published Theorem 1 is preserved; the selected
+    higher claims are ported from the source-bound native continuation.
+review:
+  status: 'Lean Pool: verified'
+  notes: Existing published Theorem 1 is retained. The higher fixed-window continuation passed its complete
+    strict native saved-source cold and fresh independent joined scientific review on 9 December 2026.
+    The Lean Pool continuation records the selected proof endpoints and the four stationary companions of Eqs. (27)–(30)
+    as separate exercises.

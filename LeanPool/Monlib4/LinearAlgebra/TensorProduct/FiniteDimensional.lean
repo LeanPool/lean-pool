@@ -3,16 +3,11 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Algebra.Star.TensorProduct
-import Mathlib.RingTheory.TensorProduct.Finite
-import LeanPool.Monlib4.LinearAlgebra.IsReal
-import LeanPool.Monlib4.LinearAlgebra.Ips.OpUnop
-import LeanPool.Monlib4.LinearAlgebra.Ips.MulOp
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.Lemmas
+module
+
+public import LeanPool.Monlib4.LinearAlgebra.IsReal
+public import LeanPool.Monlib4.LinearAlgebra.Ips.OpUnop
+public import LeanPool.Monlib4.LinearAlgebra.Ips.MulOp
 
 /-!
 
@@ -22,6 +17,8 @@ This file defines the star operation on a tensor product of finite-dimensional
 star modules and proves compatibility lemmas for tensor-product maps.
 
 -/
+
+@[expose] public section
 
 
 open scoped TensorProduct BigOperators
@@ -136,8 +133,7 @@ theorem tensor_op_star_apply (x : E) (y : Eᵐᵒᵖ) :
 
 omit [Module.Finite 𝕜 E] in
 theorem tenSwap_star (x : E ⊗[𝕜] Eᵐᵒᵖ) : star (tenSwap 𝕜 x) = tenSwap 𝕜 (star x) :=
-x.induction_on
-  (by simp only [star_zero, map_zero])
+x.inductionOn
   (fun _ _ => by
     simp only [tenSwap_apply, tensor_op_star_apply, unop_apply, op_apply, MulOpposite.unop_op])
   (fun z w hz hw => by simp only [map_add, StarAddMonoid.star_add, hz, hw])
@@ -159,7 +155,7 @@ noncomputable def starAlgEquivOfLinearEquivTensorProduct
   TensorProduct R A B ≃⋆ₐ[R] C :=
 StarAlgEquiv.ofAlgEquiv
   (Algebra.TensorProduct.algEquivOfLinearEquivTensorProduct f h_mul h_one)
-  (fun x => x.induction_on (by simp only [star_zero, map_zero])
+  (fun x => x.inductionOn
     h_star
     (fun _ _ h1 h2 => by simp only [star_add, map_add, h1, h2]))
 
@@ -173,8 +169,7 @@ noncomputable def StarAlgEquiv.TensorProduct.map {R A B C D : Type*} [RCLike R]
   TensorProduct R A C ≃⋆ₐ[R] TensorProduct R B D :=
 StarAlgEquiv.ofAlgEquiv
   (AlgEquiv.TensorProduct.map f.toAlgEquiv g.toAlgEquiv)
-  (fun x => x.induction_on
-    (by simp only [star_zero, map_zero])
+  (fun x => x.inductionOn
     (fun _ _ => by simp only [TensorProduct.star_tmul, AlgEquiv.TensorProduct.map_tmul,
       coe_toAlgEquiv, map_star])
     (fun _ _ h1 h2 => by simp only [star_add, map_add, h1, h2]))
@@ -207,8 +202,7 @@ noncomputable def StarAlgEquiv.lTensor {R A B : Type*} (C : Type*) [RCLike R]
   (C ⊗[R] A) ≃⋆ₐ[R] (C ⊗[R] B) :=
 StarAlgEquiv.ofAlgEquiv
   (AlgEquiv.lTensor C f.toAlgEquiv)
-  (fun x => x.induction_on
-    (by simp only [star_zero, map_zero])
+  (fun x => x.inductionOn
     (fun _ _ => by
       simp only [AlgEquiv.lTensor_tmul, TensorProduct.star_tmul, coe_toAlgEquiv, map_star])
     (fun _ _ h1 h2 => by simp only [star_add, map_add, h1, h2]))

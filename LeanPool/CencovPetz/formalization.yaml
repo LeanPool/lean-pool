@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite Čencov-Petz Uniqueness
+  description: Derives continuity of metric evaluations on finite open probability
+    simplices from monotonicity under Markov morphisms. On finite alphabets in Type,
+    a monotone metric family is a fixed scalar multiple of the Fisher information
+    metric.
+  authors:
+  - Adam Benenson
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 62B10
+  - 53C21
+sources:
+- title: Statistical Decision Rules and Optimal Inference
+  id: https://bookstore.ams.org/mmono-53
+  relationship: formalizes
+  authors:
+  - N. N. Chentsov
+related_formalizations:
+- name: abenenson/cencov-petz
+  id: https://github.com/abenenson/cencov-petz
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher
+  - declaration: LeanPool.CencovPetz.MonotoneMetricFamily.continuous_g_apply
+  - declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_continuous
+  - declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_isRational
+  - declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_isSplitRepresentable
+  - declaration: LeanPool.CencovPetz.MonotoneMetricFamily.uniformScalar_eq_uniformScalar_two
+  - declaration: LeanPool.CencovPetz.TangentFin.Bilin.B_eq_smul_fisherBilin_uniform
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

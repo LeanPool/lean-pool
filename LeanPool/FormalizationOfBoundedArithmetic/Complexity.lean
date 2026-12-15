@@ -3,19 +3,17 @@ Copyright (c) 2026 ruplet. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ruplet
 -/
+module
 
-import Mathlib.ModelTheory.Complexity
-import Mathlib.ModelTheory.Syntax
 
-import LeanPool.FormalizationOfBoundedArithmetic.DisplayedVariables
-import LeanPool.FormalizationOfBoundedArithmetic.Order
-import LeanPool.FormalizationOfBoundedArithmetic.LanguagePeano
-import LeanPool.FormalizationOfBoundedArithmetic.LanguageZambella
+public import LeanPool.FormalizationOfBoundedArithmetic.Order
 import LeanPool.FormalizationOfBoundedArithmetic.Register
 
 /-!
 # LeanPool.FormalizationOfBoundedArithmetic.Complexity
 -/
+
+@[expose] public section
 
 open FirstOrder Language
 
@@ -39,7 +37,7 @@ theorem mpr {f : α ≃ β} (h : φ.IsAtomic)
 theorem mp {f : α ≃ β} (h : (φ.relabelEquiv f).IsAtomic)
   : φ.IsAtomic :=
 by
-  cases φ <;> (try cases h) <;> constructor
+  cases φ <;> cases h <;> constructor
 
 end relabelEquiv
 
@@ -107,7 +105,7 @@ theorem mp {L : Language} {α β} {m : ℕ} {φ : L.BoundedFormula α m}
 by
   induction φ with
   | falsum =>
-    constructor
+    apply IsQF.falsum
   | equal lhs rhs =>
     simp only [relabelEquiv, mapTermRelEquiv, Equiv.coe_refl, Equiv.refl_symm, Equiv.coe_fn_mk,
       mapTermRel, Term.relabelEquiv_apply]
@@ -330,7 +328,7 @@ end of_notfalsum
 theorem neq {a n} (t1 t2 : L.Term (a ⊕ Fin n))
   : (t1 ≠' t2).IsDelta0 :=
 by
-  constructor
+  apply IsDelta0.imp
   · apply equal
   · apply bot
 
@@ -355,15 +353,15 @@ by
   induction h generalizing b with
   | bdEx t hphi ih =>
     rw [iBdEx'.relabelEquiv]
-    constructor
+    apply IsDelta0.bdEx
     exact ih (g.sumCongr (_root_.Equiv.refl _))
   | bdAll t hphi ih =>
     rw [iBdAll'.relabelEquiv]
-    constructor
+    apply IsDelta0.bdAll
     exact ih (g.sumCongr (_root_.Equiv.refl _))
   | imp pre post ihpre ihpost =>
     rw [relabelEquiv.imp]
-    constructor
+    apply IsDelta0.imp
     · exact ihpre g
     · exact ihpost g
   | of_isQF f =>

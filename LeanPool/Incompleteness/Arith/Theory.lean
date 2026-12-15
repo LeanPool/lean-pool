@@ -3,14 +3,20 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Arith.FormalizedArithmetic
+public import LeanPool.Incompleteness.Arith.FormalizedArithmetic
+public import LeanPool.Incompleteness.Arithmetization.ISigmaOne.Metamath.CodedTheory
+import LeanPool.Incompleteness.Arithmetization.Definability.Init
+import LeanPool.Incompleteness.Foundation.FirstOrder.Completeness.Completeness
 
 /-!
 
 # Formalized $\Sigma_1$-Completeness
 
 -/
+
+@[expose] public section
 
 namespace LO
 namespace FirstOrder
@@ -43,7 +49,7 @@ end «lp_section_1»
 namespace Theory
 
 /-- Imported declaration from the Incompleteness formalization. -/
-inductive CobhamR0' : Theory ℒₒᵣ
+inductive CobhamR0' : SyntacticFormula ℒₒᵣ → Prop
   | eq_refl : CobhamR0' “∀ x, x = x”
   | replace (φ : SyntacticSemiformula ℒₒᵣ 1) : CobhamR0' “∀ x y, x = y → !φ x → !φ y”
   | Ω₁ (n m : ℕ)  : CobhamR0' “↑n + ↑m = ↑(n + m)”
@@ -52,7 +58,7 @@ inductive CobhamR0' : Theory ℒₒᵣ
   | Ω₄ (n : ℕ) : CobhamR0' “∀ x, x < ↑n ↔ ⋁ i < n, x = ↑i”
 
 /-- Imported declaration from the Incompleteness formalization. -/
-notation "𝐑₀'" => CobhamR0'
+notation "𝐑₀'" => Set.ofPred CobhamR0'
 
 /-- Imported declaration from the Incompleteness formalization. -/
 abbrev addCobhamR0' (T : Theory ℒₒᵣ) : Theory ℒₒᵣ := T + 𝐑₀'
@@ -506,7 +512,8 @@ end Theory
 
 open Theory.CobhamR0'
 
-instance _root_.LO.Arith.Formalized.Theory.CobhamR0'Delta1Definable : 𝐑₀'.Delta1Definable :=
+instance _root_.LO.Arith.Formalized.Theory.CobhamR0'Delta1Definable :
+    FirstOrder.Theory.Delta1Definable 𝐑₀' :=
   (eqRefl.add <| replace.add <| Ω₁.add <| Ω₂.add <| Ω₃.add Ω₄).ofEq <| by
     ext φ; constructor
     · rintro (hφ | hφ | hφ | hφ | hφ | hφ)
@@ -525,10 +532,12 @@ instance _root_.LO.Arith.Formalized.Theory.CobhamR0'Delta1Definable : 𝐑₀'.D
       case Ω₄ n => right; right; right; right; right; exact ⟨n, by simp⟩
 
 /-- Imported declaration from the Incompleteness formalization. -/
-abbrev _root_.LO.Arith.Formalized.Theory.CobhamR0' : ⌜ℒₒᵣ⌝[V].Theory := 𝐑₀'.codeIn V
+abbrev _root_.LO.Arith.Formalized.Theory.CobhamR0' : ⌜ℒₒᵣ⌝[V].Theory :=
+  FirstOrder.Theory.codeIn (T := 𝐑₀') (V := V)
 
 /-- Imported declaration from the Incompleteness formalization. -/
-abbrev _root_.LO.Arith.Formalized.TTheory.CobhamR0' : ⌜ℒₒᵣ⌝[V].TTheory := 𝐑₀'.tCodeIn V
+abbrev _root_.LO.Arith.Formalized.TTheory.CobhamR0' : ⌜ℒₒᵣ⌝[V].TTheory :=
+  FirstOrder.Theory.tCodeIn (T := 𝐑₀') (V := V)
 
 /-- Imported declaration from the Incompleteness formalization. -/
 notation "⌜𝐑₀'⌝" => TTheory.CobhamR0'
@@ -693,7 +702,8 @@ abbrev _root_.LO.FirstOrder.Theory.AddR₀TTheory : ⌜ℒₒᵣ⌝[V].TTheory :
 
 variable {T}
 
-@[simp] lemma R₀'_subset_AddR₀ : ⌜𝐑₀'⌝[V] ⊆ T.AddR₀TTheory := Set.subset_union_right
+@[simp] lemma R₀'_subset_AddR₀ : ⌜𝐑₀'⌝[V] ⊆ T.AddR₀TTheory :=
+  FirstOrder.Theory.Delta1Definable.add_subset_right _ _
 
 @[simp] lemma theory_subset_AddR₀ : T.tCodeIn V ⊆ T.AddR₀TTheory :=
   FirstOrder.Theory.Delta1Definable.add_subset_left _ _
@@ -732,9 +742,22 @@ variable (T)
 def _root_.LO.FirstOrder.Theory.provableₐ : Sg1.Semisentence 1 := .mkSigma
   “p. !(T + 𝐑₀').tDef.prv p” (by simp)
 
+-- Keep the substitution proof generic so kernel checking does not expand the provability formula.
+omit [V ⊧ₘ* 𝐈Sg1] in
+private lemma predicate_defined_identity_substitution (φ : Sg1.Semisentence 1) (P : V → Prop)
+    (h : Sg1-Predicate P via φ) :
+    Sg1-Predicate P via (.mkSigma “p. !φ p” (by simp)) := by
+  intro v
+  have hv : (fun _ : Fin 1 => v 0) = v := by
+    funext i
+    have hi : i = 0 := Fin.eq_zero i
+    subst i
+    rfl
+  simpa [hv] using h v
+
 lemma provableₐ_defined : Sg1-Predicate (T.Provableₐ : V → Prop) via T.provableₐ := by
-  intro v; simp [FirstOrder.Theory.provableₐ, FirstOrder.Theory.Provableₐ,
-    ((T + 𝐑₀').codeIn V).provable_defined.df.iff]
+  exact predicate_defined_identity_substitution (T + 𝐑₀').tDef.prv
+    ((T + 𝐑₀').codeIn V).Provable ((T + 𝐑₀').codeIn V).provable_defined
 
 @[simp] lemma eval_provableₐ (v) :
     Semiformula.Evalbm V v T.provableₐ.val ↔ T.Provableₐ (v 0) := (provableₐ_defined T).df.iff v

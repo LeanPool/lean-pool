@@ -3,11 +3,9 @@ Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Carles Marín
 -/
+module
 
-import Mathlib.RingTheory.PowerSeries.Log
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.RingTheory.PowerSeries.Exp
-import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.Log
 
 /-!
 # Power-series logarithm lemmas
@@ -16,51 +14,46 @@ This module proves the power-series logarithm additivity and coefficient identit
 transport the Connes-Kreimer Eulerian idempotent calculation to convolution algebras.
 -/
 
+@[expose] public section
+
 namespace PowerSeries
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
 /-- `(1+X) · (log(1+X))' = 1`: the geometric-series identity behind the derivative of `log`. -/
-theorem one_add_X_mul_deriv_log : (1 + X : A⟦X⟧) * d⁄dX A (log A) = 1 := by
-  rw [deriv_log]
-  ext n
-  rw [add_mul, one_mul, map_add, coeff_one]
-  rcases Nat.eq_zero_or_pos n with hn | hn
-  · simp_all
-  · obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
-    rw [coeff_succ_X_mul, coeff_mk, coeff_mk, ite_eq_right (Nat.succ_ne_zero m), ← map_add]
-    simp only [Nat.succ_eq_add_one]
-    rw [show ((-1 : ℚ) ^ (m + 1) + (-1) ^ m) = 0 by ring, map_zero]
+theorem one_add_X_mul_deriv_log : (1 + X : A⟦X⟧) * d⁄dX (log A) = 1 := by
+  rw [mul_comm]
+  exact derivative_log_mul_one_add_X
 
 /-- The derivative `(log(1+X))'` substituted at `h-1` is the inverse of `h`
 (for `h` with constant term `1`): `(log A)'.subst (h-1) * h = 1`. -/
 theorem deriv_log_subst_mul {h : A⟦X⟧} (hh : constantCoeff h = 1) :
-    (d⁄dX A (log A)).subst (h - 1) * h = 1 := by
+    (d⁄dX (log A)).subst (h - 1) * h = 1 := by
   have hS : HasSubst (h - 1 : A⟦X⟧) :=
     HasSubst.of_constantCoeff_zero' (by simp [hh])
   have hsub1 : (1 : A⟦X⟧).subst (h - 1) = 1 := by rw [← coe_substAlgHom hS, map_one]
   have hsub : (1 + X : A⟦X⟧).subst (h - 1) = h := by
     rw [subst_add hS, hsub1, subst_X hS]; ring
-  calc (d⁄dX A (log A)).subst (h - 1) * h
-      = h * (d⁄dX A (log A)).subst (h - 1) := by ring
-    _ = ((1 + X : A⟦X⟧).subst (h - 1)) * (d⁄dX A (log A)).subst (h - 1) := by rw [hsub]
-    _ = ((1 + X : A⟦X⟧) * d⁄dX A (log A)).subst (h - 1) := by rw [subst_mul hS]
+  calc (d⁄dX (log A)).subst (h - 1) * h
+      = h * (d⁄dX (log A)).subst (h - 1) := by ring
+    _ = ((1 + X : A⟦X⟧).subst (h - 1)) * (d⁄dX (log A)).subst (h - 1) := by rw [hsub]
+    _ = ((1 + X : A⟦X⟧) * d⁄dX (log A)).subst (h - 1) := by rw [subst_mul hS]
     _ = (1 : A⟦X⟧).subst (h - 1) := by rw [one_add_X_mul_deriv_log]
     _ = 1 := hsub1
 
 /-- The chain-rule form of the derivative of `logOf`: `(logOf h)' · h = h'`
 for `h` with constant term `1`. -/
 theorem deriv_logOf_mul {h : A⟦X⟧} (hh : constantCoeff h = 1) :
-    d⁄dX A (logOf h) * h = d⁄dX A h := by
+    d⁄dX (logOf h) * h = d⁄dX h := by
   have hS : HasSubst (h - 1 : A⟦X⟧) :=
     HasSubst.of_constantCoeff_zero' (by simp [hh])
-  have hd : d⁄dX A (logOf h) = (d⁄dX A (log A)).subst (h - 1) * d⁄dX A h := by
+  have hd : d⁄dX (logOf h) = (d⁄dX (log A)).subst (h - 1) * d⁄dX h := by
     rw [logOf_eq, derivative_subst hS, map_sub, Derivation.map_one_eq_zero, sub_zero]
   rw [hd, mul_right_comm, deriv_log_subst_mul hh, one_mul]
 
 /-- **Logarithm of a product** at the power-series level:
 `logOf (f · g) = logOf f + logOf g` for `f`, `g` with constant term `1`. -/
-theorem logOf_mul [IsAddTorsionFree A] {f g : A⟦X⟧}
+theorem logOf_mul {f g : A⟦X⟧}
     (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
     logOf (f * g) = logOf f + logOf g := by
   have hfg : constantCoeff (f * g) = 1 := by rw [map_mul, hf, hg, one_mul]
@@ -71,13 +64,14 @@ theorem logOf_mul [IsAddTorsionFree A] {f g : A⟦X⟧}
     obtain ⟨U, hU⟩ := hfgU
     have h2 : P * (f * g) * ↑U⁻¹ = Q * (f * g) * ↑U⁻¹ := by rw [h]
     rwa [← hU, mul_assoc, mul_assoc, U.mul_inv, mul_one, mul_one] at h2
+  have : HasUniqueDiv A := .of_module_rat A
   apply derivative.ext
   · -- derivatives agree
     apply hcancel
     rw [map_add, add_mul, deriv_logOf_mul hfg]
-    have e1 : d⁄dX A (logOf f) * (f * g) = d⁄dX A f * g := by
+    have e1 : d⁄dX (logOf f) * (f * g) = d⁄dX f * g := by
       rw [← mul_assoc, deriv_logOf_mul hf]
-    have e2 : d⁄dX A (logOf g) * (f * g) = d⁄dX A g * f := by
+    have e2 : d⁄dX (logOf g) * (f * g) = d⁄dX g * f := by
       rw [mul_comm f g, ← mul_assoc, deriv_logOf_mul hg]
     rw [e1, e2, Derivation.leibniz]
     simp only [smul_eq_mul]
@@ -87,14 +81,14 @@ theorem logOf_mul [IsAddTorsionFree A] {f g : A⟦X⟧}
 
 /-- `logOf 1 = 0`. -/
 @[simp]
-theorem logOf_one [IsAddTorsionFree A] : logOf (1 : A⟦X⟧) = 0 := by
+theorem logOf_one : logOf (1 : A⟦X⟧) = 0 := by
   have h := logOf_mul (A := A) (f := 1) (g := 1) (by simp) (by simp)
   simp_all
 
 /-- **Logarithm of a power**: `logOf (f ^ n) = n • logOf f` for `f` with constant term `1`.
 This is the eigen-relation engine: at `f = id` in the convolution algebra,
 `logOf (Ψⁱ) = i · logOf id`. -/
-theorem logOf_pow [IsAddTorsionFree A] {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) :
+theorem logOf_pow {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) :
     logOf (f ^ n) = n • logOf f := by
   induction n with
   | zero => simp
@@ -114,7 +108,7 @@ the log series, substituted at `(1+X)^p − 1`, has `m`-th coefficient `p · c�
 (`cₘ = coeff m (log A)`). This is what transports to the convolution algebra (evaluate `X ↦ J`,
 the per-degree-nilpotent augmentation) to give the Adams eigen-relation
 `Ψᵖ ∘ e⁽¹⁾ = p · e⁽¹⁾`. -/
-theorem coeff_logTrunc_pow [IsAddTorsionFree A] (p N m : ℕ) (hm : m ≤ N) :
+theorem coeff_logTrunc_pow (p N m : ℕ) (hm : m ≤ N) :
     coeff m (∑ j ∈ Finset.range (N + 1),
         coeff j (log A) • ((1 + X : A⟦X⟧) ^ p - 1) ^ j)
       = p • coeff m (log A) := by
@@ -140,7 +134,7 @@ theorem coeff_logTrunc_pow [IsAddTorsionFree A] (p N m : ℕ) (hm : m ≤ N) :
 /-- **Polynomial form of `coeff_logTrunc_pow`** (Poly↔PowerSeries bridge). For evaluating at
 a per-degree-nilpotent ring element, such as the convolution `J = id − u∘ε`, via
 `Polynomial.eval₂`. -/
-theorem polyPL_coeff [IsAddTorsionFree A] (p N m : ℕ) (hm : m ≤ N) :
+theorem polyPL_coeff (p N m : ℕ) (hm : m ≤ N) :
     (∑ j ∈ Finset.range (N + 1),
         Polynomial.C (coeff j (log A)) * ((1 + Polynomial.X) ^ p - 1) ^ j).coeff m
       = p • coeff m (log A) := by

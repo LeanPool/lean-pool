@@ -3,16 +3,26 @@ Copyright (c) 2026 Sven Manthe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sven Manthe
 -/
+module
 
-import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.MiscCat
-import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.Algebra.Group.End
+public import Mathlib.CategoryTheory.Category.Preorder
+public import Mathlib.CategoryTheory.Limits.IsLimit
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.General
 import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.InvLimitNat
 
 Auxiliary declarations for the Borel determinacy formalization.
 -/
+
+@[expose] public section
 
 
 open CategoryTheory
@@ -113,8 +123,7 @@ noncomputable def natFreeCat : (ℕᵒᵖ ⥤ C) ≃ ((O : ℕ → C) × (∀ n,
       · simp [Nat.add_sub_sub_of_le, leOfHom h1.unop, leOfHom h2.unop,
           leOfHom (h1 ≫ h2).unop]
       · apply heq_eqToHom
-        all_goals
-          simp [leOfHom (h1 ≫ h2).unop]
+        simp [leOfHom (h1 ≫ h2).unop]
       · congr
         simp [Nat.add_sub_sub_of_le, leOfHom h1.unop, leOfHom h2.unop]
   }
@@ -128,7 +137,7 @@ noncomputable def natFreeCat : (ℕᵒᵖ ⥤ C) ≃ ((O : ℕ → C) × (∀ n,
       · simp [leOfHom h.unop]
       · apply Subsingleton.helim
         congr
-        all_goals simp [leOfHom h.unop]
+        simp [leOfHom h.unop]
     · intro _
       rfl
   right_inv _ := by ext <;> simp

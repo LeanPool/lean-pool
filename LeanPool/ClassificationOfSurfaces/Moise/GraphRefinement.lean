@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.GraphSubdivision
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.GraphSubdivision
 
 /-!
 # Finite marked refinements of plane graphs
@@ -12,6 +14,8 @@ This file enlarges the edge arrangement of a finite plane graph by finitely many
 points.  When the marks lie in the graph support, the subordinate arrangement is a subdivision
 of the graph and every mark is a vertex of that subdivision.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -140,7 +144,7 @@ theorem markedEdgeChain_segment (point : P → Plane)
       (({K.edgeFirst i, K.edgeSecond i} : Finset K.Vertex) : Set K.Vertex) =
       {K.position (K.edgeFirst i), K.position (K.edgeSecond i)} := by
     ext x
-    simp [eq_comm]
+    simp
   rw [himage, convexHull_pair]
 
 /-- The `markedEdgeArrangement` declaration. -/
@@ -416,7 +420,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonneg v (huT hv)
         change 0 ≤ M.position v 0 - point p 0 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianX_apply, Fin.isValue, sub_nonneg, ge_iff_le,
+          AffineMap.lineMap_apply_module,
+    PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
       · have hΔ' : K.position (K.edgeSecond i) 0 - K.position (K.edgeFirst i) 0 < 0 := by
           exact lt_of_le_of_ne (le_of_not_gt hΔ) (sub_ne_zero.mpr hx.symm)
         left
@@ -425,7 +432,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonneg v (huT hv)
         change 0 ≤ M.position v 0 - point p 0 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianX_apply, Fin.isValue, sub_nonneg, ge_iff_le,
+          AffineMap.lineMap_apply_module,
+    PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
     · by_cases hΔ : 0 < K.position (K.edgeSecond i) 0 - K.position (K.edgeFirst i) 0
       · left
         intro v hv
@@ -433,7 +443,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonpos v (huT hv)
         change M.position v 0 - point p 0 ≤ 0 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianX_apply, Fin.isValue, tsub_le_iff_right, zero_add,
+          ge_iff_le,
+    AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
       · have hΔ' : K.position (K.edgeSecond i) 0 - K.position (K.edgeFirst i) 0 < 0 := by
           exact lt_of_le_of_ne (le_of_not_gt hΔ) (sub_ne_zero.mpr hx.symm)
         right
@@ -442,7 +455,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonpos v (huT hv)
         change M.position v 0 - point p 0 ≤ 0 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianX_apply, Fin.isValue, tsub_le_iff_right, zero_add,
+          ge_iff_le,
+    AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
   · have hxy : K.position (K.edgeFirst i) 1 ≠ K.position (K.edgeSecond i) 1 := by
       intro hy
       apply K.position_injective.ne (K.edgeFirst_ne_edgeSecond i)
@@ -456,7 +472,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonneg v (huT hv)
         change 0 ≤ M.position v 1 - point p 1 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianY_apply, Fin.isValue, sub_nonneg, ge_iff_le,
+          AffineMap.lineMap_apply_module,
+    PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
       · have hΔ' : K.position (K.edgeSecond i) 1 - K.position (K.edgeFirst i) 1 < 0 := by
           exact lt_of_le_of_ne (le_of_not_gt hΔ) (sub_ne_zero.mpr hxy.symm)
         left
@@ -465,7 +484,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonneg v (huT hv)
         change 0 ≤ M.position v 1 - point p 1 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianY_apply, Fin.isValue, sub_nonneg, ge_iff_le,
+          AffineMap.lineMap_apply_module,
+    PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
     · by_cases hΔ : 0 < K.position (K.edgeSecond i) 1 - K.position (K.edgeFirst i) 1
       · left
         intro v hv
@@ -473,7 +495,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonpos v (huT hv)
         change M.position v 1 - point p 1 ≤ 0 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianY_apply, Fin.isValue, tsub_le_iff_right, zero_add,
+          ge_iff_le,
+    AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
       · have hΔ' : K.position (K.edgeSecond i) 1 - K.position (K.edgeFirst i) 1 < 0 := by
           exact lt_of_le_of_ne (le_of_not_gt hΔ) (sub_ne_zero.mpr hxy.symm)
         right
@@ -482,7 +507,10 @@ theorem markedFace_parameter_side (point : P → Plane) (p : P)
         have hline := hnonpos v (huT hv)
         change M.position v 1 - point p 1 ≤ 0 at hline
         rw [hpoint] at hline
-        simpa [M, AffineMap.lineMap_apply_module] using hline
+        simpa only [cartesianY_apply, Fin.isValue, tsub_le_iff_right, zero_add,
+          ge_iff_le,
+    AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply,
+          smul_eq_mul] using hline
 
 theorem markedFaceCarrier_parameter_side (point : P → Plane) (p : P)
     (i : Fin (Fintype.card K.EdgeFace)) (r : ℝ)
@@ -578,7 +606,7 @@ theorem exists_face_containing_axis_segment_of_no_vertex
     have himage : L.position '' (({v, w} : Finset L.Vertex) : Set L.Vertex) =
         {L.position v, L.position w} := by
       ext z
-      simp [eq_comm]
+      simp
     rwa [himage] at hqs
   rw [segment_eq_image_lineMap] at hqSeg
   obtain ⟨t, ht, hqt⟩ := hqSeg
@@ -605,7 +633,7 @@ theorem exists_face_containing_axis_segment_of_no_vertex
         exact ⟨hvLow.trans hab, hwHigh⟩
     refine ⟨{v, w}, hs, ?_⟩
     rw [PlaneComplex.cellCarrier, show L.position '' (({v, w} : Finset L.Vertex) : Set L.Vertex) =
-        {L.position v, L.position w} by ext z; simp [eq_comm], convexHull_pair, hvAxis, hwAxis]
+        {L.position v, L.position w} by ext z; simp, convexHull_pair, hvAxis, hwAxis]
     exact hsub
   · have hsub : segment ℝ (planePoint a 0) (planePoint b 0) ⊆
         segment ℝ (planePoint (L.position w 0) 0) (planePoint (L.position v 0) 0) := by
@@ -618,7 +646,7 @@ theorem exists_face_containing_axis_segment_of_no_vertex
         exact ⟨hwLow.trans hab, hvHigh⟩
     refine ⟨{v, w}, hs, ?_⟩
     rw [PlaneComplex.cellCarrier, show L.position '' (({v, w} : Finset L.Vertex) : Set L.Vertex) =
-        {L.position v, L.position w} by ext z; simp [eq_comm], convexHull_pair,
+        {L.position v, L.position w} by ext z; simp, convexHull_pair,
       hvAxis, hwAxis]
     simpa only [segment_symm] using hsub
   · have hbq : b ≤ q := by

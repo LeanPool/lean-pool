@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+import yaml
+
 from lean_pool.rebase import (
     main,
     merge_registry,
@@ -11,6 +14,7 @@ from lean_pool.rebase import (
     resolvable,
     split_cards,
 )
+from lean_pool.registry import load_document
 
 BASE = """projects:
   - slug: alpha
@@ -78,6 +82,71 @@ def test_render_index_reproduces_the_committed_index() -> None:
     assert render_index(root) == (root / "LeanPool.lean").read_text(encoding="utf-8")
 
 
+def test_render_index_preserves_module_exports_during_conflicts(tmp_path: Path) -> None:
+    """A conflicting import PR cannot revert the library to plain imports."""
+    pool = tmp_path / "LeanPool"
+    pool.mkdir()
+    (pool / "Alpha.lean").touch()
+    (pool / "Beta.lean").touch()
+    (tmp_path / "LeanPool.lean").write_text(
+        "<<<<<<< HEAD\nmodule  -- shake: keep-all --deprecated_module: ignore\n\n"
+        "public import LeanPool.Alpha\n=======\n"
+        "import LeanPool.Beta\n>>>>>>> incoming\n"
+    )
+    expected = (
+        "module  -- shake: keep-all --deprecated_module: ignore\n\n"
+        "public import LeanPool.Alpha\npublic import LeanPool.Beta\n"
+    )
+    assert render_index(tmp_path) == expected
+    (tmp_path / "LeanPool.lean").write_text(expected)
+    assert render_index(tmp_path) == expected
+
+
+def test_render_index_ignores_module_inside_comments(tmp_path: Path) -> None:
+    """Documentation cannot accidentally opt an index into the module system."""
+    (tmp_path / "LeanPool").mkdir()
+    (tmp_path / "LeanPool" / "Alpha.lean").touch()
+    (tmp_path / "LeanPool.lean").write_text(
+        "/-\nmodule\n/- nested -/\n-/\nimport LeanPool.Alpha\n"
+    )
+    assert render_index(tmp_path) == "import LeanPool.Alpha\n"
+
+
+@pytest.mark.parametrize("unfinished", ["/- unclosed comment", '"unclosed string'])
+def test_render_index_scans_conflict_sides_independently(
+    tmp_path: Path, unfinished: str
+) -> None:
+    """Lexical state on one conflict side cannot hide the other side's header."""
+    (tmp_path / "LeanPool").mkdir()
+    (tmp_path / "LeanPool" / "Alpha.lean").touch()
+    (tmp_path / "LeanPool.lean").write_text(
+        f"<<<<<<< HEAD\n{unfinished}\n=======\nmodule\n>>>>>>> incoming\n"
+    )
+    assert render_index(tmp_path) == (
+        "module  -- shake: keep-all --deprecated_module: ignore\n\n"
+        "public import LeanPool.Alpha\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "/- shared comment\n<<<<<<< HEAD\nmodule\n=======\nmodule\n"
+        ">>>>>>> incoming\n-/\nimport LeanPool.Alpha\n",
+        "<<<<<<< HEAD\nimport LeanPool.Alpha\n||||||| base\nmodule\n"
+        "=======\nimport LeanPool.Alpha\n>>>>>>> incoming\n",
+    ],
+)
+def test_render_index_ignores_noncode_and_base_conflict_headers(
+    tmp_path: Path, source: str
+) -> None:
+    """Only a code header in a current side can opt into the module system."""
+    (tmp_path / "LeanPool").mkdir()
+    (tmp_path / "LeanPool" / "Alpha.lean").touch()
+    (tmp_path / "LeanPool.lean").write_text(source)
+    assert render_index(tmp_path) == "import LeanPool.Alpha\n"
+
+
 # --------------------------------------------------------------------------- #
 # Registry merging
 # --------------------------------------------------------------------------- #
@@ -86,6 +155,86 @@ def test_split_cards_round_trips() -> None:
     header, cards = split_cards(OURS)
     assert [slug for slug, _ in cards] == ["alpha", "beta", "gamma"]
     assert header + "".join(block for _, block in cards) == OURS
+
+
+@pytest.mark.parametrize("indent", ["", "  ", "    "])
+def test_split_cards_uses_yaml_boundaries_and_decoded_slugs(indent: str) -> None:
+    """Key order, quoting, comments and nested lists do not change card identity."""
+    text = (
+        "# Keep this header\nprojects:\n"
+        f'{indent}- title: "First: project"\n'
+        f"{indent}  summary: |\n{indent}    - slug: not-a-card\n"
+        f"{indent}  tags:\n{indent}    - slug: nested\n"
+        f"{indent}  slug: 'alpha' # Keep this comment\n"
+        f'{indent}- slug: "beta"\n{indent}  title: Beta\n'
+    )
+    header, cards = split_cards(text)
+    assert [slug for slug, _ in cards] == ["alpha", "beta"]
+    assert header + "".join(block for _, block in cards) == text
+
+
+def test_merge_preserves_title_first_added_cards_verbatim() -> None:
+    """Regression: the automatic updater must not silently drop a title-first card."""
+    added = "  - title: Delta\n    slug: 'delta' # quoted identity\n"
+    merged = merge_registry(BASE, OURS, BASE + added)
+    assert merged == OURS + added
+    assert [card["slug"] for card in yaml.safe_load(merged)["projects"]] == [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta",
+    ]
+
+
+def test_merge_preserves_cards_with_keys_below_the_dash() -> None:
+    """A standalone YAML sequence marker is a valid card boundary too."""
+    added = "  - # project comment\n    title: Delta\n    slug: delta\n"
+    merged = merge_registry(BASE, OURS, BASE + added)
+    assert merged == OURS + added
+    assert yaml.safe_load(merged)["projects"][-1]["slug"] == "delta"
+
+
+def test_merge_recognizes_title_first_base_and_main_cards() -> None:
+    """Reordered keys and quoted slugs must not duplicate existing cards."""
+    base = "projects:\n  - title: Alpha\n    slug: 'alpha'\n"
+    ours = base + '  - title: Delta\n    slug: "delta"\n'
+    theirs = "projects:\n  - slug: alpha\n    title: Alpha\n"
+    theirs += "  - slug: delta\n    title: Delta\n"
+    assert merge_registry(base, ours, theirs) == ours
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "projects:\n  - title: Missing slug\n",
+        "projects:\n  - slug: alpha\n    slug: beta\n",
+        "projects:\n  - slug: alpha\n  - slug: 'alpha'\n",
+        "projects:\n  - slug: 123\n",
+        "projects:\n  - slug: ''\n",
+        "projects: [{slug: alpha}, {slug: beta}]\n",
+        "projects:\n  - &card {slug: alpha}\n  - *card\n",
+        "projects:\n  - not-a-mapping\n",
+        "projects: {}\n",
+    ],
+)
+def test_split_cards_rejects_ambiguous_registries(text: str) -> None:
+    """Malformed identities and unsupported layouts fail before anything is pushed."""
+    with pytest.raises(ValueError):
+        split_cards(text)
+
+
+def test_split_cards_covers_every_real_project() -> None:
+    """Every YAML project, including title-first entries, gets a verbatim block."""
+    root = Path(__file__).resolve().parents[2]
+    text = yaml.safe_dump(
+        load_document(root / "LeanPool/projects.yml"), sort_keys=False, indent=2
+    )
+    text = "projects:\n" + "".join("  " + line + "\n" for line in text.splitlines()[1:])
+    header, cards = split_cards(text)
+    assert [slug for slug, _ in cards] == [
+        card["slug"] for card in yaml.safe_load(text)["projects"]
+    ]
+    assert header + "".join(block for _, block in cards) == text
 
 
 def test_merge_keeps_both_additions() -> None:

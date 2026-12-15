@@ -3,14 +3,29 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import LeanPool.BrauerGroupNew.BrauerGroup
+public import Mathlib.Algebra.Azumaya.Basic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Quaternion
+public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.PID
 import LeanPool.BrauerGroupNew.FrobeniusTheorem
+import LeanPool.BrauerGroupNew.Wedderburn
+import LeanPool.BrauerGroupNew.ZeroSevenFourE
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
 # LeanPool.BrauerGroupNew.BrauerOverR
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.BrauerOverR`.
 -/
+
+@[expose] public section
 
 suppress_compilation
 
@@ -38,17 +53,9 @@ abbrev toEndMap : ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] →ₗ[ℝ] Module.End ℝ (ℍ[ℝ
 
 lemma toEndMap.map_mul (x1 x2 : ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]) : toEndMap (x1 * x2) =
     toEndMap x1 * toEndMap x2 := by
-  induction x1 using TensorProduct.induction_on with
-  | zero =>
-    have e : (0 : ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]) * x2 = 0 := by
-      exact (inferInstance : MulZeroClass (ℍ[ℝ] ⊗[ℝ] ℍ[ℝ])).zero_mul _
-    rw [e, map_zero, zero_mul]
+  induction x1 using TensorProduct.inductionOn with
   | tmul q1 q2 =>
-    induction x2 using TensorProduct.induction_on with
-    | zero =>
-      have e : (q1 ⊗ₜ[ℝ] q2 : ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]) * 0 = 0 := by
-        exact (inferInstance : MulZeroClass (ℍ[ℝ] ⊗[ℝ] ℍ[ℝ])).mul_zero _
-      rw [e, map_zero, mul_zero]
+    induction x2 using TensorProduct.inductionOn with
     | tmul q3 q4 => ext : 1; simp [← _root_.mul_assoc]
     | add x y h1 h2 =>
       have e : (q1 ⊗ₜ[ℝ] q2 : ℍ[ℝ] ⊗[ℝ] ℍ[ℝ]) * (x + y) =
@@ -82,24 +89,10 @@ instance : Algebra.IsCentral ℝ ℍ[ℝ] := ⟨fun q hq ↦ by
   obtain ⟨_, _, eq13, eq14⟩ := eq1
   obtain ⟨_, eq22, _, eq24⟩ := eq2
   obtain ⟨_, eq32, eq33, _⟩ := eq3
-  have hI : q.imI = 0 := by
-    have hleft := Quaternion.imJ_mul (⟨0, 0, 0, 1⟩ : ℍ[ℝ]) q
-    have hright := Quaternion.imJ_mul q (⟨0, 0, 0, 1⟩ : ℍ[ℝ])
-    norm_num at hleft hright
-    have hx : q.imI = -q.imI := hleft.symm.trans (eq33.trans hright)
-    linarith
-  have hJ : q.imJ = 0 := by
-    have hleft := Quaternion.imK_mul (⟨0, 1, 0, 0⟩ : ℍ[ℝ]) q
-    have hright := Quaternion.imK_mul q (⟨0, 1, 0, 0⟩ : ℍ[ℝ])
-    norm_num at hleft hright
-    have hx : q.imJ = -q.imJ := hleft.symm.trans (eq14.trans hright)
-    linarith
-  have hK : q.imK = 0 := by
-    have hleft := Quaternion.imJ_mul (⟨0, 1, 0, 0⟩ : ℍ[ℝ]) q
-    have hright := Quaternion.imJ_mul q (⟨0, 1, 0, 0⟩ : ℍ[ℝ])
-    norm_num at hleft hright
-    have hx : -q.imK = q.imK := hleft.symm.trans (eq13.trans hright)
-    linarith
+  norm_num at eq13 eq14 eq33
+  have hI : q.imI = 0 := by linarith
+  have hJ : q.imJ = 0 := by linarith
+  have hK : q.imK = 0 := by linarith
   change (⟨q.re, 0, 0, 0⟩ : ℍ[ℝ]) = q
   ext <;> simp [hI, hJ, hK]⟩
 
@@ -158,8 +151,8 @@ lemma BrauerOverR (A : CSA.{0, 0} ℝ) :
           rw [← e'.symm_apply_apply d, ← e'.symm_apply_apply d']
           conv_lhs => rw [← _root_.map_mul e'.symm, mul_comm, map_mul]
       rw [this]
-      exact SetLike.lt_iff_le_and_exists.2 ⟨fun _ _ ↦ ⟨⟩, ⟨e'.symm Complex.I, ⟨⟨⟩, by
-        by_contra! mem
+      exact IsConcreteLE.lt_iff_le_and_exists.2 ⟨fun _ _ ↦ ⟨⟩, ⟨e'.symm Complex.I, ⟨⟨⟩, by
+        by_contra mem
         change ∃(_ : _), _ = _ at mem
         obtain ⟨r, eq⟩ := mem
         simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at eq
@@ -187,7 +180,7 @@ abbrev toC2 : Additive (BrauerGroup ℝ) →+ ZMod 2 where
       else
         simp [h]
         have : ¬ IsBrauerEquivalent B (BrauerGroup.oneIn') := by
-          by_contra!
+          by_contra this
           have := hAB.trans this
           tauto
         simpa using this
@@ -218,7 +211,7 @@ abbrev toC2 : Additive (BrauerGroup ℝ) →+ ZMod 2 where
         (eqv_tensor_eqv A oneIn' B B hA (IsBrauerEquivalent.refl B)).trans <|
           IsBrauerEquivalent.iso_to_eqv _ _ (Algebra.TensorProduct.lid ℝ B)
       -- rw [this]
-      by_contra! hBB
+      by_contra hBB
       have := this.symm.trans hBB
       tauto
     else
@@ -227,7 +220,7 @@ abbrev toC2 : Additive (BrauerGroup ℝ) →+ ZMod 2 where
     have : IsBrauerEquivalent (mul A B) A :=
       (eqv_tensor_eqv A A B oneIn' (IsBrauerEquivalent.refl A) hB).trans <|
         IsBrauerEquivalent.iso_to_eqv _ _ (Algebra.TensorProduct.rid ℝ ℝ A)
-    by_contra! hAA
+    by_contra hAA
     have := this.symm.trans hAA
     tauto
     else

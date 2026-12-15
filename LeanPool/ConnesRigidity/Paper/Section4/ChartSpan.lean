@@ -3,13 +3,17 @@ Copyright (c) 2026 Utensil Song. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Utensil Song
 -/
-import LeanPool.ConnesRigidity.Paper.Section4.ChartOrbits
-import LeanPool.ConnesRigidity.Paper.Section4.ChartDetector
+module
+
+public import LeanPool.ConnesRigidity.Paper.Section4.ChartDetector
+public import LeanPool.ConnesRigidity.Construction.PaperActions
 import LeanPool.ConnesRigidity.Construction.SquareSpan
 
 /-!
 Finite chart span and exhaustion for Zhou's §4 detector. Paper: §4.
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace PaperChartSpan
@@ -62,8 +66,7 @@ lemma one_mem_polynomialChart_one :
     (1 : R) ∈ polynomialChart 1 := by
   rw [mem_polynomialChart_iff]
   refine ⟨fun _ => 1, ?_⟩
-  apply Polynomial.ext
-  intro n
+  ext n
   by_cases hn : n = 0
   · subst n
     rw [Polynomial.ofFn_coeff_eq_val_of_lt _ (by decide)]

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Categorial, Lambek, and minimalist grammar equivalences
+  description: Proves weak language equivalences for basic categorial grammars, product
+    Lambek grammars, and chain-based minimalist grammars. The development includes
+    context-free normal forms, Lambek cut elimination and interpolation, and language-preserving
+    translations between minimalist and multiple context-free grammars.
+  authors:
+  - bocchitherock888-ux
+  license: MIT
+classification:
+  msc2020:
+  - 68Q42
+  - 03B47
+sources:
+- title: Categorial, Lambek, and minimalist grammar equivalences
+  id: https://github.com/bocchitherock888-ux/lean-grammar-equivalences/releases/tag/v2.0
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: bocchitherock888-ux/lean-grammar-equivalences
+  id: https://github.com/bocchitherock888-ux/lean-grammar-equivalences
+  relationship: adapts
+  note: 'Source revision recorded on import: 967b3f2cfa05b52ca253b37d3e58b49abd6d150d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FormalLinguistics.bar_hillel_gaifman_shamir
+  - declaration: FormalLinguistics.chomsky_pentus
+  - declaration: FormalLinguistics.michaelis_harkema_equivalence_SK
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,7 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
 /-!
 # Common subdivisions of finite plane triangle meshes
@@ -12,6 +15,8 @@ The finite common-refinement theorem used in Moise Chapter 5.  To make a source 
 subordinate to a target mesh with the same support, cut it by every barycentric-coordinate
 hyperplane of every target triangle.  The resulting chambers lie in target triangles.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -181,7 +186,7 @@ noncomputable def triangleCoords (T : M.Triangle) :
         (M.orderedVertex_affineIndependent T)).coord
           (M.triangleEquiv T ⟨v, hv⟩) p := by
   classical
-  simp [triangleCoords, hv]
+  simp only [triangleCoords, AffineMap.pi_apply, hv, ↓reduceDIte]
 
 @[simp] theorem triangleCoords_apply_of_notMem (T : M.Triangle)
     {v : M.Vertex} (hv : v ∉ T.1) (p : Plane) :
@@ -269,7 +274,9 @@ noncomputable def coordinateLines : List (Plane →ᵃ[ℝ] ℝ) :=
 
 theorem oppositeCoord_mem_coordinateLines (t : M.Triangle) (k : Fin 3) :
     M.oppositeCoord t k ∈ M.coordinateLines := by
-  simp [coordinateLines]
+  simp only [coordinateLines, Finset.univ_eq_attach, List.mem_flatMap, Finset.mem_toList,
+    Finset.mem_attach,
+    List.mem_map, Finset.mem_univ, true_and, exists_apply_eq_apply2]
 
 /-- Cut `M` by every coordinate hyperplane of `N`. -/
 noncomputable def refineTo (M N : TriangleMesh) : TriangleMesh :=
@@ -690,7 +697,7 @@ theorem affineMap_injective_of_injOn_of_interior_nonempty
   have hxA : x ∈ A := interior_subset hx
   have hgy : g y = g x := by
     change g (t • d +ᵥ x) = g x
-    rw [g.map_vadd, map_smul, show d = q -ᵥ p by rfl, g.linearMap_vsub, hpq,
+    rw [g.map_vadd, map_smul, show d = q -ᵥ p by rfl, g.linear_apply_vsub, hpq,
       vsub_self, smul_zero, zero_vadd]
   have hyx : y = x := hinj hyA hxA hgy
   have htd : t • d = 0 := by
@@ -946,11 +953,12 @@ theorem inverse_affineOn_of_subdivides_mapComplex
     have hrange : Set.range (fun v : t => K.position v) =
         K.position '' (t : Set K.Vertex) := by
       ext x
-      simp
+      simp only [Set.mem_range, Subtype.exists, exists_prop, Set.mem_image, SetLike.mem_coe]
     rw [← hrange]
     apply interior_convexHull_nonempty_iff_affineSpan_eq_top.mpr
     exact ((K.affineIndependent t htcell).affineSpan_eq_top_iff_card_eq_finrank_add_one).mpr
-      (by simp [htcard, Plane])
+      (by simp only [Fintype.card_coe, htcard, Plane, finrank_euclideanSpace, Fintype.card_fin,
+        Nat.reduceAdd])
   have hgInjOn : Set.InjOn g (K.cellCarrier t) := by
     intro x hx y hy hxy
     apply h.injective

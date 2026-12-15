@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Brooks' theorem for subcubic graphs
+  description: Proves that every finite simple graph of maximum degree at most three
+    with no four-clique admits a three-colouring, without a connectedness assumption.
+    Includes controlled greedy colouring, colouring across cut vertices, and a good-triple
+    argument for cubic components. This is the subcubic case of Brooks' theorem, not
+    the general-degree theorem.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+sources:
+- title: On colouring the nodes of a network
+  id: https://doi.org/10.1017/S030500410002168X
+  relationship: formalizes
+  authors:
+  - R. L. Brooks
+related_formalizations:
+- name: jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool/blob/aced439fd4161d118bf167a1e8d10553f28913fe/LeanPool/BrooksSubcubic/Main.lean
+  relationship: adapts
+  note: 'Source revision recorded on import: aced439fd4161d118bf167a1e8d10553f28913fe.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BrooksSubcubic.brooks_cubic
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

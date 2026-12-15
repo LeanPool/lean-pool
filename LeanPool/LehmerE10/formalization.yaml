@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Lehmer's Polynomial and the E10 Coxeter Element
+  description: 'Proves that Lehmer''s degree-10 polynomial — the integer polynomial
+    of smallest known Mahler measure above 1 — is irreducible over the integers, and
+    that it is the characteristic polynomial of a Coxeter element of the E10 Weyl
+    group (the rank-10 instance of McMullen). Against Mathlib''s Mahler-measure API
+    it computes M(L) exactly as the Salem root with the unconditional bounds 1 < M(L)
+    < 7/5, states Lehmer''s conjecture as a defined Prop (never assumed) with the
+    strong form implying the gap form, and contrasts the E8 Coxeter element (order
+    exactly 30) with the E10 element (infinite order in GL(10,Z)): the E-series crosses
+    from torsion to a Salem matrix at rank 10, and the crossing value is Lehmer''s
+    number.'
+  authors:
+  - Dillon Ryan
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11R06
+  - 11C08
+  - 20F55
+sources:
+- title: Lehmer's Polynomial and the E10 Coxeter Element
+  id: https://github.com/dillon-11/lehmer-E10
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: dillon-11/lehmer-E10
+  id: https://github.com/dillon-11/lehmer-E10
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LehmerE10.main_theorem
+  - declaration: LehmerE10.lehmer_mahlerMeasure
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

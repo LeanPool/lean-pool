@@ -3,10 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import Mathlib.Topology.ContinuousMap.T0Sierpinski
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Sets.Opens
+public import Mathlib.Topology.ContinuousMap.T0Sierpinski
 
 /-!
 # Injective spaces (Scott 1972, §1)
@@ -25,6 +24,8 @@ theorem) that every `T₀`-space embeds in a power of the Sierpiński space.
 * `proposition_1_2` … `proposition_1_5` — Scott's Propositions 1.2–1.5.
 * `corollary_1_6`, `corollary_1_7` — Scott's Corollaries 1.6 and 1.7.
 -/
+
+@[expose] public section
 
 /-- Scott's two-point Sierpiński space 𝕆: `Prop` with the Sierpiński topology. -/
 abbrev Sierpinski := Prop
@@ -50,7 +51,7 @@ theorem isInjectiveSpace_sierpinski : IsInjectiveSpace.{u} Prop := by
   obtain ⟨V, hVopen, hVeq⟩ := hfopen
   refine ⟨⟨fun y => y ∈ V, continuous_Prop.2 hVopen⟩, fun x => ?_⟩
   have : (e x ∈ V) = (x ∈ {x | f x}) := by rw [← hVeq]; rfl
-  simpa using this
+  simpa only [ContinuousMap.coe_mk, eq_iff_iff, Set.mem_ofPred_eq] using this
 
 theorem proposition_1_2 : IsInjectiveSpace.{u} Sierpinski :=
   isInjectiveSpace_sierpinski
@@ -62,7 +63,7 @@ theorem IsInjectiveSpace.pi {ι : Type w} (D : ι → Type v) [∀ i, Topologica
   choose g hg using fun i =>
     h i e he ⟨fun x => f x i, (continuous_apply i).comp f.continuous⟩
   refine ⟨⟨fun y i => g i y, continuous_pi fun i => (g i).continuous⟩, fun x => ?_⟩
-  simp_all
+  exact funext fun i => hg i x
 
 theorem proposition_1_3 {ι : Type w} (D : ι → Type v) [∀ i, TopologicalSpace (D i)]
     (h : ∀ i, IsInjectiveSpace.{u} (D i)) : IsInjectiveSpace.{u} (∀ i, D i) :=
@@ -76,7 +77,7 @@ theorem IsInjectiveSpace.of_retract {D : Type v} {D' : Type v}
   intro X Y _ _ e he f
   obtain ⟨g, hg⟩ := hD e he (s.comp f)
   refine ⟨r.comp g, fun x => ?_⟩
-  simp_all
+  exact (congrArg r (hg x)).trans (hrs (f x))
 
 theorem proposition_1_4 {D : Type v} {D' : Type v} [TopologicalSpace D] [TopologicalSpace D']
     (hD : IsInjectiveSpace.{u} D) (s : C(D', D)) (r : C(D, D')) (hrs : ∀ d, r (s d) = d) :

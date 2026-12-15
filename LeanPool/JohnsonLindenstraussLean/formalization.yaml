@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Johnson–Lindenstrauss Lemma and Quantized JL
+  description: 'Formalizes the Johnson–Lindenstrauss lemma end to end — a Gaussian
+    random projection preserves pairwise distances of a finite point set up to a (1
+    ± ε) factor, so a distortion-ε embedding of any m-point set exists once k is logarithmic
+    in m — together with the quantized JL (QJL) one-bit sign sketch: unbiasedness
+    of the asymmetric 1-bit estimator and its sub-Gaussian distortion bound.'
+  authors:
+  - claytomode
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68W20
+  - 60G15
+  - 68P05
+sources:
+- title: Extensions of Lipschitz mappings into a Hilbert space
+  id: https://doi.org/10.1090/conm/026/737400
+  relationship: formalizes
+  authors:
+  - William B. Johnson
+  - Joram Lindenstrauss
+related_formalizations:
+- name: claytomode/johnson-lindenstrauss-lean
+  id: https://github.com/claytomode/johnson-lindenstrauss-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: JL.johnson_lindenstrauss
+  - declaration: JL.johnson_lindenstrauss_pointset
+  - declaration: JL.qjlEstimator_unbiased
+  - declaration: JL.qjlEstimator_concentration_exp
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

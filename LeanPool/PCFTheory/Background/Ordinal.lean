@@ -3,10 +3,10 @@ Copyright (c) 2026 YnirPaz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: YnirPaz
 -/
+module
 
-import Mathlib.SetTheory.Ordinal.Arithmetic
-import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-import Mathlib.Order.SuccPred.Limit
+public import Mathlib.SetTheory.Ordinal.Arithmetic
+import Mathlib.SetTheory.Ordinal.Family
 
 /-!
 # Background lemmas on ordinals
@@ -14,6 +14,8 @@ import Mathlib.Order.SuccPred.Limit
 Auxiliary results about ordinals and recursion on bounded ordinals used in the
 PCF-theory formalization.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -90,14 +92,14 @@ all predecessors `o' : Iio o`, we get a function `(o : Iio l) → C o`. -/
 @[elab_as_elim]
 def boundedRec {l : Ordinal} {C : Iio l → Sort*}
     (H : (o : Iio l) → ((o' : Iio o) → C o') → C o) (o : Iio l) : C o :=
-  lt_wf.fix (C := fun p ↦ (h : p < l) → C ⟨p, h⟩)
+  WellFoundedLT.fix (motive := fun p ↦ (h : p < l) → C ⟨p, h⟩)
     (fun o h h' ↦ H ⟨o, h'⟩ fun o' ↦ h o'.1 o'.2 (o'.2.trans h')) o o.2
 
 theorem boundedRec_eq {l} {C} (H o) :
     @boundedRec l C H o = H o (fun o' ↦ @boundedRec l C H o') := by
   rcases o with ⟨o, ho⟩
   unfold boundedRec
-  rw [WellFounded.fix_eq]
+  rw [WellFoundedLT.fix_eq]
   rfl
 
 /-- Bounded version of `limitRecOn`: an `Iio l` version that mirrors the deprecated
@@ -162,7 +164,7 @@ theorem not_exists_ssubset_chain_lift {α : Type u} {S : Set α} {ℓ : Ordinal.
     have hle : Cardinal.lift.{u, v + 1} #(↑(Iio ℓ)) ≤ Cardinal.lift.{v + 1, u} #↑S :=
       lift_mk_le'.mpr ⟨g⟩
     have hnlt := hle.not_gt
-    rw [Cardinal.mk_Iio_ordinal, Cardinal.lift_lift] at hnlt
+    rw [Ordinal.cardinalMk_Iio, Cardinal.lift_lift] at hnlt
     apply hnlt
     have aux1 : Cardinal.lift.{v + 1, u} #↑S = Cardinal.lift.{v + 1} (Cardinal.lift.{v, u} #↑S) :=
       (Cardinal.lift_lift _).symm

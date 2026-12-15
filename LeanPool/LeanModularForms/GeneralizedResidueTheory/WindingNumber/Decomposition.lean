@@ -3,8 +3,16 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.WindingNumber.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import LeanPool.LeanModularForms.GeneralizedResidueTheory.WindingNumber.CrossingAnalysis
+import LeanPool.LeanModularForms.GeneralizedResidueTheory.WindingNumber.Proposition22
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
 
 /-!
 # Winding Number: H-W Decomposition Theorems
@@ -23,6 +31,8 @@ winding contribution and crossing angle contributions.
 * `windingNumberWithAngles_union` — additivity over disjoint crossings
 -/
 
+@[expose] public section
+
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
 
@@ -35,8 +45,8 @@ private lemma no_endpoint_crossing_of_unique_interior
     (honly : ∀ t ∈ Icc γ.a γ.b, γ.toFun t = z₀ → t = t₀) :
     γ.toFun γ.a ≠ z₀ ∧ γ.toFun γ.b ≠ z₀ := by
   constructor
-  · intro h; have := honly γ.a (left_mem_Icc.mpr γ.hab.le) h; linarith [ht₀.1]
-  · intro h; have := honly γ.b (right_mem_Icc.mpr γ.hab.le) h; linarith [ht₀.2]
+  · intro h; have := honly γ.a (left_mem_Icc.mpr γ.hab.le) h; linarith only [ht₀, this, ht₀.1]
+  · intro h; have := honly γ.b (right_mem_Icc.mpr γ.hab.le) h; linarith only [ht₀, this, ht₀.2]
 
 /-- CPV of `(z - z₀)⁻¹` exists when there is a unique crossing at `t₀`. -/
 private lemma cpv_exists_of_unique_crossing
@@ -181,7 +191,7 @@ theorem generalizedWindingNumber_eq_neg_angleContribution_single
       -((angleAtCrossing γ t₀ ht₀ : ℂ) /
         (2 * Real.pi)) := by
   have := generalizedWindingNumber_eq_external_sub_angle γ z₀ t₀ ht₀
-  simp_all
+  simp_all only [mem_Icc, and_imp, Std.le_refl, zero_sub]
 
 /-- At a smooth crossing with zero external winding, contribution is -1/2. -/
 theorem generalizedWindingNumber_eq_neg_half_smooth_crossing

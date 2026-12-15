@@ -3,15 +3,9 @@ Copyright (c) 2026 Antoine de Saint Germain, Ambrose Tang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Antoine de Saint Germain, Ambrose Tang
 -/
+module
 
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.LinearAlgebra.RootSystem.Defs
-import Mathlib.Tactic.Ext
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Aesop
-import Mathlib.LinearAlgebra.RootSystem.Reduced
+public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
 /-!
 # Type-Aₙ root systems
@@ -19,6 +13,8 @@ import Mathlib.LinearAlgebra.RootSystem.Reduced
 Explicit construction of the type-`Aₙ` root pairing on the weight lattice `Fin n → ℤ`,
 exhibited as a crystallographic, reduced Mathlib `RootPairing`.
 -/
+
+@[expose] public section
 
 namespace An
 
@@ -240,8 +236,11 @@ theorem pairing_formula {n : ℕ} [NeZero n] (J K : SignedInterval n) :
       aesop;
     · lia;
   rw [← Finset.mul_sum _ _ _]
+  -- Package the bounds separately to preserve the existing generated proof declarations.
+  let intervalBounds : J.i ≤ J.j ∧ K.i ≤ K.j := by
+    as_aux_lemma => exact ⟨J.hij, K.hij⟩
   simp_all +decide [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  grind +suggestions
+  grind only [Fin.le_def, Fin.lt_def]
 
 theorem pairing_self {n : ℕ} [NeZero n] (J : SignedInterval n) :
     (ZnPairing n (α J)) (αDual J) = 2 := by
@@ -258,7 +257,8 @@ theorem pairing_eq_two_iff_eq {n : ℕ} [NeZero n] (J K : SignedInterval n) :
     obtain ⟨Ki, Kj, Kh, Kε⟩ := K
     cases Jε <;> cases Kε <;> simp +decide [SignedInterval.sign] at h ⊢
     all_goals
-      split_ifs at h <;> simp_all +decide <;> omega
+      split_ifs at h <;> simp_all +decide
+    all_goals omega
   · intro h
     subst K
     exact pairing_self J

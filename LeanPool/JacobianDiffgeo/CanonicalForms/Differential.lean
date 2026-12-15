@@ -3,8 +3,15 @@ Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rado Kirov
 -/
+module
 
-import LeanPool.JacobianDiffgeo.CanonicalForms.Quotient
+public import LeanPool.JacobianDiffgeo.CanonicalForms.Quotient
+public import LeanPool.JacobianDiffgeo.Forms.Coeffs
+public import Mathlib.Algebra.Module.MinimalAxioms
+import LeanPool.JacobianDiffgeo.Forms.Analyticity
+import LeanPool.JacobianDiffgeo.Surface.Identity
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # `ofForm1`, the `ℳ(X)`-module structure, `d`, `dlog` (D7), data + quotient layers
@@ -36,6 +43,8 @@ Quotient layer (`MForm`, the honest 1-form type):
 * `MForm.ord_smul_mero : (h • Θ).ord x = h.ord x + Θ.ord x` (the D10/D11 divisor dictionary's
   pointwise engine).
 -/
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 open Set IsManifold Filter Topology
@@ -282,7 +291,7 @@ theorem Mero.holoRepr_smul (c : ℂ) (f : ℳ X) (x : X) :
   have hrep : MeroGermOn.mk (c • f.holoRepr)
       ((MeroGermOn.meromorphicOnX_holoRepr isOpen_univ f).smul c) = c • f := by
     rw [← MeroGermOn.mk_smul, MeroGermOn.mk_holoRepr isOpen_univ f]
-    all_goals exact MeroGermOn.meromorphicOnX_holoRepr isOpen_univ _
+    exact MeroGermOn.meromorphicOnX_holoRepr isOpen_univ _
   exact MeroGermOn.holoRepr_eventuallyEq_nhdsNE isOpen_univ (mem_univ x) (c • f) hrep
 
 theorem Mero.holoRepr_inv (f : ℳ X) (x : X) :
@@ -290,7 +299,7 @@ theorem Mero.holoRepr_inv (f : ℳ X) (x : X) :
   have hrep : MeroGermOn.mk (f.holoRepr)⁻¹
       (MeroGermOn.meromorphicOnX_holoRepr isOpen_univ f).inv = f⁻¹ := by
     rw [← MeroGermOn.mk_inv, MeroGermOn.mk_holoRepr isOpen_univ f]
-    all_goals exact MeroGermOn.meromorphicOnX_holoRepr isOpen_univ _
+    exact MeroGermOn.meromorphicOnX_holoRepr isOpen_univ _
   exact MeroGermOn.holoRepr_eventuallyEq_nhdsNE isOpen_univ (mem_univ x) f⁻¹ hrep
 
 theorem Mero.holoRepr_zero (x : X) :

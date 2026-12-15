@@ -3,10 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.FiniteCyclicPresentation
-import LeanPool.ClassificationOfSurfaces.PolygonalQuotient
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.Fin
+module
+
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicPresentation
+public import LeanPool.ClassificationOfSurfaces.PolygonalQuotient
 
 /-!
 # Polygonal realization of finite cyclic presentations
@@ -24,6 +24,8 @@ parameter.
 legacy cell-complex predicate. It therefore supplies the complete occurrence-pairing certificate
 needed by this construction.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -92,7 +94,7 @@ theorem mem_edgeOccurrences (P : FiniteCyclicPresentation) (e : P.Edge)
     (o : P.BoundaryOccurrence) :
     o ∈ P.edgeOccurrences e ↔ o.edge = e := by
   classical
-  simp [edgeOccurrences]
+  simp only [edgeOccurrences, Finset.mem_filter, Finset.mem_univ, true_and]
 
 private noncomputable def boundaryIndexCount
     (P : FiniteCyclicPresentation) (f : P.Face) (e : P.Edge) : ℕ := by
@@ -108,7 +110,7 @@ private theorem boundaryIndexCount_eq_faceEdgeMultiplicity
   let v : List.Vector P.Edge (P.boundary f).length :=
     List.Vector.ofFn fun i => edgeOfDart ((P.boundary f).get i)
   simpa [v, List.ofFn_comp'] using
-    Fin.card_filter_univ_eq_vector_get_eq_count e v
+    (List.Vector.count_toList e v).symm
 
 /-- Total edge multiplicity is exactly the cardinality of the corresponding occurrence fiber. -/
 theorem edgeMultiplicity_eq_card_edgeOccurrences

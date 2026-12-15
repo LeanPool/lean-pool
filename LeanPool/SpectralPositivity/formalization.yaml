@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Spectral positivity
+  description: Perron-Frobenius theory, Jentzsch's theorem, and matrix/operator positivity
+    in Lean 4. At the matrix level it proves that nonnegative matrices have nonnegative
+    powers, the Metzler decomposition and positivity of the matrix exponential of
+    a Metzler matrix, M-matrix inverse positivity, and the Perron-Frobenius theorem
+    for irreducible nonnegative matrices (a positive dominant eigenvalue with a strictly
+    positive eigenvector). At the operator level it proves Jentzsch's theorem for
+    compact self-adjoint positivity-improving operators on L2 — a simple, strictly
+    positive ground state with a spectral gap — together with a kernel positivity
+    criterion.
+  authors:
+  - Michael R. Douglas
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 15B48
+  - 15A18
+sources:
+- title: 'spectral-positivity: Perron-Frobenius, Jentzsch, and matrix positivity in
+    Lean 4'
+  id: https://github.com/mrdouglasny/spectral-positivity
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: mrdouglasny/spectral-positivity
+  id: https://github.com/mrdouglasny/spectral-positivity
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: allpos_has_pos_eigenvec
+  - declaration: perron_frobenius
+  - declaration: ground_state_strictly_positive
+  - declaration: SpectralPositivity.Matrix.MMatrix.inverse_pos
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

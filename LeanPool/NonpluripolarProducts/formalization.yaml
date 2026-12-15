@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nonpluripolar products of positive currents
+  description: Constructs nonpluripolar products from compatible local potentials
+    on complex manifolds and proves independence of the local presentation. The development
+    also establishes compatibility with locally bounded Bedford–Taylor factors. It
+    reuses results from Mingchen Xia's earlier envelope-property formalization, including
+    finiteness of the mixed measure on compact Kähler manifolds.
+  authors:
+  - Mingchen Xia
+  - Jian Wang
+  - Siqi He
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 32U05
+  - 32W20
+  - 32J27
+sources:
+- title: Nonpluripolar products of positive currents
+  id: https://arxiv.org/abs/0812.3674
+  relationship: formalizes
+related_formalizations:
+- name: MingchenXia/SGPT-lean
+  id: https://github.com/MingchenXia/SGPT-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 76cbff42fbefc4c953a0ea0ba5b6948ac20c69b3.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SGPT.NPP.currentProduct_restrict
+  - declaration: SGPT.NPP.NonPluripolarCurrent.nonPluripolarProduct_append_bounded
+  - declaration: SGPT.Foundations.Analysis.Pending.GlobalNonPluripolar.globalMixedMeasure_isFiniteMeasure
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

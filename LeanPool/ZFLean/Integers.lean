@@ -3,10 +3,15 @@ Copyright (c) 2026 Vincent Trélat. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vincent Trélat
 -/
-import LeanPool.ZFLean.Naturals
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Algebra.Order.Group.Defs
-import Mathlib.SetTheory.Cardinal.SchroederBernstein
+module
+
+public import LeanPool.ZFLean.Naturals
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Group.End
+import LeanPool.ZFLean.Basic
+public import Mathlib.SetTheory.Cardinal.SchroederBernstein
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
 /-! # ZFC Integers
 This file provides a construction of the integers in ZFC based on the construction of natural
 numbers. It follows the usual construction of integers as equivalence classes of pairs of natural
@@ -16,6 +21,8 @@ in a commutative ring structure.
 Finally, we show that that the `ZFInt` type is isomorphic to the type of elements contained in
 `ZFSet.Int` type using the Schröder-Bernstein theorem.
 -/
+
+@[expose] public section
 universe u
 
 namespace ZFSet
@@ -114,8 +121,7 @@ theorem zero_add {x : ZFInt} : 0 + x = x := by
 protected abbrev neg (n : ZFInt) : ZFInt :=
   Quotient.liftOn n (fun x => mk (x.2, x.1)) fun x y h => sound (ZFSet.zrel_eq.symm (by
     simp only [ZFSet.zrel]
-    rw [ZFNat.add_comm, ZFNat.add_comm y.1, ← ZFSet.zrel]
-    assumption))
+    rwa [ZFNat.add_comm, ZFNat.add_comm y.1, ← ZFSet.zrel]))
 protected instance : Neg ZFInt := ⟨ZFInt.neg⟩
 theorem neg_eq (n : ZFNat × ZFNat) : -mk n = mk (n.2, n.1) := rfl
 theorem neg_neg (n : ZFInt) : -(-n) = n := by
@@ -191,10 +197,12 @@ theorem sub_right_cancel (a b c : ZFInt) : c - a = c - b → a = b := by
 theorem add_eq_sub_iff {a b c : ZFInt} : a + b = c ↔ a = c - b where
   mp := fun h => by rw [← h, add_sub_cancel]
   mpr := fun h => by rw [h, sub_add_cancel]
-private noncomputable abbrev nsmul : ℕ → ZFInt → ZFInt
+/-- Repeated addition by a natural-number scalar. -/
+noncomputable abbrev nsmul : ℕ → ZFInt → ZFInt
   | 0, _ => 0
   | n+1, m => m + nsmul n m
-private noncomputable abbrev zsmul (n : ℤ) (x : ZFInt) : ZFInt :=
+/-- Integer scalar multiplication defined using repeated addition and negation. -/
+noncomputable abbrev zsmul (n : ℤ) (x : ZFInt) : ZFInt :=
   match n with
   | .ofNat n => nsmul n x
   | .negSucc n => -nsmul (n+1) x
@@ -219,7 +227,8 @@ private theorem mul_wf {a b c d s t u v : ZFNat}
 /-- Integer multiplication in the ZF integer model. -/
 noncomputable abbrev mul (n m : ZFInt) : ZFInt :=
   Quotient.liftOn₂ n m
-    (fun ⟨a, b⟩ ⟨c, d⟩ => mk (a * c + b * d, a * d + b * c)) fun _ _ _ _ => (sound <| mul_wf · ·)
+    (fun ⟨a, b⟩ ⟨c, d⟩ => mk (a * c + b * d, a * d + b * c)) fun _ _ _ _ => by
+      exact (sound <| mul_wf · ·)
 /-- Imported ZFLean declaration. -/
 noncomputable instance : Mul ZFInt := ⟨ZFInt.mul⟩
 theorem mul_eq (n m : ZFNat × ZFNat) :
@@ -392,8 +401,8 @@ theorem le_total {a b : ZFInt} : a ≤ b ∨ b ≤ a := by
   rcases @ZFNat.le_total (a₁ + b₂) (a₂ + b₁) with (_ | _) | (h | h)
   · left; left; assumption
   · left; right; apply sound; assumption
-  · right; left; rw [ZFNat.add_comm a₂, ZFNat.add_comm a₁] at h; assumption
-  · right; right; apply sound; rw [ZFNat.add_comm a₂, ZFNat.add_comm a₁] at h; assumption
+  · right; left; rwa [ZFNat.add_comm a₂, ZFNat.add_comm a₁] at h
+  · right; right; apply sound; rwa [ZFNat.add_comm a₂, ZFNat.add_comm a₁] at h
 theorem lt_iff_le_not_ge {x y : ZFInt} : x < y ↔ x ≤ y ∧ ¬y ≤ x := by
   apply Iff.intro
   · intro
@@ -836,7 +845,8 @@ noncomputable def ofInt : ℤ → ZFSet
 noncomputable def toZFInt : ℤ → ZFInt
   | .ofNat n => ZFInt.mk (0, ↑n)
   | .negSucc n => ZFInt.mk (↑n+1, 0)
-private def ofInt' : (n : ℤ) → PSet
+/-- The pre-set representative of an integer in the set-theoretic encoding. -/
+def ofInt' : (n : ℤ) → PSet
   | .ofNat 0 => {{∅}}
   | .ofNat (n+1) => {{∅}, {∅, .ofNat n}} -- (0, n)
   | .negSucc n => {{.ofNat (n+1)}, {∅, .ofNat (n+1)}} -- (n, 0)
@@ -928,7 +938,8 @@ theorem mem_Int_proj' {x : ZFSet} :
 namespace ZFInt
 
 open Classical in
-private noncomputable def outof : {x // x ∈ Int} → ZFInt := fun ⟨n, hn⟩ =>
+/-- Decode a member of the set-theoretic integers into its quotient representation. -/
+noncomputable def outof : {x // x ∈ Int} → ZFInt := fun ⟨n, hn⟩ =>
   have := mem_Int_proj' hn
   if case : n.π₁ = ∅ ∧ n.π₂ ∈ Nat then
     ZFInt.mk ⟨0, n.π₂, case.right⟩
@@ -1151,31 +1162,13 @@ instance : Coe ZFInt {x // x ∈ Int} := ⟨instEquivZFIntInt.toFun⟩
 instance : Coe {x // x ∈ Int} ZFInt := ⟨instEquivZFIntInt.invFun⟩
 theorem _root_.ZFSet.instEquivZFIntInt.mono_iff (x y : { x // x ∈ Int.{u} }) :
   instEquivZFIntInt.{u}.invFun x < instEquivZFIntInt.{u}.invFun y ↔ x < y := by
-  constructor
-  · intro h
-    dsimp [instEquivZFIntInt] at h
-    split at h
-    rename_i f' f bij mono eq; clear f' eq
-    unfold Equiv.ofBijective at h
-    dsimp at h
-    have := mono.1
-      (Function.surjInv (Function.Bijective.surjective bij) x)
-      (Function.surjInv (Function.Bijective.surjective bij) y) |>.mpr h
-    iterate 2 rw [Function.rightInverse_surjInv (Function.Bijective.surjective bij)] at this
-    exact this
-  · intro h
-    dsimp [instEquivZFIntInt]
-    split
-    rename_i f' f bij mono eq; clear f' eq
-    let f' := Function.surjInv (Function.Bijective.surjective bij)
-    have mono' : ∀ x y, f' x < f' y ↔ x < y := by
-      intro x y
-      have := mono.1 (f' x) (f' y)
-      iterate 2 rw [Function.rightInverse_surjInv (Function.Bijective.surjective bij)] at this
-      exact this.symm
-    unfold Equiv.ofBijective
-    dsimp
-    exact mono' x y |>.mpr h
+  have mono : ∀ a b : ZFInt.{u}, instEquivZFIntInt.{u} a < instEquivZFIntInt.{u} b ↔ a < b :=
+    (Classical.choice ZFInt.exists_mono_bij_zero_eq.{u}).2.2.1
+  have hx : instEquivZFIntInt.{u} (instEquivZFIntInt.{u}.invFun x) = x :=
+    instEquivZFIntInt.{u}.apply_symm_apply x
+  have hy : instEquivZFIntInt.{u} (instEquivZFIntInt.{u}.invFun y) = y :=
+    instEquivZFIntInt.{u}.apply_symm_apply y
+  rw [← mono (instEquivZFIntInt.{u}.invFun x) (instEquivZFIntInt.{u}.invFun y), hx, hy]
 instance : Preorder {x // x ∈ Int} where
   le x y := ZFInt.instPartialOrder.le x y
   le_refl x := ZFInt.instLinearOrder.le_refl x

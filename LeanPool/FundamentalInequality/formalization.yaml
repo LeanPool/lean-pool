@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Fundamental Inequality of Valued Fields
+  description: Defines the ramification index and residue degree of an extension of
+    valued fields and proves the fundamental inequality e * f ≤ finrank K L for finite
+    extensions, via the valuation independence of products of coset representatives
+    and residue-field basis lifts.
+  authors:
+  - Alessandro Linzi
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 12J20
+sources:
+- title: Valued Fields
+  id: https://github.com/linzialessandro/FundamentalInequality
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: linzialessandro/FundamentalInequality
+  id: https://github.com/linzialessandro/FundamentalInequality
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Valuation.fundamentalInequality
+  - declaration: Valuation.ramificationIndex
+  - declaration: Valuation.residueDegree
+  - declaration: Valuation.valuation_independence
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -5,13 +5,14 @@ Authors: The FLT Project
 -/
 module
 
-public import LeanPool.Odlyzko.TestFunction.Amplitude
-public import LeanPool.Odlyzko.TestFunction.Bounds
-public import Mathlib.Analysis.Calculus.LHopital
-public import Mathlib.Analysis.Fourier.Convolution
 public import Mathlib.Analysis.Fourier.FourierTransform
-public import Mathlib.Analysis.Fourier.Inversion
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import LeanPool.Odlyzko.TestFunction.Basic
+public import Mathlib.Analysis.Convolution
+import LeanPool.Odlyzko.TestFunction.Amplitude
+import LeanPool.Odlyzko.TestFunction.Bounds
+import LeanPool.Odlyzko.TestFunction.Fourier
+import Mathlib.Analysis.Calculus.LHopital
+import Mathlib.Analysis.Fourier.Convolution
 
 /-! TODO: Add doc-string. -/
 
@@ -305,10 +306,9 @@ theorem cosineTransform_tartarTestFunction (t : ℝ) :
         (2 * Real.pi)⁻¹ * Poitou.cosineTransform Tartar.testFunction t := by
     rw [Poitou.cosineTransform]
     convert hchange using 1
-    · apply integral_congr_ae
-      filter_upwards [] with v
-      grind
-    · simp
+    apply integral_congr_ae
+    filter_upwards [] with v
+    grind
   have hre' :
       (16 / 9 : ℝ) *
           (∫ v : ℝ, Tartar.testFunction (2 * Real.pi * v) *

@@ -1,0 +1,55 @@
+slug: ame-seven
+title: Absolutely maximally entangled states of seven parties
+summary: >-
+  Classifies seven-party absolutely maximally entangled pure states in local dimension at least
+  two. At every local dimension at least three it constructs a pure state whose three-party
+  reductions are maximally mixed. It gives two proofs of nonexistence for seven qubits, by state
+  inversion and by the parity of products of Pauli strings.
+branch: quantum information
+entry_module: LeanPool.AMESeven
+authors:
+- Zayn Blore
+source:
+  title: Complete Existence Classification of Seven-Partite Absolutely Maximally Entangled States
+  arxiv: '2608.01011'
+  url: https://github.com/zblore/fc-ame-7/tree/974bf30aa49e4bf4b1d8f0be2eb22b9ce02cde42
+  github_repo: zblore/fc-ame-7
+  commit: 974bf30aa49e4bf4b1d8f0be2eb22b9ce02cde42
+  announcement_url: https://github.com/google-deepmind/formal-conjectures/pull/7611
+  announcement_date: '2026-10-25T09:19:41Z'
+  provenance_url: https://github.com/zblore/fc-ame-7/blob/974bf30aa49e4bf4b1d8f0be2eb22b9ce02cde42/formalization.yaml
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Zayn Blore directed and checked the Lean development drafted with Claude Code. The state
+  predicate and coordinate reductions come from the Formal Conjectures authors.
+main_declarations:
+- AME7.ame_7_exists_iff
+- AME72.ame_7_2_not_exists
+- AME72.PauliRoute.ame_7_2_not_exists
+main_results:
+- declaration: AME7.ame_7_exists_iff
+  informal: For local dimension d at least two, an AME(7, d) pure state exists exactly when d is at least three.
+  source_ref: >-
+    Shi, Zhang, Zhao and Li, arXiv:2608.01011, Theorem 1, Eqs. (2) to (39) and Tables I to III.
+    Blore uses circulant witnesses for dimensions four and eight.
+- declaration: AME72.ame_7_2_not_exists
+  informal: No pure state of seven qubits has every three-qubit reduction maximally mixed.
+  source_ref: >-
+    Huber, Gühne and Siewert, arXiv:1608.06228, Eqs. (7) and (9) and Observation 2,
+    give the specialized reduction relations and seven-qubit nonexistence. The Lean proof
+    uses the state inversion and the complementary eigenvector relation from Wyderka, Huber
+    and Gühne, arXiv:1710.00758, Eqs. (5), (9) and (10).
+- declaration: AME72.PauliRoute.ame_7_2_not_exists
+  informal: The same seven-qubit nonexistence follows using the commutation parity of Pauli strings.
+  source_ref: >-
+    Huber, Gühne and Siewert, arXiv:1608.06228, Lemma 1, Observation 2 and Eqs. (17) to (21).
+tags:
+- quantum-information
+- graph-states
+- quantum-error-correction
+msc:
+- 81P40
+- 81P45
+- 05B15

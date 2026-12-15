@@ -1,0 +1,45 @@
+slug: beal-conjecture
+title: Beal’s conjecture and Fermat’s Last Theorem
+summary: >-
+  Proves that positive integers satisfying a power sum with all exponents at
+  least three have a common prime divisor. After reduction to coprime bases,
+  the equal-exponent case gives Fermat’s Last Theorem. The proof develops
+  spectral height bounds for primitive power sums and verifies the finite
+  exclusions for the small-exponent families.
+branch: number theory
+entry_module: LeanPool.BealConjecture
+authors:
+  - OpenAI
+source:
+  title: Beal's conjecture and primes of order three
+  url: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md
+  paper_url: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+  github_repo: openai/math
+  commit: d8a83e95f2784780115951f4e26343f0de305676
+  announcement_url: https://github.com/openai/math/pull/9
+  announcement_date: '2026-12-15T07:45:39Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: OpenAI attributes the mathematical proofs and Lean formalizations in this release to its models.
+main_declarations:
+  - OAI.NumberTheory.Beal.conjecture
+  - BealConjecture.beal_conjecture
+  - OAI.NumberTheory.Beal.fermatLastTheorem
+main_results:
+  - declaration: OAI.NumberTheory.Beal.conjecture
+    informal: A solution in positive integers with every exponent at least three has a prime dividing all three bases.
+    source_ref: 'Theorem 1.1 and lean/docs/385.md'
+  - declaration: BealConjecture.beal_conjecture
+    informal: The greatest common divisor of the three bases of every such solution exceeds one.
+    source_ref: 'Theorem 1.1, gcd formulation in lean/ComparatorChallenges/Beal.lean'
+  - declaration: OAI.NumberTheory.Beal.fermatLastTheorem
+    informal: There are no nonzero natural number solutions to a power sum with equal exponent greater than two.
+    source_ref: 'Equal-exponent application of Theorem 1.1 and lean/docs/385.md'
+tags:
+  - diophantine-equations
+  - fermat-equations
+  - spectral-height
+msc:
+  - 11D41
+  - 11D61

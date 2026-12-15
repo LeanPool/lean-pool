@@ -3,14 +3,22 @@ Copyright (c) 2026 Nick Adfor. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nick Adfor
 -/
+module
 
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Data.Int.Star
-import Mathlib.Data.Nat.Prime.Factorial
+public import Mathlib.Algebra.Field.ZMod
+meta import Lean.Meta.Tactic.NormCast
 import LeanPool.PolynomialMethodRestrictedSums.ANRPolynomialMethod
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Order.Int.ConditionallyCompleteOrder
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # The Cauchy-Davenport theorem
@@ -19,9 +27,12 @@ Derives the Cauchy-Davenport theorem `cauchy_davenport` on sumsets in `ZMod p`
 from the Alon-Nathanson-Ruzsa polynomial method.
 -/
 
+@[expose] public section
+
 open Finsupp
 open scoped Finset
 open MvPolynomial
+open AddMonoidAlgebra (coeff)
 open BigOperators
 
 -- 2.1
@@ -40,22 +51,12 @@ lemma sum_fin_two {M : Type*} [AddCommMonoid M] (f : Fin 2 → M) :
 -- 2.  ZMod p
 lemma binomial_coeff_ne_zero_mod_p (n k : ℕ) (hp : p.Prime) (h_k : k ≤ n) (h_n : n < p) :
     (Nat.choose n k : ZMod p) ≠ 0 := by
-  -- 1.  ≠   ... = ...
-  rw [ne_eq]
-  -- 2.  ZMod p  = 0  (p ∣ n.choose k)
-  rw [CharP.cast_eq_zero_iff (ZMod p) p]
-  -- 3.  p  n.choose k
-  intro h_dvd
-  -- 4.  p ∣ n.choose k → p ∣ n!
-  have key : n.choose k ∣ n.factorial := by
+  rw [ne_eq, CharP.cast_eq_zero_iff (ZMod p) p]
+  intro hdiv
+  have hchoose : n.choose k ∣ n.factorial := by
     rw [← Nat.choose_mul_factorial_mul_factorial h_k, mul_assoc, mul_comm]
     exact Nat.dvd_mul_left _ _
-  have h_dvd_fact : p ∣ n.factorial := dvd_trans h_dvd key
-  -- 5.  p ∣ n!  p ≤ n
-  rw [Nat.Prime.dvd_factorial hp] at h_dvd_fact
-  linarith
-
-
+  exact h_n.not_ge (hp.dvd_factorial.mp (dvd_trans hdiv hchoose))
 
 /-- The sumset `A + B = { a + b | a ∈ A, b ∈ B }` as a `Finset`. -/
 def sumset {α : Type*} [Add α] [DecidableEq α] (A B : Finset α) : Finset α :=
@@ -86,7 +87,7 @@ lemma cauchy_davenport_small_sum (A B S : Finset (ZMod p)) (hp : p.Prime)
     have h_A_neg_zero : 1 ≤ A.card := Finset.one_le_card.mpr hA
     have h_B_neg_zero : 1 ≤ B.card := Finset.one_le_card.mpr hB
     rw [Nat.add_comm, Nat.add_sub_assoc h_A_neg_zero, add_comm,← Nat.add_sub_assoc h_B_neg_zero]
-  have h_coeff_ne_zero : coeff (equivFunOnFinite.symm cs) ((∑ i : Fin 2, X i) ^ m * h_poly) ≠ 0 :=
+  have h_coeff_ne_zero : coeff ((∑ i : Fin 2, X i) ^ m * h_poly) (equivFunOnFinite.symm cs) ≠ 0 :=
       by
     simp only [h_poly, mul_one, Fin.sum_univ_two]
     rw [add_pow]
@@ -109,7 +110,7 @@ lemma cauchy_davenport_small_sum (A B S : Finset (ZMod p)) (hp : p.Prime)
           dsimp [m]
           have h2 : 0 < p := hp.pos
           omega
-      · simp only [X, monomial_pow, monomial_mul]
+      · simp only [X, monomial_pow, monomial_mul_monomial]
         rw [coeff_monomial]
         rw [ite_eq_left]
         · rw [one_pow, one_pow, one_mul]; exact one_ne_zero
@@ -121,7 +122,7 @@ lemma cauchy_davenport_small_sum (A B S : Finset (ZMod p)) (hp : p.Prime)
       intro b hb_range h_ne
       rw [show (↑(m.choose b) : MvPolynomial (Fin 2) (ZMod p)) = C (m.choose b : ZMod p) by simp]
       rw [mul_comm, coeff_C_mul]
-      simp only [X, monomial_pow, monomial_mul]
+      simp only [X, monomial_pow, monomial_mul_monomial]
       rw [coeff_monomial]
       rw [ite_eq_right]
       · simp -- 0 *  = 0

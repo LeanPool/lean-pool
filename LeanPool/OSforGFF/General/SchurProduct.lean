@@ -3,11 +3,10 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-import Mathlib.LinearAlgebra.Matrix.Hadamard
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order
-import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Schur Product Theorem
@@ -19,6 +18,8 @@ Hadamard form `x ᵀ (A ∘ B) x` to positivity of the Kronecker product `A ⊗ 
 the diagonal embedding of `x` into `ι × ι`. Used in the OS3 reflection positivity argument
 to transfer PSD properties through the matrix exponential via `HadamardExp.lean`.
 -/
+
+@[expose] public section
 
 
 open scoped BigOperators
@@ -55,12 +56,8 @@ lemma sum_pairs_eq_double [Fintype ι] (g : ι × ι → ℝ) :
 
 /-- Over `ℝ`, the Hadamard product of Hermitian matrices is Hermitian. -/
 private lemma isHermitian_hadamard_real {A B : Matrix ι ι ℝ}
-    (hA : A.IsHermitian) (hB : B.IsHermitian) : (A ∘ₕ B).IsHermitian := by
-  rw [Matrix.IsHermitian]
-  ext i j
-  have hAij : A i j = A j i := by simpa using (Matrix.IsHermitian.apply hA i j).symm
-  have hBij : B i j = B j i := by simpa using (Matrix.IsHermitian.apply hB i j).symm
-  simp [Matrix.conjTranspose, Matrix.hadamard, hAij, hBij]
+    (hA : A.IsHermitian) (hB : B.IsHermitian) : (A ∘ₕ B).IsHermitian :=
+  hA.hadamard hB
 
 /-- Schur product theorem (real case, finite index):
 If A B are positive definite matrices over ℝ, then the Hadamard product is positive definite.

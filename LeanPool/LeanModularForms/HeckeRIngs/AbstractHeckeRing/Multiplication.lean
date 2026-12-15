@@ -3,8 +3,19 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Basic
+public import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Basic
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import Mathlib.Order.CompletePartialOrder
+public meta import Mathlib.Tactic.Basic
+public meta import Mathlib.Tactic.ToAdditive
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Finsupp.SMulWithZero
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Hecke Rings: Multiplication
@@ -13,6 +24,8 @@ Shimura's multiplicity `heckeMultiplicity`, the multiplication finsupp `m`, the 
 on `𝕋 P ℤ`,
 and the `NonUnitalNonAssocSemiring` instance. Proves that `HeckeCoset.one` is the identity element.
 -/
+
+@[expose] public section
 
 open MulOpposite Set DoubleCoset Subgroup Subgroup.Commensurable
 
@@ -85,7 +98,8 @@ lemma decompQuot_coset_diff (g : P.Δ)
   simp_rw [← Set.singleton_mul_singleton] at h
   have := conjAct_mem_of_leftCoset_eq P.H P.Δ g i.out j.out h
   rw [← @QuotientGroup.leftRel_apply, ← @Quotient.eq''] at this
-  simp_all
+  simp_all only [ne_eq, mul_singleton, image_singleton, singleton_mul, image_mul_left, mul_inv_rev,
+    Quotient.out_eq, not_true_eq_false]
 
 /-- Two left cosets that are not disjoint must be equal. -/
 lemma leftCoset_eq_of_not_disjoint (f g : G)
@@ -109,8 +123,8 @@ of their product `H(σ_i τ_j)H`. -/
 noncomputable def mulMap (g₁ g₂ : P.Δ)
     (i : decompQuot P g₁ × decompQuot P g₂) : HeckeCoset P :=
   ⟦⟨i.1.out * g₁ * (i.2.out * g₂),
-    Submonoid.mul_mem _ (mul_mem_delta P.H P.Δ i.1.out g₁ P.h₀)
-      (mul_mem_delta P.H P.Δ i.2.out g₂ P.h₀)⟩⟧
+    Submonoid.mul_mem _ (by exact mul_mem_delta P.H P.Δ i.1.out g₁ P.h₀)
+      (by exact mul_mem_delta P.H P.Δ i.2.out g₂ P.h₀)⟩⟧
 
 /-- Shimura's multiplicity (Proposition 3.2): `heckeMultiplicity(g₁, g₂, d)` counts pairs
 `(i,j)` such that `σᵢ τⱼ H = ξ H`. -/
@@ -164,7 +178,7 @@ lemma set_singleton_mul_left_cancel (a : G) {S T : Set G}
   · intro hx
     have hax : a * x ∈ ({a} : Set G) * T := by
       rw [← h]; exact Set.mul_mem_mul (Set.mem_singleton a) hx
-    simp_all
+    simp_all only [singleton_mul, image_mul_left, mem_preimage, inv_mul_cancel_left]
   · intro hx
     have hax : a * x ∈ ({a} : Set G) * S := by
       rw [h]; exact Set.mul_mem_mul (Set.mem_singleton a) hx
@@ -293,7 +307,7 @@ lemma heckeMultiplicity_pos_of_mem_mulSupport (g₁ g₂ : P.Δ) (d : HeckeCoset
     have h1 : mulMap P g₁ g₂ (i₀, j₀) = (⟦HeckeCoset.rep d⟧ : HeckeCoset P) :=
       hmap.trans (Quotient.out_eq d).symm
     exact (HeckeCoset.eq_iff _ _).mp h1
-  obtain ⟨h₁, hh₁, h₂, hh₂, hprod⟩ := (DoubleCoset.eq P.H P.H _ _).mp
+  obtain ⟨h₁, hh₁, h₂, hh₂, hprod⟩ := DoubleCoset.eq.mp
     (DoubleCoset.mk_eq_of_doubleCoset_eq hset_eq)
   set α := (↑g₁ : G) with hα_def
   set β := (↑g₂ : G) with hβ_def
@@ -528,7 +542,7 @@ lemma mul_singleton_𝕋 (D1 D2 : HeckeCoset P) (a b : ℤ) :
     TSingle P ℤ D1 a * TSingle P ℤ D2 b =
       a • b • m P (HeckeCoset.rep D1) (HeckeCoset.rep D2) := by
   simp_rw [TSingle, mul_def]
-  simp_all
+  simp_all only [zero_smul, smul_zero, Finsupp.sum_single_index]
 
 open Finsupp
 

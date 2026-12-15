@@ -3,10 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.SignedPresentation
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Bool.Basic
-import Mathlib.Data.List.Count
+module
+
+public import LeanPool.ClassificationOfSurfaces.SignedPresentation
 
 /-!
 # Finite cyclic surface presentations
@@ -34,6 +33,8 @@ boundaries. At the end of the file, `IsEmptyWordSphere` recognizes the exception
 isomorphism class and `IsGallierValid` adds it as an explicit disjunct. The presentation
 `twoMonogonSphere` is the nonexceptional two-face model obtained by the book's P2 refinement.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -693,11 +694,15 @@ theorem map_faceAdjacent {P Q : FiniteCyclicPresentation}
   rcases h with ⟨a, hfa, hga⟩
   refine ⟨e.edgeEquiv a, ?_, ?_⟩
   · apply ((e.boundary_rotated f).map edgeOfDart).mem_iff.mp
-    simpa [Function.comp_def] using
+    simpa only [List.map_map, Function.comp_def, edgeOfDart_mapEquiv,
+      List.mem_map,
+    EmbeddingLike.apply_eq_iff_eq] using
       (List.mem_map.mpr ⟨a, hfa, rfl⟩ :
         e.edgeEquiv a ∈ ((P.boundary f).map edgeOfDart).map e.edgeEquiv)
   · apply ((e.boundary_rotated g).map edgeOfDart).mem_iff.mp
-    simpa [Function.comp_def] using
+    simpa only [List.map_map, Function.comp_def, edgeOfDart_mapEquiv,
+      List.mem_map,
+    EmbeddingLike.apply_eq_iff_eq] using
       (List.mem_map.mpr ⟨a, hga, rfl⟩ :
         e.edgeEquiv a ∈ ((P.boundary g).map edgeOfDart).map e.edgeEquiv)
 
@@ -954,11 +959,15 @@ theorem map_faceAdjacent {P Q : FiniteCyclicPresentation}
   rcases h with ⟨a, hfa, hga⟩
   refine ⟨e.edgeEquiv a, ?_, ?_⟩
   · apply ((e.boundary_rotated f).map edgeOfDart).mem_iff.mp
-    simpa [Function.comp_def] using
+    simpa only [List.map_map, Function.comp_def, EdgeRelabeling.edgeOfDart_mapDart,
+      List.mem_map,
+    EmbeddingLike.apply_eq_iff_eq] using
       (List.mem_map.mpr ⟨a, hfa, rfl⟩ :
         e.edgeEquiv a ∈ ((P.boundary f).map edgeOfDart).map e.edgeEquiv)
   · apply ((e.boundary_rotated g).map edgeOfDart).mem_iff.mp
-    simpa [Function.comp_def] using
+    simpa only [List.map_map, Function.comp_def, EdgeRelabeling.edgeOfDart_mapDart,
+      List.mem_map,
+    EmbeddingLike.apply_eq_iff_eq] using
       (List.mem_map.mpr ⟨a, hga, rfl⟩ :
         e.edgeEquiv a ∈ ((P.boundary g).map edgeOfDart).map e.edgeEquiv)
 
@@ -1043,13 +1052,15 @@ theorem IsEmptyWordSphere.edgeCount_eq_zero
     {P : FiniteCyclicPresentation} (h : P.IsEmptyWordSphere) :
     P.edgeCount = 0 := by
   rcases h with ⟨e⟩
-  simpa [emptyWordSphere] using (Fintype.card_congr e.edgeEquiv).symm
+  simpa only [Fintype.card_fin, emptyWordSphere,
+    Fintype.card_eq_zero] using (Fintype.card_congr e.edgeEquiv).symm
 
 theorem IsEmptyWordSphere.faces_length_eq_one
     {P : FiniteCyclicPresentation} (h : P.IsEmptyWordSphere) :
     P.faces.length = 1 := by
   rcases h with ⟨e⟩
-  simpa [emptyWordSphere] using (Fintype.card_congr e.faceEquiv).symm
+  simpa only [Fintype.card_fin, emptyWordSphere, List.length_cons, List.length_nil,
+    zero_add] using (Fintype.card_congr e.faceEquiv).symm
 
 theorem IsEmptyWordSphere.boundary_eq_nil
     {P : FiniteCyclicPresentation} (h : P.IsEmptyWordSphere) (f : P.Face) :

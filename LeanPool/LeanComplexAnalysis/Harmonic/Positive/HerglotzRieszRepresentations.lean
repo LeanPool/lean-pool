@@ -3,25 +3,24 @@ Copyright (c) 2026 seb488, Aristotle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: seb488, Aristotle
 -/
-import Mathlib.Analysis.Complex.Harmonic.Analytic
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.Normed.Module.WeakDual
-import Mathlib.MeasureTheory.Measure.Support
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.ContinuousMap.CompactlySupported
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import Mathlib.Analysis.Normed.Module.WeakDual
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.ContinuousMap.Ordered
 import LeanPool.LeanComplexAnalysis.Harmonic.PoissonIntegral
 import LeanPool.LeanComplexAnalysis.Harmonic.Positive.HerglotzRieszUnique
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Complex.Harmonic.Analytic
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import Mathlib.MeasureTheory.Measure.Support
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 /-!
 # The Herglotz–Riesz Representation Theorem
@@ -72,6 +71,8 @@ Ann. Sci. Éc. Norm. Supér., 28, 33–62.
 Herglotz theorem, Herglotz–Riesz theorem, Poisson integral, positive harmonic function,
 positive real part, unit disc
 -/
+
+@[expose] public section
 
 namespace LeanPool.LeanComplexAnalysis
 
@@ -356,8 +357,7 @@ noncomputable def ΛN (p : ℂ → ℂ) (r : ℕ → ℝ) (n : ℕ)
     at h_integral_bound ⊢
   unfold ΛNVal; intro f; convert mul_le_mul_of_nonneg_left (h_integral_bound f) (
     by positivity : 0 ≤ (1 : ℝ) / (2 * π)) using 1 <;>
-    first | rfl
-          | (ring_nf; done)
+    first | (ring_nf; done)
           | (norm_num [mul_assoc, mul_comm, mul_left_comm, abs_mul, abs_inv, abs_of_nonneg,
               Real.pi_pos.le]))
 
@@ -888,8 +888,8 @@ lemma analytic_unique_of_real_part
             _ < 1 := hz
           convert HasDerivAt.deriv (HasDerivAt.comp (t : ℂ) (
             h_analytic.differentiableOn.differentiableAt (isOpen_ball.mem_nhds hmem) |>
-                DifferentiableAt.hasDerivAt) (hasDerivAt_mul_const z)) using 2 <;>
-            rfl
+                DifferentiableAt.hasDerivAt) (hasDerivAt_mul_const z)) using 2
+          rfl
         simp_all only [mem_ball, dist_zero_right, mem_Icc, mul_eq_zero]
         exact Or.inl <| h_const _ <| by simpa [abs_of_nonneg ht.1] using lt_of_le_of_lt (
           mul_le_of_le_one_left (norm_nonneg _) ht.2) hz

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Root identification of Bose–Hubbard graphs
+  description: For connected rooted Bose–Hubbard graphs on common finite labels at
+    known positive hopping and interaction strengths, equality of both bounded vacuum
+    root quadratures at every positive root-occupation cutoff and for all permitted
+    words and nonnegative durations implies rooted isomorphism.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C60
+  - 81V70
+sources:
+- title: Single-site identification of Bose–Hubbard graphs
+  id: https://github.com/VanGogh7777/c143-lean/tree/26610183db02222e9c56f2bcf24800b1c2e203b5
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: VanGogh7777/c143-lean
+  id: https://github.com/VanGogh7777/c143-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 26610183db02222e9c56f2bcf24800b1c2e203b5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C143Palomar.rooted_isomorphism_of_readout_equality
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

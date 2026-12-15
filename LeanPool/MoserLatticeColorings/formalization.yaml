@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Geometric Four-Colorings of the Moser Lattice and Ring
+  description: Formalizes the two explicit parity colorings from Dúcz's 2026 note
+    on the Moser lattice. The development derives the exact quadratic norm formula,
+    proves that the integer-coordinate embedding is faithful, proves both colorings
+    proper and geometric on the entire lattice, and descends them through localization
+    by powers of three to the Moser ring. As a structural corollary, every unit-distance
+    graph realized entirely in the Moser ring is four-colorable. The uniqueness classification
+    of geometric four-colorings and the chromatic number of the full Euclidean plane
+    are not claimed.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+sources:
+- title: A note on geometric colorings of the Moser lattice
+  id: https://arxiv.org/abs/2606.12325
+  relationship: formalizes
+  authors:
+  - Ákos Dúcz
+related_formalizations:
+- name: lyfar/moser-lattice-colorings-lean
+  id: https://github.com/lyfar/moser-lattice-colorings-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.MoserLatticeColorings.MoserRing.both_colorings_are_geometric
+  - declaration: LeanPool.MoserLatticeColorings.MoserRing.graph_colorable_four_of_moserRing_realization
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

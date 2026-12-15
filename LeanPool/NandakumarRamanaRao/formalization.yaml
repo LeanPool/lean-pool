@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Equal-area and equal-perimeter convex partitions
+  description: Formalizes the Akopyan–Avvakumov–Karasev theorem that every planar
+    convex body can be partitioned into any prescribed positive number of convex pieces
+    with equal area and equal perimeter. Area is Lebesgue measure and perimeter is
+    Hausdorff measure of the boundary.
+  authors:
+  - Arseniy Akopyan
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52A10
+  - 55M20
+sources:
+- title: Equal-area and equal-perimeter convex partitions
+  id: https://github.com/akopjan/nrr-aak
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: akopjan/nrr-aak
+  id: https://github.com/akopjan/nrr-aak
+  relationship: adapts
+  note: 'Source revision recorded on import: 9e57be63320f29cbb8d2da7c4a8ad6afdef681eb.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HumanVerification.equalAreaEqualPerimeterPartition
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -10,14 +10,17 @@ data records the subgroup, normality, finite index, and the two quotient
 identifications used in Proposition 4.8. It does not encode the conclusion
 as an implication field.
 -/
-import LeanPool.ConnesRigidity.Core
+module
+
+public import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.FiniteIndex
+public import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.NormalFixed
 import LeanPool.ConnesRigidity.Porting.CoreTransfer
-import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.FiniteIndex
-import LeanPool.ConnesRigidity.Foundation.OperatorAlgebra.NormalFixed
 
 /-!
 The property t transfer component of the Connes rigidity formalization.
 -/
+
+@[expose] public section
 
 namespace Connes
 
@@ -184,7 +187,7 @@ theorem normalFixedQuotient_hasAlmostInvariantUnitVectors
       add_lt_add_of_le_of_lt hpupper hzbound
     have hsum' : ‖p‖ + ‖z‖ < 1 := by
       convert hsum using 1
-      all_goals ring
+      ring
     exact (not_lt_of_ge htriangle) hsum'
   have halpha_kappa : α / κ ≤ 1 / 4 := by
     apply (div_le_iff₀ hκ).2
@@ -259,7 +262,7 @@ theorem normalFixedQuotient_hasAlmostInvariantUnitVectors
         ‖((‖(p : K)‖ : ℂ)⁻¹)‖ = (‖(p : K)‖ : ℝ)⁻¹ := by
       simp [norm_inv, Complex.norm_real]
     rw [hscalar]
-    simpa only [Submodule.coe_norm, div_eq_mul_inv, mul_comm] using hfrac
+    simpa only [← Submodule.norm_coe, div_eq_mul_inv, mul_comm] using hfrac
   have hrep :
       ((normalFixedQuotientRepresentation N π (QuotientGroup.mk' N g) :
         normalFixedSubmodule N π →L[ℂ] normalFixedSubmodule N π) η : K) =

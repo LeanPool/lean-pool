@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Chabauty–Coleman bounds for odd-degree hyperelliptic curves
+  description: Proves the rank-sensitive Chabauty–Coleman point-count bound for monic
+    odd-degree hyperelliptic curves over the rationals and number fields at primes
+    of squarefree reduction. The Jacobian group is the ideal class group of the affine
+    coordinate ring; its identification with an algebraic Jacobian variety is outside
+    this formalization. Includes Mumford representatives, reduction of divisor classes,
+    multivariable formal groups, p-adic logarithms, and residue-disk zero counts.
+    Independent upstream archive results are omitted.
+  authors:
+  - Michael Stoll
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11G30
+  - 14G05
+  - 14H25
+sources:
+- title: Independence of rational points on twists of a given curve
+  id: https://doi.org/10.1112/S0010437X06002168
+  relationship: formalizes
+related_formalizations:
+- name: MichaelStollBayreuth/HyperellipticCurves
+  id: https://github.com/MichaelStollBayreuth/HyperellipticCurves
+  relationship: adapts
+  note: 'Source revision recorded on import: a541f7182de678e07edcccc7a307c777cecfc8fe.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ChabautyColeman.main_affine_rat_of_rank_le
+  - declaration: ChabautyColeman.NumberFieldBase.main_affine_numberField
+  - declaration: ChabautyColeman.NumberFieldBase.ratPoints_finite_numberField
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

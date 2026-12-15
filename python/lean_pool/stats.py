@@ -24,7 +24,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-import yaml
+from lean_pool.registry import load_document
 
 BEGIN_MARKER = "<!-- BEGIN STATS -->"
 END_MARKER = "<!-- END STATS -->"
@@ -47,7 +47,6 @@ class Stats:
 
     projects: int
     lines_of_lean: int
-    open_challenges: int = 0
 
 
 def count_projects(projects_yml_path: Path) -> int:
@@ -60,9 +59,12 @@ def count_projects(projects_yml_path: Path) -> int:
         The length of the top-level ``projects`` list, or ``0`` if the
         file is missing, malformed, or has no ``projects`` key.
     """
-    if not projects_yml_path.is_file():
+    if (
+        not projects_yml_path.is_file()
+        and not (projects_yml_path.parent / "projects").is_dir()
+    ):
         return 0
-    data = yaml.safe_load(projects_yml_path.read_text()) or {}
+    data = load_document(projects_yml_path)
     if not isinstance(data, dict):
         return 0
     projects = data.get("projects") or []
@@ -98,37 +100,11 @@ def count_lean_loc(pool_dir: Path) -> int:
     return total
 
 
-def count_open_challenges(challenges_yml_path: Path) -> int:
-    """Return the number of unsolved challenges on the board.
-
-    Args:
-        challenges_yml_path: Path to ``Challenge/challenges.yml``.
-
-    Returns:
-        How many registered challenges have ``status: open``, or ``0`` if
-        the file is missing, malformed, or has no ``challenges`` key.
-    """
-    if not challenges_yml_path.is_file():
-        return 0
-    data = yaml.safe_load(challenges_yml_path.read_text()) or {}
-    if not isinstance(data, dict):
-        return 0
-    challenges = data.get("challenges") or []
-    if not isinstance(challenges, list):
-        return 0
-    return sum(
-        1
-        for challenge in challenges
-        if isinstance(challenge, dict) and challenge.get("status") == "open"
-    )
-
-
 def collect_stats(root: Path) -> Stats:
     """Gather all README statistics for the checkout at ``root``."""
     return Stats(
         projects=count_projects(root / "LeanPool" / "projects.yml"),
         lines_of_lean=count_lean_loc(root / "LeanPool"),
-        open_challenges=count_open_challenges(root / "Challenge" / "challenges.yml"),
     )
 
 
@@ -138,9 +114,6 @@ def render_stats(stats: Stats) -> str:
         f"**{stats.projects}** formalization projects",
         f"**{stats.lines_of_lean:,}** lines of Lean",
     ]
-    # An empty board says nothing worth a README line; omit it entirely.
-    if stats.open_challenges:
-        parts.append(f"**{stats.open_challenges}** open challenges")
     return " · ".join(parts)
 
 

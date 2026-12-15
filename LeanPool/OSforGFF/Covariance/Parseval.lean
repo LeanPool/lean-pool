@@ -3,9 +3,13 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
+public import LeanPool.OSforGFF.Covariance.Momentum
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import LeanPool.OSforGFF.General.FourierTransforms
-import LeanPool.OSforGFF.Covariance.Momentum
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 /-!
 # Parseval Identity for Covariance
@@ -48,6 +52,8 @@ where:
 - Multiple integrability conditions need verification
 - Fubini requires showing the triple integral is absolutely convergent
 -/
+
+@[expose] public section
 
 section ParsevalCovariance
 
@@ -719,7 +725,7 @@ theorem parseval_covariance_schwartz_correct (m : ℝ) [Fact (0 < m)] (f : TestF
       have h_exp_le_one : Real.exp (-α * (2 * Real.pi)^2 * ‖k‖^2) ≤ 1 := by
         rw [Real.exp_le_one_iff]
         have : 0 ≤ α * (2 * Real.pi)^2 * ‖k‖^2 := by positivity
-        linarith
+        linarith only [this]
       have h_prop_nonneg := freePropagatorMomentum_mathlib_nonneg m Fact.out k
       calc Real.exp (-α * (2 * Real.pi)^2 * ‖k‖^2) * ‖(SchwartzMap.fourierTransformCLM ℂ f) k‖^2 *
             freePropagatorMomentumMathlib m k

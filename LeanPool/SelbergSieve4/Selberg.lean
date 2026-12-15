@@ -3,11 +3,23 @@ Copyright (c) 2026 Arend Mellendijk. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Arend Mellendijk
 -/
-import LeanPool.SelbergSieve4.SieveLemmas
+module
+
+public import LeanPool.SelbergSieve4.SieveLemmas
+import LeanPool.SelbergSieve4.AuxResults
+import LeanPool.SelbergSieve4.Tactic.AesopDiv
+import LeanPool.SelbergSieve4.Tactic.AesopInit
+import Mathlib.Algebra.Order.Antidiag.Nat
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.SelbergSieve4.Selberg
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -140,7 +152,7 @@ lemma sum_mul_subst (k n : ℕ) {f : ℕ → ℝ} (h : ∀ l, l ∣ n → ¬ k �
     rw [sum_eq_single (l/k)]
     · rw[ite_eq_left]; rw [Nat.mul_div_cancel' hkl]
     · intro m hmn hmlk
-      apply ite_eq_right; revert hmlk; contrapose!; intro hlkm
+      apply ite_eq_right; revert hmlk; contrapose; intro hlkm
       rw [hlkm, mul_comm, Nat.mul_div_cancel]
       aesopDiv
     · contrapose!; intro _
@@ -421,7 +433,7 @@ theorem selberg_bound_muPlus (n : ℕ) (hn : n ∈ divisors P) :
     simp only [f]
     by_cases h : n = d1.lcm d2
     · rw [ite_eq_left h, ite_eq_left h]
-      apply mul_le_one₀ (s.selberg_bound_weights d1) (abs_nonneg <| γ d2)
+      exact (mul_le_of_le_one_left (abs_nonneg <| γ d2) (s.selberg_bound_weights d1)).trans
         (s.selberg_bound_weights d2)
     · rw [ite_eq_right h, ite_eq_right h]
   · rw [← Finset.sum_product']

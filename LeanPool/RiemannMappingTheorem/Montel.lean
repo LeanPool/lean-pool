@@ -3,15 +3,19 @@ Copyright (c) 2026 Vincent Beffara. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vincent Beffara
 -/
+module
+
+public import LeanPool.RiemannMappingTheorem.Spaces
 import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Covering.Besicovitch
 import Mathlib.Topology.UniformSpace.Ascoli
-import LeanPool.RiemannMappingTheorem.Spaces
-import LeanPool.RiemannMappingTheorem.Defs
-import LeanPool.RiemannMappingTheorem.Hurwitz
 
 /-!
 # LeanPool.RiemannMappingTheorem.Montel
 -/
+
+@[expose] public section
 
 open Set Function Metric UniformConvergence Complex
 
@@ -79,7 +83,8 @@ theorem isCompact_𝓑 (hU : IsOpen U) (hQ : ∀ K ∈ compacts U, IsCompact (Q 
       ∃ L, IsCompact L ∧ ∀ i : 𝓑 U Q, i.1 x ∈ L :=
     ⟨Q K, hQ K hK, fun f => f.2.2 K hK _hx⟩
   rw [isCompact_iff_compactSpace]
-  refine ArzelaAscoli.compactSpace_of_isClosedEmbedding (fun K hK => hK.2) ?_ l1 l2
+  refine ArzelaAscoli.compactSpace_of_isClosedEmbedding (𝔖 := compacts U)
+    (fun K hK => hK.2) ?_ l1 l2
   refine ⟨⟨by tauto, fun f g => Subtype.ext⟩, ?_⟩
   convert isClosed_𝓑 hU hQ using 1
   ext f

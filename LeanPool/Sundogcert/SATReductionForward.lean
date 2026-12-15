@@ -3,9 +3,10 @@ Copyright (c) 2026 Humiliati. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Humiliati
 -/
+module
 
-import LeanPool.Sundogcert.SATReductionIncidence
-import LeanPool.Sundogcert.ThreeDMReindex
+public import LeanPool.Sundogcert.SATReductionIncidence
+public import LeanPool.Sundogcert.ThreeDMReindex
 
 /-!
   Sundogcert/SATReductionForward.lean — MILESTONE 8 of the `3SAT ≤ 3DM` marathon: the FORWARD
@@ -52,7 +53,9 @@ import LeanPool.Sundogcert.ThreeDMReindex
   Axiom-clean (no `native_decide`, no `decide`).  Expect `[propext, Classical.choice, Quot.sound]`.
 -/
 
-open Sundog.SATReduction Sundog.SATNPHard Sundog.VarWheel
+@[expose] public section
+
+open Sundog.SATReduction Sundog.SATNPHard
 open Sundog.SATReductionIncidence Sundog.ThreeDMReindex
 
 namespace Sundog.SATReductionForward
@@ -377,7 +380,7 @@ theorem ynode_cover (φ : Formula n m)
       · rintro (h | h) <;>
           (rcases hwheel_form ij with hf | hf <;>
             (rw [hf] at h; simp only [negT, posT, Sum.inl.injEq, Sum.inr.injEq,
-              Prod.mk.injEq, reduceCtorEq] at h <;> try exact Prod.ext h.1 h.2))
+              Prod.mk.injEq, reduceCtorEq] at h)) <;> exact Prod.ext h.1 h.2
       · rintro rfl
         rcases hwheel_form (i0, j0) with hf | hf <;> rw [hf]
         · right; rfl

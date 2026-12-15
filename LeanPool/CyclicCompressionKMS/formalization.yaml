@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Compact-group catalysis with exact catalyst return
+  description: Theorem 1 of the C126 v0.6 manuscript assumes a compact Lie group.
+    The pinned Lean development generalizes it to compact, locally connected Hausdorff
+    topological groups. The four declarations here omit the Hausdorff hypothesis and
+    use continuous finite-dimensional unitary actions and positive source dimension.
+    Identity-component stabilizer inclusion characterizes approximate reachability
+    with exact whole-catalyst return and exact reachability for positive-definite
+    targets. The results also give separable protocols with arbitrarily small correlations
+    and, for positive-definite exact targets, arbitrarily small mutual information.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20C30
+  - 81P47
+  - 22C05
+  - 81P17
+sources:
+- title: 'Residual symmetry under finite correlated catalysis: a compact Lie group
+    criterion and retained-memory bounds'
+  id: https://github.com/VanGogh7777/c126-lean/tree/9d9bed22a5c1632f279ea778eccb8a291abe9560
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: VanGogh7777/c126-lean
+  id: https://github.com/VanGogh7777/c126-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 9d9bed22a5c1632f279ea778eccb8a291abe9560.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C126Qualitative.approximate_reachable_iff
+  - declaration: C126Qualitative.positiveDefinite_exact_reachable_iff
+  - declaration: C126Qualitative.approximate_separable_small_correlation
+  - declaration: C126Qualitative.positiveDefinite_exact_separable_small_information
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

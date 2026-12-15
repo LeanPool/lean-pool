@@ -1,0 +1,49 @@
+slug: generalized-riemann-hypothesis
+title: The Riemann hypothesis and GRH for Dirichlet L-functions
+summary: >
+  The compact edition of the Alpöge–Claude proof gives an unconditional proof of
+  the Riemann hypothesis in Mathlib's formulation and establishes that every zero
+  of every Dirichlet L-function in the open critical strip lies on the critical
+  line. The argument proves nonvanishing to the right of the critical line and
+  applies the functional equation. The nonvanishing theorem covers all positive
+  moduli and both primitive and imprimitive characters, with the pole of the
+  principal character at one excepted.
+branch: analytic number theory
+entry_module: LeanPool.GeneralizedRiemannHypothesis
+authors:
+- Levent Alpöge
+- Luke Sernau
+- Anthropic contributors
+source:
+  url: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact
+  github_repo: lsernau/grh-lean
+  commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- GRH.riemannHypothesis
+- GRH.riemannZeta_eq_zero_re
+- GRH.LFunction_ne_zero_of_half_lt_re
+- GRH.LFunction_eq_zero_re
+- GRH.LFunction_eq_zero_re_of_isPrimitive
+main_results:
+- declaration: GRH.riemannHypothesis
+  informal: Mathlib's proposition expressing the Riemann hypothesis holds.
+- declaration: GRH.riemannZeta_eq_zero_re
+  informal: Every zero of the Riemann zeta function besides the negative even integers and the point one has real part one half.
+- declaration: GRH.LFunction_ne_zero_of_half_lt_re
+  informal: Every Dirichlet L-function is nonzero in the open half-plane to the right of the critical line, except for the pole of a principal character.
+- declaration: GRH.LFunction_eq_zero_re
+  informal: For every Dirichlet character of positive modulus, every zero of its L-function in the open critical strip has real part one half.
+- declaration: GRH.LFunction_eq_zero_re_of_isPrimitive
+  informal: The critical-line statement holds for the L-function of every primitive Dirichlet character.
+tags:
+- number-theory
+- riemann-hypothesis
+- dirichlet-l-functions
+- automorphic-forms
+msc:
+- 11M26
+- 11M20
+- 11F27

@@ -3,7 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteCellwiseExtension
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteCellwiseExtension
+import LeanPool.ClassificationOfSurfaces.Moise.PLApproximation
 
 /-!
 # Quantitative locally finite PL approximation
@@ -12,6 +15,8 @@ This file records the facewise metric control used in Moise Chapter 6, Theorem 3
 deliberately pointwise: on a noncompact open complex no uniform positive tolerance exists, but a
 strongly positive tolerance has a positive lower bound on every compact face.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -98,7 +103,7 @@ def FaceVertexThickeningsSeparated (G : K.PlaneGraphRealization)
 
 /-- The relatively locally finite set of all vertex images not belonging to one face, made
 ambiently closed by adjoining the complement of the perturbation region. -/
-def outsideVertexImages (G : K.PlaneGraphRealization) (f : K.Face) : Set Plane :=
+noncomputable def outsideVertexImages (G : K.PlaneGraphRealization) (f : K.Face) : Set Plane :=
   (⋃ v : {v : K.Vertex // v ∉ K.faceVertices f}, G.vertexImageCarrier v.1) ∪
     G.regionᶜ
 

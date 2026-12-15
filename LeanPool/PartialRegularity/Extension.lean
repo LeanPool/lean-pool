@@ -3,28 +3,24 @@ Copyright (c) 2026 Evan Chen, Kenny Lau, Seewoo Lee, Ken Ono, Jujian Zhang. All 
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evan Chen, Kenny Lau, Seewoo Lee, Ken Ono, Jujian Zhang
 -/
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.Bernoulli
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
 import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.Bernoulli
+import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-import Mathlib.NumberTheory.LSeries.Nonvanishing
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
 /-! # Irregular primes and Bernoulli numbers (extension)
 
 This file proves a variant of the main result with an explicit constant: the count
 of odd primes `p ≤ X` that are not `M_α(p)`-regular is bounded by `10 · X / (log X)^(2α)`. -/
+
+@[expose] public section
 
 namespace LeanPool.PartialRegularity.Extension
 
@@ -118,8 +114,9 @@ lemma card_A_k_bound (α : ℝ) (X : ℕ) (k : ℕ) (hk : 1 ≤ k) :
       ArithmeticFunction.cardDistinctFactors (bernoulli (2 * k)).num.natAbs := by
   have hle := Set.ncard_le_ncard (A_k_subset_primeFactors α X k hk) (Finset.finite_toSet _)
   rw [Set.ncard_coe_finset] at hle
-  rw [ArithmeticFunction.cardDistinctFactors_apply, ← List.card_toFinset
-      (bernoulli (2 * k)).num.natAbs.primeFactorsList, ← Nat.primeFactors.eq_1]
+  rw [ArithmeticFunction.cardDistinctFactors_eq_length_dedup_primeFactorsList,
+      ← List.card_toFinset (bernoulli (2 * k)).num.natAbs.primeFactorsList,
+      ← Nat.primeFactors.eq_1]
   exact Nat.cast_le.mpr hle
 
 lemma sorted_primes_get_ge (l : List ℕ) (hsort : l.SortedLT) (hge2 : ∀ x ∈ l, 2 ≤ x)
@@ -154,7 +151,7 @@ lemma factorial_le_prod_primes (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p) 
   rw [hprod_eq]
   calc ∏ i ∈ Finset.range l.length, (i + 2)
       = ∏ i : Fin l.length, (i.val + 2) := (Fin.prod_univ_eq_prod_range _ _).symm
-    _ ≤ ∏ i : Fin l.length, l.get i := Finset.prod_le_prod' fun i _ =>
+    _ ≤ ∏ i : Fin l.length, l.get i := Finset.prod_le_prod fun i _ =>
         sorted_primes_get_ge l hl_sorted hl_ge2 i
 
 lemma primeFactors_factorial_le_1 (n : ℕ) (hn : 0 < n) :

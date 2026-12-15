@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Grothendieck's theorem for Bessel sequences
+  description: Every Bessel sequence with bound one in a complex Hilbert space has
+    its Gram kernel represented by correlations of measurable functions bounded by
+    one on the unit interval. The proof includes real and complex finite matrix decompositions,
+    a Ball--Prodromou argument, and a countable moment-measure construction followed
+    by standard Borel realization.
+  authors:
+  - Lukas Liehr
+  - Mitchell A. Taylor
+  - Peiyang Yu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46B15
+  - 46B25
+  - 46C05
+sources:
+- title: Grothendieck's theorem for Bessel sequences
+  id: https://arxiv.org/abs/2608.12280
+  relationship: formalizes
+  authors:
+  - Lukas Liehr
+  - Mitchell A. Taylor
+  - Peiyang Yu
+related_formalizations:
+- name: lukasliehr/GrothendieckBessel
+  id: https://github.com/lukasliehr/GrothendieckBessel
+  relationship: adapts
+  note: 'Source revision recorded on import: f1ad1c7680bce2b1ab4218a02bddd694fb57062a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GrothendieckBessel.main
+  - declaration: GrothendieckBessel.countable_unit_interval_realization
+  - declaration: OlevskiiGram.hasRealConvexDecomposition
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

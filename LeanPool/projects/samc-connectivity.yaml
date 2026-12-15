@@ -1,0 +1,44 @@
+slug: samc-connectivity
+title: Finite-swap connectivity of fully packed polymer configurations
+summary: >-
+  Proves that legal endpoint swaps connect fully packed states with a fixed
+  positive number of paths on a finite connected bipartite graph admitting a
+  spanning two-factor with long cycles. Develops graph lemmas for completion,
+  gap transport, edge replacement, and maximal neighborhoods.
+branch: Graph reconfiguration
+entry_module: LeanPool.Samc
+authors:
+  - Jason Cantarella
+  - Seth Nelson
+source:
+  title: Ergodicity of the SAMC Sampler for Fully Packed Chain-Ring Polymer Melts
+  arxiv: "2612.17966"
+  url: https://github.com/designbynumbers/samc-lean/tree/9d483f18ec6df1595962c852909d56b33903a0d9
+  github_repo: designbynumbers/samc-lean
+  commit: 9d483f18ec6df1595962c852909d56b33903a0d9
+  announcement_url: https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000013&version=1
+  announcement_date: '2026-12-11'
+license: MIT
+status: verified
+provenance: AI
+provenance_note: >-
+  The authors credit Claude Fable 5.2 for the initial Lean development and
+  OpenAI Codex for proof completion and repairs. Jason Cantarella directed
+  the work and reviewed the main statement and its definitions.
+main_declarations:
+  - Samc.thm_samc_connected
+main_results:
+  - declaration: Samc.thm_samc_connected
+    informal: >-
+      On a finite simple connected bipartite graph with a spanning two-factor
+      whose cycles have length greater than twice the positive path count,
+      any two fully packed configurations with that path count are joined by
+      a finite sequence of legal endpoint edge swaps.
+    source_ref: Cantarella and Nelson, arXiv:2612.17966, Theorem 1.1.
+tags:
+  - graph reconfiguration
+  - polymer models
+  - graph factors
+msc:
+  - '05C38'
+  - '05C70'

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: One-generated (1518 + 3862)-magmas are trivial or the Z/3 shift
+  description: 'Proves, in core Lean, a classification conjectured by Terence Tao
+    in the Equational Theories Project: in every magma satisfying ETP laws 1518 (x
+    = (y ◇ y) ◇ (x ◇ (y ◇ x))) and 3862 (x ◇ x = (x ◇ (x ◇ x)) ◇ x), the set {x, S
+    x, S (S x)} with S x = x ◇ x is closed, carries the table u ◇ v = S v, and satisfies
+    S (S (S x)) = x, so every one-generated such magma is the trivial magma or the
+    three-element cyclic shift x ◇ y = y + 1. No finiteness is assumed. Tao stated
+    the conjecture for 1518 with all four of laws 47, 614, 817 and 3862; Bolan observed
+    that 1518 and 3862 already imply the other three, so the hypotheses here are equivalent
+    to his. The project also checks by kernel evaluation two finite magmas that satisfy
+    1518 and violate all four targets (15 and 39 elements), members of an explicit
+    family of extensions of the shift; the 15-element example uses the square root
+    2 of −1 in F_5. The ETP countermodel Refutation939 corresponds to the conjugate
+    member using the square root 3. The general family is not formalized.'
+  authors:
+  - Carlo Perassi
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20N02
+  - 08B05
+  - 03C05
+  - 68V20
+sources:
+- title: Equational Theories Project, law numbering and the 1518 conjecture on the
+    Lean Zulip
+  id: https://arxiv.org/abs/2512.07087
+  relationship: formalizes
+related_formalizations:
+- name: carlok/magma-1518-obstruction-lean
+  id: https://github.com/carlok/magma-1518-obstruction-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: eb2bbde8c137570d0e281a237187f5323a1b0a2d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Magma1518.table
+  - declaration: Magma1518.cube
+  - declaration: Magma1518.words_in_T
+  - declaration: Magma1518.one_or_three
+  - declaration: Magma1518.family_members
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

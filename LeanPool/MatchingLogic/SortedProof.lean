@@ -43,13 +43,22 @@ DESIGN RULINGS:
 
 Statements pinned before any proof was attempted.
 -/
-import LeanPool.MatchingLogic.Sorted
-import LeanPool.MatchingLogic.ProofSystem  -- for PForm and PForm.Taut
+module
+
+public import LeanPool.MatchingLogic.Sorted
+public import LeanPool.MatchingLogic.ProofSystem  -- for PForm and PForm.Taut
 import LeanPool.MatchingLogic.EntryPoints
+import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Data.Set.Lattice.Order
 
 /-!
 # MatchingLogic.SortedProof
 -/
+
+@[expose] public section
 
 -- `PForm` lives in ProofSystem.lean. Without this import, `autoImplicit` turns
 -- every mention of it into a fresh type VARIABLE and the file still elaborates
@@ -282,16 +291,11 @@ theorem Γ3_not_derives_φ3 (hS : MSoundness S3 Var) (x y : Var) (hxy : x ≠ y)
     rw [htotal]
     trivial
   have hfalse' :
-      ((∀ f : Fin 1 → Bool,
-          f 0 = false → ∃ g : Fin 1 → Bool, g 0 = false) ∧
-          (∀ f : Fin 1 → Bool, f 0 = false → f 0 = true) ∧
-            ∀ f : Fin 1 → Bool,
-              f 0 = true → f 0 = false → ∃ g : Fin 1 → Bool, g 0 = false) ∧
-        (∀ f : Fin 1 → Bool,
-          f 0 = true → f 0 = false → ∃ g : Fin 1 → Bool, g 0 = false) ∧
-          ∀ f : Fin 1 → Bool, f 0 = true := by
+      ((∀ f : Fin 1 → Bool, f 0 = false → f 0 = true) ∨
+        ∃ f : Fin 1 → Bool, f 0 = false) ∧
+      ∀ f : Fin 1 → Bool, f 0 = false → f 0 = true := by
     simpa [mdenote, MModel.app, mupdate, M, hxy] using hfalse
-  have hcontra := hfalse'.2.2 (fun _ => false)
+  have hcontra := hfalse'.2 (fun _ => false) rfl
   exact Bool.noConfusion hcontra
 
 /-- **Corollary 31**, at the Proposition 30 data.

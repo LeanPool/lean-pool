@@ -1,0 +1,920 @@
+/-
+Copyright (c) 2026 Moritz Firsching. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Moritz Firsching
+-/
+
+module
+
+import LeanPool.Zeta5Irrational.Table.ArctangentCertificate
+import LeanPool.Zeta5Irrational.Table.RationalLogCertificate
+import LeanPool.Zeta5Irrational.Table.RationalSeries
+import LeanPool.Zeta5Irrational.Table.LowerCertificate
+
+public import LeanPool.Zeta5Irrational.Energy
+import LeanPool.Zeta5Irrational.Certificates
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum.Ineq
+import Mathlib.Tactic.NormNum.Inv
+import Mathlib.Tactic.NormNum.Pow
+
+/-! # V05: certified bounds for the zeta(5) proof -/
+
+@[expose] public section
+
+open Finset
+
+namespace Zeta5Irrational
+
+open scoped ArctangentCertificates LogarithmCertificates
+
+lemma V_61 :
+    ((283579045197899142671 / 10000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(33700238312826287098913 / 10000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((1695989910328919 / 10000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (1680003860151625494353 / 10000000000000000000000 : ℝ)) -
+              6 * (4163649465840225933501 / 10000000000000000000000 : ℝ)))) ≤
+      Vfield (9204421683 / 320000000000 : ℝ) := by
+  have hL1 :
+    (283579045197899142671 / 10000000000000000000000 : ℝ) ≤
+      Real.log (329204421683 / 320000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (329204421683 / 320000000000 : ℚ))
+        (L := (283579045197899142671 / 10000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (11004421683 / 320000000000 : ℝ) ≤
+      (-(33700238312826287098913 / 10000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (11004421683 / 320000000000 : ℚ))
+        (r' := (11004421683 / 10000000000 : ℚ))
+        (U := (-(33700238312826287098913 / 10000000000000000000000 : ℚ)))
+        (U' := (957120702173712901087 / 10000000000000000000000 : ℚ))
+        5 5 (by decide +kernel) (by constructor <;> norm_num)
+  have hau123 :
+    Real.arctan (847994955164461 / 5000000000000000 : ℝ) ≤
+      (1680003860151625494353 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (847994955164461 / 5000000000000000 : ℚ))
+        (U := (1680003860151625494353 / 10000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (1680003860151625494353 / 10000000000000000000000 : ℝ)) ≤
+      Real.arctan (5000000000000000 / 847994955164461 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (5000000000000000 / 847994955164461 : ℝ) =
+              (847994955164461 / 5000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau123)
+  have hat2 :
+    Real.arctan (750000000000000 / 1695989910328919 : ℝ) ≤
+      (4163649465840225933501 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (750000000000000 / 1695989910328919 : ℚ))
+        (U := (4163649465840225933501 / 10000000000000000000000 : ℚ))
+        10 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (9204421683 / 320000000000 : ℚ))
+      (lo := (1695989910328919 / 10000000000000000 : ℚ))
+      (hi := (847994955164461 / 5000000000000000 : ℚ))
+      (s := (1695989910328919 / 10000000000000000 : ℚ))
+      (r₁ := (329204421683 / 320000000000 : ℚ))
+      (r₂ := (11004421683 / 320000000000 : ℚ))
+      (z₁ := (5000000000000000 / 847994955164461 : ℚ))
+      (z₂ := (750000000000000 / 1695989910328919 : ℚ))
+      (L := (283579045197899142671 / 10000000000000000000000 : ℚ))
+      (U := (-(33700238312826287098913 / 10000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_62 :
+    ((28603609146785446397 / 1000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(6725398807852979702343 / 2000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((851713285760769 / 5000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (42180792698504378977 / 250000000000000000000 : ℝ)) -
+              6 * (2073744912138374589189 / 5000000000000000000000 : ℝ)))) ≤
+      Vfield (928531867061 / 32000000000000 : ℝ) := by
+  have hL1 :
+    (28603609146785446397 / 1000000000000000000000 : ℝ) ≤
+      Real.log (32928531867061 / 32000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (32928531867061 / 32000000000000 : ℚ))
+        (L := (28603609146785446397 / 1000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (1108531867061 / 32000000000000 : ℝ) ≤
+      (-(6725398807852979702343 / 2000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (1108531867061 / 32000000000000 : ℚ))
+        (r' := (1108531867061 / 1000000000000 : ℚ))
+        (U := (-(6725398807852979702343 / 2000000000000000000000 : ℚ)))
+        (U' := (206072995147020297657 / 2000000000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau124 :
+    Real.arctan (1703426571521541 / 10000000000000000 : ℝ) ≤
+      (42180792698504378977 / 250000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (1703426571521541 / 10000000000000000 : ℚ))
+        (U := (42180792698504378977 / 250000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (42180792698504378977 / 250000000000000000000 : ℝ)) ≤
+      Real.arctan (10000000000000000 / 1703426571521541 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (10000000000000000 / 1703426571521541 : ℝ) =
+              (1703426571521541 / 10000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau124)
+  have hat2 :
+    Real.arctan (125000000000000 / 283904428586923 : ℝ) ≤
+      (2073744912138374589189 / 5000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (125000000000000 / 283904428586923 : ℚ))
+        (U := (2073744912138374589189 / 5000000000000000000000 : ℚ))
+        10 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (928531867061 / 32000000000000 : ℚ))
+      (lo := (851713285760769 / 5000000000000000 : ℚ))
+      (hi := (1703426571521541 / 10000000000000000 : ℚ))
+      (s := (851713285760769 / 5000000000000000 : ℚ))
+      (r₁ := (32928531867061 / 32000000000000 : ℚ))
+      (r₂ := (1108531867061 / 32000000000000 : ℚ))
+      (z₁ := (10000000000000000 / 1703426571521541 : ℚ))
+      (z₂ := (125000000000000 / 283904428586923 : ℚ))
+      (L := (28603609146785446397 / 1000000000000000000000 : ℚ))
+      (U := (-(6725398807852979702343 / 2000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_63 :
+    ((2307940273427734419 / 80000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(33554282339629042240773 / 10000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((1710830907247629 / 10000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (847213185079392045819 / 5000000000000000000000 : ℝ)) -
+              6 * (2065758707467686423337 / 5000000000000000000000 : ℝ)))) ≤
+      Vfield (468310782911 / 16000000000000 : ℝ) := by
+  have hL1 :
+    (2307940273427734419 / 80000000000000000000 : ℝ) ≤
+      Real.log (16468310782911 / 16000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (16468310782911 / 16000000000000 : ℚ))
+        (L := (2307940273427734419 / 80000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (558310782911 / 16000000000000 : ℝ) ≤
+      (-(33554282339629042240773 / 10000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (558310782911 / 16000000000000 : ℚ))
+        (r' := (558310782911 / 500000000000 : ℚ))
+        (U := (-(33554282339629042240773 / 10000000000000000000000 : ℚ)))
+        (U' := (1103076675370957759227 / 10000000000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau125 :
+    Real.arctan (106926931702977 / 625000000000000 : ℝ) ≤
+      (847213185079392045819 / 5000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (106926931702977 / 625000000000000 : ℚ))
+        (U := (847213185079392045819 / 5000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (847213185079392045819 / 5000000000000000000000 : ℝ)) ≤
+      Real.arctan (625000000000000 / 106926931702977 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (625000000000000 / 106926931702977 : ℝ) =
+              (106926931702977 / 625000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau125)
+  have hat2 :
+    Real.arctan (250000000000000 / 570276969082543 : ℝ) ≤
+      (2065758707467686423337 / 5000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (250000000000000 / 570276969082543 : ℚ))
+        (U := (2065758707467686423337 / 5000000000000000000000 : ℚ))
+        10 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (468310782911 / 16000000000000 : ℚ))
+      (lo := (1710830907247629 / 10000000000000000 : ℚ))
+      (hi := (106926931702977 / 625000000000000 : ℚ))
+      (s := (1710830907247629 / 10000000000000000 : ℚ))
+      (r₁ := (16468310782911 / 16000000000000 : ℚ))
+      (r₂ := (558310782911 / 16000000000000 : ℚ))
+      (z₁ := (625000000000000 / 106926931702977 : ℚ))
+      (z₂ := (250000000000000 / 570276969082543 : ℚ))
+      (L := (2307940273427734419 / 80000000000000000000 : ℚ))
+      (U := (-(33554282339629042240773 / 10000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_64 :
+    ((290948373626185129557 / 10000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(418526194061101859357 / 125000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((429550833853069 / 2500000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (1701588269078549890509 / 10000000000000000000000 : ℝ)) -
+              6 * (2057864319825470333217 / 5000000000000000000000 : ℝ)))) ≤
+      Vfield (944711264583 / 32000000000000 : ℝ) := by
+  have hL1 :
+    (290948373626185129557 / 10000000000000000000000 : ℝ) ≤
+      Real.log (32944711264583 / 32000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (32944711264583 / 32000000000000 : ℚ))
+        (L := (290948373626185129557 / 10000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (1124711264583 / 32000000000000 : ℝ) ≤
+      (-(418526194061101859357 / 125000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (1124711264583 / 32000000000000 : ℚ))
+        (r' := (1124711264583 / 1000000000000 : ℚ))
+        (U := (-(418526194061101859357 / 125000000000000000000 : ℚ)))
+        (U' := (14690793626398140643 / 125000000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau126 :
+    Real.arctan (1718203335412279 / 10000000000000000 : ℝ) ≤
+      (1701588269078549890509 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (1718203335412279 / 10000000000000000 : ℚ))
+        (U := (1701588269078549890509 / 10000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (1701588269078549890509 / 10000000000000000000000 : ℝ)) ≤
+      Real.arctan (10000000000000000 / 1718203335412279 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (10000000000000000 / 1718203335412279 : ℝ) =
+              (1718203335412279 / 10000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau126)
+  have hat2 :
+    Real.arctan (187500000000000 / 429550833853069 : ℝ) ≤
+      (2057864319825470333217 / 5000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (187500000000000 / 429550833853069 : ℚ))
+        (U := (2057864319825470333217 / 5000000000000000000000 : ℚ))
+        10 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (944711264583 / 32000000000000 : ℚ))
+      (lo := (429550833853069 / 2500000000000000 : ℚ))
+      (hi := (1718203335412279 / 10000000000000000 : ℚ))
+      (s := (429550833853069 / 2500000000000000 : ℚ))
+      (r₁ := (32944711264583 / 32000000000000 : ℚ))
+      (r₂ := (1124711264583 / 32000000000000 : ℚ))
+      (z₁ := (10000000000000000 / 1718203335412279 : ℚ))
+      (z₂ := (187500000000000 / 429550833853069 : ℚ))
+      (L := (290948373626185129557 / 10000000000000000000000 : ℚ))
+      (U := (-(418526194061101859357 / 125000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_65 :
+    ((293403610107240061481 / 10000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(3341042607133438815809 / 1000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((1725544264992931 / 10000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (1708717817988970253053 / 10000000000000000000000 : ℝ)) -
+              6 * (4100119996605776193839 / 10000000000000000000000 : ℝ)))) ≤
+      Vfield (59550060209 / 2000000000000 : ℝ) := by
+  have hL1 :
+    (293403610107240061481 / 10000000000000000000000 : ℝ) ≤
+      Real.log (2059550060209 / 2000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (2059550060209 / 2000000000000 : ℚ))
+        (L := (293403610107240061481 / 10000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (70800060209 / 2000000000000 : ℝ) ≤
+      (-(3341042607133438815809 / 1000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (70800060209 / 2000000000000 : ℚ))
+        (r' := (70800060209 / 62500000000 : ℚ))
+        (U := (-(3341042607133438815809 / 1000000000000000000000 : ℚ)))
+        (U' := (124693294366561184191 / 1000000000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau127 :
+    Real.arctan (862772132496467 / 5000000000000000 : ℝ) ≤
+      (1708717817988970253053 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (862772132496467 / 5000000000000000 : ℚ))
+        (U := (1708717817988970253053 / 10000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (1708717817988970253053 / 10000000000000000000000 : ℝ)) ≤
+      Real.arctan (5000000000000000 / 862772132496467 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (5000000000000000 / 862772132496467 : ℝ) =
+              (862772132496467 / 5000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau127)
+  have hat2 :
+    Real.arctan (750000000000000 / 1725544264992931 : ℝ) ≤
+      (4100119996605776193839 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (750000000000000 / 1725544264992931 : ℚ))
+        (U := (4100119996605776193839 / 10000000000000000000000 : ℚ))
+        10 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (59550060209 / 2000000000000 : ℚ))
+      (lo := (1725544264992931 / 10000000000000000 : ℚ))
+      (hi := (862772132496467 / 5000000000000000 : ℚ))
+      (s := (1725544264992931 / 10000000000000000 : ℚ))
+      (r₁ := (2059550060209 / 2000000000000 : ℚ))
+      (r₂ := (70800060209 / 2000000000000 : ℚ))
+      (z₁ := (5000000000000000 / 862772132496467 : ℚ))
+      (z₂ := (750000000000000 / 1725544264992931 : ℚ))
+      (L := (293403610107240061481 / 10000000000000000000000 : ℚ))
+      (U := (-(3341042607133438815809 / 1000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_66 :
+    ((147929121958822036403 / 5000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(104185208174615246663 / 31250000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((433213524076041 / 2500000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (428953855365956309143 / 2500000000000000000000 : ℝ)) -
+              6 * (816937615405656711109 / 2000000000000000000000 : ℝ)))) ≤
+      Vfield (192178132421 / 6400000000000 : ℝ) := by
+  have hL1 :
+    (147929121958822036403 / 5000000000000000000000 : ℝ) ≤
+      Real.log (6592178132421 / 6400000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (6592178132421 / 6400000000000 : ℚ))
+        (L := (147929121958822036403 / 5000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (228178132421 / 6400000000000 : ℝ) ≤
+      (-(104185208174615246663 / 31250000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (228178132421 / 6400000000000 : ℚ))
+        (r' := (228178132421 / 200000000000 : ℚ))
+        (U := (-(104185208174615246663 / 31250000000000000000 : ℚ)))
+        (U' := (4119038747259753337 / 31250000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau128 :
+    Real.arctan (1732854096304167 / 10000000000000000 : ℝ) ≤
+      (428953855365956309143 / 2500000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (1732854096304167 / 10000000000000000 : ℚ))
+        (U := (428953855365956309143 / 2500000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (428953855365956309143 / 2500000000000000000000 : ℝ)) ≤
+      Real.arctan (10000000000000000 / 1732854096304167 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (10000000000000000 / 1732854096304167 : ℝ) =
+              (1732854096304167 / 10000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau128)
+  have hat2 :
+    Real.arctan (62500000000000 / 144404508025347 : ℝ) ≤
+      (816937615405656711109 / 2000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (62500000000000 / 144404508025347 : ℚ))
+        (U := (816937615405656711109 / 2000000000000000000000 : ℚ))
+        9 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (192178132421 / 6400000000000 : ℚ))
+      (lo := (433213524076041 / 2500000000000000 : ℚ))
+      (hi := (1732854096304167 / 10000000000000000 : ℚ))
+      (s := (433213524076041 / 2500000000000000 : ℚ))
+      (r₁ := (6592178132421 / 6400000000000 : ℚ))
+      (r₂ := (228178132421 / 6400000000000 : ℚ))
+      (z₁ := (10000000000000000 / 1732854096304167 : ℚ))
+      (z₂ := (62500000000000 / 144404508025347 : ℚ))
+      (L := (147929121958822036403 / 5000000000000000000000 : ℚ))
+      (U := (-(104185208174615246663 / 31250000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_67 :
+    ((9322258604787240969 / 312500000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(33268609951502147843163 / 10000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((1740133221252397 / 10000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (861440737808505226089 / 5000000000000000000000 : ℝ)) -
+              6 * (813885912405834617621 / 2000000000000000000000 : ℝ)))) ≤
+      Vfield (484490180433 / 16000000000000 : ℝ) := by
+  have hL1 :
+    (9322258604787240969 / 312500000000000000000 : ℝ) ≤
+      Real.log (16484490180433 / 16000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (16484490180433 / 16000000000000 : ℚ))
+        (L := (9322258604787240969 / 312500000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (574490180433 / 16000000000000 : ℝ) ≤
+      (-(33268609951502147843163 / 10000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (574490180433 / 16000000000000 : ℚ))
+        (r' := (574490180433 / 500000000000 : ℚ))
+        (U := (-(33268609951502147843163 / 10000000000000000000000 : ℚ)))
+        (U' := (1388749063497852156837 / 10000000000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau129 :
+    Real.arctan (4350333053131 / 25000000000000 : ℝ) ≤
+      (861440737808505226089 / 5000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (4350333053131 / 25000000000000 : ℚ))
+        (U := (861440737808505226089 / 5000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (861440737808505226089 / 5000000000000000000000 : ℝ)) ≤
+      Real.arctan (25000000000000 / 4350333053131 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (25000000000000 / 4350333053131 : ℝ) = (4350333053131 / 25000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau129)
+  have hat2 :
+    Real.arctan (750000000000000 / 1740133221252397 : ℝ) ≤
+      (813885912405834617621 / 2000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (750000000000000 / 1740133221252397 : ℚ))
+        (U := (813885912405834617621 / 2000000000000000000000 : ℚ))
+        9 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (484490180433 / 16000000000000 : ℚ))
+      (lo := (1740133221252397 / 10000000000000000 : ℚ))
+      (hi := (4350333053131 / 25000000000000 : ℚ))
+      (s := (1740133221252397 / 10000000000000000 : ℚ))
+      (r₁ := (16484490180433 / 16000000000000 : ℚ))
+      (r₂ := (574490180433 / 16000000000000 : ℚ))
+      (z₁ := (25000000000000 / 4350333053131 : ℚ))
+      (z₂ := (750000000000000 / 1740133221252397 : ℚ))
+      (L := (9322258604787240969 / 312500000000000000000 : ℚ))
+      (U := (-(33268609951502147843163 / 10000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_68 :
+    ((75191426177364952563 / 2500000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(33198449022893842451719 / 10000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((1747382023581097 / 10000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (1729916368348796967283 / 10000000000000000000000 : ℝ)) -
+              6 * (4054341219568550892639 / 10000000000000000000000 : ℝ)))) ≤
+      Vfield (977070059627 / 32000000000000 : ℝ) := by
+  have hL1 :
+    (75191426177364952563 / 2500000000000000000000 : ℝ) ≤
+      Real.log (32977070059627 / 32000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (32977070059627 / 32000000000000 : ℚ))
+        (L := (75191426177364952563 / 2500000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (1157070059627 / 32000000000000 : ℝ) ≤
+      (-(33198449022893842451719 / 10000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (1157070059627 / 32000000000000 : ℚ))
+        (r' := (1157070059627 / 1000000000000 : ℚ))
+        (U := (-(33198449022893842451719 / 10000000000000000000000 : ℚ)))
+        (U' := (1458909992106157548281 / 10000000000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau130 :
+    Real.arctan (17473820235811 / 100000000000000 : ℝ) ≤
+      (1729916368348796967283 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (17473820235811 / 100000000000000 : ℚ))
+        (U := (1729916368348796967283 / 10000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (1729916368348796967283 / 10000000000000000000000 : ℝ)) ≤
+      Real.arctan (100000000000000 / 17473820235811 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (100000000000000 / 17473820235811 : ℝ) =
+              (17473820235811 / 100000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau130)
+  have hat2 :
+    Real.arctan (750000000000000 / 1747382023581097 : ℝ) ≤
+      (4054341219568550892639 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (750000000000000 / 1747382023581097 : ℚ))
+        (U := (4054341219568550892639 / 10000000000000000000000 : ℚ))
+        9 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (977070059627 / 32000000000000 : ℚ))
+      (lo := (1747382023581097 / 10000000000000000 : ℚ))
+      (hi := (17473820235811 / 100000000000000 : ℚ))
+      (s := (1747382023581097 / 10000000000000000 : ℚ))
+      (r₁ := (32977070059627 / 32000000000000 : ℚ))
+      (r₂ := (1157070059627 / 32000000000000 : ℚ))
+      (z₁ := (100000000000000 / 17473820235811 : ℚ))
+      (z₂ := (750000000000000 / 1747382023581097 : ℚ))
+      (L := (75191426177364952563 / 2500000000000000000000 : ℚ))
+      (U := (-(33198449022893842451719 / 10000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_69 :
+    ((303218532281807704997 / 10000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(6625755384441007730879 / 2000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((43865021977671 / 250000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (1736920479582931750383 / 10000000000000000000000 : ℝ)) -
+              6 * (201970995077376040719 / 500000000000000000000 : ℝ)))) ≤
+      Vfield (246289939597 / 8000000000000 : ℝ) := by
+  have hL1 :
+    (303218532281807704997 / 10000000000000000000000 : ℝ) ≤
+      Real.log (8246289939597 / 8000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (8246289939597 / 8000000000000 : ℚ))
+        (L := (303218532281807704997 / 10000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (291289939597 / 8000000000000 : ℝ) ≤
+      (-(6625755384441007730879 / 2000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (291289939597 / 8000000000000 : ℚ))
+        (r' := (291289939597 / 250000000000 : ℚ))
+        (U := (-(6625755384441007730879 / 2000000000000000000000 : ℚ)))
+        (U' := (305716418558992269121 / 2000000000000000000000 : ℚ))
+        5 6 (by decide +kernel) (by constructor <;> norm_num)
+  have hau131 :
+    Real.arctan (1754600879106843 / 10000000000000000 : ℝ) ≤
+      (1736920479582931750383 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (1754600879106843 / 10000000000000000 : ℚ))
+        (U := (1736920479582931750383 / 10000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (1736920479582931750383 / 10000000000000000000000 : ℝ)) ≤
+      Real.arctan (10000000000000000 / 1754600879106843 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (10000000000000000 / 1754600879106843 : ℝ) =
+              (1754600879106843 / 10000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau131)
+  have hat2 :
+    Real.arctan (6250000000000 / 14621673992557 : ℝ) ≤
+      (201970995077376040719 / 500000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (6250000000000 / 14621673992557 : ℚ))
+        (U := (201970995077376040719 / 500000000000000000000 : ℚ))
+        9 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (246289939597 / 8000000000000 : ℚ))
+      (lo := (43865021977671 / 250000000000000 : ℚ))
+      (hi := (1754600879106843 / 10000000000000000 : ℚ))
+      (s := (43865021977671 / 250000000000000 : ℚ))
+      (r₁ := (8246289939597 / 8000000000000 : ℚ))
+      (r₂ := (291289939597 / 8000000000000 : ℚ))
+      (z₁ := (10000000000000000 / 1754600879106843 : ℚ))
+      (z₂ := (6250000000000 / 14621673992557 : ℚ))
+      (L := (303218532281807704997 / 10000000000000000000000 : ℚ))
+      (U := (-(6625755384441007730879 / 2000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_70 :
+    ((154061191627547000041 / 5000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(32990872286197016689579 / 10000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((442237553684297 / 2500000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (1750837838732508012519 / 10000000000000000000000 : ℝ)) -
+              6 * (501258268688367222693 / 1250000000000000000000 : ℝ)))) ≤
+      Vfield (100133915591 / 3200000000000 : ℝ) := by
+  have hL1 :
+    (154061191627547000041 / 5000000000000000000000 : ℝ) ≤
+      Real.log (3300133915591 / 3200000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (3300133915591 / 3200000000000 : ℚ))
+        (L := (154061191627547000041 / 5000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (118133915591 / 3200000000000 : ℝ) ≤
+      (-(32990872286197016689579 / 10000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (118133915591 / 3200000000000 : ℚ))
+        (r' := (118133915591 / 100000000000 : ℚ))
+        (U := (-(32990872286197016689579 / 10000000000000000000000 : ℚ)))
+        (U' := (1666486728802983310421 / 10000000000000000000000 : ℚ))
+        5 7 (by decide +kernel) (by constructor <;> norm_num)
+  have hau132 :
+    Real.arctan (1768950214737191 / 10000000000000000 : ℝ) ≤
+      (1750837838732508012519 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (1768950214737191 / 10000000000000000 : ℚ))
+        (U := (1750837838732508012519 / 10000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (1750837838732508012519 / 10000000000000000000000 : ℝ)) ≤
+      Real.arctan (10000000000000000 / 1768950214737191 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (10000000000000000 / 1768950214737191 : ℝ) =
+              (1768950214737191 / 10000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau132)
+  have hat2 :
+    Real.arctan (187500000000000 / 442237553684297 : ℝ) ≤
+      (501258268688367222693 / 1250000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (187500000000000 / 442237553684297 : ℚ))
+        (U := (501258268688367222693 / 1250000000000000000000 : ℚ))
+        9 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (100133915591 / 3200000000000 : ℚ))
+      (lo := (442237553684297 / 2500000000000000 : ℚ))
+      (hi := (1768950214737191 / 10000000000000000 : ℚ))
+      (s := (442237553684297 / 2500000000000000 : ℚ))
+      (r₁ := (3300133915591 / 3200000000000 : ℚ))
+      (r₂ := (118133915591 / 3200000000000 : ℚ))
+      (z₁ := (10000000000000000 / 1768950214737191 : ℚ))
+      (z₂ := (187500000000000 / 442237553684297 : ℚ))
+      (L := (154061191627547000041 / 5000000000000000000000 : ℚ))
+      (U := (-(32990872286197016689579 / 10000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_71 :
+    ((156511915315791689151 / 5000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(16427421789228452963099 / 5000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((1783184084573153 / 10000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (220579555174712374839 / 1250000000000000000000 : ℝ)) -
+              6 * (3981344696696963220873 / 10000000000000000000000 : ℝ)))) ≤
+      Vfield (127189819179 / 4000000000000 : ℝ) := by
+  have hL1 :
+    (156511915315791689151 / 5000000000000000000000 : ℝ) ≤
+      Real.log (4127189819179 / 4000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (4127189819179 / 4000000000000 : ℚ))
+        (L := (156511915315791689151 / 5000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (149689819179 / 4000000000000 : ℝ) ≤
+      (-(16427421789228452963099 / 5000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (149689819179 / 4000000000000 : ℚ))
+        (r' := (149689819179 / 125000000000 : ℚ))
+        (U := (-(16427421789228452963099 / 5000000000000000000000 : ℚ)))
+        (U' := (901257718271547036901 / 5000000000000000000000 : ℚ))
+        5 7 (by decide +kernel) (by constructor <;> norm_num)
+  have hau133 :
+    Real.arctan (445796021143289 / 2500000000000000 : ℝ) ≤
+      (220579555174712374839 / 1250000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (445796021143289 / 2500000000000000 : ℚ))
+        (U := (220579555174712374839 / 1250000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (220579555174712374839 / 1250000000000000000000 : ℝ)) ≤
+      Real.arctan (2500000000000000 / 445796021143289 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (2500000000000000 / 445796021143289 : ℝ) =
+              (445796021143289 / 2500000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau133)
+  have hat2 :
+    Real.arctan (750000000000000 / 1783184084573153 : ℝ) ≤
+      (3981344696696963220873 / 10000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (750000000000000 / 1783184084573153 : ℚ))
+        (U := (3981344696696963220873 / 10000000000000000000000 : ℚ))
+        9 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (127189819179 / 4000000000000 : ℚ))
+      (lo := (1783184084573153 / 10000000000000000 : ℚ))
+      (hi := (445796021143289 / 2500000000000000 : ℚ))
+      (s := (1783184084573153 / 10000000000000000 : ℚ))
+      (r₁ := (4127189819179 / 4000000000000 : ℚ))
+      (r₂ := (149689819179 / 4000000000000 : ℚ))
+      (z₁ := (2500000000000000 / 445796021143289 : ℚ))
+      (z₂ := (750000000000000 / 1783184084573153 : ℚ))
+      (L := (156511915315791689151 / 5000000000000000000000 : ℚ))
+      (U := (-(16427421789228452963099 / 5000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+lemma V_72 :
+    ((317922876766342253191 / 10000000000000000000000 : ℝ) -
+              6 * (3 / 40) * (-(32720640446352325306753 / 10000000000000000000000 : ℝ)) -
+            2 +
+          12 * (3 / 40) +
+        2 *
+          ((1797305231932307 / 10000000000000000 : ℝ) *
+            (Real.pi + (Real.pi / 2 - (355663812413146259823 / 2000000000000000000000 : ℝ)) -
+              6 * (1976616554840196050209 / 5000000000000000000000 : ℝ)))) ≤
+      Vfield (516848975477 / 16000000000000 : ℝ) := by
+  have hL1 :
+    (317922876766342253191 / 10000000000000000000000 : ℝ) ≤
+      Real.log (16516848975477 / 16000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using log_ge_of_ge_one_rat
+        (r := (16516848975477 / 16000000000000 : ℚ))
+        (L := (317922876766342253191 / 10000000000000000000000 : ℚ))
+        4 (by decide +kernel))
+  have hU2 :
+    Real.log (606848975477 / 16000000000000 : ℝ) ≤
+      (-(32720640446352325306753 / 10000000000000000000000 : ℝ)) := by
+    simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+      log_le_of_split_neg_rational
+        (r := (606848975477 / 16000000000000 : ℚ))
+        (r' := (606848975477 / 500000000000 : ℚ))
+        (U := (-(32720640446352325306753 / 10000000000000000000000 : ℚ)))
+        (U' := (1936718568647674693247 / 10000000000000000000000 : ℚ))
+        5 7 (by decide +kernel) (by constructor <;> norm_num)
+  have hau134 :
+    Real.arctan (179730523193231 / 1000000000000000 : ℝ) ≤
+      (355663812413146259823 / 2000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (179730523193231 / 1000000000000000 : ℚ))
+        (U := (355663812413146259823 / 2000000000000000000000 : ℚ))
+        5 (by decide +kernel))
+  have hat1 :
+    (Real.pi / 2 - (355663812413146259823 / 2000000000000000000000 : ℝ)) ≤
+      Real.arctan (1000000000000000 / 179730523193231 : ℝ) :=
+    arctan_ge_inv (by norm_num)
+      (by
+        rw [show
+            (1 : ℝ) / (1000000000000000 / 179730523193231 : ℝ) =
+              (179730523193231 / 1000000000000000 : ℝ)
+            by
+        norm_num];
+        exact hau134)
+  have hat2 :
+    Real.arctan (750000000000000 / 1797305231932307 : ℝ) ≤
+      (1976616554840196050209 / 5000000000000000000000 : ℝ) :=
+    (by
+      simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using arctan_le_of_series_rat
+        (z := (750000000000000 / 1797305231932307 : ℚ))
+        (U := (1976616554840196050209 / 5000000000000000000000 : ℚ))
+        9 (by decide +kernel))
+  simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using
+    Vfield_lower_certificate
+      (t := (516848975477 / 16000000000000 : ℚ))
+      (lo := (1797305231932307 / 10000000000000000 : ℚ))
+      (hi := (179730523193231 / 1000000000000000 : ℚ))
+      (s := (1797305231932307 / 10000000000000000 : ℚ))
+      (r₁ := (16516848975477 / 16000000000000 : ℚ))
+      (r₂ := (606848975477 / 16000000000000 : ℚ))
+      (z₁ := (1000000000000000 / 179730523193231 : ℚ))
+      (z₂ := (750000000000000 / 1797305231932307 : ℚ))
+      (L := (317922876766342253191 / 10000000000000000000000 : ℚ))
+      (U := (-(32720640446352325306753 / 10000000000000000000000 : ℚ)))
+      (by decide +kernel)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hL1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hU2)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat1)
+      (by simpa only [Rat.cast_div, Rat.cast_ofNat, Rat.cast_neg] using hat2)
+      (Or.inl ⟨rfl, by linarith only [Real.pi_gt_d20, Real.pi_lt_d20]⟩)
+
+end Zeta5Irrational

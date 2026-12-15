@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Axiomatic projective geometry (Faure–Frölicher)
+  description: Develops, following Faure and Frölicher's Modern Projective Geometry,
+    the axiomatic theory of projective geometries given by a ternary collinearity
+    relation, with subspaces and subgeometries, proves that the central projection
+    between two lines is a bijection, and exhibits every Mathlib projectivization
+    as a projective geometry. Groundwork from the upstream desargues repository —
+    Desargues' theorem itself is not formalized.
+  authors:
+  - Abdullah Uyu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51A05
+  - 51A30
+sources:
+- title: Modern Projective Geometry
+  id: https://doi.org/10.1007/978-94-015-9590-2
+  relationship: formalizes
+  authors:
+  - Claude-Alain Faure
+  - Alfred Frölicher
+related_formalizations:
+- name: oneofvalts/desargues
+  id: https://github.com/oneofvalts/desargues
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Basic.ProjectiveGeometry
+  - declaration: Basic.centralProjection
+  - declaration: Basic.cen_proj_bij
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

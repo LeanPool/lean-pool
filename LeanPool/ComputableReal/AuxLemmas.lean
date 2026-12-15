@@ -3,6 +3,9 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
+module
+
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
@@ -11,6 +14,8 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 Small helper lemmas about `CauSeq` suprema/infima and about Cauchy sequences
 converging to a real number, used in the construction of computable reals.
 -/
+
+@[expose] public section
 
 theorem abs_ite_le [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α] (x : α) :
     abs x = if 0 ≤ x then x else -x := by
@@ -28,7 +33,7 @@ theorem sup_equiv_of_equivs (ha : a ≈ c) (hb : b ≈ c) : a ⊔ b ≈ c := by
   intro j hj
   replace hi₁ := hi₁ j (Nat.max_le.mp hj).1
   replace hi₂ := hi₂ j (Nat.max_le.mp hj).2
-  dsimp at hi₁ hi₂ ⊢
+  simp only [sub_apply, coe_sup, Pi.sup_apply] at hi₁ hi₂ ⊢
   rw [max_def]
   rw [abs_ite_le] at hi₁ hi₂ ⊢
   split_ifs at hi₁ hi₂ ⊢
@@ -47,7 +52,7 @@ theorem inf_equiv_of_equivs (ha : a ≈ c) (hb : b ≈ c) : a ⊓ b ≈ c := by
   intro j hj
   replace hi₁ := hi₁ j (Nat.max_le.mp hj).1
   replace hi₂ := hi₂ j (Nat.max_le.mp hj).2
-  dsimp at hi₁ hi₂ ⊢
+  simp only [sub_apply, coe_inf, Pi.inf_apply] at hi₁ hi₂ ⊢
   rw [min_def]
   rw [abs_ite_le] at hi₁ hi₂ ⊢
   split_ifs at hi₁ hi₂ ⊢

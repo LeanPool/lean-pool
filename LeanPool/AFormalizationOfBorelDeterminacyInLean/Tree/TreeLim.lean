@@ -3,16 +3,28 @@ Copyright (c) 2026 Sven Manthe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sven Manthe
 -/
+module
 
-import Mathlib.CategoryTheory.Adjunction.Limits
-import LeanPool.AFormalizationOfBorelDeterminacyInLean.Tree.RestrictTree
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Tree.RestrictTree
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.FinLists
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.General
 import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.InvLimitNat
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.Meta
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.ApplyFun
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # LeanPool.AFormalizationOfBorelDeterminacyInLean.Tree.TreeLim
 
 Auxiliary declarations for the Borel determinacy formalization.
 -/
+
+@[expose] public section
 
 
 namespace Descriptive.Tree
@@ -215,10 +227,8 @@ def limObj : tree (∀ j, (F.obj j).1) where
       simpa only [List.map_append, List.map_cons, List.map_nil] using h1 j)
     intro _ _ f; specialize h2 f; apply_fun List.take x.length at h2
     simp_rw [List.map_append, List.map_cons, List.map_nil, ← take_apply_val] at h2
-    convert h2 <;> first
-      | rfl
-      | simp only [List.length_map, le_refl, List.take_append_of_le_length,
-          ← List.map_take, List.take_length, take_coe]
+    convert h2 <;> simp only [List.length_map, le_refl, List.take_append_of_le_length,
+      ← List.map_take, List.take_length, take_coe]
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
 def limCone : Limits.Cone F where
   pt := ⟨_, limObj F⟩

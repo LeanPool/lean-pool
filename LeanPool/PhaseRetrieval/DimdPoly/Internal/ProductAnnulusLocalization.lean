@@ -3,10 +3,17 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
+module
+
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.Definitions
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.BlockLocalization
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ProductBasisAndAnnuli
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.TensorBasis
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # ProductAnnulusLocalization -/
+
+@[expose] public section
 
 
 open MeasureTheory
@@ -57,7 +64,7 @@ private theorem norm_ne_zero_of_ne_zero_pkappa_wip
   · have hcoeff_ne : F alpha ≠ 0 := Finsupp.mem_support_iff.mp hmem
     have hle :
         ‖F alpha‖ ^ 2 ≤ Finset.sum F.support (fun a : Idx d => ‖F a‖ ^ 2) := by
-      simpa using
+      exact
         (Finset.single_le_sum (f := fun a : Idx d => ‖F a‖ ^ 2) (s := F.support) (a := alpha)
           (fun a _ => by positivity) hmem)
     have hterm_pos : 0 < ‖F alpha‖ ^ 2 := pow_pos (norm_pos_iff.mpr hcoeff_ne) 2
@@ -67,7 +74,7 @@ private theorem norm_ne_zero_of_ne_zero_pkappa_wip
     have hsqrt_pos :
         0 < Real.sqrt (Finset.sum F.support (fun a : Idx d => ‖F a‖ ^ 2)) :=
       Real.sqrt_pos.mpr hsum_pos
-    linarith
+    linarith only [hnorm, hsqrt_pos]
   · exact Finsupp.notMem_support_iff.mp hmem
 
 private lemma continuous_Phi_wip
@@ -587,7 +594,7 @@ theorem lowAnnulusProjection
     calc
       ‖Hnear‖ ^ 2
           = Finset.sum E (fun alpha => ‖coeffSkappa (ofPkappa kappa H) alpha‖ ^ 2) := by
-              simpa [Hnear] using exact_truncate_coeff_energy hd E (ofPkappa kappa H)
+              exact exact_truncate_coeff_energy hd E (ofPkappa kappa H)
       _ = Finset.sum E (fun alpha => ‖coeffPkappa H alpha‖ ^ 2) := by
             refine Finset.sum_congr rfl ?_
             intro alpha hα
@@ -600,10 +607,10 @@ theorem lowAnnulusProjection
           finite_sum_annulusMass_le_wip hd kappa Hnear (lowAnnuli d J)
       _ = Finset.sum E (fun alpha => ‖coeffPkappa H alpha‖ ^ 2) := hnear_norm_sq
       _ ≤ rho := hcoeff_small
-  have hH_sq : ‖H‖ ^ 2 = 1 := by nlinarith [hH_norm]
+  have hH_sq : ‖H‖ ^ 2 = 1 := by nlinarith only [hH_norm]
   have hfar_norm_sq_le_one : ‖Hfar‖ ^ 2 ≤ 1 := by
     calc
-      ‖Hfar‖ ^ 2 ≤ ‖H‖ ^ 2 := by simpa [Hfar, Hnear] using norm_sq_farPart_le_wip kappa E H
+      ‖Hfar‖ ^ 2 ≤ ‖H‖ ^ 2 := by exact norm_sq_farPart_le_wip kappa E H
       _ = 1 := hH_sq
   have hfar_norm_sq_nonneg : 0 ≤ ‖Hfar‖ ^ 2 := by positivity
   have hfar_self :
@@ -630,7 +637,7 @@ theorem lowAnnulusProjection
     positivity
   have hloc_small :
       Hermite1DimdLEAN.localizationLeakageCoefficient C c B d M ≤ rho :=
-    le_of_lt (by simpa [rho] using hM M le_rfl)
+    le_of_lt (by exact hM M le_rfl)
   have hfar_low :
       lowAnnulusMass J (ofPkappa kappa Hfar) ≤ rho := by
     calc
@@ -656,14 +663,14 @@ theorem lowAnnulusProjection
       _ = Hermite1DimdLEAN.localizationLeakageCoefficient C c B d M * ‖Hfar‖ ^ 2 := by
             rw [hermiteNormSq_eq_norm_sq_wip kappa Hfar]
       _ ≤ Hermite1DimdLEAN.localizationLeakageCoefficient C c B d M := by
-            nlinarith [hloc_nonneg, hfar_norm_sq_nonneg, hfar_norm_sq_le_one]
+            nlinarith only [hfar_norm_sq_le_one, hloc_nonneg, hfar_norm_sq_nonneg]
       _ ≤ rho := hloc_small
   calc
     lowAnnulusMass J (ofPkappa kappa H)
       ≤ 2 * lowAnnulusMass J (ofPkappa kappa Hnear) +
           2 * lowAnnulusMass J (ofPkappa kappa Hfar) := by
             simpa [hdecomp] using lowAnnulusMass_add_le_two_wip hd kappa J Hnear Hfar
-    _ ≤ 2 * rho + 2 * rho := by nlinarith [hnear_low, hfar_low]
+    _ ≤ 2 * rho + 2 * rho := by linarith only [hnear_low, hfar_low]
     _ = 1 / 4 := by norm_num [rho]
 
 end DimdPolyLEAN

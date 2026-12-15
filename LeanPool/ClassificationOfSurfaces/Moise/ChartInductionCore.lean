@@ -3,22 +3,15 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import Mathlib.Topology.Metrizable.Urysohn
-import LeanPool.ClassificationOfSurfaces.Moise.ChartPatch
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicComplex
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicFineSubdivision
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicCellwiseExtension
-import LeanPool.ClassificationOfSurfaces.Moise.FineSubdivision
-import LeanPool.ClassificationOfSurfaces.Moise.PLApproximation
-import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveTriangulation
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.ChartPatch
+public import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveControlledApproximation
+public import LeanPool.ClassificationOfSurfaces.Moise.RelativeSynchronizedArrangement
 import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveFanAffine
+import LeanPool.ClassificationOfSurfaces.Moise.Brouwer
 import LeanPool.ClassificationOfSurfaces.Moise.EmbeddedComplexValence
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicMarkedFan
-import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveControlledApproximation
-import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteControlledApproximation
-import LeanPool.ClassificationOfSurfaces.Moise.FrontierGlue
-import LeanPool.ClassificationOfSurfaces.Moise.PolygonalFamilyPolyhedron
-import LeanPool.ClassificationOfSurfaces.Moise.RelativeSynchronizedArrangement
+import Mathlib.Topology.Metrizable.Urysohn
 
 /-!
 # The Radó chart induction
@@ -44,6 +37,8 @@ This file provides the honest objects for that induction:
 * `moise_triangulation_of_boundaries` — the finite induction and final geometric realization.
 -/
 
+@[expose] public section
+
 open scoped Manifold
 
 namespace LeanEval
@@ -52,6 +47,42 @@ namespace ClassificationOfSurfaces
 namespace Moise
 
 open InvarianceOfDomain
+
+-- Compare subcomplexes in their shared ambient mesh before specializing to each arrangement.
+private theorem TriangleMesh.baryEval_eq_iff_of_triangles_subset (R : TriangleMesh)
+    {F G : Finset (Finset R.Vertex)} (hF : F ⊆ R.triangles) (hG : G ⊆ R.triangles)
+    (x : GeometricRealization R.Vertex F) (y : GeometricRealization R.Vertex G) :
+    R.toPlaneComplex.baryEval x.1 = R.toPlaneComplex.baryEval y.1 ↔ x.1 = y.1 := by
+  let xR : GeometricRealization R.Vertex R.triangles :=
+    ⟨x.1, x.2.1, by
+      obtain ⟨t, ht, hxt⟩ := x.2.2
+      exact ⟨t, hF ht, hxt⟩⟩
+  let yR : GeometricRealization R.Vertex R.triangles :=
+    ⟨y.1, y.2.1, by
+      obtain ⟨t, ht, hyt⟩ := y.2.2
+      exact ⟨t, hG ht, hyt⟩⟩
+  constructor
+  · intro hxy
+    exact congrArg Subtype.val (R.isEmbedding_coordinateEmbed.injective
+      (show R.coordinateEmbed xR = R.coordinateEmbed yR from hxy))
+  · exact congrArg R.toPlaneComplex.baryEval
+
+/-- Compare two restrictions before specializing their ambient mesh and predicates. -/
+private theorem TriangleMesh.restrictTriangles_coordinateEmbed_eq_iff (R : TriangleMesh)
+    (p q : Finset R.Vertex → Prop) [DecidablePred p] [DecidablePred q]
+    (x : GeometricRealization (R.restrictTriangles p).Vertex
+      (R.restrictTriangles p).triangles)
+    (y : GeometricRealization (R.restrictTriangles q).Vertex
+      (R.restrictTriangles q).triangles) :
+    (R.restrictTriangles p).coordinateEmbed x =
+        (R.restrictTriangles q).coordinateEmbed y ↔
+      (x : (R.restrictTriangles p).Vertex → ℝ) =
+        (y : (R.restrictTriangles q).Vertex → ℝ) := by
+  refine TriangleMesh.baryEval_eq_iff_of_triangles_subset R ?_ ?_ x y
+  · intro t ht
+    exact ((R.mem_restrictTriangles_triangles p).mp ht).1
+  · intro t ht
+    exact ((R.mem_restrictTriangles_triangles q).mp ht).1
 
 /-- A finite two-dimensional complex embedded in `S`, not necessarily covering it.  The
 realization is computed from the combinatorial data (as in `GeometricTriangulation`), so the
@@ -367,7 +398,8 @@ theorem planeComplex_baryEval_coordZero_exposed
         affineSpan ℝ (Set.range fun v : t ↦ K.position v) = ⊤ :=
       ((K.affineIndependent t (K.mem_simplexes_of_mem_cells ht))
         |>.affineSpan_eq_top_iff_card_eq_finrank_add_one).mpr (by
-          simpa [Plane] using htcard)
+          simpa only [Fintype.card_coe, Plane, finrank_euclideanSpace, Fintype.card_fin,
+            Nat.reduceAdd] using htcard)
     have hspanH :
         affineSpan ℝ (Set.range fun v : t ↦ K.position v) ≤ H := by
       apply affineSpan_le.mpr
@@ -379,10 +411,10 @@ theorem planeComplex_baryEval_coordZero_exposed
       rw [← hspanTop]
       exact hspanH
     let p : Plane := EuclideanSpace.single 0 1
-    have hpTop : p ∈ (⊤ : AffineSubspace ℝ Plane) := by simp
+    have hpTop : p ∈ (⊤ : AffineSubspace ℝ Plane) := by simp only [AffineSubspace.mem_top]
     have hpH := htopH hpTop
     change p 0 = 0 at hpH
-    simp [p] at hpH
+    simp only [Fin.isValue, PiLp.single_eq_same, one_ne_zero, p] at hpH
   refine ⟨b, hbt, hbcard, ?_⟩
   intro x hxt
   rw [K.baryEval_eq_sum_of_support hxt]
@@ -393,7 +425,7 @@ theorem planeComplex_baryEval_coordZero_exposed
       ((PiLp.projₗ 2 (fun _ : Fin 2 ↦ ℝ) 0) : Plane →ₗ[ℝ] ℝ)
           (∑ v ∈ t, x.1 v • K.position v) =
         ∑ v ∈ t, x.1 v * K.position v 0
-    simp
+    simp only [Fin.isValue, map_sum, map_smul, PiLp.projₗ_apply, smul_eq_mul]
   rw [hcoord]
   constructor
   · intro hsum
@@ -1167,7 +1199,7 @@ namespace ChartKind
 /-- The open disk in which chart-coordinate perturbations are performed.  For a half-disk chart
 the model region is a closed subset of this disk; the later bordered approximation must preserve
 that half-disk rather than use the extra side. -/
-def perturbationRegion (_k : ChartKind) : Set Plane := Metric.ball 0 1
+noncomputable def perturbationRegion (_k : ChartKind) : Set Plane := Metric.ball 0 1
 
 /-- A disk or half-disk model is locally compact in its subtype topology. -/
 theorem modelRegionLocallyCompactSpace (k : ChartKind) :
@@ -2546,26 +2578,13 @@ theorem patchMeshes_coordinateEmbed_eq_iff (k : ChartKind)
         (Q.patchNewMesh k).coordinateEmbed y ↔
       (x : (Q.patchOldMesh k).Vertex → ℝ) =
         (y : (Q.patchNewMesh k).Vertex → ℝ) := by
-  let R := PolygonalFamily.synchronizedArrangement (Q.patchFacePolygon k)
-    (patchTriangleMesh k)
-  let xR : GeometricRealization R.Vertex R.triangles :=
-    ⟨x.1, x.2.1, by
-      obtain ⟨t, ht, hxt⟩ := x.2.2
-      refine ⟨t, ?_, hxt⟩
-      exact (PolygonalFamily.selectedSynchronizedMesh_triangle_mem
-        (Q.patchFacePolygon k) (patchTriangleMesh k) (fun _ ↦ True)).mp ht |>.1⟩
-  let yR : GeometricRealization R.Vertex R.triangles :=
-    ⟨y.1, y.2.1, by
-      obtain ⟨t, ht, hyt⟩ := y.2.2
-      refine ⟨t, ?_, hyt⟩
-      exact (PolygonalFamily.targetSynchronizedMesh_triangle_mem
-        (Q.patchFacePolygon k) (patchTriangleMesh k)).mp ht |>.1⟩
-  constructor
-  · intro hxy
-    have hR : R.coordinateEmbed xR = R.coordinateEmbed yR := hxy
-    exact congrArg Subtype.val (R.isEmbedding_coordinateEmbed.injective hR)
-  · intro hxy
-    exact congrArg (fun z ↦ R.toPlaneComplex.baryEval z) hxy
+  classical
+  exact TriangleMesh.restrictTriangles_coordinateEmbed_eq_iff
+    (PolygonalFamily.synchronizedArrangement (Q.patchFacePolygon k) (patchTriangleMesh k))
+    (PolygonalFamily.IsSelectedSynchronizedTriangle
+      (Q.patchFacePolygon k) (patchTriangleMesh k) (fun _ ↦ True))
+    (PolygonalFamily.IsTargetSynchronizedTriangle
+      (Q.patchFacePolygon k) (patchTriangleMesh k)) x y
 
 /-- If the retained source coordinates land in a closed model region, the whole replacement
 support does too. -/
@@ -2837,26 +2856,12 @@ theorem synchronizedPatchMeshes_coordinateEmbed_eq_iff (k : ChartKind)
         (synchronizedPatchNewMesh k J).coordinateEmbed y ↔
       (x : (synchronizedPatchOldMesh k J).Vertex → ℝ) =
         (y : (synchronizedPatchNewMesh k J).Vertex → ℝ) := by
-  let R := PolygonalFamily.synchronizedArrangement J k.patchComplex.toTriangleMesh
-  let xR : GeometricRealization R.Vertex R.triangles :=
-    ⟨x.1, x.2.1, by
-      obtain ⟨t, ht, hxt⟩ := x.2.2
-      refine ⟨t, ?_, hxt⟩
-      exact (PolygonalFamily.selectedSynchronizedMesh_triangle_mem J
-        k.patchComplex.toTriangleMesh
-        (fun _ ↦ True)).mp ht |>.1⟩
-  let yR : GeometricRealization R.Vertex R.triangles :=
-    ⟨y.1, y.2.1, by
-      obtain ⟨t, ht, hyt⟩ := y.2.2
-      refine ⟨t, ?_, hyt⟩
-      exact (PolygonalFamily.targetSynchronizedMesh_triangle_mem J
-        k.patchComplex.toTriangleMesh).mp ht |>.1⟩
-  constructor
-  · intro hxy
-    have hR : R.coordinateEmbed xR = R.coordinateEmbed yR := hxy
-    exact congrArg Subtype.val (R.isEmbedding_coordinateEmbed.injective hR)
-  · intro hxy
-    exact congrArg (fun z ↦ R.toPlaneComplex.baryEval z) hxy
+  classical
+  exact TriangleMesh.restrictTriangles_coordinateEmbed_eq_iff
+    (PolygonalFamily.synchronizedArrangement J k.patchComplex.toTriangleMesh)
+    (PolygonalFamily.IsSelectedSynchronizedTriangle J k.patchComplex.toTriangleMesh
+      (fun _ ↦ True))
+    (PolygonalFamily.IsTargetSynchronizedTriangle J k.patchComplex.toTriangleMesh) x y
 
 /-- Transport the finite polygonal member of a synchronized patch weld to the surface. -/
 noncomputable def synchronizedPatchOldSurfaceEmbed
@@ -3036,24 +3041,11 @@ theorem meshes_coordinateEmbed_eq_iff (J : ι → PolygonalCircle) (N : Triangle
     (oldMesh J N).coordinateEmbed x = (newMesh J N).coordinateEmbed y ↔
       (x : (oldMesh J N).Vertex → ℝ) =
         (y : (newMesh J N).Vertex → ℝ) := by
-  let R := PolygonalFamily.synchronizedArrangement J N
-  let xR : GeometricRealization R.Vertex R.triangles :=
-    ⟨x.1, x.2.1, by
-      obtain ⟨t, ht, hxt⟩ := x.2.2
-      refine ⟨t, ?_, hxt⟩
-      exact (PolygonalFamily.selectedSynchronizedMesh_triangle_mem J N
-        (fun _ ↦ True)).mp ht |>.1⟩
-  let yR : GeometricRealization R.Vertex R.triangles :=
-    ⟨y.1, y.2.1, by
-      obtain ⟨t, ht, hyt⟩ := y.2.2
-      refine ⟨t, ?_, hyt⟩
-      exact (PolygonalFamily.targetSynchronizedMesh_triangle_mem J N).mp ht |>.1⟩
-  constructor
-  · intro hxy
-    have hR : R.coordinateEmbed xR = R.coordinateEmbed yR := hxy
-    exact congrArg Subtype.val (R.isEmbedding_coordinateEmbed.injective hR)
-  · intro hxy
-    exact congrArg (fun z ↦ R.toPlaneComplex.baryEval z) hxy
+  classical
+  exact TriangleMesh.restrictTriangles_coordinateEmbed_eq_iff
+    (PolygonalFamily.synchronizedArrangement J N)
+    (PolygonalFamily.IsSelectedSynchronizedTriangle J N (fun _ ↦ True))
+    (PolygonalFamily.IsTargetSynchronizedTriangle J N) x y
 
 /-- Transport the selected polygonal member of an arbitrary synchronized weld to the surface. -/
 noncomputable def oldSurfaceEmbed
@@ -3370,27 +3362,11 @@ theorem meshes_coordinateEmbed_eq_iff
         (newMesh J N lines).coordinateEmbed y ↔
       (x : (oldMesh J N lines).Vertex → ℝ) =
         (y : (newMesh J N lines).Vertex → ℝ) := by
-  let R := PolygonalFamily.relativeSynchronizedArrangement J N lines
-  let xR : GeometricRealization R.Vertex R.triangles :=
-    ⟨x.1, x.2.1, by
-      obtain ⟨t, ht, hxt⟩ := x.2.2
-      refine ⟨t, ?_, hxt⟩
-      exact
-        (PolygonalFamily.selectedRelativeSynchronizedMesh_triangle_mem
-          J N lines (fun _ ↦ True)).mp ht |>.1⟩
-  let yR : GeometricRealization R.Vertex R.triangles :=
-    ⟨y.1, y.2.1, by
-      obtain ⟨t, ht, hyt⟩ := y.2.2
-      refine ⟨t, ?_, hyt⟩
-      exact
-        (PolygonalFamily.targetRelativeSynchronizedMesh_triangle_mem
-          J N lines).mp ht |>.1⟩
-  constructor
-  · intro hxy
-    have hR : R.coordinateEmbed xR = R.coordinateEmbed yR := hxy
-    exact congrArg Subtype.val (R.isEmbedding_coordinateEmbed.injective hR)
-  · intro hxy
-    exact congrArg (fun z ↦ R.toPlaneComplex.baryEval z) hxy
+  classical
+  exact TriangleMesh.restrictTriangles_coordinateEmbed_eq_iff
+    (PolygonalFamily.relativeSynchronizedArrangement J N lines)
+    (PolygonalFamily.IsSelectedRelativeSynchronizedTriangle J N lines (fun _ ↦ True))
+    (PolygonalFamily.IsTargetRelativeSynchronizedTriangle J N lines) x y
 
 /-- The `oldSurfaceEmbed` declaration. -/
 noncomputable def oldSurfaceEmbed
@@ -6050,14 +6026,14 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
   have hglue_left : ∀ (x : GeometricRealization V (F₁ ∪ F₂))
       (hx : (x : V → ℝ) ∈ GeometricRealization V F₁), glue x = e₁ ⟨x.1, hx⟩ := by
     intro x hx
-    simp [hglue, hx]
+    simp only [hglue, hx, ↓reduceDIte]
   have hglue_right : ∀ (x : GeometricRealization V (F₁ ∪ F₂))
       (hx : (x : V → ℝ) ∈ GeometricRealization V F₂), glue x = e₂ ⟨x.1, hx⟩ := by
     intro x hx
     by_cases hx₁ : (x : V → ℝ) ∈ GeometricRealization V F₁
     · rw [hglue_left x hx₁]
       exact hagree ⟨x.1, hx₁⟩ ⟨x.1, hx⟩ rfl
-    · simp [hglue, hx₁]
+    · simp only [hglue, hx₁, ↓reduceDIte]
   -- injectivity
   have hinj : Function.Injective glue := by
     intro x y hxy
@@ -6118,7 +6094,7 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
   refine ⟨{ Vertex := V, faces := F₁ ∪ F₂, faces_card := hcard, embed := glue,
             isEmbedding := ?_ }, Equiv.refl V, ?_, ?_, ?_, ?_⟩
   · exact (hcont.isClosedEmbedding hinj).isEmbedding
-  · simp [Moise.relabelFaceFamily]
+  · simp only [relabelFaceFamily, Equiv.refl_toEmbedding, Finset.map_refl, Finset.image_id']
   · -- the support is the union of the two images
     apply Set.Subset.antisymm
     · rintro y ⟨x, rfl⟩

@@ -3,16 +3,19 @@ Copyright (c) 2026 Arthur Freitas Ramos, David Hulak, Ruy de Queiroz. All rights
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Arthur Freitas Ramos, David Hulak, Ruy de Queiroz
 -/
+module
 
-import Mathlib.GroupTheory.FreeAbelianGroup
+public import Mathlib.GroupTheory.FreeAbelianGroup
+public import LeanPool.FiniteGraphFundamentalGroup.Proof
 import Mathlib.GroupTheory.FreeGroup.Reduce
-import LeanPool.FiniteGraphFundamentalGroup.Proof
 
 /-!
 # Consequences of the spanning-tree computation
 
 This module exposes the free basis, rank identities, basepoint independence, and abelianization.
 -/
+
+@[expose] public section
 
 open Set Function
 open CategoryTheory CategoryTheory.SingleObj Quiver FreeGroup
@@ -89,12 +92,13 @@ noncomputable def graphFundamentalGroupRootEquiv {V : Type u} [Quiver.{u} V]
     graphFundamentalGroup root₁ ≃* graphFundamentalGroup root₂ := by
   let f := graphRootChangeHom root₁ root₂
   exact
-    { toFun := fun γ => inv f ≫ γ ≫ f
-      invFun := fun δ => f ≫ δ ≫ inv f
-      left_inv := fun γ => by simp
-      right_inv := fun δ => by simp
+    { toFun := fun γ => .of (inv f ≫ γ.asHom ≫ f)
+      invFun := fun δ => .of (f ≫ δ.asHom ≫ inv f)
+      left_inv := fun γ => by ext; simp
+      right_inv := fun δ => by ext; simp
       map_mul' := fun γ₁ γ₂ => by
-        simp [CategoryTheory.End.mul_def, Category.assoc] }
+        ext
+        simp [CategoryTheory.End.mul_asHom, Category.assoc] }
 
 @[simp]
 theorem graphFundamentalGroupRootEquiv_refl {V : Type u} [Quiver.{u} V]
@@ -185,15 +189,15 @@ theorem graphFundamentalGroup_subsingleton_iff_cycleRank_zero
 noncomputable def graphFundamentalGroupAbelianizationEquiv
     {V : Type u} [Quiver.{u} V] [Fintype V] [FiniteQuiver V]
     [WeaklyConnected V] (root : V) :
-    Abelianization (graphFundamentalGroup root) ≃*
-      Abelianization (FreeGroup (Fin (cycleRank (V := V)))) :=
+    Group.Abelianization (graphFundamentalGroup root) ≃*
+      Group.Abelianization (FreeGroup (Fin (cycleRank (V := V)))) :=
   (graphFundamentalGroupEquiv root).abelianizationCongr
 
 /-- The additive free-abelian form of the same consequence. -/
 noncomputable def graphFundamentalGroupFreeAbelianizationEquiv
     {V : Type u} [Quiver.{u} V] [Fintype V] [FiniteQuiver V]
     [WeaklyConnected V] (root : V) :
-    Additive (Abelianization (graphFundamentalGroup root)) ≃+
+    Additive (Group.Abelianization (graphFundamentalGroup root)) ≃+
       FreeAbelianGroup (Fin (cycleRank (V := V))) :=
   MulEquiv.toAdditive (graphFundamentalGroupAbelianizationEquiv root)
 

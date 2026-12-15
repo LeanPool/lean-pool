@@ -8,12 +8,16 @@ Authors: Aurélien Eveil, Anthropic, OpenAI
 The ordinary witnessed condition does not collapse to fresh witnessedness on
 raw named syntax, even for maximal locally consistent sets.
 -/
-import LeanPool.MatchingLogic.EntryIII.MCSAlpha
-import LeanPool.MatchingLogic.EntryIII.Witnessed
+module
+
+public import LeanPool.MatchingLogic.EntryIII.Witnessed
+import LeanPool.MatchingLogic.Soundness
 
 /-!
 # MatchingLogic.EntryIII.WitnessedCollapse
 -/
+
+@[expose] public section
 
 namespace MatchingLogic
 
@@ -182,7 +186,8 @@ theorem alpha_variant_has_a_fresh_witness :
       (Pattern.imp (.ex 1 (.var 1))
         (Pattern.captureAvoidingSubst 1 y (.var 1))) ∈ witnessCollapseTheory := by
   refine ⟨0, by simp [Pattern.allVars], ?_⟩
-  change true ∈ witnessCollapseModel.denote witnessCollapseRho _
+  change true ∈ witnessCollapseModel.denote witnessCollapseRho
+    (.imp (.ex 1 (.var 1)) (Pattern.captureAvoidingSubst 1 0 (.var 1)))
   apply Set.mem_union_right
   rw [witnessCollapseModel.denote_captureAvoidingSubst]
   simp [witnessCollapseRho]

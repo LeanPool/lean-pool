@@ -1,0 +1,43 @@
+slug: ternary-goldbach-analytic
+title: The analytic range of Helfgott’s ternary Goldbach theorem
+summary: >
+  Formalizes the circle method proof that every odd natural number at least 10²⁷
+  is a sum of three primes, given Platt’s finite-height verifications for zeta
+  at conductor one and for primitive Dirichlet L-functions at larger conductors.
+  The proof includes explicit major and minor arc estimates and removes nonprime
+  contributions from the weighted count.
+entry_module: LeanPool.TernaryGoldbach
+authors:
+  - Charlie Reams
+  - Harald Andrés Helfgott
+source:
+  arxiv: "1501.05438"
+  url: https://github.com/calr3/ternary-goldbach/tree/23b2d68ca344203d4384e0aff7affa4ec034bef9
+  github_repo: calr3/ternary-goldbach
+  commit: 23b2d68ca344203d4384e0aff7affa4ec034bef9
+  announcement_url: https://x.com/jdlichtman/status/2120301895176839617
+  publication_evidence: https://github.com/calr3/ternary-goldbach/commit/23b2d68ca344203d4384e0aff7affa4ec034bef9
+  provenance_url: https://github.com/calr3/ternary-goldbach/blob/23b2d68ca344203d4384e0aff7affa4ec034bef9/formalization.yaml
+license: Apache-2.0
+status: verified
+provenance: AI
+branch: Number theory
+main_declarations:
+  - TernaryGoldbach.ternary_goldbach_large_of_hypotheses
+main_results:
+  - declaration: TernaryGoldbach.ternary_goldbach_large_of_hypotheses
+    informal: >
+      Platt’s finite-height zero verification implies that every odd natural
+      number at least 10²⁷ is a sum of three primes.
+    source_ref: >-
+      Helfgott, The ternary Goldbach problem, §14.4. Platt, Numerical computations
+      concerning the GRH, Theorem 7.1 (arXiv:1305.3087), for conductors greater than
+      one. Platt, Isolating some non-trivial zeros of zeta, Theorem 5.1
+      (https://doi.org/10.1090/mcom/3198), for conductor one.
+msc:
+  - "11P32"
+  - "11P55"
+tags:
+  - additive-number-theory
+  - circle-method
+  - goldbach-conjecture

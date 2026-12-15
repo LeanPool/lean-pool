@@ -3,12 +3,10 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import Mathlib.Data.Real.Basic
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.GroupTheory.Archimedean
-import Mathlib.LinearAlgebra.Matrix.Integer
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 
 /-!
 # Congruence subgroups
@@ -19,6 +17,8 @@ natural number.
 It also contains basic results about congruence subgroups.
 
 -/
+
+@[expose] public section
 
 open Matrix.SpecialLinearGroup Matrix ModularGroup CongruenceSubgroup
 
@@ -48,10 +48,10 @@ lemma T_pow_width_mem : T ^ Γ.width ∈ Γ :=
 /-- The integers `n` such that `[1, n; 0, 1] ∈ Γ` are precisely the multiples of `Γ.width`. -/
 lemma T_zpow_mem_iff {n : ℤ} : T ^ n ∈ Γ ↔ ↑Γ.width ∣ n := by
   let A : AddSubgroup ℤ := (Γ.comap (zpowersHom _ T)).toAddSubgroup'
-  obtain ⟨m, hm⟩ := Int.subgroup_cyclic A
+  obtain ⟨m, hm⟩ := A.isAddCyclic_iff_exists_zmultiples_eq.mp inferInstance
   have h₁ : (Γ.comap (zpowersHom _ T)).index = Γ.width := Γ.index_comap _
   have h₂ : Γ.width = A.index := by simpa [A, h₁] using A.index_toSubgroup
-  rw [h₂, (by rfl : T ^ n ∈ Γ ↔ n ∈ A), hm, ← AddSubgroup.zmultiples_eq_closure,
+  rw [h₂, (by rfl : T ^ n ∈ Γ ↔ n ∈ A), ← hm,
     Int.mem_zmultiples_iff, Int.index_zmultiples, Int.natAbs_dvd]
 
 /-- The integers `n` such that `[1, n; 0, 1] ∈ Γ` are precisely the multiples of `Γ.width`. -/

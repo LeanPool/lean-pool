@@ -3,11 +3,11 @@ Copyright (c) 2026 Math_XMUM. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Math_XMUM
 -/
-import LeanPool.Brouwer.Scarf
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import LeanPool.Brouwer.Scarf
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Tactic.NormNum.Basic
 
 /-!
 # The Scarf path graph
@@ -17,6 +17,8 @@ nearly-colorful rooms and doors of a fixed type `i`, and whose edges are
 room-door incidences. Following a path in this graph between odd-degree vertices
 is the combinatorial heart of the path-following proof of Scarf's lemma.
 -/
+
+@[expose] public section
 
 attribute [local instance] Classical.propDecidable
 open Finset
@@ -624,7 +626,7 @@ theorem maximal_component_path_no_escape_of_degree_le_two
   by_cases hxv : x = v
   · subst hxv
     let p' : G.Walk u y := p.concat hxy
-    have hp' : p'.IsPath := (SimpleGraph.Walk.concat_isPath_iff hxy).2 ⟨hp, hyNot⟩
+    have hp' : p'.IsPath := (SimpleGraph.Walk.isPath_concat hxy).2 ⟨hp, hyNot⟩
     have hp'_sub : {z : α | z ∈ p'.support} ⊆ component.supp := by
       intro z hz
       simp only [SimpleGraph.Walk.support_concat, List.mem_append, List.mem_cons,

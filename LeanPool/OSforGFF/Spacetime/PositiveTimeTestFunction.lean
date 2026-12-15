@@ -3,10 +3,13 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
+public import LeanPool.OSforGFF.Spacetime.DiscreteSymmetry
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Spacetime.DiscreteSymmetry
 
 /-!
 # Positive Time Test Functions and Star Operations
@@ -28,6 +31,8 @@ the star operation (complex conjugation composed with time reflection) for test 
 * `Star TestFunctionℂ`: Star instance for complex test functions
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open TopologicalSpace Function SchwartzMap QFT
@@ -43,11 +48,11 @@ lemma is_open_positiveTimeSet : IsOpen positiveTimeSet :=
   isOpen_lt continuous_const (PiLp.continuous_apply 2 (fun _ => ℝ) (0 : Fin STDimension))
 
 /-- Submodule of **real-valued** test functions supported in the positive time region -/
-def PositiveTimeTestFunctions.submodule : Submodule ℝ TestFunction where
-  carrier := { f : TestFunction | tsupport f ⊆ positiveTimeSet }
+def PositiveTimeTestFunctions.submodule : Submodule ℝ OSforGFF.TestFunction where
+  carrier := { f : OSforGFF.TestFunction | tsupport f ⊆ positiveTimeSet }
   zero_mem' := by
     simp only [Set.mem_ofPred_eq]
-    suffices h : tsupport (0 : TestFunction) = ∅ by rw [h]; apply Set.empty_subset
+    suffices h : tsupport (0 : OSforGFF.TestFunction) = ∅ by rw [h]; apply Set.empty_subset
     rw [tsupport_eq_empty_iff]; rfl
   add_mem' := fun {f g} hf hg => Set.Subset.trans (tsupport_add f g) (Set.union_subset hf hg)
   smul_mem' c f hf := (tsupport_smul_subset_right (fun _ : SpaceTime => c) f).trans hf
@@ -92,7 +97,7 @@ lemma PositiveTimeTestFunctionℂ.zero_on_nonpositive
   refine image_eq_zero_of_notMem_tsupport (fun hx_mem => ?_)
   have hx_pos : getTimeComponent x > 0 := by
     simpa [positiveTimeSet, HasPositiveTime] using f.property hx_mem
-  linarith
+  linarith only [hx, hx_pos]
 
 /-- Helper lemma: starRingEnd ℂ commutes through derivatives and preserves norms -/
 lemma starRingEnd_iteratedFDeriv_norm_eq (g : TestFunctionℂ) (n : ℕ) (x : SpaceTime) :
@@ -100,7 +105,7 @@ lemma starRingEnd_iteratedFDeriv_norm_eq (g : TestFunctionℂ) (n : ℕ) (x : Sp
   -- Use the fact that starRingEnd ℂ = Complex.conjLIE (as functions)
   have h : (fun x => starRingEnd ℂ (g x)) = Complex.conjLIE ∘ g := by
     ext y
-    simp_all
+    simp_all only [comp_apply, Complex.conjLIE_apply]
   rw [h]
   -- Now apply the norm preservation lemma for LinearIsometryEquiv
   exact LinearIsometryEquiv.norm_iteratedFDeriv_comp_left Complex.conjLIE g x n
@@ -137,6 +142,6 @@ lemma PositiveTimeTestFunction.zero_on_nonpositive
   refine image_eq_zero_of_notMem_tsupport (fun hx_mem => ?_)
   have hx_pos : getTimeComponent x > 0 := by
     simpa [positiveTimeSet, HasPositiveTime] using f.property hx_mem
-  linarith
+  linarith only [hx, hx_pos]
 
 end

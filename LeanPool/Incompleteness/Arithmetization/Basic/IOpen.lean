@@ -3,11 +3,16 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Arithmetization.Basic.Ind
-import Mathlib.Logic.Nonempty
+public import LeanPool.Incompleteness.Arithmetization.Basic.Ind
+public import LeanPool.Incompleteness.Arithmetization.Basic.PeanoMinus
+import LeanPool.Incompleteness.Arithmetization.Definability.Init
+import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-! # IOpen -/
+
+@[expose] public section
 
 
 namespace LO
@@ -546,7 +551,7 @@ macro_rules
 
 /-- Imported declaration from the Incompleteness formalization. -/
 @[app_unexpander pair]
-def pairUnexpander : Lean.PrettyPrinter.Unexpander
+meta def pairUnexpander : Lean.PrettyPrinter.Unexpander
   | `($_ $term $term2) => `(⟪$term, $term2⟫)
   | _ => throw ()
 
@@ -570,7 +575,7 @@ lemma pair_defined : Sg0-Function₂ (fun a b : V ↦ ⟪a, b⟫) via pairDef :=
 instance pair_definable : Sg0-Function₂ (pair : V → V → V) := pair_defined.to_definable
 
 instance : Bounded₂ (pair : V → V → V) :=
-  ⟨‘x y. (y * y + x) + (x * x + x + y)’, by intro v; simp [pair]; split_ifs <;> try simp [*]⟩
+  ⟨‘x y. (y * y + x) + (x * x + x + y)’, by intro v; simp [pair]; split_ifs <;> simp [*]⟩
 
 /-- Imported declaration from the Incompleteness formalization. -/
 def unpair (a : V) : V × V := if a - √a * √a < √a then (a - √a * √a, √a) else (√a, a - √a * √a - √a)

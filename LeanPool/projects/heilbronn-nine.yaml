@@ -1,0 +1,54 @@
+slug: heilbronn-nine
+title: The Heilbronn triangle problem for nine points in the unit square
+summary: >-
+  Proves that the largest possible least triangle area among nine points in the
+  closed unit square is (9√65 − 55)/320 and classifies the configurations attaining
+  it up to square symmetry and relabeling. The proof uses feasible shears to
+  reduce maximizers to five geometric families and verifies polynomial
+  exclusion certificates with a kernel-checked cover tree.
+branch: Discrete geometry
+entry_module: LeanPool.Heilbronn
+authors:
+  - The-Anh Vu-Le
+source:
+  title: Heilbronn n=9, complete exact proof and equality classification
+  url: https://github.com/vltanh/lean4-heilbronn/tree/a405d9b79c16eb34dc1c199b765d69231c7d17cf
+  github_repo: vltanh/lean4-heilbronn
+  commit: a405d9b79c16eb34dc1c199b765d69231c7d17cf
+  announcement_date: '2026-11-15T03:55:27Z'
+  announcement_url: https://github.com/vltanh/lean4-heilbronn/pull/1
+  completion_date: '2026-11-17T03:45:28Z'
+  completion_url: https://github.com/vltanh/lean4-heilbronn/actions/runs/44005175455/job/133801332446
+  provenance_url: https://github.com/vltanh/lean4-heilbronn/blob/a405d9b79c16eb34dc1c199b765d69231c7d17cf/docs/contributors.md
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  The-Anh Vu-Le directed the development. Upstream credits ChatGPT 6 Pro
+  with the draft proof and Claude Opus 5.5 with the Lean formalization.
+main_declarations:
+  - Heilbronn.Nine.optimal_value
+  - Heilbronn.Nine.heilbronn_number
+  - Heilbronn.Nine.optimal_configurations
+main_results:
+  - declaration: Heilbronn.Nine.optimal_value
+    informal: >-
+      The least triangle areas of nine-point configurations have a greatest
+      element, (9√65 − 55)/320.
+    source_ref: >-
+      Upstream nine-point proof, Heilbronn/Nine/Uniqueness.lean. Comellas
+      and Yebra's construction appears in Section 3 of doi:10.37236/1623.
+  - declaration: Heilbronn.Nine.heilbronn_number
+    informal: The Heilbronn number of the square for nine points is (9√65 − 55)/320.
+  - declaration: Heilbronn.Nine.optimal_configurations
+    informal: >-
+      A configuration in the closed unit square attains the optimum if and only
+      if it is the Comellas–Yebra configuration up to a square symmetry and
+      a permutation of the points.
+tags:
+  - discrete-geometry
+  - extremal-geometry
+  - polynomial-certificates
+msc:
+  - '52C10'
+  - '52A40'

@@ -3,11 +3,16 @@ Copyright (c) 2026 Shangtong Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shangtong Zhang
 -/
-import LeanPool.RlTheoryInLean.Defs
+module
+
+public import Mathlib.Analysis.Complex.Exponential
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # LeanPool.RlTheoryInLean.StochasticApproximation.DiscreteGronwall
 -/
+
+@[expose] public section
 
 open Real Finset
 
@@ -49,14 +54,14 @@ private theorem prod_one_add_le_prod_one_add_of_le
     intro i hi
     simp only [mem_Ico] at hi
     linarith [hc i (by linarith)]
-  · apply Finset.one_le_prod
+  · apply Finset.one_le_prod₀
     simp_all
 
 private theorem prod_one_add_le_exp_sum
     {n₀ n : ℕ} (hc : ∀ m ≥ n₀, c m ≥ 0) :
     ∏ i ∈ Ico n₀ n, (1 + c i) ≤ exp (∑ i ∈ Ico n₀ n, c i) := by
   rw [exp_sum]
-  apply prod_le_prod
+  apply prod_le_prod₀
   · intro i hi
     simp only [mem_Ico] at hi
     linarith [hc i (by linarith)]

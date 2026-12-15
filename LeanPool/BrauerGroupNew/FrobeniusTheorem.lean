@@ -3,18 +3,29 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import Mathlib.Algebra.QuaternionBasis
+public import LeanPool.BrauerGroupNew.Subfield.Defs
+public import Mathlib.Algebra.Central.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import LeanPool.BrauerGroupNew.DoubleCentralizer
+import LeanPool.BrauerGroupNew.SkolemNoether
 import LeanPool.BrauerGroupNew.Subfield.FiniteDimensional
 import LeanPool.BrauerGroupNew.Subfield.Subfield
-import Mathlib.Algebra.QuaternionBasis
-import Mathlib.Analysis.Quaternion
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # LeanPool.BrauerGroupNew.FrobeniusTheorem
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.FrobeniusTheorem`.
 -/
+
+@[expose] public section
 
 suppress_compilation
 
@@ -26,11 +37,8 @@ section prerequisites
 
 theorem rank_1_D_iso_R [Algebra ℝ D] : Module.finrank ℝ D = 1 →
     Nonempty (D ≃ₐ[ℝ] ℝ) := fun h ↦ by
-  have h' := Subalgebra.finrank_eq_one_iff (F := ℝ) (S := (⊤ : Subalgebra ℝ D))
-  have : Module.finrank ℝ (⊤ : Subalgebra ℝ D) = 1 := by
-    simp_all only [Subalgebra.finrank_eq_one_iff, Subalgebra.bot_eq_top_of_finrank_eq_one]
-  exact ⟨Subalgebra.topEquiv.symm.trans <| Subalgebra.equivOfEq _ _
-    (h'.1 this)|>.trans <| Algebra.botEquiv ℝ D⟩
+  exact ⟨(AlgEquiv.ofBijective (Algebra.ofId ℝ D)
+    (Algebra.finrank_eq_one_iff_bijective_algebraMap.mp h)).symm⟩
 
 lemma RealExtension_is_RorC (K : Type) [Field K] [Algebra ℝ K] [FiniteDimensional ℝ K] :
     Nonempty (K ≃ₐ[ℝ] ℝ) ∨ Nonempty (K ≃ₐ[ℝ] ℂ) := by
@@ -80,16 +88,7 @@ abbrev f : k →ₐ[ℝ] k where
   map_add' x y := by simp only [map_add]
   commutes' := fun r ↦ by
     simp only [AlgEquiv.commutes, Complex.coe_algebraMap, Complex.conj_ofReal]
-    rw [← mul_one (algebraMap _ _ r), ← Algebra.smul_def]
-    nth_rw 1 [← mul_one r]
-    unfold Complex.ofReal
-    rw [← smul_eq_mul, show (⟨r • 1, 0⟩ : ℂ) = r • ⟨1, 0⟩ by
-      apply Complex.ext
-      · simp only [smul_eq_mul, mul_one, Complex.real_smul, Complex.mul_re, Complex.ofReal_re,
-        Complex.ofReal_im, mul_zero, sub_zero]
-      · simp only [Complex.real_smul, Complex.mul_im, Complex.ofReal_re, mul_zero,
-        Complex.ofReal_im, mul_one, add_zero]]
-    rw [_root_.map_smul, show ⟨1, 0⟩ = (1 : ℂ) by rfl, _root_.map_one]
+    exact e.symm.commutes r
 
 omit hD' in
 lemma f_injective : Function.Injective (f k e) := by
@@ -253,7 +252,7 @@ lemma x2_is_real (x : Dˣ) (hx : ∀ z, x.1⁻¹ * f k e z * x = k.val z)
   let hx2 := hx
   have x2_is_central : x.1^2 ∈ Subalgebra.center ℝ D := by
       have x2_commutes_K := x2_comm_k _ _ _ hx
-      by_contra! hxx
+      by_contra hxx
       have xink := xsq_ink _ _ _ hx hDD
       have indep' := indep' _ _ _ hx hDD hxx
       let IsBasis := IsBasis _ _ _ hx hDD hxx
@@ -329,7 +328,7 @@ lemma x_is_in_V (x : Dˣ) (hx : ∀ z, x.1⁻¹ * f k e z * x.1 = k.val z)
   let hx' := hx hDD
   have hx := real_sq_in_R_or_V _ hx'
   have : x.1 ∉ (algebraMap ℝ D).range := by
-    by_contra! hxx
+    by_contra hxx
     obtain ⟨r, hr⟩ := hxx
     have xcomm : ∀ (y : k), x.1⁻¹ * k.val y * x.1 = k.val y := by
       intro y
@@ -406,7 +405,7 @@ lemma jij_eq_negi (x : Dˣ) (hx : ∀ z, x.1⁻¹ * f k e z * x = k.val z)
   rw [← hx, ← Complex.I, Complex.conj_I, ← mul_assoc, ← Subalgebra.coe_mul, mul_comm,
     Subalgebra.coe_mul, mul_assoc, mul_inv_cancel₀, mul_one, map_neg, Subalgebra.coe_neg]
   simp only [map_inv₀, ne_eq, ZeroMemClass.coe_eq_zero, inv_eq_zero, map_eq_zero]
-  by_contra! zero
+  by_contra zero
   apply_fun (·)^2 at zero
   rw [Pi.pow_apply, Real.sq_sqrt (le_of_lt (r_pos _ _ _ hx1 hDD)), Pi.pow_apply,
     pow_two 0, zero_mul] at zero
@@ -424,7 +423,7 @@ lemma k_sq_eq_negone (x : Dˣ) (hx : ∀ z, x.1⁻¹ * f k e z * x = k.val z)
   nth_rw 1 [← @inv_mul_cancel₀ _ _ j (by
     simp only [j_eq, map_inv₀, ne_eq, mul_eq_zero, inv_eq_zero, map_eq_zero,
       Units.ne_zero, or_false]
-    by_contra! heq
+    by_contra heq
     apply_fun (·)^2 at heq
     rw [Pi.pow_apply, Real.sq_sqrt (le_of_lt (r_pos _ _ _ hx hDD)), Pi.pow_apply,
       pow_two 0, zero_mul] at heq
@@ -509,7 +508,7 @@ lemma linindep1ij (x : Dˣ) (hx : ∀ z, x.1⁻¹ * f k e z * x = k.val z)
   · simp only [map_inv₀, Matrix.range_cons, Matrix.range_empty,
       Set.union_empty, Set.union_singleton]
     rw [Submodule.mem_span_pair]
-    by_contra! h
+    by_contra h
     obtain ⟨a, b, hab⟩ := h
     rw [show (1 : D) = (1 : k) from rfl, ← Subalgebra.coe_smul, ← Subalgebra.coe_smul,
         ← _root_.map_one e.symm, ← map_smul e.symm, ← map_smul e.symm, ← Subalgebra.coe_add,
@@ -522,7 +521,7 @@ lemma linindep1ij (x : Dˣ) (hx : ∀ z, x.1⁻¹ * f k e z * x = k.val z)
     apply_fun ((algebraMap ℝ D) (Real.sqrt (x_corre_R _ _ _ hx hDD).choose) * · ) at hab
     rw [← mul_assoc, mul_inv_cancel₀ (by
       simp_all only [ne_eq, map_eq_zero]
-      by_contra! eqzero
+      by_contra eqzero
       rw [Real.sqrt_eq_zero (le_of_lt (r_pos _ _ _ hx hDD))] at eqzero
       have := r_pos _ _ _ hx
       simp_all only [Real.sqrt_zero, map_zero, zero_mul, inv_zero, mul_zero, lt_self_iff_false]),
@@ -548,7 +547,7 @@ lemma linindepijk (x : Dˣ) (hx : ∀ z, x.1⁻¹ * f k e z * x = k.val z)
     LinearIndependent ℝ (basisijk k e x hx hDD) := by
   rw [linearIndependent_finCons]
   refine ⟨linindep1ij _ _ _ hx hDD, ?_⟩
-  by_contra! h
+  by_contra h
   simp only [Fin.range_cons, Matrix.range_cons, Matrix.range_empty, Set.union_empty,
     Set.union_singleton, Submodule.mem_span_insert] at h
   simp_rw [Submodule.mem_span_singleton] at h

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Ramanujan-Nagell theorem
+  description: Formalizes the Ramanujan-Nagell theorem, proving that the Diophantine
+    equation x^2 + 7 = 2^n has exactly the five positive-integer solutions (|x|, n)
+    = (1, 3), (3, 4), (5, 5), (11, 7), (181, 15).
+  authors:
+  - Barinder S. Banwait
+  - Xinze Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D61
+  - 11D45
+  - 11R11
+sources:
+- title: The Ramanujan-Nagell theorem
+  id: https://arxiv.org/abs/2604.09808
+  relationship: formalizes
+related_formalizations:
+- name: BarinderBanwait/ramanujan_nagell
+  id: https://github.com/BarinderBanwait/ramanujan_nagell
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ramanujanNagellExact
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,78 @@
+slug: demazure-product
+title: Extended Demazure Product on ASP Permutations
+summary: Formalizes the extended Demazure product on almost-sign-preserving integer
+  permutations, including slipface models, residuals, greedy and stingy characterizations,
+  reduction theorems, adjacent-transposition formulas, and 321-avoiding factorization
+  results. A skew-shape model realizes the shift-zero 321-avoiding ASP permutations
+  and describes two-term and Hecke factorizations by subshapes.
+branch: algebraic combinatorics
+entry_module: LeanPool.DemazureProduct
+authors:
+- Nathan Pflueger
+source:
+  title: An extended Demazure product on integer permutations via min-plus matrix
+    multiplication
+  authors:
+  - Nathan Pflueger
+  arxiv: '2206.14227'
+  github_repo: npflueger/demazure
+license: Apache-2.0
+status: verified
+provenance: mix
+main_declarations:
+- LeanPool.DemazureProduct.AspPerm.star
+- LeanPool.DemazureProduct.SkewShapes.LatticePath.shape_σ
+- LeanPool.DemazureProduct.SkewShapes.shapeFactorizationEquiv
+- LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv
+- LeanPool.DemazureProduct.ASP321a.dprod_le_iff_isolated
+main_results:
+- declaration: LeanPool.DemazureProduct.AspPerm.star
+  informal: Defines the extended Demazure product on almost-sign-preserving permutations.
+- declaration: LeanPool.DemazureProduct.AspPerm.star_assoc
+  informal: Proves associativity of the extended Demazure product on almost-sign-preserving
+    permutations.
+- declaration: LeanPool.DemazureProduct.Reduction.starGreedy
+  informal: Characterizes the Demazure product as the Bruhat-maximum of ordinary products
+    of smaller factors.
+- declaration: LeanPool.DemazureProduct.Reduction.reduce
+  informal: Reduces inequalities against a Demazure product to ordinary products of
+    Bruhat-smaller factors with fixed shift.
+- declaration: LeanPool.DemazureProduct.Reduction.lres_stingy
+  informal: Gives the stingy characterization of the left residual as a Bruhat-minimum
+    of ordinary products.
+- declaration: LeanPool.DemazureProduct.ReducedProducts.star_eq_mul_iff_reducedProduct
+  informal: Shows that the Demazure product equals ordinary multiplication exactly
+    for reduced ASP products.
+- declaration: LeanPool.DemazureProduct.Transpositions.starSigma
+  informal: Proves the adjacent-transposition formula for multiplying an ASP permutation
+    by a no-consecutive-pair involution.
+- declaration: LeanPool.DemazureProduct.ASP321a.dprod_eq_iff
+  informal: Characterizes Demazure factorizations of 321-avoiding ASP permutations
+    by isolated inversion-set decompositions.
+- declaration: LeanPool.DemazureProduct.Tableaux.setValuedTableauEquivHeckeFactorization
+  informal: Relates fixed-shift set-valued tableaux to Hecke factorizations of 321-avoiding
+    ASP permutations.
+- declaration: LeanPool.DemazureProduct.SkewShapes.LatticePath.shape_σ
+  source_ref: https://github.com/npflueger/demazure/blob/21522a502e3c07c09d5efd62c8dff19f95039662/Demazure/SkewShapes/ShapeConstruction.lean
+  informal: A lattice path compatible with a shift-zero permutation constructs a skew
+    shape whose associated permutation is the original one.
+- declaration: LeanPool.DemazureProduct.SkewShapes.shapeFactorizationEquiv
+  source_ref: https://github.com/npflueger/demazure/blob/21522a502e3c07c09d5efd62c8dff19f95039662/Demazure/SkewShapes/TwoTermFactorization.lean
+  informal: Identifies two-term Demazure factorizations by shift-zero permutations
+    with pairs of weak-order subshapes covering the original shape and having
+    nonattacking overlap.
+- declaration: LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv
+  source_ref: https://github.com/npflueger/demazure/blob/21522a502e3c07c09d5efd62c8dff19f95039662/Demazure/SkewShapes/HeckeFactorization.lean
+  informal: Identifies Hecke factorizations into shift-zero permutations with chains
+    of skew shapes.
+- declaration: LeanPool.DemazureProduct.ASP321a.dprod_le_iff_isolated
+  informal: The Demazure product inequality is equivalent to isolation in the specified
+    intersection of inversion sets.
+tags:
+- algebraic-combinatorics
+- demazure-product
+- bruhat-order
+- permutations
+msc:
+- 05E05
+- 20F55

@@ -3,16 +3,21 @@ Copyright (c) 2026 Sven Manthe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sven Manthe
 -/
+module
 
+public import Mathlib.Topology.Baire.BaireMeasurable
+public import Mathlib.Order.Heyting.Regular
+public import Mathlib.Topology.Sets.Opens
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Applications.General
 import LeanPool.AFormalizationOfBorelDeterminacyInLean.Applications.RegularOpen
-import Mathlib.Topology.Baire.BaireMeasurable
-import Mathlib.Topology.Baire.Lemmas
 
 /-!
 # LeanPool.AFormalizationOfBorelDeterminacyInLean.Applications.Meager
 
 Auxiliary declarations for the Borel determinacy formalization.
 -/
+
+@[expose] public section
 
 
 variable {X Y : Type*} [tX : TopologicalSpace X] [tY : TopologicalSpace Y]
@@ -74,7 +79,7 @@ lemma somewhereDense_iff : ¬ IsNowhereDense A ↔ ∃ U, U.Nonempty ∧ IsOpen 
   simp_rw [Subtype.dense_iff, Subtype.image_preimage_coe]; constructor
   · intro h
     use interior (closure A), Set.notMem_singleton_empty.mp h, isOpen_interior
-    apply subset_trans _ isOpen_interior.inter_closure; simp [Eq.subset, interior_subset]
+    apply subset_trans _ isOpen_interior.inter_closure; simp [interior_subset]
   · intro ⟨U, hUd, hUo, hUs⟩; simp_rw [IsNowhereDense, ← Set.nonempty_iff_ne_empty]
     use hUd.choose; rw [mem_interior]
     use U, subset_trans hUs (closure_mono Set.inter_subset_right), hUo, hUd.choose_spec
@@ -181,7 +186,7 @@ lemma residual_le_openDense : residual X ≤ openDenseFilter := by
   unfold openDenseFilter
   rw [openDenseFilterBasis.hasBasis.ge_iff]
   exact fun _ h ↦ residual_of_dense_open h.1 h.2
-lemma isMeagre_iff_eq_countable_union_isNowhereDense {s : Set X} :
+lemma Descriptive.isMeagre_iff_eq_countable_union_isNowhereDense {s : Set X} :
     IsMeagre s ↔ ∃ S : Set (Set X), (∀ t ∈ S, IsNowhereDense t) ∧ S.Countable ∧ s = ⋃₀ S := by
   rw [isMeagre_iff_countable_union_isNowhereDense]; constructor
   · intro ⟨S, h1, h2, h3⟩
@@ -194,7 +199,7 @@ lemma isMeagre_iff_eq_countable_union_isNowhereDense {s : Set X} :
     exact ⟨S, h1, h2, subset_rfl⟩
 lemma IsMeagre.eq_countable_union_isNowhereDense (h : IsMeagre A) :
   ∃ f : ℕ → {t : Set X | IsNowhereDense t}, A = ⋃ n, f n := by
-  rw [isMeagre_iff_eq_countable_union_isNowhereDense] at h
+  rw [Descriptive.isMeagre_iff_eq_countable_union_isNowhereDense] at h
   obtain ⟨S, h1, h2, rfl⟩ := h
   by_cases hS : S.Nonempty
   · rw [Set.countable_iff_exists_surjective hS] at h2
@@ -210,7 +215,7 @@ lemma IsMeagre.interior [BaireSpace X] {U : Set X} (hU : IsMeagre U) : interior 
   simpa only [Set.compl_empty, ← closure_compl, ← dense_iff_closure_eq]
     using dense_of_mem_residual hU
 lemma isMeagre_image (hf : IsInducing f) (h : IsMeagre A) : IsMeagre (f '' A) := by
-  rw [isMeagre_iff_eq_countable_union_isNowhereDense] at *
+  rw [Descriptive.isMeagre_iff_eq_countable_union_isNowhereDense] at *
   obtain ⟨S, h1, h2, h3⟩ := h
   use (fun s ↦ f '' s) '' S
   constructor
@@ -279,7 +284,7 @@ lemma forces_trans (hU : U ⊩ V) (h : V ⊩ A) : U ⊩ A := by
   exact (hU.union h).mono diff_subset_union
 lemma forces_congr {U : tX.Opens} (h : A =ᵇ B) : U ⊩ A ↔ U ⊩ B := by
   simp_rw [forces_iff_isMeagre]
-  exact isMeagre_congr (Filter.EventuallyEq.rfl.diff h)
+  exact isMeagre_congr (Filter.EventuallyEqSet.rfl.diff h)
 private lemma forces_disjoint_iUnion_left {I} (U : I → tX.Opens)
   (hd : Pairwise (Function.onFun Disjoint (fun i ↦ (U i : Set X)))) (h : ∀ i, U i ⊩ A) :
   ⨆ i, U i ⊩ A := by

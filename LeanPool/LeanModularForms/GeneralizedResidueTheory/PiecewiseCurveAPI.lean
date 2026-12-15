@@ -3,25 +3,12 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
-import Mathlib.Tactic.Common
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.Periodic
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Topology.Homotopy.Basic
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Piecewise C¹ Curve API
@@ -39,6 +26,8 @@ consecutive segment defined by the partition.
 * `PiecewiseC1Curve.forall_Icc_of_forall_consecutive` - prove a property on [a,b] from
   each consecutive interval [pᵢ, pᵢ₊₁]
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Complex
 
@@ -96,7 +85,7 @@ theorem sortedPartition_head (γ : PiecewiseC1Curve) :
   have hne := sortedPartition_nonempty γ
   have h_a_mem : γ.a ∈ γ.sortedPartition :=
     (mem_sortedPartition γ γ.a).mpr γ.endpoints_in_partition.1
-  linarith [(sortedPartition_mem_Icc γ _ (List.head_mem hne)).1,
+  linarith only [hne, h_a_mem, (sortedPartition_mem_Icc γ _ (List.head_mem hne)).1,
     (sortedPartition_sorted γ).rel_head h_a_mem]
 
 /-- Helper: in a sorted list, every element is ≤ the last element. -/
@@ -123,7 +112,7 @@ theorem sortedPartition_last (γ : PiecewiseC1Curve) :
   have hne := sortedPartition_nonempty γ
   have h_b_mem : γ.b ∈ γ.sortedPartition :=
     (mem_sortedPartition γ γ.b).mpr γ.endpoints_in_partition.2
-  linarith [(sortedPartition_mem_Icc γ _ (List.getLast_mem hne)).2,
+  linarith only [hne, h_b_mem, (sortedPartition_mem_Icc γ _ (List.getLast_mem hne)).2,
     (sortedPartition_sorted γ).rel_getLast h_b_mem]
 
 /-! ### Consecutive pairs cover `[a, b]` -/
@@ -180,7 +169,7 @@ theorem sortedPartition_tail_nonempty (γ : PiecewiseC1Curve) :
   have hlen2 : γ.sortedPartition.length ≤ 1 := by
     rcases List.exists_cons_of_ne_nil (sortedPartition_nonempty γ) with ⟨hd, tl, heq⟩
     simp_all
-  linarith
+  linarith only [hlen, hlen2]
 
 /-- The union of `Icc p.1 p.2` over all `p ∈ consecutivePairs γ` covers `[a, b]`. -/
 theorem consecutivePairs_cover (γ : PiecewiseC1Curve) :

@@ -3,10 +3,15 @@ Copyright (c) 2026 Xuanji Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanji Li
 -/
+module
 
-import LeanPool.Chudnovsky.SingularModuli.ModularPolynomialZ
+public import LeanPool.Chudnovsky.SingularModuli.ModularPolynomialQ
+public import LeanPool.Chudnovsky.SingularModuli.QuadraticPoints
 import LeanPool.Chudnovsky.SingularModuli.CMRelations
+import LeanPool.Chudnovsky.SingularModuli.FormReduction
+import LeanPool.Chudnovsky.SingularModuli.ModularPolynomialZ
 import LeanPool.Chudnovsky.SingularModuli.Valence
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Tactic.NormNum.Prime
 
 /-!
@@ -45,6 +50,8 @@ Let `j₀ := j τ₁₆₃` and `x` an arbitrary complex root of `minpoly ℚ j�
 * **(C7)** Hence `x = j τ′ = j τ₁₆₃ = j₀`; every root of `minpoly ℚ j₀` equals `j₀`, and the
   Vieta relation on the subleading coefficient (a rational) forces `j₀ ∈ ℚ`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -105,7 +112,7 @@ def cmGL (n : ℤ) : GL (Fin 2) ℝ :=
 
 lemma cmGL_det_pos (n : ℤ) : 0 < (cmGL n).det.val := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, val_cmGL, Matrix.det_fin_two_of]
-  nlinarith [sq_nonneg (2 * (n : ℝ) + 1)]
+  linarith [sq_nonneg (2 * (n : ℝ) + 1)]
 
 /-- **`M_n` fixes `τ₁₆₃`** as a Möbius transformation. -/
 lemma cmGL_smul_eq (n : ℤ) : cmGL n • τ₁₆₃ = τ₁₆₃ := by
@@ -130,10 +137,8 @@ lemma cmGL_factor (n : ℤ) [NeZero m] (hm : (m : ℤ) = n ^ 2 + n + 41) :
   have hmR : (m : ℝ) = (n : ℝ) ^ 2 + (n : ℝ) + 41 := by exact_mod_cast hm
   have hcoe : ((cmGamma n : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![n + 1, -1; 1, 0] := rfl
   apply Matrix.GeneralLinearGroup.ext
-  intro a c
-  fin_cases a <;> fin_cases c <;>
-    simp [val_cmGL, val_Acol, hcoe, Matrix.mul_apply, Fin.sum_univ_two]
-  nlinarith [hmR]
+  simp [Fin.forall_fin_two, val_cmGL, val_Acol, hcoe, Matrix.mul_apply, Fin.sum_univ_two]
+  linear_combination hmR
 
 /-- **The `b`-coset value at `τ₁₆₃`.** `j (Acol m n • τ₁₆₃) = j τ₁₆₃`. -/
 lemma cm_coset_val (n : ℤ) [NeZero m] (hm : (m : ℤ) = n ^ 2 + n + 41) :
@@ -264,7 +269,7 @@ lemma exists_primitive_isRoot {F : BQF} {τ : ℍ} (hpd : IsPosDef F) (hroot : I
         simp only [disc, ha0, hb0, hc0]; ring
       have hdneg := hpd.2
       rw [hdF] at hdneg
-      nlinarith [hdneg, sq_nonneg d, hdpos]
+      exact neg_of_mul_neg_right hdneg (sq_nonneg d)
   · -- root
     simp only [IsRoot] at hroot ⊢
     rw [ha0, hb0, hc0] at hroot
@@ -308,7 +313,7 @@ lemma fixes_of_coset {e f g : ℤ} (γ : SL(2, ℤ)) {Aτ τ' : ℍ}
       simp only [eq_intCast] at h0
       push_cast at h0
       obtain ⟨hc0, hd0⟩ := QF.int_lin_eq_zero Aτ h0
-      rw [hc0, hd0] at hdet; simp at hdet
+      rw [hc0, hd0] at hdet; simp only [Fin.isValue, mul_zero, sub_self, zero_ne_one] at hdet
     rw [eq_div_iff hden, hW] at hco
     simp only [eq_intCast] at hco
     simp only [QF.Fixes]
@@ -330,14 +335,14 @@ lemma exists_fixes_of_coincidence [Fact m.Prime] {τ' : ℍ} {i : Option (ZMod m
     obtain ⟨γ, hγ⟩ := j_injective_mod_Γ hj
     obtain ⟨p, q, r, s, hfix, hdet⟩ :=
       fixes_of_coset (e := (m : ℤ)) (f := 0) (g := 1) γ
-        (by rw [coe_AInf_smul]; push_cast; ring) (by norm_num) hγ.symm
+        (by rw [coe_AInf_smul]; push_cast; ring) (by norm_num only) hγ.symm
     exact ⟨p, q, r, s, hfix, by rw [hdet]; ring⟩
   | some b =>
     have hj : j (Acol m (b.val : ℤ) • τ') = j τ' := by rw [← f_some]; exact h
     obtain ⟨γ, hγ⟩ := j_injective_mod_Γ hj
     obtain ⟨p, q, r, s, hfix, hdet⟩ :=
       fixes_of_coset (e := 1) (f := (b.val : ℤ)) (g := (m : ℤ)) γ
-        (by rw [coe_Acol_smul]; push_cast; ring) (by exact_mod_cast hmpos.ne') hγ.symm
+        (by rw [coe_Acol_smul]; push_cast; ring) (by exact Nat.cast_ne_zero.mpr hmpos.ne') hγ.symm
     exact ⟨p, q, r, s, hfix, by rw [hdet]; ring⟩
 
 /-- **(C4), packaged.** A coset coincidence at `τ′` produces a positive-definite integer form
@@ -361,10 +366,7 @@ lemma exists_form_of_coincidence [Fact m.Prime] {τ' : ℍ} {i : Option (ZMod m)
     have hnat : s.natAbs * s.natAbs = m := by
       have h1 : (↑(s.natAbs * s.natAbs) : ℤ) = (m : ℤ) := by rw [Int.natAbs_mul_self]; exact hsq
       exact_mod_cast h1
-    have hdvd : s.natAbs ∣ m := ⟨s.natAbs, hnat.symm⟩
-    rcases hprime.eq_one_or_self_of_dvd _ hdvd with hh | hh
-    · rw [hh] at hnat; have := hprime.two_le; omega
-    · rw [hh] at hnat; nlinarith [hprime.two_le]
+    exact hprime.not_isSquare ⟨s.natAbs, hnat.symm⟩
   -- the fixing form `(r, s−p, −q)`
   have hroot0 : QF.IsRoot ⟨r, s - p, -q⟩ τ' := by
     simp only [QF.IsRoot, QF.Fixes] at hfix ⊢; push_cast

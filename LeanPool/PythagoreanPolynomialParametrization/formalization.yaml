@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Polynomial parametrizations of Pythagorean triples
+  description: Formalizes Frisch and Vaserstein's result that Pythagorean triples
+    are not parametrizable by one triple of integer-coefficient polynomials in any
+    number of variables, but are parametrizable by a single triple of integer-valued
+    rational polynomials, including the positive and sixteen-parameter variants.
+  authors:
+  - Lazar Milikic
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D09
+  - 11D85
+  - 13F20
+sources:
+- title: Parametrization of Pythagorean triples by a single triple of polynomials
+  id: https://doi.org/10.1016/j.jpaa.2007.05.019
+  relationship: formalizes
+  authors:
+  - Sophie Frisch
+  - Leonid Vaserstein
+related_formalizations:
+- name: epfl-lara/AutoformalizedProjects
+  id: https://github.com/epfl-lara/AutoformalizedProjects
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.PythagoreanPolynomialParametrization.exists_int_valued_parametrization
+  - declaration: LeanPool.PythagoreanPolynomialParametrization.no_int_poly_parametrization
+  - declaration: LeanPool.PythagoreanPolynomialParametrization.positive_triples_parametrization
+  - declaration: LeanPool.PythagoreanPolynomialParametrization.exists_16_param_parametrization
+  - declaration: LeanPool.PythagoreanPolynomialParametrization.single_intValued_parametrization_yields_finite_intPoly_parametrization
+  - declaration: LeanPool.PythagoreanPolynomialParametrization.integerValued_polynomial_ring_not_uniqueFactorization
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

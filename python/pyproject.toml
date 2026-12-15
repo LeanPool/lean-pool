@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "click>=8.1",
+    "jsonschema>=4.23,<5",
     "pyyaml>=6.0",
 ]
 

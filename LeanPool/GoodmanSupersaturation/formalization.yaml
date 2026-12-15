@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Goodman's formula and clique supersaturation for two-colourings
+  description: Counts monochromatic structures in a red/blue colouring of a complete
+    graph, given as a `SimpleGraph` and its complement. Proves Goodman's formula for
+    monochromatic triangles, inside any finite vertex set and globally, with its degree-imbalance
+    form, the bound n(n-1)(n-5)/24, equality for graphs regular of degree k on 2k+1
+    vertices, and the stronger bound n(n-2)(n-4)/24 for even n. Also proves monochromatic
+    books, an edge-balance inequality, supersaturation of monochromatic cliques by
+    averaging (made unconditional at the diagonal Ramsey number of the pool's FiniteRamsey
+    project), and a counted Erdős–Szekeres recursion giving explicit lower bounds
+    on the number of red k-cliques or blue l-cliques.
+  authors:
+  - Brian Sanders
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C55
+  - 05C35
+  - 05D10
+sources:
+- title: Goodman's formula and supersaturation for two-colourings
+  id: https://github.com/Egly443/lean-goodman-supersaturation
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Egly443/lean-goodman-supersaturation
+  id: https://github.com/Egly443/lean-goodman-supersaturation
+  relationship: adapts
+  note: 'Source revision recorded on import: 6c32aa44315c4627ceff231bd15c8d48fa4bf2e7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.goodman_within
+  - declaration: SimpleGraph.goodman_bound
+  - declaration: SimpleGraph.IsRegularOfDegree.goodman_eq
+  - declaration: SimpleGraph.supersaturation
+  - declaration: SimpleGraph.choose_le_card_cliqueFinset_add_mul_choose_ramseyNumber
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: First Order Language of ZF Set Theory
+  description: Formalizes ZF set theory inside Lean's `FirstOrder.Language` framework,
+    enabling meta-mathematical arguments such as elementary submodels.
+  authors:
+  - Tetsuya Ishiu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03B10
+  - 03E30
+sources:
+- title: Set Theory
+  id: https://doi.org/10.1007/3-540-44761-X
+  relationship: formalizes
+  authors:
+  - Thomas Jech
+related_formalizations:
+- name: ishiut/fo_zfc
+  id: https://github.com/ishiut/fo_zfc
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FirstOrder.ZFC.ModelZF
+  - declaration: FirstOrder.ZFC.ext_induction
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

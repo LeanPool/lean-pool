@@ -3,9 +3,10 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Example23
-import LeanPool.DomainTheory.Neighborhood.Theorem41
+public import LeanPool.DomainTheory.Neighborhood.Theorem41
+public import LeanPool.DomainTheory.Neighborhood.ExampleB
 
 /-!
 # Example 4.4 (Scott 1981, PRG-19, §4) — the domain `C` of binary sequences
@@ -51,6 +52,8 @@ The data constructions (`C`, `consMap`) are **choice-free** (`#print axioms ⊆
 Quot.sound}`).
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood.Example44
 
 open Domain.Neighborhood NeighborhoodSystem ApproximableMap ExampleB
@@ -61,7 +64,7 @@ open Domain.Neighborhood NeighborhoodSystem ApproximableMap ExampleB
 concatenation. -/
 theorem prepend_singleton (σ τ : Str) : prepend σ {τ} = {σ ++ τ} := by
   ext w
-  simp_all
+  simp_all only [mem_prepend, Set.mem_singleton_iff, exists_eq_left]
 
 /-- Prepending is monotone in its set argument. -/
 theorem prepend_mono (σ : Str) {X X' : Set Str} (h : X' ⊆ X) : prepend σ X' ⊆ prepend σ X := by
@@ -86,7 +89,8 @@ theorem singleton_cone_nd (σ τ : Str) :
     ({τ} : Set Str) ⊆ cone σ ∨ cone σ ⊆ {τ} ∨ ({τ} : Set Str) ∩ cone σ = ∅ := by
   by_cases h : σ <+: τ
   · exact Or.inl (singleton_subset_cone.mpr h)
-  · simp_all
+  · simp_all only [Set.singleton_subset_iff, mem_cone, Set.subset_singleton_iff,
+    not_false_eq_true, Set.singleton_inter_of_notMem, or_true]
 
 /-- Any two neighbourhoods of `C` are nested or disjoint. -/
 theorem nestedOrDisjoint : NestedOrDisjoint memC := by
@@ -102,7 +106,8 @@ theorem nestedOrDisjoint : NestedOrDisjoint memC := by
     · exact Or.inr (Or.inr h)
   · by_cases h : σ = τ
     · subst h; exact Or.inl (Set.Subset.refl _)
-    · simp_all
+    · simp_all only [Set.subset_singleton_iff, Set.mem_singleton_iff, imp_false, forall_eq,
+      not_false_eq_true, Set.singleton_inter_of_notMem, or_true]
 
 /-- **Example 4.4 (Scott 1981, PRG-19).** The neighbourhood system `C` of finite
 or infinite binary
@@ -132,11 +137,6 @@ theorem memC_prepend (σ : Str) {X : Set Str} (hX : memC X) : memC (prepend σ X
   rcases hX with ⟨ρ, rfl⟩ | ⟨ρ, rfl⟩
   · exact Or.inl ⟨σ ++ ρ, prepend_cone σ ρ⟩
   · exact Or.inr ⟨σ ++ ρ, prepend_singleton σ ρ⟩
-
-/-- `σX ⊆ X` along the prefix order: a prepended neighbourhood is contained in any
-neighbourhood it
-refines. (Used only via `prepend_mono`; kept implicit.) -/
-theorem prepend_subset_self : True := trivial
 
 /-- **Example 4.4 — the successors `x ↦ bx`.** The approximable map prepending the
 bit `b`:

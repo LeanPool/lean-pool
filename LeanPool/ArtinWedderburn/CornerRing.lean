@@ -3,16 +3,19 @@ Copyright (c) 2026 Matevz Miščič, Maša Žaucer, Job Petrovčič. All rights 
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Matevz Miščič, Maša Žaucer, Job Petrovčič
 -/
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.Algebra.Field.Defs
-import Mathlib.RingTheory.SimpleRing.Basic
-import Mathlib.Algebra.Ring.Idempotent
-import Mathlib.Algebra.Ring.MinimalAxioms
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import LeanPool.ArtinWedderburn.PrimeRing
-import LeanPool.ArtinWedderburn.NonUnitalToUnital
-import LeanPool.ArtinWedderburn.Auxiliary
+module
+
+public import LeanPool.ArtinWedderburn.PrimeRing
+public import LeanPool.ArtinWedderburn.NonUnitalToUnital
+public import LeanPool.ArtinWedderburn.Auxiliary
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.RingTheory.Artinian.Defs
+public import Mathlib.Tactic.NoncommRing
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # Corner subrings `eRe`
@@ -23,6 +26,8 @@ subring of `R` consisting of elements of the form `e * x * e`. It becomes a
 artinianness, primality, lifts and pushes of ideals, and isomorphisms between
 corner subrings of equal idempotents.
 -/
+
+@[expose] public section
 
 namespace LeanPool.ArtinWedderburn
 
@@ -430,10 +435,7 @@ theorem lift_acc_then_ideal_acc (idem_e : IsIdempotentElem e) (J : Ideal R)
 -- a) If R is artinian, then the corner ring is artinian
 theorem corner_ring_artinian [h_ar : IsArtinian R R] :
     IsArtinian (CornerSubring idem_e) (CornerSubring idem_e) := by
-  unfold IsArtinian at *
-  unfold WellFoundedLT at *
-  have Iacc : ∀ I : Ideal R, Acc (fun x y => x < y) I := fun I ↦ WellFounded.apply h_ar.wf I
-  apply IsWellFounded.mk
+  have Iacc : ∀ I : Ideal R, Acc (fun x y => x < y) I := fun I ↦ WellFounded.apply h_ar I
   have allacc : ∀ I : Ideal (CornerSubring idem_e), Acc (fun x y => x < y) I := by
     intro I
     have h : Acc (fun x y => x < y) (idealPush idem_e (idealLift idem_e I)) :=

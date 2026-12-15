@@ -3,11 +3,10 @@ Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rado Kirov
 -/
+module
 
-import LeanPool.JacobianDiffgeo.Forms.Coeffs
+public import LeanPool.JacobianDiffgeo.Forms.Coeffs
 import LeanPool.JacobianDiffgeo.Surface.Bridges
-import Mathlib.Analysis.Normed.Operator.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
 /-!
 # Analyticity characterization of holomorphic 1-forms (CC1, design §2.2)
@@ -30,6 +29,8 @@ Main declarations:
   `RS.Form1.continuousOn_coeffIn` — coefficients of holomorphic 1-forms are analytic on chart
   targets (any maximal-atlas chart).
 -/
+
+@[expose] public section
 
 open scoped ContDiff Manifold Bundle
 open Set IsManifold
@@ -171,7 +172,7 @@ theorem contMDiffAt_section_iff_analyticAt_coeffInFun
     ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, ℂ →L[ℂ] ℂ)) ω
         (fun p => Bundle.TotalSpace.mk' (ℂ →L[ℂ] ℂ) p (σ p)) x ↔
       AnalyticAt ℂ (coeffInFun (chartAt ℂ x) σ) (chartAt ℂ x x) := by
-  rw [Bundle.contMDiffAt_section, contMDiffAt_iff_analyticAt_comp_chartAt,
+  rw [Bundle.contMDiffAt_section_iff, contMDiffAt_iff_analyticAt_comp_chartAt,
     analyticAt_clm_iff_apply_one]
   refine analyticAt_congr ?_
   filter_upwards [(chartAt ℂ x).open_target.mem_nhds (mem_chart_target ℂ x)] with z hz

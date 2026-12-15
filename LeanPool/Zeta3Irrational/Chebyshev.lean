@@ -3,18 +3,16 @@ Copyright (c) 2026 Junqi Liu, Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Junqi Liu, Jujian Zhang
 -/
+module
 
-import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.NumberTheory.Chebyshev
+import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Data.Rat.Cast.OfScientific
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Tactic.NormNum.BigOperators
 
 /-!
 # Chebyshev estimates needed for the ζ(3) irrationality argument
@@ -23,6 +21,8 @@ This file ports the elementary, `sorry`-free Chebyshev estimate used by the
 upstream PrimeNumberTheoremAnd development. It gives an eventual bound
 `ψ x ≤ 1.13 x`, enough to control the lcm denominator in Beukers' proof.
 -/
+
+@[expose] public section
 
 namespace LeanPool.Zeta3Irrational
 namespace ChebyshevAux
@@ -46,7 +46,7 @@ noncomputable def T (x : ℝ) : ℝ :=
   ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, log n
 
 theorem T.le (x : ℝ) (hx : 1 ≤ x) : T x ≤ x * log x - x + 1 + log x := by
-  rw [T, ← Ico_insert_right <| Nat.one_le_iff_ne_zero.mpr (Nat.floor_pos.mpr hx).ne',
+  rw [T, ← insert_right_Ico <| Nat.one_le_iff_ne_zero.mpr (Nat.floor_pos.mpr hx).ne',
     sum_insert right_notMem_Ico]
   have : MonotoneOn log (Set.Icc (1 : ℕ) ⌊x⌋₊) :=
     fun a ha _ _ hab ↦ log_le_log (lt_of_lt_of_le one_pos (by grind)) hab
@@ -78,7 +78,7 @@ theorem T.le (x : ℝ) (hx : 1 ≤ x) : T x ≤ x * log x - x + 1 + log x := by
 
 theorem T.ge (x : ℝ) (hx : 1 ≤ x) : T x ≥ x * log x - x + 1 - log x := by
   have hone_le_floor : 1 ≤ ⌊x⌋₊ := Nat.one_le_iff_ne_zero.mpr (Nat.floor_pos.mpr hx).ne'
-  simp only [T, ← Ico_insert_right hone_le_floor, sum_insert right_notMem_Ico]
+  simp only [T, ← insert_right_Ico hone_le_floor, sum_insert right_notMem_Ico]
   have mono_log : MonotoneOn log (Set.Icc (1 : ℕ) ⌊x⌋₊) := fun a ha _ _ hab ↦
     log_le_log (lt_of_lt_of_le one_pos (by simpa using ha.1)) hab
   have h1 : ∀ n ≥ 1, ∑ i ∈ Ico 1 n, log (i + 1 : ℕ) = log n + ∑ i ∈ Ico 1 n, log i := by
@@ -174,12 +174,11 @@ private lemma floor_div_bounds {y : ℝ} (hy : 0 ≤ y) {k : ℕ} (hk : 1 ≤ k)
   have hdivnn : 0 ≤ y / k := div_nonneg hy hk'.le
   refine ⟨Nat.le_floor ?_, ?_⟩
   · push_cast
-    have := Nat.floor_le hdivnn
-    calc ((k : ℝ) * ⌊y / k⌋₊) = k * (y / k) - k * (y / k - ⌊y / k⌋₊) := by ring
-      _ ≤ k * (y / k) := by nlinarith [Nat.floor_le hdivnn]
-      _ = y := mul_div_cancel₀ _ hk'.ne'
+    exact (mul_le_mul_of_nonneg_left (Nat.floor_le hdivnn) hk'.le).trans_eq
+      (mul_div_cancel₀ _ hk'.ne')
   · have hlt : y / k < ⌊y / k⌋₊ + 1 := Nat.lt_floor_add_one (y / k)
-    have hy_lt : y < (k : ℝ) * (⌊y / k⌋₊ + 1) := by linarith [(div_lt_iff₀ hk').mp hlt]
+    have hy_lt : y < (k : ℝ) * (⌊y / k⌋₊ + 1) := by
+      simpa only [mul_comm] using (div_lt_iff₀ hk').mp hlt
     have : (⌊y⌋₊ : ℝ) < (k : ℝ) * (⌊y / k⌋₊ + 1) := (Nat.floor_le hy).trans_lt hy_lt
     exact_mod_cast this
 
@@ -278,9 +277,9 @@ lemma a_simpl : a = (7 / 15) * Real.log 2 + (3 / 10) * Real.log 3 + (1 / 6) * Re
 
 theorem a_bound : a ∈ Set.Icc 0.92129 0.92130 := by
   norm_num [ChebyshevAux.a_simpl]
-  constructor <;>
-    nlinarith [Real.log_two_gt_d9, Real.log_two_lt_d9, Real.log_three_gt_d9,
-      Real.log_three_lt_d9, Real.log_five_gt_d9, Real.log_five_lt_d9]
+  constructor
+  · linarith only [Real.log_two_gt_d9, Real.log_three_gt_d9, Real.log_five_gt_d9]
+  · linarith only [Real.log_two_lt_d9, Real.log_three_lt_d9, Real.log_five_lt_d9]
 
 /-- The error term in Stirling's integral approximation for `T x`. -/
 noncomputable def e (x : ℝ) : ℝ :=
@@ -329,7 +328,7 @@ lemma Finsupp.abs_sum_le (A : Type*) (ν : A →₀ ℝ) (g : A → ℝ → ℝ)
 private lemma log_30_gt : (3.401197 : ℝ) < log 30 := by
   have h30 : log (30 : ℝ) = log 2 + log 3 + log 5 := by
     rw [show (30 : ℝ) = (2 * 3) * 5 by norm_num, log_mul, log_mul] <;> norm_num
-  nlinarith [Real.log_two_gt_d9, Real.log_three_gt_d9, Real.log_five_gt_d9]
+  linarith only [h30, Real.log_two_gt_d9, Real.log_three_gt_d9, Real.log_five_gt_d9]
 
 theorem U_bound (x : ℝ) (hx : 30 ≤ x) : |U x - a * x| ≤ 5 * log x - 5 := by
   have hxpos : 0 < x := lt_of_lt_of_le (by norm_num) hx
@@ -479,12 +478,12 @@ theorem psi_upper_coarse (x : ℝ) (hx : 30 ≤ x) :
       have hnonneg : 0 ≤ a * x * (1 / 6) ^ n := by
         have ha_nonneg : 0 ≤ a := by linarith [a_bound.1]
         positivity
-      have htail6 : 6 * (x / 6 ^ n) ≤ 180 := by nlinarith
+      have htail6 : 6 * (x / 6 ^ n) ≤ 180 := by linarith only [h_tail]
       have hmain :
           a * x * (1 - (1 / 6 : ℝ) ^ n) / (1 - 1 / 6) ≤ 6 * a * x / 5 := by
         norm_num
-        nlinarith
-      nlinarith
+        linarith only [hnonneg]
+      linarith only [htail6, hmain]
 
 theorem eventually_psi_le_mul :
     ∀ᶠ x : ℝ in atTop, ψ x ≤ (113 / 100 : ℝ) * x := by
@@ -494,7 +493,7 @@ theorem eventually_psi_le_mul :
   have hsmall := h_logsq.bound (c := 1 / 50) (by norm_num)
   filter_upwards [hsmall, eventually_ge_atTop (30 : ℝ), eventually_ge_atTop (5 : ℝ),
     eventually_ge_atTop (3 : ℝ)] with x hxsmall hx30 hx5 hx3
-  have hxpos : 0 < x := by linarith
+  have hxpos : 0 < x := lt_of_lt_of_le (by norm_num) hx30
   have hlog_nonneg : 0 ≤ log x := log_nonneg (by linarith)
   have hlog1 : 1 ≤ log x := by
     rw [le_log_iff_exp_le hxpos]
@@ -503,7 +502,7 @@ theorem eventually_psi_le_mul :
     rw [le_log_iff_exp_le (by norm_num : (0 : ℝ) < 6)]
     exact le_trans Real.exp_one_lt_three.le (by norm_num)
   have hrem_small : 5 * (log x) ^ 2 + 180 ≤ (1 / 50 : ℝ) * x := by
-    have hnonneg : 0 ≤ 5 * (log x) ^ 2 + 180 := by nlinarith [sq_nonneg (log x)]
+    have hnonneg : 0 ≤ 5 * (log x) ^ 2 + 180 := by positivity
     simpa [Real.norm_eq_abs, abs_of_nonneg hnonneg, abs_of_nonneg hxpos.le] using hxsmall
   have hfloor_le :
       (⌊log (x / 5) / log 6⌋₊ : ℝ) ≤ log (x / 5) / log 6 := by
@@ -518,23 +517,23 @@ theorem eventually_psi_le_mul :
     · exact div_le_self hxpos.le (by norm_num : (1 : ℝ) ≤ 5)
   have hmiddle :
       (⌊log (x / 5) / log 6⌋₊ : ℝ) * (5 * log x - 5) ≤ 5 * (log x) ^ 2 := by
-    have hfactor_nonneg : 0 ≤ 5 * log x - 5 := by nlinarith
+    have hfactor_nonneg : 0 ≤ 5 * log x - 5 := by linarith only [hlog1]
     have hdiv_le_log : log (x / 5) / log 6 ≤ log x :=
-      div_le_of_le_mul₀ (by linarith) hlog_nonneg
-        (by nlinarith [hlog_div_le, hlog6, hlog_nonneg])
+      div_le_of_le_mul₀ (by linarith only [hlog6]) hlog_nonneg
+        (hlog_div_le.trans (le_mul_of_one_le_right hlog_nonneg hlog6))
     calc
       (⌊log (x / 5) / log 6⌋₊ : ℝ) * (5 * log x - 5)
           ≤ (log (x / 5) / log 6) * (5 * log x - 5) :=
             mul_le_mul_of_nonneg_right hfloor_le hfactor_nonneg
       _ ≤ log x * (5 * log x - 5) := by
         exact mul_le_mul_of_nonneg_right hdiv_le_log hfactor_nonneg
-      _ ≤ 5 * (log x) ^ 2 := by nlinarith
+      _ ≤ 5 * (log x) ^ 2 := by nlinarith only [hlog_nonneg]
   calc
     ψ x ≤ 6 * a * x / 5 + (⌊log (x / 5) / log 6⌋₊ : ℝ) * (5 * log x - 5) + 180 :=
       psi_upper_coarse x hx30
     _ ≤ (111 / 100 : ℝ) * x + (5 * (log x) ^ 2 + 180) := by
-      have ha : 6 * a / 5 ≤ (111 / 100 : ℝ) := by nlinarith [a_bound.2]
-      nlinarith
+      have ha : 6 * a / 5 ≤ (111 / 100 : ℝ) := by linarith only [a_bound.2]
+      linarith only [mul_le_mul_of_nonneg_right ha hxpos.le, hmiddle]
     _ ≤ (111 / 100 : ℝ) * x + (1 / 50 : ℝ) * x := by gcongr
     _ = (113 / 100 : ℝ) * x := by ring
 

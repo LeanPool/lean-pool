@@ -3,16 +3,33 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import LeanPool.BrauerGroupNew.Wedderburn
+public import Mathlib.Algebra.Azumaya.Defs
+public import Mathlib.Algebra.BrauerGroup.Defs
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Morita.Basic
 import LeanPool.BrauerGroupNew.BrauerGroup
 import LeanPool.BrauerGroupNew.LemmasAboutSimpleRing
+import LeanPool.BrauerGroupNew.Mathlib.RingTheory.TwoSidedIdeal.Operations
 import LeanPool.BrauerGroupNew.Morita.ChangeOfRings
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Central.Matrix
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.RingTheory.FiniteLength
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
 # LeanPool.BrauerGroupNew.Azumaya.Basic
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.Azumaya.Basic`.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -45,8 +62,7 @@ lemma IsCentral.left_of_tensor (B C : Type*)
     obtain ⟨b, hb0, hb⟩ := hx
     rw [Subalgebra.mem_center_iff] at hb0 ⊢
     intro bc
-    induction bc using TensorProduct.induction_on with
-    | zero => simp
+    induction bc using TensorProduct.inductionOn with
     | tmul b' c =>
       subst hb
       simp only [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
@@ -247,7 +263,7 @@ lemma Mat.inv_toFun1' (n : ℕ) :
   Basis.ext ((Matrix.stdBasis _ _ _).tensorProduct ((Matrix.stdBasis _ _ _).map (opLinearEquiv ..)))
   fun ⟨⟨i0, j0⟩, k0, l0⟩ ↦  by
     simp [stdBasis_eq_single, AlgHom.mulLeftRight_apply,
-      single, ite_and, mul_apply, Fintype.sum_prod_type]
+      single, ite_and, Matrix.mul_apply, Fintype.sum_prod_type]
 
 lemma Mat.inv_toFun2' (n : ℕ) :
     (AlgHom.mulLeftRight R (Matrix (Fin n) (Fin n) R)).toLinearMap.comp (Mat.inv R n) = .id := by

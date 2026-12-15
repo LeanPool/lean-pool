@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Chip-Firing with Lean 4
+  description: A Lean 4 / Mathlib formalization of Baker and Norine's Riemann-Roch
+    theorem for finite graphs. Chip configurations on a finite graph, modulo chip-firing
+    moves, form an abelian group analogous to the group of line bundles on a compact
+    Riemann surface. Each class can be assigned a rank, analogous to the dimension
+    of a linear series. These ranks then satisfy a formula of the form r(D) - r(K-D)
+    = deg D + 1 - g, in exact analogy to Riemann surfaces. This formula is formalized,
+    along with the analog of Clifford's theorem for finite graphs.
+  authors:
+  - Dhyey Dharmendrakumar Mavani
+  - Nathan Pflueger
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C57
+  - 14T20
+sources:
+- title: Chip-Firing with Lean 4
+  id: https://github.com/dhyeymavani2003/chip-firing-with-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: dhyeymavani2003/chip-firing-with-lean
+  id: https://github.com/dhyeymavani2003/chip-firing-with-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 5b422d855c02af60591121ba7c11b5e8242542b8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ChipFiring.Propositions.riemann_roch
+  - declaration: ChipFiring.Propositions.clifford
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

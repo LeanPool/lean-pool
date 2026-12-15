@@ -3,9 +3,12 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Definition68
+public import LeanPool.DomainTheory.Neighborhood.Definition68
 import LeanPool.DomainTheory.Neighborhood.Theorem41
+
+import Mathlib.Tactic.Set -- shake: keep
 
 /-!
 # Lecture VI — Theorem 6.9 (Scott 1981, PRG-19): homomorphisms out of a fixed
@@ -74,6 +77,8 @@ the uniqueness half of Theorem 6.14 consumes. Extracting `Φ` from the
 is done by `Exists.elim` while proving a `Prop`, so it stays **choice-free**
 (`#print axioms ⊆ {propext, Quot.sound}`).
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -222,10 +227,10 @@ theorem homOp_apply_filter (g : StrictMap (T.obj D).sys (T.obj E).sys) :
       = homOpComp T D E j k hj hk g := by
     apply Subtype.ext
     apply ApproximableMap.ext
-    simp_all
+    simp_all only [mem_toElementMap, mem_toStrictFilter, toStrictMap_rel, implies_true]
   have hL := toStrictFilter_toStrictMap
     ((homOp T D E j k hj hk).toElementMap (toStrictFilter g))
-  simp_all
+  simp_all only [mem_toElementMap, mem_toStrictFilter]
 
 end HomOp
 

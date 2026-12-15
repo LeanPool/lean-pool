@@ -3,9 +3,12 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Foundation.Logic.Predicate.Term
-import LeanPool.Incompleteness.Foundation.Logic.Predicate.Quantifier
+public import LeanPool.Incompleteness.Foundation.Logic.Predicate.Term
+public import LeanPool.Incompleteness.Foundation.Logic.Predicate.Quantifier
+public import Mathlib.Data.Finset.Max
+import Mathlib.Algebra.Order.Ring.Nat
 
 /-!
 # Formulas of first-order logic
@@ -17,6 +20,8 @@ free variables of `ξ`.
 The quantification is represented by de Bruijn index.
 
 -/
+
+@[expose] public section
 
 namespace LO
 
@@ -657,7 +662,7 @@ lemma lMap_nrel {k} (r : L₁.Rel k) (v : Fin k → Semiterm L₁ ξ n) :
 
 @[simp] lemma freeVariables_lMap [DecidableEq ξ] (Φ : L₁ →ᵥ L₂) (φ : Semiformula L₁ ξ n) :
     (Semiformula.lMap Φ φ).freeVariables = φ.freeVariables := by
-  induction φ using Semiformula.rec' <;> try simp [lMap_rel, lMap_nrel, freeVariables_rel,
+  induction φ using Semiformula.rec' <;> simp [lMap_rel, lMap_nrel, freeVariables_rel,
     freeVariables_nrel, *]
 
 end Semiformula

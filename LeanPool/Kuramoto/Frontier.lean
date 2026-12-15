@@ -3,18 +3,17 @@ Copyright (c) 2026 Ben Cassie. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ben Cassie
 -/
+module
 
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import LeanPool.Kuramoto.Weighted
+public import LeanPool.Kuramoto.OrderParameter
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Data.Nat.Nth
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import LeanPool.Kuramoto.Weighted
-import LeanPool.Kuramoto.Contraction
-import LeanPool.Kuramoto.OrderParameter
-import LeanPool.Kuramoto.GradientFlow
 
 /-!
 # Kuramoto Frontier: ODE Solutions, Lyapunov Stability, and Synchronisation
@@ -29,6 +28,8 @@ This file extends the Kuramoto oscillator library with results on:
 We build on the algebraic identities proved in `Weighted.lean`, `Contraction.lean`,
 and `GradientFlow.lean`.
 -/
+
+@[expose] public section
 
 open Real Finset
 
@@ -138,7 +139,10 @@ theorem lyapunov_derivative_nonpos
       deriv (fun x => weightedKuramotoV K N W (Function.update θ i x)) (θ i) ≤ 0 := by
         apply weighted_lyapunov_descent K hK N W hW θ
 
-theorem lyapunov_nonincreasing_along_trajectory
+/-- Chain rule for the Lyapunov function along a solution of the Kuramoto flow: `s ↦ V (θ s)`
+has derivative `∑ i, F i (θ t) * ∂ᵢ V (θ t)` at every `t`. Nonpositivity of this derivative is
+`lyapunov_derivative_nonpos`. -/
+theorem lyapunov_hasDerivAt_along_trajectory
     (K : ℝ) (_hK : 0 < K) (N : ℕ) (W : Fin N → Fin N → ℝ) (_hW : ∀ i j, W i j = W j i)
     (θ : ℝ → Fin N → ℝ)
     (hsol : ∀ t, HasDerivAt θ (kuramotoVectorField K N W (θ t)) t) :
@@ -493,9 +497,9 @@ private lemma finite_max_stays_below {n : ℕ} (hn : 0 < n)
               rcases exists_lt_of_csInf_lt ( show { t : ℝ | 0 ≤ t ∧ ∃ i, g i t > C }.Nonempty from
                 ⟨ t, ht, by push Not at h_contra; tauto ⟩ ) ( lt_add_of_pos_right s ε_pos )
                 with ⟨ t, ht₁, ht₂ ⟩
+              have hs_le_t : s ≤ t := csInf_le ⟨ 0, fun t ht => ht.1 ⟩ ht₁
               exact ⟨ t, ht₁.1, ht₁.2.choose, ht₁.2.choose_spec, abs_lt.mpr
-                ⟨ by linarith [ ht₂, csInf_le ⟨ 0, fun t ht => ht.1 ⟩ ht₁ ],
-                  by linarith [ ht₂, csInf_le ⟨ 0, fun t ht => ht.1 ⟩ ht₁ ] ⟩ ⟩;
+                ⟨ by linarith [ ht₂, hs_le_t ], by linarith [ ht₂, hs_le_t ] ⟩ ⟩;
           exact ⟨ fun n => Classical.choose ( hs_eq_C ( 1 / ( n + 1 ) ) ( by positivity ) ),
             fun n => ⟨ Classical.choose_spec ( hs_eq_C ( 1 / ( n + 1 ) ) ( by positivity ) ) |>.1,
               Classical.choose_spec ( hs_eq_C ( 1 / ( n + 1 ) ) ( by positivity ) ) |>.2.choose,
@@ -677,9 +681,10 @@ private theorem sum_F_sq_tendsto_zero
             ⟨ by linarith [ abs_le.mp ( h_term_bound i ), abs_le.mp ( h_term_bound j ) ],
               by linarith [ abs_le.mp ( h_term_bound i ), abs_le.mp ( h_term_bound j ) ] ⟩;
         rw [ abs_mul, abs_mul ];
-        exact le_trans ( mul_le_of_le_one_left ( abs_nonneg _ ) ( mul_le_one₀
-          ( abs_le.mpr ⟨ by cases eq_or_ne i j <;> aesop, by cases eq_or_ne i j <;> aesop ⟩ )
-          ( abs_nonneg _ ) ( Real.abs_cos_le_one _ ) ) ) h_term_bound;
+        exact le_trans (mul_le_of_le_one_left (abs_nonneg _)
+          ((mul_le_of_le_one_left (abs_nonneg _)
+            (abs_le.mpr ⟨by cases eq_or_ne i j <;> aesop,
+              by cases eq_or_ne i j <;> aesop⟩)).trans (Real.abs_cos_le_one _))) h_term_bound;
       refine ⟨ K * ( 2 * K * N * N ), ?_, ?_ ⟩ <;> norm_num [ h_deriv ];
       · positivity;
       · exact fun t i => by
@@ -733,9 +738,9 @@ private theorem sum_F_sq_tendsto_zero
       refine le_trans ( Finset.abs_sum_le_sum_abs _ _ ) ?_;
       exact le_trans ( Finset.sum_le_sum fun _ _ => show |_| ≤ 1 by
           rw [ abs_mul ]
-          exact mul_le_one₀
-            ( abs_le.mpr ⟨ by cases eq_or_ne i ‹_› <;> aesop, by cases eq_or_ne i ‹_› <;> aesop ⟩ )
-            ( abs_nonneg _ ) ( Real.abs_sin_le_one _ ) ) ( by norm_num );
+          exact (mul_le_of_le_one_left (abs_nonneg _)
+            (abs_le.mpr ⟨by cases eq_or_ne i ‹_› <;> aesop,
+              by cases eq_or_ne i ‹_› <;> aesop⟩)).trans (Real.abs_sin_le_one _)) (by norm_num);
     rw [ ← Finset.sum_sub_distrib ];
     refine le_trans ( Finset.abs_sum_le_sum_abs _ _ ) ?_;
     refine le_trans ( Finset.sum_le_sum (g := fun i => 2 * K * N * C * |s - t|)
@@ -753,7 +758,7 @@ private theorem sum_F_sq_tendsto_zero
       (∑ i, (weightedKuramotoF K N W i (θ t))^2) t := by
     intro t;
     refine ( HasDerivAt.neg
-      ( lyapunov_nonincreasing_along_trajectory K hK N W hWsym θ hsol t ) ).congr_deriv ?_;
+      ( lyapunov_hasDerivAt_along_trajectory K hK N W hWsym θ hsol t ) ).congr_deriv ?_;
     rw [ lyapunov_derivative_eq K N W hWsym ( θ t ) ]; ring;
   have h_F_bdd : BddAbove (Set.range (fun t => -(weightedKuramotoV K N W (θ t)))) := by
     use (K / 2) * (N : ℝ) ^ 2;

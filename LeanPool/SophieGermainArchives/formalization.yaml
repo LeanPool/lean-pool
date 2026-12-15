@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Statements read in Sophie Germain's manuscripts
+  description: Lean proofs of selected statements and modern consequences from three
+    volumes of Sophie Germain's papers at the Bibliothèque nationale de France, digitised
+    in Gallica (Français 9115, Français 9118, NAF 4073), following the modernised
+    readings of the edition germain-project. In number theory, Manuscript C on 2z^{2n}
+    = x^{2n} + y^{2n} (the statement for odd n > 1 fails at x = y = z = 1, solutions
+    with coprime x and y are odd, a common divisor of x² + y² and Φ divides n, with
+    n = 5, x = 1, y = 3 as a case where 5 divides both), the working notes on quadratic
+    residues (every non-square integer is a non-residue of some prime, the false extension
+    refuted by −5, −17, −21, 3 a primitive root of primes 12n + 5 with 3n + 1 prime,
+    every non-residue of a Fermat prime a primitive root), the drafts to Gauss (Germain's
+    generalisation of art. 357 deduced from it, the passage x ↦ −x, the first case
+    of Fermat's equation for exponent p − 1), the primality of p⁴ + 4 only for p =
+    1 (by the Sophie Germain identity, which Mathlib has), the edition's list of reduced
+    forms of determinant −295, and the note of uncertain authorship in NAF 4073 that
+    the triangular number of a square is the sum of the squares of two consecutive
+    triangular numbers, with its generalisations (T(mn), a triangular system for odd
+    power sums, and Lagrange's S_3 = T_n² as the only case of S_p = T_n^q beyond S_1
+    = T_n, through Levi ben Gershon's 2^p + 1 = 3^q). In mechanics and geometry, Euler's
+    1779 memoir on the vibrating lamina and Germain's « Remarques » on it (the six
+    end conditions and their determinants, the first root of cos ω cosh ω = 1, the
+    lamina on three supports, the second family of § 51 shown to be a genuine mode
+    against the « Remarques », the free lamina touched by a stylet), the plate equation
+    of the memoir for the Institut, and Euler's theorem on normal sections, the mean
+    curvature as the mean over all directions and the sum of inverse radii on the
+    sphere. Also the Sophie Germain chapter of the edition's exercise book.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A15
+  - 11D41
+  - 11B83
+  - 74K20
+  - 74H45
+  - 53A05
+  - 01A50
+sources:
+- title: Papiers de Sophie Germain, Bibliothèque nationale de France, Français 9115,
+    Français 9118 and NAF 4073 (Gallica), in the modernised readings of germain-project
+  id: https://gallica.bnf.fr/ark:/12148/btv1b90724875
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.triangular_of_square
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.lagrange_unique
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.S_ten
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.S_even_eq_S_two_mul
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Arithmetic.manuscriptC_odd
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Arithmetic.dvd_n_of_dvd_both
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Arithmetic.exists_prime_nonresidue
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Arithmetic.three_primitive_root
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Arithmetic.fermat_primitive_root
+  - declaration: LeanPool.SophieGermainArchives.Fr9118.generalisation
+  - declaration: LeanPool.SophieGermainArchives.Fr9118.p4_add_four_prime_iff
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Elasticity.exists_mode_iff
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Elasticity.first_root_free_free
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Elasticity.second_family_is_mode
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Elasticity.free_stylet_iff
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Curvature.euler_principal
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Curvature.integral_kappa
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.leaf_identity
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.T_mul
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.T_pow_eq_sum
+  - declaration: LeanPool.SophieGermainArchives.Naf4073.gersonides
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Arithmetic.manuscriptC_not_as_written
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Arithmetic.false_extension
+  - declaration: LeanPool.SophieGermainArchives.Fr9118.passage_neg
+  - declaration: LeanPool.SophieGermainArchives.Fr9118.fermat_first_case
+  - declaration: LeanPool.SophieGermainArchives.Fr9118.reduced_forms_295
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Elasticity.sympathetic_iff_rational
+  - declaration: LeanPool.SophieGermainArchives.Fr9115Curvature.sphere_sum
+  - declaration: LeanPool.SophieGermainArchives.Exercises.manuscriptC_n_two
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

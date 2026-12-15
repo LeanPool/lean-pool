@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The six exponentials theorem of Lang and Ramachandra
+  description: 'Proves the six exponentials theorem in the general form of Lang and
+    Ramachandra: for d complex numbers x₁, …, x_d linearly independent over ℚ and
+    l complex numbers y₁, …, y_l linearly independent over ℚ, with d + l < d l, at
+    least one of the numbers exp(xᵢ yⱼ) is transcendental; more precisely, for every
+    subfield K of ℂ of finite degree over ℚ some exp(xᵢ yⱼ) lies outside K. The classical
+    six exponentials theorem is the case d = 2, l = 3. The proof is Schneider''s method
+    relative to a number field: Siegel''s lemma gives an exponential polynomial with
+    integer coefficients, not all zero, vanishing on a box of lattice points ∑ mⱼ
+    yⱼ; a Cauchy estimate with zeros, played against Liouville''s inequality, extends
+    the vanishing from each box to the next; and an exponential polynomial vanishing
+    on the whole lattice has zero coefficients by Dedekind''s independence of characters.
+    The pool''s roy-strong-six project proves Roy''s strong six exponentials theorem,
+    whose hypotheses are linear independence over the algebraic numbers rather than
+    over ℚ and whose proof goes through Philippon''s multiplicity estimate; this project
+    assumes only ℚ-independence, covers every (d, l) with d + l < d l, and gives the
+    elementary auxiliary-function proof.'
+  authors:
+  - Carlo Perassi
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J81
+  - 68V20
+sources:
+- title: Introduction to Transcendental Numbers, chapter II
+  id: https://github.com/carlok/six-exponentials-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: carlok/six-exponentials-lean
+  id: https://github.com/carlok/six-exponentials-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: b42d65be65fc4e4a7cea3ba965aabea8f1df8028.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SixExponentials.SX.six_exponentials_of_numberField
+  - declaration: SixExponentials.exists_transcendental_exp
+  - declaration: SixExponentials.six_exponentials_theorem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Chen–Engel–Glotzer periodic tetrahedron packing
+  description: Verifies the four congruent regular tetrahedra and pairwise disjoint
+    interiors of the periodic Chen–Engel–Glotzer construction. The covered fraction
+    of expanding coordinate cubes tends to 4000/4671. The development gives a periodic
+    density theorem in positive-dimensional real coordinate spaces and finite integer
+    separation and clearance criteria for periodic convex motifs.
+  authors:
+  - Mike Lady
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C17
+  - 52C07
+  - 68V15
+sources:
+- title: Dense crystalline dimer packings of regular tetrahedra
+  id: https://doi.org/10.1007/s00454-010-9273-0
+  relationship: formalizes
+related_formalizations:
+- name: michaellady/tetrahedron-packing-lean
+  id: https://github.com/michaellady/tetrahedron-packing-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 2049dec1e3eba85d9621f04a5fa76131946549c5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PackingCertificate.packing_density
+  - declaration: TetrahedronPacking.periodic_convex_density
+  - declaration: TetrahedronPacking.disjoint_interiors_of_checkClearancePair
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

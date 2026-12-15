@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.FiniteCyclicP1
+module
+
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicP1
 
 /-!
 # Gallier--Xu P2 face subdivision
@@ -26,6 +28,8 @@ particular, a negatively oriented cut deliberately stores the inverses of the di
 it does not claim to preserve the old positive stored orientation. This convention makes
 reversing a cut exchange the two children exactly.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -701,7 +705,7 @@ private theorem sum_replace_add {ι : Type*} [Fintype ι] [DecidableEq ι]
     intro x hx
     have hne : x ≠ selected :=
       Finset.ne_of_mem_erase hx
-    simp [hne]
+    simp only [hne, ↓reduceIte]
   rw [hsum]
   calc
     (left + ∑ x ∈ Finset.univ.erase selected, values x) + right =

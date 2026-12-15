@@ -3,11 +3,14 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.GroupTheory.Commensurable
-import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # GL_n HeckePair
@@ -29,6 +32,8 @@ This is the foundation for the Hecke ring of GL_n following Shimura §3.2.
 * `SLnZ_le_posDetInt` — `SL_n(ℤ) ⊆ Δ`
 * `posDetInt_le_commensurator` — `Δ ⊆ commensurator(SL_n(ℤ))`
 -/
+
+@[expose] public section
 
 open Matrix Subgroup.Commensurable Pointwise Matrix.SpecialLinearGroup
 
@@ -65,31 +70,35 @@ def HasIntEntries (g : GL (Fin n) ℚ) : Prop :=
 lemma SLnZ_subgroup_hasIntEntries {g : GL (Fin n) ℚ}
     (hg : g ∈ SLnZSubgroup n) : HasIntEntries n g := by
   obtain ⟨σ, rfl⟩ := hg
-  exact ⟨σ.val, by simp [mapGL_coe_matrix, algebraMap_int_eq]⟩
+  exact ⟨σ.val, by simp only [mapGL_coe_matrix, algebraMap_int_eq, map_apply_coe,
+    Int.coe_castRingHom]⟩
 
 /-- The identity matrix has integer entries. -/
 @[simp]
 lemma hasIntEntries_one : HasIntEntries n (1 : GL (Fin n) ℚ) :=
-  ⟨1, by ext i j; simp [Matrix.map_apply, Matrix.one_apply]⟩
+  ⟨1, by ext i j; simp only [Units.val_one, Matrix.one_apply, map_apply, Int.cast_ite, Int.cast_one,
+    Int.cast_zero]⟩
 
 /-- Product of integer-entry matrices has integer entries. -/
 lemma HasIntEntries.mul {a b : GL (Fin n) ℚ} (ha : HasIntEntries n a) (hb : HasIntEntries n b) :
     HasIntEntries n (a * b) := by
   obtain ⟨A, hA⟩ := ha
   obtain ⟨B, hB⟩ := hb
-  exact ⟨A * B, by ext i j; simp [hA, hB, Matrix.mul_apply, Matrix.map_apply]⟩
+  exact ⟨A * B, by ext i j; simp only [Units.val_mul, hA, hB, Matrix.mul_apply, map_apply,
+    Int.cast_sum, Int.cast_mul]⟩
 
 /-- `det (A.map Int.cast) = ↑(det A)` for integer matrices cast to `ℚ`. -/
 lemma det_intMat_cast (A : Matrix (Fin n) (Fin n) ℤ) :
     (A.map (Int.cast : ℤ → ℚ)).det = (A.det : ℚ) := by
   rw [show A.map (Int.cast : ℤ → ℚ) = (Int.castRingHom ℚ).mapMatrix A from
-    by ext i j; simp [RingHom.mapMatrix_apply, Matrix.map_apply],
+    by ext i j; simp only [map_apply, RingHom.mapMatrix_apply, Int.coe_castRingHom],
     ← RingHom.map_det, Int.coe_castRingHom]
 
 /-- `(A.map cast) * (B.map cast) = (A * B).map cast` for integer matrices cast to `ℚ`. -/
 private lemma intMat_map_mul (A B : Matrix (Fin n) (Fin n) ℤ) :
     (A.map (Int.cast : ℤ → ℚ)) * (B.map (Int.cast : ℤ → ℚ)) =
-    (A * B).map (Int.cast : ℤ → ℚ) := by ext i j; simp [Matrix.mul_apply, Matrix.map_apply]
+    (A * B).map (Int.cast : ℤ → ℚ) := by ext i j; simp only [Matrix.mul_apply, map_apply,
+      Int.cast_sum, Int.cast_mul]
 
 /-- The submonoid of `GL_n(ℚ)` consisting of invertible matrices with integer entries
     and positive determinant. This is Shimura's `Δ`. -/
@@ -108,8 +117,10 @@ section Pair
 lemma SLnZ_le_posDetInt : (SLnZSubgroup n).toSubmonoid ≤ posDetIntSubmonoid n := by
   intro g hg; rw [Subgroup.mem_toSubmonoid, MonoidHom.mem_range] at hg
   obtain ⟨A, rfl⟩ := hg
-  exact ⟨⟨A.val, by simp [mapGL_coe_matrix, algebraMap_int_eq]⟩,
-    by simp [det_intMat_cast, A.prop]⟩
+  exact ⟨⟨A.val, by simp only [mapGL_coe_matrix, algebraMap_int_eq, map_apply_coe,
+    Int.coe_castRingHom]⟩,
+    by simp only [mapGL_coe_matrix, algebraMap_int_eq, map_apply_coe,
+      Int.coe_castRingHom, det_intMat_cast, A.prop, Int.cast_one, zero_lt_one]⟩
 
 /-! ### Helper lemmas for the commensurator proof (Shimura Lemma 3.10) -/
 
@@ -139,8 +150,8 @@ private lemma gamma_decompose (d : ℤ) (gamma : Matrix (Fin n) (Fin n) ℤ)
     gamma = 1 + d • Matrix.of fun i j => (gamma i j - (1 : Matrix _ _ ℤ) i j) / d := by
   ext i j; simp only [Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, smul_eq_mul,
     Matrix.of_apply, Matrix.one_apply] at *
-  nlinarith [mul_comm ((gamma i j - if i = j then 1 else 0) / d) d,
-             Int.ediv_mul_cancel (hgamma i j)]
+  nlinarith only [hgamma, mul_comm ((gamma i j - if i = j then 1 else 0) / d) d,
+    Int.ediv_mul_cancel (hgamma i j)]
 
 /-- If `d | (γ - I)` entry-wise, then `d | (adj(A) * γ * A)` entry-wise.
     Key: `adj(A) * (I + dM) * A = d·I + d·(adj(A)·M·A)`. -/
@@ -166,7 +177,7 @@ private lemma det_entrywise_div_eq_one (d : ℤ) (P : Matrix (Fin n) (Fin n) ℤ
   rw [← det_intMat_cast, show (Matrix.of fun i j => P i j / d).map (Int.cast : ℤ → ℚ) =
       (d : ℚ)⁻¹ • (P.map (Int.cast : ℤ → ℚ)) from by
     ext i j; simp only [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply]
-    rw [Int.cast_div (hdvd i j) (Int.cast_ne_zero.mpr hd)]; ring,
+    rw [Int.cast_div (hdvd i j) (Int.cast_ne_zero.mpr hd)]; ac_rfl,
     det_smul, Fintype.card_fin, det_intMat_cast, hdet, inv_pow]
   exact inv_mul_cancel₀ (pow_ne_zero n hdQ)
 
@@ -220,7 +231,7 @@ private lemma conj_ker_mem_SLnZ (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fin n)
     change (g.val * (delta : GL (Fin n) ℚ).val : Matrix _ _ ℚ) =
         ((γ : GL (Fin n) ℚ).val * g.val : Matrix _ _ ℚ)
     simp only [mapGL_coe_matrix, algebraMap_int_eq,
-      map_apply_coe, RingHom.mapMatrix_apply, Int.coe_castRingHom] at *
+      map_apply_coe, Int.coe_castRingHom] at *
     rw [hA, intMat_map_mul, intMat_map_mul, h_int_eq])
   calc (delta : GL (Fin n) ℚ)
       = g⁻¹ * (g * (delta : GL (Fin n) ℚ)) := by rw [inv_mul_cancel_left]
@@ -287,7 +298,7 @@ private lemma conj_ker_mem_SLnZ_inv (g : GL (Fin n) ℚ) (A : Matrix (Fin n) (Fi
     change ((delta : GL (Fin n) ℚ).val * g.val : Matrix _ _ ℚ) =
         (g.val * (γ : GL (Fin n) ℚ).val : Matrix _ _ ℚ)
     simp only [mapGL_coe_matrix, algebraMap_int_eq,
-      map_apply_coe, RingHom.mapMatrix_apply, Int.coe_castRingHom] at *
+      map_apply_coe, Int.coe_castRingHom] at *
     rw [hA, intMat_map_mul, intMat_map_mul, h_int_eq])
   rw [SLnZSubgroup, MonoidHom.mem_range]
   exact ⟨delta, by rw [← h_unit_eq]; group⟩
@@ -334,9 +345,11 @@ lemma posDetInt_le_commensurator :
     change ConjAct.toConjAct g • (γ : GL (Fin n) ℚ) ∈ H
     rw [ConjAct.smul_def, ConjAct.ofConjAct_toConjAct]
     exact conj_ker_mem_SLnZ_inv n g A hA hAdet_ne γ hγ_ker
-  refine ⟨ne_zero_of_dvd_ne_zero hK_relIndex
-      (Subgroup.relIndex_dvd_of_le_left H hK_le_gH), ?_⟩
-  rw [show H.relIndex (ConjAct.toConjAct g • H) =
+  rw [show MulAut.conj g • H = ConjAct.toConjAct g • H from rfl]
+  refine ⟨⟨ne_zero_of_dvd_ne_zero hK_relIndex
+      (Subgroup.relIndex_dvd_of_le_left H hK_le_gH)⟩, ?_⟩
+  rw [Subgroup.isFiniteRelIndex_iff_relIndex_ne_zero,
+    show H.relIndex (ConjAct.toConjAct g • H) =
       (ConjAct.toConjAct g⁻¹ • H).relIndex H from by
     have h1 : ConjAct.toConjAct g⁻¹ • (ConjAct.toConjAct g • H) = H := by
       rw [smul_smul, ← map_mul, inv_mul_cancel, map_one, one_smul]

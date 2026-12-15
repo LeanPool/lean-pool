@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Weierstrass models and singular points for Tate's algorithm
+  description: Formalizes Weierstrass models of elliptic curves over a commutative
+    ring, their b- and c-invariants and discriminant, the change-of-coordinates group
+    action, the discriminant's membership in the Jacobian ideal, and the construction
+    of the singular point of a singular model over a perfect field, together with
+    the Kronecker symbol and the Kodaira type enumeration.
+  authors:
+  - Sacha H.
+  - Sander R. Dahmen
+  - Anne Baanen
+  - Alex J. Best
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11G05
+  - 11G07
+  - 14H52
+sources:
+- title: Elliptic Curve Handbook
+  id: https://www.math.rug.nl/~top/ian.pdf
+  relationship: formalizes
+  authors:
+  - Ian Connell
+related_formalizations:
+- name: KisaraBlue/ec-tate-lean
+  id: https://github.com/KisaraBlue/ec-tate-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Model
+  - declaration: Model.Field.isSingularPoint_singularPoint
+  - declaration: Model.discr_identity
+  - declaration: Model.rst_discr
+  - declaration: Model.discr_in_jacobian_ideal
+  - declaration: Model.discr_eq_zero_of_singular
+  - declaration: Model.Field.move_singular_point_to_origin
+  - declaration: Kodaira
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,12 +3,17 @@ Copyright (c) 2026 Junqi Liu, Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Junqi Liu, Jujian Zhang
 -/
+module
 
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import LeanPool.Zeta3Irrational.Integral
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # LeanPool.Zeta3Irrational.Equality
 -/
+
+@[expose] public section
 
 namespace LeanPool.Zeta3Irrational
 
@@ -40,11 +45,9 @@ lemma integral_equality_help (s t : ℝ) (s0 : 0 < s) (s1 : s < 1) (t0 : 0 < t) 
       rw[div_eq_div_iff]
       · ring_nf
       · apply ne_of_gt
-        apply mul_pos
-        · apply mul_pos <;> nlinarith
-        · nlinarith
+        nlinarith only [h4]
       · apply ne_of_gt
-        apply mul_pos <;> nlinarith
+        nlinarith only [h4]
     · linarith
     · linarith
   rw[← intervalIntegral.integral_congr]

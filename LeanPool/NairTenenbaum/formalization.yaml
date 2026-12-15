@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nair–Tenenbaum short sums of arithmetic functions
+  description: Uniform upper bounds for arithmetic functions at polynomial values
+    in short intervals, including prime arguments, arithmetic progressions, Hooley
+    moments, smooth values and Goldbach upper bounds. Preserves the sieve, polynomial-root,
+    number-field counting and lattice-discrepancy infrastructure. Includes a counterexample
+    to the printed Lemma 1, replacement comparisons used by the main proofs, and the
+    nonconstant-coordinate restriction for Corollary 6.
+  authors:
+  - Jason Davies
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11N37
+  - 11N36
+  - 11N25
+  - 11N32
+sources:
+- title: Short sums of certain arithmetic functions
+  id: https://doi.org/10.1007/BF02392880
+  relationship: formalizes
+  authors:
+  - Mohan Nair
+  - Gérald Tenenbaum
+related_formalizations:
+- name: jasondavies/nair-tenenbaum-short-sums
+  id: https://github.com/jasondavies/nair-tenenbaum-short-sums
+  relationship: adapts
+  note: 'Source revision recorded on import: 0102e310a529d531c6da324caba9c0f6b57c8ce9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NairTenenbaum.theoremOne_for_families
+  - declaration: NairTenenbaum.theoremTwo
+  - declaration: NairTenenbaum.theoremThree_for_families
+  - declaration: NairTenenbaum.lemmaTwo
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

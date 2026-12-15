@@ -3,10 +3,10 @@ Copyright (c) 2026 Xuanji Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanji Li
 -/
+module
 
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.NumberTheory.ModularForms.Discriminant
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 
 /-!
@@ -27,6 +27,8 @@ We define, on top of Mathlib's `UpperHalfPlane`, `PeriodPair`, `E₄`, `E₆` an
 Following the plan in `PLAN.md`, `J` is defined directly in terms of Eisenstein series; the
 lattice-theoretic description `g₂³/Δ` becomes a lemma (proved in `Fourier.lean`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -54,11 +56,11 @@ def Lτ (τ : ℍ) : PeriodPair where
 def q (τ : ℍ) : ℂ := Function.Periodic.qParam 1 τ
 
 lemma q_eq (τ : ℍ) : q τ = Complex.exp (2 * π * Complex.I * τ) := by
-  simp [q, Function.Periodic.qParam]
+  simp only [q, Function.Periodic.qParam, ofReal_one, div_one]
 
 lemma norm_q (τ : ℍ) : ‖q τ‖ = Real.exp (-(2 * π * τ.im)) := by
   rw [q, Function.Periodic.norm_qParam]
-  simp [coe_im]
+  simp only [neg_mul, coe_im, div_one]
 
 lemma norm_q_lt_one (τ : ℍ) : ‖q τ‖ < 1 := by
   rw [norm_q, Real.exp_lt_one_iff, neg_lt_zero]
@@ -116,10 +118,10 @@ def Region : Set ℍ := {τ : ℍ | 5 / 4 < τ.im}
 
 lemma τ₁₆₃_mem_Region : τ₁₆₃ ∈ Region := by
   simp only [Region, Set.mem_ofPred_eq, τ₁₆₃_im]
-  nlinarith [Real.sq_sqrt (by norm_num : (163 : ℝ) ≥ 0).le, Real.sqrt_nonneg (163 : ℝ)]
+  nlinarith only [Real.sq_sqrt (by norm_num : (163 : ℝ) ≥ 0).le, Real.sqrt_nonneg (163 : ℝ)]
 
 lemma τ₈_mem_Region : τ₈ ∈ Region := by
   simp only [Region, Set.mem_ofPred_eq, τ₈_im]
-  nlinarith [Real.sq_sqrt (by norm_num : (2 : ℝ) ≥ 0).le, Real.sqrt_nonneg (2 : ℝ)]
+  nlinarith only [Real.sq_sqrt (by norm_num : (2 : ℝ) ≥ 0).le, Real.sqrt_nonneg (2 : ℝ)]
 
 end Chudnovsky

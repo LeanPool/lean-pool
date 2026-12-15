@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Ehrhard's inequality and Gaussian log-MGF convexity
+  description: Ehrhard's convex-set inequality for finite-dimensional Gaussian laws,
+    including singular covariance, and convexity at every real order of the normalized
+    logarithmic moment-generating function of a finite convex Gaussian functional
+    with all positive exponential moments. Includes Gaussian interpolation, quantile
+    transport, representation of Ehrhard-type laws as monotone convex Gaussian images,
+    weak closure, and normalized moment bounds.
+  authors:
+  - Scott Armstrong
+  - Ahmed Bou-Rabee
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60D05
+  - 60E15
+  - 52A40
+sources:
+- title: A Gaussian Convexity for Logarithmic Moment Generating Functions with Applications
+    in Spin Glasses
+  id: https://arxiv.org/abs/2311.08351
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/Critical2DKPZ
+  id: https://github.com/scottnarmstrong/Critical2DKPZ
+  relationship: adapts
+  note: 'Source revision recorded on import: f1c98dacb2a83737096bd976019dfa2c5986ee5a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EhrhardGaussian.ehrhard_inequality
+  - declaration: EhrhardGaussian.gaussian_convexity
+  - declaration: EhrhardGaussian.Provider.ehrhardType_representation
+  - declaration: EhrhardGaussian.Provider.ehrhardType_weakClosure
+  - declaration: EhrhardGaussian.Provider.ehrhardType_momentBounds
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

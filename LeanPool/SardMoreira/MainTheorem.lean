@@ -3,23 +3,28 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.Implicit
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import LeanPool.SardMoreira.ContDiffMoreiraHolder
-import LeanPool.SardMoreira.ImplicitFunction
-import LeanPool.SardMoreira.LinearAlgebra
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import LeanPool.SardMoreira.ContDiffMoreiraHolder
 import LeanPool.SardMoreira.ChartEstimates
-import LeanPool.SardMoreira.WithRPowDist
+import LeanPool.SardMoreira.ContDiff
+import LeanPool.SardMoreira.ImplicitFunction
+import LeanPool.SardMoreira.LebesgueDensity
+import LeanPool.SardMoreira.LinearAlgebra
 import LeanPool.SardMoreira.OuterMeasureDeriv
-import LeanPool.SardMoreira.ToMathlib.PR33029
-import LeanPool.SardMoreira.ToMathlib.PR32993
+import LeanPool.SardMoreira.WithRPowDist
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # LeanPool.SardMoreira.MainTheorem
 -/
+
+@[expose] public section
 
 open scoped unitInterval NNReal Topology ENNReal Pointwise
 open MeasureTheory Measure Metric
@@ -359,7 +364,7 @@ theorem hausdorffMeasure_image_null_of_isBigO {X : Type*} [MetricSpace X]
         rcases exists_nat_gt C with ⟨N, hN⟩
         refine Set.mem_iUnion_of_mem N ?_
         use hx
-        rw [Asymptotics.IsBigOWith_def] at hC
+        rw [Asymptotics.isBigOWith_iff] at hC
         refine hC.mono fun y hy ↦ ?_
         rw [Real.norm_of_nonneg (by positivity)] at hy
         grw [hy, dist_eq_norm_sub, hN, Real.norm_of_nonneg (by positivity)]
@@ -368,7 +373,7 @@ theorem hausdorffMeasure_image_null_of_isBigO {X : Type*} [MetricSpace X]
       _ ≤ ∑' N, μH[sardMoreiraBound n k α (dim E)] (f '' t N) := by
         grw [Set.image_iUnion, measure_iUnion_le]
       _ = 0 := by
-        rw [ENNReal.tsum_eq_zero]
+        rw [tsum_eq_zero_iff]
         intro N
         apply this
         · exact fun x hx ↦ hcE x hx.1
@@ -402,7 +407,7 @@ theorem hausdorffMeasure_image_null_of_isLittleO {X : Type*} [MetricSpace X]
         rw [Set.image_iUnion]
         apply measure_iUnion_le
       _ = 0 := by
-        rw [ENNReal.tsum_eq_zero]
+        rw [tsum_eq_zero_iff]
         intro N
         apply this
         · exact fun x hx ↦ hcE x hx.1
@@ -475,7 +480,7 @@ theorem hausdorffMeasure_image_piProd_fst_null_of_isBigO_isLittleO
       μH[d] (g '' s) ≤ μH[d] (g '' ⋃ N, s ∩ t N) := by
         gcongr
         intro x hx
-        rcases (h_contDiff x hx).hasStrictFDerivAt (by simp) |>.isBigO_sub.bound with ⟨C, hC⟩
+        rcases (h_contDiff x hx).hasStrictFDerivAt_fderiv (by simp) |>.isBigO_sub.bound with ⟨C, hC⟩
         rcases exists_nat_gt C with ⟨N, hN⟩
         refine Set.mem_iUnion_of_mem N ⟨hx, ?_⟩
         refine hC.mono fun y hy hy_eq ↦ ?_
@@ -490,7 +495,7 @@ theorem hausdorffMeasure_image_piProd_fst_null_of_isBigO_isLittleO
         simp only [Set.image_iUnion]
         apply measure_iUnion_le
       _ = 0 := by
-        rw [ENNReal.tsum_eq_zero]
+        rw [tsum_eq_zero_iff]
         intro N
         apply this
         · exact fun x hx ↦ h_contDiff x hx.1
@@ -505,7 +510,7 @@ theorem hausdorffMeasure_image_piProd_fst_null_of_isBigO_isLittleO
     hausdorffMeasure_image_null_of_isLittleO hk hnp hn (fun x hx ↦ hcE x hx.1) fun x hx ↦ by
       simpa [t, dist_eq_norm_sub] using hx.2
   have ht' : μH[d] (g '' (s \ t)) = 0 := by
-    apply hausdorffMeasure_image_null_of_isBigO hk hn (fun x hx ↦ hcE x hx.1)
+    apply hausdorffMeasure_image_null_of_isBigO (s := s \ t) hk hn (fun x hx ↦ hcE x hx.1)
     · simp_all
     · refine measure_mono_null ?_ h_isLittleO
       rintro x ⟨hxs, hxt⟩ hxs'
@@ -611,7 +616,8 @@ theorem hausdorffMeasure_image_nhdsWithin_null_of_finrank_eq
     have hker : (fderiv ℝ f a).ker.ClosedComplemented := .of_finiteDimensional _
     have hrange : (fderiv ℝ f a).range.ClosedComplemented := .of_finiteDimensional _
     use (fderiv ℝ f a).ker, (fderiv ℝ f a).range, hrange.choose.ker
-    have hdf := (hf a ha).contDiffAt.hasStrictFDerivAt (by simpa [Nat.one_le_iff_ne_zero])
+    have hdf := (hf a ha).contDiffAt.hasStrictFDerivAt_fderiv (by
+      simpa [Nat.one_le_iff_ne_zero])
     set eDom := hdf.implicitToOpenPartialHomeomorphOfComplementedKerRange _ _ hker hrange
     refine ⟨eDom,
       .equivOfRightInverse hrange.choose (Submodule.subtypeL _) hrange.choose_spec,
@@ -626,8 +632,7 @@ theorem hausdorffMeasure_image_nhdsWithin_null_of_finrank_eq
         rw [hdf.coe_implicitToOpenPartialHomeomorphOfComplementedKerRange hker hrange]
         funext x
         rw [ImplicitFunctionData.prodFun_apply]
-        simp [φ, HasStrictFDerivAt.implicitFunctionDataOfComplementedKerRange,
-          HasStrictFDerivAt.implicitFunctionDataOfComplemented]
+        simp [φ, HasStrictFDerivAt.implicitFunctionDataOfComplementedKerRange]
       rw [hprod]
       simpa [φ, HasStrictFDerivAt.implicitFunctionDataOfComplementedKerRange_pt] using
         φ.isInvertible_fderiv_prodFun
@@ -674,7 +679,7 @@ theorem hausdorffMeasure_image_nhdsWithin_null_of_finrank_eq
     · exact Filter.image_mem_map self_mem_nhdsWithin
   · have := hausdorffMeasure_image_piProd_fst_null_of_finrank_eq hgt hk hgdim
     rw [hdimKer, hdimRange, Nat.add_sub_cancel' hp_dom.le] at this
-    convert (eCod.symm.lipschitz.hausdorffMeasure_image_null (by positivity) this) using 2
+    convert (eCod.symm.lipschitzWith.hausdorffMeasure_image_null (by positivity) this) using 2
     rw [Set.image_image, Set.image_image]
     apply Set.EqOn.image_eq
     intro x hx

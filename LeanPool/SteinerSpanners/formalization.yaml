@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Polynomial lower bounds for high-dimensional Steiner spanners
+  description: For every real p at least one and constant stretch, some arbitrarily
+    large point sets in real ell-p spaces force polynomial edge overhead in every
+    non-metric Steiner spanner. Includes CSP code constructions, finite Bernoulli
+    moment estimates, nearest terminal projection, Hamming-code hubs, Gaussian concentration,
+    and linear Euclidean-to-ell-p embeddings.
+  authors:
+  - Goran Zuzic
+  - David P. Woodruff
+  - Vahab Mirrokni
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68R10
+  - 05C12
+  - 46B07
+sources:
+- title: Constant-Stretch High-Dimensional Spanners Require Polynomial Overhead
+  id: https://github.com/goranzuzic/high-dimensional-steiner-spanners/tree/e75290d4a81dc898469a71414edf5bee43dc1b02
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: goranzuzic/high-dimensional-steiner-spanners
+  id: https://github.com/goranzuzic/high-dimensional-steiner-spanners
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HighDimSteinerSpanners.thm_1_3_non_metric_steiner_spanner_lower_bound
+  - declaration: HighDimSteinerSpanners.thm_1_2_geometric_spanner_lower_bound
+  - declaration: HighDimSteinerSpanners.cor_1_4_lp_dvoretzky_lower_bound
+  - declaration: HighDimSteinerSpanners.thm_2_3_locally_list_bounded_csp_codes
+  - declaration: HighDimSteinerSpanners.prop_3_4_three_hop_hypercube_collapse
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,12 +3,14 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import LeanPool.Monlib4.LinearAlgebra.Ips.Functional
-import LeanPool.Monlib4.LinearAlgebra.Matrix.PosDefRpow
-import LeanPool.Monlib4.LinearAlgebra.MulPrimePrime
+module
+
+public import LeanPool.Monlib4.LinearAlgebra.Ips.Functional
+public import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import LeanPool.Monlib4.LinearAlgebra.End
 import LeanPool.Monlib4.LinearAlgebra.Ips.Basic
-import LeanPool.Monlib4.LinearAlgebra.PiDirectSum
-import LeanPool.Monlib4.LinearAlgebra.ToMatrixOfEquiv
+import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
+import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
 
 /-!
 
@@ -17,6 +19,8 @@ import LeanPool.Monlib4.LinearAlgebra.ToMatrixOfEquiv
 This file contains some basic results on the inner product space on finite dimensional C*-algebras.
 
 -/
+
+@[expose] public section
 
 
 open scoped TensorProduct
@@ -384,7 +388,7 @@ theorem starAlgEquiv_is_isometry_tFAE [hφ : φ.IsFaithfulPosMap]
         ⟪f x, f y⟫_ℂ - ⟪x, y⟫_ℂ =
           ⟪(LinearMap.adjoint f.toLinearMap ∘ₗ f.toLinearMap - 1) x, y⟫_ℂ := by
       intro x y
-      simp only [LinearMap.sub_apply, Module.End.one_apply, inner_sub_left, LinearMap.comp_apply,
+      simp only [LinearMap.sub_apply, one_apply_eq_self, inner_sub_left, LinearMap.comp_apply,
         LinearMap.adjoint_inner_left, StarAlgEquiv.toLinearMap_apply]
     simp_rw [this, inner_map_self_eq_zero, sub_eq_zero, StarAlgEquiv.comp_eq_iff,
       LinearMap.one_comp]
@@ -453,11 +457,11 @@ protected noncomputable def basis (hφ : φ.IsFaithfulPosMap) : Basis (n × n) �
   · simp_rw [top_le_iff]
     ext x
     simp_rw [Submodule.mem_top, iff_true, Submodule.mem_span_range_iff_exists_fun, ← smul_mul,
-      ← Finset.sum_mul, ← Matrix.ext_iff, mul_apply, Matrix.sum_apply,
+      ← Finset.sum_mul, ← Matrix.ext_iff, Matrix.mul_apply, Matrix.sum_apply,
       Matrix.smul_apply, single, of_apply, smul_ite, smul_zero, ← Prod.mk_inj, Prod.mk.eta,
       Finset.sum_ite_eq', Finset.mem_univ, ite_true, smul_mul_assoc, one_mul]
     exists fun ij : n × n => (x * hQ.rpow (1 / 2) : Matrix n n ℂ) ij.1 ij.2
-    simp_rw [smul_eq_mul, ← mul_apply, Matrix.mul_assoc, Matrix.PosDef.rpow_mul_rpow,
+    simp_rw [smul_eq_mul, ← Matrix.mul_apply, Matrix.mul_assoc, Matrix.PosDef.rpow_mul_rpow,
       add_neg_cancel,
       Matrix.PosDef.rpow_zero, Matrix.mul_one, forall₂_true_iff]
 
@@ -541,7 +545,7 @@ theorem inner_coord (hφ : φ.IsFaithfulPosMap) (ij : n × n) (y : Matrix n n �
       _ = hQ.rpow (1 + -(1 / 2)) := by rw [Matrix.PosDef.rpow_mul_rpow]
       _ = hQ.rpow (1 / 2) := by ring_nf
   rw [this]
-  simp_rw [trace_iff, mul_apply, single, of_apply, mul_boole, ite_and]
+  simp_rw [trace_iff, Matrix.mul_apply, single, of_apply, mul_boole, ite_and]
   simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true, ite_mul, MulZeroClass.zero_mul]
   simp_rw [mul_comm]
 
@@ -566,19 +570,12 @@ protected theorem toMatrixLinEquiv_symm_apply (hφ : φ.IsFaithfulPosMap) (hψ :
         (x (i, j) (k, l) : ℂ) • | hψ.basis (i, j)⟩⟨ hφ.basis (k, l)|)) := by
   rw [IsFaithfulPosMap.toMatrixLinEquiv, LinearMap.ext_iff]
   intro a
-  simp_rw [LinearMap.toMatrix_symm, toLin_apply, mulVec, dotProduct,
+  simp only [LinearMap.toMatrix_symm, toLin_apply, mulVec, dotProduct,
     IsFaithfulPosMap.basis_repr_apply,
     ContinuousLinearMap.toLinearMap_sum,
     LinearMap.sum_apply, ContinuousLinearMap.toLinearMap_smul,
     LinearMap.smul_apply, ContinuousLinearMap.coe_coe, rankOne_apply,
-    IsFaithfulPosMap.basis_apply, Finset.sum_smul]
-  symm
-  repeat'
-    nth_rw 1 [← Finset.sum_product']
-    rw [Finset.univ_product_univ]
-    apply Finset.sum_congr rfl
-    intro ij _
-  simp_rw [smul_smul]
+    Finset.sum_smul, Fintype.sum_prod_type, smul_smul]
 
 
 
@@ -774,7 +771,7 @@ theorem includeBlock_inner_ne_same [hψ : ∀ i, (ψ i).IsFaithfulPosMap] {i j :
     withPiInner[ψ] (⟪includeBlock x, includeBlock y⟫_ℂ = 0) := by
   pi_inner_instances ψ
   simp only [includeBlock_left_inner, includeBlock_apply_ne_same _ h.symm]
-  simp
+  simp only [inner_zero_right]
 
 omit [Fintype k] [DecidableEq k] in
 theorem _root_.Module.Dual.pi.IsFaithfulPosMap.basis.apply_cast_eq_mpr
@@ -986,7 +983,7 @@ theorem inner_single_left [hφ : φ.IsFaithfulPosMap] (i j : n) (x : Matrix n n 
 theorem inner_single_single [hφ : φ.IsFaithfulPosMap] (i j k l : n) :
     withMatrixInner[φ]
     (⟪single i j (1 : ℂ), single k l (1 : ℂ)⟫_ℂ = ite (i = k) (φ.matrix l j) 0) := by
-  simp_rw [inner_single_left, mul_apply, single, of_apply, boole_mul, ite_and]
+  simp_rw [inner_single_left, Matrix.mul_apply, single, of_apply, boole_mul, ite_and]
   simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.mem_univ,
     ite_true, Finset.sum_ite_eq]
   simp_rw [@eq_comm _ (k : n) (i : n)]
@@ -1021,17 +1018,24 @@ theorem LinearMap.mul'_adjoint [hφ : φ.IsFaithfulPosMap] (x : Matrix n n ℂ) 
       * (b * φ.matrix * xᴴ) x_3 x_1 := ?_
     _ = ∑ x_1, (a * b * φ.matrix * xᴴ) x_1 x_1 := ?_
     _ = ⟪x, a * b⟫_ℂ := ?_
-  · congr
-    ext
+  · apply Finset.sum_congr rfl
+    intro i _
     rw [Finset.sum_comm]
-    congr
-    ext
+    apply Finset.sum_congr rfl
+    intro j _
     simp_rw [Finset.mul_sum, Finset.sum_mul]
-    repeat congr; ext
-    ring_nf
-  · repeat congr 1; ext1
+    apply Finset.sum_congr rfl
+    intro k _
+    apply Finset.sum_congr rfl
+    intro l _
+    ac_rfl
+  · apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
     rw [← mul_assoc, Matrix.mul_apply, Matrix.mul_apply, mul_comm]
-  · congr; ext
+  · apply Finset.sum_congr rfl
+    intro i _
     let := hφ.matrixIsPosDef.invertible
     rw [← Matrix.mul_apply, mul_inv_of_invertible, mul_one]
     simp_rw [← mul_assoc]
@@ -1108,19 +1112,17 @@ theorem Qam.Nontracial.mul_comp_mul_adjoint [hφ : φ.IsFaithfulPosMap] :
     withMatrixInner[φ]
     (LinearMap.mul' ℂ ℍ ∘ₗ LinearMap.adjoint (LinearMap.mul' ℂ ℍ) = trace (φ.matrix⁻¹) • 1) := by
   mat_inner_instances φ
-  simp_rw [LinearMap.ext_iff, LinearMap.comp_apply]
-  intro x
-  simp_rw [← Matrix.ext_iff, LinearMap.mul'_adjoint,
-    map_sum, _root_.map_smul, LinearMap.mul'_apply,
-    Matrix.sum_apply, LinearMap.smul_apply, Matrix.smul_apply,
-    smul_eq_mul, Module.End.one_apply, mul_apply, single, of_apply,
-    boole_mul, Finset.mul_sum, mul_ite, MulZeroClass.mul_zero, mul_one, ite_and]
-  intro i j
-  simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.sum_ite_eq',
-    Finset.mem_univ, ite_true]
-  simp_rw [← Finset.mul_sum, ← trace_iff φ.matrix⁻¹, mul_comm]
-
-
+  ext x : 1
+  simp only [LinearMap.comp_apply, LinearMap.mul'_adjoint, map_sum, _root_.map_smul,
+    LinearMap.mul'_apply, single_hMul, mul_one, ite_smul, one_smul, zero_smul,
+    smul_ite, smul_zero]
+  simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq,
+    Finset.mem_univ, ite_true, LinearMap.smul_apply, one_apply_eq_self]
+  simp_rw [mul_comm (x _ _), mul_smul, ← Finset.smul_sum, ← Finset.sum_smul]
+  rw [← trace_iff, ← Finset.smul_sum]
+  congr 1
+  simp only [Matrix.smul_single, smul_eq_mul, mul_one]
+  exact Matrix.sum_sum_single x
 
 
 theorem LinearMap.mulLeft_toMatrix (hφ : φ.IsFaithfulPosMap) (x : Matrix n n ℂ) :
@@ -1129,7 +1131,8 @@ theorem LinearMap.mulLeft_toMatrix (hφ : φ.IsFaithfulPosMap) (x : Matrix n n �
   ext ij kl
   simp_rw [Module.Dual.IsFaithfulPosMap.toMatrix, LinearMap.toMatrixAlgEquiv_apply,
     LinearMap.mulLeft_apply, IsFaithfulPosMap.basis_repr_apply,
-    Module.Dual.IsFaithfulPosMap.inner_coord', IsFaithfulPosMap.basis_apply, Matrix.mul_assoc,
+    Module.Dual.IsFaithfulPosMap.inner_coord', IsFaithfulPosMap.basis_apply,
+      Matrix.mul_assoc,
     PosDef.rpow_mul_rpow, neg_add_cancel, PosDef.rpow_zero, Matrix.mul_one, Matrix.mul_apply,
     Matrix.single_eq, kroneckerMap, of_apply, Matrix.one_apply, mul_boole, ite_and,
       Finset.sum_ite_eq,
@@ -1273,7 +1276,7 @@ private theorem linear_map.pi_mul'_comp_mul_adjoint_aux [hψ : ∀ i, (ψ i).IsF
   pi_inner_instances ψ
   rw [LinearMap.pi_mul'_adjoint_single_block, LinearMap.pi_mul'_apply_includeBlock]
   simp_rw [← LinearMap.comp_apply, Qam.Nontracial.mul_comp_mul_adjoint, LinearMap.comp_apply,
-    LinearMap.smul_apply, _root_.map_smul, Module.End.one_apply]
+    LinearMap.smul_apply, _root_.map_smul, one_apply_eq_self]
 
 theorem LinearMap.pi_mul'_comp_mul'_adjoint [hψ : ∀ i, (ψ i).IsFaithfulPosMap] (x : PiMat ℂ k s) :
     withPiInner[ψ]
@@ -1287,14 +1290,9 @@ theorem LinearMap.pi_mul'_comp_mul'_adjoint [hψ : ∀ i, (ψ i).IsFaithfulPosMa
 lemma Matrix.smul_inj_mul_one {n : Type*} [DecidableEq n]
   [Nonempty n] (x y : ℂ) :
   x • (1 : Matrix n n ℂ) = y • (1 : Matrix n n ℂ) ↔ x = y := by
-  simp_rw [← Matrix.ext_iff, Matrix.smul_apply, Matrix.one_apply, smul_ite,
-    smul_zero, smul_eq_mul, mul_one]
-  constructor
-  · intro h
-    let i : n := Nonempty.some ‹_›
-    specialize h i i
-    simp_all
-  · simp_all
+  rw [smul_one_eq_diagonal, smul_one_eq_diagonal]
+  exact (diagonal_injective.comp Function.const_injective).eq_iff
+
 
 open scoped Classical in
 omit [DecidableEq k] in
@@ -1307,10 +1305,11 @@ theorem LinearMap.pi_mul'_comp_mul'_adjoint_eq_smul_id_iff [hψ : ∀ i, (ψ i).
   simp_rw [LinearMap.ext_iff, LinearMap.comp_apply, LinearMap.pi_mul'_comp_mul'_adjoint,
     funext_iff, Finset.sum_apply, ← LinearMap.map_smul,
     includeBlock_apply, Finset.sum_dite_eq', Finset.mem_univ, ite_true,
-    LinearMap.smul_apply, Module.End.one_apply, Pi.smul_apply]
+    LinearMap.smul_apply, one_apply_eq_self, Pi.smul_apply]
   simp only [eq_mp_eq_cast, cast_eq, ← Pi.smul_apply]
   constructor
   · intro h
     specialize h (1 : PiMat ℂ k s)
-    simp_all
+    simp_all only [Pi.smul_apply, Pi.one_apply, ne_eq, one_ne_zero, not_false_eq_true,
+      smul_left_inj, implies_true]
   · simp_all

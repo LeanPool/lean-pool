@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: ZFLean
+  description: Develops a practical ZFC set-theory framework with von Neumann naturals,
+    integers, rationals, functions, embeddings, isomorphisms, booleans, and sums.
+  authors:
+  - Vincent Trélat
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03E30
+  - 03B35
+sources:
+- title: Set Theory
+  id: https://doi.org/10.1007/3-540-44761-X
+  relationship: formalizes
+  authors:
+  - Thomas Jech
+related_formalizations:
+- name: VTrelat/ZFLean
+  id: https://github.com/VTrelat/ZFLean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ZFSet.isIso_of_biembedding
+  - declaration: ZFSet.ZFNat.induction
+  - declaration: ZFSet.ZFInt.induction
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

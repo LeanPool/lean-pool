@@ -3,9 +3,14 @@ Copyright (c) 2026 Michael R. Douglas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas
 -/
+module
 
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Nonneg Matrix Powers and Positivity
@@ -26,6 +31,8 @@ blocks for the Metzler matrix exponential theorem (in MetzlerExp.lean).
 
 - Berman and Plemmons, *Nonnegative Matrices*, SIAM, 1994
 -/
+
+@[expose] public section
 
 open Matrix BigOperators Finset
 
@@ -68,7 +75,9 @@ omit [Fintype n] [DecidableEq n] in
 /-- Scalar multiple of a nonneg matrix by a nonneg scalar is nonneg. -/
 theorem Matrix.Nonneg.smul {M : Matrix n n ℝ} (hM : M.Nonneg) {c : ℝ} (hc : 0 ≤ c) :
     (c • M).Nonneg := by
-  intro i j; simp only [smul_apply, smul_eq_mul]; exact mul_nonneg hc (hM i j)
+  intro i j
+  simp only [Matrix.smul_apply, smul_eq_mul]
+  exact mul_nonneg hc (hM i j)
 
 /-- The truncated matrix exponential Σ_{k=0}^{N} (tM)^k / k! is nonneg
 when M is nonneg and t ≥ 0. -/

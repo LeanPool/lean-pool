@@ -12,13 +12,18 @@ is otherwise complete and proceeds by strong induction on the name-insensitive
 pattern complexity, which is essential because total capture-avoiding
 substitution preserves that complexity without being a structural subterm.
 -/
-import LeanPool.MatchingLogic.EntryIII.Completion
-import LeanPool.MatchingLogic.EntryIII.CanonicalExistence
+module
+
+public import LeanPool.MatchingLogic.EntryIII.Completion
+public import LeanPool.MatchingLogic.EntryIII.CanonicalExistence
+import LeanPool.MatchingLogic.EntryIII.MCSAlpha
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # MatchingLogic.EntryIII.Truth
 -/
+
+@[expose] public section
 
 namespace MatchingLogic
 
@@ -42,7 +47,7 @@ private theorem completed_truth_at_complexity
             (completedModel root).denote (completedValuation root) p := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro p hcomplexity world
       cases p with
       | var x =>

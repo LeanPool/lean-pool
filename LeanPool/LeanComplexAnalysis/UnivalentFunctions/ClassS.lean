@@ -3,16 +3,14 @@ Copyright (c) 2026 seb488, Aristotle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: seb488, Aristotle
 -/
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Defs
-import Mathlib.Analysis.Calculus.DSlope
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.DSlope
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # Univalent Function Classes: classS and classSigma
@@ -27,6 +25,8 @@ univalent functions on the exterior of the closed unit disk with the expansion
 
 - If `f` is in `classS`, then `g(z) = 1/f(1/z)` is in `classSigma`; `inv_f_inv_in_Sigma`.
 -/
+
+@[expose] public section
 
 namespace LeanPool.LeanComplexAnalysis
 
@@ -170,7 +170,7 @@ lemma hasDerivAt_integral_of_analytic_mul (f : ℂ → ℂ) (hf : AnalyticOn ℂ
               HasDerivAt.add (hasDerivAt_const _ _) <|
                 HasDerivAt.mul (hasDerivAt_id _ |> HasDerivAt.ofReal_comp) <|
                   hasDerivAt_const _ _) using 1 <;>
-            first | rfl | (norm_num; try ring)
+            first | rfl | norm_num
           norm_num at *
           refine lt_of_le_of_lt (norm_add_le _ _) ?_
           norm_num [abs_of_nonneg hx.1.le, abs_of_nonneg ht.1]
@@ -264,7 +264,7 @@ lemma hasDerivAt_primitiveOnBall (f : ℂ → ℂ)
         IsOpen.mem_nhds isOpen_ball <| ?_) |> DifferentiableAt.hasDerivAt) <|
           HasDerivAt.mul (hasDerivAt_id t |> HasDerivAt.ofReal_comp) <|
             hasDerivAt_const _ _) using 1 <;>
-      first | rfl | (norm_num; try ring)
+      first | rfl | norm_num [mul_comm, mul_left_comm, mul_assoc, add_comm]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (
       abs_le.mpr ⟨by linarith [ht.1], by linarith [ht.2]⟩)) (by simpa using hz)
   have h_ftc_integral : ∫ t in (0 : ℝ)..1, (f (t * z) + t * z * deriv f (t * z)) =
@@ -370,8 +370,7 @@ lemma exists_log_of_analytic_nonzero_on_ball (f : ℂ → ℂ)
         simp only [real_smul]
         convert this.comp t (HasDerivAt.const_mul z (hasDerivAt_id t |>
           HasDerivAt.ofReal_comp)) using 1 <;>
-          first | rfl
-                | (ext s; simp [mul_comm])
+          first | (ext s; simp [mul_comm])
                 | (norm_num [mul_assoc, mul_comm, mul_left_comm, Function.comp_def])
       · exact (ContinuousOn.intervalIntegrable (by rw [continuousOn_congr fun t ht =>
           by rw [hH_deriv_zero _ (h_path t <| by simpa using ht)]]; exact continuousOn_const)) ..
@@ -383,9 +382,10 @@ lemma exists_log_of_analytic_nonzero_on_ball (f : ℂ → ℂ)
     intro z hz; rw [← hH_const z hz, mul_assoc, ← exp_add, neg_add_cancel, exp_zero, mul_one]
   obtain ⟨c, hc⟩ : ∃ c : ℂ, H 0 = exp c :=
     ⟨log (H 0), by rw [exp_log (mul_ne_zero (hf_ne_zero 0 (by norm_num)) (exp_ne_zero _))]⟩
-  refine ⟨fun z => c + g0 z, ?_, ?_⟩ <;> norm_num [hc] at *
+  refine ⟨fun z => c + g0 z, ?_, fun z hz => ?_⟩
   · exact AnalyticOn.add analyticOn_const hg0_anal
-  · exact fun z hz => by rw [hf_eq z hz, exp_add]
+  · rw [exp_add, ← hc]
+    exact (hf_eq z hz).symm
 
 /--
 For any function `f` in `classS`, there exists an analytic function `h` on the unit disc such that

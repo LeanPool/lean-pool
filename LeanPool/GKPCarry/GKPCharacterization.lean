@@ -3,7 +3,14 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
-import LeanPool.GKPCarry.BadCarryLanguage
+module
+
+public import LeanPool.GKPCarry.BadCarryLanguage
+public import LeanPool.GKPCarry.Statement
+import LeanPool.GKPCarry.BinaryReduction
+import LeanPool.GKPCarry.CarryArithmetic
+import LeanPool.GKPCarry.Kummer
+import Mathlib.Data.Finset.Attr
 
 /-!
 # A regular-language characterization of the GKP conjecture
@@ -17,6 +24,8 @@ explicit regular language by nonexceptional powers of two.
 This equivalence is a reduction of the open conjecture, not a proof of it.
 -/
 
+@[expose] public section
+
 namespace GKPCarry
 
 open Nat
@@ -28,9 +37,9 @@ theorem nine_dvd_centralBinom_iff_two_le_ternaryDoubleCarryCount (n : ℕ) :
       2 ≤ ternaryDoubleCarryCount (Nat.digits 3 n) := by
   constructor
   · intro hdiv
-    have : Fact (Nat.Prime 3) := ⟨by decide⟩
     have hval : 2 ≤ padicValNat 3 (Nat.centralBinom n) := by
-      apply (pow_dvd_iff_le_padicValNat
+      rw [Nat.padicValNat_def]
+      apply (pow_dvd_iff_le_multiplicity
         (by decide : (3 : ℕ) ≠ 1) (Nat.centralBinom_ne_zero n)).mp
       simpa using hdiv
     have hidentity :

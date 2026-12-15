@@ -3,11 +3,21 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
+module
+
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.Definitions
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.FiniteBaseCircleEstimate
-import LeanPool.PhaseRetrieval.DimdPoly.Internal.ProductAnnulusLocalization
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.BlockLocalization
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ImportedAnalyticInputs
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ProductAnnulusCircle
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ProductBasisAndAnnuli
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.ProductAnnulusLocalization
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.TensorBasis
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # FiniteBaseAnnulusEstimate -/
+
+@[expose] public section
 
 
 noncomputable section
@@ -42,7 +52,7 @@ private theorem highAnnulusMass_le_norm_sq_wip
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d)
     (J : Nat) (H : Pkappa d kappa) :
     highAnnulusMass J (ofPkappa kappa H) <= ‖H‖ ^ 2 := by
-  linarith [annulusMassPartition hd kappa J H,
+  linarith only [annulusMassPartition hd kappa J H,
     lowAnnulusMass_nonneg_wip J (ofPkappa kappa H)]
 
 private theorem defect_nonneg_annulus
@@ -66,18 +76,10 @@ private theorem toFun_ofPkappa_annulus
   intro alpha halpha
   simp [coeffSkappa, ofPkappa]
 
-private lemma continuous_Phi_annulus
-    {d : Nat} (kappa alpha : MultiIndex d) :
-    Continuous (Phi kappa alpha) := by
-  unfold Phi phi1D complexHermite
-  continuity
-
 private lemma continuous_evalPkappa_annulus
     {d : Nat} (kappa : MultiIndex d) (F : Pkappa d kappa) :
     Continuous (evalPkappa kappa F) := by
-  unfold evalPkappa
-  exact continuous_finsetSum _ fun alpha _ =>
-    continuous_const.mul (continuous_Phi_annulus kappa alpha)
+  exact DimdPolyLEAN.continuous_evalPkappa kappa F
 
 private lemma measurableSet_productAnnulus_annulus
     {d : Nat} (j : Idx d) :
@@ -146,8 +148,7 @@ private lemma rotate_one_volume_preserving_annulus
       MeasurePreserving
         (fun z : Cd d => fun i => f i (z i))
         (volume : Measure (Cd d)) (volume : Measure (Cd d)) := by
-    simpa [MeasureTheory.Measure.pi, f] using
-      (MeasureTheory.volume_preserving_pi (f := f) hf)
+    exact MeasureTheory.volume_preserving_pi (f := f) hf
   have hfun :
       (fun z : Cd d => fun i => f i (z i)) =
         fun z => Function.update z q0 ((ω : ℂ) * z q0) := by
@@ -186,7 +187,7 @@ private lemma rotate_one_gamma_preserving_annulus
   let dens : Cd d → ENNReal := fun z => ENNReal.ofReal (gaussianDensity d z)
   let f : Cd d → Cd d := fun z => Function.update z q0 ((ω : ℂ) * z q0)
   have hvol : MeasurePreserving f (volume : Measure (Cd d)) (volume : Measure (Cd d)) := by
-    simpa [f] using (rotate_one_volume_preserving_annulus (q0 := q0) (ω := ω))
+    exact (rotate_one_volume_preserving_annulus (q0 := q0) (ω := ω))
   have hmeas : MeasurableEmbedding f :=
     rotate_one_measurableEmbedding_annulus (q0 := q0) (ω := ω)
   have hdens : ∀ z : Cd d, dens (f z) = dens z := by
@@ -220,7 +221,7 @@ private lemma gamma_lintegral_rotate_one_eq_annulus
       ∫⁻ z : Cd d, g z ∂ gammaD d := by
   have hgauss := rotate_one_gamma_preserving_annulus (d := d) (q0 := q0) (ω := ω)
   have hmeas := rotate_one_measurableEmbedding_annulus (d := d) (q0 := q0) (ω := ω)
-  simpa using hgauss.lintegral_comp_emb hmeas g
+  exact hgauss.lintegral_comp_emb hmeas g
 
 private theorem annulusCoordinateRotationAveraging
     {d : Nat} (j : Idx d) (q0 : Fin d) (F : Cd d → ENNReal) (hF : Measurable F) :
@@ -262,10 +263,7 @@ private theorem annulusCoordinateRotationAveraging
             · simp only [hz, ↓reduceIte, fourier_apply, one_smul]
               refine lintegral_congr_ae ?_
               filter_upwards with x
-              have hrot :
-                  Function.update z q0
-                      (((AddCircle.toCircle x : _root_.Circle) : ℂ) * z q0) ∈
-                    productAnnulus j :=
+              have hrot :=
                 (productAnnulus_rotate_one_iff_annulus (j := j) (q0 := q0)
                   (ω := AddCircle.toCircle x) (z := z)).2 hz
               have hrot' :
@@ -383,49 +381,10 @@ private theorem norm_nonneg_pkappa_annulus
     {d : Nat} {kappa : MultiIndex d} (F : Pkappa d kappa) :
     0 ≤ ‖F‖ := Real.sqrt_nonneg _
 
-private theorem norm_ne_zero_of_ne_zero_pkappa_annulus
-    {d : Nat} {kappa : MultiIndex d}
-    {F : Pkappa d kappa} (hF : F ≠ 0) :
-    ‖F‖ ≠ 0 := by
-  intro hnorm
-  apply hF
-  ext alpha
-  by_cases hmem : alpha ∈ F.support
-  · have hcoeff_ne : F alpha ≠ 0 := Finsupp.mem_support_iff.mp hmem
-    have hle :
-        ‖F alpha‖ ^ 2 ≤ Finset.sum F.support (fun a : Idx d => ‖F a‖ ^ 2) := by
-      simpa using
-        (Finset.single_le_sum
-          (f := fun a : Idx d => ‖F a‖ ^ 2) (s := F.support) (a := alpha)
-          (fun a _ => by positivity) hmem)
-    have hterm_pos : 0 < ‖F alpha‖ ^ 2 := pow_pos (norm_pos_iff.mpr hcoeff_ne) 2
-    have hsum_pos : 0 < Finset.sum F.support (fun a : Idx d => ‖F a‖ ^ 2) :=
-      lt_of_lt_of_le hterm_pos hle
-    change Real.sqrt (Finset.sum F.support (fun a : Idx d => ‖F a‖ ^ 2)) = 0 at hnorm
-    have hsqrt_pos :
-        0 < Real.sqrt (Finset.sum F.support (fun a : Idx d => ‖F a‖ ^ 2)) :=
-      Real.sqrt_pos.mpr hsum_pos
-    linarith
-  · exact Finsupp.notMem_support_iff.mp hmem
-
 private theorem integrable_evalPkappa_sq_annulus
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d) (F : Pkappa d kappa) :
     Integrable (fun z : Cd d => ‖evalPkappa kappa F z‖ ^ 2) (gammaD d) := by
-  by_cases hF : F = 0
-  · subst hF
-    simp [evalPkappa]
-  · have hmeas :
-        AEStronglyMeasurable (fun z : Cd d => ‖evalPkappa kappa F z‖ ^ 2) (gammaD d) :=
-      ((continuous_evalPkappa_annulus kappa F).norm.pow 2).stronglyMeasurable.aestronglyMeasurable
-    by_contra hInt
-    have hundef :
-        (∫ z : Cd d, ‖evalPkappa kappa F z‖ ^ 2 ∂ gammaD d) = 0 :=
-      MeasureTheory.integral_undef hInt
-    have hmass :
-        (∫ z : Cd d, ‖evalPkappa kappa F z‖ ^ 2 ∂ gammaD d) = ‖F‖ ^ 2 :=
-      evalPkappa_total_mass hd kappa F
-    have hnorm_ne : ‖F‖ ≠ 0 := norm_ne_zero_of_ne_zero_pkappa_annulus hF
-    simp_all
+  exact DimdPolyLEAN.integrable_evalPkappa_sq hd kappa F
 
 private theorem evalPkappa_add_apply_annulus
     {d : Nat} (kappa : MultiIndex d)
@@ -445,10 +404,7 @@ private theorem integrable_coordFiber_evalPkappa_sq_annulus
   have hcont_update :
       Continuous (fun x : Circle =>
         Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) := by fun_prop
-  have hcont :
-      Continuous (fun x : Circle =>
-        ‖evalPkappa kappa H
-          (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ ^ 2) :=
+  have hcont :=
     (((continuous_evalPkappa_annulus kappa H).comp hcont_update).norm.pow 2)
   exact integrableOn_univ.mp
     (hcont.continuousOn.integrableOn_compact (μ := AddCircle.haarAddCircle) isCompact_univ)
@@ -485,11 +441,7 @@ private theorem annulusMass_eq_coordFiber_average_annulus
                     (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))))) z
         ∂ gammaD d := by
   classical
-  have hmass_int :
-      Integrable
-        ((productAnnulus j).indicator
-          (fun z : Cd d => ‖evalPkappa kappa H z‖ ^ 2))
-        (gammaD d) :=
+  have hmass_int :=
     (integrable_evalPkappa_sq_annulus hd kappa H).indicator
       (measurableSet_productAnnulus_annulus j)
   have hmass0 :
@@ -705,19 +657,19 @@ private theorem annulusBandSeparation_of_large_coord
     omega
   have hA_ge_2M : 2 * M + 1 ≤ A := by
     have hstep : 2 * M + 1 ≤ 4 * K * (2 * M + 1) * (M + 1) := by
-      have hfactor : 1 ≤ 4 * K * (M + 1) := by nlinarith
+      have hfactor : 1 ≤ 4 * K * (M + 1) := by nlinarith only [hK_ge]
       have hmul := Nat.mul_le_mul_right (2 * M + 1) hfactor
       simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
     exact le_trans hstep hA_large
   have hA_ge_3K : 3 * K * (2 * M + 1) ≤ A := by
     have hstep : 3 * K * (2 * M + 1) ≤ 4 * K * (2 * M + 1) * (M + 1) := by
-      have hfactor : 3 ≤ 4 * (M + 1) := by nlinarith
+      have hfactor : 3 ≤ 4 * (M + 1) := by linarith only []
       have hmul := Nat.mul_le_mul_right (K * (2 * M + 1)) hfactor
       simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
     exact le_trans hstep hA_large
-  have htwo : 2 * R + 1 ≤ 3 * A := by nlinarith
+  have htwo : 2 * R + 1 ≤ 3 * A := by linarith only [hR, hA_ge_2M]
   change K * ((2 * M + 1) * (2 * R + 1)) ≤ A ^ 2
-  nlinarith
+  nlinarith only [hlarge, hA_large, hK_ge, hR, hA_ge_2M, hA_ge_3K]
 
 private theorem highAnnulusBandSeparation_annulus
     {d : Nat} (hd : 0 < d) (D M : Nat) :
@@ -775,10 +727,8 @@ private theorem annulus_mass_split_pointwise
               ‖evalPkappa kappa (remainderPartPkappa j M G) z‖ ≤
             ‖evalPkappa kappa (localPartPkappa j M G) z‖ ^ 2 +
               ‖evalPkappa kappa (remainderPartPkappa j M G) z‖ ^ 2 := by
-        nlinarith [sq_nonneg
-          (‖evalPkappa kappa (localPartPkappa j M G) z‖ -
-            ‖evalPkappa kappa (remainderPartPkappa j M G) z‖)]
-      nlinarith
+        exact two_mul_le_add_sq _ _
+      linarith only [hsq_norm, hxy]
     exact hsq
   · simp [Set.indicator, hz]
 
@@ -865,12 +815,7 @@ private theorem integrable_baseDefectSq_annulus
   have hbase_int :
       Integrable (fun z : Cd d => 2 * ‖evalPkappa kappa F z‖ ^ 2) (gammaD d) :=
     (integrable_evalPkappa_sq_annulus hd kappa F).const_mul 2
-  have hsq :
-      Integrable
-        (fun z : Cd d =>
-          2 * ‖evalPkappa kappa (F + G) z‖ ^ 2 +
-            2 * ‖evalPkappa kappa F z‖ ^ 2)
-        (gammaD d) := hplus_int.add hbase_int
+  have hsq := hplus_int.add hbase_int
   have hmeasSq :
       AEStronglyMeasurable
         (fun z : Cd d =>
@@ -895,9 +840,9 @@ private theorem integrable_baseDefectSq_annulus
           2 * ‖evalPkappa kappa (F + G) z‖ ^ 2 +
             2 * ‖evalPkappa kappa F z‖ ^ 2 := by
       rw [evalPkappa_add_apply_annulus kappa F G z]
-      nlinarith
-        [sq_nonneg (‖evalPkappa kappa F z + evalPkappa kappa G z‖ +
-          ‖evalPkappa kappa F z‖)]
+      linarith only [
+        sq_nonneg (‖evalPkappa kappa F z + evalPkappa kappa G z‖ + ‖evalPkappa kappa F z‖)
+      ]
     simp_all
   simpa [Real.norm_eq_abs, abs_of_nonneg] using
     MeasureTheory.Integrable.mono' hsq hmeasSq hbound
@@ -917,14 +862,7 @@ private theorem integrable_coordFiber_baseDefectSq_annulus
   have hcont_update :
       Continuous (fun x : Circle =>
         Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) := by fun_prop
-  have hcont :
-      Continuous (fun x : Circle =>
-        (‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) +
-            evalPkappa kappa H
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖ -
-          ‖evalPkappa kappa F
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2) :=
+  have hcont :=
     ((((continuous_evalPkappa_annulus kappa F).comp hcont_update).add
       ((continuous_evalPkappa_annulus kappa H).comp hcont_update)).norm.sub
         (((continuous_evalPkappa_annulus kappa F).comp hcont_update).norm)).pow 2
@@ -1085,14 +1023,7 @@ private theorem local_defect_annulus_bound
         (gammaD d) := by
     exact
       (integrable_baseDefectSq_annulus hd kappa F (localPartPkappa j M G)).indicator hmeas
-  have hrightDef :
-      Integrable
-        (fun z : Cd d =>
-          2 * Set.indicator (productAnnulus j)
-            (fun w =>
-              (‖evalPkappa kappa F w + evalPkappa kappa G w‖ -
-                ‖evalPkappa kappa F w‖) ^ 2) z)
-        (gammaD d) := ((integrable_baseDefectSq_annulus hd kappa F G).indicator hmeas).const_mul 2
+  have hrightDef := ((integrable_baseDefectSq_annulus hd kappa F G).indicator hmeas).const_mul 2
   have hrightMass :
       Integrable
         (fun z : Cd d =>
@@ -1154,11 +1085,11 @@ private theorem productAnnulus_eq_of_mem_annulus
   · by_contra hlt
     have hlt' : ℓ q + 1 ≤ j q := Nat.succ_le_of_lt (Nat.lt_of_not_ge hlt)
     have hlt_real : ((ℓ q : Nat) : ℝ) + 1 ≤ j q := by exact_mod_cast hlt'
-    linarith
+    linarith only [hj_lower, hℓ_upper, hlt_real]
   · by_contra hlt
     have hlt' : j q + 1 ≤ ℓ q := Nat.succ_le_of_lt (Nat.lt_of_not_ge hlt)
     have hlt_real : ((j q : Nat) : ℝ) + 1 ≤ ℓ q := by exact_mod_cast hlt'
-    linarith
+    linarith only [hj_upper, hℓ_lower, hlt_real]
 
 private theorem sum_indicator_productAnnulus_le_annulus
     {d : Nat} (s : Finset (Idx d)) (z : Cd d) (a : ℝ)
@@ -1197,12 +1128,7 @@ private theorem finite_sum_baseDefectAnnulusMass_le
     (F G : Pkappa d kappa) (s : Finset (Idx d)) :
     ∑ j ∈ s, baseDefectAnnulusMass kappa j F G ≤ defect F G ^ 2 := by
   classical
-  have hIntGlobal :
-      Integrable
-        (fun z : Cd d =>
-          (‖evalPkappa kappa F z + evalPkappa kappa G z‖ -
-            ‖evalPkappa kappa F z‖) ^ 2)
-        (gammaD d) :=
+  have hIntGlobal :=
     integrable_baseDefectSq_annulus hd kappa F G
   have hIntSum :
       Integrable
@@ -1231,7 +1157,7 @@ private theorem finite_sum_baseDefectAnnulusMass_le
             ‖evalPkappa kappa F z‖) ^ 2 ∂ gammaD d := by
           refine MeasureTheory.integral_mono_ae hIntSum hIntGlobal ?_
           filter_upwards with z
-          simpa [Set.indicator] using
+          exact
             sum_indicator_productAnnulus_le_annulus s z
               ((‖evalPkappa kappa F z + evalPkappa kappa G z‖ -
                 ‖evalPkappa kappa F z‖) ^ 2)
@@ -1269,10 +1195,10 @@ private theorem finite_sum_annulusMass_le_annulus
     _ ≤ ∫ z : Cd d, ‖evalPkappa kappa G z‖ ^ 2 ∂ gammaD d := by
           refine MeasureTheory.integral_mono_ae hInt hnorm ?_
           filter_upwards with z
-          simpa [Set.indicator] using
+          exact
             sum_indicator_productAnnulus_le_annulus s z
               (‖evalPkappa kappa G z‖ ^ 2) (by positivity)
-    _ = ‖G‖ ^ 2 := by simpa using evalPkappa_total_mass hd kappa G
+    _ = ‖G‖ ^ 2 := by exact evalPkappa_total_mass hd kappa G
 
 private theorem phi1D_eq_oneDimPhi_annulus
     (k n : Nat) (z : ℂ) :
@@ -1311,121 +1237,6 @@ private theorem Phi_eq_PhiKappaAlpha_annulus
   refine Finset.prod_congr rfl ?_
   intro q hq
   exact phi1D_eq_oneDimPhi_annulus (kappa q) (alpha q) (z q)
-
-private lemma oneDimPhi_phaseLaw_annulus
-    (k n : Nat) (t : ℝ) (z : ℂ) :
-    Hermite1DimdLEAN.oneDimPhi k n (Complex.exp (Complex.I * t) * z) =
-      Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * t)) *
-        Hermite1DimdLEAN.oneDimPhi k n z := by
-  obtain ⟨radial, hradial⟩ := Hermite1DimdLEAN.oneVariableAngularFactorization k n
-  have hz : ((‖z‖ : ℂ) * Complex.exp (Complex.I * z.arg)) = z := by
-    simp [mul_comm Complex.I (z.arg : ℂ), Complex.norm_mul_exp_arg_mul_I z]
-  have hrot :
-      Complex.exp (Complex.I * t) * z =
-        ((‖z‖ : ℂ) * Complex.exp (Complex.I * (t + z.arg))) := by
-    calc
-      Complex.exp (Complex.I * t) * z =
-          Complex.exp (Complex.I * t) * ((‖z‖ : ℂ) * Complex.exp (Complex.I * z.arg)) := by rw [hz]
-      _ = ((‖z‖ : ℂ) * Complex.exp (Complex.I * t)) * Complex.exp (Complex.I * z.arg) := by ring_nf
-      _ = (‖z‖ : ℂ) * (Complex.exp (Complex.I * t) * Complex.exp (Complex.I * z.arg)) := by
-            rw [mul_assoc]
-      _ = ((‖z‖ : ℂ) * Complex.exp (Complex.I * (t + z.arg))) := by
-            rw [← Complex.exp_add]
-            congr 1
-            ring_nf
-  have hleft :
-      Hermite1DimdLEAN.oneDimPhi k n ((‖z‖ : ℂ) * Complex.exp (Complex.I * (t + z.arg))) =
-        Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * (t + z.arg))) *
-          radial.eval₂ (algebraMap ℝ ℂ) ‖z‖ := by simpa using hradial ‖z‖ (t + z.arg)
-  have hright :
-      Hermite1DimdLEAN.oneDimPhi k n z =
-        Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * z.arg)) *
-          radial.eval₂ (algebraMap ℝ ℂ) ‖z‖ := by simpa [hz] using hradial ‖z‖ z.arg
-  have hexp :
-      Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * (t + z.arg))) =
-        Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * t)) *
-          Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * z.arg)) := by
-    rw [show Complex.I * ((((n : ℤ) - (k : ℤ) : ℂ) * (t + z.arg))) =
-        Complex.I * ((((n : ℤ) - (k : ℤ) : ℂ) * t)) +
-          Complex.I * ((((n : ℤ) - (k : ℤ) : ℂ) * z.arg)) by ring_nf]
-    rw [Complex.exp_add]
-  calc
-    Hermite1DimdLEAN.oneDimPhi k n (Complex.exp (Complex.I * t) * z) =
-        Hermite1DimdLEAN.oneDimPhi k n
-          ((‖z‖ : ℂ) * Complex.exp (Complex.I * (t + z.arg))) := by rw [hrot]
-    _ = Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * (t + z.arg))) *
-          radial.eval₂ (algebraMap ℝ ℂ) ‖z‖ := hleft
-    _ = Complex.exp (Complex.I * (((n : ℤ) - (k : ℤ) : ℂ) * t)) *
-          Hermite1DimdLEAN.oneDimPhi k n z := by
-          rw [hexp, hright]
-          ring_nf
-
-private theorem Phi_rotate_one_exp_annulus
-    {d : Nat} (kappa alpha : MultiIndex d) (q0 : Fin d) (t : ℝ) (z : Cd d) :
-    Phi kappa alpha (Function.update z q0 (Complex.exp (Complex.I * t) * z q0)) =
-      Complex.exp (Complex.I * (((alpha q0 : ℤ) - (kappa q0 : ℤ) : ℂ) * t)) *
-        Phi kappa alpha z := by
-  classical
-  rw [Phi_eq_PhiKappaAlpha_annulus, Phi_eq_PhiKappaAlpha_annulus]
-  unfold Hermite1DimdLEAN.PhiKappaAlpha
-  have hupdate :
-      (fun q : Fin d =>
-        Hermite1DimdLEAN.oneDimPhi (kappa q) (alpha q)
-          (Function.update z q0 (Complex.exp (Complex.I * t) * z q0) q)) =
-        Function.update
-          (fun q : Fin d => Hermite1DimdLEAN.oneDimPhi (kappa q) (alpha q) (z q))
-          q0
-          (Hermite1DimdLEAN.oneDimPhi (kappa q0) (alpha q0)
-            (Complex.exp (Complex.I * t) * z q0)) := by
-    funext q
-    by_cases hq : q = q0
-    · simp_all
-    · simp [Function.update, hq]
-  rw [hupdate,
-    Finset.prod_update_of_mem (s := Finset.univ) (i := q0) (by simp),
-    oneDimPhi_phaseLaw_annulus]
-  conv_rhs =>
-    rw [Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (s := Finset.univ) (i := q0) (by simp)]
-  ring_nf
-
-private lemma fourier_mk_eq_exp_annulus
-    (n : ℤ) (θ : ℝ) :
-    (fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
-      Complex.exp (Complex.I * (n : ℂ) * θ) := by
-  rw [fourier_coe_apply]
-  congr 1
-  push_cast
-  field_simp
-
-private theorem Phi_rotateCoord_circle_phase_annulus
-    {d : Nat} (kappa alpha : MultiIndex d) (q0 : Fin d)
-    (x : Circle) (z : Cd d) :
-    (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
-      Phi kappa alpha
-        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) =
-    (fourier ((alpha q0 : Nat) : Int) x : ℂ) *
-      Phi kappa alpha z := by
-  induction x using Quotient.inductionOn with
-  | h θ =>
-      rw [fourier_mk_eq_exp_annulus ((kappa q0 : Nat) : Int) θ,
-        fourier_mk_eq_exp_annulus ((alpha q0 : Nat) : Int) θ,
-        fourier_mk_eq_exp_annulus (1 : Int) θ]
-      have hone :
-        Complex.exp (Complex.I * ((1 : ℤ) : ℂ) * θ) =
-            Complex.exp (Complex.I * θ) := by
-        simp_all
-      rw [hone, Phi_rotate_one_exp_annulus]
-      have hphase :
-          Complex.exp (Complex.I * (((kappa q0 : Nat) : Int) : ℂ) * θ) *
-              (Complex.exp (Complex.I * (((alpha q0 : ℤ) - (kappa q0 : ℤ) : ℂ) * θ)) *
-                Phi kappa alpha z) =
-            Complex.exp (Complex.I * (((alpha q0 : Nat) : Int) : ℂ) * θ) *
-              Phi kappa alpha z := by
-        rw [← mul_assoc, ← Complex.exp_add]
-        congr 1
-        push_cast
-        ring_nf
-      exact hphase
 
 private def fiberIndexLow
     {d : Nat} (q0 : Fin d) (D : Nat) (alpha : Idx d) : Fin (D + 1) :=
@@ -1467,29 +1278,7 @@ private theorem evalPkappa_rotateCoord_circle_phase_sum_annulus
         (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) =
       ∑ alpha ∈ F.support,
         F alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
-  classical
-  unfold evalPkappa
-  rw [Finsupp.sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro alpha halpha
-  have hphase :=
-    Phi_rotateCoord_circle_phase_annulus
-      (kappa := kappa) (alpha := alpha) (q0 := q0) x z
-  have hchar : circleChar (alpha q0) x = (fourier ((alpha q0 : Nat) : Int) x : ℂ) :=
-    circleChar_eq_fourier_nat (alpha q0) x
-  calc
-    (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
-        (F alpha *
-          Phi kappa alpha
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)))
-      = F alpha *
-          ((fourier ((kappa q0 : Nat) : Int) x : ℂ) *
-            Phi kappa alpha
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) := by ring_nf
-    _ = F alpha * ((fourier ((alpha q0 : Nat) : Int) x : ℂ) * Phi kappa alpha z) := by rw [hphase]
-    _ = F alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
-          rw [hchar]
-          ring_nf
+  exact DimdPolyLEAN.evalPkappa_rotateCoord_circle_phase_sum kappa q0 F x z
 
 private theorem lowPoly_fiberCoeffLow_eq_sum_annulus
     {d : Nat} {kappa : MultiIndex d}
@@ -1785,7 +1574,7 @@ private theorem high_localPart_annulus_estimate_annulus
   have hCnonneg : 0 ≤ C := le_of_lt hCpos
   have hsep :
       circleGap D * annulusBandLength j q0 M ≤ annulusBandStart j q0 M := by
-    simpa [D, q0] using hJloc j hlarge
+    exact hJloc j hlarge
   have hpoint : ∀ z : Cd d,
       circleL2Sq
         (fun x : Circle =>
@@ -1801,11 +1590,11 @@ private theorem high_localPart_annulus_estimate_annulus
                 (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))‖) ^ 2
           ∂AddCircle.haarAddCircle := by
     intro z
-    simpa [D, C, H, q0] using
+    exact
       localPartPkappa_fiber_circle_estimate_annulus
         (q0 := q0) (D := D) (F := F) (G := G)
         (j := j) (M := M) (z := z)
-        (fun alpha halpha => by simpa [D] using baseCoordDegree_spec F halpha q0)
+        (fun alpha halpha => by exact baseCoordDegree_spec F halpha q0)
         hsep
   have hmassAvg :=
     annulusMass_eq_coordFiber_average_annulus
@@ -1952,7 +1741,7 @@ private theorem high_annulus_coercive_step_annulus
   have hbase_nonneg :
       0 ≤ baseDefectAnnulusMass kappa j F G :=
     baseDefectAnnulusMass_nonneg_annulus kappa j F G
-  nlinarith
+  nlinarith only [hCnonneg, hsplit, hloc, hdef]
 
 private theorem evalPkappa_eq_evalHermiteSum_annulus
     {d : Nat} (kappa : MultiIndex d) (F : Pkappa d kappa) :
@@ -2046,7 +1835,7 @@ private theorem summable_annulusMass_ofPkappa_annulus
     (G : Pkappa d kappa) :
     Summable (fun j : Idx d => annulusMass j (ofPkappa kappa G)) := summable_of_sum_le
     (fun j => annulusMass_nonneg_annulus j (ofPkappa kappa G))
-    (fun s => by simpa using finite_sum_annulusMass_le_annulus hd kappa G s)
+    (fun s => by exact finite_sum_annulusMass_le_annulus hd kappa G s)
 
 private theorem mem_lowAnnuli_iff_annulus
     {d J : Nat} {j : Idx d} :
@@ -2120,7 +1909,7 @@ private theorem highAnnulusMass_eq_tsum_high_annulus
         ‖G‖ ^ 2 - ∑ j ∈ lowAnnuli d J, a j := by
     rw [← hsub]
     dsimp [a] at hsplit htotal
-    linarith
+    linarith only [hsplit, htotal]
   unfold highAnnulusMass lowAnnulusMass
   rw [htotal_int, ← htail_max]
   exact htail_eq.symm
@@ -2280,7 +2069,7 @@ private theorem finite_base_product_annulus_estimate_large_eps
     highAnnulusMass_le_norm_sq_wip hd kappa 0 G
   have hnorm_sq_nonneg : 0 <= ‖G‖ ^ 2 := by positivity
   have hdef_sq_nonneg : 0 <= defect F G ^ 2 := by positivity
-  nlinarith
+  nlinarith only [h_eps_large, hhigh_le]
 
 theorem finite_base_product_annulus_estimate
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d)
@@ -2311,7 +2100,7 @@ theorem finite_base_product_annulus_estimate
     have hCloc_nonneg : 0 ≤ Cloc := le_of_lt hCloc_pos
     have hCrem_pos : 0 < Crem := by
       dsimp [Crem]
-      nlinarith
+      linarith only [h_eps, heps_large, hCloc_pos]
     have hCrem_nonneg : 0 ≤ Crem := le_of_lt hCrem_pos
     have hprod_tend :
         Filter.Tendsto
@@ -2319,10 +2108,7 @@ theorem finite_base_product_annulus_estimate
             Crem *
               Hermite1DimdLEAN.localizationLeakageCoefficient Cleak cleak Bleak d M)
           Filter.atTop (nhds 0) := by simpa [Crem] using (tendsto_const_nhds.mul htail)
-    have hsmall_event :
-        ∀ᶠ M : Nat in Filter.atTop,
-          Crem *
-            Hermite1DimdLEAN.localizationLeakageCoefficient Cleak cleak Bleak d M < eps :=
+    have hsmall_event :=
       hprod_tend.eventually (Iio_mem_nhds h_eps)
     rw [Filter.eventually_atTop] at hsmall_event
     obtain ⟨M0, hM0⟩ := hsmall_event
@@ -2346,7 +2132,7 @@ theorem finite_base_product_annulus_estimate
               Cloc * baseDefectAnnulusMass kappa j F (localPartPkappa j M G) := by
       intro j G hlarge
       simpa [Cloc, hCgot_eq] using hlocal_got j G hlarge
-    refine ⟨Jloc, M, hM_one, 4 * Cloc, by nlinarith, ?_⟩
+    refine ⟨Jloc, M, hM_one, 4 * Cloc, by linarith only [hCloc_pos], ?_⟩
     intro G
     have htail_eq := highAnnulusMass_eq_tsum_high_annulus hd kappa Jloc G
     have htail_bound :
@@ -2387,7 +2173,10 @@ theorem finite_base_product_annulus_estimate
                 0 ≤
                   4 * Cloc * baseDefectAnnulusMass kappa j F G +
                     Crem *
-                      annulusMass j (ofPkappa kappa (remainderPartPkappa j M G)) := by nlinarith
+                      annulusMass j (ofPkappa kappa (remainderPartPkappa j M G)) := by
+                        nlinarith only [
+                          h_eps, heps_large, hCloc_pos, hrem_nonneg, hbase_nonneg
+                        ]
             simpa [hlarge] using hrhs_nonneg
         calc
           ∑ j ∈ s,
@@ -2413,7 +2202,7 @@ theorem finite_base_product_annulus_estimate
               exact add_le_add
                 (mul_le_mul_of_nonneg_left
                   (finite_sum_baseDefectAnnulusMass_le hd kappa F G s)
-                  (by nlinarith))
+                  (by linarith only [hCloc_pos]))
                 (mul_le_mul_of_nonneg_left
                   (by
                     dsimp [L]
@@ -2454,8 +2243,8 @@ theorem finite_base_annulus_estimate
     intro H t eta hH_norm ht_pos ht_le_four heta_nonneg hdefect
     have hhigh_le : highAnnulusMass 0 (ofPkappa kappa H) <= ‖H‖ ^ 2 :=
       highAnnulusMass_le_norm_sq_wip hd kappa 0 H
-    have hH_sq : ‖H‖ ^ 2 = 1 := by nlinarith [hH_norm]
-    nlinarith [sq_nonneg eta]
+    have hH_sq : ‖H‖ ^ 2 = 1 := by nlinarith only [hH_norm]
+    linarith only [heps_large, hhigh_le, hH_sq, sq_nonneg eta]
   · obtain ⟨J, M, hM, C, hC_pos, hann⟩ :=
       finite_base_product_annulus_estimate hd kappa F hF eps h_eps
     refine ⟨J, C, hC_pos, ?_⟩
@@ -2464,10 +2253,10 @@ theorem finite_base_annulus_estimate
     rw [highAnnulusMass_ofPkappa_smul_real hd kappa J t H,
       norm_smul_pkappa_real_sq_annulus hd t H] at hprod
     have ht_sq_pos : 0 < t ^ 2 := by positivity
-    have hH_sq : ‖H‖ ^ 2 = 1 := by nlinarith [hH_norm]
+    have hH_sq : ‖H‖ ^ 2 = 1 := by nlinarith only [h_eps, heps_large, hH_norm]
     have hdef_nonneg : 0 <= defect F (t • H) := defect_nonneg_annulus F (t • H)
     have hdef_sq : defect F (t • H) ^ 2 <= (eta * t) ^ 2 :=
-      sq_le_sq' (by nlinarith [heta_nonneg, ht_pos]) hdefect
+      sq_le_sq' (by linarith only [hdefect, hdef_nonneg, heta_nonneg, ht_pos]) hdefect
     have hdef_mul : C * defect F (t • H) ^ 2 <= C * (eta * t) ^ 2 :=
       mul_le_mul_of_nonneg_left hdef_sq (le_of_lt hC_pos)
     have hscaled :
@@ -2480,7 +2269,7 @@ theorem finite_base_annulus_estimate
         _ = t ^ 2 * (C * eta ^ 2 + eps) := by
           rw [hH_sq]
           ring
-    nlinarith
+    nlinarith only [ht_sq_pos, hscaled]
 
 theorem highAnnulusControl
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d)
@@ -2514,7 +2303,10 @@ theorem highAnnulusControl
     have hmul := mul_le_mul_of_nonneg_left hdelta_le_inv (le_of_lt hC_pos)
     have hC_ne : C ≠ 0 := ne_of_gt hC_pos
     simp_all
-  have hdelta_sq_le : delta_high ^ 2 <= delta_high := by nlinarith [sq_nonneg delta_high]
+  have hdelta_sq_le : delta_high ^ 2 <= delta_high := by
+    nlinarith only [
+      hdelta_high_pos, hdelta_le_one, sq_nonneg delta_high
+    ]
   have hCdelta_sq_le : C * delta_high ^ 2 <= 1 / 8 := by
     calc
       C * delta_high ^ 2 <= C * delta_high :=
@@ -2523,6 +2315,6 @@ theorem highAnnulusControl
   have hhigh :
       highAnnulusMass J (ofPkappa kappa H) <= C * delta_high ^ 2 + 1 / 8 :=
     hann hH_norm ht_pos ht_le_four hdelta_nonneg hdefect
-  nlinarith
+  linarith only [hCdelta_sq_le, hhigh]
 
 end DimdPolyLEAN

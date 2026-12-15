@@ -3,18 +3,24 @@ Copyright (c) 2026 Arend Mellendijk. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Arend Mellendijk
 -/
-import Mathlib.NumberTheory.Primorial
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Algebra.Order.Field.Basic
+module
+
+public import Mathlib.NumberTheory.Primorial
+public import LeanPool.SelbergSieve4.Selberg
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import LeanPool.SelbergSieve4.AuxResults
+import LeanPool.SelbergSieve4.Tactic.AesopInit
 import Mathlib.Algebra.Order.Field.GeomSum
-import LeanPool.SelbergSieve4.Selberg
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 
 /-!
 # LeanPool.SelbergSieve4.Applications.PrimeCountingUpperBound
 -/
+
+@[expose] public section
 
 open scoped Nat Nat.Prime ArithmeticFunction.zeta ArithmeticFunction.Moebius
 open scoped ArithmeticFunction.omega BigOperators
@@ -294,7 +300,7 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
     rw [Finset.mem_filter, Nat.mem_divisors,
       ← Nat.factorization_le_iff_dvd hd.ne_zero (hi_ne_zero a ha),
       ←Nat.factorization_le_iff_dvd (hi_ne_zero a ha) (pow_ne_zero _ hd.ne_zero)]
-    constructor; constructor
+    refine ⟨⟨?_, ?_⟩, ?_⟩
     · rw [Finsupp.le_iff]; intro p _
       rw [hfact_i a ha]
       by_cases hp : p ∈ d.primeFactors
@@ -780,8 +786,8 @@ theorem pi_le_id_div_log_of_eps (N : ℕ) (ε : ℝ) (_hε_pos : ε > 0) (hε : 
     apply le_trans h
     gcongr (?_ + ?_)
     · apply le_of_eq
-      field_simp
-      ring_nf
+      simp only [div_eq_mul_inv, mul_inv_rev]
+      ring
     · exact le_refl _
 
 theorem pi_le_id_div_log (N : ℕ) :

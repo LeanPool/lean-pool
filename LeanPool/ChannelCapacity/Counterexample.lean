@@ -3,15 +3,18 @@ Copyright (c) 2026 Adam Benenson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam Benenson
 -/
-import LeanPool.ChannelCapacity.Capacity
-import Mathlib.MeasureTheory.Measure.Dirac
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
+module
+
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+public import LeanPool.ChannelCapacity.NonDegeneracy
 
 /-!
 # ChannelCapacity.Counterexample
 
 A finite counterexample showing that row separation does not imply injective prior pushforward.
 -/
+
+@[expose] public section
 
 open MeasureTheory
 open ProbabilityTheory
@@ -246,8 +249,7 @@ lemma priorCode_counterexample :
 lemma prior_ne : prior₁ ≠ prior₂ := by
   intro h
   have h0 := congrArg (fun p : ProbabilityMeasure (Fin 6) => p.toMeasure {0}) h
-  simp [prior₁, prior₂, uniformTriple, ProbabilityMeasure.convexCombination_toMeasure,
-    Measure.add_apply, Measure.smul_apply] at h0
+  simp [prior₁, prior₂, uniformTriple, ProbabilityMeasure.convexCombination_toMeasure] at h0
 
 lemma pushforward_prior₁ :
     ChannelCapacity.Kernel.priorPushforward permutationKernel prior₁ = uniformOutput := by

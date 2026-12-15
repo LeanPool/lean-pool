@@ -3,14 +3,14 @@ Copyright (c) 2026 Michael R. Douglas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas
 -/
+module
 
-import Mathlib.Analysis.InnerProductSpace.Basic
+public import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.HermiteFunctions
+import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Analysis.PSeries
-import Mathlib.Topology.Algebra.InfiniteSum.Module
-import Mathlib.Analysis.Distribution.TemperateGrowth
-import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.HermiteFunctions
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 /-!
 # Schwartz Hermite Expansion (1D)
@@ -42,6 +42,8 @@ to be exported:
 - `deriv_hermiteFunction` (derivative identity)
 - `hermiteFunction_contDiff` (smoothness)
 -/
+
+@[expose] public section
 
 open MeasureTheory Real SchwartzMap
 open scoped BigOperators
@@ -239,7 +241,7 @@ theorem schwartz_integration_by_parts_twice
   -- ibp1 : ∫ (derivCLM f) x * deriv g x = -∫ deriv(derivCLM f) x * g x
   -- So ∫ deriv(derivCLM f) x * g x = -∫ (derivCLM f) x * deriv g x
   have lhs_eq : ∫ x, deriv (⇑(derivCLM ℝ ℝ f)) x * g x =
-      -(∫ x, (derivCLM ℝ ℝ f) x * deriv (⇑g) x) := by linarith
+      -(∫ x, (derivCLM ℝ ℝ f) x * deriv (⇑g) x) := by linarith only [ibp1]
   -- Apply IBP to RHS: ∫ f * (derivCLM g)' = -∫ f' * (derivCLM g)
   -- i.e., ∫ f * deriv(derivCLM g) = -∫ deriv(f) * (derivCLM g)
   have ibp2 := integral_mul_deriv_eq_neg_deriv_mul f (derivCLM ℝ ℝ g)
@@ -249,7 +251,7 @@ theorem schwartz_integration_by_parts_twice
   simp only [derivCLM_apply] at ibp1 ibp2 lhs_eq ⊢
   -- Now lhs_eq : LHS = -(∫ deriv f x * deriv g x)
   -- ibp2 : RHS = -(∫ deriv f x * deriv g x)
-  linarith
+  linarith only [ibp1, ibp2]
 
 /-- The harmonic oscillator is symmetric on Schwartz space:
     ∫ Hf · ψₙ = (2n+1) ∫ f · ψₙ.
@@ -301,7 +303,7 @@ theorem hermiteCoeff_harmonic_oscillator (n : ℕ) (f : SchwartzMap ℝ ℝ) :
       have : x ^ 2 * hermiteFunction n x =
           (2 * ↑n + 1) * hermiteFunction n x +
             iteratedDeriv 2 (hermiteFunction n) x := by
-        linarith
+        linarith only [h]
       calc x ^ 2 * f x * hermiteFunction n x
           = f x * (x ^ 2 * hermiteFunction n x) := by ring
         _ = f x * ((2 * ↑n + 1) * hermiteFunction n x +
@@ -328,7 +330,7 @@ theorem hermiteCoeff_harmonic_oscillator (n : ℕ) (f : SchwartzMap ℝ ℝ) :
     have hx2 : x ^ 2 * hermiteFunction n x =
         (2 * ↑n + 1) * hermiteFunction n x +
           iteratedDeriv 2 (hermiteFunction n) x := by
-      linarith
+      linarith only [h]
     calc x ^ 2 * f x * hermiteFunction n x
         = f x * (x ^ 2 * hermiteFunction n x) := by ring
       _ = f x * ((2 * ↑n + 1) * hermiteFunction n x +
@@ -356,7 +358,7 @@ theorem hermiteCoeff_harmonic_oscillator (n : ℕ) (f : SchwartzMap ℝ ℝ) :
   rw [integral_add hint_main hint_diff, integral_const_mul, integral_sub hint_fψ'' hint_f''ψ]
   -- Goal: (2n+1) * ∫ f·ψₙ + (∫ f·ψₙ'' - ∫ f''·ψₙ) = (2n+1) * hermiteCoeff1D n f
   -- By IBP: ∫ f''·ψₙ = ∫ f·ψₙ'', so the second term is 0
-  rw [hibp]; unfold hermiteCoeff1D; linarith
+  rw [hibp]; unfold hermiteCoeff1D; linarith only []
 
 /-! ## Section 5: Coefficient Decay
 
@@ -410,7 +412,7 @@ private lemma cauchy_schwarz_integral (f g : ℝ → ℝ) (hf : Integrable (fun 
           (∫ x, 2 * t * (f x * g x)) + ∫ x, t ^ 2 * (g x ^ 2) :=
         integral_add hint1 hint2
       rw [h_sq, h_s1, h_s2, integral_const_mul, integral_const_mul]; ring
-    linarith
+    linarith only [h0, heq]
   -- Case split on B
   by_cases hB : B = 0
   · -- B = 0 implies g² =ᵐ 0, hence g =ᵐ 0, hence C = 0
@@ -431,7 +433,7 @@ private lemma cauchy_schwarz_integral (f g : ℝ → ℝ) (hf : Integrable (fun 
     have hsimp : A + 2 * (-C / B) * C + (-C / B) ^ 2 * B = A - C ^ 2 / B := by field_simp; ring
     rw [hsimp] at h
     have hCsq : C ^ 2 ≤ A * B := by
-      have h1 : C ^ 2 / B ≤ A := by linarith
+      have h1 : C ^ 2 / B ≤ A := by linarith only [h]
       calc C ^ 2 = C ^ 2 / B * B := by field_simp
         _ ≤ A * B := mul_le_mul_of_nonneg_right h1 hB_pos.le
     -- |C| = √(C²) ≤ √(AB) = √A · √B
@@ -516,7 +518,7 @@ private lemma schwartz_l2_le_sup_seminorm :
   have hI_nn : 0 ≤ ∫ x : ℝ, (1 + ‖x‖) ^ ((-2) : ℝ) :=
     integral_nonneg (fun x => rpow_nonneg (by positivity) _)
   refine ⟨(1, 0), 2 * Real.sqrt (∫ x : ℝ, (1 + ‖x‖) ^ ((-2) : ℝ)) + 1,
-    by linarith [Real.sqrt_nonneg (∫ x : ℝ, (1 + ‖x‖) ^ ((-2) : ℝ))], fun f => ?_⟩
+    by linarith only [Real.sqrt_nonneg (∫ x : ℝ, (1 + ‖x‖) ^ ((-2) : ℝ))], fun f => ?_⟩
   set S := (Finset.Iic (1, 0)).sup (fun p => SchwartzMap.seminorm ℝ p.1 p.2) f
   have hS_nn : (0 : ℝ) ≤ S := apply_nonneg _ _
   -- Integrability of f²
@@ -543,7 +545,7 @@ private lemma schwartz_l2_le_sup_seminorm :
       rw [mul_pow, mul_comm ((1 + ‖x‖) ^ 2)]; simp_all
     rw [h_eq]
     calc ((1 + ‖x‖) * ‖f x‖) ^ 2 ≤ (2 * S) ^ 2 :=
-          sq_le_sq' (by nlinarith [norm_nonneg (f x)]) (by linarith)
+          sq_le_sq' (by nlinarith only [hS_nn, hx_pos, norm_nonneg (f x)]) (by linarith only [h])
       _ = 4 * S ^ 2 := by ring
   -- Integrate the bound
   have h_integral : ∫ x, (f x) ^ 2 ≤
@@ -559,8 +561,8 @@ private lemma schwartz_l2_le_sup_seminorm :
     _ = Real.sqrt (4 * S ^ 2) * Real.sqrt I := Real.sqrt_mul (by positivity) I
     _ = 2 * S * Real.sqrt I := by
         rw [show (4 : ℝ) * S ^ 2 = (2 * S) ^ 2 from by ring,
-          Real.sqrt_sq (by linarith)]
-    _ ≤ (2 * Real.sqrt I + 1) * S := by nlinarith [Real.sqrt_nonneg I]
+          Real.sqrt_sq (by linarith only [hS_nn])]
+    _ ≤ (2 * Real.sqrt I + 1) * S := by linarith only [hS_nn, Real.sqrt_nonneg I]
 
 -- Helper: a single seminorm of T f is bounded by finitely many seminorms of f
 private lemma clm_single_seminorm_bound (T : (SchwartzMap ℝ ℝ) →L[ℝ] (SchwartzMap ℝ ℝ))
@@ -618,7 +620,7 @@ private lemma clm_finset_sup_seminorm_bound
         _ ≤ (C_a : ℝ) * (Finset.Iic (q₁, q₂)).sup snf f :=
             mul_le_mul_of_nonneg_left (hsub_a f) (NNReal.coe_nonneg C_a)
         _ ≤ (max C_s (C_a : ℝ) + 1) * (Finset.Iic (q₁, q₂)).sup snf f := by
-            gcongr; linarith [le_max_right C_s (C_a : ℝ)]
+            gcongr; linarith only [le_max_right C_s (C_a : ℝ)]
     · -- Bound for the rest (from IH)
       have hsub_s : (Finset.Iic q_s).sup snf ≤ (Finset.Iic (q₁, q₂)).sup snf := by
         apply Finset.sup_le; intro ⟨i, j⟩ hij
@@ -630,7 +632,7 @@ private lemma clm_finset_sup_seminorm_bound
         _ ≤ C_s * (Finset.Iic (q₁, q₂)).sup snf f :=
             mul_le_mul_of_nonneg_left (hsub_s f) (le_of_lt hC_s)
         _ ≤ (max C_s (C_a : ℝ) + 1) * (Finset.Iic (q₁, q₂)).sup snf f := by
-            gcongr; linarith [le_max_left C_s (C_a : ℝ)]
+            gcongr; linarith only [le_max_left C_s (C_a : ℝ)]
 
 -- Helper: sup-seminorms of T f bounded by sup-seminorms of f (single step, Iic version)
 private lemma clm_sup_seminorm_bound (T : (SchwartzMap ℝ ℝ) →L[ℝ] (SchwartzMap ℝ ℝ))
@@ -694,7 +696,7 @@ theorem hermiteCoeff1D_decay :
             (le_trans (le_max_left k 0) (Nat.le_ceil (max k 0)))
       _ = (1 + ↑n) ^ m := by rw [rpow_natCast]
       _ ≤ (2 * ↑n + 1) ^ m :=
-          pow_le_pow_left₀ (by positivity) (by linarith) m
+          pow_le_pow_left₀ (by positivity) (by linarith only []) m
   -- Combine the exponent comparison and coefficient bound.
   calc |hermiteCoeff1D n f| * (1 + ↑n) ^ k
       ≤ |hermiteCoeff1D n f| * (2 * ↑n + 1) ^ m :=
@@ -811,7 +813,7 @@ private lemma partial_sum_inner_hermite (f : SchwartzMap ℝ ℝ) (N m : ℕ) (h
     (fun x => hermiteCoeff1D n f * (hermiteFunction n x * hermiteFunction m x)) from
     by intro n; ext x; ring]
   simp_rw [integral_const_mul, hermiteFunction_orthonormal]
-  simp_all
+  simp_all only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_range, ↓reduceIte]
 
 -- Helper: the L² norm of the partial sum: ∫ (∑ cₙψₙ)² = ∑ cₙ²
 private lemma partial_sum_l2_norm_sq (f : SchwartzMap ℝ ℝ) (N : ℕ) :
@@ -884,7 +886,7 @@ private lemma bessel_inequality (f : SchwartzMap ℝ ℝ) (N : ℕ) :
   have hnn : 0 ≤ ∫ x, (f x - ∑ n ∈ Finset.range N,
       hermiteCoeff1D n f * hermiteFunction n x) ^ 2 :=
     integral_nonneg (fun x => sq_nonneg _)
-  linarith
+  linarith only [h, hnn]
 
 -- Helper: summability of hermiteCoeff squares (Bessel's inequality)
 private lemma hermiteCoeff_sq_summable (f : SchwartzMap ℝ ℝ) :
@@ -959,14 +961,13 @@ private lemma hermite_series_memLp (f : SchwartzMap ℝ ℝ) :
     aestronglyMeasurable_of_tendsto_ae Filter.atTop
       (fun N => (hS_memLp N).aestronglyMeasurable)
       (ae_of_all _ hS_tendsto)
-  -- Split: MemLp = AEStronglyMeasurable ∧ eLpNorm < ∞
-  refine ⟨h_aesm, ?_⟩
+  -- `MemLp` unfolds to `eLpNorm < ∞`
   -- Use Fatou for eLpNorm: eLpNorm(limit) ≤ liminf eLpNorm(S_N)
   -- Then bound liminf by eLpNorm(f) using Bessel inequality
   apply lt_of_le_of_lt
   -- Step 1: Fatou gives eLpNorm(tsum) ≤ liminf eLpNorm(S_N)
   · exact Lp.eLpNorm_lim_le_liminf_eLpNorm
-      (fun N => (hS_memLp N).aestronglyMeasurable) _ (ae_of_all _ hS_tendsto)
+      (fun N => (hS_memLp N).aestronglyMeasurable) _ h_aesm (ae_of_all _ hS_tendsto)
   -- Step 2: liminf eLpNorm(S_N) ≤ eLpNorm(f) < ∞
   -- Helper: convert ∫⁻ ‖g‖ₑ^(ENNReal.toReal 2) to ENNReal.ofReal (∫ g^2)
   have h_lintegral_sq : ∀ (g : ℝ → ℝ) (hg : Integrable (fun x => g x ^ 2) volume),
@@ -978,13 +979,15 @@ private lemma hermite_series_memLp (f : SchwartzMap ℝ ℝ) :
     rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num]
     simp_rw [ENNReal.rpow_natCast]
     rw [show (fun x => ‖g x‖ₑ ^ 2) = (fun x => ENNReal.ofReal (g x ^ 2)) from by
-      ext x; rw [← enorm_pow, enorm_eq_ofReal (sq_nonneg _)]]
+      ext x; rw [← eNorm_pow, eNorm_eq_ofReal (sq_nonneg _)]]
     rw [← ofReal_integral_eq_lintegral_ofReal hg h_nn]
   -- Helper: eLpNorm(S_N) ≤ eLpNorm(f) for all N
   have h_eLpNorm_le : ∀ N, eLpNorm (S N) 2 volume ≤ eLpNorm f 2 volume := by
     intro N
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top,
-        eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+          (hS_memLp N).aestronglyMeasurable,
+        eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+          (f.memLp 2 volume).aestronglyMeasurable]
     apply ENNReal.rpow_le_rpow _ (by positivity)
     rw [h_lintegral_sq (S N) (hS_memLp N).integrable_sq,
         h_lintegral_sq f (f.memLp 2 volume).integrable_sq]
@@ -992,7 +995,7 @@ private lemma hermite_series_memLp (f : SchwartzMap ℝ ℝ) :
   apply lt_of_le_of_lt
   · apply Filter.liminf_le_of_frequently_le'
     exact Filter.Frequently.of_forall (fun N => h_eLpNorm_le N)
-  · exact (f.memLp 2 volume).2
+  · exact f.memLp 2 volume
 
 -- Helper: integral of tsum · ψₘ equals tsum of integrals
 -- Uses integral_tsum with dominated convergence
@@ -1021,7 +1024,7 @@ private lemma integral_tsum_mul_hermite (f : SchwartzMap ℝ ℝ) (m : ℕ) :
       have h_summable_nn : Summable (fun n => ‖hermiteCoeff1D n f‖₊) := by
         rw [← NNReal.summable_coe]
         exact (hermiteCoeff_abs_summable f).congr
-          (fun n => by simp [coe_nnnorm, Real.norm_eq_abs])
+          (fun n => by simp [Real.norm_eq_abs])
       -- Helper: ∫ ψₖ² = 1 (from orthonormality)
       have hψ_sq : ∀ k, ∫ x, hermiteFunction k x ^ 2 = 1 := fun k => by
         simpa only [pow_two, ite_true] using hermiteFunction_orthonormal k k
@@ -1043,7 +1046,7 @@ private lemma integral_tsum_mul_hermite (f : SchwartzMap ℝ ℝ) (m : ℕ) :
                 simp only [Pi.add_apply]
                 have h := two_mul_le_add_sq |hermiteFunction n a| |hermiteFunction m a|
                 rw [sq_abs, sq_abs] at h
-                linarith
+                linarith only [h]
           _ = 1 := by
               rw [integral_div, integral_add (hψ_sq_int n) (hψ_sq_int m), hψ_sq n, hψ_sq m]
               norm_num
@@ -1055,7 +1058,7 @@ private lemma integral_tsum_mul_hermite (f : SchwartzMap ℝ ℝ) (m : ℕ) :
         change ∫⁻ a, ↑‖hermiteCoeff1D n f * hermiteFunction n a *
             hermiteFunction m a‖₊ ≤ ↑‖hermiteCoeff1D n f‖₊
         -- Factor out constant: ‖c * (ψₙ * ψₘ)‖₊ = ‖c‖₊ * ‖ψₙ * ψₘ‖₊
-        conv_lhs => arg 2; ext a; rw [mul_assoc, nnnorm_mul, ENNReal.coe_mul]
+        conv_lhs => arg 2; ext a; rw [mul_assoc, nnNorm_mul, ENNReal.coe_mul]
         rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top]
         suffices h : ∫⁻ a, ↑‖hermiteFunction n a * hermiteFunction m a‖₊ ≤ 1 by
           calc ↑‖hermiteCoeff1D n f‖₊ * ∫⁻ a, ↑‖hermiteFunction n a *
@@ -1081,7 +1084,7 @@ private lemma integral_tsum_mul_hermite (f : SchwartzMap ℝ ℝ) (m : ℕ) :
       -- Sum the bound: ∑' ‖cₙ‖₊ < ⊤
       apply ne_top_of_le_ne_top
         (ENNReal.tsum_coe_ne_top_iff_summable.mpr h_summable_nn)
-      exact ENNReal.tsum_le_tsum h_bound)]
+      exact tsum_le_tsum h_bound)]
 
 -- The Hermite series converges to f a.e. (key lemma, uses hermiteFunction_complete)
 private lemma hermite_series_eq_f_ae (f : SchwartzMap ℝ ℝ) :
@@ -1339,7 +1342,7 @@ private lemma schwartz_seminorm_remainder_le (f : SchwartzMap ℝ ℝ) (k l : �
     have h_eq := iteratedFDeriv_sum (𝕜 := ℝ) (f := g) (u := s) (i := l)
       (fun i _ => (contDiff_const.mul (hermiteFunction_contDiff i l)).of_le le_rfl)
     -- h_eq : iteratedFDeriv ℝ l (∑ j ∈ s, g j ·) = ∑ j ∈ s, iteratedFDeriv ℝ l (g j)
-    simp_all
+    simp_all only [sum_apply, smul_apply, smul_eq_mul, Finset.sum_apply]
   -- Step 4: iteratedFDeriv of r = ∑'_{i∉s} iteratedFDeriv(gₙ)
   have h_iFD_r : iteratedFDeriv ℝ l (⇑r) x =
       ∑' (i : ↥(↑s : Set ℕ)ᶜ), iteratedFDeriv ℝ l (g ↑i) x := by
@@ -1349,7 +1352,7 @@ private lemma schwartz_seminorm_remainder_le (f : SchwartzMap ℝ ℝ) (k l : �
         (contDiff_const.mul (hermiteFunction_contDiff i l)).of_le le_rfl)
     -- ⇑r = ⇑f - (finite sum function)
     have hcoe_r : (⇑r : ℝ → ℝ) = fun y => f y - ∑ i ∈ s, g i y := by
-      ext y; simp_all
+      ext y; simp_all only [sum_apply, smul_apply, smul_eq_mul, sub_apply]
     rw [hcoe_r]
     -- Compute iteratedFDeriv of (f - sum) via iteratedFDeriv_add + iteratedFDeriv_neg
     set h_sum := fun y => ∑ i ∈ s, g i y with h_sum_def
@@ -1364,7 +1367,7 @@ private lemma schwartz_seminorm_remainder_le (f : SchwartzMap ℝ ℝ) (k l : �
       have h_eq := iteratedFDeriv_sum (𝕜 := ℝ) (f := g) (u := s) (i := l)
         (fun i _ => (contDiff_const.mul (hermiteFunction_contDiff i l)).of_le le_rfl)
       -- h_eq : iteratedFDeriv ℝ l (∑ j ∈ s, g j ·) = ∑ j ∈ s, iteratedFDeriv ℝ l (g j)
-      simp_all
+      simp_all only [sum_apply, smul_apply, smul_eq_mul, FunLike.coe_sub, Finset.sum_apply]
     rw [h_iFD_h, ← h_summ_iFD.sum_add_tsum_compl (s := s)]
     abel
   -- Step 5: Bound |x|^k * ‖iteratedDeriv l r x‖
@@ -1416,7 +1419,10 @@ private lemma schwartz_seminorm_remainder_le (f : SchwartzMap ℝ ℝ) (k l : �
         set t' := t.map ⟨Subtype.val, Subtype.val_injective⟩ with ht'_def
         have h_disj : Disjoint t' s := by
           rw [Finset.disjoint_left]
-          simp_all
+          simp_all only [sum_apply, smul_apply, smul_eq_mul, FunLike.coe_sub, Subtype.forall,
+            Set.mem_compl_iff, SetLike.mem_coe, Finset.mem_map, Function.Embedding.coeFn_mk,
+            Subtype.exists, exists_and_right, exists_eq_right, forall_exists_index,
+            not_false_eq_true, implies_true]
         have h_le := h_vanish t' h_disj
         rwa [ht'_def, Finset.sum_map] at h_le
 

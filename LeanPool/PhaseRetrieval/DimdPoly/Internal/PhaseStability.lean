@@ -3,10 +3,18 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
+module
+
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.TensorBasis
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.CoefficientLimitRigidity
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.OrthogonalCoercivity
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.OrthogonalReduction.OrthogonalReduction
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # PhaseStability -/
+
+@[expose] public section
 
 
 open MeasureTheory
@@ -94,12 +102,7 @@ private theorem lpNorm_congr_ae {α E : Type*} [MeasurableSpace α] [NormedAddCo
     {f g : α → E} {p : ENNReal} {μ : Measure α} (hfg : f =ᵐ[μ] g) :
     lpNorm f p μ = lpNorm g p μ := by
   unfold lpNorm
-  have hmeas : AEStronglyMeasurable f μ ↔ AEStronglyMeasurable g μ :=
-    aestronglyMeasurable_congr hfg
-  by_cases hf : AEStronglyMeasurable f μ
-  · have hg : AEStronglyMeasurable g μ := hmeas.mp hf
-    simp [hf, hg, eLpNorm_congr_ae hfg]
-  · simp_all
+  rw [eLpNorm_congr_ae hfg]
 
 private theorem gaussianL2Norm_eq_lpNorm
     {d : Nat} {α : Type*} [NormedAddCommGroup α]
@@ -127,7 +130,7 @@ theorem evalPkappa_lpNorm_eq_norm
     lpNorm (evalPkappa kappa F) 2 (gammaD d)
         = Real.sqrt (∫ z : Cd d, ‖evalPkappa kappa F z‖ ^ (2 : ℝ) ∂ gammaD d) :=
           (gaussianL2Norm_eq_lpNorm (evalPkappa kappa F)
-            (memLp_two_evalPkappa hd kappa F).1).symm
+            (memLp_two_evalPkappa hd kappa F).aestronglyMeasurable).symm
     _ = ‖F‖ := by
           have hpow :
               (∫ z : Cd d, ‖evalPkappa kappa F z‖ ^ (2 : ℝ) ∂ gammaD d) =
@@ -141,7 +144,7 @@ theorem evalPkappaL2_norm
     ‖evalPkappaL2 kappa F‖ = ‖F‖ := by
   rw [evalPkappaL2_eq_toLp hd kappa F,
     MeasureTheory.Lp.norm_toLp,
-    MeasureTheory.toReal_eLpNorm (memLp_two_evalPkappa hd kappa F).1]
+    MeasureTheory.toReal_eLpNorm]
   exact evalPkappa_lpNorm_eq_norm hd kappa F
 
 theorem evalPkappaL2_sub
@@ -294,12 +297,11 @@ private theorem phase_alignment
     have hcomp_sq :
         ‖((phase * β - 1 : ℂ) • f0)‖ * ‖((phase * β - 1 : ℂ) • f0)‖
           ≤ ‖a • f0‖ * ‖a • f0‖ := by
-      nlinarith [hcomp, norm_nonneg (((phase * β - 1 : ℂ) • f0)),
-        norm_nonneg (a • f0)]
-    linarith
+      nlinarith only [hcomp, norm_nonneg (((phase * β - 1 : ℂ) • f0)), norm_nonneg (a • f0)]
+    linarith only [hcomp_sq]
   constructor
   · exact himag
-  · nlinarith [hnorm_sq_le, norm_nonneg (phase • (f0 + u) - f0), norm_nonneg u]
+  · nlinarith only [hnorm_sq_le, norm_nonneg (phase • (f0 + u) - f0), norm_nonneg u]
 
 /--
 Local stability after only fixing the real phase gauge.
@@ -371,7 +373,7 @@ theorem realGaugeLocalStability
     have hnorm : ‖h‖ = ‖H‖ := by
       change ‖(h : L2Tensor d)‖ = ‖H‖
       simp [h, evalPkappaL2_norm hd kappa H]
-    linarith
+    linarith only [hHδ, hnorm]
   have him_h : (inner ℂ h f0).im = 0 := by
     have hstar_im : (star (pkappaInner H F)).im = 0 := by
       simp_all

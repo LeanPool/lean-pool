@@ -3,6 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
+module
+
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicMoves
 import LeanPool.ClassificationOfSurfaces.FiniteCyclicMoveRealization
 
 /-!
@@ -18,6 +21,8 @@ presentations. The isomorphism exchanges the retained copy of `a` with the fresh
 reverses the former. The side words `U`, `V`, and `X` must not use `a`; this is exactly the
 side-condition available when the displayed two darts are the two occurrences of an inner edge.
 -/
+
+@[expose] public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces
 
@@ -150,10 +155,10 @@ theorem commonEdgeRelabeling_retainWord {n : ℕ} (a : Fin n)
       have hda : edgeOfDart d ≠ a := by
         intro h
         apply ha
-        simp [h]
+        simp only [List.map_cons, h, List.mem_cons, List.mem_map, true_or]
       have htail : a ∉ word.map edgeOfDart := by
         intro h
-        exact ha (by simp [h])
+        exact ha (by simp only [List.map_cons, List.mem_cons, h, or_true])
       change
         (commonEdgeRelabeling a).mapDart (P1.castSuccDart d) ::
             (P2.retainWord word).map (commonEdgeRelabeling a).mapDart =

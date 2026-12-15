@@ -3,9 +3,13 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
 import LeanPool.LeanModularForms.GeneralizedResidueTheory.Homotopy.Invariance
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Homotopy.CircleParam
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
 
 /-!
 # Bridge to Mathlib Circle Integrals
@@ -34,6 +38,8 @@ which in turn equals `(2πi)⁻¹ * circleIntegral (· - w)⁻¹ c R`.
     with `R > 0`, the generalized winding number of `circleMap c R` around `w`
     equals 1, via mathlib's `integral_sub_inv_of_mem_ball`
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
@@ -105,7 +111,7 @@ theorem generalizedWindingNumber_circleMap_eq_inv_circleIntegral
       simp [circleMap, Complex.norm_real, abs_of_pos hR,
         Complex.norm_exp_ofReal_mul_I]
     intro heq
-    simp_all
+    simp_all only [ne_eq, mem_Icc]
   -- Apply the classical away theorem
   have hclass := generalizedWindingNumber_eq_classical_away γ w havoids
   simp only [γ] at hclass

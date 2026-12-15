@@ -3,8 +3,13 @@ Copyright (c) 2026 BochaoKong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: BochaoKong
 -/
+module
 
-import LeanPool.LocalComplexGeometry.Analytic.ConstantRank
+public import LeanPool.LocalComplexGeometry.Germs.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+import LeanPool.LocalComplexGeometry.Analytic.LocalBiholomorph
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Regular holomorphic level sets
@@ -15,6 +20,8 @@ dimension `n - m`.  Besides the analytic parameter map, the interface exposes
 an analytic ambient fiber-coordinate map and eventual two-sided inverse laws,
 so the conclusion is stronger than a dimension count.
 -/
+
+@[expose] public section
 
 
 open Filter
@@ -114,11 +121,11 @@ theorem holomorphic_regularLevelSet_parametrization
   let A : ComplexEuclidean n →L[ℂ] ComplexEuclidean m := fderiv ℂ F a
   let K : Submodule ℂ (ComplexEuclidean n) :=
     LinearMap.ker A.toLinearMap
-  let : CompleteSpace K := FiniteDimensional.complete ℂ K
+  let : CompleteSpace K := FiniteDimensional.completeSpace ℂ K
   obtain ⟨L, hKL⟩ := Submodule.exists_isCompl K
   have hKLtop : Submodule.IsTopCompl K L :=
     Submodule.IsCompl.isTopCompl_of_isClosed_of_finiteDimensional hKL
-      K.closed_of_finiteDimensional
+      K.isClosed_of_finiteDimensional
   let kproj : ComplexEuclidean n →L[ℂ] K :=
     K.projectionOntoL L hKLtop
   have hkerCompl : IsCompl (LinearMap.ker A.toLinearMap)

@@ -3,10 +3,14 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import Mathlib.Order.BoundedOrder.Basic
-import Mathlib.Topology.Basic
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.Data.Finset.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Basic Types for Formal Learning Theory
@@ -19,6 +23,8 @@ Alternative definitions for ConceptClass and InductiveBias are provided as
 commented-out variants for different proof contexts (decidable, RE, measurable,
 multiclass, Bayesian).
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -140,12 +146,6 @@ structure VersionSpace (X : Type u) (Y : Type v) where
     This is a Prop because it's a condition on the learning setup, not a type. -/
 def Realizable (X : Type u) (Y : Type v) (C : ConceptClass X Y) (H : HypothesisSpace X Y) : Prop :=
   C ⊆ H
-
-/-- Agnostic setting: no assumption that target ∈ H. The learner competes against
-    the best hypothesis in H. -/
-def Agnostic (X : Type u) (Y : Type v) (C : ConceptClass X Y) (H : HypothesisSpace X Y) : Prop :=
-  C = C ∧ H = H -- The agnostic setting is the ABSENCE of a realizability assumption.
-  -- It's captured by NOT requiring Realizable as a hypothesis in theorem statements.
 
 /-!
 ## Loss Functions

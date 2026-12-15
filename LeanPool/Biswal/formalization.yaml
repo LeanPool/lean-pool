@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Chebyshev Quotients and Demazure Multiplicities
+  description: Formalizes positivity results for the coefficients of Chebyshev-type
+    polynomial quotients attached to integer partitions, modelling Demazure multiplicities.
+    Proves that the relevant generating function is a polynomial and that its coefficients
+    are eventually positive (Theorem 1), gives explicit Cauchy-product and matrix-inverse
+    formulas for the coefficients (Theorem 2), and proves their nonnegativity through
+    a Dyck-path lattice counting model (Theorem 3), given the reduction hypotheses
+    and a pairing of the reduced parameters.
+  authors:
+  - Jujian Zhang
+  license: MIT
+classification:
+  msc2020:
+  - 05E10
+sources:
+- title: Chebyshev quotients, Demazure multiplicities, and Dyck-path models
+  id: https://arxiv.org/abs/2604.25246
+  relationship: formalizes
+  authors:
+  - Evan Chen
+  - Kenny Lau
+  - Seewoo Lee
+  - Ken Ono
+  - Jujian Zhang
+related_formalizations:
+- name: AxiomMath/Biswal
+  id: https://github.com/AxiomMath/Biswal
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Biswal.Theorem23.thm_manifest_coeff_nonneg
+  - declaration: Biswal.Theorem1.genFun_is_polynomial
+  - declaration: Biswal.Theorem1.genFun_coeff_eventually_pos
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

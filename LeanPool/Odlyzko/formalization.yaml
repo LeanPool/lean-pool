@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Poitou's Explicit Odlyzko Bound for Root Discriminants
+  description: Formalizes the unconditional explicit-formula argument for a lower
+    bound on root discriminants of totally complex number fields. Develops the completed
+    Dedekind zeta function and its functional equation, Poitou's explicit formula,
+    the Tartar test function, and a certified numerical estimate proving that degree
+    at least 18 forces root discriminant at least 8.25.
+  authors:
+  - The FLT Project
+  - √2
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11R29
+  - 11R42
+sources:
+- title: Sur les petits discriminants
+  id: https://www.numdam.org/item/SDPP_1976-1977__18_1_A6_0/
+  relationship: formalizes
+  authors:
+  - Georges Poitou
+related_formalizations:
+- name: ImperialCollegeLondon/FLT
+  id: https://github.com/ImperialCollegeLondon/FLT
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NumberField.Odlyzko.odlyzkoBound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

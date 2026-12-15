@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Shannon Entropy Characterization
+  description: Formalizes Shannon's finite-alphabet characterization theorem for entropy
+    from the 1948 paper.
+  authors:
+  - Samuel Schlesinger
+  license: MIT
+classification:
+  msc2020:
+  - 94A17
+  - 60C05
+sources:
+- title: Shannon Entropy Characterization
+  id: https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+  relationship: formalizes
+related_formalizations:
+- name: SamuelSchlesinger/shannon-1948-formalization
+  id: https://github.com/SamuelSchlesinger/shannon-1948-formalization
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.Shannon1948Formalization.entropyNat_unique
+  - declaration: LeanPool.Shannon1948Formalization.entropyBase_unique
+  - declaration: LeanPool.Shannon1948Formalization.entropyNat_shannonAxioms
+  - declaration: LeanPool.Shannon1948Formalization.chain_rule
+  - declaration: LeanPool.Shannon1948Formalization.entropyNat_joint_le_add
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

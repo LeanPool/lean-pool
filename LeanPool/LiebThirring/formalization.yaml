@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Stability of matter and the kinetic Lieb–Thirring inequality
+  description: Formalizes stability of non-relativistic fermionic Coulomb matter in
+    three dimensions, the kinetic Lieb–Thirring inequality with Rumin's explicit coefficient,
+    Baxter's electrostatic inequality with its positive nuclear correction, and real
+    quadratic-form stability with Coulomb finiteness. Preserves the Fourier, Pauli-occupation,
+    Hardy and Voronoi infrastructure in the 184-module dependency closure of these
+    results. The separate ionization, thermodynamic-limit and Thomas–Fermi developments
+    are outside the imported scope.
+  authors:
+  - Scott Armstrong
+  - Amélie Loher
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81Q10
+  - 35P15
+  - 46N50
+sources:
+- title: Stability of matter and the kinetic Lieb–Thirring inequality
+  id: https://arxiv.org/abs/2007.09326
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/LiebThirring
+  id: https://github.com/scottnarmstrong/LiebThirring
+  relationship: adapts
+  note: 'Source revision recorded on import: 8bf4656f07f5aaa227b0b850d77b16976915bbd4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LiebThirring.stability_of_matter
+  - declaration: LiebThirring.stability_of_matter_real
+  - declaration: LiebThirring.kinetic_lieb_thirring
+  - declaration: LiebThirring.baxter
+  - declaration: LiebThirring.kineticEnergy_schwartz
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,10 +3,12 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Exercise516
-import Mathlib.Data.Nat.Bits
-import Mathlib.Tactic.Ring
+public import LeanPool.DomainTheory.Neighborhood.Exercise516
+public import Mathlib.Data.Nat.Bits
+public import Mathlib.Algebra.Group.Nat.Defs
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # Exercise 5.16 follow-up (Scott 1981, PRG-19, Lecture V) — the Thue–Morse
@@ -57,6 +59,8 @@ word-combinatorics theorem and
 lives in its own module.
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood.Exercise516
 
 open Domain.Neighborhood NeighborhoodSystem ApproximableMap ExampleB Example44 Exercise419
@@ -77,7 +81,7 @@ def expand : Str → Str
 theorem expand_append (σ τ : Str) : expand (σ ++ τ) = expand σ ++ expand τ := by
   induction σ with
   | nil => rfl
-  | cons b σ ih => simp [ih]
+  | cons b σ ih => simp only [List.cons_append, expand_cons, ih]
 
 /-! ### `Φ` on a partial element computes by interleaving — and equals `expand`. -/
 
@@ -180,7 +184,7 @@ number of `1`s in
 the binary expansion of `n` (Lambek's description). -/
 def tm (n : ℕ) : Bool := (Nat.bits n).foldr xor false
 
-@[simp] theorem tm_zero : tm 0 = false := by simp [tm, Nat.zero_bits]
+@[simp] theorem tm_zero : tm 0 = false := by simp only [tm, Nat.zero_bits, List.foldr_nil]
 
 /-- The even recurrence `tm (2n) = tm n` (appending a `0`-digit does not change
 the parity). -/
@@ -208,7 +212,7 @@ theorem tmList_length (n : ℕ) : (tmList n).length = n := by
 /-- Thue–Morse prefixes are nested in the prefix order. -/
 theorem tmList_prefix {n m : ℕ} (h : n ≤ m) : tmList n <+: tmList m := by
   induction m with
-  | zero => rw [Nat.le_zero.mp h]
+  | zero => rw [Nat.le_zero.mp h]; exact List.prefix_rfl
   | succ m ih =>
     rcases Nat.lt_succ_iff_lt_or_eq.mp (Nat.lt_succ_of_le h) with hlt | rfl
     · exact (ih (Nat.lt_succ_iff.mp hlt)).trans (by rw [tmList_succ]; exact List.prefix_append _ _)

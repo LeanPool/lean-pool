@@ -9,15 +9,30 @@ Copyright (c) 2024 Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jujian Zhang
 -/
+module
+
+public import Mathlib.RingTheory.SimpleRing.Field
+public import LeanPool.BrauerGroupNew.BrauerGroup
+import LeanPool.BrauerGroupNew.Centralizer
 import LeanPool.BrauerGroupNew.LemmasAboutSimpleRing
+import LeanPool.BrauerGroupNew.Mathlib.RingTheory.TwoSidedIdeal.Operations
 import LeanPool.BrauerGroupNew.SkolemNoether
-import Mathlib.RingTheory.SimpleRing.Field
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Central.Matrix
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.RingTheory.SimpleRing.Congr
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
 # LeanPool.BrauerGroupNew.DoubleCentralizer
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.DoubleCentralizer`.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -58,8 +73,7 @@ lemma centralizer_inclusionLeft :
     rw [sub_eq_zero] at this
     exact this
   · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul a b =>
       simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.coe_comp, Subalgebra.coe_val,
         Function.comp_apply, Algebra.TensorProduct.includeLeft_apply,
@@ -95,8 +109,7 @@ lemma centralizer_inclusionRight :
     rw [sub_eq_zero] at this
     exact this
   · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul a b =>
       simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.coe_comp, Subalgebra.coe_val,
         Function.comp_apply, Algebra.TensorProduct.includeRight_apply,
@@ -168,15 +181,13 @@ lemma centralizer_tensor_centralizer :
       exact this
     rwa [← this]
   · rintro _ ⟨x, rfl⟩
-    induction x using TensorProduct.induction_on with
-    | zero => exact Subalgebra.zero_mem _
+    induction x using TensorProduct.inductionOn with
     | tmul a b =>
       simp only [AlgHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         Algebra.TensorProduct.map_tmul, Subalgebra.coe_val, Subalgebra.mem_centralizer_iff,
         Set.mem_range, forall_exists_index, forall_apply_eq_imp_iff]
       intro x
-      induction x using TensorProduct.induction_on with
-      | zero => simp
+      induction x using TensorProduct.inductionOn with
       | tmul x y =>
         simp only [Algebra.TensorProduct.map_tmul, Subalgebra.coe_val,
           Algebra.TensorProduct.tmul_mul_tmul]
@@ -216,43 +227,19 @@ lemma centralizer_mulLeft_le_of_isCentralSimple :
       simp only [LinearMap.mulLeft_apply]
       simp only [tensorSelfOp.equivEnd, tensorSelfOp.toEnd, AlgEquiv.coe_ofBijective,
         Algebra.TensorProduct.lift_tmul, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-        OneHom.coe_mk, MulOpposite.unop_one, mul_one, Module.End.mul_apply, LinearMap.coe_mk,
+        OneHom.coe_mk, MulOpposite.unop_one, mul_one, mul_apply_eq_comp, LinearMap.coe_mk,
         AddHom.coe_mk, eqv] ]
     ext b
-    simp only [Module.End.mul_apply, LinearMap.mulLeft_apply]
+    simp only [mul_apply_eq_comp, LinearMap.mulLeft_apply]
     rw [eqv.apply_symm_apply]
     exact congr($(hx (LinearMap.mulLeft F y) (by simp)) b)
   have eq : Subalgebra.centralizer F
     ((Algebra.TensorProduct.includeLeft (R := F) (S := F) (A := B) (B := Bᵐᵒᵖ)).range :
       Set (B ⊗[F] Bᵐᵒᵖ)) =
     (Algebra.TensorProduct.includeRight (R := F) (A := B) (B := Bᵐᵒᵖ)).range := by
-    refine le_antisymm ?_ ?_
-    · set ℬ := Module.finBasis F Bᵐᵒᵖ
-      intro z hz
-      obtain ⟨s, rfl⟩ := TensorProduct.eq_repr_basis_right ℬ z
-      refine Subalgebra.sum_mem _ fun i hi => ?_
-      have : (s i) ∈ Subalgebra.center F B := by
-        rw [Subalgebra.mem_center_iff]
-        intro b'
-        have eq := hz (b' ⊗ₜ 1) (by simp)
-        simp only [Finsupp.sum, Finset.mul_sum, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
-          Finset.sum_mul, mul_one] at eq
-        rw [← sub_eq_zero, ← Finset.sum_sub_distrib] at eq
-        simp_rw [← TensorProduct.sub_tmul] at eq
-        replace eq := IsCentralSimple.TensorProduct.sum_tmul_basis_right_eq_zero' (h := eq)
-        specialize eq i hi
-        rw [sub_eq_zero] at eq
-        exact eq
-      rw [Algebra.IsCentral.center_eq_bot, Algebra.mem_bot] at this
-      obtain ⟨x, hx⟩ := this
-      dsimp only
-      rw [← hx, Algebra.algebraMap_eq_smul_one, ← smul_tmul']
-      exact Subalgebra.smul_mem _ (by simp) _
-    · set ℬ := Module.finBasis F B
-      rintro _ ⟨z, rfl⟩ _ ⟨y, rfl⟩
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.includeLeft_apply,
-        Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one,
-        one_mul]
+    rw [Subalgebra.centralizer_range_includeLeft_eq_center_tensorProduct,
+      Algebra.TensorProduct.map_range, AlgHom.comp_id, Subalgebra.range_comp_val,
+      Algebra.IsCentral.center_eq_bot, Algebra.map_bot, bot_sup_eq]
   rw [eq] at hx'
   obtain ⟨y, hy⟩ := hx'
   simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
@@ -264,7 +251,7 @@ lemma centralizer_mulLeft_le_of_isCentralSimple :
   ext c
   simp only [LinearMap.mulRight_apply, tensorSelfOp.equivEnd, tensorSelfOp.toEnd,
     AlgEquiv.coe_ofBijective, Algebra.TensorProduct.lift_tmul, AlgHom.coe_mk, RingHom.coe_mk,
-    MonoidHom.coe_mk, OneHom.coe_mk, one_mul, Module.End.mul_apply, LinearMap.coe_mk, AddHom.coe_mk,
+    MonoidHom.coe_mk, OneHom.coe_mk, one_mul, mul_apply_eq_comp, LinearMap.coe_mk, AddHom.coe_mk,
     eqv]
 
 end central_simple_case
@@ -409,7 +396,7 @@ lemma centralizer_mulLeft :
       obtain ⟨b, hb⟩ := @eq a' (by
         rintro _ ⟨y, rfl⟩
         ext b
-        simp only [Module.End.mul_apply, LinearMap.coe_mk, LinearMap.coe_toAddHom,
+        simp only [mul_apply_eq_comp, LinearMap.coe_mk, LinearMap.coe_toAddHom,
           LinearMap.mulLeft_apply, a']
         exact congr($(ha (LinearMap.mulLeft F y) (by simp)) b))
       refine ⟨b, ?_⟩
@@ -423,7 +410,7 @@ lemma centralizer_mulLeft :
     apply centralizer_mulLeft_le_of_isCentralSimple
   · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
     ext z
-    simp only [Module.End.mul_apply, LinearMap.mulRight_apply, LinearMap.mulLeft_apply, mul_assoc]
+    simp only [mul_apply_eq_comp, LinearMap.mulRight_apply, LinearMap.mulLeft_apply, mul_assoc]
 
 end lemma2
 
@@ -505,77 +492,8 @@ omit [FiniteDimensional F A] [Algebra.IsCentral F A] [IsSimpleRing A] in
 lemma Subalgebra.conj_simple_iff {B : Subalgebra F A} {x : Aˣ} :
     IsSimpleOrder (TwoSidedIdeal <| B.conj x) ↔
     IsSimpleOrder (TwoSidedIdeal B) := by
-  let e : TwoSidedIdeal (B.conj x) ≃o TwoSidedIdeal B :=
-  { toFun J := J.comap (B.toConj x)
-    invFun J := .mk'
-      (Set.image (B.toConj x) J)
-      (⟨0, TwoSidedIdeal.zero_mem _, by simp⟩)
-      (by
-        rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
-        rw [← map_add]
-        refine ⟨a + b, J.add_mem ha hb, rfl⟩)
-      (by
-        rintro _ ⟨a, ha, rfl⟩
-        rw [← map_neg]
-        refine ⟨-a, J.neg_mem ha, rfl⟩)
-      (by
-        rintro ⟨_, ⟨a, ha, rfl⟩⟩ _ ⟨b, hb, rfl⟩
-        refine ⟨⟨a, ha⟩ * b, J.mul_mem_left _ _ hb, ?_⟩
-        ext
-        simp_all)
-      (by
-        rintro ⟨_, ⟨a, ha, rfl⟩⟩ ⟨_, ⟨b, hb, rfl⟩⟩ ⟨c, hc1, hc2⟩
-        refine ⟨⟨a, ha⟩ * ⟨b, hb⟩, J.mul_mem_right _ _ <| by
-          have h : (x : A) * (c : A) * (↑x⁻¹ : A) = (x : A) * a * (↑x⁻¹ : A) :=
-            Subtype.ext_iff.1 hc2
-          rw [Units.mul_left_inj, Units.mul_right_inj] at h
-          have hac : (⟨a, ha⟩ : B) = c := Subtype.ext h.symm
-          rw [hac]
-          exact hc1, ?_⟩
-        ext
-        simp only [toConj, MulMemClass.mk_mul_mk, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-          OneHom.coe_mk, mul_assoc]
-        rw [← mul_assoc x⁻¹.1, Units.inv_mul, one_mul])
-    left_inv := by
-      intro J
-      ext ⟨_, ⟨a, ha, rfl⟩⟩
-      simp only [toConj, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
-      simp_all only [TwoSidedIdeal.mem_mk', Set.mem_image, SetLike.mem_coe,
-        TwoSidedIdeal.mem_comap, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-        OneHom.coe_mk, Subtype.exists]
-      constructor
-      · rintro ⟨b, _, hbJ, hbe⟩
-        exact hbe ▸ hbJ
-      · intro h
-        exact ⟨a, ha, h, rfl⟩
-    right_inv := by
-      intro J
-      ext ⟨a, ha⟩
-      simp only [TwoSidedIdeal.mem_comap]
-      generalize_proofs
-      rw [TwoSidedIdeal.mem_mk']
-      try assumption
-      simp only [toConj, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk,
-        Set.mem_image, SetLike.mem_coe, Subtype.mk.injEq, Units.mul_left_inj, Units.mul_right_inj,
-        Subtype.exists, exists_and_right, exists_eq_right, ha, exists_true_left]
-    map_rel_iff' := by
-      intro J K
-      simp only [Equiv.coe_fn_mk]
-      constructor
-      · rintro H ⟨_, ⟨a, ha1, rfl⟩⟩ ha2
-        have := @H ⟨a, ha1⟩ (by
-          simp only [toConj, TwoSidedIdeal.mem_comap, AlgHom.coe_mk, RingHom.coe_mk,
-            MonoidHom.coe_mk, OneHom.coe_mk, ha2])
-        simp only [toConj, TwoSidedIdeal.mem_comap, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-          OneHom.coe_mk] at this
-        exact this
-      · intro H ⟨a, ha1⟩ ha2
-        simp only [toConj, TwoSidedIdeal.mem_comap, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-          OneHom.coe_mk] at ha2
-        simp only [toConj, TwoSidedIdeal.mem_comap, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-          OneHom.coe_mk]
-        exact H ha2 }
-  rw [OrderIso.isSimpleOrder_iff e]
+  exact (TwoSidedIdeal.orderIsoOfRingEquiv
+    (Subalgebra.conjEquiv B x).symm.toRingEquiv).isSimpleOrder_iff
 
 omit [FiniteDimensional F A] [Algebra.IsCentral F A] [IsSimpleRing A] in
 lemma Subalgebra.conj_centralizer (B : Subalgebra F A) {x : Aˣ} :
@@ -721,7 +639,7 @@ lemma step1 {ι : Type*} (ℬ : Basis ι F <| Module.End F B) :
       congr
       ext
       simp only [LinearMap.mulLeft_apply, Algebra.smul_mul_assoc, one_mul, SetLike.val_smul,
-        LinearMap.smul_apply, Module.End.one_apply] }
+        LinearMap.smul_apply, one_apply_eq_self] }
   obtain ⟨x, hx⟩ := SkolemNoether' F (A ⊗[F] Module.End F B) B g f
   use x
   have eq1 :
@@ -844,10 +762,10 @@ noncomputable def writeAsTensorProduct
     A ≃ₐ[F] B ⊗[F] Subalgebra.centralizer F (B : Set A) :=
   haveI s1 : IsSimpleRing (Subalgebra.centralizer F (B : Set A)) :=
     centralizerIsSimple B (Module.Free.chooseBasis _ _)
-  haveI s2 : IsSimpleRing (B ⊗[F] Subalgebra.centralizer F (B : Set A)) :=
-    ⟨TwoSidedIdeal.orderIsoOfRingEquiv
-      (Algebra.TensorProduct.comm F B (Subalgebra.centralizer F (B : Set A))).toRingEquiv
-      |>.isSimpleOrder⟩
+  haveI s2 : IsSimpleRing (B ⊗[F] Subalgebra.centralizer F (B : Set A)) := by
+    exact IsSimpleRing.of_ringEquiv
+      (Algebra.TensorProduct.comm F (Subalgebra.centralizer F (B : Set A)) B).toRingEquiv
+      (IsCentralSimple.TensorProduct.simple F (Subalgebra.centralizer F (B : Set A)) B)
   AlgEquiv.symm <| AlgEquiv.ofBijective (Algebra.TensorProduct.lift B.val (Subalgebra.val _)
     fun x y => show _ = _ by simpa using y.2 x x.2) <|
       bijective_of_dim_eq_of_isCentralSimple F (B ⊗[F] Subalgebra.centralizer F (B : Set A)) A

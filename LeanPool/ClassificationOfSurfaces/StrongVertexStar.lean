@@ -3,6 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.GeometricTriangulation
+public import Mathlib.Geometry.Manifold.Instances.Real
+import LeanPool.ClassificationOfSurfaces.Moise.PuncturedSurface
 import LeanPool.ClassificationOfSurfaces.Triangulation
 
 /-!
@@ -13,6 +18,8 @@ punctured surface chart inside the open barycentric star of a vertex.  If the fi
 had two adjacency components, their finite closed face unions would separate that punctured
 chart.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold
@@ -105,7 +112,7 @@ private theorem tendsto_approachPoint
           (Pi.single v (1 : ℝ) : T.Vertex → ℝ)
           (Pi.single w (1 : ℝ) : T.Vertex → ℝ)) :=
     AffineMap.lineMap_continuous
-  simpa [Function.comp_def] using
+  simpa only [Function.comp_def, AffineMap.lineMap_apply_zero] using
     hcontinuous.continuousAt.tendsto.comp tendsto_approachRatio
 
 private theorem approachPoint_mem_faceCarrier

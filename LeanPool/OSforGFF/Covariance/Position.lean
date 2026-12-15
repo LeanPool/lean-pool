@@ -3,27 +3,15 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 -- Import our basic definitions
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Spacetime.Euclidean
-import LeanPool.OSforGFF.Spacetime.DiscreteSymmetry
-import LeanPool.OSforGFF.Schwinger.Defs
-import LeanPool.OSforGFF.General.FunctionalAnalysis
-import LeanPool.OSforGFF.Covariance.Momentum
-import LeanPool.OSforGFF.Covariance.Parseval
+public import LeanPool.OSforGFF.Spacetime.Euclidean
+public import LeanPool.OSforGFF.Spacetime.DiscreteSymmetry
+public import LeanPool.OSforGFF.Covariance.Parseval
+public import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Position-Space Free Covariance
@@ -41,6 +29,8 @@ C(x,y) = ∫₀^∞ e^{−sm²} H(s,|x−y|) ds via the heat kernel.
 - `freeCovariance_euclidean_invariant`: Euclidean invariance of the covariance
 - `covariance_timeReflection_invariant`: Time reflection invariance
 -/
+
+@[expose] public section
 
 open MeasureTheory Complex Real Filter
 open TopologicalSpace
@@ -116,7 +106,7 @@ lemma double_integral_timeReflection_covariance
   -- Now goal is: ∫∫ f(Θx) * C(x,y) * g(y) = ∫∫ f(x) * C(Θx, Θy) * g(Θy)
   -- timeReflection is an involution: Θ ∘ Θ = id
   have hinv : ∀ z, QFT.timeReflection (QFT.timeReflection z) = z := by
-    simp_all
+    simp_all only [QFT.timeReflection_involutive, implies_true]
   -- Transform RHS using double_integral_timeReflection (in reverse direction)
   -- After substitution x' = Θx, y' = Θy: RHS = ∫∫ f(Θx') * C(x', y') * g(y')
   rw [← double_integral_timeReflection (fun x y => f (QFT.timeReflection x) * (freeCovariance m x y
@@ -173,7 +163,7 @@ lemma integrable_compTimeReflection_covariance
     they agree pointwise as complex values.
 -/
 lemma compTimeReflection_toComplex_eq_ofReal
-  (f : TestFunction) (x : SpaceTime) :
+  (f : OSforGFF.TestFunction) (x : SpaceTime) :
   (QFT.compTimeReflection (toComplex f)) x = ((QFT.compTimeReflectionReal f) x : ℂ) := by
   simp only [QFT.compTimeReflection, QFT.compTimeReflectionReal,
     SchwartzMap.compCLM_apply, Function.comp_apply, toComplex_apply]
@@ -189,7 +179,7 @@ lemma re_integral_ofReal {α : Type*} [MeasurableSpace α] (μ : Measure α) (h 
 
 /-- Integrability of the real covariance kernel obtained from a real test function. -/
 lemma integrable_real_covariance_kernel
-  (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
   Integrable (fun p : SpaceTime × SpaceTime =>
       (QFT.compTimeReflectionReal f) p.1 * freeCovariance m p.1 p.2 * f p.2)
     (volume.prod volume) := by
@@ -212,13 +202,15 @@ lemma integrable_real_covariance_kernel
       ‖((QFT.compTimeReflectionReal f) p.1 : ℂ) * ((freeCovariance m p.1 p.2 : ℝ) : ℂ)
           * ((f p.2 : ℝ) : ℂ)‖
       = ‖(QFT.compTimeReflectionReal f) p.1 * freeCovariance m p.1 p.2 * f p.2‖ := by
-    simp_all
+    simp_all only [toComplex_apply, norm_real, norm_eq_abs, norm_mul,
+      implies_true]
   -- The .re of distributed casts ↑a * ↑b * ↑c equals a * b * c
   have h_re_eq : ∀ p : SpaceTime × SpaceTime,
       (((QFT.compTimeReflectionReal f) p.1 : ℂ) * ((freeCovariance m p.1 p.2 : ℝ) : ℂ)
           * ((f p.2 : ℝ) : ℂ)).re
       = (QFT.compTimeReflectionReal f) p.1 * freeCovariance m p.1 p.2 * f p.2 := by
-    simp_all
+    simp_all only [toComplex_apply, norm_real, norm_eq_abs, norm_mul,
+      implies_true, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero, mul_im, zero_mul, add_zero]
   -- Transfer integrability using norm equivalence via Integrable.mono'
   -- The real integrand is the .re of the complex integrand (which is real-valued)
   apply Integrable.mono' h_complex.norm
@@ -226,11 +218,13 @@ lemma integrable_real_covariance_kernel
     convert h_complex.aestronglyMeasurable.re using 2 with p
     exact (h_re_eq p).symm
   · -- ‖real_integrand‖ ≤ ‖complex_integrand‖ a.e. (actually equal)
-    simp_all
+    simp_all only [toComplex_apply, norm_real, norm_eq_abs, norm_mul,
+      implies_true, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero, mul_im, zero_mul, add_zero,
+      Std.le_refl, eventually_true]
 
 /-- Fubini helper: rewrite the real kernel double integral over the product measure. -/
 lemma integral_prod_real_covariance_kernel
-  (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
   ∫ p : SpaceTime × SpaceTime,
       (QFT.compTimeReflectionReal f) p.1 * freeCovariance m p.1 p.2 * f p.2 ∂(volume.prod volume)
     =
@@ -241,7 +235,7 @@ lemma integral_prod_real_covariance_kernel
 
 /-- Complex Fubini helper mirroring `integral_prod_real_covariance_kernel`. -/
 lemma integral_prod_complex_covariance_kernel
-  (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
   ∫ p : SpaceTime × SpaceTime,
       (QFT.compTimeReflection (toComplex f)) p.1 * (freeCovariance m p.1 p.2 : ℂ)
           * (toComplex f) p.2 ∂(volume.prod volume)
@@ -262,7 +256,7 @@ lemma integral_prod_complex_covariance_kernel
   via `integral_ofReal_eq` applied twice.
 -/
 lemma real_integral_eq_complex_re
-  (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
   ∫ x, ∫ y, (QFT.compTimeReflectionReal f) x * freeCovariance m x y * f y ∂volume ∂volume
     = (∫ x, ∫ y, (QFT.compTimeReflection (toComplex f)) x * (freeCovariance m x y : ℂ)
         * (toComplex f) y ∂volume ∂volume).re := by
@@ -300,14 +294,14 @@ lemma real_integral_eq_complex_re
   This allows us to match the Parseval identity which uses starRingEnd.
 -/
 lemma toComplex_star_eq
-  (f : TestFunction) (x : SpaceTime) :
+  (f : OSforGFF.TestFunction) (x : SpaceTime) :
   starRingEnd ℂ ((toComplex f) x) = (toComplex f) x := by
   -- toComplex f x = (f x : ℂ) by definition
-  simp_all
+  simp_all only [toComplex_apply, conj_ofReal]
 
 /-- The time-reflected complexification of a real test function remains real-valued. -/
 lemma compTimeReflection_toComplex_star_eq
-  (f : TestFunction) (x : SpaceTime) :
+  (f : OSforGFF.TestFunction) (x : SpaceTime) :
   starRingEnd ℂ ((QFT.compTimeReflection (toComplex f)) x)
     = (QFT.compTimeReflection (toComplex f)) x := by
   -- compTimeReflection is composition with timeReflectionCLM
@@ -445,7 +439,7 @@ theorem freeCovarianceℂ_bilinear_smul_left
   rw [add_zero] at h
   have zero_bilinear : freeCovarianceℂBilinear m 0 g = 0 := by
     unfold freeCovarianceℂBilinear
-    simp_all
+    simp_all only [zero_apply, zero_mul, integral_zero]
   rwa [zero_bilinear, add_zero] at h
 
 /-- Symmetry of the complex bilinear form: swapping arguments gives the same result. -/

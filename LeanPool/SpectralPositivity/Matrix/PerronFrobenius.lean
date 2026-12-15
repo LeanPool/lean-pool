@@ -3,18 +3,11 @@ Copyright (c) 2026 Michael R. Douglas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas
 -/
+module
 
-import LeanPool.SpectralPositivity.Matrix.NonnegPower
-import LeanPool.SpectralPositivity.Operator.JentzschProof
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Sequences
+public import LeanPool.SpectralPositivity.Matrix.NonnegPower
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Perron–Frobenius Theorem for Nonneg Matrices
@@ -40,6 +33,8 @@ For B = A^k with all entries strictly positive (from `exists_pos_power`):
 - Horn–Johnson, *Matrix Analysis*, Cambridge, 2013, Ch. 8
 - Seneta, *Non-negative Matrices and Markov Chains*, Springer, 2006
 -/
+
+@[expose] public section
 
 open Matrix BigOperators Finset MeasureTheory
 
@@ -187,7 +182,7 @@ lemma Matrix.IsIrreducible.row_has_pos_entry {A : Matrix n n ℝ}
   cases k with
   | zero => omega
   | succ m =>
-    rw [pow_succ', mul_apply] at hk_entry
+    rw [pow_succ', Matrix.mul_apply] at hk_entry
     -- Now hk_entry : 0 < ∑ j, A i j * (A^m) j i
     have h_nn_terms : ∀ j ∈ Finset.univ, 0 ≤ A i j * (A ^ m) j i :=
       fun j _ => mul_nonneg (hnn i j) ((hnn.pow m) j i)
@@ -311,13 +306,17 @@ theorem allpos_has_pos_eigenvec (hn : Nonempty n)
     have h2 : IsClosed { v : n → ℝ | ∑ i, v i = 1 } :=
       isClosed_eq (continuous_finsetSum _ fun i _ => continuous_apply i) continuous_const
     exact h1.inter h2
-  -- S ⊆ stdSimplex
-  have hS_sub : S ⊆ stdSimplex ℝ n := by
+  -- S is contained in the cube [ε, 1]^n: each entry is bounded above by the total sum 1
+  have hS_sub : S ⊆ Set.Icc (fun _ => ε) (fun _ => 1 : n → ℝ) := by
     intro v ⟨hv_lb, hv_sum⟩
-    exact ⟨fun i => le_trans (le_of_lt hε_pos) (hv_lb i), hv_sum⟩
+    refine ⟨hv_lb, fun i => ?_⟩
+    calc v i ≤ ∑ j, v j :=
+          Finset.single_le_sum
+            (fun j _ => le_trans (le_of_lt hε_pos) (hv_lb j)) (Finset.mem_univ i)
+      _ = 1 := hv_sum
   -- S is compact
   have hS_compact : IsCompact S :=
-    (isCompact_stdSimplex ℝ n).of_isClosed_subset hS_closed hS_sub
+    isCompact_Icc.of_isClosed_subset hS_closed hS_sub
   -- Step 2: ψ(v) = Bv / ‖Bv‖₁ maps the standard simplex into S
   -- For v ∈ stdSimplex: v ≥ 0, ∑v = 1, v ≠ 0
   -- (Bv)_i ≥ c·∑v = c > 0, so ‖Bv‖₁ > 0 and ψ(v)_i = (Bv)_i/‖Bv‖₁

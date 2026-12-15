@@ -3,8 +3,10 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import LeanPool.FormalLearningTheory.Learner.Core
-import LeanPool.FormalLearningTheory.Complexity.Generalization
+module
+
+public import LeanPool.FormalLearningTheory.Complexity.Generalization.Tail
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Closure of Measurable Learners under Combiners and Selection
@@ -16,6 +18,8 @@ The algebra of `MeasurableBatchLearner`s is closed under:
 - countable selection (`concatLearner`)
 
 -/
+
+@[expose] public section
 
 universe u
 
@@ -56,7 +60,7 @@ theorem measurableBatchLearner_combine
     have hg : Measurable (fun p : (Fin m → X × Bool) × X =>
         (p.2, fun i => (L i).learn p.1 p.2) : (Fin m → X × Bool) × X → X × (Fin k → Bool)) :=
       Measurable.prodMk measurable_snd
-        (measurable_pi_lambda _ (fun i => (hL i).eval_measurable m))
+        (Measurable.of_eval (fun i => (hL i).eval_measurable m))
     exact hF.comp hg
 
 /-! ## Part 3: Boost learner via majority vote -/

@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael R. Douglas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas
 -/
+module
 
-import LeanPool.SpectralPositivity.Operator.JentzschProof
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import Mathlib.Analysis.Normed.Algebra.Spectrum
-import Mathlib.Analysis.CStarAlgebra.Spectrum
+public import Mathlib.Analysis.Normed.Algebra.Spectrum
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+import Mathlib.Analysis.CStarAlgebra.Spectrum
 
 /-!
 # Spectral Radius Equals Norm for Self-Adjoint Operators
@@ -25,7 +27,7 @@ the spectral radius satisfies r(T) = ‖T‖.
 
 The statement is formulated over ℂ (rather than ℝ) because:
 1. The C⋆-algebra structure on `E →L[ℂ] E` is available in Mathlib, giving
-   `IsSelfAdjoint.spectralRadius_eq_nnnorm` directly.
+   `IsSelfAdjoint.spectralRadius_eq_nnNorm` directly.
 2. Over ℝ, `E →L[ℝ] E` lacks a `CStarAlgebra` instance (which requires
    `NormedAlgebra ℂ`), and the Gelfand formula for the spectral radius
    is only proved for complex Banach algebras in Mathlib.
@@ -42,6 +44,8 @@ spectral radius.
 - Simon, *Trace Ideals*, Ch. 2
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open MeasureTheory
@@ -50,7 +54,7 @@ open MeasureTheory
 the spectral radius equals the operator norm: r(T) = ‖T‖.
 
 This is a direct consequence of the general C⋆-algebra result
-`IsSelfAdjoint.spectralRadius_eq_nnnorm`, since `E →L[ℂ] E` is
+`IsSelfAdjoint.spectralRadius_eq_nnNorm`, since `E →L[ℂ] E` is
 a C⋆-algebra when `E` is a complex Hilbert space.
 
 The `IsPositivityPreserving` hypothesis used elsewhere in the Jentzsch
@@ -59,6 +63,6 @@ theorem spectralRadius_eq_nnnorm_of_selfAdjoint {Ω : Type*} [MeasureSpace Ω]
     (T : Lp ℂ 2 (volume : Measure Ω) →L[ℂ] Lp ℂ 2 (volume : Measure Ω))
     (hsa : IsSelfAdjoint T) :
     spectralRadius ℂ T = ‖T‖₊ :=
-  hsa.spectralRadius_eq_nnnorm
+  hsa.spectralRadius_eq_nnNorm
 
 end

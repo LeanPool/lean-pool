@@ -3,17 +3,27 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
-import LeanPool.BrauerGroupNew.CrossProductAlgebra
-import LeanPool.BrauerGroupNew.Mathlib.RingTheory.Congruence.Defs
+public import LeanPool.BrauerGroupNew.CrossProductAlgebra
+public import LeanPool.BrauerGroupNew.RelativeBrauer
+public import Mathlib.Tactic.Continuity
+import LeanPool.BrauerGroupNew.Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import LeanPool.BrauerGroupNew.SkolemNoether
 import LeanPool.BrauerGroupNew.Subfield.Splitting
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import LeanPool.BrauerGroupNew.Subfield.Subfield
+import LeanPool.BrauerGroupNew.Wedderburn
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # LeanPool.BrauerGroupNew.ToSecond
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.ToSecond`.
 -/
+
+@[expose] public section
 
 suppress_compilation
 
@@ -244,7 +254,7 @@ lemma conjFactorCompCoeff_inv (x : A.conjFactor σ) (y : A.conjFactor τ) (z : A
     A.ι ((conjFactorCompCoeff x y z)⁻¹) = z.1 * (y.1⁻¹ * x.1⁻¹) := by
   suffices eq : Units.map A.ι (conjFactorCompCoeffAsUnit x y z)⁻¹ = z.1 * (y.1⁻¹ * x.1⁻¹) by
     rw [Units.ext_iff] at eq
-    simp only [conjFactorCompCoeffAsUnit, Units.inv_mk, Units.coe_map, MonoidHom.coe_coe,
+    simp only [conjFactorCompCoeffAsUnit, Units.inv_mk, Units.coe_map, MonoidHom.coe_ofClass,
       AlgEquiv.mul_apply, Units.val_mul] at eq
     rw [← eq]
     congr 1
@@ -604,7 +614,7 @@ omit [FiniteDimensional F K] in
 lemma conjFactor_linearIndependent (x_ : Π σ, A.conjFactor σ) :
     LinearIndependent K (v := fun (i : Gal(K, F)) => (x_ i).1.1) := by
   classical
-  by_contra! rid
+  by_contra rid
   obtain ⟨J, LI, maximal⟩ := exists_maximal_linearIndepOn K (fun (i : Gal(K, F)) => (x_ i).1.1)
   have ne : J ≠ Set.univ := by
     rintro rfl
@@ -742,7 +752,18 @@ noncomputable def fromSnd :
     let : Module K A := inferInstanceAs <| Module K (CrossProductAlgebra a)
     let : Module K B := inferInstanceAs <| Module K (CrossProductAlgebra b)
     let basis : Basis Gal(K, F) K B := (basis (f := b)).unitsSMul c
+    have basis_val (σ : Gal(K, F)) :
+        (basis σ : CrossProductAlgebra b).val = Finsupp.single σ (c σ : K) := by
+      change ((CrossProductAlgebra.basis (f := b)).unitsSMul c σ).val = _
+      rw [Basis.unitsSMul_apply]
+      change ((c σ : K) • CrossProductAlgebra.basis σ).val = _
+      rw [CrossProductAlgebra.val_smul, CrossProductAlgebra.basis_val,
+        Finsupp.smul_single, smul_eq_mul, _root_.mul_one]
     let φ0 : A ≃ₗ[K] B := CrossProductAlgebra.basis.equiv basis (.refl _)
+    have map_basis (σ : Gal(K, F)) :
+        φ0 (CrossProductAlgebra.basis σ : A) = basis σ :=
+      Basis.equiv_apply (b := (CrossProductAlgebra.basis : Basis Gal(K, F) K A))
+        (b' := basis) (e := Equiv.refl Gal(K, F)) σ
     have : LinearMap.CompatibleSMul A B F K := by
       constructor
       have eq (c : F) (a : A) : c • a = algebraMap F K c • a :=
@@ -763,10 +784,7 @@ noncomputable def fromSnd :
             CrossProductAlgebra.val_smul]]
         refine (φ0.map_smul ((↑(a (1, 1))⁻¹) : K)
           (CrossProductAlgebra.basis 1 : A)).trans ?_
-        rw [show φ0 (CrossProductAlgebra.basis 1 : A) =
-            basis ((Equiv.refl Gal(K, F)) 1) by
-          exact Basis.equiv_apply (b := (CrossProductAlgebra.basis : Basis Gal(K, F) K A))
-            (b' := basis) (e := Equiv.refl Gal(K, F)) 1]
+        rw [map_basis]
         apply val_injective
         change ((↑((a (1, 1))⁻¹) : K) •
             (basis ((Equiv.refl Gal(K, F)) 1) : CrossProductAlgebra b)).val =
@@ -776,11 +794,8 @@ noncomputable def fromSnd :
         change ((↑(a (1, 1)))⁻¹ : K) •
             ((CrossProductAlgebra.basis.unitsSMul c) 1).val =
           Finsupp.single 1 (↑(b (1, 1)))⁻¹
-        conv_lhs => enter [2, 1]; erw [Basis.unitsSMul_apply]
-        erw [CrossProductAlgebra.val_smul]
-        simp only [CrossProductAlgebra.basis, Basis.coe_ofRepr, valLinearEquiv_symm_apply,
-          AddEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe, AddEquiv.coe_toEquiv_symm,
-          valAddEquiv_symm_apply_val, Finsupp.smul_single, smul_eq_mul, _root_.mul_one]
+        erw [basis_val]
+        simp only [Finsupp.smul_single, smul_eq_mul]
         congr 1
         specialize hc 1 1
         simp only [one_smul, _root_.mul_one, div_self', _root_.one_mul, Pi.div_apply,
@@ -825,19 +840,7 @@ noncomputable def fromSnd :
             refine Eq.trans ?_ (congrArg₂ HMul.hMul
               (φ0.map_smul ((k1 : K)) (CrossProductAlgebra.basis σ : A)).symm
               (φ0.map_smul ((k2 : K)) (CrossProductAlgebra.basis τ : A)).symm)
-            rw [show φ0 (CrossProductAlgebra.basis (σ * τ) : A) =
-                basis ((Equiv.refl Gal(K, F)) (σ * τ)) by
-              exact Basis.equiv_apply (b := (CrossProductAlgebra.basis : Basis Gal(K, F) K A))
-                (b' := basis) (e := Equiv.refl Gal(K, F)) (σ * τ),
-              show φ0 (CrossProductAlgebra.basis σ : A) =
-                basis ((Equiv.refl Gal(K, F)) σ) by
-              exact Basis.equiv_apply (b := (CrossProductAlgebra.basis : Basis Gal(K, F) K A))
-                (b' := basis) (e := Equiv.refl Gal(K, F)) σ,
-              show φ0 (CrossProductAlgebra.basis τ : A) =
-                basis ((Equiv.refl Gal(K, F)) τ) by
-              exact Basis.equiv_apply (b := (CrossProductAlgebra.basis : Basis Gal(K, F) K A))
-                (b' := basis) (e := Equiv.refl Gal(K, F)) τ]
-            simp only [Equiv.refl_apply]
+            erw [map_basis, map_basis, map_basis]
             apply val_injective
             change (((k1 * σ k2 * ↑(a (σ, τ))) : K) •
                 (basis (σ * τ) : CrossProductAlgebra b)).val =
@@ -846,18 +849,12 @@ noncomputable def fromSnd :
             change ((k1 * σ k2 * ↑(a (σ, τ))) : K) • (basis (σ * τ)).val =
               CrossProductAlgebra.mulLinearMap b ((k1 : K) • (basis σ).val)
                 ((k2 : K) • (basis τ).val)
-            unfold basis
-            erw [Basis.unitsSMul_apply, Basis.unitsSMul_apply, Basis.unitsSMul_apply]
-            erw [CrossProductAlgebra.val_smul, CrossProductAlgebra.val_smul,
-              CrossProductAlgebra.val_smul]
-            simp only [CrossProductAlgebra.basis, Basis.coe_ofRepr, valLinearEquiv_symm_apply,
-              AddEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe, AddEquiv.coe_toEquiv_symm,
-              valAddEquiv_symm_apply_val, Finsupp.smul_single, smul_eq_mul, _root_.mul_one,
+            simp only [basis_val, Finsupp.smul_single, smul_eq_mul,
               mulLinearMap_single_single, map_mul]
             congr 1
             specialize hc σ τ
             simp only [AlgEquiv.smul_units_def, Pi.div_apply, Units.ext_iff, Units.val_mul,
-              Units.val_div_eq_div_val, Units.coe_map, MonoidHom.coe_coe] at hc
+              Units.val_div_eq_div_val, Units.coe_map, MonoidHom.coe_ofClass] at hc
             simp only [_root_.mul_assoc]
             congr 1
             rw [mul_comm (c σ).1, _root_.mul_assoc]
@@ -902,9 +899,8 @@ lemma toSnd_fromSnd : toSnd ∘ fromSnd F K ∘ (H2Iso (galAct F K)).hom = id :=
   let y_ σ : A.conjFactor σ :=
     ⟨CrossProductAlgebra.of am σ,
     fun c ↦ by erw [CrossProductAlgebra.of_conj]; rfl⟩
-  simp only [H2π, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply,
-    π_comp_H2Iso_hom_apply,
-    CategoryTheory.Iso.inv_hom_id_apply]
+  simp only [H2π, CategoryTheory.comp_apply]
+  erw [π_comp_H2Iso_hom_apply, CategoryTheory.Iso.inv_hom_id_apply]
   change toSnd (fromSnd F K (Quotient.mk'' a)) =
     (ModuleCat.Hom.hom (π (galAct F K) 2)) ((ModuleCat.Hom.hom (isoCocycles₂ (galAct F K)).inv) a)
   rw [fromSnd_wd]
@@ -947,9 +943,8 @@ lemma fromSnd_toSnd : (fromSnd F K ∘ (H2Iso (galAct F K)).hom) ∘ toSnd = id 
   conv_rhs => rw [← A.quot_eq]
   simp only [GoodRep.toH2]
   unfold galAct
-  simp only [H2π, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply,
-    π_comp_H2Iso_hom_apply,
-    CategoryTheory.Iso.inv_hom_id_apply]
+  simp only [H2π, CategoryTheory.comp_apply]
+  erw [π_comp_H2Iso_hom_apply, CategoryTheory.Iso.inv_hom_id_apply]
   let z : cocycles₂ (galAct F K) :=
     cocyclesOfIsMulCocycle₂ (GoodRep.isMulCocycle₂ A.arbitraryConjFactor)
   change (fromSnd F K (Quotient.mk'' z)).1 = Quotient.mk'' A.toCSA

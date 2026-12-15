@@ -3,9 +3,15 @@ Copyright (c) 2026 Matevz Miščič, Maša Žaucer, Job Petrovčič. All rights 
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Matevz Miščič, Maša Žaucer, Job Petrovčič
 -/
+module
+
+public import LeanPool.ArtinWedderburn.CornerRing
 import LeanPool.ArtinWedderburn.SetProd
-import LeanPool.ArtinWedderburn.CornerRing
-import LeanPool.ArtinWedderburn.Auxiliary
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # Minimal left ideals and idempotents
@@ -14,6 +20,8 @@ For a minimal (atom) left ideal `I` with `I * I ≠ 0`, this file extracts an
 idempotent generator `e` of `I` and shows that the corner subring `eRe` is a
 division subring.
 -/
+
+@[expose] public section
 
 namespace LeanPool.ArtinWedderburn
 
@@ -54,8 +62,8 @@ open Pointwise Set
 -- IJ is nonzero, then there are x in I and y in J, such that x * y ≠ 0
 theorem mul_ne_zero_imply_set_ne_zero (I J : Ideal R) (h : I * J ≠ ⊥) :
     ∃ x ∈ I, ∃ y ∈ J, x * y ≠ 0 := by
-  have hnzz : ∃ z, z ∈ (↑I : Set R) * (↑J : Set R) ∧ z ≠ 0 :=
-    not_subset.mp ((not_iff_not.mpr Ideal.span_eq_bot).mp h)
+  have hnzz : ∃ z, z ∈ (↑I : Set R) * (↑J : Set R) ∧ z ≠ 0 := by
+    simpa only [not_forall, exists_prop] using (not_iff_not.mpr Ideal.span_eq_bot).mp h
   obtain ⟨z, ⟨⟨x, ⟨hx, ⟨y, ⟨hy, hz⟩⟩⟩⟩, hnz⟩⟩ := hnzz
   refine ⟨x, hx, y, hy, ?_⟩
   simp_all

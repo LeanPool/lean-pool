@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.PolygonalArc
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalArc
 
 /-!
 # Polygonal circles from cycles in finite plane complexes
@@ -12,6 +14,8 @@ A simple graph cycle in the one-skeleton of a finite plane complex is automatica
 polygonal circle.  The exact segment-intersection axioms follow from the complex's face-to-face
 law and the fact that a simple cycle has no repeated cyclic vertex.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -30,7 +34,7 @@ theorem cellCarrier_pair_of_adj {u w : K.Vertex} (_ : K.vertexGraph.Adj u w) :
       (({u, w} : Finset K.Vertex) : Set K.Vertex) =
       {K.position u, K.position w} := by
     ext x
-    simp [eq_comm]
+    simp
   rw [himage, convexHull_pair]
 
 /-- A graph walk traces a canonical geometric path through the corresponding straight edges. -/
@@ -161,7 +165,9 @@ theorem range_walkGeometricPath_mapLe_restrictedTo (C : Set Plane)
   by_cases hzero : p.length = 0
   · cases p with
     | nil => rfl
-    | cons h q => simp at hzero
+    | cons h q => simp only [SimpleGraph.Walk.length_cons, Nat.add_eq_zero_iff,
+      SimpleGraph.Walk.length_eq_zero_iff,
+    one_ne_zero, and_false] at hzero
   · have hpos : 0 < p.length := Nat.pos_of_ne_zero hzero
     have hlength : p'.length = p.length := by
       change (SimpleGraph.Walk.map (.ofLE hle) p).length = p.length
@@ -173,8 +179,8 @@ theorem range_walkGeometricPath_mapLe_restrictedTo (C : Set Plane)
     apply Set.Subset.antisymm
     · intro x hx
       obtain ⟨i, hi⟩ := K.exists_walkSegment_of_mem_range p'
-        (by simpa [hlength] using hpos) hx
-      let j : Fin p.length := ⟨i.val, by simpa [hlength] using i.isLt⟩
+        (by simpa only [hlength] using hpos) hx
+      let j : Fin p.length := ⟨i.val, by simpa only [hlength] using i.isLt⟩
       apply (K.restrictedTo C).walkSegment_subset_range p j
       rw [hmap i.val, hmap (i.val + 1)] at hi
       simpa [j] using hi
@@ -328,7 +334,7 @@ private theorem cycle_adj (p : K.vertexGraph.Walk v v) (hp : p.IsCycle)
     have heq : i.val + 1 = p.length := by omega
     have hadj := p.adj_getVert_succ i.val_lt
     rw [heq, p.getVert_length] at hadj
-    simpa using hadj
+    simpa only [SimpleGraph.Walk.getVert_zero] using hadj
 
 private theorem cycle_edge_face (p : K.vertexGraph.Walk v v) (hp : p.IsCycle)
     (i : ZMod p.length) :
@@ -345,7 +351,7 @@ private theorem cycle_edge_carrier (p : K.vertexGraph.Walk v v) (_ : p.IsCycle)
       (({p.getVert i.val, p.getVert (i + 1).val} : Finset K.Vertex) : Set K.Vertex) =
       {K.position (p.getVert i.val), K.position (p.getVert (i + 1).val)} := by
     ext x
-    simp [eq_comm]
+    simp
   rw [himage, convexHull_pair]
 
 private theorem cycle_edge_inter_next (p : K.vertexGraph.Walk v v) (hp : p.IsCycle)
@@ -383,22 +389,22 @@ noncomputable def polygonalCircleOfCycle (p : K.vertexGraph.Walk v v) (hp : p.Is
     consecutive_inter := ?_
     nonadjacent_disjoint := ?_ }
   · intro i hpos
-    exact (cycle_adj K p hp i).ne (K.position_injective hpos)
+    exact (private_decl% (cycle_adj K p hp i)).ne (K.position_injective hpos)
   · intro i
     change segment ℝ (K.position (p.getVert i.val))
         (K.position (p.getVert (i + 1).val)) ∩
       segment ℝ (K.position (p.getVert (i + 1).val))
         (K.position (p.getVert (i + 2).val)) =
       {K.position (p.getVert (i + 1).val)}
-    rw [← cycle_edge_carrier K p hp i]
-    have hnextCarrier := cycle_edge_carrier K p hp (i + 1)
+    rw [← private_decl% (cycle_edge_carrier K p hp i)]
+    have hnextCarrier := (private_decl% (cycle_edge_carrier K p hp (i + 1)))
     rw [show i + 1 + 1 = i + 2 by ring] at hnextCarrier
     rw [← hnextCarrier]
-    have hface := K.face_inter _ (cycle_edge_face K p hp i) _
-      (cycle_edge_face K p hp (i + 1))
+    have hface := K.face_inter _ ((private_decl% (cycle_edge_face K p hp i))) _
+      (private_decl% (cycle_edge_face K p hp (i + 1)))
     rw [show i + 1 + 1 = i + 2 by ring] at hface
     change K.cellCarrier _ ∩ K.cellCarrier _ = K.cellCarrier _ at hface
-    rw [cycle_edge_inter_next K p hp i] at hface
+    rw [private_decl% (cycle_edge_inter_next K p hp i)] at hface
     rw [hface, PlaneComplex.cellCarrier]
     have himage : K.position ''
         (({p.getVert (i + 1).val} : Finset K.Vertex) : Set K.Vertex) =
@@ -407,21 +413,22 @@ noncomputable def polygonalCircleOfCycle (p : K.vertexGraph.Walk v v) (hp : p.Is
       simp [point]
     rw [himage, convexHull_singleton]
   · intro i j hij hiprev hjnext
-    rw [← cycle_edge_carrier K p hp i, ← cycle_edge_carrier K p hp j]
+    rw [← private_decl% (cycle_edge_carrier K p hp i),
+      ← private_decl% (cycle_edge_carrier K p hp j)]
     have hdis : Disjoint
         ({p.getVert i.val, p.getVert (i + 1).val} : Finset K.Vertex)
         {p.getVert j.val, p.getVert (j + 1).val} := by
       rw [Finset.disjoint_left]
       intro w hwI hwJ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hwI hwJ
-      have hinj := cycle_index_injective K p hp
+      have hinj := (private_decl% (cycle_index_injective K p hp))
       rcases hwI with hwi | hwi <;> rcases hwJ with hwj | hwj
       · exact hij (hinj (hwi.symm.trans hwj))
       · exact hiprev (hinj (hwi.symm.trans hwj))
       · exact hjnext (hinj (hwi.symm.trans hwj)).symm
       · exact hij (add_right_cancel (hinj (hwi.symm.trans hwj)))
-    have hface := K.face_inter _ (cycle_edge_face K p hp i) _
-      (cycle_edge_face K p hp j)
+    have hface := K.face_inter _ ((private_decl% (cycle_edge_face K p hp i))) _
+      ((private_decl% (cycle_edge_face K p hp j)))
     rw [Finset.disjoint_iff_inter_eq_empty.mp hdis] at hface
     simpa [PlaneComplex.cellCarrier] using hface
 

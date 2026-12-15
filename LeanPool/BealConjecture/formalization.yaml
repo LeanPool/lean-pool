@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Beal’s conjecture and Fermat’s Last Theorem
+  description: Proves that positive integers satisfying a power sum with all exponents
+    at least three have a common prime divisor. After reduction to coprime bases,
+    the equal-exponent case gives Fermat’s Last Theorem. The proof develops spectral
+    height bounds for primitive power sums and verifies the finite exclusions for
+    the small-exponent families.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D41
+  - 11D61
+sources:
+- title: Beal's conjecture and primes of order three
+  relationship: formalizes
+  note: The Lean proof establishes Theorem 1.1 by a different argument from the manuscript.
+  id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md
+  relationship: adapts
+  note: 'Source revision recorded on import: d8a83e95f2784780115951f4e26343f0de305676.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.NumberTheory.Beal.conjecture
+  - declaration: BealConjecture.beal_conjecture
+  - declaration: OAI.NumberTheory.Beal.fermatLastTheorem
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: Under Lean Pool validation
+  notes: The upstream Comparator specifications are shipped as separate challenge files.

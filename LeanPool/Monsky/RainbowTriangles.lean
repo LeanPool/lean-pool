@@ -3,31 +3,20 @@ Copyright (c) 2026 Dhyan Aranha and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhyan Aranha, contributors
 -/
+module
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.Lift
-import Mathlib.Tactic.Bound
-import Mathlib.Tactic.Measurability
-import Mathlib.Tactic.Abel
+public import LeanPool.Monsky.SegmentTriangle
+public import Mathlib.RingTheory.Valuation.Basic
 import LeanPool.Monsky.Appendix
-import LeanPool.Monsky.SimplexBasic
-import LeanPool.Monsky.SegmentTriangle
+import Mathlib.Tactic.Measurability.Init
 
 /-!
 # LeanPool.Monsky.RainbowTriangles
 
 Imported Lean Pool material for `LeanPool.Monsky.RainbowTriangles`.
 -/
+
+@[expose] public section
 
 namespace LeanPool.Monsky
 
@@ -268,7 +257,7 @@ lemma fun_in_bijections :
 -- if the vertices are supplied in a different order b
 lemma det_perm {T : Triangle} (b : Fin 6) :
     det T = (bSign b) * det (T ∘ (σ b)) := by
-  fin_cases b <;> (simp_all [det, bSign, σ]; try ring)
+  fin_cases b <;> simp_all [det, bSign, σ] <;> ring
 
 -- If the determinant is 0 then for any combinations of rows it's also 0
 lemma det_zero_perm {T : Triangle} (hT : det T = 0) :

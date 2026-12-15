@@ -3,17 +3,17 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import LeanPool.FormalLearningTheory.Criterion.PAC
-import LeanPool.FormalLearningTheory.Criterion.Online
-import LeanPool.FormalLearningTheory.Criterion.Gold
-import LeanPool.FormalLearningTheory.Criterion.Extended
-import LeanPool.FormalLearningTheory.Complexity.Structures
-import LeanPool.FormalLearningTheory.Complexity.Generalization
-import LeanPool.FormalLearningTheory.Complexity.Symmetrization
-import LeanPool.FormalLearningTheory.Complexity.Measurability
+module
+
+public import LeanPool.FormalLearningTheory.Criterion.Extended
+public import LeanPool.FormalLearningTheory.Complexity.Measurability
+import LeanPool.FormalLearningTheory.Complexity.Generalization.Tail
 import LeanPool.FormalLearningTheory.Theorem.Online
-import LeanPool.FormalLearningTheory.PureMath.Concentration
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
 import Mathlib.Probability.Moments.Variance
+import Mathlib.Probability.ProductMeasure
 
 /-!
 # Separation Theorems
@@ -21,6 +21,8 @@ import Mathlib.Probability.Moments.Variance
 These prove that the paradigms are genuinely different —
 the criteria do NOT imply each other.
 -/
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -190,7 +192,7 @@ private lemma measurableSet_goodBlock_A
   have hL_meas : LearnEvalMeasurable L := MeasurableBatchLearner.eval_measurable
   have h_label : Measurable (fun p : (Fin n → X) × X =>
       fun i : Fin n => (p.1 i, c (p.1 i))) :=
-    measurable_pi_lambda _ (fun i =>
+    Measurable.of_eval (fun i =>
       ((measurable_pi_apply i).comp measurable_fst).prodMk
         (hc_meas.comp ((measurable_pi_apply i).comp measurable_fst)))
   have h_joint : Measurable (fun p : (Fin n → X) × X =>
@@ -563,7 +565,7 @@ private lemma majority_error_le_seven_rate_of_good_fraction
         simp only [Finset.card_univ, Fintype.card_fin] at hcomp2
         have hfilt_false : (Finset.univ.filter (fun j : Fin k => ¬hs j x = true)).card
             = (Finset.univ.filter (fun j : Fin k => hs j x = false)).card := by
-          congr 1; ext j; simp [Bool.not_eq_true]
+          simp only [Bool.not_eq_true]
         rw [hwrongAll_def, hfilt_ne]
         omega
     have hwrong_split : wrongAll ≤ wrongGood + (k - good.card) := by
@@ -725,27 +727,11 @@ private lemma boosted_sample_error_le_of_good_blocks
 
 /-- Boosting lemma: given a learner with success probability ≥ 2 / 3 under D^m,
     construct a boosted learner with success probability ≥ 1-δ for any δ > 0.
-    Standard technique: run L independently k times on independent samples of
-    size m₀, take majority vote.
-
-    Construction:
-    - kmin = ⌈9/δ⌉ + 2 (enough blocks for Chebyshev concentration)
-    - m₀ from hrate(ε/kmin) so that rate(m₀) < ε/kmin
-    - n = max m₀ (kmin - 1). Then k = n + 1 ≥ kmin.
-    - Total samples: (n + 1) * n, with Nat.sqrt((n+1)*n) = n.
-    - At sample size m = (n+1)*n, L' recovers k = n+1 blocks of size n.
-    - Event containment: when > k/2 blocks have D-error ≤ rate(n) < ε/kmin,
-      majority D-error ≤ k · rate(n) < k/kmin · ε ≤ ε via union bound.
-
-    The measure-theoretic proof uses:
-    (a) blockExtract : (Fin (k*n) → X) → Fin k → (Fin n → X)
-    (b) iIndepFun for block extractions under product measure D^(k*n)
-    (c) chebyshev_majority_bound for i.i.d. Bernoulli(≥2 / 3) events
-    (d) block extraction marginal = D^n
-    (e) majority vote D-error analysis via union bound
-
-    The helper lemmas below provide the concentration and majority analysis
-    needed by the final PAC bound. -/
+    Run the learner on `k = n + 1` independent blocks of size `n` and take the
+    pointwise majority. Choose `k ≥ ⌈36/δ⌉ + 2` and `rate n < ε / 7`.
+    Chebyshev's inequality gives at least `7 / 12` good blocks with probability
+    at least `1 - δ`. On that event the majority error is bounded by
+    `7 * max (rate n) 0`, which is at most `ε` -/
 private theorem boost_two_thirds_to_pac (X : Type u) [MeasurableSpace X]
     (C : ConceptClass X Bool)
     [MeasurableHypotheses X C]
@@ -895,23 +881,28 @@ private theorem boost_two_thirds_to_pac (X : Type u) [MeasurableSpace X]
   -- Step 3g: Final composition
   exact le_trans hconc (MeasureTheory.measure_mono hsub)
 
-/-- Universal learnable → PAC learnable.
-    Proof sketch: UniversalLearnable gives learner L with rate → 0 and Pr[error ≤ rate(m)] ≥ 2 / 3.
-    Two components:
-    1. Event containment: rate(m) < ε ⟹ {error ≤ rate(m)} ⊆ {error ≤ ε} (monotonicity).
-    2. Confidence boosting: 2 / 3 → 1-δ via median-of-means
-       implemented in boost_two_thirds_to_pac.
-    Routes through boost_two_thirds_to_pac which encapsulates the Chernoff-based boosting. -/
+/-- Universal learning by a jointly measurable learner implies PAC learnability.
+    The hypotheses `hrate` and `huniv` say that `L` witnesses `UniversalLearnable X C`
+    with rate function `rate`; joint measurability of `L` is required for the boosting.
+    The boosted learner takes the pointwise majority of independent block
+    learners. Chebyshev's inequality ensures enough good blocks to make the
+    majority error at most `ε` with probability at least `1 - δ` -/
 theorem universal_imp_pac (X : Type u) [MeasurableSpace X]
     (C : ConceptClass X Bool)
     [MeasurableHypotheses X C]
-    (hL_meas : ∀ (L : BatchLearner X Bool), LearnEvalMeasurable L)
-    (hul : UniversalLearnable X C) :
-    PACLearnable X C := by
-  have hc_meas : ∀ c ∈ C, Measurable c := MeasurableHypotheses.mem_measurable (C := C)
-  obtain ⟨L, rate, hrate, huniv⟩ := hul
-  have : MeasurableBatchLearner X L := ⟨hL_meas L⟩
-  exact boost_two_thirds_to_pac X C L rate hrate huniv
+    (L : BatchLearner X Bool) [MeasurableBatchLearner X L]
+    (rate : ℕ → ℝ)
+    (hrate : ∀ ε > 0, ∃ m₀, ∀ m ≥ m₀, rate m < ε)
+    (huniv : ∀ (D : MeasureTheory.Measure X), MeasureTheory.IsProbabilityMeasure D →
+      ∀ (c : Concept X Bool), c ∈ C →
+        ∀ (m : ℕ),
+          MeasureTheory.Measure.pi (fun _ : Fin m => D)
+            { xs : Fin m → X |
+              D { x | L.learn (fun i => (xs i, c (xs i))) x ≠ c x }
+                ≤ ENNReal.ofReal (rate m) }
+            ≥ ENNReal.ofReal (2 / 3)) :
+    PACLearnable X C :=
+  boost_two_thirds_to_pac X C L rate hrate huniv
 
 -- PAC does not imply mistake-bounded.
 -- Standard witness: X = ℕ, C = threshold functions {x ↦ (x ≤ n) | n : ℕ}.
@@ -1201,8 +1192,10 @@ theorem online_strictly_stronger_pac :
   --           conjunct 2 = pac_not_implies_online.
   ⟨fun X _ C _ hol => online_imp_pac X C hol, pac_not_implies_online⟩
 
-/-- EX learning is strictly stronger than finite learning. -/
-theorem ex_strictly_stronger_finite :
+/-- Finite learnability implies EX learnability (identification in the limit).
+    The two criteria as defined here are equivalent. Once every conjecture
+    equals the target, it also equals the conjecture at the stabilization time. -/
+theorem finiteLearnable_imp_exLearnable :
     ∀ (X : Type u) (C : ConceptClass X Bool),
       FiniteLearnable X C → EXLearnable X C := by
   intro X C ⟨L, hL⟩

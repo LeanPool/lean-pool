@@ -3,13 +3,13 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Convex.Visible
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # The Jordan curve theorem for polygons
@@ -24,6 +24,8 @@ R²").  Only the **polygonal** case is stated: this is what the triangulation th
 with adjacent segments meeting exactly at their shared vertex and non-adjacent segments disjoint.
 A junk witness cannot satisfy these fields: they force the carrier to be a topological circle.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -106,7 +108,7 @@ noncomputable def mapEmbedding (f : Plane → Plane)
   consecutive_inter i := by
     have hedgeNext : f '' J.edgeSegment (i + 1) =
         segment ℝ (f (J.vertex (i + 1))) (f (J.vertex (i + 2))) := by
-      convert hedge (i + 1) using 1; ring
+      convert hedge (i + 1) using 1; ring_nf
     have hsub (k : ZMod J.n) : J.edgeSegment k ⊆ J.carrier := fun x hx =>
       Set.mem_iUnion.mpr ⟨k, hx⟩
     rw [← hedge i, ← hedgeNext, ← hinj.image_inter (hsub i) (hsub (i + 1))]
@@ -169,7 +171,7 @@ noncomputable def mapHomeomorph (h : Plane ≃ₜ Plane)
   consecutive_inter i := by
     have hedgeNext : h '' J.edgeSegment (i + 1) =
         segment ℝ (h (J.vertex (i + 1))) (h (J.vertex (i + 2))) := by
-      convert hedge (i + 1) using 1; ring
+      convert hedge (i + 1) using 1; ring_nf
     rw [← hedge i, ← hedgeNext, ← Set.image_inter h.injective]
     have hJ : J.edgeSegment i ∩ J.edgeSegment (i + 1) = {J.vertex (i + 1)} := by
       simpa only [edgeSegment, add_assoc, one_add_one_eq_two] using J.consecutive_inter i
@@ -587,7 +589,7 @@ theorem puncturedBall_subset_twoSectors_union_rays {a b : Circle} (hab : a ≠ b
         openRadialRay a r ∪ openRadialRay b r := by
   rintro z ⟨hzball, hz0⟩
   rw [Set.mem_singleton_iff] at hz0
-  have hzr : ‖z‖ < r := by simpa [Metric.mem_ball, dist_zero_right] using hzball
+  have hzr : ‖z‖ < r := by simpa only [Metric.mem_ball, dist_zero_right] using hzball
   let d : Circle := complexDirection z hz0
   have hd : d ∈ Set.range (Circle.path a b) ∪ Set.range (Circle.path b a) := by
     rw [Circle.range_path_union_range_path hab]
@@ -721,15 +723,15 @@ theorem incident_complexDirections_ne (i : ZMod J.n) :
   have hxout : x ∈ J.edgeSegment i := by
     have := add_mem_segment_of_mem_segment_zero (p := J.vertex i) hqout
     rw [hx, edgeSegment]
-    convert this using 1; simp only [outgoingVector]; abel
+    convert this using 1; simp only [outgoingVector]; abel_nf
   have hxin : x ∈ J.edgeSegment (i - 1) := by
     have := add_mem_segment_of_mem_segment_zero (p := J.vertex i) hqin
     rw [edgeSegment, segment_symm]
     rw [hx]
-    convert this using 1; simp only [incomingRayVector, sub_add_cancel]; abel
+    convert this using 1; simp only [incomingRayVector, sub_add_cancel]; abel_nf
   have hinter : J.edgeSegment (i - 1) ∩ J.edgeSegment i = {J.vertex i} := by
     convert J.consecutive_inter (i - 1) using 1 <;>
-      simp only [edgeSegment, sub_add_cancel]; ring
+      simp only [edgeSegment, sub_add_cancel]; ring_nf
   have hxvertex : x = J.vertex i := by
     have hxinter : x ∈ J.edgeSegment (i - 1) ∩ J.edgeSegment i := ⟨hxin, hxout⟩
     rw [hinter] at hxinter
@@ -818,7 +820,7 @@ theorem neg_rotation_mem_openAngularSector {a b : Circle} {radius bound θ : ℝ
   have hab : a ≠ b := by
     intro heq
     subst b
-    have : θ < 0 := by simpa [Circle.angleDiff] using hδ
+    have : θ < 0 := by simpa only [Circle.angleDiff, Std.le_refl, ↓reduceIte, sub_self] using hδ
     linarith
   have hδab : 0 < a.angleDiff b := Circle.angleDiff_pos hab
   have ht0 : 0 < t := by rw [ht]; exact sub_pos.mpr ((div_lt_one hδab).mpr hδ)
@@ -887,7 +889,7 @@ theorem complexDirection_sub_eq_of_mem_segment {p q x : Plane} (hpq : p ≠ q)
     intro hzero
     apply hpq.symm
     rw [← sub_eq_zero]
-    exact planeComplexEquiv.injective (by simpa using hzero))]
+    exact planeComplexEquiv.injective (by simpa only [map_sub, map_zero] using hzero))]
   rw [Complex.ofReal_mul]
   ring
 
@@ -1133,7 +1135,7 @@ theorem ball_diff_carrier_eq_vertexSectors {r : ℝ}
       apply Set.mem_iUnion.mpr
       refine ⟨i, ?_⟩
       rw [edgeSegment]
-      convert hseg using 1; simp only [outgoingVector]; abel
+      convert hseg using 1; simp only [outgoingVector]; abel_nf
     · exfalso
       apply hxcarrier
       have hlenPrev := hlen (i - 1)
@@ -1149,7 +1151,7 @@ theorem ball_diff_carrier_eq_vertexSectors {r : ℝ}
       apply Set.mem_iUnion.mpr
       refine ⟨i - 1, ?_⟩
       rw [edgeSegment, segment_symm]
-      convert hseg using 1; simp only [incomingRayVector, sub_add_cancel]; abel
+      convert hseg using 1; simp only [incomingRayVector, sub_add_cancel]; abel_nf
   · intro x hx
     rcases hx with hx | hx
     · exact J.vertexForwardSector_subset_ball_diff_carrier hsep i hx
@@ -1387,13 +1389,13 @@ theorem edgeTube_diff_carrier_eq_sides (i : ZMod J.n) {trim width : ℝ}
           J.edgeCoordinate i x * (J.outgoingDirection i : ℂ)
         congr 1
         rw [← Complex.re_add_im (J.edgeCoordinate i x), ← him]
-        simp
+        simp only [Complex.ofReal_zero, zero_mul, add_zero, Complex.ofReal_re]
       have hseg := vertex_add_symm_mem_segment_of_mem_openRadialRay
         (p := J.vertex i) (J.outgoingVector_ne_zero i) le_rfl hzray
       rw [← edgeCoordinateInv, J.edgeCoordinateInv_edgeCoordinate] at hseg
       exact Set.mem_iUnion.mpr ⟨i, by
         rw [edgeSegment]
-        convert hseg using 1; simp only [outgoingVector]; abel⟩
+        convert hseg using 1; simp only [outgoingVector]; abel_nf⟩
     · exact Or.inr ⟨htube.1, htube.2.1, htube.2.2.1, him⟩
   · rintro x (hx | hx)
     · refine ⟨J.edgePositiveSide_subset_edgeTube i hwidth hx, ?_⟩
@@ -1451,9 +1453,9 @@ theorem exists_ball_inter_carrier_subset_edgeSegment {i : ZMod J.n} {x : Plane}
     have hxEnds := J.edgeSegment_inter_subset_endpoints (Ne.symm hji) ⟨hxEdge, hxj⟩
     rcases hxEnds with hx0 | hx1
     · subst x
-      simp [J.adjacent_ne i] at hx
+      simp only [left_mem_openSegment_iff, J.adjacent_ne i] at hx
     · subst x
-      simp [J.adjacent_ne i] at hx
+      simp only [right_mem_openSegment_iff, J.adjacent_ne i] at hx
   have hnhds : (J.otherEdges i)ᶜ ∈ nhds x :=
     J.isClosed_otherEdges i |>.isOpen_compl.mem_nhds hxNotOther
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hnhds
@@ -1461,7 +1463,7 @@ theorem exists_ball_inter_carrier_subset_edgeSegment {i : ZMod J.n} {x : Plane}
   rintro y ⟨hyBall, hyCarrier⟩
   obtain ⟨j, hyj⟩ := Set.mem_iUnion.mp hyCarrier
   by_cases hji : j = i
-  · simpa [hji] using hyj
+  · simpa only [hji] using hyj
   · exact False.elim (hball hyBall <|
       Set.mem_iUnion.mpr ⟨j, Set.mem_iUnion.mpr ⟨hji, hyj⟩⟩)
 
@@ -1584,7 +1586,7 @@ theorem exists_second_basePoint_of_edge_inter_openSegment {P Q x : Plane}
     have hyne : y ≠ x := by
       intro h
       rw [h] at hyOpen
-      simp [hxP] at hyOpen
+      simp only [left_mem_openSegment_iff, hxP] at hyOpen
     exact ⟨y, hyne, hlocal ⟨hyBall, hbase hyBase⟩, hyBase⟩
 
 /-- In normalized ear coordinates, every polygon edge meeting the open base lies on the
@@ -1643,7 +1645,7 @@ theorem edgeCore_subset_edgeSegment (i : ZMod J.n) {trim : ℝ} (htrim : 0 < tri
       segment ℝ (J.vertex i) (J.vertex (i + 1))
   convert hseg using 1
   simp only [outgoingVector]
-  abel
+  abel_nf
 
 theorem disjoint_edgeCore_otherEdges (i : ZMod J.n) {trim : ℝ} (htrim : 0 < trim)
     (hlen : 4 * trim < J.edgeLength i) :
@@ -2186,13 +2188,13 @@ theorem isPathConnected_iUnion_of_reflTransGen {X ι : Type*} [TopologicalSpace 
     induction hij with
     | refl =>
         refine ⟨{i}, Set.mem_singleton i, Set.mem_singleton i, ?_⟩
-        simpa using hs i
+        simpa only [Set.mem_singleton_iff, Set.iUnion_iUnion_eq_left] using hs i
     | @tail j k _ hjk ih =>
         obtain ⟨p, hip, hjp, hp⟩ := ih
         refine ⟨insert k p, Set.mem_insert_of_mem k hip, Set.mem_insert k p, ?_⟩
         rw [Set.biUnion_insert]
         refine (hs k).union hp ?_
-        exact hjk.mono fun x hx =>
+        exact hjk.mono fun x (hx : x ∈ s j ∩ s k) =>
           ⟨hx.2, Set.mem_iUnion₂.mpr ⟨j, hjp, hx.1⟩⟩
   rw [isPathConnected_iff]
   constructor
@@ -2241,11 +2243,7 @@ theorem StripScales.isPathConnected_stripForwardPieces (S : J.StripScales) :
     convert hwalk (j - i).val using 1
     rw [ZMod.natCast_zmod_val]
     ring
-  have heq : (⋃ i : ZMod J.n, J.forwardEdgePatch S i) = J.stripForwardPieces S := by
-    ext x
-    simp only [forwardEdgePatch, stripForwardPieces, Set.mem_iUnion, Set.mem_union]
-    aesop
-  rwa [heq] at hconnected
+  simpa only [forwardEdgePatch, Set.iUnion_union_distrib, stripForwardPieces] using hconnected
 
 theorem StripScales.isPathConnected_stripBackwardPieces (S : J.StripScales) :
     IsPathConnected (J.stripBackwardPieces S) := by
@@ -2277,11 +2275,7 @@ theorem StripScales.isPathConnected_stripBackwardPieces (S : J.StripScales) :
     convert hwalk (j - i).val using 1
     rw [ZMod.natCast_zmod_val]
     ring
-  have heq : (⋃ i : ZMod J.n, J.backwardEdgePatch S i) = J.stripBackwardPieces S := by
-    ext x
-    simp only [backwardEdgePatch, stripBackwardPieces, Set.mem_iUnion, Set.mem_union]
-    aesop
-  rwa [heq] at hconnected
+  simpa only [backwardEdgePatch, Set.iUnion_union_distrib, stripBackwardPieces] using hconnected
 
 /-- Every point of the polygon is approached from both of the explicit strip bands. -/
 theorem StripScales.carrier_subset_closure_stripPieces (S : J.StripScales) :
@@ -2364,44 +2358,10 @@ theorem interior_edgeSegment (i : ZMod J.n) : interior (J.edgeSegment i) = ∅ :
   have hpair : affineSpan ℝ ({J.vertex i, J.vertex (i + 1)} : Set Plane) = ⊤ := by
     rw [← affineSpan_convexHull, convexHull_pair]
     exact hspan
-  set dx : ℝ := (J.vertex (i + 1)) 0 - (J.vertex i) 0 with hdx
-  set dy : ℝ := (J.vertex (i + 1)) 1 - (J.vertex i) 1 with hdy
-  set q : Plane :=
-    (WithLp.toLp 2 ![(J.vertex i) 0 - dy, (J.vertex i) 1 + dx] : Plane) with hq
-  have hqline : q ∈ affineSpan ℝ ({J.vertex i, J.vertex (i + 1)} : Set Plane) := by
-    rw [hpair]
-    trivial
-  rw [mem_affineSpan_pair_iff_exists_lineMap_eq] at hqline
-  obtain ⟨t, ht⟩ := hqline
-  have ht0 := congrArg (fun p : Plane => p 0) ht
-  have ht1 := congrArg (fun p : Plane => p 1) ht
-  simp only [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add, PiLp.add_apply,
-    PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul] at ht0 ht1
-  change t * ((J.vertex (i + 1)) 0 - (J.vertex i) 0) + (J.vertex i) 0 =
-      (J.vertex i) 0 - dy at ht0
-  change t * ((J.vertex (i + 1)) 1 - (J.vertex i) 1) + (J.vertex i) 1 =
-      (J.vertex i) 1 + dx at ht1
-  have ht0' := congrArg (fun x : ℝ => x * dy) ht0
-  have ht1' := congrArg (fun x : ℝ => x * dx) ht1
-  rw [hdy] at ht0 ht0'
-  rw [hdx] at ht1 ht1'
-  have hdx0 : dx = 0 := by
-    rw [hdx]
-    nlinarith [sq_nonneg ((J.vertex (i + 1)) 0 - (J.vertex i) 0),
-      sq_nonneg ((J.vertex (i + 1)) 1 - (J.vertex i) 1)]
-  have hdy0 : dy = 0 := by
-    rw [hdy]
-    nlinarith [sq_nonneg ((J.vertex (i + 1)) 0 - (J.vertex i) 0),
-      sq_nonneg ((J.vertex (i + 1)) 1 - (J.vertex i) 1)]
-  apply J.adjacent_ne i
-  ext j
-  fin_cases j
-  · change (J.vertex i) 0 = (J.vertex (i + 1)) 0
-    rw [hdx] at hdx0
-    linarith
-  · change (J.vertex i) 1 = (J.vertex (i + 1)) 1
-    rw [hdy] at hdy0
-    linarith
+  have hdim := (collinear_pair ℝ (J.vertex i) (J.vertex (i + 1))).finrank_le_one
+  rw [AffineSubspace.vectorSpan_eq_top_of_affineSpan_eq_top ℝ Plane Plane hpair,
+    finrank_top] at hdim
+  norm_num [Plane, finrank_euclideanSpace] at hdim
 
 /-- A finite polygonal carrier has empty interior in the plane. -/
 theorem interior_carrier : interior J.carrier = ∅ := by
@@ -2444,7 +2404,7 @@ theorem isConnected_carrier : IsConnected J.carrier := by
         apply Relation.ReflTransGen.tail ih
         rw [Nat.cast_succ]
         convert hstep (i + (m : ZMod J.n)) using 1
-        all_goals ring_nf
+        ring_nf
   convert hwalk (j - i).val using 1
   rw [ZMod.natCast_zmod_val]
   ring

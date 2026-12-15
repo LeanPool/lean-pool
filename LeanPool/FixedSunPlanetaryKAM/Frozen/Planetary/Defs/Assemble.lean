@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 Scott Armstrong, Zohar Komargodski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong, Zohar Komargodski
+-/
+
+/- Adapted for Lean Pool from scottnarmstrong/KAM-dev at b6af80d73f92. -/
+module
+
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.IsDiophantine
+public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.HamiltonianVectorField
+public import LeanPool.FixedSunPlanetaryKAM.Frozen.Defs.SymplecticForm
+public import LeanPool.FixedSunPlanetaryKAM.Frozen.Planetary.Defs.Phase
+
+/-!
+# Frozen definition `KAM.Planetary.assemble`
+
+KAM-dev recorded this statement on 2026-10-27 (decision D20).
+-/
+
+@[expose] public noncomputable section
+
+open MeasureTheory
+open scoped BigOperators
+
+namespace KAM.Planetary
+
+/-- Assemble CP10's canonical coordinates in `(phi,q;I,p)` order. -/
+def assemble {a b : ℕ} (I phi : Fin a → ℝ) (p q : Fin b → ℝ) : Phase (a + b) :=
+  (Fin.append phi q, Fin.append I p)
+
+end KAM.Planetary
+
+end

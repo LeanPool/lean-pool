@@ -3,6 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.ChartExtraction
+public import LeanPool.ClassificationOfSurfaces.Moise.LocallyFinitePLApproximation
 import LeanPool.ClassificationOfSurfaces.Moise.HalfPlanePolygon
 import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteSidePreservation
 
@@ -13,6 +17,8 @@ This file packages the completed cellwise part of Moise Chapter 6, Theorem 3.  T
 construction supplies quantitative face control and separation.  Polygonal Schoenflies then
 fills every face, and local finiteness glues the fillings into a homeomorphism of supports.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -794,15 +800,6 @@ theorem polygonalReplacementHomeomorph_coordZero_iff_of_facewiseCoordZeroExposed
   polygonalReplacementHomeomorph_coordZero_iff G H hhalf
     (sourceCoordZeroCarriedByOneSkeleton_of_facewiseCoordZeroExposed G hface)
     (graphReplacementPreservesCoordZero_of_facewiseCoordZeroExposed G hhalf hface) p
-
-omit [T2Space S] in
-/-- A controlled compatible cellwise replacement lands in the permitted perturbation region. -/
-theorem polygonalReplacementMap_mem_region (G : K.PlaneGraphRealization)
-    (H : K.CellwiseCompatibility G) {phi : K.support → ℝ}
-    (_ : FaceBoundariesControlled G phi)
-    (_ : G.ControlsStayInRegion phi) (p : K.support) :
-    (K.polygonalReplacementMap H p).1.1 ∈ G.region :=
-  (K.polygonalReplacementMap H p).1.2
 
 /-- The full locally finite Chapter 6 output from its quantitative graph hypotheses. -/
 theorem exists_controlled_polygonalReplacement (G : K.PlaneGraphRealization)

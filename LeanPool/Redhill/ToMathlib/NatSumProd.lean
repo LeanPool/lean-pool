@@ -3,7 +3,9 @@ Copyright (c) 2026 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan
 -/
+module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Monoid.NatCast
 import Mathlib.Algebra.Ring.Nat
@@ -13,6 +15,8 @@ import Mathlib.Algebra.Ring.Nat
 
 These are used when proving the subsum condition in the odd case.
 -/
+
+@[expose] public section
 
 
 namespace Nat
@@ -29,7 +33,7 @@ lemma sum_le_prod {ι : Type*} {s : Finset ι} {f : ι → ℕ} (hf : ∀ i ∈ 
     simp_rw [Finset.mem_insert, forall_eq_or_imp] at hf
     refine (Nat.add_le_add_left (ih hf.2) _).trans (Nat.add_le_mul hf.1 ?_)
     obtain ⟨b, hb⟩ := hs
-    refine (hf.2 _ hb).trans (Finset.single_le_prod' (fun j mj ↦ ?_) hb)
+    refine (hf.2 _ hb).trans (Finset.single_le_prod (fun j mj ↦ ?_) hb)
     exact one_le_two.trans (hf.2 _ mj)
 
 /-- The sum of three natural numbers is strictly less than their product

@@ -3,13 +3,12 @@ Copyright (c) 2026 Abdullah Uyu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Abdullah Uyu
 -/
+module
 
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import Mathlib.LinearAlgebra.Projectivization.Independence
-import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Projectivization.Independence
+public import LeanPool.Desargues.Basic
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import LeanPool.Desargues.Basic
 
 /-!
 # Projectivizations as projective geometries
@@ -17,6 +16,8 @@ import LeanPool.Desargues.Basic
 Proves that Mathlib projectivizations satisfy the projective-geometry axioms
 for the dependence-based collinearity relation.
 -/
+
+@[expose] public section
 
 open Finset Set Submodule FiniteDimensional Projectivization
 open scoped LinearAlgebra.Projectivization
@@ -277,7 +278,7 @@ by_cases hAC : A = C
       rwa [← rep_comp_2, ← independent_iff, independent_pair_iff_ne]
     have inter_ne :
         span K ({A.rep, C.rep} : Set V) ⊓ span K ({B.rep, D.rep} : Set V) ≠ ⊥ :=
-      l3_inter_ne_bot A.rep B.rep C.rep D.rep P.rep PABcol PCDcol P.rep_nonzero
+      l3_inter_ne_bot A.rep B.rep C.rep D.rep P.rep PABcol PCDcol P.rep_ne_zero
         ac_indep bd_indep
     obtain ⟨q, q_mem, q_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot inter_ne
     rw [Submodule.mem_inf] at q_mem

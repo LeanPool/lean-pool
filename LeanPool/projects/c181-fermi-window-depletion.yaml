@@ -1,0 +1,114 @@
+slug: c181-fermi-window-depletion
+title: Convex geometry of empty and underfilled windows in an ideal Fermi gas
+entry_module: LeanPool.FermiWindowDepletion
+authors:
+- AbPh contributors
+source:
+  title: Convex geometry of empty and underfilled windows in an ideal Fermi gas
+  authors:
+  - Mark Gladden
+  url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000015&version=1
+  github_repo: VanGogh7777/c181-lean
+  commit: bdf023263af9426a0f743451197e8c33e8bbbe1a
+  paper: https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf
+status: verified
+provenance: AI
+provenance_note: Mark Gladden directed the research and supervised the manuscript. The AbPh workflow,
+  DOT, and OpenAI Codex contributed most of the Lean proofs and port.
+branch: mathematical-physics
+main_declarations:
+- C181Broader.fixed_body_hard_hole_and_strict_shape
+- C181Broader.eq16_actual_original_theorem2_with_limits
+- C181Broader.eq14_canonical_profile_unique_for_any_caps
+- C181Broader.cor3_actual_pressure_and_depletion_dual
+- C181Broader.eq21_actual_native_pressure_bm
+- C181Broader.eq21_actual_native_spatial_pressure_bm
+- C181Broader.eq22_actual_canonical_pressure_scale
+- C181Broader.cor3_actual_observed_symmetral_strict
+- C181Broader.cor3_actual_spherical_sea_width_ball_observed
+tags:
+- determinantal-processes
+- convex-geometry
+- spectral-theory
+- mathematical-physics
+summary: C181 Broad v0.7 Pass B2. Fixed-body hard-hole rates, confinement profiles and subtypical count
+  asymptotics, negative-field pressure in both placements, and the two observed comparisons in Corollary
+  3 for an ideal Fermi gas. The selected limits identify the Cartesian-power Fredholm costs with
+  profile moments and the deterministic negative-field pressure with the quantity used by the shape laws.
+main_results:
+- declaration: C181Broader.fixed_body_hard_hole_and_strict_shape
+  informal: In positive dimension for compact convex bodies with nonempty interior, the fixed-body hard-hole
+    rate is positive and symmetric in the spatial and momentum placements. Under the stated ordered
+    determinantal law and measurability of the finite-window counts at every real radius R ≥ 1, the
+    hole probability is positive and its log has the stated R^(d+1) limit. The rates obey translation,
+    positive scaling, inclusion, inverse-transpose covariance, and weak Minkowski comparison in both
+    placements with equality exactly for positive homothetic bodies.
+  source_ref: '[Theorem 1, pp. 2–3](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/CompleteFixedBodyHoleLaw.lean)'
+- declaration: C181Broader.eq16_actual_original_theorem2_with_limits
+  informal: The entire selected Theorem 2 assumes ordered determinantal count laws and
+    almost-everywhere measurable counts at every real radius R ≥ 1. These hypotheses apply to profile existence,
+    convergence, and the moment identities. For compact convex bodies with nonempty interior
+    in positive dimension, the normalized deterministic Fredholm hard-hole cost of each Cartesian
+    power converges to the corresponding moment of that same profile. The profile also gives
+    the exact-count and lower-tail rates for quota sequences k(R)/R^d → x with 0 ≤ x below the
+    mean. Its observed negative-field limit equals the pressure used in the shape and scaling laws.
+  source_ref: '[Theorem 2, Eqs. (13)–(19)](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Selected same-profile convergence theorem](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Eq16ActualOriginalTheorem2WithLimits.lean)
+    · [Original profile theorem](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Eq16ActualOriginalTheorem2.lean)
+    · [Cartesian hard-hole convergence](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Eq14ActualCanonicalAngularHardLimit.lean)'
+- declaration: C181Broader.eq14_canonical_profile_unique_for_any_caps
+  informal: Two bounded antitone right-continuous profiles with equal positive moments and possibly
+    different finite upper support bounds agree pointwise at every nonnegative argument.
+  source_ref: '[Theorem 2, Eq. (14)](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Eq16ActualOriginalTheorem2.lean)'
+- declaration: C181Broader.cor3_actual_pressure_and_depletion_dual
+  informal: For compact convex bodies with nonempty interior in positive dimension, the normalized
+    deterministic negative-field Fredholm pressure converges along real radii to the pressure used
+    in the shape and scaling laws. For every nonnegative field magnitude the limit is the integral
+    of the same profile over the positive depths up to that magnitude. This statement uses the
+    geometric hypotheses alone.
+  source_ref: '[Theorem 2, Eq. (16), and Theorem 3](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Cor3ActualNegativePressure.lean)'
+- declaration: C181Broader.eq21_actual_native_pressure_bm
+  informal: For a fixed compact convex spatial body and two compact convex momentum bodies, each with
+    nonempty interior in positive dimension, the negative-field pressure to the power 1/(d+1) is superadditive
+    under momentum Minkowski addition and addition of positive field magnitudes. The inequality is strict
+    if the momentum bodies are not positive homothetic translates.
+  source_ref: '[Theorem 3, Eq. (21), momentum placement](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Eq21ActualNativePressureBM.lean)'
+- declaration: C181Broader.eq21_actual_native_spatial_pressure_bm
+  informal: With the same dimension and interior assumptions, a fixed momentum body and a pair of spatial
+    bodies give the analogous superadditivity under spatial Minkowski addition and addition of positive
+    field magnitudes. The inequality is strict if the spatial bodies are not positive homothetic translates.
+  source_ref: '[Theorem 3, Eq. (21), spatial placement](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Cor3ActualSpatialPressureBM.lean)'
+- declaration: C181Broader.eq22_actual_canonical_pressure_scale
+  informal: For compact convex bodies with nonempty interior in positive dimension, scaling either body
+    and the nonnegative field magnitude by a positive factor b scales the pressure by b^(d+1).
+  source_ref: '[Theorem 3, Eq. (22)](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Cor3ActualSymmetralPressure.lean)'
+- declaration: C181Broader.cor3_actual_observed_symmetral_strict
+  informal: For compact convex bodies with nonempty interior in positive dimension and a momentum body
+    that has no translate equal to its reflection, its reflection symmetral strictly increases the actual
+    depletion rate at every common absolute quota density x below the original mean, including x = 0.
+    Both ordered determinantal count laws, almost-everywhere measurability of both counts at every real
+    radius R ≥ 1, and convergence of the two quota sequences are assumed. The theorem gives exact-count
+    and lower-tail limits for both experiments at real radii.
+  source_ref: '[Corollary 3, Eq. (24)](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Cor3ActualObservedSymmetral.lean)'
+- declaration: C181Broader.cor3_actual_spherical_sea_width_ball_observed
+  informal: In positive dimension with a spherical momentum body of arbitrary center and positive radius,
+    replacing a compact convex spatial body with nonempty interior by the ball of its mean width gives
+    a weakly higher depletion rate, strictly higher unless the body is a translated ball. The same absolute
+    quota density x is nonnegative and strictly below the original mean, including x = 0. The theorem
+    proves that x also lies strictly below the width-ball mean. Both ordered determinantal laws,
+    almost-everywhere measurability of both counts at every real radius R ≥ 1, and convergence of
+    k(R)/R^d to x are assumed. The comparison and the exact-count and lower-tail limits in both
+    experiments concern this common subtypical quota.
+  source_ref: '[Corollary 3, spherical-sea paragraph](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/paper/c181_broad_v0_7_pass_b2.pdf)
+    · [Pinned Lean source](https://github.com/VanGogh7777/c181-lean/blob/bdf023263af9426a0f743451197e8c33e8bbbe1a/src/C181Broader/Cor3ActualWidthBallObserved.lean)'
+msc:
+- 60G55
+- 52A39
+license: Apache-2.0

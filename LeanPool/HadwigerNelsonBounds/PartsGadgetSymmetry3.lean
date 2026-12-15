@@ -3,10 +3,18 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import LeanPool.HadwigerNelsonBounds.PartsGadgetData
+public import LeanPool.HadwigerNelsonBounds.PartsGadgetData
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Combinatorics.SimpleGraph.Init
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-! Generated central-inversion checks, group 3. -/
+
+@[expose] public section
 
 namespace HadwigerNelsonBounds
 
@@ -28,7 +36,7 @@ lemma partsGadgetNegationTriple57 {pair : Fin 73 × Fin 73}
   change pair ∈ [(50, 62)] at hpair
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hpair
   rcases hpair with rfl
-  all_goals decide
+  decide
 
 lemma partsGadgetTriangleWitnessValid57
     {witness : PartsGadgetTriangleWitnessData}
@@ -38,7 +46,7 @@ lemma partsGadgetTriangleWitnessValid57
   ] at hwitness
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hwitness
   rcases hwitness with rfl
-  all_goals decide
+  decide
 
 lemma partsGadgetNegationNeighbor58 {neighbor : Fin 73}
     (hadj : neighbor ∈ partsGadgetNeighbors 58) :
@@ -415,7 +423,7 @@ lemma partsGadgetNegationTriple69 {pair : Fin 73 × Fin 73}
   change pair ∈ [(59, 66)] at hpair
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hpair
   rcases hpair with rfl
-  all_goals decide
+  decide
 
 lemma partsGadgetTriangleWitnessValid69
     {witness : PartsGadgetTriangleWitnessData}
@@ -425,7 +433,7 @@ lemma partsGadgetTriangleWitnessValid69
   ] at hwitness
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hwitness
   rcases hwitness with rfl
-  all_goals decide
+  decide
 
 lemma partsGadgetNegationNeighbor70 {neighbor : Fin 73}
     (hadj : neighbor ∈ partsGadgetNeighbors 70) :
@@ -507,7 +515,7 @@ lemma partsGadgetNegationTriple72 {pair : Fin 73 × Fin 73}
   change pair ∈ [(62, 66)] at hpair
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hpair
   rcases hpair with rfl
-  all_goals decide
+  decide
 
 lemma partsGadgetTriangleWitnessValid72
     {witness : PartsGadgetTriangleWitnessData}
@@ -517,6 +525,6 @@ lemma partsGadgetTriangleWitnessValid72
   ] at hwitness
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hwitness
   rcases hwitness with rfl
-  all_goals decide
+  decide
 
 end HadwigerNelsonBounds

@@ -3,13 +3,14 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
+module
+
+public import LeanPool.FormalLearningTheory.PureMath.FiniteVCApprox
 import LeanPool.FormalLearningTheory.Complexity.Symmetrization
-import LeanPool.FormalLearningTheory.Complexity.Generalization
-import LeanPool.FormalLearningTheory.PureMath.FiniteVCApprox
-import Mathlib.Probability.ProbabilityMassFunction.Basic
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Map
 
 /-!
 # Finite-Support VC Approximation via Symmetrization
@@ -18,6 +19,8 @@ For finite `H`, we embed into `H ⊕ ℕ` (which is Infinite) and push the Finit
 forward along `Sum.inl`. This forces the growth-function path in the symmetrization
 proof, giving a sample bound depending only on d and ε, not on |H| or |A|.
 -/
+
+@[expose] public section
 
 open Finset MeasureTheory
 noncomputable section
@@ -323,7 +326,8 @@ theorem finite_support_vc_approx
         ne_top_of_le_ne_top (by simp [measure_univ]) (measure_mono (Set.subset_univ _))
       have h1 := MeasureTheory.measure_compl
         (DiscreteMeasurableSpace.forall_measurableSet _) hfin
-      simp_all
+      rw [h1, measure_univ]
+      exact tsub_pos_of_lt hbad_lt_one
     -- Sub-step 2: Witness extraction with all-Sum.inl guarantee
     -- D = PMF.toMeasure (μ.toPMF.map Sum.inl) is supported on range Sum.inl.
     -- So the product measure is supported on {xs | ∀ i, xs i ∈ range Sum.inl}.
@@ -337,7 +341,7 @@ theorem finite_support_vc_approx
       apply hx
       change (μ.toPMF.map Sum.inl) x = 0
       rw [PMF.map_apply]
-      apply ENNReal.tsum_eq_zero.mpr; intro h
+      apply tsum_eq_zero_iff.mpr; intro h
       -- goal: (if x = Sum.inl h then μ.toPMF h else 0) = 0
       split_ifs with heq
       · exact absurd ⟨h, heq.symm⟩ habs
@@ -345,7 +349,7 @@ theorem finite_support_vc_approx
     have hD_inl : D (Set.range Sum.inl)ᶜ = 0 := by
       rw [hD_eq, @PMF.toMeasure_apply_eq_toOuterMeasure X ⊤ p ⟨fun _ => trivial⟩]
       rw [PMF.toOuterMeasure_apply]
-      apply ENNReal.tsum_eq_zero.mpr; intro x
+      apply tsum_eq_zero_iff.mpr; intro x
       by_cases hx : x ∈ (Set.range (Sum.inl : H → X))ᶜ
       · -- x ∉ range Sum.inl, so x ∉ p.support, so p x = 0
         simp only [Set.indicator_apply, hx, ↓reduceIte]
@@ -356,7 +360,7 @@ theorem finite_support_vc_approx
       have hsub : allInlᶜ ⊆ ⋃ i : Fin Tnat, {xs | xs i ∉ Set.range Sum.inl} := by
         intro xs hxs
         simp only [allInl, Set.mem_compl_iff, Set.mem_ofPred_eq, not_forall] at hxs
-        simp_all
+        simpa only [Set.mem_iUnion, Set.mem_ofPred_eq] using hxs
       have hzero : ∀ i : Fin Tnat,
           Measure.pi (fun _ => D) {xs | xs i ∉ Set.range Sum.inl} = 0 := by
         intro i
@@ -371,7 +375,7 @@ theorem finite_support_vc_approx
               MeasureTheory.measure_mono hsub
           _ ≤ ∑' i, Measure.pi (fun _ => D) {xs | xs i ∉ Set.range Sum.inl} :=
               MeasureTheory.measure_iUnion_le _
-          _ = 0 := ENNReal.tsum_eq_zero.mpr hzero
+          _ = 0 := tsum_eq_zero_iff.mpr hzero
       exact le_antisymm hle zero_le
     have hinter_pos : 0 < Measure.pi (fun _ => D) (badᶜ ∩ allInl) := by
       by_contra h; push Not at h
@@ -388,12 +392,13 @@ theorem finite_support_vc_approx
           _ ≤ Measure.pi (fun _ => D) (badᶜ ∩ allInl) +
               Measure.pi (fun _ => D) allInlᶜ :=
               MeasureTheory.measure_union_le _ _
-      simp_all
+      exact (not_le_of_gt hcompl_pos)
+        (by simpa only [h0, hallInl_compl_zero, add_zero] using this)
     -- Extract witness from badᶜ ∩ allInl
     have hne : (badᶜ ∩ allInl).Nonempty := by
       by_contra h
       rw [Set.not_nonempty_iff_eq_empty] at h
-      simp_all
+      exact (ne_of_gt hinter_pos) (by rw [h, measure_empty])
     obtain ⟨xs, hxs_good, hxs_inl⟩ := hne
     -- hxs_good : xs ∈ badᶜ, i.e., xs ∉ bad
     have hxs_not_bad : xs ∉ bad := hxs_good
@@ -419,7 +424,7 @@ theorem finite_support_vc_approx
       congr 1
       apply Finset.sum_congr rfl; intro i _
       simp only [zeroOneLoss, hhs_eq i, extendBool]
-      split_ifs <;> simp_all
+      cases a (hs i) <;> rfl
     rw [htrue_eq] at hdev
     rw [hemp_eq] at hdev
     rw [← boolTestExpectation_empirical_eq_avg hTpos hs a] at hdev

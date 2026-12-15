@@ -3,17 +3,18 @@ Copyright (c) 2026 Judith Ludwig, Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Judith Ludwig, Christian Merten
 -/
-import LeanPool.BruhatTits.Utils.RingHom
+module
+
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.LinearAlgebra.Matrix.Swap
+public import Mathlib.RingTheory.Valuation.Basic
 import LeanPool.BruhatTits.Utils.Subring
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.LinearAlgebra.Matrix.Swap
-import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # LeanPool.BruhatTits.Utils.Matrix
 -/
+
+@[expose] public section
 
 open Module
 
@@ -66,13 +67,14 @@ lemma coeffs_fromBlocks (A : Matrix n n' R) (B : Matrix n m R) (C : Matrix m' n'
     (A.fromBlocks B C D).coeffs =
         A.coeffs ∪ B.coeffs ∪ C.coeffs ∪ D.coeffs := by
   ext a
-  simp only [coeffs]
-  aesop
+  simp only [coeffs, Set.mem_image2, Set.mem_univ, true_and, Sum.exists,
+    fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁, fromBlocks_apply₂₂,
+    Set.mem_union, exists_or, or_assoc, or_left_comm]
 
 lemma coeffs_zero [Zero R] [Nonempty n] [Nonempty m] : (0 : Matrix n m R).coeffs = {0} := by
   classical
   ext a
-  simp only [coeffs, zero_apply, Set.mem_image2, Set.mem_univ, true_and, exists_const,
+  simp only [coeffs, Matrix.zero_apply, Set.mem_image2, Set.mem_univ, true_and, exists_const,
     Set.mem_singleton_iff]
   tauto
 
@@ -116,7 +118,7 @@ omit [Fintype n] in
 @[simp]
 lemma map_transvection (i j : n) (c : R) : (transvection i j c).map f = transvection i j (f c) := by
   ext a b
-  simp only [map_apply, transvection, add_apply, map_add, Matrix.single_apply]
+  simp only [map_apply, transvection, Matrix.add_apply, map_add, Matrix.single_apply]
   split_ifs <;> (by_cases hab : a = b <;> simp [Matrix.one_apply, hab])
 
 lemma map_listProd : (L : List (Matrix n n R)) →
@@ -192,10 +194,9 @@ lemma coeffs_sup_fromBlocks (A : Matrix n n' R) (B : Matrix n m R)
       A.coeffsSup v ⊔ B.coeffsSup v ⊔ C.coeffsSup v ⊔ D.coeffsSup v := by
   classical
   simp only [coeffsSup, ← Finset.sup'_union, coeffs_fromBlocks]
-  congr
+  congr 1
   ext
-  simp
-  tauto
+  simp only [Set.Finite.mem_toFinset, Set.mem_union, Finset.mem_union]
 
 end «Finite»
 
@@ -507,13 +508,13 @@ instance instSMulSubmoduleSubtypeMemSubringForallLeanPool :
     SMul (GL ι K) (Submodule R (ι → K)) where
   smul g M := Submodule.map ((toLin g).val : (ι → K) →ₗ[R] ι → K) M
 
-lemma smul_def (g : GL ι K) (M : Submodule R (ι → K)) :
+lemma smul_submodule_def (g : GL ι K) (M : Submodule R (ι → K)) :
     g • M = Submodule.map (g.val.mulVecLin : (ι → K) →ₗ[R] ι → K) M :=
   rfl
 
 lemma mem_smul (g : GL ι K) (M : Submodule R (ι → K)) (x : ι → K) :
     x ∈ g • M ↔ ∃ y ∈ M, g.val *ᵥ y = x := by
-  rw [smul_def]
+  rw [smul_submodule_def]
   simp
 
 open Pointwise in
@@ -530,10 +531,10 @@ lemma diagonal_smul (f : ι → Kˣ) (M : Submodule R (ι → K)) (hf : ∀ i j,
 instance instMulActionSubmoduleSubtypeMemSubringForallLeanPool :
     MulAction (GL ι K) (Submodule R (ι → K)) where
   one_smul M := by
-    rw [smul_def]
+    rw [smul_submodule_def]
     simp_all
   mul_smul g h M := by
-    simp_rw [smul_def]
+    simp_rw [smul_submodule_def]
     ext
     simp
 

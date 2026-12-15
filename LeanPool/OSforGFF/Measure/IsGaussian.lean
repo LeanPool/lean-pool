@@ -3,10 +3,13 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
+public import LeanPool.OSforGFF.Measure.Construct
 import LeanPool.OSforGFF.OS.OS0Analyticity
 import LeanPool.OSforGFF.Schwinger.GaussianMoments
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Gaussianity Verification
@@ -26,6 +29,8 @@ interchange, not because of OS0-specific infrastructure.
 - `gff_two_point_equals_covarianceℂ_free`: S₂(f,g) = freeCovarianceℂ(f,g)
 - `isGaussianGJ_gaussianFreeField_free`: the free GFF is Gaussian
 -/
+
+@[expose] public section
 
 open MeasureTheory Complex QFT
 
@@ -58,7 +63,7 @@ The proofs use OS0's derivative interchange machinery:
 /-- Bilinearity expansion of Q(tf+sg, tf+sg).
     Q(tf+sg, tf+sg) = t²Q(f,f) + 2ts Q(f,g) + s²Q(g,g)
 -/
-lemma freeCovarianceFormR_bilinear_expand (f g : TestFunction) (t s : ℝ) :
+lemma freeCovarianceFormR_bilinear_expand (f g : OSforGFF.TestFunction) (t s : ℝ) :
     freeCovarianceFormR m (t • f + s • g) (t • f + s • g) =
       t^2 * freeCovarianceFormR m f f + 2 * t * s * freeCovarianceFormR m f g +
       s^2 * freeCovarianceFormR m g g := by
@@ -68,13 +73,13 @@ lemma freeCovarianceFormR_bilinear_expand (f g : TestFunction) (t s : ℝ) :
   ring
 
 /-- The Gaussian CF formula for two test functions. -/
-lemma gff_cf_two_testfunctions (f g : TestFunction) (t s : ℝ) :
+lemma gff_cf_two_testfunctions (f g : OSforGFF.TestFunction) (t s : ℝ) :
     GJGeneratingFunctional (gaussianFreeFieldFree m) (t • f + s • g) =
       Complex.exp (-(1/2 : ℂ) * (t^2 * freeCovarianceFormR m f f +
         2 * t * s * freeCovarianceFormR m f g + s^2 * freeCovarianceFormR m g g)) := by
   have h := gff_real_characteristic m (t • f + s • g)
   rw [freeCovarianceFormR_bilinear_expand] at h
-  simp_all
+  simp_all only [one_div, ofReal_add, ofReal_mul, ofReal_pow, ofReal_ofNat, neg_mul]
 
 /-! ## OS0-Based Derivative Machinery
 
@@ -82,13 +87,14 @@ The following lemmas use OS0's analyticity to compute mixed derivatives.
 -/
 
 /-- OS0 specialized to two test functions gives analyticity of Z[tf + sg] in (t,s) ∈ ℂ² -/
-lemma gff_two_param_analytic (f g : TestFunction) :
+lemma gff_two_param_analytic (f g : OSforGFF.TestFunction) :
     AnalyticOn ℂ (fun z : Fin 2 → ℂ =>
       GJGeneratingFunctionalℂ (gaussianFreeFieldFree m) (z 0 • toComplex f + z 1 • toComplex g))
       Set.univ := by
   -- Direct application of gaussianFreeField_satisfies_OS0 with n=2, J = ![toComplex f, toComplex g]
   have h := gaussianFreeField_satisfies_OS0 m 2 ![toComplex f, toComplex g]
-  simp_all
+  simp_all only [muGFF, Fin.sum_univ_two, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_fin_one, analyticOn_univ]
 
 /-! ## OS0-Based Complex Extension via Identity Theorem
 
@@ -105,7 +111,7 @@ This eliminates the need for `twoD_line_from_realCF` from MinlosAnalytic.
     For z₀ ↦ Z[z₀•f + t•g] where t is a fixed complex number.
     Derived from OS0 by composition with linear embedding z₀ ↦ ![z₀, t].
 -/
-lemma gff_slice_analytic_z0 (f g : TestFunction) (t : ℂ) :
+lemma gff_slice_analytic_z0 (f g : OSforGFF.TestFunction) (t : ℂ) :
     AnalyticOnNhd ℂ (fun z₀ : ℂ =>
       GJGeneratingFunctionalℂ (gaussianFreeFieldFree m) (z₀ • toComplex f + t • toComplex g))
       Set.univ := by
@@ -132,7 +138,7 @@ lemma gff_slice_analytic_z0 (f g : TestFunction) (t : ℂ) :
   exact analyticOn_univ.mp hcomp
 
 /-- Derived from gff_slice_analytic_z0 by swapping f ↔ g and using add_comm. -/
-lemma gff_slice_analytic_z1 (f g : TestFunction) (z₀ : ℂ) :
+lemma gff_slice_analytic_z1 (f g : OSforGFF.TestFunction) (z₀ : ℂ) :
     AnalyticOnNhd ℂ (fun z₁ : ℂ =>
       GJGeneratingFunctionalℂ (gaussianFreeFieldFree m) (z₀ • toComplex f + z₁ • toComplex g))
       Set.univ := by
@@ -142,7 +148,7 @@ lemma gff_slice_analytic_z1 (f g : TestFunction) (z₀ : ℂ) :
 
 omit [Fact (0 < m)] in
 /-- Slice of Gaussian RHS is analytic (exp of polynomial). -/
-lemma gaussian_rhs_slice_analytic_z0 (f g : TestFunction) (t : ℂ) :
+lemma gaussian_rhs_slice_analytic_z0 (f g : OSforGFF.TestFunction) (t : ℂ) :
     AnalyticOnNhd ℂ (fun z₀ : ℂ =>
       Complex.exp (-(1/2 : ℂ) * (z₀^2 * freeCovarianceFormR m f f +
         2 * z₀ * t * freeCovarianceFormR m f g + t^2 * freeCovarianceFormR m g g)))
@@ -166,7 +172,7 @@ lemma gaussian_rhs_slice_analytic_z0 (f g : TestFunction) (t : ℂ) :
 
 omit [Fact (0 < m)] in
 /-- Slice of Gaussian RHS is analytic in the second variable. -/
-lemma gaussian_rhs_slice_analytic_z1 (f g : TestFunction) (z₀ : ℂ) :
+lemma gaussian_rhs_slice_analytic_z1 (f g : OSforGFF.TestFunction) (z₀ : ℂ) :
     AnalyticOnNhd ℂ (fun z₁ : ℂ =>
       Complex.exp (-(1/2 : ℂ) * (z₀^2 * freeCovarianceFormR m f f +
         2 * z₀ * z₁ * freeCovarianceFormR m f g + z₁^2 * freeCovarianceFormR m g g)))
@@ -204,17 +210,17 @@ private lemma eq_of_analytic_agree_on_reals {F G : ℂ → ℂ}
     have h_mem_V : ((ε / 2 : ℝ) : ℂ) ∈ V := hε_ball (by
       simp only [Metric.mem_ball, Complex.dist_eq, sub_zero, Complex.norm_real]
       rw [Real.norm_eq_abs, abs_of_pos h_half_pos]
-      linarith)
+      linarith only [hε_pos])
     have h_ne : ((ε / 2 : ℝ) : ℂ) ≠ 0 := by
       simp only [ne_eq, Complex.ofReal_eq_zero]
-      linarith
+      linarith only [hε_pos]
     exact hV_sub ⟨h_mem_V, h_ne⟩ (h_agree (ε / 2))
   exact congrFun h_eq z
 
 /-- The GFF CF and Gaussian formula agree on ℝ².
     This follows from gff_cf_two_testfunctions by converting between types.
 -/
-lemma gff_cf_agrees_on_reals_OS0 (f g : TestFunction) (t s : ℝ) :
+lemma gff_cf_agrees_on_reals_OS0 (f g : OSforGFF.TestFunction) (t s : ℝ) :
     GJGeneratingFunctionalℂ (gaussianFreeFieldFree m) ((t : ℂ) • toComplex f + (s : ℂ) • toComplex
       g) =
       Complex.exp (-(1/2 : ℂ) * ((t : ℂ)^2 * freeCovarianceFormR m f f +
@@ -225,7 +231,7 @@ lemma gff_cf_agrees_on_reals_OS0 (f g : TestFunction) (t s : ℝ) :
   -- First note: t • f + s • g is real, so toComplex (t • f + s • g) = t • toComplex f + s •
   -- toComplex g
   have h_eq_test : (t : ℂ) • toComplex f + (s : ℂ) • toComplex g = toComplex (t • f + s • g) := by
-    simp_all
+    simp_all only [one_div, neg_mul, coe_smul, toComplex_add, toComplex_smul]
   rw [h_eq_test]
   -- GJGeneratingFunctionalℂ on a real test function equals GJGeneratingFunctional
   rw [GJGeneratingFunctionalℂ_toComplex, h]
@@ -271,7 +277,7 @@ theorem gff_complex_characteristic_OS0 :
   -- Step 5: Simplify LHS
   have h_LHS : GJGeneratingFunctionalℂ (gaussianFreeFieldFree m) J = F 1 Complex.I := by
     simp only [F, hJ]
-    simp_all
+    simp_all only [implies_true, one_smul]
   -- Step 6: Simplify RHS using Qc formula
   have h_RHS : Complex.exp (-(1/2 : ℂ) * freeCovarianceℂBilinear m J J) = G 1 Complex.I := by
     simp only [G]
@@ -330,7 +336,7 @@ This avoids all derivative calculus!
          = ¼(Q(f+g,f+g) - Q(f-g,f-g))
          = Q(f,g) by bilinearity
 -/
-theorem schwinger_eq_covariance_real (f g : TestFunction) :
+theorem schwinger_eq_covariance_real (f g : OSforGFF.TestFunction) :
     ∫ ω, (ω f) * (ω g) ∂(gaussianFreeFieldFree m).toMeasure =
       freeCovarianceFormR m f g := by
   -- Use polarization identity: XY = ¼((X+Y)² - (X-Y)²)
@@ -387,7 +393,7 @@ theorem schwinger_eq_covariance_real (f g : TestFunction) :
 /-- For real test functions embedded into complex, the Schwinger 2-point function
     equals the complex covariance.
 -/
-lemma schwinger_eq_covarianceℂ_on_reals (f g : TestFunction) :
+lemma schwinger_eq_covarianceℂ_on_reals (f g : OSforGFF.TestFunction) :
     SchwingerFunctionℂ₂ (gaussianFreeFieldFree m) (toComplex f) (toComplex g) =
       freeCovarianceℂBilinear m (toComplex f) (toComplex g) := by
   -- Use distributionPairingℂ_real_toComplex to reduce to real pairings

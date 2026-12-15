@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Strengthened V0 Bounded Arithmetic Interfaces
+  description: Formalizes first-order and two-sorted bounded-arithmetic model infrastructure,
+    including arithmetic model laws and string-addition laws for strengthened bundled
+    V0-style interfaces with propositional induction, order, cancellation, decidability,
+    and algebraic laws assumed as fields rather than derived from a separate raw V0
+    class.
+  authors:
+  - ruplet
+  license: MIT
+classification:
+  msc2020:
+  - 03F30
+  - 03D15
+sources:
+- title: Logical Foundations of Proof Complexity
+  id: https://doi.org/10.1017/CBO9780511676277
+  relationship: formalizes
+  authors:
+  - Stephen Cook
+  - Phuong Nguyen
+related_formalizations:
+- name: ruplet/formalization-of-bounded-arithmetic
+  id: https://github.com/ruplet/formalization-of-bounded-arithmetic
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: V0Model.ind_strengthened_v0
+  - declaration: str_add_assoc_strengthened_v0
+  - declaration: IOPENModel.add_assoc
+  - declaration: IOPENModel.add_comm
+  - declaration: IDelta0Model.pred_exists
+  - declaration: IDelta0Model.mul_cancel_right
+  - declaration: V0Model.xind
+  - declaration: str_add_comm_strengthened_v0
+  - declaration: str_succ_assoc_strengthened_v0
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

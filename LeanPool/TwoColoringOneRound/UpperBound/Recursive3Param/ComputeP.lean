@@ -3,10 +3,10 @@ Copyright (c) 2026 Jukka Suomela. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jukka Suomela
 -/
+module
 
-import LeanPool.TwoColoringOneRound.UpperBound.Recursive3Param.Basic
-import Mathlib.MeasureTheory.Integral.Marginal
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import LeanPool.TwoColoringOneRound.UpperBound.Recursive3Param.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 Computation of `ClassicalAlgorithm.p` for `recursive3ParamAlg`.
@@ -15,6 +15,8 @@ This file will prove that the 3-parameter recursive cutoff algorithm from
 `Distributed2Coloring/UpperBound/Recursive3Param.lean` satisfies
 `ClassicalAlgorithm.p recursive3ParamAlg < 24118/100000`.
 -/
+
+@[expose] public section
 
 namespace Distributed2Coloring
 
@@ -32,7 +34,7 @@ noncomputable def μ4 (i : Fin 4) : Measure Rand :=
   if i = i then (volume : Measure Rand) else (volume : Measure Rand)
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev E : Set (Samples 4) := ClassicalAlgorithm.pEvent recursive3ParamAlg
+noncomputable abbrev E : Set (Samples 4) := ClassicalAlgorithm.pEvent recursive3ParamAlg
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def pInd : Samples 4 → ℝ≥0∞ :=

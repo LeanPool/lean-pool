@@ -3,9 +3,10 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Exercise122
-import LeanPool.DomainTheory.Neighborhood.FunctionSpace
+public import LeanPool.DomainTheory.Neighborhood.Exercise122
+public import LeanPool.DomainTheory.Neighborhood.FunctionSpace
 
 /-!
 # Exercise 3.25 (Scott 1981, PRG-19, §3) — the open sets of `|𝒟|` form a domain
@@ -39,6 +40,8 @@ the round trip
 recovered from its
 basic neighbourhoods.
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood.Exercise325
 
@@ -108,7 +111,7 @@ theorem mapOfOpen_rel_empty (U : Set V.Element) (X : Set α) :
     rcases h with h | ⟨_, h⟩
     · exact absurd h Set.empty_ne_univ
     · exact h
-  · simp_all
+  · simp_all only [and_self, or_true, implies_true]
 
 /-! ### From an approximable map `𝒟 → 𝒪` to an open set. -/
 

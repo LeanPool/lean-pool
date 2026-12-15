@@ -3,9 +3,12 @@ Copyright (c) 2026 YnirPaz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: YnirPaz
 -/
+module
 
+public import LeanPool.PCFTheory.Background.Topology
+public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 import LeanPool.PCFTheory.Background.Cofinality
-import LeanPool.PCFTheory.Background.Topology
+import LeanPool.PCFTheory.Background.Ordinal
 
 /-!
 # Club and stationary sets
@@ -23,6 +26,8 @@ This file sets up the basic theory of clubs (closed and unbounded sets) and stat
 
 * `isClub_sInter`: The intersection of fewer than `o.cof` clubs in `o` is a club in `o`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -138,7 +143,7 @@ theorem exists_above_of_lt_cof {p : Ordinal} (h : p < o) (hSemp : Nonempty S)
   use q', lift_lt.mp (hq' ▸ qlto)
   have fltq : ∀ U, f U < q := fun U ↦ by
     convert lt_of_le_of_lt (le_ciSup (by apply bddAbove_of_small) U) (qdef ▸ lt_add_one (iSup f))
-  constructor <;> try constructor
+  constructor
   · rcases hSemp with ⟨U, hU⟩
     have pltf : lift.{u + 1, u} p < f ⟨U, hU⟩ :=
       lift_lt.mpr (mem_of_mem_inter_right (infMem ⟨U, hU⟩)).1
@@ -224,7 +229,6 @@ theorem isAccPt_iSup_of_between {δ : Ordinal.{u}} (C : Set Ordinal) (δLim : Is
     use ⟨1, one_lt_of_isSuccLimit δLim⟩
     refine lt_of_le_of_lt (bot_le (a := s ⟨0, δLim.bot_lt⟩)) ?_
     convert sInc ⟨0, δLim.bot_lt⟩
-    apply Subtype.ext
     rw [coe_succ_Iio δLim.isSuccPrelimit]
     exact (zero_add (1 : Ordinal)).symm
   intro p hp
@@ -311,7 +315,8 @@ theorem inter {Ϟ : Ordinal.{u}} (hCof : ℵ₀ < Ϟ.cof) {C D : Set Ordinal}
     · have hne : C ∉ ({D} : Set (Set Ordinal)) := by simp [h]
       rw [show ({C, D} : Set (Set Ordinal)) = insert C {D} from rfl,
         Cardinal.mk_insert hne, mk_singleton]
-      rw [show ((1 : Cardinal.{u + 1}) + 1) = Cardinal.lift.{u + 1, u} 2 by simp; norm_num,
+      rw [show ((1 : Cardinal.{u + 1}) + 1) = Cardinal.lift.{u + 1, u} 2 by
+          simp [one_add_one_eq_two],
         Cardinal.lift_lt]
       exact two_lt_aleph0.trans hCof
 
@@ -321,7 +326,7 @@ theorem iInter_Iio {Ϟ o : Ordinal.{u}} {p : Iio o} {f : Iio p → Set Ordinal}
   by_cases h : 0 < p.1
   · have : Nonempty (Iio p) := ⟨⟨0, h.trans p.2⟩, h⟩
     apply IsClub.iInter_lift hϞ hf
-    · rwa [mk_Iio_subtype, Cardinal.mk_Iio_ordinal, Cardinal.lift_lift, Cardinal.lift_lt]
+    · rwa [mk_Iio_subtype, Ordinal.cardinalMk_Iio, Cardinal.lift_lift, Cardinal.lift_lt]
   · have hp0 : p.1 = 0 := (eq_zero_or_pos p.1).resolve_right h
     have : IsEmpty (Iio p) := isEmpty_iff.mpr fun ⟨x, h'⟩ ↦ by
       have h'' : x.1 < p.1 := h'

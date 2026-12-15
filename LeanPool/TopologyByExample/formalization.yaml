@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Separation, connectedness and covering profiles
+  description: For thirty specified properties of general topology, gives a table
+    of 1,448 distinct profiles with explicit witnesses and an exhaustive table of
+    1,467 candidates. Proves the resulting bounds on the number of realizable profiles
+    and verifies a classifier that distinguishes witnessed profiles, exclusions, and
+    remaining candidates.
+  authors:
+  - David R. MacIver
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 54D10
+  - 54D05
+  - 54D20
+sources:
+- title: 'Topology by Example, Volume 1: Separation, Connectedness, and Covering'
+  id: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: drmaciver/topology-by-example
+  id: https://github.com/drmaciver/topology-by-example/tree/72065e6d02c765ed94c0bce1effede6a90f106a8/monographs/01-separation-connectedness-covering
+  relationship: adapts
+  note: 'Source revision recorded on import: 72065e6d02c765ed94c0bce1effede6a90f106a8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
+  - declaration: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
+automation:
+  methods:
+  - method: agent
+  notes: >-
+    The upstream module headers identify Claude, Codex, and Gemini as proof and generator
+    authors working under the direction of David R. MacIver.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

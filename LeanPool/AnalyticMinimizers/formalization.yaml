@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Analytic regularity of scalar energy minimizers
+  description: For analytic scalar gradient energies with uniformly positive and bounded
+    Hessian, proves that local Sobolev minimizers have analytic representatives satisfying
+    the Euler–Lagrange equation. For a bounded open domain and any H¹ boundary datum,
+    proves existence of a minimizer with that datum and an analytic representative
+    in the interior. The development includes Sobolev approximation and extension,
+    elliptic Hölder and smooth regularity, and estimates for analytic elliptic systems.
+  authors:
+  - Robert Joseph George
+  - Changhe Yang
+  - Peicong Song
+  - Thomas Y. Hou
+  - Anima Anandkumar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35B65
+  - 35J20
+  - 49N60
+sources:
+- title: PDEAtlas, Analytic local minimizers of analytic uniformly convex gradient
+    energies
+  id: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/CalculusOfVariations/LocalMinimizer/Analytic.lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: lean-dojo/PDEAtlas
+  id: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
+  relationship: adapts
+  note: 'Source revision recorded on import: 69b65dd04186182aa355898ce14a82f2ba3a8834.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PDE.CalculusOfVariations.exists_analytic_of_isLocalMinimizerOn
+  - declaration: PDE.CalculusOfVariations.exists_analytic_minimizer_prescribed_boundary
+automation:
+  methods:
+  - method: agent
+  notes: The upstream authors chose the statements, definitions, and sources, and
+    checked the claims. AI coding agents wrote and repaired Lean proofs and documentation.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Lafont's interaction combinators
+  description: Formalizes interaction nets, reduction modulo wire substitutions, strong
+    confluence, and Lafont's construction of a strict translation from any well-formed
+    interaction system over a finite signature into the three interaction combinators.
+  authors:
+  - Lorenzo Battistela
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q42
+  - 03B70
+sources:
+- title: Interaction Combinators
+  id: https://doi.org/10.1006/inco.1997.2643
+  relationship: formalizes
+  authors:
+  - Yves Lafont
+related_formalizations:
+- name: Lorenzobattistela/interaction-combinators-lean
+  id: https://github.com/Lorenzobattistela/interaction-combinators-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 7400551e918781e674808e0040172118028d2968.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: INet.Comb.universal
+  - declaration: INet.Comb.universal_strict
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

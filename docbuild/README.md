@@ -1,0 +1,102 @@
+# Daily documentation
+
+API documentation and exposition publish through
+[Daily documentation](../.github/workflows/docs-publish.yml), which runs only when
+it is dispatched. A timer on the automation VM (`lean-pool-documentation.timer`)
+dispatches it **daily at 18:15 America/Los_Angeles**. The workflow has no schedule
+of its own, because GitHub starts this repository's scheduled workflows many hours
+late (20 hours on December 2, 2026).
+Maintainers can also dispatch that workflow manually. Publication never runs on a
+PR, merge group or ordinary push. The independent `Documentation preflight`
+check still validates workspace compatibility and generated indexes.
+
+A missed dispatch creates no workflow run, so it does not show under Actions. It
+shows in three places: `lean-pool-documentation.service` is in the failed state on
+the VM (after six attempts), the newest
+[Daily documentation run](https://github.com/LeanPool/lean-pool/actions/workflows/docs-publish.yml)
+is more than a day old, and [`/SOURCE_SHA`](https://leanpool.github.io/lean-pool/SOURCE_SHA)
+names an old commit. To recover, dispatch the workflow on `main` from that Actions
+page or with `gh workflow run docs-publish.yml --ref main`.
+
+Each run uses one fixed Git revision. The previously published site stays online
+until API documentation and exposition both pass validation. `/SOURCE_SHA` and
+`/deployments/<commit>.txt` identify the published revision. A manual dispatch
+on another branch produces build artifacts but cannot publish Pages.
+
+## Incremental analysis
+
+The pinned doc-gen fork implements interproject linking from upstream
+[PR396](https://github.com/leanprover/doc-gen4/pull/396). Only `LeanPool` modules
+receive full analysis and HTML pages. Mathlib and Lean references link to hosted
+Mathlib documentation; Tau Ceti references link to its own documentation. These
+sites may describe a different dependency revision, so declaration links use
+their name resolver. Toolchain upgrades must select a compatible doc-gen revision
+as well as updating the nested manifest.
+
+The runtime discovers every local module directly. It never modifies the empty
+production `LeanPool.lean` or loads an import-all Lean environment. After local
+analysis, it records external names from dependency environments and renders all
+local module records directly from the database.
+
+Eight sequential analysis stages each allow 210 minutes, including any
+compilation, and are skipped once analysis is complete. A stage analyzes about
+15,000 modules, so a restart of every project fits in one run up to about
+120,000 modules; beyond that the run fails with its progress saved and the next
+run resumes it. They restore the newest checkpoint compatible
+with the toolchain, dependency and doc-gen pins. Lake first brings the compiled
+pool and doc-gen's prerequisites up to date. Each module is then analyzed by its
+own doc-gen process, four at a time, one project after another. doc-gen's
+`docInfo` Lake facet is not used: Lake does not bound the analyzers it starts at
+once, and every invocation reloads the pool's import graph.
+
+The checkpoint records each completed project with a fingerprint of its sources
+and Lake's content hashes of its compiled modules, including modules it imports
+from other projects (read from Lake's per-module import inventories). For an
+unfinished project it records the modules already analyzed. Unchanged projects
+are not analyzed again, so a merge re-analyzes only the projects it touched and
+their importers, and a pool option change re-analyzes only projects whose
+compiled modules changed. Changes to the toolchain, dependency pins, doc-gen or
+linking policy restart every project. Modules deleted from the pool are removed
+from the database before analysis.
+
+doc-gen replaces a module's records in one SQLite transaction, so an interrupted
+analysis leaves that module's previous records and the database needs no
+rollback. A stage withdraws the saved progress record before it prepares or
+analyzes anything and rewrites it without the changed projects, so a failed
+stage cannot leave an old completion record beside newer records. When its
+allowance ends, it starts no further analyses and saves what finished. An analysis error, or one analysis running for 30 minutes, fails
+the stage, which then saves no checkpoint. Every saved database passes SQLite
+integrity and WAL checks. Checkpoint keys include the run, attempt and stage;
+cache maintenance retains the latest saved main checkpoint.
+
+If all eight allowances are used, the run reports failure and leaves the site
+unchanged. The next daily or manually dispatched run resumes saved progress.
+Repeated no-progress failures require diagnosis rather than repeated retries.
+
+`docs-retry.yml` re-runs the failed jobs of a run on `main` once, because most
+failures so far were GitHub errors that passed on a second attempt. A run whose
+second attempt fails stays failed.
+
+HTML rendering has its own job budget. It compiles the pool the same way first
+and requires complete analysis for the same snapshot. Validation requires a page for every local module, rejects
+accidentally rendered dependency trees and verifies the source marker when the
+two sites are assembled. Announcement jobs continue to defer projects whose
+published documentation is unavailable.
+
+## Local commands
+
+From the repository root, after fetching the compiled Lean artifacts:
+
+```bash
+export DOCGEN_LOCAL_MODULE_ROOTS=LeanPool
+export DOCGEN_DEPS_DOCS_URL=https://leanprover-community.github.io/mathlib4_docs
+export DOCGEN_DEPS_DOCS_URLS=TauCeti=https://taucetiproject.github.io/TauCeti/docs
+PYTHONPATH=python python3 -m lean_pool.documentation prepare
+PYTHONPATH=python python3 -m lean_pool.documentation batch --seconds 5400
+PYTHONPATH=python python3 -m lean_pool.documentation render
+```
+
+Repeat `batch` until complete before running `render`. Preserve the whole
+`docbuild/.lake/build` tree together: the progress file describes the SQLite
+database beside it. Workflow artifacts retain analysis progress for diagnosis;
+GitHub Actions reports publishing failures separately from PR validation.

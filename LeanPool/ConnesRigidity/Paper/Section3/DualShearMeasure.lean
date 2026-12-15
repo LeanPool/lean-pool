@@ -10,11 +10,15 @@ splits the actual compact dual into its two kernel summands, applies the
 fiber-translation theorem to the product Haar measure, and transports the
 result back to Zhou's coordinates. Paper: §3.
 -/
-import LeanPool.ConnesRigidity.Paper.Section3.DualTopology
+module
+
+public import LeanPool.ConnesRigidity.Paper.Section3.DualTopology
 
 /-!
 The dual shear measure component of the Connes rigidity formalization.
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace PaperDualShearMeasure
@@ -446,8 +450,7 @@ theorem characterProductHaar_map :
       characterProductHomeomorph.continuous
       characterProductHomeomorph.symm.continuous
   have _ : IsProbabilityMeasure (Measure.map characterProductEquiv μ) :=
-    μ.isProbabilityMeasure_map
-      characterProductHomeomorph.continuous.measurable.aemeasurable
+    inferInstance
   rw [NormalizedHaar.productHaar_eq_normalizedAddHaar]
   exact NormalizedHaar.normalizedAddHaar_unique _
     (Measure.map characterProductEquiv μ)
@@ -521,8 +524,7 @@ theorem coordinateHaar_map :
       coordinateProductHomeomorph.continuous
       coordinateProductHomeomorph.symm.continuous
   have _ : IsProbabilityMeasure (Measure.map coordinateProductEquiv μ) :=
-    μ.isProbabilityMeasure_map
-      coordinateProductHomeomorph.continuous.measurable.aemeasurable
+    inferInstance
   rw [NormalizedHaar.productHaar_eq_normalizedAddHaar]
   exact NormalizedHaar.normalizedAddHaar_unique _
     (Measure.map coordinateProductEquiv μ)

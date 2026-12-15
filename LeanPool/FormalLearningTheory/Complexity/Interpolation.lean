@@ -3,7 +3,12 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import LeanPool.FormalLearningTheory.Complexity.BorelAnalyticBridge
+module
+
+public import LeanPool.FormalLearningTheory.Complexity.BorelAnalyticBridge
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # Interpolation of Concept Classes — Measurability Descent
@@ -30,6 +35,8 @@ not stay at the Borel level.
 - Krapp & Wirth (2024, arXiv:2410.10243)
 - BorelAnalyticBridge.lean (this kernel)
 -/
+
+@[expose] public section
 
 universe u
 
@@ -237,10 +244,3 @@ theorem interpClass_wellBehaved_of_routerCode
   let := R.instMeasΡ
   let := R.instStdΡ
   exact patch_borel_param_wellBehavedVCMeasTarget e₁ e₂ R.eval he₁ he₂ R.eval_meas
-
-/-! ## Open Question Definition -/
-
-/-- Whether there exists a BorelRouterCode for X — i.e., whether every measurable
-    region can be encoded by a Borel-parameterized router. -/
-def HasFullInterpolationRouterCode (X : Type u) [MeasurableSpace X] : Prop :=
-  Nonempty (BorelRouterCode X)

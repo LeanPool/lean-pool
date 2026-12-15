@@ -3,8 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
-import LeanPool.ClassificationOfSurfaces.Moise.ThinKiteMove
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.FreeTriangle
+public import LeanPool.ClassificationOfSurfaces.Moise.ThinKiteMove
 
 /-!
 # The supported move at a free triangle
@@ -12,6 +14,8 @@ import LeanPool.ClassificationOfSurfaces.Moise.ThinKiteMove
 This file transports the normalized thin-kite move to an arbitrary plane triangle.  Compactness
 supplies the small positive thickness required by the relative polygonal Schoenflies theorem.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -41,7 +45,7 @@ noncomputable def transportedThinKiteHomeomorph (e : Plane ≃ᵃ[ℝ] Plane)
     ((thinKiteAmbientHomeomorph δ hδ).trans (affineEquivHomeomorph e))
 
 /-- The `transportedThinKitePatch` declaration. -/
-def transportedThinKitePatch (e : Plane ≃ᵃ[ℝ] Plane) (δ : ℝ) : Set Plane :=
+noncomputable def transportedThinKitePatch (e : Plane ≃ᵃ[ℝ] Plane) (δ : ℝ) : Set Plane :=
   e '' thinKitePatch δ
 
 theorem transportedThinKiteHomeomorph_eqOn_compl (e : Plane ≃ᵃ[ℝ] Plane)
@@ -70,7 +74,10 @@ theorem transportedThinKiteHomeomorph_image_baseSegment (e : Plane ≃ᵃ[ℝ] P
   rw [hsegment, hsegment, hsegment, ← Set.image_union,
     ← thinKiteAmbientHomeomorph_image_baseSegment δ hδ]
   ext p
-  simp [transportedThinKiteHomeomorph, Set.mem_image]
+  simp only [transportedThinKiteHomeomorph, Homeomorph.trans_apply,
+    affineEquivHomeomorph_symm_apply,
+    affineEquivHomeomorph_apply, Set.mem_image,
+    exists_exists_and_eq_and, AffineEquiv.symm_apply_apply]
 
 /-- A sufficiently thin transported kite lies in every open neighborhood of its limiting
 triangle. -/
@@ -176,8 +183,10 @@ theorem triangleEdges_eq_orderedEdges (T : M.Triangle) :
   constructor
   · rintro ⟨hesub, hecard⟩
     obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hecard
-    have ha := hesub (by simp : a ∈ ({a, b} : Finset M.Vertex))
-    have hb := hesub (by simp : b ∈ ({a, b} : Finset M.Vertex))
+    have ha := hesub (by simp only [Finset.mem_insert, Finset.mem_singleton,
+      true_or] : a ∈ ({a, b} : Finset M.Vertex))
+    have hb := hesub (by simp only [Finset.mem_insert, Finset.mem_singleton,
+      or_true] : b ∈ ({a, b} : Finset M.Vertex))
     simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
     rcases ha with ha | ha | ha <;> rcases hb with hb | hb | hb <;>
       subst a <;> subst b <;> simp_all [Finset.pair_comm]
@@ -315,7 +324,9 @@ theorem image_freeTriangleBaseEdge (T : M.Triangle) (k : Fin 3) :
   rw [freeTriangleBaseEdge, hindices]
   rw [Finset.image_insert, Finset.image_singleton]
   ext p
-  simp [freeTriangleOrder, eq_comm]
+  simp only [Fin.isValue, Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq,
+    Set.image_singleton,
+    Set.mem_insert_iff, Set.mem_singleton_iff, freeTriangleOrder]
 
 theorem freeTriangleBaseEdge_eq_orderedPair (T : M.Triangle) (k : Fin 3) :
     M.freeTriangleBaseEdge T k =
@@ -338,7 +349,10 @@ theorem freeTriangleApexEdge0_carrier (T : M.Triangle) (k : Fin 3) :
   rw [show M.position '' (M.freeTriangleApexEdge0 T k : Set M.Vertex) =
     {M.freeTriangleOrder T k 0, M.freeTriangleOrder T k 2} by
       ext p
-      simp [freeTriangleApexEdge0, freeTriangleOrder, eq_comm]]
+      simp only [freeTriangleApexEdge0, Fin.isValue, Equiv.swap_apply_left, Finset.coe_insert,
+        Finset.coe_singleton,
+    Set.image_insert_eq, Set.image_singleton, Set.mem_insert_iff,
+        Set.mem_singleton_iff, freeTriangleOrder]]
   exact convexHull_pair _ _
 
 theorem freeTriangleApexEdge1_carrier (T : M.Triangle) (k : Fin 3) :
@@ -347,7 +361,10 @@ theorem freeTriangleApexEdge1_carrier (T : M.Triangle) (k : Fin 3) :
   rw [show M.position '' (M.freeTriangleApexEdge1 T k : Set M.Vertex) =
     {M.freeTriangleOrder T k 1, M.freeTriangleOrder T k 2} by
       ext p
-      simp [freeTriangleApexEdge1, freeTriangleOrder, eq_comm]]
+      simp only [freeTriangleApexEdge1, Fin.isValue, Equiv.swap_apply_left, Finset.coe_insert,
+        Finset.coe_singleton,
+    Set.image_insert_eq, Set.image_singleton, Set.mem_insert_iff,
+        Set.mem_singleton_iff, freeTriangleOrder]]
   exact convexHull_pair _ _
 
 theorem triangleEdges_eq_freeTriangleEdges (T : M.Triangle) (k : Fin 3) :
@@ -412,7 +429,7 @@ theorem frontier_triangleCarrier_subset_freeTriangleEdges (T : M.Triangle) (k : 
       convexHull ℝ (M.position '' (({a, b} : Finset M.Vertex) : Set M.Vertex)) =
         segment ℝ (M.position a) (M.position b) := by
     rw [show M.position '' (({a, b} : Finset M.Vertex) : Set M.Vertex) =
-      {M.position a, M.position b} by ext q; simp [eq_comm]]
+      {M.position a, M.position b} by ext q; simp]
     exact convexHull_pair _ _
   rw [M.triangleEdges_eq_orderedEdges T] at he
   simp only [Finset.mem_insert, Finset.mem_singleton] at he
@@ -482,21 +499,27 @@ theorem freeTriangleBaseSegment_eq_oppositeEdgeCarrier (T : M.Triangle) (k : Fin
       convexHull ℝ (((Finset.univ.erase (0 : Fin 3)).image
         (M.position ∘ M.orderedVertex T) : Finset Plane) : Set Plane)
     rw [show (Finset.univ.erase (0 : Fin 3)) = {1, 2} by decide]
-    simp [convexHull_pair, segment_symm]
+    simp only [Fin.isValue, segment_symm, Finset.image_insert, Function.comp_apply,
+      Finset.image_singleton,
+    Finset.coe_insert, Finset.coe_singleton, convexHull_pair]
   · unfold freeTriangleOrder oppositeEdgePoints
     change segment ℝ (M.position (M.orderedVertex T 0))
         (M.position (M.orderedVertex T 2)) =
       convexHull ℝ (((Finset.univ.erase (1 : Fin 3)).image
         (M.position ∘ M.orderedVertex T) : Finset Plane) : Set Plane)
     rw [show (Finset.univ.erase (1 : Fin 3)) = {0, 2} by decide]
-    simp [convexHull_pair]
+    simp only [Fin.isValue, Finset.image_insert, Function.comp_apply, Finset.image_singleton,
+      Finset.coe_insert,
+    Finset.coe_singleton, convexHull_pair]
   · unfold freeTriangleOrder oppositeEdgePoints
     change segment ℝ (M.position (M.orderedVertex T 0))
         (M.position (M.orderedVertex T 1)) =
       convexHull ℝ (((Finset.univ.erase (2 : Fin 3)).image
         (M.position ∘ M.orderedVertex T) : Finset Plane) : Set Plane)
     rw [show (Finset.univ.erase (2 : Fin 3)) = {0, 1} by decide]
-    simp [convexHull_pair]
+    simp only [Fin.isValue, Finset.image_insert, Function.comp_apply, Finset.image_singleton,
+      Finset.coe_insert,
+    Finset.coe_singleton, convexHull_pair]
 
 theorem isGeometricallyFreeTriangle_of_boundaryEdges_card_one (T : M.Triangle)
     (hvertices : M.HasNoIsolatedFrontierVertex T.1)
@@ -571,7 +594,7 @@ theorem isGeometricallyFreeTriangle_of_boundaryEdges_card_two (T : M.Triangle)
       convexHull ℝ (M.position '' (({a, b} : Finset M.Vertex) : Set M.Vertex)) =
         segment ℝ (M.position a) (M.position b) := by
     rw [show M.position '' (({a, b} : Finset M.Vertex) : Set M.Vertex) =
-      {M.position a, M.position b} by ext p; simp [eq_comm]]
+      {M.position a, M.position b} by ext p; simp]
     exact convexHull_pair _ _
   have hUnion (a b : Finset M.Vertex) :
       (⋃ d ∈ ({a, b} : Finset (Finset M.Vertex)),
@@ -732,8 +755,10 @@ theorem exists_cutting_diagonal_configuration
     · exact hcard
     · exfalso
       obtain ⟨e, f, hef, hboundary⟩ := Finset.card_eq_two.mp hcard
-      have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp
-      have hfMem : f ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp
+      have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp only [Finset.mem_insert,
+        Finset.mem_singleton, true_or]
+      have hfMem : f ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp only [Finset.mem_insert,
+        Finset.mem_singleton, or_true]
       have heData := M.mem_boundaryEdges_iff.mp heMem
       have hfData := M.mem_boundaryEdges_iff.mp hfMem
       have hvNotE : v ∉ e := by
@@ -754,26 +779,31 @@ theorem exists_cutting_diagonal_configuration
           (by rw [hfData.2.1, heraseCard])
       exact hef (heErase.trans hfErase.symm)
   obtain ⟨e, hboundary⟩ := Finset.card_eq_one.mp hcard
-  have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp
+  have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp only [Finset.mem_singleton]
   have heData := M.mem_boundaryEdges_iff.mp heMem
   have hvNotE : v ∉ e := by
     intro hve
     exact hvBoundary e heMem (subset_convexHull ℝ _ ⟨v, hve, rfl⟩)
   obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp heData.2.1
-  have hva : v ≠ a := fun h => hvNotE (h ▸ by simp)
-  have hvb : v ≠ b := fun h => hvNotE (h ▸ by simp)
+  have hva : v ≠ a := fun h => hvNotE (h ▸ by simp only [Finset.mem_insert, Finset.mem_singleton,
+    true_or])
+  have hvb : v ≠ b := fun h => hvNotE (h ▸ by simp only [Finset.mem_insert, Finset.mem_singleton,
+    or_true])
   have htriangle : T.1 = {a, b, v} := by
     symm
     apply Finset.eq_of_subset_of_card_le
     · intro w hw
       simp only [Finset.mem_insert, Finset.mem_singleton] at hw
       rcases hw with rfl | rfl | rfl
-      · exact heData.1 (by simp)
-      · exact heData.1 (by simp)
+      · exact heData.1 (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
+      · exact heData.1 (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
       · exact hvT
     · rw [M.card_triangle T.1 T.2]
       have hcardTriple : ({a, b, v} : Finset M.Vertex).card = 3 := by
-        simp [hab, Ne.symm hva, Ne.symm hvb]
+        simp only [Finset.mem_insert, hab, Finset.mem_singleton, Ne.symm hva, or_self,
+          not_false_eq_true,
+    Finset.card_insert_of_notMem, Ne.symm hvb, Finset.card_singleton,
+          Nat.reduceAdd]
       omega
   exact ⟨a, b, v, hab, hva, hvb, htriangle, hboundary, hvFrontier⟩
 
@@ -821,7 +851,7 @@ theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
       convexHull ℝ (M.position '' (({v, w} : Finset M.Vertex) : Set M.Vertex)) =
         segment ℝ (M.position v) (M.position w) := by
     rw [show M.position '' (({v, w} : Finset M.Vertex) : Set M.Vertex) =
-      {M.position v, M.position w} by ext p; simp [eq_comm]]
+      {M.position v, M.position w} by ext p; simp]
     exact convexHull_pair _ _
   have hsegmentImage : E '' segment ℝ a b =
       segment ℝ (M.position v) (M.position w) := by
@@ -1008,7 +1038,7 @@ private theorem exists_pos_uniform_finset {α : Type*}
   classical
   induction s using Finset.induction_on with
   | empty =>
-      exact ⟨1, by norm_num, by simp⟩
+      exact ⟨1, by norm_num, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   | @insert x s hxs ih =>
       obtain ⟨εx, hεx, hx⟩ := hP x (Finset.mem_insert_self x s)
       obtain ⟨εs, hεs, hs⟩ := ih fun y hy => hP y (Finset.mem_insert_of_mem hy)

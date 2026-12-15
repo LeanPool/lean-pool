@@ -3,7 +3,11 @@ Copyright (c) 2026 Wei Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wei Wang
 -/
-import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusWeightedDerivative
+module
+
+public import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusAnalysis
+import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusPrimitive
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # Ball integral absolute continuity
@@ -11,6 +15,8 @@ import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusWeightedD
 This module contains thin-shell estimates and the resulting absolute continuity
 of scalar ball-integral radius functions.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -223,7 +229,7 @@ theorem sum_dist_ballIntegral_le_radialOpenShells_lintegral_toReal {n : ℕ} [Ne
       AEStronglyMeasurable f (μR.restrict (RadialOpenShells (n := n) E)) :=
     hfμ.aestronglyMeasurable.restrict
   simpa [μR, Real.norm_eq_abs] using
-    (integral_norm_eq_lintegral_enorm
+    (integral_norm_eq_lintegral_eNorm
       (μ := μR.restrict (RadialOpenShells (n := n) E))
       (f := f) hmeas)
 

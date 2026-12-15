@@ -3,20 +3,25 @@ Copyright (c) 2026 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
+module
 
-import LeanPool.Monlib4.LinearAlgebra.Ips.MinimalProj
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.OrthonormalBasis
-import Mathlib.LinearAlgebra.TensorProduct.Finiteness
-import LeanPool.Monlib4.LinearAlgebra.QuantumSet.SchurMul
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import LeanPool.Monlib4.LinearAlgebra.PiDirectSum
-import LeanPool.Monlib4.LinearAlgebra.Matrix.Reshape
+public import LeanPool.Monlib4.LinearAlgebra.PiDirectSum
+public import LeanPool.Monlib4.LinearAlgebra.Matrix.Reshape
+public import LeanPool.Monlib4.LinearAlgebra.Ips.RankOne
+public import Mathlib.Analysis.InnerProductSpace.TensorProduct
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
+import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.FieldTheory.Finiteness
 
 /-!
 # LeanPool.Monlib4.LinearAlgebra.TensorProduct.Submodule
 
 Imported Lean Pool material for `LeanPool.Monlib4.LinearAlgebra.TensorProduct.Submodule`.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 
@@ -371,8 +376,8 @@ lemma euclideanSpaceTensor'_apply {R : Type*} [RCLike R] {ι₁ ι₂ : Type*}
 open scoped FiniteDimensional
 theorem LinearIsometryEquiv.linearMap_adjoint {f : E ≃ₗᵢ[𝕜] F} :
   LinearMap.adjoint f.toLinearMap = f.symm.toLinearMap := by
-  let := FiniteDimensional.complete 𝕜 E
-  let := FiniteDimensional.complete 𝕜 F
+  let := FiniteDimensional.completeSpace 𝕜 E
+  let := FiniteDimensional.completeSpace 𝕜 F
   calc
     LinearMap.adjoint f.toLinearMap =
         ContinuousLinearMap.adjoint

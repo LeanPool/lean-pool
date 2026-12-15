@@ -3,9 +3,18 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import LeanPool.ComputableReal.ComputableReal
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Tactic.Peel
+module
+
+public import Mathlib.Data.String.Defs
+
+public import LeanPool.ComputableReal.ComputableReal
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+meta import Lean.Meta.Tactic.NormCast
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # The `IsComputable` typeclass
@@ -19,6 +28,8 @@ Since a `ComputableℝSeq` is an arbitrary function `ℕ → ℚInterval` (with 
 rather than recursive data, this is not computability in the computable-analysis sense, and the
 comparison instances below are classical (`noncomputable`, via sign information on the limit).
 -/
+
+@[expose] public section
 
 /-- Type class stating that `x : ℝ` carries a `ComputableℝSeq`: an explicit sequence of rational
 interval approximations converging to `x`. Like `Decidable`, it carries data with it, and
@@ -202,6 +213,8 @@ theorem Real_mk_of_TendstoLocallyUniformly' (fImpl : ℕ → ℚ → ℚ) (f : �
   simp only [hi, ge_iff_le, sup_le_iff] at hj
   specialize hδ₁ _ (hi₁ j (by linarith))
   specialize hi₄ j (by linarith)
+  change |f (x j) - f (Real.mk ⟨x, hx⟩)| < ε / 2 at hδ₁
+  change |(x j : ℝ) - Real.mk ⟨x, hx⟩| < ε_nhd / 2 at hi₄
   specialize hi₃ j (by linarith) (x j) (by
     constructor
     · linarith [sub_le_of_abs_sub_le_left hi₄.le]

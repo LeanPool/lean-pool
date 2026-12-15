@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Square-difference-free polynomials beyond Naslund's conjectured bound
+  description: Constructs square-difference-free subsets of polynomials over the field
+    with three elements that refute Naslund's Conjecture 13 at every degree bound
+    divisible by four and at least eight. An explicit degree-eight lift multiplies
+    cardinality by 810 and yields a lower bound of 16/21 for the lower limiting normalized
+    logarithmic growth rate.
+  authors:
+  - JD Jones
+  license: MIT
+classification:
+  msc2020:
+  - 11B75
+  - 05D05
+sources:
+- title: Square-difference-free sets in F_3[T] past the conjectured bound
+  id: https://github.com/JD-Jones-ASES/ns-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: JD-Jones-ASES/ns-lean
+  id: https://github.com/JD-Jones-ASES/ns-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 035e9b0c147630e35631e4401433660f695d1fba.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NaslundCounterexample.conjecture_fails
+  - declaration: NaslundCounterexample.liminf_ge
+  - declaration: NaslundCounterexample.exists_card_810
+  - declaration: NaslundCounterexample.conjecture_fails_at_eight
+  - declaration: NaslundCounterexample.exists_card_pow
+  - declaration: NaslundCounterexample.exists_card_twenty_seven_mul_pow
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

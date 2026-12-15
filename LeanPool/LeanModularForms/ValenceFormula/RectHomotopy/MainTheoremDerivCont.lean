@@ -3,8 +3,11 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import LeanPool.LeanModularForms.ValenceFormula.RectHomotopy.Geometry
 import LeanPool.LeanModularForms.ValenceFormula.RectHomotopy.BoundaryHomotopySmooth
+import Mathlib.CategoryTheory.Category.Init
 
 /-!
 # Derivative continuity for the homotopy on partition pieces
@@ -13,6 +16,8 @@ Proves that the t-derivative of `fdBoundaryToPolygonHomotopy` is continuous
 on each partition piece `(p₁, p₂) × [0, 1]`, where `(p₁, p₂)` avoids the
 partition points `{1, 2, 3, 4}`.
 -/
+
+@[expose] public section
 
 open Complex Set Metric Filter Topology
 
@@ -38,7 +43,8 @@ private lemma seg2_deriv_eq (s t : ℝ) (ht1 : 1 < t) (ht2 : t < 2) :
     have h_shift : HasDerivAt (fun t' : ℝ => (t' : ℂ) - 1) 1 t :=
       Complex.ofRealCLM.hasDerivAt.sub_const 1
     have h_mul := h_shift.mul_const ((Real.pi : ℂ) / 6)
-    simp_all
+    simp_all only [real_smul, ofReal_sub, ofReal_one, hasDerivAt_sub_const_iff, one_mul,
+      hasDerivAt_const_add_iff]
   have h_arc : HasDerivAt (fun t' : ℝ =>
       Complex.exp ((Real.pi / 3 + (t' - 1) * (Real.pi / 6)) * I))
       ((Real.pi / 6) * I * Complex.exp ((Real.pi / 3 + (t - 1) * (Real.pi / 6)) * I)) t := by
@@ -60,7 +66,7 @@ private lemma seg2_deriv_eq (s t : ℝ) (ht1 : 1 < t) (ht2 : t < 2) :
     have h2 : HasDerivAt (fun t' : ℝ => (t' - 1) • iPoint) iPoint t := by
       have := h_shift.smul_const iPoint
       simpa only [one_smul] using this
-    exact (h1.add h2).congr_deriv (by ring)
+    exact (h1.add h2).congr_deriv (by ac_rfl)
   exact ((h_arc.const_smul (1 - s)).add (h_chord.const_smul s)).deriv
 
 /-- On `(2, 3)`, the homotopy's `t`-derivative equals the arc/chord formula at `(t, s)`. -/
@@ -84,7 +90,8 @@ private lemma seg3_deriv_eq (s t : ℝ) (ht2 : 2 < t) (ht3 : t < 3) :
     have h_shift : HasDerivAt (fun t' : ℝ => (t' : ℂ) - 2) 1 t :=
       Complex.ofRealCLM.hasDerivAt.sub_const 2
     have h_mul := h_shift.mul_const ((Real.pi : ℂ) / 6)
-    simp_all
+    simp_all only [real_smul, ofReal_sub, ofReal_one, hasDerivAt_sub_const_iff, one_mul,
+      hasDerivAt_const_add_iff]
   have h_arc : HasDerivAt (fun t' : ℝ =>
       Complex.exp ((Real.pi / 2 + (t' - 2) * (Real.pi / 6)) * I))
       ((Real.pi / 6) * I * Complex.exp ((Real.pi / 2 + (t - 2) * (Real.pi / 6)) * I)) t := by
@@ -106,7 +113,7 @@ private lemma seg3_deriv_eq (s t : ℝ) (ht2 : 2 < t) (ht3 : t < 3) :
     have h2 : HasDerivAt (fun t' : ℝ => (t' - 2) • rho) rho t := by
       have := h_shift.smul_const rho
       simpa only [one_smul] using this
-    exact (h1.add h2).congr_deriv (by ring)
+    exact (h1.add h2).congr_deriv (by ac_rfl)
   exact ((h_arc.const_smul (1 - s)).add (h_chord.const_smul s)).deriv
 
 private lemma deriv_cont_seg1 (p₁ p₂ : ℝ) (_hp₁p₂ : p₁ < p₂) (h_seg1 : p₂ ≤ 1) :
@@ -135,7 +142,6 @@ private lemma deriv_cont_seg1 (p₁ p₂ : ℝ) (_hp₁p₂ : p₁ < p₂) (h_se
         simp only [zero_sub] at this; exact this
       have h5 := (hasDerivAt_const q.1 ((1/2 : ℂ))).add (h3.mul_const I)
       simp only [zero_add] at h5; convert h5.deriv using 2
-      all_goals rfl
     apply ContinuousOn.congr continuousOn_const hconst
 
 private lemma deriv_cont_seg2 (p₁ p₂ : ℝ) (_hp₁p₂ : p₁ < p₂)
@@ -202,7 +208,8 @@ private lemma deriv_cont_seg4 (p₁ p₂ : ℝ) (_hp₁p₂ : p₁ < p₂)
       have h4 : HasDerivAt (fun t' : ℝ =>
             (Real.sqrt 3 / 2 : ℂ) + ((↑t' : ℂ) - 3) * ((HHeight : ℂ) - Real.sqrt 3 / 2))
           ((HHeight : ℂ) - Real.sqrt 3 / 2) q.1 := by
-        simp_all
+        simp_all only [ge_iff_le, mem_Ioo, mem_Icc, gt_iff_lt, hasDerivAt_sub_const_iff,
+          hasDerivAt_const_add_iff]
       have h6 := (hasDerivAt_const q.1 ((-1/2 : ℂ))).add (h4.mul_const I)
       simp only [zero_add] at h6; exact h6.deriv
     apply ContinuousOn.congr continuousOn_const hconst
@@ -219,8 +226,8 @@ private lemma deriv_cont_seg5 (p₁ p₂ : ℝ) (_hp₁p₂ : p₁ < p₂) (h_se
           (fun t' : ℝ => ((↑t' : ℂ) - 9/2) + (HHeight : ℂ) * I) := by
         filter_upwards [eventually_gt_nhds ht_gt4] with t' ht4'
         simp only [fdBoundaryToPolygonHomotopy,
-          not_le.mpr (by linarith : 1 < t'), not_le.mpr (by linarith : 2 < t'),
-          not_le.mpr (by linarith : 3 < t'), not_le.mpr ht4', ite_false]
+          not_le.mpr (by linarith only [ht4'] : 1 < t'), not_le.mpr (by linarith : 2 < t'),
+          not_le.mpr (by linarith only [ht4'] : 3 < t'), not_le.mpr ht4', ite_false]
       rw [heq.deriv_eq]
       have hd : HasDerivAt (fun t' : ℝ => ((↑t' : ℂ) - 9/2) + (HHeight : ℂ) * I) 1 q.1 :=
         (Complex.ofRealCLM.hasDerivAt.sub_const (9/2)).add_const ((HHeight : ℂ) * I)

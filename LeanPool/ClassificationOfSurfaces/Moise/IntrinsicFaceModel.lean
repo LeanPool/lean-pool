@@ -3,8 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicSubdivision
-import LeanPool.ClassificationOfSurfaces.Moise.Anchors
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicSubdivision
+public import LeanPool.ClassificationOfSurfaces.Moise.Anchors
 
 /-!
 # Standard plane models for intrinsic faces
@@ -13,6 +15,8 @@ Every maximal face of an intrinsic complex is a closed barycentric triangle.  Th
 the explicit coordinate reindexing homeomorphism to the standard plane triangle.  It is the
 source-side bridge used to apply the already proved polygonal Schoenflies extension cellwise.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -250,15 +254,19 @@ noncomputable def faceReindexFromStandard (t : K.Face)
   apply Subtype.ext
   funext v
   by_cases hv : v ∈ t.1
-  · simp [faceReindexFromStandard, faceReindexToStandard, hv]
-  · simp [faceReindexFromStandard, hv, x.2 v hv]
+  · simp only [faceReindexFromStandard, PlaneComplex.toIntrinsic_faces,
+    faceReindexToStandard,
+    Equiv.apply_symm_apply, dite_eq_ite, hv, ↓reduceIte]
+  · simp only [faceReindexFromStandard, PlaneComplex.toIntrinsic_faces, hv, ↓reduceDIte, x.2 v hv]
 
 @[simp] theorem faceReindexToStandard_fromStandard (t : K.Face)
     (z : standardTrianglePlaneComplex.toIntrinsic.realization) :
     K.faceReindexToStandard t (K.faceReindexFromStandard t z) = z := by
   apply Subtype.ext
   funext i
-  simp [faceReindexToStandard, faceReindexFromStandard]
+  simp only [PlaneComplex.toIntrinsic_faces, faceReindexToStandard, faceReindexFromStandard,
+    SetLike.coe_mem,
+    ↓reduceDIte, Subtype.coe_eta, Equiv.symm_apply_apply]
 
 theorem continuous_faceReindexToStandard (t : K.Face) :
     Continuous (K.faceReindexToStandard t) := by
@@ -514,7 +522,7 @@ theorem faceEdgeSourcePoint_mem_standardEdge (t : K.Face) (i : ZMod 3)
       {standardTriangleVertex (K.faceEdgeFirstIndex t i),
         standardTriangleVertex (K.faceEdgeSecondIndex t i)} by
     ext p
-    simp [eq_comm]]
+    simp]
   rw [convexHull_pair, segment_eq_image_lineMap]
   exact ⟨r, hr, rfl⟩
 
@@ -529,7 +537,7 @@ theorem faceEdgeSourcePoint_image_Icc (t : K.Face) (i : ZMod 3) :
       {standardTriangleVertex (K.faceEdgeFirstIndex t i),
         standardTriangleVertex (K.faceEdgeSecondIndex t i)} := by
     ext p
-    simp [eq_comm]
+    simp
   rw [himage, convexHull_pair, segment_eq_image_lineMap]
   rfl
 

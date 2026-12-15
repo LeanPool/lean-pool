@@ -3,8 +3,12 @@ Copyright (c) 2026 Shuhao Song. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shuhao Song
 -/
-import LeanPool.SetTheory.Basic
-import LeanPool.SetTheory.OrderTheory
+module
+
+public import LeanPool.SetTheory.Basic
+public import LeanPool.SetTheory.OrderTheory
+import Mathlib.Tactic.FinCases
+import Std.Tactic.BVDecide.Normalize.Prop
 
 /-!
 # Ordinals in models of ZF
@@ -12,6 +16,8 @@ import LeanPool.SetTheory.OrderTheory
 This module develops the theory of ordinals inside a von Neumann model of ZF, including
 their order structure and the correspondence with Mathlib's `Ordinal` type.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -192,15 +198,15 @@ instance : LinearOrder (Ordinals M) where
     have := hx.mem_trichotomous hy
     tauto
 
-instance : WellFoundedLT (Ordinals M) where
-  wf := by
-    have : (· < · : Ordinals M → _ → _) = ((· ∈ ·) on (⇓·.1)) := by
-      ext x y
-      rw [onFun, ← ToZFSet.mem, x.2.mem_iff_lt y.2, Subtype.coe_lt_coe]
-    rw [this]
-    refine RelEmbedding.wellFounded ⟨⟨(⇓·.1), ?_⟩, ?_⟩ ZFSet.mem_wf
-    · simp [Injective, toZFSet_simps]
-    · rfl
+instance : WellFoundedLT (Ordinals M) := by
+  change WellFounded (· < · : Ordinals M → _ → _)
+  have : (· < · : Ordinals M → _ → _) = ((· ∈ ·) on (⇓·.1)) := by
+    ext x y
+    rw [onFun, ← ToZFSet.mem, x.2.mem_iff_lt y.2, Subtype.coe_lt_coe]
+  rw [this]
+  refine RelEmbedding.wellFounded ⟨⟨(⇓·.1), ?_⟩, ?_⟩ ZFSet.mem_wf
+  · simp [Injective, toZFSet_simps]
+  · rfl
 
 instance : OrderBot (Ordinals M) where
   bot := ⟨∅, isOrdinal_empty⟩

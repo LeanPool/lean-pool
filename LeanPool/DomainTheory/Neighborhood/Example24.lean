@@ -3,9 +3,11 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Approximable
-import LeanPool.DomainTheory.Neighborhood.ExampleB
+public import LeanPool.DomainTheory.Neighborhood.Approximable
+public import LeanPool.DomainTheory.Neighborhood.ExampleB
+import Mathlib.Tactic.Attr.Core
 
 /-!
 # Example 2.4 (Scott 1981, PRG-19, §2) — eliminating the first run of `1`'s, `g :
@@ -35,6 +37,8 @@ neighbourhood relation is
 Definition
 2.1(iii); (i) and (ii) are the principal-filter facts for the cone `(out σ)Σ*`.
 Constructive. -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood.Example24
 
@@ -66,21 +70,21 @@ def out : Str → Str
 /-- `del` only grows under extension: `del s <+: del (s ++ t)`. -/
 theorem del_append (s t : Str) : del s <+: del (s ++ t) := by
   induction s with
-  | nil => simp
+  | nil => simp only [del_nil, List.nil_append, List.nil_prefix]
   | cons c s₀ ih =>
     cases c with
-    | true => simpa using ih
+    | true => simpa only [del_true, List.cons_append] using ih
     | false => exact ⟨t, rfl⟩
 
 /-- `out` only grows under extension: `out σ <+: out (σ ++ t)`. -/
 theorem out_append (σ t : Str) : out σ <+: out (σ ++ t) := by
   induction σ with
-  | nil => simp
+  | nil => simp only [out_nil, List.nil_append, List.nil_prefix]
   | cons c σ₀ ih =>
     cases c with
-    | true => simpa using del_append σ₀ t
+    | true => simpa only [out_true, List.cons_append] using del_append σ₀ t
     | false =>
-      simp_all
+      simp_all only [out_false, List.cons_append, List.cons_prefix_cons, and_self]
 
 /-- **Prefix-monotonicity of the output.** Extending the input prefix can only
 extend the guaranteed

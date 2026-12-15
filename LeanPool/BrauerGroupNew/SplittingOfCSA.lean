@@ -3,21 +3,36 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import LeanPool.BrauerGroupNew.ExtendScalar
+public import Mathlib.Algebra.BrauerGroup.Defs
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 import LeanPool.BrauerGroupNew.AlgClosedUnion
-import LeanPool.BrauerGroupNew.ExtendScalar
+public import LeanPool.BrauerGroupNew.CentralSimple
 import LeanPool.BrauerGroupNew.LemmasAboutSimpleRing
-import Mathlib.Algebra.BrauerGroup.Defs
+import LeanPool.BrauerGroupNew.Mathlib.RingTheory.TwoSidedIdeal.Operations
+import LeanPool.BrauerGroupNew.TwoSidedIdeal
+public import LeanPool.BrauerGroupNew.Wedderburn
+import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.Algebra.Central.Matrix
-import Mathlib.Analysis.Normed.Ring.Lemmas
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
 import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Order.Int.ConditionallyCompleteOrder
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.SimpleRing.Matrix
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Splitting central simple algebras
 
 This file ports the upstream splitting-field infrastructure for central simple algebras.
 -/
+
+@[expose] public section
 
 suppress_compilation
 
@@ -196,7 +211,7 @@ lemma deg_sq_eq_dim (A : CSA k) : (deg k k_bar A) ^ 2 = Module.finrank k A :=
 
 instance deg_pos (A : CSA k) : NeZero (deg k k_bar A) := by
   constructor
-  by_contra! h
+  intro h
   apply_fun (·^2) at h
   rw [deg_sq_eq_dim k k_bar A, pow_two, mul_zero] at h
   have := Module.finrank_pos_iff (R := k) (M := A)|>.2 inferInstance

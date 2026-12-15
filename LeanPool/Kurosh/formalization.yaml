@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Kurosh and Schreier subgroup theorems via covering graphs
+  description: Proves the Kurosh subgroup theorem for arbitrary subgroups of indexed
+    free products, with factors given by actual intersections with conjugates of the
+    original factors and with the decomposition maps induced by their inclusions.
+    The development constructs Bass–Serre trees, quotient graphs, graph-of-groups
+    covers, path lifting, and normal forms. It also gives an explicit finite Schreier
+    basis and classifies automorphisms of a finite regular Schreier action by its
+    quotient group. The finite-graph basis infrastructure is reused from LeanPool.FiniteGraphFundamentalGroup.
+  authors:
+  - Arthur Freitas Ramos
+  - David Barros Hulak
+  - Ruy J. G. B. de Queiroz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20E07
+  - 05C25
+  - 18B40
+sources:
+- title: Schreier and Kurosh subgroup theorems via covering graphs
+  id: https://doi.org/10.1007/BF01449159
+  relationship: formalizes
+related_formalizations:
+- name: Arthur742Ramos/KuroshSubgroupTheorem
+  id: https://github.com/Arthur742Ramos/KuroshSubgroupTheorem
+  relationship: adapts
+  note: 'Source revision recorded on import: 911707126c8b9bb0c764bf853008fe1053c0aad9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GraphCoveringTheory.KuroshStatement.kurosh_decomposition_with_inclusions
+  - declaration: GraphCoveringTheory.Kurosh.kurosh_decomposition
+  - declaration: GraphCoveringTheory.schreier_basis_fintype
+  - declaration: GraphCoveringTheory.schreier_basis_fintype_proved
+  - declaration: GraphCoveringTheory.finiteIndexQuotientDeckGroupEquiv
+  - declaration: GraphCoveringTheory.Kurosh.kurosh_subgroup_is_free_of_trivial_stabilizers
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

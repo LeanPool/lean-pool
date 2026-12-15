@@ -3,14 +3,25 @@ Copyright (c) 2026 Sven Manthe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sven Manthe
 -/
+module
 
-import LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Games
+public import LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Games
+public import Mathlib.SetTheory.Cardinal.Continuum
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.General
+import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.Meta
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # LeanPool.AFormalizationOfBorelDeterminacyInLean.Game.Undetermined
 
 Auxiliary declarations for the Borel determinacy formalization.
 -/
+
+@[expose] public section
 
 
 namespace GaleStewartGame
@@ -91,7 +102,7 @@ lemma Game.exists_undetermined :
     ext x hp a
     have hsets := congr_fun h x.val
     simp only [hp, ↓reduceDIte] at hsets
-    have hmem := congr_fun hsets a.val
+    have hmem := Set.ext_iff.mp hsets a.val
     constructor
     · intro ha
       exact Subtype.val_injective.mem_set_image.mp

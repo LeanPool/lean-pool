@@ -3,9 +3,13 @@ Copyright (c) 2026 Zhengqing Zhou and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengqing Zhou, GPT-5.6 Pro
 -/
-import LeanPool.Feige.Constants
-import LeanPool.Feige.SimplexGeometry
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import LeanPool.Feige.Constants
+public import LeanPool.Feige.SimplexGeometry
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Uniform measure and halfspace statistic on the simplex
@@ -15,6 +19,8 @@ measure.  It also isolates the `α = 0` centroid-halfspace statement used in
 the `δ = 1` specialization of §2.2.  Everything after that geometric input,
 including the strict-boundary/complement step, is proved here.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory Set
@@ -36,7 +42,7 @@ noncomputable def simplexUniformMeasure (ι : Type*) [Fintype ι] :
 noncomputable instance simplexUniformMeasure.isProbabilityMeasure :
     IsProbabilityMeasure (simplexUniformMeasure ι) := by
   refine ⟨?_⟩
-  simp only [simplexUniformMeasure, Measure.coe_smul, Pi.smul_apply,
+  simp only [simplexUniformMeasure, FunLike.coe_smul, Pi.smul_apply,
     smul_eq_mul, simplexRestrictedVolume, Measure.restrict_apply_univ]
   exact ENNReal.inv_mul_cancel
     (ne_of_gt (volume_fullSimplex_pos (ι := ι)))
@@ -45,7 +51,7 @@ noncomputable instance simplexUniformMeasure.isProbabilityMeasure :
 theorem simplexUniformMeasure_apply {s : Set (ι → ℝ)} (hs : MeasurableSet s) :
     simplexUniformMeasure ι s =
       (volume (fullSimplex ι))⁻¹ * volume (s ∩ fullSimplex ι) := by
-  simp only [simplexUniformMeasure, Measure.coe_smul, Pi.smul_apply,
+  simp only [simplexUniformMeasure, FunLike.coe_smul, Pi.smul_apply,
     smul_eq_mul, simplexRestrictedVolume, Measure.restrict_apply hs]
 
 /-- The simplex form of the Dirichlet statistic `Kₙ` in (2.1). -/

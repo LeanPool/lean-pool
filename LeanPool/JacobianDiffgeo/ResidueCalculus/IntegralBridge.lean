@@ -7,7 +7,11 @@ Authors: Rado Kirov
 /-
 Blueprint unit: residue-calculus. The circle-integral / residue bridge.
 -/
-import LeanPool.JacobianDiffgeo.ResidueCalculus.Residue
+module
+
+public import LeanPool.JacobianDiffgeo.ResidueCalculus.Residue
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+import LeanPool.JacobianDiffgeo.ResidueCalculus.PrincipalPart
 import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
@@ -20,6 +24,8 @@ The one honest integration atom this unit budgets for: `∮_{C(z₀,R)} f = 2πi
 Main exports: `RS.circleIntegral_eq_two_pi_I_mul_resAt`,
 `RS.MeromorphicAt.eventually_circleIntegral_eq_two_pi_I_mul_resAt`.
 -/
+
+@[expose] public section
 
 open Filter Topology Metric Function Real Complex
 
@@ -94,8 +100,8 @@ theorem circleIntegral_eq_two_pi_I_mul_resAt {R : ℝ} (hR : 0 < R) (hf : Meromo
     have hzsphere : z₀ ∉ sphere z₀ |r| := by
       rw [mem_sphere, dist_self, abs_of_pos hrpos]
       exact hrpos.ne
-    exact CircleIntegrable.const_fun_smul
-      (circleIntegrable_sub_zpow_iff.mpr (Or.inr (Or.inr hzsphere)))
+    simpa only [smul_eq_mul] using CircleIntegrable.const_fun_smul (a := laurentCoeffAt f z₀ k)
+      ((circleIntegrable_sub_zpow_iff (n := k)).mpr (Or.inr (Or.inr hzsphere)))
   have hhintegrable : CircleIntegrable h z₀ r := by
     apply ContinuousOn.circleIntegrable hrpos.le
     exact (hr₁.continuousOn.mono (closedBall_subset_ball hrr1)).mono sphere_subset_closedBall
@@ -115,8 +121,8 @@ theorem circleIntegral_eq_two_pi_I_mul_resAt {R : ℝ} (hR : 0 < R) (hf : Meromo
     have hzsphere : z₀ ∉ sphere z₀ |r| := by
       rw [mem_sphere, dist_self, abs_of_pos hrpos]
       exact hrpos.ne
-    exact CircleIntegrable.const_fun_smul
-      (circleIntegrable_sub_zpow_iff.mpr (Or.inr (Or.inr hzsphere)))
+    simpa only [smul_eq_mul] using CircleIntegrable.const_fun_smul (a := laurentCoeffAt f z₀ k)
+      ((circleIntegrable_sub_zpow_iff (n := k)).mpr (Or.inr (Or.inr hzsphere)))
   rw [circleIntegral.integral_fun_sum hterm]
   have hval : ∀ k ∈ Finset.Icc a (-1),
       (∮ z in C(z₀, r), laurentCoeffAt f z₀ k * (z - z₀) ^ k)

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Monlib4 Operator-Algebra and Quantum-Set Core
+  description: Formalizes monlib4's finite matrix-algebra inner-automorphism theorem,
+    unitary inner automorphisms, star-preserving linear maps, the structural core
+    of quantum sets, the core Schur-product definition of quantum graphs, and a self-contained
+    digit-sum divisibility theorem.
+  authors:
+  - Monica Omar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 15A69
+  - 16W20
+sources:
+- title: Monlib4 Operator-Algebra and Quantum-Set Core
+  id: https://doi.org/10.4169/amer.math.monthly.124.10.966
+  relationship: formalizes
+related_formalizations:
+- name: themathqueen/monlib4
+  id: https://github.com/themathqueen/monlib4
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Matrix.aut_mat_inner
+  - declaration: QuantumSet
+  - declaration: schurMul
+  - declaration: QuantumGraph
+  - declaration: Matrix.automorphism_matrix_inner
+  - declaration: Matrix.aut_mat_inner'
+  - declaration: Matrix.aut_mat_inner_trace_preserving
+  - declaration: Matrix.innerAut
+  - declaration: Matrix.innerAut_apply_trace_eq
+  - declaration: Matrix.innerAut.spectrum_eq
+  - declaration: LinearMap.IsReal
+  - declaration: LinearMap.real
+  - declaration: Complex.quantumSet
+  - declaration: QuantumGraph.Real
+  - declaration: nat_repr_mod_eq_sum_repr_mod
+  - declaration: nat_dvd_repr_iff_nat_dvd_sum_repr
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

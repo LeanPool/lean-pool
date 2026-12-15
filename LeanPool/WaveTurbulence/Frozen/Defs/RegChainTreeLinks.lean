@@ -1,0 +1,35 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+/- Imports adapted for Lean Pool from WaveTurbulence-dev at 139ea3aa8612. -/
+
+module
+
+public import LeanPool.WaveTurbulence.Frozen.Defs.RegCplLinksAtRegChainLinksAt
+public import LeanPool.WaveTurbulence.Frozen.Defs.RegCplRegChain
+public import LeanPool.WaveTurbulence.Frozen.Defs.TTree
+public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
+
+/-!
+# RegChain.treeLinks
+
+Wave B tier B2 (WaveB2-Regular.lean), source: (file) WAVE-B v2 §2.7; L826–L829; L848–L850. Source
+record D8
+(`docs/DECISIONS.md#D8`).
+-/
+
+@[expose] public section
+
+open Set
+
+namespace WaveTurbulence
+
+open TTree
+
+/-- The links of a tree code of sign `ζ`. -/
+def RegChain.treeLinks (X : RegChain) (ζ : ℤˣ) : List ((Fin 1 × Path) × (Fin 1 × Path)) :=
+  X.linksAt ζ (0, [])
+
+end WaveTurbulence

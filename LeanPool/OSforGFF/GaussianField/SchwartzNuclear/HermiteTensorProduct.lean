@@ -3,11 +3,20 @@ Copyright (c) 2026 Michael R. Douglas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas
 -/
+module
 
+
+public import LeanPool.OSforGFF.GaussianField.Nuclear.NuclearTensorProduct
+public import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.SchwartzSlicing
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.Basis1D
-import LeanPool.OSforGFF.GaussianField.Nuclear.NuclearTensorProduct
-import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.SchwartzSlicing
 import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.MeasureTheory.Integral.Pi
 
 /-!
@@ -35,6 +44,8 @@ the continuous linear equivalence.
 - Gel'fand-Vilenkin, "Generalized Functions" Vol. 4, Ch. 3-4
 - Thangavelu, "Lectures on Hermite and Laguerre Expansions", Ch. 1
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -163,15 +174,15 @@ private theorem hermiteCoeff_rapid_decay (f : SchwartzMap ℝ ℝ) (k : ℕ) :
 /-- The forward linear map of the 1D Hermite isomorphism:
 `f ↦ (hermiteCoeff1D n f)ₙ` as a rapid decay sequence.
 -/
-private def toRapidDecay1DLM : SchwartzMap ℝ ℝ →ₗ[ℝ] RapidDecaySeq where
-  toFun f := ⟨fun n => hermiteCoeff1D n f, hermiteCoeff_rapid_decay f⟩
+def toRapidDecay1DLM : SchwartzMap ℝ ℝ →ₗ[ℝ] RapidDecaySeq where
+  toFun f := ⟨fun n => hermiteCoeff1D n f, by exact hermiteCoeff_rapid_decay f⟩
   map_add' f g := RapidDecaySeq.ext fun n => (hermiteCoeff1D_linear n).map_add f g
   map_smul' r f := RapidDecaySeq.ext fun n => by
     simp only [RapidDecaySeq.smul_val, RingHom.id_apply]
     exact (hermiteCoeff1D_linear n).map_smul r f
 
 /-- The forward CLM: Schwartz → RapidDecaySeq via Hermite coefficients. -/
-private noncomputable def toRapidDecay1DCLM : SchwartzMap ℝ ℝ →L[ℝ] RapidDecaySeq where
+noncomputable def toRapidDecay1DCLM : SchwartzMap ℝ ℝ →L[ℝ] RapidDecaySeq where
   toLinearMap := toRapidDecay1DLM
   cont := by
     -- Each rapidDecaySeminorm k on the output is bounded by Schwartz seminorms on the input
@@ -393,7 +404,7 @@ private theorem rapidDecay_hasSum_generic {E : Type*} [NormedAddCommGroup E] [No
             ContDiff.sum (fun i _ => contDiff_const.mul (h_contDiff i l))
           have hcoe_r : (⇑r : E → ℝ) = fun y =>
               (∑' n, a.val n * b n y) - ∑ i ∈ s, G i y := by
-            ext y; simp_all
+            ext y; simp_all only [norm_eq_abs, sum_apply, smul_apply, smul_eq_mul, sub_apply]
           rw [hcoe_r]
           set h_sum := fun y => ∑ i ∈ s, G i y with h_sum_def
           have h_neg_cd : ContDiff ℝ l (-h_sum) := hg_cd.neg
@@ -407,7 +418,8 @@ private theorem rapidDecay_hasSum_generic {E : Type*} [NormedAddCommGroup E] [No
             rw [h_sum_def]
             have h_eq := iteratedFDeriv_sum (𝕜 := ℝ) (f := G) (u := s) (i := l)
               (fun i _ => contDiff_const.mul (h_contDiff i l))
-            simp_all
+            simp_all only [norm_eq_abs, sum_apply, smul_apply, smul_eq_mul, FunLike.coe_sub,
+              Finset.sum_apply]
           rw [h_iFD_h, ← h_summ_iFD.sum_add_tsum_compl (s := s)]
           abel
         have h_norm_summ : Summable (fun (i : ↥(↑s : Set ℕ)ᶜ) =>
@@ -443,7 +455,10 @@ private theorem rapidDecay_hasSum_generic {E : Type*} [NormedAddCommGroup E] [No
               set t' := t.map ⟨Subtype.val, Subtype.val_injective⟩ with ht'_def
               have h_disj : Disjoint t' s := by
                 rw [Finset.disjoint_left]
-                simp_all
+                simp_all only [norm_eq_abs, sum_apply, smul_apply, smul_eq_mul, FunLike.coe_sub,
+                  Subtype.forall, Set.mem_compl_iff, SetLike.mem_coe, Finset.mem_map,
+                  Function.Embedding.coeFn_mk, Subtype.exists, exists_and_right, exists_eq_right,
+                  forall_exists_index, not_false_eq_true, implies_true]
               have h_lt := hs₀ t' (Disjoint.mono_right hs h_disj)
               rw [Real.norm_of_nonneg (Finset.sum_nonneg fun i _ =>
                 mul_nonneg (abs_nonneg _) (apply_nonneg _ _))] at h_lt
@@ -470,7 +485,7 @@ private theorem rapidDecay_hermite_summable (a : RapidDecaySeq) :
   ⟨_, rapidDecay_hermite_hasSum a⟩
 
 /-- The backward linear map (underlying `LinearMap`). -/
-private noncomputable def fromRapidDecay1DLM : RapidDecaySeq →ₗ[ℝ] SchwartzMap ℝ ℝ where
+noncomputable def fromRapidDecay1DLM : RapidDecaySeq →ₗ[ℝ] SchwartzMap ℝ ℝ where
   toFun := fun a => ∑' n, a.val n • schwartzHermiteBasis1D n
   map_add' := fun a b => by
     simp only [RapidDecaySeq.add_val]
@@ -528,10 +543,10 @@ private lemma fromRapidDecay1DLM_isBounded :
     exact hbound a⟩
 
 /-- The backward CLM: `RapidDecaySeq → SchwartzMap ℝ ℝ` via Hermite expansion. -/
-private noncomputable def fromRapidDecay1DCLM : RapidDecaySeq →L[ℝ] SchwartzMap ℝ ℝ where
+noncomputable def fromRapidDecay1DCLM : RapidDecaySeq →L[ℝ] SchwartzMap ℝ ℝ where
   toLinearMap := fromRapidDecay1DLM
-  cont :=
-    WithSeminorms.continuous_of_isBounded RapidDecaySeq.rapidDecay_withSeminorms
+  cont := by
+    exact WithSeminorms.continuous_of_isBounded RapidDecaySeq.rapidDecay_withSeminorms
       (schwartz_withSeminorms ℝ ℝ ℝ) fromRapidDecay1DLM fromRapidDecay1DLM_isBounded
 
 /-- The 1D Hermite isomorphism: `SchwartzMap ℝ ℝ ≃L[ℝ] RapidDecaySeq`. -/
@@ -778,7 +793,7 @@ private lemma hermiteFunction_schwartz_seminorm_bound (n k m : ℕ) :
   have hcoe : (fun t => hermiteFunction n t) = ⇑φ := (funext hφ).symm
   refine ⟨SchwartzMap.seminorm ℝ k m φ, apply_nonneg _ _, fun t => ?_⟩
   have hle := SchwartzMap.le_seminorm ℝ k m φ t
-  simp_all
+  simp_all only [implies_true, norm_eq_abs]
 
 -- The projection ‖EuclideanSpace.proj i‖ ≤ 1.
 private lemma euclidean_proj_norm_le_one (d : ℕ) (i : Fin d) :
@@ -805,7 +820,8 @@ private lemma euclidean_norm_le_l1 (d : ℕ) (x : EuclideanSpace ℝ (Fin (d + 1
 private lemma euclidean_norm_pow_le (d k : ℕ) (x : EuclideanSpace ℝ (Fin (d + 1))) :
     ‖x‖ ^ k ≤ ((d + 1 : ℝ) ^ k) * ∑ j : Fin (d + 1), |x j| ^ k := by
   rcases k with _ | k
-  · simp_all
+  · simp_all only [pow_zero, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      Nat.cast_add, Nat.cast_one, mul_one, one_mul, le_add_iff_nonneg_left, Nat.cast_nonneg]
   have h1 : (1 : ℝ) ≤ (d + 1 : ℝ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le d)
   calc ‖x‖ ^ (k + 1) ≤ (∑ j : Fin (d + 1), |x j|) ^ (k + 1) :=
         pow_le_pow_left₀ (norm_nonneg _) (euclidean_norm_le_l1 d x) _
@@ -838,7 +854,7 @@ private lemma norm_iteratedFDeriv_hermite_comp_proj_le (d : ℕ) (n : ℕ) (i : 
     L.iteratedFDeriv_comp_right hf_smooth x (i := m) (mod_cast le_top)
   have h_prod_le : ∏ _j : Fin m, ‖L‖ ≤ 1 := by
     calc ∏ _j : Fin m, ‖L‖ ≤ ∏ _j : Fin m, (1 : ℝ) :=
-        Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun _ _ => hL_le)
+        Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun _ _ => hL_le)
       _ = 1 := by simp
   rw [hcomp, hiFD]
   calc ‖(iteratedFDeriv ℝ m (hermiteFunction n) (L x)).compContinuousLinearMap
@@ -972,7 +988,7 @@ private lemma hermiteFunctionNd_decay (d : ℕ) (α : MultiIndex d) (k n : ℕ) 
       (Finset.mem_univ j₀)).symm, ← mul_assoc]
     exact mul_le_mul
       ((hC_dec j₀ ((p : Multiset (Fin (d + 1))).count j₀)).2 x)
-      (Finset.prod_le_prod (fun j _ => norm_nonneg _)
+      (Finset.prod_le_prod₀ (fun j _ => norm_nonneg _)
         (fun j _ => (hM j ((p : Multiset (Fin (d + 1))).count j)).2 x))
       (Finset.prod_nonneg fun j _ => norm_nonneg _)
       ((hC_dec j₀ ((p : Multiset (Fin (d + 1))).count j₀)).1)
@@ -1046,8 +1062,8 @@ private lemma hermiteFunctionNd_decay (d : ℕ) (α : MultiIndex d) (k n : ℕ) 
 noncomputable def schwartzHermiteBasisNd (d : ℕ) (α : MultiIndex d) :
     SchwartzMap (EuclideanSpace ℝ (Fin d)) ℝ where
   toFun := hermiteFunctionNd d α
-  smooth' := hermiteFunctionNd_contDiff d α
-  decay' := hermiteFunctionNd_decay d α
+  smooth' := by exact hermiteFunctionNd_contDiff d α
+  decay' := by exact hermiteFunctionNd_decay d α
 
 /-- The coefficient of a Schwartz function against a multidimensional Hermite function. -/
 noncomputable def hermiteCoeffNd (d : ℕ) (α : MultiIndex d)
@@ -1360,7 +1376,7 @@ private lemma hermiteCoeffNd_injective_succ (d' : ℕ)
     apply ih
     intro β
     have := hermiteCoeffNd_fubini d' f (Fin.snoc β n)
-    simp_all
+    simp_all only [Fin.snoc_castSucc, Fin.snoc_last]
   -- Step 2: All 1D slices are zero (by 1D completeness)
   have h_slice : ∀ y, schwartzSlice d' f y = 0 := by
     intro y
@@ -1377,7 +1393,7 @@ private lemma hermiteCoeffNd_injective_succ (d' : ℕ)
   -- Step 3: f is zero everywhere
   ext x
   have h_zero : ∀ y t, (schwartzSlice d' f y) t = 0 := by
-    simp_all
+    simp_all only [zero_apply, implies_true]
   have h_val := h_zero (euclideanInit (d' + 1) x) (x (Fin.last (d' + 1)))
   rw [schwartz_slice_eq] at h_val
   rw [zero_apply]
@@ -1520,7 +1536,7 @@ private lemma hermiteCoeffNd_decay (d' : ℕ) (k : ℝ) :
         le_add_of_nonneg_right (Nat.cast_nonneg _)
       have h_weight : (1 + (MultiIndex.abs α : ℝ)) ^ k ≤
           (1 + (MultiIndex.abs α_rest : ℝ)) ^ k := by
-        apply rpow_le_rpow_of_nonpos (by linarith) (by linarith) hk.le
+        apply rpow_le_rpow_of_nonpos (by linarith only []) (by linarith only [h_abs_rest_le]) hk.le
       -- Unweighted axiom at k=0 gives seminorm bound
       have h_ax0 := h_ax f n
       simp only [rpow_zero, mul_one] at h_ax0
@@ -1618,7 +1634,7 @@ private lemma schwartzHermiteBasisNd_weighted_product_bound (d k l : ℕ)
               (C₁ * (1 + (MultiIndex.abs α : ℝ)) ^ s₁) := by
           apply mul_le_mul
           · exact hC_poly α j₀ _ (h_count_le p j₀) x
-          · exact Finset.prod_le_prod (fun j _ => norm_nonneg _)
+          · exact Finset.prod_le_prod₀ (fun j _ => norm_nonneg _)
               (fun j _ => hM_poly α j _ (h_count_le p j) x)
           · exact Finset.prod_nonneg fun j _ => norm_nonneg _
           · positivity
@@ -1628,7 +1644,8 @@ private lemma schwartzHermiteBasisNd_weighted_product_bound (d k l : ℕ)
           rw [Finset.prod_const]
       _ ≤ (C₁ * (1 + (MultiIndex.abs α : ℝ)) ^ s₁) ^ (d + 1) := by
           have hcard : ((Finset.univ : Finset (Fin (d + 1))).erase j₀).card = d := by
-            simp_all
+            simp_all only [Finset.mem_univ, Finset.card_erase_of_mem, Finset.card_univ,
+              Fintype.card_fin, add_tsub_cancel_right]
           rw [hcard, pow_succ']
   intro α x p
   calc ‖x‖ ^ k *
@@ -2037,12 +2054,12 @@ private theorem hermiteCoeffNd_rapid_decayFlat (d' : ℕ)
 /-- The forward linear map for the multi-d Hermite expansion.
 Maps `S(ℝ^{d'+1})` to `s(ℕ)` via flattened Hermite coefficients.
 -/
-private noncomputable def toRapidDecayNdLM (d' : ℕ) :
+noncomputable def toRapidDecayNdLM (d' : ℕ) :
     SchwartzMap (EuclideanSpace ℝ (Fin (d' + 1))) ℝ →ₗ[ℝ] RapidDecaySeq where
   toFun f := ⟨fun n => hermiteCoeffNd (d' + 1) ((multiIndexEquiv d').symm n) f,
-    hermiteCoeffNd_rapid_decayFlat d' f⟩
-  map_add' f g := RapidDecaySeq.ext fun n =>
-    (hermiteCoeffNd_linear (d' + 1) _).map_add f g
+    by exact hermiteCoeffNd_rapid_decayFlat d' f⟩
+  map_add' f g := by
+    exact RapidDecaySeq.ext fun n => (hermiteCoeffNd_linear (d' + 1) _).map_add f g
   map_smul' r f := RapidDecaySeq.ext fun n => by
     simp only [RapidDecaySeq.smul_val, RingHom.id_apply]
     exact (hermiteCoeffNd_linear (d' + 1) _).map_smul r f
@@ -2083,13 +2100,13 @@ noncomputable def toRapidDecayNdCLM (d : ℕ) :
       cont := WithSeminorms.continuous_of_isBounded
         (schwartz_withSeminorms ℝ (EuclideanSpace ℝ (Fin (d' + 1))) ℝ)
         RapidDecaySeq.rapidDecay_withSeminorms
-        _ (toRapidDecayNdLM_isBounded d')
+        _ (by exact toRapidDecayNdLM_isBounded d')
     }
 
 /-! ### Multi-Dimensional Backward Map Construction -/
 
 /-- The flattened multi-d Hermite basis: the n-th basis function via `multiIndexEquiv`. -/
-private noncomputable def flatBasisNd (d : ℕ) (n : ℕ) :
+noncomputable def flatBasisNd (d : ℕ) (n : ℕ) :
     SchwartzMap (EuclideanSpace ℝ (Fin (d + 1))) ℝ :=
   schwartzHermiteBasisNd (d + 1) ((multiIndexEquiv d).symm n)
 
@@ -2200,15 +2217,15 @@ private lemma rapidDecay_pointwise_seminorm_leNd (d : ℕ) (a : RapidDecaySeq) (
           h_ptwise (rapidDecay_seminorm_summableNd d a k l)
 
 /-- The Schwartz function from a rapid-decay multi-d Hermite expansion. -/
-private noncomputable def rapidDecay_schwartzMapNd (d : ℕ) (a : RapidDecaySeq) :
+noncomputable def rapidDecaySchwartzMapNd (d : ℕ) (a : RapidDecaySeq) :
     SchwartzMap (EuclideanSpace ℝ (Fin (d + 1))) ℝ where
   toFun x := ∑' n, a.val n * flatBasisNd d n x
-  smooth' := rapidDecay_hermite_contDiffNd d a
-  decay' k l := ⟨_, rapidDecay_pointwise_seminorm_leNd d a k l⟩
+  smooth' := by exact rapidDecay_hermite_contDiffNd d a
+  decay' k l := by exact ⟨_, rapidDecay_pointwise_seminorm_leNd d a k l⟩
 
 private lemma rapidDecay_schwartzMapNd_apply (d : ℕ) (a : RapidDecaySeq)
     (x : EuclideanSpace ℝ (Fin (d + 1))) :
-    rapidDecay_schwartzMapNd d a x = ∑' n, a.val n * flatBasisNd d n x := rfl
+    rapidDecaySchwartzMapNd d a x = ∑' n, a.val n * flatBasisNd d n x := rfl
 
 private noncomputable instance schwartzMapNd_T2Space (d : ℕ) :
     T2Space (SchwartzMap (EuclideanSpace ℝ (Fin d)) ℝ) := by
@@ -2218,12 +2235,12 @@ private noncomputable instance schwartzMapNd_T2Space (d : ℕ) :
         norm_le_zero_iff.mp ((SchwartzMap.norm_le_seminorm ℝ f x).trans (le_of_eq h)))⟩
   exact inferInstance
 
-/-- The multi-d Hermite expansion converges to `rapidDecay_schwartzMapNd d a`
+/-- The multi-d Hermite expansion converges to `rapidDecaySchwartzMapNd d a`
 in the Schwartz topology.
 -/
 private theorem rapidDecay_hermite_hasSumNd (d : ℕ) (a : RapidDecaySeq) :
-    HasSum (fun n => a.val n • flatBasisNd d n) (rapidDecay_schwartzMapNd d a) :=
-  rapidDecay_hasSum_generic (flatBasisNd d) a (rapidDecay_schwartzMapNd d a)
+    HasSum (fun n => a.val n • flatBasisNd d n) (rapidDecaySchwartzMapNd d a) :=
+  rapidDecay_hasSum_generic (flatBasisNd d) a (rapidDecaySchwartzMapNd d a)
     (rapidDecay_schwartzMapNd_apply d a) (rapidDecay_seminorm_summableNd d a)
     (fun c n l x => scalar_flatBasisNd_iFDeriv_bound d c n l x)
 
@@ -2232,9 +2249,10 @@ private theorem rapidDecay_hermite_summableNd (d : ℕ) (a : RapidDecaySeq) :
     Summable (fun n => a.val n • flatBasisNd d n) :=
   ⟨_, rapidDecay_hermite_hasSumNd d a⟩
 
-private noncomputable def fromRapidDecayNdLM (d : ℕ) :
+/-- The linear map reconstructing a multidimensional Schwartz function from its coefficients. -/
+noncomputable def fromRapidDecayNdLM (d : ℕ) :
     RapidDecaySeq →ₗ[ℝ] SchwartzMap (EuclideanSpace ℝ (Fin (d + 1))) ℝ where
-  toFun := rapidDecay_schwartzMapNd d
+  toFun := rapidDecaySchwartzMapNd d
   map_add' a b := SchwartzMap.ext fun x => by
     change ∑' n, (a + b).val n * flatBasisNd d n x =
       (∑' n, a.val n * flatBasisNd d n x) + (∑' n, b.val n * flatBasisNd d n x)
@@ -2301,7 +2319,7 @@ noncomputable def fromRapidDecayNdCLM (d : ℕ) :
       cont := WithSeminorms.continuous_of_isBounded
         RapidDecaySeq.rapidDecay_withSeminorms
         (schwartz_withSeminorms ℝ (EuclideanSpace ℝ (Fin (d' + 1))) ℝ)
-        _ (fromRapidDecayNdLM_isBounded d')
+        _ (by exact fromRapidDecayNdLM_isBounded d')
     }
 
 /-! ### Left Inverse and Completeness via Injectivity -/
@@ -2311,9 +2329,9 @@ Schwartz function exactly match the input sequence.
 -/
 private lemma hermiteCoeffNd_rapidDecay_schwartzMapNd (d' : ℕ) (a : RapidDecaySeq) (n : ℕ) :
     hermiteCoeffNd (d' + 1) ((multiIndexEquiv d').symm n)
-      (rapidDecay_schwartzMapNd d' a) = a.val n := by
+      (rapidDecaySchwartzMapNd d' a) = a.val n := by
   -- Rewrite the pointwise-tsum Schwartz map to the module-level tsum
-  rw [show (rapidDecay_schwartzMapNd d' a : SchwartzMap _ _) =
+  rw [show (rapidDecaySchwartzMapNd d' a : SchwartzMap _ _) =
       ∑' m, a.val m • flatBasisNd d' m from
     (rapidDecay_hermite_hasSumNd d' a).tsum_eq.symm]
   -- Push hermiteCoeffNd (as CLM) through the tsum
@@ -2327,7 +2345,7 @@ private lemma hermiteCoeffNd_rapidDecay_schwartzMapNd (d' : ℕ) (a : RapidDecay
   simp only [hermiteCoeffNdCLM_apply, map_smul, smul_eq_mul,
     flatBasisNd, hermiteCoeffNd_basisNd_kronecker]
   -- Use injectivity of multiIndexEquiv.symm to simplify the if-condition
-  simp_all
+  simp_all only [EmbeddingLike.apply_eq_iff_eq, mul_ite, mul_one, mul_zero, tsum_ite_eq']
 
 /-- **Completeness of the multi-d Hermite expansion in Schwartz topology.**
 Proved purely algebraically! The series converges to `S_f := from(to(f))`.
@@ -2370,8 +2388,8 @@ noncomputable def schwartzRapidDecayEquivNd (d' : ℕ) :
     (toRapidDecayNdCLM (d' + 1))
     (fromRapidDecayNdCLM (d' + 1))
     -- Left inverse: from(to(f)) = f
-    (fun f =>
-      (rapidDecay_hermite_hasSumNd d' (toRapidDecayNdLM d' f)).unique
+    (fun f => by
+      exact (rapidDecay_hermite_hasSumNd d' (toRapidDecayNdLM d' f)).unique
         (schwartz_hermite_completeness_nd d' f))
     -- Right inverse: to(from(a)) = a
     (fun a => by
@@ -2389,10 +2407,10 @@ theorem schwartzRapidDecayEquivNd_symm_apply (d' : ℕ) (a : RapidDecaySeq)
   simp only [schwartzRapidDecayEquivNd]
   -- Now the goal is fromRapidDecayNdCLM (d'+1) a x = tsum
   -- fromRapidDecayNdCLM (d'+1) for d'+1 ≥ 1 gives fromRapidDecayNdLM d' a
-  -- which is rapidDecay_schwartzMapNd d' a
+  -- which is rapidDecaySchwartzMapNd d' a
   change fromRapidDecayNdCLM (d' + 1) a x = _
-  -- Unfold fromRapidDecayNdCLM to fromRapidDecayNdLM, then to rapidDecay_schwartzMapNd
-  change rapidDecay_schwartzMapNd d' a x = _
+  -- Unfold fromRapidDecayNdCLM to fromRapidDecayNdLM, then to rapidDecaySchwartzMapNd
+  change rapidDecaySchwartzMapNd d' a x = _
   -- By definition, this is ∑' n, a.val n * flatBasisNd d' n x
   change ∑' n, a.val n * flatBasisNd d' n x = _
   -- flatBasisNd d' n = schwartzHermiteBasisNd (d'+1) ((multiIndexEquiv d').symm n)

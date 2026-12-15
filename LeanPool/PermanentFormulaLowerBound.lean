@@ -6,20 +6,17 @@ Authors: OpenAI, Dean Cureton
 
 module
 
-public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Data.Fintype.CardEmbedding
-public import Mathlib.Data.Nat.BitIndices
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import Mathlib.LinearAlgebra.Matrix.Permanent
 import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Logic.Equiv.Embedding
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Data.Nat.BitIndices
 
 /-!
 # Quartic-over-logarithmic lower bound for rational permanent formulas
@@ -446,7 +443,7 @@ private theorem coefficient_adjoin_mem_rationalSkeletonField [Field F]
     splitCoefficientHom (Y := Y) (Z := Z) (F := F) c ∈
       rationalSkeletonField (Y := Y) s := by
   refine IntermediateField.adjoin_induction F
-    (p := fun x _ =>
+    (motive := fun x _ =>
       splitCoefficientHom (Y := Y) (Z := Z) (F := F) x ∈
         rationalSkeletonField (Y := Y) s)
     ?_ ?_ ?_ ?_ ?_ hc
@@ -849,7 +846,7 @@ variable {Y : Type u} {Z : Type v} {F : Type w} [Field F]
 
 private noncomputable def coefficientPolynomial
     (f : MvPolynomial (Y ⊕ Z) F) (α : Y →₀ ℕ) : MvPolynomial Z F :=
-  MvPolynomial.coeff α (MvPolynomial.sumAlgEquiv F Y Z f)
+  (MvPolynomial.sumAlgEquiv F Y Z f).coeff α
 
 private noncomputable def coefficientField (f : MvPolynomial (Y ⊕ Z) F) :
     IntermediateField F (FractionRing (MvPolynomial Z F)) :=
@@ -996,7 +993,7 @@ private theorem totalDegree_succ_le_of_mem_pderiv_support [CommSemiring F]
     (hm : m ∈ (MvPolynomial.pderiv i p).support) :
     Multiset.card (Finsupp.toMultiset m) + 1 ≤ p.totalDegree := by
   classical
-  have hmcoeff : MvPolynomial.coeff m (MvPolynomial.pderiv i p) ≠ 0 :=
+  have hmcoeff : (MvPolynomial.pderiv i p).coeff m ≠ 0 :=
     MvPolynomial.mem_support_iff.mp hm
   have hparent : m + Finsupp.single i 1 ∈ p.support := by
     apply MvPolynomial.mem_support_iff.mpr
@@ -1026,7 +1023,7 @@ private theorem totalDegree_pderiv_lt_of_ne_zero [CommSemiring F]
 private theorem eq_C_of_forall_pderiv_eq_zero [Field F] [CharZero F]
     (p : MvPolynomial ι F)
     (hp : ∀ i : ι, MvPolynomial.pderiv i p = 0) :
-    p = MvPolynomial.C (MvPolynomial.coeff 0 p) := by
+    p = MvPolynomial.C (p.coeff 0) := by
   classical
   apply MvPolynomial.ext _ _
   intro m
@@ -1042,11 +1039,12 @@ private theorem eq_C_of_forall_pderiv_eq_zero [Field F] [CharZero F]
     let m' : ι →₀ ℕ := m - Finsupp.single i 1
     have hcancel : m' + Finsupp.single i 1 = m := by
       exact Finsupp.sub_add_single_one_cancel hi
-    have hder := congrArg (MvPolynomial.coeff m') (hp i)
-    rw [MvPolynomial.coeff_pderiv, hcancel, MvPolynomial.coeff_zero] at hder
+    have hder := congrArg (AddMonoidAlgebra.coeff · m') (hp i)
+    rw [MvPolynomial.coeff_pderiv, hcancel] at hder
+    simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hder
     have hcast : (↑(m' i) + 1 : F) ≠ 0 :=
       Nat.cast_add_one_ne_zero _
-    have hcoeff : MvPolynomial.coeff m p = 0 :=
+    have hcoeff : p.coeff m = 0 :=
       (mul_eq_zero.mp hder).resolve_right hcast
     simpa only [MvPolynomial.coeff_C, Ne.symm hm, ↓reduceIte] using hcoeff
 
@@ -1061,7 +1059,7 @@ private theorem algebraicIndependent_of_jacobianMinor_det_ne_zero
       p.totalDegree = n → MvPolynomial.aeval g p = 0 → p = 0 := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro p hdegree hrelation
       have hpartials : ∀ i : ι, MvPolynomial.pderiv i p = 0 := by
         intro i
@@ -1109,14 +1107,14 @@ private theorem polynomialCoefficientProjection_map_mul
   apply MvPolynomial.ext
   intro s
   have hcoeff (g : MvPolynomial ι E) (index : ι →₀ ℕ) :
-      MvPolynomial.coeff index (polynomialCoefficientProjection φ g) =
-        φ (MvPolynomial.coeff index g) := rfl
+      (polynomialCoefficientProjection φ g).coeff index =
+        φ (g.coeff index) := rfl
   simp only [hcoeff, MvPolynomial.coeff_mul,
     MvPolynomial.coeff_map, map_sum]
   apply Finset.sum_congr rfl
   intro a ha
   simpa [Algebra.smul_def] using
-    φ.map_smul (MvPolynomial.coeff a.1 q) (MvPolynomial.coeff a.2 f)
+    φ.map_smul (q.coeff a.1) (f.coeff a.2)
 
 private theorem polynomialCoefficientProjection_map
     (φ : E →ₗ[K] K)
@@ -1127,9 +1125,9 @@ private theorem polynomialCoefficientProjection_map
   apply MvPolynomial.ext
   intro s
   change
-    φ (MvPolynomial.coeff s (MvPolynomial.map (algebraMap K E) p)) =
-      MvPolynomial.coeff s p
-  simpa only [MvPolynomial.coeff_map] using hφ (MvPolynomial.coeff s p)
+    φ ((MvPolynomial.map (algebraMap K E) p).coeff s) =
+      p.coeff s
+  simpa only [MvPolynomial.coeff_map] using hφ (p.coeff s)
 
 private theorem polynomial_intersection_of_mul
     (f : MvPolynomial ι E) (p q : MvPolynomial ι K)
@@ -1463,9 +1461,7 @@ private theorem normalizedFractionalMatrix_entry_mem_adjoin
       (projectiveMatrixGenerators M ij : Set E)
     change normalizedFractionalMatrix M ij a b ∈
       projectiveMatrixGenerators M ij
-    change normalizedFractionalMatrix M ij a b ∈
-      (Finset.univ.erase ij).image
-        (fun ab => normalizedFractionalMatrix M ij ab.1 ab.2)
+    unfold projectiveMatrixGenerators
     exact Finset.mem_image.mpr
       ⟨(a, b), Finset.mem_erase.mpr ⟨hab, Finset.mem_univ _⟩, rfl⟩
 
@@ -2129,13 +2125,13 @@ private theorem rational_skeleton_trdeg [Field F]
         IntermediateField.adjoin F (s : Set E)
     have hcoeff :
         algebraMap (IntermediateField.adjoin F (s : Set E)) E
-            (MvPolynomial.coeff α g) =
+            (g.coeff α) =
           algebraMap (MvPolynomial Z F) E
             (coefficientPolynomial p α) := by
       simpa [pY, MvPolynomial.coeff_map, coefficientPolynomial]
-        using congrArg (MvPolynomial.coeff α) hg
+        using congrArg (AddMonoidAlgebra.coeff · α) hg
     rw [← hcoeff]
-    exact (MvPolynomial.coeff α g).property
+    exact (g.coeff α).property
   exact
     TranscendenceBounds.trdeg_intermediateField_le_of_adjoin_card_le
       (coefficientField p) s hfield hcard
@@ -2939,51 +2935,30 @@ private theorem MatchingCrossData.assemble_injective
     {T A B : Type*} :
     Function.Injective
       (MatchingCrossData.assemble (T := T) (A := A) (B := B)) := by
-  classical
   intro c d h
   have hrows : c.rows = d.rows := by
     apply Function.Embedding.ext
     intro t
     apply Sum.inr_injective
-    calc
-      Sum.inr (c.rows t) = c.assemble (.inl t) :=
-        (MatchingCrossData.assemble_inl c t).symm
-      _ = d.assemble (.inl t) := DFunLike.congr_fun h (.inl t)
-      _ = Sum.inr (d.rows t) :=
-        MatchingCrossData.assemble_inl d t
+    simpa only [MatchingCrossData.assemble_inl] using
+      congrArg (fun e : T ⊕ A ≃ T ⊕ B => e (.inl t)) h
   have hcols : c.cols = d.cols := by
     apply Function.Embedding.ext
     intro t
     apply Sum.inr_injective
-    calc
-      Sum.inr (c.cols t) = c.assemble.symm (.inl t) :=
-        (MatchingCrossData.assemble_symm_inl c t).symm
-      _ = d.assemble.symm (.inl t) := by rw [h]
-      _ = Sum.inr (d.cols t) :=
-        MatchingCrossData.assemble_symm_inl d t
-  cases c with
-  | mk cr cc ce =>
-      cases d with
-      | mk dr dc de =>
-          change cr = dr at hrows
-          subst dr
-          change cc = dc at hcols
-          subst dc
-          congr 1
-          apply Equiv.ext
-          intro a
-          apply Subtype.ext
-          apply Sum.inr_injective
-          calc
-            Sum.inr (ce a).1 =
-                (MatchingCrossData.mk cr cc ce).assemble (.inr a.1) :=
-              (MatchingCrossData.assemble_remainder
-                (MatchingCrossData.mk cr cc ce) a).symm
-            _ = (MatchingCrossData.mk cr cc de).assemble (.inr a.1) :=
-              DFunLike.congr_fun h (.inr a.1)
-            _ = Sum.inr (de a).1 :=
-              MatchingCrossData.assemble_remainder
-                (MatchingCrossData.mk cr cc de) a
+    simpa only [MatchingCrossData.assemble_symm_inl] using
+      congrArg (fun e : T ⊕ A ≃ T ⊕ B => e.symm (.inl t)) h
+  obtain ⟨cr, cc, ce⟩ := c
+  obtain ⟨dr, dc, de⟩ := d
+  cases hrows
+  cases hcols
+  congr 1
+  apply Equiv.ext
+  intro a
+  apply Subtype.ext
+  apply Sum.inr_injective
+  simpa only [MatchingCrossData.assemble_remainder] using
+    congrArg (fun e : T ⊕ A ≃ T ⊕ B => e (.inr a.1)) h
 
 private noncomputable def MatchingCrossData.toPermutation
     {T A B : Type*} (c : MatchingCrossData T A B) :
@@ -3251,8 +3226,8 @@ private theorem matchingPolynomial_coeff_binaryDegree {F : Type*} [CommRing F]
     ac_rfl
   · have h_empty : P = ∅ := Finset.not_nonempty_iff_eq_empty.mp hP
     subst P
-    simp only [matchingPolynomial_empty, matchingBinaryDegree_empty, Polynomial.coeff_one_zero,
-      Finset.card_empty,
+    simp only [matchingPolynomial_empty, matchingBinaryDegree_empty,
+      AddMonoidAlgebra.coeff_one_zero, Finset.card_empty,
       pow_zero, Nat.factorial_zero, Nat.cast_one, mul_one]
 
 private theorem matchingPolynomial_coeff_binaryDegree_ne_zero
@@ -3604,7 +3579,7 @@ private theorem matchingPolynomialEvaluationMatrix_det_ne_zero
   apply mul_ne_zero
   · exact Matrix.det_vandermonde_ne_zero_iff.mpr hp
   · rw [Matrix.det_of_isUpperTriangular
-      (Matrix.matrixOfPolynomials_blockTriangular g
+      (Matrix.matrixOfPolynomials_isUpperTriangular g
         (fun d => (hdegree d).le))]
     apply Finset.prod_ne_zero_iff.mpr
     intro d _
@@ -3914,8 +3889,8 @@ private theorem matching_leftWeightedAvoidingInjectionSum
     fun rho => ∏ u : ↥P, p (rho u).1 ^ (2 ^ (u.1 : ℕ))
   have h := sum_sumEmbedding_left_weight
     (β := ↥Q) (γ := {j : Fin m // j ≠ b}) w
-  simpa [w, matchingAvoidingInjectionSum,
-    matching_card_omitted_external] using h
+  simpa only [w, matchingAvoidingInjectionSum, matching_card_omitted_external,
+    Fintype.card_coe, Function.Embedding.trans_apply, Function.Embedding.inl_apply] using h
 
 private theorem matching_rightWeightedAvoidingInjectionSum
     {F : Type*} [CommSemiring F] {ell m : ℕ}
@@ -3930,8 +3905,8 @@ private theorem matching_rightWeightedAvoidingInjectionSum
     fun rho => ∏ v : ↥Q, q (rho v).1 ^ (2 ^ (v.1 : ℕ))
   have h := sum_sumEmbedding_right_weight
     (α := ↥P) (γ := {j : Fin m // j ≠ a}) w
-  simpa [w, matchingAvoidingInjectionSum,
-    matching_card_omitted_external] using h
+  simpa only [w, matchingAvoidingInjectionSum, matching_card_omitted_external,
+    Fintype.card_coe, Function.Embedding.trans_apply, Function.Embedding.inr_apply] using h
 
 private noncomputable def matchingCrossWeight
     {F : Type*} [CommMonoid F] {ell m : ℕ}
@@ -4245,7 +4220,7 @@ private noncomputable def matchingRemainingIndexEquiv
   (Equiv.ofInjective
     (matchingRemainingIndexEmbedding e S a)
     (matchingRemainingIndexEmbedding e S a).injective).trans
-      (Equiv.setCongr (matchingRemainingIndexEmbedding_range e S a))
+      (Set.equivOfEq (matchingRemainingIndexEmbedding_range e S a))
 
 private noncomputable def matchingReducedEquiv
     {ell m : ℕ} (S : Finset (Fin ell ⊕ Fin ell))
@@ -5518,8 +5493,7 @@ private theorem four_mul_clog_two_lt_self {n : ℕ} (hn : 32 ≤ n) :
   · omega
   · have hsix : 6 ≤ Nat.clog 2 n := by omega
     have hpow : 2 ^ (Nat.clog 2 n - 1) < n := by
-      simpa only [Nat.pred_eq_sub_one] using (Nat.pow_pred_clog_lt_self (b := 2) (by norm_num)
-        (x := n) (by omega))
+      simpa only [Nat.pred_eq_sub_one] using (Nat.pow_pred_clog_lt_self 2 (x := n) (by omega))
     exact (four_mul_le_two_pow_pred (Nat.clog 2 n) hsix).trans_lt hpow
 
 private theorem matching_block_size_le_half {n : ℕ} (hn : 32 ≤ n) :
@@ -5542,7 +5516,7 @@ private theorem clog_two_cast_le_two_mul_logb {n : ℕ} (hn : 2 ≤ n) :
   have hclog : 0 < Nat.clog 2 n :=
     Nat.clog_pos (by norm_num) (by omega)
   have hpow : 2 ^ (Nat.clog 2 n).pred < n :=
-    Nat.pow_pred_clog_lt_self (by norm_num) (by omega)
+    Nat.pow_pred_clog_lt_self 2 (by omega)
   have hpow_real :
       (2 : ℝ) ^ (Nat.clog 2 n).pred < (n : ℝ) := by
     exact_mod_cast hpow
@@ -5853,16 +5827,16 @@ private theorem coefficientPolynomial_rename_outside
           MvPolynomial.coeff_C, MvPolynomial.mapAlgHom_apply, AlgEquiv.toAlgHom_toRingHom,
             MvPolynomial.map_C,
           RingHom.coe_coe, L, R]
-  change MvPolynomial.coeff α
+  change AddMonoidAlgebra.coeff
     ((MvPolynomial.sumAlgEquiv F Y W)
       (MvPolynomial.renameEquiv F
-        (Equiv.sumCongr (Equiv.refl Y) e) f)) = _
-  change MvPolynomial.coeff α (L f) = _
+        (Equiv.sumCongr (Equiv.refl Y) e) f)) α = _
+  change AddMonoidAlgebra.coeff (L f) α = _
   rw [h]
-  change MvPolynomial.coeff α
+  change AddMonoidAlgebra.coeff
     (MvPolynomial.map
       (MvPolynomial.renameEquiv F e).toRingHom
-      ((MvPolynomial.sumAlgEquiv F Y Z) f)) = _
+      ((MvPolynomial.sumAlgEquiv F Y Z) f)) α = _
   rw [MvPolynomial.coeff_map]
   rfl
 

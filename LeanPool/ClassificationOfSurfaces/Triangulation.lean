@@ -3,11 +3,12 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicComplex
+public import Mathlib.Geometry.Manifold.Instances.Real
 import LeanPool.ClassificationOfSurfaces.Moise.ChartInduction
 import LeanPool.ClassificationOfSurfaces.Moise.DualConnectivity
-import LeanPool.ClassificationOfSurfaces.Moise.GeometricTriangulation
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.List.Rotate
 
 /-!
 # Finite surface triangulations
@@ -21,6 +22,8 @@ An arbitrary `FiniteSurfaceTriangulation` record does not certify that its incid
 its stored realization. The classification proof therefore starts from `GeometricTriangulation`
 and uses the incidence certificate constructed by its bridge.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -463,7 +466,7 @@ theorem incidenceCertificate_of_surfaceIncidence
     apply Subtype.ext
     exact Finset.eq_of_powersetCard_eq
       ((T.triangle_card f).trans (T.triangle_card g).symm)
-      (by decide) (by simp [T.triangle_card f])
+      (by decide) (by simp only [T.triangle_card f, Nat.reduceLeDiff])
       (T.powersetCard_eq_of_boundary_rotated hrot)
   · intro e
     rcases Finset.mem_biUnion.mp e.2 with ⟨t, ht, hep⟩

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp Five-Distance and Sup-Norm Gap Theorems
+  description: 'Formalizes sharp gap theorems for Kronecker sequences on tori: the
+    Euclidean five-distance theorem on the 2-torus and the sup-norm gap bound, together
+    with explicit arithmetic witnesses realizing the extremal cases - five distinct
+    nearest-neighbour distances for the Euclidean and sup-norm metrics in dimension
+    two, and nine distinct sup-norm distances in dimension three (Haynes-Marklof-Ramirez),
+    via exact modular arithmetic on best simultaneous Diophantine approximations.'
+  authors:
+  - Vico Bonfioli
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J71
+sources:
+- title: Higher dimensional gap theorems for the maximum metric
+  id: https://arxiv.org/abs/2010.08842
+  relationship: formalizes
+  authors:
+  - Alan Haynes
+  - Jens Marklof
+  - Ana Cristina Moreira Ramirez
+related_formalizations:
+- name: ElVec1o/five-distance-sharp
+  id: https://github.com/ElVec1o/five-distance-sharp
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ThreeGap.LinftyRecords3.nine_attained
+  - declaration: ThreeGap.EuclideanRecords.sharp_attained
+  - declaration: ThreeGap.LinftyRecords.sharp_attained
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Locally presentable categories and Gabriel–Ulmer duality
+  description: Structure theorems for locally presentable and accessible categories,
+    built on Mathlib's carriers. A locally presentable category is complete; it is
+    locally κ-presentable exactly when it is a full reflective subcategory of a presheaf
+    category on a small category, with κ-accessible inclusion, and exactly when it
+    is a small-orthogonality class of presheaves for maps between κ-presentable presheaves.
+    A category is locally presentable exactly when it is accessible and complete.
+    Between locally presentable categories, a functor is a right adjoint exactly when
+    it preserves limits and is accessible, and a left adjoint exactly when it preserves
+    colimits. A category is finitely accessible exactly when it is Ind A for a small
+    A. Gabriel–Ulmer duality on objects and morphisms is proved; every locally κ-presentable
+    category is the category of κ-small-limit-preserving functors from a small theory
+    with κ-small limits, the theory is recovered as the opposite of the κ-presentable
+    models, and the κ-accessible right adjoints between categories of models are the
+    restrictions along morphisms of theories. Algebras of finite-product theories
+    form a locally finitely presentable category with sifted colimits computed pointwise,
+    the colimit of the initial chain of an endofunctor that preserves it is an initial
+    algebra, models of theories with D-limits form a reflective locally presentable
+    subcategory, and generation under D-limits is detected by fully faithful D-functors.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 18C35
+  - 18C10
+  - 18A40
+sources:
+- title: Locally presentable and accessible categories (J. Adámek, J. Rosický)
+  id: https://doi.org/10.1017/CBO9780511600579
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.LocallyPresentableCategories.hasLimitsOfSize_of_isCardinalLocallyPresentable
+  - declaration: LeanPool.LocallyPresentableCategories.isCardinalLocallyPresentable_iff_exists_reflective
+  - declaration: LeanPool.LocallyPresentableCategories.isRightAdjoint_iff
+  - declaration: LeanPool.LocallyPresentableCategories.isLeftAdjoint_iff
+  - declaration: LeanPool.LocallyPresentableCategories.isFinitelyAccessibleCategory_iff_exists_ind
+  - declaration: LeanPool.LocallyPresentableCategories.isCardinalLocallyPresentable_iff_exists_isLocal
+  - declaration: LeanPool.LocallyPresentableCategories.isCardinalLocallyPresentable_iff_exists_models
+  - declaration: LeanPool.LocallyPresentableCategories.nonempty_isCardinalPresentable_models_equivalence
+  - declaration: LeanPool.LocallyPresentableCategories.exists_iso_restrict
+  - declaration: LeanPool.LocallyPresentableCategories.isLocallyPresentable_iff_isAccessibleCategory_and_hasLimits
+  - declaration: LeanPool.LocallyPresentableCategories.isCardinalLocallyPresentable_models
+  - declaration: LeanPool.LocallyPresentableCategories.restrict_isRightAdjoint
+  - declaration: LeanPool.LocallyPresentableCategories.isLocallyFinitelyPresentable_algebras
+  - declaration: LeanPool.LocallyPresentableCategories.preservesColimitsOfShape_algebras_ι
+  - declaration: LeanPool.LocallyPresentableCategories.exists_isInitial_algebra_colimit_initialChain
+  - declaration: LeanPool.LocallyPresentableCategories.isRightAdjoint_ι_dModels
+  - declaration: LeanPool.LocallyPresentableCategories.generates_iff_essSurj
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

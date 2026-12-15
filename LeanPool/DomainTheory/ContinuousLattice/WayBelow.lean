@@ -3,10 +3,12 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import Mathlib.Order.CompleteLattice.Basic
-import Mathlib.Order.UpperLower.Basic
-import Mathlib.Order.Directed
+public import Mathlib.Order.UpperLower.Basic
+public import Mathlib.Order.CompleteLattice.Defs
+
+import Mathlib.Tactic.Set -- shake: keep
 
 /-!
 # The induced (Scott) topology and the way-below relation (Scott 1972, §2)
@@ -42,6 +44,8 @@ Proposition 2.2 (vi) and (vii) fall straight out of the open-set axioms.
 This is the classical/topological version of the theory, so we reason classically.
 -/
 
+@[expose] public section
+
 namespace Domain.ContinuousLattice
 
 variable {D : Type*} [CompleteLattice D]
@@ -59,7 +63,7 @@ theorem ScottOpen.isUpperSet {U : Set D} (h : ScottOpen U) : IsUpperSet U := h.1
 
 theorem scottOpen_univ : ScottOpen (Set.univ : Set D) := by
   refine ⟨isUpperSet_univ, fun S hS _ _ => ?_⟩
-  simp_all
+  simpa only [Set.inter_univ] using hS
 
 theorem scottOpen_inter {U V : Set D} (hU : ScottOpen U) (hV : ScottOpen V) :
     ScottOpen (U ∩ V) := by

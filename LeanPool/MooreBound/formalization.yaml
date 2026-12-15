@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Asymptotically attaining the Moore bound
+  description: Proves that, for each fixed positive diameter k, the largest order
+    of a finite simple graph with maximum degree at most d and extended diameter at
+    most k is asymptotic to d^k as d tends to infinity. Constructs regular halved-flag
+    graphs over every finite field, with exact order and diameter, a sharp degree
+    cap, and matching asymptotics through all prime powers. Also proves the corresponding
+    lower-limit bound for the edge extremum defined using line-graph diameter. Reusable
+    infrastructure includes common bases for complete flags, odd-even sorting routes,
+    exact flag enumeration, projective-line completion counts, and bipartite graph
+    expansion. The analytic bridge retains the Wiener-Ikehara and prime-counting dependency
+    closure from the Apache-2.0 PrimeNumberTheoremAnd project. The paper describes
+    AI-assisted formalization supervised by the human authors.
+  authors:
+  - Wouter Cames van Batenburg
+  - Samuel Korsky
+  - PrimeNumberTheoremAnd contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C35
+  - 05B25
+  - 11N05
+sources:
+- title: Asymptotically attaining the Moore bound
+  id: https://arxiv.org/abs/2608.03965
+  relationship: formalizes
+  authors:
+  - Wouter Cames van Batenburg
+  - Samuel Korsky
+related_formalizations:
+- name: woutercvb/wewantmoore
+  id: https://github.com/woutercvb/wewantmoore
+  relationship: adapts
+  note: 'Source revision recorded on import: d59bd80ea93fabb9faf769e790ab47692645e022.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MooreBound.DegreeDiameter.theorem_1_1
+  - declaration: MooreBound.DegreeDiameter.corollary_1_2
+  - declaration: MooreBound.DegreeDiameter.proposition_3_1
+  - declaration: MooreBound.DegreeDiameter.alternating_route
+  - declaration: MooreBound.prime_between
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

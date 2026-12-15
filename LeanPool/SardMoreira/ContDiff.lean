@@ -3,29 +3,25 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Polyrith
+import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+
+public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import LeanPool.SardMoreira.ToMathlib.ContinuousLinearMap
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # LeanPool.SardMoreira.ContDiff
 -/
+
+@[expose] public section
 
 open scoped unitInterval Topology NNReal
 open Function Asymptotics Filter Set
@@ -82,7 +78,8 @@ theorem length_eq_iff : c.length = n ↔ c = atomic n := by
     suffices ∀ i, emb i 0 = i by
       ext i j : 2
       convert this i
-    rw [← funext_iff, ← StrictMono.range_inj, Surjective.range_eq, Surjective.range_eq]
+    rw [← funext_iff, ← StrictMono.range_inj_of_wellFoundedLT, Surjective.range_eq,
+      Surjective.range_eq]
     exacts [surjective_id, Finite.surjective_of_injective parts_strictMono.injective,
       parts_strictMono, strictMono_id]
   rfl

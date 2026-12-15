@@ -3,16 +3,17 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Analysis.Normed.Lp.WithLp
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.Data.Finsupp.Pointwise
-import Mathlib.Data.Int.Star
-import Mathlib.GroupTheory.Commensurable
-import Mathlib.GroupTheory.DoubleCoset
+public import Mathlib.GroupTheory.Commensurable
+public import Mathlib.GroupTheory.DoubleCoset
+public import Mathlib.Algebra.Group.Finsupp
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
 import Mathlib.Order.CompletePartialOrder
-import Mathlib.Tactic.Group
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Hecke Rings: Basic Definitions
@@ -21,6 +22,8 @@ Basic definitions for Hecke rings following Shimura Ch. 3: `HeckePair`, double c
 spaces `HeckeCoset` and `HeckeLeftCoset`, the Hecke ring type `𝕋`, and foundational double coset
 lemmas.
 -/
+
+@[expose] public section
 
 open MulOpposite Set DoubleCoset Subgroup Subgroup.Commensurable
 
@@ -57,7 +60,8 @@ lemma conjAct_smul_elt_eq (h : H) :
 /-- A left coset contained in another left coset is equal to it. -/
 lemma leftCoset_eq_of_subset (a b : G)
     (h : {a} * (H : Set G) ⊆ {b} * H) : {a} * (H : Set G) = {b} * H := by
-  have ha : a ∈ {a} * (H : Set G) := by rw [Set.mem_mul]; use a; simp
+  have ha : a ∈ {a} * (H : Set G) := by rw [Set.mem_mul]; use a; simp only [mem_singleton_iff,
+    SetLike.mem_coe, mul_eq_left, exists_eq_right, one_mem, and_self]
   have hb := h ha; rw [Set.mem_mul] at hb
   obtain ⟨b', hb', y, hy, hb_eq⟩ := hb; simp only [mem_singleton_iff] at hb'
   rw [← hb_eq, hb', ← Set.singleton_mul_singleton, mul_assoc,
@@ -271,7 +275,7 @@ lemma inter_mul_conjAct_eq_conjAct (g : G) :
   Subset.antisymm
     (le_trans (Set.inter_mul_subset (s₁ := (H : Set G))
       (s₂ := (ConjAct.toConjAct g • H)) (t := (ConjAct.toConjAct g • H)))
-      (by simp [conjAct_mul_self_eq_self]))
+      (by simp only [conjAct_mul_self_eq_self, inter_subset_right]))
     (subset_mul_right _ ⟨Subgroup.one_mem H, Subgroup.one_mem (ConjAct.toConjAct g • H)⟩)
 
 /-- Right multiplication by a singleton is cancellative. -/
@@ -297,7 +301,8 @@ lemma DoubleCoset.doubleCoset_eq_iUnion_leftCosets (g : G) :
   rw [conjAct_smul_coe_eq] at *; simp_rw [← mul_assoc] at h2; rw [h2]
   have : (Subgroup.map H.subtype
       ((ConjAct.toConjAct g • H).subgroupOf H)).subgroupOf H =
-    (ConjAct.toConjAct g • H).subgroupOf H := by simp
+    (ConjAct.toConjAct g • H).subgroupOf H := by simp only [subgroupOf_map_subtype,
+      inf_subgroupOf_right]
   rw [this]
   have h1 : ∀ (i : H ⧸ (ConjAct.toConjAct g • H).subgroupOf H),
       ((i.out) : G) • ((H : Set G) ∩ ({g} * ↑H * {g⁻¹})) *
@@ -352,7 +357,7 @@ lemma doubleCoset_mul_eq_iUnion_doubleCoset (g h : G) :
 lemma DoubleCoset.doubleCoset_one_mul (h : G) :
     DoubleCoset.doubleCoset h (H : Set G) H =
     ⋃ (_ : H ⧸ (ConjAct.toConjAct h • H).subgroupOf H),
-      DoubleCoset.doubleCoset h H H := by simp [Set.iUnion_const]
+      DoubleCoset.doubleCoset h H H := by simp only [iUnion_const]
 
 /-- The Hecke ring type: formal `Z`-linear combinations of double cosets `HeckeCoset P`.
     Changed from `def` to `abbrev` for transparency in instance resolution (Lean 4.29+). -/
@@ -372,7 +377,7 @@ abbrev decompQuot (P : HeckePair G) (g : P.Δ) :=
 /-- The decomposition quotient is finite because `Δ ≤ commensurator(H)`. -/
 noncomputable instance instFintypeDecompQuot (P : HeckePair G) (g : P.Δ) :
     Fintype (decompQuot P g) :=
-  Subgroup.fintypeOfIndexNeZero (P.h₁ g.2).1
+  Subgroup.fintypeOfIndexNeZero (P.h₁ g.2).1.relIndex_ne_zero
 
 /-- Products of the form `a · h · b` with `h ∈ H`, `a, b ∈ Δ` remain in `Δ`. -/
 lemma delta_mul_mem (i : H) (a b : Δ) (h₀ : H.toSubmonoid ≤ Δ) :

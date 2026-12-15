@@ -3,8 +3,18 @@ Copyright (c) 2026 Alexey Milovanov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alexey Milovanov
 -/
-import LeanPool.BooleanIsoperimetry.SimplicialCompression
-import LeanPool.BooleanIsoperimetry.LayerWindows
+module
+
+public import LeanPool.BooleanIsoperimetry.SimplicialCompression
+public import LeanPool.BooleanIsoperimetry.LayerWindows
+public import LeanPool.BooleanIsoperimetry.Cascade
+public import Mathlib.Combinatorics.SetFamily.Compression.UV
+import LeanPool.BooleanIsoperimetry.Macaulay
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # Frankl-Furedi compression layer
@@ -13,6 +23,8 @@ This file formalizes paired compression and terminalization infrastructure for
 families in the Boolean cube, connecting compressed families to canonical
 simplicial initial segments.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open scoped FinsetFamily
@@ -747,7 +759,7 @@ lemma compress_VU_eq_blockReplace {N : ℕ} {U V : Cube N} (hd : Disjoint U V) (
     UV.compress V U S = (if U ⊆ S ∧ Disjoint V S then blockReplace U V S else S) := by
   unfold UV.compress blockReplace
   by_cases h : U ⊆ S ∧ Disjoint V S
-  · rw [ite_eq_left h, ite_eq_left ⟨h.2, h.1⟩, Finset.sup_eq_union, Finset.union_sdiff_distrib]
+  · rw [ite_eq_left h, ite_eq_left ⟨h.2, h.1⟩, Finset.union_sdiff_distrib]
     have hVU : V \ U = V := (Finset.sdiff_eq_self_iff_disjoint).2 hd.symm
     rw [hVU]
   · rw [ite_eq_right h, ite_eq_right (by tauto)]

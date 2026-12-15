@@ -3,11 +3,14 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import Mathlib.RingTheory.MatrixAlgebra
-import Mathlib.LinearAlgebra.TensorProduct.Matrix
+module
+
+public import Mathlib.RingTheory.MatrixAlgebra
+public import Mathlib.Logic.Equiv.PartialEquiv
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
-import LeanPool.Monlib4.LinearAlgebra.Matrix.Basic
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.FiniteDimensional
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Kronecker product to the tensor product
@@ -16,6 +19,8 @@ This file contains the definition of `tensorToKronecker` and
 `kroneckerToTensor`, the algebra equivalences between `⊗ₜ` and `⊗ₖ`.
 
 -/
+
+@[expose] public section
 
 
 open scoped TensorProduct BigOperators Kronecker
@@ -107,10 +112,8 @@ theorem TensorProduct.matrix_eq_sum_std_basis (x : Matrix m m R ⊗[R] Matrix n 
 
 theorem TensorProduct.toKronecker_hMul (x y : Matrix m m R ⊗[R] Matrix n n R) :
     toKronecker (x * y) = toKronecker x * toKronecker y :=
-x.induction_on
- (by simp only [zero_mul, map_zero])
- (y.induction_on
-  (by simp only [mul_zero, map_zero, implies_true])
+x.inductionOn
+ (y.inductionOn
   (fun _ _ _ _ => by
     simp only [Algebra.TensorProduct.tmul_mul_tmul, toKronecker_apply, Matrix.mul_kronecker_mul])
   (fun _ _ h1 h2 _ _ => by simp only [_root_.map_add, h1, h2, mul_add]))

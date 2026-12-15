@@ -3,25 +3,19 @@ Copyright (c) 2026 Vasily Ilin, Brian Nugent. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin, Brian Nugent
 -/
+module
 
-import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import Mathlib.Topology.Sheaves.Functors
+public import Mathlib.Topology.Sheaves.LocallySurjective
+public import Mathlib.Algebra.Category.Grp.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import LeanPool.GrothendieckVanishing.AbelianSheaves
 import Mathlib.Algebra.Category.Grp.EpiMono
-import Mathlib.Algebra.Category.Grp.FilteredColimits
-import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
 import Mathlib.Algebra.Category.Grp.Zero
-import Mathlib.Algebra.Homology.ShortComplex.Exact
-import Mathlib.CategoryTheory.Abelian.FunctorCategory
-import Mathlib.CategoryTheory.Adjunction.Additive
-import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
-import Mathlib.CategoryTheory.Sites.Abelian
-import Mathlib.CategoryTheory.Sites.EpiMono
-import Mathlib.CategoryTheory.Sites.LocallyBijective
-import Mathlib.CategoryTheory.Sites.LocallyInjective
-import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
-import Mathlib.Topology.Sheaves.Functors
-import Mathlib.Topology.Sheaves.LocallySurjective
-import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
-import Mathlib.Topology.Sheaves.Stalks
+import Mathlib.CategoryTheory.Limits.Filtered
+import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
 /-!
 # Closed immersions
@@ -51,15 +45,13 @@ Main results:
   `0 → ker(η) → F → i_*(i^*F) → 0` associated to a closed immersion.
 -/
 
+@[expose] public section
+
 open CategoryTheory TopologicalSpace Opposite Limits
 
 universe u
 
 noncomputable section
-
-instance sheafAbelianAddCommGrp (X : TopCat.{u}) :
-    Abelian (TopCat.Sheaf AddCommGrpCat.{u} X) :=
-  inferInstanceAs (Abelian (CategoryTheory.Sheaf _ _))
 
 namespace TopCat
 
@@ -331,6 +323,13 @@ instance closedIncl_pushforward_preservesEpis
       (TopCat.closedIncl hs)).map (ObjectProperty.homMk f.hom))
     exact epi_pushforward_map_closedIncl_of_locallySurjective
       (hs := hs) (F := F.obj) (G := G.obj) F.property G.property f.hom hf_loc
+
+instance closedIncl_pushforward_isRightAdjoint
+    {X : TopCat.{u}} {s : Set X} (hs : IsClosed s) :
+    (TopCat.Sheaf.pushforward AddCommGrpCat.{u}
+      (TopCat.closedIncl hs)).IsRightAdjoint :=
+  (TopCat.Sheaf.pullbackPushforwardAdjunction AddCommGrpCat.{u}
+    (TopCat.closedIncl hs)).isRightAdjoint
 
 instance closedIncl_pushforward_preservesMonos
     {X : TopCat.{u}} {s : Set X} (hs : IsClosed s) :

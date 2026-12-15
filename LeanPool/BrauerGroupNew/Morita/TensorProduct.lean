@@ -3,14 +3,25 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
-import LeanPool.BrauerGroupNew.Morita.ChangeOfRings
+public import LeanPool.BrauerGroupNew.Morita.ChangeOfRings
+public import Mathlib.RingTheory.TensorProduct.Maps
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Rat.Floor
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.Continuity.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.BrauerGroupNew.Morita.TensorProduct
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.Morita.TensorProduct`.
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -258,9 +269,8 @@ abbrev toModuleOverTensor : TensorModule R A C ⥤ ModuleCat (A ⊗[R] C) where
   map {M N} f := ModuleCat.ofHom {
     __ := f.hom.hom
     map_smul' ac m := by
-      induction ac using TensorProduct.induction_on with
-      | zero => simp
-      | tmul a c => simp [moduleAux_apply, TensorModule.commutes_apply]
+      induction ac using TensorProduct.inductionOn with
+      | tmul a c => simp [TensorModule.commutes_apply]
       | add _ _ _ _ => simp_all [add_smul]
   }
   map_id M := by ext; simp
@@ -291,7 +301,7 @@ abbrev e01 (M : TensorModule R A C) :
       · exact AddHom.id _
       · intro a m
         change a • m = (moduleAux R A C M (a ⊗ₜ[R] (1 : C))) m
-        simp [moduleAux_apply]
+        rw [moduleAux_apply, map_one, one_apply_eq_self]
     · exact id
     · exact congrFun rfl
     · exact congrFun rfl)) fun c ↦ by
@@ -322,10 +332,7 @@ abbrev e02 (M : ModuleCat (A ⊗[R] C)) :
     · have key : ∀ (ac : A ⊗[R] C) (m : M),
           (moduleAux R A C ((fromModuleOverTensor R A C).obj M) ac) m = ac • m := by
         intro ac m
-        induction ac using TensorProduct.induction_on with
-        | zero =>
-          rw [map_zero]
-          exact (zero_smul _ m).symm
+        induction ac using TensorProduct.inductionOn with
         | tmul a c =>
           refine (moduleAux_apply R A C ((fromModuleOverTensor R A C).obj M) a c m).trans ?_
           change (a ⊗ₜ[R] (1 : C)) • (((1 : A) ⊗ₜ[R] c) • m) = (a ⊗ₜ[R] c) • m

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Classification of groups of order p * q
+  description: Classification of noncyclic finite groups of order p*q, including the
+    prime-square direct-product case and the p<q semidirect-product normal form.
+  authors:
+  - Scott Harper
+  - Peiran Wu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20D20
+  - 20E22
+  - 20D60
+sources:
+- title: Classification of groups of order p * q
+  id: https://arxiv.org/abs/2501.09769
+  relationship: formalizes
+related_formalizations:
+- name: wupr/order-p-q
+  id: https://github.com/wupr/order-p-q
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OrderPQ.exists_card_eq_prime_mul_prime_and_not_isCyclic_iff
+  - declaration: OrderPQ.nonempty_mulEquiv_of_card_eq_prime_mul_prime_of_not_isCyclic
+  - declaration: OrderPQ.nonempty_mulEquiv_semidirectProduct_of_card_eq_prime_mul_prime
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

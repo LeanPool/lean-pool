@@ -3,14 +3,16 @@ Copyright (c) 2026 Math Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Math Inc
 -/
-import LeanPool.Erdos1196.Basic
+module
+
+public import LeanPool.Erdos1196.Basic
 import LeanPool.Erdos1196.PreliminariesMertens
 import LeanPool.Erdos1196.PreliminariesTailAux
-import Mathlib.Analysis.SpecialFunctions.Log.InvLog
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.NumberTheory.AbelSummation
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Function.Floor
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import Mathlib.NumberTheory.Chebyshev
 
 /-!
 # Tail estimates for primitive sets above `x`
@@ -25,6 +27,8 @@ The arithmetic input for the Mertens partial sums lives in
 
 * `tailEstimate`
 -/
+
+@[expose] public section
 
 open scoped ArithmeticFunction BigOperators Topology
 open Filter MeasureTheory
@@ -709,7 +713,9 @@ lemma tailEstimate :
           (MeasureTheory.volume.restrict (Set.Ioi (y : ℝ))) := by
       have hE_meas :
           AEStronglyMeasurable E (MeasureTheory.volume.restrict (Set.Ioi (y : ℝ))) := by
-        measurability
+        have hfloor : Measurable (fun t : ℝ => mertensPartialSum ⌊t⌋₊) :=
+          (measurable_of_countable mertensPartialSum).comp Nat.measurable_floor
+        exact ((hfloor.sub_const _).sub (Real.measurable_log.sub_const _)).aestronglyMeasurable
       exact ((aestronglyMeasurable_tailKernelDerivFactor hm hy).mul hE_meas).congr hderivE_dom.symm
     rw [IntegrableOn] at hmajor ⊢
     exact Integrable.mono' hmajor hmeas hderivE_bound

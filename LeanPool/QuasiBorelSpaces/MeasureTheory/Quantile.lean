@@ -3,16 +3,19 @@ Copyright (c) 2026 Anthony Vandikas, Kiarash Sotoudeh. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Anthony Vandikas, Kiarash Sotoudeh
 -/
+module
 
-import Mathlib.Probability.CDF
+public import Mathlib.Probability.CDF
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
 import LeanPool.QuasiBorelSpaces.MeasureTheory.Measure
-import Mathlib.MeasureTheory.Constructions.UnitInterval
 
 /-!
 # LeanPool.QuasiBorelSpaces.MeasureTheory.Quantile
 
 Imported Lean Pool material for `LeanPool.QuasiBorelSpaces.MeasureTheory.Quantile`.
 -/
+
+@[expose] public section
 
 
 namespace MeasureTheory
@@ -41,7 +44,8 @@ private lemma exists_unitIntervalRat_btwn
   obtain ⟨k, hk₁, hk₂⟩ := exists_rat_btwn h
   exact ⟨⟨⟨k, by grind⟩, by use k⟩, hk₁, hk₂⟩
 
-private noncomputable def cdf (μ : Measure I) (i : I) : I where
+/-- The cumulative distribution function as a map from the unit interval to itself. -/
+noncomputable def cdf (μ : Measure I) (i : I) : I where
   val := ProbabilityTheory.cdf (μ.map Subtype.val) i
   property := by
     simp only [
@@ -51,9 +55,7 @@ private noncomputable def cdf (μ : Measure I) (i : I) : I where
 @[simp]
 private lemma cdf_apply_val (μ : Measure I) [IsProbabilityMeasure μ] (i : I)
     : (cdf μ i).val = (μ (Set.Iic i)).toReal := by
-  have : IsProbabilityMeasure (μ.map Subtype.val) := by
-    apply Measure.isProbabilityMeasure_map
-    fun_prop
+  have : IsProbabilityMeasure (μ.map Subtype.val) := inferInstance
   simp only [cdf, ProbabilityTheory.cdf_eq_real, Measure.real]
   rw [Measure.map_apply]
   · rfl
@@ -65,9 +67,7 @@ private lemma measurable_cdf
     {μ : A → Measure I} [∀ x, IsProbabilityMeasure (μ x)] (hμ : Measurable μ)
     {i : A → I} (hi : Measurable i)
     : Measurable fun x ↦ cdf (μ x) (i x) := by
-  have {x} : IsProbabilityMeasure  ((μ x).map Subtype.val) := by
-    apply Measure.isProbabilityMeasure_map
-    fun_prop
+  have {x} : IsProbabilityMeasure  ((μ x).map Subtype.val) := inferInstance
   have : ProbabilityTheory.IsFiniteKernel ⟨μ, hμ⟩ := by
     use 1
     simp only [ENNReal.one_lt_top, measure_univ, le_refl, implies_true, and_self]

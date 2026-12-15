@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Factorization Systems
+  description: Formalizes factorization systems, orthogonality, orthogonal complements,
+    and the standard construction from weak factorization plus orthogonality.
+  authors:
+  - Ivan Kobe
+  license: MIT
+classification:
+  msc2020:
+  - 18A32
+  - 18A40
+sources:
+- title: Category Theory in Context
+  id: https://emilyriehl.github.io/files/context.pdf
+  relationship: formalizes
+  authors:
+  - Emily Riehl
+related_formalizations:
+- name: ivankobe/FactorizationSystems
+  id: https://github.com/ivankobe/FactorizationSystems
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CategoryTheory.FactorizationSystemCharacterization
+  - declaration: CategoryTheory.FactorizationSystem
+  - declaration: CategoryTheory.orthogonal
+  - declaration: CategoryTheory.right_orthogonal_complement
+  - declaration: CategoryTheory.factorization_iso_is_unique_slice
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

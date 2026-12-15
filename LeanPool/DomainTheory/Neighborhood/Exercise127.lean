@@ -3,10 +3,13 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Exercise118
+public import LeanPool.DomainTheory.Neighborhood.Exercise118
+public import Mathlib.Basic.Finite.Defs
 import Mathlib.Data.Set.Finite.Range
-import Mathlib.Tactic.NormNum
+
+import Mathlib.Tactic.Set -- shake: keep
 
 /-!
 # Exercise 1.27 (Scott 1981, PRG-19, §1) — bounded sets and least upper bounds
@@ -41,6 +44,8 @@ The constructions (`sSup`) are `[propext, Quot.sound]`. The hard direction of
 this is a
 *proof*, so the construction stays choice-free.
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -90,7 +95,7 @@ def pairSeq (U W : Set α) : ℕ → Set α := fun i => if i = 0 then U else W
 theorem interUpTo_pairSeq (U W : Set α) :
     V.interUpTo (pairSeq U W) 2 = V.master ∩ U ∩ W := by
   simp only [interUpTo_succ, interUpTo_zero, pairSeq]
-  norm_num
+  rfl
 
 /-- **Exercise 1.27 — "boundedness is for elements what consistency is for
 neighbourhoods".**

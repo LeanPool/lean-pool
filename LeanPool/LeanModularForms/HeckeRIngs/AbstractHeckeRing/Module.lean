@@ -3,8 +3,15 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Multiplication
+public import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Multiplication
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Hecke Rings: Module Action
@@ -12,6 +19,8 @@ import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Multiplication
 The module action of `𝕋 P ℤ` on `HeckeModule P ℤ` (formal sums of left cosets) and the faithfulness
 theorem `eq_of_smul_eq_smul_𝕋`.
 -/
+
+@[expose] public section
 
 open MulOpposite Set DoubleCoset Subgroup Subgroup.Commensurable
 
@@ -122,7 +131,7 @@ lemma single_smul_single (t : HeckeCoset P) (m : HeckeLeftCoset P) (a b : Z) :
     (∑ i ∈ smulOrbit P (HeckeCoset.rep t) (HeckeLeftCoset.rep m),
       Finsupp.single i (a * b : Z) : (HeckeLeftCoset P) →₀ Z) := by
   rw [smul_eq_sum]
-  simp [mul_zero, single_zero, Finset.sum_const_zero, sum_single_index, zero_mul]
+  simp only [single_mul, single_zero, mul_zero, Finset.sum_const_zero, sum_single_index, zero_mul]
 
 /-- Every finsupp is a sum of its basis elements. -/
 lemma single_basis {α : Type*} (t : Finsupp α Z) :
@@ -153,7 +162,7 @@ lemma zero_smul_HeckeModule (z : HeckeModule P Z) : (0 : 𝕋 P Z) • z = 0 := 
 /-- Any Hecke ring element acts as zero on the zero module element. -/
 lemma smul_zero_HeckeModule (T : 𝕋 P Z) : T • (0 : HeckeModule P Z) = 0 := by
   simp only [smul_eq_sum]
-  simp_all
+  simp_all only [single_mul, sum_zero_index, sum_fun_zero]
 
 /-- The module action is additive in the module argument. -/
 lemma smul_add_right (T : 𝕋 P Z) (m₁ m₂ : HeckeModule P Z) :
@@ -171,9 +180,9 @@ lemma smul_add_right (T : 𝕋 P Z) (m₁ m₂ : HeckeModule P Z) :
           Finsupp.single i (b * c)) := by
     intro D b
     exact Finsupp.sum_add_index'
-      (fun m => by simp [mul_zero, Finsupp.single_zero, Finset.sum_const_zero])
+      (fun m => by simp only [mul_zero, single_zero, Finset.sum_const_zero])
       (fun m c₁ c₂ => by simp only [← Finset.sum_add_distrib, mul_add, Finsupp.single_add])
-  simp_all
+  simp_all only [single_mul, sum_add]
 
 /-- The smul orbits of distinct double cosets acting on the same left coset are disjoint. -/
 lemma smulOrbit_disjoint_of_ne (g₁ g₂ : P.Δ) (β : P.Δ)

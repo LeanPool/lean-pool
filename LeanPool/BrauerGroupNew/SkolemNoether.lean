@@ -3,15 +3,25 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import LeanPool.BrauerGroupNew.ZeroSevenFourE
+public import Mathlib.Algebra.Central.Defs
+public import Mathlib.RingTheory.TensorProduct.Basic
 import LeanPool.BrauerGroupNew.BrauerGroup
-import LeanPool.BrauerGroupNew.ZeroSevenFourE
+import LeanPool.BrauerGroupNew.MoritaEquivalence
+import LeanPool.BrauerGroupNew.Wedderburn
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # LeanPool.BrauerGroupNew.SkolemNoether
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.SkolemNoether`.
 -/
+
+@[expose] public section
 
 suppress_compilation
 
@@ -87,10 +97,7 @@ def smul1 (K A B M : Type u)
     __ := smul1AddHom K A B M f m
     map_smul' := fun k b ↦ by
       simp only [smul1AddHom, ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe, RingHom.id_apply]
-      induction b using TensorProduct.induction_on
-      · rw [smul_zero, map_zero]
-        have h : algebraMap K A k • (0 : M) = 0 := smul_zero _
-        exact h.symm
+      induction b using TensorProduct.inductionOn
       · rename_i b l
         rw [TensorProduct.smul_tmul', TensorProduct.liftAddHom_tmul,
           TensorProduct.liftAddHom_tmul]
@@ -119,15 +126,14 @@ lemma one_smul1 (K A B M : Type u)
     [Field K] [Ring A] [Algebra K A] [Ring B] [Algebra K B] [AddCommGroup M]
     [Module K M] [Module A M] [IsScalarTower K A M] (f : B →ₐ[K] A) :
     ∀ (m : moduleInst K A B M f), smul1 K A B M f m 1 = m := fun (m : M) ↦ by
-  rw [Algebra.TensorProduct.one_def, smul1_tmul, map_one, Module.End.one_apply, one_smul]
+  rw [Algebra.TensorProduct.one_def, smul1_tmul, map_one, one_apply_eq_self, one_smul]
 
 /-- The tensor-product action of anything on `0` vanishes. -/
 lemma smul1_zero_left (K A B M : Type u)
     [Field K] [Ring A] [Algebra K A] [Ring B] [Algebra K B]
     [AddCommGroup M] [Module K M] [Module A M] [IsScalarTower K A M] (f : B →ₐ[K] A)
     (r : B ⊗[K] Module.End A M) : smul1 K A B M f (0 : M) r = 0 := by
-  induction r using TensorProduct.induction_on with
-  | zero => rw [map_zero]
+  induction r using TensorProduct.inductionOn with
   | tmul b l =>
     rw [smul1_tmul, map_zero, smul_zero]
     rfl
@@ -140,8 +146,7 @@ lemma smul1_add (K A B M : Type u)
     smul1 K A B M f (m1 + m2) r = smul1 K A B M f m1 r + smul1 K A B M f m2 r :=
     fun r (m1 m2 : M) ↦ by
   change smul1 K A B M f ((m1 : M) + m2) r = smul1 K A B M f m1 r + smul1 K A B M f m2 r
-  induction r using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, map_zero, add_zero]
+  induction r using TensorProduct.inductionOn with
   | tmul b l =>
     rw [smul1_tmul, smul1_tmul, smul1_tmul, map_add, smul_add]
     rfl
@@ -154,16 +159,12 @@ lemma mul_smul1 (K A B M : Type u)
     [Module K M] [Module A M] [IsScalarTower K A M] (f : B →ₐ[K] A) :
     ∀ (x y : (B ⊗[K] (Module.End A M))) (m : moduleInst K A B M f),
     smul1 K A B M f m (x * y) = smul1 K A B M f (smul1 K A B M f m y) x := fun x y (m : M) ↦ by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [zero_mul, map_zero, map_zero]
+  induction x using TensorProduct.inductionOn with
   | tmul b1 l1 =>
-    induction y using TensorProduct.induction_on with
-    | zero =>
-      rw [mul_zero, map_zero]
-      exact (smul1_zero_left K A B M f _).symm
+    induction y using TensorProduct.inductionOn with
     | tmul b2 l2 =>
       rw [Algebra.TensorProduct.tmul_mul_tmul, smul1_tmul, smul1_tmul, smul1_tmul,
-        map_mul, Module.End.mul_apply, map_smul, mul_smul]
+        map_mul, mul_apply_eq_comp, map_smul, mul_smul]
     | add y1 y2 hy1 hy2 =>
       rw [mul_add, map_add, hy1, hy2, map_add]
       exact (smul1_add K A B M f (b1 ⊗ₜ[K] l1) _ _).symm
@@ -196,10 +197,6 @@ instance (K A B M : Type u)
     IsScalarTower K (B ⊗[K] Module.End A M) (moduleInst K A B M f) where
   smul_assoc a x y := by
     induction x with
-    | zero =>
-      -- simp
-      change smul1 K A B M f _ _ = _ • smul1 K A B M f _ _
-      rw [map_zero, smul_zero, smul_zero, map_zero]
     | tmul b z =>
       change (smul1 K A B M f _ _) = _ • smul1 K A B M f _ _
       simp
@@ -227,7 +224,7 @@ instance moduleInst_findim (K A B M : Type u)
     ((algebraMap K (B ⊗[K] Module.End A M) (c k)) • (show moduleInst K A B M f from k)) by
       simp only [Algebra.TensorProduct.algebraMap_apply]
       change _ = smul1 K A B M f k _
-      rw [smul1_tmul, AlgHom.commutes, Module.End.one_apply, algebraMap_smul]]
+      rw [smul1_tmul, AlgHom.commutes, one_apply_eq_self, algebraMap_smul]]
   refine Submodule.smul_mem _ _ ?_
   simp only
   refine Submodule.subset_span ?_
@@ -325,7 +322,7 @@ theorem SkolemNoether (K A B M : Type u)
   apply_fun ISO using AlgEquiv.injective _
   simp only [endEndIso, map_mul, AlgEquiv.apply_symm_apply, ISO, Φ, Ψ]
   ext m
-  simp only [toEndEndAlgHom, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, Module.End.mul_apply,
+  simp only [toEndEndAlgHom, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, mul_apply_eq_comp,
     LinearMap.coe_mk]
   have e1 : smul1 K A B M f (φ.symm m) (x ⊗ₜ[K] LinearMap.id) = f x • φ.symm m :=
     smul1_tmul K A B M f _ x LinearMap.id

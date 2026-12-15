@@ -1,0 +1,60 @@
+slug: database-of-ring-theory
+title: Ring implications from the Database of Ring Theory
+summary: >-
+  Formalizes numbered implication and equivalence entries from the Database
+  of Ring Theory. Ring properties are defined invariantly under ring
+  isomorphism, with explicit left and right versions via opposite rings.
+  The library develops reusable lemmas on radicals, injectivity, projective
+  covers, chain conditions, and regularity.
+branch: ring and module theory
+entry_module: LeanPool.Dart
+authors:
+  - Vlad Tsyrklevich
+source:
+  title: Lean formalization of the Database of Ring Theory
+  url: https://github.com/vlad902/dart-lean/tree/be40392522f12b0c85a61f5eaa5fc7a464c410dd
+  github_repo: vlad902/dart-lean
+  commit: be40392522f12b0c85a61f5eaa5fc7a464c410dd
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339/near/644668381
+  announcement_date: '2026-11-30T08:47:42Z'
+  specification_url: https://github.com/rschwiebert/dart_data/tree/a50a751b18ba0d483da1e6c145af55c387bfa4b5
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream formalization.yaml states that Tsyrklevich wrote the basic
+  Lean skeleton and that AI models wrote the remaining Lean development.
+main_declarations:
+  - DartLean.T48
+  - DartLean.T77
+  - DartLean.T104
+  - DartLean.T123
+main_results:
+  - declaration: DartLean.T48
+    informal: Every unit-regular ring is clean.
+    source_ref: >-
+      Database of Ring Theory logic entry LOG_000048 cites Camillo and Yu (1994), Theorem 5,
+      p. 4741, DOI 10.1080/00927879408825098.
+      The formal statement is the clean-ring corollary of Camillo and Khurana (2001),
+      Theorem 1, DOI 10.1081/AGB-100002185.
+  - declaration: DartLean.T77
+    informal: A ring is quasi-Frobenius if and only if it is right Noetherian and right self-injective.
+    source_ref: >-
+      Database of Ring Theory logic entry LOG_000077.
+      Lam, Lectures on Modules and Rings, Theorem 15.1, p. 409.
+  - declaration: DartLean.T104
+    informal: Every left or right perfect ring is strongly π-regular.
+    source_ref: >-
+      Database of Ring Theory logic entry LOG_000104.
+      The left-sided proof uses conditions (1) and (6) of Bass's Theorem P.
+  - declaration: DartLean.T123
+    informal: Every strongly π-regular ring has stable range one.
+    source_ref: Database of Ring Theory logic entry LOG_000123, Ara (1996), Theorem 4.
+tags:
+  - ring-theory
+  - module-theory
+  - noncommutative-algebra
+msc:
+  - '16-00'
+  - '16D50'
+  - '16N20'

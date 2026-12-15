@@ -3,21 +3,22 @@ Copyright (c) 2026 Jiazhen Xia. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jiazhen Xia
 -/
+module
 
-import LeanPool.WhiteheadTheorem.Defs
-import LeanPool.WhiteheadTheorem.Exponential
-import LeanPool.WhiteheadTheorem.Shapes.Maps
-import LeanPool.WhiteheadTheorem.Shapes.Pushout
-import LeanPool.WhiteheadTheorem.Shapes.UnitInterval
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Category.TopCat.Limits.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square
+public import LeanPool.WhiteheadTheorem.Defs
+public import LeanPool.WhiteheadTheorem.Exponential
+public import LeanPool.WhiteheadTheorem.Shapes.Maps
+public import LeanPool.WhiteheadTheorem.Shapes.Pushout
+public import LeanPool.WhiteheadTheorem.Shapes.UnitInterval
+import Mathlib.Tactic.Measurability.Init
 
 /-!
 # LeanPool.WhiteheadTheorem.Shapes.MappingCylinder
 
 Imported Lean Pool material for `LeanPool.WhiteheadTheorem.Shapes.MappingCylinder`.
 -/
+
+@[expose] public section
 
 open CategoryTheory
 open scoped unitInterval ContinuousMap
@@ -51,7 +52,7 @@ noncomputable abbrev domIncl : X ⟶ MapCyl f := Cyl.i₁ X ≫ inr f
 noncomputable alias codIncl := inl
 
 /-- The top surface of the mapping cylinder -/
-abbrev top : Set (MapCyl f) := Set.range (domIncl f)
+noncomputable abbrev top : Set (MapCyl f) := Set.range (domIncl f)
 
 
 
@@ -79,7 +80,7 @@ the mapping cylinder of `f`. -/
 noncomputable def domHomeoTop : X ≃ₜ top f := (isEmbedding_domIncl f).toHomeomorph
 
 /-- `domInclToTop` -/
-noncomputable def domInclToTop : C(X, top f) := toContinuousMap (domHomeoTop f)
+noncomputable def domInclToTop : C(X, top f) := ContinuousMap.ofClass (domHomeoTop f)
 /-- `domInclFromTop` -/
 def domInclFromTop : C(top f, MapCyl f) := ⟨Subtype.val, continuous_subtype_val⟩
 

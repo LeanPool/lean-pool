@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Verified bounded-height rational-point search on hyperelliptic curves
+  description: 'Certifies a pure Lean brute-force reference and modular sieve for
+    normalized integral triples (x, y, z) satisfying a hyperelliptic binary-form equation.
+    Height is max(|x|, z), where x and z are the coprime numerator and denominator.
+    Both searches include eligible points at infinity (z = 0). For finite points the
+    fast search enforces the lower denominator bound and applies the upper bound only
+    when it is positive. The fast search enumerates exactly these points without duplicates,
+    using Tau Ceti''s Sturm root count for pruning.
+
+    '
+  authors:
+  - Michael Stoll
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11G30
+  - 11Y50
+  - 68V20
+sources:
+- title: RatpointsLean, verified bounded-height search
+  id: https://github.com/MichaelStollBayreuth/RatpointsLean/tree/aa11615d33f7b09c063447c1bffd00849db9acba
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: MichaelStollBayreuth/RatpointsLean
+  id: https://github.com/MichaelStollBayreuth/RatpointsLean
+  relationship: adapts
+  note: 'Source revision recorded on import: aa11615d33f7b09c063447c1bffd00849db9acba.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Ratpoints.mem_bruteForce_iff
+  - declaration: Ratpoints.Fast.isPoint_and_inRegion_of_mem_fastPoints
+  - declaration: Ratpoints.Fast.mem_fastPoints_iff
+  - declaration: Ratpoints.Fast.nodup_fastPoints
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

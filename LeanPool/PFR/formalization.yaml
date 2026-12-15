@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The polynomial Freiman–Ruzsa conjecture
+  description: Formalizes Marton's polynomial Freiman–Ruzsa conjecture by the entropy
+    method, including the characteristic-two bounds with exponents twelve and nine,
+    the bounded-torsion theorem with an explicit exponent, and quantitative consequences
+    for affine dimension and approximate homomorphisms. The supporting development
+    builds entropic Ruzsa distance, multidistance, conditional entropy, and additive-energy
+    machinery. This optimized import reuses the pooled Zhang–Yeung entropy and kernel
+    library in place of duplicate upstream modules while preserving all six closed
+    headline statements.
+  authors:
+  - PFR contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B30
+  - 11P70
+  - 20K01
+  - 94A17
+sources:
+- title: Marton's conjecture (the polynomial Freiman–Ruzsa conjecture)
+  id: https://arxiv.org/abs/2311.05762
+  relationship: formalizes
+  authors:
+  - W. T. Gowers
+  - Ben Green
+  - Freddie Manners
+  - Terence Tao
+related_formalizations:
+- name: teorth/pfr
+  id: https://github.com/teorth/pfr
+  relationship: adapts
+  note: 'Source revision recorded on import: 07839bddb1395c8808fa47db821ce2e4fff9362e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Marton.pfr_conjecture
+  - declaration: Marton.pfr_conjecture_nine
+  - declaration: Marton.torsion_pfr_conjecture
+  - declaration: Marton.weak_pfr_int
+  - declaration: Marton.homomorphism_pfr
+  - declaration: Marton.approx_hom_pfr
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

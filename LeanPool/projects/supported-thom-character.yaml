@@ -1,0 +1,69 @@
+slug: supported-thom-character
+title: The compactly supported Thom–Chern character formula
+summary: >-
+  Computes the fiber integral of the compactly supported Chern character of the
+  K-theoretic Thom class for the complexified normal bundle pulled back over the
+  tangent bundle of a compact smooth manifold immersed in Euclidean space.
+  The formula uses the inverse Todd class and retains the exterior-symbol sign.
+branch: algebraic topology and differential geometry
+entry_module: LeanPool.AtiyahSinger
+authors:
+- Alpha Squared Labs
+source:
+  title: Spin Geometry
+  authors:
+  - H. Blaine Lawson Jr.
+  - Marie-Louise Michelsohn
+  doi: '10.1515/9781400883912'
+  url: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/tree/09fc7bab3f9ff606901bde4b5a5580470da63a70
+  github_repo: alpha-squared-labs/Lean-Atiyah-Singer
+  commit: 09fc7bab3f9ff606901bde4b5a5580470da63a70
+  announcement_date: '2026-11-06'
+  announcement_url: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/activity
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- AtiyahSinger.supportedIntegral_normalChernCharacter_supportedThom
+- AtiyahSinger.supportedIntegral_chernCharacter_of_compactification
+- AtiyahSinger.compactSupportCohomologyToOnePoint_normal_bijective
+main_results:
+- declaration: AtiyahSinger.supportedIntegral_normalChernCharacter_supportedThom
+  informal: >-
+    Given a smooth tangent metric and a continuous Hermitian metric on the
+    constant-rank complexified normal pullback, the cohomological Thom integral
+    of the character of the K-theoretic Thom image is the signed degree component
+    of the inverse Todd class acting on the original compactly supported character.
+  source_ref: >-
+    Lawson and Michelsohn, Spin Geometry, III.12, (12.9)–(12.11), and III.13,
+    p. 255 before (13.20). This degreewise formula uses the exterior-symbol sign.
+- declaration: AtiyahSinger.supportedIntegral_chernCharacter_of_compactification
+  informal: >-
+    The degreewise Thom–Chern formula transfers across an open embedding into a
+    compact Hausdorff base, with the given Hermitian bundle identified with the
+    pullback of a Hermitian bundle of the same constant rank. This requires
+    compactly supported lifts of the reduced rational Chern characters on the
+    open base and its bundle total space in every even degree for every
+    supported K-class, and injectivity of extension to ordinary cohomology of
+    the compact base in the output degree.
+  source_ref: >-
+    A formal transfer lemma motivated by the compact-support passage in Spin
+    Geometry, III.13, p. 255. The Lean statement specifies the bundle
+    extension, character lifts, and cohomological detection hypotheses.
+- declaration: AtiyahSinger.compactSupportCohomologyToOnePoint_normal_bijective
+  informal: >-
+    For the total space of the original complexified normal pullback, the
+    canonical comparison from supported cohomology to reduced cohomology of its
+    one-point compactification is bijective in every degree over any commutative ring.
+  source_ref: >-
+    A supporting comparison proved in the formalization by cofinal compact
+    disks and relative cohomology of the one-point pair.
+tags:
+- characteristic-classes
+- compact-support
+- k-theory
+- vector-bundles
+msc:
+- 19L10
+- 55N15
+- 57R20

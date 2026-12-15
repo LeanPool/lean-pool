@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Homotopy of finite spaces, posets and subgroup complexes
+  description: The homotopy theory of finite spaces and of posets, applied to the
+    posets of p-subgroups of a group. Two maps between finite spaces are homotopic
+    exactly when a fence of pointwise comparable maps joins them; removing a beat
+    point of a finite T₀ space leaves a strong deformation retract; a homotopy equivalence
+    between finite T₀ spaces without beat points is a homeomorphism (Stong's classification);
+    and a finite T₀ space with a group action has an invariant core, so that a contractible
+    one has a fixed point. For order complexes, comparable monotone maps realize to
+    homotopic maps, through an explicit prism homotopy, and a conical preorder has
+    a contractible realization. If a finite group acts monotonically on a finite poset
+    and the alternating count of nonempty chains of every nontrivial subgroup's fixed
+    subposet is 1, that count for the poset is 1 modulo the order of the group. The
+    realization of the poset of nontrivial subgroups satisfying Mathlib's elementwise
+    p-group condition is contractible when one of those subgroups is normal, following
+    the proof of Quillen's Proposition 2.4. For finite groups, the poset with its
+    upper-set topology is contractible exactly when such a normal subgroup exists
+    (Stong). For finite groups and prime p, the alternating nonempty-chain count is
+    1 modulo the p-part of the group order (Brown's congruence).
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 06A07
+  - 55P10
+  - 20D30
+  - 55U10
+sources:
+- title: Homotopy properties of the poset of nontrivial p-subgroups of a group (D.
+    Quillen)
+  id: https://doi.org/10.1016/0001-8708(78)90058-0
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.PosetHomotopy.homotopic_iff_eqvGen
+  - declaration: LeanPool.PosetHomotopy.exists_retraction_of_isBeatPoint
+  - declaration: LeanPool.PosetHomotopy.exists_homeomorph_of_homotopyEquiv
+  - declaration: LeanPool.PosetHomotopy.exists_fixedPoint_of_contractibleSpace
+  - declaration: LeanPool.PosetHomotopy.homotopic_realizationMap_of_le
+  - declaration: LeanPool.PosetHomotopy.contractibleSpace_of_conical
+  - declaration: LeanPool.PosetHomotopy.chainEulerChar_modEq_of_fixedPoints
+  - declaration: LeanPool.PosetHomotopy.contractibleSpace_of_normal
+  - declaration: LeanPool.PosetHomotopy.contractibleSpace_withUpperSet_iff
+  - declaration: LeanPool.PosetHomotopy.eulerChar_pSubgroupPoset_modEq
+  - declaration: LeanPool.PosetHomotopy.exists_invariant_core
+  - declaration: LeanPool.PosetHomotopy.chainSum_eq_one_of_closure
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

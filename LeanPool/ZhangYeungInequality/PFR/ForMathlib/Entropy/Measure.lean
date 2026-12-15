@@ -9,9 +9,11 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import LeanPool.ZhangYeungInequality.PFR.ForMathlib.FiniteRange.Defs
-public import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Measure.Dirac
-public import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Measure.Real
-public import LeanPool.ZhangYeungInequality.PFR.Mathlib.Probability.UniformOn
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.Data.Set.Basic
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Measure.Dirac
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Measure.Prod
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Measure.Real
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.Probability.UniformOn
 
 /-!
 # Entropy of a measure
@@ -107,7 +109,7 @@ lemma ae_mem_support (μ : Measure S) [FiniteSupport μ] : ∀ᵐ x ∂μ, x ∈
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · simp only [Measure.finiteSupport, ne_eq, Finset.mem_filter] at h
     exact h.2
-  · contrapose! h
+  · contrapose h
     exact measure_mono_null (by simpa using h) (measure_compl_support μ)
 
 instance finiteSupport_zero : FiniteSupport (0 : Measure S) where
@@ -157,8 +159,13 @@ lemma ae_mem_of_finiteRange {μ : Measure Ω} {X : Ω
 
 instance finiteSupport_of_finiteRange {μ : Measure Ω} {X : Ω → S} [hX' : FiniteRange X] :
     FiniteSupport (μ.map X) := by
-  use hX'.toFinset
-  exact FiniteRange.null_of_compl μ X
+  by_cases hX : AEMeasurable X μ
+  · exact ⟨hX'.toFinset, FiniteRange.null_of_compl μ X hX⟩
+  rcases eq_or_ne μ 0 with rfl | hμ
+  · rw [Measure.map_zero]
+    infer_instance
+  · rw [Measure.map_of_not_aemeasurable_of_ne_zero hX hμ]
+    infer_instance
 
 instance finiteSupport_of_prod {μ : Measure S} [FiniteSupport μ] {ν : Measure T} [SigmaFinite ν]
     [FiniteSupport ν] :
@@ -306,7 +313,9 @@ lemma _root_.ProbabilityTheory.measureEntropy_univ_smul
     simp [hμ_fin]
   cases eq_zero_or_neZero μ with
   | inl hμ => simp [hμ]
-  | inr hμ => simp [measureEntropy]
+  | inr hμ =>
+    simp [measureEntropy,
+      inv_mul_cancel₀ (show (μ univ).toReal ≠ 0 from measureReal_univ_ne_zero)]
 
 lemma _root_.ProbabilityTheory.measureEntropy_nonneg (μ : Measure S) : 0 ≤ Hm[μ] := by
   by_cases hμ_fin : IsFiniteMeasure μ
@@ -587,14 +596,14 @@ lemma _root_.ProbabilityTheory.measureMutualInfo_univ_smul
   rw [measureMutualInfo_def, measureMutualInfo_def]
   congr 1
   · congr 1
-    · convert measureEntropy_univ_smul
-      simp only [Measure.map_smul]; congr; symm
-      convert Measure.map_apply measurable_fst MeasurableSet.univ
-      rw [Set.preimage_univ]
-    · convert measureEntropy_univ_smul
-      simp only [Measure.map_smul]; congr; symm
-      convert Measure.map_apply measurable_snd MeasurableSet.univ
-      rw [Set.preimage_univ]
+    · have hfst : (Measure.map Prod.fst μ) Set.univ = μ Set.univ := by
+        rw [Measure.map_apply measurable_fst MeasurableSet.univ, Set.preimage_univ]
+      rw [Measure.map_smul _ measurable_fst.aemeasurable, ← hfst]
+      exact measureEntropy_univ_smul
+    · have hsnd : (Measure.map Prod.snd μ) Set.univ = μ Set.univ := by
+        rw [Measure.map_apply measurable_snd MeasurableSet.univ, Set.preimage_univ]
+      rw [Measure.map_smul _ measurable_snd.aemeasurable, ← hsnd]
+      exact measureEntropy_univ_smul
   convert measureEntropy_univ_smul
 
 variable [MeasurableSingletonClass S] [MeasurableSingletonClass T] [MeasurableSingletonClass U]
@@ -635,10 +644,6 @@ lemma _root_.ProbabilityTheory.measureMutualInfo_nonneg_aux
       μ.real {p} = (μ.map Prod.fst).real {p.1} * (μ.map Prod.snd).real {p.2}) := by
   rcases eq_zero_or_isProbabilityMeasure μ with rfl | hμ
   · simp
-  have : IsProbabilityMeasure (μ.map Prod.fst) :=
-    Measure.isProbabilityMeasure_map measurable_fst.aemeasurable
-  have : IsProbabilityMeasure (μ.map Prod.snd) :=
-    Measure.isProbabilityMeasure_map measurable_snd.aemeasurable
   let E := μ.finiteSupport
   have hE := measure_compl_support μ
   classical
@@ -647,7 +652,7 @@ lemma _root_.ProbabilityTheory.measureMutualInfo_nonneg_aux
   have hE' : μ (E1 ×ˢ E2 : Finset (S × U))ᶜ = 0 := by
     refine measure_mono_null ?_ hE
     intro ⟨s, u⟩
-    contrapose!
+    contrapose
     intro h
     simp only [mem_compl_iff, SetLike.mem_coe, mem_support, ne_eq, Decidable.not_not,
       Finset.coe_product, mem_prod, not_and, Classical.not_imp] at h ⊢
@@ -698,7 +703,7 @@ lemma _root_.ProbabilityTheory.measureMutualInfo_nonneg_aux
       constructor
       · refine measure_mono_null ?_ hE
         rintro ⟨s, u⟩ ⟨rfl, h2⟩
-        contrapose! h2
+        contrapose h2
         simp only [mem_compl_iff, SetLike.mem_coe, mem_support, ne_eq, Decidable.not_not,
           Finset.mem_image, Prod.exists, exists_eq_right, iUnion_exists, mem_iUnion,
           mem_singleton_iff, Prod.mk.injEq, true_and, exists_prop, exists_and_right,
@@ -715,7 +720,7 @@ lemma _root_.ProbabilityTheory.measureMutualInfo_nonneg_aux
       constructor
       · refine measure_mono_null ?_ hE
         rintro ⟨s, u⟩ ⟨rfl, h2⟩
-        contrapose! h2
+        contrapose h2
         simp only [mem_compl_iff, SetLike.mem_coe, mem_support, ne_eq, Decidable.not_not,
           Finset.mem_image, Prod.exists, exists_and_right, exists_eq_right, iUnion_exists,
           mem_iUnion, mem_singleton_iff, Prod.mk.injEq, and_true, exists_prop, exists_eq_right', E1,

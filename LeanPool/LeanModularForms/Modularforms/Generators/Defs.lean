@@ -6,8 +6,9 @@ Authors: Chris Birkbeck
 
 module
 
-public import LeanPool.LeanModularForms.Modularforms.DimensionFormulas
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+public import LeanPool.LeanModularForms.Modularforms.Eisenstein
+import LeanPool.LeanModularForms.Modularforms.DimensionFormulas
 
 /-!
 # Generators of the graded ring of level 1 modular forms: Definitions
@@ -60,7 +61,13 @@ theorem levelOne_odd_weight_eq_zero {k : ℤ} (hk : Odd k)
   have hdenom : denom (Matrix.SpecialLinearGroup.toGL
       ((Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)) (-1 : SL(2, ℤ)))) ↑z = -1 := by
     rw [ModularGroup.denom_apply]
-    simp_all
+    simp_all only [SlashInvariantForm.toFun_eq_coe, toSlashInvariantForm_coe,
+        Matrix.SpecialLinearGroup.coe_int_neg, map_one, zpow_neg, Fin.isValue,
+          Matrix.SpecialLinearGroup.coe_neg,
+        Matrix.SpecialLinearGroup.coe_one, Matrix.neg_apply, ne_eq, one_ne_zero,
+          not_false_eq_true, Matrix.one_apply_ne,
+        neg_zero, Int.cast_zero, zero_mul, Matrix.one_apply_eq, Int.reduceNeg, Int.cast_neg,
+          Int.cast_one, zero_add]
   rw [hdenom, zpow_neg, hk.neg_one_zpow, inv_neg, inv_one] at hmod
   simp only [SlashInvariantForm.toFun_eq_coe, ModularForm.toSlashInvariantForm_coe] at hmod
   simp only [_root_.zero_apply]
@@ -168,19 +175,20 @@ lemma evalE₄E₆_whc_eq_single (n : ℕ) (p : MvPolynomial (Fin 2) ℂ)
   · subst hk; simp [DirectSum.of_eq_same]
   · rw [DirectSum.of_eq_of_ne _ _ _ hk]
     conv_lhs => rw [← MvPolynomial.support_sum_monomial_coeff p]; rw [map_sum]
-    rw [show (∑ x ∈ p.support, evalE₄E₆ ((MvPolynomial.monomial x) (MvPolynomial.coeff x p))) k =
-      ∑ x ∈ p.support, (evalE₄E₆ ((MvPolynomial.monomial x) (MvPolynomial.coeff x p))) k from
+    rw [show (∑ x ∈ p.support, evalE₄E₆ ((MvPolynomial.monomial x) (p.coeff x))) k =
+      ∑ x ∈ p.support, (evalE₄E₆ ((MvPolynomial.monomial x) (p.coeff x))) k from
       map_sum (DFinsupp.evalAddMonoidHom k) _ _]
     apply Finset.sum_eq_zero
     intro d hd
     have hweight := hp (MvPolynomial.mem_support_iff.mp hd)
-    have hd0 : MvPolynomial.monomial d (MvPolynomial.coeff d p) =
-        MvPolynomial.C (MvPolynomial.coeff d p) * MvPolynomial.X 0 ^ d 0 *
+    have hd0 : MvPolynomial.monomial d (p.coeff d) =
+        MvPolynomial.C (p.coeff d) * MvPolynomial.X 0 ^ d 0 *
           MvPolynomial.X 1 ^ d 1 := by
-      rw [MvPolynomial.monomial_eq, mul_assoc]; simp_all
-    rw [hd0, show MvPolynomial.C (MvPolynomial.coeff d p) *
+      rw [MvPolynomial.monomial_eq, mul_assoc]; simp_all only [MvPolynomial.mem_support_iff, ne_eq,
+        Finsupp.prod_pow, Fin.prod_univ_two, Fin.isValue]
+    rw [hd0, show MvPolynomial.C (p.coeff d) *
         MvPolynomial.X (0 : Fin 2) ^ d 0 * MvPolynomial.X (1 : Fin 2) ^ d 1 =
-        MvPolynomial.C (MvPolynomial.coeff d p) *
+        MvPolynomial.C (p.coeff d) *
         (MvPolynomial.X (0 : Fin 2) ^ d 0 * MvPolynomial.X (1 : Fin 2) ^ d 1)
         from mul_assoc _ _ _]
     rw [map_mul, evalE₄E₆_C, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul,
@@ -195,7 +203,7 @@ lemma evalE₄E₆_whc_eq_single (n : ℕ) (p : MvPolynomial (Fin 2) ℂ)
         rw [d.sum_fintype (fun i a => a • E₄E₆Weight i) (fun i => by simp only [zero_smul])]
         simp only [Fin.sum_univ_two, E₄E₆Weight, Matrix.cons_val_zero, Matrix.cons_val_one,
           mul_comm, smul_eq_mul]
-      rw [this] at hweight; push_cast [← hweight]; ring), smul_zero]
+      rw [this] at hweight; push_cast [← hweight]; ac_rfl), smul_zero]
 
 /-- Weight casting for DirectSum elements. -/
 lemma DirectSum_of_cast_eq {k₁ k₂ : ℤ} (hk : k₁ = k₂)

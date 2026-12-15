@@ -2,20 +2,29 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from lean_pool.quality import (
-    _axiom_audit_missing,
-    _axiom_audit_resolved,
-    _Declaration,
+    _audit_axioms,
+    _audit_build_messages,
+    _card_is_current,
+    _check_build_messages,
+    _is_compiler_command,
+    _parse_axiom_output,
     _parse_declarations,
     _parse_option_audit_output,
     _project_card,
+    _QualityError,
     _strip_lean_comments,
     _write_project_card,
     run_checks,
 )
+from lean_pool.validation_cache import ValidationCache
 
 HEADER = """/-
 Copyright (c) 2026 Test Author. All rights reserved.
@@ -34,6 +43,12 @@ def _write_minimal_repo(root: Path, basic_body: str = 'def hello := "world"\n') 
     (root / "lakefile.toml").write_text(
         'name = "lean-pool"\nversion = "0.1.0"\ndefaultTargets = ["LeanPool"]\n'
     )
+
+
+def _remove_unregistered_module(root: Path) -> None:
+    """Drop the fixture's `LeanPool.Basic`, which belongs to no registered project."""
+    (root / "LeanPool" / "Basic.lean").unlink()
+    (root / "LeanPool.lean").write_text("")
 
 
 def _write_project_yaml(root: Path, projects: list[dict[str, str | None]]) -> None:
@@ -89,11 +104,106 @@ def test_strip_lean_comments_preserves_code_not_comments() -> None:
     assert "def safe := 1" in stripped
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("α /- outer /- sorry -/ end -/ β", "α " + " " * 27 + " β"),
+        ('"a\\"sorry" def safe := 1', " " * 10 + " def safe := 1"),
+        ('"a\\\\"sorry', " " * 5 + "sorry"),
+        ('"α\nβ"\ndef safe := 1', "  \n  \ndef safe := 1"),
+        ("-- sorry\r\ndef safe := 1", " " * 9 + "\ndef safe := 1"),
+        ("/- α\n/- nested -/", " " * 4 + "\n" + " " * 12),
+        ('"unfinished\\', " " * 12),
+        ("def safe := 1 -- sorry", "def safe := 1 " + " " * 8),
+    ],
+)
+def test_strip_comments_preserves_offsets_with_nested_and_escaped_tokens(
+    text: str, expected: str
+) -> None:
+    """Nested comments, escapes, and unfinished tokens retain diagnostic locations."""
+    assert _strip_lean_comments(text) == expected
+    assert len(expected) == len(text)
+
+
 def test_minimal_repo_passes_static_quality_checks(tmp_path: Path) -> None:
     """A compliant minimal repo passes without invoking Lean."""
     _write_minimal_repo(tmp_path)
+    _remove_unregistered_module(tmp_path)
 
     assert run_checks(tmp_path, skip_lean_axioms=True) == []
+
+
+def test_every_top_level_module_must_be_registered(tmp_path: Path) -> None:
+    """No module name is exempt: an unregistered one has no card to describe it."""
+    _write_minimal_repo(tmp_path)
+
+    [error] = run_checks(tmp_path, skip_lean_axioms=True)
+
+    assert error.message == (
+        "top-level project module LeanPool.Basic missing from projects.yml"
+    )
+
+
+def test_nested_project_requires_top_level_entry(tmp_path: Path) -> None:
+    """A nested entry fails without its wrapper and passes once it is supplied."""
+    _write_minimal_repo(tmp_path)
+    _remove_unregistered_module(tmp_path)
+    project = tmp_path / "LeanPool" / "MyProj"
+    project.mkdir()
+    (project / "Internal.lean").write_text(
+        f"{HEADER}\n{_project_card(_PROJECT_FIXTURE)}\ndef hello := 1\n"
+    )
+    (tmp_path / "LeanPool.lean").write_text("import LeanPool.MyProj.Internal\n")
+    _write_project_yaml(
+        tmp_path, [{"slug": "p", "entry_module": "LeanPool.MyProj.Internal"}]
+    )
+    entry = tmp_path / "LeanPool" / "MyProj.lean"
+    errors = run_checks(tmp_path, skip_lean_axioms=True, skip_project_declarations=True)
+
+    assert any(
+        error.path == entry and "missing top-level project entry" in error.message
+        for error in errors
+    )
+
+    entry.write_text(HEADER)
+    (tmp_path / "LeanPool.lean").write_text(
+        "import LeanPool.MyProj\nimport LeanPool.MyProj.Internal\n"
+    )
+    errors = run_checks(tmp_path, skip_lean_axioms=True, skip_project_declarations=True)
+
+    assert any(
+        error.path == entry and "not reachable" in error.message for error in errors
+    )
+
+    entry.write_text(f"{HEADER}\nimport LeanPool.MyProj.Internal\n")
+    errors = run_checks(tmp_path, skip_lean_axioms=True, skip_project_declarations=True)
+
+    assert errors == []
+
+
+def test_nested_project_wrapper_allows_transitive_imports(tmp_path: Path) -> None:
+    """A wrapper can export its registered entry through an intermediate module."""
+    _write_minimal_repo(tmp_path)
+    _remove_unregistered_module(tmp_path)
+    project = tmp_path / "LeanPool" / "MyProj"
+    project.mkdir()
+    (project / "Internal.lean").write_text(
+        f"{HEADER}\n{_project_card(_PROJECT_FIXTURE)}\ndef hello := 1\n"
+    )
+    (project / "Bridge.lean").write_text(f"{HEADER}\nimport LeanPool.MyProj.Internal\n")
+    (tmp_path / "LeanPool" / "MyProj.lean").write_text(
+        f"{HEADER}\nimport LeanPool.MyProj.Bridge\n"
+    )
+    (tmp_path / "LeanPool.lean").write_text(
+        "import LeanPool.MyProj\nimport LeanPool.MyProj.Internal\n"
+    )
+    _write_project_yaml(
+        tmp_path, [{"slug": "p", "entry_module": "LeanPool.MyProj.Internal"}]
+    )
+
+    errors = run_checks(tmp_path, skip_lean_axioms=True, skip_project_declarations=True)
+
+    assert errors == []
 
 
 def test_quality_check_rejects_set_option(tmp_path: Path) -> None:
@@ -103,6 +213,201 @@ def test_quality_check_rejects_set_option(tmp_path: Path) -> None:
     errors = run_checks(tmp_path, skip_lean_axioms=True)
 
     assert any("set_option is forbidden" in error.message for error in errors)
+
+
+def _write_build_log(root: Path, module: str, log: object) -> None:
+    """Write what Lake keeps beside one compiled module."""
+    path = root / ".lake/build/lib/lean" / (module.replace(".", "/") + ".trace")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"schemaVersion": "2025-09-10", "log": log}))
+
+
+COMPILER_COMMAND = {
+    "level": "trace",
+    "message": ".> LEAN_PATH=/pool/.lake lean /pool/LeanPool/Basic.lean -o Basic.olean",
+}
+
+
+def test_build_message_audit_reports_the_printed_suggestion(tmp_path: Path) -> None:
+    """A fallback or suggestion is an error at the line the compiler named."""
+    _write_minimal_repo(tmp_path)
+    fallback = {
+        "level": "info",
+        "message": "LeanPool/Basic.lean:7:4: Try this:\n  [apply] ring_nf\n\n"
+        "The `ring` tactic failed to close the goal.",
+    }
+    _write_build_log(tmp_path, "LeanPool.Basic", [COMPILER_COMMAND, fallback])
+    [error] = _audit_build_messages(tmp_path, ["LeanPool.Basic"])
+    assert (error.path, error.line) == (tmp_path / "LeanPool/Basic.lean", 7)
+    assert error.message.startswith(
+        "prints a message on every build (info): Try this: [apply] ring_nf The `ring`"
+    )
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        COMPILER_COMMAND["message"],
+        ".> lean LeanPool/Basic.lean -o Basic.olean",
+        ".> PATH LEAN_PATH=/a:/b ELAN= /bin/lean /pool/LeanPool/Basic.lean -o x",
+    ],
+)
+def test_build_message_audit_accepts_a_silent_module(
+    tmp_path: Path, command: str
+) -> None:
+    """The compiler command that Lake records for itself is not a message."""
+    _write_minimal_repo(tmp_path)
+    _write_build_log(
+        tmp_path, "LeanPool.Basic", [{"level": "trace", "message": command}]
+    )
+    assert _audit_build_messages(tmp_path, ["LeanPool.Basic"]) == []
+
+
+def _lake_compiler_record(checkout: str, lean: str) -> dict[str, str]:
+    """Render what Lake 4.35 logs for compiling `LeanPool/Basic.lean`.
+
+    `compileLeanModule` runs `lean` with `LEAN_PATH` as its only variable, and
+    `mkCmdLog` joins the pieces with single spaces without quoting any.
+    """
+    build = f"{checkout}/.lake/build"
+    search = f"{checkout}/.lake/packages/mathlib/.lake/build/lib/lean:{build}/lib/lean"
+    arguments = [
+        f"{checkout}/LeanPool/Basic.lean",
+        f"-o {build}/lib/lean/LeanPool/Basic.olean",
+        f"-i {build}/lib/lean/LeanPool/Basic.ilean",
+        f"-c {build}/ir/LeanPool/Basic.c",
+        f"--setup {build}/ir/LeanPool/Basic.setup.json",
+        "--json",
+    ]
+    message = f".> LEAN_PATH={search} {lean} {' '.join(arguments)}"
+    return {"level": "trace", "message": message}
+
+
+SPACED_LEAN = "/home/Jane Doe/.elan/toolchains/lean 4/bin/lean"
+
+
+def test_build_message_audit_reads_a_checkout_and_toolchain_with_spaces(
+    tmp_path: Path,
+) -> None:
+    """Lake quotes nothing, so spaces in its paths must not hide the record."""
+    root = tmp_path / "pool with space"
+    root.mkdir()
+    _write_minimal_repo(root)
+    record = _lake_compiler_record(root.as_posix(), SPACED_LEAN)
+    _write_build_log(root, "LeanPool.Basic", [record])
+    assert _audit_build_messages(root, ["LeanPool.Basic"]) == []
+    noise = {"level": "info", "message": "LeanPool/Basic.lean:7:4: Try this: simp"}
+    _write_build_log(root, "LeanPool.Basic", [record, noise])
+    [error] = _audit_build_messages(root, ["LeanPool.Basic"])
+    assert error.message == "prints a message on every build (info): Try this: simp"
+
+
+def test_build_message_audit_reads_windows_paths_with_spaces() -> None:
+    """Backslash separators and a drive letter name the same compiler run."""
+    record = _lake_compiler_record(
+        "C:/Users/Jane Doe/pool", "C:/Users/Jane Doe/.elan/bin/lean.exe"
+    )
+    record["message"] = record["message"].replace("/", "\\")
+    assert _is_compiler_command(record, "LeanPool/Basic.lean")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ".> echo /bin/lean LeanPool/Basic.lean",
+        ".> /usr/bin/cp /bin/lean /pool with space/LeanPool/Basic.lean",
+        ".> /bin/lean /y/Other.lean -o /pool with space/LeanPool/Basic.lean",
+        ".> /bin/lean -o /pool with space/LeanPool/Basic.lean",
+        ".> /bin/lean /pool with space/NotLeanPool/Basic.lean",
+        ".> echo x > /bin/lean /pool with space/LeanPool/Basic.lean",
+        ".> /bin/leanir /pool with space/LeanPool/Basic.lean",
+    ],
+)
+def test_build_message_audit_rejects_other_commands_with_spaced_paths(
+    command: str,
+) -> None:
+    """Allowing spaces in paths must not let another command pass as the compiler."""
+    entry = {"level": "trace", "message": command}
+    assert not _is_compiler_command(entry, "LeanPool/Basic.lean")
+
+
+def test_build_message_audit_reports_other_commands_beside_the_compiler(
+    tmp_path: Path,
+) -> None:
+    """A command that only mentions the source is not the compiler's record."""
+    _write_minimal_repo(tmp_path)
+    other = {"level": "trace", "message": ".> printf %s LeanPool/Basic.lean"}
+    _write_build_log(tmp_path, "LeanPool.Basic", [COMPILER_COMMAND, other])
+    [error] = _audit_build_messages(tmp_path, ["LeanPool.Basic"])
+    assert error.message == (
+        "prints a message on every build (trace): .> printf %s LeanPool/Basic.lean"
+    )
+
+
+@pytest.mark.parametrize(
+    "log",
+    [
+        None,
+        "not a list",
+        ["not an entry"],
+        [],
+        [{"level": "info", "message": "no compiler command recorded"}],
+        [{"level": "trace"}],
+        [{"level": "trace", "message": 17}],
+        [{"level": "trace", "message": "ordinary non-command trace record"}],
+        [
+            {
+                "level": "trace",
+                "message": ".> lean /pool/LeanPool/Other.lean -o Other.olean",
+            }
+        ],
+        [{"level": "trace", "message": ".> echo LeanPool/Basic.lean"}],
+        [{"level": "trace", "message": ".> lean Other.lean -o LeanPool/Basic.lean"}],
+        [
+            {
+                "level": "trace",
+                "message": "lean /pool/LeanPool/Basic.lean -o Basic.olean",
+            }
+        ],
+        [COMPILER_COMMAND, {"level": "info"}],
+        [COMPILER_COMMAND, {"message": "no level"}],
+    ],
+)
+def test_build_message_audit_fails_without_a_recognised_log(
+    tmp_path: Path, log: object
+) -> None:
+    """A missing log or a changed format must not look like a silent build."""
+    _write_minimal_repo(tmp_path)
+    if log is not None:
+        _write_build_log(tmp_path, "LeanPool.Basic", log)
+    [error] = _audit_build_messages(tmp_path, ["LeanPool.Basic"])
+    assert error.message == "build log is missing or unreadable"
+    (tmp_path / ".lake/build/lib/lean/LeanPool").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".lake/build/lib/lean/LeanPool/Basic.trace").write_text("{broken")
+    [error] = _audit_build_messages(tmp_path, ["LeanPool.Basic"])
+    assert error.message == "build log is missing or unreadable"
+
+
+@pytest.mark.parametrize("level", ["warning", "error", "unexpected", "trace"])
+def test_build_message_audit_rejects_every_other_level(
+    tmp_path: Path, level: str
+) -> None:
+    """Only the record of this module's compiler run is exempt, whatever its level."""
+    _write_minimal_repo(tmp_path)
+    entry = {"level": level, "message": "printed from a custom elaborator"}
+    _write_build_log(tmp_path, "LeanPool.Basic", [COMPILER_COMMAND, entry])
+    [error] = _audit_build_messages(tmp_path, ["LeanPool.Basic"])
+    assert (error.path, error.line) == (tmp_path / "LeanPool/Basic.lean", 1)
+    assert error.message == (
+        f"prints a message on every build ({level}): printed from a custom elaborator"
+    )
+
+
+def test_unbuilt_pool_reports_one_missing_build(tmp_path: Path) -> None:
+    """Without any build the audit asks for one, not once per module."""
+    _write_minimal_repo(tmp_path)
+    [error] = _check_build_messages(tmp_path)
+    assert "no build logs found" in error.message
 
 
 def test_quality_check_rejects_programmatic_option_manipulation(
@@ -498,6 +803,48 @@ _PROJECT_FIXTURE = {
 }
 
 
+def test_project_card_keeps_short_declarations_on_one_line() -> None:
+    """Short headline lists retain their existing generated representation."""
+    assert "\nMain declarations: `hello`\n" in _project_card(_PROJECT_FIXTURE)
+
+
+def test_project_card_wraps_main_declarations(tmp_path: Path) -> None:
+    """Long headline lists wrap intact identifiers and remain current on rewrite."""
+    declarations = [f"Example.result_{index}_" + "x" * 60 for index in range(3)]
+    project = {**_PROJECT_FIXTURE, "main_declarations": declarations}
+    card = _project_card(project)
+    lines = card.splitlines()
+    start = next(
+        i for i, line in enumerate(lines) if line.startswith("Main declarations:")
+    )
+    end = next(i for i, line in enumerate(lines) if line.startswith("Tags:"))
+    headlines = lines[start:end]
+    assert len(headlines) > 1
+    assert all(len(line) <= 100 for line in headlines)
+    assert all(line.startswith("  ") for line in headlines[1:])
+    assert " ".join(line.strip() for line in headlines) == (
+        "Main declarations: " + ", ".join(f"`{name}`" for name in declarations)
+    )
+
+    entry = tmp_path / "MyProj.lean"
+    attribution = "/-!\n## Attribution\nRetain this separate docstring.\n-/\n"
+    entry.write_text(f"{HEADER}\nimport LeanPool.Basic\n\n{attribution}")
+    _write_project_card(entry, card)
+    generated = entry.read_text()
+    assert _card_is_current(generated, card)
+    assert attribution in generated
+    assert not _card_is_current(generated.replace(declarations[0], "different"), card)
+    _write_project_card(entry, card)
+    assert entry.read_text() == generated
+
+
+def test_project_card_does_not_split_overlong_identifiers() -> None:
+    """An unsplittable identifier is preserved rather than producing a broken link."""
+    declaration = "Example." + "x" * 110
+    card = _project_card({**_PROJECT_FIXTURE, "main_declarations": [declaration]})
+    assert f"`{declaration}`" in card
+
+
 def test_write_project_card_inserts_card_after_imports(tmp_path: Path) -> None:
     """The card writer must place the card after imports, not before them.
 
@@ -598,6 +945,41 @@ def test_quality_check_accepts_project_card_after_imports(tmp_path: Path) -> Non
     assert not any("project card for p is out of date" in e.message for e in errors)
 
 
+def test_project_declarations_are_queued_once_with_and_without_cache(
+    tmp_path: Path,
+) -> None:
+    """Queued declaration checks still run per project and only passes are reused."""
+    _write_minimal_repo(tmp_path)
+    _remove_unregistered_module(tmp_path)
+    (tmp_path / "LeanPool.lean").write_text("import LeanPool.MyProj\n")
+    card = _project_card(_PROJECT_FIXTURE)
+    (tmp_path / "LeanPool" / "MyProj.lean").write_text(
+        f"{HEADER}\n{card}\ndef hello : Nat := 1\n"
+    )
+    _write_project_yaml(tmp_path, [{"slug": "p", "entry_module": "LeanPool.MyProj"}])
+    failure = _QualityError(tmp_path / "card.yaml", 1, "declarations do not check")
+    directory = tmp_path / ".lake/validation-cache/v1"
+    with patch(
+        "lean_pool.quality._check_project_declarations", return_value=[failure]
+    ) as declarations:
+        assert run_checks(tmp_path, skip_lean_axioms=True) == [failure]
+        cache = ValidationCache(tmp_path, directory)
+        assert run_checks(tmp_path, skip_lean_axioms=True, validation_cache=cache) == [
+            failure
+        ]
+        assert "declarations:LeanPool.MyProj" not in cache.used
+        assert declarations.call_count == 2
+        assert {call.args[2]["slug"] for call in declarations.call_args_list} == {"p"}
+        declarations.return_value = []
+        cache = ValidationCache(tmp_path, directory)
+        assert run_checks(tmp_path, skip_lean_axioms=True, validation_cache=cache) == []
+        cache.save()
+        cache = ValidationCache(tmp_path, directory)
+        assert run_checks(tmp_path, skip_lean_axioms=True, validation_cache=cache) == []
+        assert declarations.call_count == 3
+        assert cache.hits == 1
+
+
 def test_quality_check_falls_back_when_lake_missing(tmp_path: Path) -> None:
     """A missing `lake` binary yields a single advisory error, not a crash.
 
@@ -695,46 +1077,108 @@ def test_quality_check_rejects_invalid_provenance(tmp_path: Path) -> None:
     assert any("invalid provenance" in error.message for error in errors)
 
 
-def test_axiom_audit_resolved_parses_success_lines() -> None:
-    """`#print axioms` success lines populate the resolved set; _root_ stripped.
-
-    Both output forms must be recognized — the with-axioms list and the
-    axiom-free message that pure `def`s produce.
-    """
-    stdout = (
-        "'_root_.Foo.bar' depends on axioms: [Classical.choice, propext]\n"
-        "'baz' depends on axioms: []\n"
-        "'_root_.hello' does not depend on any axioms\n"
-        # Names ending in `'` are echoed by Lean as `'foo'' ...`; the parser
-        # must capture the prime, not stop at the embedded quote.
-        "'_root_.Ns.neg_one_pow_ne_zero'' does not depend on any axioms\n"
-        "'_root_.Ns.exp_poly_sub_prod'' depends on axioms: [propext]\n"
+def _axiom_output(
+    declarations: list[dict],
+    modules: list[str] | None = None,
+) -> str:
+    """Encode the environment audit's line-oriented JSON protocol."""
+    modules = modules if modules is not None else ["LeanPool.Basic"]
+    complete = {
+        "kind": "complete",
+        "modules": modules,
+        "declarations": len(declarations),
+    }
+    return "".join(
+        "LEANPOOL_AXIOM_AUDIT|" + json.dumps(record) + "\n"
+        for record in [*declarations, complete]
     )
 
-    assert _axiom_audit_resolved(stdout) == {
-        "Foo.bar",
-        "baz",
-        "hello",
-        "Ns.neg_one_pow_ne_zero'",
-        "Ns.exp_poly_sub_prod'",
+
+def _axiom_record(name: str = "foo", axioms: list[str] | None = None) -> dict:
+    """Construct a declaration record with a compiler-provided source location."""
+    return {
+        "kind": "declaration",
+        "module": "LeanPool.Basic",
+        "name": name,
+        "line": 12,
+        "axioms": axioms if axioms is not None else [],
     }
 
 
-def test_axiom_audit_missing_attributes_stderr_to_each_declaration(
-    tmp_path: Path,
+@pytest.mark.parametrize("name", ["foo", "Ns.foo'", "Ns.odd name|with punctuation"])
+@pytest.mark.parametrize("axioms", [[], ["propext", "Classical.choice", "Quot.sound"]])
+def test_axiom_audit_accepts_allowed_results(
+    tmp_path: Path, name: str, axioms: list[str]
 ) -> None:
-    """Per-declaration errors quote the matching stderr line."""
-    decl_a = _Declaration(name="foo'", path=tmp_path / "A.lean", line=12, kind="lemma")
-    decl_b = _Declaration(name="bar", path=tmp_path / "B.lean", line=34, kind="lemma")
-    stderr = "/tmp/x.lean:5:0: error: unknown constant '_root_.foo''\n"
+    """JSON records need no Lean-name or pretty-printer parsing."""
+    output = _axiom_output([_axiom_record(name, axioms)])
+    assert _parse_axiom_output(tmp_path, ["LeanPool.Basic"], output) == []
 
-    errors = _axiom_audit_missing([decl_a, decl_b], stderr)
 
-    assert len(errors) == 2
-    assert errors[0].path == tmp_path / "A.lean" and errors[0].line == 12
-    assert "unknown constant" in errors[0].message
-    assert errors[1].path == tmp_path / "B.lean" and errors[1].line == 34
-    assert "produced no result" in errors[1].message
+def test_axiom_audit_accepts_empty_module(tmp_path: Path) -> None:
+    """An explicitly completed module with no public declarations is valid."""
+    assert _parse_axiom_output(tmp_path, ["LeanPool.Basic"], _axiom_output([])) == []
+
+
+@pytest.mark.parametrize(
+    "output",
+    [
+        "",
+        "LEANPOOL_AXIOM_AUDIT|{broken JSON\n",
+        "LEANPOOL_AXIOM_AUDIT|[]\n",
+        _axiom_output([_axiom_record()]).splitlines()[0] + "\n",
+        _axiom_output([]).replace('"declarations": 0', '"declarations": 1'),
+        _axiom_output([], ["LeanPool.Other"]),
+        _axiom_output([_axiom_record(), _axiom_record()]),
+        _axiom_output([{**_axiom_record(), "module": "Mathlib.Other"}]),
+        _axiom_output([{**_axiom_record(), "line": -1}]),
+        _axiom_output([{**_axiom_record(), "axioms": "sorryAx"}]),
+        _axiom_output([{**_axiom_record(), "axioms": [None]}]),
+    ],
+)
+def test_axiom_audit_rejects_incomplete_or_invalid_output(
+    tmp_path: Path, output: str
+) -> None:
+    """Malformed, partial, duplicate, or out-of-scope results fail closed."""
+    errors = _parse_axiom_output(tmp_path, ["LeanPool.Basic"], output)
+    assert errors
+    assert "did not complete" in errors[0].message
+
+
+def test_axiom_audit_rejects_nonzero_exit_with_completion(tmp_path: Path) -> None:
+    """A completion marker cannot conceal a subprocess failure."""
+    errors = _parse_axiom_output(
+        tmp_path, ["LeanPool.Basic"], _axiom_output([]), "import failed", 1
+    )
+    assert len(errors) == 1
+    assert "import failed" in errors[0].message
+
+
+def test_axiom_audit_uses_environment_not_source_parser(tmp_path: Path) -> None:
+    """Only module names are passed to Lean; source declaration parsing is unused."""
+    with (
+        patch("lean_pool.quality._declarations_in", side_effect=AssertionError),
+        patch(
+            "lean_pool.quality.subprocess.run",
+            return_value=subprocess.CompletedProcess(
+                [], 0, _axiom_output([_axiom_record()]), ""
+            ),
+        ) as run,
+    ):
+        assert _audit_axioms(tmp_path, ["LeanPool.Basic"]) == []
+    command = run.call_args.args[0]
+    assert command[:4] == ["lake", "env", "lean", "--run"]
+    assert json.loads(run.call_args.kwargs["input"]) == ["LeanPool.Basic"]
+    assert len(command) == 5
+    assert not Path(command[4]).exists()
+
+
+def test_axiom_audit_missing_lake_fails_closed(tmp_path: Path) -> None:
+    """A missing toolchain is an audit failure, not an implicit pass."""
+    with patch("lean_pool.quality.subprocess.run", side_effect=FileNotFoundError):
+        errors = _audit_axioms(tmp_path, ["LeanPool.Basic"])
+    assert len(errors) == 1
+    assert "failed" in errors[0].message
 
 
 def test_quality_check_rejects_duplicate_slug(tmp_path: Path) -> None:
@@ -854,3 +1298,61 @@ def test_quality_check_rejects_malformed_github_repo(tmp_path: Path) -> None:
     errors = run_checks(tmp_path, skip_lean_axioms=True)
 
     assert any("github_repo" in error.message for error in errors)
+
+
+@pytest.mark.parametrize("proof", ["sorry", "by sorry", "by admit", "⟨sorry, trivial⟩"])
+def test_quality_check_rejects_unproved_terms(tmp_path: Path, proof: str) -> None:
+    """Completed projects reject proof holes in every source form."""
+    _write_minimal_repo(tmp_path, f"theorem unfinished : True := {proof}\n")
+    errors = run_checks(tmp_path, skip_lean_axioms=True)
+    assert any(
+        error.message in {"sorry is forbidden", "admit is forbidden"}
+        for error in errors
+    )
+
+
+def test_axiom_audit_rejects_sorry_axiom(tmp_path: Path) -> None:
+    """A compiled proof hole fails even when textual checks cannot see it."""
+    errors = _parse_axiom_output(
+        tmp_path,
+        ["LeanPool.Basic"],
+        _axiom_output([_axiom_record("unfinished", ["propext", "sorryAx"])]),
+    )
+    assert len(errors) == 1
+    assert "unallowlisted axioms: sorryAx" in errors[0].message
+    assert errors[0].path == tmp_path / "LeanPool/Basic.lean"
+    assert errors[0].line == 12
+
+
+@pytest.mark.parametrize("name", ["unfinished", "unfinished.eq_def"])
+def test_environment_audit_rejects_proof_holes(tmp_path: Path, name: str) -> None:
+    """Generated companions cannot hide a compiled proof hole."""
+    errors = _parse_option_audit_output(
+        tmp_path,
+        f"LEANPOOL_OPTION_AUDIT|LeanPool.Basic|{name}|references "
+        "forbidden axiom-injecting constants: sorryAx\n"
+        "LEANPOOL_OPTION_AUDIT_COMPLETE\n",
+        "",
+    )
+    assert len(errors) == 1
+    assert "sorryAx" in errors[0].message
+
+
+@pytest.mark.parametrize("extra", [[], ["sorryAx"], ["customAxiom"]])
+def test_axiom_audit_reads_axiom_arrays(tmp_path: Path, extra: list[str]) -> None:
+    """Structured axiom arrays preserve both safe and forbidden findings."""
+    errors = _parse_axiom_output(
+        tmp_path,
+        ["LeanPool.Basic"],
+        _axiom_output(
+            [
+                _axiom_record(
+                    "Widget.long_theorem_name",
+                    ["propext", "Classical.choice", "Quot.sound", *extra],
+                )
+            ]
+        ),
+    )
+    assert bool(errors) == bool(extra)
+    if extra:
+        assert extra[0] in errors[0].message

@@ -3,17 +3,9 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Data.Finset.Basic
-import Mathlib.LinearAlgebra.Matrix.Diagonal
-import Mathlib.LinearAlgebra.Matrix.Orthogonal
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order
 
 /-!
@@ -24,6 +16,8 @@ inner product `⟪G, B⟫ = ∑ j l, G j l * B j l` is strictly positive. The pr
 `B = U D Uᵀ` via the spectral theorem, conjugates `G` to `H = Uᵀ G U` (which remains PSD and
 nonzero), and reduces to `⟪G, B⟫ = tr(H D) = ∑ i, λᵢ Hᵢᵢ > 0`.
 -/
+
+@[expose] public section
 
 open Matrix
 
@@ -63,7 +57,7 @@ lemma congr_transpose_mul_mul_ne_zero
   have hcalc : U * (U.transpose * G * U) * U.transpose
       = (U * U.transpose) * G * (U * U.transpose) := by
     simp [Matrix.mul_assoc]
-  simp_all
+  simp_all only [ne_eq, mul_zero, zero_mul, one_mul, mul_one, not_true_eq_false]
 
 /-- Cauchy–Schwarz for the semi-inner product induced by a PSD real matrix.
 For all vectors x,y: (xᵀ H y)^2 ≤ (xᵀ H x) (yᵀ H y).
@@ -114,7 +108,8 @@ lemma psd_offdiag_zero_of_diag_zero
   -- Apply Cauchy–Schwarz with x = e_i, y = e_j
   have hcs := psd_cauchy_schwarz H hH_psd (Pi.single i (1 : ℝ)) (Pi.single j (1 : ℝ))
   -- Rewrite each quadratic form
-  simp_all
+  simp_all only [mulVec_single, MulOpposite.op_one, one_smul, single_dotProduct, col_apply,
+    one_mul, mul_zero, sq_nonpos_iff]
 
 /-- For a real PSD matrix, if it is nonzero then some diagonal entry is strictly positive. -/
 lemma posSemidef_diag_pos_exists_of_ne_zero

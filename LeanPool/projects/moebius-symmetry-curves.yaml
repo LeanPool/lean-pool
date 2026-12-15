@@ -1,0 +1,57 @@
+slug: moebius-symmetry-curves
+title: The sharp 4n bound for Möbius symmetries of real curves of bidegree (n, n)
+summary: 'Let C be an irreducible curve of bidegree (n, n), n ≥ 2, in P¹ × P¹ over the complex
+  numbers, real for the structure (x, y) ↦ (ȳ, x̄), whose real points lie on the sphere of fixed
+  points (z, z̄). Let F be a finite group of Möbius and anti-Möbius maps of the sphere preserving C,
+  whose holomorphic part is cyclic or dihedral. The project proves that F has order at most 4n.
+  More precisely, if N is the largest order of a holomorphic element of F, then |F| ≤ 4N when
+  N ≤ n, and when N > n the number N is even, N ≤ 2n − 2 and |F| ≤ 2N. The bound is sharp in
+  every degree: for every n ≥ 2 there are such a curve, with infinitely many real points, and such
+  a group, with dihedral holomorphic part of order 2n, for which |F| = 4n. Preserving the curve is
+  stated on the equation: the map sends the equation to a nonzero multiple of itself. Polyhedral
+  holomorphic parts are outside the theorem. The library also proves that the explicit curve
+  XⁿYⁿ − 2(Xⁿ + Yⁿ) + 1 = 0 attains the bound. The upper bound is the equation-based generalization
+  of Theorem 4 described in Remark 7 of the author''s draft, without an infinitude assumption on the
+  real locus. Sharpness is the existential consequence of Theorem 8.'
+branch: real algebraic geometry
+entry_module: LeanPool.MoebiusSymmetry
+authors:
+- Carlo Perassi
+source:
+  title: The largest Möbius symmetry group of a real curve of bidegree (n,n) on the ellipsoid
+    (unpublished draft, 11 December 2026), Theorem 4, Remark 7, and Theorem 8
+  authors:
+  - Carlo Perassi
+  url: https://github.com/carlok/moebius-symmetry-curves-lean/blob/94c90e7c2f41bcd662f0941bde7081ae32e28612/paper/moebius_symmetry_bound.pdf
+  github_repo: carlok/moebius-symmetry-curves-lean
+  commit: 94c90e7c2f41bcd662f0941bde7081ae32e28612
+  citation: 'Background, not used by the statement or the proof: T. Takahashi, Galois morphism
+    computing the gonality of a nonsingular projective curve on a Hirzebruch surface, J. Pure Appl.
+    Algebra 216 (2012), 12–19 (doi:10.1016/j.jpaa.2011.04.020), Theorem 3; T. Hayashi and K.
+    Shimahara, Large orders of automorphisms of smooth curves in P¹ × P¹, arXiv:2512.14948v1.'
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization.yaml states that Claude agents wrote the Lean
+  statements and proofs under the author's direction, from the author's own note, and that the
+  note itself was prepared with AI assistance.
+main_declarations:
+- MoebiusSymmetry.Main.sharp_four_n_bound
+main_results:
+- declaration: MoebiusSymmetry.Main.sharp_four_n_bound
+  informal: For an irreducible real curve of bidegree (n, n), n ≥ 2, and a finite group F of Möbius
+    and anti-Möbius maps preserving it with cyclic or dihedral holomorphic part, |F| ≤ 4n, with the
+    refined bounds in terms of the largest holomorphic order N; and for every n ≥ 2 some such curve,
+    with infinitely many real points, and group, with dihedral holomorphic part of order 2n, have
+    |F| = 4n.
+  source_ref: Equation-based generalization of Theorem 4 (Remark 7) and the existential
+    consequence of Theorem 8
+tags:
+- algebraic-curves
+- symmetry
+- mobius-transformations
+- real-algebraic-geometry
+msc:
+- 14H37
+- 14P05
+- 51B10

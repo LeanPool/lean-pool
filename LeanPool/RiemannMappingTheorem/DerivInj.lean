@@ -3,11 +3,17 @@ Copyright (c) 2026 Vincent Beffara. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vincent Beffara
 -/
+module
+
+public import LeanPool.RiemannMappingTheorem.Cindex
 import LeanPool.RiemannMappingTheorem.Hurwitz
+import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!
 # LeanPool.RiemannMappingTheorem.DerivInj
 -/
+
+@[expose] public section
 
 open Complex Metric circleIntegral Topology Filter Set
 
@@ -108,7 +114,6 @@ lemma tendsto_uniformly_on_add_const :
   convert (tendsto_uniformly_on_const (f := g)).add this using 2
   · ext ε
     simp
-  · simp
 
 lemma deriv_ne_zero_of_inj_aux {g : ℂ → ℂ} (hU : IsOpen U) (hg : DifferentiableOn ℂ g U)
     (hi : InjOn g U) (hz₀ : z₀ ∈ U) (hgz₀ : g z₀ = 0) :
@@ -153,7 +158,7 @@ lemma deriv_ne_zero_of_inj_aux {g : ℂ → ℂ} (hU : IsOpen U) (hg : Different
     have e2 : deriv (fun z => g z + ε) z ≠ 0 := by
       simpa using h14 z (ball_subset_closedBall hz) e1
     refine crucial hU h20 hz (h18 ε) hgz e2 (fun w hw hwz => ?_)
-    contrapose! hwz
+    contrapose hwz
     exact hi (h20 hw) ((ball_subset_closedBall.trans h20) hz)
       (add_right_cancel (hwz.trans hgz.symm))
   have h10 : Tendsto (fun ε => cindex z₀ r (fun z => g z + ε)) (𝓝[≠] 0) (𝓝 (cindex z₀ r g)) :=

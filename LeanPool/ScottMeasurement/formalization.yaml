@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Scott's measurement representation theorems
+  description: 'Formalizes all eight numbered finite representation theorems of Dana
+    Scott''s 1964 Measurement Structures and Linear Inequalities. Develops a shared
+    finite separation and rational-cancellation engine, unit-threshold semiorder representations,
+    additive utility on pairs, ordered utility differences, and normalized finitely
+    additive probabilities on finite Boolean algebras. Includes the Kraft-Pratt-Seidenberg
+    five-atom counterexample to de Finetti''s weaker axioms and local real embeddings
+    of finite subsets of ordered abelian groups. A separately labelled modern infinite
+    analogue assumes a generalized Kelley condition: strict-comparison vectors have
+    a countable cover by closed convex upper sets avoiding zero above the weak-comparison
+    cone. It is neither a countably additive measure theorem nor an attribution of
+    Scott''s unpublished infinite theorem. The infinite construction uses universal
+    probability evaluation vectors, with a proved faithful Stone representation and
+    probability-state correspondence. The upstream proofs were produced primarily
+    by AI agents under Lars Warren Ericson''s direction and review.'
+  authors:
+  - Lars Warren Ericson
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 91B16
+  - 91B06
+  - 60A05
+  - 52A20
+sources:
+- title: Measurement Structures and Linear Inequalities
+  id: https://github.com/catskillsresearch/scott1964
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: catskillsresearch/scott1964
+  id: https://github.com/catskillsresearch/scott1964
+  relationship: adapts
+  note: 'Source revision recorded on import: 591e8a6a5d7d1ebf4cc761b4a1cb749b6480dfeb.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Scott1964.MeasurementStructures.theorem_4_1_vector
+  - declaration: Scott1964.MeasurementStructures.LinearInequalities.scott_theorem_1_1
+  - declaration: Scott1964.MeasurementStructures.LinearInequalities.scott_theorem_1_2
+  - declaration: Scott1964.MeasurementStructures.LinearInequalities.scott_theorem_1_3
+  - declaration: Scott1964.MeasurementStructures.LinearInequalities.scott_theorem_1_4
+  - declaration: Scott1964.MeasurementStructures.theorem_2_1
+  - declaration: Scott1964.MeasurementStructures.theorem_3_1
+  - declaration: Scott1964.MeasurementStructures.theorem_3_2
+  - declaration: Scott1964.MeasurementStructures.LinearInequalities.finite_local_real_embedding
+  - declaration: Scott1964.MeasurementStructures.Probability.KPSCounterexample.deFinetti_axioms_insufficient
+  - declaration: Scott1964.MeasurementStructures.Probability.Infinite.reconstructed_infinite_theorem_4_1
+  - declaration: Scott1964.MeasurementStructures.Probability.Infinite.probabilityStateEquiv
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

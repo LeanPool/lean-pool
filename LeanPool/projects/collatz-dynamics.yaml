@@ -1,0 +1,64 @@
+slug: collatz-dynamics
+title: Collatz dynamics, stopping times, and cycle bounds
+summary: >
+  Formalizes the Collatz map on the positive integers and the accelerated map on the
+  2-adic integers. A kernel-checked residue sieve proves descent below the starting
+  value for every integer from 2 through 7,281,311,743. The library also proves explicit
+  bounds on nontrivial cycles, Terras's stopping-time criterion through level 301,993,
+  the 2-adic shift conjugacy, and results on the density and growth of orbits.
+branch: dynamical systems and number theory
+entry_module: LeanPool.Collatz
+authors:
+- Vis Virial
+source:
+  title: Collatz conjecture in Lean
+  url: https://github.com/visvirial/collatz-conjecture-lean/tree/3c1111c48a069f8b1278d4834d6a1bde261660b1
+  github_repo: visvirial/collatz-conjecture-lean
+  commit: 3c1111c48a069f8b1278d4834d6a1bde261660b1
+license: MIT
+provenance: AI
+status: verified
+main_declarations:
+- CollatzBig.Ext.reachesOne_below
+- CollatzBig.Ext.cycle_length_ge
+- CollatzBig.Ext.stopsBy_iff_goodSet
+- CollatzBig.Circuit.no_circuit
+- CollatzBig.MCycle.reachesOne_of_blocks_le_68
+- Collatz.TwoAdic.Qequiv_conj
+- Collatz.korec
+main_results:
+- declaration: CollatzBig.Ext.reachesOne_below
+  informal: Every positive integer below 7,281,311,744 eventually reaches 1.
+- declaration: CollatzBig.Ext.cycle_length_ge
+  informal: >
+    A positive cycle of the ordinary Collatz map whose starting value does not reach 1
+    has length at least 492,531.
+- declaration: CollatzBig.Ext.stopsBy_iff_goodSet
+  informal: >
+    For every k at most 301,993 and n at least 2, the accelerated orbit of n drops
+    below n by step k exactly when its residue modulo 2^k lies in Terras's good set.
+- declaration: CollatzBig.Circuit.no_circuit
+  informal: >
+    A circuit consisting of one odd run followed by one even run, with fewer than
+    6,586,818,670 odd steps, is the trivial circuit starting at 1.
+- declaration: CollatzBig.MCycle.reachesOne_of_blocks_le_68
+  informal: >
+    A positive periodic point of the accelerated map reaches 1 if the supplied
+    positive period has at most 68 odd blocks and fewer than 64,497,107 odd steps.
+- declaration: Collatz.TwoAdic.Qequiv_conj
+  informal: The parity-sequence isometry conjugates the accelerated Collatz map on the 2-adic integers to the shift.
+- declaration: Collatz.korec
+  informal: >
+    For each real c greater than log(3) divided by log(4), the set of starting values
+    whose orbit attains a value below n^c has natural density one. In the formal
+    bound, for every positive integer q the exceptional count below N is eventually
+    at most N divided by q.
+tags:
+- collatz-conjecture
+- stopping-time
+- padic-dynamics
+- proof-certificates
+msc:
+- 11B37
+- 37P20
+- 68V20

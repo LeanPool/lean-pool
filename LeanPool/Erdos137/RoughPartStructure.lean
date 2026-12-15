@@ -3,9 +3,15 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
-import LeanPool.Erdos137.Base
+public import LeanPool.Erdos137.Finiteness
+public import Mathlib.Algebra.Squarefree.Basic
 import LeanPool.Erdos137.TaoPoint
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Erdős Problem #137: term-level rough-part structure in a very bad interval
@@ -16,6 +22,8 @@ the part supported on primes `p ≥ k` is itself powerful. A prime `p ≥ k` div
 anatomy behind Tao's "very bad interval" language. No abc, no radical lower bound, no analytic
 number theory.
 -/
+
+@[expose] public section
 
 namespace Erdos137
 
@@ -35,12 +43,12 @@ def RoughPartAbove (k m : ℕ) : ℕ :=
 
 lemma smoothPartBelow_pos (k m : ℕ) : 1 ≤ SmoothPartBelow k m := by
   unfold SmoothPartBelow
-  exact Finset.one_le_prod' fun p hp =>
+  exact Finset.one_le_prod fun p hp =>
     Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_filter _ hp)).pos
 
 lemma roughPartAbove_pos (k m : ℕ) : 1 ≤ RoughPartAbove k m := by
   unfold RoughPartAbove
-  exact Finset.one_le_prod' fun p hp =>
+  exact Finset.one_le_prod fun p hp =>
     Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_filter _ hp)).pos
 
 lemma roughPartAbove_ne_zero (k m : ℕ) : RoughPartAbove k m ≠ 0 :=
@@ -63,8 +71,8 @@ lemma factorization_roughPartAbove (k m p : ℕ) :
     (RoughPartAbove k m).factorization p =
       if p ∈ m.primeFactors.filter (fun q => ¬ q < k) then m.factorization p else 0 := by
   unfold RoughPartAbove
-  rw [Nat.factorization_prod (by
-    simp_all)]
+  rw [Nat.factorization_prod fun q hq =>
+    pow_ne_zero _ (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_filter _ hq)).ne_zero]
   rw [Finset.sum_apply']
   by_cases hp : p ∈ m.primeFactors.filter (fun q => ¬ q < k)
   · rw [ite_eq_left hp]

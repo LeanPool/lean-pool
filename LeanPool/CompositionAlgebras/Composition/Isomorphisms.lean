@@ -3,8 +3,16 @@ Copyright (c) 2026 Bryan Ehrlich. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bryan Ehrlich
 -/
-import LeanPool.CompositionAlgebras.Composition.CayleyDickson
-import LeanPool.CompositionAlgebras.Composition.Instances
+module
+
+public import LeanPool.CompositionAlgebras.Composition.CayleyDickson
+public import LeanPool.CompositionAlgebras.Composition.Instances
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Positivity.Finset
 
 
 /-!
@@ -60,6 +68,8 @@ correspondence, and nothing downstream depends on which one is used.
 Substrate for the classification: it supplies the three base identifications the
 doubling chain is renamed along.
 -/
+
+@[expose] public section
 
 open CompositionAlgebra
 open scoped Quaternion
@@ -238,8 +248,7 @@ theorem cdQuaternionEquiv_isCompIso : IsCompIso cdQuaternionEquiv where
   map_mul x y := by
     change (_ : Octonion) = Octonion.mul _ _
     ext i; fin_cases i <;>
-      simp [Octonion.mul, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul,
-        Quaternion.imK_mul] <;> ring
+      simp [Octonion.mul] <;> ring
   map_nf x := by
     rw [CD.nf_eq, Octonion.nf_eq, Quaternion.nf_eq, Quaternion.nf_eq]
     simp [cdQuaternionEquiv_coords]

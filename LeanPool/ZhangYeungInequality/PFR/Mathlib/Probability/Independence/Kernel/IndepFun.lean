@@ -6,8 +6,9 @@ Authors: PFR contributors
 
 module
 
-public import Mathlib.Data.Finset.Pairwise
 public import Mathlib.Probability.Independence.Kernel.IndepFun
+import Mathlib.Data.Finset.Pairwise
+import Mathlib.MeasureTheory.MeasurableSpace.Pi
 
 /-!
 # LeanPool.ZhangYeungInequality.PFR.Mathlib.Probability.Independence.Kernel.IndepFun
@@ -125,7 +126,7 @@ lemma _root_.ProbabilityTheory.Kernel.iIndepFun.finsets {J : Type*} [Finite J]
           exact h.symm
         · have empty : IsEmpty ((j:ι) ∈ S i') := by
             rw [IsEmpty.prop_iff]
-            contrapose! h
+            contrapose h
             ext
             exact Set.PairwiseDisjoint.elim_finset (f := S) h_disjoint (by trivial) (by trivial) _
               h j.property

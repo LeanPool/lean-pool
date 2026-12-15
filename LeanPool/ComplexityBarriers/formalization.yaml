@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Proof Complexity, Polynomial Orthogonality, and Complexity Meta-Barriers
+  description: Three tracks from chainsyncstore/lean4-complexity-adjudicator cover
+    Extended Resolution and RUP soundness, a derived-clause width bound for the pigeonhole
+    principle, and the leaf-count size-width tradeoff for tree-like Resolution with
+    weakening. They also cover exact parity disagreement counts on the Boolean cube,
+    a finite acceptance-rate bound, depth-bounded oracle decision trees, multilinear
+    interpolation, and a finite-alphabet transcript collision.
+  authors:
+  - Chaos EMB
+  license: MIT
+classification:
+  msc2020:
+  - 68Q15
+  - 03F20
+  - 68Q06
+sources:
+- title: Proof Complexity, Polynomial Orthogonality, and Complexity Meta-Barriers
+  relationship: formalizes
+  id: https://doi.org/10.1145/375827.375835
+related_formalizations:
+- name: chainsyncstore/lean4-complexity-adjudicator
+  id: https://github.com/chainsyncstore/lean4-complexity-adjudicator
+  relationship: adapts
+  note: 'Source revision recorded on import: 1d02fefc2868cc2a673107cfefd7d1a15411ebca.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ComplexityBarriers.ProofComplexity.pnp_10d_er_proof_soundness
+  - declaration: ComplexityBarriers.ProofComplexity.pnp_11b_php_resolution_width_lower_bound
+  - declaration: ComplexityBarriers.ProofComplexity.pnp_12a_bsw_treelike_size_width
+  - declaration: ComplexityBarriers.CircuitLowerBounds.pnp_14a_subdegree_boolean_disagreement_half
+  - declaration: ComplexityBarriers.MetaBarriers.pnp_16a_natural_proofs_prf_barrier
+  - declaration: ComplexityBarriers.MetaBarriers.pnp_17b_bgs_oracle_separation
+  - declaration: ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

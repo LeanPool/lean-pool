@@ -3,8 +3,17 @@ Copyright (c) 2026 Vasily Ilin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin
 -/
+module
+
+public import LeanPool.Clawristotle.CoulombKernel
 import LeanPool.Clawristotle.CoulombFlux
+import LeanPool.Clawristotle.IteratedDerivHelpers
+import LeanPool.Clawristotle.NewtonianPotential
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
 /-!
 # Coulomb Entry Convolution: Differentiability and Bounds
@@ -13,6 +22,8 @@ Establishes that partial derivatives of functions with C² decay are C² decay,
 Coulomb kernel entry convolutions are differentiable with uniform derivative bounds,
 and the full Coulomb flux component is differentiable with a decomposition formula.
 -/
+
+@[expose] public section
 
 open MeasureTheory Matrix Finset BigOperators Real
 
@@ -39,10 +50,9 @@ private lemma inv_norm_bounded_integrable
     have h_inv_ball : IntegrableOn (fun w => ‖v - w‖⁻¹) (Metric.closedBall v 1) := by
       rw [← integrable_indicator_iff measurableSet_closedBall] at *
       convert hK_local.comp_sub_left v using 1
-      · rfl
-      · ext w
-        simp only [Set.indicator, Metric.mem_closedBall, dist_eq_norm, sub_zero,
-          norm_sub_rev v w]
+      ext w
+      simp only [Set.indicator, Metric.mem_closedBall, dist_eq_norm, sub_zero,
+        norm_sub_rev v w]
     exact (h_inv_ball.const_mul M).mono'
       ((Measurable.aestronglyMeasurable (Measurable.inv
         (measurable_norm.comp (measurable_const.sub measurable_id')))).mul

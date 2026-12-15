@@ -3,15 +3,17 @@ Copyright (c) 2026 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
+module
 
-import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Some lemmas about `tensor_product`
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 
@@ -217,8 +219,7 @@ theorem TensorProduct.of_basis_eq_span {𝕜 : Type _} {E : Type _} {F : Type _}
     (x : TensorProduct 𝕜 E F) {ι₁ ι₂ : Type _} [Fintype ι₁] [Fintype ι₂]
     (b₁ : Module.Basis ι₁ 𝕜 E) (b₂ : Module.Basis ι₂ 𝕜 F) :
     x = ∑ i : ι₁, ∑ j : ι₂, (b₁.tensorProduct b₂).repr x (i, j) • b₁ i ⊗ₜ[𝕜] b₂ j :=
-  x.induction_on
-    (by simp only [map_zero, Finsupp.zero_apply, zero_smul, Finset.sum_const_zero])
+  x.inductionOn
     (fun α₁ α₂ => by
       simp_rw [Module.Basis.tensorProduct_repr_tmul_apply, smul_eq_mul, mul_comm,
         ← TensorProduct.smul_tmul_smul, ← TensorProduct.tmul_sum, ← TensorProduct.sum_tmul,

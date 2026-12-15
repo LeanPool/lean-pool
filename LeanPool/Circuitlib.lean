@@ -3,9 +3,10 @@ Copyright (c) 2026 Matt Hunzinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Matt Hunzinger
 -/
+module
 
-import LeanPool.Circuitlib.Circuit.Combinational
-import LeanPool.Circuitlib.Circuit.Category.Sequential
+public import LeanPool.Circuitlib.Circuit.Combinational
+public import LeanPool.Circuitlib.Circuit.Category.Sequential
 
 /-!
 # circuitlib: a circuit verification library for Lean 4
@@ -13,7 +14,10 @@ import LeanPool.Circuitlib.Circuit.Category.Sequential
 Source: arxiv:2201.10456, url:https://github.com/matthunz/circuitlib
 Authors: Matt Hunzinger
 Status: verified
-Main declarations: `Circuit.SequentialCircuitCategory.instSymmetricCategory`
+Main declarations: `Circuit.SequentialCircuitCategory.instSymmetricCategory`,
+  `Circuit.SequentialCircuitCategory.triangle`
 Tags: circuits, hardware, category-theory, combinational, sequential
 MSC: 18M05, 68Q60, 94C11
 -/
+
+@[expose] public section

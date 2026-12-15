@@ -3,9 +3,10 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
-import LeanPool.Erdos132ConvexK3.Assembly
+module
+
+public import LeanPool.Erdos132ConvexK3.Assembly
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 /-!
 # Non-vacuity witnesses for indexed word realizations
@@ -13,6 +14,8 @@ import Mathlib.Tactic.NormNum
 Explicit real configurations inhabit each of the thirteen exceptional-word
 realization predicates routed through the four shared closure families.
 -/
+
+@[expose] public section
 
 namespace LeanPool.Erdos132ConvexK3.Witnesses
 
@@ -46,8 +49,9 @@ private theorem terminalWordPoints_top_three :
   · refine ⟨(0, 3), by decide, ?_⟩
     norm_num [terminalWordPoints, sqDist]
   · rintro ⟨i, j⟩ hij
+    rw [mem_unorderedPairList_iff] at hij
     fin_cases i <;> fin_cases j
-    all_goals norm_num [unorderedPairList, terminalWordPoints, sqDist] at *
+    all_goals norm_num [terminalWordPoints, sqDist] at *
 
 private def terminalWordGeometry :
     Row1B32WordRealization terminalWordPoints
@@ -79,7 +83,7 @@ private def terminalWordGeometry :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [terminalWordPoints, InLeftOpenHalfPlane, turn]
+    norm_num [terminalWordPoints, InLeftOpenHalfPlane, turn]
   left_x_ne := by
     intro j hj
     fin_cases j
@@ -88,7 +92,7 @@ private def terminalWordGeometry :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [terminalWordPoints, InLeftOpenHalfPlane, turn]
+    norm_num [terminalWordPoints, InLeftOpenHalfPlane, turn]
   right_t_ne := by
     intro j hj
     fin_cases j
@@ -97,12 +101,12 @@ private def terminalWordGeometry :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [terminalWordPoints, StrictConvexQuad, turn]
+    norm_num [terminalWordPoints, StrictConvexQuad, turn]
   rightQuad := by
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [terminalWordPoints, StrictConvexQuad, turn]
+    norm_num [terminalWordPoints, StrictConvexQuad, turn]
   centralLeftQuad := by
     norm_num [terminalWordPoints, StrictConvexQuad, turn]
   centralRightQuad := by
@@ -113,7 +117,7 @@ private def terminalWordGeometry :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [terminalWordPoints, StrictConvexQuad, turn]
+    norm_num [terminalWordPoints, StrictConvexQuad, turn]
   xw_le := by norm_num [terminalWordPoints, sqDist]
   xs := by norm_num [terminalWordPoints, sqDist]
   tw := by norm_num [terminalWordPoints, sqDist]
@@ -156,8 +160,9 @@ private theorem sharedTipPoints_top_three :
   · refine ⟨(1, 4), by decide, ?_⟩
     norm_num [sharedTipPoints, sqDist]
   · rintro ⟨i, j⟩ hij
+    rw [mem_unorderedPairList_iff] at hij
     fin_cases i <;> fin_cases j
-    all_goals norm_num [unorderedPairList, sharedTipPoints, sqDist] at *
+    all_goals norm_num [sharedTipPoints, sqDist] at *
 
 private def onePenultimateGeometry :
     OnePenultimateWordGeometry sharedTipPoints 2112500 1748500 1732250 := {
@@ -319,7 +324,7 @@ private def fullTwoRungGeometry :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [sharedTipPoints, InLeftOpenHalfPlane, turn]
+    norm_num [sharedTipPoints, InLeftOpenHalfPlane, turn]
   ePositiveQuad := by
     intro j hj
     fin_cases j
@@ -331,7 +336,7 @@ private def fullTwoRungGeometry :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [sharedTipPoints, StrictConvexQuad, turn]
+    norm_num [sharedTipPoints, StrictConvexQuad, turn]
 }
 
 /-- The two-rung hexagon inhabits the row-1 `B:2→1` realization. -/
@@ -389,8 +394,9 @@ private theorem fourEdgePoints_top_three :
   · refine ⟨(0, 3), by decide, ?_⟩
     norm_num [fourEdgePoints, sqDist]
   · rintro ⟨i, j⟩ hij
+    rw [mem_unorderedPairList_iff] at hij
     fin_cases i <;> fin_cases j
-    all_goals norm_num [unorderedPairList, fourEdgePoints, sqDist] at *
+    all_goals norm_num [fourEdgePoints, sqDist] at *
 
 private def fourEdgeFirstLeft :
     FourEdgeBranchGeometry fourEdgePoints 2112500 1 0 4 := {
@@ -425,12 +431,12 @@ private def fourEdgeFirstRight :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [fourEdgePoints, InLeftOpenHalfPlane, turn])
+    norm_num [fourEdgePoints, InLeftOpenHalfPlane, turn])
   quad := by
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [fourEdgePoints, StrictConvexQuad, turn]
+    norm_num [fourEdgePoints, StrictConvexQuad, turn]
   diameterEdge := by norm_num [fourEdgePoints, sqDist]
 }
 
@@ -446,12 +452,12 @@ private def fourEdgeSecondLeft :
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [fourEdgePoints, InLeftOpenHalfPlane, turn])
+    norm_num [fourEdgePoints, InLeftOpenHalfPlane, turn])
   quad := by
     intro j hj
     fin_cases j
     all_goals simp_all
-    all_goals norm_num [fourEdgePoints, StrictConvexQuad, turn]
+    norm_num [fourEdgePoints, StrictConvexQuad, turn]
   diameterEdge := by norm_num [fourEdgePoints, sqDist]
 }
 

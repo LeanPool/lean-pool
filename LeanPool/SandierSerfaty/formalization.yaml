@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Triangular minimality for planar Coulomb renormalized energy
+  description: Proves that the triangular lattice minimizes planar Coulomb renormalized
+    energy at unit background density. Establishes the square-torus bound by periodic
+    Voronoi comparison and a kernel-checked interval certificate, then derives the
+    jellium bound and the linear term of optimal logarithmic energy on the two-sphere.
+  authors:
+  - Scott Armstrong
+  - Sylvia Serfaty
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 82B05
+  - 52C15
+  - 31A05
+  - 35Q56
+sources:
+- title: Triangular minimality for planar Coulomb renormalized energy
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026/paper.pdf
+related_formalizations:
+- name: scottnarmstrong/TriangularMinimality
+  id: https://github.com/scottnarmstrong/TriangularMinimality
+  relationship: adapts
+  note: 'Source revision recorded on import: cfb166a41ae363e0f6126ba360b6c499d4db78fa.'
+- id: https://github.com/scottnarmstrong/TriangularMinimality/tree/cfb166a41ae363e0f6126ba360b6c499d4db78fa
+  relationship: builds-on
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SandierSerfaty.triangularEnergy_le_wholeEnergy
+  - declaration: SandierSerfaty.paperTriangularField_spec
+  - declaration: SandierSerfaty.mul_triangularEnergy_le_torusEnergy
+  - declaration: SandierSerfaty.div_two_pi_triangularEnergy_le_neutralEnergy
+  - declaration: SandierSerfaty.sphereLogEnergy_asymptotics
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,8 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Exercise621
+public import LeanPool.DomainTheory.Neighborhood.Exercise621
 
 /-!
 # Exercise 6.22 (Scott 1981, PRG-19, §6) — commenting on three domain equations
@@ -61,6 +62,8 @@ constant systems `{{0},{0,Λ}}`, `{{Λ}}` and checking they are `∅`-free and r
 Everything is
 **choice-free** (`#print axioms ⊆ {propext, Quot.sound}`).
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -148,18 +151,6 @@ theorem NStar_eq_solution (N : ScottSys) (hN : ([] : Str) ∈ N.sys.master) :
     ∃ (Γ : Set Str) (h : Γ.Nonempty),
       (singletonSys Γ h).sys ◁ ((NStarExpr N).obj (singletonSys Γ h)).sys :=
   gExists_singleton_subsystem (NStarExpr N) (NStarExpr_rooted hN)
-
-/-- **Chaining the equations.** The solution `N` to the first equation is itself a
-rooted domain
-(`Λ ∈ tok(N)`, since its token set is the fixed point `Γ₁ ∋ Λ`), so it is a
-legitimate datum domain
-for the third: `N*` exists *over the very `N` produced by* `N ≅ {{0},{0,Λ}} ⊕ N`. -/
-theorem NStar_over_N_exists :
-    ∃ N : ScottSys, ([] : Str) ∈ N.sys.master ∧
-      ∃ (Γ : Set Str) (h : Γ.Nonempty),
-        (singletonSys Γ h).sys ◁ ((NStarExpr N).obj (singletonSys Γ h)).sys := by
-  obtain ⟨Γ₁, hnil₁, _⟩ := gExists_tok_fixedPoint NExpr NExpr_rooted
-  exact ⟨singletonSys Γ₁ ⟨[], hnil₁⟩, hnil₁, NStar_eq_solution _ hnil₁⟩
 
 end Exercise619
 

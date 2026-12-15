@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Verified worst-case constant-step order maintenance
+  description: Verifies an order-maintenance program against a list specification,
+    with a constant worst-case instruction bound and logarithmic word width in the
+    number of operations. Includes fixed-width and preallocated allocation-free RAM
+    variants, a zeroing-game bound, and reusable machine cost semantics.
+  authors:
+  - Denis Firsov
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68P05
+  - 68Q60
+sources:
+- title: Order Maintenance in Worst-Case Constant Time, Verified
+  id: https://arxiv.org/abs/2610.38616
+  relationship: formalizes
+  authors:
+  - Denis Firsov
+related_formalizations:
+- name: dfirsov/order_maintenance
+  id: https://github.com/dfirsov/order_maintenance
+  relationship: adapts
+  note: 'Source revision recorded on import: 312b7b7d0686550ce7106fff1f6a47acb3e72866.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OrderMaintenance.Impl.theoremAB_word
+  - declaration: OrderMaintenance.Impl.theoremAB_flat_word
+  - declaration: OrderMaintenance.Zeroing.zeroing
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

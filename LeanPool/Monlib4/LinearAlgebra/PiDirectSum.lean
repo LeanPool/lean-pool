@@ -3,18 +3,22 @@ Copyright (c) 2024 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
-import Mathlib.RingTheory.TensorProduct.Basic
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
-import LeanPool.Monlib4.LinearAlgebra.DirectSumFromTo
+module
+
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import LeanPool.Monlib4.LinearAlgebra.DirectSumFromTo
+public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.DirectSum.Basic
+import Mathlib.Tactic.NormNum.Ineq
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # LeanPool.Monlib4.LinearAlgebra.PiDirectSum
 
 Imported Lean Pool material for `LeanPool.Monlib4.LinearAlgebra.PiDirectSum`.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 
@@ -107,7 +111,7 @@ theorem directSumTensorInvFun_apply_to_fun {R : Type _} [CommRing R] {ι₁ : Ty
     {M₂ : ι₂ → Type _} [∀ i₁ : ι₁, AddCommGroup (M₁ i₁)] [∀ i₂ : ι₂, AddCommGroup (M₂ i₂)]
     [∀ i₁ : ι₁, Module R (M₁ i₁)] [∀ i₂ : ι₂, Module R (M₂ i₂)] (x : (∀ i, M₁ i) ⊗[R] ∀ i, M₂ i) :
     directSumTensorInvFun (directSumTensorToFun x) = x :=
-  x.induction_on (by simp only [map_zero])
+  x.inductionOn
     (fun x y => by
     simp only [directSumTensorInvFun, LinearMap.coe_mk]
     calc
@@ -147,7 +151,7 @@ theorem Pi.tensorProj_apply_pi_tensorOf {R : Type _} [CommRing R] {ι₁ : Type 
   simp only [Pi.tensorOf, Pi.tensorProj, ← LinearMap.comp_apply, ← TensorProduct.map_comp, t1, t2]
   split_ifs with h
   · rw [h]
-    simp only [directSumFromTo_apply_same, TensorProduct.map_one, Module.End.one_apply]
+    simp only [directSumFromTo_apply_same, TensorProduct.map_one, one_apply_eq_self]
   · rw [Prod.eq_iff_fst_eq_snd_eq, not_and_or] at h
     rcases h with (h | h)
     · rw [directSumFromTo_apply_ne_same h, TensorProduct.map_zero_left, LinearMap.zero_apply]
@@ -192,13 +196,9 @@ letI : ZeroHomClass
     (((i : ι₁) → M₁ i) ⊗[R] ((i : ι₂) → M₂ i) →ₗ[R]
       (i : ι₁ × ι₂) → M₁ i.1 ⊗[R] M₂ i.2) _ _ :=
 ⟨fun x => by simp only [LinearMap.map_zero]⟩
-x.induction_on
-  (by
-    simp only [zero_mul, map_zero]
-    )
+x.inductionOn
   (fun x₁ x₂ =>
-    y.induction_on
-    (by simp only [MulZeroClass.mul_zero, map_zero])
+    y.inductionOn
     (fun y₁ y₂ => by
       ext
       simp only [Pi.mul_apply, directSumTensorToFun_apply, Algebra.TensorProduct.tmul_mul_tmul])

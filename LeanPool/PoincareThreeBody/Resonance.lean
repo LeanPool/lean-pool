@@ -3,13 +3,12 @@ Copyright (c) 2026 Gershon Bialer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gershon Bialer
 -/
+module
 
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Resonant covectors in two degrees of freedom
@@ -19,6 +18,8 @@ a resonant action, both the unperturbed frequency and the differential of the le
 of a putative first integral annihilate the same nonzero resonance vector. In two dimensions, the
 two covectors must therefore be linearly dependent.
 -/
+
+@[expose] public section
 
 namespace LeanPool.PoincareThreeBody
 
@@ -65,7 +66,7 @@ theorem not_linearIndependent_of_wedge_eq_zero {u v : ActionSpace} (h : wedge u 
     ¬LinearIndependent ℝ ![u, v] := by
   intro huv
   let A : Matrix (Fin 2) (Fin 2) ℝ := ![u, v]
-  have hunit : IsUnit A := Matrix.linearIndependent_rows_iff_isUnit.mp huv
+  have hunit : IsUnit A := Matrix.linearIndependent_row_iff_isUnit.mp huv
   have hdetUnit : IsUnit A.det := A.isUnit_iff_isUnit_det.mp hunit
   apply hdetUnit.ne_zero
   rw [Matrix.det_fin_two]

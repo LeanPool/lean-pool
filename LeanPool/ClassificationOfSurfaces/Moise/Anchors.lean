@@ -3,9 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalJordan
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.Analysis.Normed.Affine.AddTorsor
 
 /-!
 # Positive anchors for the Moise plane structures
@@ -26,6 +28,8 @@ affine independence of the three vertices, proved from non-collinearity by coord
 computation.
 -/
 
+@[expose] public section
+
 namespace LeanEval
 namespace Topology
 namespace ClassificationOfSurfaces
@@ -40,8 +44,14 @@ theorem standardTriangle_not_collinear :
     ¬ Collinear ℝ ({!₂[(0 : ℝ), 0], !₂[(1 : ℝ), 0], !₂[(0 : ℝ), 1]} : Set Plane) := by
   intro hcol
   obtain ⟨v, hv⟩ := (collinear_iff_of_mem (Set.mem_insert _ _)).mp hcol
-  obtain ⟨rB, hB⟩ := hv !₂[(1 : ℝ), 0] (by simp)
-  obtain ⟨rC, hC⟩ := hv !₂[(0 : ℝ), 1] (by simp)
+  obtain ⟨rB, hB⟩ := hv !₂[(1 : ℝ), 0] (by simp only [Set.mem_insert_iff, WithLp.toLp.injEq,
+    Matrix.vecCons_inj, one_ne_zero, and_true,
+    Set.mem_singleton_iff, zero_ne_one, and_self,
+    or_false, or_true])
+  obtain ⟨rC, hC⟩ := hv !₂[(0 : ℝ), 1] (by simp only [Set.mem_insert_iff, WithLp.toLp.injEq,
+    Matrix.vecCons_inj, one_ne_zero, and_true, and_false,
+    zero_ne_one, and_self,
+    Set.mem_singleton_iff, or_true])
   have hB0 := congrArg (fun p : Plane => p 0) hB
   have hC0 := congrArg (fun p : Plane => p 0) hC
   have hC1 := congrArg (fun p : Plane => p 1) hC
@@ -152,7 +162,8 @@ theorem interior_convexHull_affineBasis (b : AffineBasis (Fin 3) ℝ Plane) :
     have hcoord : b.coord i y = -δ := by
       dsimp [y]
       rw [AffineMap.apply_lineMap, b.coord_apply_eq, hzero']
-      simp [AffineMap.lineMap_apply_module]
+      simp only [AffineMap.lineMap_apply_module, sub_add_cancel_left, smul_eq_mul, mul_one,
+        mul_zero, add_zero]
     rw [hcoord] at hycoord
     linarith
   · intro x hx
@@ -284,19 +295,19 @@ theorem standardTriangleCircle_carrier :
       change x ∈ segment ℝ (standardTriangleVertex 0)
         (standardTriangleVertex ((0 : ZMod 3) + (1 : ZMod 3))) at hi
       rw [show (0 : ZMod 3) + (1 : ZMod 3) = 1 by decide] at hi
-      convert hi using 1; rfl
+      exact hi
     · refine ⟨0, ?_⟩
       rw [hface0]
       change x ∈ segment ℝ (standardTriangleVertex 1)
         (standardTriangleVertex ((1 : ZMod 3) + (1 : ZMod 3))) at hi
       rw [show (1 : ZMod 3) + (1 : ZMod 3) = 2 by decide] at hi
-      convert hi using 1; rfl
+      exact hi
     · refine ⟨1, ?_⟩
       rw [hface1, segment_symm]
       change x ∈ segment ℝ (standardTriangleVertex 2)
         (standardTriangleVertex ((2 : ZMod 3) + (1 : ZMod 3))) at hi
       rw [show (2 : ZMod 3) + (1 : ZMod 3) = 0 by decide] at hi
-      convert hi using 1; rfl
+      exact hi
   · rintro ⟨i, hi⟩
     have hcases : ∀ j : Fin 3, j = 0 ∨ j = 1 ∨ j = 2 := by decide
     rcases hcases i with rfl | rfl | rfl
@@ -305,7 +316,7 @@ theorem standardTriangleCircle_carrier :
       change x ∈ segment ℝ (standardTriangleVertex 1)
         (standardTriangleVertex ((1 : ZMod 3) + (1 : ZMod 3)))
       rw [show (1 : ZMod 3) + (1 : ZMod 3) = 2 by decide]
-      convert hi using 1; rfl
+      exact hi
     · rw [hface1] at hi
       refine ⟨2, ?_⟩
       change x ∈ segment ℝ (standardTriangleVertex 2)
@@ -317,7 +328,7 @@ theorem standardTriangleCircle_carrier :
       change x ∈ segment ℝ (standardTriangleVertex 0)
         (standardTriangleVertex ((0 : ZMod 3) + (1 : ZMod 3)))
       rw [show (0 : ZMod 3) + (1 : ZMod 3) = 1 by decide]
-      convert hi using 1; rfl
+      exact hi
 
 /-- **Positive anchor** for `PlaneComplex`: the closed standard triangle as a simplicial
 complex, with the seven nonempty subsets of its three vertices as faces. -/

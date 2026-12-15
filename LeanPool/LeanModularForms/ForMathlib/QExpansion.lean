@@ -3,15 +3,11 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.Identities
-import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import LeanPool.LeanModularForms.ForMathlib.CongruenceSubgrps
 import LeanPool.LeanModularForms.ForMathlib.Identities
-import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # q-expansions of modular forms (project-local extensions)
@@ -22,6 +18,8 @@ The bulk of the original `ForMathlib/QExpansion.lean` file has been upstreamed i
 variants that are parameterised by `Γ.width ∣ h` rather than `h ∈ Γ.strictPeriods`, which
 the rest of the project still uses.
 -/
+
+@[expose] public section
 
 open scoped Real NNReal MatrixGroups CongruenceSubgroup
 
@@ -49,7 +47,7 @@ theorem periodic_comp_ofComplex' (hΓ : Γ.width ∣ h) : Periodic (f ∘ ofComp
     simp only [comp_apply, ofComplex_apply_of_im_pos this, ofComplex_apply_of_im_pos hw,
       ← vAdd_width_periodic f k (Nat.cast_dvd_cast hΓ) ⟨w, hw⟩]
     congr 1
-    simp [UpperHalfPlane.ext_iff, add_comm]
+    simp only [Int.cast_natCast, UpperHalfPlane.ext_iff, coe_vadd, ofReal_natCast, add_comm]
   · have : im (w + h) ≤ 0 := by simpa only [add_im, natCast_im, add_zero, not_lt] using hw
     simp only [comp_apply, ofComplex_apply_of_im_nonpos this,
       ofComplex_apply_of_im_nonpos (not_lt.mp hw)]

@@ -3,14 +3,19 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Arithmetization.ISigmaOne.HFS.Basic
+public import LeanPool.Incompleteness.Arithmetization.ISigmaOne.HFS.Basic
+import LeanPool.Incompleteness.Arithmetization.Definability.Absoluteness
+import LeanPool.Incompleteness.Arithmetization.Definability.Init
 
 /-!
 
 # Sequence
 
 -/
+
+@[expose] public section
 
 noncomputable section «lp_nc_section_1»
 
@@ -408,7 +413,7 @@ macro_rules
 
 /-- Imported declaration from the Incompleteness formalization. -/
 @[app_unexpander seqCons]
-def vecConsUnexpander : Lean.PrettyPrinter.Unexpander
+meta def vecConsUnexpander : Lean.PrettyPrinter.Unexpander
   | `($_ !⟦$term2, $terms,*⟧ $term) => `(!⟦$term2, $terms,*, $term⟧)
   | `($_ !⟦$term2⟧ $term) => `(!⟦$term2, $term⟧)
   | `($_ ∅ $term) => `(!⟦$term⟧)
@@ -426,8 +431,21 @@ section «lp_section_4»
 def _root_.LO.FirstOrder.Arith.mkSeq₁Def : Sg0.Semisentence 2 := .mkSigma
   “s x. !seqConsDef s 0 x” (by simp)
 
+-- Keeping the function abstract prevents conversion from unfolding encoded sequence operations.
+omit [V ⊧ₘ* 𝐈Sg1] in
+private lemma defined_zero_left (f : V → V → V) (φ : Sg0.Semisentence 3)
+    (hφ : Sg0-Function₂ f via φ) :
+    Sg0-Function₁ (fun x ↦ f ∅ x) via
+      (.mkSigma “s x. !φ s 0 x” (by simp)) := by
+  intro v
+  simp only [Fin.isValue, Fin.succ_zero_eq_one, Nat.reduceAdd, Nat.succ_eq_add_one,
+    HierarchySymbol.Semiformula.val_mkSigma, Semiformula.eval_substs, hφ.df.iff,
+    Matrix.vecCons_zero, Semiterm.val_bvar, Matrix.cons_val_one,
+    Semiterm.val_const, Structure.numeral_eq_numeral, ORingStruc.zero_eq_zero]
+  rfl
+
 lemma mkSeq₁_defined : Sg0-Function₁ (fun x : V ↦ !⟦x⟧) via mkSeq₁Def := by
-  intro v; simp [mkSeq₁Def]; rfl
+  simpa only [mkSeq₁Def] using defined_zero_left seqCons seqConsDef seqCons_defined
 
 @[simp] lemma eval_mkSeq₁Def (v) :
     Semiformula.Evalbm V v mkSeq₁Def.val ↔ v 0 = !⟦v 1⟧ := mkSeq₁_defined.df.iff v

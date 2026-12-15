@@ -3,8 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.OpenMidpointComplex
-import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.OpenMidpointComplex
+public import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteTriangulation
 
 /-!
 # Adaptive midpoint tiles in an open polyhedron
@@ -14,6 +16,8 @@ open set.  These triangles cover the open set and form a locally finite hierarch
 Their edges need not yet form a conforming simplicial complex: a coarse edge may contain several
 edges of finer adjacent tiles.  The next layer resolves precisely those hanging vertices.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -30,7 +34,7 @@ variable (K : IntrinsicTwoComplex) (U : Set K.realization)
 abbrev LevelFace (n : ℕ) := (K.safeSubdivision n).refined.Face
 
 /-- The carrier of a level face, transported back to the original realization. -/
-def levelFaceCarrier {n : ℕ} (t : K.LevelFace n) : Set K.realization :=
+noncomputable def levelFaceCarrier {n : ℕ} (t : K.LevelFace n) : Set K.realization :=
   (K.safeSubdivision n).homeo ''
     (K.safeSubdivision n).refined.faceCarrier t.1
 
@@ -319,7 +323,7 @@ theorem LevelFace.IsSafe.child {n : ℕ} {t : K.LevelFace (n + 1)}
 
 /-- Relative interior of a transported level face, expressed by positive barycentric
 coordinates on all three face vertices. -/
-def levelFaceRelInterior {n : ℕ} (t : K.LevelFace n) : Set K.realization :=
+noncomputable def levelFaceRelInterior {n : ℕ} (t : K.LevelFace n) : Set K.realization :=
   (K.safeSubdivision n).homeo ''
     {x : (K.safeSubdivision n).refined.realization |
       x ∈ (K.safeSubdivision n).refined.faceCarrier t.1 ∧
@@ -482,7 +486,7 @@ theorem adaptiveFace_level_le_commonLevel
   exact Finset.le_sup (f := fun u : K.AdaptiveFace U ↦ u.1) ht
 
 /-- Carrier of one adaptive triangle in the original realization. -/
-def adaptiveFaceCarrier (t : K.AdaptiveFace U) : Set K.realization :=
+noncomputable def adaptiveFaceCarrier (t : K.AdaptiveFace U) : Set K.realization :=
   K.levelFaceCarrier t.2.1
 
 /-- Every tile in a finite adaptive family is a union of faces of the family's common midpoint
@@ -506,7 +510,7 @@ theorem adaptiveFaceCarrier_subset (t : K.AdaptiveFace U) :
   · exact AdaptiveSafety.carrier_subset (K := K) (U := U) t.2.1
 
 /-- Relative interior of one adaptive face. -/
-def adaptiveFaceRelInterior (t : K.AdaptiveFace U) : Set K.realization :=
+noncomputable def adaptiveFaceRelInterior (t : K.AdaptiveFace U) : Set K.realization :=
   K.levelFaceRelInterior t.2.1
 
 /-- Distinct first-safe adaptive faces meet only on their relative boundaries. -/
@@ -648,7 +652,7 @@ theorem finite_adaptiveFace_level_lt (N : ℕ) :
     (show Finite {t : K.AdaptiveFace U // t.1 < N} from inferInstance)
 
 /-- Carrier of an adaptive face in the open subspace itself. -/
-def adaptiveFaceCarrierInOpen (t : K.AdaptiveFace U) : Set U :=
+noncomputable def adaptiveFaceCarrierInOpen (t : K.AdaptiveFace U) : Set U :=
   Subtype.val ⁻¹' K.adaptiveFaceCarrier U t
 
 /-- The first-safe adaptive triangle family is locally finite in the open set. -/
@@ -843,7 +847,7 @@ theorem levelFaceVertexPoint_not_mem_relInterior {n : ℕ} (t : K.LevelFace n)
   obtain ⟨w, hwt, hwv⟩ := Finset.exists_mem_ne hone v.1
   have hzero : ((K.safeSubdivision n).refined.facePoint t v).1 w = 0 := by
     rw [(K.safeSubdivision n).refined.facePoint_val t v]
-    simp [hwv]
+    simp only [ne_eq, hwv, not_false_eq_true, Pi.single_eq_of_ne]
   have hcoord := congrFun (congrArg Subtype.val hsource) w
   linarith [hx.2 w hwt]
 
@@ -886,7 +890,7 @@ theorem adaptiveVertexPoint_mem_boundaryVertices (hU : IsOpen U)
   exact ⟨v, rfl⟩
 
 /-- Carrier of one cyclic edge of a level face. -/
-def levelFaceEdgeCarrier {n : ℕ} (t : K.LevelFace n) (i : ZMod 3) :
+noncomputable def levelFaceEdgeCarrier {n : ℕ} (t : K.LevelFace n) (i : ZMod 3) :
     Set K.realization :=
   (K.safeSubdivision n).homeo ''
     (K.safeSubdivision n).refined.faceCarrier

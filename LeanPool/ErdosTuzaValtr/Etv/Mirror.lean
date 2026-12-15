@@ -3,15 +3,24 @@ Copyright (c) 2026 Jineon Baek. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jineon Baek
 -/
+module
 
-import LeanPool.ErdosTuzaValtr.Config.Default
-import LeanPool.ErdosTuzaValtr.Etv.Defs
+public import LeanPool.ErdosTuzaValtr.Etv.Defs
+public import LeanPool.ErdosTuzaValtr.Config.Mirror
+import LeanPool.ErdosTuzaValtr.Lib.List.Lemmas
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # LeanPool.ErdosTuzaValtr.Etv.Mirror
 
 Imported Lean Pool material for `LeanPool.ErdosTuzaValtr.Etv.Mirror`.
 -/
+
+@[expose] public section
 
 open OrderDual
 
@@ -39,7 +48,7 @@ theorem Mirror.hasLaced {n : ℕ} {S : Finset α} (p q : α) :
     simp_all
   · intro h; rcases h with ⟨a, b, cp, c, cq, hcp, hc, hcq, h⟩
     use b, a, cq.Mirror, c.Mirror, cp.Mirror
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> try rw [Mirror.ncup] <;> tauto
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> try rw [Mirror.ncup]; tauto
     repeat' rw [List.Mirror_mem_getLast, List.Mirror_mem_head]
     simp only [List.Mirror_in, Option.mem_def]; simp at h; rw [Nat.add_comm b a]; tauto
 

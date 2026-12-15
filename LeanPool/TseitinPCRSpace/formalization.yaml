@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Monomial space lower bounds for Tseitin refutations
+  description: Proves monomial space lower bounds for polynomial calculus resolution
+    of Tseitin formulas on finite simple graphs over arbitrary fields. The proof relates
+    Boolean monomial cells to balanced terminal cuts and their cographic rank, and
+    derives bounds for bridgeless graphs and three-edge-connected expanders. The development
+    includes a semantic refutation model, the reduction from polynomial calculus,
+    and an abstract finite-rank version of Rado's independent transversal theorem.
+  authors:
+  - Yuki Obuchi
+  license: MIT
+classification:
+  msc2020:
+  - 03F20
+  - 68Q17
+  - 05C50
+sources:
+- title: 'Monomial Space Lower Bounds for PCR Refutations of Tseitin Formulas: Terminal
+    Separation and Linear Bounds on Expanders'
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.24968873
+related_formalizations:
+- name: ObuchiYuki/tseitin-pcr-linear-space
+  id: https://github.com/ObuchiYuki/tseitin-pcr-linear-space/blob/da5b2f63754429def3a083642b3d99f80b6da724/PROOF.md
+  relationship: adapts
+  note: 'Source revision recorded on import: da5b2f63754429def3a083642b3d99f80b6da724.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TseitinPCRSpace.Solution.terminal_separation
+  - declaration: TseitinPCRSpace.Solution.bridgeless
+  - declaration: TseitinPCRSpace.Solution.three_edge_connected_strong
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

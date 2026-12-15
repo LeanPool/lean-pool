@@ -3,19 +3,11 @@ Copyright (c) 2026 Rodrigo Gutierrez, Yves Jäckle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rodrigo Gutierrez, Yves Jäckle
 -/
+module
 
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Data.Sym.Card
-import Mathlib.Data.NNReal.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Basic.NNReal.Defs
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Tactic.WLOG
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Convert
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
 
 /-!
 # Turán's theorem (the "Book" weighting proof)
@@ -28,6 +20,8 @@ upper bound `(1/2)(1 - 1/(p-1)) n²` on the number of edges.
 
 All declarations live in the `Turan3` namespace.
 -/
+
+@[expose] public section
 
 namespace Turan3
 
@@ -199,6 +193,7 @@ def Improve (W : FunToMax G) (loose gain : α) (h_neq : gain ≠ loose) : FunToM
         rw [Finset.mem_filter] at h; exact ⟨h.2.2, h.2.1⟩
     rw[filter_eq_S, ←h_sum, remember]
 
+omit [DecidableEq α] in
 /--
 Helper lemma: Given that an edge e is part of gain's incidence set, this lemma proves that gain is
 in e.
@@ -208,6 +203,7 @@ lemma helper_gain_mem {gain : α} (e : Sym2 α) (he : e ∈ G.incidenceFinset ga
   rw [mem_incidenceFinset] at he
   exact (edge_mem_incidenceSet_iff (e := ⟨e, G.incidenceSet_subset _ he⟩)).mp he
 
+omit [DecidableEq α] in
 /--
 Helper lemma : Calculates the value (`vp`) of an edge e, where gain is one of the vertices in e, as
 the product of gain and the other vertex v, in e.
@@ -229,6 +225,7 @@ lemma gain_edge_decomp (W : FunToMax G) (gain : α)
     ) _ s(x,y) help
   rw [Quot.liftOn_mk]
 
+omit [DecidableEq α] in
 /-- Helper lemma : Shows that the sum of values of the edges incident to gain is equal to
 the product of the weight of gain and the sum of the other vertices incident to gain. -/
 lemma gain_edge_sum (W : FunToMax G) (gain : α) :
@@ -238,6 +235,7 @@ lemma gain_edge_sum (W : FunToMax G) (gain : α) :
   rw [mul_sum, ← sum_attach]
   exact sum_congr rfl fun x _ => gain_edge_decomp _ _ gain _ x.prop
 
+omit [DecidableEq α] in
 /-- Helper lemma : Shows that the sum of values of the edges incident to loose is equal to
 the product of the weight of loose and the sum of the other vertices incident to loose. -/
 lemma loose_edge_sum (W : FunToMax G) (loose : α) :
@@ -254,6 +252,7 @@ set corresponding to them.
 lemma edge_mem_iff {v w : α} : G.Adj v w ↔ ∃ e ∈ G.edgeSet, e = s(v, w) := by
   simp_all
 
+omit [DecidableEq α] in
 /--
 Helper lemma : States that the incidence set of any vertex is a subset of the entire edge set.
 -/
@@ -286,6 +285,7 @@ lemma Improve_loose_weight_zero (W : FunToMax G) (loose gain : α) (h_neq : gain
   (Improve G W loose gain h_neq).w loose = 0 := by
   dsimp [Improve]; simp only [↓reduceIte]
 
+omit [DecidableEq α] in
 /--
 Helper lemma: Shows that the incidence sets of gain and loose are disjoint (Assuming they are not
 adjacent).
@@ -293,6 +293,7 @@ adjacent).
 lemma Improve_gain_loose_disjoint {loose gain : α} (h_neq : gain ≠ loose)
     (h_adj : ¬ G.Adj gain loose) :
   Disjoint (G.incidenceFinset gain) (G.incidenceFinset loose) := by
+    classical
     simp_rw [disjoint_iff_inter_eq_empty, eq_empty_iff_forall_notMem, mem_inter]
     rintro x ⟨xg,xl⟩
     rw [incidenceFinset_eq_filter, mem_filter, mem_edgeFinset] at *
@@ -402,7 +403,7 @@ lemma Improve_loose_contribution_zero (W : FunToMax G) (loose gain : α)
   apply Finset.sum_eq_zero
   intro e he
   rcases Sym2.mem_iff_exists.mp (helper_gain_mem G e he) with ⟨x, rfl | rfl⟩
-  all_goals simp
+  simp
 
 /-- Shows that the edges not incident to gain or loose (not in `affectedEdges`)
 have the same weightw under the `Improve` operation -/
@@ -514,7 +515,7 @@ lemma Improve_support_strictly_reduced (W : FunToMax G) (loose gain : α)
         simp_rw [@pos_iff_ne_zero NNReal]
         refine ⟨xmem.1, ?_⟩
         replace xmem := xmem.2
-        contrapose! xmem
+        contrapose xmem
         exact Improve_support_remains_zero G W loose gain h_neq h_supp1 x xmem
 
 omit [DecidableEq α] in
@@ -814,6 +815,7 @@ noncomputable
 def supEdgeFinset (W : FunToMax G) :=
   G.edgeFinset.filter (inSupport G W)
 
+omit [DecidableEq α] in
 /-- Helper lemma:  Explicitly characterizes the definition of supIncidenceFinset:
 - edges are incident to the vertex
 - edges are supported -/
@@ -830,6 +832,7 @@ lemma mem_supEdgeFinset {W : FunToMax G} {e : Sym2 α} :
   e ∈ supEdgeFinset G W ↔ e ∈ (G.edgeFinset) ∧ inSupport G W e := by
   dsimp [supEdgeFinset]; rw [mem_filter]
 
+omit [DecidableEq α] in
 /--
 Helper lemma: Shows that any edge part of an supported incident set of a vertex, is also part of
 whole incident set of v.
@@ -1210,7 +1213,7 @@ def theBij (W : FunToMax G) (loose gain : α) (h_lt : W.w gain < W.w loose)
               · simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq]
                 apply inSupport_other
                 exact eSupp
-              · contrapose! enot
+              · contrapose enot
                 simp_all
             · left; rfl
           · dsimp [inSupport]
@@ -2140,7 +2143,8 @@ lemma UniformBetter_constant_support (W : FunToMax G)
       rw [←not_iff_not]
       simp_all
     have card_eq : #(filter (fun i => (UniformBetter G W hW).w i > 0) univ) =
-        #(filter (fun i => W.w i > 0) univ) := by congr
+        #(filter (fun i => W.w i > 0) univ) :=
+      congrArg Finset.card (Finset.filter_congr fun i _ => Set.ext_iff.mp h_eq i)
     rw [←card_eq]
     rw [mem_filter] at hv
     have hv' : v ∈ filter (fun i => (UniformBetter G W hW).w i > 0) univ := by
@@ -2506,12 +2510,10 @@ theorem finale_bound {p : ℕ} (h0 : p ≥ 2) (h1 : G.CliqueFree p) (W : FunToMa
 /-- Defines the uniform vertex weight function that asisngs all vertices the same weight 1 /|V| -/
 noncomputable
 def UnivFun [Nonempty α] : FunToMax G where
-  w := fun _ => 1 / #univ
-  h_w := (by
-    rw [sum_const]
-    simp only [one_div, nsmul_eq_mul]
-    rw [mul_inv_cancel₀]
-    simp only [card_univ, ne_eq, Nat.cast_eq_zero, Fintype.card_ne_zero, not_false_eq_true])
+  w := fun _ => 1 / Fintype.card α
+  h_w := by
+    change (∑ _ : α, (1 / Fintype.card α : NNReal)) = 1
+    simp [nsmul_eq_mul, Fintype.card_ne_zero]
 
 omit [DecidableEq α] in
 /--

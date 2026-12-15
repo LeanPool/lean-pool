@@ -3,8 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Basic
+public import LeanPool.DomainTheory.Neighborhood.Basic
 import Mathlib.Data.Nat.Find
 
 /-!
@@ -38,6 +39,8 @@ a finite `fin n`
   is constructive.
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood.Exercise112
 
 open Domain.Neighborhood NeighborhoodSystem
@@ -60,7 +63,7 @@ theorem tail_subset_iff {n m : ℕ} : tail n ⊆ tail m ↔ m ≤ n := by
 shorter one). -/
 theorem tail_inter (n m : ℕ) : tail n ∩ tail m = tail (max n m) := by
   ext k
-  simp_all
+  simp_all only [Set.mem_inter_iff, mem_tail, sup_le_iff]
 
 /-- Membership in the final-segment system: `X` is a neighbourhood iff `X = tail
 n` for some `n`. -/

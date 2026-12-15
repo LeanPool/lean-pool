@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A discrete Combes–Thomas estimate
+  description: Proves the Combes–Thomas exponential-weight estimate on a finite weighted
+    graph. Take symmetric nonnegative conductances with total conductance at most
+    Λ at each vertex, a nonnegative killing term k and a mass m > 0. If u solves m
+    u + k u + Σ_y a(·,y)(u − u(y)) = f and ψ changes by at most 1 along every edge,
+    then Σ (e^{μψ} u)² ≤ (2/m)² Σ (e^{μψ} f)² for every μ ≥ 0 with Λ (cosh μ − 1)
+    ≤ m/2. A pointwise bound |u(x)| ≤ (2/m) e^{−μψ(x)} ‖e^{μψ} f‖₂ follows.
+    For m ≥ 0 and Λ > 0, a supporting lemma uses Mathlib's inverse-cosh identity to verify
+    the sufficient rate inequality for μ = arcosh(1 + m/(2Λ)). Both graph bounds apply to
+    that rate when m > 0.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35J10
+  - 05C50
+  - 47B39
+sources:
+- title: Asymptotic behaviour of eigenfunctions for multiparticle Schrödinger operators
+  relationship: background
+  id: https://doi.org/10.1007/BF01646473
+  note: Historical source for the exponential-weight method used in the finite-graph proof.
+  authors:
+  - Jean-Michel Combes
+  - Lawrence Thomas
+- title: Entanglement bounds in the XXZ quantum spin chain
+  relationship: background
+  id: https://arxiv.org/abs/1907.11420v2
+  note: Proposition 3.1 gives a related exponential resolvent bound for a weighted graph
+    under relative form and resolvent assumptions. The formalization uses a positive mass,
+    nonnegative killing, and an edgewise Lipschitz weight on a finite graph.
+  authors:
+  - H. Abdul-Rahman
+  - C. Fischbacher
+  - G. Stolz
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.DiscreteCombesThomas.sum_sq_exp_mul_le
+  - declaration: LeanPool.DiscreteCombesThomas.abs_le_of_combesThomas
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

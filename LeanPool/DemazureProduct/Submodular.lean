@@ -3,9 +3,15 @@ Copyright (c) 2026 Nathan Pflueger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nathan Pflueger
 -/
-import LeanPool.DemazureProduct.AspPerm
-import LeanPool.DemazureProduct.Valley
+module
+
+public import LeanPool.DemazureProduct.AspPerm
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # Submodular slipfaces
@@ -15,6 +21,8 @@ uses this to define the operations $\star$, $\triangleleft$, and $\triangleright
 It corresponds roughly to Section 4 of
 [An extended Demazure product](https://arxiv.org/abs/2206.14227).
 -/
+
+@[expose] public section
 
 namespace LeanPool.DemazureProduct
 
@@ -191,8 +199,8 @@ private lemma asp_bijective {s : SlipFace} (hsub : s.submodular) :
 /-- The ASP permutation associated to a submodular slipface. It can be reconstructed from the set
 $\Gamma$ in the manner described in Section 4 of [An extended Demazure product](https://arxiv.org/abs/2206.14227). -/
 noncomputable def asp {s : SlipFace} (hsub : s.submodular) : AspPerm where
-  func := fun b => (unique_a hsub b).choose
-  bijective := asp_bijective hsub
+  func := fun b => (private_decl% (unique_a hsub b)).choose
+  bijective := by exact asp_bijective hsub
   asp := by
     let S := {b : ℤ | b * (asp_func hsub b) < 0}
     suffices S.Finite by exact this
@@ -375,7 +383,7 @@ the $M_{\alpha \star \beta}(a,b)$ of
 [An extended Demazure product](https://arxiv.org/abs/2206.14227). In Lean that rightmost
 minimizer is `(AspValley α β a b).M`. *Definition 4.6 of
 [An extended Demazure product](https://arxiv.org/abs/2206.14227), unlabeled in source.* -/
-private noncomputable def AspValley (α β : AspPerm) (a b : ℤ) : Valley where
+noncomputable def AspValley (α β : AspPerm) (a b : ℤ) : Valley where
     f := fun l => α.s a l + β.s l b
     rises := by
       intro m
@@ -488,7 +496,7 @@ lemma sediment (v w : Valley) {A : ℤ}
     have ge : w.M ≥ v.M := by
       contrapose! eq_val with wM_lt_vM
       have := ne_of_lt <| (w.M_spec v.M).2 wM_lt_vM
-      contrapose! this; rw [this]
+      contrapose this; rw [this]
     have eq : v.M = w.M := le_antisymm ge le; clear le ge
     suffices w.min = v.min by exact And.intro this eq
     rw [← w.f_M, ← eq, high v.M h, v.f_M]
@@ -612,7 +620,7 @@ private lemma submodular_of_basepoint_preserved (s : SlipFace) (a b : ℤ) :
     · have h1 : d1 ≥ 1 := by
         have : d1 ≥ 0 := by linarith [(s.b_step (a+1) b).1]
         apply lt_of_le_of_ne this
-        contrapose! h1
+        contrapose h1
         rw [← h1]
       have h2 : d2 ≤ 1 := by linarith [s.b_step a b]
       exact le_trans h2 h1
@@ -1053,7 +1061,7 @@ $$
 
 In Lean this operation is written `α ⋆ β`. -/
 noncomputable def star (α β : AspPerm) : AspPerm :=
-  Classical.choose (star_exists α β)
+  Classical.choose (private_decl% (star_exists α β))
 
 /-- The Demazure product on ASP is characterized by the equation
 $s_{\alpha \star \beta} = s_\alpha \star s_\beta$.
@@ -1070,7 +1078,7 @@ $s_{\alpha \triangleleft \beta} = s_\alpha \triangleleft s_\beta$.
 
 In Lean this operation is written `α ◃ β`. -/
 noncomputable def lres (α β : AspPerm) : AspPerm :=
-  Classical.choose (lres_exists α β)
+  Classical.choose (private_decl% (lres_exists α β))
 
 /-- Left residual on ASP permutations is characterized by
 $s_{\alpha \triangleleft \beta} = s_\alpha \triangleleft s_\beta$.
@@ -1088,7 +1096,7 @@ $s_{\alpha \triangleright \beta} = s_\alpha \triangleright s_\beta$.
 
 In Lean this operation is written `α ▹ β`. -/
 noncomputable def rres (α β : AspPerm) : AspPerm :=
-  Classical.choose (rres_exists α β)
+  Classical.choose (private_decl% (rres_exists α β))
 
 /-- Right residual on ASP permutations is characterized by
 $s_{\alpha \triangleright \beta} = s_\alpha \triangleright s_\beta$.

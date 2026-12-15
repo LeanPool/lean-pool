@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Li's criterion for the Riemann Hypothesis
+  description: 'Li''s criterion for the Riemann zeta function, formalized in Lean
+    4 over Mathlib: Mathlib''s `RiemannHypothesis` holds if and only if every Li-Keiper
+    coefficient of the completed xi function has nonnegative real part. The zero-indexed
+    analytic coefficient at n is Li''s classical lambda_(n+1), the n-th Taylor coefficient
+    at 0 of the logarithmic derivative of s |-> xi(1/(1-s)). A second compared theorem
+    identifies this analytic coefficient with Li''s arithmetic coefficient, the symmetrized
+    sum over the nontrivial zeros counted with multiplicity, and proves that symmetrized
+    family summable so the sum is the genuine one. Both results are unconditional:
+    the biconditional, the coefficient identification, the genus-1 Hadamard factorization
+    of xi (with multiplicity), genus-1 summability of 1/|rho|^2, and the growth bound
+    order(xi) <= 1 are all proved. This is a formalization of a classically known
+    equivalence (X.-J. Li, 1997); it is not a proof of the Riemann Hypothesis, nor
+    of the positivity of the coefficients.'
+  authors:
+  - Nicholas Bulka
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11M26
+sources:
+- title: Li's criterion for the Riemann Hypothesis
+  id: https://github.com/nicholasbulka/li-criterion-rh-equivalence-lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: nicholasbulka/li-criterion-rh-equivalence-lean
+  id: https://github.com/nicholasbulka/li-criterion-rh-equivalence-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 35df682f3b709ffe5fbcfdd452dfa964bd622b87.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: li_criterion
+  - declaration: li_coefficients_eq_zero_sum
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

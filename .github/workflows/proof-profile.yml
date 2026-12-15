@@ -1,10 +1,8 @@
 name: Proof Profile
 
-# Profile once when a PR is opened, and again on demand when the PR author (or
-# anyone with write access) comments `/profile`. No `synchronize` trigger — the
-# profile is advisory, so re-run it by hand after a push if you want a fresh
-# one. That on-demand path is what lets an external contributor re-profile
-# their own PR after pushing. workflow_dispatch takes an explicit PR number.
+# Keep a sticky profile comment on every PR, including drafts, and refresh it
+# after pushes or reopening. The PR author or anyone with write access can
+# also comment `/profile`; workflow_dispatch takes an explicit PR number.
 #
 # Added files get an absolute profile (`lean --profile` + heartbeat counts).
 # Modified files instead get a base→head compile-cost comparison: heartbeats
@@ -47,7 +45,7 @@ name: Proof Profile
 
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize, reopened, ready_for_review]
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -88,16 +86,14 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     name: Plan profile
-    # Run on a fresh PR or a workflow_dispatch unconditionally; for issue
-    # comments, only when the body starts with `/profile` AND the commenter is
+    # Automatic PR events also support drafts. For issue comments, run only
+    # when the body starts with `/profile` AND the commenter is
     # either the PR author or someone with write access. The measurement jobs
     # check out and *run* the PR's Lean code, so the workflow stays
     # least-privilege (read-only token, no secrets) and the workflow
     # definition always comes from the base default branch (issue_comment
-    # context) — the same trust model under which fork PRs are already
-    # auto-profiled on `opened`. Letting the PR author re-profile their own PR
-    # therefore adds no new code-execution surface, while still barring an
-    # arbitrary commenter from triggering a run on someone else's fork PR.
+    # context), while barring an arbitrary commenter from triggering a run
+    # on someone else's fork PR.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'pull_request' ||
@@ -116,6 +112,7 @@ jobs:
       profile_files: ${{ steps.files.outputs.profile_files }}
       compare: ${{ steps.files.outputs.compare }}
       compare_note: ${{ steps.files.outputs.compare_note }}
+      skip_note: ${{ steps.files.outputs.skip_note }}
       merge_base: ${{ steps.files.outputs.merge_base }}
       head_build_modules: ${{ steps.files.outputs.head_build_modules }}
       measure_matrix: ${{ steps.shards.outputs.matrix }}
@@ -162,13 +159,10 @@ jobs:
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           lookup-only: true
-          path: |
-            ~/.elan
-            .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ steps.pr.outputs.head_sha }}
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ steps.pr.outputs.head_sha }}
           restore-keys: |
-            Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
 
       - name: Determine new and modified Lean files
         id: files
@@ -177,21 +171,31 @@ jobs:
           CACHE_MATCHED: ${{ steps.lake-cache.outputs.cache-matched-key }}
         run: |
           set -euo pipefail
-          # Solutions are profiled for the same reason projects are: a
-          # green comparator run says a solution proves the challenge, not
-          # that it is a reasonable thing to keep building. Challenge
-          # statements are measured too — their proofs are `sorry`, but a
-          # statement resting on expensive definitions still costs the board
-          # something on every build.
-          added=$(git diff --name-only --diff-filter=A "$BASE_SHA"...HEAD \
-                    -- LeanPool Challenge Solution \
+          added=$(git diff --no-renames --name-only --diff-filter=A "$BASE_SHA"...HEAD \
+                    -- LeanPool \
                   | grep '\.lean$' \
                   | tr '\n' ' ' || true)
-          modified=$(git diff --name-only --diff-filter=M "$BASE_SHA"...HEAD \
-                       -- LeanPool Challenge Solution \
+          modified=$(git diff --no-renames --name-only --diff-filter=M "$BASE_SHA"...HEAD \
+                       -- LeanPool \
                      | grep '\.lean$' \
                      | tr '\n' ' ' || true)
           files="${added}${modified}"
+          # Each list reaches later steps as one environment variable, and
+          # Linux refuses to start a process when a single variable exceeds
+          # 128 KiB. A version migration changes thousands of files: its plan
+          # failed with "Argument list too long" and its job outputs exceeded
+          # GitHub's 1 MiB. Such a diff is also more than one run can
+          # measure, so say so in the report instead of failing.
+          skip_note=""
+          file_list_limit=100000
+          if [ "$(printf '%s' "$files" | wc -c)" -gt "$file_list_limit" ]; then
+            # shellcheck disable=SC2086 # word-split the file list on purpose
+            file_count=$(printf '%s\n' $files | wc -l)
+            skip_note="This PR adds or modifies $file_count Lean files under \`LeanPool/\`, more than one profile run can measure. No compile-cost measurements were taken."
+            added=""
+            modified=""
+            files=""
+          fi
           merge_base=$(git merge-base "$BASE_SHA" HEAD)
           # A base→head comparison is only meaningful when the merge base
           # compiles with the same toolchain and dependencies as the head,
@@ -236,11 +240,14 @@ jobs:
             echo "profile_files=$profile_files"
             echo "compare=$compare"
             echo "compare_note=$compare_note"
+            echo "skip_note=$skip_note"
             echo "merge_base=$merge_base"
             echo "head_build_modules=$head_build_modules"
           } >> "$GITHUB_OUTPUT"
-          if [ -z "$files" ]; then
-            echo "No new or modified Lean files in this diff; profile will no-op."
+          if [ -n "$skip_note" ]; then
+            echo "$skip_note"
+          elif [ -z "$files" ]; then
+            echo "No new or modified Lean files in this diff; report will explain that."
           else
             echo "Will profile: $files"
             echo "Compare against merge base $merge_base: $compare"
@@ -288,16 +295,81 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Restore caches
+      # Inline copy of .github/actions/free-disk-space: this job checks out
+      # the PR head, which may predate that action. Workflow Lint keeps the
+      # two identical.
+      - name: Free runner disk space
+        env:
+          LEAN_POOL_CLEANUP_PATHS: |-
+            /usr/share/dotnet
+            /opt/ghc
+            /usr/local/.ghcup
+            /opt/hostedtoolcache/CodeQL
+            /usr/share/swift
+            /opt/hostedtoolcache/go
+            /opt/hostedtoolcache/node
+            /opt/hostedtoolcache/PyPy
+            /opt/hostedtoolcache/Python
+            /opt/hostedtoolcache/Ruby
+            /usr/local/share/powershell
+            /usr/local/share/chromium
+            /opt/google
+            /opt/microsoft
+            /usr/lib/firefox
+            /usr/lib/jvm
+            /usr/lib/google-cloud-sdk
+            /opt/az
+            /usr/local/aws-cli
+            /usr/local/aws-sam-cli
+            /opt/pipx
+            /home/runner/.rustup
+        run: |
+          docker system prune --all --force > /dev/null &
+          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+          sudo rm -rf /usr/local/lib/android
+          wait
+          df -h /
+
+      # Inline copy of the same action's second step, for the same reason.
+      - name: Keep .lake on a compressed filesystem
+        run: |
+          set -euo pipefail
+          lake="$GITHUB_WORKSPACE/.lake"
+          if mountpoint -q "$lake"; then
+            exit 0
+          fi
+          if [ -n "$(ls -A "$lake" 2> /dev/null)" ]; then
+            echo "::error::$lake is not empty: prepare the disk before anything writes there."
+            exit 1
+          fi
+          image="$RUNNER_TEMP/lean-pool-lake.btrfs"
+          truncate -s 100G "$image"
+          device=$(sudo losetup --find --show --direct-io=on "$image")
+          sudo mkfs.btrfs -q -m single -d single "$device"
+          mkdir -p "$lake"
+          sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"
+          sudo chown "$(id -u):$(id -g)" "$lake"
+          df -h / "$lake"
+
+      - name: Restore pool build
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Restore Lean dependencies
+        id: dependency-cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ needs.plan.outputs.head_sha }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
           restore-keys: |
-            Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
@@ -405,16 +477,81 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Restore caches
+      # Inline copy of .github/actions/free-disk-space: this job checks out
+      # the PR head, which may predate that action. Workflow Lint keeps the
+      # two identical.
+      - name: Free runner disk space
+        env:
+          LEAN_POOL_CLEANUP_PATHS: |-
+            /usr/share/dotnet
+            /opt/ghc
+            /usr/local/.ghcup
+            /opt/hostedtoolcache/CodeQL
+            /usr/share/swift
+            /opt/hostedtoolcache/go
+            /opt/hostedtoolcache/node
+            /opt/hostedtoolcache/PyPy
+            /opt/hostedtoolcache/Python
+            /opt/hostedtoolcache/Ruby
+            /usr/local/share/powershell
+            /usr/local/share/chromium
+            /opt/google
+            /opt/microsoft
+            /usr/lib/firefox
+            /usr/lib/jvm
+            /usr/lib/google-cloud-sdk
+            /opt/az
+            /usr/local/aws-cli
+            /usr/local/aws-sam-cli
+            /opt/pipx
+            /home/runner/.rustup
+        run: |
+          docker system prune --all --force > /dev/null &
+          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+          sudo rm -rf /usr/local/lib/android
+          wait
+          df -h /
+
+      # Inline copy of the same action's second step, for the same reason.
+      - name: Keep .lake on a compressed filesystem
+        run: |
+          set -euo pipefail
+          lake="$GITHUB_WORKSPACE/.lake"
+          if mountpoint -q "$lake"; then
+            exit 0
+          fi
+          if [ -n "$(ls -A "$lake" 2> /dev/null)" ]; then
+            echo "::error::$lake is not empty: prepare the disk before anything writes there."
+            exit 1
+          fi
+          image="$RUNNER_TEMP/lean-pool-lake.btrfs"
+          truncate -s 100G "$image"
+          device=$(sudo losetup --find --show --direct-io=on "$image")
+          sudo mkfs.btrfs -q -m single -d single "$device"
+          mkdir -p "$lake"
+          sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"
+          sudo chown "$(id -u):$(id -g)" "$lake"
+          df -h / "$lake"
+
+      - name: Restore pool build
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: .lake/build
+          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Restore Lean dependencies
+        id: dependency-cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: |
             ~/.elan
             .lake/packages
-            .lake/build
-          key: Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-${{ needs.plan.outputs.head_sha }}
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
           restore-keys: |
-            Lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}-
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Install Lean
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
@@ -495,14 +632,11 @@ jobs:
     # renderer degrades gracefully when a log is missing. `!cancelled()`
     # keeps this off only when the run was cancelled outright.
     if: >-
-      !cancelled() && needs.plan.result == 'success' &&
-      needs.plan.outputs.files != ''
+      !cancelled() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     name: Report profile
-    # `pull-requests: write` is only honored on runs whose token is writable
-    # anyway (same-repo `pull_request`, `/profile` comments, dispatch); fork
-    # `pull_request` tokens are capped read-only by the platform regardless
-    # of this declaration, and those runs take the companion path below.
+    # Only the reporting job receives comment permissions; measurement jobs
+    # execute PR Lean code with a read-only token.
     permissions:
       contents: read
       pull-requests: write
@@ -515,12 +649,14 @@ jobs:
           persist-credentials: false
 
       - name: Download measurement logs
+        if: needs.plan.outputs.files != ''
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: proof-profile-part-*
           merge-multiple: true
 
       - name: Render profile summary
+        if: needs.plan.outputs.files != ''
         env:
           BASE_SHA: ${{ needs.plan.outputs.base_sha }}
           HEAD_SHA: ${{ needs.plan.outputs.head_sha }}
@@ -554,8 +690,27 @@ jobs:
             || cp scripts/proof-profile/statements.py "$RUNNER_TEMP/statements.py"
           python3 "$RUNNER_TEMP/render.py"
 
-      # A run with a writable token (same-repo `pull_request`, a `/profile`
-      # comment, or a dispatch) posts the comment itself. The `workflow_run`
+      - name: Report no files to profile
+        if: needs.plan.outputs.files == ''
+        env:
+          SKIP_NOTE: ${{ needs.plan.outputs.skip_note }}
+        run: |
+          {
+            echo '## Proof profile (new / modified Lean files)'
+            echo
+            if [ -n "${SKIP_NOTE:-}" ]; then
+              echo "$SKIP_NOTE"
+            else
+              echo "No added or modified Lean files under \`LeanPool/\` in this PR. No compile-cost measurements are needed."
+            fi
+            echo
+            echo '_Advisory only — never blocks merge._'
+          } > proof-profile.md
+          cat proof-profile.md >> "$GITHUB_STEP_SUMMARY"
+
+      # Same-repo PR runs, `/profile` comments, and dispatches post directly.
+      # Fork PRs use the artifact companion because their token is read-only.
+      # The `workflow_run`
       # companion cannot cover these reliably: GitHub never emits the event
       # for re-run attempts, which silently lost the comment on a bot-opened
       # PR whose first attempt sat waiting for approval (#326).
@@ -590,16 +745,8 @@ jobs:
             gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file comment-body.md
           fi
 
-      # A `pull_request` run from a fork gets a read-only GITHUB_TOKEN and
-      # cannot post a PR comment, so the comment is posted by the separate
-      # `Proof Profile Comment` workflow (workflow_run), which runs in the
-      # base-repo context with a writable token. Here we only stage the
-      # rendered profile and the PR number as an artifact for it to consume —
-      # this keeps the untrusted, PR-code-executing jobs read-only while the
-      # privileged poster never runs PR code. Staged whenever the direct
-      # post did not succeed — skipped (fork PR) or failed (API hiccup) — so
-      # the payload is never lost; the companion cannot double-post because
-      # a successful direct post stages nothing.
+      # Stage a retry payload if the direct post fails. The companion only
+      # publishes the rendered artifact and never executes PR code.
       - name: Stage comment payload for the companion workflow
         if: ${{ !cancelled() && steps.direct_post.outcome != 'success' }}
         env:

@@ -3,21 +3,25 @@ Copyright (c) 2026 Sven Manthe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sven Manthe
 -/
+module
 
-import Mathlib.SetTheory.Cardinal.Continuum
-import Mathlib.Order.CompleteSublattice
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
-import Aesop
-import Lean.Elab.Tactic.Omega
+public import Mathlib.SetTheory.Cardinal.Order
 import LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.Meta
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # LeanPool.AFormalizationOfBorelDeterminacyInLean.Basic.General
 
 Auxiliary declarations for the Borel determinacy formalization.
 -/
+
+@[expose] public section
 
 
 attribute [simp_lengths]
@@ -80,8 +84,8 @@ lemma Cardinal.choose_injection {α β : Type u} (f : α → Set β) (h : ∀ a,
         #(Set.range (uncurryProp recg)) ≤ _)
       (Cardinal.card_typein_lt (r := wo) a hwol)) (h a))
       (Cardinal.mk_le_mk_of_subset (Set.sdiff_eq_empty.mp hf))).some
-  refine ⟨hwo.fix (r := wo) recg, ?_, ?_⟩
+  refine ⟨hwo.wf.fix recg, ?_, ?_⟩
   · intro a a' he
     rcases trichotomous_of wo a a' with h | h | h <;> [symm at he; exact h; skip] <;>
-     (rw [hwo.fix_eq] at he; cases (equals_nonempty_some he.symm).2 ⟨⟨_, h⟩, rfl⟩)
-  · intro a; rw [hwo.fix_eq]; exact Set.sdiff_subset (Set.Nonempty.some_mem _)
+     (rw [hwo.wf.fix_eq] at he; cases (equals_nonempty_some he.symm).2 ⟨⟨_, h⟩, rfl⟩)
+  · intro a; rw [hwo.wf.fix_eq]; exact Set.sdiff_subset (Set.Nonempty.some_mem _)

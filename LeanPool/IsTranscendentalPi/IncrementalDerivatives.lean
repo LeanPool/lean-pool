@@ -3,9 +3,12 @@ Copyright (c) 2026 James Huang, Samuël Borza. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: James Huang, Samuël Borza
 -/
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Algebra.Polynomial.FieldDivision
 
 /-!
 # Incremental derivatives
@@ -14,10 +17,10 @@ Differentiability and derivative formulas for the maps `t ↦ f⁽ᵏ⁾(t · x)
 finite sums, used to differentiate the exponential factors in Niven's argument.
 -/
 
-open Polynomial
+@[expose] public section
+
 open Complex
 
-open scoped Polynomial
 open scoped BigOperators
 
 noncomputable section

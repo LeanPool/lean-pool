@@ -1,0 +1,45 @@
+slug: wigner-rays
+title: Wigner's theorem for finite-dimensional complex rays
+summary: >-
+  Every transition-probability-preserving self-map of complex projective space in finite
+  dimension is induced by a linear isometry equivalence or by such an equivalence composed
+  with conjugation. The unitary-matrix formulation is also proved. Four same-kind
+  phase-uniqueness corollaries use Tau Ceti’s existing scalar-action criterion.
+branch: mathematical physics
+entry_module: LeanPool.WignerRays
+authors:
+- Zayn Blore
+source:
+  title: An elementary proof for the non-bijective version of Wigner's theorem
+  doi: 10.1016/j.physleta.2014.05.039
+  url: https://github.com/zblore/wigner-lean/tree/5f5c8784bdc789cf846073f80e2e23997475e52a
+  github_repo: zblore/wigner-lean
+  commit: 5f5c8784bdc789cf846073f80e2e23997475e52a
+  announcement_url: https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-16-000015
+  announcement_date: '2026-11-16'
+  provenance_url: https://github.com/zblore/wigner-lean/blob/5f5c8784bdc789cf846073f80e2e23997475e52a/formalization.yaml
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Zayn Blore directed and checked the Lean proofs drafted with Claude Code in csd-lean4 and in this extraction.
+main_declarations:
+- Projectivization.wigner
+- Projectivization.wigner_unitaryGroup
+main_results:
+- declaration: Projectivization.wigner
+  informal: A transition-probability-preserving ray map in finite complex dimension is induced by a unitary or antiunitary operator.
+  source_ref: >-
+    Gehér (2014), the non-bijective Wigner theorem specialized to finite dimension. Blore
+    proves the ray-space formulation using Mathlib's projectivization.
+- declaration: Projectivization.wigner_unitaryGroup
+  informal: The implementing operator can be represented by a unitary matrix acting directly or after coordinate conjugation.
+  source_ref: >-
+    Gehér (2014), the non-bijective Wigner theorem in finite dimension. Blore adds the
+    explicit unitary-group formulation.
+tags:
+- projective-space
+- transition-probability
+- quantum-symmetry
+msc:
+- 81R05
+- 46C05

@@ -3,11 +3,10 @@ Copyright (c) 2026 M1ngXU. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Max Obreiter, Tobias Steinbrecher, Robert Foerster
 -/
+module
 
+public import LeanPool.PLAcceleratedNesterovLean.Core.Defs
 import LeanPool.PLAcceleratedNesterovLean.Convergence.PhaseSchedule
-import LeanPool.PLAcceleratedNesterovLean.Core.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Multi-Phase Rate Arithmetic
@@ -20,6 +19,8 @@ These establish that:
 
 All lemmas are independent of the Lean formalization of the algorithm.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -52,7 +53,7 @@ theorem prod_one_add_geometric_le {C r : ℝ} (hC : 0 ≤ C) (hr0 : 0 ≤ r)
     linarith [Real.add_one_le_exp (C * r ^ (k + 1))]
   calc ∏ k ∈ range K, (1 + C * r ^ (k + 1))
       ≤ ∏ k ∈ range K, Real.exp (C * r ^ (k + 1)) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro k _; linarith [mul_nonneg hC (pow_nonneg hr0 (k + 1))]
         · exact hfactors
     _ = Real.exp (∑ k ∈ range K, C * r ^ (k + 1)) := by

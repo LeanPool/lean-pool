@@ -3,10 +3,12 @@ Copyright (c) 2026 BochaoKong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: BochaoKong
 -/
+module
 
-import LeanPool.LocalComplexGeometry.Germs.Representatives
+public import LeanPool.LocalComplexGeometry.Germs.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Order.Filter.Finite
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Specializing polynomial identities of function germs
@@ -17,6 +19,8 @@ corresponding pointwise complex-polynomial identity on one common
 neighborhood.  This is the finite-uniformity step needed when cleared generic
 fiber identities are specialized over the analytic base.
 -/
+
+@[expose] public section
 
 open Filter
 open scoped Topology
@@ -55,8 +59,7 @@ theorem eventually_polynomial_map_eval_eq_of_map_germ_eq {n : ℕ}
         ∀ k ∈ S, p.coeff k z = q.coeff k z :=
     S.eventually_all.2 fun k hk ↦ hevent k
   filter_upwards [hall] with z hz
-  apply Polynomial.ext
-  intro k
+  ext k
   simp only [Polynomial.coeff_map]
   by_cases hk : k ∈ S
   · exact hz k hk

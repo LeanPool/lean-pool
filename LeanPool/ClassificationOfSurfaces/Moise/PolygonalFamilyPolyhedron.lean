@@ -3,8 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
-import LeanPool.ClassificationOfSurfaces.Moise.CommonSubdivision
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+public import LeanPool.ClassificationOfSurfaces.Moise.CommonSubdivision
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
 /-!
 # Finite unions of polygonal disks
@@ -15,6 +18,8 @@ common boundary segments.  This file instead cuts one enclosing triangle by ever
 the family and retains precisely the chambers lying inside at least one polygon.  The resulting
 single triangle mesh has support equal to the union.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -85,7 +90,7 @@ namespace PolygonalFamily
 variable {ι : Type*} [Fintype ι] (J : ι → PolygonalCircle)
 
 /-- The union of the finitely many closed polygonal disks. -/
-def closedRegion : Set Plane :=
+noncomputable def closedRegion : Set Plane :=
   ⋃ i, (J i).closedRegion
 
 omit [Fintype ι] in
@@ -125,7 +130,7 @@ noncomputable def edgeLines : List (Plane →ᵃ[ℝ] ℝ) :=
 theorem edgeLine_mem_edgeLines (i : ι) (k : ZMod (J i).n) :
     (J i).edgeLine k ∈ edgeLines J := by
   rw [edgeLines, List.mem_flatMap]
-  exact ⟨i, by simp, (J i).edgeLine_mem_edgeLines k⟩
+  exact ⟨i, by simp only [Finset.mem_toList, Finset.mem_univ], (J i).edgeLine_mem_edgeLines k⟩
 
 /-- The common supporting-line arrangement. -/
 noncomputable def arrangementMesh : TriangleMesh :=
@@ -147,7 +152,7 @@ theorem arrangementMesh_isMonochromatic (i : ι) (k : ZMod (J i).n) :
     (edgeLines J) (edgeLine_mem_edgeLines J i k)
 
 /-- Carrier of one maximal chamber of the common arrangement. -/
-def arrangementTriangleCarrier (t : Finset (arrangementMesh J).Vertex) : Set Plane :=
+noncomputable def arrangementTriangleCarrier (t : Finset (arrangementMesh J).Vertex) : Set Plane :=
   convexHull ℝ ((arrangementMesh J).position '' (t : Set _))
 
 theorem convex_arrangementTriangleCarrier
@@ -168,13 +173,13 @@ theorem arrangementTriangleCarrier_interior_nonempty
   have hrange : Set.range (fun v : t ↦ (arrangementMesh J).position v) =
       (arrangementMesh J).position '' (t : Set _) := by
     ext x
-    simp
+    simp only [Set.mem_range, Subtype.exists, exists_prop, Set.mem_image, SetLike.mem_coe]
   rw [← hrange]
   apply
     ((arrangementMesh J).affineIndependent_triangle t ht)
       |>.affineSpan_eq_top_iff_card_eq_finrank_add_one.mpr
   rw [Fintype.card_coe, (arrangementMesh J).card_triangle t ht]
-  simp [Plane]
+  simp only [Plane, finrank_euclideanSpace, Fintype.card_fin, Nat.reduceAdd]
 
 theorem closure_interior_arrangementTriangleCarrier
     {t : Finset (arrangementMesh J).Vertex} (ht : t ∈ (arrangementMesh J).triangles) :
@@ -326,7 +331,7 @@ theorem closedRegionMesh_support :
 /-! ## Synchronized submeshes of one family arrangement -/
 
 /-- The union of a selected subfamily of polygonal closed disks. -/
-def selectedClosedRegion (p : ι → Prop) : Set Plane :=
+noncomputable def selectedClosedRegion (p : ι → Prop) : Set Plane :=
   ⋃ i, ⋃ (_ : p i), (J i).closedRegion
 
 /-- An arrangement chamber belongs to the selected submesh when its interior lies on the

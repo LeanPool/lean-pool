@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Planar separators and nested dissection
+  description: Proves weighted separator bounds for finite plane rotation systems
+    and induced vertex sets, constructs separator trees, and verifies fill and arithmetic-operation
+    bounds for nested dissection. Also verifies a linear-step separator program on
+    an explicit RAM.
+  authors:
+  - Robert D. Barish
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C10
+  - 05C85
+  - 65F50
+  - 68Q25
+sources:
+- title: A Separator Theorem for Planar Graphs
+  id: https://doi.org/10.1137/0136016
+  relationship: formalizes
+  authors:
+  - Richard J. Lipton
+  - Robert Endre Tarjan
+related_formalizations:
+- name: RBarish-UTokyo/PlanarSeparator-NestedDissection-WordRAM-Lean4
+  id: https://github.com/RBarish-UTokyo/PlanarSeparator-NestedDissection-WordRAM-Lean4
+  relationship: adapts
+  note: 'Source revision recorded on import: 0b5373fd782ef11c5b049f03fa69506948092c05.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PlanarSeparator.separator_theorem
+  - declaration: PlanarSeparator.separator_theorem_induced
+  - declaration: PlanarSeparator.sepTree_exists
+  - declaration: PlanarSeparator.square_sepTree_exists
+  - declaration: PlanarSeparator.fill_bound
+  - declaration: PlanarSeparator.planar_nested_dissection
+  - declaration: PlanarSeparator.square_nested_dissection
+  - declaration: PlanarSeparator.separator_machine
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

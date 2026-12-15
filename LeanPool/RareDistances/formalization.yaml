@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 132, second question: the number of rare distances tends to infinity"
+  description: >-
+    A Lean 4 / Mathlib proof that the second question of Erdős Problem 132 has a positive answer. For a set A of n points in the Euclidean plane, call a distance rare if it occurs at least once but between at most n unordered pairs of points of A. Erdős and Pach asked whether there are always two rare distances, and whether the number of rare distances tends to infinity with n. This project proves the second statement: for every K there is n₀ such that every set of at least n₀ points of the plane has more than K rare distances. Consequently the first question has a positive answer for all sufficiently large n. It remains open for small n: the proof is by contradiction and gives no bound on n₀, and no rate of growth is proved. The proof was produced mostly by AI systems steered by the author, and the Lean development was written by an AI agent.
+  authors:
+    - "Dwij Mehta"
+  responsible_maintainers:
+    - "Dwij Mehta"
+  license: "Apache-2.0"
+  repository_url: "https://github.com/dwijm12/erdos-132/tree/83ad87b6d1ca47cb606b9518ca75f7042833d17f"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10"]
+
+sources:
+  - title: "The number of rare distances of an n-point set in the plane tends to infinity (a positive answer to the second question of Erdős Problem 132)"
+    authors:
+      - "Dwij Mehta"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      To the author's knowledge this repository is the first public presentation of the result. The README gives an outline of the proof.
+    author_endorsement: "participated"
+  - title: "Short-edge incidence inverse and convex rarity growth"
+    authors:
+      - "Plasma AI"
+    type: "web discussion"
+    location: "https://erdosproblems.ai/wiki/research/erdos_132/short_incident_inverse"
+    relationship: "background"
+    note: >-
+      It states growth of the number of rare distances for sets in strictly convex position. Steps 2, 4, 6 and 7 of the README's outline (layers, no heavy circle, sparse anchors, surplus) are adapted from this note and the two notes below. The notes state that the unrestricted questions are unresolved.
+  - title: "Rare distances from an arbitrary positive-fraction circular subset"
+    authors:
+      - "Plasma AI"
+    type: "web discussion"
+    location: "https://erdosproblems.ai/wiki/research/erdos_132/circle_incidence"
+    relationship: "background"
+    note: "See the note on the first of the three."
+  - title: "Supporting disks and activity below the diameter"
+    authors:
+      - "Plasma AI"
+    type: "web discussion"
+    location: "https://erdosproblems.ai/wiki/research/erdos_132/diameter_activity"
+    relationship: "background"
+    note: "See the note on the first of the three."
+  - title: "Erdős Problem #132"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/132 and https://www.erdosproblems.com/forum/thread/132"
+    relationship: "background"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "János Pach"
+        role: "problem-proposer"
+      - name: "Thomas F. Bloom"
+        role: "maintainer of erdosproblems.com"
+    note: >-
+      As of 4 December 2026 the problem is listed as open. The two proof claims listed there are partial and concern the first question or a related extremal question; neither proves the second question.
+  - title: "Variations on the theme of repeated distances"
+    authors:
+      - "Paul Erdős"
+      - "János Pach"
+    type: "paper"
+    location: "Combinatorica 10 (1990), 261–269"
+    relationship: "background"
+    note: "One of the references given for the problem."
+  - title: "Aufgabe Nr. 167"
+    authors:
+      - "Heinz Hopf"
+      - "Erika Pannwitz"
+    type: "paper"
+    location: "Jahresber. Deutsch. Math.-Verein. 43 (1934), 114"
+    relationship: "background"
+    note: "The largest distance occurs at most n times."
+  - title: "Multiplicities of interpoint distances in finite planar sets"
+    authors:
+      - "Paul Erdős"
+      - "Peter C. Fishburn"
+    type: "paper"
+    location: "Discrete Appl. Math. 60 (1995), 141–147"
+    relationship: "background"
+    note: "The first question for n = 5 and n = 6."
+  - title: "On multiplicities of interpoint distances"
+    authors:
+      - "Felix Christian Clemen"
+      - "Adrian Dumitrescu"
+      - "Dingyuan Liu"
+    type: "paper"
+    id: "arXiv:2505.04283"
+    location: "Acta Math. Hungar. 177 (2025), 231–245"
+    relationship: "background"
+    note: "The first question for sets in convex position."
+  - title: "A structural theorem for sets with few triangles"
+    authors:
+      - "S. Mansfield"
+      - "J. Passant"
+    type: "paper"
+    id: "arXiv:2206.09740"
+    location: "Combinatorica 44 (2024), 155–178"
+    relationship: "background"
+    note: >-
+      Theorem 1.6 gives a heavy circle or large additive energy from many rich rigid motions of a finite planar set. RareDistances.rich_rotations_circle proves a statement of this kind, for point sets in which no non-zero translation maps three points into the set, by a different argument.
+  - title: "Convexity and sumsets"
+    authors:
+      - "György Elekes"
+      - "Melvyn B. Nathanson"
+      - "Imre Z. Ruzsa"
+    type: "paper"
+    location: "J. Number Theory 83 (2000), 194–201"
+    relationship: "background"
+    note: >-
+      Source of the kind of incidence bound, for translates of the graph of a strictly convex function, that the proof that no circle is heavy uses. Lean proves a bound of this type directly (RareDistances.ENRElem.enr), with a different shape, by an ordering argument in the style of Ruzsa, Shakan, Solymosi and Szemerédi, "On distinct consecutive differences".
+  - title: "Counting large distances in convex polygons: a computational approach"
+    authors:
+      - "Filip Morić"
+      - "David Pritchard"
+    type: "paper"
+    id: "arXiv:1103.0412"
+    location: "Thirty Essays on Geometric Graph Theory, Springer, 2013, 415–428"
+    relationship: "background"
+    note: "Fact 3.3 is used in the bound on pairs within a fixed number of layers. It is proved in Lean (RareDistances.MoricAux.moricPritchard), using only their Fact 3.2."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/4389"
+    relationship: "builds-on"
+    note: >-
+      Statement file for Erdős Problem 132 (no proofs); erdos_132.parts.ii is marked open there. Challenge.lean copies its definitions distanceMultiplicity, lowMultiplicityDistances and minLowMultiplicityDistances and its statement erdos_132.parts.ii, writing the notation ℝ² as EuclideanSpace ℝ (Fin 2).
+  - id: "https://github.com/tomasztarlowski/erdos-132-rare-distances"
+    relationship: "independent"
+    note: >-
+      Palomar entry PALOMAR-2026-11-22-000019. Partial results on the first question (Hopf–Pannwitz, n = 4, 5, 6, a conditional reduction for n = 14). Its abstract states that the growth question is open.
+  - id: "https://github.com/g8r-b8/erdos132-lean"
+    relationship: "independent"
+    note: "A bound for Problem 1.6 of Clemen–Dumitrescu–Liu and a layer condition for the first question."
+  - id: "https://github.com/EvanBeller/erdos-132"
+    relationship: "independent"
+    note: "The first question for n = 8, conditional on results from the literature."
+
+status:
+  scope: >-
+    Proved: (1) erdos_132.parts.ii, the minimum over n-point sets of the plane of the number of distances occurring at least once but between at most n pairs tends to infinity; (2) the same with explicit quantifiers, for every K there is n₀ such that every set of at least n₀ points has more than K such distances; (3) the case K = 1, the first question of the problem for all sets of at least n₀ points. Not proved: the first question for every n ≥ 5 (n₀ is not explicit, and no bound on it follows from the proof); any rate of growth, in particular the n^(1 − o(1)) suggested by Erdős. The plane is EuclideanSpace ℝ (Fin 2); the proof is carried out in ℂ and transferred along an isometry.
+  main_results:
+    - declaration: RareDistances.FC.tendsto_minLowMultiplicityDistances
+    - declaration: RareDistances.FC.rare_distances_unbounded
+    - declaration: RareDistances.FC.two_rare_distances_eventually
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The Lean development. An AI coding agent wrote all the Lean code, Challenge.lean, Solution.lean, the README and this metadata.
+    - method: "agent"
+      models: ["Claude Fable 5.2, in Claude Code", "GPT Astra 6.2, in Codex"]
+      tool_setup: >-
+        The mathematical proof. It was produced mostly by AI systems, steered by the author. It builds on the Plasma AI research notes listed under sources, from which four lemmas are adapted.
+  notes: >-
+    The human author set the tasks, steered the AI systems and decided what to publish.
+
+review:
+  status: "unchecked"
+  reviewers: []
+
+acknowledgements: >-
+  Mathlib; pull request #4389 to Formal Conjectures for the formal statement of Erdős Problem 132; erdosproblems.com.

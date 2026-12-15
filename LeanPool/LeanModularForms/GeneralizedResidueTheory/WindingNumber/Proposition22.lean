@@ -3,16 +3,18 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import LeanPool.LeanModularForms.GeneralizedResidueTheory.OnCurvePV.Basic
-import Mathlib.Topology.Compactness.Compact
+import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
 
 /-!
 # Proposition 2.2: Finite Crossings and Isolated Crossing Intervals
@@ -33,6 +35,8 @@ are isolated. At partition points, one-sided derivative limits are nonzero, whic
 also gives isolation on each side via strict monotonicity of a real projection.
 The crossing set is closed and has no accumulation points, hence finite by compactness.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
@@ -96,7 +100,7 @@ theorem PiecewiseC1Immersion.eventually_ne_at_smooth_crossing
 private lemma eventually_conj_deriv_re_pos (γ : PiecewiseC1Immersion) {L : ℂ}
     (hL_ne : L ≠ 0) {l : Filter ℝ} (hL_tendsto : Tendsto (deriv γ.toFun) l (𝓝 L)) :
     ∀ᶠ t in l, (starRingEnd ℂ L * deriv γ.toFun t).re > 0 := by
-  have hL_sq_pos : (0 : ℝ) < ‖L‖ ^ 2 := by positivity
+  have hL_sq_pos : (0 : ℝ) < ‖L‖ ^ 2 := by exact pow_pos (norm_pos_iff.mpr hL_ne) 2
   have h_lim_val : (starRingEnd ℂ L * L).re = ‖L‖ ^ 2 := by
     rw [Complex.conj_mul' L, sq, ← Complex.ofReal_mul, Complex.ofReal_re, sq]
   refine (Tendsto.eventually ?_ (Ioi_mem_nhds hL_sq_pos))
@@ -149,7 +153,7 @@ theorem PiecewiseC1Immersion.eventually_ne_left_of_partition
   exact ⟨q, hq_lt_p, fun t ht hγt => by
     have hht : h t = 0 := by simp only [hh_def, hγt, sub_self, mul_zero, Complex.zero_re]
     have : h t < h p := hh_mono (Ioo_subset_Icc_self ht) (right_mem_Icc.mpr hq_lt_p.le) ht.2
-    linarith⟩
+    linarith only [hh_p, hht, this]⟩
 
 /-- At a partition point p with p < b, the right-sided derivative limit is nonzero,
 so γ(t) ≠ γ(p) for t sufficiently close to p from the right. -/
@@ -197,7 +201,7 @@ theorem PiecewiseC1Immersion.eventually_ne_right_of_partition
   exact ⟨r, hr_gt_p, fun t ht hγt => by
     have hht : h t = 0 := by simp only [hh_def, hγt, sub_self, mul_zero, Complex.zero_re]
     have : h p < h t := hh_mono (left_mem_Icc.mpr hr_gt_p.le) (Ioo_subset_Icc_self ht) ht.1
-    linarith⟩
+    linarith only [hh_p, hht, this]⟩
 
 /-! ### Crossings are isolated -/
 
@@ -219,7 +223,7 @@ theorem PiecewiseC1Immersion.crossing_isolated_nhds
           (eventually_nhdsWithin_of_forall (fun t (ht : t < t₀) => ht))
         intro t ht; right
         simp only [mem_Icc, not_and_or, not_le]
-        left; linarith
+        left; linarith only [hap, ht]
     · by_cases hpb : t₀ < γ.b
       · exact (γ.eventually_ne_right_of_partition z₀ t₀ hpart ht₀.1 hpb hcross).mono
           (fun t ht => Or.inl ht)
@@ -228,7 +232,7 @@ theorem PiecewiseC1Immersion.crossing_isolated_nhds
           (eventually_nhdsWithin_of_forall (fun t (ht : t₀ < t) => ht))
         intro t ht; right
         simp only [mem_Icc, not_and_or, not_le]
-        right; linarith
+        right; linarith only [hpb, ht]
   · exact (γ.eventually_ne_at_smooth_crossing z₀ t₀ ht₀ hcross hpart).mono
       (fun t ht => Or.inl ht)
 
@@ -248,7 +252,7 @@ theorem PiecewiseC1Immersion.crossing_not_accPt
 theorem crossing_set_isClosed (γ : PiecewiseC1Immersion) (z₀ : ℂ) :
     IsClosed {t ∈ Icc γ.a γ.b | γ.toFun t = z₀} := by
   have : {t ∈ Icc γ.a γ.b | γ.toFun t = z₀} = Icc γ.a γ.b ∩ γ.toFun ⁻¹' {z₀} := by
-    ext t; simp_all
+    ext t; simp_all only [mem_Icc, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_singleton_iff]
   rw [this]
   exact γ.continuous_toFun.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton
 
@@ -285,20 +289,20 @@ theorem exists_isolated_crossing_interval
   set b' := (t₀ + min u γ.b) / 2 with hb'_def
   have h_max_lt : max l γ.a < t₀ := max_lt hl_lt ht₀.1
   have h_t₀_lt_min : t₀ < min u γ.b := lt_min hlt_u ht₀.2
-  have ha'_lt : a' < t₀ := by linarith
-  have ht₀_lt_b' : t₀ < b' := by linarith
+  have ha'_lt : a' < t₀ := by linarith only [ha'_def, h_max_lt]
+  have ht₀_lt_b' : t₀ < b' := by linarith only [hb'_def, h_t₀_lt_min]
   have hl_lt_a' : l < a' := by
     have : l ≤ max l γ.a := le_max_left _ _
-    linarith
+    linarith only [ha'_def, ha'_lt, this]
   have hb'_lt_u : b' < u := by
     have : min u γ.b ≤ u := min_le_left _ _
-    linarith
+    linarith only [hb'_def, ht₀_lt_b', this]
   have ha_le_a' : γ.a ≤ a' := by
     have : γ.a ≤ max l γ.a := le_max_right _ _
-    linarith
+    linarith only [ha'_def, ha'_lt, this]
   have hb'_le_b : b' ≤ γ.b := by
     have : min u γ.b ≤ γ.b := min_le_right _ _
-    linarith
+    linarith only [hb'_def, ht₀_lt_b', this]
   refine ⟨a', b', ha'_lt, ht₀_lt_b', ?_, ?_, ?_⟩
   · intro t ht
     exact ⟨le_trans ha_le_a' ht.1, le_trans ht.2 hb'_le_b⟩
@@ -412,7 +416,7 @@ theorem cpv_integrand_intervalIntegrable
     have h_pw : AEStronglyMeasurable
         (S.piecewise (fun t => (γ.toFun t - z₀)⁻¹ * deriv γ.toFun t) (fun _ => (0 : ℂ)))
         volume := by
-      apply AEStronglyMeasurable.piecewise hS_meas
+      apply AEStronglyMeasurable.piecewise hS_meas.nullMeasurableSet
       · have h_cont_on_S : ContinuousOn (fun t => (γ.toFun t - z₀)⁻¹ * deriv γ.toFun t)
             (S \ γ.partition) := by
           intro t ⟨⟨ht_far, ht_Icc⟩, ht_notP⟩

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Regularity of asymptotically axisymmetric Navier–Stokes solutions
+  description: Proves the Constantin–Ignatova–Vicol regularity theorem for suitable
+    weak solutions of the three-dimensional forced Navier–Stokes equations with analytic
+    forcing, anisotropic Type II bounds on the angular mean, and an axisymmetric core
+    at each time. Includes the fully axisymmetric theorem, meridional smallness, interior
+    spatial analyticity, the nonanalyticity consequence for singular solutions, and
+    the comparison, Serrin, and Gustafson–Kang–Tsai results used in their proofs.
+    Reuses Lean Pool's Caffarelli–Kohn–Nirenberg suitable-solution and analysis library.
+  authors:
+  - Scott Armstrong
+  - Vlad Vicol
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35Q30
+  - 35B65
+  - 35B33
+sources:
+- title: Regularity of asymptotically axisymmetric Navier–Stokes solutions
+  id: https://arxiv.org/abs/2609.20803
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/CIVAxisymmetric
+  id: https://github.com/scottnarmstrong/CIVAxisymmetric
+  relationship: adapts
+  note: 'Source revision recorded on import: 9f539dc7bf7ddd414d3ef81df539e1bef229f681.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CIV.mainTheorem
+  - declaration: CIV.axisymmetricTheorem
+  - declaration: CIV.meridionalSmallness
+  - declaration: CIV.interiorAnalyticity
+  - declaration: CIV.forceUnderCore
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

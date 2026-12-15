@@ -3,21 +3,12 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
+public import Mathlib.NumberTheory.Zsqrtd.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.NumberTheory.Zsqrtd.Basic
-import Mathlib.Tactic.Convert
-import Mathlib.Tactic.Cases
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
-import Aesop
 
 /-!
 # Erdős Problem #367: Consecutive Powerful Parts
@@ -41,6 +32,8 @@ All lemmas and theorems are fully proved with no `sorry` statements.
 `#print axioms erdos367` shows only the three standard axioms:
 `propext`, `Classical.choice`, `Quot.sound`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -393,7 +386,7 @@ lemma hensel_lift (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (z : ℤ√2)
     rw [add_comm, add_pow]
     erw [Finset.sum_Ico_eq_sub _]
     · norm_num [Finset.sum_range_succ]
-      ring
+      ring_nf
     · linarith [hp.two_le]
   -- Since $p$ is odd, $(-1)^p = -1$ and $(-1)^{p-1} = 1$.
   have h_odd : (-1 : ℤ√2) ^ p = -1 ∧ (-1 : ℤ√2) ^ (p - 1) = 1 := by
@@ -518,7 +511,7 @@ lemma prime_sq_dvd_pellN_plus2 (p : ℕ) (hp : p.Prime) (hp5 : p % 8 = 5) :
     rw [pellN_eq, show pellX j ^ 2 = 8 * pellY j ^ 2 + 1 by
       linarith [pell_identity j]]
     ring
-  aesop
+  simpa [hj.1, hL.1] using h_div
 
 /-! ## Key lemma and main theorem
 
@@ -662,7 +655,8 @@ From an infinite set, extract a finset of any desired cardinality.
 -/
 lemma exists_finset_of_infinite {α : Type*} {S : Set α} (hS : S.Infinite) (n : ℕ) :
     ∃ T : Finset α, n ≤ T.card ∧ ∀ x ∈ T, x ∈ S := by
-  rcases hS.exists_subset_card_eq n with ⟨ T, hT ⟩; aesop
+  rcases hS.exists_subset_card_eq n with ⟨ T, hT ⟩
+  exact ⟨T, le_of_eq hT.2.symm, hT.1⟩
 
 /-
 For a finset of distinct primes, if each `p^2 ∣ m`, then `∏ p^2 ∣ m`.
@@ -746,7 +740,7 @@ lemma prod_ratio_bound_nat (S : Finset ℕ) (hS : ∀ p ∈ S, 5 ≤ p ∧ p % 2
       convert Nat.mul_le_mul
         (ratio_bound_per_prime _ (hS p (Finset.mem_insert_self p S)).1
           (hS p (Finset.mem_insert_self p S)).2)
-        (ih (fun q hq => hS q (Finset.mem_insert_of_mem hq))) using 1 <;> ring
+        (ih (fun q hq => hS q (Finset.mem_insert_of_mem hq))) using 1 <;> ring_nf
 
 /-
 **Key lemma.** For every threshold `j₀` and every `N`, there exists `j ≥ j₀` (with
@@ -804,7 +798,7 @@ lemma erdos367_key (j₀ : ℕ) :
           _ ≤ (p + 1) / 2 * p := Nat.mul_le_mul h1 hp5le
       have h2card : 2 ^ S.card ≤ L := by
         calc 2 ^ S.card = ∏ _p ∈ S, 2 := by rw [Finset.prod_const]
-          _ ≤ L := Finset.prod_le_prod' hfac
+          _ ≤ L := Finset.prod_le_prod hfac
       have hcard_le : S.card ≤ 2 ^ S.card := Nat.lt_two_pow_self.le
       have hj0_le_L : 2 * j₀ ≤ L := le_trans hS_card_j (le_trans hcard_le h2card)
       omega
@@ -844,13 +838,13 @@ lemma erdos367_key (j₀ : ℕ) :
         have h_lower_le_sq :
             (∏ p ∈ S, (5 / 3 : ℝ) * (((p : ℝ) + 1) / 2 * p)) ≤
               ∏ p ∈ S, (p : ℝ) ^ 2 :=
-          Finset.prod_le_prod h_lower_nonneg h_prod_sq_ge
+          Finset.prod_le_prod₀ h_lower_nonneg h_prod_sq_ge
         have hL_le :
             (L : ℝ) ≤ ∏ p ∈ S, (((p : ℝ) + 1) / 2 * p) := by
           change ((S.prod (fun p => (p + 1) / 2 * p) : ℕ) : ℝ) ≤
             ∏ p ∈ S, (((p : ℝ) + 1) / 2 * p)
           rw [Nat.cast_prod]
-          exact Finset.prod_le_prod (fun p hp => by positivity) fun p hp => by
+          exact Finset.prod_le_prod₀ (fun p hp => by positivity) fun p hp => by
             rw [Nat.cast_mul]
             have hdiv : (((p + 1) / 2 : ℕ) : ℝ) ≤ ((p : ℝ) + 1) / 2 := by
               rw [le_div_iff₀ (by positivity : (0 : ℝ) < 2)]

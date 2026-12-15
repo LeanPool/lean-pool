@@ -3,24 +3,13 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
 
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.OS.Axioms
-import LeanPool.OSforGFF.Measure.Construct
-import LeanPool.OSforGFF.Spacetime.Euclidean
-import LeanPool.OSforGFF.Spacetime.DiscreteSymmetry
-import LeanPool.OSforGFF.Schwinger.Defs
+public import LeanPool.OSforGFF.OS.Axioms
+public import LeanPool.OSforGFF.Measure.Construct
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Gaussian Free Field Assembly
@@ -31,6 +20,8 @@ Defines muGFF m as a ProbabilityMeasure and proves two OS axioms for general Gau
   (the primary OS0 proof via Hartogs is in `OS.os0Analyticity`)
 - OS2 (Euclidean invariance): Z[gf] = Z[f] when covariance is E(4)-invariant
 -/
+
+@[expose] public section
 
 open MeasureTheory Complex
 open TopologicalSpace SchwartzMap
@@ -109,7 +100,7 @@ theorem gaussian_satisfies_OS0
   have h_rewrite : (fun z : Fin n → ℂ => GJGeneratingFunctionalℂ dμ_config (∑ i, z i • J i)) =
                    (fun z => Complex.exp (-(1/2 : ℂ) * SchwingerFunctionℂ₂ dμ_config (∑ i,
                      z i • J i) (∑ i, z i • J i))) := by
-    simp_all
+    simp_all only [one_div, neg_mul]
   rw [h_rewrite]
   -- Show exp(-½ * quadratic_form) is analytic
   apply AnalyticOn.cexp
@@ -163,7 +154,7 @@ differences of spacetime points.
 
 /-- Assumption: The covariance is invariant under Euclidean transformations -/
 def CovarianceEuclideanInvariant (dμ_config : ProbabilityMeasure FieldConfiguration) : Prop :=
-  ∀ (g : QFT.E) (f h : TestFunction),
+  ∀ (g : QFT.E) (f h : OSforGFF.TestFunction),
     SchwingerFunction₂ dμ_config (QFT.euclideanActionReal g f) (QFT.euclideanActionReal g h) =
     SchwingerFunction₂ dμ_config f h
 

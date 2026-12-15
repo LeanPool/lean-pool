@@ -3,13 +3,16 @@ Copyright (c) 2026 Anthony Vandikas, Kiarash Sotoudeh. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Anthony Vandikas, Kiarash Sotoudeh
 -/
+module
 
+public import LeanPool.QuasiBorelSpaces.PreProbabilityMeasure
+public import LeanPool.QuasiBorelSpaces.SeparatesPoints
+public import LeanPool.QuasiBorelSpaces.UnitInterval.AssocProd
+import LeanPool.QuasiBorelSpaces.Basic
 import LeanPool.QuasiBorelSpaces.ENNReal
-import LeanPool.QuasiBorelSpaces.PreProbabilityMeasure
-import LeanPool.QuasiBorelSpaces.SeparatesPoints
-import LeanPool.QuasiBorelSpaces.UnitInterval.AssocProd
 import LeanPool.QuasiBorelSpaces.IsHomDiagonal
-import LeanPool.QuasiBorelSpaces.OmegaCompletePartialOrder.Basic
+import LeanPool.QuasiBorelSpaces.Prop
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Probability Measures over Quasi-Borel Spaces
@@ -18,6 +21,8 @@ This file defines probability measures over quasi-borel spaces.
 
 See [HeunenKSY17], Section V-D.
 -/
+
+@[expose] public section
 
 open MeasureTheory
 open scoped unitInterval
@@ -32,7 +37,7 @@ variable {A B C A' B' C' : Type*}
 
 /-- The type of _(quasi-borel) probability measures_. -/
 structure ProbabilityMeasure (A : Type*) [QuasiBorelSpace A] where
-  private fromQuotient ::
+  fromQuotient ::
   /-- The quotient of pre-probability measures represented by this probability measure. -/
   val : Quotient (PreProbabilityMeasure.setoid A)
 
@@ -305,16 +310,7 @@ lemma separatesPoints_iff_unit_injective
       rw [isHom_def]
       intro φ hφ
       simp only [isHom_ofMeasurableSpace] at ⊢ hφ
-      apply MeasurableSet.mem
-      have hms : MeasurableSet (φ ⁻¹' ({k x} : Set _)) := by
-        apply hφ
-        apply measurableSet_eq
-      have hset : {r | k x = φ r} = φ ⁻¹' {k x} := by
-        ext r
-        simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff, eq_comm]
-      change MeasurableSet ({r | k x = φ r} : Set ℝ)
-      rw [hset]
-      exact hms
+      exact hφ.const_eq (k x)
     · rfl
 
 /-! ### `bind` -/

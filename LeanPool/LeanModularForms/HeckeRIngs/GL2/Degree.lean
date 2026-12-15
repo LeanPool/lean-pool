@@ -3,8 +3,18 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Degree
+public import LeanPool.LeanModularForms.HeckeRIngs.GL2.Basic
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import LeanPool.LeanModularForms.HeckeRIngs.GL2.MultiplicationTable
+import LeanPool.LeanModularForms.HeckeRIngs.GLn.Degree
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Degree formulas for GL₂ Hecke operators
@@ -22,6 +32,8 @@ Shimura Theorem 3.24, identities 6 and 7: degree formulas for the GL₂ Hecke al
 
 * Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Theorem 3.24
 -/
+
+@[expose] public section
 
 open HeckeRing HeckeRing.GLn HeckeRing.GL2
 open scoped ArithmeticFunction.sigma
@@ -58,7 +70,8 @@ private lemma deg_T_ad_of_pos' (a d : ℕ) (ha : 0 < a) (hd : 0 < d) (hdvd : a �
     deg (GLPair 2) (TAd a d) =
     HeckeCosetDeg (GLPair 2) (TDiag ![a, d]) := by
   unfold deg; rw [T_ad_of_pos a d ha hd hdvd]
-  unfold TElem; simp
+  unfold TElem; simp only [Nat.succ_eq_add_one, Nat.reduceAdd, RingHom.coe_mk, MonoidHom.coe_mk,
+    OneHom.coe_mk, deg_fun_T_single, one_mul]
 
 include hp in
 /-- Non-scalar case: `deg(TAd(pⁱ, p^{k-i})) = p^{k-2i-1}(p+1)` when `2i < k`. -/
@@ -136,7 +149,9 @@ theorem deg_T_sum_prime_pow (k : ℕ) :
 /-- `deg(TSum(1)) = 1`, used as base case for deg_T_sum. -/
 private lemma deg_T_sum_one : deg (GLPair 2) (TSum 1) = 1 := by
   change deg (GLPair 2) (∑ a ∈ Nat.divisors 1, TAd a (1 / a)) = 1
-  simp_all
+  simp_all only [Nat.divisors_one, Finset.sum_singleton, Order.lt_one_iff, Nat.div_self,
+    T_ad_one_one,
+      deg_one_val]
 
 /-- Theorem 3.24(7): `deg(T(m)) = σ₁(m)`.
     By prime factorization + coprime multiplicativity + prime-power case. -/
@@ -149,11 +164,11 @@ theorem deg_T_sum (m : ℕ+) :
   | one =>
     intro hn
     rw [show (⟨1, hn⟩ : ℕ+) = (1 : ℕ+) from rfl, deg_T_sum_one]
-    simp
+    simp only [PNat.val_ofNat, ArithmeticFunction.sigma_one, Nat.cast_one]
   | @prime_pow p k hp hk =>
     intro hn
     rw [deg_T_sum_prime_pow p hp k]; simp only [ArithmeticFunction.sigma_one_apply]
-    simp_all
+    simp_all only [PNat.mk_coe, Nat.sum_divisors_prime_pow, Nat.cast_sum, Nat.cast_pow]
   | @coprime a b ha hb hcop iha ihb =>
     intro hn
     rw [show TSum ⟨a * b, hn⟩ = TSum ⟨a, by omega⟩ * TSum ⟨b, by omega⟩ from

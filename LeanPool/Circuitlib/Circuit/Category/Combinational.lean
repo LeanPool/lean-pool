@@ -3,9 +3,11 @@ Copyright (c) 2026 Matt Hunzinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Matt Hunzinger
 -/
+module
 
-import LeanPool.Circuitlib.Circuit.Category.Basic
-import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import LeanPool.Circuitlib.Circuit.Category.Basic
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import Mathlib.Tactic.Attr.Core
 
 /-! # Combinational circuit category
 
@@ -14,6 +16,8 @@ import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 * [Ghica, Kaye, and Sprunger, *A Complete Theory of Sequential Digital Circuits*][Ghica2025]
 
 -/
+
+@[expose] public section
 
 namespace Circuit
 
@@ -394,7 +398,10 @@ lemma pentagon
     tensorHomVal, CategoryStruct.id, id, idVal,
     Wires.get_append_vector, Wires.get_cast, Wires.get_cast_vector,
     Wires.get_take, Wires.get_take_vector, Wires.get_drop, Wires.get_drop_vector]
-  split_ifs <;> exact congrArg v.get (Fin.ext (by simp <;> omega))
+  split_ifs <;>
+    first
+      | rfl
+      | exact congrArg v.get (Fin.ext (by simp only []; omega))
 
 omit [SemilatticeSup V] in
 lemma leftUnitor_eq
@@ -561,7 +568,7 @@ lemma braiding_hom_inv_id
     monoidal_tensorObj_obj, id_coe_apply, Wires.get_cast_vector,
     Wires.get_append_vector, Wires.get_take, Wires.get_take_vector,
     Wires.get_drop, Wires.get_drop_vector]
-  split_ifs <;> exact congrArg v.get (Fin.ext (by simp <;> omega))
+  split_ifs <;> exact congrArg v.get (Fin.ext (by simp only []; omega))
 
 /-- The braiding isomorphism of the symmetric monoidal structure. -/
 @[inline, simp]
@@ -590,7 +597,7 @@ lemma braiding_naturality_left
       | (exact congrArg v.get (Fin.ext (by simp)))
       | (congr 1 <;>
           first
-            | exact Fin.ext (by simp; try omega)
+            | exact Fin.ext (by simp)
             | (refine congrArg f.val (Wires.ext fun k => ?_)
                simp only [Wires.get_cast_vector,
                  Wires.get_append_vector,
@@ -640,7 +647,7 @@ lemma braiding_naturality_right
       | (exact congrArg v.get (Fin.ext (by simp)))
       | (congr 1 <;>
           first
-            | exact Fin.ext (by simp; try omega)
+            | exact Fin.ext (by simp)
             | (refine congrArg f.val (Wires.ext fun k => ?_)
                simp only [Wires.get_cast_vector,
                  Wires.get_append_vector,
@@ -720,7 +727,8 @@ lemma hexagon_forward
   split_ifs <;>
     first
       | (exfalso; omega)
-      | (exact congrArg v.get (Fin.ext (by simp <;> omega)))
+      | rfl
+      | (exact congrArg v.get (Fin.ext (by simp only []; omega)))
 
 lemma hexagon_reverse
     (X Y Z : CombinationalCircuitCategory V G) :

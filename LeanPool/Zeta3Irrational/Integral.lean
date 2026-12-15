@@ -3,24 +3,20 @@ Copyright (c) 2026 Junqi Liu, Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Junqi Liu, Jujian Zhang
 -/
+module
 
-import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Topology.Algebra.Module.ModuleTopology
-import Mathlib.Data.Finset.Attr
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Continuity
-import Mathlib.Tactic.Finiteness.Attr
-import Mathlib.Tactic.SetLike
-import Mathlib.Util.CompileInductive
 
 /-!
 # LeanPool.Zeta3Irrational.Integral
 -/
+
+@[expose] public section
 
 namespace LeanPool.Zeta3Irrational
 
@@ -405,8 +401,7 @@ lemma integrableOn_aux (x : ℝ × ℝ)
     simp at hy
     apply div_nonneg (by norm_num)
     simp only [sub_nonneg]
-    apply mul_le_one₀ _ (by linarith) (by linarith)
-    linarith
+    exact (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
 
 lemma JENN_eq_triple_aux' (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1) :
     ∫⁻ (w : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (1 / (1 - (1 - x.1 * x.2) * w)) =
@@ -435,8 +430,7 @@ lemma JENN_eq_triple_aux' (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 
       · simp only [h, true_and] at hs
         apply div_nonneg (by norm_num)
         simp only [sub_nonneg]
-        apply mul_le_one₀ _ (by linarith) (by linarith)
-        linarith
+        exact (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
       · tauto
 
 lemma JENN_eq_triple_aux (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1) :
@@ -467,9 +461,9 @@ lemma JENN_eq_triple_aux (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0
     · simp only [Left.nonneg_neg_iff]
       apply Real.log_nonpos
       · apply mul_nonneg (by linarith) (by linarith)
-      · apply mul_le_one₀ (by linarith) (by linarith) (by linarith)
+      · exact (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
     · simp only [sub_nonneg]
-      apply mul_le_one₀ (by linarith) (by linarith) (by linarith)
+      exact (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
 
 lemma JENN_eq_triple (r s : ℕ) : JENN r s =
     ∫⁻ (x : ℝ × ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
@@ -787,16 +781,19 @@ lemma J_ENN_rr (r : ℕ) : JENN r r = ENNReal.ofReal
 lemma fun_of_J_nonneg (r s : ℕ) (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1) :
     0 ≤ -Real.log (x.1 * x.2) / (1 - x.1 * x.2) * x.1 ^ r * x.2 ^ s := by
   simp only [Set.mem_prod, Set.mem_Ioo] at hx
+  have hxy : x.1 * x.2 ≤ 1 :=
+    (mul_le_mul_of_nonneg_right hx.1.2.le hx.2.1.le).trans
+      (by simpa only [one_mul] using hx.2.2.le)
   apply mul_nonneg
   · apply mul_nonneg
     · rw [div_nonneg_iff]
       left
       constructor
       · simp only [Left.nonneg_neg_iff]
-        apply Real.log_nonpos <;> nlinarith
-      · nlinarith
-    · apply pow_nonneg (by linarith)
-  · apply pow_nonneg (by linarith)
+        exact Real.log_nonpos (mul_nonneg hx.1.1.le hx.2.1.le) hxy
+      · exact sub_nonneg.mpr hxy
+    · exact pow_nonneg hx.1.1.le r
+  · exact pow_nonneg hx.2.1.le s
 
 lemma integrableOn_J_rr (r : ℕ) : MeasureTheory.IntegrableOn
     (fun x ↦ -Real.log (x.1 * x.2) / (1 - x.1 * x.2) * x.1 ^ r * x.2 ^ r)
@@ -830,14 +827,19 @@ lemma integrableOn_J_rr (r : ℕ) : MeasureTheory.IntegrableOn
         rw [ENNReal.ofReal_eq_ofReal_iff]
         · congr 3
           · simp only [abs_eq_neg_self]
-            apply Real.log_nonpos <;> nlinarith
-          · simp only [abs_eq_self, sub_nonneg]; nlinarith
-          · simp only [abs_eq_self]; nlinarith
-          · simp only [abs_eq_self]; nlinarith
+            exact Real.log_nonpos (mul_nonneg hx.1.1.le hx.2.1.le)
+              ((mul_le_mul_of_nonneg_right hx.1.2.le hx.2.1.le).trans
+                (by simpa only [one_mul] using hx.2.2.le))
+          · simp only [abs_eq_self, sub_nonneg]
+            exact (mul_le_mul_of_nonneg_right hx.1.2.le hx.2.1.le).trans
+              (by simpa only [one_mul] using hx.2.2.le)
+          · simp only [abs_eq_self]; exact hx.1.1.le
+          · simp only [abs_eq_self]; exact hx.2.1.le
         · positivity
         · exact fun_of_J_nonneg r r x hx
       · simp only [hx, ↓reduceIte]
-    simp_all
+    rw [h1, h]
+    exact ENNReal.ofReal_lt_top
 
 theorem J_rr (r : ℕ) :
     J r r =
@@ -1018,14 +1020,19 @@ lemma integrableOn_J_rs' (r s : ℕ) (h : r > s) : MeasureTheory.IntegrableOn
         rw [ENNReal.ofReal_eq_ofReal_iff]
         · congr 3
           · simp only [abs_eq_neg_self]
-            apply Real.log_nonpos <;> nlinarith
-          · simp only [abs_eq_self, sub_nonneg]; nlinarith
-          · simp only [abs_eq_self]; nlinarith
-          · simp only [abs_eq_self]; nlinarith
+            exact Real.log_nonpos (mul_nonneg hx.1.1.le hx.2.1.le)
+              ((mul_le_mul_of_nonneg_right hx.1.2.le hx.2.1.le).trans
+                (by simpa only [one_mul] using hx.2.2.le))
+          · simp only [abs_eq_self, sub_nonneg]
+            exact (mul_le_mul_of_nonneg_right hx.1.2.le hx.2.1.le).trans
+              (by simpa only [one_mul] using hx.2.2.le)
+          · simp only [abs_eq_self]; exact hx.1.1.le
+          · simp only [abs_eq_self]; exact hx.2.1.le
         · positivity
         · exact fun_of_J_nonneg r s x hx
       · simp only [hx, ↓reduceIte]
-    simp_all
+    rw [h1, h₀]
+    exact ENNReal.ofReal_lt_top
 
 lemma J_rs' (r s : ℕ) (h : r > s) :
     J r s = (∑ k ∈ Finset.Ioc s r, 1 / (k : ℝ) ^ 2) / (r - s) := by
@@ -1109,7 +1116,9 @@ lemma integrableOn_J_rs (r s : ℕ) : MeasureTheory.IntegrableOn
           · simp only [hx, ↓reduceIte]
         have h₀ := J_ENN_rs s r h2
         rw [J_ENN_rs_symm s r] at h₀
-        simp_all
+        simp only [JENN] at h₀
+        rw [h1, h₀]
+        exact ENNReal.ofReal_lt_top
 
 lemma J_eq_toReal_J_ENN (r s : ℕ) : J r s = (JENN r s).toReal := by
   rw [J, JENN, MeasureTheory.integral_eq_lintegral_of_nonneg_ae]

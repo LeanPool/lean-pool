@@ -3,13 +3,11 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import Mathlib.Data.Opposite
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.MulOpposite
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import LeanPool.Monlib4.LinearAlgebra.LinearMapOp
+module
+
+public import Mathlib.Analysis.InnerProductSpace.MulOpposite
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import LeanPool.Monlib4.LinearAlgebra.LinearMapOp
 
 /-!
 
@@ -19,6 +17,8 @@ This file contains the construction of the basis of an opposite space; and the c
 opposite inner product space.
 
 -/
+
+@[expose] public section
 
 
 open Module
@@ -100,7 +100,7 @@ theorem MulOpposite.opLinearEquiv_adjoint {𝕜 A : Type*} [RCLike 𝕜] [Normed
   [InnerProductSpace 𝕜 A] [FiniteDimensional 𝕜 A] :
     LinearMap.adjoint (MulOpposite.opLinearEquiv 𝕜 (M:=A)).toLinearMap
       = (MulOpposite.opLinearEquiv 𝕜 (M:=A)).symm.toLinearMap := by
-  have : CompleteSpace A := FiniteDimensional.complete 𝕜 A
+  have : CompleteSpace A := FiniteDimensional.completeSpace 𝕜 A
   calc LinearMap.adjoint (MulOpposite.opLinearEquiv 𝕜 (M:=A)).toLinearMap
         = ContinuousLinearMap.adjoint
         (MulOpposite.opContinuousLinearEquiv 𝕜 (M:=A)).toContinuousLinearMap := rfl

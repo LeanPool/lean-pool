@@ -3,9 +3,10 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Basic
-import Mathlib.Data.List.Infix
+public import LeanPool.DomainTheory.Neighborhood.Basic
+import Mathlib.Tactic.Attr.Core
 
 /-!
 # Example 1.B (Scott 1981, PRG-19, §1) — binary sequences
@@ -51,6 +52,8 @@ list-prefix is decidable,
 so the trichotomy is choice-free.
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood.ExampleB
 
 open Domain.Neighborhood NeighborhoodSystem
@@ -66,7 +69,7 @@ def cone (σ : Str) : Set Str := {w | σ <+: w}
 
 /-- `ΛΣ* = Σ*`: the cone of the empty string is everything (Scott's `Δ`). -/
 theorem cone_nil : cone [] = Set.univ := by
-  ext w; simp [cone]
+  ext w; simp only [cone, List.nil_prefix, Set.ofPred_true, Set.mem_univ]
 
 /-- **Cones reverse the prefix order.** `σΣ* ⊆ τΣ*` iff `τ` is an initial segment
 of `σ`: a longer
@@ -146,7 +149,7 @@ theorem prepend_cone (σ ρ : Str) : prepend σ (cone ρ) = cone (σ ++ ρ) := b
   ext w
   simp only [mem_prepend, mem_cone]
   constructor
-  · simp_all
+  · simp_all only [forall_exists_index, List.prefix_append_right_inj, implies_true]
   · rintro ⟨t, ht⟩
     exact ⟨ρ ++ t, List.prefix_append ρ t, by rw [← ht, List.append_assoc]⟩
 
@@ -155,7 +158,7 @@ theorem prepend_univ (σ : Str) : prepend σ Set.univ = cone σ := by
   ext w
   simp only [mem_prepend, Set.mem_univ, true_and, mem_cone]
   constructor
-  · simp_all
+  · simp_all only [forall_exists_index, List.prefix_append, implies_true]
   · rintro ⟨t, ht⟩
     exact ⟨t, ht.symm⟩
 

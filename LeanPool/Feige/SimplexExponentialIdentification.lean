@@ -3,7 +3,11 @@ Copyright (c) 2026 Zhengqing Zhou and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengqing Zhou, GPT-5.6 Pro
 -/
-import LeanPool.Feige.SimplexExponentialLaw
+module
+
+public import LeanPool.Feige.SimplexExponentialLaw
+public import LeanPool.Feige.GeometryBridge
+public import LeanPool.Feige.NormalizedExponentialProbability
 import LeanPool.Feige.NNRealExponentialLaw
 
 /-!
@@ -13,6 +17,8 @@ This file records the deterministic normalization identity between the
 simplex statistic in (2.1) and the internal exponential representation, in
 the `NNReal` coordinate model used by `expProductMeasure`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ENNReal
 open Set MeasureTheory ProbabilityTheory
@@ -302,7 +308,7 @@ theorem measurable_nnrealNormalizedCoordinates :
     Measurable (nnrealNormalizedCoordinates :
       (Option (Fin n) → NNReal) → (Fin n → ℝ)) := by
   unfold nnrealNormalizedCoordinates
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact ((measurable_pi_apply (some i)).coe_nnreal_real).div
     measurable_nnrealExponentialTotal

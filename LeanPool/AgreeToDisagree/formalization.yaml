@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Aumann's Agreement Theorem
+  description: Formalizes Aumann's agreement theorem for information partitions and
+    a common-prior setting, together with a p-belief variant bounding posterior disagreement
+    by 2 * (1 - p).
+  authors:
+  - Ruiz Chen
+  - Ben Eltschig
+  - Ken Ono
+  - Jujian Zhang
+  license: MIT
+classification:
+  msc2020:
+  - 60A10
+  - 91A40
+sources:
+- title: 'We Can''t Agree to Disagree, Formally: Aumann''s Theorem and Assumption
+    Accounting in Lean'
+  id: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6837298
+  relationship: formalizes
+related_formalizations:
+- name: AxiomMath/AgreeToDisagree
+  id: https://github.com/AxiomMath/AgreeToDisagree
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AgreeToDisagree.agreeToDisagree
+  - declaration: AgreeToDisagree.agreeToDisagree_beliefs
+  - declaration: AgreeToDisagree.agreeToDisagree'
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

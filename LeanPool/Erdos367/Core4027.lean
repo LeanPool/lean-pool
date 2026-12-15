@@ -3,21 +3,20 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Ring.GrindInstances
-import Mathlib.Data.Nat.Factorization.Defs
-import Mathlib.Data.Nat.ModEq
+public import Mathlib.Data.Nat.Factorization.Defs
+public import Mathlib.Data.Nat.ModEq
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Aesop
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.Ring.RingNF
 
 /-! ## Definitions -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -72,7 +71,7 @@ theorem rFullPart_factorization (r M : ℕ) (q : ℕ) :
     (rFullPart r M).factorization q
       = if r ≤ M.factorization q then M.factorization q else 0 := by
   unfold rFullPart
-  rw [Nat.prod_pow_factorization_eq_self]
+  rw [Nat.factorization_prod_pow_eq_self]
   · rw [Finsupp.filter_apply]
   · simp_all
 
@@ -81,14 +80,15 @@ If `d ^ 3 ∣ M` (and `M > 0`), then `d ^ 3 ∣ rFullPart 3 M`.
 -/
 theorem pow_dvd_rFullPart (M d : ℕ) (hM : 0 < M) (hd : d ^ 3 ∣ M) :
     d ^ 3 ∣ rFullPart 3 M := by
-  rw [ ← Nat.factorization_le_iff_dvd ] at *;
-  · intro q; by_cases hq : Nat.Prime q <;> simp_all +decide ;
-    have := hd q; simp_all +decide [ rFullPart_factorization ] ;
-    grind;
-  · aesop;
-  · positivity;
-  · aesop;
-  · exact rFullPart_ne_zero 3 M
+  have hd0 : d ^ 3 ≠ 0 := fun h => hM.ne' (Nat.eq_zero_of_zero_dvd (h ▸ hd))
+  rw [← Nat.factorization_le_iff_dvd hd0 hM.ne'] at hd
+  rw [← Nat.factorization_le_iff_dvd hd0 (rFullPart_ne_zero 3 M), Finsupp.le_def]
+  intro q
+  have hq := Finsupp.le_def.mp hd q
+  rw [rFullPart_factorization]
+  rw [Nat.factorization_pow] at hq ⊢
+  simp only [Finsupp.smul_apply, smul_eq_mul] at hq ⊢
+  split_ifs with h <;> omega
 
 /-! ## The key algebraic identity -/
 
@@ -280,8 +280,8 @@ theorem Ctil_coprime_s : Nat.Coprime (Cpoly t / 9) s := by
   have hCtil_dvd : Ctil ∣ Cpoly t := by
     exact Nat.div_dvd_of_dvd <| L3a _ _ t hcong ht
   have hCtil_not_dvd : ¬ s ∣ Ctil := by
-    have := hCt s t₀ t hC ht; ( contrapose! this; );
-    exact dvd_trans this hCtil_dvd
+    intro h
+    exact hCt s t₀ t hC ht (dvd_trans h hCtil_dvd)
   have hCtil_coprime : Nat.Coprime s Ctil := by
     exact hs.coprime_iff_not_dvd.mpr hCtil_not_dvd
   exact hCtil_coprime.symm

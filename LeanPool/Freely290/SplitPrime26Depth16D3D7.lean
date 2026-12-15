@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+
+module
+
+public import LeanPool.Freely290.SplitPrimePeriodicDepth
+public import LeanPool.Freely290.Candidate26OrdinaryD3
+public import LeanPool.Freely290.Candidate26OrdinaryD7
+
+/-! # Split prime 26 depth 16 d3 d7
+
+Integer data and soundness lemmas for the quadratic-form representation checks.
+-/
+
+
+@[expose] public section
+namespace Freely290
+
+/-- The split prime 26 depth 16 d 3 d 7 data used in the quadratic-form certificates. -/
+def splitPrime26Depth16D3D7 : PeriodicTernaryRepresentation candidate26FullSeedMatrix :=
+  splitPrimePeriodicUnion
+    (splitPrimePeriodicDepth splitPrimeOneOneTwoSixteen 17 3 48 (by decide) (by decide)
+      (by decide) [0, 1] candidate26OrdinaryD3_represents)
+    (splitPrimePeriodicDepth splitPrimeOneOneTwoSixteen 17 7 112 (by decide) (by decide)
+      (by decide) [0, 3, 5, 6] candidate26OrdinaryD7_represents)
+    336 (by decide) (by decide) (by decide)
+
+end Freely290

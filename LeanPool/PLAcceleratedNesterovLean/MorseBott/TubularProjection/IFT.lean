@@ -3,9 +3,10 @@ Copyright (c) 2026 M1ngXU. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Max Obreiter, Tobias Steinbrecher, Robert Foerster
 -/
+module
 
-import LeanPool.PLAcceleratedNesterovLean.MorseBott.TubularProjection.Defs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import LeanPool.PLAcceleratedNesterovLean.MorseBott.TubularProjection.Defs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -15,6 +16,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 IFT-based proof that the nearest-point projection is C¹ at every point of
 the submanifold S.
 -/
+
+@[expose] public section
 
 open Filter Topology Metric NNReal
 
@@ -82,14 +85,7 @@ private lemma contDiff_adjoint
     [NormedAddCommGroup F₂] [InnerProductSpace ℝ F₂] [FiniteDimensional ℝ F₂] :
     ContDiff ℝ n
       (ContinuousLinearMap.adjoint : (F₁ →L[ℝ] F₂) → (F₂ →L[ℝ] F₁)) :=
-  IsBoundedLinearMap.contDiff {
-    map_add := fun A B => by
-      simp_all
-    map_smul := fun c A => by
-      simp_all
-    bound := ⟨1, one_pos, fun A => by
-      simp_all⟩
-  }
+  (ContinuousLinearMap.adjoint : (F₁ →L[ℝ] F₂) ≃ₗᵢ[ℝ] (F₂ →L[ℝ] F₁)).contDiff
 
 lemma optimalityEqn_contDiff
     {V : Submodule ℝ E} {φ : V → V.orthogonal}
@@ -155,12 +151,7 @@ lemma optimalityEqn_partial_v_eq_neg_id
       have hιV_hfd : HasFDerivAt (fun v : V => (v : E)) (ιV : V →L[ℝ] E) 0 := by
         simpa [ιV] using ιV.hasFDerivAt
       convert hιV_hfd.add h_φE using 1
-      · rfl
-      · rfl
-      · rfl
-      · funext v
-        rfl
-      · simp_all
+      rw [add_zero]
     exact h_vE.neg.congr_of_eventuallyEq (Filter.Eventually.of_forall fun v => by
       change (0 : E) - (v : E) - (φ v : E) = -((v : E) + (φ v : E)); abel)
   have hterm1 : HasFDerivAt

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Regular tree and couple asymptotics in wave turbulence
+  description: Formalizes the corrected single-layer asymptotics for regular tree
+    and couple kernels in Deng and Hani's long-time wave turbulence argument. The
+    result covers square tori in dimension d ≥ 3 for 0 < γ < 1. It assumes a Schwartz-class
+    wave kinetic solution with pointwise nonnegative initial data and a real C^{40d}
+    input remainder satisfying the prescribed weighted derivative bound. It controls
+    the approximation errors and the norms of the dominant factors. At zero input
+    remainder in the current layer, summing the dominant couple approximations recovers
+    the corresponding wave kinetic Taylor term.
+  authors:
+  - Scott Armstrong
+  - Ahmed Bou-Rabee
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35Q55
+  - 35Q20
+  - 82C40
+sources:
+- title: Long time justification of wave turbulence theory
+  id: https://arxiv.org/abs/2311.10082v2
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/WaveTurbulence-dev
+  id: https://github.com/scottnarmstrong/WaveTurbulence-dev
+  relationship: adapts
+  note: 'Source revision recorded on import: 139ea3aa8612a59f3c271c78966aeea237bdc06b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WaveTurbulence.regularAsymptotics
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

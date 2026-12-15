@@ -1,0 +1,23 @@
+/-
+Copyright (c) 2026 Elliot Glazer and contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Elliot Glazer and contributors
+-/
+-- Modified for Lean Pool.
+
+module
+
+public import LeanPool.TernaryGoldbachCompletion.GoldbachBand05Shard38.Part00
+public import LeanPool.TernaryGoldbachCompletion.GoldbachBand05Shard38.Part01
+
+/-! # Binary Goldbach on the combined interval -/
+
+@[expose] public section
+
+namespace SmallGoldbach.GoldbachBand05
+
+/-- The adjoining certificate blocks cover the indicated interval. -/
+theorem shard38 : Covered 66505663490 67042534402 :=
+  SmallGoldbach.join (shard38Part0) (shard38Part1)
+
+end SmallGoldbach.GoldbachBand05

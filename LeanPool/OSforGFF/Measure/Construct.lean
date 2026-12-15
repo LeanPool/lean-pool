@@ -3,14 +3,17 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
+public import LeanPool.OSforGFF.Schwinger.Defs
+public import LeanPool.OSforGFF.Measure.Minlos
+public import LeanPool.OSforGFF.Covariance.RealForm
+public import LeanPool.OSforGFF.Measure.MinlosAnalytic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+import LeanPool.OSforGFF.Measure.NuclearSpace
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.Probability.Distributions.Gaussian.Fernique
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Schwinger.Defs
-import LeanPool.OSforGFF.Measure.Minlos
-import LeanPool.OSforGFF.Covariance.RealForm
-import LeanPool.OSforGFF.Measure.MinlosAnalytic
 
 /-!
 # GFF Measure Construction via Minlos Theorem
@@ -34,6 +37,8 @@ then using Mathlib's `memLp_id_gaussianReal`.
 - `constructGaussianMeasureMinlosFree`: the GFF measure for mass m > 0
 -/
 
+@[expose] public section
+
 open MeasureTheory Complex QFT ProbabilityTheory
 open TopologicalSpace SchwartzMap
 
@@ -45,11 +50,11 @@ No axioms declared here. Transitively uses `schwartzIsHilbertNuclear, schwartzSe
 
 noncomputable section
 
-private lemma distributionPairingCLM_measurable (φ : TestFunction) :
+private lemma distributionPairingCLM_measurable (φ : OSforGFF.TestFunction) :
     Measurable (distributionPairingCLM φ) :=
   WeakDual.eval_measurable φ
 
-private lemma freeCovarianceFormR_neg_neg (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+private lemma freeCovarianceFormR_neg_neg (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     freeCovarianceFormR m (-f) (-f) = freeCovarianceFormR m f f := by
   rw [show -f = (-1 : ℝ) • f from (neg_one_smul ℝ f).symm,
     freeCovarianceFormR_smul_left, freeCovarianceFormR_smul_right]
@@ -73,7 +78,7 @@ structure CovarianceFunction where
 
 /-- A measure is centered (has zero mean) -/
 def isCenteredGJ (dμ_config : ProbabilityMeasure FieldConfiguration) : Prop :=
-  ∀ (f : TestFunction), GJMean dμ_config f = 0
+  ∀ (f : OSforGFF.TestFunction), GJMean dμ_config f = 0
 
 /-- A measure is Gaussian if its generating functional has the Gaussian form.
     For a centered Gaussian measure, Z[J] = exp(-½⟨J, CJ⟩) where C is the covariance.
@@ -87,14 +92,15 @@ def isGaussianGJ (dμ_config : ProbabilityMeasure FieldConfiguration) : Prop :=
 /-! ## Construction via Minlos Theorem -/
 
 /-- Hilbert-nuclear structure for real test functions, from `schwartzIsHilbertNuclear`. -/
-instance instIsHilbertNuclearTestFunction : IsHilbertNuclear TestFunction :=
+instance instIsHilbertNuclearTestFunction : IsHilbertNuclear OSforGFF.TestFunction :=
   schwartzIsHilbertNuclear
 
 /-- Separability of real test functions, from `schwartzSeparableSpace`. -/
-instance instSeparableSpaceTestFunction : SeparableSpace TestFunction := schwartzSeparableSpace
+instance instSeparableSpaceTestFunction : SeparableSpace OSforGFF.TestFunction :=
+  schwartzSeparableSpace
 
 /-- Nonemptiness of real test functions (the zero function). -/
-instance instNonemptyTestFunction : Nonempty TestFunction := ⟨0⟩
+instance instNonemptyTestFunction : Nonempty OSforGFF.TestFunction := ⟨0⟩
 
 /-- Specialized Minlos construction for the free field using the square-root propagator
 embedding. -/
@@ -109,19 +115,19 @@ noncomputable def constructGaussianMeasureMinlosFree (m : ℝ) [Fact (0 < m)] :
   have ex3 := Classical.choose_spec ex2
   letI hInner : InnerProductSpace ℝ H := Classical.choose ex3
   have ex4 := Classical.choose_spec ex3
-  let T : TestFunction →ₗ[ℝ] H := Classical.choose ex4
-  have h_eq : ∀ f : TestFunction,
+  let T : OSforGFF.TestFunction →ₗ[ℝ] H := Classical.choose ex4
+  have h_eq : ∀ f : OSforGFF.TestFunction,
       freeCovarianceFormR m f f = ‖T f‖^2 :=
     Classical.choose_spec ex4
   -- Continuity, symmetry, and normalization
   have h_cont := freeCovarianceFormR_continuous m
   have h_symm : ∀ f, freeCovarianceFormR m (-f) (-f) = freeCovarianceFormR m f f :=
-    freeCovarianceFormR_neg_neg m
+    private_decl% (freeCovarianceFormR_neg_neg m)
   have h_zero : freeCovarianceFormR m (0) (0) = 0 := by simp [freeCovarianceFormR]
   -- Use Minlos: directly obtain a ProbabilityMeasure with the Gaussian characteristic functional
   have h_minlos :=
     gaussian_measure_characteristic_functional
-      (E := TestFunction) (H := H) T (freeCovarianceFormR m)
+      (E := OSforGFF.TestFunction) (H := H) T (freeCovarianceFormR m)
       (by intro f; simpa using h_eq f)
       h_symm h_zero h_cont
   exact Classical.choose h_minlos
@@ -138,7 +144,7 @@ noncomputable def gaussianFreeFieldFree (m : ℝ) [Fact (0 < m)] :
     functional equals the Gaussian form with the real covariance.
 -/
 theorem gff_real_characteristic (m : ℝ) [Fact (0 < m)] :
-  ∀ f : TestFunction,
+  ∀ f : OSforGFF.TestFunction,
     GJGeneratingFunctional (gaussianFreeFieldFree m) f =
       Complex.exp (-(1/2 : ℂ) * (freeCovarianceFormR m f f : ℝ)) := by
   classical
@@ -150,17 +156,17 @@ theorem gff_real_characteristic (m : ℝ) [Fact (0 < m)] :
   have ex3 := Classical.choose_spec ex2
   let hInner : InnerProductSpace ℝ H := Classical.choose ex3
   have ex4 := Classical.choose_spec ex3
-  let T : TestFunction →ₗ[ℝ] H := Classical.choose ex4
-  have h_eq : ∀ f : TestFunction,
+  let T : OSforGFF.TestFunction →ₗ[ℝ] H := Classical.choose ex4
+  have h_eq : ∀ f : OSforGFF.TestFunction,
       freeCovarianceFormR m f f = ‖T f‖^2 :=
     Classical.choose_spec ex4
   have h_cont := freeCovarianceFormR_continuous m
   have h_symm : ∀ f, freeCovarianceFormR m (-f) (-f) = freeCovarianceFormR m f f :=
-    freeCovarianceFormR_neg_neg m
+    private_decl% (freeCovarianceFormR_neg_neg m)
   have h_zero : freeCovarianceFormR m (0) (0) = 0 := by simp [freeCovarianceFormR]
   have h_minlos :=
     gaussian_measure_characteristic_functional
-      (E := TestFunction) (H := H) T (freeCovarianceFormR m)
+      (E := OSforGFF.TestFunction) (H := H) T (freeCovarianceFormR m)
       (by intro f; simpa using h_eq f)
       h_symm h_zero h_cont
   -- Unfold the definition of our chosen ProbabilityMeasure to reuse the spec
@@ -196,7 +202,7 @@ private lemma charFun_implies_gaussian
     equals the generating functional at a scaled test function.
 -/
 private lemma charFun_eq_GJGeneratingFunctional
-  (μ : ProbabilityMeasure FieldConfiguration) (φ : TestFunction) (t : ℝ)
+  (μ : ProbabilityMeasure FieldConfiguration) (φ : OSforGFF.TestFunction) (t : ℝ)
    :
   charFun (μ.toMeasure.map (distributionPairingCLM φ)) t =
     GJGeneratingFunctional μ (t • φ) := by
@@ -218,12 +224,13 @@ private lemma charFun_eq_GJGeneratingFunctional
     the characteristic function of a centered Gaussian with variance `freeCovarianceFormR m φ φ`.
 -/
 private lemma gff_pushforward_charFun
-  (m : ℝ) [Fact (0 < m)] (φ : TestFunction) (t : ℝ) :
+  (m : ℝ) [Fact (0 < m)] (φ : OSforGFF.TestFunction) (t : ℝ) :
   charFun ((gaussianFreeFieldFree m).toMeasure.map (distributionPairingCLM φ)) t =
     Complex.exp (-(1/2 : ℂ) * t^2 * (freeCovarianceFormR m φ φ : ℝ)) := by
   have : IsProbabilityMeasure
       ((gaussianFreeFieldFree m).toMeasure.map (distributionPairingCLM φ)) :=
-    Measure.isProbabilityMeasure_map ((distributionPairingCLM_measurable φ).aemeasurable)
+    (Measure.isProbabilityMeasure_map_iff
+      ((distributionPairingCLM_measurable φ).aemeasurable)).mpr inferInstance
   rw [charFun_eq_GJGeneratingFunctional]
   have h_char := gff_real_characteristic m (t • φ)
   rw [h_char]
@@ -236,12 +243,13 @@ private lemma gff_pushforward_charFun
     Proven via characteristic functions and Lévy's uniqueness theorem.
 -/
 theorem gff_pairing_is_gaussian
-  (m : ℝ) [Fact (0 < m)] (φ : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (φ : OSforGFF.TestFunction) :
   (gaussianFreeFieldFree m).toMeasure.map (distributionPairingCLM φ)
     = gaussianReal 0 (freeCovarianceFormR m φ φ).toNNReal := by
   have : IsProbabilityMeasure
       ((gaussianFreeFieldFree m).toMeasure.map (distributionPairingCLM φ)) :=
-    Measure.isProbabilityMeasure_map ((distributionPairingCLM_measurable φ).aemeasurable)
+    (Measure.isProbabilityMeasure_map_iff
+      ((distributionPairingCLM_measurable φ).aemeasurable)).mpr inferInstance
   apply charFun_implies_gaussian
   intro t
   rw [gff_pushforward_charFun]
@@ -261,7 +269,7 @@ theorem gff_pairing_is_gaussian
     Proven via the characteristic function bridge.
 -/
 theorem gaussianFreeField_pairing_memLp
-  (m : ℝ) [Fact (0 < m)] (φ : TestFunction) (p : ENNReal) (hp : p ≠ ⊤) :
+  (m : ℝ) [Fact (0 < m)] (φ : OSforGFF.TestFunction) (p : ENNReal) (hp : p ≠ ⊤) :
   MemLp (distributionPairingCLM φ) p (gaussianFreeFieldFree m).toMeasure := by
   -- The pushforward measure is a 1D Gaussian
   have h_gauss := gff_pairing_is_gaussian m φ
@@ -280,7 +288,7 @@ theorem gaussianFreeField_pairing_memLp
     and Gaussian measures have finite moments of all orders.
 -/
 lemma gff_pairing_square_integrable
-  (m : ℝ) [Fact (0 < m)] (φ : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (φ : OSforGFF.TestFunction) :
   Integrable (fun ω => (distributionPairingCLM φ ω)^2) (gaussianFreeFieldFree m).toMeasure := by
   -- The pushforward measure is Gaussian
   have h_gauss := gff_pairing_is_gaussian m φ
@@ -300,7 +308,7 @@ lemma gff_pairing_square_integrable
     equal to the covariance form, and for centered Gaussians, variance = second moment.
 -/
 lemma gff_second_moment_eq_covariance
-  (m : ℝ) [Fact (0 < m)] (φ : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (φ : OSforGFF.TestFunction) :
   ∫ ω, (distributionPairingCLM φ ω)^2 ∂(gaussianFreeFieldFree m).toMeasure =
     freeCovarianceFormR m φ φ := by
   -- The pushforward is a Gaussian measure
@@ -318,7 +326,8 @@ lemma gff_second_moment_eq_covariance
         have h_mean : (gaussianReal 0 (freeCovarianceFormR m φ φ).toNNReal)[fun x => x] = 0 := by
           simp [integral_id_gaussianReal]
         exact variance_of_integral_eq_zero (by fun_prop) h_mean
-      simp_all
+      simp_all only [distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
+        AddHom.coe_mk, variance_fun_id_gaussianReal, Real.coe_toNNReal']
     _ = freeCovarianceFormR m φ φ := by
       simp [Real.coe_toNNReal', freeCovarianceFormR_pos]
 
@@ -327,7 +336,8 @@ lemma gff_second_moment_eq_covariance
 -/
 lemma freeCovarianceFormR_gaussian_cf_pd (m : ℝ) [Fact (0 < m)] :
     IsPositiveDefinite
-      (fun f : TestFunction => Complex.exp (-(1/2 : ℂ) * (freeCovarianceFormR m f f : ℂ))) := by
+      (fun f : OSforGFF.TestFunction =>
+        Complex.exp (-(1/2 : ℂ) * (freeCovarianceFormR m f f : ℂ))) := by
   have ex1 := sqrtPropagatorEmbedding m
   let H : Type := Classical.choose ex1
   have ex2 := Classical.choose_spec ex1
@@ -335,12 +345,12 @@ lemma freeCovarianceFormR_gaussian_cf_pd (m : ℝ) [Fact (0 < m)] :
   have ex3 := Classical.choose_spec ex2
   let hInner : InnerProductSpace ℝ H := Classical.choose ex3
   have ex4 := Classical.choose_spec ex3
-  let T : TestFunction →ₗ[ℝ] H := Classical.choose ex4
-  have h_eq : ∀ f : TestFunction,
+  let T : OSforGFF.TestFunction →ₗ[ℝ] H := Classical.choose ex4
+  have h_eq : ∀ f : OSforGFF.TestFunction,
       freeCovarianceFormR m f f = ‖T f‖^2 :=
     Classical.choose_spec ex4
   have h_symm : ∀ f, freeCovarianceFormR m (-f) (-f) = freeCovarianceFormR m f f :=
-    freeCovarianceFormR_neg_neg m
+    private_decl% (freeCovarianceFormR_neg_neg m)
   exact gaussian_positive_definite_bochner T (freeCovarianceFormR m) h_eq h_symm
 
 /-- The free covariance form as a MinlosAnalytic.CovarianceForm structure. -/
@@ -367,7 +377,7 @@ theorem gaussianFreeField_free_centered (m : ℝ) [Fact (0 < m)] :
   intro φ
   unfold GJMean
   -- Step 1: Get the real CF hypothesis from gff_real_characteristic
-  have h_realCF : ∀ f : TestFunction,
+  have h_realCF : ∀ f : OSforGFF.TestFunction,
       ∫ ω, Complex.exp (Complex.I * (ω f)) ∂(gaussianFreeFieldFree m).toMeasure
         = Complex.exp (-(1/2 : ℂ) * ((freeCovarianceForm m).Q f f)) := by
     intro f
@@ -385,6 +395,7 @@ theorem gaussianFreeField_free_centered (m : ℝ) [Fact (0 < m)] :
   -- Step 3: Apply moment_zero_from_realCF to get ∫ (ω φ : ℂ) = 0
   have h_complex_zero : ∫ ω, (ω φ : ℂ) ∂(gaussianFreeFieldFree m).toMeasure = 0 :=
     MinlosAnalytic.moment_zero_from_realCF
+      inferInstance inferInstance inferInstance inferInstance inferInstance
       (freeCovarianceForm m) (gaussianFreeFieldFree m) h_realCF φ hInt
   -- Step 4: Convert from complex to real integral via integral_ofReal
   rw [show (∫ ω, (ω φ : ℂ) ∂(gaussianFreeFieldFree m).toMeasure) =
@@ -399,7 +410,7 @@ This follows from `gff_pairing_is_gaussian` which shows the pushforward is a 1D 
 combined with Mathlib's `IsGaussian.exists_integrable_exp_sq` (Fernique's theorem).
 -/
 theorem gaussianFreeField_pairing_expSq_integrable
-  (m : ℝ) [Fact (0 < m)] (φ : TestFunction) :
+  (m : ℝ) [Fact (0 < m)] (φ : OSforGFF.TestFunction) :
   ∃ α : ℝ, 0 < α ∧
     Integrable
       (fun ω =>
@@ -422,14 +433,15 @@ theorem gaussianFreeField_pairing_expSq_integrable
   -- Convert ‖x‖² to x² for ℝ (they are equal for real numbers)
   convert hC_int using 2
   -- Goal: exp (C * y²) = exp (C * ‖y‖²) where y : ℝ
-  simp_all
+  simp_all only [distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
+    AddHom.coe_mk, Real.norm_eq_abs, sq_abs, Function.comp_apply]
 
 /-- For real test functions, the square of the Gaussian pairing is integrable under the
     free Gaussian Free Field measure. This is the diagonal (f = g) case needed for
     establishing two-point integrability.
 -/
 lemma gaussian_pairing_square_integrable_real
-    (m : ℝ) [Fact (0 < m)] (φ : TestFunction) :
+    (m : ℝ) [Fact (0 < m)] (φ : OSforGFF.TestFunction) :
   Integrable (fun ω => (distributionPairing ω φ) ^ 2)
     (gaussianFreeFieldFree m).toMeasure := by
   -- Invoke the Fernique-type result giving Lᵖ moments for the pairing

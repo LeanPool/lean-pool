@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Moment limits for the critical two-dimensional Gaussian polymer
+  description: Proves convergence of the first four joint moments of compact endpoint
+    pairings for the period-two planar Gaussian directed polymer, at fixed times and
+    along converging time intervals. The limit is the delta-Bose moment integral with
+    the critical parameter shifted by the Euler–Mascheroni constant. The proofs include
+    limits of individual collision diagrams, geometric domination of their sums, and
+    vanishing of the non-pair remainder. The model and test class are those used in
+    the Gaussian moment step of the critical 2D stochastic heat flow construction.
+  authors:
+  - Scott Armstrong
+  - Ahmed Bou-Rabee
+  - Tuomo Kuusi
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60H17
+  - 60F17
+  - 82D60
+sources:
+- title: The Critical 2D KPZ Process
+  id: https://arxiv.org/abs/2610.31614v1
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/Critical2DKPZ
+  id: https://github.com/scottnarmstrong/Critical2DKPZ
+  relationship: adapts
+  note: 'Source revision recorded on import: f1c98dacb2a83737096bd976019dfa2c5986ee5a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Critical2DKPZ.SHF.Moments.criticalPolymerMomentLimit
+  - declaration: Critical2DKPZ.SHF.Moments.criticalPolymerMovingMomentLimit
+  - declaration: Critical2DKPZ.SHF.Moments.criticalPolymerWordLimits
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

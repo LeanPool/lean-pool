@@ -1,0 +1,183 @@
+slug: lattice-dirac-derivation
+title: Free linearized Dirac sector from a reciprocal C19 lattice action
+summary: >-
+  Machine-checks a single proof chain from a declared reciprocal two-field
+  action on directed C19 cubic geometry to a free linearized Dirac sector. The
+  current sixth-power-plus-chi-spring action is a nonlinear extension of the
+  retained quartic reference action; their proved equality is restricted to
+  the selected uniform-vacuum transverse family. The chain derives the
+  action's first variation, proves the simultaneous two-profile Hessian,
+  constructs a lossless four-component readout and cubical Clifford
+  factorization, and proves the covariant free Dirac residual with explicit
+  finite-lattice and centered-time remainders.
+  Downstream results cover scoped Lorentz, spin-one-half, spectral,
+  free-spinor, bilinear, helicity, Gordon, and propagator identities. The
+  real cube has a quaternion commutant and a sphere of compatible complex
+  structures with equivalent free evolution. The endpoint remains a free
+  linearized mode with no claim of an interacting or localized electron.
+branch: mathematical physics
+entry_module: LeanPool.LatticeDiracDerivation
+authors:
+- G. D. Partin
+source:
+  title: Lean LFM-to-Dirac Derivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanDiracDerivation/tree/6d625e07be36489b870455d68f3496227b8eb442
+  github_repo: gpartin/LeanDiracDerivation
+  commit: 6d625e07be36489b870455d68f3496227b8eb442
+license: MIT
+status: verified
+provenance: mix
+provenance_evidence: >-
+  G. D. Partin directed the mathematical development and reviewed the proofs;
+  AI agents assisted with Lean implementation, refactoring, documentation,
+  and verification. The real-cube extension was implemented by an AI agent
+  under the author’s direction.
+main_declarations:
+- LeanDirac.complete_dirac_derivation
+- LeanDirac.substrate_action_mode_to_free_dirac
+- LeanDirac.substrate_action
+- LeanDirac.substrate_action_variation
+- LeanDirac.substrate_transverse_action_compatibility
+- LeanDirac.periodic_modal_action_hessian
+- LeanDirac.cubical_vector_bivector_isometry
+- LeanDirac.kinetic_metric_classification
+- LeanDirac.equal_inherited_metric_forces_B_one
+- LeanDirac.reference_radial_response
+- LeanDirac.cubical_flavor_classification
+- LeanDirac.lorentz_spin_half_from_native_action
+- LeanDirac.complete_covariant_observables
+- LeanDirac.covariant_observable_fierz_completeness
+- LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half
+- LeanDirac.free_fermion_no_global_exact_local_oriented_root
+- LeanDirac.free_fermion_absolute_energy_scale_not_selected
+- LeanDirac.realCube_spin_half
+- LeanDirac.realCube_dirac_trajectory_iff
+- LeanDirac.cube_commutant_classification
+- LeanDirac.cube_complex_sphere
+- LeanDirac.cube_two_generators
+- LeanDirac.cube_sphere_trajectory
+- LeanDirac.cube_no_preferred_unit
+- LeanDirac.cube_oriented_entry
+main_results:
+- declaration: LeanDirac.complete_dirac_derivation
+  informal: >-
+    Packages the production chain from the substrate action and its derived
+    first variation through the exact transverse restriction, free Dirac
+    result, and scoped free-particle consequences.
+- declaration: LeanDirac.substrate_action_mode_to_free_dirac
+  informal: >-
+    For bounded finite-periodic momenta, connects the substrate-action tangent
+    directly to a vanishing covariant free Dirac residual while retaining the
+    explicit finite-C19 spatial remainder bound.
+- declaration: LeanDirac.substrate_action
+  informal: >-
+    Certifies chi0 = 19, kappa = 19, equal relative kinetic weight B = 1, the
+    normalized sixth-power-plus-chi-spring C19 action, and nonnegativity of
+    its Hamiltonian.
+- declaration: LeanDirac.substrate_action_variation
+  informal: >-
+    Derives directional first variations for every local, area, and chi-spring
+    potential contribution used by the substrate action.
+- declaration: LeanDirac.substrate_transverse_action_compatibility
+  informal: >-
+    Proves that the substrate action and first variation restrict exactly to
+    the audited equal-metric tangent on the selected uniform-vacuum transverse
+    family and finite-periodic tangent quotient; it does not equate the full
+    nonlinear radial dynamics of the current and reference actions.
+- declaration: LeanDirac.periodic_modal_action_hessian
+  informal: >-
+    Proves the finite-periodic action Hessian with both transverse Fourier
+    profiles present simultaneously and derives the selected channel's force.
+- declaration: LeanDirac.cubical_vector_bivector_isometry
+  informal: >-
+    Proves that the cubical vector-to-bivector map is invertible and
+    norm-preserving and records the native antisymmetric product in those
+    coordinates.
+- declaration: LeanDirac.kinetic_metric_classification
+  informal: >-
+    Classifies the common inherited and C19-weighted kinetic metrics and proves
+    that a common cubical turn alone preserves every relative weight.
+- declaration: LeanDirac.equal_inherited_metric_forces_B_one
+  informal: >-
+    Proves that a common inherited Euclidean metric for the cubical vector and
+    bivector sectors uniquely forces the relative kinetic weight B = 1.
+- declaration: LeanDirac.reference_radial_response
+  informal: >-
+    Preserves the three ordered candidate squared responses 38/63, 38, and 722
+    for the retained quartic reference action, without attributing them to the
+    current sixth-power radial law.
+- declaration: LeanDirac.cubical_flavor_classification
+  informal: >-
+    Classifies the two exhaustive rank-four cubical copies and proves their
+    projections, exact embeddings, and zero-only intersection.
+- declaration: LeanDirac.lorentz_spin_half_from_native_action
+  informal: >-
+    Packages the cubical Lorentz algebra, finite transformations, double-cover
+    sign, spin-one-half spectrum, and scoped Pauli--Lubanski statements derived
+    downstream of the native free-sector construction.
+- declaration: LeanDirac.complete_covariant_observables
+  informal: >-
+    Assembles the covariant free-spinor, residue, generated-transformation,
+    bilinear, Clifford-completeness, and moving-spin certificates.
+- declaration: LeanDirac.covariant_observable_fierz_completeness
+  informal: >-
+    Proves the componentwise sixteen-channel Clifford/Fierz completeness
+    identity with its finite-count normalizations.
+- declaration: LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half
+  informal: >-
+    On the stated mass shell, proves that the inherited Pauli--Lubanski square
+    acts as minus three quarters of the mass squared.
+- declaration: LeanDirac.free_fermion_no_global_exact_local_oriented_root
+  informal: >-
+    Exhibits a Brillouin-zone obstruction to relabeling the continuum-oriented
+    Clifford factor as an exact global local root of the finite C19 symbol.
+- declaration: LeanDirac.free_fermion_absolute_energy_scale_not_selected
+  informal: >-
+    Proves that the dimensionless native mass does not by itself select a
+    physical energy conversion factor.
+- declaration: LeanDirac.realCube_spin_half
+  informal: >-
+    The nonzero scale satisfying the oriented real rotation bracket is
+    uniquely one half.
+- declaration: LeanDirac.realCube_dirac_trajectory_iff
+  informal: >-
+    The real eight-corner evolution and free Dirac spinor evolution correspond
+    in both directions, including the time derivative at any given instant.
+- declaration: LeanDirac.cube_commutant_classification
+  informal: >-
+    Every real-linear map commuting with parity and all three signed flips has
+    unique quaternion coordinates, and every such quaternion acts compatibly.
+- declaration: LeanDirac.cube_complex_sphere
+  informal: >-
+    The compatible real maps squaring to minus the identity correspond exactly
+    to the unit sphere of purely imaginary quaternions.
+- declaration: LeanDirac.cube_two_generators
+  informal: >-
+    Every real cube has a unique expansion with two quaternion coefficients on
+    the corner impulses at zero and one.
+- declaration: LeanDirac.cube_sphere_trajectory
+  informal: >-
+    For each fixed compatible imaginary unit a single orthogonal frame carries
+    all free modes to the standard Dirac equation, including derivative
+    existence at each time in both directions.
+- declaration: LeanDirac.cube_no_preferred_unit
+  informal: >-
+    No compatible imaginary unit commutes with both distinguished signed
+    double flips.
+- declaration: LeanDirac.cube_oriented_entry
+  informal: >-
+    Within the sphere, fixing one oriented matrix entry to minus one selects
+    the signed yz flip. This condition is extra data.
+tags:
+- mathematical-physics
+- dirac-operator
+- clifford-algebra
+- lattice
+- fourier-analysis
+msc:
+- 81Q05
+- 15A66
+- 65M06
+- 81R20

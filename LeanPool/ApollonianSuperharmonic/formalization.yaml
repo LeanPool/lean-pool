@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Apollonian classification of integer superharmonic matrices
+  description: Characterizes quadratic growths of integer-valued functions on the
+    square lattice with discrete Laplacian at most one by the downsets of matrices
+    associated to circles in the Apollonian band packing, together with nonpositive-trace
+    matrices. Constructs maximal periodic odometers and rotationally symmetric lattice
+    tilings, and identifies the tiling and integrality lattices.
+  authors:
+  - Wesley Pegden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 31C20
+  - 52C15
+  - 60G50
+sources:
+- title: The Apollonian structure of integer superharmonic matrices
+  id: https://arxiv.org/abs/1309.3267
+  relationship: formalizes
+related_formalizations:
+- name: wpegden/superharmonic
+  id: https://github.com/wpegden/superharmonic
+  relationship: adapts
+  note: 'Source revision recorded on import: 45094b210503f117502dec51caf737e96da221f8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ApollonianSuperharmonic.IntegerSuperharmonicCharacterization
+  - declaration: ApollonianSuperharmonic.BandOdometerTheorem
+  - declaration: ApollonianSuperharmonic.IntegralityTiling
+  - declaration: ApollonianSuperharmonic.LambdaTiling
+  - declaration: ApollonianSuperharmonic.BandLatticeEquality
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

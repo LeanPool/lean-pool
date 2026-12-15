@@ -3,8 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Example43
+public import LeanPool.DomainTheory.Neighborhood.Example43
 
 /-!
 # Exercise 4.18 (Scott 1981, PRG-19, Lecture IV)
@@ -37,6 +38,8 @@ exactly as Example 4.3's
 **choice-free**.
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood.Exercise418
 
 open Domain.Neighborhood NeighborhoodSystem ApproximableMap Example43
@@ -51,7 +54,7 @@ theorem not_N_mem_empty : ¬ N.mem (∅ : Set ℕ) := by
 /-- Distinct singletons are disjoint. -/
 private theorem singleton_inter_eq_empty {n m : ℕ} (hmn : m ≠ n) :
     ({n} : Set ℕ) ∩ {m} = ∅ := by
-  simp_all
+  exact Set.singleton_inter_eq_empty.mpr (id (Ne.symm hmn))
 
 /-- **Exercise 4.18 (Scott 1981, PRG-19).** Element classification: every element
 of `|N|` is either
@@ -94,7 +97,7 @@ n = m`. -/
 theorem natElem_injective {n m : ℕ} (h : natElem n = natElem m) : n = m := by
   have hmem : (natElem m).mem {n} := h ▸ (mem_natElem_iff.mpr (Or.inr rfl))
   rw [mem_natElem_iff] at hmem
-  simp_all
+  simp_all only [Set.singleton_ne_univ, Set.singleton_eq_singleton_iff, false_or]
 
 /-- **Exercise 4.18 (Scott 1981, PRG-19).** `succ` is injective on the total
 elements. -/

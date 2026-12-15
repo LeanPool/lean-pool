@@ -3,9 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Theorem41
-import LeanPool.DomainTheory.Neighborhood.ApproximableExercises
+public import LeanPool.DomainTheory.Neighborhood.Theorem41
 
 /-!
 # Exercise 4.8 (Scott 1981, PRG-19, Lecture IV) — the principle of fixed-point
@@ -38,6 +38,8 @@ corollary inherits `Classical.choice` only through the `Element` extensionality
 used to compare the
 two directed unions.
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -118,7 +120,7 @@ theorem fix_induction_eq (f a b : ApproximableMap V V)
     have h1 : (b.comp f).toElementMap x = (f.comp b).toElementMap x := by rw [hfb]
     rwa [toElementMap_comp, toElementMap_comp] at h1
   refine fix_induction f (fun x => a.toElementMap x = b.toElementMap x) hbot ?_ ?_
-  · simp_all
+  · simp_all only [implies_true]
   · intro s hmono hs
     -- both sides are directed unions of equal families.
     show a.toElementMap (supChain s hmono) = b.toElementMap (supChain s hmono)

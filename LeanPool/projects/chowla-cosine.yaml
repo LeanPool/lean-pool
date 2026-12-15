@@ -1,0 +1,46 @@
+slug: chowla-cosine
+title: A counterexample to Chowla's cosine conjecture
+summary: >-
+  Constructs arbitrarily large finite sets of positive integers whose cosine sums
+  stay above any prescribed negative multiple of the square root of their
+  cardinality at every real angle. The proof develops a Mellin transform
+  calculation for a Bessel integral, prime-square Gauss sums, and a
+  discrepancy-based rounding argument with a discrete interpolation bound.
+branch: harmonic analysis and additive combinatorics
+entry_module: LeanPool.ChowlaCosine
+authors:
+- Shengtong Zhang
+source:
+  title: A prime-square counterexample to Chowla's cosine conjecture
+  url: https://github.com/shengtongz/chowla-cosine-counterexample/blob/23b05e1a1668ee82b595de99a9e870db95adb927/manuscript/chowla_prime_square.pdf
+  github_repo: shengtongz/chowla-cosine-counterexample
+  commit: 23b05e1a1668ee82b595de99a9e870db95adb927
+  announcement_url: https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000032&version=1
+  announcement_date: '2026-11-26'
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ChowlaOpus.main_theorem
+- Erdos510.erdos_510
+main_results:
+- declaration: ChowlaOpus.main_theorem
+  source_ref: Theorem 1, qualitative conclusion
+  informal: >-
+    For every positive epsilon and every lower bound on size, there is a finite
+    set of positive integers of at least that size whose cosine sum exceeds
+    minus epsilon times the square root of its cardinality at every real angle.
+    This is the qualitative conclusion of Theorem 1 of the manuscript.
+- declaration: Erdos510.erdos_510
+  informal: >-
+    Refutes the eventual square-root lower bound on cosine-sum depth stated as
+    Erdős Problem 510 in Formal Conjectures.
+tags:
+- harmonic-analysis
+- additive-combinatorics
+- analytic-number-theory
+- discrepancy
+msc:
+- 42A05
+- 11L03
+- 11K38

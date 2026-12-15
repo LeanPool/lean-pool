@@ -3,11 +3,16 @@ Copyright (c) 2026 Dillon Ryan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dillon Ryan
 -/
+module
 
+public import LeanPool.LehmerE10.Defs
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import LeanPool.LehmerE10.Kronecker
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # no cyclotomic polynomial divides Lehmer's polynomial, and the
@@ -24,6 +29,8 @@ Cayley–Hamilton + minimal-polynomial divisibility + degree count.
 Axiom footprint: `propext`, `Classical.choice`, `Quot.sound` only.
 -/
 
+@[expose] public section
+
 namespace LehmerE10
 
 open Polynomial
@@ -35,7 +42,7 @@ instance : Fact (Nat.Prime 1291) := ⟨witness_1291_prime⟩
 /-- 2 has order exactly 1290 = 2·3·5·43 in (ℤ/1291)ˣ — certified by Fermat plus the
     four maximal-divisor refusals (kernel bignum arithmetic). -/
 theorem orderOf_two_mod_1291 : orderOf (2 : ZMod 1291) = 1290 := by
-  apply orderOf_eq_of_pow_and_pow_div_prime (by norm_num)
+  apply orderOf_eq_of_pow_and_pow_div_prime
   · have h := ZMod.pow_card_sub_one_eq_one (p := 1291) (a := 2) (by decide)
     simpa using h
   · intro p hp hdvd

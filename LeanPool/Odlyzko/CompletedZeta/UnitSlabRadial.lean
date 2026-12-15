@@ -6,7 +6,6 @@ Authors: The FLT Project
 module
 
 public import LeanPool.Odlyzko.CompletedZeta.UnitSlabTranslation
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 
 /-! TODO: Add doc-string. -/
 
@@ -88,8 +87,7 @@ theorem nonnegativeRadialHalfSpace_ae_eq_positive :
         positiveRadialHalfSpace (K := K) := by
   rw [MeasureTheory.volume_pi]
   filter_upwards [Measure.ae_eval_ne (fun _ ↦ volume) w₀ 0] with y hy
-  simp only [nonnegativeRadialHalfSpace, positiveRadialHalfSpace]
-  apply propext
+  simp only [nonnegativeRadialHalfSpace, positiveRadialHalfSpace, Set.mem_ofPred_eq]
   constructor
   · intro h
     exact lt_of_le_of_ne h hy.symm
@@ -100,7 +98,7 @@ theorem nonnegativeUnitFundamentalParamSet_ae_eq_positive :
     nonnegativeUnitFundamentalParamSet (K := K) =ᵐ[
       (volume : Measure (mixedEmbedding.realSpace K))]
         positiveUnitFundamentalParamSet (K := K) :=
-  (ae_eq_refl (unitFundamentalParamSet K)).inter
+  Filter.EventuallyEqSet.inter (Filter.EventuallyEqSet.refl _ (unitFundamentalParamSet K))
     nonnegativeRadialHalfSpace_ae_eq_positive
 
 open Classical in

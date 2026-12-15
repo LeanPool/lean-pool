@@ -3,10 +3,11 @@ Copyright (c) 2026 Adam Benenson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam Benenson
 -/
+module
 
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Topology.Algebra.Support
 
 /-!
 # `L²` compactness criterion: existence of small-support probability kernels (Euclidean)
@@ -24,6 +25,8 @@ by its (positive) integral.
 
 Tracking: Beads `lean-103.5.2.26.5.3.2.2.5`.
 -/
+
+@[expose] public section
 
 namespace RellichKondrachov
 namespace Analysis
@@ -70,7 +73,7 @@ theorem exists_kernel_tsupport_subset_ball_integral_eq_one {δ : ℝ} (hδ : 0 <
   have hIpos :
       0 < ∫ x, f x ∂(volume : Measure E) := by
     simpa using
-      (Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (μ := (volume : Measure E))
+      (Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ := (volume : Measure E))
         hf_cont hf_cs hf_nonneg hf0_ne)
   set I : ℝ := ∫ x, f x ∂(volume : Measure E)
   have hI0 : I ≠ 0 := ne_of_gt hIpos

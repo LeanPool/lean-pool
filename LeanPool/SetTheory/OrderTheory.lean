@@ -3,7 +3,9 @@ Copyright (c) 2026 Shuhao Song. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shuhao Song
 -/
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Order-theoretic preliminaries
@@ -11,6 +13,8 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 This module collects order-theoretic lemmas about infima and suprema in conditionally
 complete lattices, in particular closure under bounded infima and suprema.
 -/
+
+@[expose] public section
 
 open Function OrderDual Set
 
@@ -95,13 +99,8 @@ instance : ContinuousOrderMapBounded (toDual ∘ f ∘ ofDual) where
 
 lemma bddBelow_iff : BddBelow (f '' s) ↔ BddBelow s := by
   refine ⟨fun | ⟨y, hy⟩ => ?_, fun | ⟨x, hx⟩ => ?_⟩
-  · contrapose! hy
-    simp only [BddBelow, Set.Nonempty, lowerBounds, mem_ofPred_eq, not_exists, not_forall,
-      exists_prop, mem_image, forall_exists_index, and_imp,
-      forall_apply_eq_imp_iff₂] at hy ⊢
-    obtain ⟨b, hb⟩ := bounded_preimage_Ici (f := f) y
-    obtain ⟨x, hx⟩ := hy b
-    exact ⟨x, hx.1, fun le => hx.2 (hb le)⟩
+  · obtain ⟨b, hb⟩ := bounded_preimage_Ici (f := f) y
+    exact ⟨b, fun x hx => hb (hy ⟨x, hx, rfl⟩)⟩
   · exact ⟨f x, by simpa [lowerBounds] using fun _ hs => monotone (hx hs)⟩
 
 lemma bddAbove_iff : BddAbove (f '' s) ↔ BddAbove s := bddBelow_iff (toDual ∘ f ∘ ofDual)

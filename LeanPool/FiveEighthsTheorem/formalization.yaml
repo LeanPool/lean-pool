@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The 5/8 theorem
+  description: Proves Gustafson's 5/8 theorem — the Mathlib commuting probability
+    of a nonabelian group is at most 5/8, with the infinite case immediate from commProb
+    being zero — via the finite-group index bounds for the center and centralizers
+    of noncentral elements.
+  authors:
+  - Xuanji Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20P05
+sources:
+- title: What is the probability that two group elements commute?
+  id: https://doi.org/10.2307/2317564
+  relationship: formalizes
+  authors:
+  - W. H. Gustafson
+related_formalizations:
+- name: ldct/lean-monorepo
+  id: https://github.com/ldct/lean-monorepo
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FiveEighths.commProb_le_five_eighths
+  - declaration: FiveEighths.centralFraction_le_quarter
+  - declaration: FiveEighths.centralizerFraction_le_half
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

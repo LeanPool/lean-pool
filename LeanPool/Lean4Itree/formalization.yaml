@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Coinductive Interaction Trees using QPFs
+  description: Formalizes coinductive interaction trees as the M-type of a polynomial
+    functor (via Mathlib QPFs), proving the lawful functor and monad structure, a
+    bisimulation equality coinciding with propositional equality, and iteration and
+    effect-handler interpretation combinators, supported by a vendored parameterized-coinduction
+    (Paco) library.
+  authors:
+  - Paul Mure
+  - Joonhyup Lee
+  license: MIT
+classification:
+  msc2020:
+  - 68Q55
+  - 18C50
+  - 68N18
+sources:
+- title: Coinductive Interaction Trees using QPFs
+  id: https://doi.org/10.1145/3371119
+  relationship: formalizes
+related_formalizations:
+- name: mit-plv/lean4-itree
+  id: https://github.com/mit-plv/lean4-itree
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Lean4Itree.ITree
+  - declaration: Lean4Itree.ITree.ieq_iff_eq
+  - declaration: Lean4Itree.plfp_acc
+  - declaration: Lean4Itree.ITree.IEq
+  - declaration: Lean4Itree.ITree.bind_assoc
+  - declaration: Lean4Itree.ITree.iter
+  - declaration: Lean4Itree.ITree.interp
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

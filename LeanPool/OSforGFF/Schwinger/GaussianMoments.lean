@@ -3,19 +3,12 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.ENNReal.Holder
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Schwinger.Defs
-import LeanPool.OSforGFF.Measure.Construct
+public import LeanPool.OSforGFF.Measure.Construct
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 ## Gaussian Moments and n-Point Integrability
@@ -39,6 +32,8 @@ This generalizes `gaussian_pairing_product_integrable_free_core` to arbitrary n,
 providing a unified foundation for all Schwinger function computations.
 -/
 
+@[expose] public section
+
 open MeasureTheory Complex Finset
 open TopologicalSpace SchwartzMap
 
@@ -60,8 +55,8 @@ lemma gaussian_complex_pairing_abs_sq_integrable
     (gaussianFreeFieldFree m).toMeasure := by
   classical
   -- Split the complex test function into real and imaginary parts
-  set φRe : TestFunction := (complexTestFunctionDecompose φ).1
-  set φIm : TestFunction := (complexTestFunctionDecompose φ).2
+  set φRe : OSforGFF.TestFunction := (complexTestFunctionDecompose φ).1
+  set φIm : OSforGFF.TestFunction := (complexTestFunctionDecompose φ).2
   -- Use the proven theorem from GFFbridge (derives from gff_pairing_is_gaussian)
   have hRe_mem :
       MemLp (distributionPairingCLM φRe) (2 : ENNReal)
@@ -99,7 +94,8 @@ lemma gaussian_complex_pairing_abs_sq_integrable
     -- Final simplification: a + (-0) = a
     simp only [neg_zero, add_zero]
   -- Finish by using integrability of the individual squares
-  simp_all
+  simp_all only [distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
+    AddHom.coe_mk, integrable_add_iff_integrable_right']
 
 end GaussianMoments
 
@@ -115,10 +111,10 @@ theorem gaussian_pairing_product_integrable_free_2point
   -- gaussian_complex_pairing_abs_sq_integrable)
   classical
   -- Decompose φ and ψ into real and imaginary parts
-  set φRe : TestFunction := (complexTestFunctionDecompose φ).1
-  set φIm : TestFunction := (complexTestFunctionDecompose φ).2
-  set ψRe : TestFunction := (complexTestFunctionDecompose ψ).1
-  set ψIm : TestFunction := (complexTestFunctionDecompose ψ).2
+  set φRe : OSforGFF.TestFunction := (complexTestFunctionDecompose φ).1
+  set φIm : OSforGFF.TestFunction := (complexTestFunctionDecompose φ).2
+  set ψRe : OSforGFF.TestFunction := (complexTestFunctionDecompose ψ).1
+  set ψIm : OSforGFF.TestFunction := (complexTestFunctionDecompose ψ).2
   -- For each real component, we have L² integrability from the proven theorem
   have hφRe_mem : MemLp (distributionPairingCLM φRe) (2 : ENNReal) (gaussianFreeFieldFree
     m).toMeasure :=
@@ -227,7 +223,8 @@ theorem gaussian_pairing_product_integrable_free_2point
       distributionPairing ω φIm * distributionPairing ω ψIm : ℂ)) =
                   (fun ω => ↑(distributionPairing ω φRe * distributionPairing ω ψRe -
                      distributionPairing ω φIm * distributionPairing ω ψIm)) := by
-      simp_all
+      simp_all only [distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
+        AddHom.coe_mk, ofReal_sub, ofReal_mul]
     rw [h_cast]
     exact Integrable.ofReal h_ac_bd
   have h_imag_part : Integrable (fun ω => Complex.I * (distributionPairing ω φRe *
@@ -240,7 +237,8 @@ theorem gaussian_pairing_product_integrable_free_2point
       distributionPairing ω φIm * distributionPairing ω ψRe : ℂ)) =
                   (fun ω => ↑(distributionPairing ω φRe * distributionPairing ω ψIm +
                      distributionPairing ω φIm * distributionPairing ω ψRe)) := by
-      simp_all
+      simp_all only [distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
+        AddHom.coe_mk, ofReal_add, ofReal_mul]
     rw [h_cast]
     exact Integrable.ofReal h_ad_bc
   exact Integrable.add h_real_part h_imag_part

@@ -3,12 +3,15 @@ Copyright (c) 2026 Joseph K. Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph K. Miller
 -/
-import Mathlib.Analysis.Convex.Cone.InnerDual
+module
+
+public import LeanPool.Vlasov.OT.Wasserstein
+public import Mathlib.Analysis.Convex.Cone.Basic
+import Mathlib.Analysis.Convex.Cone.Dual
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 import Mathlib.Topology.MetricSpace.Sequences
-import LeanPool.Vlasov.OT.Wasserstein
 
 /-!
 # Coupling-based Wasserstein-1 distance
@@ -27,6 +30,8 @@ characteristic flows.
 
 See `formalize/DESIGN.md` (in the source repository) for the overall design choices.
 -/
+
+@[expose] public section
 
 /-
 The contents of this file — `IsCoupling`, `wasserstein1Coupling`, both
@@ -119,10 +124,10 @@ theorem wasserstein1_le_wasserstein1Coupling
   have h_dist_meas : AEStronglyMeasurable (fun z : α × α => dist z.1 z.2) π :=
     (measurable_fst.dist measurable_snd).aestronglyMeasurable
   have h_enorm_eq : ∀ z : α × α, ‖dist z.1 z.2‖ₑ = edist z.1 z.2 := fun z => by
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg dist_nonneg, edist_dist]
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg dist_nonneg, edist_dist]
   have h_dist_int : Integrable (fun z : α × α => dist z.1 z.2) π := by
     refine ⟨h_dist_meas, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     simp_rw [h_enorm_eq]
     exact h_top.lt_top
   -- Step 3: 1-Lipschitz φ is integrable wrt μ and wrt ν, via |φ y| ≤ |φ x₀| + dist y x₀
@@ -619,7 +624,7 @@ lemma measure_compl_biUnion_range_tendsto_zero
   have hanti : Antitone (fun n => (⋃ j ∈ Finset.range n, As j)ᶜ) :=
     fun a b hab => Set.compl_subset_compl.mpr (hBmono a b hab)
   have hmeas : ∀ n, MeasurableSet ((⋃ j ∈ Finset.range n, As j)ᶜ) :=
-    fun n => (MeasurableSet.biUnion (Finset.countable_toSet _) (fun j _ => hAs_mble j)).compl
+    fun n => ((Finset.range n).measurableSet_biUnion (fun j _ => hAs_mble j)).compl
   -- the union of all partial unions is everything
   have hUnion : (⋃ n, ⋃ j ∈ Finset.range n, As j) = Set.univ := by
     apply Set.eq_univ_of_forall
@@ -685,7 +690,7 @@ theorem exists_finiteRange_map_cost_le
   refine ⟨T, hT_mble, hT_fin, ?_⟩
   -- Step 7: decompose the total lintegral into kept + tail parts
   have hS_mble : MeasurableSet (⋃ n ∈ Finset.range N, As n) :=
-    MeasurableSet.biUnion (Finset.countable_toSet _) (fun n _ => hAs_mble n)
+    (Finset.range N).measurableSet_biUnion (fun n _ => hAs_mble n)
   rw [show ∫⁻ x, ENNReal.ofReal (c x (T x)) ∂μ =
       ∫⁻ x in ⋃ n ∈ Finset.range N, As n, ENNReal.ofReal (c x (T x)) ∂μ +
       ∫⁻ x in (⋃ n ∈ Finset.range N, As n)ᶜ, ENNReal.ofReal (c x (T x)) ∂μ
@@ -941,7 +946,7 @@ def transportProperCone (Cost : m → n → ℝ) :
           rw [Finset.mul_sum]
         · change (c : ℝ) * ((∑ i, ∑ j, Cost i j * P i j) + s)
               = (∑ i, ∑ j, Cost i j * ((c : ℝ) * P i j)) + (c : ℝ) * s
-          simp_rw [mul_add, Finset.mul_sum]; ring }
+          simp_rw [mul_add, Finset.mul_sum]; ring_nf }
   isClosed' := isClosed_transport_cone Cost
 
 /-- **Per-ε Farkas separation.**  Given the optimal plan `P` (primal value `V = ⟨Cost,P⟩`),
@@ -1158,9 +1163,9 @@ theorem finiteRange_transportation_dual
   have ha_nn : ∀ i, 0 ≤ a i := fun _ => ENNReal.toReal_nonneg
   have hb_nn : ∀ j, 0 ≤ b j := fun _ => ENNReal.toReal_nonneg
   have hμP : IsProbabilityMeasure (Measure.map T μ) :=
-    Measure.isProbabilityMeasure_map hT.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
   have hνP : IsProbabilityMeasure (Measure.map S ν) :=
-    Measure.isProbabilityMeasure_map hS.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hS.aemeasurable).mpr inferInstance
   -- atom decompositions of the finite-range pushforwards
   have hμmap : Measure.map T μ
       = ∑ x ∈ hTfin.toFinset, (Measure.map T μ {x}) • Measure.dirac x := by
@@ -1184,12 +1189,12 @@ theorem finiteRange_transportation_dual
   have hμmass : (∑ x ∈ hTfin.toFinset, (Measure.map T μ {x})) = 1 := by
     have h1 : (∑ x ∈ hTfin.toFinset, (Measure.map T μ {x}) • Measure.dirac x) Set.univ = 1 := by
       rw [← hμmap]; exact measure_univ
-    simpa only [Measure.coe_finsetSum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul,
+    simpa only [FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
       measure_univ, mul_one] using h1
   have hνmass : (∑ y ∈ hSfin.toFinset, (Measure.map S ν {y})) = 1 := by
     have h1 : (∑ y ∈ hSfin.toFinset, (Measure.map S ν {y}) • Measure.dirac y) Set.univ = 1 := by
       rw [← hνmap]; exact measure_univ
-    simpa only [Measure.coe_finsetSum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul,
+    simpa only [FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
       measure_univ, mul_one] using h1
   have ha_sum : ∑ i, a i = 1 := by
     have hcoe : (∑ i, a i) = ∑ x ∈ hTfin.toFinset, ((Measure.map T μ) {x}).toReal :=
@@ -1273,7 +1278,7 @@ theorem finiteRange_transportation_dual
       have hfst : Measure.map Prod.fst π = Measure.map T μ := by
         ext E hE
         rw [Measure.map_apply measurable_fst hE, hπ_def, hμmap]
-        simp only [Measure.coe_finsetSum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul,
+        simp only [FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
           Measure.dirac_apply]
         rw [← Finset.sum_coe_sort hTfin.toFinset
           (fun x => Measure.map T μ {x} * Set.indicator E 1 x)]
@@ -1287,7 +1292,7 @@ theorem finiteRange_transportation_dual
       have hsnd : Measure.map Prod.snd π = Measure.map S ν := by
         ext E hE
         rw [Measure.map_apply measurable_snd hE, hπ_def, hνmap]
-        simp only [Measure.coe_finsetSum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul,
+        simp only [FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
           Measure.dirac_apply]
         rw [Finset.sum_comm, ← Finset.sum_coe_sort hSfin.toFinset
           (fun y => Measure.map S ν {y} * Set.indicator E 1 y)]
@@ -1523,9 +1528,9 @@ theorem wassersteinCost_dual_singleMap_le
     hc_cont.measurable.comp (measurable_id.prodMk hT)
   have hcT_int : Integrable (fun x => c x (T x)) μ := by
     refine ⟨hcT_meas.aestronglyMeasurable, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     have henorm : ∀ x, ‖c x (T x)‖ₑ = ENNReal.ofReal (c x (T x)) := fun x => by
-      rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (hc_nonneg x (T x))]
+      rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (hc_nonneg x (T x))]
     simp_rw [henorm]
     exact lt_top_iff_ne_top.mpr hItop
   -- `f ∘ T` is `μ`-integrable: `|f (T x)| ≤ |f x| + c x (T x)`.
@@ -1648,8 +1653,10 @@ theorem wassersteinCostCoupling_le_dual
   obtain ⟨S, hS, hSfin, hScost⟩ :=
     exists_finiteRange_map_cost_le c hc_nonneg hc_le_dist ν x₀ hν_cm
       ((ε : ℝ) / 4) hε4
-  have : IsProbabilityMeasure (Measure.map T μ) := Measure.isProbabilityMeasure_map hT.aemeasurable
-  have : IsProbabilityMeasure (Measure.map S ν) := Measure.isProbabilityMeasure_map hS.aemeasurable
+  have : IsProbabilityMeasure (Measure.map T μ) :=
+    (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure (Measure.map S ν) :=
+    (Measure.isProbabilityMeasure_map_iff hS.aemeasurable).mpr inferInstance
   set q : ℝ≥0∞ := ENNReal.ofReal ((ε : ℝ) / 4) with hq
   -- triangle through the two approximants
   have htri1 := wassersteinCostCoupling_triangle c hc_triangle hc_cont.measurable

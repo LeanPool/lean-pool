@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Tutte’s path theorem for matroids
+  description: Proves the modular-cut path theorem for finite matroids, with reusable
+    rank-partition, hyperplane-separation, relative-complement, indecomposable-cover,
+    and diamond constructions.
+  authors:
+  - Tutte formalization contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05B35
+sources:
+- title: Tutte’s path theorem for matroids
+  id: https://arxiv.org/abs/2601.02582
+  relationship: formalizes
+related_formalizations:
+- name: mbaker386/tutte-homotopy-lean
+  id: https://github.com/mbaker386/tutte-homotopy-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: ab33c23369865b5fbd30b7a19710a527aa7ebab6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TutteFormalization.path_theorem
+  - declaration: TutteFormalization.path_theorem_of_indecomposable
+  - declaration: TutteFormalization.exists_indecomposable_complement
+  - declaration: TutteFormalization.exists_relative_complement
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,8 +3,12 @@ Copyright (c) 2026 Jonathan Ho. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jonathan Ho
 -/
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Marginal
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import LeanPool.Isoperimetric.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # The Prékopa–Leindler inequality
@@ -14,6 +18,8 @@ proves the Prékopa–Leindler inequality on `ℝⁿ` (with `n = d + 1`). The pr
 proceeds by reducing to the one-dimensional case via the layer-cake formula and
 then induction on the dimension.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped Pointwise
@@ -504,7 +510,7 @@ def append {d : ℕ} (x : Fin d → ℝ) (t : Fin 1 → ℝ) : Fin (d + 1) → �
 @[fun_prop]
 lemma append_measurable {d : ℕ} (x : Fin d → ℝ) : Measurable (append x) := by
   unfold append
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro
   split
   · fun_prop
@@ -514,7 +520,7 @@ lemma append_measurable {d : ℕ} (x : Fin d → ℝ) : Measurable (append x) :=
 @[fun_prop]
 lemma append_measurable' {d : ℕ} (t : Fin 1 → ℝ) : Measurable (fun x : Fin d → ℝ ↦ append x t) := by
   unfold append
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro
   split
   · fun_prop
@@ -621,8 +627,8 @@ theorem prekopa_leindler
     : ENNReal.ofReal ((1 - θ) ^ ((d + 1) * (1 - θ)) * θ ^ ((d + 1) * θ))⁻¹
       * (∫⁻ x, f x) ^ (1 - θ) * (∫⁻ x, g x) ^ θ ≤ ∫⁻ x, h x := by
   induction d using Nat.case_strong_induction_on with
-  | hz => simpa using (prekopa_leindler_1d_fin1 hθfgh)
-  | hi d hd =>
+  | zero => simpa using (prekopa_leindler_1d_fin1 hθfgh)
+  | succ d hd =>
   -- The goal is to prove the result for Fin (d + 2) → ℝ.
   let ⟨hθ0, hθ1, hf_measurable, hg_measurable, hh_measurable, hfgh⟩ := hθfgh
   -- The inductive hypotheses for Fin 1 → ℝ and Fin (d + 1) → ℝ

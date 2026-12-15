@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rank parity and complex structures on the Kalton–Peck space
+  description: Develops symplectic Fredholm theory and the real Kalton–Peck space
+    to prove rank parity of finite-rank perturbations and rule out a complex structure
+    on a hyperplane.
+  authors:
+  - Avik Das
+  license: MIT
+classification:
+  msc2020:
+  - 46B03
+  - 47A53
+sources:
+- title: Rank parity and complex structures on the Kalton–Peck space
+  id: https://github.com/adas1236/KaltonPeck
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: adas1236/KaltonPeck
+  id: https://github.com/adas1236/KaltonPeck
+  relationship: adapts
+  note: 'Source revision recorded on import: 752dec47b173d05df3eeb579c1cd392335b87b60.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KaltonPeck.noHyperplaneComplexStructure
+  - declaration: KaltonPeck.rankParityGeneral
+  - declaration: KaltonPeck.rankParityZ2
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

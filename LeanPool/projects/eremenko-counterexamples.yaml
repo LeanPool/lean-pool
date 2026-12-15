@@ -1,0 +1,60 @@
+slug: eremenko-counterexamples
+title: Counterexamples to Eremenko's conjecture
+summary: >-
+  Proves that every full compact continuum in the complex plane occurs as a connected
+  component of the escaping set of some transcendental entire function. Gives a more
+  detailed example in which only the endpoint of a ray escapes and all other points
+  on the ray have unbounded orbits that do not escape. Develops the entire approximation
+  and dynamical construction behind these results.
+branch: holomorphic dynamics
+entry_module: LeanPool.EremenkosConjecture
+authors:
+- Lasse Rempe
+source:
+  title: Eremenko's conjecture, wandering Lakes of Wada, and maverick points
+  authors:
+  - David Martí-Pete
+  - Lasse Rempe
+  - James Waterman
+  doi: 10.1090/jams/1049
+  arxiv: 2108.10256v5
+  url: https://github.com/LR-UK/EremenkosConjecture
+  github_repo: LR-UK/EremenkosConjecture
+  commit: b58a02f268523621b842ef306386e7b8903a9a42
+  announcement: https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000033&version=1
+  announcement_date: '2026-11-30'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Upstream formalization.yaml states that Lasse Rempe directed the formalization
+  and contributed proof routes and statement review, and that an AI agent wrote
+  the bulk of the Lean development.
+main_declarations:
+- EremenkosConjecture.Palomar.theorem_1_2
+- EremenkosConjecture.Palomar.theorem_7_1
+- EremenkosConjecture.Palomar.eremenko_conjecture_false
+main_results:
+- declaration: EremenkosConjecture.Palomar.theorem_1_2
+  informal: Every full compact continuum in the complex plane is a connected
+    component of the escaping set of some transcendental entire function.
+  source_ref: Theorem 1.2.
+- declaration: EremenkosConjecture.Palomar.theorem_7_1
+  informal: >-
+    For a transcendental entire function, the closed positive real ray is a
+    connected component of the union of the Julia, escaping and bungee sets;
+    the origin is an escaping component and the rest of the ray is in the bungee set.
+  source_ref: Theorem 7.1.
+- declaration: EremenkosConjecture.Palomar.eremenko_conjecture_false
+  informal: Some transcendental entire function has a bounded connected
+    component of its escaping set.
+  source_ref: Corollary of Theorem 7.1.
+tags:
+- holomorphic-dynamics
+- entire-functions
+- escaping-set
+- complex-approximation
+msc:
+- 37F10
+- 30D05
+- 37B45

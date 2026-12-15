@@ -1,0 +1,43 @@
+slug: bellman-gibbs
+title: Gibbs’ conjecture for Bellman’s lost-in-a-forest problem
+summary: Proves that the least length of a fixed path guaranteed to escape an isosceles triangle with
+  angles 80°, 80°, and 20° and unit base is two. The argument develops a support-point method for
+  Lipschitz paths with unknown initial position and heading, and verifies rational interval certificates
+  for the possible orders of six contacts.
+branch: geometry
+entry_module: LeanPool.BellmanForest
+authors:
+- Jean-Charles Gouleau
+source:
+  title: 'Bellman''s lost-in-a-forest problem: a Lean 4 proof of Gibbs'' conjecture for the 80-80-20
+    triangle'
+  doi: 10.5281/zenodo.25036898
+  url: https://github.com/specialjcg/bellman-lost-in-forest/tree/f4798e0b525985c6daa18ff7d2bce24afdfb82c8
+  github_repo: specialjcg/bellman-lost-in-forest
+  commit: f4798e0b525985c6daa18ff7d2bce24afdfb82c8
+  announcement_date: '2026-12-10T12:51:26Z'
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/Gibbs.27.20conjecture.3A.20Bellman.20lost.20in.20a.20forest.2C.2080.C2.B0.20triangle/near/648879264
+  first_release_url: https://github.com/specialjcg/bellman-lost-in-forest/releases/tag/v1.0.0
+  first_release_date: '2026-12-10T05:10:20Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The repository author says they guided Claude in producing the Lean proof.
+main_declarations:
+- BellmanForest.bellmanConstant_eq_two
+- BellmanForest.escapeLength_two
+main_results:
+- declaration: BellmanForest.bellmanConstant_eq_two
+  informal: For an isosceles triangle of unit base and base angles 80°, the shortest blind escape
+    plan has length exactly two.
+  source_ref: Gibbs’ conjecture and its continuous-path proof.
+- declaration: BellmanForest.escapeLength_two
+  informal: A two-segment path with two unit legs and a 120° turn guarantees escape.
+  source_ref: Upper bound from Gibbs’ path.
+msc:
+- 52A10
+- 49Q10
+tags:
+- convex geometry
+- optimal paths
+- support points

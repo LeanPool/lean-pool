@@ -3,10 +3,11 @@ Copyright (c) 2026 Joseph K. Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph K. Miller
 -/
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
 /-! # Wasserstein-1 distance via Kantorovich–Rubinstein duality (cost-generic)
 
@@ -16,6 +17,8 @@ The optimal-transport core, all generic over the underlying (pseudo)metric space
 truncated-metric variant `wassersteinBar` (Wbar), and their property lemmas
 (symmetry, triangle, non-expansion under 1-Lipschitz pushforward, KR-dual lower
 bound, finiteness under finite first moments). -/
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -614,7 +617,7 @@ theorem integral_boundedContinuous_eq_of_integral_lipschitz_eq
             (integrable_thickenedIndicator (μ := ν) F (δs_pos n))]
       congr 1
       exact h_lip_eq _ _
-        ((NNReal.isometry_coe.lipschitz).comp (lipschitzWith_thickenedIndicator (δs_pos n) F))
+        ((NNReal.isometry_coe.lipschitzWith).comp (lipschitzWith_thickenedIndicator (δs_pos n) F))
         (integrable_thickenedIndicator (μ := μ) F (δs_pos n))
         (integrable_thickenedIndicator (μ := ν) F (δs_pos n))
     simp_rw [hlint_eq] at hμ_lim

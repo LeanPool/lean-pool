@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: RL Theory in Lean
+  description: Develops probability, Markov-chain, and stochastic-matrix infrastructure
+    for reinforcement-learning theory.
+  authors:
+  - Shangtong Zhang
+  license: MIT
+classification:
+  msc2020:
+  - 62L20
+  - 60J10
+sources:
+- title: RL Theory in Lean
+  id: https://arxiv.org/abs/2511.03618
+  relationship: formalizes
+related_formalizations:
+- name: ShangtongZhang/rl-theory-in-lean
+  id: https://github.com/ShangtongZhang/rl-theory-in-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: StochasticMatrix.stationary_distribution_exists
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

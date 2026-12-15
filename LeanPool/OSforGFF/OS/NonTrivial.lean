@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-import LeanPool.OSforGFF.Measure.Construct
-import LeanPool.OSforGFF.Covariance.RealForm
-import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import LeanPool.OSforGFF.Measure.Construct
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Nontriviality of the Gaussian Free Field
@@ -48,6 +50,8 @@ Injectivity of T follows from:
 - Reed–Simon, *Methods of Modern Mathematical Physics* II, §IX.8
 -/
 
+@[expose] public section
+
 open MeasureTheory Complex QFT
 open scoped Real BigOperators SchwartzMap
 
@@ -60,7 +64,8 @@ namespace OSforGFF
 /-- The embedding `toComplex : S(ℝ⁴,ℝ) → S(ℝ⁴,ℂ)` is injective.
     Follows from injectivity of `ℝ → ℂ` applied pointwise.
 -/
-theorem toComplex_injective : Function.Injective (toComplex : TestFunction → TestFunctionℂ) := by
+theorem toComplex_injective :
+    Function.Injective (toComplex : OSforGFF.TestFunction → TestFunctionℂ) := by
   intro f g h
   ext x
   have hx : toComplex f x = toComplex g x := congr_fun (congr_arg _ h) x
@@ -111,9 +116,9 @@ private lemma eq_zero_of_continuous_ae_zero
     so vanishing of the product forces `𝓕(toComplex f) = 0`, hence `f = 0`
     by Fourier injectivity.
 -/
-theorem sqrtPropagatorMap_eq_zero_iff (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+theorem sqrtPropagatorMap_eq_zero_iff (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     (∀ k : SpaceTime, sqrtPropagatorMap m f k = 0) ↔ f = 0 := by
-  have h_tc_0 : toComplex (0 : TestFunction) = 0 := by ext x; simp [toComplex_apply]
+  have h_tc_0 : toComplex (0 : OSforGFF.TestFunction) = 0 := by ext x; simp [toComplex_apply]
   constructor
   · intro h
     -- Each factor: 𝓕(toComplex f)(k) * w(k) = 0, and w(k) > 0, so 𝓕(toComplex f)(k) = 0
@@ -130,7 +135,8 @@ theorem sqrtPropagatorMap_eq_zero_iff (m : ℝ) [Fact (0 < m)] (f : TestFunction
     exact toComplex_injective (h_tc_zero.trans h_tc_0.symm)
   · intro h; subst h; intro k
     unfold sqrtPropagatorMap
-    simp_all
+    simp_all only [SchwartzMap.fourierTransformCLM_apply, FourierTransform.fourier_zero,
+      zero_apply, zero_mul]
 
 /-- The embedding `T : S(ℝ⁴,ℝ) → L²(ℝ⁴,ℂ)` is injective.
 
@@ -147,7 +153,8 @@ theorem embeddingMap_injective (m : ℝ) [Fact (0 < m)] :
   have h_norm_zero : ‖embeddingMap m (f - g)‖ = 0 := by rw [map_sub, h, sub_self, norm_zero]
   have h_int_zero : ∫ k, ‖sqrtPropagatorMap m (f - g) k‖ ^ 2 ∂volume = 0 := by
     have h_sq := embeddingMap_norm_sq m (f - g)
-    simp_all
+    simp_all only [map_sub, sub_self, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow]
   -- Nonneg continuous integrand with zero integral vanishes a.e., hence (‖·‖²=0 ⟹ ·=0) a.e.
   have h_ae_sq : ∀ᵐ k ∂volume, ‖sqrtPropagatorMap m (f - g) k‖ ^ 2 = 0 :=
     (integral_eq_zero_iff_of_nonneg_ae (Filter.Eventually.of_forall fun k => sq_nonneg _)
@@ -172,7 +179,7 @@ theorem embeddingMap_injective (m : ℝ) [Fact (0 < m)] :
     ⟹ ‖T f‖ > 0 ⟹ ‖T f‖² > 0`.
 -/
 theorem freeCovarianceFormR_strictPos (m : ℝ) [Fact (0 < m)]
-    (f : TestFunction) (hf : f ≠ 0) :
+    (f : OSforGFF.TestFunction) (hf : f ≠ 0) :
     0 < freeCovarianceFormR m f f := by
   rw [freeCovarianceFormR_eq_normSq m f]
   have h_ne : embeddingMap m f ≠ 0 := by
@@ -186,7 +193,7 @@ theorem freeCovarianceFormR_strictPos (m : ℝ) [Fact (0 < m)]
     Equivalently, the pushforward by the pairing is a non-degenerate Gaussian.
 -/
 theorem gaussianFreeField_variance_pos (m : ℝ) [Fact (0 < m)]
-    (f : TestFunction) (hf : f ≠ 0) :
+    (f : OSforGFF.TestFunction) (hf : f ≠ 0) :
     0 < ∫ ω, (distributionPairingCLM f ω) ^ 2 ∂(muGFF m).toMeasure := by
   rw [gff_second_moment_eq_covariance]
   exact freeCovarianceFormR_strictPos m f hf
@@ -199,11 +206,11 @@ theorem gaussianFreeField_variance_pos (m : ℝ) [Fact (0 < m)]
     function on ℝ⁴, which exists by `ContDiff.exists_eq_one_of_isOpen`.
 -/
 theorem gaussianFreeField_not_dirac (m : ℝ) [Fact (0 < m)] :
-    ∃ f : TestFunction, f ≠ 0 ∧
+    ∃ f : OSforGFF.TestFunction, f ≠ 0 ∧
       0 < ∫ ω, (distributionPairingCLM f ω) ^ 2 ∂(muGFF m).toMeasure := by
   -- Schwartz space on ℝ⁴ is nontrivial: exhibit a nonzero element.
   -- This uses the existence of smooth compactly-supported bump functions.
-  have ⟨f, hf⟩ : ∃ f : TestFunction, f ≠ 0 := by
+  have ⟨f, hf⟩ : ∃ f : OSforGFF.TestFunction, f ≠ 0 := by
     let φ : ContDiffBump (0 : SpaceTime) := ⟨1, 2, by norm_num, by norm_num⟩
     refine ⟨φ.hasCompactSupport.toSchwartzMap φ.contDiff, fun h => ?_⟩
     have h1 : φ (0 : SpaceTime) = 1 :=
@@ -276,7 +283,7 @@ theorem besselK1_tendsto_atTop_at_zero :
           setIntegral_mono_set (h_int z hz)
             (Filter.Eventually.of_forall fun t =>
               mul_nonneg (Real.exp_nonneg _) (Real.cosh_pos t).le)
-            (LE.le.eventuallyLE fun t (ht : t ∈ Set.Icc 0 T) => ht.1)
+            (Filter.Eventually.of_forall fun _ (ht : _ ∈ Set.Icc 0 T) => ht.1)
   -- As z → 0⁺, T * exp(-z cosh T) → T > M, so eventually K₁(z) ≥ M
   have h_open : IsOpen {z : ℝ | M < T * Real.exp (-z * Real.cosh T)} :=
     isOpen_lt continuous_const (by fun_prop)

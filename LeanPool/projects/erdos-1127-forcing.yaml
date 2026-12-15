@@ -1,0 +1,43 @@
+slug: erdos-1127-forcing
+title: Erdős Problem 1127 and the continuum hypothesis
+summary: >
+  A countable coloring of Euclidean space in positive dimension with distinct
+  unordered distances in each color class exists exactly when the continuum
+  hypothesis holds. The project connects the Mathlib statement to a first-order
+  sentence, proves the equivalence inside models of ZFC, and establishes its
+  independence by constructibility and Cohen forcing.
+branch: set theory
+entry_module: LeanPool.Erdos1127
+authors:
+- Chucheng Xiang
+source:
+  title: "A Unified First-Order ZFC, Constructibility, and Forcing Framework in Lean 4"
+  authors:
+  - Chucheng Xiang
+  url: https://hexagonmath.org/2612.00709v1
+  github_repo: xccElephant/zfc-forcing-lean
+  commit: 40dd04bfb167739d3a1ee3e49848596340edcdcb
+  announcement_url: https://github.com/xccElephant/zfc-forcing-lean/releases/tag/v1.0.0
+  announcement_date: "2026-12-07T16:02:34Z"
+license: Apache-2.0
+status: verified
+provenance: mix
+main_declarations:
+- Erdos1127.erdos1127_independent
+- Erdos1127.erdos1127Dim_iff_CH
+- Erdos1127.erdos1127_sentence_faithful
+main_results:
+- declaration: Erdos1127.erdos1127_independent
+  informal: The first-order statement of Erdős Problem 1127 is independent of ZFC in Lean's ambient theory.
+- declaration: Erdos1127.erdos1127Dim_iff_CH
+  informal: In each positive dimension, the Euclidean countable-coloring statement is equivalent to the continuum hypothesis.
+- declaration: Erdos1127.erdos1127_sentence_faithful
+  informal: The first-order sentence for the problem agrees with the Mathlib statement when interpreted in the cumulative hierarchy.
+tags:
+- set-theory
+- forcing
+- continuum-hypothesis
+msc:
+- 03E35
+- 03E45
+- 52C10

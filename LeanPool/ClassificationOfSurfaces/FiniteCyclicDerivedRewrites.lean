@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.FiniteCyclicNormalization
+module
+
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicNormalization
 
 /-!
 # Derived Gallier--Xu word rewrites
@@ -17,6 +19,8 @@ normalization proof.  It starts with proof-producing infrastructure for one-face
 
 These lemmas keep intermediate validity witnesses out of the public derived-chain APIs.
 -/
+
+@[expose] public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces
 
@@ -52,7 +56,10 @@ theorem oneFace_edgeMultiplicity {n : ℕ}
     (oneFace word).edgeMultiplicity e =
       (word.map edgeOfDart).count e := by
   classical
-  simp [edgeMultiplicity, faceEdgeMultiplicity, oneFace]
+  simp only [edgeMultiplicity, oneFace, faceEdgeMultiplicity, oneFace_boundary,
+    Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, List.length_cons, List.length_nil,
+    zero_add, smul_eq_mul, one_mul]
 
 /-- A permutation of the unoriented edge occurrences preserves one-face surface validity.
 Orientation signs and cyclic positions are intentionally irrelevant here. -/
@@ -154,10 +161,10 @@ theorem reverseEdgeRelabeling_word {n : ℕ} (a : Fin n)
       have hda : edgeOfDart d ≠ a := by
         intro h
         apply ha
-        simp [h]
+        simp only [List.map_cons, h, List.mem_cons, List.mem_map, true_or]
       have htail : a ∉ word.map edgeOfDart := by
         intro h
-        exact ha (by simp [h])
+        exact ha (by simp only [List.map_cons, List.mem_cons, h, or_true])
       rw [List.map_cons, ih htail]
       congr 1
       cases d with
@@ -393,7 +400,7 @@ theorem adjacentSource_isRotated_target {n : ℕ} (a : Fin n)
     (List.isRotated_append
       (l := [SignedDart.pos a, SignedDart.pos a] ++ X)
       (l' := Y)) using 1
-  all_goals simp only [List.nil_append, List.cons_append,
+  simp only [List.nil_append, List.cons_append,
     List.append_assoc]
 
 /-- Gallier--Xu's alternate rule `a a X Y ~ a Y a X⁻¹`. -/
@@ -418,7 +425,8 @@ theorem adjacentNormalizationEquivalent {n : ℕ} (a : Fin n)
         ⟨target a Y (inverseWord X), validGenericTarget⟩ :=
     NormalizationEquivalent.ofSignedIso rotation
   have haInverseX : a ∉ (inverseWord X).map edgeOfDart := by
-    simpa [map_edgeOfDart_inverseWord] using haX
+    simpa only [map_edgeOfDart_inverseWord, List.mem_reverse, List.mem_map, not_exists,
+      not_and] using haX
   have hCrosscap :
       NormalizationEquivalent
         ⟨source a Y (inverseWord X), validTarget⟩
@@ -803,12 +811,9 @@ private theorem first_rewriteCertificate {n : ℕ} (a b c : Fin n)
       a ∉ ([SignedDart.neg b, SignedDart.neg c] ++ Y).map edgeOfDart := by
     simp [edgeOfDart, hab, hac, haY]
   constructor
-  · exact Crosscap.adjacentTarget_isSurfaceValid a
-      (X ++ [.pos b, .pos c]) ([.neg b, .neg c] ++ Y)
+  · exact Crosscap.adjacentTarget_isSurfaceValid a _ _
   · intro validP validQ
-    exact Crosscap.adjacentNormalizationEquivalent a
-      (X ++ [.pos b, .pos c]) ([.neg b, .neg c] ++ Y)
-      haFirstX haFirstY validP validQ
+    exact Crosscap.adjacentNormalizationEquivalent a _ _ haFirstX haFirstY validP validQ
 
 -- Rotation after the first rewrite is independent of the chosen validity witnesses.
 private theorem first_rotationCertificate {n : ℕ} (a b c : Fin n)
@@ -883,19 +888,13 @@ theorem normalizationEquivalent {n : ℕ} (a b c : Fin n)
     (first_rewriteCertificate a b c X Y hab hac haX haY).trans
       (first_rotationCertificate a b c X Y)
   let chain₂ := chain₁.trans
-    (negativeCrosscap_rewriteCertificate b
-      ([.neg c] ++ Y ++ [.pos a] ++ [.neg c])
-      (inverseWord X ++ [.pos a]) hbSecondX hbSecondY)
+    (negativeCrosscap_rewriteCertificate b _ _ hbSecondX hbSecondY)
   let chain₃ := chain₂.trans (second_rotationCertificate a b c X Y)
   let chain₄ := chain₃.trans
-    (negativeCrosscap_rewriteCertificate c
-      (Y ++ [.pos a]) ([.neg b, .neg b, .neg a] ++ X)
-      hcThirdX hcThirdY)
+    (negativeCrosscap_rewriteCertificate c _ _ hcThirdX hcThirdY)
   let chain₅ := chain₄.trans (third_rotationCertificate a b c X Y)
   let chain := chain₅.trans
-    (crosscap_rewriteCertificate a
-      ([.pos b, .pos b] ++ Y) ([.neg c, .neg c] ++ inverseWord X)
-      haFourthX haFourthY)
+    (crosscap_rewriteCertificate a _ _ haFourthX haFourthY)
   exact chain.normalizationEquivalent validSource validTarget
 
 end HandleToCrosscaps
@@ -934,7 +933,7 @@ theorem source_isRotated_rotatedSource {n : ℕ} (a : Fin n)
     (List.isRotated_append
       (l := [SignedDart.pos a] ++ H)
       (l' := [SignedDart.neg a] ++ X ++ V)) using 1
-  all_goals simp only [List.cons_append, List.append_assoc]
+  simp only [List.cons_append, List.append_assoc]
 
 /-- The target spelling displays the moved block immediately after the loop. -/
 theorem target_boundary_isRotated_grouped {n : ℕ} (a : Fin n)
@@ -947,7 +946,7 @@ theorem target_boundary_isRotated_grouped {n : ℕ} (a : Fin n)
       (l := X)
       (l' := [SignedDart.pos a] ++ H ++
         [SignedDart.neg a] ++ V)) using 1
-  all_goals simp only [List.cons_append, List.append_assoc]
+  simp only [List.cons_append, List.append_assoc]
 
 /-- Gallier--Xu loop grouping is one negative Dyck rewrite after a cyclic rotation. -/
 theorem normalizationEquivalent {n : ℕ} (a : Fin n)

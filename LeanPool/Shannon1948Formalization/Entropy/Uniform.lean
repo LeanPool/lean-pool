@@ -3,8 +3,13 @@ Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Samuel Schlesinger
 -/
+module
 
-import LeanPool.Shannon1948Formalization.Entropy.Core
+public import LeanPool.Shannon1948Formalization.Entropy.Core
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Shannon.Entropy.Uniform
@@ -16,6 +21,8 @@ Main outputs:
 - logarithmic characterization `Apos H n = K H * log n`;
 - positivity of the scale factor `K`.
 -/
+
+@[expose] public section
 namespace LeanPool.Shannon1948Formalization
 
 noncomputable section
@@ -270,7 +277,7 @@ lemma A_monotone
   have hApos : Apos H (Nat.succPNat n) ≤ Apos H (Nat.succPNat m) :=
     hH.uniformMonotone.monotone hnm'
   convert hApos using 1 <;>
-    (try simp only [A, Apos, uniformFin, uniformPNat, one_div, Nat.succPNat_coe,
+    (simp only [A, Apos, uniformFin, uniformPNat, one_div, Nat.succPNat_coe,
         Nat.cast_succ]) <;>
     rfl
 

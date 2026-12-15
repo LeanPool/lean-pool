@@ -3,11 +3,15 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Arithmetization.Definability.Hierarchy
-import LeanPool.Incompleteness.Arithmetization.Vorspiel.Graph
+public import LeanPool.Incompleteness.Arithmetization.Definability.Hierarchy
+public import LeanPool.Incompleteness.Arithmetization.Vorspiel.Graph
+import Mathlib.Algebra.Order.Sub.Basic
 
 /-! # Boldface -/
+
+@[expose] public section
 
 
 namespace LO
@@ -474,8 +478,6 @@ lemma mkPolarity {P : (Fin k → V) → Prop} {Γ : Polarity}
 
 lemma of_iff (H : ℌ.Boldface Q) (h : ∀ x, P x ↔ Q x) : ℌ.Boldface P := by
   rwa [show P = Q from by funext v; simp [h]]
-
-lemma of_oRing (h : ℌ.Boldface P) : ℌ.Boldface P := by rcases h with ⟨φ, hP⟩; exact ⟨φ.emb, hP.emb⟩
 
 lemma of_delta (h : Dlt-[m].Boldface P) : Γ-[m].Boldface P := by
   rcases h with ⟨φ, h⟩

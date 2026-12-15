@@ -1,0 +1,37 @@
+slug: bose-hubbard-root-identification
+entry_module: LeanPool.BoseHubbardRootIdentification
+title: Root identification of Bose–Hubbard graphs
+authors:
+- Mark Gladden
+source:
+  title: Single-site identification of Bose–Hubbard graphs
+  url: https://github.com/VanGogh7777/c143-lean/tree/26610183db02222e9c56f2bcf24800b1c2e203b5
+  github_repo: VanGogh7777/c143-lean
+  commit: 26610183db02222e9c56f2bcf24800b1c2e203b5
+  paper: https://github.com/VanGogh7777/c143-lean/blob/26610183db02222e9c56f2bcf24800b1c2e203b5/paper/c143_manuscript_v0_3_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- bose-hubbard
+- quantum-control
+- graph-identification
+msc:
+- 05C60
+- 81V70
+summary: >-
+  For connected rooted Bose–Hubbard graphs on common finite labels at known positive hopping and
+  interaction strengths, equality of both bounded vacuum root quadratures at every positive
+  root-occupation cutoff and for all permitted words and nonnegative durations implies rooted
+  isomorphism.
+branch: mathematical physics
+main_declarations:
+- C143Palomar.rooted_isomorphism_of_readout_equality
+main_results:
+- declaration: C143Palomar.rooted_isomorphism_of_readout_equality
+  informal: >-
+    Theorem 1, global readout implication. Compare the uncapped vacuum-started readouts for both
+    bounded quadratures, every positive root-occupation cutoff and every permitted drive word at
+    all nonnegative duration vectors. The graphs share finite labels and known positive hopping
+    and interaction strengths.
+  source_ref: C143 v0.3, Theorem 1, with its Appendix B observation bridge.

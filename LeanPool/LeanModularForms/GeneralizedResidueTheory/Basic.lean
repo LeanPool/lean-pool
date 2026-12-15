@@ -3,16 +3,14 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # Basic Definitions for Complex Analysis with Principal Values
@@ -20,6 +18,8 @@ import Mathlib.Topology.Homotopy.Basic
 Core definitions for piecewise C¹ curves, Cauchy principal value integrals,
 and generalized winding numbers following Hungerbühler–Wasem.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
@@ -152,7 +152,8 @@ private theorem exists_min_above_in_finite_union
   have hS_above_finite : S_above.Finite :=
     hS_finite.subset (fun s hs => hs.1)
   have hne : hS_above_finite.toFinset.Nonempty := by
-    rw [Set.Finite.toFinset_nonempty]; exact ⟨b, by simp [S_above, S, ht_lt_b]⟩
+    rw [Set.Finite.toFinset_nonempty]; exact ⟨b, by simp only [singleton_union, mem_insert_iff,
+      SetLike.mem_coe, mem_ofPred_eq, true_or, ht_lt_b, and_self, S_above, S]⟩
   set s_min := hS_above_finite.toFinset.min' hne
   have hs_min_in : s_min ∈ S_above :=
     (Set.Finite.mem_toFinset hS_above_finite).mp (Finset.min'_mem _ hne)
@@ -161,7 +162,7 @@ private theorem exists_min_above_in_finite_union
       ((Set.Finite.mem_toFinset hS_above_finite).mpr hs)
   exact ⟨s_min, hs_min_in.2,
     hs_min_le b ⟨Set.mem_union_left _ rfl, ht_lt_b⟩,
-    fun x hx hxS => by linarith [hs_min_le x ⟨hxS, hx.1⟩, hx.2]⟩
+    fun x hx hxS => by linarith only [hs_min_le, hx, hxS, hs_min_le x ⟨hxS, hx.1⟩, hx.2]⟩
 
 private theorem eq_on_Ioo_of_deriv_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -176,7 +177,7 @@ private theorem eq_on_Ioo_of_deriv_zero
       f x = f y :=
     fun x hx y hy => IsOpen.is_const_of_deriv_eq_zero
       isOpen_Ioo isPreconnected_Ioo h_diff h_dz hx hy
-  have h_mid : (t + s_min) / 2 ∈ Ioo t s_min := by constructor <;> linarith
+  have h_mid : (t + s_min) / 2 ∈ Ioo t s_min := by constructor <;> linarith only [ht_lt_s]
   have h_eq_mid : ∀ x ∈ Ioo t s_min, f x = f ((t + s_min) / 2) :=
     fun x hx => h_const x hx _ h_mid
   have h_cont_Ioo : ContinuousWithinAt f (Ioo t s_min) t :=

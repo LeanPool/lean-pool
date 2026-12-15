@@ -3,8 +3,12 @@ Copyright (c) 2026 Kalle Kytölä. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kalle Kytölä
 -/
+module
+
+public import Mathlib.Algebra.Algebra.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.EuclideanDomain.Field
 
 /-!
 # Commutators of linear maps
@@ -17,6 +21,8 @@ This file defines commutators of linear operators, and proves a few useful prope
 * `LinearMap.commutatorBilin`: The commutator `[⬝,⬝]` as a bilinear map on the space of linear maps.
 
 -/
+
+@[expose] public section
 
 namespace LinearMap
 
@@ -120,7 +126,7 @@ def _root_.LinearMap.algebraCommutator : A →ₗ[𝕜] A →ₗ[𝕜] A where
   map_add' a₁ a₂ := by
     ext b
     simp only [algebraCommutator'_apply,
-               add_mul, mul_add, sub_eq_add_neg, neg_add_rev, ← add_assoc, add_apply]
+               add_mul, mul_add, sub_eq_add_neg, neg_add_rev, ← add_assoc, LinearMap.add_apply]
     ac_rfl
   map_smul' r a := by
     ext b

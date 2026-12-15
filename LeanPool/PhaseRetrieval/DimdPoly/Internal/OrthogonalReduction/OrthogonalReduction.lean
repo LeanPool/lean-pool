@@ -3,12 +3,17 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite.ImportedAnalyticInputs
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # OrthogonalReduction -/
+
+@[expose] public section
 
 
 noncomputable section
@@ -39,10 +44,10 @@ private lemma lpNorm_mono_real_ae {f : Ω → ℝ} {g : Ω → ℝ}
     (hg : MeasureTheory.MemLp g 2 μ) (hfg : ∀ᵐ x ∂μ, ‖f x‖ ≤ g x) :
     MeasureTheory.lpNorm f 2 μ ≤ MeasureTheory.lpNorm g 2 μ := by
   by_cases hf : AEStronglyMeasurable f μ
-  · rw [← MeasureTheory.toReal_eLpNorm hf,
-      ← MeasureTheory.toReal_eLpNorm hg.aestronglyMeasurable]
+  · rw [← MeasureTheory.toReal_eLpNorm,
+      ← MeasureTheory.toReal_eLpNorm]
     exact ENNReal.toNNReal_mono hg.eLpNorm_ne_top
-      (MeasureTheory.eLpNorm_mono_ae_real hfg)
+      (MeasureTheory.eLpNorm_mono_ae_real hf hfg)
   · simp_all
 
 omit [SigmaFinite μ] in
@@ -51,7 +56,7 @@ private lemma lpNorm_coe_l2 {E : Type*} [NormedAddCommGroup E]
     MeasureTheory.lpNorm (fun x : Ω => F x) 2 μ = ‖F‖ := by
   have hmeas : AEStronglyMeasurable (fun x : Ω => F x) μ := by fun_prop
   rw [MeasureTheory.Lp.norm_def]
-  exact (MeasureTheory.toReal_eLpNorm hmeas).symm
+  exact (MeasureTheory.toReal_eLpNorm).symm
 
 omit [SigmaFinite μ] in
 private lemma lpNorm_norm_l2 (F : MeasureTheory.Lp ℂ 2 μ) :
@@ -63,7 +68,7 @@ private lemma lpNorm_norm_l2 (F : MeasureTheory.Lp ℂ 2 μ) :
 omit [SigmaFinite μ] in
 private lemma memLp_norm_l2 (F : MeasureTheory.Lp ℂ 2 μ) :
     MeasureTheory.MemLp (fun x : Ω => ‖(F : Ω → ℂ) x‖) 2 μ := by
-  simpa using (MeasureTheory.Lp.memLp F).norm
+  exact (MeasureTheory.Lp.memLp F).norm
 
 private lemma abs_norm_sq_sub_norm_sq_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (x y : E) :
@@ -71,7 +76,7 @@ private lemma abs_norm_sq_sub_norm_sq_le {E : Type*} [NormedAddCommGroup E]
   have hident : ‖x‖ ^ 2 - ‖y‖ ^ 2 = inner ℝ (x - y) (x + y) := by
     simp [inner_sub_left, inner_add_right, real_inner_comm]
   rw [hident]
-  simpa using norm_inner_le_norm (𝕜 := ℝ) (x - y) (x + y)
+  exact norm_inner_le_norm (𝕜 := ℝ) (x - y) (x + y)
 
 omit [CompleteSpace H] [SigmaFinite μ] in
 private lemma compare_pointwise_ae
@@ -165,7 +170,7 @@ theorem local_stability
           have h := MeasureTheory.lpNorm_const_smul (c := |a|)
             (f := fun x : Ω => ‖(ι f0 : Ω → ℂ) x‖)
             (p := (2 : ℝ≥0∞)) (μ := μ)
-          simp only [coe_nnnorm, Real.norm_eq_abs, abs_abs] at h
+          simp only [coe_nnNorm, Real.norm_eq_abs, abs_abs] at h
           exact h
         rw [htmp, lpNorm_norm_l2 μ (ι f0), hf0, mul_one]
       simpa [hvf_norm] using hle
@@ -203,17 +208,17 @@ theorem local_stability
     have hf0' : ‖f0‖ = 1 := by simpa [hF_norm] using hf0
     have hXnorm : ‖X‖ = ‖A‖ := by
       dsimp [X]
-      rw [MeasureTheory.Lp.norm_toLp, MeasureTheory.toReal_eLpNorm hX_mem.1]
-      simpa [Xfun] using lpNorm_norm_l2 μ A
+      rw [MeasureTheory.Lp.norm_toLp, MeasureTheory.toReal_eLpNorm]
+      exact lpNorm_norm_l2 μ A
     have hYnorm : ‖Y‖ = ‖F‖ := by
       dsimp [Y]
-      rw [MeasureTheory.Lp.norm_toLp, MeasureTheory.toReal_eLpNorm hY_mem.1]
-      simpa [Yfun] using lpNorm_norm_l2 μ F
+      rw [MeasureTheory.Lp.norm_toLp, MeasureTheory.toReal_eLpNorm]
+      exact lpNorm_norm_l2 μ F
     have hsubnorm : ‖X - Y‖ = defect h := by
       have hsub : X - Y = (hX_mem.sub hY_mem).toLp (Xfun - Yfun) := by
         dsimp [X, Y]
         exact (MeasureTheory.MemLp.toLp_sub hX_mem hY_mem).symm
-      rw [hsub, MeasureTheory.Lp.norm_toLp, MeasureTheory.toReal_eLpNorm (hX_mem.sub hY_mem).1]
+      rw [hsub, MeasureTheory.Lp.norm_toLp, MeasureTheory.toReal_eLpNorm]
       rfl
     have hsum_bound : ‖X + Y‖ ≤ 2 + ‖h‖ := by
       calc

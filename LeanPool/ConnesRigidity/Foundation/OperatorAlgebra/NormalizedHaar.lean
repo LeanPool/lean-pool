@@ -11,11 +11,15 @@ Modifications: generalized the compact additive Haar lemmas from the paper
 carriers to arbitrary compact groups and updated simplification proofs. Paper:
 §3. See the upstream PORT_MAP.md.
 -/
-import Mathlib.MeasureTheory.Measure.Haar.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
 
 /-!
 The normalized haar component of the Connes rigidity formalization.
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace NormalizedHaar
@@ -77,8 +81,7 @@ theorem normalizedAddHaar_preserving_addEquiv
   let μ := normalizedAddHaar A
   have mappedHaar : Measure.IsAddHaarMeasure (μ.map e) :=
     e.isAddHaarMeasure_map μ he heinv
-  have mappedProbability : IsProbabilityMeasure (μ.map e) :=
-    μ.isProbabilityMeasure_map he.measurable.aemeasurable
+  have mappedProbability : IsProbabilityMeasure (μ.map e) := inferInstance
   refine ⟨he.measurable, ?_⟩
   exact normalizedAddHaar_unique A (μ.map e)
 

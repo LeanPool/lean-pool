@@ -639,6 +639,7 @@ version = "0.0.1"
 source = { virtual = "." }
 dependencies = [
     { name = "click" },
+    { name = "jsonschema" },
     { name = "pyyaml" },
 ]
 
@@ -659,6 +660,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.1" },
+    { name = "jsonschema", specifier = ">=4.23,<5" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
 

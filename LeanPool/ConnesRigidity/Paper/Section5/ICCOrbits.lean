@@ -3,15 +3,19 @@ Copyright (c) 2026 Utensil Song. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Utensil Song
 -/
-import LeanPool.ConnesRigidity.Construction.PaperActionInstances
-import LeanPool.ConnesRigidity.Construction.SquareSpan
-import LeanPool.ConnesRigidity.Paper.Section5.ICC
+module
+
+public import LeanPool.ConnesRigidity.Construction.PaperActionInstances
+public import LeanPool.ConnesRigidity.Construction.SquareSpan
+public import LeanPool.ConnesRigidity.Paper.Section5.ICC
 
 /-!
 Concrete orbit and displacement proofs for Zhou's semidirect products. The
 finite quotient detector is checked by kernel computation over the public
 finite carrier. Paper: §5.
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace PaperICC
@@ -37,8 +41,7 @@ lemma paper_avStar_coeff_sl3 (s : SpecialLinear.SL3) (u : PaperKernel.AVStar)
       (avStarAction s (1 : PaperKernel.Q) u)) i =
       sl3AAction s
         ((TensorProduct.equivFinsuppOfBasisRight paperVStarBasis u) i) := by
-  refine TensorProduct.induction_on u ?_ ?_ ?_
-  · simp
+  refine TensorProduct.inductionOn u ?_ ?_
   · intro a f
     simp [avStarAction, paperVStarBasis]
   · intro x y hx hy
@@ -144,8 +147,7 @@ lemma paperContractRight_basisCoord
     (p : PaperKernel.OrderedBasisIndex) (x : PaperKernel.TensorAA) :
     paperContractRight (PaperKernel.orderedBasis.coord p) x =
       (TensorProduct.equivFinsuppOfBasisRight PaperKernel.orderedBasis x) p := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul a b =>
       simp [Module.Basis.coord_apply]
   | add x y hx hy =>
@@ -164,8 +166,7 @@ lemma paperContractRight_equivariant
       (sl3AAction (Matrix.SpecialLinearGroup.transvection hij a) b) = φ b := by
     intro b
     exact paper_ordered_coord_transvection_invariant hij (Ne.symm hr) a b
-  induction x using TensorProduct.induction_on with
-  | zero => simp [paperContractRight]
+  induction x using TensorProduct.inductionOn with
   | tmul u v =>
       have hv := hφ v
       change (orderedBasis.repr

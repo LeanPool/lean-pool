@@ -3,8 +3,11 @@ Copyright (c) 2026 Wei Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wei Wang
 -/
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadialGeometry
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadialGeometry
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # Radial cutoff packages
@@ -12,6 +15,8 @@ import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadialGeometry
 This module packages the scalar radial cutoffs used to test weak stationarity.
 It is deliberately independent of the later radial integral identities.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -241,8 +246,7 @@ theorem exists_admissibleRadialCutoff_of_contDiff_const_near_origin {n : ℕ}
 
 /-- A scalar `C¹` cutoff supported before `R0` gives the packaged admissible
 radial cutoff once the `C¹` regularity of its radial vector field is supplied
-directly.  This is the correct replacement for the too-strong global
-flat-at-origin assumption. -/
+directly, without requiring `phi` to be flat near the origin. -/
 theorem exists_admissibleRadialCutoff_of_contDiff_and_vectorFieldContDiff {n : ℕ}
     {R0 : ℝ} {phi : ℝ → ℝ}
     (hR0_nonneg : 0 ≤ R0)

@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveFanComplex
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.AdaptiveFanComplex
 
 /-!
 # The locally finite adaptive fan triangulation
@@ -13,6 +15,8 @@ in Rado's induction.  Its global vertex type contains exactly the geometric vert
 in a fan face.  This no-junk representation is what lets compactness turn local finiteness into a
 finite intrinsic triangulation.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -126,7 +130,7 @@ theorem adaptiveFanRelabel_extended_apply (hU : IsOpen U)
         apply Subtype.ext
         rfl
     rw [hfilter]
-    simp [q]
+    simp only [Finset.sum_singleton, q]
   · have hp : v.1 ∉ K.adaptiveFanFaceVertices U hU f := by
       exact fun hp ↦ hv ((K.mem_adaptiveGlobalFanFaceVertices_iff U hU f v).mpr hp)
     rw [extendFaceCoordinates_of_notMem _ _ hp,

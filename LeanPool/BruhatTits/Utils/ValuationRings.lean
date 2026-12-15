@@ -3,13 +3,16 @@ Copyright (c) 2026 Judith Ludwig, Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Judith Ludwig, Christian Merten
 -/
+module
+
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import LeanPool.BruhatTits.Utils.Misc
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Valuation.ValuationRing
 
 /-!
 # LeanPool.BruhatTits.Utils.ValuationRings
 -/
+
+@[expose] public section
 
 open Module
 
@@ -246,7 +249,7 @@ lemma neg_pow_not_mem_subring (n : ℕ) (hn : n > 0) : ϖ.val ^ (- n : ℤ) ∉ 
       · have : (ϖ.val ^ n)⁻¹ ∉ R := by
           apply ih
           exact Nat.zero_lt_of_ne_zero hnz
-        contrapose! this
+        contrapose this
         have : ϖ.val * ϖ.val⁻¹ * (ϖ.val ^ n)⁻¹ = (ϖ.val ^ n)⁻¹ := by field_simp
         rw [← this, mul_assoc]
         apply Subring.mul_mem
@@ -282,7 +285,7 @@ lemma zaddVal'_eq_iff (n : ℤ) (x : Kˣ) :
     obtain ⟨y, hy⟩ := zaddVal'_spec ϖ hϖ x
     nth_rw 1 [← hu] at hy
     rw [Units.ext_iff] at hy
-    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe, Subring.coe_subtype,
+    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_ofClass, Subring.coe_subtype,
       Units.val_zpow_eq_zpow_val, Units.val_mk0] at hy
     apply unit_mul_zpow_congr_zpow hϖ hϖ y u
     exact hy.symm
@@ -303,7 +306,7 @@ lemma zaddVal_eq_iff (n : ℤ) (x : Kˣ) :
     obtain ⟨p, hp, y, hy⟩ := zaddVal_spec (R := R) x
     nth_rw 1 [← hu] at hy
     rw [Units.ext_iff] at hy
-    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe, Subring.coe_subtype,
+    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_ofClass, Subring.coe_subtype,
       Units.val_zpow_eq_zpow_val, Units.val_mk0] at hy
     apply unit_mul_zpow_congr_zpow hp hϖ y u
     exact hy.symm

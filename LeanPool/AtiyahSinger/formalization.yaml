@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The compactly supported Thom–Chern character formula
+  description: Computes the fiber integral of the compactly supported Chern character
+    of the K-theoretic Thom class for the complexified normal bundle pulled back over
+    the tangent bundle of a compact smooth manifold immersed in Euclidean space. The
+    formula uses the inverse Todd class and retains the exterior-symbol sign.
+  authors:
+  - Alpha Squared Labs
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 19L10
+  - 55N15
+  - 57R20
+sources:
+- title: Spin Geometry
+  id: https://doi.org/10.1515/9781400883912
+  relationship: formalizes
+  authors:
+  - H. Blaine Lawson Jr.
+  - Marie-Louise Michelsohn
+related_formalizations:
+- name: alpha-squared-labs/Lean-Atiyah-Singer
+  id: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer
+  relationship: adapts
+  note: 'Source revision recorded on import: 09fc7bab3f9ff606901bde4b5a5580470da63a70.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AtiyahSinger.supportedIntegral_normalChernCharacter_supportedThom
+  - declaration: AtiyahSinger.supportedIntegral_chernCharacter_of_compactification
+  - declaration: AtiyahSinger.compactSupportCohomologyToOnePoint_normal_bijective
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

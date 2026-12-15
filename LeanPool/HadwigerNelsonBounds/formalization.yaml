@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Known Bounds for the Hadwiger-Nelson Problem
+  description: Formalizes the currently known bounds 5 <= chi(R^2) <= 7 for the chromatic
+    number of the Euclidean plane. The upper bound constructs an explicit Isbell-style
+    seven-coloring. The lower bound checks Parts' 481-vertex coloring certificate,
+    develops a finite doubled triangular-lattice forcing gadget, proves its exact
+    Euclidean embedding, and closes the four-color contradiction with a spindle construction.
+    The exact chromatic number remains open.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 52C10
+sources:
+- title: A human-verifiable proof of the chromatic number of the plane being at least
+    5
+  id: https://arxiv.org/abs/2010.12661
+  relationship: formalizes
+  authors:
+  - Jaan Parts
+related_formalizations:
+- name: lyfar/hadwiger-nelson-bounds-lean
+  id: https://github.com/lyfar/hadwiger-nelson-bounds-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HadwigerNelsonBounds.hadwiger_nelson_known_bounds
+  - declaration: HadwigerNelsonBounds.unitDistanceGraph_not_colorable_four
+  - declaration: HadwigerNelsonBounds.chromaticNumber_le_seven
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

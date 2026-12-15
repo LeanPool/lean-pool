@@ -3,15 +3,26 @@ Copyright (c) 2026 Madeleine Gignoux. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Madeleine Gignoux
 -/
+module
 
+public import LeanPool.Lean4GlCoalgebras.Split.Game
+public import LeanPool.Lean4GlCoalgebras.Logic.Semantics
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Data.Fin.Tuple.Basic
 import LeanPool.Lean4GlCoalgebras.Split.Soundness
-import LeanPool.Lean4GlCoalgebras.Split.Game
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-! ## Prover winning the GL-split game builds a GL-split proof.
 
 If Prover has a winning strategy in the game starting from `Γ`, then there is a proof
 of `Γ`, proven in `prover_win_builds_proof`; all other definitions and proofs in this
 file are helpers. -/
+
+@[expose] public section
 
 namespace Lean4GlCoalgebras
 
@@ -235,7 +246,7 @@ lemma next_next_cor {Γ Δ : SplitSequent} {strat : Strategy coalgebraGame Prove
   rcases R_prop with R_prop | R_prop
   all_goals
     have ⟨φ, φ_in, φ_prop⟩ := R_prop
-    cases φ <;> simp at φ_prop <;> try grind [f]
+    cases φ <;> simp at φ_prop <;> grind [f]
 
 /-- Comparison of rule app history length and sequent history length. -/
 lemma history_length_in_cone {Γ : SplitSequent} (strat : Strategy coalgebraGame Prover)
@@ -270,7 +281,7 @@ def repPos {Γ Δ : SplitSequent} {strat : Strategy coalgebraGame Prover} (g : p
     have := (history_length_in_cone strat g.1 g.2.1).2 g.2.2
     unfold instMinNat min minOfLe
     simp [g.2.2]
-    split <;> try grind⟩
+    split <;> grind⟩
 
 /-- Rewinding the game one step changes the player. -/
 lemma rewind_turn_one_step {g n h1 h2} :
@@ -627,8 +638,7 @@ lemma rep_next_cor (Γ : SplitSequent) {Δ : SplitSequent} {strat : Strategy coa
   convert
     (rewind_history_correspondence Γ g.1 strat
       (Fin.find _ (List.mem_iff_get.1 rep)).1 _ _ _ _ g.2.1).1 _ <;>
-      try simp_all <;>
-      try grind
+      (simp_all; try grind)
   · have length := history_length_in_cone strat g.1 g.2.1
     simp [g.2.2] at *
     grind
@@ -645,7 +655,7 @@ private lemma left_turn_not_builder {Γ : SplitSequent} {Γs : List SplitSequent
 def builderMovePremises {Γ : SplitSequent} {strat : Strategy coalgebraGame Prover}
     (g : proof_type Γ strat)
     (h : winning strat (startPos Γ)) : List (proof_type Γ strat) := match g_def : g with
-  | ⟨⟨Sum.inl _, _, _⟩, x, y⟩ => False.elim (left_turn_not_builder y)
+  | ⟨⟨Sum.inl _, _, _⟩, x, y⟩ => False.elim (by exact left_turn_not_builder y)
   | ⟨⟨Sum.inr R, Γs, Rs⟩, _⟩ =>
     match R with
       | RuleApp.topₗ _ _ => []
@@ -656,78 +666,90 @@ def builderMovePremises {Γ : SplitSequent} {strat : Strategy coalgebraGame Prov
       | RuleApp.axᵣᵣ _ _ _ => []
       | RuleApp.orₗ Δ φ1 φ2 φ_in =>
         if rep : (Δ \ {Sum.inl (φ1 v φ2)}) ∪ {Sum.inl φ1, Sum.inl φ2} ∈ Γs
-          then [repNext Γ g (by convert rep; grind)]
+          then [repNext (Δ := (Δ \ {Sum.inl (φ1 v φ2)}) ∪ {Sum.inl φ1, Sum.inl φ2}) Γ g
+            (by convert rep; grind)]
           else
-            [nextNext g h
+            [nextNext (Δ := (Δ \ {Sum.inl (φ1 v φ2)}) ∪ {Sum.inl φ1, Sum.inl φ2}) g h
               (by convert rep; grind)
               (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
       | RuleApp.orᵣ Δ φ1 φ2 φ_in =>
         if rep : (Δ \ {Sum.inr (φ1 v φ2)}) ∪ {Sum.inr φ1, Sum.inr φ2} ∈ Γs
-          then [repNext Γ g (by convert rep; grind)]
+          then [repNext (Δ := (Δ \ {Sum.inr (φ1 v φ2)}) ∪ {Sum.inr φ1, Sum.inr φ2}) Γ g
+            (by convert rep; grind)]
           else
-            [nextNext g h
+            [nextNext (Δ := (Δ \ {Sum.inr (φ1 v φ2)}) ∪ {Sum.inr φ1, Sum.inr φ2}) g h
               (by convert rep; grind)
               (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
       | RuleApp.andₗ Δ φ1 φ2 φ_in =>
         if rep1 : (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ1} ∈ Γs
           then
             if rep2 : (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ2} ∈ Γs
-              then [repNext Γ g (by convert rep1; grind), repNext Γ g (by convert rep2; grind)]
+              then [repNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ1}) Γ g
+                (by convert rep1; grind),
+                    repNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ2}) Γ g
+                      (by convert rep2; grind)]
               else
-                [repNext Γ g (by convert rep1; grind),
-                  nextNext g h
+                [repNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ1}) Γ g
+                  (by convert rep1; grind),
+                  nextNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ2}) g h
                     (by convert rep2; grind)
                     (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
           else
             if rep2 : (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ2} ∈ Γs
               then
-                [nextNext g h
+                [nextNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ1}) g h
                   (by convert rep1; grind)
                   (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp]),
-                 repNext Γ g (by convert rep2; grind)]
+                 repNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ2}) Γ g
+                   (by convert rep2; grind)]
               else
-                [nextNext g h
+                [nextNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ1}) g h
                   (by convert rep1; grind)
                   (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp]),
-                 nextNext g h
+                 nextNext (Δ := (Δ \ {Sum.inl (φ1 & φ2)}) ∪ {Sum.inl φ2}) g h
                   (by convert rep2; grind)
                   (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
       | RuleApp.andᵣ Δ φ1 φ2 φ_in =>
         if rep1 : (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ1} ∈ Γs
           then
             if rep2 : (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ2} ∈ Γs
-              then [repNext Γ g (by convert rep1; grind), repNext Γ g (by convert rep2; grind)]
+              then [repNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ1}) Γ g
+                (by convert rep1; grind),
+                    repNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ2}) Γ g
+                      (by convert rep2; grind)]
               else
-                [repNext Γ g (by convert rep1; grind),
-                 nextNext g h
+                [repNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ1}) Γ g
+                  (by convert rep1; grind),
+                 nextNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ2}) g h
                   (by convert rep2; grind)
                   (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
           else
             if rep2 : (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ2} ∈ Γs
               then
-                [nextNext g h
+                [nextNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ1}) g h
                   (by convert rep1; grind)
                   (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp]),
-                 repNext Γ g (by convert rep2; grind)]
+                 repNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ2}) Γ g
+                   (by convert rep2; grind)]
               else
-                [nextNext g h
+                [nextNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ1}) g h
                   (by convert rep1; grind)
                   (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp]),
-                 nextNext g h
+                 nextNext (Δ := (Δ \ {Sum.inr (φ1 & φ2)}) ∪ {Sum.inr φ2}) g h
                   (by convert rep2; grind)
                   (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
       | RuleApp.boxₗ Δ φ φ_in =>
         if rep : (Δ \ {Sum.inl (□φ)}).D ∪ {Sum.inl φ} ∈ Γs
-          then [repNext Γ g (by convert rep; grind)]
+          then [repNext (Δ := (Δ \ {Sum.inl (□φ)}).D ∪ {Sum.inl φ}) Γ g (by convert rep; grind)]
           else
-            [nextNext g h
+            [nextNext (Δ := (Δ \ {Sum.inl (□φ)}).D ∪ {Sum.inl φ}) g h
               (by convert rep; grind)
               (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
       | RuleApp.boxᵣ Δ φ φ_in =>
         if rep : (Δ \ {Sum.inr (□φ)}).D ∪ {Sum.inr φ} ∈ Γs
-          then [repNext Γ g (by convert rep; grind)]
+          then [repNext (Δ := (Δ \ {Sum.inr (□φ)}).D ∪ {Sum.inr φ}) Γ g (by convert rep; grind)]
           else
-            [nextNext g h
+            [nextNext (Δ := (Δ \ {Sum.inr (□φ)}).D ∪ {Sum.inr φ}) g h
               (by convert rep; grind)
               (by subst g_def; simp [RuleApp.splitSequents, builderRuleApp])]
 
@@ -1438,7 +1460,7 @@ lemma diamond_in_last_of_diamond_in_first {Γ : SplitSequent}
         grind
       · convert diamond_in_of_move_move_diamond_in _ _
           ⟨_, ⟨y_u₁.1, u₁_u₂.1⟩⟩ φ φ_in using 3
-        any_goals simp
+        on_goal 1 => simp
         · grind
         · exact P_turn_u₂
 
@@ -1981,7 +2003,6 @@ lemma builder_win_strong_left_succ {Δ : SplitSequent}
         nonBoxMove (Sum.inr R, Γ :: Γs, Rs)
           (π[π.length - (i + 1 + 1) - 1 + 1 + 1]'(by grind)) := by
       convert raw_u₁_u₂ -- dont understand why simp or rw doesn't do this
-      exact u₁_def
     have u₁_u₂_mem := move_iff_in_moves.1 move_u₁_u₂.1
     unfold Game.Pos.moves Game.moves at u₁_u₂_mem
     simp only [List.mem_cons, Finset.mem_filterMap, Option.ite_none_left_eq_some, not_or,
@@ -2226,7 +2247,6 @@ lemma builder_win_strong_right_succ {Δ : SplitSequent}
         nonBoxMove (Sum.inr R, Γ :: Γs, Rs)
           (π[π.length - (i + 1 + 1) - 1 + 1 + 1]'(by grind)) := by
       convert raw_u₁_u₂ -- dont understand why simp or rw doesn't do this
-      exact u₁_def
     have u₁_u₂_mem := move_iff_in_moves.1 move_u₁_u₂.1
     unfold Game.Pos.moves Game.moves at u₁_u₂_mem
     simp only [List.mem_cons, Finset.mem_filterMap, Option.ite_none_left_eq_some, not_or,

@@ -6,10 +6,8 @@ Authors: Alfie Davies, Tomasz Maciosowski
 module
 
 public import LeanPool.MisereGames.Misere.Closures
-public import LeanPool.MisereGames.Misere.Hereditary.MaintenanceProviso
-public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Order.Directed
+import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 Misere combinatorial games.
@@ -55,7 +53,10 @@ omit [Form G] in
 private theorem sInf_mem_of_forall_mem {IsAmbient : G → Prop} {S : Set (Set.Iic IsAmbient)}
     {g : G} (hAmbient : IsAmbient g) (hS : ∀ A ∈ S, A.1 g) :
     ((sInf S : Set.Iic IsAmbient) : G → Prop) g := by
-  simp_all
+  simp_all only [
+    Subtype.forall, Set.mem_Iic, Set.Iic.coe_sInf, inf_le_left, Pi.inf_apply, Std.le_refl,
+    sInf_apply, iInf_Prop_eq, Set.mem_image, Subtype.exists, exists_and_right, exists_eq_right,
+    forall_exists_index, implies_true, inf_of_le_left]
 
 omit [Form G] in
 private theorem mem_of_sInf_mem {IsAmbient : G → Prop} {S : Set (Set.Iic IsAmbient)}
@@ -153,7 +154,7 @@ theorem closure_min (IsAmbient : G → Prop) [Universe IsAmbient IsAmbient]
     (x := ⟨A, hA⟩)
     (y := ⟨B, fun _ => Universe.isAmbient_of_mem⟩)
     hAB (by
-      simp_all)
+      simp_all only [ClosureOperator.ofCompletePred_isClosed])
 
 theorem closure_le (IsAmbient : G → Prop) [Universe IsAmbient IsAmbient]
     {A B : G → Prop} (hA : A ≤ IsAmbient) [Universe IsAmbient B] :
@@ -266,11 +267,12 @@ private theorem exists_directed_upper_of_finite {ι : Sort*} [Nonempty ι] (A : 
     (h_directed : Directed (r := (· ≤ ·)) A)
     {S : Set G} (hS : S.Finite) (h_mem : ∀ g ∈ S, ∃ i, A i g) :
     ∃ i, ∀ g ∈ S, A i g := by
+  have h_directed_sets : Directed (· ⊆ ·) (fun i => {g | A i g}) := h_directed
   obtain ⟨T, ⟨i, rfl⟩, hST⟩ :=
-    h_directed.directedOn_range.exists_mem_subset_of_finite_of_subset_sUnion
-      (Set.range_nonempty A) hS (fun g hg => by
+    h_directed_sets.directedOn_range.exists_mem_subset_of_finite_of_subset_sUnion
+      (Set.range_nonempty _) hS (fun g hg => by
         obtain ⟨i, hi⟩ := h_mem g hg
-        exact Set.mem_sUnion_of_mem hi (Set.mem_range_self i))
+        exact Set.mem_sUnion_of_mem (t := {g | A i g}) hi (Set.mem_range_self i))
   exact ⟨i, hST⟩
 
 end Universe

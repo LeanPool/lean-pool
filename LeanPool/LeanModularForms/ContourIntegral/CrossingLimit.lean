@@ -3,26 +3,14 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 import LeanPool.LeanModularForms.ContourIntegral.PVSplit
-import LeanPool.LeanModularForms.ContourIntegral.SegmentFTC
-import Mathlib.Tactic.Common
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.Periodic
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Topology.Homotopy.Basic
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Crossing Limit Theorem
@@ -39,6 +27,8 @@ to reduce PV computation to a single crossing-local limit.
 * `pv_tendsto_of_crossing_limit` — the PV integral tends to L if the log
   ratio at the crossing tends to L
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Complex Filter
 
@@ -134,9 +124,9 @@ theorem pv_tendsto_of_crossing_limit_asymmetric
     have hδR := hδR_pos ε hε_pos hε_lt
     have hδL_bd := hδL_small ε hε_pos hε_lt
     have hδR_bd := hδR_small ε hε_pos hε_lt
-    have h_left_lt : a < t₀ - δ_left ε := by linarith
-    have h_right_lt : t₀ + δ_right ε < b := by linarith
-    have h_mid_lt : t₀ - δ_left ε < t₀ + δ_right ε := by linarith
+    have h_left_lt : a < t₀ - δ_left ε := by linarith only [hδL_bd]
+    have h_right_lt : t₀ + δ_right ε < b := by linarith only [hδR_bd]
+    have h_mid_lt : t₀ - δ_left ε < t₀ + δ_right ε := by linarith only [hδL, hδR]
     -- Abbreviate the cutoff integrand
     set F := fun t => if ‖γ t - s‖ > ε then (γ t - s)⁻¹ * deriv γ t else (0 : ℂ) with hF_def
     -- F = 0 on the middle segment [t₀ - δL, t₀ + δR]
@@ -165,7 +155,11 @@ theorem pv_tendsto_of_crossing_limit_asymmetric
         mem_ae_iff.mpr (by rw [compl_compl]; exact (Set.finite_singleton _).measure_zero volume)
       filter_upwards [h_ne] with t ht_ne ht_mem
       rw [uIoc_of_le (le_of_lt h_right_lt)] at ht_mem
-      simp_all
+      simp_all only [mem_Ioo, mem_Ico, and_imp, mem_Ioc, mem_Icc, tsub_le_iff_right, and_self,
+        gt_iff_lt,
+        ite_eq_right_iff, mul_eq_zero, inv_eq_zero, ite_eq_left_iff, not_lt, zero_eq_mul,
+          mem_compl_iff, mem_singleton_iff,
+        ↓reduceIte]
     -- Integrability of F on each piece
     have hF_int_left : IntervalIntegrable F volume a (t₀ - δ_left ε) :=
       (hint_left ε hε_pos hε_lt).congr_ae
@@ -199,7 +193,9 @@ theorem pv_tendsto_of_crossing_limit_asymmetric
         ∫ t in (t₀ + δ_right ε)..b, (γ t - s)⁻¹ * deriv γ t :=
       intervalIntegral.integral_congr_ae hF_right
     -- Assemble
-    simp_all
+    simp_all only [mem_Ioo, mem_Ico, and_imp, mem_Ioc, mem_Icc, tsub_le_iff_right, and_self,
+      gt_iff_lt,
+      ite_eq_right_iff, mul_eq_zero, inv_eq_zero, ite_eq_left_iff, not_lt, zero_eq_mul, add_zero]
   exact h_limit.congr' h_ev.symm
 
 end ContourIntegral

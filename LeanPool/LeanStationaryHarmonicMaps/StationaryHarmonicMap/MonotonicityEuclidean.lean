@@ -3,8 +3,17 @@ Copyright (c) 2026 Wei Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wei Wang
 -/
+module
+
+public import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusAnalysis
+import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.BallIntegralAC
+import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.BoundaryFromRadial
+import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.MonotonicityFinal
 import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.MonotonicityRoutes
+import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusFormulas
+import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusWeightedDerivative
 import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.RadiusWeightedRepresentation
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # Euclidean weak monotonicity interfaces
@@ -17,6 +26,8 @@ coarea and thin-shell ingredients before `MainTheorem.lean` packages the final
 user-facing statement.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open MeasureTheory Set
@@ -25,10 +36,9 @@ open scoped Topology BigOperators ENNReal
 namespace LeanStationaryHarmonicMaps
 namespace StationaryHarmonicMap
 
-/-- Current strongest packaged weak-map monotonicity interface: primitive
-cutoffs are constructed, thin radial-shell volume control supplies radius
-absolute continuity, and the final boundary-to-monotonicity increment is proved
-inside Lean rather than supplied as an external `hderive` input. -/
+/-- Packaged weak-map monotonicity interface: primitive cutoffs are constructed,
+thin radial-shell volume control supplies radius absolute continuity, and the
+increment formula is derived from the resulting boundary identity. -/
 theorem weakTheta_monotone_from_weakStationaryMapIn_via_radialShellsVolume_primitiveCutoffs_closed
     {n m : ℕ} [NeZero n]
     {u : Domain n → Target m} {Du : Domain n → Gradient n m} {Ω : Set (Domain n)}
@@ -45,18 +55,14 @@ theorem weakTheta_monotone_from_weakStationaryMapIn_via_radialShellsVolume_primi
         (fun rho : ℝ => weakSharpCutoffDefect Du (0 : Domain n) rho)
         (Ioo (0 : ℝ) R0) volume) :
     MonotoneOn (weakTheta Du (0 : Domain n)) (Ioo (0 : ℝ) R0) := by
-  have hac : WeakEnergyAbsolutelyContinuousOnRadii Du R0 :=
-    weakEnergyAbsolutelyContinuousOnRadii_of_W12LocIn_radialShellsVolume
+  have hcalc : WeakBallEnergyOneDimensionalCalculus Du R0 :=
+    weakBallEnergyOneDimensionalCalculus_of_radiusIntegral_W12LocIn_radialShellsVolume
       (n := n) (m := m) (u := u) (Du := Du) (Ω := Ω) (R0 := R0)
-      hthin hmap.1 hclosedBall_subset
-  exact weakTheta_monotone_from_weakStationaryMapIn_via_radialShellsVolume_primitiveCutoffs
+      hR0_nonneg hthin hmap.1 hclosedBall_subset henergy_radius hradial_radius
+  exact weakTheta_monotone_from_weakStationaryMapIn_via_constructed_primitive_cutoffs
     (n := n) (m := m) (u := u) (Du := Du) (Ω := Ω) (R0 := R0)
-    hR0_nonneg hmap hΩ_meas hclosedBall_subset hthin
-    henergy_radius hradial_radius hdefect_loc
-    (fun hboundary {s} {r} hs hsr hr =>
-      weakTheta_increment_eq_weakMonotonicityRhs_of_boundary
-        (n := n) (m := m) (Du := Du) (R0 := R0) (s := s) (r := r)
-        hboundary hac hradial_radius hs hsr hr)
+    hR0_nonneg hmap hΩ_meas hclosedBall_subset
+    henergy_radius hradial_radius hdefect_loc hcalc
 
 /-- Restricted-weight version of the strongest packaged weak-map monotonicity
 interface through primitive cutoffs and thin radial-shell volume control. -/
@@ -493,39 +499,6 @@ theorem weakTheta_increment_eq_weakMonotonicityRhs_from_W12Loc_euclidean
     weakTheta_increment_eq_weakMonotonicityRhs_of_boundary_forWeights
       (n := n) (m := m) (Du := Du) (R0 := R0) (s := s) (r := r)
       hboundary hac hradius.2 hs_pos hsr hr_lt
-
-/-- Final packaged weak-map interface with the primitive-cutoff realization
-constructed from interval integrals and smooth bumps.  The remaining
-one-dimensional inputs are the energy IBP formula and its integrability side
-conditions. -/
-theorem weakTheta_monotone_from_weakStationaryMapIn_via_constructed_primitive
-    {n m : ℕ} [NeZero n]
-    {u : Domain n → Target m} {Du : Domain n → Gradient n m} {Ω : Set (Domain n)}
-    {R0 : ℝ}
-    (hR0_nonneg : 0 ≤ R0)
-    (hmap : WeakStationaryMapIn u Du Ω)
-    (hΩ_meas : MeasurableSet Ω)
-    (hclosedBall_subset : Metric.closedBall (0 : Domain n) R0 ⊆ Ω)
-    (hflat : ScalarCutoffsConstNearOrigin R0)
-    (henergy_radius : WeakEnergyRadiusIntegralFormula Du R0)
-    (hradial_radius : WeakRadialEnergyRadiusIntegralFormula Du R0)
-    (hdefect_loc :
-      LocallyIntegrableOn
-        (fun rho : ℝ => weakSharpCutoffDefect Du (0 : Domain n) rho)
-        (Ioo (0 : ℝ) R0) volume)
-    (henergy_ibp : WeakBallEnergyIntegrationByPartsFormula Du R0)
-    (hibp_int : WeakOneDimensionalIBPIntegrability Du R0)
-    (hderive :
-      WeakBoundaryIdentity Du (0 : Domain n) R0 →
-        ∀ ⦃s r : ℝ⦄, 0 < s → s < r → r < R0 →
-          weakTheta Du (0 : Domain n) r - weakTheta Du (0 : Domain n) s =
-            weakMonotonicityRhs Du (0 : Domain n) s r) :
-    MonotoneOn (weakTheta Du (0 : Domain n)) (Ioo (0 : ℝ) R0) := by
-  exact weakTheta_monotone_from_weakStationaryMapIn_via_realized_ingredients
-    (n := n) (m := m) (u := u) (Du := Du) (Ω := Ω) (R0 := R0)
-    hR0_nonneg hmap hΩ_meas hclosedBall_subset hflat
-    henergy_radius hradial_radius hdefect_loc henergy_ibp hibp_int
-    (weakPrimitiveCutoffRealization R0) hderive
 
 end StationaryHarmonicMap
 end LeanStationaryHarmonicMaps

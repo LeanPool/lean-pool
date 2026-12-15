@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: An exponential improvement for diagonal Ramsey
+  description: Formalizes the exponential improvement for diagonal Ramsey numbers
+    by Campos, Griffiths, Morris and Sahasrabudhe, following Lawrence C. Paulson's
+    Isabelle development in the Archive of Formal Proofs. Includes two ranges of off-diagonal
+    estimates and the steps of the book algorithm. Uses the pool's existing multicolour
+    Ramsey number.
+  authors:
+  - Brian Sanders
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C55
+  - 05D10
+sources:
+- title: An exponential improvement for diagonal Ramsey
+  id: https://arxiv.org/abs/2303.09521
+  relationship: formalizes
+related_formalizations:
+- name: Egly443/CGMS
+  id: https://github.com/Egly443/CGMS
+  relationship: adapts
+  note: 'Source revision recorded on import: 574314fa5fe53407e75c476139f376aa11d66716.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.ramseyNumber_le_four_sub_pow
+  - declaration: SimpleGraph.ramseyNumber_le_four_sub_pow_paulson
+  - declaration: SimpleGraph.ramseyNumber_le_four_sub_pow_sharp
+  - declaration: SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_tenth
+  - declaration: SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_fifth
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

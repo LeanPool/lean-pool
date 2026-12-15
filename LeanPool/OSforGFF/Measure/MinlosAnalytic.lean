@@ -3,23 +3,17 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
 
-import Mathlib.Data.Complex.Basic
-import Mathlib.Analysis.LocallyConvex.Basic
-import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Topology.Algebra.Algebra
-import Mathlib.Topology.Basic
-import Mathlib.Order.Filter.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-
-import LeanPool.OSforGFF.Spacetime.Basic
+public import LeanPool.OSforGFF.Spacetime.Basic
+public import LeanPool.OSforGFF.Bochner.PositiveDefinite
+public import Mathlib.Analysis.CStarAlgebra.Classes
 import LeanPool.OSforGFF.Measure.Minlos
-import Mathlib.MeasureTheory.Measure.Map
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Minlos Analyticity — Symmetry and Moments for Gaussian Measures
@@ -29,6 +23,8 @@ This file provides infrastructure for Gaussian measures constructed via Minlos' 
 - `negMap`, `integral_neg_invariance`: Symmetry under sign flip (uses Minlos uniqueness)
 - `moment_zero_from_realCF`: Zero mean from characteristic functional symmetry
 -/
+
+@[expose] public section
 
 open TopologicalSpace MeasureTheory Complex Filter
 
@@ -48,14 +44,14 @@ namespace MinlosAnalytic
 -/
 structure CovarianceForm where
   /-- The real covariance bilinear form. -/
-  Q : TestFunction → TestFunction → ℝ
+  Q : OSforGFF.TestFunction → OSforGFF.TestFunction → ℝ
   symm : ∀ f g, Q f g = Q g f
   psd  : ∀ f, 0 ≤ Q f f
   cont_diag : Continuous fun f => Q f f
   add_left : ∀ f₁ f₂ g, Q (f₁ + f₂) g = Q f₁ g + Q f₂ g
   smul_left : ∀ (c : ℝ) f g, Q (c • f) g = c * Q f g
   gaussian_cf_pd : IsPositiveDefinite
-    (fun f : TestFunction => Complex.exp (-(1/2 : ℂ) * (Q f f : ℂ)))
+    (fun f : OSforGFF.TestFunction => Complex.exp (-(1/2 : ℂ) * (Q f f : ℂ)))
 
 /-- The negation map on field configurations: T(ω) = -ω -/
 def negMap : FieldConfiguration → FieldConfiguration := fun ω => -ω
@@ -65,43 +61,56 @@ lemma negMap_measurable : Measurable negMap := by
   rw [measurable_iff_comap_le]
   -- Unfold the cylinder σ-algebra instance and distribute comap over iSup
   change (⨆ f,
-    (borel ℝ).comap (fun l : FieldConfiguration => (l : TestFunction →L[ℝ] ℝ) f)).comap negMap ≤
-    ⨆ f, (borel ℝ).comap (fun l : FieldConfiguration => (l : TestFunction →L[ℝ] ℝ) f)
+    (borel ℝ).comap
+      (fun l : FieldConfiguration => (l : OSforGFF.TestFunction →L[ℝ] ℝ) f)).comap negMap ≤
+    ⨆ f, (borel ℝ).comap (fun l : FieldConfiguration => (l : OSforGFF.TestFunction →L[ℝ] ℝ) f)
   rw [MeasurableSpace.comap_iSup]
   apply iSup_le; intro g
   rw [MeasurableSpace.comap_comp]
-  conv_lhs => rw [show (fun l : FieldConfiguration => (l : TestFunction →L[ℝ] ℝ) g) ∘ negMap =
-      Neg.neg ∘ (fun l : FieldConfiguration => (l : TestFunction →L[ℝ] ℝ) g) from by
+  conv_lhs => rw [show
+    (fun l : FieldConfiguration => (l : OSforGFF.TestFunction →L[ℝ] ℝ) g) ∘ negMap =
+      Neg.neg ∘ (fun l : FieldConfiguration => (l : OSforGFF.TestFunction →L[ℝ] ℝ) g) from by
     ext ω; change (-ω) g = -(ω g); rfl]
   rw [← MeasurableSpace.comap_comp]
   have h_neg_meas : (borel ℝ).comap (Neg.neg : ℝ → ℝ) ≤ borel ℝ :=
     measurable_iff_comap_le.mp measurable_neg
-  calc ((borel ℝ).comap Neg.neg).comap (fun l : FieldConfiguration => (l : TestFunction →L[ℝ] ℝ) g)
-      ≤ (borel ℝ).comap (fun l : FieldConfiguration => (l : TestFunction →L[ℝ] ℝ) g) :=
+  calc
+    ((borel ℝ).comap Neg.neg).comap
+      (fun l : FieldConfiguration => (l : OSforGFF.TestFunction →L[ℝ] ℝ) g)
+      ≤ (borel ℝ).comap (fun l : FieldConfiguration => (l : OSforGFF.TestFunction →L[ℝ] ℝ) g) :=
         MeasurableSpace.comap_mono h_neg_meas
-    _ ≤ _ := le_iSup (fun f => (borel ℝ).comap (fun l : FieldConfiguration => (l : TestFunction
-      →L[ℝ] ℝ) f)) g
+    _ ≤ _ := le_iSup (fun f => (borel ℝ).comap
+      (fun l : FieldConfiguration => (l : OSforGFF.TestFunction →L[ℝ] ℝ) f)) g
 
 /-- Symmetry under global sign flip induced by the real Gaussian CF.
     Uses Minlos uniqueness from the bochner library.
 -/
 lemma integral_neg_invariance
-  [IsHilbertNuclear TestFunction] [SeparableSpace TestFunction] [Nonempty TestFunction]
-  [IsTopologicalAddGroup TestFunction] [ContinuousSMul ℝ TestFunction]
+  (h_nuclear : IsHilbertNuclear OSforGFF.TestFunction)
+  (h_separable : SeparableSpace OSforGFF.TestFunction)
+  (h_nonempty : Nonempty OSforGFF.TestFunction)
+  (h_add : IsTopologicalAddGroup OSforGFF.TestFunction)
+  (h_smul : ContinuousSMul ℝ OSforGFF.TestFunction)
   (C : CovarianceForm) (μ : ProbabilityMeasure FieldConfiguration)
-  (h_realCF : ∀ f : TestFunction,
+  (h_realCF : ∀ f : OSforGFF.TestFunction,
      ∫ ω, Complex.exp (Complex.I * (ω f)) ∂μ.toMeasure
        = Complex.exp (-(1/2 : ℂ) * (C.Q f f))) :
   ∀ (f : FieldConfiguration → ℂ), Integrable f μ.toMeasure →
     ∫ ω, f ω ∂μ.toMeasure = ∫ ω, f (-ω) ∂μ.toMeasure := by
+  let := h_nuclear
+  let := h_separable
+  let := h_nonempty
+  let := h_add
+  let := h_smul
   intro f hInt
   classical
   -- Step 1: Define the pushforward measure
   let μneg := μ.toMeasure.map negMap
   have hμneg_prob : IsProbabilityMeasure μneg := by
-    exact Measure.isProbabilityMeasure_map (Measurable.aemeasurable negMap_measurable)
+    exact (Measure.isProbabilityMeasure_map_iff
+      (Measurable.aemeasurable negMap_measurable)).mpr inferInstance
   -- Step 2: Show characteristic functionals are equal
-  have hCF_equal : ∀ g : TestFunction,
+  have hCF_equal : ∀ g : OSforGFF.TestFunction,
       ∫ ω, Complex.exp (Complex.I * (distributionPairing ω g)) ∂μneg
         = ∫ ω, Complex.exp (Complex.I * (distributionPairing ω g)) ∂μ.toMeasure := by
     intro g
@@ -123,23 +132,23 @@ lemma integral_neg_invariance
         (fun ω => starRingEnd ℂ (Complex.exp (Complex.I * (distributionPairing ω g : ℂ)))) := by
       funext ω
       rw [negMap, h_neg_eq, ← Complex.exp_conj]
-      simp_all
+      simp_all only [one_div, neg_mul, ofReal_neg, mul_neg, map_mul, conj_I, conj_ofReal]
     conv_lhs => rw [h_integrand_conj]
     rw [integral_conj]
     simp only [distributionPairing] at *
     rw [h_realCF g]
     have h_CF_is_real : (Complex.exp (-(1/2 : ℂ) * (C.Q g g : ℂ))).im = 0 := by
       have h_eq : (-(1/2 : ℂ) * (C.Q g g : ℂ)) = ((-(1/2 : ℝ) * C.Q g g : ℝ) : ℂ) := by
-        simp_all
+        simp_all only [one_div, neg_mul, ofReal_neg, ofReal_mul, ofReal_inv, ofReal_ofNat]
       rw [h_eq]
       exact Complex.exp_ofReal_im (-(1/2) * C.Q g g)
     rw [Complex.conj_eq_iff_im.mpr h_CF_is_real]
   -- Step 3: Apply uniqueness of measures (Minlos theorem)
   let μneg_prob : ProbabilityMeasure FieldConfiguration := ⟨μneg, hμneg_prob⟩
   have h_cf_cont : Continuous
-      (fun f : TestFunction => Complex.exp (-(1/2 : ℂ) * (C.Q f f : ℂ))) :=
+      (fun f : OSforGFF.TestFunction => Complex.exp (-(1/2 : ℂ) * (C.Q f f : ℂ))) :=
     continuous_exp.comp (continuous_const.mul (continuous_ofReal.comp C.cont_diag))
-  have h_cf_norm : (fun f : TestFunction =>
+  have h_cf_norm : (fun f : OSforGFF.TestFunction =>
       Complex.exp (-(1/2 : ℂ) * (C.Q f f : ℂ))) 0 = 1 := by
     simp [show C.Q 0 0 = 0 from by simpa using C.smul_left 0 0 0]
   have hμeq_prob : μneg_prob = μ := by
@@ -160,18 +169,22 @@ lemma integral_neg_invariance
 
 /-- Zero mean from the real Gaussian characteristic functional, via symmetry and L¹. -/
 lemma moment_zero_from_realCF
-  [IsHilbertNuclear TestFunction] [SeparableSpace TestFunction] [Nonempty TestFunction]
-  [IsTopologicalAddGroup TestFunction] [ContinuousSMul ℝ TestFunction]
+  (h_nuclear : IsHilbertNuclear OSforGFF.TestFunction)
+  (h_separable : SeparableSpace OSforGFF.TestFunction)
+  (h_nonempty : Nonempty OSforGFF.TestFunction)
+  (h_add : IsTopologicalAddGroup OSforGFF.TestFunction)
+  (h_smul : ContinuousSMul ℝ OSforGFF.TestFunction)
   (C : CovarianceForm) (μ : ProbabilityMeasure FieldConfiguration)
-  (h_realCF : ∀ f : TestFunction,
+  (h_realCF : ∀ f : OSforGFF.TestFunction,
      ∫ ω, Complex.exp (Complex.I * (ω f)) ∂μ.toMeasure
        = Complex.exp (-(1/2 : ℂ) * (C.Q f f)))
-  (a : TestFunction)
+  (a : OSforGFF.TestFunction)
   (hInt1 : Integrable (fun ω => (ω a : ℂ)) μ.toMeasure) :
   ∫ ω, (ω a : ℂ) ∂μ.toMeasure = 0 := by
   classical
   -- Symmetry: ∫ f(ω) = ∫ f(-ω)
-  have hInv := integral_neg_invariance C μ h_realCF (fun ω => (ω a : ℂ)) hInt1
+  have hInv := integral_neg_invariance h_nuclear h_separable h_nonempty h_add h_smul
+    C μ h_realCF (fun ω => (ω a : ℂ)) hInt1
   -- Flip integrand: ((-ω) a : ℂ) = - (ω a : ℂ)
   have hflip : (fun ω : FieldConfiguration => ((-ω) a : ℂ)) = (fun ω => - (ω a : ℂ)) := by
     funext ω

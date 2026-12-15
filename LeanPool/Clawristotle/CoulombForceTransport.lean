@@ -3,8 +3,15 @@ Copyright (c) 2026 Vasily Ilin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin
 -/
+module
+
+public import LeanPool.Clawristotle.SchwartzDecayDefs
+public import LeanPool.Clawristotle.TorusInstance
 import LeanPool.Clawristotle.CoulombKernel
+import LeanPool.Clawristotle.IteratedDerivHelpers
 import LeanPool.Clawristotle.VelocityDecayInstance
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Force Transport and IBP Integrability for Coulomb
@@ -13,6 +20,8 @@ Proves integrability of the spatial transport term (v · ∇ₓf · log f), forc
 term ((E + v × B) · ∇ᵥf · log f), and force IBP terms for the Coulomb kernel.
 Uses Schwartz decay, log growth bounds, and the Lorentz force component bound.
 -/
+
+@[expose] public section
 
 open MeasureTheory Matrix Finset BigOperators Real
 
@@ -50,7 +59,8 @@ lemma torusGradX_aestronglyMeasurable
         (x₀ + (0 : ℝ) • (Pi.single i (1 : ℝ) : Fin 3 → ℝ)) := by
       rw [h_eq]; exact hF_diff.hasFDerivAt
     have hline : HasDerivAt (fun t : ℝ => F (x₀ + t • ei)) (fderiv ℝ F x₀ ei) 0 := by
-      convert hF_at.comp_hasDerivAt (x := (0 : ℝ)) hg using 1 <;> rfl
+      convert hF_at.comp_hasDerivAt (x := (0 : ℝ)) hg using 1
+      rfl
     have htendsto_inv : Filter.Tendsto (fun n : ℕ => ((↑n + 1 : ℝ))⁻¹) Filter.atTop
         (nhdsWithin 0 (Set.Ioi 0)) :=
       tendsto_nhdsWithin_iff.mpr ⟨

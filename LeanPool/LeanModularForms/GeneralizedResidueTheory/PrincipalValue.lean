@@ -3,8 +3,13 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Cauchy Principal Value Theory
@@ -12,6 +17,8 @@ import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
 Theory of Cauchy principal value integrals for piecewise C¹ contour integration.
 The principal value approach allows contours to pass through singularities.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
@@ -122,20 +129,14 @@ private theorem aEStronglyMeasurable_pv_integrand
   let S := {t | ε < ‖γ t - z₀‖}
   have hS_meas : MeasurableSet (S ∩ Icc a b) :=
     measurableSet_pv_support γ a b z₀ ε hγ
-  refine ((AEStronglyMeasurable.piecewise hS_meas
+  refine ((AEStronglyMeasurable.piecewise hS_meas.nullMeasurableSet
     ((continuousOn_pv_base f γ a b z₀ ε hf hγ hγ').aestronglyMeasurable hS_meas)
     (aestronglyMeasurable_const :
       AEStronglyMeasurable (fun _ : ℝ => (0 : ℂ))
         (volume.restrict (S ∩ Icc a b)ᶜ))).mono_measure
     Measure.restrict_le_self).congr ?_
   filter_upwards [ae_restrict_mem isClosed_Icc.measurableSet] with t ht
-  simp only [piecewise]
-  by_cases ht_S : t ∈ S
-  · simp only [show t ∈ S ∩ Icc a b from ⟨ht_S, ht⟩,
-      ↓reduceIte, show ε < ‖γ t - z₀‖ from ht_S, ↓reduceIte]
-  · simp only [show t ∉ S ∩ Icc a b from fun h => ht_S h.1,
-      ↓reduceIte, show ¬(ε < ‖γ t - z₀‖) from ht_S,
-      ↓reduceIte]
+  simp only [piecewise, S, mem_inter_iff, mem_ofPred_eq, ht, and_true]
 
 theorem cauchyPrincipalValueIntegrand_integrable
     (f : ℂ → ℂ) (γ : ℝ → ℂ) (a b : ℝ) (z₀ : ℂ)
@@ -218,15 +219,15 @@ private theorem pv_uniform_bound_of_continuous_aux
     le_trans (norm_nonneg _) (hMg' _ ⟨a, left_mem_Icc.mpr hab.le, rfl⟩)
   have hMγ_nn : (0 : ℝ) ≤ Mγ' :=
     le_trans (norm_nonneg _) (hMγ'' a (left_mem_Icc.mpr hab.le))
-  refine ⟨Mg * Mγ' + 1, by linarith [mul_nonneg hMg_nn hMγ_nn],
+  refine ⟨Mg * Mγ' + 1, by linarith only [hMg_nn, hMγ_nn, mul_nonneg hMg_nn hMγ_nn],
     fun ε _ t ht => ?_⟩
   unfold cauchyPrincipalValueIntegrand'; split_ifs with h
   · calc ‖g (γ t) * deriv γ t‖
         = ‖g (γ t)‖ * ‖deriv γ t‖ := norm_mul _ _
       _ ≤ Mg * Mγ' := mul_le_mul (hMg' _ ⟨t, ht, rfl⟩) (hMγ'' t ht)
           (norm_nonneg _) hMg_nn
-      _ ≤ Mg * Mγ' + 1 := by linarith
-  · simp only [norm_zero]; linarith [mul_nonneg hMg_nn hMγ_nn]
+      _ ≤ Mg * Mγ' + 1 := by linarith only []
+  · simp only [norm_zero]; linarith only [hMg_nn, hMγ_nn, mul_nonneg hMg_nn hMγ_nn]
 
 /-- PV exists for continuous integrands on C¹ curves. -/
 theorem cauchyPrincipalValueExists_of_continuous
@@ -252,7 +253,8 @@ theorem cauchyPrincipalValueExists_of_continuous
         exact ⟨Ioo 0 ‖γ t - z₀‖,
           Ioo_mem_nhdsGT (norm_pos_iff.mpr (sub_ne_zero.mpr h)),
           fun ε hε => by
-            simp_all⟩) tendsto_const_nhds⟩
+            simp_all only [gt_iff_lt, mem_Icc, and_imp, mem_Ioo,
+              cauchyPrincipalValueIntegrand'_of_gt]⟩) tendsto_const_nhds⟩
   · filter_upwards [self_mem_nhdsWithin] with ε _
     exact (aEStronglyMeasurable_pv_integrand
       (hg.mono sdiff_subset) hγ hγ').mono_measure
@@ -260,7 +262,12 @@ theorem cauchyPrincipalValueExists_of_continuous
         (by rw [uIoc_of_le hab.le]; exact Ioc_subset_Icc_self)
         le_rfl)
 
-/-- PV exists for singular 1/(z-z₀) integrands on C¹ immersions. -/
+/-- The principal value of `1/(z - z₀)` along a piecewise C¹ immersion exists, given
+`h_crossing_cauchy`.
+
+When the curve avoids `z₀`, existence is proved. When it meets `z₀`, Cauchyness of the
+truncated integrals is the hypothesis `h_crossing_cauchy`, and completeness of `ℂ` supplies
+the limit. -/
 theorem cauchyPrincipalValueExists_of_singular_inv
     (γ : PiecewiseC1Immersion) (z₀ : ℂ)
     (h_crossing_cauchy :

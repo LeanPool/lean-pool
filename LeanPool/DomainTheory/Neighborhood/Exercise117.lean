@@ -3,11 +3,11 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Basic
+public import LeanPool.DomainTheory.Neighborhood.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Rat.Cast.Order
 
 /-!
 # Exercise 1.17 (Scott 1981, PRG-19, §1) — rational open intervals on `ℝ`
@@ -37,6 +37,8 @@ The constructions are `[propext, Quot.sound]`; injectivity uses `exists_rat_btwn
 (Archimedean,
 classical).
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -71,7 +73,7 @@ theorem inter_mem' {X Y : Set ℝ} (hX : ratIntervalMem X) (hY : ratIntervalMem 
       have had : a < d := by exact_mod_cast hza.trans hzd
       have hcb : c < b := by exact_mod_cast hzc.trans hzb
       have hlt : max a c < min b d := by
-        simp_all
+        simp_all only [lt_min_iff, max_lt_iff, and_self]
       have hset : Set.Ioo (a : ℝ) b ∩ Set.Ioo (c : ℝ) d
           = Set.Ioo ((max a c : ℚ) : ℝ) ((min b d : ℚ) : ℝ) := by
         rw [Set.Ioo_inter_Ioo, Rat.cast_max, Rat.cast_min]

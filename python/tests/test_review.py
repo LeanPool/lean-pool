@@ -8,6 +8,13 @@ import types
 # The stub registered by tests/conftest.py; its exception classes carry
 # the status_code attributes the review module's error handling inspects.
 import openai
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def explicit_api_backend(monkeypatch):
+    """Keep legacy API tests explicit; Azure routing has its own test module."""
+    monkeypatch.setenv("REVIEW_BACKEND", "openai")
 
 
 def _file_patch(path: str, body_lines: list[str]) -> str:
@@ -123,254 +130,10 @@ def test_classify_pr_project_root_module_still_counts_as_content() -> None:
     """A project's own root module is content even at depth two."""
     from lean_pool.review import classify_pr, touches_reviewable_content
 
-    assert touches_reviewable_content([("Challenge/TwinPrimes.lean", "added")])
-    assert touches_reviewable_content([("Solution/Widget.lean", "added")])
     assert touches_reviewable_content([("LeanPool/Foo/A.lean", "added")])
     # The generated root index alone is not somebody's contribution.
     assert not touches_reviewable_content([("LeanPool.lean", "modified")])
     assert classify_pr([("LeanPool/NewProj/A.lean", "added")]) == "project"
-
-
-def test_classify_pr_new_challenge_is_challenge() -> None:
-    """Putting an open statement on the board gets the challenge review."""
-    from lean_pool.review import classify_pr
-
-    files = [
-        ("Challenge/TwinPrimes.lean", "added"),
-        ("Challenge/challenges.yml", "modified"),
-        ("Challenge.lean", "modified"),
-    ]
-    assert classify_pr(files) == "challenge"
-
-
-def test_classify_pr_edited_challenge_is_challenge() -> None:
-    """Editing a live statement is reviewed as a challenge, not a refactor."""
-    from lean_pool.review import classify_pr
-
-    assert classify_pr([("Challenge/TwinPrimes.lean", "modified")]) == "challenge"
-
-
-def test_classify_pr_challenge_plus_pool_content_is_not_challenge() -> None:
-    """A bump repairing both libraries keeps the content classification."""
-    from lean_pool.review import classify_pr
-
-    files = [
-        ("Challenge/TwinPrimes.lean", "modified"),
-        ("LeanPool/Foo/A.lean", "modified"),
-    ]
-    assert classify_pr(files) == "refactor"
-
-
-def test_classify_pr_answer_is_solution() -> None:
-    """Adding an answer to a challenge already on the board is a solution."""
-    from lean_pool.review import classify_pr
-
-    files = [
-        ("Solution/TwoPlusTwo.lean", "added"),
-        ("Solution.lean", "modified"),
-        ("Challenge/challenges.yml", "modified"),
-    ]
-    assert classify_pr(files) == "solution"
-
-
-def test_classify_pr_new_challenge_with_its_answer_is_challenge() -> None:
-    """A new board entry is judged as one even when its proof rides along."""
-    from lean_pool.review import classify_pr
-
-    files = [
-        ("Challenge/Widget.lean", "added"),
-        ("Solution/Widget.lean", "added"),
-        ("Challenge/challenges.yml", "modified"),
-    ]
-    assert classify_pr(files) == "challenge"
-
-
-def test_classify_pr_delegated_solution_is_solution() -> None:
-    """A solution backed by a pooled project is still a solution PR."""
-    from lean_pool.review import classify_pr
-
-    files = [
-        ("Solution/Widget.lean", "added"),
-        ("LeanPool/WidgetProof/A.lean", "added"),
-        ("LeanPool/projects.yml", "modified"),
-        ("Challenge/challenges.yml", "modified"),
-    ]
-    assert classify_pr(files) == "solution"
-
-
-def test_plain_solution_pr_skips_the_model(tmp_path) -> None:
-    """Nothing but an answer and its registry entry: nothing to review."""
-    from lean_pool.review import solution_needs_llm_review
-
-    (tmp_path / "Challenge").mkdir()
-    (tmp_path / "Challenge" / "challenges.yml").write_text(
-        "challenges:\n"
-        "  - slug: widget\n"
-        "    entry_module: Challenge.Widget\n"
-        "    statements:\n"
-        "      - declaration: Challenge.Widget.widget_exists\n"
-        "        informal: A widget exists.\n"
-        "    solution:\n"
-        "      module: Solution.Widget\n"
-    )
-    files = [
-        ("Solution/Widget.lean", "added"),
-        ("Solution.lean", "modified"),
-        ("Challenge/challenges.yml", "modified"),
-    ]
-
-    assert solution_needs_llm_review(files, tmp_path) is None
-
-
-def test_solution_pr_touching_the_statement_is_reviewed(tmp_path) -> None:
-    """Anything beyond the answer itself gets a reading."""
-    from lean_pool.review import solution_needs_llm_review
-
-    (tmp_path / "Challenge").mkdir()
-    (tmp_path / "Challenge" / "challenges.yml").write_text("challenges: []\n")
-    files = [
-        ("Solution/Widget.lean", "added"),
-        ("Challenge/Widget.lean", "modified"),
-    ]
-
-    reason = solution_needs_llm_review(files, tmp_path)
-
-    assert reason is not None
-    assert "Challenge/Widget.lean" in reason
-
-
-def test_solution_pr_for_a_definition_hole_is_reviewed(tmp_path) -> None:
-    """Comparator matches a hole by name and type only, so a human looks."""
-    from lean_pool.review import solution_needs_llm_review
-
-    (tmp_path / "Challenge").mkdir()
-    (tmp_path / "Challenge" / "challenges.yml").write_text(
-        "challenges:\n"
-        "  - slug: widget\n"
-        "    entry_module: Challenge.Widget\n"
-        "    statements:\n"
-        "      - declaration: Challenge.Widget.widget_bound\n"
-        "        informal: The answer exceeds 37.\n"
-        "    definitions:\n"
-        "      - declaration: Challenge.Widget.answer\n"
-        "        informal: The answer.\n"
-        "    solution:\n"
-        "      module: Solution.Widget\n"
-    )
-    files = [("Solution/Widget.lean", "added")]
-
-    reason = solution_needs_llm_review(files, tmp_path)
-
-    assert reason is not None
-    assert "definition hole" in reason
-
-
-def test_render_comment_solution_mode() -> None:
-    """A solution review defers correctness to the comparator check."""
-    from lean_pool.review import LLM_REVIEW_MARKER, render_comment
-
-    body = render_comment(
-        {
-            "summary": "Proves the two-plus-two fixture by decide.",
-            "assessment": {
-                "touches_challenge_statement": False,
-                "definition_hole_risk": "none",
-                "proof_quality": 4,
-                "assessment_one_sentence": "One-line proof, nothing to flag.",
-            },
-            "verdict": "approve",
-            "findings": [],
-        },
-        model="gpt-5.5",
-        usage=None,
-        tier="flex",
-        reviewed_head_sha="deadbeef",
-        kind="solution",
-    )
-
-    assert body.startswith(LLM_REVIEW_MARKER)
-    assert "LLM review — challenge solution" in body
-    assert "Correctness is decided by" in body
-    assert "| Touches the challenge statement | ✅ no |" in body
-    assert "| Definition-hole risk | ✅ `none` |" in body
-    assert "SOLUTION_REVIEW_RULES.md" in body
-    assert "| Fit |" not in body
-
-
-def test_render_solution_skip_comment_is_sticky_and_explains_itself() -> None:
-    """The skip note replaces the review and says what did the checking."""
-    from lean_pool.review import LLM_REVIEW_MARKER, render_solution_skip_comment
-
-    body = render_solution_skip_comment("deadbeef")
-
-    assert body.startswith(LLM_REVIEW_MARKER)
-    assert "skipped" in body
-    assert "Correctness is decided by" in body
-    assert "deadbeef" in body
-
-
-def test_render_comment_challenge_mode() -> None:
-    """A challenge review shows faithfulness, vacuity, and a size estimate."""
-    from lean_pool.review import LLM_REVIEW_MARKER, render_comment
-
-    body = render_comment(
-        {
-            "summary": "Adds the twin prime conjecture as an open statement.",
-            "assessment": {
-                "significance": "high",
-                "faithfulness": "faithful",
-                "faithfulness_note": "Set.Infinite over {p | p.Prime ∧ (p+2).Prime}.",
-                "source_match": "matches",
-                "vacuity_risk": "none",
-                "difficulty": "open_problem",
-                "estimated_lines": 25000,
-                "estimate_basis": "No known proof; Zhang-style machinery is absent.",
-                "already_formalized": "",
-                "assessment_one_sentence": "A correctly stated famous open problem.",
-            },
-            "verdict": "approve",
-            "findings": [],
-        },
-        model="gpt-5.5",
-        usage=None,
-        tier="flex",
-        reviewed_head_sha="deadbeef",
-        kind="challenge",
-    )
-
-    assert body.startswith(LLM_REVIEW_MARKER)
-    assert "LLM review — challenge" in body
-    assert "| Faithful to the prose | ✅ `faithful` |" in body
-    assert "| Vacuity risk | ✅ `none` |" in body
-    assert "~25,000 lines" in body
-    assert "Zhang-style machinery is absent" in body
-    assert "CHALLENGE_REVIEW_RULES.md" in body
-    # Project- and refactor-only fields must not leak into a challenge review.
-    assert "| Fit |" not in body
-    assert "| Brittleness |" not in body
-
-
-def test_render_challenge_assessment_flags_existing_formalization() -> None:
-    """A challenge that duplicates existing work says so in the table."""
-    from lean_pool.review import render_challenge_assessment
-
-    table = render_challenge_assessment(
-        {
-            "assessment": {
-                "significance": "low",
-                "faithfulness": "mismatch",
-                "source_match": "unverifiable",
-                "vacuity_risk": "possible",
-                "difficulty": "exercise",
-                "estimated_lines": 40,
-                "already_formalized": "Nat.exists_infinite_primes",
-            }
-        }
-    )
-
-    assert "🛑 `mismatch`" in table
-    assert "🛑 `Nat.exists_infinite_primes`" in table
-    assert "~40 lines" in table
 
 
 def test_render_comment_refactor_mode() -> None:
@@ -388,7 +151,7 @@ def test_render_comment_refactor_mode() -> None:
                 "risk": "medium",
                 "assessment_one_sentence": "Shorter, but more fragile.",
             },
-            "verdict": "needs_discussion",
+            "verdict": "request_changes",
             "findings": [],
         },
         model="gpt-5.5",
@@ -406,149 +169,6 @@ def test_render_comment_refactor_mode() -> None:
     # Project-only assessment fields must not leak into a refactor review.
     assert "| Fit |" not in body
     assert "| Level |" not in body
-
-
-def test_fit_diff_under_budget_is_untouched() -> None:
-    """A diff inside the token budget is sent verbatim, with no truncation."""
-    from lean_pool.review import fit_diff_to_budget
-
-    diff = _file_patch("LeanPool/Foo/A.lean", ["import Mathlib", "-- tiny"]) + "\n"
-    fitted, truncation = fit_diff_to_budget(diff, budget_tokens=10_000)
-
-    assert fitted == diff
-    assert truncation is None
-
-
-def test_fit_diff_elides_largest_files_first() -> None:
-    """Oversized diffs lose the biggest file bodies but keep paths and heads."""
-    from lean_pool.review import (
-        CHARS_PER_TOKEN_ESTIMATE,
-        ELISION_MARKER,
-        fit_diff_to_budget,
-    )
-
-    small = _file_patch(
-        "LeanPool/Tiny/Small.lean", [f"KEEP_SMALL line {i}" for i in range(5)]
-    )
-    huge = _file_patch(
-        "LeanPool/Big/Certificate.lean",
-        [f"BULK_CERT interval case {i} padding 12345/67890" for i in range(400)],
-    )
-    medium = _file_patch(
-        "LeanPool/Mid/Medium.lean",
-        [f"KEEP_MEDIUM padding padding {i}" for i in range(50)],
-    )
-    diff = "\n".join([small, huge, medium]) + "\n"
-
-    budget_tokens = 4_000
-    fitted, truncation = fit_diff_to_budget(diff, budget_tokens=budget_tokens)
-
-    assert truncation is not None
-    assert truncation.total_files == 3
-    assert truncation.elided_files == 1
-    assert not truncation.hard_truncated
-    assert truncation.original_chars == len(diff)
-    assert truncation.final_chars == len(fitted)
-    assert len(fitted) <= int(budget_tokens * CHARS_PER_TOKEN_ESTIMATE)
-    # The elided file keeps its path, head lines, and an elision marker
-    # recording the dropped line counts.
-    assert "diff --git a/LeanPool/Big/Certificate.lean" in fitted
-    assert "+BULK_CERT interval case 0 " in fitted
-    assert "case 399" not in fitted
-    assert ELISION_MARKER in fitted
-    assert "361 of 401 patch lines omitted" in fitted
-    # Small files survive in full, in their original order.
-    assert "+KEEP_SMALL line 4" in fitted
-    assert "+KEEP_MEDIUM padding padding 49" in fitted
-    assert (
-        fitted.index("Small.lean")
-        < fitted.index("Certificate.lean")
-        < fitted.index("Medium.lean")
-    )
-
-
-def test_fit_diff_hard_truncates_as_last_resort() -> None:
-    """When even fully elided files overflow, the diff tail is cut outright."""
-    from lean_pool.review import ELISION_MARKER, fit_diff_to_budget
-
-    diff = (
-        "\n".join(
-            _file_patch(
-                f"LeanPool/Bulk/File{n}.lean",
-                [f"generated case {n}.{i}" for i in range(60)],
-            )
-            for n in range(40)
-        )
-        + "\n"
-    )
-    fitted, truncation = fit_diff_to_budget(diff, budget_tokens=500)
-
-    assert truncation is not None
-    assert truncation.hard_truncated
-    assert len(fitted) < 1_500
-    assert ELISION_MARKER in fitted
-    assert "remainder of the diff omitted" in fitted
-
-
-def test_request_review_refits_after_token_overflow(monkeypatch) -> None:
-    """An "input tokens exceed" API rejection refits the diff, not the run."""
-    from lean_pool import review
-
-    calls: list[str] = []
-    payload_json = '{"summary": "ok", "verdict": "approve", "findings": []}'
-
-    class _FakeCompletions:
-        """Rejects the first request as oversized, accepts the second."""
-
-        def create(self, **kwargs):
-            """Record the user message and answer like the OpenAI client."""
-            assert kwargs["service_tier"] == "flex"
-            calls.append(kwargs["messages"][1]["content"])
-            if len(calls) == 1:
-                raise openai.BadRequestError(
-                    "Input tokens exceed the configured limit of 922000 "
-                    "tokens. Your messages resulted in 1556823 tokens."
-                )
-            message = types.SimpleNamespace(content=payload_json)
-            return types.SimpleNamespace(
-                choices=[types.SimpleNamespace(message=message)], usage=None
-            )
-
-    class _FakeClient:
-        """Stub OpenAI client exposing chat.completions.create."""
-
-        def __init__(self) -> None:
-            """Wire up the fake chat.completions endpoint."""
-            self.chat = types.SimpleNamespace(completions=_FakeCompletions())
-
-    monkeypatch.setattr(review, "OpenAI", lambda timeout: _FakeClient())
-    monkeypatch.setattr(review, "MAX_INPUT_TOKENS", 3_000)
-
-    big = _file_patch(
-        "LeanPool/Big/Generated.lean",
-        [f"machine generated bulk case line {i}".ljust(40, ".") for i in range(100)],
-    )
-    small = _file_patch("LeanPool/Tiny/Card.lean", ["KEEP_ME"] * 10)
-    diff = "\n".join([big, small]) + "\n"
-
-    result = review.request_review(
-        model="gpt-5.5", rules="R" * 200, diff=diff, system_prompt="Review."
-    )
-
-    assert result.payload == {"summary": "ok", "verdict": "approve", "findings": []}
-    assert result.usage is None
-    assert result.tier == "flex"
-    # The stubbed response reports no model, so the requested one stands.
-    assert result.model == "gpt-5.5"
-    # First attempt sent the full diff; the retry elided the big file.
-    assert len(calls) == 2
-    assert review.ELISION_MARKER not in calls[0]
-    assert "case line 99" in calls[0]
-    assert review.ELISION_MARKER in calls[1]
-    assert len(calls[1]) < len(calls[0])
-    assert "+KEEP_ME" in calls[1]
-    assert result.truncation is not None
-    assert result.truncation.elided_files == 1
 
 
 def test_request_review_reraises_unrelated_bad_request(monkeypatch) -> None:
@@ -668,6 +288,140 @@ def test_request_review_drops_rejected_effort(monkeypatch) -> None:
     assert result.effort is None
 
 
+class _ScriptedClient:
+    """Stub OpenAI client that records requests and replays scripted outcomes."""
+
+    def __init__(self, outcomes: list) -> None:
+        """Queue one outcome per request: an exception to raise or ``None``."""
+        self.requests: list[dict] = []
+        self._outcomes = list(outcomes)
+        self.chat = types.SimpleNamespace(
+            completions=types.SimpleNamespace(create=self._create)
+        )
+
+    def _create(self, **kwargs):
+        """Record the request, then raise or answer as scripted."""
+        self.requests.append(kwargs)
+        outcome = self._outcomes.pop(0)
+        if outcome is not None:
+            raise outcome
+        message = types.SimpleNamespace(content='{"summary": "ok"}')
+        usage = types.SimpleNamespace(prompt_tokens=1_000_000, completion_tokens=0)
+        return types.SimpleNamespace(
+            choices=[types.SimpleNamespace(message=message)],
+            usage=usage,
+            model=kwargs["model"],
+        )
+
+
+def _review_through(client: _ScriptedClient, monkeypatch, model: str):
+    """Run one explicit-API review of a tiny diff through ``client``."""
+    from lean_pool import review
+
+    monkeypatch.setattr(review, "OpenAI", lambda timeout: client)
+    return review.request_review(
+        model=model,
+        rules="rules",
+        diff="diff --git a/x b/x\n",
+        system_prompt="s",
+        effort="xhigh",
+    )
+
+
+def test_default_model_is_the_model_the_restricted_worker_serves() -> None:
+    """The client default and the worker pin cannot drift within a revision."""
+    from lean_pool import codex_review, review
+
+    assert review.DEFAULT_MODEL == codex_review.MODEL
+    assert review.priced_tiers(review.DEFAULT_MODEL) == {"standard"}
+
+
+def test_standard_only_model_is_requested_and_priced_at_standard(monkeypatch) -> None:
+    """A model without a Flex rate never goes out on an unpriced tier."""
+    from lean_pool import review
+
+    client = _ScriptedClient([None])
+    result = _review_through(client, monkeypatch, review.DEFAULT_MODEL)
+
+    assert [request["service_tier"] for request in client.requests] == ["default"]
+    assert result.tier == "standard"
+    footer = review.render_usage(result.usage, result.model, result.tier, result.effort)
+    assert "**Cost:** $16.0000" in footer
+    assert "no pricing recorded" not in footer
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        openai.BadRequestError("Invalid service_tier."),
+        openai.RateLimitError("Rate limit reached."),
+        openai.APIStatusError("Internal server error."),
+    ],
+    ids=["400", "429", "500"],
+)
+def test_standard_only_model_never_retries_on_another_tier(monkeypatch, error) -> None:
+    """With one priced tier there is nothing to fall back to: errors surface."""
+    from lean_pool import review
+
+    client = _ScriptedClient([error])
+    with pytest.raises(type(error)):
+        _review_through(client, monkeypatch, review.DEFAULT_MODEL)
+
+    assert [request["service_tier"] for request in client.requests] == ["default"]
+
+
+def test_standard_only_model_keeps_its_tier_when_effort_is_rejected(
+    monkeypatch,
+) -> None:
+    """Dropping a rejected effort value does not change the requested tier."""
+    from lean_pool import review
+
+    rejection = openai.BadRequestError(
+        "Unsupported value for parameter 'reasoning_effort'."
+    )
+    client = _ScriptedClient([rejection, None])
+    result = _review_through(client, monkeypatch, review.DEFAULT_MODEL)
+
+    assert [request["service_tier"] for request in client.requests] == [
+        "default",
+        "default",
+    ]
+    assert "reasoning_effort" not in client.requests[1]
+    assert result.tier == "standard"
+    assert result.effort is None
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        openai.RateLimitError("Flex capacity exhausted."),
+        openai.APIStatusError("Internal server error."),
+    ],
+    ids=["429", "500"],
+)
+def test_flex_priced_model_starts_on_flex_and_falls_back(monkeypatch, error) -> None:
+    """Models with a Flex rate keep the Flex-first route and its fallback."""
+    first_try = _ScriptedClient([None])
+    assert _review_through(first_try, monkeypatch, "gpt-5.6-sol").tier == "flex"
+    assert [request["service_tier"] for request in first_try.requests] == ["flex"]
+
+    fallback = _ScriptedClient([error, None])
+    assert _review_through(fallback, monkeypatch, "gpt-5.6-sol").tier == "standard"
+    assert [request["service_tier"] for request in fallback.requests] == [
+        "flex",
+        "auto",
+    ]
+
+
+def test_flex_priced_model_does_not_retry_a_bad_request(monkeypatch) -> None:
+    """A 400 on Flex is a request defect, not missing capacity."""
+    client = _ScriptedClient([openai.BadRequestError("Invalid value.")])
+    with pytest.raises(openai.BadRequestError):
+        _review_through(client, monkeypatch, "gpt-5.6-sol")
+
+    assert [request["service_tier"] for request in client.requests] == ["flex"]
+
+
 def test_pricing_rates_prefix_match_and_long_context() -> None:
     """Snapshot names price by family prefix; big inputs hit the long rate."""
     from lean_pool import review
@@ -710,7 +464,7 @@ def test_render_comment_notes_truncation() -> None:
     from lean_pool.review import LLM_REVIEW_MARKER, DiffTruncation, render_comment
 
     body = render_comment(
-        {"summary": "Reviewed a reduced diff.", "verdict": "needs_discussion"},
+        {"summary": "Reviewed a reduced diff.", "verdict": "request_changes"},
         model="gpt-5.5",
         usage=None,
         tier="flex",
@@ -734,7 +488,7 @@ def test_render_comment_notes_truncation() -> None:
 def test_every_review_mode_asks_for_literal_unicode(monkeypatch) -> None:
     """The notation rule reaches the model whichever mode is reviewing.
 
-    PR #289's challenge review came back with `over ^R09` where `over ℚ`
+    An earlier review came back with `over ^R09` where `over ℚ`
     belonged, so a Lean review that cannot render its own notation is a
     regression worth a test.
     """
@@ -927,38 +681,41 @@ def _outcome(key, verdict="pass", payload=None, usage=None):
     return review.RubricOutcome(spec=spec, result=result, verdict=verdict)
 
 
-def test_advisory_rubric_block_is_recorded_as_discuss() -> None:
-    """Code quality informs the maintainer; it does not veto a merge."""
+def test_rubric_verdicts_are_binary() -> None:
+    """Rubrics decide; there is no third, defer-to-a-human verdict."""
     from lean_pool import review
 
     quality = next(s for s in review.PROJECT_RUBRICS if not s.blocking)
     faithfulness = next(s for s in review.PROJECT_RUBRICS if s.blocking)
 
-    assert review.normalize_rubric_verdict(quality, {"verdict": "block"}) == "discuss"
+    # Code quality is advisory: it flags, it never vetoes a merge.
+    assert review.normalize_rubric_verdict(quality, {"verdict": "block"}) == "flag"
+    assert review.normalize_rubric_verdict(quality, {"verdict": "pass"}) == "pass"
     assert (
         review.normalize_rubric_verdict(faithfulness, {"verdict": "block"}) == "block"
     )
-    # An unreadable verdict is a review for a human, never a silent pass.
-    assert review.normalize_rubric_verdict(faithfulness, {}) == "discuss"
-    assert (
-        review.normalize_rubric_verdict(faithfulness, {"verdict": "approve"})
-        == "discuss"
-    )
+    # An unreadable or retired verdict fails closed, never a silent pass.
+    assert review.normalize_rubric_verdict(faithfulness, {}) == "block"
+    for retired in ("discuss", "approve"):
+        assert (
+            review.normalize_rubric_verdict(faithfulness, {"verdict": retired})
+            == "block"
+        )
 
 
 def test_aggregate_verdict_is_deterministic() -> None:
-    """Block beats discuss beats pass, and a partial diff cannot approve."""
+    """Any block requests changes, flags never do, and a partial diff cannot approve."""
     from lean_pool.review import aggregate_verdict
 
     all_pass = [_outcome("faithfulness"), _outcome("novelty")]
     one_block = [_outcome("faithfulness", "block"), _outcome("novelty")]
-    one_discuss = [_outcome("faithfulness"), _outcome("quality", "discuss")]
+    one_flag = [_outcome("faithfulness"), _outcome("quality", "flag")]
 
     assert aggregate_verdict(all_pass, truncated=False) == "approve"
     assert aggregate_verdict(one_block, truncated=False) == "request_changes"
-    assert aggregate_verdict(one_discuss, truncated=False) == "needs_discussion"
+    assert aggregate_verdict(one_flag, truncated=False) == "approve"
     # Nobody read the elided files, so clean rubrics still cannot approve.
-    assert aggregate_verdict(all_pass, truncated=True) == "needs_discussion"
+    assert aggregate_verdict(all_pass, truncated=True) == "request_changes"
     assert aggregate_verdict(one_block, truncated=True) == "request_changes"
 
 
@@ -996,7 +753,7 @@ def test_rubric_comment_carries_table_facts_and_findings() -> None:
                 ],
             },
         ),
-        _outcome("quality", verdict="discuss"),
+        _outcome("quality", verdict="flag"),
     ]
 
     body = render_rubric_comment(
@@ -1091,7 +848,7 @@ def test_rubric_usage_sums_cost_across_calls() -> None:
 
     line = _render_rubric_usage(outcomes, "xhigh")
 
-    assert "20,000 in / 4,000 out across 2 rubric calls" in line
+    assert "20,000 in / 4,000 out across 2 model calls" in line
     assert "**Tier:** `flex`" in line
     assert "**Effort:** `xhigh`" in line
     # 2 x (10k x $2.50/M + 2k x $15/M) = 2 x $0.055 = $0.11 on flex.
@@ -1139,7 +896,7 @@ def test_infra_skip_comment_is_sticky_and_explains_itself() -> None:
 
     assert body.startswith(LLM_REVIEW_MARKER)
     assert "**Reviewed head:** `abc123`" in body
-    assert "no project, challenge, or solution here to judge" in body
+    assert "no project here to judge" in body
     # No verdict, because there is no contribution to have a verdict about.
     assert "**Verdict:**" not in body
 
@@ -1198,5 +955,4 @@ def test_gather_prior_art_skips_kinds_with_nothing_new_to_check(monkeypatch) -> 
     from lean_pool import review
 
     assert review.gather_prior_art("refactor", "abc123", "o/r") is None
-    assert review.gather_prior_art("solution", "abc123", "o/r") is None
     assert review.gather_prior_art("infra", "abc123", "o/r") is None

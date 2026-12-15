@@ -1,0 +1,374 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Discrete Malliavin–Stein calculus for independent random variables
+  description: Malliavin calculus for functionals of finitely many independent finite
+    random variables and its application to normal approximation by Stein's method,
+    stated in Mathlib's language. The headline bounds the dual 1-Wasserstein distance
+    between the law of a centred functional F and the standard Gaussian, in terms
+    of the gradient D, the pseudo-inverse of the number operator L and resampling
+    differences, with an explicit constant; it rests on a proof that the solution
+    of the Gaussian Stein equation for a K-Lipschitz test function has derivative
+    bounded by (1 + √(2/π))K and 2K-Lipschitz derivative. The underlying calculus
+    is developed in full (gradient, divergence and number operator, integration by
+    parts, the Hoeffding chaos decomposition, the spectral decomposition of the number
+    operator, the carré du champ and a covariance representation), with the L² orthogonality
+    and Parseval identity for centred products of independent variables. Supporting
+    files bound Kolmogorov distance to a law of bounded density in terms of uniform
+    control of 1-Lipschitz expectations. They also give a signed Bochner-integral form
+    of the scalar Poisson Mecke identity, Poisson changes of intensity, KL invariance
+    under measurable maps with an almost-sure measurable left inverse, the Gibbs
+    variational principle, and the relative entropy between two Poisson distributions.
+    Further files extend this beyond finite state spaces. For independent variables with
+    arbitrary measurable state spaces they give the Hoeffding decomposition of bounded
+    functionals, with the gradient and number operator acting diagonally on it and the
+    covariance formula. For Poisson random measures of finite intensity they give the Girsanov
+    density under a change of intensity, mutual absolute continuity, and the relative entropy
+    KL(π_{φΛ} ‖ π_Λ) = ∫ (φ log φ - φ + 1) dΛ. They prove Campbell's formula for σ-finite
+    intensities and compute the relative entropy of finite products of Poisson laws.
+    On the entropy side they also give Bennett's
+    inequality for 1-Lipschitz functionals of Poisson laws, of their finite products and of
+    finitely many cell counts of a Poisson random measure, and the dual transport
+    inequality r klFun(1 + |∫ g dν - ∫ g dπ| / r) ≤ KL(ν ‖ π); the transport inequality for
+    sub-Gaussian test functions; and the equality case of the data processing inequality, which
+    holds exactly for sufficient maps. Finally they give Hoeffding's variance formula for
+    U-statistics of finitely many i.i.d. variables with finite range, and the bound of the
+    Kolmogorov distance to a law of bounded density by a power 1/(k + 1) of the smooth
+    Wasserstein distance of order k. On finite products they also give the Ornstein–Uhlenbeck
+    semigroup with its Mehler formula and commutation with the gradient, the integral formula
+    for the pseudo-inverse of the number operator and the uniqueness of the Hoeffding
+    decomposition. For infinite products of Poisson laws they prove mutual singularity for
+    distinct constant rates with positive base rate, a density formula for finite changes
+    from positive base rates, and an equivalence criterion for eventually constant rates
+    and positive factors. The Hellinger series form of Kakutani's dichotomy for countable
+    products of equivalent probability measures is proved and applied to products of Poisson
+    laws. The Poisson random measure laws for σ-finite intensities Λ and φΛ with measurable
+    0 < φ < ∞ are equivalent or mutually singular according as ∫ (1 - √φ)² dΛ is finite or
+    infinite. The equivalent case gives a Girsanov identity under measurable deterministic
+    transport taking φΛ to Λ. For infinitely many independent variables the toolkit gives the
+    unconditional Hoeffding expansion in L², the gradient, number operator on its weighted
+    square-summability domain, and Efron–Stein inequality. For sequences it proves the Clark
+    formula and the divergence of square-summable adapted processes. It also computes Döbler
+    and Peccati's combinatorial constant C_d for d ≤ 10 and transfers the convex-set Kolmogorov
+    bound to correlated Gaussian targets.
+    Limit-theorem files add Feller's converse to the Lindeberg theorem
+    (the Lindeberg condition is necessary for the central limit theorem of an infinitesimal
+    triangular array, which with Tau Ceti's sufficiency direction gives the Lindeberg–Feller
+    characterisation), and a fourth-moment bound of Döbler–Peccati type for functionals in a
+    Hoeffding chaos of independent variables with arbitrary laws, proved by Stein's method with
+    resampling. They also give the Gaussian Stein solution for the test functions 1_{(-∞, z]}
+    with its bounds and Taylor estimate, Gaussian convolution and deconvolution along sequences
+    on varying probability spaces with an L² Slutsky lemma and the subsequence principle, moment
+    bounds for polynomials in centred independent Bernoulli variables, and the Harris inequality
+    for product Bernoulli measures as a corollary of Mathlib's FKG inequality.
+    They also prove Stein's characterization of the standard Gaussian law
+    by the operator f' - x f on bounded smooth test functions.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60E05
+  - 60H07
+  - 60G55
+  - 94A17
+  - 60F05
+  - 60E15
+sources:
+- title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung
+  id: https://doi.org/10.1007/BF01218878
+  relationship: formalizes
+  authors:
+  - William Feller
+  note: Necessity of the Lindeberg condition for infinitesimal triangular arrays. The Lean proof uses
+    the product approximation in Billingsley, Probability and Measure, Section 28, equation (28.7),
+    and a direct cosine-tail estimate. Example 28.4 supplies the corresponding Gaussian characterization.
+- title: Quantitative de Jong theorems in any dimension
+  id: https://doi.org/10.1214/16-EJP19
+  relationship: formalizes
+  authors:
+  - Christian Döbler
+  - Giovanni Peccati
+  note: A resampling variant inspired by the proof of Theorem 1.3, for independent variables
+    with arbitrary laws. The Lean result uses an explicit fourth-order resampling remainder
+    and assumes the chaos condition and vanishing of the high-order components of F² − 1.
+    The combinatorial constant C_d of arXiv:1603.00804v4, equation (50), computed for d ≤ 10.
+    The central-binomial comparison is derived in Lean from that definition.
+- title: A lower bound for the critical probability in a certain percolation process
+  id: https://doi.org/10.1017/S0305004100034241
+  relationship: background
+  authors:
+  - Theodore E. Harris
+  note: Harris's inequality for product Bernoulli measures, obtained from Mathlib's FKG
+    inequality.
+- title: On Equivalence of Infinite Product Measures
+  id: https://doi.org/10.2307/1969123
+  relationship: formalizes
+  authors:
+  - Shizuo Kakutani
+  note: The dichotomy for products of equivalent factors is proved in its series form with the
+    Hellinger affinities, and applied to Poisson laws and Poisson random measures. Singularity
+    for distinct constant Poisson rates is also proved through the strong law.
+- title: Malliavin and Dirichlet structures for independent random variables
+  relationship: formalizes
+  id: https://doi.org/10.1016/j.spa.2018.07.019
+  authors:
+  - Laurent Decreusefond
+  - Hélène Halconruy
+  note: The finite-product form of Theorem 5.9 uses all 1-Lipschitz tests and its
+    Gaussian Stein coefficient on the gradient discrepancy. Theorems 2.12 (Mehler formula)
+    and 2.13 are formalized for finite products, with the keep and refresh probabilities
+    e^{-t} and 1 - e^{-t} so that P_0 is the identity, and with the semigroup on the right of
+    (6) acting on the coordinates other than a. Lemma 3.2 and Theorem 3.3 give the direct
+    countable-product antecedent of the Clark formula. The Lean limit holds on all of L².
+- title: On the Malliavin calculus on product spaces and an infinite de Jong theorem
+  relationship: formalizes
+  id: https://arxiv.org/abs/2609.15725v1
+  authors:
+  - Christian Döbler
+  note: Proposition 2.13 gives the Mehler interpretation for nonnegative time, Remark 2.12
+    explains the gradient commutation, and Lemma 2.14 gives the centered pseudo-inverse formula.
+- title: New bounds for normal approximation on product spaces with applications
+    to monochromatic edges, random sums and an infinite de Jong CLT
+  id: https://arxiv.org/abs/2403.14334
+  relationship: formalizes
+  authors:
+  - Christian Döbler
+  note: Equations (10)–(11) and Propositions 2.9 and 2.13 give the decomposition,
+    eigenspace characterization, and covariance formula specialized here.
+- title: Lectures on the Poisson Process
+  id: https://doi.org/10.1017/9781316104477
+  relationship: formalizes
+  authors:
+  - Günter Last
+  - Mathew Penrose
+  note: Proposition 1.1 gives the scalar identity for nonnegative tests. The Lean
+    statement uses Bochner integrals of signed tests.
+- title: Normal Approximation by Stein’s Method
+  id: https://doi.org/10.1007/978-3-642-15007-4
+  relationship: formalizes
+  authors:
+  - Louis H. Y. Chen
+  - Larry Goldstein
+  - Qi-Man Shao
+  note: Section 2.1, equation (2.3), gives the Gaussian Stein solution for 1_{(-∞, z]}. The bounds
+    use Lemma 2.3 for these indicators and Lemma 2.4 for Lipschitz test functions.
+- title: Information Divergences and Likelihood Ratios of Poisson Processes and Point Patterns
+  id: https://doi.org/10.1109/TIT.2024.3472448
+  relationship: formalizes
+  authors:
+  - Lasse Leskelä
+  note: The relative entropy of Poisson random measures of finite intensity.
+- title: A Course on Point Processes
+  id: https://doi.org/10.1007/978-1-4613-9308-5
+  relationship: formalizes
+  authors:
+  - Rolf-Dieter Reiss
+  note: The density of a Poisson random measure under a change of finite intensity.
+- title: A class of statistics with asymptotically normal distribution
+  id: https://doi.org/10.1214/aoms/1177730196
+  relationship: formalizes
+  authors:
+  - Wassily Hoeffding
+  note: Source of the U-statistic variance formula, formalized for finite ranges.
+    Hoeffding's U-statistic decomposition is the precursor of the general ANOVA decomposition.
+- title: The Jackknife Estimate of Variance
+  id: https://doi.org/10.1214/aos/1176345462
+  relationship: formalizes
+  authors:
+  - Bradley Efron
+  - Charles Stein
+  note: Section 2 gives the orthogonal ANOVA decomposition for general independent inputs.
+    The covariance formula is its polarization.
+- title: Fundamentals of Stein's method
+  id: https://doi.org/10.1214/11-PS182
+  relationship: formalizes
+  authors:
+  - Nathan Ross
+  note: The smoothing argument of Proposition 1.2, from Lipschitz test functions to indicators,
+    is extended here to orthants and convex sets of R^d through a boundary layer. Lemma 2.1
+    (Stein's lemma, after C. Stein, Proc. Sixth Berkeley Symp. 1972) is formalized for bounded
+    test functions with bounded first two derivatives, through the characteristic function.
+- title: On Hoeffding decomposition in L_p
+  id: https://doi.org/10.1215/ijm/1336049990
+  relationship: formalizes
+  authors:
+  - Stanisław Kwapień
+  note: Section 1 writes the finite-set projections as sums of Hoeffding components and proves
+    their convergence by the martingale convergence theorem; formalized here in L² for an
+    independent sequence.
+- title: On the Malliavin calculus on product spaces and an infinite de Jong theorem
+  id: https://arxiv.org/abs/2609.15725
+  relationship: formalizes
+  authors:
+  - Christian Döbler
+  note: Proposition 2.1 gives the orthogonal Hoeffding expansion of a square-integrable
+    functional of infinitely many independent variables.
+- title: On Information and Sufficiency
+  id: https://doi.org/10.1214/aoms/1177729694
+  relationship: formalizes
+  authors:
+  - Solomon Kullback
+  - Richard A. Leibler
+  note: Equality in the data processing inequality holds exactly for sufficient maps.
+- title: I-Divergence Geometry of Probability Distributions and Minimization Problems
+  id: https://doi.org/10.1214/aop/1176996454
+  relationship: background
+  authors:
+  - Imre Csiszár
+  note: The Pythagorean identity for the I-projection, used in the proof of sufficiency.
+- title: Exponential Integrability and Transportation Cost Related to Logarithmic Sobolev
+    Inequalities
+  id: https://doi.org/10.1006/jfan.1998.3326
+  relationship: formalizes
+  authors:
+  - Sergey G. Bobkov
+  - Friedrich Götze
+  note: The transport inequality for one sub-Gaussian test function.
+- title: Bounding Kolmogorov distances through Wasserstein and related integral probability
+    metrics
+  id: https://doi.org/10.1016/j.jmaa.2022.126985
+  relationship: formalizes
+  authors:
+  - Robert E. Gaunt
+  - Siqi Li
+  note: Proposition 2.1 bounds the Kolmogorov distance by a power 1/(k + 1) of a smooth
+    Wasserstein distance, with explicit constants.
+- title: On Modified Logarithmic Sobolev Inequalities for Bernoulli and Poisson Measures
+  id: https://doi.org/10.1006/jfan.1997.3187
+  relationship: formalizes
+  authors:
+  - Sergey G. Bobkov
+  - Michel Ledoux
+  note: Bennett-type exponential bounds for Lipschitz functionals of Poisson laws.
+- title: A new modified logarithmic Sobolev inequality for Poisson point processes and several
+    applications
+  id: https://doi.org/10.1007/PL00008749
+  relationship: formalizes
+  authors:
+  - Liming Wu
+  note: The Poisson moment-generating-function bound in Proposition 3.1, equation (3.5).
+- title: "Transportation inequalities: From Poisson to Gibbs measures"
+  id: https://doi.org/10.3150/00-BEJ268
+  relationship: formalizes
+  authors:
+  - Yutao Ma
+  - Shi Shen
+  - Xinyu Wang
+  - Liming Wu
+  note: Single-observable forms of Proposition 2.8. Equation (2.5) gives the scalar result.
+    Equation (2.4) gives the finite-product and finite cell-count results.
+- title: On the method of bounded differences
+  id: https://doi.org/10.1017/CBO9781107359949.008
+  relationship: background
+  authors:
+  - Colin McDiarmid
+  note: The bounded differences inequality, taken from Tau Ceti and restated for finite product
+    weights.
+- title: On the question of absolute continuity and singularity of probability measures
+  id: https://doi.org/10.1070/SM1977v033n02ABEH002421
+  relationship: formalizes
+  authors:
+  - Yu. M. Kabanov
+  - R. Sh. Liptser
+  - A. N. Shiryaev
+  note: The product case of the predictable absolute continuity and singularity criterion
+    in Theorem 1.
+- title: Absolute Continuity of Poisson Random Fields
+  id: https://doi.org/10.2977/prims/1195170849
+  relationship: background
+  authors:
+  - Yoichiro Takahashi
+  note: Antecedent Poisson equivalence criterion for nonatomic infinite Radon intensities.
+- title: Information divergences and likelihood ratios of Poisson processes and point patterns
+  id: https://arxiv.org/abs/2404.00294
+  relationship: formalizes
+  authors:
+  - Lasse Leskelä
+  note: Theorems 5.5 and 5.6 describe absolute continuity and the dichotomy on general
+    measurable spaces. Lean uses σ-finite intensities linked by a strictly positive,
+    finite measurable density.
+- title: The Representation of Functionals of Brownian Motion by Stochastic Integrals
+  id: https://doi.org/10.1214/aoms/1177696903
+  relationship: background
+  authors:
+  - J. M. C. Clark
+  note: Brownian stochastic-integral representation, a historical antecedent of the Clark formula.
+- title: Stochastic analysis of Bernoulli processes
+  id: https://doi.org/10.1214/08-PS139
+  relationship: background
+  authors:
+  - Nicolas Privault
+  note: The discrete gradient and the Clark formula for Bernoulli sequences.
+related_formalizations:
+- name: Contributed Lean sources
+  id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
+  relationship: other
+  note: Pinned pull-request revision.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
+  - declaration: ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le
+  - declaration: ProbabilityTheory.lipschitzWith_deriv_steinSolution
+  - declaration: ProbabilityTheory.abs_deriv_steinSolution_le
+  - declaration: ProbabilityTheory.abs_deriv_steinSolution_le_sqrt_two_div_pi
+  - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_sqrt
+  - declaration: ProbabilityTheory.DiscreteMalliavin.integration_by_parts
+  - declaration: ProbabilityTheory.DiscreteMalliavin.sum_hoeffding
+  - declaration: ProbabilityTheory.DiscreteMalliavin.numberOp_eq_iff_chaos
+  - declaration: ProbabilityTheory.DiscreteMalliavin.covariance_eq
+  - declaration: ProbabilityTheory.integral_sq_sum_coeff_prod_centered
+  - declaration: ProbabilityTheory.integral_mul_poissonMeasure
+  - declaration: ProbabilityTheory.pi_poissonMeasure_eq_withDensity
+  - declaration: InformationTheory.klDiv_map_eq_of_ae_leftInverse
+  - declaration: InformationTheory.isGreatest_integral_sub_toReal_klDiv
+  - declaration: InformationTheory.klDiv_poissonMeasure
+  - declaration: InformationTheory.klDiv_pi_poissonMeasure
+  - declaration: MeasureTheory.Measure.poissonLaw_withDensity_eq
+  - declaration: InformationTheory.klDiv_poissonLaw_withDensity
+  - declaration: ProbabilityTheory.ProductMalliavin.covariance_eq_sum_hoeffding
+  - declaration: InformationTheory.klDiv_map_eq_iff
+  - declaration: InformationTheory.integral_sub_integral_le_sqrt_klDiv
+  - declaration: MeasureTheory.abs_measureReal_Iio_sub_le_rpow
+  - declaration: ProbabilityTheory.DiscreteMalliavin.variance_uStatistic
+  - declaration: ProbabilityTheory.mgf_sub_integral_pi_poissonMeasure_le
+  - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonMeasure
+  - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_pi_poissonMeasure
+  - declaration: InformationTheory.mul_klFun_le_toReal_klDiv_poissonLaw
+  - declaration: ProbabilityTheory.ProductMalliavin.integral_sq_eq_sum_hoeffding
+  - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_sum_hoeffdingKeep_sub
+  - declaration: MeasureTheory.abs_measureReal_orthant_sub_le_sqrt
+  - declaration: MeasureTheory.abs_measureReal_convex_pi_sub_le
+  - declaration: ProbabilityTheory.DiscreteMalliavin.hoeffding_eq_of_sum
+  - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_eq_resample
+  - declaration: ProbabilityTheory.DiscreteMalliavin.integral_ouSemigroup
+  - declaration: ProbabilityTheory.DiscreteMalliavin.ouSemigroup_grad_eq_resample
+  - declaration: ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
+  - declaration: ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
+  - declaration: ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
+  - declaration: ProbabilityTheory.lindeberg_of_tendstoInDistribution_sum
+  - declaration: ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg
+  - declaration: ProbabilityTheory.ProductMalliavin.abs_integral_sub_gaussianReal_le_fourthMoment_pi
+  - declaration: ProbabilityTheory.steinSolution_indicator_Iic
+  - declaration: ProbabilityTheory.abs_steinKolmogorovDeriv_le
+  - declaration: ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
+  - declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
+  - declaration: ProbabilityTheory.DoblerPeccati.dpConstant_two
+  - declaration: ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant
+  - declaration: MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
+  - declaration: ProbabilityTheory.Kakutani.kakutani_rnDeriv
+  - declaration: ProbabilityTheory.Kakutani.infinitePi_equivalent_or_mutuallySingular
+  - declaration: ProbabilityTheory.Kakutani.infinitePi_poissonMeasure_absolutelyContinuous_iff
+  - declaration: MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff
+  - declaration: MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
+  - declaration: MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
+  - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sums of Distinct Factorials That Are Powers of Two (Erdos Problem 403)
+  description: 'Reconstructs the finiteness theorem for Erdos Problem 403: only finitely
+    many sums of distinct factorials are powers of two, and every such power is at
+    most 2^7 = 128 (the extremal solution 2! + 3! + 5! = 128). The sharp bound is
+    proved in the factorial number system via a single fixed modulus 12!, with all
+    computations kernel-pure.'
+  authors:
+  - Trevor Morris
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B83
+sources:
+- title: 'Erdos Problem 403: sums of distinct factorials that are powers of two'
+  id: https://www.erdosproblems.com/403
+  relationship: formalizes
+  authors:
+  - Trevor Morris
+related_formalizations:
+- name: gotrevor/erdos-403
+  id: https://github.com/gotrevor/erdos-403
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos403.erdos_403_sharp
+  - declaration: Erdos403.erdos_403_finite
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

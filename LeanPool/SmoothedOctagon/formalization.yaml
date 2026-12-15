@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Reinhardt conjecture and its equality case
+  description: 'Proves that the smoothed octagon minimizes the supremal packing density
+    among centrally symmetric planar convex disks, and classifies all minimizers as
+    its invertible affine images. The proof establishes the geometric reduction to
+    Hales''s optimal control problem, the lower bound for admissible trajectories,
+    and the comparison of all switch patterns.
+
+    '
+  authors:
+  - The-Anh Vu-Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C17
+  - 52A10
+  - 49K15
+sources:
+- title: The Reinhardt conjecture, formalized in Lean 4
+  id: https://github.com/vltanh/lean4-smoothed-octagon/tree/af448b5312461133ff60bb3e1c2834e09fda7161
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: vltanh/lean4-smoothed-octagon
+  id: https://github.com/vltanh/lean4-smoothed-octagon
+  relationship: adapts
+  note: 'Source revision recorded on import: af448b5312461133ff60bb3e1c2834e09fda7161.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ReinhardtChallenge.octagon_density
+  - declaration: ReinhardtChallenge.reinhardt
+  - declaration: ReinhardtChallenge.reinhardt_equality
+  - declaration: SmoothedOctagon.reinhardt_cost
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

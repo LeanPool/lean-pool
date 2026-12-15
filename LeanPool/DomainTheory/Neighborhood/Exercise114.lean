@@ -3,8 +3,10 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Basic
+public import LeanPool.DomainTheory.Neighborhood.Basic
+public import Mathlib.Basic.Finite.Defs
 import Mathlib.Data.Set.Finite.Basic
 
 /-!
@@ -33,6 +35,8 @@ exactly the principals
 
 Constructive (`[propext, Quot.sound]`).
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood.Exercise114
 
@@ -98,7 +102,7 @@ theorem singleton_isTotal (n : ℕ) :
   by_contra hc
   rw [Set.singleton_subset_iff] at hc
   have hempty : ({n} : Set ℕ) ∩ W = (∅ : Set ℕ) := by
-    simp_all
+    exact Set.singleton_inter_eq_empty.mpr hc
   have hi := y.inter_mem hn hW
   rw [hempty] at hi
   exact empty_not_mem (y.sub hi)

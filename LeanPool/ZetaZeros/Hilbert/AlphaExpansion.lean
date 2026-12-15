@@ -6,17 +6,17 @@ Authors: Kenny Lau
 module
 
 public import LeanPool.ZetaZeros.Hilbert.Basis
-public import LeanPool.ZetaZeros.Hilbert.Dimensions
-public import LeanPool.ZetaZeros.Hilbert.FIdentity
-public import LeanPool.ZetaZeros.Hilbert.InnerRealL2
-public import LeanPool.ZetaZeros.Hilbert.Integrals
-public import LeanPool.ZetaZeros.Hilbert.L2
-public import LeanPool.ZetaZeros.Hilbert.Subspaces
-public import LeanPool.ZetaZeros.Meta.Attr
-public import LeanPool.ZetaZeros.Numeric.MontgomeryTaylor
-public import LeanPool.ZetaZeros.Zeta.Basic
-public import LeanPool.ZetaZeros.Zeta.OrderConj
-public import LeanPool.ZetaZeros.Zeta.Defs
+public import LeanPool.ZetaZeros.Hilbert.SymmetryL2
+import LeanPool.ZetaZeros.Hilbert.Dimensions
+import LeanPool.ZetaZeros.Hilbert.FIdentity
+import LeanPool.ZetaZeros.Hilbert.InnerRealL2
+import LeanPool.ZetaZeros.Hilbert.Integrals
+import LeanPool.ZetaZeros.Hilbert.Symmetry
+import LeanPool.ZetaZeros.Meta.Attr
+import LeanPool.ZetaZeros.Zeta.Basic
+import LeanPool.ZetaZeros.Zeta.OrderConj
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Std.Tactic.BVDecide.Normalize.Prop
 
 /-!
 # Integrability and factorisation for the Bessel coefficients
@@ -1803,12 +1803,14 @@ theorem memLp_tensor_two {alpha beta : Type*} [MeasurableSpace alpha] [Measurabl
     {mu : Measure alpha} {nu : Measure beta}
     {f : alpha → ℂ} {g : beta → ℂ} (hf : MemLp f 2 mu) (hg : MemLp g 2 nu) :
     MemLp (fun p : alpha × beta => f p.1 * g p.2) 2 (mu.prod nu) := by
-  have h1 : Integrable (fun x => ‖f x‖ ^ 2) mu := (memLp_two_iff_integrable_sq_norm hf.1).mp hf
-  have h2 : Integrable (fun y => ‖g y‖ ^ 2) nu := (memLp_two_iff_integrable_sq_norm hg.1).mp hg
+  have h1 : Integrable (fun x => ‖f x‖ ^ 2) mu :=
+    (memLp_two_iff_integrable_sq_norm hf.aestronglyMeasurable).mp hf
+  have h2 : Integrable (fun y => ‖g y‖ ^ 2) nu :=
+    (memLp_two_iff_integrable_sq_norm hg.aestronglyMeasurable).mp hg
   have hmul : Integrable (fun z : alpha × beta => ‖f z.1‖ ^ 2 * ‖g z.2‖ ^ 2) (mu.prod nu) :=
     h1.mul_prod h2
   have hmeas : AEStronglyMeasurable (fun p : alpha × beta => f p.1 * g p.2) (mu.prod nu) :=
-    hf.1.comp_fst.mul hg.1.comp_snd
+    hf.aestronglyMeasurable.comp_fst.mul hg.aestronglyMeasurable.comp_snd
   rw [memLp_two_iff_integrable_sq_norm hmeas]
   refine hmul.congr ?_
   filter_upwards with z

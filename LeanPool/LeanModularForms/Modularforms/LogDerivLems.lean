@@ -3,16 +3,19 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Calculus.LogDeriv
+public import Mathlib.Analysis.Complex.Exponential
 import LeanPool.LeanModularForms.Modularforms.Tendstolems
-import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
-import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! # LogDerivLems -/
+
+@[expose] public section
 
 
 
@@ -46,7 +49,7 @@ theorem logDeriv_tprod_eq_tsum2 {s : Set ℂ} (hs : IsOpen s) (x : s) (f : ℕ �
     conv =>
       enter [1]
       ext n
-      rw [← logDeriv_prod (by intro i hi; apply hf i)
+      rw [← logDeriv_fun_prod (by intro i hi; apply hf i)
         (by intro i hi; apply (hd i x x.2).differentiableAt; exact IsOpen.mem_nhds hs x.2)]
     exact HT
 
@@ -70,8 +73,6 @@ theorem logDeriv_tprod_eq_tsumold {s : Set ℂ} (hs : IsOpen s) (x : s) (f : ℕ
       apply HT.congr
       intro m
       congr
-      ext i
-      simp only [Finset.prod_apply]
     · exact htend
     · simp only [eventually_atTop]
       exact ⟨0, fun b _ z hz =>
@@ -84,7 +85,9 @@ lemma logDeriv_one_sub_exp (r : ℂ) : logDeriv (fun z => 1 - r * cexp (z)) =
     fun z => -r * cexp z / (1 - r * cexp ( z)) := by
   ext z
   rw [logDeriv]
-  simp_all
+  simp_all only [deriv_const_sub', differentiableAt_const, differentiableAt_exp, deriv_fun_mul,
+    deriv_const',
+      zero_mul, Complex.deriv_exp, zero_add, Pi.div_apply, neg_mul]
 
 lemma logDeriv_one_sub_exp_comp (r : ℂ) (g : ℂ → ℂ) (hg : Differentiable ℂ g) :
     logDeriv ((fun z => 1 - r * cexp (z)) ∘ g) =
@@ -93,7 +96,8 @@ lemma logDeriv_one_sub_exp_comp (r : ℂ) (g : ℂ → ℂ) (hg : Differentiable
   rw  [logDeriv_comp, logDeriv_one_sub_exp]
   · simp only [neg_mul]
     ring
-  · simp_all
+  · simp_all only [differentiableAt_const, differentiableAt_exp, DifferentiableAt.fun_mul,
+        DifferentiableAt.fun_sub]
   · exact hg y
 
 lemma logDeriv_q_expo_summable (r : ℂ) (hr : ‖r‖ < 1) : Summable fun n : ℕ =>

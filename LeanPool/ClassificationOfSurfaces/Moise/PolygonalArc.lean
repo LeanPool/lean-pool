@@ -3,11 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.BrokenLine
-import LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.BrokenLine
+public import LeanPool.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 /-!
 # Polygonal arcs from broken lines
@@ -18,6 +18,8 @@ triangle by the supporting lines of those segments, and by two coordinate lines 
 chain vertex, turns all crossings and all chain vertices into vertices of one finite triangle
 mesh.  A simple graph path in the resulting one-skeleton is then a loop-free polygonal arc.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -141,17 +143,27 @@ noncomputable def segmentLine (a b : Plane) : Plane →ᵃ[ℝ] ℝ :=
     AffineMap.const ℝ Plane ((b 1 - a 1) * a 0 - (b 0 - a 0) * a 1)
 
 @[simp] theorem segmentLine_apply_left (a b : Plane) : segmentLine a b a = 0 := by
-  simp [segmentLine]
+  simp only [segmentLine, Fin.isValue, FunLike.coe_sub, FunLike.coe_smul, AffineMap.coe_const,
+    Pi.sub_apply,
+    Pi.smul_apply, cartesianX_apply, smul_eq_mul, cartesianY_apply,
+    Function.const_apply, sub_self]
 
 @[simp] theorem segmentLine_apply_right (a b : Plane) : segmentLine a b b = 0 := by
-  simp [segmentLine]
+  simp only [segmentLine, Fin.isValue, FunLike.coe_sub, FunLike.coe_smul, AffineMap.coe_const,
+    Pi.sub_apply,
+    Pi.smul_apply, cartesianX_apply, smul_eq_mul, cartesianY_apply,
+    Function.const_apply]
   ring
 
 theorem segmentLine_eq_zero_of_mem_segment (a b : Plane) {x : Plane}
     (hx : x ∈ segment ℝ a b) : segmentLine a b x = 0 := by
   rw [segment_eq_image] at hx
   obtain ⟨t, -, rfl⟩ := hx
-  simp [segmentLine]
+  simp only [segmentLine, Fin.isValue, FunLike.coe_sub, FunLike.coe_smul, AffineMap.coe_const,
+    Pi.sub_apply,
+    Pi.smul_apply, cartesianX_apply, PiLp.add_apply, PiLp.smul_apply,
+    smul_eq_mul, cartesianY_apply,
+    Function.const_apply]
   ring
 
 /-- A point on the supporting line of a nondegenerate segment belongs to the segment exactly when
@@ -193,7 +205,10 @@ theorem mem_segment_of_segmentLine_eq_zero {a b x : Plane} (hab : a ≠ b)
       field_simp [sub_ne_zero.mpr h0.symm]
       ring
     · dsimp [t]
-      simp [segmentLine] at hline
+      simp only [segmentLine, Fin.isValue, FunLike.coe_sub, FunLike.coe_smul,
+        AffineMap.coe_const, Pi.sub_apply,
+    Pi.smul_apply, cartesianX_apply, smul_eq_mul,
+        cartesianY_apply, Function.const_apply] at hline
       field_simp [sub_ne_zero.mpr h0.symm]
       nlinarith
   · let t : ℝ := (x 1 - a 1) / (b 1 - a 1)
@@ -215,7 +230,10 @@ theorem mem_segment_of_segmentLine_eq_zero {a b x : Plane} (hab : a ≠ b)
     ext i
     fin_cases i
     · dsimp [t]
-      simp [segmentLine] at hline
+      simp only [segmentLine, Fin.isValue, FunLike.coe_sub, FunLike.coe_smul,
+        AffineMap.coe_const, Pi.sub_apply,
+    Pi.smul_apply, cartesianX_apply, smul_eq_mul,
+        cartesianY_apply, Function.const_apply] at hline
       field_simp [sub_ne_zero.mpr h1.symm]
       nlinarith
     · dsimp [t]
@@ -299,7 +317,9 @@ theorem segment_subset_arrangementMesh_support (i : Fin B.n) :
 
 theorem segmentLine_mem_arrangementLines (i : Fin B.n) :
     segmentLine (B.vertex i.castSucc) (B.vertex i.succ) ∈ B.arrangementLines := by
-  simp [arrangementLines, segmentLines]
+  simp only [arrangementLines, segmentLines, List.mem_append, List.mem_map, Finset.mem_toList,
+    Finset.mem_univ,
+    true_and, exists_apply_eq_apply, true_or]
 
 theorem verticalLine_mem_arrangementLines (i : Fin (B.n + 1)) :
     verticalLine (B.vertex i) ∈ B.arrangementLines := by
@@ -537,7 +557,7 @@ theorem exists_vertex_pair_segment_of_mem_cellCarrier {s : Finset K.Vertex}
         (({v, w} : Finset K.Vertex) : Set K.Vertex) =
         {K.position v, K.position w} := by
       ext y
-      simp [eq_comm]
+      simp
     rwa [himage, convexHull_pair] at hx
 
 /-- The graph formed by the one-dimensional faces of a plane complex. -/
@@ -772,7 +792,8 @@ theorem vertexGraph_reachable_of_isPreconnected
     have hst : (s ∩ t).Nonempty := by
       by_contra h
       rw [Finset.not_nonempty_iff_eq_empty.mp h, PlaneComplex.cellCarrier] at hxinter
-      simp at hxinter
+      simp only [Finset.coe_empty, Set.image_empty, convexHull_empty,
+        Set.mem_empty_iff_false] at hxinter
     obtain ⟨q, hq⟩ := hst
     have hRq : R q := hRw.trans
       (K.vertexGraph_reachable_of_mem_simplex hs hws (Finset.mem_of_mem_inter_left hq))
@@ -783,17 +804,21 @@ theorem vertexGraph_reachable_of_isPreconnected
   have hleftNonempty : (K.support ∩ A).Nonempty := by
     refine ⟨K.position u, ?_, ?_⟩
     · exact K.cellCarrier_subset_support hu
-        (subset_convexHull ℝ _ ⟨u, by simp, rfl⟩)
+        (subset_convexHull ℝ _ ⟨u, by simp only [Finset.coe_singleton,
+          Set.mem_singleton_iff], rfl⟩)
     · exact Set.mem_iUnion₂.mpr ⟨{u}, Finset.mem_filter.mpr
-        ⟨hu, u, by simp, SimpleGraph.Reachable.refl u⟩,
-          subset_convexHull ℝ _ ⟨u, by simp, rfl⟩⟩
+        ⟨hu, u, by simp only [Finset.mem_singleton], SimpleGraph.Reachable.refl u⟩,
+          subset_convexHull ℝ _ ⟨u, by simp only [Finset.coe_singleton,
+            Set.mem_singleton_iff], rfl⟩⟩
   have hrightNonempty : (K.support ∩ B).Nonempty := by
     refine ⟨K.position v, ?_, ?_⟩
     · exact K.cellCarrier_subset_support hv
-        (subset_convexHull ℝ _ ⟨v, by simp, rfl⟩)
+        (subset_convexHull ℝ _ ⟨v, by simp only [Finset.coe_singleton,
+          Set.mem_singleton_iff], rfl⟩)
     · exact Set.mem_iUnion₂.mpr ⟨{v}, Finset.mem_filter.mpr
-        ⟨hv, v, by simp, huv⟩,
-          subset_convexHull ℝ _ ⟨v, by simp, rfl⟩⟩
+        ⟨hv, v, by simp only [Finset.mem_singleton], huv⟩,
+          subset_convexHull ℝ _ ⟨v, by simp only [Finset.coe_singleton,
+            Set.mem_singleton_iff], rfl⟩⟩
   have hinter := (isPreconnected_closed_iff.mp hconn) A B hclosedA hclosedB hcover
     hleftNonempty hrightNonempty
   obtain ⟨x, -, hxA, hxB⟩ := hinter
@@ -909,7 +934,7 @@ theorem exists_face_on_segment (i : Fin B.n) {x : Plane}
               · exact h0
               · exact h1
             have hprod : (b 1 - a 1) * (M.toPlaneComplex.position v 0 - a 0) = 0 := by
-              simp only [segmentLine, Fin.isValue, AffineMap.coe_sub, AffineMap.coe_smul,
+              simp only [segmentLine, Fin.isValue, FunLike.coe_sub, FunLike.coe_smul,
                 AffineMap.coe_const, Pi.sub_apply, Pi.smul_apply, cartesianX_apply, smul_eq_mul,
                 cartesianY_apply, Function.const_apply] at hvline
               rw [h0] at hvline
@@ -925,34 +950,34 @@ theorem exists_face_on_segment (i : Fin B.n) {x : Plane}
               have hxlo : 0 < verticalLine a x := by
                 change 0 < x 0 - a 0
                 rw [hxcoord0]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hlt]
               have hxhi : verticalLine b x < 0 := by
                 change x 0 - b 0 < 0
                 rw [hxcoord0]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hlt]
               have hlo := M.nonneg_on_face_of_monochromatic_of_pos
                 (B.arrangementMesh_monochromatic_verticalLine i.castSucc) hs hxs hxlo v hv
               have hhi := M.nonpos_on_face_of_monochromatic_of_neg
                 (B.arrangementMesh_monochromatic_verticalLine i.succ) hs hxs hxhi v hv
               change 0 ≤ M.toPlaneComplex.position v 0 - a 0 at hlo
               change M.toPlaneComplex.position v 0 - b 0 ≤ 0 at hhi
-              constructor <;> linarith
+              constructor <;> linarith only [hlo, hhi]
             · rw [Set.uIcc_of_ge hgt.le, Set.mem_Icc]
               have hxhi : verticalLine a x < 0 := by
                 change x 0 - a 0 < 0
                 rw [hxcoord0]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hgt]
               have hxlo : 0 < verticalLine b x := by
                 change 0 < x 0 - b 0
                 rw [hxcoord0]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hgt]
               have hhi := M.nonpos_on_face_of_monochromatic_of_neg
                 (B.arrangementMesh_monochromatic_verticalLine i.castSucc) hs hxs hxhi v hv
               have hlo := M.nonneg_on_face_of_monochromatic_of_pos
                 (B.arrangementMesh_monochromatic_verticalLine i.succ) hs hxs hxlo v hv
               change M.toPlaneComplex.position v 0 - a 0 ≤ 0 at hhi
               change 0 ≤ M.toPlaneComplex.position v 0 - b 0 at hlo
-              constructor <;> linarith
+              constructor <;> linarith only [hlo, hhi]
         · by_cases h1 : a 1 = b 1
           · rw [h1, Set.uIcc_self]
             have h0 : a 0 ≠ b 0 := by
@@ -963,13 +988,13 @@ theorem exists_face_on_segment (i : Fin B.n) {x : Plane}
               · exact h0
               · exact h1
             have hprod : (b 0 - a 0) * (M.toPlaneComplex.position v 1 - a 1) = 0 := by
-              simp only [segmentLine, Fin.isValue, AffineMap.coe_sub, AffineMap.coe_smul,
+              simp only [segmentLine, Fin.isValue, FunLike.coe_sub, FunLike.coe_smul,
                 AffineMap.coe_const, Pi.sub_apply, Pi.smul_apply, cartesianX_apply, smul_eq_mul,
                 cartesianY_apply, Function.const_apply] at hvline
               rw [h1] at hvline
               ring_nf at hvline ⊢
               rw [h1]
-              linarith
+              linarith only [hvline]
             calc
               M.toPlaneComplex.position v 1 = a 1 := sub_eq_zero.mp
                 ((mul_eq_zero.mp hprod).resolve_left (sub_ne_zero.mpr h0.symm))
@@ -979,34 +1004,34 @@ theorem exists_face_on_segment (i : Fin B.n) {x : Plane}
               have hxlo : 0 < horizontalLine a x := by
                 change 0 < x 1 - a 1
                 rw [hxcoord1]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hlt]
               have hxhi : horizontalLine b x < 0 := by
                 change x 1 - b 1 < 0
                 rw [hxcoord1]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hlt]
               have hlo := M.nonneg_on_face_of_monochromatic_of_pos
                 (B.arrangementMesh_monochromatic_horizontalLine i.castSucc) hs hxs hxlo v hv
               have hhi := M.nonpos_on_face_of_monochromatic_of_neg
                 (B.arrangementMesh_monochromatic_horizontalLine i.succ) hs hxs hxhi v hv
               change 0 ≤ M.toPlaneComplex.position v 1 - a 1 at hlo
               change M.toPlaneComplex.position v 1 - b 1 ≤ 0 at hhi
-              constructor <;> linarith
+              constructor <;> linarith only [hlo, hhi]
             · rw [Set.uIcc_of_ge hgt.le, Set.mem_Icc]
               have hxhi : horizontalLine a x < 0 := by
                 change x 1 - a 1 < 0
                 rw [hxcoord1]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hgt]
               have hxlo : 0 < horizontalLine b x := by
                 change 0 < x 1 - b 1
                 rw [hxcoord1]
-                nlinarith [ht.1, ht.2]
+                nlinarith only [ht.1, ht.2, hgt]
               have hhi := M.nonpos_on_face_of_monochromatic_of_neg
                 (B.arrangementMesh_monochromatic_horizontalLine i.castSucc) hs hxs hxhi v hv
               have hlo := M.nonneg_on_face_of_monochromatic_of_pos
                 (B.arrangementMesh_monochromatic_horizontalLine i.succ) hs hxs hxlo v hv
               change M.toPlaneComplex.position v 1 - a 1 ≤ 0 at hhi
               change 0 ≤ M.toPlaneComplex.position v 1 - b 1 at hlo
-              constructor <;> linarith
+              constructor <;> linarith only [hlo, hhi]
 
 /-- The common arrangement of a finite segment family resolves each requested member into faces
 contained in that member.  Keeping this theorem abstract in the family index prevents clients
@@ -1285,7 +1310,9 @@ theorem resolvedSegment_subset (i : Fin B.resolvedWalk.length) :
       {B.arrangementMesh.toPlaneComplex.position (p.getVert i.val),
         B.arrangementMesh.toPlaneComplex.position (p.getVert (i.val + 1))} := by
     ext x
-    simp [eq_comm]
+    simp only [Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq,
+      Set.image_singleton,
+    Set.mem_insert_iff, Set.mem_singleton_iff]
   rw [PlaneComplex.cellCarrier, himage, convexHull_pair] at hcarrier
   exact hcarrier
 
@@ -1303,7 +1330,9 @@ theorem resolvedSegment_eq_cellCarrier (i : Fin B.resolvedWalk.length) :
       {B.arrangementMesh.toPlaneComplex.position (B.resolvedWalk.getVert i.val),
         B.arrangementMesh.toPlaneComplex.position (B.resolvedWalk.getVert (i.val + 1))} := by
     ext x
-    simp [eq_comm]
+    simp only [Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq,
+      Set.image_singleton,
+    Set.mem_insert_iff, Set.mem_singleton_iff]
   rw [himage, convexHull_pair]
 
 theorem resolvedEdge_mem_simplexes (i : Fin B.resolvedWalk.length) :
@@ -1328,7 +1357,7 @@ theorem resolvedSegment_inter (i j : Fin B.resolvedWalk.length) :
       _ (B.resolvedEdge_mem_simplexes j)
 
 /-- The geometric carrier of the selected graph path. -/
-def resolvedCarrier : Set Plane :=
+noncomputable def resolvedCarrier : Set Plane :=
   if _ : B.resolvedWalk.length = 0 then {B.resolvedVertex 0}
   else ⋃ i : Fin B.resolvedWalk.length,
     segment ℝ (B.resolvedVertex i.castSucc) (B.resolvedVertex i.succ)
@@ -1343,7 +1372,8 @@ theorem resolvedCarrier_subset (hstart : B.start ∈ U) : B.resolvedCarrier ⊆ 
   · obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp hx
     exact B.resolvedSegment_subset i hxi
 
-private def IsResolvedFace (s : Finset B.arrangementMesh.toPlaneComplex.Vertex) : Prop :=
+/-- A nonempty face supported on one vertex or one segment of the resolved walk. -/
+def IsResolvedFace (s : Finset B.arrangementMesh.toPlaneComplex.Vertex) : Prop :=
   s.Nonempty ∧
     ((B.resolvedWalk.length = 0 ∧ s ⊆ {B.resolvedWalk.getVert 0}) ∨
       ∃ i : Fin B.resolvedWalk.length,
@@ -1670,10 +1700,10 @@ theorem resolvedSegment_inter_of_succ_eq (i j : Fin B.resolvedWalk.length)
       {B.arrangementMesh.toPlaneComplex.position
         (B.resolvedWalk.getVert (i.val + 1))} := by
     ext x
-    simp []
+    simp only [Finset.coe_singleton, Set.image_singleton, Set.mem_singleton_iff]
   rw [himage, convexHull_singleton]
-  change {B.arrangementMesh.toPlaneComplex.position
-      (B.resolvedWalk.getVert (i.val + 1))} = {B.resolvedVertex i.succ}
+  change {(B.arrangementMesh.toPlaneComplex.position
+      (B.resolvedWalk.getVert (i.val + 1)))} = {B.resolvedVertex i.succ}
   rfl
 
 /-- The shifted affine edge parameters agree wherever two selected path edges meet. -/
@@ -1775,7 +1805,8 @@ theorem resolvedGlobalParameter_injectiveOn :
         have hvertex : B.resolvedVertex i.succ = B.resolvedVertex j.castSucc := by
           apply congrArg B.resolvedVertex
           exact Fin.ext hsucc
-        simpa [ht1, hu0] using hvertex
+        simpa only [ht1, AffineMap.lineMap_apply_one, hu0,
+          AffineMap.lineMap_apply_zero] using hvertex
       · have hsucc : j.val + 1 = i.val := by
           have hle : j.val + 1 ≤ i.val := by omega
           have hle' : (i.val : ℝ) ≤ j.val + 1 := by
@@ -1793,7 +1824,8 @@ theorem resolvedGlobalParameter_injectiveOn :
         have hvertex : B.resolvedVertex j.succ = B.resolvedVertex i.castSucc := by
           apply congrArg B.resolvedVertex
           exact Fin.ext hsucc
-        simpa [ht0, hu1] using hvertex.symm
+        simpa only [ht0, AffineMap.lineMap_apply_zero, hu1,
+          AffineMap.lineMap_apply_one] using hvertex.symm
 
 theorem resolvedGlobalParameter_image :
     B.resolvedGlobalParameter '' B.resolvedCarrier =
@@ -1893,19 +1925,20 @@ theorem resolvedGlobalParameter_start :
           segment ℝ (B.resolvedVertex i.castSucc) (B.resolvedVertex i.succ) := by
       rintro ⟨i, -⟩
       exact isEmptyElim (hzero ▸ i)
-    simp [resolvedGlobalParameter, hno]
+    simp only [resolvedGlobalParameter, hno, ↓reduceDIte]
   · let i : Fin B.resolvedWalk.length := ⟨0, Nat.pos_of_ne_zero hzero⟩
     have hleft : B.resolvedVertex 0 = B.resolvedVertex i.castSucc := by
       congr 1
     rw [hleft, B.resolvedGlobalParameter_eq_on_edge i (left_mem_segment ℝ _ _),
       B.resolvedEdgeGlobalParameter_apply_left]
-    simp [i]
+    simp only [CharP.cast_eq_zero, i]
 
 theorem resolvedGlobalParameter_finish :
     B.resolvedGlobalParameter (B.resolvedVertex (Fin.last B.resolvedWalk.length)) =
       B.resolvedWalk.length := by
   by_cases hzero : B.resolvedWalk.length = 0
-  · have hlast : (Fin.last B.resolvedWalk.length) = 0 := Fin.ext (by simp [hzero])
+  · have hlast : (Fin.last B.resolvedWalk.length) = 0 := Fin.ext (by simp only [Fin.val_last,
+    hzero, Fin.coe_ofNat_eq_mod, zero_add, Nat.mod_succ])
     rw [hlast, B.resolvedGlobalParameter_start, hzero]
     norm_num
   · have hpos : 0 < B.resolvedWalk.length := Nat.pos_of_ne_zero hzero
@@ -1942,7 +1975,7 @@ theorem resolvedStraighten_start :
 theorem resolvedStraighten_finish :
     B.resolvedStraighten (B.resolvedVertex (Fin.last B.resolvedWalk.length)) =
       planePoint B.resolvedWalk.length 0 := by
-  simp [resolvedStraighten, B.resolvedGlobalParameter_finish]
+  simp only [resolvedStraighten, B.resolvedGlobalParameter_finish, realAxisAffine_apply]
 
 theorem resolvedStraighten_injectiveOn :
     Set.InjOn B.resolvedStraighten B.resolvedCarrier := by
@@ -1992,7 +2025,10 @@ theorem resolvedStraighten_affineOn_faces :
           segment ℝ (B.resolvedVertex i.castSucc) (B.resolvedVertex i.succ) := by
       rintro ⟨i, -⟩
       exact isEmptyElim (hzero ▸ i)
-    simp [resolvedStraighten, resolvedGlobalParameter, hno, g]
+    simp only [resolvedStraighten, resolvedGlobalParameter, hno, ↓reduceDIte,
+      realAxisAffine_apply,
+    AffineMap.coe_comp, AffineMap.coe_const, Function.const_zero,
+      Function.comp_apply, Pi.zero_apply, g]
   · let g : Plane →ᵃ[ℝ] Plane :=
       realAxisAffine.comp (B.resolvedEdgeGlobalParameter i)
     refine ⟨g, ?_⟩

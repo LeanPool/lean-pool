@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.OS.Axioms
-import LeanPool.OSforGFF.Measure.Construct
-import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
+public import LeanPool.OSforGFF.OS.Axioms
+public import LeanPool.OSforGFF.Measure.Construct
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # OS0 — Analyticity of the Generating Functional
@@ -43,6 +45,8 @@ L(t) = Z[f_re + t·f_im] and R(t) = exp(-½ Q(t)), show L = R on ℝ (from
 - `gaussianFreeField_satisfies_OS0`
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open MeasureTheory Complex BigOperators SchwartzMap
@@ -68,7 +72,7 @@ private lemma young_ineq (c α : ℝ) (hα : 0 < α) (x : ℝ) :
     c * |x| ≤ c ^ 2 / (4 * α) + α * x ^ 2 := by
   rw [show c ^ 2 / (4 * α) + α * x ^ 2 = (c ^ 2 + 4 * α ^ 2 * x ^ 2) / (4 * α) from by field_simp,
     le_div_iff₀ (by positivity : (0:ℝ) < 4 * α)]
-  nlinarith [sq_nonneg (c - 2 * α * |x|), sq_abs x]
+  nlinarith only [sq_nonneg (c - 2 * α * |x|), sq_abs x]
 
 variable (m : ℝ) [Fact (0 < m)]
 
@@ -150,13 +154,14 @@ lemma norm_exp_I_distributionPairingℂ_real (f : TestFunctionℂ) (ω : FieldCo
   simp only [distributionPairingℂReal, complexTestFunctionDecompose]
   -- I * ((ω f_re : ℂ) + I * (ω f_im : ℂ)) = I * (ω f_re) - (ω f_im)
   -- The real part is -(ω f_im)
-  simp_all
+  simp_all only [mul_re, I_re, add_re, ofReal_re, zero_mul, I_im, ofReal_im, mul_zero, sub_self,
+    add_zero, add_im, mul_im, one_mul, zero_add, zero_sub]
 
 /-- Integrability of exp(-ω f) for a real test function f under the GFF measure.
     This follows from the Gaussian nature: for centered Gaussian X with variance σ²,
     E[exp(-X)] = exp(σ²/2).
 -/
-lemma gff_exp_neg_pairing_integrable (f : TestFunction) :
+lemma gff_exp_neg_pairing_integrable (f : OSforGFF.TestFunction) :
     Integrable (fun ω : FieldConfiguration => Real.exp (-(ω f)))
       (muGFF m).toMeasure := by
   -- Fernique: exp(α x²) is integrable, and exp(-x) ≤ exp(1/(4α)) · exp(α x²) (Young, c = 1).
@@ -170,13 +175,13 @@ lemma gff_exp_neg_pairing_integrable (f : TestFunction) :
   refine Real.exp_le_exp.mpr ?_
   have := young_ineq 1 α hα_pos (ω f)
   rw [one_mul] at this
-  linarith [neg_abs_le (ω f), this]
+  linarith only [this, neg_abs_le (ω f)]
 
 /-- exp(|ω f|) is in L^2 (and in fact all L^p) under the GFF measure.
     This follows from Fernique's theorem: if exp(α x²) is integrable, then exp(|x|)^p is integrable
     for all p < ∞ because |x|^p ≤ C_p * exp(ε x²) for small ε.
 -/
-lemma gff_exp_abs_pairing_memLp (f : TestFunction) (p : ENNReal) (hp : p ≠ ⊤) :
+lemma gff_exp_abs_pairing_memLp (f : OSforGFF.TestFunction) (p : ENNReal) (hp : p ≠ ⊤) :
     MemLp (fun ω : FieldConfiguration => Real.exp |ω f|) p (muGFF m).toMeasure := by
   -- By Fernique, ∃ α > 0 such that exp(α x²) is integrable
   obtain ⟨α, hα_pos, h_fernique⟩ := gaussianFreeField_pairing_expSq_integrable m f
@@ -199,35 +204,36 @@ lemma gff_exp_abs_pairing_memLp (f : TestFunction) (p : ENNReal) (hp : p ≠ ⊤
         h_fernique.const_mul (Real.exp (p.toReal^2 / (4 * α)))
     apply h_dom.mono' ((Real.continuous_exp.measurable.comp (measurable_const.mul
       (continuous_abs.measurable.comp (WeakDual.eval_measurable f)))).aestronglyMeasurable)
-    simp_all
-  refine ⟨h_aesm, ?_⟩
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp_pos hp]
+    simp_all only [ne_eq, distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
+      AddHom.coe_mk, muGFF, Function.comp_apply, Pi.mul_apply, Real.norm_eq_abs, Real.abs_exp,
+      Filter.eventually_true]
+  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_pos hp h_aesm]
   -- ‖exp(|x|)‖ₑ^p = exp(p|x|), reducing finiteness to h_exp_p_integrable.
   have h_eq : ∀ ω : FieldConfiguration,
       (‖Real.exp |ω f|‖ₑ : ENNReal) ^ p.toReal = ENNReal.ofReal (Real.exp (p.toReal * |ω f|)) := by
     intro ω
-    rw [Real.enorm_eq_ofReal (Real.exp_pos _).le,
+    rw [Real.eNorm_eq_ofReal (Real.exp_pos _).le,
       ENNReal.ofReal_rpow_of_nonneg (Real.exp_pos _).le ENNReal.toReal_nonneg, ← Real.exp_mul]
     ring_nf
   simp_rw [h_eq]
   have h_fin := h_exp_p_integrable.hasFiniteIntegral
   rw [HasFiniteIntegral] at h_fin
   convert h_fin using 1
-  exact lintegral_congr fun ω => by rw [Real.enorm_eq_ofReal (Real.exp_pos _).le]
+  exact lintegral_congr fun ω => by rw [Real.eNorm_eq_ofReal (Real.exp_pos _).le]
 
 /-- Integrability of exp(|ω f|) under the GFF measure.
     This is the L¹ special case of gff_exp_abs_pairing_memLp.
 -/
-lemma gff_exp_abs_pairing_integrable (f : TestFunction) :
+lemma gff_exp_abs_pairing_integrable (f : OSforGFF.TestFunction) :
     Integrable (fun ω : FieldConfiguration => Real.exp |ω f|) (muGFF m).toMeasure :=
   memLp_one_iff_integrable.mp (gff_exp_abs_pairing_memLp m f 1 ENNReal.one_ne_top)
 
 /-- Product of exponentials of absolute pairings is in L².
     If we have k test functions g₁, ..., gₖ, then exp(∑ᵢ |ω gᵢ|) = ∏ᵢ exp(|ω gᵢ|).
     Each exp(|ω gᵢ|) ∈ L^(2k) by gff_exp_abs_pairing_memLp.
-    By generalized Hölder (MemLp.prod'), a product of k functions in L^(2k) is in L².
+    By generalized Hölder (MemLp.fun_prod), a product of k functions in L^(2k) is in L².
 -/
-lemma gff_exp_abs_sum_memLp {ι : Type*} (s : Finset ι) (g : ι → TestFunction) :
+lemma gff_exp_abs_sum_memLp {ι : Type*} (s : Finset ι) (g : ι → OSforGFF.TestFunction) :
     MemLp (fun ω : FieldConfiguration => Real.exp (∑ i ∈ s, |ω (g i)|)) 2 (muGFF m).toMeasure := by
   -- Rewrite exp(sum) as product of exp
   have h_eq : (fun ω : FieldConfiguration => Real.exp (∑ i ∈ s, |ω (g i)|)) =
@@ -239,7 +245,7 @@ lemma gff_exp_abs_sum_memLp {ι : Type*} (s : Finset ι) (g : ι → TestFunctio
   -- For nonempty s, each factor is in L^(2·card s); generalized Hölder gives L².
   have hk_ne_zero : (s.card : ENNReal) ≠ 0 := by simpa using (Finset.card_pos.mpr hs).ne'
   have hk_ne_top : (s.card : ENNReal) ≠ ⊤ := ENNReal.natCast_ne_top s.card
-  have h_prod := MemLp.prod' (s := s) (p := fun _ => (2 * s.card : ℕ))
+  have h_prod := MemLp.fun_prod (s := s) (p := fun _ => (2 * s.card : ℕ))
     (f := fun i (ω : FieldConfiguration) => Real.exp |ω (g i)|)
     (fun i _ => gff_exp_abs_pairing_memLp m (g i) (2 * s.card : ℕ) (ENNReal.natCast_ne_top _))
   -- The resulting exponent is (∑ i ∈ s, (2·card s)⁻¹)⁻¹ = (card s · (2·card s)⁻¹)⁻¹ = 2.
@@ -297,7 +303,7 @@ which equals exp(-½ C_ℂ(f,f)).
     integrable by Fernique's theorem (gaussianFreeField_pairing_memLp).
     Standard parameter-dependent holomorphy then gives analyticity of the integral.
 -/
-lemma gff_cf_slice_entire (f_re f_im : TestFunction) :
+lemma gff_cf_slice_entire (f_re f_im : OSforGFF.TestFunction) :
     AnalyticOnNhd ℂ (fun t : ℂ =>
       GJGeneratingFunctionalℂ (muGFF m) (toComplex f_re + t • toComplex f_im))
       Set.univ := by
@@ -376,7 +382,7 @@ lemma gff_cf_slice_entire (f_re f_im : TestFunction) :
     rw [dist_eq_norm] at h_dist
     have h1 := Complex.abs_im_le_norm (t - t₀)
     simp only [Complex.sub_im] at h1
-    linarith [abs_sub_abs_le_abs_sub t.im t₀.im]
+    linarith only [h_dist, h1, abs_sub_abs_le_abs_sub t.im t₀.im]
   -- Integrability of F(t₀, ·)
   have hF_int : Integrable (F t₀) (muGFF m).toMeasure := by
     apply (fernique_dom (|t₀.im|) (abs_nonneg _)).mono (hF_meas t₀)
@@ -432,7 +438,7 @@ lemma gff_cf_slice_entire (f_re f_im : TestFunction) :
       calc |ω f_im| * Real.exp (c * |ω f_im|)
           ≤ Real.exp |ω f_im| * Real.exp (c * |ω f_im|) := by
             apply mul_le_mul_of_nonneg_right _ (Real.exp_nonneg _)
-            calc |ω f_im| ≤ |ω f_im| + 1 := by linarith
+            calc |ω f_im| ≤ |ω f_im| + 1 := by linarith only []
               _ ≤ Real.exp |ω f_im| := Real.add_one_le_exp _
         _ = Real.exp ((c + 1) * |ω f_im|) := by rw [← Real.exp_add]; ring_nf
   -- Apply parametric integral differentiation
@@ -516,9 +522,9 @@ theorem gff_complex_CF_covariance (f : TestFunctionℂ) :
     have h_mem_V : ((ε / 2 : ℝ) : ℂ) ∈ V := hε_ball (by
       simp only [Metric.mem_ball, Complex.dist_eq, sub_zero, Complex.norm_real]
       rw [Real.norm_eq_abs, abs_of_pos h_half_pos]
-      linarith)
+      linarith only [hε_pos])
     have h_ne : ((ε / 2 : ℝ) : ℂ) ≠ 0 := by
-      simp only [ne_eq, Complex.ofReal_eq_zero]; linarith
+      simp only [ne_eq, Complex.ofReal_eq_zero]; linarith only [hε_pos]
     exact hV_sub ⟨h_mem_V, h_ne⟩ (h_agree (ε / 2))
   -- Step 5: Evaluate at t = I
   have h_eval : L Complex.I = R Complex.I := congrFun h_eq Complex.I

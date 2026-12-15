@@ -1,0 +1,60 @@
+slug: artin-quintic
+title: A 27-variable anisotropic quintic over the 2-adic field
+summary: An explicit homogeneous integral quintic has no nonzero zero over the
+  2-adic field. The development proves modular anisotropy by a finite orbit
+  check, lifts it by 2-adic descent, and refutes the threshold equality
+  discussed in Ben Green's Problem 98.
+branch: number theory
+entry_module: LeanPool.ArtinQuintic
+authors:
+- Nakamoto Umaru
+source:
+  title: An Explicit 27-Variable Quintic Counterexample to Artin's Conjecture over Q₂
+  url: https://github.com/hhmm-umr/artin-quintic-counterexample/tree/18f047aea88f6519c0d33de96201b3e06c855916
+  github_repo: hhmm-umr/artin-quintic-counterexample
+  commit: 18f047aea88f6519c0d33de96201b3e06c855916
+  doi: 10.5281/zenodo.24852840
+  announcement_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000070&version=1
+  announcement_date: "2026-12-04"
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The Palomar submission's formalization.yaml credits a Gemini
+  4 Neon agent workflow across the mathematical construction and the complete Lean
+  development. The submission credits hhmm-umr as author and maintainer and does
+  not quantify the division of proof-writing work.
+main_declarations:
+- Green98.artin_odd_degree_5_Q2_counterexample
+- Green98.not_hasNontrivialZero_5_27
+- Green98.disproof_green_98
+- Green98.nu_five_ge_27
+main_results:
+- declaration: Green98.artin_odd_degree_5_Q2_counterexample
+  informal: There is an integral homogeneous quintic in 27 variables whose
+    only zero over the 2-adic field is the zero vector.
+  source_ref: Upstream release v1.0.0, README headline theorems and 2-adic descent.
+- declaration: Green98.not_hasNontrivialZero_5_27
+  informal: Some integral homogeneous quintic in 27 variables has no nonzero
+    integral zero.
+  source_ref: Upstream release v1.0.0, README headline theorems.
+- declaration: Green98.disproof_green_98
+  informal: The natural-number infimum of the threshold set cannot equal d²
+    for every odd d ≥ 3. In degree five, 25 fails as a threshold because
+    there is an anisotropic integral quintic in 27 variables. The infimum is
+    zero if the threshold set is empty.
+  source_ref: Green, 100 Open Problems, Problem 98, p. 46 (threshold equality
+    discussed in the comments). Upstream release v1.0.0 proves the negation
+    of the corresponding Formal Conjectures statement.
+- declaration: Green98.nu_five_ge_27
+  informal: If the degree-five threshold set is nonempty, its least element
+    is at least 27. The nonemptiness hypothesis is the degree-five case of
+    Birch's theorem.
+  source_ref: Upstream release v1.0.0, README headline theorems.
+tags:
+- diophantine-equations
+- padic-numbers
+- multivariate-polynomials
+msc:
+- 11D72
+- 11E76
+- 11S05

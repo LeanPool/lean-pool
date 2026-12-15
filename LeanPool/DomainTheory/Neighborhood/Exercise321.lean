@@ -3,8 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.FunctionSpace
+public import LeanPool.DomainTheory.Neighborhood.FunctionSpace
 
 /-!
 # Exercise 3.21 (Scott 1981, PRG-19, §3) — when does `[Y, Z]` determine `Y` and
@@ -33,6 +34,8 @@ outputs are `Δ₂`, or
 Everything is **choice-free** (`#print axioms ⊆ {propext, Quot.sound}`).
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood
 
 open NeighborhoodSystem ApproximableMap
@@ -58,7 +61,8 @@ theorem interYs_single_not_subset_eq {YX : Set α} {Z : Set β} {X : Set α}
     (hXY : ¬ X ⊆ YX) : interYs V₁.master [(YX, Z)] X = V₁.master := by
   ext z
   rw [mem_interYs]
-  simp_all
+  simp_all only [List.mem_cons, List.not_mem_nil, or_false, IsEmpty.forall_iff, implies_true,
+    and_true]
 
 /-! ### The least element of a single step neighbourhood. -/
 

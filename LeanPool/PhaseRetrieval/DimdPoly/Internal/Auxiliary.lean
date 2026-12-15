@@ -3,9 +3,18 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
+module
+
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.PhaseStability
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # Auxiliary -/
+
+@[expose] public section
 
 
 open scoped BigOperators
@@ -198,7 +207,7 @@ private theorem phase_stability_coefficients_of_ne_zero
     rw [hcoeff, explicitPkappaNorm_smul, Complex.norm_of_nonneg (le_of_lt ha_pos)]
   have hdef_scale :
       modulusDefect κ Fn Qn = a * modulusDefect κ F Q := by
-    simpa [Fn, Qn] using explicitModulusDefect_smul_of_nonneg hd κ a (le_of_lt ha_pos) F Q
+    exact explicitModulusDefect_smul_of_nonneg hd κ a (le_of_lt ha_pos) F Q
   have hscaled :
       a * explicitPkappaNorm (phase • Q - F) ≤
         C_F * (a * modulusDefect κ F Q) := by simpa [hleft_scale, hdef_scale] using hbound'
@@ -229,7 +238,7 @@ theorem stablePhaseRetrievalCoefficients
       explicitPkappaNorm (θ • Q - F) ^ 2 ≤ C_F ^ 2 * modulusDefect κ F Q ^ 2 := by
     have hdist_nonneg : 0 ≤ explicitPkappaNorm (θ • Q - F) := Real.sqrt_nonneg _
     have hdef_nonneg : 0 ≤ modulusDefect κ F Q := Real.sqrt_nonneg _
-    nlinarith [hbound, hC_F_pos, hdist_nonneg, hdef_nonneg]
+    nlinarith only [hbound, hC_F_pos, hdist_nonneg, hdef_nonneg]
   have hleft :
       ∫ z, ‖explicitEvalPkappa κ F z - θ * explicitEvalPkappa κ Q z‖ ^ 2
           ∂ explicitGamma d =
@@ -246,8 +255,8 @@ theorem stablePhaseRetrievalCoefficients
             have heval :
                 explicitEvalPkappa κ (θ • Q - F) z =
                   θ * explicitEvalPkappa κ Q z - explicitEvalPkappa κ F z := by
-              simpa [explicitEvalPkappa, explicitPhi, explicitPhi1D, explicitComplexHermite,
-                evalPkappa, Phi, phi1D, complexHermite] using hsub
+              exact
+                                                              hsub
             rw [heval, norm_sub_rev]
       _ = explicitPkappaNorm (θ • Q - F) ^ 2 := by
             rw [← explicitPkappaNorm_sq_eq_integral hd κ (θ • Q - F)]
@@ -370,7 +379,7 @@ instance : MetricSpace UnitPhase :=
 
 instance : CompactSpace UnitPhase := by
   change CompactSpace { θ : ℂ // ‖θ‖ = 1 }
-  apply isCompact_iff_compactSpace.mp
+  apply (isCompact_iff_compactSpace (s := {z : ℂ | ‖z‖ = 1})).mp
   have h : IsCompact (Metric.sphere (0 : ℂ) 1) := isCompact_sphere (0 : ℂ) 1
   have hset : {z : ℂ | ‖z‖ = 1} = Metric.sphere (0 : ℂ) 1 := by
     ext z
@@ -403,12 +412,12 @@ private theorem explicitGaussianL2DistanceSq_phase_eq_l2_norm_sq
   have hdiff : MeasureTheory.MemLp (fun z => P z - θ.1 * Q z) 2 (explicitGamma d) :=
     hP.sub hθQ
   have hsqrt :=
-    sqrt_explicitGaussianL2DistanceSq_eq_lpNorm P (fun z => θ.1 * Q z) hdiff.1
+    sqrt_explicitGaussianL2DistanceSq_eq_lpNorm P (fun z => θ.1 * Q z) hdiff.aestronglyMeasurable
   have hnorm :
       ‖(hP.sub hθQ).toLp (fun z => P z - θ.1 * Q z)‖ =
         MeasureTheory.lpNorm (fun z => P z - θ.1 * Q z) 2 (explicitGamma d) := by
     rw [MeasureTheory.Lp.norm_toLp]
-    exact MeasureTheory.toReal_eLpNorm hdiff.1
+    exact MeasureTheory.toReal_eLpNorm
   have htoLp :
       (hP.sub hθQ).toLp (fun z => P z - θ.1 * Q z) =
         hP.toLp P - θ.1 • hQ.toLp Q := by
@@ -533,8 +542,8 @@ private theorem explicitClosure_subset_explicitSequentialClosure
             (⇑((hQn_mem n).toLp (Qn n)) - ⇑(hQ_mem.toLp Q)) 2 (explicitGamma d) =
           MeasureTheory.eLpNorm (fun z => Qn n z - Q z) 2 (explicitGamma d) :=
       MeasureTheory.eLpNorm_congr_ae hae
-    rw [sqrt_explicitGaussianL2DistanceSq_eq_lpNorm (Qn n) Q hsub_mem.1,
-      ← MeasureTheory.toReal_eLpNorm hsub_mem.1, heLp]
+    rw [sqrt_explicitGaussianL2DistanceSq_eq_lpNorm (Qn n) Q hsub_mem.aestronglyMeasurable,
+      ← MeasureTheory.toReal_eLpNorm, heLp]
   have hsqrt_tendsto :
       Filter.Tendsto
         (fun n => Real.sqrt (explicitGaussianL2DistanceSq (Qn n) Q))
@@ -599,9 +608,9 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
           Real.sqrt (explicitGaussianL2DistanceSq P (fun z => θ * Qn n z)) +
             δ n := by
       rw [sqrt_explicitGaussianL2DistanceSq_eq_lpNorm P (fun z => θ * Q z)
-          hPQθ_mem.1,
+          hPQθ_mem.aestronglyMeasurable,
         sqrt_explicitGaussianL2DistanceSq_eq_lpNorm P (fun z => θ * Qn n z)
-          hPQnθ_mem.1]
+          hPQnθ_mem.aestronglyMeasurable]
       have hdecomp :
           (fun z => P z - θ * Q z) =
             fun z => (P z - θ * Qn n z) + θ * (Qn n z - Q z) := by
@@ -627,7 +636,9 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
       rw [hscale] at htri
       have hδ_eq :
           MeasureTheory.lpNorm (fun z => Qn n z - Q z) 2 (explicitGamma d) =
-            δ n := by rw [← sqrt_explicitGaussianL2DistanceSq_eq_lpNorm (Qn n) Q hQnQ_mem.1]
+            δ n := by
+              rw [← sqrt_explicitGaussianL2DistanceSq_eq_lpNorm (Qn n) Q
+                hQnQ_mem.aestronglyMeasurable]
       rw [hδ_eq] at htri
       rw [show (fun z => P z - θ * Qn n z + θ * (Qn n z - Q z)) =
           (fun z => P z - θ * Qn n z) + fun z => θ * (Qn n z - Q z) from rfl]
@@ -655,8 +666,8 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
           MeasureTheory.MemLp (fun z => ‖Q z‖ - ‖Qn n z‖) 2
             (explicitGamma d) :=
         hQ_mem.norm.sub hQn_mem.norm
-      rw [sqrt_explicitModulusDistanceSq_eq_lpNorm P (Qn n) hmodQn_mem.1,
-        sqrt_explicitModulusDistanceSq_eq_lpNorm P Q hmodQ_mem.1]
+      rw [sqrt_explicitModulusDistanceSq_eq_lpNorm P (Qn n) hmodQn_mem.aestronglyMeasurable,
+        sqrt_explicitModulusDistanceSq_eq_lpNorm P Q hmodQ_mem.aestronglyMeasurable]
       change
         MeasureTheory.lpNorm (fun z => ‖P z‖ - ‖Qn n z‖) 2 (explicitGamma d) ≤
           MeasureTheory.lpNorm (fun z => ‖P z‖ - ‖Q z‖) 2 (explicitGamma d) +
@@ -686,10 +697,12 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
                 have h := abs_norm_sub_norm_le (Q z) (Qn n z)
                 simpa [Real.norm_eq_abs, norm_sub_rev] using h
           _ = MeasureTheory.lpNorm (fun z => Qn n z - Q z) 2
-                (explicitGamma d) := by rw [MeasureTheory.lpNorm_norm hQnQ_mem.1]
+                (explicitGamma d) := by rw [MeasureTheory.lpNorm_norm hQnQ_mem.aestronglyMeasurable]
       have hδ_eq :
           MeasureTheory.lpNorm (fun z => Qn n z - Q z) 2 (explicitGamma d) =
-            δ n := by rw [← sqrt_explicitGaussianL2DistanceSq_eq_lpNorm (Qn n) Q hQnQ_mem.1]
+            δ n := by
+              rw [← sqrt_explicitGaussianL2DistanceSq_eq_lpNorm (Qn n) Q
+                hQnQ_mem.aestronglyMeasurable]
       rw [hδ_eq] at hsecond
       exact htri.trans (add_le_add_right hsecond _)
     have hsqrt_total :
@@ -722,7 +735,7 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
         have hδ_nonneg : 0 ≤ δ n := Real.sqrt_nonneg _
         have hsqrtM_nonneg : 0 ≤ Real.sqrt M := Real.sqrt_nonneg _
         dsimp [B]
-        nlinarith [hC_P_pos, hδ_nonneg, hsqrtM_nonneg]
+        nlinarith only [hC_P_pos, hδ_nonneg, hsqrtM_nonneg]
       have hg_nonneg :
           0 ≤ explicitGaussianL2DistanceSq P (fun z => θ * Q z) :=
         explicitGaussianL2DistanceSq_nonneg P (fun z => θ * Q z)
@@ -811,7 +824,7 @@ theorem stablePhaseRetrievalExplicitLpClosure_exists
       hP_mem hQ_mem with
     ⟨θ, hθ, hθ_eq⟩
   refine ⟨θ, hθ, ?_⟩
-  simp_all
+  simp_all only []
 
 private theorem explicitHermiteLpPolys_eq_ae
     {d : ℕ} (κ : Fin d -> ℕ) :

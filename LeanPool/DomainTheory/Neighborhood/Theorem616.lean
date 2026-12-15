@@ -3,11 +3,14 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Theorem69
-import LeanPool.DomainTheory.Neighborhood.Proposition67
-import LeanPool.DomainTheory.Neighborhood.Lemma615
+public import LeanPool.DomainTheory.Neighborhood.Theorem69
+public import LeanPool.DomainTheory.Neighborhood.Lemma615
 import LeanPool.DomainTheory.Neighborhood.Exercise408
+import LeanPool.DomainTheory.Neighborhood.Proposition67
+
+import Mathlib.Tactic.Set -- shake: keep
 
 /-!
 # Lecture VI — Theorem 6.16 (Scott 1981, PRG-19): an initial algebra embeds in
@@ -52,6 +55,8 @@ approximant chains `H`, `G`, `K` (for `h`, `g`, `k`) and the ladder identity `H 
 `I_E` is a fixed
 point. Lemma 6.15 (`trianglelefteq_of_projectionPair`) then closes `D ⊴ E`.
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -208,7 +213,7 @@ theorem trianglelefteq_of_isInitial
         change (toStrictMap (Opk.iterElem 0)).1.rel P Q ↔ _
         rw [iterElem_zero]; exact botStrict_rel
       constructor
-      · simp_all
+      · simp_all only [Subtype.forall, comp_rel, ↓existsAndEq, and_true, and_self, implies_true]
       · intro hK
         rw [hK0] at hK
         obtain ⟨hEX, rfl⟩ := hK

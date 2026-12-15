@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Erdős–Graham–Ruzsa–Straus two-prime theorem
+  description: A complete machine-checked proof that for any two distinct odd primes
+    p and q there are infinitely many n with binom(2n,n) coprime to pq, including
+    the iterated carry-controlled digit-clearing step that Bloom and Croot defer to
+    the 1975 paper, via a per-move lexicographic measure, an elementary staircase
+    lemma, and a Dirichlet-approximation seed.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A63
+  - 11B65
+sources:
+- title: On the prime factors of (2n choose n)
+  id: https://doi.org/10.1090/S0025-5718-1975-0369288-3
+  relationship: formalizes
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  - Imre Z. Ruzsa
+  - Ernst G. Straus
+related_formalizations:
+- name: lyfar/egrs75-lean
+  id: https://github.com/lyfar/egrs75-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Egrs75.MuFinish.egrs_two_prime_mu
+  - declaration: Egrs75.Finish.egrs_two_prime_finish
+  - declaration: Egrs75.not_dvd_centralBinom_iff_lowDigits
+  - declaration: Egrs75.MathlibAPI.irrational_log_div_log
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

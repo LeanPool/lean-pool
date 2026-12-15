@@ -3,8 +3,10 @@ Copyright (c) 2026 Vasily Ilin, Brian Nugent. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin, Brian Nugent
 -/
+module
 
-import LeanPool.GrothendieckVanishing.ZeroOutside
+public import LeanPool.GrothendieckVanishing.ZeroOutside
+public import LeanPool.GrothendieckVanishing.CohomologyAPI
 
 /-!
 # Generated subsheaves via coproduct images
@@ -22,6 +24,8 @@ sections.
 * `TopCat.Presheaf.allSectionMap` — the canonical coproduct map from all
   `zeroOutsideInt` generators of `F`, together with its `Epi` instance.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -58,6 +62,10 @@ abbrev sheafOfIsSheaf {X : TopCat.{u}}
   change CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}
   exact ⟨F, by simpa only [TopCat.Presheaf.IsSheaf] using hF⟩
 
+instance hasColimitsTopCatSheaf {X : TopCat.{u}} :
+    HasColimits (TopCat.Sheaf AddCommGrpCat.{u} X) :=
+  CategoryTheory.Sheaf.instHasColimitsOfSize
+
 local instance hasImagesTopCatSheaf {X : TopCat.{u}} :
     HasImages (TopCat.Sheaf AddCommGrpCat.{u} X) := by
   change HasImages
@@ -75,7 +83,8 @@ abbrev SectionIndex {C : Type*} [Category C] {FC : C → C → Type*} {CC : C �
     (F : TopCat.Presheaf C X) :=
   Σ U : Opens X, ToType (F.obj (op U))
 
-private noncomputable def sectionHom {X : TopCat.{u}}
+/-- The presheaf morphism associated to a section. -/
+noncomputable def sectionHom {X : TopCat.{u}}
     {F : TopCat.Presheaf AddCommGrpCat.{u} X} (hF : F.IsSheaf)
     (σ : SectionIndex F) :
     TopCat.Sheaf.zeroOutsideInt σ.1 ⟶ sheafOfIsSheaf hF :=
@@ -140,11 +149,12 @@ noncomputable def finsetImageInclGen {X : TopCat.{u}}
         factorThruImage (TopCat.Presheaf.finsetGeneratorMap hF S')
       fac := by
           rw [Category.assoc, Limits.image.fac]
-          ext ⟨σ, hσ⟩
+          apply Sigma.hom_ext
+          rintro ⟨σ, hσ⟩
           simp only [finsetCoproductInclGen, TopCat.Presheaf.finsetGeneratorMap,
-            TopCat.Sheaf.familyMap, Sigma.ι_desc_assoc]
-          exact (Sigma.ι_desc _ _).trans
-            (Sigma.ι_desc
+            TopCat.Sheaf.familyMap, Sigma.ι_comp_desc_assoc]
+          exact (Sigma.ι_comp_desc _ _).trans
+            (Sigma.ι_comp_desc
               (fun τ : {τ // τ ∈ S} ↦ sectionHom hF τ.1)
               ⟨σ, hσ⟩).symm }
 
@@ -163,11 +173,12 @@ theorem finsetImageInclGen_comp_ι {X : TopCat.{u}}
           factorThruImage (TopCat.Presheaf.finsetGeneratorMap hF S')
         fac := by
             rw [Category.assoc, Limits.image.fac]
-            ext ⟨σ, hσ⟩
+            apply Sigma.hom_ext
+            rintro ⟨σ, hσ⟩
             simp only [finsetCoproductInclGen, TopCat.Presheaf.finsetGeneratorMap,
-              TopCat.Sheaf.familyMap, Sigma.ι_desc_assoc]
-            exact (Sigma.ι_desc _ _).trans
-              (Sigma.ι_desc
+              TopCat.Sheaf.familyMap, Sigma.ι_comp_desc_assoc]
+            exact (Sigma.ι_comp_desc _ _).trans
+              (Sigma.ι_comp_desc
                 (fun τ : {τ // τ ∈ S} ↦ sectionHom hF τ.1)
                 ⟨σ, hσ⟩).symm })
 
@@ -210,7 +221,7 @@ instance allSectionMap_epi {X : TopCat.{u}}
       Sigma.ι (fun σ : SectionIndex F ↦ TopCat.Sheaf.zeroOutsideInt σ.1) ⟨U, t⟩ ≫
           allSectionMap hF =
         sectionHom hF ⟨U, t⟩ := by
-    apply Sigma.ι_desc
+    apply Sigma.ι_comp_desc
   rw [hcomp]
   change (TopCat.Sheaf.zeroOutsideInt.sHomVal hF t).app (op U)
       (TopCat.Sheaf.zeroOutsideInt.generator U) =

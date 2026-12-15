@@ -6,7 +6,7 @@ resolution is mechanical rather than editorial:
 
 ``LeanPool.lean``
     The ``mk_all`` index is a sorted list of ``import LeanPool.X`` lines, one
-    per Lean file in the tree, so it is regenerated rather than merged --
+    per project aggregate after migration, regenerated rather than merged --
     and, because it is derived purely from the file tree, without needing a
     Lean toolchain.
 
@@ -25,27 +25,90 @@ from __future__ import annotations
 
 import argparse
 import logging
+import re
 import sys
 from pathlib import Path
+
+import yaml
+
+from lean_pool.exposition.source_text import code_view
+from lean_pool.indexes import main as regenerate_indexes
+from lean_pool.indexes import render_project_indexes, requires_project_roots
 
 logger = logging.getLogger(__name__)
 
 REGISTRY = "LeanPool/projects.yml"
 INDEX = "LeanPool.lean"
-CARD_PREFIX = "  - slug: "
 # The only conflicts this module claims to resolve.
 RESOLVABLE = frozenset({INDEX, REGISTRY})
 
 
+def _uses_module_system(source: str) -> bool:
+    """Detect a module header in either current version of a conflicted index."""
+    conflict = re.compile(
+        r"^<<<<<<<[^\n]*\n(?P<ours>.*?)"
+        r"(?:^\|{7}[^\n]*\n.*?)?^=======\n"
+        r"(?P<theirs>.*?)^>>>>>>>[^\n]*(?:\n|$)",
+        re.MULTILINE | re.DOTALL,
+    )
+    # Keep shared text in both versions so comments spanning a conflict remain
+    # comments, while a malformed comment on one side cannot mask the other.
+    return any(
+        re.search(
+            r"^\s*module(?:\s|$)",
+            code_view(conflict.sub(lambda match: match[side], source)),
+            re.MULTILINE,
+        )
+        for side in ("ours", "theirs")
+    )
+
+
 def render_index(root: Path) -> str:
     """Regenerate the ``mk_all`` index from the Lean files on disk."""
+    if requires_project_roots(root):
+        return render_project_indexes(root)[root / INDEX]
     pool = root / "LeanPool"
     modules = sorted(
         "LeanPool."
         + str(path.relative_to(pool)).removesuffix(".lean").replace("/", ".")
         for path in pool.rglob("*.lean")
     )
-    return "".join(f"import {module}\n" for module in modules)
+    index = root / INDEX
+    existing = index.read_text(encoding="utf-8") if index.exists() else ""
+    uses_modules = _uses_module_system(existing)
+    header = "module  -- shake: keep-all --deprecated_module: ignore\n\n"
+    prefix = "public " if uses_modules else ""
+    return (header if uses_modules else "") + "".join(
+        f"{prefix}import {module}\n" for module in modules
+    )
+
+
+def _project_nodes(text: str) -> yaml.SequenceNode:
+    """Read card boundaries from YAML rather than assuming a first key."""
+    root = yaml.compose(text, Loader=yaml.SafeLoader)
+    if not isinstance(root, yaml.MappingNode) or len(root.value) != 1:
+        raise ValueError("Expected a registry containing only projects")
+    key, projects = root.value[0]
+    if key.value != "projects" or not isinstance(projects, yaml.SequenceNode):
+        raise ValueError("Expected projects to be a sequence")
+    if projects.flow_style and projects.value:
+        raise ValueError("Project cards must use a block sequence")
+    if any(not isinstance(card, yaml.MappingNode) for card in projects.value):
+        raise ValueError("Each project card must be a mapping")
+    return projects
+
+
+def _card_slug(card: yaml.MappingNode) -> str:
+    """Require one unambiguous string slug, in any mapping position."""
+    slugs = [value for key, value in card.value if key.value == "slug"]
+    if (
+        len(slugs) != 1
+        or not isinstance(slugs[0], yaml.ScalarNode)
+        or slugs[0].tag != "tag:yaml.org,2002:str"
+        or not slugs[0].value.strip()
+    ):
+        raise ValueError("Each project card must have exactly one nonempty string slug")
+    return slugs[0].value
 
 
 def split_cards(text: str) -> tuple[str, list[tuple[str, str]]]:
@@ -54,16 +117,27 @@ def split_cards(text: str) -> tuple[str, list[tuple[str, str]]]:
     Returns ``(header, [(slug, block)])`` where concatenating the header and
     every block reproduces ``text`` exactly.
     """
-    lines = text.splitlines(keepends=True)
-    starts = [i for i, line in enumerate(lines) if line.startswith(CARD_PREFIX)]
+    projects = _project_nodes(text)
+    nodes = projects.value
+    entries = [
+        token
+        for token in yaml.scan(text, Loader=yaml.SafeLoader)
+        if isinstance(token, yaml.tokens.BlockEntryToken)
+        and token.start_mark.column == projects.start_mark.column
+    ]
+    starts = [text.rfind("\n", 0, token.start_mark.index) + 1 for token in entries]
+    if len(starts) != len(nodes):
+        raise ValueError("Expected one sequence item per project card")
     if not starts:
         return text, []
-    header = "".join(lines[: starts[0]])
+    header = text[: starts[0]]
     cards: list[tuple[str, str]] = []
-    for index, start in enumerate(starts):
-        end = starts[index + 1] if index + 1 < len(starts) else len(lines)
-        slug = lines[start][len(CARD_PREFIX) :].strip()
-        cards.append((slug, "".join(lines[start:end])))
+    for index, (start, node) in enumerate(zip(starts, nodes, strict=True)):
+        end = starts[index + 1] if index + 1 < len(starts) else len(text)
+        slug = _card_slug(node)
+        if any(existing == slug for existing, _ in cards):
+            raise ValueError(f"Duplicate project slug: {slug}")
+        cards.append((slug, text[start:end]))
     return header, cards
 
 
@@ -92,17 +166,25 @@ def merge_registry(base: str, ours: str, theirs: str) -> str:
     # run into the first appended card.
     if merged and not merged.endswith("\n"):
         merged += "\n"
-    return merged + "".join(block for _, block in added)
+    result = merged + "".join(block for _, block in added)
+    # Reject incompatible layouts instead of pushing a malformed registry.
+    split_cards(result)
+    return result
 
 
 def resolvable(conflicts: list[str]) -> bool:
     """Whether every conflicted path is one this module can resolve."""
-    return bool(conflicts) and set(conflicts) <= RESOLVABLE
+    return bool(conflicts) and all(
+        path in RESOLVABLE or re.fullmatch(r"LeanPool/[^/]+/Imports\.lean", path)
+        for path in conflicts
+    )
 
 
 def _command_index(args: argparse.Namespace) -> int:
     """Rewrite the index from the working tree."""
     root = args.repo.resolve()
+    if requires_project_roots(root):
+        return regenerate_indexes(["--repo", str(root), "--lib", "LeanPool"])
     (root / INDEX).write_text(render_index(root), encoding="utf-8")
     logger.info("regenerated %s", INDEX)
     return 0

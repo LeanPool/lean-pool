@@ -3,12 +3,11 @@ Copyright (c) 2026 Adam Benenson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam Benenson
 -/
+module
 
-import LeanPool.RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.H1
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.Topology.Algebra.Group.Basic
+public import LeanPool.RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.H1
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.MeasureTheory.Measure.Real
 
 /-!
 # `RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation`
@@ -25,6 +24,8 @@ operators and their interaction with the `C¹_c` graph embedding used to define 
 - `translateL2_toL2` / `translateL2_toL2Grad`: translation commutes with `toL2` / `toL2Grad`.
 - `grad_translate`: the Euclidean gradient commutes with translation.
 -/
+
+@[expose] public section
 
 namespace RellichKondrachov
 namespace Analysis
@@ -128,7 +129,7 @@ lemma translateL2_toL2 (a : E) (f : ↥(C1c (E := E))) :
         (fun x => (toL2 (μ := μ) (E := E) f : E → ℝ) (x + a)) =ᵐ[μ] fun x => f.1 (x + a) := by
       -- Move the a.e. equality through a measure-preserving map.
       exact
-        (Measure.QuasiMeasurePreserving.ae_eq_comp
+        (QuasiMeasurePreserving.ae_eq_comp
           (MeasureTheory.measurePreserving_add_right μ a).quasiMeasurePreserving hf)
     exact (translateL2_ae_eq (μ := μ) (F := ℝ) a (toL2 (μ := μ) (E := E) f)).trans hf'
   have h₂ :
@@ -153,7 +154,7 @@ lemma translateL2_toL2Grad (a : E) (f : ↥(C1c (E := E))) :
         (fun x => (toL2Grad (μ := μ) (E := E) f : E → E) (x + a)) =ᵐ[μ]
           fun x => grad (E := E) f.1 (x + a) := by
       exact
-        (Measure.QuasiMeasurePreserving.ae_eq_comp
+        (QuasiMeasurePreserving.ae_eq_comp
           (MeasureTheory.measurePreserving_add_right μ a).quasiMeasurePreserving hf)
     exact
       (translateL2_ae_eq (μ := μ) (F := E) a (toL2Grad (μ := μ) (E := E) f)).trans hf'

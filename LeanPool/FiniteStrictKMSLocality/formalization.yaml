@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp jump support for strict-KMS Ising thermalization
+  description: For an open Ising chain with n ≥ 2, positive fields and bonds and positive
+    inverse temperature, the attained minimum maximal jump width is ⌊n/2⌋ + 1 for
+    positive centered noise and primitive strict-KMS thermalization. Includes a conditional
+    two-sector BR12 result and two finite Appendix F bounds.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81S22
+  - 47D06
+  - 81Q10
+sources:
+- title: Exact jump support and mixing in KMS-symmetric spin-chain thermalization
+  id: https://github.com/VanGogh7777/c113-lean/tree/cde9dc18e7e75488195db907f95e9fde6ce7be2a/headline
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: VanGogh7777/c113-lean
+  id: https://github.com/VanGogh7777/c113-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: cde9dc18e7e75488195db907f95e9fde6ce7be2a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C113.physical_ising_sharp_jump_width_minima
+  - declaration: C113.physical_forward_tail_injective
+  - declaration: C113.JW.exists_physical_ising_primitive_boundary
+  - declaration: C113.JW.exists_physical_ising_primitive_right_boundary
+  - declaration: C113AppendixF.physical_restriction_bound
+  - declaration: C113AppendixF.single_jump_common_time_lower_bound
+  - declaration: C113Pilot.exists_base_bridge_scalar_kernel_and_gap_of_sector_i16
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Connes-Kreimer Hopf algebra of rooted trees
+  description: Formalizes the planar Connes-Kreimer/Foissy Hopf algebra of rooted
+    trees, its cut coproduct, bialgebra and Hopf algebra structures, the commutative
+    quotient, Adams operators, and the Eulerian idempotent on the quotient.
+  authors:
+  - Carles Marín
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 16T05
+  - 05C05
+  - 81T15
+sources:
+- title: 'How a Tree Remembers Its Cuts: the Connes-Kreimer-Foissy Hopf Algebra of
+    Rooted Trees, Machine-Checked in Lean 4'
+  id: https://doi.org/10.5281/zenodo.20762280
+  relationship: formalizes
+  authors:
+  - Carles Marín
+related_formalizations:
+- name: karlesmarin/connes-kreimer-lean
+  id: https://github.com/karlesmarin/connes-kreimer-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CK.instCKHopf
+  - declaration: CK.instHabHopf
+  - declaration: CK.eulerian1_idem_ab
+  - declaration: CK.coassoc_map
+  - declaration: PowerSeries.logOf_mul
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,8 +3,11 @@ Copyright (c) 2026 Michael R. Douglas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas
 -/
+module
 
-import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.SchwartzHermiteExpansion
+public import LeanPool.OSforGFF.GaussianField.SchwartzNuclear.SchwartzHermiteExpansion
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 /-!
 # Nuclear Schauder Basis for S(ℝ, ℝ) — 1D Case
@@ -18,6 +21,8 @@ needed for a `DyninMityaginSpace` instance:
 All three are proved from theorems in `HermiteFunctions.lean` and
 `SchwartzHermiteExpansion.lean`. No axioms.
 -/
+
+@[expose] public section
 
 open MeasureTheory Real SchwartzMap
 
@@ -79,7 +84,7 @@ theorem schwartz_hermite_expansion_CLF
   -- h states: inner 1 (φ f) = ∑' n, hermiteCoeff1D n f * inner 1 (φ (schwartzHermiteBasis1D n))
   -- On ℝ, RCLike.inner_apply tells us: inner x y = y * conj x
   -- For real numbers, conj x = x, so inner 1 x = x * 1 = x
-  simp_all
+  simp_all only [RCLike.inner_apply, conj_trivial, mul_one]
 
 /-! ## Seminorm Bounds
 

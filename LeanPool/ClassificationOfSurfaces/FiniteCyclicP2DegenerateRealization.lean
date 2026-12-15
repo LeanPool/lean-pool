@@ -3,8 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.FiniteCyclicP2Realization
-import LeanPool.ClassificationOfSurfaces.P2DegenerateDisk
+module
+
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicP2Realization
+public import LeanPool.ClassificationOfSurfaces.P2DegenerateDisk
 
 /-!
 # Polygonal realization of one-sided-degenerate Gallier--Xu P2
@@ -13,6 +15,8 @@ This file lifts the local monogon--polygon disk theorem to finite cyclic present
 positive base case has an empty left cut word and a nonempty right cut word.  Reversal and child
 swap transport that case to every ordinary-valid one-sided-degenerate cut.
 -/
+
+@[expose] public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces
 
@@ -126,7 +130,7 @@ theorem right_get_rightDegenerateCutSideIndex
       (Nat.mod_lt _ hr),
     List.getElem?_eq_getElem i.isLt] at hpoint
   exact Option.some.inj (by
-    simpa [rightDegenerateCutSideIndex] using hpoint)
+    simpa only [rightDegenerateCutSideIndex, Option.some.injEq] using hpoint)
 
 /-- Phantom transport from the literal monogon to a selected child whose old-side count is
 propositionally zero. -/
@@ -146,7 +150,7 @@ theorem zeroLeftCellHomeomorph_side
     (by omega) hpos 0 (0 : Fin 1) t]
   congr 2
   apply Fin.ext
-  simp [hl]
+  simp only [Fin.isValue, Fin.val_eq_zero, add_zero, hl, zero_add, Nat.mod_succ, Fin.val_last]
 
 /-- The `zeroLeftChildPairHomeomorph` declaration. -/
 noncomputable def zeroLeftChildPairHomeomorph
@@ -563,13 +567,13 @@ theorem rightDegeneratePreMap_occurrenceSide
     simp only [occurrenceSide,
       PolygonGluing.Side.point]
     convert rightDegeneratePreMap_selected_side
-      P cut horientation hleft hr validP i t using 1 <;> rfl
+      P cut horientation hleft hr validP i t using 1
   · rw [rightDegenerateMapOccurrence_retained
       P cut horientation hleft hr hface i]
     simp only [occurrenceSide,
       PolygonGluing.Side.point]
     convert rightDegeneratePreMap_retained_side
-      P cut horientation hleft hr validP hface i t using 1 <;> rfl
+      P cut horientation hleft hr validP hface i t using 1
 
 theorem rightDegenerateMapOccurrence_dart
     (P : FiniteCyclicPresentation) (cut : P2Cut P)
@@ -674,7 +678,9 @@ theorem rightDegenerateMapOccurrence_injective
             rightDegenerateCutSideIndex
               P cut horientation hleft hr j := by
         apply Fin.ext
-        simpa [positiveRightChildSideIndex] using hval
+        simpa only [rightDegenerateCutSideIndex_val, Fin.addNat_one, positiveRightChildSideIndex,
+          Fin.val_succ,
+    Nat.add_right_cancel_iff] using hval
       have hij :=
         rightDegenerateCutSideIndex_injective
           P cut horientation hleft hr hindex
@@ -705,7 +711,7 @@ theorem rightDegenerateMapOccurrence_injective
           o.2.val) hmap
       have hij : i = j := by
         apply Fin.ext
-        simpa [retainedSideIndex] using hval
+        simpa only [retainedSideIndex] using hval
       subst j
       rfl
 

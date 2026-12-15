@@ -1,0 +1,63 @@
+slug: discrete-combes-thomas
+title: A discrete Combes–Thomas estimate
+summary: >-
+  Proves the Combes–Thomas exponential-weight estimate on a finite weighted graph. Take
+  symmetric nonnegative conductances with total conductance at most Λ at each vertex, a
+  nonnegative killing term k and a mass m > 0. If u solves m u + k u + Σ_y a(·,y)(u − u(y)) = f
+  and ψ changes by at most 1 along every edge, then Σ (e^{μψ} u)² ≤ (2/m)² Σ (e^{μψ} f)² for
+  every μ ≥ 0 with Λ (cosh μ − 1) ≤ m/2. A pointwise bound
+  |u(x)| ≤ (2/m) e^{−μψ(x)} ‖e^{μψ} f‖₂ follows. For m ≥ 0 and Λ > 0, a supporting
+  lemma uses Mathlib's inverse-cosh identity to verify the sufficient rate inequality for
+  μ = arcosh(1 + m/(2Λ)). Both graph bounds apply to that rate when m > 0.
+branch: analysis of PDEs
+entry_module: LeanPool.DiscreteCombesThomas
+authors:
+- Michel Hua
+source:
+  title: Asymptotic behaviour of eigenfunctions for multiparticle Schrödinger operators
+  authors:
+  - Jean-Michel Combes
+  - Lawrence Thomas
+  doi: 10.1007/BF01646473
+  mathematical_source: >-
+    Combes and Thomas (1973) is the historical source for the exponential-weight method.
+    Abdul-Rahman, Fischbacher, and Stolz, Entanglement bounds in the XXZ quantum spin chain,
+    Proposition 3.1, gives a related weighted-graph resolvent estimate under different operator
+    assumptions. The Lean results treat a finite graph with positive mass and nonnegative
+    killing, and use an edgewise Lipschitz weight and a sufficient cosh rate inequality.
+    https://arxiv.org/pdf/1907.11420v2#page=11
+  github_repo: mycaule/lean-pool
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.DiscreteCombesThomas.sum_sq_exp_mul_le
+- LeanPool.DiscreteCombesThomas.abs_le_of_combesThomas
+main_results:
+- declaration: LeanPool.DiscreteCombesThomas.sum_sq_exp_mul_le
+  informal: >-
+    Let V be a finite set, a symmetric nonnegative conductances on V with Σ_y a(x,y) ≤ Λ for
+    every x, k ≥ 0 and m > 0. Let ψ satisfy |ψ(x) − ψ(y)| ≤ 1 whenever a(x,y) ≠ 0, and μ ≥ 0
+    satisfy Λ (cosh μ − 1) ≤ m/2. If m u(x) + k(x) u(x) + Σ_y a(x,y)(u(x) − u(y)) = f(x) for
+    every x, then Σ_x (e^{μψ(x)} u(x))² ≤ (2/m)² Σ_x (e^{μψ(x)} f(x))².
+  source_ref: >-
+    The finite-graph energy argument uses the exponential weights of Combes–Thomas (1973).
+    For a related weighted-graph resolvent estimate, see Abdul-Rahman, Fischbacher, and Stolz,
+    Proposition 3.1. https://arxiv.org/pdf/1907.11420v2#page=11
+- declaration: LeanPool.DiscreteCombesThomas.abs_le_of_combesThomas
+  informal: >-
+    Under the same hypotheses, |u(x)| ≤ (2/m) e^{−μψ(x)} (Σ_y (e^{μψ(y)} f(y))²)^{1/2} for
+    every vertex x.
+  source_ref: >-
+    Pointwise consequence of the formalized finite-graph weighted estimate. A related operator
+    resolvent bound is Proposition 3.1 of Abdul-Rahman, Fischbacher, and Stolz.
+    https://arxiv.org/pdf/1907.11420v2#page=11
+tags:
+- combes-thomas
+- exponential-decay
+- graph-laplacian
+- resolvent
+msc:
+- 35J10
+- 05C50
+- 47B39

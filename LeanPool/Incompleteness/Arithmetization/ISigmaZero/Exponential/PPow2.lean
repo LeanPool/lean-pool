@@ -3,10 +3,15 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Arithmetization.ISigmaZero.Exponential.Pow2
+public import LeanPool.Incompleteness.Arithmetization.ISigmaZero.Exponential.Pow2
+import LeanPool.Incompleteness.Arithmetization.Definability.Init
+import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-! # PPow2 -/
+
+@[expose] public section
 
 
 noncomputable section «lp_nc_section_1»
@@ -197,7 +202,7 @@ lemma exists_spp {i : V} (h : PPow2 i) : ∃ m < 2 * i, SPPow2 m ∧ LenBit i m 
 protected lemma sq {i : V} (ppi : PPow2 i) : PPow2 (i ^ 2) := by
   rcases ppi.exists_spp with ⟨m, hm, sppm, hi⟩
   have sppm' : SPPow2 (m + i ^ 2) :=
-    ⟨by rw [LenBit.add_pow2] <;> try simp [ppi.pow2, sppm.not_lenbit_one, sppm.one_lt hi],
+    ⟨by rw [LenBit.add_pow2] <;> simp [ppi.pow2, sppm.not_lenbit_one, sppm.one_lt hi],
      by
         rw [LenBit.add_pow2]
         · exact sppm.lenbit_two

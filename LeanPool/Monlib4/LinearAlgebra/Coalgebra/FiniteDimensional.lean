@@ -3,20 +3,25 @@ Copyright (c) 2026 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
+module
 
-import LeanPool.Monlib4.LinearAlgebra.Coalgebra.Lemmas
-import Mathlib.RingTheory.Coalgebra.Equiv
-import Mathlib.Analysis.InnerProductSpace.Basic
-import LeanPool.Monlib4.LinearAlgebra.Nacgor
+public import LeanPool.Monlib4.LinearAlgebra.Coalgebra.Lemmas
+public import LeanPool.Monlib4.LinearAlgebra.Nacgor
+public import LeanPool.Monlib4.LinearAlgebra.Ips.RankOne
+public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
-import LeanPool.Monlib4.LinearAlgebra.Ips.RankOne
 import LeanPool.Monlib4.LinearAlgebra.MulPrimePrime
+import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.Monlib4.LinearAlgebra.Coalgebra.FiniteDimensional
 
 Imported Lean Pool material for `LeanPool.Monlib4.LinearAlgebra.Coalgebra.FiniteDimensional`.
 -/
+
+@[expose] public section
 
 variable {R A : Type*}
 local notation "lT" => LinearMap.lTensor
@@ -63,8 +68,7 @@ lemma TensorProduct.rid_adjoint {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGro
   intro y
   simp only [LinearMap.adjoint_inner_left, LinearEquiv.coe_toLinearMap,
     TensorProduct.rid_symm_apply]
-  exact y.induction_on
-    (by simp only [inner_zero_right, map_zero])
+  exact y.inductionOn
     (fun α z => by
       simp only [TensorProduct.rid_tmul, TensorProduct.inner_tmul, RCLike.inner_apply,
         starRingEnd_apply, star_one, inner_smul_right, mul_comm, mul_one])
@@ -125,7 +129,7 @@ lemma Coalgebra.inner_eq_counit' [RCLike R] [NormedAddCommGroupOfRing A] [InnerP
 lemma Coalgebra.counit_eq_bra_one [RCLike R] [NormedAddCommGroupOfRing A] [InnerProductSpace R A]
   [SMulCommClass R A A] [IsScalarTower R A A] [FiniteDimensional R A] :
   Coalgebra.counit = (bra R (1 : A)).toLinearMap := by
-  have := FiniteDimensional.complete R A
+  have := FiniteDimensional.completeSpace R A
   rw [counit_eq_unit_adjoint, ← algebraMapCLM_adjoint_eq_bra_one]
   rfl
 

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Bounds for the centered Hardy-Littlewood maximal constant
+  description: Proves that the weak type (1,1) constant c_2 of the centered maximal
+    operator over axis-parallel squares is at least the explicit radical phi, approximately
+    1.68551, using a weighted periodic lattice and integrable approximations. Also
+    proves c_d <= 2^d in every natural dimension and 1.685 < phi < 1.686. The operator
+    acts on real-valued integrable functions, with Lebesgue outer measure of strict
+    level sets. Includes the maximal-function API, a Vitali covering argument, lattice
+    witnesses, smearing estimates, and the limiting lower bound. No optimality of
+    phi is claimed.
+  authors:
+  - Yongxi Lin
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42B25
+  - 26D15
+sources:
+- title: A lower bound 1.6855 for the planar centred maximal constant over squares
+  id: https://github.com/CoolRmal/centered-maximal-constant
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: CoolRmal/centered-maximal-constant
+  id: https://github.com/CoolRmal/centered-maximal-constant
+  relationship: adapts
+  note: 'Source revision recorded on import: c6a8cb29e8ecce9ac4614a8c7e4bf6938366f986.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.CenteredMaximal.ofReal_phi_le_weakTypeConstant_two
+  - declaration: LeanPool.CenteredMaximal.weakTypeConstant_le_two_pow
+  - declaration: LeanPool.CenteredMaximal.phi_mem_Ioo
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,15 +3,22 @@ Copyright (c) 2026 Jiazhen Xia. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jiazhen Xia
 -/
+module
 
-import LeanPool.WhiteheadTheorem.RelHomotopyGroup.Defs
+public import LeanPool.WhiteheadTheorem.RelHomotopyGroup.Defs
 import LeanPool.WhiteheadTheorem.HEP.Retract
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.Measurability.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # LeanPool.WhiteheadTheorem.RelHomotopyGroup.Compression
 
 Imported Lean Pool material for `LeanPool.WhiteheadTheorem.RelHomotopyGroup.Compression`.
 -/
+
+@[expose] public section
 
 open scoped unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -63,7 +70,7 @@ lemma compression_criterion_2
     ∃ g : C(I^ Fin n, X), Set.range g ⊆ A ∧ ContinuousMap.HomotopicRel f g (∂I^n) := by
   have H : ContinuousMap.HomotopicWith .. := Quotient.eq.mp fz.symm
   let R := Cube.strongDeformRetrToBoundaryJar n
-  use H.some.toContinuousMap.comp <| (toContinuousMap Cube.splitAtLast).comp <|
+  use H.some.toContinuousMap.comp <| (ContinuousMap.ofClass Cube.splitAtLast).comp <|
     R.r.comp <| Cube.inclToTop
   constructor
   · intro x hx
@@ -80,7 +87,7 @@ lemma compression_criterion_2
     exact this (R.r <| Cube.inclToTop y) <| R.r_range <| Set.mem_range_self _
   · exact Nonempty.intro <|
     { toFun := (ContinuousMap.Homotopy.refl H.some.toContinuousMap).comp <|
-          (ContinuousMap.Homotopy.refl (toContinuousMap Cube.splitAtLast)).comp <|
+          (ContinuousMap.Homotopy.refl (ContinuousMap.ofClass Cube.splitAtLast)).comp <|
           R.H.toHomotopy.comp <| ContinuousMap.Homotopy.refl Cube.inclToTop
       continuous_toFun := ContinuousMapClass.map_continuous _
       map_zero_left y := by

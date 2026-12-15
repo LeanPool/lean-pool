@@ -13,8 +13,14 @@ Mathlib version: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
 To cite Aristotle, tag @Aristotle-Harmonic on GitHub PRs/issues, and add as co-author to commits:
 Co-authored-by: Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>
 -/
+module
 
-import LeanPool.KrafftSieve.Basic
+public import LeanPool.KrafftSieve.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
 
 
 /-!
@@ -24,6 +30,8 @@ This module focuses on the Fourier domain analysis of the weighted sieve sums,
 specifically expanding the hit counts into frequencies and isolating the main terms
 and the key third harmonic contribution.
 -/
+
+@[expose] public section
 
 namespace KrafftSieve
 
@@ -581,7 +589,7 @@ private lemma dirac_comb_zero_split_sum (n : ℕ) (i : Fin (w n)) (h : ZMod (q n
     · intro a₁ a₂ h
       have := Fact.mk (show 1 < q n from ?_)
       · exact ZMod.val_injective _ h
-      refine lt_of_lt_of_le ?_ (Finset.prod_le_prod' fun x hx =>
+      refine lt_of_lt_of_le ?_ (Finset.prod_le_prod fun x hx =>
         Nat.Prime.two_le <| Finset.mem_filter.mp hx |>.2.2)
       norm_num [q]
       exact Finset.Nonempty.ne_empty ⟨5, Finset.mem_filter.mpr ⟨

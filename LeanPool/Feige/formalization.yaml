@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Feige's sharp unit-slack inequality
+  description: 'For small-universe probability spaces, proves the sharp fixed-dimensional
+    unit-slack lower bound for sums of independent nonnegative random variables: if
+    each coordinate has mean at most one, then the probability that the sum lies below
+    its mean plus one is at least (n/(n+1))^n, and this constant is optimal. The supporting
+    library formalizes the Vlassis--Thomas exact distribution-free calibration theorem,
+    Grünbaum''s centroid-halfspace inequality and sharp simplex example, and the normalized-exponential
+    bridge joining them.'
+  authors:
+  - Zhengqing Zhou
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60E15
+  - 52A20
+sources:
+- title: Sharp Small-Deviation Inequalities for Sums of Independent Nonnegative Random
+    Variables
+  id: https://arxiv.org/abs/2607.23980
+  relationship: formalizes
+  authors:
+  - Weibo Fu
+  - Yanjun Han
+  - Guanyang Wang
+  - Jun Yan
+  - Peng Zhang
+  - Zhengqing Zhou
+related_formalizations:
+- name: pengzhang91/Feige
+  id: https://github.com/pengzhang91/Feige
+  relationship: adapts
+  note: 'Source revision recorded on import: 98ab466e74280ae9d40622c19dc7f24f01b60864.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Feige.sharp_unit_slack_feige_complete
+  - declaration: VlassisThomas.exactCalibration
+  - declaration: Grunbaum.grunbaum_centroid_halfspace
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

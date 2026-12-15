@@ -13,10 +13,15 @@ Mathlib version: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
 To cite Aristotle, tag @Aristotle-Harmonic on GitHub PRs/issues, and add as co-author to commits:
 Co-authored-by: Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>
 -/
+module
 
-import LeanPool.KrafftSieve.SelbergWeights
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+public import LeanPool.KrafftSieve.SelbergWeights
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import LeanPool.KrafftSieve.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
 
 
 /-!
@@ -25,6 +30,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 This module constructs the truly multidimensional optimal weights $\lambda$ for the Krafft Sieve
 and explores the properties of the resulting polynomial $P(x)$ and weight $W_\lambda(x)$.
 -/
+
+@[expose] public section
 
 namespace KrafftSieve
 
@@ -492,10 +499,11 @@ lemma sphere_perp_compact (n : ℕ) : IsCompact (spherePerp n) := by
   rw [Metric.isCompact_iff_isClosed_bounded]
   constructor
   · -- Closed
+    change IsClosed ((kernelQ1Perp n : Set _) ∩ {lambda | dotProduct n lambda lambda = 1})
     apply IsClosed.inter
     · -- kernelQ1Perp is closed
       have : FiniteDimensional ℝ (Idx n → ℝ) := by infer_instance
-      exact (kernelQ1Perp n).complete_of_finiteDimensional.isClosed
+      exact (kernelQ1Perp n).isComplete_of_finiteDimensional.isClosed
     · -- sphere is closed
       apply isClosed_eq
       · -- dotProduct is continuous

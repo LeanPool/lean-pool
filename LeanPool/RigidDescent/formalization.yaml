@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Descent and effective descent in rigid categories
+  description: For a ring object in a rigidly compactly generated, braided closed
+    tensor-triangulated category, descent type, effective descent type, nil-purity
+    of the unit fiber and the existence of a pure monomorphism from the unit into
+    its thick tensor ideal are equivalent. The development proves Brown representability
+    and gives tools for compact generation, homotopy limits of towers and pro-constancy.
+  authors:
+  - Brendan Murphy
+  license: MIT
+classification:
+  msc2020:
+  - 18G80
+  - 18G25
+  - 18D20
+sources:
+- title: Descent and effective descent in rigid categories
+  id: https://github.com/Shamrock-Frost/rigid-descent-formal
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: Shamrock-Frost/rigid-descent-formal
+  id: https://github.com/Shamrock-Frost/rigid-descent-formal
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RigidDescent.theoremA
+  - declaration: RigidDescent.theoremA_of_splitMono
+  - declaration: RigidDescent.brown_representability
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

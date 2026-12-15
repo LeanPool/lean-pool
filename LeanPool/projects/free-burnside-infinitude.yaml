@@ -1,0 +1,39 @@
+slug: free-burnside-infinitude
+title: Infinitude of free Burnside groups for odd exponents at least 491
+summary: >
+  Proves that the quotient of a finitely generated free group on at least two
+  generators by the normal closure of all nth powers is infinite for every
+  odd n at least 491. The proof sharpens the bound 557 of Atkarskaya, Rips
+  and Tent by refining the estimates and reductions used to construct
+  canonical forms in the ranked presentation.
+branch: combinatorial group theory
+entry_module: LeanPool.BurnsideX
+authors:
+- Elias Judin
+- Stefano Rocca
+source:
+  title: 'Free Burnside groups of odd exponent: from 557 to 491'
+  arxiv: '2611.40101'
+  url: https://arxiv.org/abs/2611.40101v1
+  github_repo: eliasjudin/BurnsideX
+  commit: 884ca9e678cb52047b6af8927bfd90dd3872b9ef
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- BurnsideX.freeBurnside_infinite
+main_results:
+- declaration: BurnsideX.freeBurnside_infinite
+  informal: >
+    For every m at least two and every odd n at least 491, the quotient of
+    the free group on m generators by the normal closure of all nth powers
+    is infinite.
+  source_ref: The unnumbered theorem in the introduction of arXiv:2611.40101v1.
+tags:
+- group-theory
+- combinatorial-group-theory
+- free-groups
+- presented-groups
+msc:
+- 20F05
+- 20F50

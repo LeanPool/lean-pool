@@ -3,12 +3,11 @@ Copyright (c) 2026 Joseph McKinsey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph McKinsey
 -/
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.Rat.Floor
-import Mathlib.Tactic.Positivity.Core
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.Qify
+module
+
+public import Mathlib.Data.Rat.Floor
 import Mathlib.Algebra.Order.Interval.Set.Group
+import Mathlib.Tactic.Qify
 
 /-!
 # Integer Rounding Functions
@@ -18,6 +17,8 @@ This module collects the integer-valued rounding primitives (`round0`,
 mantissa, together with their basic correctness properties such as round-to-even
 behaviour on half-integers.
 -/
+
+@[expose] public section
 
 /-- An integer-valued rounding rule taking a sign bit and a rational mantissa. -/
 abbrev IntRounder := Bool → ℚ → ℕ
@@ -66,7 +67,7 @@ def roundnearest (s : Bool) (q : ℚ) :=
 
 lemma round_near_int_of_nonneg {q : ℚ} (h : 0 ≤ q) : 0 ≤ roundNearInt q := by
   rw [roundNearInt]
-  split_ifs <;> (try exact Int.floor_nonneg.mpr h) <;> (try exact Int.ceil_nonneg h)
+  split_ifs <;> (try exact Int.floor_nonneg.mpr h) <;> exact Int.ceil_nonneg h
 
 lemma round_near_int_of_pos {q : ℚ} (h : 0 < q) : 0 ≤ roundNearInt q :=
   round_near_int_of_nonneg h.le
@@ -96,7 +97,7 @@ lemma round_near_le_round_near {q1 q2 : ℚ} (h : q1 ≤ q2) :
   by_cases h' : ⌈q1⌉ ≤ ⌊q2⌋
   · split_ifs <;>
       (try exact Int.floor_le_floor h) <;> (try exact Int.ceil_le_ceil h) <;>
-      (try exact floor_le_ceil) <;> (try exact h')
+      (try exact floor_le_ceil) <;> exact h'
   have floorq1_le : ⌊q2⌋ ≤ ⌊q1⌋ := by
     simp only [not_le] at h'
     apply Int.lt_add_one_iff.mp
@@ -292,12 +293,12 @@ lemma round_near_eq_iff (q : ℚ) (z : ℤ) :
     split_ifs with h'
     · exact this
     · apply Icc_of_Ioo this
-      · contrapose! h'
+      · contrapose h'
         rw [h']
         convert round_of_add_half (roundNearInt q - 1) using 3
         push_cast
         linarith
-      contrapose! h'
+      contrapose h'
       rw [h']
       exact round_of_add_half (roundNearInt q)
   intro h
@@ -317,7 +318,7 @@ lemma round_near_eq_iff (q : ℚ) (z : ℤ) :
 open Lean Meta Qq Mathlib.Meta.Positivity in
 /-- A `positivity` extension proving `0 ≤ roundNearInt q` from `0 ≤ q`. -/
 @[positivity roundNearInt _]
-def evalRoundNearInt : PositivityExt where eval {u α} _ pα? e := do
+meta def evalRoundNearInt : PositivityExt where eval {u α} _ pα? e := do
   match u, α, e with
   | 0, ~q(ℤ), ~q(roundNearInt $a) =>
     match (dependent := true) pα? with

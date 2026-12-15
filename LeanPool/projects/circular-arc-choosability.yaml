@@ -1,0 +1,49 @@
+slug: circular-arc-choosability
+title: Circular-arc graphs are chromatic-choosable
+summary: Proves Tao's theorem that every finite circular-arc graph has list chromatic
+  number equal to its chromatic number, which settles the Prowse–Woodall conjecture
+  and MathOverflow question 456166. A k-colourable circular-arc graph is k-choosable.
+  The proof follows Tao's argument via a coefficient formula for multivariate polynomials
+  (an equal-size case of Schauz's formula), a graph polynomial built from extended arcs,
+  and Mathlib's combinatorial Nullstellensatz. Extended arcs are encoded as strict
+  minimisers of the forward distance within a colour class. The headline statement
+  is also restated with arcs of AddCircle 1, Mathlib's chromatic number and a list
+  chromatic number defined from scratch.
+branch: graph theory
+entry_module: LeanPool.CircularArcChoosability
+authors:
+- Ming-Chih Kao
+source:
+  title: List colouring of circular-arc graphs
+  authors:
+  - R. Tao
+  arxiv: '2611.20947'
+  url: https://github.com/koolkao/tao-circular-arc-lean/tree/9caa3a4b6f3a6573e2c131ed03342c025069d401
+  github_repo: koolkao/tao-circular-arc-lean
+  commit: 9caa3a4b6f3a6573e2c131ed03342c025069d401
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- CircularArcChoosability.isKChoosable_of_colorable
+- CircularArcChoosability.tao_theorem_1_1
+main_results:
+- declaration: CircularArcChoosability.isKChoosable_of_colorable
+  informal: For every finite vertex type, if a simple graph is the intersection graph
+    of a family of nonempty closed arcs of the circle and is k-colourable, then every
+    assignment of k-element lists of natural numbers to the vertices admits a proper
+    colouring choosing each colour from its list.
+  source_ref: Tao (2026), arXiv:2611.20947v1, Theorem 1.1.
+- declaration: CircularArcChoosability.tao_theorem_1_1
+  informal: For every finite circular-arc graph, given as the intersection graph of
+    a set of nonempty closed arcs of the circle AddCircle 1, the chromatic number equals
+    the list chromatic number.
+  source_ref: Tao (2026), arXiv:2611.20947v1, Theorem 1.1, stated as chi(G) = chi_L(G).
+tags:
+- graph-theory
+- list-colouring
+- choosability
+- circular-arc-graphs
+- combinatorial-nullstellensatz
+msc:
+- 05C15

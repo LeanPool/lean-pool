@@ -3,26 +3,15 @@ Copyright (c) 2026 Jukka Suomela. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jukka Suomela
 -/
+module
 
-import LeanPool.TwoColoringOneRound.Definitions
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib.Order.Interval.Set.Disjoint
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Polyrith
+public import LeanPool.TwoColoringOneRound.Definitions
+import Mathlib.Tactic.Positivity.Finset
 /-!
 # LeanPool.TwoColoringOneRound.SimpleBounds
 -/
+
+@[expose] public section
 
 namespace Distributed2Coloring
 
@@ -81,7 +70,7 @@ noncomputable def simpleUpperAlg : ClassicalAlgorithm where
       measurable_g.comp (h0.prodMk (h1.prodMk h2))
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-def side (b : Color) : Set Rand :=
+noncomputable def side (b : Color) : Set Rand :=
   if b = 0 then Set.Iio half else Set.Ici half
 
 lemma fin2_eq_one_of_ne_zero {b : Color} (hb : b ≠ 0) : b = 1 := by
@@ -98,7 +87,7 @@ lemma side_measure (b : Color) : (volume : Measure Rand) (side b) = (1 / 2 : ENN
       _ = (1 / 2 : ENNReal) := by simp
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-def cell (w : Fin 4 → Color) : Set (Samples 4) :=
+noncomputable def cell (w : Fin 4 → Color) : Set (Samples 4) :=
   Set.univ.pi fun i => side (w i)
 
 lemma measurableSet_cell (w : Fin 4 → Color) : MeasurableSet (cell w) := by

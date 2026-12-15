@@ -3,12 +3,12 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
-
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Analysis.MeanInequalitiesPow
 import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.Separation.CompletelyRegular
-import Mathlib.Analysis.MeanInequalitiesPow
 
 /-!
 # A copy of a metric space with metric given by `d x y = dist x y ^ α`
@@ -37,6 +37,8 @@ then these sets become balls, and we can apply Vitali theorem.
 * [Carlos Gustavo T. de A. Moreira, _Hausdorff measures and the Morse-Sard theorem_]
   [Moreira2001]
 -/
+
+@[expose] public section
 
 
 open scoped ENNReal NNReal Filter Uniformity Topology
@@ -120,6 +122,8 @@ theorem continuous_mk : Continuous (mk : X → WithRPowDist X α hα₀ hα₁) 
 @[simps! -fullyApplied toEquiv apply symm_apply]
 def homeomorph : WithRPowDist X α hα₀ hα₁ ≃ₜ X where
   toEquiv := WithRPowDist.equiv X α hα₀ hα₁
+  continuous_toFun := continuous_val
+  continuous_invFun := continuous_mk
 
 /-!
 We copy some instances from the underlying space `X` to `WithRPowDist X α hα₀ hα₁`.

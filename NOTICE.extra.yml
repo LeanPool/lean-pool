@@ -23,6 +23,114 @@ ArtinWedderburn:
 Brouwer:
   note: Copyright (c) 2025 Math_XMUM
 
+CGMS:
+  attribution: |-
+    CGMS: an exponential improvement for diagonal Ramsey numbers, in Lean 4
+    Copyright (c) 2026 Brian Sanders
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    -------------------------------------------------------------------------------
+    Derivative work notice
+    -------------------------------------------------------------------------------
+
+    The Lean proofs in this repository, except where stated below, are a
+    translation into Lean 4 of two Isabelle/HOL developments by Lawrence C. Paulson
+    in the Archive of Formal Proofs:
+
+        Lawrence C. Paulson,
+        "An Exponential Improvement for Diagonal Ramsey",
+        Archive of Formal Proofs, September 2024,
+        https://isa-afp.org/entries/Diagonal_Ramsey.html
+
+        Lawrence C. Paulson,
+        "Ramsey Number Bounds",
+        Archive of Formal Proofs, August 2024,
+        https://isa-afp.org/entries/Ramsey_Bounds.html
+
+    The first of these formalises
+
+        Marcelo Campos, Simon Griffiths, Robert Morris and Julian Sahasrabudhe,
+        "An exponential improvement for diagonal Ramsey",
+        Annals of Mathematics 203 (2026), no. 3, 869-932;
+        arXiv:2303.09521, https://doi.org/10.48550/arXiv.2303.09521
+
+    Both Archive of Formal Proofs entries are distributed under the following licence,
+    reproduced verbatim from https://isa-afp.org/LICENSE as its first condition
+    requires. "Contributing authors" includes
+    Lawrence C. Paulson, the author of both entries.
+
+        Copyright (c) 2004, Gerwin Klein, Tobias Nipkow, Lawrence C. Paulson
+        Copyright (c) 2004, contributing authors
+                            (see author notice in individual files)
+
+        All rights reserved.
+
+        All files in the Archive of Formal Proofs that are unmarked or marked
+        with 'License: BSD' are released under the following license. Files
+        marked with 'License: LGPL' are released under the terms detailed in
+        LICENSE.LGPL
+
+
+        Redistribution and use in source and binary forms, with or without
+        modification, are permitted provided that the following conditions are
+        met:
+
+        Redistributions of source code must retain the above copyright notice,
+        this list of conditions and the following disclaimer.  Redistributions
+        in binary form must reproduce the above copyright notice, this list of
+        conditions and the following disclaimer in the documentation and/or
+        other materials provided with the distribution.  Neither the name of
+        the Archive of Formal Proofs nor the names of its contributors may be
+        used to endorse or promote products derived from this software without
+        specific prior written permission.
+
+        THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+        "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+        LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+        A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+        OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+        SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+        LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+        DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+        THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+        (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+        OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+    Derived from the Archive of Formal Proofs: CGMS/Neighbours, CGMS/Book,
+    CGMS/BigBlueSteps, CGMS/RedSteps, CGMS/BoundingY, CGMS/BoundingX, CGMS/Zigzag,
+    CGMS/FarFromDiagonal, CGMS/CloserToDiagonal, CGMS/FromDiagonal, CGMS/Main and
+    CGMS/Asymptotics (the translation of Diagonal_Ramsey), and CGMS/Ramsey/Bounds, CGMS/Ramsey/BiasedFirstMoment and
+    CGMS/Ramsey/BiasedLowerBound, CGMS/Ramsey/LowerBound (lemmas of Ramsey_Bounds and Red_Steps.thy;
+    Ramsey_number_lower_simple is credited there to Bhavik Mehta). The general
+    lemmas in CGMS/ForMathlib are in part derived from the same developments; each
+    lemma that translates an Isabelle fact names it.
+
+    Original work by Brian Sanders, not derived from the Archive of Formal Proofs:
+    CGMS/Basic (two-colourings, Ramsey numbers, the Erdos-Szekeres and Erdos
+    bounds, copied from the LeanPool project FiniteRamsey), CGMS/Ramsey/Pullback,
+    and the sharper-constant module CGMS/Sharp.
+
+    Neither the Archive of Formal Proofs nor Lawrence C. Paulson endorses this
+    work.
+
+    -------------------------------------------------------------------------------
+    Permission to publish under Apache-2.0
+    -------------------------------------------------------------------------------
+
+    On 30 November 2026 Brian Sanders asked Lawrence C. Paulson, by email, for
+    permission to release this Lean 4 translation under the Apache License,
+    Version 2.0. Lawrence C. Paulson replied the same day:
+
+        "As long as you credit me and the AFP for the original version,
+        publishing your Lean 4 version is fine with me."
+
+    The derivative portions listed above are therefore released under Apache-2.0
+    on that condition. Lawrence C. Paulson and the Archive of Formal Proofs are
+    credited for the original version in this file, in README.md, in CITATION.cff
+    and in the documentation of every module derived from their work. The AFP
+    copyright notice and licence above are retained as that licence requires.
+
 Clawristotle:
   # The shared relicensing note sits on GrothendieckVanishing, which follows
   # this entry -- both projects live in the same upstream repository.
@@ -36,6 +144,21 @@ DeadEnds:
 
 DirectedTopologyLean4:
   note: Copyright 2023 Dominique Lawson
+
+Erdos548:
+  attribution: |-
+    The upstream repository ships a NOTICE file (Apache License, Version 2.0,
+    Section 4(d)). Its attribution notice reads:
+
+        Erdős problem #548 (Erdős–Sós conjecture): proof
+        Copyright 2026 Tom Adamczewski / Epoch AI
+
+        The formal statement was given to the AI system by the FrontierMath
+        Erdős benchmark of Tom Adamczewski and Thomas F. Bloom
+        (LeanOpenProblems, https://github.com/epoch-research/LeanOpenProblems,
+        commit 77882c437ca1dfefab3b27fa00f1d29788100311), Epoch AI, MIT License.
+        The Lean proofs were produced by a pre-release version of GPT-6 Astra
+        (OpenAI) running in that benchmark.
 
 FactorizationSystems:
   note: Copyright (c) 2024 ivankobe
@@ -59,16 +182,99 @@ FormalizationOfBoundedArithmetic:
     template text "Copyright (c) [year] [fullname]"; the repository owner of
     record is "ruplet".
 
-ForwardEuler:
-  relicensed: |-
-    Originally distributed without a license file, then placed under the
-    Apache License, Version 2.0, by its sole author.
+FPPLimitShape:
+  attribution: |-
+    PercolationContinuity -- Lean 4 / Mathlib formalisation of theta(p_c) = 0 for bond percolation on Z^d, d >= 2
+    (the `percolation/` project of https://github.com/anthropics/formal-math)
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    Responsible author and maintainer: Justin Leder. The Lean sources in this repository were written by an
+    AI system (Anthropic's Claude models) working autonomously under his direction. See README.md,
+    "Provenance and review status".
 
 GrothendieckVanishing:
   relicensed: |-
     Originally distributed under the Creative Commons
     Attribution-NonCommercial-ShareAlike 4.0 International license, then
     relicensed under the Apache License, Version 2.0, by its sole author.
+
+HasseMinkowski:
+  attribution: |-
+    The source repository at commit
+    47f0e9b5cba6e6354b882bc5856a11962ba61f4a ships the following NOTICE.
+    Its HasseMinkowski/ paths are vendored under LeanPool/HasseMinkowski/.
+
+    The Hasse–Minkowski theorem, formalized in Lean 4
+    Copyright (c) 2026 jayyswan
+
+    This product includes software developed as part of this project.
+    Licensed under the Apache License, Version 2.0 (see the file LICENSE).
+
+    ================================================================================
+    Third-party material
+    ================================================================================
+
+    Portions of `HasseMinkowski/` are derived from the "HassePrinciple" project:
+
+        https://github.com/mariainesdff/HassePrinciple
+        Copyright (c) 2026 Nirvana Coppola, Maria Ines de Frutos-Fernandez.
+        All rights reserved.
+        Licensed under the Apache License, Version 2.0.
+
+    HassePrinciple is a collaborative formalization from the Women in Numbers 7
+    workshop, led by Nirvana Coppola and Maria Ines de Frutos-Fernandez, with
+    project members Mallory Dolorfino, Kate Finnerty, Cathy Hsu and Chi-Yun Hsu.
+
+    The following files of this project are derived works.  Each one carries the
+    upstream authors in its own file header, and each has been modified: the
+    statements and proofs were rewritten against Lean 4.33 / Mathlib without the
+    upstream module system, and the material was extended beyond what upstream
+    proves.
+
+        HasseMinkowski/HilbertSymbol/Existence.lean
+            derived from HassePrinciple/HilbertSymbol/ExistenceTheorem.lean
+            (the S / T / A / M construction and the lemmas named after it)
+
+        HasseMinkowski/Padics/Squares.lean
+            derived from HassePrinciple/Padics/Squares.lean and
+            HassePrinciple/Padics/Lemmas.lean
+            (PadicInt.isSquare_of_zmod, PadicInt.isSquare_of_zmodPow, and the
+            open-subgroup argument for p-adic unit squares)
+
+        HasseMinkowski/RankCriteria.lean
+            derived from HassePrinciple/QuadraticForm/HasseMinkowskiInvariant.lean
+            (the rank-two and rank-three local representability criteria)
+
+    The remaining files of `HasseMinkowski/` are original to this project.  In
+    particular, the results that upstream leaves as `sorry` -- the rank-three
+    local-global step, the rank-four case, the rank >= 5 induction (Meyer), the
+    2-adic Hilbert symbol formula, Hilbert reciprocity, and the assembled
+    `hasseMinkowski` and `meyer` theorems -- are proved here independently.
+
+    Upstream naming conventions are followed throughout so that the two
+    developments can be compared declaration by declaration.
+
+Koethe:
+  attribution: |-
+    The upstream repository ships a NOTICE file (Apache License, Version 2.0,
+    Section 4(d)). Its attribution notice reads:
+
+        Köthe conjecture: disproof (Krempa's matrix form)
+        Copyright 2026 Tom Adamczewski / Epoch AI
+
+        This repository includes a definition and a conjecture statement copied
+        from Formal Conjectures (https://github.com/google-deepmind/formal-conjectures,
+        file FormalConjectures/Wikipedia/Koethe.lean at commit
+        9cbe1d3c12998c786b7c2cd99ce28a21b6631f66), Copyright 2025 The Formal
+        Conjectures Authors, licensed under the Apache License, Version 2.0.
+
+        The formal statement was given to the AI system by Epoch AI's
+        LeanOpenProblems harness (https://github.com/epoch-research/LeanOpenProblems,
+        branch wikipedia-dataset, commit 0ef96d7b12cfa96a93761b4bba1c635f4546c5ca),
+        MIT License. The Lean proof was produced by a pre-release version of
+        GPT-6 Astra (OpenAI) running in that harness.
 
 LatticeTriangle:
   note: Copyright (c) 2026 Axiom Math
@@ -110,9 +316,6 @@ Shannon1948Formalization:
     The upstream MIT LICENSE file gives the copyright line as
     "Copyright (c) 2026" with no name; the repository owner of record is
     "SamuelSchlesinger".
-
-SpecialNumbers:
-  note: Copyright (c) 2024 Walter Moreira, Joe Stubbs
 
 SteinhausThreeGap:
   note: Copyright (c) 2026 Dirk Kunert

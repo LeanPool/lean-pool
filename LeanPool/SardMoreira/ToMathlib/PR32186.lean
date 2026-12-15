@@ -3,9 +3,12 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Normed.Module.Completion
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Displacement is at most the integral of the speed
@@ -13,6 +16,8 @@ import Mathlib.Analysis.Normed.Module.Completion
 In this file we prove several version of the following fact:
 the displacement (`dist (f a) (f b)`) is at most the integral of `‖deriv f‖` over `[a, b]`.
 -/
+
+@[expose] public section
 
 
 
@@ -33,8 +38,8 @@ lemma dist_le_integral_of_norm_deriv_le_of_le {f : ℝ → E} {B : ℝ → ℝ} 
     have hdg : ∀ t ∈ Ioo a b, deriv g t = deriv f t := by
       intro t ht
       have : HasFDerivAt (𝕜 := ℝ) (↑) UniformSpace.Completion.toComplL (f t) := by
-        rw [← UniformSpace.Completion.coe_toComplL (𝕜 := ℝ)]
-        exact (UniformSpace.Completion.toComplL (E := E) (𝕜 := ℝ)).hasFDerivAt
+        rw [← UniformSpace.Completion.coe_toComplL (S := ℝ)]
+        exact (UniformSpace.Completion.toComplL (α := E) (S := ℝ)).hasFDerivAt
       have hdft : HasDerivAt f (deriv f t) t := hfd.hasDerivAt <| Ioo_mem_nhds ht.1 ht.2
       rw [hg, (this.comp_hasDerivAt t hdft).deriv, UniformSpace.Completion.coe_toComplL]
     have hgn : ∀ᵐ t, t ∈ Ioo a b → ‖deriv g t‖ ≤ B t :=
@@ -75,5 +80,5 @@ lemma dist_le_mul_volume_of_norm_deriv_le_of_le {f : ℝ → E} {a b C : ℝ} (h
         integral_indicator hsm, Measure.restrict_restrict hsm,
         setIntegral_const, smul_eq_mul, mul_comm]
       simp only [s, Measure.real,
-        Measure.measure_toMeasurable_inter_of_sFinite measurableSet_Ioo]
+        Measure.measure_toMeasurable_inter_of_sfinite measurableSet_Ioo]
       simp only [inter_def, mem_ofPred_eq, and_comm]

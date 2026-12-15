@@ -3,18 +3,18 @@ Copyright (c) 2026 Junqi Liu, Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Junqi Liu, Jujian Zhang
 -/
+module
 
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Algebra.GCDMonoid.Nat
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Data.Nat.Choose.Factorization
-import Mathlib.Data.Nat.Factorization.LCM
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.NumberTheory.PrimeCounting
 
 /-!
 # LeanPool.Zeta3Irrational.D
 -/
+
+@[expose] public section
 
 namespace LeanPool.Zeta3Irrational
 
@@ -77,7 +77,7 @@ private lemma Nat_lcm_pow_n (n a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
   rw [Nat.factorization_pow, Nat.factorization_lcm ha hb,
     Nat.factorization_lcm (pow_ne_zero n ha) (pow_ne_zero n hb), Nat.factorization_pow,
     Nat.factorization_pow]
-  simp_all
+  simp only [Finsupp.smul_apply, Finsupp.sup_apply, nsmul_eq_mul, Nat.mul_max_mul_left]
 
 theorem Nat_lcm_pow_two (a b : ℕ) : (Nat.lcm a b) ^ 2 = Nat.lcm (a ^ 2) (b ^ 2) := by
   by_cases ha : a = 0
@@ -120,7 +120,7 @@ theorem fin_d_neq_zero (n : ℕ) : d (Finset.Icc 1 n) > 0 := by
 theorem lcm_factorization (m n p : ℕ) (hm : m ≠ 0) (hn : n ≠ 0) :
     (m.lcm n).factorization p = max (m.factorization p) (n.factorization p) := by
   rw [Nat.factorization_lcm hm hn]
-  aesop
+  rfl
 
 theorem d_factorization (s : Finset ℕ) (hs : s.Nonempty) (p : ℕ) (hs₁ : 0 ∉ s) :
     (d s).factorization p =
@@ -209,7 +209,7 @@ theorem d_factorization_eq_div_log' (n p : ℕ) (hp : Nat.Prime p) :
           rw [le_sub_iff_add_le, Real.le_logb_iff_rpow_le] at h
           · have h2 : y + 1 ∉
                 (Finset.image (fun i ↦ i.factorization p) (Finset.Icc 1 (n + 1))) := by
-              by_contra! hy1
+              intro hy1
               suffices y + 1 ≤ y by linarith
               exact Finset.le_max' _ _ hy1
             simp only [Finset.mem_image, Finset.mem_Icc, not_exists, not_and, and_imp] at h2
@@ -296,7 +296,7 @@ theorem d_le_pow_counting (n : ℕ) : d (Finset.Icc 1 n) ≤ n ^ (n.primeCountin
     rw [d_eq_prod_pow n]
     calc
     _ ≤ ∏ _ ∈ ((n + 1).primesBelow), n := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · simp_all
       · intro p hp
         rw [Nat.mem_primesBelow] at hp

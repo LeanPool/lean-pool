@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Leo Moser's finite distinct-subset-sums inequality
+  description: 'Formalizes the exact finite sum-of-squares inequality that Guy''s
+    1982 account states as Theorem 2 and attributes to Leo Moser: a finite set A of
+    natural numbers with distinct subset sums satisfies 4^|A| - 1 <= 3 * sum(a^2).
+    It then derives direct and square-root lower bounds for the largest element of
+    A. This does not claim the stronger historical asymptotic bound attributed jointly
+    to Erdős and Moser, and Erdős Problem 1 remains open.'
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B13
+  - 11B75
+sources:
+- title: Sets of Integers Whose Subsets Have Distinct Sums
+  id: https://doi.org/10.1016/S0304-0208(08)73500-X
+  relationship: formalizes
+  authors:
+  - Richard K. Guy
+related_formalizations:
+- name: lyfar/erdos-moser-distinct-subset-sums-lean
+  id: https://github.com/lyfar/erdos-moser-distinct-subset-sums-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ErdosMoser.leoMoserVarianceBound
+  - declaration: LeanPool.ErdosMoser.erdosMoserMaxBound
+  - declaration: LeanPool.ErdosMoser.erdosMoserMaxSqrt
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

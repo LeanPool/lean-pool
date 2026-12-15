@@ -3,14 +3,24 @@ Copyright (c) 2026 Madeleine Gignoux. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Madeleine Gignoux
 -/
+module
 
-import LeanPool.Lean4GlCoalgebras.General.Game
-import LeanPool.Lean4GlCoalgebras.General.Soundness
+public import LeanPool.Lean4GlCoalgebras.General.Game
+public import LeanPool.Lean4GlCoalgebras.Logic.Semantics
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-! ## Prover winning the GL-game builds a GL-proof.
 
 If Prover has a winning strategy in the game starting from `Γ`, then there is a proof of `Γ`,
 proven in `prover_win_builds_proof`, all other definitions and proofs in this file are helpers. -/
+
+@[expose] public section
 
 namespace Lean4GlCoalgebras
 
@@ -241,7 +251,7 @@ def repPos {Γ Δ : Sequent} {strat : Strategy coalgebraGame Prover} (g : proof_
     have := (history_length_in_cone strat g.1 g.2.1).2 g.2.2
     unfold instMinNat min minOfLe
     simp [g.2.2]
-    split <;> try grind⟩
+    split <;> grind⟩
 
 /-- Rewinding the game one step changes the player. -/
 lemma rewind_turn_one_step {g n h1 h2} :
@@ -524,8 +534,7 @@ lemma rep_next_cor (Γ : Sequent) {Δ : Sequent} {strat : Strategy coalgebraGame
   convert
     (rewind_history_correspondence Γ g.1 strat
       (Fin.find _ (List.mem_iff_get.1 rep)).1 _ _ _ _ g.2.1).1 _ <;>
-    try simp_all <;>
-    try grind
+    (simp_all; try grind)
   · have length := history_length_in_cone strat g.1 g.2.1
     simp only [g.2.2, reduceCtorEq, ite_false] at *
     have := Fin.find_spec (List.mem_iff_get.1 rep)
@@ -546,37 +555,37 @@ def builderMovePremises {Γ : Sequent} {strat : Strategy coalgebraGame Prover}
       | RuleApp.ax _ _ _ => []
       | RuleApp.or Δ φ1 φ2 φ_in =>
         if rep : (Δ \ {φ1 v φ2}) ∪ {φ1, φ2} ∈ Γs
-          then [repNext Γ g (by convert rep; grind)]
+          then [repNext (Δ := (Δ \ {φ1 v φ2}) ∪ {φ1, φ2}) Γ g (by convert rep; grind)]
               else
-                [nextNext g h (by convert rep; grind)
+                [nextNext (Δ := (Δ \ {φ1 v φ2}) ∪ {φ1, φ2}) g h (by convert rep; grind)
                   (by subst g_def; simp [RuleApp.sequents, builderRuleApp])]
       | RuleApp.and Δ φ1 φ2 φ_in =>
         if rep1 : (Δ \ {φ1 & φ2}) ∪ {φ1} ∈ Γs
           then
             if rep2 : (Δ \ {φ1 & φ2}) ∪ {φ2} ∈ Γs
               then
-                [repNext Γ g (by convert rep1; grind),
-                  repNext Γ g (by convert rep2; grind)]
+                [repNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ1}) Γ g (by convert rep1; grind),
+                  repNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ2}) Γ g (by convert rep2; grind)]
               else
-                [repNext Γ g (by convert rep1; grind),
-                  nextNext g h (by convert rep2; grind)
+                [repNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ1}) Γ g (by convert rep1; grind),
+                  nextNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ2}) g h (by convert rep2; grind)
                     (by subst g_def; simp [RuleApp.sequents, builderRuleApp])]
           else
             if rep2 : (Δ \ {φ1 & φ2}) ∪ {φ2} ∈ Γs
               then
-                [nextNext g h (by convert rep1; grind)
+                [nextNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ1}) g h (by convert rep1; grind)
                     (by subst g_def; simp [RuleApp.sequents, builderRuleApp]),
-                  repNext Γ g (by convert rep2; grind)]
+                  repNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ2}) Γ g (by convert rep2; grind)]
               else
-                [nextNext g h (by convert rep1; grind)
+                [nextNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ1}) g h (by convert rep1; grind)
                     (by subst g_def; simp [RuleApp.sequents, builderRuleApp]),
-                  nextNext g h (by convert rep2; grind)
+                  nextNext (Δ := (Δ \ {φ1 & φ2}) ∪ {φ2}) g h (by convert rep2; grind)
                     (by subst g_def; simp [RuleApp.sequents, builderRuleApp])]
       | RuleApp.box Δ φ φ_in =>
         if rep : (Δ \ {□φ}).D ∪ {φ} ∈ Γs
-          then [repNext Γ g (by convert rep; grind)]
+          then [repNext (Δ := (Δ \ {□φ}).D ∪ {φ}) Γ g (by convert rep; grind)]
           else
-            [nextNext g h (by convert rep; grind)
+            [nextNext (Δ := (Δ \ {□φ}).D ∪ {φ}) g h (by convert rep; grind)
               (by subst g_def; simp [RuleApp.sequents, builderRuleApp])]
 
 /-- If Prover has a winning strategy in the game starting from `Γ`, then there is a proof
@@ -1668,7 +1677,6 @@ lemma builder_win_strong {Δ : Sequent} (strat : Strategy coalgebraGame Builder)
           nonBoxMove (Sum.inr R, Γ :: Γs, Rs)
             (π[π.length - (i + 1 + 1) - 1 + 1 + 1]'(by grind)) := by
         convert u₁_u₂
-        exact u₁_def
       have u₁_u₂_mem := move_iff_in_moves.1 u₁_u₂.1
       change π[π.length - (i + 1 + 1) - 1 + 1 + 1] ∈
         Finset.filterMap

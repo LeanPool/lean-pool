@@ -3,15 +3,22 @@ Copyright (c) 2026 Dominique Lawson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dominique Lawson, Henning Basold, Peter Bruin
 -/
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-import LeanPool.DirectedTopologyLean4.DihomotopyCover
-import LeanPool.DirectedTopologyLean4.PushoutAlternative
+module
+
+public import LeanPool.DirectedTopologyLean4.DihomotopyCover
+public import LeanPool.DirectedTopologyLean4.DipathSubtype
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 import LeanPool.DirectedTopologyLean4.DihomotopyToPathDihomotopy
+import LeanPool.DirectedTopologyLean4.FractionEqualities
 import LeanPool.DirectedTopologyLean4.MorphismAux
+import LeanPool.DirectedTopologyLean4.PushoutAlternative
+import LeanPool.DirectedTopologyLean4.SplitPath.SplitProperties
 
 /-!
 # LeanPool.DirectedTopologyLean4.DirectedVanKampen
 -/
+
+@[expose] public section
 
 /-
   This file contains the directed version of the Van Kampen Theorem.
@@ -164,7 +171,7 @@ def FunctorOnHomOfCoveredAux₂ {γ : Dipath x y} (hγ : range γ ⊆ X₂) :
 /-
   Show that these maps respect composition of paths
 -/
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor in
 lemma functorOnHomOfCoveredAux₁_trans {x y z : X} {γ₁ : Dipath x y}
     {γ₂ : Dipath y z} (hγ : range (γ₁.trans γ₂) ⊆ X₁) :
@@ -174,7 +181,7 @@ lemma functorOnHomOfCoveredAux₁_trans {x y z : X} {γ₁ : Dipath x y}
   unfold FunctorOnHomOfCoveredAux₁
   rw [(subset_functor_trans hγ).symm]
   simp
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor in
 lemma functorOnHomOfCoveredAux₂_trans {x y z : X} {γ₁ : Dipath x y}
     {γ₂ : Dipath y z} (hγ : range (γ₁.trans γ₂) ⊆ X₂) :
@@ -202,7 +209,7 @@ lemma functorOnHomOfCoveredAux₂_reparam {x y : X} {γ : Dipath x y} (hγ : ran
 /-
  Show that the maps respect reparametrization of paths
 -/
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor in
 lemma functorOnHomOfCoveredAux₁_refl {x : X} (hx : x ∈ X₁) :
   FunctorOnHomOfCoveredAux₁ hX h_comm (range_refl_subset_of_mem hx) = 𝟙 (F_obj ⟨x⟩) := by
@@ -211,7 +218,7 @@ lemma functorOnHomOfCoveredAux₁_refl {x : X} (hx : x ∈ X₁) :
   change eqToHom _ ≫ F₁.map (𝟙 ⟨x, hx⟩) ≫ eqToHom _ = 𝟙 (F_obj ⟨x⟩)
   rw [F₁.map_id]
   simp
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor in
 lemma functorOnHomOfCoveredAux₂_refl {x : X} (hx : x ∈ X₂) :
   FunctorOnHomOfCoveredAux₂ hX h_comm (range_refl_subset_of_mem hx) = 𝟙 (F_obj ⟨x⟩) := by
@@ -223,7 +230,7 @@ lemma functorOnHomOfCoveredAux₂_refl {x : X} (hx : x ∈ X₂) :
 /-
   Show that for any path living in `X₁ ∩ X₂`, either map gives the same result.
 -/
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor in
 lemma functorOnHomOfCoveredAux_equal {γ : Dipath x y} (hγ₁ : range γ ⊆ X₁)
     (hγ₂ : range γ ⊆ X₂) :
@@ -562,7 +569,7 @@ lemma functorOnHomOfCoveredPartwise_apply_right_side {x y : X} {γ : Dipath x y}
   rw [functorOnHomOfCoveredPartwise_split hX h_comm (Nat.lt_succ_self n)]
   rw [functorOnHomOfCoveredPartwise_equal' hX h_comm rfl (Nat.sub_self n.succ)]
   rw [functorOnHomOfCoveredPartwise_apply_0]
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor Dipath.coveredPartwise in
 lemma functorOnHomOfCoveredPartwise_trans_case_0 {x y z : X}
     {γ₁ : Dipath x y} {γ₂ : Dipath y z}
@@ -872,7 +879,7 @@ lemma functorOnHomAux_of_homotopic_dimaps {m : ℕ} :
             := by rw [Category.assoc]
       _ = Fh_aux (H.evalAtRight 0) ≫ Fh_aux (Dipath.ofDirectedMap g)
             := by rw [functorOnHomAux_split_of_covered_partwise _ _ _ _ g_cov]
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor Quiver.Hom Quotient
   Dipath.Dihomotopic.Quotient Dipath.coveredPartwise Dipath.cast
   SplitDipath.FirstPart SplitDipath.SecondPart SplitPath.FirstPart SplitPath.SecondPart
@@ -958,7 +965,7 @@ lemma functorOnHom_comp_path {x y z : X} (γ₁ : Dipath x y) (γ₂ : Dipath y 
     F_hom (⟦γ₁⟧ ≫ ⟦γ₂⟧) = F_hom ⟦γ₁⟧ ≫ F_hom ⟦γ₂⟧ := by
   change Fh_aux (γ₁.trans γ₂) = Fh_aux γ₁ ≫ Fh_aux γ₂
   exact functorOnHom_trans hX X₁_open X₂_open h_comm γ₁ γ₂
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor Quiver.Hom Quotient
   Dipath.Dihomotopic.Quotient in
 lemma functorOnHom_comp {x y z : dπₓ X} (γ₁ : x ⟶ y) (γ₂ : y ⟶ z) :
@@ -989,10 +996,10 @@ lemma functor_comp_left_dipath {x y : X₁} (γ : Dipath x y) : F_hom ((dπₘ j
     (eqToHom (functor_comp_left_object hX X₁_open X₂_open h_comm y).symm)
      := by
   rw [subtype_path_class_eq_map]
-  change Fh_aux (γ.map (DirectedSubtypeInclusion X₁)) = _
-  have h₁ : range (γ.map (DirectedSubtypeInclusion X₁)) ⊆ X₁ :=
+  change Fh_aux (γ.map (DirectedSubtypeInclusion (· ∈ X₁))) = _
+  have h₁ : range (γ.map (DirectedSubtypeInclusion (· ∈ X₁))) ⊆ X₁ :=
     range_dipath_map_inclusion γ
-  have h₂ : coveredPartwise hX (γ.map (DirectedSubtypeInclusion X₁)) 0 := Or.inl h₁
+  have h₂ : coveredPartwise hX (γ.map (DirectedSubtypeInclusion (· ∈ X₁))) 0 := Or.inl h₁
   rw [functorOnHomAux_apply hX X₁_open X₂_open h_comm h₂,
     functorOnHomOfCoveredPartwise_apply_0, functorOnHomOfCovered_apply_left' hX h_comm h₁,
     FunctorOnHomOfCoveredAux₁, subtypeDipath_of_included_dipath_eq]
@@ -1018,10 +1025,10 @@ lemma functor_comp_right_dipath {x y : X₂} (γ : Dipath x y) :
     (eqToHom (functor_comp_right_object hX X₁_open X₂_open h_comm y).symm)
      := by
   rw [subtype_path_class_eq_map]
-  change Fh_aux (γ.map (DirectedSubtypeInclusion X₂)) = _
-  have h₁ : range (γ.map (DirectedSubtypeInclusion X₂)) ⊆ X₂ :=
+  change Fh_aux (γ.map (DirectedSubtypeInclusion (· ∈ X₂))) = _
+  have h₁ : range (γ.map (DirectedSubtypeInclusion (· ∈ X₂))) ⊆ X₂ :=
     range_dipath_map_inclusion γ
-  have h₂ : coveredPartwise hX (γ.map (DirectedSubtypeInclusion X₂)) 0 := Or.inr h₁
+  have h₂ : coveredPartwise hX (γ.map (DirectedSubtypeInclusion (· ∈ X₂))) 0 := Or.inr h₁
   rw [functorOnHomAux_apply hX X₁_open X₂_open h_comm h₂,
     functorOnHomOfCoveredPartwise_apply_0, functorOnHomOfCovered_apply_right' hX h_comm h₁,
     FunctorOnHomOfCoveredAux₂, subtypeDipath_of_included_dipath_eq]
@@ -1033,7 +1040,7 @@ lemma functor_comp_right : (dπₘ j₂) ⋙ F = F₂ := by
   · intros x y f
     rw [←Quotient.out_eq f]
     exact functor_comp_right_dipath hX X₁_open X₂_open h_comm f.out
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor Functor in
 lemma functor_uniq_aux_obj (F' : (dπₓ X) ⥤ C) (h₁ : (dπₘ j₁) ⋙ F' = F₁)
     (h₂ : (dπₘ j₂) ⋙ F' = F₂) (x : X) :
@@ -1050,7 +1057,7 @@ lemma functor_uniq_aux_obj (F' : (dπₓ X) ⥤ C) (h₁ : (dπₘ j₁) ⋙ F' 
     change F'.obj _ = F'.obj _
     apply congrArg
     rfl
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor Quiver.Hom Quotient
   Dipath.Dihomotopic.Quotient Functor in
 lemma functor_uniq_of_covered (F' : (dπₓ X) ⥤ C) (h₁ : (dπₘ j₁) ⋙ F' = F₁)
@@ -1078,7 +1085,7 @@ lemma functor_uniq_of_covered (F' : (dπₓ X) ⥤ C) (h₁ : (dπₘ j₁) ⋙ 
     change ((dπₘ j₂) ⋙ F').map ⟦SubtypeDipath γ hγ⟧ = _
     rw [map_eq_map_of_eq h₂]
     simp [functorObj_def]; rfl
-attribute [local implicit_reducible] CategoryTheory.Cat.of CategoryTheory.Bundled.of dTopCat.of
+attribute [local implicit_reducible] dTopCat.of
   FundamentalCategory.fundamentalCategoryFunctor Quiver.Hom Quotient
   Dipath.Dihomotopic.Quotient Functor in
 lemma functor_uniq_aux_map (F' : (dπₓ X) ⥤ C) (h₁ : (dπₘ j₁) ⋙ F' = F₁)
@@ -1140,11 +1147,11 @@ theorem directed_van_kampen (X₁_open : IsOpen X₁) (X₂_open : IsOpen X₂)
     congrArg CategoryTheory.Cat.Hom.toFunctor h_comm
   use (PushoutFunctor.Functor hX X₁_open X₂_open h_comm').toCatHom
   constructor
-  constructor
-  · apply CategoryTheory.Cat.Hom.ext
-    exact PushoutFunctor.functor_comp_left hX X₁_open X₂_open h_comm'
-  · apply CategoryTheory.Cat.Hom.ext
-    exact PushoutFunctor.functor_comp_right hX X₁_open X₂_open h_comm'
+  · constructor
+    · apply CategoryTheory.Cat.Hom.ext
+      exact PushoutFunctor.functor_comp_left hX X₁_open X₂_open h_comm'
+    · apply CategoryTheory.Cat.Hom.ext
+      exact PushoutFunctor.functor_comp_right hX X₁_open X₂_open h_comm'
   · rintro F' ⟨h₁, h₂⟩
     apply CategoryTheory.Cat.Hom.ext
     exact PushoutFunctor.functor_uniq hX X₁_open X₂_open h_comm' F'.toFunctor

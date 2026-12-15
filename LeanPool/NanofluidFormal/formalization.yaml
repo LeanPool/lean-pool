@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Selection, resonance and start-up in nanofluid boundary-layer energy equations
+  description: Formalizes boundary-value problems for H'' + eps F H' + eps mu H =
+    0 on the half-line. It constructs slow and fast modes, characterizes selected
+    solutions, and proves nonresonant truncation convergence and the Dirichlet ODE
+    eigenvalue results for general admissible drift. It proves uniqueness for classical
+    start-up solutions in the stated weighted L^2 class and constructs the nonresonant
+    solution for F = xi, with decay below and growth above the first eigenvalue. It
+    also certifies numerical values and develops general Sturm comparison results.
+  authors:
+  - Bibek Nagpal
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 34B40
+  - 34B24
+  - 35K20
+  - 33C15
+sources:
+- title: 'Reliability of particle-shape rankings in nanofluid boundary-layer models:
+    conductivity sensitivity, internal heating and far-field consistency'
+  id: https://github.com/bibek-nagpal/nanofluid-boundary-layer-analysis/blob/78f95826fc664df092957a856c3b5771a8190390/paper/main.pdf
+  relationship: formalizes
+  authors:
+  - Bibek Nagpal
+related_formalizations:
+- name: bibek-nagpal/nanofluid-formalization-lean
+  id: https://github.com/bibek-nagpal/nanofluid-formalization-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 1e2e35c001c6aabf8055bf7d6628538067e2c9f2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Nanofluid.Spectrum.prop4_spectrum
+  - declaration: Nanofluid.Uniqueness.prop4_S0_wellposed
+  - declaration: Nanofluid.SelectedGeneral.prop3_selected
+  - declaration: Nanofluid.GroundStateExistence.prop4_general
+  - declaration: Nanofluid.HermiteAll.prop5_selected_all
+  - declaration: Nanofluid.Sensitivity.prop1_flat
+  - declaration: ODE.sturm_comparison
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

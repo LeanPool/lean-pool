@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nearly subadditive sequences and Fekete's lemma beyond Mathlib
+  description: Extends Mathlib's Fekete lemma for real sequences on ℕ. Proves the
+    Füredi–Ruzsa window theorem (subadditivity only on N ≤ m ≤ n ≤ μm with μ > 1 gives
+    u n / n → -∞ or a real limit, identified as an infimum), the de Bruijn–Erdős theorem
+    with a monotone error f satisfying ∑ f n / n² < ∞ (extended from f ≥ 0 to errors
+    of any sign), and its sharpness (for monotone f ≥ 0 the summability is equivalent
+    to the absence of a nearly f-subadditive sequence with u n / n → ∞). Also packages
+    corollaries of Mathlib's Subadditive API (the unbounded case of Fekete's lemma,
+    Fekete for superadditive and positive supermultiplicative sequences, bounded-defect
+    and almost-additive versions) and a counterexample showing that positivity cannot
+    be weakened to nonnegativity for supermultiplicative sequences.
+  authors:
+  - Brian Sanders
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 40A05
+  - 39B62
+sources:
+- title: Nearly subadditive sequences
+  id: https://doi.org/10.1007/s10474-020-01071-0
+  relationship: formalizes
+  authors:
+  - Zoltán Füredi
+  - Imre Z. Ruzsa
+related_formalizations:
+- name: Egly443/lean-fekete
+  id: https://github.com/Egly443/lean-fekete
+  relationship: adapts
+  note: 'Source revision recorded on import: 5faa67a2cbcf0d670bf2b8353336bab5818d6026.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NearlySubadditive.tendsto_atBot_or_exists_tendsto
+  - declaration: NearlySubadditive.tendsto_lim
+  - declaration: NearlySubadditive.tendsto_atBot_or_exists_tendsto_of_summable
+  - declaration: summable_div_sq_iff_forall_not_tendsto_atTop
+  - declaration: Supermultiplicative.exists_nonneg_not_tendsto_rpow_inv
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

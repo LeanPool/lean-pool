@@ -3,15 +3,16 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import LeanPool.FormalLearningTheory.Criterion.PAC
-import LeanPool.FormalLearningTheory.Complexity.VCDimension
-import LeanPool.FormalLearningTheory.Complexity.Rademacher
-import LeanPool.FormalLearningTheory.Complexity.Structures
-import LeanPool.FormalLearningTheory.Complexity.Generalization
-import LeanPool.FormalLearningTheory.Complexity.Compression
-import LeanPool.FormalLearningTheory.Complexity.Symmetrization
-import LeanPool.FormalLearningTheory.Bridge
-import LeanPool.FormalLearningTheory.Complexity.Measurability
+module
+
+public import LeanPool.FormalLearningTheory.Complexity.Rademacher
+public import LeanPool.FormalLearningTheory.Complexity.Compression
+public import LeanPool.FormalLearningTheory.Bridge
+public import LeanPool.FormalLearningTheory.Complexity.Measurability
+import LeanPool.FormalLearningTheory.Complexity.GeneralizationResults
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # PAC Learning Theorems
@@ -44,6 +45,8 @@ The reverse direction PACLearnable → VCDim < ∞ uses a probabilistic
 construction: if VCDim = ∞, construct a distribution D where any learner
 fails with probability > δ for some ε.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -144,19 +147,15 @@ theorem sauer_shelah_quantitative (X : Type u) [Fintype X] [DecidableEq X]
   -- M-Bridge: factored through Bridge.lean infrastructure
   growth_function_le_sauer_shelah C d hd m hm
 
-/-- PAC lower bound: sample complexity is at least linear in d/ε.
+/-- PAC lower bound: if VCDim(C) = d ≥ 1, then for ε ≤ 1 / 4 and δ ≤ 1 / 7 the
+    sample complexity of PAC learning C is at least ⌈(d-1)/2⌉.
 
-    This statement asserts the specific quantitative lower bound from learning
-    theory:
-      m ≥ ⌈(d-1)/(64ε)⌉ for PAC learning with VCDim = d.
-    Note: the tight constant is (d-1)/(2ε) (EHKV 1989); see EHKV.lean.
+    The bound does not depend on ε; the classical bound linear in d/ε
+    (Ehrenfeucht-Haussler-Kearns-Valiant 1989) is not proved here.
 
-    Proof route: construct 2^d labelings on a shattered set of size d,
-    use double-averaging + reversed Markov to show that m < (d-1)/(64ε)
-    implies Pr[error ≤ ε] < 6 / 7 under uniform distribution on shattered set.
-
-    KU₂₀: The exact constant (1 / 7 vs 1 / 8 vs 1 / 4) depends on the proof technique.
-    The factor (d-1) vs d also varies by source. -/
+    Under the uniform distribution on a shattered set of size `d`, double-counting
+    successful sample–labeling pairs gives a target with success probability at
+    most `1 / 2`, contradicting the PAC guarantee when `m < ⌈(d-1)/2⌉`. -/
 theorem pac_lower_bound (X : Type u) [MeasurableSpace X]
     [MeasurableSingletonClass X]
     (C : ConceptClass X Bool) (d : ℕ)

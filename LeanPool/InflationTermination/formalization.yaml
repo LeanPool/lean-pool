@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Inflation termination for classical pair-source networks
+  description: 'For finite binary pair-source networks without isolated vertices,
+    classifies when the inflation hierarchy characterizes compatibility with finite
+    latent alphabets: precisely forests of double stars, where order two suffices.
+    Also proves triangle nontermination for arbitrary measurable latent probability
+    spaces, quantitative obstructions, finite and measurable Finner inequalities,
+    and graph witnesses.'
+  authors:
+  - William Blair
+  license: MIT
+classification:
+  msc2020:
+  - 60A05
+  - 05C05
+sources:
+- title: Inflation termination for classical pair-source networks
+  id: https://github.com/williamjblair/inflation-termination
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: williamjblair/inflation-termination
+  id: https://github.com/williamjblair/inflation-termination
+  relationship: adapts
+  note: 'Source revision recorded on import: 2aa1f05ce932fdeef3896c83d287abd77cd8befb.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TriangleInflation.Graph.classification_NW
+  - declaration: TriangleInflation.no_finite_characterizing_orderM
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

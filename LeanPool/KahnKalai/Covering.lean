@@ -3,11 +3,17 @@ Copyright (c) 2026 Dan Clemens Posch. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dan Clemens Posch
 -/
-import LeanPool.KahnKalai.DoubleCount
+module
+
+public import LeanPool.KahnKalai.DoubleCount
+import Mathlib.Algebra.Order.Floor.Semifield
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 Tran–Vu Theorem 2.3: the covering theorem.
 -/
+
+@[expose] public section
 
 open Finset
 
@@ -594,7 +600,7 @@ lemma covering_aux (ℓ : ℕ) :
         (((generate H).filter
             (fun S => S.card = coveringLevel p (Fintype.card α) ℓ)).card : ℝ) := by
   induction ℓ using Nat.strong_induction_on with
-  | h ℓ ih =>
+  | ind ℓ ih =>
     intro α _ _ H p hℓN hp0 hp1 hb hf
     by_cases hempty : ∅ ∈ H
     · exact covering_of_empty_mem hempty

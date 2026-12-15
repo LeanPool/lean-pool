@@ -3,13 +3,12 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import Mathlib.Analysis.Convex.Topology
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import LeanPool.ClassificationOfSurfaces.Moise.GeometricTriangulation
 import Mathlib.Analysis.Convex.Between
-import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.LinearAlgebra.AffineSpace.Independent
-import Mathlib.Topology.LocallyFinite
-import LeanPool.ClassificationOfSurfaces.Moise.GeometricTriangulation
 
 /-!
 # Finite simplicial complexes in the plane
@@ -28,6 +27,8 @@ overlap in an open region).
 it is affine on every face of some subdivision.  A generic continuous map is *not* PL on any
 complex with a 2-face, in contrast to the vacuous `IsPLOnSimplexes` this replaces.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -121,7 +122,7 @@ theorem segment_inter_segment_of_affineIndependent {x y z : Plane}
     · rintro rfl
       exact ⟨Or.inr rfl, Or.inl rfl⟩
   rw [← Finset.coe_inter, hinter] at hmain
-  simpa [Finset.coe_insert, Finset.coe_singleton, convexHull_pair, convexHull_singleton]
+  simpa only [Finset.coe_insert, Finset.coe_singleton, convexHull_pair, convexHull_singleton]
     using hmain.symm
 
 /-- Every positive ball about one endpoint of a nondegenerate segment contains a relative
@@ -168,22 +169,17 @@ theorem endpoint_not_mem_openSegment_of_mem_segment {a b x y : Plane}
       _ = AffineMap.lineMap (k := ℝ) (AffineMap.lineMap (k := ℝ) a b s)
           (AffineMap.lineMap (k := ℝ) a b t) u := huEq.symm
       _ = AffineMap.lineMap (k := ℝ) a b c := by
-        ext i
-        simp [c, AffineMap.lineMap_apply_module]
-        ring
+        simpa only [c, AffineMap.lineMap_apply_ring] using
+          ((AffineMap.lineMap a b).apply_lineMap s t u).symm
   have hc : c = 0 := by
     exact (AffineMap.lineMap_injective ℝ hab hmaps).symm
   have hcoeff : 0 < 1 - u := sub_pos.mpr hu.2
   have htermS : 0 ≤ (1 - u) * s := mul_nonneg hcoeff.le hs.1
   have htermT : 0 ≤ u * t := mul_nonneg hu.1.le ht.1
-  have htermS0 : (1 - u) * s = 0 := by
-    dsimp [c] at hc
-    nlinarith
-  have htermT0 : u * t = 0 := by
-    dsimp [c] at hc
-    nlinarith
-  have hs0 : s = 0 := (mul_eq_zero.mp htermS0).resolve_left hcoeff.ne'
-  have ht0 : t = 0 := (mul_eq_zero.mp htermT0).resolve_left hu.1.ne'
+  have hterms : (1 - u) * s = 0 ∧ u * t = 0 :=
+    (add_eq_zero_iff_of_nonneg htermS htermT).mp hc
+  have hs0 : s = 0 := (mul_eq_zero.mp hterms.1).resolve_left hcoeff.ne'
+  have ht0 : t = 0 := (mul_eq_zero.mp hterms.2).resolve_left hu.1.ne'
   apply hxy
   rw [hs0, ht0]
 
@@ -205,9 +201,8 @@ theorem segment_subset_of_midpoint_mem_openSegment
       AffineMap.lineMap A B u =
         AffineMap.lineMap P Q ((1 - u) * a + u * b) := by
     rw [← ha, ← hb]
-    ext k
-    simp [AffineMap.lineMap_apply_module]
-    ring
+    simpa only [AffineMap.lineMap_apply_ring] using
+      ((AffineMap.lineMap P Q).apply_lineMap a b u).symm
   have hparam : (1 - u) * a + u * b = 1 / 2 := by
     apply AffineMap.lineMap_injective ℝ hPQ
     rw [← hcompose]
@@ -233,7 +228,7 @@ theorem segment_subset_of_midpoint_mem_openSegment
       have hright : u * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu.1.le hb0
       exfalso
       norm_num at hparam
-      linarith
+      linarith only [hleft, hright, hparam]
     · exact Or.inl ⟨ha0, hb1⟩
     · exact Or.inr ⟨hb0, ha1⟩
     · have hleft : 0 ≤ (1 - u) * (a - 1) :=
@@ -242,8 +237,10 @@ theorem segment_subset_of_midpoint_mem_openSegment
         mul_nonneg hu.1.le (sub_nonneg.mpr hb1)
       exfalso
       norm_num at hparam
-      nlinarith
-  have endpoints_mem (h : a ≤ 0 ∧ 1 ≤ b) :
+      linarith only [hleft, hright, hparam]
+  have endpoints_mem (a b : ℝ) (A B : Plane)
+      (ha : AffineMap.lineMap P Q a = A) (hb : AffineMap.lineMap P Q b = B)
+      (h : a ≤ 0 ∧ 1 ≤ b) :
       P ∈ segment ℝ A B ∧ Q ∈ segment ℝ A B := by
     have hab : a ≤ b := (h.1.trans (by norm_num : (0 : ℝ) ≤ 1)).trans h.2
     have hpScalar : Wbtw ℝ a 0 b :=
@@ -254,21 +251,10 @@ theorem segment_subset_of_midpoint_mem_openSegment
     have hq := hqScalar.map (AffineMap.lineMap P Q)
     rw [ha, hb] at hp hq
     simpa using And.intro hp.mem_segment hq.mem_segment
-  have endpoints_mem_rev (h : b ≤ 0 ∧ 1 ≤ a) :
-      P ∈ segment ℝ B A ∧ Q ∈ segment ℝ B A := by
-    have hba : b ≤ a := (h.1.trans (by norm_num : (0 : ℝ) ≤ 1)).trans h.2
-    have hpScalar : Wbtw ℝ b 0 a :=
-      (wbtw_iff_of_le hba).mpr ⟨h.1, (by norm_num : (0 : ℝ) ≤ 1).trans h.2⟩
-    have hqScalar : Wbtw ℝ b 1 a :=
-      (wbtw_iff_of_le hba).mpr ⟨h.1.trans (by norm_num), h.2⟩
-    have hp := hpScalar.map (AffineMap.lineMap P Q)
-    have hq := hqScalar.map (AffineMap.lineMap P Q)
-    rw [ha, hb] at hp hq
-    simpa using And.intro hp.mem_segment hq.mem_segment
   rcases hbracket with hab | hba
-  · obtain ⟨hp, hq⟩ := endpoints_mem hab
+  · obtain ⟨hp, hq⟩ := endpoints_mem a b A B ha hb hab
     exact (convex_segment A B).segment_subset hp hq
-  · obtain ⟨hp, hq⟩ := endpoints_mem_rev hba
+  · obtain ⟨hp, hq⟩ := endpoints_mem b a B A hb ha hba
     rw [segment_symm] at hp hq
     exact (convex_segment A B).segment_subset hp hq
 
@@ -292,12 +278,12 @@ theorem endpoint_secondCoords_eq_zero_of_two_axis_points {a b x y : Plane}
   simp only [Fin.isValue, AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply,
     smul_eq_mul, hy0] at htCoord
   have hprod : (s - t) * (b 1 - a 1) = 0 := by
-    nlinarith
+    nlinarith only [hsCoord, htCoord]
   have hba : b 1 = a 1 := by
     exact sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left (sub_ne_zero.mpr hst))
   have ha : a 1 = 0 := by
     rw [hba] at hsCoord
-    nlinarith
+    nlinarith only [hsCoord]
   exact ⟨ha, hba.trans ha⟩
 
 /-- A finite simplicial complex of affine simplexes in the plane: finitely many vertices at
@@ -574,32 +560,16 @@ noncomputable abbrev toPlaneComplex : PlaneComplex where
       rw [hparent] at hxparent
       have hSI : AffineIndependent ℝ
           ((↑) : (S.image M.position) → Plane) := by
-        let e : S ≃ S.image M.position := Equiv.ofBijective
-          (fun v => ⟨M.position v, Finset.mem_image.mpr ⟨v, v.2, rfl⟩⟩)
-          ⟨fun a b hab => Subtype.ext (M.position_injective (congrArg Subtype.val hab)), by
-            rintro ⟨p, hp⟩
-            obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hp
-            exact ⟨⟨v, hv⟩, rfl⟩⟩
-        have heq : ((↑) : (S.image M.position) → Plane) ∘ e =
-            (fun v : S => M.position v) := by rfl
-        have hmono : AffineIndependent ℝ (((↑) : (S.image M.position) → Plane) ∘ e) := by
-          rw [heq]
-          exact M.affineIndependent_triangle S hS
-        exact (affineIndependent_equiv e).mp hmono
+        refine affineIndependent_finset_coe (M.affineIndependent_triangle S hS) ?_
+        intro p hp
+        obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hp
+        exact ⟨⟨v, hv⟩, rfl⟩
       have hTI : AffineIndependent ℝ
           ((↑) : (T.image M.position) → Plane) := by
-        let e : T ≃ T.image M.position := Equiv.ofBijective
-          (fun v => ⟨M.position v, Finset.mem_image.mpr ⟨v, v.2, rfl⟩⟩)
-          ⟨fun a b hab => Subtype.ext (M.position_injective (congrArg Subtype.val hab)), by
-            rintro ⟨p, hp⟩
-            obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hp
-            exact ⟨⟨v, hv⟩, rfl⟩⟩
-        have heq : ((↑) : (T.image M.position) → Plane) ∘ e =
-            (fun v : T => M.position v) := by rfl
-        have hmono : AffineIndependent ℝ (((↑) : (T.image M.position) → Plane) ∘ e) := by
-          rw [heq]
-          exact M.affineIndependent_triangle T hT
-        exact (affineIndependent_equiv e).mp hmono
+        refine affineIndependent_finset_coe (M.affineIndependent_triangle T hT) ?_
+        intro p hp
+        obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hp
+        exact ⟨⟨v, hv⟩, rfl⟩
       have hsImage : s.image M.position ⊆ S.image M.position :=
         Finset.image_subset_image hsS
       have hSTImage : (S ∩ T).image M.position ⊆ S.image M.position :=
@@ -612,9 +582,7 @@ noncomputable abbrev toPlaneComplex : PlaneComplex where
         · simpa only [Finset.coe_image] using hx.1
         · simpa only [Finset.coe_image] using hxparent
       have hsST : s ∩ (S ∩ T) = s ∩ T := by
-        ext v
-        simp only [Finset.mem_inter]
-        aesop
+        rw [← Finset.inter_assoc, Finset.inter_eq_left.mpr hsS]
       rw [hsST] at hxfirst
       have hsTImage : (s ∩ T).image M.position ⊆ T.image M.position :=
         Finset.image_subset_image Finset.inter_subset_right
@@ -626,9 +594,7 @@ noncomputable abbrev toPlaneComplex : PlaneComplex where
         rw [Finset.image_inter _ _ M.position_injective, hsecond]
         exact ⟨hxfirst, by simpa only [Finset.coe_image] using hx.2⟩
       have hinter : (s ∩ T) ∩ t = s ∩ t := by
-        ext v
-        simp only [Finset.mem_inter]
-        aesop
+        rw [Finset.inter_assoc, Finset.inter_eq_right.mpr htT]
       rw [hinter] at hxsecond
       simpa only [Finset.coe_image] using hxsecond
     · intro x hx
@@ -941,7 +907,7 @@ theorem single_support (p : Fin 3 → Plane) (hp : AffineIndependent ℝ p) :
     subst t
     change x ∈ convexHull ℝ
       (p '' (↑(Finset.univ : Finset (Fin 3)) : Set (Fin 3))) at hxt
-    simpa using hxt
+    simpa only [Finset.coe_univ, Set.image_univ] using hxt
   · intro hx
     refine ⟨Finset.univ, ?_, ?_⟩
     · change (Finset.univ : Finset (Fin 3)) ∈
@@ -949,7 +915,7 @@ theorem single_support (p : Fin 3 → Plane) (hp : AffineIndependent ℝ p) :
       exact Finset.mem_singleton_self _
     · change x ∈ convexHull ℝ
         (p '' (↑(Finset.univ : Finset (Fin 3)) : Set (Fin 3)))
-      simpa using hx
+      simpa only [Finset.coe_univ, Set.image_univ] using hx
 
 theorem toPlaneComplex_isPure2 : M.toPlaneComplex.IsPure2 := by
   intro s hs
@@ -1260,15 +1226,16 @@ theorem exists_weights_of_mem_cellCarrier {p : Plane} {t : Finset K.Vertex}
   obtain ⟨w, hw0, hw1, hwp⟩ := hp
   have himg : ∀ g : Plane → ℝ, ∑ q ∈ t.image K.position, g q = ∑ v ∈ t, g (K.position v) :=
     fun g => Finset.sum_image fun v _ v' _ h => K.position_injective h
-  refine ⟨fun v => if v ∈ t then w (K.position v) else 0, fun v hv => by simp [hv], ?_, ?_, ?_⟩
+  refine ⟨fun v => if v ∈ t then w (K.position v) else 0, fun v hv => by simp only [hv,
+    ↓reduceIte], ?_, ?_, ?_⟩
   · intro v
     by_cases hv : v ∈ t
-    · simpa [hv] using hw0 _ (Finset.mem_image_of_mem _ hv)
-    · simp [hv]
+    · simpa only [hv, ↓reduceIte] using hw0 _ (Finset.mem_image_of_mem _ hv)
+    · simp only [hv, ↓reduceIte, Std.le_refl]
   · rw [Finset.sum_ite_mem, Finset.univ_inter, ← himg]
     exact hw1
   · have hsupp : ∀ v ∉ t, (fun v => if v ∈ t then w (K.position v) else 0) v = 0 :=
-      fun v hv => by simp [hv]
+      fun v hv => by simp only [hv, ↓reduceIte]
     rw [K.baryEval_eq_sum_of_support hsupp]
     have hite : ∑ v ∈ t, (if v ∈ t then w (K.position v) else 0) • K.position v =
         ∑ v ∈ t, w (K.position v) • K.position v :=
@@ -1308,7 +1275,8 @@ theorem baryEval_injOn_face {t : Finset K.Vertex} (ht : t ∈ K.simplexes)
   funext v
   by_cases hv : v ∈ t
   · have := congrFun hind ⟨v, hv⟩
-    simpa using this
+    simpa only [Finset.univ_eq_attach, Finset.coe_attach, Set.mem_univ,
+      Set.indicator_of_mem] using this
   · rw [hx v hv, hy v hv]
 
 end PlaneComplex

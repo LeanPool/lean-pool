@@ -3,9 +3,12 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Approximable
-import LeanPool.DomainTheory.Neighborhood.Example12
+public import LeanPool.DomainTheory.Neighborhood.Approximable
+public import LeanPool.DomainTheory.Neighborhood.Example12
+import Mathlib.Tactic.Attr.Core
+import Mathlib.Tactic.SetLike
 
 /-!
 # Exercise 4.12 (Scott 1981, PRG-19, Lecture IV)
@@ -31,6 +34,8 @@ classification, exactly
 as that file does.
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood.Exercise412
 
 open NeighborhoodSystem ApproximableMap Example12 Example12.neighborhoodSystem
@@ -42,19 +47,22 @@ abbrev T : NeighborhoodSystem Example12.Token := Example12.neighborhoodSystem
 private theorem one_ne_zero : (Example12.one) ≠ Example12.zero := by
   intro h
   rw [Example12.one, Example12.zero, Set.ext_iff] at h
-  simp_all
+  simp_all only [Fin.isValue, Set.mem_singleton_iff, eq_iff_eq_cancel_left, Fin.one_eq_zero_iff,
+    Nat.succ_ne_self]
 
 /-- `{1} ≠ Δ` as tokens. -/
 private theorem one_ne_master : (Example12.one) ≠ Example12.master := by
   intro h
   rw [Example12.one, Example12.master, Set.ext_iff] at h
-  simp_all
+  simp_all only [Fin.isValue, Set.mem_singleton_iff, Set.mem_univ, iff_true, Fin.forall_fin_two,
+    Fin.zero_eq_one_iff, Nat.succ_ne_self, and_true]
 
 /-- `{0} ≠ Δ` as tokens. -/
 private theorem zero_ne_master : (Example12.zero) ≠ Example12.master := by
   intro h
   rw [Example12.zero, Example12.master, Set.ext_iff] at h
-  simp_all
+  simp_all only [Fin.isValue, Set.mem_singleton_iff, Set.mem_univ, iff_true, Fin.forall_fin_two,
+    Fin.one_eq_zero_iff, Nat.succ_ne_self, and_false]
 
 /-- The two total elements are incomparable: `elemOne ⋢ elemZero`. -/
 theorem elemOne_not_le_elemZero : ¬ elemOne ≤ elemZero := by

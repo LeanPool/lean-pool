@@ -3,19 +3,18 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import LeanPool.Monlib4.LinearAlgebra.MulPrimePrime
-import LeanPool.Monlib4.LinearAlgebra.Matrix.PosDefRpow
-import LeanPool.Monlib4.LinearAlgebra.InnerAut
-import LeanPool.Monlib4.LinearAlgebra.Matrix.Reshape
-import LeanPool.Monlib4.LinearAlgebra.ToMatrixOfEquiv
-import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
-import LeanPool.Monlib4.LinearAlgebra.Ips.Functional
-import LeanPool.Monlib4.LinearAlgebra.Ips.MatIps
+module
+
+public import LeanPool.Monlib4.LinearAlgebra.Ips.MatIps
+public import LeanPool.Monlib4.LinearAlgebra.Ips.OpUnop
+public import LeanPool.Monlib4.LinearAlgebra.PiDirectSum
+public import LeanPool.Monlib4.LinearAlgebra.KroneckerToTensor
+public import LeanPool.Monlib4.LinearAlgebra.LmulRmul
+public import Mathlib.LinearAlgebra.Basis.MulOpposite
+import LeanPool.Monlib4.LinearAlgebra.End
+import LeanPool.Monlib4.LinearAlgebra.Ips.Basic
 import LeanPool.Monlib4.LinearAlgebra.Ips.MulOp
-import LeanPool.Monlib4.LinearAlgebra.Matrix.IncludeBlock
-import LeanPool.Monlib4.LinearAlgebra.Ips.OpUnop
-import LeanPool.Monlib4.LinearAlgebra.PiDirectSum
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
+import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
 import LeanPool.Monlib4.Preq.Finset
 
 /-!
@@ -26,6 +25,8 @@ This file contains some results on the Hilbert space on finite-dimensional C*-al
   (so just a direct sum of matrix algebras over ℂ).
 
 -/
+
+@[expose] public section
 
 
 variable {n : Type _} [Fintype n]
@@ -72,7 +73,8 @@ theorem Module.Dual.IsFaithfulPosMap.basis_apply' [hφ : Module.Dual.IsFaithfulP
 
 theorem sig_apply_pos_def_matrix [hφ : Module.Dual.IsFaithfulPosMap φ] (t s : ℝ) :
     hφ.sig t (hφ.matrixIsPosDef.rpow s) = hφ.matrixIsPosDef.rpow s := by
-  simp_rw [Module.Dual.IsFaithfulPosMap.sig_apply, PosDef.rpow_mul_rpow, neg_add_cancel_comm]
+  simp_rw [Module.Dual.IsFaithfulPosMap.sig_apply, PosDef.rpow_mul_rpow,
+    neg_add_cancel_comm]
 
 theorem sig_apply_pos_def_matrix' [hφ : Module.Dual.IsFaithfulPosMap φ] (t : ℝ) :
     hφ.sig t φ.matrix = φ.matrix := by
@@ -368,7 +370,7 @@ theorem Module.Dual.pi.IsFaithfulPosMap.toMatrixLinEquiv_apply'' [hψ : ∀ i, (
       (f (includeBlock ((hψ l.1).basis l.2)) *
           Pi.PosDef.rpow (Module.Dual.pi.IsFaithfulPosMap.matrixIsPosDef hψ₂) (1 / 2 : ℝ))
         r.1 r.2.1 r.2.2 := by
-  rw [Module.Dual.pi.IsFaithfulPosMap.toMatrixLinEquiv_apply']
+  rw [Module.Dual.pi.IsFaithfulPosMap.toMatrixLinEquiv_apply' (φ := ψ₂)]
   rfl
 theorem Module.Dual.pi.IsFaithfulPosMap.toMatrix_apply'' [hψ : ∀ i, (ψ i).IsFaithfulPosMap]
     (f : (PiMat ℂ k s) →ₗ[ℂ] PiMat ℂ k s) (r l : Σ r, s r × s r) :
@@ -582,7 +584,8 @@ theorem Pi.transposeAlgEquiv_symm_op_apply (A : PiMat ℂ k s) :
     (Pi.transposeAlgEquiv k s).symm (MulOpposite.op A) = fun i => (A i)ᵀ :=
   rfl
 
-private noncomputable def f₂_equiv :
+/-- Distribute the tensor product of matrix families over pairs of indices. -/
+noncomputable def f₂Equiv :
     (PiMat ℂ k s) ⊗[ℂ] (PiMat ℂ k s) ≃ₐ[ℂ] (Π i : k × k,
       Matrix (s i.1) (s i.1) ℂ ⊗[ℂ] Matrix (s i.2) (s i.2) ℂ) := by
   let this :=
@@ -591,7 +594,8 @@ private noncomputable def f₂_equiv :
       (fun i => Matrix.instAlgebra) fun i => Matrix.instAlgebra
   exact this
 
-private noncomputable def f₃_equiv :
+/-- Identify each tensor product of matrix blocks with a matrix on product indices. -/
+noncomputable def f₃Equiv :
     (Π i : k × k, Matrix (s i.1) (s i.1) ℂ ⊗[ℂ] Matrix (s i.2) (s i.2) ℂ) ≃ₐ[ℂ]
       (Π i : k × k, Matrix (s i.1 × s i.2) (s i.1 × s i.2) ℂ) := by
   apply AlgEquiv.piCongrRight
@@ -604,7 +608,7 @@ noncomputable def tensorProductMulOpEquiv :
       Matrix (s i.1 × s i.2) (s i.1 × s i.2) ℂ) :=
   (AlgEquiv.TensorProduct.map (1 : PiMat ℂ k s ≃ₐ[ℂ] PiMat ℂ k s)
         (Pi.transposeAlgEquiv k s : PiMat ℂ k s ≃ₐ[ℂ] (PiMat ℂ k s)ᵐᵒᵖ).symm).trans
-    (f₂_equiv.trans f₃_equiv)
+    (f₂Equiv.trans f₃Equiv)
 
 /-- Inverse map underlying `psi` for faithful positive functionals on matrix-block products. -/
 noncomputable def Module.Dual.pi.IsFaithfulPosMap.psiInvFun'
@@ -760,7 +764,7 @@ theorem Pi.rankOneLm_real_apply {k₂ : Type*} [Fintype k₂]
   simp only [LinearMap.real_apply, ContinuousLinearMap.coe_coe, rankOne_apply,
     star_smul, ← starRingEnd_apply]
   have := Pi.inner_symm (ψ := φ) (x := star x_1) (y := y)
-  simp_all
+  simp_all only [pi.IsFaithfulPosMap.sig_apply, neg_neg, star_star, inner_conj_symm]
 
 omit [Fintype k] [DecidableEq k] in
 theorem Pi.PosDef.rpow_one_eq_self {Q : PiMat ℂ k s} (hQ : ∀ i,
@@ -908,10 +912,11 @@ theorem pi_lmul_toMatrix [hψ : ∀ i, (ψ i).IsFaithfulPosMap] (x : PiMat ℂ k
     simp only [PosDef.rpow_zero, Matrix.mul_one]
     by_cases h₂ : r₂ = l₂
     · subst r₂
-      simp [Matrix.mul_apply, Matrix.single]
+      simp only [single, Matrix.mul_apply, of_apply, and_true, mul_ite, mul_one, mul_zero,
+        Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, one_apply_eq]
     · simp [Matrix.mul_apply, Matrix.single, h₂, Ne.symm h₂]
   · simp only [includeBlock_apply]
-    simp [h, Ne.symm h]
+    simp only [Ne.symm h, ↓reduceDIte, one_div, zero_mul, Matrix.zero_apply, h]
 
 example [hψ : ∀ i, (ψ i).IsFaithfulPosMap] (x : PiMat ℂ k s) :
     (Module.Dual.pi.IsFaithfulPosMap.toMatrix hψ (lmul x) :
@@ -931,16 +936,17 @@ theorem pi_rmul_toMatrix [hψ : ∀ i, (ψ i).IsFaithfulPosMap] (x : PiMat ℂ k
   by_cases h : ri = li
   · subst li
     simp only [includeBlock_apply, ↓reduceDIte, eq_mp_eq_cast, cast_eq,
-      kroneckerMap_apply, one_apply, boole_mul, Matrix.transpose_apply,
+      kroneckerMap_apply, Matrix.one_apply, boole_mul, Matrix.transpose_apply,
       Module.Dual.IsFaithfulPosMap.basis_apply, Matrix.mul_assoc]
     rw [← Matrix.mul_assoc (PosDef.rpow _ (- (1 / 2))),
       ← Module.Dual.IsFaithfulPosMap.sig_apply (hψ ri) (1 / 2) (x ri)]
     by_cases h₁ : r₁ = l₁
     · subst r₁
-      simp [Matrix.mul_apply, Matrix.single]
+      simp only [single, one_div, sig_apply, Matrix.mul_apply, of_apply, true_and, ite_mul,
+        one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
     · simp [Matrix.mul_apply, Matrix.single, h₁, Ne.symm h₁]
   · simp only [includeBlock_apply]
-    simp [h, Ne.symm h]
+    simp only [Ne.symm h, ↓reduceDIte, one_div, zero_mul, Matrix.zero_apply, h]
 
 omit [Fintype k] [DecidableEq k] in
 theorem unitary.coe_pi (U : ∀ i, unitaryGroup (s i) ℂ) :
@@ -964,7 +970,9 @@ theorem pi_inner_aut_toMatrix
       (lmul (fun i => (U i : Matrix (s i) (s i) ℂ) : PiMat ℂ k s)) *
         (rmul (star (fun i => (U i : Matrix (s i) (s i) ℂ) : PiMat ℂ k s))) := by
     ext x i
-    simp [Module.End.mul_apply, lmul_apply, rmul_apply, mul_assoc]
+    simp only [LinearMap.coe_comp, LinearMap.coe_single, Function.comp_apply,
+      StarAlgEquiv.toLinearMap_apply, Unitary.conjStarAlgAut_apply, Pi.mul_apply, Pi.star_apply,
+      mul_assoc, mul_apply_eq_comp, rmul_apply, lmul_apply]
   rw [this, _root_.map_mul, pi_lmul_toMatrix, pi_rmul_toMatrix, ← blockDiagonal'_mul]
   simp_rw [← mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul, Pi.star_apply,
     star_eq_conjTranspose, blockDiagonal'_inj]

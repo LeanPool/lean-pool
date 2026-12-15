@@ -3,24 +3,25 @@ Copyright (c) 2026 M1ngXU. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Max Obreiter, Tobias Steinbrecher, Robert Foerster
 -/
+module
 
-import LeanPool.PLAcceleratedNesterovLean.Core.NesterovScheme
+public import LeanPool.PLAcceleratedNesterovLean.Core.Defs
 
 /-!
-# Bootstrap Step 2: Choosing α and Closing the Induction
+# Bootstrap Step 2: Choosing α
 
-## Base case setup
-With v₁ = 0 and x₁ ∈ B(m⋆, α):
-  L₁ = Ψ(x₁) < R² (by continuity of Ψ and Ψ(m⋆) = 0)
-  x₁, x'₁ ∈ Ω (since α < r and 4r ≤ dist(m⋆, ∂Ω))
+Two auxiliary facts for the bootstrap argument:
 
-## Inductive step
-Assuming all iterates up to n stay in Ω with Lyapunov ≤ R²:
-  Total displacement: ‖x'_{n+1} - m⋆‖ ≤ α + C_h √η S_a R ≤ 2r
-  So x'_{n+1} ∈ Ω (since dist(m⋆, ∂Ω) = 4r)
-  And ‖x_{n+1} - m⋆‖ ≤ 2r + C_mov R ≤ 3r < 4r
-  So x_{n+1} ∈ Ω
+* `exists_alpha_psi_small`: if `R > 0` and `Ψ` is continuous at `m` with `Ψ m = 0`, then `Ψ < R²`
+  on a ball around `m`. The bootstrap uses this to choose the initial radius `α`.
+* `series_bound_from_geometric`: a finite sum dominated termwise by `C * r ^ k` is at most
+  `C * ∑ r ^ k`.
+
+The induction keeping the iterates in `Ω` is proved in `Convergence/Bootstrap/Main.lean`, and its
+result is `bootstrap_total_displacement`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -38,14 +39,6 @@ theorem exists_alpha_psi_small {d : ℕ} (m : E d) (Ψ : E d → ℝ)
   have hle : Ψ x ≤ dist (Ψ x) (Ψ m) := by
     rw [Real.dist_eq, hzero, sub_zero]; exact le_abs_self _
   linarith
-
-/-- Ball containment: if ‖x - m‖ < α and α < r and 4r ≤ dist(m, ∂Ω), then x ∈ Ω.
-    Stated as: if dist(x, m) < α, α + displacement < dist(m, ∂Ω), then x ∈ Ω. -/
-theorem ball_mem_of_dist_lt {d : ℕ} (x m : E d) (α : ℝ)
-    (Ω : Set (E d)) (_hΩ : IsOpen Ω) (_hm : m ∈ Ω)
-    (hx : dist x m < α) :
-    x ∈ Metric.ball m α := by
-  exact Metric.mem_ball.mpr hx
 
 /-- Sum bound: if f(k) ≤ C · r^k for all k, then Σ f(k) ≤ C · Σ r^k. -/
 theorem series_bound_from_geometric (f : ℕ → ℝ) (C r : ℝ) (n : ℕ)

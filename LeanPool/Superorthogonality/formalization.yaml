@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Square-function estimates from type IV superorthogonality
+  description: Proves the type IV superorthogonality square-function estimate for
+    finite and countable index sets, including the pointwise combinatorial estimate
+    and unconditional convergence in L^(2r).
+  authors:
+  - Joris Roos
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42B25
+  - 46E30
+sources:
+- title: Square-function estimates from type IV superorthogonality
+  id: https://github.com/roos-j/lean-superorthogonality
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: roos-j/lean-superorthogonality
+  id: https://github.com/roos-j/lean-superorthogonality
+  relationship: adapts
+  note: 'Source revision recorded on import: 6d3a3645c1e6f6a3c50bfdc12c4a51250e63bc31.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Superorthogonal.sqfct_estimate_of_type_iv_superorthogonal
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

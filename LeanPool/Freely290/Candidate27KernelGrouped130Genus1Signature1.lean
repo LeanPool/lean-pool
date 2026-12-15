@@ -1,0 +1,30 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+
+module
+
+public import LeanPool.Freely290.Candidate27KernelGrouped130Genus1Classes
+public import LeanPool.Freely290.GroupedCosetCommonMask
+
+/-! # Candidate 27 kernel grouped 130 genus 1 signature 1
+
+Finite checks and representation data for escalation candidate 27.
+-/
+
+
+@[expose] public section
+namespace Freely290
+
+theorem candidate27KernelGrouped130Genus1Key1 :
+    groupedCosetKeyValid 35 candidate27KernelGrouped130Genus1Factor2ClassesGroup
+        candidate27KernelGrouped130Genus1Factor5ClassesGroup
+        candidate27KernelGrouped130Genus1Factor13ClassesGroup (0, 2, 0) =
+      true :=
+  by decide +kernel
+
+end Freely290

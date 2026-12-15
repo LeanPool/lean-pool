@@ -3,23 +3,14 @@ Copyright (c) 2026 Jukka Suomela. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jukka Suomela
 -/
+module
 
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.RingNF
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Polyrith
-import LeanPool.TwoColoringOneRound.LowerBound.OverlapType
-import LeanPool.TwoColoringOneRound.LowerBound.N1000000BCompressionCompute
-import LeanPool.TwoColoringOneRound.LowerBound.N1000000CorrAvgMatrixDecompose
+public import LeanPool.TwoColoringOneRound.LowerBound.N1000000CorrAvgMatrixDecompose
+public import LeanPool.TwoColoringOneRound.LowerBound.N1000000Relaxation
+public import LeanPool.TwoColoringOneRound.LowerBound.N1000000BCompressionComputeBase
 import LeanPool.TwoColoringOneRound.LowerBound.N1000000MaskComplete
-import LeanPool.TwoColoringOneRound.LowerBound.N1000000PairTransitivity
-import LeanPool.TwoColoringOneRound.LowerBound.N1000000Relaxation
+import Mathlib.Data.Nat.Bitwise
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 This file rewrites `corrAvgMatrix` into the symmetric orbital basis:
@@ -29,6 +20,8 @@ This file rewrites `corrAvgMatrix` into the symmetric orbital basis:
 The key bookkeeping is a tiny (34-element) map from directed indices to the unique variable whose
 transpose-orbit contains it (with `idDirIdx` handled separately).
 -/
+
+@[expose] public section
 
 namespace Distributed2Coloring.LowerBound
 
@@ -223,10 +216,27 @@ theorem varOfDirIdx_eq_none_iff (d : DirIdx) : varOfDirIdx d = none ↔ d = idDi
   classical
   fin_cases d <;> decide
 
+-- Check the orbit condition once for the table entry at each directed index.
+private theorem varOfDirIdx_pointsToOrbit :
+    ∀ d : DirIdx,
+      ((varOfDirIdx d).all fun i => decide (d = varOrbit i ∨ d = invDir (varOrbit i))) = true := by
+  decide +kernel
+
+-- Both representatives of each variable must map back to that variable.
+private theorem varOfDirIdx_orbitEntries :
+    ∀ i : Var, varOfDirIdx (varOrbit i) = some i ∧ varOfDirIdx (invDir (varOrbit i)) = some i := by
+  decide +kernel
+
 theorem varOfDirIdx_eq_some_iff (d : DirIdx) (i : Var) :
     varOfDirIdx d = some i ↔ d = varOrbit i ∨ d = invDir (varOrbit i) := by
-  classical
-  fin_cases d <;> fin_cases i <;> decide
+  constructor
+  · intro h
+    have check := varOfDirIdx_pointsToOrbit d
+    rw [h] at check
+    exact of_decide_eq_true check
+  · rintro (rfl | rfl)
+    · exact (varOfDirIdx_orbitEntries i).1
+    · exact (varOfDirIdx_orbitEntries i).2
 
 theorem varOfDirIdx_spec (d : DirIdx) (hd : d ≠ idDirIdx) :
     ∃ i : Var, varOfDirIdx d = some i ∧ (d = varOrbit i ∨ d = invDir (varOrbit i)) := by

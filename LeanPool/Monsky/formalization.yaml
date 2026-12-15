@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Monsky's Theorem
+  description: Formalizes Monsky's theorem that a square can be dissected into n triangles
+    of equal area if and only if n is nonzero and even, via a 2-adic valuation, a
+    three-coloring of the unit square, and a rainbow-triangle argument.
+  authors:
+  - Dhyan Aranha
+  - contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C20
+  - 05B45
+sources:
+- title: On dividing a square into triangles
+  id: https://doi.org/10.2307/2317329
+  relationship: formalizes
+  authors:
+  - Paul Monsky
+related_formalizations:
+- name: dhyan-aranha/Monsky
+  id: https://github.com/dhyan-aranha/Monsky
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.Monsky.monsky_theorem
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

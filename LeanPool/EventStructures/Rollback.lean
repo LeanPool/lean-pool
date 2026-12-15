@@ -3,12 +3,11 @@ Copyright (c) 2026 Vikraman Choudhury. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vikraman Choudhury
 -/
-import LeanPool.EventStructures.Configuration
-import LeanPool.EventStructures.Path
+module
+
+public import LeanPool.EventStructures.Path
+public import Mathlib.Data.Set.Card
 import LeanPool.EventStructures.FinitePoset
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Set.Card
 
 /-!
 # Rollback
@@ -19,6 +18,8 @@ sub-configuration omitting the chosen event. It shows the canonical rollback
 and causal safety, and—given a finite representation—correctness (the original
 configuration is reachable from the rollback) and minimality.
 -/
+
+@[expose] public section
 
 namespace EventStructures
 
@@ -99,7 +100,8 @@ lemma rollback_redoable {c : Conf es} {e : es.Event} (he : e ∈ c.1) :
   intro x hx
   exact ⟨c.2.2 he (le_of_lt hx), fun h => not_le_of_gt hx h⟩
 
-/-- Causal safety: Rollback removes exactly the causal consequences of `e`. -/
+/-- Causal safety: every event that survives the rollback of `e` lies outside the causal
+future of `e`, which contains `e` itself. The exact membership is `rollbackFuture_mem`. -/
 lemma rollback_causal_safety {c : Conf es} {e : es.Event} {x : es.Event} :
     x ∈ (@rollbackFuture es c e).1 → x ∉ es.future e :=
   fun hx => hx.2

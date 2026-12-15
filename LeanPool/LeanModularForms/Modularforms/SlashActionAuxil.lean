@@ -6,11 +6,10 @@ Authors: Chris Birkbeck
 
 module
 
-public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import Mathlib.NumberTheory.ModularForms.SlashActions
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
 /-! # SlashActionAuxil -/
 
@@ -109,20 +108,22 @@ theorem modular_negI_smul : negI.1 • z = z := by
 theorem modular_slash_negI_of_even (hk : Even k) : f ∣[k] negI.1 = f := by
   ext x
   rw [slash_action_eq'_iff, modular_negI_smul]
-  simp [negI, negIMatrix, hk.neg_one_zpow]
+  simp only [negI, negIMatrix, Int.reduceNeg, Fin.isValue, of_apply, cons_val', cons_val_zero,
+    cons_val_fin_one, cons_val_one, Int.cast_zero, zero_mul, Int.cast_neg, Int.cast_one, zero_add,
+    hk.neg_one_zpow, one_mul]
 
 theorem modular_slash_S_apply :
     (f ∣[k] S) z = f (UpperHalfPlane.mk (-z)⁻¹ z.im_inv_neg_coe_pos) * z ^ (-k) := by
   rw [SL_slash_apply, denom, UpperHalfPlane.modular_S_smul]
   simp only [SpecialLinearGroup.coe_GL_coe_matrix]
   rw [SpecialLinearGroup.map_apply_coe (Int.castRingHom ℝ) S]
-  simp [S, RingHom.mapMatrix_apply]
+  simp [S]
 
 theorem modular_slash_T_apply : (f ∣[k] T) z = f ((1 : ℝ) +ᵥ z) := by
   rw [SL_slash_apply, denom, UpperHalfPlane.modular_T_smul]
   simp only [SpecialLinearGroup.coe_GL_coe_matrix]
   rw [SpecialLinearGroup.map_apply_coe (Int.castRingHom ℝ) T]
-  simp [T, RingHom.mapMatrix_apply]
+  simp [T]
 
 end slash_action
 
@@ -139,10 +140,10 @@ private theorem α_zpow_val (k : ℤ) : (α ^ k : SL(2, ℤ)).val = !![1, 2 * k;
   induction k using Int.induction_on with
   | zero => exact Matrix.one_fin_two
   | succ n ih =>
-    simp only [zpow_add, zpow_one, SpecialLinearGroup.coe_mul, ih]
+    simp only [_root_.zpow_add, zpow_one, SpecialLinearGroup.coe_mul, ih]
     ext i j; fin_cases i <;> fin_cases j <;> simp [α, αMatrix]; ring
   | pred n ih =>
-    simp only [zpow_sub, zpow_one, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
+    simp only [_root_.zpow_sub, zpow_one, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
       Matrix.adjugate_fin_two, ih]
     ext i j; fin_cases i <;> fin_cases j <;> simp [α, αMatrix]; ring
 
@@ -151,10 +152,10 @@ private theorem β_zpow_val (k : ℤ) : (β ^ k : SL(2, ℤ)).val = !![1, 0; 2 *
   induction k using Int.induction_on with
   | zero => exact Matrix.one_fin_two
   | succ n ih =>
-    simp only [zpow_add, zpow_one, SpecialLinearGroup.coe_mul, ih]
+    simp only [_root_.zpow_add, zpow_one, SpecialLinearGroup.coe_mul, ih]
     ext i j; fin_cases i <;> fin_cases j <;> simp [β, βMatrix, Matrix.mul_apply]; ring
   | pred n ih =>
-    simp only [zpow_sub, zpow_one, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
+    simp only [_root_.zpow_sub, zpow_one, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
       Matrix.adjugate_fin_two, ih]
     ext i j; fin_cases i <;> fin_cases j <;> simp [β, βMatrix, Matrix.mul_apply]; ring
 
@@ -178,7 +179,7 @@ lemma Γ2_c_eq_zero (A : Γ 2) (h : A.1 1 0 = 0) : A ∈ Subgroup.closure {α, �
       have h11 : val.val 1 1 = -1 := by have := val.2; rw [Matrix.det_fin_two] at this; grind
       have h_val : val = negI * α^(-k) := by
         refine Subtype.ext ?_
-        simp only [SpecialLinearGroup.coe_mul, zpow_neg, SpecialLinearGroup.coe_inv]
+        simp only [SpecialLinearGroup.coe_mul, _root_.zpow_neg, SpecialLinearGroup.coe_inv]
         rw [α_zpow_val]
         ext i j; fin_cases i <;> fin_cases j
           <;> simp [negI, negIMatrix, Matrix.mul_apply, Matrix.adjugate_fin_two, hk, h, h_2, h11]
@@ -187,7 +188,7 @@ lemma Γ2_c_eq_zero (A : Γ 2) (h : A.1 1 0 = 0) : A ∈ Subgroup.closure {α, �
       have hα_mem : α ∈ Subgroup.closure {α, β, negI} :=
         Subgroup.subset_closure (Set.mem_insert _ _)
       convert Subgroup.mul_mem _ hnegI_mem (Subgroup.inv_mem _ (Subgroup.zpow_mem _ hα_mem k))
-      simp only [zpow_neg, Subgroup.coe_mul, Subgroup.coe_inv, SubgroupClass.coe_zpow, h_val]
+      simp only [_root_.zpow_neg, Subgroup.coe_mul, Subgroup.coe_inv, SubgroupClass.coe_zpow, h_val]
   · have h_det : (A.val.val 0 0) * (A.val.val 1 1) = 1 := by
       have := A.1.2; rw [Matrix.det_fin_two] at this
       simp_all only [Fin.isValue, Int.reduceNeg, not_or, mul_zero, sub_zero]
@@ -256,8 +257,7 @@ lemma Γ2_descent (A : Γ 2) (h : A.1 1 0 ≠ 0) :
     α_zpow_val, β_zpow_val, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
     Matrix.cons_val_zero, Matrix.cons_val_one] at hn hm ⊢
   convert hm.trans hn using 2
-  · rfl
-  · ring
+  ring
 
 theorem Γ2_generate : (⊤ : Subgroup (Γ 2)) = Subgroup.closure {α, β, negI} := by
   refine le_antisymm ?_ le_top
@@ -332,7 +332,8 @@ theorem slashaction_generators_SL2Z
     (∀ γ : SL(2, ℤ), f ∣[k] γ = f) := by
   intro γ
   refine (slashaction_generators f ⊤ _ SL2Z_generate k).mpr ?_ ⟨γ, by simp⟩
-  simp_all
+  simp_all only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, implies_true,
+    and_self]
 
 theorem slashaction_generators_GL2R
     (f : ℍ → ℂ) (k : ℤ) (hS : f ∣[k] S = f) (hT : f ∣[k] T = f) :
@@ -344,7 +345,8 @@ theorem slashaction_generators_GL2R
   rw [←hA₂]
   change f ∣[k] A = f
   refine (slashaction_generators f ⊤ _ SL2Z_generate k).mpr ?_ ⟨A, by simp⟩
-  simp_all
+  simp_all only [Gamma_mem, Fin.isValue, Set.mem_insert_iff, Set.mem_singleton_iff,
+    forall_eq_or_imp, implies_true, and_self]
 
 theorem slashaction_generators_Γ2
     (f : ℍ → ℂ) (k : ℤ) (hα : f ∣[k] α.1 = f) (hβ : f ∣[k] β.1 = f) (hnegI : f ∣[k] negI.1 = f) :
@@ -355,6 +357,7 @@ theorem slashaction_generators_Γ2
   rw [←hA₂]
   change f ∣[k] A = f
   refine (slashaction_generators' f {α, β, negI} Γ2_generate k).mpr ?_ ⟨_, hA₁⟩
-  simp_all
+  simp_all only [Gamma_mem, Fin.isValue, Set.mem_insert_iff, Set.mem_singleton_iff,
+    forall_eq_or_imp, implies_true, and_self]
 
 end slashaction_generators

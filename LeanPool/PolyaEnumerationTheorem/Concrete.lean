@@ -3,13 +3,17 @@ Copyright (c) 2026 Luka Opravš. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Luka Opravš
 -/
-import LeanPool.PolyaEnumerationTheorem.ReductionToFin
-import LeanPool.PolyaEnumerationTheorem.PermutationAuxiliary
-import Mathlib.GroupTheory.SpecificGroups.Dihedral
+module
+
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+public import LeanPool.PolyaEnumerationTheorem.Basic
 
 /-!
 # Numbers of distinct colorings for some concrete examples
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -41,7 +45,7 @@ lemma numDistinctColoringsOfTrivialGroup (X : Type u) (Y : Type v) [Fintype X] [
     by
       intro f
       rcases Quotient.mk_surjective f with ⟨g, rfl⟩
-      simp_all,
+      rfl,
     by
       intro
       rfl⟩

@@ -3,9 +3,13 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Exercise124
+public import LeanPool.DomainTheory.Neighborhood.Exercise124
 import LeanPool.DomainTheory.Neighborhood.Exercise413
+import Mathlib.Order.Zorn
+
+import Mathlib.Tactic.Set -- shake: keep
 
 /-!
 # Exercise 4.15 (Scott 1981, PRG-19, Lecture IV) — a maximal (and a least) fixed
@@ -41,6 +45,8 @@ like Exercise
 1.24; the `chainUnion` construction itself is choice-free.
 -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood
 
 open NeighborhoodSystem
@@ -68,7 +74,7 @@ theorem exists_maximal_fixedPoint (f : V.Element → V.Element) (hf : Monotone f
     intro c hcS hchain
     rcases c.eq_empty_or_nonempty with rfl | hne
     · refine ⟨⊥, ?_, fun z hz => ((Set.mem_empty_iff_false z).mp hz).elim⟩
-      simp_all
+      simp_all only [Set.empty_subset, IsChain.empty, Set.mem_ofPred_eq, _root_.bot_le]
     · refine ⟨V.chainUnion c hne hchain, ?_, fun z hz => V.le_chainUnion c hne hchain hz⟩
       -- `⊔c` is post-fixed: each `x ∈ c` has `x ⊑ f x ⊑ f(⊔c)`.
       change V.chainUnion c hne hchain ≤ f (V.chainUnion c hne hchain)

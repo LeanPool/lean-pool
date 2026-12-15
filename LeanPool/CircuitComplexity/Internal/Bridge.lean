@@ -3,9 +3,18 @@ Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Samuel Schlesinger
 -/
-import LeanPool.CircuitComplexity.AON.Defs
-import LeanPool.CircuitComplexity.Internal.CircDesc
+module
+
+public import LeanPool.CircuitComplexity.AON.Defs
+public import LeanPool.CircuitComplexity.Internal.CircDesc
+public import LeanPool.CircuitComplexity.XOR
+public import Mathlib.Algebra.GroupWithZero.Nat
 import LeanPool.CircuitComplexity.Internal.Schnorr
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Internal: Bridge from CircDesc to Circuit Model
 
@@ -17,6 +26,8 @@ The public theorems `shannon_lower_bound_circuit` and
 `schnorr_lower_bound_circuit` are accessible through `Circ.Shannon` and
 `Circ.Schnorr` respectively.
 -/
+
+@[expose] public section
 
 namespace CircuitComplexity
 
@@ -166,10 +177,10 @@ private theorem wireValD_padDesc_lt {N s s' : Nat} (d : CircDesc N s) (hs : 0 < 
     simp only [padDesc, show (w.val - N) < s from hi, dite_true]
     have hw1 : (d ⟨↑w - N, hi⟩).2.1.1.val < N + s := (d ⟨↑w - N, hi⟩).2.1.1.isLt
     have hw2 : (d ⟨↑w - N, hi⟩).2.1.2.val < N + s := (d ⟨↑w - N, hi⟩).2.1.2.isLt
-    congr 1 <;> (congr 1 <;> (first | rfl | (congr 1; split_ifs with hlt <;> (
+    congr 1 <;> (congr 1 <;> (congr 1; split_ifs with hlt <;> (
       first
       | exact wireValD_padDesc_lt d hs h x _ (by first | exact hw1 | exact hw2)
-      | rfl))))
+      | rfl)))
   termination_by w.val
 
 -- Helper: padded wire values equal the last original output

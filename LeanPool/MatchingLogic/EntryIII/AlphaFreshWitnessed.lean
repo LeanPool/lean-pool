@@ -8,14 +8,21 @@ Authors: Aurélien Eveil, Anthropic, OpenAI
 Whether the gap between ordinary and fresh witnessedness survives the
 proof-theoretic alpha bridge.
 -/
+module
+
+public import LeanPool.MatchingLogic.EntryIII.WitnessedCollapse
 import LeanPool.MatchingLogic.EntryIII.Conclusion
-import LeanPool.MatchingLogic.EntryIII.WitnessedCollapse
+import LeanPool.MatchingLogic.EntryIII.MCSAlpha
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Order.SuccPred.Nat
 import Mathlib.Tactic.FinCases
 
 /-!
 # MatchingLogic.EntryIII.AlphaFreshWitnessed
 -/
+
+@[expose] public section
 
 namespace MatchingLogic
 
@@ -88,7 +95,8 @@ theorem fvBlocked_has_alpha_fresh_witness :
       simp [p', Pattern.and, Pattern.nt]
     · simp [p', Pattern.complexity]
   · simp [p', Pattern.allVars]
-  · change true ∈ witnessCollapseModel.denote witnessCollapseRho _
+  · change true ∈ witnessCollapseModel.denote witnessCollapseRho
+      (.imp (.ex 1 p') (Pattern.captureAvoidingSubst 1 1 p'))
     simp [p', Pattern.captureAvoidingSubst, Pattern.avoidBinder,
       Pattern.and, Pattern.nt, witnessCollapseRho]
 

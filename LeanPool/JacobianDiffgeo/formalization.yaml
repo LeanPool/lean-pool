@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Jacobian of a Compact Riemann Surface
+  description: 'Constructs the Jacobian of a compact Riemann surface as the period-lattice
+    quotient of the dual of holomorphic 1-forms, and proves the surrounding theory
+    it needs: the genus as the dimension of the space of holomorphic 1-forms, discreteness
+    and full rank 2g of the period lattice, the Abel-Jacobi map and its injectivity
+    in positive genus, functoriality (pushforward, pullback, degree, and the projection
+    formula), Riemann-Roch, Serre duality via Laurent tails, the residue theorem,
+    the Dolbeault-Cech comparison, and finite dimensionality of the first cohomology
+    by a Schwartz/Montel argument. The headline no-hack guard is that the genus vanishes
+    exactly when the surface is homeomorphic to the sphere.'
+  authors:
+  - Rado Kirov
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 14H40
+  - 30F30
+  - 32G20
+sources:
+- title: Jacobians of compact Riemann surfaces (AI challenge)
+  id: https://gist.github.com/kbuzzard/778bc714030b3e974ab5f4038783d1a9
+  relationship: formalizes
+  authors:
+  - Kevin Buzzard
+related_formalizations:
+- name: rkirov/jacobian-fable
+  id: https://github.com/rkirov/jacobian-fable
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: genus_eq_zero_iff_homeo
+  - declaration: Jacobian.ofCurve_inj
+  - declaration: Jacobian.pushforward_pullback
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

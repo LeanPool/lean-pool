@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A counterexample to Scottish Book Problem 155
+  description: A Lean proof that there are real Banach spaces X and Y and a bijection
+    U from X to Y which preserves every pairwise distance on every closed ball of
+    radius one quarter while failing to be a global isometry. This gives a counterexample
+    to Scottish Book Problem 155.
+  authors:
+  - Yoshito Ishiki
+  license: MIT
+classification:
+  msc2020:
+  - 46B20
+  - 54E40
+sources:
+- title: A counterexample to Scottish Book Problem 155
+  id: https://github.com/yoshito-ishiki-math/lean-scottish-book-155
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: yoshito-ishiki-math/lean-scottish-book-155
+  id: https://github.com/yoshito-ishiki-math/lean-scottish-book-155
+  relationship: adapts
+  note: 'Source revision recorded on import: 233eff4af7901eadee7927a1eb1f814ad0f3c118.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ScottishBook155.claim14
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

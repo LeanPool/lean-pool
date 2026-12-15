@@ -3,19 +3,26 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import Mathlib.Algebra.Module.Torsion.Basic
+
+public import Mathlib.Algebra.Central.Defs
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Artinian.Defs
+public import Mathlib.RingTheory.SimpleModule.Basic
 import LeanPool.BrauerGroupNew.MatrixCenterEquiv
 import LeanPool.BrauerGroupNew.TwoSidedIdeal
-import Mathlib.Algebra.Azumaya.Basic
-import Mathlib.Algebra.Central.Defs
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.HopkinsLevitzki
+import Mathlib.RingTheory.TwoSidedIdeal.BigOperators
 
 /-!
 # LeanPool.BrauerGroupNew.Wedderburn
 
 Imported Lean Pool material for `LeanPool.BrauerGroupNew.Wedderburn`.
 -/
+
+@[expose] public section
 
 variable (A : Type*) [Ring A]
 
@@ -193,7 +200,7 @@ def matrixEquivMatrixMop (n : ℕ) (D : Type*) [Ring D] :
   invFun M := (MulOpposite.unop M).transpose.map (fun d => MulOpposite.op d)
   left_inv a := by aesop
   right_inv a := by aesop
-  map_mul' x y := unop_injective <| by ext; simp [transpose_map, transpose_apply, mul_apply]
+  map_mul' x y := unop_injective <| by ext; simp [transpose_map, transpose_apply, Matrix.mul_apply]
   map_add' x y := by aesop
 
 universe u
@@ -221,7 +228,7 @@ lemma minimal_ideal_isSimpleModule {A : Type u} [Ring A]
   rw [or_iff_not_imp_left]
   intro hJ
   specialize I_minimal (J.map I.subtype : Ideal A) (by
-    contrapose! hJ
+    contrapose hJ
     apply_fun Submodule.comap (f := I.subtype) at hJ
     rw [Submodule.comap_map_eq_of_injective (hf := Submodule.injective_subtype _)] at hJ
     simp_all)
@@ -341,12 +348,12 @@ lemma WedderburnArtin.aux.equivIdeal
     by_contra!
     obtain ⟨⟨y, (hy1 : ∑ j : Fin n, _ = 0)⟩, hy2⟩ :=
       Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr this)
-    replace hy2 : y ≠ 0 := by contrapose! hy2; subst hy2; rfl
+    replace hy2 : y ≠ 0 := by contrapose hy2; subst hy2; rfl
     obtain ⟨j, hj⟩ : ∃ (j : Fin n), y j ≠ 0 := by contrapose! hy2; ext; rw [hy2]; rfl
     have eq1 : Ideal.span {(y j).1} = I :=
       Ideal.eq_of_le_of_isSimpleModule (A := A) I (Ideal.span {(y j).1})
       (by simp only [Ideal.span_le, Set.singleton_subset_iff, Subtype.coe_prop]) (y j).1
-      (by contrapose! hj; rwa [Subtype.ext_iff]) <| Ideal.subset_span
+      (by contrapose hj; rwa [Subtype.ext_iff]) <| Ideal.subset_span
         (by simp only [Set.mem_singleton_iff])
     have mem : (i j).1 ∈ Ideal.span {(y j).1} := eq1.symm ▸ (i j).2
     rw [Ideal.mem_span_singleton'] at mem

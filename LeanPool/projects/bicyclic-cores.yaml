@@ -1,0 +1,62 @@
+slug: bicyclic-cores
+title: Bicyclic cores and the three obstructions to pseudoforests
+summary: >-
+  A simple graph has at most as many edges as vertices in every finite
+  subgraph if and only if it contains no figure eight, theta or dumbbell.
+  The proof extracts a connected core of minimum degree two and decomposes
+  it into paths and cycles. Hall's theorem then characterizes the same
+  graphs by the existence of distinct incident vertices for their edges.
+branch: graph theory
+entry_module: LeanPool.BicyclicCores
+authors:
+- buncho fais
+source:
+  title: Defining bicircular matroids in monadic logic
+  authors:
+  - Daryl Funk
+  - Dillon Mayhew
+  - Mike Newman
+  arxiv: '2005.04526'
+  github_repo: skoll43/lean-pool
+  mathematical_source: >-
+    Section 1 of arXiv:2005.04526v2, page 1, after Conjecture 1.1, recalls
+    the three shapes of a bicycle. The formalization proves the corresponding
+    edge-count criterion for subgraphs of simple graphs. The endpoint criterion
+    follows from Mathlib's infinite Hall theorem.
+  note: >-
+    The public code reference is the contribution branch itself,
+    https://github.com/skoll43/lean-pool/tree/skoll43/bicyclic-cores/LeanPool/BicyclicCores.
+    The core classification adapts the contributor's earlier graph lemmas.
+    The two equivalences are proved here.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  AI agents wrote most of the Lean proofs. Codex adapted the graph
+  modules and proved the obstruction and endpoint equivalences.
+main_declarations:
+- BicyclicCores.containsBicycle_of_excess
+- BicyclicCores.allSubgraphsSparse_iff
+- BicyclicCores.not_containsBicycle_iff_endpoints
+main_results:
+- declaration: BicyclicCores.containsBicycle_of_excess
+  informal: >-
+    Every finite simple graph with more edges than vertices contains
+    a figure eight, a theta or a dumbbell as a subgraph.
+- declaration: BicyclicCores.allSubgraphsSparse_iff
+  informal: >-
+    Every finite subgraph of a possibly infinite simple graph has at most as
+    many edges as vertices if and only if the ambient graph contains no
+    figure eight, theta or dumbbell as a subgraph.
+- declaration: BicyclicCores.not_containsBicycle_iff_endpoints
+  informal: >-
+    A simple graph contains no figure eight, theta or dumbbell exactly when
+    one can choose an endpoint of every edge so that all choices are distinct.
+tags:
+- graph-theory
+- pseudoforests
+- bicyclic-graphs
+- cycles
+msc:
+- 05C38
+- 05C75

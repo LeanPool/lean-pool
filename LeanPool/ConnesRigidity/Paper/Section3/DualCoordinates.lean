@@ -7,12 +7,16 @@ Authors: Utensil Song
 
 Algebraic identification of Zhou's actual dual coordinates. Paper: §3.
 -/
-import LeanPool.ConnesRigidity.Construction.PaperActionInstances
-import LeanPool.ConnesRigidity.Paper.Section3.FactorIsomorphism
+module
+
+public import LeanPool.ConnesRigidity.Paper.Section3.FactorIsomorphism
+import Mathlib.Algebra.Algebra.ZMod
 
 /-!
 The dual coordinates component of the Connes rigidity formalization.
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace PaperDualCoordinates
@@ -189,8 +193,7 @@ theorem partialToDual_left_inverse (f : Module.Dual k AVStar) :
     partialToDual (dualTensorToPartial f) = f := by
   apply LinearMap.ext
   intro x
-  refine TensorProduct.induction_on x ?_ ?_ ?_
-  · simp
+  refine TensorProduct.inductionOn x ?_ ?_
   · intro a φ
     rfl
   · intro x y hx hy

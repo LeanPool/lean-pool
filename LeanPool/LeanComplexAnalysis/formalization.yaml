@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Formalized Complex Analysis in Lean
+  description: Formalizes Poisson integral formulas on the unit disc and arbitrary
+    centered discs, Herglotz–Riesz representation, and Harnack's inequality on the
+    unit disc, plus infrastructure for univalent function classes S and Σ.
+  authors:
+  - seb488
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 30A99
+  - 31A05
+  - 30C55
+sources:
+- title: Formalized Complex Analysis in Lean
+  id: https://github.com/seb488/LeanComplexAnalysis
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: seb488/LeanComplexAnalysis
+  id: https://github.com/seb488/LeanComplexAnalysis
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.LeanComplexAnalysis.harnack_ineq
+  - declaration: LeanPool.LeanComplexAnalysis.poisson_integral_of_harmonicOn_unitDisc_continuousOn_closedUnitDisc
+  - declaration: LeanPool.LeanComplexAnalysis.poisson_integral_of_harmonicOn_disc_continuousOn_closedDisc
+  - declaration: LeanPool.LeanComplexAnalysis.HerglotzRiesz_representation_harmonic
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records substantial human and AI contributions to the proofs.
+    Upstream automation credits: Aristotle.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

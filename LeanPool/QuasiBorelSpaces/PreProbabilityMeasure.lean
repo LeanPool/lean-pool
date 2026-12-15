@@ -3,19 +3,26 @@ Copyright (c) 2026 Anthony Vandikas, Kiarash Sotoudeh. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Anthony Vandikas, Kiarash Sotoudeh
 -/
+module
 
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib.MeasureTheory.Measure.DiracProba
-import LeanPool.QuasiBorelSpaces.Hom
+public import Mathlib.MeasureTheory.Measure.DiracProba
+public import LeanPool.QuasiBorelSpaces.Hom
+public import LeanPool.QuasiBorelSpaces.MeasureTheory.ProbabilityMeasure
+public import LeanPool.QuasiBorelSpaces.MeasureTheory.Pack
+public import LeanPool.QuasiBorelSpaces.Basic
+import LeanPool.QuasiBorelSpaces.MeasureTheory.Cases
 import LeanPool.QuasiBorelSpaces.MeasureTheory.Measure
-import LeanPool.QuasiBorelSpaces.MeasureTheory.ProbabilityMeasure
 import LeanPool.QuasiBorelSpaces.Prop
+import Mathlib.Probability.Kernel.MeasurableLIntegral
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.QuasiBorelSpaces.PreProbabilityMeasure
 
 Imported Lean Pool material for `LeanPool.QuasiBorelSpaces.PreProbabilityMeasure`.
 -/
+
+@[expose] public section
 
 open MeasureTheory
 open scoped unitInterval
@@ -79,7 +86,7 @@ noncomputable def mk'
   eval :=
     have : Nonempty A := base.nonempty
     .mk fun x ↦ eval (unpack x)
-  base := base.map measurable_pack.aemeasurable
+  base := base.map pack
 
 @[simp]
 lemma lintegral_mk'
@@ -331,10 +338,10 @@ noncomputable def cases
       · fun_prop
       · fun_prop
   }
-  base r := ((φ (ix r)).base r).map (f := fun x ↦ pack (ix r, x)) (by fun_prop)
+  base r := ((φ (ix r)).base r).map (fun x ↦ pack (ix r, x))
   measurable_base := by
     apply measurable_cases (f := fun n r ↦
-        ((φ n).base r).map (f := fun x ↦ pack (n, x)) (by fun_prop))
+        ((φ n).base r).map (fun x ↦ pack (n, x)))
     · exact hix
     · intro i
       apply Measurable.subtype_mk
@@ -638,13 +645,12 @@ namespace Var
 /-- The functorial `str`ength operation, lifted to variables. -/
 noncomputable def str {φ : ℝ → A} (hφ : IsHom φ) (ψ : Var B) : Var (A × B) where
   eval := .mk fun r ↦ (φ (unpack r : ℝ × ℝ).1, ψ.eval (unpack r : ℝ × ℝ).2)
-  base r := (ψ r).base.map (f := fun x ↦ pack (r, x)) (by fun_prop)
+  base r := (ψ r).base.map (fun x ↦ pack (r, x))
   measurable_base := by
     apply Measurable.subtype_mk
     apply Measure.measurable_map'
     · fun_prop
-    · apply Measurable.subtype_val
-      fun_prop
+    · exact ψ.measurable_base.subtype_val
 
 lemma apply_str
     {φ : ℝ → A} (hφ : IsHom φ) (ψ : Var B) (r : ℝ)
@@ -691,7 +697,7 @@ noncomputable def coin (p : I) : PreProbabilityMeasure Bool where
       rcases p with ⟨p, hp⟩
       simp only [Set.mem_Icc] at hp
       simp only [unitInterval.coe_symm_eq, hp, ENNReal.ofReal_sub, ENNReal.ofReal_one,
-        Measure.coe_add, Measure.coe_smul, Pi.add_apply, Pi.smul_apply, measure_univ, smul_eq_mul,
+        FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply, measure_univ, smul_eq_mul,
         mul_one, ENNReal.ofReal_le_one, add_tsub_cancel_of_le]
   }
 

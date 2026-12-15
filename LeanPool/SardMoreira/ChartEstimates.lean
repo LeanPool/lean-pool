@@ -3,13 +3,20 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import LeanPool.SardMoreira.Chart
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import LeanPool.SardMoreira.Chart
+import LeanPool.SardMoreira.LocalEstimates
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # LeanPool.SardMoreira.ChartEstimates
 -/
+
+@[expose] public section
 
 open scoped unitInterval Topology NNReal
 open Asymptotics Filter Set Metric Function MeasureTheory Measure
@@ -204,7 +211,8 @@ theorem _root_.Moreira2001.Atlas.isBigO_main_inr
     (hfk : ∀ᶠ y in 𝓝[s] (ψ x), ContDiffMoreiraHolderAt k α f y)
     (hf₀ : f =ᶠ[𝓝[s] (ψ x)] 0) :
     (fun y ↦ f (ψ (x.1, y))) =O[𝓝 x.2] (fun y ↦ ‖y - x.2‖ ^ (k + α : ℝ)) := by
-  set e : G ≃L[ℝ] ULift.{v} G := .symm ⟨ULift.moduleEquiv, by fun_prop, by fun_prop⟩
+  set e : G ≃L[ℝ] ULift.{v} G :=
+    .symm ⟨ULift.moduleEquiv, continuous_uliftDown, continuous_uliftUp⟩
   set g : E × F → ULift.{v} G := e ∘ f
   have hgk : ∀ᶠ y in 𝓝[s] (ψ x), ContDiffMoreiraHolderAt k α g y :=
     hfk.mono fun _ ↦ e.contDiffMoreiraHolderAt_left_comp.mpr

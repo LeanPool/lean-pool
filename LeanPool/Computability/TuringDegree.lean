@@ -3,11 +3,15 @@ Copyright (c) 2026 Tanner Duve, Elan Roth. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tanner Duve, Elan Roth
 -/
-import LeanPool.Computability.Oracle
-import Mathlib.Tactic.Cases
-import Mathlib.Tactic.NormNum
-import Aesop
-import Mathlib.Computability.Halting
+module
+
+public import LeanPool.Computability.Oracle
+public meta import Mathlib.Tactic.ToAdditive
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Turing Reducibility and Turing Degrees
@@ -43,6 +47,8 @@ Turing reducibility. This gives a concrete representation of degrees as equivale
 
 Computability, Turing Degrees, Reducibility, Equivalence Relation
 -/
+
+@[expose] public section
 
 
 namespace Computability
@@ -85,7 +91,10 @@ instance : Std.Refl TuringReducible where refl _ := .rfl
 
 theorem TuringReducible.trans (hg : f ≤ᵀ g) (hh : g ≤ᵀ h) : f ≤ᵀ h := by
   induction hg with
-  | zero | succ | left | right => constructor
+  | zero => exact RecursiveIn.zero
+  | succ => exact RecursiveIn.succ
+  | left => exact RecursiveIn.left
+  | right => exact RecursiveIn.right
   | oracle g' hg => rw [hg]; exact hh
   | pair _ _ ih₁ ih₂ => exact RecursiveIn.pair ih₁ ih₂
   | comp _ _ ih₁ ih₂ => exact RecursiveIn.comp ih₁ ih₂
@@ -126,10 +135,13 @@ Turing degrees are the equivalence classes of partial functions under Turing equ
 abbrev TuringDegree :=
   Antisymmetrization _ TuringReducible
 
-private instance : Preorder (ℕ →. ℕ) where
+/-- The preorder on partial functions induced by Turing reducibility. -/
+@[instance_reducible] def turingPreorder : Preorder (ℕ →. ℕ) where
   le := TuringReducible
   le_refl := .refl
   le_trans _ _ _ := TuringReducible.trans
+
+attribute [local instance] turingPreorder
 
 instance TuringDegree.instPartialOrder : PartialOrder TuringDegree :=
   instPartialOrderAntisymmetrization

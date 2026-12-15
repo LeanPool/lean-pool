@@ -1,0 +1,39 @@
+slug: rare-distances
+title: The number of rare distances tends to infinity
+summary: >
+  Proves the second part of Erdős Problem 132. In a finite set of n points
+  in the Euclidean plane, a distance is rare if it occurs between at least
+  one and at most n unordered pairs. For each K, every sufficiently large
+  set has more than K rare distances. The proof develops bounds for convex
+  layers, circle incidences, and congruence classes of point configurations.
+branch: combinatorial geometry
+entry_module: LeanPool.RareDistances
+authors:
+- Dwij Mehta
+source:
+  title: Erdős Problem 132, second question
+  url: https://www.erdosproblems.com/132
+  github_repo: dwijm12/erdos-132
+  commit: 83ad87b6d1ca47cb606b9518ca75f7042833d17f
+  announcement_url: https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000034&version=1
+  announcement_date: "2026-12-06T10:30:45Z"
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- RareDistances.FC.tendsto_minLowMultiplicityDistances
+- RareDistances.FC.rare_distances_unbounded
+- RareDistances.FC.two_rare_distances_eventually
+main_results:
+- declaration: RareDistances.FC.tendsto_minLowMultiplicityDistances
+  informal: The minimum number of rare distances over all n-point sets tends to infinity with n.
+- declaration: RareDistances.FC.rare_distances_unbounded
+  informal: For every K, every sufficiently large finite set of planar points has more than K rare distances.
+- declaration: RareDistances.FC.two_rare_distances_eventually
+  informal: Every sufficiently large finite set of planar points has at least two rare distances.
+tags:
+- combinatorial-geometry
+- distinct-distances
+- incidence-geometry
+msc:
+- 52C10

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The singularity probability of a random cubic graph
+  description: For a uniformly random simple cubic graph on n labelled vertices, along
+    even n tending to infinity, proves that the adjacency matrix is singular with
+    probability (8/9 + o(1))/n. The chance of singularity without a pair of vertices
+    with identical neighbourhoods is o(1/n). The development includes the configuration
+    model, Janson's simplicity asymptotic, and finite Fourier estimates for kernel
+    counts.
+  authors:
+  - Yuhao Lei
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C80
+  - 15B52
+  - 60B20
+sources:
+- title: The singularity probability of a random cubic graph (Theorem 1.1)
+  relationship: formalizes
+  id: https://delphi.science/r/palomar/PALOMAR-2026-12-08-000016
+- title: The Probability That a Random Multigraph is Simple
+  relationship: background
+  id: https://doi.org/10.1017/S0963548308009644
+- title: Sharp singularity probabilities for random cubic and quartic graphs
+  relationship: background
+  id: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/blob/27b7feda1c139c04bb273f9d2c06d351464f478e/README.md
+  note: The upstream description of the earlier manuscript records inherited lemma numbering.
+- title: Upstream comparison of the Lean proofs with the cubic manuscript
+  relationship: background
+  id: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/blob/ce34517371cbde3c8ed9909e9590f1961c5f67eb/README.md#how-the-lean-proof-relates-to-the-paper
+related_formalizations:
+- name: yuhaolei-ctrl/sharp-singularity-lean
+  id: https://github.com/yuhaolei-ctrl/sharp-singularity-lean/tree/ce34517371cbde3c8ed9909e9590f1961c5f67eb
+  relationship: adapts
+  note: 'Source revision recorded on import: ce34517371cbde3c8ed9909e9590f1961c5f67eb.'
+- name: Tau Ceti's enumeration of perfect matchings
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Combinatorics/Enumerative/PerfectMatching.lean#L689
+  relationship: builds-on
+  note: The even and odd pairing counts use the pinned Tau Ceti theorems.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SharpSingularity.singular_prob_cubic
+  - declaration: SharpSingularity.singular_twinFree_prob_cubic
+  - declaration: SharpSingularity.tendsto_card_regularGraphs
+automation:
+  methods:
+  - method: agent
+  notes: >-
+    Yuhao Lei directed Claude Code with Claude Opus 5.5. The agent drafted the Lean statements, definitions and proofs.
+review:
+  status: unchecked

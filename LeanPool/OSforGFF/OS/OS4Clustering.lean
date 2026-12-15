@@ -3,23 +3,18 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Schwinger.Defs
-import LeanPool.OSforGFF.Measure.Construct
-import LeanPool.OSforGFF.Measure.IsGaussian
-import LeanPool.OSforGFF.Measure.GaussianFreeField -- For gaussian_satisfies_OS2
-import LeanPool.OSforGFF.OS.OS2Invariance -- For CovarianceEuclideanInvariantℂ_μ_GFF
-import LeanPool.OSforGFF.Covariance.Position  -- For freeCovarianceℂ_bilinear_symm
-import LeanPool.OSforGFF.Covariance.Momentum
-import LeanPool.OSforGFF.OS.Axioms
-import LeanPool.OSforGFF.General.FunctionalAnalysis
-import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
-import LeanPool.OSforGFF.General.QuantitativeDecay
+public import LeanPool.OSforGFF.Measure.Construct
+public import LeanPool.OSforGFF.OS.Axioms
   -- For schwartz_bilinear_translation_decay_polynomial_proof
-import LeanPool.OSforGFF.Spacetime.TimeTranslation  -- For time translation on distributions
-import LeanPool.OSforGFF.OS.OS4MGF  -- For shared OS4 infrastructure (no sorries)
+import LeanPool.OSforGFF.General.QuantitativeDecay
+import LeanPool.OSforGFF.Measure.IsGaussian
+import LeanPool.OSforGFF.OS.OS2Invariance
+import LeanPool.OSforGFF.OS.OS4MGF
+import LeanPool.OSforGFF.Schwinger.GaussianMoments
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # OS4 — Polynomial Clustering
@@ -41,6 +36,8 @@ The proof follows Steps 1–6 of §4.4.5:
 
 - `gaussianFreeField_satisfies_OS4`
 -/
+
+@[expose] public section
 
 open MeasureTheory Complex
 open scoped Real BigOperators SchwartzMap
@@ -146,7 +143,7 @@ lemma generating_euclidean_invariant
     The bound |Z[f]| ≤ 1 does NOT hold for general complex f.
     Instead, use gff_generating_L2_bound from OS.os1Regularity for the general case.
 -/
-lemma gff_generating_norm_le_one_real (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma gff_generating_norm_le_one_real (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     ‖GJGeneratingFunctionalℂ (gaussianFreeFieldFree m) (toComplex f)‖ ≤ 1 := by
   rw [gff_complex_generating m (toComplex f)]
   rw [Complex.norm_exp]
@@ -159,11 +156,15 @@ lemma gff_generating_norm_le_one_real (m : ℝ) [Fact (0 < m)] (f : TestFunction
   have heq : freeCovarianceℂBilinear m (toComplex f) (toComplex f) =
              freeCovarianceℂ m (toComplex f) (toComplex f) := by
     unfold freeCovarianceℂBilinear freeCovarianceℂ
-    simp_all
+    simp_all only [one_div, neg_mul, neg_re, mul_re, inv_re, re_ofNat, normSq_ofNat,
+      div_self_mul_self', inv_im, im_ofNat, neg_zero, zero_div, zero_mul, sub_zero,
+      toComplex_apply, conj_ofReal]
   rw [heq]
   have h_nonneg : 0 ≤ (freeCovarianceℂ m (toComplex f) (toComplex f)).re :=
     freeCovarianceℂ_positive m (toComplex f)
-  simp_all
+  simp_all only [one_div, neg_mul, neg_re, mul_re, inv_re, re_ofNat, normSq_ofNat,
+    div_self_mul_self', inv_im, im_ofNat, neg_zero, zero_div, zero_mul, sub_zero,
+    Real.exp_le_one_iff, Left.neg_nonpos_iff, inv_pos, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left]
 
 /-! ## Technical Lemma for OS4 (Real Test Functions) -/
 
@@ -181,7 +182,7 @@ lemma gff_generating_norm_le_one_real (m : ℝ) [Fact (0 < m)] (f : TestFunction
     - Exponential estimate: |exp(-z) - 1| ≤ 2|z| for |z| ≤ 1
 -/
 lemma GFF_OS4_from_small_decay_real (m : ℝ) [Fact (0 < m)]
-    (f g : TestFunction) (a : SpaceTime) (δ : ℝ) (_hδ_pos : δ > 0) (hδ_small : δ ≤ 1)
+    (f g : OSforGFF.TestFunction) (a : SpaceTime) (δ : ℝ) (_hδ_pos : δ > 0) (hδ_small : δ ≤ 1)
     (h_decay : ‖SchwingerFunction₂ (gaussianFreeFieldFree m) f (g.translate a)‖ < δ) :
     ‖GJGeneratingFunctional (gaussianFreeFieldFree m) (f + g.translate a) -
      GJGeneratingFunctional (gaussianFreeFieldFree m) f *
@@ -256,7 +257,7 @@ lemma GFF_OS4_from_small_decay_real (m : ℝ) [Fact (0 < m)]
       -- fC = toComplex f and T_a_gC = toComplex (g.translate a)
       change distributionPairingℂReal ω (toComplex f) * distributionPairingℂReal ω (toComplex
         (g.translate a)) = _
-      simp_all
+      simp_all only [gt_iff_lt, Real.norm_eq_abs, distributionPairingℂ_real_toComplex, ofReal_mul]
     rw [h_fun_eq]
     exact integral_complex_ofReal
   have h_S2_norm : ‖S₂ fC T_a_gC‖ = |SchwingerFunction₂ (gaussianFreeFieldFree m) f (g.translate
@@ -279,7 +280,8 @@ lemma GFF_OS4_from_small_decay_real (m : ℝ) [Fact (0 < m)]
     _ = 2 * |SchwingerFunction₂ (gaussianFreeFieldFree m) f (g.translate a)| := by
         simp [norm_neg, h_S2_norm]
     _ < 2 * δ := by
-        simp_all
+        simp_all only [gt_iff_lt, Real.norm_eq_abs, norm_real, norm_neg, Nat.ofNat_pos,
+          mul_lt_mul_iff_right₀]
 
 /-! ## Main Theorem: OS4 for Gaussian Free Field -/
 
@@ -295,7 +297,7 @@ lemma GFF_OS4_from_small_decay_real (m : ℝ) [Fact (0 < m)]
     S₂(f, T_a g) = ∫∫ f(x) · C(x-y) · g(y-a) dx dy
 -/
 theorem schwartz_cross_covariance_decay_real (m : ℝ) [Fact (0 < m)]
-    (f g : TestFunction) (ε : ℝ) (hε : ε > 0) :
+    (f g : OSforGFF.TestFunction) (ε : ℝ) (hε : ε > 0) :
     ∃ R > 0, ∀ a : SpaceTime, ‖a‖ > R →
       ‖SchwingerFunction₂ (gaussianFreeFieldFree m) f (g.translate a)‖ < ε := by
   -- Step 1: Get the kernel decay bound
@@ -323,7 +325,7 @@ theorem schwartz_cross_covariance_decay_real (m : ℝ) [Fact (0 < m)]
     intro z hz
     simp only [Set.mem_compl_iff, Metric.mem_closedBall, dist_zero_right, not_le] at hz
     simp only [Set.mem_ofPred_eq, ne_eq]
-    exact norm_ne_zero_iff.mp (by linarith)
+    exact norm_ne_zero_iff.mp (by linarith only [hz])
   have h_decay_tendsto : Filter.Tendsto
       (fun a => ∫ x : SpaceTime, ∫ y : SpaceTime,
         (toComplex f) x * (freeCovarianceKernel m (x - y) : ℂ) * (toComplex g) (y - a))
@@ -352,7 +354,7 @@ theorem schwartz_cross_covariance_decay_real (m : ℝ) [Fact (0 < m)]
     have := hR_bound ha_in
     simp only [Metric.mem_ball, dist_zero_right] at this
     have : ‖a‖ ≤ R := le_of_lt this
-    linarith [lt_of_le_of_lt (le_max_left R 1) ha]
+    linarith only [ha, this, lt_of_le_of_lt (le_max_left R 1) ha]
   -- Apply the decay bound from cocompact membership
   have h_int_bound := hK_compl ha_not_in_K
   simp only [Set.mem_ofPred_eq, dist_zero_right] at h_int_bound
@@ -463,7 +465,7 @@ but kept as an alternative qualitative formulation of clustering.
 
 /-- Covariance clustering property: the 2-point function decays at large separations. -/
 def covarianceClusteringReal (dμ_config : ProbabilityMeasure FieldConfiguration) : Prop :=
-  ∀ (f g : TestFunction) (ε : ℝ), ε > 0 →
+  ∀ (f g : OSforGFF.TestFunction) (ε : ℝ), ε > 0 →
     ∃ R > 0, ∀ a : SpaceTime, ‖a‖ > R →
       ‖SchwingerFunction₂ dμ_config f (g.translate a)‖ < ε
 
@@ -706,7 +708,7 @@ theorem gaussianFreeField_satisfies_OS4_PolynomialClustering (m : ℝ) [Fact (0 
         apply mul_le_mul h_bound
         · apply Real.exp_le_exp.mpr h_bound
         · exact Real.exp_nonneg _
-        · exact mul_nonneg hc_nonneg (Real.rpow_nonneg (by linarith : 0 ≤ 1 + t) _)
+        · exact mul_nonneg hc_nonneg (Real.rpow_nonneg (by linarith only [ht] : 0 ≤ 1 + t) _)
     _ ≤ ‖Ef‖ * ‖Eg‖ * (c_decay * (1 + t)^(-α) * Real.exp c_decay) := by
         apply mul_le_mul_of_nonneg_left _ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
         apply mul_le_mul_of_nonneg_left _ (mul_nonneg hc_nonneg (Real.rpow_nonneg (by linarith) _))
@@ -716,8 +718,8 @@ theorem gaussianFreeField_satisfies_OS4_PolynomialClustering (m : ℝ) [Fact (0 
                 apply mul_le_mul_of_nonneg_left _ hc_nonneg
                 -- Use: for x ≥ 1 and z ≤ 0, x^z ≤ 1
                 apply Real.rpow_le_one_of_one_le_of_nonpos
-                · linarith  -- 1 ≤ 1 + t
-                · linarith  -- -α ≤ 0
+                · linarith only [ht]  -- 1 ≤ 1 + t
+                · linarith only [hα]  -- -α ≤ 0
           _ = c_decay := by ring
     _ = final_c * (1 + t)^(-α) := by ring
 

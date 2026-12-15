@@ -5,12 +5,12 @@ Authors: The FLT Project
 -/
 module
 
-public import LeanPool.Odlyzko.DedekindZeta.Convergence
-public import LeanPool.Odlyzko.DedekindZeta.FiniteFiberSeries
 public import LeanPool.Odlyzko.DedekindZeta.IdealPrimeFactorization
-public import LeanPool.Odlyzko.DedekindZeta.PrimeIdealSummability
-public import Mathlib.NumberTheory.EulerProduct.Basic
-public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+public import LeanPool.Odlyzko.DedekindZeta.Coefficients
+import LeanPool.Odlyzko.DedekindZeta.Convergence
+import LeanPool.Odlyzko.DedekindZeta.FiniteFiberSeries
+import LeanPool.Odlyzko.DedekindZeta.PrimeIdealSummability
+import Mathlib.Tactic.ArithMult.Init
 
 /-! TODO: Add doc-string. -/
 
@@ -84,7 +84,7 @@ lemma hasSum_idealInverseNormPower_fiber (s : ℂ) (n : ℕ) :
         idealInverseNormPower K s I)
       (dedekindZetaSummand K s n) := by
   let : Fintype {I : Ideal (𝓞 K) // absNorm I = n} :=
-    (Ideal.finite_setOfPred_absNorm_eq n).fintype
+    (Ring.HasFiniteQuotients.finite_absNorm_eq n).fintype
   have hf := hasSum_fintype
     (fun I : {I : Ideal (𝓞 K) // absNorm I = n} ↦
       idealInverseNormPower K s I)
@@ -118,7 +118,7 @@ private lemma summable_idealInverseNormPower_fiber (s : ℂ) (n : ℕ) :
       (fun I : {I : Ideal (𝓞 K) // absNorm I = n} ↦
         idealInverseNormPower K s I) := by
   let : Fintype {I : Ideal (𝓞 K) // absNorm I = n} :=
-    (Ideal.finite_setOfPred_absNorm_eq n).fintype
+    (Ring.HasFiniteQuotients.finite_absNorm_eq n).fintype
   exact Summable.of_finite
 
 theorem hasSum_idealInverseNormPower {s : ℂ} (hs : 1 < s.re) :

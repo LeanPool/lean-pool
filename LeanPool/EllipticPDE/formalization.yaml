@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Linear elliptic PDE: solvability, regularity and spectral theory'
+  description: 'A reusable analytic development of linear uniformly elliptic divergence-form
+    PDE on Euclidean domains: Hilbert graph models of H¹ and H₀¹, bounded coefficient
+    operators, Poincaré inequalities, zero-drift/nonnegative-potential Dirichlet existence
+    and uniqueness, Gårding and Fredholm theory for general drift, interior H² and
+    higher Sobolev regularity, smooth classical representatives, Sobolev and Hölder
+    embeddings, C¹-domain extension and compactness, variational eigenvalues, and
+    maximum principles. AI-generated proofs with human mathematical design and transcription;
+    announced in arXiv:2609.32561 on 2026-09-26. The unfinished boundary-H² program
+    is outside this completed dependency closure.'
+  authors:
+  - Alejandro José Soto Franco
+  - Kobe Marshall-Stevens
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35J15
+  - 35J25
+  - 35B65
+  - 46E35
+sources:
+- title: 'Linear elliptic PDE: solvability, regularity and spectral theory'
+  id: https://arxiv.org/abs/2609.32561
+  relationship: formalizes
+related_formalizations:
+- name: alejandro-soto-franco/EllipticPDE
+  id: https://github.com/alejandro-soto-franco/EllipticPDE
+  relationship: adapts
+  note: 'Source revision recorded on import: eaf821d31b200bb6ea235f19eecc50cf0f38c294.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EllipticPdes.Regularity.higher_interior_regularity
+  - declaration: EllipticPdes.Sobolev.FullEllipticOp.weak_solution_L2_of_nonneg_zeroth_of_bounded
+  - declaration: EllipticPdes.Regularity.interior_H2_estimate
+  - declaration: EllipticPdes.Sobolev.embL2_isCompact
+  - declaration: EllipticPdes.Extension.exists_extW12
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

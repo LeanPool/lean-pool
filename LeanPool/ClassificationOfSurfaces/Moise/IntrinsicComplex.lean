@@ -3,7 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
 
 /-!
 # Intrinsic finite PL complexes
@@ -17,6 +19,8 @@ A subdivision contains a homeomorphism between the two canonical realizations, t
 facewise affine formulas and subordination to old faces.  Thus an arbitrary homeomorphism cannot
 be installed as a subdivision by bookkeeping alone.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -40,6 +44,54 @@ attribute [instance] IntrinsicTwoComplex.vertexDecidableEq
 namespace IntrinsicTwoComplex
 
 variable (K : IntrinsicTwoComplex)
+
+section
+
+open scoped BigOperators
+
+/-- A simplex affine combination is the coordinatewise weighted sum. -/
+theorem simplex_affineCombination_eq_weighted_sum {ι α : Type*} [Fintype ι]
+    (point : ι → α → ℝ) (x : stdSimplex ℝ ι) :
+    Finset.univ.affineCombination ℝ point x = fun v ↦ ∑ p, x p * point p v := by
+  rw [Finset.univ.affineCombination_eq_linear_combination point x x.2.2]
+  funext v
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+
+/-- Affine evaluation commutes with a simplex weighted sum. -/
+theorem affineMap_apply_weighted_sum {ι α β : Type*} [Fintype ι]
+    (a : (α → ℝ) →ᵃ[ℝ] (β → ℝ)) (point : ι → α → ℝ)
+    (x : stdSimplex ℝ ι) :
+    a (fun v ↦ ∑ p, x p * point p v) = fun v ↦ ∑ p, x p * a (point p) v := by
+  rw [← simplex_affineCombination_eq_weighted_sum point x,
+    Finset.univ.map_affineCombination point x x.2.2 a,
+    simplex_affineCombination_eq_weighted_sum (a ∘ point) x]
+  rfl
+
+/-- The affine combination map is injective when its source points are affinely independent. -/
+theorem affineCombination_injective_of_affineIndependent
+    {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E]
+    (source : ι → E) (hsource : AffineIndependent ℝ source) :
+    Function.Injective (fun x : stdSimplex ℝ ι ↦
+      Finset.univ.affineCombination ℝ source x) := by
+  intro x y hxy
+  have hweights := (hsource.affineCombination_eq_iff_eq x.2.2 y.2.2).mp hxy
+  exact Subtype.ext (funext fun i ↦ hweights i (Finset.mem_univ i))
+
+theorem simplex_eq_of_weighted_sum_eq_of_affineIndependent
+    {ι α : Type*} [Fintype ι]
+    (source : ι → α → ℝ) (hsource : AffineIndependent ℝ source)
+    {x y : stdSimplex ℝ ι}
+    (hxy : (fun v ↦ ∑ p, x p * source p v) =
+      (fun v ↦ ∑ p, y p * source p v)) :
+    x = y := by
+  apply affineCombination_injective_of_affineIndependent source hsource
+  change Finset.univ.affineCombination ℝ source x =
+    Finset.univ.affineCombination ℝ source y
+  rw [simplex_affineCombination_eq_weighted_sum source x,
+    simplex_affineCombination_eq_weighted_sum source y]
+  exact hxy
+
+end
 
 /-- The canonical barycentric realization of an intrinsic complex. -/
 abbrev realization : Type :=
@@ -78,7 +130,7 @@ theorem faceCarrier_closed (t : Finset K.Vertex) : IsClosed (K.faceCarrier t) :=
         stdSimplex ℝ K.Vertex ∩ ⋂ v ∈ {v : K.Vertex | v ∉ t},
           {x : K.Vertex → ℝ | x v = 0} := by
       ext x
-      simp [ambientFaceCarrier]
+      simp only [ambientFaceCarrier, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
     rw [hrepr]
     exact (isClosed_stdSimplex ℝ K.Vertex).inter
       (isClosed_biInter fun v _ => isClosed_eq (continuous_apply v) continuous_const)
@@ -186,7 +238,7 @@ theorem faceCarrier_edge_subset_oneSkeleton (e : K.Edge) :
 theorem oneSkeleton_eq_iUnion_faceCarrier :
     K.oneSkeleton = ⋃ e : K.Edge, K.faceCarrier e.1 := by
   ext x
-  simp [oneSkeleton]
+  simp only [oneSkeleton, Subtype.exists, exists_prop, Set.mem_ofPred_eq, Set.mem_iUnion]
 
 theorem oneSkeleton_closed : IsClosed K.oneSkeleton := by
   rw [K.oneSkeleton_eq_iUnion_faceCarrier]
@@ -479,12 +531,14 @@ theorem continuous_edgePath (e : K.Edge) : Continuous (K.edgePath e) := by
 theorem edgePath_zero (e : K.Edge) :
     K.edgePath e ⟨0, by simp⟩ = K.edgeFirstPoint e := by
   apply Subtype.ext
-  simp [edgePath, AffineMap.lineMap_apply_module]
+  simp only [edgePath, AffineMap.lineMap_apply_module, sub_zero, one_smul, zero_smul, add_zero,
+    Subtype.coe_eta]
 
 theorem edgePath_one (e : K.Edge) :
     K.edgePath e ⟨1, by simp⟩ = K.edgeSecondPoint e := by
   apply Subtype.ext
-  simp [edgePath, AffineMap.lineMap_apply_module]
+  simp only [edgePath, AffineMap.lineMap_apply_module, sub_self, zero_smul, one_smul, zero_add,
+    Subtype.coe_eta]
 
 @[simp] theorem edgePath_apply_first (e : K.Edge) (r : Set.Icc (0 : ℝ) 1) :
     (K.edgePath e r).1 (K.edgeFirst e) = 1 - r.1 := by
@@ -517,12 +571,12 @@ theorem injective_mappedEdgePath {h : K.realization → Plane} (hh : Function.In
 
 theorem mappedEdgePath_zero (h : K.realization → Plane) (e : K.Edge) :
     K.mappedEdgePath h e ⟨0, by simp⟩ = h (K.edgeFirstPoint e) := by
-  change h (K.edgePath e ⟨0, by simp⟩) = _
+  change h (K.edgePath e ⟨0, by simp only [Set.mem_Icc, Std.le_refl, zero_le_one, and_self]⟩) = _
   rw [K.edgePath_zero e]
 
 theorem mappedEdgePath_one (h : K.realization → Plane) (e : K.Edge) :
     K.mappedEdgePath h e ⟨1, by simp⟩ = h (K.edgeSecondPoint e) := by
-  change h (K.edgePath e ⟨1, by simp⟩) = _
+  change h (K.edgePath e ⟨1, by simp only [Set.mem_Icc, zero_le_one, Std.le_refl, and_self]⟩) = _
   rw [K.edgePath_one e]
 
 /-- Intrinsic face carriers meet exactly in the carrier of the common vertex set. -/
@@ -536,9 +590,9 @@ theorem faceCarrier_inter (s t : Finset K.Vertex) :
   · intro hst
     constructor
     · intro v hv
-      exact hst v (by simp [hv])
+      exact hst v (by simp only [Finset.mem_inter, hv, false_and, not_false_eq_true])
     · intro v hv
-      exact hst v (by simp [hv])
+      exact hst v (by simp only [Finset.mem_inter, hv, and_false, not_false_eq_true])
 
 /-- The canonical interval path covers exactly the barycentric carrier of its edge. -/
 theorem range_edgePath (e : K.Edge) :
@@ -661,10 +715,10 @@ theorem exists_eq_vertexPoint_of_mem_faceCarrier_of_card_le_one
     have := Finset.card_pos.mpr hsNonempty
     omega
   obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp hsCard
-  have hvt : v ∈ t.1 := hst (by simp)
+  have hvt : v ∈ t.1 := hst (by simp only [Finset.mem_singleton])
   let vUsed : K.UsedVertex := ⟨v, t.1, t.2, hvt⟩
   exact ⟨vUsed, K.eq_vertexPoint_of_mem_faceCarrier_singleton vUsed x (by
-    simpa [vUsed] using hx)⟩
+    simpa only [vUsed] using hx)⟩
 
 /-- Exact range of an intrinsic edge after applying an ambient map. -/
 theorem range_mappedEdgePath (h : K.realization → Plane) (e : K.Edge) :
@@ -859,7 +913,9 @@ theorem barycentricMap_isPL (p : K.Vertex → Plane) :
     ∑ v, (LinearMap.proj v).smulRight (p v)
   refine K.isPLMap_of_affine (K.barycentricMap p) a.toAffineMap ?_
   intro x
-  simp [barycentricMap, a]
+  simp only [barycentricMap, LinearMap.coe_toAffineMap, LinearMap.coe_sum,
+    LinearMap.coe_smulRight,
+    LinearMap.coe_proj, Function.eval, Finset.sum_apply, a]
 
 /-- A homeomorphism of canonical realizations that is intrinsically PL in both directions. -/
 structure PLHomeomorph (L : IntrinsicTwoComplex) where

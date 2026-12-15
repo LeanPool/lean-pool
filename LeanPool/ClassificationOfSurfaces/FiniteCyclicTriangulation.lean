@@ -3,10 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.FiniteCyclicPresentation
-import LeanPool.ClassificationOfSurfaces.Triangulation
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.Fin
+module
+
+public import LeanPool.ClassificationOfSurfaces.FiniteCyclicPresentation
 
 /-!
 # Finite cyclic presentations of triangulations
@@ -17,6 +16,8 @@ Incidence validity and dual connectivity then pass to the resulting
 `FiniteCyclicPresentation`.
 -/
 
+@[expose] public section
+
 namespace LeanEval
 namespace Topology
 namespace ClassificationOfSurfaces
@@ -24,7 +25,7 @@ namespace ClassificationOfSurfaces
 namespace SurfaceCellComplex
 
 /-- Oriented triangulation edges and signed cell-complex darts carry the same data. -/
-private def orientedEdgeSignedDartEquiv {Edge : Type*} :
+def orientedEdgeSignedDartEquiv {Edge : Type*} :
     OrientedEdge Edge ≃ SignedDart Edge where
   toFun := signedDartOfOrientedEdge
   invFun
@@ -79,7 +80,7 @@ noncomputable def toFiniteCyclicPresentation (T : FiniteSurfaceTriangulation S) 
 
 theorem toFiniteCyclicPresentation_faces_length (T : FiniteSurfaceTriangulation S) :
     T.toFiniteCyclicPresentation.faces.length = Fintype.card T.Triangle := by
-  simp [toFiniteCyclicPresentation]
+  simp only [toFiniteCyclicPresentation, List.length_ofFn]
 
 /-- The original unoriented edge names are equivalent to the enumerated presentation edges. -/
 noncomputable def finiteCyclicEdgeEquiv (T : FiniteSurfaceTriangulation S) :
@@ -118,8 +119,11 @@ theorem toFiniteCyclicPresentation_boundary_faceEquiv
     (T : FiniteSurfaceTriangulation S) (f : T.Triangle) :
     T.toFiniteCyclicPresentation.boundary (T.finiteCyclicFaceEquiv f) =
       (T.triangleBoundary f).map T.finiteCyclicDartEquiv := by
-  simp [FiniteCyclicPresentation.boundary, toFiniteCyclicPresentation,
-    finiteCyclicFaceEquiv]
+  simp only [toFiniteCyclicPresentation, FiniteCyclicPresentation.boundary,
+    finiteCyclicFaceEquiv,
+    Equiv.trans_apply, RelIso.coe_fn_toEquiv, Fin.castOrderIso_apply,
+    List.get_eq_getElem, Fin.val_cast,
+    List.getElem_ofFn, Fin.eta, Equiv.symm_apply_apply]
 
 theorem toFiniteCyclicPresentation_boundary_faceEquiv_length
     (T : FiniteSurfaceTriangulation S) (f : T.Triangle) :
@@ -248,7 +252,7 @@ private theorem boundaryIndex_card_eq_boundaryEdgeCount
   let v : List.Vector T.Edge (T.triangleBoundary f).length :=
     List.Vector.ofFn fun i => ((T.triangleBoundary f).get i).edge
   simpa [v, List.ofFn_comp'] using
-    Fin.card_filter_univ_eq_vector_get_eq_count e v
+    (List.Vector.count_toList e v).symm
 
 private theorem sum_boundaryEdgeCount_eq_edgeOccurrenceCount
     (T : FiniteSurfaceTriangulation S) (e : T.Edge) :

@@ -3,7 +3,9 @@ Copyright (c) 2026 Gershon Bialer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gershon Bialer
 -/
+module
 
+public import LeanPool.PoincareThreeBody.DisturbingFunction
 import LeanPool.PoincareThreeBody.AnalyticCompactParameterIntegral
 import LeanPool.PoincareThreeBody.DisturbingParameterAnalytic
 
@@ -13,6 +15,8 @@ import LeanPool.PoincareThreeBody.DisturbingParameterAnalytic
 The joint analyticity of the disturbing function and compact parameter-integral theorem imply
 that averaging over one resonant period preserves real analyticity in eccentricity.
 -/
+
+@[expose] public section
 
 namespace LeanPool.PoincareThreeBody
 

@@ -3,11 +3,16 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Arithmetization.ISigmaOne.Metamath.Language
-import LeanPool.Incompleteness.Arithmetization.ISigmaOne.HFS
+public import LeanPool.Incompleteness.Arithmetization.ISigmaOne.Metamath.Language
+public import LeanPool.Incompleteness.Arithmetization.ISigmaOne.HFS.Vec
+import LeanPool.Incompleteness.Arithmetization.Definability.Init
+import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-! # Basic -/
+
+@[expose] public section
 
 
 noncomputable section «lp_nc_section_1»
@@ -798,7 +803,13 @@ def construction : Language.TermRec.Construction V L (blueprint pL) where
   func (_ _ _ _ v') := listMax v'
   bvar_defined := by intro v; simp [blueprint]
   fvar_defined := by intro v; simp [blueprint]
-  func_defined := by intro v; simp [blueprint]
+  func_defined := by
+    intro v
+    simp only [blueprint]
+    -- Avoid reducing the large encoded formula during kernel conversion.
+    rw [HierarchySymbol.Semiformula.val_mkSigma]
+    rw [Semiformula.eval_substs]
+    simp
 
 end BV
 end IsUTerm

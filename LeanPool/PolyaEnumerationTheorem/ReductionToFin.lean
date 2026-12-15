@@ -3,8 +3,10 @@ Copyright (c) 2026 Luka Opravš. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Luka Opravš
 -/
-import Mathlib.Data.FinEnum
-import LeanPool.PolyaEnumerationTheorem.Basic
+module
+
+public import Mathlib.Data.FinEnum
+public import LeanPool.PolyaEnumerationTheorem.Basic
 
 /-!
 # Reduction to `Fin`
@@ -14,6 +16,8 @@ under the group action of `G` on `X` is equal to the number of distinct coloring
 colors in `Y` under the induced group action of `G` on `Fin n`. This allows us to use `Fin n`
 instead of more complex types when working with numbers of distinct colorings.
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -49,10 +53,10 @@ private lemma smul_inv_fin (g : G) (i : Fin enum.card) :
   rw [smul_fin_eq, enum.equiv.symm_apply_apply]
 
 /-- Forward map: a coloring of `X` to a coloring of `Fin enum.card`. -/
-private def fwdColoring (f : X → Y) : Fin enum.card → Y := fun i => f (enum.equiv.symm i)
+def fwdColoring (f : X → Y) : Fin enum.card → Y := fun i => f (enum.equiv.symm i)
 
 /-- Inverse map: a coloring of `Fin enum.card` to a coloring of `X`. -/
-private def invColoring (f : Fin enum.card → Y) : X → Y := fun x => f (enum.equiv x)
+def invColoring (f : Fin enum.card → Y) : X → Y := fun x => f (enum.equiv x)
 
 private lemma fwd_inv (f : X → Y) : invColoring X Y (fwdColoring X Y f) = f := by
   funext x
@@ -64,20 +68,12 @@ private lemma inv_fwd (f : Fin enum.card → Y) : fwdColoring X Y (invColoring X
 
 private lemma fwd_smul (g : G) (f : X → Y) :
     fwdColoring X Y (g • f) = g • fwdColoring X Y f := by
-  funext i
-  change (g • f) (enum.equiv.symm i) = (g • fwdColoring X Y f) i
-  change f (g⁻¹ • enum.equiv.symm i) = (fwdColoring X Y f) (g⁻¹ • i : Fin enum.card)
-  change f (g⁻¹ • enum.equiv.symm i) = f (enum.equiv.symm ((g⁻¹ • i) : Fin enum.card))
-  rw [smul_inv_fin]
+  exact funext fun i => congrArg f (smul_inv_fin X G g⁻¹ i).symm
 
 private lemma inv_smul (g : G) (f : Fin enum.card → Y) :
     invColoring X Y (g • f) = g • invColoring X Y f := by
-  funext x
-  change (g • f) (enum.equiv x) = (g • invColoring X Y f) x
-  change f (g⁻¹ • enum.equiv x : Fin enum.card) = (invColoring X Y f) (g⁻¹ • x)
-  change f (g⁻¹ • enum.equiv x : Fin enum.card) = f (enum.equiv (g⁻¹ • x))
-  change f (enum.equiv (g⁻¹ • enum.equiv.symm (enum.equiv x))) = f (enum.equiv (g⁻¹ • x))
-  rw [enum.equiv.symm_apply_apply]
+  exact funext fun x =>
+    congrArg (fun y => f (enum.equiv (g⁻¹ • y))) (enum.equiv.symm_apply_apply x)
 
 /-- A bijection between the distinct colorings of `X` with colors in `Y` under the group action
     of `G` on `X` and the distinct colorings of `Fin enum.card` with colors in `Y` under the

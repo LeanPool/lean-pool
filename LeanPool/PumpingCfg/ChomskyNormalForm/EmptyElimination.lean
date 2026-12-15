@@ -3,8 +3,9 @@ Copyright (c) 2024 Alexander Loitzl. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alexander Loitzl
 -/
-import Mathlib.Computability.ContextFreeGrammar
-import LeanPool.PumpingCfg.ChomskyNormalForm.ContextFreeGrammarExtras
+module
+
+public import LeanPool.PumpingCfg.ChomskyNormalForm.ContextFreeGrammarExtras
 
 /-!
 # Empty Elimination
@@ -27,6 +28,8 @@ original up to omission of the empty word.
    Languages, and Computation (3rd Edition). Addison-Wesley Longman Publishing Co., Inc., USA.]
    [Hopcroft et al. 2006]
 -/
+
+@[expose] public section
 
 namespace ContextFreeRule
 universe uT uN
@@ -273,7 +276,10 @@ inductive NullableRelated : List (Symbol T g.NT) → List (Symbol T g.NT) → Pr
 lemma NullableRelated.refl (u : List (Symbol T g.NT)) : NullableRelated u u := by
   induction u with
   | nil => exact empty_left [] (by rfl)
-  | cons d _ ih => cases d <;> constructor <;> exact ih
+  | cons d _ ih =>
+    cases d with
+    | terminal t => exact cons_term ih t
+    | nonterminal n => exact cons_nterm_match ih n
 
 lemma NullableRelated.derives {u v : List (Symbol T g.NT)} (huv : NullableRelated u v) :
     g.Derives v u := by

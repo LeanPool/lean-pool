@@ -3,10 +3,12 @@ Copyright (c) 2026 James Huang, Samuël Borza. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: James Huang, Samuël Borza
 -/
-import Mathlib.Analysis.Complex.IsIntegral
+module
+
+public import LeanPool.IsTranscendentalPi.ScaledAuxiliaryPolynomial
 import LeanPool.IsTranscendentalPi.AnalyticEstimates
-import LeanPool.IsTranscendentalPi.ScaledAuxiliaryPolynomial
-import LeanPool.IsTranscendentalPi.SymmetricPolynomials
+import Mathlib.Analysis.Complex.IsIntegral
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Transcendence of `π`
@@ -15,6 +17,8 @@ The main theorem: the complex number `π` (and hence the real number `π`) is
 transcendental over `ℚ`, assembling the analytic and algebraic estimates of the
 preceding modules into Niven's contradiction argument.
 -/
+
+@[expose] public section
 
 open Polynomial
 
@@ -33,7 +37,7 @@ lemma isAlgebraic_pi_of_not_transcendental_pi
 /-- If `π` is algebraic over `ℚ`, then so is `π i`. -/
 lemma isAlgebraic_I_mul_pi_of_isAlgebraic_pi
     (hpi : IsAlgebraic ℚ (Real.pi : ℂ)) : IsAlgebraic ℚ (Real.pi * I : ℂ) := by
-  simpa [mul_comm] using (isAlgebraic_iff_isIntegral.2 Complex.isIntegral_rat_I).mul hpi
+  simpa [mul_comm] using (isAlgebraic_iff_isIntegral.2 (Complex.isIntegral_I ℚ)).mul hpi
 
 /-- If `π i` is algebraic over `ℚ`, there is a monic rational polynomial vanishing at `π i`. -/
 lemma exists_monic_rat_poly_aeval_Ipi_eq_zero

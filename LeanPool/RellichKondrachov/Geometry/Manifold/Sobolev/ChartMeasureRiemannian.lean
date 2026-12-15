@@ -3,11 +3,11 @@ Copyright (c) 2026 Adam Benenson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam Benenson
 -/
+module
 
-import LeanPool.RellichKondrachov.Geometry.Manifold.Riemannian.VolumeMeasure
-import LeanPool.RellichKondrachov.Geometry.Manifold.Sobolev.ChartDataRiemannian
-import LeanPool.RellichKondrachov.Geometry.Manifold.Sobolev.ChartMeasure
-import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import LeanPool.RellichKondrachov.Geometry.Manifold.Riemannian.VolumeMeasure
+public import LeanPool.RellichKondrachov.Geometry.Manifold.Sobolev.ChartDataRiemannian
+public import LeanPool.RellichKondrachov.Geometry.Manifold.Sobolev.ChartMeasure
 
 /-!
 # `RellichKondrachov.Geometry.Manifold.Sobolev.ChartMeasureRiemannian`
@@ -26,6 +26,8 @@ measure on the chart target, restricted to suitable neighborhoods.
   on the chart ball, the pushforward of `riemannianVolumeMeasure` is dominated by `μH[dim]` on `E`
   with an explicit constant.
 -/
+
+@[expose] public section
 
 namespace RellichKondrachov
 namespace Geometry
@@ -197,7 +199,7 @@ lemma chartMeasure_restrict_le_hausdorff (i : dR.d.ι) :
           ((dR.C i : ℝ≥0∞) ^ (Module.finrank ℝ E : ℝ)) * μE (t ∩ S) := by
       simpa [hμM, μE] using hleHaus
     -- Convert the inequality to the restricted-measure form.
-    simpa [Measure.restrict_apply, ht_meas, Measure.smul_apply, hChart] using hle'
+    simpa [Measure.restrict_apply, ht_meas, smul_apply, hChart] using hle'
   -- Conclude for `A` via monotonicity and `toMeasurable`.
   have hright_A :
       ((dR.C i : ℝ≥0∞) ^ (Module.finrank ℝ E : ℝ)) • (μE.restrict S) t =
@@ -356,7 +358,7 @@ lemma hausdorff_restrict_le_chartMeasure (i : dR.d.ι) :
   have hmain_t :
       (μE.restrict S) t ≤ ((dR.Cfwd i : ℝ≥0∞) ^ (Module.finrank ℝ E : ℝ)) • (chartMeasure.restrict
         S) t := by
-    simpa [Measure.restrict_apply, ht_meas, Measure.smul_apply, hS_meas, hle'] using hle'
+    simpa [Measure.restrict_apply, ht_meas, smul_apply, hS_meas, hle'] using hle'
   have hright_A :
       ((dR.Cfwd i : ℝ≥0∞) ^ (Module.finrank ℝ E : ℝ)) • (chartMeasure.restrict S) t =
         ((dR.Cfwd i : ℝ≥0∞) ^ (Module.finrank ℝ E : ℝ)) • (chartMeasure.restrict S) A := by

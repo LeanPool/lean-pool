@@ -1,0 +1,56 @@
+slug: gieseking
+title: Clausen, dilogarithm and Mahler measure identities for Gieseking's constant
+summary: >-
+  Develops the Clausen sine series, the principal-branch dilogarithm, and the Lobachevsky log-sine integral. It identifies the Clausen value at pi/3 with the mod-three character series defining Gieseking's constant and proves Smyth's logarithmic Mahler measure formula for 1+x+y on the two-torus. The library includes boundary agreement between series and integral, dilogarithm differentiation, and a rapidly convergent series for G.
+branch: special functions and number theory
+entry_module: LeanPool.Gieseking
+authors:
+- Guilherme Ferreira da Silva
+- Claude (AI)
+source:
+  title: Gieseking's constant in Lean 4
+  url: https://github.com/Guilhermefds/gieseking-lean/tree/8ff2144a595f66473f6fc57fd717cc89739a4016
+  doi: 10.1017/S0004972700006894
+  github_repo: Guilhermefds/gieseking-lean
+  commit: 8ff2144a595f66473f6fc57fd717cc89739a4016
+  announcement_url: https://github.com/LeanPool/lean-pool/issues/1209#issuecomment-7632157745
+  announcement_date: '2026-12-11T19:29:10Z'
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Guilherme Ferreira da Silva directed Claude to write the imported Lean code and proofs.
+main_declarations:
+- BibliotecaDoG.G_e_Clausen
+- LiDoisFora.F_e_Li2_no_disco_fechado
+- IntegralDaCorda.Clausen_integral
+- MahlerNoToro.smyth_no_toro
+main_results:
+- declaration: BibliotecaDoG.G_e_Clausen
+  informal: >-
+    Clausen at pi/3 equals the Gieseking constant defined by the mod-three character series.
+  source_ref: >-
+    G_e_Clausen in upstream Clausen.lean, Calegari–Dimitrov–Tang (arXiv:2408.15403),
+    Introduction, for the L-value identity, and DLMF 25.12.7 for the Clausen series.
+- declaration: LiDoisFora.F_e_Li2_no_disco_fechado
+  informal: >-
+    Tau Ceti’s principal polylogarithm of weight two equals the power series on the closed unit disk away from one.
+  source_ref: >-
+    F_e_Li2_no_disco_fechado in upstream LiDoisFora.lean. See Maximon (2003), equations (2.2) and (3.1) and the sentence introducing (3.1).
+- declaration: IntegralDaCorda.Clausen_integral
+  informal: >-
+    For angles in [0, 2pi], the Clausen sine series equals the log-sine integral.
+  source_ref: >-
+    Clausen_integral in upstream IntegralDaCorda.lean, and DLMF 25.12.9.
+- declaration: MahlerNoToro.smyth_no_toro
+  informal: >-
+    The normalized logarithmic Mahler measure of 1+x+y on the two-torus equals G/pi.
+  source_ref: >-
+    smyth_no_toro in upstream MahlerNoToro.lean, and Smyth (1981), Example 5.
+tags:
+- special-functions
+- dilogarithm
+- mahler-measure
+msc:
+- 33E20
+- 11R06

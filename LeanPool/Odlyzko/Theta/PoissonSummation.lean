@@ -6,12 +6,10 @@ Authors: The FLT Project
 module
 
 public import Mathlib.Algebra.Module.ZLattice.Covolume
-public import Mathlib.Algebra.Module.ZLattice.Summable
 public import Mathlib.Analysis.Fourier.AddCircleMulti
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.Algebra.Module.ZLattice.Summable
+import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
 /-! TODO: Add doc-string. -/
 
@@ -325,7 +323,7 @@ theorem summable_latticeGaussian [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   have hclosed : IsClosed (L : Set E) :=
     by
       change IsClosed (L.toAddSubgroup : Set E)
-      exact AddSubgroup.isClosed_of_discrete
+      exact AddSubgroup.isClosed_of_discreteTopology
   have htend :
       Tendsto (norm ∘ ((↑) : L → E)) cofinite atTop :=
     tendsto_norm_comp_cofinite_atTop_of_isClosedEmbedding
@@ -1056,7 +1054,7 @@ theorem addHaar_ofZLatticeBasis_eq_inv_covolume_smul_volume
       (Real.toNNReal (ZLattice.covolume L))⁻¹ • volume := by
   classical
   rw [Basis.addHaar_eq_iff]
-  rw [Measure.smul_apply,
+  rw [smul_apply,
     volume_parallelepiped_ofZLatticeBasis L b]
   have hc : Real.toNNReal (ZLattice.covolume L) ≠ 0 := by
     rw [ne_eq, Real.toNNReal_eq_zero]

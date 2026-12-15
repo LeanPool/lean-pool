@@ -3,14 +3,20 @@ Copyright (c) 2026 Wondermonger-daydreaming. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wondermonger-daydreaming
 -/
+module
 
-import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.Algebra.Group.End
+import Mathlib.Data.Finset.Attr
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
   Group-theoretic helpers used with rotation normalization.
 
   The `finRotate` arithmetic lemmas live in `SemicircleCheck.FinRotateLemmas`.
 -/
+
+@[expose] public section
 
 open Equiv Equiv.Perm
 
@@ -35,7 +41,7 @@ lemma involution_reverse (hsq : π ^ 2 = 1) (hadj : π i = γi) :
     π γi = i := by
   have h2 : π * π = 1 := by rwa [← sq]
   have h3 : π (π i) = i := by
-    change (π * π) i = i; simp [h2]
+    change (π * π) i = i; simp only [h2, coe_one, id_eq]
   rwa [hadj] at h3
 
 /-- Conjugation sends a to b when ρ, π, and the adjacency align.

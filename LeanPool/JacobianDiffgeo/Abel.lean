@@ -3,18 +3,22 @@ Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rado Kirov
 -/
+module
 
-import LeanPool.JacobianDiffgeo.Abel.Loops
-import LeanPool.JacobianDiffgeo.Abel.WeakToMero
-import LeanPool.JacobianDiffgeo.Abel.DolbeaultBridge
-import LeanPool.JacobianDiffgeo.Abel.AreaPairing
-import LeanPool.JacobianDiffgeo.Abel.SerreFunctional
-import LeanPool.JacobianDiffgeo.Abel.ChartSupported
-import LeanPool.JacobianDiffgeo.Abel.LogPiece
-import LeanPool.JacobianDiffgeo.Abel.LinkData
-import LeanPool.JacobianDiffgeo.Abel.Sufficiency
-import LeanPool.JacobianDiffgeo.Abel.UpgradeDischarge
-import LeanPool.JacobianDiffgeo.Abel.OfCurveInj
+public import LeanPool.JacobianDiffgeo.Abel.Loops
+public import LeanPool.JacobianDiffgeo.Abel.WeakToMero
+public import LeanPool.JacobianDiffgeo.Abel.DolbeaultBridge
+public import LeanPool.JacobianDiffgeo.Abel.AreaPairing
+public import LeanPool.JacobianDiffgeo.Abel.SerreFunctional
+public import LeanPool.JacobianDiffgeo.Abel.ChartSupported
+public import LeanPool.JacobianDiffgeo.Abel.LogPiece
+public import LeanPool.JacobianDiffgeo.Abel.LinkData
+public import LeanPool.JacobianDiffgeo.Abel.Sufficiency
+public import LeanPool.JacobianDiffgeo.Abel.UpgradeDischarge
+public import LeanPool.JacobianDiffgeo.Abel.OfCurveInj
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # abel-theorem: Abel's theorem (Forster 20.7, dissection-free), `ofCurve_inj`
@@ -132,7 +136,7 @@ every breakpoint, including the case where the path revisits its own basepoint).
 
 * **`OfCurveInj.lean`** (§4.4 D4): `Jacobian.ofCurve_inj'` (gated on
   `[DiscreteTopology (RS.periodSubgroup X)]`, Forster 21.4(i) exactly — proved via the frozen
-  ordering-resolution bridge `AddSubgroup.isClosed_of_discrete` + `AddSubgroup.
+  ordering-resolution bridge `AddSubgroup.isClosed_of_discreteTopology` + `AddSubgroup.
   topologicalClosure_minimal`/`le_topologicalClosure`, spike-verified in the design §9 — AND on
   the explicit hypothesis `RS.Abel.WeakSolutionUpgrade X`) and `Jacobian.ofCurve_inj` (same two
   gates — see the file's own docstring for why the design's literal UNGATED final shape cannot be
@@ -151,7 +155,7 @@ every breakpoint, including the case where the path revisits its own basepoint).
    register **both** `instance : DiscreteTopology (RS.periodSubgroup X)` (feeds `ofCurve_inj'`
    directly) and `instance : DiscreteTopology (RS.periodSubgroup X).topologicalClosure` (feeds
    `jacobian-construction`'s existing gates) — both are cheap corollaries of the same
-   discreteness proof via `AddSubgroup.isClosed_of_discrete` (§4.4/§9 of the design).
+   discreteness proof via `AddSubgroup.isClosed_of_discreteTopology` (§4.4/§9 of the design).
 3. **Final assembly discharge shape**: once (1) `RS.Abel.WeakSolutionUpgrade`/
    `WeakSolutionUpgradeFinset` are proved (design steps 5+7 — `serre-duality-tails`'s own external
    blocker has already cleared, see `DolbeaultBridge.lean`) and (2) the
@@ -170,3 +174,5 @@ every breakpoint, including the case where the path revisits its own basepoint).
          ∀ z, (∀ i, z ≠ a i) → (∀ i, z ≠ x i) → F.ord z = 0
    ```
 -/
+
+@[expose] public section

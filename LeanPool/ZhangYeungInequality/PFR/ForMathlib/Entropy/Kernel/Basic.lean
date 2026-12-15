@@ -6,9 +6,12 @@ Authors: PFR contributors
 
 module
 
-public import Mathlib.MeasureTheory.Integral.Prod
 public import LeanPool.ZhangYeungInequality.PFR.ForMathlib.Entropy.Measure
 public import LeanPool.ZhangYeungInequality.PFR.Mathlib.Probability.Kernel.Disintegration
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+import LeanPool.ZhangYeungInequality.PFR.Mathlib.MeasureTheory.Measure.Real
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Entropy of a kernel with respect to a measure
@@ -205,7 +208,6 @@ lemma entropy_comap_equiv [MeasurableSingletonClass T]
   rw [entropy_comap]
   · exact f.measurableEmbedding
   · rw [← MeasurableEquiv.coe_toEquiv, Equiv.range_eq_univ]
-    exact Filter.EventuallyEq.rfl
   · exact FiniteSupport.comap_equiv f
 
 lemma entropy_comap_swap [MeasurableSingletonClass T]

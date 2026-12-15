@@ -3,10 +3,12 @@ Copyright (c) 2026 Math Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Math Inc
 -/
+module
+
+public import LeanPool.Erdos1196.Basic
 import LeanPool.Erdos1196.Main
-import Mathlib.Algebra.GCDMonoid.Nat
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.NumberTheory.Chebyshev
 
 /-!
 # The formal-conjectures statement of Erdős Problem 1196
@@ -21,6 +23,8 @@ definition, but omit the repository-specific metadata attribute and `answer(...)
 * `Erdos1196.erdos_1196`
 -/
 
+@[expose] public section
+
 open Filter
 open scoped Asymptotics BigOperators
 
@@ -29,7 +33,7 @@ namespace Erdos1196
 /-- Exact local copy of the primitive-set predicate used in the official
 `formal-conjectures` statement of Erdős Problem `#1196`. -/
 def IsPrimitive {M : Type*} [CommMonoid M] (A : Set M) : Prop :=
-  ∀ᵉ (x ∈ A) (y ∈ A), x ∣ y → Associated x y
+  ∀ x ∈ A, ∀ y ∈ A, x ∣ y → Associated x y
 
 private lemma log_pos_nat {n : ℕ} (hn : 2 ≤ n) : 0 < Real.log (n : ℝ) :=
   Real.log_pos (by exact_mod_cast (lt_of_lt_of_le (by decide : 1 < 2) hn))

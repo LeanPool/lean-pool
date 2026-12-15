@@ -3,13 +3,14 @@ Copyright (c) 2026 Ricky Cipollini. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ricky Cipollini
 -/
-import LeanPool.Erdos865.Defs
+module
+
+public import LeanPool.Erdos865.Defs
+public import Mathlib.Data.ZMod.Defs
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombinationPrime
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The four sets `T₁,…,T₄` and their pairwise intersections
@@ -18,6 +19,8 @@ Supporting material for the folded additive lemma: the images `T₁,…,T₄` of
 `ZMod m`, their cardinalities, and the pairwise-intersection bounds culminating in the
 four-set union bound `case2_bound`.
 -/
+
+@[expose] public section
 
 open Finset
 
@@ -100,8 +103,9 @@ theorem card_T1 {m : ℕ} {B : Finset ℕ} (hB : FoldedOK m B) : (T1 m B).card =
   exact Finset.card_image_of_injOn (cast_injOn hB)
 
 theorem card_T2 {m : ℕ} {B : Finset ℕ} (hB : FoldedOK m B) : (T2 m B).card = B.card := by
-  apply Finset.card_image_of_injOn;
-  intro x hx y hy; have := cast_injOn hB; aesop;
+  apply Finset.card_image_of_injOn
+  intro x hx y hy hxy
+  exact cast_injOn hB hx hy (neg_injective hxy)
 
 theorem card_T3 {m : ℕ} {B : Finset ℕ} (hB : FoldedOK m B) {α : ℕ} (hα : α ∈ B) :
     (T3 m B α).card = B.card - 1 := by
@@ -205,7 +209,7 @@ theorem inter_T1_T3_le {m : ℕ} {B : Finset ℕ} (hB : FoldedOK m B) {α : ℕ}
     unfold T3 at hx; aesop;
   have h_mod : (b + α) % m = c % m := by
     simp_all +decide only [not_le, mem_inter, ne_eq, ← ZMod.natCast_eq_natCast_iff', Nat.cast_add];
-    linear_combination' -hb_eq;
+    linear_combination -hb_eq;
   have := hB.2 b hb α hα; simp_all +decide only [not_le, mem_inter, ne_eq] ;
   exact this ( by aesop ) |>.2
     ( by simpa [ Nat.mod_eq_of_lt ( show c < m from hB.1 c hc |>.2 ) ] using hc )
@@ -223,7 +227,7 @@ theorem inter_T2_T3_le {m : ℕ} {B : Finset ℕ} (hB : FoldedOK m B) {α : ℕ}
       grind +locals
     have h_eq : (u + b : ℕ) % m = α % m := by
       simp_all +decide only [mem_inter, ← ZMod.natCast_eq_natCast_iff', Nat.cast_add];
-      linear_combination' hu
+      linear_combination hu
     have h_eq' : (u + b : ℕ) = α ∨ (u + b : ℕ) = α + m := by
       have h_eq' : (u + b : ℕ) < 2 * m := by
         linarith [ hB.1 u huB, hB.1 b hbB ];

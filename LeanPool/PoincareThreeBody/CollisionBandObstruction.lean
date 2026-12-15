@@ -3,7 +3,11 @@ Copyright (c) 2026 Gershon Bialer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gershon Bialer
 -/
+module
 
+public import LeanPool.PoincareThreeBody.PoincareSet
+public import LeanPool.PoincareThreeBody.ResonantCollisionBoundary
+import LeanPool.PoincareThreeBody.DenseResonantObstruction
 import LeanPool.PoincareThreeBody.ResonantAverageSeparation
 
 /-!
@@ -12,6 +16,8 @@ import LeanPool.PoincareThreeBody.ResonantAverageSeparation
 Fiberwise density in eccentricity propagates each collision-band resonant obstruction from the
 nondegenerate eccentricities to every admissible eccentricity at that resonance.
 -/
+
+@[expose] public section
 
 namespace LeanPool.PoincareThreeBody
 
@@ -28,7 +34,9 @@ def resonantCollisionBandActions (eccentricity : ℝ) :
 
 theorem resonantCollisionBandActions_dense (eccentricity : ℝ) :
     Dense (resonantCollisionBandActions eccentricity) := by
-  apply Subtype.dense_iff.mpr
+  refine (Subtype.dense_iff
+    (s := {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.1.1 ^ 2})
+    (t := resonantCollisionBandActions eccentricity)).mpr ?_
   intro action haction
   have hopen : IsOpen
       {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.1.1 ^ 2} :=

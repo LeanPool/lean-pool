@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Persistent failure of quartic sum-of-squares exactness
+  description: Constructs explicit rational cubics in fourteen real variables whose
+    Euclidean quartic regularizations have a strict ordinary sum-of-squares gap for
+    every positive regularization, quadratic, and cubic parameter. A companion construction
+    has a unique global minimizer and a positive-definite Hessian there. Exact moment
+    certificates and a general SOS degree bridge certify the gap for arbitrary finite
+    sums of squares of real polynomials.
+  authors:
+  - JD Jones
+  license: MIT
+classification:
+  msc2020:
+  - 90C22
+  - 90C26
+  - 14P10
+sources:
+- title: Persistent SOS failure with an explicit unique global minimizer
+  id: https://github.com/JD-Jones-ASES/persistent-sos
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: JD-Jones-ASES/persistent-sos
+  id: https://github.com/JD-Jones-ASES/persistent-sos
+  relationship: adapts
+  note: 'Source revision recorded on import: d432ff9a67594cc0fa7a7af1913320b46d2a86db.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PersistentSOS.persistent_failure
+  - declaration: PersistentSOS.unique_persistent_failure
+  - declaration: PersistentSOS.quantitative_sos_gap
+  - declaration: PersistentSOS.sphere_moment_gap
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

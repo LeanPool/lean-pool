@@ -3,10 +3,12 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.HeckeRIngs.GL2.Basic
-import LeanPool.LeanModularForms.HeckeRIngs.GLn.TransposeAntiInvolution
-import Mathlib.NumberTheory.ModularForms.Basic
+public import LeanPool.LeanModularForms.HeckeRIngs.GLn.TransposeAntiInvolution
+public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Hecke Operators on Modular Forms
@@ -34,6 +36,8 @@ anti-involution preserving `Γ` and fixing every double coset (`GL_pair_onHeckeC
 
 * Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §3.4, Prop 3.30
 -/
+
+@[expose] public section
 
 open Matrix Matrix.SpecialLinearGroup Subgroup.Commensurable Pointwise
 open HeckeRing DoubleCoset HeckeRing.GLn
@@ -133,7 +137,8 @@ lemma heckeSlash_smul (k : ℤ) (D : HeckeCoset (GLPair 2)) (c : ℂ) (f : ℍ �
   change ((c • f) ∣[k] glMap _) _ = (c • (f ∣[k] glMap _)) _
   have hA : 0 < (glMap (tRep D i)).det.val :=
     cosetRep_delta_transpose_det_pos ⟨i.out, SetLike.coe_mem _⟩ (HeckeCoset.rep D)
-  rw [ModularForm.smul_slash]; simp [sigma_eq_refl_of_pos_det hA]
+  rw [ModularForm.smul_slash]; simp only [sigma_eq_refl_of_pos_det hA,
+    ContinuousAlgEquiv.refl_apply, Pi.smul_apply, smul_eq_mul]
 
 section SlashInvariance
 
@@ -173,7 +178,8 @@ private lemma leftMulQuot_injective (D : HeckeCoset (GLPair 2)) (σ : (GLPair 2)
       (HeckeCoset.rep D : GL _ ℚ) ∈ (GLPair 2).H := by
     have := h_K
     rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ConjAct.smul_def] at this
-    simp_all
+    simp_all only [Subgroup.coe_mul, InvMemClass.coe_inv, _root_.mul_inv_rev,
+      mul_inv_mul_mul_cancel, ConjAct.ofConjAct_inv, ConjAct.ofConjAct_toConjAct, inv_inv]
   exact decompQuot_coset_diff (GLPair 2) (HeckeCoset.rep D) i₁ i₂ hne
     (leftCoset_eq_of_not_disjoint (GLPair 2).H _ _ (by
       rw [Set.not_disjoint_iff]
@@ -197,7 +203,7 @@ private lemma heckeSlash_slash (k : ℤ) (D : HeckeCoset (GLPair 2)) (f : ℍ �
     (g : GL (Fin 2) ℚ) : (heckeSlash k D f) ∣[k] g =
     ∑ i : decompQuot (GLPair 2) (HeckeCoset.rep D), (f ∣[k] tRep D i) ∣[k] g := by
   simp only [heckeSlash]
-  simp_all
+  simp_all only [SlashAction.sum_slash]
 
 /-- Left multiplication by a transposed H-element preserves the slash action
     under Γ-invariance: `f ∣[k] (hᵀ * g) = f ∣[k] g` when `h ∈ H`. -/
@@ -224,7 +230,7 @@ private lemma h_coset_mem_H (D : HeckeCoset (GLPair 2))
   rw [Subgroup.mem_subgroupOf] at h_K
   rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ConjAct.smul_def] at h_K
   simp only [ConjAct.ofConjAct_toConjAct, map_inv, inv_inv] at h_K
-  exact (GLPair 2).H.mul_mem (by convert h_K using 1; push_cast; rfl) hh₂
+  exact (GLPair 2).H.mul_mem (by convert h_K using 1) hh₂
 
 /-- The transpose round-trip: `(h₁ * δ * h₂)ᵀ = h_cosetᵀ * (q.out * δ)ᵀ`
     where `h_coset = δ⁻¹ * (q.out⁻¹ * h₁) * δ * h₂`. -/

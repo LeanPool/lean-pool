@@ -3,13 +3,19 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
+module
 
-import LeanPool.IsoGraph.Canon.Algorithm
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Push
+public import LeanPool.IsoGraph.Canon.Algorithm
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Order.Interval.Finset.Nat
 import LeanPool.IsoGraph.ForMathlib.Array
 import LeanPool.IsoGraph.ForMathlib.Bits
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Equivariance of the pieces of the canonical labelling
@@ -43,6 +49,8 @@ Each piece of the search respects `≈`:
   (`certOf_of_partEquiv`, via `certOf_relabel`), with `discrete_of_targetCell_none` supplying
   the discreteness at the leaves.
 -/
+
+@[expose] public section
 
 namespace IsoGraph
 namespace Canon
@@ -4362,7 +4370,7 @@ theorem leafUpdate_best (G : Graph) (path : Array Nat) (invPath : Array UInt64)
   all_goals (try exact Or.inr rfl)
   all_goals (try exact Or.inl rfl)
   all_goals (try exact Or.inl (addAuto_best _ _))
-  all_goals (try exact Or.inl ((addAuto_best _ _).trans (addAuto_best _ _)))
+  exact Or.inl ((addAuto_best _ _).trans (addAuto_best _ _))
 
 /-- Same for the first leaf, which is only ever set once. -/
 theorem leafUpdate_first (G : Graph) (path : Array Nat) (invPath : Array UInt64)
@@ -4377,7 +4385,7 @@ theorem leafUpdate_first (G : Graph) (path : Array Nat) (invPath : Array UInt64)
   all_goals (try exact Or.inl rfl)
   all_goals (try exact Or.inl (addAuto_first _ _))
   all_goals (try exact Or.inl ((addAuto_first _ _).trans (addAuto_first _ _)))
-  all_goals (try exact Or.inr (addAuto_first _ _))
+  exact Or.inr (addAuto_first _ _)
 
 /-! ## The search only ever stores honest leaves
 

@@ -3,13 +3,16 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
 /-!
 # LeanPool.SardMoreira.MeasureComap
 -/
+
+@[expose] public section
 
 open scoped ENNReal NNReal Set.Notation Pointwise
 open MeasureTheory Filter Set Function Metric Topology
@@ -23,8 +26,8 @@ theorem _root_.MeasureTheory.nullMeasurableSet_sum {ι α : Type*} {_ : Measurab
   use ⋂ i, toMeasurable (μ i) s, by measurability
   apply Measure.ae_sum_iff.mpr
   intro i
-  refine (subset_iInter fun i ↦ subset_toMeasurable (μ i) s).eventuallyLE.antisymm ?_
-  exact (iInter_subset _ i).eventuallyLE.trans (h i).toMeasurable_ae_eq.le
+  refine (subset_iInter fun i ↦ subset_toMeasurable (μ i) s).eventuallySubset.antisymm ?_
+  exact (iInter_subset _ i).eventuallySubset.trans (h i).toMeasurable_ae_eq.subset
 
 instance {α β : Type*} {_ : MeasurableSpace α} {_ : MeasurableSpace β} (μ : Measure β) (f : α → β)
     [IsFiniteMeasure μ] : IsFiniteMeasure (μ.comap f) where

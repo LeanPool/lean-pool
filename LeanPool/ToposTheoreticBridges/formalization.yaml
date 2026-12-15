@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Topos-theoretic bridges for presheaf topoi
+  description: Morita equivalence of small categories, defined as equivalence of their
+    presheaf topoi, is characterised by equivalence of Karoubi envelopes, through
+    the retracts of representable presheaves. The presheaf topos of a small category
+    is Boolean exactly when the category is a groupoid, and De Morgan exactly when
+    it satisfies the right Ore condition; both properties are invariant under Morita
+    equivalence. An equivalence of the sheaf topoi of two small sites gives an order
+    isomorphism between the Grothendieck topologies finer than the two given ones,
+    matching their sheaf conditions. The subtopoi of a sheaf topos correspond to the
+    finer topologies, and the essential points of a presheaf topos form a category
+    equivalent to the opposite of the Karoubi envelope. For geometric theories, the
+    categorical semantics in sheaf topoi is developed; every geometric theory has
+    a classifying site, unique up to equivalence of topoi, on which every subobject
+    of a power of the generic model is definable; the quotients of a theory correspond
+    to the topologies finer than its classifying one, and the quotients of Morita-equivalent
+    theories correspond. Geometric formulas translate into the infinitary logic of
+    Tau Ceti with the same satisfaction, and the existence half of Diaconescu's theorem
+    is proved, extending every internally flat continuous functor from a site to a
+    sheaf topos to the inverse image of a geometric morphism; as an application, G-sets
+    classify G-torsors, whose theories are Morita equivalent exactly for isomorphic
+    groups. These are instances of O. Caramello's topos-theoretic bridges, an invariant
+    of a topos read on two of its presentations.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 18F10
+  - 18B25
+  - 18E50
+  - 03G30
+sources:
+- title: The unification of Mathematics via Topos Theory (O. Caramello)
+  id: https://arxiv.org/abs/1006.3930
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ToposTheoreticBridges.moritaEquivalentCat_iff_karoubi
+  - declaration: LeanPool.ToposTheoreticBridges.isBooleanTopos_presheaf_iff_isGroupoid
+  - declaration: LeanPool.ToposTheoreticBridges.isDeMorganTopos_presheaf_iff_rightOreCondition
+  - declaration: LeanPool.ToposTheoreticBridges.exists_orderIso_ici_of_sheafEquiv
+  - declaration: LeanPool.ToposTheoreticBridges.subtoposOrderIso
+  - declaration: LeanPool.ToposTheoreticBridges.essentialPointEquivKaroubiOp
+  - declaration: LeanPool.ClassifyingTopoi.IsClassifyingSite.exists_equivalence
+  - declaration: LeanPool.ClassifyingTopoi.exists_isClassifyingSite
+  - declaration: LeanPool.ClassifyingTopoi.IsClassifyingSite.exists_quotient_topology
+  - declaration: LeanPool.ClassifyingTopoi.IsClassifyingSite.exists_quotient_theory
+  - declaration: LeanPool.ClassifyingTopoi.MoritaEquivalent.exists_orderIso_quotients
+  - declaration: LeanPool.ClassifyingTopoi.GeometricFormula.realize_toInf
+  - declaration: LeanPool.ClassifyingTopoi.exists_leftAdjoint_of_isLocallyFiltering
+  - declaration: LeanPool.ClassifyingTopoi.isClassifyingSite_genericTorsor
+  - declaration: LeanPool.ToposTheoreticBridges.isGroupoid_iff_of_moritaEquivalentCat
+  - declaration: LeanPool.ToposTheoreticBridges.rightOreCondition_iff_of_moritaEquivalentCat
+  - declaration: LeanPool.ClassifyingTopoi.CatStructure.IsModel.map
+  - declaration: LeanPool.ClassifyingTopoi.IsClassifyingSite.exists_orderEmbedding_quotients_ici
+  - declaration: LeanPool.ClassifyingTopoi.IsClassifyingSite.exists_interp_eq_of_subobject
+  - declaration: LeanPool.ClassifyingTopoi.isOfPresheafType_of_isHorn
+  - declaration: LeanPool.ClassifyingTopoi.isClassifyingSite_genericObject
+  - declaration: LeanPool.ClassifyingTopoi.GeometricTheory.Provable.sound
+  - declaration: LeanPool.ClassifyingTopoi.GeometricTheory.isSetModel_iff_toInf
+  - declaration: LeanPool.ClassifyingTopoi.exists_leftAdjoint_of_flat
+  - declaration: LeanPool.ClassifyingTopoi.exists_leftAdjoint_of_preservesFiniteLimits
+  - declaration: LeanPool.ClassifyingTopoi.moritaEquivalent_torsorTheory_iff
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

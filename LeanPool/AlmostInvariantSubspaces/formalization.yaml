@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Almost invariant subspaces and quantitative Kazhdan–Polishchuk bounds
+  description: A family of subspaces with uniformly bounded pairwise quotient dimensions
+    admits an invariant subspace formed as a finite sum of finite intersections. The
+    development sharpens the quantitative bounds and extends the construction to submodule
+    lattices using module length.
+  authors:
+  - Jack Ryan
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 15A03
+  - 06C05
+sources:
+- title: Almost invariant subspaces and operators
+  id: https://arxiv.org/abs/2107.08085
+  relationship: formalizes
+  authors:
+  - David Kazhdan
+  - Alexander Polishchuk
+related_formalizations:
+- name: jackryan225/almost-invariant-subspaces
+  id: https://github.com/jackryan225/almost-invariant-subspaces
+  relationship: adapts
+  note: 'Source revision recorded on import: d199b316dbcd1a78043a7b43902028084a50d38e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KPFullFinal.kp_family_finite_form_sharp
+  - declaration: KPFullFinal.kp_family_canonical
+  - declaration: KPFullFinal.kp_family_finite_form_lattice
+  - declaration: AlmostInvariant.question_negative_complex
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

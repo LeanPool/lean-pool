@@ -3,17 +3,24 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
-import LeanPool.Monlib4.LinearAlgebra.Ips.Nontracial
-import LeanPool.Monlib4.LinearAlgebra.DirectSumFromTo
-import LeanPool.Monlib4.LinearAlgebra.PiDirectSum
-import LeanPool.Monlib4.LinearAlgebra.Coalgebra.FiniteDimensional
+module
+
+public import LeanPool.Monlib4.LinearAlgebra.PiDirectSum
+public import LeanPool.Monlib4.LinearAlgebra.Ips.MatIps
+public import LeanPool.Monlib4.LinearAlgebra.KroneckerToTensor
+public import LeanPool.Monlib4.LinearAlgebra.Nacgor
+import LeanPool.Monlib4.LinearAlgebra.MulPrimePrime
+import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
+import LeanPool.Monlib4.Preq.Dite
+import LeanPool.Monlib4.Preq.Ites
 
 /-!
  # Frobenius equations
 
  This file contains the proof of the Frobenius equations.
 -/
+
+@[expose] public section
 
 
 variable {n p : Type _} [Fintype n] [Fintype p] [DecidableEq n] [DecidableEq p]
@@ -199,7 +206,7 @@ theorem Matrix.kroneckerToTensorProduct_comp_toKronecker :
       1 := by
   rw [TensorProduct.ext_iff']
   intro x y
-  simp_rw [LinearMap.comp_apply, TensorProduct.toKronecker_to_tensorProduct, Module.End.one_apply]
+  simp_rw [LinearMap.comp_apply, TensorProduct.toKronecker_to_tensorProduct, one_apply_eq_self]
 
 local notation "ℍ" => Matrix n n ℂ
 
@@ -266,7 +273,7 @@ theorem LinearMap.pi_mul'_apply_includeBlock' {i j : k} :
   simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.mul'_apply,
     includeBlock_apply, Pi.mul_apply, dite_hMul, hMul_dite, MulZeroClass.mul_zero,
     MulZeroClass.zero_mul, ite_apply_lm, LinearMap.zero_apply, ite_apply, Pi.zero_apply,
-    Module.End.one_apply]
+    one_apply_eq_self]
   by_cases h : j = a
   · simp_rw [matrixDirectSumFromTo, directSumFromTo, LinearMap.comp_apply]
     simp [Pi.single, Function.update, h]

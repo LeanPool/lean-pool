@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Geodesics with a common direction in the planar corner growth model
+  description: Classifies face-directed semi-infinite geodesics in directed last-passage
+    percolation with i.i.d. site weights through the two extreme Busemann cocycles.
+    For atomless weights, one shift-invariant event works for all roots and faces.
+    For each root, every semi-infinite geodesic directed into an interior face is
+    the leftmost or rightmost geodesic into that face. The two can coincide.
+    The supporting development constructs the direction-indexed Busemann process
+    and proves existence, uniqueness, and differentiability of the shape function.
+  authors:
+  - Christopher Janjigian
+  - Firas Rassoul-Agha
+  - Timo Seppäläinen
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60K35
+  - 60K37
+  - 82B43
+  - 82D60
+sources:
+- title: Geodesics with a common direction in the planar corner growth model
+  relationship: formalizes
+  id: https://arxiv.org/abs/2612.13572
+related_formalizations:
+- name: cjanjigi/LPP
+  id: https://github.com/cjanjigi/LPP
+  relationship: adapts
+  note: 'Source revision recorded on import: c7414d7e3ae6bd5e07ed91727f11de3123630278.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LPP.NoThreeGeodesics.all_directed_geodesics_are_busemann
+  - declaration: LPP.NoThreeGeodesics.exists_multiplicity_event
+  - declaration: LPP.NoThreeGeodesics.at_most_two_geodesics_in_each_direction
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

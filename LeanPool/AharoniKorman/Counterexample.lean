@@ -3,16 +3,22 @@ Copyright (c) 2026 Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bhavik Mehta
 -/
+module
 
+public import Mathlib.Order.Setoid.Partition
+
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Algebra.Order.Ring.Unbundled.Rat
+public import Mathlib.Data.Nat.Cast.Order.Ring
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Order.WellFoundedSet
+import LeanPool.AharoniKorman.ForMathlib.Misc
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Algebra.Order.Star.Basic
-import Mathlib.Data.Countable.Basic
-import Mathlib.Data.Setoid.Partition
+import Mathlib.Basic.Countable.Basic
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Interval.Set.Infinite
-
-import LeanPool.AharoniKorman.ForMathlib.Misc
 
 /-!
 # Disproof of the Aharoni–Korman conjecture
@@ -70,6 +76,8 @@ aim of reaching a contradiction (as then, no such partition can exist). We may f
 * But as `f` maps each element of `S \ (C ∩ level n)` to `level (n - 1) ∪ level n ∪ level (n + 1)`,
   we have a contradiction (`no_spinalMap`), and therefore show that no spinal map exists.
 -/
+
+@[expose] public section
 
 attribute [aesop 2 simp] Set.subset_def Finset.subset_iff
 
@@ -205,7 +213,7 @@ partial order.
 -/
 def embed (n : ℕ) : ℕ × ℕ ↪o Hollom where
   toFun x := h(x.1, x.2, n)
-  inj' := embed_injective n
+  inj' := private embed_injective n
   map_rel_iff' := by simp
 
 lemma embed_apply (n : ℕ) (x y : ℕ) : embed n (x, y) = h(x, y, n) := rfl
@@ -701,8 +709,11 @@ lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
     rw [card_image_of_injective _ (embed n).injective, card_union_of_disjoint,
       card_chainBetween h₂l.1 h₁l.2, card_chainBetween h₁h.1 h₂h.2]
     · omega
-    · simp [disjoint_left, chainBetween, *]
-      omega
+    · refine disjoint_left.mpr ?_
+      intro a ha hb
+      have ha' := (Finset.mem_Icc.mp (chainBetween_subset ha)).2
+      have hb' := (Finset.mem_Icc.mp (chainBetween_subset hb)).1
+      exact Nat.not_succ_le_self x (hb'.1.trans ha'.1)
   -- It is easy to see that our chain `B` lives entirely within `int`
   have hB : B ⊆ int := by
     refine Finset.image_subset_image ?_

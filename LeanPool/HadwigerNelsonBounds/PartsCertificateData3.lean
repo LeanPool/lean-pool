@@ -3,10 +3,13 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import LeanPool.HadwigerNelsonBounds.PartsCertificate
+public import LeanPool.HadwigerNelsonBounds.PartsCertificate
 
 /-! Generated chunk 3 of the Parts coloring-tree certificate. -/
+
+@[expose] public section
 
 namespace HadwigerNelsonBounds
 
@@ -202,5 +205,20 @@ def partsBaseCertificate30 : PartsCertificate := {
     ],
   ]
 }
+
+theorem partsBaseCertificate2_verifies :
+    partsBaseCertificate2.Verifies := by decide +kernel
+
+theorem partsBaseCertificate11_verifies :
+    partsBaseCertificate11.Verifies := by decide +kernel
+
+theorem partsBaseCertificate15_verifies :
+    partsBaseCertificate15.Verifies := by decide +kernel
+
+theorem partsBaseCertificate24_verifies :
+    partsBaseCertificate24.Verifies := by decide +kernel
+
+theorem partsBaseCertificate30_verifies :
+    partsBaseCertificate30.Verifies := by decide +kernel
 
 end HadwigerNelsonBounds

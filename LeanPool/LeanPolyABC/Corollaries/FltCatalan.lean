@@ -3,19 +3,20 @@ Copyright (c) 2026 Seewoo Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Seewoo Lee
 -/
+module
 
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.Algebra.EuclideanDomain.Defs
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Logic.Lemmas
+public import Mathlib.RingTheory.Coprime.Basic
+public import LeanPool.LeanPolyABC.Lib.Max3
+public import Mathlib.Algebra.Polynomial.Derivative
 import LeanPool.LeanPolyABC.MasonStothers
-import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Data.Sym.Sym2.Init
 
 /-!
 # LeanPool.LeanPolyABC.Corollaries.FltCatalan
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -129,7 +130,8 @@ theorem flt_catalan_deriv
     have hpqr : 0 < p * q * r := Nat.mul_le_mul (Nat.mul_le_mul hp hq) hr
     apply Nat.le_of_mul_le_mul_left _ hpqr
     apply le_trans _ (Nat.mul_le_mul_right _ hineq)
-    convert weighted_average_le_max₃ using 1 <;> first | rfl | ring
+    convert weighted_average_le_max₃ using 1
+    ring
 
 end Polynomial
 
@@ -179,8 +181,8 @@ theorem flt_catalan_aux
   · generalize eq_d : a.natDegree = d
     induction d using Nat.case_strong_induction_on
       generalizing a b c ha hb hc hab heq with
-    | hz => rfl
-    | hi d ih_d =>
+    | zero => rfl
+    | succ d ih_d =>
       have hderiv : derivative a = 0 ∧ derivative b = 0 ∧ derivative c = 0 := by
         apply Polynomial.flt_catalan_deriv hp hq hr hineq _ _ _ ha hb hc _ hu hv hw <;> assumption
       rcases hderiv with ⟨ad, bd, cd⟩
@@ -218,11 +220,11 @@ theorem flt_catalan
   have hbc : IsCoprime b c := by apply rot_coprime heq hab <;> assumption
   have hca : IsCoprime c a := by apply rot_coprime (rot3_add.symm.trans heq) hbc <;> assumption
   refine ⟨?_, ?_, ?_⟩
-  · apply Polynomial.flt_catalan_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ heq <;> try assumption
+  · apply Polynomial.flt_catalan_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ heq <;> assumption
   · rw [rot3_add] at heq hineq; rw [mul3_add] at hineq
-    apply Polynomial.flt_catalan_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ heq <;> try assumption
+    apply Polynomial.flt_catalan_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ heq <;> assumption
   · rw [← rot3_add] at heq hineq; rw [← mul3_add] at hineq
-    apply Polynomial.flt_catalan_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ heq <;> try assumption
+    apply Polynomial.flt_catalan_aux _ _ _ _ _ _ _ _ _ _ _ _ _ _ heq <;> assumption
 
 /- FLT is special case of nonsolvability of Fermat-Catalan equation.
 Take p = q = r = n and u = v = 1, w = -1.

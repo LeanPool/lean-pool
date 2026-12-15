@@ -3,8 +3,9 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.PolygonCellRadial
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Weighted subdivisions of the circle
@@ -14,6 +15,8 @@ which sends the `i`th unit interval to an interval of length equal to the `i`th 
 packages that map as a homeomorphism of intervals and, after identifying endpoints, as a
 homeomorphism of circles.  It is the geometric core of Gallier--Xu P1 edge subdivision.
 -/
+
+@[expose] public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces
 
@@ -54,7 +57,8 @@ theorem sum_take_lt_sum {weights : List ℕ} (h : Positive weights)
       · simp only [List.length_cons, Fin.coe_ofNat_eq_mod, Nat.zero_mod, List.take_zero,
           List.sum_nil, List.sum_cons, add_pos_iff]
         exact Or.inl h.head
-      · simpa [List.take_succ_cons] using Nat.add_lt_add_left (ih h.tail j) w
+      · simpa only [List.length_cons, Fin.val_succ, List.take_succ_cons, List.sum_cons,
+        add_lt_add_iff_left] using Nat.add_lt_add_left (ih h.tail j) w
 
 @[simp]
 theorem stretch_nil (x : ℝ) : stretch [] x = 0 :=
@@ -69,7 +73,7 @@ theorem stretch_zero (weights : List ℕ) : stretch weights 0 = 0 := by
   induction weights with
   | nil => rfl
   | cons w weights _ =>
-      simp [stretch]
+      simp only [stretch, zero_le_one, ↓reduceIte, mul_zero]
 
 @[simp]
 theorem unstretch_zero (weights : List ℕ) : unstretch weights 0 = 0 := by
@@ -435,12 +439,13 @@ theorem intervalHomeomorph_endpointIdent_iff
       intervalHomeomorph weights h y = yimage at hxy
     cases hxy
     have hx :
-        x = (⟨0, by simp⟩ :
+        x = (⟨0, by simp only [zero_add, Set.mem_Icc, Std.le_refl, Nat.cast_nonneg, and_self]⟩ :
           Set.Icc (0 : ℝ) (0 + weights.length)) := by
       apply (intervalHomeomorph weights h).injective
       rw [hximage, intervalHomeomorph_zero]
     have hy :
-        y = (⟨0 + weights.length, by simp⟩ :
+        y = (⟨0 + weights.length, by simp only [zero_add, Set.mem_Icc, Nat.cast_nonneg,
+          Std.le_refl, and_self]⟩ :
           Set.Icc (0 : ℝ) (0 + weights.length)) := by
       apply (intervalHomeomorph weights h).injective
       rw [hyimage, intervalHomeomorph_length]
@@ -555,14 +560,18 @@ theorem circleHomeomorph_exp_of_mem_Ico
     exact_mod_cast (List.length_pos_of_ne_nil hne).ne'
   have hsum : (weights.sum : ℝ) ≠ 0 := by
     exact_mod_cast (List.sum_pos weights h hne).ne'
-  rw [show Circle.exp (2 * Real.pi / weights.length * x) =
-      AddCircle.homeomorphCircle hlength
-        (x : AddCircle (weights.length : ℝ)) by
-    rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]]
-  unfold circleHomeomorph
-  simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
-  rw [addCircleHomeomorph_apply_of_mem_Ico weights h hne x hx]
-  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
+  -- Keep the component homeomorphisms folded when passing to angular coordinates.
+  change (AddCircle.homeomorphCircle hsum)
+    (addCircleHomeomorph weights h hne
+      ((AddCircle.homeomorphCircle hlength).symm
+        (Circle.exp (2 * Real.pi / weights.length * x)))) = _
+  have hsource : (AddCircle.homeomorphCircle hlength).symm
+      (Circle.exp (2 * Real.pi / weights.length * x)) =
+        (x : AddCircle (weights.length : ℝ)) := by
+    apply (AddCircle.homeomorphCircle hlength).symm_apply_eq.mpr
+    rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
+  rw [hsource, addCircleHomeomorph_apply_of_mem_Ico weights h hne x hx,
+    AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
 
 /-- On the `i`th unit interval, stretching is affine with slope equal to the `i`th weight. -/
 theorem stretch_index_add
@@ -588,7 +597,8 @@ theorem stretch_index_add
             omega
           have ht0 : (t : ℝ) = 0 := by
             apply le_antisymm
-            · simpa [Fin.succ, hjval] using hboundary
+            · simpa only [Fin.succ, hjval, zero_add, Nat.cast_one,
+              add_le_iff_nonpos_right] using hboundary
             · exact t.property.1
           rw [stretch, ite_eq_left hboundary]
           simp [List.take_succ_cons, hjval, ht0]
@@ -601,7 +611,10 @@ theorem stretch_index_add
             push_cast
             ring
           rw [harg, ih]
-          simp [List.take_succ_cons]
+          simp only [Nat.cast_list_sum, List.map_take, List.get_eq_getElem, List.length_cons,
+            Fin.val_succ,
+    List.take_succ_cons, List.sum_cons, Nat.cast_add,
+            List.getElem_cons_succ]
           ring
 
 /-- The weighted circle homeomorphism sends a point of side `i` to the boundary coordinate
@@ -659,7 +672,7 @@ theorem circleHomeomorph_exp_index_add'
       have hlength : (weights.length : ℝ) ≠ 0 := by
         exact_mod_cast (List.length_pos_of_ne_nil hne).ne'
       field_simp [hlength]
-      all_goals ring
+      ring
     have htarget :
         Circle.exp
             (2 * Real.pi / weights.sum * (weights.sum : ℝ)) =
@@ -669,7 +682,7 @@ theorem circleHomeomorph_exp_index_add'
       have hsum : (weights.sum : ℝ) ≠ 0 := by
         exact_mod_cast (List.sum_pos weights h hne).ne'
       field_simp [hsum]
-      all_goals ring
+      ring
     have hzero :
         circleHomeomorph weights h hne (Circle.exp 0) =
           Circle.exp 0 := by

@@ -3,14 +3,17 @@ Copyright (c) 2026 Dhruv Gupta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dhruv Gupta
 -/
-import LeanPool.FormalLearningTheory.Criterion.Online
+module
+
+public import LeanPool.FormalLearningTheory.Criterion.Online
 -- Removed: import LeanPool.FormalLearningTheory.Complexity.Littlestone
 -- Γ₁₉: branch-wise isShattered wrong + trees must be complete (balanced).
 -- Corrected: depth-indexed complete trees + path-wise shattering.
-import LeanPool.FormalLearningTheory.Complexity.Generalization
 -- Path B (Γ₂₁): WithBot (WithTop ℕ) for LittlestoneDim
 -- Required for CompleteLattice instance and ConditionallyCompleteLinearOrderBot ℕ
-import Mathlib.Order.Lattice.Nat
+public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
+public import Mathlib.Order.Lattice.Nat
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Game-Theoretic Infrastructure for Online Learning
@@ -26,6 +29,8 @@ Definitions and interface lemmas for the online learning game:
 
 Characterization theorems live in `FLT_Proofs.Theorem.Online`.
 -/
+
+@[expose] public section
 
 -- ============================================================
 -- CORRECTED DEFINITIONS: Depth-indexed complete Littlestone trees
@@ -65,8 +70,8 @@ theorem LTree.isShattered_mono {X : Type} {n : ℕ} (T : LTree X n)
   | branch x l r ihl ihr =>
     intro ⟨⟨ct, hct, hctx⟩, ⟨cf, hcf, hcfx⟩, hsl, hsr⟩
     refine ⟨⟨ct, h hct, hctx⟩, ⟨cf, h hcf, hcfx⟩, ?_, ?_⟩
-    · exact ihl (fun _ hm => ⟨h hm.1, hm.2⟩) hsl
-    · exact ihr (fun _ hm => ⟨h hm.1, hm.2⟩) hsr
+    · exact ihl (C := {c ∈ C | c x = true}) (fun _ hm => ⟨h hm.1, hm.2⟩) hsl
+    · exact ihr (C := {c ∈ C | c x = false}) (fun _ hm => ⟨h hm.1, hm.2⟩) hsr
 
 /-- Littlestone dimension: the maximum depth of a complete shattered tree.
     Path B: returns WithBot (WithTop ℕ) so Ldim(∅) = ⊥ (NA₁₀). -/

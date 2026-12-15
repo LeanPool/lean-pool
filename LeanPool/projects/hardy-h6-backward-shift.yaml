@@ -1,0 +1,50 @@
+slug: hardy-h6-backward-shift
+title: Backward-shift bounds on Hardy spaces
+summary: Certifies two-sided bounds on the backward shift on H⁶ of the unit disk, rules out inner functions
+  minus constants as extremizers in H⁶, and proves the sharp H⁴ value with an explicit extremizer.
+branch: complex analysis
+entry_module: LeanPool.HardyH6Shift
+authors:
+- Yizhe Sun
+source:
+  title: Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)
+  url: https://github.com/syz51/hardy-h6-backward-shift-norm-palomar/tree/dc75552f089d929cd0437021c6c715b20b2bbc1f
+  github_repo: syz51/hardy-h6-backward-shift-norm-palomar
+  commit: dc75552f089d929cd0437021c6c715b20b2bbc1f
+  doi: 10.5281/zenodo.24857838
+  announcement_url: https://github.com/syz51/hardy-h6-backward-shift-norm/releases/tag/v1.0.0
+  announcement_date: '2026-12-05'
+  palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream transparency disclosure credits Gemini 4 Neon agents with the mathematical
+  derivation and Lean formalization, and Yizhe Sun with the research direction, orchestration, and verification
+  design.
+main_results:
+- declaration: HardyH6Shift.Headline.elementary_h6_upper_bound
+  informal: The sixth power of the radial H⁶ norm of the backward shift of any H⁶ function is bounded
+    by 4.088731 times the sixth power of its norm.
+  source_ref: Sun, Zenodo v1.0.0, Theorem 1 (upper bound); upstream Solution.lean.
+- declaration: HardyH6Shift.Headline.elementary_h6_lower_bound_and_inner_refutation
+  informal: An H⁶ witness has sixth-power norm ratio greater than 4.087914116330, while any nonzero function
+    of the form inner function minus a constant has ratio strictly below 4.07.
+  source_ref: Sun, Zenodo v1.0.0, Theorems 1 (lower bound) and 2; upstream Solution.lean.
+- declaration: HardyH6Shift.Headline.elementary_h4_exact_golden_ratio
+  informal: The fourth power of the H⁴ backward-shift operator norm is the golden ratio, with equality
+    attained by a nonzero holomorphic function.
+  source_ref: Sun, Zenodo v1.0.0, Theorem 3; Bampouras and Llinares, arXiv:2605.10469v1, Theorem 1.1 (sharp
+    value and its attainment).
+tags:
+- Hardy spaces
+- complex analysis
+- operator norms
+- sum of squares
+msc:
+- 30H10
+- 47B38
+- 90C22
+main_declarations:
+- HardyH6Shift.Headline.elementary_h6_upper_bound
+- HardyH6Shift.Headline.elementary_h6_lower_bound_and_inner_refutation
+- HardyH6Shift.Headline.elementary_h4_exact_golden_ratio

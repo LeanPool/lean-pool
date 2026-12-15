@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
+public import LeanPool.OSforGFF.Spacetime.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # Euclidean Group E(4) and Its Actions
@@ -17,6 +19,8 @@ Key properties: measure preservation (d⁴(E⁻¹x) = d⁴x), temperate growth o
 pullbacks (needed for Schwartz space), and continuity of all actions.
 Foundation for the OS2 axiom.
 -/
+
+@[expose] public section
 
 open MeasureTheory NNReal ENNReal
 open TopologicalSpace Measure
@@ -237,7 +241,7 @@ private theorem act_inv_poly_bound (g : E) :
     _ = ‖x‖ + ‖g⁻¹.t‖ := by rw [g⁻¹.R.norm_map x]
     _ ≤ (1 + ‖g⁻¹.t‖) * (1 + ‖x‖)^1 := by
         simp only [pow_one]
-        nlinarith [norm_nonneg x, norm_nonneg g⁻¹.t]
+        nlinarith only [norm_nonneg x, norm_nonneg g⁻¹.t]
 /-! ### Unified Action of Euclidean group on function spaces ---------
 
     UNIFIED EUCLIDEAN ACTION FRAMEWORK
@@ -283,7 +287,7 @@ lemma euclidean_pullback_polynomial_bounds (g : E) :
   calc ‖g⁻¹.R x‖
       ≤ ‖g⁻¹.R x + g⁻¹.t‖ + ‖g⁻¹.t‖ := norm_le_add_norm_add _ _
     _ ≤ (1 + ‖g⁻¹.t‖) * (1 + ‖g⁻¹.R x + g⁻¹.t‖) := by
-        nlinarith [norm_nonneg (g⁻¹.R x + g⁻¹.t), norm_nonneg g⁻¹.t]
+        nlinarith only [norm_nonneg (g⁻¹.R x + g⁻¹.t), norm_nonneg g⁻¹.t]
 
 /-- Action of Euclidean group on test functions via pullback.
     For g ∈ E and f ∈ TestFunctionℂ, define (g • f)(x) = f(g⁻¹ • x).
@@ -296,16 +300,16 @@ noncomputable def euclideanAction (g : E) (f : TestFunctionℂ) : TestFunction�
     (hg_upper := euclidean_pullback_polynomial_bounds g) f
 
 /-- Action of Euclidean group on real test functions via pullback.
-    For g ∈ E and f ∈ TestFunction, define (g • f)(x) = f(g⁻¹ • x).
-    This is the real version of euclideanAction for TestFunction = SchwartzMap SpaceTime ℝ.
+    For g ∈ E and f ∈ OSforGFF.TestFunction, define (g • f)(x) = f(g⁻¹ • x).
+    This is the real version of euclideanAction for OSforGFF.TestFunction = SchwartzMap SpaceTime ℝ.
 -/
-noncomputable def euclideanActionReal (g : E) (f : TestFunction) : TestFunction :=
+noncomputable def euclideanActionReal (g : E) (f : OSforGFF.TestFunction) : OSforGFF.TestFunction :=
   SchwartzMap.compCLM (𝕜 := ℝ)
     (hg := euclidean_pullback_temperate_growth g)
     (hg_upper := euclidean_pullback_polynomial_bounds g) f
 
-/-- The measure preservation result enables both test function and L² actions.
-    This is the key unifying lemma that works specifically for the spacetime measure μ.
+/-- The Euclidean pullback preserves the spacetime measure `μ`. This is the input to the
+    L² action `euclideanActionL2`; the test function actions use temperate growth instead.
 -/
 lemma euclidean_action_unified_basis (g : E) :
     MeasurePreserving (euclideanPullback g) (μ : Measure SpaceTime) μ := by
@@ -322,21 +326,5 @@ lemma euclidean_action_unified_basis (g : E) :
 noncomputable def euclideanActionL2 (g : E)
     (f : Lp ℂ 2 (μ : Measure SpaceTime)) : Lp ℂ 2 μ :=
   Lp.compMeasurePreserving (p := 2) (euclideanPullback g) (euclidean_action_unified_basis g) f
-
-/-- The Euclidean action as a continuous linear map on test functions.
-    This leverages the Schwartz space structure and temperate growth bounds.
--/
-noncomputable def euclideanActionCLM (g : E) : TestFunctionℂ →L[ℂ] TestFunctionℂ :=
-  SchwartzMap.compCLM (𝕜 := ℂ)
-    (hg := euclidean_pullback_temperate_growth g)
-    (hg_upper := euclidean_pullback_polynomial_bounds g)
-
-/-- Both actions are instances of the same abstract pattern. -/
-lemma euclidean_actions_unified (g : E) :
-    (∃ (T_test : TestFunctionℂ →L[ℂ] TestFunctionℂ),
-       ∀ f, euclideanAction g f = T_test f) ∧
-    (∃ (T_L2 : Lp ℂ 2 μ → Lp ℂ 2 μ),
-       ∀ f, euclideanActionL2 g f = T_L2 f) := by
-  exact ⟨⟨euclideanActionCLM g, fun _ => rfl⟩, ⟨euclideanActionL2 g, fun _ => rfl⟩⟩
 
 end QFT

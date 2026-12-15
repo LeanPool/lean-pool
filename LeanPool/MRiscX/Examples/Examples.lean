@@ -3,12 +3,25 @@ Copyright (c) 2026 Julius Marx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Julius Marx
 -/
-import LeanPool.MRiscX.Basic
-import LeanPool.MRiscX.Tactics.ApplySpec
+module
+
+public import LeanPool.MRiscX.Tactics.ApplySpec
+
+public import LeanPool.MRiscX.Basic
+
+public import Aesop.BuiltinRules
+public import LeanPool.MRiscX.AbstractSyntax.AbstractSyntax
+import LeanPool.MRiscX.Elab.HoareElaborator
+import LeanPool.MRiscX.Tactics.CodeProofTactics
+import LeanPool.MRiscX.Tactics.GeneralCustomTactics
+import Mathlib.Data.Set.Defs
+import Mathlib.Tactic.Finiteness.Attr
 
 /-!
 New Code Proofs
 -/
+
+@[expose] public section
 
 attribute [local implicit_reducible] Registers Memory
 
@@ -237,7 +250,7 @@ example :
 
 /-- An example program of type `Code`, used to demonstrate referring to a named
 `Code` value inside a Hoare triple. -/
-def code : Code :=
+def exampleCode : Code :=
     mriscx
       first:  li x 0, 2
               li x 1, 0
@@ -245,13 +258,13 @@ def code : Code :=
     end
 
 example :
-    code
+    exampleCode
     ⦃¬⸨terminated⸩⦄
     "first" ↦ ⟨{3} | ({n:UInt64 | n = "first"} ∪ {n:UInt64 | n > 3})⟩
     ⦃(x[0] = 2 ∧ x[1] = 0 ∧ x[2] = 0x123) ∧ ¬⸨terminated⸩⦄
   := by
   -- Identifier needs to be unfolded
-  unfold code
+  unfold exampleCode
   sapplySSeq
                   R := ⦃(x[0] = 2 ∧ x[1] = 0 ) ∧ ¬⸨terminated⸩⦄,
                   L_W := {2},
@@ -274,12 +287,12 @@ example :
 Usage of autoSeq
 -/
 example :
-    code
+    exampleCode
     ⦃¬⸨terminated⸩⦄
     "first" ↦ ⟨{3} | ({n:UInt64 | n = "first"} ∪ {n:UInt64 | n > 3})⟩
     ⦃(x[0] = 2 ∧ x[1] = 0 ∧ x[2] = 0x123) ∧ ¬⸨terminated⸩⦄
   := by
-  unfold code
+  unfold exampleCode
   -- use tactic `autoSeq` which automatically applies S_SEQ and calcs missing values
   autoSeq
   · autoSeq
@@ -315,8 +328,7 @@ example (r₀ r₁ p : UInt64) :
         · exact this
         · exact Ne.symm h₂
         · exact Ne.symm h₁
-      · rw [t_update_neq, t_update_eq]
-        assumption
+      · rwa [t_update_neq, t_update_eq]
       -- /:
   · applySpec specification_LoadAddress (dst := 2) (pc := 2) (addr := 291)
 

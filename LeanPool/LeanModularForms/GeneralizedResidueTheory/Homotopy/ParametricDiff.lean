@@ -3,11 +3,13 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Parametric Differentiation for Homotopy Integrals
@@ -23,10 +25,12 @@ homotopy invariance of contour integrals.
     parametric interval integral
 * `schwarz_partialDeriv_comm` — mixed partials of a C² function
     commute
-* `hasDerivAt_homotopy_integral_zero` — derivative of the
-    homotopy integral vanishes when boundary s-derivatives are
-    zero
+* `hasDerivAt_homotopy_integral_zero` — for an entire `f` and a
+    C² homotopy, the derivative of the homotopy integral vanishes
+    when boundary s-derivatives are zero
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
@@ -71,7 +75,7 @@ theorem intervalIntegral_continuous_on_param
   obtain ⟨M, hM⟩ := hbound
   apply intervalIntegral.continuousAt_of_dominated_interval
   · filter_upwards with s; exact hmeas s
-  · have h_nhd : Ioo (s₀ - 1) (s₀ + 1) ∈ 𝓝 s₀ := by apply Ioo_mem_nhds <;> linarith
+  · have h_nhd : Ioo (s₀ - 1) (s₀ + 1) ∈ 𝓝 s₀ := by apply Ioo_mem_nhds <;> linarith only []
     filter_upwards [h_nhd] with s hs
     filter_upwards with t
     intro ht
@@ -342,7 +346,7 @@ private lemma homotopy_schwarz_product_rule
   rw [hLHS, hRHS, homotopy_chain_rule_s f H hH t s hf,
     homotopy_chain_rule_t f H hH t s hf,
     schwarz_partialDeriv_comm H hH t s]
-  ring
+  ac_rfl
 
 /-! ### Helpers for `hasDerivAt_homotopy_param` -/
 
@@ -570,7 +574,10 @@ private lemma homotopy_J_deriv_continuousOn
       hH.continuous).comp h_embed).mul (h_partialT.continuous.comp h_embed)).continuousOn
   · exact (h_fH_cont.mul h_partial_deriv_cont).continuousOn
 
-/-- Derivative of the homotopy integral vanishes. -/
+/-- Derivative of the homotopy integral vanishes, for an **entire** `f`
+(`Differentiable ℂ f`; the pointwise hypothesis `hf_diff` on the image of `H` is
+then automatic) and a C² homotopy `H` whose `s`-derivatives vanish at the endpoints
+`t = a` and `t = b`. -/
 theorem hasDerivAt_homotopy_integral_zero
     (f : ℂ → ℂ) (H : ℝ × ℝ → ℂ) (a b s : ℝ)
     (hab : a < b)
@@ -615,6 +622,6 @@ theorem hasDerivAt_homotopy_integral_zero
     rw [← h_ftc]
     exact hasDerivAt_homotopy_param f H a b s hab hH_smooth hf_diff hfH_cont hs
       hf_differentiable (fun t ht => h_schwarz t ht)
-  simp_all
+  simp_all only [mem_Icc, and_imp]
 
 end

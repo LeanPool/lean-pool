@@ -3,7 +3,11 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteControlledApproximation
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.LocallyFinitePLApproximation
+import LeanPool.ClassificationOfSurfaces.Moise.LocallyFiniteSidePreservation
+import Mathlib.Analysis.Normed.Affine.AddTorsor
 
 /-!
 # The per-face comparison map for locally finite side preservation
@@ -35,6 +39,8 @@ Everything is arranged for a realization with shrunken approximation controls
 radii; the resulting entry point is `exists_controlled_polygonalReplacement_of_comparison`.
 -/
 
+@[expose] public section
+
 namespace LeanEval
 namespace Topology
 namespace ClassificationOfSurfaces
@@ -64,11 +70,11 @@ theorem continuous_triCoord (j : Fin 3) : Continuous (triCoord j) :=
 
 @[simp] theorem triCoord_vertex_self (j : Fin 3) :
     triCoord j (standardTriangleVertex j) = 1 := by
-  simpa [triCoord] using stdTriBasis.coord_apply_eq j
+  simpa only [triCoord, stdTriBasis_apply] using stdTriBasis.coord_apply_eq j
 
 theorem triCoord_vertex_ne {j k : Fin 3} (hjk : j ≠ k) :
     triCoord j (standardTriangleVertex k) = 0 := by
-  simpa [triCoord] using stdTriBasis.coord_apply_ne hjk
+  simpa only [triCoord, stdTriBasis_apply] using stdTriBasis.coord_apply_ne hjk
 
 theorem sum_triCoord (x : Plane) : ∑ j, triCoord j x = 1 :=
   stdTriBasis.sum_coord_apply_eq_one x
@@ -131,7 +137,7 @@ noncomputable def triCenter : Plane :=
     (s := (Finset.univ : Finset (Fin 3))) (i := j) (Finset.mem_univ j)
   have hcentroid : Finset.univ.centroid ℝ ⇑stdTriBasis = triCenter := rfl
   rw [hcentroid] at h
-  simpa [triCoord] using h
+  simpa only [triCoord, one_div, Finset.card_univ, Fintype.card_fin, Nat.cast_ofNat] using h
 
 theorem triCenter_mem_standardFaceRegion : triCenter ∈ standardFaceRegion := by
   rw [mem_standardFaceRegion_iff]
@@ -1115,7 +1121,7 @@ theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
       exact (AffineMap.lineMap _ _).apply_lineMap _ _ _
     rw [hcp, hprofile, hsrcpt]
     have h2r : (2 : ℝ) * r ∈ Set.Icc (0 : ℝ) 1 :=
-      ⟨by linarith [hr.1], by linarith⟩
+      ⟨by linarith only [hr.1], by linarith only [hr2]⟩
     calc dist (AffineMap.lineMap (G.vertexImage (K.edgeFirst e))
             A.leftEndpoint (2 * r))
           (faceOriginalMap G f (AffineMap.lineMap (K.faceEdgeSourcePoint f i 0)
@@ -1143,23 +1149,23 @@ theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
       _ < rsep / 2 := by
           have : G.vertexIsolationRadius (K.edgeFirst e) ≤ rsep / 8 :=
             hiso₁.trans heta8
-          linarith
+          linarith only [this, hrsep_pos]
   · by_cases hr34 : r ≤ 3 / 4
     · -- middle range
       exact dist_completePath_comparison_lt_of_middle G f i htube hr hr2 hr34
     · -- right spoke
       push Not at hr2 hr34
       have hw : (0 : ℝ) ≤ 2 * (2 * r - 1) - 1 ∧ 2 * (2 * r - 1) - 1 ≤ 1 := by
-        constructor <;> nlinarith [hr.2]
+        constructor <;> linarith only [hr.2, hr34]
       have hcp : A.completePath ⟨r, hr⟩ =
           AffineMap.lineMap A.rightEndpoint (G.vertexImage (K.edgeSecond e))
             (2 * (2 * r - 1) - 1) := by
         rw [CentralPolygonalArc.completePath, Path.trans_apply]
-        rw [dite_eq_right (by linarith : ¬ ((⟨r, hr⟩ : unitInterval) : ℝ) ≤ 1 / 2)]
+        rw [dite_eq_right (by linarith only [hr2] : ¬ ((⟨r, hr⟩ : unitInterval) : ℝ) ≤ 1 / 2)]
         rw [Path.trans_apply]
         rw [dite_eq_right (by
           change ¬ (2 * ((⟨r, hr⟩ : unitInterval) : ℝ) - 1) ≤ 1 / 2
-          linarith)]
+          linarith only [hr34])]
         rw [Path.segment_apply]
       have hprofile : sideParamProfile G f i r =
           AffineMap.lineMap (sideTrimRight G f i) 1 (4 * r - 3) := by
@@ -1179,7 +1185,7 @@ theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
         exact (AffineMap.lineMap _ _).apply_lineMap _ _ _
       rw [hcp, hprofile, hsrcpt]
       have h1w : (1 : ℝ) - (2 * (2 * r - 1) - 1) ∈ Set.Icc (0 : ℝ) 1 :=
-        ⟨by linarith [hw.2], by linarith [hw.1]⟩
+        ⟨by linarith only [hw.2], by linarith only [hw.1]⟩
       calc dist (AffineMap.lineMap A.rightEndpoint
               (G.vertexImage (K.edgeSecond e)) (2 * (2 * r - 1) - 1))
             (faceOriginalMap G f (AffineMap.lineMap (K.faceEdgeSourcePoint f i 1)
@@ -1195,11 +1201,11 @@ theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
         _ ≤ G.vertexIsolationRadius (K.edgeSecond e) + rsep / 4 := by
             apply add_le_add
             · rw [dist_lineMap_right, Real.norm_eq_abs,
-                abs_of_nonneg (by linarith [hw.2] : (0:ℝ) ≤ 1 - (2 * (2 * r - 1) - 1))]
+                abs_of_nonneg (by linarith only [hw.2] : (0:ℝ) ≤ 1 - (2 * (2 * r - 1) - 1))]
               calc (1 - (2 * (2 * r - 1) - 1)) *
                   dist A.rightEndpoint (G.vertexImage (K.edgeSecond e)) ≤
                   1 * dist A.rightEndpoint (G.vertexImage (K.edgeSecond e)) :=
-                    mul_le_mul_of_nonneg_right (by linarith [hw.1]) dist_nonneg
+                    mul_le_mul_of_nonneg_right (by linarith only [hw.1]) dist_nonneg
                 _ = G.vertexIsolationRadius (K.edgeSecond e) := by
                     rw [one_mul]
                     exact A.rightEndpoint_on_sphere
@@ -1211,7 +1217,7 @@ theorem dist_completePath_comparison_lt (G : K.PlaneGraphRealization)
         _ < rsep / 2 := by
             have : G.vertexIsolationRadius (K.edgeSecond e) ≤ rsep / 8 :=
               hiso₂.trans heta8
-            linarith
+            linarith only [this, hrsep_pos]
 
 /-- The graph replacement on one face boundary stays within half the face separation radius of
 the facewise comparison map. -/

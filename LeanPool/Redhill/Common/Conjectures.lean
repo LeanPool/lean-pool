@@ -3,14 +3,17 @@ Copyright (c) 2026 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan
 -/
+module
 
-import LeanPool.Redhill.Common.PairwiseCoprime
-import LeanPool.Redhill.Common.Quality
-import LeanPool.Redhill.Common.SubsumCondition
+public import LeanPool.Redhill.Common.PairwiseCoprime
+public import LeanPool.Redhill.Common.Quality
+public import LeanPool.Redhill.Common.SubsumCondition
 
 /-!
 # Definitions of the tuple sets and conjectures considered in the paper
 -/
+
+@[expose] public section
 
 
 open Finset
@@ -63,7 +66,7 @@ lemma nConjecture_3_iff_ABC : NConjecture 3 ↔ ABCConjecture := by
     obtain ⟨⟨q, nq, nqc, sq⟩, sqc, -⟩ := ma
     rw [← sum_add_sum_compl q, sq, zero_add] at sqc
     have cacq : #q + #qᶜ = 3 := by simp
-    all_goals grind [card_eq_one]
+    grind [card_eq_one]
   have sE : E ⊆ {a | ∀ i, a i ∈ Set.Icc (-1) 1} := fun a ma ↦ by
     obtain ⟨i₀, hi₀⟩ := r₀ ma
     obtain ⟨-, sa, ga⟩ := ma

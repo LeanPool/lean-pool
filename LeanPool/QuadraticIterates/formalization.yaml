@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Galois groups of quadratic polynomial iterates
+  description: Formalizes Stoll's criterion for when the Galois group of the n-th
+    iterate of X² + a over the rationals is the full n-fold iterated wreath product
+    of C₂. It proves the criterion in terms of two-independence of a signed critical-orbit
+    sequence and its pairwise-coprime Möbius factors, and derives the paper's congruence
+    families for which maximality holds at every level. The supporting library develops
+    reusable multiquadratic-extension, iterated wreath-product, Möbius-factor, and
+    valuation results.
+  authors:
+  - Michael Stoll
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11R32
+  - 12F10
+  - 37P05
+sources:
+- title: Galois groups over ℚ of some iterated polynomials
+  id: https://doi.org/10.1007/BF01197321
+  relationship: formalizes
+  authors:
+  - Michael Stoll
+related_formalizations:
+- name: MichaelStollBayreuth/QuadraticIterates
+  id: https://github.com/MichaelStollBayreuth/QuadraticIterates
+  relationship: adapts
+  note: 'Source revision recorded on import: b0413c173972ddf121cb4394cb06f9d2b83e501f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QuadraticIterates.section3_main
+  - declaration: QuadraticIterates.section1_equiv
+  - declaration: QuadraticIterates.section1_squarefree
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

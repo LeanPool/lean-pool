@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Kolmogorov–Loveland and Martin–Löf randomness
+  description: Formalizes the separation of Martin–Löf randomness from Kolmogorov–Loveland
+    randomness for binary sequences under Liu and Meng's convention of total fresh
+    scans and uniformly computable real capital. It also proves that randomness for
+    base-four strategies need not imply binary Kolmogorov–Loveland randomness under
+    adjacent-bit grouping. The proof develops effective open tests, methods for conditioning
+    on parity constraints, and success-preserving transformations of betting strategies.
+  authors:
+  - Bjørn Kjos-Hanssen
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03D32
+  - 03B35
+sources:
+- title: Separating Kolmogorov–Loveland randomness from Martin–Löf randomness
+  id: https://arxiv.org/abs/2611.31004v1
+  relationship: formalizes
+related_formalizations:
+- name: bjoernkjoshanssen/klr
+  id: https://github.com/bjoernkjoshanssen/klr
+  relationship: adapts
+  note: 'Source revision recorded on import: 81f5fef2de3142aad714624033a5aa4f12031a6b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Klr.martinLofRandom_ssubset_kolmogorovLovelandRandom
+  - declaration: Klr.exists_not_martinLofRandom_no_partial_rational_success
+  - declaration: Klr.binary_random_ssubset_baseFour_random
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,11 +3,15 @@ Copyright (c) 2026 Judith Ludwig, Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Judith Ludwig, Christian Merten
 -/
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-!
 # LeanPool.BruhatTits.Utils.RingHom
 -/
+
+@[expose] public section
 
 open Module
 
@@ -51,7 +55,7 @@ lemma GL.map_det (g : GL α R) : Matrix.GeneralLinearGroup.det (GL.map f g) =
     Units.map f (Matrix.GeneralLinearGroup.det g) := by
   ext
   simp only [map, RingHom.mapMatrix_apply, Units.inv_eq_val_inv, Matrix.coe_units_inv,
-    Matrix.GeneralLinearGroup.val_det_apply, Units.coe_map, MonoidHom.coe_coe]
+    Matrix.GeneralLinearGroup.val_det_apply, Units.coe_map, MonoidHom.coe_ofClass]
   symm
   apply RingHom.map_det
 
@@ -94,7 +98,6 @@ lemma GL.mem_range_map_iff {f : R →+* S} (hf : Function.Injective f)
     congr 1
     ext i j
     simp [hr]
-  · exact (Units.inv_eq_val_inv _).symm
 
 variable {K : Type*} [CommRing K] (R : Subring K)
 

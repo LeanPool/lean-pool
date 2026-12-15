@@ -3,27 +3,26 @@ Copyright (c) 2026 jjaassoonn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: jjaassoonn
 -/
+module
 
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+public import Mathlib.RingTheory.Polynomial.HilbertPoly
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Combinatorics.Enumerative.Partition.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.Polynomial.Chebyshev
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.Data.Int.Star
+import Mathlib.Algebra.Order.Star.Int
 import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Polynomial.HilbertPoly
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
 
 /-!
 # Positivity of generating-function coefficients (Theorem 1)
@@ -33,6 +32,8 @@ paper: the coefficients of the generating function attached to a partition are
 eventually positive, built from a Chebyshev-type polynomial recurrence and a
 Dyck-path model.
 -/
+
+@[expose] public section
 
 namespace Biswal.Theorem1
 
@@ -79,7 +80,7 @@ noncomputable def genFunCoeff (K : Type*) [Field K] (m n r : ℕ) {s : ℕ}
 lemma polyP_constantCoeff (R : Type*) [CommRing R] (n : ℕ) :
     (polyP R n).coeff 0 = 1 := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     match n with
     | 0 | 1 => simp [polyP]
     | n + 2 =>
@@ -170,7 +171,7 @@ private lemma partitionPoly_split_concrete (K : Type*) [CommRing K] (m : ℕ) {s
 lemma polyP_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (n : ℕ) :
     Polynomial.map f (polyP R n) = polyP S n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     match n with
     | 0 | 1 => simp [polyP]
     | n + 2 => simp_all [polyP]
@@ -246,16 +247,6 @@ lemma genFun_as_rational_fraction_with_pos_numerator
     rw [Polynomial.map_mul, Polynomial.eval_mul]
     exact mul_pos (h_pos_j (m - n % m - 1) (by omega)) (second_factor_pos m ξ hm h_parts ρ h_pos_j)
 
-lemma coeff_rational_fraction_eq_proper_part
-    (A D : Polynomial ℚ) (_hD : PowerSeries.constantCoeff (↑D : PowerSeries ℚ) ≠ 0) :
-    ∃ (S R : Polynomial ℚ) (N : ℕ),
-      (↑A : PowerSeries ℚ) * ((↑D : PowerSeries ℚ))⁻¹ =
-        ↑S + ↑R * ((↑D : PowerSeries ℚ))⁻¹ ∧
-      ∀ r, N < r →
-        (PowerSeries.coeff r) ((↑A : PowerSeries ℚ) * ((↑D : PowerSeries ℚ))⁻¹) =
-        (PowerSeries.coeff r) ((↑R : PowerSeries ℚ) * ((↑D : PowerSeries ℚ))⁻¹) := by
-  exact ⟨0, A, 0, by simp, fun r _ => by simp_all⟩
-
 /-! ## Trigonometric and Chebyshev Lemmas -/
 
 private lemma angle_pos_lt_pi (m : ℕ) (hm : 2 ≤ m) (j : ℕ) (hj : j < m) :
@@ -293,7 +284,7 @@ private lemma polyP_eval_eq_chebyshev_S (n : ℕ) (y : ℝ) (hy : y ≠ 0) :
     Polynomial.eval (1 / y ^ 2) (polyP ℝ n) =
       (1 / y ^ n) * Polynomial.eval y (Polynomial.Chebyshev.S ℝ ↑n) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     match n with
     | 0 => simp [polyP, Polynomial.Chebyshev.S_zero]
     | 1 =>
@@ -338,20 +329,6 @@ lemma polyP_roots_positive (m : ℕ) (hm : 2 ≤ m) :
   · intro j hj
     rw [polyP_map (algebraMap ℚ ℝ), polyP_eval_eq_chebyshev_S j y₀ hy₀_ne]
     exact mul_pos (by positivity) (chebyshev_S_eval_pos_at_cos m hm j hj)
-
-lemma remainder_positive_at_roots
-    (A D S R : Polynomial ℚ) (hdiv : (↑A : PowerSeries ℚ) * ((↑D : PowerSeries ℚ))⁻¹ =
-        ↑S + ↑R * ((↑D : PowerSeries ℚ))⁻¹)
-    (hD_ne : PowerSeries.constantCoeff (↑D : PowerSeries ℚ) ≠ 0)
-    (ρ : ℝ) (hρ : Polynomial.eval ρ (Polynomial.map (algebraMap ℚ ℝ) D) = 0)
-    (hA : 0 < Polynomial.eval ρ (Polynomial.map (algebraMap ℚ ℝ) A)) :
-    0 < Polynomial.eval ρ (Polynomial.map (algebraMap ℚ ℝ) R) := by
-  have h_main : (↑A : PowerSeries ℚ) = (S * D + R : Polynomial ℚ) := by
-    have key := congr_arg (· * (↑D : PowerSeries ℚ)) hdiv
-    simp only [add_mul, mul_assoc, PowerSeries.inv_mul_cancel _ hD_ne, mul_one] at key
-    simp_all
-  have h_poly : A = S * D + R := by exact_mod_cast h_main
-  simp_all
 
 lemma pos_coeff_transfer_R_to_Q
     (f : PowerSeries ℚ) (N : ℕ) (h : ∀ r, N < r →
@@ -399,28 +376,15 @@ lemma polyP_natDegree_le (n : ℕ) : (polyP ℝ n).natDegree ≤ n / 2 := by
 lemma polyP_chebyshev_rescale (n : ℕ) (z : ℝ) (hz : z ≠ 0) :
     (2 * z) ^ n * Polynomial.eval (1 / (4 * z ^ 2)) (polyP ℝ n) =
     Polynomial.eval z (Polynomial.Chebyshev.U ℝ ↑n) := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    match n with
-    | 0 | 1 => norm_num [polyP]
-    | (n + 2) =>
-      have h₁ := ih n
-      have h₂ := ih (n + 1)
-      have h₃ : n < n + 2 := by omega
-      have h₄ : n + 1 < n + 2 := by omega
-      simp [polyP] at *
-      simp_all [pow_add, pow_one, pow_two, mul_assoc]
-      field_simp [hz, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul,
-        Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X] at *
-      ring_nf at *
-      norm_num at *
-      simp_all
-      ring_nf at *
-      norm_num at *
-      field_simp [hz] at *
-      ring_nf at *
-      norm_num at *
-      linarith
+  induction n using Nat.twoStepInduction with
+  | zero | one => norm_num [polyP]
+  | more n ih1 ih2 =>
+    simp only [Nat.cast_add, Nat.cast_one] at ih2
+    rw [polyP_succ_succ, Nat.cast_add, Nat.cast_ofNat, Polynomial.Chebyshev.U_add_two]
+    simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_ofNat, Polynomial.eval_X]
+    rw [← ih1, ← ih2, pow_add, pow_succ]
+    field_simp
+    ring
 
 lemma angle_lt_pi_div_two (m k : ℕ) (_hm : 2 ≤ m) (hk_bound : 2 * k < m + 1) :
     ↑k * Real.pi / (↑m + 1) < Real.pi / 2 := by
@@ -718,32 +682,30 @@ lemma polyP_eval_nonpos_at_bad_index (m k j₀ : ℕ) (hm : 2 ≤ m)
     (hr_param : 1 / (2 * Real.sqrt r) = Real.cos (↑k * Real.pi / (↑m + 1)))
     (h_sin : Real.sin ((↑j₀ + 1) * (↑k * Real.pi / (↑m + 1))) ≤ 0) :
     Polynomial.eval r (polyP ℝ j₀) ≤ 0 := by
-  set θ := ↑k * Real.pi / (↑m + 1) with hθ_def
+  let θ := ↑k * Real.pi / (↑m + 1)
   have h₁ : (0 : ℝ) < ↑k * Real.pi / (↑m + 1) := by positivity
   have h₂ := angle_lt_pi_div_two m k (by omega) hk_bound
   have hcos_pos : 0 < Real.cos θ :=
-    Real.cos_pos_of_mem_Ioo ⟨by linarith, h₂⟩
+    Real.cos_pos_of_mem_Ioo ⟨by linarith only [h₁, h₂], h₂⟩
   have hcos_ne : Real.cos θ ≠ 0 := ne_of_gt hcos_pos
-  have hr_eq : r = 1 / (4 * Real.cos θ ^ 2) := by grind
+  have hr_eq : r = 1 / (4 * Real.cos θ ^ 2) := by
+    rw [← hr_param, div_pow, mul_pow, Real.sq_sqrt hr_pos.le]
+    field_simp
+    ring
   have hrescale := polyP_chebyshev_rescale j₀ (Real.cos θ) hcos_ne
   rw [hr_eq]
   have hU := Polynomial.Chebyshev.U_real_cos θ (↑j₀)
-  have hsin_pos : 0 < Real.sin θ := by
-    apply Real.sin_pos_of_pos_of_lt_pi (by positivity)
-    have : (k : ℝ) / ((m : ℝ) + 1) < 1 := by
-      rw [div_lt_one (by positivity)]
-      exact_mod_cast (show k < m + 1 by omega)
-    calc (k : ℝ) * Real.pi / (↑m + 1) = (k / (↑m + 1)) * Real.pi := by ring
-      _ < 1 * Real.pi := by gcongr
-      _ = Real.pi := one_mul _
+  have hsin_pos : 0 < Real.sin θ :=
+    Real.sin_pos_of_pos_of_lt_pi h₁ (h₂.trans (half_lt_self Real.pi_pos))
   have h2cos_pos : 0 < (2 * Real.cos θ) ^ j₀ := by positivity
-  have hprod_pos : 0 < (2 * Real.cos θ) ^ j₀ * Real.sin θ := mul_pos h2cos_pos hsin_pos
   simp only [Int.cast_natCast] at hU
   have key : (2 * Real.cos θ) ^ j₀ *
       Polynomial.eval (1 / (4 * Real.cos θ ^ 2)) (polyP ℝ j₀) *
       Real.sin θ = Real.sin ((↑j₀ + 1) * θ) := by
-    nlinarith [hrescale, hU]
-  nlinarith [h_sin, key, hprod_pos]
+    rw [hrescale]
+    exact hU
+  exact nonpos_of_mul_nonpos_right
+    (nonpos_of_mul_nonpos_left (key.le.trans h_sin) hsin_pos) h2cos_pos
 
 lemma polyP_roots_pos (m : ℕ) (_hm : 2 ≤ m) (x : ℝ)
     (hx : Polynomial.eval x (polyP ℝ m) = 0) : 0 < x := by
@@ -751,7 +713,7 @@ lemma polyP_roots_pos (m : ℕ) (_hm : 2 ≤ m) (x : ℝ)
   suffices ∀ (n : ℕ), Polynomial.eval x (polyP ℝ n) > 0 by linarith [this m]
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     match n with
     | 0 | 1 => simp [polyP]
     | n + 2 =>
@@ -1278,8 +1240,8 @@ noncomputable def nScaled (ρ : ℝ) (N_poly : Polynomial ℝ) : Polynomial ℝ 
 lemma N_scaled_coe_eq_rescale (ρ : ℝ) (N_poly : Polynomial ℝ) :
     (↑(nScaled ρ N_poly) : PowerSeries ℝ) =
     (PowerSeries.rescale ρ) (↑N_poly : PowerSeries ℝ) := by
-  have h_main : ∀ (n : ℕ), (Polynomial.coeff (N_poly.comp (Polynomial.C ρ * Polynomial.X)) n : ℝ)
-      = (ρ : ℝ) ^ n * Polynomial.coeff N_poly n := by
+  have h_main : ∀ (n : ℕ), (N_poly.comp (Polynomial.C ρ * Polynomial.X)).coeff n
+      = (ρ : ℝ) ^ n * N_poly.coeff n := by
     intro n
     induction N_poly using Polynomial.induction_on' with
     | add p q hp hq =>
@@ -1288,7 +1250,7 @@ lemma N_scaled_coe_eq_rescale (ρ : ℝ) (N_poly : Polynomial ℝ) :
     | monomial k a =>
       simp only [Polynomial.monomial_comp, Polynomial.C_mul_X_eq_monomial,
                  Polynomial.monomial_pow, Polynomial.coeff_C_mul,
-                 Polynomial.coeff_monomial, one_mul]
+                 Polynomial.coeff_monomial, Finsupp.single_apply, one_mul]
       split_ifs with h
       · subst h
         ring
@@ -1719,20 +1681,16 @@ lemma multiset_prod_inv_bound
       hroots_ge α (Multiset.mem_cons_of_mem hα)
     obtain ⟨C_s, D_s, hC_s, hbound_s⟩ := ih hs_pos hs_ge
     have hbound_a := single_factor_inv_pow_bound a ρ₁ k ha_pos hρ₁_pos hk ha_ge
-    simp only at hbound_a
     have hbound_a' : ∀ r, |(PowerSeries.coeff r)
         (((↑(1 - Polynomial.C (1/a) * Polynomial.X : Polynomial ℝ) : PowerSeries ℝ) ^ k)⁻¹)| ≤
         1 * (↑r + 1) ^ (k - 1) * (1/ρ₁) ^ r := by
-      simp_all
+      simpa only [one_mul] using hbound_a
     have hq_pos : (0 : ℝ) < 1 / ρ₁ := by positivity
     obtain ⟨C', D', hC', hbound'⟩ := ps_mul_coeff_bound _ _ 1 C_s (k - 1) D_s (1/ρ₁)
       one_pos hC_s hq_pos hbound_a' hbound_s
     refine ⟨C', D', hC', ?_⟩
     intro r
-    change |(PowerSeries.coeff r) (Multiset.map (fun α =>
-      (((↑(1 - Polynomial.C (1/α) * Polynomial.X : Polynomial ℝ) : PowerSeries ℝ) ^ k)⁻¹))
-      (a ::ₘ s)).prod| ≤ _
-    simp_all
+    simpa only [F, Multiset.map_cons, Multiset.prod_cons] using hbound' r
 
 lemma X_sub_C_eq_neg_C_mul_L (α : ℝ) (hα : 0 < α) :
     Polynomial.X - Polynomial.C α =
@@ -2289,35 +2247,9 @@ theorem genFun_coeff_eventually_pos
     ∃ N, ∀ r, N < r → 0 < genFunCoeff ℚ m n r ξ := by
   obtain ⟨A, k, hk, hgenFun, hA_pos_at_roots⟩ :=
     genFun_as_rational_fraction_with_pos_numerator m n ξ hm h_parts h_t
-  have hpow_coe : (↑(polyP ℚ m) : PowerSeries ℚ) ^ k =
-      ↑(polyP ℚ m ^ k) := by
-    rw [Polynomial.coe_pow]
-  have hD_ne : PowerSeries.constantCoeff
-      (↑(polyP ℚ m ^ k) : PowerSeries ℚ) ≠ 0 := by
-    rw [← hpow_coe]
-    exact polyP_coe_pow_constantCoeff_ne_zero ℚ m k
-  have hgenFun' : genFun ℚ m n ξ = ↑A *
-      (↑(polyP ℚ m ^ k) : PowerSeries ℚ)⁻¹ := by
-    rw [hgenFun, hpow_coe]
-  obtain ⟨S, R, N₁, hdiv, hcoeff_eq⟩ :=
-    coeff_rational_fraction_eq_proper_part A (polyP ℚ m ^ k) hD_ne
-  have hR_pos : ∀ (ρ : ℝ), 0 < ρ →
-      Polynomial.eval ρ (Polynomial.map (algebraMap ℚ ℝ) (polyP ℚ m)) = 0 →
-      (∀ j : ℕ, j < m →
-        0 < Polynomial.eval ρ
-          (Polynomial.map (algebraMap ℚ ℝ) (polyP ℚ j))) →
-      0 < Polynomial.eval ρ (Polynomial.map (algebraMap ℚ ℝ) R) := by
-    intro ρ hρ_pos hρ_root hρ_other
-    have hA_pos : 0 < Polynomial.eval ρ (Polynomial.map (algebraMap ℚ ℝ) A) :=
-      hA_pos_at_roots ρ hρ_pos hρ_root hρ_other
-    exact remainder_positive_at_roots A (polyP ℚ m ^ k) S R hdiv hD_ne ρ
-      (by simp [Polynomial.map_pow, Polynomial.eval_pow, hρ_root, zero_pow hk.ne'])
-      hA_pos
-  obtain ⟨N₂, hN₂⟩ := proper_fraction_coeff_eventually_pos m hm R k hk hR_pos
-  refine ⟨max N₁ N₂, fun r hr => ?_⟩
-  simp only [genFunCoeff, hgenFun']
-  rw [hcoeff_eq r (by omega)]
-  rw [← hpow_coe] at hcoeff_eq ⊢
-  exact hN₂ r (by omega)
+  obtain ⟨N, hN⟩ := proper_fraction_coeff_eventually_pos m hm A k hk hA_pos_at_roots
+  refine ⟨N, fun r hr => ?_⟩
+  simp only [genFunCoeff, hgenFun]
+  exact hN r hr
 
 end Biswal.Theorem1

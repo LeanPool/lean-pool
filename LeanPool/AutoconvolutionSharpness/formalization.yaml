@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharpness of the Martin–O’Bryant autoconvolution inequality
+  description: Proves that nonzero nonnegative finite step functions on the real line
+    have autoconvolution norm ratios arbitrarily close to one. The ratio is the squared
+    L2 norm divided by the product of the L1 and essential-supremum norms, all for
+    Lebesgue measure. Develops polynomial coefficient blocks, digit separation, collision
+    estimates, and reusable convolution plateau bounds.
+  authors:
+  - Tonći Crmarić
+  - Vjekoslav Kovač
+  - Jelena Rupčić
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 26D15
+  - 42A85
+sources:
+- title: Sharpness of the Martin–O’Bryant autoconvolution inequality
+  id: https://arxiv.org/abs/2611.12685
+  relationship: formalizes
+related_formalizations:
+- name: VjekoKovac/lean-autoconvolutions
+  id: https://github.com/VjekoKovac/lean-autoconvolutions
+  relationship: adapts
+  note: 'Source revision recorded on import: e6a8e69129f67621693430dceeae42050377ffa6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Autoconvolutions.sharpness
+  - declaration: Autoconvolutions.Construction.witness_ratio_lower
+  - declaration: Autoconvolutions.blocks_energy_le
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

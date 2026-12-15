@@ -3,8 +3,16 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Ring
+public import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Ring
+import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Associativity
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Finsupp.SMulWithZero
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Hecke Rings: Commutativity via Anti-Involution
@@ -13,6 +21,8 @@ Shimura Proposition 3.8: if an arithmetic group pair admits an anti-automorphism
 `ι : G →* Gᵐᵒᵖ` that preserves H and Δ and fixes every double coset, then the
 Hecke ring `𝕋 P ℤ` is commutative.
 -/
+
+@[expose] public section
 
 open MulOpposite Set DoubleCoset Subgroup Subgroup.Commensurable Finsupp
 
@@ -47,10 +57,10 @@ def bar (g : G) : G := (ι.toFun g).unop
 lemma bar_mul (a b : G) : ι.bar (a * b) = ι.bar b * ι.bar a := by simp only [bar, map_mul, unop_mul]
 
 /-- The anti-involution fixes the identity. -/
-lemma bar_one : ι.bar 1 = 1 := by simp [bar]
+lemma bar_one : ι.bar 1 = 1 := by simp only [bar, map_one, unop_one]
 
 /-- The anti-involution commutes with inversion. -/
-lemma bar_inv (g : G) : ι.bar g⁻¹ = (ι.bar g)⁻¹ := by simp [bar]
+lemma bar_inv (g : G) : ι.bar g⁻¹ = (ι.bar g)⁻¹ := by simp only [bar, map_inv, unop_inv]
 
 /-- The anti-involution is injective. -/
 lemma bar_injective : Function.Injective ι.bar := by
@@ -70,7 +80,7 @@ lemma bar_doubleCoset_eq (g₁ g₂ : G)
       DoubleCoset.doubleCoset g₂ P.H P.H) :
     DoubleCoset.doubleCoset (ι.bar g₁) P.H P.H =
     DoubleCoset.doubleCoset (ι.bar g₂) P.H P.H := by
-  have hmem := (DoubleCoset.eq P.H P.H _ _).mp
+  have hmem := DoubleCoset.eq.mp
     (DoubleCoset.mk_eq_of_doubleCoset_eq h)
   obtain ⟨h₁, hh₁, h₂, hh₂, hprod⟩ := hmem
   have hbar : ι.bar g₂ = ι.bar h₂ * ι.bar g₁ * ι.bar h₁ := by
@@ -201,7 +211,7 @@ private lemma decompQuot_eq_of_conj_mem (g₁ : P.Δ)
   rw [@Quotient.eq'', QuotientGroup.leftRel_apply,
     Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ConjAct.smul_def]
   simp only [map_inv, ConjAct.ofConjAct_toConjAct, inv_inv]
-  convert hconj_H' using 1; simp [Subgroup.coe_mul]; group
+  convert hconj_H' using 1; simp only [coe_mul, InvMemClass.coe_inv, mul_left_inj]; group
 
 private lemma conj_kernel_mem_of_stabilizer_mem
     (a₁ a₂ : P.H) (g₂ : G)

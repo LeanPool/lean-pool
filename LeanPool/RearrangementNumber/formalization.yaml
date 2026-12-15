@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The nonmeagre lower bound for the rearrangement number
+  description: Formalizes the inequality non(M) ≤ rr in ZFC via relational systems,
+    category and slalom bounds, finite-vector constructions, and rearrangements of
+    conditionally convergent real series. The reverse inequality from the accompanying
+    manuscript is outside the upstream Lean formalization.
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03E17
+  - 40A05
+sources:
+- title: The nonmeagre lower bound for the rearrangement number
+  id: https://github.com/vo-rodrigues/rr-equals-nonmeager-paper
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: vo-rodrigues/rr-equals-nonmeager-paper
+  id: https://github.com/vo-rodrigues/rr-equals-nonmeager-paper
+  relationship: adapts
+  note: 'Source revision recorded on import: a8e74a91fe0b9f3534194910172349c9926e3b3b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NonMRR.nonM_le_rr
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

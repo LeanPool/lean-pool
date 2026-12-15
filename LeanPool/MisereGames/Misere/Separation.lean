@@ -6,13 +6,14 @@ Authors: Alfie Davies
 module
 
 public import LeanPool.MisereGames.Form.Misere.Adjoint
-public import LeanPool.MisereGames.Misere.Hereditary.MaintenanceProviso
 
 /-!
 Misere combinatorial games.
 -/
 
 namespace MisereGames
+
+open scoped Pointwise
 
 /-!
 # Separation and downlinking
@@ -161,7 +162,7 @@ $\{r,\operatorname{adj}_r(H^\mathcal{R})\}$, which will act as Left's set of
 options in the construction of `rightSeparatorCandidate`. Taking $r=0$ recovers
 the set $\{0,(H^\mathcal{R})^\circ\}$.
 -/
-abbrev rightSeparatorLeftSet (r h : G) : Set G :=
+noncomputable abbrev rightSeparatorLeftSet (r h : G) : Set G :=
   {r} ∪ Set.range (fun hr : moves .right h => rootedAdjoint r (hr : G))
 
 /--
@@ -180,7 +181,7 @@ $\{r,\operatorname{adj}_r(G^\mathcal{L})\}$, the Left/Right mirror of
 `rightSeparatorLeftSet`, which will act as Right's set of options in the
 construction of `leftSeparatorCandidate`.
 -/
-abbrev leftSeparatorRightSet (r g : G) : Set G :=
+noncomputable abbrev leftSeparatorRightSet (r g : G) : Set G :=
   {r} ∪ Set.range (fun gl : moves .left g => rootedAdjoint r (gl : G))
 
 /--
@@ -207,7 +208,8 @@ theorem leftSeparatorCandidate_eq_neg (r g x : G) :
     · exact neg_inj.symm
     · rw [Adjoint.rootedAdjoint_neg]
       exact neg_inj.symm
-  simp_all
+  simp_all only [
+    Set.singleton_union, Set.neg_insert, neg_neg, neg_ofSets, Set.neg_singleton, ofSets_inj']
 
 /--
 $\def\form<#1>[#2]{\left\{#1 \mid #2\right\}}$
@@ -300,30 +302,32 @@ lemma leftSeparating_of_rightSeparating_of_leftSeparatorCandidate_mem
       | inr h_y_move =>
           obtain ⟨yl, hyl, rfl⟩ := h_y_move
           change yl ∈ moves .left (leftSeparatorCandidate r g x) at hyl
-          simp_all
+          simp_all only [
+            Player.forall, leftMoves_ofSets, Set.mem_singleton_iff, Player.neg_left]
   · apply winsGoingFirst_of_moves
     refine ⟨h + x, ?_, ?_⟩
     · apply add_left_mem_moves_add
       change x ∈ moves .left (leftSeparatorCandidate r g x)
-      simp_all
+      simp_all only [Player.forall, leftMoves_ofSets, Set.mem_singleton_iff]
     · exact hhx
 
 attribute [local instance] Classical.propDecidable
 
 /-- The optional root contribution to a downlink witness. -/
-public abbrev downlinkZero (r : G) (p : Player) (g h : G) : Set G :=
+public noncomputable abbrev downlinkZero (r : G) (p : Player) (g h : G) : Set G :=
   if IsEnd (-p) g ∧ IsEnd (-p) h then {r} else ∅
 
 /-- The options used in one side of a downlink witness. -/
-public abbrev downlinkOptions (r : G) (p : Player) (g h : G) (z : moves (-p) h → G) : Set G :=
+public noncomputable abbrev downlinkOptions (r : G) (p : Player) (g h : G)
+    (z : moves (-p) h → G) : Set G :=
   Set.range z ∪ Set.range (fun gp : moves (-p) g => rootedAdjoint r (gp : G)) ∪ downlinkZero r p g h
 
 /-- The Left option set of a downlink witness. -/
-abbrev downlinkLeftSet (r g h : G) (y : moves .right h → G) : Set G :=
+noncomputable abbrev downlinkLeftSet (r g h : G) (y : moves .right h → G) : Set G :=
   downlinkOptions r .left g h y
 
 /-- The Right option set of a downlink witness. -/
-abbrev downlinkRightSet (r g h : G) (x : moves .left g → G) : Set G :=
+noncomputable abbrev downlinkRightSet (r g h : G) (x : moves .left g → G) : Set G :=
   downlinkOptions r .right h g x
 
 lemma downlinkOptions_nonempty
@@ -410,7 +414,9 @@ lemma downlinked_of_downlinkWitness_mem
           add_right_mem_moves_add hgr (rootedAdjoint r gr),
           not_winsGoingFirst_of_misereOutcome_P
             (misereOutcome_add_rootedAdjoint_eq_P h_isRoot (Hereditary.of_mem_moves hg hgr))⟩
-      · simp_all
+      · simp_all only [
+        Player.forall, Subtype.forall, not_mem_moves_of_isEnd, IsEmpty.forall_iff, implies_true,
+        Player.neg_left]
   · intro hEnd
     apply hRnonempty.ne_empty
     simpa [t, R, ofSets_isEndLike_iff, isEnd_def] using
@@ -429,7 +435,9 @@ lemma downlinked_of_downlinkWitness_mem
           add_right_mem_moves_add hhl (rootedAdjoint r hl),
           not_winsGoingFirst_of_misereOutcome_P
             (misereOutcome_add_rootedAdjoint_eq_P h_isRoot (Hereditary.of_mem_moves hh hhl))⟩
-      · simp_all
+      · simp_all only [
+        Player.forall, Subtype.forall, not_mem_moves_of_isEnd, IsEmpty.forall_iff, implies_true,
+        Player.neg_right]
 
 /--
 If $G$ and $H$ are `RightSeparating`, then $\overline{H}$ and $\overline{G}$

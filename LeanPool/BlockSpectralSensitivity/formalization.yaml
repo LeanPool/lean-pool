@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Block sensitivity can exceed spectral sensitivity squared
+  description: Constructs a total Boolean function on 14011 blocks of 144 bits with
+    block sensitivity at least 14011 and squared spectral sensitivity at most U =
+    7149 + 2 sqrt(150108). Proves the strict separation lambda(f)^2.12 < bs(f), multiplicativity
+    of spectral sensitivity under arbitrary block composition, and an exponential
+    lower bound with factor 14011/U > 1.768 for the self-composed family. Includes
+    reusable finite product probability, an asymmetric Lovasz local lemma, partial
+    Boolean assignments, certificate-family spectral bounds, and a Paley doubly regular
+    tournament. The formalized explicit exponent is 2.12; the exact logarithmic exponent
+    is also retained.
+  authors:
+  - Alex Meiburg
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q17
+  - 05D40
+  - 05C50
+sources:
+- title: Block Sensitivity can exceed Spectral Sensitivity Squared
+  id: https://arxiv.org/abs/2608.00851
+  relationship: formalizes
+related_formalizations:
+- name: Timeroot/BS_Lam
+  id: https://github.com/Timeroot/BS_Lam
+  relationship: adapts
+  note: 'Source revision recorded on import: 7bd39a8d41ee7910d3296d0477ad18f8fff9d870.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BSLambda.Final.exists_bs_gt_lam_rpow
+  - declaration: BSLambda.Final.exists_counterexample
+  - declaration: BSLambda.Final.exists_ratio_blowup
+  - declaration: BSLambda.lam_comp
+  - declaration: BSLambda.LLL.pr_avoid_pos
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,16 +3,12 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import LeanPool.Monlib4.LinearAlgebra.Ips.Pos
-import LeanPool.Monlib4.LinearAlgebra.Ips.Ips
-import LeanPool.Monlib4.LinearAlgebra.Ips.Symm
-import LeanPool.Monlib4.RepTheory.AutMat
-import LeanPool.Monlib4.LinearAlgebra.KroneckerToTensor
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-import LeanPool.Monlib4.LinearAlgebra.Ips.RankOne
+module
+
+public import LeanPool.Monlib4.LinearAlgebra.Ips.Pos
+public import LeanPool.Monlib4.LinearAlgebra.LmulRmul
 import LeanPool.Monlib4.LinearAlgebra.Ips.Basic
-import LeanPool.Monlib4.LinearAlgebra.IsProjPrime
-import Mathlib.Analysis.InnerProductSpace.Orthogonal
+import LeanPool.Monlib4.LinearAlgebra.Ips.Ips
 
 /-!
 
@@ -55,6 +51,8 @@ we finally have (i) if and only if (iv) for idempotent self-adjoint operators on
 
 -/
 
+@[expose] public section
+
 open Module.End
 
 section
@@ -70,7 +68,7 @@ theorem IsIdempotentElem.mem_range_iff {p : E →ₗ[R] E} (hp : IsIdempotentEle
   simp_rw [mem_range]
   refine ⟨fun ⟨y, hy⟩ => ?_, fun h => ⟨x, h⟩⟩
   nth_rw 1 [← hy]
-  rw [← mul_apply, hp.eq, hy]
+  rw [← mul_apply_eq_comp, hp.eq, hy]
 
 variable {U V : Submodule R E} {q : E →ₗ[R] E} (hq : IsIdempotentElem q)
 
@@ -81,7 +79,7 @@ theorem IsIdempotentElem.comp_idempotent_iff
   {E₂ : Type*} [AddCommGroup E₂] [Module R E₂] (p : E₂ →ₗ[R] E) :
     q.comp p = p ↔ LinearMap.range p ≤ LinearMap.range q := by
   simp_rw [LinearMap.ext_iff, comp_apply, ← IsIdempotentElem.mem_range_iff hq,
-    SetLike.le_def, mem_range, forall_exists_index, forall_apply_eq_imp_iff]
+    IsConcreteLE.le_iff, mem_range, forall_exists_index, forall_apply_eq_imp_iff]
 include hq in
 theorem IsIdempotentElem.comp_idempotent_iff'
   {E₂ : Type*} [AddCommGroup E₂] [Module R E₂] (p : E₂ →ₗ[R] E) :
@@ -232,7 +230,7 @@ theorem IsIdempotentElem.isCompl_range_ker {V R : Type _} [Semiring R] [AddCommG
     simp only [Submodule.mem_bot, Submodule.mem_inf, LinearMap.mem_ker, LinearMap.mem_range]
     refine ⟨fun h' => ?_, fun h' => ?_⟩
     · rcases h'.2 with ⟨y, hy⟩
-      rw [← hy, ← IsIdempotentElem.eq h, Module.End.mul_apply, hy]
+      rw [← hy, ← IsIdempotentElem.eq h, mul_apply_eq_comp, hy]
       exact h'.1
     · rw [h', map_zero]
       simp only [true_and]
@@ -248,7 +246,7 @@ theorem IsIdempotentElem.isCompl_range_ker {V R : Type _} [Semiring R] [AddCommG
     intro x
     use ⟨x - T x, ?_⟩, ⟨T x, ?_⟩
     · simp only [sub_add_cancel]
-    · rw [LinearMap.mem_ker, map_sub, ← Module.End.mul_apply, IsIdempotentElem.eq h, sub_self]
+    · rw [LinearMap.mem_ker, map_sub, ← mul_apply_eq_comp, IsIdempotentElem.eq h, sub_self]
     · rw [LinearMap.mem_range]; simp only [exists_apply_eq_apply]
 
 theorem IsCompl.of_orthogonal_projection [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E}
@@ -823,7 +821,7 @@ theorem ContinuousLinearMap.isOrthogonalProjection_iff'
   simp only [and_congr_right_iff]
   intro h
   have := List.TFAE.out (IsIdempotentElem.self_adjoint_is_positive_isOrthogonalProjection_tFAE
-    h) 0 1
+    h) 1 2
   rw [this, isOrthogonalProjection_iff]
   simp only [h, true_and]
 

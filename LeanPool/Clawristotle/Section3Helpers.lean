@@ -3,13 +3,15 @@ Copyright (c) 2026 Vasily Ilin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin
 -/
-import LeanPool.Clawristotle.Defs
+module
+
+public import LeanPool.Clawristotle.Defs
 import LeanPool.Clawristotle.Section2
-import LeanPool.Clawristotle.GaussianHelpers
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Helper Lemmas for Section 3
@@ -18,6 +20,8 @@ Gaussian normalization, gradient of exponential-quadratic functions, Maxwellian
 characterization, and derivative bounds used in the nullspace analysis of the
 Landau operator.
 -/
+
+@[expose] public section
 
 open Matrix Finset BigOperators Real MeasureTheory
 
@@ -277,7 +281,7 @@ lemma parallel_curl_free_affine (g : (Fin 3 → ℝ) → (Fin 3 → ℝ))
           rw [zero_smul, add_zero] at hcomp
           exact hcomp
         simpa [div_eq_inv_mul] using h_lim.tendsto_slope_zero_right
-      exact Submodule.closed_of_finiteDimensional _
+      exact Submodule.isClosed_of_finiteDimensional _
         |> fun h => h.mem_of_tendsto h_lim <|
           Filter.eventually_of_mem self_mem_nhdsWithin
             fun t ht => Submodule.smul_mem _ _ <|
@@ -337,7 +341,7 @@ lemma parallel_curl_free_affine (g : (Fin 3 → ℝ) → (Fin 3 → ℝ))
         · simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
             ContinuousLinearMap.flip_apply]
           apply_rules [ContDiffAt.isSymmSndFDerivAt]
-          exacts [hg_smooth.contDiffAt, by norm_num [minSmoothness]]
+          exacts [hg_smooth.contDiffAt, by simp]
         · exact h_diff_fderiv.differentiable one_ne_zero v
         · exact differentiableAt_const _
         · exact h_diff_fderiv.differentiable one_ne_zero v
@@ -378,7 +382,7 @@ lemma parallel_curl_free_affine (g : (Fin 3 → ℝ) → (Fin 3 → ℝ))
         simp [this, h_zero_deriv]
       have h_diff_c : Differentiable ℝ c := by
         have : ContDiff ℝ 1 (fun v => (fderiv ℝ g v) (Pi.single 0 1) 0) :=
-          (contDiff_apply ℝ ℝ 0).comp (h_diff_fderiv.clm_apply contDiff_const)
+          (contDiff_apply ℝ (fun _ => ℝ) 0).comp (h_diff_fderiv.clm_apply contDiff_const)
         have heq : c = (fun v => (fderiv ℝ g v) (Pi.single 0 1) 0) := by
           funext v; simp [hc, smul_eq_mul]
         rw [heq]

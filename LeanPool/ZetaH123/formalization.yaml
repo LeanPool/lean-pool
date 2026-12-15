@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Thakur's hypotheses on power sums of F_q[t]
+  description: Formalizes four components of Thakur's hypotheses on power sums over
+    finite polynomial rings, including uniqueness and monotonicity results for the
+    carry-free digit optimization problems and the Laurent-series expansion of finite-field
+    power sums.
+  authors:
+  - Evan Chen
+  - Kenny Lau
+  - Ken Ono
+  - Jujian Zhang
+  license: MIT
+classification:
+  msc2020:
+  - 11M38
+  - 11T55
+  - 11G09
+sources:
+- title: Thakur's hypotheses on power sums of F_q[t]
+  id: https://arxiv.org/abs/2606.16239
+  relationship: formalizes
+  authors:
+  - Evan Chen
+  - Ken Ono
+related_formalizations:
+- name: AxiomMath/zeta-h123
+  id: https://github.com/AxiomMath/zeta-h123
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ZetaH123.H1.main_theorem
+  - declaration: ZetaH123.Lem41.main
+  - declaration: ZetaH123.H2.main
+  - declaration: ZetaH123.H3.main_theorem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,8 +3,14 @@ Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rado Kirov
 -/
+module
+
+public import LeanPool.Rado.Surface.Charts
+public import LeanPool.Rado.Complex.SubMean
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import LeanPool.Rado.Complex.Dirichlet
-import LeanPool.Rado.Surface.Charts
+import Mathlib.Analysis.Complex.Harmonic.MeanValue
 
 /-!
 # Harmonic and subharmonic functions on a Riemann surface
@@ -18,6 +24,8 @@ small circles implies it on all circles, via the maximum principle and
 comparison with the Poisson extension.
 -/
 
+@[expose] public section
+
 open Set Topology Metric MeasureTheory InnerProductSpace Complex Filter
 
 namespace Rado
@@ -26,7 +34,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X]
 
 /-- The image of `s` in the chart `e`. -/
-def chartImage (e : OpenPartialHomeomorph X ℂ) (s : Set X) : Set ℂ :=
+noncomputable def chartImage (e : OpenPartialHomeomorph X ℂ) (s : Set X) : Set ℂ :=
   e '' (s ∩ e.source)
 
 omit [ChartedSpace ℂ X] [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] in

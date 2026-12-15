@@ -3,16 +3,18 @@ Copyright (c) 2026 Yunzhou Xie and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yunzhou Xie, Yichen Feng, Jujian Zhang, Yael Dillies
 -/
+module
 
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.RingTheory.SimpleModule.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import Mathlib.Algebra.Category.ModuleCat.Limits
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Algebra.Homology.ShortComplex.Exact
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.CategoryTheory.EffectiveEpi.Basic
+import Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
 import Mathlib.CategoryTheory.Limits.Shapes.Countable
-import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.RingTheory.SimpleRing.Basic
 
 /-!
 # Morita equivalence for matrix algebras
@@ -20,6 +22,8 @@ import Mathlib.RingTheory.SimpleRing.Basic
 This file ports the upstream BrauerGroup development proving the Morita
 equivalence between modules over a ring and over a matrix ring.
 -/
+
+@[expose] public section
 
 open CategoryTheory Matrix Module
 
@@ -34,15 +38,15 @@ variable (ι : Type w) [Fintype ι] [Inhabited ι] [DecidableEq ι]
 instance instModuleMatrixForallLeanPool (M : Type*) [AddCommGroup M] [Module R M] :
     Module M[ι, R] (ι → M) where
   smul N v i := ∑ j : ι, N i j • v j
-  one_smul v := funext fun i ↦ show ∑ _, _ = _ by simp [one_apply]
+  one_smul v := funext fun i ↦ show ∑ _, _ = _ by simp [Matrix.one_apply]
   mul_smul N₁ N₂ v := funext fun i ↦ show ∑ _, _ = ∑ _, _ • (∑ _, _) by
-    simp_rw [mul_apply, Finset.smul_sum, Finset.sum_smul, SemigroupAction.mul_smul]
+    simp_rw [Matrix.mul_apply, Finset.smul_sum, Finset.sum_smul, SemigroupAction.mul_smul]
     rw [Finset.sum_comm]
   smul_zero v := funext fun i ↦ show ∑ _, _ = _ by simp
   smul_add N v₁ v₂ := funext fun i ↦ show ∑ j : ι, N i j • (v₁ + v₂) j = (∑ _, _) + (∑ _, _) by
     simp [Finset.sum_add_distrib]
   add_smul N₁ N₂ v := funext fun i ↦ show ∑ j : ι, (N₁ + N₂) i j • v j = (∑ _, _) + (∑ _, _) by
-    simp [add_smul, Finset.sum_add_distrib]
+    simp [Matrix.add_apply, add_smul, Finset.sum_add_distrib]
   zero_smul v := funext fun i ↦ show ∑ _, _ = _ by simp
 
 /-- The functor sending an `R`-module to the coordinatewise module over `ι × ι` matrices. -/
@@ -310,7 +314,7 @@ noncomputable def matrix.counitIsoHomMap (M : ModuleCat M[ι, R]) :
       rw [show x = ∑ i : ι, (single i i 1 : M[ι, R]) • x by
         rw [← Finset.sum_smul, show ∑ i : ι, (single i i 1 : M[ι, R]) = 1 by
           ext
-          simp only [sum_apply, single, one_apply]
+          simp only [Matrix.sum_apply, single, of_apply, Matrix.one_apply]
           split_ifs with h
           · simp_all
           · apply Finset.sum_eq_zero

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Euclidean Jordan algebras and the frame Peirce decomposition
+  description: 'The frame Peirce decomposition: relative to a Jordan frame, a Euclidean
+    Jordan algebra is the internal direct sum of the blocks V_ij over unordered pairs
+    of frame indices, and in finite dimension the diagonal blocks are lines, dim V_ii
+    = 1 - the Faraut-Koranyi table entry. The frame is carried as data, so frame conjugacy
+    is sidestepped and nothing here claims anything about the rank of J. Machine checked,
+    not peer reviewed, no priority claim.'
+  authors:
+  - Bryan Ehrlich
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 17C20
+  - 17C27
+  - 17C37
+  - 17C65
+  - 17A15
+  - 46L70
+sources:
+- title: Euclidean Jordan algebras and the frame Peirce decomposition
+  id: https://github.com/ehrlich-b/euclidean-jordan
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: ehrlich-b/euclidean-jordan
+  id: https://github.com/ehrlich-b/euclidean-jordan
+  relationship: adapts
+  note: 'Source revision recorded on import: a83407e4dbf73c77c31a2291c02f20b37a5ebbaf.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: EuclideanJordan.frameBlock_isInternal
+  - declaration: EuclideanJordan.finrank_frameBlock_diag
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

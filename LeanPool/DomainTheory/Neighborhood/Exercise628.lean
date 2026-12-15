@@ -3,8 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Lemma615
+public import LeanPool.DomainTheory.Neighborhood.Lemma615
 import LeanPool.DomainTheory.Neighborhood.Proposition612
 import Mathlib.Data.Fintype.Powerset
 
@@ -67,6 +68,8 @@ Everything is **choice-free at the relational core** (`projElementEmbedding`,
 genuinely
 unavoidable, as it extracts a `Fintype` from `Finite` and a surjection's section.
 -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -163,7 +166,7 @@ theorem finite_element_of_isFinite {α : Type*} {D : NeighborhoodSystem α} (h :
   intro X
   by_cases hX : D.mem X
   · have := Set.ext_iff.mp hxy ⟨X, hX⟩
-    simpa using this
+    simpa only [Set.mem_ofPred_eq] using this
   · exact ⟨fun hmem => absurd (x.sub hmem) hX, fun hmem => absurd (y.sub hmem) hX⟩
 
 /-- **Exercise 6.28 (Scott 1981, PRG-19; suggested by G. Plotkin).** If `𝒟` and

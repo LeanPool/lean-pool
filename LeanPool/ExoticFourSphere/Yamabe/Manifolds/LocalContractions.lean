@@ -1,0 +1,45 @@
+/-
+Copyright (c) 2026 OpenAI. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+-/
+module
+
+public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Boundary
+public import Mathlib.Topology.Homotopy.LocallyContractible
+import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothPaths
+import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
+
+/-!
+A manifold with half-manifold charts is strongly locally contractible.
+-/
+
+namespace ExoticFourSphere
+
+namespace Yamabe.Manifolds
+open Set Filter ContinuousMap
+
+public theorem HasBoundaryCharts.stronglyLocallyContractibleSpace
+    (X : Type*) [TopologicalSpace X] [Space X]
+    {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (n : ℕ∞) [HasBoundaryCharts X n] :
+    StronglyLocallyContractibleSpace X where
+  contractible_basis x := by
+    rw [hasBasis_self]
+    intro s hs
+    have hx : BoundaryChartAt n x := HasBoundaryCharts.chart x
+    obtain ⟨u, hu, hxu, hus, γ, hγ, h0, h1, hm, -⟩ := hx.exists_contract hs
+    refine ⟨u, hu.mem_nhds hxu, ?_, hus⟩
+    rw [contractible_iff_id_nullhomotopic]
+    refine ⟨⟨x, hxu⟩, Homotopic.symm ⟨?_⟩⟩
+    exact
+      { toFun := fun p => ⟨γ (p.2, p.1), hm ⟨p.2.property, trivial⟩⟩
+        continuous_toFun := (hγ.continuousOn.comp_continuous
+          (continuous_snd.subtype_val.prodMk continuous_fst.subtype_val)
+          (fun p => ⟨p.2.property, trivial⟩)).subtype_mk _
+        map_zero_left := fun y => Subtype.ext (h0 y y.property)
+        map_one_left := fun y => Subtype.ext (h1 y y.property) }
+
+end Yamabe.Manifolds
+
+end ExoticFourSphere

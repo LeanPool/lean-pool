@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Corless's nilpotent Bohemian matrix conjecture
+  description: Classifies the nilpotent complex skew-symmetric tridiagonal matrices
+    with superdiagonal entries in {1, i} and counts them in each admissible dimension.
+    The proof relates characteristic polynomials to weighted path matching polynomials,
+    then uses the mod-2 dimension restriction and a mod-4 folding argument to recover
+    the recursive superdiagonal vectors.
+  authors:
+  - Marcel Blattner
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 15A18
+  - 05C31
+sources:
+- title: Corless's nilpotent Bohemian matrix conjecture
+  id: https://doi.org/10.5206/mt.v1i2.14360
+  relationship: formalizes
+related_formalizations:
+- name: marcelbtec/corless-nilpotent
+  id: https://github.com/marcelbtec/corless-nilpotent
+  relationship: adapts
+  note: 'Source revision recorded on import: 1f4fa000540c5f8ab3f657fa436adb45a1404ade.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Corless.corless_conjecture
+  - declaration: Corless.card_nilpotent
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

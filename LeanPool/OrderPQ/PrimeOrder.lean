@@ -3,11 +3,22 @@ Copyright (c) 2026 Scott Harper, Peiran Wu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Harper, Peiran Wu
 -/
+module
+
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.SetTheory.Cardinal.Finite
 import LeanPool.OrderPQ.IsCyclic
+import LeanPool.OrderPQ.MonoidHom
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # LeanPool.OrderPQ.PrimeOrder
 -/
+
+@[expose] public section
 
 lemma ne_iff_eq_of_or_and_ne {α : Type*} {a b c : α} (h1 : a = b ∨ a = c) (h2 : b ≠ c) :
     a ≠ b ↔ a = c :=
@@ -19,13 +30,13 @@ variable {G : Type*} [Group G] [IsSimpleGroup G]
 
 @[to_additive]
 lemma ne_bot_iff_eq_top_of_normal {H : Subgroup G} (h : H.Normal) : H ≠ ⊤ ↔ H = ⊥ := by
-  exact ne_iff_eq_of_or_and_ne (eq_bot_or_eq_top_of_normal H h).symm bot_ne_top.symm
+  exact ne_iff_eq_of_or_and_ne h.eq_bot_or_eq_top.symm bot_ne_top.symm
 
 @[to_additive]
 lemma monoidHom_injective_or_eq_one {H : Type*} [Group H] (φ : G →* H) :
     Function.Injective φ ∨ φ = 1 := by
   rw [← MonoidHom.ker_eq_bot_iff φ, ← MonoidHom.ker_eq_top_iff (f := φ)]
-  exact eq_bot_or_eq_top_of_normal φ.ker φ.normal_ker
+  exact φ.normal_ker.eq_bot_or_eq_top
 
 @[to_additive]
 lemma monoidHom_ne_one_iff_injective {H : Type*} [Group H] (φ : G →* H) :

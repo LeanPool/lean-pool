@@ -40,7 +40,12 @@ noncomputable def toForm : ShortTree → AugmentedForm.{u}
             ShortTree.toForm ((p.cases L R).get i)))
         (fun p => p.cases tL tR)
   decreasing_by
-    cases p
+    · cases p <;>
+        simp only [Player.cases, ShortTree.mk.sizeOf_spec]
+      all_goals
+        have h := List.sizeOf_get _ i
+        simp only [Player.cases] at h
+        omega
     all_goals
       simp only [Player.cases, ShortTree.mk.sizeOf_spec]
       have h := List.sizeOf_get _ i
@@ -75,7 +80,10 @@ theorem exists_list_image (S : Set AugmentedForm.{u}) (hfin : S.Finite)
   choose f hf using h_ext
   refine ⟨hfin.toFinset.attach.toList.map (fun y => f y.val (hfin.mem_toFinset.mp y.prop)), ?_⟩
   ext y
-  simp_all
+  simp_all only [
+    List.mem_map, Finset.mem_toList, Finset.mem_attach, true_and, Subtype.exists,
+    Set.Finite.mem_toFinset, Set.mem_image, Set.mem_ofPred_eq, ↓existsAndEq, exists_prop,
+    exists_eq_right]
 
 /--
 Every short augmented form is in the range of `toForm`.

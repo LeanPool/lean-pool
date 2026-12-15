@@ -1,7 +1,7 @@
 """Post project metadata advisory comments on open pull requests.
 
 The advisory is intentionally deterministic and does not execute pull request
-code. It reads ``LeanPool/projects.yml`` from the PR base and head commits via
+code. It reads the project registry from the PR base and head commits via
 the GitHub API, detects added or changed project entries, enriches those
 entries with source-repository metadata, then creates or updates a sticky PR
 conversation comment.
@@ -32,7 +32,12 @@ from urllib.parse import quote
 
 import yaml
 
+from lean_pool.registry import RemoteRegistryError, remote_text
+
 ADVISORY_MARKER = "<!-- lean-pool-project-advisory -->"
+# The account the workflow's token comments as. Anyone can write the marker
+# into a comment of their own, so the marker alone does not make a comment ours.
+ADVISORY_AUTHOR = "github-actions[bot]"
 PROJECTS_PATH = "LeanPool/projects.yml"
 TOOLCHAIN_PATH = "lean-toolchain"
 UNKNOWN = "unknown"
@@ -42,7 +47,7 @@ _TOOLCHAIN_PREFIX_RE = re.compile(r"^leanprover/lean4:", re.IGNORECASE)
 
 @dataclass(frozen=True)
 class ProjectEntry:
-    """Project metadata read from ``LeanPool/projects.yml``."""
+    """Project metadata read from the project registry."""
 
     slug: str
     title: str
@@ -67,6 +72,7 @@ class PullRequestRef:
     base_sha: str
     head_repo: str
     head_sha: str
+    state: str = "open"
 
 
 @dataclass(frozen=True)
@@ -86,6 +92,14 @@ class AdvisoryRow:
     project: ProjectEntry
     change_kind: str
     metadata: UpstreamMetadata
+
+
+class StalePullRequestError(Exception):
+    """A pull request is closed or no longer at the commit an advisory is for."""
+
+
+class InvalidCardError(Exception):
+    """A pull request's own project cards cannot be read as a registry."""
 
 
 def run_gh(*args: str, stdin: str | None = None) -> str:
@@ -143,12 +157,55 @@ def list_open_pr_numbers(repo_full_name: str) -> list[int]:
     return [int(line) for line in raw.splitlines() if line.strip()]
 
 
+def pull_requests_at_head(repo_full_name: str, head: str, head_sha: str) -> list[int]:
+    """Return the open pull requests from one branch that are at one commit.
+
+    A branch may have a pull request against each of several bases. Each of
+    them is at the commit and gets its own advisory, so none is singled out.
+
+    Args:
+        repo_full_name: Repository that receives the pull requests.
+        head: The source branch as ``owner:branch``.
+        head_sha: The commit the pull requests must be at.
+
+    Returns:
+        The matching pull request numbers.
+    """
+    raw = run_gh(
+        "api",
+        "--method",
+        "GET",
+        f"repos/{repo_full_name}/pulls",
+        "-f",
+        "state=open",
+        "-f",
+        f"head={head}",
+        "--paginate",
+        "--jq",
+        '.[] | "\\(.number) \\(.head.sha)"',
+    )
+    rows = [line.split() for line in raw.splitlines() if line.strip()]
+    return [int(number) for number, sha in rows if sha == head_sha]
+
+
+def is_open_at(repo_full_name: str, pr_number: int, head_sha: str) -> bool:
+    """Report whether a pull request is open and still at the given commit."""
+    pull = _gh_json(f"repos/{repo_full_name}/pulls/{pr_number}")
+    return pull["state"] == "open" and pull["head"]["sha"] == head_sha
+
+
 def project_changes(
     base_projects_text: str, head_projects_text: str
 ) -> list[ProjectChange]:
     """Return project entries added or changed between base and head YAML."""
-    base_projects = _load_projects(base_projects_text)
-    head_projects = _load_projects(head_projects_text)
+    return _changes(
+        _load_projects(base_projects_text), _load_projects(head_projects_text)
+    )
+
+
+def _changes(
+    base_projects: dict[str, ProjectEntry], head_projects: dict[str, ProjectEntry]
+) -> list[ProjectChange]:
     changes: list[ProjectChange] = []
     for slug in sorted(head_projects):
         head_project = head_projects[slug]
@@ -198,17 +255,44 @@ def advisory_rows_for_pr(
     pr_number: int,
     *,
     metadata_cache: dict[str, UpstreamMetadata] | None = None,
+    expected_head: str | None = None,
 ) -> list[AdvisoryRow]:
-    """Build advisory rows for a pull request."""
+    """Build advisory rows for a pull request.
+
+    Args:
+        repo_full_name: Repository of the pull request.
+        pr_number: The pull request.
+        metadata_cache: Upstream metadata already fetched in this run.
+        expected_head: Commit the rows must describe.
+
+    Returns:
+        One row per project entry the pull request adds or changes.
+
+    Raises:
+        StalePullRequestError: The pull request read for the rows is closed or at
+            another commit than ``expected_head``.
+        InvalidCardError: A card at the pull request's commit is not valid. The
+            required checks report it to the author; there is nothing to advise on.
+    """
     pr_ref = _fetch_pr_ref(repo_full_name, pr_number)
-    base_projects = _fetch_file_text(pr_ref.base_repo, PROJECTS_PATH, pr_ref.base_sha)
-    head_projects = _fetch_file_text(pr_ref.head_repo, PROJECTS_PATH, pr_ref.head_sha)
+    if expected_head and (pr_ref.state, pr_ref.head_sha) != ("open", expected_head):
+        raise StalePullRequestError(pr_number)
+    base_text = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
+    base_projects = None if base_text is None else _load_projects(base_text)
+    try:
+        # A legacy registry is returned as written, so it is parsed here too.
+        head_text = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
+        head_projects = None if head_text is None else _load_projects(head_text)
+    except RemoteRegistryError:
+        raise
+    except (ValueError, TypeError, yaml.YAMLError) as error:
+        raise InvalidCardError(" ".join(str(error).split())) from error
     if base_projects is None or head_projects is None:
         return []
 
     cache = metadata_cache if metadata_cache is not None else {}
     rows: list[AdvisoryRow] = []
-    for change in project_changes(base_projects, head_projects):
+    for change in _changes(base_projects, head_projects):
         cache_key = change.project.github_repo or f"project:{change.project.slug}"
         metadata = cache.get(cache_key)
         if metadata is None:
@@ -282,6 +366,7 @@ def post_sticky_comment(
     body: str,
     *,
     dry_run: bool = False,
+    expected_head: str | None = None,
 ) -> str:
     """Create or update the advisory comment on one PR.
 
@@ -290,9 +375,12 @@ def post_sticky_comment(
         pr_number: Pull request number.
         body: Full Markdown comment body.
         dry_run: Print intended action without writing to GitHub.
+        expected_head: Commit the body is for. The pull request is read once
+            more after the comment lookup, and nothing is written if it is
+            closed or at another commit by then.
 
     Returns:
-        ``created``, ``updated``, ``unchanged``, or ``dry-run``.
+        ``created``, ``updated``, ``unchanged``, ``stale`` or ``dry-run``.
     """
     existing = _find_existing_comment(repo_full_name, pr_number)
     if dry_run:
@@ -301,9 +389,11 @@ def post_sticky_comment(
         print(body)
         return "dry-run"
 
+    if existing is not None and existing.get("body") == body:
+        return "unchanged"
+    if expected_head and not is_open_at(repo_full_name, pr_number, expected_head):
+        return "stale"
     if existing is not None:
-        if existing.get("body") == body:
-            return "unchanged"
         run_gh(
             "api",
             "-X",
@@ -333,11 +423,36 @@ def update_pr_advisory(
     *,
     metadata_cache: dict[str, UpstreamMetadata] | None = None,
     dry_run: bool = False,
+    expected_head: str | None = None,
 ) -> str:
-    """Render and post the advisory for one PR."""
-    rows = advisory_rows_for_pr(
-        repo_full_name, pr_number, metadata_cache=metadata_cache
-    )
+    """Render and post the advisory for one PR.
+
+    Args:
+        repo_full_name: Repository of the pull request.
+        pr_number: The pull request.
+        metadata_cache: Upstream metadata already fetched in this run.
+        dry_run: Print the action instead of writing the comment.
+        expected_head: Commit the advisory is for. A pull request that is
+            closed or at another commit, in the read the rows come from or
+            just before the write, gets nothing: its newer push starts its
+            own run.
+
+    Returns:
+        ``created``, ``updated``, ``unchanged``, ``skipped``, ``stale`` or
+        ``invalid-card``.
+    """
+    try:
+        rows = advisory_rows_for_pr(
+            repo_full_name,
+            pr_number,
+            metadata_cache=metadata_cache,
+            expected_head=expected_head,
+        )
+    except StalePullRequestError:
+        return "stale"
+    except InvalidCardError as error:
+        print(f"PR #{pr_number}: its project cards cannot be read: {error}")
+        return "invalid-card"
     if not rows:
         if dry_run:
             print(
@@ -350,6 +465,7 @@ def update_pr_advisory(
         pr_number,
         render_comment(rows),
         dry_run=dry_run,
+        expected_head=expected_head,
     )
 
 
@@ -368,19 +484,55 @@ def main(argv: list[str] | None = None) -> int:
         help="PR number to update. May be passed more than once.",
     )
     parser.add_argument(
+        "--head",
+        help=(
+            "Source branch as owner:branch. Selects every open PR from it "
+            "that is at --head-sha, instead of the PRs named by --pr-number."
+        ),
+    )
+    parser.add_argument(
+        "--head-sha",
+        help="Commit the PRs of --head must be at, and still be at when posting.",
+    )
+    parser.add_argument(
+        "--expected-head",
+        help="With --pr-number: post only while the PR is open at this commit.",
+    )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="Print the selected PR numbers as a JSON list and post nothing.",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Render actions without creating or updating comments.",
     )
     args = parser.parse_args(argv)
+    if bool(args.head) != bool(args.head_sha):
+        parser.error("--head and --head-sha must be given together")
+    if args.head and args.pr_number:
+        parser.error("--head cannot be combined with --pr-number")
+    if args.expected_head and not args.pr_number:
+        parser.error("--expected-head needs --pr-number")
 
     repo_full_name = (args.repo or resolve_repo_full_name()).strip()
-    pr_numbers = _resolve_pr_numbers(repo_full_name, args.pr_number)
+    if args.head:
+        pr_numbers = pull_requests_at_head(repo_full_name, args.head, args.head_sha)
+    else:
+        pr_numbers = _resolve_pr_numbers(repo_full_name, args.pr_number)
+    if args.list:
+        print(json.dumps(pr_numbers))
+        return 0
+    if not pr_numbers and args.head:
+        print(f"No open PR from {args.head} is at {args.head_sha}.")
+        return 0
     if not pr_numbers:
         print("No open PRs found.")
         return 0
 
     metadata_cache: dict[str, UpstreamMetadata] = {}
+    failed = False
     for pr_number in pr_numbers:
         try:
             action = update_pr_advisory(
@@ -388,18 +540,21 @@ def main(argv: list[str] | None = None) -> int:
                 pr_number,
                 metadata_cache=metadata_cache,
                 dry_run=args.dry_run,
+                expected_head=args.head_sha or args.expected_head,
             )
-        except subprocess.CalledProcessError as error:
+        except (subprocess.SubprocessError, RemoteRegistryError) as error:
+            # The other pull requests still get theirs, and the run then fails:
+            # a refusal that only printed went unnoticed for five months.
             print(
                 f"PR #{pr_number}: advisory comment failed; "
-                "continuing because this workflow is non-blocking.",
+                "continuing with the other pull requests.",
                 file=sys.stderr,
             )
-            if error.stderr:
-                print(error.stderr, file=sys.stderr)
+            print(getattr(error, "stderr", None) or error, file=sys.stderr)
             action = "comment-failed"
+            failed = True
         print(f"PR #{pr_number}: {action}")
-    return 0
+    return 1 if failed else 0
 
 
 def _resolve_pr_numbers(
@@ -451,6 +606,7 @@ def _fetch_pr_ref(repo_full_name: str, pr_number: int) -> PullRequestRef:
         base_sha=base["sha"],
         head_repo=head_repo["full_name"],
         head_sha=head["sha"],
+        state=pr["state"],
     )
 
 
@@ -462,12 +618,22 @@ def _fetch_file_text(repo_full_name: str, path: str, ref: str) -> str | None:
         payload = _gh_json(endpoint)
     except subprocess.CalledProcessError:
         return None
-    content = payload.get("content")
+    except json.JSONDecodeError as error:
+        # Not an answer about the file: the pull request's content is unknown.
+        raise RemoteRegistryError("GitHub's answer is unreadable") from error
+    content = payload.get("content") if isinstance(payload, dict) else None
     if not isinstance(content, str):
         return None
     if payload.get("encoding") != "base64":
         return None
-    return base64.b64decode(content).decode("utf-8")
+    try:
+        # GitHub wraps the encoded text in lines; anything else is not base64.
+        raw = base64.b64decode("".join(content.split()), validate=True)
+    except ValueError as error:
+        # `binascii.Error`, or a plain `ValueError` for text that is not ASCII.
+        raise RemoteRegistryError("GitHub's answer is unreadable") from error
+    # A file that is not UTF-8 is the file's fault and stays a content error.
+    return raw.decode("utf-8")
 
 
 def _gh_json(endpoint: str) -> Any:
@@ -519,7 +685,9 @@ def _find_existing_comment(
         if not line.strip():
             continue
         comment = json.loads(line)
-        if str(comment.get("body") or "").startswith(ADVISORY_MARKER):
+        author = (comment.get("user") or {}).get("login")
+        body = str(comment.get("body") or "")
+        if author == ADVISORY_AUTHOR and body.startswith(ADVISORY_MARKER):
             return comment
     return None
 

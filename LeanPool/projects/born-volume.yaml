@@ -1,0 +1,73 @@
+slug: born-volume
+title: Born weights for unitarily invariant random pure states
+summary: >-
+  Constructs the unique unitarily invariant probability measure on finite-dimensional complex
+  projective space and computes the law of the squared coordinate moduli. In free coordinates
+  the law is normalized Lebesgue measure on the open probability simplex. It gives the
+  measures of simplex cells determined by a unit vector and the almost-sure limit of their
+  sample frequencies for pairwise independent states. Fubini–Study measure here means the
+  invariant probability measure obtained from Haar measure on the unitary group.
+branch: probability and mathematical physics
+entry_module: LeanPool.BornVolume
+authors:
+- Zayn Blore
+source:
+  title: Born weights are Fubini–Study volumes, in Lean
+  url: https://github.com/zblore/born-volume-lean/tree/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99
+  github_repo: zblore/born-volume-lean
+  commit: f010a36f123a02b04c9fa52bc0a7fb1a4188ef99
+  announcement_url: https://github.com/zblore/born-volume-lean/commit/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99
+  announcement_date: '2026-11-17T17:02:39Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Zayn Blore directed and checked the Lean proofs drafted with Claude Code. The extracted library
+  continues his csd-lean4 development at d017e3b77d7e33f34c67dd8b5527868f462b024d.
+main_declarations:
+- BornVolume.born_vector_uniform_of_invariant
+- BornVolume.born_weight_eq_measure_cell
+- BornVolume.born_weight_eq_measure_apexCell
+- BornVolume.born_frequencies_tendsto_born_weights
+main_results:
+- declaration: BornVolume.born_vector_uniform_of_invariant
+  informal: >-
+    The squared coordinate moduli of a random ray drawn from a unitarily invariant
+    probability measure have the uniform simplex law, with density M! in M free coordinates.
+  source_ref: >-
+    Życzkowski and Sommers, arXiv:quant-ph/0012101, Section II and Appendix A, for the flat
+    Dirichlet law of normalized squared complex Gaussian coordinates. Blore states
+    and proves the version for every unitarily invariant measure at
+    https://github.com/zblore/born-volume-lean/blob/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99/BornVolumeLean/Volume/BornWeight.lean#L106-L119
+- declaration: BornVolume.born_weight_eq_measure_cell
+  informal: >-
+    The set of rays whose free coordinates lie in the open simplex coned from a unit
+    vector's Born vector opposite vertex i among the free-coordinate vertices has invariant
+    measure equal to the squared modulus of the unit vector's coordinate i.
+  source_ref: >-
+    Blore's coordinate replacement map and measure formula at
+    https://github.com/zblore/born-volume-lean/blob/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99/BornVolumeLean/Volume/BornWeight.lean#L62-L75
+- declaration: BornVolume.born_weight_eq_measure_apexCell
+  informal: >-
+    The analogous cell opposite the remaining simplex vertex has invariant measure equal
+    to the squared modulus of the unit vector's last coordinate.
+  source_ref: >-
+    Blore's affine map and measure formula for the remaining cell at
+    https://github.com/zblore/born-volume-lean/blob/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99/BornVolumeLean/Volume/BornWeight.lean#L79-L91
+- declaration: BornVolume.born_frequencies_tendsto_born_weights
+  informal: >-
+    For measurable pairwise independent states with the invariant law, almost surely
+    the empirical frequency of each of the cells determined by a fixed unit vector converges
+    to the corresponding squared coordinate modulus.
+  source_ref: >-
+    Blore's indicator-frequency limit using Mathlib's pairwise independent strong law at
+    https://github.com/zblore/born-volume-lean/blob/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99/BornVolumeLean/Volume/BornFrequency.lean#L156-L185
+tags:
+- projective space
+- Haar measure
+- Dirichlet distribution
+- quantum probability
+msc:
+- 81P45
+- 60D05
+- 58D19

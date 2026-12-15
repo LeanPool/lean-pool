@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Radó's theorem for Riemann surfaces
+  description: Proves that every connected Hausdorff one-dimensional complex manifold
+    is second countable. The development constructs a nonconstant harmonic function
+    by Perron's method, builds the étale space of its harmonic-conjugate germs, and
+    applies a formalized Poincaré-Volterra lemma to its discrete-fiber evaluation
+    map.
+  authors:
+  - Rado Kirov
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 30F15
+  - 30F20
+  - 54D65
+sources:
+- title: Radó's theorem for Riemann surfaces
+  id: https://github.com/rkirov/jordan_pick
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: rkirov/jordan_pick
+  id: https://github.com/rkirov/jordan_pick
+  relationship: adapts
+  note: 'Source revision recorded on import: b3c9b7cf7358bf81a077d78ad67e6e8247869ddd.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: rado_riemannSurface
+  - declaration: Rado.poincare_volterra
+  - declaration: Rado.exists_harmonic_extension
+  - declaration: Rado.IsPerronFamily.surfaceHarmonicOn_perronSup
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

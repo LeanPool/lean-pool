@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Chvátal's conjecture and sharp Boolean correlation
+  description: Formalizes Chang, Liu, and Liu's proof that a hereditary family on
+    a finite nonempty ground set has a largest intersecting subfamily that is a star.
+    Develops the sharp Boolean Fourier correlation inequality, its antipodal and quadratic
+    forms, sharpness examples, and the weighted star theorem for nonnegative decreasing
+    weights.
+  authors:
+  - Boon Suan Ho
+  - Chvatal formalization contributors
+  license: MIT
+classification:
+  msc2020:
+  - 05D05
+  - 60E15
+sources:
+- title: A proof of Chvátal's conjecture via a sharp correlation inequality
+  id: https://arxiv.org/abs/2609.19123v1
+  relationship: formalizes
+  authors:
+  - Fan Chang
+  - Hong Liu
+  - Miao Liu
+related_formalizations:
+- name: boonsuan/chvatal
+  id: https://github.com/boonsuan/chvatal
+  relationship: adapts
+  note: 'Source revision recorded on import: c19ed3aaac9e42d446f963a862d39d8a09eddbf9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Chvatal.chvatal
+  - declaration: Chvatal.sharp_correlation
+  - declaration: Chvatal.exists_largest_intersecting_star
+  - declaration: Chvatal.two_spectral_le_quadratic_covariance
+  - declaration: Chvatal.antipodal_correlation
+  - declaration: Chvatal.andFunction_sharp
+  - declaration: Chvatal.exists_largest_weighted_intersecting_star
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

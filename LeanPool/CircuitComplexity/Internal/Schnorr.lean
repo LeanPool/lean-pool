@@ -3,10 +3,12 @@ Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Samuel Schlesinger
 -/
+module
+
+public import LeanPool.CircuitComplexity.XOR
+public import LeanPool.CircuitComplexity.Internal.CircDesc
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.IntervalCases
-import LeanPool.CircuitComplexity.XOR
-import LeanPool.CircuitComplexity.Internal.CircDesc
 
 
 /-! # Internal: Schnorr's Lower Bound for XOR Circuits
@@ -16,6 +18,8 @@ The public definitions (`Schnorr.xorBool`, `Schnorr.xorBool_flip`,
 `Schnorr.xorBool_essential`) are in `Circ.XOR`. The public theorem
 `schnorr_lower_bound_circuit` is accessible through `Circ.Schnorr`.
 -/
+
+@[expose] public section
 
 namespace CircuitComplexity
 
@@ -865,7 +869,7 @@ private theorem restrictD_false_components {n s : Nat} (d : CircDesc (n + 1) s) 
     (d_r g).2.1.2.val = (if (d g).2.1.2.val = 0 then n + g.val else (d g).2.1.2.val - 1) := by
   refine ⟨rfl, ?_, ?_, ?_, ?_⟩ <;>
     · simp only [restrictD, remapWireR]
-      split_ifs <;> simp_all <;> omega
+      split_ifs <;> first | omega | simp_all
 
 /-- When neither effective wire of a restricted gate is a back-reference (both
     have index `≥ n + g.val`), the gate output is the constant determined by the

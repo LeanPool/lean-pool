@@ -3,16 +3,14 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Spacetime.PositiveTimeTestFunction
-import LeanPool.OSforGFF.Covariance.Momentum
-import LeanPool.OSforGFF.OS.OS3MixedRep
-import LeanPool.OSforGFF.OS.OS3MixedRepInfra
-import LeanPool.OSforGFF.Covariance.Parseval
+public import LeanPool.OSforGFF.Spacetime.PositiveTimeTestFunction
+public import LeanPool.OSforGFF.Covariance.Parseval
+public import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
 import LeanPool.OSforGFF.Covariance.Position
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import LeanPool.OSforGFF.OS.OS3MixedRep
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # OS3 — Covariance Reflection Positivity
@@ -31,6 +29,8 @@ perfect square ∫ (1/ω)|F_ω(kbar)|² dkbar with F_ω(kbar) = ∫ ftilde(t,kba
 - `freeCovariance_reflection_positive_bilinear`: ⟨Θf, Cf⟩ ≥ 0 (complex)
 - `freeCovariance_reflection_positive_real`: real-valued version
 -/
+
+@[expose] public section
 
 namespace QFT
 
@@ -144,14 +144,14 @@ theorem mixed_representation (f : TestFunctionℂ)
 lemma energy_pos (k_sp : SpatialCoords) : 0 < Real.sqrt (‖k_sp‖^2 + m^2) := by
   apply Real.sqrt_pos_of_pos
   have hm : 0 < m := Fact.out
-  nlinarith [sq_nonneg ‖k_sp‖]
+  nlinarith only [hm, sq_nonneg ‖k_sp‖]
 
 /-! ## Part 5: Factorization Helpers -/
 
 omit [Fact (0 < m)] in
 lemma abs_neg_sum_nonneg (x0 y0 : ℝ) (hx : 0 ≤ x0) (hy : 0 ≤ y0) :
     |-x0 - y0| = x0 + y0 := by
-  rw [abs_of_nonpos (by linarith : -x0 - y0 ≤ 0)]; ring
+  rw [abs_of_nonpos (by linarith only [hx, hy] : -x0 - y0 ≤ 0)]; ring
 
 omit [Fact (0 < m)] in
 lemma spatialDot_sub (k_sp x_sp y_sp : SpatialCoords) :
@@ -185,7 +185,7 @@ omit [Fact (0 < m)] in
 lemma spatialDot_neg_left (k_sp x_sp : SpatialCoords) :
     spatialDot (-k_sp) x_sp = -spatialDot k_sp x_sp := by
   simp only [spatialDot]
-  simp_all
+  simp_all only [Nat.add_one_sub_one, PiLp.neg_apply, neg_mul, Finset.sum_neg_distrib]
 
 omit [Fact (0 < m)] in
 lemma xIntegralFactor_eq_conj_neg (f : TestFunctionℂ) (k_sp : SpatialCoords)
@@ -209,9 +209,11 @@ lemma xIntegralFactor_eq_conj_neg (f : TestFunctionℂ) (k_sp : SpatialCoords)
   rw [h_ic]
   congr 1; ext x; simp only [map_mul]
   have h_star_exp : ∀ z : ℂ, starRingEnd ℂ (Complex.exp z) = Complex.exp (starRingEnd ℂ z) := by
-    simp_all
+    simp_all only [Fin.isValue, norm_neg, mul_neg, neg_mul, neg_neg, implies_true, map_mul,
+      exp_conj]
   simp only [h_star_exp]
-  simp_all
+  simp_all only [Fin.isValue, norm_neg, mul_neg, neg_mul, neg_neg, implies_true, map_mul, map_neg,
+    conj_ofReal, conj_I, exp_conj]
 
 omit [Fact (0 < m)] in
 lemma yIntegralFactor_eq_neg (f : TestFunctionℂ) (k_sp : SpatialCoords) :
@@ -220,7 +222,7 @@ lemma yIntegralFactor_eq_neg (f : TestFunctionℂ) (k_sp : SpatialCoords) :
   simp only [yIntegralFactor, weightedLaplaceFourier]
   have h_norm : ‖-k_sp‖ = ‖k_sp‖ := norm_neg_eq k_sp
   have h_dot : ∀ x_sp, spatialDot (-k_sp) x_sp = -spatialDot k_sp x_sp := spatialDot_neg_left k_sp
-  simp_all
+  simp_all only [norm_neg, Fin.isValue, neg_mul, ofReal_neg, mul_neg, neg_neg]
 
 /-! ## Part 6: Factorization to Squared Norm (Direct Approach) -/
 
@@ -420,7 +422,7 @@ The result extends to real test functions via embedding.
 /-- For real test functions, `star (toComplex f) = compTimeReflection (toComplex f)`.
     This is because conjugation is identity for real-valued functions.
 -/
-lemma star_toComplex_eq_compTimeReflection (f : TestFunction) :
+lemma star_toComplex_eq_compTimeReflection (f : OSforGFF.TestFunction) :
     star (toComplex f) = compTimeReflection (toComplex f) := by
   ext x
   -- star f is defined as starTestFunction f
@@ -433,19 +435,20 @@ lemma star_toComplex_eq_compTimeReflection (f : TestFunction) :
 /-- The rpInnerProduct of a real test function equals the complex bilinear form
     with compTimeReflection.
 -/
-lemma rpInnerProduct_toComplex_eq (m : ℝ) (f : TestFunction) :
+lemma rpInnerProduct_toComplex_eq (m : ℝ) (f : OSforGFF.TestFunction) :
     rpInnerProduct m (toComplex f) =
       freeCovarianceℂBilinear m (compTimeReflection (toComplex f)) (toComplex f) := by
   unfold rpInnerProduct
   rw [star_toComplex_eq_compTimeReflection]
 
 /-- For real test functions, the reflection positivity inner product is non-negative. -/
-theorem freeCovariance_reflection_positive_bilinear_real (m : ℝ) [Fact (0 < m)] (f : TestFunction)
+theorem freeCovariance_reflection_positive_bilinear_real (m : ℝ) [Fact (0 < m)]
+    (f : OSforGFF.TestFunction)
     (hf_supp : ∀ x : SpaceTime, x 0 ≤ 0 → f x = 0) :
   0 ≤ ∫ x, ∫ y, (QFT.compTimeReflectionReal f) x * freeCovariance m x y * f y := by
   -- Use the complex theorem for toComplex f
   have h_complex := freeCovariance_reflection_positive_bilinear m (toComplex f) (by
-    simp_all)
+    simp_all only [Fin.isValue, toComplex_apply, ofReal_zero, implies_true])
   -- Connect the real integral to the complex one via real_integral_eq_complex_re
   rw [real_integral_eq_complex_re m f]
   -- Show that the complex integral equals rpInnerProduct
@@ -454,10 +457,10 @@ theorem freeCovariance_reflection_positive_bilinear_real (m : ℝ) [Fact (0 < m)
       = rpInnerProduct m (toComplex f) := by
     rw [rpInnerProduct_toComplex_eq]
     rfl
-  simp_all
+  simp_all only [Fin.isValue, toComplex_apply]
 
 /-- Alias for `freeCovariance_reflection_positive_bilinear_real` to match expected name. -/
-theorem freeCovariance_reflection_positive_real (m : ℝ) [Fact (0 < m)] (f : TestFunction)
+theorem freeCovariance_reflection_positive_real (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction)
     (hf_supp : ∀ x : SpaceTime, x 0 ≤ 0 → f x = 0) :
   0 ≤ ∫ x, ∫ y, (QFT.compTimeReflectionReal f) x * freeCovariance m x y * f y :=
   freeCovariance_reflection_positive_bilinear_real m f hf_supp

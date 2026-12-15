@@ -3,11 +3,20 @@ Copyright (c) 2026 FrenzyMath. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: FrenzyMath
 -/
+module
+
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Basic.Real.Basic
+public meta import Mathlib.Tactic.ToAdditive
+meta import Lean.Meta.Tactic.NormCast
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Data.Int.Star
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Order.Star.Int
 
 /-!
 # Basic Definitions and E-Transform
@@ -35,6 +44,8 @@ This file defines the core algebraic objects for the finite additive convolution
 
 - `p ⊞[n] q` is used for `polyBoxPlus n p q`
 -/
+
+@[expose] public section
 
 open Polynomial BigOperators Nat
 
@@ -556,7 +567,7 @@ lemma boxPlus_translate (n : ℕ) (p q : ℝ[X]) (a b : ℝ)
         (eTransform n (polyToCoeffs (r.comp (Polynomial.X - Polynomial.C (a + b))) n)).coeff k :=
       congr_arg (·.coeff k) hE_eq
     rw [coeff_eTransform, coeff_eTransform, ite_eq_left hk, ite_eq_left hk] at h1
-    exact (div_left_inj' (descFactorial_ne_zero_real n k hk)).mp h1
+    exact (div_left_inj₀ (descFactorial_ne_zero_real n k hk)).mp h1
   -- Step 6: Conclude using coeffsToPoly_congr and round-trip
   change polyBoxPlus n pa qb = r.comp (Polynomial.X - Polynomial.C (a + b))
   rw [polyBoxPlus, coeffsToPoly_congr _ _ n hcoeffs, coeffsToPoly_polyToCoeffs _ n hrcomp]

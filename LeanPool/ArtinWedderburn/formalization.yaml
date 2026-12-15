@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Artin-Wedderburn Theorem
+  description: Formalizes the Artin-Wedderburn theorem for prime and simple Artinian
+    rings.
+  authors:
+  - Matevz Miščič
+  - Maša Žaucer
+  - Job Petrovčič
+  license: MIT
+classification:
+  msc2020:
+  - 16K20
+  - 16P20
+sources:
+- title: A First Course in Noncommutative Rings
+  id: https://doi.org/10.1007/978-1-4419-8616-0
+  relationship: formalizes
+  authors:
+  - T. Y. Lam
+related_formalizations:
+- name: JobPetrovcic/ArtinWedderburn
+  id: https://github.com/JobPetrovcic/ArtinWedderburn
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ArtinWedderburn.ArtinWedderburnForPrime
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

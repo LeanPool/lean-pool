@@ -3,7 +3,9 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.ZMod.UnitsCyclic
 
 /-!
@@ -14,6 +16,8 @@ of three. At level `n`, its order modulo `3 ^ (n + 1)` is exactly
 `2 * 3 ^ n`. Thus one complete period of exponents is equivalent to the full
 unit group.
 -/
+
+@[expose] public section
 
 namespace GKPCarry
 
@@ -27,7 +31,7 @@ lemma orderOf_twoUnit_sq (level : ℕ) :
   rw [← orderOf_injective (Units.coeHom _) Units.val_injective]
   change orderOf ((2 : ZMod (3 ^ (level + 1))) ^ 2) = 3 ^ level
   convert ZMod.orderOf_one_add_prime Nat.prime_three (by decide) level using 1
-  all_goals norm_num
+  norm_num
 
 lemma two_dvd_orderOf_twoUnit (level : ℕ) :
     2 ∣ orderOf (twoUnit level) := by

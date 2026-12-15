@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Aperiodic and simple-group wreath-division towers
+  description: Constructs a finite recursive wreath-division tower for every finite
+    monoid in universe zero, with finite aperiodic or finite simple-group factors
+    and every simple-group factor a monoid divisor of the original monoid. Implements
+    a variant of the Diekert–Kufleitner–Steinberg local-divisor argument, with reusable
+    monoid and semigroup division, local divisors, action coverings, wreath reassociation,
+    and the Krasner–Kaloujnine group embedding. The endpoint permits arbitrary aperiodic
+    factors and recursive intermediate bases; it does not assert the three-element
+    flip-flop reduction, a single transformation-monoid strong division, or quantitative
+    decomposition bounds.
+  authors:
+  - Aditya Rao
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20M10
+  - 20M35
+  - 20E22
+sources:
+- title: Krohn–Rhodes formalization by Aditya Rao
+  id: https://arxiv.org/abs/1111.1585
+  relationship: formalizes
+related_formalizations:
+- name: adii800/krohn-rhodes-lean
+  id: https://github.com/adii800/krohn-rhodes-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 8152fef3507406d2b4f4ed3760404ea88298e382.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.KrohnRhodes.krohn_rhodes_prime_decomposition
+  - declaration: LeanPool.KrohnRhodes.krasnerKaloujnine_injective
+  - declaration: LeanPool.KrohnRhodes.LocalDivisor.localDivides
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

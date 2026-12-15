@@ -1,0 +1,413 @@
+slug: cutoff-rigidity
+title: Gaussian splitting and convex interaction for rigid diffusions
+summary: >-
+  Formalizes the convex interaction theorem of Chafaï and Fathi and their
+  Euclidean formulation of Cheng and Zhou's Gaussian splitting theorem for
+  normalized C² Gibbs potentials at curvature equality. The proofs connect
+  the canonical spectral gap to an affine first eigenspace and an
+  independent Gaussian factor. On a connected complete smooth weighted
+  Riemannian manifold attaining the positive Bakry–Émery curvature bound,
+  it constructs a Gaussian product isometry and identifies the smooth
+  first eigenfunctions in the Gaussian coordinates. The first two moments
+  of the Gaussian projection give a lower bound on the quadratic transport
+  cost to equilibrium. A separate Hilbert-space development constructs the
+  Friedrichs resolvent and its strongly continuous contraction semigroup.
+  The closed energy inherits energy-decreasing maps from the operator core.
+  A variational comparison criterion gives fixed points of these maps on
+  resolvent vectors. On a smooth weighted Riemannian manifold with finite
+  weighted volume, the negative diffusion generator on smooth compactly
+  supported functions has a symmetric nonnegative dense core in L².
+  Its Friedrichs resolvent and semigroup preserve almost-everywhere nonnegativity.
+  On a complete connected manifold the constant one has zero closed energy.
+  The semigroup fixes it, preserves functions between zero and one almost
+  everywhere, and preserves the integral against the weighted volume. Given
+  continuous representatives of the positive-time L² outputs, the semigroup
+  is represented by Markov kernels that compose, preserve weighted volume, and
+  satisfy the pointwise Dynkin identity on smooth compactly supported functions.
+  The Friedrichs resolvent is the Laplace transform of the semigroup. Under
+  the same continuous-representative input, the transition kernel formula
+  gives a continuous representative of the resolvent on test functions.
+  The Euclidean regularity development gives quantitative higher Sobolev
+  bounds for essentially compactly supported whole-space weak solutions. It
+  constructs smooth representatives for local H¹ weak solutions of weighted
+  divergence-form elliptic equations with smooth coefficients and forcing.
+  Weighted L² data are locally square-integrable in preferred charts, and
+  chart-wise smooth representatives for finite weighted volume glue to a global representative.
+  The inverse metric in preferred coordinates is smooth and represents the manifold
+  gradient pairing. With the weighted volume density it gives a uniformly elliptic
+  coefficient on compact subsets of the chart.
+  Compactly supported smooth chart tests extend by zero to manifold tests.
+  Pairing these tests with the weighted diffusion core energy or with L² data
+  gives the corresponding weighted integrals in chart coordinates.
+  A chart measure obtained by dividing the weighted volume density by one plus
+  the norm of the coordinate metric controls coordinate L² norms and gradients.
+  Every element of the Friedrichs form domain admits smooth core
+  approximations whose coordinate gradients converge in this chart L² space.
+  The limit is a weak gradient in the chart, as witnessed by integration by
+  parts against each smooth test supported compactly in the chart target.
+  The same gradient represents the closed-form energy pairing in coordinates,
+  transferring the weak elliptic equation to every preferred chart. A compact
+  restriction estimate gives local Lebesgue square integrability of the gradient.
+  Positive-time semigroup outputs have smooth representatives for arbitrary
+  weighted L² input. Each resolvent application gains two local Sobolev orders.
+  The resulting pointwise kernels form a conservative Markov semigroup and
+  satisfy Dynkin’s identity without an additional regularity hypothesis.
+branch: probability theory
+entry_module: LeanPool.CutoffRigidity
+authors:
+- Djalil Chafaï
+source:
+  title: On cutoff via rigidity for high dimensional curved diffusions
+  arxiv: 2412.15969v5
+  url: https://github.com/djalilchafai/cutoff-rigidity-diffusions/tree/f3bf3663cfe743aaf74cd76bb2a7076c816a176f
+  github_repo: djalilchafai/cutoff-rigidity-diffusions
+  commit: f3bf3663cfe743aaf74cd76bb2a7076c816a176f
+  announcement_url: https://github.com/djalilchafai/cutoff-rigidity-diffusions/commit/16c54f9fbcc7b8b82b29fce9cf7cef66f34abc99
+  announcement_date: '2026-10-25T07:59:31Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Djalil Chafaï directed AI agents that wrote the Lean proofs and reviewed
+  the Palomar statements against the corrected paper.
+main_declarations:
+- CutoffRigidity.normalized_convexInteraction_theorem
+- CutoffRigidity.euclidean_gaussian_splitting
+- CutoffRigidity.Paper.riemannian_gaussian_splitting
+- CutoffRigidity.Riemann.lower_of_gaussian_projection_moments
+- CutoffRigidity.Paper.riemannian_transport_lower_of_moments
+- CutoffRigidity.Riemann.Diff.FormData.E_resolvent
+- CutoffRigidity.Riemann.Diff.FormData.eq_resolvent_of_weak
+- CutoffRigidity.Riemann.Diff.FormData.tendsto_euler
+- CutoffRigidity.Riemann.Diff.FormData.semigroup_integral_D
+- CutoffRigidity.Riemann.Diff.FormData.contraction_energy
+- CutoffRigidity.Riemann.Diff.FormData.resolvent_fixed_of_comparison
+- CutoffRigidity.Riemann.Diff.diffFormData
+- CutoffRigidity.Riemann.Diff.diffusion_resolvent_nonneg
+- CutoffRigidity.Riemann.Diff.diffusion_semigroup_nonneg
+- CutoffRigidity.Riemann.Diff.oneL2_mem_diffusion_form_zero_energy
+- CutoffRigidity.Riemann.Diff.diffusion_resolvent_one
+- CutoffRigidity.Riemann.Diff.diffusion_semigroup_one
+- CutoffRigidity.Riemann.Diff.diffusion_semigroup_mapsTo_zero_one
+- CutoffRigidity.Riemann.Diff.diffusion_semigroup_preserves_integral
+- CutoffRigidity.L2Kernel.HasContinuousRepresentatives.locally_bounded
+- CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_integral
+- CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_add
+- CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_markov
+- CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_invariant
+- CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_dynkin
+- CutoffRigidity.Riemann.Diff.FormData.resolvent_eq_laplace
+- CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace
+- CutoffRigidity.Riemann.Diff.global_regularity
+- CutoffRigidity.Riemann.Diff.weak_solution_smooth
+- CutoffRigidity.Riemann.Diff.locL2_chart
+- CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth
+- CutoffRigidity.Riemann.Diff.contDiffOn_chartCoeff
+- CutoffRigidity.Riemann.Diff.carre_chart_formula
+- CutoffRigidity.Riemann.Diff.weightedChartCoeff_uniform_ellipticity
+- CutoffRigidity.Riemann.Diff.chartExtend_mem
+- CutoffRigidity.Riemann.Diff.inner_lp_chartTestFn
+- CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
+- CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
+- CutoffRigidity.Riemann.Diff.exists_gradient_limit
+- CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+- CutoffRigidity.Riemann.Diff.chart_weak_equation
+- CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
+- CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
+- CutoffRigidity.Riemann.Diff.chartLocSob_resolvent
+- CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
+- CutoffRigidity.Riemann.Diff.friedrichsKernel_markov_dynkin
+main_results:
+- declaration: CutoffRigidity.normalized_convexInteraction_theorem
+  informal: >-
+    In positive Euclidean dimension, adding quadratic confinement of rate
+    ρ > 0 to a convex C² interaction invariant along the diagonal gives
+    spectral gap ρ, a Gaussian factor in the diagonal direction and the
+    rigidity curvature bound after normalizing the Gibbs measure.
+- declaration: CutoffRigidity.euclidean_gaussian_splitting
+  informal: >-
+    The Euclidean form of Cheng and Zhou's theorem takes a C² potential on a
+    positive-dimensional Euclidean space with a normalized Gibbs density and
+    a positive Hessian lower bound equal to the first spectral gap. The
+    potential splits off a quadratic term in the first eigenspace directions.
+    The Gibbs law factors into a Gaussian law on this space and a Gibbs law
+    on its orthogonal complement.
+- declaration: CutoffRigidity.Paper.riemannian_gaussian_splitting
+  informal: >-
+    If the positive spectral gap equals the Bakry–Émery curvature lower bound
+    on a connected complete smooth weighted manifold, a smooth isometry splits
+    off a Euclidean factor whose dimension is the dimension of the space
+    of smooth L² eigenfunctions at the gap. It factors the weighted law into a Gaussian and a complete
+    connected weighted manifold with the same curvature lower bound, gives
+    the potential identity, and proves the eigenfunction representation and
+    norm and orthogonality identities.
+- declaration: CutoffRigidity.Riemann.lower_of_gaussian_projection_moments
+  informal: >-
+    If a probability law has the Ornstein–Uhlenbeck first and second moments
+    in a one-Lipschitz coordinate with Gaussian equilibrium law, its quadratic
+    transport cost to equilibrium is bounded below by the squared projected
+    mean plus the squared difference of the square roots of the two total
+    projected variances.
+- declaration: CutoffRigidity.Paper.riemannian_transport_lower_of_moments
+  informal: >-
+    At Riemannian curvature equality, the splitting supplies a one-Lipschitz
+    Gaussian projection. The quadratic transport lower bound applies to any
+    probability law with the Ornstein–Uhlenbeck moments in this projection.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.E_resolvent
+  informal: >-
+    The Friedrichs resolvent of a densely defined symmetric nonnegative
+    operator on a real Hilbert space solves the weak equation in its
+    completed energy form for every positive resolvent parameter.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.eq_resolvent_of_weak
+  informal: >-
+    The weak resolvent equation has at most one solution in the form domain.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.tendsto_euler
+  informal: >-
+    The implicit Euler approximations built from the resolvent converge
+    in operator norm to the functional-calculus semigroup at positive time.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.semigroup_integral_D
+  informal: >-
+    For initial data in the original dense operator domain, the semigroup
+    satisfies the integrated evolution equation with the original operator.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.contraction_energy
+  informal: >-
+    A continuous map preserving the dense operator core and decreasing energy
+    there preserves the completed Friedrichs form domain and decreases its energy.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.resolvent_fixed_of_comparison
+  informal: >-
+    If such a map does not increase the norm of a Friedrichs resolvent vector
+    and the forcing term has nonnegative pairing with its displacement, the
+    map fixes that vector.
+- declaration: CutoffRigidity.Riemann.Diff.diffFormData
+  informal: >-
+    The negative weighted diffusion generator on the smooth compactly supported
+    core is densely defined, symmetric and nonnegative in L² of the finite
+    weighted measure. Its core energy is the integrated gradient pairing.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_resolvent_nonneg
+  informal: >-
+    For every positive resolvent parameter, the Friedrichs resolvent of
+    the weighted diffusion generator sends nonnegative L² functions to
+    nonnegative L² functions, up to almost-everywhere equality.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_nonneg
+  informal: >-
+    At every nonnegative time, the Friedrichs semigroup for the same
+    weighted diffusion generator preserves almost-everywhere nonnegativity.
+- declaration: CutoffRigidity.Riemann.Diff.oneL2_mem_diffusion_form_zero_energy
+  informal: >-
+    On a complete connected smooth Riemannian manifold with finite smooth
+    weighted volume, the constant one belongs to the closed Friedrichs form
+    domain of the negative weighted diffusion generator and has zero energy.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_resolvent_one
+  informal: >-
+    In the same complete connected setting, the resolvent for a positive
+    parameter sends the constant one to the constant inverse parameter.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_one
+  informal: >-
+    The Friedrichs semigroup fixes one at every nonnegative time in the
+    complete connected setting.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_mapsTo_zero_one
+  informal: >-
+    In the complete connected setting the semigroup maps the L² order interval
+    from zero to one into itself at every nonnegative time.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_semigroup_preserves_integral
+  informal: >-
+    On the same complete connected manifold, integration against the finite
+    weighted volume is invariant under the semigroup on every L² vector.
+- declaration: CutoffRigidity.L2Kernel.HasContinuousRepresentatives.locally_bounded
+  informal: >-
+    For a bounded L² operator with continuous range representatives, on a
+    locally compact Hausdorff space with full-support measure, the supremum
+    on any compact set of an output representative is bounded by a constant
+    times the norm of the input.
+- declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_integral
+  informal: >-
+    Assuming continuous representatives at positive times, integration against
+    the weighted Friedrichs transition recovers the continuous L² output.
+- declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_add
+  informal: Under the same regularity input, the transition kernels compose in time.
+- declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_markov
+  informal: >-
+    On a complete connected manifold, these kernels have probability
+    transitions at every nonnegative time.
+- declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_invariant
+  informal: Weighted volume is invariant under these kernels on a complete connected manifold.
+- declaration: CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_dynkin
+  informal: >-
+    With continuous representatives at positive times, the same weighted
+    Friedrichs transition kernels satisfy Dynkin’s integral identity at
+    every starting point on every smooth compactly supported test function.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.resolvent_eq_laplace
+  informal: >-
+    For every positive parameter, the Friedrichs resolvent on the Hilbert
+    space equals the Bochner integral of the contraction semigroup with the
+    corresponding exponential weight.
+  source_ref: CutoffRigidity/Riemann/DiffLap1.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace
+  informal: >-
+    With continuous representatives of the positive-time semigroup, the
+    time Laplace transform of the weighted transition kernel applied to a
+    smooth compactly supported function is continuous in the starting point
+    and agrees almost everywhere with the Friedrichs resolvent.
+  source_ref: >-
+    Continuous-representative version of the Laplace argument in
+    CutoffRigidity/Riemann/DiffKer11.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.global_regularity
+  informal: >-
+    For an essentially compactly supported whole-space H¹ solution with
+    smooth symmetric uniformly elliptic coefficients with bounded derivatives
+    through order m + 1, an Hᵐ source and an Hᵐ⁺¹ vector source give Hᵐ⁺² regularity.
+    The squared Sobolev bound is uniform in the coefficients and solution
+    at fixed ellipticity and derivative bounds.
+  source_ref: CutoffRigidity/Riemann/DiffEllipticRn7.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.weak_solution_smooth
+  informal: >-
+    A local H¹ weak solution of a divergence-form elliptic equation with a
+    smooth pointwise elliptic coefficient, positive smooth density,
+    and smooth forcing has a smooth almost-everywhere representative.
+  source_ref: CutoffRigidity/Riemann/DiffEllipticRn12.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.locL2_chart
+  informal: An L² function for the weighted volume becomes locally square integrable in each preferred chart for Euclidean volume.
+  source_ref: CutoffRigidity/Riemann/DiffReg2.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth
+  informal: >-
+    For finite weighted volume, almost-everywhere smooth representatives on the preferred charts
+    glue to a globally smooth representative.
+  source_ref: CutoffRigidity/Riemann/DiffReg2.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.contDiffOn_chartCoeff
+  informal: The inverse metric as an endomorphism is smooth on the chart target.
+  source_ref: CutoffRigidity/Riemann/DiffChart.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.carre_chart_formula
+  informal: >-
+    The manifold inner product of two gradients equals the inverse-metric pairing
+    of their coordinate gradients at any point of differentiability in the chart.
+  source_ref: CutoffRigidity/Riemann/DiffChart.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.weightedChartCoeff_uniform_ellipticity
+  informal: >-
+    Multiplying the inverse chart metric by the weighted volume density gives a
+    uniform positive lower bound on the quadratic form on each compact subset
+    of the chart target.
+  source_ref: >-
+    The inverse metric and density come from CutoffRigidity/Riemann/DiffChart.lean.
+    CutoffRigidity/Riemann/DiffReg1.lean uses the pointwise weighted lower bound.
+    The Lean Pool port adds the uniform estimate by minimizing a positive continuous
+    lower bound on each compact subset.
+- declaration: CutoffRigidity.Riemann.Diff.chartExtend_mem
+  informal: >-
+    A smooth function supported in a compact subset of a chart target pulls back
+    to a smooth compactly supported manifold test by zero extension. Its support
+    stays in the chart source.
+  source_ref: CutoffRigidity/Riemann/DiffChart5.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.inner_lp_chartTestFn
+  informal: >-
+    The weighted L² pairing of data with a chart test is the integral of the
+    product of the coordinate data, test, and weighted chart density.
+  source_ref: CutoffRigidity/Riemann/DiffChart5.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
+  informal: >-
+    The diffusion operator core energy against a chart test is the divergence-form
+    pairing of coordinate gradients under the density-weighted inverse metric.
+  source_ref: >-
+    The integrated gradient identity is integral_carre_chart in
+    CutoffRigidity/Riemann/DiffChart.lean. The chart test is constructed in
+    CutoffRigidity/Riemann/DiffChart5.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
+  informal: >-
+    The squared weighted L² norm of the coordinate gradient of a smooth
+    compactly supported test function is bounded by its manifold energy.
+  source_ref: chartGrad_lintegral_le in CutoffRigidity/Riemann/DiffChart2.lean at the pinned revision.
+- declaration: CutoffRigidity.Riemann.Diff.exists_gradient_limit
+  informal: >-
+    Every element of the Friedrichs form domain has a sequence of smooth compactly
+    supported test functions converging to it in the form norm. The coordinate
+    gradients converge in the weighted chart L² space, and the coordinate
+    functions converge to the chart pullback of the original element.
+  source_ref: >-
+    exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean at the pinned
+    revision, using Lean Pool's completion model of the Friedrichs form.
+- declaration: CutoffRigidity.Riemann.Diff.exists_chart_weak_gradient
+  informal: >-
+    Every element of the closed Friedrichs form domain has a weighted chart
+    L² gradient. For each smooth compactly supported chart test and every
+    direction, the integral of the pullback against the directional derivative
+    is the negative integral of the gradient component against the test.
+  source_ref: >-
+    Combines exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean with
+    weak_gradient_identity_of_limit in CutoffRigidity/Riemann/DiffChart4.lean
+    at the pinned revision.
+- declaration: CutoffRigidity.Riemann.Diff.chart_weak_equation
+  informal: >-
+    The weak elliptic equation of the closed Friedrichs form becomes a
+    divergence-form equation on each preferred chart. Its principal coefficient
+    is the density-weighted inverse metric, and its coordinate gradient also
+    satisfies the weak integration-by-parts identity.
+  source_ref: >-
+    chart_weak_equation and Q_chart_weak in CutoffRigidity/Riemann/DiffChart5.lean
+    at the pinned revision, and energy_pairing_of_limit in DiffChart3.lean.
+- declaration: CutoffRigidity.Riemann.Diff.memLp_chartNu_restrict
+  informal: >-
+    A function in Lᵖ for the chart energy measure remains in Lebesgue Lᵖ on
+    any compact subset of the chart target. This applies to a weak gradient
+    in the weighted chart L² space.
+  source_ref: >-
+    Generalizes memLp_restrict_of_nu in CutoffRigidity/Riemann/DiffChart5.lean
+    at the pinned revision from exponent two to arbitrary exponent.
+- declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_friedrichs_weak_equation
+  informal: >-
+    A solution in the closed Friedrichs form domain on a smooth weighted
+    Riemannian manifold of finite weighted volume has a smooth representative
+    when its forcing has a smooth representative. The scalar shift is arbitrary.
+  source_ref: >-
+    Generalizes Q_smooth_of_weak_eq and chart_regular in
+    CutoffRigidity/Riemann/DiffChart6.lean at the pinned revision. The gluing
+    theorem obtains sigma-compactness from finite weighted volume and drops
+    connectedness, completeness, and compatibility of the ambient metric with
+    Riemannian path length. The verified Euclidean weak_solution_smooth
+    theorem discharges the interior regularity hypothesis.
+- declaration: CutoffRigidity.Riemann.Diff.chartLocSob_resolvent
+  informal: >-
+    For a positive resolvent parameter, chart-wise local Hᵐ regularity of
+    the forcing gives chart-wise local Hᵐ⁺² regularity of the resolvent.
+  source_ref: >-
+    Adapts chartLocSob_step in CutoffRigidity/Riemann/DiffReg2.lean and the
+    elliptic step in DiffReg1.lean at the pinned revision. The port specializes
+    the arbitrary real shift to the positive-parameter Friedrichs resolvent.
+    It drops connectedness, completeness, and agreement of the ambient distance
+    with Riemannian path length. The proof uses Tau Ceti's finite-order interior
+    elliptic regularity.
+- declaration: CutoffRigidity.Riemann.Diff.smooth_rep_semigroup
+  informal: >-
+    At every positive time, the weighted Friedrichs semigroup maps each
+    L² input to an equivalence class represented by a smooth function.
+  source_ref: >-
+    Generalizes smooth_rep_semigroup in CutoffRigidity/Riemann/DiffRegSmooth.lean
+    at the pinned revision by dropping connectedness, completeness, and agreement
+    of the ambient distance with Riemannian path length. The chart gluing theorem
+    obtains sigma-compactness from finite weighted volume. This supplies spatial
+    regularity for the transition kernels in the paper's Riemannian diffusion setting.
+- declaration: CutoffRigidity.Riemann.Diff.friedrichsKernel_markov_dynkin
+  informal: >-
+    On a complete connected smooth weighted Riemannian manifold with finite
+    weighted volume, the kernels of the Friedrichs semigroup are Markov,
+    compose, preserve weighted volume, and satisfy the pointwise Dynkin
+    identity for smooth compactly supported tests.
+  source_ref: >-
+    Adapts Kk_markov, Kk_comp and Kk_bind from DiffKer5.lean and dynkin_Kk
+    and isDiffusionSemigroup_Kk from DiffKer9.lean at the pinned upstream
+    revision. The pinned DiffRegSmooth.lean provides the regularity step.
+- declaration: CutoffRigidity.Riemann.Diff.smooth_friedrichsKernel_integral
+  informal: >-
+    At positive time, integrating a weighted L² function against the
+    Friedrichs kernel gives a smooth function of the starting point.
+  source_ref: >-
+    Combines smooth_rep_semigroup in DiffRegSmooth.lean with the
+    representative and kernel construction in DiffKer2.lean and DiffKer5.lean
+    at the pinned upstream revision.
+tags:
+- curvature
+- spectral-gap
+- gaussian-factorization
+- gibbs-measures
+msc:
+- 60J60
+- 47D07
+- 53C21

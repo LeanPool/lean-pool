@@ -3,10 +3,14 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
-import LeanPool.GKPCarry.Statement
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Data.Nat.MaxPowDiv
+public import Mathlib.Data.Nat.PadicValNat
+public import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Tactic.Ring
 
 /-!
 # Kummer formulas for central binomial coefficients
@@ -14,6 +18,8 @@ import Mathlib.Tactic.Ring
 Kummer's digit-sum formula is specialized to `Nat.centralBinom`.  The resulting
 bridge turns digit and carry estimates into divisibility statements.
 -/
+
+@[expose] public section
 
 namespace GKPCarry
 
@@ -24,10 +30,10 @@ theorem sub_one_mul_padicValNat_centralBinom
     (p : ℕ) [hp : Fact p.Prime] (n : ℕ) :
     (p - 1) * padicValNat p (Nat.centralBinom n) =
       2 * (Nat.digits p n).sum - (Nat.digits p (2 * n)).sum := by
-  rw [Nat.centralBinom_eq_two_mul_choose]
+  rw [Nat.centralBinom_eq_two_mul_choose, Nat.padicValNat_def]
   have hn : n ≤ 2 * n := Nat.le_mul_of_pos_left n (by decide)
   have hkummer :=
-    sub_one_mul_padicValNat_choose_eq_sub_sum_digits
+    sub_one_mul_multiplicity_choose_eq_sub_sum_digits
       (p := p) (k := n) (n := 2 * n) hn
   have hsub : 2 * n - n = n := by omega
   rw [hsub] at hkummer
@@ -47,7 +53,8 @@ theorem pow_dvd_centralBinom_of_digit_excess
     omega
   have hval : e ≤ padicValNat p (Nat.centralBinom n) :=
     Nat.le_of_mul_le_mul_left h hp1
-  exact dvd_trans (pow_dvd_pow p hval) pow_padicValNat_dvd
+  exact dvd_trans (pow_dvd_pow p hval) (by
+    simpa only [Nat.padicValNat_def] using pow_multiplicity_dvd p (Nat.centralBinom n))
 
 /-- The ternary specialization of the central-binomial digit formula. -/
 theorem two_mul_padicValNat_three_centralBinom (n : ℕ) :

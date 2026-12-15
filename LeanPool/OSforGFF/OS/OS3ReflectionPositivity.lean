@@ -3,17 +3,17 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Spacetime.PositiveTimeTestFunction
-import LeanPool.OSforGFF.Spacetime.DiscreteSymmetry
-import LeanPool.OSforGFF.OS.Axioms
-import LeanPool.OSforGFF.Measure.Construct
+public import LeanPool.OSforGFF.OS.Axioms
+public import LeanPool.OSforGFF.Measure.Construct
 import LeanPool.OSforGFF.General.HadamardExp
-import LeanPool.OSforGFF.Covariance.RealForm
-import LeanPool.OSforGFF.OS.OS3CovarianceRP
 import LeanPool.OSforGFF.Measure.IsGaussian
+import LeanPool.OSforGFF.OS.OS3CovarianceRP
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # OS3 — Reflection Positivity for the GFF
@@ -42,6 +42,8 @@ exponential PSD theorem.
 - `gaussianFreeField_OS3_real`: `os3ReflectionPositivityReal (muGFF m)`
 - `gaussianFreeField_OS3`: `os3ReflectionPositivity (muGFF m)`  (complex)
 -/
+
+@[expose] public section
 
 open MeasureTheory Complex Matrix
 open scoped Real InnerProductSpace BigOperators
@@ -193,7 +195,7 @@ lemma freeCovarianceFormR_reflection_matrix_posSemidef
 
 /-- Quadratic expansion identity for reflected arguments. -/
 lemma freeCovarianceFormR_reflection_expansion
-    (m : ℝ) [Fact (0 < m)] (f g : TestFunction) :
+    (m : ℝ) [Fact (0 < m)] (f g : OSforGFF.TestFunction) :
     freeCovarianceFormR m
         (f - QFT.compTimeReflectionReal g)
         (f - QFT.compTimeReflectionReal g)
@@ -206,12 +208,12 @@ lemma freeCovarianceFormR_reflection_expansion
   set Cf : ℝ := freeCovarianceFormR m f f
   set Cg : ℝ := freeCovarianceFormR m g g
   set Cfg : ℝ := freeCovarianceFormR m θf g
-  have h_neg_left : ∀ u v : TestFunction,
+  have h_neg_left : ∀ u v : OSforGFF.TestFunction,
       freeCovarianceFormR m (-u) v = -freeCovarianceFormR m u v := by
     intro u v
     simpa using
       (freeCovarianceFormR_smul_left (m := m) (c := (-1 : ℝ)) (f := u) (g := v))
-  have h_neg_right : ∀ u v : TestFunction,
+  have h_neg_right : ∀ u v : OSforGFF.TestFunction,
       freeCovarianceFormR m u (-v) = -freeCovarianceFormR m u v := by
     intro u v
     calc
@@ -259,7 +261,7 @@ lemma freeCovarianceFormR_reflection_expansion
     have h_negneg :
         freeCovarianceFormR m (-θg) (-θg)
           = freeCovarianceFormR m θg θg := by
-      simp_all
+      simp_all only [neg_neg]
     calc
       freeCovarianceFormR m (-θg) (f - θg)
           = freeCovarianceFormR m (f - θg) (-θg) := freeCovarianceFormR_symm m (-θg) (f - θg)
@@ -293,7 +295,7 @@ lemma freeCovarianceFormR_reflection_expansion
 
 /-- Evaluate the real generating functional of the free field on a real test function. -/
 lemma gaussianFreeField_real_generating_re
-    (m : ℝ) [Fact (0 < m)] (h : TestFunction) :
+    (m : ℝ) [Fact (0 < m)] (h : OSforGFF.TestFunction) :
     (GJGeneratingFunctional (gaussianFreeFieldFree m) h).re
       = Real.exp (-(1 / 2 : ℝ) * freeCovarianceFormR m h h) := by
   classical
@@ -307,7 +309,7 @@ lemma gaussianFreeField_real_generating_re
       (Complex.exp (-(1 / 2 : ℂ) * (freeCovarianceFormR m h h : ℝ))).re
         = Real.exp r := by
     simpa [h_arg, r] using (Complex.exp_ofReal_re r)
-  simp_all
+  simp_all only [one_div, neg_mul]
 
 /-- Factorisation of OS3 matrix entries in the purely real setting. -/
 lemma gaussianFreeField_real_entry_factor
@@ -447,7 +449,7 @@ lemma gaussianFreeField_OS3_matrix_real
     classical
     simp [Matrix.mulVec, dotProduct, Finset.mul_sum, mul_comm, mul_assoc]
   have hy_nonneg : 0 ≤ y ⬝ᵥ (E.mulVec y) := h_E_psd.dotProduct_mulVec_nonneg y
-  simp_all
+  simp_all only
 
 /-- Main theorem: the Gaussian free field satisfies OS3_real (reflection positivity,
 real version). -/
@@ -729,7 +731,7 @@ private lemma entrywiseExp_IsRePSD
     apply posSemidef_sum
     intro k _
     have hcoeff : (0 : ℂ) ≤ (↑(Nat.factorial k : ℕ) : ℂ)⁻¹ := by
-      simp_all
+      simp_all only [Finset.mem_range, Order.lt_add_one_iff, inv_nonneg, Nat.cast_nonneg]
     exact (hHP_psd k).smul hcoeff
   -- S N i j = ∑_{k=0}^N (k!)⁻¹ * (M i j)^k
   have hS_entry : ∀ N i j, S N i j =
@@ -765,7 +767,10 @@ private lemma entrywiseExp_IsRePSD
         (Complex.exp (M i j)) := by
       rw [Complex.exp_eq_exp_ℂ]
       have h' := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (M i j)
-      simp_all
+      simp_all only [re_sum, mul_re, conj_re, conj_im, neg_mul, sub_neg_eq_add, inv_re,
+        natCast_re, normSq_natCast, div_self_mul_self', inv_im, natCast_im, neg_zero, zero_div,
+        zero_mul, sub_zero, mul_im, im_sum, add_zero, Finset.sum_sub_distrib, sub_nonneg,
+        smul_eq_mul]
     rw [HasSum] at h
     exact h.comp (Filter.tendsto_finset_range.comp (Filter.tendsto_atTop_atTop_of_monotone
       (fun a b hab => Nat.add_le_add_right hab 1) (fun b => ⟨b, Nat.le_succ b⟩)))

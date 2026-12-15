@@ -3,8 +3,10 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicFaceBoundary
-import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicFaceModel
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicFaceBoundary
+public import LeanPool.ClassificationOfSurfaces.Moise.IntrinsicFaceModel
 
 /-!
 # Relative polygonal boundary maps for intrinsic faces
@@ -15,6 +17,8 @@ two neighboring face extensions will have literally the same boundary values on 
 edge.  The construction below is topological; the finite conforming subdivision which certifies
 that it is PL is kept as a separate obligation.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -28,7 +32,7 @@ variable {K : IntrinsicTwoComplex} {h : K.realization → Plane}
   {D : K.VertexDiskControl h} {C : K.CentralTubeControl hcont hinj D}
 
 /-- The closed standard triangle used as the source model for every intrinsic face. -/
-abbrev standardFaceRegion : Set Plane := standardTrianglePlaneComplex.support
+noncomputable abbrev standardFaceRegion : Set Plane := standardTrianglePlaneComplex.support
 
 /-- Its polygonal frontier, as a subtype. -/
 abbrev StandardFaceBoundary :=
@@ -124,7 +128,7 @@ noncomputable def faceBoundaryMap (t : K.Face) (p : Plane) : Plane := by
 @[simp] theorem faceBoundaryMap_apply (t : K.Face) (p : StandardFaceBoundary) :
     K.faceBoundaryMap (hcont := hcont) (hinj := hinj) (D := D) (C := C) t p.1 =
       K.graphReplacementMap hcont hinj D C (K.faceBoundaryLift t p).1 := by
-  simp [faceBoundaryMap, p.2]
+  simp only [faceBoundaryMap, p.2, ↓reduceDIte, Subtype.coe_eta]
 
 /-- The canonical face boundary map is continuous on the standard frontier. -/
 theorem continuousOn_faceBoundaryMap (t : K.Face) :
@@ -401,10 +405,10 @@ theorem standardFaceEdge_endpoint_order (t : K.Face) (i : ZMod 3) :
   let j := standardFaceEdgeIndex i
   have hfirst : S.edgeFirst j ∈ (S.edgeAt j).1 := by
     rw [S.edgeAt_eq]
-    simp
+    simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
   have hsecond : S.edgeSecond j ∈ (S.edgeAt j).1 := by
     rw [S.edgeAt_eq]
-    simp
+    simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
   have hedge : (S.edgeAt j).1 = (standardFaceEdgeFace i).1 :=
     congrArg Subtype.val (standardFaceEdgeAt_eq i)
   rw [hedge, K.standardFaceEdgeFace_val_eq_boundaryEndpoints t i] at hfirst hsecond
@@ -960,7 +964,7 @@ theorem faceBoundarySubdivision_middleSource
     have himage : R.position '' (({p, q} : Finset R.Vertex) : Set R.Vertex) =
         {R.position p, R.position q} := by
       ext x
-      simp [eq_comm]
+      simp
     rw [himage, convexHull_pair, image_segment]
     rw [hsourceApply, hsourceApply]
     rcases le_total (z (R.position p)) (z (R.position q)) with hpzq | hqzp

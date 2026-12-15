@@ -6,10 +6,10 @@ Authors: Chris Birkbeck
 
 module
 
-public import LeanPool.LeanModularForms.Modularforms.E2
 public import LeanPool.LeanModularForms.Modularforms.Csqrt
-public import LeanPool.LeanModularForms.Modularforms.Upperhalfplane
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
+import LeanPool.LeanModularForms.Modularforms.E2
+import LeanPool.LeanModularForms.Modularforms.Upperhalfplane
 
 /-! # Eta -/
 
@@ -55,7 +55,7 @@ lemma eta_logDeriv_eql (z : ℍ) : (logDeriv (η ∘ (fun z : ℂ => -1/z))) z =
     apply DifferentiableAt.inv
     · simp only [differentiableAt_fun_id]
     · exact ne_zero z
-  rw [h0, show ((csqrt) * η) = (fun x => (csqrt) x * η x) by rfl, logDeriv_mul]
+  rw [h0, show ((csqrt) * η) = (fun x => (csqrt) x * η x) by rfl, logDeriv_fun_mul]
   · nth_rw 2 [logDeriv_apply]
     unfold csqrt
     have := csqrt_deriv z
@@ -64,7 +64,7 @@ lemma eta_logDeriv_eql (z : ℍ) : (logDeriv (η ∘ (fun z : ℂ => -1/z))) z =
     nth_rw 2 [div_eq_mul_inv]
     · rw [← Complex.exp_neg,
           show 2⁻¹ * cexp (-(2⁻¹ * Complex.log ↑z)) * cexp (-(2⁻¹ * Complex.log ↑z)) =
-               (cexp (-(2⁻¹ * Complex.log ↑z)) * cexp (-(2⁻¹ * Complex.log ↑z)))* 2⁻¹ by ring,
+               (cexp (-(2⁻¹ * Complex.log ↑z)) * cexp (-(2⁻¹ * Complex.log ↑z)))* 2⁻¹ by ac_rfl,
           ← Complex.exp_add, ← sub_eq_add_neg,
           show -(2⁻¹ * Complex.log ↑z) - 2⁻¹ * Complex.log ↑z = -Complex.log ↑z by ring,
           Complex.exp_neg, Complex.exp_log,
@@ -108,25 +108,20 @@ lemma eta_logderivs_const : ∃ z : ℂ, z ≠ 0 ∧ {z : ℂ | 0 < z.im}.EqOn (
   · exact h
   · apply DifferentiableOn.comp
     pick_goal 4
-    · use ({z : ℂ | 0 < z.im})
+    · exact {z : ℂ | 0 < z.im}
     · intro x hx
       apply DifferentiableAt.differentiableWithinAt
       simpa [ModularForm.eta] using
         (ModularForm.differentiableAt_eta_of_mem_upperHalfPlaneSet (z := x) hx)
     · apply DifferentiableOn.div
-      · fun_prop
-      · fun_prop
+      · exact differentiableOn_const (-1)
+      · exact differentiableOn_id
       intro x hx
       have hx2 := ne_zero (⟨x, hx⟩ : ℍ)
       norm_cast at *
     · intro y hy
-      simp only [mem_ofPred_eq]
-      have := UpperHalfPlane.im_inv_neg_coe_pos (⟨y, hy⟩ : ℍ)
-      conv =>
-        enter [2,1]
-        rw [neg_div, div_eq_mul_inv]
-        simp
-      simp_all
+      simpa [div_eq_mul_inv] using
+        UpperHalfPlane.im_inv_neg_coe_pos (⟨y, hy⟩ : ℍ)
   · apply DifferentiableOn.mul
     · intro x hx; exact (csqrt_differentiableAt ⟨x, hx⟩).differentiableWithinAt
     · intro x hx
@@ -164,4 +159,6 @@ lemma eta_equality : {z : ℂ | 0 < z.im}.EqOn ((η ∘ (fun z : ℂ => -1/z)))
     simpa [ModularForm.eta] using (ModularForm.eta_ne_zero (z := (Complex.I : ℂ)) (by simp))
   have hcd := (mul_eq_right₀ he).mp h3.symm
   rw [mul_eq_one_iff_inv_eq₀ hz, inv_eq_iff_eq_inv] at hcd
-  simp_all
+  simp_all only [ne_eq, inv_eq_zero, mem_ofPred_eq, comp_apply, Pi.smul_apply, Pi.mul_apply,
+    smul_eq_mul,
+      Complex.I_im, zero_lt_one, not_false_eq_true, inv_mul_cancel₀, one_mul]

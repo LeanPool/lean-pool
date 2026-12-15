@@ -3,12 +3,13 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.ConeExtension
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.ConeExtension
+public import Mathlib.Analysis.Complex.Circle
+import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Homotopy.Lifting
 
 /-!
@@ -20,6 +21,8 @@ lifts to `ℝ`, whereas its restriction to the boundary cannot be the identity b
 standard boundary loop has lifts whose endpoints differ by `2π`.
 -/
 
+@[expose] public section
+
 namespace LeanEval
 namespace Topology
 namespace ClassificationOfSurfaces
@@ -29,7 +32,7 @@ open scoped Pointwise unitInterval
 
 /-- The complex closed unit disk, used only as the standard model for the no-retraction
 argument. -/
-abbrev ClosedUnitDisk := Metric.closedBall (0 : ℂ) 1
+noncomputable abbrev ClosedUnitDisk := Metric.closedBall (0 : ℂ) 1
 
 /-- The boundary circle included in the closed unit disk. -/
 def circleToClosedUnitDisk (z : Circle) : ClosedUnitDisk :=
@@ -83,15 +86,10 @@ theorem no_retraction_closedUnitDisk :
       simpa [γ] using h
     rw [hΓ0, one_mul]
   have hΓ0 : Γ 0 = Λ 0 := by simp [Λ]
-  have hΓeq : Γ = Circle.isCoveringMap_exp.liftPath γ (Γ 0) (by
-      simpa using (congrFun hΓlift 0).symm) :=
-    (Circle.isCoveringMap_exp.eq_liftPath_iff' (by
-      simpa using (congrFun hΓlift 0).symm)).mpr ⟨hΓlift, rfl⟩
-  have hΛeq : Λ = Circle.isCoveringMap_exp.liftPath γ (Γ 0) (by
-      simpa using (congrFun hΓlift 0).symm) :=
-    (Circle.isCoveringMap_exp.eq_liftPath_iff' (by
-      simpa using (congrFun hΓlift 0).symm)).mpr ⟨hΛlift, hΓ0.symm⟩
-  have hend : Γ 1 = Λ 1 := by rw [hΓeq, hΛeq]
+  have hΓΛ : (Γ : I → ℝ) = Λ :=
+    Circle.isCoveringMap_exp.eq_of_comp_eq Γ.continuous Λ.continuous
+      (hΓlift.trans hΛlift.symm) 0 hΓ0
+  have hend : Γ 1 = Λ 1 := congrFun hΓΛ 1
   have hloop : Γ 1 = Γ 0 := by
     change F (circleToClosedUnitDisk (γ 1)) = F (circleToClosedUnitDisk (γ 0))
     congr 2
@@ -100,8 +98,7 @@ theorem no_retraction_closedUnitDisk :
   rw [hloop] at hend
   have hend' : Γ 0 = Γ 0 + 2 * Real.pi := by simp [Λ] at hend
   have hpi : (2 : ℝ) * Real.pi ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
-  apply hpi
-  linarith
+  exact hpi (add_eq_left.mp hend'.symm)
 
 /-- The Euclidean plane and the complex plane are linearly isometric, using the orthonormal
 basis `(1, I)` of `ℂ` over `ℝ`. -/

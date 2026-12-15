@@ -3,10 +3,18 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
-import LeanPool.PhaseRetrieval.DimdPoly.Internal.ImportedAnalyticInputs
+module
+
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.ImportedAnalyticInputs
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.Definitions
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ImportedAnalyticInputs
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ProductBasisAndAnnuli
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermitek.TrueLevelBasis
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # TensorBasis -/
+
+@[expose] public section
 
 
 open scoped BigOperators
@@ -290,11 +298,11 @@ theorem evalPkappa_rotateCoord_circle_phase_sum
       = F alpha *
           ((fourier ((kappa q0 : Nat) : Int) x : ℂ) *
             Phi kappa alpha
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) := by ring_nf
+              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) := by ring
     _ = F alpha * ((fourier ((alpha q0 : Nat) : Int) x : ℂ) * Phi kappa alpha z) := by rw [hphase]
     _ = F alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
           rw [hchar]
-          ring_nf
+          ring
 
 private theorem evalPkappa_eq_evalHermiteSum
     {d : Nat} (kappa : MultiIndex d) (F : Pkappa d kappa) :
@@ -344,57 +352,7 @@ theorem toFun_ofPkappa
 private theorem summable_sq_hermite_phi_eval
     (k : Nat) (z : ℂ) :
     Summable (fun n : Nat => ‖HermitekLEAN.Phi k n z‖ ^ 2) := by
-  obtain ⟨C, hC_nonneg, hC⟩ := HermitekLEAN.point_eval_bounded (k := k) z
-  apply summable_of_sum_range_le (c := C ^ 2) (fun n => sq_nonneg _)
-  intro J
-  let a' : Fin J -> ℂ := fun n => star (HermitekLEAN.Phi k n.1 z)
-  have hNS :
-      HermitekLEAN.weightedNormSq (HermitekLEAN.finiteHermiteSum k a') =
-        Finset.sum Finset.univ (fun n : Fin J => ‖HermitekLEAN.Phi k n.1 z‖ ^ 2) := by
-    rw [HermitekLEAN.finiteHermiteSum_normSq]
-    refine Finset.sum_congr rfl ?_
-    intro n hn
-    simp [a']
-  let S : ℝ := Finset.sum Finset.univ
-    (fun n : Fin J => ‖HermitekLEAN.Phi k n.1 z‖ ^ 2)
-  have hS_nonneg : 0 <= S := by
-    dsimp [S]
-    exact Finset.sum_nonneg fun n hn => sq_nonneg _
-  have hWN :
-      HermitekLEAN.weightedNorm (HermitekLEAN.finiteHermiteSum k a') =
-        Real.sqrt S := by
-    change Real.sqrt (HermitekLEAN.weightedNormSq (HermitekLEAN.finiteHermiteSum k a')) =
-      Real.sqrt S
-    rw [hNS]
-  have hFz : HermitekLEAN.finiteHermiteSum k a' z = (S : ℂ) := by
-    simp only [HermitekLEAN.finiteHermiteSum, a', S]
-    push_cast
-    congr 1
-    ext1 n
-    calc
-      star (HermitekLEAN.Phi k n.1 z) * HermitekLEAN.Phi k n.1 z
-          = HermitekLEAN.Phi k n.1 z * star (HermitekLEAN.Phi k n.1 z) := by ring
-      _ = (‖HermitekLEAN.Phi k n.1 z‖ ^ 2 : ℂ) := by
-        simpa [Complex.normSq_eq_norm_sq] using
-          Complex.mul_conj (HermitekLEAN.Phi k n.1 z)
-  have hev :
-      ‖HermitekLEAN.finiteHermiteSum k a' z‖ <=
-        C * HermitekLEAN.weightedNorm (HermitekLEAN.finiteHermiteSum k a') :=
-    hC (HermitekLEAN.finiteHermiteSum_mem_Hk k a')
-  have hFz_bound : S <= ‖HermitekLEAN.finiteHermiteSum k a' z‖ := by
-    calc
-      S <= |S| := le_abs_self S
-      _ = ‖(S : ℂ)‖ := (Complex.norm_real S).symm
-      _ = ‖HermitekLEAN.finiteHermiteSum k a' z‖ := by rw [hFz]
-  have hSle : S <= C ^ 2 := by
-    have hev' : ‖HermitekLEAN.finiteHermiteSum k a' z‖ <= C * Real.sqrt S := by
-      simpa [hWN] using hev
-    nlinarith [Real.sq_sqrt hS_nonneg, sq_nonneg (Real.sqrt S - C), hFz_bound,
-      hev', hC_nonneg]
-  calc
-    Finset.sum (Finset.range J) (fun n => ‖HermitekLEAN.Phi k n z‖ ^ 2)
-        = S := (Fin.sum_univ_eq_sum_range (fun n : Nat => ‖HermitekLEAN.Phi k n z‖ ^ 2) J).symm
-    _ <= C ^ 2 := hSle
+  exact HermitekLEAN.summable_norm_sq_Phi_eval k z
 
 private theorem summable_sq_phi1D_eval
     (k : Nat) (z : ℂ) :
@@ -456,7 +414,7 @@ theorem summable_sq_Phi_eval
         Finset.prod Finset.univ
           (fun q : Fin d =>
             ∑' n : Nat, ‖phi1D (kappa q) n (z q)‖ ^ 2) :=
-    Finset.prod_le_prod
+    Finset.prod_le_prod₀
       (fun q _ => Finset.sum_nonneg fun n _ => sq_nonneg _)
       (fun q _ => (summable_sq_phi1D_eval (kappa q) (z q)).sum_le_tsum
           (Finset.range (J q + 1)) (fun n _ => sq_nonneg _))
@@ -467,7 +425,7 @@ theorem summable_skappa_eval_mul_of_phi_sq
     (hPhi : Summable (fun alpha : Idx d => ‖Phi kappa alpha z‖ ^ 2)) :
     Summable (fun alpha : Idx d => coeffSkappa U alpha * Phi kappa alpha z) := by
   have hU : Summable (fun alpha : Idx d => ‖coeffSkappa U alpha‖ ^ 2) := by
-    simpa [coeffSkappa] using U.summable_norm_sq
+    exact U.summable_norm_sq
   refine Summable.of_norm_bounded
     (g := fun alpha : Idx d =>
       (‖coeffSkappa U alpha‖ ^ 2 + ‖Phi kappa alpha z‖ ^ 2) / 2)
@@ -480,7 +438,7 @@ theorem summable_skappa_eval_mul_of_phi_sq
   have hsq :
       ‖coeffSkappa U alpha‖ * ‖Phi kappa alpha z‖ <=
         (‖coeffSkappa U alpha‖ ^ 2 + ‖Phi kappa alpha z‖ ^ 2) / 2 := by
-    nlinarith [sq_nonneg (‖coeffSkappa U alpha‖ - ‖Phi kappa alpha z‖)]
+    nlinarith only [sq_nonneg (‖coeffSkappa U alpha‖ - ‖Phi kappa alpha z‖)]
   exact le_trans hmul hsq
 
 theorem summable_skappa_eval_mul
@@ -660,7 +618,7 @@ theorem integrable_evalPkappa_sq
       change (Real.sqrt (Finset.sum F.support (fun beta => ‖F beta‖ ^ 2))) = 0 at hnorm
       have hsum_zero : Finset.sum F.support (fun beta => ‖F beta‖ ^ 2) = 0 :=
         (Real.sqrt_eq_zero (by positivity)).mp hnorm
-      nlinarith
+      linarith only [hterm_pos, hle, hsum_zero]
     simp_all
 
 theorem memLp_two_evalPkappa
@@ -788,8 +746,8 @@ theorem summable_PhiL2_coeff_smul
   let hOrthonormal := PhiL2_orthonormal_family hd kappa
   have hOrthogonalFamily := hOrthonormal.orthogonalFamily
   have hcoeff : Summable (fun alpha : Idx d => ‖coeffSkappa U alpha‖ ^ 2) := by
-    simpa [coeffSkappa] using U.summable_norm_sq
-  simpa using
+    exact U.summable_norm_sq
+  exact
     (hOrthogonalFamily.summable_iff_norm_sq_summable
       (fun alpha : Idx d => coeffSkappa U alpha)).2 hcoeff
 
@@ -805,7 +763,7 @@ theorem evalPkappaL2_truncateFinset
   | insert alpha E hnot hE =>
       have hE' :
           evalPkappaL2 kappa (∑ beta ∈ E, Finsupp.single beta (coeffSkappa U beta)) =
-            ∑ beta ∈ E, coeffSkappa U beta • PhiL2 kappa beta := by simpa [truncateFinset] using hE
+            ∑ beta ∈ E, coeffSkappa U beta • PhiL2 kappa beta := by exact hE
       simp [truncateFinset, Finset.sum_insert hnot, evalPkappaL2_add hd kappa,
         evalPkappaL2_single hd kappa, hE']
 
@@ -836,7 +794,7 @@ theorem evalPkappa_truncateFinset
           Finsupp.sum (∑ beta ∈ E, Finsupp.single beta (coeffSkappa U beta))
               (fun beta c => c * Phi kappa beta z) =
             ∑ beta ∈ E, coeffSkappa U beta * Phi kappa beta z := by
-        simpa [truncateFinset, evalPkappa] using congrFun hE z
+        exact congrFun hE z
       rw [show truncateFinset (insert alpha E) U =
           Finsupp.single alpha (coeffSkappa U alpha) +
             (∑ beta ∈ E, Finsupp.single beta (coeffSkappa U beta)) by
@@ -897,7 +855,7 @@ private lemma summable_nat_pow_mul_pow_div_factorial_nonneg
       calc
         ((n + m + 1 : ℝ) ^ m) ≤ (((m + 1 : ℝ) * (n + 1)) ^ m) := by
           gcongr
-          nlinarith
+          nlinarith only []
         _ = (m + 1 : ℝ) ^ m * (n + 1 : ℝ) ^ m := by rw [mul_pow]
         _ ≤ (m + 1 : ℝ) ^ m * (((n + m).descFactorial m : ℕ) : ℝ) := by gcongr
     have hfact :
@@ -1054,7 +1012,7 @@ private lemma phi1D_norm_le_majorant
     _ ≤ ((1 / Real.sqrt ((Nat.factorial k : ℝ) * (Nat.factorial n : ℝ))) : ℝ) *
             (((2 : ℝ) ^ k) * common) := by
           gcongr
-          simpa [S] using choose_partial_sum_le_pow_two k n
+          exact choose_partial_sum_le_pow_two k n
     _ = phiMajorant k n R := by
           dsimp [phiMajorant, common]
           rw [div_eq_mul_inv]
@@ -1113,7 +1071,7 @@ private lemma phiMajorant_multi_sq_summable
               (fun n : Nat => phiMajorant (kappa q) n R ^ 2)) ≤
         Finset.prod Finset.univ
           (fun q : Fin d => ∑' n : Nat, phiMajorant (kappa q) n R ^ 2) :=
-    Finset.prod_le_prod
+    Finset.prod_le_prod₀
       (fun q _ => Finset.sum_nonneg fun n _ => sq_nonneg _)
       (fun q _ => (summable_phiMajorant_sq (kappa q) hR).sum_le_tsum
           (Finset.range (J q + 1)) (fun n _ => sq_nonneg _))
@@ -1173,7 +1131,7 @@ private theorem uniformCauchySeqOn_of_summable_bound
     _ = dist (partialSum kappa U J z) (partialSum kappa U J0 z) +
           dist (partialSum kappa U L z) (partialSum kappa U J0 z) := by
           rw [dist_comm (partialSum kappa U J0 z) (partialSum kappa U L z)]
-    _ < ε := by linarith
+    _ < ε := by linarith only [hJtail, hLtail]
 
 private lemma compact_exists_coord_bound
     {d : Nat} {K : Set (Cd d)} (hK : IsCompact K) :
@@ -1201,14 +1159,14 @@ private lemma partialSum_uniformCauchy_on_compact
     exact Finset.prod_nonneg fun q _ => phiMajorant_nonneg hR_nonneg
   have hM_summable : Summable M := by
     have hcoeff : Summable (fun alpha : Idx d => ‖coeffSkappa U alpha‖ ^ 2) := by
-      simpa [coeffSkappa] using U.summable_norm_sq
+      exact U.summable_norm_sq
     have hBsq : Summable (fun alpha : Idx d => Bprod alpha ^ 2) := by
-      simpa [Bprod] using phiMajorant_multi_sq_summable kappa hR
+      exact phiMajorant_multi_sq_summable kappa hR
     refine Summable.of_nonneg_of_le (fun alpha => ?_) ?_ ((hcoeff.add hBsq).div_const 2)
     · exact mul_nonneg (norm_nonneg _) (hBprod_nonneg alpha)
     · intro alpha
       dsimp [M]
-      nlinarith [sq_nonneg (‖coeffSkappa U alpha‖ - Bprod alpha)]
+      nlinarith only [sq_nonneg (‖coeffSkappa U alpha‖ - Bprod alpha)]
   refine uniformCauchySeqOn_of_summable_bound kappa U hM_summable ?_
   intro alpha z hzK
   have hPhi : ‖Phi kappa alpha z‖ ≤ Bprod alpha := by
@@ -1216,7 +1174,7 @@ private lemma partialSum_uniformCauchy_on_compact
         Finset.prod Finset.univ
           (fun q : Fin d => ‖phi1D (kappa q) (alpha q) (z q)‖) by
       simp [Phi, norm_prod]]
-    exact Finset.prod_le_prod
+    exact Finset.prod_le_prod₀
       (by intro q _; exact norm_nonneg _)
       (by intro q _; exact phi1D_norm_le_majorant hR (hcoord z hzK q))
   rw [norm_mul]
@@ -1232,7 +1190,7 @@ theorem l2_tsum_represents_toFun
   have hL2 :
       Filter.Tendsto (fun J : MultiIndex d =>
           evalPkappaL2 kappa (truncateFinset (box J) U))
-        Filter.atTop (nhds S) := by simpa [S] using evalPkappaL2_box_tendsto_tsum hd kappa U
+        Filter.atTop (nhds S) := by exact evalPkappaL2_box_tendsto_tsum hd kappa U
   have hInMeasure := MeasureTheory.tendstoInMeasure_of_tendsto_Lp hL2
   obtain ⟨ns, hns, hns_ae⟩ := hInMeasure.exists_seq_tendsto_ae'
   have hpartial_ae :
@@ -1268,7 +1226,7 @@ theorem l2_tsum_represents_toFun
   have htoLp : hmem.toLp (toFun kappa U) = S := by
     apply MeasureTheory.Lp.ext
     exact hmem.coeFn_toLp.trans hS_ae.symm
-  exact ⟨hmem, by simpa [S] using htoLp⟩
+  exact ⟨hmem, by exact htoLp⟩
 
 theorem partialSum_continuous
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d) (U : Skappa d kappa)
@@ -1310,9 +1268,9 @@ theorem toL2_eq_boxLimit
   have hL2 :
       Filter.Tendsto (fun J : MultiIndex d =>
           evalPkappaL2 kappa (truncateFinset (box J) U))
-        Filter.atTop (nhds S) := by simpa [S] using evalPkappaL2_box_tendsto_tsum hd kappa U
+        Filter.atTop (nhds S) := by exact evalPkappaL2_box_tendsto_tsum hd kappa U
   have hrepS : IsTensorL2Rep S (toFun kappa U) := by
-    simpa [S] using l2_tsum_represents_toFun hd kappa U
+    exact l2_tsum_represents_toFun hd kappa U
   rcases hrepS with ⟨hmem, htoLp⟩
   have htoL2 : toL2 kappa U = S := by
     unfold toL2
@@ -1350,11 +1308,7 @@ theorem coeff_recovery
   let Φ : L2Tensor d := PhiL2 kappa beta
   have hlimL2 := (toL2_eq_boxLimit hd kappa U).1
   have hinner_cont : Continuous (fun F : L2Tensor d => inner ℂ Φ F) := by fun_prop
-  have hlim_inner :
-      Filter.Tendsto
-        (fun J : MultiIndex d =>
-          inner ℂ Φ (evalPkappaL2 kappa (truncateFinset (box J) U)))
-        Filter.atTop (nhds (inner ℂ Φ (toL2 kappa U))) :=
+  have hlim_inner :=
     hinner_cont.continuousAt.tendsto.comp hlimL2
   have hbeta_eventually :
       ∀ᶠ J : MultiIndex d in Filter.atTop, beta ∈ box J := by
@@ -1371,18 +1325,14 @@ theorem coeff_recovery
     calc
       inner ℂ Φ (evalPkappaL2 kappa (truncateFinset (box J) U))
           = coeffPkappa (truncateFinset (box J) U) beta := by
-            simpa [Φ] using (finite_coeff_recovery hd kappa (truncateFinset (box J) U) beta).symm
+            exact (finite_coeff_recovery hd kappa (truncateFinset (box J) U) beta).symm
       _ = coeffSkappa U beta := by
             simp only [coeffPkappa, coeffSkappa, truncateFinset]
             rw [Finsupp.finsetSum_apply, Finset.sum_eq_single beta]
             · simp
             · simp_all
             · simp_all
-  have hlim_coeff :
-      Filter.Tendsto
-        (fun J : MultiIndex d =>
-          inner ℂ Φ (evalPkappaL2 kappa (truncateFinset (box J) U)))
-        Filter.atTop (nhds (coeffSkappa U beta)) :=
+  have hlim_coeff :=
     tendsto_nhds_of_eventually_eq hseq_coeff
   exact (tendsto_nhds_unique hlim_inner hlim_coeff).symm
 

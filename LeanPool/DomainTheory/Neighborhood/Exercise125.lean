@@ -3,10 +3,10 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Basic
-import Mathlib.Order.UpperLower.Basic
-import Mathlib.Order.Bounds.Basic
+public import LeanPool.DomainTheory.Neighborhood.Basic
+public import Mathlib.Order.UpperLower.Basic
 
 /-!
 # Exercise 1.25 (Scott 1981, PRG-19, §1) — final segments of an ordinal
@@ -50,6 +50,8 @@ The system and `Ici` lemmas are `[propext, Quot.sound]`; the classification's
 surjectivity uses
 the well-ordering (`WellFounded.has_min`), so it is classical. -/
 
+@[expose] public section
+
 namespace Domain.Neighborhood
 
 namespace FinalSegment
@@ -92,7 +94,7 @@ variable {Δ : Type*} [LinearOrder Δ] [Nonempty Δ]
 
 /-- Each `Set.Ici a` is a (non-empty, upper) neighbourhood. -/
 theorem Ici_mem (a : Δ) : (finalSegmentSystem Δ).mem (Set.Ici a) :=
-  ⟨⟨a, le_refl a⟩, isUpperSet_Ici a⟩
+  ⟨⟨a, le_refl a⟩, IsUpperSet.Ici a⟩
 
 /-- The principal finite elements `↑(Ici a)`; the correspondence `a ↦ ↑(Ici a)` is
 order-*reversing* (`Ici a ⊆ Ici b ↔ b ≤ a`), one of Scott's "finite elements". -/
@@ -110,9 +112,9 @@ variable [WellFoundedLT Δ]
 is its least element. -/
 theorem exists_Ici_of_mem {X : Set Δ} (hX : (finalSegmentSystem Δ).mem X) :
     ∃ a, X = Set.Ici a := by
-  obtain ⟨a, haX, hmin⟩ := (IsWellFounded.wf (r := (· < · : Δ → Δ → Prop))).has_min X hX.1
+  obtain ⟨a, haX, hmin⟩ := (wellFounded_lt (α := Δ)).has_min X hX.1
   refine ⟨a, Set.ext fun b => ⟨fun hb => ?_, fun hb => ?_⟩⟩
-  · simp_all
+  · simp_all only [mem_def, not_lt, Set.mem_Ici]
   · exact hX.2 (Set.mem_Ici.mp hb) haX
 
 /-! ### The classification of `|𝒟|` as the non-empty lower sets (initial

@@ -3,9 +3,15 @@ Copyright (c) 2026 M1ngXU. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Max Obreiter, Tobias Steinbrecher, Robert Foerster
 -/
+module
 
+public import LeanPool.PLAcceleratedNesterovLean.Convergence.PhaseSchedule
+public import LeanPool.PLAcceleratedNesterovLean.Core.NesterovSeqGen
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+import LeanPool.PLAcceleratedNesterovLean.Convergence.LyapunovContraction.Step1
 import LeanPool.PLAcceleratedNesterovLean.Convergence.NesterovConvergence
 import LeanPool.PLAcceleratedNesterovLean.Core.EmbeddedManifold
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 
 /-!
@@ -14,6 +20,8 @@ import LeanPool.PLAcceleratedNesterovLean.Core.EmbeddedManifold
 This file contains helper statements used by `PLAcceleratedNesterovLean.MainTheorem`.  The public
 file intentionally exposes only the clean top-level theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -614,7 +622,7 @@ theorem nesterov_pl_accelerated_rate_embedded
         exact div_pos (Real.sqrt_pos_of_pos (div_pos hμ hL)) (by norm_num)
       have hθ_le : θ ≤ Real.sqrt (μ / ↑L) / 8 := by
         dsimp only [θ]
-        nlinarith [Real.sqrt_nonneg (μ / ↑L)]
+        linarith only [Real.sqrt_nonneg (μ / ↑L)]
       obtain ⟨U_tub, _hU_tub_open, _hS_sub_tub, hU_tub_sub, hGenTub⟩ :=
         exists_general_tubular_subneighborhood M ι hι U hU_open hS_sub
       have hf_C2_tub : ContDiffOn ℝ 2 f U_tub := hf_C2.mono hU_tub_sub
@@ -677,7 +685,7 @@ theorem nesterov_pl_accelerated_rate_c3_internal
           exact div_pos (Real.sqrt_pos_of_pos (div_pos hμ hL)) (by norm_num)
         have hθ_le : θ ≤ Real.sqrt (μ / ↑L) / 8 := by
           dsimp only [θ]
-          nlinarith [Real.sqrt_nonneg (μ / ↑L)]
+          linarith only [Real.sqrt_nonneg (μ / ↑L)]
         obtain ⟨U_tub, _hU_tub_open, _hS_sub_tub, hU_tub_sub, _hGenTub, hTub_sub⟩ :=
           exists_tubular_subneighborhood_of_c3_pl hd hU_open hS_sub hPL hf_C3
         have hf_C2_tub : ContDiffOn ℝ 2 f U_tub :=

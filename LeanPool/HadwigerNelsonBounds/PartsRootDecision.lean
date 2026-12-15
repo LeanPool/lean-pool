@@ -3,11 +3,14 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData0
-import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData1
-import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData2
-import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData3
+public import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData0
+public import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData1
+public import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData2
+public import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData3
+
+/- Modified for Lean Pool to check the root subtrees separately. -/
 
 /-!
 # Complete normalized root dispatch
@@ -15,6 +18,8 @@ import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData3
 The 1,023-node trie has 432 leaves, one for each proper normalized coloring of
 the 13-vertex 2-Golomb root. Every leaf names a separately checked Parts tree.
 -/
+
+@[expose] public section
 
 namespace HadwigerNelsonBounds
 
@@ -38,10 +43,32 @@ def partsRootDecisionNodes : Array (Array PartsRootNode) := #[
   partsRootDecisionChunk15,
 ]
 
+-- Check each of the two root subtrees separately so the kernel can release
+-- the reduction cache after each check.
+private theorem partsRootColorOne_verifies :
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1023
+      (⟨210, 1⟩ :: partsNormalizedRootPath) 1 = true := by
+  decide +kernel
+
+private theorem partsRootColorTwo_verifies :
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1023
+      (⟨210, 2⟩ :: partsNormalizedRootPath) 512 = true := by
+  decide +kernel
+
 theorem partsRootDecision_verifies :
     PartsRootVerifiesNodeB partsRootDecisionNodes 1024
       partsNormalizedRootPath 0 = true := by
-  decide
+  as_aux_lemma =>
+    have rootNode : partsRootNodeAt partsRootDecisionNodes 0 =
+        some (.branch 210 ![0, 2, 513, 0]) := rfl
+    rw [PartsRootVerifiesNodeB, rootNode, List.all_eq_true]
+    intro color _
+    fin_cases color
+    -- The fixed assignments block colors 0 and 3 at the root.
+    · exact Bool.or_eq_true_iff.mpr (.inl (by decide))
+    · exact Bool.or_eq_true_iff.mpr (.inr partsRootColorOne_verifies)
+    · exact Bool.or_eq_true_iff.mpr (.inr partsRootColorTwo_verifies)
+    · exact Bool.or_eq_true_iff.mpr (.inl (by decide))
 
 /-- No proper coloring of the Parts graph extends the normalized fixed root. -/
 theorem no_parts_coloring_of_normalized_root {coloring : Fin 481 → Fin 4}

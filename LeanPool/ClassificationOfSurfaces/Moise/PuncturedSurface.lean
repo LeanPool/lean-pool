@@ -3,9 +3,12 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.ChartExtraction
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.ChartExtraction
+public import LeanPool.ClassificationOfSurfaces.Moise.BoundaryInvariant
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # Punctured surface charts
@@ -19,6 +22,8 @@ These local results are the input for proving that a connected surface remains c
 deleting a finite set.  That theorem, in turn, rules out multiple dual components in a completed
 surface triangulation.
 -/
+
+@[expose] public section
 
 open Set Topology
 
@@ -82,11 +87,13 @@ theorem surjective_foldDiskToHalfDisk :
     Function.Surjective foldDiskToHalfDisk := by
   intro q
   let p : ChartKind.disk.modelRegion := ⟨q.1, by
-    simpa [ChartKind.modelRegion] using q.2.1⟩
+    simpa only [ChartKind.modelRegion, Fin.isValue, mem_ofPred_eq, Metric.mem_ball,
+      dist_zero_right] using q.2.1⟩
   refine ⟨p, Subtype.ext ?_⟩
   apply plane_ext
-  · simp [foldDiskToHalfDisk, foldPlaneToHalfSpace, abs_of_nonneg q.2.2, p]
-  · simp [foldDiskToHalfDisk, foldPlaneToHalfSpace, p]
+  · simp only [Fin.isValue, foldDiskToHalfDisk, foldPlaneToHalfSpace, ↓reduceIte,
+    abs_of_nonneg q.2.2, p]
+  · simp only [Fin.isValue, foldDiskToHalfDisk, foldPlaneToHalfSpace, one_ne_zero, ↓reduceIte, p]
 
 /-- An open disk with finitely many points deleted is path-connected. -/
 theorem diskModel_compl_finite_isPathConnected

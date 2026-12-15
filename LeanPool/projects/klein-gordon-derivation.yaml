@@ -1,0 +1,65 @@
+slug: klein-gordon-derivation
+title: General smooth-reference convergence for a C19 Klein-Gordon lattice
+summary: >-
+  Derives a scalar tangent and finite-mode Klein-Gordon and Schrodinger readouts
+  from a reciprocal two-field C19 lattice action. For standard Klein-Gordon
+  references satisfying the C19 weighted Hessian identity, the exact scalar
+  evolution has a uniform finite-horizon phase error estimate. It requires
+  positive time steps at most one and smooth time and bond restrictions with
+  uniform fourth-derivative bounds. With a common time-derivative bound, the
+  position and staggered-velocity errors tend to zero sitewise as the time step,
+  uniform initial phase error bound, and fourth bond-derivative bound vanish.
+branch: mathematical physics
+entry_module: LeanPool.KleinGordonDerivation
+authors:
+- G. D. Partin
+source:
+  title: Lean Klein-Gordon and Schrodinger Derivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanKleinGordonDerivation/tree/267aa174933cae6ddf1f7807a5198a5a318d8572
+  github_repo: gpartin/LeanKleinGordonDerivation
+  commit: 267aa174933cae6ddf1f7807a5198a5a318d8572
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical investigation, selected the framework
+  and target claims, and reviewed the results. AI agents produced most of the
+  Lean proofs, refactoring, documentation, and Lean Pool port.
+main_declarations:
+- KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
+- KleinGordonFormal.smooth_standard_KG_native_evolution_bound
+- KleinGordonFormal.smooth_standard_KG_family_converges
+main_results:
+- declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
+  informal: >-
+    Packages the action-derived selected scalar tangent, normalized
+    long-wave Klein-Gordon spectral readout, and positive-frequency
+    low-momentum Schrodinger finite-mode readout.
+- declaration: KleinGordonFormal.smooth_standard_KG_native_evolution_bound
+  informal: >-
+    For positive time steps at most one, bounds the uniform phase error between
+    the exact scalar evolution and sampled references satisfying the standard
+    Klein-Gordon equation at lattice sites and the C19 weighted Hessian identity. The time and positive-bond
+    restrictions are C4 and have uniform fourth-derivative bounds Mt and Ms.
+    On a horizon T with uniform initial phase error at most E0, the error is
+    bounded by exp(458 T) [E0 + T (Mt dt^2 / 12 + 2 Ms)].
+- declaration: KleinGordonFormal.smooth_standard_KG_family_converges
+  informal: >-
+    For standard Klein-Gordon references satisfying the C19 weighted Hessian
+    identity and C4 time and positive-bond restrictions, the fourth
+    time-derivative bound is common to the family. On a fixed finite horizon, the position and staggered-velocity
+    errors vanish at every site as the time step, the uniform initial phase
+    error bound, and the fourth bond-derivative bound all tend to zero.
+tags:
+- mathematical-physics
+- klein-gordon-equation
+- schrodinger-equation
+- finite-differences
+- lattice
+msc:
+- 35L05
+- 35Q40
+- 65M12
+- 81T25

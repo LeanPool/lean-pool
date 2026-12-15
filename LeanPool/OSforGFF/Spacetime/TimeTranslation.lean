@@ -3,9 +3,12 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
+public import LeanPool.OSforGFF.Spacetime.Basic
+import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # Time Translation Operators
@@ -39,6 +42,8 @@ This is used to prove `continuous_timeTranslationSchwartz`, which establishes
 that time translation acts continuously on Schwartz space (a standard textbook fact
 from Reed-Simon V.3 and Hörmander Ch. 7).
 -/
+
+@[expose] public section
 
 open MeasureTheory Real
 open TopologicalSpace
@@ -108,7 +113,7 @@ lemma timeShift_contDiff (s : ℝ) : ContDiff ℝ (⊤ : ℕ∞) (timeShift s) :
   apply contDiff_piLp'
   intro i
   have hcoord : ContDiff ℝ (⊤ : ℕ∞) (fun x : SpaceTime => x.ofLp i) :=
-    (contDiff_apply ℝ ℝ i).comp PiLp.contDiff_ofLp
+    contDiff_piLp_apply (p := 2)
   change ContDiff ℝ (⊤ : ℕ∞) (fun x : SpaceTime => if i.val = 0 then x.ofLp i + s else x.ofLp i)
   split_ifs with h
   · exact hcoord.add contDiff_const
@@ -132,7 +137,7 @@ lemma timeShift_isometry (s : ℝ) : Isometry (timeShift s) := by
 
 /-- Time shift is antilipschitz (follows from being an isometry). -/
 lemma timeShift_antilipschitz (s : ℝ) : AntilipschitzWith 1 (timeShift s) :=
-  (timeShift_isometry s).antilipschitz
+  (timeShift_isometry s).antilipschitzWith
 
 /-- The constant vector used to express timeShift as id + const. -/
 def timeShiftConst (s : ℝ) : SpaceTime :=
@@ -155,13 +160,13 @@ lemma timeShift_hasTemperateGrowth (s : ℝ) : Function.HasTemperateGrowth (time
     have h_eq : fderiv ℝ (timeShift s) = fun _ => ContinuousLinearMap.id ℝ SpaceTime := by
       ext x v
       have h : timeShift s = fun u => u + timeShiftConst s := funext (timeShift_eq_add_const s)
-      simp_all
-    simp_all
+      simp_all only [fderiv_add_const, fderiv_fun_id, ContinuousLinearMap.id_apply]
+    simp_all only [Function.HasTemperateGrowth.const]
   -- timeShift is differentiable
   have h_diff : Differentiable ℝ (timeShift s) := by
     intro x
     have h : timeShift s = fun u => u + timeShiftConst s := funext (timeShift_eq_add_const s)
-    simp_all
+    simp_all only [differentiableAt_fun_id, differentiableAt_const, DifferentiableAt.fun_add]
   -- Polynomial bound: ‖timeShift s x‖ ≤ C * (1 + ‖x‖)^k
   have h_bound : ∀ x : SpaceTime, ‖timeShift s x‖ ≤ (1 + ‖timeShiftConst s‖) * (1 + ‖x‖) ^ 1 := by
     intro x
@@ -169,7 +174,7 @@ lemma timeShift_hasTemperateGrowth (s : ℝ) : Function.HasTemperateGrowth (time
     calc ‖x + timeShiftConst s‖
         ≤ ‖x‖ + ‖timeShiftConst s‖ := norm_add_le _ _
       _ ≤ (1 + ‖timeShiftConst s‖) * (1 + ‖x‖) := by
-          nlinarith [norm_nonneg x, norm_nonneg (timeShiftConst s)]
+          nlinarith only [norm_nonneg x, norm_nonneg (timeShiftConst s)]
   exact Function.HasTemperateGrowth.of_fderiv h_fderiv_temperate h_diff h_bound
 
 /-! ## Time Translation on Schwartz Functions
@@ -191,7 +196,7 @@ is a linear map on the Schwartz space.
     1. The composition function has temperate growth
     2. The composition function is antilipschitz
 -/
-def timeTranslationSchwartzCLM (s : ℝ) : TestFunction →L[ℝ] TestFunction :=
+def timeTranslationSchwartzCLM (s : ℝ) : OSforGFF.TestFunction →L[ℝ] OSforGFF.TestFunction :=
   SchwartzMap.compCLMOfAntilipschitz ℝ (timeShift_hasTemperateGrowth s) (timeShift_antilipschitz s)
 
 /-- Time translation on real-valued Schwartz functions.
@@ -205,7 +210,7 @@ def timeTranslationSchwartzCLM (s : ℝ) : TestFunction →L[ℝ] TestFunction :
     1. timeShift s has temperate growth (affine map)
     2. timeShift s is antilipschitz (isometry)
 -/
-def timeTranslationSchwartz (s : ℝ) (f : TestFunction) : TestFunction :=
+def timeTranslationSchwartz (s : ℝ) (f : OSforGFF.TestFunction) : OSforGFF.TestFunction :=
   timeTranslationSchwartzCLM s f
 
 /-- Time translation as a continuous linear map on complex-valued Schwartz functions. -/
@@ -218,7 +223,7 @@ def timeTranslationSchwartzℂ (s : ℝ) (f : TestFunctionℂ) : TestFunctionℂ
 
 /-- Time translation evaluated at a point. -/
 @[simp]
-lemma timeTranslationSchwartz_apply (s : ℝ) (f : TestFunction) (u : SpaceTime) :
+lemma timeTranslationSchwartz_apply (s : ℝ) (f : OSforGFF.TestFunction) (u : SpaceTime) :
     (timeTranslationSchwartz s f) u = f (timeShift s u) := by
   simp only [timeTranslationSchwartz, timeTranslationSchwartzCLM,
     SchwartzMap.compCLMOfAntilipschitz_apply, Function.comp_apply]
@@ -231,7 +236,7 @@ lemma timeTranslationSchwartzℂ_apply (s : ℝ) (f : TestFunctionℂ) (u : Spac
     SchwartzMap.compCLMOfAntilipschitz_apply, Function.comp_apply]
 
 /-- Time translation is a group homomorphism: T_{s+t} = T_s ∘ T_t -/
-lemma timeTranslationSchwartz_add (s t : ℝ) (f : TestFunction) :
+lemma timeTranslationSchwartz_add (s t : ℝ) (f : OSforGFF.TestFunction) :
     timeTranslationSchwartz (s + t) f =
       timeTranslationSchwartz s (timeTranslationSchwartz t f) := by
   ext u
@@ -246,7 +251,7 @@ lemma timeTranslationSchwartzℂ_add (s t : ℝ) (f : TestFunctionℂ) :
 
 /-- Time translation by zero is identity -/
 @[simp]
-lemma timeTranslationSchwartz_zero (f : TestFunction) :
+lemma timeTranslationSchwartz_zero (f : OSforGFF.TestFunction) :
     timeTranslationSchwartz 0 f = f := by
   ext u
   simp only [timeTranslationSchwartz_apply, timeShift_zero]
@@ -259,14 +264,14 @@ lemma timeTranslationSchwartzℂ_zero (f : TestFunctionℂ) :
   simp only [timeTranslationSchwartzℂ_apply, timeShift_zero]
 
 /-- Time translation preserves addition of Schwartz functions -/
-lemma timeTranslationSchwartz_add_fun (s : ℝ) (f g : TestFunction) :
+lemma timeTranslationSchwartz_add_fun (s : ℝ) (f g : OSforGFF.TestFunction) :
     timeTranslationSchwartz s (f + g) =
       timeTranslationSchwartz s f + timeTranslationSchwartz s g := by
   ext u
   simp only [timeTranslationSchwartz_apply, add_apply]
 
 /-- Time translation preserves scalar multiplication of Schwartz functions -/
-lemma timeTranslationSchwartz_smul (s : ℝ) (c : ℝ) (f : TestFunction) :
+lemma timeTranslationSchwartz_smul (s : ℝ) (c : ℝ) (f : OSforGFF.TestFunction) :
     timeTranslationSchwartz s (c • f) = c • timeTranslationSchwartz s f := by
   ext u
   simp only [timeTranslationSchwartz_apply, smul_apply]
@@ -304,24 +309,26 @@ lemma peetre_weight_bound (x y : SpaceTime) (k : ℕ) :
          _ ≤ ‖x + y‖ + ‖-y‖ := norm_add_le _ _
          _ = ‖x + y‖ + ‖y‖ := by rw [norm_neg]
   have h2 : 1 + ‖x‖ ≤ (1 + ‖x + y‖) * (1 + ‖y‖) := by
-    calc 1 + ‖x‖ ≤ 1 + (‖x + y‖ + ‖y‖) := by linarith
+    calc 1 + ‖x‖ ≤ 1 + (‖x + y‖ + ‖y‖) := by linarith only [h1]
          _ = 1 + ‖x + y‖ + ‖y‖ := by ring
-         _ ≤ (1 + ‖x + y‖) * (1 + ‖y‖) := by nlinarith [norm_nonneg (x + y), norm_nonneg y]
+         _ ≤ (1 + ‖x + y‖) * (1 + ‖y‖) := by nlinarith only [norm_nonneg (x + y), norm_nonneg y]
   calc (1 + ‖x‖) ^ k ≤ ((1 + ‖x + y‖) * (1 + ‖y‖)) ^ k := by
-           apply pow_le_pow_left₀ (by linarith [norm_nonneg x]) h2
+           apply pow_le_pow_left₀ (by linarith only [norm_nonneg x]) h2
        _ = (1 + ‖x + y‖) ^ k * (1 + ‖y‖) ^ k := mul_pow _ _ _
 
 /-- The iterated derivative commutes with time translation.
     D^n(T_h f)(x) = D^n f(x + h·e₀)
 -/
-lemma iteratedFDeriv_timeTranslationSchwartz (n : ℕ) (h : ℝ) (f : TestFunction) (x : SpaceTime) :
+lemma iteratedFDeriv_timeTranslationSchwartz (n : ℕ) (h : ℝ)
+    (f : OSforGFF.TestFunction) (x : SpaceTime) :
     iteratedFDeriv ℝ n (timeTranslationSchwartz h f) x =
     iteratedFDeriv ℝ n f (x + h • unitTimeDir) := by
   -- timeTranslationSchwartz h f = f ∘ (· + h • unitTimeDir)
   have h_shift_eq : timeShiftConst h = h • unitTimeDir := by
     ext i
     simp only [timeShiftConst, unitTimeDir, EuclideanSpace.single, timeIndex]
-    simp_all
+    simp_all only [Fin.val_eq_zero_iff, Fin.isValue, Fin.zero_eta, PiLp.smul_apply,
+      PiLp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
   have h_eq : ∀ z, timeTranslationSchwartz h f z = f (z + h • unitTimeDir) := by
     intro z
     rw [timeTranslationSchwartz_apply, timeShift_eq_add_const, h_shift_eq]
@@ -333,7 +340,7 @@ lemma iteratedFDeriv_timeTranslationSchwartz (n : ℕ) (h : ℝ) (f : TestFuncti
   exact iteratedFDeriv_comp_add_right n _ x
 
 private lemma schwartz_timeTranslation_mvt_bound
-    (n : ℕ) (f : TestFunction) (h : ℝ) (x y : SpaceTime)
+    (n : ℕ) (f : OSforGFF.TestFunction) (h : ℝ) (x y : SpaceTime)
     (hy : ‖y‖ = |h|) :
     ‖(fun t : ℝ => iteratedFDeriv ℝ n f (x + t • y)) 1 -
         (fun t : ℝ => iteratedFDeriv ℝ n f (x + t • y)) 0‖ ≤
@@ -442,7 +449,7 @@ private lemma schwartz_timeTranslation_mvt_bound
     5. Bound (1+‖w‖)^k ≤ 2^k · max(1, ‖w‖^k) and use seminorms
 -/
 theorem schwartz_timeTranslation_lipschitz_seminorm
-    (k n : ℕ) (f : TestFunction) (h : ℝ) :
+    (k n : ℕ) (f : OSforGFF.TestFunction) (h : ℝ) :
     (SchwartzMap.seminorm ℝ k n) (timeTranslationSchwartz h f - f) ≤
     |h| * (1 + |h|) ^ k * (2 : ℝ) ^ k *
     ((SchwartzMap.seminorm ℝ k (n + 1)) f + (SchwartzMap.seminorm ℝ 0 (n + 1)) f + 1) := by
@@ -704,7 +711,7 @@ theorem schwartz_timeTranslation_lipschitz_seminorm
     ## References
     Reed-Simon V.3 (Schwartz distributions), Hörmander Ch. 7 (test functions)
 -/
-lemma continuous_timeTranslationSchwartz (f : TestFunction) :
+lemma continuous_timeTranslationSchwartz (f : OSforGFF.TestFunction) :
     Continuous (fun s => timeTranslationSchwartz s f) := by
   -- Strategy: Prove continuity at each point s₀ using the group action
   -- T_{s₀+h} f = T_{s₀}(T_h f), so if T_h f → f as h → 0, then T_{s₀+h} f → T_{s₀} f
@@ -737,9 +744,9 @@ lemma continuous_timeTranslationSchwartz (f : TestFunction) :
   rw [nhds_iInf, Filter.tendsto_iInf]
   intro i
   -- For each seminorm i = (k, n), show T_h f → f in the seminorm topology
-  let : SeminormedAddCommGroup TestFunction :=
+  let : SeminormedAddCommGroup OSforGFF.TestFunction :=
     (schwartzSeminormFamily ℝ SpaceTime ℝ i).toSeminormedAddCommGroup
-  let : PseudoMetricSpace TestFunction :=
+  let : PseudoMetricSpace OSforGFF.TestFunction :=
     (schwartzSeminormFamily ℝ SpaceTime ℝ i).toSeminormedAddCommGroup.toPseudoMetricSpace
   rw [Metric.tendsto_nhds]
   intro ε hε
@@ -771,14 +778,14 @@ lemma continuous_timeTranslationSchwartz (f : TestFunction) :
   have h_eps : |h| < ε / L := lt_of_lt_of_le hh (min_le_right _ _)
   -- For |h| < 1: (1 + |h|)^k ≤ 2^k
   have h_pow_bound : (1 + |h|) ^ k ≤ (2 : ℝ) ^ k := by
-    apply pow_le_pow_left₀ (by linarith [abs_nonneg h])
-    linarith
+    apply pow_le_pow_left₀ (by linarith only [abs_nonneg h])
+    linarith only [h_small]
   have h4 : (2 : ℝ) ^ k * (2 : ℝ) ^ k = (4 : ℝ) ^ k := by rw [← mul_pow]; norm_num
   calc (SchwartzMap.seminorm ℝ k n) (timeTranslationSchwartz h f - f)
     _ ≤ |h| * (1 + |h|) ^ k * (2 : ℝ) ^ k * C := h_lip
     _ ≤ |h| * (2 : ℝ) ^ k * (2 : ℝ) ^ k * C := by gcongr
     _ = |h| * L := by simp only [L, ← h4]; ring
-    _ < (ε / L) * L := by nlinarith [abs_nonneg h]
+    _ < (ε / L) * L := by nlinarith only [hL_pos, h_eps, abs_nonneg h]
     _ = ε := by field_simp
 
 /-! ## Time Translation on Tempered Distributions
@@ -796,7 +803,7 @@ for all f ∈ S(ℝ × ℝ³).
     The action is defined by duality:
     ⟨T_s ω, f⟩ = ⟨ω, T_{-s} f⟩
 
-    Since FieldConfiguration = WeakDual ℝ TestFunction, and timeTranslationSchwartzCLM (-s)
+    Since FieldConfiguration = WeakDual ℝ OSforGFF.TestFunction, and timeTranslationSchwartzCLM (-s)
     is a continuous linear map, we can simply compose: T_s ω = ω ∘ T_{-s}.
 
     Continuity is automatic since composition of continuous linear maps is continuous.
@@ -806,7 +813,8 @@ def timeTranslationDistribution (s : ℝ) (ω : FieldConfiguration) : FieldConfi
 
 /-- The defining property of time translation on distributions. -/
 @[simp]
-lemma timeTranslationDistribution_apply (s : ℝ) (ω : FieldConfiguration) (f : TestFunction) :
+lemma timeTranslationDistribution_apply (s : ℝ) (ω : FieldConfiguration)
+    (f : OSforGFF.TestFunction) :
     (timeTranslationDistribution s ω) f = ω (timeTranslationSchwartz (-s) f) := rfl
 
 /-- Time translation on distributions is a group homomorphism: T_{s+t} = T_s ∘ T_t -/
@@ -831,6 +839,7 @@ lemma timeTranslationDistribution_add (s t : ℝ) (ω : FieldConfiguration) :
 lemma timeTranslationDistribution_zero (ω : FieldConfiguration) :
     timeTranslationDistribution 0 ω = ω := by
   apply DFunLike.ext
-  simp_all
+  simp_all only [timeTranslationDistribution_apply, neg_zero, timeTranslationSchwartz_zero,
+    implies_true]
 
 end TimeTranslation

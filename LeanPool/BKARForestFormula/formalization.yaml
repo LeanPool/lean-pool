@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The BKAR forest interpolation formula
+  description: Proves the Brydges–Kennedy–Abdesselam–Rivasseau forest interpolation
+    formula for smooth functions on a finite complete graph’s edge-coupling space,
+    with unordered forest-cube contributions, ordered sector variants, and choice
+    independence.
+  authors:
+  - Scott Armstrong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81T08
+  - 05C05
+sources:
+- title: The BKAR forest interpolation formula
+  id: https://github.com/scottnarmstrong/bkarforestformula
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: scottnarmstrong/bkarforestformula
+  id: https://github.com/scottnarmstrong/bkarforestformula
+  relationship: adapts
+  note: 'Source revision recorded on import: a07f44a534240fe6339558951dd78a19e4ef7c51.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BKAR.bkar_formula_forestIndex_cube_contributions
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

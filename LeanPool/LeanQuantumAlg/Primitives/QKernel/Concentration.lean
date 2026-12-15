@@ -6,12 +6,10 @@ Authors: QudeLeap Team
 
 module
 
-public import LeanPool.LeanQuantumAlg.Init
 public import LeanPool.LeanQuantumAlg.Util.Concentration
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.MeasureTheory.Constructions.Pi
-public import Mathlib.Tactic.Common
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.Pi
 /-!
 # Exponential concentration of the tensor-product RY quantum kernel
 
@@ -41,7 +39,7 @@ noncomputable def ryMeasure (n : ℕ) : Measure (Fin n → ℝ) :=
 
 instance : IsProbabilityMeasure unifAngle := by
   refine ⟨?_⟩
-  rw [unifAngle, Measure.smul_apply, smul_eq_mul, Measure.restrict_apply_univ, Real.volume_Icc,
+  rw [unifAngle, smul_apply, smul_eq_mul, Measure.restrict_apply_univ, Real.volume_Icc,
     show Real.pi - -Real.pi = 2 * Real.pi from by ring,
     ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.mpr (by positivity)).ne' ENNReal.ofReal_ne_top]
 
@@ -49,7 +47,7 @@ theorem ryKernel_nonneg (n : ℕ) (θ : Fin n → ℝ) : 0 ≤ ryKernel n θ :=
   Finset.prod_nonneg (fun _ _ => sq_nonneg _)
 
 theorem ryKernel_le_one (n : ℕ) (θ : Fin n → ℝ) : ryKernel n θ ≤ 1 :=
-  Finset.prod_le_one (fun k _ => sq_nonneg _)
+  Finset.prod_le_one₀ (fun k _ => sq_nonneg _)
     (fun k _ => by nlinarith [Real.neg_one_le_cos (θ k), Real.cos_le_one (θ k)])
 
 theorem continuous_ryKernel (n : ℕ) : Continuous (ryKernel n) := by

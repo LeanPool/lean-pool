@@ -3,20 +3,19 @@ Copyright (c) 2026 Scott D. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott D. Hughes
 -/
+module
 
+public import Mathlib.Data.Nat.Factorization.Defs
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Finsupp.SMul
-import Mathlib.Data.Nat.Factorization.Defs
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
-import Aesop
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Erdős #367: r-full part and the odd-r extension
@@ -30,6 +29,8 @@ Main theorem: for odd r ≥ 1 and q ≥ 2, with n = (q^r - 1)^r,
   (iii) B_r(n) · B_r(n+1) ≥ n · q^r,
   (iv)  (B_r(n) · B_r(n+1))^r > n^{r+1}.
 -/
+
+@[expose] public section
 
 namespace RFullOdd
 
@@ -51,7 +52,7 @@ lemma rFullPart_factorization (r m : ℕ) (_hm : m ≠ 0) :
     (rFullPart r m).factorization =
       m.factorization.filter (fun p => r ≤ m.factorization p) := by
   unfold rFullPart
-  apply Nat.prod_pow_factorization_eq_self
+  apply Nat.factorization_prod_pow_eq_self
   simp_all
 
 /-
@@ -74,7 +75,8 @@ lemma rFullPart_dvd (r m : ℕ) (hm : m ≠ 0) : rFullPart r m ∣ m := by
     unfold rFullPart
     simpa [Finsupp.prod, Finset.prod_ite] using
       (Finset.prod_congr rfl fun x hx => by
-        simp_all)
+        have hxr := (Finset.mem_filter.mp hx).2
+        simp [hxr])
   conv_rhs => rw [← Nat.prod_factorization_pow_eq_self hm]
   exact h_factorization.symm ▸
     Finset.prod_dvd_prod_of_dvd _ _ fun p hp => by
@@ -87,7 +89,7 @@ lemma rFullPart_pow (r m : ℕ) (hm : m ≠ 0) (hr : r ≠ 0) :
     rFullPart r (m ^ r) = m ^ r := by
   apply Nat.factorization_inj
   · exact Nat.ne_of_gt ( rFullPart_pos _ _ ( pow_ne_zero _ hm ) );
-  · aesop;
+  · exact pow_ne_zero _ hm
   · ext p
     by_cases hp : p.Prime
     · rw [rFullPart_factorization _ _ (pow_ne_zero _ hm)]
@@ -116,12 +118,15 @@ lemma pow_dvd_rFullPart (r m d : ℕ) (hm : m ≠ 0) (hdvd : d ^ r ∣ m) :
   rw [ ← Nat.factorization_le_iff_dvd ];
   · intro p
     have := Nat.factorization_le_iff_dvd
-      (show d ^ r ≠ 0 from by aesop)
+      (show d ^ r ≠ 0 from by
+        intro hzero
+        apply hm
+        exact Nat.eq_zero_of_zero_dvd (hzero ▸ hdvd))
       (show m ≠ 0 from hm) |>.2 hdvd
     simp_all +decide [Finsupp.le_def]
     by_cases h : r ≤ m.factorization p <;> simp_all +decide [ rFullPart_factorization ];
     nlinarith [ this p ];
-  · aesop;
+  · exact fun hzero => hm (Nat.eq_zero_of_zero_dvd (hzero ▸ hdvd))
   · exact Nat.ne_of_gt ( rFullPart_pos r m hm )
 
 /-- If d^r ∣ m and m ≠ 0, then d^r ≤ B_r(m). -/

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Line-graph colourings and matching decompositions
+  description: 'Connects Mathlib line-graph colourings to palette-indexed partitions
+    of actual graph edges into Mathlib matching subgraphs. Both conversions are inverse,
+    preserve each matching exactly, and allow empty colours without a default colour
+    or a finiteness assumption. An edge equivalence yields exact edge accounting:
+    natural-number counts require only finite edges and a finite palette, while indexed
+    cardinal counts allow arbitrary vertices, edges, and palettes. This is classical
+    representation interoperability, not a new colouring bound or a claim of priority.'
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C70
+sources:
+- title: Original Lean Pool graph-colouring and matching adapters
+  id: https://github.com/jtraverso/lean-pool/tree/4c1fddb73f9891afc2186f8f11066ea2a08fe4fc/LeanPool/GraphColouringMatching
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool
+  relationship: adapts
+  note: 'Source revision recorded on import: 4c1fddb73f9891afc2186f8f11066ea2a08fe4fc.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.lineGraphColoringEquivMatchingDecomposition
+  - declaration: SimpleGraph.MatchingDecomposition.edgeMatching_lineGraphColoring
+  - declaration: SimpleGraph.MatchingDecomposition.edgeEquivSigma
+  - declaration: SimpleGraph.MatchingDecomposition.card_edges_eq_sum
+  - declaration: SimpleGraph.MatchingDecomposition.cardinal_edges_eq_sum
+  - declaration: SimpleGraph.lineGraph_colorable_iff_matchingDecomposition
+  - declaration: SimpleGraph.MatchingDecomposition.matchingDecomposition_lineGraphColoring
+  - declaration: SimpleGraph.Coloring.lineGraphColoring_matchingDecomposition
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

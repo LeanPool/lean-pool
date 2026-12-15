@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Parameter-Free Gradient Minimization in l_p Geometry
+  description: Exact value-gradient query-complexity results for convex differentiable
+    objectives on finite-dimensional real l_p spaces with attained minima and a positive
+    global primal-to-dual Lipschitz-gradient bound. For finite real p > 1, the development
+    proves strict-local scale-identification impossibility at LR/epsilon = 4 and a
+    deterministic method family with three post-secant-initialization query-rate regimes.
+    For p > 2 it also proves deterministic known-parameter upper and lower query exponents
+    p/(p+2), with explicit horizon and dimension restrictions on the lower bound.
+  authors:
+  - Yuning Yang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 90C25
+sources:
+- title: Parameter-Free Gradient Minimization in l_p Geometry
+  id: https://github.com/yuningyang19/parameter_free_gradient_p
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: yuningyang19/parameter_free_gradient_p
+  id: https://github.com/yuningyang19/parameter_free_gradient_p
+  relationship: adapts
+  note: 'Source revision recorded on import: f71215fa936fe01aff8a765c62b399e131df963b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: V7.main
+  - declaration: V7.scaleIdentificationImpossibility
+  - declaration: V7.knownParameterAboveTwoOptimality
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

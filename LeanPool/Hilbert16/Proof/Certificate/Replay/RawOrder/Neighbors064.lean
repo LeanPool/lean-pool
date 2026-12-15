@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 Jihao Liu, Chaoyang Qin, and Xiaoming Sun. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Jihao Liu, Chaoyang Qin, Xiaoming Sun
+-/
+
+/- Adapted for Lean Pool from AscendFoam/hilbert16-power-lower-bound-lean,
+commit 45c42d03ac134216ecc9f448831e73edfd129331. -/
+
+module
+
+public import LeanPool.Hilbert16.Proof.Certificate.Replay.RawOrder.Specification
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.FinCases
+
+/-! # Bounded checks of the original bracket table -/
+
+namespace Hilbert16.Certificate
+
+/-- Kernel verification of one consecutive block of the raw integer data. -/
+public theorem separate_neighbors_064 : CheckedSpan RawNeighborsSeparate 64 8 := by
+  unfold CheckedSpan
+  intro index
+  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+
+/-- Kernel verification of one consecutive block of the raw integer data. -/
+public theorem separate_neighbors_072 : CheckedSpan RawNeighborsSeparate 72 8 := by
+  unfold CheckedSpan
+  intro index
+  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+
+/-- Kernel verification of one consecutive block of the raw integer data. -/
+public theorem separate_neighbors_080 : CheckedSpan RawNeighborsSeparate 80 8 := by
+  unfold CheckedSpan
+  intro index
+  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+
+/-- Kernel verification of one consecutive block of the raw integer data. -/
+public theorem separate_neighbors_088 : CheckedSpan RawNeighborsSeparate 88 8 := by
+  unfold CheckedSpan
+  intro index
+  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+
+end Hilbert16.Certificate

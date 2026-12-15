@@ -3,20 +3,25 @@ Copyright (c) 2026 Matevz Miščič, Maša Žaucer, Job Petrovčič. All rights 
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Matevz Miščič, Maša Žaucer, Job Petrovčič
 -/
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Data.Set.Basic
-import Mathlib.RingTheory.Ideal.Defs
+module
+
+public import LeanPool.ArtinWedderburn.IdealProd
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.NoncommRing
-import Mathlib.RingTheory.TwoSidedIdeal.Operations
-import LeanPool.ArtinWedderburn.IdealProd
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # Left and right multiplication sets
 
 Provides `leftMul a = Ra`, `rightMul a = aR`, the `leftIdealOfElement` constructor, and
-the consequence that `aRb = 0` collapses these auxiliary sets to zero. Used by the prime ring
+the consequence that `aRb = 0` implies `Ra * Rb = 0`. Used by the prime ring
 characterisation.
 -/
+
+@[expose] public section
 
 namespace LeanPool.ArtinWedderburn
 
@@ -42,8 +47,8 @@ theorem in_particular (a c b : R) : bothMul a b = {0} → a * c * b = 0 := by
 
 open Pointwise Set
 
--- aRb = 0 implies Ra = 0 or Rb = 0
-theorem both_mul_zero_one_left_zero :
+-- aRb = 0 implies Ra * Rb = 0
+theorem left_mul_mul_left_mul_eq_zero_of_both_mul_eq_zero :
     bothMul a b = {0} → (leftMul a) * (leftMul b) = {0} := by
   intro h
   apply Set.ext_iff.mpr

@@ -3,8 +3,17 @@ Copyright (c) 2026 Alexey Milovanov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alexey Milovanov
 -/
-import Mathlib.Tactic.FinCases
+module
+
+public import LeanPool.BooleanIsoperimetry.Macaulay
 import LeanPool.BooleanIsoperimetry.Shadow
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # Harper's vertex-isoperimetric theorem
@@ -12,6 +21,8 @@ import LeanPool.BooleanIsoperimetry.Shadow
 This file assembles the compression, Macaulay, Kruskal-Katona, and scalar
 recurrence layers into the final sorry-free proof of Harper's theorem.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -576,7 +587,10 @@ lemma exists_binomPrefix_layer (N b : ℕ) (hb : b < 2 ^ N) :
     have hmem := Finset.mem_filter.mp (Finset.max'_mem _ hne)
     exact ⟨Finset.max' _ hne, Finset.mem_Iic.mp hmem.1, hmem.2,
       fun s hs₁ hs₂ => not_le.mp fun hs₃ => hs₁.not_ge <| Finset.le_max' _ _ <| by aesop⟩
-  grind +suggestions
+  refine ⟨r, hr.1, hr.2.1, ?_⟩
+  by_cases hrN : r = N
+  · simpa [hrN, binomPrefix_full] using hb
+  · exact hr.2.2 (r + 1) (by omega) (by omega)
 
 /-- **Two-layer confinement (LE regime).** If `b` lies at or below the top of
 Macaulay layer `r` and `a ≤ H N b`, then `a` lies at or below the top of layer

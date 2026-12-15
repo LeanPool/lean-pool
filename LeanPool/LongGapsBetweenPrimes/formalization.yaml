@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Improved long gaps between consecutive primes
+  description: Formalizes the unconditional lower bound showing that, for all sufficiently
+    large X, the largest gap between consecutive primes below X is at least a positive
+    constant times log X (log log X)^2 log log log log X / (log log log X)^2. The
+    development includes the short-translates sieve proposition, divisor coefficient
+    estimates, truncated product weights, moment bounds, and the Erdos--Rankin covering
+    argument used to derive the headline result.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11N05
+sources:
+- title: Improved Long Gaps Between Primes
+  id: https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/long_gaps.pdf
+  relationship: formalizes
+  authors:
+  - OpenAI
+related_formalizations:
+- name: openai/LongGapsBetweenPrimes
+  id: https://github.com/openai/LongGapsBetweenPrimes
+  relationship: adapts
+  note: 'Source revision recorded on import: 03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LongGapsBetweenPrimes.long_prime_gaps
+  - declaration: LongGapsBetweenPrimes.long_gap_theorem
+  - declaration: LongGapsBetweenPrimes.short_translates
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

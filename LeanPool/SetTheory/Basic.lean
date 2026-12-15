@@ -3,8 +3,17 @@ Copyright (c) 2026 Shuhao Song. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shuhao Song
 -/
-import LeanPool.SetTheory.Realize
-import Mathlib.SetTheory.ZFC.VonNeumann
+module
+
+public import LeanPool.SetTheory.Realize
+
+public import Mathlib.SetTheory.ZFC.VonNeumann
+public import LeanPool.SetTheory.RealizeCore
+public import LeanPool.SetTheory.SimpAttr
+public meta import Mathlib.Tactic.Basic
+import Lean.Elab.Tactic.RCases
+import Mathlib.Tactic.FinCases
+import Std.Tactic.BVDecide.Normalize.Prop
 
 /-!
 # Basic theory of models of ZF set theory
@@ -13,6 +22,8 @@ This module develops the order-theoretic and membership structure on models of Z
 including the von Neumann hierarchy and foundational lemmas used throughout the Kunen
 inconsistency development.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -258,14 +269,14 @@ instance instSetLike : SetLike M M where
     simp only [Set.ext_iff, Set.mem_ofPred_eq] at eq
     exact ext eq
 
-instance instPartialOrderM : PartialOrder M := PartialOrder.ofSetLike M M
+instance instPartialOrderM : PartialOrder M := PartialOrder.ofSetLike M
 
 lemma le_def {x y : M} : x ≤ y ↔ x ⊆ y := Iff.rfl
 lemma le_iff {x y : M} : x ≤ y ↔ ∀ ⦃z : M⦄, z ∈ x → z ∈ y := Iff.rfl
 lemma mem_of_le {x y z : M} (hsub : x ≤ y) (hz : z ∈ x) : z ∈ y := hsub hz
 lemma mem_coe {x y : M} : x ∈ (y : Set M) ↔ x ∈ y := SetLike.mem_coe
 lemma lt_iff_le_and_exists {x y : M} : x < y ↔ x ≤ y ∧ ∃ z ∈ y, z ∉ x :=
-  SetLike.lt_iff_le_and_exists
+  IsConcreteLE.lt_iff_le_and_exists
 
 @[toZFSet_simps] lemma ToZFSet.le (x y : M) : x ≤ y ↔ ⇓x ≤ ⇓y := by
   change x ⊆ y ↔ ⇓x ⊆ ⇓y

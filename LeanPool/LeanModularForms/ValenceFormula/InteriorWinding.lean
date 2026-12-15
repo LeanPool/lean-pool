@@ -3,11 +3,15 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.ValenceFormula.Boundary.Smooth
+public import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
+public import LeanPool.LeanModularForms.ValenceFormula.Boundary.Basic
 import LeanPool.LeanModularForms.GeneralizedResidueTheory.Homotopy.Invariance
-import LeanPool.LeanModularForms.ValenceFormula.RectHomotopy.MainTheorem
 import LeanPool.LeanModularForms.GeneralizedResidueTheory.Residue
+import LeanPool.LeanModularForms.ValenceFormula.Boundary.Smooth
+import LeanPool.LeanModularForms.ValenceFormula.RectHomotopy.MainTheorem
+import Mathlib.CategoryTheory.Category.Init
 
 /-!
 # Interior Winding Number
@@ -25,6 +29,8 @@ around any strict interior point equals -1.
     for any strict interior point with im < H
 -/
 
+@[expose] public section
+
 open Complex MeasureTheory Set Filter Topology
 open scoped Real Interval
 
@@ -35,12 +41,12 @@ private lemma fdBoundary_H_norm_eq_one_arc {H t : ℝ} (h1 : 1 < t) (h3 : t < 3)
   by_cases h2 : t ≤ 2
   · rw [fdBoundary_H_eq_seg2_H H h1 h2]; simp only [fdBoundarySeg2H, fdBoundarySeg2]
     rw [show (↑Real.pi / 3 + (↑t - 1) * (↑Real.pi / 2 - ↑Real.pi / 3)) * I =
-      ↑(Real.pi / 3 + (t - 1) * (Real.pi / 2 - Real.pi / 3)) * I from by push_cast; ring]
+      ↑(Real.pi / 3 + (t - 1) * (Real.pi / 2 - Real.pi / 3)) * I from by push_cast; ac_rfl]
     exact norm_exp_ofReal_mul_I _
   · push Not at h2
     rw [fdBoundary_H_eq_seg3_H H h2 (le_of_lt h3)]; simp only [fdBoundarySeg3H, fdBoundarySeg3]
     rw [show (↑Real.pi / 2 + (↑t - 2) * (2 * ↑Real.pi / 3 - ↑Real.pi / 2)) * I =
-      ↑(Real.pi / 2 + (t - 2) * (2 * Real.pi / 3 - Real.pi / 2)) * I from by push_cast; ring]
+      ↑(Real.pi / 2 + (t - 2) * (2 * Real.pi / 3 - Real.pi / 2)) * I from by push_cast; ac_rfl]
     exact norm_exp_ofReal_mul_I _
 
 /-- The boundary at height H avoids any strict interior point p
@@ -57,7 +63,7 @@ theorem fdBoundary_H_avoids_interior (p : ℂ) (hp_norm : ‖p‖ > 1) (hp_re : 
         I_re, I_im, div_ofNat, one_re]
       norm_num
     rw [habs] at hre
-    have := abs_lt.mp hp_re; linarith
+    have := abs_lt.mp hp_re; linarith only [hre, this]
   · push Not at h1
     by_cases h3 : t ≤ 3
     · have hnorm : ‖fdBoundaryH H t‖ = 1 := by
@@ -65,7 +71,7 @@ theorem fdBoundary_H_avoids_interior (p : ℂ) (hp_norm : ‖p‖ > 1) (hp_re : 
         · rw [fdBoundary_H_at_three H]
           exact ellipticPointRho_norm
         · exact fdBoundary_H_norm_eq_one_arc h1 h3'
-      rw [habs] at hnorm; linarith
+      rw [habs] at hnorm; linarith only [hp_norm, hnorm]
     · push Not at h3
       by_cases h4 : t ≤ 4
       · have hre : (fdBoundaryH H t).re = -1 / 2 := by
@@ -75,7 +81,7 @@ theorem fdBoundary_H_avoids_interior (p : ℂ) (hp_norm : ‖p‖ > 1) (hp_re : 
             ofReal_im, I_re, I_im, div_ofNat, one_re]
           norm_num
         rw [habs] at hre
-        have := abs_lt.mp hp_re; linarith
+        have := abs_lt.mp hp_re; linarith only [hre, this]
       · push Not at h4
         have him : (fdBoundaryH H t).im = H := by
           rw [fdBoundary_H_eq_seg5_H h4,
@@ -83,11 +89,11 @@ theorem fdBoundary_H_avoids_interior (p : ℂ) (hp_norm : ‖p‖ > 1) (hp_re : 
           simp only [add_im, mul_im, ofReal_re, ofReal_im,
             I_re, I_im, div_ofNat]
           norm_num
-        rw [habs] at him; linarith
+        rw [habs] at him; linarith only [hp_im, him]
 
 private lemma fdBoundary_H_eq_arc' {H : ℝ} {t : ℝ} (ht1 : 1 < t) (ht3 : t < 3) :
     fdBoundaryH H t = Complex.exp (↑(Real.pi * (1 + t) / 6) * I) := by
-  simp only [fdBoundaryH, show ¬(t ≤ 1) from by linarith, ↓reduceIte]
+  simp only [fdBoundaryH, show ¬(t ≤ 1) from by linarith only [ht1], ↓reduceIte]
   by_cases h2 : t ≤ 2
   · simp only [h2, ↓reduceIte]; congr 1; push_cast; ring
   · simp only [h2, ↓reduceIte, show t ≤ 3 from le_of_lt ht3]; congr 1; push_cast; ring
@@ -105,15 +111,15 @@ private lemma arc_hasDerivAt' (s : ℝ) :
     simp only [zero_mul, zero_add] at this; exact this
   have h4 : HasDerivAt (fun s : ℝ =>
       ↑Real.pi * ((s : ℂ) + 1) / 6 * I) (↑Real.pi * 1 / 6 * I) s := (h3.div_const _).mul_const _
-  convert h4 using 1; ring
+  convert h4 using 1; ac_rfl
 
 private lemma fdBoundary_H_hasDerivAt_arc' (H : ℝ) {t : ℝ} (ht1 : 1 < t) (ht3 : t < 3) :
     HasDerivAt (fdBoundaryH H)
       (↑(Real.pi / 6) * I * Complex.exp (↑(Real.pi * (1 + t) / 6) * I)) t := by
   have heq : fdBoundaryH H =ᶠ[𝓝 t] (fun s => Complex.exp ((↑Real.pi * (↑s + 1) / 6) * I)) :=
     Filter.eventuallyEq_iff_exists_mem.mpr ⟨Set.Ioo 1 3, Ioo_mem_nhds ht1 ht3,
-      fun s hs => (fdBoundary_H_eq_arc' hs.1 hs.2).trans (by congr 1; congr 1; push_cast; ring)⟩
-  exact (heq.hasDerivAt_iff.mpr (arc_hasDerivAt' t)).congr_deriv (by push_cast; ring)
+      fun s hs => (fdBoundary_H_eq_arc' hs.1 hs.2).trans (by congr 1; congr 1; push_cast; ac_rfl)⟩
+  exact (heq.hasDerivAt_iff.mpr (arc_hasDerivAt' t)).congr_deriv (by push_cast; ac_rfl)
 
 private def heightSens : ℝ → ℂ := fun t =>
   if t ≤ 1 then ↑(1 - t) * I
@@ -144,11 +150,13 @@ private lemma fdBoundary_H_decomp (H₀ H' : ℝ) (t : ℝ) :
   unfold fdBoundaryH heightSens
   by_cases h2 : t ≤ 2
   · by_cases h1 : t ≤ 1 <;>
-      simp only [h1, h2, ↓reduceIte, show t ≤ 3 from by linarith] <;> push_cast <;> ring
+      simp only [h1, h2, ↓reduceIte, show t ≤ 3 from by linarith only [h1,
+        h2] ] <;> push_cast <;> ring
   · push Not at h2
-    have h1 : ¬ t ≤ 1 := by linarith
+    have h1 : ¬ t ≤ 1 := by linarith only [h2]
     by_cases h3 : t ≤ 3 <;> by_cases h4 : t ≤ 4 <;>
-      simp only [show ¬ t ≤ 2 from by linarith, h1, h3, h4, ↓reduceIte] <;> push_cast <;> ring
+      simp only [show ¬ t ≤ 2 from by linarith only [h2, h3, h4], h1, h3, h4,
+        ↓reduceIte] <;> push_cast <;> ring
 
 private lemma fdHomot_continuous (H₀ H₁ : ℝ) :
     Continuous (fun (q : ℝ × ℝ) => fdBoundaryH (H₀ + q.2 * (H₁ - H₀)) q.1) := by
@@ -173,7 +181,7 @@ private lemma fdHomot_deriv_continuousOn_piece (H₀ H₁ : ℝ) (p₁ p₂ : �
         continuous_const).continuousOn
     · intro q hq
       convert (fdBoundary_H_hasDerivAt_seg1 _ (lt_of_lt_of_le hq.1.2 h_le1)).deriv using 1
-      push_cast; ring
+      push_cast; ac_rfl
   · push Not at h_le1
     have hp1_ge1 : 1 ≤ p₁ := by
       by_contra h; push Not at h
@@ -200,7 +208,7 @@ private lemma fdHomot_deriv_continuousOn_piece (H₀ H₁ : ℝ) (p₁ p₂ : �
         · intro q hq
           convert (fdBoundary_H_hasDerivAt_seg4 _ (lt_of_le_of_lt hp1_ge3 hq.1.1)
             (lt_of_lt_of_le hq.1.2 h_le4)).deriv using 1
-          push_cast; ring
+          push_cast; ac_rfl
       · push Not at h_le4
         have hp1_ge4 : 4 ≤ p₁ := by
           by_contra h; push Not at h
@@ -235,9 +243,9 @@ private lemma fdHomot_deriv_bound (H : ℝ) (hH : heightCutoff ≤ H) :
       rw [neg_mul, norm_neg, norm_mul,
           Complex.norm_I, mul_one,
           show (↑H_s : ℂ) - ↑(Real.sqrt 3) / 2 = ↑(H_s - Real.sqrt 3 / 2) from by
-            push_cast; ring,
+            push_cast; ac_rfl,
           Complex.norm_real, Real.norm_eq_abs, abs_of_pos (sub_pos.mpr hH_s_sqrt)]
-      exact le_trans (by linarith) (le_max_left _ _)
+      exact le_trans (by linarith only [hH_s_le]) (le_max_left _ _)
     · push Not at ht1
       have ht1' : 1 < t := lt_of_le_of_ne ht1 (Ne.symm h1)
       by_cases ht3 : t < 3
@@ -245,7 +253,7 @@ private lemma fdHomot_deriv_bound (H : ℝ) (hH : heightCutoff ≤ H) :
         rw [norm_mul, norm_mul,
             Complex.norm_of_nonneg (le_of_lt (by positivity : (0 : ℝ) < Real.pi / 6)),
             Complex.norm_I, mul_one, Complex.norm_exp_ofReal_mul_I, mul_one]
-        exact le_trans (by have := Real.pi_le_four; linarith) (le_max_right _ _)
+        exact le_trans (by have := Real.pi_le_four; linarith only [this]) (le_max_right _ _)
       · push Not at ht3
         have ht3' : 3 < t := lt_of_le_of_ne ht3 (Ne.symm h3)
         by_cases ht4 : t < 4
@@ -253,9 +261,9 @@ private lemma fdHomot_deriv_bound (H : ℝ) (hH : heightCutoff ≤ H) :
           rw [norm_mul,
               Complex.norm_I, mul_one,
               show (↑H_s : ℂ) - ↑(Real.sqrt 3) / 2 = ↑(H_s - Real.sqrt 3 / 2) from by
-                push_cast; ring,
+                push_cast; ac_rfl,
               Complex.norm_real, Real.norm_eq_abs, abs_of_pos (sub_pos.mpr hH_s_sqrt)]
-          exact le_trans (by linarith) (le_max_left _ _)
+          exact le_trans (by linarith only [hH_s_le]) (le_max_left _ _)
         · push Not at ht4
           have ht4' : 4 < t := lt_of_le_of_ne ht4 (Ne.symm h4)
           erw [(fdBoundary_H_hasDerivAt_seg5 H_s ht4').deriv]; rw [norm_one]
@@ -275,7 +283,7 @@ private lemma fdBoundary_H_piecewise_homotopic (p : ℂ) (hp_norm : ‖p‖ > 1)
   · intro s _; exact fdBoundary_H_closed _
   · intro t ht s hs
     exact fdBoundary_H_avoids_interior p hp_norm hp_re hp_im_pos
-      (lt_of_lt_of_le hp_im (by nlinarith [hs.1] : heightCutoff ≤ _)) t ht
+      (lt_of_lt_of_le hp_im (by nlinarith only [hH, hs, hs.1] : heightCutoff ≤ _)) t ht
   · exact fun t _ ht_not_P s _ =>
       fdBoundary_H_differentiableAt_off_partition (heightCutoff + s * (H - heightCutoff)) t ht_not_P
   · exact fun p₁ p₂ _ hfree _ =>
@@ -342,7 +350,7 @@ theorem gWN_fdBoundary_H_eq_neg_one_of_strictInterior
     simp only [q, add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im]; ring
   have hq_im : q.im = Hmid := by
     simp only [q, add_im, ofReal_im, mul_im, ofReal_re, I_re, I_im]; ring
-  have hq_im_pos : 0 < q.im := hq_im ▸ by linarith
+  have hq_im_pos : 0 < q.im := hq_im ▸ by linarith only [hHmid_gt1]
   have hq_norm : ‖q‖ > 1 := by linarith [Complex.abs_im_le_norm q, abs_of_pos hq_im_pos]
   have hq_re_bound : |q.re| < 1 / 2 := hq_re ▸ hp_re
   have hq_im_lt : q.im < heightCutoff := hq_im ▸ hHmid_lt
@@ -373,8 +381,8 @@ theorem gWN_fdBoundary_H_eq_neg_one_of_strictInterior
         rw [hzs_im]; nlinarith [hs.1, hs.2, hp_low, hHmid_lt]
       exact fdBoundary_H_avoids_interior (zPath s)
         (by linarith [Complex.abs_im_le_norm (zPath s),
-            abs_of_pos (show 0 < (zPath s).im by linarith)])
-        (by rw [hzs_re]; exact hp_re) (by linarith)
+            abs_of_pos (show 0 < (zPath s).im by linarith only [hHmid_gt1, hzs_im_ge])])
+        (by rw [hzs_re]; exact hp_re) (by linarith only [hHmid_gt1, hzs_im_ge])
         (by rw [hzs_im]; nlinarith [hs.1, hs.2, hp_im, hHmid_lt, hH])
         t ht
     · intro t _ ht_not_P s _
@@ -392,7 +400,8 @@ theorem gWN_fdBoundary_H_eq_neg_one_of_strictInterior
       have hc_base : ContinuousOn (deriv (fdBoundaryH H)) (Ioo p₁ p₂) :=
         fun t ht => (fdBoundary_H_deriv_continuousAt_off_fullPartition H t
           (hsub ht) (hfree t ht)).continuousWithinAt
-      exact (hc_base.comp continuousOn_fst (fun r hr => hr.1)).congr (fun r hr => by
+      exact (hc_base.comp (s := Ioo p₁ p₂ ×ˢ Icc (0 : ℝ) 1) continuousOn_fst
+        (fun r hr => hr.1)).congr (fun r hr => by
         have ht_not_part : r.1 ∉ fdBoundaryHPartition := by
           simp only [fdBoundaryFullPartition, fdBoundaryHPartition,
             Finset.mem_insert, Finset.mem_singleton] at hfree ⊢
@@ -414,7 +423,7 @@ theorem gWN_fdBoundary_H_eq_neg_one_of_strictInterior
         exact hM t ht
       · have hnd : ¬DifferentiableAt ℝ (fun t' => fdBoundaryH H t' - zPath s) t := by
           erw [show (fun t' => fdBoundaryH H t' - zPath s) =
-              fun t' => fdBoundaryH H t' + (-zPath s) from by ext; ring,
+              fun t' => fdBoundaryH H t' + (-zPath s) from by ext; ac_rfl,
             differentiableAt_add_const_iff]
           exact hd
         erw [deriv_zero_of_not_differentiableAt hnd]; rw [norm_zero]

@@ -3,8 +3,13 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Data.Nat.Prime.Defs
 import LeanPool.Egrs75.KummerValuation
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 Erdős Problem #376 — first Lean target (the Kummer digit *bridge*, NOT the
@@ -32,6 +37,8 @@ It does NOT touch the open statement `{n | …}.Infinite`.
 The carry machinery below is the general-base-`p` analogue of the base-3
 doubling transducer already proven in ConcreteMath/CarryTransducerCorrectness.lean.
 -/
+
+@[expose] public section
 
 namespace Egrs75.Erdos376
 
@@ -285,8 +292,9 @@ theorem coprime_centralBinom_prime_iff {p : ℕ} [hp : Fact p.Prime] (n : ℕ) :
   -- coprime ⇔ ¬ p ∣ C ⇔ ν = 0 ⇔ carryCount = 0 ⇔ LowDoubleDigits.
   have hcop : Nat.Coprime (Nat.centralBinom n) p ↔ ¬ p ∣ Nat.centralBinom n := by
     rw [Nat.coprime_comm]; exact hpprime.coprime_iff_not_dvd
-  have hdvd : p ∣ Nat.centralBinom n ↔ padicValNat p (Nat.centralBinom n) ≠ 0 :=
-    dvd_iff_padicValNat_ne_zero (Nat.centralBinom_ne_zero n)
+  have hdvd : p ∣ Nat.centralBinom n ↔ padicValNat p (Nat.centralBinom n) ≠ 0 := by
+    simpa only [Nat.padicValNat_def] using
+      dvd_iff_multiplicity_ne_zero (p := p) (Nat.centralBinom_ne_zero n)
   rw [hcop, hdvd, not_not, hval_eq, doubleCarryCount]
   exact carryCount_eq_zero_iff hp2 (Nat.digits p n)
 

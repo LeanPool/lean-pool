@@ -3,14 +3,15 @@ Copyright (c) 2023 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.TensorProduct.Basic
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
+module
+
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import LeanPool.Monlib4.LinearAlgebra.LmulRmul
+public meta import Mathlib.Tactic.Basic
+public meta import Mathlib.Tactic.ToAdditive
 import LeanPool.Monlib4.LinearAlgebra.End
+import LeanPool.Monlib4.LinearAlgebra.TensorProduct.BasicLemmas
 import LeanPool.Monlib4.Preq.Finset
-import LeanPool.Monlib4.LinearAlgebra.LmulRmul
 
 /-!
 # (A-A)-Bimodules
@@ -18,6 +19,8 @@ import LeanPool.Monlib4.LinearAlgebra.LmulRmul
 We define (A-A)-bimodules, where A is a commutative semiring, and show basic
 properties of them.
 -/
+
+@[expose] public section
 
 
 variable {R H₁ H₂ : Type _} [CommSemiring R] [Semiring H₁] [Semiring H₂] [Algebra R H₁]
@@ -84,11 +87,11 @@ theorem Bimodule.sum_rsmul (x : H₂) {k : Type _} {s : Finset k} (a : k → H�
 
 theorem Bimodule.one_lsmul (x : H₁ ⊗[R] H₂) : 1 •ₗ x = x := by
   rw [Bimodule.lsmul, LinearMap.mulLeft_one, ← Module.End.one_eq_id, TensorProduct.map_one,
-    Module.End.one_apply]
+    one_apply_eq_self]
 
 theorem Bimodule.rsmul_one (x : H₁ ⊗[R] H₂) : x •ᵣ 1 = x := by
   rw [Bimodule.rsmul, LinearMap.mulRight_one, ← Module.End.one_eq_id, TensorProduct.map_one,
-    Module.End.one_apply]
+    one_apply_eq_self]
 
 theorem Bimodule.lsmul_one (x : H₁) : x •ₗ (1 : H₁ ⊗[R] H₂) = x ⊗ₜ 1 := by
   rw [Algebra.TensorProduct.one_def, Bimodule.lsmul_apply, mul_one]
@@ -155,7 +158,7 @@ theorem LinearMap.IsBimoduleMap.nsmul {x : l(R,H₁ ⊗[R] H₂)} (hx : x.IsBimo
 noncomputable def LinearMap.IsBimoduleMaps (R H₁ H₂ : Type _) [CommSemiring R]
   [Semiring H₁] [Semiring H₂] [Algebra R H₁] [Algebra R H₂] :
     Submodule R (l(R, H₁ ⊗[R] H₂)) where
-  carrier x := x.IsBimoduleMap
+  carrier := {x | x.IsBimoduleMap}
   add_mem' x y := x.add y
   zero_mem' := LinearMap.isBimoduleMap.zero
   smul_mem' r _ x := x.smul r
@@ -189,8 +192,7 @@ theorem LinearMap.IsBimoduleMap.add_smul (a b : R) (x : (IsBimoduleMaps R H₁ H
 theorem LinearMap.isBimoduleMap_iff {T : l(R,H₁ ⊗[R] H₂)} :
     T.IsBimoduleMap ↔ ∀ a b x y, T ((a * x) ⊗ₜ[R] (y * b)) = a •ₗ T (x ⊗ₜ[R] y) •ᵣ b :=
 ⟨fun h a b x y => by rw [← h]; rfl, fun h a b x =>
-  x.induction_on
-    (by simp only [map_zero, Bimodule.lsmul_zero, Bimodule.zero_rsmul])
+  x.inductionOn
     (fun _ _ => h _ _ _ _)
     (fun _ _ hc hd => by simp only [map_add, Bimodule.lsmul_add, Bimodule.add_rsmul, hc, hd])⟩
 
@@ -233,7 +235,7 @@ Submodule.coe_sum _ _ _
 
 theorem rmulMapLmul_apply_apply (x : H₁ ⊗[R] H₂) (a : H₁) (b : H₂) :
     rmulMapLmul x (a ⊗ₜ b) = a •ₗ x •ᵣ b :=
-x.induction_on (by simp only [map_zero]; rfl)
+x.inductionOn
   (fun α β => by
     simp_rw [rmulMapLmul_apply, TensorProduct.map_tmul, rmul_apply, lmul_apply]
     rfl)

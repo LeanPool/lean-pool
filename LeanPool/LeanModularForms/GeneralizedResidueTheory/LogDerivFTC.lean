@@ -3,25 +3,14 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.Basic
-import Mathlib.Tactic.Common
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.Periodic
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Topology.Homotopy.Basic
 
 /-!
 # FTC for Log-Derivative Integrals
@@ -36,9 +25,11 @@ generalizing the specific computations used in winding number calculations.
 * `integral_logDeriv_eq_log_sub` - ∫ f'/f = log f(b) - log f(a) when f stays in slitPlane
 * `ftc_log_on_segment` - combined integrability + FTC for a single C¹ function in slitPlane
 * `ftc_log_neg_on_segment` - combined integrability + FTC when -f stays in slitPlane
-* `ftc_log_piece` - combined integrability + FTC when f and g agree a.e. (generalizes
-  Common.lean version)
+* `ftc_log_piece` - combined integrability + FTC when `g` and `deriv g` equal `h` and `deriv h`
+  on (a,b) and `g` matches `h` at both endpoints
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Complex
 open scoped Interval
@@ -80,20 +71,18 @@ theorem integral_logDeriv_eq_log_sub {f : ℝ → ℂ} {a b : ℝ} (hab : a ≤ 
     (intervalIntegrable_logDeriv_of_slitPlane hab hf_cont hf_deriv_cont hf_slit)
 
 /-!
-### Combined integrability + FTC for a.e.-equal pairs of curves
+### Combined integrability + FTC for a curve matching a C¹ reference
 
-This is the general version of `ftc_log_piece` from `ValenceFormula.WindingWeights.Common`,
-allowing g to differ from f on a null set (e.g. finitely many points).
+Here `deriv g` is unconstrained at the endpoints of `[a, b]`, where only the values of `g` are
+matched to `h`. `ValenceFormula.WindingWeights.Common` restates this lemma under the same name.
 -/
 
 /-- Combined integrability and FTC for log-derivative integrals.
 
 Given a "reference" function h (C¹ with values in slitPlane) and a function g
-that agrees with h on (a,b) up to a null set (with matching endpoint values),
-both ∫ g'/g and ∫ h'/h are interval integrable and equal Complex.log(g b) - Complex.log(g a).
-
-This generalizes the `ftc_log_piece` lemma in `ValenceFormula.WindingWeights.Common`
-to the setting where h serves as the smooth comparison function. -/
+with `g t = h t` and `deriv g t = deriv h t` at every point of (a,b) and with matching
+endpoint values, ∫ g'/g is interval integrable and equals
+Complex.log(g b) - Complex.log(g a). -/
 theorem ftc_log_piece {g h : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
     (hh_cont : ContinuousOn h (Icc a b))
     (hh_diff : ∀ t ∈ Ioo a b, DifferentiableAt ℝ h t)
@@ -123,7 +112,8 @@ theorem ftc_log_piece {g h : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
         (show Integrable _ (volume.restrict (Ioc a b)) from hint_h.1)
         ((MeasureTheory.ae_restrict_iff' measurableSet_Ioc).mpr
           (h_congr.mono (fun t ht hm => (ht (uIoc_of_le hab ▸ hm)).symm)))
-    · simp_all
+    · simp_all only [mem_Ioo, and_imp, mem_Icc, ne_eq, uIoc_of_le, mem_Ioc, not_lt, Ioc_eq_empty,
+          integrableOn_empty]
   have h_ftc := integral_logDeriv_eq_log_sub hab hh_cont hh_diff hh_deriv_cont hh_slit
   exact ⟨hint_g, by
     calc ∫ t in a..b, deriv g t / g t
@@ -134,7 +124,7 @@ theorem ftc_log_piece {g h : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
 /-- Combined integrability and FTC for a single C¹ function staying in slitPlane.
 
 Returns both `IntervalIntegrable (f'/f)` and `∫ f'/f = log(f(b)) - log(f(a))`.
-This is the direct-function version of `ftc_log_piece` (no g/h a.e.-equal pair needed). -/
+This is the direct-function version of `ftc_log_piece` (no g/h pair needed). -/
 theorem ftc_log_on_segment {f : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
     (hf_cont : ContinuousOn f (Icc a b))
     (hf_diff : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t)
@@ -176,7 +166,7 @@ theorem ftc_log_neg_on_segment {f : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
     intro x hx
     have hslit := hf_slit x (Ioo_subset_Icc_self hx)
     have h_log := (hf_diff x hx).hasDerivAt.neg.clog_real hslit
-    simp_all
+    simp_all only [mem_Ioo, and_imp, mem_Icc, ne_eq, Pi.neg_apply, neg_div_neg_eq]
   have hint : IntervalIntegrable (fun t => deriv f t / f t) volume a b := by
     apply ContinuousOn.intervalIntegrable
     rw [Set.uIcc_of_le hab]
@@ -192,5 +182,13 @@ theorem integral_logDeriv_eq_neg_log_sub {f : ℝ → ℂ} {a b : ℝ} (hab : a 
     (hf_neg_slit : ∀ t ∈ Icc a b, -f t ∈ Complex.slitPlane) :
     ∫ t in a..b, deriv f t / f t = Complex.log (-f b) - Complex.log (-f a) :=
   (ftc_log_neg_on_segment hab hf_cont hf_diff hf_deriv_cont hf_neg_slit).2
+
+/-- Transport interval integrability and an evaluated integral along a.e. equality. -/
+theorem intervalIntegrable_integral_eq_congr_ae {f g : ℝ → ℂ} {a b : ℝ} {c : ℂ}
+    (h : IntervalIntegrable f volume a b ∧ ∫ t in a..b, f t = c)
+    (hfg : ∀ᵐ t ∂volume, t ∈ Ι a b → f t = g t) :
+    IntervalIntegrable g volume a b ∧ ∫ t in a..b, g t = c := by
+  refine ⟨h.1.congr_ae ((ae_restrict_iff' measurableSet_uIoc).mpr hfg), ?_⟩
+  exact (intervalIntegral.integral_congr_ae hfg).symm.trans h.2
 
 end LogDerivFTC

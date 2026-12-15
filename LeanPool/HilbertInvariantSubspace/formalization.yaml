@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A counterexample to the invariant subspace problem on ℓ²
+  description: Constructs a bounded complex-linear operator on ℓ²(ℕ, ℂ) whose only
+    closed invariant subspaces are zero and the whole space. The construction uses
+    cyclic nilpotent operators on finite-dimensional blocks, polynomial multiplier
+    estimates, and a tower of compatible isometric embeddings. The result gives a
+    negative answer to the invariant subspace problem for separable infinite-dimensional
+    complex Hilbert spaces.
+  authors:
+  - Claude (Anthropic)
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47A15
+  - 46C05
+sources:
+- title: A counterexample to the invariant subspace problem on ℓ²
+  relationship: formalizes
+  id: https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf
+  note: The manuscript is hosted in the upstream repository.
+related_formalizations:
+- name: anthropics/formal-math
+  id: https://github.com/anthropics/formal-math
+  relationship: adapts
+  note: 'Source revision recorded on import: 6bb031d7ecd6f25331359cd20e5d4333f389da9b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HilbertInvariantSubspace.exists_no_invariant_subspace
+  - declaration: HilbertInvariantSubspace.not_ISP
+  - declaration: HilbertInvariantSubspace.exists_on_separable_hilbert_space
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: Claude (Anthropic).'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -6,14 +6,19 @@ Authors: Chris Birkbeck
 
 module
 
-public import LeanPool.LeanModularForms.Modularforms.SummableLems
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import LeanPool.LeanModularForms.Modularforms.ExpLems
+import LeanPool.LeanModularForms.Modularforms.SummableLems
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 /-! # MultipliableLems -/
 
 
 @[expose] public section
 
-open ModularForm EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral
+open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral
   Metric Filter Function Complex
 
 open scoped Interval Real NNReal ENNReal Topology BigOperators Nat
@@ -31,7 +36,7 @@ theorem term_ne_zero (z : ℍ) (n : ℕ) : 1 -cexp (2 * ↑π * Complex.I * (↑
   rw [sub_ne_zero]
   intro h
   have := exp_upperHalfPlane_lt_one_nat z n
-  simp [← h] at this
+  simp only [← h, norm_one, lt_self_iff_false] at this
 
 theorem ball_pow_ne_1 (x : ℂ) (hx : x ∈ ball 0 1) (n : ℕ) : 1 + (fun n ↦ -x ^ (n + 1)) n ≠ 0 := by
   simp only [mem_ball, dist_zero_right] at *
@@ -39,7 +44,7 @@ theorem ball_pow_ne_1 (x : ℂ) (hx : x ∈ ball 0 1) (n : ℕ) : 1 + (fun n ↦
   intro h
   have hxn : ‖(x ^ (n + 1))‖ < 1 := by
     simp only [norm_pow]; exact pow_lt_one₀ (norm_nonneg x) hx (by omega)
-  simp [← h] at hxn
+  simp only [← h, norm_one, lt_self_iff_false] at hxn
 
 theorem multipliable_lt_one (x : ℂ) (hx : x ∈ ball 0 1) :
   Multipliable fun i ↦ 1 - x ^ (i+ 1) := by
@@ -73,7 +78,7 @@ lemma MultipliableEtaProductExpansion_pnat (z : ℍ) :
   conv at this =>
     enter [1]
     ext n
-    rw [show (n : ℂ) + 1 = (((n + 1) : ℕ) : ℂ) by simp]
+    rw [show (n : ℂ) + 1 = (((n + 1) : ℕ) : ℂ) by simp only [Nat.cast_add, Nat.cast_one] ]
   rw [ ← multipliable_pnat_iff_multipliable_succ (f := g)] at this
   apply this.congr
   intro b
@@ -91,7 +96,7 @@ lemma tprod_ne_zero (x : ℍ) (f : ℕ → ℍ → ℂ) (hf : ∀ i x, 1 + f i x
 lemma Multipliable_pow {ι : Type*} (f : ι → ℂ) (hf : Multipliable f) (n : ℕ) :
      Multipliable (fun i => f i ^ n) := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, multipliable_one]
   | succ n hn => simpa only [pow_succ] using hn.mul hf
 
 
@@ -104,7 +109,7 @@ lemma MultipliableDeltaProductExpansion_pnat (z : ℍ) :
 lemma tprod_pow (f : ℕ → ℂ) (hf : Multipliable f) (n : ℕ) : (∏' (i : ℕ), f i) ^ n = ∏' (i : ℕ),
     (f i) ^ n := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, tprod_one]
   | succ n hn =>
     simp only [pow_succ, hn, ← Multipliable.tprod_mul (Multipliable_pow f hf n) hf]
 
@@ -116,7 +121,7 @@ theorem hasProd_le_nonneg (f g : ι → ℝ) (h : ∀ i, f i ≤ g i) (h0 : ∀ 
   (hf : HasProd f a₁) (hg : HasProd g a₂) : a₁ ≤ a₂ := by
   apply le_of_tendsto_of_tendsto' hf hg
   intro s
-  exact Finset.prod_le_prod (fun i _ => h0 i) (fun i _ => h i)
+  exact Finset.prod_le_prod₀ (fun i _ => h0 i) (fun i _ => h i)
 
 theorem HasProd.le_one_nonneg (g : ℕ → ℝ) (h : ∀ i, g i ≤ 1) (h0 : ∀ i, 0 ≤ g i)
     (ha : HasProd g a) : a ≤ 1 := by

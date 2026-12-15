@@ -3,10 +3,16 @@ Copyright (c) 2026 Gershon Bialer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gershon Bialer
 -/
+module
 
-import LeanPool.PoincareThreeBody.GlobalEnergySection
+public import LeanPool.PoincareThreeBody.GlobalEnergySection
+public import LeanPool.PoincareThreeBody.ActionPoisson
 import LeanPool.PoincareThreeBody.ActionFactorization
+import LeanPool.PoincareThreeBody.Analytic
+import LeanPool.PoincareThreeBody.KeplerHamiltonian
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 # A local Delaunay chart at the rational elliptic anchor
@@ -15,6 +21,8 @@ We combine the two Delaunay actions, eccentric anomaly, and apsidal orientation 
 four-dimensional chart.  Its derivative at the rational anchor is nonsingular, so its image
 contains a phase-space neighborhood of the anchor.
 -/
+
+@[expose] public section
 
 namespace LeanPool.PoincareThreeBody
 
@@ -649,7 +657,7 @@ theorem map_delaunayAnchorChart_nhds :
   rw [← delaunayAnchorChart_anchor]
   have hsmooth : ContDiffAt ℝ 1 delaunayAnchorChart delaunayAnchorParameters :=
     analyticAt_delaunayAnchorChart.contDiffAt
-  apply (hsmooth.hasStrictFDerivAt (by norm_num)).map_nhds_eq_of_surj
+  apply (hsmooth.hasStrictFDerivAt_fderiv (by norm_num)).map_nhds_eq_of_surj
   exact LinearMap.range_eq_top.mpr surjective_fderiv_delaunayAnchorChart
 
 /-- Every sufficiently nearby phase point has a chart preimage in any prescribed parameter

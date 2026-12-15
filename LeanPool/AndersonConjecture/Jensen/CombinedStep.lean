@@ -3,9 +3,19 @@ Copyright (c) 2026 FrenzyMath. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: FrenzyMath
 -/
+module
+
+public import LeanPool.AndersonConjecture.Jensen.TransfiniteUnion
+public import Mathlib.RingTheory.AdicCompletion.Basic
 import LeanPool.AndersonConjecture.Jensen.Adjoin.Adjoin
+import LeanPool.AndersonConjecture.Jensen.Adjoin.FromPrime
 import LeanPool.AndersonConjecture.Jensen.CloseUp.CloseUp
-import LeanPool.AndersonConjecture.Jensen.TransfiniteUnion
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Nat.Totient
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Combined Construction Step
@@ -15,6 +25,8 @@ element of T/M² and meeting a given nonzero prime, while closing
 all finitely generated ideals (Heitmann, 1993, Lemma 7).
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Cardinal Ideal
@@ -23,7 +35,8 @@ universe u
 variable {T : Type u} [CommRing T] [IsLocalRing T] [IsNoetherianRing T] [IsDomain T]
 
 /- Transitivity of A-extensions: if R → S and S → U are A-extensions, so is R → U. -/
-include T in theorem isAExtension_trans {R S U : NSubring T}
+include T in
+theorem isAExtension_trans {R S U : NSubring T}
     (h₁ : IsAExtension R S) (h₂ : IsAExtension S U) : IsAExtension R U where
   le := le_trans h₁.le h₂.le
   -- Primality lifts through each link of the chain R ≤ S ≤ U
@@ -33,7 +46,8 @@ include T in theorem isAExtension_trans {R S U : NSubring T}
     -- max(ℵ₀, #U) ≤ max(ℵ₀, max(ℵ₀, #R)) = max(ℵ₀, #R) by idempotence
     h₂.card_le.trans ((max_le_max_left _ h₁.card_le).trans (by rw [← max_assoc, max_self]))
 
-include T in lemma card_lt_of_aext' (hT_aleph0 : Cardinal.aleph0 < Cardinal.mk T)
+include T in
+lemma card_lt_of_aext' (hT_aleph0 : Cardinal.aleph0 < Cardinal.mk T)
     {A B : NSubring T} (hAB : IsAExtension A B)
     (hA : Cardinal.mk A.carrier < Cardinal.mk T) :
     Cardinal.mk B.carrier < Cardinal.mk T :=
@@ -41,7 +55,8 @@ include T in lemma card_lt_of_aext' (hT_aleph0 : Cardinal.aleph0 < Cardinal.mk T
 
 /- Build an NSubring from a chain with explicit carrier = unionSubring.
 Unlike `transfinite_union_isNSubring`, the carrier is accessible (not opaque via .choose). -/
-include T in theorem build_union_isNSubring
+include T in
+theorem build_union_isNSubring
     {ι' : Type u} [LinearOrder ι'] [Nonempty ι']
     (chain : NSubringChain T ι')
     (h_card : ∀ (α : ι'),
@@ -52,106 +67,23 @@ include T in theorem build_union_isNSubring
     ∃ (S : NSubring T),
       S.carrier = chain.unionSubring ∧
       (∀ (α : ι'), (chain.ring α).carrier ≤ S.carrier) := by
-  set U := chain.unionSubring
-  have hU_le : ∀ α, (chain.ring α).carrier ≤ U := chain.le_union
-  have hU_mem : ∀ x : U, ∃ α, (x : T) ∈ (chain.ring α).carrier :=
-    fun x => chain.mem_union_iff.mp x.2
-  -- Locality of the union: each element lives in some chain.ring α, which is local
-  have hU_local : IsLocalRing U := by
-    apply IsLocalRing.of_isUnit_or_isUnit_one_sub_self
-    intro a
-    obtain ⟨α, hα⟩ := hU_mem a
-    rcases IsLocalRing.isUnit_or_isUnit_one_sub_self
-      (⟨(a : T), hα⟩ : (chain.ring α).carrier) with hu | hu
-    · left
-      exact hu.map (Subring.inclusion (hU_le α))
-    · right
-      exact (show Subring.inclusion (hU_le α) (1 - ⟨(a : T), hα⟩) = 1 - a
-        from Subtype.ext rfl) ▸ hu.map (Subring.inclusion (hU_le α))
-  -- UFD, locality established; now verify card bound, maximal ideal, and height bound
-  refine ⟨⟨U, transfinite_union_isUFD chain U hU_le hU_mem, hU_local, ?_, ?_, ?_⟩,
-    rfl, hU_le⟩
-  · -- Cardinality: #U ≤ #ι' · sup_α(#R_α) ≤ κ² ≤ κ
+  have hU_card : Cardinal.mk chain.unionSubring ≤
+      max Cardinal.aleph0 (Cardinal.mk (IsLocalRing.ResidueField T)) := by
     set κ := max Cardinal.aleph0 (Cardinal.mk (IsLocalRing.ResidueField T))
-    have hU_eq : (U : Set T) = ⋃ α, ↑(chain.ring α).carrier :=
+    have hU_eq : (chain.unionSubring : Set T) = ⋃ α, ↑(chain.ring α).carrier :=
       Subring.coe_iSup_of_directed chain.directed_carriers
-    have h1 : Cardinal.mk U ≤ Cardinal.mk ι' *
-        ⨆ α, Cardinal.mk ↑((chain.ring α).carrier : Set T) := by
-      have := Cardinal.mk_iUnion_le (fun α => ((chain.ring α).carrier : Set T))
-      rwa [← hU_eq] at this
-    have h2 : ⨆ α, Cardinal.mk ↑((chain.ring α).carrier : Set T) ≤ κ :=
-      ciSup_le fun α => h_card α
-    calc Cardinal.mk U ≤ Cardinal.mk ι' * κ := le_trans h1 (mul_le_mul_right h2 _)
-      _ ≤ κ * κ := mul_le_mul_left h_ι_card κ
+    have h1 := Cardinal.mk_iUnion_le (fun α => ((chain.ring α).carrier : Set T))
+    rw [← hU_eq] at h1
+    calc Cardinal.mk chain.unionSubring
+        ≤ Cardinal.mk ι' * ⨆ α, Cardinal.mk ↑((chain.ring α).carrier : Set T) := h1
+      _ ≤ κ * κ := mul_le_mul' h_ι_card (ciSup_le fun α => h_card α)
       _ ≤ κ := (Cardinal.mul_le_max_of_aleph0_le_left (le_max_left ..)).trans_eq (max_self κ)
-  · -- Maximal ideal of U = pullback of maximal ideal of T
-    ext ⟨a, ha⟩
-    simp only [Ideal.mem_comap, Subring.coe_subtype]
-    constructor
-    · -- (⊆) Non-unit in U implies non-unit at some stage R_α, hence in M_T
-      intro hx
-      rw [IsLocalRing.mem_maximalIdeal]
-      intro hu_T
-      obtain ⟨α, hα⟩ := hU_mem ⟨a, ha⟩
-      by_contra h_nu
-      have : ¬IsUnit (⟨a, hα⟩ : (chain.ring α).carrier) :=
-        fun hu => h_nu ((IsLocalRing.mem_maximalIdeal _).mp hx
-          (hu.map (Subring.inclusion (hU_le α))))
-      have hmem := (IsLocalRing.mem_maximalIdeal _).mpr this
-      rw [(chain.ring α).maximal_ideal_eq] at hmem
-      exact (IsLocalRing.mem_maximalIdeal _).mp (Ideal.mem_comap.mp hmem) hu_T
-    · -- (⊇) Non-unit in T is non-unit in any subring
-      intro hx
-      rw [IsLocalRing.mem_maximalIdeal]
-      intro hu_S
-      exact (IsLocalRing.mem_maximalIdeal _).mp hx (hu_S.map U.subtype)
-  · -- Height bound: any prime of U lying over (t) has height ≤ 1
-    intro t ht P hP
-    have hP_prime := hP.isPrime
-    have : (Ideal.comap U.subtype P).IsPrime := hP_prime.comap _
-    change (Ideal.comap U.subtype P).height ≤ ↑(1 : ℕ)
-    -- Suffices to show every prime q ⊊ P∩U is zero
-    rw [Ideal.height_le_iff]
-    intro q hq_prime hq_lt
-    suffices q = ⊥ by simp_all
-    by_contra hq_ne
-    -- Pick nonzero s ∈ q and x ∈ P \ q
-    obtain ⟨s, hs_q, hs_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq_ne
-    obtain ⟨x, hx_P, hx_nq⟩ := Set.exists_of_ssubset hq_lt
-    -- Pull s and x back to a common stage γ = max(αs, αx)
-    obtain ⟨αs, hαs⟩ := hU_mem s
-    obtain ⟨αx, hαx⟩ := hU_mem x
-    set γ := max αs αx
-    set inclγ := Subring.inclusion (hU_le γ)
-    have : (Ideal.comap inclγ q).IsPrime := hq_prime.comap _
-    set s' : (chain.ring γ).carrier := ⟨(s : T), chain.mono (le_max_left ..) hαs⟩
-    have hs'_ne : s' ≠ 0 := fun h => hs_ne (Subtype.ext (congrArg
-      (fun (x : (chain.ring γ).carrier) => (x : T)) h))
-    have hs'_q : s' ∈ Ideal.comap inclγ q :=
-      show inclγ s' ∈ q from (show inclγ s' = s from Subtype.ext rfl) ▸ hs_q
-    have hq'_ne : Ideal.comap inclγ q ≠ ⊥ := fun h => hs'_ne (Ideal.mem_bot.mp (h ▸ hs'_q))
-    set x' : (chain.ring γ).carrier :=
-      ⟨(x : T), chain.mono (le_max_right ..) hαx⟩
-    have hx'_nq : x' ∉ Ideal.comap inclγ q := fun h =>
-      hx_nq ((show inclγ x' = x from Subtype.ext rfl) ▸ (h : inclγ x' ∈ q))
-    -- At stage γ the pullback of q is a nonzero prime strictly below P∩R_γ
-    have hq'_lt : Ideal.comap inclγ q <
-        Ideal.comap (chain.ring γ).carrier.subtype P :=
-      lt_of_le_of_ne
-        (fun r hr => (hq_lt.le (show inclγ r ∈ q from hr) : (inclγ r : T) ∈ P))
-        (fun h => hx'_nq (h ▸ (hx_P : (x : T) ∈ P)))
-    have : (Ideal.comap (chain.ring γ).carrier.subtype P).IsPrime := hP_prime.comap _
-    -- R_γ is an NSubring so ht(P∩R_γ) ≤ 1, forcing ht(q∩R_γ) = 0, contradicting q ≠ 0
-    have hq'_ht := (Ideal.height_le_iff (n := 1)).mp
-      ((chain.ring γ).height_bound t ht P hP) _ inferInstance hq'_lt
-    have : IsDomain (chain.ring γ).carrier := inferInstance
-    exact absurd ((Ideal.height_le_iff (n := 0)).mp (by
-      simp_all
-    ) ⊥ Ideal.isPrime_bot (bot_lt_iff_ne_bot.mpr hq'_ne)) not_lt_bot
+  exact ⟨chain.unionNSubring hU_card, rfl, chain.le_union⟩
 
 /- Process one (gens, c) pair: given NSubring Sk with R' ≤ Sk and #Sk < #T,
 produce an A-extension Sk1 that closes the pair if c ∈ I·T. -/
-include T in private theorem close_up_all_mk_next
+include T in
+private theorem close_up_all_mk_next
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     (hM_not_assoc : ∀ (r : T), r ≠ 0 →
       IsLocalRing.maximalIdeal T ∉ associatedPrimes T (T ⧸ Ideal.span {r}))
@@ -200,7 +132,8 @@ include T in private theorem close_up_all_mk_next
 
 /- Cardinality bound for a union of NSubrings in a chain. -/
 -- #(⋃_α R_α) ≤ #ι · sup(#R_α) ≤ κ² = κ where κ = max(ℵ₀, #R')
-include T in private theorem union_card_le_max
+include T in
+private theorem union_card_le_max
     {ι : Type u} [LinearOrder ι] [Nonempty ι]
     (R' : NSubring T)
     (chain : NSubringChain T ι)
@@ -221,8 +154,100 @@ include T in private theorem union_card_le_max
     _ ≤ κ * κ := mul_le_mul' hι_card (ciSup_le fun α => hfq_card α)
     _ ≤ κ := (Cardinal.mul_le_max_of_aleph0_le_left (le_max_left ..)).trans_eq (max_self κ)
 
-/-- Build the transfinite recursion and prove its invariant for close_up_all. -/
-private def close_up_all_one_pass_aux_proof
+
+/- `#(Finset R × R) ≤ max(ℵ₀, #R)`: for infinite `R`, `#(Finset R × R) = #R`. -/
+include T in
+private theorem card_finset_prod_le (R' : NSubring T) :
+    Cardinal.mk (Finset R'.carrier × R'.carrier) ≤
+      max Cardinal.aleph0 (Cardinal.mk R'.carrier) := by
+  by_cases hfin : Finite R'.carrier
+  · exact le_trans Cardinal.mk_le_aleph0 (le_max_left ..)
+  · have : Infinite R'.carrier := not_finite_iff_infinite.mp hfin
+    simpa only [Cardinal.mk_prod, Cardinal.lift_id,
+      Cardinal.mk_finset_of_infinite, Cardinal.mul_eq_self (Cardinal.aleph0_le_mk R'.carrier)]
+      using (le_max_right Cardinal.aleph0 (Cardinal.mk R'.carrier))
+
+/- Assembly of the one-pass close-up: the union of a chain `f` of A-extensions of `R'`
+is an A-extension of `R'` of small cardinality in which every pair `(I, c)` closed at
+some stage stays closed. -/
+include T in
+private theorem close_up_all_one_pass_union
+    {ι : Type u} [LinearOrder ι] [Nonempty ι]
+    (hT_aleph0 : Cardinal.aleph0 < Cardinal.mk T)
+    (R' : NSubring T) (hR' : Cardinal.mk R'.carrier < Cardinal.mk T) (f : ι → NSubring T)
+    (hι_card : Cardinal.mk ι ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier))
+    (hR'_le : ∀ p, ∃ (hle : R'.carrier ≤ (f p).carrier),
+      ∀ (r : R'.carrier), Prime r → Prime (⟨r.1, hle r.2⟩ : (f p).carrier))
+    (hcard : ∀ p, Cardinal.mk (f p).carrier ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier))
+    (hchain : ∀ p q, q < p → ∃ (hle : (f q).carrier ≤ (f p).carrier),
+      ∀ (r : (f q).carrier), Prime r → Prime (⟨r.1, hle r.2⟩ : (f p).carrier))
+    (hclose : ∀ (gens : Finset R'.carrier) (c : R'.carrier),
+      (c : T) ∈ Ideal.map R'.carrier.subtype (Ideal.span ↑gens) →
+      ∃ p, ∃ (hle : R'.carrier ≤ (f p).carrier),
+        (⟨(c : T), hle c.2⟩ : (f p).carrier) ∈
+          Ideal.map (Subring.inclusion hle) (Ideal.span ↑gens)) :
+    ∃ S : NSubring T, IsAExtension R' S ∧ Cardinal.mk S.carrier < Cardinal.mk T ∧
+      (∀ (I : Ideal R'.carrier) (_ : I.FG) (c : R'.carrier),
+        (c : T) ∈ Ideal.map R'.carrier.subtype I →
+        ∃ (hle : R'.carrier ≤ S.carrier),
+          (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+            Ideal.map (Subring.inclusion hle) I) := by
+  have hf_mono : ∀ ⦃a b : ι⦄, a ≤ b → (f a).carrier ≤ (f b).carrier := by
+    intro a b hab
+    rcases eq_or_lt_of_le hab with rfl | hlt
+    · exact le_refl _
+    · exact (hchain b a hlt).choose
+  have hf_primes : ∀ ⦃a b : ι⦄ (h : a ≤ b) (r : (f a).carrier),
+      Prime r → Prime (⟨r.1, hf_mono h r.2⟩ : (f b).carrier) := by
+    intro a b hab r hr
+    rcases eq_or_lt_of_le hab with rfl | hlt
+    · exact hr
+    · exact (hchain b a hlt).choose_spec r hr
+  -- The family f forms an NSubringChain; its union S is the desired one-pass output
+  let fchain : NSubringChain T ι :=
+    { ring := f, mono := hf_mono, primes_preserved := hf_primes }
+  obtain ⟨S, hS_carrier, hS_le⟩ := build_union_isNSubring fchain
+    (fun p => le_trans (hcard p) (max_le (le_max_left ..) R'.card_le))
+    (le_trans hι_card (max_le (le_max_left ..) R'.card_le))
+  have hS_mem : ∀ (x : S.carrier), ∃ (α : ι), (x : T) ∈ (f α).carrier := by
+    intro x
+    exact fchain.mem_union_iff.mp (hS_carrier ▸ x.2)
+  -- R' ≤ f(p₀) ≤ S for any base index p₀
+  let p₀ : ι := Classical.arbitrary ι
+  have hR'_le_S : R'.carrier ≤ S.carrier := le_trans (hR'_le p₀).choose (hS_le p₀)
+  refine ⟨S, ?_, ?_, ?_⟩
+  · -- S is an A-extension of R': primes preserved via transfinite union lemma
+    exact {
+      le := hR'_le_S
+      primes_preserved := by
+        intro r hr
+        exact transfinite_union_primes_preserved fchain S.carrier (fun α => hS_le α)
+          hS_mem p₀ ⟨(r : T), (hR'_le p₀).choose r.2⟩ ((hR'_le p₀).choose_spec r hr)
+      card_le := by
+        rw [hS_carrier]
+        exact union_card_le_max R' fchain hι_card hcard }
+  · calc Cardinal.mk S.carrier
+        ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier) := by
+          rw [hS_carrier]
+          exact union_card_le_max R' fchain hι_card hcard
+      _ < Cardinal.mk T := max_lt hT_aleph0 hR'
+  · -- Each (I, c) pair was closed at some stage; lift into S via inclusion
+    intro I hI c hc
+    obtain ⟨gens, hgens⟩ := hI
+    subst hgens
+    obtain ⟨p, hle_fp, hc_fp⟩ := hclose gens c hc
+    refine ⟨le_trans hle_fp (hS_le p), ?_⟩
+    rw [show Ideal.map (Subring.inclusion (le_trans hle_fp (hS_le p)))
+          (Ideal.span ↑gens) =
+        Ideal.map (Subring.inclusion (hS_le p))
+          (Ideal.map (Subring.inclusion hle_fp) (Ideal.span ↑gens)) from by
+      rw [Ideal.map_map]
+      congr 1]
+    exact Ideal.mem_map_of_mem _ hc_fp
+
+/- Build the transfinite recursion and prove its invariant for close_up_all. -/
+include T in
+private theorem close_up_all_one_pass_aux
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     (hM_not_assoc : ∀ (r : T), r ≠ 0 →
       IsLocalRing.maximalIdeal T ∉ associatedPrimes T (T ⧸ Ideal.span {r}))
@@ -230,31 +255,29 @@ private def close_up_all_one_pass_aux_proof
       ∀ P ∈ associatedPrimes T (T ⧸ Ideal.span {r}), P.height ≤ 1)
     (hT_card : Cardinal.mk T = Cardinal.mk (IsLocalRing.ResidueField T))
     (hT_aleph0 : Cardinal.aleph0 < Cardinal.mk T)
-    (R' : NSubring T) (hR' : Cardinal.mk R'.carrier < Cardinal.mk T) : PLift (
+    (R' : NSubring T) (hR' : Cardinal.mk R'.carrier < Cardinal.mk T) :
     ∃ S : NSubring T, IsAExtension R' S ∧ Cardinal.mk S.carrier < Cardinal.mk T ∧
       (∀ (I : Ideal R'.carrier) (_ : I.FG) (c : R'.carrier),
         (c : T) ∈ Ideal.map R'.carrier.subtype I →
         ∃ (hle : R'.carrier ≤ S.carrier),
           (⟨(c : T), hle c.2⟩ : S.carrier) ∈
-            Ideal.map (Subring.inclusion hle) I) ) := ⟨by
+            Ideal.map (Subring.inclusion hle) I) := by
   -- Instantiate the one-step close-up lemma for R'
   have mk_next := close_up_all_mk_next hM_not_assoc hAss_ht hT_card hT_aleph0 R'
   -- Index the transfinite recursion by pairs (generators, element) from R'
   set Pairs := Finset R'.carrier × R'.carrier with Pairs_def
   have cdec : ∀ (p : Prop), Decidable p := Classical.propDecidable
   let pairLO : LinearOrder Pairs := IsWellOrder.linearOrder WellOrderingRel
-  let pairWF : WellFoundedLT Pairs := ⟨WellOrderingRel.isWellOrder.wf⟩
+  let pairWF : WellFoundedLT Pairs := WellOrderingRel.isWellOrder.wf
   -- #Pairs ≤ max(ℵ₀, #R'): for infinite R', #(Finset R' × R') = #R'
-  have hPairs_card : Cardinal.mk Pairs ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier) := by
-    by_cases hfin : Finite R'.carrier
-    · exact le_trans Cardinal.mk_le_aleph0 (le_max_left ..)
-    · simp_all
+  have hPairs_card : Cardinal.mk Pairs ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier) :=
+    card_finset_prod_le R'
   have hPairs_card_res : Cardinal.mk Pairs ≤
       max Cardinal.aleph0 (Cardinal.mk (IsLocalRing.ResidueField T)) :=
     le_trans hPairs_card (max_le (le_max_left ..) R'.card_le)
   let build_union := @build_union_isNSubring T _ _ _ _
   -- Define f by well-founded recursion: f(p) closes the pair p over the union of all f(q), q < p
-  let f : Pairs → NSubring T := WellFounded.fix pairWF.wf (fun p IH =>
+  let f : Pairs → NSubring T := WellFounded.fix pairWF (fun p IH =>
     if hmono : ∀ q₁ q₂ (h₁ : q₁ < p) (h₂ : q₂ < p), q₁ ≤ q₂ →
         (IH q₁ h₁).carrier ≤ (IH q₂ h₂).carrier then
       if hprimes : ∀ q₁ q₂ (h₁ : q₁ < p) (h₂ : q₂ < p) (h12 : q₁ ≤ q₂)
@@ -311,13 +334,14 @@ private def close_up_all_one_pass_aux_proof
           (⟨(p.2 : T), hle p.2.2⟩ : (f p).carrier) ∈
             Ideal.map (Subring.inclusion hle) (Ideal.span ↑p.1)) := by
     intro p
-    induction p using pairWF.wf.induction with
-    | h p IHGood =>
+    induction p using pairWF.induction with
+    | ind p IHGood =>
     have hfq_R'_le : ∀ q (hq : q < p), R'.carrier ≤ (f q).carrier :=
       fun q hq => (IHGood q hq).1.choose
     have hfq_R'_primes : ∀ q (hq : q < p) (r : R'.carrier), Prime r →
         Prime (⟨r.1, (hfq_R'_le q hq) r.2⟩ : (f q).carrier) := by
-      simp_all
+      intro q hq r hr
+      exact (IHGood q hq).1.choose_spec r hr
     have hfq_card : ∀ q (hq : q < p),
         Cardinal.mk (f q).carrier ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier) :=
       fun q hq => (IHGood q hq).2.1
@@ -418,84 +442,15 @@ private def close_up_all_one_pass_aux_proof
       have hAext : IsAExtension R' mk_res.choose := mk_res.choose_spec.1
       refine ⟨⟨mk_res.choose_spec.2.2.1, fun r hr => hAext.primes_preserved r hr⟩,
         hAext.card_le, fun q hq => absurd ⟨q, hq⟩ hne, mk_res.choose_spec.2.2.2⟩
-  -- Assembly: form the full chain {f(p)} indexed by Pairs and take its union
+  -- Assembly: the union of the chain {f(p)} indexed by Pairs
   have : Nonempty Pairs := ⟨⟨∅, ⟨0, R'.carrier.zero_mem⟩⟩⟩
-  have hf_mono : ∀ ⦃a b : Pairs⦄, a ≤ b → (f a).carrier ≤ (f b).carrier := by
-    intro a b hab
-    rcases eq_or_lt_of_le hab with rfl | hlt
-    · exact le_refl _
-    · exact ((hGood b).2.2.1 a hlt).choose
-  have hf_primes : ∀ ⦃a b : Pairs⦄ (h : a ≤ b) (r : (f a).carrier),
-      Prime r → Prime (⟨r.1, hf_mono h r.2⟩ : (f b).carrier) := by
-    intro a b hab r hr
-    rcases eq_or_lt_of_le hab with rfl | hlt
-    · exact hr
-    · exact ((hGood b).2.2.1 a hlt).choose_spec r hr
-  -- The family f forms an NSubringChain; its union S is the desired one-pass output
-  let fchain : NSubringChain T Pairs :=
-    { ring := f, mono := hf_mono, primes_preserved := hf_primes }
-  obtain ⟨S, hS_carrier, hS_le⟩ := build_union fchain
-    (fun p => le_trans (hGood p).2.1 (max_le (le_max_left ..) R'.card_le))
-    hPairs_card_res
-  have hS_mem : ∀ (x : S.carrier), ∃ (α : Pairs), (x : T) ∈ (f α).carrier := by
-    intro x
-    exact fchain.mem_union_iff.mp (hS_carrier ▸ x.2)
-  -- R' ≤ f(p₀) ≤ S for any base pair p₀
-  let p₀ : Pairs := ⟨∅, ⟨0, R'.carrier.zero_mem⟩⟩
-  have hR'_le_S : R'.carrier ≤ S.carrier := le_trans (hGood p₀).1.choose (hS_le p₀)
-  refine ⟨S, ?_, ?_, ?_⟩
-  · -- S is an A-extension of R': primes preserved via transfinite union lemma
-    exact {
-      le := hR'_le_S
-      primes_preserved := by
-        intro r hr
-        exact transfinite_union_primes_preserved fchain S.carrier (fun α => hS_le α)
-          hS_mem p₀ ⟨(r : T), (hGood p₀).1.choose r.2⟩ ((hGood p₀).1.choose_spec r hr)
-      card_le := by
-        rw [hS_carrier]
-        exact union_card_le_max R' fchain hPairs_card (fun α => (hGood α).2.1) }
-  · calc Cardinal.mk S.carrier
-        ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier) := by
-          rw [hS_carrier]
-          exact union_card_le_max R' fchain hPairs_card (fun α => (hGood α).2.1)
-      _ < Cardinal.mk T := max_lt hT_aleph0 hR'
-  · -- Each (I, c) pair was closed at stage f(gens, c); lift into S via inclusion
-    intro I hI c hc
-    obtain ⟨gens, hgens⟩ := hI
-    subst hgens
-    obtain ⟨hle_fp, hc_fp⟩ := (hGood (gens, c)).2.2.2 hc
-    refine ⟨le_trans hle_fp (hS_le (gens, c)), ?_⟩
-    rw [show Ideal.map (Subring.inclusion (le_trans hle_fp (hS_le (gens, c))))
-          (Ideal.span ↑gens) =
-        Ideal.map (Subring.inclusion (hS_le (gens, c)))
-          (Ideal.map (Subring.inclusion hle_fp) (Ideal.span ↑gens)) from by
-      rw [Ideal.map_map]
-      congr 1]
-    exact Ideal.mem_map_of_mem _ hc_fp
-⟩
-
-include T in private theorem close_up_all_one_pass_aux
-    [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
-    (hM_not_assoc : ∀ (r : T), r ≠ 0 →
-      IsLocalRing.maximalIdeal T ∉ associatedPrimes T (T ⧸ Ideal.span {r}))
-    (hAss_ht : ∀ (r : T), r ≠ 0 →
-      ∀ P ∈ associatedPrimes T (T ⧸ Ideal.span {r}), P.height ≤ 1)
-    (hT_card : Cardinal.mk T = Cardinal.mk (IsLocalRing.ResidueField T))
-    (hT_aleph0 : Cardinal.aleph0 < Cardinal.mk T)
-    (R' : NSubring T) (hR' : Cardinal.mk R'.carrier < Cardinal.mk T) :
-    ∃ S : NSubring T, IsAExtension R' S ∧ Cardinal.mk S.carrier < Cardinal.mk T ∧
-      (∀ (I : Ideal R'.carrier) (_ : I.FG) (c : R'.carrier),
-        (c : T) ∈ Ideal.map R'.carrier.subtype I →
-        ∃ (hle : R'.carrier ≤ S.carrier),
-          (⟨(c : T), hle c.2⟩ : S.carrier) ∈
-            Ideal.map (Subring.inclusion hle) I) := by
-  exact
-    (close_up_all_one_pass_aux_proof
-      hM_not_assoc hAss_ht hT_card hT_aleph0 R' hR'
-    ).down
+  exact close_up_all_one_pass_union hT_aleph0 R' hR' f hPairs_card (fun p => (hGood p).1)
+    (fun p => (hGood p).2.1) (fun p => (hGood p).2.2.1)
+    (fun gens c hc => ⟨(gens, c), (hGood (gens, c)).2.2.2 hc⟩)
 /- One-pass transfinite close-up: given NSubring R' with #R' < #T, produce an A-extension S
 such that every (I, c) pair from R' with c ∈ IT is closed in S. -/
-include T in theorem close_up_all_one_pass
+include T in
+theorem close_up_all_one_pass
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     (hM_not_assoc : ∀ (r : T), r ≠ 0 →
       IsLocalRing.maximalIdeal T ∉ associatedPrimes T (T ⧸ Ideal.span {r}))
@@ -514,7 +469,8 @@ include T in theorem close_up_all_one_pass
 
 /- Build an NSubring from an ℕ-indexed chain (cross-universe: ℕ : Type 0, T : Type u).
 Returns the NSubring with carrier = unionSubring. -/
-include T in theorem build_union_isNSubring_nat
+include T in
+theorem build_union_isNSubring_nat
     (chain : NSubringChain T ℕ)
     (h_card : ∀ (n : ℕ),
       Cardinal.mk (chain.ring n).carrier ≤
@@ -522,103 +478,25 @@ include T in theorem build_union_isNSubring_nat
     ∃ (S : NSubring T),
       S.carrier = chain.unionSubring ∧
       (∀ (n : ℕ), (chain.ring n).carrier ≤ S.carrier) := by
-  -- Same construction as build_union_isNSubring but for ℕ-indexed chains (universe 0)
-  set U := chain.unionSubring
-  have hU_le : ∀ n, (chain.ring n).carrier ≤ U := chain.le_union
-  have hU_mem : ∀ x : U, ∃ n, (x : T) ∈ (chain.ring n).carrier :=
-    fun x => chain.mem_union_iff.mp x.2
-  -- Locality: lift the unit/non-unit dichotomy from each stage to the union
-  have hU_local : IsLocalRing U := by
-    apply IsLocalRing.of_isUnit_or_isUnit_one_sub_self
-    intro a
-    obtain ⟨α, hα⟩ := hU_mem a
-    rcases IsLocalRing.isUnit_or_isUnit_one_sub_self
-      (⟨(a : T), hα⟩ : (chain.ring α).carrier) with hu | hu
-    · left
-      exact hu.map (Subring.inclusion (hU_le α))
-    · right
-      exact (show Subring.inclusion (hU_le α) (1 - ⟨(a : T), hα⟩) = 1 - a
-        from Subtype.ext rfl) ▸ hu.map (Subring.inclusion (hU_le α))
-  refine ⟨⟨U, transfinite_union_isUFD chain U hU_le hU_mem, hU_local, ?_, ?_, ?_⟩,
-    rfl, hU_le⟩
-  · -- Card bound: #U ≤ ℵ₀ · sup_n(#R_n) ≤ κ² = κ
+  have hU_card : Cardinal.mk chain.unionSubring ≤
+      max Cardinal.aleph0 (Cardinal.mk (IsLocalRing.ResidueField T)) := by
     set κ := max Cardinal.aleph0 (Cardinal.mk (IsLocalRing.ResidueField T))
-    have hU_eq : (U : Set T) = ⋃ n, ↑(chain.ring n).carrier :=
+    have hU_eq : (chain.unionSubring : Set T) = ⋃ n, ↑(chain.ring n).carrier :=
       Subring.coe_iSup_of_directed chain.directed_carriers
-    have h_lift := Cardinal.mk_iUnion_le_lift
-      (fun n => ((chain.ring n).carrier : Set T))
+    have h_lift := Cardinal.mk_iUnion_le_lift (fun n => ((chain.ring n).carrier : Set T))
     rw [← hU_eq] at h_lift
     simp only [Cardinal.lift_id'] at h_lift
     rw [show Cardinal.lift #ℕ = Cardinal.aleph0 from by
       rw [Cardinal.mk_nat, Cardinal.lift_aleph0]] at h_lift
-    have hsup : ⨆ n, Cardinal.mk ((chain.ring n).carrier : Set T) ≤ κ :=
-      ciSup_le fun n => h_card n
-    calc Cardinal.mk U
+    calc Cardinal.mk chain.unionSubring
         ≤ Cardinal.aleph0 * ⨆ n, Cardinal.mk ((chain.ring n).carrier : Set T) := h_lift
-      _ ≤ Cardinal.aleph0 * κ := by gcongr
-      _ ≤ κ * κ := by gcongr
-                      exact le_max_left ..
+      _ ≤ κ * κ := mul_le_mul' (le_max_left ..) (ciSup_le fun n => h_card n)
       _ ≤ κ := (Cardinal.mul_le_max_of_aleph0_le_left (le_max_left ..)).trans_eq (max_self κ)
-  · -- Maximal ideal: same argument as build_union_isNSubring, adapted for ℕ index
-    ext ⟨a, ha⟩
-    simp only [Ideal.mem_comap, Subring.coe_subtype]
-    constructor
-    · intro hx
-      rw [IsLocalRing.mem_maximalIdeal]
-      intro hu_T
-      obtain ⟨α, hα⟩ := hU_mem ⟨a, ha⟩
-      by_contra h_nu
-      have : ¬IsUnit (⟨a, hα⟩ : (chain.ring α).carrier) :=
-        fun hu => h_nu ((IsLocalRing.mem_maximalIdeal _).mp hx
-          (hu.map (Subring.inclusion (hU_le α))))
-      have hmem := (IsLocalRing.mem_maximalIdeal _).mpr this
-      rw [(chain.ring α).maximal_ideal_eq] at hmem
-      exact (IsLocalRing.mem_maximalIdeal _).mp (Ideal.mem_comap.mp hmem) hu_T
-    · intro hx
-      rw [IsLocalRing.mem_maximalIdeal]
-      intro hu_S
-      exact (IsLocalRing.mem_maximalIdeal _).mp hx (hu_S.map U.subtype)
-  · -- Height bound: pull q ⊊ P back to a finite stage γ and use the NSubring property there
-    intro t ht P hP
-    have hP_prime := hP.isPrime
-    have : (Ideal.comap U.subtype P).IsPrime := hP_prime.comap _
-    change (Ideal.comap U.subtype P).height ≤ ↑(1 : ℕ)
-    rw [Ideal.height_le_iff]
-    intro q hq_prime hq_lt
-    suffices q = ⊥ by simp_all
-    by_contra hq_ne
-    obtain ⟨s, hs_q, hs_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq_ne
-    obtain ⟨x, hx_P, hx_nq⟩ := Set.exists_of_ssubset hq_lt
-    obtain ⟨αs, hαs⟩ := hU_mem s
-    obtain ⟨αx, hαx⟩ := hU_mem x
-    set γ := max αs αx
-    set inclγ := Subring.inclusion (hU_le γ)
-    have : (Ideal.comap inclγ q).IsPrime := hq_prime.comap _
-    set s' : (chain.ring γ).carrier := ⟨(s : T), chain.mono (le_max_left ..) hαs⟩
-    have hs'_ne : s' ≠ 0 := fun h => hs_ne (Subtype.ext (congrArg
-      (fun (x : (chain.ring γ).carrier) => (x : T)) h))
-    have hs'_q : s' ∈ Ideal.comap inclγ q :=
-      show inclγ s' ∈ q from (show inclγ s' = s from Subtype.ext rfl) ▸ hs_q
-    have hq'_ne : Ideal.comap inclγ q ≠ ⊥ := fun h => hs'_ne (Ideal.mem_bot.mp (h ▸ hs'_q))
-    set x' : (chain.ring γ).carrier :=
-      ⟨(x : T), chain.mono (le_max_right ..) hαx⟩
-    have hx'_nq : x' ∉ Ideal.comap inclγ q := fun h =>
-      hx_nq ((show inclγ x' = x from Subtype.ext rfl) ▸ (h : inclγ x' ∈ q))
-    have hq'_lt : Ideal.comap inclγ q <
-        Ideal.comap (chain.ring γ).carrier.subtype P :=
-      lt_of_le_of_ne
-        (fun r hr => (hq_lt.le (show inclγ r ∈ q from hr) : (inclγ r : T) ∈ P))
-        (fun h => hx'_nq (h ▸ (hx_P : (x : T) ∈ P)))
-    have : (Ideal.comap (chain.ring γ).carrier.subtype P).IsPrime := hP_prime.comap _
-    have hq'_ht := (Ideal.height_le_iff (n := 1)).mp
-      ((chain.ring γ).height_bound t ht P hP) _ inferInstance hq'_lt
-    have : IsDomain (chain.ring γ).carrier := inferInstance
-    exact absurd ((Ideal.height_le_iff (n := 0)).mp (by
-      simp_all
-    ) ⊥ Ideal.isPrime_bot (bot_lt_iff_ne_bot.mpr hq'_ne)) not_lt_bot
+  exact ⟨chain.unionNSubring hU_card, rfl, chain.le_union⟩
 
 /- ω-iteration: given a one-pass close-up procedure, iterate it to close all f.g. ideals. -/
-include T in theorem close_up_all_omega
+include T in
+theorem close_up_all_omega
     (R : NSubring T)
     (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     (_hT_card : Cardinal.mk T = Cardinal.mk (IsLocalRing.ResidueField T))
@@ -658,7 +536,7 @@ include T in theorem close_up_all_omega
         Prime r → Prime (⟨r.1, hpass_mono h r.2⟩ : (pass b).carrier) := by
       intro a b hab
       induction hab with
-      | refl => simp_all
+      | refl => exact fun r hr => hr
       | @step m hle ih =>
         intro r hr
         exact (hpass_aext m).primes_preserved ⟨r.1, hpass_mono hle r.2⟩ (ih r hr)
@@ -779,7 +657,8 @@ include T in theorem close_up_all_omega
 
 /- Transfinite close-up: given NSubring R with #R < #T, produce an A-extension S
 with IT ∩ S = I for all f.g. ideals I of S. -/
-include T in theorem close_up_all
+include T in
+theorem close_up_all
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     (R : NSubring T)
     (hM_not_assoc : ∀ (r : T), r ≠ 0 →
@@ -798,7 +677,8 @@ include T in theorem close_up_all
     (fun R' hR' => close_up_all_one_pass hM_not_assoc hAss_ht hT_card hT_aleph0 R' hR')
 
 /- Heitmann Lemma 7 (adapted for Jensen P = (0)). -/
-include T in theorem combined_step
+include T in
+theorem combined_step
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     (R : NSubring T)
     (ℓ : T ⧸ IsLocalRing.maximalIdeal T ^ 2)
@@ -822,9 +702,8 @@ include T in theorem combined_step
     intro h
     have ⟨r, hr_mem, hr_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq_ne_bot
     have hr_unit : IsUnit r := by
-      by_contra h_not
-      have := (IsLocalRing.mem_maximalIdeal _).mpr h_not
-      simp_all
+      apply IsLocalRing.notMem_maximalIdeal.mp
+      simpa only [h, Ideal.mem_bot] using hr_ne
     exact hq_prime.ne_top (q.eq_top_of_isUnit_mem hr_mem hr_unit)
   -- Step 1: Adjoin a nonzero element of q to R, producing A-extension R₀ that catches q
   obtain ⟨R₀, hAext₀, t₀, ht₀_mem, ht₀_ne⟩ := adjoin_from_prime R q hq_prime hq_ne_bot
@@ -852,7 +731,8 @@ include T in theorem combined_step
     exact hc₁
 
 /- Variant without the prime-catching requirement, just surjectivity + closing up. -/
-include T in theorem combined_step_surj
+include T in
+theorem combined_step_surj
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     (R : NSubring T)
     (ℓ : T ⧸ IsLocalRing.maximalIdeal T ^ 2)

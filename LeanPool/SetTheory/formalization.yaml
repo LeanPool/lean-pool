@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Kunen inconsistency theorem
+  description: Formalizes elementary embeddings of models of ZF set theory and proves
+    the Kunen inconsistency theorem, that there is no nontrivial elementary embedding
+    of the set-theoretic universe into itself.
+  authors:
+  - Shuhao Song
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03E55
+  - 03C90
+sources:
+- title: Elementary embeddings and infinitary combinatorics
+  id: https://doi.org/10.2307/2269948
+  relationship: formalizes
+  authors:
+  - Kenneth Kunen
+related_formalizations:
+- name: znssong/SetTheory
+  id: https://github.com/znssong/SetTheory
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SetTheory.kunen_inconsistency_V
+  - declaration: NontrivialElementaryEmbedding
+  - declaration: SetTheory.kunen_inconsistency_vonNeumann
+  - declaration: SetTheory.crit
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

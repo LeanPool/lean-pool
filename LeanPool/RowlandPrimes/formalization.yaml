@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rowland's prime-generating recurrence
+  description: Proves Rowland's 2008 theorem that the sequence a(1) = 7, a(n) = a(n
+    - 1) + gcd(n, a(n - 1)) has every increment a(n) - a(n - 1), n >= 2, equal to
+    1 or a prime, in the form stated without proof in Formal Conjectures. The core
+    is the r = 3 case of Rowland's Lemma 1, proved for any sequence obeying the recurrence
+    from some index on - from a point N >= 2 with a(N) = 3N the increments are 1 until
+    the step into N + (p - 1)/2, which adds the least prime factor p of 2N - 1 and
+    lands again on a = 3n. Consequences - no increment is 2, infinitely many increments
+    are prime, a closed form between checkpoints, and a kernel-checked example showing
+    that the first term matters (a(1) = 532 gives the composite increment 9 at n =
+    18).
+  authors:
+  - Yujie Sun
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11A41
+  - 11B37
+sources:
+- title: A natural prime-generating recurrence
+  id: https://arxiv.org/abs/0710.3217
+  relationship: formalizes
+  authors:
+  - Eric S. Rowland
+related_formalizations:
+- name: Feynman724/rowland-primes-lean
+  id: https://github.com/Feynman724/rowland-primes-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 93e323e048d49ecd3d52c6ab86815c0118a143e5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RowlandPrimes.rowland_diff_eq_one_or_prime
+  - declaration: RowlandPrimes.increment_eq_one_or_minFac
+  - declaration: RowlandPrimes.isCheckpoint_next
+  - declaration: RowlandPrimes.infinite_setOf_prime_rowlandDiff
+  - declaration: RowlandPrimes.rowlandSeqFrom_532_composite
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: Claude Opus 5.5 (AI).'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

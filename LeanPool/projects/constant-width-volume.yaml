@@ -1,0 +1,41 @@
+slug: constant-width-volume
+title: A strict volume bound for bodies of constant width in three dimensions
+summary: >-
+  Every three-dimensional convex body of constant width w > 0 has Lebesgue
+  volume strictly greater than 0.4144 w³. The proof separates small and large
+  circumradii, combining a radial estimate with a volume bound from four contact
+  points and a rigorous interpolation bound for the completion integrals.
+branch: convex geometry
+entry_module: LeanPool.BlaschkeLebesgue
+authors:
+  - Yimin Zhong
+source:
+  title: A self-contained volume bound for bodies of constant width
+  url: https://github.com/lowrank/3d-blaschke-lebesgue/blob/8e57642c283f232ae9a782ad86408bfb7182dfb0/volume_bound_04144.tex
+  github_repo: lowrank/3d-blaschke-lebesgue
+  commit: b92803823559576ecf6d487524c36a91d2e06740
+  completed_at: '2026-11-16T23:17:01Z'
+  completion_url: https://github.com/lowrank/3d-blaschke-lebesgue/actions/runs/43975908193
+  announcement_date: '2026-11-30T04:07:34Z'
+  announcement_url: https://data.palomar-registry.org/entries/PALOMAR-2026-11-30-000027-v1.json
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Upstream credits Codex with the Lean proof development and Python and C++
+  generators with certificate data that the Lean kernel checks.
+main_declarations:
+  - BlaschkeLebesgue.constantWidth_volume_gt
+main_results:
+  - declaration: BlaschkeLebesgue.constantWidth_volume_gt
+    source_ref: "Theorem 1.1 (thm:main) of the linked manuscript."
+    informal: >-
+      A compact convex set with nonempty interior in Euclidean three-space and
+      constant width w > 0 has Lebesgue volume greater than (259/625) w³.
+tags:
+  - convex-geometry
+  - constant-width
+  - interval-arithmetic
+msc:
+  - 52A15
+  - 52A40

@@ -3,25 +3,13 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
-import LeanPool.LeanModularForms.GeneralizedResidueTheory.LogDerivFTC
-import Mathlib.Tactic.Common
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.Periodic
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Telescoping FTC for Log-Derivative on Piecewise Segments
@@ -36,6 +24,8 @@ the total integral reduces to log(g(t₀-δ)) - log(g(t₀+δ)).
 * `ftc_telescope_closed_split` — for closed curves, the full integral telescopes
   to the log difference at the crossing boundary
 -/
+
+@[expose] public section
 
 open Set MeasureTheory Complex
 open scoped Interval
@@ -68,7 +58,7 @@ theorem ftc_telescope_closed_split {f : ℝ → ℂ} {a b t₀ δ : ℝ}
       Complex.log (f b) - Complex.log (f (t₀ + δ))) :
     (∫ t in a..(t₀ - δ), deriv f t / f t) + (∫ t in (t₀ + δ)..b, deriv f t / f t) =
     Complex.log (f (t₀ - δ)) - Complex.log (f (t₀ + δ)) := by
-  simp_all
+  simp_all only [sub_add_sub_cancel]
 
 /-- FTC on three consecutive segments telescopes: the integral over [a,d] is
 log(f d) - log(f a) if each sub-interval satisfies the FTC-for-log. -/

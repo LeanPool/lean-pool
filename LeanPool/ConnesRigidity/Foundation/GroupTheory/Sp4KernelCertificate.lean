@@ -9,21 +9,21 @@ Kernel-checked finite certificate for the Sp₄(F₂) normal-subgroup argument i
 Zhou §6. The exhaustive Boolean matrix search is isolated here from the
 conceptual action and transvection lemmas.
 -/
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard0
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard1
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard2
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard3
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard4
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard5
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard6
-import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelCertificateShard7
+module
+
+public import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4Basic
+import LeanPool.ConnesRigidity.Foundation.GroupTheory.Sp4KernelReplay
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Kernel-checked `Sp₄(𝔽₂)` normal-subgroup certificate
 
-The 65,536 Boolean matrices are checked in independent shards so Lake can
-compile the certificate in parallel. The public theorem is unchanged.
+The row-by-row replay checks the 65,536 Boolean matrices in blocks.
+The shard modules expose the individual block theorems.
 -/
+
+@[expose] public section
 
 namespace Connes
 namespace Sp4
@@ -31,40 +31,8 @@ namespace Sp4
 private theorem kernelDetectorBlocks (block : Fin 32) (high : Fin 8)
     (middle low : Fin 16) :
     kernelDetectorCheck (BitVec.ofNat 16
-      (2048 * block.val + 256 * high.val + 16 * middle.val + low.val)) = true := by
-  fin_cases block
-  · exact kernelDetectorBlock0 high middle low
-  · exact kernelDetectorBlock1 high middle low
-  · exact kernelDetectorBlock2 high middle low
-  · exact kernelDetectorBlock3 high middle low
-  · exact kernelDetectorBlock4 high middle low
-  · exact kernelDetectorBlock5 high middle low
-  · exact kernelDetectorBlock6 high middle low
-  · exact kernelDetectorBlock7 high middle low
-  · exact kernelDetectorBlock8 high middle low
-  · exact kernelDetectorBlock9 high middle low
-  · exact kernelDetectorBlock10 high middle low
-  · exact kernelDetectorBlock11 high middle low
-  · exact kernelDetectorBlock12 high middle low
-  · exact kernelDetectorBlock13 high middle low
-  · exact kernelDetectorBlock14 high middle low
-  · exact kernelDetectorBlock15 high middle low
-  · exact kernelDetectorBlock16 high middle low
-  · exact kernelDetectorBlock17 high middle low
-  · exact kernelDetectorBlock18 high middle low
-  · exact kernelDetectorBlock19 high middle low
-  · exact kernelDetectorBlock20 high middle low
-  · exact kernelDetectorBlock21 high middle low
-  · exact kernelDetectorBlock22 high middle low
-  · exact kernelDetectorBlock23 high middle low
-  · exact kernelDetectorBlock24 high middle low
-  · exact kernelDetectorBlock25 high middle low
-  · exact kernelDetectorBlock26 high middle low
-  · exact kernelDetectorBlock27 high middle low
-  · exact kernelDetectorBlock28 high middle low
-  · exact kernelDetectorBlock29 high middle low
-  · exact kernelDetectorBlock30 high middle low
-  · exact kernelDetectorBlock31 high middle low
+      (2048 * block.val + 256 * high.val + 16 * middle.val + low.val)) = true :=
+  kernelDetectorBlock block high middle low
 
 private theorem kernelDetectorCheck_all (x : BitVec 16) :
     kernelDetectorCheck x = true := by

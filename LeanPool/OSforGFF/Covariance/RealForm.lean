@@ -3,23 +3,12 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
 
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Bernstein
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Data.Complex.Basic
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.Spacetime.PositiveTimeTestFunction
-import LeanPool.OSforGFF.Spacetime.DiscreteSymmetry
-import LeanPool.OSforGFF.Covariance.Position
-import LeanPool.OSforGFF.Spacetime.ComplexTestFunction
-import LeanPool.OSforGFF.Covariance.Momentum
+public import LeanPool.OSforGFF.Spacetime.PositiveTimeTestFunction
+public import LeanPool.OSforGFF.Covariance.Position
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Real Covariance Form and Square Root Propagator Embedding
@@ -35,6 +24,8 @@ square root propagator embedding theorem.
 - `freeCovarianceFormR_pos`: Positivity of the quadratic form
 -/
 
+@[expose] public section
+
 open MeasureTheory Complex Matrix
 open scoped Real InnerProductSpace BigOperators ComplexConjugate
 
@@ -45,11 +36,11 @@ namespace QFT
 /-! ## Real Covariance Form -/
 
 /-- Real covariance bilinear form induced by the free covariance kernel. -/
-noncomputable def freeCovarianceFormR (m : ℝ) (f g : TestFunction) : ℝ :=
+noncomputable def freeCovarianceFormR (m : ℝ) (f g : OSforGFF.TestFunction) : ℝ :=
   ∫ x, ∫ y, (f x) * (freeCovariance m x y) * (g y) ∂volume ∂volume
 
 theorem freeCovarianceℂ_bilinear_agrees_on_reals
-  (m : ℝ) (f g : TestFunction) :
+  (m : ℝ) (f g : OSforGFF.TestFunction) :
     freeCovarianceℂBilinear m (toComplex f) (toComplex g)
       = (freeCovarianceFormR m f g : ℂ) := by
   unfold freeCovarianceℂBilinear freeCovarianceFormR
@@ -57,7 +48,7 @@ theorem freeCovarianceℂ_bilinear_agrees_on_reals
   have h : ∀ (x y : SpaceTime),
     ((f x : ℂ)) * ((freeCovariance m x y : ℂ)) * ((g y : ℂ))
     = (((f x) * (freeCovariance m x y) * (g y) : ℝ) : ℂ) := by
-    simp_all
+    simp_all only [ofReal_mul, implies_true]
   simp_rw [h]
   have step1 : ∫ x, ∫ y, ((f x * freeCovariance m x y * g y : ℝ) : ℂ)
              = ∫ x, ((∫ y, f x * freeCovariance m x y * g y : ℝ) : ℂ) := by
@@ -81,7 +72,7 @@ private lemma schwartz_real_smul_eq_complex (c : ℝ) (f : SchwartzMap SpaceTime
 private lemma lp_real_smul_eq_complex (c : ℝ) (g : Lp ℂ 2 (volume : Measure SpaceTime)) :
     c • g = (c : ℂ) • g := by
   ext1; filter_upwards [Lp.coeFn_smul c g, Lp.coeFn_smul (c : ℂ) g] with x h1 h2
-  simp_all
+  simp_all only [Pi.smul_apply, real_smul, coe_smul, smul_eq_mul]
 
 /-- ℝ-linear view of the complex Fourier transform on Schwartz space.
 
@@ -113,19 +104,19 @@ noncomputable def schwartzToL2CLMReal (_m : ℝ) :
 /-- The embedding T maps a test function to a weighted function in momentum space.
     Conceptually: T f = FourierTransform(f) * (‖k‖² + m²)^(-1/2).
 -/
-noncomputable def sqrtPropagatorMap (m : ℝ) (f : TestFunction) : SpaceTime → ℂ :=
+noncomputable def sqrtPropagatorMap (m : ℝ) (f : OSforGFF.TestFunction) : SpaceTime → ℂ :=
   fun k =>
     (SchwartzMap.fourierTransformCLM ℂ (toComplex f)) k
       * momentumWeightSqrtMathlib m k
 
 /-- The sqrtPropagatorMap is square-integrable. -/
-lemma sqrtPropagatorMap_sq_integrable (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma sqrtPropagatorMap_sq_integrable (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     Integrable (fun k => ‖sqrtPropagatorMap m f k‖ ^ 2) volume := by
   classical
   set F := SchwartzMap.fourierTransformCLM ℂ (toComplex f)
   have hF_sq : Integrable (fun k => ‖F k‖ ^ 2) volume :=
     schwartz_L2_integrable F
-  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).1
+  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).aestronglyMeasurable
   have h_weight_meas : AEStronglyMeasurable (momentumWeightSqrtMathlib m) volume :=
     (momentumWeightSqrt_mathlib_measurable (m := m)).aestronglyMeasurable
   have h_map_meas : AEStronglyMeasurable (sqrtPropagatorMap m f) volume := by
@@ -141,7 +132,7 @@ lemma sqrtPropagatorMap_sq_integrable (m : ℝ) [Fact (0 < m)] (f : TestFunction
     (Continuous.comp_aestronglyMeasurable (by fun_prop) h_map_meas).pow 2
   have h_dom_integrable : Integrable (fun k => (1 / m) ^ 2 * ‖F k‖ ^ 2) volume := by
     have := Integrable.const_mul hF_sq ((1 / m) ^ 2)
-    simp_all
+    simp_all only [one_div, inv_pow]
   have h_dom_pointwise : ∀ᵐ k ∂volume,
       ‖‖sqrtPropagatorMap m f k‖ ^ 2‖ ≤ ‖(1 / m) ^ 2 * ‖F k‖ ^ 2‖ := by
     have hmpos : 0 < m := Fact.out
@@ -173,11 +164,11 @@ lemma sqrtPropagatorMap_sq_integrable (m : ℝ) [Fact (0 < m)] (f : TestFunction
   exact h_dom_integrable.mono h_sq_meas h_dom_pointwise
 
 /-- The weighted Fourier representative lies in L². -/
-lemma sqrtPropagatorMap_memLp (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma sqrtPropagatorMap_memLp (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     MemLp (sqrtPropagatorMap m f) 2 volume := by
   classical
   set F := SchwartzMap.fourierTransformCLM ℂ (toComplex f)
-  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).1
+  have hF_meas : AEStronglyMeasurable F volume := (F.memLp 2 volume).aestronglyMeasurable
   have h_weight_meas : AEStronglyMeasurable (momentumWeightSqrtMathlib m) volume :=
     (momentumWeightSqrt_mathlib_measurable (m := m)).aestronglyMeasurable
   have h_weight_C : AEStronglyMeasurable (fun k => (momentumWeightSqrtMathlib m k : ℂ)) volume :=
@@ -193,11 +184,11 @@ lemma sqrtPropagatorMap_memLp (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
   exact (memLp_two_iff_integrable_sq_norm h_meas).2 h_sq
 
 /-- The squared L² norm of the mapped function. -/
-noncomputable def sqrtPropagatorMapNormSq (m : ℝ) (f : TestFunction) : ℝ :=
+noncomputable def sqrtPropagatorMapNormSq (m : ℝ) (f : OSforGFF.TestFunction) : ℝ :=
   ∫ k, ‖sqrtPropagatorMap m f k‖ ^ 2 ∂volume
 
 /-- The map is linear in f (additive). -/
-lemma sqrtPropagatorMap_linear_add (m : ℝ) (f g : TestFunction) :
+lemma sqrtPropagatorMap_linear_add (m : ℝ) (f g : OSforGFF.TestFunction) :
     sqrtPropagatorMap m (f + g) = sqrtPropagatorMap m f + sqrtPropagatorMap m g := by
   ext k
   unfold sqrtPropagatorMap
@@ -209,7 +200,7 @@ lemma sqrtPropagatorMap_linear_add (m : ℝ) (f g : TestFunction) :
   simp only [hadd, hmap, _root_.add_apply, Pi.add_apply, add_mul]
 
 /-- The map is ℝ-linear (scalar multiplication). -/
-lemma sqrtPropagatorMap_linear_smul (m : ℝ) (c : ℝ) (f : TestFunction) :
+lemma sqrtPropagatorMap_linear_smul (m : ℝ) (c : ℝ) (f : OSforGFF.TestFunction) :
     sqrtPropagatorMap m (c • f) = c • sqrtPropagatorMap m f := by
   ext k
   unfold sqrtPropagatorMap
@@ -223,19 +214,19 @@ lemma sqrtPropagatorMap_linear_smul (m : ℝ) (c : ℝ) (f : TestFunction) :
 /-! ## Connection to Covariance -/
 
 /-- For real test functions, the star (conjugation) of toComplex is the identity. -/
-lemma toComplex_star (f : TestFunction) (x : SpaceTime) :
+lemma toComplex_star (f : OSforGFF.TestFunction) (x : SpaceTime) :
     starRingEnd ℂ (toComplex f x) = toComplex f x := by
   simp [toComplex_apply]
 
 /-- For real test functions, freeCovarianceℂ agrees with freeCovarianceℂBilinear. -/
-lemma freeCovarianceℂ_eq_bilinear_on_reals (m : ℝ) (f g : TestFunction) :
+lemma freeCovarianceℂ_eq_bilinear_on_reals (m : ℝ) (f g : OSforGFF.TestFunction) :
     freeCovarianceℂ m (toComplex f) (toComplex g)
       = freeCovarianceℂBilinear m (toComplex f) (toComplex g) := by
   unfold freeCovarianceℂ freeCovarianceℂBilinear
-  simp_all
+  simp_all only [toComplex_apply, conj_ofReal]
 
 /-- Key lemma: The squared norm equals the covariance form. -/
-lemma sqrtPropagatorMap_norm_eq_covariance (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma sqrtPropagatorMap_norm_eq_covariance (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     sqrtPropagatorMapNormSq m f = freeCovarianceFormR m f f := by
   classical
   set F := SchwartzMap.fourierTransformCLM ℂ (toComplex f)
@@ -254,7 +245,8 @@ lemma sqrtPropagatorMap_norm_eq_covariance (m : ℝ) [Fact (0 < m)] (f : TestFun
         ‖sqrtPropagatorMap m f k‖ = ‖F k * momentumWeightSqrtMathlib m k‖ := rfl
         _ = ‖F k‖ * ‖(momentumWeightSqrtMathlib m k : ℂ)‖ := by simp
         _ = ‖F k‖ * momentumWeightSqrtMathlib m k := by
-          simp_all
+          simp_all only [norm_real, Real.norm_eq_abs, abs_eq_self, mul_eq_mul_left_iff,
+            norm_eq_zero, true_or]
     have h_sq : ‖sqrtPropagatorMap m f k‖ ^ 2
         = ‖F k‖ ^ 2 * (momentumWeightSqrtMathlib m k) ^ 2 := by
       simp [pow_two, h_norm, mul_comm, mul_left_comm, mul_assoc]
@@ -286,8 +278,8 @@ lemma sqrtPropagatorMap_norm_eq_covariance (m : ℝ) [Fact (0 < m)] (f : TestFun
                 freeCovarianceℂ_eq_bilinear_on_reals m f f
         _ = (freeCovarianceFormR m f f : ℂ) :=
                 freeCovarianceℂ_bilinear_agrees_on_reals m f f
-    simp_all
-  simp_all
+    simp_all only [ofReal_re]
+  simp_all only
 
 /-! ## The Proof of sqrtPropagatorEmbedding -/
 
@@ -296,9 +288,9 @@ abbrev TargetHilbertSpace (_m : ℝ) : Type :=
   let _ := _m
   Lp (E := ℂ) 2 (volume : Measure SpaceTime)
 
-/-- The linear map T: TestFunction → L². -/
+/-- The linear map T: OSforGFF.TestFunction → L². -/
 noncomputable def embeddingMap (m : ℝ) [Fact (0 < m)] :
-    TestFunction →ₗ[ℝ] TargetHilbertSpace m :=
+    OSforGFF.TestFunction →ₗ[ℝ] TargetHilbertSpace m :=
   { toFun := fun f =>
       (sqrtPropagatorMap_memLp (m := m) (f := f)).toLp (sqrtPropagatorMap m f)
     map_add' := by
@@ -326,7 +318,7 @@ noncomputable def embeddingMap (m : ℝ) [Fact (0 < m)] :
       exact MeasureTheory.MemLp.toLp_const_smul c hf }
 
 /-- Squared L² norm of the embedded function in terms of the pointwise integral. -/
-lemma embeddingMap_norm_sq (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma embeddingMap_norm_sq (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     ‖embeddingMap m f‖ ^ 2 = ∫ (k : SpaceTime), ‖sqrtPropagatorMap m f k‖ ^ 2 ∂volume := by
   have h_memLp := sqrtPropagatorMap_memLp (m := m) (f := f)
   change ‖h_memLp.toLp (sqrtPropagatorMap m f)‖ ^ 2 = _
@@ -344,6 +336,7 @@ lemma embeddingMap_norm_sq (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
             congr 1
             have h_eq := MeasureTheory.eLpNorm_nnreal_pow_eq_lintegral
               (f := sqrtPropagatorMap m f) (p := 2) (μ := volume) h_two_ne
+              h_memLp.aestronglyMeasurable
             simp only [ENNReal.coe_ofNat, NNReal.coe_ofNat] at h_eq
             have h_pow_cast : (eLpNorm (sqrtPropagatorMap m f) 2 volume) ^ (2 : ℕ)
                 = (eLpNorm (sqrtPropagatorMap m f) 2 volume) ^ (2 : ℝ) := by
@@ -354,7 +347,7 @@ lemma embeddingMap_norm_sq (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
               _ = ∫⁻ (k : SpaceTime), (‖sqrtPropagatorMap m f k‖₊ : ENNReal) ^ 2 := by
                 refine lintegral_congr_ae ?_
                 filter_upwards with k
-                simp only [enorm]
+                simp only [eNorm]
                 norm_cast
     _ = ∫ k, ‖sqrtPropagatorMap m f k‖ ^ 2 := by
             have h_ae_meas := h_integrable.aestronglyMeasurable
@@ -366,11 +359,11 @@ lemma embeddingMap_norm_sq (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
             filter_upwards with k
             rw [ENNReal.ofReal_pow (norm_nonneg _)]
             simp only [pow_two]
-            conv_rhs => arg 1; rw [← coe_nnnorm, ENNReal.ofReal_coe_nnreal]
-            conv_rhs => arg 2; rw [← coe_nnnorm, ENNReal.ofReal_coe_nnreal]
+            conv_rhs => arg 1; rw [← coe_nnNorm, ENNReal.ofReal_coe_nnreal]
+            conv_rhs => arg 2; rw [← coe_nnNorm, ENNReal.ofReal_coe_nnreal]
 
 /-- ℝ-linear view of the Lp multiplication CLM (avoiding `restrictScalars`). -/
-private noncomputable def momentumWeightSqrt_mathlib_mul_CLM_real (m : ℝ) [Fact (0 < m)] :
+noncomputable def momentumWeightSqrtMathlibMulCLMReal (m : ℝ) [Fact (0 < m)] :
     Lp ℂ 2 (volume : Measure SpaceTime) →L[ℝ]
       Lp ℂ 2 (volume : Measure SpaceTime) where
   toLinearMap :=
@@ -382,11 +375,11 @@ private noncomputable def momentumWeightSqrt_mathlib_mul_CLM_real (m : ℝ) [Fac
 
 /-- Continuous linear map obtained by composing the proven building blocks. -/
 noncomputable def embeddingMapCLM (m : ℝ) [Fact (0 < m)] :
-    TestFunction →L[ℝ] Lp ℂ 2 (volume : Measure SpaceTime) :=
-  ((momentumWeightSqrt_mathlib_mul_CLM_real m).comp (schwartzToL2CLMReal m)).comp
+    OSforGFF.TestFunction →L[ℝ] Lp ℂ 2 (volume : Measure SpaceTime) :=
+  ((momentumWeightSqrtMathlibMulCLMReal m).comp (schwartzToL2CLMReal m)).comp
     ((fourierTransformCLMReal).comp toComplexCLM)
 
-lemma embeddingMapCLM_apply (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma embeddingMapCLM_apply (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     embeddingMapCLM m f = embeddingMap m f := by
   classical
   set g := SchwartzMap.fourierTransformCLM ℂ (toComplex f) with hg
@@ -402,7 +395,7 @@ lemma embeddingMapCLM_apply (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
   have h_weight : (fun k => (momentumWeightSqrtMathlib m k : ℂ) * A k)
       =ᵐ[volume] fun k => (momentumWeightSqrtMathlib m k : ℂ) * g k := by
     refine h_A.mono ?_
-    simp_all
+    simp_all only [SchwartzMap.fourierTransformCLM_apply, SchwartzMap.toLpCLM_apply, implies_true]
   have h_mul'' : embeddingMapCLM m f =ᵐ[volume]
       fun k => (momentumWeightSqrtMathlib m k : ℂ) * g k :=
     h_mul'.trans h_weight
@@ -424,8 +417,8 @@ lemma embeddingMapCLM_apply (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
 -/
 theorem sqrtPropagatorEmbedding (m : ℝ) [Fact (0 < m)] :
   ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℝ H)
-    (T : TestFunction →ₗ[ℝ] H),
-    ∀ f : TestFunction, freeCovarianceFormR m f f = ‖T f‖^2 := by
+    (T : OSforGFF.TestFunction →ₗ[ℝ] H),
+    ∀ f : OSforGFF.TestFunction, freeCovarianceFormR m f f = ‖T f‖^2 := by
   refine ⟨TargetHilbertSpace m, inferInstance, inferInstance, embeddingMap m, ?_⟩
   intro f
   rw [← sqrtPropagatorMap_norm_eq_covariance]
@@ -434,13 +427,13 @@ theorem sqrtPropagatorEmbedding (m : ℝ) [Fact (0 < m)] :
 
 /-! ## Auxiliary Lemmas for Continuity -/
 
-lemma freeCovarianceFormR_eq_normSq (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma freeCovarianceFormR_eq_normSq (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     freeCovarianceFormR m f f = ‖embeddingMap m f‖ ^ 2 := by
   have h_cov := sqrtPropagatorMap_norm_eq_covariance (m := m) (f := f)
   have h_norm := embeddingMap_norm_sq (m := m) (f := f)
   simpa [sqrtPropagatorMapNormSq, h_norm] using h_cov.symm
 
-/-- The embedding map TestFunction → L² is continuous. -/
+/-- The embedding map OSforGFF.TestFunction → L² is continuous. -/
 lemma embeddingMap_continuous (m : ℝ) [Fact (0 < m)] :
     Continuous (embeddingMap m) := by
   classical
@@ -453,7 +446,7 @@ lemma embeddingMap_continuous (m : ℝ) [Fact (0 < m)] :
 
 /-- Continuity of the real covariance quadratic form f ↦ C(f,f). -/
 theorem freeCovarianceFormR_continuous (m : ℝ) [Fact (0 < m)] :
-    Continuous (fun f : TestFunction => freeCovarianceFormR m f f) := by
+    Continuous (fun f : OSforGFF.TestFunction => freeCovarianceFormR m f f) := by
   have h_eq : (fun f => freeCovarianceFormR m f f) = (fun f => ‖embeddingMap m f‖ ^ 2) := by
     ext f
     exact freeCovarianceFormR_eq_normSq (m := m) (f := f)
@@ -466,7 +459,7 @@ theorem freeCovarianceFormR_continuous (m : ℝ) [Fact (0 < m)] :
 
 /-- Positivity of the real covariance quadratic form. -/
 theorem freeCovarianceFormR_pos (m : ℝ) [Fact (0 < m)] :
-    ∀ f : TestFunction, 0 ≤ freeCovarianceFormR m f f := by
+    ∀ f : OSforGFF.TestFunction, 0 ≤ freeCovarianceFormR m f f := by
   intro f
   have h1 : freeCovarianceℂBilinear m (toComplex f) (toComplex f) = (freeCovarianceFormR m f f :
     ℂ) :=
@@ -476,10 +469,10 @@ theorem freeCovarianceFormR_pos (m : ℝ) [Fact (0 < m)] :
     freeCovarianceℂ_eq_bilinear_on_reals m f f
   have h3 : 0 ≤ (freeCovarianceℂ m (toComplex f) (toComplex f)).re :=
     freeCovarianceℂ_positive m (toComplex f)
-  simp_all
+  simp_all only [ofReal_re]
 
 /-- Symmetry of the real covariance bilinear form. -/
-theorem freeCovarianceFormR_symm (m : ℝ) [Fact (0 < m)] (f g : TestFunction) :
+theorem freeCovarianceFormR_symm (m : ℝ) [Fact (0 < m)] (f g : OSforGFF.TestFunction) :
     freeCovarianceFormR m f g = freeCovarianceFormR m g f := by
   apply Complex.ofReal_injective
   calc (freeCovarianceFormR m f g : ℂ)
@@ -491,7 +484,7 @@ theorem freeCovarianceFormR_symm (m : ℝ) [Fact (0 < m)] (f g : TestFunction) :
           rw [freeCovarianceℂ_bilinear_agrees_on_reals m g f]
 
 /-- Linearity in the first argument of the real covariance bilinear form. -/
-lemma freeCovarianceFormR_add_left (m : ℝ) [Fact (0 < m)] (f₁ f₂ g : TestFunction) :
+lemma freeCovarianceFormR_add_left (m : ℝ) [Fact (0 < m)] (f₁ f₂ g : OSforGFF.TestFunction) :
     freeCovarianceFormR m (f₁ + f₂) g = freeCovarianceFormR m f₁ g + freeCovarianceFormR m f₂ g :=
       by
   apply Complex.ofReal_injective
@@ -516,7 +509,7 @@ lemma freeCovarianceFormR_add_left (m : ℝ) [Fact (0 < m)] (f₁ f₂ g : TestF
   simpa [Complex.ofReal_add] using h'
 
 /-- Scalar multiplication in the first argument of the real covariance bilinear form. -/
-lemma freeCovarianceFormR_smul_left (m : ℝ) [Fact (0 < m)] (c : ℝ) (f g : TestFunction) :
+lemma freeCovarianceFormR_smul_left (m : ℝ) [Fact (0 < m)] (c : ℝ) (f g : OSforGFF.TestFunction) :
     freeCovarianceFormR m (c • f) g = c * freeCovarianceFormR m f g := by
   apply Complex.ofReal_injective
   have h :=
@@ -530,10 +523,10 @@ lemma freeCovarianceFormR_smul_left (m : ℝ) [Fact (0 < m)] (c : ℝ) (f g : Te
       (freeCovarianceFormR m f g : ℂ)
         = freeCovarianceℂBilinear m (toComplex f) (toComplex g) :=
     (freeCovarianceℂ_bilinear_agrees_on_reals m f g).symm
-  simp_all
+  simp_all only [coe_smul, ofReal_mul]
 
 /-- Addition in the second argument of the real covariance bilinear form. -/
-lemma freeCovarianceFormR_add_right (m : ℝ) [Fact (0 < m)] (f g₁ g₂ : TestFunction) :
+lemma freeCovarianceFormR_add_right (m : ℝ) [Fact (0 < m)] (f g₁ g₂ : OSforGFF.TestFunction) :
     freeCovarianceFormR m f (g₁ + g₂) = freeCovarianceFormR m f g₁ + freeCovarianceFormR m f g₂ :=
       by
   apply Complex.ofReal_injective
@@ -558,7 +551,7 @@ lemma freeCovarianceFormR_add_right (m : ℝ) [Fact (0 < m)] (f g₁ g₂ : Test
   simpa [Complex.ofReal_add] using h'
 
 /-- Scalar multiplication in the second argument of the real covariance bilinear form. -/
-lemma freeCovarianceFormR_smul_right (m : ℝ) [Fact (0 < m)] (c : ℝ) (f g : TestFunction) :
+lemma freeCovarianceFormR_smul_right (m : ℝ) [Fact (0 < m)] (c : ℝ) (f g : OSforGFF.TestFunction) :
     freeCovarianceFormR m f (c • g) = c * freeCovarianceFormR m f g := by
   apply Complex.ofReal_injective
   have h :=
@@ -572,22 +565,22 @@ lemma freeCovarianceFormR_smul_right (m : ℝ) [Fact (0 < m)] (c : ℝ) (f g : T
       (freeCovarianceFormR m f g : ℂ)
         = freeCovarianceℂBilinear m (toComplex f) (toComplex g) :=
     (freeCovarianceℂ_bilinear_agrees_on_reals m f g).symm
-  simp_all
+  simp_all only [coe_smul, ofReal_mul]
 
 /-- Zero in the first argument gives zero. -/
-lemma freeCovarianceFormR_zero_left (m : ℝ) [Fact (0 < m)] (g : TestFunction) :
+lemma freeCovarianceFormR_zero_left (m : ℝ) [Fact (0 < m)] (g : OSforGFF.TestFunction) :
     freeCovarianceFormR m 0 g = 0 := by
   have h := freeCovarianceFormR_smul_left m (0 : ℝ) 0 g
-  simp_all
+  simp_all only [smul_zero, zero_mul]
 
 /-- Zero in the second argument gives zero. -/
-lemma freeCovarianceFormR_zero_right (m : ℝ) [Fact (0 < m)] (f : TestFunction) :
+lemma freeCovarianceFormR_zero_right (m : ℝ) [Fact (0 < m)] (f : OSforGFF.TestFunction) :
     freeCovarianceFormR m f 0 = 0 := by
   rw [freeCovarianceFormR_symm]
   exact freeCovarianceFormR_zero_left m f
 
 lemma freeCovarianceFormR_reflection_invariant
-    (m : ℝ) [Fact (0 < m)] (f g : TestFunction) :
+    (m : ℝ) [Fact (0 < m)] (f g : OSforGFF.TestFunction) :
     freeCovarianceFormR m (QFT.compTimeReflectionReal f)
       (QFT.compTimeReflectionReal g) = freeCovarianceFormR m f g := by
   classical
@@ -599,7 +592,7 @@ lemma freeCovarianceFormR_reflection_invariant
     simp only [QFT.compTimeReflection, SchwartzMap.compCLM_apply, Function.comp_apply]
     congr 1
     exact QFT.timeReflectionLE.right_inv x
-  have h_toComplex_comp (h : TestFunction) :
+  have h_toComplex_comp (h : OSforGFF.TestFunction) :
       toComplex (QFT.compTimeReflectionReal h)
         = QFT.compTimeReflection (toComplex h) := by
     ext x
@@ -629,7 +622,7 @@ lemma freeCovarianceFormR_reflection_invariant
           =
         ∫ x, ∫ y,
             fc x * (freeCovariance m x y : ℂ) * gc y ∂volume ∂volume := by
-      simp_all
+      simp_all only
     unfold freeCovarianceℂBilinear
     exact h_double''
   have h₁ :
@@ -643,11 +636,11 @@ lemma freeCovarianceFormR_reflection_invariant
       freeCovarianceℂBilinear m fc gc
         = (freeCovarianceFormR m f g : ℂ) :=
     (freeCovarianceℂ_bilinear_agrees_on_reals (m := m) f g)
-  simp_all
+  simp_all only [ofReal_inj]
 
 /-- Mixed-time-reflection identity for the real free covariance. -/
 lemma freeCovarianceFormR_reflection_cross
-    (m : ℝ) [Fact (0 < m)] (f g : TestFunction) :
+    (m : ℝ) [Fact (0 < m)] (f g : OSforGFF.TestFunction) :
     freeCovarianceFormR m (QFT.compTimeReflectionReal f) g
       = freeCovarianceFormR m (QFT.compTimeReflectionReal g) f := by
   classical
@@ -656,7 +649,7 @@ lemma freeCovarianceFormR_reflection_cross
     ext x
     change
         (QFT.compTimeReflectionReal
-            (QFT.compTimeReflectionReal f) : TestFunction) x = f x
+            (QFT.compTimeReflectionReal f) : OSforGFF.TestFunction) x = f x
     have h_time_aux := QFT.timeReflectionLE.right_inv x
     have h_time :
         QFT.timeReflectionLinear (QFT.timeReflectionLinear x) = x := by
@@ -669,7 +662,7 @@ lemma freeCovarianceFormR_reflection_cross
     ext x
     change
         (QFT.compTimeReflectionReal
-            (QFT.compTimeReflectionReal g) : TestFunction) x = g x
+            (QFT.compTimeReflectionReal g) : OSforGFF.TestFunction) x = g x
     have h_time_aux := QFT.timeReflectionLE.right_inv x
     have h_time :
         QFT.timeReflectionLinear (QFT.timeReflectionLinear x) = x := by
@@ -692,7 +685,7 @@ lemma freeCovarianceFormR_reflection_cross
 /-- Left linearity of freeCovarianceFormR for any fixed right argument. -/
 lemma freeCovarianceFormR_left_linear_any_right
     (m : ℝ) [Fact (0 < m)] {n : ℕ} (f : Fin n → PositiveTimeTestFunction) (c : Fin n → ℝ)
-    (s : Finset (Fin n)) (g : TestFunction) :
+    (s : Finset (Fin n)) (g : OSforGFF.TestFunction) :
     ∑ i ∈ s, c i * freeCovarianceFormR m (QFT.compTimeReflectionReal (f i).val) g =
     freeCovarianceFormR m (∑ i ∈ s, c i • QFT.compTimeReflectionReal (f i).val) g := by
   induction s using Finset.induction with

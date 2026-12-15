@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'BicausalOT: measurable selection and coupling strategies'
+  description: Develops Kuratowski–Ryll-Nardzewski selection, Jankov–von Neumann uniformization,
+    and finite-horizon Bellman identities for locally feasible coupling strategies.
+    Exact Borel measurable optimal strategies and initial couplings are obtained on
+    Polish Borel spaces for weakly continuous probability kernels and nonnegative
+    extended-real lower semicontinuous costs. Equivalence with optimization over bicausal
+    path laws is not established.
+  authors:
+  - KT. Wu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 28B20
+  - 54C65
+  - 54H05
+  - 03E15
+  - 28A20
+  - 68V20
+sources:
+- title: 'BicausalOT: measurable selection and coupling strategies'
+  id: https://github.com/maxwellapexlab/bicausalot-palomar
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: maxwellapexlab/bicausalot-palomar
+  id: https://github.com/maxwellapexlab/bicausalot-palomar
+  relationship: adapts
+  note: 'Source revision recorded on import: 3fe500ff64a75d7ab71b474d0c656d5471f62992.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MeasurableSelection.exists_measurable_selection
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

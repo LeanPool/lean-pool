@@ -3,8 +3,14 @@ Copyright (c) 2026 Vasily Ilin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin
 -/
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # Core Definitions for the Vlasov-Maxwell-Landau System
@@ -14,6 +20,8 @@ structure, and the `FlatTorus3` typeclass. Also provides `@[simp]` unfolding lem
 small auxiliary lemmas about the definitions. Derived FlatTorus3 lemmas are in
 `FlatTorus3Lemmas.lean`.
 -/
+
+@[expose] public section
 
 open Matrix Finset BigOperators Real MeasureTheory
 
@@ -77,8 +85,7 @@ def landauMatrix (Ψ : ℝ → ℝ) (z : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3)
 
 lemma innerLandauMatrix_apply (z : Fin 3 → ℝ) (i j : Fin 3) :
     innerLandauMatrix z i j = (if i = j then normSq z else 0) - z i * z j := by
-  simp [innerLandauMatrix, one_apply, vecMulVec_apply,
-    smul_eq_mul]
+  simp [innerLandauMatrix, Matrix.one_apply, vecMulVec_apply, smul_eq_mul, mul_ite]
 
 -- ============================================================================
 -- Section 3: Maxwellian Distributions
@@ -125,10 +132,11 @@ lemma _root_.VML.IsMaxwellian.contDiff (hM : IsMaxwellian f) : ContDiff ℝ ⊤ 
   rw [this]
   apply Real.contDiff_exp.comp
   have hDot : ContDiff ℝ ⊤ (fun v : Fin 3 → ℝ => dotProduct b v) :=
-    ContDiff.sum fun i _ => contDiff_const.mul (contDiff_apply ℝ ℝ i)
+    ContDiff.sum fun i _ => contDiff_const.mul (contDiff_apply ℝ (fun _ => ℝ) i)
   have hNorm : ContDiff ℝ ⊤ (fun v : Fin 3 → ℝ => normSq v) := by
     unfold normSq dotProduct
-    exact ContDiff.sum fun i _ => (contDiff_apply ℝ ℝ i).mul (contDiff_apply ℝ ℝ i)
+    exact ContDiff.sum fun i _ =>
+      (contDiff_apply ℝ (fun _ => ℝ) i).mul (contDiff_apply ℝ (fun _ => ℝ) i)
   exact (contDiff_const.add hDot).add (contDiff_const.mul hNorm)
 
 /-- The equilibrium Maxwellian (zero drift, density = ρIon):

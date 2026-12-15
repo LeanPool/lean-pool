@@ -3,10 +3,10 @@ Copyright (c) 2024 Joris Roos. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joris Roos
 -/
-import LeanPool.LeanBooleanfun.AuxLemmas
-import LeanPool.LeanBooleanfun.ToMathlib.Finset
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Algebra.CharP.Pi
+module
+
+public import LeanPool.LeanBooleanfun.AuxLemmas
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Analysis on Boolean functions
@@ -42,6 +42,8 @@ conventions in the context of Boolean functions, and the simplicity of working w
 * `‖⬝‖` denotes the (normalized) L² norm
 * `⋆` denotes convolution
 -/
+
+@[expose] public section
 
 namespace LeanPool.LeanBooleanfun.BooleanFun
 
@@ -404,7 +406,7 @@ lemma laplace_eq_dderiv (i : Fin n) (f : BooleanFunc n) (x : Fin n → Fin 2) :
   change (f x - _) / 2 = (-1)^_ * ((_ - _) / 2)
   by_cases hx : x i = 0
   · simp only [hx, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, one_mul, ne_eq,
-      OfNat.ofNat_ne_zero, not_false_eq_true, div_left_inj']
+      OfNat.ofNat_ne_zero, not_false_eq_true, div_left_inj₀]
     rw [setAt_eq_id hx, setAt_eq_flipAt (by rw [hx]; trivial)]
   · have hx1 := Fin.eq_one_of_ne_zero (x i) hx
     rw [setAt_eq_id hx1, setAt_eq_flipAt hx]

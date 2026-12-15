@@ -3,11 +3,20 @@ Copyright (c) 2026 Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bhavik Mehta
 -/
+module
 
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Tactic.NormNum.BigOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Order.Interval.Finset.Nat
+meta import Lean.Meta.Tactic.NormCast
 import LeanPool.ABCExceptions.ForMathlib.Misc
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum.BigOperators
 
 /-!
 # Section 4
@@ -17,6 +26,8 @@ Currently, we formalise section 4.3 onwards, taking as assumptions the bounds in
 parts of the paper.
 
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -128,7 +139,7 @@ lemma FourierBound.three (hd : 3 ≤ d) :
     ν < 1/2 * (1 + δ + ∑ i ≤ d, max (a i) (b i) - max (a 3) (b 3)) :=
   hfab.special _ (by simpa)
 
-lemma FourierBound.symm : FourierBound d δ ν b a := hfab.trans_eq (by simp [max_comm])
+lemma FourierBound.symm : FourierBound d δ ν b a := hfab.trans_eq (by simp only [max_comm])
 
 end
 
@@ -351,10 +362,12 @@ lemma GeometryBound.special_s
   simp [s_apply, mul_add, Finset.sum_add_distrib]
 
 lemma GeometryBound.left_comm : GeometryBound d ε ν b a c :=
-  fun Ia hIa Ib hIb Ic hIc ↦ (hg Ib hIb Ia hIa Ic hIc).trans_eq (by ring_nf)
+  fun Ia hIa Ib hIb Ic hIc ↦
+    (hg Ib hIb Ia hIa Ic hIc).trans_eq (by ac_rfl)
 
 lemma GeometryBound.right_comm : GeometryBound d ε ν a c b :=
-  fun Ia hIa Ib hIb Ic hIc ↦ (hg Ia hIa Ic hIc Ib hIb).trans_eq (by ring_nf)
+  fun Ia hIa Ib hIb Ic hIc ↦
+    (hg Ia hIa Ic hIc Ib hIb).trans_eq (by ac_rfl)
 
 lemma GeometryBound.rotate : GeometryBound d ε ν b c a := hg.left_comm.right_comm
 
@@ -540,49 +553,56 @@ lemma GeometryBound.subSums
       one_mul, Finset.sum_singleton, Finset.mem_insert, OfNat.one_ne_ofNat, or_self, hj₂,
       Nat.cast_ofNat] at h₁ h₂
     simp only [s_apply]
-    exact ⟨h₂.trans_eq (by congr 2 <;> ring_nf), h₁.trans_eq (by congr 2 <;> ring_nf)⟩
+    exact ⟨h₂.trans_eq (by simp only [mul_add]; ac_rfl),
+      h₁.trans_eq (by ac_rfl)⟩
   · have h₁ := hg.special h44 {1} {1, j} {1} ‹_› ‹_› ‹_›
     have h₂ := hg.special h44 {1, 2} {1, 2, j} {1, 2} ‹_› ‹_› ‹_›
     simp only [Finset.mem_singleton, hj₁, not_false_eq_true, Finset.sum_insert, Nat.cast_one,
       one_mul, Finset.sum_singleton, Finset.mem_insert, OfNat.one_ne_ofNat, or_self, hj₂,
       Nat.cast_ofNat] at h₁ h₂
     simp only [s_apply]
-    exact ⟨h₂.trans_eq (by congr 2 <;> ring_nf), h₁.trans_eq (by congr 2 <;> ring_nf)⟩
+    exact ⟨h₂.trans_eq (by simp only [mul_add]; ac_rfl),
+      h₁.trans_eq (by ac_rfl)⟩
   · have h₁ := hg.special h44 {1} {1} {1, j} ‹_› ‹_› ‹_›
     have h₂ := hg.special h44 {1, 2} {1, 2} {1, 2, j} ‹_› ‹_› ‹_›
     simp only [Finset.mem_singleton, hj₁, not_false_eq_true, Finset.sum_insert, Nat.cast_one,
       one_mul, Finset.sum_singleton, Finset.mem_insert, OfNat.one_ne_ofNat, or_self, hj₂,
       Nat.cast_ofNat] at h₁ h₂
     simp only [s_apply]
-    exact ⟨h₂.trans_eq (by congr 2 <;> ring_nf), h₁.trans_eq (by congr 2 <;> ring_nf)⟩
+    exact ⟨h₂.trans_eq (by simp only [mul_add]; ac_rfl),
+      h₁.trans_eq (by ac_rfl)⟩
   · have h₁ := hg.special h44 {1, j} {1, j} {1} ‹_› ‹_› ‹_›
     have h₂ := hg.special h44 {1, 2, j} {1, 2, j} {1, 2} ‹_› ‹_› ‹_›
     simp only [Finset.mem_singleton, hj₁, not_false_eq_true, Finset.sum_insert, Nat.cast_one,
       one_mul, Finset.sum_singleton, Finset.mem_insert, OfNat.one_ne_ofNat, or_self, hj₂,
       Nat.cast_ofNat] at h₁ h₂
     simp only [s_apply]
-    exact ⟨h₂.trans_eq (by congr 2 <;> ring_nf), h₁.trans_eq (by congr 2 <;> ring_nf)⟩
+    exact ⟨h₂.trans_eq (by simp only [mul_add]; ac_rfl),
+      h₁.trans_eq (by simp only [mul_add]; ac_rfl)⟩
   · have h₁ := hg.special h44 {1, j} {1} {1, j} ‹_› ‹_› ‹_›
     have h₂ := hg.special h44 {1, 2, j} {1, 2} {1, 2, j} ‹_› ‹_› ‹_›
     simp only [Finset.mem_singleton, hj₁, not_false_eq_true, Finset.sum_insert, Nat.cast_one,
       one_mul, Finset.sum_singleton, Finset.mem_insert, OfNat.one_ne_ofNat, or_self, hj₂,
       Nat.cast_ofNat] at h₁ h₂
     simp only [s_apply]
-    exact ⟨h₂.trans_eq (by congr 2 <;> ring_nf), h₁.trans_eq (by congr 2 <;> ring_nf)⟩
+    exact ⟨h₂.trans_eq (by simp only [mul_add]; ac_rfl),
+      h₁.trans_eq (by simp only [mul_add]; ac_rfl)⟩
   · have h₁ := hg.special h44 {1} {1, j} {1, j} ‹_› ‹_› ‹_›
     have h₂ := hg.special h44 {1, 2} {1, 2, j} {1, 2, j} ‹_› ‹_› ‹_›
     simp only [Finset.mem_singleton, hj₁, not_false_eq_true, Finset.sum_insert, Nat.cast_one,
       one_mul, Finset.sum_singleton, Finset.mem_insert, OfNat.one_ne_ofNat, or_self, hj₂,
       Nat.cast_ofNat] at h₁ h₂
     simp only [s_apply]
-    exact ⟨h₂.trans_eq (by congr 2 <;> ring_nf), h₁.trans_eq (by congr 2 <;> ring_nf)⟩
+    exact ⟨h₂.trans_eq (by simp only [mul_add]; ac_rfl),
+      h₁.trans_eq (by simp only [mul_add]; ac_rfl)⟩
   · have h₁ := hg.special_s h44 {1, j} ‹_›
     have h₂ := hg.special_s h44 {1, 2, j} ‹_›
     simp only [Finset.mem_singleton, hj₁, not_false_eq_true, Finset.sum_insert, Nat.cast_one,
       one_mul, Finset.sum_singleton, Finset.mem_insert, OfNat.one_ne_ofNat, or_self, hj₂,
       Nat.cast_ofNat, s_apply] at h₁ h₂
     simp only [s_apply]
-    exact ⟨h₂.trans_eq (by ring_nf), h₁.trans_eq (by ring_nf)⟩
+    exact ⟨h₂.trans_eq (by simp only [mul_add]; ac_rfl),
+      h₁.trans_eq (by simp only [mul_add])⟩
 
 include h44 hg in
 lemma bound_4_point_17 (τ : ℝ) {j : ℕ} (hτ : τ ∈ SubSums j a b c) (hν : 0.66 < ν)
@@ -1010,7 +1030,7 @@ lemma bound_4_point_24 (hd : 6 ≤ d) (hba : b 3 ≤ a 3) :
       have h4 : 0 ≤ min (a 4) (b 4) := le_min (ha.nonneg _) (hb.nonneg _)
       have h5 : 0 ≤ min (a 5) (b 5) := le_min (ha.nonneg _) (hb.nonneg _)
       have h6 : 0 ≤ min (a 6) (b 6) := le_min (ha.nonneg _) (hb.nonneg _)
-      norm_num [- min_add_max, ha.zero, hb.zero, hba]
+      simp [-min_add_max, ha.zero, hb.zero, hba]
       linear_combination 2 * h4 + 3 * h5 + 4 * h6
 
 include ha hb h44 htab hg in
@@ -1118,7 +1138,8 @@ lemma GeometryBound.s21_application_basic
   have h₁₂₃ : {1, 2, 3} ⊆ Finset.Icc 1 d := by simp [Finset.insert_subset_iff]; omega
   have h₁₂₄ : {1, 2, 4} ⊆ Finset.Icc 1 d := by simp [Finset.insert_subset_iff]; omega
   have h₁₂₃₄ : {1, 2, 3, 4} ⊆ Finset.Icc 1 d := by simp [Finset.insert_subset_iff]; omega
-  have : ν < ε + a 3 + b 3 + c 4 + ∑ i ∈ Icc 5 d, (b i + c i) + 0 ⊔ (∑ x ∈ Icc 1 d, x * a x +
+  have hbounds :
+      ν < ε + a 3 + b 3 + c 4 + ∑ i ∈ Icc 5 d, (b i + c i) + 0 ⊔ (∑ x ∈ Icc 1 d, x * a x +
           (b 1 + c 1) + 2 * (b 2 + c 2) - 3 * (a 3 - c 3) + (4 * b 4) - 1) ∧
          ν < ε + a 3 + b 3 + b 4 + ∑ i ∈ Icc 5 d, (b i + c i) + 0 ⊔ (∑ x ∈ Icc 1 d, x * a x +
           (b 1 + c 1) + 2 * (b 2 + c 2) - 3 * (a 3 - c 3) + (4 * c 4) - 1) := by
@@ -1134,12 +1155,21 @@ lemma GeometryBound.s21_application_basic
        sum_sdiff_eq_sub (h₁₂.trans Icc_subset_Iic_self)] at h₁ h₂
     simp only [sum_Icc_eq_sum_range_add_sum_Icc (d := d) (t := 5) (by omega)] at h₁ h₂
     simp only [Finset.sum_add_distrib]
-    simp [sum_range, Fin.sum_univ_five, hb.zero, hc.zero] at h₁ h₂
-    ring_nf at h₁ h₂ ⊢
-    simp_all
+    simp only [sum_range, Fin.sum_univ_five, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+      hb.zero, Nat.one_mod, zero_add, Nat.reduceMod, Nat.mod_succ, mem_insert, OfNat.one_ne_ofNat,
+      mem_singleton, or_self, not_false_eq_true, sum_insert, Nat.reduceEqDiff, sum_singleton,
+      hc.zero, Nat.cast_ofNat, Nat.cast_one, one_mul] at h₁ h₂
+    rw [← add_assoc] at h₁ h₂
+    constructor
+    · refine h₁.trans_eq (congrArg₂ (· + ·) ?_ ?_)
+      · ring
+      · congr 1; ring
+    · refine h₂.trans_eq (congrArg₂ (· + ·) ?_ ?_)
+      · ring
+      · congr 1; ring
   obtain h4 | h4 := le_total (b 4) (c 4)
-  · simp_all
-  · simp_all
+  · simpa only [min_eq_left h4, max_eq_right h4] using hbounds.2
+  · simpa only [min_eq_right h4, max_eq_left h4] using hbounds.1
 
 lemma min_le_half_add {x y : ℝ} : min x y ≤ (x + y) / 2 := by
   linarith [min_le_left x y, min_le_right x y]

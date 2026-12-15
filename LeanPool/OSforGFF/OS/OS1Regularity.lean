@@ -3,15 +3,14 @@ Copyright (c) 2026 Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim. All r
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael R. Douglas, Sarah Hoback, Anna Mei, Ron Nissim
 -/
+module
 
-
-import LeanPool.OSforGFF.Spacetime.Basic
-import LeanPool.OSforGFF.OS.Axioms
-import LeanPool.OSforGFF.Covariance.Position
-import LeanPool.OSforGFF.Covariance.Momentum
-import LeanPool.OSforGFF.Covariance.RealForm
-import LeanPool.OSforGFF.Measure.Construct
+public import LeanPool.OSforGFF.OS.Axioms
+public import LeanPool.OSforGFF.Measure.Construct
 import LeanPool.OSforGFF.Measure.IsGaussian
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # OS1 — Regularity (Exponential Bounds)
@@ -32,6 +31,8 @@ the Bessel K₁ asymptotics: (m/4π²|x|)K₁(m|x|) is locally integrable in 4D.
 
 - `gaussianFreeField_satisfies_OS1_revised`
 -/
+
+@[expose] public section
 
 open MeasureTheory Complex BigOperators SchwartzMap Real QFT
 open scoped MeasureTheory ENNReal
@@ -90,7 +91,7 @@ theorem schwingerTwoPointFunction_eq_GFF (m : ℝ) [Fact (0 < m)] (x : SpaceTime
   -- Use schwingerTwoPointFunction_eq_kernel
   have h_cont : ContinuousOn (freeCovarianceKernel m) {y : SpaceTime | y ≠ 0} :=
     freeCovarianceKernel_continuousOn m (Fact.elim ‹Fact (0 < m)›)
-  have h_S₂ : ∀ (f g : TestFunction),
+  have h_S₂ : ∀ (f g : OSforGFF.TestFunction),
       SchwingerFunction₂ (gaussianFreeFieldFree m) f g =
       ∫ u, ∫ v, f u * freeCovarianceKernel m (u - v) * g v := by
     -- Chain: S₂(f,g) = ∫ω (ωf)(ωg) dμ = freeCovarianceFormR m f g = ∫∫ f(u) C(u,v) g(v)
@@ -227,7 +228,7 @@ lemma gff_generating_bound_by_imaginary (m : ℝ) [Fact (0 < m)] (f : TestFuncti
   set fRe := (complexTestFunctionDecompose f).1
   -- Equivalently: -Re C(f,f) ≤ Re C(toComplex fIm, toComplex fIm)
   suffices h : -(freeCovarianceℂBilinear m f f).re ≤
-               (freeCovarianceℂBilinear m (toComplex fIm) (toComplex fIm)).re by linarith
+               (freeCovarianceℂBilinear m (toComplex fIm) (toComplex fIm)).re by linarith only [h]
   -- Expand using toComplex to connect with the bilinear expansion
   let frC := toComplex fRe
   let fiC := toComplex fIm
@@ -285,7 +286,7 @@ lemma gff_generating_bound_by_imaginary (m : ℝ) [Fact (0 < m)] (f : TestFuncti
     -- so freeCovarianceℂBilinear agrees with freeCovarianceℂ
     rw [← freeCovarianceℂ_eq_bilinear_on_reals m]
     exact freeCovarianceℂ_positive m frC
-  linarith
+  linarith only [h_pos]
 
 /-
 The covariance of the imaginary part is bounded by (1/m²) times the L² norm squared.
@@ -323,14 +324,14 @@ lemma covariance_imaginary_L2_bound (m : ℝ) [Fact (0 < m)] (f : TestFunction�
     have hm2pos : 0 < m^2 := sq_pos_of_pos hmpos
     have hden : m^2 ≤ (2 * Real.pi)^2 * ‖k‖^2 + m^2 := by
       have : 0 ≤ (2 * Real.pi)^2 * ‖k‖^2 := by positivity
-      linarith
+      linarith only [this]
     -- 0 < m^2 and m^2 ≤ (2π)²‖k‖² + m^2 ⇒ 1 / ((2π)²‖k‖² + m^2) ≤ 1 / m^2
     have := one_div_le_one_div_of_le (a := m^2) (b := (2 * Real.pi)^2 * ‖k‖^2 + m^2) (by exact
       hm2pos) hden
     simpa [one_div] using this
   -- Show integrability of ‖F‖² via MemLp → Integrable (square norm)
   have hF_memLp : MemLp F 2 volume := F.memLp 2 volume
-  have hF_meas : AEStronglyMeasurable F volume := hF_memLp.1
+  have hF_meas : AEStronglyMeasurable F volume := hF_memLp.aestronglyMeasurable
   have hF_sq_int : Integrable (fun k => ‖F k‖^2) volume :=
     (memLp_two_iff_integrable_sq_norm hF_meas).1 hF_memLp
   -- The weighted integrand measurability (not strictly needed for the monotonicity helper)
@@ -388,11 +389,11 @@ lemma covariance_imaginary_L2_bound (m : ℝ) [Fact (0 < m)] (f : TestFunction�
     simpa [hL, fIm, complexTestFunctionDecompose] using hsq
   -- Show integrability of both sides to apply integral monotonicity
   have hIm_memLp : MemLp (toComplex fIm) 2 volume := (toComplex fIm).memLp 2 volume
-  have hIm_meas : AEStronglyMeasurable (toComplex fIm) volume := hIm_memLp.1
+  have hIm_meas : AEStronglyMeasurable (toComplex fIm) volume := hIm_memLp.aestronglyMeasurable
   have hIm_sq_int : Integrable (fun x => ‖(toComplex fIm) x‖^2) volume :=
     (memLp_two_iff_integrable_sq_norm hIm_meas).1 hIm_memLp
   have hf_memLp : MemLp f 2 volume := f.memLp 2 volume
-  have hf_meas : AEStronglyMeasurable f volume := hf_memLp.1
+  have hf_meas : AEStronglyMeasurable f volume := hf_memLp.aestronglyMeasurable
   have hf_sq_int : Integrable (fun x => ‖f x‖^2) volume :=
     (memLp_two_iff_integrable_sq_norm hf_meas).1 hf_memLp
   have h_imag_bound : ∫ x, ‖(toComplex fIm) x‖^2 ∂volume ≤ ∫ x, ‖f x‖^2 ∂volume := by

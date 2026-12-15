@@ -3,16 +3,21 @@ Copyright (c) 2026 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
+module
 
-import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Topology.Order.AtTopBotIxx
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Topology.Order.LowerUpperTopology
 import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.Order.LowerUpperTopology
 
 /-!
 # LeanPool.SardMoreira.MeasureBallSemicontinuous
 -/
+
+@[expose] public section
 
 open MeasureTheory Topology Filter Set Metric
 open scoped NNReal
@@ -52,7 +57,8 @@ theorem lowerSemicontinuous_measure_ball_toUpper_symm {X : Type*} [PseudoMetricS
   obtain ⟨r₂, hr₁r₂, hr₂r⟩ : ∃ r₂, r₁ < r₂ ∧ r₂ < r := exists_between hr₁
   have H : ∀ᶠ xr : X × WithUpper ℝ in 𝓝 (x, WithUpper.toUpper r),
       xr.1 ∈ ball x (r₂ - r₁) ∧ r₂ < WithUpper.toUpper.symm xr.2 :=
-    prod_mem_nhds (ball_mem_nhds _ (sub_pos.2 hr₁r₂)) (eventually_gt_nhds hr₂r)
+    prod_mem_nhds (ball_mem_nhds _ (sub_pos.2 hr₁r₂))
+      (eventually_gt_nhds (α := WithUpper ℝ) hr₂r)
   refine H.mono ?_
   simp only [Prod.forall, WithUpper.toUpper.surjective.forall, Equiv.symm_apply_apply, mem_ball]
   rintro y r' ⟨hy, hr'⟩

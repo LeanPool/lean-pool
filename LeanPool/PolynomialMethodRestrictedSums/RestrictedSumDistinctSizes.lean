@@ -3,22 +3,18 @@ Copyright (c) 2026 Nick Adfor. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nick Adfor
 -/
+module
 
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Tactic.Set
-import Mathlib.Tactic.Common
-import Aesop
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Prime.Factorial
+public import LeanPool.PolynomialMethodRestrictedSums.VandermondeCoefficientFormula
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.MvPolynomial.Degrees
 import LeanPool.PolynomialMethodRestrictedSums.ANRPolynomialMethod
-import LeanPool.PolynomialMethodRestrictedSums.VandermondeCoefficientFormula
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.RingTheory.Int.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Restricted sums of sets with distinct sizes
@@ -28,7 +24,10 @@ set of sums `a 0 + ... + a k` with `a i ∈ A i` pairwise distinct, when the
 sets `A i` have distinct sizes.
 -/
 
+@[expose] public section
+
 open MvPolynomial
+open AddMonoidAlgebra (coeff)
 
 open Finset
 
@@ -137,13 +136,14 @@ lemma vandermonde_degree_eq (k : ℕ) (p : ℕ) [Fact (Nat.Prime p)] :
         replace hcontra := congr_arg
           (MvPolynomial.eval (fun i => if i = fst then 1 else 0)) hcontra
         aesop;
-      · simp? +decide [Finset.prod_eq_zero_iff, sub_eq_zero];
+      · simp +decide only [prod_eq_zero_iff, sub_eq_zero, X_inj, Prod.exists, exists_eq_right',
+            not_exists];
         exact fun x hx => lt_irrefl x (right _ _ hx);
     convert h_total_deg
         (Finset.filter (fun ij => ij.2.val < ij.1.val)
           (Finset.univ : Finset (Fin (k + 1) × Fin (k + 1)))) _ using 1;
     · unfold vandermondePolynomial
-      simp? (config := { decide := Bool.true }) [Finset.prod_filter];
+      simp (config := { decide := Bool.true }) only [Fin.val_fin_lt, prod_filter];
       erw [Finset.prod_product];
     · rw [show
             (Finset.filter (fun ij : Fin (k + 1) × Fin (k + 1) => (ij.2 : ℕ) < ij.1) Finset.univ
@@ -178,7 +178,7 @@ lemma restricted_sum_m_bound (A : Fin (k + 1) → Finset (ZMod p))
               norm_num;
         simp_all +decide [Nat.choose];
         omega;
-      rcases p with (_ | p) <;> (try simp_all (config := { decide := Bool.true }))
+      rcases p with (_ | p) <;> simp_all (config := { decide := Bool.true })
 
 /-
 The coefficient of the monomial corresponding to c in the product of the power sum and the
@@ -189,22 +189,23 @@ lemma vandermonde_coeff_nonzero (c : Fin (k + 1) → ℕ) (m : ℕ)
     (h_distinct : ∀ i j, i < j → c i ≠ c j)
     (hm : m < p)
     (h_sum : ∑ i, c i = m + (k + 1).choose 2) :
-    MvPolynomial.coeff (toFinsupp c)
-      ((∑ i : Fin (k + 1), (X i : MvPolynomial (Fin (k + 1)) (ZMod p))) ^ m *
-       vandermondePolynomial k) ≠ 0 := by
+    coeff ((∑ i : Fin (k + 1), (X i : MvPolynomial (Fin (k + 1)) (ZMod p))) ^ m *
+       vandermondePolynomial k) (toFinsupp c) ≠ 0 := by
          -- Therefore, the coefficient in ZMod p is non-zero because none of the factors in
          -- `expectedValue c m` are divisible by `p`.
          intro h_coeff_zero_in_charP
          have h_coeff_not_zero_in_K : (expectedValue c m : ℚ) ≠ 0 := by
            norm_num [expectedValue, h_sum];
-           simp_all? +decide [Finset.prod_eq_zero_iff];
+           simp_all +decide only [ne_eq, prod_eq_zero_iff, mem_univ, true_and, not_exists,
+               Nat.cast_eq_zero];
            exact ⟨⟨Nat.factorial_ne_zero _,
                fun i j => by split_ifs <;> norm_num; exact sub_ne_zero_of_ne <|
                    mod_cast Ne.symm <| by aesop⟩, fun i => Nat.factorial_ne_zero _⟩;
          have h_coeff_not_zero_in_K :
-             (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm c) ((∑ i : Fin (k + 1),
+             (coeff ((∑ i : Fin (k + 1),
                  MvPolynomial.X i) ^ m * ∏ i : Fin (k + 1), ∏ j : Fin (k + 1),
-                     if j.val < i.val then (X i - X j) else 1 : MvPolynomial (Fin (k + 1)) (ℤ)))
+                     if j.val < i.val then (X i - X j) else 1 : MvPolynomial (Fin (k + 1)) (ℤ))
+                 (Finsupp.equivFunOnFinite.symm c))
                          = expectedValue c m := by
            have h_index : (Finsupp.equivFunOnFinite.symm c : (Fin (k + 1)) →₀ ℕ) = toFinsupp c := by
              ext i
@@ -217,12 +218,12 @@ lemma vandermonde_coeff_nonzero (c : Fin (k + 1) → ℕ) (m : ℕ)
            have h_coeff_eq : ∀ (f : MvPolynomial (Fin (k + 1)) ℤ) (
                g :
                MvPolynomial (Fin (k + 1)) ℤ),
-                   MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm c) (f * g)
-                       = MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm c)
-                           (MvPolynomial.map (algebraMap ℤ ℚ) (f * g)) := by
+                   coeff (f * g) (Finsupp.equivFunOnFinite.symm c)
+                       = coeff (MvPolynomial.map (algebraMap ℤ ℚ) (f * g))
+                           (Finsupp.equivFunOnFinite.symm c) := by
              intros f g; rw [MvPolynomial.coeff_map]; aesop;
            rw [h_coeff_eq, h_index, ← Vandermonde_coefficient_formula c m h_sum]
-           congr 1
+           congr 2
            -- Push `map` through the polynomial product.
            rw [map_mul, map_pow, map_sum, map_prod]
            refine congrArg₂ (· * ·) ?_ ?_
@@ -235,19 +236,20 @@ lemma vandermonde_coeff_nonzero (c : Fin (k + 1) → ℕ) (m : ℕ)
              rw [apply_ite (MvPolynomial.map (algebraMap ℤ ℚ))]
              simp only [Fin.val_fin_lt, map_sub, MvPolynomial.map_X, map_one]
          have h_coeff_not_zero_in_K' : (algebraMap ℤ (ZMod p)) (
-             MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm c) (
+             coeff (
              (∑ i : Fin (k + 1), MvPolynomial.X i) ^ m * ∏ i : Fin (k + 1), ∏ j : Fin (k + 1),
-             if j.val < i.val then (X i - X j) else 1 : MvPolynomial (Fin (k + 1)) (ℤ))) = 0 := by
+             if j.val < i.val then (X i - X j) else 1 : MvPolynomial (Fin (k + 1)) (ℤ))
+             (Finsupp.equivFunOnFinite.symm c)) = 0 := by
            convert h_coeff_zero_in_charP using 1;
            unfold vandermondePolynomial;
            -- By definition of polynomial multiplication and the fact that the coefficients are
            -- integers, the coefficient of the polynomial in ZMod p is the same as the coefficient
            -- of the polynomial in ℤ.
            have h_coeff_eq : ∀ (P : MvPolynomial (Fin (k + 1)) ℤ),
-               MvPolynomial.coeff (toFinsupp c) (
-                   MvPolynomial.map (algebraMap ℤ (ZMod p)) P)
+               coeff (
+                   MvPolynomial.map (algebraMap ℤ (ZMod p)) P) (toFinsupp c)
                        = (algebraMap ℤ (ZMod p))
-                           (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm c) P) := by
+                           (coeff P (Finsupp.equivFunOnFinite.symm c)) := by
              intro P; erw [MvPolynomial.coeff_map]
              simp_all only [ne_eq, Fin.val_fin_lt, algebraMap_int_eq, eq_intCast];
              congr! 2;
@@ -257,11 +259,15 @@ lemma vandermonde_coeff_nonzero (c : Fin (k + 1) → ℕ) (m : ℕ)
            exact Or.inl
              (Finset.prod_congr rfl fun i hi =>
                Finset.prod_congr rfl fun j hj => by split_ifs <;> simp +decide [*]);
-         simp_all? +decide [ZMod.intCast_zmod_eq_zero_iff_dvd];
+         simp_all +decide only [ne_eq, Fin.val_fin_lt, algebraMap_int_eq, eq_intCast,
+             ZMod.intCast_zmod_eq_zero_iff_dvd];
          obtain ⟨a, ha⟩ := h_coeff_not_zero_in_K';
-         simp_all? +decide [expectedValue];
+         simp_all +decide only [expectedValue, Fin.val_fin_lt, div_eq_zero_iff, mul_eq_zero,
+             Nat.cast_eq_zero, not_or, Int.cast_mul, Int.cast_natCast];
          rw [eq_div_iff] at h_coeff_not_zero_in_K <;> norm_cast at *
-             <;> simp_all? +decide [Finset.prod_eq_zero_iff, Nat.factorial_ne_zero];
+             <;> simp_all +decide only [Nat.factorial_ne_zero, not_false_eq_true, prod_eq_zero_iff,
+                 mem_univ, true_and, not_exists, and_false, exists_const, and_true, Nat.cast_prod,
+                 Int.cast_mul, Int.cast_natCast];
          -- Since $p$ is prime and $p \mid m! \prod_{i>j} (c_i - c_j)$, it must divide one of the
          -- factors.
          have h_div :
@@ -270,7 +276,7 @@ lemma vandermonde_coeff_nonzero (c : Fin (k + 1) → ℕ) (m : ℕ)
            have h_div : (p : ℤ) ∣ (m.factorial : ℤ) *
                (∏ i : Fin (k + 1), ∏ j : Fin (k + 1),
                    if j.val < i.val then (c i - c j : ℤ) else 1) := by
-             simp_all? +decide [Int.subNatNat_eq_coe];
+             simp_all +decide only [Int.subNatNat_eq_coe, Fin.val_fin_lt];
              exact h_coeff_not_zero_in_K ▸ dvd_mul_of_dvd_left (dvd_mul_right _ _) _;
            exact Or.resolve_left (Int.Prime.dvd_mul' (Fact.out : Nat.Prime p) h_div) (
                by norm_cast; exact mt (Nat.Prime.dvd_factorial (Fact.out : Nat.Prime p) |>.1) (
@@ -281,8 +287,9 @@ lemma vandermonde_coeff_nonzero (c : Fin (k + 1) → ℕ) (m : ℕ)
              i > j ∧ (p : ℤ) ∣ (c i - c j : ℤ) := by
            have :=
                Fact.mk (Fact.out : Nat.Prime p);
-                   simp_all? +decide
-                       [← ZMod.intCast_zmod_eq_zero_iff_dvd, Finset.prod_eq_zero_iff];
+                   simp_all +decide only [Fin.val_fin_lt, ← ZMod.intCast_zmod_eq_zero_iff_dvd,
+                       Int.cast_prod, Int.cast_ite, Int.cast_sub, Int.cast_natCast, Int.cast_one,
+                       prod_eq_zero_iff, mem_univ, true_and, gt_iff_lt];
            obtain ⟨i, j, h⟩ := h_div; use i, j; aesop;
          exact h_distinct _ _ hij (by
            obtain ⟨x, hx⟩ := h_div_factor
@@ -303,9 +310,9 @@ theorem restricted_sum_distinct_sizes (A : Fin (k + 1) → Finset (ZMod p))
       -- \text{vandermonde}$ is non-zero modulo $p$.
       have hm_lt_p : m < p := restricted_sum_m_bound A h_nonempty h_sum_bound
       have h_coeff_nonzero :
-          (MvPolynomial.coeff (toFinsupp c) ((∑ i,
+          (coeff ((∑ i,
               (X i : MvPolynomial (Fin (k + 1)) (ZMod p))) ^ m *
-            vandermondePolynomial k)) ≠ 0 := by
+            vandermondePolynomial k) (toFinsupp c)) ≠ 0 := by
         -- Since $|A_i|$ are distinct, $c_i$ are distinct.
         have hc_distinct : ∀ i j, i < j → c i ≠ c j :=
           fun i j hij => fun h => h_sizes_distinct i j hij <|
@@ -361,7 +368,8 @@ theorem restricted_sum_distinct_sizes (A : Fin (k + 1) → Finset (ZMod p))
               exact lt_of_le_of_lt a (hσ _ _ (Fin.castSucc_lt_succ));
           have hc_ge_id_sum : ∑ i, c (σ i) ≥ ∑ i ∈ Finset.range (k + 1), i := by
             simpa only [Finset.sum_range] using Finset.sum_le_sum fun i _ => hc_ge_id i;
-          simp_all? +decide [Finset.sum_range_id, Equiv.sum_comp σ fun i => c i];
+          simp_all +decide only [ne_eq, ge_iff_le, Equiv.sum_comp σ fun i => c i, sum_range_id,
+              add_tsub_cancel_right];
           rwa [Nat.choose_two_right];
       -- Apply Theorem 2.1 with this h, the sets A_i, and parameters c_i, m. The theorem gives |S| ≥
       -- m + 1.
@@ -369,7 +377,7 @@ theorem restricted_sum_distinct_sizes (A : Fin (k + 1) → Finset (ZMod p))
         let S := (Fintype.piFinset A).filter (fun f => h.eval f ≠ 0) |>.image (fun f => ∑ i, f i);
         S.card ≥ m + 1 := by
           convert ANR_polynomial_method (vandermondePolynomial k) A c _ _ _ using 1;
-          any_goals exact m;
+          on_goal 3 => exact m;
           · refine Iff.intro (fun h_card_ge h_coeff => ⟨h_card_ge, ?_⟩) (fun a => ?_)
             · exact restricted_sum_m_bound A h_nonempty h_sum_bound
             · convert a _ |>.1;
@@ -472,10 +480,13 @@ theorem restricted_sum_distinct_sizes (A : Fin (k + 1) → Finset (ZMod p))
               simp [hij, heq]
           · rintro ⟨a, ⟨ha₁, ha₂⟩, rfl⟩
             use a
-            simp_all? +decide [Finset.prod_eq_zero_iff]
+            simp_all +decide only [ne_eq, ge_iff_le, Order.add_one_le_iff, Fin.val_fin_lt, map_prod,
+                prod_eq_zero_iff, mem_univ, true_and, not_exists, mem_filter, Fintype.mem_piFinset,
+                implies_true, and_true]
             intro i j
             split_ifs <;>
-              simp_all? (config := { decide := Bool.true }) [sub_eq_iff_eq_add]
+              simp_all (config := { decide := Bool.true }) only [map_sub, eval_X, sub_eq_iff_eq_add,
+                  zero_add, not_lt, map_one, one_ne_zero, not_false_eq_true]
             exact Ne.symm (ha₂ _ _ ‹_›)
       simp_all only [ne_eq, ge_iff_le, Order.add_one_le_iff, gt_iff_lt, m, c]
       -- After `aesop`, the goal is

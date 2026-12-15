@@ -3,19 +3,20 @@ Copyright (c) 2026 Evan Chen, Kenny Lau, Seewoo Lee, Ken Ono, Jujian Zhang. All 
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evan Chen, Kenny Lau, Seewoo Lee, Ken Ono, Jujian Zhang
 -/
+module
 
-import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Data.PNat.Prime
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Data.Int.CardIntervalMod
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.Data.PNat.Prime
-import Mathlib.Data.Rat.Star
 import Mathlib.NumberTheory.SumPrimeReciprocals
 
 /-! ## Counting functions for joint conditions -/
+
+@[expose] public section
 
 namespace LeanPool.DeadEnds
 
@@ -302,7 +303,7 @@ lemma multipliable_compl_of_multipliable (b : ℕ) (hb : 2 ≤ b) (T : Finset �
   have h_full_sum := sum_localDensityFactor_deviation_summable b hb T hT
   have h_compl_sum : Summable ((fun p : Nat.Primes => |localDensityFactor (p : ℕ) b T -
       1|) ∘ Subtype.val (p := (· ∉ S))) :=
-    h_full_sum.subtype {p | p ∉ S}
+    h_full_sum.subtype (· ∉ S)
   exact multipliable_of_deviation_summable_subtype b hb T hT {p | p ∉ S} h_compl_sum
 
 lemma tprod_compl_le_one (b : ℕ) (_hb : 2 ≤ b) (T : Finset ℕ) (_hT : T ⊆ Finset.range b)
@@ -311,7 +312,7 @@ lemma tprod_compl_le_one (b : ℕ) (_hb : 2 ≤ b) (T : Finset ℕ) (_hT : T ⊆
   apply tprod_le_of_prod_le'
   · exact le_refl 1
   · intro s
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro i _
       exact localDensityFactor_nonneg (i : ℕ) b T
     · intro i _

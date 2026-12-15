@@ -3,12 +3,14 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import LeanPool.Erdos97ConvexOctagon.CoverageCertificateConflictCoverSoundness
-import LeanPool.Erdos97ConvexOctagon.CoverageCertificateDenseSummaryValidity
-import LeanPool.Erdos97ConvexOctagon.CoverageCertificateSemanticSoundness
+public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateSemanticSoundness
+public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateSupportSoundness
 
 /-! # Soundness of flat postorder coverage-certificate nodes -/
+
+@[expose] public section
 
 namespace Erdos97Octagon.RawIncidence.StaticDirectCoverage
 
@@ -196,7 +198,7 @@ theorem BranchClaims.node_impossible
           (claims.nodeAt identifier).pairTwice).Exact assignments → False := by
   intro identifier
   induction identifier using Nat.strong_induction_on with
-  | h identifier hinduction =>
+  | ind identifier hinduction =>
       intro hidentifier assignments hcentres hassignments hcode hpair
       let claim := claims.nodeAt identifier
       let centre := searchCentres.getD claim.depth 0

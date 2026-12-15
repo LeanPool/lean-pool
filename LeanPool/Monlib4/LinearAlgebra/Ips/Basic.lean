@@ -3,6 +3,9 @@ Copyright (c) 2026 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import LeanPool.Monlib4.LinearAlgebra.Ips.Symm
 import LeanPool.Monlib4.Preq.RCLikeLe
 
@@ -13,6 +16,8 @@ import LeanPool.Monlib4.Preq.RCLikeLe
 This files provides some useful and obvious results for linear maps and continuous linear maps.
 
 -/
+
+@[expose] public section
 
 theorem _root_.ext_inner_left_iff {𝕜 E : Type _} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (x y : E) :
@@ -118,7 +123,7 @@ theorem LinearMap.adjoint_smul {K E₁ E₂ : Type _} [RCLike K] [NormedAddCommG
     adjoint (a • φ) = starRingEnd K a • adjoint φ := by
   have :=
     @ContinuousLinearMap.adjoint_smul K E₁ E₂ _ _ _ _ _
-      (FiniteDimensional.complete K E₁) (FiniteDimensional.complete K E₂)
+      (FiniteDimensional.completeSpace K E₁) (FiniteDimensional.completeSpace K E₂)
       (toContinuousLinearMap φ) a
   simp_rw [← LinearMap.adjoint_toContinuousLinearMap] at this
   rw [LinearMap.adjoint_eq_toCLM_adjoint, _root_.map_smul, this]

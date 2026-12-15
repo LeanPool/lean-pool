@@ -3,16 +3,12 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Tactic.NormNum.Irrational
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Geometric four-colorings of the Moser lattice
@@ -24,6 +20,8 @@ the paper, and proves that each is proper and geometric on the whole lattice.
 
 The uniqueness assertion in Theorem 3.2 is not formalized here.
 -/
+
+@[expose] public section
 
 namespace LeanPool.MoserLatticeColorings
 
@@ -339,7 +337,7 @@ lemma colorTwo_ne_of_dist_eq_one {p q : Coeff} (h : dist p.toR2 q.toR2 = 1) :
     linarith
   have hcoeff := unit_norm_coefficients (p := p.sub q) (by
     convert hunit using 1
-    all_goals ring)
+    ring)
   rw [hcoeff.1, hcoeff.2] at hdiv
   norm_num at hdiv
 
@@ -367,7 +365,7 @@ lemma color_ne_of_dist_eq_one {p q : Coeff} (h : dist p.toR2 q.toR2 = 1) :
     linarith
   have hcoeff := unit_norm_coefficients (p := p.sub q) (by
     convert hunit using 1
-    all_goals ring)
+    ring)
   rw [hcoeff.1, hcoeff.2] at hdiv
   norm_num at hdiv
 

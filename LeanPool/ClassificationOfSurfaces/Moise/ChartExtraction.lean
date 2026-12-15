@@ -3,8 +3,12 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
+module
+
+public import LeanPool.ClassificationOfSurfaces.Moise.PlaneComplex
+public import Mathlib.Geometry.Manifold.Instances.Real
 import LeanPool.ClassificationOfSurfaces.Moise.BoundaryInvariant
+import LeanPool.ClassificationOfSurfaces.Moise.Brouwer
 
 /-!
 # Extraction of Moise charts from the mathlib atlas
@@ -23,6 +27,8 @@ half-ball lies in the chart image, giving a half-disk chart).  C0 invariance of 
 boundary-faithfulness: manifold-boundary points in the chart land on the frontier of the extended
 target, hence on the model edge line.
 -/
+
+@[expose] public section
 
 open scoped Manifold
 open Topology
@@ -81,7 +87,8 @@ theorem recenter_mem_closedBall_iff (hε : 0 < ε) {v : Plane} :
 theorem recenter_coordZero (hε : ε ≠ 0) (v : Plane) :
     recenter p ε hε v 0 = ε⁻¹ * (v 0 - p 0) := by
   rw [recenter_apply, sub_eq_add_neg]
-  simp
+  simp only [Fin.isValue, smul_add, smul_neg, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    PiLp.neg_apply]
   ring
 
 /-- When the center sits on the edge line, recentering preserves the half-plane condition. -/
@@ -127,13 +134,13 @@ inductive ChartKind where
 deriving DecidableEq, Repr
 
 /-- The model region of a chart kind: the open unit disk, or its closed-right half. -/
-def ChartKind.modelRegion : ChartKind → Set Plane
+noncomputable def ChartKind.modelRegion : ChartKind → Set Plane
   | .disk => Metric.ball 0 1
   | .halfDisk => {x ∈ Metric.ball 0 1 | 0 ≤ x 0}
 
 /-- The model core of a chart kind: the closed disk of radius one half, or its right half.  Cores
 are compact and their union over a chart cover is what the Radó induction absorbs. -/
-def ChartKind.modelCore : ChartKind → Set Plane
+noncomputable def ChartKind.modelCore : ChartKind → Set Plane
   | .disk => Metric.closedBall 0 (1 / 2)
   | .halfDisk => {x ∈ Metric.closedBall 0 (1 / 2) | 0 ≤ x 0}
 
@@ -385,7 +392,8 @@ theorem mem_core_iff {s : S} :
     s ∈ c.core ↔ ∃ hs : s ∈ c.domain, ((c.chart ⟨s, hs⟩ : Plane) ∈ c.kind.modelCore) := by
   constructor
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨y.2, by simpa using hy⟩
+    exact ⟨y.2, by simpa only [Subtype.coe_eta, Set.preimage_ofPred_eq,
+      Set.mem_ofPred_eq] using hy⟩
   · rintro ⟨hs, h⟩
     exact ⟨⟨s, hs⟩, h, rfl⟩
 

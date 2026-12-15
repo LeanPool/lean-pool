@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Explicit type Aₙ and BCₙ root pairings
+  description: Constructs the type Aₙ and BCₙ root pairings explicitly over ℤ — from
+    signed intervals on Fin n and from the reflective vectors of the standard dot
+    product — proves the pairing and reflection identities exhibiting them as Mathlib
+    `RootPairing`s, and identifies the BCₙ roots with the classical set {±eᵢ, ±2eᵢ,
+    ±eᵢ ± eⱼ}.
+  authors:
+  - Antoine de Saint Germain
+  - Ambrose Tang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 17B22
+  - 20F55
+sources:
+- title: Introduction to Lie Algebras and Representation Theory
+  id: https://doi.org/10.1007/978-1-4612-6398-2
+  relationship: formalizes
+  authors:
+  - James E. Humphreys
+related_formalizations:
+- name: Antoine-dSG/root_system
+  id: https://github.com/Antoine-dSG/root_system
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: An.rootPairing
+  - declaration: BCn.rootPairing
+  - declaration: BCn.isReflective_iff_isClassicalRoot
+  - declaration: BCn.range_rootPairing_root
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

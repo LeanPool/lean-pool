@@ -7,10 +7,7 @@ Authors: Chris Birkbeck
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.NumberTheory.ModularForms.QExpansion
-public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.Tactic.Cases
 
 /-! # QExpansionLems -/
 
@@ -58,7 +55,7 @@ theorem modform_tendto_ndhs_zero {k : ℤ} (n : ℕ) [ModularFormClass F Γ(n) k
   · apply Metric.ball_mem_nhds
     exact Real.zero_lt_one
   intro y hy hy0
-  apply Function.Periodic.cuspFunction_eq_of_nonzero
+  apply Function.Periodic.cuspFunction_eq_of_ne_zero
   simpa only [ne_eq, mem_compl_iff, mem_singleton_iff] using hy0
 
 theorem derivWithin_mul2 (f g : ℂ → ℂ) (s : Set ℂ) (hf : DifferentiableOn ℂ f s)
@@ -116,16 +113,14 @@ lemma iteratedDeriv_eq_iteratedDerivWithin (n : ℕ) (f : ℂ → ℂ) (s : Set 
   rw [← iteratedDerivWithin_univ]
   simp_rw [iteratedDerivWithin]
   rw [iteratedFDerivWithin_congr_set]
-  apply EventuallyEq.symm
-  rw [eventuallyEq_univ]
-  exact IsOpen.mem_nhds hs hz
+  exact (eventuallyEqSet_univ.2 (IsOpen.mem_nhds hs hz)).symm
 
 lemma qExpansion_mul_coeff (a b : ℤ) (f : ModularForm Γ(n) a) (g : ModularForm Γ(n) b)
     [hn : NeZero n] : qExpansion n (f.mul g) = qExpansion n f * qExpansion n g := by
   simpa using
     (ModularForm.qExpansion_mul (Γ := Γ(n)) (h := n)
       (hh := by exact Nat.cast_pos.mpr (Nat.pos_of_neZero n))
-      (hΓ := by simp) f g)
+      (hΓ := by simp only [CongruenceSubgroup.strictPeriods_Gamma, AddSubgroup.mem_zmultiples]) f g)
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -141,7 +136,8 @@ lemma IteratedDeriv_smul (a : ℂ) (f : ℂ → ℂ) (m : ℕ) :
 lemma qExpansion_smul2 (a : ℂ) (f : ModularForm Γ(n) k) [NeZero n] :
     (a • qExpansion n f) = (qExpansion n (a • f)) :=
   (ModularForm.qExpansion_smul (Γ := Γ(n)) (h := n)
-      (hh := Nat.cast_pos.mpr (Nat.pos_of_neZero n)) (hΓ := by simp) a f).symm
+      (hh := Nat.cast_pos.mpr (Nat.pos_of_neZero n)) (hΓ := by simp only [
+        CongruenceSubgroup.strictPeriods_Gamma, AddSubgroup.mem_zmultiples]) a f).symm
 
 instance instFunLikeUpperHalfPlaneFun :
     FunLike (ℍ → ℂ) ℍ ℂ := { coe := fun ⦃a₁⦄ ↦ a₁, coe_injective := fun ⦃_ _⦄ a ↦ a}
@@ -156,7 +152,7 @@ lemma cuspFunction_congr_funLike
 
 lemma qExpansion_ext2 {α β : Type*} [FunLike α ℍ ℂ] [FunLike β ℍ ℂ] (f : α) (g : β) (h : ⇑f = ⇑g) :
     qExpansion 1 f = qExpansion 1 g := by
-  ext m; simp [qExpansion_coeff, congrArg (cuspFunction 1) h]
+  ext m; simp only [qExpansion_coeff, congrArg (cuspFunction 1) h]
 
 --generalize this away from ℂ
 lemma IteratedDeriv_zero_fun (n : ℕ) (z : ℂ) : iteratedDeriv n (fun _ : ℂ => (0 : ℂ)) z = 0 := by
@@ -171,9 +167,11 @@ lemma qExpansion_pow (f : ModularForm Γ(1) k) (n : ℕ) :
   qExpansion 1 ((((DirectSum.of (ModularForm Γ(1)) k ) f) ^ n) (n * k)) = (qExpansion 1 f) ^ n := by
   exact_mod_cast
     (qExpansion_of_pow (Γ := Γ(1)) (h := (1 : ℕ))
-      (hh := by positivity) (hΓ := by simp) (f := f) (n := n))
+      (hh := by positivity) (hΓ := by simp only [CongruenceSubgroup.strictPeriods_Gamma,
+        Nat.cast_one, AddSubgroup.mem_zmultiples]) (f := f) (n := n))
 
 lemma qExpansion_injective [hn : NeZero n] (f : ModularForm Γ(n) k) :
     qExpansion n f = 0 ↔ f = 0 :=
   ModularForm.qExpansion_eq_zero_iff (Γ := Γ(n)) (h := n)
-    (Nat.cast_pos.mpr (Nat.pos_of_neZero n)) (by simp) f
+    (Nat.cast_pos.mpr (Nat.pos_of_neZero n)) (by simp only [CongruenceSubgroup.strictPeriods_Gamma,
+      AddSubgroup.mem_zmultiples]) f

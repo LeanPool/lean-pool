@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Dehn invariant and Hilbert's third problem
+  description: In real three-space, the set-defined Dehn invariant of a convex polytope
+    is additive over finite convex dissections with pairwise disjoint interiors. For
+    scissors-congruent polyhedral sets, the sums over such dissections agree. The
+    development constructs tetrahedra with a common base, equal altitudes, and equal
+    volumes that fail both scissors congruence and equicomplementability.
+  authors:
+  - DICTO
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52B45
+  - 51M20
+sources:
+- title: 'The Dehn Canon: Hilbert''s Third Problem, Machine-Checked'
+  id: https://doi.org/10.5281/zenodo.24383552
+  relationship: formalizes
+related_formalizations:
+- name: DICTOR-Master/dehn-canon-lean
+  id: https://github.com/DICTOR-Master/dehn-canon-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: a744cce870f47a9433148b01e8cc3c927ff7fceb.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DehnCanon.Library.dehnSet_eq_edge_sum
+  - declaration: DehnCanon.Library.dehnSet_eq_of_scissorsCongruent
+  - declaration: DehnCanon.Library.dehnSum_eq_of_scissors
+  - declaration: DehnCanon.Library.similarTetra_not_scissorsCongruent_similarCube
+  - declaration: DehnCanon.Library.hilbert_third_problem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

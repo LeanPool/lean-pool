@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Forbidden differences, intersectivity, and clique certificates
+  description: Develops Ruzsa's intersectivity measure, including convergence of finite
+    extremal densities and realization as the upper natural density of a set of positive
+    integers. It proves exact formulas for the prime and square-plus-one difference
+    sets and uses verified maximum-clique certificates for exact finite counts involving
+    shifted primes and squares.
+  authors:
+  - Google DeepMind
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B30
+  - 05C69
+  - 68W30
+sources:
+- title: Notes and computations on forbidden differences
+  relationship: formalizes
+  id: https://arxiv.org/abs/2508.03650v1
+  authors:
+  - Christian Dean
+  - Haley Havard
+  - Elizabeth Hawkins
+  - Patch Heard
+  - Andrew Lott
+  - Alex Rice
+related_formalizations:
+- name: google-deepmind/formal-papers-2025
+  id: https://github.com/google-deepmind/formal-papers-2025
+  relationship: adapts
+  note: 'Source revision recorded on import: 6ef2753ce1aa0af97ab518e696ca3cd9f6a75421.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ForbiddenDifferences.tendsto_forbidDiffMax_div
+  - declaration: ForbiddenDifferences.exists_natDiffFree_upperNaturalDensity_eq
+  - declaration: ForbiddenDifferences.exists_locallyIntersective_not_intersective
+  - declaration: ForbiddenDifferences.forbidDiffMax_primeSet
+  - declaration: ForbiddenDifferences.forbidDiffMax_posSquareSet_add_one
+  - declaration: ForbiddenDifferences.intersectivityMeasure_posSquareSet_add_two_le
+  - declaration: ForbiddenDifferences.forbidDiffMax_primeSubOne_eq_table2PrimeSubOneValue
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

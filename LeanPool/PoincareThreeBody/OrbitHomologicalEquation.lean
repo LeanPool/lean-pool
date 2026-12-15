@@ -3,10 +3,15 @@ Copyright (c) 2026 Gershon Bialer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gershon Bialer
 -/
+module
 
+public import LeanPool.PoincareThreeBody.KeplerPhaseOrbit
+public import LeanPool.PoincareThreeBody.MixedPartials
+import LeanPool.PoincareThreeBody.Analytic
 import LeanPool.PoincareThreeBody.Averaging
 import LeanPool.PoincareThreeBody.HamiltonianMixedPartials
 import LeanPool.PoincareThreeBody.KeplerHamiltonian
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 /-!
 # The first homological equation on a resonant Kepler orbit
@@ -15,6 +20,8 @@ This file restricts the homological equation forced by the exact challenge hypot
 periodic Kepler flow.  Its first term becomes a time derivative, so its integral over one resonant
 period vanishes.
 -/
+
+@[expose] public section
 
 namespace LeanPool.PoincareThreeBody
 
@@ -53,10 +60,8 @@ theorem continuousAt_poissonBracket_comp
   have hdg2 := continuousAt_clm_apply.mp hdg (coordinateVector 2)
   have hdg3 := continuousAt_clm_apply.mp hdg (coordinateVector 3)
   unfold poissonBracket
-  convert ((hdf0.mul hdg2).sub (hdf2.mul hdg0)).add
-      ((hdf1.mul hdg3).sub (hdf3.mul hdg1)) using 1
-  funext argument
-  rfl
+  exact ((hdf0.mul hdg2).sub (hdf2.mul hdg0)).add
+    ((hdf1.mul hdg3).sub (hdf3.mul hdg1))
 
 /-- The exact challenge hypotheses imply the explicit first homological equation at every point
 of an interior resonant Kepler ellipse. -/

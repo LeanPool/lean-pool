@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A power lower bound for the Hilbert numbers of planar polynomial vector fields
+  description: 'For every integer degree budget at least 343, a real planar polynomial
+    vector field of that degree or less has at least a constant times the degree raised
+    to 2.221004 in distinct hyperbolic limit cycles. The construction starts from
+    an exact integer certificate for 367 simple roots of an exponential template,
+    amplifies the count by iteration, and realizes the resulting return maps by polynomial
+    vector fields.
+
+    '
+  authors:
+  - Jihao Liu
+  - Chaoyang Qin
+  - Xiaoming Sun
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 34C07
+  - 34C05
+  - 37C27
+sources:
+- title: A power lower bound for the Hilbert numbers of planar polynomial vector fields
+  id: https://arxiv.org/abs/2611.37789
+  relationship: formalizes
+related_formalizations:
+- name: AscendFoam/hilbert16-power-lower-bound-lean
+  id: https://github.com/AscendFoam/hilbert16-power-lower-bound-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 45c42d03ac134216ecc9f448831e73edfd129331.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: hilbert16_power_lower_bound
+  - declaration: Hilbert16.Paper.finite_witnesses
+  - declaration: Hilbert16.root_certification
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

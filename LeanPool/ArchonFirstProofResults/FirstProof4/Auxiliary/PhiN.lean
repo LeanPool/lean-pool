@@ -3,8 +3,13 @@ Copyright (c) 2026 FrenzyMath. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: FrenzyMath
 -/
-import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.Defs
-import Mathlib.LinearAlgebra.Lagrange
+module
+
+public import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.Defs
+public import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # PhiN, Critical Values, and Partial Fractions
@@ -28,6 +33,8 @@ and cross-term vanishing.
 - `partial_fraction_sum_leadingCoeff`: Partial fraction sum equals leading coeff
 - `cross_term_vanishing`: Cross terms vanish in the PhiN expansion
 -/
+
+@[expose] public section
 
 open Polynomial BigOperators Nat
 
@@ -63,7 +70,8 @@ def criticalValue (p : ℝ[X]) (n : ℕ) (ν : ℝ) : ℝ :=
 /-- Coefficient extraction for rPoly. -/
 lemma coeff_rPoly (p : ℝ[X]) (n j : ℕ) :
     (rPoly n p).coeff j = (1 / (n : ℝ)) * ((↑j + 1) : ℝ) * p.coeff (j + 1) := by
-  simp only [rPoly, Polynomial.coeff_smul, smul_eq_mul, Polynomial.coeff_derivative]; ring
+  simp only [rPoly, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
+    Polynomial.coeff_derivative]; ring
 
 /-- Factorial successor relation over ℝ: m! = m * (m-1)! for m ≥ 1. -/
 lemma factorial_pred_mul_real (m : ℕ) (hm : 1 ≤ m) :

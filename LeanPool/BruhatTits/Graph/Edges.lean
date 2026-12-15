@@ -3,10 +3,17 @@ Copyright (c) 2026 Judith Ludwig, Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Judith Ludwig, Christian Merten
 -/
-import LeanPool.BruhatTits.Graph.Vertices
+module
+
+
+public import LeanPool.BruhatTits.Graph.Vertices
+public import LeanPool.BruhatTits.Lattice.Transvect
 import LeanPool.BruhatTits.Lattice.Quotient
 import LeanPool.BruhatTits.Utils.GLSubmoduleAction
 import LeanPool.BruhatTits.Utils.List
+import LeanPool.BruhatTits.Utils.ValuationRings
+import all Batteries.Data.List.Basic
+import Mathlib.Data.List.Enum
 
 /-!
 # The edges of the Bruhat-Tits graph
@@ -36,6 +43,8 @@ sense of `inv`, is one.
   chain by the action of `GL₂(K)`.
 
 -/
+
+@[expose] public section
 
 open Module
 
@@ -275,8 +284,7 @@ lemma smul_isSimilar_iff (g : GL (Fin 2) K) (M L : Lattice R) :
     apply Lattice.ext
     change a • M.M = L.M
     rw [Units.smul_def] at ha ⊢
-    rw [scalar_smul_GL_smul, smul_eq_iff] at ha
-    assumption
+    rwa [scalar_smul_GL_smul, smul_eq_iff] at ha
   · intro ⟨a, ha⟩
     use a
     apply Lattice.ext

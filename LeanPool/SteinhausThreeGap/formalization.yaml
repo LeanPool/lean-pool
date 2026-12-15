@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Three-Gap (Steinhaus) Theorem
+  description: 'Formalizes the three-gap (Steinhaus, three-distance) theorem: for
+    every real `a` and every `N`, the `N`-point orbit `{i·a mod 1 : i < N}` partitions
+    `[0,1)` into gaps taking at most three distinct lengths, and when exactly three
+    occur the largest is the sum of the other two. The proof works in `[0,1)` via
+    `Int.fract` (not `AddCircle`) through the two first-return times `η⁺` and `η⁻`,
+    and is uniform in the rotation number, covering rational and irrational `a` with
+    no case split.'
+  authors:
+  - Dirk Kunert
+  license: MIT
+classification:
+  msc2020:
+  - 11K06
+sources:
+- title: The Three Gap Theorem (Steinhaus Conjecture)
+  id: https://doi.org/10.1017/S1446788700031062
+  relationship: formalizes
+  authors:
+  - Tony van Ravenstein
+related_formalizations:
+- name: dkunert/three-gap-theorem-lean
+  id: https://github.com/dkunert/three-gap-theorem-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SteinhausThreeGap.three_gap_card_le_three
+  - declaration: SteinhausThreeGap.three_gap_lengths_eq
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

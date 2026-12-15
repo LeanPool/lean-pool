@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Endpoint estimates for Stein's purely quadratic Carleson operator
+  description: 'A Lean 4 formalization of four principal endpoint assertions from
+    Fragkos, Krause, and Lacey''s Endpoint Estimates for Stein''s Purely Quadratic
+    Carleson Operator: two failures of modular estimates below t log₂ t, a full-modulation
+    L log L endpoint estimate, and a lacunary L (log₂ L)² log₄ L endpoint estimate.'
+  authors:
+  - Anastasios Fragkos
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42B20
+sources:
+- title: Endpoint estimates for Stein's purely quadratic Carleson operator
+  id: https://github.com/anastasiosfragkosmath/quadratic-carleson-palomar-submission
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: anastasiosfragkosmath/quadratic-carleson-palomar-submission
+  id: https://github.com/anastasiosfragkosmath/quadratic-carleson-palomar-submission
+  relationship: adapts
+  note: 'Source revision recorded on import: 3d3cf4316acac4c23140059a78fb570b1440394b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QuadraticCarleson.StatementSurface.PaperTheorems.full_LlogL_endpoint
+  - declaration: QuadraticCarleson.StatementSurface.PaperTheorems.lacunary_sub_log2_modular_failure
+  - declaration: QuadraticCarleson.StatementSurface.PaperTheorems.full_sub_log2_modular_failure
+  - declaration: QuadraticCarleson.StatementSurface.PaperTheorems.lacunary_log2_squared_log4_endpoint
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

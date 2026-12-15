@@ -3,14 +3,22 @@ Copyright (c) 2026 Vincent Beffara. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vincent Beffara
 -/
-import LeanPool.RiemannMappingTheorem.Spaces
+module
+
+public import LeanPool.RiemannMappingTheorem.Spaces
+public import LeanPool.RiemannMappingTheorem.HasSqrt
+import LeanPool.RiemannMappingTheorem.DerivInj
 import LeanPool.RiemannMappingTheorem.Etape2
-import LeanPool.RiemannMappingTheorem.HasSqrt
+import LeanPool.RiemannMappingTheorem.Hurwitz
 import LeanPool.RiemannMappingTheorem.Montel
+import Mathlib.Analysis.Complex.OpenMapping
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # LeanPool.RiemannMappingTheorem.Main
 -/
+
+@[expose] public section
 
 open UniformConvergence Topology Filter Set Metric Function
 
@@ -65,7 +73,7 @@ theorem main [good_domain U] : ∃ f ∈ 𝓘 U, f '' U = ball (0 : ℂ) 1 := by
     specialize hfg (𝓘_subset_𝓙 hg)
     have := norm_pos_iff.1
       ((norm_pos_iff.2 (deriv_ne_zero_of_inj hU hg.1.1 hg.2 hz₀)).trans_le hfg)
-    contrapose! this
+    contrapose this
     obtain ⟨w, hw : EqOn f (fun _ => w) U⟩ := this
     simpa only [deriv_const'] using (hw.eventuallyEq_of_mem (hU.mem_nhds hz₀)).deriv_eq
   have h5 : f ∈ 𝓘 U := ⟨hf.1, hf.2.resolve_right h7⟩

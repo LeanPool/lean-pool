@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quantum Zeno dynamics for bounded generators
+  description: Repeated compression of small exponential steps converges in a complete
+    normed algebra for any idempotent. Contractive idempotents admit an explicit inverse-step-count
+    error bound. The product formula gives bounded operator dynamics on nonzero complex
+    Hilbert spaces and finite-dimensional pure- and mixed-state survival limits at
+    fixed total time.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P15
+  - 47D06
+  - 46H30
+sources:
+- title: 'Quantum Zeno dynamics: mathematical and physical aspects'
+  id: https://doi.org/10.1088/1751-8113/41/49/493001
+  relationship: formalizes
+related_formalizations:
+- name: zblore/zeno-lean
+  id: https://github.com/zblore/zeno-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 4f322e63688fef0597a8f5c0e4cb7118b093e704.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Zeno.zeno_limit
+  - declaration: Zeno.norm_zeno_operator_sub_le
+  - declaration: Zeno.tendsto_zeno_operator
+  - declaration: Zeno.quantum_zeno
+  - declaration: Zeno.tendsto_survival_density
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

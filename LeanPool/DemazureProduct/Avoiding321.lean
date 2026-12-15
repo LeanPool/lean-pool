@@ -3,8 +3,17 @@ Copyright (c) 2026 Nathan Pflueger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nathan Pflueger
 -/
-import LeanPool.DemazureProduct.InvSet
-import LeanPool.DemazureProduct.Submodular
+module
+
+public import LeanPool.DemazureProduct.InvSet
+public import LeanPool.DemazureProduct.Submodular
+import LeanPool.DemazureProduct.Utils
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # 321-avoiding permutations
@@ -14,6 +23,8 @@ permutations (not necessarily of finite length), which are all automatically in 
 
 This material is not present in [An extended Demazure product](https://arxiv.org/abs/2206.14227).
 -/
+
+@[expose] public section
 
 namespace LeanPool.DemazureProduct
 
@@ -642,7 +653,7 @@ lemma between_inv_lel
       (src_of_src h_L h_src)
     have h_xv : ⟨x, v⟩ ∈ invSet β := bpβ.src_iff_right_inv.mp h_src
     have h_ux_β : ⟨u, x⟩ ∉ invSet β := by
-      contrapose! h_ux
+      contrapose h_ux
       exact h_L h_ux
     have x_src : isSrc β x := src_of_inv h_xv
     have x_snk : ¬ isSnk τ x := not_imp_not.mpr bp.snk_iff_left_inv.mp h_ux
@@ -666,7 +677,7 @@ lemma between_inv_lel
     have h_xv : ⟨x, v⟩ ∉ invSet τ := bp.snk_iff_right_ninv.mp
       (snk_of_snk h_L h_snk)
     have h_xv_β : ⟨x, v⟩ ∉ invSet β := by
-      contrapose! h_xv
+      contrapose h_xv
       exact h_L h_xv
     have x_src : ¬ isSrc τ x := not_imp_not.mpr bp.src_iff_right_inv.mp h_xv
     have x_snk : isSnk β x := snk_of_inv h_ux
@@ -774,7 +785,7 @@ theorem eq_s_of_lel
     rw [v_eq_x]; simp
   suffices ⟨x, v⟩ ∈ invSet β ↔ ⟨x, v⟩ ∈ invSet τ by
     rw [β.inv_iff_le x_lt_v, τ.inv_iff_le x_lt_v] at this
-    constructor <;> (intro h; contrapose! h; rwa [this] at *)
+    constructor <;> (intro h; contrapose! h; rw [this] at *; assumption)
   have nested : ⟨x, v⟩ ≼ ⟨u, v⟩ := by constructor <;> linarith
   exact inv_of_lel_iff h_321a h_L uv_inv nested
 
@@ -797,7 +808,7 @@ lemma eq_s'_of_lel
     constructor <;> (intro h; linarith)
   suffices ⟨u, x⟩ ∈ invSet β ↔ ⟨u, x⟩ ∈ invSet τ by
     rw [β.inv_iff_lt u_le_x, τ.inv_iff_lt u_le_x] at this
-    constructor <;> (intro h; contrapose! h; rwa [this] at *)
+    constructor <;> (intro h; contrapose! h; rw [this] at *; assumption)
   have nested : ⟨u, x⟩ ≼ ⟨u, v⟩ := by constructor <;> linarith
   exact inv_of_lel_iff h_321a h_L uv_inv nested
 
@@ -1407,7 +1418,7 @@ theorem dprod_le_iff_isolated : α ⋆ β ≤ τ
     rw [α.s'_eq, β.s'_eq, τ.s'_eq] at excess
     omega
   · intro no_excess a b
-    contrapose! no_excess with ne_le
+    contrapose no_excess with ne_le
     dsimp only [AspPerm.dprodValLe] at ne_le; push Not at ne_le
     have ge : α.dprodValGe β a b (τ.s a b + 1) := by
       intro x

@@ -1,0 +1,66 @@
+slug: sidorenko-cases
+title: Finite-graph and graphon cases of Sidorenko's conjecture
+summary: Proves Sidorenko's homomorphism-density inequality for complete bipartite
+  graphs, even cycles, and trees in finite target graphs and in graphons on the unit
+  interval. Includes the finite path case, a graph consequence of the
+  Blakley–Roy inequality, and a transfer from symmetric matrix inequalities to
+  graphon inequalities through uniform step approximations.
+branch: combinatorics
+entry_module: LeanPool.SidorenkoCases
+authors:
+- Eonwoo Yoo
+source:
+  title: A correlation inequality for bipartite graphs
+  doi: 10.1007/BF02988307
+  url: https://github.com/yooeonwoo/sidorenko-conjecture-cases-lean/tree/ff6b550885f9a64971bfdcb8572c1699ab5f6b01
+  github_repo: yooeonwoo/sidorenko-conjecture-cases-lean
+  commit: ff6b550885f9a64971bfdcb8572c1699ab5f6b01
+  announcement_url: https://github.com/yooeonwoo/sidorenko-conjecture-cases-lean/commit/d93d1ad8d785e01edf1f71ca449a9abe4f64114d
+  announcement_date: "2026-11-29"
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite
+- SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle
+- SidorenkoConjecture.sidorenko_tree
+- SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy
+- SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon
+- SidorenkoConjecture.sidorenko_even_cycle_graphon
+- SidorenkoConjecture.sidorenko_tree_graphon
+main_results:
+- declaration: SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite
+  informal: The density of homomorphisms from a complete bipartite graph into a
+    nonempty finite graph is at least the target edge density to the number of edges.
+  source_ref: Sidorenko (1993), the complete bipartite case.
+- declaration: SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle
+  informal: The density of homomorphisms from a cycle of even length at least four
+    into a nonempty finite graph has the same edge-density lower bound.
+  source_ref: Sidorenko (1993), the even cycle case.
+- declaration: SidorenkoConjecture.sidorenko_tree
+  informal: The edge-density lower bound holds for every finite tree into a nonempty
+    finite graph.
+  source_ref: Sidorenko (1993), the tree case. The Lean proof uses entropy.
+- declaration: SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy
+  informal: The edge-density lower bound holds for finite paths of every order.
+  source_ref: "The adjacency-matrix consequence of Blakley and Roy (1965), DOI: 10.1090/S0002-9939-1965-0184950-9. The Lean proof specializes the tree theorem."
+- declaration: SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon
+  informal: The homomorphism density of any complete bipartite graph in a graphon
+    on the unit interval is at least the corresponding power of its edge density.
+  source_ref: Sidorenko (1993), in the graphon formulation.
+- declaration: SidorenkoConjecture.sidorenko_even_cycle_graphon
+  informal: The graphon inequality holds for each even cycle of length at least four.
+    The Lean statement also covers the two-vertex cycle graph, which is a single edge.
+  source_ref: Sidorenko (1993), in the graphon formulation.
+- declaration: SidorenkoConjecture.sidorenko_tree_graphon
+  informal: The graphon inequality holds for every finite tree.
+  source_ref: Sidorenko (1993), in the graphon formulation. The Lean proof transfers a
+    weighted finite entropy bound through step approximation.
+tags:
+- extremal-graph-theory
+- graphons
+- homomorphism-densities
+- entropy
+msc:
+- 05C35
+- 05C05

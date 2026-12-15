@@ -5,12 +5,9 @@ Authors: The FLT Project
 -/
 module
 
-public import Mathlib.Analysis.Complex.LocallyUniformLimit
-public import Mathlib.Analysis.Normed.Field.Lemmas
-public import Mathlib.Analysis.PSeries
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
-public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.PSeries
 
 /-!
 # Gauss Digamma Eq Digamma
@@ -553,7 +550,7 @@ theorem logDeriv_GammaSeq
     unfold denominator
     fun_prop
   change logDeriv (fun z : ℂ ↦ numerator z / denominator z) s = _
-  rw [logDeriv_div s hnum hden hdnum hdden]
+  rw [logDeriv_fun_div s hnum hden hdnum hdden]
   have hnumFormula :
       logDeriv numerator s = Complex.log (n : ℂ) := by
     unfold numerator
@@ -563,7 +560,7 @@ theorem logDeriv_GammaSeq
       logDeriv denominator s =
         ∑ j ∈ Finset.range (n + 1), (s + j)⁻¹ := by
     unfold denominator
-    rw [logDeriv_prod hs]
+    rw [logDeriv_fun_prod hs]
     · apply Finset.sum_congr rfl
       intro j hj
       exact logDeriv_add_nat s j
@@ -1061,9 +1058,9 @@ theorem aestronglyMeasurable_gammaSeqIntegralError
   · rw [aestronglyMeasurable_indicator_iff measurableSet_Ioi]
     exact
       ((continuousOn_id.rpow_const
-          (fun x hx ↦ Or.inl hx.ne')).add
+          (fun x (hx : x ∈ Ioi (0 : ℝ)) ↦ Or.inl hx.ne')).add
         (continuousOn_id.rpow_const
-          (fun x hx ↦ Or.inl hx.ne'))).aestronglyMeasurable
+          (fun x (hx : x ∈ Ioi (0 : ℝ)) ↦ Or.inl hx.ne'))).aestronglyMeasurable
         measurableSet_Ioi
 
 theorem integrable_gammaSeqIntegralError

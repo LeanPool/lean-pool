@@ -3,11 +3,14 @@ Copyright (c) 2026 Egor Lyfar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Egor Lyfar
 -/
+module
 
-import LeanPool.Erdos97ConvexOctagon.CoverageData21
-import LeanPool.Erdos97ConvexOctagon.CoverageSummaryDataTypes
+public import LeanPool.Erdos97ConvexOctagon.CoverageData21
+public import LeanPool.Erdos97ConvexOctagon.CoverageSummaryDataTypes
 
 /-! # Lightweight coverage summaries, buckets 168–175 -/
+
+@[expose] public section
 
 namespace Erdos97Octagon.RawIncidence
 
@@ -128,12 +131,12 @@ def hardSummaryBuckets21 : Array (List HardSummary) := #[
 theorem patternSummaryBuckets21_valid :
     patternSummaryBuckets21.toList.all (fun bucket =>
       bucket.all (PatternSummary.validAgainstB patternBuckets21)) = true := by
-  rfl
+  decide +kernel
 
 /-- Every hard summary in this shard resolves to a valid exact-table entry. -/
 theorem hardSummaryBuckets21_valid :
     hardSummaryBuckets21.toList.all (fun bucket =>
       bucket.all (HardSummary.validAgainstB hardBuckets21)) = true := by
-  rfl
+  decide +kernel
 
 end Erdos97Octagon.RawIncidence

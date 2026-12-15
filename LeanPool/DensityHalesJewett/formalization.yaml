@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The density Hales–Jewett theorem and Szemerédi's theorem
+  description: 'A Lean 4 formalization of the density Hales–Jewett theorem: for every
+    finite alphabet α and every density δ > 0, all sufficiently large n have the property
+    that any set of at least δ·|α|^n words of length n over α contains a combinatorial
+    line. The basis for the formalization is the combinatorial proof of Dodos, Kanellopoulos,
+    and Tyros. As a consequence, we also formalize Szemerédi''s theorem on the integers:
+    for every k ≥ 3 and δ > 0, the following holds for all sufficiently large n. Any
+    subset of {0, …, n−1} of size at least δ·n contains a nonconstant arithmetic progression
+    of length k. The thresholds are explicit: the density Hales–Jewett theorem holds
+    for n ≥ A(4|α|, |α| + ⌈1/δ⌉) and Szemerédi''s theorem for n ≥ A(4k + 1, k + ⌈1/δ⌉),
+    where A is the Ackermann function, built on Shelah''s bound for the Hales–Jewett
+    numbers from the ShelahHalesJewett project. Varnavides'' theorem gives at least
+    n²/A(4k + 1, k + ⌈1/δ⌉) such progressions.'
+  authors:
+  - Gabriel Dahia
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05D10
+  - 05A05
+  - 11B75
+  - 68R15
+sources:
+- title: The density Hales–Jewett theorem and Szemerédi's theorem
+  id: https://github.com/gdahia/densityhalesjewett
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: gdahia/densityhalesjewett
+  id: https://github.com/gdahia/densityhalesjewett
+  relationship: adapts
+  note: 'Source revision recorded on import: 478533c44dbfbb286362cb37e19b0ba53fdc5120.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Combinatorics.Line.exists_of_density_atTop
+  - declaration: Combinatorics.Line.exists_of_density
+  - declaration: Combinatorics.ArithmeticProgression.exists_of_density_nat
+  - declaration: Combinatorics.ArithmeticProgression.exists_of_density_nat_atTop
+  - declaration: Combinatorics.Line.dhjNumber_le_ack
+  - declaration: Combinatorics.ArithmeticProgression.exists_many_of_density_nat
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,11 +3,15 @@ Copyright (c) 2026 OpenAI. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
-import LeanPool.Feige.Grunbaum.ProbabilityCore
-import LeanPool.Feige.Grunbaum.TruncationConcavity
+module
+
+public import LeanPool.Feige.Grunbaum.ProbabilityCore
+public import LeanPool.Feige.Grunbaum.TruncationConcavity
 import LeanPool.Feige.Grunbaum.FinalBridge
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.MeasureTheory.Measure.Restrict
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Grünbaum's centroid halfspace theorem
@@ -16,6 +20,8 @@ This file closes the geometric, measure-theoretic, and Jensen layers of the
 proof.  The public theorem `grunbaum_centroid_halfspace` has only the
 assumptions in the mathematical statement.
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal Topology
@@ -48,7 +54,7 @@ lemma cdf_map_uniformVolume_eq_truncVolumeRatio {d : ℕ}
     Measure.map_apply ℓ.measurable measurableSet_Iic]
   have hm : MeasurableSet (ℓ ⁻¹' Iic t) :=
     measurableSet_Iic.preimage ℓ.measurable
-  simp only [uniformVolume, Measure.smul_apply,
+  simp only [uniformVolume, smul_apply,
     Measure.restrict_apply hm, smul_eq_mul, trunc, div_eq_mul_inv]
   rw [inter_comm, mul_comm]
 
@@ -112,7 +118,7 @@ theorem cdfRoot_centroid_lower_bound {d : ℕ}
       isProbabilityMeasure_uniformVolume (C : Set (Euc d))
         C.volume_ne_zero C.volume_ne_top
   let : IsProbabilityMeasure ν := by
-    exact Measure.isProbabilityMeasure_map ℓ.measurable.aemeasurable
+    exact inferInstanceAs (IsProbabilityMeasure (μ.map ℓ))
   let : NullSingletonClass ν := by
     change NullSingletonClass ((uniformVolume (C : Set (Euc d))).map ℓ)
     exact nullSingletonClass_map_uniform (C : Set (Euc d)) ℓ hℓ

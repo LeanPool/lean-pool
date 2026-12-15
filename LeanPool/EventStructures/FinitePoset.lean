@@ -3,8 +3,10 @@ Copyright (c) 2026 Vikraman Choudhury. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vikraman Choudhury
 -/
-import Mathlib.Data.Finset.Basic
-import Mathlib.Order.WellFounded
+module
+
+public import Mathlib.Data.Finset.Empty
+import Mathlib.Data.Finset.Insert
 
 /-!
 # Minimal elements of finite posets
@@ -13,6 +15,8 @@ Auxiliary lemmas used by the rollback development: every nonempty finite subset
 of a partial order with well-founded strict order (or, constructively, of any
 partial order) has a minimal element.
 -/
+
+@[expose] public section
 
 namespace EventStructures
 
@@ -26,7 +30,7 @@ lemma Finset.exists_minimal_of_nonempty {α : Type*} [PartialOrder α] [WellFoun
     obtain ⟨m, hmT, hmmin, _⟩ := this x₀ hx₀
     exact ⟨m, hmT, hmmin⟩
   intro x
-  apply (IsWellFounded.wf (r := (· < ·))).induction x
+  apply (wellFounded_lt (α := α)).induction x
   intro z ih hz
   by_cases hmin : ∀ y ∈ T, y < z → False
   · exact ⟨z, hz, hmin, le_rfl⟩

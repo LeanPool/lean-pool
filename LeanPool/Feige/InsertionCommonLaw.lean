@@ -3,12 +3,14 @@ Copyright (c) 2026 Zhengqing Zhou and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengqing Zhou, GPT-5.6 Pro
 -/
-import LeanPool.Feige.TwoPoint
-import LeanPool.Feige.SignedExpLaw
-import LeanPool.Feige.TransferProbability23
-import LeanPool.Feige.InsertionCommonDensity
+module
+
+public import LeanPool.Feige.TwoPoint
+public import LeanPool.Feige.SignedExpLaw
+public import LeanPool.Feige.TransferProbability23
+public import LeanPool.Feige.InsertionCommonDensity
+public import Mathlib.Probability.Independence.Basic
 import LeanPool.Feige.NNRealExponentialLaw
-import Mathlib.Probability.Independence.Basic
 
 /-!
 # Signed-sum laws along a Boolean insertion edge
@@ -16,6 +18,8 @@ import Mathlib.Probability.Independence.Basic
 The event defining `twoPointKFinset` is rewritten as nonnegativity of the
 corresponding signed exponential sum.
 -/
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal
@@ -56,8 +60,7 @@ noncomputable def stateLaw (γ β : ι → ℝ) (S : Finset ι) : Measure ℝ :=
 instance stateLaw_isProbability (γ β : ι → ℝ) (S : Finset ι) :
     IsProbabilityMeasure (stateLaw γ β S) := by
   unfold stateLaw
-  exact Measure.isProbabilityMeasure_map
-    (measurable_stateSignedSum γ β S).aemeasurable
+  infer_instance
 
 /-- The original event in the definition of `K` is exactly nonnegativity
 of the signed sum. -/
@@ -552,7 +555,7 @@ theorem stateCommonLaw_eq_insertionCommonLaw
   exact LikelihoodRatio.finiteSignedExpSumSourceMeasure_eq _
 
 theorem zPlusLaw_eq_conv_map_mul
-    (ν : Measure ℝ) [SFinite ν] (t : ℝ) :
+    (ν : Measure ℝ) (t : ℝ) :
     TransferStein.zPlusLaw ν t =
       ν ∗ Measure.map (fun x : ℝ ↦ t * x) (expMeasure 1) := by
   unfold TransferStein.zPlusLaw Measure.conv
@@ -574,7 +577,7 @@ theorem zPlusLaw_eq_conv_map_mul
     _ = _ := by rw [Measure.map_id]
 
 theorem zMinusLaw_eq_conv_map_neg_mul
-    (ν : Measure ℝ) [SFinite ν] (t : ℝ) :
+    (ν : Measure ℝ) (t : ℝ) :
     TransferStein.zMinusLaw ν t =
       ν ∗ Measure.map (fun x : ℝ ↦ -(t * x)) (expMeasure 1) := by
   unfold TransferStein.zMinusLaw Measure.conv

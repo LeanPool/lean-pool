@@ -1,0 +1,81 @@
+slug: carbery-rectangle
+title: Nontrivial bounds for Carbery's rectangle problem
+summary: >-
+  Proves two-sided logarithmic bounds on the largest area guaranteed for an
+  axis-parallel rectangle with four corners in a Lebesgue-measurable subset of
+  the unit square. For sufficiently small prescribed area α, the lower bound is
+  α² divided by 2 log(1/α) + log(log(1/α)) + C, and the upper bound is
+  C α² divided by log(log(log(1/α))). The upper bound is realized by open
+  sets of exact area, constructed using finite-field towers and diagonal
+  dilution. The normalized extremal area tends to zero as α decreases to
+  zero, giving a negative answer to Green's Problem 85.
+branch: real analysis
+entry_module: LeanPool.CarberyRectangle
+authors:
+- Vjekoslav Kovač
+source:
+  title: Nontrivial bounds for Carbery's rectangle problem
+  url: https://hexagonmath.org/2611.01444v1
+  github_repo: VjekoKovac/lean-carbery-rectangle
+  commit: 40c986f4ba9ff97b56cfe010af2a84de3d7d48b1
+  announcement_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000013&version=1
+  announcement_date: '2026-11-30T01:32:32Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Vjekoslav Kovač directed the formalization. The upstream README and public
+  manuscript credit ChatGPT-6.2 Astra with the Lean proofs.
+main_declarations:
+- Carbery.rectangle_bounds
+- Carbery.rectangle_log_bound
+- Carbery.upper_open
+- Carbery.extremal_ratio_tendsto_zero
+- not_green_85
+tags:
+- geometric measure theory
+- extremal combinatorics
+- finite fields
+msc:
+- 28A75
+- 05B25
+main_results:
+- declaration: Carbery.rectangle_bounds
+  informal: >-
+    For sufficiently small positive area α, the infimum of the supremal
+    supported rectangle area among Lebesgue-measurable subsets of the unit square
+    of area α lies between α²/(2 log(1/α) + log(log(1/α)) + C) and
+    C α²/log(log(log(1/α))), for one absolute constant C > 0.
+  source_ref: >-
+    Theorem 1 of the manuscript, with the registered proof in Solution.lean
+    at the pinned upstream revision.
+- declaration: Carbery.rectangle_log_bound
+  informal: >-
+    For a Lebesgue-measurable subset of the closed unit square of positive area
+    α, its supremal supported rectangle area A is positive and
+    α² ≤ A (log(1/A) + 6).
+  source_ref: >-
+    The formal lower-bound argument behind Section 2. The exact constant 6
+    comes from rectangle_log_bound in Carbery/LowerExtremal.lean and is
+    explained in the Lower bound section of docs/proof.md at the pinned revision.
+- declaration: Carbery.upper_open
+  informal: Each sufficiently small positive area admits an open set in the unit square realizing the triple-logarithm upper bound.
+  source_ref: >-
+    The open-set construction in Section 3 of the manuscript.
+    The exact statement is upper_open in Carbery/Upper.lean at the pinned revision.
+- declaration: Carbery.extremal_ratio_tendsto_zero
+  informal: >-
+    The infimum of the supremal supported rectangle area over measurable
+    subsets of the unit square of area α, divided by α², tends to zero as
+    positive α tends to zero.
+  source_ref: >-
+    The limit stated after Theorem 1 in the manuscript.
+    The registered proof is in Carbery/Consequences.lean at the pinned revision.
+- declaration: not_green_85
+  informal: >-
+    There is no positive constant c such that every nonempty open subset of
+    the unit square contains the four vertices of a rectangle with area at
+    least c times the squared area of the subset.
+  source_ref: >-
+    Consequence of Theorem 1 in the introduction. The positive proposition is adapted from
+    Formal Conjectures, GreensOpenProblems/85.lean at f606af160664c5a10952e9a957b100a1cd45bbeb.

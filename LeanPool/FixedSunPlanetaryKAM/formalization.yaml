@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Positive-measure KAM tori for planar planets about a fixed Sun
+  description: Proves a positive-measure theorem for the planar Newtonian fixed-Sun system with any number of planets at least two, sufficiently weak mutual attraction, and distinct prescribed circular radii. The invariant analytic Lagrangian tori carry Diophantine frequencies and all-time collision-free solutions with uniform distance bounds.
+  authors:
+  - Scott Armstrong
+  - Zohar Komargodski
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 37J40
+  - 70F10
+sources:
+- title: KAM-dev, planetary systems track
+  relationship: formalizes
+  id: https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Planetary/Theorems/FixedSunPlanetaryKAM.lean
+related_formalizations:
+- name: scottnarmstrong/KAM-dev
+  id: https://github.com/scottnarmstrong/KAM-dev/tree/b6af80d73f92877f6320683c2a85987b5d765b6b
+  relationship: adapts
+  note: 'Source revision recorded on import: b6af80d73f92877f6320683c2a85987b5d765b6b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KAM.Planetary.fixedSunPlanetaryKAM
+automation:
+  methods:
+  - method: other
+  notes: >-
+    Armstrong and Komargodski directed the development. The Track P policy
+    assigned proof writing to Claude Sonnet agents and auditing to Codex agents
+    (KAM-dev decisions D21 and D23).
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

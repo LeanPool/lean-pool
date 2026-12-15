@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Chordal graphs: minimal separators and simplicial vertices'
+  description: 'A reusable formalization byproduct accompanying Paper II: defines
+    chordal graphs through the cycle-and-chord characterization, proves induced-subgraph
+    heredity and the clique property for finite minimal separators of fixed vertex
+    pairs, proves Dirac''s simplicial-vertex theorem, and proves the connected non-complete
+    case of the two-vertex conclusion.'
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C75
+sources:
+- title: Complete-Split Extremizers for a Fractional Triangle-Cover Functional on
+    Chordal Graphs
+  id: https://github.com/jtraverso/lean-pool/blob/822738f3089d92c5e65a6bfb8c88c992e4699167/LeanPool/Erdos81PaperIIContrib/Chordal.lean
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool/blob/822738f3089d92c5e65a6bfb8c88c992e4699167/LeanPool/Erdos81PaperIIContrib/Chordal.lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.IsChordal.exists_two_nonadj_isSimplicial
+  - declaration: SimpleGraph.IsChordal.comap
+  - declaration: SimpleGraph.IsChordal.induce
+  - declaration: SimpleGraph.IsChordal.minimalSeparator_isClique
+  - declaration: SimpleGraph.IsChordal.exists_isSimplicial
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

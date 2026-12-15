@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Cramer-Wold theorem
+  description: Formalizes the finite-dimensional Cramer-Wold theorem for measures
+    on Euclidean spaces, with Banach-space continuous-dual generalizations, Hilbert-space
+    inner-product versions, and random-variable law corollaries for identical distributions
+    and `HasLaw`.
+  authors:
+  - Lazar Milikic
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60B11
+  - 60E10
+  - 28A33
+sources:
+- title: Some theorems on distribution functions
+  id: https://doi.org/10.1112/jlms/s1-11.4.290
+  relationship: formalizes
+  authors:
+  - Harald Cramer
+  - Herman Wold
+related_formalizations:
+- name: Lemmy00/lean-pool
+  id: https://github.com/Lemmy00/lean-pool
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.CramerWold.euclideanSpace_measure_eq_of_forall_inner_map_eq
+  - declaration: LeanPool.CramerWold.measure_eq_of_forall_dual_map_eq
+  - declaration: LeanPool.CramerWold.measure_eq_of_forall_inner_map_eq
+  - declaration: LeanPool.CramerWold.identDistrib_of_forall_dual_comp_identDistrib
+  - declaration: LeanPool.CramerWold.identDistrib_of_forall_inner_comp_identDistrib
+  - declaration: LeanPool.CramerWold.hasLaw_of_forall_dual_comp_hasLaw
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

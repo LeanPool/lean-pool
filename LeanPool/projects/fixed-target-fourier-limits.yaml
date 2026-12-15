@@ -1,0 +1,113 @@
+slug: fixed-target-fourier-limits
+entry_module: LeanPool.FixedTargetFourierLimits
+title: Fixed-target Fourier limits and exact noisy-shift bounds
+authors:
+- Mark Gladden
+source:
+  url: https://github.com/VanGogh7777/c153-lean/tree/7526e538bd74c11aa4c991ec3e4daf1c625628f8
+  title: 'Finite hidden memory in autonomous Markov simulation: topological obstructions and approximation bounds'
+  github_repo: VanGogh7777/c153-lean
+  commit: 7526e538bd74c11aa4c991ec3e4daf1c625628f8
+  paper: https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- fourier-analysis
+- probability
+- matrix-analysis
+msc:
+- 60E05
+- 60J27
+- 60E15
+- 60E10
+summary: Fixed-target Fourier and endpoint total-variation obstructions, plus rate-independent noisy-shift lower bounds
+  for fixed positive range and phase count and an upper bound for the centrally prepared range-one ring.
+branch: Analysis
+main_declarations:
+- CXS61Lean3.BitReset.twoMass_explicit
+- CXS61Lean3.BitReset.iidTwoMass_actual_product
+- CXS61Lean3.BitReset.adjacent_jump_covariance
+- CXS61Lean3.BitReset.two_reset_total_variation
+- C153.BoundedStatesTV.noisy_shift_bounded_states_tv_floor
+- C153VenueSmoothing.binMass_second_score_identity
+- C153VenueSmoothing.secondDiffL1_bound
+- C153.GeneralAlgebraicity.probability_target_local_algebraicity
+- C153.GeneralFullFloor.positive_fourier_floor_of_circle_winding
+- C153.GeneralTV.positive_tv_floor_of_circle_winding
+- C153.PreparedRing.prepared_autonomous_ring_endpoint
+- C153.Memory.noisy_shift_explicit_finite_floor
+- C153.Memory.noisy_shift_certificate_asymptotics
+- C153.Memory.minimum_phases_memory_lower_bound
+main_results:
+- declaration: CXS61Lean3.BitReset.twoMass_explicit
+  informal: Computes the three two-reset displacement masses in the finite two-state model.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Appendix F, Eqs. (F1)–(F2) (earlier checked companion) · [Pinned companion proof](https://github.com/VanGogh7777/c153-lean/blob/7526e538bd74c11aa4c991ec3e4daf1c625628f8/companions/LeanPool/FixedTargetFourierLimits/BitReset.lean)'
+- declaration: CXS61Lean3.BitReset.iidTwoMass_actual_product
+  informal: Identifies the comparison law with the product of two independent two-state reset trials.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Appendix F, Eqs. (F1)–(F2) (earlier checked companion) · [Pinned companion proof](https://github.com/VanGogh7777/c153-lean/blob/7526e538bd74c11aa4c991ec3e4daf1c625628f8/companions/LeanPool/FixedTargetFourierLimits/BitReset.lean)'
+- declaration: CXS61Lean3.BitReset.adjacent_jump_covariance
+  informal: Computes the covariance of the two adjacent jump indicators from their joint reset model.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Appendix F, Eqs. (F1)–(F2) (earlier checked companion) · [Pinned companion proof](https://github.com/VanGogh7777/c153-lean/blob/7526e538bd74c11aa4c991ec3e4daf1c625628f8/companions/LeanPool/FixedTargetFourierLimits/BitReset.lean)'
+- declaration: CXS61Lean3.BitReset.two_reset_total_variation
+  informal: For a reset probability in [0,1], the total variation from the independent comparison is 2p(1-p)(1-2p)².
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Appendix F, Eqs. (F1)–(F2) (earlier checked companion) · [Pinned companion proof](https://github.com/VanGogh7777/c153-lean/blob/7526e538bd74c11aa4c991ec3e4daf1c625628f8/companions/LeanPool/FixedTargetFourierLimits/BitReset.lean)'
+- declaration: C153.BoundedStatesTV.noisy_shift_bounded_states_tv_floor
+  informal: With fixed jump radius, positive phase-count cap and positive noise, one positive TV floor holds uniformly
+    over every permitted model, witnessed at one of its first q positive integer times.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    §2 Eq. (3), §4 and §7 (earlier checked companion) · [Pinned companion proof](https://github.com/VanGogh7777/c153-lean/blob/7526e538bd74c11aa4c991ec3e4daf1c625628f8/companions/LeanPool/FixedTargetFourierLimits/BoundedStatesTV.lean)'
+- declaration: C153VenueSmoothing.binMass_second_score_identity
+  informal: The binomial second difference satisfies the exact second-score identity for the displayed finite mass
+    functions.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Appendix D.1, Eq. (D2) (earlier checked companion) · [Pinned companion proof](https://github.com/VanGogh7777/c153-lean/blob/7526e538bd74c11aa4c991ec3e4daf1c625628f8/companions/LeanPool/FixedTargetFourierLimits/SolutionSmoothing.lean)'
+- declaration: C153VenueSmoothing.secondDiffL1_bound
+  informal: For 0 < p < 1, the binomial second-difference L¹ norm is at most √2/((n+1)p(1-p)).
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Appendix D.1, Eq. (D2) (earlier checked companion) · [Pinned companion proof](https://github.com/VanGogh7777/c153-lean/blob/7526e538bd74c11aa4c991ec3e4daf1c625628f8/companions/LeanPool/FixedTargetFourierLimits/SolutionSmoothing.lean)'
+- declaration: C153.GeneralAlgebraicity.probability_target_local_algebraicity
+  informal: For fixed positive phase count and fixed range, if the target characteristic function is analytic at 1
+    and agrees with the integer law on the unit circle, the stated vanishing-error model sequence forces local Laurent
+    algebraicity of the normalized logarithm of the target characteristic function near 1.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    §3, Theorem 1 · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/LeanPool/FixedTargetFourierLimits/GeneralAlgebraicity.lean)'
+- declaration: C153.GeneralFullFloor.positive_fourier_floor_of_circle_winding
+  informal: For fixed positive phase count and fixed range, an analytic annular extension agreeing with the integer
+    probability characteristic function, nonvanishing on the unit circle and having nonzero winding, gives a positive
+    Fourier floor among the first q samples.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    §3, Corollary 1 · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/LeanPool/FixedTargetFourierLimits/GeneralFullFloor.lean)'
+- declaration: C153.GeneralTV.positive_tv_floor_of_circle_winding
+  informal: Under the same fixed phase and range, annular analyticity, characteristic-function agreement, nonvanishing
+    and nonzero winding assumptions, there is a positive TV floor among the first q positive integer-time endpoint
+    laws.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Consequence of §3, Corollary 1 via the Fourier-to-total-variation inequality in §2 (p. 2) · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/LeanPool/FixedTargetFourierLimits/C153GeneralTV.lean)'
+- declaration: C153.PreparedRing.prepared_autonomous_ring_endpoint
+  informal: C153 v0.11 §4.2, Theorem 3 Eq. (12). For every positive diffusion rate and odd hidden state count at least
+    three, the literal middle-prepared range-one ring satisfies the printed total-variation estimate against the exact
+    noisy-shift law at every positive integer time.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    §4.2, Theorem 3 Eq. (12) · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/C153PreparedClockBound.lean)'
+- declaration: C153.Memory.noisy_shift_explicit_finite_floor
+  informal: C153 v0.11, Theorem 2 Eq. (10) and Appendix A Eq. (A2). Every physical model with fixed positive range
+    and phase count has a witness among its first q samples at least as large as the explicit rate-independent total-variation
+    floor. The noisy-shift rate is strictly positive.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Theorem 2 Eq. (10) and Appendix A Eq. (A2) · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/C153QuantitativeEndpoints.lean)'
+- declaration: C153.Memory.noisy_shift_certificate_asymptotics
+  informal: C153 v0.11, Theorem 2 Eq. (10) and Appendix A.4. The reciprocal error floor has logarithm 4 R q^2 log
+    q plus an O(q^2) residual at fixed R and D. The fixed jump radius and noise are strictly positive.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Theorem 2 Eq. (10) and Appendix A.4 · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/C153QuantitativeEndpoints.lean)'
+- declaration: C153.Memory.minimum_phases_memory_lower_bound
+  informal: C153 v0.11, Theorem 2 Eq. (11). The actual least feasible phase count obeys the stated liminf bound. Feasibility
+    at positive tolerances follows from the prepared ring and exact range widening. The jump radius and noise are
+    strictly positive.
+  source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/paper/c153_manuscript_v0_11_finaldraft.pdf),
+    Theorem 2 Eq. (11) · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/quantitative/C153MinimumMemory.lean)'

@@ -13,12 +13,18 @@ and expander recombination to the final distance bound.
 
 **Reference**: Sections 3 and 5 of the companion paper.
 -/
-import LeanPool.KaltonRoberts.Defs
-import LeanPool.KaltonRoberts.Numerical
-import LeanPool.KaltonRoberts.Collections
-import LeanPool.KaltonRoberts.Lemmas
+module
+
+public import LeanPool.KaltonRoberts.Collections
 import LeanPool.KaltonRoberts.Intersections
+import LeanPool.KaltonRoberts.Numerical
 import LeanPool.KaltonRoberts.Pippenger
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Pipeline from intersections to the final bound
@@ -26,6 +32,8 @@ import LeanPool.KaltonRoberts.Pippenger
 Interfaces connecting weighted collections through mixed intersections and
 expander recombination to the final distance bound.
 -/
+
+@[expose] public section
 
 namespace KaltonRoberts
 
@@ -491,7 +499,7 @@ lemma spine_case2
     M ≤ ↑C₂ := by
   -- Apply hmix to the augmented collection to get the deficit.
   obtain ⟨C_def, hC_def⟩ := hmix cert.augPosCollection cert.negMass (by
-  grind +suggestions) (by
+  exact cert.negMass_nonneg) (by
   linarith) (by
   exact fun i => DualCertificate.augPosCollection_itemFreq cert i |> le_of_eq) (cert.negMass * (1 -
     g Finset.univ)) (by

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Spectral moments of the projected Hubbard configuration graph
+  description: Constructs finite fermion creation and annihilation matrices and the
+    projected Hubbard hopping operator. Proves the weighted second-moment formula
+    for Hermitian hopping, the vanishing of the Schrieffer–Wolff cross term on triangle-free
+    graphs, the doubled Peierls phase of the second-order pair hop, and the classification
+    of permutations induced by four closed hard-core hops. Includes finite-population
+    moment identities and torus calculations used in the paper.
+  authors:
+  - Daniel Souza
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81V70
+  - 05C50
+  - 82B20
+sources:
+- title: 'Spectral Moments of the Projected Hubbard Configuration Graph: Connectivity,
+    Exchange, and Virtual Doublons'
+  id: https://arxiv.org/abs/2611.19929
+  relationship: formalizes
+  authors:
+  - Daniel Souza
+related_formalizations:
+- name: zhineos/hubbard-spectral-moments
+  id: https://github.com/zhineos/hubbard-spectral-moments
+  relationship: adapts
+  note: 'Source revision recorded on import: 66d5104785daae03e2f91bbb681aa0fbcea1e6d4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HubbardMoments.secondMomentHubbardWeighted
+  - declaration: HubbardMoments.schriefferWolffHubbard
+  - declaration: HubbardMoments.doubledPeierlsPhase
+  - declaration: HubbardMoments.fourHopPermutations
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

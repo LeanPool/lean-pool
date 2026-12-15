@@ -3,17 +3,12 @@ Copyright (c) 2026 Nick Adfor. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nick Adfor
 -/
+module
 
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Set
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Tauto
-import Aesop
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import LeanPool.PolynomialMethodRestrictedSums.RestrictedSumDistinctSizes
+public import LeanPool.PolynomialMethodRestrictedSums.RestrictedSumDistinctSizes
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Tactic.Positivity.Finset
 
 
 /-!
@@ -25,6 +20,8 @@ in terms of the "compressed sizes" of the summand sets.
 The main theorem of this file was originally proved by Aristotle
 (Lean v4.24.0, project request uuid 08cb15be-5c46-4619-9dbf-e523d453b544).
 -/
+
+@[expose] public section
 
 open MvPolynomial
 
@@ -161,7 +158,8 @@ lemma transformSeq_props {k : ℕ} {b : Fin (k + 1) → ℕ}
           simp_all only [ne_eq, gt_iff_lt, ge_iff_le]
           obtain ⟨left, right⟩ := hj
           by_cases hi : i = j <;> by_cases hj :
-            j_1 = j <;> simp_all? +decide [ Function.update_apply ];
+            j_1 = j <;> simp_all +decide only [lt_self_iff_false, ne_eq, not_false_eq_true,
+                Function.update_of_ne, Function.update_self];
           · refine lt_of_le_of_lt ( right _ a ) ?_;
             refine lt_of_lt_of_le ?_ ( Nat.le_sub_one_of_lt left );
             exact tsub_lt_tsub_left_of_le ( by linarith [ Fin.is_lt j, Fin.is_lt j_1 ] ) (
@@ -188,7 +186,8 @@ lemma transformSeq_props {k : ℕ} {b : Fin (k + 1) → ℕ}
         refine ⟨?_, ?_, ?_⟩
         · -- ValidSeq of the update
           convert h_valid_b'
-          refine le_antisymm ?_ ?_ <;> simp_all? +decide [Finset.max']
+          refine le_antisymm ?_ ?_ <;> simp_all +decide only [ne_eq, gt_iff_lt, ge_iff_le, max',
+              id_eq, sup'_le_iff, mem_filter, mem_univ, true_and, le_sup'_iff]
           · exact fun i hi => not_lt.1 fun contra => not_lt_of_ge (right i contra) hi
           · exact ⟨j, left, le_rfl⟩
         · -- ∑ x, update b max' (b max' - 1) x = ∑ i, b i - 1
@@ -215,10 +214,14 @@ For any sequence b, the compressed sizes sequence is component-wise less than or
 follows immediately from the definition involving min.
 -/
 lemma compressedSizes_le {k : ℕ} {b : Fin (k + 1) → ℕ} : ∀ i, compressedSizes b i ≤ b i := by
-  intro i
-  obtain ⟨i, ih⟩ := i
-  unfold compressedSizes
-  cases i <;> aesop
+  rintro ⟨i, hi⟩
+  cases i with
+  | zero =>
+    rw [compressedSizes]
+    exact le_rfl
+  | succ i =>
+    rw [compressedSizes]
+    exact min_le_right _ _
 
 /-
 The value of compressedSizes at index i + 1 is min(compressedSizes b i - 1, b (i + 1)) by
@@ -227,12 +230,8 @@ definition.
 lemma compressedSizes_succ {k : ℕ} {b : Fin (k + 1) → ℕ} (i : Fin k) :
     compressedSizes b (Fin.succ i) = min (compressedSizes b (Fin.castSucc i) - 1) (
         b (Fin.succ i)) := by
-      cases i
-      simp_all only [Fin.succ_mk, Fin.castSucc_mk];
-      -- By definition of compressedSizes, we have compressedSizes b (i + 1) = min
-      -- (compressedSizes
-      -- b i - 1) (b (i + 1)).
-      rw [compressedSizes]
+  rcases i with ⟨i, hi⟩
+  rw [Fin.succ_mk, Fin.castSucc_mk, compressedSizes]
 
 /-
 If the last element of the compressed sizes sequence is positive, then all elements are positive.
@@ -293,22 +292,12 @@ Since the last term is positive by hypothesis, the sequence is valid.
 lemma compressedSizes_is_valid {k : ℕ} {b : Fin (k + 1) → ℕ}
     (h_last_pos : compressedSizes b (Fin.last k) > 0) :
     ValidSeq k (compressedSizes b) := by
-      refine ⟨ ?_, h_last_pos ⟩;
-      -- We proceed by induction on $j - i$.
-      intro i j hij
-      induction j using Fin.induction generalizing i with
-      | zero => tauto
-      | succ j ih =>
-        rcases lt_or_eq_of_le ( show i ≤ Fin.castSucc j from Nat.le_of_lt_succ hij ) with h | h
-        · exact (compressedSizes_succ j).symm ▸ lt_of_le_of_lt ( min_le_left _ _ ) (
-              Nat.lt_of_le_of_lt ( Nat.sub_le _ _ ) ( ih _ h ) );
-        · subst h
-          rcases min_cases ( compressedSizes b ( Fin.castSucc j ) - 1 ) (
-              b ( Fin.succ j ) ) with ⟨ left, right ⟩ | ⟨ left, right ⟩
-          · rw [compressedSizes_succ j, left]
-            exact Nat.sub_lt (compressedSizes_pos h_last_pos _) Nat.one_pos
-          · rw [compressedSizes_succ j, left]
-            exact right.trans_le ( Nat.sub_le _ _ )
+  refine ⟨?_, h_last_pos⟩
+  apply Fin.strictAnti_iff_succ_lt.mpr
+  intro i
+  rw [compressedSizes_succ]
+  exact lt_of_le_of_lt (min_le_left _ _)
+    (Nat.sub_lt (compressedSizes_pos h_last_pos _) Nat.one_pos)
 
 end AristotleLemmas
 

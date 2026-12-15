@@ -3,11 +3,9 @@ Copyright (c) 2026 Zhengqing Zhou and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengqing Zhou, GPT-5.6 Pro
 -/
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Probability.Distributions.Exponential
+module
+
+public import Mathlib.Probability.Distributions.Exponential
 
 /-!
 # An exponential representation of the Dirichlet statistic
@@ -21,6 +19,8 @@ The coordinate indexed by `none` is `E₀`; `some i` is `Eᵢ`.  We put the
 exponentials on `ℝ≥0`, so their nonnegativity is encoded by the type and the
 coordinatewise antitonicity of `K` is a pointwise set inclusion.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ENNReal
 
@@ -43,8 +43,8 @@ noncomputable instance nnexpMeasure.isProbabilityMeasure :
     IsProbabilityMeasure nnexpMeasure := by
   let : IsProbabilityMeasure (expMeasure 1) :=
     isProbabilityMeasure_expMeasure zero_lt_one
-  exact Measure.isProbabilityMeasure_map
-    (μ := expMeasure 1) measurable_real_toNNReal.aemeasurable
+  unfold nnexpMeasure
+  infer_instance
 
 /-- The joint law of `E₀` and an `ι`-indexed family of independent
 rate-one exponentials. -/

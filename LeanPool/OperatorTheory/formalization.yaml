@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Unitary dilation and the Crouzeix–Palencia bound
+  description: Proves unitary power dilation for Hilbert-space contractions, von Neumann’s
+    polynomial inequality, and the Crouzeix–Palencia polynomial spectral-set estimate
+    for the closed numerical range.
+  authors:
+  - Ezzeri Esa
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47A12
+  - 47A20
+  - 47A25
+sources:
+- title: Unitary dilation and the Crouzeix–Palencia bound
+  id: https://github.com/savarin/lean-operator-theory
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: savarin/lean-operator-theory
+  id: https://github.com/savarin/lean-operator-theory
+  relationship: adapts
+  note: 'Source revision recorded on import: 6f90bb7e6b056b54f56005e0416d77d6d7c2a478.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PalomarCrouzeixPalencia.crouzeix_palencia
+  - declaration: PalomarCrouzeixPalencia.exists_unitary_power_dilation
+  - declaration: PalomarCrouzeixPalencia.vonNeumann_inequality
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

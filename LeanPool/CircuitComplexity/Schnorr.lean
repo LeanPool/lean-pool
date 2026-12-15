@@ -3,8 +3,17 @@ Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Samuel Schlesinger
 -/
-import LeanPool.CircuitComplexity.XOR
+module
+
+public import LeanPool.CircuitComplexity.XOR
+public import LeanPool.CircuitComplexity.AON.Defs
+public import Mathlib.Algebra.GroupWithZero.Nat
 import LeanPool.CircuitComplexity.Internal.Bridge
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-! # Schnorr's Lower Bound for XOR Circuits
 
@@ -39,14 +48,17 @@ When `Basis.andOr2` is known to be complete, this yields a
 `sizeComplexity` bound via `schnorr_size_complexity`.
 -/
 
+@[expose] public section
+
 namespace CircuitComplexity
 
 
 /-- **Schnorr lower bound in terms of `sizeComplexity`**: the fan-in-2
     AND/OR circuit complexity of N-input XOR is at least `2N − 1`. -/
 theorem schnorr_size_complexity (N : Nat) [NeZero N] (hN : 1 ≤ N)
-    [CompleteBasis Basis.andOr2] :
+    (complete : CompleteBasis Basis.andOr2) :
     Circuit.sizeComplexity Basis.andOr2 (Schnorr.xorBool N) ≥ 2 * N - 1 := by
+  let := complete
   by_contra hlt; push Not at hlt
   obtain ⟨G, c, hs, hc⟩ := Circuit.size_complexity_witness (B := Basis.andOr2)
     (Schnorr.xorBool N)

@@ -3,11 +3,16 @@ Copyright (c) 2026 Zhengqing Zhou and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengqing Zhou, GPT-5.6 Pro
 -/
+module
+
+public import LeanPool.Feige.Calibration
+public import LeanPool.Feige.ConditionalTwoPointCalibration
 import LeanPool.Feige.AugmentedLatentSupport
 import LeanPool.Feige.MarginalLaw
+import LeanPool.Feige.MeanOneReduction
 import LeanPool.Feige.MixtureCalibration
 import LeanPool.Feige.RecursiveLatentProbability
-import LeanPool.Feige.Calibration
+import LeanPool.Feige.TwoPointProductLaw
 
 /-!
 # Assembly of calibration for independent variables
@@ -16,6 +21,8 @@ Independent nonnegative variables are first normalized to mean one.  Their
 joint law is then the product of their marginal laws, which is represented
 by the augmented latent mixture and averaged using the two-point bound.
 -/
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Set
 
@@ -42,7 +49,7 @@ theorem universalCalibration_dirichletK_of_twoPointRejectionBound
   have hZindep : iIndepFun Z μ :=
     meanOneNormalize_iIndepFun Y hYindep
   let hmarginal : ∀ i, IsProbabilityMeasure (marginal i) :=
-    fun i ↦ Measure.isProbabilityMeasure_map (hZmeas i).aemeasurable
+    fun i ↦ inferInstanceAs (IsProbabilityMeasure (μ.map (Z i)))
   have hmarginalInt :
       ∀ i, Integrable (fun x : ℝ ↦ x) (marginal i) :=
     fun i ↦ integrable_id_map (hZmeas i) (hZint i)
@@ -88,7 +95,7 @@ theorem universalCalibration_dirichletK_of_twoPointRejectionBound
     _ = (μ.map (fun ω i ↦ Z i ω)).real
         {y | dirichletK y ≤ α} := by
       exact (map_measureReal_apply
-        (measurable_pi_lambda _ hZmeas)
+        (Measurable.of_eval hZmeas)
         (measurableSet_dirichletK_le α)).symm
     _ = (Measure.pi marginal).real {y | dirichletK y ≤ α} := by
       rw [hjoint]

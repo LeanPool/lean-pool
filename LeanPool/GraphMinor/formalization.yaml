@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Robertson–Seymour graph minor theorem
+  description: In every infinite sequence of finite multigraphs, an earlier graph
+    is isomorphic to a minor of a later one. The proof uses Mathlib multigraphs and
+    develops supporting theory for graph drawings on surfaces, tangles and well-quasi-ordering.
+  authors:
+  - MohammadTaghi Hajiaghayi
+  - Mahdi JafariRaviz
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C83
+  - 05C10
+sources:
+- title: Graph Minors. XX. Wagner's conjecture
+  id: https://doi.org/10.1016/j.jctb.2004.08.001
+  relationship: formalizes
+  authors:
+  - Neil Robertson
+  - Paul D. Seymour
+related_formalizations:
+- name: mahdi-jfri/GraphMinor
+  id: https://github.com/mahdi-jfri/GraphMinor
+  relationship: adapts
+  note: 'Source revision recorded on import: 89c19b2fd07130fe6fc0fb7df2743ad99558c939.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GraphMinor.graph_minor_theorem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -10,7 +10,17 @@ Authors: Ho Boon Suan
 This file contains the probabilistic counting argument proving existence of
 expanders for the four rows needed by the Kalton-Roberts bound.
 -/
-import LeanPool.KaltonRoberts.Defs
+module
+
+public import LeanPool.KaltonRoberts.Defs
+public import Mathlib.Data.Fintype.Perm
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Pippenger expander construction proof
@@ -18,6 +28,8 @@ import LeanPool.KaltonRoberts.Defs
 Probabilistic counting argument proving existence of expanders for the rows
 needed by the Kalton-Roberts bound.
 -/
+
+@[expose] public section
 
 namespace KaltonRoberts
 
@@ -908,13 +920,13 @@ theorem exists_perm_set_to_initial {n : ℕ} (A : Finset (Fin n)) :
     exact lt_of_lt_of_le ( Fin.is_lt _ ) ( by simpa using Finset.card_le_univ B )⟩ else ⟨g ⟨x, by
     exact Finset.mem_sdiff.mpr ⟨ Finset.mem_univ _, hx ⟩⟩ + B.card, by
     lia⟩) ⟨by
-  all_goals generalize_proofs at *;
+  generalize_proofs at *;
   intro x y hxy; by_cases hx : x ∈ B <;> by_cases hy : y ∈ B <;> simp_all +decide [ Fin.ext_iff ];
   · have := f.injective ( Fin.ext hxy ); aesop;
   · grind +revert;
   · grind;
   · have := g.injective ( Fin.ext hxy ); aesop;, by
-    all_goals generalize_proofs at *;
+    generalize_proofs at *;
     intro x;
     by_cases hx : x.val < B.card;
     · use f.symm ⟨x.val, hx⟩;

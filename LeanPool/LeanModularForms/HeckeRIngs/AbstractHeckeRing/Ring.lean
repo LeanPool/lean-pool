@@ -3,14 +3,24 @@ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Birkbeck
 -/
+module
 
+public import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Module
 import LeanPool.LeanModularForms.HeckeRIngs.AbstractHeckeRing.Associativity
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Finsupp.SMul
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Hecke Rings: Ring Instance and API
 
 The `Ring (𝕋 P ℤ)` instance and user-facing API lemmas for working with Hecke rings.
 -/
+
+@[expose] public section
 
 open MulOpposite Set DoubleCoset Subgroup Subgroup.Commensurable
 
@@ -189,7 +199,9 @@ lemma m_support (g₁ g₂ : P.Δ) :
 
 /-- The multiplicity `heckeMultiplicity` is nonneg since it is a natural number cast to `ℤ`. -/
 lemma heckeMultiplicity_nonneg (g₁ g₂ d : P.Δ) :
-    0 ≤ heckeMultiplicity P g₁ g₂ d := by simp [heckeMultiplicity]
+    0 ≤ heckeMultiplicity P g₁ g₂ d := by simp only [heckeMultiplicity, mul_singleton,
+      image_singleton, singleton_mul, image_mul_left, mul_inv_rev, Nat.card_eq_fintype_card,
+      Fintype.card_ofFinset, mem_ofPred_eq, Nat.cast_nonneg]
 
 /-- Extensionality for Hecke ring elements. -/
 @[ext] lemma ext_𝕋 {f g : 𝕋 P ℤ}

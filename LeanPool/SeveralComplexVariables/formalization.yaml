@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Classical several complex variables
+  description: Formalizes Cauchy and Taylor theory, Hartogs phenomena, removable singularities,
+    analytic sets and germs, Weierstrass theory, holomorphic convexity, Cartan–Thullen
+    and Bochner tube theorems, plurisubharmonic functions, Levi convexity, and elementary
+    Runge-domain theory. Weierstrass preparation and coordinate-origin germ Noetherianity
+    overlap LocalComplexGeometry; this development also supplies germ unique factorization
+    and global extension and convexity results.
+  authors:
+  - Bastiaan J Braams
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 32A10
+  - 32D05
+  - 32E10
+sources:
+- title: Classical several complex variables
+  id: https://github.com/bjbraams/lean-scv
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: bjbraams/lean-scv
+  id: https://github.com/bjbraams/lean-scv
+  relationship: adapts
+  note: 'Source revision recorded on import: caef1ae776ff79933718312357980d46628d3702.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SeveralComplexVariables.analyticOnNhd_of_separately_analytic_locally_bounded
+  - declaration: SCV.cauchy_formula_polydisc
+  - declaration: SCV.identity_theorem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

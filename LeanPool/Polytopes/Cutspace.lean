@@ -3,12 +3,16 @@ Copyright (c) 2026 Jun Kwon. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jun Kwon
 -/
+module
 
-import LeanPool.Polytopes.Polar
+public import LeanPool.Polytopes.Polar
+import LeanPool.Polytopes.Pre
 
 /-!
 Cut spaces obtained by intersecting collections of halfspaces.
 -/
+
+@[expose] public section
 
 open Module
 
@@ -102,7 +106,7 @@ lemma inter_cutSpace (H_1 H_2 : Set (Halfspace E)) :
 
 
 /-- The pair of halfspaces whose intersection is the hyperplane orthogonal to `x`. -/
-def orthoHyperplane (x : {x : E // x ≠ 0}) : Set (Halfspace E) :=
+noncomputable def orthoHyperplane (x : {x : E // x ≠ 0}) : Set (Halfspace E) :=
   { Halfspace.mk (pointDualLin x) 0,
     Halfspace.mk (pointDualLin ⟨ -x.1, by rw [neg_ne_zero]; exact x.2 ⟩) 0 }
 
@@ -164,7 +168,7 @@ lemma orthoHyperplanes_mem (X : Set {x : E // x ≠ 0}) :
 
 
 /-- A finite set of halfspaces whose cut space is the subspace `p`, built from a basis of `pᗮ`. -/
-def submoduleCut [FiniteDimensional ℝ E] (p : Subspace ℝ E) : Set (Halfspace E) :=
+noncomputable def submoduleCut [FiniteDimensional ℝ E] (p : Subspace ℝ E) : Set (Halfspace E) :=
   ⋃₀ (orthoHyperplane '' (Subtype.val ⁻¹' (Set.range (Subtype.val ∘ Module.finBasis ℝ pᗮ))))
 
 lemma Submodule_cut_finite [FiniteDimensional ℝ E] (p : Subspace ℝ E) :

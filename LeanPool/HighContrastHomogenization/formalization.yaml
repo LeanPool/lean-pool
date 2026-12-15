@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Homogenization at a polynomial scale in high contrast
+  description: Formalizes polynomial entry into the small-contrast regime, algebraic
+    convergence of coarse blocks, and quantitative stochastic homogenization with
+    correctors, Liouville classification and large-scale regularity. Uses locally
+    uniformly elliptic measurable coefficient fields modulo almost-everywhere equality.
+    The Dirichlet estimate has the documented negative-Sobolev formulation on adapted
+    cells; the random radius is at least one and the effective matrix is existentially
+    produced. Includes the complete production library and its pinned CoarseGraining
+    dependency closure in an isolated support namespace.
+  authors:
+  - Scott Armstrong
+  - Tuomo Kuusi
+  - Amélie Loher
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35B27
+  - 35J15
+  - 60K37
+sources:
+- title: Homogenization at a polynomial scale in high contrast
+  id: https://arxiv.org/abs/2609.27647
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/HighContrastHomogenization
+  id: https://github.com/scottnarmstrong/HighContrastHomogenization
+  relationship: adapts
+  note: 'Source revision recorded on import: 7a13dbcd8d6609264a713373f5c69ceeac870472.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HCPoly.polynomial_homogenization
+  - declaration: HCPoly.polynomial_entry
+  - declaration: HCPoly.algebraic_convergence
+  - declaration: HCPoly.uniform_homogenization
+  - declaration: HCPoly.quenched_convergence
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

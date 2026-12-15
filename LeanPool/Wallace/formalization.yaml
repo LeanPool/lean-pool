@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Wallace problem in ZFC
+  description: Formalizes in ZFC a Hausdorff countably compact group topology without
+    nontrivial convergent sequences on every torsion-free Abelian group of cardinality
+    continuum. It specializes the construction to the rational direct sum and the
+    additive real group, and derives a commutative Tychonoff countably compact cancellative
+    semigroup that is not a group.
+  authors:
+  - Juliane Trianon Fraga
+  - Vinicius de Oliveira Rodrigues
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 22A05
+  - 54D30
+  - 20K20
+sources:
+- title: The Wallace problem and countably compact torsion-free Abelian groups in
+    ZFC
+  id: https://doi.org/10.48550/arXiv.2608.17317
+  relationship: formalizes
+  authors:
+  - Juliane Trianon Fraga
+  - Vinicius de Oliveira Rodrigues
+related_formalizations:
+- name: vo-rodrigues/wallace-problem-zfc-paper
+  id: https://github.com/vo-rodrigues/wallace-problem-zfc-paper
+  relationship: adapts
+  note: 'Source revision recorded on import: 23756864de1f14e272dafb070b97fcdc7cbc75c5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Wallace.commutativeTychonoffWallaceCounterexampleExists
+  - declaration: Wallace.torsionFreeAbelianGroup_mainTheorem_exact
+  - declaration: Wallace.continuumRationalGroup_and_real_mainTheorem
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

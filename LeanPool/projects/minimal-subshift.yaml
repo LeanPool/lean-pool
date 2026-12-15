@@ -1,0 +1,52 @@
+slug: minimal-subshift
+title: A minimal subshift of finite type on a non-finitely generated group
+summary: >-
+  Constructs a countable non-finitely generated group admitting a nontrivial
+  minimal subshift of finite type over a binary alphabet. The proof realizes the
+  Cantor action of Thompson's group V by local constraints and co-induces along a
+  semidirect product. The library includes finite generation of V, normal
+  generation by an explicit three-cycle, and a criterion for minimality in
+  terms of dense orbits.
+branch: symbolic dynamics and group theory
+entry_module: LeanPool.MinimalSubshift
+authors:
+- Linh V. H. Le
+source:
+  title: A Minimal Subshift of Finite Type on a Non-Finitely Generated Group
+  url: https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/blob/e4ffeebbecd610d84f3148c77d0d26d6992c2384/RESEARCH_NOTE.pdf
+  github_repo: linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i
+  commit: e4ffeebbecd610d84f3148c77d0d26d6992c2384
+  announcement_url: https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/commit/e9ba4cf4e99e7c8ee723a3fb8ab76694f8eaf9f2
+  announcement_date: '2026-12-08T03:57:58Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream README discloses extensive AI assistance. The upstream formalization.yaml
+  names Gemini and Claude for proof search and Lean formalization under Linh V. H. Le's direction.
+main_declarations:
+- MinimalSubshift.exists_non_finitely_generated_minimal_subshift
+- MinimalSubshift.closure_SV_eq_top
+- MinimalSubshift.normalClosure_c3_eq_top
+main_results:
+- declaration: MinimalSubshift.exists_non_finitely_generated_minimal_subshift
+  informal: Some countable non-finitely generated group admits a nontrivial minimal subshift of finite type over a finite discrete alphabet.
+  source_ref: Le, Theorem 1 and its proof in §4. This answers Doucha–Melleray–Tsankov
+    (arXiv:2507.05474v2), Question 7.18(i), and Salo (arXiv:2507.06599), Question 1.
+- declaration: MinimalSubshift.closure_SV_eq_top
+  informal: The six specified prefix substitutions generate Thompson's group V.
+  source_ref: Upstream ThompsonVGen.lean, closure_SV_eq_top. Le uses finite generation of V
+    in the proof of Proposition 4(2).
+- declaration: MinimalSubshift.normalClosure_c3_eq_top
+  informal: The normal closure in Thompson's group V of the specified three-cycle is all of V.
+  source_ref: Upstream ThompsonVGen.lean, normalClosure_c3_eq_top, for the cycle on the prefixes
+    00000, 00010, and 00001. Le uses simplicity of V for the analogous step with the cycle on
+    000, 010, and 001 in the proof of Proposition 4(3).
+tags:
+- symbolic-dynamics
+- group-actions
+- thompson-groups
+msc:
+- 37B10
+- 37B05
+- 20F65

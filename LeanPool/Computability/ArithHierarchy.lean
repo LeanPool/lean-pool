@@ -3,7 +3,14 @@ Copyright (c) 2026 Tanner Duve, Elan Roth. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tanner Duve, Elan Roth
 -/
-import LeanPool.Computability.Jump
+module
+
+public import LeanPool.Computability.Jump
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # The Arithmetical Hierarchy
@@ -11,6 +18,8 @@ import LeanPool.Computability.Jump
 This file develops the iterated jump operator, the sets `∅⁽ⁿ⁾`, and the levels `Σ⁰ₙ`, `Π⁰ₙ`,
 `Δ⁰ₙ` of the arithmetical hierarchy relative to oracle computability.
 -/
+
+@[expose] public section
 
 namespace Computability
 
@@ -34,7 +43,7 @@ abbrev K := arithJumpSet 1
 
 /-- A set `A` is decidable in `O` if its indicator is computable in `O`. -/
 def decidableIn (O : Set (ℕ →. ℕ)) (A : Set ℕ) : Prop :=
-  ∃ f : ℕ → Bool, ComputableIn O f ∧ ∀ n, A n ↔ f n = true
+  ∃ f : ℕ → Bool, ComputableIn O f ∧ ∀ n, n ∈ A ↔ f n = true
 
 /-- The base level `Δ⁰₀`: sets decidable in the empty oracle. -/
 def Delta00 (A : Set ℕ) : Prop := decidableIn {} A

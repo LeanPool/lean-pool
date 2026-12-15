@@ -3,9 +3,15 @@ Copyright (c) 2026 Julius Marx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Julius Marx
 -/
+module
+
+public import Mathlib.Data.Set.BooleanAlgebra
+public import LeanPool.MRiscX.Elab.HoareElaborator
+public import LeanPool.MRiscX.Hoare.HoareCore
 import LeanPool.MRiscX.Hoare.HoareTheory
-import LeanPool.MRiscX.Delab.DelabHoare
-import Mathlib.Data.Set.BooleanAlgebra
+import LeanPool.MRiscX.Semantics.MsTheory
+import LeanPool.MRiscX.Util.BasicTheorems
+import Std.Tactic.BVDecide.Normalize.Prop
 
 /-!
 This file contains the hoare rules from the paper of lundberg et al.
@@ -23,6 +29,8 @@ These statements must be valid in order for the conditions for applying the assu
 
 TODO: prove of S_LOOP
 -/
+
+@[expose] public section
 
 /--
 Allows to weaken the Hoare triple by removing a set
@@ -65,7 +73,7 @@ theorem BL_TO_WL : ∀ (code : Code) (P Q : Assertion) (l : UInt64) (L_w L_b L :
   exists s'
   unfold weak
   constructor
-  · apply weak_L_w_with_L_from_L_b <;> try assumption
+  · apply weak_L_w_with_L_from_L_b <;> assumption
   · constructor <;> try assumption
     apply Set.notMem_subset (t := L_b) <;> try assumption
     apply Set.sdiff_subset
@@ -100,7 +108,7 @@ theorem WL_TO_BL : ∀ (c : Code) (P Q : Assertion) (l : UInt64) (L_w L_b L : Se
   constructor
   · intros _
     exists n'
-    try repeat (constructor <;> try assumption)
+    repeat (constructor <;> try assumption)
     · simp_all
     · intros n'' Hn''
       specialize H4' n'' Hn''
@@ -154,13 +162,13 @@ theorem S_SEQ {L_b'' : Set UInt64} :
   specialize HSecondWeak HCode'
   rcases HSecondWeak with ⟨m', ⟨_, HSW2, HSW3, HSW4⟩⟩
   exists s''
-  constructor <;> try assumption
+  constructor
   · unfold weak
     intros HCode
     exists (m + m')
-    constructor <;> try assumption
+    constructor
     · exact Nat.add_gt_zero _ _ HFW1
-    · constructor <;> try assumption
+    · constructor
       · rw [<- HFW2] at HSW2
         simp only [MState.run_n_m_steps_comp] at HSW2
         exact HSW2
@@ -315,7 +323,7 @@ theorem S_LOOP {α : Type} [Preorder α] [WellFoundedLT α] :
         V s = v →
         ∃ s', weak s s' L_w L_b code ∧ Q s' ∧ s'.pc ∉ L_b
   have loop_correct_at : ∀ v, P v := by
-    let wf := (inferInstance : WellFoundedLT α).wf
+    let wf := (inferInstance : WellFoundedLT α)
     intro v0
     apply wf.induction v0
     intro v ih s h_code h_pc hI hV
@@ -337,7 +345,7 @@ theorem S_LOOP {α : Type} [Preorder α] [WellFoundedLT α] :
         specialize hweak'' h_code'
         rcases hweak'' with ⟨m', hm'_pos, hrun', hpc_in, hsafe'⟩
         refine ⟨m + m', Nat.add_gt_zero _ _ hm_pos, ?_, hpc_in, ?_⟩
-        · apply MState.runNSteps_add <;> try assumption
+        · apply MState.runNSteps_add <;> assumption
         · intro n hn
           apply MState.run_n_plus_m_pc_not_in_set (set := (L_w ∪ L_b)) <;> try assumption
           intro n' hn'

@@ -3,11 +3,16 @@ Copyright (c) 2026 Nathan Pflueger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nathan Pflueger
 -/
+module
+
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Int.Basic
-import Mathlib.Data.Int.Interval
-import Mathlib.Tactic.Linarith
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # Auxiliary utilities
@@ -15,6 +20,8 @@ import Mathlib.Tactic.Linarith
 This file contains small helper lemmas. These are all generic -- they are not specific to this
 repository's main objects, so they are collected separately here.
 -/
+
+@[expose] public section
 
 namespace LeanPool.DemazureProduct
 
@@ -73,7 +80,7 @@ lemma min_helper {m n : ℤ} (m_pos : m ≥ 1) (n_pos : n ≥ 1)
   push Not at h
   by_cases m_ge_2 : m ≥ 2
   · have mem_m_dec : ⟨m-1, n⟩ ∈ S := by
-      by_contra! h1
+      by_contra h1
       linarith [h.1 h1]
     exact min_helper (m := m-1) (m_pos := by omega) n_pos mem_m_dec nmem
   have m_one : m = 1 := le_antisymm (by omega) m_pos
@@ -81,7 +88,7 @@ lemma min_helper {m n : ℤ} (m_pos : m ≥ 1) (n_pos : n ≥ 1)
   let h := h.2
   by_cases n_ge_2 : n ≥ 2
   · have mem_n_dec : ⟨1, n-1⟩ ∈ S:= by
-      by_contra! h1
+      by_contra h1
       linarith [h h1]
     exact min_helper m_pos (n := n-1) (n_pos := by omega) mem_n_dec nmem
   have n_one : n = 1 := le_antisymm (by omega) n_pos

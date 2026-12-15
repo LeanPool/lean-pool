@@ -3,11 +3,12 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ryan McCorvie, Jack McCarthy
 -/
-import Mathlib.Analysis.Complex.Circle
+module
+
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Topology.Homeomorph.Quotient
+public import Mathlib.Topology.UnitInterval
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Data.Setoid.Basic
-import Mathlib.Topology.Homeomorph.Quotient
-import Mathlib.Topology.UnitInterval
 
 /-!
 # Polygonal quotient spaces
@@ -28,6 +29,8 @@ empty-word sphere. The cell-complex adapter therefore presents the sphere as two
 oriented monogons instead of using `PolygonCell 0`. Keeping that choice out of this generic layer
 prevents a side-free disk from silently acquiring the wrong topology.
 -/
+
+@[expose] public section
 
 namespace LeanEval
 namespace Topology
@@ -190,12 +193,12 @@ theorem iUnion_range_side {n : ℕ} (hn : 0 < n) :
 
 /-- The unique side of a monogon is a loop. -/
 theorem side_zero_eq_side_one_monogon (i : Fin 1) : side i 0 = side i 1 := by
-  simpa using (side_one_eq_rotate_zero i).symm
+  simpa only [finRotate_one, Equiv.refl_apply] using (side_one_eq_rotate_zero i).symm
 
 /-- The two sides of a digon meet at their middle vertex. -/
 theorem side_zero_one_eq_side_one_zero_digon :
     side (0 : Fin 2) 1 = side (1 : Fin 2) 0 := by
-  simpa using side_one_eq_rotate_zero (0 : Fin 2)
+  simpa only [Fin.isValue, finRotate_apply, zero_add] using side_one_eq_rotate_zero (0 : Fin 2)
 
 end PolygonCell
 

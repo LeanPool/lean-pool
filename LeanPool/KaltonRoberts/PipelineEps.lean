@@ -13,14 +13,26 @@ then concludes the exact `C₂` bound via `∀ ε > 0, M ≤ C₂ + ε ⟹ M ≤
 
 **Reference**: Section 5 of the companion paper.
 -/
+module
+
+public import LeanPool.KaltonRoberts.Collections
+import LeanPool.KaltonRoberts.Lemmas
+import LeanPool.KaltonRoberts.Numerical
 import LeanPool.KaltonRoberts.Pipeline
-import LeanPool.KaltonRoberts.EpsilonRecombination
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Epsilon pipeline
 
 Spine theorems with epsilon-loss recombination and the final exact `C₂` bound.
 -/
+
+@[expose] public section
 
 namespace KaltonRoberts
 
@@ -190,7 +202,7 @@ lemma spine_case2_eps
     M ≤ ↑C₂ + 2 * ε := by
   -- Apply hmix to the augmented collection to get the deficit
   obtain ⟨C_def, hC_def⟩ := hmix cert.augPosCollection cert.negMass (by
-    grind +suggestions) (by
+    grind [DualCertificate.negMass_nonneg]) (by
     linarith) (by
     exact fun i => DualCertificate.augPosCollection_itemFreq cert i |> le_of_eq)
     (cert.negMass * (1 - g Finset.univ)) (by

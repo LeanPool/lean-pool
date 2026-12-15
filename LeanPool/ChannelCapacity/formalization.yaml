@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Uniqueness of Shannon Capacity-Achieving Priors
+  description: 'Formalizes uniqueness of the capacity-achieving input distribution
+    for a Markov-kernel channel in three aligned layers: a finite-alphabet theorem
+    (compactness, continuity, and strict concavity of mutual information on Mathlib''s
+    weak topology for `ProbabilityMeasure`), a concrete discharged theorem for compact-Polish
+    channels with a common strictly positive jointly continuous density, and a general
+    measure-theoretic packaging that isolates the abstract well-conditioning hypotheses,
+    plus a counterexample showing pairwise-distinct rows do not give an injective
+    prior pushforward (the non-degeneracy required for uniqueness).'
+  authors:
+  - Adam Benenson
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 94A17
+  - 94A15
+  - 60A10
+sources:
+- title: Elements of Information Theory
+  id: https://doi.org/10.1002/047174882X
+  relationship: formalizes
+  authors:
+  - Thomas M. Cover
+  - Joy A. Thomas
+related_formalizations:
+- name: abenenson/channel-capacity
+  id: https://github.com/abenenson/channel-capacity
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ChannelCapacity.exists_unique_capacity_achieving_prior_of_finite
+  - declaration: ChannelCapacity.exists_unique_capacity_achieving_prior_discharged
+  - declaration: ChannelCapacity.exists_unique_capacity_achieving_prior
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

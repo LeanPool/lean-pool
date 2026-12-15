@@ -3,13 +3,16 @@ Copyright (c) 2024 Monica Omar. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Monica Omar
 -/
+module
 
-import LeanPool.Monlib4.LinearAlgebra.IsReal
 -- import LeanPool.Monlib4.LinearAlgebra.MyIps.Nontracial
-import LeanPool.Monlib4.LinearAlgebra.Ips.OpUnop
-import LeanPool.Monlib4.LinearAlgebra.QuantumSet.Basic
-import LeanPool.Monlib4.LinearAlgebra.Ips.MulOp
-import LeanPool.Monlib4.LinearAlgebra.TensorProduct.FiniteDimensional
+public import LeanPool.Monlib4.LinearAlgebra.QuantumSet.Basic
+public import LeanPool.Monlib4.LinearAlgebra.Ips.MulOp
+import LeanPool.Monlib4.LinearAlgebra.End
+import LeanPool.Monlib4.LinearAlgebra.Ips.Basic
+import LeanPool.Monlib4.LinearAlgebra.Ips.TensorHilbert
+import Mathlib.FieldTheory.Finiteness
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Symmetry Maps for Quantum Sets
@@ -17,6 +20,8 @@ import LeanPool.Monlib4.LinearAlgebra.TensorProduct.FiniteDimensional
 This file restores the upstream symmetry map on linear maps between quantum
 sets, together with its interaction with modular automorphisms and `Psi`.
 -/
+
+@[expose] public section
 
 /-- The symmetry map sends a linear map to the adjoint of its real conjugate. -/
 @[simps]
@@ -84,15 +89,15 @@ variable {A B : Type*} [ha : starAlgebra A] [hb : starAlgebra B]
 theorem symmMap_rankOne_apply (a : A) (b : B) :
     symmMap _ _ _ (|a⟩⟨b| : B →ₗ[ℂ] A) =
       |hb.modAut (-(2*hB.k)-1) (star b)⟩⟨star a| :=
-letI := FiniteDimensional.complete ℂ A
-letI := FiniteDimensional.complete ℂ B
+letI := FiniteDimensional.completeSpace ℂ A
+letI := FiniteDimensional.completeSpace ℂ B
 by rw [symmMap_apply, rankOne_real, ContinuousLinearMap.linearMap_adjoint, rankOne_adjoint]
 
 theorem symmMap_symm_rankOne_apply (a : A) (b : B) :
     (symmMap _ _ _).symm (|a⟩⟨b| : B →ₗ[ℂ] A) =
       |star b⟩⟨ha.modAut (-(2*hA.k)-1) (star a)| :=
-letI := FiniteDimensional.complete ℂ A
-letI := FiniteDimensional.complete ℂ B
+letI := FiniteDimensional.completeSpace ℂ A
+letI := FiniteDimensional.completeSpace ℂ B
 by rw [symmMap_symm_apply, ContinuousLinearMap.linearMap_adjoint, rankOne_adjoint, rankOne_real]
 
 open scoped BigOperators
@@ -327,7 +332,7 @@ theorem symmMap_eq_self_tfae (f : B →ₗ[ℂ] B) (gns : hB.k = 0) :
         ∀ x y : B, counit (f x * y) = (counit (x * f y) : ℂ)] := by
   tfae_have 1 ↔ 2 := by rw [← LinearEquiv.eq_symm_apply, eq_comm]
   tfae_have 1 ↔ 3 := by rw [symmMap_apply, LinearMap.adjoint_eq_iff]
-  have := List.TFAE.out (symmMap_eq_conj_modAut_tfae f) 1 2
+  have := List.TFAE.out (symmMap_eq_conj_modAut_tfae f) 2 3
   simp only [gns, neg_zero, starAlgebra.modAut_zero, AlgEquiv.one_toLinearMap,
     LinearMap.one_comp, LinearMap.comp_one] at this
   tfae_finish

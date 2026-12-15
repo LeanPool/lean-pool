@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: General smooth-reference convergence for a C19 Klein-Gordon lattice
+  description: >-
+    Finite-mode Klein-Gordon and Schrodinger readouts from a reciprocal C19
+    lattice action, and finite-horizon scalar evolution estimates for standard
+    Klein-Gordon references with C19 Hessian isotropy and uniform fourth
+    derivatives along the sample lines. A uniform time-derivative bound over
+    the family yields sitewise convergence in position and staggered velocity
+    when the step, initial phase error bound, and fourth bond-derivative bound vanish.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 35L05
+  - 35Q40
+  - 65M12
+  - 81T25
+sources:
+- title: Lean Klein-Gordon and Schrodinger Derivation
+  id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/267aa174933cae6ddf1f7807a5198a5a318d8572
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization revision.
+related_formalizations:
+- name: gpartin/LeanKleinGordonDerivation
+  id: https://github.com/gpartin/LeanKleinGordonDerivation
+  relationship: adapts
+  note: >-
+    Source revision recorded on import:
+    267aa174933cae6ddf1f7807a5198a5a318d8572.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger
+  - declaration: KleinGordonFormal.smooth_standard_KG_native_evolution_bound
+  - declaration: KleinGordonFormal.smooth_standard_KG_family_converges
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by AI under human direction.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

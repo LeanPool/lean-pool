@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Improved Lower Bounds for Strong n-Conjectures
+  description: Formalizes the disproof of Ramaekers's conjecture, constructing tuple
+    families whose abc-style quality stays bounded above 1, and proves Browkin-Brzezinski
+    lower bounds on the quality of the n-conjecture tuples.
+  authors:
+  - Jeremy Tan
+  license: MIT
+classification:
+  msc2020:
+  - 11A41
+  - 11D75
+sources:
+- title: Improved Lower Bounds for Strong n-Conjectures
+  id: https://doi.org/10.1017/S1446788725000084
+  relationship: formalizes
+  authors:
+  - Rupert Hölzl
+  - Sören Kleine
+  - Frank Stephan
+related_formalizations:
+- name: Parcly-Taxel/Redhill
+  id: https://github.com/Parcly-Taxel/Redhill
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: not_ramaekersConjecture_ge_six
+  - declaration: le_quality_nConjectureTuples
+  - declaration: RamaekersConjecture
+  - declaration: not_ramaekersConjecture_odd_ge_five
+  - declaration: not_ramaekersConjecture_five
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

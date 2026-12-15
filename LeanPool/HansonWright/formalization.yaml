@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Hanson-Wright inequality for sub-Gaussian quadratic forms
+  description: Proves the finite-dimensional Hanson-Wright concentration inequality
+    for quadratic forms of independent mean-zero sub-Gaussian real random variables
+    whose maximum least global-MGF sub-Gaussian scale is positive, for matrices with
+    positive Frobenius and operator norms. The bound uses the fixed universal coefficient
+    1 / (256 * exp(1)^2). This is the MGF normalization of the usual result; no formal
+    identification with an Orlicz psi-2 norm is claimed. The development derives the
+    required moment-generating-function certificate instead of assuming it, and contributes
+    reusable scalar Bernstein, Chernoff, cumulant, sub-Gaussian-process, and finite-maximum
+    infrastructure.
+  authors:
+  - Yuanhe Zhang
+  - Jason D. Lee
+  - Fanghui Liu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60E15
+  - 60B20
+  - 62H12
+sources:
+- title: High-Dimensional Probability (second edition)
+  id: https://doi.org/10.1017/9781009490672
+  relationship: formalizes
+  authors:
+  - Roman Vershynin
+related_formalizations:
+- name: Lean-MoDS/StatsMLlib
+  id: https://github.com/Lean-MoDS/StatsMLlib
+  relationship: adapts
+  note: 'Source revision recorded on import: 37286c3d2c7e17642fbe26988be40f3ff982f944.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.HansonWright.hanson_wright_inequality_hdp
+  - declaration: LeanPool.HansonWright.hasHansonWrightMGF_of_subgaussian
+  - declaration: LeanPool.bernstein_inequality
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

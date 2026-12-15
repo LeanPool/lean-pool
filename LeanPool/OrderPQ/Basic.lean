@@ -3,14 +3,27 @@ Copyright (c) 2026 Scott Harper, Peiran Wu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Harper, Peiran Wu
 -/
+module
 
-import Mathlib.GroupTheory.Sylow
-import LeanPool.OrderPQ.MulZMod
+public import Mathlib.GroupTheory.Sylow
+public import LeanPool.OrderPQ.MulZMod
+public import Mathlib.GroupTheory.SemidirectProduct
+import LeanPool.OrderPQ.IsCyclic
+import LeanPool.OrderPQ.MonoidHom
+import LeanPool.OrderPQ.PrimeOrder
 import LeanPool.OrderPQ.SemidirectProduct
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # LeanPool.OrderPQ.Basic
 -/
+
+@[expose] public section
 
 attribute [local implicit_reducible]
   MulZMod instMulMulZMod instMulOneClassMulZMod instGroupMulZMod
@@ -148,8 +161,7 @@ lemma nonempty_mulEquiv_semidirectProduct_of_card_eq_prime_mul_prime
   have hQ_normal : Subgroup.Normal (Q : Subgroup G) := by
     rw [← Subgroup.normalizer_eq_top_iff, ← Subgroup.index_eq_one]
     trans Nat.card (Sylow q G)
-    · convert Q.card_eq_index_normalizer.symm using 3
-      exact Q.coe_coe
+    · exact Q.card_eq_index_normalizer.symm
     refine (Nat.Prime.eq_one_or_self_of_dvd (hp.elim) (Nat.card (Sylow q G)) ?_).resolve_right ?_
     · convert Sylow.card_dvd_index Q using 1; symm
       rw [← Nat.mul_left_cancel_iff (Nat.zero_lt_of_ne_zero hq.elim.ne_zero), mul_comm]

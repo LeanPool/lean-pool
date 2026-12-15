@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sum of sets in several dimensions
+  description: Proves Ruzsa's lower bound for sumsets in R^D. If A and B are finite
+    with B nonempty, |B| ≤ |A| and A + B of affine dimension d, then |A + B| ≥ |A|
+    + Σ_{t=1}^{|B|-1} min(d, |A| - t), and this bound is attained in R^d whenever
+    d ≥ 1 and |A| ≥ d + 1, so it is the exact minimum. Derives the asymmetric form
+    of Freiman's lemma, |A + B| ≥ |A| + d|B| - d(d+1)/2. Defines the Freiman dimension
+    of a finite subset of a commutative monoid, transfers the bound to sets with a
+    Freiman model in R^r, and shows that a set X with |X + X| ≤ κ|X| has Freiman dimension
+    at most 2κ - 1 and at most κ - 1 + κ(2κ - 1)/|X|.
+  authors:
+  - Gabriel Dahia
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11P70
+  - 11B13
+  - 11B75
+sources:
+- title: Sum of sets in several dimensions
+  id: https://doi.org/10.1007/BF01302969
+  relationship: formalizes
+  authors:
+  - Imre Z. Ruzsa
+related_formalizations:
+- name: gdahia/SumOfSetsInSeveralDimensions
+  id: https://github.com/gdahia/SumOfSetsInSeveralDimensions
+  relationship: adapts
+  note: 'Source revision recorded on import: bd2694b89fbe18ee5c4365a6330eba36d9f7ed8e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SumOfSetsInSeveralDimensions.card_add_sum_min_le_card_add_of_finrank_span_sub_eq
+  - declaration: SumOfSetsInSeveralDimensions.card_add_mul_card_le_card_add_add_of_le_finrank_span_sub
+  - declaration: SumOfSetsInSeveralDimensions.sInf_card_add_eq_add_sum_min
+  - declaration: SumOfSetsInSeveralDimensions.freimanDim_le_two_mul_sub_one_of_card_add_le
+  - declaration: SumOfSetsInSeveralDimensions.sInf_card_add_of_finrank_span_sub_right_eq_add_sum_min
+  - declaration: SumOfSetsInSeveralDimensions.freimanDim_le_sub_one_add_mul_div_card_of_card_add_le
+  - declaration: SumOfSetsInSeveralDimensions.card_add_sum_min_le_of_freimanDim_union
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

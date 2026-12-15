@@ -3,19 +3,20 @@ Copyright (c) 2026 OpenAI. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.Probability.CDF
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.Convex.Integral
-import Mathlib.MeasureTheory.Integral.Average
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import Mathlib.Probability.CDF
-import Mathlib.Topology.Order.IntermediateValue
 
 /-!
 # Probability lemmas for Grünbaum's inequality
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal Topology
@@ -66,7 +67,7 @@ lemma nullSingletonClass_map_uniform
     (measurableSet_singleton t).preimage L.measurable
   have hzero : volume ((L ⁻¹' ({t} : Set ℝ)) ∩ K) = 0 :=
     measure_mono_null inter_subset_left (volume_preimage_singleton_eq_zero L hL t)
-  rw [Measure.map_apply L.measurable (measurableSet_singleton t), Measure.smul_apply,
+  rw [Measure.map_apply L.measurable (measurableSet_singleton t), smul_apply,
     Measure.restrict_apply hm, hzero, smul_zero]
 
 end Projection
@@ -327,7 +328,7 @@ lemma isProbabilityMeasure_uniformVolume (K : Set E)
     (hK0 : volume K ≠ 0) (hKtop : volume K ≠ ∞) :
     IsProbabilityMeasure (uniformVolume K) := by
   constructor
-  simp only [uniformVolume, Measure.smul_apply,
+  simp only [uniformVolume, smul_apply,
     Measure.restrict_apply_univ, smul_eq_mul]
   exact ENNReal.inv_mul_cancel hK0 hKtop
 

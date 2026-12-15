@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Sensitivity Conjecture: sqrt(deg) <= sensitivity'
+  description: Formalizes the quantitative Nisan-Szegedy/Huang sensitivity theorem
+    for Boolean functions.
+  authors:
+  - Samuel Schlesinger
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 06E30
+  - 68Q17
+sources:
+- title: 'Sensitivity Conjecture: sqrt(deg) <= sensitivity'
+  id: https://doi.org/10.4007/annals.2019.190.3.6
+  relationship: formalizes
+related_formalizations:
+- name: SamuelSchlesinger/sensitivity-conjecture
+  id: https://github.com/SamuelSchlesinger/sensitivity-conjecture
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPoolSensitivity.sensitivity_ge_sqrt_degree
+  - declaration: LeanPoolSensitivity.degree_le_sensitivity_sq
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

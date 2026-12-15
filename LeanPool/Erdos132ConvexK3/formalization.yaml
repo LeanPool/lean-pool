@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Convex Three-Distance Degree-Six Theorem and Exceptional-Word Closures
+  description: Proves that every finite cyclically strictly convex planar configuration
+    has a vertex incident to at most six edges from its three largest distance classes.
+    The proof selects a maximal-gap vertex and coordinated majorants, closes all exceptional
+    inner branches, performs the five-row enumeration, and transports all thirteen
+    canonical cover words to four shared full-two-rung, anti-saturation, terminal-cage,
+    and four-edge-cage predicates. It also proves exceptional-count rigidity and an
+    explicit heptagon refutation of a tempting stronger majorant claim, with rational
+    regression witnesses. This settles the all-n k=3 instance of the paper's suggested
+    degree-2k convex bound; Morić--Pritchard proved the corresponding top-three edge
+    bound for sufficiently large n. It does not settle the general-k suggestion or
+    the general Erdős problem 132.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C10
+  - 05C12
+sources:
+- title: On the Graph of Large Distances
+  id: https://doi.org/10.1007/BF02187746
+  relationship: formalizes
+  authors:
+  - Paul Erdős
+  - László Lovász
+  - Katalin Vesztergombi
+related_formalizations:
+- name: lyfar/erdos-132-convex-k3-lean
+  id: https://github.com/lyfar/erdos-132-convex-k3-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.Erdos132ConvexK3.convex_top_three_degree_six
+  - declaration: LeanPool.Erdos132ConvexK3.convex_top_three_draft_reduction_complete
+  - declaration: LeanPool.Erdos132ConvexK3.global_thirteen_word_closure_complete
+  - declaration: LeanPool.Erdos132ConvexK3.concrete_word_closures
+  - declaration: LeanPool.Erdos132ConvexK3.fullTwoRung_realization_degree_le_six
+  - declaration: LeanPool.Erdos132ConvexK3.convex_k3_degree_six_of_reduction
+  - declaration: LeanPool.Erdos132ConvexK3.coordinated_exceptional_count_rigidity
+  - declaration: LeanPool.Erdos132ConvexK3.coordinated_exceptional_rank_and_exchange_obstruction
+  - declaration: LeanPool.Erdos132ConvexK3.heptagon_nondiameter_edge_is_majorant
+  - declaration: LeanPool.Erdos132ConvexK3.Witnesses.ninePoint_top_three
+  - declaration: LeanPool.Erdos132ConvexK3.Witnesses.rationalHexagon_top_three
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

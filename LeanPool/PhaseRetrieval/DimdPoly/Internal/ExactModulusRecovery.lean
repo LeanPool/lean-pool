@@ -3,20 +3,23 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
+module
+
+public import Mathlib.RingTheory.Polynomial.Hermite.Basic
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.ImportedAnalyticInputs
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.TensorBasis
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Fourier.LpSpace
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Moments.ComplexMGF
-import Mathlib.RingTheory.Polynomial.Hermite.Basic
-import Mathlib.Topology.Algebra.Module.Cardinality
-import LeanPool.PhaseRetrieval.DimdPoly.Internal.TensorBasis
+import Mathlib.RingTheory.Finiteness.Prod
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # ExactModulusRecovery -/
+
+@[expose] public section
 
 
 noncomputable section
@@ -63,26 +66,22 @@ private lemma piPow_quarter_sq_mul_half :
     norm_num
   exact_mod_cast hpi_real
 
-private lemma piPowQuarterC_sq :
-    (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) ^ 2) =
-      ((Real.pi ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) := by
-  rw [sq, ← Complex.ofReal_mul]
-  congr 1
-  rw [← Real.rpow_add Real.pi_pos]
-  norm_num
-
-private lemma cexp_neg_half_sq_sq (t : ℝ) :
-    Complex.exp (-((t : ℂ) ^ 2 / 2)) * Complex.exp (-((t : ℂ) ^ 2 / 2)) =
-      ((Real.exp (-(t ^ (2 : ℕ))) : ℝ) : ℂ) := by
-  rw [← Complex.exp_add, show -((t : ℂ) ^ 2 / 2) + -((t : ℂ) ^ 2 / 2) =
-    ((-(t ^ (2 : ℕ)) : ℝ) : ℂ) by push_cast; ring, Complex.ofReal_exp]
+private lemma integral_normalized_cexp_quadratic (b c : ℂ) :
+    (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) ^ 2) *
+        (∫ t : ℝ, Complex.exp (-(1 : ℂ) * (t : ℂ) ^ 2 + b * (t : ℂ) + c)) =
+      Complex.exp (c + b ^ 2 / 4) := by
+  rw [integral_cexp_quadratic (by norm_num : (-1 : ℂ).re < 0)]
+  simp only [neg_neg, div_one, mul_neg, mul_one, div_neg, sub_neg_eq_add]
+  rw [← mul_assoc, show -(1 / 4 : ℝ) = -1 / 4 by ring,
+    piPow_quarter_sq_mul_half, one_mul]
 
 private lemma star_sub_div_sqrtTwo (x ω : ℝ) :
     star (((x : ℂ) - (2 * Real.pi : ℂ) * Complex.I * (ω : ℂ)) /
         (Real.sqrt 2 : ℂ)) =
       ((x : ℂ) + (2 * Real.pi : ℂ) * Complex.I * (ω : ℂ)) /
         (Real.sqrt 2 : ℂ) := by
-  simp_all
+  simp only [star_div₀, star_sub, RCLike.star_def, Complex.conj_ofReal, star_mul', star_ofNat,
+    Complex.conj_I, mul_neg, neg_mul, sub_neg_eq_add]
 
 /-- `realHermiteGenerating`: real Hermite Generating. -/
 noncomputable def realHermiteGenerating (t : ℝ) (u : ℂ) : ℂ :=
@@ -96,7 +95,7 @@ theorem realHermiteGenerating_conj (t : ℝ) (u : ℂ) :
   rw [star_mul]
   have hpi : star (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ)) =
       (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ)) := by
-    simp_all
+    simp_all only [one_div, RCLike.star_def, Complex.conj_ofReal]
   rw [hpi, mul_comm]
   congr 1
   change (starRingEnd ℂ)
@@ -105,7 +104,8 @@ theorem realHermiteGenerating_conj (t : ℝ) (u : ℂ) :
   rw [← Complex.exp_conj]
   congr 1
   have htwo : (starRingEnd ℂ) 2 = (2 : ℂ) := Complex.conj_ofReal 2
-  simp_all
+  simp_all only [one_div, RCLike.star_def, Complex.conj_ofReal, map_sub, map_add, map_neg, map_div₀,
+    map_pow, map_mul]
 
 theorem realHermiteGenerating_hasDerivAt (t : ℝ) (u : ℂ) :
     HasDerivAt (realHermiteGenerating t)
@@ -123,16 +123,14 @@ theorem realHermiteGenerating_hasDerivAt (t : ℝ) (u : ℂ) :
     have hquad : HasDerivAt (fun v : ℂ => v ^ 2 / 2) u u := by
       simpa [id, two_mul] using
         HasDerivAt.div_const ((hasDerivAt_id u).fun_pow 2) 2
-    convert ((hlin.add_const (-(((t : ℂ) ^ 2) / 2))).sub hquad) using 1 <;>
-      first
-      | rfl
-      | (funext v; simp only [Pi.sub_apply]; ring_nf)
+    convert ((hlin.add_const (-(((t : ℂ) ^ 2) / 2))).sub hquad) using 1
+    funext v
+    simp only [Pi.sub_apply]
+    ring_nf
   unfold realHermiteGenerating
   convert HasDerivAt.const_mul
-    (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ)) hpoly.cexp using 1 <;>
-      first
-      | rfl
-      | ring
+    (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ)) hpoly.cexp using 1
+  ring
 
 theorem realHermiteGenerating_integral_mul (u w : ℂ) :
     (∫ t : ℝ, realHermiteGenerating t u * realHermiteGenerating t w) =
@@ -165,14 +163,12 @@ theorem realHermiteGenerating_integral_mul (u w : ℂ) :
     ring
   simp_rw [hquad]
   rw [MeasureTheory.integral_const_mul]
-  rw [integral_cexp_quadratic]
-  · simp only [a, b, c]
-    ring_nf
-    rw [sqrtTwoC_sq]
-    ring_nf
-    rw [piPow_quarter_sq_mul_half]
-    ring_nf
-  · simp
+  rw [← sq, integral_normalized_cexp_quadratic]
+  congr 1
+  dsimp [b, c]
+  ring_nf
+  rw [sqrtTwoC_sq]
+  ring
 
 theorem realHermiteGenerating_integral_mul_conj (u w : ℂ) :
     (∫ t : ℝ, realHermiteGenerating t u * star (realHermiteGenerating t w)) =
@@ -236,12 +232,7 @@ theorem realHermiteGenerating_stft_integral_raw
     ring
   simp_rw [hquad]
   rw [MeasureTheory.integral_const_mul]
-  rw [integral_cexp_quadratic]
-  · simp only [a, b, c]
-    ring_nf
-    rw [piPow_quarter_sq_mul_half]
-    ring_nf
-  · simp
+  simpa only [a, b, c, sq] using integral_normalized_cexp_quadratic b c
 
 theorem realHermiteGenerating_integral_shift_mul_modulated_completed
     (u v : ℂ) (x ω : ℝ) :
@@ -392,12 +383,7 @@ theorem realHermiteGenerating_ambiguity_integral_raw
             rw [← Complex.exp_add, ← Complex.exp_add]
   simp_rw [hquad]
   rw [MeasureTheory.integral_const_mul]
-  rw [integral_cexp_quadratic]
-  · simp only [a, b, c]
-    ring_nf
-    rw [piPow_quarter_sq_mul_half]
-    ring_nf
-  · simp
+  simpa only [a, b, c, sq] using integral_normalized_cexp_quadratic b c
 
 theorem realHermiteGenerating_ambiguity_integral_linear_form
     (x ω : ℝ) (u v : ℂ) :
@@ -460,7 +446,7 @@ theorem realHermiteGenerating_ambiguity_integral_conj_raw
           (((Real.sqrt 2 : ℂ) * (u + star v) -
               (2 * Real.pi : ℂ) * Complex.I * (ω : ℂ)) ^ 2) / 4) := by
   simp_rw [realHermiteGenerating_conj]
-  simpa using realHermiteGenerating_ambiguity_integral_raw x ω u (star v)
+  exact realHermiteGenerating_ambiguity_integral_raw x ω u (star v)
 
 theorem realHermiteGenerating_ambiguity_integral_conj_kernel
     (x ω : ℝ) (u v : ℂ) :
@@ -504,7 +490,7 @@ theorem realHermiteGenerating_ambiguity_integral_independent_kernel
               (Real.sqrt 2 : ℂ)) * w) *
         Complex.ofReal
           (Real.exp (-((x ^ 2 + (2 * Real.pi) ^ 2 * ω ^ 2) / 4))) := by
-  simpa using realHermiteGenerating_ambiguity_integral_kernel x ω u w
+  exact realHermiteGenerating_ambiguity_integral_kernel x ω u w
 
 /-- `shiftedGeneratingRightDerivBoundConstant`: shifted Generating Right Deriv Bound Constant. -/
 noncomputable def shiftedGeneratingRightDerivBoundConstant
@@ -580,7 +566,7 @@ theorem hasDerivAt_integral_fixed_mul_shifted_modulated_realHermiteGenerating_ri
           ((inner ℝ ω t : ℝ) : ℂ)))
     (bound := bound) hs hF_meas hF_int hF'_meas h_bound bound_integrable ?_).2
   exact ae_of_all _ fun t z _ => by
-    simpa [mul_assoc] using
+    exact
       ((realHermiteGenerating_hasDerivAt (t - (1 / 2 : ℝ) * x) z).const_mul
         (phi t)).mul_const
           (Complex.exp (-(2 * Real.pi : ℂ) * Complex.I *
@@ -664,6 +650,8 @@ theorem hasDerivAt_integral_shifted_generating_mul_modulated_right_closed
   let E : ℂ :=
     Complex.ofReal
       (Real.exp (-((x ^ 2 + (2 * Real.pi) ^ 2 * ω ^ 2) / 4)))
+  change HasDerivAt _
+    (((u - star z) * Complex.exp (u * w0 + z * u - star z * w0)) * E) w0
   have hfun :
       (fun w : ℂ => ∫ t : ℝ,
         realHermiteGenerating (t + x / 2) u *
@@ -671,21 +659,15 @@ theorem hasDerivAt_integral_shifted_generating_mul_modulated_right_closed
             Complex.exp (-(2 * Real.pi : ℂ) * Complex.I * (ω * t : ℂ))) =
       fun w : ℂ => Complex.exp (u * w + z * u - star z * w) * E := by
     funext w
-    simpa [z, E] using
-      realHermiteGenerating_ambiguity_integral_independent_kernel x ω u w
+    exact realHermiteGenerating_ambiguity_integral_independent_kernel x ω u w
   rw [hfun]
   have hu : HasDerivAt (fun w : ℂ => u * w) u w0 := by
-    simpa using HasDerivAt.const_mul u (hasDerivAt_id w0)
+    simpa only [id_eq, mul_one] using HasDerivAt.const_mul u (hasDerivAt_id w0)
   have hz : HasDerivAt (fun w : ℂ => star z * w) (star z) w0 := by
-    simpa using HasDerivAt.const_mul (star z) (hasDerivAt_id w0)
-  have hlin :
-      HasDerivAt (fun w : ℂ => u * w + z * u - star z * w) (u - star z) w0 := by
-    have h := (hu.add_const (z * u)).sub hz
-    have heq : (fun w : ℂ => u * w + z * u - star z * w) =
-        (fun x => u * x + z * u) - fun w => star z * w := by
-      funext w; simp [Pi.sub_apply]
-    rw [heq]; exact h
-  simpa [z, E, mul_assoc, mul_left_comm, mul_comm] using hlin.cexp.mul_const E
+    simpa only [id_eq, mul_one] using HasDerivAt.const_mul (star z) (hasDerivAt_id w0)
+  have hlin := (hu.add_const (z * u)).sub hz
+  exact (hlin.cexp.mul_const E).congr_deriv
+    (congrArg (fun value : ℂ => value * E) (mul_comm _ _))
 
 theorem hasDerivAt_integral_shifted_generating_mul_modulated_left_closed
     (u0 w : ℂ) (x ω : ℝ) :
@@ -712,6 +694,8 @@ theorem hasDerivAt_integral_shifted_generating_mul_modulated_left_closed
   let E : ℂ :=
     Complex.ofReal
       (Real.exp (-((x ^ 2 + (2 * Real.pi) ^ 2 * ω ^ 2) / 4)))
+  change HasDerivAt _
+    (((w + z) * Complex.exp (u0 * w + z * u0 - star z * w)) * E) u0
   have hfun :
       (fun u : ℂ => ∫ t : ℝ,
         realHermiteGenerating (t + x / 2) u *
@@ -719,18 +703,15 @@ theorem hasDerivAt_integral_shifted_generating_mul_modulated_left_closed
             Complex.exp (-(2 * Real.pi : ℂ) * Complex.I * (ω * t : ℂ))) =
       fun u : ℂ => Complex.exp (u * w + z * u - star z * w) * E := by
     funext u
-    simpa [z, E] using
-      realHermiteGenerating_ambiguity_integral_independent_kernel x ω u w
+    exact realHermiteGenerating_ambiguity_integral_independent_kernel x ω u w
   rw [hfun]
   have hw : HasDerivAt (fun u : ℂ => u * w) w u0 := by
-    simpa using HasDerivAt.mul_const (hasDerivAt_id u0) w
+    simpa only [id_eq, one_mul] using HasDerivAt.mul_const (hasDerivAt_id u0) w
   have hz : HasDerivAt (fun u : ℂ => z * u) z u0 := by
-    simpa using HasDerivAt.const_mul z (hasDerivAt_id u0)
-  have hlin :
-      HasDerivAt (fun u : ℂ => u * w + z * u - star z * w) (w + z) u0 := by
-    simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-      (hw.add hz).sub_const (star z * w)
-  simpa [z, E, mul_assoc, mul_left_comm, mul_comm] using hlin.cexp.mul_const E
+    simpa only [id_eq, mul_one] using HasDerivAt.const_mul z (hasDerivAt_id u0)
+  have hlin := (hw.add hz).sub_const (star z * w)
+  exact (hlin.cexp.mul_const E).congr_deriv
+    (congrArg (fun value : ℂ => value * E) (mul_comm _ _))
 
 theorem iteratedDeriv_cexp_mul_right_at_zero (n : ℕ) (w : ℂ) :
     iteratedDeriv n (fun u : ℂ => Complex.exp (u * w)) 0 = w ^ n := by
@@ -787,31 +768,6 @@ private theorem iteratedDeriv_cexp_ambiguity_kernel_u_at_zero
     ring]
   rw [iteratedDeriv_cexp_affine_at_zero]
 
-private theorem iteratedDeriv_cexp_ambiguity_kernel_diag_at_zero_sum
-    (k : ℕ) (z : ℂ) :
-    iteratedDeriv k
-      (fun w : ℂ =>
-        iteratedDeriv k
-          (fun u : ℂ => Complex.exp (u * w + z * u - star z * w)) 0) 0 =
-      ∑ i ∈ Finset.range (k + 1),
-        (k.choose i : ℂ) *
-          (((k.descFactorial i : ℕ) : ℂ) * z ^ (k - i)) *
-            (-(star z)) ^ (k - i) := by
-  rw [show
-      (fun w : ℂ =>
-        iteratedDeriv k
-          (fun u : ℂ => Complex.exp (u * w + z * u - star z * w)) 0) =
-      fun w : ℂ => (w + z) ^ k * Complex.exp (-(star z) * w) by
-    funext w
-    exact iteratedDeriv_cexp_ambiguity_kernel_u_at_zero k z w]
-  rw [iteratedDeriv_fun_mul]
-  · apply Finset.sum_congr rfl
-    intro i hi
-    rw [iteratedDeriv_shifted_pow_at_zero, iteratedDeriv_cexp_const_mul]
-    simp [mul_assoc]
-  · fun_prop
-  · fun_prop
-
 private theorem iteratedDeriv_cexp_ambiguity_kernel_at_zero_sum
     (n k : ℕ) (z : ℂ) :
     iteratedDeriv k
@@ -848,25 +804,6 @@ private theorem neg_one_pow_mul_of_le (k i : ℕ) (hi : i ≤ k) :
     _ = (-1 : ℂ) ^ (k - i) * ((-1 : ℂ) ^ 2) ^ i := by rw [pow_add, pow_mul]
     _ = (-1 : ℂ) ^ (k - i) := by norm_num
 
-private theorem cexp_ambiguity_kernel_diag_sum_eq_complexHermite
-    (k : ℕ) (z : ℂ) :
-    (∑ i ∈ Finset.range (k + 1),
-        (k.choose i : ℂ) *
-          (((k.descFactorial i : ℕ) : ℂ) * z ^ (k - i)) *
-            (-(star z)) ^ (k - i)) =
-      (-1 : ℂ) ^ k * complexHermite k k z := by
-  rw [complexHermite, Nat.min_self, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i hi
-  have hi_le : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-  rw [Nat.descFactorial_eq_factorial_mul_choose]
-  rw [show (-(star z)) ^ (k - i) =
-      (-1 : ℂ) ^ (k - i) * (star z) ^ (k - i) by
-    rw [neg_eq_neg_one_mul, mul_pow]]
-  rw [← neg_one_pow_mul_of_le k i hi_le]
-  norm_num [Nat.cast_mul]
-  ring
-
 private theorem cexp_ambiguity_kernel_sum_eq_complexHermite
     (n k : ℕ) (z : ℂ) :
     (∑ i ∈ Finset.range (k + 1),
@@ -876,7 +813,8 @@ private theorem cexp_ambiguity_kernel_sum_eq_complexHermite
       (-1 : ℂ) ^ k * complexHermite n k z := by
   rw [complexHermite, Finset.mul_sum]
   have hsubset : Finset.range (min n k + 1) ⊆ Finset.range (k + 1) := by
-    simp_all
+    simp_all only [Finset.range_subset_range, add_le_add_iff_right, min_le_iff, Std.le_refl,
+      or_true]
   rw [← Finset.sum_subset hsubset]
   · apply Finset.sum_congr rfl
     intro i hi
@@ -890,17 +828,10 @@ private theorem cexp_ambiguity_kernel_sum_eq_complexHermite
     rw [← neg_one_pow_mul_of_le k i hi_le_k]
     norm_num [Nat.cast_mul]
     ring
-  · simp_all
-
-private theorem iteratedDeriv_cexp_ambiguity_kernel_diag_at_zero
-    (k : ℕ) (z : ℂ) :
-    iteratedDeriv k
-      (fun w : ℂ =>
-        iteratedDeriv k
-          (fun u : ℂ => Complex.exp (u * w + z * u - star z * w)) 0) 0 =
-      (-1 : ℂ) ^ k * complexHermite k k z := by
-  rw [iteratedDeriv_cexp_ambiguity_kernel_diag_at_zero_sum]
-  exact cexp_ambiguity_kernel_diag_sum_eq_complexHermite k z
+  · simp_all only [Finset.range_subset_range, add_le_add_iff_right, min_le_iff, Std.le_refl,
+      or_true, Finset.mem_range, Order.lt_add_one_iff, le_inf_iff, and_true, not_le,
+      RCLike.star_def, mul_eq_zero, Nat.cast_eq_zero, Nat.descFactorial_eq_zero_iff_lt,
+      pow_eq_zero_iff', ne_eq, true_or, neg_eq_zero, map_eq_zero, implies_true]
 
 private theorem iteratedDeriv_cexp_ambiguity_kernel_at_zero
     (n k : ℕ) (z : ℂ) :
@@ -912,13 +843,22 @@ private theorem iteratedDeriv_cexp_ambiguity_kernel_at_zero
   rw [iteratedDeriv_cexp_ambiguity_kernel_at_zero_sum]
   exact cexp_ambiguity_kernel_sum_eq_complexHermite n k z
 
+private theorem iteratedDeriv_cexp_ambiguity_kernel_diag_at_zero
+    (k : ℕ) (z : ℂ) :
+    iteratedDeriv k
+      (fun w : ℂ =>
+        iteratedDeriv k
+          (fun u : ℂ => Complex.exp (u * w + z * u - star z * w)) 0) 0 =
+      (-1 : ℂ) ^ k * complexHermite k k z := by
+  exact iteratedDeriv_cexp_ambiguity_kernel_at_zero k k z
+
 private theorem inv_factorial_mul_complexHermite_self_eq_phi1D
     (k : ℕ) (z : ℂ) :
     ((Nat.factorial k : ℂ)⁻¹) * complexHermite k k z = phi1D k k z := by
   have hsqrt :
       Real.sqrt ((Nat.factorial k : ℝ) * (Nat.factorial k : ℝ)) =
         (Nat.factorial k : ℝ) := by
-    simp_all
+    simp_all only [Nat.cast_nonneg, Real.sqrt_mul_self]
   rw [phi1D, hsqrt]
   norm_num
 
@@ -939,7 +879,11 @@ theorem realHermiteGenerating_deriv_zero (t : ℝ) :
           funext u
           ring]
         rw [deriv_fun_add]
-        · simp_all
+        · simp_all only [deriv_const_mul_id', differentiableAt_const, deriv_const_add',
+            differentiableAt_fun_id, DifferentiableAt.fun_pow, deriv_fun_mul, deriv_fun_pow,
+            Nat.cast_ofNat, Nat.add_one_sub_one, pow_one, mul_zero, deriv_id'', mul_one, zero_mul,
+            ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, deriv_div_const, deriv_const',
+            zero_div, add_zero]
         · fun_prop
         · fun_prop]
       ring_nf
@@ -957,17 +901,13 @@ theorem realHermite1D_zero (t : ℝ) :
 theorem realHermite1D_one (t : ℝ) :
     realHermite1D 1 t = (Real.sqrt 2 : ℂ) * (t : ℂ) * realHermiteGenerating t 0 := by
   simp [realHermite1D, realHermiteGenerating_deriv_zero, realHermiteGenerating]
-  ring_nf
-
-theorem realHermite1D_inner_zero_zero :
-    (∫ t : ℝ, realHermite1D 0 t * star (realHermite1D 0 t)) = 1 := by
-  simpa [realHermite1D] using realHermiteGenerating_integral_mul_conj 0 0
+  ring
 
 theorem integral_real_sq_exp_neg_sq :
     (∫ x : ℝ, x ^ (2 : ℕ) * Real.exp (-(x ^ (2 : ℕ)))) = Real.sqrt Real.pi / 2 := by
   have h_abs : (fun x : ℝ => x ^ (2 : ℕ) * Real.exp (-(x ^ (2 : ℕ)))) =
       fun x : ℝ => (fun y : ℝ => y ^ (2 : ℕ) * Real.exp (-(y ^ (2 : ℕ)))) |x| := by
-    simp_all
+    simp_all only [sq_abs]
   rw [h_abs]
   rw [show (∫ x : ℝ, (fun y : ℝ => y ^ (2 : ℕ) * Real.exp (-(y ^ (2 : ℕ)))) |x|) =
       2 * ∫ x in Set.Ioi (0 : ℝ),
@@ -978,11 +918,13 @@ theorem integral_real_sq_exp_neg_sq :
   rw [show (∫ x in Set.Ioi (0 : ℝ),
       (fun y : ℝ => y ^ (2 : ℕ) * Real.exp (-(y ^ (2 : ℕ)))) x) =
       ∫ x in Set.Ioi (0 : ℝ), x ^ (2 : ℝ) * Real.exp (-1 * x ^ (2 : ℝ)) by
-    simp_all]
+    simp_all only [sq_abs, Real.rpow_ofNat, neg_mul, one_mul]]
   rw [integral_rpow_mul_exp_neg_mul_rpow]
   · rw [show ((2 : ℝ) + 1) / 2 = ((1 : ℕ) : ℝ) + 1 / 2 by norm_num]
     rw [Real.Gamma_nat_add_half]
-    simp_all
+    simp_all only [sq_abs, neg_add_rev, Real.one_rpow, one_div, one_mul, mul_one,
+      Nat.add_one_sub_one, Nat.doubleFactorial.eq_2, Nat.cast_one, pow_one, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, mul_inv_cancel_left₀]
   · norm_num
   · norm_num
   · norm_num
@@ -994,117 +936,10 @@ theorem integral_real_mul_exp_neg_sq :
     (μ := (volume : MeasureTheory.Measure ℝ))
   rw [show (fun x : ℝ => (-x) * Real.exp (-((-x) ^ (2 : ℕ)))) =
       fun x : ℝ => -(x * Real.exp (-(x ^ (2 : ℕ)))) by
-    simp_all]
+    simp_all only [even_two, Even.neg_pow, neg_mul]]
     at h
   rw [MeasureTheory.integral_neg] at h
-  linarith
-
-theorem realHermite1D_inner_one_one :
-    (∫ t : ℝ, realHermite1D 1 t * star (realHermite1D 1 t)) = 1 := by
-  simp_rw [realHermite1D_one]
-  rw [show (fun t : ℝ =>
-      ((Real.sqrt 2 : ℂ) * (t : ℂ) * realHermiteGenerating t 0) *
-        star ((Real.sqrt 2 : ℂ) * (t : ℂ) * realHermiteGenerating t 0)) =
-      fun t : ℝ => (((2 : ℝ) * (Real.pi ^ (-(1 / 2 : ℝ)) : ℝ)) : ℂ) *
-        ((t ^ (2 : ℕ) * Real.exp (-(t ^ (2 : ℕ)))) : ℂ) by
-    funext t
-    unfold realHermiteGenerating
-    rw [show Complex.exp (-(((t : ℂ) ^ 2) / 2) + (Real.sqrt 2 : ℂ) *
-          (t : ℂ) * 0 - 0 ^ 2 / 2) =
-        Complex.exp (-(((t : ℂ) ^ 2) / 2)) by
-      ring_nf]
-    simp only [star_mul, RCLike.star_def, Complex.conj_ofReal]
-    rw [← Complex.exp_conj]
-    simp only [map_neg, map_div₀, map_pow, Complex.conj_ofReal, map_ofNat]
-    rw [show Complex.exp (-(↑t ^ 2 / 2)) *
-        ((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) * ((t : ℂ) * (Real.sqrt 2 : ℂ)) =
-        (Real.sqrt 2 : ℂ) * ↑t *
-          (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) * Complex.exp (-(↑t ^ 2 / 2))) by
-      ring]
-    rw [show (Real.sqrt 2 : ℂ) * ↑t *
-        (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) * Complex.exp (-(↑t ^ 2 / 2))) *
-        ((Real.sqrt 2 : ℂ) * ↑t *
-          (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) *
-            Complex.exp (-(↑t ^ 2 / 2)))) =
-        ((Real.sqrt 2 : ℂ) ^ 2) * ((t : ℂ) ^ 2) *
-          (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) ^ 2) *
-            (Complex.exp (-(↑t ^ 2 / 2)) * Complex.exp (-(↑t ^ 2 / 2))) by
-      ring]
-    rw [cexp_neg_half_sq_sq, sqrtTwoC_sq, piPowQuarterC_sq]
-    ring_nf
-    norm_num]
-  rw [MeasureTheory.integral_const_mul]
-  rw [show (∫ t : ℝ, (t : ℂ) ^ (2 : ℕ) *
-      ((Real.exp (-(t ^ (2 : ℕ))) : ℝ) : ℂ)) =
-      ∫ t : ℝ, ((t ^ (2 : ℕ) * Real.exp (-(t ^ (2 : ℕ))) : ℝ) : ℂ) by
-    simp_all]
-  rw [integral_complex_ofReal, integral_real_sq_exp_neg_sq]
-  rw [show (((2 : ℝ) : ℂ) * ((Real.pi ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ)) *
-      ((Real.sqrt Real.pi / 2 : ℝ) : ℂ) = 1 by
-    rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]
-    change ((2 * Real.pi ^ (-(1 / 2 : ℝ)) * (Real.sqrt Real.pi / 2) : ℝ) : ℂ) =
-      ((1 : ℝ) : ℂ)
-    congr 1
-    rw [Real.sqrt_eq_rpow]
-    ring_nf
-    rw [← Real.rpow_add Real.pi_pos]
-    norm_num]
-
-theorem realHermite1D_inner_zero_one :
-    (∫ t : ℝ, realHermite1D 0 t * star (realHermite1D 1 t)) = 0 := by
-  simp_rw [realHermite1D_zero, realHermite1D_one]
-  rw [show (fun t : ℝ => realHermiteGenerating t 0 *
-      star ((Real.sqrt 2 : ℂ) * (t : ℂ) * realHermiteGenerating t 0)) =
-      fun t : ℝ => ((Real.sqrt 2 * (Real.pi ^ (-(1 / 2 : ℝ)) : ℝ)) : ℂ) *
-        ((t * Real.exp (-(t ^ (2 : ℕ))) : ℝ) : ℂ) by
-    funext t
-    unfold realHermiteGenerating
-    rw [show Complex.exp (-(((t : ℂ) ^ 2) / 2) + (Real.sqrt 2 : ℂ) *
-          (t : ℂ) * 0 - 0 ^ 2 / 2) =
-        Complex.exp (-(((t : ℂ) ^ 2) / 2)) by
-      ring_nf]
-    simp only [star_mul, RCLike.star_def, Complex.conj_ofReal]
-    rw [← Complex.exp_conj]
-    simp only [map_neg, map_div₀, map_pow, Complex.conj_ofReal, map_ofNat]
-    rw [show Complex.exp (-(↑t ^ 2 / 2)) *
-        ((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) * ((t : ℂ) * (Real.sqrt 2 : ℂ)) =
-        (Real.sqrt 2 : ℂ) * ↑t *
-          (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) * Complex.exp (-(↑t ^ 2 / 2))) by
-      ring]
-    rw [show (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) *
-          Complex.exp (-(↑t ^ 2 / 2))) *
-        ((Real.sqrt 2 : ℂ) * ↑t *
-          (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) *
-            Complex.exp (-(↑t ^ 2 / 2)))) =
-        (Real.sqrt 2 : ℂ) * (t : ℂ) *
-          (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) ^ 2) *
-            (Complex.exp (-(↑t ^ 2 / 2)) * Complex.exp (-(↑t ^ 2 / 2))) by
-      ring]
-    rw [cexp_neg_half_sq_sq, piPowQuarterC_sq]
-    rw [show ((Real.sqrt 2 * (Real.pi ^ (-(1 / 2 : ℝ)) : ℝ)) : ℂ) =
-        (Real.sqrt 2 : ℂ) * ((Real.pi ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) by
-      rw [← Complex.ofReal_mul]]
-    rw [Complex.ofReal_mul]
-    ring_nf]
-  rw [MeasureTheory.integral_const_mul]
-  rw [integral_complex_ofReal, integral_real_mul_exp_neg_sq]
-  simp
-
-theorem realHermite1D_inner_one_zero :
-    (∫ t : ℝ, realHermite1D 1 t * star (realHermite1D 0 t)) = 0 := by
-  calc
-    (∫ t : ℝ, realHermite1D 1 t * star (realHermite1D 0 t))
-        = ∫ t : ℝ, conj (realHermite1D 0 t * star (realHermite1D 1 t)) := by
-          congr 1
-          funext t
-          simp [RCLike.star_def, mul_comm]
-    _ = conj (∫ t : ℝ, realHermite1D 0 t * star (realHermite1D 1 t)) := by
-      simpa [RCLike.star_def] using
-        (integral_conj (μ := (volume : MeasureTheory.Measure ℝ))
-          (f := fun t : ℝ => realHermite1D 0 t * star (realHermite1D 1 t)))
-    _ = 0 := by
-      rw [realHermite1D_inner_zero_one]
-      simp
+  linarith only [h]
 
 private lemma neg_ofReal_sq_div_two_re (t : ℝ) :
     (-(↑t ^ 2 / 2) : ℂ).re = -(t ^ (2 : ℕ)) / 2 := by
@@ -1132,7 +967,7 @@ theorem realHermite1D_zero_memLp :
   · have hbase : Integrable (fun t : ℝ => Real.exp (-1 * t ^ (2 : ℝ))) := by
       simpa using integrable_exp_neg_mul_sq (b := (1 : ℝ)) zero_lt_one
     have hbase_nat : Integrable (fun t : ℝ => Real.exp (-(t ^ (2 : ℕ)))) := by
-      simp_all
+      simp_all only [one_div, Real.rpow_ofNat, neg_mul, one_mul]
     refine (hbase_nat.const_mul
       (‖((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ)‖ ^ (2 : ℕ))).congr ?_
     filter_upwards with t
@@ -1150,7 +985,8 @@ theorem realHermite1D_one_memLp :
     funext t
     rw [realHermite1D_one]
     unfold realHermiteGenerating
-    simp_all
+    simp_all only [one_div, mul_zero, add_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, zero_div, sub_zero]
   rw [hfun]
   refine (MeasureTheory.memLp_two_iff_integrable_sq_norm ?_).2 ?_
   · exact Continuous.aestronglyMeasurable (by fun_prop)
@@ -1160,7 +996,7 @@ theorem realHermite1D_one_memLp :
           Integrable (fun t : ℝ => t ^ (2 : ℝ) * Real.exp (-1 * t ^ (2 : ℝ))) := by
         simpa using integrable_rpow_mul_exp_neg_mul_sq
           (b := (1 : ℝ)) zero_lt_one (by norm_num : (-1 : ℝ) < 2)
-      simp_all
+      simp_all only [one_div, Real.rpow_ofNat, neg_mul, one_mul]
     refine (hbase.const_mul
       (‖(Real.sqrt 2 : ℂ) *
           ((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ)‖ ^ (2 : ℕ))).congr ?_
@@ -1169,7 +1005,7 @@ theorem realHermite1D_one_memLp :
     rw [neg_ofReal_sq_div_two_re t]
     rw [real_exp_neg_sq_eq_sq t]
     rw [show t ^ (2 : ℕ) = ‖(t : ℂ)‖ ^ (2 : ℕ) by
-      simp_all]
+      simp_all only [one_div, Complex.norm_real, Real.norm_eq_abs, sq_abs]]
     ring
 
 private lemma integrable_pow_mul_exp_neg_sq
@@ -1177,7 +1013,7 @@ private lemma integrable_pow_mul_exp_neg_sq
     Integrable (fun r : ℝ => r ^ n * Real.exp (-r ^ 2)) volume := by
   have hs : (-1 : ℝ) < (n : ℝ) := by exact_mod_cast (show -1 < (n : ℤ) by omega)
   have h := integrable_rpow_mul_exp_neg_mul_sq one_pos hs
-  simp_all
+  simp_all only [Real.rpow_natCast, neg_mul, one_mul]
 
 theorem complex_monomial_gaussian_memLp
     (k : ℕ) :
@@ -1325,7 +1161,7 @@ theorem complex_monomial_gaussian_product_integral_of_eq_two_mul
       (((((2 * r - 1 : ℕ)‼ : ℕ) : ℝ) * Real.sqrt Real.pi /
         (2 ^ r : ℝ)) : ℂ) := by
   have heven : Even (k + l) := by
-    simp_all
+    simp_all only [even_two, Even.mul_right]
   rw [complex_monomial_gaussian_product_integral_of_even heven]
   rw [show ((((k + l : ℕ) : ℝ) + 1) / 2) = (r : ℝ) + 1 / 2 by
     rw [hkl]
@@ -1420,7 +1256,7 @@ theorem complex_monomial_gaussian_finite_bilinear_integral_eq_even_moments
         (a k * b l) *
           (Real.Gamma ((((k + l : ℕ) : ℝ) + 1) / 2) : ℂ) := by
   rw [complex_monomial_gaussian_finite_bilinear_integral_eq_ite]
-  simp_all
+  simp_all only [↓reduceIte, Nat.cast_add]
 
 private theorem iteratedDeriv_cexp_neg_sq_div_two_zero_of_odd
     {n : ℕ} (hodd : Odd n) :
@@ -1432,7 +1268,7 @@ private theorem iteratedDeriv_cexp_neg_sq_div_two_zero_of_odd
   have hder := iteratedDeriv_comp_neg n q (0 : ℂ)
   rw [hfun] at hder
   simp only [neg_zero] at hder
-  have hneg : ((-1 : ℂ) ^ n) = -1 := by simpa using hodd.neg_one_pow
+  have hneg : ((-1 : ℂ) ^ n) = -1 := by exact hodd.neg_one_pow
   rw [hneg, neg_smul, one_smul] at hder
   exact CharZero.neg_eq_self_iff.mp hder.symm
 
@@ -1477,11 +1313,17 @@ private theorem iteratedDeriv_cexp_neg_sq_div_two_zero_of_two_mul
           have hb_ne_one : b ≠ 1 := by omega
           have hder : iteratedDeriv b (fun u : ℂ => -u) 0 = 0 := by
             rw [show (fun u : ℂ => -u) = fun u : ℂ => (-1 : ℂ) * u by
-              simp_all]
+              simp_all only [Finset.mem_range, Order.lt_add_one_iff, ne_eq, not_false_eq_true,
+                neg_mul, one_mul]]
             rw [iteratedDeriv_const_mul_field]
             simp [iteratedDeriv_fun_id_zero, hb_ne_one]
-          simp_all
-        · simp_all
+          simp_all only [Finset.mem_range, Order.lt_add_one_iff, ne_eq, not_false_eq_true, mul_zero,
+            zero_mul]
+        · simp_all only [Finset.mem_range, lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le,
+            not_true_eq_false, Nat.choose_one_right, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
+            Nat.cast_one, iteratedDeriv_one, deriv_neg'', mul_neg, mul_one, neg_add_rev,
+            add_tsub_cancel_right, mul_eq_zero, pow_eq_zero_iff', neg_eq_zero, one_ne_zero, ne_eq,
+            true_and, Nat.cast_eq_zero, IsEmpty.forall_iff]
       · fun_prop
       · fun_prop
 
@@ -1534,7 +1376,7 @@ theorem realHermiteGenerating_iteratedDeriv_zero_expansion
             b ^ k *
               iteratedDeriv (n - k) q 0 := by
       rw [hfun, iteratedDeriv_const_mul_field, iteratedDeriv_fun_mul]
-      · simp_all
+      · simp only [iteratedDeriv_cexp_const_mul, mul_zero, Complex.exp_zero, mul_one]
       · fun_prop
       · fun_prop
     _ = ∑ k ∈ Finset.range (n + 1),
@@ -1547,7 +1389,7 @@ theorem realHermiteGenerating_iteratedDeriv_zero_expansion
       apply Finset.sum_congr rfl
       intro k hk
       simp only [a, b, q]
-      ring_nf
+      ring
 
 /-- `realHermiteGeneratingExpansionCoeff`: real Hermite Generating Expansion Coeff. -/
 noncomputable def realHermiteGeneratingExpansionCoeff (n k : ℕ) : ℂ :=
@@ -1644,7 +1486,10 @@ private lemma standardGaussianMoment_add_two (r : ℕ) :
       refine ⟨s + 1, ?_⟩
       rw [hs]
       ring
-    simp_all
+    simp_all only [Nat.not_even_bit1, not_false_eq_true, Nat.add_one_sub_one,
+      Nat.doubleFactorial.eq_3, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one,
+      ↓reduceIte, mul_zero, ite_eq_right_iff, mul_eq_zero, Nat.cast_eq_zero, isEmpty_Prop,
+      Nat.not_even_iff_odd, IsEmpty.forall_iff]
 
 private lemma standardGaussianMoment_succ_eq_mul_pred (k : ℕ) :
     standardGaussianMoment (k + 1) =
@@ -1722,7 +1567,7 @@ private lemma gaussianMomentFunctional_add (p q : Polynomial ℤ) :
       gaussianMomentFunctional p + gaussianMomentFunctional q := by
   unfold gaussianMomentFunctional
   rw [Polynomial.sum_add_index]
-  · simp_all
+  · simp only [Int.cast_zero, zero_mul, implies_true]
   · intro i a b
     norm_num
     ring
@@ -1731,7 +1576,7 @@ private lemma gaussianMomentFunctional_monomial (k : ℕ) (a : ℤ) :
     gaussianMomentFunctional (Polynomial.monomial k a) =
       (a : ℂ) * standardGaussianMoment k := by
   unfold gaussianMomentFunctional
-  simp_all
+  simp only [Int.cast_zero, zero_mul, Polynomial.sum_monomial_index]
 
 private lemma gaussianMomentFunctional_neg (p : Polynomial ℤ) :
     gaussianMomentFunctional (-p) = -gaussianMomentFunctional p := by
@@ -1742,7 +1587,7 @@ private lemma gaussianMomentFunctional_neg (p : Polynomial ℤ) :
   | monomial k a =>
       rw [← Polynomial.monomial_neg, gaussianMomentFunctional_monomial,
         gaussianMomentFunctional_monomial]
-      simp_all
+      simp only [Int.cast_neg, neg_mul]
 
 private lemma gaussianMomentFunctional_sub (p q : Polynomial ℤ) :
     gaussianMomentFunctional (p - q) =
@@ -1816,7 +1661,7 @@ private lemma derivative_hermite_int (n : ℕ) :
     Polynomial.derivative (Polynomial.hermite n) =
       (n : ℤ) • Polynomial.hermite (n - 1) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       cases n with
       | zero => simp
       | succ n =>
@@ -1844,7 +1689,7 @@ private lemma derivative_hermite_int (n : ℕ) :
 
 private lemma derivative_hermite_succ_int (n : ℕ) :
     Polynomial.derivative (Polynomial.hermite (n + 1)) =
-      ((n + 1 : ℕ) : ℤ) • Polynomial.hermite n := by simpa using derivative_hermite_int (n + 1)
+      ((n + 1 : ℕ) : ℤ) • Polynomial.hermite n := by exact derivative_hermite_int (n + 1)
 
 private noncomputable def hermiteStandardInner (n m : ℕ) : ℂ :=
   gaussianMomentFunctional (Polynomial.hermite n * Polynomial.hermite m)
@@ -1920,7 +1765,8 @@ private theorem hermiteStandardInner_eq_factorial (n m : ℕ) :
           by_cases h : n = m
           · subst m
             simp [Nat.factorial_succ]
-          · simp_all
+          · simp_all only [Nat.cast_add, Nat.cast_one, ↓reduceIte, mul_zero,
+              Nat.add_right_cancel_iff]
 
 private lemma hermite_support_subset_range_succ (n : ℕ) :
     (Polynomial.hermite n).support ⊆ Finset.range (n + 1) := by
@@ -2062,7 +1908,9 @@ theorem realHermiteGenerating_iteratedDeriv_inner_eq_zero_of_odd_add
     · have hnk_even : Even (n + k) := Nat.not_odd_iff_even.mp hnk
       have hml_even : Even (m + l) := Nat.not_odd_iff_even.mp hml
       have hkl_odd : Odd (k + l) := by grind [Nat.odd_add]
-      simp_all
+      simp_all only [Finset.mem_range, Order.lt_add_one_iff, Nat.not_odd_iff_even, Nat.cast_add,
+        mul_ite, mul_zero, ite_eq_right_iff, mul_eq_zero, Complex.ofReal_eq_zero, isEmpty_Prop,
+        Nat.not_even_iff_odd, IsEmpty.forall_iff]
 
 theorem realHermiteGenerating_inner_finite_sum_eq_factorial
     (n m : ℕ) :
@@ -2211,7 +2059,8 @@ private lemma star_deriv_of_conj_symm {g : ℂ → ℂ}
   have hderiv := (hgdiff z).hasDerivAt.conj_conj
   have hfun : (conj ∘ g ∘ conj) = g := by
     funext x
-    simp_all
+    simp_all only [RCLike.star_def, hasDerivAt_conj_conj_iff, RingHomCompTriple.comp_apply,
+      RingHom.id_apply, hasDerivAt_deriv_iff, Function.comp_apply]
   have hderiv' : HasDerivAt g (star (deriv g z)) (star z) := by simpa [hfun] using hderiv
   exact hderiv'.deriv.symm
 
@@ -2223,7 +2072,7 @@ private lemma star_iteratedDeriv_of_conj_symm {f : ℂ → ℂ}
   intro n
   induction n with
   | zero =>
-      simp_all
+      simp_all only [RCLike.star_def, iteratedDeriv_zero, implies_true]
   | succ n ih =>
       intro z
       simp only [iteratedDeriv_succ]
@@ -2272,7 +2121,7 @@ private theorem realHermiteGenerating_stft_integral_eq_phase_mul_halfCentered
   have hshift :
       (∫ t : ℝ, F t) =
         ∫ t : ℝ, F (t + (-(1 / 2 : ℝ) * x)) := by
-    simpa [F] using
+    exact
       (MeasureTheory.integral_add_right_eq_self
         (μ := volume) F (-(1 / 2 : ℝ) * x)).symm
   have hshift_eval :
@@ -2300,7 +2149,7 @@ private theorem realHermiteGenerating_stft_integral_eq_phase_mul_halfCentered
   have hphase : phase * phaseInv = 1 := by
     dsimp [phase, phaseInv]
     rw [← Complex.exp_add]
-    simp_all
+    simp_all only [one_div, neg_mul, neg_add_cancel, Complex.exp_zero]
   change (∫ t : ℝ, G t) = phase * (∫ t : ℝ, F t)
   rw [hF, ← mul_assoc, hphase, one_mul]
 
@@ -2445,8 +2294,8 @@ private theorem realHermiteGenerating_stft_interchange_of_halfCentered_interchan
           fun u : ℂ =>
             phase * (Complex.exp (u * v + z * u - star z * v) * E) by
         funext u
-        simpa [phase, z, E, inner, mul_assoc, mul_left_comm, mul_comm]
-          using realHermiteGenerating_stft_integral_kernel x ω u v]
+        simpa only [Real.inner_apply, Complex.ofReal_mul] using
+          (realHermiteGenerating_stft_integral_kernel x ω u v).trans (mul_assoc _ _ _)]
       rw [iteratedDeriv_const_mul_field, iteratedDeriv_mul_const_field]
     rw [hfun,
       iteratedDeriv_const_mul_field,
@@ -2501,16 +2350,16 @@ private theorem realHermite1D_stft_integral_formula_of_interchange
     let fk : ℂ := (Nat.factorial k : ℂ)
     have hfn_ne0 : (Nat.factorial n : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
     have hfk_ne0 : (Nat.factorial k : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
-    have hfn_ne : fn ≠ 0 := by simpa [fn] using hfn_ne0
-    have hfk_ne : fk ≠ 0 := by simpa [fk] using hfk_ne0
+    have hfn_ne : fn ≠ 0 := by exact hfn_ne0
+    have hfk_ne : fk ≠ 0 := by exact hfk_ne0
     have hfn_pos : 0 < (Nat.factorial n : ℝ) := by exact_mod_cast Nat.factorial_pos n
     have hfk_pos : 0 < (Nat.factorial k : ℝ) := by exact_mod_cast Nat.factorial_pos k
     have hsn_ne0 : ((Real.sqrt (Nat.factorial n : ℝ) : ℝ) : ℂ) ≠ 0 := by
       exact_mod_cast (Real.sqrt_pos.2 hfn_pos).ne'
     have hsk_ne0 : ((Real.sqrt (Nat.factorial k : ℝ) : ℝ) : ℂ) ≠ 0 := by
       exact_mod_cast (Real.sqrt_pos.2 hfk_pos).ne'
-    have hsn_ne : sn ≠ 0 := by simpa [sn] using hsn_ne0
-    have hsk_ne : sk ≠ 0 := by simpa [sk] using hsk_ne0
+    have hsn_ne : sn ≠ 0 := by exact hsn_ne0
+    have hsk_ne : sk ≠ 0 := by exact hsk_ne0
     have hsn_sq : sn ^ 2 = fn := by
       norm_num [sn, fn, ← Complex.ofReal_pow, Real.sq_sqrt (le_of_lt hfn_pos)]
     have hsk_sq : sk ^ 2 = fk := by
@@ -2519,7 +2368,9 @@ private theorem realHermite1D_stft_integral_formula_of_interchange
         ((Real.sqrt ((Nat.factorial n : ℝ) * (Nat.factorial k : ℝ))) : ℂ) =
           sn * sk := by
       rw [← Complex.ofReal_mul]
-      simp_all
+      simp_all only [neg_mul, RCLike.inner_apply, conj_trivial, Complex.ofReal_mul, RCLike.star_def,
+        ne_eq, Nat.cast_eq_zero, Nat.cast_pos, Complex.ofReal_eq_zero, Nat.cast_nonneg,
+        Real.sqrt_eq_zero, not_false_eq_true, Real.sqrt_mul]
     have hscale_scalar : cn * ck = (sn * sk)⁻¹ := by
       change (sn / fn) * (sk / fk) = (sn * sk)⁻¹
       field_simp [hfn_ne, hfk_ne, hsn_ne, hsk_ne]
@@ -2579,8 +2430,8 @@ private theorem realHermite1D_stft_integral_formula_of_interchange
           fun u : ℂ =>
             phase * (Complex.exp (u * v + z * u - star z * v) * E) by
         funext u
-        simpa [phase, z, E, inner, mul_assoc, mul_left_comm, mul_comm]
-          using realHermiteGenerating_stft_integral_kernel x ω u v]
+        simpa only [Real.inner_apply, Complex.ofReal_mul] using
+          (realHermiteGenerating_stft_integral_kernel x ω u v).trans (mul_assoc _ _ _)]
       rw [iteratedDeriv_const_mul_field, iteratedDeriv_mul_const_field]
     rw [hfun,
       iteratedDeriv_const_mul_field,
@@ -2677,14 +2528,30 @@ theorem realHermite1D_inner_orthonormal_of_no_conj_interchange
       (∫ t : ℝ, realHermite1D m t * star (realHermite1D n t)) =
         if n = m then (1 : ℂ) else 0 := by
   intro n m
-  have hderiv :
-      (∫ t : ℝ,
-        iteratedDeriv m (realHermiteGenerating t) 0 *
-          star (iteratedDeriv n (realHermiteGenerating t) 0)) =
-        if m = n then (Nat.factorial m : ℂ) else 0 :=
+  have hderiv :=
     realHermiteGenerating_iteratedDeriv_inner_of_no_conj_interchange
       m n (hinterchange m n)
   simpa [eq_comm] using realHermite1D_inner_of_iteratedDeriv_inner m n hderiv
+
+theorem realHermite1D_inner_zero_zero :
+    (∫ t : ℝ, realHermite1D 0 t * star (realHermite1D 0 t)) = 1 := by
+  simpa using realHermite1D_inner_orthonormal_of_no_conj_interchange
+    realHermiteGenerating_no_conj_interchange_of_finite_sum 0 0
+
+theorem realHermite1D_inner_one_one :
+    (∫ t : ℝ, realHermite1D 1 t * star (realHermite1D 1 t)) = 1 := by
+  simpa using realHermite1D_inner_orthonormal_of_no_conj_interchange
+    realHermiteGenerating_no_conj_interchange_of_finite_sum 1 1
+
+theorem realHermite1D_inner_zero_one :
+    (∫ t : ℝ, realHermite1D 0 t * star (realHermite1D 1 t)) = 0 := by
+  simpa using realHermite1D_inner_orthonormal_of_no_conj_interchange
+    realHermiteGenerating_no_conj_interchange_of_finite_sum 1 0
+
+theorem realHermite1D_inner_one_zero :
+    (∫ t : ℝ, realHermite1D 1 t * star (realHermite1D 0 t)) = 0 := by
+  simpa using realHermite1D_inner_orthonormal_of_no_conj_interchange
+    realHermiteGenerating_no_conj_interchange_of_finite_sum 0 1
 
 theorem realHermite1D_memLp_inner_orthonormal_of_no_conj_interchange
     (hmem : ∀ n : Nat, MemLp (realHermite1D n) 2 (volume : Measure ℝ))
@@ -2773,7 +2640,7 @@ theorem realHermiteTensorL2_inner_eq_integral_of_memLp
     realHermiteTensorL2_eq_toLp_of_memLp beta hβ, MeasureTheory.L2.inner_def]
   apply MeasureTheory.integral_congr_ae
   filter_upwards [hα.coeFn_toLp, hβ.coeFn_toLp] with x hαx hβx
-  simp_all
+  simp_all only [RCLike.inner_apply, RCLike.star_def]
 
 theorem realHermiteTensorL2_orthonormal_of_memLp_integral
     {d : Nat}
@@ -2814,73 +2681,30 @@ theorem realHermiteTensorRep_memLp_of_realHermite1D_memLp
     (hmem1 : ∀ n : Nat, MemLp (realHermite1D n) 2 (volume : Measure ℝ)) :
     MemLp (realHermiteTensorRep alpha) 2 (volume : Measure (RealVec d)) := by
   classical
-  let g : (Fin d -> ℝ) -> ℂ :=
-    fun y => ∏ q : Fin d, realHermite1D (alpha q) (y q)
-  let μpi : Measure (Fin d -> ℝ) :=
-    Measure.pi (fun _ : Fin d => (volume : Measure ℝ))
-  have hg_integrable_norm_sq_pi :
-      Integrable (fun y : Fin d -> ℝ => ‖g y‖ ^ (2 : ℝ)) μpi := by
-    have hcoord :
-        ∀ q : Fin d, Integrable
-          (fun t : ℝ => ‖realHermite1D (alpha q) t‖ ^ (2 : ℝ)) := by
-      intro q
-      simpa using
-        (hmem1 (alpha q)).integrable_norm_rpow
-          (by norm_num : (2 : ℝ≥0∞) ≠ 0)
-          (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
-    have hprod :
-        Integrable
-          (fun y : Fin d -> ℝ =>
-            ∏ q : Fin d, ‖realHermite1D (alpha q) (y q)‖ ^ (2 : ℝ))
-          μpi :=
-      MeasureTheory.Integrable.fintype_prod
-        (μ := fun _ : Fin d => (volume : Measure ℝ)) hcoord
-    exact hprod.congr (Filter.Eventually.of_forall fun y => by
-      simpa [g, norm_prod] using
-        (Real.finsetProd_rpow
-          (s := Finset.univ)
+  let g : (Fin d → ℝ) → ℂ := fun y => ∏ q : Fin d, realHermite1D (alpha q) (y q)
+  have hcoord_meas (q : Fin d) :=
+    (hmem1 (alpha q)).aestronglyMeasurable.comp_quasiMeasurePreserving
+      (MeasureTheory.Measure.quasiMeasurePreserving_eval
+        (μ := fun _ : Fin d => (volume : Measure ℝ)) q)
+  have hg_meas := Finset.univ.aestronglyMeasurable_fun_prod
+    (f := fun q (y : Fin d → ℝ) => realHermite1D (alpha q) (y q))
+    (fun q _ => hcoord_meas q)
+  have hg_int := MeasureTheory.Integrable.fintype_prod
+    (μ := fun _ : Fin d => (volume : Measure ℝ))
+    (fun q => (hmem1 (alpha q)).integrable_norm_rpow (by norm_num) (by norm_num))
+  have hnorm : Integrable (fun y => ‖g y‖ ^ (2 : ℝ))
+      (Measure.pi (fun _ : Fin d => (volume : Measure ℝ))) :=
+    hg_int.congr (Filter.Eventually.of_forall fun y => by
+      simpa only [g, norm_prod, ENNReal.toReal_ofNat] using
+        (Real.finsetProd_rpow (s := Finset.univ)
           (f := fun q : Fin d => ‖realHermite1D (alpha q) (y q)‖)
-          (by
-            simp_all)
-          (2 : ℝ)))
-  have hg_aesm_pi : AEStronglyMeasurable g μpi := by
-    have hcoord_aesm :
-        ∀ q : Fin d,
-          AEStronglyMeasurable
-            (fun y : Fin d -> ℝ => realHermite1D (alpha q) (y q)) μpi := by
-      intro q
-      have hqmp :
-          MeasureTheory.Measure.QuasiMeasurePreserving (Function.eval q) μpi
-            (volume : Measure ℝ) := by
-        simpa [μpi] using
-          (MeasureTheory.Measure.quasiMeasurePreserving_eval
-            (μ := fun _ : Fin d => (volume : Measure ℝ)) q)
-      exact
-        (hmem1 (alpha q)).aestronglyMeasurable.comp_quasiMeasurePreserving
-          hqmp
-    change
-      AEStronglyMeasurable
-        (fun y : Fin d -> ℝ =>
-          ∏ q : Fin d, realHermite1D (alpha q) (y q)) μpi
-    exact
-      Finset.univ.aestronglyMeasurable_fun_prod
-        (μ := μpi)
-        (f := fun q (y : Fin d -> ℝ) =>
-          realHermite1D (alpha q) (y q))
-        (by
-          simp_all)
-  have hg_pi : MemLp g 2 μpi := by
-    rw [← integrable_norm_rpow_iff hg_aesm_pi
-      (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)]
-    simpa using hg_integrable_norm_sq_pi
-  have hg : MemLp g 2 (volume : Measure (Fin d -> ℝ)) := hg_pi
-  have hcomp :
-      MemLp (g ∘ (WithLp.ofLp : RealVec d -> (Fin d -> ℝ))) 2
-        (volume : Measure (RealVec d)) :=
-    hg.comp_measurePreserving (PiLp.volume_preserving_ofLp (Fin d))
+          (fun _ _ => norm_nonneg _) (2 : ℝ)))
+  have hg := (integrable_norm_rpow_iff (p := (2 : ℝ≥0∞)) hg_meas
+    (by norm_num) (by norm_num)).1 hnorm
+  have hcomp := hg.comp_measurePreserving (PiLp.volume_preserving_ofLp (Fin d))
   refine MeasureTheory.MemLp.ae_eq ?_ hcomp
   filter_upwards with x
-  simp only [Function.comp_apply, g, realHermiteTensorRep]
+  simp only [Function.comp_apply, realHermiteTensorRep]
 
 theorem realHermiteTensorRep_inner_of_realHermite1D_inner
     {d : Nat} (alpha beta : Idx d)
@@ -2924,13 +2748,13 @@ theorem realHermiteTensorRep_inner_of_realHermite1D_inner
       rw [hprod]
       simp_rw [hinner1]
       by_cases h : alpha = beta
-      · simp_all
+      · simp_all only [RCLike.star_def, ↓reduceIte, Finset.prod_const_one]
       · rw [ite_eq_right h]
         have hq : ∃ q, alpha q ≠ beta q := by
           by_contra hnone
           apply h
           funext q
-          simp_all
+          simp_all only [RCLike.star_def, ne_eq, not_exists, Decidable.not_not]
         rcases hq with ⟨q, hq⟩
         have hfactor : (if alpha q = beta q then (1 : ℂ) else 0) = 0 := by simp [hq]
         rw [show (∏ q : Fin d, if alpha q = beta q then (1 : ℂ) else 0) = 0 from by
@@ -2989,9 +2813,8 @@ theorem summable_realHermiteTensorL2_coeff_smul_of_orthonormal
     Summable (fun alpha : Idx d => coeffSkappa U alpha • realHermiteTensorL2 alpha) := by
   classical
   have hOrthogonalFamily := horth.orthogonalFamily
-  have hcoeff : Summable (fun alpha : Idx d => ‖coeffSkappa U alpha‖ ^ 2) := by
-    simpa [coeffSkappa] using U.summable_norm_sq
-  simpa using
+  have hcoeff := U.summable_norm_sq
+  exact
     (hOrthogonalFamily.summable_iff_norm_sq_summable
       (fun alpha : Idx d => coeffSkappa U alpha)).2 hcoeff
 
@@ -3022,7 +2845,7 @@ theorem bKappa_coeff_recovery_of_realHermite_orthonormal
     have hba :
         inner ℂ (realHermiteTensorL2 beta) (realHermiteTensorL2 alpha) = 0 := by
       simpa [Ne.symm halpha] using orthonormal_iff_ite.mp horth beta alpha
-    simp_all
+    simp_all only [ne_eq, map_smul, coe_innerSL_apply, smul_eq_mul, mul_zero]
 
 private theorem skappa_ext_coeff_from_realHermite
     {d : Nat} {kappa : MultiIndex d} {U V : Skappa d kappa}
@@ -3043,7 +2866,7 @@ theorem bKappa_injective_of_realHermite_coeff_recovery
     Function.Injective (bKappa kappa) := by
   intro U V hUV
   apply skappa_ext_coeff_from_realHermite
-  simp_all
+  simp_all only [implies_true]
 
 theorem bKappa_injective_of_realHermite_orthonormal
     {d : Nat} (kappa : MultiIndex d)
@@ -3072,33 +2895,8 @@ private theorem ambiguityRep_varphiKappa_eq_tensorRep_integral
           star (realHermiteTensorRep kappa (t - ((1 / 2 : ℝ) • ξ.1))) *
             Complex.exp (-(2 * Real.pi : ℂ) * Complex.I *
               ((inner ℝ ξ.2 t : ℝ) : ℂ)) := by
-  unfold ambiguityRep
-  apply MeasureTheory.integral_congr_ae
   have hcoe := varphiKappa_coe_ae_eq_realHermiteTensorRep kappa
-  have hplus :
-      (fun t : RealVec d =>
-        ((varphiKappa kappa : L2Real d) : RealVec d -> ℂ)
-          (t + ((1 / 2 : ℝ) • ξ.1)))
-        =ᵐ[(volume : Measure (RealVec d))]
-          fun t : RealVec d =>
-            realHermiteTensorRep kappa (t + ((1 / 2 : ℝ) • ξ.1)) := by
-    simpa [Function.comp_def] using
-      ((MeasureTheory.measurePreserving_add_right
-        (volume : Measure (RealVec d))
-        (((1 / 2 : ℝ) • ξ.1))).quasiMeasurePreserving).ae_eq_comp hcoe
-  have hminus :
-      (fun t : RealVec d =>
-        ((varphiKappa kappa : L2Real d) : RealVec d -> ℂ)
-          (t - ((1 / 2 : ℝ) • ξ.1)))
-        =ᵐ[(volume : Measure (RealVec d))]
-          fun t : RealVec d =>
-            realHermiteTensorRep kappa (t - ((1 / 2 : ℝ) • ξ.1)) := by
-    simpa [Function.comp_def, sub_eq_add_neg] using
-      ((MeasureTheory.measurePreserving_add_right
-        (volume : Measure (RealVec d))
-        (-((1 / 2 : ℝ) • ξ.1))).quasiMeasurePreserving).ae_eq_comp hcoe
-  filter_upwards [hplus, hminus] with t hplus_t hminus_t
-  rw [hplus_t, hminus_t]
+  exact ambiguityRep_eq_integral_of_ae_eq hcoe hcoe ξ
 
 /-- `TKappa`: T Kappa. -/
 noncomputable def TKappa {d : Nat} :
@@ -3235,7 +3033,10 @@ private lemma complexHermite_self_zero (k : Nat) :
       omega
     have hpos : 0 < k - j := Nat.sub_pos_of_lt hjlt
     simp [hpos.ne']
-  · simp_all
+  · simp_all only [Finset.mem_range, lt_add_iff_pos_right, Order.lt_one_iff, not_true_eq_false,
+      Nat.choose_self, Nat.cast_one, mul_one, tsub_self, pow_zero, star_zero, mul_eq_zero,
+      pow_eq_zero_iff', neg_eq_zero, one_ne_zero, ne_eq, true_and, Nat.cast_eq_zero,
+      IsEmpty.forall_iff]
 
 private lemma phi1D_self_zero_ne (k : Nat) : phi1D k k 0 ≠ 0 := by
   rw [phi1D, complexHermite_self_zero]
@@ -3251,7 +3052,7 @@ private lemma Phi_self_zero_ne {d : Nat} (kappa : MultiIndex d) :
   unfold Phi
   apply Finset.prod_ne_zero_iff.mpr
   intro q _hq
-  simpa using phi1D_self_zero_ne (kappa q)
+  exact phi1D_self_zero_ne (kappa q)
 
 private lemma TKappa_zero {d : Nat} :
     TKappa ((0, 0) : PhaseSpace d) = 0 := by
@@ -3276,8 +3077,10 @@ private theorem stftModelPhase_norm {d : Nat} (kappa : MultiIndex d)
       ‖Complex.exp (-(Real.pi : ℂ) * Complex.I *
           ((inner ℝ ξ.1 ξ.2 : ℝ) : ℂ))‖ = 1 := by
     rw [Complex.norm_exp]
-    simp_all
-  simp_all
+    simp_all only [norm_pow, norm_neg, norm_one, one_pow, neg_mul, Complex.neg_re, Complex.mul_re,
+      Complex.ofReal_re, Complex.I_re, mul_zero, Complex.ofReal_im, Complex.I_im, mul_one, sub_self,
+      zero_mul, Complex.mul_im, add_zero, neg_zero, Real.exp_zero]
+  simp_all only [norm_pow, norm_neg, norm_one, one_pow, neg_mul, mul_one]
 
 private theorem stftRep_varphiKappa_realHermiteTensorL2_eq_tensorRep_integral
     {d : Nat} (kappa alpha : MultiIndex d) (ξ : PhaseSpace d) :
@@ -3358,7 +3161,8 @@ private theorem tensorRep_stft_integral_eq_prod_oneD
                         ((inner ℝ (ξ.2 q) (WithLp.ofLp t q) : ℝ) : ℂ) by
                 simp only [PiLp.inner_apply, Complex.ofReal_sum, Finset.mul_sum]]
               rw [Complex.exp_sum]
-            simp_all
+            simp_all only [neg_mul, RCLike.inner_apply, conj_trivial, Complex.ofReal_mul,
+              PiLp.sub_apply, RCLike.star_def]
       _ = ∫ y : Fin d → ℝ, ∏ q : Fin d, f q (y q) := by
             simpa [MeasurableEquiv.coe_toLp_symm] using
               (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin d)).integral_comp'
@@ -3418,10 +3222,11 @@ private theorem prod_oneDRealHermiteSTFT_closed_eq_model
     calc
       (∏ q : Fin d, Complex.ofReal (Real.exp (-(coordQ q)))) =
           ∏ q : Fin d, Complex.exp (((-(coordQ q) : ℝ) : ℂ)) := by
-            simp_all
+            simp_all only [neg_mul, Complex.ofReal_exp, Complex.ofReal_neg]
       _ = Complex.exp (∑ q : Fin d, (((-(coordQ q) : ℝ) : ℂ))) := by rw [Complex.exp_sum]
       _ = Complex.ofReal (Real.exp (-(QKappa ξ))) := by
-            simp_all
+            simp_all only [neg_mul, Complex.ofReal_neg, Finset.sum_neg_distrib, Complex.ofReal_exp,
+              Complex.ofReal_sum]
   calc
     (∏ q : Fin d,
       (-1 : ℂ) ^ kappa q *
@@ -3464,7 +3269,8 @@ private theorem oneDWindowAmbiguityFactor_eq_scaled_iteratedDeriv_integral
       ((Real.sqrt (Nat.factorial k : ℝ) : ℂ) ^ (2 : ℕ)) =
         (Nat.factorial k : ℂ) := by
     rw [← Complex.ofReal_pow]
-    simp_all
+    simp_all only [RCLike.star_def, ne_eq, Nat.cast_eq_zero, Nat.cast_nonneg, Real.sq_sqrt,
+      Complex.ofReal_natCast]
   have hc_sq : c * c = (Nat.factorial k : ℂ)⁻¹ := by
     dsimp [c]
     field_simp [hfac_ne]
@@ -4121,7 +3927,7 @@ private theorem shifted_mgf_mixed_derivative_expansion_unscaled
       intro i hi
       have hFi := contDiff_iteratedDeriv_cexp_sq_div_four i m
       fun_prop
-    simpa using ContDiffAt.const_smul
+    exact ContDiffAt.const_smul
       ((Nat.choose n k : ℂ) * (Real.sqrt 2 : ℂ) ^ k *
         iteratedDeriv (n - k) (fun u : ℂ => Complex.exp (-(u ^ 2) / 2)) 0) hsum
 
@@ -4178,7 +3984,8 @@ private theorem scaled_moment_sum_eq_shifted_mgf_unscaled_sum
         ((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ)) =
         ((Real.pi ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) :=
       by simpa [one_div] using realHermiteGenerating_pi_quarter_mul_self
-    simp_all
+    simp_all only [one_div, ne_eq, Complex.ofReal_eq_zero, Finset.mem_range, Order.lt_add_one_iff,
+      not_false_eq_true, inv_mul_cancel₀]
   calc
     ((Real.pi ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ)⁻¹ *
         (((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) * A *
@@ -4189,7 +3996,8 @@ private theorem scaled_moment_sum_eq_shifted_mgf_unscaled_sum
             ((Real.pi ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ))) *
         (Complex.exp (-((x : ℂ) ^ 2 / 4)) * (A * B * S)) := by ring
     _ = Complex.exp (-((x : ℂ) ^ 2 / 4)) * (A * B * S) := by
-        simp_all
+        simp_all only [one_div, ne_eq, Complex.ofReal_eq_zero, Finset.mem_range,
+          Order.lt_add_one_iff, one_mul]
     _ = Complex.exp (-((x : ℂ) ^ 2 / 4)) *
         ((Nat.choose n k : ℂ) * (Real.sqrt 2 : ℂ) ^ k *
           iteratedDeriv (n - k) (fun u : ℂ => Complex.exp (-(u ^ 2) / 2)) 0 *
@@ -4243,7 +4051,7 @@ private theorem shifted_mgf_coefficient_eq_kernel_coefficient
     funext w
     congr 1
     funext u
-    simpa [z, E] using shifted_mgf_generating_eq_kernel x ω u w
+    exact shifted_mgf_generating_eq_kernel x ω u w
   rw [hfun]
   have hinner :
       (fun w : ℂ =>
@@ -4252,7 +4060,8 @@ private theorem shifted_mgf_coefficient_eq_kernel_coefficient
         fun w : ℂ =>
           iteratedDeriv n
             (fun u : ℂ => Complex.exp (u * w + z * u - star z * w)) 0 * E := by
-    simp_all
+    simp_all only [neg_mul, iteratedDeriv_const_mul_field, RCLike.star_def,
+      iteratedDeriv_mul_const_field]
   rw [hinner, iteratedDeriv_mul_const_field, iteratedDeriv_cexp_ambiguity_kernel_at_zero]
 
 private theorem oneDWindowAmbiguityMonomialKernel_eq_shifted_monomial
@@ -4386,7 +4195,7 @@ private theorem gaussian_half_shifted_monomial_pair_exp_integrable
             a ^ (k - i) * b ^ (l - j) *
               ((t : ℂ) ^ (i + j) * Complex.exp (lam * (t : ℂ))) := by
     funext t
-    simpa [a, b, lam] using shifted_monomial_pair_modulated_expansion k l x ω t
+    exact shifted_monomial_pair_modulated_expansion k l x ω t
   rw [hpoint]
   apply integrable_finsetSum
   intro i hi
@@ -4410,7 +4219,7 @@ private theorem oneDWindowAmbiguityMonomialKernel_normalized_integrable
   let ex : ℂ := Complex.exp (-((x : ℂ) ^ 2 / 4))
   have hg_gauss :
       Integrable g (ProbabilityTheory.gaussianReal 0 (1 / 2 : NNReal)) := by
-    simpa [g] using gaussian_half_shifted_monomial_pair_exp_integrable k l x ω
+    exact gaussian_half_shifted_monomial_pair_exp_integrable k l x ω
   have hgauss_eq :
       ProbabilityTheory.gaussianReal 0 (1 / 2 : NNReal) =
         (volume : Measure ℝ).withDensity (ProbabilityTheory.gaussianPDF 0 (1 / 2 : NNReal)) :=
@@ -4420,7 +4229,7 @@ private theorem oneDWindowAmbiguityMonomialKernel_normalized_integrable
       Integrable g
         ((volume : Measure ℝ).withDensity
           (ProbabilityTheory.gaussianPDF 0 (1 / 2 : NNReal))) := by
-    simp_all
+    simp_all only [one_div]
   have hpdf_meas :
       Measurable (ProbabilityTheory.gaussianPDF 0 (1 / 2 : NNReal)) :=
     ProbabilityTheory.measurable_gaussianPDF 0 (1 / 2 : NNReal)
@@ -4428,10 +4237,7 @@ private theorem oneDWindowAmbiguityMonomialKernel_normalized_integrable
       ∀ᵐ t ∂(volume : Measure ℝ),
         ProbabilityTheory.gaussianPDF 0 (1 / 2 : NNReal) t < ∞ :=
     ae_of_all _ fun t => ProbabilityTheory.gaussianPDF_lt_top
-  have hg_volume :
-      Integrable
-        (fun t : ℝ => (ProbabilityTheory.gaussianPDF 0 (1 / 2 : NNReal) t).toReal • g t)
-        (volume : Measure ℝ) :=
+  have hg_volume :=
     (integrable_withDensity_iff_integrable_smul' hpdf_meas hpdf_ne_top).1 hg_density
   refine (hg_volume.const_mul ex).congr ?_
   filter_upwards with t
@@ -4720,7 +4526,7 @@ private theorem iteratedDeriv_generating_cross_ambiguity_integral_moment_sum
                       (fun z : ℂ => Complex.exp (z ^ 2 / 4))
                       (-(2 * Real.pi : ℂ) * Complex.I * (ω : ℂ))))) := by
   let cπ : ℂ := ((Real.pi ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ)
-  have hcπ : cπ ≠ 0 := by simpa [cπ] using real_pi_neg_half_complex_ne_zero
+  have hcπ : cπ ≠ 0 := by exact real_pi_neg_half_complex_ne_zero
   have h :=
     iteratedDeriv_generating_cross_ambiguity_pi_neg_half_mul_integral_moment_sum n m x ω
   calc
@@ -4775,7 +4581,7 @@ private theorem iteratedDeriv_generating_cross_ambiguity_moment_sum_eq_kernel_co
   rw [← shifted_mgf_coefficient_eq_kernel_coefficient n m x ω,
     scaled_moment_sum_eq_shifted_mgf_unscaled_sum,
     ← shifted_mgf_mixed_derivative_expansion_unscaled]
-  simp_all
+  simp only [neg_mul, iteratedDeriv_const_mul_field]
 
 private theorem iteratedDeriv_generating_cross_ambiguity_integral_eq_kernel_coefficient
     (n m : ℕ) (x ω : ℝ) :
@@ -4834,7 +4640,9 @@ private theorem realHermiteTensor_stft_integral_formula_of_oneD
               (Complex.ofReal
                 (Real.exp (-(((ξ.1 q) ^ 2 + (2 * Real.pi) ^ 2 * (ξ.2 q) ^ 2) / 4))) *
                 phi1D (kappa q) (alpha q) (TKappa ξ q)) by
-    simp_all]
+    simp_all only [RCLike.star_def, neg_mul, RCLike.inner_apply, conj_trivial, Complex.ofReal_mul,
+      Complex.ofReal_exp, Complex.ofReal_neg, Complex.ofReal_div, Complex.ofReal_add,
+      Complex.ofReal_pow, Complex.ofReal_ofNat]]
   exact prod_oneDRealHermiteSTFT_closed_eq_model kappa alpha ξ
 
 private theorem realHermiteTensor_stft_integral_formula
@@ -4898,7 +4706,7 @@ private theorem stft_model_global_phase_of_basis_formula
   have hstft :
       ∀ f : L2Real d, stftRep (varphiKappa kappa) f ξ = L f := by
     intro f
-    simpa [L, y] using stftRep_eq_lpPairing (varphiKappa kappa) f ξ
+    exact stftRep_eq_lpPairing (varphiKappa kappa) f ξ
   calc
     stftRep (varphiKappa kappa) (bKappa kappa U) ξ =
         L (bKappa kappa U) := hstft (bKappa kappa U)
@@ -4915,7 +4723,7 @@ private theorem stft_model_global_phase_of_basis_formula
           (stftModelPhase kappa ξ *
             (((WKappa ξ : ℝ) : ℂ) *
               Phi kappa alpha (TKappa ξ))) := by
-          simp_all
+          simp_all only [Prod.forall, map_smul, smul_eq_mul, Subtype.forall, Prod.mk.eta]
     _ = ∑' alpha : Idx d,
         (stftModelPhase kappa ξ * ((WKappa ξ : ℝ) : ℂ)) *
           (coeffSkappa U alpha * Phi kappa alpha (TKappa ξ)) := by
@@ -4951,7 +4759,8 @@ private theorem stft_model_modulus_of_global_phase_formula
       WKappa ξ * ‖toFun kappa U (TKappa ξ)‖ := by
   rw [hmodel U ξ]
   have hW_nonneg : 0 ≤ WKappa ξ := le_of_lt (WKappa_pos ξ)
-  simp_all
+  simp_all only [Prod.forall, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs, one_mul,
+    mul_eq_mul_right_iff, abs_eq_self, norm_eq_zero, true_or]
 
 theorem stft_model_modulus
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d)
@@ -4959,13 +4768,7 @@ theorem stft_model_modulus
     ‖stftRep (varphiKappa kappa) (bKappa kappa U) ξ‖ =
       WKappa ξ * ‖toFun kappa U (TKappa ξ)‖ := by
   let _ := hd
-  have hphase_model :
-      ∃ theta : PhaseSpace d -> ℂ,
-        (∀ ξ : PhaseSpace d, ‖theta ξ‖ = 1) ∧
-          ∀ (U : Skappa d kappa) (ξ : PhaseSpace d),
-            stftRep (varphiKappa kappa) (bKappa kappa U) ξ =
-              theta ξ * (((WKappa ξ : ℝ) : ℂ) *
-                toFun kappa U (TKappa ξ)) :=
+  have hphase_model :=
     stft_model_global_phase hd kappa
   rcases hphase_model with ⟨theta, htheta, hmodel⟩
   exact stft_model_modulus_of_global_phase_formula kappa theta htheta hmodel U ξ
@@ -5124,7 +4927,8 @@ private theorem tensorRep_windowAmbiguity_integral_eq_prod_oneD
                         ((inner ℝ (ξ.2 q) (WithLp.ofLp t q) : ℝ) : ℂ) by
                 simp only [PiLp.inner_apply, Complex.ofReal_sum, Finset.mul_sum]]
               rw [Complex.exp_sum]
-            simp_all
+            simp_all only [neg_mul, RCLike.inner_apply, conj_trivial, Complex.ofReal_mul, one_div,
+              PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, PiLp.sub_apply, RCLike.star_def]
       _ = ∫ y : Fin d → ℝ, ∏ q : Fin d, f q (y q) := by
             simpa [MeasurableEquiv.coe_toLp_symm] using
               (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin d)).integral_comp'
@@ -5163,10 +4967,11 @@ private theorem prod_oneDWindowAmbiguity_closed_eq_PKappa_exp
     calc
       (∏ q : Fin d, Complex.ofReal (Real.exp (-(coordQ q)))) =
           ∏ q : Fin d, Complex.exp (((-(coordQ q) : ℝ) : ℂ)) := by
-            simp_all
+            simp_all only [Complex.ofReal_exp, Complex.ofReal_neg]
       _ = Complex.exp (∑ q : Fin d, (((-(coordQ q) : ℝ) : ℂ))) := by rw [Complex.exp_sum]
       _ = Complex.ofReal (Real.exp (-(QKappa ξ))) := by
-            simp_all
+            simp_all only [Complex.ofReal_neg, Finset.sum_neg_distrib, Complex.ofReal_exp,
+              Complex.ofReal_sum]
   calc
     (∏ q : Fin d,
       ((-1 : ℂ) ^ kappa q * phi1D (kappa q) (kappa q) (TKappa ξ q) *
@@ -5203,7 +5008,8 @@ private theorem tensorRep_windowAmbiguity_integral_eq_PKappa_exp_of_oneD
             Complex.ofReal
               (Real.exp
                 (-(((ξ.1 q) ^ 2 + (2 * Real.pi) ^ 2 * (ξ.2 q) ^ 2) / 4)))) by
-    simp_all]
+    simp_all only [Complex.ofReal_exp, Complex.ofReal_neg, Complex.ofReal_div, Complex.ofReal_add,
+      Complex.ofReal_pow, Complex.ofReal_mul, Complex.ofReal_ofNat]]
   exact prod_oneDWindowAmbiguity_closed_eq_PKappa_exp kappa ξ
 
 theorem windowAmbiguity_factorization
@@ -5214,7 +5020,7 @@ theorem windowAmbiguity_factorization
   rw [ambiguityRep_varphiKappa_eq_tensorRep_integral]
   apply tensorRep_windowAmbiguity_integral_eq_PKappa_exp_of_oneD
   intro q
-  simpa [TKappa] using
+  exact
     oneDWindowAmbiguityFactor_closed (kappa q) (ξ.1 q) (ξ.2 q)
 
 theorem windowAmbiguity_polynomial_nonzero
@@ -5256,7 +5062,8 @@ private lemma dense_ne_zero_of_phaseSpace_polynomial
             have hC : (Polynomial.evalRingHom (t : ℂ)).comp Polynomial.C = RingHom.id ℂ := by
               ext z
               simp
-            simp_all
+            simp_all only [Prod.forall, Prod.mk.eta, ne_eq, gt_iff_lt, Polynomial.coe_evalRingHom,
+              MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_id]
       _ = MvPolynomial.eval (phaseSpacePolyEval (line t)) p := by
             have hev : (fun s => Polynomial.eval (t : ℂ) (affineCoord s)) =
                 phaseSpacePolyEval (line t) := by
@@ -5274,20 +5081,24 @@ private lemma dense_ne_zero_of_phaseSpace_polynomial
   have hq_ne : qpoly ≠ 0 := by
     intro hzero
     have hq1 := hqeval 1
-    simp_all
+    simp_all only [Prod.forall, Prod.mk.eta, ne_eq, gt_iff_lt, Polynomial.eval_zero,
+      Complex.ofReal_one, not_true_eq_false]
   let rootsReal : Set ℝ := {t : ℝ | qpoly.eval (t : ℂ) = 0}
-  have hroots_countable : rootsReal.Countable := by
+  have hroots_finite : rootsReal.Finite := by
     have hroots_complex : ({z : ℂ | qpoly.IsRoot z}).Finite :=
       Polynomial.finite_setOfPred_isRoot hq_ne
-    have hroots_complex_countable : ({z : ℂ | qpoly.IsRoot z}).Countable :=
-      hroots_complex.countable
     have hpre : rootsReal = Complex.ofReal ⁻¹' {z : ℂ | qpoly.IsRoot z} := by
       ext t
       simp [rootsReal, Polynomial.IsRoot]
     rw [hpre]
-    exact hroots_complex_countable.preimage Complex.ofReal_injective
+    exact Set.Finite.preimage Complex.ofReal_injective.injOn hroots_complex
   have hnonroots_dense : Dense {t : ℝ | qpoly.eval (t : ℂ) ≠ 0} := by
-    simpa [rootsReal, Set.compl_ofPred] using hroots_countable.dense_compl ℝ
+    apply dense_iff_inter_open.2
+    intro U hU hUne
+    obtain ⟨x, hx⟩ := hUne
+    have hU_infinite : U.Infinite := infinite_of_mem_nhds x (hU.mem_nhds hx)
+    obtain ⟨t, htU, htroot⟩ := (hU_infinite.sdiff hroots_finite).nonempty
+    exact ⟨t, htU, htroot⟩
   have hline_cont : Continuous line := by fun_prop
   have hline0 : line 0 = ξ := by ext q <;> simp [line]
   have hpre_ball : line ⁻¹' Metric.ball ξ ε ∈ nhds (0 : ℝ) := by
@@ -5296,7 +5107,8 @@ private lemma dense_ne_zero_of_phaseSpace_polynomial
     exact hline_cont.continuousAt hball
   rcases hnonroots_dense.inter_nhds_nonempty hpre_ball with ⟨t, ht_nonroot, ht_ball⟩
   refine ⟨line t, ?_⟩
-  simp_all
+  simp_all only [Prod.forall, Prod.mk.eta, ne_eq, gt_iff_lt, Set.mem_ofPred_eq, Set.mem_preimage,
+    Metric.mem_ball, Set.mem_inter_iff, not_false_eq_true, and_self]
 
 theorem windowAmbiguity_dense_nonvanishing
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d) :
@@ -5335,13 +5147,14 @@ theorem spectrogram_eq_of_equal_modulus_to_ambiguity_eq
     have hprod :
         ambiguityRep f f ξ * star (ambiguityRep hwin hwin ξ) =
           ambiguityRep g g ξ * star (ambiguityRep hwin hwin ξ) := by
-      simp_all
+      simp_all only [Prod.forall, Complex.ofReal_pow, RCLike.star_def, mul_eq_mul_right_iff,
+        map_eq_zero]
     exact mul_right_cancel₀ (star_ne_zero.mpr hξ) hprod
-  have hs_dense : Dense s := by simpa [s, hwin] using windowAmbiguity_dense_nonvanishing hd kappa
+  have hs_dense : Dense s := by exact windowAmbiguity_dense_nonvanishing hd kappa
   have hamb : ambiguityRep f f = ambiguityRep g g :=
     Continuous.ext_on hs_dense (continuous_ambiguityRep f f)
       (continuous_ambiguityRep g g) h_on
-  simp_all
+  simp_all only [Prod.forall, implies_true]
 
 private lemma integral_fourier_schwartz_mul_eq
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -5371,7 +5184,7 @@ private lemma integral_fourier_schwartz_mul_eq
             funext x
             rw [ContinuousLinearMap.mul_apply', Real.fourier_eq]
             simp only [VectorFourier.fourierIntegral]
-            simp_all
+            simp_all only [ContinuousLinearMap.mul_apply', flip_innerₗ, innerₗ_apply_apply]
           rw [hflip]
           simpa [ContinuousLinearMap.mul_apply', Real.fourier_eq,
             VectorFourier.fourierIntegral] using hswap.symm
@@ -5387,7 +5200,7 @@ private theorem fourier_l1_l2_eq_zero_ae
   let H : Lp ℂ 2 (volume : Measure V) := hh2.toLp h
   have hH_coe :
       ((H : Lp ℂ 2 (volume : Measure V)) : V -> ℂ)
-        =ᵐ[(volume : Measure V)] h := by simpa [H] using hh2.coeFn_toLp
+        =ᵐ[(volume : Measure V)] h := by exact hh2.coeFn_toLp
   have hdist_fourier_zero :
       ((𝓕 H : Lp ℂ 2 (volume : Measure V)) : 𝓢'(V, ℂ)) = 0 := by
     calc
@@ -5411,11 +5224,12 @@ private theorem fourier_l1_l2_eq_zero_ae
         𝓕 H ∈
           (MeasureTheory.Lp.toTemperedDistributionCLM
             ℂ (volume : Measure V) 2).ker := by
-      simp_all
+      simp_all only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
+        Lp.toTemperedDistributionCLM_apply]
     have hker_bot :=
       MeasureTheory.Lp.ker_toTemperedDistributionCLM_eq_bot
         (F := ℂ) (μ := (volume : Measure V)) (p := (2 : ℝ≥0∞))
-    simp_all
+    simp_all only [Submodule.mem_bot]
   have hH_zero : H = 0 := by
     have h :=
       congrArg (fun G : Lp ℂ 2 (volume : Measure V) => 𝓕⁻ G)
@@ -5463,9 +5277,9 @@ private lemma rankOneKernel_memLp_two
         ((volume : Measure (RealVec d)).prod
           (volume : Measure (RealVec d))) := by
     exact
-      (hf.1.comp_quasiMeasurePreserving
+      (hf.aestronglyMeasurable.comp_quasiMeasurePreserving
         Measure.quasiMeasurePreserving_fst).mul
-        ((hg.1.comp_quasiMeasurePreserving
+        ((hg.aestronglyMeasurable.comp_quasiMeasurePreserving
           Measure.quasiMeasurePreserving_snd).star)
   exact
     (integrable_norm_rpow_iff
@@ -5484,7 +5298,7 @@ private lemma shifted_conj_mul_integrable
   have hf_shift :
       MemLp (fun t : RealVec d => f (t + a)) 2
         (volume : Measure (RealVec d)) := by
-    simpa [Function.comp_def] using
+    exact
       hf.comp_measurePreserving
         (MeasureTheory.measurePreserving_add_right
           (volume : Measure (RealVec d)) a)
@@ -5494,7 +5308,7 @@ private lemma shifted_conj_mul_integrable
     have hg0 :
         MemLp (fun t : RealVec d => g (t + b)) 2
           (volume : Measure (RealVec d)) := by
-      simpa [Function.comp_def] using
+      exact
         hg.comp_measurePreserving
           (MeasureTheory.measurePreserving_add_right
             (volume : Measure (RealVec d)) b)
@@ -5542,7 +5356,7 @@ private lemma centerKernel_memLp_two
   let μ : Measure (RealVec d) := volume
   let K : PhaseSpace d -> ℂ := fun p => f p.1 * star (f p.2)
   have hK : MemLp K 2 (μ.prod μ) := by
-    simpa [K, μ] using
+    exact
       (rankOneKernel_memLp_two (d := d) (f := f) (g := f) hf hf)
   have hdet : LinearMap.det (L : PhaseSpace d →ₗ[ℝ] PhaseSpace d) ≠ 0 :=
     (LinearEquiv.isUnit_det' L).ne_zero
@@ -5552,7 +5366,7 @@ private lemma centerKernel_memLp_two
       ENNReal.ofReal
           |(LinearMap.det (L : PhaseSpace d →ₗ[ℝ] PhaseSpace d))⁻¹| •
         (μ.prod μ) := by
-    simpa using
+    exact
       (MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar
         (μ := μ.prod μ)
         (f := (L : PhaseSpace d →ₗ[ℝ] PhaseSpace d)) hdet)
@@ -5571,8 +5385,8 @@ private lemma centerKernel_memLp_two
       (LinearMap.continuous_of_finiteDimensional
         (L : PhaseSpace d →ₗ[ℝ] PhaseSpace d)).measurable.aemeasurable
     exact hK_map.comp_of_map hL_aemeasurable
-  simpa [K, L, μ, centerToEndpointsLinearEquiv, Function.comp_def,
-    MeasureTheory.Measure.volume_eq_prod] using hcomp
+  exact
+                                                hcomp
 
 private lemma memLp_two_prod_right_ae
     {d : Nat} {F : PhaseSpace d -> ℂ}
@@ -5584,7 +5398,8 @@ private lemma memLp_two_prod_right_ae
   have hF_prod : MemLp F 2 (μ.prod μ) := by simpa [μ, MeasureTheory.Measure.volume_eq_prod] using hF
   have hmeas_sec :
       ∀ᵐ x ∂μ,
-        AEStronglyMeasurable (fun t : RealVec d => F (x, t)) μ := hF_prod.1.prodMk_left
+        AEStronglyMeasurable (fun t : RealVec d => F (x, t)) μ :=
+    hF_prod.aestronglyMeasurable.prodMk_left
   have hint_global :
       Integrable (fun p : PhaseSpace d => ‖F p‖ ^ 2) (μ.prod μ) := by
     simpa using hF_prod.integrable_norm_pow (by norm_num : (2 : ℕ) ≠ 0)
@@ -5604,19 +5419,12 @@ private lemma ae_prod_of_ae_ae_of_aestronglyMeasurable
     (hF_meas : AEStronglyMeasurable F (μ.prod ν))
     (hsec : ∀ᵐ x ∂μ, (fun y : β => F (x, y)) =ᵐ[ν] fun _ => (0 : E)) :
     F =ᵐ[μ.prod ν] fun _ => (0 : E) := by
-  let Fm : α × β -> E := hF_meas.mk F
-  have hF_eq_mk_sections :
-      ∀ᵐ x ∂μ, (fun y : β => F (x, y)) =ᵐ[ν] fun y => Fm (x, y) :=
-    MeasureTheory.Measure.ae_ae_of_ae_prod hF_meas.ae_eq_mk
-  have hmk_sec_zero :
-      ∀ᵐ x ∂μ, (fun y : β => Fm (x, y)) =ᵐ[ν] fun _ => (0 : E) := by
-    filter_upwards [hsec, hF_eq_mk_sections] with x hx hxm
-    exact hxm.symm.trans hx
-  have hmeas_zero : MeasurableSet {p : α × β | Fm p = 0} :=
-    hF_meas.stronglyMeasurable_mk.measurable (measurableSet_singleton (0 : E))
-  have hmk_prod : Fm =ᵐ[μ.prod ν] fun _ => (0 : E) :=
-    (MeasureTheory.Measure.ae_prod_iff_ae_ae hmeas_zero).2 hmk_sec_zero
-  exact hF_meas.ae_eq_mk.trans hmk_prod
+  have hF_eq := hF_meas.aemeasurable.ae_eq_mk
+  have hmeas_zero := hF_meas.aemeasurable.measurable_mk (measurableSet_singleton (0 : E))
+  have hsections := MeasureTheory.Measure.ae_ae_of_ae_prod hF_eq
+  refine hF_eq.trans ((MeasureTheory.Measure.ae_prod_iff_ae_ae hmeas_zero).2 ?_)
+  filter_upwards [hsec, hsections] with x hx hxm
+  exact Filter.EventuallyEq.trans (Filter.EventuallyEq.symm hxm) hx
 
 private lemma sectionDiff_fourier_eq_ambiguity_sub
     {d : Nat} (f g : L2Real d) (x ω : RealVec d)
@@ -5647,14 +5455,14 @@ private lemma sectionDiff_fourier_eq_ambiguity_sub
         (volume : Measure (RealVec d)) := by
     have h := (Real.fourierIntegral_convergent_iff
       (μ := (volume : Measure (RealVec d))) (f := Fsec) ω).2
-        (by simpa [Fsec] using hf_int)
+        (by exact hf_int)
     simpa [phase, Circle.smul_def, Real.fourierChar_apply, smul_eq_mul] using h
   have hGphase :
       Integrable (fun t : RealVec d => phase t * Gsec t)
         (volume : Measure (RealVec d)) := by
     have h := (Real.fourierIntegral_convergent_iff
       (μ := (volume : Measure (RealVec d))) (f := Gsec) ω).2
-        (by simpa [Gsec] using hg_int)
+        (by exact hg_int)
     simpa [phase, Circle.smul_def, Real.fourierChar_apply, smul_eq_mul] using h
   rw [Real.fourier_eq']
   simp_rw [smul_eq_mul]
@@ -5665,7 +5473,24 @@ private lemma sectionDiff_fourier_eq_ambiguity_sub
       funext v
       ring]
   rw [integral_sub hFphase hGphase]
-  simp [ambiguityRep, Fsec, Gsec, phase, real_inner_comm, mul_assoc, mul_comm]
+  have hphase_eq (t : RealVec d) :
+      phase t = Complex.exp (-(2 * Real.pi : ℂ) * Complex.I * ((inner ℝ ω t : ℝ) : ℂ)) := by
+    dsimp [phase]
+    congr 1
+    rw [real_inner_comm t ω]
+    push_cast
+    ring
+  have hamb (h : L2Real d) :
+      (∫ t : RealVec d, phase t *
+        ((h : RealVec d → ℂ) (t + ((1 / 2 : ℝ) • x)) *
+          star ((h : RealVec d → ℂ) (t - ((1 / 2 : ℝ) • x))))) =
+        ambiguityRep h h (x, ω) := by
+    rw [ambiguityRep]
+    apply integral_congr_ae
+    filter_upwards with t
+    rw [hphase_eq]
+    exact mul_comm _ _
+  exact congrArg₂ (fun a b : ℂ => a - b) (hamb f) (hamb g)
 
 theorem equalAmbiguity_to_rankOneKernel_ae
     {d : Nat} {f g : L2Real d} {fRep gRep : RealVec d -> ℂ}
@@ -5684,20 +5509,20 @@ theorem equalAmbiguity_to_rankOneKernel_ae
         star (g0 (p.2 - ((1 / 2 : ℝ) • p.1)))
   let endpointDiff : PhaseSpace d -> ℂ := fun p =>
     f0 p.1 * star (f0 p.2) - g0 p.1 * star (g0 p.2)
-  have hf_mem : MemLp f0 2 μ := by simpa [f0, μ] using MeasureTheory.Lp.memLp f
-  have hg_mem : MemLp g0 2 μ := by simpa [g0, μ] using MeasureTheory.Lp.memLp g
+  have hf_mem : MemLp f0 2 μ := by exact MeasureTheory.Lp.memLp f
+  have hg_mem : MemLp g0 2 μ := by exact MeasureTheory.Lp.memLp g
   have hf_center :
       MemLp (fun p : PhaseSpace d =>
         f0 (p.2 + ((1 / 2 : ℝ) • p.1)) *
           star (f0 (p.2 - ((1 / 2 : ℝ) • p.1)))) 2
         (volume : Measure (PhaseSpace d)) := by
-    simpa [f0, μ] using centerKernel_memLp_two (d := d) hf_mem
+    exact centerKernel_memLp_two (d := d) hf_mem
   have hg_center :
       MemLp (fun p : PhaseSpace d =>
         g0 (p.2 + ((1 / 2 : ℝ) • p.1)) *
           star (g0 (p.2 - ((1 / 2 : ℝ) • p.1)))) 2
         (volume : Measure (PhaseSpace d)) := by
-    simpa [g0, μ] using centerKernel_memLp_two (d := d) hg_mem
+    exact centerKernel_memLp_two (d := d) hg_mem
   have hcenter_mem :
       MemLp centerDiff 2 (volume : Measure (PhaseSpace d)) := by
     refine MeasureTheory.MemLp.ae_eq ?_ (hf_center.sub hg_center)
@@ -5706,7 +5531,7 @@ theorem equalAmbiguity_to_rankOneKernel_ae
   have hcenter_sections :
       ∀ᵐ x ∂μ,
         MemLp (fun t : RealVec d => centerDiff (x, t)) 2 μ := by
-    simpa [μ] using memLp_two_prod_right_ae (d := d) hcenter_mem
+    exact memLp_two_prod_right_ae (d := d) hcenter_mem
   have hcenter_zero_sections :
       ∀ᵐ x ∂μ,
         (fun t : RealVec d => centerDiff (x, t)) =ᵐ[μ] fun _ => (0 : ℂ) := by
@@ -5739,12 +5564,12 @@ theorem equalAmbiguity_to_rankOneKernel_ae
       calc
         (𝓕 (fun t : RealVec d => centerDiff (x, t))) ω =
             ambiguityRep f f (x, ω) - ambiguityRep g g (x, ω) := by
-              simpa [centerDiff, f0, g0, μ] using
+              exact
                 sectionDiff_fourier_eq_ambiguity_sub f g x ω
-                  (by simpa [f0, μ] using hf_int)
-                  (by simpa [g0, μ] using hg_int)
+                  (by exact hf_int)
+                  (by exact hg_int)
         _ = 0 := by
-              simp_all
+              simp_all only [Prod.forall, one_div, RCLike.star_def, sub_self]
     exact fourier_l1_l2_eq_zero_ae hdiff_int hx_l2 hfourier
   have hcenter_zero_prod :
       centerDiff =ᵐ[μ.prod μ] fun _ => (0 : ℂ) := by
@@ -5753,7 +5578,7 @@ theorem equalAmbiguity_to_rankOneKernel_ae
         (by
           have hcenter_prod : MemLp centerDiff 2 (μ.prod μ) := by
             simpa [μ, MeasureTheory.Measure.volume_eq_prod] using hcenter_mem
-          exact hcenter_prod.1)
+          exact hcenter_prod.aestronglyMeasurable)
         hcenter_zero_sections
   have hendpoint_zero :
       endpointDiff =ᵐ[μ.prod μ] fun _ => (0 : ℂ) := by
@@ -5783,8 +5608,8 @@ theorem equalAmbiguity_to_rankOneKernel_ae
       simp [endpointDiff, centerDiff, L, centerToEndpointsLinearEquiv, hplus, hminus]
     filter_upwards [hcomp] with p hp
     simpa [hendpoint_eq] using hp
-  have hf_ae : f0 =ᵐ[μ] fRep := by simpa [f0, μ] using l2rep_ae_eq_coe hf_rep
-  have hg_ae : g0 =ᵐ[μ] gRep := by simpa [g0, μ] using l2rep_ae_eq_coe hg_rep
+  have hf_ae : f0 =ᵐ[μ] fRep := by exact l2rep_ae_eq_coe hf_rep
+  have hg_ae : g0 =ᵐ[μ] gRep := by exact l2rep_ae_eq_coe hg_rep
   have hendpoint_prod :
       endpointDiff =ᵐ[μ.prod μ] fun _ => (0 : ℂ) := by simpa using hendpoint_zero
   have hf_fst :
@@ -5811,7 +5636,7 @@ theorem equalAmbiguity_to_rankOneKernel_ae
     have h0 : f0 p.1 * star (f0 p.2) - g0 p.1 * star (g0 p.2) = 0 := hp
     have heq : f0 p.1 * star (f0 p.2) = g0 p.1 * star (g0 p.2) :=
       sub_eq_zero.mp h0
-    simp_all
+    simp_all only [Prod.forall, one_div, RCLike.star_def]
   simpa [μ, MeasureTheory.Measure.volume_eq_prod] using hrep_prod
 
 private lemma exists_eventually_and_ne_zero
@@ -5823,7 +5648,7 @@ private lemma exists_eventually_and_ne_zero
   by_contra hnone
   apply hnot
   filter_upwards [hP] with x hxP
-  simp_all
+  simp_all only [ne_eq, not_exists, not_and, Decidable.not_not]
 
 private lemma norm_eq_one_of_mul_star_eq_one {w : ℂ}
     (h : w * star w = 1) :
@@ -5831,35 +5656,54 @@ private lemma norm_eq_one_of_mul_star_eq_one {w : ℂ}
   have h' := congrArg norm h
   simp at h'
   have hw_nonneg : 0 ≤ ‖w‖ := norm_nonneg w
-  nlinarith
+  nlinarith only [h', hw_nonneg]
 
-theorem rankOneKernel_ae_to_unimodular_phase
-    {d : Nat} {f g : L2Real d} {fRep gRep : RealVec d -> ℂ}
-    (hf_rep : IsL2Rep f fRep) (hg_rep : IsL2Rep g gRep)
-    (hkernel :
-      (fun p : RealVec d × RealVec d => fRep p.1 * star (fRep p.2))
-        =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure (RealVec d × RealVec d))]
-          fun p => gRep p.1 * star (gRep p.2)) :
-    (f = 0 ∧ g = 0) ∨ ∃ w : ℂ, ‖w‖ = 1 ∧ g = w • f := by
-  let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
-  have hkernel_prod :
-      (fun p : RealVec d × RealVec d => fRep p.1 * star (fRep p.2))
-        =ᵐ[μ.prod μ] fun p => gRep p.1 * star (gRep p.2) := by
-    simpa [μ, MeasureTheory.Measure.volume_eq_prod (RealVec d) (RealVec d)]
-      using hkernel
-  have hrow_ae :
-      ∀ᵐ u ∂μ, ∀ᵐ v ∂μ,
-        fRep u * star (fRep v) = gRep u * star (gRep v) := by
-    simpa using MeasureTheory.Measure.ae_ae_of_ae_prod hkernel_prod
-  by_cases hf_zero : f = 0
+-- Retain the original generated declarations when replacing broad simplification.
+private theorem rankOneKernel_ae_to_unimodular_phase._simp_1_1.{u_2}
+    {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero (2 : α)] :
+    ((2 : α) = 0) = False := propext (iff_false_intro (NeZero.ne (2 : α)))
+
+private theorem rankOneKernel_ae_to_unimodular_phase._simp_1_2.{u_2}
+    {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero (3 : α)] :
+    ((3 : α) = 0) = False := propext (iff_false_intro (NeZero.ne (3 : α)))
+
+private theorem rankOneKernel_ae_to_unimodular_phase._simp_1_3.{u_2}
+    {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero (4 : α)] :
+    ((4 : α) = 0) = False := propext (iff_false_intro (NeZero.ne (4 : α)))
+
+private theorem rankOneKernel_ae_to_unimodular_phase._simp_1_4.{u_1}
+    {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀]
+    {a b : M₀} (ha : a ≠ 0) (hb : b ≠ 0) : (a * b = 0) = False :=
+  propext (iff_false_intro (mul_ne_zero ha hb))
+
+private theorem rankOneKernel_ae_to_unimodular_phase._simp_1_5.{u_1}
+    {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀]
+    (n : ℕ) (h : a ≠ 0) : (a ^ n = 0) = False :=
+  propext (iff_false_intro (pow_ne_zero n h))
+
+private theorem rankOneKernel_ae_to_unimodular_phase._simp_1_6.{u_3}
+    {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ) (h : a ≠ 0) :
+    (a ^ n = 0) = False := propext (iff_false_intro (zpow_ne_zero n h))
+
+private theorem rankOneKernel_ae_to_unimodular_phase._simp_1_7.{u_1}
+    {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ) :
+    ((n : R) + 1 = 0) = False := propext (iff_false_intro (Nat.cast_add_one_ne_zero n))
+
+private theorem rankOneKernel_ae_eq_phase
+    {α : Type*} [MeasurableSpace α] {μ : Measure α} [SFinite μ]
+    {fRep gRep : α → ℂ}
+    (hkernel_prod :
+      (fun p : α × α => fRep p.1 * star (fRep p.2)) =ᵐ[μ.prod μ]
+        fun p => gRep p.1 * star (gRep p.2)) :
+    (fRep =ᵐ[μ] fun _ => (0 : ℂ)) ∧ (gRep =ᵐ[μ] fun _ => (0 : ℂ)) ∨
+      ∃ w : ℂ, ‖w‖ = 1 ∧ gRep =ᵐ[μ] fun v => w * fRep v := by
+  have hrow_ae := MeasureTheory.Measure.ae_ae_of_ae_prod hkernel_prod
+  by_cases hf_zero : fRep =ᵐ[μ] fun _ => (0 : ℂ)
   · left
     refine ⟨hf_zero, ?_⟩
     by_contra hg_ne
-    have hfRep_zero : fRep =ᵐ[μ] fun _ => (0 : ℂ) :=
-      rep_ae_eq_zero_of_L2_eq_zero hf_rep hf_zero
-    have hgRep_not_zero : ¬ gRep =ᵐ[μ] fun _ => (0 : ℂ) := by
-      intro hzero
-      exact hg_ne (L2_eq_zero_of_rep_ae_eq_zero hg_rep hzero)
+    have hfRep_zero := hf_zero
+    have hgRep_not_zero := hg_ne
     have hgood : ∀ᵐ u ∂μ,
         (∀ᵐ v ∂μ, fRep u * star (fRep v) = gRep u * star (gRep v)) ∧
           fRep u = 0 := hrow_ae.and hfRep_zero
@@ -5868,19 +5712,21 @@ theorem rankOneKernel_ae_to_unimodular_phase
     rcases hgood_u0 with ⟨hrow_u0, hf0⟩
     have hgRep_zero : gRep =ᵐ[μ] fun _ => (0 : ℂ) := by
       filter_upwards [hrow_u0] with v hv
-      simp_all
-    exact hg_ne (L2_eq_zero_of_rep_ae_eq_zero hg_rep hgRep_zero)
+      have hproduct : gRep u0 * star (gRep v) = 0 := by
+        simpa only [hf0, zero_mul] using hv.symm
+      exact star_eq_zero.mp ((mul_eq_zero.mp hproduct).resolve_left hg0_ne)
+    exact hg_ne hgRep_zero
   · right
-    have hfRep_not_zero : ¬ fRep =ᵐ[μ] fun _ => (0 : ℂ) := by
-      intro hzero
-      exact hf_zero (L2_eq_zero_of_rep_ae_eq_zero hf_rep hzero)
+    have hfRep_not_zero := hf_zero
     rcases exists_eventually_and_ne_zero hrow_ae hfRep_not_zero with
       ⟨u0, hrow_u0, hf0_ne⟩
     have hg0_ne : gRep u0 ≠ 0 := by
       by_contra hg0
       apply hfRep_not_zero
       filter_upwards [hrow_u0] with v hv
-      simp_all
+      have hproduct : fRep u0 * star (fRep v) = 0 := by
+        simpa only [hg0, zero_mul] using hv
+      exact star_eq_zero.mp ((mul_eq_zero.mp hproduct).resolve_left hf0_ne)
     let w : ℂ := star (fRep u0 / gRep u0)
     have hphase : gRep =ᵐ[μ] fun v => w * fRep v := by
       filter_upwards [hrow_u0] with v hv
@@ -5891,23 +5737,22 @@ theorem rankOneKernel_ae_to_unimodular_phase
               ((gRep u0)⁻¹ * gRep u0) * star (gRep v) := by rw [inv_mul_cancel₀ hg0_ne, one_mul]
           _ = (gRep u0)⁻¹ * (gRep u0 * star (gRep v)) := by ring
           _ = (gRep u0)⁻¹ * (fRep u0 * star (fRep v)) := by rw [← hv]
-          _ = (fRep u0 / gRep u0) * star (fRep v) := by field_simp [div_eq_mul_inv]
+          _ = (fRep u0 / gRep u0) * star (fRep v) := by rw [div_eq_mul_inv]; ac_rfl
       have hconj := congrArg star hstar
       calc
-        gRep v = fRep v * star (fRep u0 / gRep u0) := by simpa [star_mul] using hconj
+        gRep v = fRep v * star (fRep u0 / gRep u0) := by
+          simpa only [star_mul, star_star] using hconj
         _ = w * fRep v := by ring
-    have hL2 : g = w • f :=
-      ae_unimodular_phase_to_L2_eq hf_rep hg_rep hphase
     have hphase_fst :
-        (fun p : RealVec d × RealVec d => gRep p.1)
+        (fun p : α × α => gRep p.1)
           =ᵐ[μ.prod μ] fun p => w * fRep p.1 :=
       MeasureTheory.Measure.quasiMeasurePreserving_fst.ae hphase
     have hphase_snd :
-        (fun p : RealVec d × RealVec d => gRep p.2)
+        (fun p : α × α => gRep p.2)
           =ᵐ[μ.prod μ] fun p => w * fRep p.2 :=
       MeasureTheory.Measure.quasiMeasurePreserving_snd.ae hphase
     have hscale_prod :
-        (fun p : RealVec d × RealVec d => fRep p.1 * star (fRep p.2))
+        (fun p : α × α => fRep p.1 * star (fRep p.2))
           =ᵐ[μ.prod μ]
             fun p => (w * star w) * (fRep p.1 * star (fRep p.2)) := by
       filter_upwards [hkernel_prod, hphase_fst, hphase_snd] with p hp hp1 hp2
@@ -5917,11 +5762,7 @@ theorem rankOneKernel_ae_to_unimodular_phase
         _ = (w * star w) * (fRep p.1 * star (fRep p.2)) := by
               rw [star_mul]
               ring
-    have hscale_rows :
-        ∀ᵐ u ∂μ, ∀ᵐ v ∂μ,
-          fRep u * star (fRep v) =
-            (w * star w) * (fRep u * star (fRep v)) := by
-      simpa using MeasureTheory.Measure.ae_ae_of_ae_prod hscale_prod
+    have hscale_rows := MeasureTheory.Measure.ae_ae_of_ae_prod hscale_prod
     rcases exists_eventually_and_ne_zero hscale_rows hfRep_not_zero with
       ⟨u1, hscale_u1, hu1_ne⟩
     rcases exists_eventually_and_ne_zero hscale_u1 hfRep_not_zero with
@@ -5929,8 +5770,26 @@ theorem rankOneKernel_ae_to_unimodular_phase
     have hF_ne : fRep u1 * star (fRep v1) ≠ 0 :=
       mul_ne_zero hu1_ne (star_ne_zero.mpr hv1_ne)
     have hunit_mul : w * star w = 1 := by
-      simp_all
-    exact ⟨w, norm_eq_one_of_mul_star_eq_one hunit_mul, hL2⟩
+      exact mul_right_cancel₀ hF_ne (by simpa only [one_mul] using hscale_u1v1.symm)
+    exact ⟨w, norm_eq_one_of_mul_star_eq_one hunit_mul, hphase⟩
+
+theorem rankOneKernel_ae_to_unimodular_phase
+    {d : Nat} {f g : L2Real d} {fRep gRep : RealVec d -> ℂ}
+    (hf_rep : IsL2Rep f fRep) (hg_rep : IsL2Rep g gRep)
+    (hkernel :
+      (fun p : RealVec d × RealVec d => fRep p.1 * star (fRep p.2))
+        =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure (RealVec d × RealVec d))]
+          fun p => gRep p.1 * star (gRep p.2)) :
+    (f = 0 ∧ g = 0) ∨ ∃ w : ℂ, ‖w‖ = 1 ∧ g = w • f := by
+  have hkernel_prod :
+      (fun p : RealVec d × RealVec d => fRep p.1 * star (fRep p.2))
+        =ᵐ[(volume : Measure (RealVec d)).prod volume]
+          fun p => gRep p.1 * star (gRep p.2) := by
+    simpa only [Measure.volume_eq_prod (RealVec d) (RealVec d)] using hkernel
+  rcases rankOneKernel_ae_eq_phase hkernel_prod with hzero | ⟨w, hw, hphase⟩
+  · exact Or.inl ⟨L2_eq_zero_of_rep_ae_eq_zero hf_rep hzero.1,
+      L2_eq_zero_of_rep_ae_eq_zero hg_rep hzero.2⟩
+  · exact Or.inr ⟨w, hw, ae_unimodular_phase_to_L2_eq hf_rep hg_rep hphase⟩
 
 theorem rankOneRecoveryFromAmbiguity
     {d : Nat} {f g : L2Real d} {fRep gRep : RealVec d -> ℂ}
@@ -6032,7 +5891,8 @@ private theorem pkappa_eq_zero_of_norm_sq_eq_zero_wip
         (Finset.single_le_sum
           (f := fun beta : Idx d => ‖F beta‖ ^ 2) (s := F.support) (a := alpha)
           (fun beta _ => by positivity) hmem)
-    simp_all
+    simp_all only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff,
+      Finsupp.mem_support_iff, sq_nonpos_iff, norm_eq_zero]
   · exact Finsupp.notMem_support_iff.mp hmem
 
 private theorem pkappa_eq_zero_of_eval_zero_wip
@@ -6042,7 +5902,7 @@ private theorem pkappa_eq_zero_of_eval_zero_wip
   have hmass := evalPkappa_total_mass hd kappa F
   have hintegral_zero :
       (∫ z, ‖evalPkappa kappa F z‖ ^ 2 ∂ gammaD d) = 0 := by simp [hF_eval]
-  have hnorm_sq : ‖F‖ ^ 2 = 0 := by linarith
+  have hnorm_sq : ‖F‖ ^ 2 = 0 := by linarith only [hmass, hintegral_zero]
   exact pkappa_eq_zero_of_norm_sq_eq_zero_wip hnorm_sq
 
 private theorem skappa_ext_coeff_exact_wip
@@ -6112,14 +5972,15 @@ private theorem skappa_eq_zero_of_toFun_zero_exact_wip
 private theorem coeff_eq_zero_of_self_kernel_zero_exact_wip {z : ℂ}
     (h : z * star z = 0) :
     z = 0 := by
-  simp_all
+  simp_all only [RCLike.star_def, mul_eq_zero, map_eq_zero, or_self]
 
 private theorem norm_eq_of_self_kernel_eq_exact_wip {x y : ℂ}
     (h : x * star x = y * star y) :
     ‖x‖ = ‖y‖ := by
   have hmul_norm : ‖x‖ * ‖x‖ = ‖y‖ * ‖y‖ := by simpa [norm_mul, norm_star] using congrArg norm h
   have hsq : ‖x‖ ^ 2 = ‖y‖ ^ 2 := by simpa [sq] using hmul_norm
-  simp_all
+  simp_all only [RCLike.star_def, norm_nonneg, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    pow_left_inj₀]
 
 private theorem scalar_multiple_of_coeff_kernel_exact_wip
     {d : Nat} {kappa : MultiIndex d} {U V : Skappa d kappa}
@@ -6134,7 +5995,7 @@ private theorem scalar_multiple_of_coeff_kernel_exact_wip
         rw [hU_zero]
         rfl
       have hself : coeffSkappa V alpha * star (coeffSkappa V alpha) = 0 := by
-        simp_all
+        simp_all only [RCLike.star_def, map_zero, mul_zero]
       exact coeff_eq_zero_of_self_kernel_zero_exact_wip hself
     have hV_zero : V = 0 := skappa_eq_zero_of_coeff_zero_exact_wip hV_coeff_zero
     refine ⟨1, by norm_num, ?_⟩
@@ -6146,7 +6007,7 @@ private theorem scalar_multiple_of_coeff_kernel_exact_wip
   · have hU_coeff_nonzero : ∃ alpha0, coeffSkappa U alpha0 ≠ 0 := by
       by_contra hnone
       have hzero : ∀ alpha, coeffSkappa U alpha = 0 := by
-        simp_all
+        simp_all only [RCLike.star_def, ne_eq, not_exists, Decidable.not_not, implies_true]
       exact hU_zero (skappa_eq_zero_of_coeff_zero_exact_wip hzero)
     rcases hU_coeff_nonzero with ⟨alpha0, hU0⟩
     let u0 : ℂ := coeffSkappa U alpha0
@@ -6155,7 +6016,7 @@ private theorem scalar_multiple_of_coeff_kernel_exact_wip
     have hnorm_eq : ‖v0‖ = ‖u0‖ := by
       dsimp [u0, v0]
       exact norm_eq_of_self_kernel_eq_exact_wip (hker alpha0 alpha0)
-    have hu0_ne : u0 ≠ 0 := by simpa [u0] using hU0
+    have hu0_ne : u0 ≠ 0 := by exact hU0
     have hu0_norm_ne : ‖u0‖ ≠ 0 := norm_ne_zero_iff.mpr hu0_ne
     have hw_norm : ‖w‖ = 1 := by
       calc
@@ -6173,7 +6034,8 @@ private theorem scalar_multiple_of_coeff_kernel_exact_wip
         dsimp [u, v, u0, v0]
         exact hker alpha alpha0
       have hstar_v0 : star v0 = star w * star u0 := by
-        simp_all
+        simp_all only [RCLike.star_def, ne_eq, Complex.norm_mul, one_mul, norm_eq_zero,
+          not_false_eq_true, star_mul']
       have hcancel : v * star w = u := by
         apply mul_right_cancel₀ (star_ne_zero.mpr hu0_ne)
         calc
@@ -6211,7 +6073,7 @@ private theorem coeff_kernel_of_scalar_multiple_exact_wip
           rw [star_mul]
           ring
     _ = coeffSkappa U alpha * star (coeffSkappa U beta) := by
-          simp_all
+          simp_all only [RCLike.star_def, one_mul]
 
 theorem ambiguity_eq_to_skappa_phase
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d)
@@ -6290,7 +6152,7 @@ theorem exact_modulus_recovery_skappa
     {U V : Skappa d kappa}
     (hmod : ∀ z, ‖toFun kappa U z‖ = ‖toFun kappa V z‖) :
     ∃ w : ℂ, ‖w‖ = 1 ∧ V = w • U := exact_modulus_recovery_skappa_ae hd kappa (by
-    simp_all)
+    simp_all only [Filter.EventuallyEq.refl])
 
 theorem exact_modulus_recovery_pkappa
     {d : Nat} (hd : 0 < d) (kappa : MultiIndex d)

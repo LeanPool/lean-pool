@@ -3,24 +3,21 @@ Copyright (c) 2026 Joseph K. Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph K. Miller
 -/
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import LeanPool.Vlasov.Base.Geometry
+public import LeanPool.Vlasov.OT.Wasserstein
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.Dirac
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.MeasureTheory.Measure.Tight
-import LeanPool.Vlasov.Base.Geometry
-import LeanPool.Vlasov.OT.Wasserstein
 
 /-!
 # Derivation of the Vlasov equation from N-particle Hamiltonian dynamics
@@ -40,6 +37,8 @@ mean-field theory of the Vlasov equation:
 
 `(tex: …)` labels cross-reference the companion LaTeX paper.
 -/
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -244,7 +243,7 @@ lemma empiricalMeasure_isProbabilityMeasure (N : ℕ) [NeZero N]
     (X V : Fin N → PhysSpace d) :
     IsProbabilityMeasure (empiricalMeasure N X V) := by
   refine ⟨?_⟩
-  simp only [empiricalMeasure, Measure.smul_apply, Measure.finsetSum_apply,
+  simp only [empiricalMeasure, smul_apply, sum_apply,
              measure_univ, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
              smul_eq_mul, nsmul_eq_mul, mul_one]
   exact ENNReal.div_mul_cancel
@@ -445,7 +444,7 @@ lemma convolveFunctionMeasure_empiricalSpatial_eq (N : ℕ)
   rw [integral_smul_measure]
   -- Distribute integration over the finite sum of Dirac measures.
   rw [integral_finsetSum_measure (fun j _ =>
-        integrable_dirac' hsm_z (by simp [enorm_lt_top]))]
+        integrable_dirac' hsm_z (by simp))]
   -- Each Dirac integral collapses to the function value at the centre.
   simp only [integral_dirac' _ _ hsm_z]
   -- Normalize (1/(N:ℝ≥0∞)).toReal = 1/(N:ℝ); the .1 projection collapses on pairs.

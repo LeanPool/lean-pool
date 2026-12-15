@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Roy's strong six exponentials theorem
+  description: Proves Roy's strong six exponentials theorem, Waldschmidt's transcendence
+    theorem, and the additive-times-torus form of Philippon's multiplicity estimate
+    over algebraically closed fields of characteristic zero.
+  authors:
+  - Shawn Krisman
+  - Nailin Guan
+  - Yongle Hu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11J81
+  - 11J86
+  - 14L10
+  - 13C14
+sources:
+- title: Matrices whose coefficients are linear forms in logarithms
+  id: https://doi.org/10.1016/0022-314X(92)90081-Y
+  relationship: formalizes
+related_formalizations:
+- name: telaviv/strong-six-exponentials
+  id: https://github.com/telaviv/strong-six-exponentials
+  relationship: adapts
+  note: 'Source revision recorded on import: b7f16499df6fa26840c72c1af0121f2ac4a159b5.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.StrongSix.M2.strongSixExponentials
+  - declaration: LeanPool.StrongSix.M2.waldschmidtTheorem1
+  - declaration: LeanPool.StrongSix.M2.multEst_of_isAlgClosed
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

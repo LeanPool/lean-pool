@@ -1,0 +1,77 @@
+slug: nanofluid-selection
+title: Selection, resonance and start-up in nanofluid boundary-layer energy equations
+summary: >-
+  Formalizes boundary-value problems for H'' + eps F H' + eps mu H = 0 on the half-line.
+  It constructs slow and fast modes, characterizes selected solutions, and proves nonresonant
+  truncation convergence and the Dirichlet ODE eigenvalue results for general admissible drift.
+  It proves uniqueness for classical start-up solutions in the stated weighted L^2 class and
+  constructs the nonresonant solution for F = xi, with decay below and growth above the first
+  eigenvalue. It also certifies numerical values and develops general Sturm comparison results.
+branch: ordinary differential equations
+entry_module: LeanPool.NanofluidFormal
+authors:
+- Bibek Nagpal
+source:
+  title: 'Reliability of particle-shape rankings in nanofluid boundary-layer models: conductivity
+    sensitivity, internal heating and far-field consistency'
+  authors:
+  - Bibek Nagpal
+  url: https://github.com/bibek-nagpal/nanofluid-boundary-layer-analysis/blob/78f95826fc664df092957a856c3b5771a8190390/paper/main.pdf
+  github_repo: bibek-nagpal/nanofluid-formalization-lean
+  commit: 1e2e35c001c6aabf8055bf7d6628538067e2c9f2
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- Nanofluid.Spectrum.prop4_spectrum
+- Nanofluid.Uniqueness.prop4_S0_wellposed
+main_results:
+- declaration: Nanofluid.SelectedGeneral.prop3_selected
+  informal: The selected problem (H(0) = 1, zero slow-mode amplitude) has a solution iff the
+    fast mode does not vanish at the wall; it is then unique.
+  source_ref: Proposition 5.3(1)
+- declaration: Nanofluid.Spectrum.prop4_spectrum
+  informal: For each admissible drift and eps > 0, the square-integrable Dirichlet ODE
+    eigenvalues form an infinite, unbounded, locally finite set. Each eigenspace is
+    one-dimensional, the ground state is positive, and zero counts increase strictly.
+  source_ref: Proposition 5.7
+- declaration: Nanofluid.GroundStateExistence.prop4_general
+  informal: For each admissible drift and eps > 0 there is a first eigenvalue q1 > 0 with a
+    positive eigenfunction. A selected solution exists and is positive for q < q1, and every
+    selected solution for q > q1 takes a negative value. On truncated domains, a classical
+    cold start-up solution with stationary profile H_L obeys
+    ||H(t) - H_L||^2 <= exp(-2(q1 - q)t) ||H_L||^2 in L^2_rho, uniformly in the domain length.
+  source_ref: Proposition 5.8(1)–(3)
+- declaration: Nanofluid.Uniqueness.prop4_S0_wellposed
+  informal: For F = xi, eps > 0 and nonresonant mu >= 0 (mu not in {2, 4, 6, ...}), with
+    q = eps mu and q1 = 2 eps, there is exactly one classical start-up solution in the locally
+    time-bounded weighted L^2 class. For sufficiently large t its deviation from the selected
+    solution is at most C xi exp(-(q1 - q)t) pointwise, and its squared weighted norm lies
+    between c exp(-2(q1 - q)t) and C exp(-2(q1 - q)t). The rescaled deviation
+    exp((q1 - q)t) (H - H_sel) tends to kappa xi exp(-eps xi^2/2) with kappa != 0.
+    The deviation decays for q < q1 and grows at every xi > 0 for q > q1.
+  source_ref: Theorem 5.9
+- declaration: Nanofluid.HermiteAll.prop5_selected_all
+  informal: For F = xi + S, eps > 0 and mu >= 0, the selected solution exists exactly when the
+    wall Hermite factor is nonzero. In that case the theorem gives the profile and its Nusselt
+    number in terms of the real-order Hermite function.
+  source_ref: Proposition 5.13(1)
+- declaration: Nanofluid.Sensitivity.prop1_flat
+  informal: For an admissible flow with no volumetric heating, c > 0, Ra >= 0, and A6 > 0,
+    the conductivity sensitivity satisfies 0 < d ln Nu / d ln A6 < A6/(A6 + Ra).
+  source_ref: Proposition 3.1
+- declaration: ODE.sturm_comparison
+  informal: Sturm comparison theorem for (P u')' + Q u = 0 in quasi-derivative form, with
+    the equality case.
+  source_ref: general ODE theory (Upstream/Sturm.lean)
+tags:
+- ode
+- boundary-value-problem
+- sturm-liouville
+- parabolic-pde
+- hermite-functions
+msc:
+- 34B40
+- 34B24
+- 35K20
+- 33C15

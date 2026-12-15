@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Chirotopes, line arrangements and flag systems of maps
+  description: Chirotopes of rank r in the three-term Grassmann–Plücker form, monotone
+    arrangements, and flag systems acted on by the cartographic group. The determinant
+    signs of a spanning family over an ordered field form a chirotope, and reorientation
+    and relabelling preserve that property. A monotone arrangement is simple exactly
+    when its sign function is nonzero on every triple of distinct elements. For straight
+    lines of strictly decreasing slope, that function equals the determinant signs
+    of the line vectors. With at least two lines it is a realizable rank-three chirotope.
+    Flag-system connectedness is equivalent to graph preconnectedness. The orientation
+    double cover is orientable and, for nonempty systems with fixed-point-free involutions,
+    is connected exactly when the original is connected and nonorientable. For closed-surface
+    flag systems it doubles the natural cardinality of each cell type. Nonempty connected
+    flag systems are classified by conjugacy classes of subgroups of the cartographic
+    group. For nonempty connected closed-surface maps it characterizes orientability
+    by even monodromy. It characterizes regularity using automorphisms, normal subgroups,
+    and involutions satisfying the distant commutation relations.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C40
+  - 52C30
+  - 05B35
+  - 05C10
+  - 20F55
+sources:
+- title: Oriented Matroids (A. Björner, M. Las Vergnas, B. Sturmfels, N. White, G.
+    M. Ziegler)
+  id: https://doi.org/10.1017/CBO9780511586507
+  relationship: formalizes
+related_formalizations:
+- name: mycaule/lean-pool
+  id: https://github.com/mycaule/lean-pool
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.PseudolineArrangements.GMap.isConnected_iff_preconnected_flagGraph
+  - declaration: LeanPool.PseudolineArrangements.GMap.isConnected_orientationDoubleCover_iff
+  - declaration: LeanPool.PseudolineArrangements.GMap.natCard_cell_orientationDoubleCover
+  - declaration: LeanPool.PseudolineArrangements.Chirotope.isChirotope_ofVectorsFun
+  - declaration: LeanPool.PseudolineArrangements.Chirotope.isChirotope_reorientFun
+  - declaration: LeanPool.PseudolineArrangements.MonotoneArrangement.chiFun_ofLines
+  - declaration: LeanPool.PseudolineArrangements.MonotoneArrangement.isUniform_chiFun_iff
+  - declaration: LeanPool.PseudolineArrangements.GMap.exists_monoidHom_stringCoxeterMatrix_iff
+  - declaration: LeanPool.PseudolineArrangements.GMap.nonempty_iso_cosetGMap_iff
+  - declaration: LeanPool.PseudolineArrangements.GMap.isOrientable_iff_not_isPretransitive_evenMonodromy
+  - declaration: LeanPool.PseudolineArrangements.GMap.isRegular_iff_isPretransitive_aut
+  - declaration: LeanPool.PseudolineArrangements.GMap.isRegular_ofGroup
+  - declaration: LeanPool.PseudolineArrangements.GMap.isOrientable_orientationDoubleCover
+  - declaration: LeanPool.PseudolineArrangements.exists_bool_flip_of_involutions
+  - declaration: LeanPool.PseudolineArrangements.Chirotope.det_plucker
+  - declaration: LeanPool.PseudolineArrangements.Chirotope.isChirotope_relabelFun
+  - declaration: LeanPool.PseudolineArrangements.MonotoneArrangement.isChirotope_chiFun_ofLines
+  - declaration: LeanPool.PseudolineArrangements.GMap.equivMonodromyHom
+  - declaration: LeanPool.PseudolineArrangements.GMap.surjective_of_map_adj
+  - declaration: LeanPool.PseudolineArrangements.GMap.eq_of_mem_aut_of_apply_eq
+  - declaration: LeanPool.PseudolineArrangements.GMap.natCard_aut_le
+  - declaration: LeanPool.PseudolineArrangements.GMap.exists_iso_cosetGMap
+  - declaration: LeanPool.PseudolineArrangements.GMap.isRegular_iff_natCard_aut
+  - declaration: LeanPool.PseudolineArrangements.GMap.exists_normal_iso_cosetGMap
+  - declaration: LeanPool.PseudolineArrangements.GMap.nonempty_mulEquiv_aut_cosetGMap
+  - declaration: LeanPool.PseudolineArrangements.GMap.isConnected_ofGroup_iff
+  - declaration: LeanPool.PseudolineArrangements.GMap.nonempty_iso_ofMonodromy
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

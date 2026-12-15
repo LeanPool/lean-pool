@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Talagrand's convexity problem in countable Gaussian space
+  description: Proves Ben Green's Problem 54, a countable-product formulation of Talagrand's
+    convexity problem. The Lean proof develops the Gaussian decomposition of Hua,
+    Song, and Tudose using a discrete Gaussian bridge. It uses Michel Talagrand's
+    Hahn–Banach separation argument, as presented in Section 5 of their paper, and
+    transfers the estimates to countable product space.
+  authors:
+  - Eonwoo Yoo
+  - The Formal Conjectures Authors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60G15
+  - 52A07
+sources:
+- title: On Talagrand's Convexity Conjecture
+  id: https://arxiv.org/abs/2605.10908v2
+  relationship: formalizes
+  authors:
+  - Dongming Merrick Hua
+  - Antoine Song
+  - Stefan Tudose
+related_formalizations:
+- name: yooeonwoo/green-open-problem-54-lean
+  id: https://github.com/yooeonwoo/green-open-problem-54-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: e62de5fd889b06b1c8d7e2c93bc42fcb82722af7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GreenOpenProblem54.green_54_proved
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

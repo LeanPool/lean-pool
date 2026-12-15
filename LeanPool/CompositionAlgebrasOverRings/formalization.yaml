@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Composition Algebras over Commutative Rings
+  description: Develops conic algebras, Cayley--Dickson doubling, and finitely generated
+    projective composition algebras over an arbitrary commutative ring, following
+    Garibaldi, Petersson and Racine. Composition algebras are alternative over every
+    base. Over a nontrivial base, if the underlying module has constant rank, that
+    rank is 1, 2, 4 or 8. Over LG rings, a class containing all fields and semilocal
+    rings, composition algebras are classified by their norms, and reduced composition
+    algebras are shown to be split. Along the way the project proves Witt cancellation
+    for quadratic forms over LG rings by the elementary Dias--Baeza--Knebusch route,
+    Artin's theorem that a ring is alternative if and only if its two-generated subrings
+    are associative, freeness of constant-rank projective modules over LG rings, and
+    the classification of composition algebras over the reals and over finite fields.
+    These main results do not assume that 2 is invertible.
+  authors:
+  - Skip Garibaldi
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 17A75
+  - 17D05
+  - 11E81
+  - 11E08
+  - 13C10
+sources:
+- title: Albert Algebras over Commutative Rings
+  id: https://doi.org/10.1017/9781009426862
+  relationship: formalizes
+  authors:
+  - Skip Garibaldi
+  - Holger P. Petersson
+  - Michel L. Racine
+related_formalizations:
+- name: skipgaribaldi/CompositionAlgebras-lean
+  id: https://github.com/skipgaribaldi/CompositionAlgebras-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 87b1eeb4f9146c65ebe664a98a012819a970af95.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ConicAlgebra.IsComposition.rankAtStalk_classification
+  - declaration: QuadraticForm.cancel
+  - declaration: IsAlternative.isAlternative_iff_two_generated_assoc
+  - declaration: Module.free_of_isLGRing_of_rankAtStalk_eq
+  - declaration: ConicAlgebra.IsComposition.isAlternative_general
+  - declaration: ConicAlgebra.IsComposition.exists_isometryEquiv_map_one_map_mul
+  - declaration: ConicAlgebra.IsReduced.isSplit_of_isLGRing
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

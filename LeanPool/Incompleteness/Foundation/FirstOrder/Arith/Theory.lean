@@ -3,10 +3,13 @@ Copyright (c) 2026 Palalansoukî. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Palalansoukî
 -/
+module
 
-import LeanPool.Incompleteness.Foundation.FirstOrder.Arith.Hierarchy
+public import LeanPool.Incompleteness.Foundation.FirstOrder.Arith.Hierarchy
 
 /-! # Theory -/
+
+@[expose] public section
 
 
 namespace LO
@@ -34,7 +37,7 @@ namespace Theory
 variable (L)
 
 /-- Imported declaration from the Incompleteness formalization. -/
-inductive CobhamR0 : Theory ℒₒᵣ
+inductive CobhamR0 : SyntacticFormula ℒₒᵣ → Prop
   | equal : ∀ φ ∈ 𝐄𝐐, CobhamR0 φ
   | Ω₁ (n m : ℕ)  : CobhamR0 “↑n + ↑m = ↑(n + m)”
   | Ω₂ (n m : ℕ)  : CobhamR0 “↑n * ↑m = ↑(n * m)”
@@ -42,7 +45,7 @@ inductive CobhamR0 : Theory ℒₒᵣ
   | Ω₄ (n : ℕ) : CobhamR0 “∀ x, x < ↑n ↔ ⋁ i < n, x = ↑i”
 
 /-- Imported declaration from the Incompleteness formalization. -/
-notation "𝐑₀" => CobhamR0
+notation "𝐑₀" => Set.ofPred CobhamR0
 
 variable {L}
 
@@ -90,7 +93,7 @@ abbrev _root_.LO.FirstOrder.Theory.Arith.ltTri :
     SyntacticFormula L := “x y | x < y ∨ x = y ∨ x > y”
 
 /-- Imported declaration from the Incompleteness formalization. -/
-inductive PeanoMinus : Theory ℒₒᵣ
+inductive PeanoMinus : SyntacticFormula ℒₒᵣ → Prop
   | equal         : ∀ φ ∈ 𝐄𝐐, PeanoMinus φ
   | addZero       : PeanoMinus Arith.addZero
   | addAssoc      : PeanoMinus Arith.addAssoc
@@ -111,7 +114,7 @@ inductive PeanoMinus : Theory ℒₒᵣ
   | ltTri         : PeanoMinus Arith.ltTri
 
 /-- Imported declaration from the Incompleteness formalization. -/
-notation "𝐏𝐀⁻" => PeanoMinus
+notation "𝐏𝐀⁻" => Set.ofPred PeanoMinus
 
 variable (L)
 
@@ -156,7 +159,7 @@ notation "𝐈Sg1" => iSigma 1
 notation "𝐈Pg1" => iPi 1
 
 /-- Imported declaration from the Incompleteness formalization. -/
-abbrev peano : Theory ℒₒᵣ := 𝐏𝐀⁻ + indScheme ℒₒᵣ Set.univ
+abbrev peano : Theory ℒₒᵣ := 𝐏𝐀⁻ + indScheme ℒₒᵣ (fun _ => True)
 
 /-- Imported declaration from the Incompleteness formalization. -/
 notation "𝐏𝐀" => peano
@@ -229,23 +232,9 @@ example (a b : ℕ) : Set.Finite {a, b} := by simp only [Set.finite_singleton, S
     ext φ; constructor
     · rintro ⟨⟩
       case equal => left; assumption
-      case addZero => tauto
-      case addAssoc => tauto
-      case addComm => tauto
-      case addEqOfLt => tauto
-      case zeroLe => tauto
-      case zeroLtOne => tauto
-      case oneLeOfZeroLt => tauto
-      case addLtAdd => tauto
-      case mulZero => tauto
-      case mulOne => tauto
-      case mulAssoc => tauto
-      case mulComm => tauto
-      case mulLtMul => tauto
-      case distr => tauto
-      case ltIrrefl => tauto
-      case ltTrans => tauto
-      case ltTri => tauto
+      all_goals
+        right
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff, or_true, true_or]
     · rintro (h | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
       | rfl | rfl | rfl)
       · exact PeanoMinus.equal _ h

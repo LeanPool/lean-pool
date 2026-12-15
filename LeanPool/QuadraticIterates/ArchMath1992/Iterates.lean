@@ -3,16 +3,24 @@ Copyright (c) 2026 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Stoll
 -/
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.CharP.IntermediateField
-import Mathlib.FieldTheory.PolynomialGaloisGroup
-import Mathlib.GroupTheory.RegularWreathProduct
-import Mathlib.RingTheory.SimpleRing.Principal
+module
 
-import LeanPool.QuadraticIterates.ArchMath1992.Sequences
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.CharP.IntermediateField
+public import Mathlib.FieldTheory.PolynomialGaloisGroup
+public import Mathlib.GroupTheory.RegularWreathProduct
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+public import LeanPool.QuadraticIterates.ArchMath1992.Sequences
+public import LeanPool.QuadraticIterates.Mathlib.FieldTheory.Multiquadratic
+public import Mathlib.Order.CompletePartialOrder
+import LeanPool.QuadraticIterates.Mathlib.Algebra.BigOperators
 import LeanPool.QuadraticIterates.Mathlib.Data.Nat
-import LeanPool.QuadraticIterates.Mathlib.FieldTheory.Multiquadratic
 import LeanPool.QuadraticIterates.Mathlib.GroupTheory.Card
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.Int.ConditionallyCompleteOrder
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.RingTheory.Radical.NatInt
 
 /-!
 # The iterates of `X² + a`, their splitting fields and Galois groups
@@ -31,6 +39,8 @@ Arch. Math. **59** (1992), 239-244; see `QuadraticIterates.ArchMath1992`.
 
 `fℚ[a, n]` is scoped notation for the iterate `f_n` viewed in `ℚ[X]`.
 -/
+
+@[expose] public section
 
 open Polynomial
 
@@ -402,9 +412,9 @@ theorem relfinrank_succ_eq_finrank_adjoin (n : ℕ) (g : AlgebraicClosure ℚ �
         rw [hg (β ^ 2 + (a : AlgebraicClosure ℚ)), add_sub_cancel_right]
       rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with h | h
       · rw [h]
-        exact SetLike.le_def.mp le_sup_right hgmem
+        exact IsConcreteLE.le_iff.mp le_sup_right hgmem
       · rw [h]
-        exact neg_mem (SetLike.le_def.mp le_sup_right hgmem)
+        exact neg_mem (IsConcreteLE.le_iff.mp le_sup_right hgmem)
     · refine IntermediateField.adjoin_le_iff.mpr ?_
       rintro x ⟨α, hα, rfl⟩
       exact IntermediateField.subset_adjoin ℚ _

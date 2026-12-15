@@ -3,9 +3,15 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
-import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.BlockLocalization
+module
+
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.Definitions
+import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ProductBasisAndAnnuli
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # DegreeBookkeeping -/
+
+@[expose] public section
 
 
 open Complex MeasureTheory Real Finset
@@ -264,7 +270,7 @@ theorem highAnnulusDegreeBounds
       degreeWidth j M ≤ d * (2 * M + 1) * (2 * annulusRadius j + 1) := by
   let R := annulusRadius j
   let C := (2 * M + 1) * (2 * R + 1)
-  have hMR : M + 1 ≤ R := by simpa [R] using hj
+  have hMR : M + 1 ≤ R := by exact hj
   have hlower : (annulusRadius j - M) ^ 2 ≤ degreeIntervalLower j M :=
     highAnnulusDegreeLowerBound (hd := hd) (j := j) (M := M) hj
   rcases annulusRadius_exists_coord (hd := hd) (j := j) with ⟨q0, hq0⟩
@@ -320,14 +326,14 @@ theorem highFrequencyThreshold
     have hprod : 0 < 120 * d * (2 * M + 1) := Nat.mul_pos (Nat.mul_pos (by decide) hdpos) hodd
     omega
   have hhigh' : M + 1 ≤ annulusRadius j := le_trans hM1 hj
-  have hhigh : M + 1 ≤ R := by simpa [R] using hhigh'
+  have hhigh : M + 1 ≤ R := by exact hhigh'
   rcases highAnnulusDegreeBounds (hd := hd) (j := j) (M := M) hhigh with ⟨hlower, hwidth⟩
   have hx_ge : 120 * d * (2 * M + 1) ≤ x := by
     dsimp [x, R]
     unfold degreeThreshold at hj
     omega
   have hM_bound : 2 * M + 1 ≤ x := by
-    have h1 : 2 * M + 1 ≤ 120 * d * (2 * M + 1) := by nlinarith
+    have h1 : 2 * M + 1 ≤ 120 * d * (2 * M + 1) := by nlinarith only [hd]
     exact le_trans h1 hx_ge
   have hR_bound : 2 * R + 1 ≤ 3 * x := by
     dsimp [x]
@@ -343,7 +349,7 @@ theorem highFrequencyThreshold
       _ ≤ x * x := hstep3
   have h40 : 40 * degreeWidth j M ≤ x * x := by
     have hmul : 40 * degreeWidth j M ≤ 40 * (d * (2 * M + 1) * (2 * R + 1)) :=
-      Nat.mul_le_mul_left 40 (by simpa [R] using hwidth)
+      Nat.mul_le_mul_left 40 (by exact hwidth)
     exact le_trans hmul (by simpa [mul_assoc] using h40base)
   have h1600 : 1600 * (degreeWidth j M) ^ 2 ≤ x ^ 4 := by
     have hsq := Nat.mul_self_le_mul_self h40
@@ -351,7 +357,7 @@ theorem highFrequencyThreshold
   have h1343 : 1343 * (degreeWidth j M) ^ 2 ≤ x ^ 4 :=
     le_trans (Nat.mul_le_mul_right ((degreeWidth j M) ^ 2) (by decide : 1343 ≤ 1600)) h1600
   have hlower_sq : x ^ 4 ≤ (degreeIntervalLower j M) ^ 2 := by
-    have hsq := Nat.mul_self_le_mul_self (by simpa [x, R] using hlower)
+    have hsq := Nat.mul_self_le_mul_self (by exact hlower)
     simpa [pow_two, pow_succ, x, mul_assoc, mul_left_comm, mul_comm] using hsq
   exact le_trans h1343 hlower_sq
 

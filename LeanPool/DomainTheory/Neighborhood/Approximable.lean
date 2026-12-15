@@ -3,8 +3,9 @@ Copyright (c) 2026 Catskills Research Company. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Catskills Research Company
 -/
+module
 
-import LeanPool.DomainTheory.Neighborhood.Basic
+public import LeanPool.DomainTheory.Neighborhood.Basic
 import Mathlib.Tactic.Set
 
 /-!
@@ -62,6 +63,8 @@ Quot.sound}`); the only
 classical lemma is `ext_of_toElementMap`, which decides neighbourhood membership
 by `by_cases`
 (`Classical.em`). -/
+
+@[expose] public section
 
 namespace Domain.Neighborhood
 
@@ -350,8 +353,8 @@ sharpening `X' ⊆ X`
 means `↑X ⊑ ↑X'`, so `e(↑X) ⊑ e(↑X')` and the output transports along, then widens
 by `up_mem`. -/
 def ofIso (e : V₀.Element ≃o V₁.Element) : ApproximableMap V₀ V₁ where
-  rel X Y := ∃ _ : V₀.mem X, (e (V₀.principal ‹V₀.mem X›)).mem Y
-  rel_dom := fun ⟨hX, _⟩ => hX
+  rel X Y := ∃ hX : V₀.mem X, (e (V₀.principal hX)).mem Y
+  rel_dom := by rintro X Y ⟨hX, _⟩; exact hX
   rel_cod := fun ⟨_, hY⟩ => (e _).sub hY
   master_rel := ⟨V₀.master_mem, (e _).master_mem⟩
   inter_right := by
@@ -458,7 +461,7 @@ theorem exists_principal_eq_apply_principal (e : V₀.Element ≃o V₁.Element)
       rwa [e.apply_symm_apply] at this
     exact h2 Y ⟨hY, subset_rfl⟩
   have hX_le_z : V₀.principal hX ≤ z := by
-    simp_all
+    simp_all only [exists_and_left, OrderIso.symm_apply_apply, map_le_map_iff]
   -- Hence `z = ↑X`, so `X ∈ z` lands in some member `e⁻¹(↑Y)`.
   have hz_eq : z = V₀.principal hX := le_antisymm hz_le hX_le_z
   have hXz : z.mem X := hz_eq ▸ ⟨hX, subset_rfl⟩
@@ -473,6 +476,18 @@ theorem exists_principal_eq_apply_principal (e : V₀.Element ≃o V₁.Element)
     rw [e.apply_symm_apply] at this
     rwa [← hw] at this
   exact le_antisymm hw_le_prinY (hprin_le_w hY hYw)
+
+/-- Diagonal witnesses and containment in set inclusion characterize the
+canonical inclusion relation. Monotonicity supplies every larger output. -/
+theorem relation_iff_subset_of_diagonal {α : Type*} {V W : NeighborhoodSystem α}
+    (f : ApproximableMap V W) (diagonal : ∀ X, V.mem X → f.rel X X)
+    (contained : ∀ X Y, f.rel X Y → X ⊆ Y) {X Y : Set α} :
+    f.rel X Y ↔ V.mem X ∧ W.mem Y ∧ X ⊆ Y := by
+  constructor
+  · intro relation
+    exact ⟨f.rel_dom relation, f.rel_cod relation, contained X Y relation⟩
+  · rintro ⟨hX, hY, hXY⟩
+    exact f.mono (diagonal X hX) subset_rfl hXY hX hY
 
 end ApproximableMap
 

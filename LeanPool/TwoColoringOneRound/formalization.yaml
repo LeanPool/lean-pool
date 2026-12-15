@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 2-Coloring Cycles in One Round
+  description: Formalizes certified upper and lower bounds for one-round randomized
+    algorithms that 2-color cycles.
+  authors:
+  - Jukka Suomela
+  license: MIT
+classification:
+  msc2020:
+  - 68W15
+  - 05C15
+sources:
+- title: 2-Coloring Cycles in One Round
+  id: https://arxiv.org/abs/2603.04235
+  relationship: formalizes
+related_formalizations:
+- name: suomela/2-coloring-1-round
+  id: https://github.com/suomela/2-coloring-1-round
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Distributed2Coloring.pStar_ge_23879
+  - declaration: Distributed2Coloring.pStar_lt_24118
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

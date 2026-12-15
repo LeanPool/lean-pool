@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A strict volume bound for bodies of constant width in three dimensions
+  description: Every three-dimensional convex body of constant width w > 0 has Lebesgue
+    volume strictly greater than 0.4144 w³. The proof separates small and large circumradii,
+    combining a radial estimate with a volume bound from four contact points and a
+    rigorous interpolation bound for the completion integrals.
+  authors:
+  - Yimin Zhong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52A15
+  - 52A40
+sources:
+- title: A self-contained volume bound for bodies of constant width
+  relationship: formalizes
+  id: https://github.com/lowrank/3d-blaschke-lebesgue/blob/8e57642c283f232ae9a782ad86408bfb7182dfb0/volume_bound_04144.tex
+  note: The manuscript is hosted in the upstream repository.
+related_formalizations:
+- name: lowrank/3d-blaschke-lebesgue
+  id: https://github.com/lowrank/3d-blaschke-lebesgue
+  relationship: adapts
+  note: 'Source revision recorded on import: b92803823559576ecf6d487524c36a91d2e06740.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BlaschkeLebesgue.constantWidth_volume_gt
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

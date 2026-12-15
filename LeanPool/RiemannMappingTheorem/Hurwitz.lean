@@ -3,13 +3,17 @@ Copyright (c) 2026 Vincent Beffara. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vincent Beffara
 -/
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import LeanPool.RiemannMappingTheorem.Cindex
 import LeanPool.RiemannMappingTheorem.Uniform
-import LeanPool.RiemannMappingTheorem.Cindex
+import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!
 # LeanPool.RiemannMappingTheorem.Hurwitz
 -/
+
+@[expose] public section
 
 open Filter Topology Set Metric Uniformity
 
@@ -234,7 +238,7 @@ lemma TendstoUniformlyOn.tendsto_circle_integral (hr : 0 < r)
     have hpt : z₀ + r ∈ sphere z₀ r := by simp [hr.le, Real.norm_eq_abs]
     convert circleIntegral.norm_integral_lt_of_norm_le_const_of_lt hr (h'.sub f_cont)
       (fun z hz => (h z hz).le) ⟨z₀ + r, hpt, h _ hpt⟩
-    all_goals first | rfl | field_simp [hr.ne, Real.pi_ne_zero, two_ne_zero]
+    field_simp [hr.ne, Real.pi_ne_zero, two_ne_zero]
 
 lemma hurwitz2_2 (hU : IsOpen U) (hF : ∀ᶠ n in p, DifferentiableOn ℂ (F n) U)
     (hf : TendstoLocallyUniformlyOn F f p U) (hr1 : 0 < r) (hr2 : sphere z₀ r ⊆ U)

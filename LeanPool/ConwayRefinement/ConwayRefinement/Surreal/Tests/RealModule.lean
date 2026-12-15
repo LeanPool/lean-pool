@@ -1,0 +1,34 @@
+/-
+Copyright (c) 2026 Dan Abramov. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Dan Abramov
+-/
+module
+
+public import LeanPool.ConwayRefinement.ConwayRefinement.Surreal.RealModule
+public import LeanPool.ConwayRefinement.CombinatorialGames.Surreal.Pow
+
+/-!
+# API checks for the ordered real module structure on surreal numbers
+
+The first check identifies scalar multiplication with the standard real embedding. The second
+checks that `r ↦ r • (ω^ 1)` is strictly increasing in the real scalar `r`, using the
+non-real surreal `ω^ 1`.
+-/
+
+public noncomputable section
+
+namespace Tests
+
+theorem surreal_real_smul (r : ℝ) (x : Surreal) :
+    r • x = (r : Surreal) * x :=
+  Surreal.real_smul_def r x
+
+theorem surreal_real_smul_omega_strictMono :
+    StrictMono (fun r : ℝ ↦ r • (ω^ (1 : Surreal))) := by
+  intro r s hrs
+  change r • (ω^ (1 : Surreal)) < s • (ω^ (1 : Surreal))
+  rw [Surreal.real_smul_def, Surreal.real_smul_def]
+  exact mul_lt_mul_of_pos_right (Real.toSurreal_lt_iff.mpr hrs) (Surreal.wpow_pos 1)
+
+end Tests

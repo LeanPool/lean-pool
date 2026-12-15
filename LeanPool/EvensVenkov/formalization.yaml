@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Evens–Venkov finite-generation theorem
+  description: For every field and finite group in a common universe, the direct sum
+    of Ext groups of the trivial group-algebra module is a finitely generated algebra
+    under the Yoneda product. The proof uses Sylow restriction, Shapiro compatibility,
+    centrality of the even-degree classes, and the Evens norm polynomial. The supporting
+    construction compares projective resolutions and uses signed tensor powers indexed
+    by subgroup cosets.
+  authors:
+  - Eonwoo Yoo
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20J06
+  - 18G15
+  - 16E40
+sources:
+- title: The cohomology ring of a finite group
+  id: https://doi.org/10.1090/S0002-9947-1961-0137742-1
+  relationship: formalizes
+related_formalizations:
+- name: yooeonwoo/evens-venkov-lean
+  id: https://github.com/yooeonwoo/evens-venkov-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 66e90da94a6b07c72b3741b8aa45448816694ddb.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: HopfAlgebraCohomology.cohomologyRing_finiteType_monoidAlgebra
+  - declaration: OMA.EV.groupEvenCentral
+  - declaration: OMA.EV.fixedCosetFactors
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

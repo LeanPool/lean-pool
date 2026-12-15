@@ -3,12 +3,11 @@ Copyright (c) 2026 Vasily Ilin, Brian Nugent. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasily Ilin, Brian Nugent
 -/
+module
 
-import Mathlib.Topology.KrullDimension
-import Mathlib.Topology.Category.TopCat.Basic
-import Mathlib.Topology.Sets.Opens
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Ring
+public import Mathlib.Topology.KrullDimension
+public import Mathlib.Topology.Category.TopCat.Basic
+import Mathlib.Tactic.Ring.RingNF
 /-!
 # Topological Krull Dimension
 
@@ -33,6 +32,8 @@ API for topological Krull dimension on irreducible spaces.
   space of positive finite Krull dimension, there exists a proper closed subset of
   strictly smaller dimension
 -/
+
+@[expose] public section
 
 universe u
 
@@ -154,7 +155,6 @@ theorem height_add_one_le_topologicalKrullDim_of_isClosed_of_ne_univ
     exact_mod_cast height_add_one_le h_lt_top
   refine le_trans ?_ (h_height_add_one.trans ?_)
   · gcongr
-    exact_mod_cast h_height_le
   · simpa [T] using (height_le_topologicalKrullDim T : _)
 
 end IrreducibleCloseds

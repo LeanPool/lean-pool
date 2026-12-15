@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sundog certificates
+  description: 'A referee-free, axiom-clean Lean development of coding-theory certificates:
+    syndrome decoding soundness and lossiness bounds for GF(2) parity-check schemes
+    (with a Reed–Solomon evaluation-dual variant), and a fully machine-checked correctness
+    proof of the Karp reduction chain 3SAT ≤ 3DM ≤ X3C ≤ bounded-weight syndrome decoding.
+    Only the logical iff of each reduction is formalized; polynomial-time bounds,
+    NP classes, and Cook–Levin are unformalized external inputs, so NP-hardness of
+    decoding is conditional on those standard facts.'
+  authors:
+  - Humiliati
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q17
+  - 94B35
+sources:
+- title: Sundog certificates
+  id: https://github.com/humiliati/sundogcert
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: humiliati/sundogcert
+  id: https://github.com/humiliati/sundogcert
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Sundog.SATReductionMain.sat_iff_decodes
+  - declaration: Sundog.Certificate.accept_sound
+  - declaration: Sundog.MatchingNPHard.threeDM_iff_X3C
+  - declaration: Sundog.Certificate.reject_sound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

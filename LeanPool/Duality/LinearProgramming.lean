@@ -3,12 +3,24 @@ Copyright (c) 2026 Martin Dvorak. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Martin Dvorak
 -/
-import Mathlib.Tactic.Linarith
-import LeanPool.Duality.FarkasSpecial
+module
+
+public import LeanPool.Duality.FarkasSpecial
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Sum
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.LinearAlgebra.Matrix.RowCol
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
 
 /-!
 # LeanPool.Duality.LinearProgramming
 -/
+
+@[expose] public section
 
 /-- Linear program over `F∞` in the standard form (i.e.,
     a system of linear inequalities with nonnegative variables).
@@ -611,7 +623,8 @@ lemma ValidELP.unbounded_of_feasible_of_neg (P : ValidELP I J F) (hP : P.IsFeasi
       | ⊥ =>
         refine ⟨⊥, ⟨xₚ, hxₚ, ?_⟩, bot_le⟩
         change hcx₀ to P.c ᵥ⬝ x₀ = ⊥
-        rwa [←dotWeig_eq_bot] at hcx₀ ⊢
+        rw [←dotWeig_eq_bot] at hcx₀ ⊢
+        assumption
       | ⊤ =>
         exfalso
         rw [hcx₀] at hx₀
@@ -639,7 +652,6 @@ lemma ValidELP.unbounded_of_feasible_of_neg (P : ValidELP I J F) (hP : P.IsFeasi
               convert hAx₀
               · change 0 = 0 • -(toE bᵢ)
                 rw [←EF.coe_neg, EF.zero_smul_coe]
-              · rfl
             rw [add_zero] at zeros
             rw [Matrix.mulWeig_add, Matrix.mulWeig_smul k_pos, Pi.add_apply]
             apply add_le_of_le_of_nonpos

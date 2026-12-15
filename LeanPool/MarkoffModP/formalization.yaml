@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Markoff mod p
+  description: Lean 4 formalization of strong approximation for the Markoff surface
+    modulo sufficiently large primes. The primary source is Bourgain-Gamburd-Sarnak.
+  authors:
+  - Yuma Mizuno
+  - Guanghao Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11D25
+sources:
+- title: Markoff mod p
+  id: https://github.com/yuma-mizuno/markoff-modp
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: yuma-mizuno/markoff-modp
+  id: https://github.com/yuma-mizuno/markoff-modp
+  relationship: adapts
+  note: 'Source revision recorded on import: ac1099fc96b0f1cf6e6099c74a24b783691c21aa.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BGS.Markoff.reduction_surjective_of_explicitBound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

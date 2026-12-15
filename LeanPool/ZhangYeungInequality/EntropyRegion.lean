@@ -3,8 +3,9 @@ Copyright (c) 2026 Christopher Boone. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christopher Boone
 -/
+module
 
-import LeanPool.ZhangYeungInequality.Prelude
+public import LeanPool.ZhangYeungInequality.PFR.ForMathlib.Entropy.Basic
 
 /-!
 # Entropy-region infrastructure for Theorem 4
@@ -19,6 +20,8 @@ map from `Fin n` down to the first four coordinates. Witness-specific `Fin n` le
 (the lifted
 witness and its cone membership / violation) live in `ZhangYeung.Theorem4`.
 -/
+
+@[expose] public section
 
 namespace ZhangYeung
 
@@ -167,7 +170,7 @@ theorem entropyFnN_restrictFirstFour
     cases hj
     simpa using hValueEq
   have h_meas : Measurable (fun ω : Ω => fun j : α.map e => X j.1 ω) :=
-    measurable_pi_lambda _ (fun j => hX j.1)
+    Measurable.of_eval (fun j => hX j.1)
   change H[(fun ω : Ω => fun j : α.map e => X j.1 ω); μ] =
     H[(fun ω : Ω => fun i : α => X (e i.1) ω); μ]
   simpa [π, Function.comp_def] using (entropy_comp_of_injective μ h_meas π hπ).symm

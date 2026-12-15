@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Verified interval-Cauchy real arithmetic
+  description: Represents real numbers as Cauchy sequences of nested rational intervals
+    quotiented into a field, with executable interval ring arithmetic, proven-convergent
+    rational bounds for sqrt, exp, and pi, and an IsComputable typeclass that packages
+    such approximations to drive classical (noncomputable) comparison instances, after
+    O'Connor's certified exact real computation.
+  authors:
+  - Alex Meiburg
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 65G40
+  - 68V20
+sources:
+- title: Verified interval-Cauchy real arithmetic
+  id: https://doi.org/10.1007/978-3-540-71067-7_21
+  relationship: formalizes
+related_formalizations:
+- name: Timeroot/computableReal
+  id: https://github.com/Timeroot/computableReal
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ComputableℝSeq
+  - declaration: Computableℝ
+  - declaration: IsComputable
+  - declaration: Computableℝ.instField
+  - declaration: ComputableℝSeq.Sqrt.sqrtq
+  - declaration: ComputableℝSeq.equiv_iff
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Verified blocking phases for maximum matching
+  description: >-
+    Executable maximum-cardinality matching for finite simple graphs, using shortest
+    blocking phases with blossom contraction and double depth-first search.
+  authors:
+  - Ziyang Jin
+  license: MIT
+classification:
+  msc2020:
+  - 05C70
+  - 68R10
+sources:
+- title: Verified Blocking Phases for Maximum Matching in Lean 4
+  id: https://aixiv.online/abs/2611.02026
+  relationship: formalizes
+related_formalizations:
+- name: ziyang-theory/maximum_matching
+  id: https://github.com/ziyang-theory/maximum_matching
+  relationship: adapts
+  note: Imported at c1cc42635aaec7a53f2479a8c2f095491432fd36.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MaximumMatching.Search.blockingPhase_shortestBlocking
+  - declaration: MaximumMatching.Search.maximumMatching_isMaximum
+automation:
+  methods:
+  - method: other
+  notes: Ziyang Jin directed the project and GPT-6.1 Astra wrote the original Lean proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

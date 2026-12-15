@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact adaptive single-copy stabilizer learning
+  description: Exact recovery of pure qubit stabilizer states from adaptive single-copy
+    measurements, with explicit confidence, copy and elementary gate upper bounds.
+  authors:
+  - Antonio Anna Mele
+  license: MIT
+classification:
+  msc2020:
+  - 81P68
+  - 68Q32
+  - 81P45
+sources:
+- title: Exact adaptive single-copy stabilizer learning
+  id: https://arxiv.org/abs/2610.02031
+  relationship: formalizes
+related_formalizations:
+- name: AntMele/single-copy-stabilizer-learning-lean
+  id: https://github.com/AntMele/single-copy-stabilizer-learning-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.SingleCopyStabilizer.ExactLearningTheorem.exact_learning
+  - declaration: LeanPool.SingleCopyStabilizer.ExactLearningTheorem.exact_learning_copy_bound_linear
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -3,11 +3,17 @@ Copyright (c) 2026 Susanna Bertolini, Jaume de Dios Pont. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Susanna Bertolini, Jaume de Dios Pont
 -/
+module
+
+public import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.Definitions
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermite1Dimd.ImportedAnalyticInputs
 import LeanPool.PhaseRetrieval.DimdPoly.Internal.Hermitek.TrueLevelBasis
-import Mathlib.Analysis.Complex.Isometry
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.Tactic.NormNum.Parity
 
 /-! # ProductBasisAndAnnuli -/
+
+@[expose] public section
 
 
 
@@ -58,7 +64,6 @@ private lemma integrable_oneDimPhi_cross_gaussian
       funext z
       simp [Algebra.smul_def, mul_left_comm, mul_comm]
     convert hsmul.const_mul (1 / Real.pi) using 1
-    case e'_5 => rfl
     funext z
     have hnonneg : 0 ≤ π⁻¹ * rexp (-‖z 0‖ ^ 2) := by positivity
     simp only [gaussianDensity, pow_one, one_div, univ_unique, Fin.default_eq_zero, Fin.isValue,
@@ -118,7 +123,7 @@ private lemma gaussianInner_finite_sum_basis
   rw [MeasureTheory.integral_finsetSum]
   · simp_rw [MeasureTheory.integral_const_mul]
   · intro α hα
-    simpa [mul_assoc] using (integrable_productBasis_cross κ α β).const_mul (c α)
+    exact (integrable_productBasis_cross κ α β).const_mul (c α)
 
 private lemma gaussianInner_finite_sum
     {d : ℕ} (κ : MultiIndex d)
@@ -160,7 +165,7 @@ private lemma gaussianInner_finite_sum
       simp_rw [Finset.sum_mul, mul_assoc]
       exact MeasureTheory.integrable_finsetSum _ fun α _ =>
         (integrable_productBasis_cross κ α β).const_mul (a α)
-    simpa [mul_assoc] using (hsumInt.const_mul (conj (b β)))
+    exact (hsumInt.const_mul (conj (b β)))
 
 private lemma measurableSet_productAnnulus
     {d : ℕ} (j : MultiIndex d) :
@@ -216,7 +221,7 @@ private lemma integrable_evalHermiteSum_cross
   intro α hα
   refine MeasureTheory.integrable_finsetSum _ ?_
   intro β hβ
-  simpa [mul_assoc] using
+  exact
     (integrable_productBasis_cross κ α β).const_mul (G.coeff α * conj (H.coeff β))
 
 /-- Product basis orthonormality at fixed multi-index `κ`. -/
@@ -390,7 +395,7 @@ theorem productBasisPhaseLaw
         congr 1
         push_cast
         ring
-  simpa [totalDegree, mul_assoc] using
+  exact
     congrArg (fun c : ℂ => c * ∏ q, oneDimPhi (κ q) (α q) (z q)) haux
 
 /-- The same phase law for a fixed total-degree piece. -/
@@ -593,7 +598,6 @@ private lemma annulusInner_finite_sum
     convert
       (((integrable_productBasis_cross κ α β).indicator (measurableSet_productAnnulus j)).const_mul
         (conj (b β) * a α)) using 1
-    case e'_3 => rfl
     funext z
     by_cases hz : z ∈ productAnnulus j
     · simp [Set.indicator, hz, mul_left_comm, mul_comm]
@@ -669,7 +673,7 @@ private lemma gaussian_lintegral_rotate_eq
     simp [f, gaussianDensity, hω]
   have hgauss : MeasurePreserving f (gaussianMeasure d) (gaussianMeasure d) :=
     ⟨hmeas.measurable, gaussianMeasure_map_eq_of_density hvol hmeas hdens⟩
-  simpa [f] using hgauss.lintegral_comp_emb hmeas g
+  exact hgauss.lintegral_comp_emb hmeas g
 
 private lemma fourier_mk_eq_exp
     (n : ℤ) (θ : ℝ) :
@@ -730,8 +734,7 @@ private lemma rotate_one_volume_preserving
       MeasurePreserving
         (fun z : CSpace d => fun i => f i (z i))
         (volume : Measure (CSpace d)) (volume : Measure (CSpace d)) := by
-    simpa [MeasureTheory.Measure.pi, f] using
-      (MeasureTheory.volume_preserving_pi (f := f) hf)
+    exact MeasureTheory.volume_preserving_pi (f := f) hf
   have hfun :
       (fun z : CSpace d => fun i => f i (z i)) =
         fun z => Function.update z q0 ((ω : ℂ) * z q0) := by
@@ -770,8 +773,7 @@ private lemma rotate_one_gaussian_preserving
       (gaussianMeasure d) (gaussianMeasure d) := by
   classical
   let f : CSpace d → CSpace d := fun z => Function.update z q0 ((ω : ℂ) * z q0)
-  have hvol : MeasurePreserving f (volume : Measure (CSpace d)) (volume : Measure (CSpace d)) := by
-    simpa [f] using (rotate_one_volume_preserving (q0 := q0) (ω := ω))
+  have hvol := (rotate_one_volume_preserving (q0 := q0) (ω := ω))
   have hmeas : MeasurableEmbedding f := rotate_one_measurableEmbedding (q0 := q0) (ω := ω)
   have hdens : ∀ z : CSpace d,
       ENNReal.ofReal (gaussianDensity d (f z)) = ENNReal.ofReal (gaussianDensity d z) := by

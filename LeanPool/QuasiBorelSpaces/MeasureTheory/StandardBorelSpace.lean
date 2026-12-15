@@ -3,15 +3,19 @@ Copyright (c) 2026 Anthony Vandikas, Kiarash Sotoudeh. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Anthony Vandikas, Kiarash Sotoudeh
 -/
+module
 
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.Analysis.Real.Cardinality
 import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # LeanPool.QuasiBorelSpaces.MeasureTheory.StandardBorelSpace
 
 Imported Lean Pool material for `LeanPool.QuasiBorelSpaces.MeasureTheory.StandardBorelSpace`.
 -/
+
+@[expose] public section
 
 
 namespace MeasureTheory
@@ -34,7 +38,7 @@ lemma standardBorelSpace_iff (A : Type*) [MeasurableSpace A]
           fun_prop
         simp_all
       | inr h₃ =>
-        obtain ⟨h₄⟩ := MeasureTheory.measurableEquiv_range_coe_nat_of_infinite_of_countable A
+        obtain ⟨h₄⟩ := MeasureTheory.measurableEquiv_range_natCast_of_infinite_of_countable A
         left
         constructor
         intro s

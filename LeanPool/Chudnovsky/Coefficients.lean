@@ -3,14 +3,17 @@ Copyright (c) 2026 Xuanji Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanji Li
 -/
+module
 
-import LeanPool.Chudnovsky.MainTheorem
-import LeanPool.Chudnovsky.Estimates
-import LeanPool.Chudnovsky.Numerics
-import LeanPool.Chudnovsky.SingularModuli
+public import LeanPool.Chudnovsky.Estimates
 import LeanPool.Chudnovsky.ComplexMult
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+import LeanPool.Chudnovsky.MainTheorem
+import LeanPool.Chudnovsky.Numerics
+import LeanPool.Chudnovsky.NumericalBounds
+import LeanPool.Chudnovsky.SingularModuli
+import LeanPool.Chudnovsky.SingularModuli.CMRelations
+import LeanPool.Chudnovsky.SingularModuli.ModularPolynomialZ
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # The coefficients at `τ₁₆₃` (Milla, ch. 10)
@@ -31,6 +34,8 @@ rational is an integer, and an integer within distance `< 1/2` of a certified nu
 approximation is determined exactly.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace Chudnovsky
@@ -46,71 +51,12 @@ open scoped Real
 
 Proved by monotone rational enclosures of the numerator `(1-240e+2160e²)³` and the
 `24`-th power `(1+e-e²)²⁴`, followed by `norm_num` on the two resulting rational
-inequalities (whose `24`-th powers of the ~47-digit endpoints have ~4500 digits). -/
+inequalities, using rounded endpoints sufficient for the `1/2` tolerance. -/
 private lemma jwert_real_bound {e : ℝ}
     (hL : (3.80898093700765233822623151647e-18 : ℝ) < e)
     (hU : e < (3.80898093700765233822623151648e-18 : ℝ)) :
     |(1 - 240 * e + 2160 * e ^ 2) ^ 3 / (e * (1 + e - e ^ 2) ^ 24) - 640320 ^ 3| < 1 / 2 := by
-  have hepos : 0 < e := lt_trans (by norm_num) hL
-  -- enclosures for `g = 1 - 240e + 2160e²`
-  have hGLg : (1 - 240 * 3.80898093700765233822623151648e-18 : ℝ)
-      ≤ 1 - 240 * e + 2160 * e ^ 2 := by nlinarith [hU, sq_nonneg e]
-  have hgGH : 1 - 240 * e + 2160 * e ^ 2 ≤
-      (1 - 240 * 3.80898093700765233822623151647e-18
-        + 2160 * (3.80898093700765233822623151648e-18) ^ 2 : ℝ) := by nlinarith [hL, hU]
-  have hGLpos : (0 : ℝ) < 1 - 240 * 3.80898093700765233822623151648e-18 := by norm_num
-  have hgpos : 0 < 1 - 240 * e + 2160 * e ^ 2 := lt_of_lt_of_le hGLpos hGLg
-  -- enclosures for `h = 1 + e - e²`
-  have hHLh : (1 + 3.80898093700765233822623151647e-18
-      - (3.80898093700765233822623151648e-18) ^ 2 : ℝ) ≤ 1 + e - e ^ 2 := by nlinarith [hL, hU]
-  have hhHH : 1 + e - e ^ 2 ≤ (1 + 3.80898093700765233822623151648e-18 : ℝ) := by
-    nlinarith [hU, sq_nonneg e]
-  have hHLpos : (0 : ℝ) < 1 + 3.80898093700765233822623151647e-18
-      - (3.80898093700765233822623151648e-18) ^ 2 := by norm_num
-  have hhpos : 0 < 1 + e - e ^ 2 := lt_of_lt_of_le hHLpos hHLh
-  -- cube / 24-th power the enclosures
-  have hN_hi : (1 - 240 * e + 2160 * e ^ 2) ^ 3 ≤
-      (1 - 240 * 3.80898093700765233822623151647e-18
-        + 2160 * (3.80898093700765233822623151648e-18) ^ 2) ^ 3 :=
-    pow_le_pow_left₀ hgpos.le hgGH 3
-  have hN_lo : (1 - 240 * 3.80898093700765233822623151648e-18) ^ 3
-      ≤ (1 - 240 * e + 2160 * e ^ 2) ^ 3 := pow_le_pow_left₀ hGLpos.le hGLg 3
-  have hW_hi : (1 + e - e ^ 2) ^ 24 ≤ (1 + 3.80898093700765233822623151648e-18) ^ 24 :=
-    pow_le_pow_left₀ hhpos.le hhHH 24
-  have hW_lo : (1 + 3.80898093700765233822623151647e-18
-      - (3.80898093700765233822623151648e-18) ^ 2) ^ 24 ≤ (1 + e - e ^ 2) ^ 24 :=
-    pow_le_pow_left₀ hHLpos.le hHLh 24
-  -- the two division enclosures of `S`
-  have hden_pos : 0 < e * (1 + e - e ^ 2) ^ 24 := mul_pos hepos (pow_pos hhpos 24)
-  have hSupper : (1 - 240 * e + 2160 * e ^ 2) ^ 3 / (e * (1 + e - e ^ 2) ^ 24) ≤
-      (1 - 240 * 3.80898093700765233822623151647e-18
-        + 2160 * (3.80898093700765233822623151648e-18) ^ 2) ^ 3 /
-        (3.80898093700765233822623151647e-18 *
-          (1 + 3.80898093700765233822623151647e-18
-            - (3.80898093700765233822623151648e-18) ^ 2) ^ 24) := by
-    apply div_le_div₀ (by positivity) hN_hi
-      (mul_pos (by norm_num) (pow_pos hHLpos 24))
-    exact mul_le_mul hL.le hW_lo (pow_nonneg hHLpos.le 24) hepos.le
-  have hSlower : (1 - 240 * 3.80898093700765233822623151648e-18) ^ 3 /
-        (3.80898093700765233822623151648e-18 *
-          (1 + 3.80898093700765233822623151648e-18) ^ 24) ≤
-      (1 - 240 * e + 2160 * e ^ 2) ^ 3 / (e * (1 + e - e ^ 2) ^ 24) := by
-    apply div_le_div₀ (by positivity) hN_lo hden_pos
-    exact mul_le_mul hU.le hW_hi (pow_nonneg hhpos.le 24) (by norm_num)
-  -- the two heavy rational inequalities
-  have hUpNum : (1 - 240 * 3.80898093700765233822623151647e-18
-        + 2160 * (3.80898093700765233822623151648e-18) ^ 2) ^ 3 /
-        (3.80898093700765233822623151647e-18 *
-          (1 + 3.80898093700765233822623151647e-18
-            - (3.80898093700765233822623151648e-18) ^ 2) ^ 24) < (640320 : ℝ) ^ 3 + 1 / 2 := by
-    norm_num
-  have hLoNum : (640320 : ℝ) ^ 3 - 1 / 2 <
-      (1 - 240 * 3.80898093700765233822623151648e-18) ^ 3 /
-        (3.80898093700765233822623151648e-18 *
-          (1 + 3.80898093700765233822623151648e-18) ^ 24) := by
-    norm_num
-  rw [abs_lt]
-  constructor <;> [linarith [hSlower, hLoNum]; linarith [hSupper, hUpNum]]
+  exact NumericalBounds.jwert_real_bound hL hU
 
 /-- Milla's `jwert2` at `N = 163`, from the integrality input `1728·J(τ₁₆₃) ∈ ℤ` as an
 explicit hypothesis: the singular value `1728·J(τ₁₆₃) = −640320³`. -/
@@ -130,9 +76,8 @@ theorem jwert_τ₁₆₃_of (hjm : ∃ m : ℤ, 1728 * J τ₁₆₃ = (m : ℂ
     ring
   have hRreal : (1 + 240 * (-e + 9 * (-e) ^ 2)) ^ 3 / ((-e) * (1 - (-e) - (-e) ^ 2) ^ 24)
       = -((1 - 240 * e + 2160 * e ^ 2) ^ 3 / (e * (1 + e - e ^ 2) ^ 24)) := by
-    rw [show (1 + 240 * (-e + 9 * (-e) ^ 2)) ^ 3 = (1 - 240 * e + 2160 * e ^ 2) ^ 3 from by ring,
-      show ((-e) * (1 - (-e) - (-e) ^ 2) ^ 24) = -(e * (1 + e - e ^ 2) ^ 24) from by ring,
-      div_neg]
+    simp only [neg_sq, sub_neg_eq_add, neg_mul, div_neg,
+      show 1 + 240 * (-e + 9 * e ^ 2) = 1 - 240 * e + 2160 * e ^ 2 from by ring]
   have hJt_eq : 1728 * Jtilde τ₁₆₃ =
       ((-((1 - 240 * e + 2160 * e ^ 2) ^ 3 / (e * (1 + e - e ^ 2) ^ 24)) : ℝ) : ℂ) := by
     rw [hJt_eq0, hRreal]
@@ -148,9 +93,8 @@ theorem jwert_τ₁₆₃_of (hjm : ∃ m : ℤ, 1728 * J τ₁₆₃ = (m : ℂ
   have hJJt : ‖1728 * J τ₁₆₃ - 1728 * Jtilde τ₁₆₃‖ < 0.2 := theonaeherJ hτ
   have hchain : ‖1728 * J τ₁₆₃ - (-640320 ^ 3 : ℂ)‖ < 1 := by
     calc ‖1728 * J τ₁₆₃ - (-640320 ^ 3 : ℂ)‖
-        = ‖(1728 * J τ₁₆₃ - 1728 * Jtilde τ₁₆₃)
-            + (1728 * Jtilde τ₁₆₃ - (-640320 ^ 3 : ℂ))‖ := by congr 1; ring
-      _ ≤ _ := norm_add_le _ _
+        ≤ ‖1728 * J τ₁₆₃ - 1728 * Jtilde τ₁₆₃‖
+            + ‖1728 * Jtilde τ₁₆₃ - (-640320 ^ 3 : ℂ)‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
       _ < 0.2 + 1 / 2 := add_lt_add hJJt hnorm_Jt
       _ < 1 := by norm_num
   -- an integer within `< 1` of `−640320³` equals it
@@ -192,90 +136,7 @@ private lemma s2tilde_real_bound {e pv sv : ℝ}
     |(1 - 240 * e + 2160 * e ^ 2) / (1 + 504 * e - 16632 * e ^ 2)
         * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2))) * 10996566783048
         - 9351571368960| < 1 / 2 := by
-  have hepos : 0 < e := lt_trans (by norm_num) heL
-  have hp_pos : 0 < pv := lt_trans (by norm_num) hpL
-  have hs_pos : 0 < sv := lt_trans (by norm_num) hsL
-  have hpsv : 0 < pv * (sv / 2) := by positivity
-  -- num = 1 − 240e + 2160e²
-  have hnumL : (1 - 240 * 3.80898093700765233822623151648e-18 : ℝ)
-      ≤ 1 - 240 * e + 2160 * e ^ 2 := by nlinarith [heU, sq_nonneg e]
-  have hnumH : 1 - 240 * e + 2160 * e ^ 2 ≤
-      (1 - 240 * 3.80898093700765233822623151647e-18
-        + 2160 * (3.80898093700765233822623151648e-18) ^ 2 : ℝ) := by nlinarith [heL, heU, hepos]
-  have hnumpos : 0 < 1 - 240 * e + 2160 * e ^ 2 := lt_of_lt_of_le (by norm_num) hnumL
-  -- den = 1 + 504e − 16632e²
-  have hdenL : (1 + 504 * 3.80898093700765233822623151647e-18
-      - 16632 * (3.80898093700765233822623151648e-18) ^ 2 : ℝ)
-      ≤ 1 + 504 * e - 16632 * e ^ 2 := by nlinarith [heL, heU, hepos]
-  have hdenH :
-      1 + 504 * e - 16632 * e ^ 2 ≤ (1 + 504 * 3.80898093700765233822623151648e-18 : ℝ) := by
-    nlinarith [heU, sq_nonneg e]
-  have hdenpos : 0 < 1 + 504 * e - 16632 * e ^ 2 := lt_of_lt_of_le (by norm_num) hdenL
-  -- w = 3/(pv·(sv/2)); `wH` (from `πL, sL`) is the max, `wL` (from `πU, sU`) the min
-  have hwH : 3 / (pv * (sv / 2))
-      ≤ (3 / (3.14159265358979323846 * (12.7671453348037046617 / 2)) : ℝ) := by
-    apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
-    nlinarith [hpL, hsL, hp_pos, hs_pos]
-  have hwL : (3 / (3.14159265358979323847 * (12.7671453348037046618 / 2)) : ℝ)
-      ≤ 3 / (pv * (sv / 2)) := by
-    apply div_le_div_of_nonneg_left (by norm_num) hpsv
-    nlinarith [hpU, hsU, hp_pos, hs_pos]
-  -- Z = 1 + 24e − 72e² − w : lower bound subtracts `wH`, upper bound subtracts `wL`
-  have hZL : (1 + 24 * 3.80898093700765233822623151647e-18
-      - 72 * (3.80898093700765233822623151648e-18) ^ 2
-      - 3 / (3.14159265358979323846 * (12.7671453348037046617 / 2)) : ℝ)
-      ≤ 1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)) := by nlinarith [heL, heU, hepos, hwH]
-  have hZH : 1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)) ≤
-      (1 + 24 * 3.80898093700765233822623151648e-18
-        - 72 * (3.80898093700765233822623151647e-18) ^ 2
-        - 3 / (3.14159265358979323847 * (12.7671453348037046618 / 2)) : ℝ) := by
-    nlinarith [heL, heU, hepos, hwL]
-  have hZpos : 0 < 1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)) :=
-    lt_of_lt_of_le (by norm_num) hZL
-  -- num·Z rational enclosures
-  have hNZlo : (1 - 240 * 3.80898093700765233822623151648e-18)
-      * (1 + 24 * 3.80898093700765233822623151647e-18
-        - 72 * (3.80898093700765233822623151648e-18) ^ 2
-        - 3 / (3.14159265358979323846 * (12.7671453348037046617 / 2)))
-      ≤ (1 - 240 * e + 2160 * e ^ 2) * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2))) :=
-    mul_le_mul hnumL hZL (by norm_num) hnumpos.le
-  have hNZhi : (1 - 240 * e + 2160 * e ^ 2) * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)))
-      ≤ (1 - 240 * 3.80898093700765233822623151647e-18
-          + 2160 * (3.80898093700765233822623151648e-18) ^ 2)
-        * (1 + 24 * 3.80898093700765233822623151648e-18
-          - 72 * (3.80898093700765233822623151647e-18) ^ 2
-          - 3 / (3.14159265358979323847 * (12.7671453348037046618 / 2))) :=
-    mul_le_mul hnumH hZH hZpos.le (by norm_num)
-  -- rewrite the target quantity as `(num·Z)·b / den`
-  rw [show (1 - 240 * e + 2160 * e ^ 2) / (1 + 504 * e - 16632 * e ^ 2)
-        * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2))) * 10996566783048
-      = (1 - 240 * e + 2160 * e ^ 2) * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)))
-          * 10996566783048 / (1 + 504 * e - 16632 * e ^ 2) from by ring]
-  have hlo : (9351571368960 : ℝ) - 1 / 2 <
-      (1 - 240 * e + 2160 * e ^ 2) * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)))
-        * 10996566783048 / (1 + 504 * e - 16632 * e ^ 2) := by
-    rw [lt_div_iff₀ hdenpos]
-    have hb : (1 - 240 * 3.80898093700765233822623151648e-18)
-        * (1 + 24 * 3.80898093700765233822623151647e-18
-          - 72 * (3.80898093700765233822623151648e-18) ^ 2
-          - 3 / (3.14159265358979323846 * (12.7671453348037046617 / 2))) * 10996566783048
-        ≤ (1 - 240 * e + 2160 * e ^ 2) * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)))
-            * 10996566783048 := by nlinarith [hNZlo]
-    nlinarith [hb, hdenH]
-  have hhi : (1 - 240 * e + 2160 * e ^ 2) * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)))
-        * 10996566783048 / (1 + 504 * e - 16632 * e ^ 2) < (9351571368960 : ℝ) + 1 / 2 := by
-    rw [div_lt_iff₀ hdenpos]
-    have hb : (1 - 240 * e + 2160 * e ^ 2) * (1 + 24 * e - 72 * e ^ 2 - 3 / (pv * (sv / 2)))
-          * 10996566783048
-        ≤ (1 - 240 * 3.80898093700765233822623151647e-18
-            + 2160 * (3.80898093700765233822623151648e-18) ^ 2)
-          * (1 + 24 * 3.80898093700765233822623151648e-18
-            - 72 * (3.80898093700765233822623151647e-18) ^ 2
-            - 3 / (3.14159265358979323847 * (12.7671453348037046618 / 2))) * 10996566783048 := by
-      nlinarith [hNZhi]
-    nlinarith [hb, hdenL]
-  rw [abs_lt]
-  constructor <;> linarith [hlo, hhi]
+  exact NumericalBounds.s2tilde_real_bound heL heU hpL hpU hsL hsU
 
 /-- Milla's `s2nenner`/`satzhilfszahlen` at `N = 163`, from the integrality and
 rationality inputs as explicit hypotheses: `s₂(τ₁₆₃) = 77265280/90856689`. -/
