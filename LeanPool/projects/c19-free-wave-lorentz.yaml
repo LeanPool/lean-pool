@@ -1,0 +1,110 @@
+slug: c19-free-wave-lorentz
+title: Quantitative Lorentz bounds for free waves on the C19 cubic lattice
+summary: >-
+  Derives finite-spacing Lorentz comparison bounds for prepared free light and massive
+  matter packets with the native centered C19 update. It bounds directional discrepancies
+  across equal-wavelength modes, constructs a nonnegative principal-frequency chart for an
+  axial boost under a whole-packet momentum-band condition, and retains an exact
+  finite-spacing obstruction. The signed massive-wave estimate compares leading
+  phase corrections across charts before taking their difference in absolute value.
+branch: mathematical physics
+entry_module: LeanPool.C19FreeWaveLorentz
+authors:
+- G. D. Partin
+source:
+  title: LeanLorentzInvariance
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanLorentzInvariance/tree/a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+  github_repo: gpartin/LeanLorentzInvariance
+  commit: a0e5f05fb39a14968fe1dbcc4c5116a4c390ee7a
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the project. AI agents produced most of the Lean
+  implementation, including the port and verification tooling.
+main_declarations:
+- LeanLorentz.free_wave_frame_refinement
+- LeanLorentz.centered_equal_wavelength_bound
+- LeanLorentz.construct_axially_boosted_free_chart
+- LeanLorentz.massive_wave_frame_refinement
+- LeanLorentz.massive_wave_interference_bound
+- LeanLorentz.dirac_axial_packet_interference_bound
+- LeanLorentz.centered_equal_wavelength_sharp
+- LeanLorentz.dirac_frame_packet_bound
+- LeanLorentz.face_diagonal_frame_direction
+main_results:
+- declaration: LeanLorentz.free_wave_frame_refinement
+  informal: >-
+    Compares finite free packets on the same light or matter branch when both chart
+    time steps are at most 1/4 and the reference momenta and observation event transform
+    exactly by the given frame steps. The bound includes the supplied discrepancies
+    between each chart's native amplitudes and the common reference amplitudes, as well
+    as the branch-specific centered phase errors.
+- declaration: LeanLorentz.centered_equal_wavelength_bound
+  informal: >-
+    For same-branch modes with equal momentum magnitude and a common band radius at
+    most 1/2, assume both phases lie in [0, 1] and satisfy the centered dispersion law
+    at one common positive time step. The squared frequencies differ by at most
+    12/125 times the sixth power of the momentum magnitude.
+- declaration: LeanLorentz.construct_axially_boosted_free_chart
+  informal: >-
+    Constructs the nonnegative principal-frequency chart of an entire axially boosted
+    packet. The computed whole-packet momentum bound from the input radius and boost
+    rapidity must fit within the requested output radius, which must lie in [0, 1/2].
+    The output chart uses one common time step dt with 0 < dt ≤ 1/40.
+    Its reference four-momenta are the axial boosts of the input reference four-momenta.
+    The light branch permits zero frequency.
+- declaration: LeanLorentz.massive_wave_frame_refinement
+  informal: >-
+    Compares prepared massive components on two centered packet charts with positive
+    time steps at most 1/40 and exactly related reference momenta and events. The
+    per-mode bound subtracts the signed leading frequency corrections after
+    multiplying by the observation times, then adds the remainders and retains
+    both supplied amplitude discrepancies.
+- declaration: LeanLorentz.massive_wave_interference_bound
+  informal: >-
+    Compares two native massive packet components with positive time steps at most 1/40.
+    It sums the complex phase-corrected modes in each chart before taking the norm of
+    the difference. The bound also includes the supplied amplitude discrepancies and
+    the two phase remainders.
+- declaration: LeanLorentz.dirac_axial_packet_interference_bound
+  informal: >-
+    Takes two centered matter packet charts with positive steps at most 1/40 and with
+    reference momenta and events related by one axial boost. The first chart's reference
+    data satisfy the free Dirac residual. The theorem constructs spinor data for the
+    supplied second chart and compares one native component after inverse transport.
+    The bound uses the centered-velocity amplitude errors and the sums of the complex
+    phase-corrected modes.
+- declaration: LeanLorentz.centered_equal_wavelength_sharp
+  informal: >-
+    Bounds squared centered-frequency direction differences on the same branch and
+    at equal wave-number magnitude q by (36/25) times (q^6/60 + q^8/560). The modes lie
+    in a common momentum cube of radius at most 1/2. Both phases are in [0, 1] and
+    satisfy their centered dispersion laws at one common positive step. The axis and
+    face diagonal attain the leading sixth-order spatial spread.
+- declaration: LeanLorentz.dirac_frame_packet_bound
+  informal: >-
+    Takes two centered matter packet charts with positive steps at most 1/40. Their
+    reference momenta and events are related by the same generated path, and the first
+    chart's reference data satisfy the free Dirac residual. The theorem constructs
+    spinor data for the supplied second chart. After inverse transport it bounds the
+    four-component Euclidean difference using the centered amplitudes and signed phase
+    budgets, which sum the complex corrected modes before taking the norm.
+- declaration: LeanLorentz.face_diagonal_frame_direction
+  informal: >-
+    Conjugates an axial boost by the inherited 45-degree rotation. In the transformed
+    rest four-vector, the x and y components are equal multiples of the rest energy,
+    and the z component vanishes. The x and y components are positive for positive
+    rapidity and positive rest energy.
+tags:
+- mathematical-physics
+- cubic-lattice
+- lorentz-invariance
+- wave-equations
+- dispersion
+msc:
+- 81T25
+- 35L05
+- 65M06
