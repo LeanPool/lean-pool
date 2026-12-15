@@ -11,14 +11,13 @@ module
 public import LeanPool.WignerRays.PhaseRigidity
 
 /-!
-# The statements of `Challenge.lean`
+# Wigner's theorem and its uniqueness corollaries
 
-This file proves the six statements of `Challenge.lean` from the copied csd-lean4 files. One of
-them needs a new lemma, uniqueness in the matrix form for the antiunitary case.
-`exists_unit_smul_of_smul_eq_smul` shows that two unitary matrices with the same action on rays
-differ by a phase. This file gives the same for the antiunitary case, where each unitary acts
-after complex conjugation. Conjugation is an involution on rays (`conjProj_conjProj`), so the
-antiunitary case reduces to the unitary one.
+The challenge pair states the existence formulations `wigner` and `wigner_unitaryGroup`.
+The project also exports `wigner_unique`, `wigner_unique_antiunitary`,
+`wigner_unitaryGroup_unique`, and `wigner_unitaryGroup_unique_antiunitary`. These four
+corollaries of Tau Ceti's scalar-action criterion identify same-kind lifts up to phase.
+The antiunitary formulations use the involution `conjProj` to reduce to the unitary case.
 -/
 
 @[expose] public section
@@ -38,7 +37,7 @@ theorem exists_unit_smul_of_smul_conjProj_eq (A B : Matrix.unitaryGroup (Fin N) 
   exists_unit_smul_of_smul_eq_smul A B fun q => by
     simpa only [conjProj_conjProj] using h (conjProj q)
 
-/-! ## The statements of `Challenge.lean` -/
+/-! ## Existence and uniqueness statements -/
 
 /-- **Wigner's theorem.** Every transition-probability-preserving map on the rays of `ℂᴺ` is
 induced by a unitary, `projMap e`, or by an antiunitary, `projMap e` after `conjProj`, where `e`

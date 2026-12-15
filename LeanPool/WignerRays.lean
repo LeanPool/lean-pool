@@ -14,10 +14,7 @@ public import LeanPool.WignerRays.Basic
 Source: doi:10.1016/j.physleta.2014.05.039, url:https://github.com/zblore/wigner-lean/tree/5f5c8784bdc789cf846073f80e2e23997475e52a
 Authors: Zayn Blore
 Status: verified
-Main declarations: `Projectivization.wigner`, `Projectivization.wigner_unique`,
-  `Projectivization.wigner_unique_antiunitary`, `Projectivization.wigner_unitaryGroup`,
-  `Projectivization.wigner_unitaryGroup_unique`,
-  `Projectivization.wigner_unitaryGroup_unique_antiunitary`
+Main declarations: `Projectivization.wigner`, `Projectivization.wigner_unitaryGroup`
 Tags: projective-space, transition-probability, quantum-symmetry
 MSC: 81R05, 46C05
 -/

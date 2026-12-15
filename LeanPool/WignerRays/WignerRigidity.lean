@@ -70,10 +70,10 @@ The section headers below use these labels.
 
 No step uses `Complex.arg`, and no step assumes linearity.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `0d713bee`), file
-`CsdLean4/Mathlib/LinearAlgebra/Projectivization/WignerRigidity.lean`, with imports renamed from
-`CsdLean4.Mathlib` to `WignerLean`. The code is unchanged. The comments were edited for this
-repository to remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from `zblore/wigner-lean` at
+`5f5c8784bdc789cf846073f80e2e23997475e52a`, originally from
+`zblore/csd-lean4` (`0d713bee`). This port
+updates the representative API and shares the overlap and reconstruction proofs.
 
 ## Tags
 

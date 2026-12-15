@@ -32,8 +32,10 @@ uniqueness half of the projective-representation dictionary: the kernel of
 The matrix rigidity result transports `Projectivization.exists_unit_smul_of_projMap_eq`
 through the action of unitary matrices on Euclidean space.
 
-*Provenance:* adapted from `zblore/csd-lean4` (`0d713bee`), file
-`CsdLean4/Mathlib/LinearAlgebra/Projectivization/PhaseRigidity.lean`.
+*Provenance:* adapted from `zblore/wigner-lean` at
+`5f5c8784bdc789cf846073f80e2e23997475e52a`, originally from
+`zblore/csd-lean4` (`0d713bee`). This port
+transports the isometry uniqueness result through the unitary matrix action.
 
 ## Tags
 

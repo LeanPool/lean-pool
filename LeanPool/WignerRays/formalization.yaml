@@ -57,10 +57,6 @@ status:
   main_results:
   - declaration: Projectivization.wigner
   - declaration: Projectivization.wigner_unitaryGroup
-  - declaration: Projectivization.wigner_unique
-  - declaration: Projectivization.wigner_unique_antiunitary
-  - declaration: Projectivization.wigner_unitaryGroup_unique
-  - declaration: Projectivization.wigner_unitaryGroup_unique_antiunitary
 automation:
   methods:
   - method: agent

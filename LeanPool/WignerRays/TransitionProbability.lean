@@ -44,10 +44,10 @@ The converse, Wigner's theorem, is `wigner_rigidity` in `WignerRigidity.lean`:
 every transition-probability-preserving map is induced by a unitary or an
 antiunitary.
 
-*Provenance:* copied from csd-lean4 (`zblore/csd-lean4`, commit `0d713bee`), file
-`CsdLean4/Mathlib/LinearAlgebra/Projectivization/TransitionProbability.lean`, with imports renamed
-from `CsdLean4.Mathlib` to `WignerLean`. The code is unchanged. The comments were edited for this
-repository to remove csd-lean4's internal notes and references to files that are not here.
+*Provenance:* adapted from `zblore/wigner-lean` at
+`5f5c8784bdc789cf846073f80e2e23997475e52a`, originally from
+`zblore/csd-lean4` (`0d713bee`). This port
+uses the BornVolume unitary action and the current representative API.
 
 ## Tags
 

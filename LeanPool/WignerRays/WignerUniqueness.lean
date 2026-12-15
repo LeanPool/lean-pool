@@ -35,8 +35,10 @@ antiunitary operator, **unique up to a global phase within its branch**.
 The shared scalarity step uses `TauCeti.Projectivization.forall_smul_eq_iff_exists_smul`.
 The isometry condition forces the scalar to have modulus one.
 
-*Provenance:* adapted from `zblore/csd-lean4` (`0d713bee`), file
-`CsdLean4/Mathlib/LinearAlgebra/Projectivization/WignerUniqueness.lean`.
+*Provenance:* adapted from `zblore/wigner-lean` at
+`5f5c8784bdc789cf846073f80e2e23997475e52a`, originally from
+`zblore/csd-lean4` (`0d713bee`). This port
+uses Tau Ceti’s projective scalar-action criterion for the scalarity step.
 -/
 
 @[expose] public section
