@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Absolutely maximally entangled states of seven parties
+  description: Classifies seven-party absolutely maximally entangled pure states in
+    local dimension at least two. At every local dimension at least three it constructs
+    a pure state whose three-party reductions are maximally mixed. It gives two proofs
+    of nonexistence for seven qubits, by state inversion and by the parity of products
+    of Pauli strings.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P40
+  - 81P45
+  - 05B15
+sources:
+- title: Complete Existence Classification of Seven-Partite Absolutely Maximally Entangled
+    States
+  relationship: formalizes
+  id: https://arxiv.org/abs/2608.01011
+  authors:
+  - Fei Shi
+  - Xiande Zhang
+  - Qi Zhao
+  - Lvzhou Li
+  note: Theorem 1 and Tables I to III. The Lean proof uses explicit circulant constructions
+    for local dimensions four and eight.
+- title: Absolutely maximally entangled states of seven qubits do not exist
+  id: https://arxiv.org/abs/1608.06228
+  authors:
+  - Felix Huber
+  - Otfried Gühne
+  - Jens Siewert
+  relationship: formalizes
+  note: Lemma 1 and Observation 2, including the Pauli parity proof.
+- title: Constraints on correlations in multiqubit systems
+  id: https://arxiv.org/abs/1710.00758
+  authors:
+  - Nikolai Wyderka
+  - Felix Huber
+  - Otfried Gühne
+  relationship: adapts
+  note: Equations (5), (9) and (10), used in the state inversion proof.
+related_formalizations:
+- name: zblore/fc-ame-7
+  id: https://github.com/zblore/fc-ame-7/tree/974bf30aa49e4bf4b1d8f0be2eb22b9ce02cde42
+  relationship: adapts
+  note: 'Source revision recorded on import: 974bf30aa49e4bf4b1d8f0be2eb22b9ce02cde42.'
+- name: Formal Conjectures, Open Quantum Problem 35
+  id: https://github.com/google-deepmind/formal-conjectures/blob/b6939a3a0d89e5f999fa8c6483a6ef646c1e2923/FormalConjectures/OpenQuantumProblems/35.lean
+  relationship: builds-on
+  note: Supplies the shared state-vector and AME definitions and the original benchmark
+    statements.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AME7.ame_7_exists_iff
+  - declaration: AME72.ame_7_2_not_exists
+  - declaration: AME72.PauliRoute.ame_7_2_not_exists
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+  notes: Zayn Blore directed and checked the Lean development. The explicit small-radix
+    graph witnesses were found by computer search. The port checks the resulting certificates
+    in the Lean kernel.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
