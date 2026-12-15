@@ -29,6 +29,13 @@ sources:
     id: doi:10.5281/zenodo.24094373
     relationship: background
     note: This earlier proof gives the same optimum and classification.
+  - title: "From Global Optimization to Exact Coordinates: Heilbronn’s Triangle Problem on the Unit Square Using Mixed-Integer Nonlinear Optimization"
+    id: https://arxiv.org/abs/2603.11107v3
+    relationship: background
+    authors:
+      - Nathan Sudermann-Merx
+    location: Section 2.2, Lemma 2(C), Lemma 3, and Theorem 1
+    note: Gives opposite-side contact overlap and the minimum-ratio shear leading to Types II and III.
 related_formalizations:
   - name: vltanh/lean4-heilbronn
     id: https://github.com/vltanh/lean4-heilbronn/tree/a405d9b79c16eb34dc1c199b765d69231c7d17cf

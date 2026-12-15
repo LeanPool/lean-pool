@@ -19,6 +19,10 @@ projection. If two adjacent corners are occupied, feasible shears, square symmet
 relabellings bring it to Type II or Type III. The normalization of
 `Heilbronn/Nine/Normalization/GlobalStructure.lean` starts from these facts.
 
+Sudermann-Merx (arXiv:2603.11107v3, Section 2.2) proves the opposite-side projection overlap
+used in `contactOverlap_of_noExpand` in Lemma 2(C). His Lemma 3 and Theorem 1 use the
+minimum-ratio shear that `exists_typeII_or_typeIII_of_noExpand` uses to reach Types II and III.
+
 **Normalization moves.**
 * `shearX t ℓ` is the determinant-one shear `(x, y) ↦ (x + t(y - ℓ), y)` and `shearY t ℓ` its
   transpose `(x, y) ↦ (x, y + t(x - ℓ))`. The contact-increasing shears of
