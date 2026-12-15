@@ -640,7 +640,9 @@ private theorem work_bound : Total (work R Δ C t d B) := by
   have inputs : Total (fun i : I => (Attachment.payload i.x i.y i.payload i.m).width) :=
     Case.Child.parent.payload
   have body := ((Cost.total supply).add (inputs.scale 4)).add (h.shrinkCost slots (copies t B))
-  exact body.add (h.carryCost slots (p := fun _ => 0) gates h.growth)
+  have carry := h.carryCost slots (p := fun _ => 0) gates h.growth
+  have total := body.add carry
+  exact total
 
 end Reset
 

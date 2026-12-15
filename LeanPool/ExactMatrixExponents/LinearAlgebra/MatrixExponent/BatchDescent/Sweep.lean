@@ -646,8 +646,8 @@ theorem sweep {P : Data S T u → Prop} {Q : Data S T.sweep u → Prop}
     convert Install.BNet.id F left.pins using 1
     funext k i
     rcases i with i | i <;> rfl
-  have k := (update.par (Action.of_map header)).par (Action.of_map (Map.circuit (L := L) hu trail))
-  simp only [mul_one] at k
+  have attached := update.par_unweighted_right (Action.of_map header)
+  have k := attached.par_unweighted_right (Action.of_map (Map.circuit (L := L) hu trail))
   refine Transforms.of_action (X := restrict P) (Y := restrict Q)
     (fun i => ⟨i.val.sweep, h i.val i.property⟩)
     (fun i => Fmt.weight T.scheme.scalar i.val.rows.1) _ _ k ?_ ?_ ?_

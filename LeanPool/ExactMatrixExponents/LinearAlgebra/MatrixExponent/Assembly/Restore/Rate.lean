@@ -461,8 +461,7 @@ theorem joint :
     ((program A N r s w).action ht hk hb)
   have cmd := Computes.of_map (x := fun X : Data A N r s u a b => X.raw)
     (y := fun X => commands A N r s w X.raw) part (fun _ => rfl)
-  have k := Computes.pair ht step cmd
-  simp only [one_mul] at k
+  have k := step.pair_unweighted_left ht cmd
   exact k
 
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly.Restore

@@ -497,16 +497,25 @@ variable {F : Type} [Field F] {x y : Wire} {T : Template F} {Q : Gadget F}
   (hd : 0 < Δ) (hc : Δ ≤ C)
 
 open scoped Classical in
+private theorem result_diagram (i : s.choices) :
+    (result h q s i hd hc).diagram =
+      q.val.Z.attach ((ticket h q s i).layout hc).diagram.sweep := rfl
+
+open scoped Classical in
 theorem expands (x' : Val x) (y' : Val y) :
     ∑ i : s.choices, (query h q s i hd hc).sweepWeight * (result h q s i hd hc).diagram.eval x' y'
       =
       q.val.diagram.eval x' y' := by
-  let G (i : s.choices) : Diagram F q.val.a q.val.b := ((ticket h q s i).layout hc).diagram
-  have he (a b) : ∑ i, (G i).eval a b = q.val.G.diagram.eval a b :=
-    s.group.eval_contract s.matching Q (q.val.G.regroup _ (Nat.sub_le _ _)).units (pos h) a b
-  refine Eq.trans ?_ (q.val.Z.attach_sum q.val.G.diagram G he x' y')
+  let source := q.val.G.regroup (T.scheme.h - r) (Nat.sub_le _ _)
+  let G (i : s.choices) := s.group.contract s.matching Q source.units (pos h) i
+  have he := s.group.eval_contract s.matching Q source.units (pos h)
+  have attached := q.val.Z.attach_sum _ G he x' y'
+  refine Eq.trans ?_ attached
   refine Finset.sum_congr rfl fun i _ => ?_
-  exact (q.val.Z.attach_factor (posted h q s i hd hc).post.toPresentation x' y').symm
+  have same : G i = ((ticket h q s i).layout hc).diagram := rfl
+  rw [result_diagram, same]
+  have factor := q.val.Z.attach_factor (posted h q s i hd hc).post.toPresentation x' y'
+  exact factor.symm
 
 variable (i : s.choices)
 local notation "G" => Template.Branch.layout (ticket h q s i) hc
@@ -683,8 +692,9 @@ theorem rebuild {u : ℕ} {W : Set (Table F)} (hu : 3 ≤ u)
   have fresh := address h hk hs (T.scheme.m + (n + 1)
     + T.degree a Δ C) (by omega) (by unfold range; omega)
   have hf : A.rebuildWidth N k' p' ≤ u := (Nat.le_add_left ..).trans fit
-  exact Attachment.Query.rebuild_net hu (Nat.sub_le ..) (p.access hu old.1 old.2 _) le_rfl
-    (p.access hu fresh.1 fresh.2 _) le_rfl (T.parent a) (step T.scheme.d) (swept h s hd hc) self
+  exact Attachment.Query.rebuild_net (A := A) (Y := N) (k := k') (p := p') hu
+    (Nat.sub_le ..) (p.access hu old.1 old.2 _) le_rfl (p.access hu fresh.1 fresh.2 _) le_rfl
+    (T.parent a) (step T.scheme.d) (swept h s hd hc) self
     (nav h s hd hc) (fun i => i.1.val.q.core.reciprocal)
     (fun i => (posted h i.1 (s i.1) i.2 hd hc).reciprocal)
     (parent h s hd hc) hf allow
@@ -951,8 +961,10 @@ theorem shrinkWidth_bound : Short (fun i : I => i.A.shrinkWidth (Y i) (slots i.A
   (fresh_bound Q Δ C d B).shrinkWidth (place_factor Q d B).short N
 
 theorem rebuildCost_bound : Cost (fun i : I =>
-    rebuildCost (Q.extend i.F) i.A i.L i.v i.positive i.z Δ C B i.r i.p) :=
-  (fresh_bound Q Δ C d B).rebuildCost (place_factor Q d B).short (hop_factor Q d B).short
+    rebuildCost (Q.extend i.F) i.A i.L i.v i.positive i.z Δ C B i.r i.p) := by
+  have bound := (fresh_bound Q Δ C d B).rebuildCost
+    (place_factor Q d B).short (hop_factor Q d B).short
+  exact bound
 
 theorem sweepCost_bound : Cost (fun i : I =>
     i.A.sweepCost (plan Q Δ C d B i) (slots i.A i.r) (i.T.scheme.d + 1)) :=
