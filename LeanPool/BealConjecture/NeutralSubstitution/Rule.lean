@@ -23,7 +23,7 @@ open NumberField OAI.NumberTheory.Transcendence.Arith Cone WindowPrice ProbeCalc
 variable {K : Type} [Field K] [NumberField K]
 
 /-- The supply predicate in neutral substitution. -/
-def Supply (s : Spectral.Input K) {X J : Type} [Finite X] [Nonempty X] [Fintype J]
+def Supply (s : Spectral.Input K) {X J : Type} [Fintype J]
     {A : Env X} (Y : Signals K A J) (T : Test K A) {κ : ℝ} (hk : 0 < κ)
     (δ : ℝ) (v : FinPlace K) : Prop :=
   ∀ (a : ℝ), 0 < a → a ≤ 1 →

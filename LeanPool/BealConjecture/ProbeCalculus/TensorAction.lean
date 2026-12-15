@@ -64,8 +64,7 @@ theorem ofBody_congr (I : Sector) (h : Valid L b)
     ofBody L I b = ofBody L I c :=
   Internal.Probe.ofBody_congr I h hbc
 
-theorem realizes_read_ofBody [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
-    (h : Valid L b)
+theorem realizes_read_ofBody (h : Valid L b)
     {f : ∀ i, Y i → X i} (hf : ∀ᶠ i in u, (B i).Typed I (f i)) :
     ((ofBody L I b).read f : Read L B).Realizes (fun i => (b i).comap (f i)) :=
   Internal.Probe.realizes_read_ofBody h hf

@@ -109,7 +109,7 @@ open NumberField OAI.NumberTheory.Transcendence.Arith MeasureTheory
 
 /-- Saving a profile's integral on a window. -/
 theorem Afford.win {K : Type} [Field K] [NumberField K] {v : FinPlace K} {κ : ℝ}
-    {L : ScaledModel v κ} [L.WindowLaws] {X : Type} [Finite X] [Nonempty X] {A : Env X}
+    {L : ScaledModel v κ} [L.WindowLaws] {X : Type} {A : Env X}
     (w : Win K A) (D : Band) {h : ℝ} (hh : 0 ≤ h)
     {B : Read L.series (fun _ => A)}
     {g : ℝ → ℝ} (hg : Window 0 g) (hle : ∀ r, 0 < r → g r ≤ D.up 0 h r)

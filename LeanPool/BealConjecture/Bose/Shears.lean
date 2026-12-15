@@ -149,6 +149,7 @@ theorem res_query {J : Sector} (hs : 0 ≤ s) (h : J ≤ I) :
 variable {X : ι B → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {A : ∀ i, Env (X i)} {f : ∀ i, X i → S.X (L.R i)}
 
+omit [∀ (i : ι B), Finite (X i)] [∀ (i : ι B), Nonempty (X i)] in
 theorem realizes_query_body (hs : 0 ≤ s)
     (hf : ∀ᶠ i in U B, (A i).Typed I (f i)) :
     ((L.query I S a c s).read f : Read L.series A).Realizes
@@ -158,6 +159,7 @@ theorem realizes_query_body (hs : 0 ≤ s)
 
 variable {x : ∀ i, X i → S.X (L.S i)}
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem realizes_tap_query (hs : 0 ≤ s) (hu : L.av u = Real.exp (-s))
     (hf : ∀ᶠ i in U B, (A i).Typed I (f i))
     (hx : ∀ᶠ i in U B, ∀ z, S.map (L.π i) (x i z) = f i z)
@@ -183,6 +185,7 @@ theorem realizes_tap_query (hs : 0 ≤ s) (hu : L.av u = Real.exp (-s))
   exact ⟨(change_lift (int_scl L hs) heq hs' hvi a c).mono hfee.le,
     (change_lift (int_scl L hs) (fun z => (heq z).symm) hvi hs' a c).mono hfee.le⟩
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 /-- Realize a reading (floor 0) using weights on any stage lifts. -/
 theorem realizes_weighted (hs : 0 ≤ s) (hu : L.av u = Real.exp (-s))
     (hf : ∀ᶠ i in U B, (A i).Typed I (f i))
@@ -207,6 +210,7 @@ theorem π_approxStage {y : B} (hy : y ∈ L.S i) :
     L.π i (approxStage L i y) = L.red i y := by
   rw [← red_coe, approxStage_val hy]
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem realizes_tap_sup_read_ask {x : ∀ i, X i → B}
     (hx : ∀ᶠ i in U B, (A i).Typed I (x i) ∧ ∀ z, x i z ∈ L.S i)
     (hu : L.av u = Real.exp (-s)) (hs : 0 ≤ s) :
@@ -222,6 +226,7 @@ theorem realizes_tap_sup_read_ask {x : ∀ i, X i → B}
     rw [weighted_id]
     simp_rw [approxStage_val (hi.2 _)]
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem realizes_read_ask {x : ∀ i, X i → B}
     (hx : ∀ᶠ i in U B, (A i).Typed I (x i) ∧ ∀ z, x i z ∈ L.S i)
     (hu : L.av u = Real.exp (-s)) (hs : 0 ≤ s) :

@@ -114,6 +114,7 @@ variable {A : ∀ i, Env (X i)} {f : ∀ i, X i → L.R i}
 theorem select_id {i : ι B} (x : L.R i) :
     (select Shape.id x).val = L.lift i x := coord_select Shape.id x ()
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem realizes_ask_lift (hs : 0 ≤ s) (hf : ∀ᶠ i in U B, (A i).Typed I (f i)) :
     ((L.ask I 0 c s).read f : Read L.series A).Realizes
       (fun i => (Leg.power L.lab (fun z => L.lab.scl s * L.lift i (f i z))).atSite c) :=
@@ -159,6 +160,7 @@ theorem query_interp (hs : 0 ≤ s) (hs' : 0 ≤ s') (ht : t ∈ Set.Icc (0 : �
   rw [test_sup]
   exact (interp_test hs hs' ht).le_sup ht
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem ub_tap_read_ask {Y : Type} [Finite Y]
     {f : ∀ i, X i → Y} (hf : ∀ᶠ i in U B, (A i).Typed I (f i))
     {x : ∀ i, Y → L.R i}

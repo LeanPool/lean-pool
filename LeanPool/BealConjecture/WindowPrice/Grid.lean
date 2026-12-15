@@ -164,7 +164,7 @@ lemma fee_grid (n : ℕ) :
   ring
 
 omit [DecidableEq D] in
-lemma Match.limit_gridFee [Nonempty X] {t : Test K A} (hm : P.Match t) :
+lemma Match.limit_gridFee {t : Test K A} (hm : P.Match t) :
     Tendsto (P.gridFee) atTop (𝓝 t.fee) := by
   rw [← hm.fee]
   refine tendsto_finsetSum _ fun i _ => ?_

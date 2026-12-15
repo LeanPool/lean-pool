@@ -152,7 +152,7 @@ lemma product_lsc (hf : Radial u f) (hg : Radial v g) (hh : Radial a h)
 theorem read_product_le (hf : Radial u f) (hg : Radial v g) (hh : Radial a h)
     (hu : a ≤ u) (hv : a ≤ v) (hI : I ≤ D.I) (hJ : J ≤ D.I)
     (he : EnergyLe I J D.J f g h)
-    {X : ι B → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
+    {X : ι B → Type}
     {A : ∀ i, Env (X i)} {x : ∀ i, X i → S.X (L.R i)} {y : ∀ i, X i → T.X (L.R i)}
     (hx : ∀ᶠ i in U B, (A i).Typed I (x i))
     (hy : ∀ᶠ i in U B, (A i).Typed J (y i))

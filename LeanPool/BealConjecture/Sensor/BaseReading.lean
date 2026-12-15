@@ -76,7 +76,6 @@ variable {ι : Type} {u : Ultrafilter ι} {C : Series u}
 
 open scoped Classical in
 private theorem realize_pi {α : Type} [Fintype α] {X : α → ι → Type}
-    [∀ j k, Finite (X j k)] [∀ j k, Nonempty (X j k)]
     {A : ∀ j k, Env (X j k)}
     {p : ∀ j, Read C (A j)}
     {b : ∀ j k, Body (C.lab k) (X j k)}
@@ -89,8 +88,6 @@ private theorem realize_pi {α : Type} [Fintype α] {X : α → ι → Type}
 
 open scoped Classical in
 private theorem realize_prod {X Y : ι → Type}
-    [∀ k, Finite (X k)] [∀ k, Nonempty (X k)]
-    [∀ k, Finite (Y k)] [∀ k, Nonempty (Y k)]
     {A : ∀ k, Env (X k)} {B : ∀ k, Env (Y k)}
     {p : Read C A} {q : Read C B}
     {b : ∀ k, Body (C.lab k) (X k)}
@@ -111,6 +108,7 @@ abbrev hardware (k : L.I) := P.rig R.e S.h T R.live (R.b k)
 variable [Finite X] [Nonempty X]
 
 open scoped Classical in
+omit [Nonempty X] in
 theorem realizes_base :
     R.base.Realizes (fun k => Body.view (L.series.lab k) (R.hardware k.1).tap) := by
   have hp s :

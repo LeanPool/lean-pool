@@ -169,8 +169,7 @@ namespace Probe
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
     {b : ∀ i, Body (L.lab i) (X i)}
 
-theorem realizes_read_ofBody [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
-    (h : Valid L b)
+theorem realizes_read_ofBody (h : Valid L b)
     {f : ∀ i, Y i → X i} (hf : ∀ᶠ i in u, (B i).Typed I (f i)) :
     ((ofBody L I b).read f : Read L B).Realizes (fun i => (b i).comap (f i)) := by
   rw [← mk_ofBody h, read_mk _ hf]

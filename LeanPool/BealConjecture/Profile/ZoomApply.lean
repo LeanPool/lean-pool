@@ -80,6 +80,7 @@ variable {u v' : ℝ} (hf : Radial u f) (hg : Radial v' g) (hh : Radial a h)
     (β : Shape.Bilin S T V)
 include hf hg hh hu hv hI hJ he
 
+omit [∀ (j : Z.ι), Finite (X j)] [∀ (j : Z.ι), Nonempty (X j)] in
 lemma read_bilin {y : ∀ j, X j → T.X (Z.R j)}
     (hx : ∀ᶠ j in Z.U, (A j).Typed I (x j))
     (hy : ∀ᶠ j in Z.U, (A j).Typed J (y j))

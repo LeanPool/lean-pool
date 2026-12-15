@@ -112,7 +112,7 @@ private lemma exposed [DecidableEq M.J] (I : Sector) :
   exact (congrArg₂ (· - ·) (oneCost_eq Z M I hs) (oneCost_eq Z M I M.spos)).trans he
 
 private lemma batch {ι : Type} {u : Ultrafilter ι} {L : Series u}
-    {X : ι → Type} [∀ z, Finite (X z)] [∀ z, Nonempty (X z)] {A : ∀ z, Env (X z)}
+    {X : ι → Type} {A : ∀ z, Env (X z)}
     {J D : Type} [Fintype J] [Fintype D] (a : J → Plane)
     {R : D → Read L A} (p : ∀ z, J → D → Leg (L.lab z) (X z))
     (h : ∀ d, (R d).Realizes (fun z => ∑ j, (p z j d).atSite (a j))) :

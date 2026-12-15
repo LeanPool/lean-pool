@@ -39,6 +39,7 @@ section
 variable {X : ι B → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {A : ∀ i, Env (X i)}
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem realizes_scalar (hs : 0 ≤ s) {u : B} (hu : L.av u = exp (-s))
     {f : ∀ i, X i → L.R i} (hf : ∀ᶠ i in U B, (A i).Typed I (f i))
     {x : ∀ i, X i → L.S i} (hx : ∀ᶠ i in U B, ∀ z, L.π i (x i z) = f i z) :
@@ -46,12 +47,14 @@ theorem realizes_scalar (hs : 0 ≤ s) {u : B} (hu : L.av u = exp (-s))
       (Leg.power L.lab (fun z => u * (x i z).val)).atSite c) :=
   (realizes_weighted hs hu hf hx).congr (.of_forall fun _ => by rw [weighted_id])
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem realizes_select (hs : 0 ≤ s) {u : B} (hu : L.av u = exp (-s))
     {f : ∀ i, X i → S.X (L.R i)} (hf : ∀ᶠ i in U B, (A i).Typed I (f i)) :
     ((L.query I S 0 c s).read f : Read L.series A).Realizes
       (fun i => (weighted S u (fun z => select S (f i z))).atSite c) :=
   realizes_weighted hs hu hf (.of_forall fun _ _ => π_select ..)
 
+omit [∀ (i : ι B), Nonempty (X i)] in
 theorem read_coord [Fintype S.D] (hs : 0 ≤ s)
     {f : ∀ i, X i → S.X (L.R i)} (hf : ∀ᶠ i in U B, (A i).Typed I (f i)) :
     ((L.query I S 0 c s).read f : Read L.series A) =

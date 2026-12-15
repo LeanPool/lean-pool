@@ -51,7 +51,7 @@ private lemma encode (p : ℕ) [Fact p.Prime] [CharP F p] :
     fun _ _ h => b.equivFun.injective (funext fun j => i.injective (congrFun h j))⟩
 
 private lemma mask_test (p : ℕ) [Fact p.Prime] [CharP F p]
-    {X : Type} [Finite X] [Nonempty X] {A : Env X}
+    {X : Type} {A : Env X}
     (c : Cut) (f : X → F) (hf : A.Typed c.I f) (t : ℝ) :
     ∃ τ : Test K A, τ.Taps ∧
       ∀ (v : FinPlace K) (κ : ℝ) (Z : ScaledModel v κ), τ.read Z =
