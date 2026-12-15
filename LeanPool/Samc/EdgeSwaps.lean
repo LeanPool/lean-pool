@@ -55,20 +55,10 @@ theorem stuck_iff_noSlides_of_gap {V : Type u} [Fintype V]
   · exact noSlides_implies_stuck_of_gap hbipartite hfactor hD.2.2
       (F.deleteEdges_le _) C hgap
 
-/-- Lemma 2.7 (`lem:edge-swaps`):
-"Let Γ = F \ D. Then, any edge f of Γ may be replaced by a gap."
-
-F is an arbitrary 2-factor of this host graph, not necessarily T. The ambient
-assumptions used by this lemma's proof are exposed: finite, connected,
-bipartite, k ≥ 1, and more than 2k vertices. No lower bound on individual
-F-cycle lengths is imposed. The last size condition follows from the paper's
-standing setup and is needed on each host to which the lemma is applied.
-This permits use on an induced vertex subtype after deleting a leaf cycle,
-with its own remaining chain count.
-
-The review-approved conclusion makes explicit the invariant used in 2.8:
-the final state is again F with exactly k edges removed, one of which is f.
-The printed form will be derived as a corollary. -/
+/-- Cantarella and Nelson, Lemma 2.7. A swap sequence replaces the occupied edge `f`
+by a gap and ends at the same 2-factor `F` with exactly `k` edges removed, including `f`.
+The theorem spells out the needed host size, connectivity, and bipartiteness hypotheses
+so it also applies to the smaller host used in the proof of Lemma 2.9. -/
 theorem lem_edge_swaps {V : Type u} [Fintype V]
     (G F : SimpleGraph V) (k : ℕ)
     (hk : 1 ≤ k) (hconnected : G.Connected) (hbipartite : G.IsBipartite)
@@ -115,8 +105,7 @@ theorem lem_edge_swaps {V : Type u} [Fintype V]
         unstick_cycle hconnected hbipartite hfactor hroom D hD C hstuck
       exact finish E hE hr huE hgE
 
-/-- The printed conclusion of Lemma 2.7, recovered from the review-approved
-stronger conclusion. -/
+/-- The state-only corollary of `lem_edge_swaps`. The final state has a gap at `f`. -/
 theorem lem_edge_swaps_printed {V : Type u} [Fintype V]
     (G F : SimpleGraph V) (k : ℕ)
     (hk : 1 ≤ k) (hconnected : G.Connected) (hbipartite : G.IsBipartite)

@@ -212,14 +212,14 @@ def SlideOnCycle (G F : SimpleGraph V) (k : ℕ) (C : F.ConnectedComponent)
   ∃ a b c d, SlideAt G k Γ Γ' a b c d ∧
     CycleEdge F C s(a, b) ∧ CycleEdge F C s(b, c) ∧ CycleEdge F C s(c, d)
 
-/-- The literal definition in Lemma 2.7: "stuck if there are no slides
-available on the cycle." This includes fully occupied cycles. -/
+/-- No slide is available on the cycle. This also holds on a fully occupied cycle. -/
 def NoSlides (G F : SimpleGraph V) (k : ℕ) (Γ : SimpleGraph V)
     (C : F.ConnectedComponent) : Prop :=
   ¬ ∃ Γ', SlideOnCycle G F k C Γ Γ'
 
-/-- Review-approved meaning of stuck: every vertex of the cycle is an endpoint.
-The equivalence with NoSlides requires the cycle to carry a gap. -/
+/-- The stuck-cycle condition in Cantarella and Nelson, Lemma 2.7. Every vertex of the
+cycle is an endpoint. A fully occupied cycle is unstuck. The equivalence with
+`NoSlides` assumes the cycle carries a gap. -/
 def Stuck (_G F : SimpleGraph V) (_k : ℕ) (Γ : SimpleGraph V)
     (C : F.ConnectedComponent) : Prop :=
   ∀ v ∈ C.supp, Endpoint Γ v

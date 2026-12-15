@@ -56,14 +56,10 @@ lemma maximalNeighborhood_eq_gapState {V : Type u} [Fintype V]
   subst F
   exact ⟨D, hD, congrArg (neighborhood G T k) heq⟩
 
-/-- Theorem 2.4 (`thm:main`):
-"Let G be a simple and connected bipartite graph containing a 2-factor T
-with each cycle in T of size greater than 2k. Then, there is a unique maximal
-neighborhood N(T \ D) on the graph O_k(G)."
-
-D is existential, consists of k T-edges, and T \ D must be a state.
-Uniqueness is of the maximal SET among ALL neighborhoods, not of D and
-not merely among neighborhoods already known to have the gap-state form. -/
+/-- The existence and uniqueness clause of Cantarella and Nelson, Theorem 2.4.
+There is a unique maximal neighborhood, represented by an admissible gap set of the
+spanning 2-factor `T`. The equality for every admissible gap set is
+`thm_main_for_gapSet`. -/
 theorem thm_main {V : Type u} [Fintype V]
     (G T : SimpleGraph V) (k : ℕ) (hsetup : StandingHypotheses G T k) :
     ∃ D : Finset (Sym2 V), IsGapSet G T k D ∧
@@ -80,9 +76,8 @@ theorem thm_main {V : Type u} [Fintype V]
   exact neighborhood_eq_of_reachable_of_q_eq
     (lem_gap_states_connected G T k hsetup D' D hD' hD) (q_gapSet_eq hD' hD)
 
-/-- Review-requested additional form of Theorem 2.4: every admissible gap
-set D of T represents the same unique maximal neighborhood. Its proof must
-use 2.5, 2.8 and 2.9, as in the paper. -/
+/-- The second clause of Cantarella and Nelson, Theorem 2.4. Deleting any admissible
+gap set from `T` gives a state whose neighborhood is the unique maximal one. -/
 theorem thm_main_for_gapSet {V : Type u} [Fintype V]
     (G T : SimpleGraph V) (k : ℕ) (hsetup : StandingHypotheses G T k)
     (D : Finset (Sym2 V)) (hD : IsGapSet G T k D) :

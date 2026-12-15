@@ -41,15 +41,9 @@ namespace Samc
 
 universe u
 
-/-- Review-approved general form for the uses of Lemma 2.6: P contains
-e_0,...,e_n and is a simple path; the additional occupied edge bc is distinct
-from e_n and either closes the cycle at a or ends outside P. Only edges of
-P are changed. The alternating slides and first-double-occupancy induction
-are proved in GapTransportAlternating and GapTransportInduction.
-The auxiliary uses only local graph hypotheses, so it can be applied by 2.7
-on an arbitrary F and by 2.9 on the restricted host. Bipartiteness is not
-required for this local argument; even a closing three-cycle guard gives
-a legal swap. The approved four-vertex SlideAt definition is unchanged. -/
+/-- Cantarella and Nelson, Lemma 2.6. A simple path starts at an endpoint along a gap
+and ends at a vertex with an additional occupied guard edge. The guard edge may return
+to the starting vertex. Only edges of the path may change during the swaps. -/
 theorem gap_transport_general {V : Type u} [Fintype V]
     (G : SimpleGraph V) (k : ℕ)
     (Γ : SimpleGraph V) (hΓ : IsState G k Γ)
@@ -68,17 +62,9 @@ theorem gap_transport_general {V : Type u} [Fintype V]
       rfl) hgap.2 hendpoint hoccupied
     c hguard hguard_ne hinterior
 
-/-- Lemma 2.6 (`lem:gap-transport`), with the approved starting-endpoint reading:
-"Let P = e_0, ..., e_n, e_{n+1} be a path in G so that e_0 is an unoccupied
-edge incident to an endpoint and e_n, e_{n+1} are occupied. Assume that each
-interior vertex of P has all Γ-edges contained in P. Then, there is a sequence
-of swaps leaving e_n unoccupied and e_0 occupied, which only moves gaps on P."
-
-The starting vertex a is the endpoint, as approved in the statement review.
-The list middle represents e_1,...,e_{n-1}; n = 0 has contradictory
-occupancy assumptions, so only the nonvacuous n ≥ 1 case is displayed.
-The general path-plus-occupied-edge form supplies this corollary by dropping
-the last edge and using it as the occupied guard. -/
+/-- The simple-path specialization of Lemma 2.6. The occupied guard is the last edge
+of the extended simple path. Removing that edge from the path gives the input to
+`gap_transport_general`. -/
 theorem lem_gap_transport {V : Type u} [Fintype V]
     (G : SimpleGraph V) (k : ℕ)
     (Γ : SimpleGraph V) (hΓ : IsState G k Γ)

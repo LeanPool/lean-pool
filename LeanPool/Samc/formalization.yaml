@@ -87,10 +87,9 @@ fidelity:
     connectivity theorem. Supporting lemmas precede the main theorem in Lean's dependency
     order. Lemma 2.6 corresponds to gap_transport_general, with an explicit starting
     endpoint and an occupied guard that may close the cycle. Lemma 2.7 exposes its
-    local hypotheses and records that the final state is the same factor minus exactly
-    k edges. These clarifications have been incorporated into the manuscript. thm_main_for_gapSet
-    additionally states that every admissible gap set represents the unique maximal
-    neighborhood. Extra bookkeeping lemmas justify the paper's swaps, parity arguments,
+    local hypotheses and gives the paper’s conclusion that the final state is the same
+    factor minus exactly k edges, including the specified edge. Both clauses of Theorem 2.4
+    are formalized by thm_main and thm_main_for_gapSet. Extra bookkeeping lemmas justify the paper's swaps, parity arguments,
     and restriction to a smaller host graph. No substantially different proof route
     was identified in the review. Some source comments and the historical development
     notes quote earlier manuscript wording; the declarations and the alignment below
