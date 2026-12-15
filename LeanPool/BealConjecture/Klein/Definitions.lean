@@ -25,8 +25,11 @@ namespace OAI.NumberTheory.Beal.Klein
 
 /-- Potential counterexample, with the height bound. -/
 structure Solution where
+  /-- The `u` parameter of `Solution`, of type `ℤ`. -/
   u : ℤ
+  /-- The v of `Solution`, of type `ℤ`. -/
   v : ℤ
+  /-- The `z` parameter of `Solution`, of type `ℤ`. -/
   z : ℤ
   eqn : u ^ 4 + v ^ 3 = z ^ 7
   u0 : u ≠ 0
@@ -39,39 +42,64 @@ structure Solution where
 
 /-- Vector with three coordinates. -/
 @[ext] structure Vec (R : Type) where
+  /-- The `x` input of `Vec`, of type `R`. -/
   x : R
+  /-- The `y` input of `Vec`, of type `R`. -/
   y : R
+  /-- The `z` parameter of `Vec`, of type `R`. -/
   z : R
 
 /-- Matrix (by columns). -/
 @[ext] structure Mat (R : Type) where
+  /-- The `a` parameter of `Mat`, of type `Vec R`. -/
   a : Vec R
+  /-- The `b` parameter of `Mat`, of type `Vec R`. -/
   b : Vec R
+  /-- The `c` parameter of `Mat`, of type `Vec R`. -/
   c : Vec R
 
 /-- Quartic tensor, storing halves for diagonal entries. -/
 @[ext] structure Form (R : Type) where
+  /-- The xxxx of `Form`, of type `R`. -/
   xxxx : R
+  /-- The xxxy of `Form`, of type `R`. -/
   xxxy : R
+  /-- The xxxz of `Form`, of type `R`. -/
   xxxz : R
+  /-- The xxyy of `Form`, of type `R`. -/
   xxyy : R
+  /-- The xxyz of `Form`, of type `R`. -/
   xxyz : R
+  /-- The xxzz of `Form`, of type `R`. -/
   xxzz : R
+  /-- The xyyy of `Form`, of type `R`. -/
   xyyy : R
+  /-- The xyyz of `Form`, of type `R`. -/
   xyyz : R
+  /-- The xyzz of `Form`, of type `R`. -/
   xyzz : R
+  /-- The xzzz of `Form`, of type `R`. -/
   xzzz : R
+  /-- The yyyy of `Form`, of type `R`. -/
   yyyy : R
+  /-- The yyyz of `Form`, of type `R`. -/
   yyyz : R
+  /-- The yyzz of `Form`, of type `R`. -/
   yyzz : R
+  /-- The yzzz of `Form`, of type `R`. -/
   yzzz : R
+  /-- The zzzz of `Form`, of type `R`. -/
   zzzz : R
 
 /-- Invariant data at one vector. -/
 @[ext] structure InvData (R : Type) where
+  /-- The `q` parameter of `InvData`, of type `R`. -/
   q : R
+  /-- The `h` parameter of `InvData`, of type `R`. -/
   h : R
+  /-- The `t` parameter of `InvData`, of type `R`. -/
   t : R
+  /-- The j of `InvData`, of type `R`. -/
   j : R
   deriving DecidableEq
 
@@ -79,6 +107,7 @@ variable {R S : Type}
 
 namespace Vec
 
+/-- The map of type `Vec S` used in the Klein finite exclusion. -/
 def map (f : R → S) (v : Vec R) : Vec S := ⟨f v.x, f v.y, f v.z⟩
 
 /-- Map into other rings. -/
@@ -92,28 +121,39 @@ instance [Add R] : Add (Vec R) := ⟨fun u v => ⟨u.x+v.x, u.y+v.y, u.z+v.z⟩�
 
 instance [Sub R] : Sub (Vec R) := ⟨fun u v => ⟨u.x-v.x, u.y-v.y, u.z-v.z⟩⟩
 
+/-- The rescaling for the Klein finite exclusion, given by `map (s * ·)`. -/
 def scale [Mul R] (s : R) : Vec R → Vec R := map (s * ·)
 
+/-- The e 1 of type `Vec R` used in the Klein finite exclusion. -/
 def e1 [Zero R] [One R] : Vec R := ⟨1,0,0⟩
+/-- The e 2 of type `Vec R` used in the Klein finite exclusion. -/
 def e2 [Zero R] [One R] : Vec R := ⟨0,1,0⟩
+/-- The e 3 of type `Vec R` used in the Klein finite exclusion. -/
 def e3 [Zero R] [One R] : Vec R := ⟨0,0,1⟩
 
+/-- The bilinear pairing for the Klein finite exclusion, given by `u.x*v.x + u.y*v.y +
+  u.z*v.z`. -/
 def dot [Add R] [Mul R] (u v : Vec R) := u.x*v.x + u.y*v.y + u.z*v.z
 
+/-- The cross of type `Vec R` used in the Klein finite exclusion. -/
 def cross [Sub R] [Mul R] (u v : Vec R) : Vec R :=
   ⟨u.y*v.z - u.z*v.y, u.z*v.x - u.x*v.z, u.x*v.y - u.y*v.x⟩
 
+/-- The sq for the Klein finite exclusion, given by `v.dot v`. -/
 def sq [Add R] [Mul R] (v : Vec R) := v.dot v
 
 end Vec
 
 namespace Mat
 
+/-- The map of type `Mat S` used in the Klein finite exclusion. -/
 def map (f : R → S) (m : Mat R) : Mat S :=
   ⟨m.a.map f, m.b.map f, m.c.map f⟩
 
+/-- The cast for the Klein finite exclusion, given by `map (↑)`. -/
 def cast [IntCast R] : Mat ℤ → Mat R := map (↑)
 
+/-- The of symm of type `Mat R` used in the Klein finite exclusion. -/
 def ofSymm (xx xy xz yy yz zz : R) : Mat R :=
   ⟨⟨xx,xy,xz⟩, ⟨xy,yy,yz⟩, ⟨xz,yz,zz⟩⟩
 
@@ -122,20 +162,27 @@ instance [Zero R] [One R] : One (Mat R) := ⟨⟨.e1, .e2, .e3⟩⟩
 instance [Add R] : Add (Mat R) :=
   ⟨fun u v => ⟨u.a+v.a, u.b+v.b, u.c+v.c⟩⟩
 
+/-- The transpose of type `Mat R` used in the Klein finite exclusion. -/
 def transpose (m : Mat R) : Mat R :=
   ⟨⟨m.a.x,m.b.x,m.c.x⟩, ⟨m.a.y,m.b.y,m.c.y⟩, ⟨m.a.z,m.b.z,m.c.z⟩⟩
 
 variable [Mul R]
 
+/-- The rescaling for the Klein finite exclusion, given by `map (s * ·)`. -/
 def scale (s : R) : Mat R → Mat R := map (s * ·)
 
+/-- The adj for the Klein finite exclusion, given by `transpose ⟨m.b.cross m.c, m.c.cross m.a,
+  m.a.cross m.b⟩`. -/
 def adj [Sub R] (m : Mat R) : Mat R :=
   transpose ⟨m.b.cross m.c, m.c.cross m.a, m.a.cross m.b⟩
 
 variable [Add R]
 
+/-- The determinant for the Klein finite exclusion, given by `m.a.dot (m.b.cross m.c)`. -/
 def det [Sub R] (m : Mat R) := m.a.dot (m.b.cross m.c)
 
+/-- The bilinear pairing for the Klein finite exclusion, given by `u.a.dot v.a + u.b.dot v.b +
+  u.c.dot v.c`. -/
 def dot (u v : Mat R) := u.a.dot v.a + u.b.dot v.b + u.c.dot v.c
 
 /-- Matrix times column vector. -/
@@ -149,15 +196,18 @@ end Mat
 
 namespace Form
 
+/-- The map of type `Form S` used in the Klein finite exclusion. -/
 def map (f : R → S) (A : Form R) : Form S :=
   ⟨f A.xxxx, f A.xxxy, f A.xxxz, f A.xxyy, f A.xxyz, f A.xxzz,
     f A.xyyy, f A.xyyz, f A.xyzz, f A.xzzz,
     f A.yyyy, f A.yyyz, f A.yyzz, f A.yzzz, f A.zzzz⟩
 
+/-- The cast for the Klein finite exclusion, given by `map (↑)`. -/
 def cast [IntCast R] : Form ℤ → Form R := map (↑)
 
 variable [Mul R]
 
+/-- The rescaling for the Klein finite exclusion, given by `map (s * ·)`. -/
 def scale (s : R) : Form R → Form R := map (s * ·)
 
 variable [Add R] [NatCast R]
@@ -195,9 +245,11 @@ def pair (A : Form R) (v w : Vec R) : Mat R :=
   let d := A.partials v
   d.x.scale w.x + d.y.scale w.y + d.z.scale w.z
 
+/-- The evaluation for the Klein finite exclusion, given by `((A.pair u v).mulVec w).dot x`. -/
 def eval (A : Form R) (u v w x : Vec R) : R :=
   ((A.pair u v).mulVec w).dot x
 
+/-- The pullback of type `Form R` used in the Klein finite exclusion. -/
 def pull (A : Form R) (m : Mat R) : Form R :=
   let e := A.eval
   let x := m.a; let y := m.b; let z := m.c
@@ -205,6 +257,7 @@ def pull (A : Form R) (m : Mat R) : Form R :=
     e x y y y, e x y y z, e x y z z, e x z z z,
     A.q y, e y y y z, e y y z z, e y z z z, A.q z⟩
 
+/-- The m for the Klein finite exclusion, given by `A.pair v v`. -/
 def M (A : Form R) (v : Vec R) : Mat R := A.pair v v
 
 variable [Neg R] [Sub R]
@@ -225,13 +278,18 @@ end Form
 
 namespace InvData
 
+/-- The map of type `InvData S` used in the Klein finite exclusion. -/
 def map (f : R → S) (d : InvData R) : InvData S := ⟨f d.q, f d.h, f d.t, f d.j⟩
+/-- The cast for the Klein finite exclusion, given by `map (↑)`. -/
 def cast [IntCast R] : InvData ℤ → InvData R := map (↑)
 
 variable [NatCast R] [Add R] [Sub R] [Neg R] [Mul R] [Pow R ℕ]
 
+/-- The index for the Klein finite exclusion, given by `d.h^3 + 2*d.q*d.t`. -/
 def m (d : InvData R) := d.h^3 + 2*d.q*d.t
 
+/-- The index for the Klein finite exclusion, given by `-(52*d.h^2*d.q^2 + d.h*d.t +
+  216*d.q^5)`. -/
 def n (d : InvData R) := -(52*d.h^2*d.q^2 + d.h*d.t + 216*d.q^5)
 
 /-- RHS of syzygy, arranged as cubic in t. -/

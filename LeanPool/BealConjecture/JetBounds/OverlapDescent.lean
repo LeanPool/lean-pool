@@ -34,6 +34,8 @@ variable {I : Sector} {A U : ℝ} {F : Fold v.resPrime s.band}
 section
 omit [NumberField K]
 
+/-- The lower for the local jet bounds, given by `AddMonoidHom.pi (fun k => (down h i).comp
+  (Pi.evalAddMonoidHom _ k))`. -/
 def lower {n n' : ℕ} {α : Type} (h : n ∣ n') (i : ι) :
     (α → ModO K n') →+ (α → ModO K n) :=
   AddMonoidHom.pi (fun k => (down h i).comp (Pi.evalAddMonoidHom _ k))
@@ -50,6 +52,8 @@ theorem lower_modO {n n' : ℕ} {α : Type} (h : n ∣ n') (i : ι) (x : α → 
 
 end
 
+/-- The mul all for the local jet bounds, given by `AddMonoidHom.pi (fun k => (mulBy (n : 𝓞 K)
+  i).comp (Pi.evalAddMonoidHom _ k))`. -/
 def mulAll (n : ℕ) (i : ι) : Coord s b →+ Coord s b :=
   AddMonoidHom.pi (fun k => (mulBy (n : 𝓞 K) i).comp (Pi.evalAddMonoidHom _ k))
 

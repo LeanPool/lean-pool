@@ -29,8 +29,10 @@ variable (s : Input K) (φ : FinPlace K → Gal(K/ℚ)) (S : Finset (FinPlace K)
 open scoped Classical in
 /-- Auxiliary bands and rows for discount `d`, covering a period. -/
 structure Aux (d : ℝ) (p : Nat.Primes) (m : ℕ) where
+  /-- The index type of `Aux`, of type `Fin m → Band`. -/
   D : Fin m → Band
   cover : Covers p D
+  /-- The χ of `Aux`, of type `Fin m → Module.Basis (Fin 2) K (Row K`. -/
   χ : Fin m → Module.Basis (Fin 2) K (Row K)
   admits : ∀ i j, Admits s φ S d (D i) (χ i j)
 

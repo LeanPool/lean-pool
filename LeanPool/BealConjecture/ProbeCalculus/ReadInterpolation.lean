@@ -50,13 +50,19 @@ namespace Read
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {R₀ R₁ Rm S₀ S₁ Sm : Read L A} {t : ℝ}
 
+/-- The blend data for the probe model, with `Y`, `B`, `r₀` among its fields. -/
 structure Blend (t : ℝ) (R₀ R₁ Rm : Read L A) where
+  /-- The underlying type of `Blend`, of type `ι → Type`. -/
   Y : ι → Type
   [fin : ∀ i, Finite (Y i)]
   [ne : ∀ i, Nonempty (Y i)]
+  /-- The `B` parameter of `Blend`, of type `∀ i, Env (Y i`. -/
   B : ∀ i, Env (Y i)
+  /-- The r₀ of `Blend`, of type `Rig L X B`. -/
   r₀ : Rig L X B
+  /-- The r₁ of `Blend`, of type `Rig L X B`. -/
   r₁ : Rig L X B
+  /-- The rm of `Blend`, of type `Rig L X B`. -/
   rm : Rig L X B
   h₀ : R₀.Models r₀
   h₁ : R₁.Models r₁
@@ -66,6 +72,7 @@ structure Blend (t : ℝ) (R₀ R₁ Rm : Read L A) where
 
 attribute [instance] Blend.fin Blend.ne
 
+/-- The interp predicate in the probe model. -/
 def Interp (t : ℝ) (R₀ R₁ Rm : Read L A) : Prop :=
   ∀ ε : ℝ, 0 < ε →
     ∃ S₀ S₁ Sm : Read L A, Nonempty (Blend t S₀ S₁ Sm) ∧

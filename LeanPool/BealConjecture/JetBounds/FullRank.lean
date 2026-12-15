@@ -41,6 +41,7 @@ theorem surj_reduce (h : m ∣ n) :
   obtain ⟨x, rfl⟩ := modO_surjective y
   exact ⟨_, reduce_modO h x⟩
 
+/-- The down for the local jet bounds, given by `(reduce h).toAddMonoidHom`. -/
 def down (h : m ∣ n) (_ : ι) : ModO K n →+ ModO K m :=
   (reduce h).toAddMonoidHom
 
@@ -90,6 +91,7 @@ end Reduction
 theorem cp_norm_p (p : Nat.Primes) : ‖(p.val : ℂ_[p])‖ = (p.val : ℝ)⁻¹ := by
   rw [← map_natCast (algebraMap ℚ_[p] ℂ_[p]), norm_algebraMap', Padic.norm_p]
 
+/-- The threshold for the local jet bounds, given by `Real.log p.val / p.val ^ m`. -/
 def threshold (p : Nat.Primes) (m : ℕ) : ℝ := Real.log p.val / p.val ^ m
 
 theorem threshold_pos (p : Nat.Primes) (m : ℕ) : 0 < threshold p m :=

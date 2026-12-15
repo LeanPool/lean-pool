@@ -19,6 +19,8 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 open Real Spectral
 
+/-- The freq for the cyclic number-field estimates, given by `q⁻¹ hi := 1 pos := by exact
+  inv_pos.mpr (zero_lt_one.trans hq) lt := inv_lt_one_of_one_lt₀ hq`. -/
 def freq (q : ℝ) (hq : 1 < q) : Band where
   lo := q⁻¹
   hi := 1
@@ -33,6 +35,8 @@ structure Credible (F : Flag) (σ q : ℝ) (hq : 1 < q) (g : ℝ) : Prop where
   bound_w : F.w ≤ sqrt q * exp (-σ / 2) * F.c
   bound_g : (q - 1) * g ≤ 2 * (1 - 1 / sqrt q) * F.w
 
+/-- The penalty for the cyclic number-field estimates, given by `let a : ℝ := F.α 0 let b : ℝ
+  := F.α 1 (log (a^2 + s.e * a * b + b^2) + log 2 - s.delta) / 2`. -/
 def Shape.penalty (s : Shape) (F : Flag) : ℝ :=
   let a : ℝ := F.α 0
   let b : ℝ := F.α 1
@@ -42,6 +46,7 @@ def Shape.penalty (s : Shape) (F : Flag) : ℝ :=
 def Shape.corr (s : Shape) {p : ℕ} [Fact p.Prime] (w z : PadicAlgCl p) : ℝ :=
   log (max 1 ‖z‖) - log (max ‖s.row w z 0‖ ‖s.row w z 1‖)
 
+/-- The local bridge predicate in the cyclic number-field estimates. -/
 def LocalBridge : Prop :=
   ∀ (s : Shape) (p : Nat.Primes) (q : ℝ) (hq : 1 < q) (w z t : PadicAlgCl p.val)
     (d : ℝ),

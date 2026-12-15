@@ -28,8 +28,11 @@ We arrange a height bound of 2^270 via cyclic inequalities.
 
 namespace OAI.NumberTheory.Beal.Edwards
 
+/-- The height for the Edwards signature exclusion, given by `max (zy.1.natAbs ^ 5)
+  (zy.2.natAbs ^ 3)`. -/
 def height (zy : ℤ × ℤ) : ℕ := max (zy.1.natAbs ^ 5) (zy.2.natAbs ^ 3)
 
+/-- An Edwards point satisfying the conditions that the exclusion rules out. -/
 structure Bad (z y : ℤ) : Prop where
   nonzeroZ : z ≠ 0
   nonzeroY : y ≠ 0

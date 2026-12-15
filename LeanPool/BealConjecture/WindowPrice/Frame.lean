@@ -18,10 +18,15 @@ open Filter OAI.NumberTheory.Transcendence.Arith Topology Cone
 
 /-- Candidate data for constructing a system. -/
 structure Frame (K : Type) [Field K] [NumberField K] where
+  /-- The c of `Frame`, of type `TestPrice K`. -/
   C : TestPrice K
+  /-- The w of `Frame`, of type `FinPlace K → ℝ → TestPrice K`. -/
   W : FinPlace K → ℝ → TestPrice K
+  /-- The v₀ of `Frame`, of type `FinPlace K`. -/
   v₀ : FinPlace K
+  /-- The ι of `Frame`, of type `Type`. -/
   ι : Type
+  /-- The local model of `Frame`, of type `ι → ScaledModel v₀ 0`. -/
   lab : ι → ScaledModel v₀ 0
   ice : C.Transfer (fun i => (lab i).testPrice)
   warm (v : FinPlace K) {κ} (hk : 0 < κ) : (W v κ).At v κ

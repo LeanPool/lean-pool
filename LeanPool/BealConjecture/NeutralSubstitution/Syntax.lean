@@ -22,9 +22,12 @@ open NumberField OAI.NumberTheory.Transcendence.Arith Cone WindowPrice
 /-- A family of signal pairs with depths, for neutral substitution. -/
 structure Signals (K : Type) [Field K] [NumberField K] {X : Type} (A : Env X)
     (J : Type) where
+  /-- The cut of `Signals`, of type `Cut`. -/
   cut : Cut
+  /-- The `y` input of `Signals`, of type `J → X → Fin 2 → 𝓞 K`. -/
   y : J → X → Fin 2 → 𝓞 K
   typed : ∀ j, A.Typed cut.I (y j)
+  /-- The `t` parameter of `Signals`, of type `J → ℝ`. -/
   t : J → ℝ
 
 namespace Signals
@@ -32,15 +35,20 @@ namespace Signals
 variable {K : Type} [Field K] [NumberField K] {X : Type} {A : Env X}
   {J : Type} (Y : Signals K A J) (s : Spectral.Input K)
 
+/-- The large condition, expressed by `(∀ j, s.band.width ≤ Y.t j) ∧ (∀ j v, (s.flag v).w / 2 ≤
+  Y.t j)`. -/
 def Large : Prop :=
   (∀ j, s.band.width ≤ Y.t j) ∧ (∀ j v, (s.flag v).w / 2 ≤ Y.t j)
 
+/-- The arg for neutral substitution, given by `Y.cut x a := Y.y j a i typed := (Y.typed
+  j).post (fun v => v i) m := 0`. -/
 @[simps] def arg (j : J) (i : Fin 2) : Tap K A where
   cut := Y.cut
   x a := Y.y j a i
   typed := (Y.typed j).post (fun v => v i)
   m := 0
 
+/-- The flag arg of type `Tap K A where cut` used in neutral substitution. -/
 @[simps] def flagArg (F : Spectral.Flag) (j : J) (i : Fin 2) : Tap K A where
   cut := Y.cut
   x a := ∑ k, (F.mat i k : 𝓞 K) * Y.y j a k

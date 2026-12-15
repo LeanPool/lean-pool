@@ -116,6 +116,8 @@ private theorem splitElem {α : Eisenstein} {t : ℤ}
   rw [star_mul'] at hc
   exact ⟨β,hβ,hc.of_mul_left_left.of_mul_right_left⟩
 
+/-- The split data data for the Eisenstein integer descent, with `s`, `e_le`, `e_sum` among its
+  fields. -/
 public structure SplitData (x y z : ℤ) (n e : ℕ)
     (s : ℤ) (β : Eisenstein) : Prop where
   e_le : e ≤ 1

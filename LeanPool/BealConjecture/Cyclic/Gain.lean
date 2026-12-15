@@ -110,6 +110,8 @@ private theorem psi_split (F : Flag) (hq : 1 < q) :
   have h := mul_le_mul_of_nonneg_right F.d_le (exp_pos (-t)).le
   grind
 
+/-- The chosen w for the cyclic number-field estimates, given by `exp (-σ / 2) * sqrt q * sqrt
+  (d * (2*c-d))`. -/
 def chosenW (q σ c d : ℝ) : ℝ :=
   exp (-σ / 2) * sqrt q * sqrt (d * (2*c-d))
 

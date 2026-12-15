@@ -22,6 +22,7 @@ open Filter
 
 variable {I : Type} {U : Ultrafilter I} {x y b : Asymptotic U} {r s ε : ℝ}
 
+/-- The near predicate in the window protocol. -/
 def Near (x : Asymptotic U) (r ε : ℝ) : Prop :=
   |x - const U r| ≤ const U ε
 

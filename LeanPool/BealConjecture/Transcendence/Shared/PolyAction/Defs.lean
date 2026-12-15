@@ -34,6 +34,7 @@ namespace OAI.NumberTheory.Transcendence.PolyAction
 /-- Index of monomials in `σ` of degree at most `d`. -/
 @[ext]
 structure Mon (σ : Type*) (d : ℕ) where
+  /-- The value of `Mon`, of type `σ →₀ ℕ`. -/
   val : σ →₀ ℕ
   le : val.degree ≤ d
 
@@ -47,6 +48,8 @@ instance : Zero (Mon σ d) := ⟨⟨0, by simp⟩⟩
 
 theorem val_injective : Function.Injective (@val σ d) := fun _ _ => Mon.ext
 
+/-- The equiv subtype of type `Mon σ d ≃ {v : σ →₀ ℕ | v.degree ≤ d} where toFun m` used in the
+  change-of-base and affine solution constructions. -/
 def equivSubtype : Mon σ d ≃ {v : σ →₀ ℕ | v.degree ≤ d} where
   toFun m := ⟨m.val, m.le⟩
   invFun v := ⟨v.val, v.property⟩

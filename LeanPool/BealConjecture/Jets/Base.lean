@@ -73,7 +73,7 @@ lemma deep (hk : k ≤ b.n) :
       (fun _ => (W.map (Red.mk p)).toAddMonoidHom) := by
   have ha : 0 < κ / p^(2*b.n) := div_pos hκ (pow_pos (one_pos.trans (prime_gt _)) _)
   refine ⟨ha, fun _ => W.map_surj _ (Red.surj _),
-    ⟨W.mul_op p k, fun _ _ _ => map_mul (W.map _) ..⟩, ?_⟩
+    ⟨W.mulOp p k, fun _ _ _ => map_mul (W.map _) ..⟩, ?_⟩
   intro I g Ω x hx hz
   rw [← Z.view_full]
   exact Z.has_view_witt_kernel (radial_strip ha g)

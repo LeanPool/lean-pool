@@ -73,7 +73,9 @@ lemma lattice_rule (hf : Radial a f) (good : (ℝ → ℝ) → Prop)
 
 /-- Additive localization for binary products. -/
 structure Demand where
+  /-- The height of `Demand`, of type `ℝ`. -/
   height : ℝ
+  /-- The score of `Demand`, of type `ℝ`. -/
   score : ℝ
 
 /-- A demand is eligible at a radius if the target energy strictly
@@ -81,6 +83,7 @@ exceeds the affine energy. This includes the test at zero. -/
 def Demand.eligible (d : Demand) (f : ℝ → ℝ) (r : ℝ) : Prop :=
   r * (d.height - f r) < d.score
 
+/-- The val for the profile estimates, given by `W.Val (fun i => S.X (L.R i))`. -/
 abbrev Val (W : World L.series) (S : Shape) :=
   W.Val (fun i => S.X (L.R i))
 

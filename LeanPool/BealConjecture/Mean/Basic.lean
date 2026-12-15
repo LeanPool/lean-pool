@@ -20,6 +20,7 @@ namespace OAI.NumberTheory.Beal
 
 /-- A mean on bounded functions. Only use positivity on bounded functions. -/
 structure Mean (X : Type*) where
+  /-- The to linear map of `Mean`, of type `(X → ℝ) →ₗ[ℝ] ℝ`. -/
   toLinearMap : (X → ℝ) →ₗ[ℝ] ℝ
   const' (c : ℝ) : toLinearMap (fun _ => c) = c
   nonneg' {f : X → ℝ} (h : ∀ x, 0 ≤ f x) {c : ℝ} (hc : ∀ x, f x ≤ c) : 0 ≤ toLinearMap f

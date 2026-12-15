@@ -23,15 +23,20 @@ namespace OAI.NumberTheory.Beal.Degree
 open Cone Real Matrix OAI.NumberTheory.ExtendedRiemannHypothesis
 open OAI.NumberTheory.Transcendence.Tensor
 
+/-- The stage data for the determinant degree bound, with `c`, `h` among its fields. -/
 structure Stage (L : PriceModel) (X J : Type) where
+  /-- The `c` parameter of `Stage`, of type `Fam L.K X`. -/
   c : Fam L.K X
+  /-- The `h` parameter of `Stage`, of type `J → Plane`. -/
   h : J → Plane
 
 variable {L : PriceModel} {X J : Type} {D E : J → Type}
 
+/-- The lines for the determinant degree bound, given by `∀ j, X → D j → L.K`. -/
 abbrev Lines (L : PriceModel) (X : Type) {J : Type} (D : J → Type) :=
   ∀ j, X → D j → L.K
 
+/-- The act map given by `fun j x => (A j).val *ᵥ f j x`. -/
 def Lines.act [∀ j, Fintype (D j)] [∀ j, DecidableEq (D j)]
     (f : Lines L X D) (A : ∀ j, GL (D j) L.K) :
     Lines L X D := fun j x => (A j).val *ᵥ f j x
@@ -58,9 +63,13 @@ variable [Fintype J] (S : Stage L X J)
 section basic
 variable [∀ j, Finite (D j)]
 
+/-- The fam for the determinant degree bound, given by `S.c.tmul (Fam.tpi (fun j => Fam.atom
+  (S.h j) (fun k x => f j x k)))`. -/
 abbrev fam (f : Lines L X D) : Fam L.K X :=
   S.c.tmul (Fam.tpi (fun j => Fam.atom (S.h j) (fun k x => f j x k)))
 
+/-- The value for the determinant degree bound, given by `L.price.val (S.fam f).lay (S.fam
+  f).total`. -/
 def val (f : Lines L X D) : WithBot ℝ :=
   L.price.val (S.fam f).lay (S.fam f).total
 

@@ -21,15 +21,19 @@ open NumberField OAI.NumberTheory.Transcendence.Arith Filter
 
 variable {K : Type} [Field K] [NumberField K] (s : Input K)
 
+/-- The leaf ready condition, expressed by `∀ {κ} (L : ScaledModel v κ) (hk : 0 < κ) (I :
+  Sector), Nonempty (L.LeafPack hk s I l loss)`. -/
 def LeafReady (v : FinPlace K) (l loss : ℝ) : Prop :=
   ∀ {κ} (L : ScaledModel v κ) (hk : 0 < κ) (I : Sector),
     Nonempty (L.LeafPack hk s I l loss)
 
+/-- The has overlap predicate in the spectral bound. -/
 def HasOverlap (v : FinPlace K) (t U loss : ℝ) (M : ℕ) : Prop :=
   ∀ {κ} (L : ScaledModel v κ) (hk : 0 < κ)
     (m : ℕ) [NeZero m] (_ : M ∣ m) (c : Cut) (d : ℝ) (_ : 0 ≤ d),
     Nonempty (L.FlagOverlap hk s c d t U loss m)
 
+/-- The prepared data used to state the spectral bound. -/
 structure Prepared {s : Input K} (z : Scene s) : Prop where
   leaf (v) : v ∈ z.small → LeafReady s v z.low (z.loss v)
   flagOverlap (v) : v ∈ z.small → HasOverlap s v z.t z.U (z.loss v) z.M

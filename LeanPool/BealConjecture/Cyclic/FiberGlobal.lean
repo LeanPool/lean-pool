@@ -21,11 +21,14 @@ open Real
 
 variable {F : Fiber} {M j : ℝ}
 
+/-- Combine the local losses associated to a cyclic fiber. -/
 def totalLoss : Fiber → ℝ
   | .three => log 3 / 2
   | .four => log 2
   | .six => log 3 / 2 + log 2
 
+/-- The expense for the cyclic number-field estimates, given by `F.s.delta + max 0 (log (F.d *
+  count) + budget F.q) + F.totalLoss`. -/
 def expense (F : Fiber) (count : ℕ) : ℝ :=
   F.s.delta + max 0 (log (F.d * count) + budget F.q) + F.totalLoss
 
@@ -102,6 +105,8 @@ private lemma envelope [Fintype ι] (fam : F.Family X Y) (w : Qbar) :
     · rw [map_inv₀, inv_inv]
       exact ⟨fun _ => .inr ⟨_, map _ h, rfl⟩, fun _ => .inl (map _ h)⟩
 
+/-- The arch for the cyclic number-field estimates, given by `log (‖x‖ ^ (2 / F.d) + ‖y‖ ^ (2 /
+  F.d))`. -/
 def arch (F : Fiber) (x y : ℂ) : ℝ :=
   log (‖x‖ ^ (2 / F.d) + ‖y‖ ^ (2 / F.d))
 

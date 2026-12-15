@@ -63,27 +63,38 @@ private theorem expose {X : Type} {u : Filter X}
 /-- Setup with positive scores and exposure information. -/
 structure Trial (B : Type) [Field B] [CharZero B] (p : Nat.Primes)
     (Ω I J : Type) [Fintype J] [DecidableEq J] where
+  /-- The `u` parameter of `Trial`, of type `Ultrafilter Ω`. -/
   u : Ultrafilter Ω
+  /-- The l of `Trial`, of type `Ω → LocalModel B p`. -/
   L : Ω → LocalModel B p
+  /-- The `b` parameter of `Trial`, of type `Ω → ℝ`. -/
   b : Ω → ℝ
   rate : Rate u L b
+  /-- The s of `Trial`, of type `I → Sector`. -/
   S : I → Sector
+  /-- The `d` parameter of `Trial`, of type `Plane`. -/
   d : Plane
+  /-- The `h` parameter of `Trial`, of type `J → Plane`. -/
   h : J → Plane
+  /-- The `s` parameter of `Trial`, of type `I → J → ℝ`. -/
   s : I → J → ℝ
   hs : ∀ i j, 0 < s i j
+  /-- The `a` parameter of `Trial`, of type `I → J → ℝ`. -/
   a : I → J → ℝ
   ex : ∀ i, Exposed u L b (S i) d h (s i) (a i)
 
 namespace Trial
 
+/-- The sample for the determinant degree bound, given by `(Ω × LocalModel.ι B) × ℝ`. -/
 abbrev Sample (B Ω : Type) := (Ω × LocalModel.ι B) × ℝ
+/-- The rear for the determinant degree bound, given by `Ultrafilter.of atTop`. -/
 abbrev rear : Ultrafilter ℝ := Ultrafilter.of atTop
 
 variable [DecidableEq J] (T : Trial B p Ω I J)
 
 section
 omit [Fintype I]
+/-- The full for the determinant degree bound, given by `tensor (flat B T.u) rear`. -/
 abbrev full : Ultrafilter (Sample B Ω) :=
   tensor (flat B T.u) rear
 
@@ -99,6 +110,7 @@ theorem tendsto_outer :
   filter_upwards [h] with i hi
   exact Eventually.of_forall fun _ => Eventually.of_forall fun _ => hi
 
+/-- The zoom for the determinant degree bound, given by `T.b z.1.1`. -/
 abbrev zoom (z : Sample B Ω) := T.b z.1.1
 
 theorem large : Tendsto T.zoom T.full atTop := T.rate.1.comp T.tendsto_outer
@@ -106,16 +118,23 @@ theorem large : Tendsto T.zoom T.full atTop := T.rate.1.comp T.tendsto_outer
 theorem pos : ∀ᶠ z in T.full, 0 < T.zoom z :=
   T.large.eventually (eventually_gt_atTop 0)
 
+/-- The scores map given by `fun i j => T.s i j / T.b ω`. -/
 abbrev scores (ω : Ω) : I → J → ℝ := fun i j => T.s i j / T.b ω
 
 end
 
+/-- The scene for the determinant degree bound, given by `Rear.scene (T.L z.1.1) z.1.2 T.S T.d
+  T.h z.2`. -/
 abbrev scene (z : Sample B Ω) := Rear.scene (T.L z.1.1) z.1.2 T.S T.d T.h z.2
 
+/-- The underlying data for the determinant degree bound, given by `plain T.L T.b T.s`. -/
 abbrev raw := plain T.L T.b T.s
 
+/-- The cost for the determinant degree bound, given by `multiCost T.u T.L T.S T.d T.h M`. -/
 abbrev cost (M : Legs J I T.L) := multiCost T.u T.L T.S T.d T.h M
 
+/-- The difference for the determinant degree bound, given by `((T.scene z).body (M z.1)).ord -
+  ((T.scene z).body (T.raw z.1)).ord`. -/
 def diff (M : Legs J I T.L) (z : Sample B Ω) :=
   ((T.scene z).body (M z.1)).ord - ((T.scene z).body (T.raw z.1)).ord
 
@@ -133,15 +152,20 @@ theorem diff_outer (M : Legs J I T.L) :
   intro r
   exact sub_sub_sub_cancel_right ..
 
+/-- The report data for the determinant degree bound, with `n`, `D` among its fields. -/
 structure Report (I J : Type) where
+  /-- The `n` index of `Report`, of type `ℕ`. -/
   n : ℕ
   [nz : NeZero n]
+  /-- The index type of `Report`, of type `J → I → ℕ`. -/
   D : J → I → ℕ
 
 attribute [instance] Report.nz
 
 instance : Nonempty (Report I J) := ⟨⟨1,0⟩⟩
 
+/-- The valid condition, expressed by `∀ᶠ z in T.full, (T.scene z).Good (T.scores z.1.1)
+  (1/T.zoom z) (r z).n (r z).D`. -/
 def Valid (r : Sample B Ω → Report I J) : Prop :=
   ∀ᶠ z in T.full, (T.scene z).Good (T.scores z.1.1) (1/T.zoom z) (r z).n (r z).D
 
@@ -157,6 +181,7 @@ theorem valid : ∃ r, T.Valid r := by
 
 variable {T} {r : Sample B Ω → Report I J}
 
+/-- The frac for the determinant degree bound, given by `(r.D j i : ℝ)/r.n/b`. -/
 def Report.frac (r : Report I J) (b : ℝ) (j : J) (i : I) : ℝ :=
   (r.D j i : ℝ)/r.n/b
 
@@ -208,9 +233,13 @@ theorem Valid.scale (hr : T.Valid r) (i : I) (j : J) :
 
 variable (T)
 
+/-- The cut for the determinant degree bound, given by `1 / (T.zoom z)^2`. -/
 abbrev cut (z : Sample B Ω) := 1 / (T.zoom z)^2
+/-- The logp for the determinant degree bound, given by `log ((T.L z.1.1).av p.val)`. -/
 abbrev logp (z : Sample B Ω) := log ((T.L z.1.1).av p.val)
 
+/-- The loss for the determinant degree bound, given by `Scene.loss (r z).n ((r z).D j) (T.cut
+  z) √(T.zoom z) (T.logp z)`. -/
 def loss (r : Sample B Ω → Report I J) (j : J) (z : Sample B Ω) :=
   Scene.loss (r z).n ((r z).D j) (T.cut z) √(T.zoom z) (T.logp z)
 

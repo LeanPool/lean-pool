@@ -22,17 +22,24 @@ open Cone
 
 /-- A tap at a vertical site, without masks or cost adjustments. -/
 structure BareTap (X : Type) where
+  /-- The underlying type of `BareTap`, of type `Type`. -/
   Y : Type
+  /-- The `f` function of `BareTap`, of type `X → Y`. -/
   f : X → Y
+  /-- The `h` parameter of `BareTap`, of type `ℝ`. -/
   h : ℝ
 
+/-- The tap list for the sensor construction, given by `Multiset (BareTap X)`. -/
 abbrev TapList (X : Type) := Multiset (BareTap X)
 
 namespace TapList
 variable {X Y : Type}
 
+/-- The ask of type `TapList X` used in the sensor construction. -/
 def ask (f : X → Y) (h : ℝ) : TapList X := {⟨Y, f, h⟩}
 
+/-- The rescaling for the sensor construction, given by `Multiset.mapAddMonoidHom fun t => { t
+  with h := g * t.h }`. -/
 def scale (g : ℝ) : TapList X →+ TapList X :=
   Multiset.mapAddMonoidHom fun t => { t with h := g * t.h }
 
@@ -62,15 +69,22 @@ condition on `off` ensures that along each sensor we can shift the
 sheets vertically by successive large negative increments.
 -/
 structure Mux (K : Type) [Field K] {X : Type} (A : Env X) (J D : Type) (N : ℕ) where
+  /-- The off of `Mux`, of type `J → ℝ`. -/
   off : J → ℝ
   off_pos : ∀ s, 0 < off s
+  /-- The tap request of `Mux`, of type `J → TapList X`. -/
   tap : J → TapList X
+  /-- The win of `Mux`, of type `D → Win K A`. -/
   win : D → Win K A
+  /-- The base object of `Mux`, of type `D → Band`. -/
   base : D → Band
+  /-- The start of `Mux`, of type `D → ℝ`. -/
   start : D → ℝ
   start_gt : ∀ i, (N:ℝ) < start i
+  /-- The page of `Mux`, of type `D → Fin N → J`. -/
   page : D → Fin N → J
   page_off : ∀ i j, off (page i j) = start i - j.val
+  /-- The top level of `Mux`, of type `D → Fin N → ℝ`. -/
   top : D → Fin N → ℝ
 
 namespace Mux

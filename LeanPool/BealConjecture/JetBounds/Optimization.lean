@@ -20,10 +20,13 @@ open Filter MeasureTheory Spectral Profile
 
 variable {p : Nat.Primes} {D : Band}
 
+/-- The design data for the local jet bounds, with `g`, `h₁`, `h₂` among its fields. -/
 structure Design (b : Budget p) (D : Band) (m : ℕ) (f : Flag) (A U Z H B : ℝ) where
   /-- Hot profile. -/
   g : Strip b
+  /-- The h₁ of `Design`, of type `Strip b`. -/
   h₁ : Strip b
+  /-- The h₂ of `Design`, of type `Strip b`. -/
   h₂ : Strip b
   /-- Extra profile on β. -/
   extra : Strip b

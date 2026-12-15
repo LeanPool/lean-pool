@@ -51,9 +51,13 @@ credit at increment `t` if the X rows of the inverse matrix
 only involve rows tapped to at least that increment.
 -/
 structure Move (s : Input K) (D : ℕ) where
+  /-- The act of `Move`, of type `Act K s.m`. -/
   act : Act K s.m
+  /-- The volume of `Move`, of type `act.Vol (-2 * log D`. -/
   vol : act.Vol (-2 * log D)
+  /-- The mark of `Move`, of type `Bool`. -/
   mark : Bool
+  /-- The `t` parameter of `Move`, of type `ℝ`. -/
   t : ℝ
   unit : IsUnit act.mat
   cover : mark = true → ∀ i j, act.mat⁻¹ (.inl i) j ≠ 0 → t ≤ act.h j
@@ -64,6 +68,8 @@ variable {s : Input K} {D : ℕ}
 variable (a : Move s D) (b : Band)
 
 open Classical in
+/-- The active for the calibration of local costs, given by `if a.mark then {.inl (.inl (s.slot
+  τ))} else ∅`. -/
 def active (τ : Gal(K/ℚ)) : Finset (Letter s.m) :=
   if a.mark then {.inl (.inl (s.slot τ))} else ∅
 

@@ -46,7 +46,7 @@ variable [Algebra R A]
     waeval (R := R) x (X i) = (x i.1).slot i.2 :=
   aeval_X ..
 
-@[simp] theorem waeval_C (x : σ → W p s A) (a : R) :
+theorem waeval_C (x : σ → W p s A) (a : R) :
     waeval x (C a) = algebraMap R A a :=
   aeval_C ..
 
@@ -155,7 +155,7 @@ theorem algHom_ext_wx [Algebra R A] {g h : WP σ s R →ₐ[R] A}
 
 /-! ## Translations -/
 
-@[simp] theorem shift_C (z : σ → W p s R) (a : R) :
+theorem shift_C (z : σ → W p s R) (a : R) :
     shift z (C a) = C a := waeval_C ..
 
 theorem shift_X (z : σ → W p s R) (i : σ × Fin s) :

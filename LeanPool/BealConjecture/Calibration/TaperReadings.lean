@@ -44,6 +44,7 @@ def signal (j : A × Fin q) (τ : Gal(K/ℚ)) (b : Bool) (z : S.P.Assign) : 𝓞
   let i := packet s j.1 τ
   (S.P.stage.M *ᵥ ((S.P.leaf i).sig (z i b))) j.2
 
+/-- The tint win of type `Win K S.P.env` used in the calibration of local costs. -/
 def tintWin (j : A × Fin q) (τ : Gal(K/ℚ)) (b : Bool) : Win K S.P.env :=
   Win.marker (S.P.angle.side b) (fun z => τ⁻¹ • signal S j τ b z)
     ((S.P.typed_proj (packet s j.1 τ) b).post

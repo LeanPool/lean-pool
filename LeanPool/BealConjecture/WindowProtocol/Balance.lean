@@ -47,6 +47,7 @@ variable {A : Env X} {N : ℕ} (P : Mux K A J D N)
 section
 variable [Finite X]
 
+/-- The beta for the window protocol, given by `κ * (α + P.rad σ i j)`. -/
 @[expose] public def beta (κ α : ℝ) (σ : K →+* ℂ) (i : D) (j : Fin (N + 1)) :=
   κ * (α + P.rad σ i j)
 
@@ -73,6 +74,8 @@ private lemma sensor_balance (B : Band) (N : ℕ) (c d : ℝ) {κ : ℝ} (hk : 0
 end
 variable [Fintype D]
 
+/-- The dues for the window protocol, given by `∑ i, P.weight i * (κ * -log (v.abv (P.win
+  i).d))`. -/
 @[expose] public def dues (κ : ℝ) (v : FinPlace K) :=
   ∑ i, P.weight i * (κ * -log (v.abv (P.win i).d))
 
@@ -93,6 +96,8 @@ private lemma dues_eq {V : Finset (FinPlace K)} (hc : P.Covered V) (κ : ℝ) :
 
 variable [Finite X]
 
+/-- The offset for the window protocol, given by `∑ i, P.weight i * ∑ j, prob (P.base i) j *
+  P.beta κ α σ i j`. -/
 @[expose] public def offset (κ α : ℝ) (σ : K →+* ℂ) :=
   ∑ i, P.weight i * ∑ j, prob (P.base i) j * P.beta κ α σ i j
 

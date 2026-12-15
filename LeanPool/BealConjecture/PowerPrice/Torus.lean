@@ -46,6 +46,7 @@ open Gauss
 
 variable {K A X S : Type} {ι : S → Type} [Field K] [Field A]
 
+/-- The rms predicate in the power-price calculation. -/
 @[expose] public def Rig.RMS [∀ s, Fintype (ι s)] [NumberField K] [Fintype X]
     (R : Rig A X ι) (e : K →+* A) (ρ : (K →+* ℂ) → ∀ s, ι s → ℝ) : Prop :=
   ∃ B : (K →+* ℂ) → S → ℝ,

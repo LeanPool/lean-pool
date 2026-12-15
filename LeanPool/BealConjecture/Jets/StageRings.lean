@@ -26,15 +26,19 @@ variable (Z : ScaledModel v κ) (b : Budget v.resPrime)
 
 local notation "p" => v.resPrime.val
 
+/-- The t for the local jet construction, given by `W p n (Red p (Z.R j))`. -/
 abbrev T (n : ℕ) (j : Z.ι) := W p n (Red p (Z.R j))
 
+/-- The underlying type for the local jet construction, given by `Over K (T Z b.n j)`. -/
 abbrev X (j : Z.ι) := Over K (T Z b.n j)
 
+/-- The q for the local jet construction, given by `Red (p^b.n) (Z.R j)`. -/
 abbrev Q (j : Z.ι) := Red (p^b.n) (Z.R j)
 
 lemma t_cast (n : ℕ) (j : Z.ι) : ((p^n : ℕ) : T Z n j) = 0 :=
   W.cast_p_pow Red.cast_self
 
+/-- The literal for the local jet construction, given by `Over.literal (t_cast Z b.n j)`. -/
 def lit (j : Z.ι) : ModO K (p^b.n) →+* X Z b j :=
   Over.literal (t_cast Z b.n j)
 

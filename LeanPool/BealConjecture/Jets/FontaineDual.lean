@@ -137,6 +137,7 @@ lemma exists_dual :
   obtain ⟨g,hg,hgu⟩ := dual_surj f _ surj hk ((map_ne_zero_iff _ hinj).mpr F.param_ne)
   exact ⟨g.comp i, fun x => (hg (i x)).trans (hf x), hgu⟩
 
+/-- The dual for the local jet construction, given by `F.exists_dual.choose`. -/
 def dual := F.exists_dual.choose
 
 @[simp] lemma fst_dual x : fst (F.dual x) = F.θ x := F.exists_dual.choose_spec.1 x
@@ -162,6 +163,8 @@ lemma frac_range {x} (hx : F.Fraction x) (h : ‖fst x‖ ≤ 1) : x ∈ F.dual.
   have hu : IsUnit (F.dual b) := by rwa [isUnit_iff_isUnit_fst, F.fst_dual, isUnit_iff_ne_zero]
   exact ⟨c, hu.mul_left_cancel (by rw [← map_mul, ← he, mul_comm])⟩
 
+/-- The jet for the local jet construction, given by `if ‖x‖ ≤ 1 then F.dual (F.bracket x) else
+  (F.dual (F.bracket x⁻¹))⁻¹`. -/
 def jet (x : ℂ_[p]) : DualNumber ℂ_[p] :=
   if ‖x‖ ≤ 1 then F.dual (F.bracket x) else (F.dual (F.bracket x⁻¹))⁻¹
 
@@ -183,6 +186,7 @@ lemma jet_spec x : fst (F.jet x) = x ∧ F.Fraction (F.jet x) := by
 
 @[simp] lemma fst_jet x : fst (F.jet x) = x := (F.jet_spec x).1
 
+/-- The index type for the local jet construction, given by `snd (F.jet x)`. -/
 def D (x : ℂ_[p]) := snd (F.jet x)
 
 lemma D_of {x} (hx : ‖x‖ ≤ 1) : snd (F.dual (F.bracket x)) = F.D x := by

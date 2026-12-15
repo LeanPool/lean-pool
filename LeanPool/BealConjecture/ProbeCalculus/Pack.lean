@@ -32,6 +32,7 @@ variable [∀ i j, Finite (X i j)] [∀ i j, AddCommGroup (X i j)]
     [∀ i j, Finite (Y i j)] [∀ i j, AddCommGroup (Y i j)]
 variable (P Q : ∀ i, Probe (L i) I (X i))
 
+/-- The packing for the probe model, given by `Internal.Probe.pack u P`. -/
 def pack (P : ∀ i, Probe (L i) I (X i)) :
     Probe (Series.pack u L) I (fun z => X z.1 z.2) :=
   Internal.Probe.pack u P
@@ -118,6 +119,7 @@ namespace Read
 variable [∀ i j, Finite (X i j)] [∀ i j, Nonempty (X i j)]
 variable (R S : ∀ i, Read (L i) (A i))
 
+/-- The packing for the probe model, given by `Internal.Read.pack u R`. -/
 def pack (R : ∀ i, Read (L i) (A i)) :
     Read (Series.pack u L) (fun z => A z.1 z.2) :=
   Internal.Read.pack u R
@@ -125,26 +127,32 @@ def pack (R : ∀ i, Read (L i) (A i)) :
 theorem cost_pack : (pack u R).cost = Asymptotic.pack u v (fun i => (R i).cost) :=
   Internal.Read.cost_pack u R
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_sup : pack u (fun i => R i ⊔ S i) = pack u R ⊔ pack u S :=
   Internal.Read.pack_sup u R S
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_bot : pack u (fun i => (⊥ : Read (L i) (A i))) = ⊥ :=
   Internal.Read.pack_bot u
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_finset_sup {μ : Type*} (s : Finset μ) (R : μ → ∀ i, Read (L i) (A i)) :
     pack u (fun i => s.sup (fun k => R k i)) = s.sup (fun k => pack u (R k)) :=
   Internal.Read.pack_finset_sup u s R
 
+omit [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_tapSeq (a : ι → κ → Plane) (f : ∀ i j, X i j → Y i j) :
     pack u (fun i => (tapSeq (a i) (f i) : Read (L i) (A i))) =
       tapSeq (fun z : ι × κ => a z.1 z.2) (fun z : ι × κ => f z.1 z.2) :=
   Internal.Read.pack_tapSeq u a f
 
+omit [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_tap (a : Plane) (f : ∀ i j, X i j → Y i j) :
     pack u (fun i => (tap a (f i) : Read (L i) (A i))) =
       tap a (fun z : ι × κ => f z.1 z.2) :=
   Internal.Read.pack_tap u a f
 
+omit [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_raise {t : ℝ} (ht : 0 ≤ t) :
     pack u (fun i => (R i).raise t) = (pack u R).raise t :=
   Internal.Read.pack_raise u R ht
@@ -159,6 +167,7 @@ theorem pack_read [∀ i j, Finite (Y i j)] [∀ i j, AddCommGroup (Y i j)]
       (Probe.pack u P).read (fun z => f z.1 z.2) :=
   Internal.Read.pack_read P hf
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_comap [∀ i j, Finite (Y i j)] [∀ i j, Nonempty (Y i j)]
     {f : ∀ i j, Y i j → X i j}
     (hf : ∀ᶠ i in u, ∀ᶠ j in v, (B i j).Local (A i j) (f i j)) :
@@ -168,14 +177,17 @@ theorem pack_comap [∀ i j, Finite (Y i j)] [∀ i j, Nonempty (Y i j)]
 
 variable {R S}
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem ub_pack {d : ι → Asymptotic v}
     (h : ∀ᶠ i in u, (R i).UB (S i) (d i)) :
     (pack u R).UB (pack u S) (Asymptotic.pack u v d) :=
   Internal.Read.ub_pack h
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_mono (h : ∀ᶠ i in u, R i ≤ S i) : pack u R ≤ pack u S :=
   Internal.Read.pack_mono h
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_congr (h : ∀ᶠ i in u, R i = S i) : pack u R = pack u S :=
   Internal.Read.pack_congr h
 

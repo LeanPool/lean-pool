@@ -27,6 +27,7 @@ namespace Red
 variable {R : Type} [CommRing R]
 variable (k : ℕ)
 
+/-- The constructor for the local jet construction, given by `Ideal.Quotient.mk _`. -/
 def mk : R →+* Red k R := Ideal.Quotient.mk _
 
 lemma surj : Function.Surjective (mk k (R := R)) := Ideal.Quotient.mk_surjective

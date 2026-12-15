@@ -199,6 +199,8 @@ private theorem block_mulVec {n : ℕ} (a : Fin n × ΣK → ℤ) (i : Fin n) (�
 
 /-! ### Sharp volume constant -/
 
+/-- The sphere term for the width estimate, given by `OAI.NumberTheory.ABC.logRootDiscriminant
+  K / 2 - log (2 * π * exp 1) / 2`. -/
 @[expose] public def sphereTerm : ℝ :=
   OAI.NumberTheory.ABC.logRootDiscriminant K / 2 - log (2 * π * exp 1) / 2
 

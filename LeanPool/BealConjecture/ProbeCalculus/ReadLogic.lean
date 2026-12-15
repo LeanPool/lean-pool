@@ -27,43 +27,51 @@ variable {Γ : Ctx L D} {Δ : Ctx L H}
 
 /-- A raw demand. -/
 structure ProbeRequest (L : Series u) (X : ι → Type) where
+  /-- The underlying type of `ProbeRequest`, of type `ι → Type`. -/
   Y : ι → Type
   [fin : ∀ i, Finite (Y i)]
   [grp : ∀ i, AddCommGroup (Y i)]
+  /-- The p of `ProbeRequest`, of type `Raw L Y`. -/
   P : Raw L Y
+  /-- The `f` function of `ProbeRequest`, of type `∀ i, X i → Y i`. -/
   f : ∀ i, X i → Y i
 
 attribute [instance] ProbeRequest.fin ProbeRequest.grp
 
 namespace ProbeRequest
 
+/-- A world meets a request when it assigns the input and supplies the transformed probe. -/
 def semantics (A : ∀ i, Env (X i)) (p : ProbeRequest L X)
     (W : World L) (x : W.Val X) : Prop :=
   W.Assigns A x ∧ W.Supplies p.P (fun i w => p.f i (x i w))
 
+/-- Combine two requests by supplying their product probe. -/
 abbrev join (p q : ProbeRequest L X) : ProbeRequest L X :=
   ⟨_, p.P.prod q.P, fun i x => (p.f i x, q.f i x)⟩
 
+/-- The empty request, represented by the trivial tap. -/
 abbrev empty (L : Series u) (X : ι → Type) : ProbeRequest L X :=
   ⟨(fun _ => Unit), Raw.tap 0, fun _ _ => ()⟩
 
 end ProbeRequest
 
-@[no_expose] def Read (L : Series u) {X : ι → Type} (A : ∀ i, Env (X i))
-    [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] : Type 1 :=
+/-- A reading represented by the semantics of a probe request. -/
+@[no_expose] def Read (L : Series u) {X : ι → Type} (A : ∀ i, Env (X i)) : Type 1 :=
   ↥(Set.range (ProbeRequest.semantics (L := L) A))
 
-variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {R S : Read L A} {p q : ProbeRequest L X} {x x' : W.Val X}
 
+/-- A world sees a reading when its assignment satisfies the reading’s semantics. -/
 @[no_expose] def World.Sees (W : World L) (R : Read L A) (x : W.Val X) : Prop :=
   R.1 W x
 
 namespace Read
 
+/-- The reading whose semantics come from the given probe request. -/
 @[no_expose] def mk (A : ∀ i, Env (X i)) (p : ProbeRequest L X) : Read L A :=
   ⟨_,p,rfl⟩
 
+/-- Choose a request whose semantics give this reading. -/
 @[no_expose] def rep (R : Read L A) : ProbeRequest L X :=
   R.2.choose
 

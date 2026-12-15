@@ -26,22 +26,30 @@ variable {X : Type} {A : Env X}
 
 /-! ## Dropping denominators -/
 
+/-- The strip of type `Win K A` used in the window price calculus. -/
 @[simps] def Win.strip (w : Win K A) : Win K A :=
   { w with d := 1, ne := one_ne_zero, tau := 0, nonneg := le_rfl }
 
+/-- The strip of type `Cmd K A → Cmd K A | .tap t => .tap t | .win w D => .win w.strip D` used
+  in the window price calculus. -/
 @[simp] def Cmd.strip : Cmd K A → Cmd K A
   | .tap t => .tap t
   | .win w D => .win w.strip D
 
+/-- The premium contributed by a command at the given place and scale. -/
 @[simp] def Cmd.premium (v : FinPlace K) (κ : ℝ) : Cmd K A → ℝ
   | .tap _ => 0
   | .win w D => w.cut.J.mass * (w.slope v κ * D.width)
 
 namespace Test
 
+/-- The strip for the window price calculus, given by `Multiset.mapAddMonoidHom fun ch =>
+  (ch.1.strip, ch.2)`. -/
 def strip : Test K A →+ Test K A :=
   Multiset.mapAddMonoidHom fun ch => (ch.1.strip, ch.2)
 
+/-- The premium for the window price calculus, given by `Multiset.sumAddMonoidHom.comp
+  (Multiset.mapAddMonoidHom fun ch => ch.1.premium v κ)`. -/
 def premium (v : FinPlace K) (κ : ℝ) : Test K A →+ ℝ :=
   Multiset.sumAddMonoidHom.comp (Multiset.mapAddMonoidHom fun ch => ch.1.premium v κ)
 

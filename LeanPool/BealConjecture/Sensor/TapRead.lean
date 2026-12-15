@@ -27,14 +27,18 @@ variable {ι : Type} {u : Ultrafilter ι} (L : Series u) {X : Type} [Finite X] [
 def read (t : TapList X) : Read L (fun _ => A) :=
   (t.map (fun b => Read.tap (up b.h) (fun _ => b.f))).sup
 
+omit [Nonempty X] in
 @[simp] theorem read_zero : (0 : TapList X).read L A = ⊥ := by simp [read]
 
+omit [Nonempty X] in
 @[simp] theorem read_ask {Y : Type} (f : X → Y) (h : ℝ) :
     (ask f h).read L A = Read.tap (up h) (fun _ => f) := by simp [read, ask]
 
+omit [Nonempty X] in
 @[simp] theorem read_add (s t : TapList X) :
     (s + t).read L A = s.read L A ⊔ t.read L A := by simp [read]
 
+omit [Nonempty X] in
 theorem read_sum {κ : Type*} (s : Finset κ) (f : κ → TapList X) :
     (∑ k ∈ s, f k).read L A = s.sup (fun k => (f k).read L A) := by
   classical

@@ -22,15 +22,22 @@ directions to middle use almost equal shares. A backup slightly enlarged
 middle sector contains the symmetric means strictly.
 -/
 structure Angle where
+  /-- The angular parameter that determines how the sectors are split. -/
   η : ℝ
   pos : 0 < η
   small : η ≤ 1/10
+  /-- The weight attached to the angle. -/
   ω : ℝ
   omega_eq : ω = η^2 / 100
+  /-- The sector before the left and right restrictions. -/
   all : Sector
+  /-- The left-hand sector of the cut. -/
   left : Sector
+  /-- The right-hand sector of the cut. -/
   right : Sector
+  /-- The middle sector of the cut. -/
   mid : Sector
+  /-- The larger sector used in the angle comparison estimates. -/
   wide : Sector
   left_le : left ≤ all
   right_le : right ≤ all

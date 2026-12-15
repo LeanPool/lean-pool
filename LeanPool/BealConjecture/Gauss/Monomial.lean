@@ -33,6 +33,7 @@ def wt (d : ν →₀ ℕ) : (ν → ℝ) →ₗ[ℝ] ℝ where
   change Continuous fun w : ν → ℝ => ∑ j ∈ d.support, (d j : ℝ) * w j
   fun_prop
 
+/-- The mon for the Gauss price model, given by `d.prod fun j n => x j ^ n`. -/
 def mon [CommMonoid A] (d : ν →₀ ℕ) (x : ν → A) : A :=
   d.prod fun j n => x j ^ n
 

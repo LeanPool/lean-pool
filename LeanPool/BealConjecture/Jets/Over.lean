@@ -28,17 +28,27 @@ namespace Over
 
 variable {K A}
 
+/-- The l for the local jet construction, given by `algebraMap A (A ⊗[ℤ] 𝓞 K)`. -/
 def l : A →+* Over K A := algebraMap A (A ⊗[ℤ] 𝓞 K)
+/-- The r for the local jet construction, given by
+  `Algebra.TensorProduct.includeRight.toRingHom`. -/
 def r : 𝓞 K →+* Over K A := Algebra.TensorProduct.includeRight.toRingHom
 
+/-- The ix for the local jet construction, given by `Fin (Module.finrank ℚ K)`. -/
 abbrev Ix (K : Type) [Field K] [NumberField K] := Fin (Module.finrank ℚ K)
 
+/-- The basis for the local jet construction, given by `(Module.finBasis ℤ (𝓞 K)).reindex
+  (finCongr (RingOfIntegers.rank K))`. -/
 def basis (K : Type) [Field K] [NumberField K] : Module.Basis (Ix K) ℤ (𝓞 K) :=
   (Module.finBasis ℤ (𝓞 K)).reindex (finCongr (RingOfIntegers.rank K))
 
+/-- The equivalence for the local jet construction, given by `((basis K).baseChange
+  A).equivFun.toAddEquiv`. -/
 def equiv : Over K A ≃+ (Ix K → A) :=
   ((basis K).baseChange A).equivFun.toAddEquiv
 
+/-- The projection for the local jet construction, given by `(Pi.evalAddMonoidHom (fun _ => A)
+  i).comp equiv.toAddMonoidHom`. -/
 @[expose] def proj (i : Ix K) : Over K A →+ A :=
   (Pi.evalAddMonoidHom (fun _ => A) i).comp equiv.toAddMonoidHom
 
@@ -93,6 +103,8 @@ end
 
 variable {n : ℕ}
 
+/-- The literal for the local jet construction, given by `ModO.lift r (by rw [← map_natCast l,
+  hn, map_zero])`. -/
 def literal (hn : (n : A) = 0) : ModO K n →+* Over K A :=
   ModO.lift r (by rw [← map_natCast l, hn, map_zero])
 

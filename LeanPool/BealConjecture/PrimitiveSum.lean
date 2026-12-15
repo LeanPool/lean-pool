@@ -19,6 +19,7 @@ namespace OAI.NumberTheory.Beal
 
 open Real
 
+/-- A primitive equality of three powers with its base and exponent data. -/
 structure PrimitiveSum (a b c : ℕ) : Prop where
   a_pos : 0 < a
   b_pos : 0 < b
@@ -28,9 +29,11 @@ structure PrimitiveSum (a b c : ℕ) : Prop where
   ac : a.Coprime c
   eqn : a = b+c ∨ b = a+c ∨ c = a+b
 
+/-- The full condition, expressed by `∀ p : ℕ, p.Prime → p ∣ n → k ≤ n.factorization p`. -/
 def Full (k n : ℕ) : Prop :=
   ∀ p : ℕ, p.Prime → p ∣ n → k ≤ n.factorization p
 
+/-- The log ht for the primitive power sum, given by `log (max a (max b c) : ℕ)`. -/
 def logHt (a b c : ℕ) : ℝ := log (max a (max b c) : ℕ)
 
 variable {a b c k m : ℕ}

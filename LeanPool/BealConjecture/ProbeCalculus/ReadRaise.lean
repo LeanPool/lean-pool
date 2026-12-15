@@ -25,6 +25,7 @@ variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
 variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
 variable {Γ : Ctx L D} {Δ : Ctx L H}
 
+/-- The translation of type `ProbeRequest L X` used in the probe model. -/
 abbrev ProbeRequest.shift (p : ProbeRequest L X) (s : ι → Plane) : ProbeRequest L X :=
   ⟨_, p.P.shift s, p.f⟩
 
@@ -40,6 +41,7 @@ open Read
 
 variable {x : W.Val X}
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem sees_tap_sup_shift {t : ℝ} (ht : 0 ≤ t) (p : ProbeRequest L X) :
     W.Sees (tap (up t) (fun _ => id) ⊔ Read.mk A (p.shift (fun _ => up t))) x ↔
       (W.shift (-up t)).Sees (Read.mk A p) x := by
@@ -54,6 +56,7 @@ theorem sees_tap_sup_shift {t : ℝ} (ht : 0 ≤ t) (p : ProbeRequest L X) :
   rw [← supplies_shift (W := W.shiftSeq _) (s := s),
     shiftSeq_shiftSeq, neg_add_cancel, shiftSeq_zero]
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem sees_raise {t : ℝ} (ht : 0 ≤ t) :
     W.Sees (R.raise t) x ↔ (W.shift (-up t)).Sees R x := by
   rw [raise, sees_tap_sup_shift ht, mk_rep]
@@ -63,6 +66,7 @@ end World
 namespace Read
 open Ctx World
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem raise_mk {t : ℝ} (ht : 0 ≤ t) (p : ProbeRequest L X) :
     (mk A p).raise t = tap (up t) (fun _ => id) ⊔ mk A (p.shift (fun _ => up t)) :=
   ext fun _ _ _ => (sees_raise ht).trans (sees_tap_sup_shift ht p).symm

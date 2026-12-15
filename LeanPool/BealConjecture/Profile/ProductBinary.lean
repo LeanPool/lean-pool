@@ -23,7 +23,9 @@ variable {L : LocalModel B p} {I J : Sector} {S : Shape}
 variable {T V : Shape} {D : Cut} {W : World L.series}
 variable {a b u v t : ℝ} {f g h : ℝ → ℝ} {s : Set ℝ}
 
+/-- The rescaling map given by `fun i w => sc L S c i (x i w)`. -/
 abbrev scale (c : B) (x : Val W S) : Val W S := fun i w => sc L S c i (x i w)
+/-- The product map given by `fun i w => β.f (x i w) (y i w)`. -/
 abbrev product (β : Shape.Bilin S T V) (x : Val W S) (y : Val W T) : Val W V :=
   fun i w => β.f (x i w) (y i w)
 

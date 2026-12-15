@@ -24,6 +24,8 @@ namespace FinPlace
 
 variable {K : Type*} [Field K] [NumberField K] (v : FinPlace K)
 
+/-- The embedding for the change-of-base and affine solution constructions, given by
+  `PPlace.embedding ⟨v, rfl⟩`. -/
 def embedding : K →+* PadicAlgCl v.resPrime.val :=
   PPlace.embedding ⟨v, rfl⟩
 

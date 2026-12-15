@@ -191,6 +191,7 @@ theorem ker_dvd (hd : a ∣ b) (P : BProbe L I X) : C.ker a P ≤ C.ker b P :=
 
 /-! ## Loss -/
 
+/-- The loss for the local jet bounds, given by `P.cap - (C.star a P).cap`. -/
 def loss (a : R) (P : BProbe L I X) : ℝ :=
   P.cap - (C.star a P).cap
 

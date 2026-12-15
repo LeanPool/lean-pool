@@ -38,7 +38,7 @@ class Costs : Prop where
     (hb : ∀ i, (b i).Sep) :
     (∑ i, (b i).comap (fun x : ∀ i, X i => x i)).ord = ∑ i, (b i).ord
 
-  ord_equiv {L : PriceModel} {X Y : Type} [Finite X] [Finite Y]
+  ord_equiv {L : PriceModel} {X Y : Type} [Finite X]
     (b : Body L Y) (e : X ≃ Y) : (b.comap e).ord = b.ord
 
   ord_mono {L : PriceModel} {X : Type} [Finite X] [Nonempty X]

@@ -22,6 +22,7 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {I J : Sector} {S : Shape}
 variable {T : Shape} {a d : ℝ} {f : ℝ → ℝ}
 
+/-- The re for the profile estimates, given by `f (d * r)`. -/
 def re (d : ℝ) (f : ℝ → ℝ) (r : ℝ) := f (d * r)
 
 lemma re_line (a b s d : ℝ) :

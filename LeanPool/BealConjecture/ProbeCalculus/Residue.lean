@@ -24,9 +24,12 @@ variable {K : Type} [Field K] [NumberField K] {N : ℕ} [NeZero N]
 local notation "Res" I:arg => Probe L I (fun _ => ModO K N)
 local notation "OVal" W:arg => World.Val W (fun _ => 𝓞 K)
 
+/-- The has residue condition, expressed by `W.Has P (fun i w => modO N (x i w))`. -/
 @[expose] def World.HasResidue (W : World L) (P : Res I) (x : OVal W) : Prop :=
   W.Has P (fun i w => modO N (x i w))
 
+/-- The scalar stable condition, expressed by `∀ c : ModO K N, P.pull 0 (fun _ => .mulLeft c) ≤
+  P`. -/
 @[expose] def Probe.ScalarStable (P : Res I) : Prop :=
   ∀ c : ModO K N, P.pull 0 (fun _ => .mulLeft c) ≤ P
 

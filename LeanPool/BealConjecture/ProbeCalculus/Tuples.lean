@@ -38,6 +38,7 @@ theorem World.sees_right {S : Read L B} :
       W.Assigns (fun i => (A i).prod (B i)) z ∧ W.Sees S (fun i w => (z i w).2) :=
   sees_comap (.of_forall fun _ => Env.local_snd)
 
+/-- The product for the probe model, given by `R.left B ⊔ S.right A`. -/
 @[expose] def Read.prod (R : Read L A) (S : Read L B) :
     Read L (fun i => (A i).prod (B i)) :=
   R.left B ⊔ S.right A
@@ -78,6 +79,8 @@ variable {κ : Type} [Fintype κ] {X : κ → ι → Type}
 variable [∀ j i, Finite (X j i)] [∀ j i, Nonempty (X j i)]
 variable {A : ∀ j i, Env (X j i)}
 
+/-- The indexed product for the probe model, given by `Finset.univ.sup (fun j => (R j).comap
+  (fun _ x => x j))`. -/
 @[expose] def Read.pi (R : ∀ j, Read L (A j)) :
     Read L (fun i => Env.pi (fun j => A j i)) :=
   Finset.univ.sup (fun j => (R j).comap (fun _ x => x j))

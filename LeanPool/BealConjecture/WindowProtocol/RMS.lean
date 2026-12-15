@@ -27,6 +27,8 @@ open scoped Classical in
   log (prob (P.base i) j)/2 - (P.win i).rms - log ‖σ (P.win i).d‖
 
 open scoped Classical in
+/-- The radius for the window protocol, given by `P.rad σ i t.1 + if t.2.isSome then 0 else
+  (P.win i).tau`. -/
 @[expose] public def radius (σ : K →+* ℂ) (i : D) (t : P.Term i) : ℝ :=
   P.rad σ i t.1 + if t.2.isSome then 0 else (P.win i).tau
 

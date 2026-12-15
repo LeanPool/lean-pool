@@ -32,6 +32,8 @@ variable (T : Frame L P b) (I : Sector)
 
 namespace Frame
 
+/-- The envelope for the local jet bounds, given by `T.C.star c.a (T.joint I 2 Finset.univ (fun
+  σ => (m,σ)) g)`. -/
 def envelope (g : Strip b) : BProbe L I T.X :=
   T.C.star c.a (T.joint I 2 Finset.univ (fun σ => (m,σ)) g)
 

@@ -25,6 +25,7 @@ abbrev OC (p : Nat.Primes) := OAI.NumberTheory.Transcendence.Arith.Local.integer
 
 variable {p : Nat.Primes} {K : Type} [Field K] [NumberField K]
 
+/-- The lifts data for the local jet construction, with `hp`, `o` among its fields. -/
 structure Prism.Lifts (P : Prism p K) : Prop where
   lift (m : ℕ) {A B : Type} [CommRing A] [CommRing B]
     (hp : (p.val : B) = 0) (c : OC p →+* B)
@@ -39,6 +40,7 @@ structure Prism.Lifts (P : Prism p K) : Prop where
     (ht : ∀ x, P.isTeich x → f x = g x) :
     f = g
 
+/-- The prisms condition, expressed by `∀ p : Nat.Primes, ∃ P : Prism p K, P.Lifts`. -/
 def Prisms (K : Type) [Field K] [NumberField K] : Prop :=
   ∀ p : Nat.Primes, ∃ P : Prism p K, P.Lifts
 

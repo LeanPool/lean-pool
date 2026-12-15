@@ -101,6 +101,7 @@ def flagRate (F : Flag) (D : Band) (i : Fin 2) : ℝ :=
   if i = 0 then D.lo * (F.w / 2) else -D.hi * (F.w / 2)
 
 open scoped Classical in
+/-- The flag box of type `Box K` used in neutral substitution. -/
 def flagBox (F : Flag) (D : Band) : Box K :=
   ⟨fun i j => (F.mat i j : K), flagRate F D⟩
 
@@ -239,6 +240,8 @@ lemma Admits.restrict {d : ℝ} {D' : Band} {x : Row K} (h : Admits s φ S d D x
     loose := (h.fin v).loose }
 
 open scoped Classical in
+/-- The den rate for neutral substitution, given by `primePart (denominators s.band D) (fun p
+  => 2 * log p.val)`. -/
 def denRate : Place K → ℝ :=
   primePart (denominators s.band D) (fun p => 2 * log p.val)
 
@@ -264,9 +267,13 @@ lemma Local.bound {v : FinPlace K} {x : Row K} (h : Local s φ S D v x) (hv : v 
     exact h.integral hv ‹_› _
 
 open scoped Classical in
+/-- The flag total for neutral substitution, given by `∑ v ∈ S, v.place.weight * ((s.flag v).w
+  / 2)`. -/
 def flagTotal : ℝ := ∑ v ∈ S, v.place.weight * ((s.flag v).w / 2)
 
 open scoped Classical in
+/-- The flag part for neutral substitution, given by `finitePart S (fun v => (s.flag v).w /
+  2)`. -/
 def flagPart : Place K → ℝ := finitePart S (fun v => (s.flag v).w / 2)
 
 open scoped Classical in

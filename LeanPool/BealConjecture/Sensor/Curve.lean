@@ -26,9 +26,13 @@ namespace OAI.NumberTheory.Beal.Sensor
 
 /-- Noise parameters per piece. -/
 structure Curve (N : ℕ) where
+  /-- The `H` parameter of `Curve`, of type `ℝ`. -/
   H : ℝ
+  /-- The q of `Curve`, of type `ℝ`. -/
   Q : ℝ
+  /-- The level of `Curve`, of type `Fin (N+1) → ℝ`. -/
   level : Fin (N+1) → ℝ
+  /-- The slope of `Curve`, of type `Fin (N+1) → ℝ`. -/
   slope : Fin (N+1) → ℝ
 
 namespace Curve
@@ -51,6 +55,7 @@ def cap (r : ℝ) : ℝ := min (c.full r) (c.lid r)
 /-- Residual profile (part above the cap). -/
 def resid (r : ℝ) : ℝ := c.full r - c.cap r
 
+/-- The valid data for the sensor construction, with `Q` among its fields. -/
 structure Valid : Prop where
   Q : 0 < c.Q
   level (j : Fin (N+1)) : 0 ≤ c.level j

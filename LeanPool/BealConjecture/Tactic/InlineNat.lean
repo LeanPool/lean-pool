@@ -107,7 +107,7 @@ open Elab Tactic in
 /-- Close an equality goal directly with reflexivity, leaving the conversion
 to the kernel. Useful when its definitional equality algorithm does well but
 the elaborator's doesn't. On conversion failure this gives a kernel error. -/
-elab "inline_nat_rfl" : tactic => withMainContext do
+elab (name := evalInlineNatRfl) "inline_nat_rfl" : tactic => withMainContext do
   let some (_, lhs, _) := (← getMainTarget).eq? | throwError "expected equality"
   (← getMainGoal).assign (← Meta.mkEqRefl lhs)
   replaceMainGoal []

@@ -28,9 +28,13 @@ namespace OAI.NumberTheory.Beal.Mordell.Check
 
 /-! ## Conditions -/
 
+/-- The eq for the Mordell finite exclusion, given by `x ^^^ y`. -/
 def eq (x y : ℕ) := x ^^^ y
+/-- The le for the Mordell finite exclusion, given by `x - y`. -/
 def le (x y : ℕ) := x - y
+/-- The lt for the Mordell finite exclusion, given by `x + 1 - y`. -/
 def lt (x y : ℕ) := x + 1 - y
+/-- The negation for the Mordell finite exclusion, given by `1 - x`. -/
 def neg (x : ℕ) := 1 - x
 
 @[simp] theorem eq_ok (x y : ℕ) : eq x y = 0 ↔ x = y := by
@@ -48,15 +52,21 @@ variable {α : Type}
 is a free variable. We will eventually apply to the actual recursor;
 the abstraction helps with definitional equality. -/
 
+/-- The recursor for the Mordell finite exclusion, given by `∀ {motive : ℕ → Type}, motive 0 →
+  (∀ n, motive n → motive (n+1)) → ∀ n, motive n`. -/
 abbrev Recursor : Type 1 :=
   ∀ {motive : ℕ → Type}, motive 0 → (∀ n, motive n → motive (n+1)) → ∀ n, motive n
 
+/-- The folds data for the Mordell finite exclusion, with `natRec` among its fields. -/
 structure Folds where
+  /-- The nat rec of `Folds`, of type `Recursor`. -/
   natRec : Recursor
 
 /-- The recursor used when the checker evaluates a certificate. -/
 def standardFolds : Folds := ⟨@Nat.rec⟩
 
+/-- The branch for the Mordell finite exclusion, given by `standardFolds) : α := folds.natRec
+  (motive := fun _ => α) yes (fun _ _ => no) c`. -/
 def branch (c : ℕ) (yes no : α) (folds : Folds := standardFolds) : α :=
   folds.natRec (motive := fun _ => α) yes (fun _ _ => no) c
 
@@ -66,14 +76,19 @@ theorem branch_eq (c : ℕ) (yes no : α) :
 
 /-! ## Signed differences -/
 
+/-- The checker representation of a signed integer. -/
 structure Z where
+  /-- The plus of `Z`, of type `ℕ`. -/
   plus : ℕ
+  /-- The minus of `Z`, of type `ℕ`. -/
   minus : ℕ
 
 namespace Z
 
+/-- The value for the Mordell finite exclusion, given by `x.plus - (x.minus : ℤ)`. -/
 def val (x : Z) : ℤ := x.plus - (x.minus : ℤ)
 
+/-- The nat of type `Z` used in the Mordell finite exclusion. -/
 def nat (n : ℕ) : Z := ⟨n, 0⟩
 
 instance : Zero Z := ⟨nat 0⟩
@@ -84,20 +99,29 @@ instance : Sub Z := ⟨fun x y => x + -y⟩
 instance : Mul Z :=
   ⟨fun x y => ⟨x.plus * y.plus + x.minus * y.minus, x.plus * y.minus + x.minus * y.plus⟩⟩
 
+/-- The rescaling of type `Z` used in the Mordell finite exclusion. -/
 def scale (n : ℕ) (x : Z) : Z :=
   ⟨n * x.plus, n * x.minus⟩
 
+/-- The to nat for the Mordell finite exclusion, given by `x.plus - x.minus`. -/
 def toNat (x : Z) := x.plus - x.minus
+/-- The abs for the Mordell finite exclusion, given by `x.toNat + (-x).toNat`. -/
 def abs (x : Z) := x.toNat + (-x).toNat
+/-- The sq for the Mordell finite exclusion, given by `x.abs ^ 2`. -/
 def sq (x : Z) : ℕ := x.abs ^ 2
 
+/-- The half of type `Z` used in the Mordell finite exclusion. -/
 def half (x : Z) : Z :=
   ⟨x.plus / 2, x.minus / 2⟩
 
+/-- The even for the Mordell finite exclusion, given by `(x.plus + x.minus) % 2`. -/
 def even (x : Z) := (x.plus + x.minus) % 2
 
+/-- The zero value for the Mordell finite exclusion, given by `eq x.plus x.minus`. -/
 def zero (x : Z) := eq x.plus x.minus
+/-- The negative for the Mordell finite exclusion, given by `lt x.plus x.minus`. -/
 def negative (x : Z) := lt x.plus x.minus
+/-- The le for the Mordell finite exclusion, given by `(x - y).toNat`. -/
 def le (x y : Z) := (x - y).toNat
 
 variable (x y : Z) (n : ℕ)
@@ -156,10 +180,16 @@ end Z
 means failure. -/
 abbrev Test := ℕ → ℕ
 
+/-- The reject map given by `fun _ => 0`. -/
 def reject : Test := fun _ => 0
+/-- The done map given by `fun tape => tape`. -/
 def done : Test := fun tape => tape
+/-- The need for the Mordell finite exclusion, given by `standardFolds) : Test := branch c k
+  reject folds`. -/
 def need (c : ℕ) (k : Test) (folds : Folds := standardFolds) : Test :=
   branch c k reject folds
+/-- The if needed for the Mordell finite exclusion, given by `standardFolds) : Test := branch c
+  k done folds`. -/
 def ifNeeded (c : ℕ) (k : Test) (folds : Folds := standardFolds) : Test :=
   branch c k done folds
 
@@ -167,12 +197,15 @@ def ifNeeded (c : ℕ) (k : Test) (folds : Folds := standardFolds) : Test :=
 def both (f g : Test) (folds : Folds := standardFolds) : Test := fun tape =>
   folds.natRec (motive := fun _ => ℕ) 0 (fun i _ => g (i + 1)) (f tape)
 
+/-- The field map given by `fun tape => k (tape % 2 ^ bits) (tape >>> bits)`. -/
 def field (bits : ℕ) (k : ℕ → Test) : Test := fun tape =>
   k (tape % 2 ^ bits) (tape >>> bits)
 
+/-- Run a test for each index represented by the witness tape. -/
 def loop (body : ℕ → Test) (n : ℕ) (folds : Folds := standardFolds) : Test :=
   folds.natRec (motive := fun _ => Test) done (fun i rest => both (body i) rest folds) n
 
+/-- The pass condition, expressed by `∃ tape, f tape ≠ 0`. -/
 def Pass (f : Test) : Prop := ∃ tape, f tape ≠ 0
 
 variable {c : ℕ} {f g : Test}

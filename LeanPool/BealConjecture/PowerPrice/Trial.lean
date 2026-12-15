@@ -20,6 +20,7 @@ open Cone Gauss OAI.NumberTheory.ExtendedRiemannHypothesis
 
 variable {S : Type} {ι : S → Type} {A X B : Type} [Field A] [Field B]
 
+/-- The var for the power-price calculation, given by `Sigma ι ⊕ S × Fin (Nat.card X)`. -/
 abbrev Var (X : Type) (ι : S → Type) :=
   Sigma ι ⊕ S × Fin (Nat.card X)
 
@@ -43,6 +44,7 @@ lemma smul_extend (w : ∀ s, ι s → ℝ) (g : ℝ) :
 
 variable [Fintype S] [∀ s, Fintype (ι s)]
 
+/-- The vars for the power-price calculation, given by `sig (a.x (extend X w 0))`. -/
 def vars (X : Type) (a : Arena A B) (w : ∀ s, ι s → ℝ) :=
   sig (a.x (extend X w 0))
 
@@ -55,6 +57,7 @@ namespace Rig
 
 variable (R : Rig A X ι) [Finite X] [Nonempty X]
 
+/-- The trial of type `Trial A (Var X ι) X where env` used in the power-price calculation. -/
 def trial : Trial A (Var X ι) X where
   env := R.env
   tap := R.tap

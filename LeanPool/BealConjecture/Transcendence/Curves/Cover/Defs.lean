@@ -30,7 +30,9 @@ namespace OAI.NumberTheory.Transcendence.Curves
 
 open Polynomial
 
+/-- A line in the relative curve construction. -/
 structure Line (k : Type) [Field k] where
+  /-- The `d` parameter of `Line`, of type `k[X]`. -/
   d : k[X]
   ne : d ≠ 0
 
@@ -66,6 +68,8 @@ instance : IsPrincipalIdealRing L.R := by
   rw [← IsLocalization.map_under (Submonoid.powers L.d) L.R I]
   infer_instance
 
+/-- The parameter for the change-of-base and affine solution constructions, given by
+  `algebraMap k[X] L.R X`. -/
 def t : L.R := algebraMap k[X] L.R X
 
 variable {M : Type*} [CommRing M] (ι : k →+* M)
@@ -108,6 +112,8 @@ theorem eval_isUnit (p : Sol ι L.R) : IsUnit (L.d.eval₂ ι (p L.t)) := by
   rw [← L.sol_poly]
   exact L.d_unit.map p
 
+/-- The poles for the change-of-base and affine solution constructions, given by `(L.d.map
+  ι).roots.toFinset`. -/
 def poles (ι : k →+* ℂ) : Finset ℂ :=
   (L.d.map ι).roots.toFinset
 
@@ -127,6 +133,7 @@ end Line
 /-- Finite étale cover (given by its affine coordinate ring) of a punctured line.
 We keep the k[X]- and k-actions explicit, for convenience when restricting scalars. -/
 structure Cover (L : Line k) where
+  /-- The carrier of `Cover`, of type `Type`. -/
   carrier : Type
   [ring : CommRing carrier]
   [alg : Algebra L.R carrier]
@@ -153,10 +160,16 @@ instance : IsScalarTower k k[X] A :=
 
 instance : Module.Free L.R A := by infer_instance
 
+/-- The deg for the change-of-base and affine solution constructions, given by `Module.finrank
+  L.R A`. -/
 def deg : ℕ := Module.finrank L.R A
 
+/-- The basis for the change-of-base and affine solution constructions, given by
+  `Module.finBasis _ _`. -/
 def basis : Module.Basis (Fin A.deg) L.R A := Module.finBasis _ _
 
+/-- The parameter for the change-of-base and affine solution constructions, given by
+  `algebraMap L.R A L.t`. -/
 def t : A := algebraMap L.R A L.t
 
 theorem t_eq : A.t = algebraMap k[X] A X :=
@@ -164,12 +177,17 @@ theorem t_eq : A.t = algebraMap k[X] A X :=
 
 variable {M : Type*} [CommRing M]
 
+/-- The pt for the change-of-base and affine solution constructions, given by `Sol ι A`. -/
 abbrev Pt (ι : k →+* M) := Sol ι A
 
+/-- The parameter for the change-of-base and affine solution constructions, given by `p A.t`. -/
 def z {ι : k →+* M} (p : A.Pt ι) : M := p A.t
 
+/-- The points of the cover above a fixed base coordinate. -/
 abbrev Fiber (ι : k →+* M) (z₀ : M) := {p : A.Pt ι // A.z p = z₀}
 
+/-- The res for the change-of-base and affine solution constructions, given by `p.comp
+  (IsScalarTower.toAlgHom k L.R A)`. -/
 def res {ι : k →+* M} (p : A.Pt ι) : Sol ι L.R :=
   p.comp (IsScalarTower.toAlgHom k L.R A)
 
@@ -201,6 +219,8 @@ def pull (f : A →ₐ[L.R] B) {ι : k →+* M} (p : B.Pt ι) : A.Pt ι :=
 /-- Identity cover. -/
 def unit (L : Line k) : Cover L where carrier := L.R
 
+/-- The unit pt for the change-of-base and affine solution constructions, given by `L.eval ι z
+  hz`. -/
 def unitPt {ι : k →+* M} (z : M) (hz : IsUnit (L.d.eval₂ ι z)) : (unit L).Pt ι :=
   L.eval ι z hz
 
@@ -217,6 +237,8 @@ def ofRing (L : Line k) (A : Type) [CommRing A] [Algebra L.R A]
 
 variable (A) {ι : k →+* M}
 
+/-- The fiber equiv of type `A.Fiber ι z ≃ Sol (L.eval ι z hz).toRingHom A where toFun p` used
+  in the change-of-base and affine solution constructions. -/
 def fiberEquiv (z : M) (hz : IsUnit (L.d.eval₂ ι z)) :
     A.Fiber ι z ≃ Sol (L.eval ι z hz).toRingHom A where
   toFun p := ⟨p.val.toRingHom, fun r => by

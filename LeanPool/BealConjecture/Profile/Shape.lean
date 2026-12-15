@@ -19,14 +19,20 @@ namespace OAI.NumberTheory.Beal.Profile
 /-- A positively graded additive group functor whose elements have
 unrestricted coordinates over every ring. -/
 structure Shape where
+  /-- The underlying type of `Shape`, of type `Type → Type`. -/
   X : Type → Type
   [group (R : Type) [CommRing R] : AddCommGroup (X R)]
+  /-- The index type of `Shape`, of type `Type`. -/
   D : Type
   [finite : Finite D]
+  /-- The weight parameter of `Shape`, of type `D → ℕ`. -/
   w : D → ℕ
   pos : ∀ d, 0 < w d
+  /-- The coord of `Shape`, of type `Type} [CommRing R] : X R ≃ (D → R`. -/
   coord {R : Type} [CommRing R] : X R ≃ (D → R)
+  /-- The map of `Shape`, of type `Type} [CommRing R] [CommRing A] : (R →+* A) → (X R →+ X A`. -/
   map {R A : Type} [CommRing R] [CommRing A] : (R →+* A) → (X R →+ X A)
+  /-- The rescaling of `Shape`, of type `Type} [CommRing R] : R → (X R →+ X R`. -/
   scale {R : Type} [CommRing R] : R → (X R →+ X R)
   coord_map {R A : Type} [CommRing R] [CommRing A]
     (f : R →+* A) (x : X R) (d : D) : coord (map f x) d = f (coord x d)
@@ -65,6 +71,7 @@ lemma map_scale (f : R →+* A) (a : R) (x : S.X R) :
     S.map f (S.scale a x) = S.scale (f a) (S.map f x) :=
   S.ext (by simp)
 
+/-- The identity of type `Shape where X R` used in the profile estimates. -/
 abbrev id : Shape where
   X R := R
   group := by intros; infer_instance
@@ -79,6 +86,7 @@ abbrev id : Shape where
 
 /-- A homogeneous additive map of weighted degree `n/m`. -/
 structure Unary (m n : ℕ) (S T : Shape) where
+  /-- The `f` function of `Unary`, of type `Type} [CommRing R] : S.X R →+ T.X R`. -/
   f {R : Type} [CommRing R] : S.X R →+ T.X R
   map_f {R A : Type} [CommRing R] [CommRing A] (φ : R →+* A) (x : S.X R) :
     T.map φ (f x) = f (S.map φ x)
@@ -87,6 +95,7 @@ structure Unary (m n : ℕ) (S T : Shape) where
 
 /-- A bilinear map of weighted degree one in each variable. -/
 structure Bilin (S T U : Shape) where
+  /-- The `f` function of `Bilin`, of type `Type} [CommRing R] : S.X R →+ T.X R →+ U.X R`. -/
   f {R : Type} [CommRing R] : S.X R →+ T.X R →+ U.X R
   map_f {R A : Type} [CommRing R] [CommRing A] (φ : R →+* A) (x : S.X R) (y : T.X R) :
     U.map φ (f x y) = f (S.map φ x) (T.map φ y)
@@ -95,6 +104,7 @@ structure Bilin (S T U : Shape) where
   scale_r {R : Type} [CommRing R] (c : R) (x : S.X R) (y : T.X R) :
     f x (T.scale c y) = U.scale c (f x y)
 
+/-- The multiplication of type `Bilin id id id where f` used in the profile estimates. -/
 abbrev mul : Bilin id id id where
   f := AddMonoidHom.mul
   map_f φ := map_mul φ

@@ -26,22 +26,32 @@ explicit polar and transformation formulas.
 namespace OAI.NumberTheory.Beal.Edwards
 noncomputable section
 
+/-- Coordinates of a point used in the Edwards exclusion. -/
 @[ext] structure Point where
+  /-- The `u` parameter of `Point`, of type `ℝ`. -/
   u : ℝ
+  /-- The v of `Point`, of type `ℝ`. -/
   v : ℝ
 
+/-- The addition of type `Point` used in the Edwards signature exclusion. -/
 def add (P Q : Point) : Point := ⟨P.u + Q.u, P.v + Q.v⟩
+/-- The dil of type `Point` used in the Edwards signature exclusion. -/
 def dil (a : ℝ) (P : Point) : Point := ⟨a * P.u, a * P.v⟩
+/-- The determinant for the Edwards signature exclusion, given by `P.u * Q.v - P.v * Q.u`. -/
 def det (P Q : Point) : ℝ := P.u * Q.v - P.v * Q.u
 
+/-- The z for the Edwards signature exclusion, given by `let u := P.u; let v := P.v; -1728 *
+  (u^11 * v + 11*u^6*v^6 - u*v^11)`. -/
 def Z (P : Point) : ℝ :=
   let u := P.u; let v := P.v;
   -1728 * (u^11 * v + 11*u^6*v^6 - u*v^11)
 
+/-- The underlying type of type `ℝ` used in the Edwards signature exclusion. -/
 def Y (P : Point) : ℝ :=
   let u := P.u; let v := P.v;
   -20736 * (u^20 - 228*u^15*v^5 + 494*u^10*v^10 + 228*u^5*v^15 + v^20)
 
+/-- The underlying type of type `ℝ` used in the Edwards signature exclusion. -/
 def X (P : Point) : ℝ :=
   let u := P.u; let v := P.v;
   2985984 * (-u^30 - 522*u^25*v^5 + 10005*u^20*v^10 + 10005*u^10*v^20 +
@@ -111,6 +121,7 @@ def polarCoeff6 (P Q : Point) : ℝ :=
     * b^2 * u^2 * v^4 + 400 * a^3 * b^3 * u^3 * v^3 + 225 * a^2 * b^4 * u^4 * v^2 + 36 * a * b^5 *
     u^5 * v - 42 * a * b^5 * v^6 + b^6 * u^6 - 42 * b^6 * u * v^5)
 
+/-- The polar of type `Form ℝ` used in the Edwards signature exclusion. -/
 def polar (P Q : Point) : Form ℝ :=
   ⟨Z P, polarCoeff1 P Q, polarCoeff2 P Q, polarCoeff3 P Q, polarCoeff4 P Q, polarCoeff5 P Q,
    polarCoeff6 P Q,

@@ -27,6 +27,7 @@ open scoped Classical in
 local notation "ν" => V.valuation
 
 open scoped Classical in
+/-- The size for the Klein finite exclusion, given by `max (ν x.x) (max (ν x.y) (ν x.z))`. -/
 @[expose] def size (x : Vec ℝ) := max (ν x.x) (max (ν x.y) (ν x.z))
 
 open scoped Classical in

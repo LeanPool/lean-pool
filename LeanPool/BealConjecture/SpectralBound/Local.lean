@@ -37,11 +37,14 @@ open Matrix
 variable {κ : ℝ} {L : ScaledModel v κ} {W : World L.series}
 
 open scoped Classical in
+/-- The tapped condition, expressed by `∀ i, W.HasTapMod c d m (fun n w => x n w i)`. -/
 def Tapped (W : World L.series) (c : Cut) (d : ℝ) (m : ℕ) {J : Type}
     (x : W.Val (fun _ => J → 𝓞 K)) : Prop :=
   ∀ i, W.HasTapMod c d m (fun n w => x n w i)
 
 open scoped Classical in
+/-- The flagged condition, expressed by `∀ i, W.HasTapMod c (d + flagH s z.U z.t v i) 0 (fun n
+  w => (cipherFlag s v *ᵥ x n w) i)`. -/
 def Flagged (W : World L.series) (z : Scene s) (c : Cut) (d : ℝ)
     (x : W.Val (fun _ => Coord s.m → 𝓞 K)) : Prop :=
   ∀ i, W.HasTapMod c (d + flagH s z.U z.t v i) 0

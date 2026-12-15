@@ -30,6 +30,7 @@ variable {b : Budget v.resPrime}
 def hot (s : Input K) (v : FinPlace K) (τ : Gal(K/ℚ)) : 𝓞 K :=
   (s.flag v).pivot (s.L (s.slot τ))
 
+/-- The cold for the local jet bounds, given by `(s.flag v).cross (s.L (s.slot τ))`. -/
 def cold (s : Input K) (v : FinPlace K) (τ : Gal(K/ℚ)) : 𝓞 K :=
   (s.flag v).cross (s.L (s.slot τ))
 
@@ -37,10 +38,13 @@ def cold (s : Input K) (v : FinPlace K) (τ : Gal(K/ℚ)) : 𝓞 K :=
 def branch (v : FinPlace K) (m : ℕ) (τ : Gal(K/ℚ)) : Slot v.resPrime K :=
   (m, emb v τ)
 
+/-- The at least condition, expressed by `P.isTeich x ∧ (x ≠ 0 → ∀ i, c ≤ P.w i x)`. -/
 def Prism.AtLeast {p : Nat.Primes} (P : Prism p K) (x : P.R) (c : ℝ) : Prop :=
   P.isTeich x ∧ (x ≠ 0 → ∀ i, c ≤ P.w i x)
 
+/-- The clearing data for the local jet bounds, with `Z`, `nonneg`, `shift` among its fields. -/
 structure Clearing (s : Input K) (v : FinPlace K) (P : Prism v.resPrime K) (m : ℕ) where
+  /-- The z of `Clearing`, of type `ℝ`. -/
   Z : ℝ
   nonneg : 0 ≤ Z
   shift : 0 ≤ Z + (s.flag v).d
@@ -55,6 +59,7 @@ structure Clearing (s : Input K) (v : FinPlace K) (P : Prism v.resPrime K) (m : 
   w i : P.w i z = Z / factor v.resPrime m
   /-- Cleared slope jet t₀+ξ t₁. -/
   t₀ : P.R
+  /-- The t₁ of `Clearing`, of type `P.R`. -/
   t₁ : P.R
   value : P.AtLeast t₀ ((Z + (s.flag v).c) / factor v.resPrime m)
   deriv : P.AtLeast t₁ ((Z + (s.flag v).d) / factor v.resPrime m)

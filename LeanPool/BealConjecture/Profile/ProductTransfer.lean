@@ -24,6 +24,7 @@ variable {a b h k s t : ℝ} {c : B} {f g : ℝ → ℝ}
 
 namespace H
 
+/-- The transferred for the profile estimates, given by `min (f r) (g r + k / r)`. -/
 def transferred (k : ℝ) (f g : ℝ → ℝ) (r : ℝ) :=
   min (f r) (g r + k / r)
 

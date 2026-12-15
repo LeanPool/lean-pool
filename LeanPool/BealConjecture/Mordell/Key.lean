@@ -31,29 +31,52 @@ namespace OAI.NumberTheory.Beal.Mordell
 
 namespace Enumeration
 
+/-- The limit b for the Mordell finite exclusion, given by `if a = 0 then 14 else a`. -/
 def limitB (a : ℤ) := if a = 0 then 14 else a
+/-- The digit b for the Mordell finite exclusion, given by `if a = 0 then b - 1 else b`. -/
 def digitB (a b : ℤ) := if a = 0 then b - 1 else b
 
+/-- The limit c for the Mordell finite exclusion, given by `if a = 0 then 2 * b else 445`. -/
 def limitC (a b : ℤ) := if a = 0 then 2 * b else 445
+/-- The digit c for the Mordell finite exclusion, given by `if a = 0 then c else 222 - (b ^ 2 -
+  a * c)`. -/
 def digitC (a b c : ℤ) := if a = 0 then c else 222 - (b ^ 2 - a * c)
 
+/-- The twice b for the Mordell finite exclusion, given by `b * c - a * d`. -/
 def twiceB (a b c d : ℤ) := b * c - a * d
+/-- The underlying data for the Mordell finite exclusion, given by `twiceB a b c d ^ 2 - 4 * (b
+  ^ 2 - a * c) * (c ^ 2 - b * d)`. -/
 def raw (a b c d : ℤ) := twiceB a b c d ^ 2 - 4 * (b ^ 2 - a * c) * (c ^ 2 - b * d)
+/-- The slope for the Mordell finite exclusion, given by `2 * b * (b ^ 2 - a * c) - a * twiceB
+  a b c d`. -/
 def slope (a b c d : ℤ) := 2 * b * (b ^ 2 - a * c) - a * twiceB a b c d
 
+/-- The offset for the Mordell finite exclusion, given by `if a = 0 then min 148676 (816 * b ^
+  2) else 148676`. -/
 def offset (a b : ℤ) :=
   if a = 0 then min 148676 (816 * b ^ 2) else 148676
 
+/-- The limit d for the Mordell finite exclusion, given by `2 * offset a b + 1`. -/
 def limitD (a b : ℤ) := 2 * offset a b + 1
 
+/-- The digit d for the Mordell finite exclusion, given by `if slope a b c d < 0 then -1 else
+  max (-1) (offset a b + raw a b c d)`. -/
 def digitD (a b c d : ℤ) :=
   if slope a b c d < 0 then -1 else max (-1) (offset a b + raw a b c d)
 
+/-- The suffix d for the Mordell finite exclusion, given by `4 * f.disc + offset f.a f.b`. -/
 def suffixD (f : Cubic ℤ) := 4 * f.disc + offset f.a f.b
+/-- The suffix c for the Mordell finite exclusion, given by `300000 * digitC f.a f.b f.c +
+  suffixD f`. -/
 def suffixC (f : Cubic ℤ) := 300000 * digitC f.a f.b f.c + suffixD f
+/-- The suffix b for the Mordell finite exclusion, given by `150000000 * digitB f.a f.b +
+  suffixC f`. -/
 def suffixB (f : Cubic ℤ) := 150000000 * digitB f.a f.b + suffixC f
+/-- The key for the Mordell finite exclusion, given by `3750000000 * f.a + suffixB f`. -/
 def key (f : Cubic ℤ) := 3750000000 * f.a + suffixB f
 
+/-- The step data for the Mordell finite exclusion, with `split`, `legal`, `tail` among its
+  fields. -/
 structure Step (weight limit : ℤ) (digit : ℤ → ℤ) (x s t : ℤ) : Prop where
   split : s = weight * digit x + t
   legal : 0 ≤ digit x ∧ digit x < limit
@@ -171,6 +194,7 @@ theorem Enumeration.Step.clip {w limit : ℤ} {digit : ℤ → ℤ} {x s t : ℤ
     have := mul_le_mul_of_nonneg_left hd hw
     omega
 
+/-- The chunk condition, expressed by `∀ {f m t}, Case f m t → l ≤ key f ∧ key f < r → False`. -/
 def Chunk (l r : ℕ) : Prop :=
   ∀ {f m t}, Case f m t → l ≤ key f ∧ key f < r → False
 

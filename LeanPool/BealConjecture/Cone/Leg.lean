@@ -20,6 +20,7 @@ open scoped Classical in
 dropping a leg by a local map. Contains no bound on the magnitudes of observations.
 Addition corresponds to juxtaposition, i.e., multiplication of modules. -/
 @[ext] structure Leg (L : PriceModel) (X : Type) where
+  /-- The space of `Leg`, of type `Submodule L.int (X → L.K`. -/
   space : Submodule L.int (X → L.K)
   fg : space.FG
   one : 1 ∈ space
@@ -66,6 +67,7 @@ open scoped Classical in
 @[simp] theorem nonneg (M : Leg L X) : 0 ≤ M := Submodule.one_le.mpr M.one
 
 open scoped Classical in
+/-- The precomp hom for the cone model, given by `.pi fun y => Pi.evalAlgHom _ _ (g y)`. -/
 def precompHom (L : PriceModel) (g : Y → X) : (X → L.K) →ₐ[L.int] (Y → L.K) :=
   .pi fun y => Pi.evalAlgHom _ _ (g y)
 
@@ -99,6 +101,7 @@ def Gen (M : Leg L X) (f : I → X → L.K) : Prop :=
   Submodule.span L.int (Set.range f) = M.space
 
 open scoped Classical in
+/-- The span of type `Leg L X` used in the cone model. -/
 def span (L : PriceModel) [Finite I] (f : I → X → L.K)
     (h : 1 ∈ Submodule.span L.int (Set.range f)) : Leg L X :=
   ⟨_, Submodule.fg_span (Set.finite_range f), h⟩
@@ -158,6 +161,7 @@ open scoped Classical in
 /-! ### A tap leg -/
 
 open scoped Classical in
+/-- The tap space of type `Submodule L.int (X → L.K) where carrier` used in the cone model. -/
 def tapSpace (L : PriceModel) (v : X → Y) : Submodule L.int (X → L.K) where
   carrier := {f | (∀ x, f x ∈ L.int) ∧ ∀ x x', v x = v x' → f x = f x'}
   zero_mem' := ⟨fun _ => L.int.zero_mem, fun _ _ _ => rfl⟩

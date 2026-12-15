@@ -32,11 +32,14 @@ variable {R S T K A B C : Type} [CommRing R] [CommRing S] [CommRing T] [CommRing
   [CommRing A] [CommRing B] [CommRing C]
   [Algebra R A] [Algebra S B] [Algebra T C]
 
+/-- The pre of type `Sol (g.comp σ) A` used in the change-of-base and affine solution
+  constructions. -/
 def Sol.pre (σ : R →+* S) (f : A →+* B)
     (hf : ∀ r, f (algebraMap R A r) = algebraMap S B (σ r))
     {g : S →+* K} (x : Sol g B) : Sol (g.comp σ) A :=
   ⟨x.toRingHom.comp f, fun r => by simp [hf]⟩
 
+/-- The condition that a map presents scalar extension. -/
 structure IsChange (σ : R →+* S) (f : A →+* B) : Prop where
   commutes (r : R) : f (algebraMap R A r) = algebraMap S B (σ r)
   bijective {K : Type} [CommRing K] (g : S →+* K) :
@@ -46,6 +49,8 @@ namespace IsChange
 
 variable {σ : R →+* S} {f : A →+* B} (h : IsChange σ f)
 
+/-- The sol for the change-of-base and affine solution constructions, given by
+  `Equiv.ofBijective _ (h.bijective g)`. -/
 def sol (g : S →+* K) : Sol g B ≃ Sol (g.comp σ) A :=
   Equiv.ofBijective _ (h.bijective g)
 
@@ -56,6 +61,8 @@ def sol (g : S →+* K) : Sol g B ≃ Sol (g.comp σ) A :=
     (h.sol g).symm x (f a) = x a :=
   DFunLike.congr_fun ((h.sol g).apply_symm_apply x) a
 
+/-- The lift for the change-of-base and affine solution constructions, given by `((h.sol
+  g).symm ⟨p,hp⟩).toRingHom`. -/
 def lift (g : S →+* K) (p : A →+* K) (hp : ∀ r, p (algebraMap R A r) = g (σ r)) : B →+* K :=
   ((h.sol g).symm ⟨p,hp⟩).toRingHom
 
@@ -156,6 +163,8 @@ section Unique
 
 variable {B' : Type} [CommRing B'] [Algebra S B'] {f' : A →+* B'} (h' : IsChange σ f')
 
+/-- The compare hom for the change-of-base and affine solution constructions, given by `h.lift
+  (algebraMap S B') f' h'.commutes commutes' _ := h.lift_algebraMap ..`. -/
 def compareHom : B →ₐ[S] B' where
   __ := h.lift (algebraMap S B') f' h'.commutes
   commutes' _ := h.lift_algebraMap ..
@@ -168,6 +177,8 @@ theorem compareHom_inv :
     DFunLike.ext _ _ fun b => by exact DFunLike.congr_fun this b
   apply h.hom_ext <;> simp
 
+/-- The compare of type `B ≃ₐ[S] B'` used in the change-of-base and affine solution
+  constructions. -/
 def compare : B ≃ₐ[S] B' :=
   AlgEquiv.ofAlgHom (h.compareHom h') (h'.compareHom h)
     (h'.compareHom_inv h) (h.compareHom_inv h')
@@ -189,6 +200,8 @@ theorem tensor (R S A : Type) [CommRing R] [CommRing S] [CommRing A]
 
 variable (h : IsChange (algebraMap R S) f)
 
+/-- The tensor equiv for the change-of-base and affine solution constructions, given by
+  `(tensor R S A).compare h`. -/
 def tensorEquiv : S ⊗[R] A ≃ₐ[S] B :=
   (tensor R S A).compare h
 
@@ -228,6 +241,8 @@ theorem span_range : Submodule.span S (Set.range f) = ⊤ := by
 section Basis
 variable {ι : Type*}
 
+/-- The basis of type `Basis ι S B` used in the change-of-base and affine solution
+  constructions. -/
 def basis (b : Basis ι R A) : Basis ι S B := by
   letI := σ.toAlgebra
   have h' : IsChange (algebraMap R S) f := h
@@ -294,6 +309,8 @@ theorem surjective (hs : Function.Surjective σ) : Function.Surjective f := by
     obtain ⟨y,rfl⟩ := hy
     exact ⟨_, map_add f x y⟩
 
+/-- The sol homeomorph of type `Sol g B ≃ₜ Sol (g.comp σ) A where toEquiv` used in the
+  change-of-base and affine solution constructions. -/
 def solHomeomorph [TopologicalSpace K] [IsTopologicalRing K] (g : S →+* K) :
     Sol g B ≃ₜ Sol (g.comp σ) A where
   toEquiv := h.sol g

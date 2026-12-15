@@ -28,10 +28,13 @@ namespace OAI.NumberTheory.Beal.Cut
 open Cone
 
 open scoped Classical in
+/-- The cell for the sensor construction, given by `if h : a < b then {⟨a,b,h⟩} else ∅`. -/
 def cell (a b : ℝ) : Finset Sector :=
   if h : a < b then {⟨a,b,h⟩} else ∅
 
 open scoped Classical in
+/-- The parts for the sensor construction, given by `insert c.J (cell c.I.lo c.J.lo ∪ cell
+  c.J.hi c.I.hi)`. -/
 def parts (c : Cut) : Finset Sector :=
   insert c.J (cell c.I.lo c.J.lo ∪ cell c.J.hi c.I.hi)
 

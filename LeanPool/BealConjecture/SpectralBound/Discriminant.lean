@@ -56,10 +56,12 @@ def charge (v : FinPlace K) : ℝ :=
   Module.finrank ℚ K * summand s v -
     2 * s.band.width * log (v.abv (discr K))
 
+/-- The target l of type `ℝ` used in the spectral bound. -/
 def targetL : ℝ :=
   Module.finrank ℚ K * wsum (summand s) +
     2 * s.band.width * (Module.finrank ℚ K * OAI.NumberTheory.ABC.logRootDiscriminant K)
 
+/-- The target r of type `ℝ` used in the spectral bound. -/
 def targetR : ℝ :=
   Module.finrank ℚ K * (s.band.width * (s.j + 2 * s.band.len + 4 * theta s.band)) +
     2 * s.band.width * (Module.finrank ℚ K * OAI.NumberTheory.ABC.logRootDiscriminant K)

@@ -98,6 +98,8 @@ theorem lcd_mat (d : J → I → ℕ) (g : J → (I → ℕ) → ℝ) (j : J) :
 variable [Finite X] [Nonempty X] [Fintype J] [CharZero L.K]
 variable {C : Scene L X I J} {s : I → J → ℝ} {d : J → I → ℕ}
 
+/-- The loss for the determinant degree bound, given by `(∑ i, (6*a*d i - (n*t + d i / t) * w))
+  / n`. -/
 def loss (n : ℕ) (d : I → ℕ) (a t w : ℝ) : ℝ :=
   (∑ i, (6*a*d i - (n*t + d i / t) * w)) / n
 

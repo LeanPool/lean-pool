@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Int.Basic
 @[expose] public section
 namespace OAI.NumberTheory.Beal.Pair.Fifth
 
+/-- The phi for the pair-sieve check, given by `1 + r + r^2 + r^3 + r^4`. -/
 def phi {R : Type*} [CommRing R] (r : R) : R :=
   1 + r + r^2 + r^3 + r^4
 

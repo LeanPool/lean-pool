@@ -28,9 +28,13 @@ open Eisenstein QuadraticAlgebra
 after dividing by ρ^e to make them relatively prime, are
 α^n, (−1)^e·star (α^n), and minus their sum. -/
 structure Solution where
+  /-- The `n` index of `Solution`, of type `ℕ`. -/
   n : ℕ
+  /-- The `e` parameter of `Solution`, of type `ℕ`. -/
   e : ℕ
+  /-- The underlying type of `Solution`, of type `Eisenstein`. -/
   α : Eisenstein
+  /-- The `s` parameter of `Solution`, of type `ℤ`. -/
   s : ℤ
   prime : n.Prime
   five : 5 ≤ n
@@ -47,8 +51,11 @@ variable (S : Solution)
 
 theorem odd : Odd S.n := S.prime.odd_of_ne_two (by have := S.five; omega)
 
+/-- The underlying type for the two-cubes sieve, given by `S.α ^ S.n`. -/
 def X : Eisenstein := S.α ^ S.n
+/-- The z for the two-cubes sieve, given by `(-1) ^ S.e * star S.X`. -/
 def Z : Eisenstein := (-1) ^ S.e * star S.X
+/-- The underlying type for the two-cubes sieve, given by `S.X + S.Z`. -/
 def Y : Eisenstein := S.X + S.Z
 
 theorem equation : sqrtm3 ^ S.e * S.Y =

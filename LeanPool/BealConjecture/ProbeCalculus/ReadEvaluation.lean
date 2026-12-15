@@ -29,9 +29,11 @@ variable {Γ : Ctx L D} {Δ : Ctx L H}
 abbrev Ctx.request (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i → X i) :=
   Γ.att p.P (fun i z => p.f i (x i z))
 
+/-- The charge for the probe model, given by `Γ.inc p.P (fun i z => p.f i (x i z))`. -/
 abbrev Ctx.charge (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i → X i) :=
   Γ.inc p.P (fun i z => p.f i (x i z))
 
+/-- The fills for the probe model, given by `Γ.Supplies p.P (fun i z => p.f i (x i z))`. -/
 abbrev Ctx.Fills (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i → X i) :=
   Γ.Supplies p.P (fun i z => p.f i (x i z))
 
@@ -45,7 +47,6 @@ theorem Ctx.fills_request (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i 
     (Γ.request p x).Fills p (fun i z => x i z.1) :=
   supplies_att ..
 
-variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {R S T R' S' : Read L A} {d e : Asymptotic u}
 variable {x : ∀ i, D i → X i}
 
@@ -64,7 +65,6 @@ theorem Read.mk_le_iff :
   exact ⟨fun h W x hx k => (h W x ⟨hx,k⟩).2,
     fun h W x k => ⟨k.1,h W x k.1 k.2⟩⟩
 
-omit [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] in
 theorem Ctx.charge_le_add (hx : Γ.Assigns A x)
     (h : ∀ (D : ι → Type) [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
       (Γ : Ctx L D) (x : ∀ i, D i → X i), Γ.Assigns A x →

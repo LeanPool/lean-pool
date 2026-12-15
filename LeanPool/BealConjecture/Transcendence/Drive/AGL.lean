@@ -27,7 +27,9 @@ namespace OAI.NumberTheory.Transcendence
 /-- Affine matrix; acts in column convention. -/
 @[ext]
 structure AGL (ι R : Type*) [DecidableEq ι] [Fintype ι] [CommRing R] where
+  /-- The lin of `AGL`, of type `GL ι R`. -/
   lin : GL ι R
+  /-- The offset of `AGL`, of type `ι → R`. -/
   offset : ι → R
 
 namespace AGL

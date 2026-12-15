@@ -54,6 +54,7 @@ private theorem norm_pivot (F : Flag) (z : Fin 2 → PadicAlgCl p)
   rw [norm_neg]
   exact max_le_max (aux ..) (aux ..)
 
+/-- The witness predicate for the cyclic number-field estimates, stated using `s.corr`. -/
 def Witness (s : Shape) {q : ℝ} (hq : 1 < q) (w z : PadicAlgCl p) (g : ℝ) : Prop :=
   s.corr w z ≤ s.vd p * log p ∧
     ∃ F : Flag,

@@ -34,10 +34,13 @@ variable {R : Type} [CommRing R]
 
 @[expose] section
 
+/-- The parameter for the Klein finite exclusion, given by `b^3 + 8*b^2 + 5*b - 1 + e * (-2*b^2
+  - 7*b + 1) + b*e^2`. -/
 def H (b e : R) :=
   b^3 + 8*b^2 + 5*b - 1 + e * (-2*b^2 - 7*b + 1) + b*e^2
 
 open scoped Classical in
+/-- The degree-eight chart polynomial used in the Klein syzygy. -/
 def S (b e : R) :=
   -b^8 + 228*b^7 - 42*b^6 - 1736*b^5 - 3395*b^4 - 3360*b^3 - 1666*b^2 - 236*b - 1
   + e * (6*b^7 - 854*b^6 + 294*b^5 + 4480*b^4 + 6790*b^3 + 4452*b^2 + 756*b + 2)
@@ -48,11 +51,13 @@ def S (b e : R) :=
   + e^6 * (-b^2)
 
 open scoped Classical in
+/-- The degree-twelve polynomial in the single chart parameter. -/
 def J (b : R) :=
   b^12 + 522*b^11 - 8955*b^10 - 37950*b^9 - 70998*b^8 - 131562*b^7
   - 253239*b^6 - 316290*b^5 - 218058*b^4 - 80090*b^3 - 14631*b^2 - 510*b + 1
 
 open scoped Classical in
+/-- The cubic for the Klein finite exclusion, given by `r^3 + a*r^2 + b*r + c`. -/
 def cubic (a b c r : R) := r^3 + a*r^2 + b*r + c
 
 open scoped Classical in
@@ -63,6 +68,7 @@ def Hbar (P r E : R) := cubic
   (1 - 3*E*P + 2*E^2*P^2) r
 
 open scoped Classical in
+/-- The chart polynomial in the auxiliary variables `P`, `r`, and `E`. -/
 def Sbar (P r E : R) :=
   -P^2*r^8 + 336*P^2*r^5 - 42*P^2*r^2 + 434*P*r^6 + 56*P*r^3 - 7*P + 212*r^7 + 805*r^4 - 84*r
   + E * (-770*P^2*r^6 - 1610*P^2*r^3 + 42*P^2 + 42*P*r^7 - 6020*P*r^4

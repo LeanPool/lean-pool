@@ -37,6 +37,7 @@ theorem inv_finOrder {x : A} (hx : IsOfFinOrder x) : IsOfFinOrder x⁻¹ := by
   obtain ⟨n, hn, he⟩ := hx.exists_pow_eq_one
   exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, by rw [inv_pow, he, inv_one]⟩
 
+/-- The seed label for the Bose window estimates, given by `L.red i (emb (Seed.value A x))`. -/
 abbrev seedLabel (b : ℝ) (i : ι B) (x : Seed b) : L.R i :=
   L.red i (emb (Seed.value A x))
 

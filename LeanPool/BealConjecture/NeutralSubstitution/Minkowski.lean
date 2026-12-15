@@ -47,7 +47,9 @@ private theorem small {g : Place K → Row K → ℝ} (hg : Good g)
 open scoped Classical in
 /-- Bounds parallel to a frame. The two rows need not be orthogonal. -/
 structure Box (K : Type) where
+  /-- The `b` parameter of `Box`, of type `Fin 2 → Row K`. -/
   b : Fin 2 → Row K
+  /-- The weight parameter of `Box`, of type `Fin 2 → ℝ`. -/
   w : Fin 2 → ℝ
 
 namespace Box
@@ -59,18 +61,24 @@ def std : Box K := ⟨Pi.basisFun K _, 0⟩
 variable (B : Box K) (v : FinPlace K)
 
 omit [NumberField K] in
+/-- The determinant for neutral substitution, given by `B.b 0 0 * B.b 1 1 - B.b 0 1 * B.b 1 0`. -/
 def det : K := B.b 0 0 * B.b 1 1 - B.b 0 1 * B.b 1 0
 
 omit [Field K] [NumberField K] in
+/-- The volume for neutral substitution, given by `∑ i, B.w i`. -/
 def vol : ℝ := ∑ i, B.w i
 
 open scoped Classical in
+/-- The unit det condition, expressed by `v.abv B.det = 1`. -/
 def UnitDet : Prop := v.abv B.det = 1
 
 open scoped Classical in
+/-- The exact condition, expressed by `∀ i, ∃ a : K, v.abv a = exp (B.w i)`. -/
 def Exact : Prop := ∀ i, ∃ a : K, v.abv a = exp (B.w i)
 
 open scoped Classical in
+/-- The contains condition, expressed by `∃ c : Fin 2 → K, (∀ i, v.abv (c i) ≤ exp (B.w i)) ∧ x
+  = ∑ i, c i • B.b i`. -/
 def Contains (x : Row K) : Prop :=
   ∃ c : Fin 2 → K, (∀ i, v.abv (c i) ≤ exp (B.w i)) ∧ x = ∑ i, c i • B.b i
 

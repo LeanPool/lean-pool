@@ -108,6 +108,7 @@ end Labels
 /-- Prime cutoff. -/
 def cutoff (b : ℝ) : ℕ := ⌊√(√b)⌋₊
 
+/-- The primes below the seed cutoff determined by the real parameter. -/
 abbrev Index (b : ℝ) := {p : Nat.Primes // p.val < cutoff b}
 
 scoped instance (b : ℝ) : Finite (Index b) :=
@@ -125,6 +126,8 @@ variable {b : ℝ}
 instance : Finite (Seed b) := by unfold Seed; infer_instance
 instance : Nonempty (Seed b) := by unfold Seed; infer_instance
 
+/-- The finite enumeration of seed indices for the Bose window estimates, given by
+  `Fintype.ofFinite _`. -/
 local instance (b : ℝ) : Fintype (Index b) := Fintype.ofFinite _
 
 section Value

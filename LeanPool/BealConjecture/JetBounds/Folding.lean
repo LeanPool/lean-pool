@@ -27,15 +27,20 @@ def factor (p : Nat.Primes) (m : ℕ) : ℝ := p.val ^ m
 theorem factor_pos (p : Nat.Primes) (m : ℕ) : 0 < factor p m := by
   exact pow_pos (zero_lt_one.trans (prime_gt p)) _
 
+/-- The tile for the local jet bounds, given by `D.scale (factor p m) (factor_pos p m)`. -/
 def tile (p : Nat.Primes) (D : Band) (m : ℕ) : Band := D.scale (factor p m) (factor_pos p m)
 
+/-- The base object for the local jet bounds, given by `Strip.period p I.lo I.pos`. -/
 def base (p : Nat.Primes) (I : Band) : Band := Strip.period p I.lo I.pos
 
+/-- The fold data for the local jet bounds, with `parts`, `sub`, `cover` among its fields. -/
 structure Fold (p : Nat.Primes) (I : Band) where
+  /-- The parts of `Fold`, of type `Finset Band`. -/
   parts : Finset Band
   sub : ∀ D ∈ parts, D ≤ base p I
   cover : ∀ r ∈ base p I, ∃ D ∈ parts, r ∈ D
   disjoint : (parts : Set Band).PairwiseDisjoint (fun D => (D : Set ℝ))
+  /-- The shifts of `Fold`, of type `Band → Finset ℕ`. -/
   shifts : Band → Finset ℕ
   iff_mem : ∀ D ∈ parts, ∀ r ∈ D, ∀ m, factor p m * r ∈ I ↔ m ∈ shifts D
 
@@ -176,6 +181,8 @@ theorem sum_width :
 
 end Fold
 
+/-- The density for the local jet bounds, given by `min f.w (min (2 * f.c / u - f.w) (f.d /
+  u))`. -/
 def density (f : Flag) (u : ℝ) : ℝ :=
   min f.w (min (2 * f.c / u - f.w) (f.d / u))
 

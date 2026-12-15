@@ -55,6 +55,7 @@ theorem translate (h : Load M z pen) (hm : Monotone pen) {E : Leg L X}
 
 end Load
 
+/-- The net for the determinant degree bound, given by `(∑ i, (k i:ℝ) * s i j) - g j k`. -/
 def net [Fintype I] (s : I → J → ℝ) (g : J → (I → ℕ) → ℝ) (j : J) (k : I → ℕ) : ℝ :=
   (∑ i, (k i:ℝ) * s i j) - g j k
 
@@ -86,6 +87,7 @@ variable (C : Scene L X I J)
 def Near (q : ℝ) (w : Data L X I n) : Prop :=
   ∀ x i r, L.av (w x i r - C.z i (x r)) ≤ exp (-q)
 
+/-- The err map given by `fun x => w x i r - C.z i (x r)`. -/
 def err (w : Data L X I n) (r : Fin n) (i : I) : (Fin n → X) → L.K :=
   fun x => w x i r - C.z i (x r)
 
@@ -97,11 +99,15 @@ theorem copies_base (n : ℕ) :
 
 variable [Fintype I]
 
+/-- The plus for the determinant degree bound, given by `copiesLeg M n + ∑ r, ∑ i, Leg.power L
+  (C.err w r i)`. -/
 def plus (M : Leg L X) (w : Data L X I n) : Leg L (Fin n → X) :=
   copiesLeg M n + ∑ r, ∑ i, Leg.power L (C.err w r i)
 
 variable {C} {s : I → J → ℝ} {g : J → (I → ℕ) → ℝ} {q : ℝ} {w : Data L X I n}
 
+/-- The factor for the determinant degree bound, given by `∏ r, Units.mk0 (L.scl (-g j (k r)))
+  (L.scl_ne_zero _)`. -/
 def factor (L : PriceModel) (g : J → (I → ℕ) → ℝ)
     (j : J) (k : Fin n → I → ℕ) : L.Kˣ :=
   ∏ r, Units.mk0 (L.scl (-g j (k r))) (L.scl_ne_zero _)
@@ -154,6 +160,8 @@ theorem Near.plus_bound (hw : C.Near q w) (hq : 0 < q) (M : J → Leg L X) :
 
 variable [DecidableEq I]
 
+/-- The matrix for the determinant degree bound, given by `dia (fun m => factor L g j (parts
+  m))`. -/
 def mat (L : PriceModel) (g : J → (I → ℕ) → ℝ) (n : ℕ) (d : J → I → ℕ) (j : J) :
     GL (Keys n (d j)) L.K :=
   dia (fun m => factor L g j (parts m))

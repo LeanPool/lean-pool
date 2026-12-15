@@ -69,7 +69,7 @@ theorem ord_mono [Nonempty X] (hb : b.Sep) (h : b ≤ c) : b.ord ≤ c.ord := by
   exact (val_le_of_sim ((b.out_gen.le_iff c.out_gen).mp h)).trans (L.price.val_le_real ..)
 
 open scoped Classical in
-theorem ord_equiv [Finite Y] (b : Body L Y) (e : X ≃ Y) :
+theorem ord_equiv (b : Body L Y) (e : X ≃ Y) :
     (b.comap e).ord = b.ord := by
   have et : (b.out.comap e).total = b.out.total :=
     funext fun i => finsum_comp_equiv e (f := fun x => b.out.coeff x i)

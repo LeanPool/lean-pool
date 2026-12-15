@@ -20,6 +20,7 @@ open Cone OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.Transcende
 variable {A B : Type} [Field A] [Field B]
 variable {ν X : Type}
 
+/-- The coefficient map given by `fun x => (P x).coeff d`. -/
 def coeff (P : X → MvPolynomial ν A) (d : ν →₀ ℕ) : X → A :=
   fun x => (P x).coeff d
 

@@ -79,14 +79,17 @@ structure TaperPack (L : ScaledModel v κ) (a : Angle) (D : Band)
 /-! ### Unramified dither during sweeps -/
 
 open scoped Classical in
+/-- The sweep tile for the local jet bounds, given by `ModO K (v.resPrime.val ^ 2)`. -/
 abbrev sweepTile (v : FinPlace K) := ModO K (v.resPrime.val ^ 2)
 
 open scoped Classical in
 /-- Several possibly high-energy slots. The precision is no longer
 fixed in advance; we get saturation on *any* lift of a fresh tile. -/
 structure SweepPack (L : ScaledModel v κ) (c : Cut) (P : Band) (H : ℝ) where
+  /-- The `N` index of `SweepPack`, of type `ℕ`. -/
   N : ℕ
   [ne : NeZero N]
+  /-- The jet of `SweepPack`, of type `Slot K → ℝ → Probe L.series c.J (fun _ => ModO K N`. -/
   jet : Slot K → ℝ → Probe L.series c.J (fun _ => ModO K N)
   floor s {t} : s.band ≤ P → 0 ≤ t → t ≤ H → Probe.tap 0 ≤ jet s t
   ceil s {t} : s.band ≤ P → 0 ≤ t → t ≤ H → jet s t ≤ Probe.tap (up t)
@@ -113,6 +116,7 @@ attribute [instance] SweepPack.ne
 /-! ### Portal -/
 
 open scoped Classical in
+/-- The overlap coords for the local jet bounds, given by `s.Rows ⊕ Fin 2`. -/
 abbrev overlapCoords (s : Spectral.Input K) := s.Rows ⊕ Fin 2
 
 open scoped Classical in
@@ -120,8 +124,10 @@ open scoped Classical in
 for self-overlap among all slots simultaneously. -/
 structure LeafPack (L : ScaledModel v κ) (hk : 0 < κ) (s : Spectral.Input K)
     (I : Sector) (t loss : ℝ) where
+  /-- The `N` index of `LeafPack`, of type `ℕ`. -/
   N : ℕ
   [ne : NeZero N]
+  /-- The probe of `LeafPack`, of type `Probe L.series I (fun _ => s.Rows → ModO K N`. -/
   probe : Probe L.series I (fun _ => s.Rows → ModO K N)
   floor : Probe.tap 0 ≤ probe
   cap : probe.cap 0 = Asymptotic.const L.U (I.mass *
@@ -137,6 +143,8 @@ open scoped Classical in
 /-- Overlap between the jet supplied by leaf markers, and flag basis taps. -/
 structure FlagOverlap (L : ScaledModel v κ) (hk : 0 < κ) (s : Spectral.Input K)
     (c : Cut) (d U₀ U loss : ℝ) (N : ℕ) [NeZero N] where
+  /-- The probe of `FlagOverlap`, of type `Probe L.series c.J (fun _ => overlapCoords s → ModO
+    K N`. -/
   probe : Probe L.series c.J (fun _ => overlapCoords s → ModO K N)
   floor : Probe.tap (up d) ≤ probe
   ceil : probe ≤ Probe.tap (up (d + U))
@@ -165,6 +173,7 @@ variable [IsGalois ℚ K]
 /-! ### Interface -/
 
 open scoped Classical in
+/-- The jet api data for the local jet bounds, with `hu`, `a`, `H` among its fields. -/
 class JetAPI (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] : Prop where
   taper {v : FinPlace K} {κ : ℝ} (L : ScaledModel v κ) (hk : 0 < κ)
       (hu : v.abv (discr K) = 1)

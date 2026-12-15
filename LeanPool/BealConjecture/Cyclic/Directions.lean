@@ -42,6 +42,8 @@ theorem Content.rotate {M w : PadicAlgCl p} {r δ : ℝ}
   · rw [mul_pow]
     simpa only [mul_zero, zero_add] using (hw.pow_loss 2).mul_loss h.sq
 
+/-- The target row data for the cyclic number-field estimates, with `F`, `pow`, `penalty` among
+  its fields. -/
 structure TargetRow (s : Shape) (w x : PadicAlgCl p) (b : Bool)
     (F : Flag) (M : PadicAlgCl p) : Prop where
   pow : x ^ s.n = ε b
@@ -50,6 +52,7 @@ structure TargetRow (s : Shape) (w x : PadicAlgCl p) (b : Bool)
   right : w + s.vel w * x = M * F.α 1
   content : Content M (s.vf p b) (s.vd p)
 
+/-- The has target condition, expressed by `∃ F M, s.TargetRow w x b F M`. -/
 def HasTarget (s : Shape) (w x : PadicAlgCl p) (b : Bool) : Prop :=
   ∃ F M, s.TargetRow w x b F M
 

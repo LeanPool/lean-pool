@@ -77,6 +77,8 @@ namespace Sol
 
 variable {I J : Type}
 
+/-- The eval map for the change-of-base and affine solution constructions, given by `RingHom.pi
+  fun i => (x i).toRingHom`. -/
 def evalMap (x : I → Sol σ A) : A →+* (I → S) :=
   RingHom.pi fun i => (x i).toRingHom
 
@@ -92,6 +94,8 @@ variable {x : I → Sol σ A} (h : IsSplitting x)
 
 theorem isChange (h : IsSplitting x) : IsChange σ (evalMap x) := h
 
+/-- The basis for the change-of-base and affine solution constructions, given by
+  `h.isChange.basis b`. -/
 def basis (b : Basis J R A) : Basis J S (I → S) := h.isChange.basis b
 
 @[simp] theorem basis_apply (b : Basis J R A) (j : J) (i : I) :
@@ -345,6 +349,8 @@ theorem exists_dual [Finite I] [Algebra.Etale R A] (b : Basis I R A) :
   let := Fintype.ofFinite I
   exact exists_dual_of_discr b (isUnit_discr b)
 
+/-- The dual for the change-of-base and affine solution constructions, given by `(exists_dual
+  b).choose`. -/
 def dual [Finite I] [Algebra.Etale R A] (b : Basis I R A) : Basis I R A :=
   (exists_dual b).choose
 
@@ -581,8 +587,12 @@ variable {k K : Type} [Field k] [Field K] {L : Line k} (A : Cover L)
   {S : Type} [CommRing S] {ι : k →+* S} {z : S}
   {I J : Type}
 
+/-- The charpoly for the change-of-base and affine solution constructions, given by
+  `(Algebra.lmul L.R A a).charpoly`. -/
 def charpoly (a : A) : L.R[X] := (Algebra.lmul L.R A a).charpoly
 
+/-- The trace dual for the change-of-base and affine solution constructions, given by `letI :=
+  Module.Finite.finite_basis b EtaleTrace.dual b`. -/
 def traceDual (b : Basis J L.R A) : Basis J L.R A :=
   letI := Module.Finite.finite_basis b
   EtaleTrace.dual b
@@ -599,6 +609,8 @@ theorem fiber_algebraMap (p : A.Fiber ι z) (hz : IsUnit (L.d.eval₂ ι z)) (r 
     p.val (algebraMap L.R A r) = L.eval ι z hz r :=
   (A.fiberEquiv _ hz p).commutes _
 
+/-- The is splitting data for the change-of-base and affine solution constructions, with
+  `good`, `sol` among its fields. -/
 structure IsSplitting (x : I → A.Fiber ι z) : Prop where
   good : IsUnit (L.d.eval₂ ι z)
   sol : Sol.IsSplitting (fun i => A.fiberEquiv z good (x i))
@@ -609,6 +621,8 @@ namespace IsSplitting
 
 variable {x : I → A.Fiber ι z} (h : A.IsSplitting x)
 
+/-- The basis for the change-of-base and affine solution constructions, given by `h.sol.basis
+  b`. -/
 def basis (b : Basis J L.R A) : Basis J S (I → S) := h.sol.basis b
 
 @[simp] theorem basis_apply (b : Basis J L.R A) (j : J) (i : I) :

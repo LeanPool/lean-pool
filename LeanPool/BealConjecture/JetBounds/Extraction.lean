@@ -34,6 +34,7 @@ variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 variable {P Q : BProbe L c.J X} {G : BProbe L c.J Y} {x : W.Val X}
 
+/-- The gets condition, expressed by `W.Has ((P.raw.shift (up d)).focus c.I 0) x`. -/
 def Gets (W : World L) (c : Cut) (d : ℝ) (P : BProbe L c.J X) (x : W.Val X) : Prop :=
   W.Has ((P.raw.shift (up d)).focus c.I 0) x
 
@@ -77,6 +78,7 @@ theorem gets_cool (hd : 0 ≤ d) (hx : Gets W c d ⊥ x)
 variable {K : Type} [Field K] [NumberField K]
 variable {α : Type} {x : α → W.Val (fun _ => 𝓞 K)}
 
+/-- The reduce tuple map given by `fun i w j => modO n (x j i w)`. -/
 def reduceTuple (n : ℕ) (W : World L) (x : α → W.Val (fun _ => 𝓞 K)) :
     W.Val (fun _ => α → ModO K n) :=
   fun i w j => modO n (x j i w)
@@ -138,6 +140,7 @@ theorem by_taps (hd : 0 ≤ d) (hu : 0 ≤ U) (hA : (s.flag v).w / 2 ≤ A)
 
 /-! ## Markers -/
 
+/-- The sized data used to state the local jet bounds. -/
 structure Sized (F : Fold v.resPrime s.band) (b : Budget v.resPrime) (d U : ℝ) : Prop where
   shifts D : D ∈ F.parts → ∀ m ∈ F.shifts D, m ≤ b.shifts
   flat D : D ∈ F.parts → (Strip.rect b D (d+U)).Flat D (d+U)

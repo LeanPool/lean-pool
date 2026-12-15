@@ -17,10 +17,13 @@ open Cone
 
 /-- A reading has input type `I`, and is asked for across `J`. -/
 @[ext] structure Cut where
+  /-- The i of `Cut`, of type `Sector`. -/
   I : Sector
+  /-- The j of `Cut`, of type `Sector`. -/
   J : Sector
   le : J ≤ I
 
+/-- The full of type `Cut` used in the cut construction. -/
 @[simps] def Cut.full (I : Sector) : Cut := ⟨I,I,le_rfl⟩
 
 end OAI.NumberTheory.Beal

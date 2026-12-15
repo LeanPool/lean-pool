@@ -26,6 +26,8 @@ namespace Mux
 section
 variable [Fintype D]
 
+/-- The windows for the window price calculus, given by `∑ i, Test.win (P.win i) (P.base i) (g
+  * (P.top i 0 - d * ((P.win i).tau / (P.base i).hi)))`. -/
 def windows (g d : ℝ) : Test K A :=
   ∑ i, Test.win (P.win i) (P.base i)
     (g * (P.top i 0 - d * ((P.win i).tau / (P.base i).hi)))
@@ -41,6 +43,7 @@ structure Match (t : Test K A) : Prop where
       ((P.tap ()).scale g).read L.series A ⊔ (P.windows g d).read L
 
 end
+/-- The solo of type `Mux K A Unit D 1 where off _` used in the window price calculus. -/
 def solo (tap : TapList X)
     (win : D → Win K A) (base : D → Band) (top : D → ℝ) :
     Mux K A Unit D 1 where

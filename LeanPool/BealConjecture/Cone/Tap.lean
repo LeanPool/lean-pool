@@ -60,9 +60,11 @@ open scoped Classical in
 def view (V : View Plane X) : Body L X := ofFam L (Fam.view _ V) Fam.init_basis
 
 open scoped Classical in
+/-- The tap request for the cone model, given by `view L (.copy a f)`. -/
 def tap (a : Plane) (f : X → Y) : Body L X := view L (.copy a f)
 
 open scoped Classical in
+/-- The taps for the cone model, given by `view L (.copies S f)`. -/
 def taps (S : Finset Plane) (f : X → Y) : Body L X := view L (.copies S f)
 
 variable (V W : View Plane X)

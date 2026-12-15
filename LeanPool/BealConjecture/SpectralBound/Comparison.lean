@@ -30,9 +30,12 @@ structure Covers (s : Input K) (small : Finset (FinPlace K)) : Prop where
 
 /-- Fixed setup for small-place estimates. -/
 structure Scene (s : Input K) where
+  /-- The small of `Scene`, of type `Finset (FinPlace K`. -/
   small : Finset (FinPlace K)
   covers : Covers s small
+  /-- The `t` parameter of `Scene`, of type `ℝ`. -/
   t : ℝ
+  /-- The u of `Scene`, of type `ℝ`. -/
   U : ℝ
   width_lt : s.band.width < t
   t_lt : t < U
@@ -49,6 +52,7 @@ structure Scene (s : Input K) where
 
 variable {s : Input K}
 
+/-- The gain of type `ℝ` used in the spectral bound. -/
 def Scene.gain (z : Scene s) (v : FinPlace K) : ℝ :=
   Module.finrank ℚ K *
     (2 * s.band.len * z.t + (s.flag v).psi s.band + 2 * s.band.width * s.δ v) -
@@ -76,6 +80,7 @@ def capAt (S : State s q A) (l : ℝ) : ℝ :=
   2 * (s.band.len + 3 * S.P.angle.η) * l *
     (Fintype.card (Letter s.m) * S.h + Module.finrank ℚ K)
 
+/-- The shallow for the spectral bound, given by `S.marks.scale (l / S.top)`. -/
 def shallow (S : State s q A) (l : ℝ) : Test K S.P.env :=
   S.marks.scale (l / S.top)
 

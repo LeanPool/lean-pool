@@ -29,6 +29,7 @@ variable [∀ i j, Finite (X i j)] [∀ i j, AddCommGroup (X i j)]
 variable (P Q : ∀ i, Probe (L i) I (X i))
 
 open scoped Classical in
+/-- The packing for the probe model, given by `mk I (Raw.pack u (fun i => (P i).rep))`. -/
 def pack (P : ∀ i, Probe (L i) I (X i)) :
     Probe (Series.pack u L) I (fun z => X z.1 z.2) :=
   mk I (Raw.pack u (fun i => (P i).rep))

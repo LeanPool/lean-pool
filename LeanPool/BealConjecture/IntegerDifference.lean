@@ -28,11 +28,14 @@ namespace OAI.NumberTheory.Beal
 
 /-- Integer as difference (not normalized). -/
 structure Diff where
+  /-- The p of `Diff`, of type `ℕ`. -/
   p : ℕ
+  /-- The `n` index of `Diff`, of type `ℕ`. -/
   n : ℕ
 
 namespace Diff
 
+/-- The nat of type `Diff` used in the signed integer representation. -/
 def nat (n : ℕ) : Diff := ⟨n,0⟩
 
 instance : Zero Diff := ⟨nat 0⟩
@@ -43,8 +46,11 @@ instance : SMul ℕ Diff := ⟨fun k a => ⟨k*a.p, k*a.n⟩⟩
 instance : Mul Diff := ⟨fun a b =>
   ⟨a.p*b.p+a.n*b.n, a.p*b.n+a.n*b.p⟩⟩
 
+/-- The pos for the signed integer representation, given by `a.p - a.n`. -/
 def pos (a : Diff) : ℕ := a.p - a.n
+/-- The negation for the signed integer representation, given by `a.n - a.p`. -/
 def neg (a : Diff) : ℕ := a.n - a.p
+/-- The mag for the signed integer representation, given by `a.pos + a.neg`. -/
 def mag (a : Diff) : ℕ := a.pos + a.neg
 
 instance : Pow Diff ℕ := ⟨fun a k => ⟨a.mag ^ k, 2*(k%2) * a.neg^k⟩⟩
@@ -59,8 +65,10 @@ instance : NatCast Diff := ⟨nat⟩
 instance : One Diff := ⟨nat 1⟩
 instance : IntCast Diff := ⟨fun x => ⟨x.toNat, (-x).toNat⟩⟩
 
+/-- The equal for the signed integer representation, given by `a.p + b.n == a.n + b.p`. -/
 def equal (a b : Diff) : Bool := a.p + b.n == a.n + b.p
 
+/-- The value for the signed integer representation, given by `a.p - (a.n : ℤ)`. -/
 def val (a : Diff) : ℤ := a.p - (a.n : ℤ)
 
 lemma val_mk (p n : ℕ) : val ⟨p,n⟩ = (p:ℤ) - n := rfl

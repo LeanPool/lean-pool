@@ -86,10 +86,13 @@ private theorem eventually_phase (i : D) :
 variable [Fintype J] [Fintype D]
 
 open scoped Classical in
+/-- The sensed for the sensor construction, given by `(R.hardware m).signal R.σ (R.z m) i`. -/
 def sensed (i : D) (m : L.I) : P.Assign (R.b m) → L.B :=
   (R.hardware m).signal R.σ (R.z m) i
 
 open scoped Classical in
+/-- The lifted for the sensor construction, given by `(R.hardware k.1).signal R.σ (fun j t =>
+  R.phase j t k.1) i`. -/
 def lifted (i : D) (k : L.ι) : R.Data k → L.B :=
   (R.hardware k.1).signal R.σ (fun j t => R.phase j t k.1) i
 

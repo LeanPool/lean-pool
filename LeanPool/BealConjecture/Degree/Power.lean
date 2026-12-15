@@ -196,6 +196,7 @@ def Closed.subalgebra (h : M.Closed) : Subalgebra L.int (X → L.K) where
   algebraMap_mem' a := M.const_mem a.val a.2
 
 open scoped Classical in
+/-- The subring for the determinant degree bound, given by `h.subalgebra.toSubring`. -/
 def Closed.subring (h : M.Closed) : Subring (X → L.K) := h.subalgebra.toSubring
 
 open scoped Classical in

@@ -62,6 +62,7 @@ structure Chart (b : Budget p) (κ : ℝ) (B : Band) (H : ℝ) : Prop where
 namespace Chart
 variable (C : Chart b κ B H)
 
+/-- The relation for the local jet bounds, given by `D.scale _ (inv_pos.mpr C.pos)`. -/
 def rel (C : Chart b κ B H) (D : Band) : Band := D.scale _ (inv_pos.mpr C.pos)
 
 theorem mem {r : ℝ} : r ∈ C.rel D ↔ κ*r ∈ D := by
@@ -77,6 +78,7 @@ theorem simple (h : g.On (C.rel B)) : g.Simple :=
 
 @[simp] theorem len : (C.rel D).len = D.len := Band.len_scale ..
 
+/-- The rect for the local jet bounds, given by `Strip.rect b (C.rel D) t`. -/
 def rect (C : Chart b κ B H) (D : Band) (t : ℝ) : Strip b :=
   Strip.rect b (C.rel D) t
 
@@ -123,6 +125,7 @@ variable (T : Frame L.series P b) {x y : W.Val (fun _ => 𝓞 K)}
 variable {B : Band} {H : ℝ} (C : Chart b κ B H) (c : Cut)
 variable {i : OAI.NumberTheory.Beal.Slot K} {t d : ℝ}
 
+/-- The jet for the local jet bounds, given by `T.jet c.J (0,emb v i.σ) 2 (C.rect i.band t)`. -/
 def jet (i : OAI.NumberTheory.Beal.Slot K) (t : ℝ) : BProbe L.series c.J T.X :=
   T.jet c.J (0,emb v i.σ) 2 (C.rect i.band t)
 
@@ -143,6 +146,7 @@ theorem defect (hi : i.band ≤ B) (hd : 0 ≤ d) (ht : d ≤ t) (ht' : t ≤ H)
 
 variable {s : Finset (OAI.NumberTheory.Beal.Slot K)}
 
+/-- The cooled for the local jet bounds, given by `s.sup fun i => (jet T C c i H).cool d`. -/
 def cooled (s : Finset (OAI.NumberTheory.Beal.Slot K)) (d : ℝ) : BProbe L.series c.J T.X :=
   s.sup fun i => (jet T C c i H).cool d
 
@@ -194,6 +198,7 @@ end
 theorem stable (i : OAI.NumberTheory.Beal.Slot K) (t : ℝ) : (probe T C c i t).Stable :=
   (T.stable_jet _ _ _ _).pull T.literal
 
+/-- The packing of type `L.SweepPack c B H where N` used in the local jet bounds. -/
 def pack (C : Chart b κ B H) (c : Cut) (h : Ready T)
     (hu : v.abv (discr K) = 1) : L.SweepPack c B H where
   N := v.resPrime.val ^ b.n

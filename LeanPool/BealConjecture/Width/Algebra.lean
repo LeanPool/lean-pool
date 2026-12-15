@@ -20,6 +20,8 @@ open NumberField Matrix
 
 variable {K : Type} [Field K] {q : ℕ}
 
+/-- The twist for the width estimate, given by `if i.val + j.val = k.val then 1 else if i.val +
+  j.val = k.val + q then S.δ else 0`. -/
 def twist (S : Stage K q) (k i j : Fin q) : 𝓞 K :=
   if i.val + j.val = k.val then 1 else if i.val + j.val = k.val + q then S.δ else 0
 
@@ -63,6 +65,7 @@ theorem launch_red (x : Bool × Fin P.S.d → Res P.aux) (k : Fin P.q) :
 
 /-! ### Carry expansion of pre-gate inputs -/
 
+/-- The slot of type `Fin P.q` used in the width estimate. -/
 def slot (a : ℕ) : Fin P.q := ⟨a % P.q, Nat.mod_lt _ P.pos⟩
 
 private theorem twist_slot (r a b : ℕ) :
@@ -79,10 +82,14 @@ private theorem twist_slot (r a b : ℕ) :
     simp [hc, le_of_not_gt hc, he, show a % P.q + b % P.q ≠ r % P.q by omega]
     split <;> simp_all
 
+/-- The index for the width estimate, given by `P.L.len P.q i`. -/
 abbrev N (i : P.L.ι) := P.L.len P.q i
 
+/-- The idx for the width estimate, given by `Fin (P.N i) ⊕ Fin P.q`. -/
 abbrev Idx (i : P.L.ι) := Fin (P.N i) ⊕ Fin P.q
 
+/-- The deg of type `P.Idx i → ℕ | .inl a => a.val | .inr j => P.N i + j.val` used in the width
+  estimate. -/
 def deg {i : P.L.ι} : P.Idx i → ℕ
   | .inl a => a.val
   | .inr j => P.N i + j.val

@@ -33,6 +33,10 @@ variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 variable {y : ∀ i, H i → Y i}
 namespace Ctx
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 /-- Advice that has already been supplied does not change evaluation
 even when combined with another demand. -/
 theorem eval_sup_comap (hx : Γ.Assigns A x)
@@ -44,6 +48,10 @@ theorem eval_sup_comap (hx : Γ.Assigns A x)
 
 variable {R : Read L (fun i => (A i).prod (B i))} {S : Read L A} {T : Read L B}
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem eval_unlock (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
     (U : Read L B) (hs : S.left B ≤ R ⊔ U.right A) :
     Γ.eval S x ≤ (Γ.prod Δ).eval R (grid x y) := by
@@ -62,6 +70,10 @@ theorem eval_unlock (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
       eval_sup_comap (hx.prod hy') _ (h.ext (Γ.prod_ext_right Δ'))
     _ ≤ _ := inc_prod_shift_le _ _ _ _ ht
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem eval_decouple (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
     (ht : T.right A ≤ R) (U : Read L B) (hs : S.left B ≤ R ⊔ U.right A) :
     Γ.eval S x + Δ.eval T y ≤ (Γ.prod Δ).eval R (grid x y) := by

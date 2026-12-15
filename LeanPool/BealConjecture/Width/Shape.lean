@@ -163,6 +163,7 @@ theorem card : Fintype.card (Res v) = Ideal.absNorm v.asIdeal := by
   simpa only [Ideal.absNorm_apply, Submodule.cardQuot_apply, Res] using
     (Nat.card_eq_fintype_card (α := Res v)).symm
 
+/-- The red for the width estimate, given by `Ideal.Quotient.mk v.asIdeal`. -/
 def red : 𝓞 K →+* Res v := Ideal.Quotient.mk v.asIdeal
 
 theorem red_surjective : Function.Surjective (red v) := Ideal.Quotient.mk_surjective
@@ -411,9 +412,12 @@ variable {v : FinPlace K} {D : ℕ}
 
 /-- Initial leaf and pre-matrix data. -/
 public structure Shape (v : FinPlace K) (D q : ℕ) where
+  /-- The `d` parameter of `Shape`, of type `ℕ`. -/
   d : ℕ
   len : q = 2 * d
+  /-- The m of `Shape`, of type `Matrix (Fin q) (Fin q) (𝓞 K`. -/
   M : Matrix (Fin q) (Fin q) (𝓞 K)
+  /-- The sig of `Shape`, of type `(Fin d → Res v) → Fin q → 𝓞 K`. -/
   sig : (Fin d → Res v) → Fin q → 𝓞 K
   target x (i : Fin q) :
     Res.red v ((M *ᵥ sig x) i) = if h : i.val < d then x ⟨i, h⟩ else 0
@@ -423,6 +427,7 @@ namespace Shape
 
 variable (S : Shape v D q)
 
+/-- The leaf of type `Leaf K q` used in the width estimate. -/
 @[expose] public def leaf : Leaf K q := ⟨_, S.sig⟩
 
 public theorem width (hq : 0 < q) : S.leaf.width = start v := by
@@ -433,6 +438,7 @@ public theorem width (hq : 0 < q) : S.leaf.width = start v := by
   rw [show (q : ℝ) = 2 * S.d by exact_mod_cast S.len]
   field_simp
 
+/-- The bounds data for the width estimate, with `power_le` among its fields. -/
 public structure Bounds (B ε C : ℝ) : Prop where
   mat i : Small C (S.M i)
   signal x : Small C (S.sig x)

@@ -50,14 +50,17 @@ end Ctx
 
 namespace Read
 
+/-- The cost for the probe model, given by `(Ctx.base L A).eval R (fun _ => id)`. -/
 def cost (R : Read L A) : Asymptotic u :=
   (Ctx.base L A).eval R (fun _ => id)
 
+/-- The ub predicate in the probe model. -/
 def UB (R S : Read L A) (d : Asymptotic u) : Prop :=
   ∀ ⦃D : ι → Type⦄ [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
     ⦃Γ : Ctx L D⦄ ⦃x : ∀ i, D i → X i⦄,
     Γ.Assigns A x → Γ.eval R x ≤ Γ.eval S x + d
 
+/-- The bound condition, expressed by `∀ T, (R ⊔ T).cost ≤ (S ⊔ T).cost + d`. -/
 def Bound (R S : Read L A) (d : Asymptotic u) : Prop :=
   ∀ T, (R ⊔ T).cost ≤ (S ⊔ T).cost + d
 
@@ -70,6 +73,7 @@ theorem cost_mono (h : R ≤ S) : R.cost ≤ S.cost :=
 theorem cost_nonneg (R : Read L A) : 0 ≤ R.cost :=
   Ctx.eval_nonneg ..
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem le_iff_ub_zero : R ≤ S ↔ R.UB S 0 := by
   constructor
   · intro h D _ _ Γ x hx
@@ -83,38 +87,47 @@ theorem le_iff_ub_zero : R ≤ S ↔ R.UB S 0 := by
 theorem UB.cost (h : R.UB S d) : R.cost ≤ S.cost + d :=
   h (Ctx.assigns_base ..)
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_zero (h : R ≤ S) : R.UB S 0 :=
   le_iff_ub_zero.mp h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_refl (R : Read L A) : R.UB R 0 := ub_zero le_rfl
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.trans (h : R.UB S d) (k : S.UB T e) : R.UB T (d+e) := by
   intro D _ _ Γ x hx
   rw [add_comm d, ← add_assoc]
   exact (h hx).trans (add_le_add (k hx) le_rfl)
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.mono (h : R.UB S d) (hr : R' ≤ R) (hs : S ≤ S') :
     R'.UB S' d := by
   simpa using (ub_zero hr).trans (h.trans (ub_zero hs))
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.weaken (h : R.UB S d) (hd : d ≤ e) : R.UB S e :=
   fun _ _ _ _ _ hx => (h hx).trans (add_le_add le_rfl hd)
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.sup_left (h : R.UB S d) (T : Read L A) :
     (T ⊔ R).UB (T ⊔ S) d := by
   intro D _ _ Γ x hx
   rw [Ctx.eval_sup hx, Ctx.eval_sup hx, add_assoc]
   exact add_le_add le_rfl (h (hx.ext (Γ.request_ext T.rep x)))
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.sup_right (h : R.UB S d) (T : Read L A) :
     (R ⊔ T).UB (S ⊔ T) d := by
   rw [sup_comm R, sup_comm S]
   exact h.sup_left T
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.sup (h : R.UB S d) (k : R'.UB S' e) :
     (R ⊔ R').UB (S ⊔ S') (d+e) :=
   (h.sup_right _).trans (k.sup_left _)
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_of_approx (h : ∀ ε : ℝ, 0 < ε → R.UB S (d + Asymptotic.const u ε)) :
     R.UB S d := by
   intro D _ _ Γ x hx
@@ -123,6 +136,7 @@ theorem ub_of_approx (h : ∀ ε : ℝ, 0 < ε → R.UB S (d + Asymptotic.const 
   rw [add_assoc]
   exact h ε hε hx
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_finset_sup {κ : Type*} {d : Finset κ} {R S : κ → Read L A} {e : κ → Asymptotic u}
     (h : ∀ j ∈ d, (R j).UB (S j) (e j)) :
     (d.sup R).UB (d.sup S) (d.sum e) := by

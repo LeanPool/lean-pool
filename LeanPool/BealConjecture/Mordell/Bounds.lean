@@ -38,9 +38,12 @@ To go higher when that fails:
 
 namespace OAI.NumberTheory.Beal.Mordell.Cubic
 
+/-- The score for the Mordell finite exclusion, given by `f.H p ^ 3 + (f.disc + |f.disc|) * f.F
+  p ^ 2`. -/
 def score (f : Cubic ℤ) (p : ℤ × ℤ) :=
   f.H p ^ 3 + (f.disc + |f.disc|) * f.F p ^ 2
 
+/-- The far condition, expressed by `f.h p t ^ 2 < -f.disc * det p t ^ 2`. -/
 def Far (f : Cubic ℤ) (t p : ℤ × ℤ) : Prop :=
   f.h p t ^ 2 < -f.disc * det p t ^ 2
 

@@ -36,6 +36,8 @@ private def germIdeal : Ideal (∀ i, X i) where
     intro c x hx
     exact hx.mono fun i hi => by simp [hi]
 
+/-- The germ ring for the local jet construction, given by `(∀ i, X i) ⧸ germIdeal u X deriving
+  CommRing`. -/
 def GermRing : Type :=
   (∀ i, X i) ⧸ germIdeal u X
 deriving CommRing
@@ -44,6 +46,7 @@ namespace GermRing
 
 variable {X}
 
+/-- The constructor for the local jet construction, given by `Ideal.Quotient.mk _`. -/
 def mk : (∀ i, X i) →+* GermRing u X := Ideal.Quotient.mk _
 
 lemma surj : Function.Surjective (mk u (X := X)) :=
@@ -67,6 +70,7 @@ lemma cast_zero {n : ℕ} (h : ∀ i, (n : X i) = 0) :
 
 variable {Y : ι → Type} [∀ i, CommRing (Y i)]
 
+/-- The map of type `GermRing u X →+* GermRing u Y` used in the local jet construction. -/
 def map (f : ∀ i, X i →+* Y i) : GermRing u X →+* GermRing u Y :=
   Ideal.Quotient.lift _ ((mk u).comp (RingHom.pi fun i => (f i).comp (Pi.evalRingHom X i)))
     (fun _ hx => eq_zero.mpr (hx.mono fun i hi => (congrArg (f i) hi).trans (map_zero _)))
@@ -95,6 +99,7 @@ private lemma descW_map (x : W p n (∀ i, X i)) :
     descW (W.map (mk u) x) = rawW x :=
   RingHom.liftOfSurjective_comp_apply ..
 
+/-- The witt for the local jet construction, given by `descW.comp W.ofFull`. -/
 def witt : WittVector p (GermRing u X) →+* GermRing u (fun i => W p n (X i)) :=
   descW.comp W.ofFull
 

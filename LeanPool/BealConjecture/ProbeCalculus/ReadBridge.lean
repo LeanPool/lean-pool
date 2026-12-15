@@ -31,6 +31,7 @@ section
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
+/-- The reading for the probe model, given by `Read.mk A ⟨_,P.rep,f⟩`. -/
 @[no_expose] def Probe.read (P : Probe L I Y) (f : ∀ i, X i → Y i) : Read L A :=
   Read.mk A ⟨_,P.rep,f⟩
 
@@ -38,6 +39,7 @@ namespace World
 
 variable {x : W.Val X}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem sees_read
     {f : ∀ i, X i → Y i} (hf : ∀ᶠ i in u, (A i).Typed I (f i))
     {P : Probe L I Y} :
@@ -48,6 +50,7 @@ theorem sees_read
 
 end World
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Probe.read_mk (p : Raw L Y) {f : ∀ i, X i → Y i}
     (hf : ∀ᶠ i in u, (A i).Typed I (f i)) :
     (mk I p).read f = Read.mk A ⟨_,p,f⟩ :=
@@ -75,6 +78,7 @@ variable {f : ∀ i, X i → Y i}
 
 include hf
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 /-- Defect bound. -/
 theorem read_ub (P Q : Probe L I Y) :
     (P.read f : Read L A).UB (Q.read f) (P.defect Q) := by
@@ -86,6 +90,7 @@ theorem read_ub (P Q : Probe L I Y) :
   rw [mk_rep, mk_rep] at k
   exact k
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem read_mono {P Q : Probe L I Y} (h : P ≤ Q) :
     (P.read f : Read L A) ≤ Q.read f := by
   rw [Read.le_iff]
@@ -93,18 +98,22 @@ theorem read_mono {P Q : Probe L I Y} (h : P ≤ Q) :
   rw [sees_read hf, sees_read hf]
   exact fun k => ⟨k.1,k.2.mono h⟩
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem read_sup (P Q : Probe L I Y) :
     ((P ⊔ Q).read f : Read L A) = P.read f ⊔ Q.read f :=
   Read.ext fun _ _ hx => by simp [sees_read hf, hx]
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem read_tapSeq (s : ι → Plane) :
     ((tapSeq s : Probe L I Y).read f : Read L A) = Read.tapSeq s f :=
   Read.ext fun _ _ hx => by simp [sees_read hf, sees_tapSeq, has_tapSeq, hx.typed hf]
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem read_tap (a : Plane) :
     ((tap a : Probe L I Y).read f : Read L A) = Read.tap a f :=
   read_tapSeq hf _
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem read_congr {g : ∀ i, X i → Y i} (h : ∀ᶠ i in u, f i = g i)
     (P : Probe L I Y) :
     (P.read f : Read L A) = P.read g := by
@@ -114,6 +123,7 @@ theorem read_congr {g : ∀ i, X i → Y i} (h : ∀ᶠ i in u, f i = g i)
   simp only [sees_read hf, sees_read hg, hx, true_and]
   constructor <;> exact fun k => k.congr (h.mono fun _ hi => by rw [hi])
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem read_ub_bot (P : Probe L I Y) :
     (P.read f : Read L A).UB ⊥ (P.defect (tap 0)) := by
   simpa [read_tap hf] using read_ub hf P (tap 0)
@@ -138,6 +148,10 @@ variable {f : ∀ i, Y i → X i}
     (hf : ∀ᶠ i in u, (B i).Local (A i) (f i))
 include hf
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_read [∀ i, Finite (Z i)] [∀ i, AddCommGroup (Z i)]
     {g : ∀ i, X i → Z i} (hg : ∀ᶠ i in u, (A i).Typed I (g i))
     (P : Probe L I Z) :
@@ -170,6 +184,7 @@ variable {κ : Type} {v : Ultrafilter κ}
 variable {L : ι → Series v} {X Y : ι → κ → Type} {A : ∀ i j, Env (X i j)}
 variable [∀ i j, Finite (X i j)] [∀ i j, Nonempty (X i j)]
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_read [∀ i j, Finite (Y i j)] [∀ i j, AddCommGroup (Y i j)]
     (P : ∀ i, Probe (L i) I (Y i))
     {f : ∀ i j, X i j → Y i j}

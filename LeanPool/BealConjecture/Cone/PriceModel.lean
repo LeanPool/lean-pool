@@ -16,14 +16,20 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.Cone
 open OAI.NumberTheory.ExtendedRiemannHypothesis
 
+/-- The price data at an individual placement in the cone model. -/
 structure PriceAt (K : Type) [Field K] where
+  /-- The av of `PriceAt`, of type `AbsoluteValue K ℝ`. -/
   av : AbsoluteValue K ℝ
+  /-- The price of `PriceAt`, of type `PlanePrice av`. -/
   price : PlanePrice av
   onto : ∀ x : ℝ, 0 < x → ∃ a, av a = x
 
+/-- A cone pricing model equipped with its underlying index data. -/
 structure PriceModel where
+  /-- The k of `PriceModel`, of type `Type`. -/
   K : Type
   [field : Field K]
+  /-- The core of `PriceModel`, of type `PriceAt K`. -/
   core : PriceAt K
 
 attribute [instance] PriceModel.field
@@ -45,6 +51,7 @@ def int : Subring K where
 
 theorem mem_int {a : K} : a ∈ p.int ↔ p.av a ≤ 1 := Iff.rfl
 
+/-- The local model of type `PriceModel` used in the cone model. -/
 abbrev lab : PriceModel := ⟨K, p⟩
 
 end PriceAt
@@ -52,8 +59,11 @@ end PriceAt
 namespace PriceModel
 variable (L : PriceModel)
 
+/-- The av for the cone model, given by `L.core.av`. -/
 abbrev av : AbsoluteValue L.K ℝ := L.core.av
+/-- The price for the cone model, given by `L.core.price`. -/
 abbrev price : PlanePrice L.av := L.core.price
+/-- The int for the cone model, given by `L.core.int`. -/
 abbrev int : Subring L.K := L.core.int
 
 theorem onto : ∀ x : ℝ, 0 < x → ∃ a, L.av a = x := L.core.onto

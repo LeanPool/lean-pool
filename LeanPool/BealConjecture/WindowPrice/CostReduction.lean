@@ -29,8 +29,6 @@ theorem le (h : Asymptotic.const u x = a) (k : Asymptotic.const u y = b) :
 theorem eq (h : Asymptotic.const u x = a) (k : Asymptotic.const u y = b) :
     a = b → x = y := by rw [← h, ← k, Asymptotic.const_inj]; exact id
 
-theorem refl (u : Ultrafilter ι) (x : ℝ) : Asymptotic.const u x = Asymptotic.const u x := rfl
-
 theorem zero (u : Ultrafilter ι) : Asymptotic.const u 0 = 0 := map_zero _
 
 theorem add (h : Asymptotic.const u x = a) (k : Asymptotic.const u y = b) :
@@ -63,7 +61,8 @@ open Lean Meta Elab Tactic
 private def fill (u x : Expr) (c : Option Expr) : MetaM Expr := do
   if let some a := c then return a
   if x.headBeta.nat? == some 0 then return ← mkAppM ``zero #[u]
-  mkAppM ``refl #[u,x]
+  let constant ← mkAppM ``Asymptotic.const #[u]
+  mkEqRefl (← mkAppM ``DFunLike.coe #[constant, x])
 
 /-- The invariant is that the subexpression is real and uses standard instances.
 If not, the proof won't work: we may fail while constructing certificates or

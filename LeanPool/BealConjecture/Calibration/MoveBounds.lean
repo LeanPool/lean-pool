@@ -23,15 +23,20 @@ variable {K : Type} [Field K] [NumberField K] {m : ℕ}
 /-- The last two rows transmit a multiple of y plus a linear combination of the ciphers.
 The other rows allow completion to a unimodular matrix. -/
 structure Trans (s : Input K) where
+  /-- The `N` index of `Trans`, of type `ℕ`. -/
   N : ℕ
   pos : 0 < N
+  /-- The `A` parameter of `Trans`, of type `Matrix (Fin 2) (XCoord s.m) (𝓞 K`. -/
   A : Matrix (Fin 2) (XCoord s.m) (𝓞 K)
+  /-- The matrix of `Trans`, of type `Matrix (Coord s.m) (Coord s.m) (𝓞 K`. -/
   mat : Matrix (Coord s.m) (Coord s.m) (𝓞 K)
   unit : IsUnit mat
   row : ∀ (i : Fin 2),
     mat (.inr i) = (N : 𝓞 K) • (cipher s) (.inr i)
       + ∑ j : XCoord s.m, A i j • (cipher s) (.inl j)
 
+/-- The negation for the calibration of local costs, given by `.xOnly T.mat (pureH s (-U)
+  (-t))`. -/
 def Act.neg (s : Input K) (U t : ℝ) (T : Trans s) : Act K s.m :=
   .xOnly T.mat (pureH s (-U) (-t))
 
@@ -134,6 +139,8 @@ lemma neg_h_mem {t U : ℝ} (ht : 0 ≤ t) (htu : t ≤ U) (i : Letter s.m) :
   have ⟨h,h'⟩ := pure_h_mem s ht htu i
   exact ⟨neg_le_neg h', neg_nonpos.mpr h⟩
 
+/-- The idle vol of type `(idle : Act K m).Vol w where len _` used in the calibration of local
+  costs. -/
 def idleVol (w : ℝ) : (idle : Act K m).Vol w where
   len _ := logScale w
   rank _ := 0

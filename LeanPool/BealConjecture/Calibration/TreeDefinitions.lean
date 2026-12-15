@@ -38,6 +38,7 @@ structure Bounds (s : Input K) (D : ℕ) (g : Rate) : Prop where
 open Classical in
 /-- Inputs to the selection procedure. -/
 structure Run (s : Input K) (C : TestPrice K) (D : ℕ) (g : Rate) (ε : ℝ) where
+  /-- The fam of `Run`, of type `Width.Family K`. -/
   fam : Width.Family K
   good : fam.Good C.cost g D ε
   one : 1 < D
@@ -49,7 +50,9 @@ structure Run (s : Input K) (C : TestPrice K) (D : ℕ) (g : Rate) (ε : ℝ) wh
 open Classical in
 /-- One node. -/
 structure Node (K : Type) [Field K] [NumberField K] (A J : Type) where
+  /-- The `f` function of `Node`, of type `Frame K A J`. -/
   f : Frame K A J
+  /-- The ix of `Node`, of type `A → ℕ`. -/
   ix : A → ℕ
 
 variable {s : Input K} {C : TestPrice K} {D : ℕ} {g : Rate} {ε : ℝ}
@@ -57,6 +60,7 @@ variable {s : Input K} {C : TestPrice K} {D : ℕ} {g : Rate} {ε : ℝ}
 variable {A J : Type}
 
 open Classical in
+/-- The erase of type `Node K A Empty` used in the calibration of local costs. -/
 def Node.erase (x : Node K A J) : Node K A Empty := ⟨x.f.erase, x.ix⟩
 
 open Classical in
@@ -65,10 +69,14 @@ def freq (g : Rate) (l : ℕ) : ℝ :=
   exp ((g.r 10000 - l) * g.r 50000)
 
 open Classical in
+/-- The band for the calibration of local costs, given by `s.band.scale (freq g l) (exp_pos
+  _)`. -/
 def band (s : Input K) (g : Rate) (l : ℕ) : Band :=
   s.band.scale (freq g l) (exp_pos _)
 
 open Classical in
+/-- The mgf for the calibration of local costs, given by `𝔼 i, exp (g.r (-5200) * ((𝔼 j, h j) -
+  h i))`. -/
 def mgf (g : Rate) [Fintype A] (h : A → ℝ) : ℝ :=
   𝔼 i, exp (g.r (-5200) * ((𝔼 j, h j) - h i))
 
@@ -77,6 +85,8 @@ namespace Run
 variable (r : Run s C D g ε)
 
 open Classical in
+/-- The root for the calibration of local costs, given by `g.n 500000 f := .root (g.r 11000) (2
+  * (r.fam.leaf (g.n 500000)).width)`. -/
 def root : Node K Unit Empty where
   ix _ := g.n 500000
   f := .root (g.r 11000) (2 * (r.fam.leaf (g.n 500000)).width)
@@ -101,13 +111,18 @@ def data : SweepData K r.fam.q A J where
   base := (𝔼 a, x.f.h a) - g.r 6000
 
 open Classical in
+/-- The denom for the calibration of local costs, given by `r.fam.angle.ω * r.fam.q *
+  Fintype.card A`. -/
 def denom (A : Type) [Fintype A] : ℝ :=
   r.fam.angle.ω * r.fam.q * Fintype.card A
 
 open Classical in
+/-- The price for the calibration of local costs, given by `C.cost (r.data x).test / r.denom
+  A`. -/
 def price : ℝ := C.cost (r.data x).test / r.denom A
 
 open Classical in
+/-- The gap for the calibration of local costs, given by `r.price x - x.f.pred (g.r 200000)`. -/
 def gap : ℝ := r.price x - x.f.pred (g.r 200000)
 
 open Classical in
@@ -152,11 +167,13 @@ def refPrice : ℝ :=
   (𝔼 j, x.f.h j) * Module.finrank ℚ K * (∑ i : Letter s.m, shift D i)
 
 open Classical in
+/-- The heights of type `Set ℝ` used in the calibration of local costs. -/
 def heights : Set ℝ :=
   {y | ∃ (A J : Type) (_ : Fintype A) (_ : DecidableEq A) (_ : Nonempty A) (_ : Fintype J)
       (x : Node K A J), r.Valid l x ∧ y = r.gap x}
 
 open Classical in
+/-- The chosen data for the calibration of local costs, with `room` among its fields. -/
 structure Chosen : Prop extends r.Valid l x where
   room : l < g.n 10000
   next (y : ℝ) : y ∈ r.heights (l+1) → y ≤ r.gap x + g.r (-2000)
@@ -168,6 +185,8 @@ end Run
 variable [Fintype A] {q : ℕ} (S : State s q A)
 
 open Classical in
+/-- The test for the calibration of local costs, given by `(if a.mark then S.marks else
+  S.oldMarks) + S.taps a.act`. -/
 def Move.test (a : Move s D) : Test K S.P.env :=
   (if a.mark then S.marks else S.oldMarks) + S.taps a.act
 

@@ -19,6 +19,7 @@ open OAI.NumberTheory.Beal.Cone Filter
 
 variable {ι κ : Type} (u : Ultrafilter ι) {v : Ultrafilter κ}
 
+/-- The packing of type `Series (tensor u v)` used in the probe model. -/
 abbrev Series.pack (L : ι → Series v) : Series (tensor u v) :=
   ⟨fun z => (L z.1).lab z.2⟩
 

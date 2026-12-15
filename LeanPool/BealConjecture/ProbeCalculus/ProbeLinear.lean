@@ -61,18 +61,22 @@ end Raw
 namespace Probe
 
 open scoped Classical in
+/-- The ask for the probe model, given by `mk I (P.rep.ask Q.rep f)`. -/
 def ask (P : Probe L I X) (Q : Probe L J Y) (f : ∀ i, X i →+ Y i) : Probe L I X :=
   mk I (P.rep.ask Q.rep f)
 
 open scoped Classical in
+/-- The tr for the probe model, given by `mk J (P.rep.tr I Q.rep f)`. -/
 def tr (P : Probe L I X) (Q : Probe L J Y) (f : ∀ i, X i →+ Y i) : Probe L J Y :=
   mk J (P.rep.tr I Q.rep f)
 
 open scoped Classical in
+/-- The pullback for the probe model, given by `(tap a).ask P f`. -/
 def pull (P : Probe L I Y) (a : Plane) (f : ∀ i, X i →+ Y i) : Probe L I X :=
   (tap a).ask P f
 
 open scoped Classical in
+/-- The transfer for the probe model, given by `P.tr Q f`. -/
 def transfer (Q : Probe L I Y) (f : ∀ i, X i →+ Y i)
     (P : Probe L I X) : Probe L I Y :=
   P.tr Q f
@@ -80,6 +84,7 @@ def transfer (Q : Probe L I Y) (f : ∀ i, X i →+ Y i)
 end Probe
 
 open scoped Classical in
+/-- The send of type `W.Val X →+ W.Val Y where toFun x i w` used in the probe model. -/
 def World.send (W : World L) (f : ∀ i, X i →+ Y i) : W.Val X →+ W.Val Y where
   toFun x i w := f i (x i w)
   map_zero' := funext fun i => funext fun _ => map_zero (f i)

@@ -56,6 +56,7 @@ open Ctx
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
     {R S : Read L A} {b c : ∀ i, Body (L.lab i) (X i)}
 
+/-- The realizes predicate in the probe model. -/
 def Realizes (R : Read L A) (b : ∀ i, Body (L.lab i) (X i)) : Prop :=
   ∀ ⦃D : ι → Type⦄ [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
     ⦃Γ : Ctx L D⦄ ⦃x : ∀ i, D i → X i⦄,
@@ -64,6 +65,7 @@ def Realizes (R : Read L A) (b : ∀ i, Body (L.lab i) (X i)) : Prop :=
 
 variable {x : ∀ i, D i → X i}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 /-- Can evaluate a sup by adding the realizing body first. -/
 theorem Realizes.eval_sup (h : R.Realizes b) (hx : Γ.Assigns A x) (S : Read L A) :
     Γ.eval (R ⊔ S) x =
@@ -79,10 +81,12 @@ theorem Realizes.eval_sup (h : R.Realizes b) (hx : Γ.Assigns A x) (S : Read L A
     (Γ.more c).price - _ + (((Γ.more c).request S.rep x).price - _ - _)
   abel
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem realizes_bot : (⊥ : Read L A).Realizes (fun _ => 0) := by
   intro D _ _ Γ x hx
   simp only [eval_bot hx, Body.comap_zero, (free_zero Γ).price, sub_self]
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Realizes.sup (h : R.Realizes b) (k : S.Realizes c) :
     (R ⊔ S).Realizes (fun i => b i + c i) := by
   intro D _ _ Γ x hx
@@ -93,6 +97,7 @@ theorem Realizes.sup (h : R.Realizes b) (k : S.Realizes c) :
   simp only [Body.comap_add]
   abel
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem realizes_finset_sup {κ : Type*} {d : Finset κ}
     {R : κ → Read L A} {b : κ → ∀ i, Body (L.lab i) (X i)}
     (h : ∀ j ∈ d, (R j).Realizes (b j)) :
@@ -110,6 +115,7 @@ theorem Realizes.cost (h : R.Realizes b) :
   simp only [Body.comap_id]
   rfl
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Realizes.comap [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
     (h : R.Realizes b) {f : ∀ i, Y i → X i}
     (hf : ∀ᶠ i in u, (B i).Local (A i) (f i)) :
@@ -118,6 +124,7 @@ theorem Realizes.comap [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
   rw [eval_comap hx, h (hx.map hf)]
   simp only [Body.comap_comap, Function.comp_def]
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem realizes_add_tap_zero_iff (f : ∀ i, X i → Y i) :
     R.Realizes (fun i => Body.tap (L.lab i) 0 (f i) + b i) ↔ R.Realizes b := by
   unfold Realizes
@@ -127,10 +134,12 @@ theorem realizes_add_tap_zero_iff (f : ∀ i, X i → Y i) :
   rw [← Free.price_add (hx.2.map f) (fun i => (b i).comap (x i))]
   rfl
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem Realizes.add_tap_zero (h : R.Realizes b) (f : ∀ i, X i → Y i) :
     R.Realizes (fun i => Body.tap (L.lab i) 0 (f i) + b i) :=
   (realizes_add_tap_zero_iff f).mpr h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Realizes.congr (h : R.Realizes b) (hbc : ∀ᶠ i in u, b i = c i) :
     R.Realizes c := by
   intro D _ _ Γ x hx
@@ -138,6 +147,7 @@ theorem Realizes.congr (h : R.Realizes b) (hbc : ∀ᶠ i in u, b i = c i) :
   exact congrArg (· - Γ.price)
     (price_congr rfl (hbc.mono fun _ hi => by simp only [more_b, hi]))
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Realizes.of_frame (h : R.Realizes b)
     (he : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in u,
       (b i).FrameLE (c i) ε ∧ (c i).FrameLE (b i) ε) :
@@ -150,6 +160,7 @@ theorem Realizes.of_frame (h : R.Realizes b)
     (price_le_of_fle rfl ((p.comap x).add_left Γ.b))
     (price_le_of_fle rfl ((q.comap x).add_left Γ.b)))
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Realizes.ub (h : R.Realizes b) (k : S.Realizes c) {d : ι → ℝ}
     (he : ∀ᶠ i in u, (b i).FrameLE (c i) (d i)) :
     R.UB S (Asymptotic.mk u d) := by
@@ -163,6 +174,7 @@ theorem Realizes.ub (h : R.Realizes b) (k : S.Realizes c) {d : ι → ℝ}
   exact (((hi.comap (x i)).add_left (Γ.b i)).cost (Γ.A i)
     (hs.add_right _) (hs.add_right _))
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem Realizes.le (h : R.Realizes b) (k : S.Realizes c)
     (he : ∀ᶠ i in u, b i ≤ c i) : R ≤ S := by
   apply le_iff_ub_zero.mpr
@@ -177,6 +189,7 @@ private theorem mix_le_max (x y : ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
         (mul_le_mul_of_nonneg_left (le_max_right ..) ht.1)
     _ = _ := by ring
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem le_sup_of_slide {Rm : Read L A} {bm : ∀ i, Body (L.lab i) (X i)}
     (h : R.Realizes b) (k : S.Realizes c) (hm : Rm.Realizes bm)
     (he : ∀ᶠ i in u, ∃ t ∈ Set.Icc (0 : ℝ) 1, Body.Slide t (b i) (c i) (bm i)) :
@@ -204,6 +217,7 @@ section Body
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 variable {b : ∀ i, Body (L.lab i) (Y i)}
 
+/-- The of body of type `ProbeRequest L X` used in the probe model. -/
 abbrev ProbeRequest.ofBody (h : Valid L b) (f : ∀ i, X i → Y i) : ProbeRequest L X :=
   ⟨_, Raw.ofBody h, f⟩
 

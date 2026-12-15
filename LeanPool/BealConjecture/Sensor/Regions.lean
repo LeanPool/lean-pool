@@ -121,6 +121,7 @@ private theorem mem_region_of_min {r : ℝ} (hr : B.lo < r)
 
 variable (B)
 
+/-- The winner data for the sensor construction, with `gt`, `mem` among its fields. -/
 structure Winner (j : Fin (N + 1)) (r : ℝ) : Prop where
   gt : B.lo < r
   mem : r ∈ region B j

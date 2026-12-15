@@ -40,6 +40,8 @@ theorem send_full (i : D) :
   exact (has_full_iff (P.win i).cut.partition_parts ⟨P.core i⟩ (R.radial_full i (P.core i))).symm
 
 open scoped Classical in
+/-- The signal body for the sensor construction, given by `(Leg.power (L.series.lab k)
+  (R.sensed i k.1)).atSite (up (height S.h T))`. -/
 def signalBody (i : D) (k : L.ι) : Body (L.series.lab k) (R.Data k) :=
   (Leg.power (L.series.lab k) (R.sensed i k.1)).atSite (up (height S.h T))
 

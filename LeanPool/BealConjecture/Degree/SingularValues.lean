@@ -52,6 +52,7 @@ variable (v : AbsoluteValue K ℝ)
 
 section log
 
+/-- The sp for the determinant degree bound, given by `log (v x)`. -/
 def sp (x : Kˣ) : ℝ := log (v x)
 
 theorem exp_sp (x : Kˣ) : exp (sp v x) = v x := exp_log (v.pos x.ne_zero)
@@ -81,6 +82,7 @@ end log
 
 variable [DecidableEq n] [Fintype n]
 
+/-- The lcd for the determinant degree bound, given by `sp v (GeneralLinearGroup.det A)`. -/
 def lcd (A : GL n K) : ℝ := sp v (GeneralLinearGroup.det A)
 
 theorem exp_lcd (A : GL n K) : exp (lcd v A) = v A.val.det := exp_sp ..

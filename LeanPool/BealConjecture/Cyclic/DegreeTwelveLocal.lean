@@ -25,9 +25,12 @@ open Real Shape
 
 variable {K : Type*} [Field K]
 
+/-- The parameter for the cyclic number-field estimates, given by `i * (u + v)`. -/
 def A (i u v : K) := i * (u + v)
+/-- The parameter for the cyclic number-field estimates, given by `u - v`. -/
 def B (u v : K) := u - v
 
+/-- The rot for the cyclic number-field estimates, given by `![u, i*u, -u, -(i*u)]`. -/
 def rot (i u : K) : Fin 4 → K := ![u, i*u, -u, -(i*u)]
 
 theorem rot_pow (i u : K) (hi : square.Root i) (j : Fin 4) : rot i u j ^ 4 = u ^ 4 := by
@@ -35,12 +38,18 @@ theorem rot_pow (i u : K) (hi : square.Root i) (j : Fin 4) : rot i u j ^ 4 = u ^
   have h : i^4 = 1 := by linear_combination (i^2 - 1)*hi
   fin_cases j <;> simp [rot, mul_pow, h, (show Even (4:ℕ) from ⟨2, rfl⟩).neg_pow]
 
+/-- The parameter for the cyclic number-field estimates, given by `31/8`. -/
 def q : ℝ := 31/8
+/-- The e₂ for the cyclic number-field estimates, given by `if p.val = 2 then 1 else 0`. -/
 def e₂ (p : Nat.Primes) : ℝ := if p.val = 2 then 1 else 0
+/-- The e₃ for the cyclic number-field estimates, given by `if p.val = 3 then 1 else 0`. -/
 def e₃ (p : Nat.Primes) : ℝ := if p.val = 3 then 1 else 0
 
+/-- The growth rate for the cyclic number-field estimates, given by `0.2001`. -/
 def rate : ℝ := 0.2001
+/-- The fee for the cyclic number-field estimates, given by `e₂ p + e₃ p / 2`. -/
 def fee (p : Nat.Primes) := e₂ p + e₃ p / 2
+/-- The capacity for the cyclic number-field estimates, given by `(2/3) * e₂ p`. -/
 def cap (p : Nat.Primes) := (2/3) * e₂ p
 
 theorem es (p : Nat.Primes) : 0 ≤ e₂ p ∧ 0 ≤ e₃ p ∧ e₂ p + e₃ p ≤ 1 := by
@@ -58,8 +67,10 @@ variable {p : Nat.Primes}
 def Good (p : Nat.Primes) (a b : PadicAlgCl p.val) (g : ℝ) : Prop :=
   hex.Local p q (a / b) (g - hex.padMin a b) ∧ hex.padMin a b ≤ cap p
 
+/-- The point for the cyclic number-field estimates, given by `Good p (A i u v) (B u v)`. -/
 def Point (p : Nat.Primes) (i u v : PadicAlgCl p.val) := Good p (A i u v) (B u v)
 
+/-- The packet predicate in the cyclic number-field estimates. -/
 def Packet (p : Nat.Primes) (i u v : PadicAlgCl p.val) (m : ℝ) : Prop :=
   ∃ g₀ g₁ g₂ g₃,
     Point p i u v g₀ ∧ Point p i (i*u) v g₁ ∧ Point p i (-u) v g₂ ∧ Point p i (-(i*u)) v g₃ ∧
@@ -164,11 +175,16 @@ private theorem near {j : PadicAlgCl p.val} (b : Bool)
   rw [div_mul_cancel₀ _ vb.ne, zero_add] at va'
   exact ⟨hjt.bound, by rw [va'.padVal, vb.padVal, min_self]⟩
 
+/-- The truncation for the cyclic number-field estimates, given by `m - 3 * e₂ p - 9/4 * e₃ p`. -/
 def truncation (p : Nat.Primes) (m : ℝ) :=
   m - 3 * e₂ p - 9/4 * e₃ p
 
+/-- The coef for the cyclic number-field estimates, given by `score q (hex.weightLog b) 1
+  (2/3)`. -/
 def coef (b : Bool) := score q (hex.weightLog b) 1 (2/3)
 
+/-- The active gain for the cyclic number-field estimates, given by `2 * hex.vf p.val b +
+  truncation p m * coef b + e₂ p / 3`. -/
 def activeGain (p : Nat.Primes) (m : ℝ) (b : Bool) :=
   2 * hex.vf p.val b + truncation p m * coef b + e₂ p / 3
 
@@ -199,6 +215,7 @@ private theorem active {j : PadicAlgCl p.val} (b : Bool)
   · unfold cap
     linarith
 
+/-- The inactive gain for the cyclic number-field estimates, given by `-fee p + 2/3 * e₂ p`. -/
 def inactiveGain (p : Nat.Primes) := -fee p + 2/3 * e₂ p
 
 private theorem avg (p : Nat.Primes) (hm : 3 ≤ m) :

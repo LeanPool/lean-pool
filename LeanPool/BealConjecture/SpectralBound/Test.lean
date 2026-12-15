@@ -32,6 +32,7 @@ def signals (t : ℝ) : NeutralSubstitution.Signals K S.P.env (A × Fin q) where
   t j := S.d j.1 + t
 
 open scoped Classical in
+/-- The lock test of type `Test K S.P.env` used in the spectral bound. -/
 def lockTest (U : ℝ) : Test K S.P.env :=
   (∑ j : A × Fin q, ∑ i, S.ask (fun x => cipherVal s (S.X j x) i) (S.d j.1 + U)) +
   (∑ j : A × Fin q, ∑ i, S.ask (fun x => S.Z j x i) (S.d j.1))

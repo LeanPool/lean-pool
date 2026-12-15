@@ -93,6 +93,7 @@ private theorem cauchy_aux [Fintype X]
 
 variable [Fintype X]
 
+/-- The anorm for the Gauss price model, given by `∑ x, ‖MvPolynomial.eval₂Hom σ z (P x)‖`. -/
 def anorm (σ : A →+* ℂ) (z : ν → ℂ) (P : X → MvPolynomial ν A) :=
   ∑ x, ‖MvPolynomial.eval₂Hom σ z (P x)‖
 

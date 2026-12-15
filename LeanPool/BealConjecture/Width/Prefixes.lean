@@ -22,11 +22,14 @@ variable {P : Setup K D} {A : Type} [Fintype A] [DecidableEq A] (r : Run P A)
 namespace Setup
 variable (P)
 
+/-- The co for the width estimate, given by `Fin (2 * P.N i - 1)`. -/
 abbrev CO (i : P.L.ι) := Fin (2 * P.N i - 1)
 
+/-- The inp for the width estimate, given by `widen P.angle (ig (P.N i) s j)`. -/
 def inp (s : ℝ) (i : P.L.ι) (j : Fin (P.N i)) :=
   widen P.angle (ig (P.N i) s j)
 
+/-- The bump for the width estimate, given by `cap P.angle (P.N i) H j`. -/
 def bump (H : ℝ) (i : P.L.ι) (j : Fin (P.N i)) :=
   cap P.angle (P.N i) H j
 
@@ -48,19 +51,26 @@ def pfx (a : A) (i : P.L.ι) (k : P.CO i) (z : r.large.Assign) :=
 
 variable {ι : Type} {u : Ultrafilter ι} {L : Series u}
 
+/-- The restriction mask for the width estimate, given by `Probe.mask P.angle.mid 0 (up (og
+  (P.N i) s r.H k))`. -/
 def mask {G : ι → Type} [∀ i, Finite (G i)] [∀ i, AddCommGroup (G i)]
     (s : ℝ) (i : P.L.ι) (k : P.CO i) : Probe L P.angle.all G :=
   Probe.mask P.angle.mid 0 (up (og (P.N i) s r.H k))
 
 variable (W : World L) (x : W.Val (fun _ => r.large.Assign))
 
+/-- The given condition, expressed by `∀ a i (j : Bool × Fin (P.N i)), W.At (up (h i j.2)) (fun
+  z w => r.digits a i (x z w) j)`. -/
 def Given (h : ∀ i, Fin (P.N i) → ℝ) : Prop :=
   ∀ a i (j : Bool × Fin (P.N i)),
     W.At (up (h i j.2)) (fun z w => r.digits a i (x z w) j)
 
+/-- The prefixes condition, expressed by `∀ a i k, W.Has (r.mask s i k) (fun z w => r.pfx a i k
+  (x z w))`. -/
 def Prefixes (s : ℝ) : Prop :=
   ∀ a i k, W.Has (r.mask s i k) (fun z w => r.pfx a i k (x z w))
 
+/-- The loaded data for the width estimate, with `ax`, `high`, `given` among its fields. -/
 structure Loaded (s : ℝ) : Prop where
   ax : W.Assigns (fun _ => r.large.env) x
   high : r.H ≤ s

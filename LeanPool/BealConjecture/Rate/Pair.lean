@@ -20,43 +20,68 @@ open Real
 
 /-- Lower and upper bounds, lower encoded by bounding the negative. -/
 structure Box where
+  /-- The l of `Box`, of type `U`. -/
   l : U
+  /-- The `u` parameter of `Box`, of type `U`. -/
   u : U
   deriving BEq, Repr, Inhabited
 
 namespace Box
 
+/-- The any of type `Box` used in the rate certificate. -/
 def any : Box := ⟨.any, .any⟩
+/-- The rung of type `Box` used in the rate certificate. -/
 def rung (i : ℤ) : Box := ⟨.neg i, .pos i⟩
+/-- The zero value of type `Box` used in the rate certificate. -/
 def zero : Box := ⟨.zero, .zero⟩
+/-- The unit value for the rate certificate, given by `rung 0`. -/
 def one : Box := rung 0
 
+/-- The nn of type `Box` used in the rate certificate. -/
 def nn : Box := ⟨.zero, .any⟩
 
+/-- The inter of type `Box` used in the rate certificate. -/
 def inter (a b : Box) : Box := ⟨a.l.min b.l, a.u.min b.u⟩
+/-- The above of type `Box` used in the rate certificate. -/
 def above (a : Box) : Box := ⟨a.l, .any⟩
 def below (a : Box) : Box := ⟨.any, a.u⟩
 
+/-- The le for the rate certificate, given by `a.u.nonpos b.l`. -/
 def le (a b : Box) : Bool := a.u.nonpos b.l
+/-- The lt for the rate certificate, given by `(a.u.add b.l).negative`. -/
 def lt (a b : Box) : Bool := (a.u.add b.l).negative
 
+/-- The negation of type `Box` used in the rate certificate. -/
 def neg (a : Box) : Box := ⟨a.u, a.l⟩
+/-- The addition of type `Box` used in the rate certificate. -/
 def add (a b : Box) : Box := ⟨a.l.add b.l, a.u.add b.u⟩
+/-- The subtraction for the rate certificate, given by `add a (neg b)`. -/
 def sub (a b : Box) : Box := add a (neg b)
+/-- The multiplication of type `Box` used in the rate certificate. -/
 def mul (a b : Box) : Box :=
   ⟨U.mul a.l a.u b.u b.l, U.mul a.l a.u b.l b.u⟩
+/-- The inverse of type `Box` used in the rate certificate. -/
 def inv (a : Box) : Box :=
   ⟨U.inv a.u a.l, U.inv a.l a.u⟩
+/-- The division for the rate certificate, given by `mul a (inv b)`. -/
 def div (a b : Box) : Box := mul a (inv b)
 
+/-- The max of type `Box` used in the rate certificate. -/
 def max (a b : Box) : Box := ⟨a.l.min b.l, a.u.max b.u⟩
+/-- The min of type `Box` used in the rate certificate. -/
 def min (a b : Box) : Box := ⟨a.l.max b.l, a.u.min b.u⟩
+/-- The abs for the rate certificate, given by `(a.max a.neg).inter nn`. -/
 def abs (a : Box) : Box := (a.max a.neg).inter nn
+/-- The sq for the rate certificate, given by `(a.mul a).inter nn`. -/
 def sq (a : Box) : Box := (a.mul a).inter nn
 
+/-- The exp of type `Box` used in the rate certificate. -/
 def exp (a : Box) : Box := ⟨a.l.expL, a.u.expU⟩
+/-- The log nn of type `Box` used in the rate certificate. -/
 def logNN (a : Box) : Box := ⟨U.logL a.l a.u, U.logU a.l a.u⟩
+/-- The log for the rate certificate, given by `logNN a.abs`. -/
 def log (a : Box) : Box := logNN a.abs
+/-- The sqrt of type `Box` used in the rate certificate. -/
 def sqrt (a : Box) : Box := ⟨a.l.sqrtL, a.u.sqrtU⟩
 
 end Box
@@ -220,16 +245,20 @@ end Fits
 
 namespace Box
 
+/-- The floor for the rate certificate, given by `let l := ((a.sub .one).max .zero).l ⟨l,
+  (a.max .zero).u⟩`. -/
 def floor (a : Box) : Box :=
   let l := ((a.sub .one).max .zero).l
   ⟨l, (a.max .zero).u⟩
 
+/-- The ceil of type `Box` used in the rate certificate. -/
 def ceil (a : Box) : Box :=
   ⟨(a.max .zero).l, ((a.add .one).max .zero).u⟩
 
 /-- Box for literals up to this scale. -/
 def tiny : Box := ⟨.neg 0, .pos 1⟩
 
+/-- The literal for the rate certificate, selected by cases on `n == 0`. -/
 def lit (n : ℕ) : Box :=
   if n == 0 then .zero
   else if n == 1 then .one
@@ -336,9 +365,13 @@ theorem _root_.OAI.NumberTheory.Beal.Rate.r_anti {s t : Rate} (hst : s ≤ t) {k
 
 namespace Box
 
+/-- The home for the rate certificate, given by `rung (k * res)`. -/
 def home (k : ℤ) := rung (k * res)
+/-- The home ok for the rate certificate, given by `decide ((k * res).natAbs ≤ cap.toNat)`. -/
 def homeOK (k : ℤ) : Bool := decide ((k * res).natAbs ≤ cap.toNat)
 
+/-- The foreign for the rate certificate, given by `if 0 < k then ⟨.neg 0, .any⟩ else if k < 0
+  then ⟨.zero, .pos 0⟩ else .one`. -/
 def foreign (k : ℤ) : Box :=
   if 0 < k then ⟨.neg 0, .any⟩ else if k < 0 then ⟨.zero, .pos 0⟩ else .one
 
@@ -369,9 +402,13 @@ theorem foreign (s t : Rate) (k : ℤ) :
 
 end Fits
 
+/-- The smaller for the rate certificate, given by `(foreign k).inter (if k < 0 then (home
+  k).above else (home k).below)`. -/
 def Box.smaller (k : ℤ) : Box :=
   (foreign k).inter (if k < 0 then (home k).above else (home k).below)
 
+/-- The larger for the rate certificate, given by `(foreign k).inter (if k < 0 then (home
+  k).below else (home k).above)`. -/
 def Box.larger (k : ℤ) : Box :=
   (foreign k).inter (if k < 0 then (home k).below else (home k).above)
 

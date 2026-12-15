@@ -32,16 +32,22 @@ section
 variable (K : Type) [Field K] [NumberField K] {X : Type} (A : Env X)
 
 open scoped Classical in
+/-- A local tap request with a cut and an evaluation map. -/
 @[ext] structure Tap where
+  /-- The cut of `Tap`, of type `Cut`. -/
   cut : Cut
+  /-- The `x` input of `Tap`, of type `X → 𝓞 K`. -/
   x : X → 𝓞 K
   typed : A.Typed cut.I x
   /-- Ask for the output mod `m`; `m=0` denotes an exact tap. -/
   m : ℕ
 
 open scoped Classical in
+/-- The local data defining a window test. -/
 @[ext] structure Win where
+  /-- The cut of `Win`, of type `Cut`. -/
   cut : Cut
+  /-- The `x` input of `Win`, of type `X → 𝓞 K`. -/
   x : X → 𝓞 K
   typed : A.Typed cut.I x
   /-- Denominator. Ask for the window on integral signal `x`, with
@@ -54,6 +60,7 @@ open scoped Classical in
   nonneg : 0 ≤ tau
 
 open scoped Classical in
+/-- One command in a window-price test. -/
 inductive Cmd where
   | tap (t : Tap K A)
   | win (w : Win K A) (D : Band)
@@ -66,18 +73,22 @@ end
 variable {K : Type} [Field K] [NumberField K] {X Y : Type} {A : Env X} {E : Env Y}
 
 open scoped Classical in
+/-- The marker of type `Win K A` used in the window price calculus. -/
 @[simps!] def Win.marker (I : Sector) (x : X → 𝓞 K) (tx : A.Typed I x) : Win K A :=
   ⟨.full I, x, tx, 1, one_ne_zero, 0, le_rfl⟩
 
 open scoped Classical in
+/-- The pullback of type `Tap K E` used in the window price calculus. -/
 @[simps] def Tap.pull {f : Y → X} (hf : E.Local A f) (t : Tap K A) : Tap K E :=
   {t with x := t.x ∘ f, typed := t.typed.comp hf}
 
 open scoped Classical in
+/-- The pullback of type `Win K E` used in the window price calculus. -/
 @[simps] def Win.pull {f : Y → X} (hf : E.Local A f) (w : Win K A) : Win K E :=
   {w with x := w.x ∘ f, typed := w.typed.comp hf}
 
 open scoped Classical in
+/-- Pull a command back along a local map of environments. -/
 @[simp] def Cmd.pull {f : Y → X} (hf : E.Local A f) : Cmd K A → Cmd K E
   | .tap t => .tap (t.pull hf)
   | .win w D => .win (w.pull hf) D
@@ -90,11 +101,14 @@ def Win.rms [Finite X] (w : Win K A) : ℝ :=
     (𝔼 σ : K →+* ℂ, 𝔼 x, ‖σ ((w.x x : K) / w.d)‖ ^ 2)) / 2
 
 open scoped Classical in
+/-- The fee attached to a window-price command. -/
 @[simp] def Cmd.fee [Finite X] : Cmd K A → ℝ
   | .tap _ => 0
   | .win w D => w.cut.I.mass * D.width * (psi (D.lo / D.hi) + w.rms)
 
 open scoped Classical in
+/-- The discount of type `Cmd K A → ℝ | .tap _ => 0 | .win w D => w.tau / D.hi` used in the
+  window price calculus. -/
 @[simp] def Cmd.discount : Cmd K A → ℝ
   | .tap _ => 0
   | .win w D => w.tau / D.hi
@@ -102,23 +116,32 @@ open scoped Classical in
 namespace Test
 
 open scoped Classical in
+/-- The run of type `Test K A` used in the window price calculus. -/
 def run (c : Cmd K A) (h : ℝ) : Test K A := {(c, h)}
 
 open scoped Classical in
+/-- The tap request for the window price calculus, given by `run (.tap t)`. -/
 abbrev tap (t : Tap K A) : ℝ → Test K A := run (.tap t)
 
 open scoped Classical in
+/-- The win for the window price calculus, given by `run (.win w D)`. -/
 abbrev win (w : Win K A) (D : Band) : ℝ → Test K A := run (.win w D)
 
 open scoped Classical in
+/-- The pullback for the window price calculus, given by `Multiset.mapAddMonoidHom fun ch =>
+  (ch.1.pull hf, ch.2)`. -/
 def pull {f : Y → X} (hf : E.Local A f) : Test K A →+ Test K E :=
   Multiset.mapAddMonoidHom fun ch => (ch.1.pull hf, ch.2)
 
 open scoped Classical in
+/-- The rescaling for the window price calculus, given by `Multiset.mapAddMonoidHom fun ch =>
+  (ch.1, g * ch.2)`. -/
 def scale (g : ℝ) : Test K A →+ Test K A :=
   Multiset.mapAddMonoidHom fun ch => (ch.1, g * ch.2)
 
 open scoped Classical in
+/-- The discount for the window price calculus, given by `Multiset.mapAddMonoidHom fun ch =>
+  (ch.1, ch.2 - κ * ch.1.discount)`. -/
 def discount (κ : ℝ) : Test K A →+ Test K A :=
   Multiset.mapAddMonoidHom fun ch => (ch.1, ch.2 - κ * ch.1.discount)
 
@@ -128,6 +151,7 @@ def fee [Finite X] : Test K A →+ ℝ :=
   Multiset.sumAddMonoidHom.comp (Multiset.mapAddMonoidHom fun ch => ch.1.fee)
 
 open scoped Classical in
+/-- The all condition, expressed by `∀ w D h, (.win w D, h) ∈ t → p w`. -/
 def All (p : Win K A → Prop) (t : Test K A) : Prop :=
   ∀ w D h, (.win w D, h) ∈ t → p w
 

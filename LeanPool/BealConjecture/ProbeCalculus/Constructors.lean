@@ -97,6 +97,7 @@ theorem valid_shift (hb : Valid L b) (s : ι → Plane) :
 
 namespace Raw
 
+/-- The of body of type `Raw L X where Y _` used in the probe model. -/
 abbrev ofBody (hb : Valid L b) : Raw L X where
   Y _ := Unit
   B _ := Env.atom default Unit
@@ -105,12 +106,15 @@ abbrev ofBody (hb : Valid L b) : Raw L X where
   valid := valid_comap hb (fun _ _ _ => rfl)
     (fun _ _ _ e => Prod.ext e (Subsingleton.elim ..))
 
+/-- The tap request for the probe model, given by `ofBody (valid_tap s)`. -/
 abbrev tap (s : ι → Plane) : Raw L X :=
   ofBody (valid_tap s)
 
+/-- The translation of type `Raw L X` used in the probe model. -/
 abbrev shift (P : Raw L X) (s : ι → Plane) : Raw L X :=
   { P with b := fun i => (P.b i).shift (s i), valid := valid_shift P.valid s }
 
+/-- The product of type `Raw L (fun i => X i × Y i) where Y i` used in the probe model. -/
 abbrev prod (P : Raw L X) (Q : Raw L Y) :
     Raw L (fun i => X i × Y i) where
   Y i := P.Y i × Q.Y i
@@ -126,6 +130,8 @@ abbrev prod (P : Raw L X) (Q : Raw L Y) :
       obtain ⟨k₁,k₂⟩ := Prod.mk.inj k
       exact Prod.ext (Prod.ext h₁ k₁) (Prod.ext h₂ k₂)
 
+/-- The indexed product of type `Raw L (fun i => ∀ j, X j i) where Y i` used in the probe
+  model. -/
 abbrev pi {κ : Type} [Fintype κ] {X : κ → ι → Type}
     [∀ j i, Finite (X j i)] [∀ j i, AddCommGroup (X j i)]
     (P : ∀ j, Raw L (X j)) :

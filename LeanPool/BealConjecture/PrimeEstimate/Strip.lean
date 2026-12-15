@@ -24,11 +24,14 @@ open Complex Filter Metric
 
 namespace OAI.NumberTheory.Beal.PrimeEstimate
 
+/-- The large data for the prime estimates, with `one`, `big` among its fields. -/
 public structure Large (L : ℝ) : Prop where
   one : 1 ≤ L
   big : 10^24 * L^2 ≤ Real.exp L
 
+/-- The width for the prime estimates, given by `1 / (10^9 * L)`. -/
 @[expose] public def width (L : ℝ) := 1 / (10^9 * L)
+/-- The height for the prime estimates, given by `Real.exp (10*L)`. -/
 @[expose] public def height (L : ℝ) := Real.exp (10*L)
 
 variable {L : ℝ}

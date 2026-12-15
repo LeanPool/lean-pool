@@ -35,12 +35,38 @@ where w(i)=1 except that w(6)=7. This convention gives convenient
 integrality properties in our application.
 -/
 structure Form (R : Type) where
-  (a0 : R) (a1 : R) (a2 : R) (a3 : R) (a4 : R) (a5 : R) (a6 : R)
-  (a7 : R) (a8 : R) (a9 : R) (a10 : R) (a11 : R) (a12 : R)
+  /-- Coefficient in slot 0 of the Edwards binary form. -/
+  (a0 : R)
+  /-- Coefficient in slot 1 of the Edwards binary form. -/
+  (a1 : R)
+  /-- Coefficient in slot 2 of the Edwards binary form. -/
+  (a2 : R)
+  /-- Coefficient in slot 3 of the Edwards binary form. -/
+  (a3 : R)
+  /-- Coefficient in slot 4 of the Edwards binary form. -/
+  (a4 : R)
+  /-- Coefficient in slot 5 of the Edwards binary form. -/
+  (a5 : R)
+  /-- Coefficient in slot 6 of the Edwards binary form. -/
+  (a6 : R)
+  /-- Coefficient in slot 7 of the Edwards binary form. -/
+  (a7 : R)
+  /-- Coefficient in slot 8 of the Edwards binary form. -/
+  (a8 : R)
+  /-- Coefficient in slot 9 of the Edwards binary form. -/
+  (a9 : R)
+  /-- Coefficient in slot 10 of the Edwards binary form. -/
+  (a10 : R)
+  /-- Coefficient in slot 11 of the Edwards binary form. -/
+  (a11 : R)
+  /-- Coefficient in slot 12 of the Edwards binary form. -/
+  (a12 : R)
 
+/-- The finite index for a coefficient of an Edwards form. -/
 inductive Slot where
   | i0 | i1 | i2 | i3 | i4 | i5 | i6 | i7 | i8 | i9 | i10 | i11 | i12
 
+/-- The degree represented by an Edwards coefficient slot. -/
 def Slot.deg : Slot → ℕ
   | .i0 => 0
   | .i1 => 1
@@ -60,6 +86,7 @@ variable {R S : Type}
 
 namespace Form
 
+/-- Read the coefficient at a specified slot of the Edwards form. -/
 def get (v : Form R) : Slot → R
   | .i0 => v.a0
   | .i1 => v.a1
@@ -75,6 +102,7 @@ def get (v : Form R) : Slot → R
   | .i11 => v.a11
   | .i12 => v.a12
 
+/-- The of fn of type `Form R` used in the Edwards signature exclusion. -/
 def ofFn (f : Slot → R) : Form R :=
   ⟨f .i0, f .i1, f .i2, f .i3, f .i4, f .i5, f .i6, f .i7, f .i8, f .i9, f .i10, f .i11, f .i12⟩
 
@@ -84,6 +112,7 @@ lemma get_ofFn (f : Slot → R) (i : Slot) : (ofFn f).get i = f i := by
 lemma ext {v w : Form R} (h : ∀ i, v.get i = w.get i) : v = w :=
   congrArg ofFn (funext h)
 
+/-- The map of type `Form S` used in the Edwards signature exclusion. -/
 def map (f : R → S) (v : Form R) : Form S :=
   ⟨f v.a0, f v.a1, f v.a2, f v.a3, f v.a4, f v.a5, f v.a6, f v.a7, f v.a8, f v.a9, f v.a10,
    f v.a11, f v.a12⟩
@@ -137,6 +166,7 @@ def shear [Add R] [Mul R] [SMul ℕ R] (v : Form R) (a : R) : Form R :=
      + a * (132 ⬝ v.a6 + a * (792 ⬝ v.a5 + a * (495 ⬝ v.a4 + a * (220 ⬝ v.a3 + a * (66 ⬝ v.a2 + a
      * (12 ⬝ v.a1 + a * v.a0)))))))))))⟩
 
+/-- The hor 10 of type `R` used in the Edwards signature exclusion. -/
 def hor10 [Add R] [Mul R] [Pow R ℕ] [SMul ℕ R] (m : R) (n : ℕ)
     (c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 : R) : R :=
   m^10 * c0 + n ⬝ (m^9 * c1 + n ⬝ (m^8 * c2 + n ⬝ (m^7 * c3 + n ⬝ (m^6 * c4 + n ⬝ (m^5 * c5 + n ⬝
@@ -165,6 +195,7 @@ variable [Zero R] [Add R] [Sub R] [Neg R] [Mul R] [Pow R ℕ] [SMul ℕ R]
 where we take the gradient of either the form Z or its normalized Hessian Y.
 These are formulas in the invariants (x,y,z) at P. -/
 
+/-- The chart z of type `Form R` used in the Edwards signature exclusion. -/
 def chartZ (x y z : R) : Form R :=
   ⟨z,
    0,
@@ -180,6 +211,7 @@ def chartZ (x y z : R) : Form R :=
    10 ⬝ (x * y^4 * z) - 5120 ⬝ (x * y * z^6),
    -(11 ⬝ (y^6 * z)) + 11264 ⬝ (y^3 * z^6) + 102400 ⬝ z^11⟩
 
+/-- The chart y of type `Form R` used in the Edwards signature exclusion. -/
 def chartY (x y z : R) : Form R :=
   ⟨z,
    -x,

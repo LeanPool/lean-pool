@@ -30,23 +30,29 @@ variable {P : Probe L I X}
 namespace Probe
 
 open scoped Classical in
+/-- The tap seq for the probe model, given by `mk I (Raw.tap s)`. -/
 def tapSeq (s : ι → Plane) : Probe L I X :=
   mk I (Raw.tap s)
 
 open scoped Classical in
+/-- The tap request for the probe model, given by `tapSeq (fun _ => a)`. -/
 def tap (a : Plane) : Probe L I X :=
   tapSeq (fun _ => a)
 
 open scoped Classical in
+/-- The res for the probe model, given by `mk J P.rep`. -/
 def res (P : Probe L I X) (J : Sector) : Probe L J X :=
   mk J P.rep
 
 open scoped Classical in
+/-- The product for the probe model, given by `mk I (P.rep.prod Q.rep)`. -/
 def prod (P : Probe L I X) (Q : Probe L I Y) :
     Probe L I (fun i => X i × Y i) :=
   mk I (P.rep.prod Q.rep)
 
 open scoped Classical in
+/-- The indexed product for the probe model, given by `letI := Fintype.ofFinite κ mk I (Raw.pi
+  (fun j => (Q j).rep))`. -/
 def pi {κ : Type} [Finite κ] {Y : κ → ι → Type}
     [∀ j i, Finite (Y j i)] [∀ j i, AddCommGroup (Y j i)]
     (Q : ∀ j, Probe L I (Y j)) : Probe L I (fun i => ∀ j, Y j i) :=
@@ -54,16 +60,20 @@ def pi {κ : Type} [Finite κ] {Y : κ → ι → Type}
   mk I (Raw.pi (fun j => (Q j).rep))
 
 open scoped Classical in
+/-- The of body for the probe model, given by `if h : Valid L b then mk I (Raw.ofBody h) else
+  tap 0`. -/
 def ofBody (L : Series u) (I : Sector) {X : ι → Type}
     [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
     (b : ∀ i, Body (L.lab i) (X i)) : Probe L I X :=
   if h : Valid L b then mk I (Raw.ofBody h) else tap 0
 
 open scoped Classical in
+/-- The shift seq for the probe model, given by `mk I (P.rep.shift s)`. -/
 def shiftSeq (P : Probe L I X) (s : ι → Plane) : Probe L I X :=
   mk I (P.rep.shift s)
 
 open scoped Classical in
+/-- The translation for the probe model, given by `P.shiftSeq (fun _ => a)`. -/
 def shift (P : Probe L I X) (a : Plane) : Probe L I X :=
   P.shiftSeq (fun _ => a)
 

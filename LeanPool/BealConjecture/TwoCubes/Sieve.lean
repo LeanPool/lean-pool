@@ -24,14 +24,18 @@ def pool (len : ℕ) (f : ℕ → ℕ) : ℕ :=
   unionBits (len / 32 + 1) fun i =>
     unionBits 32 fun j => f (j.add (Nat.mul 32 i))
 
+/-- Modulus parameters for a stage of the two-cubes sieve. -/
 structure Modulus where
+  /-- The p of `Modulus`, of type `ℕ`. -/
   p : ℕ
+  /-- The weight parameter of `Modulus`, of type `ℕ`. -/
   w : ℕ
 
 namespace Modulus
 
 variable (q : Modulus)
 
+/-- The valid for the two-cubes sieve, given by `1 ≤ q.p && (q.w^2 + q.w + 1) % q.p == 0`. -/
 def valid : Bool := 1 ≤ q.p && (q.w^2 + q.w + 1) % q.p == 0
 
 /-- Substitute w for ω. Write r = 1+2w, D = −1 mod p.
@@ -39,6 +43,8 @@ Enumerate the targets t ↦ D · 3^(e(n−1)) · t^n. -/
 def target (n e t : ℕ) : ℕ :=
   (((q.p - 1) * 3^(e*(n-1))).mul (t.pow n)).mod q.p
 
+/-- The targets for the two-cubes sieve, given by `pool q.p fun t => Nat.shiftLeft 1 (q.target
+  n e t)`. -/
 def targets (n e : ℕ) : ℕ :=
   pool q.p fun t => Nat.shiftLeft 1 (q.target n e t)
 
@@ -68,6 +74,7 @@ def checkRow (n e L : ℕ) (qs : List Modulus) (m : ℕ) : Bool :=
   L < m ||
     sift (fun q => q.mask n e L m) qs (low (L+1) ^^^ (1 <<< m)) == 0
 
+/-- The Boolean check of type `Bool` used in the two-cubes sieve. -/
 def check (n L : ℕ) (qs : List Modulus) : Bool :=
   (4^n * 2^177 ≤ L^(2*n)) &&
   L < n^9 && L < 16^n && qs.all Modulus.valid &&
@@ -76,6 +83,7 @@ def check (n L : ℕ) (qs : List Modulus) : Bool :=
       (List.range 15).all fun d =>
         checkRow n e L qs (3^(e*(n-2)) * (n^i * (d+1)^n))
 
+/-- The residue and modulus data for a two-cubes sieve stage. -/
 def params : ℕ → ℕ × List Modulus
   | 5 => (425855, [⟨31, 5⟩, ⟨61, 13⟩, ⟨151, 32⟩, ⟨181, 132⟩, ⟨211, 14⟩, ⟨241, 15⟩,
     ⟨271, 28⟩, ⟨331, 31⟩, ⟨421, 20⟩, ⟨541, 129⟩, ⟨571, 109⟩, ⟨601, 24⟩, ⟨631, 43⟩])
@@ -96,6 +104,8 @@ def params : ℕ → ℕ × List Modulus
   | 61 => (6, [⟨367, 83⟩, ⟨733, 425⟩, ⟨1831, 1158⟩])
   | _ => (0, [])
 
+/-- The checks for the two-cubes sieve, given by `(List.range 64).all fun n => !(decide (5 ≤ n
+  ∧ n.Prime)) || check n (params n).1 (params n).2`. -/
 def checks : Bool :=
   (List.range 64).all fun n =>
     !(decide (5 ≤ n ∧ n.Prime)) || check n (params n).1 (params n).2

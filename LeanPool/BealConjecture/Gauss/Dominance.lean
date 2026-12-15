@@ -27,6 +27,8 @@ open Cone Filter Topology
 variable {A B K ν X : Type} [Field A] [Field B] [Field K] [NumberField K]
     {i : K →+* A} [Finite ν] [Finite X] (T : Trial A ν X)
 
+/-- The stage for the Gauss price model, given by `((T.body a p w).backed R r).ord - r *
+  R.base`. -/
 def Trial.stage (a : Arena A B) (R : Rows X) (r : ℝ) (p : PriceAt B) (w : ν → ℝ) :=
   ((T.body a p w).backed R r).ord - r * R.base
 

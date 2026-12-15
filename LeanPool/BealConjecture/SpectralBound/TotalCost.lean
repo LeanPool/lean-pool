@@ -24,6 +24,8 @@ variable {K : Type} [Field K] [NumberField K] {s : Input K}
   (z : Scene s) (S : State s q A)
 
 open scoped Classical in
+/-- The change for the spectral bound, given by `Module.finrank ℚ K * (2 * s.band.len * z.t +
+  (s.flag v).w * s.S v)`. -/
 def Scene.change (v : FinPlace K) : ℝ :=
   Module.finrank ℚ K * (2 * s.band.len * z.t + (s.flag v).w * s.S v)
 
@@ -63,6 +65,7 @@ structure Balanced (g : Rate) (ε : ℝ) : Prop where
     backlog S - ε ≤ ∑ p ∈ P, (S.rebate p - margin S g * Echo.depth s.band p)
 
 open scoped Classical in
+/-- The settled data for the spectral bound, with `W`, `ready`, `record` among its fields. -/
 structure Settled (g : Rate) (ε : ℝ) (m : ℕ) (C : TestPrice K)
     (W : FinPlace K → TestPrice K) : Prop where
   ready : Ready z S m (g.r 500000)

@@ -23,14 +23,19 @@ variable {I J K : Sector} {f g h : ℝ → ℝ} {r t u v : ℝ}
 
 /-- A simultaneous pair of demands, and separating site. -/
 structure Pair (I J K : Sector) where
+  /-- The site of `Pair`, of type `Plane`. -/
   site : Plane
+  /-- The left component of `Pair`, of type `Demand`. -/
   left : Demand
+  /-- The right component of `Pair`, of type `Demand`. -/
   right : Demand
+  /-- The height of `Pair`, of type `ℝ`. -/
   height : ℝ
   temp_left : ∀ x ∈ I, temp x site ≤ left.height
   temp_right : ∀ x ∈ J, temp x site ≤ right.height
   temp_lower : ∀ x ∈ K, height ≤ temp x site
 
+/-- The reaches condition, expressed by `p.left.score + p.right.score < r * (p.height - t)`. -/
 def Pair.reaches (p : Pair I J K) (r t : ℝ) : Prop :=
   p.left.score + p.right.score < r * (p.height - t)
 

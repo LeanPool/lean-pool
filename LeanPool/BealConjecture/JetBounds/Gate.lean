@@ -108,6 +108,7 @@ variable [NumberField K] {b : Budget p} {P : Prism p K}
 variable (T : Frame L P b) {s : Slot p K} {f g k : Strip b}
 variable {I : Sector} {c : Cut} {a : Angle}
 
+/-- The eta val map given by `fun i _ => T.C.rep (P.eta s) i`. -/
 def etaVal (W : World L) (s : Slot p K) : W.Val T.X :=
   fun i _ => T.C.rep (P.eta s) i
 

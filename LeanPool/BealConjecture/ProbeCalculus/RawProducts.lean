@@ -33,6 +33,7 @@ variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
 namespace Ctx
 
+/-- The context whose inputs are indexed families from the component contexts. -/
 @[simps]
 def pi {κ : Type} [Fintype κ] {C : κ → ι → Type}
     [∀ j i, Finite (C j i)] [∀ j i, Nonempty (C j i)]

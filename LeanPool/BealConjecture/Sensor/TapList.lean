@@ -24,12 +24,16 @@ open Cone OAI.NumberTheory.ExtendedRiemannHypothesis
 
 variable {X Y Z : Type}
 
+/-- The pullback for the sensor construction, given by `Multiset.mapAddMonoidHom fun t => { t
+  with f := t.f ∘ f }`. -/
 def pull (f : Y → X) : TapList X →+ TapList Y :=
   Multiset.mapAddMonoidHom fun t => { t with f := t.f ∘ f }
 
 @[simp] theorem pull_ask (f : Y → X) (g : X → Z) (h : ℝ) :
     (ask g h).pull f = ask (g ∘ f) h := by simp [pull, ask]
 
+/-- The translation for the sensor construction, given by `Multiset.mapAddMonoidHom fun t => {
+  t with h := t.h + a }`. -/
 def shift (a : ℝ) : TapList X →+ TapList X :=
   Multiset.mapAddMonoidHom fun t => { t with h := t.h + a }
 
@@ -50,6 +54,8 @@ theorem scale_pull (t : TapList X) (f : Y → X) (g : ℝ) :
     (t.pull f).scale g = (t.scale g).pull f := by
   induction t using induct <;> simp_all
 
+/-- The view for the sensor construction, given by `(t.map fun b => View.copy (up b.h)
+  b.f).sup`. -/
 def view (t : TapList X) : View Plane X :=
   (t.map fun b => View.copy (up b.h) b.f).sup
 

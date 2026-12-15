@@ -26,6 +26,7 @@ section
 variable {ι : Type} {U : Ultrafilter ι} {L : Series U} {I : Sector}
 variable {X Y : ι → Type}
 
+/-- The test for the Bose window estimates, given by `Read L (fun i => Env.atom I (X i))`. -/
 abbrev Test (L : Series U) (I : Sector) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] :=
   Read L (fun i => Env.atom I (X i))

@@ -25,6 +25,7 @@ namespace OAI.NumberTheory.Beal.PrimeEstimate
 
 variable {s : ℂ}
 
+/-- The parameter for the prime estimates, given by `⌊Real.exp x⌋₊`. -/
 def A (x : ℝ) : ℝ := ⌊Real.exp x⌋₊
 
 lemma growth_A : Growth A 1 1 := by
@@ -78,6 +79,7 @@ lemma F_ne (hs : 1 < s.re) : F s ≠ 0 := by
   rw [F_eq hs]
   exact mul_ne_zero (sub_one_ne hs) (riemannZeta_ne_zero_of_one_lt_re hs)
 
+/-- The w for the prime estimates, given by `LSeries (fun n => (Λ n : ℂ)) s`. -/
 def W (s : ℂ) := LSeries (fun n => (Λ n : ℂ)) s
 
 lemma W_eq (hs : 1 < s.re) : W s = 1/(s-1) - logDeriv F s := by
@@ -105,6 +107,7 @@ lemma W_lap (hs : 1 < s.re) : W s = s * lap (fun x => ψ (Real.exp x)) s := by
   rw [psi, ← Finset.Icc_succ_left_eq_Ioc]
   rfl
 
+/-- The error for the prime estimates, given by `ψ (Real.exp x) - Real.exp x`. -/
 def error (x : ℝ) := ψ (Real.exp x) - Real.exp x
 
 lemma growth_error : Growth error 1 (Real.log 4 + 4 + 1) := growth_psi.sub growth_exp

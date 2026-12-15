@@ -22,6 +22,7 @@ open scoped Topology
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {F : Type} [Finite F] {q : ℕ}
 
+/-- The labels data for the profile estimates, with `mem`, `fixed`, `sep` among its fields. -/
 structure Labels (L : LocalModel B p) (q : ℕ) (l : F → B) : Prop where
   mem : ∀ x, l x ∈ L.O
   fixed : ∀ x, L.av (l x ^ q - l x) < 1
@@ -29,6 +30,7 @@ structure Labels (L : LocalModel B p) (q : ℕ) (l : F → B) : Prop where
 
 variable {l : F → B}
 
+/-- The code for the profile estimates, given by `L.red i (l x)`. -/
 @[expose] def code (L : LocalModel B p) (l : F → B) (i : ι B) (x : F) := L.red i (l x)
 local notation "X" => code L l
 
@@ -94,6 +96,7 @@ lemma Labels.margin (hl : Labels L q l) : ∃ k, Margin L q l k := by
 
 variable {I : Sector} {k A D a b t : ℝ} {s : Set ℝ}
 
+/-- The cover condition, expressed by `∀ r, A ≤ r → ∃ n : ℕ, r / (q : ℝ) ^ n ∈ s`. -/
 @[expose] def Cover (q : ℕ) (s : Set ℝ) (A : ℝ) : Prop :=
   ∀ r, A ≤ r → ∃ n : ℕ, r / (q : ℝ) ^ n ∈ s
 

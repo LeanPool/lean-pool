@@ -23,6 +23,7 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {I J : Sector} {S : Shape}
 open G
 
+/-- The layer for the profile estimates, given by `(L.raster D.J S a f).focus D.I (up a)`. -/
 abbrev layer (L : LocalModel B p) (D : Cut) (S : Shape) (a : ℝ) (f : ℝ → ℝ) : L.Screen D.I S :=
   (L.raster D.J S a f).focus D.I (up a)
 

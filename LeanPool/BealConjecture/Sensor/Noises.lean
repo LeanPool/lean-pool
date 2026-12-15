@@ -30,18 +30,22 @@ open World
 variable (W : World L.series)
 
 open scoped Classical in
+/-- The n in map given by `fun k w => R.noise k (x k w u)`. -/
 def nIn (x : W.Val R.Random) (u : P.Noise) : W.Val L.R :=
   fun k w => R.noise k (x k w u)
 
 open scoped Classical in
+/-- The n out map given by `fun k w => R.noiseCoeff i j a k * R.nIn W x ⟨i,j,a⟩ k w`. -/
 def nOut (x : W.Val R.Random) (i : D) (a : P.Piece i) (j : Fin (N + 1)) : W.Val L.R :=
   fun k w => R.noiseCoeff i j a k * R.nIn W x ⟨i,j,a⟩ k w
 
 open scoped Classical in
+/-- The n block map given by `fun k w => R.noiseMix i a k (x k w)`. -/
 def nBlock (x : W.Val R.Random) (i : D) (a : P.Piece i) : W.Val L.R :=
   fun k w => R.noiseMix i a k (x k w)
 
 open scoped Classical in
+/-- The n mix for the sensor construction, given by `∑ a, R.nBlock W x i a`. -/
 def nMix (x : W.Val R.Random) (i : D) : W.Val L.R :=
   ∑ a, R.nBlock W x i a
 

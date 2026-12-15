@@ -25,6 +25,7 @@ section
 variable {ι : Type} {u : Ultrafilter ι} {L : Series u}
 variable {X : ι → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] {A : ∀ i, Env (X i)}
 
+/-- The afford condition, expressed by `R.UB B (Asymptotic.const u d)`. -/
 def Afford (R B : Read L A) (d : ℝ) : Prop :=
   R.UB B (Asymptotic.const u d)
 
@@ -32,34 +33,41 @@ namespace Afford
 
 variable {R R' B B' : Read L A} {d d' : ℝ}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem mono (h : Afford R B d) (hr : R' ≤ R) (hb : B ≤ B') :
     Afford R' B' d :=
   Read.UB.mono h hr hb
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem weaken (h : Afford R B d) (hle : d ≤ d') :
     Afford R B d' :=
   Read.UB.weaken h (Asymptotic.const_le.mpr hle)
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem trans (h : Afford R B d) (h' : Afford B B' d') : Afford R B' (d+d') := by
   unfold Afford
   rw [map_add]
   exact Read.UB.trans h h'
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem attach (h : Afford R B d) : Afford (R ⊔ B) B d :=
   (Read.UB.sup_right h B).mono le_rfl (sup_le le_rfl le_rfl)
 
 variable {J : Type*} [Fintype J] {f : J → Read L A}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem sum {c : J → ℝ} (h : ∀ j, Afford (f j) B (c j)) :
     Afford (Finset.univ.sup f) B (∑ j, c j) := by
   unfold Afford
   rw [map_sum]
   exact (Read.ub_finset_sup (fun j _ => h j)).mono le_rfl (Finset.sup_le (fun _ _ => le_rfl))
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem many (h : ∀ j, Afford (f j) B d) :
     Afford (Finset.univ.sup f) B (Fintype.card J * d) := by
   simpa using sum h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 /-- A saving on one read among many. -/
 theorem one {a : ℝ} (h : ∀ j, Afford (f j) B d)
     (h' : ∃ j, Afford (f j) B (d - a)) :

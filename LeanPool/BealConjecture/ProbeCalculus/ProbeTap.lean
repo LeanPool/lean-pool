@@ -89,6 +89,7 @@ theorem ofBody_congr (I : Sector) (h : Valid L b)
 end
 
 open scoped Classical in
+/-- The tap port for the probe model, given by `Raw.naked I (valid_tap s)`. -/
 abbrev tapPort (L : Series u) (I : Sector) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)] (s : ι → Plane) : Ctx L X :=
   Raw.naked I (valid_tap s)

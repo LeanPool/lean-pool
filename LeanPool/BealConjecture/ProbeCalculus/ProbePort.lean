@@ -36,6 +36,7 @@ def port (P : Raw L X) (I : Sector) : Ctx L (fun i => X i × P.Y i) where
   sep := P.sep
 
 open scoped Classical in
+/-- The length for the probe model, given by `(P.port I).price - P.seed.price`. -/
 def len (P : Raw L X) (I : Sector) : Asymptotic u :=
   (P.port I).price - P.seed.price
 

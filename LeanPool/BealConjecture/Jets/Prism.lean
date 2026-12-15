@@ -55,6 +55,7 @@ structure Prism where
   /-- Shifted Fontaine kernel generator; prime factored by `eta`. -/
   xi : ℕ → R
   xi_def (s) : xi s = p.val - teich s p.val
+  /-- The eta of `Prism`, of type `Slot p E → R`. -/
   eta : Slot p E → R
   xi_eq_prod (s) : xi s = ∏ σ, eta (s, σ)
   xi_regular (s) : xi s ∈ nonZeroDivisors _

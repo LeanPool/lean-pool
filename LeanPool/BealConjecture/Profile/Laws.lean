@@ -289,7 +289,7 @@ lemma view_cap_zero (hf : Window 0 f) :
       Asymptotic.const Z.U (Nat.card S.D * c.J.mass * ∫ r, f r ∂logHaar) := by
   simpa only [up_zero, sub_zero] using Z.view_cap (c := c) (S := S) hf
 
-@[simp] lemma _root_.OAI.NumberTheory.Beal.Profile.Shape.card_id : Nat.card Shape.id.D = 1 := by
+lemma _root_.OAI.NumberTheory.Beal.Profile.Shape.card_id : Nat.card Shape.id.D = 1 := by
   change Nat.card Unit = 1
   simp
 

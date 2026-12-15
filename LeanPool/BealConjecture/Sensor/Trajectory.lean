@@ -28,11 +28,15 @@ open Filter
 
 /-- Parameters held fixed along a trajectory. -/
 structure Trajectory (N : ℕ) where
+  /-- The `B` parameter of `Trajectory`, of type `Band`. -/
   B : Band
+  /-- The `h` parameter of `Trajectory`, of type `ℝ`. -/
   h : ℝ
   pos : 0 < h
+  /-- The off of `Trajectory`, of type `ℝ`. -/
   off : ℝ
   large : (N : ℝ) ≤ off
+  /-- The top level of `Trajectory`, of type `Fin (N+1) → ℝ`. -/
   top : Fin (N+1) → ℝ
   last : top (Fin.last N) = 0
 

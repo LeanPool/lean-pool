@@ -20,6 +20,8 @@ open OAI.NumberTheory.Beal.Cone Filter
 variable {ι κ : Type} (u : Ultrafilter ι) {v : Ultrafilter κ} {L : ι → Series v}
 variable {X Y : ι → κ → Type} {A : ∀ i j, Env (X i j)} {B : ∀ i j, Env (Y i j)}
 
+/-- The packing of type `ProbeRequest (Series.pack u L) (fun z => X z.1 z.2)` used in the probe
+  model. -/
 abbrev ProbeRequest.pack (p : ∀ i, ProbeRequest (L i) (X i)) :
     ProbeRequest (Series.pack u L) (fun z => X z.1 z.2) :=
   ⟨_, Raw.pack u (fun i => (p i).P), fun z => (p z.1).f z.2⟩
@@ -27,6 +29,7 @@ abbrev ProbeRequest.pack (p : ∀ i, ProbeRequest (L i) (X i)) :
 variable [∀ i j, Finite (X i j)] [∀ i j, Nonempty (X i j)]
 variable [∀ i j, Finite (Y i j)] [∀ i j, Nonempty (Y i j)]
 
+/-- Pack component rig realizations into a single indexed rig. -/
 abbrev Rig.pack (r : ∀ i, Rig (L i) (X i) (B i)) :
     Rig (Series.pack u L) (fun z => X z.1 z.2) (fun z => B z.1 z.2) where
   b z := (r z.1).b z.2
@@ -40,6 +43,8 @@ variable {D : ι × κ → Type} [∀ z, Finite (D z)] [∀ z, Nonempty (D z)]
 variable {Γ : Ctx (Series.pack u L) D} {Δ : ∀ i, Ctx (L i) (fun j => D (i, j))}
 variable {x : ∀ z, D z → X z.1 z.2}
 
+/-- The slices condition, expressed by `∀ᶠ i in u, ∀ j, Γ.A (i,j) = (Δ i).A j ∧ Γ.b (i,j) = (Δ
+  i).b j`. -/
 def Slices (Γ : Ctx (Series.pack u L) D) (Δ : ∀ i, Ctx (L i) (fun j => D (i, j))) : Prop :=
   ∀ᶠ i in u, ∀ j, Γ.A (i,j) = (Δ i).A j ∧ Γ.b (i,j) = (Δ i).b j
 

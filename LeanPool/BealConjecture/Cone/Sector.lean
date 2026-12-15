@@ -21,7 +21,9 @@ open MeasureTheory ProbabilityTheory
 
 /-- Closed slope interval of positive length. -/
 @[ext] structure Sector where
+  /-- The lower endpoint of `Sector`, of type `ℝ`. -/
   lo : ℝ
+  /-- The upper endpoint of `Sector`, of type `ℝ`. -/
   hi : ℝ
   lt : lo < hi
 
@@ -78,13 +80,16 @@ def slopeVol : Measure ℝ :=
   ((stdGaussian Plane).withDensity (fun g => ENNReal.ofReal (Real.sqrt (2 * Real.pi) * g 1))).map
     fun g => g 0 / g 1
 
+/-- The mass for the cone model, given by `slopeVol.real I`. -/
 def Sector.mass (I : Sector) : ℝ := slopeVol.real I
 
+/-- The width for the cone model, given by `∫ s in (I : Set ℝ), f s ∂slopeVol`. -/
 def Sector.width (I : Sector) (f : ℝ → ℝ) : ℝ := ∫ s in (I : Set ℝ), f s ∂slopeVol
 
 /-- Sectorial width of a finite set of sites. -/
 def Sector.w (I : Sector) (S : Finset Plane) : ℝ := I.width (topTemp S)
 
+/-- The bilinear pairing for the cone model, given by `I.width (fun s => temp s a)`. -/
 def Sector.dot (I : Sector) (a : Plane) : ℝ := I.width (fun s => temp s a)
 
 variable (s h k c : ℝ) (a b : Plane)

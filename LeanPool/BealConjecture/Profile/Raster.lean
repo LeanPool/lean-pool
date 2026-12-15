@@ -29,9 +29,12 @@ scalings. -/
     L.μShape I .id b = L.μ I b := by
   simp [μShape, Shape.id]
 
+/-- The screen for the profile estimates, given by `Probe L.series I (fun i => S.X (L.R i))`. -/
 abbrev Screen (I : Sector) (S : Shape) : Type 1 :=
   Probe L.series I (fun i => S.X (L.R i))
 
+/-- The raster for the profile estimates, given by `∀ (I : Sector) (S : Shape), ℝ → (ℝ → ℝ) →
+  L.Screen I S`. -/
 abbrev Raster : Type 1 :=
   ∀ (I : Sector) (S : Shape), ℝ → (ℝ → ℝ) → L.Screen I S
 

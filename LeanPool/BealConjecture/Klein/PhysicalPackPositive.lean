@@ -185,27 +185,40 @@ inductive Step
 | place (n : ℕ) (c : ℕ) (taps : List ℕ)
 | slot (n : ℕ)
 
+/-- The length of type `Step → ℕ | .place .. => 1 | .slot n => n` used in the Klein finite
+  exclusion. -/
 def Step.len : Step → ℕ
   | .place .. => 1
   | .slot n => n
 
+/-- The base object of type `Step → ℕ | .place n .. | .slot n => n+1` used in the Klein finite
+  exclusion. -/
 def Step.base : Step → ℕ
   | .place n .. | .slot n => n+1
 
+/-- The code for the Klein finite exclusion, selected by cases on `s`. -/
 def Step.code (s : Step) (k i : ℕ) : ℕ :=
   match s with
   | .place n .. => if k = i then (if n = 0 then 0 else 1) else 0
   | .slot n => if k ≤ i ∧ i < k+n then i-k+1 else 0
 
+/-- The encoding of type `ss, k, i => s.code k i + s.base * encoding ss (k+s.len) i` used in
+  the Klein finite exclusion. -/
 def encoding : List Step → ℕ → ℕ → ℕ
   | [], _, _ => 0
   | s :: ss, k, i => s.code k i + s.base * encoding ss (k+s.len) i
 
+/-- The band data for the Klein finite exclusion, with `w`, `width`, `floating` among its
+  fields. -/
 structure Band where
+  /-- The weight parameter of `Band`, of type `ℕ → ℕ`. -/
   w : ℕ → ℕ
+  /-- The width of `Band`, of type `ℕ`. -/
   width : ℕ
+  /-- The floating of `Band`, of type `Bool`. -/
   floating : Bool
 
+/-- The lower for the Klein finite exclusion, given by `if b.floating then ℓ else 0`. -/
 def Band.lower (b : Band) (ℓ : ℕ) := if b.floating then ℓ else 0
 
 /-- Guess lower bound by taking just enough to fit the highest nonzero digit;
@@ -213,13 +226,17 @@ intended for B a power of two. Verified by explicit digit range check. -/
 def Band.guess (b : Band) (p : P) (B : ℕ) :=
   (p.pack B b.w).log2 / B.log2 + 1 - b.width
 
+/-- The Boolean check for the Klein finite exclusion, given by `let x := p.pack B b.w let ℓ :=
+  b.lower (b.guess p B) x % B ^ ℓ == 0 && x < B ^ (ℓ+b.width)`. -/
 def Band.check (p : P) (B : ℕ) (b : Band) : Bool :=
   let x := p.pack B b.w
   let ℓ := b.lower (b.guess p B)
   x % B ^ ℓ == 0 && x < B ^ (ℓ+b.width)
 
+/-- The last of type `Band` used in the Klein finite exclusion. -/
 def last (k : ℕ) : Band := ⟨fun i => if k ≤ i then 1 else 0, 1, false⟩
 
+/-- The band for the Klein finite exclusion, selected by cases on `s`. -/
 def Step.band (s : Step) (k : ℕ) : Band :=
   match s with
   | .place n c taps =>
@@ -227,6 +244,8 @@ def Step.band (s : Step) (k : ℕ) : Band :=
   | .slot n =>
     ⟨fun i => if k ≤ i ∧ i < k+n then 1 else 0, 2, false⟩
 
+/-- The verify of type `ss, k => (s.band k).check p B && verify p B ss (k+s.len)` used in the
+  Klein finite exclusion. -/
 def verify (p : P) (B : ℕ) : List Step → ℕ → Bool
   | [], k => (last k).check p B
   | s :: ss, k => (s.band k).check p B && verify p B ss (k+s.len)
@@ -374,7 +393,9 @@ private lemma encoding_inj {p : P} {B : ℕ} (hb : p.terms.card < B)
 
 /-- Packing plan. Base should be a sufficiently large power of two (often 2^32). -/
 structure Plan where
+  /-- The steps of `Plan`, of type `List Step`. -/
   steps : List Step
+  /-- The `base` base object stored in `Plan`. -/
   base : ℕ := 2 ^ 32
 
 /-- Check equality (mode none) or inequality (mode some fuel). -/

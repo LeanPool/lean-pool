@@ -56,6 +56,7 @@ theorem leaf_le (hq : 0 < q) (r : ℝ) (hr : 0 < r) :
 
 theorem ratio_pos (a : Angle) : 0 < (1-a.η)/2 := by linarith [a.small]
 
+/-- The lit predicate in the local jet bounds. -/
 def Lit (a : Angle) (f : Strip b) (q : ℝ) (D : Band) (t : ℝ) : Prop :=
   ∀ {r r' : ℝ}, 0 < r → q*r ∈ D →
     r' ∈ Set.Icc ((1-a.η)/2*r) ((1+a.η)/2*r) →

@@ -21,6 +21,8 @@ open Cone ProbeCalculus
 
 variable {X : Type} [Finite X] (M : PriceModel)
 
+/-- The body for the sensor construction, given by `Body.view M b.view map_zero' := by simp
+  map_add' _ _ := by rw [view_add, Body.view_sup]`. -/
 def body : TapList X →+ Body M X where
   toFun b := Body.view M b.view
   map_zero' := by simp
@@ -101,6 +103,7 @@ end Realize
 variable [Fintype J] [Fintype D]
 
 open scoped Classical in
+/-- The hardware for the sensor construction, given by `P.rig R.e S.h T R.live (R.b k)`. -/
 abbrev hardware (k : L.I) := P.rig R.e S.h T R.live (R.b k)
 
 variable [Finite X] [Nonempty X]

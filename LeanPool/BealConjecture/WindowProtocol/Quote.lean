@@ -61,9 +61,13 @@ end
 
 variable {e : K →+* F} {S : System e} (Z : Zoom S)
 
+/-- The frozen for the window protocol, given by `PowerPrice.frozen Z (fun n => P.rig e h T
+  live n) (P.score h T δ β)`. -/
 def frozen (T : ℝ) : Asymptotic Z.U :=
   PowerPrice.frozen Z (fun n => P.rig e h T live n) (P.score h T δ β)
 
+/-- The warm for the window protocol, given by `PowerPrice.warm Z (fun n => P.rig e h T live n)
+  (P.score h T δ β) z`. -/
 def warm (z : Z.Z v κ) (T : ℝ) : Asymptotic Z.U :=
   PowerPrice.warm Z (fun n => P.rig e h T live n) (P.score h T δ β) z
 

@@ -74,9 +74,11 @@ def Expr.width (e : Expr n) (w : Fin n → ℤ) : ℕ :=
 /-- Optional triangular flags for reducing the required digit count. -/
 abbrev Hints (n : ℕ) := ℕ → Option (Fin n → ℤ)
 
+/-- The truncate for proof elaboration, given by `if k < i.1 then 0 else w i`. -/
 def truncate (k : ℕ) (w : Fin n → ℤ) (i : Fin n) : ℤ :=
   if k < i.1 then 0 else w i
 
+/-- The axis for proof elaboration, given by `if k = i.1 then 1 else 0`. -/
 def axis (k : ℕ) (i : Fin n) : ℤ := if k = i.1 then 1 else 0
 
 /-- Check whether k-th variable can be skipped via supplied linear flag.

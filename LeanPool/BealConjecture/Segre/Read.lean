@@ -23,9 +23,11 @@ variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
 variable (g : Angle) (n : ℕ) {R : ι → Type}
 variable [∀ i, CommRing (R i)] [∀ i, Finite (R i)]
 
+/-- The envs map given by `fun i => env g n (R i)`. -/
 abbrev envs (g : Angle) (n : ℕ) (R : ι → Type) :=
   fun i => env g n (R i)
 
+/-- The sides for the Segre estimate, given by `∀ b, Probe L (g.side b) R`. -/
 abbrev Sides (L : Series u) (g : Angle) (R : ι → Type)
     [∀ i, CommRing (R i)] [∀ i, Finite (R i)] :=
   ∀ b, Probe L (g.side b) R
@@ -36,12 +38,15 @@ def inputs (A : Sides L g R) : Read L (envs g n R) :=
 
 variable {g n}
 
+/-- The vector for the Segre estimate, given by `W.Val fun i => Bool × Fin n → R i`. -/
 abbrev Vector (W : World L) (n : ℕ) (R : ι → Type) :=
   W.Val fun i => Bool × Fin n → R i
 
+/-- The get map given by `fun z w => x z w i`. -/
 abbrev get (W : World L) (x : Vector W n R) (i : Bool × Fin n) : W.Val R :=
   fun z w => x z w i
 
+/-- The prod coeff map given by `fun z w => coeff (x z w) k`. -/
 abbrev prodCoeff (W : World L) (x : Vector W n R) (k : ℕ) : W.Val R :=
   fun z w => coeff (x z w) k
 

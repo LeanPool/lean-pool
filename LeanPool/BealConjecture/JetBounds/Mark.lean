@@ -59,6 +59,7 @@ theorem cap_tuple {α X : Type} [Fintype α] [AddCommGroup X] [Finite X]
     (f := fun i => (Q i).pull (fun _ => Pi.evalAddMonoidHom (fun _ => X) i))
     (Finset.mem_univ i))))).2
 
+/-- The alphabet for the local jet bounds, given by `ModO K (p.val ^ b.n)`. -/
 abbrev Budget.alphabet {p : Nat.Primes} (b : Budget p) (K : Type) [Field K] :=
   ModO K (p.val ^ b.n)
 
@@ -70,6 +71,7 @@ namespace Frame
 
 variable (T : Frame L P b)
 
+/-- The entry for the local jet bounds, given by `(T.lit k).comp (Pi.evalAddMonoidHom _ i)`. -/
 def entry (i : s.Rows) (k) : (s.Rows → b.alphabet K) →+ T.X k :=
   (T.lit k).comp (Pi.evalAddMonoidHom _ i)
 
@@ -107,6 +109,7 @@ theorem group_card [IsGalois ℚ K] (D : Band) :
     Finset.sum_fiberwise ((F.shifts D) ×ˢ Finset.univ)
       (fun k => s.slot k.2) (fun _ => (1:ℝ))
 
+/-- The channel for the local jet bounds, given by `branch v k.1 k.2`. -/
 def channel (v : FinPlace K) (k : ℕ × Gal(K/ℚ)) : Slot v.resPrime K :=
   branch v k.1 k.2
 
@@ -115,6 +118,7 @@ theorem channel_inj (v : FinPlace K) : Function.Injective (channel v) :=
     let h := congrArg Prod.fst he
     Prod.ext h (emb_inj v (congrArg Prod.snd he))
 
+/-- The collisions of type `ℝ` used in the local jet bounds. -/
 def collisions (P : Prism v.resPrime K) (D : Band) (i : s.Rows) : ℝ :=
   letI : LinearOrder (ℕ × Gal(K/ℚ)) := IsWellOrder.linearOrder WellOrderingRel
   P.contacts (F.group D i) (channel v)
@@ -134,6 +138,8 @@ namespace Frame
 
 variable (T : Frame L P b)
 
+/-- The batch for the local jet bounds, given by `T.joint I j (F.group D i) (Fold.channel v) (g
+  D)`. -/
 def batch (I : Sector) (j : ℕ) (g : Band → Strip b) (D : Band) (i : s.Rows) :
     BProbe L I T.X :=
   T.joint I j (F.group D i) (Fold.channel v) (g D)
@@ -158,6 +164,7 @@ end Frame
 
 namespace Fold
 
+/-- The active data for the local jet bounds, with `pos` among its fields. -/
 structure Active (P : Prism v.resPrime K) (j : ℕ) (g : Band → Strip b)
     (t x : ℝ) (hx : 0 < x) : Prop where
   pos : 0 ≤ t

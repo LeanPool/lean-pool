@@ -77,6 +77,7 @@ private theorem dense_neq {d d' : ν →₀ ℕ} (hne : d ≠ d') (c c' : ℝ)
 
 variable {A : Type} [Field A] {I : Type}
 
+/-- The orthogonal data for the Gauss price model, with `x`, `c` among its fields. -/
 public structure Orthogonal (v : AbsoluteValue A ℝ) (u : Filter I)
     (x : I → ν → A) (w : ν → ℝ) : Prop where
   variable_lim (j : ν) : Tendsto (fun i => v (x i j)) u (𝓝 (Real.exp (w j)))

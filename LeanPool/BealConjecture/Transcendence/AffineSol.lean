@@ -25,6 +25,7 @@ namespace OAI.NumberTheory.Transcendence
 variable {R S L M : Type*}
 variable [CommRing R] [CommRing S] [CommRing L] [CommRing M]
 
+/-- The sol data used to state the change-of-base and affine solution constructions. -/
 structure Sol (ι : R →+* L) (A : Type*) [CommRing A] [Algebra R A] extends A →+* L where
   commutes' (r : R) : toRingHom (algebraMap R A r) = ι r
 
@@ -64,6 +65,8 @@ def ofEq (x : Sol ι A) {ι' : R →+* L} (e : ι = ι') : Sol ι' A :=
 @[simp] theorem ofEq_apply (x : Sol ι A) {ι' : R →+* L} (e : ι = ι') (a : A) :
     x.ofEq e a = x a := rfl
 
+/-- The equiv alg hom of type `Sol (algebraMap R L) A ≃ (A →ₐ[R] L) where toFun x` used in the
+  change-of-base and affine solution constructions. -/
 def equivAlgHom [Algebra R L] :
     Sol (algebraMap R L) A ≃ (A →ₐ[R] L) where
   toFun x := { x.toRingHom with commutes' := x.commutes }
@@ -77,18 +80,23 @@ def equivAlgHom [Algebra R L] :
 @[simp] theorem equivAlgHom_symm_apply [Algebra R L] (x : A →ₐ[R] L) (a : A) :
     equivAlgHom.symm x a = x a := rfl
 
+/-- The map of type `Sol (σ.comp ι) A` used in the change-of-base and affine solution
+  constructions. -/
 def map (x : Sol ι A) (σ : L →+* M) : Sol (σ.comp ι) A :=
   ⟨σ.comp x.toRingHom, fun r => congrArg σ (x.commutes r)⟩
 
 @[simp] theorem map_apply (x : Sol ι A) (σ : L →+* M) (a : A) :
     x.map σ a = σ (x a) := rfl
 
+/-- The comp of type `Sol ι A` used in the change-of-base and affine solution constructions. -/
 def comp (x : Sol ι B) (f : A →ₐ[R] B) : Sol ι A :=
   ⟨x.toRingHom.comp f.toRingHom, fun r => by simp⟩
 
 @[simp] theorem comp_apply (x : Sol ι B) (f : A →ₐ[R] B) (a : A) :
     x.comp f a = x (f a) := rfl
 
+/-- The restrict scalars of type `Sol (ι.comp (algebraMap S R)) A` used in the change-of-base
+  and affine solution constructions. -/
 def restrictScalars (S : Type*) [CommRing S] [Algebra S R] [Algebra S A]
     [IsScalarTower S R A] (x : Sol ι A) : Sol (ι.comp (algebraMap S R)) A :=
   ⟨x.toRingHom, fun s => by rw [IsScalarTower.algebraMap_apply S R A, x.commutes']; rfl⟩
@@ -127,12 +135,16 @@ section Tensor
 
 variable [Algebra R S] {σ : S →+* L}
 
+/-- The restrict tensor for the change-of-base and affine solution constructions, given by
+  `(x.restrictScalars R).comp Algebra.TensorProduct.includeRight`. -/
 def restrictTensor (x : Sol σ (S ⊗[R] A)) : Sol (σ.comp (algebraMap R S)) A :=
   (x.restrictScalars R).comp Algebra.TensorProduct.includeRight
 
 @[simp] theorem restrictTensor_apply (x : Sol σ (S ⊗[R] A)) (a : A) :
     x.restrictTensor a = x (1 ⊗ₜ[R] a) := rfl
 
+/-- The extend tensor of type `Sol σ (S ⊗[R] A)` used in the change-of-base and affine solution
+  constructions. -/
 noncomputable def extendTensor (x : Sol (σ.comp (algebraMap R S)) A) : Sol σ (S ⊗[R] A) := by
   letI := σ.toAlgebra
   letI := (σ.comp (algebraMap R S)).toAlgebra
@@ -148,6 +160,8 @@ noncomputable def extendTensor (x : Sol (σ.comp (algebraMap R S)) A) : Sol σ (
   exact Algebra.TensorProduct.lift_tmul (Algebra.ofId S L) (equivAlgHom x) (fun _ _ => Commute.all
     ..) s a
 
+/-- The tensor equiv of type `Sol σ (S ⊗[R] A) ≃ Sol (σ.comp (algebraMap R S)) A where toFun`
+  used in the change-of-base and affine solution constructions. -/
 noncomputable def tensorEquiv : Sol σ (S ⊗[R] A) ≃ Sol (σ.comp (algebraMap R S)) A where
   toFun := restrictTensor
   invFun := extendTensor
@@ -160,6 +174,8 @@ noncomputable def tensorEquiv : Sol σ (S ⊗[R] A) ≃ Sol (σ.comp (algebraMap
       rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   right_inv x := by ext; simp
 
+/-- The tensor homeomorph of type `Sol σ (S ⊗[R] A) ≃ₜ Sol (σ.comp (algebraMap R S)) A where
+  toEquiv` used in the change-of-base and affine solution constructions. -/
 noncomputable def tensorHomeomorph [TopologicalSpace L] [IsTopologicalRing L] :
     Sol σ (S ⊗[R] A) ≃ₜ Sol (σ.comp (algebraMap R S)) A where
   toEquiv := tensorEquiv

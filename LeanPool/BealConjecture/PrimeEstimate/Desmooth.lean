@@ -89,6 +89,7 @@ lemma theta_estimate (h : Large L) (hx : x = 10 ^ 12 * L ^ 2) :
     _ ≤ exp L * exp (x-2*L) := mul_le_mul_of_nonneg_right (by linarith [h.exp]) (exp_pos _).le
     _ = _ := by rw [← exp_add]; congr 1; ring
 
+/-- The th for the prime estimates, given by `∑ p ∈ primes x, log p.val`. -/
 @[expose] public noncomputable def th (x : ℝ) := ∑ p ∈ primes x, log p.val
 
 lemma th_eq (x : ℝ) : th x = θ (exp x) := by

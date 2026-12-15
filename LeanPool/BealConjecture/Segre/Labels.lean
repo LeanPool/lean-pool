@@ -17,9 +17,11 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.Segre
 open Filter Polynomial
 
+/-- The modp for the Segre estimate, given by `R ⧸ Ideal.span {(p.val : R)}`. -/
 abbrev Modp (p : Nat.Primes) (R : Type) [CommRing R] :=
   R ⧸ Ideal.span {(p.val : R)}
 
+/-- The modp for the Segre estimate, given by `Ideal.Quotient.mk _`. -/
 abbrev modp (p : Nat.Primes) {R : Type} [CommRing R] : R →+* Modp p R :=
   Ideal.Quotient.mk _
 

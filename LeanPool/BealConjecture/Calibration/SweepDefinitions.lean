@@ -29,11 +29,17 @@ Meanwhile, thanks to the decomposition `C = F * B` and depth condition below,
 the tested rows also supply the slot jet on the `C`-transformed outputs at
 depths `f`. This overlap is what we price as a rebate. -/
 structure Rebate (K : Type) [Field K] [CharZero K] (A : Type) where
+  /-- The slot of `Rebate`, of type `Slot K`. -/
   slot : Slot K
+  /-- The active of `Rebate`, of type `Finset A`. -/
   active : Finset A
+  /-- The `f` function of `Rebate`, of type `A → ℝ`. -/
   f : A → ℝ
+  /-- The f of `Rebate`, of type `Matrix A A (𝓞 K`. -/
   F : Matrix A A (𝓞 K)
+  /-- The c of `Rebate`, of type `Matrix A A (𝓞 K`. -/
   C : Matrix A A (𝓞 K)
+  /-- The index type of `Rebate`, of type `Matrix A A (𝓞 K`. -/
   D : Matrix A A (𝓞 K)
 
 variable {K : Type} [Field K] [NumberField K]
@@ -50,14 +56,23 @@ structure Rebate.Valid (r : Rebate K A) (B : Matrix A A (𝓞 K)) (h : A → ℝ
 
 /-- Packets and row data, including a residual length certificate (`len`, `lo`, `rank`). -/
 structure SweepData (K : Type) [Field K] [NumberField K] (q : ℕ) (A J : Type) where
+  /-- The p of `SweepData`, of type `Packet K q A`. -/
   P : Packet K q A
+  /-- The `B` parameter of `SweepData`, of type `Matrix A A (𝓞 K`. -/
   B : Matrix A A (𝓞 K)
+  /-- The `h` parameter of `SweepData`, of type `A → ℝ`. -/
   h : A → ℝ
+  /-- The top level of `SweepData`, of type `ℝ`. -/
   top : ℝ
+  /-- The slots of `SweepData`, of type `A → Multiset (Slot K`. -/
   slots : A → Multiset (Slot K)
+  /-- The reb of `SweepData`, of type `J → Rebate K A`. -/
   reb : J → Rebate K A
+  /-- The length of `SweepData`, of type `(K →+* ℂ) → A → ℝ`. -/
   len : (K →+* ℂ) → A → ℝ
+  /-- The lower endpoint of `SweepData`, of type `(K →+* ℂ) → Matrix A A ℂ`. -/
   lo : (K →+* ℂ) → Matrix A A ℂ
+  /-- The rank of `SweepData`, of type `A → ℕ`. -/
   rank : A → ℕ
   /-- Lower clipping point for the depths, just below average. -/
   base : ℝ

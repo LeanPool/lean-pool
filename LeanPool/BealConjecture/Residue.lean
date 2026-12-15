@@ -40,7 +40,7 @@ theorem modO_eq_zero {x : 𝓞 K} : modO n x = 0 ↔ (n : 𝓞 K) ∣ x :=
 
 namespace ModO
 
-@[simp] theorem smul_self (x : ModO K n) : n • x = 0 := by simp [nsmul_eq_mul]
+theorem smul_self (x : ModO K n) : n • x = 0 := by simp [nsmul_eq_mul]
 
 /-- A homomorphism from the ring of integers into a group killed by `n` descends modulo `n`. -/
 def liftAdd {G : Type*} [AddGroup G] (f : 𝓞 K →+ G) (h : ∀ x : G, n • x = 0) :

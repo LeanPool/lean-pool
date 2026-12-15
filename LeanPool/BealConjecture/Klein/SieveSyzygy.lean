@@ -30,6 +30,7 @@ open OAI.NumberTheory.Beal.Pair
 
 namespace Syzygy
 
+/-- The width for the Klein finite exclusion, given by `262144`. -/
 def width := 262144
 
 /-- Row index → value of t. -/
@@ -37,16 +38,22 @@ def tval (i : ℕ) : ℤ := (i : ℤ) - 163840
 
 /-! ### Local masks -/
 
+/-- The local row for the Klein finite exclusion, given by `memo (fun r => tile k width (bits k
+  fun i => maskTest n k mask q r (tval i))) (residue n h)`. -/
 def localRow (n k mask : ℕ) (q h : ℤ) : ℕ :=
   memo (fun r =>
     tile k width (bits k fun i => maskTest n k mask q r (tval i)))
     (residue n h)
 
+/-- The initial for the Klein finite exclusion, given by `localRow 4 4 mask4 q h &&& localRow 5
+  5 mask5 q h &&& localRow 9 3 mask9 q h`. -/
 def initial (q h : ℤ) : ℕ :=
   localRow 4 4 mask4 q h &&& localRow 5 5 mask5 q h &&& localRow 9 3 mask9 q h
 
 /-! ### Square sieve -/
 
+/-- The squares for the Klein finite exclusion, given by `unionBits p fun i => 1 <<< (i^2 %
+  p)`. -/
 def squares (p : ℕ) : ℕ :=
   unionBits p fun i => 1 <<< (i^2 % p)
 
@@ -57,6 +64,8 @@ def poly (m q h t : ℕ) : ℕ :=
   let c := 66*h*q^2
   a + (b + m * ((c + t)*t))*t
 
+/-- The cell slow for the Klein finite exclusion, given by `bits p fun i => (squares p).testBit
+  (poly m q h (i+offset) % p)`. -/
 def cellSlow (p m q h offset : ℕ) : ℕ :=
   bits p fun i =>
     (squares p).testBit (poly m q h (i+offset) % p)
@@ -67,11 +76,14 @@ def cell : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
 
 theorem cell_eq : cell = cellSlow := by inline_nat_rfl
 
+/-- The row of type `ℕ` used in the Klein finite exclusion. -/
 def row (p : ℕ) (q h : ℤ) : ℕ :=
   memo (fun r =>
     tile p width (cell p (residue p (-1)) (residue p q) r (residue p (-163840))))
     (residue p h)
 
+/-- The sieve for the Klein finite exclusion, given by `sift (fun p => row (max 1 p) q h)
+  [7,11,13,16,17,19,23,25,29,31,37,41,43,47,53] (initial q h)`. -/
 def sieve (q h : ℤ) : ℕ :=
   sift (fun p => row (max 1 p) q h)
     [7,11,13,16,17,19,23,25,29,31,37,41,43,47,53] (initial q h)
@@ -82,32 +94,44 @@ Rightmost leaf of each left subtree serves as a pivot. No correctness of
 the key order or uniqueness is needed; test for equality at the leaf.
 -/
 
+/-- The key for the Klein finite exclusion, given by `(a.q*249 + a.h)*width + a.t`. -/
 def key (a : InvData ℤ) : ℤ :=
   (a.q*249 + a.h)*width + a.t
 
+/-- The pivot for the Klein finite exclusion, given by `Tree.rec key (fun _ _ _ r => r)`. -/
 def pivot : Tree (InvData ℤ) → ℤ :=
   Tree.rec key (fun _ _ _ r => r)
 
+/-- The lookup of type `Tree (InvData ℤ) → Bool` used in the Klein finite exclusion. -/
 def lookup (a : InvData ℤ) : Tree (InvData ℤ) → Bool :=
   Tree.rec
     (fun b => decide (a = b))
     (fun l _ left right => if key a ≤ pivot l then left else right)
 
+/-- The known for the Klein finite exclusion, given by `lookup a candidates || decide (a ∈
+  exceptions)`. -/
 def known (a : InvData ℤ) : Bool :=
   lookup a candidates || decide (a ∈ exceptions)
 
 /-! ### Run -/
 
+/-- The exact test for the Klein finite exclusion, given by `ifPower 2 32 (InvData.rhs q h t)
+  fun j => known ⟨q,h,t,j⟩`. -/
 def exactTest (q h t : ℤ) : Bool :=
   ifPower 2 32 (InvData.rhs q h t) fun j =>
     known ⟨q,h,t,j⟩
 
+/-- The check row for the Klein finite exclusion, given by `allBits (fun i => exactTest q h
+  (tval i)) 18 0 (sieve q h)`. -/
 def checkRow (q h : ℤ) : Bool :=
   allBits (fun i => exactTest q h (tval i)) 18 0 (sieve q h)
 
+/-- The check q for the Klein finite exclusion, given by `loop 249 fun i => checkRow ((k : ℤ) -
+  6) ((i : ℤ) - 124)`. -/
 def checkQ (k : ℕ) : Bool :=
   loop 249 fun i => checkRow ((k : ℤ) - 6) ((i : ℤ) - 124)
 
+/-- The run condition, expressed by `tasks checkQ (List.range 13)`. -/
 def Run : Prop := tasks checkQ (List.range 13)
 
 end Syzygy

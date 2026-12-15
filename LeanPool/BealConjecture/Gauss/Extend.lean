@@ -24,7 +24,7 @@ open Filter Topology Cone OAI.NumberTheory.ExtendedRiemannHypothesis
 variable {ν A B : Type} [Field A] [Field B]
 
 /-- Compose a ring model with passage to fractions. -/
-private theorem model_fraction {I R : Type} [CommRing R] [IsDomain R]
+private theorem model_fraction {I R : Type} [CommRing R]
     [Algebra R B] [IsFractionRing R B]
     (u : Ultrafilter I) (eval : I → R →+* A)
     (h : ∀ r, r ≠ 0 → ∀ᶠ i in u, eval i r ≠ 0) :

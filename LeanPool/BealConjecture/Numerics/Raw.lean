@@ -20,14 +20,18 @@ namespace OAI.NumberTheory.Beal.Numerics
 /-- Raw fraction. We interpret denominator zero as denominator one,
 so proofs of correctness don't need nonzero side conditions. -/
 structure Q where
+  /-- The `n` index of `Q`, of type `Int`. -/
   n : Int
+  /-- The `d` parameter of `Q`, of type `Nat`. -/
   d : Nat
   deriving Inhabited, Repr, BEq
 
 namespace Q
 
+/-- The den for the interval arithmetic checker, given by `a.d.max 1`. -/
 def den (a : Q) : Nat := a.d.max 1
 
+/-- The value for the interval arithmetic checker, given by `a.n / (a.den : ℝ)`. -/
 noncomputable def val (a : Q) : ℝ := a.n / (a.den : ℝ)
 
 theorem den_pos (a : Q) : 0 < a.den :=
@@ -39,9 +43,13 @@ theorem val_mk (n : Int) (d : Nat) (h : 0 < d) :
     val ⟨n, d⟩ = n / (d : ℝ) := by
   simp [val, den, Nat.max_eq_left (show 1 ≤ d from h)]
 
+/-- The int of type `Q` used in the interval arithmetic checker. -/
 def int (n : Int) : Q := ⟨n, 1⟩
+/-- The nat for the interval arithmetic checker, given by `int n`. -/
 def nat (n : Nat) : Q := int n
+/-- The zero value for the interval arithmetic checker, given by `nat 0`. -/
 def zero : Q := nat 0
+/-- The unit value for the interval arithmetic checker, given by `nat 1`. -/
 def one : Q := nat 1
 
 @[simp] theorem val_int (n : Int) : (int n).val = n := by simp [int, val, den]
@@ -51,13 +59,16 @@ def one : Q := nat 1
 
 variable (a b : Q)
 
+/-- The ble for the interval arithmetic checker, given by `a.n * b.den ≤ b.n * a.den`. -/
 def ble : Bool := a.n * b.den ≤ b.n * a.den
 
 @[simp] theorem ble_spec : a.ble b = true ↔ a.val ≤ b.val := by
   rw [val, val, div_le_div_iff₀ a.pos b.pos, ble, decide_eq_true_eq]
   norm_cast
 
+/-- The min for the interval arithmetic checker, given by `if a.ble b then a else b`. -/
 def min : Q := if a.ble b then a else b
+/-- The max for the interval arithmetic checker, given by `if a.ble b then b else a`. -/
 def max : Q := if a.ble b then b else a
 
 @[simp] theorem val_min : (a.min b).val = Min.min a.val b.val := by
@@ -66,8 +77,11 @@ def max : Q := if a.ble b then b else a
 @[simp] theorem val_max : (a.max b).val = Max.max a.val b.val := by
   simp only [max, ble_spec]; split <;> simp <;> linarith
 
+/-- The negation of type `Q` used in the interval arithmetic checker. -/
 def neg : Q := ⟨-a.n, a.den⟩
+/-- The addition of type `Q` used in the interval arithmetic checker. -/
 def add : Q := ⟨a.n*b.den + b.n*a.den, a.den*b.den⟩
+/-- The multiplication of type `Q` used in the interval arithmetic checker. -/
 def mul : Q := ⟨a.n*b.n, a.den*b.den⟩
 
 @[simp] theorem val_neg : a.neg.val = -a.val := by
@@ -85,6 +99,8 @@ def mul : Q := ⟨a.n*b.n, a.den*b.den⟩
   push_cast
   rfl
 
+/-- The inverse for the interval arithmetic checker, given by `if a.n = 0 then zero else ⟨if 0
+  ≤ a.n then a.den else -(a.den : Int), a.n.natAbs⟩`. -/
 def inv : Q :=
   if a.n = 0 then zero
   else ⟨if 0 ≤ a.n then a.den else -(a.den : Int), a.n.natAbs⟩

@@ -29,21 +29,27 @@ namespace OAI.NumberTheory.Beal.Klein.Elimination
 
 /-- Frame coordinate chart for the candidate tuple. -/
 structure Chart where
+  /-- The `A` parameter of `Chart`, of type `Form Diff`. -/
   A : Form Diff
+  /-- The `d` parameter of `Chart`, of type `Diff`. -/
   d : Diff
 
+/-- The main form for the Klein finite exclusion, given by `inline_nat [] InvData.mainForm`. -/
 noncomputable def mainForm : InvData Diff → Diff → Diff → Form Diff :=
   inline_nat [] InvData.mainForm
 
 theorem mainForm_eq : mainForm = InvData.mainForm := by inline_nat_rfl
 
+/-- The nonzero for the Klein finite exclusion, given by `!(x.equal 0)`. -/
 def nonzero (x : Diff) : Bool := !(x.equal 0)
 
+/-- The select of type `Chart` used in the Klein finite exclusion. -/
 noncomputable def select (a : InvData Diff) : Chart :=
   bif nonzero a.m then ⟨mainForm a 1 0, a.m⟩
   else bif nonzero a.j then ⟨mainForm a 0 1, a.j⟩
   else ⟨a.sideForm, a.n⟩
 
+/-- The divides for the Klein finite exclusion, given by `b.mag % a.mag == 0`. -/
 def divides (a b : Diff) : Bool := b.mag % a.mag == 0
 
 /-- Test: on `z/r` in chart coordinates, are `K/s`, `h/s`, `T/s` all integral? -/
@@ -52,6 +58,7 @@ def testSpec (c : Chart) (z : Vec Diff) (r s : Diff) : Bool :=
   divides (c.d^2 * r^6 * s) (c.A.h z) &&
   divides (9 * c.d^6 * r^14 * s) (12 * c.A.t9 z)
 
+/-- The test for the Klein finite exclusion, given by `inline_nat [] testSpec`. -/
 noncomputable def test : Chart → Vec Diff → Diff → Diff → Bool :=
   inline_nat [] testSpec
 
@@ -69,7 +76,9 @@ noncomputable def good (c : Chart) (p : ℕ) (z : Vec Diff) : Bool :=
 
 /-- A triple of vectors, given by columns of `P/r` in chart coordinates. -/
 structure Triple where
+  /-- The p of `Triple`, of type `Mat Diff`. -/
   P : Mat Diff
+  /-- The r of `Triple`, of type `Diff`. -/
   r : Diff
 
 /-- Test that the columns would belong to Gamma and have a given volume n/d. -/
@@ -80,6 +89,7 @@ noncomputable def basis (c : Chart) (T : Triple) (n d : Diff) : Bool :=
   test c T.P.b T.r 1 &&
   test c T.P.c T.r 1
 
+/-- The mul vec for the Klein finite exclusion, given by `inline_nat [] Mat.mulVec`. -/
 noncomputable def mulVec : Mat Diff → Vec Diff → Vec Diff :=
   inline_nat [] Mat.mulVec
 
@@ -98,6 +108,7 @@ noncomputable def obstruction (c : Chart) (T : Triple) (p : ℕ) (n d : ℤ) : B
   prime p && decide (n ≠ 0 ∧ (p:ℤ) ∣ n ∧ ¬ (p:ℤ) ∣ d) &&
   basis c T n d && blocked c T p
 
+/-- The form eq of type `Bool` used in the Klein finite exclusion. -/
 def formEq (a b : Form Diff) : Bool :=
   a.xxxx.equal b.xxxx && a.xxxy.equal b.xxxy && a.xxxz.equal b.xxxz &&
   a.xxyy.equal b.xxyy && a.xxyz.equal b.xxyz && a.xxzz.equal b.xxzz &&
@@ -105,6 +116,7 @@ def formEq (a b : Form Diff) : Bool :=
   a.xzzz.equal b.xzzz && a.yyyy.equal b.yyyy && a.yyyz.equal b.yyyz &&
   a.yyzz.equal b.yyzz && a.yzzz.equal b.yzzz && a.zzzz.equal b.zzzz
 
+/-- The pullback for the Klein finite exclusion, given by `inline_nat [] Form.pull`. -/
 noncomputable def pull : Form Diff → Mat Diff → Form Diff :=
   inline_nat [] Form.pull
 
@@ -115,16 +127,20 @@ noncomputable def box (c : Chart) (T : Triple) (b : Box) : Bool :=
   basis c T 1 b.d && blocked c T 2 && blocked c T 3 &&
   formEq ((pull c.A T.P).scale b.g) (b.A.cast.scale (T.r^4))
 
+/-- The witness alternatives checked by the Klein elimination procedure. -/
 inductive Cert where
   | good (p : ℕ) (z : Vec Diff)
   | obstruction (T : Triple) (p : ℕ) (n d : ℤ)
   | box (T : Triple) (i : ℕ)
 
+/-- Check the alternative encoded in a Klein certificate against the chart. -/
 noncomputable def method (c : Chart) : Cert → Bool
   | .good p z => good c p z
   | .obstruction T p n d => obstruction c T p n d
   | .box T i => boxes[i]?.any (box c T)
 
+/-- The verify for the Klein finite exclusion, given by `let c := select a.cast nonzero c.d &&
+  method c cert`. -/
 noncomputable def verify (a : InvData ℤ) (cert : Cert) : Bool :=
   let c := select a.cast
   nonzero c.d && method c cert

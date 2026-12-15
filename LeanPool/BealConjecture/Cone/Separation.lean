@@ -26,6 +26,7 @@ def Encodes (b : Body L X) (f : X → Y) : Prop :=
     ∀ x x', (∀ a, V.rel a x x') → f x = f x'
 
 open scoped Classical in
+/-- The sep condition, expressed by `b.Encodes id`. -/
 def Sep (b : Body L X) : Prop := b.Encodes id
 
 open scoped Classical in

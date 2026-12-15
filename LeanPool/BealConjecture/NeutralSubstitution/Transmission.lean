@@ -35,6 +35,7 @@ section
 variable {κ₀ : ℝ} {L : ScaledModel v κ₀} {W : World L.series} {x : W.Val (fun _ => X)}
 
 open scoped Classical in
+/-- The signal map given by `fun n ω => Y.y j (x n ω) k`. -/
 @[expose] def signal (x : W.Val (fun _ => X)) (j : J) (k : Fin 2) : W.Val (fun _ => 𝓞 K) :=
   fun n ω => Y.y j (x n ω) k
 

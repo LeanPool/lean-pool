@@ -38,6 +38,7 @@ variable [Finite X] [Nonempty X]
 variable {a : Arena A B} {p : PriceAt B} (ha : a.Generic p)
 variable (w : ∀ s, ι s → ℝ)
 
+/-- The bid for the power-price calculation, given by `R.trial.price a p (extend X w 0)`. -/
 def bid (a : Arena A B) (p : PriceAt B) (w : ∀ s, ι s → ℝ) : ℝ :=
   R.trial.price a p (extend X w 0)
 
@@ -85,6 +86,7 @@ variable [Field K] [NumberField K] {e : K →+* A} {P : System e}
 section Finite
 variable [Finite X] [Nonempty X]
 
+/-- The cold for the power-price calculation, given by `R.bid P.arena P.cold w`. -/
 def cold (P : System e) (w : ∀ s, ι s → ℝ) :=
   R.bid P.arena P.cold w
 
@@ -94,6 +96,8 @@ lemma cold_scale (h : P.Valid) (w : ∀ s, ι s → ℝ) {g : ℝ} (hg : 0 < g) 
   rw [trial_scale, ← smul_extend]
   exact h.hom _ _ hg
 
+/-- The drop for the power-price calculation, given by `R.cold P w - P.coldPrice R.trial
+  (extend X w f)`. -/
 def drop (P : System e) (w : ∀ s, ι s → ℝ) (f : S → ℕ → ℝ) :=
   R.cold P w - P.coldPrice R.trial (extend X w f)
 

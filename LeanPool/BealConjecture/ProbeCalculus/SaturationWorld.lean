@@ -25,6 +25,7 @@ open Saturation
 namespace Saturation.Chart
 
 open scoped Classical in
+/-- The section map for the probe model, given by `(c.proj.surj i t).choose`. -/
 def sectionMap (c : Chart L) (i : ι) (t : c.C i) : Samples L :=
   (c.proj.surj i t).choose
 
@@ -64,30 +65,38 @@ end Saturation.Chart
 open scoped Classical in
 /-- A chart determines a saturated world. -/
 structure World (L : Series u) where
+  /-- The root of `World`, of type `Chart L`. -/
   root : Chart L
+  /-- The offset of `World`, of type `ι → Plane`. -/
   offset : ι → Plane
 
 namespace World
 
 open scoped Classical in
+/-- The of ctx of type `World L` used in the probe model. -/
 def ofCtx (Γ : Ctx L C) : World L :=
   ⟨Chart.root Γ, 0⟩
 
 open scoped Classical in
+/-- The shift seq of type `World L` used in the probe model. -/
 def shiftSeq (W : World L) (s : ι → Plane) : World L :=
   ⟨W.root, W.offset + s⟩
 
 open scoped Classical in
+/-- The translation for the probe model, given by `W.shiftSeq (fun _ => a)`. -/
 def shift (W : World L) (a : Plane) : World L :=
   W.shiftSeq (fun _ => a)
 
 open scoped Classical in
+/-- The ω for the probe model, given by `Samples L`. -/
 abbrev Ω (_W : World L) := Samples L
 
 open scoped Classical in
+/-- The val for the probe model, given by `∀ i, W.Ω → X i`. -/
 abbrev Val (W : World L) (X : ι → Type) := ∀ i, W.Ω → X i
 
 open scoped Classical in
+/-- The generic for the probe model, given by `(ofCtx Γ).root.proj.map`. -/
 def generic (Γ : Ctx L C) : (ofCtx Γ).Val C :=
   (ofCtx Γ).root.proj.map
 
@@ -97,34 +106,46 @@ def charts (W : World L) : Filter (Chart L) :=
   map (Subtype.val : Set.Ici W.root → _) atTop
 
 open scoped Classical in
+/-- The ctx for the probe model, given by `c.ctx.shift W.offset`. -/
 def ctx (W : World L) (c : Chart L) : Ctx L c.C :=
   c.ctx.shift W.offset
 
 open scoped Classical in
+/-- The adm condition, expressed by `∀ᶠ c in W.charts, c.Recovers x`. -/
 def Adm (W : World L) (x : W.Val X) : Prop :=
   ∀ᶠ c in W.charts, c.Recovers x
 
 open scoped Classical in
+/-- The typed condition, expressed by `W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Typed I (c.eval
+  x)`. -/
 def Typed (W : World L) (I : Sector) (x : W.Val X) : Prop :=
   W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Typed I (c.eval x)
 
 open scoped Classical in
+/-- The local condition, expressed by `W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Local A (c.eval
+  x)`. -/
 def Local (W : World L) (A : ∀ i, Env (X i)) (x : W.Val X) : Prop :=
   W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Local A (c.eval x)
 
 open scoped Classical in
+/-- The at seq condition, expressed by `W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).At s (c.eval x)`. -/
 def AtSeq (W : World L) (s : ι → Plane) (x : W.Val X) : Prop :=
   W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).At s (c.eval x)
 
 open scoped Classical in
+/-- The at condition, expressed by `W.AtSeq (fun _ => a) x`. -/
 def At (W : World L) (a : Plane) (x : W.Val X) : Prop :=
   W.AtSeq (fun _ => a) x
 
 open scoped Classical in
+/-- The assigns condition, expressed by `W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Assigns A
+  (c.eval x)`. -/
 def Assigns (W : World L) (A : ∀ i, Env (X i)) (x : W.Val X) : Prop :=
   W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Assigns A (c.eval x)
 
 open scoped Classical in
+/-- The supplies condition, expressed by `W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Supplies P
+  (c.eval x)`. -/
 def Supplies [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
     (W : World L) (P : Raw L X) (x : W.Val X) : Prop :=
   W.Adm x ∧ ∀ᶠ c in W.charts, (W.ctx c).Supplies P (c.eval x)

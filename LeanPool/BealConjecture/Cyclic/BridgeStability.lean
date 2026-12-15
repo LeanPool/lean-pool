@@ -122,6 +122,8 @@ private lemma depth_ge (A B : Flag) (hA : A.cross y ≠ 0)
   rw [depth, hf.delta_eq]
   linear_combination hl
 
+/-- The admissible data for the cyclic number-field estimates, with `y`, `fits`, `cross` among
+  its fields. -/
 structure Admissible (s : Shape) (q : ℝ) (hq : 1 < q)
     (y : Fin 2 → K) (F : FinPlace K → Flag) (g : FinPlace K → ℝ) : Prop where
   fits : ∀ v, (F v).Fits v y

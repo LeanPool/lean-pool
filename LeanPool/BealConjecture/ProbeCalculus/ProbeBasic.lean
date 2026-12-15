@@ -26,13 +26,16 @@ variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
 open scoped Classical in
+/-- A probe specifying the supply relation tested at each index. -/
 structure Probe (L : Series u) (I : Sector) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)] where
   ofPred ::
+  /-- The pred of `Probe`, of type `∀ W : World L, W.Val X → Prop`. -/
   pred : ∀ W : World L, W.Val X → Prop
   repr : ∃ p : Raw L X, pred = fun W x => W.Typed I x ∧ W.Supplies p x
 
 open scoped Classical in
+/-- The has condition, expressed by `P.pred W x`. -/
 def World.Has (W : World L) (P : Probe L I X) (x : W.Val X) : Prop :=
   P.pred W x
 
@@ -58,6 +61,7 @@ instance : PartialOrder (Probe L I X) where
   le_antisymm _ _ h k := ext fun W x => ⟨k W x, h W x⟩
 
 open scoped Classical in
+/-- The representative for the probe model, given by `P.repr.choose`. -/
 def rep (P : Probe L I X) : Raw L X := P.repr.choose
 
 open scoped Classical in

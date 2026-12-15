@@ -24,6 +24,7 @@ variable {A X Y : ι → Type} [∀ i, Finite (A i)] [∀ i, Nonempty (A i)]
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
+/-- The tracks data for the local jet construction, with `curved` among its fields. -/
 structure Tracks (P : Strip b → BProbe L I X) : Prop where
   ceil {t g} : g.Ceil t → (P g).Ceil t
   sup {f g h} : (∀ r, 0 < r → h r = max (f r) (g r)) → P h = P f ⊔ P g

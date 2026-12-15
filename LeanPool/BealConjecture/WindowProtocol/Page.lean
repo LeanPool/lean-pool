@@ -23,6 +23,7 @@ variable {e : K →+* F} {S : System e} (Z : Zoom S)
 variable {X : Type} [Finite X] [Nonempty X] {A : Env X}
 variable {J D : Type} [Fintype J] [Fintype D] {N : ℕ} (P : Mux K A J D N)
 
+/-- A page of the window protocol at one zoom level. -/
 structure Page : Prop where
   bounded (v : FinPlace K) (κ : ℝ) (δ : D → ℝ) :
     ∃ M : ℝ, ∀ L : ScaledModel v κ, |P.cost L δ| ≤ M
@@ -45,6 +46,7 @@ structure Page : Prop where
     P.cost ((Z.thermalLab hk z).scale g hg) δ =
       g⁻¹ * (P.scale g g⁻¹ (inv_pos.mpr hg)).cost (Z.thermalLab hk z) δ
 
+/-- The window protocol predicate in the window protocol. -/
 def WindowProtocol : Prop :=
   ∀ {X : Type} [Finite X] [Nonempty X] {A : Env X}
     {J D : Type} [Fintype J] [Fintype D] {N : ℕ} (P : Mux K A J D N),

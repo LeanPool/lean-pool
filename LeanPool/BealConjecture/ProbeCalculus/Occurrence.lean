@@ -31,6 +31,7 @@ variable {x x' : ∀ i, C i → X i} {y : ∀ i, C i → Y i}
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 variable {P : Raw L X}
+/-- The shear equiv of type `U × V ≃ U × V where toFun p` used in the probe model. -/
 def shearEquiv {U V : Type} [AddCommGroup V] (f : U → V) : U × V ≃ U × V where
   toFun p := (p.1, f p.1 + p.2)
   invFun p := (p.1, -f p.1 + p.2)

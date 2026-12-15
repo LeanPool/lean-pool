@@ -41,6 +41,7 @@ The namespace and proposition follow the Formal Conjectures statement.
 
 namespace BealConjecture
 
+/-- The beal conjecture predicate in the gcd construction. -/
 def bealConjecture : Prop := ∀ {A B C x y z : ℕ},
     A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < x → 2 < y → 2 < z →
     A ^ x + B ^ y = C ^ z → 1 < Finset.gcd {A, B, C} id

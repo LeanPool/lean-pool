@@ -26,6 +26,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 variable (s : Shape)
 
+/-- The size for the cyclic number-field estimates, given by `s.Q (fun i ↦ σ (y i))`. -/
 def size (σ : K →+* ℂ) (y : Fin 2 → K) : ℝ :=
   s.Q (fun i ↦ σ (y i))
 

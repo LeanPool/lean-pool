@@ -28,6 +28,7 @@ def State.resNet {s : Input K} {q : ℕ} {A : Type} [Fintype A]
     (S : State s q A) (C : TestPrice K) (a : Act K s.m) (m : ℕ) (H : ℝ) : ℝ :=
   S.cost C (S.oldMarks + S.taps a + S.reserve a m H) - S.resCost a m H
 
+/-- The polar predicate in the calibration of local costs. -/
 def Polar (s : Input K) (C : TestPrice K) : Prop :=
   ∀ {q : ℕ} [NeZero q] {A : Type} [Fintype A] [Nonempty A]
     (S : State s q A) (U t : ℝ) (T : Trans s) (m M : ℕ) (H : ℝ),

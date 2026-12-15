@@ -35,6 +35,7 @@ def Win.slope (w : Win K A) (v : FinPlace K) (κ : ℝ) : ℝ :=
 
 variable [Finite X] [Nonempty X]
 
+/-- The reading for the window price calculus, given by `.tapMod t.cut h t.m t.x`. -/
 def Tap.read (t : Tap K A) (h : ℝ) : Read L.series (fun _ => A) :=
   .tapMod t.cut h t.m t.x
 
@@ -43,10 +44,13 @@ No other correction; does *not* use the denominator. -/
 def Win.read (w : Win K A) (D : Band) (h s : ℝ) : Read L.series (fun _ => A) :=
   (L.view w.cut Shape.id 0 (D.lid 0 h s)).read (fun j x => L.glob j (w.x x))
 
+/-- The reading produced by a single window-price command. -/
 @[simp] def Cmd.read : Cmd K A → ℝ → Read L.series (fun _ => A)
   | .tap t, h => t.read L h
   | .win w D, h => w.read L D h (w.slope v κ)
 
+/-- The reading for the window price calculus, given by `(t.map (fun ch => ch.1.read L
+  ch.2)).sup`. -/
 def Test.read (t : Test K A) : Read L.series (fun _ => A) :=
   (t.map (fun ch => ch.1.read L ch.2)).sup
 

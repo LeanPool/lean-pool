@@ -16,16 +16,21 @@ namespace OAI.NumberTheory.Beal.Cone
 
 /-- An explicit product presentation for an environment. -/
 structure Rows (X : Type) where
+  /-- The ι of `Rows`, of type `Type`. -/
   ι : Type
   [fintype : Fintype ι]
+  /-- The underlying type of `Rows`, of type `ι → Type`. -/
   α : ι → Type
+  /-- The tag of `Rows`, of type `ι → Sector`. -/
   tag : ι → Sector
+  /-- The equivalence of `Rows`, of type `X ≃ ∀ i, α i`. -/
   equiv : X ≃ ∀ i, α i
 
 attribute [instance] Rows.fintype
 
 variable {X Y Z W κ : Type} {I J : Sector}
 
+/-- The relation condition, expressed by `∀ i, R.tag i ≤ I → R.equiv x i = R.equiv x' i`. -/
 def Rows.rel (R : Rows X) (I : Sector) (x x' : X) : Prop :=
   ∀ i, R.tag i ≤ I → R.equiv x i = R.equiv x' i
 
@@ -42,6 +47,7 @@ structure Env (X : Type) where
 namespace Rows
 variable (R : Rows X)
 
+/-- The environment of type `Env X` used in the cone model. -/
 def env : Env X := ⟨R.rel, R, rfl⟩
 
 instance [Nonempty X] (i : R.ι) : Nonempty (R.α i) := ⟨R.equiv (Classical.arbitrary _) i⟩
@@ -49,6 +55,8 @@ instance [Nonempty X] (i : R.ι) : Nonempty (R.α i) := ⟨R.equiv (Classical.ar
 instance [Finite X] [Nonempty X] (i : R.ι) : Finite (R.α i) :=
   .of_surjective _ ((Function.surjective_eval i).comp R.equiv.surjective)
 
+/-- The atom for the cone model, given by `Unit α _ := X tag _ := I equiv := (Equiv.funUnique
+  Unit X).symm`. -/
 def atom (I : Sector) (X : Type) : Rows X where
   ι := Unit
   α _ := X
@@ -59,6 +67,7 @@ theorem atom_rel {x x' : X} :
     (atom I X).rel J x x' ↔ (I ≤ J → x = x') :=
   ⟨fun h => h (), fun h _ => h⟩
 
+/-- The product of type `Rows (X × Y) where ι` used in the cone model. -/
 def prod (S : Rows Y) : Rows (X × Y) where
   ι := R.ι ⊕ S.ι
   α := Sum.elim R.α S.α
@@ -73,6 +82,7 @@ theorem prod_rel (S : Rows Y) {x x' : X × Y} :
   | inl i => exact h.1 i
   | inr j => exact h.2 j
 
+/-- The indexed product of type `Rows (∀ i, X i) where ι` used in the cone model. -/
 def pi [Fintype κ] {X : κ → Type} (R : ∀ i, Rows (X i)) : Rows (∀ i, X i) where
   ι := Σ i, (R i).ι
   α p := (R p.1).α p.2
@@ -92,10 +102,12 @@ theorem rows_exists (A : Env X) : ∃ R : Rows X, R.env = A := by
   obtain ⟨R,hR⟩ := A.valid
   exact ⟨R, ext fun I x x' => by rw [← hR]; rfl⟩
 
+/-- The rows for the cone model, given by `A.rows_exists.choose`. -/
 def rows (A : Env X) : Rows X := A.rows_exists.choose
 
 @[simp] theorem rows_env (A : Env X) : A.rows.env = A := A.rows_exists.choose_spec
 
+/-- The atom of type `Env X where rel J x x'` used in the cone model. -/
 def atom (I : Sector) (X : Type) : Env X where
   rel J x x' := I ≤ J → x = x'
   valid := ⟨Rows.atom I X, funext fun _ => funext fun _ => funext fun _ =>
@@ -106,6 +118,7 @@ instance : Inhabited (Env X) := ⟨atom default X⟩
 @[simp] theorem atom_rel {x x' : X} :
     (atom I X).rel J x x' ↔ (I ≤ J → x = x') := Iff.rfl
 
+/-- The product of type `Env (X × Y) where rel I x x'` used in the cone model. -/
 def prod (A : Env X) (B : Env Y) : Env (X × Y) where
   rel I x x' := A.rel I x.1 x'.1 ∧ B.rel I x.2 x'.2
   valid := by
@@ -116,6 +129,7 @@ def prod (A : Env X) (B : Env Y) : Env (X × Y) where
 @[simp] theorem prod_rel {A : Env X} {B : Env Y} {x x' : X × Y} :
     (A.prod B).rel I x x' ↔ A.rel I x.1 x'.1 ∧ B.rel I x.2 x'.2 := Iff.rfl
 
+/-- The indexed product of type `Env (∀ i, X i) where rel I x x'` used in the cone model. -/
 def pi [Finite κ] {X : κ → Type} (A : ∀ i, Env (X i)) : Env (∀ i, X i) where
   rel I x x' := ∀ i, (A i).rel I (x i) (x' i)
   valid := by
@@ -136,6 +150,7 @@ def Typed (A : Env X) (I : Sector) (f : X → Y) : Prop :=
 def Local (A : Env X) (B : Env Y) (f : X → Y) : Prop :=
   ∀ ⦃I x x'⦄, A.rel I x x' → B.rel I (f x) (f x')
 
+/-- The is iso condition, expressed by `∀ I x x', A.rel I x x' ↔ B.rel I (f x) (f x')`. -/
 def IsIso (A : Env X) (B : Env Y) (f : X ≃ Y) : Prop :=
   ∀ I x x', A.rel I x x' ↔ B.rel I (f x) (f x')
 

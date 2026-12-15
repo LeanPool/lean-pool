@@ -51,14 +51,13 @@ import LeanPool.BealConjecture.Mordell.Certificate.Batch38
 /-!
 # Certificate
 
-Kernel-checked proof of the finite exclusion. Each large integer literal
-below is a tape of witness data for a piece of the search. We rely on Lean
-kernel reduction on naturals. Each piece certifies that the optimized
-checker returned exactly 1 (success) on its interval and tape: this proof
-of equality is just reflexivity.
+The imported batch modules contain the witness tapes for the finite exclusion.
+In each batch, kernel reduction checks that the optimized checker returns 1
+on the corresponding interval and tape. The theorem below joins the certified
+intervals to cover the entire search range.
 
-The Python in the comment is for reproducibility of the data; **not**
-used by Lean and **not** needed to trust the proof.
+The upstream Python generator in the comment reproduces the witness data and
+interval endpoints in their original layout.
 
 ### How the data was found (explanation only)
 

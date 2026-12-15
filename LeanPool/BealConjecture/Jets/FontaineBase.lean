@@ -20,19 +20,24 @@ open OAI.NumberTheory.Transcendence.Arith.Local
 
 /-- Base-prism data. -/
 structure Fontaine (p : Nat.Primes) where
+  /-- The `A` parameter of `Fontaine`, of type `Type`. -/
   A : Type
   [ring : CommRing A]
   [domain : IsDomain A]
+  /-- The θ of `Fontaine`, of type `A →+* ℂ_[p]`. -/
   θ : A →+* ℂ_[p]
   norm_le (x) : ‖θ x‖ ≤ 1
   unit {x} : ‖θ x‖ = 1 → IsUnit x
+  /-- The t of `Fontaine`, of type `Submonoid A`. -/
   T : Submonoid A
   T_zero : 0 ∈ T
   T_dvd {x y} : x ∈ T → y ∈ T → ‖θ y‖ ≤ ‖θ x‖ → x ∣ y
+  /-- The bracket of `Fontaine`, of type `ℂ_[p] → A`. -/
   bracket : ℂ_[p] → A
   bracket_mem (x) : bracket x ∈ T
   bracket_spec {x} : ‖x‖ ≤ 1 → θ (bracket x) = x
   ker (x) : θ x = 0 → p.val - bracket p.val ∣ x
+  /-- The frob of `Fontaine`, of type `ℕ) : A ≃+* A`. -/
   frob (s : ℕ) : A ≃+* A
   frob_mem (s) {x} : x ∈ T → (frob s).symm x ∈ T
   frob_teich (s) {x} : x ∈ T → frob s x = x ^ (p.val ^ s)
@@ -55,6 +60,7 @@ lemma T_zero_of {x} (h : x ∈ F.T) (hx : F.θ x = 0) : x = 0 :=
 @[simp] lemma bracket_zero : F.bracket 0 = 0 :=
   F.T_zero_of (F.bracket_mem _) (F.bracket_spec (by simp))
 
+/-- The at shift for the local jet construction, given by `F.θ.comp (F.frob s).toRingHom`. -/
 def atShift (s) := F.θ.comp (F.frob s).toRingHom
 
 lemma atShift_apply (s x) : F.atShift s x = F.θ (F.frob s x) := rfl
@@ -76,6 +82,7 @@ lemma atShift_add_T (s n) {x} (hx : x ∈ F.T) :
     F.atShift (s+n) x = F.atShift s x ^ (p.val ^ n) := by
   rw [F.atShift_T _ hx, F.atShift_T _ hx, pow_add, pow_mul]
 
+/-- The br for the local jet construction, given by `(F.frob s).symm (F.bracket x)`. -/
 def br (s) (x) := (F.frob s).symm (F.bracket x)
 
 lemma br_mem (s x) : F.br s x ∈ F.T := F.frob_mem s (F.bracket_mem _)
@@ -89,11 +96,13 @@ lemma br_spec (s) {x} (hx : ‖x‖ ≤ 1) : F.atShift s (F.br s x) = x := by
 lemma br_succ (s) {x} (hx : ‖x‖ ≤ 1) : F.atShift (s+1) (F.br s x) = x ^ p.val := by
   rw [F.atShift_add_T _ _ (F.br_mem ..), F.br_spec _ hx, pow_one]
 
+/-- The param for the local jet construction, given by `p.val - F.bracket p.val`. -/
 def param := p.val - F.bracket p.val
 
 @[simp] lemma θ_param : F.θ F.param = 0 := by
   rw [param, map_sub, map_natCast, F.bracket_spec (norm_p_lt_one _ _).le, sub_self]
 
+/-- The ξ for the local jet construction, given by `p.val - F.br s p.val`. -/
 def ξ (s) := p.val - F.br s p.val
 
 @[simp] lemma frob_ξ (s) : F.frob s (F.ξ s) = F.param := by simp [ξ, param]

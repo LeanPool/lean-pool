@@ -28,9 +28,11 @@ variable (L : LocalModel B p) (I : Sector) {h s : ℝ}
 variable {A : Type} [Field A] [CharZero A] [IsAlgClosed A]
 variable (emb : A →+* B) (n : ℕ)
 
+/-- The teich label for the Bose window estimates, given by `L.red i (emb (teich A z))`. -/
 abbrev teichLabel (i : ι B) (z : Fin (q p n)) : L.R i :=
   L.red i (emb (teich A z))
 
+/-- The slot label for the Bose window estimates, given by `L.red i (emb (slot A z))`. -/
 abbrev slotLabel (i : ι B) (z : Fin (q p n)) : L.R i :=
   L.red i (emb (slot A z))
 

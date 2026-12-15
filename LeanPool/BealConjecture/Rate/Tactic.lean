@@ -77,14 +77,17 @@ private def wh (Γ : LocalContext) := head Γ 16
 private structure Cert where
   b : Box
   pr : Expr
-  deriving Inhabited
+
+private instance : Inhabited Cert := ⟨⟨default, default⟩⟩
 
 private def Cert.be (a : Cert) := boxExpr a.b
 
 private inductive Ty
   | nat
   | real
-  deriving BEq, Inhabited
+  deriving BEq
+
+private instance : Inhabited Ty := ⟨.nat⟩
 
 private def ty? (e : Expr) : Option Ty :=
   if e.isConstOf ``Nat then some .nat
@@ -101,7 +104,8 @@ private structure Ref where
   idx : Nat
   x : Expr
   real : Expr
-  deriving Inhabited
+
+private instance : Inhabited Ref := ⟨⟨0, default, default⟩⟩
 
 private abbrev Table := Array Cert
 
@@ -557,12 +561,14 @@ private def solve (cfg : Config) (hs : Array Hint) (ty : Ty) (goal : Ineq) (verb
 
 end
 
-public syntax rate_arg := ident <|> ("(" term ")")
+/-- A rate tactic argument supplied as an identifier or a parenthesized term. -/
+public syntax rateArgument := ident <|> ("(" term ")")
 
 public meta section
 open Lean Elab Tactic
 
-syntax rate_hints := " [" term,* "]"
+/-- An optional list of terms supplied as hints to the rate tactic. -/
+syntax rateHints := " [" term,* "]"
 
 /--
 `rates`: try proving a coarse comparison (≤, <, = over ℝ or ℕ) via
@@ -623,7 +629,7 @@ with large unrelated expressions or heavy reductions, use `rates only`
 to restrict the inputs analyzed.
 -/
 elab (name := rates) verb:(&"rates" <|> &"rates?") only:(&" only")?
-    arg:(ppSpace colGt rate_arg)? hints:(rate_hints)? : tactic => do
+    arg:(ppSpace colGt rateArgument)? hints:(rateHints)? : tactic => do
   let verbose := verb.raw[0].isToken "rates?"
   closeMainGoalUsing ``rates fun goal _ => do
     let Γ ← getLCtx
@@ -642,8 +648,8 @@ elab (name := rates) verb:(&"rates" <|> &"rates?") only:(&" only")?
           hs := collect Γ 8 tp d.toExpr hs
     if let some arg := arg then
       let stx : Term ← match arg with
-        | `(rate_arg| ($t)) => pure t
-        | `(rate_arg| $x:ident) => pure x
+        | `(rateArgument| ($t)) => pure t
+        | `(rateArgument| $x:ident) => pure x
         | _ => throwUnsupportedSyntax
       let s ← elabTermEnsuringType stx (some (mkConst ``Rate))
       let s ← instantiateMVars s
@@ -651,7 +657,7 @@ elab (name := rates) verb:(&"rates" <|> &"rates?") only:(&" only")?
       scales := #[s]
     if scales.isEmpty then throwError "rates: no Rate variable; supply it explicitly"
     if let some hints := hints then
-      let `(rate_hints| [$ts,*]) := hints | throwUnsupportedSyntax
+      let `(rateHints| [$ts,*]) := hints | throwUnsupportedSyntax
       for t in ts.getElems do
         let h ← instantiateMVars (← elabTerm t none)
         if h.hasMVar then throwErrorAt t "rates: unresolved hint metavariable"

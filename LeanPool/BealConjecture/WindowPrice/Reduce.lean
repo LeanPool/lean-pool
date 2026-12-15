@@ -33,10 +33,12 @@ open Cone Filter ProbeCalculus OAI.NumberTheory.Transcendence.Arith Topology
 variable {K : Type} [Field K] [NumberField K] {X : Type} {A : Env X}
 
 open scoped Classical in
+/-- The literal condition, expressed by `a.m ≠ 0 ∧ a.cut.J = a.cut.I`. -/
 @[expose] public def Tap.Literal (a : Tap K A) : Prop :=
   a.m ≠ 0 ∧ a.cut.J = a.cut.I
 
 open scoped Classical in
+/-- The literal condition, expressed by `∀ a h, (.tap a, h) ∈ t → a.Literal`. -/
 @[expose] public def Test.Literal (t : Test K A) : Prop :=
   ∀ a h, (.tap a, h) ∈ t → a.Literal
 

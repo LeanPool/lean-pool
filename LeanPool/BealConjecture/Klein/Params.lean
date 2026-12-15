@@ -27,30 +27,46 @@ there's no trust in how they were generated.
 
 namespace OAI.NumberTheory.Beal.Klein
 
+/-- The mask 4 for the Klein finite exclusion, given by `72067042966079609`. -/
 def mask4 : ℕ := 72067042966079609
+/-- The mask 5 for the Klein finite exclusion, given by
+  `32715609663771707207601901298897088882`. -/
 def mask5 : ℕ := 32715609663771707207601901298897088882
+/-- The mask 9 for the Klein finite exclusion, given by
+  `3206961962364114064731936086575730199031616873490923339280036401035417757`. -/
 def mask9 : ℕ := 3206961962364114064731936086575730199031616873490923339280036401035417757
 
+/-- The residue for the Klein finite exclusion, given by `(x % (n:ℤ)).toNat`. -/
 def residue (n : ℕ) (x : ℤ) : ℕ := (x % (n:ℤ)).toNat
 
+/-- The mask test for the Klein finite exclusion, given by `mask.testBit ((residue n q * n +
+  residue n h) * k + residue k t)`. -/
 def maskTest (n k mask : ℕ) (q h t : ℤ) : Bool :=
   mask.testBit ((residue n q * n + residue n h) * k + residue k t)
 
+/-- The allowed predicate for the Klein finite exclusion, stated using `maskTest`. -/
 def allowed (q h t : ℤ) : Prop :=
   maskTest 4 4 mask4 q h t = true ∧
   maskTest 5 5 mask5 q h t = true ∧
   maskTest 9 3 mask9 q h t = true
 
+/-- The exceptions for the Klein finite exclusion, given by `[⟨-1,-2,-4,0⟩, ⟨-1,2,4,0⟩,
+  ⟨-4,-16,-512,0⟩, ⟨-4,16,512,0⟩, ⟨3,-54,26244,0⟩, ⟨3,54,-26244,0⟩]`. -/
 def exceptions : List (InvData ℤ) :=
   [⟨-1,-2,-4,0⟩, ⟨-1,2,4,0⟩,
    ⟨-4,-16,-512,0⟩, ⟨-4,16,512,0⟩,
    ⟨3,-54,26244,0⟩, ⟨3,54,-26244,0⟩]
 
+/-- The box data for the Klein finite exclusion, with `A`, `g`, `d` among its fields. -/
 structure Box where
+  /-- The `A` parameter of `Box`, of type `Form ℤ`. -/
   A : Form ℤ
+  /-- The `g` function of `Box`, of type `ℤ`. -/
   g : ℤ
+  /-- The `d` parameter of `Box`, of type `ℤ`. -/
   d : ℤ
 
+/-- The boxes of type `List Box` used in the Klein finite exclusion. -/
 def boxes : List Box :=
   [⟨⟨0,0,-3,0,0,0,-3,0,0,0,0,0,0,-6,0⟩, 1, 1⟩,
    ⟨⟨0,0,-2,0,0,0,-3,0,0,0,0,0,0,-9,0⟩, 1, 1⟩,
@@ -74,8 +90,11 @@ def boxes : List Box :=
    ⟨⟨0,-1,0,0,0,4,0,-1,0,0,-1,0,0,-14,0⟩, 1, 1⟩,
    ⟨⟨1,-1,-1,1,0,-3,0,1,-2,5,0,-3,4,-7,-8⟩, 1, 1⟩]
 
+/-- The content for the Klein finite exclusion, given by `Nat.gcd (Int.gcd v.x v.y)
+  v.z.natAbs`. -/
 def Vec.content (v : Vec ℤ) : ℕ := Nat.gcd (Int.gcd v.x v.y) v.z.natAbs
 
+/-- The box goal predicate in the Klein finite exclusion. -/
 def BoxGoal : Prop :=
   ∀ b ∈ boxes, ∀ (s : Solution) (v : Vec ℤ),
     v.x.natAbs ≤ 100 → v.y.natAbs ≤ 100 → v.z.natAbs ≤ 100 →
@@ -85,10 +104,12 @@ def BoxGoal : Prop :=
     b.A.t9 v * b.d ^ 6 = 9 * s.v * b.g ^ 8 →
     False
 
+/-- A binary tree with a payload at each leaf, used to batch the finite checks. -/
 inductive Tree (α : Type)
   | leaf (a : α)
   | node (l r : Tree α)
 
+/-- A payload occurs at some leaf of the search tree. -/
 def Tree.has {α : Type} : Tree α → α → Prop
   | .leaf x, a => a = x
   | .node l r, a => l.has a ∨ r.has a
@@ -122,6 +143,7 @@ local elab "candidate_table" s:str : term => do
   let xs := ((s.getString.replace "\n" " ").trimAscii.toString.splitOn " ").toArray
   readTree xs 16 0 xs.size
 
+/-- The candidates of type `Tree (InvData ℤ)` used in the Klein finite exclusion. -/
 noncomputable def candidates : Tree (InvData ℤ) := candidate_table "
 -6,-108,22599,42810525 -6,-79,5731,19101574 -6,-63,13284,8598555 -6,-54,-29889,15687351
 -6,-46,-69601,30933543 -6,-35,82315,0 -6,-27,-15309,3542940 -6,-27,-3645,0
@@ -749,6 +771,7 @@ noncomputable def candidates : Tree (InvData ℤ) := candidate_table "
 
 end
 
+/-- The sift goal predicate in the Klein finite exclusion. -/
 def SiftGoal : Prop :=
   ∀ a : InvData ℤ,
     a.q.natAbs ≤ 6 → a.h.natAbs ≤ 124 →

@@ -25,11 +25,14 @@ variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
 variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
 variable {Γ : Ctx L D} {Δ : Ctx L H}
 
+/-- The rig data for the probe model, with `B`, `b`, `fee` among its fields. -/
 structure Rig (L : Series u) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
     {Y : ι → Type} [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
     (B : ∀ i, Env (Y i)) where
+  /-- The `b` parameter of `Rig`, of type `∀ i, Body (L.lab i) (X i × Y i`. -/
   b : ∀ i, Body (L.lab i) (X i × Y i)
+  /-- The fee of `Rig`, of type `Asymptotic u`. -/
   fee : Asymptotic u
   enc : ∀ᶠ i in u, (b i).Encodes Prod.snd
 
@@ -38,6 +41,7 @@ variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 variable [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)]
 variable {R S : Read L A} {x : ∀ i, D i → X i}
 
+/-- Realize a context in the associated world of the series. -/
 @[simps]
 def Ctx.run (Γ : Ctx L D) (r : Rig L X B) (x : ∀ i, D i → X i) :
     Ctx L (fun i => D i × Y i) where
@@ -52,6 +56,7 @@ theorem Ctx.run_ext (Γ : Ctx L D) (r : Rig L X B) (x : ∀ i, D i → X i) :
     Γ.Ext (Γ.run r x) (fun _ => Prod.fst) :=
   ⟨.of_forall fun _ => Env.local_fst, .of_forall fun _ => ⟨_,rfl⟩⟩
 
+/-- The models predicate in the probe model. -/
 def Read.Models (R : Read L A) (r : Rig L X B) : Prop :=
   ∀ ⦃D : ι → Type⦄ [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
     ⦃Γ : Ctx L D⦄ ⦃x : ∀ i, D i → X i⦄, Γ.Assigns A x →
@@ -59,6 +64,7 @@ def Read.Models (R : Read L A) (r : Rig L X B) : Prop :=
 
 namespace Rig
 
+/-- The base realization of the probe rig. -/
 @[simps]
 def basic (b : ∀ i, Body (L.lab i) (X i)) :
     Rig L X (fun _ => Env.atom default Unit) where
@@ -66,18 +72,21 @@ def basic (b : ∀ i, Body (L.lab i) (X i)) :
   fee := 0
   enc := .of_forall fun _ => ⟨⊥, by simp, fun _ _ _ => rfl⟩
 
+/-- The ticket associated to a rig realization. -/
 @[simps]
 def ticket (p : ProbeRequest L X) : Rig L X p.P.B where
   b i := (p.P.b i).comap (fun z => (p.f i z.1,z.2))
   fee := p.P.seed.price
   enc := p.P.sep.mono fun _ hs => (hs.encodes_comap _).mono (fun _ _ e => (Prod.mk.inj e).2)
 
+/-- Pull a rig realization back along the map on its input. -/
 @[simps]
 def comap (r : Rig L X B) (f : ∀ i, Z i → X i) : Rig L Z B where
   b i := (r.b i).comap (fun p => (f i p.1,p.2))
   fee := r.fee
   enc := r.enc.mono fun i he => he.comap (fun p : Z i × Y i => (f i p.1,p.2))
 
+/-- Combine two rig realizations on a common input. -/
 @[simps]
 def join (r : Rig L X B) (s : Rig L X C) : Rig L X (fun i => (B i).prod (C i)) where
   b i := (r.b i).comap (fun p => (p.1,p.2.1)) + (s.b i).comap (fun p => (p.1,p.2.2))

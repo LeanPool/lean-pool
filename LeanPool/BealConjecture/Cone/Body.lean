@@ -22,6 +22,7 @@ open scoped Classical in
 We consider families that can be dropped by local integral maps, i.e.,
 can produce constant one. -/
 structure Body (L : PriceModel) (X : Type) where
+  /-- The lower of `Body`, of type `Set (Fam L.K X`. -/
   lower : Set (Fam L.K X)
   principal : ∃ t : Fam L.K X, lower = {s | t.Sim L.int s}
   init : Fam.unit _ _ ∈ lower
@@ -35,6 +36,7 @@ open scoped Classical in
 def Gen (b : Body L X) (t : Fam L.K X) := b.lower = {s | t.Sim L.int s}
 
 open scoped Classical in
+/-- The out for the cone model, given by `b.principal.choose`. -/
 def out (b : Body L X) : Fam L.K X := b.principal.choose
 
 open scoped Classical in
@@ -87,6 +89,7 @@ theorem Gen.reindex (h : b.Gen t) (e : t.idx ≃ u.idx)
   h.change (Fam.sim_equiv e hl hc).1 (Fam.sim_equiv e hl hc).2
 
 open scoped Classical in
+/-- The of fam of type `Body L X` used in the cone model. -/
 def ofFam (L : PriceModel) (t : Fam L.K X) (h : t.Init L.int) : Body L X :=
   ⟨_, ⟨t,rfl⟩, h⟩
 

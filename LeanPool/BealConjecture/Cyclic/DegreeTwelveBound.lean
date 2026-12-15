@@ -80,6 +80,8 @@ private theorem packet (h : PrimitiveSum T N Q) (fT : Full 3 T) (fN : Full 4 N) 
 
 /-! ## Archimedean estimate -/
 
+/-- The upper for the cyclic number-field estimates, given by `log 2 + log (sqrt N + sqrt Q) /
+  3`. -/
 def upper (N Q : ℕ) := log 2 + log (sqrt N + sqrt Q) / 3
 
 private theorem arch (hn : 0 < N)

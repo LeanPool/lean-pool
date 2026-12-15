@@ -23,13 +23,16 @@ variable {g : Angle} {R S : ι → Type}
 variable [∀ i, CommRing (R i)] [∀ i, Finite (R i)]
 variable [∀ i, CommRing (S i)] [∀ i, Finite (S i)]
 
+/-- The base for the Segre estimate, given by `W.Has (Probe.tap 0 : Probe L J R) x`. -/
 abbrev Base (W : World L) (J : Sector) (x : W.Val R) :=
   W.Has (Probe.tap 0 : Probe L J R) x
 
+/-- The label all map given by `fun z w i => label z (y z w i)`. -/
 abbrev labelAll (W : World L) {n : ℕ} (label : ∀ i, S i → R i)
     (y : Vector W n S) : Vector W n R :=
   fun z w i => label z (y z w i)
 
+/-- The paired data used for the two parts of a Segre estimate. -/
 structure Twin (n : ℕ) (A : Sides L g R) (B : Sides L g S)
     (P : Probe L g.all R) (Q : Probe L g.all S) (label : ∀ i, S i → R i) : Prop where
   match_cap (b : Bool) : (A b).defect (Probe.tap 0) ≤ (B b).defect (Probe.tap 0)

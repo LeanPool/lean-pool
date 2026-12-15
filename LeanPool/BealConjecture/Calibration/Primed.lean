@@ -26,10 +26,14 @@ section Forms
 variable (s : Input K) {M : Type*} [AddCommGroup M]
 
 open Classical in
+/-- The cipher val for the calibration of local costs, given by `x (.inl i) - ∑ j, s.L i j • x
+  (.inr j)`. -/
 def cipherVal [Module (𝓞 K) M] (x : Coord s.m → M) (i : XCoord s.m) : M :=
   x (.inl i) - ∑ j, s.L i j • x (.inr j)
 
 open Classical in
+/-- The flag val for the calibration of local costs, given by `∑ j, (s.flag v).mat i j • x
+  (.inr j)`. -/
 def flagVal (v : FinPlace K) (x : Coord s.m → M) (i : Fin 2) : M :=
   ∑ j, (s.flag v).mat i j • x (.inr j)
 
@@ -60,10 +64,12 @@ def primed (j : A × Fin q) (x : S.P.Assign) (i : Letter s.m) : 𝓞 K :=
   ∑ x', S.B j.1 x' * S.P.out (x', i) j.2 x
 
 open Classical in
+/-- The underlying type for the calibration of local costs, given by `S.primed j x (.inl i)`. -/
 def X (j : A × Fin q) (x : S.P.Assign) (i : Coord s.m) : 𝓞 K :=
   S.primed j x (.inl i)
 
 open Classical in
+/-- The z for the calibration of local costs, given by `S.primed j x (.inr i)`. -/
 def Z (j : A × Fin q) (x : S.P.Assign) (i : Coord s.m) : 𝓞 K :=
   S.primed j x (.inr i)
 

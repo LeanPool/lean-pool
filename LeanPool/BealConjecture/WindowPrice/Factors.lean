@@ -32,6 +32,7 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.WindowPrice
 open Mean
 
+/-- A strictly positive real scaling factor. -/
 public abbrev Factor := {x : ℝ // 0 < x}
 
 private def targets : Set (Factor → ℝ) :=
@@ -60,6 +61,7 @@ private lemma exists_targets : ∃ m : Mean Factor, ∀ f ∈ targets, 0 ≤ m f
   refine (hf 1).not_gt (Finset.sum_neg (fun j _ => ?_) Finset.univ_nonempty)
   exact mul_neg_of_pos_of_neg (1 * w j).2 ((lt_add_of_pos_right _ hε).trans (bad _))
 
+/-- The factor mean for the window price calculus, given by `exists_targets.choose`. -/
 public def factorMean : Mean Factor := exists_targets.choose
 
 public lemma factorMean_le {f : Factor → ℝ} {c : ℝ} (hf : Bdd f)

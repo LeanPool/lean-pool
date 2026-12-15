@@ -24,17 +24,26 @@ determinant of the pair.
 
 namespace OAI.NumberTheory.Beal.Mordell
 
+/-- The coefficients of a binary cubic form in the Mordell descent. -/
 structure Cubic (R : Type*) where
+  /-- The `a` parameter of `Cubic`, of type `R`. -/
   a : R
+  /-- The `b` parameter of `Cubic`, of type `R`. -/
   b : R
+  /-- The `c` parameter of `Cubic`, of type `R`. -/
   c : R
+  /-- The `d` parameter of `Cubic`, of type `R`. -/
   d : R
+  /-- The `B` parameter of `Cubic`, of type `R`. -/
   B : R
 
 variable {R : Type*} [CommRing R]
 
+/-- The determinant for the Mordell finite exclusion, given by `p.1 * q.2 - p.2 * q.1`. -/
 def det (p q : R × R) : R := p.1 * q.2 - p.2 * q.1
 
+/-- The combo for the Mordell finite exclusion, given by `(p.1 * t.1 + q.1 * t.2, p.2 * t.1 +
+  q.2 * t.2)`. -/
 def combo (p q t : R × R) : R × R :=
   (p.1 * t.1 + q.1 * t.2, p.2 * t.1 + q.2 * t.2)
 
@@ -42,28 +51,38 @@ namespace Cubic
 
 variable (f : Cubic R)
 
+/-- The valid for the Mordell finite exclusion, given by `2 * f.B = f.b * f.c - f.a * f.d`. -/
 def Valid := 2 * f.B = f.b * f.c - f.a * f.d
 
 variable (hf : f.Valid) (p q t : R × R)
 
+/-- The f for the Mordell finite exclusion, given by `f.a * p.1 ^ 3 + 3 * f.b * p.1 ^ 2 * p.2 +
+  3 * f.c * p.1 * p.2 ^ 2 + f.d * p.2 ^ 3`. -/
 def F (p : R × R) : R :=
   f.a * p.1 ^ 3 + 3 * f.b * p.1 ^ 2 * p.2 + 3 * f.c * p.1 * p.2 ^ 2 + f.d * p.2 ^ 3
 
+/-- The parameter for the Mordell finite exclusion, given by `f.b ^ 2 - f.a * f.c`. -/
 def A := f.b ^ 2 - f.a * f.c
+/-- The c for the Mordell finite exclusion, given by `f.c ^ 2 - f.b * f.d`. -/
 def C := f.c ^ 2 - f.b * f.d
 
 /-- `-108` times this is the ordinary discriminant when valid. -/
 def disc := f.B ^ 2 - f.A * f.C
 
+/-- The parameter for the Mordell finite exclusion, given by `f.A * p.1 * q.1 + f.B * (p.1 *
+  q.2 + p.2 * q.1) + f.C * p.2 * q.2`. -/
 def h (p q : R × R) :=
   f.A * p.1 * q.1 + f.B * (p.1 * q.2 + p.2 * q.1) + f.C * p.2 * q.2
 
+/-- The parameter for the Mordell finite exclusion, given by `f.h p p`. -/
 def H (p : R × R) := f.h p p
 
+/-- The adj of type `R × R` used in the Mordell finite exclusion. -/
 def adj (p : R × R) : R × R :=
   (f.b * p.1 ^ 2 + 2 * f.c * p.1 * p.2 + f.d * p.2 ^ 2,
     -(f.a * p.1 ^ 2 + 2 * f.b * p.1 * p.2 + f.c * p.2 ^ 2))
 
+/-- The g for the Mordell finite exclusion, given by `f.h (f.adj p) p`. -/
 def G (p : R × R) := f.h (f.adj p) p
 
 theorem polar :
@@ -96,6 +115,7 @@ theorem syzygy :
 
 end Valid
 
+/-- The function for the Mordell finite exclusion, given by `f.b * f.A - f.a * f.B`. -/
 def g := f.b * f.A - f.a * f.B
 
 theorem F_one : f.F (1, 0) = f.a := by unfold F; grobner

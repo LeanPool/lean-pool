@@ -33,6 +33,7 @@ def U (B : Type) : Ultrafilter (ι B) :=
 variable {B : Type}
 
 open scoped Classical in
+/-- The prec for the local model construction, given by `i.1 + 1`. -/
 def prec (i : ι B) : ℕ := i.1 + 1
 
 open scoped Classical in
@@ -72,6 +73,7 @@ structure LocalModel (B : Type) [Field B] [CharZero B] (p : Nat.Primes)
   R : ι B → Type
   [commRing : ∀ i, CommRing (R i)]
   [finite : ∀ i, Finite (R i)]
+  /-- The π of `LocalModel`, of type `∀ i, S i →+* R i`. -/
   π : ∀ i, S i →+* R i
   π_surj : ∀ i, Function.Surjective (π i)
   π_eq_zero : ∀ {i} (x : S i), π i x = 0 ↔ av x ≤ av p.val ^ prec i
@@ -105,6 +107,7 @@ theorem av_p_pos : 0 < L.av p.val :=
   L.av.pos (Nat.cast_ne_zero.mpr p.property.ne_zero)
 
 open scoped Classical in
+/-- The threshold for the local model construction, given by `L.av p.val ^ prec i`. -/
 def threshold (i : ι B) : ℝ := L.av p.val ^ prec i
 
 open scoped Classical in

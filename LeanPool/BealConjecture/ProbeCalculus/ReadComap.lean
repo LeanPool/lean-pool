@@ -36,6 +36,7 @@ theorem Ctx.Assigns.typed {x : ∀ i, D i → X i} (hx : Γ.Assigns A x)
     Γ.Typed I (fun i z => f i (x i z)) := by
   filter_upwards [hx.1,hf] with i hi ki using ki.comp hi
 
+/-- The comap of type `ProbeRequest L Y` used in the probe model. -/
 abbrev ProbeRequest.comap (p : ProbeRequest L X) (f : ∀ i, Y i → X i) : ProbeRequest L Y :=
   ⟨_, p.P, fun i y => p.f i (f i y)⟩
 
@@ -45,6 +46,7 @@ variable {x : ∀ i, D i → X i}
 
 variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 
+/-- The comap for the probe model, given by `mk B (R.rep.comap f)`. -/
 @[no_expose] def Read.comap (R : Read L A) (f : ∀ i, Y i → X i) : Read L B :=
   mk B (R.rep.comap f)
 
@@ -52,6 +54,10 @@ namespace World
 
 variable {x : W.Val X}
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem sees_comap
     {f : ∀ i, X i → Y i} (hf : ∀ᶠ i in u, (A i).Local (B i) (f i))
     {T : Read L B} :
@@ -64,6 +70,10 @@ theorem sees_comap
 
 end World
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem Ctx.eval_comap (hx : Γ.Assigns A x)
     (S : Read L B) (f : ∀ i, X i → Y i) :
     Γ.eval (S.comap f : Read L A) x = Γ.eval S (fun i z => f i (x i z)) :=
@@ -72,6 +82,7 @@ theorem Ctx.eval_comap (hx : Γ.Assigns A x)
 namespace Read
 open World
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_id (R : Read L A) : R.comap (fun _ => id) = R := by
   refine ext fun W x hx => ?_
   rw [sees_comap (Eventually.of_forall fun _ => Env.local_id), and_iff_right hx]
@@ -83,25 +94,45 @@ variable {f : ∀ i, Y i → X i}
     (hf : ∀ᶠ i in u, (B i).Local (A i) (f i))
 include hf
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_mk (p : ProbeRequest L X) :
     ((mk A p).comap f : Read L B) = mk B (p.comap f) := by
   refine ext fun W x hx => ?_
   simp only [sees_comap hf, sees_mk, hx, hx.map hf, true_and]
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_bot : ((⊥ : Read L A).comap f : Read L B) = ⊥ := by
   refine ext fun W x hx => ?_
   simp [sees_comap hf, hx, hx.map hf]
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_sup (R S : Read L A) :
     ((R ⊔ S).comap f : Read L B) = R.comap f ⊔ S.comap f := by
   refine ext fun W x hx => ?_
   simp [sees_comap hf, hx]
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_finset_sup {κ : Type*} (d : Finset κ) (R : κ → Read L A) :
     ((d.sup R).comap f : Read L B) = d.sup (fun j => (R j).comap f) := by
   refine ext fun W x hx => ?_
   simp [sees_comap hf, sees_finset_sup, hx, hx.map hf]
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_comap [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)]
     {g : ∀ i, Z i → Y i} (hg : ∀ᶠ i in u, (C i).Local (B i) (g i))
     (R : Read L A) :
@@ -111,12 +142,20 @@ theorem comap_comap [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)]
   refine ext fun W x hx => ?_
   simp [sees_comap hg, sees_comap hf, sees_comap h, hx, hx.map hg]
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_mono (h : R ≤ S) : (R.comap f : Read L B) ≤ S.comap f := by
   rw [le_iff]
   intro W x
   rw [sees_comap hf, sees_comap hf]
   exact fun hx => ⟨hx.1, hx.2.mono h⟩
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_congr {g : ∀ i, Y i → X i} (h : ∀ᶠ i in u, f i = g i)
     (R : Read L A) :
     (R.comap f : Read L B) = R.comap g := by
@@ -126,6 +165,10 @@ theorem comap_congr {g : ∀ i, Y i → X i} (h : ∀ᶠ i in u, f i = g i)
   simp only [sees_comap hf, sees_comap hg, hx, true_and]
   constructor <;> exact fun k => k.congr (h.mono fun _ hi => by rw [hi])
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem UB.comap (h : R.UB S d) :
     (R.comap f : Read L B).UB (S.comap f) d := by
   intro D _ _ Γ x hx

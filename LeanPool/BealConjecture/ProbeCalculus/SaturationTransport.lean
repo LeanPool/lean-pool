@@ -33,6 +33,7 @@ variable {c d : Chart L}
 open scoped Classical in
 /-- For comparable charts, a supply-reflecting context map. -/
 structure Transition (c d : Chart L) where
+  /-- The `f` function of `Transition`, of type `∀ i, d.C i → c.C i`. -/
   f : ∀ i, d.C i → c.C i
   map : ∀ i ω, f i (d.proj.map i ω) = c.proj.map i ω
   ext : c.ctx.Ext d.ctx f

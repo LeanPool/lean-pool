@@ -29,6 +29,7 @@ lemma Mat.map_transpose (f : R → S) (x : Mat R) : x.transpose.map f = (x.map f
 variable [Zero R] [One R] [Add R] [Neg R] [Sub R] [Mul R] [Pow R ℕ] [NatCast R]
 variable [Zero S] [One S] [Add S] [Neg S] [Sub S] [Mul S] [Pow S ℕ] [NatCast S]
 
+/-- The is map data for the Klein finite exclusion, with `zero`, `one` among its fields. -/
 structure IsMap (f : R → S) : Prop where
   zero : f 0 = 0
   one : f 1 = 1

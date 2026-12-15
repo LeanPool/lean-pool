@@ -34,10 +34,12 @@ variable {L : ScaledModel v S.κ} {W : World L.series}
   {z : Scene s} {m : ℕ} {H : ℝ}
 
 open scoped Classical in
+/-- The underlying type map given by `fun n w => S.X j (x n w)`. -/
 def X (W : World L.series) (j : A × Fin q) (x : W.Val (fun _ => S.P.Assign)) :
     W.Val (fun _ => Coord s.m → 𝓞 K) := fun n w => S.X j (x n w)
 
 open scoped Classical in
+/-- The z map given by `fun n w => S.Z j (x n w)`. -/
 def Z (W : World L.series) (j : A × Fin q) (x : W.Val (fun _ => S.P.Assign)) :
     W.Val (fun _ => Coord s.m → 𝓞 K) := fun n w => S.Z j (x n w)
 

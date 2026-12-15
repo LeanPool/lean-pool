@@ -61,8 +61,12 @@ theorem win_seed (I : Sector)
     ← Read.pack_read (A := fun i _ => Env.atom I (Seed (b i)))
       (f := fun i k x => (L.lab i).red k (σ (Seed.value F x)))
       _ (.of_forall fun _ => .of_forall fun _ => Env.typed_atom),
-    ← add_zero (Read.cost _), ← h0,
-    Probe.len_pack, Read.cost_pack, ← pack_add]
+    ← add_zero (Read.cost _), ← h0, Probe.len_pack]
+  let R (i : L.I) : Read (L.lab i).series (fun _ => Env.atom I (Seed (b i))) :=
+    ((L.lab i).query I .id 0 (up h) (s / L.b i)).read
+      (fun k x => (L.lab i).red k (σ (Seed.value F x)))
+  change _ ≤ (Read.pack L.u R).cost + _
+  rw [Read.cost_pack L.u R, ← pack_add]
   refine monotone_pack fun i => ?_
   simpa only [Probe.cap_zero] using
     (L.lab i).bose.ask_seed I h (b i) σ (div_pos hs (L.b_pos i))

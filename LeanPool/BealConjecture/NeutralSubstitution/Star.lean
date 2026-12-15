@@ -26,8 +26,10 @@ open Cone WindowPrice Spectral
 open scoped Classical in
 /-- Clearing denominators. -/
 structure Cleared (x : Row K) where
+  /-- The `d` parameter of `Cleared`, of type `𝓞 K`. -/
   d : 𝓞 K
   ne : d ≠ 0
+  /-- The num of `Cleared`, of type `Row (𝓞 K`. -/
   num : Row (𝓞 K)
   eqn (i) : (num i : K) = d * x i
 
@@ -39,6 +41,7 @@ lemma cleared_nonempty (x : Row K) : Nonempty (Cleared x) := by
   exact ⟨⟨d, nonZeroDivisors.coe_ne_zero _, n, hn⟩⟩
 
 open scoped Classical in
+/-- The clear row for neutral substitution, given by `Classical.choice (cleared_nonempty x)`. -/
 def clearRow (x : Row K) : Cleared x := Classical.choice (cleared_nonempty x)
 
 namespace Signals
@@ -109,6 +112,8 @@ variable {s : Input K} {φ : FinPlace K → Gal(K/ℚ)} {S : Finset (FinPlace K)
   (a : Aux s φ S d p m) (hd : 0 ≤ d) {κ : ℝ}
 
 open scoped Classical in
+/-- The aux win for neutral substitution, given by `Y.rowWin j σ (a.χ i k) ((a.D i).hi * d)
+  (mul_nonneg (a.D i).hi_pos.le hd)`. -/
 def auxWin (hd : 0 ≤ d) (i : Fin m) (k : Fin 2) (j : J) (σ : Gal(K/ℚ)) : Win K A :=
   Y.rowWin j σ (a.χ i k) ((a.D i).hi * d) (mul_nonneg (a.D i).hi_pos.le hd)
 

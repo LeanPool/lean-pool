@@ -29,13 +29,18 @@ structure ScaledModel (v : FinPlace K) (κ : ℝ) where
   B : Type
   [field : Field B]
   [charZero : CharZero B]
+  /-- The embedding of `ScaledModel`, of type `K →+* B`. -/
   emb : K →+* B
+  /-- The i of `ScaledModel`, of type `Type`. -/
   I : Type
   /-- Outer (zoom) ultrafilter -/
   u : Ultrafilter I
+  /-- The local model of `ScaledModel`, of type `I → LocalModel B v.resPrime`. -/
   lab : I → LocalModel B v.resPrime
+  /-- The `b` parameter of `ScaledModel`, of type `I → ℝ`. -/
   b : I → ℝ
   b_pos : ∀ i, 0 < b i
+  /-- The `t` parameter of `ScaledModel`, of type `I → ℝ`. -/
   t : I → ℝ
   t_pos : ∀ i, 0 < t i
   tendsto_b : Tendsto b u atTop
@@ -88,6 +93,7 @@ variable (j : L.ι)
 /-- Stage finite ring -/
 abbrev R := (L.lab j.1).R j.2
 
+/-- The red for the scaled local model, given by `(L.lab j.1).red j.2`. -/
 abbrev red : L.B → L.R j := (L.lab j.1).red j.2
 
 /-- Global integers embedded at each stage -/

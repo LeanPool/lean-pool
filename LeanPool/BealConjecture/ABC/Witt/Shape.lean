@@ -136,29 +136,32 @@ abbrev shape : Shape where
   coord_map _ _ _ := rfl
   coord_scale := slot_teich_mul
 
-@[simp] lemma card_shape : Nat.card (shape p n).D = n :=
+lemma card_shape : Nat.card (shape p n).D = n :=
   Nat.card_fin n
 
-abbrev final_op : Shape.Unary (p^n) 1 .id (shape p (n+1)) where
+/-- The unary operation that extracts the final coordinate of a Witt vector. -/
+abbrev finalOp : Shape.Unary (p^n) 1 .id (shape p (n+1)) where
   f := final
   map_f := map_final
   f_scale c x := by
     rw [pow_one]
     exact (teich_mul_single c n x).symm
 
-lemma reflects_final : (final_op p n).Reflects := by
+lemma reflects_final : (finalOp p n).Reflects := by
   intro _
   refine ⟨Fin.last n, ?_, fun x => ite_eq_left rfl⟩
   exact (mul_one _).trans (one_mul _).symm
 
-abbrev ghost_op : Shape.Unary 1 (p^n) (shape p (n+1)) .id where
+/-- The unary operation that extracts the final ghost coordinate. -/
+abbrev ghostOp : Shape.Unary 1 (p^n) (shape p (n+1)) .id where
   f := ghost.toAddMonoidHom
   map_f f x := (ghost_map f x).symm
   f_scale c x := by
     change ghost (teich (c ^ 1) * x) = c ^ (p ^ n) * ghost x
     rw [map_mul, ghost_teich, pow_one]
 
-abbrev mul_op : Shape.Bilin (shape p n) (shape p n) (shape p n) where
+/-- Witt multiplication regarded as a bilinear operation on shapes. -/
+abbrev mulOp : Shape.Bilin (shape p n) (shape p n) (shape p n) where
   f := AddMonoidHom.mul
   map_f f := map_mul (map f)
   scale_l c := mul_assoc (teich c)
@@ -166,7 +169,8 @@ abbrev mul_op : Shape.Bilin (shape p n) (shape p n) (shape p n) where
 
 variable {n}
 
-abbrev trunc_op (h : m ≤ n) : Shape.Unary 1 1 (shape p n) (shape p m) where
+/-- Truncation to the shorter Witt length, regarded as an operation on shapes. -/
+abbrev truncOp (h : m ≤ n) : Shape.Unary 1 1 (shape p n) (shape p m) where
   f := (trunc h).toAddMonoidHom
   map_f _ _ := rfl
   f_scale c x := map_mul (trunc h) (teich (c ^ 1)) x

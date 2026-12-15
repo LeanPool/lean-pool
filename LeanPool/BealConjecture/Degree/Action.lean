@@ -30,6 +30,7 @@ namespace Homog
 
 variable {d : ℕ}
 
+/-- The idx for the determinant degree bound, given by `Finsupp.equivFunOnFinite.symm m.val`. -/
 def idx (m : WeakComposition n d) : Fin n →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm m.val
 
@@ -40,6 +41,7 @@ theorem idx_inj : Function.Injective (idx (n := n) (d := d)) :=
 
 variable (d) (A B : Matrix (Fin n) (Fin n) R)
 
+/-- The matrix for the determinant degree bound, given by `subMat idx idx (affine A 0)`. -/
 def mat : Matrix (WeakComposition n d) (WeakComposition n d) R :=
   subMat idx idx (affine A 0)
 
@@ -63,6 +65,7 @@ theorem mat_map (φ : R →+* S) : (mat d A).map φ = mat d (A.map φ) := by
   simp [mat, map_subMat, map_affine, Function.comp_def]
   rfl
 
+/-- The mon for the determinant degree bound, given by `∏ j, x j ^ m.val j`. -/
 def mon (x : Fin n → R) (m : WeakComposition n d) : R :=
   ∏ j, x j ^ m.val j
 
@@ -82,6 +85,7 @@ theorem mat_diagonal (x : Fin n → R) :
 
 variable [NeZero n]
 
+/-- The hub of type `WeakComposition n d` used in the determinant degree bound. -/
 def hub : WeakComposition n d :=
   ⟨Pi.single 0 d, by simp [Pi.single_apply]⟩
 
@@ -130,11 +134,14 @@ abbrev Keys {I : Type} (n : ℕ) (d : I → ℕ) := ∀ i, WeakComposition n (d 
 variable {I : Type} [Fintype I] (d : I → ℕ)
 variable (G : I → GL (Fin n) R)
 
+/-- The block mon for the determinant degree bound, given by `∏ i, ∏ j, x i j ^ (m i).val j`. -/
 def blockMon (x : I → Fin n → R) (m : Keys n d) : R :=
   ∏ i, ∏ j, x i j ^ (m i).val j
 
 variable [DecidableEq I]
 
+/-- The representative of type `(I → GL (Fin n) R) →* GL (Keys n d) R` used in the determinant
+  degree bound. -/
 def rep : (I → GL (Fin n) R) →* GL (Keys n d) R :=
   MonoidHom.toHomUnits {
     toFun := fun G => piKronecker (fun i => Homog.mat (d i) (G i).val)

@@ -16,8 +16,11 @@ noncomputable section
 
 namespace OAI.NumberTheory.Beal
 
+/-- A closed band specified by its lower and upper endpoints. -/
 @[ext] structure Band where
+  /-- The lower endpoint of the band. -/
   lo : ℝ
+  /-- The upper endpoint of the band. -/
   hi : ℝ
   pos : 0 < lo
   lt : lo < hi
@@ -71,6 +74,7 @@ theorem width_pos : 0 < I.width := sub_pos.mpr (one_div_lt_one_div_of_lt I.pos I
 
 variable (c : ℝ) (hc : 0 < c)
 
+/-- Rescale a band by multiplying its endpoints by the given factor. -/
 def scale (c : ℝ) (hc : 0 < c) : Band :=
   ⟨c * I.lo, c * I.hi, mul_pos hc I.pos, mul_lt_mul_of_pos_left I.lt hc⟩
 

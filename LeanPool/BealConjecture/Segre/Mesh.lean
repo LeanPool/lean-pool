@@ -25,11 +25,15 @@ open Cone Profile MeasureTheory Set
 same heights `h`; the input score on each line is `s`, and the output
 score is twice the input score, discounted by `e`. -/
 structure Mesh where
+  /-- The j of `Mesh`, of type `Type`. -/
   J : Type
   [fin : Fintype J]
   [ne : Nonempty J]
+  /-- The `h` parameter of `Mesh`, of type `J → ℝ`. -/
   h : J → ℝ
+  /-- The `s` parameter of `Mesh`, of type `J → ℝ`. -/
   s : J → ℝ
+  /-- The `e` parameter of `Mesh`, of type `J → ℝ`. -/
   e : J → ℝ
   inj : Function.Injective h
   hpos : ∀ j, 0 < h j
@@ -42,15 +46,20 @@ attribute [instance] Mesh.fin Mesh.ne
 namespace Mesh
 variable (M : Mesh)
 
+/-- The so for the Segre estimate, given by `2 * M.s j - M.e j`. -/
 def so (j : M.J) : ℝ := 2 * M.s j - M.e j
 
 lemma sopos (j : M.J) : 0 < M.so j := by
   unfold so; linarith [M.spos j, M.ele j]
 
+/-- The g for the Segre estimate, given by `roof M.h M.s`. -/
 def G : ℝ → ℝ := roof M.h M.s
+/-- The f for the Segre estimate, given by `roof M.h M.so`. -/
 def F : ℝ → ℝ := roof M.h M.so
 
+/-- The g2 for the Segre estimate, given by `2 * M.G r`. -/
 def G2 (r : ℝ) : ℝ := 2 * M.G r
+/-- The residual for the Segre estimate, given by `max 0 (2 * M.F r - w r)`. -/
 def residual (w : ℝ → ℝ) (r : ℝ) : ℝ := max 0 (2 * M.F r - w r)
 
 lemma radial_G : Radial 0 M.G := radial_roof M.h M.s M.spos

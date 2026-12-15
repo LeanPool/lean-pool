@@ -61,14 +61,17 @@ section
 variable (W : World L.series)
 
 open scoped Classical in
+/-- The s in map given by `fun k w => R.sig i k (x k w (P.page i j))`. -/
 def sIn (x : W.Val (fun _ => J → X)) (i : D) (j : Fin N) : W.Val L.R :=
   fun k w => R.sig i k (x k w (P.page i j))
 
 open scoped Classical in
+/-- The s out map given by `fun k w => R.sigCoeff i j k * R.sIn W x i j k w`. -/
 def sOut (x : W.Val (fun _ => J → X)) (i : D) (j : Fin N) : W.Val L.R :=
   fun k w => R.sigCoeff i j k * R.sIn W x i j k w
 
 open scoped Classical in
+/-- The s mix map given by `fun k w => R.sigMix i k (x k w)`. -/
 def sMix (x : W.Val (fun _ => J → X)) (i : D) : W.Val L.R :=
   fun k w => R.sigMix i k (x k w)
 
@@ -103,6 +106,8 @@ theorem at_sIn (hx : W.Sees R.pageBase x) (i : D) (j : Fin N) :
 
 
 open scoped Classical in
+/-- The channel for the sensor construction, given by `(S.port T i).channel (S.curve T i
+  (P.core i)) lower j`. -/
 def channel (_R : S.Run T L) (lower : Bool) (i : D) (j : Fin N) : ℝ → ℝ :=
   (S.port T i).channel (S.curve T i (P.core i)) lower j
 

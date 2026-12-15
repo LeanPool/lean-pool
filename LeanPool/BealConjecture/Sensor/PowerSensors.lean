@@ -100,6 +100,8 @@ section Rig
 variable [Fintype J] [Fintype D]
 
 open scoped Classical in
+/-- The rig env for the sensor construction, given by `(Env.pi (fun _ => A)).prod (Env.pi (fun
+  u => Env.atom u.2.2.val (Seed b)))`. -/
 def rigEnv (b : ℝ) : Env (P.Assign b) :=
   (Env.pi (fun _ => A)).prod (Env.pi (fun u => Env.atom u.2.2.val (Seed b)))
 

@@ -23,6 +23,7 @@ attribute [local instance] Cone.costs
 
 variable {ι : Type} {u : Ultrafilter ι}
 
+/-- The probe for the probe model, given by `Internal.Probe L I X`. -/
 def Probe (L : Series u) (I : Sector) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)] : Type 1 :=
   Internal.Probe L I X
@@ -33,8 +34,7 @@ the entire letter is tapped at site 0.
 
 Readings are quotiented by equivalence so form an upper semilattice:
 join for union of lists, bottom for asking nothing. -/
-def Read (L : Series u) {X : ι → Type} (A : ∀ i, Env (X i))
-    [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] : Type 1 :=
+def Read (L : Series u) {X : ι → Type} (A : ∀ i, Env (X i)) : Type 1 :=
   Internal.Read L A
 
 /-- Saturated world. Models supply with literal witnesses for positive
@@ -42,6 +42,7 @@ primitive conditions like meet. -/
 def World (L : Series u) : Type 1 :=
   Internal.World L
 
+/-- The samples for the probe model, given by `Internal.Samples L`. -/
 def Samples (L : Series u) : Type 1 :=
   Internal.Samples L
 
@@ -93,6 +94,7 @@ def Sees [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 def shiftSeq (W : World L) (s : ι → Plane) : World L :=
   Internal.World.shiftSeq W s
 
+/-- The translation for the probe model, given by `W.shiftSeq (fun _ => a)`. -/
 @[expose] def shift (W : World L) (a : Plane) : World L :=
   W.shiftSeq (fun _ => a)
 
@@ -106,24 +108,31 @@ variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 @[no_expose] instance : Lattice (Probe L I X) :=
   Internal.Probe.instLattice
 
+/-- The length for the probe model, given by `Internal.Probe.len P`. -/
 def len (P : Probe L I X) : Asymptotic u :=
   Internal.Probe.len P
 
+/-- The defect for the probe model, given by `(P ⊔ Q).len - Q.len`. -/
 @[expose] def defect (P Q : Probe L I X) : Asymptotic u :=
   (P ⊔ Q).len - Q.len
 
+/-- The tap seq for the probe model, given by `Internal.Probe.tapSeq s`. -/
 def tapSeq (s : ι → Plane) : Probe L I X :=
   Internal.Probe.tapSeq s
 
+/-- The tap request for the probe model, given by `tapSeq (fun _ => a)`. -/
 @[expose] def tap (a : Plane) : Probe L I X :=
   tapSeq (fun _ => a)
 
+/-- The capacity for the probe model, given by `P.len - (tap a : Probe L I X).len`. -/
 @[expose] def cap (P : Probe L I X) (a : Plane) : Asymptotic u :=
   P.len - (tap a : Probe L I X).len
 
+/-- The shift seq for the probe model, given by `Internal.Probe.shiftSeq P s`. -/
 def shiftSeq (P : Probe L I X) (s : ι → Plane) : Probe L I X :=
   Internal.Probe.shiftSeq P s
 
+/-- The translation for the probe model, given by `P.shiftSeq (fun _ => a)`. -/
 @[expose] def shift (P : Probe L I X) (a : Plane) : Probe L I X :=
   P.shiftSeq (fun _ => a)
 
@@ -142,6 +151,7 @@ def pi {κ : Type} [Finite κ] {Y : κ → ι → Type}
     (Q : ∀ j, Probe L I (Y j)) : Probe L I (fun i => ∀ j, Y j i) :=
   Internal.Probe.pi Q
 
+/-- The product for the probe model, given by `Internal.Probe.prod P Q`. -/
 def prod (P : Probe L I X) (Q : Probe L I Y) :
     Probe L I (fun i => X i × Y i) :=
   Internal.Probe.prod P Q
@@ -180,9 +190,11 @@ variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 @[no_expose] instance : OrderBot (Read L A) :=
   (inferInstance : OrderBot (Internal.Read L A))
 
+/-- The cost for the probe model, given by `Internal.Read.cost R`. -/
 def cost (R : Read L A) : Asymptotic u :=
   Internal.Read.cost R
 
+/-- The tap seq for the probe model, given by `Internal.Read.tapSeq s f`. -/
 def tapSeq (s : ι → Plane) (f : ∀ i, X i → Y i) : Read L A :=
   Internal.Read.tapSeq s f
 

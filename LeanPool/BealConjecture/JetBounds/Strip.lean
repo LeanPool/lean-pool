@@ -277,6 +277,7 @@ theorem tilt_eq_bot (h : g.Low t) : g.tilt t = ⊥ := by
 
 /-! ## Partitions -/
 
+/-- The cut of type `Strip b` used in the local jet bounds. -/
 def cut (g : Strip b) (D : Band) : Strip b :=
   g.lower ((D : Set ℝ).indicator g) (g.measurable.indicator D.measurableSet)
     (fun r _ => by
@@ -300,6 +301,7 @@ theorem cut_le (g : Strip b) (D : Band) : g.cut D ≤ g := by
 /-- Supported on a fundamental period. -/
 def Simple (g : Strip b) : Prop := ∃ D, Period p D ∧ g.On D
 
+/-- The period of type `Band` used in the local jet bounds. -/
 def period (p : Nat.Primes) (l : ℝ) (hl : 0 < l) : Band :=
   ⟨l, p.val*l, hl, lt_mul_of_one_lt_left hl (prime_gt _)⟩
 

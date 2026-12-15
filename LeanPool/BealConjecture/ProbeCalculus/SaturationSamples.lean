@@ -19,22 +19,27 @@ namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal.Saturation
 variable {ι : Type} {Tag : Type 1}
 
 open scoped Classical in
+/-- An index identifying a sample in the saturation construction. -/
 inductive Address (Args : Tag → ι → Type)
   | root
   | fresh (r : ℕ) (tag : Tag) (n : ℕ) (f : ∀ i, (Fin n → ℕ) → Args tag i)
       (children : Fin n → Address Args)
 
 open scoped Classical in
+/-- The sample for the probe model, given by `Address Args → ℕ`. -/
 abbrev Sample (Args : Tag → ι → Type) := Address Args → ℕ
 
 variable {Args : Tag → ι → Type}
 
 open scoped Classical in
+/-- The nonce of type `Address Args → ℕ | .root => 0 | .fresh r _ _ _ _ => r` used in the probe
+  model. -/
 def Address.nonce : Address Args → ℕ
   | .root => 0
   | .fresh r _ _ _ _ => r
 
 open scoped Classical in
+/-- Extract the request associated with the sampled address, when present. -/
 def Address.request : Address Args → Option (Σ tag, ∀ i, Sample Args → Args tag i)
   | .root => none
   | .fresh _ tag _ f children => some ⟨tag, fun i ω => f i (ω ∘ children)⟩
@@ -42,8 +47,10 @@ def Address.request : Address Args → Option (Σ tag, ∀ i, Sample Args → Ar
 open scoped Classical in
 /-- Projection of the sample space onto one chart. -/
 structure Projection (Args : Tag → ι → Type) (C : ι → Type) where
+  /-- The map of `Projection`, of type `∀ i, Sample Args → C i`. -/
   map : ∀ i, Sample Args → C i
   surj : ∀ i, Function.Surjective (map i)
+  /-- The supp of `Projection`, of type `Finset (Address Args`. -/
   supp : Finset (Address Args)
   dep : ∀ i ⦃ω ω'⦄, Set.EqOn ω ω' supp → map i ω = map i ω'
 

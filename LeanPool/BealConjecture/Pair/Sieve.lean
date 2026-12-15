@@ -16,6 +16,8 @@ namespace OAI.NumberTheory.Beal.Pair
 
 -- We often use explicit recursors (and sometimes spell out primitive Nat
 -- operations) to get good reduction behavior.
+/-- The union bits for the pair-sieve check, given by `Nat.rec 0 (fun a s => Nat.lor (f a) s)
+  n`. -/
 def unionBits (n : Nat) (f : Nat → Nat) : Nat :=
   Nat.rec 0 (fun a s => Nat.lor (f a) s) n
 
@@ -92,6 +94,8 @@ def allBits (p : Nat → Bool) : Nat → Nat → Nat → Bool :=
         (next start (m.land (low width)) &&
           next (start.add width) (m.shiftRight width)))
 
+/-- The finish for the pair-sieve check, given by `allBits (fun t => reject i j Z (read t)) 20
+  0`. -/
 def finish (i j Z : Nat) (read : Nat → Int) : Nat → Bool :=
   allBits (fun t => reject i j Z (read t)) 20 0
 
@@ -99,6 +103,8 @@ def finish (i j Z : Nat) (read : Nat → Int) : Nat → Bool :=
 
 -- In addition to y=0, remove y=z (irrelevant when checking points with
 -- coprime |y| and z, except z=1; we then know Z=y^j=1).
+/-- The initial for the pair-sieve check, given by `let m := low count let rm := (1 <<< bias)
+  ||| (1 <<< (bias+z)) m &&& (m ^^^ rm)`. -/
 def initial (bias count z : Nat) : Nat :=
   let m := low count
   let rm := (1 <<< bias) ||| (1 <<< (bias+z))

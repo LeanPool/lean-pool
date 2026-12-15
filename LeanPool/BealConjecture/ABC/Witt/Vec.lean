@@ -29,6 +29,7 @@ namespace OAI.NumberTheory.ABC.Witt
 
 /-- Truncated Witt vectors of length `s`. -/
 structure W (p s : ℕ) (R : Type*) where
+  /-- The coordinates of the truncated Witt vector. -/
   slot : Fin s → R
 
 namespace W

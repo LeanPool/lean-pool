@@ -23,6 +23,7 @@ open Cone Filter
 structure BProbe {ι : Type} {u : Ultrafilter ι} (L : Series u)
     (I : Sector) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)] where
+  /-- The underlying data of `BProbe`, of type `Probe L I X`. -/
   raw : Probe L I X
   floor : Probe.tap 0 ≤ raw
   bd : ∃ r : ℝ, raw.len ≤ Asymptotic.const u r
@@ -236,6 +237,7 @@ theorem len_pull (F : BProbe L I Y) :
     (F.raw.pull 0 f).len ≤ F.raw.len := by
   simpa only [Probe.cap_zero] using Probe.cap_pull_le f F.raw F.floor
 
+/-- The pullback of type `BProbe L I X` used in the local jet bounds. -/
 def pull (F : BProbe L I Y) (f : ∀ i, X i →+ Y i) : BProbe L I X :=
   ⟨F.raw.pull 0 f, Probe.tap_le_pull ..,
     let ⟨r, h⟩ := F.bd; ⟨r, (len_pull f F).trans h⟩⟩
@@ -420,6 +422,7 @@ theorem raw_cool_le (P : BProbe L I X) (h : 0 ≤ t) :
   nth_rw 2 [← P.raw.shift_zero]
   exact Probe.shift_mono _ fun _ _ => by simpa
 
+/-- The cool of type `BProbe L I X` used in the local jet bounds. -/
 def cool (P : BProbe L I X) (t : ℝ) : BProbe L I X :=
   ⟨P.raw.shift (-up (max t 0)) ⊔ Probe.tap 0, le_sup_right,
     bd_of_le (raw_cool_le P (le_max_right _ _))⟩

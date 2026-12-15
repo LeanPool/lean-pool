@@ -21,10 +21,13 @@ open IsDedekindDomain
 /-- Prime ideal factorization of the expansion step. -/
 structure Low (K : Type) [Field K] [NumberField K] (D : ℕ) where
   gt : 1 < D
+  /-- The ι of `Low`, of type `Type`. -/
   ι : Type
   [fin : Fintype ι]
+  /-- The v of `Low`, of type `ι → FinPlace K`. -/
   v : ι → FinPlace K
   inj : Function.Injective v
+  /-- The `m` index of `Low`, of type `ι → ℕ`. -/
   m : ι → ℕ
   pos : ∀ i, 0 < m i
   factor : Ideal.span {(D : 𝓞 K)} = ∏ i, (v i).asIdeal ^ m i
@@ -50,8 +53,11 @@ theorem low_exists (hD : 1 < D) : Nonempty (Low K D) := by
 namespace Low
 variable (L : Low K D)
 
+/-- The prime for the width estimate, given by `(L.v i).asIdeal`. -/
 abbrev prime (i : L.ι) : Ideal (𝓞 K) := (L.v i).asIdeal
+/-- The index for the width estimate, given by `Res (L.v i)`. -/
 abbrev k (i : L.ι) : Type := Res (L.v i)
+/-- The red for the width estimate, given by `Res.red (L.v i)`. -/
 abbrev red (i : L.ι) : 𝓞 K →+* L.k i := Res.red (L.v i)
 
 theorem prime_inj : Function.Injective L.prime :=
@@ -112,6 +118,7 @@ deriving CommRing
 instance (i : L.ι) (b : ℕ) : Finite (L.Prefix i b) :=
   Ideal.finiteQuotientOfFreeOfNeBot _ (pow_ne_zero _ (L.v i).ne_bot)
 
+/-- The clip for the width estimate, given by `Ideal.Quotient.mk _`. -/
 def clip (i : L.ι) (b : ℕ) : 𝓞 K →+* L.Prefix i b := Ideal.Quotient.mk _
 
 theorem clip_zero {i : L.ι} {b : ℕ} {x : 𝓞 K} :
@@ -151,10 +158,13 @@ theorem insertLast_inj (i : L.ι) (b : ℕ) : Function.Injective (L.insertLast i
 
 /-! ### Low signal -/
 
+/-- The representative for the width estimate, given by `(Res.red_surjective _ y).choose`. -/
 def rep (i : L.ι) (y : L.k i) : 𝓞 K := (Res.red_surjective _ y).choose
 theorem red_rep (i : L.ι) (y : L.k i) : L.red i (L.rep i y) = y :=
   (Res.red_surjective _ y).choose_spec
 
+/-- The table for the width estimate, given by `(L.crt L.m (fun i => ∑ k : Fin (L.m i), L.δ ^
+  k.val * L.rep i (z i k))).choose`. -/
 def table (z : ∀ i, Fin (L.m i) → L.k i) : 𝓞 K :=
   (L.crt L.m (fun i => ∑ k : Fin (L.m i), L.δ ^ k.val * L.rep i (z i k))).choose
 
@@ -166,6 +176,8 @@ abbrev Digits (q : ℕ) := ∀ i, Fin (L.len q i) → L.k i
 
 variable {q : ℕ}
 
+/-- The signal for the width estimate, given by `L.table (fun i k => z i (finProdFinEquiv (k,
+  j)))`. -/
 def signal (z : L.Digits q) (j : Fin q) : 𝓞 K :=
   L.table (fun i k => z i (finProdFinEquiv (k, j)))
 

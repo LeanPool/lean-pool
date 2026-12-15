@@ -23,9 +23,12 @@ open scoped Classical in
 /-- A family of placed tensors, indexed by assignments `X`,
 sharing a single layout. -/
 structure Fam (K X : Type) where
+  /-- The idx of `Fam`, of type `Type`. -/
   idx : Type
   [finite : Finite idx]
+  /-- The lay of `Fam`, of type `Layout Plane idx`. -/
   lay : Layout Plane idx
+  /-- The coefficient of `Fam`, of type `X → idx → K`. -/
   coeff : X → idx → K
 
 attribute [instance] Fam.finite
@@ -49,6 +52,7 @@ abbrev mapCoeff (t : Fam K X) (f : K → K') : Fam K' X :=
   ⟨t.idx, t.lay, fun x i => f (t.coeff x i)⟩
 
 open scoped Classical in
+/-- The unit of type `Fam K X` used in the cone model. -/
 abbrev unit (K X : Type) [One K] : Fam K X :=
   ⟨Unit, .subsingle .., fun _ _ => 1⟩
 
@@ -58,6 +62,7 @@ abbrev atom [Finite I] (a : Plane) (f : I → X → K) : Fam K X :=
   ⟨I, .atom a I, fun x i => f i x⟩
 
 open scoped Classical in
+/-- The basis of type `Fam K X` used in the cone model. -/
 abbrev basis [Zero K] [One K] [Finite I] (D : Layout Plane I) (e : X → I) : Fam K X :=
   ⟨I, D, fun x i => if e x = i then 1 else 0⟩
 
@@ -72,6 +77,7 @@ abbrev tmul [Mul K] (t u : Fam K X) : Fam K X :=
   ⟨_, t.lay.prod u.lay, fun x p => t.coeff x p.1 * u.coeff x p.2⟩
 
 open scoped Classical in
+/-- The tpi of type `Fam K X` used in the cone model. -/
 abbrev tpi [Fintype I] [CommMonoid K] (t : I → Fam K X) : Fam K X :=
   ⟨_, Layout.pi (fun i => (t i).lay), fun x p => ∏ i, (t i).coeff x (p i)⟩
 

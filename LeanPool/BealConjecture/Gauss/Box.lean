@@ -28,10 +28,13 @@ open Filter Topology OAI.NumberTheory.ExtendedRiemannHypothesis Cone
 
 variable {A B K X : Type} [Field A] [Field B] [Field K] [NumberField K]
 
+/-- The box data for the Gauss price model, with `Ω`, `lab` among its fields. -/
 public structure Box (H : ColdPrice A) (a : Arena A B) where
+  /-- The ω of `Box`, of type `Type`. -/
   Ω : Type
   [top : TopologicalSpace Ω]
   [compact : CompactSpace Ω]
+  /-- The local model of `Box`, of type `Ω → PriceAt B`. -/
   lab : Ω → PriceAt B
   good (s : Ω) : Good a (lab s)
   upper (s : Ω) {X : Type} [Finite X] (L : Layout Plane X)
@@ -45,6 +48,7 @@ attribute [instance] Box.top Box.compact
 
 variable {H : ColdPrice A} {a : Arena A B} {i : K →+* A} {t : ℝ} {v : FinPlace K}
 
+/-- The condition that the Gauss box covers the input at the chosen finite place. -/
 @[expose] public def Box.Covers (b : Box H a) (i : K →+* A) (v : FinPlace K) (t : ℝ) :=
   ∀ p : H.Sample i t v,
     ∃ s : b.Ω, (∀ x, (b.lab s).av (a.emb x) = p.av x) ∧

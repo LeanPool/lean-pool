@@ -34,31 +34,38 @@ variable {I : Sector} {A U : ℝ} {F : Fold v.resPrime s.band}
 
 /-! ## Coordinates and taps -/
 
+/-- The coord for the local jet bounds, given by `overlapCoords s → b.alphabet K`. -/
 abbrev Coord (s : Input K) (b : Budget v.resPrime) :=
   overlapCoords s → b.alphabet K
 
+/-- The entry for the local jet bounds, given by `Pi.evalAddMonoidHom _ (.inl r)`. -/
 def entry (r : s.Rows) : Coord s b →+ b.alphabet K :=
   Pi.evalAddMonoidHom _ (.inl r)
 
+/-- The rows for the local jet bounds, given by `AddMonoidHom.pi entry`. -/
 def rows : Coord s b →+ (s.Rows → b.alphabet K) :=
   AddMonoidHom.pi entry
 
 theorem rows_surj : Function.Surjective (rows (s := s) (b := b)) :=
   fun x => ⟨Sum.elim x 0, rfl⟩
 
+/-- The cipher of type `Coord s b →+ b.alphabet K where toFun x` used in the local jet bounds. -/
 def cipher (r : s.Rows) : Coord s b →+ b.alphabet K where
   toFun x := x (.inl r) - ∑ i, modO _ (s.L r i) * x (.inr i)
   map_zero' := by simp
   map_add' x y := by simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]; abel
 
+/-- The flag of type `Coord s b →+ b.alphabet K where toFun x` used in the local jet bounds. -/
 def flag (f : Fin 2 → ℤ) : Coord s b →+ b.alphabet K where
   toFun x := ∑ i, (f i : b.alphabet K) * x (.inr i)
   map_zero' := by simp
   map_add' x y := by simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
 
+/-- The alpha for the local jet bounds, given by `flag (s.flag v).α`. -/
 abbrev alpha (s : Input K) (b : Budget v.resPrime) : Coord s b →+ b.alphabet K :=
   flag (s.flag v).α
 
+/-- The beta for the local jet bounds, given by `flag (s.flag v).β`. -/
 abbrev beta (s : Input K) (b : Budget v.resPrime) : Coord s b →+ b.alphabet K :=
   flag (s.flag v).β
 
@@ -74,9 +81,11 @@ theorem slot_eq (τ : Gal(K/ℚ)) (x : Coord s b) :
   simp only [he, map_add, map_mul, map_intCast, add_mul, mul_assoc, Finset.sum_add_distrib,
     ← Finset.mul_sum, sub_add_cancel]
 
+/-- The listen for the local jet bounds, given by `(tap t).pull (fun _ => f)`. -/
 def listen (t : ℝ) (f : Coord s b →+ b.alphabet K) : BProbe L I (fun _ => Coord s b) :=
   (tap t).pull (fun _ => f)
 
+/-- The taps of type `BProbe L I (fun _ => Coord s b)` used in the local jet bounds. -/
 def taps (A U : ℝ) : BProbe L I (fun _ => Coord s b) :=
   Finset.univ.sup (fun r => listen U (cipher r)) ⊔
   (listen (A + (s.flag v).w/2) (alpha s b) ⊔ listen (A - (s.flag v).w/2) (beta s b))
@@ -85,6 +94,7 @@ def taps (A U : ℝ) : BProbe L I (fun _ => Coord s b) :=
 
 variable (T : Frame L P b)
 
+/-- The literal for the local jet bounds, given by `(T.lit i).comp f`. -/
 def lit (f : Coord s b →+ b.alphabet K) (i) : Coord s b →+ T.X i :=
   (T.lit i).comp f
 
@@ -96,10 +106,14 @@ theorem covers {Q : BProbe L I (fun _ => Coord s b)} (f) {t : ℝ}
   rw [← pull_pull]
   exact (pull_mono _ ((le_tap ht).mpr (hr.pull ht _))).trans h
 
+/-- The want for the local jet bounds, given by `(T.jet I (branch v m τ) 2 (Strip.rect b D
+  U)).pull (lit T (entry (s.slot τ)))`. -/
 def want (I : Sector) (U : ℝ) (D : Band) (m : ℕ) (τ : Gal(K/ℚ)) :
     BProbe L I (fun _ => Coord s b) :=
   (T.jet I (branch v m τ) 2 (Strip.rect b D U)).pull (lit T (entry (s.slot τ)))
 
+/-- The marker for the local jet bounds, given by `F.parts.sup fun D => (F.shifts D).sup fun m
+  => Finset.univ.sup (want (s := s) T I U D m)`. -/
 def marker (F : Fold v.resPrime s.band) (I : Sector) (U : ℝ) :=
   F.parts.sup fun D => (F.shifts D).sup fun m => Finset.univ.sup (want (s := s) T I U D m)
 

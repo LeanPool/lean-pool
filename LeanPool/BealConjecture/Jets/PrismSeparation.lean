@@ -25,6 +25,7 @@ open NumberField OAI.NumberTheory.Transcendence.Arith
 
 variable {p : Nat.Primes} {K : Type} [Field K] [NumberField K]
 
+/-- The match for the local jet construction, given by `∀ x : 𝓞 K, ‖τ x - σ x ^ p.val‖ < 1`. -/
 def Match (σ τ : Branch p K) :=
   ∀ x : 𝓞 K, ‖τ x - σ x ^ p.val‖ < 1
 

@@ -24,6 +24,7 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {I : Sector} {a d : ℝ} {f : ℝ → ℝ}
 variable {Ω : World L.series}
 
+/-- The low condition, expressed by `∀ r, 0 < r → r * (f r - a) ≤ d`. -/
 @[expose] def Low (a d : ℝ) (f : ℝ → ℝ) : Prop := ∀ r, 0 < r → r * (f r - a) ≤ d
 
 local notation "T" => (Probe.tap (up a) : L.Screen I Shape.id)
@@ -76,14 +77,14 @@ lemma raster_pull_final (hf : Radial a f) :
       L.raster I .id a (fun r => f (((p : ℝ) ^ n)⁻¹ * r)) := by
   have hp : 0 < p.val := p.prop.pos
   simpa only [Nat.cast_one, Nat.cast_pow, one_div] using
-    (raster_pull_unary (L := L) (I := I) (by positivity) one_pos hf (W.final_op p n)
+    (raster_pull_unary (L := L) (I := I) (by positivity) one_pos hf (W.finalOp p n)
       (W.reflects_final p n))
 
 lemma raster_pull_trunc_le (hf : Radial a f) (h : m ≤ n) :
     (L.raster I (W.shape p m) a f).pull (up a) (fun _ => (W.trunc h).toAddMonoidHom) ≤
       L.raster I (W.shape p n) a f := by
   simpa only [Nat.cast_one, div_one, one_mul] using
-    (raster_pull_unary_le (L := L) (I := I) one_pos one_pos hf (W.trunc_op p h))
+    (raster_pull_unary_le (L := L) (I := I) one_pos one_pos hf (W.truncOp p h))
 
 lemma raster_push_trunc_succ (hf : Radial a f) :
     (L.raster I (W.shape p (n + 1)) a f).push (fun _ => (W.trunc n.le_succ).toAddMonoidHom) =
@@ -125,7 +126,7 @@ lemma has_raster_ghost (hf : Radial a f)
     {x} (hx : Ω.Has (L.raster I (W.shape p (n + 1)) a (fun r => f (((p ^ n : ℕ) : ℝ) * r))) x) :
     Ω.Has (L.raster I .id a f) (fun j ω => W.ghost (x j ω)) := by
   have hp : 0 < p.val := p.prop.pos
-  have h := raster_pull_unary_le (L := L) (I := I) one_pos (by positivity) hf (W.ghost_op p n)
+  have h := raster_pull_unary_le (L := L) (I := I) one_pos (by positivity) hf (W.ghostOp p n)
   simp only [Nat.cast_one, div_one] at h
   exact (World.has_pull.mp (hx.mono h)).2
 

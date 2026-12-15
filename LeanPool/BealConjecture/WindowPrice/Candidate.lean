@@ -25,6 +25,7 @@ variable {K : Type} [Field K]
 namespace TestPrice
 variable {ι : Type*} (p : Mean ι) (b : ι → TestPrice K)
 
+/-- The mean for the window price calculus, given by `p (fun i => (b i).cost t)`. -/
 def mean : TestPrice K where
   cost t := p (fun i => (b i).cost t)
 
@@ -87,6 +88,7 @@ lemma thermal_at (v : FinPlace K) (hk : 0 < κ) (g : Factor) :
   TestPrice.mean_at _ fun _ => ScaledModel.testPrice_at _
 
 
+/-- The frame of type `Frame K where C` used in the window price calculus. -/
 def frame : Frame K where
   C := TestPrice.mean factorMean fun g => (frozen Z v₀ g).testPrice
   W v k :=

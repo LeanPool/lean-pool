@@ -17,6 +17,8 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss
 open MvPolynomial
 
+/-- The int poly for the Gauss price model, given by `(map (integralClosure ℤ
+  A).toSubring.subtype).range`. -/
 def intPoly (ν A : Type) [Field A] : Subring (MvPolynomial ν A) :=
   (map (integralClosure ℤ A).toSubring.subtype).range
 

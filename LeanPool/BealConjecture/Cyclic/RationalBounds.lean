@@ -19,6 +19,7 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 open Real
 
+/-- The rational bounds supplied to the signature exclusions. -/
 structure RationalBounds : Prop where
   c4_lt {T U V : ℕ} :
     PrimitiveSum T U V → Full 4 T → Full 4 U → Full 4 V →

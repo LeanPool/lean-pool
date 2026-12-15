@@ -42,6 +42,7 @@ lemma av_signal_lt (p : PriceAt B) (e : A →+* B) (z : ∀ s, ι s → B) (s : 
 
 variable [Finite X]
 
+/-- The leg for the power-price calculation, given by `Leg.series p.lab (R.signal e z s) f`. -/
 def leg (p : PriceAt B) (e : A →+* B) (z : ∀ s, ι s → B) (s : S) (f : ℕ → ℝ) :
     Leg p.lab X :=
   Leg.series p.lab (R.signal e z s) f
@@ -49,12 +50,15 @@ def leg (p : PriceAt B) (e : A →+* B) (z : ∀ s, ι s → B) (s : S) (f : ℕ
 variable [Fintype S]
 variable (p : PriceAt B) (e : A →+* B) (z : ∀ s, ι s → B) (f : S → ℕ → ℝ)
 
+/-- The body for the power-price calculation, given by `Body.view p.lab R.tap + ∑ s, (R.leg p e
+  z s (f s)).atSite (up (R.top s))`. -/
 def body : Body p.lab X :=
   Body.view p.lab R.tap + ∑ s, (R.leg p e z s (f s)).atSite (up (R.top s))
 
 lemma sep_body : (R.body p e z f).Sep :=
   (Body.sep_view R.separates).add_right _
 
+/-- The charge for the power-price calculation, given by `(R.body p e z f).cost R.env`. -/
 def charge : ℝ := (R.body p e z f).cost R.env
 
 /-- The price without penalties. -/

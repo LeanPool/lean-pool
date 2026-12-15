@@ -25,9 +25,11 @@ open MeasureTheory Complex Set Filter Asymptotics
 
 namespace OAI.NumberTheory.Beal.PrimeEstimate
 
+/-- The lap for the prime estimates, given by `∫ x : ℝ in Ioi 0, (f x : ℂ) * exp (-s*x)`. -/
 def lap (f : ℝ → ℝ) (s : ℂ) : ℂ :=
   ∫ x : ℝ in Ioi 0, (f x : ℂ) * exp (-s*x)
 
+/-- The growth data for the prime estimates, with `meas`, `bound` among its fields. -/
 structure Growth (f : ℝ → ℝ) (a C : ℝ) : Prop where
   meas : Measurable f
   bound : ∀ x, 0 ≤ x → |f x| ≤ C * Real.exp (a*x)

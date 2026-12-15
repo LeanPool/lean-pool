@@ -31,6 +31,7 @@ namespace Pure
 
 variable (L) (g : Angle) (n : ℕ) (F : Type) [Field F] [Finite F]
 
+/-- The reading for the width estimate, given by `Read L (fun _ => Segre.env g n F)`. -/
 abbrev Reading := Read L (fun _ => Segre.env g n F)
 
 /-- Read the input digits. -/

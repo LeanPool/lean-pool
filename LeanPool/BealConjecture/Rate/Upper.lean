@@ -43,6 +43,7 @@ theorem B.mono {u : U} (hy : u.B s y) (h : x ≤ y) : u.B s x := by
   · exact h.trans hy
   · trivial
 
+/-- Compare the extended upper bounds used by the rate checker. -/
 def le : U → U → Bool
   | any, any => true
   | any, _ => false
@@ -54,7 +55,9 @@ def le : U → U → Bool
   | neg i, neg j => decide (j ≤ i)
   | neg _, _ => true
 
+/-- The max for the rate certificate, given by `if u.le v then v else u`. -/
 def max (u v : U) := if u.le v then v else u
+/-- The min for the rate certificate, given by `if u.le v then u else v`. -/
 def min (u v : U) := if u.le v then u else v
 
 theorem B.weaken {u v : U} (h : u.B s x) (hl : u.le v = true) : v.B s x := by
@@ -87,6 +90,8 @@ theorem B.max_right (hv : v.B s x) : (u.max v).B s x := by
       simp only [le, Bool.false_eq_true, not_false_eq_true, decide_eq_true_eq, not_le,
         not_true_eq_false] at h ⊢ <;> exact h.le
 
+/-- The add mixed for the rate certificate, given by `if i < j then neg (j - 1) else if j < i
+  then pos i else zero`. -/
 def addMixed (i j : ℤ) : U :=
   if i < j then neg (j - 1) else if j < i then pos i else zero
 
@@ -103,6 +108,7 @@ theorem addMixed_B (s : Rate) (i j : ℤ) : B s (L s i + -L s j) (addMixed i j) 
   · rw [show i = j by omega, add_neg_cancel]
     exact le_refl _
 
+/-- Add the extended upper bounds used by the rate checker. -/
 def add : U → U → U
   | any, _ => any
   | zero, y => y
@@ -188,6 +194,7 @@ theorem mulNN_B {lx ux uy : U} (hx : 0 ≤ x)
         (mul_le_mul_of_nonneg_right hi hj.le)))
     all_goals exact h.trans (mul_nonpos_of_nonneg_of_nonpos hx (neg_nonpos.mpr hj.le))
 
+/-- The multiplication for the rate certificate, selected by cases on `lx.le zero`. -/
 def mul (lx ux ly uy : U) : U :=
   if lx.le zero then mulNN lx ux uy
   else if ux.le zero then mulNN ux lx ly
@@ -249,6 +256,7 @@ def nonpos (u v : U) : Bool := (u.add v).le zero
 theorem B.nonpos (hx : u.B s x) (hy : v.B s (-y)) (h : nonpos u v) : x ≤ y :=
   sub_nonpos.mp ((hx.add hy).weaken h)
 
+/-- The negative for the rate certificate, selected by cases on `u`. -/
 def negative (u : U) : Bool :=
   match u with
   | neg _ => true
@@ -258,11 +266,15 @@ theorem B.negative (hx : u.B s x) (h : u.negative) : x < 0 := by
   cases u <;> simp [U.negative] at h
   exact lt_of_le_of_lt hx (neg_neg_of_pos (L_pos ..))
 
+/-- The sqrt u of type `U → U | any => any | pos i => pos (half i) | _ => zero` used in the
+  rate certificate. -/
 def sqrtU : U → U
   | any => any
   | pos i => pos (half i)
   | _ => zero
 
+/-- The sqrt l of type `U → U | neg i => neg (-half (-i)) | _ => zero` used in the rate
+  certificate. -/
 def sqrtL : U → U
   | neg i => neg (-half (-i))
   | _ => zero
@@ -282,6 +294,7 @@ theorem B.sqrtL (hx : u.B s (-x)) : u.sqrtL.B s (-√x) := by
     exact neg_le_neg ((L_sqrt_lower ..).trans (sqrt_le_sqrt (neg_le_neg_iff.mp hx)))
   all_goals exact neg_nonpos.mpr (sqrt_nonneg _)
 
+/-- Compute an upper bound for the exponential of the given upper bound. -/
 def expU : U → U
   | any => any
   | pos i => pos (if 0 < i then i+cap else 1)
@@ -355,12 +368,14 @@ theorem logPos_B (s : Rate) (i : ℤ) : (logPos i).B s (log (L s i)) := by
   rw [show i = 0 by omega, L_zero, log_one]
   exact le_refl _
 
+/-- The log u for the rate certificate, selected by cases on `u`. -/
 def logU (l u : U) : U :=
   match u with
   | any => any
   | pos i => if l.negative then logPos i else (logPos i).max zero
   | _ => zero
 
+/-- The log l for the rate certificate, selected by cases on `l`. -/
 def logL (l u : U) : U :=
   match l with
   | neg i => logPos (-i)

@@ -38,6 +38,7 @@ def Dominates (a : Arena A B) (p : PriceAt B) (b : Arena A B) (q : PriceAt B) :=
 
 open scoped BigOperators
 
+/-- The core data for the Gauss price model, with `cold_good`, `h`, `hn` among its fields. -/
 structure Core {i : K →+* A} (S : System i) : Prop where
   cold_good : Good S.arena S.cold
   good {v t} (s : S.Ω v t) : Good S.arena (S.lab s)

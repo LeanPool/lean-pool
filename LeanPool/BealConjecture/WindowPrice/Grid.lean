@@ -20,14 +20,18 @@ open Filter Topology Sensor Cone OAI.NumberTheory.Transcendence.Arith
 variable {D : Type} {n : ℕ}
 
 open scoped Classical in
+/-- The window protocol for the window price calculus, given by `D → Fin (n+1)`. -/
 abbrev WindowProtocol (D : Type) (n : ℕ) := D → Fin (n+1)
 
 open scoped Classical in
+/-- The fiber for the window price calculus, given by `WindowProtocol {i' : D // i' ≠ i} n`. -/
 abbrev Fiber (n : ℕ) (i : D) := WindowProtocol {i' : D // i' ≠ i} n
 
 variable [DecidableEq D]
 
 open scoped Classical in
+/-- The line for the window price calculus, given by `(Equiv.piSplitAt i (fun _ => Fin
+  (n+1))).symm`. -/
 def line (i : D) : Fin (n+1) × Fiber n i ≃ WindowProtocol D n :=
   (Equiv.piSplitAt i (fun _ => Fin (n+1))).symm
 
@@ -42,6 +46,8 @@ private lemma other (i : D) (f : Fiber n i) (j : Fin (n + 1)) (k : {k : D // k �
 variable [Fintype D]
 
 open scoped Classical in
+/-- The grid offset for the window price calculus, given by `((n + 1 : ℕ) : ℝ) + 1 + ∑ i : D,
+  (((n + 1 : ℕ) : ℝ) - (s i).val)`. -/
 def gridOffset (s : WindowProtocol D n) : ℝ :=
   ((n + 1 : ℕ) : ℝ) + 1 + ∑ i : D, (((n + 1 : ℕ) : ℝ) - (s i).val)
 
@@ -63,6 +69,7 @@ variable {K : Type} [Field K] {X : Type} {A : Env X}
   (P : Mux K A Unit D 1) (g : Factor)
 
 open scoped Classical in
+/-- The ratio prod of type `Factor` used in the window price calculus. -/
 def ratioProd (s : WindowProtocol D n) : Factor :=
   ⟨∏ i, ratio (P.base i) ^ (s i).val, Finset.prod_pos fun _ _ => pow_pos (ratio_pos _) _⟩
 

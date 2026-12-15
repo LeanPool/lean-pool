@@ -28,13 +28,19 @@ open Classical in
 /-- A matrix, increments in depth and log-scale, residual length
 certificates, and marker rebates. -/
 structure Frame (K : Type) [Field K] [NumberField K] (A J : Type) where
+  /-- The matrix of `Frame`, of type `Matrix A A (𝓞 K`. -/
   mat : Matrix A A (𝓞 K)
+  /-- The `h` parameter of `Frame`, of type `A → ℝ`. -/
   h : A → ℝ
   /-- Column log-scales. In the full frame, twice packet widths. -/
   scale : A → ℝ
+  /-- The length of `Frame`, of type `(K →+* ℂ) → A → ℝ`. -/
   len : (K →+* ℂ) → A → ℝ
+  /-- The lower endpoint of `Frame`, of type `(K →+* ℂ) → Matrix A A ℂ`. -/
   lo : (K →+* ℂ) → Matrix A A ℂ
+  /-- The rank of `Frame`, of type `A → ℕ`. -/
   rank : A → ℕ
+  /-- The reb of `Frame`, of type `J → Rebate K A`. -/
   reb : J → Rebate K A
 
 namespace Frame
@@ -66,6 +72,8 @@ def passive (z : Slot K) : Rebate K A where
   D := x.mat⁻¹
 
 open Classical in
+/-- The tensor reb of type `Rebate K (A × A') where slot` used in the calibration of local
+  costs. -/
 def tensorReb (l : Rebate K A) (r : Rebate K A') : Rebate K (A × A') where
   slot := l.slot -- always the common slot
   active := l.active ×ˢ r.active
@@ -192,6 +200,7 @@ theorem of_mem_slots {a : A} {z : Slot K} (hz : z ∈ x.slots a) :
   · simp at h
 
 open Classical in
+/-- The row of type `ℝ` used in the calibration of local costs. -/
 def row (top : ℝ) (a : A) : ℝ :=
   x.h a * (∑ σ, x.len σ a) +
   ∑ j, if a ∈ (x.reb j).active then
@@ -204,6 +213,7 @@ def slope (a : A) : ℝ :=
   ∑ j, if a ∈ (x.reb j).active then 2 * (x.reb j).slot.band.len else 0
 
 open Classical in
+/-- The pred for the calibration of local costs, given by `𝔼 a, x.row top a`. -/
 def pred (top : ℝ) : ℝ := 𝔼 a, x.row top a
 
 open Classical in

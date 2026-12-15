@@ -81,9 +81,12 @@ variable {c : Cut} {A : BProbe L.series c.J T.X}
 
 namespace Frame
 
+/-- The global for the local jet bounds, given by `(T.literal i).comp (modO _)`. -/
 def global (T : Frame L.series P b) (i : L.ι) : 𝓞 K →+* T.X i :=
   (T.literal i).comp (modO _)
 
+/-- The pushforward of type `W.Val (fun _ => 𝓞 K) →+* W.Val T.X where toFun x i w` used in the
+  local jet bounds. -/
 def push (T : Frame L.series P b) (W : World L.series) :
     W.Val (fun _ => 𝓞 K) →+* W.Val T.X where
   toFun x i w := T.global i (x i w)
@@ -121,6 +124,7 @@ end Frame
 
 /-! ## Shifted frequencies -/
 
+/-- The freq for the local jet bounds, given by `κ * v.resPrime.val ^ m`. -/
 def freq (v : FinPlace K) (κ : ℝ) (m : ℕ) : ℝ :=
   κ * v.resPrime.val ^ m
 

@@ -31,9 +31,11 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {I J : Sector} {S : Shape}
 variable {a b h s t k : ℝ} {f g j : ℝ → ℝ}
 
+/-- The bend map given by `fun r => max h (f r - k / r)`. -/
 def bend (h k : ℝ) (f : ℝ → ℝ) : ℝ → ℝ :=
   fun r => max h (f r - k / r)
 
+/-- The line for the profile estimates, given by `bend a s (fun _ => b)`. -/
 def line (a b s : ℝ) : ℝ → ℝ :=
   bend a s (fun _ => b)
 
@@ -76,6 +78,7 @@ lemma bend_shift (h k : ℝ) (f : ℝ → ℝ) (t : ℝ) :
 
 /-! ### Bose costs -/
 
+/-- The spectrum data for the profile estimates, with `positive` among its fields. -/
 class Spectrum (μ : Measure ℝ) : Prop where
   positive : ∀ᵐ r ∂μ, 0 < r
   tail (l : ℝ) : 0 < l → μ (Ici l) < ∞
@@ -319,6 +322,7 @@ lemma pull_comp (P : Probe s I Z) (a : Plane) (g : ∀ i, Y i →+ Z i)
 
 end
 
+/-- The score data for the profile estimates, with `mem`, `av` among its fields. -/
 structure Score (L : LocalModel B p) (c : B) (k : ℝ) : Prop where
   mem : c ∈ L.O
   av : L.av c = Real.exp (-k)
@@ -339,6 +343,7 @@ lemma exists_score (L : LocalModel B p) (hk : 0 < k) : ∃ c, Score L c k := by
   obtain ⟨c, hc⟩ := L.onto _ (Real.exp_pos (-k))
   exact ⟨c, L.mem_O_of_lt (by simpa [hc] using hk), hc⟩
 
+/-- The sc for the profile estimates, given by `S.scale (L.red i c)`. -/
 abbrev sc (L : LocalModel B p) (S : Shape) (c : B) (i : ι B) :
     S.X (L.R i) →+ S.X (L.R i) :=
   S.scale (L.red i c)

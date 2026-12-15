@@ -45,6 +45,8 @@ private theorem action {n : ℕ} (G : GL (Fin n) B)
 
 variable {I J : Type} [Fintype I]
 
+/-- The rows for the determinant degree bound, given by `I tag := S α _ := L.R k equiv := .refl
+  _`. -/
 def rows (S : I → Sector) : Rows (I → L.R k) where
   ι := I
   tag := S
@@ -53,6 +55,8 @@ def rows (S : I → Sector) : Rows (I → L.R k) where
 
 variable (S : I → Sector) (d : Plane) (h : J → Plane) (r : ℝ)
 
+/-- The scene for the determinant degree bound, given by `view L.lab ((rows L k S).backs r) h
+  := h z i x := L.lift k (x i) d := d int _ _ := L.lift_av _`. -/
 def scene : Scene L.lab (I → L.R k) I J where
   c := view L.lab ((rows L k S).backs r)
   h := h
@@ -78,9 +82,13 @@ theorem symmetry {q : ℝ} (hq : L.threshold k ≤ exp (-q)) :
 
 variable [Fintype J]
 
+/-- The front for the determinant degree bound, given by `tap L.lab d id + ∑ j, (M j).atSite (h
+  j)`. -/
 def front (M : J → Leg L.lab (I → L.R k)) : Body L.lab (I → L.R k) :=
   tap L.lab d id + ∑ j, (M j).atSite (h j)
 
+/-- The cost for the determinant degree bound, given by `(front L k d h M).cost (.pi fun i =>
+  Env.atom (S i) _)`. -/
 def cost (M : J → Leg L.lab (I → L.R k)) : ℝ :=
   (front L k d h M).cost (.pi fun i => Env.atom (S i) _)
 
@@ -95,6 +103,8 @@ theorem tendsto (M : J → Leg L.lab (I → L.R k)) :
   simp only [Scene.body, Scene.base, scene, backed, front]
   rw [add_comm (_ + _) (view ..), add_assoc]
 
+/-- The one body for the determinant degree bound, given by `tap L.lab d id + ∑ j, (Leg.power
+  L.lab (L.lab.scl (s j) • L.lift k)).atSite (h j)`. -/
 def oneBody (s : J → ℝ) : Body L.lab (L.R k) :=
   tap L.lab d id + ∑ j, (Leg.power L.lab (L.lab.scl (s j) • L.lift k)).atSite (h j)
 

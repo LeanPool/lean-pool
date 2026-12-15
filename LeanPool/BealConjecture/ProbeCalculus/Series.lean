@@ -23,6 +23,7 @@ variable {ι : Type} {u : Ultrafilter ι}
 
 /-- An ultralimit laboratory for the reading calculus. -/
 structure Series (u : Ultrafilter ι) where
+  /-- The local model of `Series`, of type `ι → PriceModel`. -/
   lab : ι → PriceModel
 
 end OAI.NumberTheory.Beal.ProbeCalculus

@@ -38,14 +38,14 @@ lemma view_pull_final (hf : Radial a f) :
       Z.view c .id a (fun r => f (((p : ℝ)^n)⁻¹ * r)) := by
   have hp : 0 < p := (Fact.out (p := p.Prime)).pos
   simpa only [Nat.cast_one, Nat.cast_pow, one_div] using
-    (Z.view_pull_unary (c := c) hf (W.final_op p n) (by positivity) one_pos
+    (Z.view_pull_unary (c := c) hf (W.finalOp p n) (by positivity) one_pos
       (W.reflects_final p n))
 
 lemma view_pull_trunc_le (hf : Radial a f) (h : m ≤ n) :
     (Z.view c (W.shape p m) a f).pull (up a) (fun _ => (W.trunc h).toAddMonoidHom) ≤
       Z.view c (W.shape p n) a f := by
   simpa only [Nat.cast_one, div_one, one_mul] using
-    (Z.view_pull_unary_le (c := c) hf (W.trunc_op p h) one_pos one_pos)
+    (Z.view_pull_unary_le (c := c) hf (W.truncOp p h) one_pos one_pos)
 
 lemma view_push_trunc_succ (hf : Radial a f) (hi : Integrable (fun r => f r - a) logHaar) :
     (Z.view c (W.shape p (n+1)) a f).push (fun _ => (W.trunc n.le_succ).toAddMonoidHom) =
@@ -76,7 +76,7 @@ lemma has_view_ghost (hf : Radial a f)
     {x} (hx : Ω.Has (Z.view c (W.shape p (n + 1)) a (fun r => f (((p ^ n : ℕ) : ℝ) * r))) x) :
     Ω.Has (Z.view c .id a f) (fun j ω => W.ghost (x j ω)) := by
   have hp : 0 < p := (Fact.out (p := p.Prime)).pos
-  have h := Z.view_pull_unary_le (c := c) hf (W.ghost_op p n) one_pos (by positivity)
+  have h := Z.view_pull_unary_le (c := c) hf (W.ghostOp p n) one_pos (by positivity)
   simp only [Nat.cast_one, div_one] at h
   exact (World.has_pull.mp (hx.mono h)).2
 

@@ -54,6 +54,7 @@ theorem taps_le_sum [Finite X] {ι : Type} [Fintype ι] {Z : ι → Type} {f : X
   exact view_mono L (fun _ _ _ k ha => h _ _ (fun i => k i ha))
 
 open scoped Classical in
+/-- The coord for the cone model, given by `R.equiv x i`. -/
 abbrev coord (R : Rows X) (i : R.ι) (x : X) := R.equiv x i
 
 variable [Finite X]

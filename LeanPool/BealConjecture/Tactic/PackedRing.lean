@@ -50,7 +50,8 @@ private inductive Node where
 | sub (x y : Nat)
 | mul (x y : Nat)
 | pow (x k : Nat)
-deriving Inhabited
+
+private instance : Inhabited Node := ⟨.var 0⟩
 
 private structure SyntaxGraph where
   nodes : Array Node := #[]
@@ -177,9 +178,12 @@ end
 
 @[expose] public section
 
+/-- The hints of list map given by `fun k => (rows.getD k none).map fun row i => row.getD i.val
+  0`. -/
 def hintsOfList {n : Nat} (rows : List (Option (List Int))) : Hints n :=
   fun k => (rows.getD k none).map fun row i => row.getD i.val 0
 
+/-- The vars of list map given by `fun i => xs.getD i.val 0`. -/
 def varsOfList {R : Type*} [CommRing R] (n : Nat) (xs : List R) : Fin n → R :=
   fun i => xs.getD i.val 0
 
@@ -239,7 +243,7 @@ and numeral syntax; other expressions become atoms (up to *syntactic* equality).
 Intended for few-variable, medium-degree problems. Tries to detect multihomogeneity
 to pack more tightly. Can be expensive or fail on larger instances, especially
 in many variables (cost can scale like a product of degrees). -/
-elab "packed_ring" : tactic =>
+elab (name := evalPackedRing) "packed_ring" : tactic =>
   closeMainGoalUsing `packed_ring fun goal _ => prove goal
 
 end

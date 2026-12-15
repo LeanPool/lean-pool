@@ -30,6 +30,7 @@ We don't require the inverse entries to be in the ring. -/
 def Mixes (v : AbsoluteValue K ℝ) (S : Subring K) (G : I → GL (Fin n) K) : Prop :=
   ∀ i, Iso v (G i) ∧ ∀ a b, G i a b ∈ S
 
+/-- The families of linear combinations used to form trial determinants. -/
 abbrev Mixers (v : AbsoluteValue K ℝ) (S : Subring K) (I : Type) (n : ℕ) :=
   {G : I → GL (Fin n) K // Mixes v S G}
 

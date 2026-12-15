@@ -24,6 +24,7 @@ open OAI.NumberTheory.Transcendence.Arith.Gauge Spectral
 open scoped Topology
 
 open scoped Classical in
+/-- The row height for neutral substitution, given by `height (Gauge.sup (P := Place K)) x`. -/
 def rowHeight (x : Row K) : ℝ := height (Gauge.sup (P := Place K)) x
 
 open scoped Classical in

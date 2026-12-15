@@ -82,7 +82,7 @@ lemma view_pull_witt_dvd (hf : Radial a f) {x y : ∀ j, L.R j}
   intro Ω u
   rw [World.has_pull, World.has_pull]
   rintro ⟨ht,hu⟩
-  refine ⟨ht, (has_view_bilin_const hf (W.mul_op p n) (fun j => W.teich (z j)) hu).congr ?_⟩
+  refine ⟨ht, (has_view_bilin_const hf (W.mulOp p n) (fun j => W.teich (z j)) hu).congr ?_⟩
   filter_upwards [hz] with j hj
   funext ω
   change W.teich (z j) * (W.teich (x j) * u j ω) = W.teich (y j) * u j ω

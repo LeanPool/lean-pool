@@ -20,8 +20,11 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 open Real
 
+/-- The qbar for the cyclic number-field estimates, given by `AlgebraicClosure ℚ`. -/
 abbrev Qbar := AlgebraicClosure ℚ
 
+/-- The prime sum for the cyclic number-field estimates, given by `∑ᶠ p : Nat.Primes, g p * log
+  p.val`. -/
 def primeSum (g : Nat.Primes → ℝ) : ℝ :=
   ∑ᶠ p : Nat.Primes, g p * log p.val
 
@@ -30,19 +33,27 @@ def primeSum (g : Nat.Primes → ℝ) : ℝ :=
 def budget (q : ℝ) : ℝ :=
   2 * log q + 2 * (q / (q-1) * log q - log (q-1)) - 4.83
 
+/-- The local pred for the cyclic number-field estimates, given by `Shape → (p : Nat.Primes) →
+  ℝ → PadicAlgCl p.val → ℝ → Prop`. -/
 abbrev LocalPred :=
   Shape → (p : Nat.Primes) → ℝ → PadicAlgCl p.val → ℝ → Prop
 
+/-- The inverse stable condition, expressed by `∀ t ∈ R, ∀ σ : Qbar →+* Qbar, (σ w = w → σ t ∈
+  R) ∧ (σ w ≠ w → (σ t)⁻¹ ∈ R)`. -/
 def inverseStable (w : Qbar) (R : Finset Qbar) : Prop :=
   ∀ t ∈ R, ∀ σ : Qbar →+* Qbar,
     (σ w = w → σ t ∈ R) ∧ (σ w ≠ w → (σ t)⁻¹ ∈ R)
 
+/-- The pad val for the cyclic number-field estimates, given by `-log ‖x‖ / log p`. -/
 def padVal {p : ℕ} [Fact p.Prime] (x : PadicAlgCl p) : ℝ :=
   -log ‖x‖ / log p
 
+/-- The pad min for the cyclic number-field estimates, given by `2 / s.n * min (padVal a)
+  (padVal b)`. -/
 def Shape.padMin (s : Shape) {p : ℕ} [Fact p.Prime] (a b : PadicAlgCl p) : ℝ :=
   2 / s.n * min (padVal a) (padVal b)
 
+/-- The global predicate in the cyclic number-field estimates. -/
 def Global (Local : LocalPred) : Prop :=
   ∀ (s : Shape) (w : Qbar) (R : Finset Qbar)
     {ι : Type} [Fintype ι] [Nonempty ι]

@@ -31,6 +31,8 @@ variable (Q : ∀ s, ι s → ℝ)
 section
 variable [∀ n, Finite (X n)]
 
+/-- The frozen for the power-price calculation, given by `mk Z.U fun j => (R (Z.b j)).cold P
+  (wt Q (Z.b j))`. -/
 def frozen : Asymptotic Z.U :=
   mk Z.U fun j => (R (Z.b j)).cold P (wt Q (Z.b j))
 
@@ -49,6 +51,8 @@ lemma frozen_scale (h : P.Valid) {g : ℝ} (hg : 0 < g) :
   funext s i
   exact mul_div_assoc ..
 
+/-- The warm for the power-price calculation, given by `mk Z.U fun j => (R (Z.b j)).bid P.arena
+  (P.lab (Z.pr z j)) (wt Q (Z.b j))`. -/
 def warm {v : FinPlace K} {κ : ℝ} (z : Z.Z v κ) : Asymptotic Z.U :=
   mk Z.U fun j => (R (Z.b j)).bid P.arena (P.lab (Z.pr z j)) (wt Q (Z.b j))
 
@@ -85,6 +89,7 @@ def rate (α : ℝ) := α + (1-eulerMascheroniConstant)/2 + exp (-2*α)/2
 /-- Penalty loss per unit. -/
 def lossRate (α : ℝ) := α - eulerMascheroniConstant/2 + exp (-2*α)/2
 
+/-- The payable predicate in the power-price calculation. -/
 def Payable (m : S → ℝ) : Prop :=
   ∀ α ε : ℝ, 0 < ε →
     (mk Z.U fun j =>

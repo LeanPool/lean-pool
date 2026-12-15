@@ -23,6 +23,8 @@ namespace OAI.NumberTheory.Beal.PowerPrice
 
 open OAI.Combinatorics
 
+/-- The pen for the power-price calculation, given by `k * (max 0 (log k - log (b*r) - 1)) /
+  (2*b)`. -/
 def pen (r b : ℝ) (k : ℕ) : ℝ :=
   k * (max 0 (log k - log (b*r) - 1)) / (2*b)
 

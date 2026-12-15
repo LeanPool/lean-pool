@@ -25,24 +25,31 @@ namespace Trial
 
 variable (T : Trial A ν X) (a : Arena A B) (p : PriceAt B) (w : ν → ℝ)
 
+/-- The body for the Gauss price model, given by `Body.view p.lab T.tap + ∑ s, (T.leg a p w
+  s).atSite (T.site s)`. -/
 def body : Body p.lab X :=
   Body.view p.lab T.tap + ∑ s, (T.leg a p w s).atSite (T.site s)
 
 theorem body_sep : (T.body a p w).Sep :=
   (Body.sep_view (V := T.tap) (fun _ _ => T.sep _ _)).add_right _
 
+/-- The price for the Gauss price model, given by `(T.body a p w).cost T.env`. -/
 def price : ℝ := (T.body a p w).cost T.env
 
 end Trial
 
 namespace System
 
+/-- The cold price for the Gauss price model, given by `T.price S.arena S.cold w`. -/
 def coldPrice (S : System i) (T : Trial A ν X) (w : ν → ℝ) :=
   T.price S.arena S.cold w
 
+/-- The loss for the Gauss price model, given by `S.coldPrice T w - T.price S.arena (S.lab s)
+  w`. -/
 def loss (S : System i) (T : Trial A ν X) (w : ν → ℝ) {v t} (s : S.Ω v t) :=
   S.coldPrice T w - T.price S.arena (S.lab s) w
 
+/-- The valid data for the Gauss price model, with `T`, `T`, `T` among its fields. -/
 structure Valid (S : System i) : Prop where
   hom {ν X : Type} [Finite ν] [Finite X] [Nonempty X]
       (T : Trial A ν X) (w : ν → ℝ) {g : ℝ} (hg : 0 < g) :
@@ -70,6 +77,7 @@ structure Valid (S : System i) : Prop where
 
 end System
 
+/-- The existence predicate in the Gauss price model. -/
 def Existence : Prop :=
   ∀ {K A : Type} [Field K] [NumberField K]
     [Field A] [CharZero A] [IsAlgClosed A] [Algebra.IsAlgebraic ℚ A] (i : K →+* A),

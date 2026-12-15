@@ -57,6 +57,7 @@ inductive Span (a : ℝ) : (ℝ → ℝ) → L.Screen I S → Prop
   | hi {f g : _} {P R : _} : Span a f P → Span a g R → Span a (f ⊔ g) (P ⊔ R)
   | lo {f g : _} {P R : _} : Span a f P → Span a g R → Span a (f ⊓ g) (P ⊓ R)
 
+/-- The clip map given by `fun r => max a (f r⁻¹)`. -/
 def clip (a : ℝ) (f : ℝ → ℝ) : ℝ → ℝ :=
   fun r => max a (f r⁻¹)
 

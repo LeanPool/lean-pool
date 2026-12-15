@@ -27,9 +27,11 @@ namespace SweepData
 
 /-- Alphabet of noise symbols. -/
 structure Noise (K : Type) [Field K] where
+  /-- The underlying type of `Noise`, of type `Type`. -/
   α : Type
   [fin : Finite α]
   [ne : Nonempty α]
+  /-- The play of `Noise`, of type `α → 𝓞 K`. -/
   play : α → 𝓞 K
 
 attribute [instance] Noise.fin Noise.ne
@@ -40,8 +42,10 @@ variable [Fintype A] (s : SweepData K q A J) (n : Noise K)
 abbrev noise : Env (Fin q × A → n.α) :=
   .pi fun _ => .atom s.P.angle.mid n.α
 
+/-- The assign for the calibration of local costs, given by `s.P.Assign × (Fin q × A → n.α)`. -/
 abbrev Assign := s.P.Assign × (Fin q × A → n.α)
 
+/-- The context for the calibration of local costs, given by `s.P.env.prod (s.noise n)`. -/
 abbrev context : Env (s.Assign n) :=
   s.P.env.prod (s.noise n)
 
@@ -49,6 +53,7 @@ abbrev context : Env (s.Assign n) :=
 def output (i : Fin q) (x : s.P.Assign) (a : A) : 𝓞 K :=
   s.P.out a i x
 
+/-- The vec for the calibration of local costs, given by `n.play (z (i, a))`. -/
 def Noise.vec (i : Fin q) (z : Fin q × A → n.α) (a : A) : 𝓞 K :=
   n.play (z (i, a))
 
@@ -67,10 +72,13 @@ theorem context_typed {Y : Type} (f : s.Assign n → Y) :
 
 variable {ι : Type} {u : Ultrafilter ι} (L : Series u)
 
+/-- The on packet for the calibration of local costs, given by `Read L (fun _ => s.P.env)`. -/
 abbrev OnPacket := Read L (fun _ => s.P.env)
 
+/-- The on noise for the calibration of local costs, given by `Read L (fun _ => s.noise n)`. -/
 abbrev OnNoise := Read L (fun _ => s.noise n)
 
+/-- The on both for the calibration of local costs, given by `Read L (fun _ => s.context n)`. -/
 abbrev OnBoth := Read L (fun _ => s.context n)
 
 /-- Taps on combinations of pure outputs, at the originally requested depths. -/
@@ -105,9 +113,12 @@ structure NoiseBound (c e : ℝ) : Prop where
 
 /-- Tagging scheme. -/
 structure Tags where
+  /-- The markers of `Tags`, of type `s.OnPacket L`. -/
   markers : s.OnPacket L
+  /-- The `N` index of `Tags`, of type `ℕ`. -/
   N : ℕ
   [ne : NeZero N]
+  /-- The probe of `Tags`, of type `J → ℝ → Probe L s.P.angle.mid (fun _ => ModO K N`. -/
   probe : J → ℝ → Probe L s.P.angle.mid (fun _ => ModO K N)
 
 attribute [instance] Tags.ne
@@ -115,6 +126,8 @@ attribute [instance] Tags.ne
 variable {s L} (t : s.Tags L)
 variable [DecidableEq A] [Fintype J]
 
+/-- The on atom for the calibration of local costs, given by `Read L (fun _ => Env.atom
+  s.P.angle.mid n.α)`. -/
 abbrev OnAtom (s : SweepData K q A J) (n : Noise K) (L : Series u) :=
   Read L (fun _ => Env.atom s.P.angle.mid n.α)
 

@@ -17,14 +17,18 @@ Interval rules for `beal_num`.
 
 namespace OAI.NumberTheory.Beal.Numerics
 
+/-- An interval used to enclose the result of a numerical calculation. -/
 structure I where
+  /-- The l of `I`, of type `Q`. -/
   l : Q
+  /-- The `u` parameter of `I`, of type `Q`. -/
   u : Q
   deriving Inhabited, Repr
 
 /-- Certified interval. -/
 def P (x : ℝ) (a : I) : Prop := a.l.val ≤ x ∧ x ≤ a.u.val
 
+/-- The lt for the interval arithmetic checker, given by `! b.ble a`. -/
 def Q.lt (a b : Q) : Bool := ! b.ble a
 
 @[simp] theorem Q.lt_spec (a b : Q) : a.lt b = true ↔ a.val < b.val := by
@@ -34,27 +38,43 @@ namespace I
 
 variable (a b : I)
 
+/-- The exact of type `I` used in the interval arithmetic checker. -/
 def exact (q : Q) : I := ⟨q,q⟩
 
+/-- The negation of type `I` used in the interval arithmetic checker. -/
 def neg : I := ⟨a.u.neg, a.l.neg⟩
+/-- The min of type `I` used in the interval arithmetic checker. -/
 def min : I := ⟨a.l.min b.l, a.u.min b.u⟩
+/-- The max of type `I` used in the interval arithmetic checker. -/
 def max : I := ⟨a.l.max b.l, a.u.max b.u⟩
+/-- The abs for the interval arithmetic checker, given by `(exact Q.zero).max (a.max a.neg)`. -/
 def abs : I := (exact Q.zero).max (a.max a.neg)
+/-- The addition of type `I` used in the interval arithmetic checker. -/
 def add : I := ⟨a.l.add b.l, a.u.add b.u⟩
+/-- The subtraction for the interval arithmetic checker, given by `a.add b.neg`. -/
 def sub : I := a.add b.neg
 
+/-- The rescaling for the interval arithmetic checker, given by `if Q.zero.ble q then ⟨a.l.mul
+  q, a.u.mul q⟩ else ⟨a.u.mul q, a.l.mul q⟩`. -/
 def scale (q : Q) : I :=
   if Q.zero.ble q then ⟨a.l.mul q, a.u.mul q⟩
   else ⟨a.u.mul q, a.l.mul q⟩
 
+/-- The hull of type `I` used in the interval arithmetic checker. -/
 def hull : I := ⟨a.l.min b.l, a.u.max b.u⟩
+/-- The multiplication for the interval arithmetic checker, given by `(a.scale b.l).hull
+  (a.scale b.u)`. -/
 def mul : I := (a.scale b.l).hull (a.scale b.u)
 
 /-- Inversion allowed when interval avoids zero. -/
 def away : Bool := Q.zero.lt a.l || a.u.lt Q.zero
+/-- The inverse of type `I` used in the interval arithmetic checker. -/
 def inv : I := ⟨a.u.inv, a.l.inv⟩
+/-- The division for the interval arithmetic checker, given by `a.mul b.inv`. -/
 def div : I := a.mul b.inv
 
+/-- The pow for the interval arithmetic checker, given by `let c := if n%2 == 1 then a else
+  a.abs ⟨c.l.pow n, c.u.pow n⟩`. -/
 def pow (n : Nat) : I :=
   let c := if n%2 == 1 then a else a.abs
   ⟨c.l.pow n, c.u.pow n⟩
@@ -137,6 +157,8 @@ theorem P.natCast (n : Nat) : P n (I.exact (Q.nat n)) := by simp [P,I.exact]
 
 theorem P.intCast (n : Int) : P n (I.exact (Q.int n)) := by simp [P,I.exact]
 
+/-- The sci for the interval arithmetic checker, given by `if s then ⟨n, 10^e⟩ else Q.nat
+  (n*10^e)`. -/
 def Q.sci (n : Nat) (s : Bool) (e : Nat) : Q :=
   if s then ⟨n, 10^e⟩ else Q.nat (n*10^e)
 

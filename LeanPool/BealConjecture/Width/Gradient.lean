@@ -17,12 +17,16 @@ namespace OAI.NumberTheory.Beal.Width
 
 open Real
 
+/-- The ig for the width estimate, given by `2 * s * wi n a`. -/
 def ig (n : ℕ) (s : ℝ) (a : ℕ) := 2 * s * wi n a
 
+/-- The og for the width estimate, given by `2 * s * wo n r + H`. -/
 def og (n : ℕ) (s H : ℝ) (r : ℕ) := 2 * s * wo n r + H
 
+/-- The widen for the width estimate, given by `(1 + 2 * g.η) * x`. -/
 def widen (g : Angle) (x : ℝ) := (1 + 2 * g.η) * x
 
+/-- The capacity for the width estimate, given by `widen g (ig n (2 * H) a + H)`. -/
 def cap (g : Angle) (n : ℕ) (H : ℝ) (a : ℕ) := widen g (ig n (2 * H) a + H)
 
 /-- Height at middle degree. -/
@@ -188,19 +192,27 @@ open NumberField WindowPrice
 
 variable {K : Type} [Field K] [NumberField K] {D : ℕ}
 
+/-- The total gain for the width estimate, given by `∑ i, gain P.angle (P.N i) H (log (Nat.card
+  (P.L.k i)))`. -/
 def Setup.totalGain (P : Setup K D) (H : ℝ) :=
   ∑ i, gain P.angle (P.N i) H (log (Nat.card (P.L.k i)))
 
 /-- Parameters for the width step. -/
 structure Run (P : Setup K D) (A : Type) [Fintype A] [DecidableEq A] where
+  /-- The `H` parameter of `Run`, of type `ℝ`. -/
   H : ℝ
   nonneg : 0 ≤ H
+  /-- The l of `Run`, of type `A → Leaf K P.q`. -/
   l : A → Leaf K P.q
+  /-- The `B` parameter of `Run`, of type `Matrix A A (𝓞 K`. -/
   B : Matrix A A (𝓞 K)
   unit : IsUnit B
+  /-- The `h` parameter of `Run`, of type `A → ℝ`. -/
   h : A → ℝ
   depth_le : ∀ a, h a ≤ H
+  /-- The `s` parameter of `Run`, of type `A → Multiset (Slot K`. -/
   s : A → Multiset (Slot K)
+  /-- The top level of `Run`, of type `ℝ`. -/
   top : ℝ
   top_le : top ≤ H
 
@@ -208,11 +220,18 @@ namespace Run
 
 variable {P : Setup K D} {A : Type} [Fintype A] [DecidableEq A] (r : Run P A)
 
+/-- The old for the width estimate, given by `P.packet r.l`. -/
 def old := P.packet r.l
+/-- The large for the width estimate, given by `P.packet (fun a => P.expand (r.l a))`. -/
 def large := P.packet (fun a => P.expand (r.l a))
 
+/-- The base object for the width estimate, given by `r.old.markers r.s r.top + r.old.taps r.B
+  r.h`. -/
 def base := r.old.markers r.s r.top + r.old.taps r.B r.h
+/-- The core for the width estimate, given by `r.large.markers r.s r.top + r.large.taps r.B
+  r.h`. -/
 def core := r.large.markers r.s r.top + r.large.taps r.B r.h
+/-- The reserve for the width estimate, given by `r.large.taps r.B (fun _ => r.H) (D ^ 2)`. -/
 def reserve := r.large.taps r.B (fun _ => r.H) (D ^ 2)
 
 end Run

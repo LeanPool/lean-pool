@@ -28,16 +28,26 @@ variable {K : Type} [Field K] [NumberField K] {s : Input K}
   {ι : Type} {u : Ultrafilter ι} {L : Series u}
   {X : Type} {A : Env X}
 
+/-- One row of the polar calibration construction. -/
 public structure Row (s : Input K) (A : Env X) where
+  /-- The `c` parameter of `Row`, of type `Cut`. -/
   c : Cut
+  /-- The sig of `Row`, of type `X → Letter s.m → 𝓞 K`. -/
   sig : X → Letter s.m → 𝓞 K
   typed : A.Typed c.I sig
+  /-- The `d` parameter of `Row`, of type `ℝ`. -/
   d : ℝ
+  /-- The u of `Row`, of type `ℝ`. -/
   U : ℝ
+  /-- The `t` parameter of `Row`, of type `ℝ`. -/
   t : ℝ
+  /-- The `H` parameter of `Row`, of type `ℝ`. -/
   H : ℝ
+  /-- The t of `Row`, of type `Trans s`. -/
   T : Trans s
+  /-- The `m` index of `Row`, of type `ℕ`. -/
   m : ℕ
+  /-- The m of `Row`, of type `ℕ`. -/
   M : ℕ
   ht : 0 ≤ t
   hU : t ≤ U
@@ -51,26 +61,36 @@ variable (r : Row s A)
 
 @[expose] public section
 
+/-- The ans for the calibration of local costs, given by `a.mat *ᵥ r.sig x`. -/
 def ans (a : Act K s.m) (x : X) : Letter s.m → 𝓞 K :=
   a.mat *ᵥ r.sig x
 
+/-- The fwd for the calibration of local costs, given by `Act.pure s r.U r.t`. -/
 def fwd := Act.pure s r.U r.t
+/-- The bwd for the calibration of local costs, given by `Act.neg s r.U r.t r.T`. -/
 def bwd := Act.neg s r.U r.t r.T
 
 section
 variable [Finite X] [Nonempty X]
 
+/-- The taps for the calibration of local costs, given by `Finset.univ.sup fun i => Read.tapMod
+  r.c (h i) m (fun x => r.ans a x i)`. -/
 def taps (a : Act K s.m) (h : Letter s.m → ℝ) (m : ℕ) : Read L (fun _ => A) :=
   Finset.univ.sup fun i => Read.tapMod r.c (h i) m (fun x => r.ans a x i)
 
+/-- The path for the calibration of local costs, given by `r.taps a (fun i => r.d + a.h i) 0`. -/
 def path (a : Act K s.m) : Read L (fun _ => A) :=
   r.taps a (fun i => r.d + a.h i) 0
 
+/-- The endpt for the calibration of local costs, given by `r.path a ⊔ r.taps a (fun _ => r.H)
+  m`. -/
 def endpt (a : Act K s.m) (m : ℕ) : Read L (fun _ => A) :=
   r.path a ⊔ r.taps a (fun _ => r.H) m
 
 end
 
+/-- The price for the calibration of local costs, given by `∑ i, r.c.J.mass * ((r.H - (r.d +
+  a.h i)) * (finrank ℚ K * log m))`. -/
 def price (a : Act K s.m) (m : ℕ) : ℝ :=
   ∑ i, r.c.J.mass * ((r.H - (r.d + a.h i)) * (finrank ℚ K * log m))
 

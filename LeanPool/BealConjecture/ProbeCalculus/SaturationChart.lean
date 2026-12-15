@@ -27,19 +27,23 @@ namespace Saturation
 open scoped Classical in
 /-- Tag of a witness request: a raw probe. -/
 structure Tag (L : Series u) where
+  /-- The underlying type of `Tag`, of type `ι → Type`. -/
   X : ι → Type
   [fin : ∀ i, Finite (X i)]
   [grp : ∀ i, AddCommGroup (X i)]
+  /-- The probe of `Tag`, of type `Raw L X`. -/
   probe : Raw L X
 
 attribute [instance] Tag.fin Tag.grp
 
 open scoped Classical in
+/-- The args for the probe model, given by `Tag.X`. -/
 abbrev Args (L : Series u) : Tag L → ι → Type := Tag.X
 
 end Saturation
 
 open scoped Classical in
+/-- The samples for the probe model, given by `Saturation.Sample (Saturation.Args L)`. -/
 abbrev Samples (L : Series u) := Saturation.Sample (Saturation.Args L)
 
 namespace Saturation
@@ -47,25 +51,33 @@ namespace Saturation
 open scoped Classical in
 /-- Chart: context plus projection of the samples. -/
 structure Chart (L : Series u) where
+  /-- The c of `Chart`, of type `ι → Type`. -/
   C : ι → Type
   [fin : ∀ i, Finite (C i)]
   [ne : ∀ i, Nonempty (C i)]
+  /-- The ctx of `Chart`, of type `Ctx L C`. -/
   ctx : Ctx L C
+  /-- The projection of `Chart`, of type `Projection (Args L) C`. -/
   proj : Projection (Args L) C
 
 attribute [instance] Chart.fin Chart.ne
 
 open scoped Classical in
+/-- The root for the probe model, given by `C ctx := Γ proj := Projection.root C`. -/
 def Chart.root (Γ : Ctx L C) : Chart L where
   C := C
   ctx := Γ
   proj := Projection.root C
 
 open scoped Classical in
+/-- An edge between charts in the saturation construction. -/
 structure Edge (c : Chart L) where
+  /-- The tag of `Edge`, of type `Tag L`. -/
   tag : Tag L
+  /-- The `x` input of `Edge`, of type `∀ i, c.C i → tag.X i`. -/
   x : ∀ i, c.C i → tag.X i
   supplies : c.ctx.Supplies tag.probe x
+  /-- The addr of `Edge`, of type `Address (Args L`. -/
   addr : Address (Args L)
   fresh : addr ∉ c.proj.supp
   request : addr.request = some ⟨tag, fun i ω => x i (c.proj.map i ω)⟩
@@ -85,19 +97,23 @@ theorem Edge.addr_injective : Function.Injective (Edge.addr (c := c)) := by
   rfl
 
 open scoped Classical in
+/-- The target of type `Chart L where C i` used in the probe model. -/
 def Edge.target (f : Edge c) : Chart L where
   C i := c.C i × f.tag.probe.Y i
   ctx := c.ctx.att f.tag.probe f.x
   proj := c.proj.fresh f.tag.probe.Y f.addr f.fresh
 
 open scoped Classical in
+/-- An isomorphism between charts in the saturation construction. -/
 structure Iso (c d : Chart L) where
+  /-- The `e` parameter of `Iso`, of type `∀ i, d.C i ≃ c.C i`. -/
   e : ∀ i, d.C i ≃ c.C i
   ctx : c.ctx.Iso d.ctx e
   map : ∀ i ω, e i (d.proj.map i ω) = c.proj.map i ω
   supp : c.proj.supp = d.proj.supp
 
 open scoped Classical in
+/-- The step alternatives for the probe model: `iso`, `edge`. -/
 inductive Step (c : Chart L) : Chart L → Prop where
   | iso {d : Chart L} : Iso c d → Step c d
   | edge (f : Edge c) : Step c f.target

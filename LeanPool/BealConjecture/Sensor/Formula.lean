@@ -33,6 +33,8 @@ def correction (v : FinPlace K) (κ : ℝ) (β : D → Fin (N + 1) → ℝ) : �
   ∑ i, P.weight i * ((∑ j, prob (P.base i) j * β i j) + (P.win i).slope v κ)
 
 open scoped Classical in
+/-- The underlying data for the sensor construction, given by `Asymptotic.mk L.u fun k =>
+  (P.rig e h T live (b k)).cost (L.lab k).toPriceAt σ (z k)`. -/
 def raw {F : Type} [Field F] [CharZero F] [IsAlgClosed F]
     {v : FinPlace K} {κ : ℝ} (h T : ℝ) (live : Bool)
     (L : ScaledModel v κ) (b : L.I → ℝ) (e : K →+* F) (σ : F →+* L.B)
@@ -68,6 +70,7 @@ def Bounded : Prop :=
 end Mux
 
 open scoped Classical in
+/-- The sensor formula predicate in the sensor construction. -/
 def SensorFormula : Prop :=
   ∀ {K : Type} [Field K] [NumberField K] {X : Type} [Finite X] [Nonempty X] {A : Env X}
     {J D : Type} [Fintype J] [Fintype D] {N : ℕ} (P : Mux K A J D N),

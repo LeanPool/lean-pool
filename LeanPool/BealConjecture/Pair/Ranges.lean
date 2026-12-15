@@ -70,6 +70,8 @@ def mods : Nat → List Nat
   | 23 => [47]
   | _ => []
 
+/-- The depth for the pair-sieve check, given by `if j == 4 then 5 else if j == 5 || (i == 3 &&
+  j == 7) then 4 else 0`. -/
 def depth (i j : Nat) : Nat :=
   if j == 4 then 5
   else if j == 5 || (i == 3 && j == 7) then 4

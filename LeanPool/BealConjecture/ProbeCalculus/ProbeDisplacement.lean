@@ -30,19 +30,24 @@ namespace Raw
 open scoped Classical in
 /-- Data at one index. -/
 structure Entry (K : PriceModel) (X : Type) where
+  /-- The underlying type of `Entry`, of type `Type`. -/
   Y : Type
   [fin : Finite Y]
   [grp : AddCommGroup Y]
+  /-- The `B` parameter of `Entry`, of type `Env Y`. -/
   B : Env Y
+  /-- The `b` parameter of `Entry`, of type `Body K (X × Y`. -/
   b : Body K (X × Y)
 
 attribute [instance] Entry.fin Entry.grp
 
 open scoped Classical in
+/-- The entry of type `Entry (L.lab i) (X i)` used in the probe model. -/
 def entry (P : Raw L X) (i : ι) : Entry (L.lab i) (X i) :=
   ⟨_, P.B i, P.b i⟩
 
 open scoped Classical in
+/-- The defect of type `ℝ` used in the probe model. -/
 def Entry.defect {K : PriceModel} {X : Type} [Finite X] [AddCommGroup X]
     (I : Sector) (P Q : Entry K X) : ℝ :=
   let A := (Env.atom I X).prod Q.B

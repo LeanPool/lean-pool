@@ -19,6 +19,7 @@ open scoped Kronecker
 namespace OAI.NumberTheory.Beal
 open Cone WindowPrice
 
+/-- The slice of type `Packet K q A` used in the width estimate. -/
 def Packet.slice {K : Type} [Field K] {q : ℕ} {A L : Type} (P : Packet K q (A × L))
     (l : L) : Packet K q A :=
   ⟨P.angle, P.stage, fun a => P.leaf (a,l)⟩
@@ -31,9 +32,13 @@ abbrev Cost (K : Type) [Field K] : Type 1 :=
 
 /-- Data, growing the leaf alphabet step by step. -/
 structure Family (K : Type) [Field K] where
+  /-- The `q` parameter of `Family`, of type `ℕ`. -/
   q : ℕ
+  /-- The angle of `Family`, of type `Angle`. -/
   angle : Angle
+  /-- The stage of `Family`, of type `Stage K q`. -/
   stage : Stage K q
+  /-- The leaf of `Family`, of type `ℕ → Leaf K q`. -/
   leaf : ℕ → Leaf K q
 
 variable {K : Type} [Field K]
@@ -41,6 +46,7 @@ variable {K : Type} [Field K]
 namespace Family
 variable (F : Family K) {A : Type}
 
+/-- The packet of type `Packet K F.q A` used in the width estimate. -/
 def packet (n : A → ℕ) : Packet K F.q A :=
   ⟨F.angle, F.stage, fun a => F.leaf (n a)⟩
 

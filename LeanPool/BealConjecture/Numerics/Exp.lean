@@ -51,6 +51,7 @@ theorem sqs_le {d n : Nat} {x : ℝ} (hd : 0 < d)
     rw [sqs, pow_succ, ← mul_assoc, mul_two, exp_add, ← sq]
     exact (step_le hd).trans (pow_le_pow_left₀ (by positivity) ih _)
 
+/-- The floor scaled for the interval arithmetic checker, given by `a.n.toNat * d / a.den`. -/
 def floorScaled (a : Q) (d : Nat) : Nat := a.n.toNat * d / a.den
 
 theorem floorScaled_le (a : Q) {d : Nat} (hd : 0 < d) :
@@ -63,9 +64,13 @@ theorem floorScaled_le (a : Q) {d : Nat} (hd : 0 < d) :
     rwa [← Int.cast_natCast (R:=ℝ) a.n.toNat, Int.toNat_of_nonneg hn] at h
   · simp [floorScaled, Int.toNat_of_nonpos (not_le.mp hn).le]
 
+/-- The tangent for the interval arithmetic checker, given by `(a.mul (nat (2^k)).inv).add
+  one`. -/
 def tangent (a : Q) (k : Nat) : Q :=
   (a.mul (nat (2^k)).inv).add one
 
+/-- The exp lower for the interval arithmetic checker, given by `let d := prec+1 ⟨sqs d
+  ((a.tangent k).floorScaled d) k, d⟩`. -/
 def expLower (a : Q) (k prec : Nat) : Q :=
   let d := prec+1
   ⟨sqs d ((a.tangent k).floorScaled d) k, d⟩
@@ -84,9 +89,12 @@ end Q
 
 variable {a : I} {x : ℝ}
 
+/-- The exp of type `I` used in the interval arithmetic checker. -/
 def I.exp (a : I) (k p : Nat) : I :=
   ⟨a.l.expLower k p, (a.u.neg.expLower k p).inv⟩
 
+/-- The exp ok for the interval arithmetic checker, given by `Q.zero.lt (a.u.neg.expLower k
+  p)`. -/
 def I.expOK (a : I) (k p : Nat) : Bool :=
   Q.zero.lt (a.u.neg.expLower k p)
 
@@ -99,6 +107,8 @@ theorem P.exp (hx : P x a) (k p : Nat) (h : a.expOK k p = true) :
   rw [Q.val_neg, exp_neg, inv_inv] at hh
   exact (exp_le_exp.mpr hx.2).trans hh
 
+/-- The log ok for the interval arithmetic checker, given by `Q.zero.lt a.l && Q.one.ble
+  ((b.l.neg.expLower k p).mul a.l) && a.u.ble (b.u.expLower k p)`. -/
 def I.logOK (a : I) (k p : Nat) (b : I) : Bool :=
   Q.zero.lt a.l &&
   Q.one.ble ((b.l.neg.expLower k p).mul a.l) &&
@@ -115,6 +125,8 @@ theorem P.log (hx : P x a) (k p : Nat) (b : I) (h : a.logOK k p b = true) :
   rw [Q.val_neg, exp_neg, ← div_eq_inv_mul, one_le_div (exp_pos _)] at hh
   exact hh
 
+/-- The sqrt ok for the interval arithmetic checker, given by `(b.l.pow 2).ble (Q.zero.max a.l)
+  && Q.zero.ble b.u && a.u.ble (b.u.pow 2)`. -/
 def I.sqrtOK (a b : I) : Bool :=
   (b.l.pow 2).ble (Q.zero.max a.l) &&
   Q.zero.ble b.u && a.u.ble (b.u.pow 2)

@@ -48,14 +48,18 @@ end
 
 variable [∀ i, Finite (X i)]
 
+/-- The tap request for the probe model, given by `ofBody (valid_tap s) (fun i => tapCode (f
+  i))`. -/
 abbrev ProbeRequest.tap (s : ι → Plane) (f : ∀ i, X i → Y i) : ProbeRequest L X :=
   ofBody (valid_tap s) (fun i => tapCode (f i))
 
 variable [∀ i, Nonempty (X i)]
 
+/-- The tap seq for the probe model, given by `mk A (ProbeRequest.tap s f)`. -/
 def Read.tapSeq (s : ι → Plane) (f : ∀ i, X i → Y i) : Read L A :=
   mk A (ProbeRequest.tap s f)
 
+/-- The tap request for the probe model, given by `tapSeq (fun _ => a) f`. -/
 def Read.tap (a : Plane) (f : ∀ i, X i → Y i) : Read L A :=
   tapSeq (fun _ => a) f
 
@@ -63,6 +67,7 @@ namespace World
 
 variable {x : W.Val X}
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem sees_tapSeq {f : ∀ i, X i → Y i} :
     W.Sees (Read.tapSeq s f : Read L A) x ↔
       W.Assigns A x ∧ W.AtSeq s (fun i w => f i (x i w)) := by
@@ -73,6 +78,7 @@ theorem sees_tapSeq {f : ∀ i, X i → Y i} :
   exact ⟨fun h => h.of_factors (.of_forall fun _ _ _ => tapCode_eq.mp),
     fun h => h.of_factors (.of_forall fun _ _ _ => tapCode_eq.mpr)⟩
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem sees_tap {f : ∀ i, X i → Y i} :
     W.Sees (Read.tap a f : Read L A) x ↔
       W.Assigns A x ∧ W.At a (fun i w => f i (x i w)) :=
@@ -93,6 +99,7 @@ theorem realizes_tap (a : Plane) (f : ∀ i, X i → Y i) :
     (tap a f : Read L A).Realizes (fun i => Body.tap (L.lab i) a (f i)) :=
   realizes_tapSeq _ _
 
+omit [∀ (i : ι), Nonempty (X i)] in
 @[simp] theorem tap_zero (f : ∀ i, X i → Y i) : (tap 0 f : Read L A) = ⊥ := by
   refine ext fun W x hx => ?_
   simp [World.sees_tap, hx, hx.zero.map f]
@@ -121,12 +128,14 @@ variable {f : ∀ i, Y i → X i}
     (hf : ∀ᶠ i in u, (B i).Local (A i) (f i))
 include hf
 
+omit [∀ (i : ι), Nonempty (X i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_tapSeq (s : ι → Plane) (g : ∀ i, X i → Z i) :
     ((tapSeq s g : Read L A).comap f : Read L B) =
       tapSeq s (fun i y => g i (f i y)) := by
   refine ext fun W x hx => ?_
   simp [World.sees_comap hf, World.sees_tapSeq, hx, hx.map hf]
 
+omit [∀ (i : ι), Nonempty (X i)] [∀ (i : ι), Nonempty (Y i)] in
 theorem comap_tap (a : Plane) (g : ∀ i, X i → Z i) :
     ((tap a g : Read L A).comap f : Read L B) =
       tap a (fun i y => g i (f i y)) :=

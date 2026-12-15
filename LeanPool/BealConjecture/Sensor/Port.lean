@@ -24,13 +24,16 @@ open Profile MeasureTheory
 
 /-- Input levels and slope costs for the signal slots. -/
 structure Port (N : ℕ) where
+  /-- The level of `Port`, of type `Fin N → ℝ`. -/
   level : Fin N → ℝ
+  /-- The slope of `Port`, of type `Fin N → ℝ`. -/
   slope : Fin N → ℝ
 
 namespace Port
 
 variable {N : ℕ} (p : Port N) (c : Curve N)
 
+/-- The line for the sensor construction, given by `p.level j + p.slope j / r`. -/
 def line (j : Fin N) (r : ℝ) : ℝ := p.level j + p.slope j / r
 
 open Classical in
@@ -44,6 +47,7 @@ def channel (lower : Bool) (j : Fin N) (r : ℝ) : ℝ :=
 def depth (lower : Bool) (j : Fin N) : ℝ → ℝ :=
   listen (p.level j) (p.slope j) (p.channel c lower j)
 
+/-- The valid data used to state the sensor construction. -/
 structure Valid : Prop where
   level (j : Fin N) : 0 ≤ p.level j
   slope (j : Fin N) : 0 ≤ p.slope j

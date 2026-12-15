@@ -23,6 +23,7 @@ namespace Fontaine
 open NumberField Module
 open OAI.NumberTheory.Transcendence Arith
 
+/-- The branch for the local jet construction, given by `K →+* ℂ_[p]`. -/
 abbrev Branch (p : Nat.Primes) (K : Type) [Field K] := K →+* ℂ_[p]
 
 variable {p : Nat.Primes} {K : Type} [Field K] [NumberField K]
@@ -34,6 +35,7 @@ lemma branch_norm (σ : Branch p K) (x : 𝓞 K) : ‖σ x‖ ≤ 1 := by
   exact (PPlace.ofHom p σ).val.abv_le_one x
 
 omit [NumberField K] in
+/-- The restriction for the local jet construction, given by `σ.comp (algebraMap (𝓞 K) K)`. -/
 def restriction (σ : Branch p K) : 𝓞 K →+* ℂ_[p] :=
   σ.comp (algebraMap (𝓞 K) K)
 
@@ -46,6 +48,8 @@ lemma branch_card : Fintype.card (Branch p K) = finrank ℤ (𝓞 K) := by
   exact NumberField.Embeddings.card ..
 
 variable (p K) in
+/-- The arith basis for the local jet construction, given by `(Module.finBasis ℤ (𝓞 K)).reindex
+  (Fintype.equivFinOfCardEq (branch_card p K)).symm`. -/
 def arithBasis : Basis (Branch p K) ℤ (𝓞 K) :=
   (Module.finBasis ℤ (𝓞 K)).reindex (Fintype.equivFinOfCardEq (branch_card p K)).symm
 
@@ -88,17 +92,23 @@ section
 omit [NumberField K]
 
 variable (K) in
+/-- The r for the local jet construction, given by `F.A ⊗[ℤ] 𝓞 K`. -/
 abbrev R := F.A ⊗[ℤ] 𝓞 K
 
 variable (K) in
+/-- The incl for the local jet construction, given by `algebraMap F.A (F.R K)`. -/
 def incl := algebraMap F.A (F.R K)
 
 variable (K) in
+/-- The const for the local jet construction, given by
+  `Algebra.TensorProduct.includeRight.toRingHom`. -/
 def const : 𝓞 K →+* F.R K :=
   Algebra.TensorProduct.includeRight.toRingHom
 
 variable {S : Type} [CommRing S]
 
+/-- The pair for the local jet construction, given by `(Algebra.TensorProduct.lift
+  f.toIntAlgHom g.toIntAlgHom (fun _ _ => Commute.all ..)).toRingHom`. -/
 def pair (f : F.A →+* S) (g : 𝓞 K →+* S) : F.R K →+* S :=
   (Algebra.TensorProduct.lift f.toIntAlgHom g.toIntAlgHom (fun _ _ => Commute.all ..)).toRingHom
 
@@ -117,6 +127,7 @@ lemma pair_ext {f g : F.R K →+* S}
     (hc : ∀ x, f (F.const K x) = g (F.const K x)) : f = g :=
   Algebra.TensorProduct.ringHom_ext (RingHom.ext hi) (RingHom.ext hc)
 
+/-- The ev for the local jet construction, given by `F.pair (F.atShift s) (restriction σ)`. -/
 def ev (s : ℕ) (σ : Branch p K) : F.R K →+* ℂ_[p] :=
   F.pair (F.atShift s) (restriction σ)
 
@@ -145,6 +156,7 @@ lemma norm_ev_le_of_dvd (s) (σ : Branch p K) {x y} (h : x ∣ y) :
   exact mul_le_of_le_one_right (norm_nonneg _) (F.norm_ev_le ..)
 
 variable (K) in
+/-- The basis for the local jet construction, given by `(arithBasis p K).baseChange F.A`. -/
 def basis : Basis (Branch p K) F.A (F.R K) :=
   (arithBasis p K).baseChange F.A
 
@@ -153,6 +165,7 @@ lemma basis_apply (τ : Branch p K) :
   Basis.baseChange_apply ..
 
 omit [NumberField K] in
+/-- The point of type `Sol (F.atShift s) (F.R K)` used in the local jet construction. -/
 def point (s) (σ : Branch p K) : Sol (F.atShift s) (F.R K) :=
   ⟨F.ev s σ, F.ev_incl s σ⟩
 
@@ -171,6 +184,7 @@ lemma norm_prod_ev (s) (x : F.R K) :
   rfl
 
 variable (K) in
+/-- The xi for the local jet construction, given by `F.incl K (F.ξ s)`. -/
 def xi (s : ℕ) := F.incl K (F.ξ s)
 
 omit [NumberField K] in

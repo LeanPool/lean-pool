@@ -20,12 +20,18 @@ open scoped BigOperators
 
 @[expose] public section
 
+/-- The input data for the width estimate. -/
 structure Setup (K : Type) [Field K] [NumberField K] (D : ℕ) where
+  /-- The angle of `Setup`, of type `Angle`. -/
   angle : Angle
+  /-- The `q` parameter of `Setup`, of type `ℕ`. -/
   q : ℕ
   pos : 0 < q
+  /-- The aux of `Setup`, of type `FinPlace K`. -/
   aux : FinPlace K
+  /-- The l of `Setup`, of type `Low K D`. -/
   L : Low K D
+  /-- The s of `Setup`, of type `Shape aux D q`. -/
   S : Shape aux D q
 
 variable {K : Type} [Field K] [NumberField K] {D : ℕ}
@@ -36,21 +42,27 @@ variable (P : Setup K D)
 
 instance : NeZero P.q := ⟨P.pos.ne'⟩
 
+/-- The stage of type `Stage K P.q` used in the width estimate. -/
 def stage : Stage K P.q := ⟨P.L.δ, P.S.M⟩
 
+/-- The packet of type `Packet K P.q A` used in the width estimate. -/
 def packet {A : Type} (l : A → Leaf K P.q) : Packet K P.q A :=
   ⟨P.angle, P.stage, l⟩
 
+/-- The mix for the width estimate, given by `D * x j + P.L.signal z j`. -/
 def mix (x : Fin P.q → 𝓞 K) (z : P.L.Digits P.q) (j : Fin P.q) : 𝓞 K :=
   D * x j + P.L.signal z j
 
 open scoped Classical in
+/-- The expand of type `Leaf K P.q` used in the width estimate. -/
 def expand (l : Leaf K P.q) : Leaf K P.q :=
   ⟨l.α × P.L.Digits P.q, fun x => P.mix (l.sig x.1) x.2⟩
 
+/-- The leaf for the width estimate, given by `Nat.rec P.S.leaf (fun _ => P.expand) n`. -/
 def leaf (n : ℕ) : Leaf K P.q :=
   Nat.rec P.S.leaf (fun _ => P.expand) n
 
+/-- The family of type `Family K` used in the width estimate. -/
 def family : Family K := ⟨P.q, P.angle, P.stage, P.leaf⟩
 
 theorem leaf_zero : P.leaf 0 = P.S.leaf := rfl

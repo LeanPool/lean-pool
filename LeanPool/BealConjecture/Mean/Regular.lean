@@ -25,6 +25,7 @@ namespace OAI.NumberTheory.Beal.Mean
 open Filter Topology
 variable {X : Type*} [TopologicalSpace X]
 
+/-- The regularity condition used to compare means on test functions. -/
 @[expose] public def Regular (m : Mean X) :=
   ∀ g : ℝ → X → ℝ, (∀ t, Continuous (g t)) → Antitone g →
     ∀ f : X → ℝ, Bdd f → (∀ x, Tendsto (fun t => g t x) atTop (𝓝 (f x))) →

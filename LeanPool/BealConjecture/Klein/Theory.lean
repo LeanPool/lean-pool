@@ -22,8 +22,10 @@ noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein
 
+/-- The delta for the Klein finite exclusion, given by `Real.sqrt 108`. -/
 def delta : ℝ := Real.sqrt 108
 
+/-- The volume for the Klein finite exclusion, given by `X.det / delta`. -/
 def Mat.vol (X : Mat ℝ) : ℝ := X.det / delta
 
 namespace Phys
@@ -33,9 +35,12 @@ namespace Phys
 section
 variable {R : Type} [Add R] [Sub R] [Mul R] [Pow R ℕ] [NatCast R]
 
+/-- The k for the Klein finite exclusion, given by `v.x^3 * v.y + v.y^3 * v.z + v.z^3 * v.x`. -/
 def K (v : Vec R) :=
   v.x^3 * v.y + v.y^3 * v.z + v.z^3 * v.x
 
+/-- The parameter for the Klein finite exclusion, given by `5*v.x^2*v.y^2*v.z^2 - (v.x^5*v.z +
+  v.y^5*v.x + v.z^5*v.y)`. -/
 def h (v : Vec R) :=
   5*v.x^2*v.y^2*v.z^2 - (v.x^5*v.z + v.y^5*v.x + v.z^5*v.y)
 
@@ -48,33 +53,45 @@ def G (v : Vec R) : Vec R :=
 def C (v : Vec R) : Mat R :=
   .ofSymm (2*v.x*v.y) (v.x^2) (v.z^2) (2*v.y*v.z) (v.y^2) (2*v.z*v.x)
 
+/-- The index type for the Klein finite exclusion, given by `(C v).mulVec v`. -/
 def D (v : Vec R) := (C v).mulVec v
 
+/-- The t for the Klein finite exclusion, given by `(G v).dot ((C v).adj.mulVec (G v))`. -/
 def T (v : Vec R) := (G v).dot ((C v).adj.mulVec (G v))
 
 end
 
+/-- The parameter for the Klein finite exclusion, given by `-(K v) / 3`. -/
 def q (v : Vec ℝ) := -(K v) / 3
 
+/-- The parameter for the Klein finite exclusion, given by `T v / 12`. -/
 def t (v : Vec ℝ) := T v / 12
 
+/-- The index for the Klein finite exclusion, given by `((C v).adj.mulVec (G v)).scale (1/2)`. -/
 def k (v : Vec ℝ) := ((C v).adj.mulVec (G v)).scale (1/2)
 
+/-- The weight parameter for the Klein finite exclusion, given by `((D v).cross (G v)).scale
+  (-delta/36)`. -/
 def w (v : Vec ℝ) := ((D v).cross (G v)).scale (-delta/36)
 
+/-- The l for the Klein finite exclusion, given by `((C (D v)).mulVec (G v)).scale (1/2)`. -/
 def l (v : Vec ℝ) := ((C (D v)).mulVec (G v)).scale (1/2)
 
+/-- The j for the Klein finite exclusion, given by `Mat.vol ⟨v, k v, l v⟩`. -/
 def j (v : Vec ℝ) := Mat.vol ⟨v, k v, l v⟩
 
+/-- The invs of type `InvData ℝ` used in the Klein finite exclusion. -/
 def invs (v : Vec ℝ) : InvData ℝ := ⟨q v, h v, t v, j v⟩
 
 /-- Physical tensor A. -/
 def tensor : Form ℝ :=
   ⟨0,-1/6,0,0,0,0,0,0,0,-1/6,0,-1/6,0,0,0⟩
 
+/-- The main basis of type `Mat ℝ` used in the Klein finite exclusion. -/
 def mainBasis (v : Vec ℝ) (r s : ℝ) : Mat ℝ :=
   ⟨v, k v, (w v).scale r + (l v).scale s⟩
 
+/-- The side basis of type `Mat ℝ` used in the Klein finite exclusion. -/
 def sideBasis (v : Vec ℝ) : Mat ℝ := ⟨v, w v, l v⟩
 
 end Phys
@@ -85,6 +102,7 @@ open Phys
 def Model (X : Mat ℝ) (g : ℝ) (A : Form ℝ) : Prop :=
   (tensor.pull X).scale g = A
 
+/-- The is z condition, expressed by `∃ z : ℤ, x = z`. -/
 def IsZ (x : ℝ) : Prop := ∃ z : ℤ, x = z
 
 /-- Lattice vector. -/
@@ -95,11 +113,13 @@ def InL (L : Mat ℝ) (v : Vec ℝ) : Prop :=
 def InQ (L : Mat ℝ) (v : Vec ℝ) : Prop :=
   ∃ n : ℤ, n ≠ 0 ∧ InL L (v.scale n)
 
+/-- The cols condition, expressed by `p X.a ∧ p X.b ∧ p X.c`. -/
 def Mat.Cols (X : Mat ℝ) (p : Vec ℝ → Prop) : Prop :=
   p X.a ∧ p X.b ∧ p X.c
 
 /-! Physical model theory. -/
 
+/-- The physical theory alternatives for the Klein finite exclusion: `q`. -/
 class PhysicalTheory : Prop where
   syzygy (v : Vec ℝ) :
     (j v)^2 = InvData.rhs (q v) (h v) (t v)
@@ -137,16 +157,19 @@ class PhysicalTheory : Prop where
 
 /-! Lattice and geometry theory. -/
 
+/-- The lifted condition, expressed by `invs v = ⟨0, s.z, s.v, (s.u:ℝ)^2⟩ ∧ v.sq ≤ 78^2`. -/
 def Lifted (s : Solution) (v : Vec ℝ) : Prop :=
   invs v = ⟨0, s.z, s.v, (s.u:ℝ)^2⟩ ∧ v.sq ≤ 78^2
 
 /-- Canonical-lattice test. -/
 def Test (v : Vec ℝ) : Prop := IsZ (K v) ∧ IsZ (h v) ∧ IsZ (T v)
 
+/-- The ready data for the Klein finite exclusion, with `vol`, `test` among its fields. -/
 structure Ready (L : Mat ℝ) : Prop where
   vol : L.vol = 1
   test : ∀ v, InL L v → Test v
 
+/-- The gamma condition, expressed by `InQ L v ∧ Test v`. -/
 def Gamma (L : Mat ℝ) (v : Vec ℝ) : Prop :=
   InQ L v ∧ Test v
 
@@ -156,6 +179,8 @@ def Blocked (X : Mat ℝ) (p : ℕ) : Prop :=
     Test ((X.mulVec ⟨a, b, c⟩).scale (p:ℝ)⁻¹) →
     a = 0 ∧ b = 0 ∧ c = 0
 
+/-- The geometry theory data for the Klein finite exclusion, with `pp`, `ready`, `test` among
+  its fields. -/
 class GeometryTheory : Prop where
   lift (s : Solution) : ∃ v, Lifted s v
   short (L : Mat ℝ) (vol : L.vol = 1) :

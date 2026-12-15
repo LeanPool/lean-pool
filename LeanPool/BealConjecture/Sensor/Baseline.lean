@@ -27,6 +27,7 @@ variable {K : Type} [Field K] {X : Type} {A : Env X} {J D : Type} {N : ℕ}
   (P : Mux K A J D N)
 
 open scoped Classical in
+/-- The curve of type `Curve N where H` used in the sensor construction. -/
 def curve (h T : ℝ) (γ : Fin (N + 1) → ℝ) (i : D) (a : P.Piece i) : Curve N where
   H := height h T
   Q := P.floorScore h T i

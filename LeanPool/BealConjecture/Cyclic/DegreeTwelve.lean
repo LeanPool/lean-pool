@@ -19,6 +19,7 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 open Real
 
+/-- The degree-twelve bounds used in the cyclic signature analysis. -/
 structure DegreeTwelve : Prop where
   bound {T N Q : ℕ} : PrimitiveSum T N Q → Full 3 T → Full 4 N → Full 4 Q →
     60 ≤ logHt T N Q →

@@ -25,9 +25,12 @@ open Cone ProbeCalculus Profile Filter NumberField
 how many shifts by p, and what precision (as a power of p). Divisibility
 of this last integer simplifies an exact nilpotence argument. -/
 structure Budget (p : Nat.Primes) where
+  /-- The energy of `Budget`, of type `ℝ`. -/
   energy : ℝ
   pos : 0 < energy
+  /-- The shifts of `Budget`, of type `ℕ`. -/
   shifts : ℕ
+  /-- The `n` index of `Budget`, of type `ℕ`. -/
   n : ℕ
   big : 4 ≤ n
   enough : ∃ d ≤ n, (p.val : ℝ) ^ shifts * energy ≤ d * Real.log p.val ∧
@@ -42,6 +45,7 @@ def Period (p : Nat.Primes) (D : Band) : Prop := D.hi = p.val * D.lo
 the energy budget. Normalized to zero at nonpositive frequencies. -/
 @[ext]
 structure Strip (b : Budget p) where
+  /-- The value of `Strip`, of type `ℝ → ℝ`. -/
   val : ℝ → ℝ
   win : Window 0 val
   low {r : ℝ} : 0 < r → r * val r ≤ b.energy
@@ -69,6 +73,7 @@ def Gate (a : Angle) (g₁ g₂ g : Strip b) : Prop :=
     r₂ ∈ Set.Icc ((1-a.η)/2*r) ((1+a.η)/2*r) →
     r * g r ≤ r₁ * g₁ r₁ + r₂ * g₂ r₂
 
+/-- The chord condition, expressed by `t ∈ Set.Icc 0 1 ∧ ∀ r, 0 < r → h r = (1-t)*f r + t*g r`. -/
 def Chord (t : ℝ) (f g h : Strip b) : Prop :=
   t ∈ Set.Icc 0 1 ∧ ∀ r, 0 < r → h r = (1-t)*f r + t*g r
 
@@ -79,6 +84,7 @@ variable {ι : Type}
 /-- A map inducing a ring hom on germs. -/
 structure Coeff (u : Ultrafilter ι) (R : Type) (X : ι → Type)
     [CommRing R] [∀ i, CommRing (X i)] where
+  /-- The representative of `Coeff`, of type `R → ∀ i, X i`. -/
   rep : R → ∀ i, X i
   one : ∀ᶠ i in u, rep 1 i = 1
   add (a b) : ∀ᶠ i in u, rep (a+b) i = rep a i + rep b i
@@ -106,10 +112,13 @@ variable {K : Type} [Field K] [NumberField K]
 /-- A frame: finite ring sequence with a literal map (global integers),
 coefficient action (prism), main and ghost profile probes. -/
 structure Frame (L : Series u) (P : Prism p K) (b : Budget p) where
+  /-- The underlying type of `Frame`, of type `ι → Type`. -/
   X : ι → Type
   [ring : ∀ i, CommRing (X i)]
   [finite : ∀ i, Finite (X i)]
+  /-- The literal of `Frame`, of type `ModO K (p.val ^ b.n) →+* X i`. -/
   literal (i) : ModO K (p.val ^ b.n) →+* X i
+  /-- The c of `Frame`, of type `Coeff u P.R X`. -/
   C : Coeff u P.R X
   compatible (a : 𝓞 K) : ∀ᶠ i in u, C.rep (P.of a) i = literal i (modO _ a)
 

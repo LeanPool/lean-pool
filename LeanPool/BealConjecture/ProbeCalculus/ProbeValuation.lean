@@ -68,6 +68,7 @@ theorem port_ask (I : Sector) :
     rfl
 
 open scoped Classical in
+/-- The equivalence used to reindex the translated raw probe. -/
 def trEquiv (i : ι) :
     Y i × X i × (P.Y i × Q.Y i) ≃ (X i × P.Y i) × (Y i × Q.Y i) where
   toFun z := ((z.2.1,z.2.2.1),(z.1 + f i z.2.1,z.2.2.2))
@@ -105,16 +106,19 @@ theorem len_ask_add_tr (h : I ≤ J) :
 end Raw
 
 open scoped Classical in
+/-- The capacity for the probe model, given by `P.len - (Probe.tap a : Probe L I X).len`. -/
 def Probe.cap (P : Probe L I X) (a : Plane) : Asymptotic u :=
   P.len - (Probe.tap a : Probe L I X).len
 
 namespace Probe
 
 open scoped Classical in
+/-- The defect for the probe model, given by `(P ⊔ Q).len - Q.len`. -/
 def defect (P Q : Probe L I X) : Asymptotic u :=
   (P ⊔ Q).len - Q.len
 
 open scoped Classical in
+/-- The close condition, expressed by `P.defect Q ≤ d ∧ Q.defect P ≤ d`. -/
 def Close (P Q : Probe L I X) (d : Asymptotic u) : Prop :=
   P.defect Q ≤ d ∧ Q.defect P ≤ d
 

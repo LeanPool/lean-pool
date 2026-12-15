@@ -20,6 +20,7 @@ open OAI.NumberTheory.Transcendence.Arith Cone ProbeCalculus Profile Filter Meas
 variable {K : Type} [Field K] [NumberField K] {v : FinPlace K} {κ : ℝ}
 variable (Z : ScaledModel v κ)
 
+/-- The window laws data used to state the profile estimates. -/
 class WindowLaws : Prop where
   win_const {I S a} : Z.win I S a (fun _ => a) = Probe.tap (up a)
 

@@ -66,8 +66,10 @@ end
 
 variable {K : ℕ}
 
+/-- The inputs for the determinant degree bound, given by `Bool × Fin K`. -/
 abbrev Inputs (K : ℕ) := Bool × Fin K
 
+/-- The sign for the determinant degree bound, given by `if i.1 then -1 else 1`. -/
 def sign (i : Inputs K) : ℝ := if i.1 then -1 else 1
 
 theorem count_lip {k k' : Inputs K → ℕ} (h : k ≤ k') :
@@ -95,6 +97,8 @@ theorem count_ge (k : Inputs K → ℕ) :
   · rw [min_eq_right h]
     linarith only [le_abs_self (-(b:ℝ)+a), Nat.cast_nonneg (α := ℝ) K]
 
+/-- The bound for the determinant degree bound, given by `e/2 * ((∑ i, x.2 i) - √((∑ i, sign i
+  * x.2 i)^2 + ∑ i, x.2 i * (x.2 i + x.1)) - 2*K*x.1)`. -/
 def bound (e : ℝ) (x : ℝ × (Inputs K → ℝ)) : ℝ :=
   e/2 * ((∑ i, x.2 i) -
     √((∑ i, sign i * x.2 i)^2 + ∑ i, x.2 i * (x.2 i + x.1)) - 2*K*x.1)

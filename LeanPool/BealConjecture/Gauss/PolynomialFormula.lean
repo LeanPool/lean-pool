@@ -19,22 +19,32 @@ open Cone OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.Transcende
   OAI.NumberTheory.Transcendence.Arith Filter Topology
 open scoped BigOperators
 
+/-- The params data for the Gauss price model, with `V`, `t`, `ht` among its fields. -/
 structure Params (K ν : Type) [Field K] [NumberField K] where
+  /-- The v of `Params`, of type `Finset (FinPlace K`. -/
   V : Finset (FinPlace K)
+  /-- The `t` parameter of `Params`, of type `ℝ`. -/
   t : ℝ
   ht : 0 < t
+  /-- The weight parameter of `Params`, of type `ν → ℝ`. -/
   w : ν → ℝ
+  /-- The w₁ of `Params`, of type `(K →+* ℂ) → ν → ℝ`. -/
   w₁ : (K →+* ℂ) → ν → ℝ
+  /-- The w₂ of `Params`, of type `(K →+* ℂ) → ν → ℝ`. -/
   w₂ : (K →+* ℂ) → ν → ℝ
+  /-- The `q` parameter of `Params`, of type `ℝ`. -/
   q : ℝ
   hq : 0 ≤ q
 
 variable {K A ν : Type} [Field K] [NumberField K] [Field A]
   {i : K →+* A}
 
+/-- The radius for the Gauss price model, given by `(d.w₁ σ j - d.w j + d.q * (d.w₂ σ j - d.w
+  j)) / d.t`. -/
 def Params.radius (d : Params K ν) (σ : K →+* ℂ) (j : ν) :=
   (d.w₁ σ j - d.w j + d.q * (d.w₂ σ j - d.w j)) / d.t
 
+/-- The profile for the Gauss price model, given by `PriceAt S.B → (ν → ℝ) → ℝ`. -/
 abbrev Profile (S : System i) (ν : Type) :=
   PriceAt S.B → (ν → ℝ) → ℝ
 
@@ -48,6 +58,8 @@ def PolynomialFormula (S : System i) (d : Params K ν)
 variable {S : System i} {d : Params K ν} {M : (K →+* ℂ) → ℝ}
 variable {f g : Profile S ν} {c b : ℝ}
 
+/-- The bounded for the Gauss price model, given by `∀ v t w, Mean.Bdd (fun s : S.Ω v t => f
+  (S.lab s) w)`. -/
 def Bounded (S : System i) (f : Profile S ν) :=
   ∀ v t w, Mean.Bdd (fun s : S.Ω v t => f (S.lab s) w)
 
@@ -103,10 +115,12 @@ namespace System
 
 variable {X : Type} [Finite X]
 
+/-- The mon prof map given by `fun p w => p.price.real L (S.arena.emb ∘ T) - wt m w`. -/
 def monProf (S : System i) (L : Layout Plane X)
     (T : X → A) (m : ν →₀ ℕ) : Profile S ν :=
   fun p w => p.price.real L (S.arena.emb ∘ T) - wt m w
 
+/-- The poly prof map given by `fun p => poly S.arena p L P`. -/
 def polyProf (S : System i) [Finite ν] (L : Layout Plane X)
     (P : X → MvPolynomial ν A) : Profile S ν :=
   fun p => poly S.arena p L P

@@ -29,12 +29,16 @@ def skip (w : List ℕ) : Step := .place 0 1 w
 /-- Three variables; homogeneous, exponent widths ≤ n. -/
 def ternary (n bits : ℕ) : Plan := ⟨[deg n, deg n, skip [1,1]], 2 ^ bits⟩
 
+/-- The environment for the Klein finite exclusion, given by `xs.getD i 0`. -/
 def env (xs : List ℝ) (i : ℕ) := xs.getD i 0
 
+/-- The vec for the Klein finite exclusion, given by `[v.x, v.y, v.z]`. -/
 def vec (v : Vec ℝ) : List ℝ := [v.x, v.y, v.z]
 
+/-- The matrix for the Klein finite exclusion, given by `vec m.a ++ vec m.b ++ vec m.c`. -/
 def mat (m : Mat ℝ) : List ℝ := vec m.a ++ vec m.b ++ vec m.c
 
+/-- The form of type `List ℝ` used in the Klein finite exclusion. -/
 def form (a : Form ℝ) : List ℝ :=
   [a.xxxx, a.xxxy, a.xxxz, a.xxyy, a.xxyz, a.xxzz, a.xyyy, a.xyyz, a.xyzz, a.xzzz,
     a.yyyy, a.yyyz, a.yyzz, a.yzzz, a.zzzz]

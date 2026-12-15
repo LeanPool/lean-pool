@@ -50,6 +50,8 @@ theorem radical_of_unramified {p : ℕ} (hp : p.Prime)
     rw [this]
     exact w.abv_le_one x
 
+/-- The aux data for the calibration of local costs, with `unram`, `simple`, `large` among its
+  fields. -/
 structure Aux (s : Input K) (v : FinPlace K) (y : Fin 2) : Prop where
   unram : v.abv (discr K) = 1
   simple : s.band.hi ≤ v.resPrime.val * s.band.lo

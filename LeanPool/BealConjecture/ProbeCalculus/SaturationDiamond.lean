@@ -30,6 +30,7 @@ namespace Saturation
 variable {c d e : Chart L}
 
 open scoped Classical in
+/-- The symm of type `Iso d c where e i` used in the probe model. -/
 def Iso.symm (h : Iso c d) : Iso d c where
   e i := (h.e i).symm
   ctx := h.ctx.symm
@@ -47,7 +48,8 @@ def Edge.transport (f : Edge c) (h : Iso c d) : Edge d where
   request := by simpa only [h.map] using f.request
 
 open scoped Classical in
-def Edge.iso_transport (f : Edge c) (h : Iso c d) :
+/-- Transport a saturation edge across a chart isomorphism. -/
+def Edge.isoTransport (f : Edge c) (h : Iso c d) :
     Iso f.target (f.transport h).target where
   e i := (h.e i).prodCongr (Equiv.refl _)
   ctx := h.ctx.att _ _
@@ -65,6 +67,8 @@ def Edge.after (f g : Edge c) (h : f.addr ≠ g.addr) : Edge g.target where
   request := f.request
 
 open scoped Classical in
+/-- The swap for the probe model, given by `swap3 .. ctx := c.ctx.att_swap .. map _ _ := rfl
+  supp := Finset.insert_comm ..`. -/
 def Edge.swap (f g : Edge c) (h : f.addr ≠ g.addr) :
     Iso (g.after f (Ne.symm h)).target (f.after g h).target where
   e _ := swap3 ..
@@ -79,7 +83,7 @@ theorem diamond (hd : c ≤ d) (he : c ≤ e) : ∃ k, d ≤ k ∧ e ≤ k := by
   rintro c d e hd (h | g)
   · exact ⟨d, .refl, .tail (.single (.iso h.symm)) hd⟩
   rcases hd with h | f
-  · exact ⟨_, .single (.edge (g.transport h)), .single (.iso (g.iso_transport h))⟩
+  · exact ⟨_, .single (.edge (g.transport h)), .single (.iso (g.isoTransport h))⟩
   by_cases h : f.addr = g.addr
   · obtain rfl := Edge.addr_injective h
     exact ⟨_, .refl, .refl⟩

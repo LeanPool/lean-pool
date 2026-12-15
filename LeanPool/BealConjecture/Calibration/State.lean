@@ -28,6 +28,7 @@ open Classical in
 /-- A calibration snapshot with past data and a current band. The index
 `A` carries the other tensor factors (outside the current level). -/
 structure State (s : Input K) (q : ℕ) (A : Type) where
+  /-- The p of `State`, of type `Packet K q (A × Letter s.m`. -/
   P : Packet K q (A × Letter s.m)
   /-- Priming basis on the A-index. -/
   B : Matrix A A (𝓞 K)
@@ -59,10 +60,12 @@ open Classical in
 def band : Band := s.band.scale S.κ S.κ_pos
 
 open Classical in
+/-- The old slots for the calibration of local costs, given by `S.old j.1`. -/
 def oldSlots (j : A × Letter s.m) : Multiset (Slot K) :=
   S.old j.1
 
 open Classical in
+/-- The new slots for the calibration of local costs, given by `currentSlots s S.band j.2`. -/
 def newSlots (j : A × Letter s.m) : Multiset (Slot K) :=
   currentSlots s S.band j.2
 
@@ -74,14 +77,17 @@ times #A. Costs for different letters are summed, not averaged. -/
 def denom : ℝ := S.P.angle.ω * q * Fintype.card A
 
 open Classical in
+/-- The old marks for the calibration of local costs, given by `S.P.markers S.oldSlots S.top`. -/
 def oldMarks : Test K S.P.env :=
   S.P.markers S.oldSlots S.top
 
 open Classical in
+/-- The new marks for the calibration of local costs, given by `S.P.markers S.newSlots S.top`. -/
 def newMarks : Test K S.P.env :=
   S.P.markers S.newSlots S.top
 
 open Classical in
+/-- The marks for the calibration of local costs, given by `S.oldMarks + S.newMarks`. -/
 def marks : Test K S.P.env :=
   S.oldMarks + S.newMarks
 

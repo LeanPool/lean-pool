@@ -21,14 +21,17 @@ open scoped Real
 
 namespace OAI.NumberTheory.Beal.PrimeEstimate
 
+/-- The kernel for the prime estimates, given by `D s / s ^ 2`. -/
 def kernel (s : ℂ) : ℂ := D s / s ^ 2
 
+/-- The integrand for the prime estimates, given by `exp ((s-1)*x) * kernel s`. -/
 def integrand (x : ℝ) (s : ℂ) : ℂ := exp ((s-1)*x) * kernel s
 
 lemma error_ii (a b : ℝ) : IntervalIntegrable error volume a b :=
   (Chebyshev.psi_mono.comp Real.exp_monotone).intervalIntegrable.sub
     (Real.continuous_exp.intervalIntegrable _ _)
 
+/-- The smooth for the prime estimates, given by `∫ t in 0..x, error t`. -/
 def smooth (x : ℝ) : ℝ := ∫ t in 0..x, error t
 
 lemma smooth_cont : Continuous smooth :=

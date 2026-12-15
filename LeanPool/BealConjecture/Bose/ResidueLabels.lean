@@ -189,14 +189,19 @@ variable {m : ℕ}
 /-- A test domain for capacity from a finite group. It decomposes as a list
 of labels plus a small-noise coordinate. -/
 structure Extn (R : Type) [AddCommGroup R] (m : ℕ) where
+  /-- The underlying type of `Extn`, of type `Type`. -/
   X : Type
   [group : AddCommGroup X]
   [finite : Finite X]
+  /-- The `f` function of `Extn`, of type `X →+ R`. -/
   f : X →+ R
+  /-- The underlying type of `Extn`, of type `Type`. -/
   Y : Type
   [finiteY : Finite Y]
   [nonemptyY : Nonempty Y]
+  /-- The equivalence of `Extn`, of type `Fin m × Y ≃ X`. -/
   equiv : Fin m × Y ≃ X
+  /-- The noise map of `Extn`, of type `Y → R`. -/
   noise : Y → R
 
 attribute [instance] Extn.group Extn.finite Extn.finiteY Extn.nonemptyY

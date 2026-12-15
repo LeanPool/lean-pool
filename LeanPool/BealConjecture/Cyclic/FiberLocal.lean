@@ -20,18 +20,25 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 open Real Shape
 
+/-- Data for one fiber in the cyclic valuation estimate. -/
 inductive Fiber
   | three | four | six
 deriving DecidableEq
 
 namespace Fiber
 
+/-- The parameter for the cyclic number-field estimates, given by `if F = four then .square
+  else .hex`. -/
 def s (F : Fiber) : Shape := if F = four then .square else .hex
 
+/-- The index for the cyclic number-field estimates, given by `if F = three then 1 else 2`. -/
 def k (F : Fiber) : ℕ := if F = three then 1 else 2
 
+/-- The parameter for the cyclic number-field estimates, given by `(F.k : ℝ) * (F.s.n : ℝ)`. -/
 def d (F : Fiber) : ℝ := (F.k : ℝ) * (F.s.n : ℝ)
 
+/-- The parameter of type `Fiber → ℝ | .three => 15/8 | .four => 21/8 | .six => 31/8` used in
+  the cyclic number-field estimates. -/
 def q : Fiber → ℝ
   | .three => 15/8
   | .four => 21/8
@@ -50,13 +57,19 @@ def loss (F : Fiber) (p : ℕ) : ℝ :=
 /-- Does the second root also see a short flag? -/
 def same (F : Fiber) : Bool := decide (F = three)
 
+/-- The minimum scale for the cyclic number-field estimates, given by `if F = four then 4 else
+  3`. -/
 def minM (F : Fiber) : ℝ := if F = four then 4 else 3
 
+/-- The capacity of type `Fiber → ℝ | .three => 1 | .four => 5/6 | .six => 2/3` used in the
+  cyclic number-field estimates. -/
 def cap : Fiber → ℝ
   | .three => 1
   | .four => 5/6
   | .six => 2/3
 
+/-- The unit gain for the cyclic number-field estimates, given by `score F.q (F.s.weightLog
+  short) 1 ((M-1)/M)`. -/
 def unitGain (F : Fiber) (M : ℝ) (short : Bool) : ℝ :=
   score F.q (F.s.weightLog short) 1 ((M-1)/M)
 

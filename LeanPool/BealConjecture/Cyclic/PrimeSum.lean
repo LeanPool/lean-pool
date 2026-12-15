@@ -19,6 +19,8 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 open Real Function
 
+/-- The has prime sum data for the cyclic number-field estimates, with `fin`, `eq` among its
+  fields. -/
 structure HasPrimeSum (f : Nat.Primes → ℝ) (x : ℝ) : Prop where
   fin : f.HasFiniteSupport
   eq : primeSum f = x

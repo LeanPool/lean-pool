@@ -19,6 +19,7 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 scoped instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
 
+/-- The shape alternatives for the cyclic number-field estimates: `square`, `hex`. -/
 inductive Shape
   | square
   | hex
@@ -26,10 +27,14 @@ inductive Shape
 
 namespace Shape
 
+/-- The index of type `Shape → ℕ | .square => 2 | .hex => 3` used in the cyclic number-field
+  estimates. -/
 def n : Shape → ℕ
   | .square => 2
   | .hex => 3
 
+/-- The parameter of type `Shape → ℕ | .square => 0 | .hex => 1` used in the cyclic
+  number-field estimates. -/
 def e : Shape → ℕ
   | .square => 0
   | .hex => 1
@@ -38,9 +43,12 @@ def e : Shape → ℕ
 def Root (s : Shape) {K : Type*} [Field K] (w : K) : Prop :=
   w^2 + (s.e : K) * w + 1 = 0
 
+/-- The row for the cyclic number-field estimates, given by `![1 - z, w - (-w - s.e)*z]`. -/
 def row (s : Shape) {K : Type*} [Field K] (w z : K) : Fin 2 → K :=
   ![1 - z, w - (-w - s.e)*z]
 
+/-- The delta for the cyclic number-field estimates, given by `Real.log (Real.sqrt (4 - (s.e :
+  ℝ)^2))`. -/
 def delta (s : Shape) : ℝ :=
   Real.log (Real.sqrt (4 - (s.e : ℝ)^2))
 

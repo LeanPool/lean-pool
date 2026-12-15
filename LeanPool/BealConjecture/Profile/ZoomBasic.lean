@@ -45,6 +45,7 @@ lemma view {D : Cut} :
       Probe.pack Z.u (fun i => (Z.lab i).layer D S a (phys Z i f)) := by
   rw [ScaledModel.view, win, ← Probe.pack_focus _ _ _ D.le]
 
+/-- The ν for the profile estimates, given by `(Z.lab i).μShape I S (Z.b i)`. -/
 abbrev ν (i : Z.I) (I : Sector) (S : Shape) : Measure ℝ :=
   (Z.lab i).μShape I S (Z.b i)
 

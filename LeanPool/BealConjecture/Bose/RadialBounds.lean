@@ -25,8 +25,10 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable (L : LocalModel B p)
 variable {X : ι B → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 
+/-- The radial probe for the Bose window estimates, given by `L.ask I 0 (up h) s`. -/
 abbrev radial (I : Sector) (h s : ℝ) := L.ask I 0 (up h) s
 
+/-- The request for the Bose window estimates, given by `(radial L I h s).read f`. -/
 abbrev request (I : Sector) (f : ∀ i, X i → L.R i) (h s : ℝ) : Test L.series I X :=
   (radial L I h s).read f
 

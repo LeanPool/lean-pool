@@ -27,6 +27,8 @@ open Cone
 
 /-- An oracle telling the total price for any test. -/
 structure TestPrice (K : Type) [Field K] where
+  /-- The cost of `TestPrice`, of type `Type} [Finite X] [Nonempty X] {A : Env X} (t : Test K
+    A) : ℝ`. -/
   cost {X : Type} [Finite X] [Nonempty X] {A : Env X} (t : Test K A) : ℝ
 
 namespace TestPrice

@@ -73,6 +73,7 @@ open scoped Classical in
 -/
 structure Plan (I : Band) (δ : ℝ) (G : FinPlace K → Prop)
     {m : ℕ} (D : Fin m → Band) (M : ℝ) where
+  /-- The rescaling of `Plan`, of type `FinPlace K → ℝ`. -/
   scale : FinPlace K → ℝ
   range (v) : scale v ∈ Set.Icc (0 : ℝ) 1
   hits (v i) : v.resPrime ∈ denominators I (D i) → G v ∧ scale v = cooling I δ v.resPrime

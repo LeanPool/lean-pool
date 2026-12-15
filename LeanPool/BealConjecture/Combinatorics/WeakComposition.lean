@@ -45,6 +45,7 @@ private lemma sum_single (j : Fin n) (v : ℕ) :
 instance [NeZero n] : Nonempty (WeakComposition n d) :=
   ⟨⟨Pi.single 0 d, sum_single ..⟩⟩
 
+/-- The more of type `WeakComposition n (d+1)` used in the weak composition construction. -/
 def more (j : Fin n) (k : WeakComposition n d) : WeakComposition n (d+1) :=
   ⟨k.1 + Pi.single j 1, by simp only [Pi.add_apply, sum_add_distrib, k.2, sum_single]⟩
 

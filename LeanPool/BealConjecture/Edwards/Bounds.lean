@@ -37,11 +37,13 @@ For example: Z = -1728 t (d² - td - t²), so one can factor (d-3t)² out of
 namespace OAI.NumberTheory.Beal.Edwards
 noncomputable section
 
+/-- The bilinear pairing for the Edwards signature exclusion, given by `P.u * Q.u + P.v * Q.v`. -/
 def dot (P Q : Point) : ℝ := P.u * Q.u + P.v * Q.v
 
 /-- Squared norm -/
 def N (P : Point) : ℝ := dot P P
 
+/-- The quarter turn of type `Point` used in the Edwards signature exclusion. -/
 def quarterTurn (P : Point) : Point := ⟨-P.v, P.u⟩
 
 lemma N_nonneg (P : Point) : 0 ≤ N P := by
@@ -56,6 +58,8 @@ lemma det_sq_le (P Q : Point) : det P Q ^ 2 ≤ N P * N Q := by
   rw [gram]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
+/-- The angular data for the Edwards signature exclusion, with `z_le`, `y_le`, `lower` among
+  its fields. -/
 structure Angular (P : Point) : Prop where
   z_le : |Z P| ≤ 320 * N P ^ 6
   y_le : |Y P| ≤ 20736 * N P ^ 10
@@ -124,6 +128,7 @@ lemma angular (P : Point) : Angular P := by
       (by positivity) (by positivity)
       (by dsimp only [a,b,t,d,e,f,N,dot,Z,polarCoeff2,quarterTurn]; packed_ring)
 
+/-- The size for the Edwards signature exclusion, given by `max (|Z P| ^ 5) (|Y P| ^ 3)`. -/
 def size (P : Point) : ℝ := max (|Z P| ^ 5) (|Y P| ^ 3)
 
 lemma size_low (P : Point) : 10^12 * N P ^ 30 ≤ size P := by
@@ -179,6 +184,8 @@ lemma N_high {P : Point} (h : size P ≤ 2 ^ 270) : N P ≤ 204 := by
 /- Now the estimates in a (nearly) reduced frame. The small tolerance will
 simplify minimization. -/
 
+/-- The short pair data for the Edwards signature exclusion, with `det_sq`, `low`, `ordered`
+  among its fields. -/
 structure ShortPair (P Q : Point) : Prop where
   det_sq : det P Q ^ 2 = 1
   low : 0.36 ≤ N P

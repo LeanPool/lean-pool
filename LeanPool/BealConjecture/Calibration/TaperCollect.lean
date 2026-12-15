@@ -21,6 +21,7 @@ variable {ι : Type} {u : Ultrafilter ι} {L : Series u}
   {X : ι → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] {A : ∀ i, Env (X i)}
   {J : Type*} {R : J → Read L A} {e : J → ℝ} {T : Read L A}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 private theorem collect' {s : Finset J}
     (h : ∀ j ∈ s, (R j).UB T (Asymptotic.const u (e j))) :
     (s.sup R).UB T (Asymptotic.const u (s.sum e)) := by
@@ -29,14 +30,17 @@ private theorem collect' {s : Finset J}
 
 variable [Fintype J]
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem collect (h : ∀ j, (R j).UB T (Asymptotic.const u (e j))) :
     (Finset.univ.sup R).UB T (Asymptotic.const u (∑ j, e j)) :=
   collect' (fun j _ => h j)
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem collect_const {c : ℝ} (h : ∀ j, (R j).UB T (Asymptotic.const u c)) :
     (Finset.univ.sup R).UB T (Asymptotic.const u (Fintype.card J * c)) := by
   simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using collect h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 /-- Buy all requests, putting one of them last to claim a rebate. -/
 theorem last_rebate {b : ℝ} (j : J)
     (h : ∀ i, (R i).UB T (Asymptotic.const u (e i)))

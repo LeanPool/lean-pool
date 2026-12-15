@@ -34,6 +34,7 @@ variable {v : FinPlace K} {κ : ℝ} {L : ScaledModel v κ} {W : World L.series}
 variable {P : Prism v.resPrime K} {b : Budget v.resPrime}
 variable {T : Frame L.series P b} {x y : W.Val (fun _ => 𝓞 K)}
 
+/-- The taper data for the local jet bounds, with `ready`, `C`, `low` among its fields. -/
 structure Taper (T : Frame L.series P b) (a : Angle) (D : Band) (H : ℝ) (N : ℕ) : Prop where
   ready : Ready T
   C : Chart b κ D H
@@ -47,8 +48,10 @@ variable {a : Angle} {D : Band} {H : ℝ} {N : ℕ}
 variable (S : Taper T a D H N)
 variable (τ : Gal(K/ℚ)) {t u : ℝ}
 
+/-- The fits for the local jet bounds, given by `0 ≤ u ∧ u ≤ t ∧ t ≤ H`. -/
 abbrev Fits (H t u : ℝ) := 0 ≤ u ∧ u ≤ t ∧ t ≤ H
 
+/-- The layer for the local jet bounds, given by `T.jet a.mid (0,emb v τ) j (S.C.rect D t)`. -/
 def layer (j : ℕ) (t : ℝ) :=
   T.jet a.mid (0,emb v τ) j (S.C.rect D t)
 
@@ -104,6 +107,8 @@ theorem two_dvd (v : FinPlace K) (b : Budget v.resPrime) :
     v.resPrime.val ^ 2 ∣ v.resPrime.val ^ b.n :=
   pow_dvd_pow _ (le_trans (by decide) b.big)
 
+/-- The low probe for the local jet bounds, given by `Classical.epsilon fun Q => Q.pull (down
+  (two_dvd v b)) = (S.mixed τ t u).pull T.lit ∧ Q.Ceil t`. -/
 def lowProbe (t u : ℝ) : BProbe L.series a.mid (fun _ => ModO K (v.resPrime.val^2)) :=
   Classical.epsilon fun Q =>
     Q.pull (down (two_dvd v b)) = (S.mixed τ t u).pull T.lit ∧ Q.Ceil t
@@ -116,6 +121,7 @@ theorem low_spec (fit : Fits H t u) :
 
 variable [NeZero N]
 
+/-- The probe for the local jet bounds, given by `(S.lowProbe τ t u).pull (down S.dvd)`. -/
 def probe (t u : ℝ) := (S.lowProbe τ t u).pull (down S.dvd)
 
 theorem ceil_probe (fit : Fits H t u) : (S.probe τ t u).Ceil t :=
@@ -207,6 +213,7 @@ theorem cap_joint (t u : Gal(K/ℚ) → ℝ) (fit : ∀ τ ∈ s, Fits H (t τ) 
   · exact Finset.sup_le fun τ h => (cool_le ..).trans
       ((S.mixed_le τ (fit τ h)).trans (T.jet_le ..))
 
+/-- The packing of type `L.TaperPack a D H N where jet τ t u` used in the local jet bounds. -/
 def pack (S : Taper T a D H N) : L.TaperPack a D H N where
   jet τ t u := (S.probe τ t u).raw
   floor _ _ _ _ _ _ := floor _

@@ -30,6 +30,7 @@ variable {P Q R : Probe L I X}
 namespace Probe
 
 open scoped Classical in
+/-- Focus a probe on the part selected by the prescribed reading. -/
 @[no_expose]
 def focus (P : Probe L J X) (I : Sector) (a : Plane) : Probe L I X :=
   if h : J ≤ I then (surgery P (tap a) h).choose else tap a
@@ -152,6 +153,7 @@ theorem focus_raise (P : Probe L J X) (h : J ≤ I)
 /-! ## Masks -/
 
 open scoped Classical in
+/-- The restriction mask for the probe model, given by `(tap b : Probe L J X).focus I a`. -/
 def mask (J : Sector) (a b : Plane) : Probe L I X :=
   (tap b : Probe L J X).focus I a
 

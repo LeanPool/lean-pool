@@ -38,6 +38,8 @@ abbrev Middle (L : ScaledModel v S.κ) (m : ℕ) [NeZero m] :=
   Probe L.series S.P.angle.mid (fun _ => Coord s.m → ModO K m)
 
 open scoped Classical in
+/-- The peek for the spectral bound, given by `(Q.focus S.P.angle.all 0).read (fun _ x =>
+  residue m (f x))`. -/
 def peek (Q : Middle L m) (f : S.P.Assign → Coord s.m → 𝓞 K) :
     Read L.series (fun _ => S.P.env) :=
   (Q.focus S.P.angle.all 0).read (fun _ x => residue m (f x))
@@ -59,6 +61,8 @@ theorem sees_peek_tap (hx : W.Assigns (fun _ => S.P.env) x)
     (hx.zero.map (fun _ => f))).symm
 
 open scoped Classical in
+/-- The allowance for the spectral bound, given by `∑ _ : Coord s.m, S.P.angle.ω * ((H - d) *
+  (Module.finrank ℚ K * log m))`. -/
 def allowance (S : State s q A) (m : ℕ) (d H : ℝ) :=
   ∑ _ : Coord s.m,
     S.P.angle.ω * ((H - d) * (Module.finrank ℚ K * log m))
@@ -89,6 +93,8 @@ private theorem peek_upgrade (Q : Middle L m)
   exact le_sub_comm.mp (by rwa [sub_sub_sub_cancel_left])
 
 open scoped Classical in
+/-- The doors for the spectral bound, given by `∀ j : A × Fin q, L.FlagOverlap S.κ_pos s
+  S.P.angle.cut (S.d j.1) z.t z.U (z.loss v) m`. -/
 abbrev Doors (z : Scene s) (L : ScaledModel v S.κ) (m : ℕ) [NeZero m] :=
   ∀ j : A × Fin q, L.FlagOverlap S.κ_pos s S.P.angle.cut (S.d j.1) z.t z.U (z.loss v) m
 

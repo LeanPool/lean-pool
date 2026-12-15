@@ -24,8 +24,10 @@ noncomputable section
 
 namespace OAI.NumberTheory.Beal.Mordell.Check
 
+/-- The hold for the Mordell finite exclusion, given by `x`. -/
 def hold {α : Type} (x : α) := x
 
+/-- The cut of type `α` used in the Mordell finite exclusion. -/
 def cut {α : Type} (test : Form → α) (f : Form) : α :=
   hold (fun a b c₁ c₂ d₁ d₂ => test ⟨a, b, ⟨c₁, c₂⟩, ⟨d₁, d₂⟩⟩)
     f.a f.b f.c.plus f.c.minus f.d.plus f.d.minus
@@ -78,6 +80,7 @@ theorem quick_eq (r : Recursor) : quick (@r) = checker (folds := ⟨@r⟩) := by
   rw [quick, searchReduced_eq, formReduced_eq, sieveReduced_eq, solveReduced_eq, angleReduced_eq]
   rfl
 
+/-- The staged Mordell checker specialized to the standard natural-number recursor. -/
 def fast := quick (@Nat.rec)
 
 theorem fast_eq : fast = checker := quick_eq _

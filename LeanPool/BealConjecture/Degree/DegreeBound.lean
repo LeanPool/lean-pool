@@ -48,6 +48,7 @@ def oneCost (S : Sector) (d : Plane) (h : J → Plane) (s : J → ℝ) : Asympto
     let line j := Leg.power l.lab ((l.lab.scl (s j / b z.1)) • l.lift z.2)
     (Body.tap l.lab d id + ∑ j, (line j).atSite (h j)).cost (Env.atom S _)
 
+/-- The exposed predicate in the determinant degree bound. -/
 def Exposed [DecidableEq J] (S : Sector) (d : Plane) (h : J → Plane)
     (s a : J → ℝ) : Prop :=
   ∀ j : J, ∃ f, HasDerivAt f (-a j) 0 ∧ ∀ᶠ t in 𝓝 (0 : ℝ),
@@ -60,6 +61,7 @@ abbrev Legs (J I : Type) (L : Ω → LocalModel B p) :=
 
 variable [Fintype I]
 
+/-- The multi cost of type `Asymptotic (flat B u)` used in the determinant degree bound. -/
 def multiCost (S : I → Sector) (d : Plane) (h : J → Plane) (M : Legs J I L) :
     Asymptotic (flat B u) := Asymptotic.mk _ fun z =>
   (Body.tap (L z.1).lab d id + ∑ j, (M z j).atSite (h j)).cost
@@ -70,6 +72,7 @@ def valAt (s : I → J → ℝ) (z : Ω × LocalModel.ι B) (j : J) (i : I) :
     (I → (L z.1).R z.2) → B :=
   fun x => (L z.1).lab.scl (s i j / b z.1) * (L z.1).lift z.2 (x i)
 
+/-- The plain map given by `fun z j => ∑ i, Leg.power (L z.1).lab (valAt L b s z j i)`. -/
 def plain (s : I → J → ℝ) : Legs J I L :=
   fun z j => ∑ i, Leg.power (L z.1).lab (valAt L b s z j i)
 

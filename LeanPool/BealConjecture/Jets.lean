@@ -21,6 +21,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 /-- An approximate derivation. -/
 structure Jet where
+  /-- The index type of `Jet`, of type `PadicAlgCl p → ℂ_[p]`. -/
   D : PadicAlgCl p → ℂ_[p]
   add (x y : PadicAlgCl p) : ‖D (x + y) - D x - D y‖ ≤ max ‖x‖ ‖y‖
   mul (x y : PadicAlgCl p) : ‖D (x * y) - x * D y - y * D x‖ ≤ ‖x‖ * ‖y‖

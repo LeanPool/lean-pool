@@ -50,16 +50,22 @@ def root : ℕ → ℕ :=
 
 /-! ## Final tests on recovered forms -/
 
+/-- The evaluation for the Edwards signature exclusion, given by `inline_nat [] Form.eval`. -/
 def eval : Form Diff → Diff → ℕ → Diff × Diff := inline_nat [] Form.eval
 
 lemma eval_eq : eval = Form.eval := by inline_nat_rfl
 
+/-- The slots for the Edwards signature exclusion, given by `[.i0, .i1, .i2, .i3, .i4, .i5,
+  .i6, .i7, .i8, .i9, .i10, .i11, .i12]`. -/
 def slots : List Slot :=
   [.i0, .i1, .i2, .i3, .i4, .i5, .i6, .i7, .i8, .i9, .i10, .i11, .i12]
 
+/-- The content for the Edwards signature exclusion, given by `slots.foldr (fun i => Nat.gcd
+  (v.get i).mag) 0`. -/
 def content (v : Form Diff) : ℕ :=
   slots.foldr (fun i => Nat.gcd (v.get i).mag) 0
 
+/-- The ht for the Edwards signature exclusion, given by `max (zy.1.mag ^ 5) (zy.2.mag ^ 3)`. -/
 def ht (zy : Diff × Diff) : ℕ := max (zy.1.mag ^ 5) (zy.2.mag ^ 3)
 
 /-- Reject a value if it's degenerate, not primitive, or -(z^5+y^3) cannot be a
@@ -72,6 +78,7 @@ def rejectBody (zy : Diff × Diff) : Bool :=
   z.mag.gcd y.mag != 1 || z.mag == 0 || y.mag == 0 || d == 0 ||
     (!(d.ble (r^4)) && !(((r+1)^4 : ℕ).ble d))
 
+/-- The reject for the Edwards signature exclusion, given by `inline_nat [root] rejectBody`. -/
 def reject : Diff × Diff → Bool := inline_nat [root] rejectBody
 lemma reject_eq : reject = rejectBody := by inline_nat_rfl
 
@@ -89,6 +96,7 @@ def finish (v : Form Diff) : Bool :=
 
 /-! ## Reconstructing from chart data -/
 
+/-- The shear for the Edwards signature exclusion, given by `inline_nat [] Form.shear`. -/
 def shear : Form Diff → Diff → Form Diff := inline_nat [] Form.shear
 lemma shear_eq : shear = Form.shear := by inline_nat_rfl
 
@@ -111,12 +119,16 @@ Write b,c for slots 1 and 2. In this case we must have
 Use chart Y to recover the form.
 -/
 
+/-- The frame y body for the Edwards signature exclusion, given by `(chartY (.nat (b^3))
+  (-Diff.nat (b^2)) 0).scale (.nat 2)`. -/
 def frameYBody (b : ℕ) : Form Diff :=
   (chartY (.nat (b^3)) (-Diff.nat (b^2)) 0).scale (.nat 2)
 
+/-- The frame y for the Edwards signature exclusion, given by `inline_nat [] frameYBody`. -/
 def frameY : ℕ → Form Diff := inline_nat [] frameYBody
 lemma frameY_eq : frameY = frameYBody := by inline_nat_rfl
 
+/-- The zero case of type `Bool` used in the Edwards signature exclusion. -/
 def zeroCase (b : ℕ) : Bool :=
   let v := frameY b
   let d := -Diff.nat (2*b^2)
@@ -131,9 +143,11 @@ Z₀⁵ - y'³ = ±x². Since z ≠ 0, we can recover the form from chart Z and
 b (slot 1) alone. Prune b using z*c = y+b² and the bound on |c|.
 -/
 
+/-- The frame z for the Edwards signature exclusion, given by `inline_nat [] chartZ`. -/
 def frameZ : Diff → Diff → Diff → Form Diff := inline_nat [] chartZ
 lemma frameZ_eq : frameZ = chartZ := by inline_nat_rfl
 
+/-- The candidates body of type `Bool` used in the Edwards signature exclusion. -/
 def candidatesBody (x : ℕ) (y z : Diff) : Bool :=
   let v := frameZ (.nat x) y z
   let d := z.mag
@@ -142,10 +156,13 @@ def candidatesBody (x : ℕ) (y z : Diff) : Bool :=
     t % d != 0 || !(t.ble (d * (b+2*d))) ||
       both b (recover v z)
 
+/-- The candidates for the Edwards signature exclusion, given by `inline_nat [frameZ, loop,
+  both, recover] candidatesBody`. -/
 def candidates : ℕ → Diff → Diff → Bool :=
   inline_nat [frameZ, loop, both, recover] candidatesBody
 lemma candidates_eq : candidates = candidatesBody := by inline_nat_rfl
 
+/-- The test of type `Bool` used in the Edwards signature exclusion. -/
 def test (y z : Diff) : Bool :=
   let a := -(z^5 + y^3)
   let d := a.pos
@@ -154,17 +171,25 @@ def test (y z : Diff) : Bool :=
     (x^2 < d && d < (x+1)^2) ||
     (x^2 == d && candidates x y z)
 
+/-- The mods for the Edwards signature exclusion, given by
+  `[32,25,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197]`. -/
 def mods : List ℕ :=
   [32,25,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197]
 
+/-- The restriction mask for the Edwards signature exclusion, given by `Pair.sift (fun q =>
+  Pair.basic 2 3 (max 1 q) 1 90000 180001 (z^5)) mods (Pair.low 180001)`. -/
 def mask (z : ℕ) : ℕ :=
   Pair.sift (fun q => Pair.basic 2 3 (max 1 q) 1 90000 180001 (z^5))
     mods (Pair.low 180001)
 
+/-- The both tests for the Edwards signature exclusion, given by `let y : Diff := ⟨t,90000⟩
+  test y (-Diff.nat z) && test (-y) (.nat z)`. -/
 def bothTests (z t : ℕ) : Bool :=
   let y : Diff := ⟨t,90000⟩
   test y (-Diff.nat z) && test (-y) (.nat z)
 
+/-- The nonzero case for the Edwards signature exclusion, given by `Pair.allBits (bothTests z)
+  18 0 (mask z)`. -/
 def nonzeroCase (z : ℕ) : Bool :=
   Pair.allBits (bothTests z) 18 0 (mask z)
 

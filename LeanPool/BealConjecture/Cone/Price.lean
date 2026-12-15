@@ -30,6 +30,8 @@ def Sector.rearSide (sign s : ℝ) : Finset Plane :=
   { !₂[sign * x, x - 1], !₂[sign * x, -s * x] }
 
 open scoped Classical in
+/-- The rear for the cone model, given by `insert (up (-1)) (Sector.rearSide 1 I.hi ∪
+  Sector.rearSide (-1) (-I.lo))`. -/
 def Sector.rear (I : Sector) : Finset Plane :=
   insert (up (-1)) (Sector.rearSide 1 I.hi ∪ Sector.rearSide (-1) (-I.lo))
 
@@ -59,6 +61,7 @@ def Rows.drift (R : Rows X) (a : Plane) : ℝ :=
   ∑ i, (R.tag i).dot a * Real.log (Nat.card (R.α i))
 
 open scoped Classical in
+/-- The drift for the cone model, given by `A.rows.drift a`. -/
 def Env.drift (A : Env X) (a : Plane) : ℝ := A.rows.drift a
 
 namespace Body

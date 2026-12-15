@@ -25,6 +25,7 @@ variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
 variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
 variable {Γ : Ctx L D} {Δ : Ctx L H}
 
+/-- The grid for the probe model, given by `(x i z.1, y i z.2)`. -/
 abbrev grid (x : ∀ i, D i → X i) (y : ∀ i, H i → Y i) (i) (z : D i × H i) :=
   (x i z.1, y i z.2)
 
@@ -44,10 +45,12 @@ variable {y : ∀ i, H i → Y i}
 
 namespace Read
 
+/-- The left component for the probe model, given by `R.comap fun _ => Prod.fst`. -/
 abbrev left (B : ∀ i, Env (Y i)) (R : Read L A) :
     Read L (fun i => (A i).prod (B i)) :=
   R.comap fun _ => Prod.fst
 
+/-- The right component for the probe model, given by `S.comap fun _ => Prod.snd`. -/
 abbrev right (A : ∀ i, Env (X i)) (S : Read L B) :
     Read L (fun i => (A i).prod (B i)) :=
   S.comap fun _ => Prod.snd
@@ -64,18 +67,30 @@ theorem Ctx.base_prod (L : Series u) (A : ∀ i, Env (X i)) (B : ∀ i, Env (Y i
 namespace Ctx
 open Read
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem eval_left (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
     (S : Read L A) :
     (Γ.prod Δ).eval (S.left B) (grid x y) = Γ.eval S x := by
   rw [left, eval_comap (hx.prod hy)]
   exact inc_prod_left _ _ _ (fun i z => S.rep.f i (x i z))
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem eval_right (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
     (T : Read L B) :
     (Γ.prod Δ).eval (T.right A) (grid x y) = Δ.eval T y := by
   rw [right, eval_comap (hx.prod hy)]
   exact inc_prod_right _ _ _ (fun i z => T.rep.f i (y i z))
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 /-- Telescope with a reading only on the right: can evaluate it in
 isolation on the right, then the main reading on the product context
 with this ticket requested on the right. -/
@@ -90,6 +105,10 @@ theorem eval_sup_right (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
   exact congrArg₂ _ (inc_prod_right _ _ _ r)
     ((Γ.prod_att_right Δ _ r).eval R (grid x (fun i z => y i z.1)))
 
+omit [∀ (i : ι), Finite (X i)]
+  [∀ (i : ι), Nonempty (X i)]
+  [∀ (i : ι), Finite (Y i)]
+  [∀ (i : ι), Nonempty (Y i)] in
 theorem eval_prod (hx : Γ.Assigns A x) (hy : Δ.Assigns B y)
     (S : Read L A) (T : Read L B) :
     (Γ.prod Δ).eval (S.left B ⊔ T.right A) (grid x y) =
@@ -124,6 +143,7 @@ variable {κ : Type} [Fintype κ] {X : κ → ι → Type}
 variable [∀ j i, Finite (X j i)] [∀ j i, Nonempty (X j i)]
 variable {A : ∀ j i, Env (X j i)}
 
+/-- The indexed product of type `ProbeRequest L (fun i => ∀ j, X j i)` used in the probe model. -/
 abbrev ProbeRequest.pi (p : ∀ j, ProbeRequest L (X j)) :
     ProbeRequest L (fun i => ∀ j, X j i) :=
   ⟨_, Raw.pi (fun j => (p j).P), fun i x j => (p j).f i (x j)⟩
@@ -138,6 +158,7 @@ theorem Ctx.base_pi (L : Series u) (A : ∀ j i, Env (X j i)) :
 
 open World
 
+omit [∀ (j : κ) (i : ι), Finite (X j i)] [∀ (j : κ) (i : ι), Nonempty (X j i)] in
 theorem Read.sup_pi (R : ∀ j, Read L (A j)) :
     (Finset.univ.sup (fun j => (R j).comap (fun _ x => x j)) :
       Read L (fun i => Env.pi (fun j => A j i))) =

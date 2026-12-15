@@ -25,30 +25,39 @@ open Cone Body Real
 
 /-- Fixed one-copy scene. The context normally includes the rear. -/
 structure Scene (L : PriceModel) (X I J : Type) where
+  /-- The `c` parameter of `Scene`, of type `Body L X`. -/
   c : Body L X
+  /-- The `h` parameter of `Scene`, of type `J → Plane`. -/
   h : J → Plane
+  /-- The `z` parameter of `Scene`, of type `I → X → L.K`. -/
   z : I → X → L.K
+  /-- The `d` parameter of `Scene`, of type `Plane`. -/
   d : Plane
   int : ∀ i x, L.av (z i x) ≤ 1
 
 variable {L : PriceModel} {X I J : Type} {n : ℕ}
 
+/-- The copies for the determinant degree bound, given by `∑ r, b.comap (fun x => x r)`. -/
 def copies (b : Body L X) (n : ℕ) : Body L (Fin n → X) :=
   ∑ r, b.comap (fun x => x r)
 
+/-- The copies leg for the determinant degree bound, given by `∑ r, M.comap (fun x => x r)`. -/
 def copiesLeg (M : Leg L X) (n : ℕ) : Leg L (Fin n → X) :=
   ∑ r, M.comap (fun x => x r)
 
+/-- The data for the determinant degree bound, given by `(Fin n → X) → I → Fin n → L.K`. -/
 abbrev Data (L : PriceModel) (X I : Type) (n : ℕ) :=
   (Fin n → X) → I → Fin n → L.K
 
 namespace Scene
 variable [Finite X] (C : Scene L X I J)
 
+/-- The base object for the determinant degree bound, given by `C.c + tap L C.d id`. -/
 def base : Body L X := C.c + tap L C.d id
 
 theorem sep_base : C.base.Sep := (sep_tap _).add_left _
 
+/-- The stage of type `Stage L (Fin n → X) J` used in the determinant degree bound. -/
 def stage (n : ℕ) : Stage L (Fin n → X) J :=
   ⟨Fam.tpi (fun r => C.base.out.comap (fun x => x r)), C.h⟩
 
@@ -58,8 +67,10 @@ theorem stage_gen (n : ℕ) : (copies C.base n).Gen (C.stage n).c :=
 theorem copies_sep (n : ℕ) : (copies C.base n).Sep :=
   sep_pi fun _ => C.sep_base
 
+/-- The data map given by `fun x i r => C.z i (x r)`. -/
 def data (n : ℕ) : Data L X I n := fun x i r => C.z i (x r)
 
+/-- The input for the determinant degree bound, given by `L.scl (s i j) • C.z i`. -/
 def input (s : I → J → ℝ) (j : J) (i : I) : X → L.K :=
   L.scl (s i j) • C.z i
 
@@ -70,6 +81,7 @@ theorem input_int {s : I → J → ℝ} (hs : 0 ≤ s) (j i x) : L.av (C.input s
 section
 variable [Fintype J]
 
+/-- The body for the determinant degree bound, given by `C.base + ∑ j, (M j).atSite (C.h j)`. -/
 def body (M : J → Leg L X) : Body L X :=
   C.base + ∑ j, (M j).atSite (C.h j)
 
@@ -86,6 +98,8 @@ end
 
 variable [Fintype I]
 
+/-- The underlying data for the determinant degree bound, given by `∑ i, Leg.power L (C.input s
+  j i)`. -/
 def raw (s : I → J → ℝ) (j : J) : Leg L X :=
   ∑ i, Leg.power L (C.input s j i)
 
@@ -94,13 +108,17 @@ end Scene
 section
 variable [Fintype I]
 
+/-- The entry for the determinant degree bound, given by `∏ r, ∏ i, (L.scl (s i j) * w x i r) ^
+  k r i`. -/
 def entry (s : I → J → ℝ) (j : J) (w : Data L X I n) (k : Fin n → I → ℕ)
     (x : Fin n → X) : L.K :=
   ∏ r, ∏ i, (L.scl (s i j) * w x i r) ^ k r i
 
+/-- The parts for the determinant degree bound, given by `(m i).val r`. -/
 def parts {d : I → ℕ} (m : Keys n d) (r : Fin n) (i : I) : ℕ :=
   (m i).val r
 
+/-- The block map given by `fun j x m => entry s j w (parts m) x`. -/
 def block (s : I → J → ℝ) (d : J → I → ℕ) (w : Data L X I n) :
     Lines L (Fin n → X) (fun j => Keys n (d j)) :=
   fun j x m => entry s j w (parts m) x

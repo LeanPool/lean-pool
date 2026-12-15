@@ -116,6 +116,7 @@ theorem Valid.mix_norm (hs : s.Valid g) (hp : PrimeOK g v)
   rw [exp_add M 1, ← mul_two]
   exact mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (1 : ℝ)]) (exp_pos M).le
 
+/-- The error of type `ℝ` used in the calibration of local costs. -/
 def error (s : SweepData K q A J) (g : Rate) (c e : ℝ) : ℝ :=
   g.r (-9_000_000) * (finrank ℚ K * g.r 600000) +
     (g.r 6000 + g.r (-9_000_000)) * c +

@@ -29,6 +29,8 @@ open Cone OAI.NumberTheory.ExtendedRiemannHypothesis
 variable {A B ν X : Type} [Field A] [Field B]
     (T : Trial A ν X)
 
+/-- The gears for the Gauss price model, given by `Fam.tpi (fun s => .atom (T.site s) (T.coeff
+  s))`. -/
 abbrev gears : Fam (MvPolynomial ν A) X :=
   Fam.tpi (fun s => .atom (T.site s) (T.coeff s))
 
@@ -38,17 +40,20 @@ theorem gears_unit : ∃ k, ∀ x, T.gears.coeff x k = 1 := by
 
 variable [Finite X] (R : Rows X) (r : ℝ)
 
+/-- The listen for the Gauss price model, given by `T.tap ⊔ R.backs r`. -/
 def listen : View Plane X := T.tap ⊔ R.backs r
 
 omit [Finite X] in
 theorem listen_sep : (T.listen R r).Separates := fun _ _ h =>
   T.sep _ _ fun a => (h a).1
 
+/-- The tape for the Gauss price model, given by `(Fam.view _ (T.listen R r)).tmul T.gears`. -/
 def tape : Fam (MvPolynomial ν A) X :=
   (Fam.view _ (T.listen R r)).tmul T.gears
 
 variable {n : ℕ}
 
+/-- The batch tape for the Gauss price model, given by `(T.tape R r).batch s`. -/
 def batchTape (s : Finset (Fin n → X)) :=
   (T.tape R r).batch s
 

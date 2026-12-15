@@ -19,6 +19,7 @@ open Cone OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.Transcende
 
 variable {A B K ν X : Type} [Field A] [Field B] [Field K] [NumberField K]
 
+/-- The signed map given by `fun j => if s j then -z j else z j`. -/
 def signed {R : Type} [Neg R] (s : ν → Bool) (z : ν → R) : ν → R :=
   fun j => if s j then -z j else z j
 
@@ -88,6 +89,7 @@ end
 
 variable [Fintype X] {J : Type} [Fintype J] {i : K →+* A}
 
+/-- The sign condition at the Archimedean places for the polynomial family. -/
 def SignArch (i : K →+* A) (P : X → MvPolynomial ν A)
     (r : (K →+* ℂ) → ν → ℝ) (M : (K →+* ℂ) → ℝ) (sign : J → ν → Bool) :=
   ∀ σ z, (∀ j, ‖z j‖ = Real.exp (r (σ.comp i) j)) →

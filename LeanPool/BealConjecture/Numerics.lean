@@ -206,7 +206,7 @@ Builds proof terms directly, relying on the kernel to check, so non-standard
 instances or non-standard encoding of numerals etc. may cause a kernel type
 error rather than a tactic failure.
 -/
-elab "beal_num" : tactic => liftMetaTactic fun g => g.withContext do
+elab (name := evalBealNum) "beal_num" : tactic => liftMetaTactic fun g => g.withContext do
   let t ← instantiateMVars (← g.getType)
   if t.hasExprMVar then throwError "beal_num: unexpected metavariables"
   let (x,y,strict) ← match_expr t with

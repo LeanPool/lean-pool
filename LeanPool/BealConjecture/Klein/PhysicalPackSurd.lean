@@ -37,14 +37,22 @@ inductive Signed
 
 namespace Signed
 
+/-- The left component for the Klein finite exclusion, given by `Signed.rec .zero id (fun _ =>
+  .zero) (fun a _ => a)`. -/
 def left : Signed → P := Signed.rec .zero id (fun _ => .zero) (fun a _ => a)
 
+/-- The right component for the Klein finite exclusion, given by `Signed.rec .zero (fun _ =>
+  .zero) id (fun _ a => a)`. -/
 def right : Signed → P := Signed.rec .zero (fun _ => .zero) id (fun _ a => a)
 
+/-- The evaluation for the Klein finite exclusion, given by `a.left.eval x - a.right.eval x`. -/
 def eval (x : ℕ → ℝ) (a : Signed) := a.left.eval x - a.right.eval x
 
+/-- The opposite for the Klein finite exclusion, given by `Signed.rec z neg pos (fun a b =>
+  diff b a)`. -/
 def opposite : Signed → Signed := Signed.rec z neg pos (fun a b => diff b a)
 
+/-- The addition of type `Signed → Signed → Signed` used in the Klein finite exclusion. -/
 def add : Signed → Signed → Signed :=
   Signed.rec id
     (fun a => Signed.rec
@@ -63,6 +71,7 @@ def add : Signed → Signed → Signed :=
       (fun d => diff a (b.add d))
       (fun c d => diff (a.add c) (b.add d)))
 
+/-- The multiplication of type `Signed → Signed → Signed` used in the Klein finite exclusion. -/
 def mul : Signed → Signed → Signed :=
   Signed.rec (fun _ => z)
     (fun a => Signed.rec z
@@ -78,6 +87,7 @@ def mul : Signed → Signed → Signed :=
       (fun d => diff (b.mul d) (a.mul d))
       (fun c d => diff ((a.mul c).add (b.mul d)) ((a.mul d).add (b.mul c))))
 
+/-- The num for the Klein finite exclusion, given by `if n = 0 then .z else .pos (.num n)`. -/
 def num (n : ℕ) : Signed := if n = 0 then .z else .pos (.num n)
 
 end Signed
@@ -109,23 +119,32 @@ end Signed
 
 @[expose] public section
 
+/-- The root for the Klein finite exclusion, given by `Real.sqrt 108`. -/
 def root : ℝ := Real.sqrt 108
 
 /-- Normalized expression `(a + b * √108)/(d+1)`. -/
 structure Frac where
+  /-- The `d` parameter of `Frac`, of type `ℕ`. -/
   d : ℕ
+  /-- The `a` parameter of `Frac`, of type `Signed`. -/
   a : Signed
+  /-- The `b` parameter of `Frac`, of type `Signed`. -/
   b : Signed
 
 namespace Frac
 
+/-- The evaluation for the Klein finite exclusion, given by `(u.a.eval x + u.b.eval x * root) /
+  ((u.d+1 : ℕ) : ℝ)`. -/
 def eval (x : ℕ → ℝ) (u : Frac) :=
   (u.a.eval x + u.b.eval x * root) / ((u.d+1 : ℕ) : ℝ)
 
+/-- The num of type `Frac` used in the Klein finite exclusion. -/
 def num (n : ℕ) : Frac := ⟨0, .num n, .z⟩
 
+/-- The negation of type `Frac` used in the Klein finite exclusion. -/
 def neg (u : Frac) : Frac := ⟨u.d, u.a.opposite, u.b.opposite⟩
 
+/-- The addition of type `Frac` used in the Klein finite exclusion. -/
 def add (u v : Frac) : Frac :=
   bif u.d == v.d then ⟨u.d, u.a.add v.a, u.b.add v.b⟩
   else
@@ -134,10 +153,12 @@ def add (u v : Frac) : Frac :=
     let n := Signed.num (d/(v.d+1))
     ⟨d-1, (m.mul u.a).add (n.mul v.a), (m.mul u.b).add (n.mul v.b)⟩
 
+/-- The multiplication of type `Frac` used in the Klein finite exclusion. -/
 def mul (u v : Frac) : Frac :=
   ⟨(u.d+1)*(v.d+1)-1, (u.a.mul v.a).add ((u.b.mul v.b).mul (.num 108)),
     (u.b.mul v.a).add (u.a.mul v.b)⟩
 
+/-- The pow for the Klein finite exclusion, given by `Nat.rec (.num 1) (fun _ v => v.mul u)`. -/
 def pow (u : Frac) : ℕ → Frac :=
   Nat.rec (.num 1) (fun _ v => v.mul u)
 
@@ -203,8 +224,11 @@ inductive E
 
 namespace E
 
+/-- The literal for the Klein finite exclusion, given by `if n = 0 then 0 else if n = 1 then 1
+  else n`. -/
 def lit (n : ℕ) : ℝ := if n = 0 then 0 else if n = 1 then 1 else n
 
+/-- The evaluation of type `E → ℝ` used in the Klein finite exclusion. -/
 def eval (x : ℕ → ℝ) : E → ℝ :=
   E.rec x lit root
     (fun _ a => -a)
@@ -215,6 +239,7 @@ def eval (x : ℕ → ℝ) : E → ℝ :=
     (fun _ d a => a / lit (d+1))
     (fun _ a => a / root)
 
+/-- The frac of type `E → Frac` used in the Klein finite exclusion. -/
 def frac : E → Frac :=
   E.rec
     (fun i => ⟨0, .pos (.var i), .z⟩)
@@ -228,6 +253,7 @@ def frac : E → Frac :=
     (fun _ d a => a.mul ⟨d, .num 1, .z⟩)
     (fun _ a => a.mul ⟨107, .z, .num 1⟩)
 
+/-- The Boolean check of type `Bool` used in the Klein finite exclusion. -/
 def check (plan : Plan) (mode : Option ℕ) (u v : E) : Bool :=
   let f := (u.sub v).frac
   P.check plan mode f.a.left f.a.right &&

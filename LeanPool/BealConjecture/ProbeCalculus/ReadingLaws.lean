@@ -988,6 +988,7 @@ namespace Read
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {R S T R' S' : Read L A} {d e : Asymptotic u}
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem le_iff_ub_zero : R ≤ S ↔ R.UB S 0 :=
   Internal.Read.le_iff_ub_zero
 
@@ -1039,40 +1040,50 @@ theorem bound_finset_sup {κ : Type*} {d : Finset κ} {R S : κ → Read L A} {e
 theorem UB.cost (h : R.UB S d) : R.cost ≤ S.cost + d :=
   Internal.Read.UB.cost h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_zero (h : R ≤ S) : R.UB S 0 :=
   Internal.Read.ub_zero h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_refl (R : Read L A) : R.UB R 0 := ub_zero le_rfl
 
 theorem UB.nonneg (h : R.UB S d) : 0 ≤ d :=
   Internal.Read.UB.nonneg h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.trans (h : R.UB S d) (k : S.UB T e) : R.UB T (d+e) :=
   Internal.Read.UB.trans h k
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.mono (h : R.UB S d) (hr : R' ≤ R) (hs : S ≤ S') :
     R'.UB S' d :=
   Internal.Read.UB.mono h hr hs
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.weaken (h : R.UB S d) (hd : d ≤ e) : R.UB S e :=
   Internal.Read.UB.weaken h hd
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.sup_right (h : R.UB S d) (T : Read L A) :
     (R ⊔ T).UB (S ⊔ T) d :=
   Internal.Read.UB.sup_right h T
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.sup_left (h : R.UB S d) (T : Read L A) :
     (T ⊔ R).UB (T ⊔ S) d :=
   Internal.Read.UB.sup_left h T
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.sup (h : R.UB S d) (k : R'.UB S' e) :
     (R ⊔ R').UB (S ⊔ S') (d+e) :=
   Internal.Read.UB.sup h k
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_of_approx (h : ∀ ε : ℝ, 0 < ε → R.UB S (d + Asymptotic.const u ε)) :
     R.UB S d :=
   Internal.Read.ub_of_approx h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem ub_finset_sup {κ : Type*} {d : Finset κ} {R S : κ → Read L A} {e : κ → Asymptotic u}
     (h : ∀ j ∈ d, (R j).UB (S j) (e j)) :
     (d.sup R).UB (d.sup S) (d.sum e) :=
@@ -1097,6 +1108,7 @@ theorem cost_raise_sub (R S : Read L A) {t : ℝ} (ht : 0 ≤ t) :
     (R.raise t).cost - (S.raise t).cost = R.cost - S.cost := by
   rw [cost_raise R ht, cost_raise S ht, add_sub_add_right_eq_sub]
 
+omit [∀ (i : ι), Nonempty (X i)] in
 @[simp] theorem tap_zero (f : ∀ i, X i → Y i) : (tap 0 f : Read L A) = ⊥ :=
   Internal.Read.tap_zero f
 
@@ -1163,40 +1175,49 @@ variable {f : ∀ i, Y i → X i}
     (hf : ∀ᶠ i in u, (B i).Local (A i) (f i))
 include hf
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_bot : ((⊥ : Read L A).comap f : Read L B) = ⊥ :=
   Internal.Read.comap_bot hf
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_sup (R S : Read L A) :
     ((R ⊔ S).comap f : Read L B) = R.comap f ⊔ S.comap f :=
   Internal.Read.comap_sup hf R S
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_finset_sup {κ : Type*} (d : Finset κ) (R : κ → Read L A) :
     ((d.sup R).comap f : Read L B) = d.sup (fun j => (R j).comap f) :=
   Internal.Read.comap_finset_sup hf d R
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_comap [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)]
     {g : ∀ i, Z i → Y i} (hg : ∀ᶠ i in u, (C i).Local (B i) (g i))
     (R : Read L A) :
     ((R.comap f : Read L B).comap g : Read L C) = R.comap (fun i z => f i (g i z)) :=
   Internal.Read.comap_comap hf hg R
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_mono (h : R ≤ S) : (R.comap f : Read L B) ≤ S.comap f :=
   Internal.Read.comap_mono hf h
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem comap_congr {g : ∀ i, Y i → X i} (h : ∀ᶠ i in u, f i = g i)
     (R : Read L A) :
     (R.comap f : Read L B) = R.comap g :=
   Internal.Read.comap_congr hf h R
 
+omit [∀ (i : ι), Finite (X i)] [∀ (i : ι), Nonempty (X i)] in
 theorem UB.comap (h : R.UB S d) :
     (R.comap f : Read L B).UB (S.comap f) d :=
   Internal.Read.UB.comap hf h
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem comap_tapSeq (s : ι → Plane) (g : ∀ i, X i → Z i) :
     ((tapSeq s g : Read L A).comap f : Read L B) =
       tapSeq s (fun i y => g i (f i y)) :=
   Internal.Read.comap_tapSeq hf s g
 
+omit [∀ (i : ι), Nonempty (X i)] in
 theorem comap_tap (a : Plane) (g : ∀ i, X i → Z i) :
     ((tap a g : Read L A).comap f : Read L B) =
       tap a (fun i y => g i (f i y)) :=
@@ -1219,10 +1240,12 @@ theorem cost_comap {f : ∀ i, Y i ≃ X i}
 
 /-! ## Products, decoupling and fresh variables -/
 
+/-- The left component for the probe model, given by `R.comap fun _ => Prod.fst`. -/
 abbrev left (B : ∀ i, Env (Y i)) (R : Read L A) :
     Read L (fun i => (A i).prod (B i)) :=
   R.comap fun _ => Prod.fst
 
+/-- The right component for the probe model, given by `S.comap fun _ => Prod.snd`. -/
 abbrev right (A : ∀ i, Env (X i)) (S : Read L B) :
     Read L (fun i => (A i).prod (B i)) :=
   S.comap fun _ => Prod.snd

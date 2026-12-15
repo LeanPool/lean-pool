@@ -28,15 +28,19 @@ variable {E : ι → Type} [∀ i, Finite (E i)] [∀ i, Nonempty (E i)]
 /-- A context with assignment sequence `C`. -/
 @[ext] structure Ctx (L : Series u) (C : ι → Type)
     [∀ i, Finite (C i)] [∀ i, Nonempty (C i)] where
+  /-- The `A` parameter of `Ctx`, of type `∀ i, Env (C i`. -/
   A : ∀ i, Env (C i)
+  /-- The `b` parameter of `Ctx`, of type `∀ i, Body (L.lab i) (C i`. -/
   b : ∀ i, Body (L.lab i) (C i)
   sep : ∀ᶠ i in u, (b i).Sep
 
 namespace Ctx
 
+/-- The price for the probe model, given by `Asymptotic.mk u fun i => (Γ.b i).cost (Γ.A i)`. -/
 def price (Γ : Ctx L C) : Asymptotic u :=
   Asymptotic.mk u fun i => (Γ.b i).cost (Γ.A i)
 
+/-- Combine two probe contexts into a context over pairs. -/
 @[simps]
 def prod (Γ : Ctx L C) (Δ : Ctx L D) : Ctx L (fun i => C i × D i) where
   A i := (Γ.A i).prod (Δ.A i)
@@ -44,28 +48,34 @@ def prod (Γ : Ctx L C) (Δ : Ctx L D) : Ctx L (fun i => C i × D i) where
   sep := by
     filter_upwards [Γ.sep, Δ.sep] with i hg hd using hg.prod hd
 
+/-- Extend the context with additional inputs. -/
 @[simps]
 def more (Γ : Ctx L C) (b : ∀ i, Body (L.lab i) (C i)) : Ctx L C where
   A := Γ.A
   b i := Γ.b i + b i
   sep := Γ.sep.mono fun _ h => h.add_right _
 
+/-- Translate the context along the shift in the ambient plane. -/
 @[simps]
 def shift (Γ : Ctx L C) (s : ι → Plane) : Ctx L C where
   A := Γ.A
   b i := (Γ.b i).shift (s i)
   sep := Γ.sep.mono fun _ h => h.shift _
 
+/-- The typed condition, expressed by `∀ᶠ i in u, (Γ.A i).Typed I (x i)`. -/
 def Typed (Γ : Ctx L C) (I : Sector) (x : ∀ i, C i → X i) : Prop :=
   ∀ᶠ i in u, (Γ.A i).Typed I (x i)
 
+/-- The local condition, expressed by `∀ᶠ i in u, (Γ.A i).Local (A i) (x i)`. -/
 def Local (Γ : Ctx L C) (A : ∀ i, Env (X i)) (x : ∀ i, C i → X i) : Prop :=
   ∀ᶠ i in u, (Γ.A i).Local (A i) (x i)
 
+/-- An extension of the worlds and cover data of a probe context. -/
 structure Ext (Γ : Ctx L C) (Δ : Ctx L D) (f : ∀ i, D i → C i) : Prop where
   local' : Δ.Local Γ.A f
   more : ∀ᶠ i in u, ∃ b', Δ.b i = (Γ.b i).comap (f i) + b'
 
+/-- An isomorphism of probe contexts. -/
 structure Iso (Γ : Ctx L C) (Δ : Ctx L D) (e : ∀ i, D i ≃ C i) : Prop where
   env : ∀ᶠ i in u, (Δ.A i).IsIso (Γ.A i) (e i)
   body : ∀ᶠ i in u, Δ.b i = (Γ.b i).comap (e i)
@@ -76,14 +86,17 @@ def Free (Γ : Ctx L C) (b : ∀ i, Body (L.lab i) (C i)) : Prop :=
     ⦃Δ : Ctx L D⦄ ⦃f : ∀ i, D i → C i⦄, Γ.Ext Δ f →
     (Δ.more (fun i => (b i).comap (f i))).price = Δ.price
 
+/-- The at condition, expressed by `Γ.Free (fun i => Body.tap (L.lab i) (s i) (x i))`. -/
 def At (Γ : Ctx L C) (s : ι → Plane) (x : ∀ i, C i → X i) : Prop :=
   Γ.Free (fun i => Body.tap (L.lab i) (s i) (x i))
 
+/-- The assigns condition, expressed by `Γ.Local A x ∧ Γ.At 0 x`. -/
 def Assigns (Γ : Ctx L C) (A : ∀ i, Env (X i)) (x : ∀ i, C i → X i) : Prop :=
   Γ.Local A x ∧ Γ.At 0 x
 
 end Ctx
 
+/-- An additive ambient environment for the raw probe operations. -/
 structure AdditiveEnv {X : Type} [AddCommGroup X] (A : Env X) : Prop where
   add : ∀ ⦃I x x' y y'⦄, A.rel I x x' → A.rel I y y' → A.rel I (x + y) (x' + y')
   neg : ∀ ⦃I x x'⦄, A.rel I x x' → A.rel I (-x) (-x')
@@ -94,11 +107,14 @@ seed space `Y` are both sequences of finite abelian groups. One body on
 generator probes needed. -/
 structure Raw (L : Series u) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)] where
+  /-- The underlying type of `Raw`, of type `ι → Type`. -/
   Y : ι → Type
   [fin : ∀ i, Finite (Y i)]
   [grp : ∀ i, AddCommGroup (Y i)]
+  /-- The `B` parameter of `Raw`, of type `∀ i, Env (Y i`. -/
   B : ∀ i, Env (Y i)
   addB : ∀ i, AdditiveEnv (B i)
+  /-- The `b` parameter of `Raw`, of type `∀ i, Body (L.lab i) (X i × Y i`. -/
   b : ∀ i, Body (L.lab i) (X i × Y i)
   valid : Valid L b
 

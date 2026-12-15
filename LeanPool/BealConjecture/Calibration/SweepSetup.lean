@@ -25,6 +25,8 @@ variable {K : Type} [Field K] [NumberField K] {q : ℕ} {A J : Type}
 namespace SweepData
 variable (s : SweepData K q A J)
 
+/-- The labels for the calibration of local costs, given by `Finset.univ.filter (fun j => a ∈
+  (s.reb j).active)`. -/
 def labels [DecidableEq A] [Fintype J] (a : A) : Finset J :=
   Finset.univ.filter (fun j => a ∈ (s.reb j).active)
 
@@ -42,8 +44,10 @@ def depth (a : A) : ℝ := max s.base (s.h a)
 /-- Clipped depths for each rebate, i.e., through which the slot should count as overlap. -/
 def level (a : A) (j : J) : ℝ := max s.base ((s.reb j).f a)
 
+/-- The volume for the calibration of local costs, given by `∑ σ, s.len σ a`. -/
 def vol (a : A) : ℝ := ∑ σ, s.len σ a
 
+/-- The band for the calibration of local costs, given by `(s.reb j).slot.band`. -/
 def band (j : J) : Band := (s.reb j).slot.band
 
 theorem base_le_depth (a : A) : s.base ≤ s.depth a := le_max_left ..
@@ -52,6 +56,8 @@ theorem base_le_level (a : A) (j : J) : s.base ≤ s.level a j := le_max_left ..
 
 variable [Fintype A]
 
+/-- The leaf cost for the calibration of local costs, given by `2 * s.base * s.P.angle.ω * ∑ a,
+  log (Fintype.card (s.P.leaf a).α)`. -/
 def leafCost : ℝ :=
   2 * s.base * s.P.angle.ω * ∑ a, log (Fintype.card (s.P.leaf a).α)
 
@@ -62,6 +68,8 @@ def entropy (c e : ℝ) : ℝ :=
 
 variable [DecidableEq A] [Fintype J]
 
+/-- The marker cost for the calibration of local costs, given by `2 * q * s.P.angle.ω * ∑ a, ∑
+  j ∈ s.labels a, (s.P.angle.leaf (s.band j)).len * (s.top - s.base)`. -/
 def markerCost : ℝ :=
   2 * q * s.P.angle.ω * ∑ a, ∑ j ∈ s.labels a,
     (s.P.angle.leaf (s.band j)).len * (s.top - s.base)

@@ -26,6 +26,8 @@ namespace Read
 variable [∀ i j, Finite (X i j)] [∀ i j, Nonempty (X i j)]
 variable (R S : ∀ i, Read (L i) (A i))
 
+/-- The packing for the probe model, given by `mk _ (ProbeRequest.pack u (fun i => (R
+  i).rep))`. -/
 @[no_expose] def pack (R : ∀ i, Read (L i) (A i)) :
     Read (Series.pack u L) (fun z => A z.1 z.2) :=
   mk _ (ProbeRequest.pack u (fun i => (R i).rep))
@@ -34,6 +36,7 @@ section
 variable {u R S}
 variable {p q : ∀ i, ProbeRequest (L i) (X i)}
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem ub_mk_pack {d : ι → Asymptotic v}
     (h : ∀ᶠ i in u, (mk (A i) (p i)).UB (mk (A i) (q i)) (d i)) :
     (mk (fun z => A z.1 z.2) (ProbeRequest.pack u p)).UB
@@ -47,26 +50,31 @@ theorem ub_mk_pack {d : ι → Asymptotic v}
   filter_upwards [h, hΔ] with i hi hΔ
   simpa only [Ctx.eval_mk hΔ] using hi hΔ
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem mk_pack_mono (h : ∀ᶠ i in u, mk (A i) (p i) ≤ mk (A i) (q i)) :
     mk (fun z : ι × κ => A z.1 z.2) (ProbeRequest.pack u p) ≤ mk _ (ProbeRequest.pack u q) := by
   rw [le_iff_ub_zero, ← map_zero (Asymptotic.pack u v)]
   exact ub_mk_pack (h.mono fun _ => ub_zero)
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem ub_pack {d : ι → Asymptotic v}
     (h : ∀ᶠ i in u, (R i).UB (S i) (d i)) :
     (pack u R).UB (pack u S) (Asymptotic.pack u v d) := by
   unfold pack
   exact ub_mk_pack (by simpa)
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_mono (h : ∀ᶠ i in u, R i ≤ S i) : pack u R ≤ pack u S := by
   unfold pack
   exact mk_pack_mono (by simpa)
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_congr (h : ∀ᶠ i in u, R i = S i) : pack u R = pack u S :=
   le_antisymm (pack_mono (h.mono fun _ hi => hi.le)) (pack_mono (h.mono fun _ hi => hi.ge))
 
 end
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 /-- Representative rule. -/
 theorem pack_eq_mk {u : Ultrafilter ι} (R : ∀ i, Read (L i) (A i))
     {p : ∀ i, ProbeRequest (L i) (X i)}
@@ -85,16 +93,19 @@ theorem cost_pack : (pack u R).cost = Asymptotic.pack u v (fun i => (R i).cost) 
   rw [hs.charge]
   rfl
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_sup : pack u (fun i => R i ⊔ S i) = pack u R ⊔ pack u S := by
   rw [pack_eq_mk (p := fun i => (R i).rep.join (S i).rep)]
   · rw [pack, pack, ← mk_join]
   · exact .of_forall fun i => by rw [mk_join, mk_rep, mk_rep]
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_bot : pack u (fun i => (⊥ : Read (L i) (A i))) = ⊥ := by
   rw [pack_eq_mk (p := fun i => ProbeRequest.empty (L i) (X i))]
   · exact mk_empty
   · exact .of_forall fun _ => mk_empty.symm
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_finset_sup {μ : Type*} (s : Finset μ) (R : μ → ∀ i, Read (L i) (A i)) :
     pack u (fun i => s.sup (fun k => R k i)) = s.sup (fun k => pack u (R k)) := by
   classical
@@ -102,16 +113,19 @@ theorem pack_finset_sup {μ : Type*} (s : Finset μ) (R : μ → ∀ i, Read (L 
   | empty => simp only [Finset.sup_empty, pack_bot]
   | @insert j s hj ih => simp only [Finset.sup_insert, pack_sup, ih]
 
+omit [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_tapSeq (a : ι → κ → Plane) (f : ∀ i j, X i j → Y i j) :
     pack u (fun i => (tapSeq (a i) (f i) : Read (L i) (A i))) =
       tapSeq (fun z : ι × κ => a z.1 z.2) (fun z : ι × κ => f z.1 z.2) :=
   pack_eq_mk (p := fun i => ProbeRequest.tap (a i) (f i)) _ (.of_forall fun _ => rfl)
 
+omit [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_tap (a : Plane) (f : ∀ i j, X i j → Y i j) :
     pack u (fun i => (tap a (f i) : Read (L i) (A i))) =
       tap a (fun z : ι × κ => f z.1 z.2) :=
   pack_tapSeq ..
 
+omit [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_raise {t : ℝ} (ht : 0 ≤ t) :
     pack u (fun i => (R i).raise t) = (pack u R).raise t := by
   conv_rhs => rw [pack, raise_mk ht]
@@ -121,6 +135,7 @@ theorem pack_raise {t : ℝ} (ht : 0 ≤ t) :
 
 variable {u}
 
+omit [∀ (i : ι) (j : κ), Finite (X i j)] [∀ (i : ι) (j : κ), Nonempty (X i j)] in
 theorem pack_comap [∀ i j, Finite (Y i j)] [∀ i j, Nonempty (Y i j)]
     {f : ∀ i j, Y i j → X i j}
     (hf : ∀ᶠ i in u, ∀ᶠ j in v, (B i j).Local (A i j) (f i j)) :

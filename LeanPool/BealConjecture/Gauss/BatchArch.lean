@@ -36,6 +36,8 @@ private theorem dim_card [Finite X] (T : Trial A ν X) [∀ j, Fintype (T.idx j)
     simpa using Fintype.card_subtype_le (fun x => x ∈ s)
   exact_mod_cast Nat.mul_le_mul_right _ hs
 
+/-- The typical for the Gauss price model, given by `∀ w ∈ s, ∀ f : X → ℝ, (∀ x, 0 ≤ f x) → ∑
+  j, f (w j) ≤ n * (1+ε) * ((∑ x, f x) / Nat.card X)`. -/
 @[expose] def Typical (s : Finset (Fin n → X)) (ε : ℝ) :=
   ∀ w ∈ s, ∀ f : X → ℝ, (∀ x, 0 ≤ f x) →
     ∑ j, f (w j) ≤ n * (1+ε) * ((∑ x, f x) / Nat.card X)

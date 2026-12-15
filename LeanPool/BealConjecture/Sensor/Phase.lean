@@ -36,6 +36,8 @@ theorem av_gauge :
   (L.lab k).lab.av_scl _
 
 open scoped Classical in
+/-- The gap for the sensor construction, given by `P.score S.h T S.δ S.β i t - P.floorScore S.h
+  T i`. -/
 def gap (_R : S.Run T L) (i : D) (t : P.Term i) :=
   P.score S.h T S.δ S.β i t - P.floorScore S.h T i
 

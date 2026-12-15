@@ -36,11 +36,15 @@ def win (i : Letter s.m) (o : Slot K) : Read L.series (fun _ => S.P.env) :=
   (S.P.markerWin (j.1,i) o b j.2).read L (S.P.angle.leaf o.band) l 0
 
 open scoped Classical in
+/-- The live for the spectral bound, given by `Finset.univ.sup fun τ : Gal(K/ℚ) => win L l j b
+  (.inl (.inl (s.slot τ))) ⟨τ, S.band⟩`. -/
 def live : Read L.series (fun _ => S.P.env) :=
   Finset.univ.sup fun τ : Gal(K/ℚ) =>
     win L l j b (.inl (.inl (s.slot τ))) ⟨τ, S.band⟩
 
 open scoped Classical in
+/-- The full for the spectral bound, given by `(Finset.univ.sup fun o : S.old j.1 =>
+  Finset.univ.sup fun i => win L l j b i o) ⊔ live L l j b`. -/
 def full : Read L.series (fun _ => S.P.env) :=
   (Finset.univ.sup fun o : S.old j.1 =>
     Finset.univ.sup fun i => win L l j b i o) ⊔ live L l j b
@@ -68,6 +72,7 @@ def limit (S : State s q A) (l : ℝ) :=
   (s.band.len + 3 * S.P.angle.η) * l
 
 open scoped Classical in
+/-- The plan data used to state the spectral bound. -/
 structure Plan (d : ℝ) (coupon : Slot K → ℝ) : Prop where
   live_cost (j : A × Fin q) (b : Bool) :
     Afford (live L l j b) ⊥ (S.P.angle.ω * (Module.finrank ℚ K * limit S l - d))

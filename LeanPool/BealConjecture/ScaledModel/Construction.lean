@@ -28,6 +28,8 @@ variable (emb : K →+* B)
 open RingOfIntegers
 
 open scoped Classical in
+/-- The make base for the scaled local model, given by `Finset.univ.image fun i => emb (basis K
+  i)`. -/
 @[no_expose] def makeBase : Finset B :=
   Finset.univ.image fun i => emb (basis K i)
 

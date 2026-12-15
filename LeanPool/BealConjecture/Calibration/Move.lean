@@ -21,14 +21,18 @@ namespace OAI.NumberTheory.Beal.Calibration
 
 /-- Positions for graph rows. The two extra rows of L are zero. -/
 abbrev XCoord (m : ℕ) := Fin m ⊕ Fin 2
+/-- The coord for the calibration of local costs, given by `XCoord m ⊕ Fin 2`. -/
 abbrev Coord (m : ℕ) := XCoord m ⊕ Fin 2
+/-- The letter for the calibration of local costs, given by `Coord m ⊕ Coord m`. -/
 abbrev Letter (m : ℕ) := Coord m ⊕ Coord m
 
 variable {K : Type} [Field K] [NumberField K] {m : ℕ}
 
 /-- An action on a single factor. -/
 structure Act (K : Type) [Field K] (m : ℕ) where
+  /-- The matrix of `Act`, of type `Matrix (Letter m) (Letter m) (𝓞 K`. -/
   mat : Matrix (Letter m) (Letter m) (𝓞 K)
+  /-- The `h` parameter of `Act`, of type `Letter m → ℝ`. -/
   h : Letter m → ℝ
 
 namespace Act
@@ -38,8 +42,11 @@ def logScale (w : ℝ) : Letter m → ℝ := Sum.elim (fun _ => 0) (fun _ => w)
 
 /-- Certificate for GS lengths of the rows after column scaling. -/
 structure Vol (a : Act K m) (w : ℝ) where
+  /-- The length of `Vol`, of type `(K →+* ℂ) → Letter m → ℝ`. -/
   len : (K →+* ℂ) → Letter m → ℝ
+  /-- The lower endpoint of `Vol`, of type `(K →+* ℂ) → Matrix (Letter m) (Letter m) ℂ`. -/
   lo : (K →+* ℂ) → Matrix (Letter m) (Letter m) ℂ
+  /-- The rank of `Vol`, of type `Letter m → ℕ`. -/
   rank : Letter m → ℕ
   diag : ∀ σ i, lo σ i i = 1
   tri : ∀ σ i j, lo σ i j ≠ 0 → i = j ∨ rank j < rank i ∧ a.h i ≤ a.h j
@@ -48,13 +55,17 @@ structure Vol (a : Act K m) (w : ℝ) where
       ≤ exp (2 * len σ i)
   total : ∀ σ, ∑ i, len σ i = ∑ j : Letter m, logScale w j
 
+/-- The pred for the calibration of local costs, given by `∑ i, a.h i * ∑ σ, v.len σ i`. -/
 def Vol.pred {a : Act K m} {w : ℝ} (v : a.Vol w) : ℝ :=
   ∑ i, a.h i * ∑ σ, v.len σ i
 
+/-- The idle for the calibration of local costs, given by `1 h _ := 0`. -/
 def idle : Act K m where
   mat := 1
   h _ := 0
 
+/-- The x only for the calibration of local costs, given by `.fromBlocks M 0 0 1 h := Sum.elim
+  h (fun _ => 0)`. -/
 def xOnly (M : Matrix (Coord m) (Coord m) (𝓞 K)) (h : Coord m → ℝ) : Act K m where
   mat := .fromBlocks M 0 0 1
   h := Sum.elim h (fun _ => 0)
@@ -81,9 +92,12 @@ def pureH (U t : ℝ) : Coord s.m → ℝ :=
 def flagH (U t : ℝ) (v : FinPlace K) : Coord s.m → ℝ :=
   Sum.elim (fun _ => U) ![t + (s.flag v).w / 2, t - (s.flag v).w / 2]
 
+/-- The pure for the calibration of local costs, given by `.xOnly (cipher s) (pureH s U t)`. -/
 def Act.pure (U t : ℝ) : Act K s.m :=
   .xOnly (cipher s) (pureH s U t)
 
+/-- The mix for the calibration of local costs, given by `.fromBlocks (cipherFlag s v)
+  (cipherFlag s v) 0 1 h := Sum.elim (flagH s U t v) (fun _ => 0)`. -/
 def Act.mix (U t : ℝ) (v : FinPlace K) : Act K s.m where
   mat := .fromBlocks (cipherFlag s v) (cipherFlag s v) 0 1
   h := Sum.elim (flagH s U t v) (fun _ => 0)

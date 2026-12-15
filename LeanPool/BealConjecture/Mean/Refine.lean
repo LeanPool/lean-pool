@@ -95,12 +95,18 @@ variable {J P : Type} {Y : P → J → Type}
 /-- A refinement of the index filter, sample sequences and means for a family of
 mean spaces at each index. -/
 public structure Refinement (F : Filter J) (m : ∀ p j, Mean (Y p j)) where
+  /-- The i of `Refinement`, of type `Type`. -/
   I : Type
+  /-- The u of `Refinement`, of type `Ultrafilter I`. -/
   U : Ultrafilter I
+  /-- The `index` index of `Refinement`, of type `I → J`. -/
   index : I → J
   tendsto : Tendsto index U F
+  /-- The z of `Refinement`, of type `P → Type`. -/
   Z : P → Type
+  /-- The pr of `Refinement`, of type `∀ {p}, Z p → ∀ i, Y p (index i`. -/
   pr : ∀ {p}, Z p → ∀ i, Y p (index i)
+  /-- The mean of `Refinement`, of type `∀ p, Mean (Z p`. -/
   mean : ∀ p, Mean (Z p)
   calm {p} (z : Z p) (f : ∀ j, Y p j → ℝ)
       (hb : ∀ j, Bdd (f j))

@@ -26,21 +26,28 @@ open OAI.NumberTheory.Beal.Pair
 
 namespace Boxes
 
+/-- The width for the Klein finite exclusion, given by `201`. -/
 def width := 201
+/-- The size for the Klein finite exclusion, given by `width*width`. -/
 def size := width*width
 
+/-- The coord for the Klein finite exclusion, given by `(i : ℤ) - 100`. -/
 def coord (i : ℕ) : ℤ := (i : ℤ) - 100
 
 /-! ### Modular sieve -/
 
+/-- The line slow for the Klein finite exclusion, given by `bits p fun x => A.q
+  ⟨x+offset,y+offset,z⟩ % p == 0`. -/
 def lineSlow (p : ℕ) (A : Form ℕ) (offset y z : ℕ) : ℕ :=
   bits p fun x => A.q ⟨x+offset,y+offset,z⟩ % p == 0
 
+/-- The line for the Klein finite exclusion, given by `inline_nat [] lineSlow`. -/
 def line : ℕ → Form ℕ → ℕ → ℕ → ℕ → ℕ :=
   inline_nat [] lineSlow
 
 theorem line_eq : line = lineSlow := by inline_nat_rfl
 
+/-- The plane of type `ℕ` used in the Klein finite exclusion. -/
 def plane (p : ℕ) (A : Form ℤ) (z : ℤ) : ℕ :=
   memo (fun r =>
     let block := unionBits p fun j =>
@@ -49,6 +56,8 @@ def plane (p : ℕ) (A : Form ℤ) (z : ℤ) : ℕ :=
     tile (width*p) size block)
     (residue p z)
 
+/-- The sieve for the Klein finite exclusion, given by `sift (fun p => plane (max 1 p) A z)
+  [5,7,11,13,17] (low size)`. -/
 def sieve (A : Form ℤ) (z : ℤ) : ℕ :=
   sift (fun p => plane (max 1 p) A z) [5,7,11,13,17] (low size)
 
@@ -58,6 +67,7 @@ def sieve (A : Form ℤ) (z : ℤ) : ℕ :=
 def ifQuot (x d : ℤ) (k : ℤ → Bool) : Bool :=
   (d != 0) && (x == 0 || x % d != 0 || k (x/d))
 
+/-- The reject of type `Bool` used in the Klein finite exclusion. -/
 def reject (b : Box) (P : Vec ℤ) : Bool :=
   (b.d % P.content != 0) ||
   (b.A.q P != 0) ||
@@ -68,14 +78,19 @@ def reject (b : Box) (P : Vec ℤ) : Bool :=
 
 /-! ### Run -/
 
+/-- The check plane for the Klein finite exclusion, given by `allBits (fun i => reject b ⟨coord
+  (i%width), coord (i/width), z⟩) 16 0 (sieve b.A z)`. -/
 def checkPlane (b : Box) (z : ℤ) : Bool :=
   allBits
     (fun i => reject b ⟨coord (i%width), coord (i/width), z⟩)
     16 0 (sieve b.A z)
 
+/-- The Boolean check for the Klein finite exclusion, given by `loop width fun i => checkPlane
+  b (coord i)`. -/
 def check (b : Box) : Bool :=
   loop width fun i => checkPlane b (coord i)
 
+/-- The run condition, expressed by `tasks check boxes`. -/
 def Run : Prop := tasks check boxes
 
 end Boxes

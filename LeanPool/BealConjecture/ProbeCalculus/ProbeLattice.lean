@@ -26,6 +26,7 @@ variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
 open scoped Classical in
+/-- The patch for the probe model, given by `P.tr Q (fun _ => .id _)`. -/
 def Probe.patch (P : Probe L I X) (Q : Probe L J X) : Probe L J X :=
   P.tr Q (fun _ => .id _)
 

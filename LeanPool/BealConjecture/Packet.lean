@@ -49,26 +49,34 @@ variable (K : Type) [Field K] (q : ℕ) (A : Type)
 
 /-- Input signal and alphabet. -/
 structure Leaf where
+  /-- The underlying type of `Leaf`, of type `Type`. -/
   α : Type
   [fin : Fintype α]
   [ne : Nonempty α]
+  /-- The sig of `Leaf`, of type `α → Fin q → 𝓞 K`. -/
   sig : α → Fin q → 𝓞 K
 
 attribute [instance] Leaf.fin Leaf.ne
 
 /-- Preliminary matrix and wrap-around scalar determine the gate. -/
 structure Stage where
+  /-- The δ of `Stage`, of type `𝓞 K`. -/
   δ : 𝓞 K
+  /-- The m of `Stage`, of type `Matrix (Fin q) (Fin q) (𝓞 K`. -/
   M : Matrix (Fin q) (Fin q) (𝓞 K)
 
 /-- Whole array of packets. -/
 structure Packet where
+  /-- The angle of `Packet`, of type `Angle`. -/
   angle : Angle
+  /-- The stage of `Packet`, of type `Stage K q`. -/
   stage : Stage K q
+  /-- The leaf of `Packet`, of type `A → Leaf K q`. -/
   leaf : A → Leaf K q
 
 /-- Slot. Input signal is conjugated by `σ⁻¹` and read across `angle.leaf band`. -/
 @[ext] structure Slot (K : Type) [Field K] [CharZero K] where
+  /-- The σ of `Slot`, of type `K ≃ₐ[ℚ] K`. -/
   σ : K ≃ₐ[ℚ] K
   /-- Target band. -/
   band : Band
@@ -83,6 +91,7 @@ variable [NumberField K] (R : Leaf K q)
 /-- Width (Ω in planning). -/
 def width : ℝ := Real.log (Fintype.card R.α) / (q * (Module.finrank ℚ K : ℝ))
 
+/-- The shaped predicate for the packet construction, stated using `Real.log`. -/
 def Shaped (ε : ℝ) : Prop :=
   Real.log (1 + 𝔼 i, 𝔼 σ : K →+* ℂ, 𝔼 x, ‖σ (R.sig x i)‖ ^ 2) / 2 ≤
     R.width + OAI.NumberTheory.ABC.logRootDiscriminant K / 2 - Real.log (2 * Real.pi
@@ -113,12 +122,14 @@ end Stage
 namespace Packet
 variable (P : Packet K q A)
 
+/-- The assign for the packet construction, given by `∀ a, Bool → (P.leaf a).α`. -/
 abbrev Assign := ∀ a, Bool → (P.leaf a).α
 
 /-- Independent variables. -/
 def env [Finite A] : Env P.Assign :=
   .pi fun a => .pi fun b => .atom (P.angle.side b) (P.leaf a).α
 
+/-- The sig for the packet construction, given by `(P.leaf a).sig (x a b) i`. -/
 def sig (a : A) (b : Bool) (i : Fin q) (x : P.Assign) : 𝓞 K :=
   (P.leaf a).sig (x a b) i
 
@@ -158,6 +169,7 @@ section
 
 variable [NumberField K] [Fintype A]
 
+/-- The marker win of type `Win K P.env` used in the packet construction. -/
 def markerWin (a : A) (s : Slot K) (b : Bool) (i : Fin q) : Win K P.env :=
   Win.marker (P.angle.side b) (fun x => s.σ⁻¹ • P.sig a b i x)
     ((P.typed_sig a b i).post (s.σ⁻¹ • ·))
@@ -170,6 +182,7 @@ def marker (a : A) (s : Slot K) (h : ℝ) : Test K P.env :=
 def markers (s : A → Multiset (Slot K)) (h : ℝ) : Test K P.env :=
   ∑ a, ((s a).map (fun z => P.marker a z h)).sum
 
+/-- The row tap of type `Tap K P.env` used in the packet construction. -/
 def rowTap (u : A → 𝓞 K) (i : Fin q) (m : ℕ) : Tap K P.env :=
   ⟨P.angle.cut, P.row u i, P.typed_row u i, m⟩
 

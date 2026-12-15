@@ -45,9 +45,11 @@ theorem Holds.power (h : Holds b c) (n : ℕ) : Holds (power b n) (power c n) :=
   rw [Holds, ← power_add, h.eq]
 
 open scoped Classical in
+/-- The word for the cone model, given by `f ∘ x`. -/
 abbrev word (f : X → Y) (n : ℕ) (x : Fin n → X) := f ∘ x
 
 open scoped Classical in
+/-- The words for the cone model, given by `Rows.pi (fun _ : Fin n => R)`. -/
 abbrev words (R : Rows X) (n : ℕ) := Rows.pi (fun _ : Fin n => R)
 
 variable [Finite X]
