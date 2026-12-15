@@ -7,183 +7,15 @@ Authors: PDL formalization contributors (see project card)
 
 module
 
-public import LeanPool.PDL.Sequent
-public import LeanPool.PDL.Local.UnfoldBox
-public import LeanPool.PDL.Local.UnfoldDia
-public import Mathlib.Data.Finset.Sort
+public import LeanPool.PDL.Local.RuleFoundations
 
-/-! ## Local rules and local rule applications  -/
+/-! # Local rules and local rule applications -/
 
 @[expose] public section
 
 namespace PDL
 
 open HasLength
-
-/-! ## One-sided local rules -/
-
-/-- Local rules replace a given set of formulas by other sets, one for each branch.
-The set of resulting branches can be empty, representing that the given set is closed.
-In the Haskell prover this is done in "ruleFor" in the Logic.PDL.Prove.Tree module. -/
-inductive OneSidedLocalRule : Finset Formula → Finset (Finset Formula) → Type
-  -- PROP LOGIC
-  -- closing rules:
-  | bot                 : OneSidedLocalRule {⊥}      ∅
-  | not (φ   : Formula) : OneSidedLocalRule {φ, ~φ}  ∅
-  | neg (φ   : Formula) : OneSidedLocalRule {~~φ}    {{φ}}
-  | con (φ ψ : Formula) : OneSidedLocalRule {φ ⋀ ψ}  {{φ,ψ}}
-  | nCo (φ ψ : Formula) : OneSidedLocalRule {~(φ⋀ψ)} {{~φ}, {~ψ}}
-  -- PROGRAMS
-  -- the two general local rules:
-  | box (α φ) : (notAtom : ¬ α.isAtomic) → OneSidedLocalRule { ⌈α⌉φ} (unfoldBox     α φ).pdlToFinFin
-  | dia (α φ) : (notAtom : ¬ α.isAtomic) → OneSidedLocalRule {~⌈α⌉φ} (unfoldDiamond α φ).pdlToFinFin
-  deriving Repr
-
-/-- The precondition of a `OneSidedLocalRule` determines the rule. -/
-theorem OneSidedLocalRule.heq_of_precond_eq : ∀ {X B X' B' : _}
-    (a : OneSidedLocalRule X B) (b : OneSidedLocalRule X' B'), X = X' → HEq a b := by
-  intro X B X' B' a b h
-  cases a <;> cases b <;>
-    first
-      | rfl
-      | exact absurd h (pair_neg_ne_singleton _ _)
-      | exact absurd h.symm (pair_neg_ne_singleton _ _)
-      | (cases pair_neg_inj h; rfl)
-      | (exfalso; simp_all; done)
-      | (rw [Finset.singleton_inj] at h; injections; subst_eqs; rfl)
-
-instance oneSidedLocalRuleSubsingleton (X B) : Subsingleton (OneSidedLocalRule X B) :=
-  ⟨fun a b => eq_of_heq (OneSidedLocalRule.heq_of_precond_eq a b rfl)⟩
-
-instance : DecidableEq (OneSidedLocalRule X B) := fun a b => isTrue (Subsingleton.elim a b)
-
-theorem oneSidedLocalRuleTruth (lr : OneSidedLocalRule X B) :
-      con X.sort ≡ B.pdlDiscon :=
-  by
-  intro W M w
-  cases lr
-  all_goals
-    try
-      simp only [Finset.sort_singleton, con.eq_2, evaluate, Finset.disconEval,
-        Finset.notMem_empty, false_and, exists_const, evaluate_con_sort, Finset.mem_insert,
-        Finset.mem_singleton, forall_eq_or_imp, forall_eq, and_not_self, evaluate.eq_3, not_not,
-        exists_eq_left, evaluate.eq_4, not_and, exists_eq_or_imp, ↓existsAndEq, true_and]
-      try tauto
-      done
-    -- takes care of all propositional rules
-  case box α φ notAtom =>
-    rw [conEval]
-    simp only [Finset.sort_singleton, List.mem_cons, List.not_mem_nil, or_false, forall_eq,
-      evaluate, List.pdlToFinFin]
-    have := localBoxTruth α φ W M w
-    simp only [evaluate, disEval, List.mem_map, exists_exists_and_eq_and, unfoldBox, List.map_map,
-      Finset.disconEval, List.mem_toFinset, Function.comp_apply] at *
-    convert this
-    rw [conEval]
-  case dia α φ notAtom =>
-    rw [conEval, Finset.disconEval]
-    simp only [Finset.sort_singleton, List.mem_cons, List.not_mem_nil, or_false, forall_eq,
-      List.pdlToFinFin, List.mem_toFinset, List.mem_map, exists_exists_and_eq_and]
-    have := localDiamondTruth α φ W M w
-    rw [disEval] at this
-    simp only [List.mem_map, Prod.exists, ↓existsAndEq, and_true] at this
-    unfold unfoldDiamond
-    simp only [List.mem_map, Prod.exists, ↓existsAndEq, and_true]
-    convert this
-    rw [conEval]
-
-/-- All one-sided local rules have a non-empty precondition. -/
-lemma OneSidedLocalRule.precond_ne_nil {precond ress} (orule : OneSidedLocalRule precond ress) :
-    precond ≠ {} := by
-  cases orule <;> simp
-
-/-! ## Loaded Rules -/
-
-/-- Convert list-valued formula components to finsets while preserving optional loadings. -/
-@[simp]
-def _root_.List.pdlToFinFinOpt [DecidableEq α] [DecidableEq β] :
-    List (List α × Option β) → Finset (Finset α × Option β)
-  | LS => (LS.map (fun ⟨L,O⟩ => ⟨L.toFinset, O⟩)).toFinset
-
-/-- The loaded diamond rule, given by `unfoldDiamondLoaded`.
-In MB page 19 these were multiple rules ¬u, ¬; ¬* and ¬?.
-It replaces the loaded formula by up to one loaded formula and a list of normal formulas.
-It's a bit annoying to need the rule twice here due to the definition of LoadFormula
-and the extra definition of `unfoldDiamondLoaded'`. -/
-inductive LoadRule : NegLoadFormula → Finset (Finset Formula × Option NegLoadFormula) → Type
-  | dia  {α χ} : (notAtom : ¬ α.isAtomic)
-                → LoadRule (~'⌊α⌋(χ : LoadFormula)) (unfoldDiamondLoaded  α χ).pdlToFinFinOpt
-  | dia' {α φ} : (notAtom : ¬ α.isAtomic)
-                → LoadRule (~'⌊α⌋(φ : Formula    )) (unfoldDiamondLoaded' α φ).pdlToFinFinOpt
-  deriving DecidableEq, Repr
-
-/-- Unloading a pair and then going to `Finset`s is the same as `pairUnloadSet`. -/
-lemma toFinset_pairUnload (p : List Formula × Option NegLoadFormula) :
-    (pairUnload p).toFinset = pairUnloadSet (p.1.toFinset, p.2) := by
-  rcases p with ⟨L, _ | nlf⟩ <;> simp [pairUnload, pairUnloadSet]
-
-lemma unfoldDiamondLoaded_eqFin α χ :
-    (unfoldDiamond α χ.unload).pdlToFinFin
-    = (Finset.image pairUnloadSet (unfoldDiamondLoaded α χ).pdlToFinFinOpt) := by
-  rw [← unfoldDiamondLoaded_eq α χ]
-  simp only [List.pdlToFinFin, List.pdlToFinFinOpt, List.toFinset_map_eq_image, List.map_map,
-    Finset.image_image]
-  congr 1
-  funext p
-  exact toFinset_pairUnload p
-
-lemma unfoldDiamondLoaded'_eqFin α φ :
-    (unfoldDiamond α φ).pdlToFinFin
-    = (Finset.image pairUnloadSet (unfoldDiamondLoaded' α φ).pdlToFinFinOpt) := by
-  rw [← unfoldDiamondLoaded'_eq α φ]
-  simp only [List.pdlToFinFin, List.pdlToFinFinOpt, List.toFinset_map_eq_image, List.map_map,
-    Finset.image_image]
-  congr 1
-  funext p
-  exact toFinset_pairUnload p
-
-/-- Given a LoadRule application, define the equivalent unloaded rule application.
-This allows re-using `oneSidedLocalRuleTruth` to prove `loadRuleTruth`. -/
-def LoadRule.unload : LoadRule (~'χ) B → OneSidedLocalRule {~χ.unload} (B.image pairUnloadSet)
-| @dia α χ notAtom => unfoldDiamondLoaded_eqFin α χ ▸ OneSidedLocalRule.dia α χ.unload notAtom
-| @dia' α φ notAtom => unfoldDiamondLoaded'_eqFin α φ ▸ OneSidedLocalRule.dia α φ notAtom
-
-/-- The loaded unfold rule is sound and invertible.
-In the notes this is part of localRuleTruth. -/
-theorem loadRuleTruth (lr : LoadRule (~'χ) B) :
-    (~χ.unload) ≡ dis (B.image (con ∘ Finset.sort ∘ pairUnloadSet)).sort :=
-  by
-  intro W M w
-  have := oneSidedLocalRuleTruth (lr.unload) W M w
-  simp only [Finset.sort_singleton, con.eq_2, evaluate, Finset.disconEval, Finset.mem_image,
-    Prod.exists, ↓existsAndEq, and_true] at this
-  simp only [evaluate, disEval]
-  rw [this]
-  clear this
-  simp only [Finset.mem_sort, Finset.mem_image, Function.comp_apply]
-  constructor
-  · rintro ⟨a, b, hab, h⟩
-    exact ⟨_, ⟨(a, b), hab, rfl⟩, (evaluate_con_sort _).2 h⟩
-  · rintro ⟨f, ⟨p, hp, rfl⟩, hf⟩
-    exact ⟨p.1, p.2, hp, (evaluate_con_sort _).1 hf⟩
-  /- Old proof, before the refactoring to `Finset`:
-  simp only [Prod.exists]
-  constructor
-  · rintro ⟨Y, ⟨a, ⟨b, ab_in_B, def_Y⟩⟩, w_Y⟩
-    use con Y
-    simp_all only [conEval, implies_true, and_true]
-    use a, b, ab_in_B
-    rw [← def_Y]
-    simp
-  · rintro ⟨f, ⟨a, b, ab_in_B, def_f⟩, w_f⟩
-    subst def_f
-    simp at w_f
-    rw [conEval] at w_f
-    use pairUnload (a,b)
-    constructor
-    · use a, b
-    · exact w_f
-  -/
 
 /-! ## Local Rules -/
 
@@ -641,24 +473,38 @@ theorem localRuleTruth
       · intro f f_in
         simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff] at f_in
         rcases f_in with ((⟨f_in_L, -⟩ | f_in_Y) | f_in_R) | f_in_O
-        · exact w_LRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
+        · exact w_LRO f (by
+          simp only [Sequent.toFinset, Finset.mem_union]
+          exact Or.inl (Or.inl f_in_L))
         · exact claim f f_in_Y
-        · exact w_LRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
-        · exact w_LRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
+        · exact w_LRO f (by
+          simp only [Sequent.toFinset, Finset.mem_union]
+          exact Or.inl (Or.inr f_in_R))
+        · exact w_LRO f (by
+          simp only [Sequent.toFinset, Finset.mem_union]
+          exact Or.inr f_in_O)
     · rintro ⟨Y, Y_in, w_LYRO⟩
       intro f f_in
       have hcond : ∀ g ∈ Lcond, evaluate M w g := by
         rw [← evaluate_con_sort, osTruth, Finset.disconEval]
         exact ⟨Y, Y_in, fun g hg =>
-          w_LYRO g (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)⟩
+          w_LYRO g (by
+            simp only [Sequent.toFinset, Finset.mem_union]
+            exact Or.inl (Or.inl (Or.inr hg)))⟩
       simp only [Sequent.toFinset, Finset.mem_union] at f_in
       rcases f_in with (f_in_L | f_in_R) | f_in_O
       · rcases em (f ∈ Lcond) with f_in_cond | f_notin_cond
         · exact hcond f f_in_cond
         · exact w_LYRO f
-            (by simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff]; tauto)
-      · exact w_LYRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
-      · exact w_LYRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
+            (by
+              simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff]
+              exact Or.inl (Or.inl (Or.inl ⟨f_in_L, f_notin_cond⟩)))
+      · exact w_LYRO f (by
+        simp only [Sequent.toFinset, Finset.mem_union]
+        exact Or.inl (Or.inr f_in_R))
+      · exact w_LYRO f (by
+        simp only [Sequent.toFinset, Finset.mem_union]
+        exact Or.inr f_in_O)
   case oneSidedR ress orule ress_def =>
     subst ress_def
     -- based on oneSidedL case
@@ -684,24 +530,38 @@ theorem localRuleTruth
       · intro f f_in
         simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff] at f_in
         rcases f_in with (f_in_L | (⟨f_in_R, -⟩ | f_in_Y)) | f_in_O
-        · exact w_LRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
-        · exact w_LRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
+        · exact w_LRO f (by
+          simp only [Sequent.toFinset, Finset.mem_union]
+          exact Or.inl (Or.inl f_in_L))
+        · exact w_LRO f (by
+          simp only [Sequent.toFinset, Finset.mem_union]
+          exact Or.inl (Or.inr f_in_R))
         · exact claim f f_in_Y
-        · exact w_LRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
+        · exact w_LRO f (by
+          simp only [Sequent.toFinset, Finset.mem_union]
+          exact Or.inr f_in_O)
     · rintro ⟨Y, Y_in, w_LYRO⟩
       intro f f_in
       have hcond : ∀ g ∈ Rcond, evaluate M w g := by
         rw [← evaluate_con_sort, osTruth, Finset.disconEval]
         exact ⟨Y, Y_in, fun g hg =>
-          w_LYRO g (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)⟩
+          w_LYRO g (by
+            simp only [Sequent.toFinset, Finset.mem_union]
+            exact Or.inl (Or.inr (Or.inr hg)))⟩
       simp only [Sequent.toFinset, Finset.mem_union] at f_in
       rcases f_in with (f_in_L | f_in_R) | f_in_O
-      · exact w_LYRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
+      · exact w_LYRO f (by
+        simp only [Sequent.toFinset, Finset.mem_union]
+        exact Or.inl (Or.inl f_in_L))
       · rcases em (f ∈ Rcond) with f_in_cond | f_notin_cond
         · exact hcond f f_in_cond
         · exact w_LYRO f
-            (by simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff]; tauto)
-      · exact w_LYRO f (by simp only [Sequent.toFinset, Finset.mem_union]; tauto)
+            (by
+              simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff]
+              exact Or.inl (Or.inr (Or.inl ⟨f_in_R, f_notin_cond⟩)))
+      · exact w_LYRO f (by
+        simp only [Sequent.toFinset, Finset.mem_union]
+        exact Or.inr f_in_O)
   case LRnegL ϕ =>
     obtain ⟨hL, hR, -⟩ := preconditionProof
     subst hC
@@ -776,6 +636,14 @@ theorem localRuleTruth
         · rw [evaluate_con_sort]
           exact hsub
 
+private theorem basic_box_eq_false {α : Program} {φ : Formula} (notAtom : ¬ α.isAtomic) :
+    (⌈α⌉φ).basic = false := by
+  cases α <;> simp [Program.isAtomic] at notAtom ⊢
+
+private theorem basic_diamond_eq_false {α : Program} {φ : Formula} (notAtom : ¬ α.isAtomic) :
+    (~⌈α⌉φ).basic = false := by
+  cases α <;> simp [Program.isAtomic] at notAtom ⊢
+
 /-- If we can apply a local rule to a sequent then it cannot be basic. -/
 lemma nonbasic_of_localRuleApp (lra : LocalRuleApp) : ¬ lra.X.basic := by
   rcases lra with ⟨L, R, O, Lcond, Rcond, Ocond, ress, rule, C, hC, preconditionProof⟩
@@ -816,7 +684,7 @@ lemma nonbasic_of_localRuleApp (lra : LocalRuleApp) : ¬ lra.X.basic := by
         negUnload, Sum.elim_inr, Formula.basic, decide_false, decide_true, ne_eq,
         Bool.not_eq_true]
       refine ⟨⌈α⌉φ, Or.inl (by simp_all), ?_⟩
-      cases α <;> simp_all; simp [Program.isAtomic] at α_nonAtom
+      exact basic_box_eq_false α_nonAtom
     case dia α φ α_nonAtom =>
       left; push Not; simp_all only [Sequent.toFinset, Finset.union_assoc, Finset.mem_union,
         Option.mem_toFinset, Option.mem_def, Option.map_eq_some_iff, Sum.exists, Sum.elim_inl,
@@ -856,7 +724,7 @@ lemma nonbasic_of_localRuleApp (lra : LocalRuleApp) : ¬ lra.X.basic := by
         negUnload, Sum.elim_inr, Formula.basic, decide_false, decide_true, ne_eq,
         Bool.not_eq_true]
       refine ⟨⌈α⌉φ, Or.inr (by simp_all), ?_⟩
-      cases α <;> simp_all; simp [Program.isAtomic] at α_nonAtom
+      exact basic_box_eq_false α_nonAtom
     case dia α φ α_nonAtom =>
       left; push Not; simp_all only [Sequent.toFinset, Finset.union_assoc, Finset.mem_union,
         Option.mem_toFinset, Option.mem_def, Option.map_eq_some_iff, Sum.exists, Sum.elim_inl,
@@ -881,8 +749,12 @@ lemma nonbasic_of_localRuleApp (lra : LocalRuleApp) : ¬ lra.X.basic := by
     push Not
     refine ⟨~χ.unload, by simp [Sequent.toFinset], ?_⟩
     cases lrule
-    case dia α ξ α_nonAtom => cases α <;> simp [Program.isAtomic] at α_nonAtom ⊢
-    case dia' α φ α_nonAtom => cases α <;> simp [Program.isAtomic] at α_nonAtom ⊢
+    case dia α ξ α_nonAtom =>
+      exact fun h => Bool.noConfusion
+        ((basic_diamond_eq_false (φ := ξ.unload) α_nonAtom).symm.trans h)
+    case dia' α φ α_nonAtom =>
+      exact fun h => Bool.noConfusion
+        ((basic_diamond_eq_false (φ := φ) α_nonAtom).symm.trans h)
   case loadedR ress χ lrule ress_def => -- analogous to loadedL
     obtain ⟨-, -, hO⟩ := preconditionProof
     rw [Option.some_subseteq] at hO
@@ -891,8 +763,12 @@ lemma nonbasic_of_localRuleApp (lra : LocalRuleApp) : ¬ lra.X.basic := by
     push Not
     refine ⟨~χ.unload, by simp [Sequent.toFinset], ?_⟩
     cases lrule
-    case dia α ξ α_nonAtom => cases α <;> simp [Program.isAtomic] at α_nonAtom ⊢
-    case dia' α φ α_nonAtom => cases α <;> simp [Program.isAtomic] at α_nonAtom ⊢
+    case dia α ξ α_nonAtom =>
+      exact fun h => Bool.noConfusion
+        ((basic_diamond_eq_false (φ := ξ.unload) α_nonAtom).symm.trans h)
+    case dia' α φ α_nonAtom =>
+      exact fun h => Bool.noConfusion
+        ((basic_diamond_eq_false (φ := φ) α_nonAtom).symm.trans h)
 
 /-- For a given non-basic formula in the left list `L`,
 construct a `LocalRuleApp` using an appropriate `OneSidedLocalRule`. -/
@@ -1021,40 +897,48 @@ lemma basic_iff_noLocalRuleApp {Y : Sequent} :
         -- formula is ~⌈α⌉φ, not basic means α is not atomic
         have hna : ¬ α.isAtomic := by
           cases α <;> simp_all [LoadFormula.unload, Program.isAtomic]
-        exact ⟨{ L, R, O := some (Sum.inl (~'⌊α⌋(AnyFormula.normal φ)))
-                 Ocond := some (Sum.inl (~'⌊α⌋(AnyFormula.normal φ)))
-                 ress := (unfoldDiamondLoaded' α φ).pdlToFinFinOpt.image
-                   (fun (X, o) => (X, {}, o.map Sum.inl))
-                 lr := .loadedL _ (.dia' hna) rfl
-                 preconditionProof := by simp }, rfl⟩
+        let application : LocalRuleApp :=
+          { L, R, O := some (Sum.inl (~'⌊α⌋(AnyFormula.normal φ)))
+            Ocond := some (Sum.inl (~'⌊α⌋(AnyFormula.normal φ)))
+            ress := (unfoldDiamondLoaded' α φ).pdlToFinFinOpt.image
+              (fun (X, o) => (X, {}, o.map Sum.inl))
+            lr := .loadedL _ (.dia' hna) rfl
+            preconditionProof := by simp }
+        exact ⟨application, rfl⟩
       | loaded χ =>
         have hna : ¬ α.isAtomic := by
           cases α <;> simp_all [LoadFormula.unload, Program.isAtomic]
-        exact ⟨{ L, R, O := some (Sum.inl (~'⌊α⌋(AnyFormula.loaded χ)))
-                 Ocond := some (Sum.inl (~'⌊α⌋(AnyFormula.loaded χ)))
-                 ress := (unfoldDiamondLoaded α χ).pdlToFinFinOpt.image
-                   (fun (X, o) => (X, {}, o.map Sum.inl))
-                 lr := .loadedL _ (.dia hna) rfl
-                 preconditionProof := by simp }, rfl⟩
+        let application : LocalRuleApp :=
+          { L, R, O := some (Sum.inl (~'⌊α⌋(AnyFormula.loaded χ)))
+            Ocond := some (Sum.inl (~'⌊α⌋(AnyFormula.loaded χ)))
+            ress := (unfoldDiamondLoaded α χ).pdlToFinFinOpt.image
+              (fun (X, o) => (X, {}, o.map Sum.inl))
+            lr := .loadedL _ (.dia hna) rfl
+            preconditionProof := by simp }
+        exact ⟨application, rfl⟩
     · -- O = some (Sum.inr b), symmetric to inl case
       rcases b with ⟨⟨α, af⟩⟩
       cases af with
       | normal φ =>
         have hna : ¬ α.isAtomic := by cases α <;> simp_all [LoadFormula.unload, Program.isAtomic]
-        exact ⟨{ L, R, O := some (Sum.inr (~'⌊α⌋(AnyFormula.normal φ)))
-                 Ocond := some (Sum.inr (~'⌊α⌋(AnyFormula.normal φ)))
-                 ress := (unfoldDiamondLoaded' α φ).pdlToFinFinOpt.image
-                   (fun (X, o) => ({}, X, o.map Sum.inr))
-                 lr := .loadedR _ (.dia' hna) rfl
-                 preconditionProof := by simp }, rfl⟩
+        let application : LocalRuleApp :=
+          { L, R, O := some (Sum.inr (~'⌊α⌋(AnyFormula.normal φ)))
+            Ocond := some (Sum.inr (~'⌊α⌋(AnyFormula.normal φ)))
+            ress := (unfoldDiamondLoaded' α φ).pdlToFinFinOpt.image
+              (fun (X, o) => ({}, X, o.map Sum.inr))
+            lr := .loadedR _ (.dia' hna) rfl
+            preconditionProof := by simp }
+        exact ⟨application, rfl⟩
       | loaded χ =>
         have hna : ¬ α.isAtomic := by cases α <;> simp_all [LoadFormula.unload, Program.isAtomic]
-        exact ⟨{ L, R, O := some (Sum.inr (~'⌊α⌋(AnyFormula.loaded χ)))
-                 Ocond := some (Sum.inr (~'⌊α⌋(AnyFormula.loaded χ)))
-                 ress := (unfoldDiamondLoaded α χ).pdlToFinFinOpt.image
-                   (fun (X, o) => ({}, X, o.map Sum.inr))
-                 lr := .loadedR _ (.dia hna) rfl
-                 preconditionProof := by simp }, rfl⟩
+        let application : LocalRuleApp :=
+          { L, R, O := some (Sum.inr (~'⌊α⌋(AnyFormula.loaded χ)))
+            Ocond := some (Sum.inr (~'⌊α⌋(AnyFormula.loaded χ)))
+            ress := (unfoldDiamondLoaded α χ).pdlToFinFinOpt.image
+              (fun (X, o) => ({}, X, o.map Sum.inr))
+            lr := .loadedR _ (.dia hna) rfl
+            preconditionProof := by simp }
+        exact ⟨application, rfl⟩
 
 /-! ## Local rule applications preserve atomic formulas -/
 
@@ -1216,6 +1100,39 @@ lemma loaded_unfold'_child_closes_right {α : Program} {φ : Formula}
   rcases hm with ⟨Fδ, Fδ_in, heq⟩
   exact ⟨Fδ, Fδ_in, fun f hf => mem_child_right_of_pairUnload_mem (heq ▸ hf)⟩
 
+private theorem mem_toFinset_of_context_description {f : Formula} {L R : Finset Formula} {O : Olf}
+    (member : f ∈ L ∨ f ∈ R ∨ (∃ a, O = some (Sum.inl a) ∧ ~a.1.unload = f) ∨
+      ∃ b, O = some (Sum.inr b) ∧ ~b.1.unload = f) : f ∈ Sequent.toFinset (L, R, O) := by
+  simpa only [Sequent.toFinset, Finset.union_assoc, Finset.mem_union, Option.mem_toFinset,
+    Option.mem_def, Option.map_eq_some_iff, Sum.exists, Sum.elim_inl, negUnload,
+    Sum.elim_inr] using member
+
+private theorem mem_ordinary_of_ne_loading {f : Formula} {L R : Finset Formula}
+    {loading : NegLoadFormula ⊕ NegLoadFormula}
+    (member : f ∈ Sequent.toFinset (L, R, some loading))
+    (hne : f ≠ Sum.elim negUnload negUnload loading) : f ∈ L ∨ f ∈ R := by
+  simp only [Sequent.toFinset, Finset.mem_union, Option.map_some, Option.toFinset_some,
+    Finset.mem_singleton] at member
+  exact member.resolve_right hne
+
+private theorem mem_toFinset_of_context_left {L R extra : Finset Formula} {O : Olf}
+    {f principal : Formula} (member : f ∈ Sequent.toFinset (L, R, O)) (hne : f ≠ principal) :
+    f ∈ Sequent.toFinset (L \ {principal} ∪ extra, R, O) := by
+  simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff, Finset.mem_singleton] at member ⊢
+  rcases member with (hL | hR) | hO
+  · exact Or.inl (Or.inl (Or.inl ⟨hL, hne⟩))
+  · exact Or.inl (Or.inr hR)
+  · exact Or.inr hO
+
+private theorem mem_toFinset_of_context_right {L R extra : Finset Formula} {O : Olf}
+    {f principal : Formula} (member : f ∈ Sequent.toFinset (L, R, O)) (hne : f ≠ principal) :
+    f ∈ Sequent.toFinset (L, R \ {principal} ∪ extra, O) := by
+  simp only [Sequent.toFinset, Finset.mem_union, Finset.mem_sdiff, Finset.mem_singleton] at member ⊢
+  rcases member with (hL | hR) | hO
+  · exact Or.inl (Or.inl hL)
+  · exact Or.inl (Or.inr (Or.inl ⟨hR, hne⟩))
+  · exact Or.inr hO
+
 /-- Preservation and expansion for a local rule acting on the L component. -/
 private theorem formulaExpansion_oneSidedL
     {Y : Sequent} (L R : Finset Formula) (O : Olf) {Lcond : Finset Formula}
@@ -1244,8 +1161,11 @@ private theorem formulaExpansion_oneSidedL
     by_cases hp : f = ~~φ
     · subst f; right; simp
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      rcases hf with hL | hR | hOl | hOr
+      · exact Or.inr (Or.inl ⟨hL, hp⟩)
+      · exact Or.inr (Or.inr (Or.inl hR))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl hOl)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr hOr)))
   case con φ ψ =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton,
       Finset.union_insert, Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
@@ -1258,8 +1178,11 @@ private theorem formulaExpansion_oneSidedL
     by_cases hp : f = φ⋀ψ
     · subst f; right; simp
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      rcases hf with hL | hR | hOl | hOr
+      · exact Or.inr (Or.inr (Or.inl ⟨hL, hp⟩))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl hR)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hOl))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hOr))))
   case nCo φ ψ =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_insert,
       Finset.image_singleton, Finset.union_singleton, Finset.union_empty,
@@ -1275,8 +1198,12 @@ private theorem formulaExpansion_oneSidedL
       rcases hY with hY | hY <;> subst Y <;>
         simp <;> aesop (rule_sets := [-default])
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      have member := mem_toFinset_of_context_description hf
+      rcases hY with rfl | rfl
+      · simpa only [Sequent.toFinset, Finset.union_assoc, Finset.union_singleton]
+          using mem_toFinset_of_context_left (extra := {~φ}) member hp
+      · simpa only [Sequent.toFinset, Finset.union_assoc, Finset.union_singleton]
+          using mem_toFinset_of_context_left (extra := {~ψ}) member hp
   case box α φ notAtom =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, List.pdlToFinFin, Finset.mem_image,
       List.mem_toFinset, List.mem_map, exists_exists_and_eq_and, Finset.union_empty,
@@ -1300,8 +1227,10 @@ private theorem formulaExpansion_oneSidedL
       intro x hx
       simp [hx]
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, _, rfl⟩ := hY
+      simpa only [Sequent.toFinset, Finset.union_assoc]
+        using mem_toFinset_of_context_left (extra := branch.toFinset) member hp
   case dia α φ notAtom =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, List.pdlToFinFin, Finset.mem_image,
       List.mem_toFinset, List.mem_map, exists_exists_and_eq_and, Finset.union_empty,
@@ -1327,8 +1256,10 @@ private theorem formulaExpansion_oneSidedL
       intro x hx
       simp [hx]
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, _, rfl⟩ := hY
+      simpa only [Sequent.toFinset, Finset.union_assoc]
+        using mem_toFinset_of_context_left (extra := branch.toFinset) member hp
   all_goals simp_all [applyLocalRule]
 
 /-- Preservation and expansion for a local rule acting on the R component. -/
@@ -1359,8 +1290,11 @@ private theorem formulaExpansion_oneSidedR
     by_cases hp : f = ~~φ
     · subst f; right; simp
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      rcases hf with hL | hR | hOl | hOr
+      · exact Or.inl hL
+      · exact Or.inr (Or.inr (Or.inl ⟨hR, hp⟩))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl hOl)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr hOr)))
   case con φ ψ =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton,
       Finset.union_insert, Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
@@ -1373,8 +1307,11 @@ private theorem formulaExpansion_oneSidedR
     by_cases hp : f = φ⋀ψ
     · subst f; right; simp
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      rcases hf with hL | hR | hOl | hOr
+      · exact Or.inr (Or.inr (Or.inl hL))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hR, hp⟩)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hOl))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hOr))))
   case nCo φ ψ =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_insert,
       Finset.image_singleton, Finset.union_singleton, Finset.union_empty,
@@ -1390,8 +1327,12 @@ private theorem formulaExpansion_oneSidedR
       rcases hY with hY | hY <;> subst Y <;>
         simp <;> aesop (rule_sets := [-default])
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      have member := mem_toFinset_of_context_description hf
+      rcases hY with rfl | rfl
+      · simpa only [Sequent.toFinset, Finset.union_assoc, Finset.union_singleton]
+          using mem_toFinset_of_context_right (extra := {~φ}) member hp
+      · simpa only [Sequent.toFinset, Finset.union_assoc, Finset.union_singleton]
+          using mem_toFinset_of_context_right (extra := {~ψ}) member hp
   case box α φ notAtom =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, List.pdlToFinFin, Finset.mem_image,
       List.mem_toFinset, List.mem_map, exists_exists_and_eq_and, Finset.union_empty,
@@ -1415,8 +1356,10 @@ private theorem formulaExpansion_oneSidedR
       intro x hx
       simp [hx]
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, _, rfl⟩ := hY
+      simpa only [Sequent.toFinset, Finset.union_assoc]
+        using mem_toFinset_of_context_right (extra := branch.toFinset) member hp
   case dia α φ notAtom =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, List.pdlToFinFin, Finset.mem_image,
       List.mem_toFinset, List.mem_map, exists_exists_and_eq_and, Finset.union_empty,
@@ -1442,8 +1385,10 @@ private theorem formulaExpansion_oneSidedR
       intro x hx
       simp [hx]
     · left
-      rcases hf with hf | hf | hf | hf
-      all_goals aesop (rule_sets := [-default])
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, _, rfl⟩ := hY
+      simpa only [Sequent.toFinset, Finset.union_assoc]
+        using mem_toFinset_of_context_right (extra := branch.toFinset) member hp
   all_goals simp_all [applyLocalRule]
 
 /-- Preservation and expansion for a local rule acting on the L component. -/
@@ -1491,7 +1436,14 @@ private theorem formulaExpansion_loadedL
       · simp only [Finset.mem_union, List.mem_toFinset]
         tauto
       · rcases w with _ | nlf <;> simp_all [Olf.L]
-    · left; aesop (rule_sets := [-default])
+    · left
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, loading, _, rfl⟩ := hY
+      have loading_eq := Option.some_subseteq.mp pre.2.2
+      cases loading_eq
+      rcases mem_ordinary_of_ne_loading member hp with hL | hR
+      · exact Finset.mem_union_left _ (Finset.mem_union_left _ hL)
+      · exact Finset.mem_union_right _ (Finset.mem_union_left _ hR)
   case dia' α φ notAtom =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, List.pdlToFinFinOpt, Finset.mem_image,
       List.mem_toFinset, List.mem_map, Prod.exists, Prod.mk.injEq, exists_eq_right_right,
@@ -1519,7 +1471,14 @@ private theorem formulaExpansion_loadedL
       · simp only [Finset.mem_union, List.mem_toFinset]
         tauto
       · rcases w with _ | nlf <;> simp_all [Olf.L]
-    · left; aesop (rule_sets := [-default])
+    · left
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, loading, _, rfl⟩ := hY
+      have loading_eq := Option.some_subseteq.mp pre.2.2
+      cases loading_eq
+      rcases mem_ordinary_of_ne_loading member hp with hL | hR
+      · exact Finset.mem_union_left _ (Finset.mem_union_left _ hL)
+      · exact Finset.mem_union_right _ (Finset.mem_union_left _ hR)
 
 /-- Preservation and expansion for a local rule acting on the R component. -/
 private theorem formulaExpansion_loadedR
@@ -1566,7 +1525,14 @@ private theorem formulaExpansion_loadedR
       · simp only [Finset.mem_union, List.mem_toFinset]
         tauto
       · rcases w with _ | nlf <;> simp_all [Olf.R]
-    · left; aesop (rule_sets := [-default])
+    · left
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, loading, _, rfl⟩ := hY
+      have loading_eq := Option.some_subseteq.mp pre.2.2
+      cases loading_eq
+      rcases mem_ordinary_of_ne_loading member hp with hL | hR
+      · exact Finset.mem_union_left _ hL
+      · exact Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_union_left _ hR))
   case dia' α φ notAtom =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, List.pdlToFinFinOpt, Finset.mem_image,
       List.mem_toFinset, List.mem_map, Prod.exists, Prod.mk.injEq, exists_eq_right_right,
@@ -1594,7 +1560,14 @@ private theorem formulaExpansion_loadedR
       · simp only [Finset.mem_union, List.mem_toFinset]
         tauto
       · rcases w with _ | nlf <;> simp_all [Olf.R]
-    · left; aesop (rule_sets := [-default])
+    · left
+      have member := mem_toFinset_of_context_description hf
+      obtain ⟨branch, loading, _, rfl⟩ := hY
+      have loading_eq := Option.some_subseteq.mp pre.2.2
+      cases loading_eq
+      rcases mem_ordinary_of_ne_loading member hp with hL | hR
+      · exact Finset.mem_union_left _ hL
+      · exact Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_union_left _ hR))
 
 /-- Every formula at the source of a local rule is retained by the chosen child or has
 its principal-formula expansion in that child. -/
