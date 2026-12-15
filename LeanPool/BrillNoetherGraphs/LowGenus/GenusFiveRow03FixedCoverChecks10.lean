@@ -7,6 +7,7 @@ module
 
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverData
 public import LeanPool.BrillNoetherGraphs.LowGenus.PairedCoverReplay
+import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03ReceiptReplay
 public import LeanPool.BrillNoetherGraphs.Utilities.Subdivision.IndexedClosedCheck
 
 /-! # Kernel replay batch 10 for the independent row-03 cover
@@ -26,7 +27,7 @@ open GenusFiveCoreAtlas GenusFiveClosedCover Configurations
 
 namespace ReplayChecks10
 
-attribute [local instance 2000] CompactCellTree.decidableCheckPaired
+attribute [local instance 2000] decidableCheckPairedRow03
 
 theorem treePart132_check_paired :
     treePart132.checkPaired splitForms farkasReceiptLookup cells

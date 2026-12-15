@@ -191,4 +191,148 @@ theorem checkCodedCell_of_sparse {vertices edges : ℕ} {table : List (List (ℕ
   rw [endpointCodes_expand table bound edge]
   exact ⟨matchesRowCode_of_sparse _ _ _ row _, matchesRowCode_of_sparse _ _ _ row _⟩
 
+/-- Scan the hints for a witness in endpoint order, consuming the prefix already used. -/
+def checkOrderedHintRow (cone : List ℕ) : List (ℕ × ℕ) → ℕ → List ℕ → Bool
+  | [], _, _ => true
+  | (position, code) :: entries, start, hints =>
+      let suffix := hints.drop (position - start)
+      (start ≤ position) && matchesRowCode code cone (suffix.headD 0) &&
+        checkOrderedHintRow cone entries (position + 1) suffix.tail
+
+private theorem checkOrderedHintRow_sound (cone hints : List ℕ)
+    (entries : List (ℕ × ℕ)) (start : ℕ)
+    (checked : checkOrderedHintRow cone entries start (hints.drop start) = true) :
+    ∀ entry ∈ entries, matchesRowCode entry.2 cone (hints.getD entry.1 0) = true := by
+  induction entries generalizing start with
+  | nil => simp
+  | cons entry entries ih =>
+    obtain ⟨position, code⟩ := entry
+    simp only [checkOrderedHintRow, Bool.and_eq_true, decide_eq_true_eq] at checked
+    obtain ⟨⟨ordered, hit⟩, rest⟩ := checked
+    have dropToPosition : (hints.drop start).drop (position - start) = hints.drop position := by
+      rw [List.drop_drop, Nat.add_sub_of_le ordered]
+    simp only [dropToPosition, List.headD_eq_getD, List.getD_eq_getElem?_getD,
+      List.getElem?_drop, Nat.add_zero] at hit
+    rw [dropToPosition, List.tail_drop] at rest
+    intro entry member
+    rcases List.mem_cons.mp member with rfl | member
+    · exact hit
+    · exact ih _ rest entry member
+
+/-- Check a coded cell by consuming the hints in endpoint order. -/
+def checkOrderedCodedCell (vertices edges : ℕ) (table : List (List (ℕ × ℕ)))
+    (selection extraRows : List ℕ) (hints : List (List ℕ)) : Bool :=
+  let cone := List.range' 1 edges ++ extraRows
+  allFinFold fun anchor : Fin vertices =>
+    match table[selection.getD anchor.val 0]? with
+    | none => false
+    | some entries => checkOrderedHintRow cone entries 0 (hints.getD anchor.val [])
+
+/-- A successful ordered scan verifies the original sparse endpoint check. -/
+theorem checkSparseCodedCell_of_ordered {vertices edges : ℕ} {table : List (List (ℕ × ℕ))}
+    {selection extraRows : List ℕ} {hints : List (List ℕ)}
+    (checked : checkOrderedCodedCell vertices edges table selection extraRows hints = true) :
+    checkSparseCodedCell vertices edges table selection extraRows hints = true := by
+  simp only [checkOrderedCodedCell, checkSparseCodedCell, allFinFold_eq, allFin_eq_true_iff,
+    Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at checked ⊢
+  intro anchor
+  specialize checked anchor
+  cases found : table[selection.getD anchor.val 0]? with
+  | none =>
+    rw [found] at checked
+    cases checked
+  | some entries =>
+    obtain ⟨bound, lookup⟩ := List.getElem?_eq_some_iff.mp found
+    refine ⟨bound, ?_⟩
+    rw [List.getD_eq_getElem _ _ bound, lookup]
+    simp only [found] at checked
+    exact checkOrderedHintRow_sound _ _ _ 0 (by simpa only [List.drop_zero] using checked)
+
+private theorem affineSub_eq_zero_swap {dimension : ℕ} {left right : AffineForm dimension}
+    (difference : ExplicitPotential.AffineForm.sub left right = 0) :
+    ExplicitPotential.AffineForm.sub right left = 0 := by
+  cases left with
+  | mk leftConstant leftCoefficient =>
+    cases right with
+    | mk rightConstant rightCoefficient =>
+      have constants : leftConstant = rightConstant :=
+        sub_eq_zero.mp (congrArg AffineForm.fixedValue difference)
+      have coefficients : leftCoefficient = rightCoefficient :=
+        funext fun index => sub_eq_zero.mp (congrArg (fun row => row.coefficient index) difference)
+      subst rightConstant
+      subst rightCoefficient
+      change AffineForm.mk (leftConstant - leftConstant)
+        (fun index => leftCoefficient index - leftCoefficient index) = AffineForm.mk 0 (fun _ => 0)
+      simp only [sub_self]
+
+/-- With opposite slopes, the upper and lower endpoint forms are opposite. -/
+private theorem zeroUpper_of_zeroLower {vertices edges : ℕ}
+    (certificate : CertificateData edges vertices edges) (anchor : Fin vertices) (edge : Fin edges)
+    (slopes : (certificate.witness anchor).alpha edge = -(certificate.witness anchor).beta edge)
+    (lower : certificate.lowerForm anchor edge = 0) : certificate.upperForm anchor edge = 0 := by
+  unfold CertificateData.upperForm
+  rw [← slopes]
+  exact affineSub_eq_zero_swap lower
+
+/-- Check both endpoint codes. Opposite slopes let one equality establish that both forms vanish. -/
+noncomputable def checkEndpointPair {vertices edges : ℕ}
+    (certificate : CertificateData edges vertices edges) (anchor : Fin vertices) (edge : Fin edges)
+    (dictionary : List (AffineForm edges)) (codes : ℕ × ℕ) : Bool :=
+  let lower := certificate.lowerForm anchor edge
+  if (codes == (0, 0)) && Int.beq' ((certificate.witness anchor).alpha edge)
+      (-(certificate.witness anchor).beta edge) then
+    kernelEqual 0 lower
+  else
+    kernelEqual (decodeRow dictionary codes.1) lower &&
+      kernelEqual (decodeRow dictionary codes.2) (certificate.upperForm anchor edge)
+
+private theorem checkEndpointPair_sound {vertices edges : ℕ}
+    (certificate : CertificateData edges vertices edges) (anchor : Fin vertices) (edge : Fin edges)
+    (dictionary : List (AffineForm edges)) (codes : ℕ × ℕ)
+    (checked : checkEndpointPair certificate anchor edge dictionary codes = true) :
+    (kernelEqual (decodeRow dictionary codes.1) (certificate.lowerForm anchor edge) &&
+      kernelEqual (decodeRow dictionary codes.2) (certificate.upperForm anchor edge)) = true := by
+  unfold checkEndpointPair at checked
+  split at checked
+  next shortcut =>
+    simp only [Bool.and_eq_true, Int.beq'_eq_beq, beq_iff_eq] at shortcut
+    obtain ⟨rfl, slopes⟩ := shortcut
+    have lower : (0 : AffineForm edges) = certificate.lowerForm anchor edge :=
+      (equal_eq_true_iff _ _).mp (kernelEqual_eq_equal _ _ ▸ checked)
+    rw [zeroUpper_of_zeroLower certificate anchor edge slopes lower.symm]
+    simp only [decodeRow, kernelEqual_eq_equal, equal_eq_true_iff, Bool.and_eq_true]
+    exact ⟨lower, True.intro⟩
+  next => exact checked
+
+/-- Check one witness, using opposition to check a pair of zero endpoint forms together. -/
+noncomputable def checkWitnessEndpointCodesShort {vertices edges : ℕ} (core : Core vertices edges)
+    (anchor : Fin vertices) (witness : ℕ → AnchorWitness edges vertices edges)
+    (dictionary : List (AffineForm edges)) (table : List (List (ℕ × ℕ)))
+    (index : ℕ) : Bool :=
+  let certificate := (constantWitnessCell core (witness index)).certificate
+  allFinFold fun edge : Fin edges =>
+    checkEndpointPair certificate anchor edge dictionary (endpointCodes table index edge.val)
+
+/-- The shortcut implies the original check of both endpoint forms. -/
+theorem checkWitnessEndpointCodes_of_short {vertices edges : ℕ} {core : Core vertices edges}
+    {anchor : Fin vertices} {witness : ℕ → AnchorWitness edges vertices edges}
+    {dictionary : List (AffineForm edges)} {table : List (List (ℕ × ℕ))} {index : ℕ}
+    (checked : checkWitnessEndpointCodesShort core anchor witness dictionary table index = true) :
+    checkWitnessEndpointCodes core anchor witness dictionary table index = true := by
+  simp only [checkWitnessEndpointCodesShort, checkWitnessEndpointCodes, allFinFold_eq,
+    allFin_eq_true_iff] at checked ⊢
+  intro edge
+  exact checkEndpointPair_sound _ _ _ _ _ (checked edge)
+
+/-- Transfer a table of checked endpoint pairs to the original dictionary check. -/
+theorem checkEndpointCodes_of_short {vertices edges : ℕ} {core : Core vertices edges}
+    {anchor : Fin vertices} {witness : ℕ → AnchorWitness edges vertices edges}
+    {dictionary : List (AffineForm edges)} {table : List (List (ℕ × ℕ))}
+    (checked : (allFinFold fun index : Fin table.length =>
+      checkWitnessEndpointCodesShort core anchor witness dictionary table index.val) = true) :
+    checkEndpointCodes core anchor witness dictionary table = true := by
+  simp only [checkEndpointCodes, allFinFold_eq, allFin_eq_true_iff] at checked ⊢
+  intro index
+  exact checkWitnessEndpointCodes_of_short (checked index)
+
 end AtanasovRanganathan.GenusFiveClosedCover

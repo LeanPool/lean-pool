@@ -7,6 +7,7 @@ module
 
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04FixedCoverData
 public import LeanPool.BrillNoetherGraphs.LowGenus.PairedCoverReplay
+import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04ReceiptReplay
 
 /-! # Kernel replay batch 4 for the independent row-04 cover
 
@@ -27,7 +28,7 @@ open GenusFiveRow04Symmetry (Chamber chamber_covers)
 
 namespace ReplayChecks4
 
-attribute [local instance 2000] CompactCellTree.decidableCheckPairedKernel
+attribute [local instance 2000] decidableCheckPairedRow04
 
 theorem treePart96_check_paired :
     treePart96.checkPaired splitForms farkasReceiptLookup cells
