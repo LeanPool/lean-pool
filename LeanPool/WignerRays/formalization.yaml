@@ -26,7 +26,7 @@ sources:
   - Valentine Bargmann
   relationship: formalizes
   id: https://doi.org/10.1063/1.1704188
-  note: Section 1.2, uniqueness of a lift up to a common phase.
+  note: Section 6, Theorem 2, on uniqueness of a lift up to a common phase in dimension at least two.
 related_formalizations:
 - name: zblore/wigner-lean
   id: https://github.com/zblore/wigner-lean/tree/5f5c8784bdc789cf846073f80e2e23997475e52a
@@ -41,6 +41,10 @@ related_formalizations:
   relationship: other
   note: The complex rigidity proof there is vendored from Blore’s csd-lean4. The main
     project proves its own real case.
+- name: QuantumFoundations, Wigner's theorem
+  id: https://github.com/Bobart0/quantum-foundations-lean/blob/5e6af72e6ac7e881db47163687f44f7c7ba6e2e4/QuantumFoundations/Wigner/Main.lean#L317-L319
+  relationship: independent
+  note: Earlier proof in the unit-vector formulation. Blore's statement and API use Mathlib projective space directly.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -38,11 +38,11 @@ main_results:
 - declaration: Projectivization.wigner_unique
   informal: Linear isometry equivalences of any complex inner-product space with the same action on rays differ by one unit-modulus scalar.
   source_ref: >-
-    Bargmann (1964), Section 1.2, Lemmas 1 and 2, on lifting the identity ray map.
+    Bargmann (1964), Section 6, Theorem 2. The Lean statement also covers dimensions zero and one.
 - declaration: Projectivization.wigner_unique_antiunitary
   informal: Two linear isometry equivalences composed with coordinate conjugation and inducing the same ray map differ by one unit-modulus scalar.
   source_ref: >-
-    Bargmann (1964), Section 1.2. Blore reduces the antiunitary case to the unitary case
+    Bargmann (1964), Section 6, Theorem 2. Blore reduces the antiunitary case to the unitary case
     because conjugation is an involution on rays.
 - declaration: Projectivization.wigner_unitaryGroup
   informal: The implementing operator can be represented by a unitary matrix acting directly or after coordinate conjugation.
@@ -51,10 +51,10 @@ main_results:
     explicit unitary-group formulation.
 - declaration: Projectivization.wigner_unitaryGroup_unique
   informal: Unitary matrices inducing the same ray map differ by a single unit-modulus scalar.
-  source_ref: Bargmann (1964), Section 1.2, applied to the linear maps associated to unitary matrices.
+  source_ref: Bargmann (1964), Section 6, Theorem 2, applied to the linear maps associated to unitary matrices.
 - declaration: Projectivization.wigner_unitaryGroup_unique_antiunitary
   informal: Unitary matrices inducing the same ray map after coordinate conjugation differ by a single unit-modulus scalar.
-  source_ref: Bargmann (1964), Section 1.2, applied after cancelling coordinate conjugation.
+  source_ref: Bargmann (1964), Section 6, Theorem 2, applied after cancelling coordinate conjugation.
 tags:
 - projective-space
 - transition-probability
