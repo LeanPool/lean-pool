@@ -300,6 +300,11 @@ theorem cost_rot_costate (hx : 1 < x)
   unfold costRk1 costRk2
   refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
 
+private theorem cost_lower_row_norm (x al be scale : ℝ) :
+    3 * (scale * (be * x - al)) ^ 2 + (scale * ((2 * x + 1) * al + (x + 2) * be)) ^ 2 =
+      4 * scale ^ 2 * (x ^ 2 + x + 1) * (al ^ 2 + al * be + be ^ 2) := by
+  ring
+
 /-- **The angle inequality at the normalized point**: if
 `√(A² + h²) ≤ K_κ sin δ + h cos δ` with `K_κ = A + 2 + 2κ/J₀`, `J₀ = 3u/(2U₁)`, `sin δ > 0`, then
 `√3 cos δ (n ℬ - μ 𝒜) - sin δ (n 𝒜 + 3μ ℬ) ≤ 0`, where `μ = βx - α`, `n = (2x + 1)α + (x + 2)β`
@@ -360,15 +365,19 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
   have hs3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   -- the lower-row identities
   set A := ssAn x be al with hA
-  have hAΛ : (1 + A) * (3 * (2 * (1 + x) * (be * x - al) / (al + be)) ^ 2 +
-      (2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be)) ^ 2) =
-      16 * (x ^ 2 + x + 1) ^ 2 := by
-    rw [hA, ssAn]; field_simp; ring
   have hGΛ : 2 * (1 + x) / (al + be) * (8 * (1 + x) * (x ^ 2 + x + 1) *
       (al ^ 2 + al * be + be ^ 2) / (al + be)) =
       3 * (2 * (1 + x) * (be * x - al) / (al + be)) ^ 2 +
         (2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be)) ^ 2 := by
-    field_simp; ring
+    have scale (b : ℝ) : 2 * (1 + x) * b / (al + be) = (2 * (1 + x) / (al + be)) * b := by ring
+    rw [scale, scale, cost_lower_row_norm]
+    ring
+  have hAΛ : (1 + A) * (3 * (2 * (1 + x) * (be * x - al) / (al + be)) ^ 2 +
+      (2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be)) ^ 2) =
+      16 * (x ^ 2 + x + 1) ^ 2 := by
+    rw [← hGΛ, hA, ssAn]
+    field_simp
+    ring
   have hKs : A + 2 + 2 * (4 * (x ^ 2 + x + 1) * Tk) / (12 * u * (1 + x) ^ 2 * (1 - ρ) ^ 2) =
       A + 2 + 2 * kap / (3 * u / (2 * m2U (1 / (1 + x)))) := by
     rw [hTk, m2U]; field_simp; ring
@@ -408,9 +417,23 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
         sin δ * (((2 * x + 1) * al + (x + 2) * be) * AA + 3 * (be * x - al) * BB)) =
       Λ * (cos δ * (√3 * κ₂ * A - (c + k₁) * (√3 * η)) -
         sin δ * ((c + k₁) * (1 + A) + √3 * κ₂ * (√3 * η) + c + k₃)) := by
-    linear_combination √3 * cos δ * hIm - sin δ * hRe +
-      (√3 * cos δ * κ₂ - sin δ * (c + k₁)) * hΔ' -
-      (√3 * cos δ * (c + k₁) + 3 * sin δ * κ₂) * hσ' + sin δ * κ₂ * η * Λ * hs3
+    have combined :
+        16 * (x ^ 2 + x + 1) ^ 2 *
+          (√3 * cos δ * (2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be) * BB -
+            2 * (1 + x) * (be * x - al) / (al + be) * AA) -
+          sin δ * (2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be) * AA +
+            3 * (2 * (1 + x) * (be * x - al) / (al + be)) * BB)) =
+        Λ * (cos δ * (√3 * κ₂ * A - (c + k₁) * (√3 * η)) -
+          sin δ * ((c + k₁) * (1 + A) + √3 * κ₂ * (√3 * η) + c + k₃)) := by
+      generalize 2 * (1 + x) * (be * x - al) / (al + be) = short at hRe hIm hΔ' hσ' ⊢
+      generalize 2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be) = long
+        at hRe hIm hΔ' hσ' ⊢
+      generalize 16 * (x ^ 2 + x + 1) ^ 2 = traceScale at hRe hIm ⊢
+      linear_combination √3 * cos δ * hIm - sin δ * hRe +
+        (√3 * cos δ * κ₂ - sin δ * (c + k₁)) * hΔ' -
+        (√3 * cos δ * (c + k₁) + 3 * sin δ * κ₂) * hσ' + sin δ * κ₂ * η * Λ * hs3
+    rw [← combined]
+    ring
   have hΛ0 : 0 < Λ := by
     rw [hΛ]
     have : 0 < 2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be) := by positivity
