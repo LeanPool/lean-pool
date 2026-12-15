@@ -85,7 +85,8 @@ end BGT.Balls
 namespace BGT
 open scoped Pointwise
 
-/-- Corollary 1.4 using simultaneous control of the powers of one ball. -/
+/-- A stronger threshold for Corollary 1.4 of
+[arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1), using simultaneous control of powers. -/
 theorem corollary14Ultra : Corollary14Ultra := by
   intro G inst dec S one sym gen R big bound
   let d := (1 : ℝ) / 252 * Real.log (Real.log R)

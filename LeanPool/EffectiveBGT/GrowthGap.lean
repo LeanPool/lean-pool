@@ -76,7 +76,8 @@ end BGT.Balls
 namespace BGT
 open scoped Pointwise
 
-/-- Corollary 1.4. The growth assumption is needed at just one integer radius. -/
+/-- A variant of Corollary 1.4 of [arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1).
+The growth bound at one integer radius allows the larger coefficient `1 / 866`. -/
 theorem corollary14Sharp : Corollary14Sharp := by
   intro G inst dec S one sym gen R big bound
   let d := (1 : ℝ) / 866 * Real.log (Real.log R)

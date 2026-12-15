@@ -15,8 +15,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 namespace BGT
 open scoped Pointwise
 
-/-- Corollary 1.4. One ball of sufficiently small relative growth
-forces a finite-index nilpotent subgroup. -/
+/-- One ball of sufficiently small relative growth forces a finite-index nilpotent subgroup.
+This is Corollary 1.4 of [arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1). -/
 def Corollary14 : Prop :=
   ∀ (G : Type) [Group G] [DecidableEq G]
     (S : Finset G), (1 : G) ∈ S → (∀ x ∈ S, x⁻¹ ∈ S) →
@@ -26,7 +26,8 @@ def Corollary14 : Prop :=
       (R : ℝ) ^ (((10 : ℝ) ^ (-8 : ℤ)) * Real.log (Real.log (R : ℝ))) * (S.card : ℝ) →
     ∃ H : Subgroup G, H.FiniteIndex ∧ Group.IsNilpotent H
 
-/-- The strengthened quantitative structure conclusion from a one-scale polynomial growth bound. -/
+/-- A stronger growth threshold for Corollary 1.4 of
+[arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1), with the same group conclusion. -/
 def Corollary14Sharp : Prop :=
   ∀ (G : Type) [Group G] [DecidableEq G]
     (S : Finset G), (1 : G) ∈ S → (∀ x ∈ S, x⁻¹ ∈ S) →
