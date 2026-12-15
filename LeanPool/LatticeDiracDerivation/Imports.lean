@@ -70,6 +70,8 @@ public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketScope
 public import LeanPool.LatticeDiracDerivation.ProjectedSpinors
 public import LeanPool.LatticeDiracDerivation.PropagatorResidues
 public import LeanPool.LatticeDiracDerivation.ReadoutCharacterization
+public import LeanPool.LatticeDiracDerivation.RealCubicalIncidence
+public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
 public import LeanPool.LatticeDiracDerivation.Robustness
 public import LeanPool.LatticeDiracDerivation.ScaleIdentifiability
 public import LeanPool.LatticeDiracDerivation.ScopeAudit

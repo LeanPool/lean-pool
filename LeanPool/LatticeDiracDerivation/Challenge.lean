@@ -15,6 +15,7 @@ public import LeanPool.LatticeDiracDerivation.GlobalSpectrum
 public import LeanPool.LatticeDiracDerivation.LorentzSpin
 public import LeanPool.LatticeDiracDerivation.MovingSpinInvariant
 public import LeanPool.LatticeDiracDerivation.NormalizationClassification
+public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
 public import LeanPool.LatticeDiracDerivation.ScaleIdentifiability
 public import LeanPool.LatticeDiracDerivation.SubstrateAction
 public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
@@ -137,4 +138,16 @@ public theorem problem_free_fermion_absolute_energy_scale_not_selected :
       unitA ≠ unitB ∧
         LeanDirac.freeFermionPhysicalRestEnergy unitA ≠
           LeanDirac.freeFermionPhysicalRestEnergy unitB :=
+  sorry
+
+public theorem problem_realCube_spin_half :
+    ∀ s : ℝ, (s ≠ 0 ∧ LeanDirac.RealCubeRotationLaw s) ↔ s = 1 / 2 :=
+  sorry
+
+public theorem problem_realCube_dirac_trajectory_iff :
+    ∀ (m x y z : ℝ) (f : ℝ → LeanDirac.RealCube) (t : ℝ),
+      (∃ v, HasDerivAt f v t ∧ LeanDirac.realCubeK v = LeanDirac.realCubeH m x y z (f t)) ↔
+        ∃ w : LeanDirac.CubicalCell4, HasDerivAt (LeanDirac.realCubeSpinor ∘ f) w t ∧
+          (fun j => Complex.I * w j) =
+            LeanDirac.cubicalStandardHamiltonian m x y z (LeanDirac.realCubeSpinor (f t)) :=
   sorry

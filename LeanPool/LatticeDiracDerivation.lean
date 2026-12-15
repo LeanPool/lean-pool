@@ -38,11 +38,12 @@ SOFTWARE.
 module
 
 public import LeanPool.LatticeDiracDerivation.CompleteDiracDerivation
+public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
 
 /-!
 # Free linearized Dirac sector from a reciprocal C19 lattice action
 
-Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/b0d6a294726997d3f56e71902d75380867cc2a66
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanDirac.complete_dirac_derivation`,
@@ -55,7 +56,8 @@ Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanDirac.covariant_observable_fierz_completeness`,
   `LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half`,
   `LeanDirac.free_fermion_no_global_exact_local_oriented_root`,
-  `LeanDirac.free_fermion_absolute_energy_scale_not_selected`
+  `LeanDirac.free_fermion_absolute_energy_scale_not_selected`, `LeanDirac.realCube_spin_half`,
+  `LeanDirac.realCube_dirac_trajectory_iff`
 Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
 MSC: 81Q05, 15A66, 65M06, 81R20
 -/

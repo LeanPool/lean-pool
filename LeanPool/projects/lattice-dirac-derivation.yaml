@@ -21,16 +21,17 @@ source:
   title: Lean LFM-to-Dirac Derivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+  url: https://github.com/gpartin/LeanDiracDerivation/tree/b0d6a294726997d3f56e71902d75380867cc2a66
   github_repo: gpartin/LeanDiracDerivation
-  commit: 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+  commit: b0d6a294726997d3f56e71902d75380867cc2a66
 license: MIT
 status: verified
 provenance: mix
 provenance_evidence: >-
   G. D. Partin directed the mathematical development and reviewed the proofs;
   AI agents assisted with Lean implementation, refactoring, documentation,
-  and verification.
+  and verification. The real-cube extension was implemented by an AI agent
+  under the author’s direction.
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
@@ -49,6 +50,8 @@ main_declarations:
 - LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half
 - LeanDirac.free_fermion_no_global_exact_local_oriented_root
 - LeanDirac.free_fermion_absolute_energy_scale_not_selected
+- LeanDirac.realCube_spin_half
+- LeanDirac.realCube_dirac_trajectory_iff
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: >-
@@ -126,6 +129,14 @@ main_results:
   informal: >-
     Proves that the dimensionless native mass does not by itself select a
     physical energy conversion factor.
+- declaration: LeanDirac.realCube_spin_half
+  informal: >-
+    The nonzero scale satisfying the oriented real rotation bracket is
+    uniquely one half.
+- declaration: LeanDirac.realCube_dirac_trajectory_iff
+  informal: >-
+    The real eight-corner evolution and free Dirac spinor evolution correspond
+    in both directions, including the time derivative at any given instant.
 tags:
 - mathematical-physics
 - dirac-operator
