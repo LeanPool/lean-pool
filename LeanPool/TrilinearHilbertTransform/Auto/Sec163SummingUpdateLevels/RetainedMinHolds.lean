@@ -1733,7 +1733,7 @@ private theorem retainedMin_holds_hcbY
   have! h1 := B.colBudget_padDc_le hMpad0
   have! hE1 : 1 ≤ Real.exp ((k : ℝ) ^ Cb) := Real.one_le_exp (by positivity)
   have! hL0' : (0 : ℝ) ≤ Fintype.card B.L := Nat.cast_nonneg _
-  have hDc0 := B.Dc_nonneg
+  have! hDc0 := B.Dc_nonneg
   have! h21 : (Fintype.card B.L : ℝ) * (1 + B.Dc + Mpad) ≤
       Real.exp ((k : ℝ) ^ Cb) * (1 + Real.exp ((k : ℝ) ^ Cb) + Mpad) :=
     mul_le_mul hLk (by linarith only [hDck]) (by positivity) (Real.exp_pos _).le
@@ -1752,7 +1752,7 @@ private theorem retainedMin_holds_hcbY
     ring
   have! h4 : Real.exp (L₄ + 2 * (k : ℝ) ^ Cb) ≤ Real.exp Y :=
     Real.exp_le_exp.mpr (by rw [hYdef]; linarith only [hkCb])
-  have h1' : A.colBudget ≤ 2 + Fintype.card B.L * (1 + B.Dc + Mpad) := h1
+  have! h1' : A.colBudget ≤ 2 + Fintype.card B.L * (1 + B.Dc + Mpad) := h1
   linarith only [h1', h21, h22, h23, h3, h4]
 
 private theorem retainedMin_holds_nh3 : RetainedMinHoldsNh3Statement := by
@@ -1960,7 +1960,7 @@ private theorem retainedMin_holds_stage_4 (context : RetainedMinHoldsContext) :
         unfold ActiveSetup.famVtxBound; push_cast; exact Nat.lt_floor_add_one _
       have! h3 : (100 * 2001 ^ 7 : ℝ) / A.famVtxBound ≤ 1 / 8 := by
         rw [div_le_iff₀ (by linarith only [h1, h2, hMpad0])]
-        have h4 : A.colBudget = (B.padDc Mpad hMpad0).colBudget := rfl
+        have! h4 : A.colBudget = (B.padDc Mpad hMpad0).colBudget := rfl
         linarith only [h1, h2, h4, hMpad]
       exact hFRlen.trans (mul_le_mul_of_nonneg_right h3 hR0.le)
     set! Nl := (searchList A.famFuel fp.Lc (A.basicSlot p)).length with hNl
@@ -1978,7 +1978,7 @@ private theorem retainedMin_holds_stage_4 (context : RetainedMinHoldsContext) :
     set! W : ℝ := Nl * (9 * ((A.famVtxBound : ℝ) + 1) * τ₃ * max 2 A.S ^ 4) with hWdef
     rewrite [← hWdef] at hloc
     have! hW0 : 0 ≤ W := by rw [hWdef]; positivity
-    have hηA : A.η = 4 * η₀ := hη
+    have! hηA : A.η = 4 * η₀ := hη
     have! hη0' : 0 ≤ A.η := by rw [hηA]; positivity
     obtain ⟨X, hXR, hXd, hXl, hXsum⟩ := ActiveSetup.root_assembly A p (δa := δa) Tc fp.failRoots rfl
       Nl Fl (fun s I => min A.η ‖∑ G ∈ fp.groupsAt I
@@ -2036,7 +2036,7 @@ private theorem retainedMin_holds_stage_4 (context : RetainedMinHoldsContext) :
 private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage3Statement context := by
   classical
-  have nextStage := @retainedMin_holds_stage_4 context
+  have! nextStage := @retainedMin_holds_stage_4 context
   match (generalizing := true) context with
   | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
@@ -2088,7 +2088,10 @@ private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
       have! this : (fp.Lc : ℝ) + 6 ≤ (k : ℝ) ^ cc := by
         rw [hLcfp]
         have! h0 : 0 ≤ 6000 ^ 30 * Y ^ 30 + 1 := by positivity
-        linarith only [hLcB, p12, h0]
+        have! hmono : 6000 ^ 30 * Y ^ 30 + 1 + 6 ≤
+            20 * (6000 ^ 30 * Y ^ 30 + 1) + 61 :=
+          add_le_add (le_mul_of_one_le_left h0 (by norm_num)) (by norm_num)
+        exact (add_le_add hLcB (show (6 : ℝ) ≤ 6 from le_rfl)).trans (hmono.trans p12)
       exact this
     have! nB10 : (AD.fp.Hmax : ℝ) + 1 ≤ ((k : ℝ) * AD.fp.P) ^ cc := by
       have! this : (fp.Hmax : ℝ) + 1 ≤ ((k : ℝ) * fp.P) ^ cc := by
@@ -2097,10 +2100,13 @@ private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
         push_cast
         have! hP0' : (0 : ℝ) ≤ P := by linarith only [hP1]
         have! h1 : 20 * (P : ℝ) * (A.famLc + 1) + 40 * P + 1 ≤ P * (k : ℝ) ^ cc := by
-          have! h2 : (20 : ℝ) * A.famLc + 61 ≤ (k : ℝ) ^ cc := by
-            have! h0 : 0 ≤ 6000 ^ 30 * Y ^ 30 + 1 := by positivity
-            linarith only [hLcB, p12, h0]
-          nlinarith only [h2, hP1, hP0']
+          have! h2 : (20 : ℝ) * A.famLc + 61 ≤ (k : ℝ) ^ cc :=
+            (add_le_add (mul_le_mul_of_nonneg_left hLcB (by norm_num))
+              (show (61 : ℝ) ≤ 61 from le_rfl)).trans p12
+          calc _ = (P : ℝ) * (20 * A.famLc + 60) + 1 := by ring
+            _ ≤ (P : ℝ) * (20 * A.famLc + 60) + P := add_le_add le_rfl hP1
+            _ = (P : ℝ) * (20 * A.famLc + 61) := by ring
+            _ ≤ _ := mul_le_mul_of_nonneg_left h2 hP0'
         have! h3 : (P : ℝ) ≤ (P : ℝ) ^ cc := le_self_pow₀ hP1 (by omega)
         have! h4 : (0 : ℝ) ≤ (k : ℝ) ^ cc := by positivity
         calc _ ≤ P * (k : ℝ) ^ cc := h1
@@ -2115,7 +2121,7 @@ private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
         hKh hn0 hgrow hcapH hcats hn4 hnle hkC0 hkm0 hY0 hHs2 hbase hl6 nHedV nHedτ₂
         nHedτ' hHedge
     expose_names
-    have estimate := @nextStage
+    have! estimate := @nextStage
         d hk1 p13 p14 p15 x5 hV hmaxB hHsB hTc hTcA hMp1 hMpA hmultTc hτ0 hτ1 hPlo hPup hP1 hMpup
         fp cat Kt n Tmax hfpP hLc hmH hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hexpd nHedV
         nHedτ₂ nHedτ' hHedge x3 x4 x6 hδdef hρdef hkcc0 hkDk nδ8 ndδ nδN nρ0 h2F nρ1 nkD nB6 nB7
@@ -2125,7 +2131,7 @@ private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
 private theorem retainedMin_holds_stage_2 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage2Statement context := by
   classical
-  have nextStage := @retainedMin_holds_stage_3 context
+  have! nextStage := @retainedMin_holds_stage_3 context
   match (generalizing := true) context with
   | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
@@ -2155,7 +2161,7 @@ private theorem retainedMin_holds_stage_2 (context : RetainedMinHoldsContext) :
       (Real.exp_add x y).symm
     have! hHs2 : 2 ≤ Real.log A.Hsrc := by
       have! this := Real.log_le_log (Real.exp_pos 2) A.exp_two_le_Hsrc; rwa [Real.log_exp] at this
-    have hDgA : (A.Dg : ℝ) = Dg := rfl
+    have! hDgA : (A.Dg : ℝ) = Dg := rfl
     have! hDg0 : (0 : ℝ) ≤ Dg := Nat.cast_nonneg _
     have! hbase : ∀ w : ℝ, 0 ≤ w → w ≤ 1 + (cH + 2 * (lW + Y)) + Real.log 6 +
         3 * (Y + (k : ℝ) ^ C + Ca * (k : ℝ) ^ m + 2) + (k : ℝ) ^ c₃ + 2 * (Y + 3) →
@@ -2255,7 +2261,7 @@ private theorem retainedMin_holds_stage_2 (context : RetainedMinHoldsContext) :
     have! h2F : (2 : ℝ) ^ A.famFuel ≤ 4 * (6000 ^ 30 * Y ^ 30 + 1) :=
       hfuelB.trans (by linarith only [hLcB])
     expose_names
-    have estimate := @nextStage
+    have! estimate := @nextStage
         hcc1 d hk1 p11 p12 p13 p14 p15 x5 hcbY hV hLcB hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc
         hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr
         hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle p10 hkC0 hkm0 hY0 hexpd hHs2 hbase hl6 nHedV
@@ -2288,7 +2294,7 @@ private theorem padded_attempt_height_le {length pads padCap countCap bound : �
 private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage1Statement context := by
   classical
-  have nextStage := @retainedMin_holds_stage_2 context
+  have! nextStage := @retainedMin_holds_stage_2 context
   match (generalizing := true) context with
   | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
@@ -2319,15 +2325,13 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
         rfl hkCb Y hYdef
     obtain ⟨hV, -, hLcB, hfuelB, hmaxB, hHsB⟩ := A.attempt_param_bounds hY1 hHY hcbY
     have! hLc0 : (0 : ℝ) ≤ A.famLc := Nat.cast_nonneg _
-    have hcb2 : (2 : ℝ) ≤ A.colBudget := A.two_le_colBudget
+    have! hcb2 : (2 : ℝ) ≤ A.colBudget := A.two_le_colBudget
     -- the fuel: `fuel ≤ log₂ (4 (6000^{30} Y^{30} + 1))`
     have! hfuelL : (A.famFuel : ℝ) ≤ Real.log (4 * (6000 ^ 30 * Y ^ 30 + 1)) / Real.log 2 := by
       rw [le_div_iff₀ (Real.log_pos one_lt_two)]
       have! h1 : (2 : ℝ) ^ A.famFuel ≤ 4 * (6000 ^ 30 * Y ^ 30 + 1) :=
-        hfuelB.trans (by linarith only [hLcB])
-      have! h2 := Real.log_le_log (by positivity) h1
-      rw [Real.log_pow] at h2
-      linarith only [h2]
+        hfuelB.trans (mul_le_mul_of_nonneg_left hLcB (by norm_num))
+      simpa only [Real.log_pow] using Real.log_le_log (pow_pos (by norm_num) _) h1
     -- the active test cells and their multiplicity
     set! Tc := A.cells.filter (A.active δa) with hTc
     have! hTcA : Tc ⊆ A.cells := Finset.filter_subset _ _
@@ -2356,13 +2360,14 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
     have! hPup : (P : ℝ) ≤ Real.exp (2 * α * (k : ℝ) ^ θ₀) + 1 := by
       rw [← hηα]; exact (Nat.ceil_lt_add_one (Real.rpow_nonneg hη₀0.le _)).le
     have! hP1 : (1 : ℝ) ≤ P := le_trans (Real.one_le_exp (by positivity)) hPlo
-    have! nA1 : (A.famLc + 6 : ℝ) ≤ (k : ℝ) ^ c := by linarith only [hLcB, p1]
+    have! nA1 : (A.famLc + 6 : ℝ) ≤ (k : ℝ) ^ c :=
+      (add_le_add hLcB (show (6 : ℝ) ≤ 6 from le_rfl)).trans p1
     have! nA2 : (A.famVtxBound : ℝ) ≤ Real.exp ((k : ℝ) ^ c) :=
       hV.trans (Real.exp_le_exp.mpr p2)
     have! nA3 : (A.famHmax P + 1 : ℝ) ≤ Real.exp ((k : ℝ) ^ c) := by
       unfold ActiveSetup.famHmax
       push_cast
-      have countCap_nonneg : (0 : ℝ) ≤ 6000 ^ 30 * Y ^ 30 + 1 :=
+      have! countCap_nonneg : (0 : ℝ) ≤ 6000 ^ 30 * Y ^ 30 + 1 :=
         (Nat.cast_nonneg A.famLc).trans hLcB
       exact padded_attempt_height_le (Nat.cast_nonneg P) hLcB hPup countCap_nonneg x1
     have! nA4 : ((2 * A.famFuel + 2 : ℕ) : ℝ) ≤ c * (Real.log k + 1) := by
@@ -2377,11 +2382,12 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
     have! ncb : 2 * A.colBudget ≤ Real.exp ((k : ℝ) ^ c) := le_trans (by linarith only [hcbY]) p6
     have! nBh : (Fintype.card (Fin A.famVtxBound) : ℝ) ≤ Real.exp ((k : ℝ) ^ c) := by
       rw [Fintype.card_fin]; exact nA2
-    obtain ⟨fp, cat, Kt, n, Tmax, hfpP, hLc, hmH, hHmax, hMc, hHed, hcolr, hKtT, hKh, hlogKt, hn0,
-      hgrow, hn5, hcapH, hlogn, hlogT, hcats, hloc⟩ := hatt bf (k := (k : ℝ)) hk₀k hst p Tc hTcA d P
+    have! attempt := hatt bf (k := (k : ℝ)) hk₀k hst p Tc hTcA d P
       hP0 (τ₃ := τ₃) (Mp := Mp) (Fin A.famVtxBound) (fun _ _ _ => Real.exp ((k : ℝ) ^ cc))
       (fun _ _ Tmax => Tc.card * Tmax) nA1 nA2 nA3 nA4 nA5 hτ0 hτ1 nτ hMp1 nMp ncb nBh hmultTc
     clear hatt hk₀k hHk hDck hLk hmB hPdef hηα hMpdef
+    obtain ⟨fp, cat, Kt, n, Tmax, hfpP, hLc, hmH, hHmax, hMc, hHed, hcolr, hKtT, hKh, hlogKt, hn0,
+      hgrow, hn5, hcapH, hlogn, hlogT, hcats, hloc⟩ := attempt
     -- the closure counts are increasing, at least `4`, and at most `e^{k^C}` up to `L + 5`
     have! hR0c := closureRatio_nonneg A.famVtxBound Kt fp.mH Tmax
       (Real.exp (Dst * (1 + Real.log A.Hsrc) ^ Dst)) τ₃
@@ -2402,7 +2408,7 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
       Real.sqrt_le_iff.mpr ⟨by linarith only [hx], by nlinarith only [hx]⟩
     -- the exponent `T` of the counts
     expose_names
-    have estimate := @nextStage
+    have! estimate := @nextStage
         hCa hcc1 hW1 x4 hH1 d hk1 p7 p8 p9 p10 p11 p12 p13 p14 p15 x2 x3 x5 hY1 hcbY hV hLcB hfuelB
         hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc x6 hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat
         Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle

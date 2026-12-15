@@ -71,7 +71,6 @@ private def ChooseScheduleHlogXHStatement : Prop :=
       ℕ)),
   Real.log XH ≤ cX * Λ ^ (12 : ℕ)
 
-
 open scoped Classical in
 private def ChooseScheduleHlogTStatement : Prop :=
   ∀ (Cj : ℕ)
@@ -110,7 +109,6 @@ private def ChooseScheduleHlogTStatement : Prop :=
   ∀ (_ : Tv = (d * Hv) ^ (CT * dmax ^ (4 : ℕ)) * Dstar ^ (1000 : ℕ) + (1 : ℝ))
     (_ : (1 : ℝ) ≤ (d * Hv) ^ (CT * dmax ^ (4 : ℕ)) * Dstar ^ (1000 : ℕ)),
   Real.log Tv ≤ cT * Λ ^ (16 : ℕ)
-
 
 open scoped Classical in
 private def ChooseScheduleStage1Statement : Prop :=
@@ -183,7 +181,6 @@ private def ChooseScheduleStage1Statement : Prop :=
 
 
 
-
 private theorem chooseSchedule_hlogXH : ChooseScheduleHlogXHStatement := by
   classical
   intro Cj CA δs hδs cJ cA cX hcX hcJ0 dmax Dstar Bstar Q0 hd hD hB hQ Λ d hd2 hΛ1 hlDΛ hlBΛ hlQΛ
@@ -214,7 +211,6 @@ private theorem chooseSchedule_hlogXH : ChooseScheduleHlogXHStatement := by
   linarith
 
 
-
 private theorem chooseSchedule_hlogT : ChooseScheduleHlogTStatement := by
   classical
   intro Cj CA CT δs cJ cA cX cH cT hcT dmax Dstar hd hD Λ d hd2 hlD hΛ1 hdΛ hlDΛ hldΛ Hv hHv1
@@ -243,7 +239,6 @@ private theorem chooseSchedule_hlogT : ChooseScheduleHlogTStatement := by
     ring
   rw [hcT, hsplitT]
   linarith
-
 
 
 private theorem chooseSchedule_stage_1 : ChooseScheduleStage1Statement := by
@@ -356,7 +351,6 @@ private theorem chooseSchedule_stage_1 : ChooseScheduleStage1Statement := by
     have hCK16 : 0 ≤ (CK : ℝ) * Λ ^ 16 := by positivity
     rw [hsplitK]
     linarith
-
 
 /-- Blueprint `mode-schedule` (line 1976, `THT.Modes.chooseSchedule`): given the main budget
 `D_m`, the dimension bound `d_max`, the mode budget `D_*`, the cutoff `B_*`, the clearing
@@ -1416,7 +1410,6 @@ theorem dyadicGridCell_volume_ne_top (Gd : RealDyadicGrid) (I : ℤ × ℤ) :
     volume (dyadicGridCell Gd I.1 I.2) ≠ ⊤ := by
   rw [dyadicGridCell_volume]; exact ENNReal.ofReal_ne_top
 
-
 /-! ### Blocks, goodness, side modes and side events of a frozen mode system (lines 1952-2047) -/
 
 /-- The numerical data of the coherence argument: heights `Hn`, the mode-difference height `D`,
@@ -2155,7 +2148,6 @@ theorem gauge_prod_eq (z : ChartTag) (δ : ℝ) (ρ : Fin 4 → Fin z.dim → �
   rw [Finset.prod_mul_distrib, fourierChar_sum_coe]
   rfl
 
-
 /-! ## Primaries and first-match cells on the main columns (blueprint line 1888) -/
 
 namespace ActiveSetup.BasicFamilies.FamParams
@@ -2235,7 +2227,6 @@ theorem primaries_of_firstCell (cs : Finset (ℤ × ℤ)) (hcs : cs ⊆ A.cells)
 
 end ActiveSetup.BasicFamilies.FamParams
 
-
 /-! ## The first-match expansion on the main columns (blueprint lines 1888, 1903-1910) -/
 
 namespace ActiveSetup.BasicFamilies
@@ -2300,12 +2291,11 @@ theorem tagEdge_of_dist {Hed : ℝ} (hHed : 2 ≤ Hed) {dB : ℕ}
     refine tagEdge_mono hp (Real.exp_le_exp.mpr ?_)
     have hlog : 0 ≤ Real.log (2 * Hed) := Real.log_nonneg (by linarith)
     have hLn : (L : ℝ) ≤ n := by exact_mod_cast hLk.trans hkn
-    have h1 : ((L + 1) * (dB + 1) : ℝ) ≤ (n + 1) * (dB + 1) := by
-      have : (0 : ℝ) ≤ dB + 1 := by positivity
-      nlinarith
+    have h1 : ((L + 1) * (dB + 1) : ℝ) ≤ (n + 1) * (dB + 1) :=
+      mul_le_mul_of_nonneg_right (add_le_add hLn le_rfl) (by positivity)
     have h2 : ((L + 1) * (dB + 1) : ℝ) ^ 8 ≤ ((n + 1) * (dB + 1) : ℝ) ^ 8 :=
       pow_le_pow_left₀ (by positivity) h1 8
-    nlinarith only [hlog, h2]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2 (by norm_num)) hlog
 
 end ActiveSetup.BasicFamilies
 
@@ -2653,7 +2643,6 @@ theorem card_matched_le (cs : Finset (ℤ × ℤ)) (hcs : cs ⊆ A.cells) (l : F
 end ActiveSetup.BasicFamilies.FamParams
 
 namespace ActiveSetup.BasicFamilies.FamParams
-
 
 
 end ActiveSetup.BasicFamilies.FamParams

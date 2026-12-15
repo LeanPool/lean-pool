@@ -7,24 +7,15 @@ module
 
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development006
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development005
 
 
 
 
 
 
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development002
-public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development001
 
 
 
-public import Mathlib.MeasureTheory.Integral.Prod
-public import Mathlib.MeasureTheory.Measure.Hausdorff
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import Mathlib.MeasureTheory.Measure.Real
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.Order.ProjIcc
 /-!
 # Moving sofa: related mathematical developments
 
@@ -601,10 +592,23 @@ def magicFunctions : (NNReal → ℝ) × (NNReal → ℝ) :=
 theorem magicFunctions_snd_monotone : Monotone magicFunctions.2 := by
   intro a b hab
   have hab' : (a : ℝ) ≤ (b : ℝ) := hab
-  simp only [magicFunctions, max_def]
-  rcases abs_cases ((a : ℝ) - 1) with ⟨ha1, ha2⟩ | ⟨ha1, ha2⟩ <;>
-    rcases abs_cases ((b : ℝ) - 1) with ⟨hb1, hb2⟩ | ⟨hb1, hb2⟩ <;>
-      rw [ha1, hb1] <;> split_ifs <;> linarith
+  simp only [magicFunctions]
+  let left := |(a : ℝ) - 1|
+  let right := |(b : ℝ) - 1|
+  let value := max left ((left + 1) / 2)
+  have hstep : right - left ≤ (b : ℝ) - a := by
+    have h := abs_add_le ((a : ℝ) - 1) ((b : ℝ) - a)
+    have hsum : (a : ℝ) - 1 + ((b : ℝ) - a) = (b : ℝ) - 1 := by ring
+    rw [hsum, abs_of_nonneg (sub_nonneg.mpr hab')] at h
+    change |(b : ℝ) - 1| - |(a : ℝ) - 1| ≤ _
+    linarith only [h]
+  have hleft : left ≤ value := le_max_left _ _
+  have hhalf : (left + 1) / 2 ≤ value := le_max_right _ _
+  have hfirst : right ≤ value + ((b : ℝ) - a) := by linarith only [hleft, hstep]
+  have hsecond : (right + 1) / 2 ≤ value + ((b : ℝ) - a) := by
+    linarith only [hhalf, hstep, hab']
+  change (a : ℝ) - value ≤ (b : ℝ) - max right ((right + 1) / 2)
+  linarith only [max_le hfirst hsecond]
 
 end MovingSofa
 
@@ -4770,7 +4774,7 @@ private theorem rightAngle_allowedReal_gap_left (n : ℕ) (hn : 2 ≤ n) {t r : 
       change r ∈ Set.Ioo 0 (Real.pi / 2) at hrI
       obtain ⟨hr0, hrT⟩ := hrI
       left
-      constructor <;> linarith [Real.pi_pos]
+      exact ⟨by linarith only [hr0, htT, hδpos], by linarith only [hrT, hδt]⟩
     · have hqI := (rightAngleSet n hn).interior q hq
       change q ∈ Set.Ioo 0 (Real.pi / 2) at hqI
       obtain ⟨hq0, hqT⟩ := hqI
@@ -4781,14 +4785,15 @@ private theorem rightAngle_allowedReal_gap_left (n : ℕ) (hn : 2 ≤ n) {t r : 
         · linarith only [hδpos, htδ, hq0, hqle, Real.pi_pos]
         · linarith only [hqle]
       · right
-        constructor <;> linarith [Real.pi_pos]
+        exact ⟨add_le_add hqge (le_refl _), by linarith only [hqT, ht0, Real.pi_pos]⟩
     · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr
       rcases hr with rfl | rfl <;> left
       all_goals
         change _ ≤ Real.pi / 2 ∧ Real.pi / 2 ≤ _
-        constructor <;> linarith [Real.pi_pos]
+        exact ⟨by linarith only [htT, hδpos, Real.pi_pos],
+          by linarith only [hδt]⟩
   · right
-    constructor <;> linarith [Real.pi_pos]
+    exact ⟨by linarith only [htT, Real.pi_pos], by linarith only [ht0]⟩
 
 private theorem rightAngle_allowedReal_gap_right (n : ℕ) (hn : 2 ≤ n) {t r : ℝ}
     (ht : t ∈ (rightAngleSet n hn).directions)
@@ -4797,7 +4802,7 @@ private theorem rightAngle_allowedReal_gap_right (n : ℕ) (hn : 2 ≤ n) {t r :
       r ∈ Set.Icc (t + polygonStepSize n + Real.pi / 2)
         (t + polygonStepSize n + Real.pi / 2 + Real.pi) := by
   have hδpos : 0 < polygonStepSize n := by simp only [polygonStepSize]; positivity
-  obtain ⟨hδt, htδ⟩ := rightAngleSet_direction_bounds n hn ht
+  have htδ := (rightAngleSet_direction_bounds n hn ht).2
   have htI := (rightAngleSet n hn).interior t ht
   change t ∈ Set.Ioo 0 (Real.pi / 2) at htI
   obtain ⟨ht0, htT⟩ := htI
@@ -4811,23 +4816,23 @@ private theorem rightAngle_allowedReal_gap_right (n : ℕ) (hn : 2 ≤ n) {t r :
       change r ∈ Set.Ioo 0 (Real.pi / 2) at hrI
       obtain ⟨hr0, hrT⟩ := hrI
       left
-      constructor <;> linarith [Real.pi_pos]
+      exact ⟨by linarith only [hr0, htT], by linarith only [hrT, ht0]⟩
     · have hqI := (rightAngleSet n hn).interior q hq
       change q ∈ Set.Ioo 0 (Real.pi / 2) at hqI
       obtain ⟨hq0, hqT⟩ := hqI
       simp only
       rcases rightAngleSet_direction_le_or_succ_le n hn hq ht with hqle | hqge
       · left
-        constructor <;> linarith [Real.pi_pos]
+        exact ⟨by linarith only [hq0, htT, Real.pi_pos], add_le_add hqle (le_refl _)⟩
       · right
-        constructor <;> linarith [Real.pi_pos]
+        exact ⟨add_le_add hqge (le_refl _), by linarith only [hqT, ht0, hδpos, Real.pi_pos]⟩
     · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr
       rcases hr with rfl | rfl <;> left
       all_goals
         change _ ≤ Real.pi / 2 ∧ Real.pi / 2 ≤ _
-        constructor <;> linarith [Real.pi_pos]
+        exact ⟨by linarith only [htT, Real.pi_pos], by linarith only [ht0]⟩
   · right
-    constructor <;> linarith [Real.pi_pos]
+    exact ⟨by linarith only [htδ, Real.pi_pos], by linarith only [ht0, hδpos]⟩
 
 /-- The preceding shifted grid support is attained at the negative left-wall contact. -/
 private theorem rightAngle_supportValue_prev_shift (n : ℕ) (hn : 2 ≤ n)
@@ -7094,6 +7099,22 @@ theorem cap_niche_connected_iff {ω : ℝ} (K : CapSpace ω) :
         (rotatingHallwayParts (K.val : Set Point) (t : Real.Angle)).innerCorner ∈
           (K.val : Set Point)) ↔
       IsConnected ((K.val : Set Point) \ capNiche K)) := by
+  have capNiche_subset_of_corners
+      (hcorner : ∀ t ∈ Set.Ioo 0 ω,
+        (rotatingHallwayParts (K.val : Set Point) (t : Real.Angle)).innerCorner ∉
+          interior (capFan ω) ∨
+        (rotatingHallwayParts (K.val : Set Point) (t : Real.Angle)).innerCorner ∈
+          (K.val : Set Point)) :
+      capNiche K ⊆ (K.val : Set Point) := by
+    intro p hp
+    obtain ⟨t, ht, hpQuad⟩ := Set.mem_iUnion₂.mp hp.2
+    have hpWedge : p ∈ capWedge K t := ⟨hp.1, by
+      rw [(rotatingHallwayParts_formulas (K.val : Set Point) (t : Real.Angle)).2.2.2.2.2.2.2.2]
+      exact hpQuad⟩
+    rcases hcorner t ht with disjoint | corner
+    · exact False.elim
+        (disjoint (innerCorner_mem_interior_capFan_of_mem_capWedge K ht hpWedge))
+    · exact capWedge_subset_of_innerCorner_mem K t ht corner hpWedge
   refine ⟨?_, ?_, ?_⟩
   · constructor
     · intro hsub p hp
@@ -7113,43 +7134,12 @@ theorem cap_niche_connected_iff {ω : ℝ} (K : CapSpace ω) :
         exact hqK (hsub hqN).1
       · exact Or.inl hzFan
     · intro hcorner p hp
-      have hpFan := hp.1
-      obtain ⟨t, ht, hpQuad⟩ := Set.mem_iUnion₂.mp hp.2
-      have hpWedge : p ∈ capWedge K t := ⟨hpFan, by
-        change p ∈ innerQuadrant (K.val : Set Point) t at hpQuad
-        have hf := rotatingHallwayParts_formulas (K.val : Set Point) (t : Real.Angle)
-        rw [hf.2.2.2.2.2.2.2.2]
-        exact hpQuad⟩
-      rcases hcorner t ht with hzout | hzK
-      · exact False.elim (hzout (innerCorner_mem_interior_capFan_of_mem_capWedge K ht hpWedge))
-      · have hpK := capWedge_subset_of_innerCorner_mem K t ht hzK hpWedge
-        refine ⟨hpK, ?_⟩
-        exact fun hpδ ↦ Set.disjoint_left.mp
-          (capNiche_disjoint_upperBoundary_of_subset K fun q hq ↦ by
-            have hqFan := hq.1
-            obtain ⟨u, hu, hqQuad⟩ := Set.mem_iUnion₂.mp hq.2
-            have hqWedge : q ∈ capWedge K u := ⟨hqFan, by
-              have hf := rotatingHallwayParts_formulas (K.val : Set Point) (u : Real.Angle)
-              rw [hf.2.2.2.2.2.2.2.2]
-              exact hqQuad⟩
-            rcases hcorner u hu with hzout | hzmem
-            · exact False.elim
-                (hzout (innerCorner_mem_interior_capFan_of_mem_capWedge K hu hqWedge))
-            · exact capWedge_subset_of_innerCorner_mem K u hu hzmem hqWedge) hp hpδ
+      have hsub := capNiche_subset_of_corners hcorner
+      exact ⟨hsub hp, fun boundary =>
+        Set.disjoint_left.mp (capNiche_disjoint_upperBoundary_of_subset K hsub) hp boundary⟩
   · constructor
     · intro hcorner
-      have hsub : capNiche K ⊆ (K.val : Set Point) := by
-        intro p hp
-        have hpFan := hp.1
-        obtain ⟨t, ht, hpQuad⟩ := Set.mem_iUnion₂.mp hp.2
-        have hpWedge : p ∈ capWedge K t := ⟨hpFan, by
-          have hf := rotatingHallwayParts_formulas (K.val : Set Point) (t : Real.Angle)
-          rw [hf.2.2.2.2.2.2.2.2]
-          exact hpQuad⟩
-        rcases hcorner t ht with hzout | hzmem
-        · exact False.elim
-            (hzout (innerCorner_mem_interior_capFan_of_mem_capWedge K ht hpWedge))
-        · exact capWedge_subset_of_innerCorner_mem K t ht hzmem hpWedge
+      have hsub := capNiche_subset_of_corners hcorner
       have hδS : capUpperBoundary K ⊆ (K.val : Set Point) \ capNiche K := by
         intro q hq
         have hqK : q ∈ (K.val : Set Point) := by

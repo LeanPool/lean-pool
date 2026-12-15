@@ -14,7 +14,7 @@ public import LeanPool.MarkoffModP.BGS.HasseWeil.FiniteExtensionClosedPlaceAlgEq
 public import LeanPool.MarkoffModP.BGS.HasseWeil.FiniteExtensionZetaDegreeIndexOne
 public import LeanPool.MarkoffModP.BGS.HasseWeil.FunctionFieldNormalClosureOriginalCompositum
 
-/- Modified for Lean Pool to reuse the tower lemmas with fewer local instances. -/
+/- Modified for Lean Pool to share the specialization of the tower invariants. -/
 
 /-!
 # The exact constant-extension tower of a function-field normal closure
@@ -406,13 +406,7 @@ private theorem originalCompositum_separable_constantRatFunc
   let e : E ≃ₐ[RatFunc C] M :=
     exactConstantExtensionOriginalCompositumCanonicalRatFuncAlgEquiv
       K F hExact
-  constructor
-  intro x
-  have hx : IsSeparable (RatFunc C) (e.symm x) :=
-    Algebra.IsSeparable.isSeparable (RatFunc C) (e.symm x)
-  have hex : IsSeparable (RatFunc C) (e (e.symm x)) :=
-    (AlgEquiv.isSeparable_iff e).mpr hx
-  simpa using hex
+  exact AlgEquiv.Algebra.isSeparable e
 
 noncomputable instance
     functionFieldNormalClosureOriginalCompositum_isSeparable_over_constantRatFunc
@@ -591,6 +585,63 @@ noncomputable def functionFieldNormalClosureConstantExtensionTowerAlgHom
   exact exactConstantExtensionTowerRatFuncAlgebra C M N S
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
+/-- Specialize the structural invariants with one set of tower instances. -/
+private theorem normalClosureConstantExtension_properties
+    (hExact : algebraicClosure K F = (⊥ : IntermediateField K F)) :
+    let C := FunctionFieldNormalClosureConstantField K F
+    let M := FunctionFieldNormalClosureOriginalCompositum K F hExact
+    let N := FunctionFieldNormalClosure K F
+    letI : Algebra C M :=
+      exactConstantExtensionTowerCanonicalConstantAlgebra C M
+    letI : Algebra C N :=
+      exactConstantExtensionTowerCanonicalConstantAlgebra C N
+    let E_M := ExactConstantExtension C M S
+    let E_N := ExactConstantExtension C N S
+    letI : Field E_M :=
+      functionFieldNormalClosureOriginalCompositumConstantExtensionField
+        K F S hExact
+    letI : Field E_N :=
+      functionFieldNormalClosureConstantExtensionFieldForTower K F S
+    letI : Algebra (RatFunc S) E_M :=
+      functionFieldNormalClosureOriginalCompositumConstantExtensionRatFuncAlgebra
+        K F S hExact
+    letI : Algebra (RatFunc S) E_N :=
+      functionFieldNormalClosureConstantExtensionRatFuncAlgebraForTower K F S
+    letI : Algebra E_M E_N :=
+      functionFieldNormalClosureConstantExtensionTowerAlgebra K F S hExact
+    letI : SMul (RatFunc S) E_M := Algebra.toSMul
+    letI : SMul (RatFunc S) E_N := Algebra.toSMul
+    letI : SMul E_M E_N := Algebra.toSMul
+    letI : Module E_M E_N := Algebra.toModule
+    IsScalarTower (RatFunc S) E_M E_N ∧
+      Module.Finite E_M E_N ∧ IsGalois E_M E_N ∧
+      Module.finrank E_M E_N = Module.finrank M N ∧
+      Nat.card (E_N ≃ₐ[E_M] E_N) = Nat.card (N ≃ₐ[M] N) := by
+  intro C M N
+  let : Algebra (RatFunc C) M :=
+    functionFieldNormalClosureOriginalCompositumConstantRatFuncAlgebra K F hExact
+  let : Algebra (RatFunc C) N :=
+    functionFieldNormalClosureConstantRatFuncAlgebra K F
+  let : IsScalarTower (RatFunc C) M N :=
+    functionFieldNormalClosureOriginalCompositumConstantRatFuncTower K F hExact
+  let : Algebra C M := exactConstantExtensionTowerCanonicalConstantAlgebra C M
+  let : Algebra C N := exactConstantExtensionTowerCanonicalConstantAlgebra C N
+  let : SMul C M := Algebra.toSMul
+  let : SMul C N := Algebra.toSMul
+  let : SMul M N := Algebra.toSMul
+  let : IsScalarTower C M N :=
+    exactConstantExtensionTowerCanonicalConstantScalarTower C M N
+  let : FiniteDimensional M N :=
+    functionFieldNormalClosure_finiteDimensional_over_originalCompositum K F hExact
+  let : IsGalois M N := functionFieldNormalClosure_isGalois_over_originalCompositum K F hExact
+  have exactN := functionFieldNormalClosureConstantField_isExact_for_constantRatFunc K F
+  exact ⟨exactConstantExtensionTower_ratFuncScalarTower C M N S exactN,
+    exactConstantExtensionTower_finiteDimensional C M N S exactN,
+    exactConstantExtensionTower_isGalois C M N S exactN,
+    exactConstantExtensionTower_finrank C M N S exactN,
+    exactConstantExtensionTower_card_aut_eq C M N S exactN⟩
+
+omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 /-- The specialized inclusion and the canonical `S(X)` structures form a
 scalar tower. -/
 theorem functionFieldNormalClosureConstantExtension_ratFuncScalarTower
@@ -620,15 +671,7 @@ theorem functionFieldNormalClosureConstantExtension_ratFuncScalarTower
     letI : SMul (RatFunc S) E_N := Algebra.toSMul
     letI : SMul E_M E_N := Algebra.toSMul
     IsScalarTower (RatFunc S) E_M E_N := by
-  intro C M N
-  let : Algebra (RatFunc C) M :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncAlgebra K F hExact
-  let : Algebra (RatFunc C) N :=
-    functionFieldNormalClosureConstantRatFuncAlgebra K F
-  let : IsScalarTower (RatFunc C) M N :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncTower K F hExact
-  exact exactConstantExtensionTower_ratFuncScalarTower C M N S
-    (functionFieldNormalClosureConstantField_isExact_for_constantRatFunc K F)
+  exact (normalClosureConstantExtension_properties K F S hExact).1
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 /-- The extended normal closure is finite-dimensional over the extended
@@ -654,24 +697,7 @@ theorem
       functionFieldNormalClosureConstantExtensionTowerAlgebra K F S hExact
     letI : Module E_M E_N := Algebra.toModule
     Module.Finite E_M E_N := by
-  intro C M N
-  let : Algebra (RatFunc C) M :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncAlgebra K F hExact
-  let : Algebra (RatFunc C) N :=
-    functionFieldNormalClosureConstantRatFuncAlgebra K F
-  let : IsScalarTower (RatFunc C) M N :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncTower K F hExact
-  let : Algebra C M := exactConstantExtensionTowerCanonicalConstantAlgebra C M
-  let : Algebra C N := exactConstantExtensionTowerCanonicalConstantAlgebra C N
-  let : SMul C M := Algebra.toSMul
-  let : SMul C N := Algebra.toSMul
-  let : SMul M N := Algebra.toSMul
-  let : IsScalarTower C M N :=
-    exactConstantExtensionTowerCanonicalConstantScalarTower C M N
-  let : FiniteDimensional M N :=
-    functionFieldNormalClosure_finiteDimensional_over_originalCompositum K F hExact
-  exact exactConstantExtensionTower_finiteDimensional C M N S
-    (functionFieldNormalClosureConstantField_isExact_for_constantRatFunc K F)
+  exact (normalClosureConstantExtension_properties K F S hExact).2.1
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 /-- The extended normal closure remains Galois over the extended original
@@ -695,25 +721,7 @@ theorem functionFieldNormalClosureConstantExtension_isGalois
     letI : Algebra E_M E_N :=
       functionFieldNormalClosureConstantExtensionTowerAlgebra K F S hExact
     IsGalois E_M E_N := by
-  intro C M N
-  let : Algebra (RatFunc C) M :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncAlgebra K F hExact
-  let : Algebra (RatFunc C) N :=
-    functionFieldNormalClosureConstantRatFuncAlgebra K F
-  let : IsScalarTower (RatFunc C) M N :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncTower K F hExact
-  let : Algebra C M := exactConstantExtensionTowerCanonicalConstantAlgebra C M
-  let : Algebra C N := exactConstantExtensionTowerCanonicalConstantAlgebra C N
-  let : SMul C M := Algebra.toSMul
-  let : SMul C N := Algebra.toSMul
-  let : SMul M N := Algebra.toSMul
-  let : IsScalarTower C M N :=
-    exactConstantExtensionTowerCanonicalConstantScalarTower C M N
-  let : FiniteDimensional M N :=
-    functionFieldNormalClosure_finiteDimensional_over_originalCompositum K F hExact
-  let : IsGalois M N := functionFieldNormalClosure_isGalois_over_originalCompositum K F hExact
-  exact exactConstantExtensionTower_isGalois C M N S
-    (functionFieldNormalClosureConstantField_isExact_for_constantRatFunc K F)
+  exact (normalClosureConstantExtension_properties K F S hExact).2.2.1
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 /-- Extending the full constant field preserves the degree of the normal
@@ -741,24 +749,7 @@ theorem functionFieldNormalClosureConstantExtension_finrank
       functionFieldNormalClosureConstantExtension_finiteDimensional
         K F S hExact
     Module.finrank E_M E_N = Module.finrank M N := by
-  intro C M N
-  let : Algebra (RatFunc C) M :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncAlgebra K F hExact
-  let : Algebra (RatFunc C) N :=
-    functionFieldNormalClosureConstantRatFuncAlgebra K F
-  let : IsScalarTower (RatFunc C) M N :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncTower K F hExact
-  let : Algebra C M := exactConstantExtensionTowerCanonicalConstantAlgebra C M
-  let : Algebra C N := exactConstantExtensionTowerCanonicalConstantAlgebra C N
-  let : SMul C M := Algebra.toSMul
-  let : SMul C N := Algebra.toSMul
-  let : SMul M N := Algebra.toSMul
-  let : IsScalarTower C M N :=
-    exactConstantExtensionTowerCanonicalConstantScalarTower C M N
-  let : FiniteDimensional M N :=
-    functionFieldNormalClosure_finiteDimensional_over_originalCompositum K F hExact
-  exact exactConstantExtensionTower_finrank C M N S
-    (functionFieldNormalClosureConstantField_isExact_for_constantRatFunc K F)
+  exact (normalClosureConstantExtension_properties K F S hExact).2.2.2.1
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 /-- Consequently the specialized tower Galois group has the same
@@ -788,25 +779,7 @@ theorem functionFieldNormalClosureConstantExtension_card_aut_eq
     letI : IsGalois E_M E_N :=
       functionFieldNormalClosureConstantExtension_isGalois K F S hExact
     Nat.card (E_N ≃ₐ[E_M] E_N) = Nat.card (N ≃ₐ[M] N) := by
-  intro C M N
-  let : Algebra (RatFunc C) M :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncAlgebra K F hExact
-  let : Algebra (RatFunc C) N :=
-    functionFieldNormalClosureConstantRatFuncAlgebra K F
-  let : IsScalarTower (RatFunc C) M N :=
-    functionFieldNormalClosureOriginalCompositumConstantRatFuncTower K F hExact
-  let : Algebra C M := exactConstantExtensionTowerCanonicalConstantAlgebra C M
-  let : Algebra C N := exactConstantExtensionTowerCanonicalConstantAlgebra C N
-  let : SMul C M := Algebra.toSMul
-  let : SMul C N := Algebra.toSMul
-  let : SMul M N := Algebra.toSMul
-  let : IsScalarTower C M N :=
-    exactConstantExtensionTowerCanonicalConstantScalarTower C M N
-  let : FiniteDimensional M N :=
-    functionFieldNormalClosure_finiteDimensional_over_originalCompositum K F hExact
-  let : IsGalois M N := functionFieldNormalClosure_isGalois_over_originalCompositum K F hExact
-  exact exactConstantExtensionTower_card_aut_eq C M N S
-    (functionFieldNormalClosureConstantField_isExact_for_constantRatFunc K F)
+  exact (normalClosureConstantExtension_properties K F S hExact).2.2.2.2
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 /-- The rational-place count of the extended original compositum is the

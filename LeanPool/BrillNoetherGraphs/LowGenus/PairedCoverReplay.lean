@@ -6,6 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.BrillNoetherGraphs.LowGenus.CompactCellTreeLookup
+public import LeanPool.BrillNoetherGraphs.Utilities.Foundations.ChunkedLookup
 
 /-!
 # Paired replay of integral closed-cover receipts
@@ -378,5 +379,38 @@ noncomputable def decidableCheckPairedKernel {vertices edges : ℕ} {core : Core
     Decidable (tree.checkPaired forms lookup cells active = true) :=
   decidableCheckPairedKernelWithLookup tree forms lookup cells active
     cells.length (CellTree.coneAt cells) rfl (fun _ => rfl)
+
+/-- Look up a cell cone by skipping blocks of the cell list. -/
+def blockedConeAt {vertices edges : ℕ} {core : Core vertices edges}
+    (cells : List (CoordinateCell core)) (index : ℕ) : List (AffineForm edges) :=
+  (cells.getDByBlock index
+    { divisor := fun _ => 0
+      witness := fun _ =>
+        { alpha := fun _ => 0
+          beta := fun _ => 0
+          potential := fun _ => 0 }
+      cone := [] }).cone
+
+/-- The blocked list scan yields the same cone as the original cell lookup. -/
+theorem blockedConeAt_eq {vertices edges : ℕ} {core : Core vertices edges}
+    (cells : List (CoordinateCell core)) (index : ℕ) :
+    blockedConeAt cells index = CellTree.coneAt cells index := by
+  unfold blockedConeAt CellTree.coneAt
+  rw [List.getDByBlock_eq]
+
+/-- Replay a fixed cover with verified blocked scans for both cells and receipts. -/
+@[instance_reducible]
+noncomputable def decidableCheckPairedWithinBlocks {vertices edges : ℕ}
+    {core : Core vertices edges} (tree : CompactCellTree) (forms : List (AffineForm edges))
+    (chunks : List (ℕ × List FarkasData)) (cells : List (CoordinateCell core))
+    (active : List (AffineForm edges)) (cellCount : ℕ) (count_eq : cellCount = cells.length) :
+    Decidable (tree.checkPaired forms (fun index => List.lookupChunks chunks index { terms := [] })
+      cells active = true) :=
+  @decidable_of_iff _ (tree.checkPaired forms
+      (fun index => List.lookupChunksByBlock chunks index { terms := [] }) cells active = true)
+    (by simp only [List.lookupChunksByBlock_eq])
+    (tree.decidableCheckPairedKernelWithLookup forms
+      (fun index => List.lookupChunksByBlock chunks index { terms := [] })
+      cells active cellCount (blockedConeAt cells) count_eq (blockedConeAt_eq cells))
 
 end AtanasovRanganathan.GenusFiveClosedCover.CompactCellTree

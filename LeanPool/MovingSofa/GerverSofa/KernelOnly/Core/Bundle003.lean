@@ -5,8 +5,9 @@ Authors: Dawid Trela
 -/
 module
 
+import LeanPool.MovingSofa.KernelCertificate -- shake: keep
+
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle001
-public import Mathlib.Tactic.FinCases
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ProductCellBounds
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ExactTaylor
 /-!
@@ -6032,17 +6033,17 @@ attribute [local instance 1100] decideMeshCosine decideMeshSine
 
 theorem cachedCosine_eq : ∀ i : Cell,
     ExactReplay.cosineInterval (cellTimeInterval i) = cachedCosine i := by
-  decide +kernel
+  gerver_kernel_decide
 
 theorem cachedSine_eq : ∀ i : Cell,
     ExactReplay.sineInterval (cellTimeInterval i) = cachedSine i := by
-  decide +kernel
+  gerver_kernel_decide
 
 -- Reuse the checked trigonometric values in the path formulas.
 private theorem cachedPath_eq_from_angles : ∀ i : Cell, cellPathInterval i = cachedPath i := by
   delta cellPathInterval cellPieceInterval
   simp only [cachedSine_eq, cachedCosine_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 theorem cachedPath_eq : ∀ i : Cell, cellPathInterval i = cachedPath i := by
   as_aux_lemma => exact cachedPath_eq_from_angles
@@ -6122,13 +6123,53 @@ private theorem roundedCell_eq : ∀ i : Cell, roundedCell i =
       ProductCellBounds.roundOutward (cachedPath i).2,
       ProductCellBounds.roundOutward (cachedCosine i),
       ProductCellBounds.roundOutward (cachedSine i)) := by
-  decide +kernel
+  gerver_kernel_decide
+
+private theorem roundedPath_y_lo_pos :
+    ∀ i : Cell, 1 ≤ i.val → i.val ≤ 62 → 0 < (roundedCell i).2.1.lo := by
+  gerver_kernel_decide
+
+/-- The rounded lower endpoints certify strict path height on the interior mesh cells. -/
+theorem cachedPath_y_lo_pos (i : Cell) (lower : 1 ≤ i.val) (upper : i.val ≤ 62) :
+    (0 : ℚ) < (cachedPath i).2.lo := by
+  have gridLower := roundedPath_y_lo_pos i lower upper
+  rw [roundedCell_eq] at gridLower
+  change (0 : ℤ) < ⌊(ProductCellBounds.scale : ℚ) * (cachedPath i).2.lo⌋ at gridLower
+  have floorLower : (0 : ℚ) < (⌊(ProductCellBounds.scale : ℚ) * (cachedPath i).2.lo⌋ : ℚ) := by
+    exact_mod_cast gridLower
+  have scalePositive : (0 : ℚ) < ProductCellBounds.scale := by
+    norm_num [ProductCellBounds.scale]
+  apply (mul_lt_mul_iff_right₀ scalePositive).mp
+  simpa only [mul_zero] using floorLower.trans_le (Int.floor_le _)
+
+private theorem roundedCell_has_width : ∀ i : Cell,
+    (roundedCell i).1.lo + 1 < (roundedCell i).1.hi ∧
+    (roundedCell i).2.1.lo + 1 < (roundedCell i).2.1.hi ∧
+    (roundedCell i).2.2.1.lo + 1 < (roundedCell i).2.2.1.hi ∧
+    (roundedCell i).2.2.2.lo + 1 < (roundedCell i).2.2.2.hi := by
+  gerver_kernel_decide
+
+-- If the two floors differ, the original endpoints are ordered.
+private theorem ordered_of_rounded_width (interval : RatInterval)
+    (width : (ProductCellBounds.roundOutward interval).lo + 1 <
+      (ProductCellBounds.roundOutward interval).hi) : interval.lo ≤ interval.hi := by
+  apply le_of_not_gt
+  intro reversed
+  have scaleNonnegative : (0 : ℚ) ≤ ProductCellBounds.scale := by
+    norm_num [ProductCellBounds.scale]
+  have floors := Int.floor_mono (mul_le_mul_of_nonneg_left reversed.le scaleNonnegative)
+  exact (not_lt_of_ge (add_le_add floors (le_refl 1))) width
 
 private theorem cachedIntervals_ordered :
     ∀ i : Cell, (cachedPath i).1.lo ≤ (cachedPath i).1.hi ∧
       (cachedPath i).2.lo ≤ (cachedPath i).2.hi ∧
       (cachedCosine i).lo ≤ (cachedCosine i).hi ∧ (cachedSine i).lo ≤ (cachedSine i).hi := by
-  decide +kernel
+  as_aux_lemma =>
+    intro i
+    have width := roundedCell_has_width i
+    rw [roundedCell_eq] at width
+    exact ⟨ordered_of_rounded_width _ width.1, ordered_of_rounded_width _ width.2.1,
+      ordered_of_rounded_width _ width.2.2.1, ordered_of_rounded_width _ width.2.2.2⟩
 
 -- The exact cache entries have long rational denominators. The rounded checks
 -- use the same mesh and transport their strict bounds to those entries.
@@ -6159,12 +6200,12 @@ private def roundedPathBox : ProductCellBounds.GridInterval × ProductCellBounds
 private theorem roundedPathBox_covers : ∀ j : Cell,
     roundedPathBox.1.Covers (roundedCell j).1 ∧
       roundedPathBox.2.Covers (roundedCell j).2.1 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem roundedPathBox_passes : ∀ i : Cell,
     ProductCellBounds.passes scaledTarget ((roundedCell i).1, (roundedCell i).2.1)
       roundedPathBox (roundedCell i).2.2.1 (roundedCell i).2.2.2 = true := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem roundedBlock_from_box (block : Fin 4) : BlockPasses block := by
   intro offset j

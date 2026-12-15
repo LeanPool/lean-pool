@@ -5,22 +5,9 @@ Authors: Dawid Trela
 -/
 module
 
-public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle002
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle005
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Convex.Deriv
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.DenselyOrdered
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.Order.ProjIcc
-public import Mathlib.Topology.Separation.Hausdorff
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -2982,11 +2969,8 @@ private theorem rot_injective (t : ℝ) : Function.Injective (Romik.rot t) :=
 
 private theorem matchPrime23 :
     Romik.pathPrime2 params params.theta =
-      Romik.pathPrime3 params params.theta := by
-  have h14 := congrFun params_equations (14 : Fin 22)
-  have h15 := congrFun params_equations (15 : Fin 22)
-  simp [Romik.system] at h14 h15
-  apply Prod.ext <;> linarith
+      Romik.pathPrime3 params params.theta :=
+  Stage3.matchPrime23
 
 private theorem pathPrime2_eq_rot (p : Romik.Params) (t : ℝ) :
     Romik.pathPrime2 p t = Romik.rot t (Romik.alphaBeta2 p t) := rfl
@@ -3003,10 +2987,8 @@ private theorem matchAB23 :
 private def reflAB (z : Point) : Point := (-z.2, -z.1)
 
 private theorem ab3_reflect (t : ℝ) :
-    Romik.alphaBeta3 params (T - t) = reflAB (Romik.alphaBeta3 params t) := by
-  dsimp [T, reflAB, Romik.alphaBeta3]
-  rw [Romik.c2_eq_c1_sub_halfPi_of_equations params_equations]
-  ring_nf
+    Romik.alphaBeta3 params (T - t) = reflAB (Romik.alphaBeta3 params t) :=
+  Stage3.ab3_reflect t
 
 /-- Equation pair 20--21 is exactly the first niche contact. -/
 theorem B_eta_eq_path_phi : B eta = Romik.path params params.phi := by
@@ -3112,7 +3094,7 @@ hulls contain the terminal base contacts and have a tiny negative lower hull. -/
 private theorem cached_core_path_cell_lo_pos :
     ∀ i : PartB.Cell, 1 ≤ i.1 → i.1 ≤ 62 →
       (0 : ℚ) < (PartB.cachedPath i).2.lo := by
-  decide +kernel
+  as_aux_lemma => exact PartB.cachedPath_y_lo_pos
 
 private theorem core_path_cell_lo_nonneg :
     ∀ i : PartB.Cell, 1 ≤ i.1 → i.1 ≤ 62 →
@@ -3159,7 +3141,10 @@ theorem D_theta_y_pos : 0 < (D params.theta).2 := by
   have hm12y := congrArg Prod.snd PartB.match12
   have h := B_eta_y_pos
   rw [B_eta_eq_path_phi, path_at_phi] at h
-  nlinarith
+  calc
+    0 < (Romik.path1 params params.phi).2 := h
+    _ = (Romik.path2 params params.phi).2 := hm12y
+    _ = (Romik.path4 params tau).2 := by linarith only [h24', hk]
 
 /-- Nonnegativity of the literal Gerver path on the core interval, transported
 from the already proved Part B interval semantics. -/
@@ -3229,21 +3214,27 @@ private theorem k22_sub_b1_sub_one_nonneg :
     0 ≤ params.k22 - params.b1 - 1 :=
   k22_sub_b1_sub_one_strict.le
 
+private theorem phase2_D_y_lower {t : ℝ} (nonnegative : 0 ≤ t) (upper : t ≤ params.theta) :
+    params.k22 - params.b1 - 1 ≤
+      (Romik.path2 params t).2 - (Romik.alphaBeta2 params t).2 * Real.sin t := by
+  have coefficient : t / 2 - params.b1 - 1 ≤ 0 := by
+    linarith only [b1_lower_crude, theta_upper_crude, upper]
+  have cosineBound : t / 2 - params.b1 - 1 ≤
+      (t / 2 - params.b1 - 1) * Real.cos t := by
+    simpa only [mul_one] using mul_le_mul_of_nonpos_left (Real.cos_le_one t) coefficient
+  have height :
+      (Romik.path2 params t).2 - (Romik.alphaBeta2 params t).2 * Real.sin t =
+        params.k22 + (t / 2 - params.b1 - 1) * Real.cos t - Real.sin t / 2 := by
+    simp only [Romik.path2, Romik.rot, Romik.addK, Romik.alphaBeta2]
+    ring
+  rw [height]
+  linarith only [cosineBound, Real.sin_le nonnegative]
+
 private theorem phase2_D_y_nonneg {t : ℝ}
     (ht0 : 0 ≤ t) (htθ : t ≤ params.theta) :
     0 ≤ (Romik.path2 params t).2 -
       (Romik.alphaBeta2 params t).2 * Real.sin t := by
-  have hz : t / 2 - params.b1 - 1 ≤ 0 := by
-    nlinarith [b1_lower_crude, theta_upper_crude]
-  have hzc : t / 2 - params.b1 - 1 ≤
-      (t / 2 - params.b1 - 1) * Real.cos t := by
-    have hprod : 0 ≤
-        (t / 2 - params.b1 - 1) * (Real.cos t - 1) :=
-      mul_nonneg_of_nonpos_of_nonpos hz (sub_nonpos.mpr (Real.cos_le_one t))
-    nlinarith
-  have hs : Real.sin t ≤ t := Real.sin_le ht0
-  simp [Romik.path2, Romik.rot, Romik.addK, Romik.alphaBeta2]
-  nlinarith [hzc, hs, k22_sub_b1_sub_one_nonneg]
+  exact k22_sub_b1_sub_one_nonneg.trans (phase2_D_y_lower ht0 htθ)
 
 /-- Nonnegative height of the reflected early contact arc. -/
 theorem D_y_nonneg {t : ℝ} (ht : t ∈ Icc (0 : ℝ) params.theta) : 0 ≤ (D t).2 := by
@@ -3341,17 +3332,7 @@ private theorem phase2_D_y_pos {t : ℝ}
     (ht0 : 0 ≤ t) (htθ : t ≤ params.theta) :
     0 < (Romik.path2 params t).2 -
       (Romik.alphaBeta2 params t).2 * Real.sin t := by
-  have hz : t / 2 - params.b1 - 1 ≤ 0 := by
-    nlinarith [b1_lower_crude, theta_upper_crude]
-  have hzc : t / 2 - params.b1 - 1 ≤
-      (t / 2 - params.b1 - 1) * Real.cos t := by
-    have hprod : 0 ≤
-        (t / 2 - params.b1 - 1) * (Real.cos t - 1) :=
-      mul_nonneg_of_nonpos_of_nonpos hz (sub_nonpos.mpr (Real.cos_le_one t))
-    nlinarith
-  have hs : Real.sin t ≤ t := Real.sin_le ht0
-  simp [Romik.path2, Romik.rot, Romik.addK, Romik.alphaBeta2]
-  nlinarith [hzc, hs, k22_sub_b1_sub_one_pos]
+  exact k22_sub_b1_sub_one_pos.trans_le (phase2_D_y_lower ht0 htθ)
 
 /-- Strict height of the early reflected contact arc away from its base endpoint. -/
 theorem D_y_pos {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) params.theta) :
@@ -3405,27 +3386,19 @@ theorem B_y_pos {t : ℝ} (ht : t ∈ Ico eta T) :
     change 0 < (Romik.path params t).2 + alpha t * Real.cos t
     rw [hpath, ha]
     let s : ℝ := T - t
-    have hs0 : 0 ≤ s := by
-      dsimp [s]
-      exact sub_nonneg.mpr ht.2.le
-    have hsθ : s ≤ params.theta := by
-      dsimp [s, eta] at *
-      linarith
-    have hD2 := phase2_D_y_pos hs0 hsθ
-    have hd1 := Romik.d1_eq_quarterPi_sub_b1_of_equations params_equations
-    have hk42 := Romik.k42_eq_k22_of_equations params_equations
-    have hreflect :
-        (Romik.path4 params t).2 +
-            (Romik.alphaBeta4 params t).1 * Real.cos t =
-          (Romik.path2 params s).2 -
-            (Romik.alphaBeta2 params s).2 * Real.sin s := by
-      dsimp [s, T]
-      simp [Romik.path4, Romik.path2, Romik.rot, Romik.addK,
-        Romik.alphaBeta4, Romik.alphaBeta2, hd1, hk42,
-        Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub]
-      ring
-    rw [hreflect]
-    exact hD2
+    have hs0 : 0 ≤ s := sub_nonneg.mpr ht.2.le
+    have hsθ : s ≤ params.theta := sub_le_comm.mp hetaT.le
+    have hflip : T - s = t := by dsimp [s]; ring
+    have hy : (Romik.path4 params t).2 = (Romik.path2 params s).2 := by
+      have h := congrArg Prod.snd (phase24_reflect s)
+      rwa [hflip] at h
+    have hα : (Romik.alphaBeta4 params t).1 = -(Romik.alphaBeta2 params s).2 := by
+      have h := congrArg Prod.fst (Stage3.ab4_reflect_ab2 s)
+      rwa [hflip] at h
+    have hcos : Real.cos t = Real.sin s := by
+      rw [← hflip, T, Real.cos_pi_div_two_sub]
+    rw [hy, hα, hcos]
+    simpa only [neg_mul, sub_eq_add_neg] using phase2_D_y_pos hs0 hsθ
   · have htauT : tau < t := lt_of_not_ge htau
     have hphiT : params.phi < t := lt_trans (lt_trans phi_lt_theta theta_lt_tau) htauT
     have hthetaT : params.theta < t := lt_trans theta_lt_tau htauT
@@ -3447,14 +3420,19 @@ theorem B_y_pos {t : ℝ} (ht : t ∈ Ico eta T) :
     have hsin : Real.sin t < 1 := by
       have hs := Real.sin_lt_sin_of_lt_of_le_pi_div_two
         (x := t) (y := T)
-        (by
-          have ht0 : 0 ≤ t :=
-            le_trans theta_pos.le (le_trans theta_lt_eta.le ht.1)
-          nlinarith [Real.pi_pos])
-        (by simp [T]) ht.2
-      simpa [T] using hs
-    simp [Romik.path5, Romik.rot, Romik.addK, Romik.alphaBeta5, he2, hk52]
-    nlinarith [Real.sin_sq_add_cos_sq t, hsin]
+        ((neg_nonpos.mpr Real.pi_div_two_pos.le).trans
+          (theta_pos.le.trans (theta_lt_eta.le.trans ht.1)))
+        (le_refl _) ht.2
+      simpa only [T, Real.sin_pi_div_two] using hs
+    have height : (Romik.path5 params t).2 + (Romik.alphaBeta5 params t).1 * Real.cos t =
+        (1 - Real.sin t) / 2 := by
+      calc
+        _ = params.e2 * (Real.sin t ^ 2 + Real.cos t ^ 2) - Real.sin t / 2 + params.k52 := by
+          simp only [Romik.path5, Romik.rot, Romik.addK, Romik.alphaBeta5]
+          ring
+        _ = _ := by rw [Real.sin_sq_add_cos_sq, he2, hk52]; ring
+    rw [height]
+    exact div_pos (sub_pos.mpr hsin) (by norm_num)
 
 /-! ## C24: fixed-endpoint separation by a phase-2 Taylor bound and contact monotonicity
 
@@ -3599,21 +3577,21 @@ private theorem phase2_U_phi_nonneg {t : ℝ}
       params.b1 * params.phi + params.b2
   let z2 : ℝ := params.phi / 2 - params.b1 - 1
   let c : ℝ := params.phi / 2 - params.b1
-  have hd0 : 0 ≤ d := by dsimp [d]; linarith
+  have hd0 : 0 ≤ d := sub_nonneg.mpr ht.1
   have hdA : d ≤ (13 / 20 : ℝ) := by
     dsimp [d]
-    linarith [theta_upper_689, phi_lower_crude, ht.2]
-  have hd1 : d ≤ 1 := by linarith
+    linarith only [theta_upper_689, phi_lower_crude, ht.2]
+  have hd1 : d ≤ 1 := hdA.trans (by norm_num)
   have hp0 : 0 ≤ params.phi := phi_pos.le
   have hb1lo := b1_lower_crude
   have hb1hi := b1_upper_crude
   have hz1nonneg : 0 ≤ z1 := by
     have hbp : 0 ≤ (params.b1 + 53 / 100) * params.phi :=
-      mul_nonneg (by linarith) hp0
+      mul_nonneg (by linarith only [hb1lo]) hp0
     have hpp : 0 ≤ params.phi * (1 / 20 - params.phi) :=
-      mul_nonneg hp0 (by linarith [phi_upper_crude])
+      mul_nonneg hp0 (sub_nonneg.mpr phi_upper_crude)
     dsimp [z1]
-    nlinarith [b2_lower_crude, hbp, hpp]
+    linarith only [b2_lower_crude, hbp, hpp, phi_upper_crude]
   have hz1le : z1 ≤ (91 / 100 : ℝ) := by
     have hbp : params.b1 * params.phi ≤ (-527 / 1000 : ℝ) * (39 / 1000 : ℝ) := by
       have h1 := mul_le_mul_of_nonneg_right b1_upper_crude hp0
@@ -3624,35 +3602,34 @@ private theorem phase2_U_phi_nonneg {t : ℝ}
     nlinarith only [b2_upper_921, hbp, hsquare]
   have hz2lo : (-227 / 500 : ℝ) ≤ z2 := by
     dsimp [z2]
-    linarith [phi_lower_crude, b1_upper_crude]
+    linarith only [phi_lower_crude, hb1hi]
   have hz2hi : z2 ≤ 0 := by
     dsimp [z2]
-    linarith [phi_upper_crude, hb1lo]
+    linarith only [phi_upper_crude, hb1lo]
   have hclo : (273 / 500 : ℝ) ≤ c := by
     dsimp [c]
-    linarith [phi_lower_crude, b1_upper_crude]
+    linarith only [phi_lower_crude, hb1hi]
   have hsinU := sin_taylor5_upper hd0 hd1
   have hcosL := cos_taylor6_lower hd0 hd1
   let SU : ℝ := d - d ^ 3 / 6 + d ^ 5 / 120
   let CL : ℝ := -(d ^ 2) / 2 + d ^ 4 / 24 - d ^ 6 / 720
   have hd2le1 : d ^ 2 ≤ 1 := by
-    have hprod : 0 ≤ d * (1 - d) := mul_nonneg hd0 (sub_nonneg.mpr hd1)
-    nlinarith only [hprod, hd1]
+    simpa only [one_pow] using (sq_le_sq₀ hd0 zero_le_one).2 hd1
   have hSU0 : 0 ≤ SU := by
     have hcube : d ^ 3 ≤ d := by
       have hprod : 0 ≤ d * (1 - d ^ 2) :=
         mul_nonneg hd0 (sub_nonneg.mpr hd2le1)
-      nlinarith only [hprod]
+      linarith only [hprod]
     have hd5 : 0 ≤ d ^ 5 := by positivity
     dsimp [SU]
-    nlinarith only [hcube, hd5, hd0]
+    linarith only [hcube, hd5, hd0]
   have hCL0 : CL ≤ 0 := by
     have hd2 : 0 ≤ d ^ 2 := sq_nonneg d
     have hd4le : d ^ 4 ≤ d ^ 2 := by
       have h := mul_nonneg hd2 (sub_nonneg.mpr hd2le1)
-      nlinarith
+      linarith only [h]
     dsimp [CL]
-    nlinarith only [sq_nonneg (d ^ 3), hd4le, hd2]
+    linarith only [sq_nonneg (d ^ 3), hd4le, hd2]
   have hcosm1 : CL ≤ Real.cos d - 1 := by
     dsimp [CL]
     linarith only [hcosL]
@@ -3676,12 +3653,13 @@ private theorem phase2_U_phi_nonneg {t : ℝ}
   let R : ℝ :=
     (14560000 * d ^ 4 + 53048000 * d ^ 3 - 402318800 * d ^ 2 -
       1133187220 * d + 1625028307 : ℝ) / 11520000000
-  have hd2A : d ^ 2 ≤ (13 / 20 : ℝ) ^ 2 := by nlinarith
+  have hd2A : d ^ 2 ≤ (13 / 20 : ℝ) ^ 2 :=
+    (sq_le_sq₀ hd0 (by norm_num)).2 hdA
   have hR : 0 ≤ R := by
     dsimp [R]
     have h3 : 0 ≤ d ^ 3 := by positivity
     have h4 : 0 ≤ d ^ 4 := by positivity
-    nlinarith only [hdA, hd2A, h3, h4]
+    linarith only [hdA, hd2A, h3, h4]
   have hQend : 0 < (71432009 / 230400000000 : ℝ) := by norm_num
   have hQfactor :
       Q - (71432009 / 230400000000 : ℝ) = ((13 / 20 : ℝ) - d) * R := by
@@ -3712,11 +3690,8 @@ private theorem pathPrime1_eq_rot (p : Romik.Params) (t : ℝ) :
     Romik.pathPrime1 p t = Romik.rot t (Romik.alphaBeta1 p t) := rfl
 
 private theorem matchPrime12 :
-    Romik.pathPrime1 params params.phi = Romik.pathPrime2 params params.phi := by
-  have h10 := congrFun params_equations (10 : Fin 22)
-  have h11 := congrFun params_equations (11 : Fin 22)
-  simp [Romik.system] at h10 h11
-  apply Prod.ext <;> linarith
+    Romik.pathPrime1 params params.phi = Romik.pathPrime2 params params.phi :=
+  Stage3.matchPrime12
 
 private theorem matchAB12 :
     Romik.alphaBeta1 params params.phi = Romik.alphaBeta2 params params.phi := by
@@ -3724,19 +3699,12 @@ private theorem matchAB12 :
   simpa [pathPrime1_eq_rot, pathPrime2_eq_rot] using matchPrime12
 
 private theorem ab4_reflect_ab2 (t : ℝ) :
-    Romik.alphaBeta4 params (T - t) = reflAB (Romik.alphaBeta2 params t) := by
-  dsimp [T, reflAB, Romik.alphaBeta4, Romik.alphaBeta2]
-  rw [Romik.d1_eq_quarterPi_sub_b1_of_equations params_equations,
-      Romik.d2_eq_b2_add_quarterPi_correction_of_equations params_equations]
-  ring_nf
+    Romik.alphaBeta4 params (T - t) = reflAB (Romik.alphaBeta2 params t) :=
+  Stage3.ab4_reflect_ab2 t
 
 private theorem ab5_reflect_ab1 (t : ℝ) :
-    Romik.alphaBeta5 params (T - t) = reflAB (Romik.alphaBeta1 params t) := by
-  dsimp [T, reflAB, Romik.alphaBeta5, Romik.alphaBeta1]
-  rw [Romik.e1_eq_a1_of_equations params_equations,
-      Romik.e2_eq_neg_a2_of_equations params_equations]
-  rw [Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub]
-  ring_nf
+    Romik.alphaBeta5 params (T - t) = reflAB (Romik.alphaBeta1 params t) :=
+  Stage3.ab5_reflect_ab1 t
 
 private theorem matchAB34 :
     Romik.alphaBeta3 params eta = Romik.alphaBeta4 params eta := by
@@ -4087,18 +4055,12 @@ private theorem rot_injective_noHidden (t : ℝ) {z w : Point}
   Stage3.rot_injective t h
 
 private theorem matchPrime12_noHidden :
-    Romik.pathPrime1 params params.phi = Romik.pathPrime2 params params.phi := by
-  have h10 := congrFun params_equations (10 : Fin 22)
-  have h11 := congrFun params_equations (11 : Fin 22)
-  simp [Romik.system] at h10 h11
-  exact Prod.ext (by linarith) (by linarith)
+    Romik.pathPrime1 params params.phi = Romik.pathPrime2 params params.phi :=
+  matchPrime12
 
 private theorem matchPrime23_noHidden :
-    Romik.pathPrime2 params params.theta = Romik.pathPrime3 params params.theta := by
-  have h14 := congrFun params_equations (14 : Fin 22)
-  have h15 := congrFun params_equations (15 : Fin 22)
-  simp [Romik.system] at h14 h15
-  exact Prod.ext (by linarith) (by linarith)
+    Romik.pathPrime2 params params.theta = Romik.pathPrime3 params params.theta :=
+  matchPrime23
 
 private theorem pathPrime1_eq_rot_noHidden (p : Romik.Params) (t : ℝ) :
     Romik.pathPrime1 p t = Romik.rot t (Romik.alphaBeta1 p t) := rfl
@@ -4357,7 +4319,7 @@ private theorem alphaBeta1_fst_nonpos_small {s : ℝ}
     (hs0 : 0 ≤ s) (hs20 : s ≤ (1 / 20 : ℝ)) :
     (Romik.alphaBeta1 params s).1 ≤ 0 := by
   have hpi : s ≤ Real.pi := by
-    nlinarith [Real.pi_gt_three]
+    linarith only [hs20, Real.pi_gt_three]
   have hsin0 : 0 ≤ Real.sin s :=
     Real.sin_nonneg_of_nonneg_of_le_pi hs0 hpi
   have hsinLower := Real.sin_ge_sub_cube hs0
@@ -4368,19 +4330,19 @@ private theorem alphaBeta1_fst_nonpos_small {s : ℝ}
   have hcube : 0 ≤ s ^ 2 * ((1 / 20 : ℝ) - s) :=
     mul_nonneg (sq_nonneg s) (sub_nonneg.mpr hs20)
   have hcoef : (12 / 5 : ℝ) ≤ 2 * params.a1 := by
-    nlinarith [a1_lower_six_fifths]
+    linarith only [a1_lower_six_fifths]
   have hmul : (12 / 5 : ℝ) * Real.sin s ≤ 2 * params.a1 * Real.sin s :=
     mul_le_mul_of_nonneg_right hcoef hsin0
   have ha2 := Romik.a2_eq_neg_quarter_of_equations params_equations
   dsimp [Romik.alphaBeta1]
   rw [ha2]
-  nlinarith [hsinLower, hcosLower, hquad, hcube, hmul]
+  linarith only [hsinLower, hcosLower, hquad, hcube, hmul, hs0]
 
 private theorem alphaBeta1_snd_nonneg_small {s : ℝ}
     (hs0 : 0 ≤ s) (hs20 : s ≤ (1 / 20 : ℝ)) :
     0 ≤ (Romik.alphaBeta1 params s).2 := by
   have hpi : s ≤ Real.pi := by
-    nlinarith [Real.pi_gt_three]
+    linarith only [hs20, Real.pi_gt_three]
   have hsin0 : 0 ≤ Real.sin s :=
     Real.sin_nonneg_of_nonneg_of_le_pi hs0 hpi
   have hsinUpper := Real.sin_le hs0
@@ -4388,17 +4350,17 @@ private theorem alphaBeta1_snd_nonneg_small {s : ℝ}
     Real.one_sub_sq_div_two_le_cos
   have hcos0 : 0 ≤ Real.cos s := by
     apply Real.cos_nonneg_of_mem_Icc
-    constructor <;> nlinarith [Real.pi_gt_three]
+    constructor <;> linarith only [hs0, hs20, Real.pi_gt_three]
   have hquad : 0 ≤ s * ((1 / 20 : ℝ) - s) :=
     mul_nonneg hs0 (sub_nonneg.mpr hs20)
   have hcoef : (12 / 5 : ℝ) ≤ 2 * params.a1 := by
-    nlinarith [a1_lower_six_fifths]
+    linarith only [a1_lower_six_fifths]
   have hmul : (12 / 5 : ℝ) * Real.cos s ≤ 2 * params.a1 * Real.cos s :=
     mul_le_mul_of_nonneg_right hcoef hcos0
   have ha2 := Romik.a2_eq_neg_quarter_of_equations params_equations
   dsimp [Romik.alphaBeta1]
   rw [ha2]
-  nlinarith [hsinUpper, hcosLower, hquad, hmul]
+  linarith only [hsinUpper, hcosLower, hquad, hmul, hs20]
 
 private theorem alphaBeta5_fst_nonpos_tail {t : ℝ}
     (ht : t ∈ Icc tau T) :
@@ -5778,22 +5740,17 @@ private theorem phase1_diag_deriv_nonneg {t s : ℝ}
   have hs20 : s ≤ (1 / 20 : ℝ) :=
     le_trans hsphi phi_le_one_twentieth_diag
   have hd0 : 0 ≤ s - t := sub_nonneg.mpr hts
-  have hd20 : s - t ≤ (1 / 20 : ℝ) := by linarith
-  have hdpi : s - t ≤ Real.pi := by nlinarith [Real.pi_gt_three]
-  have hsin0 : 0 ≤ Real.sin (s - t) :=
-    Real.sin_nonneg_of_nonneg_of_le_pi hd0 hdpi
+  have hd20 : s - t ≤ (1 / 20 : ℝ) := (sub_le_self s ht0).trans hs20
   have hsinUpper := Real.sin_le hd0
   have hcosLower : 1 - (s - t) ^ 2 / 2 ≤ Real.cos (s - t) :=
     Real.one_sub_sq_div_two_le_cos
   have hcosUpper := Real.cos_le_one (s - t)
   have hdiff : (9 / 10 : ℝ) ≤
       Real.cos (s - t) - Real.sin (s - t) := by
-    nlinarith [hcosLower, hsinUpper, sq_nonneg (s - t),
-      mul_nonneg hd0 (sub_nonneg.mpr hd20)]
-  have hsum0 : 0 ≤ Real.cos (s - t) + Real.sin (s - t) := by
-    nlinarith
+    have hsq := (sq_le_sq₀ hd0 (by norm_num : (0 : ℝ) ≤ 1 / 20)).2 hd20
+    linarith only [hcosLower, hsinUpper, hd20, hsq]
   have hsumUpper : Real.cos (s - t) + Real.sin (s - t) ≤ (21 / 20 : ℝ) := by
-    nlinarith
+    linarith only [hcosUpper, hsinUpper, hd20]
   have haLo := phase1_alpha_lower hs0 hs20
   have haHi := phase1_alpha_nonpos_diag hs0 hs20
   have hbLo := phase1_beta_lower hs0 hs20
@@ -5803,18 +5760,16 @@ private theorem phase1_diag_deriv_nonneg {t s : ℝ}
     have hmul1 := mul_le_mul_of_nonpos_left hsumUpper haHi
     have hmul2 := mul_le_mul_of_nonneg_right haLo
       (show 0 ≤ (21 / 20 : ℝ) by norm_num)
-    nlinarith
+    linarith only [hmul1, hmul2]
   have hbProd : (117 / 100 : ℝ) ≤
       (Romik.alphaBeta1 params s).2 *
         (Real.cos (s - t) - Real.sin (s - t)) := by
-    have hdiff0 : 0 ≤ Real.cos (s - t) - Real.sin (s - t) := by linarith
-    have hb0 : 0 ≤ (Romik.alphaBeta1 params s).2 := by linarith
-    nlinarith [mul_nonneg
-      ((show 0 ≤ (Romik.alphaBeta1 params s).2 - 13 / 10 by linarith)) hdiff0,
-      mul_nonneg (show 0 ≤ (13 / 10 : ℝ) by norm_num)
-        (show 0 ≤ Real.cos (s - t) - Real.sin (s - t) - 9 / 10 by linarith)]
+    calc
+      (117 / 100 : ℝ) = (13 / 10) * (9 / 10) := by norm_num
+      _ ≤ _ := mul_le_mul hbLo hdiff (by norm_num)
+        ((by norm_num : (0 : ℝ) ≤ 13 / 10).trans hbLo)
   rw [dot_rot_phase1_diag]
-  linarith
+  linarith only [haProd, hbProd]
 
 private theorem dot_path1_diag_hasDerivAt (t s : ℝ) :
     HasDerivAt (fun r => dot (Romik.path1 params r) (u t + v t))
