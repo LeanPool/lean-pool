@@ -28,6 +28,7 @@ noncomputable section
 def cubePair (f : RealCube) : CubeQuat × CubeQuat :=
   (⟨f 0, -f 6, -f 3, -f 5⟩, ⟨f 1, -f 7, f 2, f 4⟩)
 
+/-- Reconstruct a cube from the even and odd quaternion coefficients. -/
 def fromCubePair (v : CubeQuat × CubeQuat) : RealCube :=
   v.1.act (cubeBasis 0) + v.2.act (cubeBasis 1)
 
@@ -42,6 +43,7 @@ theorem cubePair_from (v : CubeQuat × CubeQuat) : cubePair (fromCubePair v) = v
     simp [fromCubePair, cubePair, CubeQuat.act_apply, cubeA_apply, realCubeK_apply,
       cubicalBit1, cubicalBit2, cubicalFlip0, cubicalFlip1, cubicalFlip2, cubeBasis]
 
+/-- Bijection between eight real amplitudes and two parity-ordered quaternions. -/
 def cubeQuaternionSpinor : RealCube ≃ CubeQuat × CubeQuat where
   toFun := cubePair
   invFun := fromCubePair
@@ -65,6 +67,7 @@ theorem cube_two_generators (f : RealCube) :
   change fromCubePair v = f at hv
   rw [← hv, cubePair_from]
 
+/-- Sum of squared real amplitudes over the eight corners. -/
 def cubeWeight (f : RealCube) : ℝ := ∑ c, (f c)^2
 
 theorem cubeWeight_pair (f : RealCube) :

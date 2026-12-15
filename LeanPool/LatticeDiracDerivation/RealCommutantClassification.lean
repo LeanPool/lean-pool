@@ -24,6 +24,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Unit impulse supported at corner j. -/
 def cubeBasis (j : CubicalCorner) : RealCube := fun c => if c = j then 1 else 0
 
 theorem cubeBasis_expand (f : RealCube) : f = ∑ j, f j • cubeBasis j := by

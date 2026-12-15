@@ -26,8 +26,10 @@ noncomputable section
 
 namespace CubeQuat
 
+/-- Quaternion coordinates of the signed yz flip K. -/
 def axisK : CubeQuat := ⟨0, 0, 1, 0⟩
 
+/-- Quaternion coordinates of the signed xy flip A. -/
 def axisA : CubeQuat := ⟨0, 1, 0, 0⟩
 
 theorem axisK_act : axisK.act = realCubeK := by simp [act, axisK]

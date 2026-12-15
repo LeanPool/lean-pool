@@ -38,6 +38,7 @@ theorem cubeA_complex : CubeComplex cubeA := by
 
 namespace CubeQuat
 
+/-- Purely imaginary quaternions whose three imaginary coefficients have unit length. -/
 def OnSphere (q : CubeQuat) : Prop :=
   q.r = 0 ∧ q.i^2 + q.j^2 + q.k^2 = 1
 

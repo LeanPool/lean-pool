@@ -46,13 +46,16 @@ theorem prod_assoc (p q s : CubeQuat) : (p.prod q).prod s = p.prod (q.prod s) :=
   apply cubeAct_injective
   simp only [act_prod, mul_assoc]
 
+/-- Embed a real scalar as a quaternion with vanishing imaginary part. -/
 def scalar (t : ℝ) : CubeQuat := ⟨t, 0, 0, 0⟩
 
 theorem act_scalar (t : ℝ) : (scalar t).act = t • (1 : CubeEnd) := by
   simp [act, scalar]
 
+/-- Quaternion conjugation reverses all three imaginary coefficients. -/
 def conj (p : CubeQuat) : CubeQuat := ⟨p.r, -p.i, -p.j, -p.k⟩
 
+/-- Sum of the squares of the four real quaternion coordinates. -/
 def lengthSq (p : CubeQuat) : ℝ := p.r^2 + p.i^2 + p.j^2 + p.k^2
 
 theorem prod_conj (p : CubeQuat) : p.prod p.conj = scalar p.lengthSq := by

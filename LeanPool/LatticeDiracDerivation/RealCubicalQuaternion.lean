@@ -24,6 +24,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Real-linear endomorphisms of the eight real corner amplitudes. -/
 abbrev CubeEnd := Module.End ℝ RealCube
 
 /-- Symmetries of the signed incidence and parity operators. -/
@@ -99,13 +100,18 @@ theorem cubeA_anticommutes_K (f : RealCube) :
 
 /-- Coordinates in the ordered basis (identity, A, K, AK). -/
 @[ext] structure CubeQuat where
+  /-- Coefficient of the identity operator. -/
   r : ℝ
+  /-- Coefficient of the signed xy flip A. -/
   i : ℝ
+  /-- Coefficient of the signed yz flip K. -/
   j : ℝ
+  /-- Coefficient of the ordered product AK. -/
   k : ℝ
 
 namespace CubeQuat
 
+/-- Real-linear action of a quaternion in the ordered basis of signed cube operators. -/
 def act (q : CubeQuat) : CubeEnd :=
   q.r • (1 : CubeEnd) + q.i • cubeA + q.j • realCubeK + q.k • (cubeA * realCubeK)
 
