@@ -13,6 +13,7 @@ public import LeanPool.ErdosMatchingThree.Biased.Corollaries
 public import LeanPool.ErdosMatchingThree.Biased.Induction
 public import LeanPool.ErdosMatchingThree.Biased.Main
 public import LeanPool.ErdosMatchingThree.Biased.Potential
+public import LeanPool.ErdosMatchingThree.Biased.Remarks
 public import LeanPool.ErdosMatchingThree.Biased.Shifting
 public import LeanPool.ErdosMatchingThree.Biased.SmallStep
 public import LeanPool.ErdosMatchingThree.Biased.TableStep
@@ -20,6 +21,7 @@ public import LeanPool.ErdosMatchingThree.CertificateForms
 public import LeanPool.ErdosMatchingThree.Submission
 public import LeanPool.ErdosMatchingThree.Uniform.Certificate
 public import LeanPool.ErdosMatchingThree.Uniform.Compare
+public import LeanPool.ErdosMatchingThree.Uniform.Corollary
 public import LeanPool.ErdosMatchingThree.Uniform.Cube
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Boundary

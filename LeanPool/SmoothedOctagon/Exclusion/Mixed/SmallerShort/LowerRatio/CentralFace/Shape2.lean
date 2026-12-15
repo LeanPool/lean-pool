@@ -10,6 +10,7 @@ module
 
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape1
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2.CurvatureSign
+import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LowerRatio.CentralFace.Shape2.CurvatureTranslation
 
 /-!
 # Smaller-short window, lower ratio, central face: the curvature signs of the second test
@@ -133,7 +134,8 @@ theorem lrcPy3x_eq (x a : ℝ) : lrcPy3x x a = lrcPy3s (x - 41 / 25) ((1013 * x 
   ring
 
 theorem lrcPcx_eq (x a : ℝ) : lrcPcx x a = lrcPcs (x - 41 / 25) ((1013 * x + 676) / 2340 - a) := by
-  unfold lrcPcx lrcPcs
-  ring
+  have shiftX : x - 41 / 25 + 41 / 25 = x := sub_add_cancel _ _
+  simpa only [shiftX, sub_sub_cancel] using
+    lrcPcx_translated (x - 41 / 25) ((1013 * x + 676) / 2340 - a)
 
 end SmoothedOctagon

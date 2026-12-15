@@ -11,6 +11,8 @@ public import LeanPool.ClassicalGraphColouring.Galvin.GaleShapley
 public import LeanPool.ClassicalGraphColouring.Galvin.Galvin
 public import LeanPool.ClassicalGraphColouring.Galvin.Kernel
 public import LeanPool.ClassicalGraphColouring.Galvin.Orientation
+public import LeanPool.ClassicalGraphColouring.GalvinMultigraph.Gadget
+public import LeanPool.ClassicalGraphColouring.GalvinMultigraph.Main
 public import LeanPool.ClassicalGraphColouring.Konig.Basic
 public import LeanPool.ClassicalGraphColouring.Orientations.GallaiRoy
 public import LeanPool.ClassicalGraphColouring.Spectrum.Bounds

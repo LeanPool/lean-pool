@@ -6,7 +6,10 @@ summary: >-
   A stable-matching theorem for strict preferences and incomplete acceptability
   lists supplies kernels for Galvin's orientation of the line graph. This gives
   list edge colouring from lists of size at least the maximum degree and the
-  Dinitz array theorem. Gallai–Hasse–Roy–Vitaver relates graph colourings to
+  Dinitz array theorem. A bipartite gadget derives Galvin's original multigraph
+  theorem from Lean Pool's simple-graph formalization, counting parallel edges
+  in the degree.
+  Gallai–Hasse–Roy–Vitaver relates graph colourings to
   directed paths (with a bridge to Lean Pool's digraph simple-path API), while
   Wilf's and Hoffman's eigenvalue bounds control the
   chromatic and independence numbers. Two interface corollaries turn the
@@ -26,7 +29,11 @@ source:
   github_repo: jtraverso/galvin-dinitz
   commit: 0aa98fc17e1e96ec408f7bad3198ce37a08d26fc
   note: >-
-    Formalizes the finite simple-graph case. The Kőnig edge-colouring proof
+    The original pin supplies the finite simple-graph case. The multigraph port uses
+    jtraverso/galvin-dinitz at 84dcda4c2a760f2b52b7e813affe7e6968f8bfce. Ordinary
+    multigraph edge colouring is a corollary of the list theorem in this endpoint
+    model and also follows from the Kőnig theorem for indexed multigraphs in Tau Ceti.
+    The original simple-graph Kőnig proof
     comes from jtraverso/konig-edge-colouring at
     7c60f7efb69c1747aaf39e5dfa7a89d907cd84ef (Palomar
     PALOMAR-2026-10-15-000019). The Galvin, Dinitz and stable-matching
@@ -42,6 +49,7 @@ provenance: AI
 main_declarations:
 - Galvin.galvin
 - SpectralBounds.hoffman_chromatic
+- GalvinMultigraph.galvin
 main_results:
 - declaration: Konig.lineGraph_colorable_of_colorable_two
   informal: >-
@@ -107,6 +115,13 @@ main_results:
     Every finite graph has an orientation whose directed paths have at most
     floor of its largest adjacency eigenvalue plus one vertices.
   source_ref: Interface corollary of the proved Wilf and Gallai–Roy theorems.
+- declaration: GalvinMultigraph.galvin
+  informal: >-
+    In a finite bipartite multigraph, lists of size at least the maximum incidence
+    degree admit a proper edge colouring. Distinct parallel edges receive distinct colours.
+  source_ref: Galvin (1995), Theorem 4.1, doi:10.1006/jctb.1995.1011.
+    The port uses the simple-graph gadget reduction from jtraverso/galvin-dinitz
+    at 84dcda4c2a760f2b52b7e813affe7e6968f8bfce.
 tags:
 - graph-theory
 - edge-colouring

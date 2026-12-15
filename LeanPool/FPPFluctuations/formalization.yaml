@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Fluctuations and curvature in planar first-passage percolation
+  description: Proves cube-root fluctuation upper bounds for planar continuum first-passage percolation
+    driven by Gaussian white noise or homogeneous Poisson noise of positive intensity. The shared
+    continuum model assumes a jointly measurable density of the noise configuration and point,
+    uniformly bounded above and away from zero. At each point the density is determined by
+    the noise in the closed unit ball centered there. It is equivariant when the configuration
+    and point are translated or rotated together.
+    The square-lattice results use i.i.d. nonnegative nearest-neighbor edge weights with a common
+    law F having an exponential moment, and a norm satisfying the almost-sure time-constant limits.
+    With F useful, they prove cube-root bounds for standard deviation and mean error, stretched
+    exponential tails, and positive Hölder continuous curvature in a limit-shape chart. When F
+    assigns mass less than one half to its essential minimum, they also relate variance to second
+    differences of the time constant. Usefulness requires mass at the essential minimum strictly below
+    the ordinary bond-percolation threshold when the minimum is zero, and below the oriented
+    threshold when it is positive.
+  authors:
+  - Scott Armstrong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60K35
+  - 60D05
+  - 82B43
+sources:
+- title: Two sources and the fluctuation scale in planar first-passage percolation
+  relationship: formalizes
+  id: https://github.com/scottnarmstrong/FPP-fluctuations/blob/09bbde53f39e608c71b10a8b75eff231efcb7725/paper/growth.tex
+- title: Curvature and conditional crossings in planar first-passage percolation
+  relationship: formalizes
+  id: https://github.com/scottnarmstrong/FPP-fluctuations/blob/09bbde53f39e608c71b10a8b75eff231efcb7725/paper/lattice/regularity.tex
+- title: The fluctuation scale from a single second difference in planar first-passage percolation
+  relationship: formalizes
+  id: https://github.com/scottnarmstrong/FPP-fluctuations/blob/09bbde53f39e608c71b10a8b75eff231efcb7725/paper/lattice/intrinsic.tex
+- title: Endpoint penalties and fluctuations in planar lattice first-passage percolation
+  relationship: formalizes
+  id: https://github.com/scottnarmstrong/FPP-fluctuations/blob/09bbde53f39e608c71b10a8b75eff231efcb7725/paper/lattice/aperture.tex
+- title: Fluctuations and curvature in planar first-passage percolation
+  relationship: formalizes
+  id: https://github.com/scottnarmstrong/FPP-fluctuations/blob/09bbde53f39e608c71b10a8b75eff231efcb7725/paper/planar/planar.tex
+  note: The proof uses erratum PF-1 for equation (23.14), the input restrictions of PF-3
+    for products of local changes, and the mean pattern bound of PF-4 and PD-4 in the
+    pinned upstream lean/ledger/PLANAR-FINDINGS.md and lean/ledger/PLANAR-DEVIATIONS.md.
+related_formalizations:
+- name: FPP-fluctuations
+  id: https://github.com/scottnarmstrong/FPP-fluctuations/tree/09bbde53f39e608c71b10a8b75eff231efcb7725
+  relationship: adapts
+  note: Lean source revision 09bbde53f39e608c71b10a8b75eff231efcb7725.
+- name: FPP-Geodesics
+  id: https://github.com/nitromannitol/FPP-Geodesics/tree/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd
+  relationship: adapts
+  note: Supporting modules were adapted from revision 9e730be7ed4d18f8fbc5b5d78447c65f77e258cd,
+    with the pool’s shape-theorem modules reused directly.
+- name: FPP-variance
+  id: https://github.com/nitromannitol/FPP-variance/tree/95ee324efc21343ba0149ef092418dffaf728ace
+  relationship: adapts
+  note: Supporting modules were adapted from revision 95ee324efc21343ba0149ef092418dffaf728ace.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise
+  - declaration: FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess
+  - declaration: FPPFluctuations.variance_passageTime_le_rpow_of_isWhiteNoise
+  - declaration: FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess
+  - declaration: FPPLattice.evariance_passageTime_rpow_bounds_of_atom_lt_half
+  - declaration: FPPLattice.isC1HolderOnCircle_timeConstant_of_atom_lt_half
+  - declaration: FPPLattice.passageTime_scaleR_bounds_of_atom_lt_half
+  - declaration: FPPLattice.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half
+  - declaration: FPPLattice.secondDiff_ge_of_evariance_le_of_atom_lt_half
+  - declaration: FPPLattice.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half
+  - declaration: FPPLattice.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half
+  - declaration: FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful
+  - declaration: FPPCurvature.measure_abs_passageTime_sub_gt_le_of_useful
+  - declaration: FPPCurvature.contDiff_two_slopeCost_of_useful
+  - declaration: FPPCurvature.curvature_limitShape_pos_holder_of_useful
+automation:
+  methods:
+  - method: autonomous
+  notes: The upstream README credits Codex and Claude agents with writing and auditing the Lean
+    under Scott Armstrong’s direction.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

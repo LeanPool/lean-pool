@@ -25,6 +25,10 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
+public import LeanPool.StochasticAnalysisToolkit.LindebergFellerConverse
+public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
+public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
+public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
 public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
 public import LeanPool.StochasticAnalysisToolkit.Kakutani
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovConvexCorrelated
@@ -346,6 +350,73 @@ public theorem problem_infinitePi_poissonMeasure_equivalent_iff :
           Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ∧
         Measure.infinitePi (fun i ↦ poissonMeasure (m i)) ≪
           Measure.infinitePi (fun i ↦ poissonMeasure (φ i * m i))) ↔ g = 1 :=
+  sorry
+
+public theorem problem_lindeberg_of_tendstoInDistribution_sum :
+    ∀ {Ω : ℕ → Type*} {_mΩ : ∀ n, MeasurableSpace (Ω n)} {P : (n : ℕ) → Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (P n)] {Ω' : Type*} {_mΩ' : MeasurableSpace Ω'}
+      {P' : Measure Ω'} [IsProbabilityMeasure P'] {Y : Ω' → ℝ} {ι : ℕ → Type*}
+      [∀ n, Fintype (ι n)] {X : (n : ℕ) → ι n → Ω n → ℝ}
+      (_hY : HasLaw Y (gaussianReal 0 1) P') (_hindep : ∀ n, iIndepFun (X n) (P n))
+      (_hL2 : ∀ n i, MemLp (X n i) 2 (P n)) (_h0 : ∀ n i, (P n)[X n i] = 0)
+      (_hvar : ∀ᶠ n in Filter.atTop, ∑ i, Var[X n i; P n] = 1)
+      (_hmax : ∀ δ > 0, ∀ᶠ n in Filter.atTop, ∀ i, Var[X n i; P n] ≤ δ)
+      (_hclt : TendstoInDistribution (fun n ω ↦ ∑ i, X n i ω) Filter.atTop Y P P'),
+      ∀ ε > 0, Filter.Tendsto
+        (fun n ↦ ∑ i, (P n)[{ω | ε ≤ |X n i ω|}.indicator (fun ω ↦ X n i ω ^ 2)])
+        Filter.atTop (nhds 0) :=
+  sorry
+
+public theorem problem_tendstoInDistribution_sum_iff_lindeberg :
+    ∀ {Ω : ℕ → Type*} {_mΩ : ∀ n, MeasurableSpace (Ω n)} {P : (n : ℕ) → Measure (Ω n)}
+      [∀ n, IsProbabilityMeasure (P n)] {Ω' : Type*} {_mΩ' : MeasurableSpace Ω'}
+      {P' : Measure Ω'} [IsProbabilityMeasure P'] {Y : Ω' → ℝ} {ι : ℕ → Type*}
+      [∀ n, Fintype (ι n)] {X : (n : ℕ) → ι n → Ω n → ℝ}
+      (_hY : HasLaw Y (gaussianReal 0 1) P') (_hindep : ∀ n, iIndepFun (X n) (P n))
+      (_hL2 : ∀ n i, MemLp (X n i) 2 (P n)) (_h0 : ∀ n i, (P n)[X n i] = 0)
+      (_hvar : ∀ᶠ n in Filter.atTop, ∑ i, Var[X n i; P n] = 1)
+      (_hmax : ∀ δ > 0, ∀ᶠ n in Filter.atTop, ∀ i, Var[X n i; P n] ≤ δ),
+      TendstoInDistribution (fun n ω ↦ ∑ i, X n i ω) Filter.atTop Y P P' ↔
+        ∀ ε > 0, Filter.Tendsto
+          (fun n ↦ ∑ i, (P n)[{ω | ε ≤ |X n i ω|}.indicator (fun ω ↦ X n i ω ^ 2)])
+          Filter.atTop (nhds 0) :=
+  sorry
+
+public theorem problem_abs_integral_sub_gaussianReal_le_fourthMoment_pi :
+    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
+      {μ : ∀ i, Measure (Ω i)} [∀ i, IsProbabilityMeasure (μ i)] {F : (∀ i, Ω i) → ℝ}
+      (_hFm : Measurable F) (_hF4 : MemLp F 4 (Measure.pi μ)) {k : ℕ} (_hk : 1 ≤ k)
+      (_hL : ∀ᵐ x ∂Measure.pi μ, ∑ a, (F x - ProductMalliavin.condOn μ {a} F x) = k * F x)
+      (_hq : ∀ S : Finset ι, 2 * k < #S →
+        ProductMalliavin.hoeffding μ S (fun x => F x ^ 2 - 1) =ᵐ[Measure.pi μ] 0)
+      (_h2 : ∫ x, F x ^ 2 ∂Measure.pi μ = 1) {h : ℝ → ℝ} (_hh : LipschitzWith 1 h),
+      |∫ x, h (F x) ∂Measure.pi μ - ∫ z, h z ∂gaussianReal 0 1| ≤
+        √(2 / Real.pi) * √((∫ x, F x ^ 4 ∂Measure.pi μ - 3) / 3 +
+          ProductMalliavin.remainderPi μ F / (12 * k)) +
+          √(ProductMalliavin.remainderPi μ F / (2 * k)) :=
+  sorry
+
+public theorem problem_steinSolution_indicator_Iic :
+    ∀ (z : ℝ), steinSolution ((Set.Iic z).indicator 1) = steinKolmogorov z :=
+  sorry
+
+public theorem problem_abs_steinKolmogorovDeriv_le :
+    ∀ (z w : ℝ), |steinKolmogorovDeriv z w| ≤ 1 :=
+  sorry
+
+public theorem problem_tendstoInDistribution_gaussian_of_mul_add_mul :
+    ∀ {Ω : ℕ → Type*} {_mΩ : ∀ k, MeasurableSpace (Ω k)} {μ : (k : ℕ) → Measure (Ω k)}
+      [∀ k, IsProbabilityMeasure (μ k)] {U V : (k : ℕ) → Ω k → ℝ}
+      (_hind : ∀ k, IndepFun (U k) (V k) (μ k))
+      (_hU2 : ∀ k, MemLp (U k) 2 (μ k)) (_hV2 : ∀ k, MemLp (V k) 2 (μ k))
+      (_hU1 : ∀ k, ∫ ω, U k ω ^ 2 ∂μ k ≤ 1) (_hV1 : ∀ k, ∫ ω, V k ω ^ 2 ∂μ k ≤ 1)
+      {a b : ℕ → ℝ} {a₀ b₀ : ℝ} (_ha : Filter.Tendsto a Filter.atTop (nhds a₀))
+      (_hb : Filter.Tendsto b Filter.atTop (nhds b₀))
+      (_hab : a₀ ^ 2 + b₀ ^ 2 = 1) (_hb₀ : b₀ ≠ 0)
+      (_hU : a₀ = 0 ∨ TendstoInDistribution U Filter.atTop id μ (gaussianReal 0 1))
+      (_hS : TendstoInDistribution (fun k ω => a k * U k ω + b k * V k ω) Filter.atTop id μ
+        (gaussianReal 0 1)),
+      TendstoInDistribution V Filter.atTop id μ (gaussianReal 0 1) :=
   sorry
 
 public theorem problem_integral_steinOperator_eq_zero_iff :

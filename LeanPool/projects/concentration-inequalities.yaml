@@ -1,8 +1,9 @@
 slug: concentration-inequalities
 title: Bennett--Bernstein, Freedman, and Hoeffding concentration inequalities
 summary: Develops variance-sensitive sub-gamma moment-generating-function estimates,
-  Bennett and Bernstein bounds, a Freedman--Bernstein upper tail for finite adapted
-  sums, conditional and independent-variable Hoeffding inequalities.
+  Bennett and Bernstein bounds, and conditional and independent-variable Hoeffding inequalities.
+  The original fixed-time Freedman--Bernstein bound for adapted sums has maximal and anytime
+  extensions developed in Lean Pool.
 branch: probability theory and probabilistic combinatorics
 entry_module: LeanPool.ConcentrationInequalities
 authors:
@@ -20,6 +21,8 @@ status: verified
 provenance: AI
 main_declarations:
 - Contrib.Freedman.subgamma_bernstein_tail
+- Contrib.Freedman.subgamma_bernstein_maximal
+- Contrib.Freedman.subgamma_bernstein_anytime
 main_results:
 - declaration: Contrib.Bennett.hasSubgammaMGF_of_bounded_above
   informal: A centered real random variable bounded above by a positive constant,
@@ -28,6 +31,18 @@ main_results:
 - declaration: Contrib.Freedman.subgamma_bernstein_tail
   informal: A finite adapted sum of conditionally sub-gamma increments satisfies the
     corresponding variance-sensitive Freedman--Bernstein upper-tail bound.
+  source_ref: The fixed-time theorem in the pinned upstream FreedmanBernstein.lean.
+- declaration: Contrib.Freedman.subgamma_bernstein_maximal
+  informal: For a strongly adapted sequence with a sub-gamma initial increment and conditionally
+    sub-gamma later increments, the probability that any nonempty prefix of the first n increments
+    reaches a nonnegative threshold obeys the Bernstein bound with a positive scale and a positive
+    deterministic budget for the sum of the first n variance factors.
+  source_ref: Lean Pool extension of the pinned fixed-time Freedman--Bernstein theorem.
+- declaration: Contrib.Freedman.subgamma_bernstein_anytime
+  informal: Under the same adapted sub-gamma assumptions and with a positive scale, one positive
+    deterministic budget for every finite prefix controls the probability of ever reaching a
+    nonnegative threshold over the entire sequence.
+  source_ref: Lean Pool extension of the pinned fixed-time Freedman--Bernstein theorem.
 - declaration: Contrib.ConditionalHoeffding.hasCondSubgaussianMGF_of_mem_Icc
   informal: A bounded random variable with zero conditional expectation satisfies
     a conditional Hoeffding sub-Gaussian moment-generating-function estimate.

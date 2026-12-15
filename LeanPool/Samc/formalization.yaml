@@ -1,0 +1,150 @@
+version: v0.4
+project:
+  name: Connectivity of the SAMC state space
+  description: Let G be a finite, simple, connected, bipartite graph and let k be
+    a positive integer. If G has a spanning 2-factor whose cycles all have more than
+    2k vertices, then any two spanning configurations consisting of exactly k nontrivial
+    paths and any number of cycles are connected by a finite sequence of legal endpoint
+    edge swaps. The formalization follows the maximal-neighborhood argument in the
+    paper, proving completion, gap transport, edge replacement, identification of
+    the completed factor, and connectivity of gap states. The principal result is
+    Samc.thm_samc_connected.
+  authors:
+  - Jason Cantarella
+  - Seth Nelson
+  responsible_maintainers:
+  - Jason Cantarella
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C38
+  - 05C70
+sources:
+- title: Ergodicity of the SAMC Sampler for Fully Packed Chain-Ring Polymer Melts
+  authors:
+  - Jason Cantarella
+  - Seth Nelson
+  type: paper
+  location: Theorem 1.1 and Section 2.
+  relationship: formalizes
+  author_endorsement: participated
+  note: Jason Cantarella participated in the review and accepted the main Lean statement
+    and its definitions. The public preprint states the same finite-swap connectivity
+    theorem.
+  id: https://arxiv.org/abs/2612.17966
+related_formalizations:
+- name: designbynumbers/samc-lean
+  id: https://github.com/designbynumbers/samc-lean/tree/9d483f18ec6df1595962c852909d56b33903a0d9
+  relationship: adapts
+  note: Pinned public upstream source of the Lean Pool import.
+status:
+  scope: Theorem 1.1 and the supporting argument in Section 2, including Theorem 2.4
+    and Lemmas 2.5 through 2.9. The formal conclusion is finite-swap connectivity.
+    Probabilistic irreducibility, aperiodicity, stationary distributions, and the
+    numerical application are outside this formalization's scope. The Comparator target
+    is Theorem 1.1; the supporting lemmas are proved within its development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Samc.thm_samc_connected
+    file: LeanPool/Samc/Connected.lean
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Fable 5.2
+    tool_setup: Initial Lean formalization, using the model identified by the responsible
+      maintainer. The original agent harness and exact prompting history are not recorded
+      in this metadata.
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Subsequent proof completion, comparison of the Lean and TeX, author-directed
+      corrections, statement walkthrough, build and axiom audits, and native Comparator
+      and independent kernel checks. The exact model identifiers for these sessions
+      are not recorded.
+    prompting_notes: Preserve the mathematical statement and follow the written proof's
+      lemmas, case splits, swaps, and inductions. Report discrepancies for author
+      review and add the details needed for kernel checking.
+  - method: manual
+    models: []
+    tool_setup: Jason Cantarella directed the review, approved corrections to the
+      manuscript, and reviewed and accepted the main Lean statement, its hypotheses,
+      and the definitions of states and swaps.
+  notes: Human project authorship and responsibility are listed under project; model
+    assistance is credited here. The paper's separate AI disclosure concerns the development
+    of the informal mathematics as well. No reliable cost or total elapsed-time record
+    is supplied. The deliberate theorem placeholder in Challenge.lean is excluded
+    from the unresolved sorry counts above; the proved Solution does not import Challenge.
+fidelity:
+  divergences: The principal formal statement matches the corrected manuscript's finite-swap
+    connectivity theorem. Supporting lemmas precede the main theorem in Lean's dependency
+    order. Lemma 2.6 corresponds to gap_transport_general, with an explicit starting
+    endpoint and an occupied guard that may close the cycle. Lemma 2.7 exposes its
+    local hypotheses and gives the paper’s conclusion that the final state is the same
+    factor minus exactly k edges, including the specified edge. Both clauses of Theorem 2.4
+    are formalized by thm_main and thm_main_for_gapSet. Extra bookkeeping lemmas justify the paper's swaps, parity arguments,
+    and restriction to a smaller host graph. No substantially different proof route
+    was identified in the review. Some source comments and the historical development
+    notes quote earlier manuscript wording; the declarations and the alignment below
+    describe the reviewed result.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Jason Cantarella (main statement and definitions)
+  - OpenAI Codex (proof review and mechanical checks)
+  notes: In the upstream review on 2026-12-09, Jason Cantarella accepted the
+    main statement and definitions after a walkthrough. The Lean and informal
+    proofs were reviewed with Codex, and the resulting corrections were adopted
+    in the manuscript. Local upstream checks compared independently built
+    Challenge and Solution exports with Comparator and replayed the proof with
+    Lean, con-ron, and NanoDa. Palomar registered the pinned upstream revision on
+    2026-12-11. Its immutable record lists mechanical verification and a challenge
+    render for that revision. Lean Pool checks the independently ported library
+    and its own challenge/submission pair.
+    See https://data.palomar-registry.org/entries/PALOMAR-2026-12-11-000013-v1.json.
+alignment:
+  namespace: Samc
+  statements:
+  - source: Theorem 1.1 (thm:samc-connected)
+    lean: Samc.thm_samc_connected
+    module: LeanPool.Samc.Connected
+    status: proved
+  - source: Theorem 2.4 (thm:main)
+    lean: Samc.thm_main
+    module: LeanPool.Samc.Main
+    status: proved
+  - source: Theorem 2.4, every admissible gap set
+    lean: Samc.thm_main_for_gapSet
+    module: LeanPool.Samc.Main
+    status: proved
+  - source: Lemma 2.5 (lem:completion)
+    lean: Samc.lem_completion
+    module: LeanPool.Samc.Completion
+    status: proved
+  - source: Lemma 2.6 (lem:gap-transport)
+    lean: Samc.gap_transport_general
+    module: LeanPool.Samc.GapTransport
+    status: proved
+    note: Samc.lem_gap_transport is a simple-path corollary with stronger hypotheses.
+  - source: Lemma 2.7 (lem:edge-swaps)
+    lean: Samc.lem_edge_swaps
+    module: LeanPool.Samc.EdgeSwaps
+    status: proved
+  - source: Lemma 2.8 (lem:F-is-T)
+    lean: Samc.lem_F_is_T
+    module: LeanPool.Samc.FIsT
+    status: proved
+  - source: Lemma 2.9 (lem:gap-states-connected)
+    lean: Samc.lem_gap_states_connected
+    module: LeanPool.Samc.GapStates
+    status: proved
+acknowledgements: Built with Lean and Mathlib. Local independent verification used
+  Lean Comparator, leanexport, con-ron, and NanoDa. These tools' use does not imply
+  endorsement by their authors or by Palomar.

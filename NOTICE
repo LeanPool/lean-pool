@@ -139,6 +139,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Desargues                 https://github.com/oneofvalts/desargues
   LeanPool/DescriptiveCounting       https://github.com/PierreSenellart/descriptive-complexity
   LeanPool/Dilatations               https://github.com/rndmx/DilCat
+  LeanPool/DiscreteCombesThomas      https://github.com/mycaule/lean-pool
   LeanPool/DiscreteHudson            https://github.com/zblore/discrete-hudson-lean
   LeanPool/DistanceGeometry          https://github.com/lyfar/distance-geometry-lean
   LeanPool/DistinctDistances         https://github.com/mysticflounder/distinct-distances-general-position
