@@ -104,10 +104,97 @@ private theorem rightLeftChecked :
     exact replaySummaryWithCachedRows_of_sharedEntries
       (replaySummaryWithSharedEntries_eq_of_integerRows rightLeftCheckedIntegerRows)
 
+private noncomputable def bandReplayLeftRows : WTree Tag :=
+  s4_subtree% rightRightRows 1 0
+
+private noncomputable def bandReplayRightRows : WTree Tag :=
+  s4_subtree% rightRightRows 1 1
+
+private noncomputable def bandReplayLeftSummary : PackedSummary :=
+  s4_summary% 10, bandReplayLeftRows
+
+private noncomputable def bandReplayRightSummary : PackedSummary :=
+  s4_summary% 10, bandReplayRightRows
+
+private theorem bandReplayLeftIntegerReplay :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      bandReplayLeftRows = bandReplayLeftSummary := by
+  s4_check_equality
+
+private noncomputable def bandTailLeftRows : WTree Tag :=
+  s4_subtree% bandReplayRightRows 1 0
+
+private noncomputable def bandTailRightRows : WTree Tag :=
+  s4_subtree% bandReplayRightRows 1 1
+
+private noncomputable def bandTailLeftSummary : PackedSummary :=
+  s4_summary% 10, bandTailLeftRows
+
+private noncomputable def bandTailRightSummary : PackedSummary :=
+  s4_summary% 10, bandTailRightRows
+
+private theorem bandTailLeftIntegerReplay :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      bandTailLeftRows = bandTailLeftSummary := by
+  s4_check_equality
+
+private noncomputable def bandEndLeftRows : WTree Tag :=
+  s4_subtree% bandTailRightRows 1 0
+
+private noncomputable def bandEndRightRows : WTree Tag :=
+  s4_subtree% bandTailRightRows 1 1
+
+private noncomputable def bandEndLeftSummary : PackedSummary :=
+  s4_summary% 10, bandEndLeftRows
+
+private noncomputable def bandEndRightSummary : PackedSummary :=
+  s4_summary% 10, bandEndRightRows
+
+private theorem bandEndLeftIntegerReplay :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      bandEndLeftRows = bandEndLeftSummary := by
+  s4_check_equality
+
+private theorem bandEndRightIntegerReplay :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      bandEndRightRows = bandEndRightSummary := by
+  s4_check_equality
+
+private theorem bandEndIntegerReplayCombined :
+    bandEndLeftSummary.combine bandEndRightSummary = bandTailRightSummary := by
+  s4_check_equality
+
+private theorem bandTailRightIntegerReplay :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      bandTailRightRows = bandTailRightSummary := by
+  as_aux_lemma =>
+    exact replaySharedIntegerRows_of_children
+      (rfl : bandTailRightRows = .node bandEndLeftRows bandEndRightRows)
+      bandEndLeftIntegerReplay bandEndRightIntegerReplay bandEndIntegerReplayCombined
+
+private theorem bandTailIntegerReplayCombined :
+    bandTailLeftSummary.combine bandTailRightSummary = bandReplayRightSummary := by
+  s4_check_equality
+
+private theorem bandReplayRightIntegerReplay :
+    replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
+      bandReplayRightRows = bandReplayRightSummary := by
+  as_aux_lemma =>
+    exact replaySharedIntegerRows_of_children
+      (rfl : bandReplayRightRows = .node bandTailLeftRows bandTailRightRows)
+      bandTailLeftIntegerReplay bandTailRightIntegerReplay bandTailIntegerReplayCombined
+
+private theorem bandReplayIntegerReplayCombined :
+    bandReplayLeftSummary.combine bandReplayRightSummary = rightRightSummary := by
+  s4_check_equality
+
 private theorem rightRightCheckedIntegerRows :
     replaySharedIntegerRows (caseY.get 10) (caseY.get 11)
       rightRightRows = rightRightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySharedIntegerRows_of_children
+      (rfl : rightRightRows = .node bandReplayLeftRows bandReplayRightRows)
+      bandReplayLeftIntegerReplay bandReplayRightIntegerReplay bandReplayIntegerReplayCombined
 
 private theorem rightRightChecked :
     replaySummaryWithCachedRows (caseY.get 10) (caseY.get 11)

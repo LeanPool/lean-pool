@@ -156,6 +156,16 @@ private theorem replaySharedIntegerLeaf_eq (lower upper : ℚ) (weight : Nat) (t
   rows.rec (motive := fun _ ↦ PackedSummary) (replaySharedIntegerLeaf lower upper)
     (fun _ _ left right ↦ left.combine right)
 
+/-- Combine independent integer-replay checks for the children of a certificate node. -/
+public theorem replaySharedIntegerRows_of_children {lower upper : ℚ} {rows left right : WTree Tag}
+    {summary leftSummary rightSummary : PackedSummary} (split : rows = .node left right)
+    (leftChecked : replaySharedIntegerRows lower upper left = leftSummary)
+    (rightChecked : replaySharedIntegerRows lower upper right = rightSummary)
+    (combined : leftSummary.combine rightSummary = summary) :
+    replaySharedIntegerRows lower upper rows = summary := by
+  subst rows
+  exact (congrArg₂ PackedSummary.combine leftChecked rightChecked).trans combined
+
 /-- A checked integer replay gives the shared-entry summary. -/
 public theorem replaySummaryWithSharedEntries_eq_of_integerRows {lower upper : ℚ}
     {rows : WTree Tag} {summary : PackedSummary}
