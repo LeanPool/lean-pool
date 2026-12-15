@@ -730,15 +730,21 @@ jobs:
             exit 0
           fi
           # Same marker as the companion workflow, so either poster updates
-          # the other's comment instead of stacking a duplicate.
+          # the other's comment instead of stacking a duplicate. Keep it
+          # first for default-branch versions that only match that prefix.
           marker="<!-- proof-profile-comment -->"
           job_label="[job:proof-profile]"
           {
-            printf '%s\n\n%s\n' "$job_label" "$marker"
+            printf '%s\n%s\n\n' "$marker" "$job_label"
             cat proof-profile.md
           } > comment-body.md
-          existing=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
-            --jq "[.[] | select(.body | startswith(\"$marker\") or startswith(\"$job_label\n\n$marker\"))] | first | .id // empty")
+          # GITHUB_TOKEN publishes as github-actions[bot] (account 41898282).
+          existing=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments?per_page=100" --paginate --slurp \
+            | jq -r --arg marker "$marker" --arg job_label "$job_label" '
+                [.[][] | select(.user.id == 41898282)
+                  | select(.body | startswith($marker) or startswith($job_label + "\n\n" + $marker))]
+                | first | .id // empty
+              ')
           if [ -n "$existing" ]; then
             jq -n --rawfile body comment-body.md '{body: $body}' \
               | gh api -X PATCH "repos/$REPO/issues/comments/$existing" --input -
