@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Born weights for unitarily invariant random pure states
+  description: Constructs the unique unitarily invariant probability measure on finite-dimensional complex
+    projective space and computes the law of the squared coordinate moduli. In free coordinates the law
+    is normalized Lebesgue measure on the open probability simplex. It gives the measures of simplex cells
+    determined by a unit vector and the almost-sure limit of their sample frequencies for pairwise independent
+    states. Fubini–Study measure here means the invariant probability measure obtained from Haar measure
+    on the unitary group.
+  authors:
+  - Zayn Blore
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P45
+  - 60D05
+  - 58D19
+  arxiv:
+  - quant-ph
+  - math.PR
+sources:
+- title: Born weights are Fubini–Study volumes, in Lean
+  id: https://github.com/zblore/born-volume-lean/tree/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+- title: Induced measures in the space of mixed quantum states
+  id: https://arxiv.org/abs/quant-ph/0012101
+  type: paper
+  relationship: formalizes
+  authors:
+  - Karol Życzkowski
+  - Hans-Jürgen Sommers
+  location: Section II and Appendix A
+related_formalizations:
+- name: zblore/born-volume-lean
+  id: https://github.com/zblore/born-volume-lean/tree/f010a36f123a02b04c9fa52bc0a7fb1a4188ef99
+  relationship: adapts
+  note: 'Source revision recorded on import: f010a36f123a02b04c9fa52bc0a7fb1a4188ef99.'
+- name: Earlier csd-lean4 volume development
+  relationship: adapts
+  id: https://github.com/zblore/csd-lean4/tree/d017e3b77d7e33f34c67dd8b5527868f462b024d
+- name: Projective-space topology
+  relationship: builds-on
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Topology/Algebra/Projectivization.lean
+- name: Compactness of unitary groups
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Topology/Algebra/UnitaryGroup.lean
+  relationship: builds-on
+- name: Normalized Gamma law and Dirichlet chart density
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Probability/Distributions/Dirichlet/Factorization.lean
+  relationship: builds-on
+- name: Gaussian square-sum law
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Probability/Distributions/Gaussian/ChiSquared.lean
+  relationship: builds-on
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BornVolume.born_vector_uniform_of_invariant
+  - declaration: BornVolume.born_weight_eq_measure_cell
+  - declaration: BornVolume.born_weight_eq_measure_apexCell
+  - declaration: BornVolume.born_frequencies_tendsto_born_weights
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    framework: Claude Code
+  notes: Zayn Blore directed and checked the Lean proofs drafted with Claude Code. The extracted library
+    continues his csd-lean4 development at d017e3b77d7e33f34c67dd8b5527868f462b024d.
+review:
+  status: Palomar Registry
+  notes: Registered as PALOMAR-2026-11-19-000001 at the pinned upstream revision.
+fidelity:
+  divergences: The measure is the unique unitarily invariant probability measure. The statements use the
+    explicit squared-modulus map and free simplex coordinates.
