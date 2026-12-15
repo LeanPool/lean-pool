@@ -1,9 +1,10 @@
 slug: opaque-barrier-jones-gap
 title: A sharp shape-dependent Jones bound for opaque barriers
 summary: >-
-  Proves a quantitative positive gap above Jones's lower bound for opaque
-  barriers of full-dimensional compact convex Euclidean bodies. An affine cone
-  with any prescribed admissible John semiaxes matches the shape dependence.
+  Proves a quantitative positive gap above Jones’s lower bound for countably
+  rectifiable opaque barriers of full-dimensional compact convex Euclidean
+  bodies in dimension at least two. An affine cone with any prescribed
+  admissible John semiaxes matches the shape dependence.
   The proof develops finite rectangular approximation, planar incidence
   estimates, and integration over two-dimensional sections.
 branch: Convex and integral geometry
@@ -33,22 +34,22 @@ main_declarations:
   - OpaqueSets.Palomar.unit_equilateral_bound
 main_results:
   - declaration: OpaqueSets.Palomar.sharp_jones_lower
-    informal: For a full-dimensional compact convex Euclidean body with specified John semiaxes, every admissible barrier has the explicit shape-dependent excess over half the boundary measure.
+    informal: In dimension at least two, every admissible countably rectifiable barrier of a full-dimensional compact convex Euclidean body with specified John semiaxes has the stated shape-dependent excess over half the boundary measure.
     source_ref: Vu-Le, A sharp shape-dependent Jones bound for opaque barriers, Theorem 1, lower bound.
   - declaration: OpaqueSets.Palomar.matching_cone
-    informal: Each positive ordered list of John semiaxes is attained by an affine cone whose barrier excess has matching shape dependence.
+    informal: In each dimension at least two, every positive nonincreasing list of John semiaxes is attained by an affine cone whose rectifiable-barrier infimum has excess with matching shape dependence.
     source_ref: Vu-Le, Theorem 1, upper bound, and the section Cones with prescribed axes.
   - declaration: OpaqueSets.Palomar.fixed_body_gap
-    informal: Each fixed full-dimensional compact convex body of dimension at least two has a positive additive gap uniform over its barriers.
+    informal: Each fixed full-dimensional compact convex body of dimension at least two has a positive additive gap uniform over its admissible countably rectifiable barriers.
     source_ref: Vu-Le, fixed-body consequence immediately following Theorem 1.
   - declaration: OpaqueSets.Palomar.planar_width_bound
-    informal: In the plane, a barrier of finite cost has excess at least 10 to the power minus 700 times the square of minimum width divided by eight times diameter.
+    informal: For a full-dimensional compact convex planar body, a countably rectifiable barrier of finite Hausdorff length, measurable up to a Hausdorff-null set, has excess at least 10 to the power minus 700 times the square of minimum width divided by eight times diameter.
     source_ref: Vu-Le, Theorem 2, The planar estimate.
   - declaration: OpaqueSets.Palomar.finite_rectangle_infimum
-    informal: For a compact target, the infimum over finite rectangular barriers equals the infimum over measurable, countably rectifiable barriers.
+    informal: For a compact target in dimension at least two, the infimum of the summed costs of finite blocking families of codimension-one rectangles equals the Hausdorff-cost infimum over admissible countably rectifiable barriers.
     source_ref: Vu-Le, appendix Finite rectangular barriers, infimum equality.
   - declaration: OpaqueSets.Palomar.unit_equilateral_bound
-    informal: The unit equilateral triangle has unrestricted barrier infimum at least 1.500166.
+    informal: The unit equilateral triangle has rectifiable Hausdorff-cost barrier infimum at least 1.500166.
     source_ref: Tanaka, Planar Opaque Set Lower Bounds, Theorem 4, transferred to the rectifiable-barrier class as in Vu-Le.
 tags:
   - opaque barriers
