@@ -15,7 +15,7 @@ module
 
 public import LeanPool.LatticeDiracDerivation.Gauge.AxialAction
 
-/-! # Face fields and the vacuum gradient limit -/
+/-! # Axial differences for one scalar component -/
 
 @[expose] public section
 namespace LeanGauge
@@ -26,9 +26,10 @@ namespace Axial
 
 open Filter Topology
 
-/-- One transverse face component of the vacuum action per site.
-The temporal and spatial samples are taken at the same mesh scale.
-The quotient by the squared mesh extracts the leading gradient term. -/
+/-- One-component kinetic energy minus the directed C19 spring energy, divided by
+the squared mesh. The time and axial profiles are independent scalar inputs.
+The limit in `native_density_limit` assumes both are differentiable at zero and
+uses a fixed nonzero time scale. No common vacuum solution is assumed. -/
 def densityAt (T Z : ℝ → ℝ) (δ : ℝ) :=
   ((T δ - T 0)^2 / 2 - ∑ n : C19Neighbor,
     c19Weight n / 2 * (Z (δ * (c19Coord 2 n : ℝ)) - Z 0)^2) / δ^2
@@ -43,7 +44,7 @@ theorem density_exact (T Z : ℝ → ℝ) (δ : ℝ) :
   rw [w]
   ring
 
-/-- Smooth long - wave limit for a time profile normalized to the spatial mesh. -/
+/-- Difference-quotient limit for two scalar profiles differentiable at zero. -/
 theorem density_limit (T Z : ℝ → ℝ) (dt dz : ℝ)
     (ht : HasDerivAt T dt 0) (hz : HasDerivAt Z dz 0) :
     Tendsto (densityAt T Z) (𝓝[≠] 0) (𝓝 ((dt^2 - 12 * dz^2) / 2)) := by

@@ -69,6 +69,8 @@ theorem telescopes (q : S → Q) (h : ∀ x, UnitQ (q x)) (xs : List S) (x : S) 
   | nil => exact (mul_inv_cancel₀ (h x).ne).symm
   | cons y ys ih => rw [walk, ih, compose q h, finish]
 
+/-- Closed frame transport specializes the noncommutative telescoping identity
+in Mathlib's `List.prod_range_div'` to the walk convention used here. -/
 theorem flat (q : S → Q) (h : ∀ x, UnitQ (q x)) (xs : List S) (x : S)
     (closed : finish x xs = x) : walk (link q) x xs = 1 := by
   rw [telescopes q h, closed, link, mul_inv_cancel₀ (h x).ne]
