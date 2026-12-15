@@ -13,9 +13,10 @@ public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Nat.Log
 
-/-! A Mathlib-only formulation of quasipolynomial subgroup structure.
-The generating set is large, the finite normal kernel lies in that
-set and the quotient has bounded class and number of generators. -/
+/-! Quasipolynomial subgroup structure with arbitrary covering centers in the cube.
+This is the variant of Corollary 1.2(1) of Gupta's quasipolynomial manuscript.
+The finite normal kernel lies in the generating set. The nilpotent quotient has
+polylogarithmic bounds on its class and number of generators. -/
 
 @[expose] public section
 namespace BGT

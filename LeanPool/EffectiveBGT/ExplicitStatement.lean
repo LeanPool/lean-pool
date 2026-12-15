@@ -15,7 +15,8 @@ public import LeanPool.EffectiveBGT.Statement
 namespace BGT
 open Local
 
-/-- The local approximate-group structure theorem with explicit bounds. -/
+/-- The local theorem with the rounded bounds recorded in the formalization table for
+Theorem 1.1 of [arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1). -/
 def Theorem11 : Prop :=
   ∀ K : ℝ, 1 ≤ K →
     let k : ℕ := max 2 ⌈K⌉₊

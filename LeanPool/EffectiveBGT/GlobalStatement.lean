@@ -18,9 +18,10 @@ namespace BGT
 open scoped Pointwise
 
 open Classical in
-/-- Corollary 1.2. A global approximate group meets boundedly many
-left cosets of a virtually nilpotent subgroup with a finite normal
-subgroup and a nilpotent quotient of bounded class and rank. -/
+/-- Corollary 1.2 of [arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1)
+with the rounded formalized bounds. A global approximate group meets boundedly many
+left cosets of a virtually nilpotent subgroup whose quotient by a finite normal
+subgroup has bounded nilpotency class and number of generators. -/
 def Corollary12 : Prop :=
   ∀ K : ℝ, 1 ≤ K →
     let k : ℕ := max 2 ⌈K⌉₊

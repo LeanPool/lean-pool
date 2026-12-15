@@ -11,7 +11,7 @@ public import LeanPool.EffectiveBGT.Statement
 public import Mathlib.Data.Nat.Log
 
 /-! Quasipolynomial size bounds with polylogarithmic rank and logarithmic step for
-the 200-local form of Theorem 1.1. -/
+the 200-local form of Theorem 1.1(2) of Gupta's quasipolynomial manuscript. -/
 
 @[expose] public section
 namespace BGT

@@ -14,9 +14,10 @@ public import LeanPool.EffectiveBGT.ExplicitStatement
 public import LeanPool.EffectiveBGT.Reduced
 public import LeanPool.EffectiveBGT.Volume
 
-/-! Explicit bounds for Theorem 1.1. Stacking full strings bounds the
-number of directions by 2E. Getting down to the inner ball then takes
-only linearly many halvings, each costing at most E bits. -/
+/-! Bounds for the singly exponential structure theorem from
+[arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1).
+Stacking full strings bounds the number of directions by 2E. Reaching the
+inner ball then takes linearly many halvings, each costing at most E bits. -/
 
 @[expose] public section
 
@@ -107,7 +108,9 @@ theorem Regular.explicit_preimage {G : Type} {L : Local G} {K : Budget} {A : Fin
 end Local.Paths
 
 open Classical in
-/-- Theorem 1.1 with the explicit rank, step, size and normality bounds. -/
+/-- A quantitative strengthening of Theorem 1.1 of
+[arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1), with smaller bounds
+for rank, step, reciprocal relative size and the normal form constant. -/
 theorem theorem11Ultra : BGT.Theorem11Ultra := by
   intro K hK k G L A h
   have h := h.controlled
@@ -156,7 +159,8 @@ theorem theorem11Sharp : BGT.Theorem11Sharp := by
   decide
 
 open Classical in
-/-- The published statement follows by enlarging the numerical bounds. -/
+/-- The rounded formalized statement of Theorem 1.1 of
+[arXiv:2612.19666v1](https://arxiv.org/html/2612.19666v1). -/
 theorem theorem11 : BGT.Theorem11 := by
   intro K hK k G L A h
   obtain ⟨P, r, s, c, ne, sub, size, rank, step, normal, coset⟩ := theorem11Sharp K hK G L A h
