@@ -1151,38 +1151,30 @@ private theorem formulaExpansion_oneSidedL
   subst YS_def
   cases orule
   case neg φ =>
-    simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton,
-      Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
-      Finset.mem_singleton, Sequent.toFinset, Finset.union_assoc, Finset.mem_union,
-      Option.mem_toFinset, Option.mem_def, Option.map_eq_some_iff, Sum.exists, Sum.elim_inl,
-      negUnload, Sum.elim_inr, Finset.insert_union, Finset.mem_insert, Finset.mem_sdiff,
-      Formula.neg.injEq, List.all_eq_true, Prod.exists]
+    simp only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton, Finset.union_singleton,
+      Finset.union_empty, Olf.change_old_none_none, Finset.mem_singleton] at hY
+    subst Y
     intro f hf
     by_cases hp : f = ~~φ
-    · subst f; right; simp
+    · subst f
+      right
+      simp [Sequent.toFinset]
     · left
-      rcases hf with hL | hR | hOl | hOr
-      · exact Or.inr (Or.inl ⟨hL, hp⟩)
-      · exact Or.inr (Or.inr (Or.inl hR))
-      · exact Or.inr (Or.inr (Or.inr (Or.inl hOl)))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr hOr)))
+      simpa only [Finset.union_singleton]
+        using mem_toFinset_of_context_left (extra := {φ}) hf hp
   case con φ ψ =>
-    simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton,
-      Finset.union_insert, Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
-      Finset.mem_singleton, Sequent.toFinset, Finset.union_assoc, Finset.mem_union,
-      Option.mem_toFinset, Option.mem_def, Option.map_eq_some_iff, Sum.exists, Sum.elim_inl,
-      negUnload, Sum.elim_inr, Finset.insert_union, Finset.mem_insert, Finset.mem_sdiff,
-      reduceCtorEq, not_false_eq_true, and_true, Formula.neg.injEq, List.all_eq_true,
-      Prod.exists]
+    simp only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton, Finset.union_insert,
+      Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
+      Finset.mem_singleton] at hY
+    subst Y
     intro f hf
     by_cases hp : f = φ⋀ψ
-    · subst f; right; simp
+    · subst f
+      right
+      simp [Sequent.toFinset]
     · left
-      rcases hf with hL | hR | hOl | hOr
-      · exact Or.inr (Or.inr (Or.inl ⟨hL, hp⟩))
-      · exact Or.inr (Or.inr (Or.inr (Or.inl hR)))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hOl))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hOr))))
+      simpa only [Finset.union_insert, Finset.union_singleton]
+        using mem_toFinset_of_context_left (extra := {φ, ψ}) hf hp
   case nCo φ ψ =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_insert,
       Finset.image_singleton, Finset.union_singleton, Finset.union_empty,
@@ -1280,38 +1272,30 @@ private theorem formulaExpansion_oneSidedR
   subst YS_def
   cases orule
   case neg φ =>
-    simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton,
-      Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
-      Finset.mem_singleton, Sequent.toFinset, Finset.union_assoc, Finset.mem_union,
-      Option.mem_toFinset, Option.mem_def, Option.map_eq_some_iff, Sum.exists, Sum.elim_inl,
-      negUnload, Sum.elim_inr, Finset.insert_union, Finset.mem_insert, Finset.mem_sdiff,
-      Formula.neg.injEq, List.all_eq_true, Prod.exists]
+    simp only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton, Finset.union_singleton,
+      Finset.union_empty, Olf.change_old_none_none, Finset.mem_singleton] at hY
+    subst Y
     intro f hf
     by_cases hp : f = ~~φ
-    · subst f; right; simp
+    · subst f
+      right
+      simp [Sequent.toFinset]
     · left
-      rcases hf with hL | hR | hOl | hOr
-      · exact Or.inl hL
-      · exact Or.inr (Or.inr (Or.inl ⟨hR, hp⟩))
-      · exact Or.inr (Or.inr (Or.inr (Or.inl hOl)))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr hOr)))
+      simpa only [Finset.union_singleton]
+        using mem_toFinset_of_context_right (extra := {φ}) hf hp
   case con φ ψ =>
-    simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton,
-      Finset.union_insert, Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
-      Finset.mem_singleton, Sequent.toFinset, Finset.union_assoc, Finset.mem_union,
-      Option.mem_toFinset, Option.mem_def, Option.map_eq_some_iff, Sum.exists, Sum.elim_inl,
-      negUnload, Sum.elim_inr, Finset.insert_union, Finset.mem_insert, Finset.mem_sdiff,
-      reduceCtorEq, not_false_eq_true, and_true, Formula.neg.injEq, List.all_eq_true,
-      Prod.exists]
+    simp only [applyLocalRule, Finset.sdiff_empty, Finset.image_singleton, Finset.union_insert,
+      Finset.union_singleton, Finset.union_empty, Olf.change_old_none_none,
+      Finset.mem_singleton] at hY
+    subst Y
     intro f hf
     by_cases hp : f = φ⋀ψ
-    · subst f; right; simp
+    · subst f
+      right
+      simp [Sequent.toFinset]
     · left
-      rcases hf with hL | hR | hOl | hOr
-      · exact Or.inr (Or.inr (Or.inl hL))
-      · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hR, hp⟩)))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hOl))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hOr))))
+      simpa only [Finset.union_insert, Finset.union_singleton]
+        using mem_toFinset_of_context_right (extra := {φ, ψ}) hf hp
   case nCo φ ψ =>
     simp_all only [applyLocalRule, Finset.sdiff_empty, Finset.image_insert,
       Finset.image_singleton, Finset.union_singleton, Finset.union_empty,
