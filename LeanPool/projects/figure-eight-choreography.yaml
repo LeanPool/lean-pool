@@ -1,0 +1,56 @@
+slug: figure-eight-choreography
+title: The figure-eight choreography of the three-body problem
+summary: Proves the Chenciner–Montgomery theorem that three equal masses in the plane admit
+  a figure-eight choreography, with the figure-eight specified by its symmetries, a right lobe
+  in the right half-plane and a simple loop. The proof is computer-assisted and checked entirely
+  by the Lean kernel. Symmetric shooting from the Euler configuration reduces existence to a
+  zero of a four-dimensional map. Integer fixed-point interval arithmetic with a validated Taylor
+  integrator and a secant layer encloses that map, and a Krawczyk test with an exact rational
+  inverse finds the zero. Kernel-checked curvature bounds and a planar argument show the lobes
+  are convex. A third theorem shows the orbit stays within 1/100 of a published Fourier curve.
+  The Lagrange circle is checked as a sanity test of the conventions.
+branch: dynamical systems
+entry_module: LeanPool.FigureEight
+authors:
+- Xuanji
+source:
+  title: A remarkable periodic solution of the three-body problem in the case of equal masses
+  doi: 10.2307/2661357
+  arxiv: math/0011268
+  url: https://github.com/ldct/choreography/tree/e45bb65
+  github_repo: ldct/choreography
+  commit: e45bb6517cafa45c76b741a892fd17562aae415a
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- Figure8.chenciner_montgomery
+- Figure8.figure_eight_convex_lobes
+- Figure8.figure_eight_near_demo
+main_results:
+- declaration: Figure8.chenciner_montgomery
+  informal: There is a periodic figure-eight choreography of three equal masses in the plane
+    under Newtonian gravity, collision-free for all time, with the symmetries of the figure-eight
+    and with each lobe a simple loop on one side of the vertical axis.
+  source_ref: Chenciner and Montgomery, Ann. of Math. 152 (2000), main theorem; proved here by
+    a computer-assisted shooting argument instead of the variational one.
+- declaration: Figure8.figure_eight_convex_lobes
+  informal: There is such a figure-eight whose right lobe is the boundary of a convex set with
+    nonempty interior.
+  source_ref: Fujiwara and Montgomery, Convexity of the figure eight solution to the three-body
+    problem, Pacific J. Math. 219 (2005).
+- declaration: Figure8.figure_eight_near_demo
+  informal: There is such a figure-eight that stays within 1/100 of the truncated Fourier series
+    drawn for it by Dan Gries' n-body choreography demo, run at the matching speed.
+  source_ref: Statement and certificate in the source repository (theorem
+    Figure8.figure_eight_near_demo).
+tags:
+- three-body-problem
+- choreography
+- celestial-mechanics
+- computer-assisted
+- interval-arithmetic
+msc:
+- 70F07
+- 37C27
+- 65G40

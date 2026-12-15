@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The figure-eight choreography of the three-body problem
+  description: Proves the Chenciner–Montgomery theorem that three equal masses in
+    the plane admit a figure-eight choreography, with the figure-eight specified by
+    its symmetries, a right lobe in the right half-plane and a simple loop. The proof
+    is computer-assisted and checked entirely by the Lean kernel. Symmetric shooting
+    from the Euler configuration reduces existence to a zero of a four-dimensional
+    map. Integer fixed-point interval arithmetic with a validated Taylor integrator
+    and a secant layer encloses that map, and a Krawczyk test with an exact rational
+    inverse finds the zero. Kernel-checked curvature bounds and a planar argument
+    show the lobes are convex. A third theorem shows the orbit stays within 1/100
+    of a published Fourier curve. The Lagrange circle is checked as a sanity test
+    of the conventions.
+  authors:
+  - Xuanji
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 70F07
+  - 37C27
+  - 65G40
+sources:
+- title: A remarkable periodic solution of the three-body problem in the case of equal
+    masses
+  relationship: formalizes
+  id: https://doi.org/10.2307/2661357
+related_formalizations:
+- name: ldct/choreography
+  id: https://github.com/ldct/choreography/tree/e45bb65
+  relationship: adapts
+  note: 'Source revision recorded on import: e45bb6517cafa45c76b741a892fd17562aae415a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Figure8.chenciner_montgomery
+  - declaration: Figure8.figure_eight_convex_lobes
+  - declaration: Figure8.figure_eight_near_demo
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
