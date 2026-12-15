@@ -8,8 +8,8 @@
 #      with a detailed prompt covering the bump, vendoring, project cards
 #      entry, file headers, and CI checks documented in
 #      .github/CODE_QUALITY.md.
-#   4. Whatever progress the agent makes, push the branch and open a PR in
-#      lean-pool. Partial progress is acceptable and expected.
+#   4. Push the completed import and open a PR in lean-pool after the agent
+#      records its final significance decision. Keep unfinished work locally.
 #
 # Usage:
 #   scripts/import-formalization.sh <source-repo-url> [options]
@@ -336,6 +336,7 @@ fi
 # --- Build the agent prompt --------------------------------------------------
 
 LEAN_TOOLCHAIN="$(cat "$LEAN_POOL_ROOT/lean-toolchain")"
+ACCEPTED_HEADING="# Import accepted on significance"
 DECLINED_HEADING="# Import declined on significance"
 LEGACY_LAYOUT=false
 REGISTRY_LOCATION="LeanPool/projects/${SLUG}.yaml"
@@ -394,7 +395,7 @@ Vendor the source repo's Lean content into LeanPool/${SLUG}/, bump it to lean-po
    - \`lake exe runLinter LeanPool\`
    - \`lake exe lint-style LeanPool\`
    - \`cd python && uv sync --locked && uv run python -m lean_pool.quality --repo ..\`
-9. Recount the final import using CONTRIBUTING.md. Record the count and any exception justification in IMPORT_NOTES.md. If the final import falls below 1,000 lines without a supported exception, use the "${DECLINED_HEADING}" heading and stop. Otherwise commit your work with a clear message. Use multiple commits if it helps — first \`Vendor <name> from <url>\`, then \`Bump to ${LEAN_TOOLCHAIN}\`, etc. Do NOT \`git add\`/commit \`IMPORT_NOTES.md\` (it's read for the PR body only — committing it fails the Content-only PR gate). Do not include AI-generated tags ("Generated with Claude", "Co-Authored-By: …") in commit messages — see CONTRIBUTING.md.
+9. Recount the final import using CONTRIBUTING.md. If the final import falls below 1,000 lines without a supported exception, record the count and reason in IMPORT_NOTES.md under the "${DECLINED_HEADING}" heading and stop. Otherwise record the final count and any exception justification under the exact heading "${ACCEPTED_HEADING}" only after all checks in step 8 pass. The wrapper requires this heading and a clean agent exit before it publishes. Commit your work with a clear message. Use multiple commits if it helps — first \`Vendor <name> from <url>\`, then \`Bump to ${LEAN_TOOLCHAIN}\`, etc. Do NOT \`git add\`/commit \`IMPORT_NOTES.md\` (it's read for the PR body only — committing it fails the Content-only PR gate). Do not include AI-generated tags ("Generated with Claude", "Co-Authored-By: …") in commit messages — see CONTRIBUTING.md.
 10. STOP. Do not push. Do not open a PR. The wrapper script handles that.
 
 # Hard rules (CI will fail otherwise — see .github/CODE_QUALITY.md)
@@ -485,11 +486,16 @@ if [[ -f "$WORKTREE/IMPORT_NOTES.md" ]] &&
   die "Import declined on significance. Worktree left at $WORKTREE. See IMPORT_NOTES.md for the count and reason."
 fi
 
-if [[ $AGENT_EXIT -eq 0 ]]; then
-  ok "Agent exited cleanly."
-else
-  warn "Agent exited with code $AGENT_EXIT. Will still push and open a PR with whatever progress it made."
+if [[ $AGENT_EXIT -ne 0 ]]; then
+  die "Agent exited with code $AGENT_EXIT. Worktree left at $WORKTREE. See $AGENT_LOG."
 fi
+
+if [[ ! -f "$WORKTREE/IMPORT_NOTES.md" ]] ||
+   ! grep -Fxq "$ACCEPTED_HEADING" "$WORKTREE/IMPORT_NOTES.md"; then
+  die "No final significance acceptance recorded. Worktree left at $WORKTREE."
+fi
+
+ok "Agent finished and recorded final significance acceptance."
 
 # --- Commit any uncommitted progress, push, and open the PR -----------------
 
@@ -512,7 +518,7 @@ if ! git diff --quiet || ! git diff --cached --quiet || [[ -n "$(git ls-files --
   # nothing left to commit if the agent only added those. That's not an error.
   if ! git diff --cached --quiet; then
     git commit -m "WIP: agent partial progress on $SLUG import" \
-      -m "The wrapper script committed this on the agent's behalf because the agent left changes uncommitted (likely exited early)."
+      -m "The agent recorded its final significance decision but left these changes uncommitted."
   fi
 fi
 
