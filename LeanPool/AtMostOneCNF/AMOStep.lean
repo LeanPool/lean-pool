@@ -90,7 +90,8 @@ theorem enc_filter_inputs {φ : Formula n m} {S : Finset (Fin n)} (hE : Enc φ S
 
 /-! ### The deletion reduction in Step 1 -/
 
-/-- The deletion reduction in Step 1 of Le's proof for the auxiliary literal `a = (y, b)` and a set `T` of
+/-- The deletion reduction in Step 1 of Le's proof for the auxiliary literal `a = (y, b)`
+and a set `T` of
 inputs: delete the clauses containing `¬a` or some `¬x_t`, `t ∈ T`, and erase `a` from the other
 clauses. -/
 def red (φ : Formula n m) (T : Finset (Fin n)) (y : Fin m) (b : Bool) : Formula n m :=
