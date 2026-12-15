@@ -18,8 +18,9 @@ import Mathlib.Tactic.Positivity
 /-!
 # Slab versions of the short-step passage costs
 
-Ported from scottnarmstrong/FPPVariance@95ee324:
-IsotropicVariance/Paper/Proofs/Profiles/RowEnergySetup.lean
+The slab profile construction adapts Scott Armstrong and Ahmed Bou-Rabee's development in
+`nitromannitol/FPP-variance` at revision `95ee324efc21343ba0149ef092418dffaf728ace`.
+Source file: `IsotropicVariance/Paper/Proofs/Profiles/RowEnergySetup.lean`.
 -/
 
 @[expose] public section
