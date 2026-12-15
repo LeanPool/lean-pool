@@ -24,7 +24,6 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 /-!
 # `PrivateField`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
 Source: proof.md:270; R415 roads-and-gauges.tex:139-160 (private product inputs).
 -/
 

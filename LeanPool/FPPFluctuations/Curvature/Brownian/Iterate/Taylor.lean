@@ -14,7 +14,11 @@ import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
-/-! The normalized symmetric difference and its Taylor estimate (pl:3298–3303). -/
+/-!
+The normalized symmetric difference and its Taylor estimate (`planar.tex`, lines 3298–3303).
+The normalization in equation (23.14) uses the factor `n / Q ^ 3` on the dual second difference,
+as specified by erratum PF-1 in the upstream `lean/ledger/PLANAR-FINDINGS.md`.
+-/
 
 public section
 

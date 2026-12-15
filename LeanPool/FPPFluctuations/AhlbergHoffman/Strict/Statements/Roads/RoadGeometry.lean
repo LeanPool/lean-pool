@@ -19,7 +19,6 @@ public import LeanPool.FPPFluctuations.AhlbergHoffman.Strict.Statements.Roads.Fl
 /-!
 # `RoadGeometry`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
 Source: proof.md:266-270; R415 roads-and-gauges.tex:97-128.
 -/
 

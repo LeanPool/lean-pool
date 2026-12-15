@@ -25,7 +25,6 @@ public import Mathlib.Algebra.Order.Floor.Ring
 /-!
 # `walkPoint`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
 Source: proof.md:256-258,270; R415 roads-and-gauges.tex:92,130-177.
 -/
 

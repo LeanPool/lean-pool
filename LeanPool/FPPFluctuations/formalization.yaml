@@ -3,12 +3,15 @@ version: v0.4
 project:
   name: Fluctuations and curvature in planar first-passage percolation
   description: Proves cube-root fluctuation upper bounds for a rotation-invariant continuum first-passage
-    percolation model whose bounded positive local density is driven by white noise or Poisson
-    noise. For useful independent edge weights on the square lattice with an exponential moment
-    and a given time constant, it proves cube-root bounds for standard deviation and mean error,
-    stretched exponential tails, and positive Hölder continuous curvature in a chart of the limit
-    shape. Additional lattice results relate passage-time variance to second differences of the
-    time constant.
+    percolation model whose bounded positive local density is driven by white noise or Poisson noise.
+    The square-lattice results use i.i.d. nonnegative nearest-neighbor edge weights with a common
+    law F having an exponential moment, and a norm satisfying the almost-sure time-constant limits.
+    With F useful, they prove cube-root bounds for standard deviation and mean error, stretched
+    exponential tails, and positive Hölder continuous curvature in a limit-shape chart. When F
+    assigns mass less than one half to its essential minimum, they also relate variance to second
+    differences of the time constant. Usefulness requires mass at the essential minimum strictly below
+    the ordinary bond-percolation threshold when the minimum is zero, and by the oriented
+    threshold when it is positive.
   authors:
   - Scott Armstrong
   license: Apache-2.0
@@ -33,6 +36,7 @@ sources:
 - title: Fluctuations and curvature in planar first-passage percolation
   relationship: formalizes
   id: https://github.com/scottnarmstrong/FPP-fluctuations/blob/09bbde53f39e608c71b10a8b75eff231efcb7725/paper/planar/planar.tex
+  note: Equation (23.14) is used with erratum PF-1 in the pinned upstream lean/ledger/PLANAR-FINDINGS.md.
 related_formalizations:
 - name: FPP-fluctuations
   id: https://github.com/scottnarmstrong/FPP-fluctuations/tree/09bbde53f39e608c71b10a8b75eff231efcb7725

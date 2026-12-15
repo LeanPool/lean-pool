@@ -26,7 +26,6 @@ public import Mathlib.Data.Int.Interval
 /-!
 # `roadPeriodCost`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
 Source: proof.md:13,270-276; R415 roads-and-gauges.tex:92,157,179-217.
 -/
 

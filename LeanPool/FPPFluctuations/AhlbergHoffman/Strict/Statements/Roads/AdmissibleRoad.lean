@@ -26,7 +26,6 @@ public import Mathlib.Probability.ProductMeasure
 /-!
 # `AdmissibleRoad`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
 Source: proof.md:270-276; R415 roads-and-gauges.tex:130-177.
 -/
 

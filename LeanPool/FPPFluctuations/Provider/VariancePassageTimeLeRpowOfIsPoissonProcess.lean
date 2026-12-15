@@ -55,7 +55,7 @@ namespace FPPFluctuations.Provider
 
 open IsotropicVariance
 
-/-- **Theorem A, variance bound** (`paper/growth.tex`, Theorem `main`, line 70, "In particular `Var
+/-- **Theorem A, variance bound** (`paper/growth.tex`, Theorem `main`, line 67, "In particular `Var
 T_s ≤ C′ s^{2/3}`"), for a homogeneous Poisson process. Let `η` be a homogeneous Poisson process of
 intensity `lam > 0` on the plane `Pt 1 = ℝ²`, defined on a probability space, and let
 the density `ρ` satisfy Assumption A of Armstrong–Bou-Rabee (`IsLocalDensity`: jointly measurable,

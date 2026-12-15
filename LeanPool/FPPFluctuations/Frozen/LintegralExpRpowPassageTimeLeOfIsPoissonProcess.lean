@@ -45,8 +45,9 @@ public import LeanPool.FPPFluctuations.IsotropicVariance.Statements.Space.Pt
 /-!
 # `FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess`
 
-Frozen anchor A2 of the FPP-fluctuations formalization: the author-approved result with a redundant
-sample-space assumption removed. It uses the `IsotropicVariance` vocabulary of Armstrong–Bou-Rabee.
+This port of upstream anchor A2 removes a redundant standard Borel assumption and a
+probability instance supplied by the Poisson law.
+It uses the `IsotropicVariance` vocabulary of Armstrong–Bou-Rabee.
 Source: `paper/growth.tex`, Theorem `main`.
 -/
 

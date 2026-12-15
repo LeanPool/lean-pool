@@ -23,7 +23,7 @@ public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.Space.Point
 public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.Weights.IsIIDWeights
 
-/-! Frozen definition of the planar campaign (author-approved with the planar roots, D-24). -/
+/-! Open oriented steps for planar first-passage percolation. -/
 
 @[expose] public section
 

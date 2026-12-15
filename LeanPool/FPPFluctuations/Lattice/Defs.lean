@@ -19,12 +19,9 @@ public import LeanPool.FPPFluctuations.Frozen.Lattice.Defs.IsC1HolderOnCircle
 /-!
 # Definitions of the planar lattice formalization
 
-The slope chart of the time constant and the fluctuation scale of the lattice drafts
-(`paper-lattice/intrinsic.tex` l.99–106, `regularity.tex` l.117–121), in the vocabulary of the
-`CurvatureVariance` library of Armstrong–Bou-Rabee (planar case `m = 1`). Design:
-`notes/plan/LATTICE.md` §(d). The definitions are frozen anchors (author-approved with the lattice
-roots, D-17), one per file
-under `FPPFluctuations/Frozen/Lattice/Defs/`; this module re-exports them.
+The slope chart of the time constant and the fluctuation scale in `paper/lattice/intrinsic.tex`,
+lines 99–106, and `paper/lattice/regularity.tex`, lines 117–121. This module re-exports the
+upstream definitions in the planar case of the `CurvatureVariance` library.
 -/
 
 /-! ## Equation lemmas of the frozen definitions

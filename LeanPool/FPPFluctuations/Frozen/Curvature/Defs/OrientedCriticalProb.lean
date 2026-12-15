@@ -24,7 +24,7 @@ public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.TimeConstant.I
 public import LeanPool.FPPLimitShape.CurvatureVariance.Statements.Weights.IsIIDWeights
 public import LeanPool.FPPFluctuations.Frozen.Curvature.Defs.OrientedPercolationProb
 
-/-! Frozen definition of the planar campaign (author-approved with the planar roots, D-24). -/
+/-! The oriented bond-percolation threshold in the planar lattice. -/
 
 @[expose] public section
 

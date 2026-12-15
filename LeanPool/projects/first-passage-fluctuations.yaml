@@ -1,12 +1,15 @@
 slug: first-passage-fluctuations
 title: Fluctuations and curvature in planar first-passage percolation
 summary: Proves cube-root fluctuation upper bounds for a rotation-invariant continuum first-passage
-  percolation model whose bounded positive local density is driven by white noise or Poisson
-  noise.
-  For useful independent edge weights on the square lattice with an exponential moment and a given
-  time constant, it proves cube-root bounds for standard deviation and mean error, stretched exponential
-  tails, and positive Hölder continuous curvature in a chart of the limit shape. Additional lattice
-  results relate passage-time variance to second differences of the time constant.
+  percolation model whose bounded positive local density is driven by white noise or Poisson noise.
+  The square-lattice results use i.i.d. nonnegative nearest-neighbor edge weights with a common
+  law F having an exponential moment, and a norm satisfying the almost-sure time-constant limits.
+  With F useful, they prove cube-root bounds for standard deviation and mean error, stretched
+  exponential tails, and positive Hölder continuous curvature in a limit-shape chart. When F
+  assigns mass less than one half to its essential minimum, they also relate variance to second
+  differences of the time constant. Usefulness requires mass at the essential minimum strictly below
+  the ordinary bond-percolation threshold when the minimum is zero, and by the oriented
+  threshold when it is positive.
 branch: probability theory
 entry_module: LeanPool.FPPFluctuations
 authors:
@@ -58,77 +61,94 @@ main_results:
   informal: For the white-noise local-density model, the variance of the continuum passage time
     over distance s at least one is bounded above by a constant times s to the power two thirds.
   source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
-    growth.tex:53-61,70
+    growth.tex:53-68 (variance bound l.67)
 - declaration: FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess
   informal: For the positive-intensity Poisson local-density model, the variance of the continuum
     passage time over distance s at least one is bounded above by a constant times s to the power
     two thirds.
   source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
-    growth.tex:53-61,70
+    growth.tex:53-68 (variance bound l.67)
 - declaration: FPPLattice.evariance_passageTime_rpow_bounds_of_atom_lt_half
-  informal: For independent lattice weights with an exponential moment and minimum atom smaller
-    than one half, the standard deviation has improved power-law lower and upper bounds.
+  informal: Assume i.i.d. nonnegative nearest-neighbor edge weights with common law F and a norm
+    satisfying the time-constant limits. If F has an exponential moment and mass below one half at
+    its essential minimum, the passage-time standard deviation to any nonzero lattice point has
+    power-law bounds with a lower exponent above one quarter and an upper exponent below one half.
   source_ref: Curvature and conditional crossings in planar first-passage percolation,
     regularity.tex:105-113
 - declaration: FPPLattice.isC1HolderOnCircle_timeConstant_of_atom_lt_half
-  informal: Under the same lattice hypotheses, the time constant has a gradient on the unit circle
-    that is Hölder continuous with exponent strictly above one half.
+  informal: For i.i.d. nonnegative nearest-neighbor edge weights whose common law F has an
+    exponential moment and mass below one half at its essential minimum, a norm satisfying the
+    time-constant limits has a gradient on the unit circle that is Hölder continuous with exponent
+    strictly above one half.
   source_ref: Curvature and conditional crossings in planar first-passage percolation,
     regularity.tex:105-113
 - declaration: FPPLattice.passageTime_scaleR_bounds_of_atom_lt_half
-  informal: At the intrinsic scale defined by the second difference of the time constant, the lattice
-    standard deviation has two-sided bounds, a stretched exponential upper tail and a positive
-    probability of a negative fluctuation.
+  informal: Under the common lattice hypotheses and the atom bound on F, uniformly for slopes
+    of absolute value at most one and all sufficiently large integers n, the passage time to
+    (n, round(n t)) has two-sided standard-deviation bounds at the intrinsic scale defined by the
+    time constant's second difference. Relative to the unrounded center n g(t), it has a stretched
+    exponential upper tail and positive probability of a negative fluctuation of intrinsic scale.
   source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
     intrinsic.tex:99-116
 - declaration: FPPLattice.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half
-  informal: With the stated lattice weight and time-constant hypotheses, two-sided bounds on the
-    second difference of order u to the power p greater than one give two-sided variance bounds
-    of order n to the power 2(p - 1)/(2p - 1) in the specified direction.
+  informal: Under the common lattice hypotheses and the atom bound on F, fix a slope t of
+    absolute value at most one. If the second difference is comparable to u to the power p, for
+    p greater than one and sufficiently small positive u, the passage-time variance to
+    (n, round(n t)) is comparable to n to the power 2(p - 1)/(2p - 1) for sufficiently large n.
   source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
     intrinsic.tex:99,127-132
 - declaration: FPPLattice.secondDiff_ge_of_evariance_le_of_atom_lt_half
-  informal: With the stated lattice weight and time-constant hypotheses, an upper bound of order
-    n to the power two thirds for passage-time variance in a slope direction gives a quadratic
-    lower bound for the second difference of the time constant in that direction.
+  informal: Under the common lattice hypotheses and the atom bound on F, fix a slope t of
+    absolute value at most one. If the passage-time variance to (n, round(n t)) is bounded by a
+    constant times n to the power two thirds for all sufficiently large n, the second difference
+    of the time constant in that direction has a quadratic lower bound for small positive
+    increments.
   source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
     intrinsic.tex:99,131-132
 - declaration: FPPLattice.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half
-  informal: With the stated lattice weight and time-constant hypotheses, the local tangent-remainder
-    bounds give a deviation estimate at the cube-root scale with a correction quadratic in the
-    slope change. At normalized deviation u, the decay exponent is proportional to the smaller
-    of u to the three halves and u times n to the one third.
+  informal: Under the common lattice hypotheses and the atom bound on F, take a base slope t₀
+    of absolute value at most one. Suppose the local tangent remainder has a positive quadratic
+    lower bound and an upper bound of order |v| to the power 1 + δ, where 1/2 < δ ≤ 1.
+    For each positive integer n and integer y with |y| ≤ 2n, the passage time to (n, y)
+    centered at n g(y/n) has a deviation bound at scale n to the one third with a correction
+    proportional to n times the square of the slope change. For normalized deviations u ≥ 1,
+    the decay exponent is proportional to the smaller of u to the three halves and
+    u times n to the one third.
   source_ref: Endpoint penalties and fluctuations in planar lattice first-passage percolation,
     aperture.tex:70-83,655-663
 - declaration: FPPLattice.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half
-  informal: At a direction with two-sided quadratic curvature bounds, the lattice passage-time
-    standard deviation has order the cube root of distance, with a quantitative tail bound.
+  informal: Under the common lattice hypotheses and the atom bound on F, take a slope t₀ of
+    absolute value at most one with two-sided local quadratic tangent-remainder bounds. For all
+    sufficiently large n, the passage-time standard deviation to the rounded endpoint
+    (n, round(n t₀)) has cube-root order. For n ≥ 1 and normalized deviations u ≥ 1,
+    the tail centered at the time constant of that rounded endpoint has decay exponent
+    proportional to the smaller of u to the three halves and u times n to the one third.
   source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
     intrinsic.tex:127-132; aperture.tex:70-83,655-663
 - declaration: FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful
-  informal: For independent useful lattice weights with an exponential moment, the passage-time
-    standard deviation and its mean error are each of cube-root order, for the norm specified by
-    the time-constant hypothesis.
+  informal: For i.i.d. nonnegative nearest-neighbor edge weights whose common law F is useful and
+    has an exponential moment, the passage-time standard deviation and its mean excess above the
+    specified time constant each have cube-root order at every nonzero lattice endpoint.
   source_ref: Fluctuations and curvature in planar first-passage percolation, planar.tex:111-147
     (main:size l.129-131)
 - declaration: FPPCurvature.measure_abs_passageTime_sub_gt_le_of_useful
-  informal: Useful lattice weights with an exponential moment have stretched exponential passage-time
-    tails on the cube-root scale, centered at the time constant, for the norm specified by the
-    time-constant hypothesis.
+  informal: Under the common lattice hypotheses with F useful, passage-time deviations from the
+    specified time constant at each nonzero lattice endpoint have stretched exponential tails
+    at the cube-root scale.
   source_ref: Fluctuations and curvature in planar first-passage percolation, planar.tex:111-147
     (main:tail l.133-135)
 - declaration: FPPCurvature.contDiff_two_slopeCost_of_useful
-  informal: For useful lattice weights with an exponential moment, the slope cost is twice
-    continuously differentiable. Its second derivative is positive, bounded and Hölder continuous
-    on the central slope chart for the norm specified by the time-constant hypothesis.
+  informal: Under the common lattice hypotheses with F useful, the slope cost of the specified
+    time constant is twice continuously differentiable. Its second derivative is positive,
+    bounded and Hölder continuous on the chart of slopes of absolute value at most one.
   source_ref: Fluctuations and curvature in planar first-passage percolation, planar.tex:111-147
-    (main:shape l.137-140), 3283-3331
+    (main:shape l.137-140), 3283-3331, with erratum PF-1 in lean/ledger/PLANAR-FINDINGS.md:8
 - declaration: FPPCurvature.curvature_limitShape_pos_holder_of_useful
-  informal: The unit-ball boundary of the time constant has positive Hölder continuous curvature
-    in the specified slope chart, under usefulness and an exponential moment, for the norm specified
-    by the time-constant hypothesis.
+  informal: Under the common lattice hypotheses with F useful, the unit-ball boundary of the
+    specified time constant has positive Hölder continuous curvature on the chart of slopes of
+    absolute value at most one.
   source_ref: Fluctuations and curvature in planar first-passage percolation, planar.tex:111-147
-    (l.141), 3283-3331
+    (l.141), 3283-3331, with erratum PF-1 in lean/ledger/PLANAR-FINDINGS.md:8
 msc:
 - 60K35
 - 60D05

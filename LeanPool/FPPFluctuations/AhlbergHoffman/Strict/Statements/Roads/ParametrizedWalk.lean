@@ -25,7 +25,6 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 /-!
 # `ParametrizedWalk`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
 Source: proof.md:270; R415 roads-and-gauges.tex:130-177 (occurrence coding).
 -/
 

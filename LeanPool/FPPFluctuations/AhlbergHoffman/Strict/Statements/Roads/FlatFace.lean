@@ -24,7 +24,6 @@ public import Mathlib.Analysis.Convex.Segment
 /-!
 # `FlatFace`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
 Source: proof.md:44,422-426 (maximal supporting face).
 -/
 
