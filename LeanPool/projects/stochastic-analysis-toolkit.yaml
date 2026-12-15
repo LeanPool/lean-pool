@@ -30,6 +30,17 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   give Hoeffding's variance formula for U-statistics of finitely many i.i.d. variables with
   finite range, and the bound of the Kolmogorov distance to a law of bounded density by a power
   1/(k + 1) of the smooth Wasserstein distance of order k.
+  Limit-theorem files add Feller's converse to the Lindeberg theorem (the Lindeberg condition is
+  necessary for the central limit theorem of an infinitesimal triangular array, which with Tau
+  Ceti's sufficiency direction gives the Lindeberg–Feller characterisation), and a
+  fourth-moment bound of Döbler–Peccati type for functionals in a Hoeffding chaos of
+  independent variables with arbitrary laws, proved by Stein's method with resampling. They
+  also give the Gaussian Stein solution for the test functions 1_{(-∞, z]} with its bounds and
+  Taylor estimate, Gaussian convolution and deconvolution along sequences on varying
+  probability spaces with an L² Slutsky lemma and the subsequence principle, moment bounds for
+  polynomials in centred independent Bernoulli variables, and the Harris inequality for product
+  Bernoulli measures as a corollary of Mathlib's FKG inequality. The toolkit also proves Stein's
+  characterization of the standard Gaussian law by the operator f' - x f on bounded smooth tests.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -85,6 +96,12 @@ main_declarations:
 - ProbabilityTheory.mutuallySingular_infinitePi_poissonMeasure
 - ProbabilityTheory.infinitePi_poissonMeasure_eq_withDensity
 - ProbabilityTheory.infinitePi_poissonMeasure_equivalent_iff
+- ProbabilityTheory.lindeberg_of_tendstoInDistribution_sum
+- ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg
+- ProbabilityTheory.ProductMalliavin.abs_integral_sub_gaussianReal_le_fourthMoment_pi
+- ProbabilityTheory.steinSolution_indicator_Iic
+- ProbabilityTheory.abs_steinKolmogorovDeriv_le
+- ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
 - ProbabilityTheory.integral_steinOperator_eq_zero_iff
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
@@ -350,6 +367,53 @@ main_results:
     ⊗ Po(m_i) are equivalent iff g = 1.
   source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948), 214–224,
     doi:10.2307/1969123.
+- declaration: ProbabilityTheory.lindeberg_of_tendstoInDistribution_sum
+  informal: Feller's theorem. Let X_{n,i}, i in a finite set, be a triangular array whose n-th
+    row is independent, centred and square integrable on its own probability space, with row
+    variances summing to 1 for all large n and max_i Var X_{n,i} → 0. If the row sums converge in
+    distribution to a standard Gaussian, then for every ε > 0 the Lindeberg sum
+    ∑_i E[X_{n,i}²; |X_{n,i}| ≥ ε] tends to 0.
+  source_ref: W. Feller, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung,
+    Math. Z. 40 (1936), 521–559, doi:10.1007/BF01218878. The Lean proof uses the characteristic-function
+    product approximation in P. Billingsley, Probability and Measure, 3rd ed., Wiley, 1995,
+    Section 28, equation (28.7), and finishes the converse with a direct cosine-tail estimate.
+    Section 28, Example 28.4 gives the corresponding Gaussian characterization.
+- declaration: ProbabilityTheory.tendstoInDistribution_sum_iff_lindeberg
+  informal: Under the same hypotheses on the array (independent centred square-integrable rows,
+    row variances eventually summing to 1, max_i Var X_{n,i} → 0), the row sums converge in
+    distribution to a standard Gaussian if and only if the Lindeberg condition holds. The
+    sufficiency direction is Tau Ceti's HasLaw.tendstoInDistribution_sum_of_lindeberg.
+  source_ref: W. Feller, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung,
+    Math. Z. 40 (1936), 521–559, doi:10.1007/BF01218878.
+- declaration: ProbabilityTheory.ProductMalliavin.abs_integral_sub_gaussianReal_le_fourthMoment_pi
+  informal: On a finite product of arbitrary probability spaces, let F ∈ L⁴ with E[F²] = 1
+    satisfy ∑_a (F - E_a F) = k F almost everywhere for some k ≥ 1 (F lies in the k-th Hoeffding
+    chaos), and assume that F² - 1 has no Hoeffding components of order > 2k; both conditions
+    are hypotheses. Then for every 1-Lipschitz h,
+    |E h(F) - E h(N)| ≤ √(2/π) √((E[F⁴] - 3)/3 + R/(12k)) + √(R/(2k)), where N is standard
+    Gaussian and R = ∑_a E E'[(F(x) - F(x^a))⁴], x^a being x with its a-th coordinate resampled.
+  source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension,
+    Electron. J. Probab. 22 (2017), paper no. 2, doi:10.1214/16-EJP19. The Lean result is a
+    resampling variant inspired by the proof of Theorem 1.3. It uses an explicit fourth-order
+    resampling remainder R and assumes that the components of F² − 1 above order 2k vanish.
+- declaration: ProbabilityTheory.steinSolution_indicator_Iic
+  informal: The solution of the Gaussian Stein equation f'(w) - w f(w) = 1_{w ≤ z} - Φ(z) given
+    by the standard formula is f_z(w) = (Φ(min(w, z)) - Φ(w) Φ(z)) / φ(w).
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's
+    Method, Springer, 2011, doi:10.1007/978-3-642-15007-4, Section 2.1, equation (2.3).
+- declaration: ProbabilityTheory.abs_steinKolmogorovDeriv_le
+  informal: For all w and z, |f_z'(w)| ≤ 1, where f_z'(w) = w f_z(w) + 1_{w ≤ z} - Φ(z) is the
+    derivative of f_z off z and its left derivative at z.
+  source_ref: L. H. Y. Chen, L. Goldstein and Q.-M. Shao, Normal Approximation by Stein's
+    Method, Springer, 2011, doi:10.1007/978-3-642-15007-4, Lemma 2.3.
+- declaration: ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
+  informal: Gaussian deconvolution. Let U_k and V_k be independent and square integrable on
+    probability spaces that may depend on k, with E[U_k²] ≤ 1 and E[V_k²] ≤ 1. Let a_k → a₀ and b_k → b₀ with
+    a₀² + b₀² = 1 and b₀ ≠ 0. If U_k converges in distribution to N(0, 1) (or a₀ = 0) and
+    a_k U_k + b_k V_k converges in distribution to N(0, 1), then V_k converges in distribution
+    to N(0, 1).
+  source_ref: Proved with characteristic functions and Lévy's continuity theorem, P. Billingsley,
+    Probability and Measure, 3rd ed., Wiley, 1995, Theorem 26.3.
 - declaration: ProbabilityTheory.integral_steinOperator_eq_zero_iff
   informal: A probability measure μ on ℝ with a finite first moment is the standard Gaussian law
     if and only if ∫ (f'(x) - x f(x)) dμ(x) = 0 for every twice differentiable f with |f| ≤ a,
