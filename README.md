@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Lean Pool logo" width="240">
+  <img src="https://raw.githubusercontent.com/Vilin97/lean-pool/5b71e4c7f9c135dfcb11f691e97e3a61cbca3dec/logo.png" alt="Lean Pool logo" width="240">
 </p>
 
 # lean-pool
