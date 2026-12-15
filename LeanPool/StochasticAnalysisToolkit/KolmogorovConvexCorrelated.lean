@@ -35,7 +35,7 @@ matrix of `A⁻¹`). This extends the bound `2 d √(2 δ)` for the standard Gau
 ## Proof
 
 Convex sets are preserved by linear maps and `(γ.map A).map A⁻¹ = γ`, so
-`ν(K) - (γ.map A)(K) = ν'(A⁻¹ K') - γ(K')` with `K' = A⁻¹(K)` convex and `ν' = ν.map A⁻¹`.
+`ν(K) - (γ.map A)(K) = ν'(K') - γ(K')` with `K' = A⁻¹(K)` convex and `ν' = ν.map A⁻¹`.
 If `g` is `1`-Lipschitz then `g ∘ A⁻¹` is `‖A⁻¹‖`-Lipschitz, so `ν'` is within `‖A⁻¹‖ δ` of `γ`
 on `1`-Lipschitz test functions, and the standard Gaussian bound applies with `‖A⁻¹‖ δ` in
 place of `δ`. The factor `‖A⁻¹‖` depends on the factorisation `Σ = A Aᵀ` chosen, and the

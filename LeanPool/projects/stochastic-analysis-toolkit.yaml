@@ -29,14 +29,17 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   case of the data processing inequality, which holds exactly for sufficient maps. Finally they
   give Hoeffding's variance formula for U-statistics of finitely many i.i.d. variables with
   finite range, and the bound of the Kolmogorov distance to a law of bounded density by a power
-  1/(k + 1) of the smooth Wasserstein distance of order k. Kakutani's dichotomy for infinite products of probability measures is proved,
-  in the series form with the Hellinger affinities, and applied to products of Poisson laws and
-  to Poisson random measures with σ-finite intensity, which are equivalent or mutually singular
-  according as ∫ (1 - √φ)² dΛ is finite or not; the Girsanov identity under a change of
-  intensity and marks follows. For infinitely many independent variables they give the
-  unconditional Hoeffding expansion in L², the gradient, number operator, Efron–Stein
-  inequality and the Clark formula. They also compute Döbler and Peccati's combinatorial constant
-  C_d for d ≤ 10 and transfer the convex-set Kolmogorov bound to correlated Gaussian targets.
+  1/(k + 1) of the smooth Wasserstein distance of order k. The toolkit proves the Hellinger
+  series form of Kakutani's dichotomy for countable products of equivalent probability
+  measures and applies it to products of Poisson laws. The Poisson random measure laws for
+  σ-finite intensities Λ and φΛ with measurable 0 < φ < ∞ are equivalent or mutually singular
+  according as ∫ (1 - √φ)² dΛ is finite or infinite. The equivalent case gives a Girsanov
+  identity under measurable deterministic transport taking φΛ to Λ. For infinitely many
+  independent variables the toolkit gives the unconditional Hoeffding expansion in L², the
+  gradient, number operator on its weighted square-summability domain, and Efron–Stein
+  inequality. For sequences it proves the Clark formula and the divergence of square-summable
+  adapted processes. It also computes Döbler and Peccati's combinatorial constant C_d for
+  d ≤ 10 and transfers the convex-set Kolmogorov bound to correlated Gaussian targets.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -380,8 +383,9 @@ main_results:
   source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension, Electron.
     J. Probab. 22 (2017), paper no. 2, 1–35, doi:10.1214/16-EJP19, Section 4, equation (50).
 - declaration: MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
-  informal: Let A be an invertible linear map of ℝ^d with the sup norm and Z a standard Gaussian
-    vector. If |∫ h dν - E h(A Z)| ≤ δ for every 1-Lipschitz h, then every measurable convex K
+  informal: Let A be an invertible linear map of ℝ^d with the sup norm, Z a standard Gaussian
+    vector, ν a probability measure and δ ≥ 0. If |∫ h dν - E h(A Z)| ≤ δ for every 1-Lipschitz h,
+    then every measurable convex K
     satisfies |ν(K) - P(A Z ∈ K)| ≤ 2 d √(2 ‖A⁻¹‖ δ).
   source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
     doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to convex sets and to the
@@ -407,30 +411,32 @@ main_results:
     Poisson random measure law with intensity φΛ is absolutely continuous with respect to the one
     with intensity Λ iff ∫ (1 - √φ)² dΛ < ∞.
   source_ref: Y. Takahashi, Absolute continuity of Poisson random fields, Publ. Res. Inst. Math.
-    Sci. 26 (1990), 629–647, doi:10.2977/prims/1195170849. The proof cuts the space into cells of
-    finite mass and applies Kakutani's theorem to the independent restrictions.
+    Sci. 26 (1990), 629–647, doi:10.2977/prims/1195170849, for the Radon setting. L. Leskelä,
+    Information divergences and likelihood ratios of Poisson processes and point patterns,
+    arXiv:2404.00294, Theorems 5.5–5.6, gives the general measurable-space results. The Lean
+    proof cuts the space into cells of finite mass and applies Kakutani to the restrictions.
 - declaration: MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
   informal: Under the same hypotheses, the Poisson laws with intensities φΛ and Λ are either
     equivalent or mutually singular.
-  source_ref: Y. Takahashi, Absolute continuity of Poisson random fields, Publ. Res. Inst. Math.
-    Sci. 26 (1990), 629–647, doi:10.2977/prims/1195170849.
+  source_ref: L. Leskelä, Information divergences and likelihood ratios of Poisson processes
+    and point patterns, arXiv:2404.00294, Theorem 5.6. Takahashi treats the antecedent Radon case.
 - declaration: MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
-  informal: Let π and π_φ be the Poisson laws with σ-finite intensities Λ and φΛ, with
-    ∫ (1 - √φ)² dΛ < ∞ and Z = dπ_φ/dπ. If a measurable γ maps φΛ to Λ, then
+  informal: Let π and π_φ be the Poisson laws with σ-finite intensities Λ and φΛ and measurable
+    0 < φ < ∞, with ∫ (1 - √φ)² dΛ < ∞ and Z = dπ_φ/dπ. If a measurable γ maps φΛ to Λ, then
     E_π[f(γ_# ξ) Z(ξ)] = E_π[f(ξ)] for every measurable f ≥ 0.
   source_ref: Combines the mapping theorem for Poisson processes (G. Last and M. Penrose,
     Lectures on the Poisson Process, Cambridge University Press (2017),
     doi:10.1017/9781316104477, Theorem 5.1) with the change of intensity in the equivalent case
-    of Y. Takahashi, Publ. Res. Inst. Math. Sci. 26 (1990), 629–647,
-    doi:10.2977/prims/1195170849.
+    of the Poisson dichotomy on general measurable spaces in L. Leskelä, arXiv:2404.00294,
+    Theorems 5.5–5.6.
 - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
   informal: For a square-integrable functional F of an independent sequence X_0, X_1, …,
     ∑_{a < n} E[F - E[F | X_j, j ≠ a] | X_0, …, X_a] → F - E[F] in L². This is the Clark formula
     F = E[F] + ∑_a E[D_a F | X_0, …, X_a] for the gradient D_a F = F - E[F | X_j, j ≠ a].
-  source_ref: J. M. C. Clark, The representation of functionals of Brownian motion by stochastic
-    integrals, Ann. Math. Statist. 41 (1970), 1282–1295, doi:10.1214/aoms/1177696903, in its
-    discrete form for independent sequences; N. Privault, Stochastic analysis of Bernoulli
-    processes, Probab. Surveys 5 (2008), 435–483, doi:10.1214/08-PS139.
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for
+    independent random variables, doi:10.1016/j.spa.2018.07.019, Lemma 3.2 and Theorem 3.3.
+    Their product formula is stated on the gradient domain. The Lean proof gives L² convergence
+    for all square-integrable functionals by grouping the Hoeffding expansion by greatest index.
 tags:
 - malliavin-calculus
 - steins-method

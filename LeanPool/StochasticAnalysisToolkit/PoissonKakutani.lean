@@ -14,7 +14,7 @@ public import Mathlib.Probability.Martingale.Convergence
 # Kakutani's dichotomy for Poisson random measures with σ-finite intensity
 
 Let `Λ` be a σ-finite measure on a measurable space `X` and `φ : X → ℝ≥0∞` measurable with
-`0 < φ < ∞`. The Poisson laws `π = Po(Λ)` and `π_φ = Po(φΛ)` (Tau Ceti's `Measure.poissonLaw`)
+`0 < φ < ∞`, with `φΛ` also σ-finite. The Poisson laws `π = Po(Λ)` and `π_φ = Po(φΛ)` (Tau Ceti's `Measure.poissonLaw`)
 are mutually absolutely continuous if `∫ (1 - √φ)² dΛ < ∞` and mutually singular otherwise.
 In the equivalent case `d π_φ / d π` is the `L¹(π)` limit of the localised densities
 `Λ_φ^{B_n}(ξ) = exp (Λ(B_n) - (φΛ)(B_n)) ∏_{x ∈ ξ ∩ B_n} φ(x)` along any `B_n ↑ X` of finite
@@ -56,7 +56,9 @@ finite-intensity density `Λ_φ`: `√Λ_φ = exp (∫ √φ dΛ - (Λ(X) + ∫ 
 * S. Kakutani, *On equivalence of infinite product measures*, Ann. of Math. 49 (1948), 214–224,
   doi:10.2307/1969123.
 * Y. Takahashi, *Absolute continuity of Poisson random fields*, Publ. Res. Inst. Math. Sci. 26
-  (1990), 629–647, doi:10.2977/prims/1195170849.
+  (1990), 629–647, doi:10.2977/prims/1195170849 (the Radon case).
+* L. Leskelä, *Information divergences and likelihood ratios of Poisson processes and point
+  patterns*, arXiv:2404.00294, Theorems 5.5–5.6 (general measurable spaces).
 * G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press (2017),
   doi:10.1017/9781316104477 (Poisson processes, restrictions and independence).
 -/

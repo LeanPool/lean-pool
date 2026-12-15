@@ -40,15 +40,17 @@ project:
     decomposition. For infinite products of Poisson laws they prove mutual singularity for
     distinct constant rates with positive base rate, a density formula for finite changes
     from positive base rates, and an equivalence criterion for eventually constant rates
-    and positive factors. Kakutani's dichotomy for infinite products of probability measures
-    is proved, in the series form with the Hellinger affinities, and applied to products of
-    Poisson laws and to Poisson random measures with σ-finite intensity, which are equivalent
-    or mutually singular according as ∫ (1 - √φ)² dΛ is finite or not; the Girsanov identity
-    under a change of intensity and marks follows. For infinitely many independent variables
-    they give the unconditional Hoeffding expansion in L², the gradient, number operator,
-    Efron–Stein inequality and the Clark formula. They also compute Döbler and Peccati's
-    combinatorial constant C_d for d ≤ 10 and transfer the convex-set Kolmogorov bound to
-    correlated Gaussian targets.
+    and positive factors. The Hellinger series form of Kakutani's dichotomy for countable
+    products of equivalent probability measures is proved and applied to products of Poisson
+    laws. The Poisson random measure laws for σ-finite intensities Λ and φΛ with measurable
+    0 < φ < ∞ are equivalent or mutually singular according as ∫ (1 - √φ)² dΛ is finite or
+    infinite. The equivalent case gives a Girsanov identity under measurable deterministic
+    transport taking φΛ to Λ. For infinitely many independent variables the toolkit gives the
+    unconditional Hoeffding expansion in L², the gradient, number operator on its weighted
+    square-summability domain, and Efron–Stein inequality. For sequences it proves the Clark
+    formula and the divergence of square-summable adapted processes. It also computes Döbler
+    and Peccati's combinatorial constant C_d for d ≤ 10 and transfers the convex-set Kolmogorov
+    bound to correlated Gaussian targets.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -79,7 +81,8 @@ sources:
     Gaussian Stein coefficient on the gradient discrepancy. Theorems 2.12 (Mehler formula)
     and 2.13 are formalized for finite products, with the keep and refresh probabilities
     e^{-t} and 1 - e^{-t} so that P_0 is the identity, and with the semigroup on the right of
-    (6) acting on the coordinates other than a.
+    (6) acting on the coordinates other than a. Lemma 3.2 and Theorem 3.3 give the direct
+    countable-product antecedent of the Clark formula. The Lean limit holds on all of L².
 - title: On the Malliavin calculus on product spaces and an infinite de Jong theorem
   relationship: formalizes
   id: https://arxiv.org/abs/2609.15725v1
@@ -230,11 +233,18 @@ sources:
   note: The combinatorial constant C_d of equation (50), computed for d ≤ 10.
 - title: Absolute Continuity of Poisson Random Fields
   id: https://doi.org/10.2977/prims/1195170849
-  relationship: formalizes
+  relationship: background
   authors:
   - Yoichiro Takahashi
-  note: Equivalence or mutual singularity of Poisson random measures with intensities Λ and φΛ,
-    according as ∫ (1 - √φ)² dΛ is finite or not.
+  note: Antecedent Poisson equivalence criterion for nonatomic infinite Radon intensities.
+- title: Information divergences and likelihood ratios of Poisson processes and point patterns
+  id: https://arxiv.org/abs/2404.00294
+  relationship: formalizes
+  authors:
+  - Lasse Leskelä
+  note: Theorems 5.5 and 5.6 describe absolute continuity and the dichotomy on general
+    measurable spaces. Lean uses σ-finite intensities linked by a strictly positive,
+    finite measurable density.
 - title: The Representation of Functionals of Brownian Motion by Stochastic Integrals
   id: https://doi.org/10.1214/aoms/1177696903
   relationship: background
