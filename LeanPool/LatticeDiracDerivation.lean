@@ -35,10 +35,45 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
 
+/-
+Gauge modules adapted from gpartin/LeanGaugeDerivation.
+
+MIT License
+
+Copyright (c) 2026 Greg Partin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CompleteDiracDerivation
 public import LeanPool.LatticeDiracDerivation.ComplexStructureSelection
+public import LeanPool.LatticeDiracDerivation.Gauge.BondLimit
+public import LeanPool.LatticeDiracDerivation.Gauge.Continuity
+public import LeanPool.LatticeDiracDerivation.Gauge.NativeOverlap
+public import LeanPool.LatticeDiracDerivation.Gauge.Nontrivial
+public import LeanPool.LatticeDiracDerivation.Gauge.SmoothLimit
+public import LeanPool.LatticeDiracDerivation.Gauge.Source
+public import LeanPool.LatticeDiracDerivation.Gauge.Split
+public import LeanPool.LatticeDiracDerivation.Gauge.SquareEnergy
+public import LeanPool.LatticeDiracDerivation.Gauge.TimeCharge
 public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
 
 /-!
@@ -61,7 +96,13 @@ Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanDirac.realCube_dirac_trajectory_iff`, `LeanDirac.cube_commutant_classification`,
   `LeanDirac.cube_complex_sphere`, `LeanDirac.cube_two_generators`,
   `LeanDirac.cube_sphere_trajectory`, `LeanDirac.cube_no_preferred_unit`,
-  `LeanDirac.cube_oriented_entry`
+  `LeanDirac.cube_oriented_entry`, `LeanGauge.no_section`, `LeanGauge.curved_square`,
+  `LeanGauge.native_overlap`, `LeanGauge.cut_gap`, `LeanGauge.identity_variation`,
+  `LeanGauge.local_symmetry`, `LeanGauge.discrete_continuity`, `LeanGauge.smooth_maxwell`,
+  `LeanGauge.plane_preserved`, `LeanGauge.rank_bound`, `LeanGauge.Axial.native_density_limit`,
+  `LeanGauge.Face.ampere`, `LeanGauge.Face.source_without_matter`, `LeanGauge.Matter.continuity`,
+  `LeanGauge.Matter.neutral_mismatch`, `LeanGauge.Matter.mismatch_exists`,
+  `LeanGauge.Matter.paired_obstruction`
 Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
 MSC: 81Q05, 15A66, 65M06, 81R20
 -/
