@@ -29,7 +29,17 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   case of the data processing inequality, which holds exactly for sufficient maps. Finally they
   give Hoeffding's variance formula for U-statistics of finitely many i.i.d. variables with
   finite range, and the bound of the Kolmogorov distance to a law of bounded density by a power
-  1/(k + 1) of the smooth Wasserstein distance of order k.
+  1/(k + 1) of the smooth Wasserstein distance of order k. The toolkit proves the Hellinger
+  series form of Kakutani's dichotomy for countable products of equivalent probability
+  measures and applies it to products of Poisson laws. The Poisson random measure laws for
+  σ-finite intensities Λ and φΛ with measurable 0 < φ < ∞ are equivalent or mutually singular
+  according as ∫ (1 - √φ)² dΛ is finite or infinite. The equivalent case gives a Girsanov
+  identity under measurable deterministic transport taking φΛ to Λ. For infinitely many
+  independent variables the toolkit gives the unconditional Hoeffding expansion in L², the
+  gradient, number operator on its weighted square-summability domain, and Efron–Stein
+  inequality. For sequences it proves the Clark formula and the divergence of square-summable
+  adapted processes. It also computes Döbler and Peccati's combinatorial constant C_d for
+  d ≤ 10 and transfers the convex-set Kolmogorov bound to correlated Gaussian targets.
   Limit-theorem files add Feller's converse to the Lindeberg theorem (the Lindeberg condition is
   necessary for the central limit theorem of an infinitesimal triangular array, which with Tau
   Ceti's sufficiency direction gives the Lindeberg–Feller characterisation), and a
@@ -103,6 +113,16 @@ main_declarations:
 - ProbabilityTheory.abs_steinKolmogorovDeriv_le
 - ProbabilityTheory.tendstoInDistribution_gaussian_of_mul_add_mul
 - ProbabilityTheory.integral_steinOperator_eq_zero_iff
+- ProbabilityTheory.DoblerPeccati.dpConstant_two
+- ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant
+- MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
+- ProbabilityTheory.Kakutani.kakutani_rnDeriv
+- ProbabilityTheory.Kakutani.infinitePi_equivalent_or_mutuallySingular
+- ProbabilityTheory.Kakutani.infinitePi_poissonMeasure_absolutelyContinuous_iff
+- MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff
+- MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
+- MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
+- ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -422,6 +442,74 @@ main_results:
     a sum of dependent random variables, Proc. Sixth Berkeley Symp. Math. Statist. Probab. 2
     (1972), 583–602; N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011),
     210–293, doi:10.1214/11-PS182, Lemma 2.1, here for a smaller class of test functions.
+- declaration: ProbabilityTheory.DoblerPeccati.dpConstant_two
+  informal: Döbler and Peccati's combinatorial constant C_d, defined as d! (d-1)! times the sum
+    over the orbits of the symmetric group on the quadruples of d-sets induced by their set T of
+    the inverse orders of the stabilisers, equals 19 for d = 2.
+  source_ref: C. Döbler and G. Peccati, Quantitative de Jong theorems in any dimension, Electron.
+    J. Probab. 22 (2017), paper no. 2, 1–35, doi:10.1214/16-EJP19. The orbit sum in
+    arXiv:1603.00804v4, equation (50), gives 19. Proposition 2.9 permits C_2 = 13 in the bound.
+- declaration: ProbabilityTheory.DoblerPeccati.centralBinom_coeff_lt_dpConstant
+  informal: For every k ≥ 1, 6 (2k - 1) (C(2k - 2, k - 1) + 2) < 12 (C_k + 2k), where C_k is the
+    Döbler–Peccati constant of order k. The proof uses the exact values C_1, …, C_10 and the bound
+    (k - 1)! ≤ C_k.
+  source_ref: The comparison is proved in Lean using the orbit sum defined in C. Döbler and
+    G. Peccati, Quantitative de Jong theorems in any dimension, arXiv:1603.00804v4, equation (50).
+- declaration: MeasureTheory.abs_measureReal_convex_sub_gaussian_map_le
+  informal: Let A be an invertible linear map of ℝ^d with the sup norm, Z a standard Gaussian
+    vector, ν a probability measure and δ ≥ 0. If |∫ h dν - E h(A Z)| ≤ δ for every 1-Lipschitz h,
+    then every measurable convex K
+    satisfies |ν(K) - P(A Z ∈ K)| ≤ 2 d √(2 ‖A⁻¹‖ δ).
+  source_ref: N. Ross, Fundamentals of Stein's method, Probab. Surveys 8 (2011), 210–293,
+    doi:10.1214/11-PS182, Proposition 1.2, extended from half-lines to convex sets and to the
+    correlated Gaussian law of A Z.
+- declaration: ProbabilityTheory.Kakutani.kakutani_rnDeriv
+  informal: Let μ_i and ν_i be probability measures with ν_i ≪ μ_i. Then ⊗ ν_i ≪ ⊗ μ_i iff
+    ∑_i (1 - ∫ √(dν_i/dμ_i) dμ_i) < ∞, and ⊗ μ_i and ⊗ ν_i are mutually singular otherwise.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
+    214–224, doi:10.2307/1969123. The proof shows that the density martingale is Cauchy in L¹
+    through the Hellinger affinities, and uses the Borel–Cantelli lemma for singularity.
+- declaration: ProbabilityTheory.Kakutani.infinitePi_equivalent_or_mutuallySingular
+  informal: If μ_i and ν_i are equivalent probability measures for every i, then ⊗ μ_i and ⊗ ν_i
+    are either equivalent or mutually singular.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
+    214–224, doi:10.2307/1969123.
+- declaration: ProbabilityTheory.Kakutani.infinitePi_poissonMeasure_absolutelyContinuous_iff
+  informal: For rates m_i > 0 and r_i ≥ 0, ⊗ Po(r_i) ≪ ⊗ Po(m_i) iff ∑_i (√m_i - √r_i)² < ∞.
+  source_ref: S. Kakutani, On equivalence of infinite product measures, Ann. of Math. 49 (1948),
+    214–224, doi:10.2307/1969123, with the Hellinger affinity
+    H(Po(a), Po(b)) = exp(-(√a - √b)² / 2).
+- declaration: MeasureTheory.Measure.poissonLaw_withDensity_absolutelyContinuous_iff
+  informal: Let Λ be a σ-finite measure and φ measurable with 0 < φ < ∞ and φΛ σ-finite. The
+    Poisson random measure law with intensity φΛ is absolutely continuous with respect to the one
+    with intensity Λ iff ∫ (1 - √φ)² dΛ < ∞.
+  source_ref: Y. Takahashi, Absolute continuity of Poisson random fields, Publ. Res. Inst. Math.
+    Sci. 26 (1990), 629–647, doi:10.2977/prims/1195170849, for the Radon setting. L. Leskelä,
+    Information divergences and likelihood ratios of Poisson processes and point patterns,
+    arXiv:2404.00294, Theorems 5.5–5.6, gives the general measurable-space results. The Lean
+    proof cuts the space into cells of finite mass and applies Kakutani to the restrictions.
+- declaration: MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
+  informal: Under the same hypotheses, the Poisson laws with intensities φΛ and Λ are either
+    equivalent or mutually singular.
+  source_ref: L. Leskelä, Information divergences and likelihood ratios of Poisson processes
+    and point patterns, arXiv:2404.00294, Theorem 5.6. Takahashi treats the antecedent Radon case.
+- declaration: MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
+  informal: Let π and π_φ be the Poisson laws with σ-finite intensities Λ and φΛ and measurable
+    0 < φ < ∞, with ∫ (1 - √φ)² dΛ < ∞ and Z = dπ_φ/dπ. If a measurable γ maps φΛ to Λ, then
+    E_π[f(γ_# ξ) Z(ξ)] = E_π[f(ξ)] for every measurable f ≥ 0.
+  source_ref: Combines the mapping theorem for Poisson processes (G. Last and M. Penrose,
+    Lectures on the Poisson Process, Cambridge University Press (2017),
+    doi:10.1017/9781316104477, Theorem 5.1) with the change of intensity in the equivalent case
+    of the Poisson dichotomy on general measurable spaces in L. Leskelä, arXiv:2404.00294,
+    Theorems 5.5–5.6.
+- declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
+  informal: For a square-integrable functional F of an independent sequence X_0, X_1, …,
+    ∑_{a < n} E[F - E[F | X_j, j ≠ a] | X_0, …, X_a] → F - E[F] in L². This is the Clark formula
+    F = E[F] + ∑_a E[D_a F | X_0, …, X_a] for the gradient D_a F = F - E[F | X_j, j ≠ a].
+  source_ref: L. Decreusefond and H. Halconruy, Malliavin and Dirichlet structures for
+    independent random variables, doi:10.1016/j.spa.2018.07.019, Lemma 3.2 and Theorem 3.3.
+    Their product formula is stated on the gradient domain. The Lean proof gives L² convergence
+    for all square-integrable functionals by grouping the Hoeffding expansion by greatest index.
 tags:
 - malliavin-calculus
 - steins-method
