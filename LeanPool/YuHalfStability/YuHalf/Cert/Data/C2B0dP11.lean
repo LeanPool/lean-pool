@@ -10,6 +10,8 @@ module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C2B0dBase
 
+import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4aProfileCache
+
 @[expose] public section
 
 namespace YuHalf.Cert.Data
@@ -151,11 +153,15 @@ theorem c2_B0d_sub_319 :
 theorem c2_B0d_sub_320 :
     evalC2Tree region4AB0dLeaf ⟨6277101735386680763835789423207898529859721453265578098688, 0, true⟩ ⟨6277101735386680763835789423210142296180926205013832761344, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423207821158607266116998396903424, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544487, 0, true⟩ ⟨6277101735386680763835789423207690184551109723765312576082, 0, true⟩
       (.spX (.spX (.spX (.spX (.spX (.lf 1) (.lf 1)) (.lf 1)) (.spX (.lf 1) (.lf 1))) (.spX (.spX (.lf 1) (.lf 1)) (.spX (.lf 1) (.lf 1)))) (.spX (.spX (.spX (.lf 1) (.lf 1)) (.spX (.lf 1) (.lf 1))) (.spX (.spX (.lf 1) (.lf 1)) (.spX (.lf 1) (.spX (.lf 0) (.lf 0)))))) = true := by
+  unfold region4AB0dLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 theorem c2_B0d_sub_321 :
     evalC2Tree region4AB0dLeaf ⟨6277101735386680763835789423210142296180926205013832761344, 0, true⟩ ⟨6277101735386680763835789423211999206239854275426181447680, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544487, 0, true⟩ ⟨6277101735386680763835789423207690184551109723765312576082, 0, true⟩
       (.spX (.spX (.spX (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))))) (.spX (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0))))))) (.spX (.spX (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))))) (.spX (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0)))) (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))))))) = true := by
+  unfold region4AB0dLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 end YuHalf.Cert.Data

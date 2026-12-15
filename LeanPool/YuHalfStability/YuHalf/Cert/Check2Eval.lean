@@ -473,60 +473,90 @@ def checkReg3cLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
 
 /-! ## Region 4a: `(m, z)` Diagonal Strip -/
 
-/-- Verify a near-diagonal pair-inequality box in region 4a. -/
-def checkReg4aLeaf (al mu ma mb za zb dlB dhB : B) (tag : Nat) : Bool :=
+/-- Profile enclosures that depend only on the two spatial intervals of a region 4a leaf. -/
+structure Reg4aProfile where
+  g0m : B
+  g1m : B
+  c2 : B
+  c3 : B
+  c4 : B
+  gpW : B
+  g1 : B
+  g0 : B
+  gp0 : B
+  gp1 : B
+  deriving Repr, DecidableEq
+
+/-- Evaluate the noise-independent profile enclosures used by the derivative bound. -/
+def reg4aProfile (ma mb za zb : B) : Reg4aProfile :=
   let mm := B.midPt ma mb
   let zm := B.midPt za zb
-  let hm := B.max (B.sub mb mm) (B.sub mm ma)
-  let hz := B.max (B.sub zb zm) (B.sub zm za)
+  let p0m := B.sub mm (B.div zm B.two)
+  let p1m := B.add mm (B.div zm B.two)
   let p0Lo := B.sub ma (B.div zb B.two)
   let p0Hi := B.sub mb (B.div za B.two)
   let p1Lo := B.add ma (B.div za B.two)
   let p1Hi := B.add mb (B.div zb B.two)
+  let tw := GTaylor4 (B.hull p0Lo p1Hi)
+  ⟨GArb p0m, GArb p1m, tw.c2, tw.c3, tw.c4, GDerivSafe p0Lo p1Hi,
+    GValEncl p1Lo p1Hi, GValEncl p0Lo p0Hi, GDerivSafe p0Lo p0Hi, GDerivSafe p1Lo p1Hi⟩
+
+/-- Verify the centered bound for a region 4a leaf using its spatial profile. -/
+def checkReg4aCentered (bounds : Reg4aProfile) (al mu ma mb za zb dlB dhB : B) : Bool :=
+  let mm := B.midPt ma mb
+  let zm := B.midPt za zb
+  let hm := B.max (B.sub mb mm) (B.sub mm ma)
+  let hz := B.max (B.sub zb zm) (B.sub zm za)
+  let p0m := B.sub mm (B.div zm B.two)
+  let p1m := B.add mm (B.div zm B.two)
+  let g0m := bounds.g0m
+  let g1m := bounds.g1m
+  let fzm := B.div (B.sub (B.sub (B.add (GArb (B.add p0m (B.mul dhB zm)))
+    (GArb (B.sub p1m (B.mul dhB zm)))) g0m) g1m) (B.mul (B.mul B.two dhB) (B.sq zm))
+  let spm := B.add (B.mul al g1m) (B.mul (B.sub B.one al) g0m)
+  let shzm := B.div (B.sub (B.sub p1m (B.div g1m fourL)) (B.sub p0m (B.div g0m fourL))) zm
+  let ds2LoB := dOverS2Arb dlB
+  let qm := B.sub (B.mul ds2LoB (B.mul fzm spm)) (B.mul mu (B.sq shzm))
+  if B.pos qm then
+    let gppIv := B.mul B.two bounds.c2
+    let g3Iv := B.mul B.six bounds.c3
+    let g4Abs := (B.mul (B.ofInt 24) bounds.c4).absMax
+    let g3Abs := g3Iv.absMax
+    let negGppHalf := B.div (B.neg gppIv) B.two
+    let fzIv := B.hull (B.mul (B.sub B.one dhB) negGppHalf) negGppHalf
+    let gpW := bounds.gpW
+    let shzIv := B.sub B.one (B.div gpW fourL)
+    let spIv := B.add (B.mul al bounds.g1) (B.mul (B.sub B.one al) bounds.g0)
+    let negG3Half := B.div (B.neg g3Iv) B.two
+    let dFzDm := B.hull (B.mul (B.sub B.one dhB) negG3Half) negG3Half
+    let dFzDzRad := B.mul (B.div zb (B.ofInt 24)) g4Abs
+    let dFzDz := B.hull (B.neg dFzDzRad) dFzDzRad
+    let dShzDm := B.div (B.neg gppIv) fourL
+    let dShzDzRad := B.mul (B.div zb (B.mul (B.ofInt 48) cL)) g3Abs
+    let dShzDz := B.hull (B.neg dShzDzRad) dShzDzRad
+    let gp0 := bounds.gp0
+    let gp1 := bounds.gp1
+    let dSpDm := B.add (B.mul al gp1) (B.mul (B.sub B.one al) gp0)
+    let dSpDz := B.div (B.sub (B.mul al gp1) (B.mul (B.sub B.one al) gp0)) B.two
+    let dQDm := B.sub (B.mul ds2LoB (B.add (B.mul dFzDm spIv) (B.mul fzIv dSpDm)))
+      (B.mul (B.mul B.two mu) (B.mul shzIv dShzDm))
+    let dQDz := B.sub (B.mul ds2LoB (B.add (B.mul dFzDz spIv) (B.mul fzIv dSpDz)))
+      (B.mul (B.mul B.two mu) (B.mul shzIv dShzDz))
+    let rad := B.add (B.mul dQDm.absMax hm) (B.mul dQDz.absMax hz)
+    B.pos (B.sub qm.lowerBall rad)
+  else
+    false
+
+/-- Replay a region 4a leaf with the supplied noise-independent profile evaluator. -/
+def checkReg4aLeafWith (profile : B → B → B → B → Reg4aProfile)
+    (al mu ma mb za zb dlB dhB : B) (tag : Nat) : Bool :=
+  let zm := B.midPt za zb
+  let p0Lo := B.sub ma (B.div zb B.two)
+  let p1Hi := B.add mb (B.div zb B.two)
   let wIv := B.hull p0Lo p1Hi
   if band (B.pos p0Lo) (band (B.lt p1Hi B.one) (band (B.pos zm) (B.pos dhB))) then
     if tag == 0 then
-      let p0m := B.sub mm (B.div zm B.two)
-      let p1m := B.add mm (B.div zm B.two)
-      let g0m := GArb p0m
-      let g1m := GArb p1m
-      let fzm := B.div (B.sub (B.sub (B.add (GArb (B.add p0m (B.mul dhB zm)))
-        (GArb (B.sub p1m (B.mul dhB zm)))) g0m) g1m) (B.mul (B.mul B.two dhB) (B.sq zm))
-      let spm := B.add (B.mul al g1m) (B.mul (B.sub B.one al) g0m)
-      let shzm := B.div (B.sub (B.sub p1m (B.div g1m fourL)) (B.sub p0m (B.div g0m fourL))) zm
-      let ds2LoB := dOverS2Arb dlB
-      let qm := B.sub (B.mul ds2LoB (B.mul fzm spm)) (B.mul mu (B.sq shzm))
-      if B.pos qm then
-        let tw := GTaylor4 wIv
-        let gppIv := B.mul B.two tw.c2
-        let g3Iv := B.mul B.six tw.c3
-        let g4Abs := (B.mul (B.ofInt 24) tw.c4).absMax
-        let g3Abs := g3Iv.absMax
-        let negGppHalf := B.div (B.neg gppIv) B.two
-        let fzIv := B.hull (B.mul (B.sub B.one dhB) negGppHalf) negGppHalf
-        let gpW := GDerivSafe p0Lo p1Hi
-        let shzIv := B.sub B.one (B.div gpW fourL)
-        let spIv := B.add (B.mul al (GValEncl p1Lo p1Hi))
-          (B.mul (B.sub B.one al) (GValEncl p0Lo p0Hi))
-        let negG3Half := B.div (B.neg g3Iv) B.two
-        let dFzDm := B.hull (B.mul (B.sub B.one dhB) negG3Half) negG3Half
-        let dFzDzRad := B.mul (B.div zb (B.ofInt 24)) g4Abs
-        let dFzDz := B.hull (B.neg dFzDzRad) dFzDzRad
-        let dShzDm := B.div (B.neg gppIv) fourL
-        let dShzDzRad := B.mul (B.div zb (B.mul (B.ofInt 48) cL)) g3Abs
-        let dShzDz := B.hull (B.neg dShzDzRad) dShzDzRad
-        let gp0 := GDerivSafe p0Lo p0Hi
-        let gp1 := GDerivSafe p1Lo p1Hi
-        let dSpDm := B.add (B.mul al gp1) (B.mul (B.sub B.one al) gp0)
-        let dSpDz := B.div (B.sub (B.mul al gp1) (B.mul (B.sub B.one al) gp0)) B.two
-        let dQDm := B.sub (B.mul ds2LoB (B.add (B.mul dFzDm spIv) (B.mul fzIv dSpDm)))
-          (B.mul (B.mul B.two mu) (B.mul shzIv dShzDm))
-        let dQDz := B.sub (B.mul ds2LoB (B.add (B.mul dFzDz spIv) (B.mul fzIv dSpDz)))
-          (B.mul (B.mul B.two mu) (B.mul shzIv dShzDz))
-        let rad := B.add (B.mul dQDm.absMax hm) (B.mul dQDz.absMax hz)
-        B.pos (B.sub qm.lowerBall rad)
-      else
-        false
+      checkReg4aCentered (profile ma mb za zb) al mu ma mb za zb dlB dhB
     else if tag == 1 then
       let m20 :=
         if B.le p1Hi (B.ofRat 1 16) then
@@ -545,6 +575,10 @@ def checkReg4aLeaf (al mu ma mb za zb dlB dhB : B) (tag : Nat) : Bool :=
       false
   else
     false
+
+/-- Verify a near-diagonal pair-inequality box in region 4a. -/
+def checkReg4aLeaf (al mu ma mb za zb dlB dhB : B) (tag : Nat) : Bool :=
+  checkReg4aLeafWith reg4aProfile al mu ma mb za zb dlB dhB tag
 
 /-! ## Region 4b: Strictly Off-Diagonal Compact Body -/
 

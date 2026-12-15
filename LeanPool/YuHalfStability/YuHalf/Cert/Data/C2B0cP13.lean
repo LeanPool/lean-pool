@@ -10,6 +10,7 @@ module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C2B0cBase
 
+import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4aProfileCache
 import LeanPool.YuHalfStability.YuHalf.Cert.Data.Reg4bProfileCache
 
 @[expose] public section
@@ -23,31 +24,43 @@ open YuHalf.Cert.Check2Eval
 theorem c2_B0c_sub_358 :
     evalC2Tree region4AB0cLeaf ⟨6277101735386680763835789423232425216888063049962016997376, 0, true⟩ ⟨6277101735386680763835789423239852857123775331611411742720, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423212618176259496965563631009792, 0, true⟩ ⟨6277101735386680763835789423207670377510481157680914190092, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544489, 0, true⟩
       (.spX (.spX (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0)))))) (.spX (.spX (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))))))) = true := by
+  unfold region4AB0cLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 theorem c2_B0c_sub_359 :
     evalC2Tree region4AB0cLeaf ⟨6277101735386680763835789423239852857123775331611411742720, 0, true⟩ ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423212618176259496965563631009792, 0, true⟩ ⟨6277101735386680763835789423207670377510481157680914190092, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544489, 0, true⟩
       (.spX (.spX (.spX (.spX (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0)))))) (.spX (.spX (.spX (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.spX (.lf 0) (.spY (.lf 0) (.lf 0))) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.lf 0)) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.spY (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.lf 0) (.lf 0))) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.lf 0)) (.spX (.lf 0) (.lf 0))))))) = true := by
+  unfold region4AB0cLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 theorem c2_B0c_sub_360 :
     evalC2Tree region4AB0cLeaf ⟨6277101735386680763835789423247280497359487613260806488064, 0, true⟩ ⟨6277101735386680763835789423262135777830912176559595978752, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423212618176259496965563631009792, 0, true⟩ ⟨6277101735386680763835789423207670377510481157680914190092, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544489, 0, true⟩
       (.spX (.spX (.spX (.spX (.spX (.spY (.spY (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.spX (.lf 0) (.lf 0)) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))))) (.spX (.spX (.spX (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.spY (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spY (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.lf 0)))) (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0)))))) (.spX (.spX (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0)))) (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))))) (.spX (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))))) = true := by
+  unfold region4AB0cLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 theorem c2_B0c_sub_361 :
     evalC2Tree region4AB0cLeaf ⟨6277101735386680763835789423262135777830912176559595978752, 0, true⟩ ⟨6277101735386680763835789423276991058302336739858385469440, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423212618176259496965563631009792, 0, true⟩ ⟨6277101735386680763835789423207670377510481157680914190092, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544489, 0, true⟩
       (.spX (.spX (.spX (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))) (.spX (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))))) (.spX (.spX (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0)))) (.spX (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))))) (.spX (.spX (.spY (.lf 0) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0)))) (.spY (.lf 0) (.spX (.spY (.lf 0) (.lf 0)) (.spY (.lf 0) (.lf 0))))) (.spX (.spY (.spX (.lf 0) (.lf 0)) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0))))) (.spY (.spX (.lf 0) (.lf 0)) (.spX (.spY (.lf 0) (.spX (.lf 0) (.lf 0))) (.spY (.lf 0) (.spX (.lf 0) (.lf 0))))))))) = true := by
+  unfold region4AB0cLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 theorem c2_B0c_sub_362 :
     evalC2Tree region4AB0cLeaf ⟨6277101735386680763835789423276991058302336739858385469440, 0, true⟩ ⟨6277101735386680763835789423284418698538049021507780214784, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩ ⟨6277101735386680763835789423207670377510481157680914190092, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544489, 0, true⟩
       (.spX (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spX (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0))) (.spX (.spX (.lf 0) (.lf 0)) (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))))) = true := by
+  unfold region4AB0cLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 theorem c2_B0c_sub_363 :
     evalC2Tree region4AB0cLeaf ⟨6277101735386680763835789423284418698538049021507780214784, 0, true⟩ ⟨6277101735386680763835789423285734009829789738049860534272, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423207821158607266116998396903424, 0, true⟩ ⟨6277101735386680763835789423207670377510481157680914190092, 0, true⟩ ⟨6277101735386680763835789423207678300326732584114673544489, 0, true⟩
       (.spX (.spX (.lf 0) (.lf 0)) (.spX (.spX (.lf 0) (.lf 0)) (.spX (.lf 0) (.lf 0)))) = true := by
+  unfold region4AB0cLeaf
+  rw [checkReg4aLeaf_eq_cached region4aProfiles region4aProfiles_checked]
   decide +kernel
 
 theorem c2_B0c_sub_364 :

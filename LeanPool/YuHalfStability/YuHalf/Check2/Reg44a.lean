@@ -119,8 +119,9 @@ private theorem centeredMidpointEnclosure (b : BandSpec) (ma mb za zb dlB dhB : 
     let ds2LoB : B := dOverS2Arb dlB;
     let p0m : B := mm.sub (zm.div B.two);
     let p1m : B := mm.add (zm.div B.two);
-    let g0m : B := GArb p0m;
-    let g1m : B := GArb p1m;
+    let profile := reg4aProfile ma mb za zb;
+    let g0m : B := profile.g0m;
+    let g1m : B := profile.g1m;
     let fzm : B := ((((GArb (p0m.add (dhB.mul zm))).add (GArb (p1m.sub (dhB.mul zm)))).sub
               g0m).sub
           g1m).div
@@ -141,14 +142,16 @@ private theorem centeredMidpointEnclosure (b : BandSpec) (ma mb za zb dlB dhB : 
     ∀ (_hdhz_lt : dhR * zmR < zmR),
     Bmem qm (QR mmR zmR) := by
   intro alB muB hal_mem hmu_mem maR mbR zaR zbR dhR hdh_mem mm zm mmR zmR hmm_mem hzm_mem hmm_bds
-    hzm_bds p0LoR hp0LoR_def p1HiR hp0Lo_pos hp1Hi_lt ds2 hds2_mem ds2LoB p0m p1m g0m g1m fzm spm
-    shzm qm FzR SpR ShzR QR hdhz_pos hdhz_lt
+    hzm_bds p0LoR hp0LoR_def p1HiR hp0Lo_pos hp1Hi_lt ds2 hds2_mem ds2LoB p0m p1m profile
+    g0m g1m fzm spm shzm qm FzR SpR ShzR QR hdhz_pos hdhz_lt
   have hp0m_mem : Bmem p0m (mmR - zmR / 2) := Bmem_sub hmm_mem (Bmem_div hzm_mem Bmem_two)
   have hp1m_mem : Bmem p1m (mmR + zmR / 2) := Bmem_add hmm_mem (Bmem_div hzm_mem Bmem_two)
-  have hg0m_mem : Bmem g0m (GKern (mmR - zmR / 2)) :=
-    Bmem_GArb hp0m_mem (by linarith) (by linarith)
-  have hg1m_mem : Bmem g1m (GKern (mmR + zmR / 2)) :=
-    Bmem_GArb hp1m_mem (by linarith) (by linarith)
+  have hg0m_mem : Bmem g0m (GKern (mmR - zmR / 2)) := by
+    simpa only [g0m, profile, reg4aProfile, p0m, mm, zm] using
+      Bmem_GArb hp0m_mem (by linarith) (by linarith)
+  have hg1m_mem : Bmem g1m (GKern (mmR + zmR / 2)) := by
+    simpa only [g1m, profile, reg4aProfile, p1m, mm, zm] using
+      Bmem_GArb hp1m_mem (by linarith) (by linarith)
   have hq0d_mem : Bmem (GArb (B.add p0m (B.mul dhB zm)))
       (GKern ((mmR - zmR / 2) + dhR * zmR)) :=
     Bmem_GArb (Bmem_add hp0m_mem (Bmem_mul hdh_mem hzm_mem))
@@ -1430,70 +1433,8 @@ private theorem centeredLeafComparison
       let p1Hi : B := mb.add (zb.div B.two);
       let p1HiR : ℝ := mbR + zbR / 2;
       Bmem p1Hi p1HiR)
-    (hEval :
-      let alB : B := b.al.toB;
-      let muB : B := b.mu.toB;
-      (have p0m := (ma.midPt mb).sub ((za.midPt zb).div B.two);
-        have p1m := (ma.midPt mb).add ((za.midPt zb).div B.two);
-        have g0m := GArb p0m;
-        have g1m := GArb p1m;
-        have fzm :=
-          ((((GArb (p0m.add (dhB.mul (za.midPt zb)))).add
-                        (GArb (p1m.sub (dhB.mul (za.midPt zb))))).sub
-                    g0m).sub
-                g1m).div
-            ((B.two.mul dhB).mul (za.midPt zb).sq);
-        have spm := (alB.mul g1m).add ((B.one.sub alB).mul g0m);
-        have shzm :=
-          ((p1m.sub (g1m.div fourL)).sub (p0m.sub (g0m.div fourL))).div
-            (za.midPt zb);
-        have ds2LoB := dOverS2Arb dlB;
-        have qm := (ds2LoB.mul (fzm.mul spm)).sub (muB.mul shzm.sq);
-        if qm.pos = true then
-          have tw :=
-            GTaylor4 ((ma.sub (zb.div B.two)).hull (mb.add (zb.div B.two)));
-          have gppIv := B.two.mul tw.c2;
-          have g3Iv := B.six.mul tw.c3;
-          have g4Abs := ((B.ofInt 24).mul tw.c4).absMax;
-          have g3Abs := g3Iv.absMax;
-          have negGppHalf := gppIv.neg.div B.two;
-          have fzIv := ((B.one.sub dhB).mul negGppHalf).hull negGppHalf;
-          have gpW :=
-            GDerivSafe (ma.sub (zb.div B.two)) (mb.add (zb.div B.two));
-          have shzIv := B.one.sub (gpW.div fourL);
-          have spIv :=
-            (alB.mul
-                  (GValEncl (ma.add (za.div B.two))
-                    (mb.add (zb.div B.two)))).add
-              ((B.one.sub alB).mul
-                (GValEncl (ma.sub (zb.div B.two)) (mb.sub (za.div B.two))));
-          have negG3Half := g3Iv.neg.div B.two;
-          have dFzDm := ((B.one.sub dhB).mul negG3Half).hull negG3Half;
-          have dFzDzRad := (zb.div (B.ofInt 24)).mul g4Abs;
-          have dFzDz := dFzDzRad.neg.hull dFzDzRad;
-          have dShzDm := gppIv.neg.div fourL;
-          have dShzDzRad := (zb.div ((B.ofInt 48).mul cL)).mul g3Abs;
-          have dShzDz := dShzDzRad.neg.hull dShzDzRad;
-          have gp0 :=
-            GDerivSafe (ma.sub (zb.div B.two)) (mb.sub (za.div B.two));
-          have gp1 :=
-            GDerivSafe (ma.add (za.div B.two)) (mb.add (zb.div B.two));
-          have dSpDm := (alB.mul gp1).add ((B.one.sub alB).mul gp0);
-          have dSpDz := ((alB.mul gp1).sub ((B.one.sub alB).mul gp0)).div B.two;
-          have dQDm :=
-            (ds2LoB.mul ((dFzDm.mul spIv).add (fzIv.mul dSpDm))).sub
-              ((B.two.mul muB).mul (shzIv.mul dShzDm));
-          have dQDz :=
-            (ds2LoB.mul ((dFzDz.mul spIv).add (fzIv.mul dSpDz))).sub
-              ((B.two.mul muB).mul (shzIv.mul dShzDz));
-          have rad :=
-            (dQDm.absMax.mul
-                  ((mb.sub (ma.midPt mb)).max ((ma.midPt mb).sub ma))).add
-              (dQDz.absMax.mul
-                ((zb.sub (za.midPt zb)).max ((za.midPt zb).sub za)));
-          (qm.lowerBall.sub rad).pos
-        else false) =
-        true)
+    (hEval : checkReg4aCentered (reg4aProfile ma mb za zb)
+      b.al.toB b.mu.toB ma mb za zb dlB dhB = true)
     (hp0Lo_pos :
       let maR : ℝ := ma.lbOf;
       let zbR : ℝ := zb.ubOf;
@@ -1561,8 +1502,6 @@ private theorem centeredLeafComparison
   let hmR : ℝ := max (mbR - mmR) (mmR - maR)
   let hzR : ℝ := max (zbR - zmR) (zmR - zaR)
   let p0Lo : B := ma.sub (zb.div B.two)
-  let p0Hi : B := mb.sub (za.div B.two)
-  let p1Lo : B := ma.add (za.div B.two)
   let p1Hi : B := mb.add (zb.div B.two)
   let wIv : B := p0Lo.hull p1Hi
   let p0LoR : ℝ := maR - zbR / 2
@@ -1595,25 +1534,25 @@ private theorem centeredLeafComparison
   let ds2LoB := dOverS2Arb dlB
   let p0m := B.sub mm (B.div zm B.two)
   let p1m := B.add mm (B.div zm B.two)
-  let g0m := GArb p0m
-  let g1m := GArb p1m
+  let bounds := reg4aProfile ma mb za zb
+  let g0m := bounds.g0m
+  let g1m := bounds.g1m
   let fzm := B.div (B.sub (B.sub (B.add (GArb (B.add p0m (B.mul dhB zm)))
     (GArb (B.sub p1m (B.mul dhB zm)))) g0m) g1m) (B.mul (B.mul B.two dhB) (B.sq zm))
   let spm := B.add (B.mul alB g1m) (B.mul (B.sub B.one alB) g0m)
   let shzm := B.div (B.sub (B.sub p1m (B.div g1m fourL)) (B.sub p0m (B.div g0m fourL))) zm
   let qm := B.sub (B.mul ds2LoB (B.mul fzm spm)) (B.mul muB (B.sq shzm))
   let tw := GTaylor4 wIv
-  let gppIv := B.mul B.two tw.c2
-  let g3Iv := B.mul B.six tw.c3
-  let b4Iv := B.mul (B.ofInt 24) tw.c4
+  let gppIv := B.mul B.two bounds.c2
+  let g3Iv := B.mul B.six bounds.c3
+  let b4Iv := B.mul (B.ofInt 24) bounds.c4
   let g4Abs := b4Iv.absMax
   let g3Abs := g3Iv.absMax
   let negGppHalf := B.div (B.neg gppIv) B.two
   let fzIv := B.hull (B.mul (B.sub B.one dhB) negGppHalf) negGppHalf
-  let gpW := GDerivSafe p0Lo p1Hi
+  let gpW := bounds.gpW
   let shzIv := B.sub B.one (B.div gpW fourL)
-  let spIv := B.add (B.mul alB (GValEncl p1Lo p1Hi))
-    (B.mul (B.sub B.one alB) (GValEncl p0Lo p0Hi))
+  let spIv := B.add (B.mul alB bounds.g1) (B.mul (B.sub B.one alB) bounds.g0)
   let negG3Half := B.div (B.neg g3Iv) B.two
   let dFzDm := B.hull (B.mul (B.sub B.one dhB) negG3Half) negG3Half
   let dFzDzRad := B.mul (B.div zb (B.ofInt 24)) g4Abs
@@ -1621,8 +1560,8 @@ private theorem centeredLeafComparison
   let dShzDm := B.div (B.neg gppIv) fourL
   let dShzDzRad := B.mul (B.div zb (B.mul (B.ofInt 48) cL)) g3Abs
   let dShzDz := B.hull (B.neg dShzDzRad) dShzDzRad
-  let gp0 := GDerivSafe p0Lo p0Hi
-  let gp1 := GDerivSafe p1Lo p1Hi
+  let gp0 := bounds.gp0
+  let gp1 := bounds.gp1
   let dSpDm := B.add (B.mul alB gp1) (B.mul (B.sub B.one alB) gp0)
   let dSpDz := B.div (B.sub (B.mul alB gp1) (B.mul (B.sub B.one alB) gp0)) B.two
   let dQDm := B.sub (B.mul ds2LoB (B.add (B.mul dFzDm spIv) (B.mul fzIv dSpDm)))
@@ -1630,7 +1569,9 @@ private theorem centeredLeafComparison
   let dQDz := B.sub (B.mul ds2LoB (B.add (B.mul dFzDz spIv) (B.mul fzIv dSpDz)))
     (B.mul (B.mul B.two muB) (B.mul shzIv dShzDz))
   let rad := B.add (B.mul dQDm.absMax hm) (B.mul dQDz.absMax hz)
-  change (if B.pos qm then B.pos (B.sub qm.lowerBall rad) else false) = true at hEval
+  change checkReg4aCentered bounds alB muB ma mb za zb dlB dhB = true at hEval
+  unfold checkReg4aCentered at hEval
+  change (if B.pos qm then _ else false) = true at hEval
   cases hQmPos : B.pos qm with
   | false => rw [ite_eq_right (by rw [hQmPos]; decide)] at hEval; cases hEval
   | true =>
@@ -1822,7 +1763,7 @@ theorem checkReg4aLeaf_sound {b : BandSpec} (hb : b.Valid)
   have hp0Hi_mem : Bmem p0Hi p0HiR := Bmem_sub hmb_mem (Bmem_div hza_mem Bmem_two)
   have hp1Lo_mem : Bmem p1Lo p1LoR := Bmem_add hma_mem (Bmem_div hza_mem Bmem_two)
   have hp1Hi_mem : Bmem p1Hi p1HiR := Bmem_add hmb_mem (Bmem_div hzb_mem Bmem_two)
-  unfold checkReg4aLeaf at hEval
+  unfold checkReg4aLeaf checkReg4aLeafWith at hEval
   change (if band (B.pos p0Lo) (band (B.lt p1Hi B.one) (band (B.pos zm) (B.pos dhB))) then _ else
     false) = true at hEval
   cases hGuard : band (B.pos p0Lo) (band (B.lt p1Hi B.one) (band (B.pos zm) (B.pos dhB))) with

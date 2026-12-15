@@ -10,6 +10,7 @@ module
 
 public import LeanPool.YuHalfStability.YuHalf.Cert.Data.C4B0bBase
 public import LeanPool.YuHalfStability.YuHalf.Cert.Check4Fast
+import LeanPool.YuHalfStability.YuHalf.Cert.Data.Check4LineProfile.Strip02
 
 @[expose] public section
 
@@ -504,7 +505,8 @@ private theorem c4_B0b_sub_91_p3 :
 private theorem c4_B0b_sub_91_p4 :
     evalC4Tree check4B0bSegment1Strip0 ⟨6277101735386680763835789423212656861885724633697221607424, 0, true⟩ ⟨6277101735386680763835789423212695547511952301830812205056, 0, true⟩ ⟨6277101735386680763835789423207975901112176789532759293952, 0, true⟩ ⟨6277101735386680763835789423208285386121998134601484075008, 0, true⟩
       (.spT (.lf 27659555 27659555) (.lf 30201332 30680920)) = true :=
-  (evalC4Tree_of_params p_fn4_B0b_s1_0 _ _ _ _ _).trans (by decide +kernel)
+  (evalC4Tree_of_line_cache p_fn4_B0b_s1_0 lineProfileStrip02
+    lineProfileStrip02_checked _ _ _ _ _).trans (by decide +kernel)
 
 private theorem c4_B0b_sub_91_p5 :
     evalC4Tree check4B0bSegment1Strip0 ⟨6277101735386680763835789423212695547511952301830812205056, 0, true⟩ ⟨6277101735386680763835789423212734233138179969964402802688, 0, true⟩ ⟨6277101735386680763835789423207666416102355444464034512896, 0, true⟩ ⟨6277101735386680763835789423207975901112176789532759293952, 0, true⟩
