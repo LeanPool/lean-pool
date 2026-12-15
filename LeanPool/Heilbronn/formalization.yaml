@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Heilbronn triangle problem for nine points in the unit square
+  description: >-
+    Computes the exact nine-point Heilbronn number of the closed unit square
+    and classifies all maximizing configurations up to square symmetry and
+    relabeling.
+  authors:
+    - The-Anh Vu-Le
+  license: Apache-2.0
+classification:
+  msc2020:
+    - 52C10
+    - 52A40
+sources:
+  - title: Heilbronn n=9, complete exact proof and equality classification
+    id: https://github.com/vltanh/lean4-heilbronn/pull/1
+    relationship: formalizes
+  - title: Successful Lean build and axiom audit for the pinned formalization
+    id: https://github.com/vltanh/lean4-heilbronn/actions/runs/44005175455/job/133801332446
+    relationship: background
+    note: The Lean build and axiom audit passed on 2026-11-17.
+  - title: New lower bounds for Heilbronn numbers
+    id: doi:10.37236/1623
+    relationship: background
+    note: Comellas and Yebra give the configuration that attains the optimum.
+  - title: An independent computer-assisted proof for nine points
+    id: doi:10.5281/zenodo.24094373
+    relationship: background
+    note: This earlier proof gives the same optimum and classification.
+  - title: "From Global Optimization to Exact Coordinates: Heilbronn’s Triangle Problem on the Unit Square Using Mixed-Integer Nonlinear Optimization"
+    id: https://arxiv.org/abs/2603.11107v3
+    relationship: background
+    authors:
+      - Nathan Sudermann-Merx
+    location: Section 2.2, Lemma 2(C), Lemma 3, and Theorem 1
+    note: Gives opposite-side contact overlap and the minimum-ratio shear leading to Types II and III.
+related_formalizations:
+  - name: vltanh/lean4-heilbronn
+    id: https://github.com/vltanh/lean4-heilbronn/tree/a405d9b79c16eb34dc1c199b765d69231c7d17cf
+    relationship: adapts
+  - name: Palomar Registry entry for the nine-point theorem
+    id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000006&version=1
+    relationship: other
+    note: Palomar verifies the same statements against this upstream library.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: Heilbronn.Nine.optimal_value
+    - declaration: Heilbronn.Nine.heilbronn_number
+    - declaration: Heilbronn.Nine.optimal_configurations
+automation:
+  methods:
+    - method: agent
+      models:
+        - ChatGPT 6 Pro
+        - Claude Opus 5.5
+  notes: >-
+    The-Anh Vu-Le directed the project. ChatGPT drafted the mathematical proof,
+    and Claude wrote the Lean library, proof-producing tactics and certificates.
+    The upstream contributor record describes the allocation of work.
+review:
+  status: agent-reviewed
+  notes: >-
+    The upstream development records an automated statement review and
+    Comparator replay. The result is also the subject of the linked
+    independent computer-assisted proof.
