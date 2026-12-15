@@ -15,13 +15,13 @@ summary: >-
   real cube has a quaternion commutant and a sphere of compatible complex
   structures with equivalent free evolution. The endpoint remains a free
   linearized mode with no claim of an interacting or localized electron.
-  The gauge extension proves a Hopf obstruction, flatness of exact frame
-  transport, an overlap formula for polarized native bonds and an explicit
-  local sign defect. The native update conserves matter phase charge.
-  It gives a separate effective source for real face fields. Periodic and
-  conjugation tests exclude universal identification. The smooth axial
-  vacuum limit and the calculation with an added link action have distinct
-  hypotheses. No physical charge normalization is inferred.
+  The gauge extension proves a Hopf obstruction and an overlap formula
+  for polarized native bonds. The centered update with nonzero time step
+  conserves matter phase charge. A neutral example, a charged trajectory
+  and a conjugation test rule out a universal identification with the
+  effective face source. The axial scalar limit and the calculation with
+  an added link action have distinct assumptions. No physical charge
+  normalization is inferred.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -70,7 +70,6 @@ main_declarations:
 - LeanDirac.cube_no_preferred_unit
 - LeanDirac.cube_oriented_entry
 - LeanGauge.no_section
-- LeanGauge.flat
 - LeanGauge.curved_square
 - LeanGauge.native_overlap
 - LeanGauge.cut_gap
@@ -84,6 +83,7 @@ main_declarations:
 - LeanGauge.Face.ampere
 - LeanGauge.Face.source_without_matter
 - LeanGauge.Matter.continuity
+- LeanGauge.Matter.neutral_mismatch
 - LeanGauge.Matter.mismatch_exists
 - LeanGauge.Matter.paired_obstruction
 main_results:
@@ -198,14 +198,12 @@ main_results:
     the signed yz flip. This condition is extra data.
 - declaration: LeanGauge.no_section
   informal: No continuous choice of unit frame represents every compatible orientation.
-- declaration: LeanGauge.flat
-  informal: Exact frame comparisons around any closed walk multiply to the identity.
 - declaration: LeanGauge.curved_square
   informal: The normalized projected comparison has a square with positive imaginary loop phase.
 - declaration: LeanGauge.native_overlap
   informal: On the stated polarized family the native wedge energy retains the full complex overlap.
 - declaration: LeanGauge.cut_gap
-  informal: The native potential charges twice the weight of every directed sign crossing.
+  informal: For constant chi = (19,0,0) and psi = (0,±1,0), the potential above the all-positive configuration is twice the sum of directed sign-crossing weights.
 - declaration: LeanGauge.identity_variation
   informal: Identity links recover the imported substrate first variation in every direction.
 - declaration: LeanGauge.local_symmetry
@@ -219,13 +217,15 @@ main_results:
 - declaration: LeanGauge.rank_bound
   informal: The curvature of a single unit complex pair has vanishing four-dimensional Pfaffian.
 - declaration: LeanGauge.Axial.native_density_limit
-  informal: For smooth vacuum samples one transverse component gives the axial Maxwell action density in native units.
+  informal: For independent scalar time and axial profiles differentiable at zero and fixed nonzero time scale, the scaled kinetic-minus-spring difference quotient tends to half the squared time derivative minus six times the squared axial derivative.
 - declaration: LeanGauge.Face.ampere
   informal: The native update gives a staggered Ampere equation with longitudinal, stencil and potential terms.
 - declaration: LeanGauge.Face.source_without_matter
   informal: A periodic longitudinal texture has effective current minus 912 at the origin despite zero matter.
 - declaration: LeanGauge.Matter.continuity
   informal: The phase charge and directed wedge flux obey an exact local conservation law for the native centered update.
+- declaration: LeanGauge.Matter.neutral_mismatch
+  informal: On identical uniform layers with chi = (19,0,0) and psi = (0,0,1), both densities vanish yet no constant rescales the routed matter flux to the first face-current component.
 - declaration: LeanGauge.Matter.mismatch_exists
   informal: A trajectory on any nonempty closed finite additive grid excludes every nonzero constant charge identification at every step.
 - declaration: LeanGauge.Matter.paired_obstruction

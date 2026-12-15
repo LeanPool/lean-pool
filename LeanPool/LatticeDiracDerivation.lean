@@ -96,13 +96,13 @@ Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanDirac.realCube_dirac_trajectory_iff`, `LeanDirac.cube_commutant_classification`,
   `LeanDirac.cube_complex_sphere`, `LeanDirac.cube_two_generators`,
   `LeanDirac.cube_sphere_trajectory`, `LeanDirac.cube_no_preferred_unit`,
-  `LeanDirac.cube_oriented_entry`, `LeanGauge.no_section`, `LeanGauge.flat`,
-  `LeanGauge.curved_square`, `LeanGauge.native_overlap`, `LeanGauge.cut_gap`,
-  `LeanGauge.identity_variation`, `LeanGauge.local_symmetry`, `LeanGauge.discrete_continuity`,
-  `LeanGauge.smooth_maxwell`, `LeanGauge.plane_preserved`, `LeanGauge.rank_bound`,
-  `LeanGauge.Axial.native_density_limit`, `LeanGauge.Face.ampere`,
-  `LeanGauge.Face.source_without_matter`, `LeanGauge.Matter.continuity`,
-  `LeanGauge.Matter.mismatch_exists`, `LeanGauge.Matter.paired_obstruction`
+  `LeanDirac.cube_oriented_entry`, `LeanGauge.no_section`, `LeanGauge.curved_square`,
+  `LeanGauge.native_overlap`, `LeanGauge.cut_gap`, `LeanGauge.identity_variation`,
+  `LeanGauge.local_symmetry`, `LeanGauge.discrete_continuity`, `LeanGauge.smooth_maxwell`,
+  `LeanGauge.plane_preserved`, `LeanGauge.rank_bound`, `LeanGauge.Axial.native_density_limit`,
+  `LeanGauge.Face.ampere`, `LeanGauge.Face.source_without_matter`, `LeanGauge.Matter.continuity`,
+  `LeanGauge.Matter.neutral_mismatch`, `LeanGauge.Matter.mismatch_exists`,
+  `LeanGauge.Matter.paired_obstruction`
 Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
 MSC: 81Q05, 15A66, 65M06, 81R20
 -/

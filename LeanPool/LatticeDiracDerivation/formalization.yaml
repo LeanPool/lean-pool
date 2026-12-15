@@ -13,13 +13,13 @@ project:
     cover scoped Lorentz, spin-one-half, spectral, free-spinor, bilinear, helicity,
     Gordon, and propagator identities. The endpoint is not a nonlinear localized or
     interacting electron.
-    The gauge extension proves a Hopf obstruction, flatness of exact frame
-    transport, an overlap formula for polarized native bonds and an explicit
-    local sign defect. The native update conserves matter phase charge.
-    It gives a separate effective source for real face fields. Periodic and
-    conjugation tests exclude universal identification. The smooth axial
-    vacuum limit and the calculation with an added link action have distinct
-    hypotheses. No physical charge normalization is inferred.
+    The gauge extension proves a Hopf obstruction and an overlap formula
+    for polarized native bonds. The centered update with nonzero time step
+    conserves matter phase charge. A neutral example, a charged trajectory
+    and a conjugation test rule out a universal identification with the
+    effective face source. The axial scalar limit and the calculation with
+    an added link action have distinct assumptions. No physical charge
+    normalization is inferred.
   authors:
   - G. D. Partin
   license: MIT
@@ -77,7 +77,6 @@ status:
   - declaration: LeanDirac.cube_no_preferred_unit
   - declaration: LeanDirac.cube_oriented_entry
   - declaration: LeanGauge.no_section
-  - declaration: LeanGauge.flat
   - declaration: LeanGauge.curved_square
   - declaration: LeanGauge.native_overlap
   - declaration: LeanGauge.cut_gap
@@ -91,6 +90,7 @@ status:
   - declaration: LeanGauge.Face.ampere
   - declaration: LeanGauge.Face.source_without_matter
   - declaration: LeanGauge.Matter.continuity
+  - declaration: LeanGauge.Matter.neutral_mismatch
   - declaration: LeanGauge.Matter.mismatch_exists
   - declaration: LeanGauge.Matter.paired_obstruction
 automation:

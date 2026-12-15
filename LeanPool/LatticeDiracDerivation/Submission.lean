@@ -205,12 +205,6 @@ public theorem problem_no_section :
       (∀ j, LeanGauge.project (s j) = j) → False :=
   _root_.LeanGauge.no_section
 
-public theorem problem_flat :
-    ∀ {S : Type*} (q : S → LeanGauge.Q), (∀ x, LeanGauge.UnitQ (q x)) →
-      ∀ (xs : List S) (x : S), LeanGauge.finish x xs = x →
-        LeanGauge.walk (LeanGauge.link q) x xs = 1 :=
-  _root_.LeanGauge.flat
-
 public theorem problem_curved_square :
     (LeanGauge.projected 1 LeanGauge.pFrame *
       LeanGauge.projected LeanGauge.pFrame LeanGauge.qFrame *
@@ -306,6 +300,14 @@ public theorem problem_Matter_continuity :
         (LeanGauge.Matter.charge h s t x - LeanGauge.Matter.charge h p s x) / h +
           LeanGauge.Matter.outward s b x = 0 :=
   _root_.LeanGauge.Matter.continuity
+
+public theorem problem_Matter_neutral_mismatch :
+    ∀ {S : Type} [AddCommGroup S] [Fintype S] (e : LeanGauge.Face.Steps S)
+      (G : LeanDirac.C19Lattice S) (h q : ℝ) (x : S),
+      let s := LeanGauge.uniformPair S 19 1
+      LeanGauge.Face.charge e h s s x = 0 ∧ LeanGauge.Matter.charge h s s x = 0 ∧
+        LeanGauge.Face.current e G s 0 x ≠ q * LeanGauge.Matter.routed e G s 0 x :=
+  _root_.LeanGauge.Matter.neutral_mismatch
 
 public theorem problem_Matter_mismatch_exists :
     ∀ {S : Type} [AddCommGroup S] [Fintype S] [Nonempty S]
