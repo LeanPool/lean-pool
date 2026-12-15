@@ -475,15 +475,25 @@ def checkReg3cLeaf (al mu lam p0a p0b p1a p1b dlB dhB : B) (tag : Nat) : Bool :=
 
 /-- Profile enclosures that depend only on the two spatial intervals of a region 4a leaf. -/
 structure Reg4aProfile where
+  /-- The profile value at the midpoint of the lower probability coordinate. -/
   g0m : B
+  /-- The profile value at the midpoint of the upper probability coordinate. -/
   g1m : B
+  /-- The enclosure of the second Taylor coefficient on the combined probability interval. -/
   c2 : B
+  /-- The enclosure of the third Taylor coefficient on the combined probability interval. -/
   c3 : B
+  /-- The enclosure of the fourth Taylor coefficient on the combined probability interval. -/
   c4 : B
+  /-- The profile derivative enclosure on the combined probability interval. -/
   gpW : B
+  /-- The profile value enclosure on the upper probability interval. -/
   g1 : B
+  /-- The profile value enclosure on the lower probability interval. -/
   g0 : B
+  /-- The profile derivative enclosure on the lower probability interval. -/
   gp0 : B
+  /-- The profile derivative enclosure on the upper probability interval. -/
   gp1 : B
   deriving Repr, DecidableEq
 

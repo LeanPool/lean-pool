@@ -18,8 +18,11 @@ open YuHalf.Cert.Check4Eval
 
 /-- Encoded exact endpoints and the interpolation coordinate for one line. -/
 structure LineKey where
+  /-- Fixed-point encoding of the lower endpoint of the line's domain. -/
   low : Nat
+  /-- Fixed-point encoding of the upper endpoint of the line's domain. -/
   high : Nat
+  /-- Fixed-point encoding of the interpolation parameter selecting the line. -/
   theta : Nat
   deriving DecidableEq
 

@@ -18,15 +18,25 @@ open YuHalf.Cert.Check4Eval
 
 /-- Profile data for a single endpoint of the line interpolation. -/
 structure LineProfile where
+  /-- The line value at the center of the interval. -/
   center : B
+  /-- The slope of the interpolated line. -/
   slope : B
+  /-- The profile value and derivative at the center plus half the line value. -/
   plusProfile : B × B
+  /-- The profile value and derivative at the center minus half the line value. -/
   minusProfile : B × B
+  /-- The square of one plus half the line slope. -/
   plusScaleSq : B
+  /-- The square of one minus half the line slope. -/
   minusScaleSq : B
+  /-- The derivative at the plus sample, scaled by one plus half the line slope. -/
   plusSlope : B
+  /-- The derivative at the minus sample, scaled by one minus half the line slope. -/
   minusSlope : B
+  /-- The second derivative enclosure over the interval of plus samples. -/
   plusSecond : B
+  /-- The second derivative enclosure over the interval of minus samples. -/
   minusSecond : B
   deriving DecidableEq
 
