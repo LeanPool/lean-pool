@@ -5,120 +5,32 @@ Authors: Dean Cureton, The Moving Sofa contributors
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
-public import Mathlib.Analysis.Calculus.Deriv.Shift
-public import Mathlib.Analysis.Calculus.Deriv.Slope
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Analysis.Complex.MeanValue
-public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Convex.Body
-public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Deriv
-public import Mathlib.Analysis.Convex.Function
-public import Mathlib.Analysis.Convex.Gauge
 public import Mathlib.Analysis.Convex.GaugeRescale
-public import Mathlib.Analysis.Convex.Segment
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import Mathlib.Analysis.InnerProductSpace.Continuous
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Analysis.Normed.Affine.ContinuousAffineMap
-public import Mathlib.Analysis.Normed.Group.Bounded
-public import Mathlib.Analysis.Normed.Group.Uniform
-public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.PolarCoord
-public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.List.MinMax
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
-public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
-public import Mathlib.MeasureTheory.Measure.FiniteMeasure
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.MeasureTheory.Measure.Hausdorff
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Portmanteau
-public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.MeasureTheory.SetSemiring
-public import Mathlib.MeasureTheory.VectorMeasure.BoundedVariation
 public import Mathlib.MeasureTheory.VectorMeasure.IntegrationByParts
-public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import Mathlib.Order.Fin.Basic
-public import Mathlib.Order.Hom.Set
-public import Mathlib.Order.SuccPred.Fin
 public import Mathlib.Order.SuccPred.IntervalSucc
-public import Mathlib.Order.SuccPred.LinearLocallyFinite
 public import Mathlib.Tactic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.GCongr
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.SplitIfs
-public import Mathlib.Topology.Algebra.Group.Quotient
-public import Mathlib.Topology.Algebra.Ring.Real
-public import Mathlib.Topology.Covering.AddCircle
-public import Mathlib.Topology.EMetricSpace.BoundedVariation
-public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 public import Mathlib.Topology.Homotopy.Lifting
-public import Mathlib.Topology.Instances.AddCircle.Real
-public import Mathlib.Topology.Instances.Matrix
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.MetricSpace.Closeds
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.LeftRightNhds
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UniformSpace.Compact
 
 /-!
 # Moving sofa: related mathematical developments
@@ -1766,9 +1678,11 @@ theorem isBounded_coordinate_rectangle (l r a b : ℝ) :
   have hy2 := (sq_le_sq₀ (abs_nonneg (p 1)) (by positivity)).mpr hy
   have hn := EuclideanSpace.norm_sq_eq p
   simp only [Fin.sum_univ_two, Real.norm_eq_abs, sq_abs] at hn hx2 hy2
-  nlinarith [mul_nonneg (by positivity : 0 ≤ |l| + |r|)
-    (by positivity : 0 ≤ |a| + |b|), norm_nonneg p,
-    abs_nonneg l, abs_nonneg r, abs_nonneg a, abs_nonneg b]
+  have hcross := mul_nonneg (by positivity : 0 ≤ |l| + |r|)
+    (by positivity : 0 ≤ |a| + |b|)
+  apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+  rw [hn]
+  linarith only [hx2, hy2, hcross]
 
 end EuclideanSpace
 
@@ -1947,13 +1861,17 @@ theorem abs_arctan_sub_self_le (s : ℝ) : |arctan s - s| ≤ |s| ^ 3 := by
   have hbound : ∀ u ∈ Set.uIcc (0 : ℝ) s, ‖1 / (1 + u ^ 2) - 1‖ ≤ s ^ 2 := by
     intro u hu
     have hu' : |u| ≤ |s| := by
-      rcases Set.mem_uIcc.mp hu with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-        rcases abs_cases u with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;>
-          rcases abs_cases s with ⟨f1, f2⟩ | ⟨f1, f2⟩ <;> linarith
+      rcases Set.mem_uIcc.mp hu with ⟨hu0, hus⟩ | ⟨hsu, hu0⟩
+      · rwa [abs_of_nonneg hu0, abs_of_nonneg (hu0.trans hus)]
+      · rw [abs_of_nonpos hu0, abs_of_nonpos (hsu.trans hu0)]
+        exact neg_le_neg hsu
     have hpos : (0 : ℝ) < 1 + u ^ 2 := by positivity
     have heq : 1 / (1 + u ^ 2) - 1 = -(u ^ 2 / (1 + u ^ 2)) := by field_simp; ring
     rw [heq, norm_neg, Real.norm_eq_abs, abs_of_nonneg (by positivity), div_le_iff₀ hpos]
-    nlinarith [sq_abs u, sq_abs s, abs_nonneg u, abs_nonneg s, sq_nonneg u]
+    have hsq := (sq_le_sq₀ (abs_nonneg u) (abs_nonneg s)).2 hu'
+    rw [sq_abs, sq_abs] at hsq
+    exact hsq.trans (le_mul_of_one_le_right (sq_nonneg s)
+      (le_add_of_nonneg_right (sq_nonneg u)))
   have hmain := (convex_uIcc (0 : ℝ) s).norm_image_sub_le_of_norm_hasDerivWithin_le
     hderiv hbound Set.left_mem_uIcc Set.right_mem_uIcc
   have hmain' : |arctan s - s| ≤ s ^ 2 * |s| := by simpa using hmain
@@ -1976,38 +1894,52 @@ theorem abs_arctan_div_sub_le_of_small {w0 w1 d0 d1 nw nd : ℝ}
     rw [hN, hP, hnw2, hnd2]; ring
   have hprod : 0 ≤ nw * nd := mul_nonneg hnw.le hnd
   have hCS : |N| ≤ nw * nd := by
-    nlinarith [sq_abs N, abs_nonneg N, sq_nonneg P]
+    apply (sq_le_sq₀ (abs_nonneg N) hprod).mp
+    rw [sq_abs, mul_pow, ← hlag]
+    exact le_add_of_nonneg_right (sq_nonneg P)
   have hCS' : |P| ≤ nw * nd := by
-    nlinarith [sq_abs P, abs_nonneg P, sq_nonneg N]
+    apply (sq_le_sq₀ (abs_nonneg P) hprod).mp
+    rw [sq_abs, mul_pow, ← hlag]
+    exact le_add_of_nonneg_left (sq_nonneg N)
   set D := nw ^ 2 + P with hD
   have hPlow : -(nw * nd) ≤ P := neg_le_of_abs_le hCS'
-  have hDlow : nw ^ 2 / 2 ≤ D := by nlinarith
+  have hDlow : nw ^ 2 / 2 ≤ D := by
+    have h := mul_le_mul_of_nonneg_left hsmall hnw.le
+    linarith only [hD, hPlow, h]
   have hD0 : 0 < D := lt_of_lt_of_le (by positivity) hDlow
   set s := N / D with hs
   have hsle : |s| ≤ 2 * nd / nw := by
     rw [hs, abs_div, abs_of_pos hD0, div_le_div_iff₀ hD0 hnw]
-    nlinarith [abs_nonneg N]
-  have hs1 : |s| ≤ 1 := by
-    refine hsle.trans ?_
-    rw [div_le_one hnw]
-    linarith
+    have h := mul_le_mul_of_nonneg_right hCS hnw.le
+    have h' := mul_le_mul_of_nonneg_left hDlow (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hnd)
+    linarith only [h, h']
+  have hs1 : |s| ≤ 1 := hsle.trans ((div_le_one hnw).2 hsmall)
   have h1 : |arctan s - s| ≤ 4 * nd ^ 2 / nw ^ 2 := by
     refine (abs_arctan_sub_self_le s).trans ?_
     have hstep : |s| ^ 3 ≤ (2 * nd / nw) ^ 2 := by
-      nlinarith [abs_nonneg s, hsle, hs1, sq_nonneg (|s|)]
+      calc
+        |s| ^ 3 = |s| ^ 2 * |s| := by rw [pow_succ]
+        _ ≤ |s| ^ 2 := mul_le_of_le_one_right (sq_nonneg _) hs1
+        _ ≤ (2 * nd / nw) ^ 2 := (sq_le_sq₀ (abs_nonneg s) (by positivity)).2 hsle
     refine hstep.trans_eq ?_
     field_simp
     ring
   have h2 : |s - N / nw ^ 2| ≤ 2 * nd ^ 2 / nw ^ 2 := by
     have heq : s - N / nw ^ 2 = -(N * P) / (D * nw ^ 2) := by
-      rw [hs, hD]
-      rw [div_sub_div _ _ (ne_of_gt hD0) (by positivity : (nw : ℝ) ^ 2 ≠ 0)]
+      rw [hs, div_sub_div _ _ hD0.ne' (pow_ne_zero _ hnw.ne')]
+      congr 1
       rw [hD]
-      ring_nf
-    rw [heq, abs_div, abs_neg, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < D * nw ^ 2),
-      div_le_div_iff₀ (by positivity) (by positivity : (0 : ℝ) < nw ^ 2)]
-    nlinarith [mul_le_mul hCS hCS' (abs_nonneg P) hprod, abs_nonneg N, abs_nonneg P,
-      mul_nonneg (abs_nonneg N) (abs_nonneg P), sq_nonneg nd, sq_nonneg nw]
+      ring
+    have hproduct : |N| * |P| ≤ 2 * nd ^ 2 * D := by
+      have h := mul_le_mul_of_nonneg_right hDlow (sq_nonneg nd)
+      calc
+        |N| * |P| ≤ (nw * nd) ^ 2 := by
+          rw [pow_two]
+          exact mul_le_mul hCS hCS' (abs_nonneg P) hprod
+        _ ≤ 2 * nd ^ 2 * D := by rw [mul_pow]; linarith only [h]
+    rw [heq, abs_div, abs_neg, abs_mul, abs_of_pos (mul_pos hD0 (sq_pos_of_pos hnw)),
+      div_le_div_iff₀ (mul_pos hD0 (sq_pos_of_pos hnw)) (sq_pos_of_pos hnw), ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right hproduct (sq_nonneg nw)
   calc |arctan s - N / nw ^ 2| ≤ |arctan s - s| + |s - N / nw ^ 2| :=
         abs_sub_le _ _ _
     _ ≤ 4 * nd ^ 2 / nw ^ 2 + 2 * nd ^ 2 / nw ^ 2 := add_le_add h1 h2
@@ -2164,8 +2096,10 @@ theorem Real.tan_le_self_add_cube {x : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1) :
   have h2 : (x + 4 / 3 * x ^ 3) * (1 - x ^ 2 / 2) ≤ (x + 4 / 3 * x ^ 3) * Real.cos x :=
     mul_le_mul_of_nonneg_left hcl h1
   have h3 : x ≤ (x + 4 / 3 * x ^ 3) * (1 - x ^ 2 / 2) := by
-    nlinarith [mul_nonneg (pow_nonneg hx 3) (show (0 : ℝ) ≤ 5 / 6 - 2 / 3 * x ^ 2 by nlinarith)]
-  linarith
+    have hsq := (sq_le_sq₀ hx zero_le_one).2 hx1
+    have hfactor : (0 : ℝ) ≤ 5 / 6 - 2 / 3 * x ^ 2 := by linarith only [hsq]
+    linarith only [mul_nonneg (pow_nonneg hx 3) hfactor]
+  exact hs.trans (h3.trans h2)
 
 /-- Leibniz bracketing of the sine by its Maclaurin partial sums: for `0 ≤ x` with
 `x ^ 2 ≤ (4 * N + 2) * (4 * N + 3)` the value `Real.sin x` lies between the partial sums of
@@ -3933,7 +3867,9 @@ theorem integrable_of_continuous {m : MeasurableSpace Angle} [BorelSpace Angle] 
     [NormedAddCommGroup E] {μ : Measure Angle} [IsFiniteMeasure μ] {f : Angle → E}
     (hf : Continuous f) : Integrable f μ := by
   have : Fact (0 < 2 * Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
-  have : CompactSpace Angle := inferInstanceAs (CompactSpace (AddCircle (2 * Real.pi)))
+  have : CompactSpace Angle := by
+    as_aux_lemma =>
+      exact AddCircle.compactSpace (2 * Real.pi)
   exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
 
 /-! ### Angular measures reading a real density -/
@@ -4244,7 +4180,8 @@ private theorem hausdorffMeasure_image_Icc_le_eVariationOn_of_injectiveOn
     Measure.hausdorffMeasure 1 (γ '' Set.Icc a b) =
         Measure.hausdorffMeasure 1 (Γ '' Set.univ) := congrArg _ himage.symm
     _ ≤ Measure.hausdorffMeasure 1 (Set.univ : Set (ℓ '' Set.Icc a b)) := by
-      simpa using hΓ.hausdorffMeasure_image_le (by norm_num : (0 : ℝ) ≤ 1) Set.univ
+      simpa only [ENNReal.coe_one, ENNReal.one_rpow, one_mul] using
+        hΓ.hausdorffMeasure_image_le zero_le_one Set.univ
     _ = Measure.hausdorffMeasure 1 (ℓ '' Set.Icc a b) := hdom
     _ ≤ Measure.hausdorffMeasure 1
         (Set.Icc 0 (eVariationOn γ (Set.Icc a b)).toReal) := measure_mono hsub
@@ -9408,10 +9345,19 @@ def PositiveBooleanFormula.eval {n : ℕ} : PositiveBooleanFormula n → Boolean
 
 theorem positiveBooleanFormula_monotone {n : ℕ} (E : PositiveBooleanFormula n) :
     IsMonotoneBooleanFunction E.eval := by
-  induction E <;>
-    simp_all [IsMonotoneBooleanFunction, PositiveBooleanFormula.eval,
-      Bool.and_eq_true, Bool.or_eq_true] <;>
-    aesop
+  simp only [IsMonotoneBooleanFunction]
+  induction E with
+  | «variable» i => exact fun _ _ implies => implies i
+  | conjunction left right leftMonotone rightMonotone =>
+    intro P Q implies h
+    obtain ⟨hleft, hright⟩ := Bool.and_eq_true_iff.mp h
+    exact Bool.and_eq_true_iff.mpr
+      ⟨leftMonotone P Q implies hleft, rightMonotone P Q implies hright⟩
+  | disjunction left right leftMonotone rightMonotone =>
+    intro P Q implies h
+    rcases Bool.or_eq_true_iff.mp h with hleft | hright
+    · exact Bool.or_eq_true_iff.mpr (Or.inl (leftMonotone P Q implies hleft))
+    · exact Bool.or_eq_true_iff.mpr (Or.inr (rightMonotone P Q implies hright))
 
 end MovingSofa
 
