@@ -45,55 +45,66 @@ main_results:
   informal: For an equivariant local density driven by Gaussian white noise and bounded above and
     away from zero, the continuum passage time at distance at least one obeys a stretched
     exponential moment bound at the cube-root scale, centered at its linear time constant.
-  source_ref: Two sources and the fluctuation scale in planar first-passage percolation, growth.tex:53-71
+  source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
+    growth.tex:53-71
 - declaration: FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess
   informal: For an equivariant local density driven by a homogeneous Poisson process of positive
     intensity and bounded above and away from zero, the continuum passage time at distance at
     least one obeys a stretched exponential moment bound at the cube-root scale, centered at
     its linear time constant.
-  source_ref: Two sources and the fluctuation scale in planar first-passage percolation, growth.tex:53-71
+  source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
+    growth.tex:53-71
 - declaration: FPPFluctuations.variance_passageTime_le_rpow_of_isWhiteNoise
   informal: For the white-noise local-density model, the variance of the continuum passage time
     over distance s at least one is bounded above by a constant times s to the power two thirds.
-  source_ref: Two sources and the fluctuation scale in planar first-passage percolation, growth.tex:53-61,70
+  source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
+    growth.tex:53-61,70
 - declaration: FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess
   informal: For the positive-intensity Poisson local-density model, the variance of the continuum
     passage time over distance s at least one is bounded above by a constant times s to the power
     two thirds.
-  source_ref: Two sources and the fluctuation scale in planar first-passage percolation, growth.tex:53-61,70
+  source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
+    growth.tex:53-61,70
 - declaration: FPPLattice.evariance_passageTime_rpow_bounds_of_atom_lt_half
   informal: For independent lattice weights with an exponential moment and minimum atom smaller
     than one half, the standard deviation has improved power-law lower and upper bounds.
-  source_ref: Regularity of the time constant and fluctuation exponents, regularity.tex:105-113
+  source_ref: Curvature and conditional crossings in planar first-passage percolation,
+    regularity.tex:105-113
 - declaration: FPPLattice.isC1HolderOnCircle_timeConstant_of_atom_lt_half
   informal: Under the same lattice hypotheses, the time constant has a gradient on the unit circle
     that is Hölder continuous with exponent strictly above one half.
-  source_ref: Regularity of the time constant and fluctuation exponents, regularity.tex:105-113
+  source_ref: Curvature and conditional crossings in planar first-passage percolation,
+    regularity.tex:105-113
 - declaration: FPPLattice.passageTime_scaleR_bounds_of_atom_lt_half
   informal: At the intrinsic scale defined by the second difference of the time constant, the lattice
     standard deviation has two-sided bounds, a stretched exponential upper tail and a positive
     probability of a negative fluctuation.
-  source_ref: The intrinsic fluctuation scale, intrinsic.tex:99-116
+  source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
+    intrinsic.tex:99-116
 - declaration: FPPLattice.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half
   informal: With the stated lattice weight and time-constant hypotheses, two-sided bounds on the
     second difference of order u to the power p greater than one give two-sided variance bounds
     of order n to the power 2(p - 1)/(2p - 1) in the specified direction.
-  source_ref: The intrinsic fluctuation scale, intrinsic.tex:99,127-132
+  source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
+    intrinsic.tex:99,127-132
 - declaration: FPPLattice.secondDiff_ge_of_evariance_le_of_atom_lt_half
   informal: With the stated lattice weight and time-constant hypotheses, an upper bound of order
     n to the power two thirds for passage-time variance in a slope direction gives a quadratic
     lower bound for the second difference of the time constant in that direction.
-  source_ref: The intrinsic fluctuation scale, intrinsic.tex:99,131-132
+  source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
+    intrinsic.tex:99,131-132
 - declaration: FPPLattice.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half
   informal: With the stated lattice weight and time-constant hypotheses, the local tangent-remainder
     bounds give a deviation estimate at the cube-root scale with a correction quadratic in the
     slope change. At normalized deviation u, the decay exponent is proportional to the smaller
     of u to the three halves and u times n to the one third.
-  source_ref: Fluctuation tails under curvature hypotheses, aperture.tex:70-83,655-663
+  source_ref: Endpoint penalties and fluctuations in planar lattice first-passage percolation,
+    aperture.tex:70-83,655-663
 - declaration: FPPLattice.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half
   informal: At a direction with two-sided quadratic curvature bounds, the lattice passage-time
     standard deviation has order the cube root of distance, with a quantitative tail bound.
-  source_ref: The intrinsic fluctuation scale, intrinsic.tex:127-132; aperture.tex:70-83,655-663
+  source_ref: The fluctuation scale from a single second difference in planar first-passage percolation,
+    intrinsic.tex:127-132; aperture.tex:70-83,655-663
 - declaration: FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful
   informal: For independent useful lattice weights with an exponential moment, the passage-time
     standard deviation and its mean error are each of cube-root order, for the norm specified by
