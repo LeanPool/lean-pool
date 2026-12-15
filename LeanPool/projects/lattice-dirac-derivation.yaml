@@ -15,6 +15,9 @@ summary: >-
   real cube has a quaternion commutant and a sphere of compatible complex
   structures with equivalent free evolution. The endpoint remains a free
   linearized mode with no claim of an interacting or localized electron.
+  The gauge extension proves a Hopf obstruction, flatness of exact frame
+  transport, an overlap formula for polarized native bonds and an explicit
+  local sign defect. Maxwell results assume a separate real field action.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -34,6 +37,8 @@ provenance_evidence: >-
   AI agents assisted with Lean implementation, refactoring, documentation,
   and verification. The real-cube extension was implemented by an AI agent
   under the author’s direction.
+  The gauge modules were developed with AI assistance under the same direction.
+  Gauge source at https://github.com/gpartin/LeanGaugeDerivation/tree/a45d64dff55ceb987c238a5996aa9732f9dd1b28.
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
@@ -60,6 +65,15 @@ main_declarations:
 - LeanDirac.cube_sphere_trajectory
 - LeanDirac.cube_no_preferred_unit
 - LeanDirac.cube_oriented_entry
+- LeanGauge.no_section
+- LeanGauge.flat
+- LeanGauge.curved_square
+- LeanGauge.native_overlap
+- LeanGauge.cut_gap
+- LeanGauge.identity_variation
+- LeanGauge.local_symmetry
+- LeanGauge.discrete_continuity
+- LeanGauge.smooth_maxwell
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: >-
@@ -170,6 +184,24 @@ main_results:
   informal: >-
     Within the sphere, fixing one oriented matrix entry to minus one selects
     the signed yz flip. This condition is extra data.
+- declaration: LeanGauge.no_section
+  informal: No continuous choice of unit frame represents every compatible orientation.
+- declaration: LeanGauge.flat
+  informal: Exact frame comparisons around any closed walk multiply to the identity.
+- declaration: LeanGauge.curved_square
+  informal: The normalized projected comparison has a square with positive imaginary loop phase.
+- declaration: LeanGauge.native_overlap
+  informal: On the stated polarized family the native wedge energy retains the full complex overlap.
+- declaration: LeanGauge.cut_gap
+  informal: The native potential charges twice the weight of every directed sign crossing.
+- declaration: LeanGauge.identity_variation
+  informal: Identity links recover the imported substrate first variation in every direction.
+- declaration: LeanGauge.local_symmetry
+  informal: Transforming the added links together with the matter field preserves the modified potential.
+- declaration: LeanGauge.discrete_continuity
+  informal: Stationarity of the added real field action at every link implies zero discrete current divergence.
+- declaration: LeanGauge.smooth_maxwell
+  informal: Stationarity on exact smooth slice samples with convergent sources gives the pointwise Maxwell limit.
 tags:
 - mathematical-physics
 - dirac-operator

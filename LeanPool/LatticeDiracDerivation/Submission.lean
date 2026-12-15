@@ -12,6 +12,11 @@ public import LeanPool.LatticeDiracDerivation.ComplexStructureSelection
 public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
 public import LeanPool.LatticeDiracDerivation.FlavorClassification
+public import LeanPool.LatticeDiracDerivation.Gauge.Continuity
+public import LeanPool.LatticeDiracDerivation.Gauge.NativeOverlap
+public import LeanPool.LatticeDiracDerivation.Gauge.Nontrivial
+public import LeanPool.LatticeDiracDerivation.Gauge.SmoothLimit
+public import LeanPool.LatticeDiracDerivation.Gauge.Source
 public import LeanPool.LatticeDiracDerivation.GlobalSpectrum
 public import LeanPool.LatticeDiracDerivation.LorentzSpin
 public import LeanPool.LatticeDiracDerivation.MovingSpinInvariant
@@ -190,3 +195,68 @@ public theorem problem_cube_oriented_entry :
     ∀ {J : LeanDirac.CubeEnd}, LeanDirac.CubeComplex J →
       (J (LeanDirac.cubeBasis 0) 3 = -1 ↔ J = LeanDirac.realCubeK) :=
   _root_.LeanDirac.cube_oriented_entry
+
+public theorem problem_no_section :
+    ∀ s : LeanGauge.Base → LeanGauge.Total, Continuous s →
+      (∀ j, LeanGauge.project (s j) = j) → False :=
+  _root_.LeanGauge.no_section
+
+public theorem problem_flat :
+    ∀ {S : Type*} (q : S → LeanGauge.Q), (∀ x, LeanGauge.UnitQ (q x)) →
+      ∀ (xs : List S) (x : S), LeanGauge.finish x xs = x →
+        LeanGauge.walk (LeanGauge.link q) x xs = 1 :=
+  _root_.LeanGauge.flat
+
+public theorem problem_curved_square :
+    (LeanGauge.projected 1 LeanGauge.pFrame *
+      LeanGauge.projected LeanGauge.pFrame LeanGauge.qFrame *
+      LeanGauge.projected LeanGauge.qFrame 1 * LeanGauge.projected 1 1).im > 0 :=
+  _root_.LeanGauge.curved_square
+
+public theorem problem_native_overlap :
+    ∀ {S : Type} (p : S → LeanGauge.Q) (u : S → ℂ) (e : LeanDirac.Bond S),
+      (∀ x, LeanGauge.UnitQ (p x)) →
+      LeanDirac.exteriorAreaBond 19 (LeanGauge.polarized p u) e = e.weight / 2 *
+        (Complex.normSq (u e.source) + Complex.normSq (u e.target) -
+          2 * (star (u e.source) * LeanGauge.overlap (p e.source) (p e.target) *
+            u e.target).re) :=
+  _root_.LeanGauge.native_overlap
+
+public theorem problem_cut_gap :
+    ∀ {S : Type} [Fintype S] (b : S → Bool) (G : LeanDirac.C19Lattice S),
+      LeanDirac.substrateC19Potential 19 (LeanGauge.cutState b) G -
+        LeanDirac.substrateC19Potential 19 (LeanGauge.cutState (fun _ => false)) G =
+          ∑ e, LeanGauge.cutCost b (LeanDirac.c19Bond G e) :=
+  _root_.LeanGauge.cut_gap
+
+public theorem problem_identity_variation :
+    ∀ {S : Type} [Fintype S] (r : ℝ) (s v : LeanDirac.State S) (G : LeanDirac.C19Lattice S),
+      LeanDirac.AnalyticHasDerivAt
+        (fun t => LeanGauge.linkedPotential r (LeanDirac.stateLine s v t) G (fun _ _ => 1))
+        (LeanDirac.substratePotentialFirstVariation r s v (LeanDirac.c19Bond G)) 0 :=
+  _root_.LeanGauge.identity_variation
+
+public theorem problem_local_symmetry :
+    ∀ {S : Type} [Fintype S] (r : ℝ) (s : LeanDirac.State S) (G : LeanDirac.C19Lattice S)
+      (L : S → S → ℂ) (g : S → ℂ), (∀ x, Complex.normSq (g x) = 1) →
+        LeanGauge.linkedPotential r (LeanGauge.twist s g) G (LeanGauge.shift g L) =
+          LeanGauge.linkedPotential r s G L :=
+  _root_.LeanGauge.local_symmetry
+
+public theorem problem_discrete_continuity :
+    ∀ (h : ℝ) (a current : LeanGauge.Potential),
+      (∀ j x, HasDerivAt (LeanGauge.localAction h a j x (current j x)) 0 0) →
+      ∀ x : LeanGauge.Site4, ∑ j, LeanGauge.backward h j (current j) x = 0 :=
+  _root_.LeanGauge.discrete_continuity
+
+public theorem problem_smooth_maxwell :
+    ∀ (h : ℕ → ℝ), (∀ n, 0 < h n) → Filter.Tendsto h Filter.atTop (nhds 0) →
+      ∀ (a : ℕ → LeanGauge.Potential) (x : ℕ → LeanGauge.Site4) (j : LeanGauge.Axis)
+        (p q : LeanGauge.Axis → LeanGauge.Slice),
+        (∀ i n, LeanGauge.Samples (p i) (a n j) (x n) (h n) i i) →
+        (∀ i n, LeanGauge.Samples (q i) (a n i) (x n) (h n) i j) →
+        ∀ (source : ℕ → ℝ) (current : ℝ), Filter.Tendsto source Filter.atTop (nhds current) →
+          (∀ n, HasDerivAt (LeanGauge.localAction (h n) (a n) j (x n) (source n)) 0 0) →
+          ∑ i, LeanGauge.eta i * LeanGauge.eta j *
+            ((p i).dst 0 0 - (q i).dst 0 0) = current :=
+  _root_.LeanGauge.smooth_maxwell

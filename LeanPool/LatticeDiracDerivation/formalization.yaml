@@ -13,6 +13,9 @@ project:
     cover scoped Lorentz, spin-one-half, spectral, free-spinor, bilinear, helicity,
     Gordon, and propagator identities. The endpoint is not a nonlinear localized or
     interacting electron.
+    The gauge extension proves a Hopf obstruction, flatness of exact frame
+    transport, an overlap formula for polarized native bonds and an explicit
+    local sign defect. Maxwell results assume a separate real field action.
   authors:
   - G. D. Partin
   license: MIT
@@ -27,7 +30,15 @@ sources:
   id: https://github.com/gpartin/LeanDiracDerivation/tree/6d625e07be36489b870455d68f3496227b8eb442
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
+- title: The Dirac cube, local frames and the gauge-field question
+  id: https://github.com/gpartin/LeanGaugeDerivation/tree/a45d64dff55ceb987c238a5996aa9732f9dd1b28
+  relationship: other
+  note: Source for the Gauge subdirectory.
 related_formalizations:
+- name: gpartin/LeanGaugeDerivation
+  id: https://github.com/gpartin/LeanGaugeDerivation
+  relationship: adapts
+  note: 'Gauge source revision: a45d64dff55ceb987c238a5996aa9732f9dd1b28.'
 - name: gpartin/LeanDiracDerivation
   id: https://github.com/gpartin/LeanDiracDerivation
   relationship: adapts
@@ -61,6 +72,15 @@ status:
   - declaration: LeanDirac.cube_sphere_trajectory
   - declaration: LeanDirac.cube_no_preferred_unit
   - declaration: LeanDirac.cube_oriented_entry
+  - declaration: LeanGauge.no_section
+  - declaration: LeanGauge.flat
+  - declaration: LeanGauge.curved_square
+  - declaration: LeanGauge.native_overlap
+  - declaration: LeanGauge.cut_gap
+  - declaration: LeanGauge.identity_variation
+  - declaration: LeanGauge.local_symmetry
+  - declaration: LeanGauge.discrete_continuity
+  - declaration: LeanGauge.smooth_maxwell
 automation:
   methods:
   - method: other
