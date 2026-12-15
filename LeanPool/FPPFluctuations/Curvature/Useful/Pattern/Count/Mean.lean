@@ -28,8 +28,11 @@ import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
 /-!
-The one-edge pattern theorem in mean used at pl:286. The proof follows the
-fixed-box resampling argument described at J1:584–597.
+The strict comparison at line 286 of `planar.tex` uses an expectation bound on the number of
+heavy traversals of a measurable selected geodesic. The proof follows the fixed-box resampling
+plan of van den Berg–Kesten described in Jacquet (arXiv:2204.02021v3, §1.5). The bounded-support
+branch adapts the modification argument in §3 of that paper. See PF-4 in the pinned upstream
+`lean/ledger/PLANAR-FINDINGS.md` and PD-4 in `lean/ledger/PLANAR-DEVIATIONS.md`.
 -/
 
 public section
@@ -397,7 +400,8 @@ private theorem count_exists_mean_of_typical
   exact (mul_le_mul_right (hrenorm N hN P hP typ hm hloc hbad z γ hγ hgeo) q).trans
     (count_mul_lintegral_visited_le hN M z γ hgeo typ q hq₁ hV hprob)
 
-/-- A measurable selected geodesic uses linearly many heavy traversals in mean (pl:286). -/
+/-- The mean heavy-traversal bound for a measurable selected geodesic used in the strict
+comparison of `planar.tex`, line 286 (upstream PF-4 and PD-4). -/
 theorem exists_lintegral_heavyCount_geodesic_ge (G : Measure ℝ≥0) [IsProbabilityMeasure G]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) G)
     (hpos : 0 < minWeight G) (huse : G {minWeight G} < ENNReal.ofReal orientedCriticalProb)

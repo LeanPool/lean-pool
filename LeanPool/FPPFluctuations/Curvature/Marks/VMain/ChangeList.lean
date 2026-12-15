@@ -16,7 +16,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.Positivity
 
-/-! The finite list of compatible combinations of candidate changes (pl:4499–4501). -/
+/-! Compatible combinations of candidate changes with disjoint support and local input
+dependence, as required by PF-3 for `planar.tex`, lines 4499–4501. -/
 
 public section
 

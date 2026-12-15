@@ -13,8 +13,12 @@ import LeanPool.FPPFluctuations.Curvature.Found.Change.Fresh
 import LeanPool.FPPFluctuations.Curvature.Found.Cond.Outside
 import Mathlib.MeasureTheory.Measure.WithDensity
 
-/-! The product of disjoint local changes with independent randomization
-(pl:4499–4501, pl:4922). -/
+/-!
+The product of local changes on disjoint supports, with independent fresh randomization
+and each change reading only the input weights outside the other change's support. The
+two `ReadsOutside` hypotheses implement the interpretation of `planar.tex`, lines 4499–4501
+and 4922, in PF-3 of the upstream `lean/ledger/PLANAR-FINDINGS.md`.
+-/
 
 @[expose] public section
 

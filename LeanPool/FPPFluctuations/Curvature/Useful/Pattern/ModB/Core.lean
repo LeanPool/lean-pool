@@ -13,8 +13,8 @@ public import LeanPool.FPPFluctuations.CurvatureVariance.Infra.FPP.Concentration
 import LeanPool.FPPFluctuations.Curvature.Useful.Pattern.ModB.Walks
 import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
 
-/-! The highway cost comparison and heavy-edge argument for the one-edge pattern at pl:286,
-using the modification idea of J1:1094–1143. -/
+/-! The highway cost comparison for the bounded-support branch of the mean pattern bound,
+adapting Jacquet (arXiv:2204.02021v3, §3.4). See PF-4 in the pinned upstream findings. -/
 
 @[expose] public section
 

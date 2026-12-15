@@ -2,15 +2,19 @@
 version: v0.4
 project:
   name: Fluctuations and curvature in planar first-passage percolation
-  description: Proves cube-root fluctuation upper bounds for a rotation-invariant continuum first-passage
-    percolation model whose bounded positive local density is driven by white noise or Poisson noise.
+  description: Proves cube-root fluctuation upper bounds for planar continuum first-passage percolation
+    driven by Gaussian white noise or homogeneous Poisson noise of positive intensity. The shared
+    continuum model assumes a jointly measurable density of the noise configuration and point,
+    uniformly bounded above and away from zero. At each point the density is determined by
+    the noise in the closed unit ball centered there. It is equivariant when the configuration
+    and point are translated or rotated together.
     The square-lattice results use i.i.d. nonnegative nearest-neighbor edge weights with a common
     law F having an exponential moment, and a norm satisfying the almost-sure time-constant limits.
     With F useful, they prove cube-root bounds for standard deviation and mean error, stretched
     exponential tails, and positive Hölder continuous curvature in a limit-shape chart. When F
     assigns mass less than one half to its essential minimum, they also relate variance to second
     differences of the time constant. Usefulness requires mass at the essential minimum strictly below
-    the ordinary bond-percolation threshold when the minimum is zero, and by the oriented
+    the ordinary bond-percolation threshold when the minimum is zero, and below the oriented
     threshold when it is positive.
   authors:
   - Scott Armstrong
@@ -36,7 +40,9 @@ sources:
 - title: Fluctuations and curvature in planar first-passage percolation
   relationship: formalizes
   id: https://github.com/scottnarmstrong/FPP-fluctuations/blob/09bbde53f39e608c71b10a8b75eff231efcb7725/paper/planar/planar.tex
-  note: Equation (23.14) is used with erratum PF-1 in the pinned upstream lean/ledger/PLANAR-FINDINGS.md.
+  note: The proof uses erratum PF-1 for equation (23.14), the input restrictions of PF-3
+    for products of local changes, and the mean pattern bound of PF-4 and PD-4 in the
+    pinned upstream lean/ledger/PLANAR-FINDINGS.md and lean/ledger/PLANAR-DEVIATIONS.md.
 related_formalizations:
 - name: FPP-fluctuations
   id: https://github.com/scottnarmstrong/FPP-fluctuations/tree/09bbde53f39e608c71b10a8b75eff231efcb7725

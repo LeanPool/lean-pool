@@ -1,14 +1,18 @@
 slug: first-passage-fluctuations
 title: Fluctuations and curvature in planar first-passage percolation
-summary: Proves cube-root fluctuation upper bounds for a rotation-invariant continuum first-passage
-  percolation model whose bounded positive local density is driven by white noise or Poisson noise.
+summary: Proves cube-root fluctuation upper bounds for planar continuum first-passage percolation
+  driven by Gaussian white noise or homogeneous Poisson noise of positive intensity. The shared
+  continuum model assumes a jointly measurable density of the noise configuration and point,
+  uniformly bounded above and away from zero. At each point the density is determined by
+  the noise in the closed unit ball centered there. It is equivariant when the configuration
+  and point are translated or rotated together.
   The square-lattice results use i.i.d. nonnegative nearest-neighbor edge weights with a common
   law F having an exponential moment, and a norm satisfying the almost-sure time-constant limits.
   With F useful, they prove cube-root bounds for standard deviation and mean error, stretched
   exponential tails, and positive Hölder continuous curvature in a limit-shape chart. When F
   assigns mass less than one half to its essential minimum, they also relate variance to second
   differences of the time constant. Usefulness requires mass at the essential minimum strictly below
-  the ordinary bond-percolation threshold when the minimum is zero, and by the oriented
+  the ordinary bond-percolation threshold when the minimum is zero, and below the oriented
   threshold when it is positive.
 branch: probability theory
 entry_module: LeanPool.FPPFluctuations
@@ -45,27 +49,27 @@ main_declarations:
 - FPPCurvature.curvature_limitShape_pos_holder_of_useful
 main_results:
 - declaration: FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise
-  informal: For an equivariant local density driven by Gaussian white noise and bounded above and
-    away from zero, the continuum passage time at distance at least one obeys a stretched
-    exponential moment bound at the cube-root scale, centered at its linear time constant.
+  informal: For Gaussian white noise under the continuum density assumptions in the summary,
+    the passage time at distance at least one obeys a stretched exponential moment bound at
+    the cube-root scale, centered at its linear time constant.
   source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
     growth.tex:53-71
 - declaration: FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess
-  informal: For an equivariant local density driven by a homogeneous Poisson process of positive
-    intensity and bounded above and away from zero, the continuum passage time at distance at
-    least one obeys a stretched exponential moment bound at the cube-root scale, centered at
-    its linear time constant.
+  informal: For a homogeneous Poisson process of positive intensity under the continuum
+    density assumptions in the summary, the passage time at distance at least one obeys a
+    stretched exponential moment bound at the cube-root scale, centered at its linear time constant.
   source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
     growth.tex:53-71
 - declaration: FPPFluctuations.variance_passageTime_le_rpow_of_isWhiteNoise
-  informal: For the white-noise local-density model, the variance of the continuum passage time
-    over distance s at least one is bounded above by a constant times s to the power two thirds.
+  informal: For Gaussian white noise under the continuum density assumptions in the summary,
+    the passage-time variance over distance s at least one is bounded above by a constant
+    times s to the power two thirds.
   source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
     growth.tex:53-68 (variance bound l.67)
 - declaration: FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess
-  informal: For the positive-intensity Poisson local-density model, the variance of the continuum
-    passage time over distance s at least one is bounded above by a constant times s to the power
-    two thirds.
+  informal: For a homogeneous Poisson process of positive intensity under the continuum
+    density assumptions in the summary, the passage-time variance over distance s at least one
+    is bounded above by a constant times s to the power two thirds.
   source_ref: Two sources and the fluctuation scale in planar first-passage percolation,
     growth.tex:53-68 (variance bound l.67)
 - declaration: FPPLattice.evariance_passageTime_rpow_bounds_of_atom_lt_half

@@ -28,7 +28,8 @@ namespace FPPCurvature
 open CurvatureVariance
 
 /-- A one-environment change lifts to translated primary coordinates of an independent
-pair sample with the same conditional density bound (pl:4922). -/
+pair sample with the same conditional density bound. The lift preserves the `ReadsOutside`
+condition needed in the exchange step at `planar.tex`, line 4922 (upstream PF-3). -/
 theorem exists_pairLift_localChange (F : Measure ℝ≥0)
     (ν : Bool × RCoord → Measure ℝ≥0) [∀ c, IsProbabilityMeasure (ν c)] (g : Bool) (a : Vertex 1)
     (hν : ∀ x : Edge 1, ν (g, (WeightKind.primary, edgeShift a x)) = F)

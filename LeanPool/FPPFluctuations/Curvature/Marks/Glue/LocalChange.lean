@@ -12,7 +12,9 @@ public import LeanPool.FPPFluctuations.Curvature.Marks.Defs.Boxes
 import Mathlib.Data.Fintype.Option
 import Mathlib.MeasureTheory.Measure.WithDensity
 
-/-! Gluing disjoint changes using one fixed stream per candidate (pl:4499–4501, pl:4922). -/
+/-! Gluing changes with disjoint supports, each reading only input weights in its own support
+and using its own fresh stream. These conditions justify the product density bound used at
+`planar.tex`, lines 4499–4501 and 4922. See upstream PF-3 in `lean/ledger/PLANAR-FINDINGS.md`. -/
 
 public section
 

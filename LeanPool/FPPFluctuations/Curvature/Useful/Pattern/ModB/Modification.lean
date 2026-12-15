@@ -16,8 +16,9 @@ import LeanPool.FPPFluctuations.Curvature.Useful.Pattern.ModB.Walks
 import LeanPool.FPPFluctuations.Lattice.RegPredictable.Heavy
 import LeanPool.FPPFluctuations.AhlbergHoffman.Strict.Percolation.Weights.Levels
 
-/-! The bounded modification for the single-edge pattern at pl:286. The cost gap uses the
-bounded typical-box estimate at J1:1252–1255 and the highway comparison at J1:1105–1120. -/
+/-! The bounded-support modification for the mean single-edge pattern bound used in the strict
+comparison of `planar.tex`, line 286. It adapts the typical-box and highway arguments in
+Jacquet (arXiv:2204.02021v3, §3). See PF-4 in the upstream `lean/ledger/PLANAR-FINDINGS.md`. -/
 
 public section
 

@@ -108,9 +108,9 @@ def ChannelOldTests (μ : PtNorm 1) (t : ℝ) (L : ℕ) (i₀ : ℤ) (ℓ : ℕ)
     c₁ * |lineOffset t 0 (v - u)| / Qm m - PK * Qm m ≤
       reducedCost μ t (deriv (slopeCost μ) t) ω p)
 
-/-- The field after a choice `A` of candidates: on the changeable edges of the box of `c ∈ A` the
-weights of the singly changed field `ω' c`, elsewhere the input `ω` (pl:4499–4501: "product
-conditioning on the chosen events", each candidate with its own fresh randomness). -/
+/-- For a compatible choice `A`, use the weights of the singly changed field `ω' c` on the
+changeable edges of each selected box and the input `ω` elsewhere. The product density bound
+for these choices also uses the local input-dependence conditions in upstream PF-3. -/
 noncomputable def gluedField (t : ℝ) (L : ℕ) (i₀ y₀ : ℤ) (ℓ K : ℕ) (w R : ℝ)
     (ω : Config 1) (ω' : ℕ × ℤ × Fin 2 → Config 1) (A : Finset (ℕ × ℤ × Fin 2)) : Config 1 := by
   classical
